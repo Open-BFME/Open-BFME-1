@@ -5468,3 +5468,78 @@ a measured effect in this TU, not a general optimizer rule or proof of the
 original source. See `game/GameEngine/Source/GameLogic/Object/Upgrade/
 Rva002D9F90ClearCondition.cpp` and
 `targets/game/reverse/attempt_support/20261120-002d9f90-one-bit-invariant.md`.
+
+### STLport vector copy: reconcile both linkage and exception context
+
+The native STLport 4.6 vector<ICoord2D>::_M_allocate_and_copy implementation
+reproduces RVA 0x009F5370's complete 94-byte loop only when both TU-local
+`_STLP_USE_STATIC_LIB` and `_STLP_NO_EXCEPTIONS` are defined. Original VC7.1
+`/DNDEBUG /MD /EHsc` and base options remain unchanged. Controls emit 143
+bytes with neither macro, 161 with static linkage alone, and 78 with only
+STL exceptions disabled. Both macros select retail's node allocator and
+non-unwinding loop; they are not substitutes for proving its element layout
+and allocation targets. Canonical ICoord2D is eight bytes, and both retail
+call relocations verify. The six extra template helpers match existing
+same-name providers. Other TUs still emit an EH variant of the primary
+symbol, so this finding does not establish full-image COMDAT selection.
+See `game/Libraries/Source/WWVegas/WWLib/VectorICoord2DAllocateAndCopy.cpp`
+and `targets/game/reverse/identity_evidence/20261120-009f5370-vector-allocate-copy.md`.
+
+
+## Preserve OVERRIDE's member object and the inline recursive walker (2026-11-20)
+
+AIMoveToState::onEnter,0x00173470 (322B,MSVC7.1 13.10.3077,/O2 /MD /EHsc)
+was banked at331B with an early-EDI-push mismatch. Normal member declarations
+alone were byte-neutral. After correcting an extra null guard and retaining
+the witnessed machine local for the first geometry lookup,the remaining
+wrapper load folded to `[ecx+4]` instead of retail's `add eax,4;mov eax,[eax]`.
+The actual GeneralsMD Thing member is OVERRIDE<ThingTemplate>. Keeping that
+member object and the visible inline recursive getFinalOverride gives the
+complete322B exactly; declaring the walker only gives317B. This also fixes the
+fallback copy's register context. It is an observed result for this TU,not a
+general claim about wrapper classes or a semantic layout proof from bytes alone.
+
+The complete AIStates.cpp integration uses existing shared types plus scoped
+BFME field views. A static __forceinline accessor returning the geometry member
+by const reference gives retail's LEA and emits no helper body; direct pointer
+arithmetic or direct member access gave MOV+ADD and324B. All103 existing rows
+remain strict-exact in the private whole-TU control. See
+identity_evidence/20261120-00173470-native-override-and-tu.md and the landed
+AIStates.cpp body; ordinary gates still establish production acceptance.
+
+
+
+## A true override wrapper and nonthrowing comparison restore conditional-string temporary scheduling (2026-11-20)
+
+AIAttackState::update, 0x0017CAE0, 1108 B, native MSVC 7.1
+13.10.3077 /O2 /DNDEBUG /MD /EHsc in AIStates.cpp. The old private
+/EHs-c- bank was 1100 B with 433 positional differences. Replacing its
+manual template/nextOverride unwrapping with the actual OVERRIDE<ThingTemplate>
+member and visible recursive Overridable walker gives 1108 B/15 differences
+under that old profile; reference-receiver aliases alone are neutral.
+
+The proper TU uses /EHsc. With StringBase<char>::compare(const char*) declared
+potentially throwing it emits a 1230-B body/EH frame. The entire native 90-B
+comparison at 0x000A2BB0 contains only pointer/length reads, a byte length loop,
+inline repe cmpsb and return arithmetic: no calls, allocation, callback or
+C++ throw. A TU-local explicit specialization declaration `template<> int
+StringBase<char>::compare(const char*) const throw();` before the new native
+view's uses preserves the real provider/mangling and /EHsc and gives 1108 B
+without an EH frame. It also moves the conditional temporary cleanup-bit store
+from before getName to after the successful call/load/test, matching retail.
+This contract is supported by that complete native provider; do not apply it
+to allocating comparisons or unrelated getters by analogy.
+
+The last four EAX/EDX differences in virtual setState disappear when the
+proven native default-state ID at machine+0x18 is materialized in an unsigned
+value local before the call. A const-reference-returning accessor is neutral;
+the value accessor is exact. Preserving the native getMachine accessor at the
+earlier shouldExit call also preserves its reload and instruction size in the
+proper TU. These are measured effects, not general register-allocation laws.
+
+Whole-TU proof: main 1108 B, 37 relocations, strict/unmasked and no unresolved
+symbols; 104 existing rows remain strict/exact in fresh control/candidate
+objects. Eighteen emitted small helper definitions were independently compared
+under their own emitted names against the current evidenced native providers.
+No new pins, aliases, compiler flags, imported helper names or gate changes.
+Evidence: targets/game/reverse/identity_evidence/20261120-0017cae0-native-attack-update.md.
