@@ -409,10 +409,6 @@ int Rva00956A80Get( void )
 	return g_Va0134B20C;
 }
 
-int Rva009F8081Get( void )
-{
-	return g_Va0134FBB0;
-}
 
 int Rva00AFE950Get( void )
 {
