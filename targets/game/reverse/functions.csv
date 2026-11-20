@@ -37133,7 +37133,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_002ba390@@YAXXZ,,0x002BA390,1159,game/gen_asm/d_002afb20.asm,matched,gen-dump;ghidra=FUN_006ba390
 ?d_002be4a0@@YAXXZ,,0x002BE4A0,1160,game/gen_asm/d_002baa40.asm,matched,gen-dump;ghidra=FUN_006be4a0
 ?d_002c11d0@@YAXXZ,,0x002C11D0,5,game/GameEngine/Source/Common/Rva002C11D0Thunk.cpp,matched,unconditional tail thunk to shared destructor body
-?d_002d9f90@@YAXXZ,,0x002D9F90,67,game/gen_asm/d_002cf8c0.asm,matched,gen-dump;ghidra=FUN_006d9f90
 ?d_002db5e0@@YAXXZ,,0x002DB5E0,495,game/gen_small/dumps_000.cpp,matched,gen-dump;ghidra=FUN_006db5e0
 ?d_002defe0@@YAXXZ,,0x002DEFE0,229,game/gen_asm/d_002db880.asm,matched,gen-dump;ghidra=FUN_006defe0
 ?d_002df2b0@@YAXXZ,,0x002DF2B0,138,game/gen_asm/d_002db880.asm,matched,gen-dump;ghidra=FUN_006df2b0
@@ -173466,3 +173465,4 @@ uw_00c05798,,0x00C05798,8,game/GameEngine/Source/GameLogic/AI/AIPlayerSelectTeam
 ??0TeamsInfoRec@@QAE@ABV0@@Z,,0x0019D2E0,239,game/GameEngine/Source/GameLogic/Map/TeamsInfoRecCopyConstructor.cpp,matched,clean C++ replaces gen_asm dump; ILT-confirmed TeamsInfoRec copy ctor; BFME2 donor SidesList shape; private 0x1c layout view; Zero Hour copy removed from SidesList.cpp;model=DeepSeek-V4.1-Flash-1214;host=e58b42e02cb6
 ?_M_reallocate_map@?$deque@VPingRequest@@V?$allocator@VPingRequest@@@_STL@@@_STL@@IAEXI_N@Z,,0x008FAA40,363,game/GameEngine/Source/GameNetwork/GameSpy/GameSpyContainerBodies.cpp,matched,clean real STLport deque explicit body emitted by authored GameSpyContainerBodies.cpp; stale gen-alias note removed after byte verification;model=DeepSeek-V4.1-Flash-1214;host=e58b42e02cb6
 ?_M_pop_front_aux@?$deque@VPSResponse@@V?$allocator@VPSResponse@@@_STL@@@_STL@@IAEXXZ,,0x006551E0,55,game/GameEngine/Source/GameNetwork/GameSpy/GameSpyContainerBodies.cpp,matched,clean real STLport deque body emitted by authored GameSpyContainerBodies.cpp; stale gen-alias note removed after byte verification;model=DeepSeek-V4.1-Flash-1214;host=e58b42e02cb6
+?clearConfiguredModelCondition@Rva002D9F90Behavior@@QAEXXZ,,0x002D9F90,67,game/GameEngine/Source/GameLogic/Object/Upgrade/Rva002D9F90ClearCondition.cpp,matched,Readable C++ one-bit invariant; existing notifier ILT ABI; evidence=targets/game/reverse/attempt_support/20261120-002d9f90-one-bit-invariant.md;model=codex;launched=gpt-6;host=Michael-PC
