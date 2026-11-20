@@ -92383,3 +92383,4 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ??1Rva0079D1D0AptPalantir@@UAE@XZ,0x0079D1D0,abi-view=??1AptPalantir@@UAE@XZ;object symbol AptPalantirDestructor.cpp builds for that row
 ?rva00888400@WideCopy00888400@@QAEXABVUnicodeString@@@Z,0x00888400,abi-view=??0?$StringBase@G@@AAE@ABV0@@Z;thiscall one-argument view of the wide StringBase copy constructor; retail 0x004B25D0 calls 0x00888400 directly and ignores the returned this
 __controlfp,0x009F7DF2,route=MSVCR71.dll!_controlfp;native original CODE import and independently decoded named caller; evidence=targets/game/reverse/identity_evidence/20261120-fp8-atonexit-members.md
+___dllonexit,0x009F7EE0,route=MSVCR71.dll!__dllonexit;native original CODE import and independently decoded named caller; evidence=targets/game/reverse/identity_evidence/20261120-fp8-atonexit-members.md
