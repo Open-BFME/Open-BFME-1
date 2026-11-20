@@ -38169,7 +38169,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c0d838@@YAXXZ,,0x00C0D838,8,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100d838
 ?d_00c0e091@@YAXXZ,,0x00C0E091,20,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100e091
 ?d_00c10480@@YAXXZ,,0x00C10480,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01010480
-?d_00c10768@@YAXXZ,,0x00C10768,22,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01010768
 ?d_00c1879a@@YAXXZ,,0x00C1879A,25,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@0101879a
 ?d_00c187b3@@YAXXZ,,0x00C187B3,27,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@010187b3
 ?d_00c18814@@YAXXZ,,0x00C18814,27,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018814
@@ -173466,3 +173465,4 @@ uw_00c05798,,0x00C05798,8,game/GameEngine/Source/GameLogic/AI/AIPlayerSelectTeam
 ?_M_pop_front_aux@?$deque@VPSResponse@@V?$allocator@VPSResponse@@@_STL@@@_STL@@IAEXXZ,,0x006551E0,55,game/GameEngine/Source/GameNetwork/GameSpy/GameSpyContainerBodies.cpp,matched,clean real STLport deque body emitted by authored GameSpyContainerBodies.cpp; stale gen-alias note removed after byte verification;model=DeepSeek-V4.1-Flash-1214;host=e58b42e02cb6
 ?clearConfiguredModelCondition@Rva002D9F90Behavior@@QAEXXZ,,0x002D9F90,67,game/GameEngine/Source/GameLogic/Object/Upgrade/Rva002D9F90ClearCondition.cpp,matched,Readable C++ one-bit invariant; existing notifier ILT ABI; evidence=targets/game/reverse/attempt_support/20261120-002d9f90-one-bit-invariant.md;model=codex;launched=gpt-6;host=Michael-PC
 ?dup_00C3F560@@YAXXZ,,0x00C3F560,25,game/GameEngine/Source/GameNetwork/GameInfoParseOptions.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L9339;parent=?GameInfoToAsciiString@@YA?AVAsciiString@@PBVGameInfo@@_N@Z;retail state0 predecessor-1 and native 11-state map uniquely bind this action; evidence=targets/game/reverse/attempt_support/20261120-c3f560-gameinfo-native-cleanup.md;model=codex;launched=gpt-6;host=Michael-PC
+?dup_00C10768@@YAXXZ,,0x00C10768,22,game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterfaceCtorThunk.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L15456;parent=??0AIUpdateInterface@@QAE@PAVThing@@PBVModuleData@@@Z;retail parent unwind state uniquely proven; evidence=targets/game/reverse/attempt_support/20261120-ten-native-parent-cleanups.md;model=codex;launched=gpt-6;host=Michael-PC
