@@ -26,7 +26,8 @@ void piChannelKickedA(void);
 void piChannelUserJoinedA(void);
 void piChannelUserPartedA(void);
 /* The nick bridge at 0x0086B810 is dir32-recorded under this name. */
-void piChannelUserChangedNickA(void);
+void piUserChangedNickCallback(void *chat, const char *channel,
+	const char *oldNick, const char *newNick, void *param);
 void piChannelTopicChangedA(void);
 void piChannelNewUserListA(void);
 void piBroadcastKeyChangedA(void);
@@ -41,7 +42,7 @@ void piSetChannelCallbacks(PEER peer, chatChannelCallbacks *channelCallbacks)
 	channelCallbacks->kicked = piChannelKickedA;
 	channelCallbacks->userJoined = piChannelUserJoinedA;
 	channelCallbacks->userParted = piChannelUserPartedA;
-	channelCallbacks->userChangedNick = piChannelUserChangedNickA;
+	channelCallbacks->userChangedNick = piUserChangedNickCallback;
 	channelCallbacks->topicChanged = piChannelTopicChangedA;
 	channelCallbacks->newUserList = piChannelNewUserListA;
 	channelCallbacks->broadcastKeyChanged = piBroadcastKeyChangedA;
