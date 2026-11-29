@@ -130,6 +130,13 @@ private:	\
 // retail's offset so this TU stops emitting a wrong ?getNext@BuildListInfo COMDAT.
 static inline BuildListInfo *bfmeBuildListNext(BuildListInfo *b) { return *(BuildListInfo **)((char *)b + 0x2c); }
 
+// The accessor has the same off-by-four: retail 0x00161DC0 getTemplateName does
+// `add ecx,8` before copy-constructing m_templateName, while this header's inline
+// body adds 0xc, so the COMDAT it emits is a wrong copy the link keeps (census
+// bae96e9c26 judged digest 9e2660dc24c6 wrong at byte 8). Read the retail offset
+// at every use so this TU emits no getTemplateName copy at all.
+static inline const AsciiString &bfmeTemplateName(const BuildListInfo *b) { return *(const AsciiString *)((const char *)b + 8); }
+
 #ifdef _INTERNAL
 // for occasional debugging...
 //#pragma optimize("", off)
@@ -241,7 +248,7 @@ void AIPlayer::onStructureProduced( Object *factory, Object *bldg )
 	// Look in build list & see if this is spawned from a hole.
 	for( info = m_player->getBuildList(); info; info = bfmeBuildListNext(info) )
 	{
-		const ThingTemplate *bldgPlan = TheThingFactory->findTemplate( info->getTemplateName() );
+		const ThingTemplate *bldgPlan = TheThingFactory->findTemplate( bfmeTemplateName(info) );
 		if (!bldgPlan) {																											 
 			continue;
 		}		
@@ -806,7 +813,7 @@ void AIPlayer::processBaseBuilding( void )
 
 		for( BuildListInfo *info = m_player->getBuildList(); info; info = bfmeBuildListNext(info) )
 		{
-			AsciiString name = info->getTemplateName();
+			AsciiString name = bfmeTemplateName(info);
 			if (name.StringBase<char>::isEmpty()) continue;
 			const ThingTemplate *bldgPlan = TheThingFactory->findTemplate( name );
 			if (!bldgPlan) {																											 
@@ -869,7 +876,7 @@ void AIPlayer::processBaseBuilding( void )
 				if (info->getObjectTimestamp()+TheAI->getAiData()->m_rebuildDelaySeconds*LOGICFRAMES_PER_SECOND > TheGameLogic->getFrame()) {
 					continue;
 				}	else {
-					DEBUG_LOG(("Enabling rebuild for %s\n", info->getTemplateName().str()));
+					DEBUG_LOG(("Enabling rebuild for %s\n", bfmeTemplateName(info).str()));
 					info->setObjectTimestamp(0); // ready to build.
 				}
 			}
@@ -2775,7 +2782,7 @@ void AIPlayer::computeCenterAndRadiusOfBase(Coord3D *center, Real *radius)
 	Int numBldg=0;
 	for( info = m_player->getBuildList(); info; info = bfmeBuildListNext(info) )
 	{
-		AsciiString name = info->getTemplateName();
+		AsciiString name = bfmeTemplateName(info);
 		if (name.StringBase<char>::isEmpty()) continue;
 		const ThingTemplate *bldgPlan = TheThingFactory->findTemplate( name );
 		if (!bldgPlan) {																											 
@@ -2799,7 +2806,7 @@ void AIPlayer::computeCenterAndRadiusOfBase(Coord3D *center, Real *radius)
 	//
 	for( info = m_player->getBuildList(); info; info = bfmeBuildListNext(info) )
 	{
-		AsciiString name = info->getTemplateName();
+		AsciiString name = bfmeTemplateName(info);
 		if (name.StringBase<char>::isEmpty()) continue;
 		const ThingTemplate *bldgPlan = TheThingFactory->findTemplate( name );
 		if (!bldgPlan) {																											 
