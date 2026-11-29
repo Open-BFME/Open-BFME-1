@@ -239,8 +239,14 @@ bool Debug::AssertDone(void)
     operator<<("\n\n");
     FlushOutput();
 
-    // show dialog box only if running windowed
-    if (IsWindowed())
+    // BFME has no Debug::IsWindowed: Zero Hour's IsWindowed sat at 0x0088A5F0, and
+    // the matched body there is the __cdecl _heap_abort (78 B, ending in a bare ret and
+    // never reading ECX as `this`): reverse/identity_evidence/0x0088a5f0.md. No ledger
+    // row owns the name, so calling it leaves this unit with an unresolved external and
+    // its eight matched rows unlinked. This ZH-only "running windowed" split has no
+    // BFME twin; AssertDone is still unmatched, so the split stays out of the emitted
+    // code instead of inventing a callee BFME never had.
+    if (0)
     {
       /// @todo replace MessageBox with custom dialog w/ 4 options: abort, skip 1, skip all, break
 
@@ -2177,7 +2183,7 @@ BOOL CALLBACK EnumThreadWndProc(HWND hwnd, LPARAM lParam)
 // Keep this matched callback emitted after IsWindowed moved to its exact thunk.
 static BOOL (CALLBACK * volatile EnumThreadWndProcAnchor)(HWND, LPARAM) = EnumThreadWndProc;
 
-// ?IsWindowed@Debug@@AAE_NXZ is emitted by DebugIsWindowedThunk.cpp.
+// ?IsWindowed@Debug@@AAE_NXZ has no BFME definition: see the AssertDone note above.
 
 //////////////////////////////////////////////////////////////////////////////
 
