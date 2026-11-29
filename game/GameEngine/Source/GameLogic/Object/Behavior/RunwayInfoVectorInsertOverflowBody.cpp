@@ -69,12 +69,19 @@ struct __false_type
 {
 };
 
-// The tail move is the one phase retail leaves out of line; it reaches
-// __uninitialized_copy at 0x0074AAC0 through the ILT at 0x00021A1C, so the name
-// is declared apart from the _STL spelling that owns the real body.
-ParkingPlaceBehavior::RunwayInfo *__cdecl BfmeRunwayInfoUninitializedCopy(
-	ParkingPlaceBehavior::RunwayInfo *first, ParkingPlaceBehavior::RunwayInfo *last, ParkingPlaceBehavior::RunwayInfo *result,
-	const __false_type &);
+// The tail move is the one phase retail leaves out of line: the call goes
+// through ILT 0x00021A1C, whose jmp lands on the RunwayInfo spelling of
+// __uninitialized_copy the ledger already owns (48 B at 0x0074AAC0, matched in
+// game/GameEngine/Source/GameLogic/Object/Behavior/ParkingPlaceBehavior.cpp).
+// Declaring the two-parameter template here makes the instantiation mangle to
+// ??$__uninitialized_copy@PAURunwayInfo@ParkingPlaceBehavior@@PAU12@@_STL@@...,
+// so the call binds that row instead of a stand-in name nothing defines.
+// STLport's iterator form: the two template parameters ARE the iterator types,
+// which is why the row's template argument list is @PAURunwayInfo...@@PAU12@@
+// (pointer, pointer) and not a single element type.
+template <class InputIter, class ForwardIter>
+ForwardIter __cdecl __uninitialized_copy(InputIter first, InputIter last,
+	ForwardIter result, const __false_type &);
 
 template <class Type>
 class allocator {};
@@ -154,7 +161,7 @@ void vector<Type, Allocator>::_M_insert_overflow(
 	}
 
 	if (!atEnd)
-		newFinish = BfmeRunwayInfoUninitializedCopy(position, _M_finish, newFinish,
+		newFinish = __uninitialized_copy(position, _M_finish, newFinish,
 			reinterpret_cast<const __false_type &>(atEnd));
 
 	if (_M_start)
