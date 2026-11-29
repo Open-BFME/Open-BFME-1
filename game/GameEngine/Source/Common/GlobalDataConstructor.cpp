@@ -200,13 +200,23 @@ private:
 	unsigned int m_name;
 };
 
-class BFMERetailAsciiString
+// Retail's one-dword string, spelled as the class the ledger records at the
+// folded inline ctor/dtor pair 0x00417BD9/0x0040D828 (and at the out-of-line
+// set/releaseBuffer bodies 0x00887C90/0x00887D20/0x00887940). The former local
+// stand-in name gave GlobalData's constructor a default-constructor symbol no
+// address owns. The body below is the per-TU layout copy (one void *), not the
+// header's StringBase<char> derivation: adopting ascii_string.h changes five
+// relocation sites of the 4621-byte constructor.
+// class-gate: allow AsciiString adopting ascii_string.h moves five reloc sites of the
+// 4621-byte GlobalData::GlobalData (+0x6cd/+0x94a/+0xc68/+0xc98/+0xdb0 no longer call
+// what retail calls) while this one-void* layout copy keeps 10/10 rows byte-verified
+class AsciiString
 {
 public:
-	BFMERetailAsciiString() : m_data(0) { }
-	~BFMERetailAsciiString() { releaseBuffer(); }
-	BFMERetailAsciiString &operator=(const BFMERetailAsciiString &s) { set(s); return *this; }
-	void set(const BFMERetailAsciiString &s);
+	AsciiString() : m_data(0) { }
+	~AsciiString() { releaseBuffer(); }
+	AsciiString &operator=(const AsciiString &s) { set(s); return *this; }
+	void set(const AsciiString &s);
 	void set(const char *s, int len);
 	void set(const char *s) { set(s, strlen(s)); }
 	void clear() { releaseBuffer(); }
@@ -287,10 +297,10 @@ public:
 
 	static GlobalData *m_theOriginal;
 
-	BFMERetailAsciiString m_mapName;				///< +0x8
-	BFMERetailAsciiString m_moveHintName;				///< +0xc
-	BFMERetailAsciiString m_str_10;				///< +0x10
-	BFMERetailAsciiString m_str_14;				///< +0x14
+	AsciiString m_mapName;				///< +0x8
+	AsciiString m_moveHintName;				///< +0xc
+	AsciiString m_str_10;				///< +0x10
+	AsciiString m_str_14;				///< +0x14
 	Bool m_showProps;				///< +0x18
 	Bool m_pushAsideShrubs;				///< +0x19
 	UnsignedByte m_1a;				///< +0x1a
@@ -355,9 +365,9 @@ public:
 	Bool m_hideLivingWorldRegions;				///< +0x8f
 	Bool m_livingWorldTurbo;				///< +0x90
 	UnsignedByte m_gap0091[0x3];
-	BFMERetailAsciiString m_str_94;				///< +0x94
+	AsciiString m_str_94;				///< +0x94
 	Int m_featherWater;				///< +0x98
-	BFMERetailAsciiString m_strArr_9c[4];				///< +0x9c
+	AsciiString m_strArr_9c[4];				///< +0x9c
 	Real m_vertexWaterHeightClampLow[4];				///< +0xac
 	Real m_vertexWaterHeightClampHi[4];				///< +0xbc
 	Real m_vertexWaterAngle[4];				///< +0xcc
@@ -399,10 +409,10 @@ public:
 	UnsignedInt m_1f4;				///< +0x1f4
 	UnsignedInt m_1f8;				///< +0x1f8
 	UnsignedInt m_1fc;				///< +0x1fc
-	BFMERetailAsciiString m_levelGainAnimationName;				///< +0x200
+	AsciiString m_levelGainAnimationName;				///< +0x200
 	Real m_levelGainAnimationDisplayTimeInSeconds;				///< +0x204
 	Real m_levelGainAnimationZRisePerSecond;				///< +0x208
-	BFMERetailAsciiString m_getHealedAnimationName;				///< +0x20c
+	AsciiString m_getHealedAnimationName;				///< +0x20c
 	Real m_getHealedAnimationDisplayTimeInSeconds;				///< +0x210
 	Real m_getHealedAnimationZRisePerSecond;				///< +0x214
 	TimeOfDay m_timeOfDay;				///< +0x218
@@ -470,32 +480,32 @@ public:
 	UnsignedByte m_a9f;				///< +0xa9f
 	UnsignedByte m_aa0;				///< +0xaa0
 	UnsignedByte m_gap0aa1[0x3];
-	BFMERetailAsciiString m_str_aa4;				///< +0xaa4
-	BFMERetailAsciiString m_str_aa8;				///< +0xaa8
+	AsciiString m_str_aa4;				///< +0xaa4
+	AsciiString m_str_aa8;				///< +0xaa8
 	UnsignedByte m_aac;				///< +0xaac
 	UnsignedByte m_gap0aad[0x3];
 	Int m_fixedSeed;				///< +0xab0
 	Real m_particleScale;				///< +0xab4
-	BFMERetailAsciiString m_autoFireParticleSmallPrefix;				///< +0xab8
-	BFMERetailAsciiString m_autoFireParticleSmallSystem;				///< +0xabc
+	AsciiString m_autoFireParticleSmallPrefix;				///< +0xab8
+	AsciiString m_autoFireParticleSmallSystem;				///< +0xabc
 	Int m_autoFireParticleSmallMax;				///< +0xac0
-	BFMERetailAsciiString m_autoFireParticleMediumPrefix;				///< +0xac4
-	BFMERetailAsciiString m_autoFireParticleMediumSystem;				///< +0xac8
+	AsciiString m_autoFireParticleMediumPrefix;				///< +0xac4
+	AsciiString m_autoFireParticleMediumSystem;				///< +0xac8
 	Int m_autoFireParticleMediumMax;				///< +0xacc
-	BFMERetailAsciiString m_autoFireParticleLargePrefix;				///< +0xad0
-	BFMERetailAsciiString m_autoFireParticleLargeSystem;				///< +0xad4
+	AsciiString m_autoFireParticleLargePrefix;				///< +0xad0
+	AsciiString m_autoFireParticleLargeSystem;				///< +0xad4
 	Int m_autoFireParticleLargeMax;				///< +0xad8
-	BFMERetailAsciiString m_autoSmokeParticleSmallPrefix;				///< +0xadc
-	BFMERetailAsciiString m_autoSmokeParticleSmallSystem;				///< +0xae0
+	AsciiString m_autoSmokeParticleSmallPrefix;				///< +0xadc
+	AsciiString m_autoSmokeParticleSmallSystem;				///< +0xae0
 	Int m_autoSmokeParticleSmallMax;				///< +0xae4
-	BFMERetailAsciiString m_autoSmokeParticleMediumPrefix;				///< +0xae8
-	BFMERetailAsciiString m_autoSmokeParticleMediumSystem;				///< +0xaec
+	AsciiString m_autoSmokeParticleMediumPrefix;				///< +0xae8
+	AsciiString m_autoSmokeParticleMediumSystem;				///< +0xaec
 	Int m_autoSmokeParticleMediumMax;				///< +0xaf0
-	BFMERetailAsciiString m_autoSmokeParticleLargePrefix;				///< +0xaf4
-	BFMERetailAsciiString m_autoSmokeParticleLargeSystem;				///< +0xaf8
+	AsciiString m_autoSmokeParticleLargePrefix;				///< +0xaf4
+	AsciiString m_autoSmokeParticleLargeSystem;				///< +0xaf8
 	Int m_autoSmokeParticleLargeMax;				///< +0xafc
-	BFMERetailAsciiString m_autoAflameParticlePrefix;				///< +0xb00
-	BFMERetailAsciiString m_autoAflameParticleSystem;				///< +0xb04
+	AsciiString m_autoAflameParticlePrefix;				///< +0xb00
+	AsciiString m_autoAflameParticleSystem;				///< +0xb04
 	Int m_autoAflameParticleMax;				///< +0xb08
 	UnsignedInt m_b0c;				///< +0xb0c
 	UnsignedInt m_b10;				///< +0xb10
@@ -530,8 +540,8 @@ public:
 	Bool m_enforceMaxCameraHeight;				///< +0xb7c
 	UnsignedByte m_b7d;				///< +0xb7d
 	UnsignedByte m_gap0b7e[0x2];
-	BFMERetailAsciiString m_str_b80;				///< +0xb80
-	BFMERetailAsciiString m_str_b84;				///< +0xb84
+	AsciiString m_str_b80;				///< +0xb80
+	AsciiString m_str_b84;				///< +0xb84
 	UnsignedByte m_b88;				///< +0xb88
 	UnsignedByte m_gap0b89[0x3];
 	Int m_maxParticleCount;				///< +0xb8c
@@ -540,7 +550,7 @@ public:
 	Real m_healthBonus[4];				///< +0xb98
 	Real m_defaultStructureRubbleHeight;				///< +0xba8
 	Real m_attributeModifierArmorMaxBonus;				///< +0xbac
-	BFMERetailAsciiString m_shellMapName;				///< +0xbb0
+	AsciiString m_shellMapName;				///< +0xbb0
 	Bool m_shellMapOn;				///< +0xbb4
 	Bool m_shellMapOffByCommandArgument;				///< +0xbb5
 	Bool m_playIntro;				///< +0xbb6
@@ -592,8 +602,8 @@ public:
 	Real m_baseRegenHealthPercentPerSecond;				///< +0xc34
 	UnsignedInt m_baseRegenDelay;				///< +0xc38
 	Int m_hotKeyTextColor;				///< +0xc3c
-	BFMERetailAsciiString m_specialPowerViewObjectName;				///< +0xc40
-	_STL::vector<BFMERetailAsciiString> m_standardPublicBones;				///< +0xc44
+	AsciiString m_specialPowerViewObjectName;				///< +0xc40
+	_STL::vector<AsciiString> m_standardPublicBones;				///< +0xc44
 	Bool m_showMetrics;				///< +0xc50
 	UnsignedByte m_gap0c51[0x3];
 	UnsignedInt m_defaultStartingCash;				///< +0xc54
@@ -683,8 +693,8 @@ public:
 	UnsignedByte m_d89;				///< +0xd89
 	UnsignedByte m_d8a;				///< +0xd8a
 	UnsignedByte m_d8b;				///< +0xd8b
-	BFMERetailAsciiString m_str_d8c;				///< +0xd8c
-	BFMERetailAsciiString m_str_d90;				///< +0xd90
+	AsciiString m_str_d8c;				///< +0xd8c
+	AsciiString m_str_d90;				///< +0xd90
 	UnsignedInt m_d94;				///< +0xd94
 	UnsignedInt m_d98;				///< +0xd98
 	UnsignedInt m_d9c;				///< +0xd9c
@@ -698,18 +708,18 @@ public:
 	UnsignedByte m_db5;				///< +0xdb5
 	UnsignedByte m_db6;				///< +0xdb6
 	UnsignedByte m_gap0db7[0x1];
-	BFMERetailAsciiString m_str_db8;				///< +0xdb8
+	AsciiString m_str_db8;				///< +0xdb8
 	UnsignedByte m_dbc;				///< +0xdbc
 	UnsignedByte m_dbd;				///< +0xdbd
 	UnsignedByte m_dbe;				///< +0xdbe
 	UnsignedByte m_dbf;				///< +0xdbf
-	BFMERetailAsciiString m_str_dc0;				///< +0xdc0
-	BFMERetailAsciiString m_str_dc4;				///< +0xdc4
+	AsciiString m_str_dc0;				///< +0xdc0
+	AsciiString m_str_dc4;				///< +0xdc4
 	UnsignedInt m_dc8;				///< +0xdc8
 	UnsignedByte m_dcc;				///< +0xdcc
 	UnsignedByte m_dcd;				///< +0xdcd
 	UnsignedByte m_gap0dce[0x2];
-	BFMERetailAsciiString m_str_dd0;				///< +0xdd0
+	AsciiString m_str_dd0;				///< +0xdd0
 	UnsignedInt m_particleCursorBurstCount;				///< +0xdd4
 	GameClientRandomVariable m_particleCursorBurstFactor;				///< +0xdd8
 	Real m_particleCursorStopBurstFactor;				///< +0xde4
@@ -769,7 +779,7 @@ public:
 	UnsignedInt m_ed8;				///< +0xed8
 	AttributeHandleStandIn m_attr_edc;				///< +0xedc
 	Rva00083150 m_grid_ee0;				///< +0xee0
-	_STL::vector<BFMERetailAsciiString> m_vec_11e0;				///< +0x11e0
+	_STL::vector<AsciiString> m_vec_11e0;				///< +0x11e0
 	UnsignedByte m_11ec;				///< +0x11ec
 	UnsignedByte m_gap11ed[0x3];
 	UnsignedInt m_11f0;				///< +0x11f0
@@ -777,9 +787,9 @@ public:
 	Real m_secondsBeforeBaseCheckActive;				///< +0x11f8
 	UnsignedByte m_11fc;				///< +0x11fc
 	UnsignedByte m_gap11fd[0x3];
-	BFMERetailAsciiString m_str_1200;				///< +0x1200
-	BFMERetailAsciiString m_str_1204;				///< +0x1204
-	_STL::vector<BFMERetailAsciiString> m_vec_1208;				///< +0x1208
+	AsciiString m_str_1200;				///< +0x1200
+	AsciiString m_str_1204;				///< +0x1204
+	_STL::vector<AsciiString> m_vec_1208;				///< +0x1208
 	UnsignedInt m_1214;				///< +0x1214
 	UnsignedInt m_1218;				///< +0x1218
 	AttributeHandleStandIn m_attr_121c;				///< +0x121c
@@ -808,10 +818,10 @@ public:
 	Real m_clampedLOSHeightForCastleStructures;				///< +0x1274
 	UnsignedByte m_1278;				///< +0x1278
 	UnsignedByte m_gap1279[0x3];
-	BFMERetailAsciiString m_str_127c;				///< +0x127c
+	AsciiString m_str_127c;				///< +0x127c
 	BfmeGdUnicodeString m_ustr_1280;				///< +0x1280
-	BFMERetailAsciiString m_str_1284;				///< +0x1284
-	BFMERetailAsciiString m_userDataLeafName;				///< +0x1288
+	AsciiString m_str_1284;				///< +0x1284
+	AsciiString m_userDataLeafName;				///< +0x1288
 
 	GlobalData *m_next;				///< +0x128c
 };
