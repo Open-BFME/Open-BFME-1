@@ -78,7 +78,11 @@ public:
 	void getEstimateTeamPosition_000EDCD0(Coord3D *pos) const;
 };
 
-void Team::getEstimateTeamPosition_000EDCD0(Coord3D *pos) const
+// The AI guard states and script actions compile their own copies of this body from
+// their TU-local Team views. Spelling the ledger owner's copy `inline` too keeps
+// every definition a COMDAT, so link.exe does not reject the retail-identical copies
+// as a duplicate strong definition (link_queue #107).
+inline __declspec(noinline) void Team::getEstimateTeamPosition_000EDCD0(Coord3D *pos) const
 {
 	Coord3D sum;
 	sum.x = 0.0f;
@@ -101,4 +105,11 @@ void Team::getEstimateTeamPosition_000EDCD0(Coord3D *pos) const
 	sum.y *= scale;
 	sum.z *= scale;
 	*pos = sum;
+}
+
+// An inline body is emitted only where something references it; this keeper is what
+// keeps the row's copy in this object (external linkage so it is not dropped).
+void bfmeKeepTeamEstimatePosition(Team *team, Coord3D *pos)
+{
+	team->getEstimateTeamPosition_000EDCD0(pos);
 }
