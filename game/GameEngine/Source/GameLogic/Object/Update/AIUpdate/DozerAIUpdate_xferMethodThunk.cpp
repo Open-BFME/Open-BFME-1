@@ -76,17 +76,14 @@ class DozerIface3 { public: virtual void vslot(); };
 class DozerIface4 { public: virtual void vslot(); };
 
 class BfmeSeedTarget;
-class Gen_002B3190
-{
-private:
-	void bfmeAccept(BfmeSeedTarget *);
-	friend void invokeDozerBaseXfer(Gen_002B3190 *, BfmeSeedTarget *);
-};
-
-static void invokeDozerBaseXfer(Gen_002B3190 *base, BfmeSeedTarget *xfer)
-{
-	base->bfmeAccept(xfer);
-}
+// Retail's base-xfer call at +0x0c goes through ILT 0x00043441 to
+// ?DoXfer@AIUpdateInterface@@MAEXAAVXfer@@@Z (0x00271DB0, matched). The private
+// bfmeAccept stand-in spelled a name nothing defines, which left this unit with
+// an unresolved external; naming the body the ledger already owns binds the same
+// call site. The bridge is declared here because AIUpdateInterface is declared
+// below.
+class AIUpdateInterface;
+static void invokeDozerBaseXfer(AIUpdateInterface *base, Xfer &xfer);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h
 class AIUpdateInterface : public DozerRootBase, public DozerIface1,
@@ -96,9 +93,21 @@ public:
 	virtual ~AIUpdateInterface();
 	virtual void xfer(Xfer *);
 
+protected:
+	// MAEXAAVXfer@@@Z: protected virtual, appended so the slots this body calls
+	// by offset keep their places; the bridge below calls it qualified, which is
+	// what makes retail's direct call to 0x00271DB0 instead of a vtable dispatch.
+	virtual void DoXfer(Xfer &xfer);
+	friend void invokeDozerBaseXfer(AIUpdateInterface *, Xfer &);
+
 private:
 	unsigned char m_pad[0x318];
 };
+
+static void invokeDozerBaseXfer(AIUpdateInterface *base, Xfer &xfer)
+{
+	base->AIUpdateInterface::DoXfer(xfer);
+}
 
 class DozerAIInterface { public: virtual void vslot(); };
 
@@ -174,7 +183,7 @@ public:
 // ?xfer@DozerAIUpdate@@MAEXPAVXfer@@@Z
 void DozerAIUpdate::xfer(Xfer *xfer)
 {
-	invokeDozerBaseXfer(reinterpret_cast<Gen_002B3190 *>(this), reinterpret_cast<BfmeSeedTarget *>(xfer));
+	invokeDozerBaseXfer(static_cast<AIUpdateInterface *>(this), *xfer);
 
 	if (xfer->isLightCRC())
 		return;
