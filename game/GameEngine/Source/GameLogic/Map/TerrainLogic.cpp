@@ -2232,6 +2232,7 @@ void TerrainLogic::changeWaterHeightOverTime( const WaterHandle *water,
 
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/TerrainLogic_setActiveBoundary_Thunk.cpp
 // ?setActiveBoundary@TerrainLogic@@QAEXH@Z present-unmatched
+#if 0 // non-retail Zero Hour copy; retail 0x001A8080 is TerrainLogic_setActiveBoundary_Thunk.cpp
 void TerrainLogic::setActiveBoundary(Int newActiveBoundary)
 {
 	if (newActiveBoundary < 0 || newActiveBoundary >= m_boundaries.size()) {
@@ -2303,6 +2304,11 @@ void TerrainLogic::setActiveBoundary(Int newActiveBoundary)
 
 	TheTacticalView->forceCameraConstraintRecalc();
 }
+#endif
+// Keeps the matched GhostObjectManager::lockGhostObjects COMDAT (row 0x00427440, sourced here) emitted
+// from this TU now that the non-retail setActiveBoundary body above, its only emitter, is disabled.
+void (GhostObjectManager::*g_keepGhostObjectManagerLockGhostObjects)(Bool) =
+	&GhostObjectManager::lockGhostObjects;
 
 // ------------------------------------------------------------------------------------------------
 /** Flatten the terrain beneath a struture. */
