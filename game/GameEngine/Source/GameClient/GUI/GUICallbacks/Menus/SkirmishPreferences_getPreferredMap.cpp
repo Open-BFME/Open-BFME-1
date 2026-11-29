@@ -29,7 +29,11 @@ private:
 	StringBase() : m_data( 0 ) {}
 	StringBase( const T *text );
 	StringBase( const StringBase<T> &other );
-	~StringBase();
+	// Inline, as the canonical StringBase declares it: retail's AsciiString
+	// scope exits call StringBase<char>::releaseBuffer (0x00887940) directly.
+	~StringBase() { releaseBuffer(); }
+	void set( const StringBase<T> &src );
+	void releaseBuffer();
 	StringInlineData<T> *m_data;
 };
 
@@ -44,7 +48,13 @@ public:
 	AsciiString( const AsciiString &other ) : StringBase<char>( other ) {}
 	~AsciiString() {}
 
-	AsciiString &operator=( const AsciiString &other );
+	// Inline forwarder: retail's three assignments (0x0009E470
+	// +0x7b/+0xc9/+0x130) call StringBase<char>::set (0x00887C90) directly.
+	AsciiString &operator=( const AsciiString &other )
+	{
+		StringBase<char>::set( other );
+		return *this;
+	}
 
 	bool isEmpty() const
 	{
