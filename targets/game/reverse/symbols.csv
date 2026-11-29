@@ -87886,7 +87886,6 @@ name,address,notes
 ?rva000652A0@GameLogic@@QBE_NXZ,0x000652A0,CommandXlat witnessed call 0x5b033e; callee ABI inspected; build/gap_005ade0d/PIN_EVIDENCE.md
 ?rva0007C1D0@GameLODManager@@QAEXXZ,0x00023DAD,ILT jmp to body 0x0007C1D0; applyStaticLODLevel 0x0007E9B0+0x55 calls it with ecx=this and no pushed args only for level 5; body uses ecx and ends plain ret so void thiscall no params; copies TheWritableGlobalData into this+0xF0 (m_staticGameLODInfo[5])
 ?rva0007C350@GameLODManager@@QAEXH@Z,0x0003852D,W3DDisplay init calls the retail ILT for GameLODManager body 0x0007C350 with the texture reduction integer
-?rva0007E0F0@GameLODManager@@QAEHXZ,0x0002DE02,W3DDisplay init calls the retail ILT for GameLODManager body 0x0007E0F0 and consumes its returned static LOD level
 ?rva00087A80@Rva00087A80View@@QBEPBV1@XZ,0x000022BB,additive: retail call target of the red row ?rva001CCFC0@Rva001CCFC0Owner@@QAEXABVRva001CCFC0Mask@@@Z
 ?rva00087A80@Rva001D0610Override@@QAEPAXXZ,0x000022BB,additive: retail call target of the red row ?updateObjValuesFromMapProperties@Object@@QAEXPAVDict@@@Z
 ?rva0008ac10@GameMessage@@QAEPAUBfmeSubENE@@PAX@Z,0x0008AC10,direct body pin: neutral opaque type-6 argument ABI with existing BfmeSubENE pointer return; retail ILT 0x00015C1C is E9 to this body; campaign=luna36h-20260907;lane=mesh

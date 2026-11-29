@@ -78,8 +78,12 @@ class Render2DClass {
 public: Render2DClass(); void Set_Coordinate_Range(const RectClass &);
 };
 #include "../../../../GameEngine/Include/Common/Enums/StaticGameLODLevel.h"
+// Retail reaches GameLODManager::findStaticLODLevel (0x0007E0F0, matched) only
+// through the 5-byte ILT 0x0002DE02 (?j_0002de02@@YAXXZ, matched), so the call
+// goes to the thunk rather than to a second, undefined spelling of the body.
+extern void j_0002de02();
 class GameLODManager {
-public: int rva0007E0F0(); bool setStaticLODLevel(StaticGameLODLevel); void rva0007C350(int);
+public: bool setStaticLODLevel(StaticGameLODLevel); void rva0007C350(int);
 };
 extern GameLODManager *TheGameLODManager;
 class W3DShaderManager { public: static void init(); };
@@ -172,8 +176,12 @@ void W3DDisplay::init(void)
     d->slot3c(rvaF<bool>(TheWritableGlobalData,0x29));
     render164 = new Render2DClass;
     if (TheGameLODManager) {
-        if (rvaF<int>(TheGameLODManager,0x16c0)==-1)
-            TheGameLODManager->setStaticLODLevel((StaticGameLODLevel)TheGameLODManager->rva0007E0F0());
+        if (rvaF<int>(TheGameLODManager,0x16c0)==-1) {
+            typedef int (GameLODManager::*LoadCall)();
+            union { void (*raw)(); LoadCall member; } load;
+            load.raw = &j_0002de02;
+            TheGameLODManager->setStaticLODLevel((StaticGameLODLevel)(TheGameLODManager->*load.member)());
+        }
         else {
             int reduction=rvaF<int>(TheWritableGlobalData,0x68);
             if (reduction>0) {
