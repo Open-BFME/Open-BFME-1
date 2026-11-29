@@ -1,188 +1,197 @@
 // ?onEnter@AIMoveToState@@UAE?AW4StateReturnType@@XZ
-// partial score=0.0 date=2026-12-01
-// cl: /DNDEBUG /MD
-// ?onEnter@AIMoveToState@@UAE?AW4StateReturnType@@XZ
-// Retail 0x00173470..0x001735B1 (322 B, both tails are `jmp` to the matched
-// AIInternalMoveToState::onEnter thunk at 0x00021E27).
+// partial score=0.971 date=2026-12-02
+// cl: /DNDEBUG /MD /EHsc
+// readable body of ?onEnter@AIMoveToState@@UAE?AW4StateReturnType@@XZ: game/GameEngine/Source/GameLogic/AI/AIStates.cpp
 //
-// The body is the sibling entry already landed at 0x001737C0
-// (AIMoveToStateSA_onEnter_rva001737C0.cpp) minus its formation tail plus the
-// projectile half-height block: goal-object position, the owner's kind test
-// against KINDOF_PROJECTILE (0x02000000 through the Overridable override
-// chain), GeometryInfo::getMaxHeightAbovePosition 0x0087E000, and the goal
-// position when there is no goal object. The unit keeps its own struct views
-// because the shared header's Object puts m_ai at +0x19C and retail reads
-// +0x204 (same reason the 0x001737C0 sibling has its own TU).
+// Retail 0x00173470..0x001735B2 (322 B).  [BFME 2 donor] Zero Hour's
+// AIMoveToState::onEnter with BFME 1's differences: no RIDER8 debug hook, no
+// formation-speed tail (BFME 1 predates both), and BFME 1's own offsets
+// (machine +0x1C, m_goalPosition +0x24, m_adjustsDestinations +0x4C,
+// owner +0x10, template +0x4, id +0x74, position +0x38, geometry +0xAC,
+// m_ai +0x204, m_kindof +0xC8).
+//
+// Every call retail makes lands on an ILT thunk (0x0000E570 getGoalObject,
+// 0x0001A36B getIgnoredObstacleID, 0x000022BB getFinalOverride,
+// 0x0003A17A _bfmeRetailCritterDesyncLog), so each callee is declared with its
+// real name and bound to the thunk with /alternatename; that keeps both the
+// rel32 fields and the names honest.  The base call at +0x11B is a real tail
+// jump to the matched AIInternalMoveToState::onEnter thunk at 0x00021E27.
+
+#include "../../../Include/Common/ScalarTypes.h"
 
 #include "../../../Include/Common/Enums/StateReturnType.h"
 
-typedef float Real;
+#include "../../../../Libraries/Include/Lib/Coord3D.h"
 
-struct Coord3D
-{
-	Real x;
-	Real y;
-	Real z;
-};
-
+class Object;
+class StateMachine;
 class AIUpdateInterface;
+class ThingTemplate;
+class Overridable;
+class GeometryInfo;
+class CRCParameterCheck;
 
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/System/GeometryInfo.h
 class GeometryInfo
 {
 public:
-	// Matched ?getMaxHeightAbovePosition@GeometryInfo@@QBEMXZ (0x0087E000).
 	Real getMaxHeightAbovePosition() const;
 };
 
-class ThingTemplate;
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h
+class AIUpdateInterface
+{
+public:
+	int getIgnoredObstacleID();
+
+	unsigned char m_aiFields00[0x164];
+};
+
+#pragma comment(linker, "/alternatename:?getIgnoredObstacleID@AIUpdateInterface@@QAEHXZ=?j_0001a36b@@YAXXZ")
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Overridable.h
 class Overridable
 {
 public:
-	virtual void bfmeOverridableUnused();
-	// Matched ?getFinalOverride@Overridable@@QBEPBV1@XZ, reached through retail
-	// ILT 0x000022BB -> 0x00087A80.
-	Overridable *getFinalOverride() const;
+	virtual void slot00();
 
-	Overridable *m_nextOverride;			///< retail this+0x04
+	const Overridable *getFinalOverride() const
+	{
+		if (m_nextOverride)
+			return m_nextOverride->getFinalOverride();
+		return this;
+	}
+
+	Overridable *m_nextOverride;
 };
 
+#pragma comment(linker, "/alternatename:?getFinalOverride@Overridable@@QBEPBV1@XZ=?j_000022bb@@YAXXZ")
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/ThingTemplate.h
 class ThingTemplate : public Overridable
 {
 public:
-	unsigned char m_unreconstructed_008[ 0xc0 ];
-	unsigned int m_kindOf;				///< retail this+0xc8
+	unsigned char m_templateFields08[0xc0];
+	unsigned int m_kindof;
 };
 
-// ?getGoalObject@StateMachine@@QAEPAVObject@@XZ is matched (ILT 0x0000E570 ->
-// 0x000A1490); m_owner +0x10 and m_goalPosition +0x24 are the offsets the
-// matched Rva001737C0 entry reads.
-class Object;
-class StateMachine
-{
-public:
-	Object *getGoalObject();
+// retail KINDOF_PROJECTILE is bit 0x02000000 of ThingTemplate::m_kindof
+#define BFME_KINDOF_PROJECTILE 0x02000000u
 
-	char m_unreconstructed_000[ 0x10 ];
-	Object *m_owner;				///< retail this+0x10
-	char m_unreconstructed_014[ 0x10 ];
-	Coord3D m_goalPosition;				///< retail this+0x24
-
-	Coord3D *getGoalPosition()
-	{
-		return &m_goalPosition;
-	}
-};
-
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Thing.h
+// and .../GameEngine/Include/GameLogic/Object.h -- every offset below is
+// retail-proven by the matched bodies this state machine already has.
 class Object
 {
 public:
-	char m_unreconstructed_000[ 4 ];
-	ThingTemplate *m_template;			///< retail this+0x04
-	char m_unreconstructed_008[ 0x30 ];
-	Coord3D m_position;				///< retail this+0x38
-	char m_unreconstructed_044[ 0x30 ];
-	int m_id;					///< retail this+0x74
-	char m_unreconstructed_078[ 0x34 ];
-	GeometryInfo m_geometry;			///< retail this+0xac
+	AIUpdateInterface *getAI() const
+	{
+		return *(AIUpdateInterface **)((char *)this + 0x204);
+	}
+
+	unsigned int getID() const
+	{
+		return *(unsigned int *)((char *)this + 0x74);
+	}
+
+	Coord3D *getPosition()
+	{
+		return (Coord3D *)((char *)this + 0x38);
+	}
 
 	GeometryInfo *getGeometryInfo()
 	{
 		return (GeometryInfo *)((char *)this + 0xac);
 	}
-	char m_unreconstructed_0b0[ 0x204 - 0xb0 ];
-	AIUpdateInterface *m_ai;			///< retail this+0x204
+
+@@ACCESS@@
 };
 
-class AIUpdateInterface
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/StateMachine.h
+class StateMachine
 {
 public:
-	// Matched ?getIgnoredObstacleID@AIUpdateInterface@@QAEHXZ (ILT 0x0001A36B
-	// -> 0x0026F940).
-	int getIgnoredObstacleID();
+	virtual void slot00();
+
+	Object *getGoalObject();
+	Object *getOwner() { return m_owner; }
+	Coord3D *getGoalPosition() { return &m_goalPosition; }
+
+	unsigned char m_machineFields04[0x0c];
+	Object *m_owner;
+	unsigned char m_machineFields14[0x10];
+	Coord3D m_goalPosition;
 };
 
-// The qualified base call is the matched 0x00021E27 thunk; the derived
-// declaration carries the retail state fields and their measured offsets.
+#pragma comment(linker, "/alternatename:?getGoalObject@StateMachine@@QAEPAVObject@@XZ=?j_0000e570@@YAXXZ")
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIStateMachine.h
 class AIInternalMoveToState
 {
 public:
 	virtual StateReturnType onEnter();
+
+	Object *getMachineOwner() { return m_machine->getOwner(); }
+	Object *getMachineGoalObject() { return m_machine->getGoalObject(); }
+	Coord3D *getMachineGoalPosition() { return m_machine->getGoalPosition(); }
+	void setAdjustsDestination(Bool value) { m_adjustDestinations = value; }
+
+	unsigned char m_stateFields04[0x18];
+	StateMachine *m_machine;
+	unsigned char m_stateFields20[4];
+	Coord3D m_goalPosition;
+	unsigned char m_stateFields30[0x1c];
+	Bool m_adjustDestinations;
 };
 
 class AIMoveToState : public AIInternalMoveToState
 {
-	char m_unreconstructed_004[ 0x18 ];
-	StateMachine *m_machine;			///< retail this+0x1c
-	char m_unreconstructed_020[ 4 ];
-	Coord3D m_goalPosition;				///< retail this+0x24
-	char m_unreconstructed_030[ 0x1c ];
-	unsigned char m_adjustDestinations;		///< retail this+0x4c
-
 public:
 	virtual StateReturnType onEnter();
 };
 
-// Retail 0x012F0239 is ?Glo012F0239@@3_NA and 0x012ED4FC is
-// ?TheCRCParameterCheck@@3PAVCRCParameterCheck@@A (data_rows.csv).
+// The debug-report hook BFME wraps its state logging in: a global enable byte,
+// a context pointer, and the report call reached through its ILT thunk.
 extern bool Glo012F0239;
-#define g_012F0239 ( *(unsigned char *)&Glo012F0239 )
-class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
-#define g_012ED4FC ( (void *)TheCRCParameterCheck )
-// The existing 215-byte logger body at 0x00065C80, the retail 0x0003A17A ILT
-// target; cdecl varargs ABI shared with the matched AIDock callers.
-extern "C" void __cdecl bfmeRetailCritterDesyncLog(void *, const char *, ...);
+extern void j_0003a17a(void);
 
-// 0x0107533C, the multiplier retail applies to the goal's half height
-// (?g_bfmeK1253@@3MB in symbols.csv).
-extern const Real g_bfmeK1253;
+typedef void (__cdecl *DebugLogFunction)(void *, const char *);
 
+// ?onEnter@AIMoveToState@@UAE?AW4StateReturnType@@XZ
 StateReturnType AIMoveToState::onEnter()
 {
-	AIUpdateInterface *ai;
-	StateMachine *machine;
-
-	if (g_012F0239 && g_012ED4FC)
-		bfmeRetailCritterDesyncLog(g_012ED4FC,
+	if (Glo012F0239 && TheCRCParameterCheck)
+		((DebugLogFunction)j_0003a17a)(TheCRCParameterCheck,
 			"CritterDesync: setAdjustDestination(TRUE) 4");
 
-	m_adjustDestinations = 1;
-	ai = m_machine->m_owner->m_ai;
-	if (m_machine->getGoalObject() && ai)
+	setAdjustsDestination(true);
+
+	AIUpdateInterface *ai = getMachineOwner()->getAI();
+	if (getMachineGoalObject())
 	{
-		int goalID = m_machine->getGoalObject()->m_id;
-		if (goalID == ai->getIgnoredObstacleID())
+		if (ai && getMachineGoalObject()->getID() == ai->getIgnoredObstacleID())
 		{
-			if (g_012F0239 && g_012ED4FC)
-				bfmeRetailCritterDesyncLog(g_012ED4FC,
+			if (Glo012F0239 && TheCRCParameterCheck)
+				((DebugLogFunction)j_0003a17a)(TheCRCParameterCheck,
 					"CritterDesync: setAdjustDestination(FALSE) 5");
-			m_adjustDestinations = 0;
+			setAdjustsDestination(false);
 		}
 	}
 
-	if (m_machine->getGoalObject())
+	if (getMachineGoalObject())
 	{
-		machine = m_machine;
-		m_goalPosition = machine->getGoalObject()->m_position;
-		ThingTemplate *tmpl = (ThingTemplate *)machine->m_owner->m_template;
-		if (tmpl != 0 && tmpl->m_nextOverride != 0)
-			tmpl = (ThingTemplate *)tmpl->m_nextOverride->getFinalOverride();
-		if (tmpl->m_kindOf & 0x02000000)
+		m_goalPosition = *getMachineGoalObject()->getPosition();
+		if (getMachineOwner()->isKindOf(BFME_KINDOF_PROJECTILE))
 		{
-			Real halfHeight = machine->getGoalObject()->
-				getGeometryInfo()->getMaxHeightAbovePosition() *
-				g_bfmeK1253;
+			Real halfHeight =
+				getMachineGoalObject()->getGeometryInfo()->getMaxHeightAbovePosition() / 2.0f;
 			m_goalPosition.z += halfHeight;
-			if (machine->getGoalObject()->m_position.z <
-				m_goalPosition.z)
+			if (getMachineGoalObject()->getPosition()->z < m_goalPosition.z)
 				m_goalPosition.z += halfHeight;
 		}
 	}
-	else
-	{
-		Coord3D *goalPosition = m_machine->getGoalPosition();
-		m_goalPosition = *goalPosition;
-	}
+@@ELSE@@
 
 	return AIInternalMoveToState::onEnter();
 }
