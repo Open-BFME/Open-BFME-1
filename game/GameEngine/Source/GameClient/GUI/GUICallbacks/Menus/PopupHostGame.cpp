@@ -157,12 +157,12 @@ static NameKeyType checkBoxLimitArmiesID = NAMEKEY_INVALID;
 static NameKeyType checkBoxUseStatsID = NAMEKEY_INVALID;
 
 static GameWindow *parentPopup = NULL;
-static GameWindow *textEntryGameName = NULL;
+GameWindow *textEntryGameName = NULL;
 extern GameWindow *buttonCreateGame;
-static GameWindow *checkBoxAllowObservers = NULL;
+GameWindow *checkBoxAllowObservers = NULL;
 extern GameWindow *textEntryGameDescription;
 static GameWindow *buttonCancel = NULL;
-static GameWindow *comboBoxLadderName = NULL;
+GameWindow *comboBoxLadderName = NULL;
 static GameWindow *textEntryLadderPassword = NULL;
 static GameWindow *textEntryGamePassword = NULL;
 static GameWindow *checkBoxLimitArmies = NULL;
