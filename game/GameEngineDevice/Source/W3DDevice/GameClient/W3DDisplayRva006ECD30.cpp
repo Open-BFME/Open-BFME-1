@@ -70,9 +70,9 @@ public:
 	virtual const Rva006ECD30TextureRef &slot24();
 
 	unsigned char m_unmodelled04[8];
-	Int m_0c;
+	Int m_textureSize;
 	Int m_10;
-	Int m_14;
+	Int m_UVCoords;
 	Int m_18;
 	Int m_1c;
 	Real m_20;
@@ -170,8 +170,8 @@ void W3DDisplay::rva006ECD30(Image *image, Real startX, Real startY,
 
 	RectClass uv(textureScale, textureScale,
 		(image->slot18() ?
-			(Real)(UnsignedInt)image->m_0c /
-				(Real)(UnsignedInt)image->m_14 : g_rva01075350) -
+			(Real)(UnsignedInt)image->m_textureSize /
+				(Real)(UnsignedInt)image->m_UVCoords : g_rva01075350) -
 			textureScale,
 		imageRatio - textureScale);
 

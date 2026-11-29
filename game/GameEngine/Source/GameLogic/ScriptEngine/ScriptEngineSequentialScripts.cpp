@@ -236,7 +236,7 @@ public:
 	Player *getControllingPlayer() const;
 	const AsciiString &getName() const { return m_name; }
 	AIUpdateInterface *getAIUpdateInterface() { return m_ai; }
-	Bool isEffectivelyDead() const { return (m_status344 & 1) != 0; }
+	Bool isEffectivelyDead() const { return (m_privateStatus & 1) != 0; }
 
 private:
 	unsigned char m_unmodelled000[0x84];
@@ -244,7 +244,7 @@ private:
 	unsigned char m_unmodelled088[0x17c];
 	AIUpdateInterface *m_ai;
 	unsigned char m_unmodelled208[0x13c];
-	unsigned char m_status344;
+	unsigned char m_privateStatus;
 };
 
 class AIGroup

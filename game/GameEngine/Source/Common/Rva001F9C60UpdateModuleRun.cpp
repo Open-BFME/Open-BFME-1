@@ -31,7 +31,7 @@ class Drawable;
 class ProjectileUpdateInterface;
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
-// (m_field74 and m_ai@0x204 witnessed here; getDrawable at slot 10 per
+// (m_id and m_ai@0x204 witnessed here; getDrawable at slot 10 per
 // Rva00419E40DrawablePredicate.cpp and siblings)
 class Object
 {
@@ -51,7 +51,7 @@ public:
 	ProjectileUpdateInterface *getProjectileUpdateInterface() const;
 
 	unsigned char m_unmodelled_004[0x74 - 4];
-	void *m_field74;
+	void *m_id;
 	unsigned char m_unmodelled_078[0x204 - 0x78];
 	void *m_ai;
 };
@@ -160,6 +160,6 @@ void Rva001F9C60UpdateModule::run(void)
 	{
 		ProjectileUpdateInterface *pui = obj->getProjectileUpdateInterface();
 		if (pui != 0)
-			pui->puiSlot2(obj->m_field74);
+			pui->puiSlot2(obj->m_id);
 	}
 }

@@ -280,7 +280,7 @@ public:
 	{
 		return (m_disabledMask & (1 << type)) != 0;
 	}
-	bool isAirborneTarget(void) const { return (m_status90 & 0x40) != 0; }
+	bool isAirborneTarget(void) const { return (m_status & 0x40) != 0; }
 	ContainModuleInterface *getContain(void) { return m_contain; }
 	float getBoundingCircleRadius(void) const
 	{
@@ -295,7 +295,7 @@ public:
 	unsigned char m_unreconstructed_08[0x38 - 0x08];
 	Coord3D m_position;					// +0x38
 	unsigned char m_unreconstructed_44[0x90 - 0x44];
-	unsigned char m_status90;				// +0x90
+	unsigned char m_status;				// +0x90
 	unsigned char m_unreconstructed_91[0x1A4 - 0x91];
 	volatile unsigned char m_disabledMask;				// +0x1A4
 	unsigned char m_unreconstructed_1A5[0x1FC - 0x1A5];
