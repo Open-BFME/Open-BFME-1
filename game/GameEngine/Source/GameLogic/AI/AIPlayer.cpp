@@ -143,6 +143,7 @@ static inline BuildListInfo *bfmeBuildListNext(BuildListInfo *b) { return *(Buil
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // ??0AIPlayer@@QAE@PAVPlayer@@@Z present-unmatched
+#if 0 // non-retail Zero Hour copy; retail 0x00160D20 is BfmeConv2070.cpp
 AIPlayer::AIPlayer( Player *p ) :
 m_player(p),
 m_buildDelay(0), 
@@ -172,6 +173,25 @@ m_curWarehouseID(INVALID_ID)
 	m_baseCenterSet = false;
 	m_difficulty = TheScriptEngine->getGlobalDifficulty(); 
 	m_teamSeconds = TheAI->getAiData()->m_teamSeconds;
+}
+#endif
+// Keeps the matched AIPlayer::getAiEnemy row (0x006CF680, 3 B) emitted from this TU: that
+// inline virtual's COMDAT was reached only through the vftable the disabled constructor
+// above emitted here, and a pointer-to-member of a virtual names the slot, not the body,
+// so force the out-of-line body with a qualified call.
+// A derived class's vftable is the only construct that odr-uses AIPlayer's inline
+// virtuals here and so emits their out-of-line bodies.
+class BfmeAIPlayerVftableKeeper : public AIPlayer
+{
+public:
+	BfmeAIPlayerVftableKeeper(Player *p) : AIPlayer(p) {}
+};
+// External linkage on purpose: a static keeper is removed as unreferenced, and this
+// one's derived vftable is what emits AIPlayer's inline virtual bodies.
+void bfmeKeepAIPlayerVftable(Player *p)
+{
+	BfmeAIPlayerVftableKeeper keeper(p);
+	(void)keeper.getAiEnemy();
 }
 
 // ------------------------------------------------------------------------------------------------
