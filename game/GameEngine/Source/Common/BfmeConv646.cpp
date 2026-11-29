@@ -18,7 +18,7 @@ public:
 	virtual void bfmeWriteVCTC(void *what);
 };
 
-class ObjectIsMobileBody
+class Object
 {
 public:
 	bool isMobile() const;
@@ -29,7 +29,7 @@ class BfmeThingCTC
 public:
 	void bfmeGoCTC(void *one, void *two);
 	unsigned char m_bfmeHead[8];
-	ObjectIsMobileBody *m_bfmeSub;
+	Object *m_bfmeSub;
 	unsigned char m_bfmeGap[0x24];
 	BfmeOutCTC *m_bfmeOut;
 	unsigned char m_bfmeGap2[0x14];

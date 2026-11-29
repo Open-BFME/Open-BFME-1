@@ -7,7 +7,7 @@
 
 #include "../../../../../Include/Common/ScalarTypes.h"
 
-class ObjectIsMobileBody
+class Object
 {
 public:
 	bool isMobile() const;
@@ -61,7 +61,7 @@ public:
 
 private:
 	unsigned char m_unreconstructed000[8];
-	ObjectIsMobileBody *m_object;
+	Object *m_object;
 	unsigned char m_unreconstructed00c[0x24];
 	StateMachine_2BC5D0 *m_sink;
 	unsigned char m_unreconstructed034[0x42c];

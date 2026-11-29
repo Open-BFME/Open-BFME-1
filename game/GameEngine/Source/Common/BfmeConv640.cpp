@@ -18,7 +18,7 @@ public:
 	virtual void bfmeWriteVCSE(void *what);
 };
 
-class ObjectIsMobileBody
+class Object
 {
 public:
 	bool isMobile() const;
@@ -28,7 +28,7 @@ class BfmeThingCSE
 {
 public:
 	unsigned char m_bfmeHead[8];
-	ObjectIsMobileBody *m_bfmeSub;
+	Object *m_bfmeSub;
 	unsigned char m_bfmeGap[0x24];
 	BfmeOutCSE *m_bfmeOut;
 	unsigned char m_bfmeGap2[0x14];

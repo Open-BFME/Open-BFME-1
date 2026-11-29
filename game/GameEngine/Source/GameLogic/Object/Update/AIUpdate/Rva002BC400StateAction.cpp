@@ -12,7 +12,7 @@ public:
 };
 
 // Object's mobility test (0x001C9270), under its ledger name.
-class ObjectIsMobileBody
+class Object
 {
 public:
 	bool isMobile() const;
@@ -69,7 +69,7 @@ private:
 
 void Rva002BC400StateAction::run(void *first, unsigned char second, void *third)
 {
-	if ((m_object->m_flags344 & 1) == 0 && ((const ObjectIsMobileBody *)m_object)->isMobile())
+	if ((m_object->m_flags344 & 1) == 0 && ((const Object *)m_object)->isMobile())
 	{
 		m_sink->beginAction();
 		m_sink->setGoalWaypoint((const Waypoint *)first);

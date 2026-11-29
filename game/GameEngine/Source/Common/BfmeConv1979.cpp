@@ -1,6 +1,6 @@
 class BfmeAESR;
 
-class ObjectIsMobileBody
+class Object
 {
 public:
 	bool isMobile() const;
@@ -42,7 +42,7 @@ public:
 	void bfmeStartESR(BfmeAESR *a, int value);
 
 	unsigned char m_bfmeHeadESR[8];
-	ObjectIsMobileBody *m_bfme08ESR;
+	Object *m_bfme08ESR;
 	unsigned char m_bfmeMid1ESR[0x24];
 	BfmeTargetESR *m_bfme30ESR;
 	unsigned char m_bfmeMid2ESR[0x14];

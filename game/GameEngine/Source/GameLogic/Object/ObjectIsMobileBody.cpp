@@ -1,4 +1,19 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
+//
+// ?isMobile@Object@@QBE_NXZ -- retail 0x001C9270, 118 bytes.
+//
+// Identity: tools/ilt_oracle.py check '?isMobile@Object@@QBE_NXZ' 0x001C9270
+// reports CONFIRMED (exact, p_false=8.48e-04): the incremental-link slot that
+// carries the decorated name thunks to this body.  Object.cpp's Zero Hour copy
+// of isMobile is a different, shorter body, so this TU carries the retail shape
+// as a TU-local `Object` view (m_template +0x04, m_status +0x94,
+// m_disabledFlags +0x1a4 -- all read off the retail body); the same private
+// per-unit view practice as the other Object callers in this tree.
+//
+// Three retail clauses: KINDOF_IMMOBILE (final template data byte +0xc8 bit 2),
+// the isDisabled() DISABLED_HELD exception (13-bit mask at +0x1a4), and the
+// BFME-only clause at +0xd0 bit 0x10000000 paired with object status
+// 0x04000000.  Object.cpp no longer defines a wrong isMobile under this name.
 
 #include "../../../Include/Common/ScalarTypes/Bool.h"
 typedef unsigned char Byte;
@@ -23,7 +38,7 @@ public:
 	UnsignedInt m_bits;
 };
 
-class ObjectIsMobileBody
+class Object
 {
 public:
 	Bool isMobile() const;
@@ -39,8 +54,10 @@ private:
 	BitFlags<13> m_disabledFlags;
 };
 
-// ?finalTemplateData@ObjectIsMobileBody@@ absent-from-retail
-const Byte *ObjectIsMobileBody::finalTemplateData() const
+// The final override in the template chain owns the KindOf bits.  Inlined at
+// both call sites in isMobile, which is why retail expands the walk twice.
+// ?finalTemplateData@Object@@ absent-from-retail
+const Byte *Object::finalTemplateData() const
 {
 	const Overridable *value = m_template;
 	if (value != 0 && value->m_next != 0)
@@ -48,7 +65,7 @@ const Byte *ObjectIsMobileBody::finalTemplateData() const
 	return reinterpret_cast<const Byte *>(value);
 }
 
-Bool ObjectIsMobileBody::isMobile() const
+Bool Object::isMobile() const
 {
 	const Byte *templateData = finalTemplateData();
 	if ((templateData[0xc8] & 4) != 0)

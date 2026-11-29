@@ -29,14 +29,10 @@
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 class AIUpdateInterface;
 
-// Object's mobility test (0x001C9270, via ILT 0x00017607), under its ledger name.
-class ObjectIsMobileBody {
-public:
-    bool isMobile() const;
-};
-
+// Object's mobility test is retail 0x001C9270 (via ILT 0x00017607).
 class Object {
 public:
+    bool isMobile() const;
     bool isDisabledByType(int type) const { return (m_disabledMask & (1 << type)) != 0; }
     AIUpdateInterface *getAIUpdateInterface() { return m_ai; }
     const Coord3D *getPosition() const { return &m_position; }
@@ -71,7 +67,7 @@ bool AIGroup::getCenter( Coord3D *center )
 		{
 			continue; // don't bother counting riders in the center calculation.
 		}
-		if (!((const ObjectIsMobileBody *)*i)->isMobile()) continue;
+		if (!static_cast<const Object *>(*i)->isMobile()) continue;
  AIUpdateInterface *ai = (*i)->getAIUpdateInterface();
 		if (ai)
 		{

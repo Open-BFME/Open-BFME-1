@@ -4451,6 +4451,11 @@ public:
 	BFMEMoveAwayObject *m_horde;				///< retail this+0x214
 };
 
+// Declaration-only view retained for this unit's local-label numbering: deleting
+// it renumbers the $L funclet labels the EH pin at 0x00C102B0 names
+// (eh_state_pins then reports that row stale, and the repin it derives is absent
+// from the object). The isMobile call below goes through the real Object class,
+// whose ?isMobile@Object@@QBE_NXZ is retail 0x001C9270.
 class ObjectIsMobileBody
 {
 public:
@@ -4567,7 +4572,7 @@ void AIUpdateInterface::privateMoveAwayFromUnit( Object *unit, CommandSourceType
 
 	// the dead don't listen very well
 	if (fields->m_isAiDead ||
-		!reinterpret_cast<const ObjectIsMobileBody *>( fields->m_object )->isMobile() ||
+		!(static_cast<const Object *>( fields->m_object ))->isMobile() ||
 		!reinterpret_cast<const BFMEMoveAwayAI *>( this )->isAllowedToMoveAwayFromUnit())
 	{
 		return;

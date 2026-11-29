@@ -2504,17 +2504,12 @@ Module* Object::findModule(NameKeyType key) const
 /**
  * Returns true if object is currently able to move.
  */
-// ?isMobile@Object@@QBE_NXZ present-unmatched
-Bool Object::isMobile() const
-{
-	if (isKindOf(KINDOF_IMMOBILE))
-		return false;
-
-	if( isDisabled() )
-		return false;
-
-	return true;
-}
+// ?isMobile@Object@@QBE_NXZ is not this unit's Zero Hour copy: retail 0x001C9270
+// is the BFME shape (a third clause pairs final-template-data +0xd0 bit
+// 0x10000000 with object status 0x04000000), which
+// game/GameEngine/Source/GameLogic/Object/ObjectIsMobileBody.cpp carries as a
+// TU-local Object view. Defining the Zero Hour body here shadowed that
+// retail-equal copy in the link (link_check wrong_selected; ILT-confirmed name).
 
 //-------------------------------------------------------------------------------------------------
 // ?scoreTheKill@Object@@QAEXPBV1@@Z present-unmatched

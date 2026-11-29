@@ -23,13 +23,13 @@ public:
 	virtual void bfmeWriteVCTA(void *what);
 };
 
-class ObjectIsMobileBody;
+class Object;
 
 class BfmeThingCTA
 {
 public:
 	unsigned char m_bfmeHead[8];
-	ObjectIsMobileBody *m_bfmeSub;
+	Object *m_bfmeSub;
 	unsigned char m_bfmeGap[0x24];
 	BfmeOutCTA *m_bfmeOut;
 	unsigned char m_bfmeGap2[0x14];
@@ -37,7 +37,7 @@ public:
 	void bfmeGoCTA(void *one, void *two);
 };
 
-class ObjectIsMobileBody
+class Object
 {
 public:
 	bool isMobile() const;

@@ -43,15 +43,11 @@ public:
 	Bool isKindOf( KindOfType t ) const;
 };
 
-// Object's mobility test (0x001C9270), under its ledger name.
-class ObjectIsMobileBody
+// Object's mobility test is 0x001C9270, the ledger's ?isMobile@Object@@QBE_NXZ.
+class Object : public Thing
 {
 public:
 	Bool isMobile() const;
-};
-
-class Object : public Thing
-{
 };
 
 // Drawable+0xFC is m_object.
@@ -164,7 +160,7 @@ void InGameUI::createMoveHint( const GameMessage *msg )
 				return;
 
 			//Don't allow move hints to be created if our selected object can't move!
-			if( !((const ObjectIsMobileBody *)obj)->isMobile() )
+			if( !(static_cast<const Object *>(obj))->isMobile() )
 				return;
 		}
 	}

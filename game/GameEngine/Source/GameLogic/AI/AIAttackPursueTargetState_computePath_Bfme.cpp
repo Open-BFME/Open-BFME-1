@@ -62,16 +62,10 @@ static inline PlayerType getPlayerType(const Player *player)
 	return player->m_playerType;
 }
 
-// Retail ILT17607 targets the matched const-bool body at 0x001C9270.
-class ObjectIsMobileBody
-{
-public:
-	Bool isMobile() const;
-};
-
 class Object : public Thing
 {
 public:
+	Bool isMobile() const;               // retail 0x001C9270 (ILT17607)
 	Weapon *getCurrentWeapon(WeaponSlotType *wslot = 0);
 	Player *getControllingPlayer() const;
 	Bool crushPolicy(Object *otherObject, CrushSquishTestType test) const;
@@ -296,7 +290,7 @@ Bool AIAttackPursueTargetState::computePath()
 	CRCDEBUG_LOG("CritterDesync: ComputePath12");
 
 	Bool forceRepath = false;
-	if (reinterpret_cast<const ObjectIsMobileBody *>(m_machine->m_owner)->isMobile() == false)
+	if (static_cast<const Object *>(m_machine->m_owner)->isMobile() == false)
 		return false;
 
 	AIUpdateInterface *ai = m_machine->m_owner->m_ai;
