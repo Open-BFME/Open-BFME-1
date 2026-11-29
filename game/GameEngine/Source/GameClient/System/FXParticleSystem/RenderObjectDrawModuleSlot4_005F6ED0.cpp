@@ -62,7 +62,9 @@ public:
     virtual float slot18(float, float, Coord3D *) const;
 };
 extern TerrainLogic *TheTerrainLogic;
-extern const float Rva0109BF40ZeroRange;
+// Retail VA 0x0109BF40 holds 0x38D1B717 = 0.0001f; dir32_addresses.csv places
+// this name there and both users compare scale against it.
+extern const float Rva0109BF40ZeroRange = 0.0001f;
 
 extern "C" Matrix4 *__stdcall D3DXMatrixRotationX(Matrix4 *, float);
 extern "C" Matrix4 *__stdcall D3DXMatrixRotationY(Matrix4 *, float);

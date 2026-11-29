@@ -54,7 +54,7 @@ extern float g_bfmeScaleBC;
 extern float g_bfmeDefaultBU;
 
 extern const float g_01076C24;
-extern const float g_bfmeDisplayTwoPi;
+extern const float g_bfmeDisplayTwoPi = 6.28318548f;
 
 extern "C" __declspec(dllimport) double __cdecl ceil(double value);
 extern "C" double __cdecl sin(double value);

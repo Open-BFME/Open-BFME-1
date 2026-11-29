@@ -71,7 +71,7 @@ inline bool operator==(const AsciiString &left, const AsciiString &right)
 	return left.compare(right) == 0;
 }
 
-extern const Real LOGICFRAMES_PER_MSEC_REAL;
+extern const Real LOGICFRAMES_PER_MSEC_REAL = 0.00499999989f;
 
 class AudioEventRTS
 {

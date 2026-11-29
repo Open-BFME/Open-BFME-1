@@ -1,6 +1,6 @@
 extern const float g_rva01075350;
 extern volatile float g_rva001B59ScaleConstant;
-extern const float g_bfmeFallbackET;
+extern const float g_bfmeFallbackET = 99999.0f;
 
 class BfmeCfgET
 {

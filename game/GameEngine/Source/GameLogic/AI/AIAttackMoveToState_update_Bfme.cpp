@@ -66,7 +66,7 @@ public:
 };
 extern GameLogic *TheGameLogic;
 
-extern const float g_bfmeAttackMoveThreshold001885B0;
+extern const float g_bfmeAttackMoveThreshold001885B0 = 6400.0f;
 
 class AIMoveToState {
 public:

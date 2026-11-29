@@ -4,7 +4,7 @@
 #include "../../../../../../GameEngine/Include/Common/ScalarTypes.h"
 
 extern "C" __declspec(dllimport) double __cdecl ceil(double value);
-extern const Real g_bfmeScaleGI;
+extern const Real g_bfmeScaleGI = 200.0f;
 
 class BfmePrimaryGI
 {

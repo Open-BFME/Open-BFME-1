@@ -1,7 +1,7 @@
 // Retail RVA 0x005EF4B0: 132 bytes of code/alignment and a 24-byte switch table.
 // The receiver identity is unproven; offsets and address provenance are retained.
 extern const float Rva00064680NegativeScale; // Retail VA 0x01075354.
-extern const float Rva01113520;
+extern const float Rva01113520 = 0.970000029f;
 
 class Rva005EF4B0PredicateClass {
 public:
