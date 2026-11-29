@@ -503,7 +503,7 @@ typedef char ThreadSize[sizeof(PeerThreadClass)==0x3ec?1:-1];
 extern int isThreadHosting;
 static unsigned s_lastStateChangedHeartbeat;
 static bool s_wantStateChangedHeartbeat;
-extern unsigned s_heartbeatInterval;
+unsigned s_heartbeatInterval = 10000;
 static SOCKET qr2Sock=INVALID_SOCKET;
 extern unsigned localIP;
 std::string WideCharStringToMultiByte(const wchar_t*);
