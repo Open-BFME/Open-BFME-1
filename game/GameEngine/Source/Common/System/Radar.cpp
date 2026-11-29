@@ -266,6 +266,7 @@ RadarObject::RadarObject( void )
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/RadarObject_isTemporarilyHidden.cpp
 // ?isTemporarilyHidden@RadarObject@@QBE_NXZ present-unmatched
+#if 0 // non-retail Zero Hour copy; retail 0x00106B90 is RadarObjectList.cpp
 Bool RadarObject::isTemporarilyHidden() const
 {
 	Drawable* draw = m_object->getDrawable();
@@ -274,6 +275,11 @@ Bool RadarObject::isTemporarilyHidden() const
 
 	return false;
 }
+#endif
+// Keeps the matched Drawable::getStealthLook COMDAT (?dup_000c8b60, ?dup_003bc620,
+// ?dup_006c54e0 and ?dup_006d75e0, sourced from this TU) emitted now that the
+// non-retail body above, its only caller here, is disabled.
+StealthLookType (Drawable::*g_keepDrawableGetStealthLook)() const = &Drawable::getStealthLook;
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */
