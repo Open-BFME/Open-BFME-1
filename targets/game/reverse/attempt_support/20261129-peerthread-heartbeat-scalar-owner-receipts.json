@@ -1,0 +1,40 @@
+{
+  "task_category": "one PeerThread heartbeat scalar physical data owner",
+  "source": "game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThread_ThreadFunction.cpp",
+  "source_sha256": "3d3231172c06fb92037d58c7d685fbb369982e6aafa42463d936e641174d97c6",
+  "source_code_modified": true,
+  "source_tasks_completed": 0,
+  "data_owner_tasks_completed": 1,
+  "new_static_data_bytes": 4,
+  "new_data_rows": 1,
+  "actual_new_emitted_storage_bytes": 4,
+  "new_cpp_exact_bytes": 0,
+  "new_function_rows": 0,
+  "new_linked_bytes_credited": 0,
+  "normal_data_admission_pass": true,
+  "normal_rows_passed": 2,
+  "retained_existing_row_bytes": 5397,
+  "native_sizeof": 4,
+  "allocation_extent": 4,
+  "runtime_nodes_before_after": [
+    936,
+    936
+  ],
+  "old_runtime_nodes_exact": 935,
+  "new_undefined": [],
+  "precommit_scope_only": true,
+  "final_posthook_diagnostics": "W:\\OpenBFME\\diagnostics\\one-per-project-20261129-1518\\bfme1",
+  "evidence": {
+    "ORIGINAL-ACCESS-CHAIN.json": "2a449d79a660e82564b5682c652111e8ec8b42359c8a58591e0d78988ef64230",
+    "ORIGINAL-IMAGE-AND-CONTEXT.json": "1d6f49ccbf0542e6952315f13416cceabb7c83cd84cb0fc10cb2bc3b91ee747f",
+    "original-callees.log": "99186de4c0575a72e2972500f859ab0342db8cc6ad4f5c8604b7f808375f0140",
+    "add-data.log": "35231682e9622963d5d69dec84998b92e9b05a7494ffe8845485f53950ae5fe6",
+    "normal-control.log": "07d1f53ed3f3044ee1a483c417f2768bd440ea00bb491e0c276db654050537c1",
+    "normal-candidate.log": "8a295ddb6c76fd45287df32c44d1be205e33c5c4d793b89839395dba0bb6a6db",
+    "NATIVE-PREVIEW-before.json": "4a780df43a4d7be9416cb9a0aa031d3be6781b0bc5374f93d5283839b568817a",
+    "WHOLE-OBJECT-PROOF-precommit.json": "87e44ab2962df56d4ee1d799d74178729db9afc3f184383f4fe657a869e0378d",
+    "ACTUAL-NATIVE-ROWS-precommit.json": "974d1bb2beaec22dbb849b48326ed4688d9dcf93c452fe81a0c496783254441d",
+    "CONTROL-RUNTIME-GRAPH-precommit.json": "363da50ba9cad92022e09abeb81cc5507204b2465fb7228e3cb4bc4b3921d310",
+    "CANDIDATE-RUNTIME-GRAPH-precommit.json": "69e99b12e814d9e402aa3b18bfad38f933b654cc9eea9d8343c9e2fee7e20282"
+  }
+}
