@@ -98,7 +98,16 @@ public:
 	void rva001F1370( int value, CommandSourceType commandSource );
 };
 
-void AICommandInterface::aiMoveToPosition( const Coord3D *position, CommandSourceType commandSource )
+// Six other units compile their own copy of this body from TU-local
+// AICommandInterface views, all with the same reloc-masked COMDAT digest; a strong
+// definition beside retail-identical pick-any copies is a duplicate the link
+// rejects, and the first copy in link order (ScriptActions.obj) is not the owner,
+// so link_queue #3 reported the kept definition as not retail's while six commands
+// stayed unlinked. Spelling the owner's copy inline too makes every definition a
+// COMDAT. Dropping the consumers' copies instead is not an option: their visible
+// body is what makes ScriptActions::doNamedMoveToWaypoint schedule retail's
+// load-three-then-store-three block.
+inline __declspec(noinline) void AICommandInterface::aiMoveToPosition( const Coord3D *position, CommandSourceType commandSource )
 {
 	AICommandParms parms( AICMD_MOVE_TO_POSITION, commandSource );
 	parms.m_pos = *position;
@@ -152,4 +161,12 @@ void AICommandInterface::rva001F1370( int value, CommandSourceType commandSource
 	AICommandParms parms( AICMD_RVA001F1370, commandSource );
 	parms.m_intValue = value;
 	aiDoCommand( &parms );
+}
+
+// An inline body is emitted only where something references it; this keeper is what
+// keeps the row's copy in this object (external linkage so it is not dropped).
+void bfmeKeepAiMoveToPosition(AICommandInterface *commandInterface, const Coord3D *position,
+	CommandSourceType commandSource)
+{
+	commandInterface->aiMoveToPosition(position, commandSource);
 }
