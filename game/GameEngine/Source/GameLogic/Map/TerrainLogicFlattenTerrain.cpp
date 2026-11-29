@@ -25,12 +25,10 @@ public:
   (this->*call.member)(geometry,angle,position);
  }
  ~FootprintIterator001A1460() {typedef void (__fastcall *Call)(void*);((Call)j_000309f4)(this);}
- bool next(Coord2D *position) {
-  typedef bool (FootprintIterator001A1460::*Call)(Coord2D*);
-  union {void (*raw)();Call member;} call;
-  call.raw=j_0003ed60;
-  return (this->*call.member)(position);
- }
+ // Retail defines next (312 B at 0x001A12D0) in FootprintIterator001A1460.cpp;
+ // this TU only needs the retail call to the ILT 0x0003ED60, so it spells the
+ // member-pointer call at each site instead of emitting a second definition.
+ bool next(Coord2D *position);
  void reset() {typedef void (__fastcall *Call)(void*);((Call)j_0002efc3)(this);}
 };
 class TerrainLogic {
@@ -113,7 +111,10 @@ void TerrainLogic::flattenTerrain(Object *object) {
  float totalHeight=0;
  int count=0;
  Coord2D point;
- while(iterator.next(&point)) {
+ typedef bool (FootprintIterator001A1460::*NextCall)(Coord2D*);
+ union {void (*raw)();NextCall member;} step;
+ step.raw=j_0003ed60;
+ while((iterator.*step.member)(&point)) {
   totalHeight+=getGroundHeight(point.x,point.y);
   ++count;
  }
@@ -123,7 +124,7 @@ void TerrainLogic::flattenTerrain(Object *object) {
  int center=fast_float2long_round((float)floor(TheTerrainLogic->getGroundHeight(position.x,position.y)*25.6f));
  if(height>center)height=center;
  iterator.reset();
- while(iterator.next(&point)) {
+ while((iterator.*step.member)(&point)) {
   ICoord2D grid;
   grid.x=(int)point.x;grid.y=(int)point.y;
   ((TerrainVisual001AE610 *)TheTerrainVisual)->setRawMapHeight(&grid,height);

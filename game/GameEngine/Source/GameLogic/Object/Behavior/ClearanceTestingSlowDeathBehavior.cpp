@@ -123,13 +123,10 @@ class FootprintIterator001A1460
 public:
 	FootprintIterator001A1460(const GeometryInfo &geometry, Real angle, const Coord3D *position);
 
-	Bool next(Coord2D *cell)
-	{
-		typedef Bool (FootprintIterator001A1460::*Call)(Coord2D *);
-		union { void (*raw)(); Call call; } u;
-		u.raw = &j_0003ed60;
-		return (this->*u.call)(cell);
-	}
+	// Retail defines next (312 B at 0x001A12D0) in FootprintIterator001A1460.cpp;
+	// this TU only needs the retail call to the ILT 0x0003ED60, so it spells the
+	// member-pointer call at the site instead of emitting a second definition.
+	Bool next(Coord2D *cell);
 
 private:
 	Rva000FFCA0 m_geometryCopy;
@@ -216,7 +213,10 @@ Bool ClearanceTestingSlowDeathBehavior::rva001F7430()
 			Real angle = obj->m_angle;
 			FootprintIterator001A1460 sampler(md->m_geometry, angle, &center);
 			Coord2D pt;
-			while (sampler.next(&pt))
+			typedef Bool (FootprintIterator001A1460::*NextCall)(Coord2D *);
+			union { void (*raw)(); NextCall call; } nextStep;
+			nextStep.raw = &j_0003ed60;
+			while ((sampler.*nextStep.call)(&pt))
 			{
 				++total;
 				Coord3D probe;
