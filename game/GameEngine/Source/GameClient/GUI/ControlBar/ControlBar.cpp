@@ -39,6 +39,13 @@
 #define deleteOverrides_void deleteOverrides(void); Overridable *zhInlineDeleteOverrides(void)
 #define deleteOverrides_ deleteOverrides()
 #define deleteOverrides(a) deleteOverrides_##a
+// retail spells the CommandButton parse table as a PUBLIC static member
+// (`?m_commandButtonFieldParseTable@CommandButton@@2QBUFieldParse@@B`, dir32
+// 0x010FA3B8). The ZH header here still carries the pre-release `s_` spelling,
+// so our definition emitted a name no consumer resolves: Rva000B7F60Get.cpp and
+// INICommandButton.cpp both reference the retail name and neither linked.
+// TU-local spelling bridge; no header or shim is touched.
+#define s_commandButtonFieldParseTable m_commandButtonFieldParseTable
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 #include "Common/Overridable.h"
 #undef deleteOverrides
@@ -376,7 +383,7 @@ const Image* ControlBar::m_rankHeroicIcon		= NULL;
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-const FieldParse CommandButton::s_commandButtonFieldParseTable[] = 
+const FieldParse CommandButton::m_commandButtonFieldParseTable[] = 
 {
 
 	{ "Command",							CommandButton::parseCommand, NULL, offsetof( CommandButton, m_command ) },
