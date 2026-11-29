@@ -30,6 +30,7 @@ private:
 	StringBase( const T *text );
 	StringBase( const StringBase<T> &other );
 	~StringBase() { releaseBuffer(); }
+	void set( const StringBase<T> &src );
 private:
 	void releaseBuffer();
 	StringInlineData<T> *m_data;
@@ -46,7 +47,14 @@ public:
 	AsciiString( const AsciiString &other ) : StringBase<char>( other ) {}
 	~AsciiString() {}
 
-	AsciiString &operator=( const AsciiString &other );
+	// Inline forwarder, as the canonical AsciiString declares it: retail's three
+	// assignments (0x00086A20 +0x7b/+0xc9/+0x130) call StringBase<char>::set
+	// (0x00887C90) directly, not an out-of-line ??4AsciiString (0x0005C500).
+	AsciiString &operator=( const AsciiString &other )
+	{
+		StringBase<char>::set( other );
+		return *this;
+	}
 
 	bool isEmpty() const
 	{
