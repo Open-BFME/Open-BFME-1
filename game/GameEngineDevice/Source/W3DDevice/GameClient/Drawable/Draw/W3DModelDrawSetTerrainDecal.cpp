@@ -99,6 +99,30 @@ static const char *const *bfmeTerrainDecalNamesAt012BB604()
 	return g_012BB604;
 }
 
+// Definition of that table. Retail .rdata holds seven dir32 pointers at RVA
+// 0x00EBB604 (VA 0x012BB604, 28 B), and each target is a literal:
+//   0x011236E8 "TERRAIN_DECAL_DEMORALIZED_OBSOLETE"
+//   0x011236DC "EXHorde"
+//   0x011236CC "EXHorde_UP"
+//   0x011236C0 "EXHordeB"
+//   0x011236B0 "EXHordeB_UP"
+//   0x011236A0 "EXJunkCrate"
+//   0x011236B0 "EXHordeB_UP"    (retail repeats the fifth entry)
+// dir32_addresses.csv already records ?g_012BB604@@3QBQBDB at 0x012BB604, but no
+// translation unit defined it, so this unit failed the link census with
+// `unresolved 1`. The entries are spelled as literal initialisers so the
+// compiler emits the same ??_C@ literals retail holds.
+extern const char *const g_012BB604[] =
+{
+	"TERRAIN_DECAL_DEMORALIZED_OBSOLETE",
+	"EXHorde",
+	"EXHorde_UP",
+	"EXHordeB",
+	"EXHordeB_UP",
+	"EXJunkCrate",
+	"EXHordeB_UP",
+};
+
 // The source global TheProjectedShadowManager lives at VA 0x01306DEC.
 class ProjectedShadowManager;
 extern ProjectedShadowManager *TheProjectedShadowManager;
