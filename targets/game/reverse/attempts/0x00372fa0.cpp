@@ -1,5 +1,11 @@
 // ?method@Rva00372FA0Owner@@QAEHPBXH_N@Z
 // partial score=0.9227 date=2026-10-20
+// re-measured 2026-12-02 with tools/probe.py against the 181 B ledger extent:
+//   181/181 B, 14 non-reloc differences, shape 0.987, 2 structural (blocker=regalloc).
+//   Retail keeps entry->eax and context->edx in BOTH call sites; VC7.1 gives this
+//   source entry->ecx/edx and flag->eax.  Tried and rejected: int entry local (182 B),
+//   void *ctx local (no change), flag?1:0 (200 B), direct m_fieldA0 (39 diffs),
+//   const int& entry param (179 B), char flag param (no change).
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 int Rva00372E40(void *, int, const void *, bool);
