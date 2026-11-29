@@ -932,27 +932,11 @@ void W3DBridgeBuffer::worldBuilderUpdateBridgeTowers( W3DAssetManager *assetMana
 //=============================================================================
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DBridgeBuffer_addBridge_Thunk.cpp
 // ?addBridge@W3DBridgeBuffer@@IAEXVVector3@@0VAsciiString@@PAVW3DTerrainLogic@@PAVDict@@@Z present-unmatched
-void W3DBridgeBuffer::addBridge(Vector3 fromLoc, Vector3 toLoc, AsciiString name, W3DTerrainLogic *pTerrainLogic, Dict *props)
-{
-	if (m_numBridges >= MAX_BRIDGES) {
-		return;  
-	}
-
-	if (!m_initialized) {
-		return;  
-	}
-	m_bridges[m_numBridges].init(fromLoc, toLoc, name);
-	if (m_bridges[m_numBridges].load(BODY_PRISTINE)) {
-		W3DBridge *pBridge = m_bridges+m_numBridges;
-		if (pTerrainLogic) {
-			BridgeInfo info;
-			pBridge->getBridgeInfo(&info);
-			info.bridgeIndex = m_numBridges;
-			pTerrainLogic->addBridgeToLogic(&info, props, name);
-		}
-		m_numBridges++;
-	}
-}
+// -- declared only; no definition in this unit. A second strong definition here
+// was the FIRST in link order, so the link kept this copy while the ledger's row
+// owns the thunk unit's retail-proven 364-byte body. Two strong definitions of
+// one name blocked 721 B in W3DBridgeBufferLoadMapBridges.cpp and in the thunk
+// unit itself (link queue #14, census bae96e9c26).
 
 //=============================================================================
 // W3DBridgeBuffer::updateCenter

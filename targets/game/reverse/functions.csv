@@ -166739,7 +166739,7 @@ uw_00c4ab70,,0x00C4AB70,11,game/gen_small/uw_gen_005.cpp,matched,gen-funclet;obj
 uw_00c4ab90,,0x00C4AB90,8,game/gen_small/uw_gen_000.cpp,matched,gen-funclet;object-symbol=$L4459
 uw_00c4ab98,,0x00C4AB98,8,game/gen_small/uw_gen_007.cpp,matched,gen-funclet;object-symbol=$L12098
 uw_00c4aba0,,0x00C4ABA0,8,game/gen_small/uw_gen_007.cpp,matched,gen-funclet;object-symbol=$L12396
-uw_00c4abc0,,0x00C4ABC0,8,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DBridgeBuffer.cpp,matched,gen-funclet;parent=?addBridge@W3DBridgeBuffer@@IAEXVVector3@@0VAsciiString@@PAVW3DTerrainLogic@@PAVDict@@@Z;object-symbol=$L80906
+uw_00c4abc0,,0x00C4ABC0,8,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DBridgeBuffer_addBridge_Thunk.cpp,matched,gen-funclet;parent=?addBridge@W3DBridgeBuffer@@IAEXVVector3@@0VAsciiString@@PAVW3DTerrainLogic@@PAVDict@@@Z;object-symbol=$L2122
 uw_00c4abe0,,0x00C4ABE0,11,game/gen_small/uw_gen_005.cpp,matched,gen-funclet;object-symbol=$L8834
 uw_00c4ac00,,0x00C4AC00,8,game/gen_small/uw_gen_011.cpp,matched,gen-funclet;object-symbol=$L5778
 uw_00c4ac20,,0x00C4AC20,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
