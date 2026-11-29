@@ -134,8 +134,11 @@ public:
 };
 extern View *TheTacticalView;
 
-struct GlobalData
+// EA's GlobalData is a class (GlobalData.h); a `struct` here mangled the extern as
+// ?TheWritableGlobalData@@3PAUGlobalData@@A and left the linked global undefined.
+class GlobalData
 {
+public:
 	unsigned char m_pad000[0xec8];
 	Bool m_ec8;					// +0xEC8 debug icon switch
 };
