@@ -33,6 +33,11 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+// retail spells the parse table as a PUBLIC static member (`@@2`); the ZH header
+// declares it in a protected section, so the out-of-class definition mangles as
+// `@@1` and no consumer (INITerrain.cpp, Rva000C29F0Get.cpp) resolves. TU-local
+// access flip held across the include chain; no header or shim is touched.
+#define protected public
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
@@ -67,6 +72,7 @@ public:
 
 #include "Common/INI.h"
 #include "Common/TerrainTypes.h"
+#undef protected
 
 // PUBLIC DATA ////////////////////////////////////////////////////////////////////////////////////
 TerrainTypeCollection *TheTerrainTypes = NULL;
