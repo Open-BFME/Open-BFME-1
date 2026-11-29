@@ -105,7 +105,10 @@ GLOBAL(TerrainLogic,TheTerrainLogic)
 GLOBAL(AI,TheAI)
 GLOBAL(ScriptEngine,TheScriptEngine)
 GLOBAL(LargeGroupAudio,TheLargeGroupAudio)
-GLOBAL(Manager012EF4F0,g_012EF4F0)
+// Retail .data VA 0x012EF4F0 is a null pointer (the reset sequence reads it
+// as a manager object); owned here once for GameLogicDestructorThunk too.
+class Manager012EF4F0;
+Manager012EF4F0* g_012EF4F0 = 0;
 class StatsCollector { public: ~StatsCollector() {call0_0038F4B0(this,j_00016f09);} }; extern StatsCollector* TheStatsCollector;
 class Overridable {public:virtual ~Overridable(); Overridable* at004; bool at008;
  Overridable* deleteOverrides();
