@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /O2 /Ob2
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /O2 /Ob2 /Igame/Libraries/Source/WWVegas/WWLib
 // TeamPrototype::~TeamPrototype at retail RVA 0x000F6E40.
 // The BFME object layout is established by the matched TeamPrototype walks,
 // TeamFactory list erase, and the sibling constructor at 0x000F3E40.
@@ -8,15 +8,7 @@ class Team;
 
 extern void deleteTeamCallback(Team *team);
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
+#include "ascii_string.h"
 
 class Player
 {
@@ -139,18 +131,18 @@ private:
 	void *m_factory;                                  // +0x04
 	Player *m_owningPlayer;                           // +0x08
 	unsigned int m_id;                                // +0x0c
-	BFMERetailAsciiString m_name;                     // +0x10
-	BFMERetailAsciiString m_ownerName;                // +0x14
+	AsciiString m_name;                     // +0x10
+	AsciiString m_ownerName;                // +0x14
 	unsigned int m_flags;                             // +0x18
 	unsigned char m_productionConditionAlwaysFalse;   // +0x1c
 	unsigned char m_pad20[3];                         // +0x1d
-	BFMERetailAsciiString m_productionConditionName;  // +0x20
+	AsciiString m_productionConditionName;  // +0x20
 	Script *m_productionConditionScript;              // +0x24
 	unsigned char m_retrievedGenericScripts;          // +0x28
 	Script *m_genericScriptsToRun[0x20];               // +0x2c
-	BFMERetailAsciiString m_genericScriptNames[0x20]; // +0xac
+	AsciiString m_genericScriptNames[0x20]; // +0xac
 	TeamTemplateInfo m_teamTemplate;                  // +0x12c
-	BFMERetailAsciiString m_attackPriorityName;       // +0x270
+	AsciiString m_attackPriorityName;       // +0x270
 	void *m_teamInstanceList;                          // +0x274
 };
 
