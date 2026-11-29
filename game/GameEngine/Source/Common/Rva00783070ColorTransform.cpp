@@ -4,7 +4,31 @@ struct BfmeColorAdjust_00783070 {
     float add[4];
 };
 
-extern BfmeColorAdjust_00783070 g_bfmeColorAdjust_00783070;
+// The table this row reads, defined here. Retail .data holds it at VA 0x01306978
+// (36 B: reserved, then the four multipliers the body loads at +4..+0x10, then
+// the four addends it loads at +0x14..+0x20); every constant below is the exact
+// float32 bit pattern from the image, and the reserved dword is retail's own
+// 0x3b423b30 - the row never reads it, but the datum stays byte-true. Nothing
+// defined this global, so the unit failed the link census with `unresolved 1`.
+// A data row for it is still blocked: data_rows.csv already places
+// ?g_rva01306978Object@@3VRvaList@@A (12 B) at 0x01306978, which overlaps this
+// 36-byte struct, and that conflict needs the owner ruling before a row lands.
+BfmeColorAdjust_00783070 g_bfmeColorAdjust_00783070 =
+{
+	0x3b423b30,
+	{
+		0.011000636033713818f,	// 0x0130697C
+		0.012404505163431168f,	// 0x01306980
+		0.013808324933052063f,	// 0x01306984
+		0.0179731547832489f,		// 0x01306988
+	},
+	{
+		0.02126915194094181f,	// 0x0130698C
+		0.0227340254932642f,		// 0x01306990
+		0.02651824802160263f,	// 0x01306994
+		0.050595421344041824f,	// 0x01306998
+	},
+};
 extern const float g_0107C64C;
 
 
