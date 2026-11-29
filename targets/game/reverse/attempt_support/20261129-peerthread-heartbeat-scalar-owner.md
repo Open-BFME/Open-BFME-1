@@ -94,3 +94,26 @@ normal hooks, posthook provider/currentness, and both progress checks.
 
 Sicher: original4B scalar/access, ordinary admission and measured scoped
 object facts. Full image and runtime effects remain unproven.
+
+## Existing other-TU static is preserved debt
+
+The unchanged complete-current PeerThread.cpp object independently emits
+`_s_heartbeatInterval` with COFF storage3 (TU-local), initialized10000.
+Its sole runtime reference belongs to that TU's4820B Thread_Function
+emitter. None of that TU's55 matched rows/2697 row bytes owns this parent;
+the native complete-current baseline already reports Thread_Function
+as duplicated/wrong-selected. No original placement or data ownership for
+this local static is established by its initializer or source-name match.
+This task does not declare the old emitter inactive or remove its storage.
+
+The accepted BFME1 split source is the distinct existing5316B parent plus
+its catch rows, whose actual DWORD operand at+5219 names the previously
+undefined external `?s_heartbeatInterval@@3IA`. Its first normal4B data
+admission is the new credit. The existing local static's full object stays
+byte-identical to the baseline (SHA256e40357afaee38dfb0328ef562df4d0f0f4dc29245a3d0689ba5277cf58e042f9).
+Actual total emitted storage grows4B; this is not a whole-program single-cell
+claim, nor does it reconcile the wrong/duplicate function emitters. Their
+removal and retained helper ownership need a separate supported linking task.
+The complete current provider proof covers the exact admitted external name;
+it does not promote the other TU's unplaced local static to an original home.
+Raw accounting is LEGACY-STATIC-INTERVAL-ACCOUNTING.json in diagnostics.
