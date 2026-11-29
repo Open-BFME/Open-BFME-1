@@ -113,14 +113,14 @@ static GameWindow *buttonAcceptBuddy = NULL;
 static GameWindow *buttonDenyBuddy = NULL;
 static GameWindow *radioButtonBuddies = NULL;
 static GameWindow *radioButtonIgnore = NULL;
-static GameWindow *parentBuddies = NULL;
-static GameWindow *parentIgnore = NULL;
+GameWindow *parentBuddies = NULL;
+GameWindow *parentIgnore = NULL;
 static GameWindow *listboxIgnore = NULL;
 
 static Bool isOverlayActive = false;
 void insertChat( BuddyMessage msg );
 // RightClick pointers ---------------------------------------------------------------------
-static GameWindow *rcMenu = NULL;
+GameWindow *rcMenu = NULL;
 static WindowLayout *noticeLayout = NULL;
 static UnsignedInt noticeExpires = 0;
 enum { NOTIFICATION_EXPIRES = 3000 };
