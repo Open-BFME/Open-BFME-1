@@ -14,7 +14,11 @@ public:
 
 #include "../../../Include/GameClient/Video.h"
 
-Video::~Video()
+// VideoVectorDestructor.cpp and this unit both compile a copy of this body with
+// the same reloc-masked COMDAT digest; a strong definition beside it is a
+// duplicate the link rejects while the first copy in link order is not the owner
+// (link_queue #230). Keep every definition a COMDAT.
+inline __declspec(noinline) Video::~Video()
 {
 }
 
@@ -60,4 +64,11 @@ void INI::parseVideoDefinition(INI *ini)
 	((StringBase<char> *)&video.m_internalName)->set(c, c ? strlen(c) : 0);
 	ini->initFromINI(&video, TheVideoPlayer->getFieldParse());
 	TheVideoPlayer->addVideo(&video);
+}
+
+// An inline body is emitted only where something references it; this keeper is
+// what keeps the row's copy in this object (external linkage so it is not dropped).
+void bfmeKeepVideoDestructor(Video *video)
+{
+	video->~Video();
 }

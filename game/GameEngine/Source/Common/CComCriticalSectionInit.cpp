@@ -22,7 +22,11 @@ public:
 	unsigned long m_sec[6];
 };
 
-HRESULT CComCriticalSection::Init() throw()
+// The AtlWinModule unit and this one both compile a copy of this body with the
+// same reloc-masked COMDAT digest; a strong definition beside retail-identical
+// pick-any copies is a duplicate the link rejects, and the first copy in link
+// order is not the ledger owner (link_queue #128). Keep every definition a COMDAT.
+inline __declspec(noinline) HRESULT CComCriticalSection::Init() throw()
 {
 	HRESULT hRes = 0;
 	__try
@@ -37,5 +41,15 @@ HRESULT CComCriticalSection::Init() throw()
 			hRes = E_FAIL;
 	}
 	return hRes;
+}
+}
+
+// An inline body is emitted only where something references it; this keeper is
+// what keeps the row's copy in this object (external linkage so it is not dropped).
+namespace ATL
+{
+HRESULT bfmeKeepCComCriticalSectionInit(CComCriticalSection *section)
+{
+	return section->Init();
 }
 }
