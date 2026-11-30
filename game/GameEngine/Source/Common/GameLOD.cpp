@@ -419,24 +419,8 @@ static const FieldParse TheBFMEStaticGameLODFieldParseTable[] =
 }
 
 /**Parse an LOD level*/
-// ?parseStaticGameLODLevel@INI@@SAXPAV1@PAX1PBX@Z present-unmatched
-void INI::parseStaticGameLODLevel( INI* ini, void * , void *store, const void*)
-{
-	const char *tok=ini->getNextToken();
-	for (Int i=0; i<STATIC_GAME_LOD_COUNT; i++)
-		if( stricmp(tok, StaticGameLODNames[i]) == 0 )
-		{	*(StaticGameLODLevel*)store = (StaticGameLODLevel)i;
-			return;
-		}
-
-	// The dynamic sibling at 0x0007C390 throws INIException(3, ...) here, and it
-	// is tempting to assume this one does too -- but with that change the body
-	// still does not appear anywhere in .text, so BFME's static parser differs by
-	// more than the throw. Left as Zero Hour has it until a caller or a located
-	// placement says otherwise.
-	DEBUG_CRASH(("invalid GameLODLevel token %s -- expected LOW/MEDIUM/HIGH\n",tok));
-	throw INI_INVALID_DATA;
-}
+// The retail body is owned by game/Libraries/Source/WWVegas/WWLib/INI_fieldParsers.cpp.
+// This TU never matched retail; the standalone parser TU does (0x0007BCF0).
 
 const char *GameLODManager::getStaticGameLODLevelName(StaticGameLODLevel level)
 {

@@ -291,19 +291,8 @@ void UpgradeCenter::init( void )
 //-------------------------------------------------------------------------------------------------
 /** Upgrade center system reset */
 //-------------------------------------------------------------------------------------------------
-// ?reset@UpgradeCenter@@UAEXXZ present-unmatched
-void UpgradeCenter::reset( void )
-{
-	if( TheMappedImageCollection && !buttonImagesCached )
-	{
-		UpgradeTemplate *upgrade;
-		for( upgrade = m_upgradeList; upgrade; upgrade = upgrade->friend_getNext() )
-		{
-			upgrade->cacheButtonImage();
-		}
-		buttonImagesCached = TRUE;
-	}
-}
+// The retail body is owned by game/GameEngine/Source/Common/System/UpgradeCenter_reset.cpp.
+// Single-identity split; the standalone TU reproduces retail (0x0010AEF0).
 
 //-------------------------------------------------------------------------------------------------
 /** Find upgrade matching name key */
@@ -316,20 +305,8 @@ void UpgradeCenter::reset( void )
 //-------------------------------------------------------------------------------------------------
 /** Find upgrade matching name key */
 //-------------------------------------------------------------------------------------------------
-// ?findNonConstUpgradeByKey@UpgradeCenter@@IAEPAVUpgradeTemplate@@W4NameKeyType@@@Z present-unmatched
-UpgradeTemplate *UpgradeCenter::findNonConstUpgradeByKey( NameKeyType key )
-{
-	UpgradeTemplate *upgrade;
-
-	// search list
-	for( upgrade = m_upgradeList; upgrade; upgrade = upgrade->friend_getNext() )
-		if( upgrade->getUpgradeNameKey() == key )
-			return upgrade;
-
-	// item not found
-	return NULL;
-
-}
+// The retail body is owned by game/GameEngine/Source/Common/System/UpgradeCenter_findUpgradeByKey.cpp.
+// Single-identity split; the standalone TU reproduces retail (0x0010A980).
 
 // ------------------------------------------------------------------------------------------------
 /** Return the first upgrade template */
