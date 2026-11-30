@@ -203,6 +203,13 @@ class AttackMeleeStateMachine : public StateMachine
 public:
 	AttackMeleeStateMachine( Object *owner, AIAttackState *attack,
 		AsciiString name );
+
+	// Retail's ??1AttackMeleeStateMachine@@UAE@XZ is the 11-byte
+	// complete-object body (vftable store + tail call), reproduced in
+	// AttackStateMachineDeletingDestructors.cpp. Left implicit this TU emits a
+	// 5-byte `jmp ??1StateMachine` COMDAT of the same name that is not retail's;
+	// a user-declared empty body emits retail's shape.
+	virtual ~AttackMeleeStateMachine() {}
 };
 
 // ??0AttackMeleeStateMachine@@QAE@PAVObject@@PAVAIAttackState@@VAsciiString@@@Z

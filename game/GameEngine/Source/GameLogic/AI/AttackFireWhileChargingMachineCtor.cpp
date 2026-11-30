@@ -12,9 +12,14 @@ class StateMachine
 {
 public:
 	StateMachine( Object *owner, AsciiString name, bool flag );
+
+	// Retail's StateMachine destructor is protected (??1StateMachine@@MAE@XZ,
+	// ILT oracle confirmed by AttackStateMachineDeletingDestructors.cpp); spelled
+	// public it mangles ??1StateMachine@@UAE@XZ and the implicit
+	// ??1AttackFireWhileChargingMachine@@UAE@XZ this TU emits calls the wrong name.
+protected:
 	virtual ~StateMachine();
 
-protected:
 	void defineState( unsigned int id, State *state,
 		unsigned int successID, unsigned int failureID,
 		const StateConditionInfo *conditions );
@@ -56,6 +61,13 @@ class AttackFireWhileChargingMachine : public StateMachine
 public:
 	AttackFireWhileChargingMachine( Object *owner, AIAttackState *attack,
 		AsciiString name, bool flag );
+
+	// Retail's ??1AttackFireWhileChargingMachine@@UAE@XZ is the 11-byte
+	// complete-object body (vftable store + tail call), reproduced in
+	// AttackStateMachineDeletingDestructors.cpp. Left implicit this TU emits a
+	// 5-byte `jmp ??1StateMachine` COMDAT of the same name that is not retail's;
+	// a user-declared empty body emits retail's shape.
+	virtual ~AttackFireWhileChargingMachine() {}
 };
 
 // ??0AttackFireWhileChargingMachine@@QAE@PAVObject@@PAVAIAttackState@@VAsciiString@@_N@Z

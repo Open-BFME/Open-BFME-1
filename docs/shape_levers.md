@@ -4497,3 +4497,37 @@ Retail 0x00390400 (439 bytes, `GameLogic::xferObjectTOC`) keeps constant 1 in EB
 Lever: read the template the Zero Hour way. Use `Thing::getTemplate()` returning the native `OVERRIDE<ThingTemplate>`, with `Overridable::getFinalOverride` defined inline and recursive in the unit, as Zero Hour's `Override.h` does. The instruction shape stays the same, but the three callee-saved registers take retail's assignment. Measured result: EXACT at 439/439 under VC7.1 `/O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB`.
 
 Source: `game/GameEngine/Source/GameLogic/System/GameLogicObjectTOCXfer.cpp` (landed 2026-11-30).
+
+## A user-declared empty derived destructor suppresses a wrong 5-byte COMDAT (2026-12-02)
+
+Symptom: a mini-TU that only exists for a constructor gives the census a `wrong`
+copy of the class's complete-object destructor, e.g.
+`??1BackAwayAndCowerStateMachine@@UAE@XZ` as a 5-byte `jmp ??1StateMachine` while
+retail's (reproduced in
+`game/GameEngine/Source/GameLogic/AI/AttackStateMachineDeletingDestructors.cpp`)
+is the 11-byte body with the vftable store. Two spellings move it:
+
+1. `virtual ~StateMachine();` under `public:` in the mini-TU's private view mangles
+   the base call `??1StateMachine@@UAE@XZ`; retail's StateMachine destructor is
+   *protected* (`??1StateMachine@@MAE@XZ`, ILT-oracle confirmed for
+   `AttackContesterStateMachine`). Spelling the base view `protected:` alone
+   changes only the relocation label, and `link_check` loses its
+   `unresolved ??1StateMachine@@UAE@XZ` line.
+2. Declaring the derived destructor `virtual ~X() {}` (empty, user-declared)
+   makes MSVC emit retail's 11-byte shape: `mov dword ptr [ecx], offset
+   ??_7X@@6B@; jmp ??1StateMachine@@MAE@XZ`. Left *implicit* the same class emits
+   the 5-byte `jmp` instead -- different body, same name, so the census counts a
+   duplicate.
+
+Measured (VC7.1, `/DNDEBUG /MD /EHsc /Iinputs/reference/shims/stringinline`):
+`BackAwayAndCowerStateMachineCtor.cpp`, `AttackMeleeStateMachineCtor.cpp`,
+`AttackFireWhileMovingMachineCtor.cpp` and `AttackFireWhileChargingMachineCtor.cpp`
+each keep every ledger row (`./build.sh` 3/3, 8/8, 5/5, 2/2) and their
+`??1<X>@@UAE@XZ` copy becomes byte-and-relocation identical to the retail-proven
+one (census COMDAT digests 74b53c2060a1, 13575e2eec3e, fa3f89b7aca9,
+c60bd7112317), retiring four duplicate families.
+
+Do not *declare-without-defining* the derived destructor instead: it removes the
+COMDAT but changes the constructor's unwind map, and the `?dup_` funclet rows of
+that TU stopped matching (measured: `$L609` no longer held its funclet and two
+other bodies tied). Adding the empty body is the neutral spelling.
