@@ -67,3 +67,18 @@ location to hang the alias on — and retail has none here, it calls 0x00899380
 directly — or a link-layer alias the gate reads. Both are fleet-level decisions,
 not per-TU edits, so these two files are banked at the measurement rather than
 half-landed.
+
+## The serve list lags the ledger: check the file's own history first
+
+Case 1 of the three serve cases is already fixed on master —
+`672e80999b` "Bind WeaponSet::updateWeaponSet's calls to the ledger's WeaponStore
+rows" landed exactly the respell `near` still lists (`class WeaponStore` with the
+public `allocateNewWeapon`, the protected `findWeaponTemplatePrivate` and a
+`BfmeWeaponStoreBridge` friend for the access digit, which is the right shape
+because a `protected`->`public` macro would re-mangle the name `QBE` and leave
+the row unmatched). So every one of the three serve rows is either already
+landed or blocked by the two-names wall, and `near`'s ranking is a census
+snapshot rather than a live work list: run
+`git log --oneline -3 -- <file>` before claiming a row from it. That leaves the
+link lane, for a single worker, with the 148 `one_identity.py` escalations as its
+only real remaining surface.
