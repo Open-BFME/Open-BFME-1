@@ -87,7 +87,7 @@ public:
 	void rva00521390(MapMetaData *metadata);
 	void rva00521000(MapMetaData *metadata);
 	void bfmeSetMapTitle(MapMetaData *metadata);
-	void bfmeSetMapDescription(MapMetaData *metadata);
+	void bfmeSetMapDescriptionLocal(MapMetaData *metadata);
 	void bfmeSetMapPicture(MapMetaData *metadata);
 	void rva005217A0(const AsciiString &mapName);
 
@@ -106,7 +106,13 @@ private:
 };
 
 // Companion, retail 0x005208D0 (landed in AptMapPreviewSetMapDescription.cpp).
-void AptMapPreview::bfmeSetMapDescription(MapMetaData *map)
+// The name is TU-unique here on purpose: this private view needs the body only
+// so cl can inline it into rva005217A0 (the inlined copy is what makes VC7.1
+// save EBP), and emitting it under retail's mangled name made the unit define a
+// second copy the linker reports as a duplicate. Renaming it changes no
+// instruction and leaves retail's body to its rowed TU.
+// ?bfmeSetMapDescriptionLocal@AptMapPreview@@QAEXPAVMapMetaData@@@Z present-unmatched
+void AptMapPreview::bfmeSetMapDescriptionLocal(MapMetaData *map)
 {
 	if (m_mapDescription)
 	{
@@ -127,7 +133,7 @@ void AptMapPreview::rva005216B0(MapMetaData *metadata)
 	bfmeSetMapTitle(metadata);
 	rva00521390(metadata);
 	rva00521000(metadata);
-	bfmeSetMapDescription(metadata);
+	bfmeSetMapDescriptionLocal(metadata);
 	bfmeSetMapPicture(metadata);
 }
 

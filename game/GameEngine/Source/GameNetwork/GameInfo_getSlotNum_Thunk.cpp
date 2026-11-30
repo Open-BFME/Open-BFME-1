@@ -33,11 +33,16 @@ public:
 	}
 };
 
+// GameSlot::isPlayer (0x006202C0, GameSlotIsPlayerUnicodeThunk.cpp) and
+// GameInfo::getConstSlot (0x0061E900, GameInfo.cpp) are rowed bodies elsewhere;
+// these TU-local views only
+// need them inlined into getSlotNum below, so they keep a TU-unique spelling.
+// Same instructions, no second COMDAT under retail's mangled names.
 class GameSlot
 {
 public:
 	virtual void reset(void) = 0;
-	Bool isPlayer(UnicodeString userName) const throw();
+	Bool isPlayerLocal(UnicodeString userName) const throw();
 
 protected:
 	int m_state;
@@ -45,7 +50,8 @@ protected:
 	UnicodeString m_name;
 };
 
-__forceinline Bool GameSlot::isPlayer(UnicodeString userName) const throw()
+// ?isPlayerLocal@GameSlot@@QBE_NVUnicodeString@@@Z present-unmatched
+__forceinline Bool GameSlot::isPlayerLocal(UnicodeString userName) const throw()
 {
 	Bool result;
 	if (m_state == 5 && m_name.compareNoCase(userName) == 0)
@@ -66,7 +72,7 @@ private:
 	GameSlot *m_slots[8];
 
 public:
-	const GameSlot *getConstSlot(Int slotNum) const
+	const GameSlot *getConstSlotLocal(Int slotNum) const
 	{
 		if (slotNum < 0 || slotNum >= 8)
 			return 0;
@@ -85,8 +91,8 @@ Int GameInfo::getSlotNum(AsciiString userName) const
 	uName.translate(userName);
 	for (Int i = 0; i < 8; ++i)
 	{
-		const GameSlot *slot = getConstSlot(i);
-		if (slot->isPlayer(uName))
+		const GameSlot *slot = getConstSlotLocal(i);
+		if (slot->isPlayerLocal(uName))
 			return i;
 	}
 	return -1;

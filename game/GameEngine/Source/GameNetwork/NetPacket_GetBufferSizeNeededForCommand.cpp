@@ -31,7 +31,11 @@
 // has, and Get<Type>CommandSize for BFME's four additions, whose type names
 // NetPacket_addCommand.cpp already pins from its own table. Only the
 // dispatcher is claimed in the ledger -- these inline bodies are a local model
-// of retail's, not a claim on the addresses they live at.
+// of retail's, not a claim on the addresses they live at, so the fifteen that
+// collide with a rowed helper carry a TU-unique `<name>Local` spelling: cl still
+// inlines exactly the same constants at the call sites, and this unit stops
+// emitting a second COMDAT under retail's mangled name (the census reported all
+// fifteen as duplicate lines against NetPacket.cpp / NetPacket2.cpp).
 //
 // The case order is read back out of the image the same way
 // NetPacket_addCommand.cpp reads its own: MSVC lays the arms out in source
@@ -168,25 +172,25 @@ protected:
 
 	static UnsignedInt GetGameCommandSize(NetCommandMsg *msg);			// 0x00676A00
 
-	static UnsignedInt GetFrameCommandSize(NetCommandMsg *msg) { return 0x16; }
-	static UnsignedInt GetDestroyPlayerCommandSize(NetCommandMsg *msg) { return 0x13; }
-	static UnsignedInt GetDisconnectPlayerCommandSize(NetCommandMsg *msg) { return 0xF; }
-	static UnsignedInt GetDisconnectVoteCommandSize(NetCommandMsg *msg) { return 0xF; }
-	static UnsignedInt GetAckCommandSize(NetCommandMsg *msg) { return 8; }
-	static UnsignedInt GetProgressMessageSize(NetCommandMsg *msg) { return 8; }
-	static UnsignedInt GetKeepAliveCommandSize(NetCommandMsg *msg) { return 7; }
-	static UnsignedInt GetLoadCompleteMessageSize(NetCommandMsg *msg) { return 7; }
-	static UnsignedInt GetTimeOutGameStartMessageSize(NetCommandMsg *msg) { return 7; }
-	static UnsignedInt GetDisconnectKeepAliveCommandSize(NetCommandMsg *msg) { return 7; }
-	static UnsignedInt GetWrapperCommandSize(NetCommandMsg *msg) { return 0x20; }
-	static UnsignedInt GetPlayerLeaveCommandSize(NetCommandMsg *msg) { return 0x10; }
+	static UnsignedInt GetFrameCommandSizeLocal(NetCommandMsg *msg) { return 0x16; }
+	static UnsignedInt GetDestroyPlayerCommandSizeLocal(NetCommandMsg *msg) { return 0x13; }
+	static UnsignedInt GetDisconnectPlayerCommandSizeLocal(NetCommandMsg *msg) { return 0xF; }
+	static UnsignedInt GetDisconnectVoteCommandSizeLocal(NetCommandMsg *msg) { return 0xF; }
+	static UnsignedInt GetAckCommandSizeLocal(NetCommandMsg *msg) { return 8; }
+	static UnsignedInt GetProgressMessageSizeLocal(NetCommandMsg *msg) { return 8; }
+	static UnsignedInt GetKeepAliveCommandSizeLocal(NetCommandMsg *msg) { return 7; }
+	static UnsignedInt GetLoadCompleteMessageSizeLocal(NetCommandMsg *msg) { return 7; }
+	static UnsignedInt GetTimeOutGameStartMessageSizeLocal(NetCommandMsg *msg) { return 7; }
+	static UnsignedInt GetDisconnectKeepAliveCommandSizeLocal(NetCommandMsg *msg) { return 7; }
+	static UnsignedInt GetWrapperCommandSizeLocal(NetCommandMsg *msg) { return 0x20; }
+	static UnsignedInt GetPlayerLeaveCommandSizeLocal(NetCommandMsg *msg) { return 0x10; }
 	static UnsignedInt GetInformPlayerLeaveFrameCommandSize(NetCommandMsg *msg) { return 0x10; }
-	static UnsignedInt GetFileProgressCommandSize(NetCommandMsg *msg) { return 0x10; }
+	static UnsignedInt GetFileProgressCommandSizeLocal(NetCommandMsg *msg) { return 0x10; }
 	static UnsignedInt GetRequestFrameDataCommandSize(NetCommandMsg *msg) { return 0x12; }
 	static UnsignedInt GetRouterFallbackCommandSize(NetCommandMsg *msg) { return 0x12; }
 	static UnsignedInt GetRequestPlayerLeaveCommandSize(NetCommandMsg *msg) { return 0xE; }
-	static UnsignedInt GetDisconnectFrameCommandSize(NetCommandMsg *msg) { return 0xE; }
-	static UnsignedInt GetDisconnectScreenOffCommandSize(NetCommandMsg *msg) { return 0xE; }
+	static UnsignedInt GetDisconnectFrameCommandSizeLocal(NetCommandMsg *msg) { return 0xE; }
+	static UnsignedInt GetDisconnectScreenOffCommandSizeLocal(NetCommandMsg *msg) { return 0xE; }
 	static UnsignedInt GetDisconnectChatCommandSize(NetCommandMsg *msg);		// 0x0067D370
 	static UnsignedInt GetChatCommandSize(NetCommandMsg *msg);			// 0x0067D3C0
 	static UnsignedInt GetFileCommandSize(NetCommandMsg *msg);			// 0x0067D410
@@ -257,43 +261,43 @@ UnsignedInt NetPacket::GetBufferSizeNeededForCommand(NetCommandMsg *msg) {
 		case NETCOMMANDTYPE_GAMECOMMAND:
 			return GetGameCommandSize(msg);
 		case NETCOMMANDTYPE_FRAMEINFO:
-			return GetFrameCommandSize(msg);
+			return GetFrameCommandSizeLocal(msg);
 		case NETCOMMANDTYPE_DESTROYPLAYER:
-			return GetDestroyPlayerCommandSize(msg);
+			return GetDestroyPlayerCommandSizeLocal(msg);
 		case NETCOMMANDTYPE_DISCONNECTCHAT:
 			return GetDisconnectChatCommandSize(msg);
 		case NETCOMMANDTYPE_DISCONNECTPLAYER:
-			return GetDisconnectPlayerCommandSize(msg);
+			return GetDisconnectPlayerCommandSizeLocal(msg);
 		case NETCOMMANDTYPE_DISCONNECTVOTE:
-			return GetDisconnectVoteCommandSize(msg);
+			return GetDisconnectVoteCommandSizeLocal(msg);
 		case NETCOMMANDTYPE_CHAT:
 			return GetChatCommandSize(msg);
 		case NETCOMMANDTYPE_ACKBOTH:
 		case NETCOMMANDTYPE_ACKSTAGE1:
 		case NETCOMMANDTYPE_ACKSTAGE2:
-			return GetAckCommandSize(msg);
+			return GetAckCommandSizeLocal(msg);
 		case NETCOMMANDTYPE_PROGRESS:
-			return GetProgressMessageSize(msg);
+			return GetProgressMessageSizeLocal(msg);
 		case NETCOMMANDTYPE_KEEPALIVE:
-			return GetKeepAliveCommandSize(msg);
+			return GetKeepAliveCommandSizeLocal(msg);
 		case NETCOMMANDTYPE_LOADCOMPLETE:
-			return GetLoadCompleteMessageSize(msg);
+			return GetLoadCompleteMessageSizeLocal(msg);
 		case NETCOMMANDTYPE_TIMEOUTSTART:
-			return GetTimeOutGameStartMessageSize(msg);
+			return GetTimeOutGameStartMessageSizeLocal(msg);
 		case NETCOMMANDTYPE_DISCONNECTKEEPALIVE:
-			return GetDisconnectKeepAliveCommandSize(msg);
+			return GetDisconnectKeepAliveCommandSizeLocal(msg);
 		case NETCOMMANDTYPE_WRAPPER:
-			return GetWrapperCommandSize(msg);
+			return GetWrapperCommandSizeLocal(msg);
 		case NETCOMMANDTYPE_FILE:
 			return GetFileCommandSize(msg);
 		case NETCOMMANDTYPE_FILEANNOUNCE:
 			return GetFileAnnounceCommandSize(msg);
 		case NETCOMMANDTYPE_PLAYERLEAVE:
-			return GetPlayerLeaveCommandSize(msg);
+			return GetPlayerLeaveCommandSizeLocal(msg);
 		case NETCOMMANDTYPE_INFORMPLAYERLEAVEFRAME:
 			return GetInformPlayerLeaveFrameCommandSize(msg);
 		case NETCOMMANDTYPE_FILEPROGRESS:
-			return GetFileProgressCommandSize(msg);
+			return GetFileProgressCommandSizeLocal(msg);
 		case NETCOMMANDTYPE_REQUESTFRAMEDATA:
 			return GetRequestFrameDataCommandSize(msg);
 		case NETCOMMANDTYPE_ROUTERFALLBACK:
@@ -301,9 +305,9 @@ UnsignedInt NetPacket::GetBufferSizeNeededForCommand(NetCommandMsg *msg) {
 		case NETCOMMANDTYPE_REQUESTPLAYERLEAVE:
 			return GetRequestPlayerLeaveCommandSize(msg);
 		case NETCOMMANDTYPE_DISCONNECTFRAME:
-			return GetDisconnectFrameCommandSize(msg);
+			return GetDisconnectFrameCommandSizeLocal(msg);
 		case NETCOMMANDTYPE_DISCONNECTSCREENOFF:
-			return GetDisconnectScreenOffCommandSize(msg);
+			return GetDisconnectScreenOffCommandSizeLocal(msg);
 		case NETCOMMANDTYPE_REQUEST_GAMESPY_STATS_AUTHKEY:
 			return GetRequestGameSpyStatsAuthKeyCommandSize(msg);
 		case NETCOMMANDTYPE_GAMESPY_STATS_AUTHKEY:

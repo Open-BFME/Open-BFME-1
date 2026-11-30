@@ -136,7 +136,10 @@ public:
 	unsigned char m_unmodelled[0x24];
 	Bool m_uiDirty;
 
-	void markUIDirty() { m_uiDirty = true; }
+	// ControlBar::markUIDirty is a rowed body in ControlBar.cpp; this private
+	// view only needs the same store inlined, so it carries a TU-unique
+	// spelling (identical instructions, no second COMDAT under retail's name).
+	void markUIDirtyLocal() { m_uiDirty = true; }
 };
 
 struct BfmeReferenceOwner;
@@ -187,6 +190,6 @@ void Rva00397350GlobalRallyPointFeedback(
 
 		Drawable *drawable = object->getDrawable();
 		if (drawable && drawable->isSelected())
-			TheControlBar->markUIDirty();
+			TheControlBar->markUIDirtyLocal();
 	}
 }

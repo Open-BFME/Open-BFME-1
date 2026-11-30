@@ -57,7 +57,12 @@ class TunnelTracker
 public:
 	UnsignedInt getContainCount(Int filterArg);
 	static void healObject(Object *obj, void *frames);
-	Int getContainMax() const { return TheWritableGlobalData->m_maxTunnelCapacity; }
+	// Retail's ?getContainMax@TunnelTracker@@QBEHXZ is the rowed 12-byte body at
+	// 0x000F8520 (TunnelTracker_getContainMax.cpp). This private view only needs
+	// the same read inlined into isValidContainerFor below, so it keeps a
+	// TU-unique spelling: the inlined instructions are unchanged, and the unit
+	// no longer emits a second COMDAT under retail's mangled name.
+	Int getContainMaxLocal() const { return TheWritableGlobalData->m_maxTunnelCapacity; }
 	Bool isValidContainerFor(const Object *obj, Bool checkCapacity) const;
 
 private:
@@ -241,7 +246,7 @@ Bool TunnelTracker::isValidContainerFor(const Object *obj, Bool checkCapacity) c
 	{
 		if (checkCapacity)
 		{
-			Int containMax = getContainMax();
+			Int containMax = getContainMaxLocal();
 			Int containCount = const_cast<TunnelTracker *>(this)->getContainCount(0);
 			return (containCount < containMax);
 		}
