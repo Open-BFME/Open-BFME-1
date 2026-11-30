@@ -4902,80 +4902,10 @@ void ScriptActions::doNamedFireSpecialPowerAtWaypoint( const AsciiString& unit, 
 }
 
 //-------------------------------------------------------------------------------------------------
-/** doNamedFireSpecialPowerAtArea */
+/** doSkirmishFireSpecialPowerAtMostCost */
 //-------------------------------------------------------------------------------------------------
-// ?doSkirmishFireSpecialPowerAtMostCost@ScriptActions@@IAEXABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doSkirmishFireSpecialPowerAtMostCost( const AsciiString &player, const AsciiString& specialPower )
-{
-	Int enemyNdx;
-	Player *enemyPlayer = TheScriptEngine->getSkirmishEnemyPlayer();
-	if (enemyPlayer == NULL) return;
-	enemyNdx = enemyPlayer->getPlayerIndex();
-
-	const SpecialPowerTemplate *power = TheSpecialPowerStore->findSpecialPowerTemplate(specialPower);
-	if (power==NULL) 
-		return;
-	Real radius = 50.0f;
-	if (power->getRadiusCursorRadius()>radius) {
-		radius = power->getRadiusCursorRadius();
-	}
-	
-	Player::PlayerTeamList::const_iterator it;
-	
-	Player *pPlayer = TheScriptEngine->getPlayerFromAsciiString(player);
-	if (pPlayer==NULL) 
-		return;
-
-
-	for (it = pPlayer->getPlayerTeams()->begin(); it != pPlayer->getPlayerTeams()->end(); ++it) 
-	{
-		for (DLINK_ITERATOR<Team> iter = (*it)->iterate_TeamInstanceList(); !iter.done(); iter.advance()) 
-		{
-			Team *team = iter.cur();
-			if (!team) 
-				continue;
-
-			for (DLINK_ITERATOR<Object> iter = team->iterate_TeamMemberList(); !iter.done(); iter.advance()) 
-			{
-				Object *pObj = iter.cur();
-				if (!pObj) 
-					continue;
-
-				SpecialPowerModuleInterface *mod = pObj->getSpecialPowerModule(power);
-				if (mod)
-				{
-					if( !mod->isReady() )
-						continue;
-					
-          
-	        Coord3D location;
-          Bool locationFound = FALSE;
-
-					locationFound = pPlayer->computeSuperweaponTarget(power, &location, enemyNdx, radius);
-
-					if( locationFound && power->getSpecialPowerType() == SPECIAL_SNEAK_ATTACK )
-					{
-						//We need to modify the location. We're already calculated the sweet spot, but we need to modify that
-						//position if we can't place it in the current location.
-						const ThingTemplate *sneakAttackTemplate = mod->getReferenceThingTemplate();
-						if( sneakAttackTemplate )
-						{
-							locationFound = pPlayer->calcClosestConstructionZoneLocation( sneakAttackTemplate, &location );
-						}
-					}
-
-          DEBUG_ASSERTCRASH( locationFound, ("ScriptActions::doSkirmishFireSpecialPowerAtMostCost() could not find a valid (costly) location.") );
-
-					if( locationFound && location.lengthSqr() > 0.0f )
-					{
-						mod->doSpecialPowerAtLocation( &location, INVALID_ANGLE, COMMAND_FIRED_BY_SCRIPT );
-					}
-					break;
-				}
-			}
-		}
-	}
-}
+// The retail body is owned by game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_SkirmishFireSpecialPowerAtMostCost.cpp.
+// Single-identity split; the standalone TU reproduces retail (0x002F81F0).
 
 //-------------------------------------------------------------------------------------------------
 /** doNamedFireSpecialPowerAtNamed */
@@ -5263,28 +5193,14 @@ void ScriptActions::doTeamStop(const AsciiString& teamName, Bool shouldDisband)
 //-------------------------------------------------------------------------------------------------
 /** doTeamSetOverrideRelationToTeam */
 //-------------------------------------------------------------------------------------------------
-// ?doTeamSetOverrideRelationToTeam@ScriptActions@@IAEXABVAsciiString@@0H@Z present-unmatched
-void ScriptActions::doTeamSetOverrideRelationToTeam(const AsciiString& teamName, const AsciiString& otherTeam, Int relation)
-{
-	Team *theTeam = TheScriptEngine->getTeamNamed( teamName );
-	Team *theOtherTeam = TheScriptEngine->getTeamNamed( otherTeam );
-	if (theTeam && theOtherTeam) {
-		theTeam->setOverrideTeamRelationship(theOtherTeam->getID(), (Relationship)relation);
-	}
-}
+// The retail body is owned by game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsTeamRelations.cpp.
+// Single-identity split; the standalone TU reproduces retail (0x002F4C20).
 
 //-------------------------------------------------------------------------------------------------
 /** doTeamRemoveOverrideRelationToTeam */
 //-------------------------------------------------------------------------------------------------
-// ?doTeamRemoveOverrideRelationToTeam@ScriptActions@@IAEXABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doTeamRemoveOverrideRelationToTeam(const AsciiString& teamName, const AsciiString& otherTeam)
-{
-	Team *theTeam = TheScriptEngine->getTeamNamed( teamName );
-	Team *theOtherTeam = TheScriptEngine->getTeamNamed( otherTeam );
-	if (theTeam && theOtherTeam) {
-		theTeam->removeOverrideTeamRelationship(theOtherTeam->getID());
-	}
-}
+// The retail body is owned by game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsTeamRelations.cpp.
+// Single-identity split; the standalone TU reproduces retail (0x002F4CA0).
 
 //-------------------------------------------------------------------------------------------------
 /** doPlayerSetOverrideRelationToTeam */
@@ -5925,32 +5841,8 @@ void ScriptActions::doSetToppleDirection( const AsciiString& unitName, const Coo
 //-------------------------------------------------------------------------------------------------
 /** doSkirmishAttackNearestGroupWithValue */
 //-------------------------------------------------------------------------------------------------
-// ?doSkirmishAttackNearestGroupWithValue@ScriptActions@@IAEXABVAsciiString@@HH@Z present-unmatched
-void ScriptActions::doSkirmishAttackNearestGroupWithValue( const AsciiString& teamName, Int comparison, Int value )
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
-	if (!team) {
-		return;
-	}
-
-	AIGroup* theGroup = TheAI->createGroup();
-	team->getTeamAsAIGroup(theGroup);
-
-	Player *player = team->getControllingPlayer();
-
-	if (!player)
-		return;
-
-	Coord3D loc;
-	Coord3D groupLoc;
-	theGroup->getCenter(&groupLoc);
-	if (comparison == Parameter::GREATER_EQUAL || comparison == Parameter::GREATER) {
-		ThePartitionManager->getNearestGroupWithValue(player->getPlayerIndex(), ALLOW_ENEMIES, VOT_CashValue, 
-			&groupLoc, value, true, &loc);
-	}
-
-	theGroup->groupAttackMoveToPosition( &loc, NO_MAX_SHOTS_LIMIT, CMD_FROM_SCRIPT );
-}
+// The retail body is owned by game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doSkirmishAttackNearestGroupWithValue.cpp.
+// Single-identity split; the standalone TU reproduces retail (0x002F5380).
 
 //-------------------------------------------------------------------------------------------------
 /** doSkirmishCommandButtonOnMostValuable */
