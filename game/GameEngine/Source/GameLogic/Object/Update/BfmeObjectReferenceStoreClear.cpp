@@ -36,6 +36,11 @@ template <class T> class StringBase
 	friend class UnicodeString;
 public:
 	void set(const StringBase<T> &other);
+	// Retail's 50-byte ?set@?$StringBase@D@@QAEXPBDH@Z body at 0x00887D20 is what
+	// clearObjectEntries calls (`call 0xc87d20` at +0x003a); a local
+	// AsciiString::set(const char *, int) declaration names a body retail does
+	// not hold and leaves the reference unowned.
+	void set(const char *text, int length);
 private:
 	void releaseBuffer();
 };
@@ -43,7 +48,6 @@ class AsciiString
 {
 public:
 	AsciiString &operator=(const AsciiString &other) { ((StringBase<char> *)this)->set(*(const StringBase<char> *)&other); return *this; }
-	void set(const char *text, int length);
 private:
 	friend class BfmeObjectReferenceStore;
 	char *m_data;
@@ -174,7 +178,7 @@ void BfmeObjectReferenceStore::clearObjectEntries()
 		object = object->m_nextObject;
 	}
 	m_mode = 0;
-	m_name.set(g_Rva0107301CEmptyString, 0);
+	((StringBase<char> *)&m_name)->set(g_Rva0107301CEmptyString, 0);
 	m_value = 0;
 	m_mask = 0;
 }
