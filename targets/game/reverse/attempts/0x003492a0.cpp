@@ -1,21 +1,31 @@
 // ??1ScriptEngine@@UAE@XZ
-// partial score=1.0 date=2026-11-11
+// partial score=1.0 date=2026-12-01
+// status: byte gate PASSES (Functions OK 1/1, 928/928) as of 2026-12-01;
+// still refused by 11 DIR32 identity findings, listed in
+// targets/game/reverse/attempt_support/20261201-finish-tier-second-pass.md.
+// To reproduce: copy this file to game/GameEngine/Source/GameLogic/ScriptEngine/
+// ScriptEngineDtor.cpp, add the eleven symbols.csv pins from that note, then
+// python3 tools/add_match.py '??1ScriptEngine@@UAE@XZ' 0x003492A0 928 <path>
+//     --replace-rva 0x003492A0
 // cl: /DNDEBUG /DWIN32 /MD /D_STLP_USE_STATIC_LIB /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
-// ScriptEngine::~ScriptEngine, retail 0x003492A0 (928 B). Probe: EXACT (928 B).
-// Identity: installs the ScriptEngine vftables (0x010E7A30,
-// the vtable the ledger ties to ScriptEngine::init, and 0x010E7A18 for Snapshot),
-// clears TheScriptEngine, and runs ZH's GetProcAddress(dll, "DestroyDebugDialog")
-// / FreeLibrary teardown and reset() before the members go. Member offsets and
-// the 25 member EH states are read from the destruction order; names follow the
-// ZH ScriptEngine.h members where the type and order agree, otherwise the address.
-// The node pointer at 0x012F0754 is file-static (BFME 2 donor
-// Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine_dtor.cpp keeps its
-// debug-window holder file-static too). Internal linkage is what gives retail's
-// mov ecx,[g] / cmp / mov edi,ecx home at +0x6E; an extern or defined global
-// homes the operand in EDI (7 bytes) or takes the 929-byte EAX form.
-// 0x00339A80 (the particle sink start, ZH's particleEditorUpdate analogue)
-// lazily creates the node, so it shares this TU and the static.
+// ScriptEngine::~ScriptEngine, retail 0x003492A0 (928 B). Body from the banked
+// stash targets/game/reverse/attempts/0x003492a0.cpp (probe EXACT 928/928).
+// Identity: installs the ScriptEngine vftables (0x010E7A30, the table the ledger
+// ties to ScriptEngine::init, and 0x010E7A18 for Snapshot), clears
+// TheScriptEngine, runs ZH's GetProcAddress(dll, "DestroyDebugDialog") /
+// FreeLibrary teardown and reset() before the members go. Member offsets and the
+// 25 member EH states come from the destruction order; names follow the ZH
+// ScriptEngine.h members where the type and order agree, otherwise the address.
+//
+// The node pointer retail keeps at 0x012F0754 is file-static here. Internal
+// linkage is what gives retail's `mov ecx,[g] / cmp / mov edi,ecx` home at +0x6E;
+// an extern or defined global homes the operand in EDI (7 bytes) or takes the
+// 929-byte EAX form. 0x00339A80 (the particle sink start) is retail's other user
+// of that datum; it stays in Rva00339A80ParticleSystemSinkStart.cpp against the
+// data row, because a TU-local static cannot be shared across units - retail's
+// single word becomes one static here and the recorded row there.
+
 #include <list>
 #include <vector>
 #include "ascii_string.h"
@@ -159,6 +169,16 @@ public:
 	_STL::vector<void *> m_allObjectTypeLists;			// +0x17628
 };
 
+
+// The twelve call sites in the tail name retail's incremental-link thunks, not
+// bodies: the REL32s at +0x6a, +0xc5, +0x10e, +0x120, +0x20b, +0x22e, +0x28c,
+// +0x2c9, +0x2d9, +0x2e9, +0x2f9 and +0x309 all land on five-byte `jmp` stubs
+// (0x0002842F, 0x0000CE50, 0x0004772B, 0x0002240D, 0x000191AF twice, 0x000035D5,
+// 0x00014047, 0x0000D152, 0x0001CD7D, 0x00005A56, 0x00003A44). Each callee's
+// stand-in spelling is pinned to its stub in symbols.csv, the same
+// address-qualified ILT route the bank uses for ??1Rva00020BA3TailBase; the byte
+// gate resolves a call through those pins, not through /alternatename.
+
 // ??1ScriptEngine@@UAE@XZ
 ScriptEngine::~ScriptEngine()
 {
@@ -185,27 +205,4 @@ ScriptEngine::~ScriptEngine()
 	}
 
 	reset();
-}
-
-class ParticleSystemManager
-{
-public:
-	unsigned char m_unported[0x84];
-	void *m_sinkData;
-};
-extern ParticleSystemManager *TheParticleSystemManager;
-
-void Rva00339A80ParticleSystemSinkStart()
-{
-	if (g_rva012F0770Holder.m_target == 0)
-		return;
-
-	if (g_rva00339a80Node == 0)
-	{
-		g_rva00339a80Node = new Rva0033C070TailDtor;
-		g_rva012F0770Holder.m_target->adopt(g_rva00339a80Node);
-	}
-
-	g_rva012F0770Holder.m_target->attach(TheParticleSystemManager->m_sinkData);
-	g_rva012F0770Holder.m_target->start();
 }

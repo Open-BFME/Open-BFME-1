@@ -108,3 +108,47 @@ gain is authorship, not coverage.
 | `0x0035dd40` / `0x0035df10` | private helper `?rvaUniqueName0035a060/0035a2a0` - a pin cannot fix it (see the 20261130 note). |
 | `0x00077a90` 373 B | needs two inline-asm marker blocks; `/Od /Ob0` bank. |
 | 6 named market walls | unchanged; no dependency moved this pass. |
+
+## 5. 0x003492A0 update: the byte gate now PASSES; 11 DIR32 identities remain
+
+`targets/game/reverse/attempts/0x003492a0.cpp` is the working source.
+Measured 2026-12-01: `add_match.py '??1ScriptEngine@@UAE@XZ' 0x003492A0 928 ...`
+prints **Functions: OK 1/1** (928/928 bytes, zero non-relocation differences)
+with the node at 0x012F0754 file-static and eleven `symbols.csv` pins. Two things
+that were not obvious from the bank:
+
+* `/alternatename` does NOT resolve a call for the byte gate. `build.py` resolves
+  a REL32 only through `symbol_map`, i.e. `symbols.csv` pins; an alias is
+  link-time only (`tools/alias_guard.py` judges it, `build.py` never reads it).
+* the twelve call sites land on retail's incremental-link **thunks**, not bodies.
+  Read them out of the retail bytes at the row (call offset + 5 + rel32):
+  +0x6a 0x0002842F, +0xc5 0x0000CE50, +0x10e 0x0004772B, +0x120 0x0002240D,
+  +0x20b and +0x22e 0x000191AF, +0x28c 0x000035D5, +0x2c9 0x00014047,
+  +0x2d9 0x0000D152, +0x2e9 0x0001CD7D, +0x2f9 0x00005A56, +0x309 0x00003A44.
+  Thunk destinations, for identity work: 0x7367E0 ??1BfmeDualVtableReleaseDtor,
+  0x748430 ?d_00348430, 0x743CD0 ??1?$vector@UNamedReveal@@,
+  0x73D100 ?clear@?$_List_base@UGen_t_0033d100_p16cd@@, 0x73D0B0 ...p8cd,
+  0x743BB0 ??1?$vector@UGen_t_00343bb0_p8cd@@, 0x477FC0 and 0x7417A0/0x7416C0/
+  0x7415E0/0x741500 _Rb_tree destructors.
+
+The eleven pins (name, address) that make the byte gate green are exactly the
+`??1Rva003492A0*`, `??1ScienceVec`, `??1ObjectTypeCount`,
+`??1?$list@UAsciiStringObjectID...`, `?clear@?$_List_base@UAsciiString*...` and
+`?reset@ScriptEngine` spellings pinned at those thunk addresses.
+
+What still refuses the row (11 DIR32 findings, all identity, none byte):
+
+| finding | recorded identity at that address | route |
+|---|---|---|
+| `?g_rva012F0770Holder@@3VRva003492A0Holder@@A` at 0x012F0770 (x4) | `?TheBfmeObject_00C6FE50@@3VGen_00C6FE50Target@@A` | spell the holder **global** that name |
+| `??_7Rva003492A0Holder@@6B@` at 0x010E7530 | `??_7BfmeDualVtableReleaseDtor@@6B@` | the installed vtable must be that class's |
+| `??1ScienceVec@@QAE@XZ` at 0x00405277 | nothing owns it | multi-pin the destination beside the thunk pin |
+| `??1ObjectTypeCount@@QAE@XZ` at 0x0041AF00 | nothing owns it | same |
+| `??1?$list@UAsciiStringObjectID...@@QAE@XZ` at 0x004183BD (x4) | nothing owns it | same |
+
+The global and vtable rows point in opposite directions (the recorded global's
+type is `Gen_00C6FE50Target`, the recorded vtable's class is
+`BfmeDualVtableReleaseDtor`), so the last mile is a two-name model like
+`Rva00339A80ParticleSystemSinkStart.cpp`: a POD `Gen_00C6FE50Target` for the
+storage name plus an `__identifier("??_7BfmeDualVtableReleaseDtor@@6B@")`
+vtable store. Do NOT re-measure the body; it is done.
