@@ -33,7 +33,7 @@ public:
 };
 
 extern EstablishConnectionsMenu *TheEstablishConnectionsMenu;	///< retail 0x012F363C
-extern int buttonQuitID;										///< retail 0x012F39C0
+int buttonQuitID = 0;										///< retail 0x012F39C0
 
 #include "../../../../../Include/Common/NameKeyType.h"
 

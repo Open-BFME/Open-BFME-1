@@ -58,7 +58,7 @@ extern SubsystemInterfaceList *TheSubsystemList;
 extern GameLODManager *TheGameLODManager;
 extern NetworkInterface *TheNetwork;
 extern CommandList *TheCommandList;
-extern char *CommandsAt012ED5F4;
+char *CommandsAt012ED5F4 = 0;
 extern NameKeyGenerator *TheNameKeyGenerator;
 extern FileSystem *TheFileSystem;
 

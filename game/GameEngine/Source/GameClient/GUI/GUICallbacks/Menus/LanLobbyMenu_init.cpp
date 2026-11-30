@@ -82,7 +82,7 @@ inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer()
 extern Bool LANisShuttingDown;
 extern Bool LANbuttonPushed;
 extern Bool LANSocketErrorDetected;
-extern char * LANnextScreen;
+char * LANnextScreen = 0;
 
 static Int	initialGadgetDelay = 2;
 static Bool justEntered = FALSE;

@@ -18,7 +18,7 @@ extern float g_millisecondsToSeconds;
 extern int g_i18;
 extern const float g_01075954;
 extern AsciiString g_s20;
-extern int g_i24;
+int g_i24 = 0;
 extern float g_f28;
 
 extern Triple g_t2C;

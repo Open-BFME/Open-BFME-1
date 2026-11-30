@@ -49,7 +49,7 @@ int g_Va012D6DB0 = -1;
 extern int g_Va012D6DB4;
 extern int g_Va012D6DB8;
 extern int g_Va012D7198;
-extern int g_Va012ED614;
+int g_Va012ED614 = 0;
 class Waypoint;
 extern Waypoint *g_waypointListHead;
 class DisconnectMenu;

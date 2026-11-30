@@ -1,5 +1,5 @@
-extern int g_bfmeDescriptor3C0600;
-extern int g_bfmeDescriptor8C0600;
+int g_bfmeDescriptor3C0600 = 0;
+int g_bfmeDescriptor8C0600 = 0;
 int g_bfmeDescriptor5C0600 = 0;
 
 class Rva006C0600Registry
