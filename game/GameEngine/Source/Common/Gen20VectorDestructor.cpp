@@ -1,4 +1,6 @@
 // cl: /EHsc /D_STLP_USE_STATIC_LIB /MD
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 // The ILT at 0x00017EF4 is called from LuaScriptEngine::~LuaScriptEngine and

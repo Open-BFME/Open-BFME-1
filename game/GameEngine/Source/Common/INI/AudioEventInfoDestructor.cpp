@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Identity: the unique DefaultSoundEffect parser at 0xB1030 calls the audio
 // factory through vtable slot +0x110, reaches 0x6AE710, and assigns this
 // 0x98-byte family through ILT 0x3C6D7 -> 0xB0F00. Its INI table at
