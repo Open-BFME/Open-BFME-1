@@ -38,11 +38,25 @@ Everything else in the 83,909 uncovered bytes is one of:
   inside a baseline `no_ground_truth` (SafeDisc-stripped) range —
   `eligibility.no_ground_truth` returns True for `0x0006CF4A`, `0x00097ACA` and
   `0x0038449A`. They are not compiler output; no source can reproduce them.
-* **26 four-byte leaves** (`8bc1c3`, `8b01c3`, `8b4158c3`, ...) around
-  `0x0083FCC0`-`0x0084A6A0` and `0x00AFE6A0`. These are the 19 dword getters
-  withdrawn by 35f24f1bb8 ("sit inside STLport code", streambuf
-  eback/gptr/egptr and pbase/pptr/epptr shape) plus `0x00AFE6A0`, which carries
-  a `refuted` verdict. Do not re-land them as address names.
+* **the small leaves are all tombstoned, and re-landing one fails the
+  pre-commit guard.** I tried to close three of them (`0x008DA830`,
+  `0x0090C7D0`, `0x009E0250`, each exactly `8b c1 c3`, 16-aligned, int3 on both
+  sides, no REL32 caller, no ILT thunk, no dword VA anywhere in the image) as a
+  homogeneous batch in `UnclaimedThisReturners.cpp`. `add_match_batch` verified
+  the TU (87/87 matched) and then `check_csv` refused all three: every one is
+  already in `targets/game/reverse/deleted_rows.csv` with its reason
+  ("address-derived this-returner withdrawn before push: neighbours are
+  STLport/vendored/inputs-reference rows so the library identity may be
+  recoverable", and for `0x0090C7D0` "symbols.csv pins
+  `?Unlock@Rva0090C710SurfaceLockView@@QAEXXZ` here (W3DShroud::render
+  caller)"). The same file tombstones the rest of the tail: the four
+  `8bc1c3` leaves at `0x008452F0`-`0x00845440`, the dword getters around
+  `0x0083FCC0`-`0x0084A6A0` (35f24f1bb8), `0x007FA660`
+  (`??0Rva007FA660VfptrCtor`, "its vftable has an existing owner class whose TU
+  defines no matching member"), `0x009EE5F0` (renamed twice, vftable owner) and
+  `0x00AFE6A0` ("WeaponSet Lookup is a non-code .data pointer table"). **Query
+  `deleted_rows.csv` before writing any address-named leaf**: the whole small
+  body tail of this lane is closed on purpose, not by oversight.
 * interiors of rowed bodies (`0x00634EC0`, `0x0076E7F0`, `0x001888B0`) whose
   ledger row starts 0x20-0x31 bytes later, and one 5-byte `?j_` thunk target
   (`0x009EF900`).
@@ -111,6 +125,17 @@ ILT thunk `0x000314AD`, and that thunk is called from `+0` of
 `Peer`/`qr2` machinery. No game-side caller, no vtable. Address-naming this
 would hide a recoverable library identity, which is the same rule that withdrew
 the 19 dword getters (35f24f1bb8). Recorded as a library lead, not as lane work.
+
+## State of the lane after this pass
+
+The only work left in this lane is the eight free-standing bodies in §1: six
+served by `carve_unclaimed.py`, two recorded here. Two of them hold banks at
+0.99+ that are walled on a compiler tie (measured today, see
+`00289e50-tail-regalloc-20261106.md`), two are 2248 B and 7643 B with prior
+0.17 selections, one is `GameLogic::startNewGame` at 7643 B, one is the
+disputed `0x00778590`, and two are the bodies in §2 and §3. There is no
+sub-1 KB anonymous body, no exact twin, no masked-relocation twin (checked for
+all eight against every rowed body of the same size) and no unclaimed leaf.
 
 ## Next steps that are worth a body
 
