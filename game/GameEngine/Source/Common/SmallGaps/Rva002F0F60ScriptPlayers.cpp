@@ -6,6 +6,9 @@ struct Rva002F0F60Arg { int m_0; int m_4; int m_value; };
 struct Rva002EE330Sub { void apply(int value); };
 struct Rva002EE330Player { char m_pad[0x30]; Rva002EE330Sub m_sub; };
 struct Rva002EE330PlayerList { Rva002EE330Player* nextFromMask(unsigned short* mask); };
+// Nothing defines this name; its pin is the five-byte ILT ?j_0002ee60@@YAXXZ
+// (game/gen_small/thunks_022.cpp, matched gen-thunk, target 0x004df4a0), so bind it there.
+#pragma comment(linker, "/alternatename:?nextFromMask@Rva002EE330PlayerList@@QAEPAURva002EE330Player@@PAG@Z=?j_0002ee60@@YAXXZ")
 // ?ThePlayerList@@3PAVPlayerList@@A -- retail 0x012ED748, defined once in
 // Common/RTS/PlayerList.cpp. The view above is this TU's own layout of it.
 class PlayerList;
