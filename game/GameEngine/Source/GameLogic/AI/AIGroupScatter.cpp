@@ -25,16 +25,23 @@ struct Coord2D
 		return (Real)sqrt(x * x + y * y);
 	}
 
-	void normalize(void)
-	{
-		Real len = length();
-		if (len != g_rva01075350)
-		{
-			x *= g_bfmeDefaultBU / len;
-			y *= g_bfmeDefaultBU / len;
-		}
-	}
 };
+
+// Retail holds exactly one Coord2D::normalize body (0x0014FF40, the WWMath
+// definition). This TU's scatter delta inlines a BU-scaled variant of it, so a
+// member definition here would emit a second pick-any copy of that mangled name
+// beside coord2d.cpp's exclusive one -- the pair link.exe 7.10 reports as a
+// duplicate (LNK2005/LNK4006) -- and retail shows no such copy. Keep the
+// inlined arithmetic, keep the name off the symbol table.
+static void normalizeScatterDelta(Coord2D *coord)
+{
+	Real len = coord->length();
+	if (len != g_rva01075350)
+	{
+		coord->x *= g_bfmeDefaultBU / len;
+		coord->y *= g_bfmeDefaultBU / len;
+	}
+}
 
 class Object;
 class Waypoint;
@@ -462,7 +469,7 @@ void AIGroup::groupScatter(::CommandSourceType cmdSource)
 		dest = unitPos;
 		delta.x = unitPos.x - center.x;
 		delta.y = unitPos.y - center.y;
-		delta.normalize();
+		normalizeScatterDelta(&delta);
 		dest.x += delta.x * 4 * theUnit->getBoundingCircleRadius();
 		dest.y += delta.y * 4 * theUnit->getBoundingCircleRadius();
 		ai->m_bfmeCommands.aiMoveToPosition(&dest, cmdSource);
