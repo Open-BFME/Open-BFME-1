@@ -184,11 +184,11 @@ public:
 	GameSlot(const GameSlot &other);
 	void reset();
 
-	void setState(SlotState state,
+	void setStateLocal(SlotState state,
 		UnicodeString name = UnicodeString::TheEmptyString,
 		const GameSlotConnectInfo *connectInfo = 0)
 	{
-		if (!(isAI() && (state == SLOT_EASY_AI || state == SLOT_MED_AI ||
+		if (!(isAILocal() && (state == SLOT_EASY_AI || state == SLOT_MED_AI ||
 			state == SLOT_BRUTAL_AI)))
 		{
 			m_color = -1;
@@ -232,13 +232,13 @@ public:
 	m_ip = 0;
 	}
 
-	Bool isOccupied() const
+	Bool isOccupiedLocal() const
 	{
 		return m_state == SLOT_PLAYER || m_state == SLOT_EASY_AI ||
 			m_state == SLOT_MED_AI || m_state == SLOT_BRUTAL_AI;
 	}
 
-	Bool isAI() const
+	Bool isAILocal() const
 	{
 		return m_state == SLOT_EASY_AI || m_state == SLOT_MED_AI ||
 			m_state == SLOT_BRUTAL_AI;
@@ -331,12 +331,12 @@ void GameInfo::closeOpenSlots()
 {
 	for (Int i = 0; i < MAX_SLOTS; ++i)
 	{
-		if (!(getSlot(i)->isOccupied()))
+		if (!(getSlot(i)->isOccupiedLocal()))
 		{
 			GameSlot newSlot;
 			GameSlotConnectInfo connectInfo;
 			connectInfo.m_port = 0;
-			newSlot.setState(SLOT_CLOSED, UnicodeString::TheEmptyString,
+			newSlot.setStateLocal(SLOT_CLOSED, UnicodeString::TheEmptyString,
 				(const GameSlotConnectInfo *)&connectInfo);
 			typedef void (GameInfo::*SetSlotFn)(Int, GameSlot);
 			// setSlot is reached through its ILT thunk at 0x0001da39. The

@@ -49,7 +49,7 @@ class GlobalData { public:
 extern GlobalData *TheWritableGlobalData;
 class BfmeGameLogicPause { public: bool isGamePaused(); };
 class GameLogic { public:
-Object *findObjectByID(int); bool isGamePaused() { return reinterpret_cast<BfmeGameLogicPause*>(this)->isGamePaused(); }
+Object *findObjectByID(int); bool isGamePausedLocal() { return reinterpret_cast<BfmeGameLogicPause*>(this)->isGamePaused(); }
  char gap0000[268];
  int field010c; // +0x10c
  char gap0110[13];
@@ -584,7 +584,7 @@ void W3DView::update()
                 } else { curpos.x+=dx*FollowFactor007446A0; curpos.y+=dy*FollowFactor007446A0; }
             }
             if(!(TheScriptEngine->frozen()) &&
-                !reinterpret_cast<BfmeScriptEngineFreezeExtra*>(TheScriptEngine)->get() && !TheGameLogic->isGamePaused())
+                !reinterpret_cast<BfmeScriptEngineFreezeExtra*>(TheScriptEngine)->get() && !TheGameLogic->isGamePausedLocal())
                 m_previousLookAtPosition=*reinterpret_cast<Coord2D*>(&m_pos);
             m_pos=curpos;
             if(m_snapImmediate) m_snapImmediate=false;
@@ -593,7 +593,7 @@ void W3DView::update()
             recalcCamera=true;
         }
     }
-    if(!(TheScriptEngine->frozen()) && !TheGameLogic->isGamePaused() && !TheGameLogic->field011d) {
+    if(!(TheScriptEngine->frozen()) && !TheGameLogic->isGamePausedLocal() && !TheGameLogic->field011d) {
         if(updateCameraMovements()) { recalcCamera=true; didScriptedMovement=true; }
     } else {
         if(field2354 || m_doingMoveCameraOnWaypointPath || field0204 || m_doingZoomCamera || m_doingScriptedCameraLock || field027c)
@@ -621,7 +621,7 @@ void W3DView::update()
                 m_terrainHeightUnderCamera=height;
             } else m_terrainHeightUnderCamera=getHeightAroundPos(m_pos.x,m_pos.y);
             m_currentHeightAboveGround=m_cameraOffset.z*m_zoom-m_terrainHeightUnderCamera;
-            if(TheTerrainLogic && TheWritableGlobalData && TheInGameUI && m_okToAdjustHeight && !TheGameLogic->isGamePaused()) {
+            if(TheTerrainLogic && TheWritableGlobalData && TheInGameUI && m_okToAdjustHeight && !TheGameLogic->isGamePausedLocal()) {
                 float desiredZoom=((double)m_heightAboveGround+m_terrainHeightUnderCamera)/m_cameraOffset.z;
                 if(didScriptedMovement || (TheGameLogic->field010c==3 && TheWritableGlobalData->field0c0d)) {
                     m_heightAboveGround=m_currentHeightAboveGround;
