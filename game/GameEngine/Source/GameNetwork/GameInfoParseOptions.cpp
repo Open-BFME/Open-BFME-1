@@ -187,7 +187,7 @@ class GameInfo {
     // apart: one body, one name (tools/one_identity.py).
     GameSlot *bfmeGetSlotBounded(int i) { return i < 0 || i >= 8 ? 0 : m_slots[i]; }
     void setMapContentsMask(int n) { m_mapContentsMask = n; }
-    void setSeed(int n) { m_seed = n; }
+    void setSeedViaILT(int n) { m_seed = n; }
     const GameSlot *getConstSlot(int i) const { return i < 0 || i >= 8 ? 0 : m_slots[i]; }
     AsciiString getMap() const;
     int getMapContentsMask() const { return m_mapContentsMask; }
@@ -597,7 +597,7 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options, Bool useInc
         game->setMapCRC(mapCRC);
         game->setMapSize(mapSize);
         game->setMapContentsMask(mapContentsMask);
-        game->setSeed(seed);
+        game->setSeedViaILT(seed);
 
         return true;
     }

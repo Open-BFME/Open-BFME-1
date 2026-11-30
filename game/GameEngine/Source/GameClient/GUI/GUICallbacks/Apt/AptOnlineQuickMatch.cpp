@@ -9,7 +9,7 @@
 // copy is the matched Rva00506720Layout::update (0x00506720,
 // WOLQuickMatchMenuUpdate.cpp). This TU reuses that sibling's declarations
 // verbatim (response, staging room, slot, PlayerInfo, config and map cache
-// models; the setSeed ILT adapter), with the differences this body shows:
+// models; the setSeedViaILT ILT adapter), with the differences this body shows:
 // the QM mode comes from the receiver's +0x78, the map must seat exactly
 // numPlayers, PlayerInfo's destructor is compiler-generated, setPlayerTemplate
 // and setGameName are inline, a 1v1/2v2 value from response +0x194 goes to
@@ -481,7 +481,7 @@ public:
   int mapMask, seed;
   int rva50, useStats;
   void setMap(AsciiString);
-  __forceinline void setSeed(int n) {
+  __forceinline void setSeedViaILT(int n) {
     typedef void (GameInfo::*Method)(int);
     union {
       void (*raw)();
@@ -676,7 +676,7 @@ static inline void assignCString00559840(AsciiString &s, const char *text) {
 // ?handleMatched@Rva00559840QuickMatch@@QAEXAAVPeerResponse@@@Z
 void Rva00559840QuickMatch::handleMatched(PeerResponse &resp) {
   TheGameSpyGame->enterGame();
-  TheGameSpyGame->setSeed(resp.qmStatus.seed);
+  TheGameSpyGame->setSeedViaILT(resp.qmStatus.seed);
   TheGameSpyGame->markGameAsQM(rva78);
 
   Int i;

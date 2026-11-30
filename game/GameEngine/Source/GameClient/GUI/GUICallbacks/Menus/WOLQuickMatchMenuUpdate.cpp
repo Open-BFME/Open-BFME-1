@@ -467,7 +467,7 @@ public:
   int mapMask, seed;
   int rva50, useStats;
   void setMap(AsciiString);
-  __forceinline void setSeed(int n) {
+  __forceinline void setSeedViaILT(int n) {
     typedef void (GameInfo::*Method)(int);
     union {
       void (*raw)();
@@ -876,7 +876,7 @@ void Rva00506720Layout::update(void *userData) {
           buttonWiden->winEnable(FALSE);
 
           TheGameSpyGame->enterGame();
-          TheGameSpyGame->setSeed(resp.qmStatus.seed);
+          TheGameSpyGame->setSeedViaILT(resp.qmStatus.seed);
 
           int qmMode;
           switch (resp.qmStatus.poolSize) {

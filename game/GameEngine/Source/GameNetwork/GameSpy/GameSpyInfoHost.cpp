@@ -49,12 +49,12 @@ public:
 
 };
 // Existing ILT1F4A6 writes this+0x4c at61E9D0. The older ZH-named
-// setSeed ledger row writes+0x48 instead, so keep this BFME route explicit.
+// setSeedViaILT ledger row writes+0x48 instead, so keep this BFME route explicit.
 extern void j_0001f4a6();
 class GameInfo{
 public:
  virtual void v0();virtual void v1();virtual void reset();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void adjustSlotsForMap();
- void enterGame();void setSeed(int value){typedef void(GameInfo::*F)(int);union{void(*entry)();F method;}call;call.entry=j_0001f4a6;(this->*call.method)(value);}void setSlot(int,GameSlot);void setMap(AsciiString);
+ void enterGame();void setSeedViaILT(int value){typedef void(GameInfo::*F)(int);union{void(*entry)();F method;}call;call.entry=j_0001f4a6;(this->*call.method)(value);}void setSlot(int,GameSlot);void setMap(AsciiString);
  char fields[0x30];NetAddress address;char tail[0x1c];
 };
 class GameSpyStagingRoom:public GameInfo{
@@ -81,7 +81,7 @@ void GameSpyInfo::markAsStagingRoomHost()
     hosting = true;
     room.reset();
     room.enterGame();
-    room.setSeed(GetTickCount());
+    room.setSeedViaILT(GetTickCount());
 
     GameSlot newSlot;
     UnicodeString uName;

@@ -94,7 +94,7 @@ public:
 	void setMap(AsciiString mapName);
 	void setMapCRC(UnsignedInt mapCRC);
 	void setMapSize(UnsignedInt mapSize);
-	void setSeed(Int seed)
+	void setSeedViaILT(Int seed)
 	{
 		typedef void (GameInfo::*Method)(Int);
 		union
@@ -363,7 +363,7 @@ bool BfmeAptScreenSkirmish::rva0057BE50()
 	}
 	ParseAsciiStringToGameInfo(reinterpret_cast<Rva00579160Current *>(TheSkirmishGameInfo),
 		((Rva0000BAD7Owner *)&m_honors)->getSlotList(), true);
-	reinterpret_cast<Rva00579160Current *>(TheSkirmishGameInfo)->setSeed(GetTickCount());
+	reinterpret_cast<Rva00579160Current *>(TheSkirmishGameInfo)->setSeedViaILT(GetTickCount());
 	reinterpret_cast<Rva00579160Current *>(TheSkirmishGameInfo)->setMap(
 		((Rva0009E830Prefs *)&m_honors)->getPreferredMap());
 
