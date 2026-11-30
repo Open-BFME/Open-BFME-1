@@ -2007,27 +2007,8 @@ void ScriptActions::doMoveCameraAlongWaypointPath(const AsciiString& waypoint, R
 //-------------------------------------------------------------------------------------------------
 /** doAttack */
 //-------------------------------------------------------------------------------------------------
-// ?doAttack@ScriptActions@@IAEXABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doAttack(const AsciiString& attackerName, const AsciiString& victimName)
-{
-	Team *attackingTeam = TheScriptEngine->getTeamNamed( attackerName );
-	// The team is the team based on the name, and the calling team (if any) and the team that
-	// triggered the condition.  jba. :)
-	const Team *victimTeam = TheScriptEngine->getTeamNamed( victimName );
-	
-	// sanity
-	if( attackingTeam == NULL || victimTeam == NULL )
-		return;
-
-	AIGroup *aiGroup = TheAI->createGroup();
-	if (!aiGroup) {
-		return;
-	}
-
-	attackingTeam->getTeamAsAIGroup(aiGroup);
-	aiGroup->groupAttackTeam(victimTeam, NO_MAX_SHOTS_LIMIT, CMD_FROM_SCRIPT);
-
-}
+// The retail body is owned by game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsTeamOrders.cpp.
+// Single-identity split; the standalone TU reproduces retail (0x002F2840).
 
 //-------------------------------------------------------------------------------------------------
 /** doNamedAttack */
@@ -2841,23 +2822,8 @@ void ScriptActions::doTeamFollowWaypoints(const AsciiString& teamName, const Asc
 //-------------------------------------------------------------------------------------------------
 /** doTeamGuardObject */
 //-------------------------------------------------------------------------------------------------
-// ?doTeamGuardObject@ScriptActions@@IAEXABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doTeamGuardObject(const AsciiString& teamName, const AsciiString& unitName)
-{
-	Object *theUnit = TheScriptEngine->getUnitNamed( unitName );
-	Team *theTeam = TheScriptEngine->getTeamNamed( teamName );
-	if (!theTeam || !theUnit) {
-		return;
-	}
-
-	AIGroup* theGroup = TheAI->createGroup();
-	if (!theGroup) {
-		return;
-	}
-	theTeam->getTeamAsAIGroup(theGroup);
-
-	theGroup->groupGuardObject( theUnit, GUARDMODE_NORMAL, CMD_FROM_SCRIPT );
-}
+// The retail body is owned by game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsGuard.cpp.
+// Single-identity split; the standalone TU reproduces retail (0x002F3490).
 
 //-------------------------------------------------------------------------------------------------
 /** doTeamGuardArea */
@@ -5147,34 +5113,8 @@ void ScriptActions::doNamedUseCommandButtonAbilityUsingWaypointPath( const Ascii
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?doTeamUseCommandButtonAbility@ScriptActions@@IAEXABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doTeamUseCommandButtonAbility( const AsciiString& team, const AsciiString& ability )
-{
-	Team *theTeam = TheScriptEngine->getTeamNamed( team );
-	// The team is the team based on the name, and the calling team (if any) and the team that
-	// triggered the condition.  jba. :)
-	if( !theTeam ) 
-	{
-		return;
-	}
-
-	const CommandButton *commandButton = TheControlBar->findCommandButton( ability );
-	if( !commandButton )
-	{
-		return;
-	}
-
-
-	AIGroup* theGroup = TheAI->createGroup();
-	if( !theGroup ) 
-	{
-		return;
-	}
-
-	theTeam->getTeamAsAIGroup( theGroup );
-	
-	theGroup->groupDoCommandButton( commandButton, CMD_FROM_SCRIPT );
-}
+// The retail body is owned by game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsCommandButton.cpp.
+// Single-identity split; the standalone TU reproduces retail (0x002F4A20).
 
 //-------------------------------------------------------------------------------------------------
 // doTeamUseCommandButtonAbilityOnNamed@ScriptActions@@IAEXABVAsciiString@@00@Z
