@@ -6,7 +6,7 @@
 
 class AIMoveAndEvacuateState
 {
-protected:
+public:
 	virtual ~AIMoveAndEvacuateState();
 private:
 	friend void forceAIMoveAndEvacuateStateDeletingDestructor();
@@ -14,7 +14,7 @@ private:
 
 class AIMoveAndDeleteState
 {
-protected:
+public:
 	virtual ~AIMoveAndDeleteState();
 private:
 	friend void forceAIMoveAndDeleteStateDeletingDestructor();

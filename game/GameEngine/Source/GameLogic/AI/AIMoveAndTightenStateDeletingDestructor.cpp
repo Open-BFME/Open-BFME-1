@@ -28,7 +28,7 @@ class AIMoveAndTightenState : public AIInternalMoveToState
 {
 	friend void forceAIMoveAndTightenStateDeletingDestructor();
 
-protected:
+public:
 	virtual ~AIMoveAndTightenState();
 };
 

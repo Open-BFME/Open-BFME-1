@@ -29,7 +29,7 @@ private:
 
 class AIEnterState
 {
-protected:
+public:
 	virtual ~AIEnterState();
 private:
 	friend void forceAIEnterStateDeletingDestructor();

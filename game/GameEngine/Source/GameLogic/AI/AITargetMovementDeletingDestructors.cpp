@@ -6,7 +6,7 @@
 
 class AIMoveOutOfTheWayState
 {
-protected:
+public:
 	virtual ~AIMoveOutOfTheWayState();
 private:
 	friend void forceAIMoveOutOfTheWayStateDeletingDestructor();
@@ -14,7 +14,7 @@ private:
 
 class AIMoveAwayFromRepulsorsState
 {
-protected:
+public:
 	virtual ~AIMoveAwayFromRepulsorsState();
 private:
 	friend void forceAIMoveAwayFromRepulsorsStateDeletingDestructor();
@@ -22,7 +22,7 @@ private:
 
 class AIAttackPursueTargetState
 {
-protected:
+public:
 	virtual ~AIAttackPursueTargetState();
 private:
 	friend void forceAIAttackPursueTargetStateDeletingDestructor();

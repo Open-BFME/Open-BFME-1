@@ -41,7 +41,7 @@ public:
 
 class AIMoveOntoWallState : public OwnedPtrBase000A1B30
 {
-protected:
+public:
 	virtual ~AIMoveOntoWallState();
 
 private:

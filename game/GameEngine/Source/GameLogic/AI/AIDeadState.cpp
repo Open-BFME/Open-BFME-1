@@ -33,7 +33,7 @@ class AIDeadState : public State
 public:
 	AIDeadState(StateMachine *machine);
 
-protected:
+public:
 	virtual ~AIDeadState();
 };
 

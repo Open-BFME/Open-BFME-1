@@ -29,13 +29,13 @@ struct Rva00173F30 : public R4Base000A1B30
 
 class AIBackAwayAndCowerState : public Rva00173F30
 {
-protected:
+public:
 	virtual ~AIBackAwayAndCowerState();
 private:
 	friend void forceAIBackAwayAndCowerStateDeletingDestructor();
 };
 
-// ??1AIBackAwayAndCowerState@@MAE@XZ present-unmatched
+// ??1AIBackAwayAndCowerState@@UAE@XZ present-unmatched
 AIBackAwayAndCowerState::~AIBackAwayAndCowerState()
 {
 }

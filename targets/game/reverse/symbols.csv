@@ -4616,15 +4616,15 @@ name,address,notes
 ??1AIAttackMeleeHordeWaitPathState@@UAE@XZ,0x0002200C,vtable 0x00C97BE0 slots name AIAttackMeleeHordeWaitPathState; protected complete destructor called by wrapper 0x0017F6C0
 ??1AIAttackMeleeHordeWaitState@@UAE@XZ,0x00041C68,vtable 0x00C97B68 slots name AIAttackMeleeHordeWaitState; protected complete destructor called by wrapper 0x0017F680 ilt-verified=T1-access(efp=6.52e-04)
 ??1AIAttackMeleeSquishState@@UAE@XZ,0x00013D59,exact protected complete-destructor ILT for this state; the shared AIInternalMoveToState body at 0x00172430 is called through 0x00013D59 by scalar wrapper 0x00185490 ilt-verified=T1-access(efp=1.63e-03)
-??1AIAttackPursueTargetState@@MAE@XZ,0x0003C687,exact constructor 0x0017F700 and dedicated vtable 0x0109A5C8 establish the protected complete destructor called by wrapper 0x001853D0
+??1AIAttackPursueTargetState@@UAE@XZ,0x0003C687,exact constructor 0x0017F700 and dedicated vtable 0x0109A5C8 establish the protected complete destructor called by wrapper 0x001853D0;ilt-verified=T1-access(efp=1.63e-03)
 ??1AIAttackSquadState@@MAE@XZ,0x00006F41,exact constructor 0x00171330 and dedicated vtable 0x01097E30 establish the protected complete destructor called by wrapper 0x0017FF20
 ??1AIAttackSwoopThenIdleStateMachine@@UAE@XZ,0x000298D9,AIAttackSwoopThenIdleStateMachine complete destructor ILT; wrapper call and vtable slot-zero route to 0x002BBAC0 body identified by matching vptr reseat and StateMachine tail jump
 ??1AIAttackThenIdleStateMachine@@MAE@XZ,0x00006BDB,protected complete destructor ILT called by scalar wrapper 0x0016F310; exact constructor 0x00184A40 installs dedicated vtable 0x010976F8
-??1AIBackAwayAndCowerState@@MAE@XZ,0x000061CC,vtable 0x00C97AF8 slots name AIBackAwayAndCowerState; protected complete destructor called by wrapper 0x0017F540
+??1AIBackAwayAndCowerState@@UAE@XZ,0x000061CC,vtable 0x00C97AF8 slots name AIBackAwayAndCowerState; protected complete destructor called by wrapper 0x0017F540;ilt-verified=T1-access(efp=8.15e-03)
 ??1AIBackAwayState@@UAE@XZ,0x0004915C,exact constructor 0x001804B0 and dedicated vtable 0x0109AE00 establish the protected complete destructor called by wrapper 0x00185890; chain reaches exact AIInternalMoveToState ilt-verified=T1-access(efp=5.22e-03)
 ??1AIBusyState@@MAE@XZ,0x00002D60,exact constructor 0x00170FC0 and dedicated vtable 0x01097AA0 establish the protected complete destructor called by wrapper 0x0017F310
 ??1AICommandParms@@QAE@XZ,0x000D7330,implicit AICommandParms destructor: DeployStyleAIUpdate::setMyState 0x002B5800 calls it (through ILT 0x00017C2E) with ECX = the whole AICommandParms local at the end of both restore-command scopes; the body frees only the 12-byte-element vector at +0x20/+0x28 which is m_coords (vector<Coord3D>), the one non-trivial member
-??1AIDeadState@@MAE@XZ,0x00047B9F,AIDeadState complete destructor ILT called by scalar wrapper 0x0017FF50; thunk reaches the State base destructor body through 0x0017FF80
+??1AIDeadState@@UAE@XZ,0x00047B9F,AIDeadState complete destructor ILT called by scalar wrapper 0x0017FF50; thunk reaches the State base destructor body through 0x0017FF80;ilt-verified=T1-access(efp=2.28e-03)
 ??1AIDockAdvancePositionState@@UAE@XZ,0x00016F31,vtable 0x00C95C68 slots name AIDockAdvancePositionState; protected complete destructor called by wrapper 0x0014F4D0 ilt-verified=T1-access(efp=2.94e-03)
 ??1AIDockMachine@@MAE@XZ,0x0000B7C6,protected complete destructor ILT called by scalar wrapper 0x0014F120; exact constructor 0x0014F7C0 installs dedicated vtable 0x01095A38
 ??1AIDockMoveToEntryState@@UAE@XZ,0x000315ED,vtable 0x00C95CC0 slots name AIDockMoveToEntryState; protected complete destructor called by wrapper 0x0014F550 ilt-verified=T1-access(efp=2.28e-03)
@@ -4632,7 +4632,7 @@ name,address,notes
 ??1AIDockProcessDockState@@UAE@XZ,0x0003E6CB,vtable 0x00C95EA0 slots name AIDockProcessDockState; protected complete destructor called by wrapper 0x0014FBD0 ilt-verified=T1-access(efp=2.28e-03)
 ??1AIDockState@@MAE@XZ,0x0002FB1C,AIDockState complete destructor ILT called by scalar wrapper 0x0017FF90; thunk reaches the matched 106-byte teardown at 0x0017D7A0 whose vptr store and owned-machine cleanup establish identity
 ??1AIDockWaitForClearanceState@@UAE@XZ,0x0001AD66,vtable 0x00C95BF0 slots name AIDockWaitForClearanceState; protected complete destructor called by wrapper 0x0014F780 ilt-verified=T1-access(efp=1.96e-03)
-??1AIEnterState@@MAE@XZ,0x0000D7B0,exact constructor 0x0017FFF0 and dedicated vtable 0x0109ABD0 establish the protected complete destructor called by wrapper 0x00185790
+??1AIEnterState@@UAE@XZ,0x0000D7B0,exact constructor 0x0017FFF0 and dedicated vtable 0x0109ABD0 establish the protected complete destructor called by wrapper 0x00185790;ilt-verified=T1-access(efp=6.52e-04)
 ??1AIExitState@@MAE@XZ,0x0001B22F,vtable 0x00C98120 slots name AIExitState; protected complete destructor called by wrapper 0x001801C0
 ??1AIFollowPathAsTeamState@@UAE@XZ,0x00013F66,AIFollowPathAsTeamState complete virtual destructor ILT; scalar wrapper 0x00183AC0 calls this route to cleanup body 0x00179550 which deletes the +0x60 attack-move submachine and then calls AIInternalMoveToState destructor through ILT 0x0004AAF7
 ??1AIFollowPathState@@UAE@XZ,0x00014768,exact constructor 0x0017FC60 and dedicated vtable 0x0109A9F0 establish the protected complete destructor called by wrapper 0x00185600 ilt-verified=T1-access(efp=1.63e-03)
@@ -4655,12 +4655,12 @@ name,address,notes
 ??1AIHuntState@@MAE@XZ,0x000409BC,vtable 0x00C98330 slots name AIHuntState; protected complete destructor called by wrapper 0x001802C0
 ??1AIIdleState@@MAE@XZ,0x00026BBB,exact constructor 0x00180320 and dedicated vtable 0x0109AD20 establish the protected complete destructor called by wrapper 0x001803A0
 ??1AIInternalMoveToState@@UAE@XZ,0x0004AAF7,route=0x00172430; complete state destructor00183C10 calls canonical AIInternalMoveToState through actual retail ILT; decoded call at00183C59
-??1AIMoveAndDeleteState@@MAE@XZ,0x00018D6D,exact constructor 0x0017FD70 and dedicated vtable 0x0109AAD8 establish the protected complete destructor called by wrapper 0x00185680
-??1AIMoveAndEvacuateState@@MAE@XZ,0x00018458,exact constructor 0x0017FD10 and dedicated vtable 0x0109AA60 establish the protected complete destructor called by wrapper 0x00185640
-??1AIMoveAndTightenState@@MAE@XZ,0x000174A9,AIMoveAndTightenState complete destructor ILT called by scalar wrapper 0x00185260; thunk 0x0017F440 reaches the matched AIInternalMoveToState destructor route 0x0004AAF7
-??1AIMoveAwayFromRepulsorsState@@MAE@XZ,0x00047587,exact constructor 0x0017F450 and dedicated vtable 0x0109A368 establish the protected complete destructor called by wrapper 0x00185290
-??1AIMoveOntoWallState@@MAE@XZ,0x00010C4E,vtable 0x00C98540 slots name AIMoveOntoWallState; protected complete destructor called by wrapper 0x00181BE0
-??1AIMoveOutOfTheWayState@@MAE@XZ,0x0001F587,exact constructor 0x0017F350 and dedicated vtable 0x0109A278 establish the protected complete destructor called by wrapper 0x00185220
+??1AIMoveAndDeleteState@@UAE@XZ,0x00018D6D,exact constructor 0x0017FD70 and dedicated vtable 0x0109AAD8 establish the protected complete destructor called by wrapper 0x00185680;ilt-verified=T1-access(efp=1.63e-03)
+??1AIMoveAndEvacuateState@@UAE@XZ,0x00018458,exact constructor 0x0017FD10 and dedicated vtable 0x0109AA60 establish the protected complete destructor called by wrapper 0x00185640;ilt-verified=T1-access(efp=1.96e-03)
+??1AIMoveAndTightenState@@UAE@XZ,0x000174A9,AIMoveAndTightenState complete destructor ILT called by scalar wrapper 0x00185260; thunk 0x0017F440 reaches the matched AIInternalMoveToState destructor route 0x0004AAF7;ilt-verified=T1-access(efp=1.63e-03)
+??1AIMoveAwayFromRepulsorsState@@UAE@XZ,0x00047587,exact constructor 0x0017F450 and dedicated vtable 0x0109A368 establish the protected complete destructor called by wrapper 0x00185290;ilt-verified=T1-access(efp=9.78e-04)
+??1AIMoveOntoWallState@@UAE@XZ,0x00010C4E,vtable 0x00C98540 slots name AIMoveOntoWallState; protected complete destructor called by wrapper 0x00181BE0;ilt-verified=T1-access(efp=8.81e-03)
+??1AIMoveOutOfTheWayState@@UAE@XZ,0x0001F587,exact constructor 0x0017F350 and dedicated vtable 0x0109A278 establish the protected complete destructor called by wrapper 0x00185220;ilt-verified=T1-access(efp=2.28e-03)
 ??1AIMoveToPositionAndDieState@@MAE@XZ,0x000324BB,exact constructor 0x0017FDC0 and dedicated vtable 0x0109AB50 establish the protected complete destructor called by wrapper 0x001856C0; chain reaches exact AIInternalMoveToState
 ??1AIMoveToState@@MAE@XZ,0x00046D7B,exact constructor 0x00173430 and dedicated vtable 0x01098F08 establish the protected complete destructor called by wrapper 0x00182120
 ??1AIMoveToStateSA@@UAE@XZ,0x0004B475,constructor 0x00173620 and dedicated vtable 0x01098FA8 establish the protected complete destructor called by wrapper 0x00182150; destructor chains to exact AIInternalMoveToState
@@ -12467,19 +12467,19 @@ name,address,notes
 ??_GAIAttackMeleeHordeWaitPathState@@UAEPAXI@Z,0x0002A3CE,vtable 0x00C97BE0 slot zero routes through this ILT to scalar wrapper 0x0017F6C0
 ??_GAIAttackMeleeHordeWaitState@@UAEPAXI@Z,0x00012B1B,vtable 0x00C97B68 slot zero routes through this ILT to scalar wrapper 0x0017F680 ilt-verified=T1-access(efp=6.52e-04)
 ??_GAIAttackMeleeSquishState@@UAEPAXI@Z,0x0003E30B,dedicated vtable 0x0109A738 slot-zero ILT; routes to scalar wrapper 0x00185490 ilt-verified=T1-access(efp=1.63e-03)
-??_GAIAttackPursueTargetState@@MAEPAXI@Z,0x000203F1,dedicated vtable 0x0109A5C8 slot zero routes to scalar wrapper 0x001853D0
+??_GAIAttackPursueTargetState@@UAEPAXI@Z,0x000203F1,dedicated vtable 0x0109A5C8 slot zero routes to scalar wrapper 0x001853D0;ilt-verified=T1-access(efp=1.63e-03)
 ??_GAIAttackSquadState@@MAEPAXI@Z,0x0000F0BF,dedicated vtable 0x01097E30 slot zero routes to scalar wrapper 0x0017FF20
-??_GAIBackAwayAndCowerState@@MAEPAXI@Z,0x00014CF9,vtable 0x00C97AF8 slot zero routes through this ILT to scalar wrapper 0x0017F540
+??_GAIBackAwayAndCowerState@@UAEPAXI@Z,0x00014CF9,vtable 0x00C97AF8 slot zero routes through this ILT to scalar wrapper 0x0017F540;ilt-verified=T1-access(efp=8.15e-03)
 ??_GAIBackAwayState@@UAEPAXI@Z,0x00025E19,dedicated vtable 0x0109AE00 slot zero routes to scalar wrapper 0x00185890 ilt-verified=T1-access(efp=5.22e-03)
 ??_GAIBusyState@@MAEPAXI@Z,0x0004897D,dedicated vtable 0x01097AA0 slot zero routes through this ILT to scalar wrapper 0x0017F310
-??_GAIDeadState@@MAEPAXI@Z,0x00042B04,dedicated vtable 0x01097EA0 slot zero routes through this ILT to scalar wrapper 0x0017FF50
+??_GAIDeadState@@UAEPAXI@Z,0x00042B04,dedicated vtable 0x01097EA0 slot zero routes through this ILT to scalar wrapper 0x0017FF50;ilt-verified=T1-access(efp=2.28e-03)
 ??_GAIDockAdvancePositionState@@UAEPAXI@Z,0x0004B3D0,vtable 0x00C95C68 slot zero routes through this ILT to scalar wrapper 0x0014F4D0 ilt-verified=T1-access(efp=2.94e-03)
 ??_GAIDockMoveToEntryState@@UAEPAXI@Z,0x00036476,vtable 0x00C95CC0 slot zero routes through this ILT to scalar wrapper 0x0014F550 ilt-verified=T1-access(efp=2.28e-03)
 ??_GAIDockMoveToRallyState@@UAEPAXI@Z,0x0004410C,vtable 0x00C95DB0 slot zero routes through this ILT to scalar wrapper 0x0014F650 ilt-verified=T1-access(efp=3.59e-03)
 ??_GAIDockProcessDockState@@UAEPAXI@Z,0x0003B8E5,vtable 0x00C95EA0 slot zero routes through this ILT to scalar wrapper 0x0014FBD0 ilt-verified=T1-access(efp=2.28e-03)
 ??_GAIDockState@@MAEPAXI@Z,0x0003B3F4,dedicated vtable 0x01097F08 slot zero routes through this ILT to scalar wrapper 0x0017FF90
 ??_GAIDockWaitForClearanceState@@UAEPAXI@Z,0x0002B8B9,vtable 0x00C95BF0 slot zero routes through this ILT to scalar wrapper 0x0014F780 ilt-verified=T1-access(efp=1.96e-03)
-??_GAIEnterState@@MAEPAXI@Z,0x00035463,dedicated vtable 0x0109ABD0 slot zero routes to scalar wrapper 0x00185790
+??_GAIEnterState@@UAEPAXI@Z,0x00035463,dedicated vtable 0x0109ABD0 slot zero routes to scalar wrapper 0x00185790;ilt-verified=T1-access(efp=6.52e-04)
 ??_GAIExitState@@MAEPAXI@Z,0x0001CDFF,vtable 0x00C98120 slot zero routes through this ILT to scalar wrapper 0x001801C0
 ??_GAIFollowPathState@@UAEPAXI@Z,0x00014B0A,dedicated vtable 0x0109A9F0 slot zero routes to scalar wrapper 0x00185600 ilt-verified=T1-access(efp=1.63e-03)
 ??_GAIFollowWaypointPathExactState@@MAEPAXI@Z,0x0001428B,dedicated vtable 0x0109A828 slot zero routes to scalar wrapper 0x00185500
@@ -12494,12 +12494,12 @@ name,address,notes
 ??_GAIHarvestPrepareSiteState@@UAEPAXI@Z,0x00003E6D,vtable 0x00C96770 slot zero routes through this ILT to scalar wrapper 0x001603A0 ilt-verified=T1-access(efp=1.96e-03)
 ??_GAIHuntState@@MAEPAXI@Z,0x000453EF,vtable 0x00C98330 slot zero routes through this ILT to scalar wrapper 0x001802C0
 ??_GAIIdleState@@MAEPAXI@Z,0x00002469,dedicated vtable 0x0109AD20 slot zero routes to scalar wrapper 0x001803A0
-??_GAIMoveAndDeleteState@@MAEPAXI@Z,0x00032EDE,dedicated vtable 0x0109AAD8 slot zero routes to scalar wrapper 0x00185680
-??_GAIMoveAndEvacuateState@@MAEPAXI@Z,0x000010A5,dedicated vtable 0x0109AA60 slot zero routes to scalar wrapper 0x00185640
-??_GAIMoveAndTightenState@@MAEPAXI@Z,0x00035BB1,dedicated vtable 0x0109A2F0 slot zero routes through this ILT to scalar wrapper 0x00185260
-??_GAIMoveAwayFromRepulsorsState@@MAEPAXI@Z,0x0001E7CC,dedicated vtable 0x0109A368 slot zero routes to scalar wrapper 0x00185290
-??_GAIMoveOntoWallState@@MAEPAXI@Z,0x0003125A,vtable 0x00C98540 slot zero routes through this ILT to scalar wrapper 0x00181BE0
-??_GAIMoveOutOfTheWayState@@MAEPAXI@Z,0x00045E30,dedicated vtable 0x0109A278 slot zero routes to scalar wrapper 0x00185220
+??_GAIMoveAndDeleteState@@UAEPAXI@Z,0x00032EDE,dedicated vtable 0x0109AAD8 slot zero routes to scalar wrapper 0x00185680;ilt-verified=T1-access(efp=1.63e-03)
+??_GAIMoveAndEvacuateState@@UAEPAXI@Z,0x000010A5,dedicated vtable 0x0109AA60 slot zero routes to scalar wrapper 0x00185640;ilt-verified=T1-access(efp=1.96e-03)
+??_GAIMoveAndTightenState@@UAEPAXI@Z,0x00035BB1,dedicated vtable 0x0109A2F0 slot zero routes through this ILT to scalar wrapper 0x00185260;ilt-verified=T1-access(efp=1.63e-03)
+??_GAIMoveAwayFromRepulsorsState@@UAEPAXI@Z,0x0001E7CC,dedicated vtable 0x0109A368 slot zero routes to scalar wrapper 0x00185290;ilt-verified=T1-access(efp=9.78e-04)
+??_GAIMoveOntoWallState@@UAEPAXI@Z,0x0003125A,vtable 0x00C98540 slot zero routes through this ILT to scalar wrapper 0x00181BE0;ilt-verified=T1-access(efp=8.81e-03)
+??_GAIMoveOutOfTheWayState@@UAEPAXI@Z,0x00045E30,dedicated vtable 0x0109A278 slot zero routes to scalar wrapper 0x00185220;ilt-verified=T1-access(efp=2.28e-03)
 ??_GAIMoveToPositionAndDieState@@MAEPAXI@Z,0x00019E7F,dedicated vtable 0x0109AB50 slot zero routes to scalar wrapper 0x001856C0
 ??_GAIMoveToState@@MAEPAXI@Z,0x0001E0F6,dedicated vtable 0x01098F08 slot zero routes to scalar wrapper 0x00182120
 ??_GAIMoveToStateSA@@UAEPAXI@Z,0x0001B0CC,dedicated vtable 0x01098FA8 slot zero routes to scalar wrapper 0x00182150
