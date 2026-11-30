@@ -221,3 +221,53 @@ eight would be a multi-hundred-byte blind match. The two candidates above are
 false positives of the carve heuristic (a `rel32` into the middle of a function
 counts as "start evidence"), which is worth knowing before trusting a carved
 start again.
+
+## 6. Shape of `0x002C1D80` measured, and which served dumps are really fragments
+
+The body was disassembled in full (292 instructions, 1015 B, code ends about
++0x3E0 and the last 0x30 bytes are the two inline jump tables
+`0x2C213C`/`0x2C2160`). Shape, for whoever reconstructs it:
+
+* SEH frame `push -1 / push 0x01013B1B / mov fs:[0],esp / sub esp,0xB0 /
+  push ebx,ebp,esi,edi`; 36 branch sites; 15 distinct callees, all rowed
+  (`?j_00001c30`, `?j_000022bb`, `?j_0000795a`, `?j_0000991c` x5, `?j_00017c2e`,
+  `?j_0002191d`, `?j_000281ff`, `?j_0002b9d1` (twice), `?j_0002bd82`,
+  `?j_00030ea4`, `?j_000307e7`, `?j_0003371c`, `?j_00036aa2`, `?j_000399A5`,
+  `?j_00049413`).
+* `mov esi,ecx` then `lea ebx,[esi-0x10]`: the interface subobject is at
+  owner+0x10, so `esi` walks the owner and `ebx` is the owner base. Early outs
+  on the byte at owner+0x480 and on owner+0x33C == -1.
+* Two in-place float scalings, `[esi+0x464] *= [0x01096EC0]` and
+  `[esi+0x460] *= [0x010A13C0]`, plus `fild`/`fcompp` guarded block; the x87
+  sequence is the reason this body is not a cheap match even though the callees
+  all resolve.
+* Reads `[esi+0x1BC]`, takes element+4, tests it and its +4 member, then calls
+  through it; builds a local container with `push 2 / push -1 /
+  ?j_00030ea4` + `?j_0002b9d1` and passes it to the owner vtable slot at
+  owner+0x10 (`call dword ptr [edx]`). Also touches owner+0x2E0..+0x2F0 style
+  AICommandParms offsets via `[esi+0x488]`, `[esi+0x48C]`, `[esi+0x490]`.
+
+Verdict: attempted extent measured, no donor body (see §4), 1015 B with an x87
+and SEH spine — the fleet's remaining carved surface stays a multi-hour blind
+match and was banked rather than half-written.
+
+**Served dump candidates that are fragments.** Sweeping the 42 items
+`list_naked_candidates.py game` serves (escaping branch target, or an extent that
+does not end in `ret`/`int3`) leaves 32 complete functions and 10 fragments. A
+*conditional* jump out of the recorded extent means the extent is short of the
+function, and five candidates do exactly that: `?d_0006bbe0` (`jne` to
+`0x6BF76`), `?d_0083cb60` (`je` to `0x83CBDA`), `?d_0083d930` (`je` to
+`0x83D9AA`), `?d_001107b0` (`je` to `0x110A0B`), `?d_006b8a60` (`je 0x6B912A`,
+`ja 0x6B90BF`). Four more stop mid-body without a return (`?d_000f2d50`,
+`?d_0024c010`, `?updateGenericScripts@Team`, `?d_006b8a60`). Escaping `jmp` alone
+is a legal tail call and is *not* evidence of a short extent
+(`?d_00110992`, `?onEnter@AIMoveToState`).
+
+**The three named items in that queue are not cheap re-attempts.**
+`?update@WaypointMap@@QAEXXZ` (`0x454EF0`, 366 B) is logged `blocked`
+(reference C++ gives 361 B and misses retail's ESP-relative SEH frame) even
+though a finished donor reconstruction is parked unlanded in
+`inputs/reference/open-bfme-2/Code/GameEngine/Source/GameClient/WaypointMapUpdate.cpp`;
+`?isMusicAlreadyLoaded@AudioManager` has four earlier attempts
+(411/413/465 B against 456 B, +0x70 vs +0x40 hash table); `?reloadWithBonus@Weapon`
+is one of the six measured codegen walls.
