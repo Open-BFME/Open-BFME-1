@@ -41,17 +41,17 @@ extern Rva012F9E28Fields *g_Va012F9E28;
 bool g_Va012BB218 = 1;
 extern bool g_bfmeFlagEC;
 extern float BfmeCameraGlobal12F9DBC;
-extern float g_Va012BB1D8;
-extern float g_Va012BB1DC;
-extern float g_Va012BB1E0;
-extern float g_Va012BB1E4;
-extern float g_Va012BB1E8;
-extern float g_Va012BB1F8;
-extern float g_Va012BB1FC;
-extern float g_Va012BB200;
-extern float g_Va012BB204;
-extern float g_Va012F9DE0;
-extern float g_Va012F9DDC;
+float g_Va012BB1D8 = 0.1f;		// retail 0x012BB1D8
+float g_Va012BB1DC = 0.0002f;		// retail 0x012BB1DC
+float g_Va012BB1E0 = 0.3f;		// retail 0x012BB1E0
+float g_Va012BB1E4 = 0.2f;		// retail 0x012BB1E4
+float g_Va012BB1E8 = 0.2f;		// retail 0x012BB1E8
+float g_Va012BB1F8 = 0.4f;		// retail 0x012BB1F8
+float g_Va012BB1FC = -0.1f;		// retail 0x012BB1FC
+float g_Va012BB200 = 0.0004f;		// retail 0x012BB200
+float g_Va012BB204 = 0.4f;		// retail 0x012BB204
+float g_Va012F9DE0 = 0;		// retail 0x012F9DE0
+float g_Va012F9DDC = 0;		// retail 0x012F9DDC
 
 class W3DView { public:
     virtual void slot000();
