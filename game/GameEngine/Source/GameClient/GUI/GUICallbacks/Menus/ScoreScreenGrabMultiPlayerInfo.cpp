@@ -23,8 +23,13 @@ private:
 	StringBase() : m_data(0) {}
 	StringBase(const T *text);
 	StringBase(const StringBase<T> &other);
-	~StringBase();
+	// Inline: retail's scope exits in grabMultiPlayerInfo 0x004E8050 (+0xce,
+	// +0x221) call ?releaseBuffer@?$StringBase@D@@AAEXXZ (0x00887940) directly,
+	// not the out-of-line ??1?$StringBase@D@@AAE@XZ at 0x0005E490.
+	~StringBase() { releaseBuffer(); }
 	void set(const StringBase<T> &other);
+
+	void releaseBuffer();
 
 	void *m_data;
 };
@@ -122,7 +127,10 @@ class GameWindow
 public:
 	Int winSetEnabledImage(Int index, const Image *image);
 	unsigned int winGetStatus();
-	unsigned int winSetStatus(unsigned int status);
+	// Retail calls the 19-byte status setter at 0x00478420 through ILT 0x00033523
+	// (?_bfme_winSetStatus@GameWindow@@QAEII@Z, GameWindowStatusThunk.cpp), not
+	// ?winSetStatus@GameWindow@@QAEII@Z at 0x00840FC0.
+	unsigned int _bfme_winSetStatus(unsigned int status);
 };
 
 extern GameInfo *TheGameInfo;
@@ -158,7 +166,7 @@ void grabMultiPlayerInfo()
 		if (image)
 		{
 			parent->winSetEnabledImage(0, image);
-			parent->winSetStatus(parent->winGetStatus() | 0x80);
+			parent->_bfme_winSetStatus(parent->winGetStatus() | 0x80);
 		}
 	}
 
