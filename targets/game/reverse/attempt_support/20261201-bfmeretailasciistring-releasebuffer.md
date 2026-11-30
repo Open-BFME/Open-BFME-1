@@ -226,10 +226,14 @@ copy in link order (no retail address))`.
   sensitive dtors. Moving the body shifts EH state indices (target `1c`, ours
   `19`) and changes array-destruction loops. Reverted; do not retry the same
   shape there.
-* `GameLogic/AI/AI_parseSideInfo.cpp` accepts the dtor shape but keeps one
-  *different* blocker: `comdat ??0BFMERetailAsciiString@@QAE@PBD@Z (retail:
-  unproven and differs from the kept copy)` — an inline base-ctor COMDAT from
-  this TU is not byte-equal to the kept copy.
+* `GameLogic/AI/AI_parseSideInfo.cpp` kept one *different* blocker at first:
+  `comdat ??0BFMERetailAsciiString@@QAE@PBD@Z (retail: unproven and differs
+  from the kept copy)`. Fixed in `c8a01977f8`: the helper subobject needs a
+  base constructor, and delegating to the public inline const-char-star ctor
+  odr-used it. A **protected empty base ctor** satisfies the subobject and the
+  helper calls `StringBase<char>::StringBase(const char*)` directly through a
+  friendship, so no `??0BFMERetailAsciiString` copy is emitted and the rows
+  stay identical. 25 of the 28 units are now blocker-free.
 
 ### Next slice
 
