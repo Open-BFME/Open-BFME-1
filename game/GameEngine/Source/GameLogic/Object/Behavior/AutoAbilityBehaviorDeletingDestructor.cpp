@@ -5,7 +5,8 @@
 class AutoAbilityBehavior
 {
 	friend void forceAutoAbilityBehaviorDeletingDestructorCopy(const AutoAbilityBehavior &that);
-public:
+	friend void Force_AutoAbilityBehavior_Deleting_Destructor(AutoAbilityBehavior *p);
+protected:
 	virtual ~AutoAbilityBehavior();
 };
 

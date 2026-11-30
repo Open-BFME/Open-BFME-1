@@ -44,8 +44,9 @@ public:
 
 class W3DRenderObjectSnapshot : public BfmeBaseVUQ
 {
-public:
+private:
 	~W3DRenderObjectSnapshot();
+public:
 
 	Rva006BCE40Member *m_member;                              ///< +0x04
 };

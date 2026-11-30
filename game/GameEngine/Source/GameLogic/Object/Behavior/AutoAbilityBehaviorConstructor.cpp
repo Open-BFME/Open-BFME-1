@@ -70,6 +70,7 @@ class AutoAbilityBehavior : public UpdateModule
 {
 public:
 	AutoAbilityBehavior(Thing *, const ModuleData *);
+protected:
 	virtual ~AutoAbilityBehavior();
 
 private:

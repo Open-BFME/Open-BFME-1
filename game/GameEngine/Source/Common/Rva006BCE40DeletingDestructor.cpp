@@ -8,8 +8,13 @@
 
 class W3DRenderObjectSnapshot
 {
-public:
+private:
 	virtual ~W3DRenderObjectSnapshot();
+private:
+	// Retail's destructor is private: ILT 0x00045966 CONFIRMS the @@EAE spelling
+	// and contradicts @@UAE. Only a friend can instantiate the class to make MSVC
+	// emit the scalar-deleting destructor; a friend declaration changes no code.
+	friend void forceRva006BCE40DeletingDestructor();
 };
 
 void forceRva006BCE40DeletingDestructor()

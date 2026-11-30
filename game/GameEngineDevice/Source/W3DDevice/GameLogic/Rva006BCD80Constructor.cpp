@@ -13,7 +13,7 @@ struct DrawableInfo;
 
 class W3DRenderObjectSnapshot : public BfmeBaseVUQ
 {
-public:
+private:
 	virtual ~W3DRenderObjectSnapshot();
 
 private:

@@ -62,14 +62,14 @@ private:
 
 class AutoAbilityBehavior : public UpdateModule
 {
-public:
+protected:
 	virtual ~AutoAbilityBehavior();
 
 private:
 	AsciiString m_20;
 };
 
-// ??1AutoAbilityBehavior@@UAE@XZ
+// ??1AutoAbilityBehavior@@MAE@XZ
 AutoAbilityBehavior::~AutoAbilityBehavior()
 {
 }

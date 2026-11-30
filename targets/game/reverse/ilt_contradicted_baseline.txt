@@ -2009,8 +2009,6 @@ functions	0x001EB8F0	?getModelConditionForWeaponSlot@WeaponSet@@SA?AV?$BitFlags@
 functions	0x001EBEB0	?getAbleToUseWeaponAgainstTarget@WeaponSet@@QBE?AW4CanAttackResult@@W4AbleToAttackType@@PBVObject@@1PBUCoord3D@@W4CommandSourceType@@@Z
 functions	0x001ECDC0	?parsePreferredAgainst@@YAXPAVINI@@PAX1PBX@Z
 functions	0x001ECE00	?parseOnlyAgainst@@YAXPAVINI@@PAX1PBX@Z
-functions	0x001ED6E0	??1AutoAbilityBehavior@@UAE@XZ
-functions	0x001ED970	??_GAutoAbilityBehavior@@UAEPAXI@Z
 functions	0x001EE630	?giveSelfUpgrade@SpyVisionUpgradeMux@@IAEXXZ
 functions	0x001EE7D0	?Set_Modified@ParameterClass@@UAEX_N@Z
 functions	0x001EE7D0	?Set_Post_Load_Registered@PostLoadableClass@@QAEX_N@Z
@@ -4689,8 +4687,6 @@ functions	0x006BCA60	?loadPostProcess@W3DGhostObjectManager@@MAEXXZ
 functions	0x006BCB60	?Peek_Element@MatBufferClass@@QAEPAVVertexMaterialClass@@H@Z
 functions	0x006BCB60	?Peek_Element@TexBufferClass@@QAEPAVTextureClass@@H@Z
 functions	0x006BCDF0	?loadPostProcess@W3DRenderObjectSnapshot@@MAEXXZ
-functions	0x006BCE10	??_GW3DRenderObjectSnapshot@@UAEPAXI@Z
-functions	0x006BCE40	??1W3DRenderObjectSnapshot@@UAE@XZ
 functions	0x006BD120	?freeSnapShot@W3DGhostObject@@UAEXH@Z
 functions	0x006BD380	?xfer@W3DRenderObjectSnapshot@@MAEXPAVXfer@@@Z
 functions	0x006BDE00	?snapShot@W3DGhostObject@@UAEXH@Z
