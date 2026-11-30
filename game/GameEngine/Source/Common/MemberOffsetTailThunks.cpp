@@ -2,6 +2,105 @@
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
+// BINDING THE CALLEES.  Every `handle` in the family below is a retail call
+// target the ledger pins by address, so the name a call spells must resolve to
+// the body its address holds.  Nothing in the tree defines most of these
+// spelling-only names -- the row at the address carries the name of the body
+// that IS emitted there -- so as written the unit cannot link.  The
+// /alternatename lines below point each stand-in at that definition; the four
+// names listed after them have no such repair yet.
+//
+// Left sides are link_check's own `unresolved` spellings; right sides are the
+// symbol the row's object really defines (its `object-symbol=` note where the
+// row carries one).  tools/alias_guard.py judges every pair: all 77 are `ok`,
+// i.e. the stand-in and its target are one body, so no call moves.
+//
+// NOT REPAIRABLE HERE (banked): ?handle@Gen000E5E70, ?handle@Gen000FD1D0 and
+// ?handle@Gen00975020 sit on rows that are duplicate COMDAT instances of a body
+// the ledger already names at another retail address (0x0020ACD0 and
+// 0x00960050), so an alias would collapse two retail bodies onto one target --
+// alias_guard calls those "wrong".  ?handle@Gen000DD310 is the reverse: the
+// body at 0x000DD310 is this TU's own vector<Gen000DD310Entry> destructor
+// COMDAT, which no ledger row or pin locates, so its alias is unprovable
+// ("unknown").  All four need a row/identity decision, not a link alias.
+#pragma comment(linker, "/alternatename:?handle@Gen00064110@@QAEXXZ=?m@Gen_00064110@@QAEPAXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00064800@@QAEXXZ=?bfmeGo1105C@BfmeW1105@@QAEPAHH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00065090@@QAEXXZ=?take@Gen0001581B@@QAEXPAVGenForwardedArg@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen000650B0@@QAEXXZ=?j_000650b0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen000658A0@@QAEXXZ=??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen000681C0@@QAEXXZ=?releaseData@Dict@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen000775F0@@QAEXXZ=??1?$_Rb_tree@VAsciiString@@V1@U?$_Identity@VAsciiString@@@_STL@@U?$less@VAsciiString@@@3@V?$allocator@VAsciiString@@@3@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00096F60@@QAEXXZ=?getValue@GameClientRandomVariable@@QBEMXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen000A5150@@QAEXXZ=??1PSPlayerStats@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen000C7DA0@@QAEXXZ=?add@Rva000C7DA0@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen000C7DC0@@QAEXXZ=?subtract@Rva000C7DC0@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00105CC0@@QAEXXZ=?nodeCount@LList@@QAEHXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00152530@@QAEXXZ=??4?$vector@UGen_t_00152530_p12pod@@V?$allocator@UGen_t_00152530_p12pod@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00196F30@@QAEXXZ=??1?$vector@UGen00196F30@@V?$allocator@UGen00196F30@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen0019D850@@QAEXXZ=??1?$vector@V?$vector@URva0019D850Value@@V?$allocator@URva0019D850Value@@@_STL@@@_STL@@V?$allocator@V?$vector@URva0019D850Value@@V?$allocator@URva0019D850Value@@@_STL@@@_STL@@@2@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen001ACC70@@QAEXXZ=?clear@?$_List_base@UGen_t_001acc70_p4cd@@V?$allocator@UGen_t_001acc70_p4cd@@@_STL@@@_STL@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen001EAE70@@QAEXXZ=?isOutOfAmmo@WeaponSet@@QBE_NXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen001EAFA0@@QAEXXZ=?bfmeGoFBG@BfmeThingFBG@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00234130@@QAEXXZ=?bfmeGoC955@BfmeHost955@@QAEXPAVBfmeSink955@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen002551F0@@QAEXXZ=?isDieApplicable@DieMuxData@@QBE_NPBVObject@@PBVDamageInfo@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00269C50@@QAEXXZ=?d_00269c50@@YAXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen002A4660@@QAEXXZ=?startSlavedEffects@SlavedUpdate@@AAEXPBVObject@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen002BA240@@QAEXXZ=?handle@Gen002BA240@@QAEXI@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00352C20@@QAEXXZ=??1Script@@UAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00352C20@@QAEXXZ=??1Script@@UAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen003612E0@@QAEXXZ=?resetAllStates@Rva00361420FloatVector@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00361350@@QAEXXZ=?getState@Rva00361420FloatVector@@QBEHH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen003613A0@@QAEXXZ=?startState@Rva00361420FloatVector@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00361420@@QAEXXZ=?valueAt@Rva00361420FloatVector@@QAEMH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen003614D0@@QAEXXZ=?getRemainingFrames@Rva00361420FloatVector@@QBEHH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00361530@@QAEXXZ=?findFirstNamedId@Rva00361420FloatVector@@QBEHXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00363050@@QAEXXZ=?update@Rva00363050Owner@@QAEXABVBfmeSharedString@@HABUCoord2D@@_N@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen003631D0@@QAEXXZ=?findByField10@Rva003631D0LivingWorldEntryStore@@QAEPAVRva003631D0Entry@@ABVRva003631D0String@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00363360@@QAEXXZ=?findByField10@Rva00363360LivingWorldEntryStore@@QAEPAVRva00361960@@ABVBfmeSharedString@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen003634F0@@QAEXXZ=?findByField10@Rva003634F0LivingWorldEntryStore@@QAEHABVBfmeSharedString@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00363690@@QAEXXZ=?bfmeGo1038E@@YGHH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen003664A0@@QAEXXZ=?d_003664a0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00366970@@QAEXXZ=?append@Rva00366970Store@@QAEXPBURva00366890Element@@ABVAsciiString@@1@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00366C80@@QAEXXZ=?forward@Rva00366C80@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen003677B0@@QAEXXZ=?finish@Rva003677B0IndexedEntries@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00386910@@QAEXXZ=?invoke@Rva00386910@@QAEHH_N@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen003BB000@@QAEXXZ=?bfmeGo1011B@BfmeB1011@@QAEXPAXPAVBfmeHeld1011@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen003C0060@@QAEXXZ=?clear@?$_List_base@UGen_t_003c0060_p12cd@@V?$allocator@UGen_t_003c0060_p12cd@@@_STL@@@_STL@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen003D1380@@QAEXXZ=??1?$vector@UGen003D1380Elem@@V?$allocator@UGen003D1380Elem@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen004247C0@@QAEXXZ=??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_004247c0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004247c0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004247c0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen0042B5D0@@QAEXXZ=??1FXList@@UAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00458310@@QAEXXZ=?clear@RadiusDecal@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00458400@@QAEXXZ=?sample@Gen00458400@@QAEXI@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00469DB0@@QAEXXZ=?erase@?$hashtable@URva00469FC0Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva00469FC0ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva00469FC0Value@@@7@@_STL@@QAEIABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen0046AD10@@QAEXXZ=?erase@?$hashtable@URva0046AF20Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva0046AF20ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva0046AF20Value@@@7@@_STL@@QAEIABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen0046BDF0@@QAEXXZ=?erase@?$hashtable@U?$pair@$$CBVAsciiString@@URva0046C000Mapped@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@URva0046C000Mapped@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@URva0046C000Mapped@@@_STL@@@2@@_STL@@QAEIABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen0046C090@@QAEXXZ=?erase@?$hashtable@U?$pair@$$CBVAsciiString@@URva0046C2A0Mapped@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@URva0046C2A0Mapped@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@URva0046C2A0Mapped@@@_STL@@@2@@_STL@@QAEIABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen0046C330@@QAEXXZ=?erase@?$hashtable@URva0046C330Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva0046C330ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva0046C330Value@@@7@@_STL@@QAEIABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen004C5EF0@@QAEXXZ=?handle@Rva004C5EF0@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen004C6000@@QAEXXZ=?handle@Gen004C6000@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen004EA090@@QAEXXZ=??1BuddyInfo@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00588AD0@@QAEXXZ=?select@Rva00588AD0Selection@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen0058B840@@QAEXXZ=?bfmeStepCDA@BfmeThingCDA@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen0058BC20@@QAEXXZ=?handle@Gen0058BC20@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen0058BCD0@@QAEXXZ=?handle@Gen0058BCD0@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen0058BD70@@QAEXXZ=?handle@Gen0058BD70@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen0058D820@@QAEXXZ=?rva0058D820@BfmeHostDN@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00594D60@@QAEXXZ=?invoke@SelectionTable00594D60@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen005C21D0@@QAEXXZ=?apply@U1Sub@@QAEAAV1@PAVU1CachedHolder@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen005EF6C0@@QAEXXZ=?tintAllColors@DefaultColorModuleInfo@FXParticleSystem@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen005FE750@@QAEXXZ=?DoXfer@WindModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00706F70@@QAEXXZ=??4TRoadSegInfo@@QAEAAU0@ABU0@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00887940@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00887C90@@QAEXXZ=?set@?$StringBase@D@@QAEXABV1@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen008881D0@@QAEXXZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00888530@@QAEXXZ=?set@?$StringBase@G@@QAEXABV1@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen0089CC30@@QAEXXZ=?bfmeAt1238B@BfmeS1238@@QAEPAV1@H@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen008BDE20@@QAEXXZ=?bfmeGo1046D@BfmeD1046@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen008FC5B0@@QAEXXZ=??1W3DRadarResetSurface@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen0090DF10@@QAEXXZ=?d_0090df10@@YAXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen009435A0@@QAEXXZ=??1?$MultiListClass@VDX8TextureCategoryClass@@@@UAE@XZ")
+#pragma comment(linker, "/alternatename:?handle@Gen0095FEF0@@QAEXXZ=?Set_Texture_Tile_Factor@SegLineRendererClass@@QAEXM@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00960050@@QAEXXZ=?Set_Texture@SegLineRendererClass@@QAEXPAVTextureClass@@@Z")
 
 // A hundred and eighty-eight tiny __thiscall members that hand control to a
 // __thiscall member of a sub-object held at a fixed offset inside the class:
