@@ -103,18 +103,24 @@ matched 134-byte body) as the single owner; do not invent a second body.
 
 Ten batches, one commit each, all pushed to `origin/master`:
 
-    12 units 0b30f46630   14 units ea984bc3fa (batch 5)
-    14 units a08cc1d6d1   14 units bf56ae2270
-    14 units 42c4254d8a   15 units 551fe3fd58
-    14 units 3b91572236   15 units a827e87f8b
-    14 units 2fc39838c8   17 units 9273c97bc6
+    batch  1  12 units  0b30f46630
+    batch  2  14 units  0b0c558e7b
+    batch  3  14 units  7bf9387130
+    batch  4  14 units  3b91572236
+    batch  5  14 units  ea984bc3fa
+    batch  6  14 units  a08cc1d6d1
+    batch  7  14 units  602d19097b
+    batch  8  15 units  42f7fd872f
+    batch  9  15 units  42c4254d8a
+    batch 10  17 units  8ad412b795   (143 units total)
 
 Population accounting: the census above lists **151** units (116 `AAE` + 35
 `QAE`), but 8 of them already carried the pragma from the nine-unit pilot, so
 the sweep edited the remaining **143** (141 with the class spelled in-source,
-2 already respelled to the canonical `AsciiString`). Batch 1's SHAs are the
-rebased ones; `git log --grep='Alias ?releaseBuffer@BFMERetailAsciiString'`
-lists them all.
+2 already respelled to the canonical `AsciiString`). Those SHAs are as they sit
+on `origin/master`; every batch was rebased before it landed, so a SHA from a
+chat log may have moved (all ten still match
+`git log --grep='Alias ?releaseBuffer@BFMERetailAsciiString'`).
 
 Per batch: the two `#pragma comment(linker, "/alternatename:...")` lines under
 the TU's `// cl:` line (top of file when it has none), one scoped `./build.sh`
@@ -143,6 +149,18 @@ Traps worth keeping:
   alias is inert.
 
 ### What is left, and what it needs
+
+Measured over all 143 post-sweep link_check runs (build/b{1..10}_after.txt):
+none of the 143 links yet, and the blocker count per unit is now
+0:2, 1:32, 2:40, 3:26, 4:14, 5:6, 6:7, 7:2, 8:2, 9:1, 10:2, 11:1, 12:1,
+13:2, then long tails (21, 36, 56, 82, 127). **28 units have exactly one
+blocker left and it is the same one**: `duplicate
+??1BFMERetailAsciiString@@QAE@XZ` (the list is in that script's output; it
+starts with BfmeVecElem_000FAFF0Destructor, Gen20VectorDestructor,
+Gen_00471390Destructor, the eight Rva005C*Parse units and
+UnclaimedMemberTailForwarders). One more repeatable fix would therefore
+move 28 units from "unresolved" to linked, which is the largest single
+follow-up this lane has produced.
 
 Clearing this line does **not** link these units; it removes one of their 2-6
 blockers. In the batch-1 sample (12 units, measured) the next blocker was
