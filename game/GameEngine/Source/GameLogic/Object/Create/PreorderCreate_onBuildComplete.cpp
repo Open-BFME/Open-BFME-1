@@ -57,7 +57,7 @@ public:
 		}
 	}
 
-	void clearModelConditionState(ModelConditionFlagType bit)
+	void clearModelConditionStateLocal(ModelConditionFlagType bit)
 	{
 		if (m_conditionFlags.test(bit))
 		{
@@ -89,6 +89,6 @@ void PreorderCreate::onBuildComplete()
 	}
 	else
 	{
-		getObject()->clearModelConditionState(MODELCONDITION_PREORDER);
+		getObject()->clearModelConditionStateLocal(MODELCONDITION_PREORDER);
 	}
 }

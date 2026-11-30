@@ -151,7 +151,7 @@ public:
 class LANGameInfo : public GameInfo
 {
 public:
-    LANGameSlot *getLANSlot(Int slot)
+    LANGameSlot *getLANSlotLocal(Int slot)
     {
         if (slot < 0 || slot >= MAX_SLOTS)
             return 0;
@@ -258,7 +258,7 @@ Bool ParseGameOptionsString(LANGameInfo *game, AsciiString options,
     Int i;
     for (i = 0; i < MAX_SLOTS; ++i)
     {
-        LANGameSlot *slot = game->getLANSlot(i);
+        LANGameSlot *slot = game->getLANSlotLocal(i);
         if (slot && slot->isHuman())
         {
             oldLogins[slot->getName()] = slot->getUser()->m_login;
@@ -290,7 +290,7 @@ Bool ParseGameOptionsString(LANGameInfo *game, AsciiString options,
         UnsignedInt now = timeGetTime();
         for (i = 0; i < MAX_SLOTS; ++i)
         {
-            LANGameSlot *slot = game->getLANSlot(i);
+            LANGameSlot *slot = game->getLANSlotLocal(i);
             if (slot->isHuman())
             {
                 slot->setLastHeard(now);

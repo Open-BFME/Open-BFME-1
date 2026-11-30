@@ -107,7 +107,7 @@ public:
 
 struct Rva0068D3E0Slot;
 
-// LANGameInfo::getLANSlot is ledgered at its body 0x0068D3E0 under the
+// LANGameInfo::getLANSlotLocal is ledgered at its body 0x0068D3E0 under the
 // address-derived name below (ILT 0x000234D4); the view keeps that name.
 class Rva0068D3E0Arr
 {
@@ -118,7 +118,7 @@ public:
 class LANGameInfo : public GameInfo
 {
 public:
-	LANGameSlot *getLANSlot(Int slot)
+	LANGameSlot *getLANSlotLocal(Int slot)
 	{
 		return (LANGameSlot *)((Rva0068D3E0Arr *)this)->at(slot);
 	}
@@ -303,7 +303,7 @@ void StartPressed( Bool showNetworkAction )
 	{
 		return;
 	}
-	myGame->getLANSlot(0)->setAccept();
+	myGame->getLANSlotLocal(0)->setAccept();
 
 	int i;
 
@@ -431,7 +431,7 @@ void StartPressed( Bool showNetworkAction )
 	}
 	for( i = 0; i < MAX_SLOTS; i++ )
 	{
-		LANGameSlot *slot = myGame->getLANSlot(i);
+		LANGameSlot *slot = myGame->getLANSlotLocal(i);
 		if( slot->isHuman() && !slot->isAccepted())
 		{
 			isReady = false;
@@ -456,7 +456,7 @@ void StartPressed( Bool showNetworkAction )
 	{
 		for( i = 0; i < MAX_SLOTS; i++ )
 		{
-			LANGameSlot *slot = myGame->getLANSlot(i);
+			LANGameSlot *slot = myGame->getLANSlotLocal(i);
 			if (slot && slot->isOpen())
 			{
 				GameSlotConnectInfo info;

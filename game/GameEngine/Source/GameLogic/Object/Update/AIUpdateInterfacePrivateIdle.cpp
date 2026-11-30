@@ -158,7 +158,7 @@ public:
 	const WeaponSetFlags &getWeaponSetFlags() const;
 	void notifyModelConditionChanged();
 	void adjustModelConditionForWeaponStatus();
-	void clearModelConditionState( ModelConditionFlagType flag )
+	void clearModelConditionStateLocal( ModelConditionFlagType flag )
 	{
 		const UnsignedInt mask = 1U << (flag & 31);
 		UnsignedInt &word = m_modelConditionFlags.m_words[flag >> 5];
@@ -299,8 +299,8 @@ void AIUpdateInterface::privateIdle( CommandSourceType cmdSource )
 	getStateMachine()->clear();
 	getStateMachine()->setState(BFME_AI_IDLE);
 
-	getObject()->clearModelConditionState(MODELCONDITION_MOVING);
-	getObject()->clearModelConditionState(MODELCONDITION_BACKING_UP);
+	getObject()->clearModelConditionStateLocal(MODELCONDITION_MOVING);
+	getObject()->clearModelConditionStateLocal(MODELCONDITION_BACKING_UP);
 	getObject()->adjustModelConditionForWeaponStatus();
 	setLastCommandSource(cmdSource);
 }

@@ -36,7 +36,7 @@ public:
 		return m_data ? m_data->length : 0;
 	}
 
-	void removeLastChar()
+	void removeLastCharLocal()
 	{
 		StringBase<unsigned short>::removeLastChar();
 	}
@@ -158,7 +158,7 @@ WindowMsgHandledType NetworkDirectConnectSystem(GameWindow *window,
 				prefs.write();
 
 				while (name.getLength() > 12)
-					name.removeLastChar();
+					name.removeLastCharLocal();
 				TheLAN->RequestSetName(name);
 
 				buttonPushed = true;
