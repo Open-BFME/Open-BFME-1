@@ -92078,3 +92078,11 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ??_C@_0L@KIHFIKAA@TRIANGULAR?$AA@,0x00C7FCCC,retail DistributionTypeNames VA 0x012A7C40 slot 3 pointer target; the compiler literal TRIANGULAR the table TU emits is byte-equal to that address
 ??_C@_08OOKGFDOG@LOW_BIAS?$AA@,0x00C7FCC0,retail DistributionTypeNames VA 0x012A7C40 slot 4 pointer target; the compiler literal LOW_BIAS the table TU emits is byte-equal to that address
 ??_C@_09GOKMNKLH@HIGH_BIAS?$AA@,0x00C7FCB4,retail DistributionTypeNames VA 0x012A7C40 slot 5 pointer target; the compiler literal HIGH_BIAS the table TU emits is byte-equal to that address
+??_C@_08FGJOAIFK@b_locale?$AA@,0x00D1941C,retail s_keys VA 0x012B9670 slot 0 pointer target; the compiler literal b_locale the table TU emits is byte-equal to that address
+??_C@_06MIOFIPCG@b_wins?$AA@,0x00D19414,retail s_keys VA 0x012B9670 slot 1 pointer target; the compiler literal b_wins the table TU emits is byte-equal to that address
+??_C@_08NPCHIOJE@b_losses?$AA@,0x00D19408,retail s_keys VA 0x012B9670 slot 2 pointer target; the compiler literal b_losses the table TU emits is byte-equal to that address
+??_C@_08OKJOLBAI@b_points?$AA@,0x00D193FC,retail s_keys VA 0x012B9670 slot 3 pointer target; the compiler literal b_points the table TU emits is byte-equal to that address
+??_C@_06CMGKBJOH@b_side?$AA@,0x00D193F4,retail s_keys VA 0x012B9670 slot 4 pointer target; the compiler literal b_side the table TU emits is byte-equal to that address
+??_C@_05JFICCLFH@b_pre?$AA@,0x00D193EC,retail s_keys VA 0x012B9670 slot 5 pointer target; the compiler literal b_pre the table TU emits is byte-equal to that address
+??_C@_09KFJCLIDN@b_rank1v1?$AA@,0x00D193E0,retail s_keys VA 0x012B9670 slot 6 pointer target; the compiler literal b_rank1v1 the table TU emits is byte-equal to that address
+??_C@_09JMAKEEBA@b_rank2v2?$AA@,0x00D193D4,retail s_keys VA 0x012B9670 slot 7 pointer target; the compiler literal b_rank2v2 the table TU emits is byte-equal to that address

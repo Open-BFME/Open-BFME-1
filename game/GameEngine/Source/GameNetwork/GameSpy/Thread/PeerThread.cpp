@@ -314,7 +314,7 @@ private:
 	Bool m_sawCompleteGameList;
 
 #ifdef USE_BROADCAST_KEYS
-	enum { NumKeys = 6, ValBufSize = 20 };
+	enum { NumKeys = 8, ValBufSize = 20 };
 	static const char *s_keys[NumKeys];
 	static char s_valueBuffers[NumKeys][ValBufSize];
 	static const char *s_values[NumKeys];
@@ -363,10 +363,11 @@ private:
 };
 
 #ifdef USE_BROADCAST_KEYS
-const char* PeerThreadClass::s_keys[6] = { "b_locale", "b_wins", "b_losses", "b_points", "b_side", "b_pre" };
-char PeerThreadClass::s_valueBuffers[6][20] = { "", "", "", "", "", "" };
-const char* PeerThreadClass::s_values[6] = { s_valueBuffers[0], s_valueBuffers[1], s_valueBuffers[2],
-	s_valueBuffers[3], s_valueBuffers[4], s_valueBuffers[5]};
+const char* PeerThreadClass::s_keys[8] = { "b_locale", "b_wins", "b_losses", "b_points", "b_side", "b_pre",
+	"b_rank1v1", "b_rank2v2" };
+char PeerThreadClass::s_valueBuffers[8][20] = { "", "", "", "", "", "", "", "" };
+const char* PeerThreadClass::s_values[8] = { s_valueBuffers[0], s_valueBuffers[1], s_valueBuffers[2],
+	s_valueBuffers[3], s_valueBuffers[4], s_valueBuffers[5], s_valueBuffers[6], s_valueBuffers[7]};
 
 // ?trackStatsForPlayer@PeerThreadClass@@ present-unmatched
 void PeerThreadClass::trackStatsForPlayer(RoomType roomType, const char *nick, const char *key, const char *val)
