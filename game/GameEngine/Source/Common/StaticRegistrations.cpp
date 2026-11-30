@@ -55,7 +55,7 @@ extern void *bfmeRva012ACFE8RegistrationNext;
 extern void *bfmeRva012AD1A4RegistrationNext;
 extern void *bfmeRva012B3C78RegistrationNext;
 
-extern void *bfmeRva012B3C84RegistrationNext;
+void *bfmeRva012B3C84RegistrationNext = 0;
 extern void *bfmeRva012B3FCCRegistrationNext;
 extern void *bfmeRva012B4120RegistrationNext;
 extern void *bfmeRva012B42E4RegistrationNext;

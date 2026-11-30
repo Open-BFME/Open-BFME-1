@@ -82,10 +82,10 @@ extern LANAPI *TheLAN;
 class GameWindow;
 extern GameWindow *comboBoxPlayer[8];
 extern GameWindow *buttonStart;
-extern char g_rva004CAF70_b[];
-extern char g_rva004CAF70_c[];
-extern char g_rva004CAF70_d[];
-extern char g_rva004CAF70_e[];
+char g_rva004CAF70_b[0x20] = { 0 };
+char g_rva004CAF70_c[0x20] = { 0 };
+char g_rva004CAF70_d[0x20] = { 0 };
+char g_rva004CAF70_e[0x20] = { 0 };
 extern char g_rva004CAF70_f[];
 
 extern void j_000056c8(void);
