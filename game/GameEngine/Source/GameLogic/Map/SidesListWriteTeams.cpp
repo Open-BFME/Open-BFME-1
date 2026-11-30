@@ -7,6 +7,8 @@
 #include "Common/NameKeyGenerator.h"
 
 extern const StaticNameKey TheKey_teamLibraryMapName;
+// Not a Zero Hour WellKnownKey: retail 0x012A7770 holds { 0, "teamLibraryMapName" }.
+const StaticNameKey TheKey_teamLibraryMapName("teamLibraryMapName");
 
 struct BfmeTeamInfoSlot
 {
