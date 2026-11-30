@@ -6,6 +6,10 @@
 // The exact named update body and matching literal prove class identity; the
 // complete destructor chains to AIInternalMoveToState.
 
+
+// ??1AIMoveToPositionAndDieState@@MAE@XZ is pinned at 0x000324BB, the ILT row ?j_000324bb@@YAXXZ; nothing defines the name, so bind
+// it to that row (the address retail calls) instead of adding a second voice.
+#pragma comment(linker, "/alternatename:??1AIMoveToPositionAndDieState@@MAE@XZ=?j_000324bb@@YAXXZ")
 class AIMoveToPositionAndDieState
 {
 protected:

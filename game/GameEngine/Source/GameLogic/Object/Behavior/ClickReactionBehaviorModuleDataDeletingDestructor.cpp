@@ -5,6 +5,10 @@
 // zero routes through ILT 0x000259F5 to this 30-byte wrapper, whose complete
 // destructor route ILT 0x00011162 reaches cleanup body 0x00200410.
 
+
+// ??1ClickReactionBehaviorModuleData@@MAE@XZ is pinned at 0x00011162, the ILT row ?j_00011162@@YAXXZ; nothing defines the name, so bind
+// it to that row (the address retail calls) instead of adding a second voice.
+#pragma comment(linker, "/alternatename:??1ClickReactionBehaviorModuleData@@MAE@XZ=?j_00011162@@YAXXZ")
 class ClickReactionBehaviorModuleData
 {
 protected:

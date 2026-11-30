@@ -5,6 +5,10 @@
 // push it on the state's count/array pair, and tail-dispatch the value's
 // first virtual unless bit 30 of its flag word is set.
 
+
+// ?createString@Rva008AE770Stack@@QAEPAVRva00899770@@PAXHPAVBfmeStrVKI@@HHH@Z is pinned at 0x008CC940, the the gen body row ?d_008cc940@@YAXXZ; nothing defines the name, so bind
+// it to that row (the address retail calls) instead of adding a second voice.
+#pragma comment(linker, "/alternatename:?createString@Rva008AE770Stack@@QAEPAVRva00899770@@PAXHPAVBfmeStrVKI@@HHH@Z=?d_008cc940@@YAXXZ")
 class BfmeStrVKI;
 class Rva00899770;
 

@@ -6,6 +6,10 @@
 // 0x0003A70B to this 30-byte wrapper. The wrapper calls the complete
 // destructor through ILT 0x00033AF0.
 
+
+// ??1DeflectSpecialPowerModuleData@@UAE@XZ is pinned at 0x00033AF0, the ILT row ?j_00033af0@@YAXXZ; nothing defines the name, so bind
+// it to that row (the address retail calls) instead of adding a second voice.
+#pragma comment(linker, "/alternatename:??1DeflectSpecialPowerModuleData@@UAE@XZ=?j_00033af0@@YAXXZ")
 class DeflectSpecialPowerModuleData
 {
 public:

@@ -6,6 +6,10 @@
 // The wrapper calls the paired 89-byte owned-subsystem destructor at
 // 0x00070620 through ILT 0x0002D7BD.
 
+
+// ??1?$SubsystemSlot@VParticleSystemManager@@@@UAE@XZ is pinned at 0x0002D7BD, the ILT row ?j_0002d7bd@@YAXXZ; nothing defines the name, so bind
+// it to that row (the address retail calls) instead of adding a second voice.
+#pragma comment(linker, "/alternatename:??1?$SubsystemSlot@VParticleSystemManager@@@@UAE@XZ=?j_0002d7bd@@YAXXZ")
 class ParticleSystemManager;
 
 template<class SUBSYSTEM>
