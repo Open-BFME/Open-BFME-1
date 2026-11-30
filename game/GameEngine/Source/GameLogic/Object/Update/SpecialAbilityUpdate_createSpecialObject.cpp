@@ -99,8 +99,9 @@ public:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialAbilityUpdate.h
 class SpecialAbilityUpdate
 {
-public:
+protected:
 	Object *createSpecialObject();
+public:
 	Object *getObject() const { return m_object; }
 
 private:
@@ -121,7 +122,7 @@ typedef Object *(__fastcall *ThingFactoryNewObjectCall)( BfmeThingFactory *,
 typedef void (__fastcall *ExperienceSinkCall)( ExperienceTracker *, Object *,
 	UnsignedInt );
 
-// ?createSpecialObject@SpecialAbilityUpdate@@QAEPAVObject@@XZ
+// ?createSpecialObject@SpecialAbilityUpdate@@IAEPAVObject@@XZ
 Object *SpecialAbilityUpdate::createSpecialObject()
 {
 	SpecialAbilityUpdateModuleData *data = m_moduleData;

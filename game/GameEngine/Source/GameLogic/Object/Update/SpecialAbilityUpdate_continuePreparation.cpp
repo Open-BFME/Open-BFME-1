@@ -272,7 +272,9 @@ class SpecialAbilityUpdate
 {
 public:
 	Bool rva002a65c0();
+protected:
 	Bool initLaser(Object *specialObject, Object *target);
+public:
 	Object *getObject() const { return m_object; }
 	SpecialPowerModuleInterface *getMySPM() const
 	{

@@ -10055,7 +10055,7 @@ name,address,notes
 ??1WeaponChangeSpecialPowerModule@@MAE@XZ,0x00041ADD,destructor ILT to 0x0026CD00
 ??1WeaponChangeSpecialPowerModuleModuleData@@UAE@XZ,0x0002C179,authentic scalar-deleting wrapper callee ILT; routes to matched complete destructor body 0x0026CF10
 ??1WeaponChangeSpecialPowerModuleModuleDataBase@@UAE@XZ,0x0001D7B4,Open-BFME5 base pin
-??1WeaponFireSpecialAbilityUpdate@@UAE@XZ,0x0001DAED,authentic scalar-deleting wrapper callee ILT; routes to matched complete destructor body 0x0026D320
+??1WeaponFireSpecialAbilityUpdate@@MAE@XZ,0x0001DAED,authentic scalar-deleting wrapper callee ILT; routes to matched complete destructor body 0x0026D320;ilt-verified=T1-access(efp=3.26e-03)
 ??1WeaponFireSpecialAbilityUpdateModuleData@@UAE@XZ,0x00006BD6,route=0x0026D7B0; vtable 0x010B8D98 slot0 deleting wrapper calls this ILT
 ??1WeaponFireSpecialAbilityUpdateModuleDataBase@@UAE@XZ,0x0001980D,Open-BFME5 base dtor pin
 ??1WeaponModeSpecialPowerUpdateModuleData@@UAE@XZ,0x0003EA7C,route=0x002B2D70; vtable 0x010C5510 slot0 deleting wrapper calls this ILT
@@ -92259,3 +92259,8 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ??_C@_0BC@CAJHBGBJ@SpawnedObjectName?$AA@,0x00CCF144,"retail q4Fields002DE890 table VA 0x010CF178 slot 1 pointer target; the literal SpawnedObjectName occurs exactly once in the retail image (VA 0x010CF144), so the compiler literal the table TU emits is byte-equal to that address"
 ??_C@_0M@FIDCEBDF@SpawnOffset?$AA@,0x00CA6E34,"retail q4Fields002DE890 table VA 0x010CF178 slot 2 pointer target; the literal SpawnOffset occurs exactly once in the retail image (VA 0x010A6E34), so the compiler literal the table TU emits is byte-equal to that address"
 ??_C@_0O@EHNODNBK@WeaponOCLName?$AA@,0x00CCF34C,"retail q4Fields002DF520 table VA 0x010CF35C slot 0 pointer target; the literal WeaponOCLName occurs exactly once in the retail image (VA 0x010CF34C), so the compiler literal the table TU emits is byte-equal to that address"
+?validateSpecialObjects@SpecialAbilityUpdate@@IAEXXZ,0x002A68F0,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::validateSpecialObjects body at 0x002A68F0
+?initLaser@SpecialAbilityUpdate@@IAE_NPAVObject@@0@Z,0x002A7010,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::initLaser body at 0x002A7010
+?createSpecialObject@SpecialAbilityUpdate@@IAEPAVObject@@XZ,0x002A7540,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::createSpecialObject body at 0x002A7540
+?startFacing@SpecialAbilityUpdate@@IAEXXZ,0x002AA850,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::startFacing body at 0x002AA850
+?endPreparation@SpecialAbilityUpdate@@IAEXXZ,0x002A7670,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::endPreparation body at 0x002A7670

@@ -318,10 +318,8 @@ public:
 
 class SpecialAbilityUpdate
 {
-public:
-	void endPreparation();
-
 protected:
+	void endPreparation();
 	virtual void onExit(Bool cleanup, Bool aborted);
 	void killSpecialObjects();
 

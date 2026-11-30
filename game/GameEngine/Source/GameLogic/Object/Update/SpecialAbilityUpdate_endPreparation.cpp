@@ -143,8 +143,9 @@ public:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialAbilityUpdate.h
 class SpecialAbilityUpdate
 {
-public:
+protected:
 	void endPreparation();
+public:
 	Object *getObject() const { return m_object; }
 
 private:
@@ -155,7 +156,7 @@ private:
 	AudioEventRTS m_prepSoundLoop;
 };
 
-// ?endPreparation@SpecialAbilityUpdate@@QAEXXZ
+// ?endPreparation@SpecialAbilityUpdate@@IAEXXZ
 void SpecialAbilityUpdate::endPreparation()
 {
 	getObject()->setStatus(

@@ -35,14 +35,14 @@ public:
 
 class WeaponFireSpecialAbilityUpdate : public SpecialAbilityUpdate
 {
-public:
+protected:
     virtual ~WeaponFireSpecialAbilityUpdate();
 
 private:
     WFS_HeapObj *m_ptr;
 };
 
-// ??1WeaponFireSpecialAbilityUpdate@@UAE@XZ
+// ??1WeaponFireSpecialAbilityUpdate@@MAE@XZ
 WeaponFireSpecialAbilityUpdate::~WeaponFireSpecialAbilityUpdate()
 {
     delete m_ptr;

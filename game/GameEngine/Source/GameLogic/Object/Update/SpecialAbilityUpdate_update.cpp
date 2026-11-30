@@ -199,7 +199,12 @@ bool Gen_002A59F0::needToFace(void) const
 class BfmeThing5F30 {public:unsigned char bfmeReady5F30()const;};
 class BfmeThingXR {public:unsigned char bfmeReadyXR()const;};
 class Rva002A7DB0 {public:bool check()const;};
+class SpecialAbilityUpdateUpdateInterface002AA9D0;
+
 class SpecialAbilityUpdate {public:
+// The shipped class keeps these helpers protected; the update thunk class below
+// is a separate stub that calls them through a base pointer, so it is a friend.
+friend class SpecialAbilityUpdateUpdateInterface002AA9D0;
 virtual void slot0();
 virtual void slot1();
 virtual void slot2();
@@ -221,7 +226,11 @@ virtual void finishAbility();
 virtual unsigned char handlePackingProcessing();
 virtual void startPacking(bool);
 virtual void startUnpacking();
- void validateSpecialObjects();void endPreparation();void rva002A7E90();unsigned char isWithinStartAbilityRange();void startFacing();
+protected:
+ void validateSpecialObjects();void endPreparation();
+public:void rva002A7E90();unsigned char isWithinStartAbilityRange();
+protected:void startFacing();
+public:
  SpecialAbilityUpdateModuleData* data;Object* object;char pad00c[0x20];unsigned field02c;int packingState;
  char pad034[0x74];unsigned prepFrames;int targetID;Coord3D targetPos;char pad0bc[0x20];unsigned char active;
  char pad0dd[5];unsigned char withinRange;char pad0e3;unsigned char field0e4;unsigned char field0e5;

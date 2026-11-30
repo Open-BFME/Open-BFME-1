@@ -4705,3 +4705,37 @@ Because the tool stops at the first missing symbol, drive it in a loop: run it,
 parse the symbol, look up that token's slot in the table, append the pin, rerun.
 Four pins took 0x010ECFF0 from refusal to `192 B at 0x010ECFF0 equal to retail,
 22 relocation(s) on target`.
+
+## A protected helper moved class-wide needs a pin at its own body, a friend in the stubs, and its declaration line to itself
+
+An access-digit rename of a *member function* (not a destructor) is a
+cross-TU rename: every TU that names the callee spells the access digit in the
+mangled symbol, so the rename only links if each callee is pinned at its own
+body address.  Leaving one unpinned shows up as
+`FAIL ?update@... -> unresolved call(s): ?endPreparation@SpecialAbilityUpdate@@IAEXXZ`
+and the fix is one `symbols.csv` row `<new name>,<body rva>`, not a source edit.
+Six of them landed together this way (SpecialAbilityUpdate
+validateSpecialObjects 0x002A68F0, createSpecialObject 0x002A7540,
+endPreparation 0x002A7670, initLaser 0x002A7010, startFacing 0x002AA850, plus
+the WeaponFireSpecialAbilityUpdate deleting dtor 0x0026D490 / complete dtor
+0x0026D320).
+
+Two shapes bite on the way, both in the *stub class views* the TUs carry:
+
+- `edit_member` inserts the new access label before the whole *declaration
+  statement*, so a view that puts several members on one line (`void a();void
+  b();void c();`) moves all of them at once.  A member that retail keeps public
+  then fails with `FAIL ?startPreparation@...` (its row still has the public
+  spelling, its bytes are fine -- the symbol name is what changed).  Split that
+  line first, or restore the innocent members under their own label right after.
+- a view that calls the helper through a *base pointer from another stub class*
+  (`SpecialAbilityUpdateInterface::update` doing `base->endPreparation()`) hits
+  C2248 once the helper is protected.  One
+  `friend class SpecialAbilityUpdateUpdateInterface002AA9D0;` in the base stub
+  fixes it without touching a header -- the same lever as the destructor case
+  above, and it never changes a byte.
+
+A name whose every view is an uneditable many-member line
+(`?isWithinAbilityAbortRange@SpecialAbilityUpdate@@QAE_NXZ` 0x002A65C0, 18
+naming files) is a *declaration-shape* wall, not a byte wall: hand-splitting
+those 18 stubs would land it.

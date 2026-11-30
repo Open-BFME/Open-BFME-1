@@ -118,7 +118,7 @@ public:
 
 class SpecialAbilityUpdate
 {
-public:
+protected:
 	Bool initLaser(Object *specialObject, Object *target);
 
 private:
@@ -130,7 +130,7 @@ private:
 typedef void (__fastcall *SpecialAbilityCleanupCall)(SpecialAbilityUpdate *);
 extern void j_000434c3();
 
-// ?initLaser@SpecialAbilityUpdate@@QAE_NPAVObject@@0@Z
+// ?initLaser@SpecialAbilityUpdate@@IAE_NPAVObject@@0@Z
 Bool SpecialAbilityUpdate::initLaser(Object *specialObject, Object *target)
 {
 	SpecialAbilityUpdateModuleData *data = m_moduleData;

@@ -37,7 +37,7 @@ extern GameLogic *TheGameLogic;
 
 class SpecialAbilityUpdate
 {
-public:
+protected:
 	void validateSpecialObjects();
 
 private:
@@ -46,7 +46,7 @@ private:
 	unsigned int m_specialObjectEntries;
 };
 
-// ?validateSpecialObjects@SpecialAbilityUpdate@@QAEXXZ
+// ?validateSpecialObjects@SpecialAbilityUpdate@@IAEXXZ
 void SpecialAbilityUpdate::validateSpecialObjects()
 {
 	Object *specialObject;

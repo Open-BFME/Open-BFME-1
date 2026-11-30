@@ -178,7 +178,11 @@ class SpecialAbilityUpdateModuleData { public:
  char pad1dc[0x2c]; int field208; unsigned m_preparationFrames;
 };
 class SpecialAbilityUpdate {public:
- void startPreparation(); Object* createSpecialObject(); bool initLaser(Object*,Object*);
+ void startPreparation();
+protected:
+ Object* createSpecialObject();
+ bool initLaser(Object*,Object*);
+public:
  void* vptr; SpecialAbilityUpdateModuleData* data; Object* object;
  char pad00c[0x28]; AudioEventRTS prepSoundLoop; unsigned prepHandle; unsigned prepFrames; int targetID;
 };

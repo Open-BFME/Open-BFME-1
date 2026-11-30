@@ -63,6 +63,7 @@ class SpecialAbilityUpdate
 {
 public:
 	virtual void specialAbilityAnchor() = 0;
+protected:
 	void startFacing();
 
 private:
@@ -75,7 +76,7 @@ private:
 	Bool m_facingInitiated;
 };
 
-// ?startFacing@SpecialAbilityUpdate@@QAEXXZ
+// ?startFacing@SpecialAbilityUpdate@@IAEXXZ
 void SpecialAbilityUpdate::startFacing()
 {
 	Object *target = TheGameLogic->findObjectByID(m_targetID);

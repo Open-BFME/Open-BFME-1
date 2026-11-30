@@ -8,8 +8,11 @@
 
 class WeaponFireSpecialAbilityUpdate
 {
-public:
+protected:
 	virtual ~WeaponFireSpecialAbilityUpdate();
+
+private:
+	friend void forceWeaponFireSpecialAbilityUpdateDeletingDestructor();
 };
 
 void forceWeaponFireSpecialAbilityUpdateDeletingDestructor()
