@@ -16,8 +16,12 @@ struct BfmeInfoVSF
 	const char *m_bfme08;
 };
 
-extern "C" char g_bfmeFlagVSF;
-extern "C" BfmeStrVSF g_bfmeNameVSF;
+// Retail 0x012ED4E9 (byte, set to 1 by bfmeApplyVSF) and 0x012ED4EC (4-byte
+// string object) are zero at rest and nothing else in the tree defines them, so
+// this TU owns both. The 12-byte object at 0x012ED4F0 is owned by
+// StaticInit/Rva012ED4F0Global.cpp and stays a declaration here.
+extern "C" char g_bfmeFlagVSF = 0;
+extern "C" BfmeStrVSF g_bfmeNameVSF = { 0 };
 extern "C" BfmeStrVSF g_bfmeHostVSF;
 
 int bfmeApplyVSF(const BfmeInfoVSF *info)

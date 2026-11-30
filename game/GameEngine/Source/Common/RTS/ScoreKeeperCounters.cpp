@@ -115,9 +115,13 @@ static inline const KindOfMaskType &noneKindOfMask(void)
 	return *(const KindOfMaskType *)&KINDOFMASK_NONE;
 }
 
-extern KindOfMaskType scoringBuildingMask;
-extern KindOfMaskType scoringBuildingCreateMask;
-extern KindOfMaskType scoringBuildingDestroyMask;
+// Retail 0x012ED7B4 / 0x012ED7CC / 0x012ED7E4 (dir32 spells all three
+// ?...@@3V?$BitFlags@$0HE@@@A): nothing in the tree defined them, every reader
+// (this TU's score counter, ScoreKeeper) only tests bits, and retail .data holds
+// zeros there, so this TU owns the three empty default-initialized masks.
+KindOfMaskType scoringBuildingMask;
+KindOfMaskType scoringBuildingCreateMask;
+KindOfMaskType scoringBuildingDestroyMask;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Overridable.h
 class Overridable
