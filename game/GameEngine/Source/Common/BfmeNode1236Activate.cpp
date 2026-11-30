@@ -20,6 +20,15 @@ public:
 	void bfmeEmit1281(int mode, void *tail, int zero);
 };
 
+// The emitter is retail 0x008D22C0, whose only definition is the carved body in
+// game/gen_asm/d_00882630.asm under its address name, ?d_008d22c0@@YAXXZ
+// (1357 B, matched, ghidra FUN_00cd22c0). symbols.csv pins the spelling this
+// body uses at the same VA, so the two names are one address and the link only
+// has to know that: without it the unit failed the census with `unresolved 1`.
+// Same mechanism as the list::erase -> ?j_00020d24 mapping in
+// MilesAudioManagerStopChain.cpp.
+#pragma comment(linker, "/alternatename:?bfmeEmit1281@BfmeNodeDX@@QAEXHPAXH@Z=?d_008d22c0@@YAXXZ")
+
 class BfmeFilterWalk1236
 {
 public:
