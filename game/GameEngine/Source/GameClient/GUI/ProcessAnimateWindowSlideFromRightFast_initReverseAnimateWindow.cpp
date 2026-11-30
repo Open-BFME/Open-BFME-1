@@ -63,7 +63,7 @@ private:
 
 class ProcessAnimateWindowSlideFromRightFast
 {
-protected:
+public:
 	virtual ~ProcessAnimateWindowSlideFromRightFast();
 	friend void forceProcessAnimateWindowSlideFromRightFastDeletingDestructor(const ProcessAnimateWindowSlideFromRightFast &);
 

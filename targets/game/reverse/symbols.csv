@@ -9250,14 +9250,14 @@ name,address,notes
 ??1PorcupineFormationBodyModuleModuleData@@UAE@XZ,0x00019D0D,destructor ILT used by the PorcupineFormationBodyModuleModuleData scalar-deleting destructor
 ??1PreorderCreate@@MAE@XZ,0x00042D75,destructor ILT to 0x0024FEC0
 ??1PrereqUnitRec@ProductionPrerequisite@@QAE@XZ,0x000195FB,retail target of _Destroy<PrereqUnitRec> call; PrereqUnitRec dtor not yet in ledger
-??1ProcessAnimateWindowSlideFromBottom@@MAE@XZ,0x0003EF7C,exact constructor 0x004963B0 and dedicated vtable 0x00CFA2A8 establish the protected complete destructor called by wrapper 0x00497940
-??1ProcessAnimateWindowSlideFromBottomTimed@@MAE@XZ,0x00015582,exact constructor 0x004953F0 and dedicated vtable 0x00CFA21C establish the protected complete destructor called by wrapper 0x00496830
-??1ProcessAnimateWindowSlideFromLeft@@MAE@XZ,0x00015FAA,exact constructor 0x00495AC0 and dedicated vtable 0x00CFA270 establish the protected complete destructor called by wrapper 0x004978E0
+??1ProcessAnimateWindowSlideFromBottom@@UAE@XZ,0x0003EF7C,exact constructor 0x004963B0 and dedicated vtable 0x00CFA2A8 establish the protected complete destructor called by wrapper 0x00497940;ilt-verified=T1-access(efp=1.63e-03)
+??1ProcessAnimateWindowSlideFromBottomTimed@@UAE@XZ,0x00015582,exact constructor 0x004953F0 and dedicated vtable 0x00CFA21C establish the protected complete destructor called by wrapper 0x00496830;ilt-verified=T1-access(efp=2.28e-03)
+??1ProcessAnimateWindowSlideFromLeft@@UAE@XZ,0x00015FAA,exact constructor 0x00495AC0 and dedicated vtable 0x00CFA270 establish the protected complete destructor called by wrapper 0x004978E0;ilt-verified=T1-access(efp=3.91e-03)
 ??1ProcessAnimateWindowSlideFromRight@@MAE@XZ,0x00043FB8,exact constructor 0x00495650 and dedicated vtable 0x00CFA254 establish the protected complete destructor called by wrapper 0x004978B0
-??1ProcessAnimateWindowSlideFromRightFast@@MAE@XZ,0x00025C70,exact constructor 0x004973C0 and dedicated vtable 0x00CFA2E0 establish the protected complete destructor called by wrapper 0x004979A0
-??1ProcessAnimateWindowSlideFromTop@@MAE@XZ,0x0000A812,exact constructor 0x00495F30 and dedicated vtable 0x00CFA28C establish the protected complete destructor called by wrapper 0x00497910
-??1ProcessAnimateWindowSlideFromTopFast@@MAE@XZ,0x00044E45,exact constructor 0x00496F30 and dedicated vtable 0x00CFA2C4 establish the protected complete destructor called by wrapper 0x00497970
-??1ProcessAnimateWindowSpiral@@MAE@XZ,0x00048BC6,vtable 0x00CFA238 slots name ProcessAnimateWindowSpiral; protected complete destructor called by wrapper 0x00496A40
+??1ProcessAnimateWindowSlideFromRightFast@@UAE@XZ,0x00025C70,exact constructor 0x004973C0 and dedicated vtable 0x00CFA2E0 establish the protected complete destructor called by wrapper 0x004979A0;ilt-verified=T1-access(efp=2.61e-03)
+??1ProcessAnimateWindowSlideFromTop@@UAE@XZ,0x0000A812,exact constructor 0x00495F30 and dedicated vtable 0x00CFA28C establish the protected complete destructor called by wrapper 0x00497910;ilt-verified=T1-access(efp=4.89e-03)
+??1ProcessAnimateWindowSlideFromTopFast@@UAE@XZ,0x00044E45,exact constructor 0x00496F30 and dedicated vtable 0x00CFA2C4 establish the protected complete destructor called by wrapper 0x00497970;ilt-verified=T1-access(efp=1.24e-03)
+??1ProcessAnimateWindowSpiral@@UAE@XZ,0x00048BC6,vtable 0x00CFA238 slots name ProcessAnimateWindowSpiral; protected complete destructor called by wrapper 0x00496A40;ilt-verified=T1-access(efp=7.83e-03)
 ??1ProductionPrerequisite@@QAE@XZ,0x0003B8FE,parsePrerequisiteScience TU-local weak destructor instance
 ??1ProductionSpeedBonusModuleData@@UAE@XZ,0x000180FC,destructor ILT used by the ProductionSpeedBonusModuleData scalar-deleting destructor
 ??1ProductionSpeedBonusModuleDataBase@@UAE@XZ,0x0001D7B4,Open-BFME5 base pin
@@ -12727,14 +12727,14 @@ name,address,notes
 ??_GPopupMessageData@@UAEPAXI@Z,0x000230C4,vtable slot zero ILT to the scalar deleting destructor at 0x0043F480
 ??_GPorcupineFormationBodyModule@@MAEPAXI@Z,0x00007BD0,primary class vtable slot zero ILT to 0x002142A0;ilt-verified=T1-access(efp=2.28e-03)
 ??_GPreorderCreate@@MAEPAXI@Z,0x00049823,primary class vtable slot zero ILT to 0x0024FF90
-??_GProcessAnimateWindowSlideFromBottom@@MAEPAXI@Z,0x0002A004,dedicated vtable 0x00CFA2A8 slot zero routes through this ILT to scalar wrapper 0x00497940
-??_GProcessAnimateWindowSlideFromBottomTimed@@MAEPAXI@Z,0x00034798,dedicated vtable 0x00CFA21C slot zero routes through this ILT to scalar wrapper 0x00496830
-??_GProcessAnimateWindowSlideFromLeft@@MAEPAXI@Z,0x0000FE07,dedicated vtable 0x00CFA270 slot zero routes through this ILT to scalar wrapper 0x004978E0
+??_GProcessAnimateWindowSlideFromBottom@@UAEPAXI@Z,0x0002A004,dedicated vtable 0x00CFA2A8 slot zero routes through this ILT to scalar wrapper 0x00497940;ilt-verified=T1-access(efp=1.04e-03)
+??_GProcessAnimateWindowSlideFromBottomTimed@@UAEPAXI@Z,0x00034798,dedicated vtable 0x00CFA21C slot zero routes through this ILT to scalar wrapper 0x00496830;ilt-verified=T1-access(efp=2.74e-03)
+??_GProcessAnimateWindowSlideFromLeft@@UAEPAXI@Z,0x0000FE07,dedicated vtable 0x00CFA270 slot zero routes through this ILT to scalar wrapper 0x004978E0;ilt-verified=T1-access(efp=1.17e-03)
 ??_GProcessAnimateWindowSlideFromRight@@MAEPAXI@Z,0x00015203,dedicated vtable 0x00CFA254 slot zero routes through this ILT to scalar wrapper 0x004978B0
-??_GProcessAnimateWindowSlideFromRightFast@@MAEPAXI@Z,0x00001EA6,dedicated vtable 0x00CFA2E0 slot zero routes through this ILT to scalar wrapper 0x004979A0
-??_GProcessAnimateWindowSlideFromTop@@MAEPAXI@Z,0x00004AD9,dedicated vtable 0x00CFA28C slot zero routes through this ILT to scalar wrapper 0x00497910
-??_GProcessAnimateWindowSlideFromTopFast@@MAEPAXI@Z,0x0002A6C6,dedicated vtable 0x00CFA2C4 slot zero routes through this ILT to scalar wrapper 0x00497970
-??_GProcessAnimateWindowSpiral@@MAEPAXI@Z,0x0003A43B,vtable 0x00CFA238 slot zero routes through this ILT to scalar wrapper 0x00496A40
+??_GProcessAnimateWindowSlideFromRightFast@@UAEPAXI@Z,0x00001EA6,dedicated vtable 0x00CFA2E0 slot zero routes through this ILT to scalar wrapper 0x004979A0;ilt-verified=T1-access(efp=1.17e-03)
+??_GProcessAnimateWindowSlideFromTop@@UAEPAXI@Z,0x00004AD9,dedicated vtable 0x00CFA28C slot zero routes through this ILT to scalar wrapper 0x00497910;ilt-verified=T1-access(efp=4.04e-04)
+??_GProcessAnimateWindowSlideFromTopFast@@UAEPAXI@Z,0x0002A6C6,dedicated vtable 0x00CFA2C4 slot zero routes through this ILT to scalar wrapper 0x00497970;ilt-verified=T1-access(efp=2.61e-03)
+??_GProcessAnimateWindowSpiral@@UAEPAXI@Z,0x0003A43B,vtable 0x00CFA238 slot zero routes through this ILT to scalar wrapper 0x00496A40;ilt-verified=T1-access(efp=1.96e-03)
 ??_GProductionSpeedBonusUpgrade@@MAEPAXI@Z,0x0002D466,vtable 0x00CCD95C slot zero routes through this ILT to scalar wrapper 0x002D7860
 ??_GProneUpdate@@MAEPAXI@Z,0x00012C2E,vtable 0x00CC13F4 slot zero routes through this ILT to scalar wrapper 0x0029FF70
 ??_GProneUpdateModuleData@@UAEPAXI@Z,0x00028E43,dedicated vtable 0x00CC1290 slot zero routes through this ILT to scalar wrapper 0x0029FFF0;ilt-verified=T1-access(efp=4.89e-03)

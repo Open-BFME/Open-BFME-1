@@ -76,7 +76,7 @@ private:
 
 class ProcessAnimateWindowSlideFromBottom
 {
-protected:
+public:
 	virtual ~ProcessAnimateWindowSlideFromBottom();
 	friend void forceProcessAnimateWindowSlideFromBottomDeletingDestructor(const ProcessAnimateWindowSlideFromBottom &);
 

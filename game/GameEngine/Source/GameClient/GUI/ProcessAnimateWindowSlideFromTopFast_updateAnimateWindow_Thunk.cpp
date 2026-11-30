@@ -56,7 +56,7 @@ private:
 
 class ProcessAnimateWindowSlideFromTopFast
 {
-protected:
+public:
 	virtual ~ProcessAnimateWindowSlideFromTopFast();
 
 private:
@@ -75,7 +75,9 @@ private:
 	Real m_speedUpRatio;
 };
 
-// Instantiation makes MSVC emit the protected scalar-deleting destructor at 0x00497970.
+// Instantiation makes MSVC emit the scalar-deleting destructor at 0x00497970. Retail is the PUBLIC
+// spelling: ILT 0x0002A6C6 CONFIRMS ??_GProcessAnimateWindowSlideFromTopFast@@UAEPAXI@Z and
+// CONTRADICTS @@MAE (p=2.61e-03), so the local view declares the dtor public.
 // The implicit copy constructor (no retail twin) emits the vftable and with
 // it ??_G without a second, non-retail copy of the default constructor.
 void forceProcessAnimateWindowSlideFromTopFastDeletingDestructor(const ProcessAnimateWindowSlideFromTopFast &that)

@@ -95,14 +95,16 @@ public:
 
 	UnsignedInt m_maxDuration;
 
-protected:
+public:
 	virtual ~ProcessAnimateWindowSlideFromBottomTimed();
 
 private:
 	friend void forceProcessAnimateWindowSlideFromBottomTimedDeletingDestructor(const ProcessAnimateWindowSlideFromBottomTimed &);
 };
 
-// Instantiation makes MSVC emit the protected scalar-deleting destructor at 0x00496830.
+// Instantiation makes MSVC emit the scalar-deleting destructor at 0x00496830. Retail is the PUBLIC
+// spelling: ILT 0x00034798 CONFIRMS ??_GProcessAnimateWindowSlideFromBottomTimed@@UAEPAXI@Z and
+// CONTRADICTS @@MAE (p=2.74e-03), so the local view declares the dtor public.
 // The implicit copy constructor (no retail twin) emits the vftable and with
 // it ??_G without a second, non-retail copy of the default constructor.
 void forceProcessAnimateWindowSlideFromBottomTimedDeletingDestructor(const ProcessAnimateWindowSlideFromBottomTimed &that)

@@ -60,7 +60,7 @@ private:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ProcessAnimateWindow.h
 class ProcessAnimateWindowSlideFromTop
 {
-protected:
+public:
 	virtual ~ProcessAnimateWindowSlideFromTop();
 	friend void forceProcessAnimateWindowSlideFromTopDeletingDestructor(const ProcessAnimateWindowSlideFromTop &);
 
