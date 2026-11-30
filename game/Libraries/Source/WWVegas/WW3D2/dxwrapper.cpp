@@ -349,12 +349,22 @@ extern volatile int g_bfmeDepthVHM;
 extern unsigned char g_Va0133F4A8[0x40];
 extern unsigned char g_Va0133F548[0x40];
 extern unsigned char g_0133F500[0x40];
-extern unsigned g_01340570;
+// Retail owns each of these as a zero dword in .data; dir32_addresses.csv
+// records the name at the VA, and this unit is where they are read and written.
+unsigned g_01340570 = 0;		// retail 0x01340570
 extern void *g_013405CC;
 extern void *g_013405D0;
 extern bool g_0134050C;
-extern unsigned g_01340598, g_0134059C, g_013405A0, g_013405A4, g_013405A8;
-extern unsigned g_013405AC, g_013405B0, g_013405B4, g_013405B8, g_013405BC;
+unsigned g_01340598 = 0;		// retail 0x01340598
+unsigned g_0134059C = 0;		// retail 0x0134059C
+unsigned g_013405A0 = 0;		// retail 0x013405A0
+unsigned g_013405A4 = 0;		// retail 0x013405A4
+unsigned g_013405A8 = 0;		// retail 0x013405A8
+unsigned g_013405AC = 0;		// retail 0x013405AC
+unsigned g_013405B0 = 0;		// retail 0x013405B0
+unsigned g_013405B4 = 0;		// retail 0x013405B4
+unsigned g_013405B8 = 0;		// retail 0x013405B8
+unsigned g_013405BC = 0;		// retail 0x013405BC
 struct BfmeCsVHM
 {
 	char m_bfmePad[24];
