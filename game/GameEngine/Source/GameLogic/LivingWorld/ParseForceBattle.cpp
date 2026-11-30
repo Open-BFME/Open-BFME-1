@@ -8,8 +8,8 @@
 // destructor at 0x003B7D30.  Address-derived names.
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/FieldParse.h"
 
-struct FieldParse;
 
 class INIException
 {
@@ -39,7 +39,24 @@ private:
 	char m_body[ 0x28 ];
 };
 
-extern const FieldParse Rva003B7DC0RecordFieldParseTable[];
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseCoord2D@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// The table this TU's matched body pushes, at retail VA 0x010ECEC8: 8 FieldParse
+// entries and the all-zero 16-byte terminator, 144 B.
+extern const FieldParse Rva003B7DC0RecordFieldParseTable[] =
+{
+	{ "Region",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x4 },
+	{ "EventName",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x8 },
+	{ "Position",	__identifier("?parseCoord2D@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x10 },
+	{ "Movie",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x18 },
+	{ "PlayNextActAfterMovie",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x1c },
+	{ "RemoveEvent",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x1d },
+	{ "UseArmy",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0xc },
+	{ "ArmyAttackDirection",	__identifier("?parseCoord2D@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x20 },
+	{ 0, 0, 0, 0 }
+};
 
 class Rva003B7DC0Owner
 {

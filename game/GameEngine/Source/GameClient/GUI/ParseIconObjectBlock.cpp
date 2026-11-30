@@ -15,9 +15,9 @@
 #include "../../../Include/Common/ScalarTypes.h"
 
 
-struct FieldParse;
 
 #include "ascii_string.h"
+#include "../../../Include/Common/FieldParse.h"
 
 class INIException
 {
@@ -56,7 +56,24 @@ struct Rva0060B710IconObject
 	Int m_18;
 };
 
-extern const FieldParse Rva0060B710FieldParseTable[];
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// The table this TU's matched body pushes, at retail VA 0x01115CC0: 8 FieldParse
+// entries and the all-zero 16-byte terminator, 144 B.
+extern const FieldParse Rva0060B710FieldParseTable[] =
+{
+	{ "Model",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x0 },
+	{ "Pickbox",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x4 },
+	{ "ZOffset",	__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0xc },
+	{ "Scale",	__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x10 },
+	{ "Clickable",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x14 },
+	{ "Hidden",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x15 },
+	{ "CanFade",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x16 },
+	{ "OrientAngle",	__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x18 },
+	{ 0, 0, 0, 0 }
+};
 
 struct Rva0060B710Owner
 {

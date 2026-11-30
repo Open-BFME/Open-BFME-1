@@ -11,9 +11,9 @@
 // carries.  Address-derived names.
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/FieldParse.h"
 
 
-struct FieldParse;
 
 class INIException
 {
@@ -42,7 +42,21 @@ public:
 	unsigned int m_18;
 };
 
-extern const FieldParse Rva00064680FieldParseTable[];
+extern "C" void __identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseSecondsToMillis@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// The table this TU's matched body pushes, at retail VA 0x010753D0: 5 FieldParse
+// entries and the all-zero 16-byte terminator, 96 B.
+extern const FieldParse Rva00064680FieldParseTable[] =
+{
+	{ "Position",	__identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x0 },
+	{ "Angle",	__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0xc },
+	{ "Time",	__identifier("?parseSecondsToMillis@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x18 },
+	{ "EaseIn",	__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x10 },
+	{ "EaseOut",	__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x14 },
+	{ 0, 0, 0, 0 }
+};
 extern const Real Rva00064680NegativeScale;
 
 // Retail 0x00064020 (31 bytes): the rescale as its own file static; the parser
