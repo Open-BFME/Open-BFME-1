@@ -58,7 +58,10 @@ per body). That is the real cause of `?getLength@AsciiString@` (2 files, 962 B),
 `?str@AsciiString@` (214 B) and most of the ~100 duplicate `?compare@AsciiString@`
 copies. Fixing it means editing the shared header and paying the full gate; a
 per-TU call-site cast only helps a TU whose calls you convert (that is what
-BfmeObjectReferenceStoreClear.cpp and doSingleBoneName.cpp did).
+BfmeObjectReferenceStoreClear.cpp, doSingleBoneName.cpp and the two
+`Rva00769?60StringForwarder.cpp` units did: the forwarders' `local.set(...)`
+now reaches the 0x00887C90 `?set@?$StringBase@D@@QAEXABV1@@Z` row, which is
+the address retail's own `call 0xc87c90` at +0x0065 names).
 
 ## 3. Measured traps (re_attempts.log has the rows; do not redo these)
 

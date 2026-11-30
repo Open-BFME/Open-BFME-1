@@ -31,7 +31,9 @@ bool Rva00769C30Interface::forwardString(
 		static_cast<char *>(interfaceThis) + 0x1FC);
 	if (!stringAt1FC->isEmpty())
 	{
-		local.set(*stringAt1FC);
+		// Retail calls the matched StringBase<char> set at 0x00887C90
+		// (`call 0xc87c90` at +0x0065), not an AsciiString-level setter.
+		((StringBase<char> *)&local)->set(*stringAt1FC);
 	}
 	else
 	{
