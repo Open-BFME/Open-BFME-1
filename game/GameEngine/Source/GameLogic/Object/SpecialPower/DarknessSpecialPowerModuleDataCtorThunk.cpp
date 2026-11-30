@@ -3,6 +3,11 @@
 // Open-BFME5: DarknessSpecialPowerModuleData ctor.
 // Base size 0x210; float 10.0f at +0x210; zero at +0x214.
 
+
+// ??0DarknessSpecialPowerModuleDataBase@@QAE@XZ is pinned at ILT 0x00015C44, the 5-byte row ?j_00015c44@@YAXXZ whose target is an
+// already-matched body; nothing defines the name, so bind it to the stub row
+// the retail call uses rather than adding a second voice of that body.
+#pragma comment(linker, "/alternatename:??0DarknessSpecialPowerModuleDataBase@@QAE@XZ=?j_00015c44@@YAXXZ")
 class DarknessSpecialPowerModuleDataBase
 {
 public:

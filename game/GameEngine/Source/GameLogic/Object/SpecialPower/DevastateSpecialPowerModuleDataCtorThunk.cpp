@@ -3,6 +3,11 @@
 // Open-BFME5: DevastateSpecialPowerModuleData ctor.
 // Base size 0x210; four zero dwords at +0x210..+0x21c.
 
+
+// ??0DevastateSpecialPowerModuleDataBase@@QAE@XZ is pinned at ILT 0x00015C44, the 5-byte row ?j_00015c44@@YAXXZ whose target is an
+// already-matched body; nothing defines the name, so bind it to the stub row
+// the retail call uses rather than adding a second voice of that body.
+#pragma comment(linker, "/alternatename:??0DevastateSpecialPowerModuleDataBase@@QAE@XZ=?j_00015c44@@YAXXZ")
 class DevastateSpecialPowerModuleDataBase
 {
 public:

@@ -1,5 +1,10 @@
 // cl: /O2 /Ob1
 
+
+// ?getUpgradeCostChange@Player@@QBEMXZ is pinned at ILT 0x000225BB, the 5-byte row ?j_000225bb@@YAXXZ whose target is an
+// already-matched body; nothing defines the name, so bind it to the stub row
+// the retail call uses rather than adding a second voice of that body.
+#pragma comment(linker, "/alternatename:?getUpgradeCostChange@Player@@QBEMXZ=?j_000225bb@@YAXXZ")
 extern "C" __declspec(dllimport) double __cdecl floor( double );
 
 

@@ -2,6 +2,11 @@
 
 // Open-BFME5: ModelConditionSoundSelectorClientBehaviorModuleData lifecycle.
 
+
+// ??1ModelConditionSoundSelectorClientBehaviorModuleDataMember@@QAE@XZ is pinned at ILT 0x000241AE, the 5-byte row ?j_000241ae@@YAXXZ whose target is an
+// already-matched body; nothing defines the name, so bind it to the stub row
+// the retail call uses rather than adding a second voice of that body.
+#pragma comment(linker, "/alternatename:??1ModelConditionSoundSelectorClientBehaviorModuleDataMember@@QAE@XZ=?j_000241ae@@YAXXZ")
 class ModelConditionSoundSelectorClientBehaviorModuleDataMember
 {
 public:

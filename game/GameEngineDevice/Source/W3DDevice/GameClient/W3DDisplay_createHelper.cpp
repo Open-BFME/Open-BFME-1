@@ -7,6 +7,11 @@
 
 // The three constructor arguments are retail incremental-link thunks, spelled
 // as the names the ledger gives those bodies.
+
+// ??0Rva006FB780Product@@QAE@P6AXXZ00@Z is pinned at ILT 0x0003574C, the 5-byte row ?j_0003574c@@YAXXZ whose target is an
+// already-matched body; nothing defines the name, so bind it to the stub row
+// the retail call uses rather than adding a second voice of that body.
+#pragma comment(linker, "/alternatename:??0Rva006FB780Product@@QAE@P6AXXZ00@Z=?j_0003574c@@YAXXZ")
 extern void j_0002fb3f(void);
 extern void j_0003be9e(void);
 extern void j_0003dfb4(void);

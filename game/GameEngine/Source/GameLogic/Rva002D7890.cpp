@@ -3,6 +3,11 @@
 
 #include "../../Include/Common/ScalarTypes.h"
 
+// ?rva00010a23@Rva00010A23Target@@QAEXPAXMH@Z is pinned at ILT 0x00010A23, the 5-byte row ?j_00010a23@@YAXXZ whose target is an
+// already-matched body; nothing defines the name, so bind it to the stub row
+// the retail call uses rather than adding a second voice of that body.
+#pragma comment(linker, "/alternatename:?rva00010a23@Rva00010A23Target@@QAEXPAXMH@Z=?j_00010a23@@YAXXZ")
+
 extern float g_bfmeDefaultBU;
 
 

@@ -5,6 +5,11 @@
 
 #include "../../Include/Common/ScalarTypes.h"
 
+// ?rva005FAE40@Rva005FAE40Receiver@@QAE?AURva005C36C0Vec3@@PAXM00@Z is pinned at ILT 0x0002F4AA, the 5-byte row ?j_0002f4aa@@YAXXZ whose target is an
+// already-matched body; nothing defines the name, so bind it to the stub row
+// the retail call uses rather than adding a second voice of that body.
+#pragma comment(linker, "/alternatename:?rva005FAE40@Rva005FAE40Receiver@@QAE?AURva005C36C0Vec3@@PAXM00@Z=?j_0002f4aa@@YAXXZ")
+
 // Retail 0x01075334 is the single float defined once by
 // game/GameEngine/Source/Common/BfmeConv1813.cpp as ?g_bfmeDefaultBU@@3MA
 // (targets/game/reverse/data_rows.csv); this TU only reads it, so the
