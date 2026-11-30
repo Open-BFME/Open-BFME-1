@@ -115,6 +115,22 @@ canonical header (two ctors) -> `return AsciiString();` (bytes still match), and
 `AsciiString.cpp` cannot be swapped at all (it defines the out-of-line members
 the ZH class declares).
 
+### Measured: the include swap survives the byte gate in only one of the 39
+
+Tried the `/Iinputs/reference/shims/zhcanonascii`-first reorder on the small
+units of this group (object_facts before/after, same driver):
+
+| unit | result |
+| --- | --- |
+| IPEnumeration.cpp | works, landed: 4/4 bytes still match after also spelling `return NULL;` as `return AsciiString();` (C2668, the canonical class has no `AsciiString(int)`); every AsciiString copy retail |
+| BannerThingCounterAdd.cpp, W3DParticleSys.cpp, LANAPIhandlers.cpp, LoadScreen.cpp | byte gate FAIL: the vendored 4-byte Zero Hour class is load-bearing for those rows, so the swap changes the matched bodies |
+| Rva002DFD00LuaTagged.cpp, MpGameSetupRva00527930.cpp | gate passes but `object_facts` before == after (no gain) |
+| AsciiString.cpp | cannot be swapped: it defines the out-of-line members the Zero Hour class declares (C2373/C2039/C2065) |
+
+So this group stays blocked behind "the vendored Zero Hour AsciiString is what
+those rows were matched against"; fixing their dtor copy needs the rows re-derived
+against the canonical class first, not an include edit.
+
 ## Negative results, do not repeat
 
 - The lane brief's premise -- "the `// cl:` line lists campaignmanagerascii
