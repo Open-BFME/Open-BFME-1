@@ -222,6 +222,12 @@ __declspec(novtable) class AITNGuardMachine : public StateMachine
 public:
 	AITNGuardMachine(Object *owner);
 
+	// Retail's ??1AITNGuardMachine@@UAE@XZ is the 11-byte complete-object body
+	// (AITNGuardMachine vtable store, then a tail jump into the matched protected
+	// ??1StateMachine@@MAE@XZ), reproduced in VptrTailJumpDestructors.cpp. Left
+	// implicit this TU emits a 5-byte tail call with no vtable store.
+	virtual ~AITNGuardMachine() {}
+
 private:
 	Coord3D m_positionToGuard;
 	volatile unsigned int m_nemesisToAttack;
