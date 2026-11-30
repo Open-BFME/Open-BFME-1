@@ -10,28 +10,28 @@ _STL::num_put<char, _STL::ostreambuf_iterator<char, _STL::char_traits<char> > >:
 extern template _STL::locale::id
 _STL::num_get<char, _STL::istreambuf_iterator<char, _STL::char_traits<char> > >::id;
 
-extern int g_bfmeSlot00VA;
-extern int g_bfmeSlot01VA;
-extern int g_bfmeSlot02VA;
-extern int g_bfmeSlot03VA;
-extern int g_bfmeSlot05VA;
-extern int g_bfmeSlot07VA;
-extern int g_bfmeSlot08VA;
-extern int g_bfmeSlot09VA;
-extern int g_bfmeSlot10VA;
-extern int g_bfmeSlot11VA;
-extern int g_bfmeSlot12VA;
-extern int g_bfmeSlot13VA;
-extern int g_bfmeSlot14VA;
-extern int g_bfmeSlot15VA;
-extern int g_bfmeSlot16VA;
-extern int g_bfmeSlot17VA;
-extern int g_bfmeSlot18VA;
-extern int g_bfmeSlot19VA;
-extern int g_bfmeSlot20VA;
-extern int g_bfmeSlot21VA;
-extern int g_bfmeSlot22VA;
-extern int g_bfmeSlot23VA;
+int g_bfmeSlot00VA = 0;		// retail 0x0130BD18
+int g_bfmeSlot01VA = 0;		// retail 0x0130BD14
+int g_bfmeSlot02VA = 0;		// retail 0x0130BD10
+int g_bfmeSlot03VA = 0;		// retail 0x0130BD0C
+int g_bfmeSlot05VA = 0;		// retail 0x0130BD08
+int g_bfmeSlot07VA = 0;		// retail 0x0130BD04
+int g_bfmeSlot08VA = 0;		// retail 0x0130BD00
+int g_bfmeSlot09VA = 0;		// retail 0x0130BCFC
+int g_bfmeSlot10VA = 0;		// retail 0x0130BCF8
+int g_bfmeSlot11VA = 0;		// retail 0x0130BCF4
+int g_bfmeSlot12VA = 0;		// retail 0x0130BCF0
+int g_bfmeSlot13VA = 0;		// retail 0x0130BCEC
+int g_bfmeSlot14VA = 0;		// retail 0x0130BCE8
+int g_bfmeSlot15VA = 0;		// retail 0x0130BCE4
+int g_bfmeSlot16VA = 0;		// retail 0x0130BCE0
+int g_bfmeSlot17VA = 0;		// retail 0x0130BCDC
+int g_bfmeSlot18VA = 0;		// retail 0x0130BCD8
+int g_bfmeSlot19VA = 0;		// retail 0x0130BCD4
+int g_bfmeSlot20VA = 0;		// retail 0x0130BCD0
+int g_bfmeSlot21VA = 0;		// retail 0x0130BCCC
+int g_bfmeSlot22VA = 0;		// retail 0x0130BCC8
+int g_bfmeSlot23VA = 0;		// retail 0x0130BCC4
 
 void bfmeAssignSlotsVA(void)
 {
