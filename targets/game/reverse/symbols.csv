@@ -91346,3 +91346,9 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ??_C@_0N@GKGGOADM@ArmorSetFlag?$AA@,0x00C8D6A0,g_bfmeTableABF field-parse table VA 0x012AC188 entry 2 token; compiler string literal ArmorSetFlag equals retail at VA 0x0108D6A0
 ?bfmeAskBIC@BfmeSubBIC@@QAEHXZ,0x0002CA61,pin
 ?bfmeAskBIC@BfmeSubBIC@@QAEHXZ,0x001CABE0,pin
+??_C@_0CD@OGLNPFEN@TERRAIN_DECAL_DEMORALIZED_OBSOLE@,0x011236E8,Retail terrain-decal NAME_TABLE VA 0x012BB604 slot 0 target; the compiler literal this TU emits is byte-equal to retail 0x011236E8 (35 B incl NUL) and occurs once in the image (targets/game/reverse/name_tables.tsv line for 0x00ebb604)
+??_C@_07IFJBLHFL@EXHorde?$AA@,0x011236DC,Retail terrain-decal NAME_TABLE VA 0x012BB604 slot 1 target; compiler literal byte-equal to retail 0x011236DC (8 B incl NUL), occurs once in the image
+??_C@_0L@PMHPEIC@EXHorde_UP?$AA@,0x011236CC,Retail terrain-decal NAME_TABLE VA 0x012BB604 slot 2 target; compiler literal byte-equal to retail 0x011236CC (11 B incl NUL), occurs once in the image
+??_C@_08DOHDDEEM@EXHordeB?$AA@,0x011236C0,Retail terrain-decal NAME_TABLE VA 0x012BB604 slot 3 target; compiler literal byte-equal to retail 0x011236C0 (9 B incl NUL), occurs once in the image
+??_C@_0M@EIAEAJBA@EXHordeB_UP?$AA@,0x011236B0,Retail terrain-decal NAME_TABLE VA 0x012BB604 slots 4 and 6 target (retail repeats it); compiler literal byte-equal to retail 0x011236B0 (12 B incl NUL), occurs once in the image
+??_C@_0M@FDNNHKBB@EXJunkCrate?$AA@,0x011236A0,Retail terrain-decal NAME_TABLE VA 0x012BB604 slot 5 target; compiler literal byte-equal to retail 0x011236A0 (12 B incl NUL), occurs once in the image

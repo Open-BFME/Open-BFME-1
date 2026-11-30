@@ -108,10 +108,10 @@ static const char *const *bfmeTerrainDecalNamesAt012BB604()
 //   0x011236B0 "EXHordeB_UP"
 //   0x011236A0 "EXJunkCrate"
 //   0x011236B0 "EXHordeB_UP"    (retail repeats the fifth entry)
-// dir32_addresses.csv already records ?g_012BB604@@3QBQBDB at 0x012BB604, but no
-// translation unit defined it, so this unit failed the link census with
-// `unresolved 1`. The entries are spelled as literal initialisers so the
-// compiler emits the same ??_C@ literals retail holds.
+// The entries are spelled as literal initialisers so the compiler emits the
+// same ??_C@ literals retail holds; all six are pinned at the addresses above
+// (symbols.csv), so the table is a byte-verified data row
+// (targets/game/reverse/data_rows.csv) rather than an unrecorded global.
 extern const char *const g_012BB604[] =
 {
 	"TERRAIN_DECAL_DEMORALIZED_OBSOLETE",
