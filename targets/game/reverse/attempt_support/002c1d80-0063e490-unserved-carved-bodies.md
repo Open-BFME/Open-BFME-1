@@ -1,0 +1,132 @@
+# The carved anonymous lane, measured: two bodies `carve_unclaimed.py` cannot serve
+## (squad25, 2026-11-30)
+
+Lane: anonymous bodies found by boundary evidence. This note records the *complete*
+inventory of free-standing unclaimed `.text` bodies in
+`inputs/baselines/bfme1/retail-1.03-unpacked` at census 2026-11-29
+(`bae96e9c26`), the identity evidence for the two bodies the carver omits, and
+the measured reasons the rest of the unclaimed tail is not work. No body was
+landed from this lane; nothing here claims a byte match.
+
+## 1. Inventory of the whole unclaimed tail
+
+`python3 tools/carve_unclaimed.py` serves 8 candidates, of which 7 are real
+starts and 1 (`0x0007AC77`) is a register-dependent continuation of
+`GameEngine::init` already retired in `re_attempts.log` (#24024, #29117).
+
+Sweeping `functions.csv` + `carved.csv` intervals out of `.text` and decoding
+every `int3`-fenced chunk with capstone (scratch script, not committed) leaves
+these free-standing bodies only:
+
+| RVA | extent | start evidence | identity |
+| --- | --- | --- | --- |
+| `0x00165D50` | 2333 B | ILT `0x00026EE5` ← `AIPlayer::queueUnits` 0x00167E80 +0x22 | `?queueSupplyTruck@AIPlayer@@IAEXXZ`, banked 0.9957 |
+| `0x00289E50` | 806 B | ILT `0x0002AB8A`, slot 0 of vtable `0x00CC7E54`-class table installed by ctor `0x00289880` | `?update@BroadcastStealthUpdate@@UAE?AW4UpdateSleepTime@@XZ`, banked 0.9926 |
+| `0x002BB170` | 1261 B | ILT `0x00043545` ← `?bfmeRunETC@BfmeHostETC@@QAEPAXPAX00000@Z` 0x002BB7A0 +0x59 | unknown |
+| `0x00394260` | 7643 B | ILT `0x00012F7B`; called by `?d_00113280@@YAXXZ` +0x551 | `GameLogic::startNewGame` (sibling callees all rowed) |
+| `0x0068C400` | 2248 B | ILT `0x00006A87` ← `Rva006870F0State::step` +0x157 (= LANAPI::update) | MSG_REQUEST_JOIN handler, banked 0.17 twice |
+| `0x00778590` | 3986 B | ILT `0x0001FC44`, no image dword reference | claimed `ModelConditionInfo::validateCachedBones` (disputed) |
+| `0x002C1D80` | 1015 B | ILT `0x000133D6` (see §2) | GiantBirdAIUpdate command-interface slot 1 |
+| `0x0063E490` | 1187 B | ILT `0x000314AD` (see §3) | GameSpy library, out of lane |
+
+Everything else in the 83,909 uncovered bytes is one of:
+
+* **69 fragments of 34-35 bytes** beginning `50 b8 cc cd ce cf b8 ...` and
+  ending in a bare `mov eax,[ebp-0x10] / pop esi / mov esp,ebp / pop ebp /
+  ret`: MSVC `/Zi` edit-and-continue pads followed by a borrowed epilogue, with
+  no prologue, no in-image reference and no caller. Every one of them lies
+  inside a baseline `no_ground_truth` (SafeDisc-stripped) range —
+  `eligibility.no_ground_truth` returns True for `0x0006CF4A`, `0x00097ACA` and
+  `0x0038449A`. They are not compiler output; no source can reproduce them.
+* **26 four-byte leaves** (`8bc1c3`, `8b01c3`, `8b4158c3`, ...) around
+  `0x0083FCC0`-`0x0084A6A0` and `0x00AFE6A0`. These are the 19 dword getters
+  withdrawn by 35f24f1bb8 ("sit inside STLport code", streambuf
+  eback/gptr/egptr and pbase/pptr/epptr shape) plus `0x00AFE6A0`, which carries
+  a `refuted` verdict. Do not re-land them as address names.
+* interiors of rowed bodies (`0x00634EC0`, `0x0076E7F0`, `0x001888B0`) whose
+  ledger row starts 0x20-0x31 bytes later, and one 5-byte `?j_` thunk target
+  (`0x009EF900`).
+
+## 2. `0x002C1D80`, 1015 B — GiantBirdAIUpdate command-interface slot 1
+
+Boundary: start immediately after the int3 padding that follows the 5-byte row
+at `0x002C1D70`; `SEH` prologue `push -1 / mov eax,fs:[0] / push eh_00c13b1b`;
+one plain `ret` at `0x002C2107`; the tail is the switch case code plus **two
+inline jump tables**, dispatching at `0x002C20B0` (table RVA `0x002C213C`) and
+`0x002C2119` (table RVA `0x002C2160`), so the last executable byte is
+`0x002C2176` and `int3` padding resumes at `0x002C2177`. This data tail is why
+`carve_unclaimed.py` refuses the chunk: there is no decoded `ret`/`jmp`
+terminal immediately before the fence.
+
+Identity, from the image (not from bytes):
+
+* The body's only image reference is the ILT thunk `?j_000133d6` at `0x000133D6`
+  (`jmp 0x6c1d80`).
+* The dword `0x004133D6` occurs exactly once in the image: as **slot 1** of the
+  three-slot table at RVA `0x00CC7E68`, whose slot 0 is the already matched
+  `?aiDoCommand@GiantBirdAIUpdate@@UAEXPBUAICommandParms@@@Z` (`0x002C2E30`,
+  397 B, `GiantBirdAIUpdate_aiDoCommand.cpp`) and whose slot 2 is the rowed
+  address-named body `?dup_0027f4a0@@YAXXZ` (`0x0027F4A0`).
+* That table is installed at `??0GiantBirdAIUpdate@@QAE@PAVThing@@PBVModuleData@@@Z`
+  `0x002C2430`+0x52 and re-installed at `??1GiantBirdAIUpdate@@UAE@XZ`
+  `0x002C2720`+0x37, both matched rows.
+* Receiver adjustment: `mov esi,ecx` then `lea ebx,[esi-0x10]` ⇒ the interface
+  `this` is the owner `+0x10`, and the body reads `this+0x33C` (an ObjectID
+  compared to `-1`), `this+0x480` (early-out flag), `this+0x460`/`this+0x464`
+  (floats scaled by `0x01096EC0` and `0x010A13C0`), `this-8` (module data) and
+  `this+0x1BC`.
+* `callees.py` reports 15 distinct targets, **0 unresolved**; all 15 resolve to
+  matched rows:
+  `Thing::getHeightAboveTerrain`, `Overridable::getFinalOverride`,
+  `Rva002BC260GoalOwner::run`, `normalizeAngle`,
+  `AICommandParms::~AICommandParms`,
+  `AICommandParms::AICommandParms(AICommandType,CommandSourceType)`,
+  `AICommandParmsStorage::reconstitute`, `Coord3D::normalize`,
+  `Coord3D::GetLengthEstimate`, `Object::setStatus`,
+  `Object::notifyModelConditionChanged`, `Thing::setPositionZ`,
+  `Thing::setOrientation`, `Thing::bfmeRelativeAngleTo`,
+  `Rva002C1480Owner::method` (PassengerRelease).
+
+Verdict: **identity of the slot is proven, the method name is not.** BFME 2's
+`AICommandInterface` has one virtual (`aiDoCommand`); BFME 1's table has three,
+so slots 1 and 2 are BFME-only additions with no EA name in any reference the
+repo holds. If this body is ever written it must keep the address
+(`?rva002C1D80@GiantBirdAIUpdate@@UAEXXZ`), ABI `UAE` = public virtual
+`__thiscall void(void)` (plain `ret`, no stack args).
+
+Cost note for the next agent: two inline switch tables plus 15 calls, 1015 B.
+The body is a *command-side* helper that builds `AICommandParms` through the
+storage `reconstitute`, rewrites orientation/height above terrain, and flags
+object statuses — it is **not** `aiDoCommand` (that row already exists at
+`0x002C2E30`) and it is not the GiantBird flight/gravity update.
+
+## 3. `0x0063E490`, 1187 B — GameSpy, out of the address-name lane
+
+Extent `0x0063E490..0x0063E934` (SEH prologue, `ret 8` at `0x0063E607`, a
+second dispatch tail, then `int3` at `0x0063E935`; note the extent again ends in
+case/table data, which is why the carver skips it). Its only image reference is
+ILT thunk `0x000314AD`, and that thunk is called from `+0` of
+`?connectCallback@BuddyThreadClass@@QAEXPAVGPConnection@@PAUGPConnectResponseArg@@@Z`
+— `GPConnection`, `BuddyThreadClass`, `GPConnectResponseArg`: vendored GameSpy
+`Peer`/`qr2` machinery. No game-side caller, no vtable. Address-naming this
+would hide a recoverable library identity, which is the same rule that withdrew
+the 19 dword getters (35f24f1bb8). Recorded as a library lead, not as lane work.
+
+## Next steps that are worth a body
+
+1. `?update@BroadcastStealthUpdate` (`0x00289E50`, 806 B) and
+   `?queueSupplyTruck@AIPlayer` (`0x00165D50`, 2333 B) are both at
+   register/operand ties (6 and 10 bytes). Both banks stand; see
+   `00289e50-tail-regalloc-20261106.md` for the variants measured refuted
+   today.
+2. `0x002BB170` (1261 B) is the only carved body with no attempt log at all.
+   Its sole caller is the address-named forwarder
+   `?bfmeRunETC@BfmeHostETC@@QAEPAXPAX00000@Z` (`0x002BB7A0`), which passes six
+   arguments and ignores the first; the body scatters objects around a
+   position using `BfmeGeometryInfo::boxMajorRadius`/`boxMinorRadius` scaled by
+   `0x0109B46C`, `GetGameLogicRandomValueReal(-PI, PI)` and `fsin`/`fcos`.
+   Identity is *not* proven, so it stays anonymous even if reconstructed.
+3. `0x002C1D80` is identity-clean and worth a donor sweep in BFME 2's
+   `Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/` only for the
+   `AICommandParms` idioms; BFME 2 has no third command-interface virtual, so
+   no donor body exists for the switch.
