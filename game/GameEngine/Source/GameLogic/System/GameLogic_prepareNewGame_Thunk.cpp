@@ -27,7 +27,10 @@ public:
 	AsciiString(const char *text) : StringBase<char>(text) {}
 	~AsciiString() {}
 	AsciiString &operator=(const AsciiString &other) { set(other); return *this; }
-	void clear();
+	// No local clear() here: string_base.h already defines it as the inline
+	// release, so a local declaration would name a body nothing defines.
+	// Retail's call at this site goes to 0x00887940, the matched row for the
+	// private StringBase release (see the commit message).
 
 	Bool isEmpty() const
 	{
