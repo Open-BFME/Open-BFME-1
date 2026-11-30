@@ -10,6 +10,21 @@
 #include <vector>
 #include "PreRTS.h"
 
+// Two names this unit references had no body. Both are bound to the code retail
+// actually reaches, measured from this row's own bytes (callees.py 0x002E8130):
+//
+//   ?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HMHHH@Z is this
+//   file's own typing of the wide forwarder. Retail's call at 0x002E8130 goes to
+//   0x009F2960, whose rowed name is the HHHHH spelling (57 B, matched,
+//   BfmeWideResultForward.cpp) -- so the second slot is an Int in retail, not the
+//   Float this TU declared.
+//   ?getPlayerMask@PartitionFilterRelationship@@UAEHXZ is the vtable slot at
+//   ??_7PartitionFilterRelationship@@6B@ (0x01085DC0) slot [2] = 0x004034DB =
+//   ?j_000034db (target 0x001DC910), which is exactly the rowed non-virtual
+//   ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (78 B) -- the same body
+//   under its non-virtual spelling.
+#pragma comment(linker, "/alternatename:?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HMHHH@Z=?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z")
+
 struct lua_State;
 extern "C" int lua_type(lua_State *, int);
 extern "C" double lua_tonumber(lua_State *, int);
@@ -20,6 +35,8 @@ unsigned Rva00990030Lookup(lua_State *, int);
 class Object { public: unsigned char m_pad00[0x38]; Coord3D m_position; };
 class GameLogic { public: Object *findObjectByID(int); };
 extern GameLogic *TheGameLogic;
+
+void j_000034db();		// ILT onto the rowed ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
 
 class PartitionFilter {
 public:
@@ -49,7 +66,16 @@ public:
       : m_object(object), m_flags(flags), m_match(match) {}
   virtual ~PartitionFilterRelationship() {}
   virtual Bool allow(Object *);
-  virtual Int getPlayerMask();
+  // vtable ??_7PartitionFilterRelationship@@6B@ (0x01085DC0) slot [2] is
+  // 0x004034DB = ?j_000034db, the thunk onto the rowed non-virtual
+  // ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (78 B, 0x001DC910).
+  // The virtual spelling has no ledger row, so an /alternatename here is
+  // unjudgeable; forward into the pinned thunk instead.
+  virtual Int getPlayerMask()
+  {
+    typedef Int (__fastcall *Call)(void *);
+    return ((Call)j_000034db)(this);
+  }
   Object *m_object;
   Int m_flags;
   Bool m_match;
