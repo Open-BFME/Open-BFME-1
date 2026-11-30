@@ -19,17 +19,13 @@ struct internal_state      {int dummy;}; /* for buggy compilers */
 extern void exit OF((int));
 #endif
 
-const char *z_errmsg[10] = {
-"need dictionary",     /* Z_NEED_DICT       2  */
-"stream end",          /* Z_STREAM_END      1  */
-"",                    /* Z_OK              0  */
-"file error",          /* Z_ERRNO         (-1) */
-"stream error",        /* Z_STREAM_ERROR  (-2) */
-"data error",          /* Z_DATA_ERROR    (-3) */
-"insufficient memory", /* Z_MEM_ERROR     (-4) */
-"buffer error",        /* Z_BUF_ERROR     (-5) */
-"incompatible version",/* Z_VERSION_ERROR (-6) */
-""};
+/* z_errmsg is DEFINED in z_errmsg.cpp, not here.  Upstream spells its two
+   empty slots `""`; retail's copy points both of them at the empty-string site
+   at VA 0x0107301C, which has its own ledger owner
+   (?g_Rva0107301CEmptyString@@3QBDB) and which C cannot name.  The definition
+   therefore lives in the C++ TU beside this one, which references that owner;
+   zutil.h still declares the array, so ERR_MSG below resolves the same way.
+   Measured table: 0x012C5E40, 40 B, ten pointers. */
 
 
 const char * ZEXPORT zlibVersion()
