@@ -12,7 +12,7 @@
 //
 // The local string view deliberately keeps the canonical StringInline shape:
 // StringBase owns one data pointer, while the AsciiString copy constructor and
-// destructor remain inline forwarders.  setName needs the real out-of-line
+// destructor remain inline forwarders.  setNameLocal needs the real out-of-line
 // copy-assignment ABI as well, so the declaration below is TU-local rather than
 // changing the shared helper.
 
@@ -157,7 +157,7 @@ public:
 	virtual void update() {}
 	virtual void draw() {}
 
-	void setName( AsciiString name )
+	void setNameLocal( AsciiString name )
 	{
 		AsciiString &nameSlot = m_name;
 		nameSlot = name;
@@ -206,7 +206,7 @@ private:
 // ??0RTS2DScene@@QAE@XZ
 RTS2DScene::RTS2DScene()
 {
-	setName( AsciiString( "RTS2DScene" ) );
+	setNameLocal( AsciiString( "RTS2DScene" ) );
 
 	m_status = NEW_REF( W3DStatusCircle, () );
 	Add_Render_Object( m_status );

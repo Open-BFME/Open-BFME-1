@@ -78,7 +78,7 @@ class AICommandInterface
 public:
 	virtual void aiDoCommand(const AICommandParms *parms);
 
-	__forceinline void aiAttackPosition(const Coord3D *pos, Int maxShotsToFire,
+	__forceinline void aiAttackPositionLocal(const Coord3D *pos, Int maxShotsToFire,
 		CommandSourceType cmdSource)
 	{
 		AICommandParms parms(AICMD_ATTACK_POSITION, cmdSource);
@@ -156,7 +156,7 @@ Object *AttackNugget::create(const Object *primaryObj, const Coord3D *primary,
 		if (ai)
 		{
 			primaryObject->setWeaponLock(m_weaponSlot, 1);
-			ai->m_command.aiAttackPosition(secondary, m_numberOfShots, CMD_FROM_AI);
+			ai->m_command.aiAttackPositionLocal(secondary, m_numberOfShots, CMD_FROM_AI);
 		}
 
 		static NameKeyType key_RadiusDecalUpdate = NAMEKEY("RadiusDecalUpdate");
