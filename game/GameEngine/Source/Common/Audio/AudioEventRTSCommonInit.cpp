@@ -50,6 +50,10 @@ class CountedPtr
 {
 public:
 	void bind(const AsciiString &name);
+// Nothing defines this name; its pin is the five-byte ILT ?j_0002c6d8@@YAXXZ
+// (game/gen_small/thunks_021.cpp, matched gen-thunk, target 0x00487750), so bind it there.
+#pragma comment(linker, "/alternatename:?bind@CountedPtr@@QAEXABVAsciiString@@@Z=?j_0002c6d8@@YAXXZ")
+
 	void clear(void)
 	{
 		if (m_ptr)

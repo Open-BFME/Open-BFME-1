@@ -22,6 +22,10 @@ class W3DAnimationInfo;
 
 void __cdecl Bfme003B1DF0Construct(
 	P6Elem003B1DF0 *destination, const P6Elem003B1DF0 &value);
+// Nothing defines this name; its pin is the five-byte ILT ?j_0000927d@@YAXXZ
+// (game/gen_small/thunks_004.cpp, matched gen-thunk, target 0x007a93f0), so bind it there.
+#pragma comment(linker, "/alternatename:?Bfme003B1DF0Construct@@YAXPAUP6Elem003B1DF0@@ABU1@@Z=?j_0000927d@@YAXXZ")
+
 
 namespace _STL
 {

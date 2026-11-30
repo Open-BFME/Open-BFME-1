@@ -34,6 +34,10 @@ class BfmeSubAccept_00029DAC
 {
 public:
 	void bfmeAccept(BfmeSeedTarget *target);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00029dac@@YAXXZ
+// (game/gen_small/thunks_020.cpp, matched gen-thunk, target 0x006d9b90), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeAccept@BfmeSubAccept_00029DAC@@QAEXPAVBfmeSeedTarget@@@Z=?j_00029dac@@YAXXZ")
+
 
 private:
 	unsigned char m_pad[8];

@@ -7,6 +7,10 @@ struct Gen_t_003b1280_p16cd
 
 struct P6Elem003B1A80;
 void __cdecl Bfme003B1A80Construct(P6Elem003B1A80 *, const P6Elem003B1A80 &);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00013b79@@YAXXZ
+// (game/gen_small/thunks_009.cpp, matched gen-thunk, target 0x007a85c0), so bind it there.
+#pragma comment(linker, "/alternatename:?Bfme003B1A80Construct@@YAXPAUP6Elem003B1A80@@ABU1@@Z=?j_00013b79@@YAXXZ")
+
 void *__cdecl operator new(unsigned int bytes);
 
 class Gen_003AFF10
