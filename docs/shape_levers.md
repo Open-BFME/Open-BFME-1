@@ -4531,3 +4531,31 @@ Do not *declare-without-defining* the derived destructor instead: it removes the
 COMDAT but changes the constructor's unwind map, and the `?dup_` funclet rows of
 that TU stopped matching (measured: `$L609` no longer held its funclet and two
 other bodies tied). Adding the empty body is the neutral spelling.
+
+## Match the retail provider's destructor *spelling*, not your own (2026-12-02)
+
+The COMDAT family census (`??1X` / `??_GX` with one `retail` copy and one
+`wrong` copy) is usually two TUs disagreeing about *how* a destructor is spelled,
+and the two spellings MSVC turns into different bodies are:
+
+| spelling in the wrong TU | what MSVC emits |
+|---|---|
+| no destructor at all (implicit) | 5-byte `jmp ??1<base>` -- no vptr store |
+| `virtual ~X();` declared only | wrapper/jump *calls* the destructor out of line |
+| `virtual ~X() {}` user-declared, empty | 11-byte `mov [ecx],offset vt; jmp ??1<base>`, and a `??_G` that skips the out-of-line call |
+
+So read the retail-proven provider TU's spelling of the same member and copy
+*that*: `DecalMeshClass_ctor.cpp` had `virtual ~DecalMeshClass(void) {}` where
+retail (DecalMeshClassDeletingDestructor.cpp) declares it only -- switching to a
+declaration made its `??_G` identical to retail's (digest 9eb15c014a49, 30 B).
+`GenericObjectCreationNuggetConstructor.cpp` was the other way round: it declared
+the destructor while retail (GenericObjectCreationNuggetDestructors.cpp) spells
+`{}`, so the empty body made its `??_G` match d9caa195b961.
+`OptionPreferences_ctor.cpp` had no destructor at all where retail's 11-byte body
+in OptionsMenu.cpp sets the vtable first; adding `virtual ~OptionPreferences() {}`
+matched 31118c5669f7.
+
+Measured: three TUs, each kept every ledger row (`./build.sh` 1/1 three times),
+and each emitted copy becomes digest-identical to the retail one. Do not assume
+which direction: read the provider.
+

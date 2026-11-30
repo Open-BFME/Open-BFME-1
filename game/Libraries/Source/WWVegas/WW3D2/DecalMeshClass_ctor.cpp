@@ -40,7 +40,12 @@ class DecalMeshClass : public DecalMeshBase
 public:
 	DecalMeshClass(MeshClass *parent, DecalSystemClass *system);
 
-	virtual ~DecalMeshClass(void) {}						///< places the vptr at +0x00
+	// Declared, not defined: retail's ??1DecalMeshClass@@UAE@XZ is the ILT
+	// thunk at 0x00021D14 (symbols.csv), so the scalar-deleting wrapper
+	// 0x000FC6F0 calls it out of line (30-byte body reproduced in
+	// DecalMeshClassDeletingDestructor.cpp). Spelled `{}` inline this TU emits
+	// a 31-byte wrapper with no destructor call, which is not retail's.
+	virtual ~DecalMeshClass(void);					///< places the vptr at +0x00
 
 protected:
 	MeshClass *Parent;										///< +0x08

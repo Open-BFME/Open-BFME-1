@@ -37,7 +37,12 @@ private:
 class ObjectCreationNugget
 {
 public:
-	virtual ~ObjectCreationNugget();
+	// Retail's ??_GObjectCreationNugget@@UAEPAXI@Z (30 B, reproduced in
+	// GenericObjectCreationNuggetDestructors.cpp) is the wrapper an *empty
+	// user-declared* destructor produces: no out-of-line ~ObjectCreationNugget
+	// call, only the operator delete. Declared-only here, this TU emitted a
+	// different wrapper under the same name.
+	virtual ~ObjectCreationNugget() {}
 };
 
 class AudioEventRTS

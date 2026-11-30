@@ -35,6 +35,13 @@ class OptionPreferences : public UserPreferences
 {
 public:
 	OptionPreferences(void);
+
+	// Retail's ??1OptionPreferences@@UAE@XZ is the 11-byte complete-object body
+	// (OptionPreferences vtable store + tail jump into the matched
+	// UserPreferences dtor 0x3F25B), reproduced in OptionsMenu.cpp. Left
+	// implicit this TU emits a 5-byte tail call with no vtable store, which is
+	// not retail's; a user-declared empty body emits retail's shape.
+	virtual ~OptionPreferences() {}
 };
 
 OptionPreferences::OptionPreferences( void )
