@@ -30,8 +30,8 @@ private:
 	StringBase(void) : m_data(0) {}
 	StringBase(const T *text);
 	StringBase(const StringBase<T> &other);
-	~StringBase();
-
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 	void *m_data;
 };
 

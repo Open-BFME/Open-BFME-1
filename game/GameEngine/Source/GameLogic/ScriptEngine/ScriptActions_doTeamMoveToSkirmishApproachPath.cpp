@@ -13,7 +13,7 @@ private:
 	StringBase(void) : m_data(0) {}
 	StringBase(const StringBase<T> &that);
 	StringBase(const T *text);
-	~StringBase(void);
+	~StringBase() { releaseBuffer(); }
 	void releaseBuffer(void);
 
 public:

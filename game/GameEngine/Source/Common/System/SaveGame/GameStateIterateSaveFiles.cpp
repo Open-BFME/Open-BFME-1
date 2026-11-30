@@ -19,8 +19,8 @@ template <typename T> class StringBase
 	private:
 	StringBase() : m_data( 0 ) {}
 	StringBase( const StringBase<T> &source );
-	~StringBase();
-
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 	struct Header
 	{
 		int refCount;

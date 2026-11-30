@@ -27,8 +27,8 @@ private:
 	StringBase() : m_data(0) {}
 	StringBase(const T *text);
 	StringBase(const StringBase &other);
-	~StringBase();
-
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 public:
 	Int compare(const char *text) const;
 	Int compare(const StringBase &other) const;

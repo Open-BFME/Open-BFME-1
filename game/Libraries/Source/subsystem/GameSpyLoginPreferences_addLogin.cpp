@@ -17,7 +17,8 @@ template <class T> class StringBase
 private:
 	StringBase(const StringBase &source);
 	StringBase();
-	~StringBase();
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 	void set(const StringBase &source);
 	void *m_data;
 };
