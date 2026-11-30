@@ -22330,5 +22330,35 @@
     "after_sha256": "b32d3478ecf9bcfb1f5b18148abdb1664640fc77507dfd93858e6d2b0ce20bcb",
     "evidence": "targets/game/reverse/attempt_support/20261201-duplicate-definition-repair-shapes.md",
     "reason": "The TU-local class GameInfo spelled the platform slot accessor inline, so the object emitted a second definition of ?getSlot@GameInfo@@QAEPAVGameSlot@@H@Z whose body is not retail's (link census dup_one_wrong lists this object as the WRONG definer; retail's 32-byte body at 0x0061E8B0 is GameInfo.cpp's, reached through ILT thunk 0x0001EC18). Renaming the local member to a TU-unique spelling leaves the inlined code byte-identical (the TU still verifies 4/4) and restores one name per body, which tools/one_identity.py requires because retail linked without identical-COMDAT folding."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x003492a0.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp",
+    "old_name": "AsciiStringCoord3D",
+    "new_name": "Rva003492A0NameCoord",
+    "before_sha256": "ad5e6e36a17ddbe72c4e4369f6dbe00ab8a4f5e01cca814e968b62f35ba7968c",
+    "after_sha256": "22a5cce254dfb3712517145af6c66c66087181bf08c9d8d6977dc706d8349490",
+    "evidence": "targets/game/reverse/identity_evidence/003492a0-scriptengine-dtor-member-types.md",
+    "reason": "Retail's ILT oracle CONTRADICTS ?clear@?$_List_base@UAsciiStringCoord3D...@@QAEXXZ at slot 0x0002240D (p_false 2.61e-04) and that body carries no ledger identity, so the 12-byte pair in the topple-direction list at +0x175F4 is unnamed: the ZH spelling is retired for the address-derived Rva003492A0NameCoord and the 0x003492A0 body stays 928/928."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x003492a0.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp",
+    "old_name": "AsciiStringUINT",
+    "new_name": "Rva003492A0NameValue",
+    "before_sha256": "ad5e6e36a17ddbe72c4e4369f6dbe00ab8a4f5e01cca814e968b62f35ba7968c",
+    "after_sha256": "22a5cce254dfb3712517145af6c66c66087181bf08c9d8d6977dc706d8349490",
+    "evidence": "targets/game/reverse/identity_evidence/003492a0-scriptengine-dtor-member-types.md",
+    "reason": "Retail's ILT oracle CONTRADICTS ?clear@?$_List_base@UAsciiStringUINT...@@QAEXXZ at slot 0x000191AF (p_false 2.61e-04) and that body carries no ledger identity, so the 12-byte pair in the testing speech/audio lists at +0x17264/+0x17268 is unnamed: the ZH spelling is retired for the address-derived Rva003492A0NameValue."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x003492a0.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp",
+    "old_name": "ObjectTypeCount",
+    "new_name": "Rva003492A0Member170E0",
+    "before_sha256": "ad5e6e36a17ddbe72c4e4369f6dbe00ab8a4f5e01cca814e968b62f35ba7968c",
+    "after_sha256": "22a5cce254dfb3712517145af6c66c66087181bf08c9d8d6977dc706d8349490",
+    "evidence": "targets/game/reverse/identity_evidence/003492a0-scriptengine-dtor-member-types.md",
+    "reason": "Retail's ILT oracle CONTRADICTS ??1ObjectTypeCount@@QAE@XZ at slot 0x0001AF00 (p_false 2.61e-04) and that body carries no ledger identity, so the 0x20 x 12-byte record array at +0x170E0 is unnamed: the ZH spelling is retired for the address-derived Rva003492A0Member170E0."
   }
 ]

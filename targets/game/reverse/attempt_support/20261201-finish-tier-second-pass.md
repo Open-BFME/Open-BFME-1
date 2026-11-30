@@ -152,3 +152,44 @@ type is `Gen_00C6FE50Target`, the recorded vtable's class is
 `Rva00339A80ParticleSystemSinkStart.cpp`: a POD `Gen_00C6FE50Target` for the
 storage name plus an `__identifier("??_7BfmeDualVtableReleaseDtor@@6B@")`
 vtable store. Do NOT re-measure the body; it is done.
+
+## 6. 0x003492A0 LANDED: ??1ScriptEngine@@UAE@XZ, 928/928, 2026-12-01
+
+Section 5's last mile is done. `add_match.py '??1ScriptEngine@@UAE@XZ' 0x003492A0
+928 game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp
+--replace-rva 0x003492A0` prints Functions OK 1/1, DIR32 addresses OK (23
+references), Body guard OK and the row is live; the gen-dump row
+`?d_003492a0@@YAXXZ` retires into `deleted_rows.csv` and the banked stash
+`attempts/0x003492a0.cpp` becomes this source. What section 5 did not have:
+
+* **the holder is the ledger's two names, and the call is not a destructor.**
+  The storage stays `extern Gen_00C6FE50Target TheBfmeObject_00C6FE50;` (matched
+  data row, 0x012F0770) and its first dword is installed from
+  `extern "C" unsigned char __identifier("??_7BfmeDualVtableReleaseDtor@@6B@")[]`
+  so +0x51 stores the recorded vtable name, not a vtable this TU invents. The
+  call at +0x69 is `?bfmeForward@Gen_00C6FE50Target@@QAEXXZ`, which the ledger
+  already pins at 0x0002842F (the singleton forwarder at 0x00C6FE50 tail-jumps to
+  it), so `released.bfmeForward()` reproduces the bytes with NO new pin. Reading
+  it as a destructor forces a new name onto a body that already carries one.
+* **four member types are the retail STL instantiations, not stand-ins.**
+  `??1?$vector@W4ScienceType@@...`, `??1?$vector@UNamedReveal@@...`,
+  the `_Rb_tree<AsciiString, pair<const AsciiString,bool>,...>` dtor and
+  `??1?$list@U?$pair@VAsciiString@@W4ObjectID@@@_STL@@...` are all CONFIRMED by
+  `tools/ilt_oracle.py check` at their slots and already matched in the ledger,
+  so `_STL::vector<ScienceType>`, `_STL::vector<NamedReveal>`,
+  `_STL::map<AsciiString, bool>` and `_STL::list<_STL::pair<AsciiString, ObjectID> >`
+  emit the right calls and need no pins at all. All are 12-byte containers, so
+  every member offset after +0x16070 is unchanged.
+* **symbols.csv pins are RVAs, not VAs**, and only nine remain (the six opaque
+  member dtors at 0x000035D5/0x0000D152/0x0001CD7D/0x00005A56/0x00003A44, the
+  object-count vector push at 0x0001AF00, `?reset@ScriptEngine@@UAEXXZ` at
+  0x0000CE50 and the two unidentified pair-list clears at 0x0002240D/0x000191AF).
+  A pin written as a VA (0x00405277) resolves to 0x805277 and the DIR32 check
+  answers "a function the ledger places elsewhere"; `callee_twin` follows the
+  pin's thunk, so a body pin also covers a `push` of the thunk address.
+* three ZH type names stay retired rather than adopted
+  (`Rva003492A0NameValue`, `Rva003492A0NameCoord`, `Rva003492A0Member170E0`);
+  evidence and the three name_corrections entries are in
+  `identity_evidence/003492a0-scriptengine-dtor-member-types.md`.
+* a `_STL::` TU needs the `// stlport` marker on line 2 of the source (the
+  build's include set) and `#define _STLP_NO_EXCEPTIONS 1` before `<list>`.

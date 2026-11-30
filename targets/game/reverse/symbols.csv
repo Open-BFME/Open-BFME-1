@@ -91992,3 +91992,12 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ??_C@_0N@CEJGIADB@Cine_Extreme?$AA@,0x00CE8010,retail Surfaces VA 0x010E8010 slot 7 pointer target; the compiler literal Cine_Extreme the table TU emits is byte-equal to that address
 ??_C@_0M@DJNEMIFO@Cine_Insane?$AA@,0x00CE8000,retail Surfaces VA 0x010E8000 slot 8 pointer target; the compiler literal Cine_Insane the table TU emits is byte-equal to that address
 ??1Script@@MAE@XZ,0x0003F94F,additive: retail call target of the red row ??_GScript@@MAEPAXI@Z
+?reset@ScriptEngine@@UAEXXZ,0x0000CE50,0x003492A0 +0xC4: ScriptEngine::reset ILT thunk
+?clear@?$_List_base@URva003492A0NameCoord@@V?$allocator@URva003492A0NameCoord@@@_STL@@@_STL@@QAEXXZ,0x0002240D,0x003492A0 +0x11F: topple-direction list clear ILT thunk; the pair type at +0x175F4 is not identified, so the name is address-derived
+?clear@?$_List_base@URva003492A0NameValue@@V?$allocator@URva003492A0NameValue@@@_STL@@@_STL@@QAEXXZ,0x000191AF,0x003492A0 +0x20A and +0x22E: testing speech/audio list clear ILT thunk; the pair type at +0x17264/+0x17268 is not identified, so the name is address-derived
+??1Rva003492A0Member1709C@@QAE@XZ,0x000035D5,0x003492A0 +0x28B: member +0x1709C destructor ILT thunk
+??1Rva003492A0Member16064@@QAE@XZ,0x0000D152,0x003492A0 +0x2D8: member +0x16064 destructor ILT thunk
+??1Rva003492A0Member16058@@QAE@XZ,0x0001CD7D,0x003492A0 +0x2E8: member +0x16058 destructor ILT thunk
+??1Rva003492A0Member1604C@@QAE@XZ,0x00005A56,0x003492A0 +0x2F8: member +0x1604C destructor ILT thunk
+??1Rva003492A0Member16040@@QAE@XZ,0x00003A44,0x003492A0 +0x308: member +0x16040 destructor ILT thunk
+??1Rva003492A0Member170E0@@QAE@XZ,0x0001AF00,0x003492A0 +0x266 pushes this destructor for the 0x20 object-type count vector; the record type is not identified, so the name is address-derived
