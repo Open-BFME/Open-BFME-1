@@ -846,7 +846,17 @@ public:
 	Player *getControllingPlayer() const;
 	void rva0028DCC4();
 	void notifyModelConditionChanged();
-	__forceinline void clearModelConditionState(ModelConditionFlagType mc)
+	// LINK: TU-unique helper, same convention as
+	// AIMoveAwayFromRepulsorsState_onExit.cpp's clearModelConditionStatePanicking.
+	// Retail's inlined expansion of a model-condition clear at a call site is the
+	// test/clear/notify shape below (matched 0x002B9B80 inlines it at +0 with no
+	// call to ILT 0x0031F7A), but the *out-of-line* body retail kept for
+	// ?clearModelConditionState@Object@@QAEXW4ModelConditionFlagType@@@Z is the
+	// 71-byte one-bit-mask form at 0x00162CD0, ICF-folded onto
+	// ?clearStatus@Object@@QAEXW4ObjectStatusTypes@@@Z and already reconstructed in
+	// Object.cpp. Defining the real member here made this TU emit a second,
+	// non-retail copy of it (link queue row 52: duplicates + comdat).
+	__forceinline void clearModelConditionStateIfSet(ModelConditionFlagType mc)
 	{
 		if (m_modelConditionFlags.test(mc) != 0)
 		{
@@ -1127,7 +1137,7 @@ void DozerAIUpdate::aiDoCommand(const AICommandParms *parms)
 	// anytime we get a command, just remove any model condition that has us actively building
 	// if we need to show that, that bit will be set anyway again during the build process
 	//
-	getObject()->clearModelConditionState(MODELCONDITION_ACTIVELY_CONSTRUCTING);
+	getObject()->clearModelConditionStateIfSet(MODELCONDITION_ACTIVELY_CONSTRUCTING);
 
 	if (!isAllowedToRespondToAiCommands(parms))
 		return;
