@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /MD /EHs-c-
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // RVA-derived type: method of a subobject at Object+0x64.  The body is the
 // ZH PartitionData::attachToObject ghost-object predicate (KINDOF_IMMOBILE
 // plus a W3DDefaultDraw scan on the template draw-module vector at +0x2A0).

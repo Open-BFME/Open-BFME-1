@@ -1,3 +1,5 @@
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Fourteen unclaimed 8- and 9-byte forwarders that set up `this` for an
 // already-matched member and tail-jump into it:
 //

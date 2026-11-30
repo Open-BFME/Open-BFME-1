@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME7: the destructor at 0x0061A5F0 (312 B), no vtable (non-
 // polymorphic member/aggregate).  Reverse member unwind: thirteen
 // BFMERetailAsciiString members, three opaque 0xC-byte members (the
