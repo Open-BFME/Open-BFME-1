@@ -182,10 +182,8 @@ public:
 		m_desired = desired;
 	}
 
-	virtual Bool allow(Object *obj)
-	{
-		return false;
-	}
+	// defined once, in AerialPathfinder_separationPush.cpp (retail vftable 0x010860A0)
+	virtual Bool allow(Object *obj);
 
 	operator Int()
 	{
