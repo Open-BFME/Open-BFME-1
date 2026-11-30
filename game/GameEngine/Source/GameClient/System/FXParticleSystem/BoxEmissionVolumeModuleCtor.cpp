@@ -19,6 +19,20 @@ private:
 	unsigned int m_storage[ 4 ];
 };
 
+// The dir32 record holds this module's secondary table base under the name
+// T1A1_005DD290 (??_7<module>@@6BT1A1_005DD290@@@). An empty derived layer
+// carries that name while the emitted base call stays the matched
+// ??0BfmeHolderCU 0x005DD290 - renaming BfmeHolderCU would need a second
+// identity on that address.
+class T1A1_005DD290 : public BfmeHolderCU
+{
+public:
+	T1A1_005DD290( BfmeListCU **list, void *module_template )
+		: BfmeHolderCU( list, module_template )
+	{
+	}
+};
+
 namespace FXParticleSystem
 {
 
@@ -43,13 +57,13 @@ public:
 
 template <int Category>
 class DefaultParticleModule
-	: public BfmeHolderCU,
+	: public T1A1_005DD290,
 	  public ParticleModuleCategorySlice,
 	  public ParticleModuleSnapshotSlice
 {
 public:
 	DefaultParticleModule( void *system, void *module_template )
-		: BfmeHolderCU( reinterpret_cast<BfmeListCU **>( system ),
+		: T1A1_005DD290( reinterpret_cast<BfmeListCU **>( system ),
 			module_template )
 	{
 	}
