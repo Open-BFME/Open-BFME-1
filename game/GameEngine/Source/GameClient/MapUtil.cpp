@@ -357,93 +357,11 @@ const char * MapCache::m_mapCacheName = "MapCache.ini";
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/MapCacheGetMapExtension.cpp
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/RTS/MapCacheWriteCacheINIThunk.cpp
-// ?writeCacheINI@MapCache@@AAEX_N@Z present-unmatched
-void MapCache::writeCacheINI( Bool userDir )
-{
-	AsciiString mapDir;
-	if (!userDir || TheGlobalData->m_buildMapCache)
-	{
-		mapDir = getMapDir();
-	}
-	else
-	{
-		mapDir = getUserMapDir();
-	}
-
-	AsciiString filepath = mapDir;
-	filepath.concat('\\');
-
-	TheFileSystem->createDirectory(mapDir);
-
-	filepath.concat(m_mapCacheName);
-	FILE *fp = fopen(filepath.str(), "w");
-	DEBUG_ASSERTCRASH(fp != NULL, ("Failed to create %s", filepath.str()));
-	if (fp == NULL) {
-		return;
-	}
-	fprintf(fp, "; FILE: %s /////////////////////////////////////////////////////////////\n", filepath.str());
-	fprintf(fp, "; This INI file is auto-generated - do not modify\n");
-	fprintf(fp, "; /////////////////////////////////////////////////////////////////////////////\n");
-	mapDir.toLower();
-
-	MapCache::iterator it = begin();
-	MapMetaData md;
-	while (it != end())
-	{
-		if (it->first.startsWithNoCase(mapDir.str()))
-		{
-			md = it->second;
-			fprintf(fp, "\nMapCache %s\n", AsciiStringToQuotedPrintable(it->first.str()).str());
-			fprintf(fp, "  fileSize = %u\n", md.m_filesize);
-			fprintf(fp, "  fileCRC = %u\n", md.m_CRC);
-			fprintf(fp, "  timestampLo = %d\n", md.m_timestamp.m_lowTimeStamp);
-			fprintf(fp, "  timestampHi = %d\n", md.m_timestamp.m_highTimeStamp);
-			fprintf(fp, "  isOfficial = %s\n", (md.m_isOfficial)?"yes":"no");
-
-			fprintf(fp, "  isMultiplayer = %s\n", (md.m_isMultiplayer)?"yes":"no");
-			fprintf(fp, "  numPlayers = %d\n", md.m_numPlayers);
-
-			fprintf(fp, "  extentMin = X:%2.2f Y:%2.2f Z:%2.2f\n", md.m_extent.lo.x, md.m_extent.lo.y, md.m_extent.lo.z);
-			fprintf(fp, "  extentMax = X:%2.2f Y:%2.2f Z:%2.2f\n", md.m_extent.hi.x, md.m_extent.hi.y, md.m_extent.hi.z);
-
-// BAD AND NOW UNUSED:  the mapcache.ini should not contain localized data... using the lookup tag instead
-//			fprintf(fp, "  displayName = %s\n", UnicodeStringToQuotedPrintable(md.m_displayName).str());
-			fprintf(fp, "  nameLookupTag = %s\n", md.m_nameLookupTag.str());
-
-			Coord3D pos;
-			WaypointMap::iterator itw = md.m_waypoints.begin();
-			while (itw != md.m_waypoints.end())
-			{
-				pos = itw->second;
-				fprintf(fp, "  %s = X:%2.2f Y:%2.2f Z:%2.2f\n", itw->first.str(), pos.x, pos.y, pos.z);
-				++itw;
-			}
-			Coord3DList::iterator itc3d = md.m_techPositions.begin();
-			while (itc3d != md.m_techPositions.end())
-			{
-				pos = *itc3d;
-				fprintf(fp, "  techPosition = X:%2.2f Y:%2.2f Z:%2.2f\n", pos.x, pos.y, pos.z);
-				itc3d++;
-			}
-			
-			itc3d = md.m_supplyPositions.begin();
-			while (itc3d != md.m_supplyPositions.end())
-			{
-				pos = *itc3d;
-				fprintf(fp, "  supplyPosition = X:%2.2f Y:%2.2f Z:%2.2f\n", pos.x, pos.y, pos.z);
-				itc3d++;
-			}
-			fprintf(fp, "END\n\n");
-		}
-		else
-		{
-			//DEBUG_LOG(("%s does not start %s\n", mapDir.str(), it->first.str()));
-		}
-		++it;
-	}
-
-	fclose(fp);
-}
+// MapCache::writeCacheINI is not defined here: the retail body (0x000E2B4) is
+// the one MapCacheWriteCacheINIThunk.cpp reproduces, and this unit's copy of it
+// was a second definition under the same name (census duplicate, digest
+// 17b85f1caf14 vs retail 4d8f8731292b). The two call sites below resolve to
+// that body now.
 
 void MapCache::updateCache( void )
 {
