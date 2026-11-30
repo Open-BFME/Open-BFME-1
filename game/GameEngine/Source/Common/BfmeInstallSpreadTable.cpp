@@ -48,7 +48,13 @@ extern void __cdecl rva009C7380BinkSse(const unsigned char *, const unsigned cha
 	void *, int, int, int);
 
 // Unconverted gen-dump callees that already carry a functions.csv row (the
-// row is the candidate; no new pin needed).
+// row is the candidate; no new pin needed).  Each of the four d_009cXXXX
+// names is the census's address-only spelling of the row that already
+// reproduces that body, so bind the call-site name to the rowed name.
+#pragma comment(linker, "/alternatename:?d_009c6cb0@@YAXXZ=?rva009C6CB0BinkMmx@@YAXPAX0PBX11H@Z")
+#pragma comment(linker, "/alternatename:?d_009c6d30@@YAXXZ=?rva009C6D30BinkCopy@@YAXPBXPAXH@Z")
+#pragma comment(linker, "/alternatename:?d_009c74f0@@YAXXZ=?rva009c74f0@@YAXPBE0PAFHHHH@Z")
+#pragma comment(linker, "/alternatename:?d_009c7760@@YAXXZ=?rva009C7760BinkSse@@YAXPAX0PBX11H@Z")
 extern void __cdecl d_009c6cb0(void);
 extern void __cdecl d_009c6d30(void);
 extern void __cdecl d_009c74f0(void);
