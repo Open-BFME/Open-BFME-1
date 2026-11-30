@@ -14,7 +14,7 @@
 // 0x010860D8 (ctor 0x000FDA80), the addBibs position of the Zero Hour
 // declaration order, and the body follows the Zero Hour algorithm: a KINDOF_STRUCTURE
 // accept filter against KINDOFMASK_NONE, range = vision range plus three
-// major radii, isRemovableForConstruction inlined, and
+// major radii, isRemovableForConstructionLocal inlined, and
 // TheTerrainVisual->addFactionBib(them, true) (W3DTerrainVisual slot 23) for
 // every immobile survivor.  As in clearRemovableForConstruction the vendored
 // headers carry a different Object layout; the native Object header is used
@@ -249,7 +249,7 @@ public:
 	virtual void addBibs(const Coord3D *worldPos, const ThingTemplate *build);
 
 protected:
-	__forceinline Bool isRemovableForConstruction(Object *obj)
+	__forceinline Bool isRemovableForConstructionLocal(Object *obj)
 	{
 		if (obj->getKindOfWord(2) & KINDOF_INERT_MASK)
 			return false;
@@ -280,7 +280,7 @@ void BuildAssistant::addBibs(const Coord3D *worldPos, const ThingTemplate *build
 	Object *them;
 	while ((them = found.next()) != NULL)
 	{
-		if (isRemovableForConstruction(them))
+		if (isRemovableForConstructionLocal(them))
 			continue;
 
 		if (them->getKindOfWord(0) & KINDOF_IMMOBILE_MASK)

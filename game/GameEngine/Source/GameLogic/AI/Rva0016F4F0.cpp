@@ -8,7 +8,7 @@
 // Aims 50 units past the victim along the source->victim direction, fires
 // slot 14 of the +0x1C object, removes the source's pathfinder goal
 // (Pathfinder::removeGoal, ILT 0x00015D02), clears +0x4C, records the point
-// at +0x24 and requests a final path (AIUpdateInterface::requestPath, ILT
+// at +0x24 and requests a final path (AIUpdateInterface::requestPathLocal, ILT
 // 0x0003BCFF).
 //
 // Shape: the memberwise Coord3D copy / three-field sub / accumulated
@@ -64,7 +64,7 @@ extern void j_0003bcff();
 class AIUpdateInterface
 {
 public:
-	void requestPath(Coord3D *destination, Bool isFinalGoal)
+	void requestPathLocal(Coord3D *destination, Bool isFinalGoal)
 	{
 		typedef void (AIUpdateInterface::*Fn)(Coord3D *, Bool);
 		union { void (*raw)(); Fn fn; } u;
@@ -109,5 +109,5 @@ void Rva0016F4F0::method(Object *origin, Object *target, AIUpdateInterface *ai)
 	TheAI->pathfinder()->removeGoal(origin);
 	m_flag4C = 0;
 	m_position24 = destination;
-	ai->requestPath(&destination, true);
+	ai->requestPathLocal(&destination, true);
 }

@@ -124,7 +124,7 @@ public:
 	void setNextMap(MapObject *nextMap) { m_nextMapObject = nextMap; }
 	void setRenderObj(RenderObjClass *pObj) { REF_PTR_SET(m_renderObj, pObj); }
 	void setShadowObj(Shadow *pObj) { m_shadowObj = pObj; }
-	void setBridgeRenderObject(BridgeTowerType type, RenderObjClass *renderObj)
+	void setBridgeRenderObjectLocal(BridgeTowerType type, RenderObjClass *renderObj)
 	{
 		if (type >= 0 && type < BRIDGE_MAX_TOWERS)
 			REF_PTR_RELEASE(m_bridgeTowers[type]);
@@ -167,7 +167,7 @@ MapObject::~MapObject(void)
 		}
 	}
 	for( Int i = 0; i < BRIDGE_MAX_TOWERS; ++i )
-		setBridgeRenderObject( (BridgeTowerType)i, 0 );
+		setBridgeRenderObjectLocal( (BridgeTowerType)i, 0 );
 
 	reinterpret_cast<Gen00087C30_00088480 *>(this)->gen00087C30();
 }

@@ -144,7 +144,7 @@ public:
 	Bool getOpen() { return ((Rva003D49E0 *)this)->get(); }
 	Bool getClosed() { return ((Rva003D4A00 *)this)->get(); }
 	Bool getPinched() const { return ((m_bits >> 18) & 1) != 0; }
-	void setParentCellHierarchical(PathfindCell *parent)
+	void setParentCellHierarchicalLocal(PathfindCell *parent)
 	{
 		((Rva003F69C0Object *)this)->set((int *)parent, 0);
 	}
@@ -263,7 +263,7 @@ void Pathfinder::processHierarchicalCell(const ICoord2D &scanCell, const ICoord2
 
 		adjNewCell->m_info->m_costSoFar = parentCell->m_info->m_costSoFar + curCost;
 		adjNewCell->m_info->m_totalCost = adjNewCell->m_info->m_costSoFar + remCost;
-		adjNewCell->setParentCellHierarchical(parentCell);
+		adjNewCell->setParentCellHierarchicalLocal(parentCell);
 		rva003D6400(adjNewCell);
 	}
 }

@@ -79,7 +79,7 @@ class GameSpyStagingRoom:public GameInfo {
 public:
  AsciiString generateGameSpyGameResultsPacket(bool forceDisconnect);
  unsigned int getSeed()const{return seed;}
- GameSpyGameSlot*getGameSpySlot(int i){return &slots[i];}
+ GameSpyGameSlot*getGameSpySlotLocal(int i){return &slots[i];}
  bool isQuickMatch()const{return isQM;}
  int getQuickMatchType()const{return qmType;}
  GameSpyGameSlot slots[8];char extra[0x24];bool isQM;char qmGap[3];int qmType;
@@ -134,7 +134,7 @@ AsciiString GameSpyStagingRoom::generateGameSpyGameResultsPacket(bool forceDisco
   playerName=TheGameInfo->getSlot(i)->internalName;
   Player*p=playerName.isEmpty()?0:ThePlayerList->findPlayerWithNameKey(TheNameKeyGenerator->nameToKey(playerName.str()));
   if(p){
-   GameSpyGameSlot*slot=getGameSpySlot(i);
+   GameSpyGameSlot*slot=getGameSpySlotLocal(i);
    AsciiString authName=((Rva00638030StringOwner*)slot)->value();
    AsciiString authToken=((Rva006380C0StringOwner*)slot)->value();
    AsciiString playerName=slot->isHuman()?((Rva00505D10StringOwner*)slot)->value():"AIPlayer";
