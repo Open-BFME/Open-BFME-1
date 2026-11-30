@@ -63,6 +63,12 @@ private:
 	unsigned char m_pad[0x27C];
 };
 
+// friend_newModuleInstance's `new W3DScriptedModelDraw` needs this constructor
+// and nothing defines it; the pin sits on the five-byte ILT
+// ?j_000285ec@@YAXXZ (game/gen_small/thunks_019.cpp, matched, target
+// 0x00b73360), which is where retail's call actually goes.
+#pragma comment(linker, "/alternatename:??0W3DScriptedModelDraw@@QAE@PAVThing@@PBVModuleData@@@Z=?j_000285ec@@YAXXZ")
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/Module/W3DLaserDraw.h
 class W3DLaserDraw
 {

@@ -245,6 +245,11 @@ public:
 	char bfmeChk1114(int index);
 };
 
+// Nothing defines this name; retail reaches 0x005c59c0 (already rowed as
+// ?set@T1Load_005C59C0@@QAEXPAXPAVT1LoadField_005C59C0@@@Z) through the
+// five-byte ILT ?j_00048577@@YAXXZ (game/gen_small/thunks_034.cpp, matched).
+#pragma comment(linker, "/alternatename:?bfmeChk1114@BfmeK1114@@QAEDH@Z=?j_00048577@@YAXXZ")
+
 // ?buildMasks@Rva006083A0SoundUpgrade@@QAEXPAI0@Z
 void Rva006083A0SoundUpgrade::buildMasks(unsigned int *first, unsigned int *second)
 {

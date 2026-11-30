@@ -185,6 +185,11 @@ public:
 	Int countObjects(KindOfMaskType setMask, KindOfMaskType clearMask);
 };
 
+// Nothing defines this name; retail reaches 0x004f2770 through the five-byte
+// ILT ?j_00047172@@YAXXZ (game/gen_small/thunks_034.cpp, matched), so bind it
+// there instead of inventing a body.
+#pragma comment(linker, "/alternatename:?countObjects@Rva00047172TeamCall@@QAEHV?$BitFlags@$0MA@@@0@Z=?j_00047172@@YAXXZ")
+
 class TeamTemplateInfo
 {
 public:

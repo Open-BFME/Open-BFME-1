@@ -51,6 +51,11 @@ public:
 	int &operator[](const int &key);
 };
 
+// Nothing defines this name; retail reaches 0x00228410 through the five-byte
+// ILT ?j_000033aa@@YAXXZ (game/gen_small/thunks_001.cpp, matched, target the
+// already-matched ?dup_00628410@@YAXXZ body), so bind the name to that thunk.
+#pragma comment(linker, "/alternatename:??AEmotionMap@@QAEAAHABH@Z=?j_000033aa@@YAXXZ")
+
 class XferException
 {
 public:

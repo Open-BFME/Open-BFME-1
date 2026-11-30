@@ -223,6 +223,12 @@ public:
 	Bool isKindOf(Int kind) const;
 };
 
+// The pin for this facade sits on the five-byte ILT ?j_0003251f@@YAXXZ
+// (game/gen_small/thunks_024.cpp, matched), which tail-calls retail's
+// Thing::isKindOf at 0x004a2cf0; that thunk is where retail's call goes, and
+// nothing defines the mangled name, so bind it there.
+#pragma comment(linker, "/alternatename:?isKindOf@BFMEActionThing@@QBE_NH@Z=?j_0003251f@@YAXXZ")
+
 
 struct IRegion2D
 {

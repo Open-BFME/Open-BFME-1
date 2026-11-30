@@ -152,6 +152,11 @@ private:
 	Int m_value;
 };
 
+// Nothing defines this name; retail reaches 0x004f9570 (already rowed as
+// ?set@Rva004F9570DwordSlot@@QAEXH@Z) through the five-byte ILT
+// ?j_000237d1@@YAXXZ (game/gen_small/thunks_016.cpp, matched).
+#pragma comment(linker, "/alternatename:?set@BfmeBuildIndexSetter@@QAEHH@Z=?j_000237d1@@YAXXZ")
+
 class AI
 {
 public:
