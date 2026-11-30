@@ -164,7 +164,7 @@ extern GameWindow *textEntryGameDescription;
 static GameWindow *buttonCancel = NULL;
 GameWindow *comboBoxLadderName = NULL;
 static GameWindow *textEntryLadderPassword = NULL;
-static GameWindow *textEntryGamePassword = NULL;
+GameWindow *textEntryGamePassword = NULL;
 static GameWindow *checkBoxLimitArmies = NULL;
 static GameWindow *checkBoxUseStats = NULL;
 

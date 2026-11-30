@@ -156,7 +156,7 @@ extern NameKeyType textEntryGameNameID;
 extern NameKeyType buttonCreateGameID;
 extern NameKeyType buttonCancelID;
 extern NameKeyType comboBoxLadderNameID;
-extern GameWindow *parentPopup;
+GameWindow *parentPopup = NULL;
 extern GameWindow *textEntryGameName;
 extern bool isPopulatingLadderBox;
 
