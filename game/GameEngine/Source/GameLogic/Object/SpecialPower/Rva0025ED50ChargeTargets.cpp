@@ -20,14 +20,45 @@
 // The first two retain address names; the relationship table names its methods.
 // Temporary filters die at the end of the iterator-initialization expression,
 // before enumeration. VC7.1 permits the address of the class temporary here.
+//
+// The unit did not link on five names. Each is bound to the code retail
+// actually reaches, decoded from the same four tables and from this row's own
+// call (tools/callees.py 0x0025ED50 355):
+//   iterate@PartitionManager -> 0x009F2960, the rowed six-argument wide
+//   forwarder ?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z
+//   (57 B, matched, BfmeWideResultForward.cpp): hidden return pointer plus five
+//   4-byte slots, the exact shape this call site passes.
+//   ObjectFilter::allow -> table 0x00C85DD0 slot [1] = 0x00427958 =
+//   ?j_00027958 onto 0x001DCDB0.
+//   RootFilter::allow -> table 0x00C83B80 slot [1] = 0x0043E748 =
+//   ?j_0003e748 onto 0x001DCD70.
+//   Relationship::getPlayerMask -> table 0x00C85DC0 slot [2] = 0x004034DB =
+//   ?j_000034db onto the rowed non-virtual
+//   ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (78 B, 0x001DC910).
+//   base getPlayerMask -> the same value 0x0043B9E4 = ?j_0003b9e4 onto the
+//   rowed 4-byte leaf ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0) in all four tables.
+// The five virtual spellings have no ledger row, so an /alternatename is not
+// judgeable and an out-of-line body would be invented; each override forwards
+// into the pinned ILT instead. Only iterate has a judgeable target spelling.
+#pragma comment(linker, "/alternatename:?iterate@PartitionManager@@QAE?AURva0025ED50WideResult@@PBUCoord3D@@MW4IterOrderType@@PAVPartitionFilter@@_N@Z=?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z")
+
 class Object;
+
+void j_0003b9e4();	// ILT onto ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0)
+void j_000034db();	// ILT onto ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
+void j_00027958();	// ILT onto Rva0025ED50ObjectFilter::allow body 0x001DCDB0
+void j_0003e748();	// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD70
 
 class PartitionFilter {
 public:
     PartitionFilter() : m_next(0) {}
     virtual ~PartitionFilter() {}
     virtual Bool allow(Object *) = 0;
-    virtual int getPlayerMask();
+    virtual int getPlayerMask()
+    {
+        typedef int (__fastcall *Call)(void *);
+        return ((Call)j_0003b9e4)(this);
+    }
 
     PartitionFilter *link(PartitionFilter *next);
 
@@ -39,7 +70,11 @@ public:
     explicit Rva0025ED50ObjectFilter(Object *object)
         : m_object(object) {}
     virtual ~Rva0025ED50ObjectFilter() {}
-    virtual Bool allow(Object *);
+    virtual Bool allow(Object *obj)
+    {
+        typedef Bool (__stdcall *Call)(Object *);
+        return ((Call)j_00027958)(obj);
+    }
 
     Object *m_object;
 };
@@ -50,7 +85,11 @@ public:
         : m_obj(object), m_flags(mode), m_match(match) {}
     virtual ~PartitionFilterRelationship() {}
     virtual Bool allow(Object *);
-    virtual int getPlayerMask();
+    virtual int getPlayerMask()
+    {
+        typedef int (__fastcall *Call)(void *);
+        return ((Call)j_000034db)(this);
+    }
 
     Object *m_obj;
     Int m_flags;
@@ -61,7 +100,11 @@ class Rva0025ED50RootFilter : public PartitionFilter {
 public:
     Rva0025ED50RootFilter() {}
     virtual ~Rva0025ED50RootFilter() {}
-    virtual Bool allow(Object *);
+    virtual Bool allow(Object *obj)
+    {
+        typedef Bool (__stdcall *Call)(Object *);
+        return ((Call)j_0003e748)(obj);
+    }
 };
 
 struct Rva0025ED50Entry {
