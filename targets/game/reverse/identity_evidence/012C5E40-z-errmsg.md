@@ -86,3 +86,24 @@ retail table longer than ten entries refutes the initializer. If a later reader
 proves that 0x0107388B and 0x0107301C are *one* literal in retail (they are two
 distinct addresses here, each with its own callers), the named-owner spelling is
 redundant but still correct.
+
+## The second copy: `_d3dx_z_errmsg` at 0x012E4E94
+
+The same ten pointers, in the same order, appear a second time at VA
+0x012E4E94 — dir32's name for it is `_d3dx_z_errmsg` (the D3DX family's own
+statically linked zlib). Two facts separate the copies and both are in the
+image, not in the source:
+
+* **The second copy is writable.** 0x012E4E94 is in `.data`, while 0x012C5E40 is
+  in `.rdata`. So `_z_errmsg`'s array is `const` and the D3DX copy's is not —
+  the spellings in `z_errmsg.cpp` are `const char * const z_errmsg[10]` and
+  `const char * d3dx_z_errmsg[10]`, and swapping either one moves the symbol into
+  the wrong section and the row is refused on its section.
+* **Nothing references the second copy.** Neither its VA (0x012E4E94) nor its
+  RVA (0x00EE4E94) occurs anywhere in the mapped image as a 32-bit operand, so no
+  matched body constrains it: the bytes plus dir32's name are the whole evidence,
+  and the extent is 40 B (`+0x28` begins unrelated scalars 0, 9, 5, 0x760 ...).
+
+`add_data_match`: `40 B at 0x012E4E94 equal to retail, 10 relocation(s) on
+target`; `./build.sh game/Libraries/Source/Compression/ZLib/z_errmsg.cpp`
+reports `Data rows: OK (2 row(s) byte-verified)`.

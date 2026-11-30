@@ -39,11 +39,15 @@
 //
 // C linkage keeps the symbol `_z_errmsg`, which is how dir32 spells it; the
 // declaration below mangles to the row's name because it reuses the row's
-// spelling.
+// spelling.  The array itself is CONST, and that is measured, not stylistic:
+// retail puts this table in read-only .rdata (0x012C5E40), so the pointers are
+// not writable, unlike the D3DX copy below which retail leaves in .data.  A
+// non-const declaration here lands the array in .data and the row is refused on
+// its section.
 
 extern const char g_Rva0107301CEmptyString[];
 
-extern "C" const char *z_errmsg[10] = {
+extern "C" const char * const z_errmsg[10] = {
 "need dictionary",     /* Z_NEED_DICT       2  */
 "stream end",          /* Z_STREAM_END      1  */
 g_Rva0107301CEmptyString, /* Z_OK           0  */
@@ -53,4 +57,28 @@ g_Rva0107301CEmptyString, /* Z_OK           0  */
 "insufficient memory", /* Z_MEM_ERROR     (-4) */
 "buffer error",        /* Z_BUF_ERROR     (-5) */
 "incompatible version",/* Z_VERSION_ERROR (-6) */
+g_Rva0107301CEmptyString};
+
+// The SECOND copy of the same upstream table in this image. Retail holds it
+// non-const: VA 0x012E4E94 is in .data, not .rdata, so the array -- not just
+// the strings it points at -- is writable there, and the declaration below is
+// deliberately non-const to keep it in .data. dir32 names this copy
+// `_d3dx_z_errmsg` (the D3DX family's statically linked zlib), and it holds the
+// same ten pointers as _z_errmsg above, both empty slots included, which is why
+// it is defined here beside the readable one rather than in a D3DX unit.
+//
+// NOTHING IN THE IMAGE REFERENCES IT: neither its VA nor its RVA appears as a
+// 32-bit operand anywhere, so no matched body constrains this row -- the bytes
+// and dir32's name are the whole evidence. Measured extent is the same 40 B;
+// 0x012E4E94+0x28 begins unrelated scalars (0, 9, 5, 0x760 ...).
+extern "C" const char *d3dx_z_errmsg[10] = {
+"need dictionary",
+"stream end",
+g_Rva0107301CEmptyString,
+"file error",
+"stream error",
+"data error",
+"insufficient memory",
+"buffer error",
+"incompatible version",
 g_Rva0107301CEmptyString};
