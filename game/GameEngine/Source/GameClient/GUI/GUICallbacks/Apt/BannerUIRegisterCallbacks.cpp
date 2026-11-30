@@ -37,7 +37,7 @@ public:
 // (data_rows.csv, GUI/WindowManager.cpp); g_theWindowManager was only a pin.
 extern WindowManager *g_rva012F19E8WindowManager;
 #define g_theWindowManager g_rva012F19E8WindowManager
-extern bool g_bannerAptCallbacksRegistered;
+bool g_bannerAptCallbacksRegistered = 0;
 extern void __cdecl bannerAptOnInitialized();
 extern void __cdecl bannerAptOnButton();
 

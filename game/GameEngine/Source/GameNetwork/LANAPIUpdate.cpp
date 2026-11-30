@@ -23,7 +23,7 @@ template<> inline const wchar_t *StringBase<wchar_t>::str() const { return m_dat
 #include <wchar.h>
 extern "C" __declspec(dllimport) unsigned __stdcall timeGetTime();
 extern bool LANbuttonPushed;
-extern bool LANSocketErrorDetected;
+bool LANSocketErrorDetected = 0;
 extern unsigned Rva012F772C;
 struct RvaLANAddress { unsigned ip; unsigned short port; RvaLANAddress():ip(0),port(0){} RvaLANAddress(unsigned a,unsigned short b):ip(a),port(b){} };
 #pragma pack(push,1)

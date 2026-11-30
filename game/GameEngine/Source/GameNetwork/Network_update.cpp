@@ -151,7 +151,7 @@ void Network::update(bool phase)
 
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64 *counter);
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-extern int g_networkTimingOverruns;
+int g_networkTimingOverruns = 0;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h
 class GameLogic

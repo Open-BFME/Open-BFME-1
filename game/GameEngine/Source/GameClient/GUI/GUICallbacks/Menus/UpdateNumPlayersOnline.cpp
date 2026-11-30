@@ -175,7 +175,7 @@ class GameSpyInfo { public:
 class GameSpyInfoInterface;
 extern GameSpyInfoInterface *TheGameSpyInfo;
 extern GameWindow *rva0050BA40_listboxInfo;
-extern int rva0050BA40_lastNumPlayersOnline;
+int rva0050BA40_lastNumPlayersOnline = 0;
 extern Color GameSpyColor[];
 enum {GSCOLOR_MOTD=27,GSCOLOR_MOTD_HEADING=28};
 void GadgetStaticTextSetText(GameWindow*,UnicodeString);

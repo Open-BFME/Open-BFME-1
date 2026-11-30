@@ -254,7 +254,7 @@ extern int BfmeSavedClientFrame;
 int BfmeSkippedClientFrames = 0;
 #define SavedClientFrame BfmeSavedClientFrame
 #define SkippedClientFrames BfmeSkippedClientFrames
-extern int TimedOperationInputLocked;
+int TimedOperationInputLocked = 0;
 
 // The ratio helper is defined with its caller in GameEngineUpdate.cpp.
 

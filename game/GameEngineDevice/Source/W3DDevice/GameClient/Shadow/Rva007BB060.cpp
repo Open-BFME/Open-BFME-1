@@ -60,7 +60,7 @@ extern View *TheTacticalView;
 static inline Rva007BB060View *theTacticalView() { return (Rva007BB060View *)TheTacticalView; }
 extern VertexMaterialClass *Rva01340EC4Material;
 extern unsigned int Rva0133F49CChanged;
-extern bool Rva012D6DFCShaderDirty;
+bool Rva012D6DFCShaderDirty = 1;
 // 0x012D6E08 is ShaderClass::_PresetOpaqueShader; shader.h declares the identity.
 extern unsigned int Rva01340EC0Shader;
 
