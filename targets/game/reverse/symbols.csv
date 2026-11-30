@@ -87848,6 +87848,7 @@ name,address,notes
 ?rva00034711Target@@YAXXZ,0x002AF1E0,address-qualified ILT route; destination independently matched at 0x002AF1E0
 ?rva00035B6BTarget@@YAXXZ,0x0079A2C0,address-qualified ILT route; destination independently matched at 0x0079A2C0
 ?rva00035FF8Target@@YAXXZ,0x00784B10,address-qualified ILT route; destination independently matched at 0x00784B10
+?rva00036E7BTarget@@YAXXZ,0x00083440,address-qualified ILT route; destination independently matched at 0x00083440
 ?rva00036057Target@@YAXXZ,0x000D5380,TU-local clean-C++ alias for the matched Player addScience body used by the 0x00036057 tail thunk
 ?rva00036458Target@@YAXXZ,0x005E11C0,No-argument tail-thunk view of independently matched getInstance body
 ?rva00037024Target@@YAXXZ,0x00788030,TU-local clean-C++ alias for the matched W3DAnimationInfo vector overflow body used by the 0x00037024 tail thunk
