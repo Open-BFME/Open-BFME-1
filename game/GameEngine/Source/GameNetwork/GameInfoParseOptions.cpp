@@ -96,8 +96,8 @@ class GameSlot {
     ~GameSlot();
     virtual void reset();
     UnicodeString getName() const;
-    void setState(SlotState state, UnicodeString name, const GameSlotConnectInfo *connectInfo) {
-        if (!(isAI() &&
+    void setStateLocal(SlotState state, UnicodeString name, const GameSlotConnectInfo *connectInfo) {
+        if (!(isAILocal() &&
               (state == SLOT_EASY_AI || state == SLOT_MED_AI || state == SLOT_BRUTAL_AI))) {
             m_color = -1;
             m_startPos = -1;
@@ -132,15 +132,15 @@ class GameSlot {
         }
         m_connectInfo = *connectInfo;
     }
-    bool isAI() const {
+    bool isAILocal() const {
         return m_state == SLOT_EASY_AI || m_state == SLOT_MED_AI || m_state == SLOT_BRUTAL_AI;
     }
     void setAccept() { m_isAccepted = true; }
-    void unAccept() {
+    void unAcceptLocal() {
         if (m_state == SLOT_PLAYER)
             m_isAccepted = false;
     }
-    void setMapAvailability(bool b) {
+    void setMapAvailabilityLocal(bool b) {
         if (m_state == SLOT_PLAYER)
             m_hasMap = b;
     }
@@ -188,7 +188,7 @@ class GameInfo {
     GameSlot *bfmeGetSlotBounded(int i) { return i < 0 || i >= 8 ? 0 : m_slots[i]; }
     void setMapContentsMask(int n) { m_mapContentsMask = n; }
     void setSeedViaILT(int n) { m_seed = n; }
-    const GameSlot *getConstSlot(int i) const { return i < 0 || i >= 8 ? 0 : m_slots[i]; }
+    const GameSlot *getConstSlotLocal(int i) const { return i < 0 || i >= 8 ? 0 : m_slots[i]; }
     AsciiString getMap() const;
     int getMapContentsMask() const { return m_mapContentsMask; }
     unsigned int getMapCRC() const { return m_mapCRC; }
@@ -232,7 +232,7 @@ AsciiString GameInfoToAsciiString(const GameInfo *game, Bool includeSlots) {
     optionsString.concat(slotListID);
     optionsString.concat('=');
     for (Int i = 0; i < MAX_SLOTS; ++i) {
-        const GameSlot *slot = game->getConstSlot(i);
+        const GameSlot *slot = game->getConstSlotLocal(i);
 
         AsciiString str;
         if (slot && slot->getState() == SLOT_PLAYER) {
@@ -377,7 +377,7 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options, Bool useInc
                     GameSlotConnectInfo connectInfo;
                     connectInfo.m_ip = playerIP;
                     connectInfo.m_port = (unsigned short)playerPort;
-                    newSlot[i].setState(SLOT_PLAYER, name, &connectInfo);
+                    newSlot[i].setStateLocal(SLOT_PLAYER, name, &connectInfo);
 
                     // Read if it's accepted or not
                     slotValue = strtok_r(NULL, ",", &slotPos);
@@ -389,13 +389,13 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options, Bool useInc
                     if (*svs == 'T') {
                         newSlot[i].setAccept();
                     } else if (*svs == 'F') {
-                        newSlot[i].unAccept();
+                        newSlot[i].unAcceptLocal();
                     }
                     ++svs;
                     if (*svs == 'T') {
-                        newSlot[i].setMapAvailability(TRUE);
+                        newSlot[i].setMapAvailabilityLocal(TRUE);
                     } else {
-                        newSlot[i].setMapAvailability(FALSE);
+                        newSlot[i].setMapAvailabilityLocal(FALSE);
                     }
 
                     // Read color index
@@ -477,15 +477,15 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options, Bool useInc
                     switch (*(slotValue.str() + 1)) {
                     case 'E': {
                         GameSlotConnectInfo info;
-                        newSlot[i].setState(SLOT_EASY_AI, UnicodeString::TheEmptyString, &info);
+                        newSlot[i].setStateLocal(SLOT_EASY_AI, UnicodeString::TheEmptyString, &info);
                     } break;
                     case 'M': {
                         GameSlotConnectInfo info;
-                        newSlot[i].setState(SLOT_MED_AI, UnicodeString::TheEmptyString, &info);
+                        newSlot[i].setStateLocal(SLOT_MED_AI, UnicodeString::TheEmptyString, &info);
                     } break;
                     case 'H': {
                         GameSlotConnectInfo info;
-                        newSlot[i].setState(SLOT_BRUTAL_AI, UnicodeString::TheEmptyString, &info);
+                        newSlot[i].setStateLocal(SLOT_BRUTAL_AI, UnicodeString::TheEmptyString, &info);
                     } break;
                     default: {
                         optionsOk = false;
@@ -560,12 +560,12 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options, Bool useInc
                 break;
                 case 'O': {
                     GameSlotConnectInfo info;
-                    newSlot[i].setState(SLOT_OPEN, UnicodeString::TheEmptyString, &info);
+                    newSlot[i].setStateLocal(SLOT_OPEN, UnicodeString::TheEmptyString, &info);
                 } // case 'O':
                 break;
                 case 'X': {
                     GameSlotConnectInfo info;
-                    newSlot[i].setState(SLOT_CLOSED, UnicodeString::TheEmptyString, &info);
+                    newSlot[i].setStateLocal(SLOT_CLOSED, UnicodeString::TheEmptyString, &info);
                 } // case 'X':
                 break;
                 default: {
