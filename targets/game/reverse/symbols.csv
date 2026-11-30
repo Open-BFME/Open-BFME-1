@@ -92072,3 +92072,9 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ??_C@_0DD@JFBBBLLA@EstablishConnectionsScreen?4wnd?3S@,0x00CFD330,retail m_playerStatusControlNames VA 0x012B6718 slot 4 pointer target; the compiler literal EstablishConnectionsScreen.wnd:StaticPla the table TU emits is byte-equal to that address
 ??_C@_0DD@BLJOBMFD@EstablishConnectionsScreen?4wnd?3S@,0x00CFD2F0,retail m_playerStatusControlNames VA 0x012B6718 slot 5 pointer target; the compiler literal EstablishConnectionsScreen.wnd:StaticPla the table TU emits is byte-equal to that address
 ??_C@_0DD@NHDEBMMN@EstablishConnectionsScreen?4wnd?3S@,0x00CFD2B0,retail m_playerStatusControlNames VA 0x012B6718 slot 6 pointer target; the compiler literal EstablishConnectionsScreen.wnd:StaticPla the table TU emits is byte-equal to that address
+??_C@_08NKJCBOGG@CONSTANT?$AA@,0x00C7FCF4,retail DistributionTypeNames VA 0x012A7C40 slot 0 pointer target; the compiler literal CONSTANT the table TU emits is byte-equal to that address
+??_C@_07IFFDKGKA@UNIFORM?$AA@,0x00C7FCE8,retail DistributionTypeNames VA 0x012A7C40 slot 1 pointer target; the compiler literal UNIFORM the table TU emits is byte-equal to that address
+??_C@_08DLMINMHF@GAUSSIAN?$AA@,0x00C7FCDC,retail DistributionTypeNames VA 0x012A7C40 slot 2 pointer target; the compiler literal GAUSSIAN the table TU emits is byte-equal to that address
+??_C@_0L@KIHFIKAA@TRIANGULAR?$AA@,0x00C7FCCC,retail DistributionTypeNames VA 0x012A7C40 slot 3 pointer target; the compiler literal TRIANGULAR the table TU emits is byte-equal to that address
+??_C@_08OOKGFDOG@LOW_BIAS?$AA@,0x00C7FCC0,retail DistributionTypeNames VA 0x012A7C40 slot 4 pointer target; the compiler literal LOW_BIAS the table TU emits is byte-equal to that address
+??_C@_09GOKMNKLH@HIGH_BIAS?$AA@,0x00C7FCB4,retail DistributionTypeNames VA 0x012A7C40 slot 5 pointer target; the compiler literal HIGH_BIAS the table TU emits is byte-equal to that address
