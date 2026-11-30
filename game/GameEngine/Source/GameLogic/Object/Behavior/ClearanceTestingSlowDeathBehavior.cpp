@@ -115,6 +115,7 @@ public:
 };
 
 extern void j_0003ed60();
+extern void j_000309f4();
 
 class FootprintIterator001A1460
 {
@@ -126,9 +127,19 @@ public:
 	// member-pointer call at the site instead of emitting a second definition.
 	Bool next(Coord2D *cell);
 
+	// The implicit destructor named a member's ~Rva000FFCA0, so this TU emitted a
+	// ?j_000309f4-free 5-byte copy that differed from TerrainLogicFlattenTerrain's
+	// copy of the same class and link_check called the name a comdat blocker.
+	// 0x000FFCA0 is the geometry cleanup both copies jump to; j_000309f4 is its
+	// 5-byte thunk, so spelling the same thunk makes the two copies byte-identical.
+	~FootprintIterator001A1460()
+	{
+		typedef void (__fastcall *Call)(void *);
+		((Call)j_000309f4)(this);
+	}
+
 private:
-	Rva000FFCA0 m_geometryCopy;
-	unsigned char m_pad[0xb4 - 1];
+	unsigned char m_pad[0xb4];
 };
 
 class Thing
