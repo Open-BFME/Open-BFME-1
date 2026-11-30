@@ -51,6 +51,13 @@ extern W3DShadowManager *TheW3DShadowManager;
 
 extern const StaticNameKey TheKey_playerAIType;
 const StaticNameKey TheKey_playerAIType("playerAIType");
+// BFME keys outside Zero Hour's WellKnownKeys list: retail VA 0x012A7910 holds
+// {0, "alignToTerrain"} and 0x012A7800 {0, "objectPrototypeScale"}; GameLogic
+// 0x0038F7B0 reads both map-object properties through the key thunk.
+extern const StaticNameKey TheKey_alignToTerrain;
+const StaticNameKey TheKey_alignToTerrain("alignToTerrain");
+extern const StaticNameKey TheKey_objectPrototypeScale;
+const StaticNameKey TheKey_objectPrototypeScale("objectPrototypeScale");
 
 #include "GameLogic/PolygonTrigger.h"
 #include "GameLogic/SidesList.h"

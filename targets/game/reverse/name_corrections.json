@@ -22360,5 +22360,35 @@
     "after_sha256": "22a5cce254dfb3712517145af6c66c66087181bf08c9d8d6977dc706d8349490",
     "evidence": "targets/game/reverse/identity_evidence/003492a0-scriptengine-dtor-member-types.md",
     "reason": "Retail's ILT oracle CONTRADICTS ??1ObjectTypeCount@@QAE@XZ at slot 0x0001AF00 (p_false 2.61e-04) and that body carries no ledger identity, so the 0x20 x 12-byte record array at +0x170E0 is unnamed: the ZH spelling is retired for the address-derived Rva003492A0Member170E0."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x0038f7b0.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp",
+    "old_name": "FirstUpdateSubsystem",
+    "new_name": "Rva0134FAA0",
+    "before_sha256": "8e53c2784e2ec06a2b37ad5380cd6626284b29225bb7faa0fe049d5933604d41",
+    "after_sha256": "7f783ed39d7502d68aea7c2d79280d6a30c2b25945ceeff481508d28af65c9b5",
+    "evidence": "targets/game/reverse/identity_evidence/0x0038f7b0-recorded-names.md",
+    "reason": "The global at VA 0x0134FAA0 is the recorded data row ?Rva0134FAA0@@3PAVRva009EB960@@A; the bank name was an unproven guess and does not resolve in the scoped gate."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x0038f7b0.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp",
+    "old_name": "Subsystem",
+    "new_name": "Rva009EB960",
+    "before_sha256": "8e53c2784e2ec06a2b37ad5380cd6626284b29225bb7faa0fe049d5933604d41",
+    "after_sha256": "7f783ed39d7502d68aea7c2d79280d6a30c2b25945ceeff481508d28af65c9b5",
+    "evidence": "targets/game/reverse/identity_evidence/0x0038f7b0-recorded-names.md",
+    "reason": "Pointee type of the recorded data row ?Rva0134FAA0@@3PAVRva009EB960@@A; the bank class name was an unproven guess."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x0038f7b0.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp",
+    "old_name": "ObjectMapPair",
+    "new_name": "Gen_t_0038eb40_p8cd",
+    "before_sha256": "8e53c2784e2ec06a2b37ad5380cd6626284b29225bb7faa0fe049d5933604d41",
+    "after_sha256": "7f783ed39d7502d68aea7c2d79280d6a30c2b25945ceeff481508d28af65c9b5",
+    "evidence": "targets/game/reverse/identity_evidence/0x0038f7b0-recorded-names.md",
+    "reason": "Element type of the matched vector push_back row at 0x0038EB40 that this body calls; the bank struct name was an unproven guess."
   }
 ]

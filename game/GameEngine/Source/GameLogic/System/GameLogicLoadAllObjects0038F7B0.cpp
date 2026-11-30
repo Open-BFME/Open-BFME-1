@@ -1,12 +1,15 @@
-// ?rva0038F7B0@GameLogic@@QAEXPAUObjectMapVector@@PBW4KindOfType@@1_N@Z
-// partial score=0.2184 date=2026-11-04
-// ?rva0038F7B0@GameLogic@@QAEXPAUObjectMapVector@@PBW4KindOfType@@1_N@Z  (EA: GameLogic::loadAllObjects)
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWDebug /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Include
 // stlport
+// ?rva0038F7B0@GameLogic@@QAEXPAUObjectMapVector@@PBW4KindOfType@@1_N@Z  (EA: GameLogic::loadAllObjects)
+// Retail 0x0038F7B0..0x003900CF (2335 bytes, ret 0x10). Sole caller GameLogic::startNewGame.
 #include <math.h>
 #include <string.h>
+#define __PLACEMENT_VEC_NEW_INLINE  // always.h defines array placement-new itself
+#include "matrix3d.h"
 #include <set>
+#include <vector>
 #include "ascii_string.h"
+#include "Lib/Coord3D.h"
 
 typedef bool Bool;
 #define TRUE true
@@ -17,53 +20,25 @@ typedef unsigned int UnsignedInt;
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
-struct Coord3D { Real x, y, z; };
-
-class Vector4
-{
-public:
-	__forceinline float &operator[](int i) { return (&X)[i]; }
-	__forceinline const float &operator[](int i) const { return (&X)[i]; }
-	float X, Y, Z, W;
-};
-
-class Matrix3D
-{
-public:
-	__forceinline Matrix3D() {}
-	__forceinline explicit Matrix3D(bool init)
-	{
-		Row[0][0] = 1.0f; Row[0][1] = 0.0f; Row[0][2] = 0.0f; Row[0][3] = 0.0f;
-		Row[1][0] = 0.0f; Row[1][1] = 1.0f; Row[1][2] = 0.0f; Row[1][3] = 0.0f;
-		Row[2][0] = 0.0f; Row[2][1] = 0.0f; Row[2][2] = 1.0f; Row[2][3] = 0.0f;
-	}
-	__forceinline void Rotate_Z(float theta)
-	{
-		float tmp1, tmp2;
-		float c, s;
-		c = cosf(theta);
-		s = sinf(theta);
-		tmp1 = Row[0][0]; tmp2 = Row[0][1];
-		Row[0][0] = (float)( c*tmp1 + s*tmp2);
-		Row[0][1] = (float)(-s*tmp1 + c*tmp2);
-		tmp1 = Row[1][0]; tmp2 = Row[1][1];
-		Row[1][0] = (float)( c*tmp1 + s*tmp2);
-		Row[1][1] = (float)(-s*tmp1 + c*tmp2);
-		tmp1 = Row[2][0]; tmp2 = Row[2][1];
-		Row[2][0] = (float)( c*tmp1 + s*tmp2);
-		Row[2][1] = (float)(-s*tmp1 + c*tmp2);
-	}
-	Vector4 Row[3];
-};
-
 enum NameKeyType { NAMEKEY_INVALID = 0 };
 enum KindOfType { KINDOF_INVALID = -1 };
 enum PathfindLayerEnum { LAYER_INVALID = 0 };
 
+// Incremental-link thunks whose target rows carry a different ABI than this
+// caller witnesses: ILT 0x000050C9 -> 0x001A7A90 and ILT 0x00037F83 -> 0x001A34C0
+// are ledgered as free __stdcall functions, but both calls here load
+// ECX = TheTerrainLogic and push (template, &pos, &mtx, scale); ILT 0x0001BE82 ->
+// 0x000E0640 is ledgered as SidesList::addSide(const Dict *) but receives
+// ECX = ThePlayerList, a by-value AsciiString and the MapObject, and returns the
+// Team. Until those rows are re-identified the calls are bound by ILT name.
+void j_000050c9();
+void j_00037f83();
+void j_0001be82();
+
 class StaticNameKey { public: NameKeyType key() const; };
-extern StaticNameKey TheKey_originalOwner;   // 0x012A7778
-extern StaticNameKey TheKey_alignToTerrain;  // 0x012A7910
-extern StaticNameKey TheKey_scale;           // 0x012A7800
+extern const StaticNameKey TheKey_originalOwner;         // 0x012A7778 "originalOwner"
+extern const StaticNameKey TheKey_alignToTerrain;        // 0x012A7910 "alignToTerrain"
+extern const StaticNameKey TheKey_objectPrototypeScale;  // 0x012A7800 "objectPrototypeScale"
 
 class Dict
 {
@@ -77,11 +52,25 @@ class ThingTemplate;
 class Object;
 class Team;
 
+// Retail MapObject::getThingTemplate 0x00087E80 and getLocation 0x00087CC0
+// (opaque ledger names).
+struct BfmeSlotJA;
+class BfmeThing932A { public: BfmeSlotJA *bfmeGo932A(); };
+class BfmeRetBWF;
+class BfmeThingBWF { public: BfmeRetBWF *bfmeGoBWF(); };
+
 class MapObject
 {
 public:
-	ThingTemplate *getThingTemplate();
-	const Coord3D *getLocation();
+	const ThingTemplate *getThingTemplate()
+	{
+		return reinterpret_cast<const ThingTemplate *>(reinterpret_cast<BfmeThing932A *>(this)->bfmeGo932A());
+	}
+	const Coord3D *getLocation()
+	{
+		return reinterpret_cast<const Coord3D *>(reinterpret_cast<BfmeThingBWF *>(this)->bfmeGoBWF());
+	}
+	__forceinline Real getAngle() const { return m_angle; }
 	char m_pad00[4];
 	MapObject *m_next;
 	char m_pad08[0x14];
@@ -89,18 +78,20 @@ public:
 	UnsignedInt m_flags;
 	Dict m_properties;
 };
-extern MapObject **BfmeTheMapObjectListHolder;
+class BfmeMapObjectListHolder { public: MapObject *m_head; };
+extern BfmeMapObjectListHolder *BfmeTheMapObjectListHolder;
 void handleNameChange(MapObject *mapObj);
 
 class AssetList;
-struct AssetLoadMode;
+
+class Overridable { public: void *m_vtbl; Overridable *m_nextOverride; };
+class Rva0013CF30Owner : public Overridable { public: Overridable *resolveFinalOverride(); };
 
 class ThingTemplate
 {
 public:
 	Bool isKindOf(KindOfType kind) const;
-	void rva00144DC0(AssetList &assets, AssetLoadMode *mode);
-	ThingTemplate *resolveFinalOverride();
+	void rva00144DC0(AssetList &assets, void *mode);
 	__forceinline UnsignedInt getWord(UnsignedInt pos) const { return m_kindOf[pos >> 5]; }
 	static __forceinline UnsignedInt maskBit(UnsignedInt pos) { return (UnsignedInt)1 << (pos & 31); }
 	__forceinline Bool testKind(UnsignedInt kind) const
@@ -112,25 +103,40 @@ public:
 	char m_pad0d8[0x398 - 0xd8];
 	Real m_f398;
 	char m_pad39c[0x3c0 - 0x39c];
-	Real m_scale;
+	Real m_assetScale;
 	char m_pad3c4[0x485 - 0x3c4];
 	Bool m_b485;
 	char m_pad486[0x48b - 0x486];
 	Bool m_b48b;
 	Bool m_b48c;
 };
-extern const Real g_bfmeDefaultBR;
 
-struct ObjectStatusBits { __forceinline ObjectStatusBits() { m_bits[0] = 0; m_bits[1] = 0; m_bits[2] = 0; } UnsignedInt m_bits[3]; };
+static __forceinline const ThingTemplate *resolveFinalOverride(const ThingTemplate *tt)
+{
+	return (const ThingTemplate *)((Rva0013CF30Owner *)tt)->resolveFinalOverride();
+}
+
+template <int NUMBITS> class BitFlags
+{
+public:
+	__forceinline BitFlags() { memset(m_bits, 0, sizeof(m_bits)); }
+	UnsignedInt m_bits[(NUMBITS + 31) / 32];
+};
+typedef BitFlags<86> ObjectStatusBits;
 struct AssetLoadMode { __forceinline AssetLoadMode() : m_mode(0) {} unsigned char m_mode; };
 
 class ThingFactory
 {
 public:
-	ThingTemplate *findTemplate(const AsciiString &name);
 	Object *newObject(const ThingTemplate *tmplate, Team *team, const ObjectStatusBits &status, UnsignedInt flags);
 };
 extern ThingFactory *TheThingFactory;
+// Retail defines the lookup as BfmeThingFactory::findTemplate (0x00137E80).
+class BfmeThingFactory
+{
+public:
+	const ThingTemplate *findTemplate(const AsciiString &name);
+};
 
 class Drawable { public: char m_pad[0x110]; UnsignedInt m_status; };
 
@@ -138,7 +144,7 @@ class CreateModuleInterface { public: virtual void slot0(); virtual void onBuild
 class BehaviorModuleInterface { public: virtual void s0(); virtual void s1(); virtual void s2(); virtual CreateModuleInterface *getCreate(); };
 class BehaviorModule { public: char m_pad[0xc]; BehaviorModuleInterface m_iface; };
 
-class Object
+class Thing
 {
 public:
 	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
@@ -148,6 +154,11 @@ public:
 	void setOrientation(Real angle);
 	void setPosition(const Coord3D *pos);
 	void rva00132200(const Matrix3D *mtx);
+};
+
+class Object : public Thing
+{
+public:
 	void updateObjValuesFromMapProperties(Dict *props);
 	void setLayer(PathfindLayerEnum layer);
 	char m_pad004[0x1f0 - 4];
@@ -155,15 +166,21 @@ public:
 };
 
 class Team { public: __forceinline void setActive() { if (!m_active) { m_wasActive = TRUE; m_active = TRUE; } } char m_pad[0x31]; Bool m_active; Bool m_wasActive; };
-class PlayerHolder { public: char m_pad[0x230]; Team *m_neutral; };
-class Players
+class Player { public: __forceinline Team *getDefaultTeam() { return m_neutral; } char m_pad[0x230]; Team *m_neutral; };
+class PlayerList
 {
 public:
-	Team *validateTeam(AsciiString name, MapObject *mapObj);
 	char m_pad[0x14];
-	PlayerHolder *m_holder;
+	__forceinline Player *getNeutralPlayer() { return m_players[0]; }
+	Player *m_players[1];
 };
-extern Players *ThePlayers;
+extern PlayerList *ThePlayerList;
+
+class Rva001AD080TerrainLogic
+{
+public:
+	void placeAt001AD080(const ThingTemplate *t, const Coord3D *pos, const Matrix3D *mtx, Real scale);
+};
 
 class TerrainLogic
 {
@@ -172,9 +189,22 @@ public:
 	virtual Real getGroundHeight(Real x, Real y, Coord3D *normal = 0);
 	virtual Real getHeightAndNormal(Real x, Real y, Bool a, Coord3D *normal, Bool b);
 	PathfindLayerEnum getLayerForDestination(Object *obj, const Coord3D *pos);
-	void placeTree(const ThingTemplate *t, const Coord3D *pos, const Matrix3D *mtx, Real scale);
-	void addShrub(const ThingTemplate *t, const Coord3D *pos, const Matrix3D *mtx, Real scale);
-	void addProp(const ThingTemplate *t, const Coord3D *pos, const Matrix3D *mtx, Real scale);
+	__forceinline void placeTree(const ThingTemplate *t, const Coord3D *pos, const Matrix3D *mtx, Real scale)
+	{
+		((Rva001AD080TerrainLogic *)this)->placeAt001AD080(t, pos, mtx, scale);
+	}
+	__forceinline void addShrub(const ThingTemplate *t, const Coord3D *pos, const Matrix3D *mtx, Real scale)
+	{
+		union { void (*entry)(); void (TerrainLogic::*member)(const ThingTemplate *, const Coord3D *, const Matrix3D *, Real); } call;
+		call.entry = j_000050c9;
+		(this->*call.member)(t, pos, mtx, scale);
+	}
+	__forceinline void addProp(const ThingTemplate *t, const Coord3D *pos, const Matrix3D *mtx, Real scale)
+	{
+		union { void (*entry)(); void (TerrainLogic::*member)(const ThingTemplate *, const Coord3D *, const Matrix3D *, Real); } call;
+		call.entry = j_00037f83;
+		(this->*call.member)(t, pos, mtx, scale);
+	}
 };
 extern TerrainLogic *TheTerrainLogic;
 
@@ -184,39 +214,36 @@ struct AIData
 	char m_pad[0xd4];
 	Bool m_useTrees;
 	char m_pad2[3];
-	AsciiString m_treeA;
-	AsciiString m_treeB;
-	AsciiString m_treeC;
+	AsciiString m_treeName[3];
 	Real m_treeScale;
 	Bool m_noShrubs;
 };
-class AI { public: char m_pad[0xc]; Pathfinder *m_pathfinder; char m_pad2[4]; AIData *m_data; };
+class AI { public: __forceinline const AIData *getAiData() const { return m_data; } char m_pad[0xc]; Pathfinder *m_pathfinder; char m_pad2[4]; AIData *m_data; };
 extern AI *TheAI;
 
-class Recorder { public: Bool isMultiplayer(); };
-extern Recorder *TheRecorder;
-struct GameLogicState { char m_pad[0x10c]; Int m_mode; };
-extern GameLogicState *TheBfmeGameLogic;
-struct GameLODManager { char m_pad[0x16c4]; Int m_level; };
+class RecorderClass { public: Bool isMultiplayer(); };
+extern RecorderClass *TheRecorder;
+class GameLODManager { public: char m_pad[0x16c4]; Int m_level; };
 extern GameLODManager *TheGameLODManager;
-class Subsystem { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void update(); };
-extern Subsystem *FirstUpdateSubsystem;
-class Engine { public:
+class Rva009EB960 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void update(); };
+extern Rva009EB960 *Rva0134FAA0;
+class GameEngine { public:
 	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
 	virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
 	virtual void serviceWindowsOS(); };
-extern Engine *TheGameEngine;
+extern GameEngine *TheGameEngine;
 void Rva0090F050();
 void Rva009EBAC0(Int assets);
 Real normalizeAngle(Real angle);
 void makeAlignToNormalMatrix(Real angle, const Coord3D &pos, const Coord3D &normal, Matrix3D &mtx);
 
-struct Gen_t_00140950_k4 { int m_value; };
-typedef _STL::_Rb_tree<Gen_t_00140950_k4, Gen_t_00140950_k4, _STL::_Identity<Gen_t_00140950_k4>,
-	_STL::less<Gen_t_00140950_k4>, _STL::allocator<Gen_t_00140950_k4> > AssetTree;
+struct Rva001408C0Target;
+typedef _STL::_Rb_tree<Rva001408C0Target *, Rva001408C0Target *, _STL::_Identity<Rva001408C0Target *>,
+	_STL::less<Rva001408C0Target *>, _STL::allocator<Rva001408C0Target *> > AssetTree;
 template <> AssetTree::~_Rb_tree();
 
 struct AssetTreeHeader { unsigned char m_color; void *m_parent; void *m_left; void *m_right; };
+class BfmeThingAUC { public: void bfmeGoAUC(); };
 
 class AssetList
 {
@@ -234,7 +261,7 @@ public:
 		m_changed = true;
 	}
 	__forceinline ~AssetList() { ((AssetTree *)this)->~AssetTree(); }
-	void clear();
+	__forceinline void clear() { ((BfmeThingAUC *)this)->bfmeGoAUC(); }
 	AssetTreeHeader *m_header;
 	UnsignedInt m_count;
 	UnsignedInt m_compare;
@@ -242,8 +269,19 @@ public:
 	Bool m_changed;
 };
 
-struct ObjectMapPair { Object *first; MapObject *second; };
-struct ObjectMapVector { void push_back(const ObjectMapPair &p); };
+// Created-object records: object pointer then map-object pointer (0x0038EB40 copies both).
+struct Gen_t_0038eb40_p8cd { Object *first; MapObject *second; };
+typedef Gen_t_0038eb40_p8cd ObjectMapPair;
+namespace _STL {
+template <> void vector<Gen_t_0038eb40_p8cd, allocator<Gen_t_0038eb40_p8cd> >::push_back(const Gen_t_0038eb40_p8cd &x);
+}
+struct ObjectMapVector
+{
+	__forceinline void push_back(const ObjectMapPair &p)
+	{
+		((_STL::vector<Gen_t_0038eb40_p8cd> *)this)->push_back(p);
+	}
+};
 
 static __forceinline void serviceOS()
 {
@@ -256,48 +294,52 @@ class GameLogic
 {
 public:
 	void rva0038F7B0(ObjectMapVector *created, const KindOfType *skipKind, const KindOfType *requireKind, Bool loadingSaveGame);
+	__forceinline Int getGameMode() const { return m_gameMode; }
+	char m_pad[0x10c];
+	Int m_gameMode;
 };
+extern GameLogic *TheGameLogic;
 
 void GameLogic::rva0038F7B0(ObjectMapVector *created, const KindOfType *skipKind, const KindOfType *requireKind, Bool loadingSaveGame)
 {
 	Bool useTrees = TRUE;
-	ThingTemplate *treeA = TheThingFactory->findTemplate(TheAI->m_data->m_treeA);
-	ThingTemplate *treeB = TheThingFactory->findTemplate(TheAI->m_data->m_treeB);
+	const ThingTemplate *treeA = ((BfmeThingFactory *)TheThingFactory)->findTemplate(TheAI->getAiData()->m_treeName[0]);
+	const ThingTemplate *treeB = ((BfmeThingFactory *)TheThingFactory)->findTemplate(TheAI->getAiData()->m_treeName[1]);
 	if (treeB == 0)
 		treeA = 0;
-	ThingTemplate *treeC = TheThingFactory->findTemplate(TheAI->m_data->m_treeC);
+	const ThingTemplate *treeC = ((BfmeThingFactory *)TheThingFactory)->findTemplate(TheAI->getAiData()->m_treeName[2]);
 	if (treeC == 0)
 		treeA = 0;
 	Bool useOverrides = FALSE;
 	Bool multiplayer = TheRecorder->isMultiplayer();
-	if (TheBfmeGameLogic->m_mode == 6)
+	if (TheGameLogic->getGameMode() == 6)
 		multiplayer = FALSE;
-	if (TheBfmeGameLogic->m_mode == 2)
+	if (TheGameLogic->getGameMode() == 2)
 		multiplayer = FALSE;
 	if (!multiplayer)
 	{
-		if (TheAI->m_data->m_useTrees && TheGameLODManager->m_level <= 1 && treeA)
+		if (TheAI->getAiData()->m_useTrees && TheGameLODManager->m_level <= 1 && treeA)
 		{
 			useOverrides = TRUE;
-			treeA = treeA->resolveFinalOverride();
-			treeB = treeB->resolveFinalOverride();
-			treeC = treeC->resolveFinalOverride();
+			treeA = resolveFinalOverride(treeA);
+			treeB = resolveFinalOverride(treeB);
+			treeC = resolveFinalOverride(treeC);
 		}
-		useTrees = !TheAI->m_data->m_noShrubs;
+		useTrees = !TheAI->getAiData()->m_noShrubs;
 	}
 
 	AssetList assets;
 	Int count = 0;
-	for (MapObject *mapObj = *BfmeTheMapObjectListHolder; mapObj; mapObj = mapObj->m_next)
+	for (MapObject *mapObj = BfmeTheMapObjectListHolder->m_head; mapObj; mapObj = mapObj->m_next)
 	{
-		FirstUpdateSubsystem->update();
+		Rva0134FAA0->update();
 		Rva0090F050();
 		serviceOS();
 		if (mapObj->m_flags & 0x36)
 			continue;
 		serviceOS();
 		handleNameChange(mapObj);
-		ThingTemplate *thingTemplate = mapObj->getThingTemplate();
+		const ThingTemplate *thingTemplate = mapObj->getThingTemplate();
 		if (thingTemplate == 0)
 			continue;
 		if (thingTemplate->m_b485)
@@ -309,9 +351,13 @@ void GameLogic::rva0038F7B0(ObjectMapVector *created, const KindOfType *skipKind
 		if ((thingTemplate->m_kindOf[0] & 0x40) && !useTrees)
 			continue;
 
-		Coord3D pos = *mapObj->getLocation();
+		const Coord3D *loc = mapObj->getLocation();
+		Coord3D pos;
+		pos.x = loc->x;
+		pos.y = loc->y;
+		pos.z = loc->z;
 		pos.z += TheTerrainLogic->getGroundHeight(pos.x, pos.y);
-		Real angle = normalizeAngle(mapObj->m_angle);
+		Real angle = normalizeAngle(mapObj->getAngle());
 		Bool isProp = (thingTemplate->m_kindOf[3] >> 3) & 1;
 		if ((thingTemplate->m_kindOf[1] & 0x40000) && thingTemplate->m_f398 == 0.0f)
 			isProp = TRUE;
@@ -319,7 +365,7 @@ void GameLogic::rva0038F7B0(ObjectMapVector *created, const KindOfType *skipKind
 		{
 			Dict *props = &mapObj->m_properties;
 			Bool hasScale;
-			Real scaleFactor = props->getReal(TheKey_scale.key(), &hasScale);
+			Real scaleFactor = props->getReal(TheKey_objectPrototypeScale.key(), &hasScale);
 			Matrix3D mtx(true);
 			Bool align;
 			if (props->getBool(TheKey_alignToTerrain.key(), &align) && align)
@@ -336,11 +382,11 @@ void GameLogic::rva0038F7B0(ObjectMapVector *created, const KindOfType *skipKind
 			{
 				mtx.Rotate_Z(mapObj->m_angle);
 			}
-			Real scale = thingTemplate->m_scale;
+			Real scale = thingTemplate->m_assetScale;
 			if (hasScale)
 				scale *= scaleFactor;
 			AssetLoadMode mode;
-			thingTemplate->rva00144DC0(assets, &mode);
+			((ThingTemplate *)thingTemplate)->rva00144DC0(assets, &mode);
 			if (++count == 20)
 			{
 				count = 0;
@@ -359,7 +405,7 @@ void GameLogic::rva0038F7B0(ObjectMapVector *created, const KindOfType *skipKind
 						thingTemplate = treeB;
 					else
 						thingTemplate = treeC;
-					scale = TheAI->m_data->m_treeScale;
+					scale = TheAI->getAiData()->m_treeScale;
 				}
 				if (useTrees)
 					TheTerrainLogic->placeTree(thingTemplate, &pos, &mtx, scale);
@@ -373,11 +419,13 @@ void GameLogic::rva0038F7B0(ObjectMapVector *created, const KindOfType *skipKind
 		{
 			Dict *props = &mapObj->m_properties;
 			AsciiString originalOwner = props->getAsciiString(TheKey_originalOwner.key());
-			Team *team = ThePlayers->validateTeam(originalOwner, mapObj);
-			if (ThePlayers->m_holder->m_neutral == team && strncmp("Player_", originalOwner.str(), 7) == 0)
+			union { void (*entry)(); Team *(PlayerList::*member)(AsciiString, MapObject *); } validateTeam;
+			validateTeam.entry = j_0001be82;
+			Team *team = (ThePlayerList->*validateTeam.member)(originalOwner, mapObj);
+			if (ThePlayerList->getNeutralPlayer()->getDefaultTeam() == team && strncmp("Player_", originalOwner.str(), 7) == 0)
 				continue;
 			AssetLoadMode mode;
-			thingTemplate->rva00144DC0(assets, &mode);
+			((ThingTemplate *)thingTemplate)->rva00144DC0(assets, &mode);
 			if (++count == 20)
 			{
 				count = 0;
@@ -417,7 +465,7 @@ void GameLogic::rva0038F7B0(ObjectMapVector *created, const KindOfType *skipKind
 				obj->updateObjValuesFromMapProperties(props);
 				obj->setLayer(TheTerrainLogic->getLayerForDestination(obj, &pos));
 				serviceOS();
-				FirstUpdateSubsystem->update();
+				Rva0134FAA0->update();
 				Rva0090F050();
 				for (BehaviorModule **m = obj->m_behaviors; *m; ++m)
 				{
