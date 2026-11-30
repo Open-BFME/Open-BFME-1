@@ -13,36 +13,36 @@ struct CloudEffect;	// defined in Rva0040B7D0Assign.cpp, the global below
 extern AsciiString g_s0C;
 extern CloudEffect g_rva0040b7d0_dst;	// 0x012F1198, CloudEffect's first member
 extern AsciiString g_s10;
-extern float g_f14;
+float g_f14 = 0;		// retail 0x012F11A4
 extern float g_millisecondsToSeconds;
-extern int g_i18;
+int g_i18 = 0;		// retail 0x012F11A8
 extern const float g_01075954;
 extern AsciiString g_s20;
 int g_i24 = 0;
-extern float g_f28;
+float g_f28 = 0;		// retail 0x012F11B4
 
 extern Triple g_t2C;
-extern int g_i38;
-extern int g_i3C;
-extern int g_i48;
-extern char g_b4C;
-extern char g_b80;
-extern char g_b81;
-extern int g_i50;
+int g_i38 = 0;		// retail 0x012F11C4
+int g_i3C = 0;		// retail 0x012F11C8
+int g_i48 = 0;		// retail 0x012F11D0
+char g_b4C = 0;		// retail 0x012F11D4
+char g_b80 = 0;		// retail 0x012F11D5
+char g_b81 = 0;		// retail 0x012F11D6
+int g_i50 = 0;		// retail 0x012F11D8
 extern Triple g_t54;
-extern int g_i60;
+int g_i60 = 0;		// retail 0x012F11E8
 extern Triple g_t64;
-extern int g_i70;
+int g_i70 = 0;		// retail 0x012F11F8
 extern Triple g_t74;
-extern int g_i84;
-extern int g_i88;
-extern int g_i8C;
-extern int g_i90;
-extern int g_i94;
-extern int g_i98;
+int g_i84 = 0;		// retail 0x012F1208
+int g_i88 = 0;		// retail 0x012F120C
+int g_i8C = 0;		// retail 0x012F1210
+int g_i90 = 0;		// retail 0x012F1214
+int g_i94 = 0;		// retail 0x012F1218
+int g_i98 = 0;		// retail 0x012F121C
 extern AsciiString g_s9C;
-extern float g_012F11CC;
-extern float g_010F0ADC;
+float g_012F11CC = 0;		// retail 0x012F11CC
+float g_010F0ADC = -0.01f;		// retail 0x010F0ADC holds 0xBC23D70A
 extern const float g_01076C24;
 
 float Cos(float);
