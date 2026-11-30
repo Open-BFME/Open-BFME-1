@@ -142,3 +142,25 @@ an STL instantiation:
 | `GameAudio.cpp` | 2 | STL `__copy` |
 | `ScriptActions.cpp` | - | no shim compiles it (`copyConstructStringBaseArg`) |
 | `AIUpdate.cpp` | 2 | rewrite is clean but moves `?Rva00C102B0Cleanup@@YAXXZ` |
+
+## The same lever on the char* overload
+
+`??4AsciiString@@QAEAAV0@PBD@Z` is judged `unknown`, not `wrong`, so it never
+appeared in the 27, but it is the same defect: retail's body is 59 bytes at
+0x00062040 (inline strlen, then a two-argument set) and the Zero Hour header's
+inline member compiles to a 19-byte `call ?set@AsciiString@@QAEXPBD@Z` wrapper.
+Every `x = <char*>`, `x = "literal"` and `x = 0` in a unit odr-uses it, so the
+COMDAT is emitted even though all call sites inline.
+
+Sites are found the same way, with a scratch header that deletes only that one
+inline body (build/sshim/, untracked) and `build/probe_pbd.py`, which prints the
+relocation count so each candidate rewrite can be checked in one compile.
+
+Landed in eight units - ReplayMenu (1), CommandLine (1), INIMapCache (1),
+LadderDefs (2), MapUtil (3), WOLLobbyMenu (2), GameState (3), Player (4) - each
+object now has no `??4AsciiString@@QAEAAV0@PBD@Z` at all; scoped gate over the
+eight: Functions OK 602/602.
+
+Still open: WOLLoginMenu (4 relocations left in `WOLLoginMenuUpdate` /
+`WOLLoginMenuSystem` that I could not pin to a source line; the three
+`email = key.str() + 5` in `load` are done) and the copy-assign blockers above.

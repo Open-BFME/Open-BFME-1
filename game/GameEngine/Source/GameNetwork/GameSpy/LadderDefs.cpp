@@ -104,7 +104,10 @@ static LadderInfo *parseLadder(AsciiString raw)
 			// fill in some info
 			AsciiString tokenName, tokenAddr, tokenPort, tokenHomepage;
 			line.removeLastChar(); // the '>'
-			line = line.str() + 7; // the "<Ladder "
+	// Retail's copy-assignment from a C string is 59 bytes (0x00062040); these
+	// set() spellings keep the code and stop the unit emitting the non-retail
+	// 19-byte operator=(const char*) COMDAT.
+			line.set(line.str() + 7); // the "<Ladder "
 			line.nextToken(&tokenAddr, "\" ");
 			line.nextToken(&tokenPort, " ");
 			line.nextToken(&tokenHomepage, " ");
@@ -177,7 +180,7 @@ static LadderInfo *parseLadder(AsciiString raw)
 		}
 		else if ( lad && line.startsWith("CryptedPass ") )
 		{
-			lad->cryptedPassword = line.str() + 12;
+			lad->cryptedPassword.set(line.str() + 12);
 		}
 		else if ( lad && line.compare("</Ladder>") == 0 )
 		{

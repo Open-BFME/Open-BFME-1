@@ -38,7 +38,16 @@ unrelated `$L`-pinned EH row can also move when such a rewrite lands (AIUpdate
 `?Rva00C102B0Cleanup@@YAXXZ`, baseline OK 63/63, FAIL 1/63 after the rewrite),
 so re-run the scoped gate on every TU you touch.
 
-Landed: ReplayMenu.cpp (3 sites), W3DTreeBuffer.cpp (2), BridgeBehavior.cpp (7).
+The char* overload `??4AsciiString@@QAEAAV0@PBD@Z` has the same problem: retail's
+body is 59 bytes at 0x00062040 (inline strlen plus a two-argument set), the
+header's inline member compiles to a 19-byte `call set(const char*)` wrapper,
+and `s = <char*>` / `s = "literal"` / `s = 0` all odr-use it. Spelling those as
+`s.set(<char*>)` removes it too; `set(0)` for a null pointer constant is
+unambiguous because the literal null pointer prefers `const char*`.
+
+Landed: ReplayMenu.cpp (3 + 1 sites), W3DTreeBuffer.cpp (2), BridgeBehavior.cpp
+(7), CommandLine.cpp (1), INIMapCache.cpp (1), LadderDefs.cpp (2), MapUtil.cpp
+(3), WOLLobbyMenu.cpp (2), GameState.cpp (3), Player.cpp (4).
 
 ## Biased EBP frames: `lea ebp,[esp-X]` is a layout decision, not a flag (2026-11-17)
 

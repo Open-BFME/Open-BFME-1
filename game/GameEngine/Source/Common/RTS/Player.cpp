@@ -286,7 +286,7 @@ AsciiString kindofMaskAsAsciiString(KindOfMaskType m)
 		}
 	}
 	if (s.isEmpty())
-		s = "KINDOF_INVALID";
+		s.set("KINDOF_INVALID");
 	return s;
 }
 void dumpBattlePlanBonuses(const BattlePlanBonuses *b, AsciiString name, const Player *p, const Object *o, AsciiString fname, Int line, Bool doDebugLog)
@@ -456,8 +456,11 @@ Player::Player( Int playerIndex )
 	m_currentSelection = NULL;
 	m_rankLevel = 0;
 	m_sciencePurchasePoints = 0;
-	m_side = 0;
-	m_baseSide = 0;
+	// Retail's copy-assignment from a C string is 59 bytes (0x00062040); these
+	// set() spellings keep the code and stop the unit emitting the non-retail
+	// 19-byte operator=(const char*) COMDAT.
+	m_side.set((const char *)0);
+	m_baseSide.set((const char *)0);
 	m_skillPoints = 0;
 	Int i;
 	m_upgradeList = NULL;
@@ -600,8 +603,8 @@ void Player::init(const PlayerTemplate* pt)
 	else
 	{
 		// no player template? must be the neutral player!
-		m_side = "";
-		m_baseSide = "";
+		m_side.set("");
+		m_baseSide.set("");
 		m_productionCostChanges.clear();
 		m_productionTimeChanges.clear();
 		m_productionVeterancyLevels.clear();

@@ -786,7 +786,10 @@ Int parseShellMap(char *args[], int num)
 {
 	if (TheWritableGlobalData && num > 1)
 	{
-		*reinterpret_cast<AsciiString *>(reinterpret_cast<char *>(TheWritableGlobalData) + 0xbb0) = args[1];
+		// Retail's copy-assignment from a C string is 59 bytes (0x00062040); this
+		// unit's only use is here, so set() keeps the code and stops the unit
+		// emitting the non-retail 19-byte operator=(const char*) COMDAT.
+		reinterpret_cast<AsciiString *>(reinterpret_cast<char *>(TheWritableGlobalData) + 0xbb0)->set(args[1]);
 	}
 	return 2;
 }

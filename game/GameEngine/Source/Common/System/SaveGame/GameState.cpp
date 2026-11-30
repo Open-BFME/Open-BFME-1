@@ -732,17 +732,20 @@ AsciiString GameState::realMapPathToPortableMapPath(const AsciiString& in) const
 	AsciiString prefix;
 	if (in.startsWithNoCase(getSaveDirectory()))
 	{
-		prefix = PORTABLE_SAVE;
+	// Retail's copy-assignment from a C string is 59 bytes (0x00062040); these
+	// set() spellings keep the code and stop the unit emitting the non-retail
+	// 19-byte operator=(const char*) COMDAT.
+		prefix.set(PORTABLE_SAVE);
 		prefix.concat(getMapLeafName(in));
 	}
 	else if (in.startsWithNoCase(TheMapCache->getMapDir()))
 	{
-		prefix = PORTABLE_MAPS;
+		prefix.set(PORTABLE_MAPS);
 		prefix.concat(getMapLeafAndDirName(in));
 	}
 	else if (in.startsWithNoCase(TheMapCache->getUserMapDir()))
 	{
-		prefix = PORTABLE_USER_MAPS;
+		prefix.set(PORTABLE_USER_MAPS);
 		prefix.concat(getMapLeafAndDirName(in));
 	}
 	else

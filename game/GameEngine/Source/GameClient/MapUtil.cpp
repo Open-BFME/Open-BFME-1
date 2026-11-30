@@ -535,7 +535,7 @@ Bool MapCache::addMap( AsciiString dirName, AsciiString fname, FileInfo *fileInf
 			{
 				// unofficial maps or maps without names
 				AsciiString tempdisplayname;
-				tempdisplayname = fname.reverseFind('\\') + 1;
+				tempdisplayname.set(fname.reverseFind('\\') + 1);
 				(*this)[lowerFname].m_displayName.translate(tempdisplayname);
 				if (md.m_numPlayers >= 2)
 				{
@@ -591,7 +591,7 @@ Bool MapCache::addMap( AsciiString dirName, AsciiString fname, FileInfo *fileInf
 	{
 		DEBUG_LOG(("Missing TheKey_mapName!\n"));
 		AsciiString tempdisplayname;
-		tempdisplayname = fname.reverseFind('\\') + 1;
+		tempdisplayname.set(fname.reverseFind('\\') + 1);
 		md.m_displayName.translate(tempdisplayname);
 		if (md.m_numPlayers >= 2)
 		{
@@ -951,7 +951,10 @@ Image *getMapPreviewImage( AsciiString mapName )
 	tgaName.removeLastChar(); // m
 	tgaName.removeLastChar(); // .
 	name = tgaName;//.reverseFind('\\') + 1;
-	filename = tgaName.reverseFind('\\') + 1;
+	// Retail's copy-assignment from a C string is 59 bytes (0x00062040); these
+	// set() spellings keep the code and stop the unit emitting the non-retail
+	// 19-byte operator=(const char*) COMDAT.
+	filename.set(tgaName.reverseFind('\\') + 1);
 	//tgaName = name;
 	filename.concat(".tga");
 	tgaName.concat(".tga");

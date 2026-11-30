@@ -134,7 +134,10 @@ void PopulateReplayFileListbox(GameWindow *listbox)
 
 	AsciiString asciistr;
 	AsciiString asciisearch;
-	asciisearch = "*";
+	// Retail's copy-assignment from a C string is 59 bytes (0x00062040) and this
+	// unit's only use is here, so set() also drops the 19-byte non-retail
+	// operator=(const char*) COMDAT.
+	asciisearch.set("*");
 	asciisearch.concat(TheRecorder->getReplayExtention());
 
 	FilenameList replayFilenames;

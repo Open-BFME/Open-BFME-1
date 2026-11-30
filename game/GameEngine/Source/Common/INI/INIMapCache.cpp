@@ -162,7 +162,10 @@ void INI::parseMapCacheDefinition( INI* ini )
 	{
 		// maps without localized name tags
 		AsciiString tempdisplayname;
-		tempdisplayname = name.reverseFind('\\') + 1;
+	// Retail's copy-assignment from a C string is 59 bytes (0x00062040); these
+	// set() spellings keep the code and stop the unit emitting the non-retail
+	// 19-byte operator=(const char*) COMDAT.
+		tempdisplayname.set(name.reverseFind('\\') + 1);
 		md.m_displayName.translate(tempdisplayname);
 		if (md.m_numPlayers >= 2)
 		{
