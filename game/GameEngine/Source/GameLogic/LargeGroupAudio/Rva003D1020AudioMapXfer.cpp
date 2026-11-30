@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /MD /O2 /EHsc
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // "AudioMap" record-vector transfer, retail 0x003D1020 (500 bytes). The owner stays
 // address-derived; each record is transferred by 0x003D0A40 with the version as context.
 
