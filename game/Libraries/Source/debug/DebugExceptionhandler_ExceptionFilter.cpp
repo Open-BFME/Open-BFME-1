@@ -38,6 +38,11 @@ struct Rva0088A1F0Owner
 extern "C" int d_0088d240(void *, bool);
 
 // EnumThreadWindows callback and dialog procedure, pushed by address.
+// 0x0088DFE0 is the second retail copy of debug_debug.cpp's
+// ?EnumThreadWndProc@@YGHPAXJ@Z, which this link defines once at 0x00889700
+// (rows ?dup_0088dfe0@@YAXXZ and ?EnumThreadWndProc@@YGHPAXJ@Z are both
+// matched from that one definition), so no /alternatename can place it here:
+// alias_guard reports "alias pinned at 0x0088DFE0, target at 0x00889700".
 void dup_0088dfe0();
 void d_0088dc30();
 
