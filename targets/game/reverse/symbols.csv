@@ -9673,7 +9673,7 @@ name,address,notes
 ??1ST_MemberObj@@QAE@XZ,0x00026F35,Open-BFME5 pin
 ??1SalvageCrateCollide@@MAE@XZ,0x00006578,destructor ILT to 0x00218090
 ??1SaveGameInfo@@QAE@XZ,0x0000AB78,BFME destructor call route: addGameToAvailableList +0xF3 targets ILT 0x0000AB78 -> body 0x0010D700; body releases verified SaveGameInfo fields at +0x2C,+0x24,+0x1C,+0x08,+0x04,+0x00
-??1SaveLoadSubSystemClass@@UAE@XZ,0x0003692B,"exact retail rel32 target of the byte-verified caller; replaces a harvested pin at 0x00029555, which is ??1SmudgeManager@@UAE@XZ's own body"
+??1AIPlayer@@UAE@XZ,0x0003692B,"exact retail rel32 target of the byte-verified caller; replaces a harvested pin at 0x00029555, which is ??1SmudgeManager@@UAE@XZ's own body;ilt-verified=T1-access(efp=7.18e-04)"
 ??1ScaleTextureMapperClass@@UAE@XZ,0x00921620,constructor 0x00964600 installs vtable 0x0113E3BC whose slot 1 (+4) is deleting wrapper 0x00964650; that wrapper directly calls this scalar body
 ??1ScaleUpTransition@@MAE@XZ,0x0002581F,vtable 0x00D0CAF4 slots name ScaleUpTransition; protected complete destructor called by wrapper 0x0059F250
 ??1ScavengerSpecialPower@@MAE@XZ,0x00028961,destructor ILT to 0x00265930
@@ -12505,7 +12505,7 @@ name,address,notes
 ??_GAIMoveToStateSA@@UAEPAXI@Z,0x0001B0CC,dedicated vtable 0x01098FA8 slot zero routes to scalar wrapper 0x00182150
 ??_GAIPanicState@@UAEPAXI@Z,0x00002A45,dedicated vtable 0x0109A988 slot zero routes to scalar wrapper 0x001855C0 ilt-verified=T1-access(efp=1.30e-03)
 ??_GAIPickUpCrateState@@MAEPAXI@Z,0x00044599,vtable 0x00C960D0 slot zero routes through this ILT to scalar wrapper 0x0015CDD0
-??_GAIPlayer@@MAEPAXI@Z,0x00046CDB,vtable 0x00C968B0 slot zero routes through this ILT to scalar wrapper 0x00161DF0
+??_GAIPlayer@@UAEPAXI@Z,0x00046CDB,vtable 0x00C968B0 slot zero routes through this ILT to scalar wrapper 0x00161DF0;ilt-verified=T1-access(efp=3.52e-03)
 ??_GAIQuarrelState@@UAEPAXI@Z,0x0001B243,dedicated vtable 0x01098470 slot zero routes to scalar wrapper 0x00180410
 ??_GAIRampageState@@UAEPAXI@Z,0x0003F07B,dedicated vtable 0x010984D8 slot zero routes to scalar wrapper 0x00180510
 ??_GAITNGuardAttackAggressorState@@UAEPAXI@Z,0x0001C9F9,vtable 0x00C9B7A0 slot zero routes through this ILT to scalar wrapper 0x0018B360 ilt-verified=T1-access(efp=4.57e-03)

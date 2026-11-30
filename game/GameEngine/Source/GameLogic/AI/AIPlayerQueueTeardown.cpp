@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 // readable body of ?removeAll_TeamBuildQueue@AIPlayer@@: game/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
 // readable body of ?removeAll_TeamReadyQueue@AIPlayer@@: game/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
-// readable body of ??1AIPlayer@@MAE@XZ: game/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
+// readable body of ??1AIPlayer@@UAE@XZ: game/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
 //
 // Open-BFME: emptying AIPlayer's two team queues, and the destructor that is the
 // one caller of both. AIPlayer::clearTeamsInQueue is the other.
@@ -87,10 +87,10 @@ class AIPlayer : public PlayerController
 protected:
 	typedef void (*RemoveAllProc)( TeamInQueue *queueEntry );
 
-	virtual ~AIPlayer();
 	void clearTeamsInQueue();
 
 public:
+	virtual ~AIPlayer();
 	void removeAll_TeamBuildQueue( RemoveAllProc removeCallback );
 public:
 	void removeAll_TeamReadyQueue( RemoveAllProc removeCallback );
@@ -135,7 +135,7 @@ void AIPlayer::clearTeamsInQueue()
 	removeAll_TeamReadyQueue(deleteQueue);
 }
 
-// ??1AIPlayer@@MAE@XZ
+// ??1AIPlayer@@UAE@XZ
 AIPlayer::~AIPlayer()
 {
 	removeAll_TeamBuildQueue(deleteQueue);

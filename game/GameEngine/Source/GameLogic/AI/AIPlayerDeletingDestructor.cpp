@@ -8,7 +8,7 @@
 
 class AIPlayer
 {
-protected:
+public:
 	virtual ~AIPlayer();
 private:
 	friend void forceAIPlayerDeletingDestructor();

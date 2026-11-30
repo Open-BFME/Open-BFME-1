@@ -17,8 +17,12 @@
 
 class AIPlayer
 {
-protected:
+public:
+	// retail mangles the destructor @@UAE (ILT 0x0003692B -> 0x001613C0);
+	// clearTeamsInQueue stays protected (its row is @@IAE at 0x00160E70).
 	virtual ~AIPlayer();
+
+protected:
 	void clearTeamsInQueue();
 
 private:
