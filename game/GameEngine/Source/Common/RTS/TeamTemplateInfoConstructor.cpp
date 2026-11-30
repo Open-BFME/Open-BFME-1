@@ -10,6 +10,8 @@
 #include "../../../Include/Common/Enums/VeterancyLevel.h"
 class StaticNameKey {
 public: NameKeyType key() const; operator NameKeyType() const { return key(); }
+ // retail's rows are 8 bytes: the rest key word plus a pointer at the name literal
+ NameKeyType m_key; const char *m_name;
 };
 class NameKeyGenerator {
 public: AsciiString keyToName(NameKeyType); NameKeyType nameToKey(const char*);
@@ -81,57 +83,57 @@ public:
 };
 
 typedef char TeamTemplateInfoSize[sizeof(TeamTemplateInfo)==0x144 ? 1 : -1];
-extern const StaticNameKey TheKey_teamAggressiveness;
+extern const StaticNameKey TheKey_teamAggressiveness = { (NameKeyType)0, "teamAggressiveness" };
 extern const StaticNameKey TheKey_teamAllClearScript;
-extern const StaticNameKey TheKey_teamAttackCommonTarget;
-extern const StaticNameKey TheKey_teamAutoReinforce;
-extern const StaticNameKey TheKey_teamAvoidThreats;
-extern const StaticNameKey TheKey_teamDestroyedThreshold;
+extern const StaticNameKey TheKey_teamAttackCommonTarget = { (NameKeyType)0, "teamAttackCommonTarget" };
+extern const StaticNameKey TheKey_teamAutoReinforce = { (NameKeyType)0, "teamAutoReinforce" };
+extern const StaticNameKey TheKey_teamAvoidThreats = { (NameKeyType)0, "teamAvoidThreats" };
+extern const StaticNameKey TheKey_teamDestroyedThreshold = { (NameKeyType)0, "teamDestroyedThreshold" };
 extern const StaticNameKey TheKey_teamEnemySightedScript;
-extern const StaticNameKey TheKey_teamEventsList;
-extern const StaticNameKey TheKey_teamExecutesActionsOnCreate;
+extern const StaticNameKey TheKey_teamEventsList = { (NameKeyType)0, "teamEventsList" };
+extern const StaticNameKey TheKey_teamExecutesActionsOnCreate = { (NameKeyType)0, "teamExecutesActionsOnCreate" };
 extern const StaticNameKey TheKey_teamGenericScriptHook;
-extern const StaticNameKey TheKey_teamHome;
-extern const StaticNameKey TheKey_teamInitialIdleSeconds;
-extern const StaticNameKey TheKey_teamIsAIRecruitable;
-extern const StaticNameKey TheKey_teamIsBaseDefense;
-extern const StaticNameKey TheKey_teamIsPerimeterDefense;
-extern const StaticNameKey TheKey_teamMaxInstances;
+extern const StaticNameKey TheKey_teamHome = { (NameKeyType)0, "teamHome" };
+extern const StaticNameKey TheKey_teamInitialIdleSeconds = { (NameKeyType)0, "teamInitialIdleSeconds" };
+extern const StaticNameKey TheKey_teamIsAIRecruitable = { (NameKeyType)0, "teamIsAIRecruitable" };
+extern const StaticNameKey TheKey_teamIsBaseDefense = { (NameKeyType)0, "teamIsBaseDefense" };
+extern const StaticNameKey TheKey_teamIsPerimeterDefense = { (NameKeyType)0, "teamIsPerimeterDefense" };
+extern const StaticNameKey TheKey_teamMaxInstances = { (NameKeyType)0, "teamMaxInstances" };
 extern const StaticNameKey TheKey_teamOnCreateScript;
 extern const StaticNameKey TheKey_teamOnDestroyedScript;
 extern const StaticNameKey TheKey_teamOnIdleScript;
 extern const StaticNameKey TheKey_teamOnUnitDestroyedScript;
 extern const StaticNameKey TheKey_teamProductionCondition;
-extern const StaticNameKey TheKey_teamProductionPriority;
-extern const StaticNameKey TheKey_teamProductionPriorityFailureDecrease;
-extern const StaticNameKey TheKey_teamProductionPrioritySuccessIncrease;
-extern const StaticNameKey TheKey_teamReinforcementOrigin;
-extern const StaticNameKey TheKey_teamStartsFull;
-extern const StaticNameKey TheKey_teamTransport;
-extern const StaticNameKey TheKey_teamTransportsExit;
-extern const StaticNameKey TheKey_teamTransportsReturn;
-extern const StaticNameKey TheKey_teamUnitMaxCount1;
-extern const StaticNameKey TheKey_teamUnitMaxCount2;
-extern const StaticNameKey TheKey_teamUnitMaxCount3;
-extern const StaticNameKey TheKey_teamUnitMaxCount4;
-extern const StaticNameKey TheKey_teamUnitMaxCount5;
-extern const StaticNameKey TheKey_teamUnitMaxCount6;
-extern const StaticNameKey TheKey_teamUnitMaxCount7;
-extern const StaticNameKey TheKey_teamUnitMinCount1;
-extern const StaticNameKey TheKey_teamUnitMinCount2;
-extern const StaticNameKey TheKey_teamUnitMinCount3;
-extern const StaticNameKey TheKey_teamUnitMinCount4;
-extern const StaticNameKey TheKey_teamUnitMinCount5;
-extern const StaticNameKey TheKey_teamUnitMinCount6;
-extern const StaticNameKey TheKey_teamUnitMinCount7;
-extern const StaticNameKey TheKey_teamUnitType1;
-extern const StaticNameKey TheKey_teamUnitType2;
-extern const StaticNameKey TheKey_teamUnitType3;
-extern const StaticNameKey TheKey_teamUnitType4;
-extern const StaticNameKey TheKey_teamUnitType5;
-extern const StaticNameKey TheKey_teamUnitType6;
-extern const StaticNameKey TheKey_teamUnitType7;
-extern const StaticNameKey TheKey_teamVeterancy;
+extern const StaticNameKey TheKey_teamProductionPriority = { (NameKeyType)0, "teamProductionPriority" };
+extern const StaticNameKey TheKey_teamProductionPriorityFailureDecrease = { (NameKeyType)0, "teamProductionPriorityFailureDecrease" };
+extern const StaticNameKey TheKey_teamProductionPrioritySuccessIncrease = { (NameKeyType)0, "teamProductionPrioritySuccessIncrease" };
+extern const StaticNameKey TheKey_teamReinforcementOrigin = { (NameKeyType)0, "teamReinforcementOrigin" };
+extern const StaticNameKey TheKey_teamStartsFull = { (NameKeyType)0, "teamStartsFull" };
+extern const StaticNameKey TheKey_teamTransport = { (NameKeyType)0, "teamTransport" };
+extern const StaticNameKey TheKey_teamTransportsExit = { (NameKeyType)0, "teamTransportsExit" };
+extern const StaticNameKey TheKey_teamTransportsReturn = { (NameKeyType)0, "teamTransportsReturn" };
+extern const StaticNameKey TheKey_teamUnitMaxCount1 = { (NameKeyType)0, "teamUnitMaxCount1" };
+extern const StaticNameKey TheKey_teamUnitMaxCount2 = { (NameKeyType)0, "teamUnitMaxCount2" };
+extern const StaticNameKey TheKey_teamUnitMaxCount3 = { (NameKeyType)0, "teamUnitMaxCount3" };
+extern const StaticNameKey TheKey_teamUnitMaxCount4 = { (NameKeyType)0, "teamUnitMaxCount4" };
+extern const StaticNameKey TheKey_teamUnitMaxCount5 = { (NameKeyType)0, "teamUnitMaxCount5" };
+extern const StaticNameKey TheKey_teamUnitMaxCount6 = { (NameKeyType)0, "teamUnitMaxCount6" };
+extern const StaticNameKey TheKey_teamUnitMaxCount7 = { (NameKeyType)0, "teamUnitMaxCount7" };
+extern const StaticNameKey TheKey_teamUnitMinCount1 = { (NameKeyType)0, "teamUnitMinCount1" };
+extern const StaticNameKey TheKey_teamUnitMinCount2 = { (NameKeyType)0, "teamUnitMinCount2" };
+extern const StaticNameKey TheKey_teamUnitMinCount3 = { (NameKeyType)0, "teamUnitMinCount3" };
+extern const StaticNameKey TheKey_teamUnitMinCount4 = { (NameKeyType)0, "teamUnitMinCount4" };
+extern const StaticNameKey TheKey_teamUnitMinCount5 = { (NameKeyType)0, "teamUnitMinCount5" };
+extern const StaticNameKey TheKey_teamUnitMinCount6 = { (NameKeyType)0, "teamUnitMinCount6" };
+extern const StaticNameKey TheKey_teamUnitMinCount7 = { (NameKeyType)0, "teamUnitMinCount7" };
+extern const StaticNameKey TheKey_teamUnitType1 = { (NameKeyType)0, "teamUnitType1" };
+extern const StaticNameKey TheKey_teamUnitType2 = { (NameKeyType)0, "teamUnitType2" };
+extern const StaticNameKey TheKey_teamUnitType3 = { (NameKeyType)0, "teamUnitType3" };
+extern const StaticNameKey TheKey_teamUnitType4 = { (NameKeyType)0, "teamUnitType4" };
+extern const StaticNameKey TheKey_teamUnitType5 = { (NameKeyType)0, "teamUnitType5" };
+extern const StaticNameKey TheKey_teamUnitType6 = { (NameKeyType)0, "teamUnitType6" };
+extern const StaticNameKey TheKey_teamUnitType7 = { (NameKeyType)0, "teamUnitType7" };
+extern const StaticNameKey TheKey_teamVeterancy = { (NameKeyType)0, "teamVeterancy" };
 TeamTemplateInfo::TeamTemplateInfo(Dict *d) :
 	m_numUnitsInfo(0)
 {
