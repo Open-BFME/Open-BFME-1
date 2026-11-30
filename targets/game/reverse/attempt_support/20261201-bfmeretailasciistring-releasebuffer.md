@@ -98,3 +98,61 @@ workers were mid-batch:
 
 Either route must keep `?releaseBuffer@?$StringBase@D@@AAEXXZ` (0x00887940, the
 matched 134-byte body) as the single owner; do not invent a second body.
+
+## Done: route 1, the class-wide per-TU sweep (squad17, 2026-11-30)
+
+Ten batches, one commit each, all pushed to `origin/master`:
+
+    12 units 0b30f46630   14 units ea984bc3fa (batch 5)
+    14 units a08cc1d6d1   14 units bf56ae2270
+    14 units 42c4254d8a   15 units 551fe3fd58
+    14 units 3b91572236   15 units a827e87f8b
+    14 units 2fc39838c8   17 units 9273c97bc6
+
+Population accounting: the census above lists **151** units (116 `AAE` + 35
+`QAE`), but 8 of them already carried the pragma from the nine-unit pilot, so
+the sweep edited the remaining **143** (141 with the class spelled in-source,
+2 already respelled to the canonical `AsciiString`). Batch 1's SHAs are the
+rebased ones; `git log --grep='Alias ?releaseBuffer@BFMERetailAsciiString'`
+lists them all.
+
+Per batch: the two `#pragma comment(linker, "/alternatename:...")` lines under
+the TU's `// cl:` line (top of file when it has none), one scoped `./build.sh`
+over the whole batch (`Functions: OK`, byte-identical everywhere), then
+`link_check.py` over the same files. In every batch the
+`unresolved ?releaseBuffer@BFMERetailAsciiString@@(AAE|QAE)XXZ` line is
+reported 0 times afterwards; batch 1 also has a real before-run on the same
+files (12 -> 0). Nothing was reworded and no shared file changed.
+
+Traps worth keeping:
+
+- `Path.read_text()`/`write_text()` normalise line endings, and `InGameUI.cpp`
+  has mixed CRLF/LF (3347 CRLF of 8893 lines). The first attempt tripped
+  `eol_guard` ("6696 changed lines, only 2 once CR-at-EOL is ignored"). Insert
+  on **bytes** (`read_bytes`, split/join on `b"\n"`) so a TU keeps its own
+  terminators.
+- A handful of these TUs print `stale ledger pin` notes for cleanup-funclet
+  `$L` labels (`Upgrade.cpp`, `ControlBar.cpp`, `DownloadMenu.cpp`,
+  `ScriptActions.cpp`, several `*ModuleDataDestructorThunk.cpp`). They are
+  pre-existing: building the pristine file at the same HEAD prints the same
+  renumbering notes, and `eh_state_pins.py --source` calls them
+  `stale unique`, never `wrong`. No fix was needed here.
+- Two of the 143 (`Common/GlobalDataConstructor.cpp`,
+  `Common/RTS/TeamPrototypeDestructor.cpp`) had already been respelled to the
+  canonical `AsciiString` by 9c852c8a99 / e13be4c682 after the census, so their
+  alias is inert.
+
+### What is left, and what it needs
+
+Clearing this line does **not** link these units; it removes one of their 2-6
+blockers. In the batch-1 sample (12 units, measured) the next blocker was
+`duplicate ??1BFMERetailAsciiString@@QAE@XZ` in **12 of 12**, alongside
+`?bfme*` stand-ins (`?bfmeStartCW@BfmeHostCW`, `?bfmeStopCW@ParticleSystemManager`,
+`?bfmeFindCA@BfmeMapCA`, ...), `?handle@Gen*`, `?d_*`/`?dup_*` dumps and the
+per-unit `unresolved ??1*Member` names. The dtor duplicate is the shared one:
+`??1BFMERetailAsciiString@@QAE@XZ` is pinned at 0xD828 as an ILT thunk
+(`link14-bfmesharedstring-dtor-20261101.md`), while every TU that writes
+`~BFMERetailAsciiString() { releaseBuffer(); }` in-class emits a real body with
+that name. Three of those 12 units had **only** the dtor duplicate left, so a
+per-TU eviction of the emitted dtor would turn them LINKED -- that is a new
+lever, not part of this sweep, and it must not invent a second body either.
