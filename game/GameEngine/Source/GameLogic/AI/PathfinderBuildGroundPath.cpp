@@ -27,7 +27,7 @@
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
 extern const Real g_rva01075350;
-extern const Real g_bfmeDefaultBU;
+extern Real g_bfmeDefaultBU;
 extern const float g_rva0107533C;
 
 
