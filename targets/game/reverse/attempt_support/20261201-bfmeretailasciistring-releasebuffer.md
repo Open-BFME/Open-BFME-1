@@ -174,3 +174,67 @@ per-unit `unresolved ??1*Member` names. The dtor duplicate is the shared one:
 that name. Three of those 12 units had **only** the dtor duplicate left, so a
 per-TU eviction of the emitted dtor would turn them LINKED -- that is a new
 lever, not part of this sweep, and it must not invent a second body either.
+
+## Follow-up, batch 2: evicting the `??1BFMERetailAsciiString` duplicate (squad17)
+
+Commits `1679958d93` (14 units) and `5b7958756a` (12 units). Owner of
+`??1BFMERetailAsciiString@@QAE@XZ` is
+`GameEngine/Source/Common/CarvedBFMERetailAsciiStringDestructor.cpp` (ledger
+0xD828, 5 B `jmp ??1AsciiString`); it is defined out of class, so it is a
+strong symbol, and every TU with an in-class
+`~BFMERetailAsciiString() { releaseBuffer(); }` emits a same-named COMDAT =>
+`multiply defined`. **26 of the 28** units that were one blocker deep no
+longer emit it; 24 of those now report only LINKED PREVIEW UNKNOWN.
+
+### Rejected shapes (all measured, do not repeat)
+
+| shape | result |
+|---|---|
+| declaration-only / `dllimport` dtor (the `link14` hope) | row fails: "retail calls 0x00887940 …; emitted 0x0000D828" — the call is inlined into already-matched rows and cannot be reworded |
+| rename the stand-in class itself | the row's call then names an unpinned symbol; fixing that needs a 3rd pin on one address = over-claim |
+| `inline` on the carve's definition | unused inline fn is not emitted, so its own row loses its body (1/1 FAIL) |
+
+### The working shape
+
+Leave the carve alone. The stand-in keeps `releaseBuffer()` and its data
+member; the *same* inline body moves one level down into a derived helper
+whose destructor name nothing else defines, and the members / function-locals
+become that helper type:
+
+```cpp
+class BfmeRetStringFoo : public BFMERetailAsciiString { public:
+    BfmeRetStringFoo(const char* s) : BFMERetailAsciiString(s) {}
+    ~BfmeRetStringFoo() { releaseBuffer(); }   // call sites still inline to
+};                                             // ?releaseBuffer (pinned 0x00887940)
+```
+
+Every row stays byte-identical (the dtor is never a matched row in these
+TUs — it is emitted, then collected from another TU), and the TU emits no
+`??1BFMERetailAsciiString`. Helper ctors must be computed from the base body:
+a `const char*` forwarding ctor iff the base declares one, a default ctor iff
+the base declares no ctor at all.
+
+**Helper names must be unique per TU** (`BfmeRetString<TU-stem>`). With one
+shared name, a *non-identical* inline ctor COMDAT collided and the census
+reported `comdat ??0BfmeRetString@@QAE@PBD@Z (first: differs from the first
+copy in link order (no retail address))`.
+
+### Still refusing at scale
+
+* `GameLogic/Object/Behavior/GateProxyBehaviorModuleDataDestructorThunk.cpp`
+  and `GameClient/GlobalLanguageDestructor.cpp` — big array / EH-state
+  sensitive dtors. Moving the body shifts EH state indices (target `1c`, ours
+  `19`) and changes array-destruction loops. Reverted; do not retry the same
+  shape there.
+* `GameLogic/AI/AI_parseSideInfo.cpp` accepts the dtor shape but keeps one
+  *different* blocker: `comdat ??0BFMERetailAsciiString@@QAE@PBD@Z (retail:
+  unproven and differs from the kept copy)` — an inline base-ctor COMDAT from
+  this TU is not byte-equal to the kept copy.
+
+### Next slice
+
+The per-unit `unresolved ??1*Member` stand-ins, then `?bfme*` stand-ins
+(`?bfmeStartCW`, `?bfmeStopCW`, `?bfmeFindCA`), `?handle@Gen*` and the
+`?d_*`/`?dup_*` dumps. Three of the original 12 sampled units had nothing but
+the string dtor left, so the newly-clean ones are worth a fresh link_check to
+see which are now single-blocker.
