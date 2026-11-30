@@ -154,8 +154,16 @@ static const char *s_roomKeys[8] =
 // the PeerThreadClass pointer with one PEER argument, callee-popped.  They are
 // called through their dump symbols, typed as fastcall with the PEER wrapped
 // in a one-word struct so it stays on the stack and ECX carries the owner.
-extern void d_00643bc0();
-extern void d_00643c10();
+// 0x00643BC0 and 0x00643C10 are the bodies DualIndexedDispatchThunk.cpp emits
+// as ?dispatchSix@DualIndexedDispatchThunk@@QAEXPAX@Z and
+// ?dispatch@DualIndexedDispatchThunk@@QAEXPAX@Z (the rows that reproduce them
+// are named after the census's ?d_ placeholders). Naming the emitted symbols
+// here resolves both calls to the same addresses without a second pin: the
+// object-symbol alias already gives each one a single ledger address, and
+// retail's ILT slot for each target contradicts a freshly pinned spelling
+// (ilt_oracle: 55881:32784-32799, 6724:6431-6443), so no pin is added.
+extern "C" void __identifier("?dispatchSix@DualIndexedDispatchThunk@@QAEXPAX@Z")();
+extern "C" void __identifier("?dispatch@DualIndexedDispatchThunk@@QAEXPAX@Z")();
 
 struct DualIndexedPeerArg
 {
@@ -257,8 +265,8 @@ void joinRoomCallback(PEER peer, PEERBool success, PEERJoinResult result,
 	if (success)
 	{
 		DualIndexedPeerArg arg = { peer };
-		reinterpret_cast<DualIndexedDispatchCall>(d_00643bc0)(t, arg);
-		reinterpret_cast<DualIndexedDispatchCall>(d_00643c10)(t, arg);
+		reinterpret_cast<DualIndexedDispatchCall>(&__identifier("?dispatchSix@DualIndexedDispatchThunk@@QAEXPAX@Z"))(t, arg);
+		reinterpret_cast<DualIndexedDispatchCall>(&__identifier("?dispatch@DualIndexedDispatchThunk@@QAEXPAX@Z"))(t, arg);
 		peerGetRoomKeysA(peer, roomType, "*", 8, s_roomKeys,
 			(void *)getRoomKeysCallback, t, PEERFalse);
 	}
