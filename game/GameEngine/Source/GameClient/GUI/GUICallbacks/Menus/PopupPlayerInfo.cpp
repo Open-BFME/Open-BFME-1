@@ -143,13 +143,13 @@ private:
 // window ids ------------------------------------------------------------------------------
 static NameKeyType parentID = NAMEKEY_INVALID;
 static NameKeyType listboxInfoID = NAMEKEY_INVALID;
-static NameKeyType buttonCloseID = NAMEKEY_INVALID;
+NameKeyType buttonCloseID = NAMEKEY_INVALID;
 static NameKeyType buttonBuddiesID = NAMEKEY_INVALID;
 //static NameKeyType buttonOptionsID = NAMEKEY_INVALID;
-static NameKeyType buttonSetLocaleID = NAMEKEY_INVALID;
-static NameKeyType buttonDeleteAccountID = NAMEKEY_INVALID;
-static NameKeyType checkBoxAsianFontID = NAMEKEY_INVALID;
-static NameKeyType checkBoxNonAsianFontID = NAMEKEY_INVALID;
+NameKeyType buttonSetLocaleID = NAMEKEY_INVALID;
+NameKeyType buttonDeleteAccountID = NAMEKEY_INVALID;
+NameKeyType checkBoxAsianFontID = NAMEKEY_INVALID;
+NameKeyType checkBoxNonAsianFontID = NAMEKEY_INVALID;
 
 // Window Pointers ------------------------------------------------------------------------
 static GameWindow *parent = NULL;
