@@ -270,7 +270,7 @@ extern GameSpyInfoInterface *TheGameSpyInfo;
 extern GameSpyConfigInterface *TheGameSpyConfig;
 extern GameWindowManager *TheWindowManager;
 extern Color GameSpyColor[];
-static GameWindow *listboxLobbyPlayers;
+extern GameWindow *listboxLobbyPlayers;
 
 inline GameSpyInfoInterface *gameSpyInfoView()
 {

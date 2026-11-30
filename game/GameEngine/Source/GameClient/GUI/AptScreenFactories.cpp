@@ -1807,7 +1807,7 @@ static const Image *quickMatchSelectedImage = 0;
 static const Image *quickMatchUnselectedImage = 0;
 extern Int quickMatchMaxPingEntries;
 static Int quickMatchMaxPoints = 100;
-static Int quickMatchMinPoints = 0;
+Int quickMatchMinPoints = 0;
 
 void GadgetStaticTextSetText( GameWindow *window, UnicodeString text );
 void GadgetListBoxReset( GameWindow *listBox );
