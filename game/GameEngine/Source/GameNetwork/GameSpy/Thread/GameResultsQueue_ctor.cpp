@@ -12,7 +12,12 @@ class SubsystemInterface
 {
 public:
 	SubsystemInterface();
-	virtual ~SubsystemInterface() {}
+	// Declared, not defined: retail's ??1SubsystemInterface@@UAE@XZ is a
+	// 14-byte body owned by Common/System/SubsystemInterface.cpp (row
+	// 0x009A1A40).  An inline empty body here emitted a second 5-byte
+	// definition under the same name (link census dup_one_wrong lists this
+	// object as the WRONG definer), so this TU only names it for its vtable.
+	virtual ~SubsystemInterface();
 
 private:
 	int m_name;

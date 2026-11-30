@@ -467,7 +467,11 @@ public: \
 #endif 
 #include "GameLogic/Module/PropagandaTowerBehavior.h"
 #include "GameLogic/Module/BunkerBusterBehavior.h"
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/FireWeaponWhenDamagedBehavior.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #include "GameLogic/Module/FireWeaponWhenDeadBehavior.h"
 #include "GameLogic/Module/GenerateMinefieldBehavior.h"
 #include "GameLogic/Module/ParkingPlaceBehavior.h"
@@ -500,11 +504,19 @@ public: \
 // logic update includes
 #include "GameLogic/Module/AIUpdate.h"
 #include "GameLogic/Module/AnimationSteeringUpdate.h"
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/AssistedTargetingUpdate.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #include "GameLogic/Module/BaseRegenerateUpdate.h"
 #include "GameLogic/Module/BoneFXUpdate.h"
 #include "GameLogic/Module/ChinookAIUpdate.h"
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/DefaultProductionExitUpdate.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #include "GameLogic/Module/DeletionUpdate.h"
 #include "GameLogic/Module/SmartBombTargetHomingUpdate.h"
 #include "GameLogic/Module/DeliverPayloadAIUpdate.h"
@@ -520,7 +532,11 @@ public: \
 #include "GameLogic/Module/TensileFormationUpdate.h"
 #include "GameLogic/Module/HackInternetAIUpdate.h"
 #include "GameLogic/Module/DeployStyleAIUpdate.h"
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/AssaultTransportAIUpdate.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #include "GameLogic/Module/HeightDieUpdate.h"
 #include "GameLogic/Module/HordeUpdate.h"
 #include "GameLogic/Module/JetAIUpdate.h"
@@ -541,7 +557,11 @@ public: \
 #define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/LifetimeUpdate.h"
 #pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/RadiusDecalUpdate.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #include "GameLogic/Module/AutoDepositUpdate.h"
 #include "GameLogic/Module/MissileAIUpdate.h"
 #include "GameLogic/Module/NeutronMissileUpdate.h"
@@ -553,7 +573,11 @@ public: \
 #include "GameLogic/Module/ProductionUpdate.h"
 #include "GameLogic/Module/ProjectileStreamUpdate.h"
 #include "GameLogic/Module/ProneUpdate.h"
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/QueueProductionExitUpdate.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #include "GameLogic/Module/RadarUpdate.h"
 #include "GameLogic/Module/RepairDockUpdate.h"
 #ifdef ALLOW_SURRENDER
@@ -562,12 +586,20 @@ public: \
 #include "GameLogic/Module/RailedTransportDockUpdate.h"
 #include "GameLogic/Module/RailedTransportAIUpdate.h"
 #include "GameLogic/Module/RailroadGuideAIUpdate.h"
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/SlavedUpdate.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #include "GameLogic/Module/MobMemberSlavedUpdate.h"
 #include "GameLogic/Module/SpecialAbilityUpdate.h"
 #include "GameLogic/Module/MissileLauncherBuildingUpdate.h"
 #include "GameLogic/Module/StealthDetectorUpdate.h"
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/StealthUpdate.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #include "GameLogic/Module/SpawnPointProductionExitUpdate.h"
 #include "GameLogic/Module/SpawnBehavior.h"
 #include "GameLogic/Module/SpyVisionUpdate.h"
@@ -597,11 +629,23 @@ public: \
 #include "GameLogic/Module/GrantScienceUpgrade.h"
 #include "GameLogic/Module/PassengersFireUpgrade.h"
 #include "GameLogic/Module/LocomotorSetUpgrade.h"
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/ObjectCreationUpgrade.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/RadarUpgrade.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #include "GameLogic/Module/PowerPlantUpgrade.h"
 #include "GameLogic/Module/ReplaceObjectUpgrade.h"
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/ModelConditionUpgrade.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #include "GameLogic/Module/StatusBitsUpgrade.h"
 #include "GameLogic/Module/SubObjectsUpgrade.h"
 #include "GameLogic/Module/StealthUpgrade.h"
@@ -639,7 +683,11 @@ public: \
 #include "GameLogic/Module/TransitionDamageFX.h"
 
 // collide includes
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/FireWeaponCollide.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #pragma push_macro("MAKE_STANDARD_MODULE_MACRO")
 #undef MAKE_STANDARD_MODULE_MACRO
 #define MAKE_STANDARD_MODULE_MACRO( cls ) BFME_DECLARED_MODULE_MACRO( cls )
@@ -649,7 +697,11 @@ public: \
 #include "GameLogic/Module/ConvertToCarBombCrateCollide.h"
 #include "GameLogic/Module/ConvertToHijackedVehicleCrateCollide.h"
 #include "GameLogic/Module/HealCrateCollide.h"
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/MoneyCrateCollide.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #include "GameLogic/Module/SabotageCommandCenterCrateCollide.h"
 #include "GameLogic/Module/SabotageFakeBuildingCrateCollide.h"
 #include "GameLogic/Module/SabotageInternetCenterCrateCollide.h"
@@ -668,7 +720,11 @@ public: \
 	MEMORY_POOL_GLUE_WITHOUT_GCMP(ARGCLASS) \
 	GCMP_FIND(ARGCLASS, ARGPOOLNAME)
 
+#pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
+#undef MAKE_STANDARD_MODULE_DATA_MACRO_ABC
+#define MAKE_STANDARD_MODULE_DATA_MACRO_ABC( cls, clsmd ) BFME_DECLARED_MODULE_DATA_MACRO( cls, clsmd )
 #include "GameLogic/Module/VeterancyCrateCollide.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 
 // BFME: every module pool is a central pre-created lookup (findMemoryPool,
 // 1 arg) - keep the shim default (GCMP_FIND) for all remaining headers.
