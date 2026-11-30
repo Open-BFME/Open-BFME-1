@@ -6,7 +6,7 @@
 
 class AIAttackSquadState
 {
-protected:
+public:
 	virtual ~AIAttackSquadState();
 private:
 	friend void forceAIAttackSquadStateDeletingDestructor();

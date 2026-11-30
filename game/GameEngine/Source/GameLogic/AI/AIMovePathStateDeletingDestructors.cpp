@@ -14,7 +14,7 @@ private:
 
 class AIAttackFollowWaypointPathState
 {
-protected:
+public:
 	virtual ~AIAttackFollowWaypointPathState();
 private:
 	friend void forceAIAttackFollowWaypointPathStateDeletingDestructor();

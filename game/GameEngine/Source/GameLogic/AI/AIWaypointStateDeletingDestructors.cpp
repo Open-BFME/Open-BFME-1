@@ -14,7 +14,7 @@ private:
 
 class AIWanderInPlaceState
 {
-protected:
+public:
 	virtual ~AIWanderInPlaceState();
 private:
 	friend void forceAIWanderInPlaceStateDeletingDestructor();

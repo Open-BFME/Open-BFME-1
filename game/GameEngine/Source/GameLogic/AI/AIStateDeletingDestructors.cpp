@@ -14,7 +14,7 @@ private:
 
 class AIWaitState
 {
-protected:
+public:
 	virtual ~AIWaitState();
 private:
 	friend void forceAIWaitStateDeletingDestructor();

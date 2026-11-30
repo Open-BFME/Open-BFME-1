@@ -6,7 +6,7 @@
 
 class AITunnelNetworkGuardState
 {
-protected:
+public:
 	virtual ~AITunnelNetworkGuardState();
 private:
 	friend void forceAITunnelNetworkGuardStateDeletingDestructor();
@@ -14,7 +14,7 @@ private:
 
 class AIAttackAreaState
 {
-protected:
+public:
 	virtual ~AIAttackAreaState();
 private:
 	friend void forceAIAttackAreaStateDeletingDestructor();

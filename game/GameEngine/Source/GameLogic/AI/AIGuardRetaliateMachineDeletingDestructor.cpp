@@ -7,7 +7,7 @@
 
 class AIGuardRetaliateMachine
 {
-protected:
+public:
 	virtual ~AIGuardRetaliateMachine();
 
 private:
