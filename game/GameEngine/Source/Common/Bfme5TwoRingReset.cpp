@@ -1,4 +1,4 @@
-extern int g_bfmeRingReset;
+int g_bfmeRingReset;
 bool bfmeRingReady(void);
 void bfmeRingPrepare(void);
 

@@ -124,7 +124,7 @@ extern BfmeAptScreenOnlineChat *TheBfmeOnlineChat;
 extern GameWindowManager *TheWindowManager;
 class GameSpyInfoInterface;
 extern GameSpyInfoInterface *TheGameSpyInfo;
-extern void *g_obj12F49F4;
+void *g_obj12F49F4;
 
 // Layout witnessed by OnlineChatListButtons.cpp, which writes the same list
 // mode at +0xA4.

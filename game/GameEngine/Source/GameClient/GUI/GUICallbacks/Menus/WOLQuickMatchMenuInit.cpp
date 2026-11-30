@@ -637,7 +637,7 @@ extern InGameUI *TheInGameUI;
 // The init statics.  0x012F4800 and 0x012F4801 carry recorded names; the
 // other two (isInInit, raiseMessageBoxes in Zero Hour) are address-named.
 extern volatile bool isShuttingDown;
-extern unsigned char g_012F4801;
+unsigned char g_012F4801;
 extern const char *g_Va012F4804;
 extern bool g_Va012F4808;
 extern bool g_Va012F4809;

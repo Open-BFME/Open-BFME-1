@@ -247,7 +247,7 @@ extern Display *TheDisplay;
 class BfmeAptScreenQuitMenu;
 extern BfmeAptScreenQuitMenu *g_obj12F4B40;
 extern InGameUI *TheInGameUI;
-extern int g_Va012F49B0;
+int g_Va012F49B0;
 extern GameLogic *TheGameLogic;
 extern ScriptEngine *TheScriptEngine;
 extern GameWindowTransitionsHandler *TheTransitionHandler;
