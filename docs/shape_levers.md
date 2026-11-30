@@ -4622,3 +4622,36 @@ because there retail's copy is the 11-byte vptr-store body this TU must itself
 emit; the decision rule is always "does retail's body live in another TU or in
 this one".
 
+
+## A FieldParse token slot verifies only if its literal is pinned, and the common tokens are already pinned elsewhere (2026-11-30)
+
+`add_data_match` on a table whose token string is new to the ledger fails one
+symbol at a time and names it:
+
+```
++0x10: ??_C@_04PNFIKAAD@Icon?$AA@ has no retail address in the ledgers
+```
+
+Two rules decide the fix.  First, count the literal's standalone occurrences in
+the retail image (`(?<![A-Za-z0-9_])TEXT\x00`, so `Icon` does not match
+`IconSize`).  Exactly one occurrence means the pin is unambiguous: the slot's own
+token VA, minus the 0x400000 image base, is the pin address (pins are RVAs,
+slots are VAs).  `Icon` occurs once in the whole image, at VA 0x010ECFAC.
+
+Second, if the complaint names a *common* token, do not pin it blind -- look in
+`symbols.csv` first.  Earlier tables of this wave already pinned exactly those
+literals, and their addresses are the addresses this table's slots hold, which
+is itself positive evidence that the owner being claimed is the right one:
+`Name` -> 0x0109C094, `Position` -> 0x01075380, `Faction` -> 0x0109C1BC (all for
+the LivingWorld army move-to-block record at 0x010ECFF0).  Only genuinely new,
+single-occurrence literals need a row.
+
+The mangling has two spellings and the parser has to accept both:
+`??_C@_06NMEBMDIN@Banner?$AA@` (hash fused into the length token) and
+`??_C@_0BB@LFCCOEPB@PlayerControlled?$AA@` (separate 8-char hash field).  Split
+at `@` and match the candidate against the table's own token strings.
+
+Because the tool stops at the first missing symbol, drive it in a loop: run it,
+parse the symbol, look up that token's slot in the table, append the pin, rerun.
+Four pins took 0x010ECFF0 from refusal to `192 B at 0x010ECFF0 equal to retail,
+22 relocation(s) on target`.
