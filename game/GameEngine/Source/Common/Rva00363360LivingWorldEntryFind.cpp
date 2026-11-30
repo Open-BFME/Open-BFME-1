@@ -39,6 +39,13 @@ inline int StringBase<char>::compare(const char *b, int nb) const
 class BfmeSharedString : private AsciiString
 {
 public:
+    // Declaration only, never defined: retail ICF-folds this destructor onto
+    // ?releaseBuffer@?$StringBase@D@@AAEXXZ (0x00887940), so the scope exit in
+    // findByField10 must resolve to that pinned body. An implicit (or inline)
+    // destructor emits a 5-byte ??1BfmeSharedString COMDAT that the census charges
+    // as a wrong copy of a name retail has no separate body for; leaving the
+    // member declared makes the call an alias of the pinned releaseBuffer.
+    ~BfmeSharedString();
     int compare(const BfmeSharedString &other) const
     {
         return StringBase<char>::compare(other);
