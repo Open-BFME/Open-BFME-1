@@ -218,7 +218,8 @@ public:
 
 // Retail 0x012F415C: use the existing data owner; retain the local pointee view.
 extern class GameWindow *parent;
-extern Bool Rva012F4180;
+// Retail 0x012F4180: read-only in this build; the cell itself is a zero dword.
+Bool Rva012F4180 = false;
 Int Rva012F4134 = 0;
 extern NameKeyGenerator* TheNameKeyGenerator;
 extern GameInfo* TheGameInfo;
