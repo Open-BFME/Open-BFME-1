@@ -19,7 +19,7 @@ public:
 class Script : public BfmeBaseVUQ
 {
 public:
-	~Script();
+	virtual ~Script();
 	AsciiString m_bfme04;
 	AsciiString m_bfme08;
 	AsciiString m_bfme0c;

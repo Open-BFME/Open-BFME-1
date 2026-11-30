@@ -44,8 +44,8 @@ class CommandSet : public BfmeBaseVUJ
 public:
 	friend void forceCommandSetCompleteDestructor();
 
-protected:
 	virtual ~CommandSet();
+protected:
 	BfmeStrVUJ m_bfme0c;
 };
 

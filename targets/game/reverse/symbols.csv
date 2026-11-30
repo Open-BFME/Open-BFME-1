@@ -5098,7 +5098,7 @@ name,address,notes
 ??1CombineHordeSpecialPowerModuleData@@UAE@XZ,0x0000B37F,public complete destructor ILT called by scalar wrapper 0x002598D0; exact constructor 0x002598A0 installs dedicated vtable 0x010B3EC8
 ??1CommandButton@@MAE@XZ,0x0001AE1A,exact constructor 0x0049BBF0 and dedicated vtable 0x010FB5DC establish the protected complete destructor called by wrapper 0x0049C560
 ??1CommandButtonHuntUpdate@@UAE@XZ,0x0001C44A,CommandButtonHuntUpdate complete destructor ILT; exact constructor/vtable and the 116-byte complete body at 0x0028AC90 establish the class identity for wrapper 0x0028AD70
-??1CommandSet@@MAE@XZ,0x0000EA39,CommandSet protected complete-destructor ILT; scalar wrapper at 0x0049C8D0 calls this retail route
+??1CommandSet@@UAE@XZ,0x0000EA39,CommandSet protected complete-destructor ILT; scalar wrapper at 0x0049C8D0 calls this retail route;ilt-verified=T7-public-complete-dtor(efp=oracle)
 ??1CommandSetUpgrade@@MAE@XZ,0x0000433B,vtable 0x00CCC444 slots name CommandSetUpgrade; protected complete destructor called by wrapper 0x002D42A0
 ??1CommandSetUpgradeModuleDataBase@@UAE@XZ,0x0001B97D,Open-BFME5 base dtor pin
 ??1CommandSetUpgradeModuleDataMemberA@@QAE@XZ,0x0001B97D,Open-BFME5 pin
@@ -9687,7 +9687,7 @@ name,address,notes
 ??1ScoreScaleUpTransition@@MAE@XZ,0x00023C2C,vtable 0x00D0CB30 slots name ScoreScaleUpTransition; protected complete destructor called by wrapper 0x0059F600
 ??1ScreenMapperClass@@UAE@XZ,0x00922750,constructor 0x00922680 installs vtable 0x0113C0D0 whose slot 1 (+4) is deleting wrapper 0x00922730; that wrapper directly calls this scalar body
 ??1ScreenshotAsciiString@@QAE@XZ,0x00887940,W3DDisplay screenshot path temporary cleanup
-??1Script@@MAE@XZ,0x0003F94F,exact constructor 0x00352BA0 and dedicated vtable 0x00CE858C establish the protected complete destructor called by wrapper 0x00355C60
+??1Script@@UAE@XZ,0x0003F94F,exact constructor 0x00352BA0 and dedicated vtable 0x00CE858C establish the protected complete destructor called by wrapper 0x00355C60;ilt-verified=T7-public-complete-dtor(efp=oracle)
 ??1ScriptAction@@UAE@XZ,0x0003492D,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x00354330
 ??1ScriptActions@@UAE@XZ,0x00013E9E,ILT for the ScriptActions destructor body at 0x002F1B80
 ??1SegLineRendererClass@@QAE@XZ,0x00960030,derived from ~ParticleBufferClass call site
@@ -12562,7 +12562,7 @@ name,address,notes
 ??_GCloudBreakSpecialPower@@MAEPAXI@Z,0x00009D54,primary class vtable slot zero ILT to 0x00259130
 ??_GCombineHordeSpecialPower@@MAEPAXI@Z,0x000086D9,primary class vtable slot zero ILT to 0x00259870
 ??_GCommandButtonHuntUpdate@@UAEPAXI@Z,0x0000EF2A,constructor-installed vtable 0x010BD004 slot zero routes through this ILT to scalar wrapper 0x0028AD70
-??_GCommandSet@@MAEPAXI@Z,0x00021166,CommandSet vtable 0x010FB7C0 slot-zero ILT; retail thunk routes to scalar wrapper 0x0049C8D0
+??_GCommandSet@@UAEPAXI@Z,0x00021166,CommandSet vtable 0x010FB7C0 slot-zero ILT; retail thunk routes to scalar wrapper 0x0049C8D0;ilt-verified=T7-follows-public-complete-dtor
 ??_GCommandSetUpgrade@@MAEPAXI@Z,0x0003E12B,vtable 0x00CCC444 slot zero routes through this ILT to scalar wrapper 0x002D42A0
 ??_GContinueState@@MAEPAXI@Z,0x0000D79C,dedicated vtable 0x010979B8 slot zero routes through this ILT to scalar wrapper 0x0017F290
 ??_GCostModifierUpgrade@@UAEPAXI@Z,0x00049CD8,unique primary vtable 0x010CC5AC slot zero routes through this ILT to scalar wrapper 0x002D46A0; object-symbol=??_GGen_dtor_002d46a0@@UAEPAXI@Z
@@ -91991,3 +91991,4 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ??_C@_06BNACHMMA@Severe?$AA@,0x00CE8020,retail Surfaces VA 0x010E8020 slot 6 pointer target; the compiler literal Severe the table TU emits is byte-equal to that address
 ??_C@_0N@CEJGIADB@Cine_Extreme?$AA@,0x00CE8010,retail Surfaces VA 0x010E8010 slot 7 pointer target; the compiler literal Cine_Extreme the table TU emits is byte-equal to that address
 ??_C@_0M@DJNEMIFO@Cine_Insane?$AA@,0x00CE8000,retail Surfaces VA 0x010E8000 slot 8 pointer target; the compiler literal Cine_Insane the table TU emits is byte-equal to that address
+??1Script@@MAE@XZ,0x0003F94F,additive: retail call target of the red row ??_GScript@@MAEPAXI@Z
