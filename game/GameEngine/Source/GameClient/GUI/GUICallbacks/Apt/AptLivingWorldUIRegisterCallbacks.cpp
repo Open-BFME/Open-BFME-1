@@ -1,5 +1,7 @@
 // ?registerAptLivingWorldUICallbacks@@YAXXZ
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 //
 // Retail 0x0051AB40, 805 B, SEH frame. Registers the Living-World Apt
 // screen's callbacks with WindowManager, twin of the simpler

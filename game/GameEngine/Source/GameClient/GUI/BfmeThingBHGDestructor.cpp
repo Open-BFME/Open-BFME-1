@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME7: the destructor at 0x0051D4A0 (145 B) of BfmeThingBHG, derived
 // from _bfme_AptGameWindow (Rva00465430AptGameWindowDestructor.cpp): the own
 // and second-base vtables are re-installed at +0 (0x11061C4) and +0x218
