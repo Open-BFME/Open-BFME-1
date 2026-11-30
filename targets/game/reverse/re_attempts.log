@@ -74149,3 +74149,19 @@ uw_00c018a0	0x00C018A0	11	blocked	Deferred early-forward group: Original declara
 ?g_bfmeSlot15VA@@3HA	0x0130BCE4	4	landed	blocked=initializer-mismatch: add_data_match reports 'initializer differs from retail at +0x0' although retail 0x0130BCE4 holds 0x78 and the source literal is 120; left extern, claim released; model=deepseek-v4-1-flash t=9
 ?g_bfmeSlot15VA@@3HA	0x0130BCE4	4	void	retract the earlier landed row: the gate refused the initializer model=deepseek-v4-1-flash
 ?g_bfmeSlot15VA@@3HA	0x0130BCE4	4	blocked	add_data_match reports 'initializer differs from retail at +0x0' although retail 0x0130BCE4 holds 0x78 and the source literal is 120; left extern, claim released; model=deepseek-v4-1-flash t=9
+?BfmeSavedClientFrame@@3HA	0x012ED508	4	landed	correction: the landed row is in 6037aca60f (rebased from 8aee915972); retail 0, dir32 name->VA, extern in GameEngine_execute.cpp; model=deepseek-v4-1-flash t=4
+?DX8Wrapper_IsWindowed@@3_NA	0x012D6DAC	1	landed	correction: the landed row is in 6037aca60f (rebased from 8aee915972); retail 01; model=deepseek-v4-1-flash t=6
+?g_Va012D6DB0@@3HA	0x012D6DB0	4	landed	landed in 7479fd52d8; retail ffffffff = -1, returned unmodified by GlobalDwordGetters; model=deepseek-v4-1-flash t=6
+?Rva012D6DFCShaderDirty@@3_NA	0x012D6DFC	1	landed	landed in 7479fd52d8; retail 01, BaseHeightMap_renderShoreLines.asm EXTERNs the BYTE; model=deepseek-v4-1-flash t=6
+?TimedOperationInputLocked@@3HA	0x012ED530	4	landed	landed in 7479fd52d8; retail 0, compared against inputLocked by the frame pacer; model=deepseek-v4-1-flash t=5
+?LANSocketErrorDetected@@3_NA	0x012F3D4B	1	landed	landed in 7479fd52d8; retail 00, latched on transport failure; model=deepseek-v4-1-flash t=5
+?g_bannerAptCallbacksRegistered@@3_NA	0x012F495A	1	landed	landed in 7479fd52d8; retail 00, one-time registration gate; model=deepseek-v4-1-flash t=5
+?g_bfmeDescriptor5C0600@@3HA	0x012F7F34	4	landed	landed in 7479fd52d8; retail 0, filled by bfmeRegisterC0600(&x,5); model=deepseek-v4-1-flash t=5
+?rva0050BA40_lastNumPlayersOnline@@3HA	0x012F48C0	4	landed	landed in 7479fd52d8; retail 0 last-num-players cache; model=deepseek-v4-1-flash t=5
+?g_networkTimingOverruns@@3HA	0x012F7724	4	landed	landed in 7479fd52d8; retail 0, counted and reset by Network_update; model=deepseek-v4-1-flash t=5
+?Glo012F4C62@@3_NA	0x012F4C62	1	landed	landed in 7479fd52d8; retail 00, one-time mouse-init latch; model=deepseek-v4-1-flash t=5
+?g_Va012ED614@@3HA	0x012ED614	4	landed	landed in 6315e3f170; retail 0, returned unmodified by GlobalDwordGetters; model=deepseek-v4-1-flash t=5
+?buttonQuitID@@3HA	0x012F39C0	4	landed	landed in 6315e3f170; retail 0, the unit's own extern comment pins the address; model=deepseek-v4-1-flash t=5
+?g_i24@@3HA	0x012F11B0	4	landed	landed in 6315e3f170; retail 0, copied into the object at +0x24; model=deepseek-v4-1-flash t=5
+?g_bfmeDescriptor3C0600@@3HA	0x012BA450	4	landed	landed in 6315e3f170; retail 0, filled by bfmeRegisterC0600(&x,3); model=deepseek-v4-1-flash t=5
+?g_bfmeDescriptor8C0600@@3HA	0x012F7F28	4	landed	landed in 6315e3f170; retail 0, filled by bfmeRegisterC0600(&x,8); model=deepseek-v4-1-flash t=5
