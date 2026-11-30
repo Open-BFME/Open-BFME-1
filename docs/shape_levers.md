@@ -4467,3 +4467,33 @@ constructors and free functions that do not depend on inlining). Measured on
 Do not drop `/Ob0` blindly: it is often on the `// cl:` line because a specific
 body's shape needs it, so re-run the scoped gate on the TU and re-check the
 copy's verdict.
+
+## An inlined accessor's spelling moves an unrelated temporary's register (2026-11-30)
+
+Retail 0x00391C40 (2,323 bytes, `GameLogic::DoXfer`) walks the control-bar `hash_map` with an inlined STLport `_Hashtable_iterator::_M_skip_to_next`. Retail keeps the bucket `_M_start` temporary in EAX, so the spilled key is reloaded after the `sub`. The bank put it in ECX, leaving 10 diffs. Thirty-odd logged attempts on the loop itself did not move it.
+
+Measured with VC7.1 (`/DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB`). The only change was the unit's explicit `StringBase<char>::str()` specialization, which the body inlines elsewhere:
+
+| `str()` spelling | `str` bytes | Walk register | Result |
+|---|---|---|---|
+| `text = peek(); if (!m_data) text = &TheNullChr; return text;` | retail's | ECX | 10 diffs |
+| `if (m_data) return peek(); return &TheNullChr;` | retail's (identical) | EAX | **EXACT** |
+
+Isolation method:
+1. A retail scan found a matched sibling, the for_each body 0x00462540, that reloads a spilled key the way retail does here.
+2. A mini copy of the loop compiled inside that sibling's unit reproduced retail. The same copy in the bank's unit did not.
+3. Swapping only the `str()` spelling between the two units moved the register.
+
+Observed effect: the accessor's own bytes are identical either way, but its IL shape changes the allocator's state for an unrelated block of the same function. Hypothesis, not measured further: the if-converted form leaves a different live range or temporary numbering behind it.
+
+Signature: a register-phase residue that survives every rewrite of the block itself. Try the spellings of inline helpers the function uses elsewhere, and A/B the block inside a matched sibling unit to see whether the unit's context is the cause.
+
+Source: `targets/game/reverse/attempts/0x00391c40.cpp` (banked exact; landing blocked on a pin, `targets/game/reverse/attempt_support/20261130-00391c40-doxfer-begin-pin.md`).
+
+## Native `OVERRIDE<ThingTemplate>` reads fix callee-saved register assignment (2026-11-30)
+
+Retail 0x00390400 (439 bytes, `GameLogic::xferObjectTOC`) keeps constant 1 in EBX, `this` in EBP and the zero/loop pointer in EDI. The bank read each object's template with a hand-written override walk against a declared-only `Overridable::getFinalOverride`. It got `this` in EBX and zero in EBP, with 440/442 bytes and 308 diffs.
+
+Lever: read the template the Zero Hour way. Use `Thing::getTemplate()` returning the native `OVERRIDE<ThingTemplate>`, with `Overridable::getFinalOverride` defined inline and recursive in the unit, as Zero Hour's `Override.h` does. The instruction shape stays the same, but the three callee-saved registers take retail's assignment. Measured result: EXACT at 439/439 under VC7.1 `/O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB`.
+
+Source: `game/GameEngine/Source/GameLogic/System/GameLogicObjectTOCXfer.cpp` (landed 2026-11-30).
