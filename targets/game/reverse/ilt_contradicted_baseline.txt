@@ -2367,8 +2367,6 @@ functions	0x0026CD20	?doSpecialPowerAtObject@WeaponChangeSpecialPowerModule@@UAE
 functions	0x0026CE40	??0WeaponChangeSpecialPowerModuleModuleData@@QAE@XZ
 functions	0x0026CEE0	??_GWeaponChangeSpecialPowerModuleModuleData@@UAEPAXI@Z
 functions	0x0026CF10	??1WeaponChangeSpecialPowerModuleModuleData@@UAE@XZ
-functions	0x0026D320	??1WeaponFireSpecialAbilityUpdate@@UAE@XZ
-functions	0x0026D490	??_GWeaponFireSpecialAbilityUpdate@@UAEPAXI@Z
 functions	0x0026D550	?xfer@WeaponFireSpecialAbilityUpdate@@QAEXPAVXfer@@@Z
 functions	0x0026D8A0	?setAbilityBits@SpecialAbilityUpdate@@QAEXXZ
 functions	0x0026D950	?clearAbilityBits@SpecialAbilityUpdate@@QAEX_N0@Z
@@ -2620,10 +2618,6 @@ functions	0x002A5990	?getNumSkirmishSides@SidesList@@QAEHXZ
 functions	0x002A5DE0	?iniParseAnimAndDuration@SpecialAbilityUpdateModule@@SAXPAVINI@@PAX1PBX@Z
 functions	0x002A6520	?getClassMemoryPool@SpecialAbilityUpdate@@CAPAVMemoryPool@@XZ
 functions	0x002A65C0	?isWithinAbilityAbortRange@SpecialAbilityUpdate@@QAE_NXZ
-functions	0x002A68F0	?validateSpecialObjects@SpecialAbilityUpdate@@QAEXXZ
-functions	0x002A7010	?initLaser@SpecialAbilityUpdate@@QAE_NPAVObject@@0@Z
-functions	0x002A7540	?createSpecialObject@SpecialAbilityUpdate@@QAEPAVObject@@XZ
-functions	0x002A7670	?endPreparation@SpecialAbilityUpdate@@QAEXXZ
 functions	0x002A79B0	?isWithinStartAbilityRange@SpecialAbilityUpdate@@QAEEXZ
 functions	0x002A7F40	?aiFacePosition@AICommandInterface@@QAEXPBUCoord3D@@W4CommandSourceType@@@Z
 functions	0x002A8060	?aiMoveToObject@AICommandInterface@@QAEXPAVObject@@W4CommandSourceType@@@Z
@@ -2631,7 +2625,6 @@ functions	0x002A8940	?startPacking@SpecialAbilityUpdate@@QAEX_N@Z
 functions	0x002A8CE0	?startUnpacking@SpecialAbilityUpdate@@QAEXXZ
 functions	0x002A9420	?startPreparation@SpecialAbilityUpdate@@QAEXXZ
 functions	0x002A9850	??1WeaponSetSpecialAbilityUpdate@@UAE@XZ
-functions	0x002AA850	?startFacing@SpecialAbilityUpdate@@QAEXXZ
 functions	0x002AA910	??1LevelGrantSpecialPower@@MAE@XZ
 functions	0x002AA910	??1SpecialAbilityUpdate@@UAE@XZ
 functions	0x002AAEC0	??_GSpecialAbilityUpdate@@UAEPAXI@Z
@@ -4522,7 +4515,6 @@ functions	0x006718A0	?send@NATSendMangledPortShim@@QAEXGPAVGameSlot@@@Z
 functions	0x00673E20	??1NetWrapperCommandMsg@@MAE@XZ
 functions	0x006742A0	?Set_Vertex_Index_Range@DX8PolygonRendererClass@@QAEXII@Z
 functions	0x00674670	??_GNetWrapperCommandMsg@@MAEPAXI@Z
-functions	0x00675120	??1NetDisconnectChatCommandMsg@@MAE@XZ
 functions	0x00675180	?setText@NetDisconnectChatCommandMsg@@QAEXV?$StringBase@G@@@Z
 functions	0x006751E0	?getText@NetDisconnectChatCommandMsg@@QAE?AV?$StringBase@G@@XZ
 functions	0x00675250	??1NetChatCommandMsg@@MAE@XZ
@@ -4530,13 +4522,9 @@ functions	0x006752B0	?setText@NetChatCommandMsg@@QAEXV?$StringBase@G@@@Z
 functions	0x00675310	?getText@NetChatCommandMsg@@QAE?AV?$StringBase@G@@XZ
 functions	0x00675450	?getRealFilename@NetFileCommandMsg@@QAE?AV?$StringBase@D@@XZ
 functions	0x00675480	?setRealFilename@NetFileCommandMsg@@QAEXV?$StringBase@D@@@Z
-functions	0x006755B0	??1NetFileAnnounceCommandMsg@@MAE@XZ
 functions	0x00675610	?getRealFilename@NetFileAnnounceCommandMsg@@QAE?AV?$StringBase@D@@XZ
 functions	0x00675640	?setRealFilename@NetFileAnnounceCommandMsg@@QAEXV?$StringBase@D@@@Z
-functions	0x00676120	??_GNetDisconnectChatCommandMsg@@MAEPAXI@Z
 functions	0x00676150	??_GNetChatCommandMsg@@MAEPAXI@Z
-functions	0x00676180	??_GNetFileCommandMsg@@MAEPAXI@Z
-functions	0x006761B0	??_GNetFileAnnounceCommandMsg@@MAEPAXI@Z
 functions	0x00676420	??1NetCommandWrapperListNode@@MAE@XZ
 functions	0x00676570	??1NetCommandWrapperList@@MAE@XZ
 functions	0x00676740	??_GNetCommandWrapperListNode@@MAEPAXI@Z
@@ -6773,7 +6761,6 @@ pins	0x0001D980	?find@CostMapShim@@QAE?AUCostMapIteratorShim@@ABH@Z
 pins	0x0001D999	?_M_erase@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@V1@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@V1@@_STL@@@2@@Z
 pins	0x0001D9C1	?_M_erase@?$_Rb_tree@IU?$pair@$$CBIPAVState@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAVState@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAVState@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIPAVState@@@_STL@@@2@@Z
 pins	0x0001D9DA	?removePos@Pathfinder@@QAEXPAVObject@@@Z
-pins	0x0001DAED	??1WeaponFireSpecialAbilityUpdate@@UAE@XZ
 pins	0x0001DB15	?newMap@Player@@QAEXXZ
 pins	0x0001DBBA	?findDefinition@AttributeModifierDefinitionStore@@QAEPAUAttributeModifierDefinition@@I@Z
 pins	0x0001DD40	??0SiegeDeploySpecialPowerBase@@QAE@PAVThing@@PBVModuleData@@@Z

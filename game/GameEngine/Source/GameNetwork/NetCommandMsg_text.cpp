@@ -112,7 +112,7 @@ public:
 
 	UnicodeString m_text;							// this+0x1C
 
-protected:
+public:
 	virtual ~NetDisconnectChatCommandMsg();
 };
 
@@ -285,7 +285,7 @@ public:
 	UnsignedByte *m_data;							// this+0x20
 	UnsignedInt m_dataLength;						// this+0x24
 
-protected:
+public:
 	virtual ~NetFileCommandMsg();
 };
 
@@ -328,7 +328,7 @@ public:
 	UnsignedShort m_fileID;							// this+0x20
 	UnsignedByte m_playerMask;						// this+0x22
 
-protected:
+public:
 	virtual ~NetFileAnnounceCommandMsg();
 };
 
