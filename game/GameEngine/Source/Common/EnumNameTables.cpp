@@ -836,3 +836,132 @@ extern const char *x_szDefaultNames[6] =
 	"Ambient",	// 0x012DE868 -> 0x01116A50
 	"Texture0@Name",	// 0x012DE86C -> 0x0114DDBC
 };
+
+// FOUR TABLES WHOSE EXTENTS ONLY BECOME EXACT WHEN THE NEIGHBOURS ARE KNOWN.
+// A pointer run read on its own over-runs: 0x012B3DC0 looks like 38 consecutive
+// string pointers but slots 29..37 are the surface-type vocabulary, and
+// ?Surfaces@@3PAPBDA starts exactly at 0x012B3E34 -- slot 29. So the shell-hook
+// table is 29 slots and Surfaces is 9. The other two are fixed at *both* ends by
+// an owned neighbour: Rva012B7F9CNames ends at 0x012B7FC8 where
+// ?g_color12B7FC8@@3HA starts, and wordcatarray ends at 0x012D4CB8 where
+// ?g_rva012D4CB8@@3HA starts. wordcatarray's entries are spell-checker corpus
+// text with embedded tabs and newlines; the literal must reproduce those bytes.
+// ?ShakeIntensities@@3PAPBDA (0x012B3E40) is slot 3 of Surfaces, an interior
+// alias: no row, because one address admits one owner.
+
+extern const char *Rva012B7F9CNames[11] =
+{
+	"NumOfPlayers",	// 0x012B7F9C -> 0x01106D5C
+	"ShowSaveReplay",	// 0x012B7FA0 -> 0x0110A920
+	"ShowCampaign",	// 0x012B7FA4 -> 0x0110A910
+	"ScoreGrandTotal",	// 0x012B7FA8 -> 0x0110A8FC
+	"heroVetCount",	// 0x012B7FAC -> 0x0110A8EC
+	"unitsVetCount",	// 0x012B7FB0 -> 0x0110A8DC
+	"PlayerFaction",	// 0x012B7FB4 -> 0x0110A8CC
+	"numberOfObjectives",	// 0x012B7FB8 -> 0x0110A8B4
+	"ShowVictory",	// 0x012B7FBC -> 0x0110A8A4
+	"objectivesPerScore",	// 0x012B7FC0 -> 0x0110A88C
+	"NumberFormatter",	// 0x012B7FC4 -> 0x0110A878
+};
+
+extern char *wordcatarray[52] =
+{
+	(char *)"Hello",	// 0x012D4BE8 -> 0x0112B394
+	(char *)"He",	// 0x012D4BEC -> 0x01132724
+	(char *)"Him",	// 0x012D4BF0 -> 0x01132720
+	(char *)"the",	// 0x012D4BF4 -> 0x0113271C
+	(char *)"this",	// 0x012D4BF8 -> 0x01132714
+	(char *)"that",	// 0x012D4BFC -> 0x0113270C
+	(char *)"though",	// 0x012D4C00 -> 0x01132704
+	(char *)"rough",	// 0x012D4C04 -> 0x011326FC
+	(char *)"cough",	// 0x012D4C08 -> 0x011326F4
+	(char *)"obviously",	// 0x012D4C0C -> 0x011326E8
+	(char *)"But",	// 0x012D4C10 -> 0x011326E4
+	(char *)"but",	// 0x012D4C14 -> 0x011326E0
+	(char *)"bye",	// 0x012D4C18 -> 0x011326DC
+	(char *)"begin",	// 0x012D4C1C -> 0x011326D4
+	(char *)"beginning",	// 0x012D4C20 -> 0x011326C8
+	(char *)"beginnings",	// 0x012D4C24 -> 0x011326BC
+	(char *)"of",	// 0x012D4C28 -> 0x011326B8
+	(char *)"our",	// 0x012D4C2C -> 0x011326B4
+	(char *)"ourselves",	// 0x012D4C30 -> 0x011326A8
+	(char *)"yourselves",	// 0x012D4C34 -> 0x0113269C
+	(char *)"to",	// 0x012D4C38 -> 0x01132698
+	(char *)"together",	// 0x012D4C3C -> 0x0113268C
+	(char *)"togetherness",	// 0x012D4C40 -> 0x0113267C
+	(char *)"from",	// 0x012D4C44 -> 0x01132674
+	(char *)"either",	// 0x012D4C48 -> 0x0113266C
+	(char *)"I",	// 0x012D4C4C -> 0x0112BE6C
+	(char *)"A",	// 0x012D4C50 -> 0x0112BE50
+	(char *)"return",	// 0x012D4C54 -> 0x01132664
+	(char *)"However",	// 0x012D4C58 -> 0x0113265C
+	(char *)"that",	// 0x012D4C5C -> 0x0113270C
+	(char *)"example",	// 0x012D4C60 -> 0x01132654
+	(char *)"yet",	// 0x012D4C64 -> 0x01132650
+	(char *)"quickly",	// 0x012D4C68 -> 0x01132648
+	(char *)"all",	// 0x012D4C6C -> 0x01132644
+	(char *)"if",	// 0x012D4C70 -> 0x01132640
+	(char *)"were",	// 0x012D4C74 -> 0x01132638
+	(char *)"includes",	// 0x012D4C78 -> 0x0113262C
+	(char *)"always",	// 0x012D4C7C -> 0x01132624
+	(char *)"never",	// 0x012D4C80 -> 0x0113261C
+	(char *)"not",	// 0x012D4C84 -> 0x01132618
+	(char *)"small",	// 0x012D4C88 -> 0x01132610
+	(char *)"returns",	// 0x012D4C8C -> 0x01132608
+	(char *)"set",	// 0x012D4C90 -> 0x01132604
+	(char *)"basic",	// 0x012D4C94 -> 0x011325FC
+	(char *)"Entered",	// 0x012D4C98 -> 0x011325F4
+	(char *)"with",	// 0x012D4C9C -> 0x011325EC
+	(char *)"used",	// 0x012D4CA0 -> 0x011325E4
+	(char *)"shown",	// 0x012D4CA4 -> 0x011325DC
+	(char *)"you",	// 0x012D4CA8 -> 0x011325D8
+	(char *)"know",	// 0x012D4CAC -> 0x011325D0
+	(char *)"5  7  8\t\n 26\t\n 0  0  1  0  0\t\n 0  1  0  1  0\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  1  1  1  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 0  1  0  0  0  0  0  1\t\n 1  1  1  1  0\t\n 1  0  0  0  1\t\n 1  0  0  0  1 \n 1  1  1  1  0\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  1  1  1  0\t\n 0  1  0  0  0  0  1  0\t\n 0  1  1  1  0\t\n 1  0  0  0  1\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 1  0  0  0  1\t\n 0  1  1  1  0\t\n 0  1  0  0  0  0  1  1\t\n 1  1  1  1  0\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  1  1  1  0\t\n 0  1  0  0  0  1  0  0\t\n 1  1  1  1  1\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 1  1  1  0  0 \n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 1  1  1  1  1\t\n 0  1  0  0  0  1  0  1\t\n 1  1  1  1  1\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 1  1  1  0  0 \n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 0  1  0  0  0  1  1  0\t\n 0  1  1  1  0\t\n 1  0  0  0  1\t\n 1  0  0  0  0 \n 1  0  0  0  0\t\n 1  0  0  1  1\t\n 1  0  0  0  1\t\n 0  1  1  1  0\t\n 0  1  0  0  0  1  1  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  1  1  1  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 0  1  0  0  1  0  0  0\t\n 0  1  1  1  0\t\n 0  0  1  0  0\t\n 0  0  1  0  0\t\n 0  0  1  0  0\t\n 0  0  1  0  0\t\n 0  0  1  0  0\t\n 0  1  1  1  0\t\n 0  1  0  0  1  0  0  1\t\n 0  0  0  0  1\t\n 0  0  0  0  1\t\n 0  0  0  0  1\t\n 0  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 0  1  1  1  0\t\n 0  1  0  0  1  0  1  0\t\n 1  0  0  0  1\t\n 1  0  0  1  0\t\n 1  0  1  0  0\t\n 1  1  0  0  0\t\n 1  0  1  0  0\t\n 1  0  0  1  0\t\n 1  0  0  0  1\t\n 0  1  0  0  1  0  1  1\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 1  1  1  1  1\t\n 0  1  0  0  1  1  0  0\t\n 1  0  0  0  1\t\n 1  1  0  1  1 \n 1  0  1  0  1\t\n 1  0  1  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 0  1  0  0  1  1  0  1\t\n 1  0  0  0  1\t\n 1  1  0  0  1\t\n 1  0  1  0  1\t\n 1  0  1  0  1\t\n 1  0  1  0  1\t\n 1  0  0  1  1\t\n 1  0  0  0  1\t\n 0  1  0  0  1  1  1  0\t\n 0  1  1  1  0\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 0  1  1  1  0\t\n",	// 0x012D4CB0 -> 0x01131DD0
+	(char *)"0  1  0  0  1  1  1  1\t\n 1  1  1  1  0\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  1  1  1  0\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 0  1  0  1  0  0  0  0\t\n 0  1  1  1  0\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  1  0  1\t\n 1  0  0  1  1\t\n 0  1  1  1  1\t\n 0  1  0  1  0  0  0  1\t\n 1  1  1  1  0\t\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  1  1  1  0\t\n 1  0  1  0  0\t\n 1  0  0  1  0\t\n 1  0  0  0  1 \n 0  1  0  1  0  0  1  0\t\n 0  1  1  1  1\t\n 1  0  0  0  0\t\n 1  0  0  0  0\t\n 0  1  1  1  0\t\n 0  0  0  0  1\t\n 0  0  0  0  1\t\n 1  1  1  1  0\t\n 0  1  0  1  0  0  1  1\t\n 1  1  1  1  1\t\n 0  0  1  0  0\t\n 0  0  1  0  0\t\n 0  0  1  0  0\t\n 0  0  1  0  0\t\n 0  0  1  0  0\t\n 0  0  1  0  0\t\n 0  1  0  1  0  1  0  0\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 0  1  1  1  0\t\n 0  1  0  1  0  1  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 0  1  0  1  0\t\n 0  1  0  1  0\t\n 0  1  0  1  0\t\n 0  1  0  1  0\t\n 0  0  1  0  0\t\n 0  1  0  1  0  1  1  0\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  0  0  1\t\n 1  0  1  0  1\t\n 1  0  1  0  1\t\n 1  0  1  0  1\t\n 0  1  0  1  0\t\n 0  1  0  1  0  1  1  1\t\n 1  0  0  0  1\t\n 0  1  0  1  0\t\n 0  1  0  1  0\t\n 0  0  1  0  0\t\n 0  1  0  1  0\t\n 0  1  0  1  0\t\n 1  0  0  0  1\t\n 0  1  0  1  1  0  0  0\t\n 1  0  0  0  1\t\n 0  1  0  1  0\t\n 0  1  0  1  0\t\n 0  0  1  0  0\t\n 0  0  1  0  0\t\n 0  0  1  0  0\t\n 0  0  1  0  0\t\n 0  1  0  1  1  0  0  1\t\n 1  1  1  1  1\t\n 0  0  0  1  0\t\n 0  0  0  1  0\t\n 0  0  1  0  0\t\n 0  1  0  0  0\t\n 0  1  0  0  0\t\n 1  1  1  1  1\t\n 0  1  0  1  1  0  1  0",	// 0x012D4CB4 -> 0x011317D0
+};
+
+extern const char *TheShellHookNames[29] =
+{
+	"ShellMainMenuCampaignPushed",	// 0x012B3DC0 -> 0x010E840C
+	"ShellMainMenuCampaignHighlighted",	// 0x012B3DC4 -> 0x010E83E4
+	"ShellMainMenuCampaignUnhighlighted",	// 0x012B3DC8 -> 0x010E83B8
+	"ShellMainMenuSkirmishPushed",	// 0x012B3DCC -> 0x010E8394
+	"ShellMainMenuSkirmishHighlighted",	// 0x012B3DD0 -> 0x010E836C
+	"ShellMainMenuSkirmishUnhighlighted",	// 0x012B3DD4 -> 0x010E8340
+	"ShellMainMenuOptionsPushed",	// 0x012B3DD8 -> 0x010E8320
+	"ShellMainMenuOptionsHighlighted",	// 0x012B3DDC -> 0x010E82F8
+	"ShellMainMenuOptionsUnhighlighted",	// 0x012B3DE0 -> 0x010E82D0
+	"ShellMainMenuOnlinePushed",	// 0x012B3DE4 -> 0x010E82B0
+	"ShellMainMenuOnlineHighlighted",	// 0x012B3DE8 -> 0x010E8288
+	"ShellMainMenuOnlineUnhighlighted",	// 0x012B3DEC -> 0x010E8260
+	"ShellMainMenuNetworkPushed",	// 0x012B3DF0 -> 0x010E8240
+	"ShellMainMenuNetworkHighlighted",	// 0x012B3DF4 -> 0x010E8218
+	"ShellMainMenuNetworkUnhighlighted",	// 0x012B3DF8 -> 0x010E81F0
+	"ShellMainMenuExitPushed",	// 0x012B3DFC -> 0x010E81D4
+	"ShellMainMenuExitHighlighted",	// 0x012B3E00 -> 0x010E81B0
+	"ShellMainMenuExitUnhighlighted",	// 0x012B3E04 -> 0x010E8188
+	"ShellGeneralsOnlineLogin",	// 0x012B3E08 -> 0x010E8168
+	"ShellGeneralsOnlineLogout",	// 0x012B3E0C -> 0x010E8148
+	"ShellGeneralsOnlineEnteredFromGame",	// 0x012B3E10 -> 0x010E811C
+	"ShellOptionsOpened",	// 0x012B3E14 -> 0x010E8104
+	"ShellOptionsClosed",	// 0x012B3E18 -> 0x010E80EC
+	"ShellSkirmishOpened",	// 0x012B3E1C -> 0x010E80D4
+	"ShellSkirmishClosed",	// 0x012B3E20 -> 0x010E80BC
+	"ShellSkirmishEnteredFromGame",	// 0x012B3E24 -> 0x010E8098
+	"ShellLANOpened",	// 0x012B3E28 -> 0x010E8084
+	"ShellLANClosed",	// 0x012B3E2C -> 0x010E8070
+	"ShellLANEnteredFromGame",	// 0x012B3E30 -> 0x010E8054
+};
+
+extern const char *Surfaces[9] =
+{
+	"Ground",	// 0x012B3E34 -> 0x010E804C
+	"Air",	// 0x012B3E38 -> 0x010E8048
+	"Ground or Air",	// 0x012B3E3C -> 0x010E8038
+	"Subtle",	// 0x012B3E40 -> 0x010E8030
+	"Normal",	// 0x012B3E44 -> 0x0109C33C
+	"Strong",	// 0x012B3E48 -> 0x010E8028
+	"Severe",	// 0x012B3E4C -> 0x010E8020
+	"Cine_Extreme",	// 0x012B3E50 -> 0x010E8010
+	"Cine_Insane",	// 0x012B3E54 -> 0x010E8000
+};
