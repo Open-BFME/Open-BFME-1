@@ -30,6 +30,7 @@ public:
 
 private:
 	friend class BFMERetailAsciiString;
+	friend class BfmeRetStringAIparseSideInfo;
 	StringBase(const T *text);
 	~StringBase();
 };
@@ -37,6 +38,13 @@ private:
 
 class BFMERetailAsciiString
 {
+protected:
+	// Not emitted with the inline base ctor's name: the helper subobject needs a
+	// base constructor, and odr-using the public one left an
+	// ??0BFMERetailAsciiString@@QAE@PBD@Z COMDAT here that differs from the copy
+	// link order keeps (census "comdat ... differs from the kept copy").
+	BFMERetailAsciiString() { }
+
 public:
 	BFMERetailAsciiString(const char *text)
 	{
@@ -82,7 +90,10 @@ public:
 class BfmeRetStringAIparseSideInfo : public BFMERetailAsciiString
 {
 public:
-	BfmeRetStringAIparseSideInfo(const char *text) : BFMERetailAsciiString(text) { }
+	BfmeRetStringAIparseSideInfo(const char *text)
+	{
+		((StringBase<char> *)this)->StringBase<char>::StringBase(text);
+	}
 	bool operator==(const BFMERetailAsciiString &other) const { return compare(other) == 0; }
 	bool operator!=(const BFMERetailAsciiString &other) const { return !(*this == other); }
 	~BfmeRetStringAIparseSideInfo() { releaseBuffer(); }
