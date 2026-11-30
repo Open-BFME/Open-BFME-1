@@ -16,6 +16,10 @@ class BfmeObjectReference
 {
 public:
 	BfmeObjectIdSlot *getObjectIdSlot();
+// Nothing defines this name; its pin is the ILT ?j_00017436@@YAXXZ
+// (gen-thunk thunks_010.cpp; target 0x00554ad0), so bind it there.
+#pragma comment(linker, "/alternatename:?getObjectIdSlot@BfmeObjectReference@@QAEPAUBfmeObjectIdSlot@@XZ=?j_00017436@@YAXXZ")
+
 	Object *resolve();
 };
 

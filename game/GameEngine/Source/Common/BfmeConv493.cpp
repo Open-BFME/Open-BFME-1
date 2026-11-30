@@ -2,6 +2,10 @@ class BfmeSinkBMF
 {
 public:
 	void bfmeDoBMF(int what, int flag);
+// Nothing defines this name; its pin is the ILT ?j_0002054f@@YAXXZ
+// (gen-thunk thunks_015.cpp; target 0x007c2bd0), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeDoBMF@BfmeSinkBMF@@QAEXHH@Z=?j_0002054f@@YAXXZ")
+
 };
 
 // Retail's load in bfmeGoBMF is 0x012F1028: the global BfmeConv2113.cpp defines.

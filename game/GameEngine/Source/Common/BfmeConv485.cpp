@@ -2,6 +2,10 @@ class BfmeSinkBLD
 {
 public:
 	void bfmeDoBLD(void *what, int flag);
+// Nothing defines this name; its pin is the ILT ?j_00043e4b@@YAXXZ
+// (gen-thunk thunks_032.cpp; target 0x00992d60), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeDoBLD@BfmeSinkBLD@@QAEXPAXH@Z=?j_00043e4b@@YAXXZ")
+
 };
 
 // Retail 0x012F4B98: use the existing data owner; retain the local pointee view.

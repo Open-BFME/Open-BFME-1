@@ -21,6 +21,10 @@ public:
 
 private:
 	void finishOwner();
+// Nothing defines this name; its pin is the ILT ?j_000306bb@@YAXXZ
+// (gen-thunk thunks_023.cpp; target 0x0057a8e0), so bind it there.
+#pragma comment(linker, "/alternatename:?finishOwner@Rva0017AE40Owner@@AAEXXZ=?j_000306bb@@YAXXZ")
+
 	char m_pad00[0x6C];
 	Rva0017AE40Child *m_child;
 };

@@ -4,6 +4,10 @@ class BfmeSubDOH
 {
 public:
 	void bfmeCallDOH(BfmeOtherDOH *other);
+// Nothing defines this name; its pin is the ILT ?j_00034045@@YAXXZ
+// (gen-thunk thunks_024.cpp; target 0x0056f710), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeCallDOH@BfmeSubDOH@@QAEXPAVBfmeOtherDOH@@@Z=?j_00034045@@YAXXZ")
+
 };
 
 class BfmeOtherDOH

@@ -2,6 +2,10 @@ class BfmeGlobalDFD
 {
 public:
 	void bfmeRunDFD(int what, int flag);
+// Nothing defines this name; its pin is the ILT ?j_0003921b@@YAXXZ
+// (gen-thunk thunks_027.cpp; target 0x007c29d0), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeRunDFD@BfmeGlobalDFD@@QAEXHH@Z=?j_0003921b@@YAXXZ")
+
 };
 
 // Retail's load at 0x002F1215 is 0x012F1028: the global BfmeConv2113.cpp defines.

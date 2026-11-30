@@ -57,6 +57,10 @@ public:
 };
 
 class GarrisonContainModuleData
+// Nothing defines this name; its pin is the ILT ?j_00019772@@YAXXZ
+// (IltThunks0002A08B00019772.cpp; target 0x0056f710), so bind it there.
+#pragma comment(linker, "/alternatename:?buildFieldParse@Gen00019772@@SAXAAVWideMulti@@@Z=?j_00019772@@YAXXZ")
+
 {
 public:
 	static void buildFieldParse(WideMulti &p);

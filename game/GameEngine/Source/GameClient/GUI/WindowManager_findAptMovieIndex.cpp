@@ -10,6 +10,10 @@ class AptMovieRegistry
 {
 public:
 	AptMovieRecord *find(const AsciiString &movie);
+// Nothing defines this name; its pin is the ILT ?j_00014d49@@YAXXZ
+// (gen-thunk thunks_009.cpp; target 0x0086a470), so bind it there.
+#pragma comment(linker, "/alternatename:?find@AptMovieRegistry@@QAEPAUAptMovieRecord@@ABVAsciiString@@@Z=?j_00014d49@@YAXXZ")
+
 };
 
 class WindowManager

@@ -2,6 +2,10 @@ class BfmeSinkBQE
 {
 public:
 	void bfmeDoBQE(void *what);
+// Nothing defines this name; its pin is the ILT ?j_0003f7f1@@YAXXZ
+// (gen-thunk thunks_030.cpp; target 0x007bd880), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeDoBQE@BfmeSinkBQE@@QAEXPAX@Z=?j_0003f7f1@@YAXXZ")
+
 };
 
 // 0x012F1028 is the one Glo012F1028 global.  BfmeSinkBQE above is this TU's
