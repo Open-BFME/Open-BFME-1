@@ -100,6 +100,18 @@ private:
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
+// Two names in this unit had no body. Retail's own bytes settle both
+// (tools/callees.py on this file's row): the call reaches 0x009F2960, whose
+// rowed name is the HHHHH spelling of the wide forwarder (57 B, matched,
+// BfmeWideResultForward.cpp), so retail's second slot is an Int and not the
+// Float this view declared; and the relationship filter's getPlayerMask is
+// vtable ??_7PartitionFilterRelationship@@6B@ slot [2] = 0x004034DB =
+// ?j_000034db, the thunk onto the rowed non-virtual
+// ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (78 B, 0x001DC910).
+#pragma comment(linker, "/alternatename:?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HMHHH@Z=?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z")
+
+void j_000034db();	// ILT onto ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
+
 class PartitionFilter
 {
 public:
@@ -131,7 +143,16 @@ public:
 		: m_obj( object ), m_flags( mode ), m_match( match ) {}
 	virtual ~PartitionFilterRelationship() {}
 	virtual Bool allow( Object * );
-	virtual int getPlayerMask();
+	  // vtable ??_7PartitionFilterRelationship@@6B@ slot [2] = 0x004034DB =
+	  // ?j_000034db, the thunk onto the rowed non-virtual
+	  // ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910). The virtual
+	  // spelling has no ledger row, so an /alternatename is unjudgeable here;
+	  // forward into the pinned thunk instead of inventing a body.
+	  virtual Int getPlayerMask()
+	  {
+	    typedef Int (__fastcall *Call)(void *);
+	    return ((Call)j_000034db)(this);
+	  }
 
 	Object *m_obj;
 	Int m_flags;
