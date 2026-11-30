@@ -1,5 +1,56 @@
 // ?finishSpecialPower@SpecialPowerModule@@QAEXI@Z
-// partial score=0.9851 date=2026-09-29
+// partial score=0.9786 date=2026-12-01
+// THIS FILE IS THE ABI-CORRECT VARIANT (2026-12-01, squad2). It is the body to
+// start from; do not regress to the by-value spelling.
+//
+// `?configure@BfmeObjectReferenceStore@@QAEXHABHPBVObject@@ABVAsciiString@@H@Z`
+// is a MATCHED row (functions.csv 0x0039B6D0) and takes argument 2 as
+// `const int &`; retail's call site pushes the ADDRESS:
+//   +019a 81 c6 dc 01 00 00   add esi, 0x1dc
+//   +01a0 56                  push esi
+// Declaring `Int key` by value reproduces 16 differing bytes instead of 23,
+// but it pushes a VALUE where retail pushes an address. That variant is
+// ABI-wrong and can never be landed; the 7 bytes it "wins" are a mirage.
+//
+// MEASURED 2026-12-01 (deepseek-v4-1-flash), independent re-run:
+//   ours 1073 bytes = retail 1073, 46 relocation sites
+//   23 differing non-relocation bytes, first at +200
+//   shape 0.997 of instructions after register/constant normalisation
+//   2 structural diffs: retail inserts `push ecx` at +0x193 where we push
+//     `push edx` at +0x199 -- the configure() argument push schedule
+//   residue is three register choices only:
+//     +0x0c7 TheGameLogic in ecx (retail) vs edx (ours)
+//     +0x181 configure() args: retail value/player in edx, name in ecx, player
+//            pushed after the store load; ours swaps ecx/edx and pushes the
+//            player before loading the store
+//     +0x1ea Coord3D copies: retail eax/edx, ours edx/eax
+//
+// LEVERS RUN 2026-12-01, ALL FLAT AT 23 (+0):
+//   tools/rotation_sweep.py -- 37 toggles (every call argument, member-call
+//     receiver and memory-reading initialiser copied/toggled). This is the
+//     documented lever for scratch-register rotation
+//     (docs/shape_levers.md "Scratch registers rotate"), and it moves nothing:
+//     the residue is not rotation.
+//   tools/shape_family_levers.py --families
+//     sib,register,bool,test,copy,store,loop,branch,constant,frame
+//     -> "no applicable source-level family lever".
+// Prior sessions, also flat: inline getFrame(), frame local, delta+frame order,
+// Coord3D::set(), eh_levers+shape_search (21 then 13 trials), flag_sweep (90
+// variants), owner/key/name/value locals, store local, const Coord3D* whole
+// parameter, reload m_frames1fc per branch, until local, explicit casts,
+// asBfmeItemRY() accessor, dropping the (const Object*) cast, fx read twice,
+// hoisted modData local, const spTemplate, frames as const.
+//
+// IDENTITY: pinned ILT ?finishSpecialPower@SpecialPowerModule@@QAEXI@Z 0x000251AD
+// -> 0x00269C50; the matched doSpecialPower* callers call it; the Rva0026A190
+// -0x10 adjustor tail enters it; the body is BFME's expansion of ZH
+// SpecialPowerModule::triggerSpecialPower. The EH frame and 6 unwind states are
+// exact.
+//
+// NEXT UNSPENT LEVER: land matched bodies so the reference form needs no
+// invented names -- aboutToDoSpecialPower at ILT 0x00046C13 and an
+// address-derived name at ILT 0x0001F505. Otherwise this residue is
+// compiler-internal.
 // cl: /DNDEBUG /MD /EHsc
 // stlport
 //
@@ -611,7 +662,7 @@ public:
 	// can produce. The by-value form below scores 16 differing bytes instead
 	// of 23, but it pushes a VALUE where retail pushes an ADDRESS, so it is
 	// ABI-wrong and must NOT be landed. See the session-4 note in the header.
-	void configure(Int kind, Int key, const Object *owner,
+	void configure(Int kind, const Int &key, const Object *owner,
 		const AsciiString &name, Int value);
 };
 
