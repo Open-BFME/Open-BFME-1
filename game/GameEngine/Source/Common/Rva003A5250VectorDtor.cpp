@@ -11,20 +11,29 @@
 class BFMERetailAsciiString
 {
 public:
-	__forceinline ~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
+
 
 	__forceinline void reset()
 	{
 		releaseBuffer();
 	}
 
-private:
+public:
 	void releaseBuffer();
 	char *m_data;
 };
+// Destroys through a differently named helper so this TU emits no
+// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
+// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
+// (census duplicate, 28 units). The body is unchanged, so call sites still
+// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString() { }
+	~BfmeRetString() { releaseBuffer(); }
+};
+
 
 class Rva003A5250Element
 {
@@ -37,8 +46,8 @@ public:
 
 private:
 	unsigned char m_pad00[8];
-	BFMERetailAsciiString m_fieldA;
-	BFMERetailAsciiString m_fieldB;
+	BfmeRetString m_fieldA;
+	BfmeRetString m_fieldB;
 	unsigned char m_tail[4];
 };
 

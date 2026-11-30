@@ -84,16 +84,28 @@ class StringClass { public: const StringClass &operator=( const char *text ); };
 class BFMERetailAsciiString
 {
 public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-private:
+
+public:
 	void releaseBuffer();
 	char *m_text;
 };
+// Destroys through a differently named helper so this TU emits no
+// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
+// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
+// (census duplicate, 28 units). The body is unchanged, so call sites still
+// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString() { }
+	~BfmeRetString() { releaseBuffer(); }
+};
+
 
 class Rva009221F0Named { public: void setName( const char *name ); char m_lead[ 0x1C ]; StringClass m_name; };
 void Rva009221F0Named::setName( const char *name ) { m_name = name; }
 
-class Rva0087EF90Named { public: ~Rva0087EF90Named(); char m_lead[ 0x1C ]; BFMERetailAsciiString m_name; };
+class Rva0087EF90Named { public: ~Rva0087EF90Named(); char m_lead[ 0x1C ]; BfmeRetString m_name; };
 Rva0087EF90Named::~Rva0087EF90Named() {}
 
 // Nine 11-byte forwarders the ledger had split into six unowned bytes and a

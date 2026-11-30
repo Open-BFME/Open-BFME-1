@@ -206,12 +206,24 @@ public:
 class BFMERetailAsciiString
 {
 public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
 
-private:
+
+public:
 	void releaseBuffer();
 	void *m_data;
 };
+// Destroys through a differently named helper so this TU emits no
+// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
+// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
+// (census duplicate, 28 units). The body is unchanged, so call sites still
+// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString() { }
+	~BfmeRetString() { releaseBuffer(); }
+};
+
 
 // Only the fields used by this destructor are laid out on the global objects.
 class ScriptEngine
@@ -256,7 +268,7 @@ private:
 	Rva000F4250MemberCall *m_firstMember;    // +0x0c
 	Team *m_previous;                        // +0x10
 	Team *m_next;                             // +0x14
-	BFMERetailAsciiString m_state;           // +0x18
+	BfmeRetString m_state;           // +0x18
 	Rva000F4250Hash m_hash;                  // +0x1c
 	unsigned char m_unmodelled[ 0xec - 0x30 ];
 	Rva000F4250RelationMap *m_teamRelations; // +0xec

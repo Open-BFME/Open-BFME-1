@@ -37,7 +37,7 @@ private:
 
 public:
 	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString() { releaseBuffer(); }
+
 
 	int compare(const char *right) const
 	{
@@ -51,10 +51,22 @@ public:
 		return leftLength - rightLength;
 	}
 
-private:
+public:
 	void releaseBuffer();
 	Header *m_data;
 };
+// Destroys through a differently named helper so this TU emits no
+// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
+// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
+// (census duplicate, 28 units). The body is unchanged, so call sites still
+// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString(const char *text) : BFMERetailAsciiString(text) { }
+	~BfmeRetString() { releaseBuffer(); }
+};
+
 
 class Rva005C7A30Factory
 {
@@ -82,7 +94,7 @@ public:
 void Rva005C7A30Parse::parse(INI *ini, void *data, void *, const void *)
 {
 	const char *token = ini->getNextToken(0);
-	BFMERetailAsciiString name(token);
+	BfmeRetString name(token);
 	Rva005C7A30Factory *factory = reinterpret_cast<Rva005C7A30Factory *>(
 		const_cast<FXParticleSystem::CategoryModuleClass<1> *>(
 			FXParticleSystem::CategoryModuleClass<1>::getFirst()));

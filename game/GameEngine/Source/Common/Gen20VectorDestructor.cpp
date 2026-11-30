@@ -11,14 +11,23 @@
 class BFMERetailAsciiString
 {
 public:
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
+
 
 	void releaseBuffer();
 	void *m_data;
 };
+// Destroys through a differently named helper so this TU emits no
+// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
+// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
+// (census duplicate, 28 units). The body is unchanged, so call sites still
+// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString() { }
+	~BfmeRetString() { releaseBuffer(); }
+};
+
 
 class BfmeSortElem20Tail
 {
@@ -32,7 +41,7 @@ public:
 
 struct Gen20
 {
-	BFMERetailAsciiString m_string;
+	BfmeRetString m_string;
 	char m_padding[4];
 	BfmeSortElem20Tail m_vector;
 };

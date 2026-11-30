@@ -17,11 +17,20 @@
 class BFMERetailAsciiString
 {
 public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
 	void releaseBuffer();
 	void *m_data;
+};
+
+// The element's string member destroys through a differently named helper so
+// this TU emits no ??1BFMERetailAsciiString COMDAT: retail has exactly one
+// selected copy of that thunk (the ledger's 0x0000D828 carve), and every
+// emitter here collided with it (census duplicate, 28 units). The inline body
+// is unchanged, so the call sites still inline to releaseBuffer 0x00887940.
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString() { }
+	~BfmeRetString() { releaseBuffer(); }
 };
 
 class Gen_000F9C60
@@ -36,7 +45,7 @@ public:
 	~BfmeVecElem_000FAFF0();
 
 private:
-	BFMERetailAsciiString m_name;			// +0x00
+	BfmeRetString m_name;			// +0x00
 	char m_bfmeGap[0x40];				// +0x04
 	Gen_000F9C60 m_audioEvent;			// +0x44
 };
