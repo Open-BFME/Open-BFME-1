@@ -161,6 +161,15 @@ LadderDefs (2), MapUtil (3), WOLLobbyMenu (2), GameState (3), Player (4) - each
 object now has no `??4AsciiString@@QAEAAV0@PBD@Z` at all; scoped gate over the
 eight: Functions OK 602/602.
 
-Still open: WOLLoginMenu (4 relocations left in `WOLLoginMenuUpdate` /
-`WOLLoginMenuSystem` that I could not pin to a source line; the three
-`email = key.str() + 5` in `load` are done) and the copy-assign blockers above.
+Still open: WOLLoginMenu, 7 sites, of which `room.m_name = resp.groupRoomName.c_str()`
+(in the `PEERRESPONSE_GROUPROOM` case of `WOLLoginMenuSystem`) and the three
+`email = key.str() + 5` in `load` are identified; four relocations in
+`WOLLoginMenuUpdate` / `WOLLoginMenuSystem` remain unpinned (`req.hostname` and
+`req.nick` are STL strings, not AsciiStrings - the two I guessed wrong). Its
+copy-assign family also holds, so the unit keeps the member either way.
+
+Also ruled out by measurement: `?set@AsciiString@@QAEXABV1@@Z` cannot be dropped
+the same way (every spelling of a copy is itself a call to it), and a shared new
+`Common/AsciiString.h` shim is still off the table - `header_dependents.py`
+matches includes by file name, so it selects every Zero Hour unit and the hook
+falls back to the full gate.
