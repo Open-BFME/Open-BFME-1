@@ -7,8 +7,13 @@
 
 class W3DBuffDraw
 {
-public:
+protected:
 	virtual ~W3DBuffDraw();
+private:
+	// Retail's destructor is protected: ILT 0x0001FCB7 CONFIRMS the @@MAE
+	// spelling and contradicts @@UAE. Only a friend can instantiate the class to
+	// make MSVC emit the scalar-deleting destructor; a friend changes no code.
+	friend void forceW3DBuffDrawDeletingDestructor();
 };
 
 void forceW3DBuffDrawDeletingDestructor()

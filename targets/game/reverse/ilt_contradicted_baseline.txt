@@ -2615,8 +2615,6 @@ functions	0x002A0720	??_GRadiusDecalUpdate@@UAEPAXI@Z
 functions	0x002A0750	?createRadiusDecal@RadiusDecalUpdate@@QAEXABVRadiusDecalTemplate@@MABUCoord3D@@@Z
 functions	0x002A0840	?update@RadiusDecalUpdate@@QAE?AW4UpdateSleepTime@@XZ
 functions	0x002A0A30	?Adjust_X_Translation@Matrix3D@@QAEXM@Z
-functions	0x002A0C90	??1RainOfFireUpdate@@UAE@XZ
-functions	0x002A1170	??_GRainOfFireUpdate@@UAEPAXI@Z
 functions	0x002A14C0	??$_Construct@UtConnInfoStruct@@U1@@_STL@@YAXPAUtConnInfoStruct@@ABU1@@Z
 functions	0x002A1500	?getTotalMoneyEarned@ScoreKeeper@@QAEHXZ
 functions	0x002A1B20	?getSpawnTemplate@RespawnUpdate@@QAEPAVThingTemplate@@XZ
@@ -2690,7 +2688,6 @@ functions	0x002BB870	??_GGiantBirdNestedBase@@UAEPAXI@Z
 functions	0x002BC190	??0FirestormDynamicGeometryInfoUpdateModuleData@@QAE@XZ
 functions	0x002BC700	??_5?$bitset@$0N@@_STL@@QAEAAV01@ABV01@@Z
 functions	0x002BC7A0	??1RunwayInfo@FlightDeckBehavior@@QAE@XZ
-functions	0x002BC920	??_GAIAttackSwoopThenIdleStateMachine@@UAEPAXI@Z
 functions	0x002BDB00	??$_Destroy@PAURunwayInfo@FlightDeckBehavior@@@_STL@@YAXPAURunwayInfo@FlightDeckBehavior@@0@Z
 functions	0x002BE000	??0GiantBirdNormalFlightState@@QAE@PAX_N@Z
 functions	0x002BE230	??0AIGiantBirdSwoopState@@QAE@PAXH_N@Z
@@ -5250,7 +5247,6 @@ functions	0x0074DB50	?_M_insert_overflow@?$vector@V?$BitFlags@$0HF@@@V?$allocato
 functions	0x0074DCB0	?_M_insert_overflow@?$vector@URunwayInfo@ParkingPlaceBehavior@@V?$allocator@URunwayInfo@ParkingPlaceBehavior@@@_STL@@@_STL@@IAEXPAURunwayInfo@ParkingPlaceBehavior@@ABU34@ABU__false_type@2@I_N@Z
 functions	0x0074ECD0	?ParseHeightMapData@WorldHeightMap@@IAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z
 functions	0x0074EF50	?ParseSizeOnly@WorldHeightMap@@IAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z
-functions	0x007504C0	??_GW3DBuffDraw@@UAEPAXI@Z
 functions	0x00750520	?enableShadowInvisible@Shadow@@QAEX_N@Z
 functions	0x00750530	?getDropVariance@DeliverPayloadAIUpdate@@QBEABUCoord3D@@XZ
 functions	0x007506A0	?getClassMemoryPool@W3DDebrisDraw@@CAPAVMemoryPool@@XZ
@@ -6857,7 +6853,6 @@ pins	0x0001F843	?_M_bkt_num_key@?$hashtable@U?$pair@$$CBVAsciiString@@PAVParticl
 pins	0x0001FABE	??0W3DPropDrawModuleData@@QAE@XZ
 pins	0x0001FC8A	?writePhysicsScalar@FXParticleSystem@@YAXPAVINI@@PAXPBXPBM@Z
 pins	0x0001FC99	?LoadAndCreateD3DShader@W3DShaderManager@@SAJPBDPAK@Z
-pins	0x0001FCB7	??1W3DBuffDraw@@UAE@XZ
 pins	0x0001FCFD	??$_Construct@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@U12@@_STL@@YAXPAU?$pair@QBVGameWindow@@PAVWindowVideo@@@0@ABU10@@Z
 pins	0x0001FD2A	?_M_upper_bound@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@V1@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@V1@@_STL@@@2@ABVAsciiString@@@Z
 pins	0x0001FD43	??1ParticleUplinkCannonUpdateModuleDataMemberB@@QAE@XZ
@@ -7183,7 +7178,6 @@ pins	0x000295AF	??1HitReactionBehaviorModuleData@@UAE@XZ
 pins	0x000296BD	?insert_unique@?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@PAVTeamPrototype@@@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@PAVTeamPrototype@@@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@PAVTeamPrototype@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4NameKeyType@@PAVTeamPrototype@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBW4NameKeyType@@PAVTeamPrototype@@@_STL@@@2@@2@U32@ABU?$pair@$$CBW4NameKeyType@@PAVTeamPrototype@@@2@@Z
 pins	0x000296BD	?insert_unique@?$_Rb_tree@W4ObjectID@@U?$pair@$$CBW4ObjectID@@W4ObjectEnterExitType@@@_STL@@U?$_Select1st@U?$pair@$$CBW4ObjectID@@W4ObjectEnterExitType@@@_STL@@@3@U?$less@W4ObjectID@@@3@V?$allocator@U?$pair@$$CBW4ObjectID@@W4ObjectEnterExitType@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ObjectID@@W4ObjectEnterExitType@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBW4ObjectID@@W4ObjectEnterExitType@@@_STL@@@2@@2@U32@ABU?$pair@$$CBW4ObjectID@@W4ObjectEnterExitType@@@2@@Z
 pins	0x00029839	?updateOCLTimerTextDisplay@ControlBar@@AAEXIM@Z
-pins	0x000298D9	??1AIAttackSwoopThenIdleStateMachine@@UAE@XZ
 pins	0x00029AE1	?resolveOwnerPosition@AudioEventRTS@@QAEXPAUCoord3D@@PA_N@Z
 pins	0x00029BF9	??1ParticleInfo@@UAE@XZ
 pins	0x00029BFE	??0InstantDeathBehaviorModuleDataAllocator@@QAE@XZ
@@ -7256,7 +7250,6 @@ pins	0x0002C935	??1PartitionFilterPossibleToAttack@@MAE@XZ
 pins	0x0002C958	?_M_upper_bound@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@_STL@@@2@ABVAsciiString@@@Z
 pins	0x0002C958	?_M_upper_bound@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@@2@ABVAsciiString@@@Z
 pins	0x0002C958	?_M_upper_bound@?$_Rb_tree@VAsciiString@@V1@U?$_Identity@VAsciiString@@@_STL@@U?$less@VAsciiString@@@3@V?$allocator@VAsciiString@@@3@@_STL@@ABEPAU?$_Rb_tree_node@VAsciiString@@@2@ABVAsciiString@@@Z
-pins	0x0002CC14	??_GW3DBuffDraw@@UAEPAXI@Z
 pins	0x0002CC69	??$__uninitialized_copy@PBUGeometryShape@@PAU1@@_STL@@YAPAUGeometryShape@@PBU1@0PAU1@ABU__false_type@0@@Z
 pins	0x0002CCB4	??1ReplenishUnitsBehavior@@UAE@XZ
 pins	0x0002CE5D	?u4FormatInt@@YAXPAVINI@@H@Z
@@ -7329,7 +7322,6 @@ pins	0x0002F01D	?aptPalantirOnSpellBookUIShown@@YAXXZ
 pins	0x0002F022	?_M_insert_overflow@?$vector@UPayload@DeliverPayloadNugget@@V?$allocator@UPayload@DeliverPayloadNugget@@@_STL@@@_STL@@IAEXPAUPayload@DeliverPayloadNugget@@ABU34@ABU__false_type@2@I_N@Z
 pins	0x0002F06D	??0LargeGroupAudioKeyMap@@QAE@ABV0@@Z
 pins	0x0002F095	?_M_copy@?$_Rb_tree@GU?$pair@$$CBGE@_STL@@U?$_Select1st@U?$pair@$$CBGE@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGE@_STL@@@2@@_STL@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBGE@_STL@@@2@PAU32@0@Z
-pins	0x0002F162	??1RainOfFireUpdate@@UAE@XZ
 pins	0x0002F1CB	?iterateObjects@Player@@QBEXP6AXPAVObject@@PAX@Z1@Z
 pins	0x0002F28E	?getMap@GameSpyStagingRoom@@QBE?AVAsciiString@@XZ
 pins	0x0002F28E	?getMapTo@GameInfoMapShim@@QBEPAVAsciiString@@PAV2@@Z

@@ -131,6 +131,7 @@ class AIAttackSwoopThenIdleStateMachine : public StateMachine
 public:
 	AIAttackSwoopThenIdleStateMachine( void *owner, AsciiString name );
 	// out of line: retail's complete dtor is the 11-byte body at 0x002BBAC0
+protected:
 	virtual ~AIAttackSwoopThenIdleStateMachine();
 };
 

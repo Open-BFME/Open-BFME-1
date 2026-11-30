@@ -25,7 +25,9 @@ class AIAttackSwoopThenIdleStateMachine
 {
 public:
 	AIAttackSwoopThenIdleStateMachine( void *owner, AsciiString name );
+protected:
 	virtual ~AIAttackSwoopThenIdleStateMachine();
+public:
 	virtual void unused04();
 	virtual void unused08();
 	virtual void unused0c();

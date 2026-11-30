@@ -96,7 +96,7 @@ extern GlobalData *TheWritableGlobalData;
 
 class RainOfFireUpdate : public UpdateModule, public ROFU_Interface
 {
-public:
+protected:
 	virtual ~RainOfFireUpdate();
 
 private:
@@ -107,7 +107,7 @@ private:
 	float m_f34;
 };
 
-// ??1RainOfFireUpdate@@UAE@XZ
+// ??1RainOfFireUpdate@@MAE@XZ
 RainOfFireUpdate::~RainOfFireUpdate()
 {
 	const ModuleData *data = m_moduleData;

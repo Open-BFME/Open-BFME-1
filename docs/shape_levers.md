@@ -4559,3 +4559,44 @@ Measured: three TUs, each kept every ledger row (`./build.sh` 1/1 three times),
 and each emitted copy becomes digest-identical to the retail one. Do not assume
 which direction: read the provider.
 
+## A `friend` line lets a protected destructor stay protected while the wrapper still emits (2026-11-30)
+
+Symptom: the ILT oracle says retail's class destructor is *protected*
+(`??1X@@MAE@XZ`), so `tools/ilt_repair.py` wants to move the view's
+`virtual ~X();` from `public:` to `protected:`, but the group dies with C2248 at
+the scalar-deleting wrapper TU. That TU emits `??_GX` by *instantiating* the
+class from a free function:
+
+```cpp
+void forceXDeletingDestructor() { X value; }
+```
+
+which needs an accessible destructor. `#define protected public` around the
+class is the wrong bridge here: it would re-mangle the declaration back to
+`@@UAE` and emit the wrong symbol. The neutral spelling is to write the
+declaration at retail's access and make the wrapper a friend:
+
+```cpp
+class X
+{
+public:
+    virtual ~X();
+private:
+    friend void forceXDeletingDestructor();
+};
+```
+
+A friend declaration is not a member and emits nothing, so the 30-byte
+`??_GX...@@MAEPAXI` wrapper body is byte-identical; only its decorated name
+changes, which is what the ledger rename then records. Measured (VC7.1,
+`/DNDEBUG /MD /EHsc`): `RainOfFireUpdateDeletingDestructor.cpp`,
+`W3DBuffDrawDeletingDestructor.cpp` and
+`AIAttackSwoopThenIdleStateMachineDeletingDestructor.cpp` each pass
+`./build.sh` (11/11 rows across the six files of the family) with the wrapper,
+the complete destructor and the two ILT pins renamed in place. Without the
+friend line, `ilt_repair.py apply --kind tu-access` rejects all six groups.
+
+The same C2248 also appears when the class's own *constructor* is explicitly
+declared under a private label in the view (`AutoAbilityBehavior`,
+`W3DRenderObjectSnapshot`): friend the wrapper there too, or the copy the row
+owns cannot be instantiated.

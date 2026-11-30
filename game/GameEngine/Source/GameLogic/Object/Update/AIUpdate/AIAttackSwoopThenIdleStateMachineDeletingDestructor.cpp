@@ -13,12 +13,17 @@
 // The complete dtor body is already recovered in VptrTailJumpDestructors.cpp
 // under an address-derived name.  This alias keeps the authentic class name
 // on the wrapper while routing the declaration-only dtor to that exact body.
-#pragma comment(linker, "/alternatename:??1AIAttackSwoopThenIdleStateMachine@@UAE@XZ=??1Rva002BBAC0TailDtor@@UAE@XZ")
+#pragma comment(linker, "/alternatename:??1AIAttackSwoopThenIdleStateMachine@@MAE@XZ=??1Rva002BBAC0TailDtor@@UAE@XZ")
 
 class AIAttackSwoopThenIdleStateMachine
 {
-public:
+protected:
 	virtual ~AIAttackSwoopThenIdleStateMachine();
+private:
+	// Retail's destructor is protected: ILT 0x000298D9 CONFIRMS the @@MAE
+	// spelling and contradicts @@UAE. Only a friend can instantiate the class to
+	// make MSVC emit the scalar-deleting destructor; a friend changes no code.
+	friend void forceAIAttackSwoopThenIdleStateMachineDeletingDestructor();
 };
 
 void forceAIAttackSwoopThenIdleStateMachineDeletingDestructor()

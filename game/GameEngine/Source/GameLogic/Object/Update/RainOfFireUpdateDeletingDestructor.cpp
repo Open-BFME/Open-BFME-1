@@ -7,8 +7,13 @@
 
 class RainOfFireUpdate
 {
-public:
+protected:
 	virtual ~RainOfFireUpdate();
+private:
+	// The destructor is protected (ILT 0x0002F162 CONFIRMS the @@MAE spelling and
+	// contradicts @@UAE), so only a friend can instantiate the class to make MSVC
+	// emit the scalar-deleting destructor. A friend declaration changes no code.
+	friend void forceRainOfFireUpdateDeletingDestructor();
 };
 
 void forceRainOfFireUpdateDeletingDestructor()
