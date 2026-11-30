@@ -30,10 +30,7 @@ public:
 		return m_data ? m_data->data : g_bfmeEmptyAscii;
 	}
 	Int getLength() const { return m_data ? m_data->length : 0; }
-	void concat(const char *str, Int len)
-	{
-		((StringBase<char> *)this)->concat(str, len);
-	}
+	void concat(const char *str, Int len);
 	Int compare(const AsciiString &other) const;
 };
 

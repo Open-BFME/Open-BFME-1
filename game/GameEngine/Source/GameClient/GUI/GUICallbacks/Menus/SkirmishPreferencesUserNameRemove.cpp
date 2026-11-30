@@ -46,10 +46,7 @@ public:
 	AsciiString(const AsciiString &other) : StringBase<char>(other) {}
 	~AsciiString(void) {}
 	void translate(const UnicodeString &text);
-	void concat(const char *text, int length)
-	{
-		((StringBase<char> *)this)->concat(text, length);
-	}
+	void concat(const char *text, int length);
 };
 
 class UnicodeString : private StringBase<WideChar>

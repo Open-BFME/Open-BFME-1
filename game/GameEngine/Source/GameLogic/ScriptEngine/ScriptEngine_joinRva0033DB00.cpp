@@ -23,10 +23,7 @@ public:
 
 	const char *str() const { return m_data ? m_data->data : ""; }
 	int getLength() const { return m_data ? m_data->length : 0; }
-	void concat(const char *str, int len)
-	{
-		((StringBase<char> *)this)->concat(str, len);
-	}
+	void concat(const char *str, int len);
 };
 
 class BFMEScriptEngineFlagLookup

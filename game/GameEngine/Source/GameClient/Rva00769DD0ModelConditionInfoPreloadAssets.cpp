@@ -51,11 +51,7 @@ public:
 	{
 		StringBase<char>::set(source);
 	}
-	void concat(const char *text, int length)
-	{
-		StringBase<char>::concat(text, length);
-	}
-
+	void concat(const char *text, int length);
 	friend AsciiString operator+(AsciiString left, const char *right);
 };
 

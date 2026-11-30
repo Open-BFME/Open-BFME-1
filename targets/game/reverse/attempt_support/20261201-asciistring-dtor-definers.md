@@ -203,3 +203,58 @@ Still wrong, measured refusals in this batch:
 - `SmallGaps/Rva006D23C0ResetGrid.cpp`: its copy is judged `unknown`, not
   `wrong` (no truth for either dtor spelling), so a fix cannot be proven; left
   alone.
+## The `?concat@AsciiString@@QAEXPBDH@Z` pin is an alias, and the guard TUs were wrong to define it
+
+Pin truth (measured, `tools/pin_consistency.py --symbol '?concat@AsciiString@@QAEXPBDH@Z'`):
+
+    ?concat@AsciiString@@QAEXPBDH@Z: 0x00887D60
+        0x00887D60  extent=64 (matched)  owned-by=['?concat@?$StringBase@D@@QAEXPBDH@Z']
+        verdict: consistent
+
+So the `symbols.csv` pin is an **alias to the extent `functions.csv` already
+matches** as `?concat@?$StringBase@D@@QAEXPBDH@Z` (64 bytes at 0x00887D60, in
+`game/Libraries/Source/string/StringBase.cpp`). Retail has one two-argument
+concat body and it belongs to `StringBase<char>`; the `AsciiString` spelling is
+a call-site name, not a second definition. (`one_identity.py` has no `--symbol`
+option; the pin-consistency report plus the 64-byte matched owner settles it.)
+
+Therefore 13 TUs that wrote the forwarder
+
+    void concat(const char *text, int length) { StringBase<char>::concat(text, length); }
+
+emitted a 5-byte COMDAT `jmp ?concat@?$StringBase@D@@QAEXPBDH@Z` under the
+`AsciiString` name (digest `c62c610ede8a`, judged `wrong` against the 64-byte
+truth) and the link kept that 5-byte copy at the pinned address. Declaring the
+member instead of defining it -- `void concat(const char *text, int length);` --
+makes it an undefined reference that resolves to the matched retail body, which
+is what the 12 already-correct TUs in the tree do. 9 TUs converted, all still
+`Functions: OK` with no previously-retail copy lost:
+
+    Common/System/DataChunkOutput.cpp
+    Common/System/SaveGame/GameStateCompactRealMapPathCodeThunk.cpp
+    GameClient/GUI/ControlBar/ControlBarSchemeManagerSetControlBarSchemeByPlayer_4AE080.cpp
+    GameClient/GUI/GUICallbacks/Menus/SkirmishPreferencesUserNameRemove.cpp
+    GameClient/MapMetaData_getBaseDisplayName.cpp
+    GameClient/Rva00769DD0ModelConditionInfoPreloadAssets.cpp
+    GameLogic/Object/Contain/OpenContainGetNaturalRallyPoint.cpp
+    GameLogic/ScriptEngine/BfmeEnableListenerNotify.cpp
+    GameLogic/ScriptEngine/ScriptEngine_joinRva0033DB00.cpp
+
+Refused, do not repeat:
+
+- `W3DRadar_buildTerrainTexture.cpp`, `BitFlagsParseFromINI.cpp`, `Recorder.cpp`,
+  `WindowManager_update.cpp`, `LadderList_checkLadder_Thunk.cpp`,
+  `ControlBarSchemeManagerSetControlBarSchemeByPlayerTemplate_4ADE40.cpp`:
+  removing the member leaves an unresolved **different** spelling
+  (`?concat@AsciiString@@QAEXPBD@Z`, `?concat@AsciiStringAB@@QAEXPBDH@Z`,
+  `?concat@ControlBarSchemeAsciiString@@QAEXPBDH@Z`) with no pin, so the gate
+  fails on the row. They need those names adjudicated first.
+- 12 TUs with two inline concat bodies (`AudioEventRTS*`, `LocalFile.cpp`,
+  `ArchiveFileGetFileList.cpp`, `RecorderReadReplayHeader.cpp`,
+  `WindowManager_loadAptWindow.cpp`, `WK3DAptComponentView3D.cpp`,
+  `Rva007739F0ModelVariant.cpp`, `GameStateRealMapPathToPortableMapPathThunk.cpp`,
+  `GameStatePortableMapPathToRealMapPathThunk.cpp`, `GenerateLadderGameResultsPacket.cpp`,
+  `Rva00621350GameInfoMapPath.cpp`, `ScriptActions_doDisplay*`,
+  `ScriptEngine_appendMessage.cpp`, `Script_getUiText_Thunk.cpp`): patching the
+  `AsciiString` one still leaves a second body (a view class), so the symbol
+  stays defined -- needs the view class to inherit rather than re-declare.

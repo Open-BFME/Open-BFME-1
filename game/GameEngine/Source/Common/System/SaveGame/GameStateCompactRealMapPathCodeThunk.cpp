@@ -107,11 +107,7 @@ public:
         ((StringBase<char> *)this)->set(text, length);
     }
 
-    void concat(const char *text, int length)
-    {
-        ((StringBase<char> *)this)->concat(text, length);
-    }
-
+    void concat(const char *text, int length);
     void toLower()
     {
         ((StringBase<char> *)this)->toLower();
