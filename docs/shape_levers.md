@@ -1,5 +1,55 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## `inline` -> `static` retires a TU-local free function's duplicate COMDAT (2026-12-03)
+
+Symptom: a TU writes its own `inline bool operator==(const AsciiString &, const
+AsciiString &)` (or any other free function) beside a private class view whose
+`str()`/`compare()` it needs. The call sites inline the body, and cl.exe *also*
+emits a COMDAT under the real mangled name, so the census charges the TU with a
+duplicate of the body another source owns (`??8@YA_NABVAsciiString@@0@Z`: 100
+objects, 11 distinct bodies, 62 charged).
+
+Lever: `inline` -> `static`. Internal linkage means no COMDAT is emitted for the
+byproduct copy; the call sites still inline exactly the same instructions, so
+every row stays byte-identical. Measured on 81 TUs at once (GameEngine finder /
+hash TUs 1/1-12/12, WWLib hash-resize TUs 24/24): each TU keeps all its rows,
+`link_check.py CameraMarkerListFind.cpp` loses its `duplicate ??8@...` line, and
+`RvaHashFindAsciiString.cpp` goes 1 -> 0 duplicate lines with 24/24 rows.
+
+Three shapes refuse it, all measured: a TU that also *declares* the function
+(`inline bool operator==(...);` above the definition) gets C2375 (different
+linkage) until the declaration is reconciled; a `_Rb_tree::insert_unique` row
+reordered when the operator lost external linkage (UpgradePairTreeWideInsert
+Unique.cpp, reverted); and a body reached through a reference header (the
+`??M@`/`?removeLastChar@UnicodeString@@` families come from
+`inputs/reference/shims/*/Common/AsciiString.h`, which is a shim edit and
+therefore a full gate).
+
+Same test for a file-scope helper that *is* meant to be per-TU:
+`?SetLobbyAttemptHostJoin@@YAX_N@Z` is rowed in WOLLobbyMenu.cpp, and two sibling
+TUs spelled it `inline`, so both became `static` (7/7 and 5/5 rows kept, the
+duplicate line gone).
+
+## An in-class stand-in keeps its instructions but loses the retail name (2026-12-03)
+
+Symptom: a private view implements a retail member in class
+(`void clearModelConditionState(ModelConditionFlagType bit) { ... }`), so the
+object defines `?clearModelConditionState@Object@@QAEXW4ModelConditionFlagType@@@Z`
+beside the rowed body. Deleting the definition changes the unit's code (measured:
+pulling LANDisplayGameList's `operator=(const WideChar*)` moved the row), so do
+not delete it.
+
+Lever: rename the member and every in-TU call site (`getLANSlot` ->
+`getLANSlotLocal`, `setSeed` -> `setSeedViaILT`, `setState` -> `setStateLocal`).
+The bodies, their inlining and every other instruction are untouched; only the
+local mangled name changes, so one body keeps one name. Measured:
+GameInfoParseOptions.cpp goes from 7 duplicate lines to 1 by renaming five
+GameSlot stand-ins (4/4 rows), GenerateGameSpyGameResultsPacket.cpp to 0
+(`getGameSpySlot`, 4/4), LanGameOptionsMenu_StartPressed.cpp to 0 (`getLANSlot`,
+1/1). Name the replacement descriptively -- `tools/name_regression.py` refuses
+`bfme*` as a converter placeholder, so the `bfmeGetSlotBounded` spelling needs a
+`name_corrections.json` entry instead.
+
 ## Un-odr-use a non-retail inline COMDAT instead of swapping its header (2026-12-02)
 
 Symptom: a unit compiles every ledger row exactly, yet its object defines a

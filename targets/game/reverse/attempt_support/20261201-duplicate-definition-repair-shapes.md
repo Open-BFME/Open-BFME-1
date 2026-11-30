@@ -108,3 +108,37 @@ re-home `??0<cls>ModuleData@@QAE@XZ` / `??_G<cls>ModuleData@@UAEPAXI@Z` to the T
 that must emit them (the `<cls>FriendNewModuleDataThunk.cpp` emits the ctor; the
 `<cls>ModuleDataDestructorThunk.cpp` is MASM and would have to become a C++ TU
 that also emits the deleting dtor), then wrap. Per class, not bulk.
+
+## Batch 3: `inline` -> `static` and stand-in renames, measured (squad18, 2026-12-03)
+
+Both safe shapes scale further than the earlier batches suggested, and both were
+measured on real units this wave.
+
+1. **`inline` -> `static` on a TU-local free function.** 81 TUs spell their own
+   `inline bool operator==(const AsciiString &, const AsciiString &)` next to a
+   private AsciiString view; the call sites inline it and cl.exe also emits a
+   COMDAT under `??8@YA_NABVAsciiString@@0@Z`, which the census charges as a
+   duplicate (100 objects, 11 bodies). `static` gives the byproduct internal
+   linkage: no COMDAT, identical call-site code, every row still verified.
+   Pass signal: `link_check.py <tu>` loses its `duplicate ??8@...` line
+   (CameraMarkerListFind 1 -> 0; RvaHashFindAsciiString 1 -> 0 with 24/24 rows).
+   Refused by: a TU-local `inline` *declaration* above the definition (C2375),
+   and UpgradePairTreeWideInsertUnique.cpp, whose emitted
+   `_Rb_tree::insert_unique` row reorders when the operator loses external
+   linkage (reverted, byte mismatch).
+2. **Rename the stand-in member, never delete it.** Deleting an in-class
+   definition that the unit's rows use changes codegen (measured twice: BfmeAltAAV
+   and LANDisplayGameList). Renaming it and its in-TU call sites does not:
+   GameInfoParseOptions.cpp loses five GameSlot duplicates (7 -> 1 duplicate
+   lines, 4/4 rows), GenerateGameSpyGameResultsPacket.cpp loses
+   `getGameSpySlot` (4/4), LanGameOptionsMenu_StartPressed.cpp loses
+   `getLANSlot` (1/1), and five `setSeed` ILT routes keep their
+   `j_0001f4a6` binding under `setSeedViaILT` (9/9 rows across five TUs).
+   `tools/name_regression.py` treats `bfme*` as a converter placeholder, so a
+   new local name must be descriptive (`<member>Local`, `setSeedViaILT`).
+
+Still open in this family: the 85-TU `??M@YA_NABVAsciiString@@0@Z` (operator!=)
+and `?removeLastChar@UnicodeString@@QAEXXZ` families emit their copies from
+`inputs/reference/shims/*/Common/AsciiString.h` and from local views whose body
+calls `StringBase<T>::removeLastChar()`; both need either a shim edit (full
+gate) or hand-edited declaration blocks, not a bulk substitution.
