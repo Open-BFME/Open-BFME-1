@@ -7,7 +7,11 @@
 #include "../../../Include/Common/ScalarTypes/UnsignedInt.h"
 #include "../../../Include/Common/ScalarTypes/Int.h"
 #include "../../../Include/Common/ScalarTypes/Real.h"
-typedef unsigned char Bool;
+// Retail mangles this class's Bool virtuals and its Bool setter as `_N`, not `E`: the
+// AnimateWindow view here has to spell Bool the way the class really does or every
+// reference it makes lands on a name no definition carries (`?setFinished@AnimateWindow@@
+// QAEXE@Z`, `?updateAnimateWindow@ProcessAnimateWindowSlideFromRightFast@@UAEEPAVAnimateWindow@@@Z`).
+typedef bool Bool;
 
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
 
