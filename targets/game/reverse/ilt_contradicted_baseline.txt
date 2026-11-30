@@ -1643,7 +1643,6 @@ functions	0x001804B0	??0AIBackAwayState@@QAE@PAX@Z
 functions	0x00181C10	?xfer@AIMoveOntoWallState@@MAEXPAVXfer@@@Z
 functions	0x00182120	??_GAIMoveToState@@MAEPAXI@Z
 functions	0x001836A0	?update@AIAttackMeleeHordeApproachTargetState@@UAE?AW4StateReturnType@@XZ
-functions	0x001840E0	??_GAIAttackState@@MAEPAXI@Z
 functions	0x00184110	?createAttackMachine@AIAttackState@@IAEXPAVObject@@@Z
 functions	0x001843A0	?xfer@AIAttackState@@MAEXPAVXfer@@@Z
 functions	0x001852D0	??_GMoveAwayPanicState@@MAEPAXI@Z
@@ -1696,9 +1695,7 @@ functions	0x00193C40	?Get_Key@?$PrimitiveAnimationChannelClass@VVector3@@@@QBEAB
 functions	0x00193EC0	?loadPostProcess@BuildListInfo@@MAEXXZ
 functions	0x00193F60	?writeTeams@SidesList@@QAEXAAVDataChunkOutput@@@Z
 functions	0x00194050	??0LibraryMapsParser@@QAE@PAX000@Z
-functions	0x00194320	??1BuildListInfo@@MAE@XZ
 functions	0x00195120	??$find@H@?$_Rb_tree@HU?$pair@$$CBHI@_STL@@U?$_Select1st@U?$pair@$$CBHI@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHI@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHI@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHI@_STL@@@2@@1@ABH@Z
-functions	0x00195550	??_GBuildListInfo@@MAEPAXI@Z
 functions	0x00195910	??0?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@3@@_STL@@QAE@ABU?$less@VAsciiString@@@1@ABV?$allocator@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@1@@Z
 functions	0x00197400	??$_Destroy@PAURopeInfo@ChinookCombatDropState@@@_STL@@YAXPAURopeInfo@ChinookCombatDropState@@0@Z
 functions	0x00198700	?readDataChunk@LibraryMapLists@@QAE_NAAVDataChunkInput@@PAVDataChunkInfo@@@Z
@@ -1794,7 +1791,6 @@ functions	0x001B5090	?getAccelPitchLimit@Locomotor@@QBEMXZ
 functions	0x001B50C0	?getForwardAccelCoef@Locomotor@@QBEMXZ
 functions	0x001B5860	?getMaxTurnRate@Locomotor@@QBEMPAVObject@@@Z
 functions	0x001B5F60	??C?$OVERRIDE@VWaterTransparencySetting@@@@QBEPBVWaterTransparencySetting@@XZ
-functions	0x001B60B0	??_GLocomotorTemplate@@MAEPAXI@Z
 functions	0x001B6E60	?clearModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BDA@@@@Z
 functions	0x001B7040	?findLocomotorTemplate@LocomotorStore@@QBEPBVLocomotorTemplate@@W4NameKeyType@@@Z
 functions	0x001B74A0	??0LocomotorSet@@QAE@H@Z
@@ -3835,7 +3831,6 @@ functions	0x0048B8D0	?load@GameWindowTransitionsHandler@@QAEXXZ
 functions	0x0048BDF0	?_M_initialize_buckets@?$hashtable@U?$pair@$$CBW4NameKeyType@@P6APAVTransition@@XZ@_STL@@W4NameKeyType@@U?$hash@W4NameKeyType@@@rts@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@P6APAVTransition@@XZ@_STL@@@2@U?$equal_to@W4NameKeyType@@@5@V?$allocator@U?$pair@$$CBW4NameKeyType@@P6APAVTransition@@XZ@_STL@@@2@@_STL@@AAEXI@Z
 functions	0x0048C580	??0ControlBarResizer@@QAE@XZ
 functions	0x0048CBD0	?parseHeaderTemplateDefinition@INI@@SAXPAV1@@Z
-functions	0x00491060	??_GLoadScreen@@MAEPAXI@Z
 functions	0x00491290	??_GGameSpyLoadScreen@@MAEPAXI@Z
 functions	0x004920E0	?init@ShellGameLoadScreen@@
 functions	0x00492400	?init@MultiPlayerLoadScreen@@
@@ -4534,7 +4529,6 @@ functions	0x006708F0	??_GFrameDataManager@@MAEPAXI@Z
 functions	0x00670CB0	?allConnectionsDone@NAT@@IAE_NXZ
 functions	0x00670E90	??_GEstablishConnectionsMenu@@MAEPAXI@Z
 functions	0x006718A0	?send@NATSendMangledPortShim@@QAEXGPAVGameSlot@@@Z
-functions	0x00673550	??_GNetCommandList@@MAEPAXI@Z
 functions	0x00673E20	??1NetWrapperCommandMsg@@MAE@XZ
 functions	0x006742A0	?Set_Vertex_Index_Range@DX8PolygonRendererClass@@QAEXII@Z
 functions	0x00674670	??_GNetWrapperCommandMsg@@MAEPAXI@Z
@@ -6271,7 +6265,6 @@ pins	0x0000F871	?groupIdle@AIGroup@@QAEXH@Z
 pins	0x0000F8D0	??0NetFrameResendRequestCommandMsg@@QAE@XZ
 pins	0x0000F94D	?refreshAllPlayerControls@SkirmishScreenState@@QAEXXZ
 pins	0x0000F952	?insert_unique@?$_Rb_tree@$$CBV?$BitFlags@$0L@@@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@U?$_Select1st@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@@3@UMapHelper@?$SparseMatchFinder@VArmorTemplateSet@@V?$BitFlags@$0L@@@@@V?$allocator@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@@2@@2@U32@ABU?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@2@@Z
-pins	0x0000F9AC	??_GLocomotorTemplate@@MAEPAXI@Z
 pins	0x0000F9B6	?ReAcquireResources@W3DVolumetricShadowManager@@QAE_NXZ
 pins	0x0000FA3D	??4ParticleSystemHandle@@QAEAAV0@ABV0@@Z
 pins	0x0000FAD3	?construct@OrthoEmissionVelocityTemplateCtorShim@FXParticleSystem@@QAEXXZ
@@ -7436,7 +7429,6 @@ pins	0x00032934	?_M_insert@?$_Rb_tree@HU?$pair@$$CBHI@_STL@@U?$_Select1st@U?$pai
 pins	0x00032934	?_M_insert@?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@VObjectCreationList@@@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@VObjectCreationList@@@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@VObjectCreationList@@@_STL@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4NameKeyType@@VObjectCreationList@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBW4NameKeyType@@VObjectCreationList@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4NameKeyType@@VObjectCreationList@@@2@0@Z
 pins	0x00032934	?_M_insert@?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@2@0@Z
 pins	0x00032966	?updateScorches@BaseHeightMapScorchUpdater@@QAEXXZ
-pins	0x0003296B	??1LocomotorTemplate@@MAE@XZ
 pins	0x00032AA6	?getRemainingFrames@OCLUpdate@@QAEIXZ
 pins	0x00032AF1	_W3AtlThrowLastWin32@0
 pins	0x00032C95	??1PartitionCell@@QAE@XZ
@@ -7633,7 +7625,6 @@ pins	0x0003A3D2	??0?$pair@$$CBVAsciiString@@VBannerType@@@_STL@@QAE@ABVAsciiStri
 pins	0x0003A3EB	??$_Construct@UPayload@DeliverPayloadNugget@@U12@@_STL@@YAXPAUPayload@DeliverPayloadNugget@@ABU12@@Z
 pins	0x0003A48B	??1Transport@@QAE@XZ
 pins	0x0003A4E5	?isGoalPosWithinAttackRange@Weapon@@QBE_NPBVObject@@PBUCoord3D@@01H@Z
-pins	0x0003A571	??_GLoadScreen@@MAEPAXI@Z
 pins	0x0003A6DE	??1EnragedBehaviorModuleData@@UAE@XZ
 pins	0x0003A76A	?getInt@Dict@@QBEHHPA_N@Z
 pins	0x0003A8FF	??0HorseHordeContainBase@@QAE@PAVThing@@PBVModuleData@@@Z
@@ -7967,7 +7958,6 @@ pins	0x000461FF	?getRadiusAndCenter@Pathfinder@@IAEXPBVObject@@AAHAA_N@Z
 pins	0x00046259	??0DeflectSpecialPowerModuleData@@QAE@XZ
 pins	0x0004629F	??0TerrainLogicBase@@QAE@XZ
 pins	0x000462EA	?playMoveVoiceResponse@AIUpdateInterface@@IAEXPBUCoord3D@@@Z
-pins	0x0004634E	??1LoadScreen@@MAE@XZ
 pins	0x000463A3	?setShadowStencil@W3DVolumetricShadowManager@@QAEXH@Z
 pins	0x0004650B	?findAllyNear@AI@@QAEPAVObject@@PAV2@MH@Z
 pins	0x00046538	?winGetUserData@GameWindow@@QAEPAXXZ
