@@ -1,7 +1,10 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWDebug /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Include
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWDebug /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Include
 // stlport
 // ?rva0038F7B0@GameLogic@@QAEXPAUObjectMapVector@@PBW4KindOfType@@1_N@Z  (EA: GameLogic::loadAllObjects)
 // Retail 0x0038F7B0..0x003900CF (2335 bytes, ret 0x10). Sole caller GameLogic::startNewGame.
+// ?createBridgeObjectsRva003916F0@GameLogic@@QAEX_N@Z
+// Retail 0x003916F0..0x00391944 (596 bytes, ret 4): the bridge-object phase of
+// GameLogic::startNewGame (ILT 0x0002835D), which passes its vector to 0x0038F7B0.
 #include <math.h>
 #include <string.h>
 #define __PLACEMENT_VEC_NEW_INLINE  // always.h defines array placement-new itself
@@ -161,6 +164,7 @@ class Object : public Thing
 public:
 	void updateObjValuesFromMapProperties(Dict *props);
 	void setLayer(PathfindLayerEnum layer);
+	void onLevelStart(Dict *props);
 	char m_pad004[0x1f0 - 4];
 	BehaviorModule **m_behaviors;
 };
@@ -188,6 +192,14 @@ public:
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
 	virtual Real getGroundHeight(Real x, Real y, Coord3D *normal = 0);
 	virtual Real getHeightAndNormal(Real x, Real y, Bool a, Coord3D *normal, Bool b);
+	virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+	virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+	virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+	virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
+	virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42();
+	virtual void v43(); // addBridgeToLogic (symbols.csv: Snapshot-vtable slot 43)
+	virtual void addLandmarkBridgeToLogic(Object *bridgeObj);
 	PathfindLayerEnum getLayerForDestination(Object *obj, const Coord3D *pos);
 	__forceinline void placeTree(const ThingTemplate *t, const Coord3D *pos, const Matrix3D *mtx, Real scale)
 	{
@@ -272,16 +284,19 @@ public:
 // Created-object records: object pointer then map-object pointer (0x0038EB40 copies both).
 struct Gen_t_0038eb40_p8cd { Object *first; MapObject *second; };
 typedef Gen_t_0038eb40_p8cd ObjectMapPair;
+// Retail's push_back (0x0038EB40) and reallocating insert (0x0038BAD0) are the
+// STLport members of this vector and stay visible here: VC7.1 then proves that
+// neither 0x0038F7B0 nor push_back retains the caller's vector, which keeps its
+// begin pointer in EBP across 0x003916F0's level-start loop. Only the element
+// construct stays out of line (0x00385CC0 through ILT 0x0002A56D).
 namespace _STL {
-template <> void vector<Gen_t_0038eb40_p8cd, allocator<Gen_t_0038eb40_p8cd> >::push_back(const Gen_t_0038eb40_p8cd &x);
+template <> void _Construct<Gen_t_0038eb40_p8cd, Gen_t_0038eb40_p8cd>(Gen_t_0038eb40_p8cd *__p, const Gen_t_0038eb40_p8cd &__val);
 }
-struct ObjectMapVector
+struct ObjectMapVector : public _STL::vector<ObjectMapPair>
 {
-	__forceinline void push_back(const ObjectMapPair &p)
-	{
-		((_STL::vector<Gen_t_0038eb40_p8cd> *)this)->push_back(p);
-	}
 };
+typedef ObjectMapVector BridgeVector003916F0;
+typedef ObjectMapPair BridgePair003916F0;
 
 static __forceinline void serviceOS()
 {
@@ -294,6 +309,7 @@ class GameLogic
 {
 public:
 	void rva0038F7B0(ObjectMapVector *created, const KindOfType *skipKind, const KindOfType *requireKind, Bool loadingSaveGame);
+	void createBridgeObjectsRva003916F0(Bool loadingSaveGame);
 	__forceinline Int getGameMode() const { return m_gameMode; }
 	char m_pad[0x10c];
 	Int m_gameMode;
@@ -486,4 +502,80 @@ void GameLogic::rva0038F7B0(ObjectMapVector *created, const KindOfType *skipKind
 		}
 	}
 	Rva009EBAC0((Int)&assets);
+}
+
+// The 0x14-byte asset group: its constructor is retail 0x00143B20 (ILT
+// 0x0002FB80) and its cleanup is the pointer-set tree destructor, as the
+// AssetCatalog.cpp and ImageLoad.cpp views spell it.
+class BfmeList950B
+{
+public:
+	BfmeList950B();
+	~BfmeList950B() { ((AssetTree *)this)->~AssetTree(); }
+	AssetTreeHeader *m_header;
+	UnsignedInt m_count;
+	UnsignedInt m_compare;
+	UnsignedInt m_pad;
+	Bool m_changed;
+};
+
+// RVA003916F0: create the bridge map objects first (Zero Hour startNewGame's
+// "Special case, load any bridge map objects" loop), then the
+// WALK_ON_TOP_OF_WALL objects through 0x0038F7B0, then start every created
+// object's level. The exact method name is not established.
+void GameLogic::createBridgeObjectsRva003916F0(Bool loadingSaveGame)
+{
+	BridgeVector003916F0 created;
+	for (MapObject *map = BfmeTheMapObjectListHolder->m_head; map; map = map->m_next)
+	{
+		Rva0134FAA0->update();
+		Rva0090F050();
+		if (map->m_flags & 0x36)
+			continue;
+		const ThingTemplate *thing = map->getThingTemplate();
+		if (!thing || !thing->m_b485)
+			continue;
+		AssetLoadMode flag;
+		BfmeList950B extra;
+		((ThingTemplate *)thing)->rva00144DC0(reinterpret_cast<AssetList &>(extra), &flag);
+		Rva009EBAC0((Int)&extra);
+		if (!loadingSaveGame)
+		{
+			Team *team = ThePlayerList->getNeutralPlayer()->getDefaultTeam();
+			Object *obj = TheThingFactory->newObject(thing, team, ObjectStatusBits(), 0);
+			if (obj)
+			{
+				const Coord3D *loc = map->getLocation();
+				Coord3D pos;
+				pos.x = loc->x;
+				pos.y = loc->y;
+				pos.z = loc->z;
+				pos.z += TheTerrainLogic->getGroundHeight(pos.x, pos.y);
+				Real angle = map->getAngle();
+				Real normalized = normalizeAngle(angle);
+				obj->setOrientation(normalized);
+				obj->setPosition(&pos);
+				if (thing->m_b485)
+					TheTerrainLogic->addLandmarkBridgeToLogic(obj);
+				BridgePair003916F0 pair;
+				pair.first = obj;
+				pair.second = map;
+				created.push_back(pair);
+				obj->updateObjValuesFromMapProperties(&map->m_properties);
+			}
+		}
+	}
+	{
+		// KINDOF 59 (WALK_ON_TOP_OF_WALL, retail kind-name table 0x00EAA068)
+		// as 0x0038F7B0's required-kind filter.
+		KindOfType progress = (KindOfType)59;
+		rva0038F7B0(&created, 0, &progress, loadingSaveGame);
+	}
+	BridgeVector003916F0::iterator last = created.end();
+	for (BridgeVector003916F0::iterator it = created.begin(); it != last; ++it)
+	{
+		Rva0134FAA0->update();
+		Rva0090F050();
+		it->first->onLevelStart(&it->second->m_properties);
+	}
 }
