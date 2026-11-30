@@ -59,13 +59,40 @@ public:
 	unsigned char m_privateStatus;
 };
 
+// Four names this unit references had no body. Each is bound to the code retail
+// actually reaches, decoded from this row's own calls (tools/callees.py
+// 0x002DCF70 428) and from the filter tables the row materialises:
+//   ?invoke@BfmeObjectEventDispatch@@QAEXPAX0PAUBfmeDelayedLuaEventList@@@Z ->
+//   the row's call at 0x0003D4E7, the rowed 5-byte thunk ?j_0003d4e7 (target
+//   0x002E5790, the matched 589-byte ?dispatch@Rva002E5790Call), whose inferred
+//   ABI is __thiscall with three stack slots -- exactly this call.
+//   ?iterate@PartitionManager... -> 0x009F2960, the rowed six-argument wide
+//   forwarder ?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z
+//   (57 B, matched): hidden return pointer plus five 4-byte slots.
+//   base getPlayerMask -> the value all four filter tables share, 0x0043B9E4 =
+//   ?j_0003b9e4 onto the rowed 4-byte leaf ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0).
+//   Relationship getPlayerMask -> ??_7PartitionFilterRelationship@@6B@ (VA
+//   0x00C85DC0) slot [2] = 0x004034DB = ?j_000034db onto the rowed non-virtual
+//   ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (78 B, 0x001DC910).
+// Both virtual spellings have no ledger row, so each override forwards into the
+// pinned ILT instead of inventing a body.
+#pragma comment(linker, "/alternatename:?invoke@BfmeObjectEventDispatch@@QAEXPAX0PAUBfmeDelayedLuaEventList@@@Z=?j_0003d4e7@@YAXXZ")
+#pragma comment(linker, "/alternatename:?iterate@PartitionManager@@QAE?AURva0025ED50WideResult@@PBUCoord3D@@MW4IterOrderType@@PAVPartitionFilter@@_N@Z=?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z")
+
+void j_0003b9e4();	// ILT onto ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0)
+void j_000034db();	// ILT onto ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
 	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual Int getPlayerMask()
+	{
+		typedef Int (__fastcall *Call)(void *);
+		return ((Call)j_0003b9e4)(this);
+	}
 
 	PartitionFilter *m_next;
 };
@@ -77,7 +104,11 @@ public:
 		: m_obj(obj), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
 	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	virtual Int getPlayerMask()
+	{
+		typedef Int (__fastcall *Call)(void *);
+		return ((Call)j_000034db)(this);
+	}
 
 	Object *m_obj;
 	Int m_flags;
