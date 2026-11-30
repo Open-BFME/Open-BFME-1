@@ -81,11 +81,13 @@ int Gen_008C41D0::bfmeValue(void) const
 	return 0;
 }
 
-extern int g_bfmeFirstEB;					// retail 0x01346DDC
-extern int g_bfmeSecondEB;					// retail 0x01346DE0
-extern int g_bfmeThirdEB;					// retail 0x012D718C
-extern int g_bfmeFourthEB;					// retail 0x012D7190
-extern int g_bfmeFifthEB;					// retail 0x012D7194
+// Retail's five cells hold these values; the reset pass only rewrites two of
+// them, so the initializers are as much a part of the datum as the address.
+int g_bfmeFirstEB = 0;					// retail 0x01346DDC
+int g_bfmeSecondEB = 0;					// retail 0x01346DE0
+int g_bfmeThirdEB = 7;					// retail 0x012D718C
+int g_bfmeFourthEB = 2;					// retail 0x012D7190
+int g_bfmeFifthEB = 5;					// retail 0x012D7194
 
 // ?bfmeResetGlobals@@YAXXZ
 void __cdecl bfmeResetGlobals(void)

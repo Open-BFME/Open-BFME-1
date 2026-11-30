@@ -22,11 +22,11 @@ void BfmeThingDYA::bfmeGoDYA(void *a)
 	m_bfmeX = -1;
 }
 
-extern char g_bfmeInitDYB;
-extern int g_bfmeT0DYB;
-extern int g_bfmeAccDYB;
+char g_bfmeInitDYB = 0;				// retail 0x012ED8B0
+extern int g_bfmeT0DYB;				// 0x012ED8A0 shares a home with g_bfmeStartDYB
+int g_bfmeAccDYB = 0;				// retail 0x012ED8A4
 extern unsigned __int64 g_bfmeStartDYB;
-extern unsigned __int64 g_bfmeElapsedDYB;
+unsigned __int64 g_bfmeElapsedDYB = 0;		// retail 0x012ED8A8
 
 void bfmeGoDYB()
 {

@@ -13,8 +13,12 @@ class WW3D { public: static void Sync(unsigned int); };
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 void bfmeResetGlobals(void);
 Rva00785FD0Renderer *g_rva00785FD0Renderer = 0;
-extern unsigned rva01346DD8, g_open2SyncB, g_open2SyncA, rva0133F420, rva0133F424;
-extern unsigned rva01306968, g_open2Accumulated, g_open2Started;
+unsigned rva01346DD8 = 0;		// retail 0x01346DD8
+extern unsigned g_open2SyncB, g_open2SyncA;
+unsigned rva0133F420 = 0;		// retail 0x0133F420
+unsigned rva0133F424 = 0;		// retail 0x0133F424
+unsigned rva01306968 = 0;		// retail 0x01306968
+extern unsigned g_open2Accumulated, g_open2Started;
 extern unsigned char g_open2Running;
 void BfmeThingSGA::bfmeOneSGA()
 {
