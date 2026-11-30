@@ -1,10 +1,13 @@
-// ?xfer@GameLogic@@MAEXPAVXfer@@@Z
-// partial score=0.9957 date=2026-09-25
-// compile fix 2026-10-12: string_base.h included before ascii_string.h carries the
-// str/isEmpty<char> specializations; duplicate ~AsciiString removed. Scratch compiles to
-// 2323B/79relocs/10 non-reloc diffs at +0x736..+0x740 (inlined STLport _Ht_iterator++
-// slow path; begin->ecx vs retail begin->eax; regalloc wall, shape_search exhausted).
+// ?DoXfer@GameLogic@@MAEXAAVXfer@@@Z
+// partial score=1.0 date=2026-11-30
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/stringbaseunicode /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/GameEngine/Source/Common/System
+// ?DoXfer@GameLogic@@MAEXAAVXfer@@@Z
+// GameLogic::DoXfer (Snapshot slot 3 via ILT 0x000464BB; ilt_oracle CONFIRMED exact).
+// StringBase<char>::str() spelled `if (m_data) return peek(); return &TheNullChr;`:
+// the optimizer then if-converts it to retail's lea/jne form AND the control-bar walk's
+// inlined _M_skip_to_next takes bucket _M_start in EAX (retail). The old explicit
+// `text=peek(); if(!m_data) text=...` spelling gave the same str bytes but put _M_start
+// in ECX (10-byte residue at +0x736); the header's ternary leaves loop 2's str branchy.
 // stlport
 // GameLogic secondary Snapshot transfer, RVA00391C40,2323B.
 // Secondary receiver is complete-object+8. See IDENTITY.md and LAYOUTS.md.
@@ -16,7 +19,7 @@
 #include <bitset>
 typedef _STL::bitset<86> Rva00391C40StatusBits;
 #include "string_base.h"
-template<> inline const char *StringBase<char>::str() const {const char *text=&m_data->data[0];if(!m_data)text="";return text;}
+template<> inline const char *StringBase<char>::str() const {static const char TheNullChr=0;if(m_data)return peek();return &TheNullChr;}
 template<> inline bool StringBase<char>::isEmpty() const {return !m_data || m_data->length==0;}
 #include "ascii_string.h"
 template<> __declspec(nothrow) int StringBase<wchar_t>::compare(const StringBase<wchar_t>&) const;
@@ -75,9 +78,14 @@ struct Rva00391C40Hash {
     unsigned operator()(AsciiString value) const {return (unsigned)_STL::__stl_hash_string(value.str());}
 };
 struct Rva00391C40Equal { bool operator()(const AsciiString&a,const AsciiString&b)const; };
+// The buildable-status map's functors keep the address of its out-of-line
+// begin instantiation (0x00388070): the authentic rts spelling is
+// ilt_oracle-contradicted there, so the type stays address-named.
+struct Rva00388070Hash : Rva00391C40Hash {};
+struct Rva00388070Equal : Rva00391C40Equal {};
 struct Rva00391C40Button { char pad000[12]; AsciiString at00c; };
-template<class T> struct Rva00391C40Map {
-    typedef _STL::hash_map<AsciiString,T,Rva00391C40Hash,Rva00391C40Equal> Native;
+template<class T,class H=Rva00391C40Hash,class E=Rva00391C40Equal> struct Rva00391C40Map {
+    typedef _STL::hash_map<AsciiString,T,H,E> Native;
     typedef typename Native::const_iterator const_iterator;
     Native table;
     const_iterator first(void(*target)()) const {
@@ -154,13 +162,14 @@ struct Rva00391C40Control {
     }
 };
 struct Rva00391C40Secondary : SubsystemInterface,Snapshot {};
-extern Rva00391C40PlayerList *g_Rva00391C40PlayerList;
-extern Rva00391C40Factory *g_Rva00391C40Factory;
-extern Rva00391C40Control *g_Rva00391C40Control;
-extern Snapshot *g_Rva00391C40Snapshot012F4CB0;
-extern Rva00391C40Secondary *g_Rva00391C40Snapshot012F086C;
-extern Rva00391C40Secondary *g_Rva00391C40Snapshot012F1044;
-extern const AsciiString g_Rva00391C40Empty;
+class PlayerList; class ThingFactory; class ControlBar;
+class CampaignManager; class CaveSystem; class LargeGroupAudio;
+extern PlayerList *ThePlayerList;           // 0x012ED748 (data_rows)
+extern ThingFactory *TheThingFactory;       // 0x012EF1D8 (data_rows)
+extern ControlBar *TheControlBar;           // 0x012F33F8 (data_rows)
+extern CampaignManager *TheCampaignManager; // 0x012F4CB0 (data_rows)
+extern CaveSystem *TheCaveSystem;           // 0x012F086C (dir32)
+extern LargeGroupAudio *TheLargeGroupAudio; // 0x012F1044 (data_rows)
 struct Rva00391C40Complete {
     void enter() {if(at1a0==0)setFPMode();++at1a0;}
     void leave() {--at1a0;}
@@ -174,19 +183,9 @@ struct Rva00391C40Complete {
     void toc(Xfer*xfer) {typedef void(Rva00391C40Complete::*P)(Xfer*);union{void(*raw)();P member;}r={j_0001e759};(this->*r.member)(xfer);}
     void prepare() {typedef void(Rva00391C40Complete::*P)();union{void(*raw)();P member;}r={j_000424b0};(this->*r.member)();}
 };
-// TU ABI view: preserve the witnessed secondary slot with the source xfer(Xfer*)
-// signature; the shared Snapshot header spells it DoXfer(Xfer&) instead.
-class Rva00391C40SnapshotInterface {
+class GameLogic : public SubsystemInterface, public Snapshot {
 public:
-    virtual ~Rva00391C40SnapshotInterface();
-    virtual const char *slot004()=0;
-    virtual void slot008()=0;
-protected:
-    virtual void xfer(Xfer*)=0;
-};
-class GameLogic : public SubsystemInterface, public Rva00391C40SnapshotInterface {
-public:
-    Rva00391C40Map<BuildableStatus> at00c;
+    Rva00391C40Map<BuildableStatus,Rva00388070Hash,Rva00388070Equal> at00c;
     Rva00391C40Map<Rva00391C40Button*> at020;
     char pad034[8]; unsigned at03c;
     char pad040[0x4c]; int at08c;
@@ -201,111 +200,111 @@ public:
     void prepare() {typedef void(GameLogic::*P)();union{void(*raw)();P member;}r={j_000424b0};(this->*r.member)();}
     Rva00391C40Entry *find(AsciiString name) {typedef Rva00391C40Entry*(GameLogic::*P)(AsciiString);union{void(*raw)();P member;}r={j_00030bb1};return (this->*r.member)(name);}
 protected:
-    virtual void xfer(Xfer *xfer);
+    virtual void DoXfer(Xfer &xfer);
 };
-void GameLogic::xfer(Xfer *xfer) {
+void GameLogic::DoXfer(Xfer &xfer) {
     unsigned id;
     union { Xfer::Version version; unsigned versionWord; };version.data[0]=1;version.data[1]=4;
-    *xfer==version;
+    xfer==version;
     if(version.data[1]>=4 && at10c==2) {
         SkirmishPreferences prefs;
         UnicodeString name=prefs.getUserName();
-        *xfer==name;
-        if(xfer->IsLoading() && prefs.getUserName().compare(name)!=0) {
+        xfer==name;
+        if(xfer.IsLoading() && prefs.getUserName().compare(name)!=0) {
             typedef void(SkirmishPreferences::*P)(UnicodeString);
             union {void(*raw)();P member;}r={j_00045935};(prefs.*r.member)(name);
             prefs.writeRoute();
         }
     }
-    *xfer==at03c;
-    *xfer==at168;
-    *xfer==at114;
-    if(xfer->IsLightCRC()) {
+    xfer==at03c;
+    xfer==at168;
+    xfer==at114;
+    if(xfer.IsLightCRC()) {
         for(Rva00391C40Object *obj=at0a8;obj;obj=obj->at088) {
-            Coord3D pos=obj->at038;*xfer==(Coord3DBase&)pos;
+            Coord3D pos=obj->at038;xfer==(Coord3DBase&)pos;
         }
         return;
     }
     Rva00391C40Complete *owner=(Rva00391C40Complete*)this;
     owner->enter();
-    owner->toc(xfer);
-    if(xfer->IsLoading())owner->prepare();
+    owner->toc(&xfer);
+    if(xfer.IsLoading())owner->prepare();
     unsigned count=getCount();
-    *xfer==count;
-    if(xfer->IsStoring()) {
+    xfer==count;
+    if(xfer.IsStoring()) {
         for(Rva00391C40Object *obj=at0a8;obj;obj=obj->at088) {
             typedef Rva00391C40Entry*(Rva00391C40Complete::*P)(AsciiString);
             union{void(*raw)();P member;}r={j_00030bb1};
             Rva00391C40Entry *entry=(owner->*r.member)(obj->get()->at020);
             if(!entry)throw XferException(5,0);
-            *xfer==entry->at004;
-            id=obj->at074;transferId(xfer,&id);
-            ((Rva00391C40BlockView*)xfer)->begin("Object");
-            *xfer==*(Snapshot*)obj;
-            ((Rva00391C40BlockView*)xfer)->end();
+            xfer==entry->at004;
+            id=obj->at074;transferId(&xfer,&id);
+            ((Rva00391C40BlockView*)&xfer)->begin("Object");
+            xfer==*(Snapshot*)obj;
+            ((Rva00391C40BlockView*)&xfer)->end();
         }
     } else {
-        Rva00391C40Team *team=g_Rva00391C40PlayerList->at014->at230;
+        Rva00391C40Team *team=((Rva00391C40PlayerList*)ThePlayerList)->at014->at230;
         unsigned short number;
         for(unsigned i=0;i<count;++i) {
-            Rva00391C40TransferUnsignedShort(xfer, &number);
+            Rva00391C40TransferUnsignedShort(&xfer, &number);
             Rva00391C40Entry *entry=owner->findId(number);
             if(!entry)throw XferException(5,0);
-            transferId(xfer,&id);
-            Rva00391C40Thing *thing=g_Rva00391C40Factory->find(entry->at000);
-            if(!thing) {((Rva00391C40BlockView*)xfer)->skip("Object");continue;}
+            transferId(&xfer,&id);
+            Rva00391C40Thing *thing=((Rva00391C40Factory*)TheThingFactory)->find(entry->at000);
+            if(!thing) {((Rva00391C40BlockView*)&xfer)->skip("Object");continue;}
             union { bool flag; unsigned flagWord; };flag=false;
             Rva00391C40Extra extra;
             thing->read(&extra,&flag);
             Rva009EBAC0((int)&extra);
             // The callee's third argument is the 86-bit ObjectStatus mask,
             // not a position: canonical ThingFactory::newObject pin + forwarder.
-            Rva00391C40Object *obj=g_Rva00391C40Factory->create(thing,team,Rva00391C40StatusBits(),id);
-            ((Rva00391C40BlockView*)xfer)->begin("Object");
-            *xfer==*(Snapshot*)obj;
-            ((Rva00391C40BlockView*)xfer)->end();
+            Rva00391C40Object *obj=((Rva00391C40Factory*)TheThingFactory)->create(thing,team,Rva00391C40StatusBits(),id);
+            ((Rva00391C40BlockView*)&xfer)->begin("Object");
+            xfer==*(Snapshot*)obj;
+            ((Rva00391C40BlockView*)&xfer)->end();
         }
     }
-    *xfer==*g_Rva00391C40Snapshot012F4CB0;
-    *xfer==*(Snapshot*)g_Rva00391C40Snapshot012F086C;
-    *xfer==*(Snapshot*)g_Rva00391C40Snapshot012F1044;
-    *xfer==at090;*xfer==at110;
-    if(xfer->IsStoring()) {
-        for(Rva00391C40Map<BuildableStatus>::const_iterator it=((const Rva00391C40Map<BuildableStatus>::Native&)at00c.table).begin();it!=at00c.table.end();++it) {
+    xfer==*(Snapshot*)TheCampaignManager;
+    xfer==*(Snapshot*)(Rva00391C40Secondary*)TheCaveSystem;
+    xfer==*(Snapshot*)(Rva00391C40Secondary*)TheLargeGroupAudio;
+    xfer==at090;xfer==at110;
+    if(xfer.IsStoring()) {
+        for(Rva00391C40Map<BuildableStatus,Rva00388070Hash,Rva00388070Equal>::const_iterator it=((const Rva00391C40Map<BuildableStatus,Rva00388070Hash,Rva00388070Equal>::Native&)at00c.table).begin();it!=at00c.table.end();++it) {
             AsciiString name=it->first;BuildableStatus value=it->second;
-            *xfer==name;transferBuildable(xfer,&value);
+            xfer==name;transferBuildable(&xfer,&value);
         }
-        AsciiString empty;*xfer==empty;
+        AsciiString empty;xfer==empty;
     } else {
         if(!at00c.table.empty())throw XferException(5,0);
         for(;;) {
-            AsciiString name;*xfer==name;if(name.isEmpty())break;
-            BuildableStatus value;transferBuildable(xfer,&value);
+            AsciiString name;xfer==name;if(name.isEmpty())break;
+            BuildableStatus value;transferBuildable(&xfer,&value);
             at00c.index(name,j_00033a96)=value;
         }
     }
-    *xfer==at091;*xfer==at092;*xfer==at093;*xfer==at098;
-    if(version.data[1]>=3)transferDifficulty(xfer,&at09c);
-    *xfer==at16c;
-    if(xfer->IsStoring()) {
+    xfer==at091;xfer==at092;xfer==at093;xfer==at098;
+    if(version.data[1]>=3)transferDifficulty(&xfer,&at09c);
+    xfer==at16c;
+    if(xfer.IsStoring()) {
         for(Rva00391C40Map<Rva00391C40Button*>::const_iterator it=at020.table.begin();it!=at020.table.end();++it) {
             AsciiString name=it->first;
-            AsciiString value=it->second?it->second->at00c:g_Rva00391C40Empty;
-            *xfer==name;*xfer==value;
+            AsciiString value=it->second?it->second->at00c:AsciiString::TheEmptyString;
+            xfer==name;xfer==value;
         }
-        AsciiString empty;*xfer==empty;
+        AsciiString empty;xfer==empty;
     } else {
         if(!at020.table.empty())throw XferException(5,0);
         for(;;) {
-            AsciiString name;*xfer==name;if(name.isEmpty())break;
-            AsciiString value;*xfer==value;
+            AsciiString name;xfer==name;if(name.isEmpty())break;
+            AsciiString value;xfer==value;
             Rva00391C40Button *button=0;
-            if(!value.isEmpty())button=g_Rva00391C40Control->find(value);
+            if(!value.isEmpty())button=((Rva00391C40Control*)TheControlBar)->find(value);
             at020.index(name,j_00008170)=button;
         }
     }
-    *xfer==at08c;
-    if(version.data[1]>=2)*xfer==at096;
+    xfer==at08c;
+    if(version.data[1]>=2)xfer==at096;
     at15c.clear();
     owner->leave();
 }
