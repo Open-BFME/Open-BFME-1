@@ -4,38 +4,48 @@
 
 #include <vector>
 
+// These members are retail's StringBase<char> bodies, matched in
+// game/Libraries/Source/string/StringBase.cpp:
+//   ?isEmpty@?$StringBase@D@@QBE_NXZ      0x0005E4C0
+//   ?str@?$StringBase@D@@QBEPBDXZ         0x0005F270
+//   ?releaseBuffer@?$StringBase@D@@AAEXXZ 0x00887940
+// Retail's shutdown body calls 0x00887940 directly (`call 0xc87940` at
+// +0x00a5), so the release below must spell that name: `clear` is only the
+// 5-byte jmp thunk at 0x000680C0, and declaring the members on the AsciiString
+// stand-in names bodies retail does not hold (`?clear@AsciiString@`,
+// `?isEmpty@AsciiString@`), which is why this file used to need an
+// /alternatename rewrite to a destructor. Offsets are unchanged.
 template <typename T> class StringBase
 {
     friend class AsciiString;
+    friend class BfmeAptScreenOnlineShell;
 
-private:
-    StringBase( const T *text );
-    StringBase( const StringBase<T> &other );
-    ~StringBase();
-    void clear();
-
-    void *m_data;
-};
-
-class AsciiString : private StringBase<char>
-{
 public:
-    ~AsciiString() { clear(); }
-
     bool isEmpty() const
     {
         return !m_data || *(const unsigned short *)( (const char *)m_data + 4 ) == 0;
     }
 
-    const char *str() const
+    const T *str() const
     {
-        return m_data ? (const char *)m_data + 8 : "";
+        return m_data ? (const T *)( (const char *)m_data + 8 ) : (const T *)"";
     }
 
-    void clear();
+private:
+    void releaseBuffer();
+
+    StringBase( const T *text );
+    StringBase( const StringBase<T> &other );
+    ~StringBase();
+
+    void *m_data;
 };
 
-#pragma comment(linker, "/alternatename:?clear@AsciiString@@QAEXXZ=??1AsciiString@@QAE@XZ")
+class AsciiString : public StringBase<char>
+{
+public:
+    ~AsciiString() { releaseBuffer(); }
+};
 
 class _bfme_AptGameWindow
 {
@@ -156,7 +166,7 @@ int BfmeAptScreenOnlineShell::shutdown()
             (void *)owner,
             "LoadScreen", 1,
             name, 0, 0, 0, 0 );
-        m_name.clear();
+        m_name.releaseBuffer();
 
         if( TheGameSpyInfo )
         {
