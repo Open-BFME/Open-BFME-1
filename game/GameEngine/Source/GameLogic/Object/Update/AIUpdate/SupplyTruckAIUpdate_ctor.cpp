@@ -113,6 +113,19 @@ public:
 	Object *getObject() const { return m_object; }
 };
 
+// The dir32 record holds ??_7SupplyTruckAIUpdate@@6BST_RootBase@@@ for this base's
+// secondary table at 0x010C8FE8, and the matched sibling
+// SupplyTruckAIUpdateDestructorThunk.cpp spells the class `ST_RootBase`. An empty
+// derived layer carries that name without inventing a constructor to pin: the
+// layer adds no members and no virtuals, so the emitted ctor call is still the
+// pinned ??0AnimalAIUpdateBase.
+class ST_RootBase : public AnimalAIUpdateBase
+{
+public:
+	ST_RootBase( Thing *thing, const ModuleData *moduleData )
+		: AnimalAIUpdateBase( thing, moduleData ) {}
+};
+
 // The remaining secondary bases, each named for the vtable this body stores
 // into it. Only their widths are witnessed, and each width is fixed by where
 // the next vptr store lands.
@@ -138,7 +151,7 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SupplyTruckAIUpdate.h
-class SupplyTruckAIUpdate : public AnimalAIUpdateBase, public ST_Iface1,
+class SupplyTruckAIUpdate : public ST_RootBase, public ST_Iface1,
 	public ST_Iface2, public ST_Iface3, public ST_Iface4,
 	public Rva010C8E90Base
 {
@@ -164,7 +177,7 @@ private:
 // ??0SupplyTruckAIUpdate@@QAE@PAVThing@@PBVModuleData@@@Z
 // Zero Hour's body unchanged, bar the members BFME added at +0x350..+0x361.
 SupplyTruckAIUpdate::SupplyTruckAIUpdate( Thing *thing, const ModuleData *moduleData ) :
-	AnimalAIUpdateBase( thing, moduleData ),
+	ST_RootBase( thing, moduleData ),
 	m_suppliesDepletedVoice( Rva01336E50Str, 0 )
 {
 	*(volatile unsigned int *)&m_supplyTruckStateMachine = 0;
