@@ -723,6 +723,12 @@ class LuaScriptEngine;
 class Rva001D0610Lua { public: void *rva002EBF60(const AsciiString &); };
 extern LuaScriptEngine *TheLuaScriptEngine;
 
+// Retail's call goes through the five-byte ILT at 0x00035107, which tail-calls
+// the already-matched 248-byte body at 0x002EBF60
+// (?findSorted@Rva002EBF60Owner@@...). The pin for this name sits on the ILT
+// row, so bind the name to that thunk: nothing else defines it.
+#pragma comment(linker, "/alternatename:?rva002EBF60@Rva001D0610Lua@@QAEPAXABVAsciiString@@@Z=?j_00035107@@YAXXZ")
+
 Xfer *Rva00263569Xfer(Xfer *, int *);
 
 
