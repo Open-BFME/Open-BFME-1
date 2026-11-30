@@ -17,7 +17,8 @@ private:
     StringBase() : data(0) {}
     StringBase(const StringBase &);
     StringBase(const T *);
-    ~StringBase();
+    void releaseBuffer();
+    ~StringBase() { releaseBuffer(); }
     void *data;
 };
 

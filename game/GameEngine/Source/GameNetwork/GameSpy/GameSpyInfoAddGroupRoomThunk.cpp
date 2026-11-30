@@ -27,7 +27,8 @@ private:
     StringBase():data(0) {}
     StringBase(const T*);
     StringBase(const StringBase&);
-    ~StringBase();
+    void releaseBuffer();
+    ~StringBase() { releaseBuffer(); }
     void set(const StringBase&);
 };
 class AsciiString : private StringBase<char> {

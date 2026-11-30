@@ -28,8 +28,8 @@ private:
 	};
 
 	StringBase( const T *text );
-	~StringBase();
-
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 	Header *m_data;
 };
 

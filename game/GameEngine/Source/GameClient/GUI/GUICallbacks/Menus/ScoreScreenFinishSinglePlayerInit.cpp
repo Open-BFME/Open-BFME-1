@@ -43,8 +43,8 @@ private:
 	StringBase() : m_data( 0 ) {}
 	StringBase( const T *text );
 	StringBase( const StringBase<T> &other );
-	~StringBase();
-
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 public:
 	bool isEmpty() const { return m_data == 0 || m_data->m_length == 0; }
 	bool isNotEmpty() const throw();

@@ -18,7 +18,8 @@ private:
     StringBase():data(0) {}
     StringBase(const T*);
     StringBase(const StringBase &);
-    ~StringBase();
+    void releaseBuffer();
+    ~StringBase() { releaseBuffer(); }
 };
 class AsciiString : private StringBase<char> {
 public:
