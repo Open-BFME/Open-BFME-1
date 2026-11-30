@@ -35,12 +35,12 @@ Rva004C84C0Obj *g_Va012F39BC = 0;
 extern GameSpyStagingRoom *TheGameSpyGame;
 extern void *g_rva004C84C0_12b6a34;
 extern void *g_rva004C84C0_12b6a38;
-extern char g_rva004C84C0_12b6a3c;
-extern char g_rva004C84C0_12b6a68;
+char g_rva004C84C0_12b6a3c = (char)0x94;		// retail 0x012B6A3C
+char g_rva004C84C0_12b6a68 = (char)0xbc;		// retail 0x012B6A68
 extern void *g_rva004C84C0_12b6a84;
 extern void *g_rva004C84C0_12b6a88;
-extern char g_rva004C84C0_12b6a8c;
-extern char g_rva004C84C0_12f3a38;
+char g_rva004C84C0_12b6a8c = 0;		// retail 0x012B6A8C
+char g_rva004C84C0_12f3a38 = 0;		// retail 0x012F3A38
 
 // pinned at ILT 0x00047D52 -> ShowUnderlyingGUIElements
 void __cdecl ShowUnderlyingGUIElements(

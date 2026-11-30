@@ -231,10 +231,10 @@ void GameSpyCloseOverlay(GSOverlayType t);
 void refreshIgnoreList(void);
 void setUnignoreText(WindowLayout *layout, AsciiString nick, GPProfile id);
 
-extern NameKeyType buttonHideID;
-extern NameKeyType radioButtonBuddiesID;
-extern NameKeyType radioButtonIgnoreID;
-extern NameKeyType listboxIgnoreID;
+NameKeyType buttonHideID = (NameKeyType)0;		// retail 0x012F41C0
+NameKeyType radioButtonBuddiesID = (NameKeyType)0;		// retail 0x012F41E0
+NameKeyType radioButtonIgnoreID = (NameKeyType)0;		// retail 0x012F41E4
+NameKeyType listboxIgnoreID = (NameKeyType)0;		// retail 0x012F41F0
 extern GameWindow *parentBuddies;
 extern GameWindow *parentIgnore;
 extern GameWindow *rcMenu;
