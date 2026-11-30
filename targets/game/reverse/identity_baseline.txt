@@ -36,7 +36,7 @@ multi_name.different = 0
 size_outlier.indicted = 1
 ctor_vtable.contradicted = 19
 ctor_vtable.unreadable = 0
-one_identity.surplus = 2083
+one_identity.surplus = 2081
 # Retail registration proves DynamicPortalBehaviour owns ctor 001F8B80 and factory 001156B0; four false aliases retired.
 # fcf825b4f7 retired the false FXNugget zero-store claim; the body still has aliases.
 # 4c8346b3c9 retired the GDIFileStream ctor over-claim at 0x00087A50 (a zero-store body).
@@ -276,10 +276,6 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x000C91A0 ??4?$SimpleVecClass@M@@QAEAAV0@ABV0@@Z
 @ one_identity.surplus 0x000C91A0 ??4?$SimpleVecClass@VVector4@@@@QAEAAV0@ABV0@@Z
 @ one_identity.surplus 0x000C91A0 ??4Money@@QAEAAV0@ABV0@@Z
-@ one_identity.surplus 0x000C9D00 ?get@Rva000C9D00@@QAEEXZ
-@ one_identity.surplus 0x000C9D00 ?isPlayerDead@Player@@QBE_NXZ
-@ one_identity.surplus 0x000C9D40 ?get@Rva000C9D40@@QAEHXZ
-@ one_identity.surplus 0x000C9D40 ?isPlayableSide@Player@@QBE_NXZ
 @ one_identity.surplus 0x000CC5A0 ??A?$vector@UEvaSideSounds@@V?$allocator@UEvaSideSounds@@@_STL@@@_STL@@QBEABUEvaSideSounds@@I@Z
 @ one_identity.surplus 0x000CC5A0 ??A?$vector@V?$BitFlags@$0HF@@@V?$allocator@V?$BitFlags@$0HF@@@@_STL@@@_STL@@QBEABV?$BitFlags@$0HF@@@I@Z
 @ one_identity.surplus 0x000CCC50 ??0BlockHeader@TagBlockFile@@QAE@XZ

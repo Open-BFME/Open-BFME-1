@@ -86359,11 +86359,13 @@ name,address,notes
 ?isOwnersCurWeaponOnTurret@TurretAI@@QBE_NXZ,0x0003FDEB,REL32 pin from AIUpdateInterface::getWhichTurretForCurWeapon @0x26EB70
 ?isPacketRouter@ConnectionManager@@QAE_NXZ,0x00044139
 ?isPlayableSide@Player@@QBE_NXZ,0x000C9D40,Player method identity from adjacent isPlayerDead and isPlayerActive family plus PlayerTemplate playable-side field
+?isPlayableSide@Player@@QBE_NXZ,0x0001C503,route=0x000C9D40; retail E9 stub 0x0001C503 jumps to the body; PlayerList::unidentified_000df510 encodes the stub, not the body, and build.py tries every candidate; routing pin, not a second identity
 ?isPlayer@GameSlot@@QBE_NVAsciiString@@@Z,0x0001F0EB,ILT of GameSlot::isPlayer(AsciiString) used by CustomMatch applySlotColor 0x0053CB90
 ?isPlayerActive@Player@@QBE_NXZ,0x000179BD,route=0x000C9D10; ILT E9 stub to the matched Player::isPlayerActive; resource-bar refresh 0x0058DDD0 calls it on the local player
 ?isPlayerActive@Player@@QBE_NXZ,0x000C9D10,returns !m_observer(+0x296) && !m_isPlayerDead(+0x680) = ZH Player::isPlayerActive; used by ThePlayerList local-player test 0x000DF7F0 and the skirmish stats updater 0x000A4240
 ?isPlayerConnected@ConnectionManager@@QAE_NH@Z,0x0001514A
 ?isPlayerDead@Player@@QBE_NXZ,0x000C9D00,returns Player+0x680 = m_isPlayerDead: set to TRUE by killPlayer 0x000CE1B2 and cleared again for single player at 0x000CE202 (ZH Player.cpp:2067/2081); Player init sets it from m_observer at 0x000DAB0F (ZH Player.cpp:475)
+?isPlayerDead@Player@@QBE_NXZ,0x00012EEA,route=0x000C9D00; retail E9 stub 0x00012EEA jumps to the body; same caller; routing pin, not a second identity
 ?isPlayerInGame@BFMEConnectionManager@@QAE_NH@Z,0x0004A87C,DisconnectManager status update live-state test through ILT to the existing 0x00662BE0 body
 ?isPlayerInGame@BfmeDisconnectRoster@@QAE_NHPAVConnectionManager@@@Z,0x0003A648,alias of the DisconnectManager spelling pinned at the same ILT; processDisconnectVote reaches it through a view class so the call does not bind to the definition later in the same TU
 ?isPlayerInGame@DisconnectManager@@IAE_NHPAVConnectionManager@@@Z,0x0003A648,ILT thunk to DisconnectManager::isPlayerInGame

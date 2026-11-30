@@ -14,29 +14,20 @@
 // Loops i=0..31 with the same getNthPlayer bounds check used by the
 // already-matched getPlayersMask.cpp (hence the redundant i<0 test that a
 // plain `i<32` for-loop alone would not produce). Per non-null player it
-// calls three already-matched byte/bool getters -- Rva000C9D40::get() (an
-// indirect byte read through +4, already matched at 0x000C9D40),
-// Rva000C9D00::get() (a direct byte read at +0x680, already matched at
-// 0x000C9D00) and Player::isPlayerObserver() (already matched at
-// 0x000C9CF0) -- to decide whether the player counts at all. When it does,
-// and the incoming bool is true, it additionally adds two ints living at
+// makes three `this`-in-ecx calls that reach already-matched Player getters,
+// each encoded at retail's 5-byte `jmp rel32` ILT stub rather than at the
+// body: 0x0001C503 (-> 0x000C9D40 isPlayableSide, an indirect read through
+// the player's +4 pointer), 0x00012EEA (-> 0x000C9D00 isPlayerDead, the byte
+// at +0x680) and 0x00020D01 (-> 0x000C9CF0 isPlayerObserver). Those two extra
+// encode sites are symbols.csv route= rows: one name, body pin plus the stub
+// it is called through, which is exactly the candidate list build.py tries
+// per call site. Those three decide whether the player counts at all. When it
+// does, and the incoming bool is true, it additionally adds two ints living at
 // player+0x40 and player+0x44 into the running total; either way the count
 // itself always increments. Those two ints' real field names are not
 // established -- only their offsets, from the raw instruction operands.
 
 #include "../../../Include/Common/ScalarTypes.h"
-
-class Rva000C9D40
-{
-public:
-	int get();
-};
-
-class Rva000C9D00
-{
-public:
-	unsigned char get();
-};
 
 class Rva00DF510PlayerFields
 {
@@ -50,6 +41,8 @@ public:
 class Player
 {
 public:
+	bool isPlayableSide() const;
+	bool isPlayerDead() const;
 	bool isPlayerObserver() const;
 
 	Rva00DF510PlayerFields *getRva00DF510Fields()
@@ -78,9 +71,9 @@ int PlayerList::unidentified_000df510(bool includeFields)
 		Player *player = i < 0 || i >= 32 ? 0 : m_players[i];
 		if (!player)
 			continue;
-		if (!(unsigned char)((Rva000C9D40 *)player)->get())
+		if (!player->isPlayableSide())
 			continue;
-		if (((Rva000C9D00 *)player)->get())
+		if (player->isPlayerDead())
 			continue;
 		if (player->isPlayerObserver())
 			continue;

@@ -52997,8 +52997,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?get@Rva000C9B60@@QAEPAXH@Z,,0x000C9B60,28,game/GameEngine/Source/Common/Rva000C9B60Get.cpp,matched,bounded 10-slot pointer getter at this+0x654
 ?get@Rva000C9C20FloatField@@QBEMXZ,,0x000C9C20,7,game/GameEngine/Source/Common/DispFloatFieldGetters.cpp,matched,disp32 accessor at this+0x644; address-derived placeholder name
 ?get@Rva000C9CE0WordGetter@@QBEGXZ,,0x000C9CE0,8,game/GameEngine/Source/Common/Rva000C9CE0WordGetter.cpp,matched,Open-BFME5 exact clean C++ unsigned-word getter at this+0x344; identity remains address-derived
-?get@Rva000C9D00@@QAEEXZ,,0x000C9D00,7,game/GameEngine/Source/Common/Rva000C9D00ByteGetter.cpp,matched,Open-BFME5 exact clean C++ byte getter at this+0x680; identity remains address-derived
-?get@Rva000C9D40@@QAEHXZ,,0x000C9D40,18,game/GameEngine/Source/Common/RTS/Rva000C9D40Get.cpp,matched,nullable movzx byte at [this+4]+0xBD
 ?get@Rva000C9D60Self@@QAEPAV1@XZ,,0x000C9D60,3,game/GameEngine/Source/Common/Rva000C9TinyAccessors.cpp,matched,carved leaf exact; ECX receiver identity return; owner remains address-derived
 ?get@Rva000C9D90Self@@QAEPAV1@XZ,,0x000C9D90,3,game/GameEngine/Source/Common/Rva000C9TinyAccessors.cpp,matched,carved leaf exact; ECX receiver identity return; owner remains address-derived
 ?get@Rva000C9DC0Self@@QAEPAV1@XZ,,0x000C9DC0,3,game/GameEngine/Source/Common/Rva000C9TinyAccessors.cpp,matched,carved leaf exact; ECX receiver identity return; owner remains address-derived
