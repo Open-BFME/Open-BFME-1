@@ -19,6 +19,25 @@
 
 
 #include "../../../../../Libraries/Include/Lib/Coord3D.h"
+
+// ?bfmeBlocksFormationRefresh: retail body 0x00278830 (99 B, still the gen dump
+// ?d_00278830@@YAXXZ) reached from every caller through the 5-byte ILT row
+// ?j_00044774@@YAXXZ -- the two calls here (0x001ED29D, 0x001ED401) are that
+// thunk, as tools/dis_retail.py shows. Nothing defines either pinned spelling,
+// so bind them to the thunk row: alias_guard follows the stub to the body the
+// name is pinned at (0x00278830) and judges the pair ok, and the call then
+// lands where retail's does. The directive is link-global, so this one
+// declaration also clears the same name for the other fourteen units that
+// reference it (AODHordeContainUpdateFormationMembers, AssaultTransportAIUpdate_update,
+// FlameStep00294410, DeployStyleAIUpdate_update_BFME, BuildAssistant_moveObjectsForConstruction,
+// AIStateTargetDispatch_attackOrdinaryTarget, Rva00241F10MemberAttackTarget,
+// AIPlayerOnUnitProduced, AIAttackFireWeaponState_onEnter, BannerCarrierUpdate_update,
+// AIMoveToStateSA_computePath_rva00173680, AIMoveToStateSA_onEnter_rva001737C0,
+// ObjectCanCrushOrSquish and PathfindMoveAlliesCellCallbackEc070 -- the last two
+// and AIAttackFireWeaponState_onEnter through the BfmeHordeMember spelling).
+#pragma comment(linker, "/alternatename:?bfmeBlocksFormationRefresh@AIUpdateInterface@@QAE_NXZ=?j_00044774@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeBlocksFormationRefresh@BfmeHordeMember@@QAE_NXZ=?j_00044774@@YAXXZ")
+
 class Drawable
 {
 	friend class AimWeaponBehavior;
