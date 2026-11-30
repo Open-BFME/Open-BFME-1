@@ -16,7 +16,7 @@ class AsciiString : private StringBase<char>
 {
 public:
 	AsciiString(const char *text) : StringBase<char>(text) {}
-	~AsciiString() { releaseBuffer(); }
+	~AsciiString() {}
 	void set(const AsciiString &other)
 	{
 		StringBase<char>::set(static_cast<const StringBase<char> &>(other));

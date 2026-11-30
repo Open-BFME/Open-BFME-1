@@ -61,10 +61,7 @@ class AsciiString : private StringBase<char>
 public:
 	AsciiString(void) : StringBase<char>() {}
 	AsciiString(const AsciiString &other) : StringBase<char>(other) {}
-	~AsciiString(void)
-	{
-		((BFMERetailAsciiString *)this)->releaseBuffer();
-	}
+	~AsciiString() {}
 };
 
 class UnicodeString : private StringBase<WCHAR>

@@ -39,7 +39,7 @@ private:
 	};
 
 	StringBase(const StringBase<T> &other) throw();
-	~StringBase() throw();
+	~StringBase() { releaseBuffer(); }
 	void releaseBuffer() throw();
 	Header *m_data;
 };

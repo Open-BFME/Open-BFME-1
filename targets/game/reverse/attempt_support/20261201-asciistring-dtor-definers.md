@@ -162,3 +162,44 @@ out-of-line `~StringBase();` at all and need their own inspection.
 - Turning `~AsciiString()` out of line in these TUs does not help either: the
   derived dtor then calls the base dtor symbol again.
 
+## Batch 6 (5 more definers, left over after the ??4-family split)
+
+Verdicts below are `link_census.object_facts` on the rebuilt object (`wrong`
+digest -> `retail`); every file passes its own `./build.sh` (`Functions: OK`,
+`Body guard: OK`). link_check prints no per-COMDAT line for this symbol family,
+so the object verdict -- the same one the scoped gate uses -- is the evidence.
+
+- `Common/System/AsciiString.cpp` -- **cause 2 lever, on the canonical TU**:
+  `/Iinputs/reference/shims/asciistring_outofline` as the first include makes
+  its own `??1AsciiString` retail (4/4 rows still matched).
+- `Common/Gen0002857EOwnerRva00693FB0.cpp` -- the TU's `~StringBase() throw();`
+  is declared out of line, so `~AsciiString() {}` can only fold onto that
+  symbol (962200cd5d8e). Giving the base destructor the inline body
+  `{ releaseBuffer(); }` makes the 5-byte `jmp ?releaseBuffer@?$StringBase@D@@`
+  retail; the `throw()` spec must be dropped with it.
+- `Common/Rva002DFD00LuaTagged.cpp` and `Apt/MpGameSetupRva00527930.cpp` --
+  **inverse** of the round-1 recipe: these already had an inline base destructor,
+  and an explicit `~AsciiString() { releaseBuffer(); }` compiles to a 73-byte
+  EH-guarded body that calls `releaseBuffer` twice (`__ehhandler$??1AsciiString`
+  plus two REL32 relocs). Making the derived destructor empty (`~AsciiString() {}`)
+  lets the inline base destructor fold to the retail tail call. MpGameSetup also
+  stopped referencing the unresolved `?releaseBuffer@BFMERetailAsciiString@@QAEXXZ`
+  from its `((BFMERetailAsciiString *)this)->releaseBuffer()` spelling.
+- `gen_small/zhstl_005.cpp` -- cause 2 (`fe79a0d1a8d2`, 39 bytes): the
+  `asciistring_outofline` include fixes it.
+
+Still wrong, measured refusals in this batch:
+
+- `W3DMainMenu.cpp` (cause 2, `fe79a0d1a8d2`): the `asciistring_outofline`
+  insert makes `uw_00c38ba8` fail -- the shim class has no `resize`/`getBufferForRead`
+  shape that row needs. 48 rows, FAIL 1/48, reverted.
+- `Upgrade.cpp` (`de6d4815e383`, 38 bytes; it *does* already match
+  `??1BFMERetailAsciiString` retail at 5 bytes): the shim costs
+  `?findUpgrade@UpgradeCenter@@QBEPBVUpgradeTemplate@@ABVAsciiString@@@Z`
+  (FAIL 1/14). The dtor needs an `Upgrade`-local fix, not the header lever.
+- `GameNetwork/GameSpy/Chat.cpp`: `./build.sh <file>` answers "no functions
+  match" (the TU owns no ledger row through that path), so no scoped gate can
+  prove a change -- unprovable until the TU gets a row.
+- `SmallGaps/Rva006D23C0ResetGrid.cpp`: its copy is judged `unknown`, not
+  `wrong` (no truth for either dtor spelling), so a fix cannot be proven; left
+  alone.
