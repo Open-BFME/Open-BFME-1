@@ -37,8 +37,8 @@ public:
 private:
 	StringBase() { m_data = 0; }
 	StringBase(const StringBase<T> &src);
-	~StringBase();
-
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 	struct Header;
 
 	Header *m_data;

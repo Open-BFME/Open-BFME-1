@@ -35,7 +35,8 @@ template<class T> class StringBase {
     StringBase():data(0) {}
     StringBase(const T *);
     StringBase(const StringBase &);
-    ~StringBase();
+    void releaseBuffer();
+    ~StringBase() { releaseBuffer(); }
     void *data;
 };
 class AsciiString:private StringBase<char> {

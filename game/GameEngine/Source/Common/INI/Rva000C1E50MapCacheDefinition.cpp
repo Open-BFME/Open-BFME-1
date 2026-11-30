@@ -21,12 +21,16 @@ private:
 	StringBase() : m_data( 0 ) {}
 	StringBase( const T *text );
 	StringBase( const StringBase<T> &other );
-	~StringBase();
+	// Retail's ??1?$StringBase@D@@AAE@XZ (0x0005E490) and ??1AsciiString
+	// (0x0005EE90) are both a bare `jmp ?releaseBuffer@?$StringBase@D@@AAEXXZ`
+	// (0x00887940): the base destructor is inline and tail-calls the private
+	// out-of-line releaseBuffer.
+	~StringBase() { releaseBuffer(); }
+	void releaseBuffer();
 
 public:
 	void set( const T *text, int length );
 	void set( const StringBase<T> &other );
-	void releaseBuffer();
 	void toLower();
 
 private:

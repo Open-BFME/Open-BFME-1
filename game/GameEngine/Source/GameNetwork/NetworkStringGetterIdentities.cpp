@@ -8,7 +8,8 @@ template<class T> class StringBase {
     friend class UnicodeString;
 private:
     StringBase(const StringBase<T>&);
-    ~StringBase();
+    void releaseBuffer();
+    ~StringBase() { releaseBuffer(); }
     void *data;
 };
 class BfmeSharedString : private StringBase<char> {
