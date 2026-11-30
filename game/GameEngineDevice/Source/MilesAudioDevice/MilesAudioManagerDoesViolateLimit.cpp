@@ -79,7 +79,7 @@ static __forceinline int compareRequestNames(const AsciiString &left, const Asci
 
 class MilesAudioManager
 {
-public:
+private:
 	bool doesViolateLimit(AudioEventRTS *event) const;
 
 private:

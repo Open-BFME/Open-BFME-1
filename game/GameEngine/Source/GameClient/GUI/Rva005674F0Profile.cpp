@@ -92,7 +92,7 @@ class SkirmishBattleHonors
     SkirmishBattleHonors(UnicodeString userName);
     virtual ~SkirmishBattleHonors();
 
-    AsciiString getProfileCreatedDate();
+    AsciiString getProfileCreatedDate() const;
     int rva0009c6f0() const;
     int getLosses() const;
     int getOverallWinStreak() const;

@@ -27,13 +27,13 @@ public:
 	virtual AsciiString getAsciiString( AsciiString key, AsciiString defaultValue ) = 0;
 	virtual void setAsciiString( AsciiString key, AsciiString value ) = 0;
 
-	AsciiString getProfileCreatedDate( void );
+	AsciiString getProfileCreatedDate( void ) const;
 	void setProfileCreatedDate( void );
 };
 
-AsciiString SkirmishBattleHonors::getProfileCreatedDate( void )
+AsciiString SkirmishBattleHonors::getProfileCreatedDate( void ) const
 {
-	return getAsciiString( "ProfileCreatedDate", AsciiString::TheEmptyString );
+	return ((SkirmishBattleHonors *)this)->getAsciiString( "ProfileCreatedDate", AsciiString::TheEmptyString );
 }
 
 void SkirmishBattleHonors::setProfileCreatedDate( void )

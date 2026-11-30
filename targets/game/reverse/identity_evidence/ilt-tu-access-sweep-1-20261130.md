@@ -116,3 +116,25 @@ funclet-row repair (and a pin) in the same change. `blocker=funclet-cleanup-shap
 `InactiveBody` (0x00213E10) is refused before any edit: renaming
 `??_GInactiveBody@@MAEPAXI@Z` contradicts a sibling row at 0x001CEFC0
 (`blocker=oracle-clash`).
+
+## Batch 3: const-correctness and private-member spellings
+
+Two more T1-access rows land by the tu-access route once the *body's* own
+constness/caller access is fixed, not the pin:
+
+- `?getProfileCreatedDate@SkirmishBattleHonors@@QBE?AVAsciiString@@XZ`
+  0x0009DBD0 -- retail's spelling is const (QBE). The class view's body calls
+  the non-const virtual `getAsciiString`, so the const build needs one
+  `((SkirmishBattleHonors *)this)->` cast at the call; the cast changes no byte
+  (it is the same `this`), and the row matches 113 B.
+- `?doesViolateLimit@MilesAudioManager@@ABE_NPAVAudioEventRTS@@@Z` 0x006A6590 --
+  retail's spelling is private (ABE). `SoundManager::canPlayNow`, which lives in
+  the same TU as a separate stub class view, calls it through a base pointer, so
+  the view needs `friend class SoundManager;` in `MilesAudioManager` (again no
+  byte effect). 777 B matches.
+
+Rule that covers all three batches: an access-digit rename moves the *mangled
+callee name*, so (1) pin every renamed callee at its own body address when
+another TU names it, (2) give each stub view that reaches it through a base
+pointer a `friend`, and (3) never let `edit_member` move a member that shares a
+declaration line with the one you are renaming.

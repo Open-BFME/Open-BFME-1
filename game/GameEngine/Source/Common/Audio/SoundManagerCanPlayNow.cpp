@@ -110,10 +110,18 @@ private:
 	unsigned int m_numPlaying3DSamples;
 };
 
+class Rva006B2110;
+
 class MilesAudioManager
 {
-public:
+	// The shipped doesViolateLimit is private; the caller below is SoundManager's
+	// own canPlayNow, a different view of the same object here, so it is a friend
+	// (friendship never changes a byte).
+	friend class SoundManager;
+
+private:
 	bool doesViolateLimit(AudioEventRTS *event) const;
+public:
 	bool isPlayingAlready(AudioEventRTS *event) const;
 };
 
