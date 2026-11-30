@@ -74,13 +74,15 @@ U4Made005EA530 *U4Maker005EA530::make( void )
 	return new U4Made005EA530( this );
 }
 
-struct FieldParse;
+#include "../../Include/Common/FieldParse.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/INI.h
 class INI
 {
 public:
 	void initFromINI( void *what, const FieldParse *parse );
+
+	static void parseAsciiString( INI *ini, void *instance, void *store, const void *userData );
 };
 
 class U4Thing0060CD80
@@ -112,3 +114,21 @@ void parseEyeTower( INI *ini )
 	ini->initFromINI( thing, g_u4FieldParse0060CD80 );
 	reinterpret_cast< BfmeGameCW * >( TheLivingWorldManager )->m_thing = thing;
 }
+
+// Retail .rdata VA 0x01115FA0 (80 B), the table parseEyeTower hands to
+// INI::initFromINI: four AsciiString object names at +0x04..+0x10, closed by the
+// all-zero 16-byte FieldParse.  All four keywords occur exactly once as
+// standalone strings in the image (0x01115F88, 0x01115F70, 0x01115F58,
+// 0x01115F3C) and every parser slot is ?parseAsciiString@INI's ILT 0x00C51EE0.
+// Retail .rdata at 0x01116000, immediately after this table's terminator, is the
+// 71-entry LivingWorldMapInfo table whose EyeTower entry reaches 0x0060CD80, so
+// this is that key's own four-field sub-table -- see
+// targets/game/reverse/identity_evidence/010F76AC-g_010F76AC.md.
+const FieldParse g_u4FieldParse0060CD80[] =
+{
+	{ "PupilAnimObject", INI::parseAsciiString, 0, 0x04 },
+	{ "PupilBeamAnimObject", INI::parseAsciiString, 0, 0x08 },
+	{ "EyeDecalAnimObject", INI::parseAsciiString, 0, 0x0C },
+	{ "EyeDecalBeamAnimObject", INI::parseAsciiString, 0, 0x10 },
+	{ 0, 0, 0, 0 }
+};

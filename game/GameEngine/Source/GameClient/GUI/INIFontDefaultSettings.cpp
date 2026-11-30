@@ -12,7 +12,8 @@ inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer()
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-struct FieldParse;
+#include "../../../Include/Common/FieldParse.h"
+
 extern const FieldParse g_010F76AC[];
 
 class INIException
@@ -33,6 +34,8 @@ public:
 	AsciiString getNextQuotedAsciiString();
 	const char *getNextTokenOrNull( const char *separators = 0 );
 	void initFromINI( void *instance, const FieldParse *parseTable );
+
+	static void parseBool( INI *ini, void *instance, void *store, const void *userData );
 };
 
 extern "C" __declspec( dllimport ) double __cdecl atof( const char *text );
@@ -203,3 +206,16 @@ void __cdecl parseFontDefaultSettings( INI *ini )
 		nameSlot->m_value->m_ref08 = settings;
 	}
 }
+
+// Retail .rdata VA 0x010F76AC (32 B), the table this handler hands to
+// INI::initFromINI right after it allocates the FontDefaultSettings block: one
+// `Antialiased` bool at +0x08, closed by the all-zero 16-byte FieldParse. The
+// keyword literal sits at 0x010F769C and occurs exactly once as a standalone
+// string in the image, and the parser slot is ?parseBool@INI's ILT
+// 0x00C52E00 -- both read from retail, see
+// targets/game/reverse/identity_evidence/010F76AC-g_010F76AC.md.
+const FieldParse g_010F76AC[] =
+{
+	{ "Antialiased", INI::parseBool, 0, 0x8 },
+	{ 0, 0, 0, 0 }
+};
