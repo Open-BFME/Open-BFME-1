@@ -7,8 +7,9 @@
 //
 // The tags read as ASCII little-endian, "acct" for five of them and "rank" for
 // three, which is the only thing that separates the two halves of the family.
-// String literals retain retail's exact contents; globals remain externs.
-// The build verifies each literal against the referenced retail address.
+// String literals retain retail's exact contents; the eight globals are this
+// file's own zero dwords. The build verifies each literal against the
+// referenced retail address.
 
 // retail 0x007E8AC0: ?run@Rva007E8AC0@@QAEXXZ
 class Rva007E8AC0
@@ -26,14 +27,16 @@ struct BfmeSetupRecord
 	unsigned int m_bfmeTag;					// +0x1C
 };
 
-extern int TheBfmeSetupGlobal007E94A0;
-extern int TheBfmeSetupGlobal007E94E0;
-extern int TheBfmeSetupGlobal007E9520;
-extern int TheBfmeSetupGlobal007E9560;
-extern int TheBfmeSetupGlobal007E9860;
-extern int TheBfmeSetupGlobal007F26A0;
-extern int TheBfmeSetupGlobal007F26E0;
-extern int TheBfmeSetupGlobal007F2720;
+// Retail owns each of these as a zero dword in .data; dir32 addresses.csv
+// records the name at the VA.
+int TheBfmeSetupGlobal007E94A0 = 0;		// retail 0x0130A4DC
+int TheBfmeSetupGlobal007E94E0 = 0;		// retail 0x0130A518
+int TheBfmeSetupGlobal007E9520 = 0;		// retail 0x0130A524
+int TheBfmeSetupGlobal007E9560 = 0;		// retail 0x0130A500
+int TheBfmeSetupGlobal007E9860 = 0;		// retail 0x0130A4A0
+int TheBfmeSetupGlobal007F26A0 = 0;		// retail 0x0130A6B4
+int TheBfmeSetupGlobal007F26E0 = 0;		// retail 0x0130A648
+int TheBfmeSetupGlobal007F2720 = 0;		// retail 0x0130A654
 
 
 // ?bfmeSetupPair_007E94A0@@YGXPAUBfmeSetupRecord@@H@Z
