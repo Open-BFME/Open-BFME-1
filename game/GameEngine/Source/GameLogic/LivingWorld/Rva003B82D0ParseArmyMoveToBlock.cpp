@@ -14,8 +14,8 @@
 // releaseBuffer at 0x00887940).  Address-derived names.
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/FieldParse.h"
 
-struct FieldParse;
 
 class INIException
 {
@@ -69,7 +69,18 @@ private:
 	bool m_flag08;
 };
 
-extern const FieldParse Rva003B82D0RecordFieldParseTable[];
+// The table INI::initFromINI reads at VA 0x010ED1A0: two entries and the
+// all-zero terminator, 48 B.  The parse procs are the decorated names retail
+// relocates in, so no TU-local view of INI is needed.
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+extern const FieldParse Rva003B82D0RecordFieldParseTable[] =
+{
+	{ "Name",			__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x4 },
+	{ "PlayerControl",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),		0, 0x8 },
+	{ 0, 0, 0, 0 }
+};
 
 class Rva003B82D0Owner
 {

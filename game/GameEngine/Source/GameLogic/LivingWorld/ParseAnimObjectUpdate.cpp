@@ -6,8 +6,8 @@
 // instance's append routine (0x00000000); the out-of-line destructor at 0x003B8710 runs after the append.  Address-derived names.
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/FieldParse.h"
 
-struct FieldParse;
 
 class INIException
 {
@@ -35,7 +35,17 @@ struct Rva003B8770Record
 	Int m_00, m_04, m_08, m_0C;
 };
 
-extern const FieldParse Rva003B8770RecordFieldParseTable[];
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// The table INI::initFromINI reads here, defined at retail's own shape:
+// 2 FieldParse entries plus the all-zero 16-byte terminator.
+extern const FieldParse Rva003B8770RecordFieldParseTable[] =
+{
+	{ "AnimObjectName",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x0 },
+	{ "WorldPos",	__identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x4 },
+	{ 0, 0, 0, 0 }
+};
 
 class Rva003B8770Owner
 {

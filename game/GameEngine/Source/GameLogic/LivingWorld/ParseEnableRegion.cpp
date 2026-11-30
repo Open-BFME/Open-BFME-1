@@ -6,8 +6,8 @@
 // instance's append routine (0x0043847E); the inline virtual destructor restores the vtable (VA 0x010EC76C) and releases the name.  Address-derived names.
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/FieldParse.h"
 
-struct FieldParse;
 
 class INIException
 {
@@ -38,7 +38,15 @@ private:
 	AsciiString m_name;
 };
 
-extern const FieldParse Rva003B7BA0RecordFieldParseTable[];
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// The table INI::initFromINI reads here, defined at retail's own shape:
+// 1 FieldParse entries plus the all-zero 16-byte terminator.
+extern const FieldParse Rva003B7BA0RecordFieldParseTable[] =
+{
+	{ "Region",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x4 },
+	{ 0, 0, 0, 0 }
+};
 
 class Rva003B7BA0Owner
 {
