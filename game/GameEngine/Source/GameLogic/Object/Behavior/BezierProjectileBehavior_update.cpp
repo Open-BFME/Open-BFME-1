@@ -144,6 +144,41 @@ public:
 };
 extern GlobalData *TheWritableGlobalData;
 
+// The five names this view calls have no body anywhere in the tree, so the unit
+// did not link. Each is bound to the retail code it actually reaches, measured
+// from this row's own bytes (callees.py on 0x001F0960, 1733 B) and from the
+// filter vtables the row materialises:
+//
+//   PartitionManager::iterate -> 0x009F2960, the rowed six-argument forwarder
+//     ?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z (57 B,
+//     BfmeWideResultForward.cpp); hidden return pointer plus five 4-byte slots,
+//     the same shape this call site passes.
+//   Object::setPosition -> ILT 0x0003A1A7 (x2 in this row), the 5-byte thunk
+//     onto the rowed Thing::setPosition body 0x00132CE0.
+//   WeaponTemplate::getAimPosition -> ILT 0x00001C17 (this row's own call),
+//     thunk onto the 444-byte body 0x001E65C0; same binding as
+//     Rva001E7C30WeaponTemplateComputeScatter.cpp.
+//   Rva0025ED50RootFilter::allow -> vtable ??_7Rva0025ED50RootFilter@@6B@ at
+//     0x01083B80, slot [1] = 0x0043E748 = ILT ?j_0003e748 (target 0x001DCD70,
+//     the 19-byte bool body ?rva001dcd70@@YGHPAVObj001DCD70@@@Z).
+//   Rva0025ED50ObjectFilter::allow -> vtable ??_7Rva0025ED50ObjectFilter@@6B@
+//     slot [1] = 0x00427958 = ILT ?j_00027958 (target 0x001DCDB0).
+//   PartitionFilter::getPlayerMask -> the same three filter vtables share slot
+//     [2] = 0x0043B9E4 = ILT ?j_0003b9e4 (target 0x000C3BA0).
+//
+// The last three are virtuals, so an /alternatename alias is not judgeable (the
+// target name has no ledger row of its own). They are spelled instead: each
+// override forwards into the pinned ILT, so the call reaches exactly retail's
+// code and no body is invented here.
+#pragma comment(linker, "/alternatename:?iterate@PartitionManager@@QAE?AURva0025ED50WideResult@@PBUCoord3D@@MW4IterOrderType@@PAVPartitionFilter@@_N@Z=?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z")
+#pragma comment(linker, "/alternatename:?setPosition@Object@@QAEXPBUCoord3D@@@Z=?j_0003a1a7@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getAimPosition@WeaponTemplate@@QAEPAUCoord3D@@PAU2@PBVObject@@1H@Z=?j_00001c17@@YAXXZ")
+
+
+void j_0003e748();		// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD70
+void j_00027958();		// ILT onto Rva0025ED50ObjectFilter::allow body 0x001DCDB0
+void j_0003b9e4();		// ILT onto the shared getPlayerMask leaf 0x000C3BA0
+
 // ---- partition filters and the owning result (Rva002113A0NearbyObjects.cpp) ----
 class PartitionFilter
 {
@@ -151,7 +186,13 @@ public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
 	virtual Bool allow(Object *) = 0;
-	virtual int getPlayerMask();
+	// Retail's slot [2] of all three filter vtables is 0x0043B9E4, the ILT
+	// ?j_0003b9e4 onto the 4-byte leaf 0x000C3BA0; forward to it.
+	virtual int getPlayerMask()
+	{
+		typedef int (__fastcall *Call)(void *);
+		return ((Call)j_0003b9e4)(this);
+	}
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -163,7 +204,12 @@ class Rva0025ED50ObjectFilter : public PartitionFilter
 public:
 	explicit Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	// Retail's vtable slot [1] is 0x00427958 = ?j_00027958 (target 0x001DCDB0).
+	virtual Bool allow(Object *obj)
+	{
+		typedef Bool (__stdcall *Call)(Object *);
+		return ((Call)j_00027958)(obj);
+	}
 
 	Object *m_object;
 };
@@ -186,7 +232,12 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	// Retail's vtable slot [1] is 0x0043E748 = ?j_0003e748 (target 0x001DCD70).
+	virtual Bool allow(Object *obj)
+	{
+		typedef Bool (__stdcall *Call)(Object *);
+		return ((Call)j_0003e748)(obj);
+	}
 };
 
 struct Rva0025ED50Entry
