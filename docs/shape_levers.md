@@ -4600,3 +4600,25 @@ The same C2248 also appears when the class's own *constructor* is explicitly
 declared under a private label in the view (`AutoAbilityBehavior`,
 `W3DRenderObjectSnapshot`): friend the wrapper there too, or the copy the row
 owns cannot be instantiated.
+
+## Declaring the destructor (with no body) deletes the implicit 5-byte copy (2026-12-02)
+
+A third destructor spelling belongs in the table above: in a mini-TU whose class
+never mentions its destructor, MSVC still emits `??1X@@UAE@XZ` (a 5-byte
+`jmp ??1<base>`) because the class's vtable is emitted there. When retail's copy
+is a *real* body somewhere else, writing `virtual ~X();` -- a declaration with no
+definition -- removes this TU's COMDAT entirely and the link binds the retail one:
+
+* `Rva00490350LinkedCtorAndWindowDtor.cpp` (`??1Rva00490A30@@UAE@XZ`, retail 316 B
+  in Rva00490A30Destructor.cpp): its implicit copy had digest 8be2be0f5e32
+  against the retail c16ec700fa92; after the declaration the object defines no
+  `??1Rva00490A30` at all.
+* `GameTextManager_ctor_Thunk.cpp` (`??1GameTextInterface@@UAE@XZ`): same, the
+  wrong copy disappears and GameText.cpp's body is the only one left.
+
+Both units kept every ledger row (`./build.sh` 5/5 and 2/2). Contrast the
+AI-state-machine batch, where the *declare-only* spelling was the wrong choice
+because there retail's copy is the 11-byte vptr-store body this TU must itself
+emit; the decision rule is always "does retail's body live in another TU or in
+this one".
+

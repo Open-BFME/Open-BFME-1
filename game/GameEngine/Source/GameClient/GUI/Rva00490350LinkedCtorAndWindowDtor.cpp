@@ -113,6 +113,11 @@ class Rva00490A30 : public Rva00490350Base
 public:
 	Rva00490A30();
 	virtual void slot1();
+
+	// Declared, not defined: retail's ??1Rva00490A30@@UAE@XZ is the 316-byte body
+	// of Rva00490A30Destructor.cpp. Left implicit, this TU emits a 5-byte
+	// `jmp ??1<Rva00490470>` copy under the same name.
+	virtual ~Rva00490A30();
 private:
 	int m_table0[8];
 	int m_table1[8];

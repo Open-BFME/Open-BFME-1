@@ -18,6 +18,12 @@ private:
 class GameTextInterface : public SubsystemInterface
 {
 public:
+	// Declared, not defined: retail's ??1GameTextInterface@@UAE@XZ is an 11-byte
+	// complete-object body (vtable store + tail call) emitted by GameText.cpp.
+	// Left implicit, this TU emits a 5-byte `jmp ??1SubsystemInterface` copy of
+	// the same name.
+	virtual ~GameTextInterface();
+
 	virtual void init() = 0;
 	virtual void deinit() = 0;
 	virtual void update() = 0;
