@@ -138,6 +138,11 @@ public:
 };
 
 // BFME filters: virtual destructor, allow, getPlayerMask, then next at +4.
+// Retail's closest-object search is the rowed ?bfmeGo1050D@BfmeC1050@@QAEPAXHHHH@Z
+// at 0x009F26A0: this row (0x00328020) calls it once with four 4-byte slots, which
+// is the same shape as the four-argument spelling below.
+#pragma comment(linker, "/alternatename:?getClosestObject@PartitionManager@@QAEPAVObject@@PBUCoord3D@@MHPAVPartitionFilter@@@Z=?bfmeGo1050D@BfmeC1050@@QAEPAXHHHH@Z")
+
 class PartitionFilter
 {
 public:
@@ -245,7 +250,12 @@ public:
 	PartitionFilterPlayer(const Player *player, Bool match)
 		: m_player(player), m_match(match) {}
 	virtual ~PartitionFilterPlayer() {}
+	// Retail's override is protected, so its row at 0x001DD060 (39 B) is spelled
+	// MAE, not the UAE this public declaration produced; protected here binds the
+	// rowed body instead of leaving the name unresolved.
+protected:
 	virtual Bool allow(Object *);
+public:
 
 	const Player *m_player;
 	Bool m_match;

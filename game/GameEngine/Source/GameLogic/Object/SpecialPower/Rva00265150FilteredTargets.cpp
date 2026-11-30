@@ -23,6 +23,10 @@ class Player;
 // BFME's partition filters have a three-slot surface: scalar destructor,
 // predicate, and getPlayerMask.  The ZH header has only the abstract predicate;
 // this view preserves the BFME slots without inventing predicate bodies.
+
+void j_0001289b();	// ILT 0x0001289B onto 0x001DD260
+void j_00005afb();	// ILT 0x00005AFB onto 0x00264B80
+
 class PartitionFilter
 {
 public:
@@ -46,7 +50,13 @@ public:
 	Rva00265150DistanceFilter(Real radius, const Coord3D *position)
 		: m_radius(radius), m_position(position) {}
 	virtual ~Rva00265150DistanceFilter() {}
-	virtual Bool allow(Object *);
+		// vtable ??_7Rva00265150DistanceFilter@@6B@ (0x010B6B64) slot [1] is
+	// 0x00405AFB = ?j_00005afb, the thunk onto 0x00264B80; forward into it.
+	virtual Bool allow(Object *obj)
+	{
+		typedef Bool (__stdcall *Call)(Object *);
+		return ((Call)j_00005afb)(obj);
+	}
 
 	Real m_radius;
 	const Coord3D *m_position;
@@ -83,7 +93,13 @@ public:
 	Rva00265150RJFilter(void *subobject, void *extra, Bool match)
 		: m_subobject(subobject), m_extra(extra), m_match(match) {}
 	virtual ~Rva00265150RJFilter() {}
-	virtual Bool allow(Object *);
+		// vtable ??_7Rva00265150RJFilter@@6B@ (0x010A5158) slot [1] is 0x0041289B =
+	// ?j_0001289b, the thunk onto 0x001DD260; forward into it rather than invent a body.
+	virtual Bool allow(Object *obj)
+	{
+		typedef Bool (__stdcall *Call)(Object *);
+		return ((Call)j_0001289b)(obj);
+	}
 
 	void *m_subobject;
 	void *m_extra;
