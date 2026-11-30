@@ -179,7 +179,13 @@ class GameInfo {
     void setMap(AsciiString);
     void setMapCRC(unsigned int);
     void setMapSize(unsigned int);
-    GameSlot *getSlot(int i) { return i < 0 || i >= 8 ? 0 : m_slots[i]; }
+    // TU-local bounded view: the retail body at 0x0061E8B0 is owned by
+    // GameInfo.cpp (and reached through ILT thunk 0x0001EC18).  Emitting this
+    // inline body under the retail name made a second, differently shaped
+    // definition of ?getSlot@GameInfo@@QAEPAVGameSlot@@H@Z (the census's
+    // dup_one_wrong WRONG entry for this object), so the local one is spelled
+    // apart: one body, one name (tools/one_identity.py).
+    GameSlot *bfmeGetSlotBounded(int i) { return i < 0 || i >= 8 ? 0 : m_slots[i]; }
     void setMapContentsMask(int n) { m_mapContentsMask = n; }
     void setSeed(int n) { m_seed = n; }
     const GameSlot *getConstSlot(int i) const { return i < 0 || i >= 8 ? 0 : m_slots[i]; }
@@ -286,7 +292,7 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options, Bool useInc
     UnicodeString oldNames[MAX_SLOTS];
     if (!useIncomingNames) {
         for (unsigned int i = 0; i < MAX_SLOTS; ++i)
-            oldNames[i] = game->getSlot(i)->getName();
+            oldNames[i] = game->bfmeGetSlotBounded(i)->getName();
     }
 
     while ((keyValPair = strtok_r(bufPtr, ";", &strPos)) != NULL) {
