@@ -5976,7 +5976,6 @@ name,va
 ?DISABLEDMASK_NONE@@3V?$BitFlags@$0N@@@A,0x012ED858
 ?DX8Wrapper_IsWindowed@@3_NA,0x012D6DAC
 ?DX8Wrapper_PreserveFPU@@3HA,0x01340504
-?Data00EB7430@@3HA,0x012B7430
 ?Data00EEF1DC@@3_NA,0x012EF1DC
 ?Data00EF49B4@@3PAVGen004C7470@@A,0x012F49B4
 ?Data00EF49FC@@3PAVGen0000C955@@A,0x012F49FC
@@ -6025,7 +6024,6 @@ name,va
 ?FireWeaponCollideFieldParse@@YAXAAVMultiIniFieldParse@@@Z,0x0043ABC0
 ?Flag0133F42F@@3_NA,0x0133F42F
 ?FlagAt012ED4E5@@3_NA,0x012ED4E5
-?FlagAt012ED4E6@@3_NA,0x012ED4E6
 ?FogColor@DX8Wrapper@@1KA,0x0134052C
 ?FogColor@DX8Wrapper@@2IA,0x0134052C
 ?FogEnable@DX8Wrapper@@1_NA,0x01340528
@@ -6301,7 +6299,6 @@ name,va
 ?R2Glob012F4998@@3PAXA,0x012F4998
 ?R2Glob012F4ACC@@3PAXA,0x012F4ACC
 ?R2Glob012F4B44@@3PAXA,0x012F4B44
-?R2Glob012F4B54@@3PAXA,0x012F4B54
 ?R2Glob012F9CC8@@3PAXA,0x012F9CC8
 ?R2Glob013071AC@@3HA,0x013071AC
 ?R2Glob013071B0@@3HA,0x013071B0
@@ -6319,7 +6316,6 @@ name,va
 ?R2Ptr012F0898@@3PAVR2Pointee012F0898@@A,0x012F0898
 ?R2Ptr012F0FE0@@3PAVGen00049FDA@@A,0x012F0FE0
 ?R2Ptr012F19E8@@3PAVGen000290D2@@A,0x012F19E8
-?R2Ptr01306DF0@@3PAVR2GlobalReceiver@@A,0x01306DF0
 ?R2Ptr01306EEC@@3PAVGen0003AC38@@A,0x01306EEC
 ?R3FieldDiagonal10861AC@@3MA,0x010861AC
 ?R3FieldGlobals0012ED5C8@@3PAVR3FieldGlobals@@A,0x012ED5C8
@@ -6412,7 +6408,6 @@ name,va
 ?Rva00510DC0DisplayManagerGlobal@@3PAVRva00510DC0DisplayManager@@A,0x012F12CC
 ?Rva00510DC0DisplayWidth@@3HA,0x012F497C
 ?Rva00510DC0FontLibraryGlobal@@3PAVFontLibraryBFMERetail@@A,0x012F1B38
-?Rva00579160Flag@@3HA,0x012F4B54
 ?Rva00579160TheCurrent@@3PAURva00579160Current@@A,0x012F7094
 ?Rva00579160TheManager@@3PAURva00579160Manager@@A,0x012F19E8
 ?Rva00579160TheManager@@3PAVBfmeThingBIF@@A,0x012F19E8
@@ -6887,7 +6882,6 @@ name,va
 ?TheBfmeGlobal_012f7fe0@@3PAVBfmeGlobal_012f7fe0@@A,0x012F7FE0
 ?TheBfmeGlobal_012f7fe0@@3PAVRva006CCCA0Owner@@A,0x012F7FE0
 ?TheBfmeHandleOwner@@3PAVGlo00EF19E8@@A,0x012F19E8
-?TheBfmeHeldHandle@@3HA,0x012B7430
 ?TheBfmeHeldResource@@3PAXA,0x012F4974
 ?TheBfmeHordeGlobalData@@3PAVBfmeHordeGlobalData@@A,0x012F0898
 ?TheBfmeImpl_002EFC30@@3PAUGen_002EFC30Impl@@A,0x012EF4CC
@@ -6895,9 +6889,6 @@ name,va
 ?TheBfmeLivingWorldCampaignState@@3PAVCampaignManager@@A,0x012F1028
 ?TheBfmeLogicXG@@3PAVBfmeLogicXG@@A,0x012F0898
 ?TheBfmeManagerZE@@3PAVBfmeManagerZE@@A,0x012F1B40
-?TheBfmeManager_000946D0@@3PAVGen_000946D0Manager@@A,0x012ED604
-?TheBfmeManager_00094700@@3PAVGen_00094700Manager@@A,0x012ED604
-?TheBfmeManager_00094730@@3PAVGen_00094730Manager@@A,0x012ED604
 ?TheBfmeMaskTable@@3PAHA,0x0112EC4C
 ?TheBfmeObject_0005C450@@3VGen_0005C450Target@@A,0x0134FB18
 ?TheBfmeObject_006D1870@@3VGen_006D1870Target@@A,0x012F7FF0
@@ -7237,7 +7228,6 @@ name,va
 ?TheGameText@@3PAVBfmeGameText@@A,0x012F147C
 ?TheGameText@@3PAVGameText@@A,0x012F147C
 ?TheGameText@@3PAVGameTextInterface@@A,0x012F147C
-?TheGamma@@3PAVGenGamma@@A,0x01306DF0
 ?TheGarrisonContainPool@?1??getClassMemoryPool@GarrisonContain@@CAPAVMemoryPool@@XZ@4PAV3@A,0x012EFA50
 ?TheGen001336E5C@@3PAVBfmeDebugManager@@A,0x01336E5C
 ?TheGen001336E5C@@3PAVGen001336E5C@@A,0x01336E5C
@@ -7245,7 +7235,6 @@ name,va
 ?TheGen00587600@@3PAVGen00587600@@A,0x012F4B78
 ?TheGen012F6D88@@3PAVGen0090F680@@A,0x012F6D88
 ?TheGen012F6DFC@@3PAVGen0090F680@@A,0x012F6DFC
-?TheGenActionContext@@3PAXA,0x012B7D80
 ?TheGenActionSink@@3PAVGenActionSink@@A,0x012F19E8
 ?TheGenReturner@@3PAVGenReturner@@A,0x012ED668
 ?TheGenSink@@3PAVGenSink@@A,0x012F12CC
@@ -7663,7 +7652,6 @@ name,va
 ?TheWeaponTemplateFieldParseTable@WeaponTemplate@@0QBUFieldParse@@B,0x0109FE18
 ?TheWeatherSetting@@3V?$OVERRIDE@VWeatherSetting@@@@A,0x012F15F8
 ?TheWeatherSystem@@3PAVWeatherSystem@@A,0x012F0FE0
-?TheWideCall@@3PAVWideCall@@A,0x012B7D80
 ?TheWideRunner@@3PAVWideRunner@@A,0x012F19E8
 ?TheWin32Mouse@@3PAVWin32Mouse@@A,0x012ED240
 ?TheWindowLookupShim@@3PAVWindowLookupShim@@A,0x012ED88C
@@ -7928,21 +7916,6 @@ name,va
 ?WideTblB002D93B0@@3QBVWideFieldParse@@B,0x010CE154
 ?WideTblB002D9730@@3QBVWideFieldParse@@B,0x010CE300
 ?WideTblB00378170@@3QBVWideFieldParse@@B,0x010EA0B0
-?WideTblB00427490@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB004274C0@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB004274F0@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB00427520@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB00427550@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB00427580@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB004275B0@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB004275E0@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB00427640@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB00427780@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB004277B0@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB004277E0@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB00427810@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB00427C80@@3QBVWideFieldParse@@B,0x010F2480
-?WideTblB00427CB0@@3QBVWideFieldParse@@B,0x010F2480
 ?WideTblC00378170@@3QBVWideFieldParse@@B,0x010EA060
 ?Window0040F780@@3PAXA,0x012ED238
 ?WindowStatusNames@@3PAPBDA,0x012B59F0
@@ -8240,7 +8213,6 @@ name,va
 ?bfmeVtable007873C0@@3PAHA,0x01126A98
 ?bfmeVtable007883D0@@3PAHA,0x01126A98
 ?bfme_LaserFXNugget_vtable@@3EA,0x010F3438
-?boxEmissionVolumeRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$04$E?BOX_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?BOX_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVBoxEmissionVolumeModule@2@VBoxEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@1@A,0x012F64FC
 ?boxEmissionVolumeSourceAt4@FXParticleSystem@@3PAPAXA,0x012F6D6C
 ?boxEmissionVolumeSourceAt8@FXParticleSystem@@3PAPAXA,0x012F6D68
 ?boxEmissionVolumeVtable@FXParticleSystem@@3PAPAXA,0x01110F24
@@ -8332,7 +8304,6 @@ name,va
 ?buildFieldParse@W3DOverlordTankDrawModuleData@@SAXAAVMultiIniFieldParse@@@Z,0x00412689
 ?buildFieldParse@W3DTreeDrawModuleData@@SAXAAVMultiIniFieldParse@@@Z,0x00447E5B
 ?buildFieldParse@WorkerAIUpdateModuleData@@SAXAAVMultiIniFieldParse@@@Z,0x0043869F
-?butterflyDrawRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$05$E?BUTTERFLY_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?BUTTERFLY_DRAW_MODULE_NAME@2@3QBDBVButterflyDrawModule@2@VButterflyDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@1@A,0x012F6500
 ?butterflyDrawSourceAt4@FXParticleSystem@@3PAPAXA,0x012F6CB4
 ?butterflyDrawSourceAt8@FXParticleSystem@@3PAPAXA,0x012F6CB0
 ?butterflyDrawVtable@FXParticleSystem@@3PAPAXA,0x01110DD0
@@ -8432,11 +8403,9 @@ name,va
 ?ctrl@@3VUnicodeString@@A,0x012F3AFC
 ?ctrlDown@@3_NA,0x012F3AF6
 ?customMatchGameListTooltip@@YAXPAVGameWindow@@PAVWinInstanceData@@I@Z,0x0093A280
-?cylinderEmissionVolumeRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$04$E?CYLINDER_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDER_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVCylinderEmissionVolumeModule@2@VCylinderEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@1@A,0x012F64FC
 ?cylinderEmissionVolumeSourceAt4@FXParticleSystem@@3PAPAXA,0x012F6D7C
 ?cylinderEmissionVolumeSourceAt8@FXParticleSystem@@3PAPAXA,0x012F6D78
 ?cylinderEmissionVolumeVtable@FXParticleSystem@@3PAPAXA,0x01110F3C
-?cylindricalEmissionVelocityRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@1@A,0x012F64F8
 ?cylindricalEmissionVelocitySourceAt4@FXParticleSystem@@3PAPAXA,0x012F6D4C
 ?cylindricalEmissionVelocitySourceAt8@FXParticleSystem@@3PAPAXA,0x012F6D48
 ?cylindricalEmissionVelocityVtable@FXParticleSystem@@3PAPAXA,0x01110F00
@@ -8533,7 +8502,6 @@ name,va
 ?defaultModuleTag3SourceAt8@FXParticleSystem@@3PAPAXA,0x012F6CF4
 ?defaultModuleTag3Vtable@FXParticleSystem@@3PAPAXA,0x011113C4
 ?defaultModuleTag6CurrentInstance@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$DefaultModuleTag@$05@FXParticleSystem@@@1@A,0x012F64DC
-?defaultModuleTag6RegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$DefaultModuleTag@$05@FXParticleSystem@@@1@A,0x012F6500
 ?defaultModuleTag6SourceAt4@FXParticleSystem@@3PAPAXA,0x012F6C98
 ?defaultModuleTag6SourceAt8@FXParticleSystem@@3PAPAXA,0x012F6C9C
 ?defaultModuleTag6Vtable@FXParticleSystem@@3PAPAXA,0x01111338
@@ -8588,7 +8556,6 @@ name,va
 ?fadeQueueKey@@3IA,0x012ED588
 ?findClosestOrphan@@YAHPAVObject@@PAX@Z,0x0060ABA0
 ?findDrone@@YAXPAVObject@@PAX@Z,0x0054FC10
-?flag0133781C@@3EA,0x0133781C
 ?flag0133781D@@3EA,0x0133781D
 ?flatTerrainShader2Stage@@3VFlatTerrainShader2Stage@@A,0x012BBFCC
 ?flatTerrainShaderPixelShader@@3VFlatTerrainShaderPixelShader@@A,0x012BC000
@@ -8634,7 +8601,6 @@ name,va
 ?g012A7948@@3VStaticNameKey@@A,0x012A7948
 ?g012A7988@@3VStaticNameKey@@A,0x012A7988
 ?g012ED4E5@@3_NA,0x012ED4E5
-?g012ED4E6@@3_NA,0x012ED4E6
 ?g012ED4FC@@3PAURva00065A40@@A,0x012ED4FC
 ?g012ED5B8@@3PAURva0038DA10System@@A,0x012ED5B8
 ?g012ED5BC@@3PAURva0038DA10System@@A,0x012ED5BC
@@ -8698,11 +8664,9 @@ name,va
 ?g_012EF4F0@@3PAVManager012EF4F0@@A,0x012EF4F0
 ?g_012EF4FC@@3PAVRva006BDB00@@A,0x012EF4FC
 ?g_012F0239@@3EA,0x012F0239
-?g_012F10D0@@3PAVGen_00409040Registry@@A,0x012F10D0
 ?g_012F11CC@@3MA,0x012F11CC
 ?g_012F801C@@3HA,0x012F801C
 ?g_012F8228@@3PAHA,0x012F8228
-?g_01306DF0@@3PAVGen_01306DF0@@A,0x01306DF0
 ?g_01306F18@@3PAVGen_01306F18@@A,0x01306F18
 ?g_01307178@@3PAVGen_01307178@@A,0x01307178
 ?g_AIAttackFollowWaypointPathStateVTable@@3HA,0x0109B220
@@ -8744,7 +8708,6 @@ name,va
 ?g_Glo00EF19E8@@3PAVGlo00EF19E8@@A,0x012F19E8
 ?g_Glo00EF3330@@3PAVGlo00EF3330@@A,0x012F3330
 ?g_Glo00EF3350@@3PAVRva00490280@@A,0x012F3350
-?g_Glo00EF4988@@3PAVGlo00EF4988@@A,0x012F4988
 ?g_Glo00EF4B70@@3PAVGen005847F0@@A,0x012F4B70
 ?g_Glo00EF7048@@3PAVGlo00EF7048@@A,0x012F7048
 ?g_Glo00EF9D98@@3PAVGen0072F080@@A,0x012F9D98
@@ -8786,7 +8749,6 @@ name,va
 ?g_ObfRecord012B82EC@@3UBigObfSelectorRecord@@A,0x012B82EC
 ?g_ObfRecord012B90B8@@3UBigObfSelectorRecord@@A,0x012B90B8
 ?g_Q2PairDispatch@@3P6AXPAD0@ZA,0x01337830
-?g_Q2ScriptOwner@@3PAXA,0x012B7D80
 ?g_Q2ScriptTarget@@3PAVGen004675F0@@A,0x012F19E8
 ?g_Rva000E6090Handlers@@3QBQ6AXXZB,0x01084C40
 ?g_Rva001B4980Global@@3PAVRva001B4980Global@@A,0x012F0898
@@ -8934,7 +8896,6 @@ name,va
 ?g_Va0113CBAC@@3IA,0x0113CBAC
 ?g_Va012ACC30@@3HA,0x012ACC30
 ?g_Va012B49FC@@3PAHA,0x012B49FC
-?g_Va012B7D84@@3EA,0x012B7D84
 ?g_Va012B8B2C@@3IA,0x012B8B2C
 ?g_Va012BA938@@3HA,0x012BA938
 ?g_Va012BBD98@@3PAHA,0x012BBD98
@@ -9297,7 +9258,6 @@ name,va
 ?g_Va012F45B8@@3IA,0x012F45B8
 ?g_Va012F4964@@3HA,0x012F4964
 ?g_Va012F4970@@3EA,0x012F4970
-?g_Va012F4988@@3HA,0x012F4988
 ?g_Va012F4998@@3HA,0x012F4998
 ?g_Va012F4998@@3PAXA,0x012F4998
 ?g_Va012F499C@@3EA,0x012F499C
@@ -9323,7 +9283,6 @@ name,va
 ?g_Va012F4B38@@3IA,0x012F4B38
 ?g_Va012F4B40@@3HA,0x012F4B40
 ?g_Va012F4B44@@3HA,0x012F4B44
-?g_Va012F4B54@@3HA,0x012F4B54
 ?g_Va012F4B94@@3IA,0x012F4B94
 ?g_Va012F4BA8@@3IA,0x012F4BA8
 ?g_Va012F4BB0@@3IA,0x012F4BB0
@@ -9399,10 +9358,6 @@ name,va
 ?g_Va01306D74@@3IA,0x01306D74
 ?g_Va01307200@@3MA,0x01307200
 ?g_Va013073B4@@3IA,0x013073B4
-?g_Va0130A588@@3HA,0x0130A588
-?g_Va0130A588@@3PAVServiceHubImpl@@A,0x0130A588
-?g_Va0130A588@@3PAVT_007ea120@@A,0x0130A588
-?g_Va0130A588@@3URva0130A588State@@A,0x0130A588
 ?g_Va0130A58C@@3EA,0x0130A58C
 ?g_Va0130A58D@@3EA,0x0130A58D
 ?g_Va0130A5A0@@3HA,0x0130A5A0
@@ -9469,8 +9424,6 @@ name,va
 ?g_WW3D_StaticSortGlobals@@3UWW3DStaticSortGlobals@@A,0x0133F444
 ?g_activeObj12F0610@@3PAXA,0x012F0610
 ?g_aiTargetDispatchSuppressed@@3_NA,0x012F08A0
-?g_animationSoundClientBehaviorGlobal@@3PAVAnimationSoundClientBehaviorGlobal@@A,0x012F10D0
-?g_animationSoundClientBehaviorGlobal@@3PAVBfmeResetSubsystem@@A,0x012F10D0
 ?g_aptAllocate@@3P6APAXI@ZA,0x01337828
 ?g_aptLivingWorldCachedName@@3VBFMERetailAsciiString@@A,0x012F49A0
 ?g_aptLivingWorldClosing@@3_NA,0x012F499D
@@ -9483,7 +9436,6 @@ name,va
 ?g_aptPalantirHeroOne@@3PADA,0x01109E68
 ?g_aptPalantirHeroPrefix@@3PADA,0x011096F4
 ?g_aptPalantirHideAlert@@3PADA,0x011096FC
-?g_aptPalantirInitialized@@3EA,0x012B7D84
 ?g_aptPalantirJewelBrightened@@3EA,0x012F4AFD
 ?g_aptPalantirJewelName@@3PADA,0x01109BC4
 ?g_aptPalantirNormalJewel@@3PADA,0x01081238
@@ -9508,7 +9460,6 @@ name,va
 ?g_bfme0130A6A8@@3PAXA,0x0130A6A8
 ?g_bfme0130b250@@3UGen_0082ad50@@A,0x0130B250
 ?g_bfme0130b254@@3UGen_0082ad50@@A,0x0130B254
-?g_bfme1017G@@3DA,0x0133781C
 ?g_bfme1017H@@3HA,0x01337800
 ?g_bfme1017I@@3HA,0x013377DC
 ?g_bfme1211@@3PAVBfmeG1211@@A,0x01337810
@@ -9575,7 +9526,6 @@ name,va
 ?g_bfme922Tail@@3PAVBfmeTail922A@@A,0x012F1028
 ?g_bfme923GlobA@@3PAVBfmeGlob923A@@A,0x012F64BC
 ?g_bfme924OneG@@3PAVBfmeOne924G@@A,0x012F49D0
-?g_bfme924TwoG@@3PAVBfmeTwo924G@@A,0x012F4988
 ?g_bfme927Vft@@3PADA,0x0113A56C
 ?g_bfme928Handler@@3PADA,0x0044975B
 ?g_bfme928Vft@@3PADA,0x0111C9A8
@@ -9680,10 +9630,6 @@ name,va
 ?g_bfmeArgBase@@3PAPAVAptValue@@A,0x01338750
 ?g_bfmeArgCount@@3HA,0x01338748
 ?g_bfmeArgDXE@@3PAEA,0x012E6010
-?g_bfmeArgDZE@@3PAXA,0x012B7D80
-?g_bfmeArgDZF@@3PAXA,0x012B7D80
-?g_bfmeArgEAA@@3PAXA,0x012B7D80
-?g_bfmeArgEAC@@3PAXA,0x012B7D80
 ?g_bfmeArr1233@@3PAPAURva8CD130Value@@A,0x01338750
 ?g_bfmeArr1233@@3PAPAUValue008AEAC0@@A,0x01338750
 ?g_bfmeArr1233@@3PAPAUValue008B02A0@@A,0x01338750
@@ -9709,7 +9655,6 @@ name,va
 ?g_bfmeB1038@@3HA,0x01337A04
 ?g_bfmeB1057@@3HA,0x01340568
 ?g_bfmeB1058@@3PAVBfmeB1058@@A,0x012ED668
-?g_bfmeB1062@@3PAVBfmeB1062@@A,0x01306DF0
 ?g_bfmeB1082@@3PAUBfmeB1082@@A,0x012F0898
 ?g_bfmeB1083@@3PAVBfmeB1083@@A,0x012F0898
 ?g_bfmeB1086@@3PAVBfmeB1086@@A,0x012ED5C4
@@ -9748,7 +9693,6 @@ name,va
 ?g_bfmeBufferEQH@@3PAEA,0x012F4CB8
 ?g_bfmeByteFormat@@3QBDB,0x01144298
 ?g_bfmeBytesEA@@3HA,0x01346E58
-?g_bfmeC1020@@3DA,0x012B7D84
 ?g_bfmeC1023@@3PAVBfmeC1023@@A,0x012F7714
 ?g_bfmeC1038@@3HA,0x013378D4
 ?g_bfmeC1059@@3PAVBfmeC1059@@A,0x012F1600
@@ -9759,7 +9703,6 @@ name,va
 ?g_bfmeC1091@@3PAVBfmeC1091@@A,0x012ED7AC
 ?g_bfmeC1104@@3PAUBfmeC1104@@A,0x01340534
 ?g_bfmeCFAE@@3HA,0x012EF418
-?g_bfmeCRCForceAll@@3_NA,0x012ED4E6
 ?g_bfmeCRCSkipAI@@3_NA,0x012ED4E3
 ?g_bfmeCRCSkipCollision@@3_NA,0x012ED4DE
 ?g_bfmeCRCSkipObjects@@3_NA,0x012ED4DC
@@ -9820,7 +9763,6 @@ name,va
 ?g_bfmeCurrentYS@@3PAVBfmeHelperYS@@A,0x01304B64
 ?g_bfmeCx1264@@3HA,0x012F497C
 ?g_bfmeCy1264@@3HA,0x012F4980
-?g_bfmeD1020@@3DA,0x012F4AFE
 ?g_bfmeD1025@@3PAVBfmeD1025@@A,0x012ED748
 ?g_bfmeD1062@@3PAVBfmeC1062@@A,0x01337AA0
 ?g_bfmeD1072@@3DA,0x012F4AD1
@@ -9907,7 +9849,6 @@ name,va
 ?g_bfmeDockingDesyncLog@@3_NA,0x012B290C
 ?g_bfmeDockingTraceActive@@3_NA,0x012F0478
 ?g_bfmeDoneAAV@@3EA,0x012F3E6C
-?g_bfmeDoneAPB@@3_NA,0x012ED4E6
 ?g_bfmeDoneSJA@@3DA,0x012F4CA4
 ?g_bfmeDoneTDB@@3DA,0x012D6DFC
 ?g_bfmeDrawVHP@@3PAVAptPalantirGlobeRenderer@@A,0x012F4B98
@@ -9954,8 +9895,6 @@ name,va
 ?g_bfmeEventVHM@@3PAXA,0x0133F540
 ?g_bfmeExtra1282@@3PAXA,0x01337804
 ?g_bfmeExtra1282Flags@@3EA,0x01337818
-?g_bfmeF1071@@3DA,0x012B7D84
-?g_bfmeF1085@@3DA,0x012B7D84
 ?g_bfmeFVIX@@3PAXA,0x0130A4AC
 ?g_bfmeFactorBW@@3NA,0x01075D80
 ?g_bfmeFactorDC@@3MA,0x01096490
@@ -9990,9 +9929,7 @@ name,va
 ?g_bfmeFlagAGA@@3EA,0x012F71B8
 ?g_bfmeFlagBGA@@3EA,0x012F71B9
 ?g_bfmeFlagBRA@@3HA,0x012F7094
-?g_bfmeFlagDMa@@3_NA,0x012B7D84
 ?g_bfmeFlagDMb@@3_NA,0x012F4AFD
-?g_bfmeFlagDMc@@3_NA,0x012F4AFE
 ?g_bfmeFlagEC@@3_NA,0x012F9DB8
 ?g_bfmeFlagESP@@3EA,0x013377FC
 ?g_bfmeFlagMD@@3DA,0x012F4AFC
@@ -10138,8 +10075,6 @@ name,va
 ?g_bfmeGuardDwordABF@@3IA,0x012EF1C4
 ?g_bfmeH1025@@3PAVBfmeH1025@@A,0x012F1028
 ?g_bfmeH1059@@3PAVBfmeH1059@@A,0x012F7014
-?g_bfmeH1071@@3DA,0x012F4AFE
-?g_bfmeH1085@@3DA,0x012F4AFE
 ?g_bfmeHDWI@@3PAXA,0x0134DCC0
 ?g_bfmeHalfBX@@3IA,0x012D71A8
 ?g_bfmeHandleSRA@@3PAXA,0x012ED238
@@ -10190,7 +10125,6 @@ name,va
 ?g_bfmeInvalidScore1285@@3MA,0x0109BF3C
 ?g_bfmeJ1017@@3PAVBfmeJ1017@@A,0x013377D8
 ?g_bfmeJ1017Cb@@3PAXA,0x01337808
-?g_bfmeJ1017Flag@@3EA,0x0133781C
 ?g_bfmeJ1017Fn@@3P6AXPAXH@ZA,0x01337840
 ?g_bfmeJ1017Other@@3PAXA,0x013377F4
 ?g_bfmeJ1020@@3PAVBfmeJ1020@@A,0x012F0888
@@ -10352,8 +10286,6 @@ name,va
 ?g_bfmeModeAZC@@3PAUBfmeModeAZC@@A,0x012F0FE0
 ?g_bfmeModeBQ@@3HA,0x0134110C
 ?g_bfmeModeGF@@3PAVBfmeModeGF@@A,0x012F0FE0
-?g_bfmeMsg1020@@3HA,0x012B7D80
-?g_bfmeMsg1021@@3HA,0x012B7D80
 ?g_bfmeMsg1037@@3PADA,0x01129AB0
 ?g_bfmeMsg1038@@3PADA,0x01129AD4
 ?g_bfmeMsg1042@@3PADA,0x011E1CE4
@@ -10548,7 +10480,6 @@ name,va
 ?g_bfmeRefEMIb@@3PAUBfmeRefEMI@@A,0x012D5978
 ?g_bfmeReg1015@@3PAVBfmeReg1015@@A,0x012F12CC
 ?g_bfmeReg1026@@3PAVBfmeReg1026@@A,0x012F12CC
-?g_bfmeReg963@@3PAVBfmeReg963@@A,0x012F10D0
 ?g_bfmeReg988@@3PAVBfmeReg988@@A,0x012F1044
 ?g_bfmeRegVLY@@3VBfmeRegVLY@@A,0x0130B250
 ?g_bfmeRegVLZ@@3VBfmeRegVLZ@@A,0x0130B254
@@ -10966,9 +10897,6 @@ name,va
 ?g_bfmeVJA@@3PAXA,0x0130A4B8
 ?g_bfmeVJB@@3PAXA,0x0130A548
 ?g_bfmeVal991@@3HA,0x012F822C
-?g_bfmeVal993B@@3HA,0x012B7D80
-?g_bfmeVal995B@@3HA,0x012B7430
-?g_bfmeValMD@@3HA,0x012B7D80
 ?g_bfmeValues1220@@3PAHA,0x01338480
 ?g_bfmeVft963@@3PADA,0x010F0398
 ?g_bfmeVft969D1@@3PADA,0x0112B3F0
@@ -11044,20 +10972,9 @@ name,va
 ?g_bfmeWords1229@@3PAUBfmeW1229@@A,0x012D52A8
 ?g_bfmeWorldRV@@3PAUBfmeWorldRV@@A,0x012F33F8
 ?g_bfmeX1058@@3HA,0x012F8064
-?g_bfmeX1060@@3PAVBfmeX1060@@A,0x012B7D80
-?g_bfmeX1062@@3PAVBfmeX1062@@A,0x012B7D80
-?g_bfmeX1065@@3PAVBfmeX1065@@A,0x012B7D80
-?g_bfmeX1067@@3PAVBfmeX1067@@A,0x012B7D80
-?g_bfmeX1068@@3PAVBfmeX1068@@A,0x012B7D80
-?g_bfmeX1070@@3PAVBfmeX1070@@A,0x012B7D80
-?g_bfmeX1071@@3PAVBfmeX1071@@A,0x012B7D80
-?g_bfmeX1073@@3PAVBfmeX1073@@A,0x012B7D80
-?g_bfmeX1077@@3PAVBfmeX1077@@A,0x012B7D80
-?g_bfmeX1085@@3PAVBfmeX1085@@A,0x012B7D80
 ?g_bfmeXEBK@@3PAXA,0x012C3C58
 ?g_bfmeXEMC@@3PAXA,0x012C3B2C
 ?g_bfmeY1058@@3HA,0x012BAA2C
-?g_bfmeY1074@@3PAVBfmeX1074@@A,0x012B7430
 ?g_bfmeZ1083@@3PAVBfmeZ1083@@A,0x012F4C5C
 ?g_bfmeZ1095@@3PAVBfmeZ1095@@A,0x012F4C5C
 ?g_bfmeZ1100@@3PAVBfmeZ1100@@A,0x012F4C5C
@@ -11071,7 +10988,6 @@ name,va
 ?g_bfmeZeroXY@@3MB,0x01075350
 ?g_bfmeZeroYS@@3MB,0x01075350
 ?g_binaryDeepCRC@@3_NA,0x012ED4E7
-?g_byte0133781C@@3EA,0x0133781C
 ?g_byteBuffer@@3PAV?$ShareBufferClass@E@@A,0x012F6DD4
 ?g_c6GlobalReleaseTarget@@3PAVC6GlobalReleaseTarget@@A,0x012F13DC
 ?g_call@@3P6AXPAX0@ZA,0x013593C8
@@ -11225,7 +11141,6 @@ name,va
 ?g_obj12F060C@@3PAULuaDrawableState@@A,0x012F060C
 ?g_obj12F1024@@3PAUBfmeObj1024@@A,0x012F1024
 ?g_obj12F495C@@3PAXA,0x012F495C
-?g_obj12F4988@@3PAXA,0x012F4988
 ?g_obj12F4998@@3PAXA,0x012F4998
 ?g_obj12F49E4@@3PAXA,0x012F49E4
 ?g_obj12F49F4@@3PAXA,0x012F49F4
@@ -11235,7 +11150,6 @@ name,va
 ?g_obj12F4B40@@3PAXA,0x012F4B40
 ?g_obj12F4B50@@3PAVBfmeAptScreenScoreScreen@@A,0x012F4B50
 ?g_obj12F4B50@@3PAXA,0x012F4B50
-?g_obj12F4B54@@3PAXA,0x012F4B54
 ?g_obj12F4B58@@3PAUBfmeObj4B5@@A,0x012F4B58
 ?g_obj12F4B58@@3PAVRva0051D690Shell@@A,0x012F4B58
 ?g_obj12F4B58@@3PAVRva0057F100@@A,0x012F4B58
@@ -11299,7 +11213,6 @@ name,va
 ?g_q1Shared0107C7D0@@3VQ1SharedTarget0107C7D0@@A,0x0107C7D0
 ?g_q3IndexedFallback@@3UQ3IndexedItem@@A,0x012F3370
 ?g_q3ScriptDispatcher@@3PAUQ3ScriptDispatcher@@A,0x012F19E8
-?g_q3ScriptMovie@@3PAUQ3ScriptMovie@@A,0x012B7D80
 ?g_quitMenuLayout@@3PAXA,0x012F4AD4
 ?g_r3Record012A72DC@@3UR3SelectorRecord@@A,0x012A72DC
 ?g_r3Record012A732C@@3UR3SelectorRecord@@A,0x012A732C
@@ -11321,9 +11234,7 @@ name,va
 ?g_rva00061150@@3DA,0x012ED4DB
 ?g_rva00061460@@3DA,0x012ED4E7
 ?g_rva00061DE0@@3DA,0x0134CB4C
-?g_rva0007F560Factory@@3PAVRva0007F560Factory@@A,0x012ED604
 ?g_rva00087480@@3PAHA,0x012ED5DC
-?g_rva000946b0@@3PAVRva000946B0G@@A,0x012ED604
 ?g_rva000F8520@@3PAURva000F8520Obj@@A,0x012ED5C8
 ?g_rva001077D0FrameSource@@3PAVRva001077D0FrameSource@@A,0x012F1464
 ?g_rva001077D0GameLogic@@3PAURva001077D0GameLogic@@A,0x012F0898
@@ -11420,8 +11331,6 @@ name,va
 ?g_rva007AAFA0Clock@@3R6AIXZA,0x01359544
 ?g_rva007FBAB0Entries@@3PAPAURva007FCF10Entry@@A,0x012C3B40
 ?g_rva007FCF10Entries@@3PAPAURva007FCF10Entry@@A,0x012C3BC8
-?g_rva007b13d0@@3PAVW3DProjectedShadowManager@@A,0x01306DF0
-?g_rva007b3e60@@3PAVRva007B3E60G@@A,0x01306DF0
 ?g_rva007baa90@@3PAVRva007BAA90G@@A,0x01306F18
 ?g_rva007e8530@@3PAXA,0x0134FB4C
 ?g_rva0082B120@@3HA,0x0130B1B0
@@ -11829,7 +11738,6 @@ name,va
 ?g_u4Clock006038C0@@3PAVU4Clock006038C0@@A,0x012F1464
 ?g_u4FieldParse0060CD80@@3QBUFieldParse@@B,0x01115FA0
 ?g_u4Global006094C0@@3PAVU4Global006094C0@@A,0x012F706C
-?g_u4Notify@@3PAVU4Notify@@A,0x012F10D0
 ?g_u4Sentinel@@3MB,0x01075350
 ?g_u4Separator@@3QBDB,0x0110FCA8
 ?g_u4Sink0060D3B0@@3PAVU4Sink0060D3B0@@A,0x012F0898
@@ -11842,7 +11750,6 @@ name,va
 ?g_va012F1028@@3PAVRva003968A0@@A,0x012F1028
 ?g_va012F1464@@3PAVRva0077B3F0Client@@A,0x012F1464
 ?g_va012F3330@@3PAVRva004891C0@@A,0x012F3330
-?g_va012F4988@@3PAXA,0x012F4988
 ?g_va012F64BC@@3PAVRva0077B3F0Manager@@A,0x012F64BC
 ?g_va012F71B4@@3PAXA,0x012F71B4
 ?g_va012F8064@@3IA,0x012F8064
@@ -11912,7 +11819,6 @@ name,va
 ?gpNullValue@@3PAVAptValue@@A,0x013379BC
 ?gpUndefinedValue@@3PAVAptValue@@A,0x013379BC
 ?groupTable0@LZHLDecoderStat@@2PAUGroup@1@A,0x012C5628
-?hemisphericalEmissionVelocityRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$03$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVHemisphericalEmissionVelocityModule@2@VHemisphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@1@A,0x012F64F8
 ?hemisphericalEmissionVelocitySourceAt4@FXParticleSystem@@3PAPAXA,0x012F6D44
 ?hemisphericalEmissionVelocitySourceAt8@FXParticleSystem@@3PAPAXA,0x012F6D40
 ?hemisphericalEmissionVelocityVtable@FXParticleSystem@@3PAPAXA,0x01110EF4
@@ -12118,15 +12024,12 @@ name,va
 ?lifeEventVtable@FXParticleSystem@@3PAPAXA,0x011113E8
 ?light_changes@DX8Wrapper@@0IA,0x0134055C
 ?light_changes@DX8Wrapper@@1IA,0x0134055C
-?lightningDrawRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$05$E?LIGHTNING_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIGHTNING_DRAW_MODULE_NAME@2@3QBDBVLightningDrawModule@2@VLightningDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@1@A,0x012F6500
 ?lightningDrawSourceAt4@FXParticleSystem@@3PAPAXA,0x012F6CC4
 ?lightningDrawSourceAt8@FXParticleSystem@@3PAPAXA,0x012F6CC0
 ?lightningDrawVtable@FXParticleSystem@@3PAPAXA,0x01110DE8
-?lightningEmissionRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$04$E?LIGHTNING_EMISSION_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIGHTNING_EMISSION_MODULE_NAME@2@3QBDBVLightningEmissionModule@2@VLightningEmissionModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@1@A,0x012F64FC
 ?lightningEmissionSourceAt4@FXParticleSystem@@3PAPAXA,0x012F6D84
 ?lightningEmissionSourceAt8@FXParticleSystem@@3PAPAXA,0x012F6D80
 ?lightningEmissionVtable@FXParticleSystem@@3PAPAXA,0x01110F48
-?lineEmissionVolumeRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$04$E?LINE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?LINE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVLineEmissionVolumeModule@2@VLineEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@1@A,0x012F64FC
 ?lineEmissionVolumeSourceAt4@FXParticleSystem@@3PAPAXA,0x012F6D64
 ?lineEmissionVolumeSourceAt8@FXParticleSystem@@3PAPAXA,0x012F6D60
 ?lineEmissionVolumeVtable@FXParticleSystem@@3PAPAXA,0x01110F18
@@ -12261,7 +12164,6 @@ name,va
 ?m_timeToWaitForPort@NAT@@0HA,0x012B9E98
 ?m_gameWindowTransitionsFieldParseTable@GameWindowTransitionsHandler@@2QBUFieldParse@@B,0x010F95A4
 ?m_upgradeFieldParseTable@UpgradeTemplate@@1QBUFieldParse@@B,0x01088B60
-?m_vertexBuffer012F9D1C@W3DShaderManager@@1PAVShaderVertexBuffer@@A,0x012F9D1C
 ?m_waterSettingFieldParseTable@WaterSetting@@2QBUFieldParse@@B,0x010F6C00
 ?m_waterTransparencySettingFieldParseTable@WaterTransparencySetting@@2QBUFieldParse@@B,0x010F6CD0
 ?m_weatherSettingFieldParseTable@WeatherSetting@@2QBUFieldParse@@B,0x010F6540
@@ -12330,7 +12232,6 @@ name,va
 ?numpats@@3HA,0x01354BE0
 ?onlineCancelFlag@@3EA,0x012F7178
 ?orthoEmissionVelocityCurrentInstance@FXParticleSystem@@3PAV?$ConcreteModuleClass@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@1@A,0x012F64D4
-?orthoEmissionVelocityRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@1@A,0x012F64F8
 ?orthoEmissionVelocitySourceAt4@FXParticleSystem@@3PAPAXA,0x012F6D30
 ?orthoEmissionVelocitySourceAt8@FXParticleSystem@@3PAPAXA,0x012F6D34
 ?orthoEmissionVelocityVtable@FXParticleSystem@@3PAPAXA,0x011113F4
@@ -12340,7 +12241,6 @@ name,va
 ?out_wt_change@@3PAY07NA,0x01354C00
 ?out_wt_cum_change@@3PAY07NA,0x013549E0
 ?out_wts@@3PAY07NA,0x01353320
-?outwardEmissionVelocityRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$03$E?OUTWARD_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?OUTWARD_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVOutwardEmissionVelocityModule@2@VOutwardEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@1@A,0x012F64F8
 ?outwardEmissionVelocitySourceAt4@FXParticleSystem@@3PAPAXA,0x012F6D54
 ?outwardEmissionVelocitySourceAt8@FXParticleSystem@@3PAPAXA,0x012F6D50
 ?outwardEmissionVelocityVtable@FXParticleSystem@@3PAPAXA,0x01110F0C
@@ -12383,7 +12283,6 @@ name,va
 ?png_zalloc@D3DX@@YGPAXPAXII@Z,0x00E62D52
 ?png_zfree@D3DX@@YGXPAX0@Z,0x00E62DA5
 ?pointEmissionVolumeCurrentInstance@FXParticleSystem@@3PAV?$ConcreteModuleClass@UPointEmissionVolumeModuleTag@FXParticleSystem@@@1@A,0x012F64D8
-?pointEmissionVolumeRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@UPointEmissionVolumeModuleTag@FXParticleSystem@@@1@A,0x012F64FC
 ?pointEmissionVolumeSourceAt4@FXParticleSystem@@3PAPAXA,0x012F6D58
 ?pointEmissionVolumeSourceAt8@FXParticleSystem@@3PAPAXA,0x012F6D5C
 ?pointEmissionVolumeVtable@FXParticleSystem@@3PAPAXA,0x01111400
@@ -12401,7 +12300,6 @@ name,va
 ?q4Fields002DEC40@@3QBUFieldParse@@B,0x010CF234
 ?q4Fields002DF520@@3QBUFieldParse@@B,0x010CF35C
 ?qmProfileIDCallback@@YAXPAXHPBDH0@Z,0x00A42F40
-?quadDrawRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@1@A,0x012F6500
 ?quadDrawSourceAt4@FXParticleSystem@@3PAPAXA,0x012F6CAC
 ?quadDrawSourceAt8@FXParticleSystem@@3PAPAXA,0x012F6CA8
 ?quadDrawVtable@FXParticleSystem@@3PAPAXA,0x01110DC4
@@ -12417,7 +12315,6 @@ name,va
 ?reOpenPlayerInfoFlag@@3EC,0x012F7178
 ?re_entrancy@?1??Alloc@FastAllocatorGeneral@@QAEPAXI@Z@4HA,0x01352820
 ?reallySaveReplay@@YAXXZ,0x008DE460
-?renderObjectDrawRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$05$E?RENDEROBJECT_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_DRAW_MODULE_NAME@2@3QBDBVRenderObjectDrawModule@2@VRenderObjectDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@1@A,0x012F6500
 ?renderObjectDrawSourceAt4@FXParticleSystem@@3PAPAXA,0x012F6CBC
 ?renderObjectDrawSourceAt8@FXParticleSystem@@3PAPAXA,0x012F6CB8
 ?renderObjectDrawVtable@FXParticleSystem@@3PAPAXA,0x01110DDC
@@ -12499,9 +12396,6 @@ name,va
 ?rva012F9D10@@3PAUShaderComResourceRef@@A,0x012F9D10
 ?rva012F9D14@@3PAXA,0x012F9D14
 ?rva012F9D18@@3PAXA,0x012F9D18
-?rva012F9D1C@@3PAVBfmeDX8VertexBuffer@@A,0x012F9D1C
-?rva012F9D1C@@3PAVShaderVertexBufferRef@@A,0x012F9D1C
-?rva012F9D1C@@3PAXA,0x012F9D1C
 ?rva012F9D20@@3IA,0x012F9D20
 ?rva012F9D28@@3PAVShaderTextureHandle@@A,0x012F9D28
 ?rva01306958@@3IA,0x01306958
@@ -12635,11 +12529,9 @@ name,va
 ?sm_dwCacheSize@@3KA,0x0134FC08
 ?sm_dwMagicNumber@@3KA,0x0134FC0C
 ?sm_pD3DDeviceCacheInfo@@3PAUIDirect3DDevice9@@A,0x0134FC04
-?sphereEmissionVolumeRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@1@A,0x012F64FC
 ?sphereEmissionVolumeSourceAt4@FXParticleSystem@@3PAPAXA,0x012F6D74
 ?sphereEmissionVolumeSourceAt8@FXParticleSystem@@3PAPAXA,0x012F6D70
 ?sphereEmissionVolumeVtable@FXParticleSystem@@3PAPAXA,0x01110F30
-?sphericalEmissionVelocityRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@1@A,0x012F64F8
 ?sphericalEmissionVelocitySourceAt4@FXParticleSystem@@3PAPAXA,0x012F6D3C
 ?sphericalEmissionVelocitySourceAt8@FXParticleSystem@@3PAPAXA,0x012F6D38
 ?sphericalEmissionVelocityVtable@FXParticleSystem@@3PAPAXA,0x01110EE8
@@ -12715,7 +12607,6 @@ name,va
 ?staticTextSide@@3PAPAVGameWindow@@A,0x012F37D8
 ?staticTextStatus@@3PAPAVGameWindow@@A,0x012F3818
 ?staticTextTeam@@3PAPAVGameWindow@@A,0x012F37F8
-?streakDrawRegistryHead@FXParticleSystem@@3PAV?$ConcreteModuleClass@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@1@A,0x012F6500
 ?streakDrawSourceAt4@FXParticleSystem@@3PAPAXA,0x012F6CA4
 ?streakDrawSourceAt8@FXParticleSystem@@3PAPAXA,0x012F6CA0
 ?streakDrawVtable@FXParticleSystem@@3PAPAXA,0x01110DB8
