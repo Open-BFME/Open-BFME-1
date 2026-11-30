@@ -586,6 +586,10 @@ public:
 	bool noneInside(PolygonTrigger *pTrigger, unsigned int whichToConsider);	// 0x0039E474
 	bool someInsideSomeOutside(PolygonTrigger *pTrigger, unsigned int whichToConsider);	// 0x0039E50D
 	void getPosition(Coord3D *);					// BFME 1 ILT 0x000241FE (pinned)
+// Nothing defines this name; its pin is the five-byte ILT ?j_000241fe@@YAXXZ
+// (game/gen_small/thunks_017.cpp, matched gen-thunk, target 0x004edcd0), so bind it there.
+#pragma comment(linker, "/alternatename:?getPosition@Team@@QAEXPAUCoord3D@@@Z=?j_000241fe@@YAXXZ")
+
 	void transferUnitsTo(Team *newTeam);			// 0x0039E660
 	bool damageTeamMembers(float amount);			// 0x0039E76C
 	void moveTeamTo(Coord3D destination);			// 0x0039E7F2

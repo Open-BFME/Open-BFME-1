@@ -136,6 +136,10 @@ public:
 	Object *bfmeResolveMeleeTarget(Int index);
 	Real bfmeGetNonnegativePreferredLocomotorHeight() const;
 	void unidentified_000F20F0(Int index, Bool value);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00019c54@@YAXXZ
+// (game/gen_small/thunks_012.cpp, matched gen-thunk, target 0x004f20f0), so bind it there.
+#pragma comment(linker, "/alternatename:?unidentified_000F20F0@Object@@QAEXH_N@Z=?j_00019c54@@YAXXZ")
+
 
 	unsigned char m_pad000[0x38];
 	Coord3D m_position;

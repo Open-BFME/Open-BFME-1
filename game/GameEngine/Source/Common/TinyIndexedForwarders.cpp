@@ -81,6 +81,10 @@ BFME_INDEX_FORWARD_CALLEE( 0003415D )
 BFME_INDEX_FORWARD_CALLEE( 00038951 )
 BFME_INDEX_FORWARD_CALLEE( 000398C9 )
 BFME_INDEX_FORWARD_CALLEE( 00039BD5 )
+// Nothing defines this name; its pin is the five-byte ILT ?j_00039bd5@@YAXXZ
+// (game/gen_small/thunks_027.cpp, matched gen-thunk, target 0x0057ba90), so bind it there.
+#pragma comment(linker, "/alternatename:?handle@Gen00039BD5@@QAEXH@Z=?j_00039bd5@@YAXXZ")
+
 BFME_INDEX_FORWARD_CALLEE( 0003D172 )
 BFME_INDEX_FORWARD_CALLEE( 00044A62 )
 

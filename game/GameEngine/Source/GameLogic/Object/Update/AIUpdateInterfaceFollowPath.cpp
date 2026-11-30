@@ -61,6 +61,10 @@ class BfmeSub30_7F0
 {
 public:
     void step2(void *path);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00016e55@@YAXXZ
+// (game/gen_small/thunks_010.cpp, matched gen-thunk, target 0x00581ed0), so bind it there.
+#pragma comment(linker, "/alternatename:?step2@BfmeSub30_7F0@@QAEXPAX@Z=?j_00016e55@@YAXXZ")
+
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/StateMachine.h

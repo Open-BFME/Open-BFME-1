@@ -110,6 +110,10 @@ public:
 	Object *bfmeResolveMeleeTarget(int index);
 	int getLayer() const;
 	float getDistanceSquared(const Object *other) const;
+// Nothing defines this name; its pin is the five-byte ILT ?j_00043ced@@YAXXZ
+// (game/gen_small/thunks_032.cpp, matched gen-thunk, target 0x004ed3b0), so bind it there.
+#pragma comment(linker, "/alternatename:?getDistanceSquared@Object@@QBEMPBV1@@Z=?j_00043ced@@YAXXZ")
+
 	ContainModuleInterface *getContain() const { return m_contain; }
 	unsigned int getMeleeFormation() const { return m_meleeFormation; }
 	Bool hasMeleeHordeResolveFlag() const { return (m_statusByteAt0x94 & 0x20) != 0; }

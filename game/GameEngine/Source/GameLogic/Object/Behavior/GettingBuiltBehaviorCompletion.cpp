@@ -20,6 +20,10 @@ virtual void slot14();
 virtual float slot18();
 };
 class BfmeHelpD820 { public: void bfmeGoD820(Object *, const Coord3D *, int); };
+// Nothing defines this name; its pin is the five-byte ILT ?j_00002b49@@YAXXZ
+// (game/gen_small/thunks_000.cpp, matched gen-thunk, target 0x005bb090), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeGoD820@BfmeHelpD820@@QAEXPAVObject@@PBUCoord3D@@H@Z=?j_00002b49@@YAXXZ")
+
 class AICommandInterface { public: void aiMoveToPosition(const Coord3D *, CommandSourceType); };
 class AIUpdateInterface { public:
 virtual void slot000();

@@ -11,6 +11,10 @@
 #include "PreRTS.h"
 #include "Common/DataChunk.h"
 #include "GameLogic/SidesList.h"
+// Nothing defines this name; its pin is the five-byte ILT ?j_00045377@@YAXXZ
+// (game/gen_small/thunks_033.cpp, matched gen-thunk, target 0x005043b0), so bind it there.
+#pragma comment(linker, "/alternatename:?writeDict@DataChunkOutput@@QAEXABVDict@@@Z=?j_00045377@@YAXXZ")
+
 
 // Retail inlines ~AsciiString: temporaries are released by a direct call to
 // StringBase<char>::releaseBuffer (0x00887940), not the ??1AsciiString stub.

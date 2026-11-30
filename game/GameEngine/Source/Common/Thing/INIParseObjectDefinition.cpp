@@ -45,6 +45,10 @@ public:
 	Rva00137E80Iterator findIterator( const AsciiString &k ) { return Rva00137E80Iterator( find( k ), this ); }
 	Rva00137E80Iterator end() { return Rva00137E80Iterator( 0, this ); }
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_0001460a@@YAXXZ
+// (game/gen_small/thunks_009.cpp, matched gen-thunk, target 0x005366a0), so bind it there.
+#pragma comment(linker, "/alternatename:?find@Rva00137E80Map@@QAEPAURva001366A0Node@@ABVAsciiString@@@Z=?j_0001460a@@YAXXZ")
+
 
 // Existing retail lookup owner at 0x00137E80.
 class BfmeThingFactory
