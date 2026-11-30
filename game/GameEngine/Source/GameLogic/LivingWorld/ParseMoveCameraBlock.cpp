@@ -8,8 +8,8 @@
 // Address-derived names.
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/FieldParse.h"
 
-struct FieldParse;
 
 class INIException
 {
@@ -40,7 +40,22 @@ private:
 	bool m_flag1C;
 };
 
-extern const FieldParse Rva003B7650FieldParseTable[];
+extern "C" void __identifier("?parseSecondsToMillis@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// The table this TU's matched body pushes, at retail VA 0x010ECD18: 5 FieldParse
+// entries and the all-zero 16-byte terminator, 96 B.
+extern const FieldParse Rva003B7650FieldParseTable[] =
+{
+	{ "DelayFromActStart",	__identifier("?parseSecondsToMillis@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x4 },
+	{ "Position",	__identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x8 },
+	{ "ViewAngle",	__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x14 },
+	{ "ScrollTime",	__identifier("?parseSecondsToMillis@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x18 },
+	{ "SummaryEvent",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x1c },
+	{ 0, 0, 0, 0 }
+};
 
 class Rva003B7650Owner
 {

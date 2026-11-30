@@ -6,8 +6,7 @@
 // instance's append routine (0x00443167); the inline virtual destructor restores the vtable (VA 0x010EC784) and releases the string at +0xC.  Address-derived names.
 
 #include "../../../Include/Common/ScalarTypes.h"
-
-struct FieldParse;
+#include "../../../Include/Common/FieldParse.h"
 
 class INIException
 {
@@ -42,7 +41,20 @@ private:
 	bool m_flag10;
 };
 
-extern const FieldParse Rva003B8610RecordFieldParseTable[];
+extern "C" void __identifier("?parseSecondsToMillis@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// The table this TU's matched body pushes, at retail VA 0x010ED300: 4 FieldParse
+// entries and the all-zero 16-byte terminator, 80 B.
+extern const FieldParse Rva003B8610RecordFieldParseTable[] =
+{
+	{ "DelayFromActStart",	__identifier("?parseSecondsToMillis@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x4 },
+	{ "Duration",	__identifier("?parseSecondsToMillis@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x8 },
+	{ "StringTag",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0xc },
+	{ "SummaryEvent",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x10 },
+	{ 0, 0, 0, 0 }
+};
 
 class Rva003B8610Owner
 {

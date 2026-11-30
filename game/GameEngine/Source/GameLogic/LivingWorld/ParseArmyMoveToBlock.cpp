@@ -8,8 +8,8 @@
 // destructor at 0x00023AFB.  Address-derived names.
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/FieldParse.h"
 
-struct FieldParse;
 
 class INIException
 {
@@ -39,7 +39,23 @@ private:
 	char m_body[ 0x20 ];
 };
 
-extern const FieldParse Rva003B8190RecordFieldParseTable[];
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseCoord2D@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// The table this TU's matched body pushes, at retail VA 0x010ED108: 6 FieldParse
+// entries and the all-zero 16-byte terminator, 112 B.
+extern const FieldParse Rva003B8190RecordFieldParseTable[] =
+{
+	{ "Name",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x4 },
+	{ "MoveTo",	__identifier("?parseCoord2D@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x8 },
+	{ "PlayNextActAfterMove",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x10 },
+	{ "PalantirMovie",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x14 },
+	{ "IconSize",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x18 },
+	{ "MoveSpeed",	__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x1c },
+	{ 0, 0, 0, 0 }
+};
 
 class Rva003B8190Owner
 {

@@ -8,8 +8,8 @@
 // destructor at 0x003B8450.  Address-derived names.
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/FieldParse.h"
 
-struct FieldParse;
 
 class INIException
 {
@@ -39,7 +39,19 @@ private:
 	char m_body[ 0x14 ];
 };
 
-extern const FieldParse Rva003B8500RecordFieldParseTable[];
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// The table this TU's matched body pushes, at retail VA 0x010ED258: 4 FieldParse
+// entries and the all-zero 16-byte terminator, 80 B.
+extern const FieldParse Rva003B8500RecordFieldParseTable[] =
+{
+	{ "SourceArmy",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x4 },
+	{ "DestArmy",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0xc },
+	{ "SplitArmyTemplate",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x8 },
+	{ "SplitArmy",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x10 },
+	{ 0, 0, 0, 0 }
+};
 
 class Rva003B8500Owner
 {
