@@ -39,7 +39,7 @@ class BuildListInfo
 public:
 	BuildListInfo();
 	friend class Rva0019A470Owner;
-	protected:
+	public:
 	virtual ~BuildListInfo();
 
 	public:

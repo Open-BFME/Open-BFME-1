@@ -63,8 +63,9 @@ public:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIStateMachine.h
 class AIAttackState : public State, public NotifyWeaponFiredInterface
 {
-protected:
+public:
 	virtual ~AIAttackState();
+protected:
 
 	AttackStateMachine *m_attackMachine;
 	void *m_attackParameters;

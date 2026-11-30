@@ -37,8 +37,9 @@ private:
 	AsciiString m_templateName;
 	char m_unmodelledTail[0x80];
 
-protected:
+public:
 	virtual ~BuildListInfo();
+protected:
 	friend class Rva00374F20Receiver;
 };
 

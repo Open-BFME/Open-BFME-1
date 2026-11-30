@@ -47,11 +47,11 @@ public:
     BuildListInfo *m_nextBuildList;
     BFMERetailAsciiString m_script;
 
-protected:
+public:
     virtual ~BuildListInfo();
 };
 
-// ??1BuildListInfo@@MAE@XZ
+// ??1BuildListInfo@@UAE@XZ
 BuildListInfo::~BuildListInfo()
 {
     register BuildListInfo *next;

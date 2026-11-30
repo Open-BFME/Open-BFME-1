@@ -85,8 +85,9 @@ private:
 	AsciiString m_templateName;
 	char m_tail[0x80];
 
-protected:
+public:
 	virtual ~BuildListInfo();
+protected:
 
 	friend void Rva0036E650BuildListDispatch(
 		Rva0036E650Owner *owner,
