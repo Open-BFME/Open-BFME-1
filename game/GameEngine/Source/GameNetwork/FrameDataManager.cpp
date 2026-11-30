@@ -77,8 +77,10 @@ public:
 	Bool getIsQuitting();
 
 protected:
-	// Protected and virtual: retail's destructor mangles ??1FrameDataManager@@MAE@XZ.
+	// Protected and virtual: retail's destructor mangles ??1FrameDataManager@@UAE@XZ.
+public:
 	virtual ~FrameDataManager();
+protected:
 
 	FrameData *m_frameData;
 	Bool m_isLocal;
