@@ -92009,3 +92009,45 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ?bfmeGroundCellThreshold@Pathfinder@@QAE_NPBVCoord3D@@_N@Z,0x0003CE25,abi-view=?bfmeGroundCellThreshold@Pathfinder@@QAE_NPBUCoord3D@@_N@Z;Coord3D class-tag ABI view; AIAttackMeleeApproachState::computePath 0x00176A50 calls ILT 0x0003CE25 at +0x3BD (jmp 0x003D8BC0)
 ?isSamePosition@@YA_NPBVCoord3D@@00@Z,0x0016AA70,abi-view=?isSamePosition@@YA_NPBUCoord3D@@00@Z;Coord3D class-tag ABI view; AIAttackMeleeApproachState::computePath 0x00176A50 calls the body directly at +0xDE
 ?rva001F9180@DynamicPortalBehaviour@@QAE_NPAVCoord3D@@@Z,0x0003BFF7,abi-view=?Rva001F9180@@YAXXZ;address-derived thiscall view of the MASM-dumped body 0x001F9180 (ret 4); AIAttackMeleeApproachState::computePath 0x00176A50 calls ILT 0x0003BFF7 at +0x341 with this in ECX and one pointer argument and tests AL; the BFME 2 donor name IsEndPortalAboveWall is a lead, not BFME 1 proof
+??_C@_06MHJDLBHA@ACTIVE?$AA@,0x00CF9410,retail WindowStatusNames VA 0x012B59F0 slot 0 pointer target; the compiler literal ACTIVE the table TU emits is byte-equal to that address
+??_C@_06FDJJHOKF@TOGGLE?$AA@,0x00CF9408,retail WindowStatusNames VA 0x012B59F0 slot 1 pointer target; the compiler literal TOGGLE the table TU emits is byte-equal to that address
+??_C@_08NNKKCHFD@DRAGABLE?$AA@,0x00CF93FC,retail WindowStatusNames VA 0x012B59F0 slot 2 pointer target; the compiler literal DRAGABLE the table TU emits is byte-equal to that address
+??_C@_07DKCFBCHE@ENABLED?$AA@,0x00CF93F0,retail WindowStatusNames VA 0x012B59F0 slot 3 pointer target; the compiler literal ENABLED the table TU emits is byte-equal to that address
+??_C@_05IOECCNJF@ABOVE?$AA@,0x00CF93E8,retail WindowStatusNames VA 0x012B59F0 slot 5 pointer target; the compiler literal ABOVE the table TU emits is byte-equal to that address
+??_C@_05MDEAMEOJ@BELOW?$AA@,0x00CF93E0,retail WindowStatusNames VA 0x012B59F0 slot 6 pointer target; the compiler literal BELOW the table TU emits is byte-equal to that address
+??_C@_05BNHKIGFN@IMAGE?$AA@,0x00CF93D8,retail WindowStatusNames VA 0x012B59F0 slot 7 pointer target; the compiler literal IMAGE the table TU emits is byte-equal to that address
+??_C@_07BBPMLCEH@TABSTOP?$AA@,0x00CF93CC,retail WindowStatusNames VA 0x012B59F0 slot 8 pointer target; the compiler literal TABSTOP the table TU emits is byte-equal to that address
+??_C@_07KELADDPM@NOINPUT?$AA@,0x00CF93C0,retail WindowStatusNames VA 0x012B59F0 slot 9 pointer target; the compiler literal NOINPUT the table TU emits is byte-equal to that address
+??_C@_07GFGLMGCP@NOFOCUS?$AA@,0x00CF93B4,retail WindowStatusNames VA 0x012B59F0 slot 10 pointer target; the compiler literal NOFOCUS the table TU emits is byte-equal to that address
+??_C@_06OHHANPFE@BORDER?$AA@,0x00CF93AC,retail WindowStatusNames VA 0x012B59F0 slot 12 pointer target; the compiler literal BORDER the table TU emits is byte-equal to that address
+??_C@_0M@DKPICPCD@SMOOTH_TEXT?$AA@,0x00CF939C,retail WindowStatusNames VA 0x012B59F0 slot 13 pointer target; the compiler literal SMOOTH_TEXT the table TU emits is byte-equal to that address
+??_C@_08EDDEKONB@ONE_LINE?$AA@,0x00CF9390,retail WindowStatusNames VA 0x012B59F0 slot 14 pointer target; the compiler literal ONE_LINE the table TU emits is byte-equal to that address
+??_C@_08MEANIMJG@NO_FLUSH?$AA@,0x00CF9384,retail WindowStatusNames VA 0x012B59F0 slot 15 pointer target; the compiler literal NO_FLUSH the table TU emits is byte-equal to that address
+??_C@_08ODHIPAIB@SEE_THRU?$AA@,0x00CF9378,retail WindowStatusNames VA 0x012B59F0 slot 16 pointer target; the compiler literal SEE_THRU the table TU emits is byte-equal to that address
+??_C@_0M@HHDAHMKH@RIGHT_CLICK?$AA@,0x00CF9368,retail WindowStatusNames VA 0x012B59F0 slot 17 pointer target; the compiler literal RIGHT_CLICK the table TU emits is byte-equal to that address
+??_C@_0O@IICJPMJF@WRAP_CENTERED?$AA@,0x00CF9358,retail WindowStatusNames VA 0x012B59F0 slot 18 pointer target; the compiler literal WRAP_CENTERED the table TU emits is byte-equal to that address
+??_C@_0L@FEKCBFNA@CHECK_LIKE?$AA@,0x00CF9348,retail WindowStatusNames VA 0x012B59F0 slot 19 pointer target; the compiler literal CHECK_LIKE the table TU emits is byte-equal to that address
+??_C@_0M@OMAEFCMM@HOTKEY_TEXT?$AA@,0x00CF9338,retail WindowStatusNames VA 0x012B59F0 slot 20 pointer target; the compiler literal HOTKEY_TEXT the table TU emits is byte-equal to that address
+??_C@_0BD@FJFIIFFO@USE_OVERLAY_STATES?$AA@,0x00CF9320,retail WindowStatusNames VA 0x012B59F0 slot 21 pointer target; the compiler literal USE_OVERLAY_STATES the table TU emits is byte-equal to that address
+??_C@_09HHMLIKLC@NOT_READY?$AA@,0x00CF9314,retail WindowStatusNames VA 0x012B59F0 slot 22 pointer target; the compiler literal NOT_READY the table TU emits is byte-equal to that address
+??_C@_08OJIJDPNN@FLASHING?$AA@,0x00CF9308,retail WindowStatusNames VA 0x012B59F0 slot 23 pointer target; the compiler literal FLASHING the table TU emits is byte-equal to that address
+??_C@_0N@CECHJALJ@ALWAYS_COLOR?$AA@,0x00CF92F8,retail WindowStatusNames VA 0x012B59F0 slot 24 pointer target; the compiler literal ALWAYS_COLOR the table TU emits is byte-equal to that address
+??_C@_0O@CDAKGJCA@ON_MOUSE_DOWN?$AA@,0x00CF92E8,retail WindowStatusNames VA 0x012B59F0 slot 25 pointer target; the compiler literal ON_MOUSE_DOWN the table TU emits is byte-equal to that address
+??_C@_0BE@LBOLPBIO@WIN_STATUS_CIRCULAR?$AA@,0x00CF92D0,retail WindowStatusNames VA 0x012B59F0 slot 26 pointer target; the compiler literal WIN_STATUS_CIRCULAR the table TU emits is byte-equal to that address
+??_C@_0BG@FOHMKMNN@WIN_STATUS_AVAIL_FLAG?$AA@,0x00CF92B4,retail WindowStatusNames VA 0x012B59F0 slot 27 pointer target; the compiler literal WIN_STATUS_AVAIL_FLAG the table TU emits is byte-equal to that address
+??_C@_0BH@OAJPBBEP@WIN_STATUS_BLOCK_INPUT?$AA@,0x00CF9298,retail WindowStatusNames VA 0x012B59F0 slot 28 pointer target; the compiler literal WIN_STATUS_BLOCK_INPUT the table TU emits is byte-equal to that address
+??_C@_0L@BBELNOEM@PUSHBUTTON?$AA@,0x00CF9288,retail WindowStyleNames VA 0x012B5A68 slot 0 pointer target; the compiler literal PUSHBUTTON the table TU emits is byte-equal to that address
+??_C@_0M@EFGGFNHH@RADIOBUTTON?$AA@,0x00CF9278,retail WindowStyleNames VA 0x012B5A68 slot 1 pointer target; the compiler literal RADIOBUTTON the table TU emits is byte-equal to that address
+??_C@_08IMPEMLJI@CHECKBOX?$AA@,0x00CF926C,retail WindowStyleNames VA 0x012B5A68 slot 2 pointer target; the compiler literal CHECKBOX the table TU emits is byte-equal to that address
+??_C@_0L@CEMGLNMO@VERTSLIDER?$AA@,0x00CF925C,retail WindowStyleNames VA 0x012B5A68 slot 3 pointer target; the compiler literal VERTSLIDER the table TU emits is byte-equal to that address
+??_C@_0L@NKOONAPI@HORZSLIDER?$AA@,0x00CF924C,retail WindowStyleNames VA 0x012B5A68 slot 4 pointer target; the compiler literal HORZSLIDER the table TU emits is byte-equal to that address
+??_C@_0O@IMCINCNB@SCROLLLISTBOX?$AA@,0x00CF923C,retail WindowStyleNames VA 0x012B5A68 slot 5 pointer target; the compiler literal SCROLLLISTBOX the table TU emits is byte-equal to that address
+??_C@_0L@PAFJABOL@ENTRYFIELD?$AA@,0x00CF922C,retail WindowStyleNames VA 0x012B5A68 slot 6 pointer target; the compiler literal ENTRYFIELD the table TU emits is byte-equal to that address
+??_C@_0L@FICAFHEI@STATICTEXT?$AA@,0x00CF921C,retail WindowStyleNames VA 0x012B5A68 slot 7 pointer target; the compiler literal STATICTEXT the table TU emits is byte-equal to that address
+??_C@_0M@HBJABMCK@PROGRESSBAR?$AA@,0x00CF920C,retail WindowStyleNames VA 0x012B5A68 slot 8 pointer target; the compiler literal PROGRESSBAR the table TU emits is byte-equal to that address
+??_C@_04OOEKJIOI@USER?$AA@,0x00CF9204,retail WindowStyleNames VA 0x012B5A68 slot 9 pointer target; the compiler literal USER the table TU emits is byte-equal to that address
+??_C@_0L@IEHPKAFB@MOUSETRACK?$AA@,0x00CF91F4,retail WindowStyleNames VA 0x012B5A68 slot 10 pointer target; the compiler literal MOUSETRACK the table TU emits is byte-equal to that address
+??_C@_08ENOFCJPE@ANIMATED?$AA@,0x00C9EFD4,retail WindowStyleNames VA 0x012B5A68 slot 11 pointer target; the compiler literal ANIMATED the table TU emits is byte-equal to that address
+??_C@_0L@HGJNGIPO@TABCONTROL?$AA@,0x00CF91E4,retail WindowStyleNames VA 0x012B5A68 slot 13 pointer target; the compiler literal TABCONTROL the table TU emits is byte-equal to that address
+??_C@_07HOMODBJ@TABPANE?$AA@,0x00CF91D8,retail WindowStyleNames VA 0x012B5A68 slot 14 pointer target; the compiler literal TABPANE the table TU emits is byte-equal to that address
+??_C@_08ILACPJID@COMBOBOX?$AA@,0x00CF91CC,retail WindowStyleNames VA 0x012B5A68 slot 15 pointer target; the compiler literal COMBOBOX the table TU emits is byte-equal to that address
