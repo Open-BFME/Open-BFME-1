@@ -1,4 +1,6 @@
 // cl: /O2 /Ob2 /GR- /EHsc /MD /DNDEBUG /DWIN32 /D_WINDOWS
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // ?xfer@W3DRenderObjectSnapshot@@MAEXPAVXfer@@@Z
 // Retail 0x006BD380, slot 3 of the W3DRenderObjectSnapshot vtable 0x0111D024 through ILT 0x0002DC45.
 

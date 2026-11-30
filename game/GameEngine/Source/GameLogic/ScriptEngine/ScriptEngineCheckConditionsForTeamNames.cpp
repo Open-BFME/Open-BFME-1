@@ -1,5 +1,7 @@
 // ?checkConditionsForTeamNames@ScriptEngine@@IAEXPAVScript@@ABVAsciiString@@@Z
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // BFME's map loader checks team-condition names before evaluating scripts.
 
 #include "../../../Include/Common/ScalarTypes.h"
