@@ -470,7 +470,7 @@ void HandleBuddyResponses();
 void HandlePersistentStorageResponses();
 void RaiseGSMessageBox();
 static bool s_tryingToHostOrJoin;
-inline void SetLobbyAttemptHostJoin(bool v) { s_tryingToHostOrJoin = v; }
+static void SetLobbyAttemptHostJoin(bool v) { s_tryingToHostOrJoin = v; }
 void RefreshGameListBoxes();
 void PopulateLobbyPlayerListbox();
 // These three visible private helpers preserve the retail register argument

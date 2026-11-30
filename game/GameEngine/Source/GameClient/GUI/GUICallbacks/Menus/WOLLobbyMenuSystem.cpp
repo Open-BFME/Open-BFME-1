@@ -405,7 +405,7 @@ static int buttonBackID, buttonRefreshID, buttonHostID, buttonJoinID,
     buttonBuddyID, buttonEmoteID, comboLobbyGroupRoomsID, listboxLobbyPlayersID;
 static GameWindow *buttonJoin, *textEntryChat, *listboxLobbyPlayers,
     *comboLobbyGroupRooms;
-inline void SetLobbyAttemptHostJoin(bool b) { s_tryingToHostOrJoin = b; }
+static void SetLobbyAttemptHostJoin(bool b) { s_tryingToHostOrJoin = b; }
 __forceinline void refreshGameList(bool) {
   if (TheGameSpyInfo->rvaAC()) {
     RefreshGameListBoxes();
