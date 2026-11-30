@@ -39,6 +39,9 @@ namespace Debug_Statistics
 	class ShaderClass;
 }
 
+// 0x009373A0 is rowed as ?Record_DX8_Polys_And_Vertices@Debug_Statistics@@YAXHHABVShaderClass@@@Z
+// (statistics.cpp); the ?d_ spelling this unit emits binds to it.
+#pragma comment(linker, "/alternatename:?d_009373a0@@YAXXZ=?Record_DX8_Polys_And_Vertices@Debug_Statistics@@YAXHHABVShaderClass@@@Z")
 extern void d_009373a0();
 typedef void (__cdecl *BfmeRecordStatistics)(int, int,
 	const Debug_Statistics::ShaderClass &);

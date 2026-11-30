@@ -66,6 +66,10 @@ extern void __cdecl Rva009C0A30Vp6AddNoise(unsigned char *, unsigned int, unsign
 extern "C" void __cdecl Rva009BE180Vp6FilterWideV2(void *, void *, void *, int, int, int *);
 extern "C" void __cdecl Rva009BD750Vp6FilterWide(void *, void *, void *, int, int, int *);
 extern "C" void __cdecl Rva009B8130Vp6Reconstruct();
+// ?d_009a5f50@@YAXXZ is the census's address-only spelling for the body
+// rowed as _PlaneAddNoise_C at the same address (PlaneAddNoiseC.cpp), so the
+// installed pointer resolves to that body.
+#pragma comment(linker, "/alternatename:?d_009a5f50@@YAXXZ=_PlaneAddNoise_C")
 extern void __cdecl d_009a5f50(void);
 
 // Slot fillers with neither a real identity nor a ghidra-boundary row yet;

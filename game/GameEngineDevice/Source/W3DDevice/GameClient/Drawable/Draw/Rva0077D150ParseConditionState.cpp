@@ -39,6 +39,9 @@ public:
 void parseAnimation(INI *, void *, void *, const void *);
 void parseFXEvent(INI *, void *, void *, const void *);
 void parseParticleSysBone(INI *, void *, void *, const void *);
+// 0x008522A0 is rowed as ?bfmeApplyVSO@@YAXPAVBfmeSrcVSO@@HPAVBfmeStrVSO@@@Z
+// (BfmeConv1589.cpp); the ?d_ spelling this table emits binds to it.
+#pragma comment(linker, "/alternatename:?d_008522a0@@YAXXZ=?bfmeApplyVSO@@YAXPAVBfmeSrcVSO@@HPAVBfmeStrVSO@@@Z")
 void d_008522a0();
 
 const char *g_00EBB5DC[10] =
