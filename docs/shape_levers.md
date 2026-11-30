@@ -1,5 +1,45 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## Un-odr-use a non-retail inline COMDAT instead of swapping its header (2026-12-02)
+
+Symptom: a unit compiles every ledger row exactly, yet its object defines a
+COMDAT retail cannot have, e.g. `??4AsciiString@@QAEAAV0@ABV0@@Z` as Zero
+Hour's 61-byte body (its inline `set` expanded: `InterlockedDecrement` +
+`freeBytes`) where retail's is 19 bytes at 0x0005C500 and calls `?set@` out of
+line. Ordinary asciistring shims cannot fix it: `asciistring_outofline` removes
+the copy-assignment *and* unsets the C-string constructor and `releaseBuffer`,
+which changes the by-value `AsciiString` frame layout, so the unit's unwind
+funclets stop matching (measured: ReplayMenu `uw_00c3318d` wants
+`lea ecx,[ebp-0x2e0]`, the shim build puts the temporary at `[ebp-0x2ec]`;
+Player `uw_00c30026` swaps its two slots and merges two funclets).
+
+Lever: an inline member is only *emitted* because the unit odr-uses it, so
+remove the odr-use instead of the definition. AsciiString's retail
+copy-assignment is exactly `{ set(stringSrc); return *this; }`, so spelling
+`a = b;` as `a.set(b);` is the same code at the call site (the discarded return
+value and the empty `validate()` cost nothing) and the COMDAT disappears with
+no other row moving.
+
+Find the sites without guessing: temporarily route the TU through
+`/Iinputs/reference/shims/asciistring_outofline` (which leaves the member
+declared only), compile once, and read the relocations that bind
+`??4AsciiString@@QAEAAV0@ABV0@@Z` (`build/findrefs.py <source> <symbol>`); each
+relocation names the enclosing function. Revert the shim, rewrite those sites,
+recompile, and confirm the symbol is absent from the object before running the
+gate.
+
+Sites that live in a reference header are unfixable this way and keep the unit
+blocked: `setTemplateName` in Zero Hour's `SidesList.h` (Player.cpp),
+`PlayerInfo`/`setLadderIP` (WOLLobbyMenu.cpp), the STL `__copy` instantiations
+over `vector<AsciiString>` (ModuleFactory.cpp, GameAudio.cpp), the
+W3DModelDraw/GameState header inline assignments, and ScriptActions.cpp, whose
+`copyConstructStringBaseArg` use no existing shim can compile. Measured: an
+unrelated `$L`-pinned EH row can also move when such a rewrite lands (AIUpdate
+`?Rva00C102B0Cleanup@@YAXXZ`, baseline OK 63/63, FAIL 1/63 after the rewrite),
+so re-run the scoped gate on every TU you touch.
+
+Landed: ReplayMenu.cpp (3 sites), W3DTreeBuffer.cpp (2), BridgeBehavior.cpp (7).
+
 ## Biased EBP frames: `lea ebp,[esp-X]` is a layout decision, not a flag (2026-11-17)
 
 Symptom: retail opens `push ebp; [mov eax,N;] lea ebp,[esp-X]` and closes

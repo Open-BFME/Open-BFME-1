@@ -98,3 +98,47 @@ The alternative lever, if a full gate is impossible, is per-unit: the failing
 row needs a body that inlines the reference-count work while the copy-assignment
 is out of line. That is a class-definition split C++ cannot express, so the
 units stay blocked rather than half-fixed.
+
+## Second lever, measured 2026-12-02: un-odr-use the copy-assignment
+
+The ten units above cannot take any asciistring shim: every shim that unsets
+`operator=(const AsciiString&)` also unsets the C-string constructor and/or
+`releaseBuffer`, which moves the frame slot of a by-value `AsciiString`
+temporary, so the unit's unwind funclets stop matching. Swept all three
+candidate shims (`asciistring_thin`, `asciistringsetoutofline`,
+`asciistring_copyctor_outofline`) over the ten: the same funclet rows fail with
+every one of them, and with `asciistring_outofline` too. Retail's funclets are
+`lea ecx,[ebp-X]` + `jmp 0x0040D828` (`??1BFMERetailAsciiString@@QAE@XZ`, itself
+a 5-byte jmp to `releaseBuffer`); the shim build shifts X by 8-16 bytes
+(ReplayMenu `uw_00c3318d` -0x2e0 -> -0x2ec, Player `uw_00c30026` swaps the temp
+and eager-flag slots and merges two funclets).
+
+Neither `?Rva00C102B0Cleanup@@YAXXZ` (AIUpdate) nor `?clear@?$vector@VAsciiString`
+(GameAudio) responds to the shim either.
+
+What does work: an inline member is emitted only because the unit odr-uses it.
+Retail's copy-assignment body is `{ set(stringSrc); return *this; }`, so
+`a = b;` can be spelled `a.set(b);` with identical call-site code, and then the
+unit stops emitting the COMDAT at all - no shim, no frame change, every row
+keeps matching. Sites are found by compiling once with
+`/Iinputs/reference/shims/asciistring_outofline` and reading the relocations
+that bind `??4AsciiString@@QAEAAV0@ABV0@@Z` (`build/findrefs.py`).
+
+Landed by this lever: `ReplayMenu.cpp` (3 sites), `W3DTreeBuffer.cpp` (2),
+`BridgeBehavior.cpp` (7) - in all three the symbol is absent from the object
+and the scoped gate is unchanged.
+
+Still blocked, because the odr-use sits in a header nobody here may edit, or in
+an STL instantiation:
+
+| unit | sites | where |
+| --- | --- | --- |
+| `Player.cpp` | 11 | `setTemplateName` in ZH `SidesList.h` is one of them |
+| `GameState.cpp` | 19 | `??4SaveGameInfo`, `$L77896` and the saveGame views |
+| `WOLLoginMenu.cpp` | 18 | header ctors `??0GameSpyGroupRoom`, `?addLogin` |
+| `WOLLobbyMenu.cpp` | 4 | `??0PlayerInfo`, `?setLadderIP` (headers) |
+| `ModuleFactory.cpp` | 4 | STL `__copy` over `vector<AsciiString>` |
+| `W3DModelDraw.cpp` | 27 | STL `__copy` plus header inline assignments |
+| `GameAudio.cpp` | 2 | STL `__copy` |
+| `ScriptActions.cpp` | - | no shim compiles it (`copyConstructStringBaseArg`) |
+| `AIUpdate.cpp` | 2 | rewrite is clean but moves `?Rva00C102B0Cleanup@@YAXXZ` |

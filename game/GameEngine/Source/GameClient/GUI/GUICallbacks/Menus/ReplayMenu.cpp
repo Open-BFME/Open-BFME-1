@@ -153,7 +153,7 @@ void PopulateReplayFileListbox(GameWindow *listbox)
 		// lets get some info about the replay
 		RecorderClass::ReplayHeader header;
 		header.forPlayback = FALSE;
-		header.filename = asciistr;
+		header.filename.set(asciistr);
 		Bool success = TheRecorder && TheMapCache && TheRecorder->readReplayHeader( header );
 		if (success)
 		{
@@ -614,7 +614,11 @@ void deleteReplay( void )
 		return;
 	}
 	AsciiString filename, translate;
-	filename = TheRecorder->getReplayDir();
+	// Retail keeps AsciiString::operator=(const AsciiString&) out of line and
+	// folds it with set(); this TU's only copy-assignments are these three, so
+	// spelling them as set() leaves the code identical and stops the unit
+	// emitting Zero Hour's inline 61-byte copy-assignment COMDAT.
+	filename.set(TheRecorder->getReplayDir());
 	translate.translate(GetReplayFilenameFromListbox(listboxReplayFiles, selected));
 	filename.concat(translate);
 	if(DeleteFile(filename.str()) == 0)
@@ -643,7 +647,11 @@ void copyReplay( void )
 		return;
 	}
 	AsciiString filename, translate;
-	filename = TheRecorder->getReplayDir();
+	// Retail keeps AsciiString::operator=(const AsciiString&) out of line and
+	// folds it with set(); this TU's only copy-assignments are these three, so
+	// spelling them as set() leaves the code identical and stops the unit
+	// emitting Zero Hour's inline 61-byte copy-assignment COMDAT.
+	filename.set(TheRecorder->getReplayDir());
 	translate.translate(GetReplayFilenameFromListbox(listboxReplayFiles, selected));
 	filename.concat(translate);
 	

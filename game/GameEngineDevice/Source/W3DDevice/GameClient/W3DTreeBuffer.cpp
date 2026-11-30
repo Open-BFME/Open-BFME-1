@@ -2059,8 +2059,12 @@ void W3DTreeBuffer::xfer( Xfer *xfer )
 			tree = m_trees[i];
 			treeType = m_trees[i].treeType;
 			if (treeType != DELETED_TREE_TYPE) {
-				modelName = m_treeTypes[treeType].m_data->m_modelName;
-				modelTexture = m_treeTypes[treeType].m_data->m_textureName;
+				// Retail keeps AsciiString::operator=(const AsciiString&) out of line;
+				// these two copies are the unit's only ones, so spelling them as set()
+				// leaves the code identical and stops the unit emitting Zero Hour's
+				// inline 61-byte copy-assignment COMDAT.
+				modelName.set(m_treeTypes[treeType].m_data->m_modelName);
+				modelTexture.set(m_treeTypes[treeType].m_data->m_textureName);
 			}
 		}
 		xfer->xferAsciiString(&modelName);

@@ -139,7 +139,7 @@ static void parseTimeAndLocationInfo( INI *ini, void *instance,
 		}  // end if
 
 		// read bone name and store
-		timeAndLocationInfo->boneName = ini->getNextAsciiString();
+		timeAndLocationInfo->boneName.set(ini->getNextAsciiString());
 
 	}  // end if
 
@@ -328,6 +328,10 @@ void BridgeBehavior::resolveFX( void )
 	if( bridgeTemplate == NULL )
 		return;
 
+	// Retail keeps AsciiString::operator=(const AsciiString&) out of line; these
+	// seven copies are the unit's only ones, so spelling them as set() leaves the
+	// code identical and stops the unit emitting Zero Hour's inline 61-byte
+	// copy-assignment COMDAT.
 	AsciiString name;	
 	for( Int bodyState = BODY_PRISTINE; bodyState < BODYDAMAGETYPE_COUNT; ++bodyState )
 	{
@@ -336,22 +340,22 @@ void BridgeBehavior::resolveFX( void )
 		for( Int i = 0; i < MAX_BRIDGE_BODY_FX; ++i )
 		{
 
-			name = bridgeTemplate->getDamageToOCLString( (BodyDamageType)bodyState, i );
+			name.set(bridgeTemplate->getDamageToOCLString( (BodyDamageType)bodyState, i ));
 			m_damageToOCL[ bodyState ][ i ] = TheObjectCreationListStore->findObjectCreationList( name.str() );
 			if( name.isEmpty() == FALSE && m_damageToOCL[ bodyState ][ i ] == NULL )
 				DEBUG_CRASH(( "OCL list '%s' not found\n", name.str() ));
 
-			name = bridgeTemplate->getDamageToFXString( (BodyDamageType)bodyState, i );
+			name.set(bridgeTemplate->getDamageToFXString( (BodyDamageType)bodyState, i ));
 			m_damageToFX[ bodyState ][ i ] = TheFXListStore->findFXList( name.str() );
 			if( name.isEmpty() == FALSE && m_damageToFX[ bodyState ][ i ] == NULL )
 				DEBUG_CRASH(( "FX list '%s' not found\n", name.str() ));
 
-			name = bridgeTemplate->getRepairedToOCLString( (BodyDamageType)bodyState, i );
+			name.set(bridgeTemplate->getRepairedToOCLString( (BodyDamageType)bodyState, i ));
 			m_repairToOCL[ bodyState ][ i ] = TheObjectCreationListStore->findObjectCreationList( name.str() );
 			if( name.isEmpty() == FALSE && m_repairToOCL[ bodyState ][ i ] == NULL )
 				DEBUG_CRASH(( "OCL list '%s' not found\n", name.str() ));
 
-			name = bridgeTemplate->getRepairedToFXString( (BodyDamageType)bodyState, i );
+			name.set(bridgeTemplate->getRepairedToFXString( (BodyDamageType)bodyState, i ));
 			m_repairToFX[ bodyState ][ i ] = TheFXListStore->findFXList( name.str() );;
 			if( name.isEmpty() == FALSE && m_repairToFX[ bodyState ][ i ] == NULL )
 				DEBUG_CRASH(( "FX list '%s' not found\n", name.str() ));
@@ -359,11 +363,11 @@ void BridgeBehavior::resolveFX( void )
 		}  // end for i
 
 		// audio sounds
-		name = bridgeTemplate->getDamageToSoundString( (BodyDamageType)bodyState );
+		name.set(bridgeTemplate->getDamageToSoundString( (BodyDamageType)bodyState ));
 		m_damageToSound[ bodyState ].setEventName( name );
 		m_damageToSound[ bodyState ].setObjectID( us->getID() );
 
-		name = bridgeTemplate->getRepairedToSoundString( (BodyDamageType)bodyState );
+		name.set(bridgeTemplate->getRepairedToSoundString( (BodyDamageType)bodyState ));
 		m_repairToSound[ bodyState ].setEventName( name );
 		m_repairToSound[ bodyState ].setObjectID( us->getID() );
 
