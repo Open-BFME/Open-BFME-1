@@ -94,13 +94,53 @@ extern const KindOfMaskType KINDOFMASK_NONE;
 
 // BFME filters (same model as ScriptConditions.cpp Rva00327D30): virtual
 // destructor, allow, getPlayerMask, then next at +4.
+//
+// Eight names this unit references had no body; each is bound to the code
+// retail reaches, decoded from this row's own calls (tools/callees.py
+// 0x0028AE90 974) and from the four filter tables it materialises:
+//   getClosestObject@PartitionManager -> 0x009F26A0, the rowed four-slot
+//   forwarder ?bfmeGo1050D@BfmeC1050@@QAEPAXHHHH@Z (the row calls it once, and
+//   the third argument is retail's distance-calculation value 1).
+//   Object::getDistanceSquared -> 0x00043CED, the rowed thunk ?j_00043ced onto
+//   ?bfmeGapSq@Gen_000ED3B0@@QBEMPBV1@@Z (0x000ED3B0, 20 B, matched: fld
+//   [ecx+0x38]/[eax+0x38] squared and summed) -- the same binding
+//   AIAttackMeleeHordeWaitState_update.cpp already measured.
+//   ObjectFilter::allow -> table 0x00C85DD0 slot [1] = 0x00427958 =
+//   ?j_00027958 onto 0x001DCDB0; RootFilter::allow -> table 0x00C83B80 slot
+//   [1] = 0x0043E748 = ?j_0003e748 onto 0x001DCD70.
+//   base getPlayerMask -> 0x0043B9E4 = ?j_0003b9e4 onto the rowed 4-byte leaf
+//   ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0); Relationship getPlayerMask -> table
+//   0x00C85DC0 slot [2] = 0x004034DB = ?j_000034db onto the rowed non-virtual
+//   ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (78 B, 0x001DC910).
+//   PlayerFilter0028AE90 is this row's own address-derived class: its table
+//   (VA 0x00C97144) names slot [1] = 0x00430C6F = ?j_00030c6f onto the rowed
+//   28-byte ?bfmeGoESB@BfmeThingESB@@QAE_NPAVBfmeObjESA@@@Z (0x001DC8B0) and
+//   slot [2] = 0x0043A9E0 = ?j_0003a9e0 onto the rowed 14-byte
+//   ?getMask@Rva001DC890Owner@@QBEHXZ (0x001DC890).
+// The six virtual spellings have no ledger row, so each override forwards into
+// the pinned ILT instead of inventing a body; the two non-virtual spellings are
+// bound with /alternatename using link_check's mangled text verbatim.
+#pragma comment(linker, "/alternatename:?getClosestObject@PartitionManager@@QAEPAVObject@@PBUCoord3D@@MHPAVPartitionFilter@@@Z=?bfmeGo1050D@BfmeC1050@@QAEPAXHHHH@Z")
+#pragma comment(linker, "/alternatename:?getDistanceSquared@Object@@QBEMPBV1@@Z=?j_00043ced@@YAXXZ")
+
+extern void j_0003b9e4();	// ILT onto ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0)
+extern void j_000034db();	// ILT onto ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
+extern void j_00027958();	// ILT onto Rva0025ED50ObjectFilter::allow body 0x001DCDB0
+extern void j_0003e748();	// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD70
+extern void j_00030c6f();	// ILT onto PlayerFilter0028AE90::allow body 0x001DC8B0
+extern void j_0003a9e0();	// ILT onto PlayerFilter0028AE90::getPlayerMask body 0x001DC890
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
 	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual Int getPlayerMask()
+	{
+		typedef Int (__fastcall *Call)(void *);
+		return ((Call)j_0003b9e4)(this);
+	}
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -127,7 +167,11 @@ public:
 	explicit Rva0025ED50ObjectFilter(Object *object)
 		: m_object(object) {}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	virtual Bool allow(Object *object)
+	{
+		typedef Bool (__stdcall *Call)(Object *);
+		return ((Call)j_00027958)(object);
+	}
 
 	Object *m_object;
 };
@@ -138,7 +182,11 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	virtual Bool allow(Object *object)
+	{
+		typedef Bool (__stdcall *Call)(Object *);
+		return ((Call)j_0003e748)(object);
+	}
 };
 
 // ZH PartitionFilterAlive; the BFME table name stays address-derived.
@@ -159,7 +207,11 @@ public:
 		: m_obj(object), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
 	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	virtual Int getPlayerMask()
+	{
+		typedef Int (__fastcall *Call)(void *);
+		return ((Call)j_000034db)(this);
+	}
 
 	Object *m_obj;
 	Int m_flags;
@@ -172,8 +224,16 @@ class PlayerFilter0028AE90 : public PartitionFilter
 public:
 	PlayerFilter0028AE90(Player *player) : m_player(player) {}
 	virtual ~PlayerFilter0028AE90() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	virtual Bool allow(Object *object)
+	{
+		typedef Bool (__stdcall *Call)(Object *);
+		return ((Call)j_00030c6f)(object);
+	}
+	virtual Int getPlayerMask()
+	{
+		typedef Int (__fastcall *Call)(void *);
+		return ((Call)j_0003a9e0)(this);
+	}
 
 	Player *m_player;
 };
