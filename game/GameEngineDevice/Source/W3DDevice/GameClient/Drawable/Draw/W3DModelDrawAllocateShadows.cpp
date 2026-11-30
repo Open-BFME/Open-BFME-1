@@ -34,6 +34,15 @@ private:
 class ThingTemplate : public Overridable
 {
 public:
+	// Read the members below directly, never through the donor's inline getters.
+	// BFME 1 keeps its shadow block at +0x3C8 (matched 0x007626F0 here and the
+	// matched 0x00763230 setTerrainDecal in another TU both load +0x3C8/+0x3CC),
+	// while the Zero Hour header this tree resolves "Common/ThingTemplate.h" to
+	// puts m_shadowSizeX at +0x1F8. A call to that inline getter makes this TU
+	// emit a ?getShadowSizeX@ThingTemplate@@QBEMXZ COMDAT reading +0x1F8, which
+	// is not retail's body (link queue row 46, `losers`); retail 0x001BD690 is a
+	// different, +0x1F8 float getter. Direct member reads compile to the same
+	// loads and emit no such copy.
 	const AsciiString &getShadowTextureName() const { return m_shadowTextureName; }
 	unsigned short getShadowType() const { return m_shadowType; }
 	Real getShadowSizeX() const { return m_shadowSizeX; }
@@ -172,17 +181,17 @@ void W3DModelDraw::allocateShadows()
 {
 	const ThingTemplate *tmplate = getDrawable()->getTemplate();
 
-	if (m_shadow == 0 && m_renderObject && TheW3DShadowManager && tmplate->getShadowType() != 0)
+	if (m_shadow == 0 && m_renderObject && TheW3DShadowManager && tmplate->m_shadowType != 0)
 	{
 		Shadow::ShadowTypeInfo shadowInfo;
-		strcpy(shadowInfo.m_ShadowName, tmplate->getShadowTextureName().str());
+		strcpy(shadowInfo.m_ShadowName, tmplate->m_shadowTextureName.str());
 		shadowInfo.allowUpdates = false;
 		shadowInfo.allowWorldAlign = true;
-		shadowInfo.m_type = tmplate->getShadowType();
-		shadowInfo.m_sizeX = tmplate->getShadowSizeX();
-		shadowInfo.m_sizeY = tmplate->getShadowSizeY();
-		shadowInfo.m_offsetX = tmplate->getShadowOffsetX();
-		shadowInfo.m_offsetY = tmplate->getShadowOffsetY();
+		shadowInfo.m_type = tmplate->m_shadowType;
+		shadowInfo.m_sizeX = tmplate->m_shadowSizeX;
+		shadowInfo.m_sizeY = tmplate->m_shadowSizeY;
+		shadowInfo.m_offsetX = tmplate->m_shadowOffsetX;
+		shadowInfo.m_offsetY = tmplate->m_shadowOffsetY;
 		shadowInfo.m_field98 = tmplate->m_shadowUnmodelled3e0;
 		shadowInfo.m_field9C = tmplate->m_shadowUnmodelled3e4;
 		shadowInfo.m_fieldA0 = tmplate->m_shadowFlag48d;
