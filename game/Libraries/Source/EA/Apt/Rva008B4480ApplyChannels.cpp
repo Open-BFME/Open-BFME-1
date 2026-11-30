@@ -16,7 +16,16 @@ struct Rva008AE770Stack
 };
 extern Rva008AE770Stack Rva008AE770TheStack;
 extern AptValue *g_bfmeFallbackDB;
-extern int key01338668,key01338670,key01338568,key0133856C,key01338514,key01338518,key013384F4,key013384F8;
+// Retail owns each of these as a zero dword in .data; the table below stores
+// through their addresses, so they are this unit's definitions.
+int key01338668 = 0;		// retail 0x01338668
+int key01338670 = 0;		// retail 0x01338670
+int key01338568 = 0;		// retail 0x01338568
+int key0133856C = 0;		// retail 0x0133856C
+int key01338514 = 0;		// retail 0x01338514
+int key01338518 = 0;		// retail 0x01338518
+int key013384F4 = 0;		// retail 0x013384F4
+int key013384F8 = 0;		// retail 0x013384F8
 AptValue *aptApplyChannels008B4480(Owner008B4480 *self,int argc) {
  if(argc<=0) goto done;
  {
