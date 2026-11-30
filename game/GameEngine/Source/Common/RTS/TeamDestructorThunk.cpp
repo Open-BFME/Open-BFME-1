@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // ??1Team@@MAE@XZ, retail RVA 0x000F4250 (480 bytes).
 //
 // The public Team declaration is the Zero Hour layout.  BFME's constructor,

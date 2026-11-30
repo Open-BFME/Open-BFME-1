@@ -1,4 +1,6 @@
 // cl: /EHsc /D_STLP_USE_STATIC_LIB
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 // STLport vector destructor at retail 0x003A5250.  The destroy loop advances

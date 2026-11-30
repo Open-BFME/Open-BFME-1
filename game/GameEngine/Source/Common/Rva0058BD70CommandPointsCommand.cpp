@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 //
 // Fuzzy twin (r0.895) of BfmeConv977.cpp's bfmeUpdateMaxPowerCommand
 // (retail 0x0058C050, "NonCommand_MaxEvenstarPower"/"NonCommand_MaxRingPower"):

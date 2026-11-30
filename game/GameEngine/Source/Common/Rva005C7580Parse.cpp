@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Address-derived model for the retail static cdecl INI field callback at 0x005C7580.
 // The anonymous retail boundary proves getNextToken, temporary string comparison,
 // the factory-list walk, virtual replacement, and the destination offset below.
