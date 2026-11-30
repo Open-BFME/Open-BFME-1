@@ -39,7 +39,7 @@ class LocomotorTemplate : public Overridable
 public:
 	LocomotorTemplate();
 
-protected:
+public:
 	virtual ~LocomotorTemplate();
 
 private:

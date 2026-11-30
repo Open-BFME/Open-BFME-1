@@ -14,7 +14,7 @@ class NetCommandList
 {
 public:
     void reset();
-protected:
+public:
     virtual ~NetCommandList();
 private:
     void *m_first;

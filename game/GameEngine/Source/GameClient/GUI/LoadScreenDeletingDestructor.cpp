@@ -7,7 +7,7 @@
 
 class LoadScreen
 {
-protected:
+public:
 	virtual ~LoadScreen();
 private:
 	friend void forceLoadScreenDeletingDestructor();

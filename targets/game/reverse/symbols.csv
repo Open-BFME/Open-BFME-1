@@ -9042,21 +9042,20 @@ name,address,notes
 ??1LivingWorldRegion@@UAE@XZ,0x0001C990,route=0x0061A780; vtable 0x01117258 and literal name slot establish the exact complete destructor called by wrapper 0x0061AB30
 ??1LivingWorldSound@@UAE@XZ,0x0001F145,exact constructors 0x0061BF00 and 0x0061CA70 plus dedicated vtable 0x011173D4 establish the complete destructor thunk called by wrapper 0x0061BFC0
 ??1LoadGameFadeWrapper@@UAE@XZ,0x1ee20,"Independent wrapper/table/callback ABI review; timed-operation pump passes elapsed float and firstCall bool, returns unsigned flags; post writes serial key and owns by-value release"
-??1LoadScreen@@MAE@XZ,0x0004634E,vtable 0x00CF9AF0 slots name LoadScreen; protected complete destructor called by wrapper 0x00491060
 ??1LoadScreen@@UAE@XZ,0x0004634E,Rva00491DB0 linked base destructor thunk ilt-verified=class-GED-dtor(efp=8.79e-03)
 ??1LockClass@CriticalSectionClass@@QAE@XZ,0x009DB4D0
 ??1LockClass@MutexClass@@QAE@XZ,0x009DB400
 ??1LockWeaponCreate@@MAE@XZ,0x000377A9,destructor ILT to 0x0024FC70
 ??1LockWeaponCreateModuleData@@UAE@XZ,0x00031DEF,exact constructor 0x0024FE00 and dedicated vtable 0x00CB1950 establish the protected complete destructor called by wrapper 0x0024FE20;ilt-verified=T1-access(efp=5.54e-03)
 ??1LocomotorSetUpgrade@@MAE@XZ,0x00020BE4,vtable 0x00CCD0BC slots name LocomotorSetUpgrade; protected complete destructor called by wrapper 0x002D6260
-??1LocomotorTemplate@@MAE@XZ,0x0003296B,exact constructor 0x001B52C0 and dedicated vtable 0x00C9DE9C establish the protected complete destructor called by wrapper 0x001B60B0
+??1LocomotorTemplate@@UAE@XZ,0x0003296B,exact constructor 0x001B52C0 and dedicated vtable 0x00C9DE9C establish the protected complete destructor called by wrapper 0x001B60B0;ilt-verified=T1-access(efp=1.96e-03)
 ??1LuaScriptEngine@@UAE@XZ,0x0000AC22,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x002EB5C0
 ??1LwsAudioEventRTS@@QAE@XZ,0x00026F35,LivingWorldSound helper AudioEventRTS destructor ILT
 ??1MainMenuMediumScaleUpTransition@@MAE@XZ,0x00029D4D,vtable 0x00D0C994 slots name MainMenuMediumScaleUpTransition; protected complete destructor called by wrapper 0x0059E260
 ??1MainMenuScaleUpTransition@@MAE@XZ,0x000293ED,vtable 0x00D0C9F8 slots name MainMenuScaleUpTransition; protected complete destructor called by wrapper 0x0059E830
 ??1ManTheWallsSpecialPower@@UAE@XZ,0x0002147C,primary vtable scalar wrapper calls this ILT; its body 0x00260B50 tail-jumps through ILT 0x0002041E to the SpecialPowerModule destructor
 ??1ManTheWallsSpecialPowerModuleData@@UAE@XZ,0x00016220,public complete destructor ILT called by scalar wrapper 0x00261280; exact constructor 0x00261260 installs dedicated vtable 0x010B5EA0
-??1MapTransferLoadScreen@@MAE@XZ,0x00034081,vtable 0x00CF9B60 slots name MapTransferLoadScreen; protected complete destructor called by wrapper 0x004912C0
+??1MapTransferLoadScreen@@UAE@XZ,0x00034081,vtable 0x00CF9B60 slots name MapTransferLoadScreen; protected complete destructor called by wrapper 0x004912C0;ilt-verified=T1-access(efp=1.63e-03)
 ??1Mapping@@MAE@XZ,0x0002BB61,destructor ILT to 0x00102E40
 ??1MatBufferClass@@UAE@XZ,0x0092A220,matched constructors bracket target; source vtable/ref-release/base-dtor structure aligns with known BFME Array +0x08 layout; 0x0092BA40 wrapper call
 ??1MaterialInfoClass@@UAE@XZ,0x00930F60,0x009312B0 deleting wrapper calls target; matched 0x00930E00 copy constructor and three owned material vectors prove class layout
@@ -12663,14 +12662,14 @@ name,address,notes
 ??_GLivingWorldSound@@UAEPAXI@Z,0x0001619E,constructor-installed vtable 0x011173D4 slot zero routes through this ILT to 0x0061BFC0
 ??_GLoadGameFadeWrapper@@UAEPAXI@Z,0x180f7,"Independent wrapper/table/callback ABI review; timed-operation pump passes elapsed float and firstCall bool, returns unsigned flags; post writes serial key and owns by-value release"
 ??_GLoadGameFadeWrapperHead@@UAEPAXI@Z,0x2b2b0,"Independent wrapper/table/callback ABI review; timed-operation pump passes elapsed float and firstCall bool, returns unsigned flags; post writes serial key and owns by-value release"
-??_GLoadScreen@@MAEPAXI@Z,0x0003A571,vtable 0x00CF9AF0 slot zero routes through this ILT to scalar wrapper 0x00491060
+??_GLoadScreen@@UAEPAXI@Z,0x0003A571,vtable 0x00CF9AF0 slot zero routes through this ILT to scalar wrapper 0x00491060;ilt-verified=T1-access(efp=9.46e-03)
 ??_GLockWeaponCreate@@MAEPAXI@Z,0x00037D2B,primary class vtable slot zero ILT to 0x0024FD70
 ??_GLockWeaponCreateModuleData@@UAEPAXI@Z,0x000220A7,dedicated vtable 0x00CB1950 slot zero routes through this ILT to scalar wrapper 0x0024FE20;ilt-verified=T1-access(efp=5.54e-03)
 ??_GLocomotorSetUpgrade@@MAEPAXI@Z,0x0001E975,vtable 0x00CCD0BC slot zero routes through this ILT to scalar wrapper 0x002D6260
-??_GLocomotorTemplate@@MAEPAXI@Z,0x0000F9AC,dedicated vtable 0x00C9DE9C slot zero routes through this ILT to scalar wrapper 0x001B60B0
+??_GLocomotorTemplate@@UAEPAXI@Z,0x0000F9AC,dedicated vtable 0x00C9DE9C slot zero routes through this ILT to scalar wrapper 0x001B60B0;ilt-verified=T1-access(efp=1.96e-03)
 ??_GMainMenuMediumScaleUpTransition@@MAEPAXI@Z,0x00005231,vtable 0x00D0C994 slot zero routes through this ILT to scalar wrapper 0x0059E260
 ??_GMainMenuScaleUpTransition@@MAEPAXI@Z,0x0001EBDC,vtable 0x00D0C9F8 slot zero routes through this ILT to scalar wrapper 0x0059E830
-??_GMapTransferLoadScreen@@MAEPAXI@Z,0x0000F538,vtable 0x00CF9B60 slot zero routes through this ILT to scalar wrapper 0x004912C0
+??_GMapTransferLoadScreen@@UAEPAXI@Z,0x0000F538,vtable 0x00CF9B60 slot zero routes through this ILT to scalar wrapper 0x004912C0;ilt-verified=T1-access(efp=1.63e-03)
 ??_GMapping@@MAEPAXI@Z,0x0000B2CB,vtable slot zero ILT to 0x00102E10
 ??_GMaxHealthUpgrade@@MAEPAXI@Z,0x00033681,vtable 0x00CCD26C slot zero routes through this ILT to scalar wrapper 0x002D64A0
 ??_GModelConditionSpecialAbilityUpdate@@MAEPAXI@Z,0x0002E244,primary class vftable slot zero ILT to 0x002984C0

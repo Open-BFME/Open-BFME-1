@@ -7,7 +7,7 @@
 
 class LocomotorTemplate
 {
-protected:
+public:
 	virtual ~LocomotorTemplate();
 private:
 	friend void forceLocomotorTemplateDeletingDestructor(const LocomotorTemplate &);

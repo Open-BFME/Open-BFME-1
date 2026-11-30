@@ -3837,7 +3837,6 @@ functions	0x0048C580	??0ControlBarResizer@@QAE@XZ
 functions	0x0048CBD0	?parseHeaderTemplateDefinition@INI@@SAXPAV1@@Z
 functions	0x00491060	??_GLoadScreen@@MAEPAXI@Z
 functions	0x00491290	??_GGameSpyLoadScreen@@MAEPAXI@Z
-functions	0x004912C0	??_GMapTransferLoadScreen@@MAEPAXI@Z
 functions	0x004920E0	?init@ShellGameLoadScreen@@
 functions	0x00492400	?init@MultiPlayerLoadScreen@@
 functions	0x00492C40	?init@MapTransferLoadScreen@@
@@ -6264,7 +6263,6 @@ pins	0x0000F376	?u4FormatFloat@@YAPAVINI@@PAV1@N@Z
 pins	0x0000F376	?u4FormatFloat@@YAXPAVINI@@N@Z
 pins	0x0000F461	??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@VObjectCreationList@@@_STL@@@_STL@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@VObjectCreationList@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@VObjectCreationList@@@_STL@@@_STL@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@VObjectCreationList@@@_STL@@@1@@Z
 pins	0x0000F510	?first@HordeTransportContainBase@@QAEXXZ
-pins	0x0000F538	??_GMapTransferLoadScreen@@MAEPAXI@Z
 pins	0x0000F664	??1AIAttackFollowWaypointPathState@@MAE@XZ
 pins	0x0000F6C3	?_M_reallocate_map@?$deque@UMapObjectIDPointer@@V?$allocator@UMapObjectIDPointer@@@_STL@@@_STL@@IAEXI_N@Z
 pins	0x0000F727	??$_M_find@VAsciiString@@@?$hashtable@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@U?$equal_to@VAsciiString@@@5@V?$allocator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@1@ABVAsciiString@@@Z
@@ -7480,7 +7478,6 @@ pins	0x00033E1A	?assign@EvaSideSoundVector@@QAEXABV1@@Z
 pins	0x00033F46	?reset@SidesInfoSegmentShim@@QAEXXZ
 pins	0x00033F50	?removeMovieBanner@BannerUI@@QAEXH@Z
 pins	0x00034022	?aptPalantirOnClosed@@YAXXZ
-pins	0x00034081	??1MapTransferLoadScreen@@MAE@XZ
 pins	0x000340B3	?setOverrideTeamRelationship@Team@@QAEXIH@Z
 pins	0x000340EF	??0SpellStoreHolder@@QAE@UFunctorBinding@@@Z
 pins	0x0003436A	?aiMoveToPosition@AICommandInterface@@QAEXPBUCoord3D@@W4CommandSourceType@@@Z

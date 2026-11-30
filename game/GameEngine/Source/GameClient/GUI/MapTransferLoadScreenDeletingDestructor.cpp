@@ -7,7 +7,7 @@
 
 class MapTransferLoadScreen
 {
-protected:
+public:
 	virtual ~MapTransferLoadScreen();
 private:
 	friend void forceMapTransferLoadScreenDeletingDestructor();
