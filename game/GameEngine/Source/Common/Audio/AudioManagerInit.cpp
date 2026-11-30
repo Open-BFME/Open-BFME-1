@@ -252,8 +252,14 @@ class File;
 struct Rva006963B0Receiver;
 struct Rva006963D0Receiver;
 extern int __stdcall rva00696370OpenFile(const char *path, File **out);
-// ?dup_006963a0@@YAXXZ
-extern void __cdecl dup_006963a0();
+// The close callback at 0x006963A0 is rowed under its own object symbol,
+// ?invokeArgument@VirtualSlot2ArgumentCallOwner@@QAEXPAUVirtualSlot2ArgumentThunk@@@Z
+// (game/GameEngine/Source/Common/VirtualSlot5CallThunk.cpp): it re-loads its
+// stack argument into ECX and calls that target's vtable slot 2, `ret 4`. The
+// callback table only stores the address, so this unit names the rowed body
+// instead of the census's `?dup_006963a0@@YAXXZ` placeholder, which no source
+// in this link defines.
+extern "C" void __identifier("?invokeArgument@VirtualSlot2ArgumentCallOwner@@QAEXPAUVirtualSlot2ArgumentThunk@@@Z")();
 // ?rva006963B0ForwardSlot5@@YGHPAURva006963B0Receiver@@HH@Z
 extern int __stdcall rva006963B0ForwardSlot5(Rva006963B0Receiver *receiver, int first, int second);
 // ?rva006963D0ForwardSlot3@@YGHPAURva006963D0Receiver@@HH@Z
@@ -350,7 +356,8 @@ void AudioManager::init()
 
 	m_bfmeB1012->bfmeGo1012B(m_audioSettings->m_field44);
 
-	AIL_set_file_callbacks(rva00696370OpenFile, dup_006963a0,
+	AIL_set_file_callbacks(rva00696370OpenFile,
+		(void *)&__identifier("?invokeArgument@VirtualSlot2ArgumentCallOwner@@QAEXPAUVirtualSlot2ArgumentThunk@@@Z"),
 		rva006963B0ForwardSlot5, rva006963D0ForwardSlot3);
 
 	// Retail clamps the speaker count to the LOD table (stride 8 rows at +0x170
