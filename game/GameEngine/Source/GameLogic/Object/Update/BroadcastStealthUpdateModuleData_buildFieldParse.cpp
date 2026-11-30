@@ -12,7 +12,8 @@
 
 #include "../../../../Include/Common/ScalarTypes.h"
 
-struct FieldParse;
+class INI;
+#include "../../../../Include/Common/FieldParse.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/INI.h
 class MultiIniFieldParse
@@ -22,7 +23,20 @@ public:
 };
 
 extern const FieldParse TheBroadcastStealthInheritedFieldParse[];	// 0x010898A0
-extern const FieldParse TheBroadcastStealthOwnFieldParse[];			// 0x010BCAA0
+extern "C" void __identifier("?Rva0002032EBitFlagsParseThunk@@YAXXZ")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// This class's own table, 3 FieldParse entries and the all-zero terminator at
+// retail VA 0x010BCAA0 (64 B); AllowKindOf's proc is the BitFlags parser thunk
+// the ledger already names.
+extern const FieldParse TheBroadcastStealthOwnFieldParse[] =
+{
+	{ "AllowKindOf",	__identifier("?Rva0002032EBitFlagsParseThunk@@YAXXZ"),	0, 0x8 },
+	{ "Radius",	__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x20 },
+	{ "DelayBetweenUpdates",	__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x24 },
+	{ 0, 0, 0, 0 }
+};
 
 class BroadcastStealthUpdateModuleData
 {

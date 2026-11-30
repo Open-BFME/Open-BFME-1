@@ -8,8 +8,8 @@
 // destructor at 0x00044BB1.  Address-derived names.
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/FieldParse.h"
 
-struct FieldParse;
 
 class INIException
 {
@@ -39,7 +39,23 @@ private:
 	char m_body[ 0x24 ];
 };
 
-extern const FieldParse Rva003BAA70RecordFieldParseTable[];
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseAsciiStringVector@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// The table this TU's matched body pushes, at retail VA 0x010ED540: 6 FieldParse
+// entries and the all-zero 16-byte terminator, 112 B.
+extern const FieldParse Rva003BAA70RecordFieldParseTable[] =
+{
+	{ "Name",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x1c },
+	{ "Faction",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x4 },
+	{ "StartPosition",	__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x8 },
+	{ "AllowInActs",	__identifier("?parseAsciiStringVector@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0xc },
+	{ "IsPlayer",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x18 },
+	{ "TeamID",	__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x20 },
+	{ 0, 0, 0, 0 }
+};
 
 class Rva003BAA70Owner
 {

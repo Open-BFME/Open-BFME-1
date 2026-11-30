@@ -6,8 +6,8 @@
 // instance's append routine (0x00000000); the out-of-line destructor (the BfmeOwnVUO dtor row) runs after the append.  Address-derived names.
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/FieldParse.h"
 
-struct FieldParse;
 
 class INIException
 {
@@ -40,7 +40,27 @@ private:
 	bool m_flag2C;
 };
 
-extern const FieldParse Rva003B7F90RecordFieldParseTable[];
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseCoord2D@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// The table this TU's matched body pushes, at retail VA 0x010ECFF0: 11 FieldParse
+// entries and the all-zero 16-byte terminator, 192 B.
+extern const FieldParse Rva003B7F90RecordFieldParseTable[] =
+{
+	{ "Name",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x4 },
+	{ "Icon",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x8 },
+	{ "Banner",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0xc },
+	{ "Position",	__identifier("?parseCoord2D@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x10 },
+	{ "PlayerControlled",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x18 },
+	{ "PlayerOwned",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x19 },
+	{ "PlayerArmy",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x1c },
+	{ "PalantirMovie",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x20 },
+	{ "IconSize",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x24 },
+	{ "Faction",	__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x28 },
+	{ "IsCity",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x2c },
+	{ 0, 0, 0, 0 }
+};
 
 class Rva003B7F90Owner
 {
