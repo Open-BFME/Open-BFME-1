@@ -23,7 +23,9 @@ private:
     StringBase() : m_data(0) {}
     StringBase(const T *text);
     StringBase(const StringBase<T> &src);
-    ~StringBase() {}
+    // ??1?$StringBase@D@@AAE@XZ (0x0005E490) is a bare `jmp releaseBuffer`:
+    // the base destructor releases, the derived destructors are empty.
+    ~StringBase() { releaseBuffer(); }
     Header *m_data;
 };
 
@@ -32,7 +34,7 @@ class AsciiString : private StringBase<char>
 public:
     AsciiString(const char *text) : StringBase<char>(text) {}
     AsciiString(const AsciiString &src) : StringBase<char>(src) {}
-    ~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
+    ~AsciiString() {}
 
     void toLower() { ((StringBase<char> *)this)->StringBase<char>::toLower(); }
     const char *reverseFind(char c) const { return ((const StringBase<char> *)this)->reverseFind(c); }
@@ -44,7 +46,7 @@ class UnicodeString : private StringBase<unsigned short>
 public:
     UnicodeString() : StringBase<unsigned short>() {}
     UnicodeString(const UnicodeString &src) : StringBase<unsigned short>(src) {}
-    ~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
+    ~UnicodeString() {}
 
     void set(const UnicodeString &src)
     {
