@@ -8,6 +8,10 @@ class BFMEWeaponSetLockShim
 {
 public:
 	int getCurWeaponLockedStatus() const;
+// Nothing defines this name; its pin is the five-byte ILT ?j_000201e4@@YAXXZ
+// (game/gen_small/thunks_015.cpp, matched gen-thunk, target 0x005eaf40), so bind it there.
+#pragma comment(linker, "/alternatename:?getCurWeaponLockedStatus@BFMEWeaponSetLockShim@@QBEHXZ=?j_000201e4@@YAXXZ")
+
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h

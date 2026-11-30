@@ -7,6 +7,10 @@ class Gen_00C70C00Target
 {
 public:
 	void bfmeForward(void);
+// Nothing defines this name; its pin is the five-byte ILT ?j_0000eafc@@YAXXZ
+// (game/gen_small/thunks_006.cpp, matched gen-thunk, target 0x00be8600), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeForward@Gen_00C70C00Target@@QAEXXZ=?j_0000eafc@@YAXXZ")
+
 };
 
 extern Gen_00C70C00Target TheBfmeObject_00C70C00;

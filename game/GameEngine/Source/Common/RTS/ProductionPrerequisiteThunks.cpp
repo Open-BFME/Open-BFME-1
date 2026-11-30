@@ -48,6 +48,10 @@ class ProductionPrerequisiteDestructorShim
 {
 public:
     void destroy();
+// Nothing defines this name; its pin is the five-byte ILT ?j_00753450@@YAXXZ
+// (game/gen_small/thunks_034.cpp, matched gen-thunk, target 0x00be78d0), so bind it there.
+#pragma comment(linker, "/alternatename:?destroy@ProductionPrerequisiteDestructorShim@@QAEXXZ=?j_00753450@@YAXXZ")
+
 };
 
 // ??1ProductionPrerequisite@@QAE@XZ

@@ -2,6 +2,10 @@ class BfmeInnerBDC
 {
 public:
 	void bfmeRunBDC();
+// Nothing defines this name; its pin is the five-byte ILT ?j_0003436a@@YAXXZ
+// (game/gen_small/thunks_025.cpp, matched gen-thunk, target 0x004d86c0), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeRunBDC@BfmeInnerBDC@@QAEXXZ=?j_0003436a@@YAXXZ")
+
 };
 
 struct BfmeSubBDC

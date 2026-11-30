@@ -8,6 +8,10 @@ class CRCParameterList
 {
 public:
 	void erase( AsciiString *first, AsciiString *last );
+// Nothing defines this name; its pin is the five-byte ILT ?j_00024c17@@YAXXZ
+// (game/gen_small/thunks_017.cpp, matched gen-thunk, target 0x00465960), so bind it there.
+#pragma comment(linker, "/alternatename:?erase@CRCParameterList@@QAEXPAVAsciiString@@0@Z=?j_00024c17@@YAXXZ")
+
 
 	AsciiString *m_first;
 	AsciiString *m_last;
