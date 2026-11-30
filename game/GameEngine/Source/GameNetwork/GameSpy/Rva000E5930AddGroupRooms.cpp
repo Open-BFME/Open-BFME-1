@@ -10,6 +10,10 @@ struct Rva000E5930Room : GameSpyGroupRoom { Rva000E5930Room(const GameSpyGroupRo
 struct Rva000E5930Vec { GameSpyGroupRoom* m_begin; GameSpyGroupRoom* m_end; unsigned int size() const { return m_end - m_begin; } };
 struct Rva000E5930Owner {
 	void addRoom(Rva000E5930Room room, bool notFirst);
+// Nothing defines this name; its pin is the five-byte ILT ?j_0001dd63@@YAXXZ
+// (game/gen_small/thunks_014.cpp, matched gen-thunk, target 0x004e5850), so bind it there.
+#pragma comment(linker, "/alternatename:?addRoom@Rva000E5930Owner@@QAEXURva000E5930Room@@_N@Z=?j_0001dd63@@YAXXZ")
+
 	void addGroupRooms(Rva000E5930Vec* rooms);
 };
 void Rva000E5930Owner::addGroupRooms(Rva000E5930Vec* rooms)

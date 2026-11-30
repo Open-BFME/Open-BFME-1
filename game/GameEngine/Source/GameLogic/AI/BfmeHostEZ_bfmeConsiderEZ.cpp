@@ -20,6 +20,10 @@ class Pathfinder
 public:
 	bool slowDoesPathExist(Object *obj, const Coord3D *from, const Coord3D *to, ObjectID id);
 	bool worldLineNoHit(const Coord3D *from, const Coord3D *to);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00030ecc@@YAXXZ
+// (game/gen_small/thunks_023.cpp, matched gen-thunk, target 0x007dac20), so bind it there.
+#pragma comment(linker, "/alternatename:?worldLineNoHit@Pathfinder@@QAE_NPBUCoord3D@@0@Z=?j_00030ecc@@YAXXZ")
+
 };
 
 class AI

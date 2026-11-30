@@ -11,6 +11,10 @@
 // at +0x3C that is called with (arg1+4, arg2+4, arg3, arg4).
 
 int __cdecl bfmeCallFHA(void *a, void *b);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00041164@@YAXXZ
+// (game/gen_small/thunks_031.cpp, matched gen-thunk, target 0x007c92a0), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeCallFHA@@YAHPAX0@Z=?j_00041164@@YAXXZ")
+
 
 class BfmeObjHC
 {

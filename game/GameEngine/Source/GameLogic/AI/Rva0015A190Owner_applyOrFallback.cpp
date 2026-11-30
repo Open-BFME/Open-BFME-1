@@ -17,6 +17,10 @@ class Rva0015A190Owner
 {
 public:
 	bool tryGroupSpecial(void *a, int b, int zero, void *c, void *d);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00046876@@YAXXZ
+// (game/gen_small/thunks_033.cpp, matched gen-thunk, target 0x005599a0), so bind it there.
+#pragma comment(linker, "/alternatename:?tryGroupSpecial@Rva0015A190Owner@@QAE_NPAXHH00@Z=?j_00046876@@YAXXZ")
+
 	void applyPacket(Rva0015A190Packet *packet, int b);
 	void applyOrFallback(void *a, int b, void *c, void *d);
 };

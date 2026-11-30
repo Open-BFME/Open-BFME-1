@@ -52,6 +52,10 @@ class Object
 {
 public:
 	void applyRva1C7370(const ModelConditionFlags &flags, Bool set);
+// Nothing defines this name; its pin is the five-byte ILT ?j_000307e7@@YAXXZ
+// (game/gen_small/thunks_023.cpp, matched gen-thunk, target 0x005c7370), so bind it there.
+#pragma comment(linker, "/alternatename:?applyRva1C7370@Object@@QAEXABVModelConditionFlags@@_N@Z=?j_000307e7@@YAXXZ")
+
 	void clearModelConditionState(Int flag);
 	void rva001CF8F0(Bool flag);
 

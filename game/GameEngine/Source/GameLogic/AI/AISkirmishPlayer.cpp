@@ -30,6 +30,11 @@ protected:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AISkirmishPlayer.h
+// Nothing defines this PBV-spelled name (the ledger row spells Coord3D PBU, the
+// object spells the class-keyed PBV form; ilt_oracle confirmed this pin); its pin
+// is the five-byte ILT ?j_0002ca57@@YAXXZ
+// (game/gen_small/thunks_021.cpp, matched gen-thunk, target 0x00565a50), so bind it there.
+#pragma comment(linker, "/alternatename:?findDozer@AIPlayer@@MAEPAVObject@@PBVCoord3D@@@Z=?j_0002ca57@@YAXXZ")
 class AISkirmishPlayer : public AIPlayer
 {
 public:
