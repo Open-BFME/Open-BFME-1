@@ -19,7 +19,7 @@ struct Rva009B5830State;
 extern void *g_bfmeSlotD84;
 extern void *g_bfmeSlotD88;
 extern void *g_bfmeSlotD8C;
-extern int g_rva00ED7770Vp6ModeDispatch[];
+int g_rva00ED7770Vp6ModeDispatch[8] = { 0, 0, 1, 1, 1, 0, 1, 1 };
 
 typedef void (__cdecl *Rva009AAD20CallD84)(
 	void *, unsigned char *, unsigned char *, void *, int);
