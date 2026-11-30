@@ -117,20 +117,37 @@ public:
 	Bool m_pitchLimited;
 };
 
-class BfmeWeaponStore
+// LINK: the ledger's own class name, so this caller binds the rows that already
+// exist instead of Bfme* stand-ins: ?allocateNewWeapon@WeaponStore@@QBEPAVWeapon@@
+// PBVWeaponTemplate@@W4WeaponSlotType@@@Z (row 0x001BDD90) and
+// ?findWeaponTemplatePrivate@WeaponStore@@IBEPAVWeaponTemplate@@W4NameKeyType@@@Z
+// (row 0x001E42F0). The access digit matters: the second name mangles IBE
+// (protected const), so the member must stay protected and the call is bridged
+// through a TU-local friend struct rather than a `protected`->`public` macro,
+// which would re-mangle it QBE and leave the row unresolved.
+struct BfmeWeaponStoreBridge;
+
+class WeaponStore
 {
+	friend struct BfmeWeaponStoreBridge;
 public:
-	WeaponTemplate *findWeaponTemplatePrivate(NameKeyType key) const;
 	Weapon *allocateNewWeapon(const WeaponTemplate *tmpl, WeaponSlotType slot) const;
+protected:
+	WeaponTemplate *findWeaponTemplatePrivate(NameKeyType key) const;
+};
+
+struct BfmeWeaponStoreBridge
+{
+	static WeaponTemplate *findPrivate(const WeaponStore *store, NameKeyType key)
+	{
+		return store->findWeaponTemplatePrivate(key);
+	}
 };
 
 // Retail global 0x012EF738 is EA's WeaponStore singleton, defined once in
-// game/GameEngine/Source/GameLogic/Object/Weapon.cpp; this TU keeps its own
-// BfmeWeaponStore view of it. Only ever used as a pointee, so a forward
-// declaration is enough (the definition lives in
+// game/GameEngine/Source/GameLogic/Object/Weapon.cpp. Only ever used as a
+// pointee, so a forward declaration is enough (the definition lives in
 // Common/System/game_engine_subsystems.h).
-class WeaponStore;
-
 extern WeaponStore *TheWeaponStore;
 
 class WeaponTemplateSet
@@ -208,10 +225,10 @@ void WeaponSet::updateWeaponSet(const Object *obj)
 
 			if (set->m_template[i])
 			{
-				WeaponTemplate *found = ((BfmeWeaponStore *)TheWeaponStore)->findWeaponTemplatePrivate(set->m_template[i]->getNameKey());
+				WeaponTemplate *found = BfmeWeaponStoreBridge::findPrivate(TheWeaponStore, set->m_template[i]->getNameKey());
 				if (found)
 				{
-					m_weapons[i] = ((BfmeWeaponStore *)TheWeaponStore)->allocateNewWeapon(found, (WeaponSlotType)i);
+					m_weapons[i] = TheWeaponStore->allocateNewWeapon(found, (WeaponSlotType)i);
 					m_weapons[i]->m_ownerId = obj->m_id;
 					m_weapons[i]->loadAmmoNow(obj);
 					m_filledWeaponSlotMask |= (1 << i);
