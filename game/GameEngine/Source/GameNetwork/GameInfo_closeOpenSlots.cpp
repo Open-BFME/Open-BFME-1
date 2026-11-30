@@ -68,7 +68,7 @@ public:
 	int compareNoCase(const UnicodeString &other) const;
 };
 
-inline bool operator==(const AsciiString &left, const AsciiString &right)
+static bool operator==(const AsciiString &left, const AsciiString &right)
 {
 	return left.compareNoCase(right) == 0;
 }

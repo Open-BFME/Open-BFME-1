@@ -117,7 +117,7 @@ public:
     void trim();
     const char *getBufferForRead(int len);
 };
-inline bool operator==(const AsciiString &a, const AsciiString &b) { return a.compareNoCase(b) == 0; }
+static bool operator==(const AsciiString &a, const AsciiString &b) { return a.compareNoCase(b) == 0; }
 inline bool operator!=(const AsciiString &a, const AsciiString &b) { return !(a == b); }
 inline bool operator<(const AsciiString &a, const AsciiString &b) { return a.compareNoCase(b) < 0; }
 #endif

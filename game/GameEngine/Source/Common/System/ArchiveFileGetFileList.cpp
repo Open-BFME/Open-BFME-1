@@ -212,7 +212,7 @@ private:
     char *m_text;
 };
 
-inline bool operator==(const AsciiString &a, const AsciiString &b)
+static bool operator==(const AsciiString &a, const AsciiString &b)
 {
     return *(const StringBase<char> *)&a == *(const StringBase<char> *)&b;
 }

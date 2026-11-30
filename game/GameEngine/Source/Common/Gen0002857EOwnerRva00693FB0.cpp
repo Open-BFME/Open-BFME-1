@@ -58,7 +58,7 @@ public:
 	}
 };
 
-inline bool operator==(const AsciiString &left, const AsciiString &right)
+static bool operator==(const AsciiString &left, const AsciiString &right)
 {
 	const char *leftText = left.str();
 	const char *rightText = right.str();

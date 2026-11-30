@@ -140,7 +140,7 @@ private:
 typedef char Rva003BABE0RecordSizeMustBe24[
 	sizeof( Rva003BABE0Record ) == 0x24 ? 1 : -1];
 
-inline bool operator==( const AsciiString &left, const AsciiString &right )
+static bool operator==( const AsciiString &left, const AsciiString &right )
 {
 	return left.compare( right ) == 0;
 }

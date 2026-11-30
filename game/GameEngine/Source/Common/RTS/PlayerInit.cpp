@@ -36,7 +36,7 @@ public:
 	static const AsciiString TheEmptyString;
 };
 
-inline bool operator==(const AsciiString &left, const AsciiString &right)
+static bool operator==(const AsciiString &left, const AsciiString &right)
 {
 	return left.compare(right) == 0;
 }

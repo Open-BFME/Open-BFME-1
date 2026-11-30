@@ -104,7 +104,7 @@ inline bool operator<( const AsciiString &left, const AsciiString &right )
 	return *(const StringBase<char> *)&left < *(const StringBase<char> *)&right;
 }
 
-inline bool operator==( const AsciiString &left, const AsciiString &right )
+static bool operator==( const AsciiString &left, const AsciiString &right )
 {
 	return left.getLength() == right.getLength() && left.str() == right.str();
 }

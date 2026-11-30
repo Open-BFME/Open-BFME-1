@@ -84,7 +84,7 @@ public:
 	}
 };
 
-inline bool operator==(const AsciiString &a, const AsciiString &b) { return a.compare(b) == 0; }
+static bool operator==(const AsciiString &a, const AsciiString &b) { return a.compare(b) == 0; }
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/DataChunk.h
 class Mapping

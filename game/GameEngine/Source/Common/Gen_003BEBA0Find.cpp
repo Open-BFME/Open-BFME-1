@@ -34,7 +34,7 @@ public:
 	BfmeStringData *m_data;
 };
 
-inline bool operator==(const AsciiString &a, const AsciiString &b)
+static bool operator==(const AsciiString &a, const AsciiString &b)
 {
 	return a.compare(b) == 0;
 }

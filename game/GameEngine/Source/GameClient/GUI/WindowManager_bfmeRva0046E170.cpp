@@ -43,7 +43,7 @@ namespace rts
 	};
 }
 
-inline bool operator==(const AsciiString &left, const AsciiString &right)
+static bool operator==(const AsciiString &left, const AsciiString &right)
 {
 	return *(const void * const *)&left == *(const void * const *)&right;
 }

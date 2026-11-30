@@ -91,7 +91,7 @@ public:
     }
 };
 
-inline bool operator==(const AsciiString &left, const AsciiString &right)
+static bool operator==(const AsciiString &left, const AsciiString &right)
 {
     return ((const StringBase<char> *)&left)->compare(
         *(const StringBase<char> *)&right) == 0;

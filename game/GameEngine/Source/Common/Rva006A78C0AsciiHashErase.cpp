@@ -45,7 +45,7 @@ public:
 	StringBase<char> m_data;
 };
 
-inline bool operator==(const AsciiString &left, const AsciiString &right)
+static bool operator==(const AsciiString &left, const AsciiString &right)
 {
 	return left.compare(right) == 0;
 }

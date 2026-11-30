@@ -33,7 +33,7 @@ private:
 	char *m_text;
 };
 
-inline Bool operator==(const AsciiString &left, const AsciiString &right)
+static Bool operator==(const AsciiString &left, const AsciiString &right)
 {
 	return ((const StringBase<char> *)&left)->compare(
 		*(const StringBase<char> *)&right) == 0;

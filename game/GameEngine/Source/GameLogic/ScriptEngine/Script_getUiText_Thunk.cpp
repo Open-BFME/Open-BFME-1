@@ -71,7 +71,7 @@ private:
 	char *m_text;
 };
 
-inline bool operator==(const AsciiString &left, const AsciiString &right)
+static bool operator==(const AsciiString &left, const AsciiString &right)
 {
 	return strcmp(left.str(), right.str()) == 0;
 }

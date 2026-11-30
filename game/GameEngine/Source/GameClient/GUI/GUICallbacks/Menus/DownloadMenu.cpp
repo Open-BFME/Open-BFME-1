@@ -44,7 +44,7 @@ public:
 	void __cdecl format(AsciiString format, ...);
 };
 
-inline bool operator==(const AsciiString &left, const AsciiString &right)
+static bool operator==(const AsciiString &left, const AsciiString &right)
 {
 	return left.compareNoCase(right) == 0;
 }
