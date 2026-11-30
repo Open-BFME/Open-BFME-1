@@ -41,3 +41,33 @@ Once the deleting-destructor row exists at the right RVA, the DIR32 store in 0x0
 recipe: `??1ProcessAnimateWindow@@UAE@XZ` at 0x004978B0 (pins 0x00015203 / 0x00043FB8, both claimed by
 squad11 at the time of writing), the new `??_G…UAEPAXI@Z` row, and removal of the duplicate dtor
 definition in `ProcessAnimateWindow.cpp`.
+
+## Verdict on 0x00401D20 (settled by disassembly)
+
+**0x00401D20 is not a function start.** `?xfer00401C70@Path@@QAEXPAVXfer@@@Z` opens at 0x00401C70
+with a textbook SEH prologue (`6a ff | 68 90 ff 01 01 | 64 a1 00 00 00 00 | 50 |
+64 89 25 00 00 00 00 | 83 ec 44`), and 0x00401D20 falls *inside* its instruction stream: the raw bytes
+are `... 3b fb | 89 5c 24 5c | 89 7c 24 14 ...` (`cmp edi,ebx` at 0x00401D1D, then
+`mov dword ptr [esp+0x5c], ebx` starting at 0x00401D1F). `tools/dis_retail.py 0x00401D1E 64` therefore
+decodes `fb / sti` and `0x00401D20 48` decodes `5c / pop esp`, both impossible prologues — the
+signature of an address one byte into an instruction. So the Path row's extent is legitimate and the
+overlap refusal was correct: **slot 0 of the 0x00CFA200 table is not a deleting-destructor RVA**, and
+`??_GProcessAnimateWindow@@UAEPAXI@Z` must not be recorded at 0x00401D20.
+
+Corroboration that slot 0 of a table in this family is *not* the deleting destructor anywhere:
+`??_7ProcessAnimateWindowSlideFromRight@@6B@` (0x00CFA254) reads
+`[0x415203, 0x41b298, 0x44a886, 0x426d14, 0x4434a5, 0x430cf6]` and
+`??_7ProcessAnimateWindowSlideFromBottom@@6B@` (0x00CFA2A8) reads
+`[0x42a004, 0x426521, 0x41707b, 0x4256d5, 0x41f320, 0x430cf6]` — neither slot 0 is that class's
+matched `??_G` row (0x00497940 / 0x00497940-family), and both tables end on the same 0x00430CF6.
+Slot 0 is the first *declared* virtual, and the destructor slots sit at the destructor's declaration
+position; the base table `[0x401d20, purecall x4, 0x430cf6]` is the four pure virtuals plus two
+inherited/first-declared slots, which is exactly why no slot of it can reach a deleting destructor of
+the class.
+
+Consequence for the family: the DIR32 store in 0x00495690 cannot be cleared by recording
+`??_GProcessAnimateWindow@@UAEPAXI@Z` at the table's slot 0. The remaining honest route is to find the
+base's real deleting destructor body (a 30-byte thunk shaped like the seven derived ones: call the
+matched `??1ProcessAnimateWindow@@UAE@XZ`, test the delete flag, `operator delete`) and give *that*
+address the row, or to accept a `dir32_addresses.csv` record for 0x00CFA200 written by
+`tools/dir32_record.py` after a full gate. `0x00401D20` is settled and must not be used.
