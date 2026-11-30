@@ -5,6 +5,12 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
+// ??1ProcessAnimateWindowSlideFromRight@@MAE@XZ is pinned at ILT 0x00043FB8,
+// the 5-byte row ?j_00043fb8@@YAXXZ (game/gen_small/thunks_032.cpp) whose target
+// is the matched 7-byte empty destructor at 0x00495690; nothing defines the
+// name here, so bind it to the stub row the census routes it through.
+#pragma comment(linker, "/alternatename:??1ProcessAnimateWindowSlideFromRight@@MAE@XZ=?j_00043fb8@@YAXXZ")
+
 
 
 

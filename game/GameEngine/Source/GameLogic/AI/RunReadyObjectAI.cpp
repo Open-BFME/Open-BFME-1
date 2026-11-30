@@ -1,5 +1,11 @@
 // Walks every live object and runs the AI-side action whose readiness gate is set.
 
+// ?bfmeReady@BfmeReadyGate@@QAE_NXZ is pinned at ILT 0x0002E8ED, the 5-byte row
+// ?j_0002e8ed@@YAXXZ (game/gen_small/thunks_022.cpp) whose target is the matched
+// 59-byte body at 0x003FD060 (?anyBlocked@Rva003FD060Owner@@QBE_NXZ). Nothing
+// defines the stand-in name, so bind it to the stub the retail call uses.
+#pragma comment(linker, "/alternatename:?bfmeReady@BfmeReadyGate@@QAE_NXZ=?j_0002e8ed@@YAXXZ")
+
 class Object;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h
