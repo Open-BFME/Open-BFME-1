@@ -1,8 +1,5 @@
+// cl: /DNDEBUG /MD /EHsc /Ob1 /Igame/Libraries/Source/WWVegas/WWMath /Igame/GameEngine/Include
 // ?computePath@AIAttackMeleeApproachState@@MAE_NXZ
-// partial score=0.9981 date=2026-11-07
-// ?computePath@AIAttackMeleeApproachState@@MAE_NXZ
-// partial 2/1041 non-reloc bytes differ (residue: 0xAE frame-store register eax vs edx)
-// cl: /DNDEBUG /MD /EHsc /Ob1 /Igame/Libraries/Source/WWVegas/WWMath
 // AIAttackMeleeApproachState::computePath, retail RVA 0x00176A50 (1041 bytes);
 // identity: targets/game/reverse/identity_evidence/00176a50-aiattackmeleeapproachstate-computepath.md
 // /Ob1 and the WWMath include follow the matched sibling of the same class,
@@ -15,6 +12,13 @@
 // retail copies Coord3D with the implicit (exported ??4Coord3D@@QAEAAV0@ABV0@@Z)
 // block copy, which keeps both lvalues this-relative; an inlined user
 // operator= hides that and serialises the loads.
+// The repath prologue follows Zero Hour's AIAttackApproachTargetState::computePath
+// and the BFME 2 donor (getMachineOwner()->getAI(), isBlockedAndStuck(),
+// getPath()/isWaitingForPath() getters, then `!forceRepath && getFrame() - ts`
+// and `ts = getFrame()`): that spelling alone gives retail's eax for the
+// timestamp store at +0xAE; the field spellings left it in edx.
+// Callee spellings bind to ledger/symbols.csv names: Object::getLayer (ILT
+// 0x0003A391), Rva00266340::is, rva001F8AB0 returning BehaviorModule*.
 #include "coord3d.h"
 #include <math.h>
 typedef bool Bool;
@@ -40,12 +44,15 @@ inline __declspec(noinline) Coord3D &Coord3D::operator+=(const Coord3DBase &that
 
 
 enum NameKeyType {};
-enum KindOfType { KINDOF_5C = 0x5c, KINDOF_95 = 0x95 };
-enum CrushSquishTestType { TEST_CRUSH_ONLY, TEST_SQUISH_ONLY, TEST_CRUSH_OR_SQUISH };
-enum WeaponSlotType;
+#include "Common/Enums/KindOfType.h"
+#include "Common/Enums/CrushSquishTestType.h"
+#include "Common/Enums/WeaponSlotType.h"
 class Weapon;
-class Module { public: bool is() const; };
-class DynamicPortalBehaviour { public: bool isEndPortalAboveWall(Coord3D *pos); };
+class Module;
+// Module predicate body 0x00266340 (ledger ?is@Rva00266340@@QBE_NXZ).
+class Rva00266340 { public: bool is() const; };
+class BehaviorModule;
+class DynamicPortalBehaviour { public: bool rva001F9180(Coord3D *pos); };
 class Pathfinder { public: bool bfmeGroundCellThreshold(const Coord3D *pos, bool flag); };
 class AIUpdateInterface
 {
@@ -76,7 +83,7 @@ class Object : public Thing
 public:
     Weapon *getCurrentWeapon(WeaponSlotType *slot = 0);
     bool crushPolicy(Object *victim, CrushSquishTestType test) const;
-    int bfmeScale() const;
+    int getLayer() const;
     Module *findModule(NameKeyType key) const;
     AIUpdateInterface *getAI() const { return m_ai; }
     char pad44[0xbc-0x44];
@@ -111,7 +118,7 @@ class NameKeyGenerator { public: NameKeyType nameToKey(const char *); };
 extern NameKeyGenerator *TheNameKeyGenerator;
 extern "C" void __cdecl bfmeRetailCritterDesyncLog(void *check, const char *format, ...);
 bool bfmeMeleeHordeTargetInvalid(Object *source, Object *victim);
-DynamicPortalBehaviour *rva001F8AB0(Object *obj);
+BehaviorModule *rva001F8AB0(Object *obj);
 struct CoordWords { float x,y,z; };
 
 // ?isSamePosition@@YA_NPBUCoord3D@@00@Z
@@ -148,6 +155,9 @@ public:
     char pad4e[2];
     unsigned frame50;
     Coord3D position54;
+    Object *getMachineOwner() const { return m_machine->m_owner; }
+    Object *getMachineGoalObject() const { return m_machine->getGoalObject(); }
+    void setAdjustsDestination(bool b) { m_adjustDestinations = b; }
 protected:
     virtual Bool computePath();
 };
@@ -156,27 +166,27 @@ Bool AIAttackMeleeApproachState::computePath()
 {
     if (Glo012F0239 && TheCRCParameterCheck)
         bfmeRetailCritterDesyncLog(TheCRCParameterCheck,"CritterDesync: ComputePath18");
-    bool forceRepath = false;
-    AIUpdateInterface *ai = m_machine->m_owner->m_ai;
-    if (ai->m_isBlockedAndStuck)
+    Bool forceRepath = false;
+    AIUpdateInterface *ai = getMachineOwner()->getAI();
+    if (ai->isBlockedAndStuck())
         return false;
     if (m_waitingForPath)
         return true;
-    if (!ai->m_path && !ai->m_waitingForPath)
+    if (!ai->getPath() && !ai->isWaitingForPath())
         forceRepath = true;
-    else if (TheGameLogic->m_field3C - frame50 < 5)
+    if (!forceRepath && TheGameLogic->getFrame() - frame50 < 5)
         return true;
-    frame50 = TheGameLogic->m_field3C;
-    if (m_machine->getGoalObject())
+    frame50 = TheGameLogic->getFrame();
+    if (getMachineGoalObject())
     {
-        Object *source = m_machine->m_owner;
+        Object *source = getMachineOwner();
         if (!forceRepath && isSamePosition(source->getPosition(),&position54,
-            m_machine->getGoalObject()->getPosition()))
+            getMachineGoalObject()->getPosition()))
             return true;
         Weapon *weapon = source->getCurrentWeapon();
         if (!weapon)
             goto fail;
-        Object *victim = m_machine->getGoalObject();
+        Object *victim = getMachineGoalObject();
         position54 = *victim->getPosition();
         if (source->crushPolicy(victim,TEST_CRUSH_OR_SQUISH))
         {
@@ -190,7 +200,7 @@ Bool AIAttackMeleeApproachState::computePath()
         direction.z = 0.0f;
         if (direction.length() < TheAI->m_data->field90 + data->field94)
             goto fail;
-        if (victim->isKindOf(KINDOF_95))
+        if (victim->isKindOf(KINDOF_WALL_UPGRADE))
             goto fail;
         if (bfmeMeleeHordeTargetInvalid(source,victim))
         {
@@ -207,16 +217,16 @@ Bool AIAttackMeleeApproachState::computePath()
         {
         Module *module = 0;
         DynamicPortalBehaviour *portal = 0;
-        if (victim->isKindOf(KINDOF_5C) && source->bfmeScale() != 1)
+        if (victim->isKindOf(KINDOF_SIEGE_TOWER) && source->getLayer() != 1)
         {
             static const NameKeyType key = TheNameKeyGenerator->nameToKey("SiegeDeploySpecialPower");
             module = victim->findModule(key);
-            portal = rva001F8AB0(victim);
-            if (module && !module->is())
+            portal = (DynamicPortalBehaviour *)rva001F8AB0(victim);
+            if (module && !((const Rva00266340 *)module)->is())
                 module = 0;
         }
         bool adjusted = false;
-        if (module && portal && portal->isEndPortalAboveWall(&m_goalPosition))
+        if (module && portal && portal->rva001F9180(&m_goalPosition))
         {
             direction = m_goalPosition;
             direction -= position54;

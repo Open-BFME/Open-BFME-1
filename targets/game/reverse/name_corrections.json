@@ -22390,5 +22390,15 @@
     "after_sha256": "7f783ed39d7502d68aea7c2d79280d6a30c2b25945ceeff481508d28af65c9b5",
     "evidence": "targets/game/reverse/identity_evidence/0x0038f7b0-recorded-names.md",
     "reason": "Element type of the matched vector push_back row at 0x0038EB40 that this body calls; the bank struct name was an unproven guess."
-  }
+  },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00176a50.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/AIAttackMeleeApproachState_computePath.cpp",
+  "old_name": "isEndPortalAboveWall",
+  "new_name": "rva001F9180",
+  "before_sha256": "cbfcbd4179cd9e1acabae199b66321fbb82565873d1156473b552259b1379487",
+  "after_sha256": "8befbbbab9f60da3add18473a7a4d0ebce2085a87536927644788be4b83c1f2f",
+  "evidence": "targets/game/reverse/identity_evidence/0x00176a50-computepath-callee-views.md",
+  "reason": "The callee 0x001F9180 (ILT 0x0003BFF7) is only the MASM dump ?Rva001F9180@@YAXXZ; isEndPortalAboveWall came from the BFME 2 donor and is no BFME 1 identity, so the landed call uses the address-derived abi-view name."
+ }
 ]
