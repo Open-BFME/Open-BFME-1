@@ -714,3 +714,125 @@ extern const char *names1CB730[116] =
 	"SPECIAL_GIMLI_LEAP",	// 0x012A8F08 -> 0x01084EA4
 	"SPECIAL_HARVEST",	// 0x012A8F0C -> 0x01084E90
 };
+
+// THE REMAINING READER-DECLARED NAME TABLES. Twelve small string-pointer runs
+// whose readers in the tree already spell them -- WideBuildFieldParsePair.cpp
+// (BuffTypeNames010F04BC, DynamicDecalShaderNames012B52E0), BfmeConv1064/1065
+// (button and purchase state suffixes), RecorderDumpCommandHistory.cpp
+// (RelationshipsAt012A9FC8), ParameterGetUiText.cpp (Rva012B577CNames),
+// AptScreenFactories.cpp (g_bfmeObjectivesProviderNames),
+// Rva0053AF50StagingPlayerTooltip.cpp (g_012B7888),
+// BfmeAptScreenSaveLoadConstructor.cpp (g_saveLoadRegistrations012B7E60) and
+// Rva0078A490AnimModeIndex.cpp (Rva012BB88CAnimModeNames) -- plus three that only
+// dir32 names (Rva012A687CNames, x_szDefaultNames). Every extent is the run of
+// consecutive string pointers retail holds at the table's VA.
+
+extern const char *const BuffTypeNames010F04BC[6] =
+{
+	"DO_NOT_USE_THIS_TYPE",	// 0x010F04BC -> 0x010F0524
+	"Healing",	// 0x010F04C0 -> 0x010F0518
+	"LeaderShip",	// 0x010F04C4 -> 0x010F0508
+	"GloriousCharge",	// 0x010F04C8 -> 0x010F04F4
+	"Dominate",	// 0x010F04CC -> 0x010F04E8
+	"Cursed",	// 0x010F04D0 -> 0x010F04E0
+};
+
+extern char *g_bfmeTbl1064[5] =
+{
+	(char *)"_unused",	// 0x01105E9C -> 0x01105E70
+	(char *)"_disabled",	// 0x01105EA0 -> 0x01104B88
+	(char *)"_up",	// 0x01105EA4 -> 0x01105E6C
+	(char *)"_over",	// 0x01105EA8 -> 0x01105E64
+	(char *)"_down",	// 0x01105EAC -> 0x01105E5C
+};
+
+extern char *g_bfmeTbl1065[5] =
+{
+	(char *)"_unused",	// 0x0110C3B0 -> 0x01105E70
+	(char *)"_disabled",	// 0x0110C3B4 -> 0x01104B88
+	(char *)"_already_purchased",	// 0x0110C3B8 -> 0x0110C398
+	(char *)"_purchased",	// 0x0110C3BC -> 0x0110C388
+	(char *)"_active",	// 0x0110C3C0 -> 0x0110C37C
+};
+
+extern const char *Rva012A687CNames[10] =
+{
+	"TAUNT",	// 0x012A687C -> 0x010739D8
+	"CHEER",	// 0x012A6880 -> 0x010739D0
+	"HERO_CHEER",	// 0x012A6884 -> 0x010739C0
+	"POINT",	// 0x012A6888 -> 0x010739B8
+	"FEAR",	// 0x012A688C -> 0x010739B0
+	"UNCONTROLLABLE_FEAR",	// 0x012A6890 -> 0x01073998
+	"TERROR",	// 0x012A6894 -> 0x01073990
+	"DOOM",	// 0x012A6898 -> 0x01073988
+	"QUARRELSOME",	// 0x012A689C -> 0x01073978
+	"ALERT",	// 0x012A68A0 -> 0x01073970
+};
+
+extern const char *RelationshipsAt012A9FC8[3] =
+{
+	"ENEMIES",	// 0x012A9FC8 -> 0x01081740
+	"NEUTRAL",	// 0x012A9FCC -> 0x01087AEC
+	"ALLIES",	// 0x012A9FD0 -> 0x0108174C
+};
+
+extern const char *const DynamicDecalShaderNames012B52E0[2] =
+{
+	"ALPHA",	// 0x012B52E0 -> 0x010F2788
+	"ADDITIVE",	// 0x012B52E4 -> 0x010F277C
+};
+
+extern const char *Rva012B577CNames[3] =
+{
+	"Closed",	// 0x012B577C -> 0x010A4264
+	"Opened",	// 0x012B5780 -> 0x010F6924
+	"Periodic",	// 0x012B5784 -> 0x010F6918
+};
+
+extern const char *g_bfmeObjectivesProviderNames[2] =
+{
+	"NumOfPlayers",	// 0x012B77EC -> 0x01106D5C
+	"InSkirmish",	// 0x012B77F0 -> 0x01106D4C
+};
+
+extern const char *const g_012B7888[11] =
+{
+	"Wizard",	// 0x012B7888 -> 0x0107FE34
+	"Scum",	// 0x012B788C -> 0x0107FE2C
+	"Vermin",	// 0x012B7890 -> 0x0107FE24
+	"Beast",	// 0x012B7894 -> 0x0107FE1C
+	"Goblin",	// 0x012B7898 -> 0x0107FE14
+	"Orc",	// 0x012B789C -> 0x0107FE10
+	"MountainTroll",	// 0x012B78A0 -> 0x0107FE00
+	"Berserker",	// 0x012B78A4 -> 0x0107FDF4
+	"DarkWizard",	// 0x012B78A8 -> 0x0107FDE4
+	"RingWraith",	// 0x012B78AC -> 0x0107FDD4
+	"DarkLord",	// 0x012B78B0 -> 0x0107FDC8
+};
+
+extern const char *g_saveLoadRegistrations012B7E60[2] =
+{
+	"SaveLoadMode",	// 0x012B7E60 -> 0x0110A4D8
+	"GameTypes",	// 0x012B7E64 -> 0x0110A4CC
+};
+
+extern const char *Rva012BB88CAnimModeNames[7] =
+{
+	"MANUAL",	// 0x012BB88C -> 0x01123840
+	"LOOP",	// 0x012BB890 -> 0x01081718
+	"ONCE",	// 0x012BB894 -> 0x0110F220
+	"LOOP_PINGPONG",	// 0x012BB898 -> 0x01123830
+	"PLAY_TO_FRAME",	// 0x012BB89C -> 0x01123820
+	"LOOP_BACKWARDS",	// 0x012BB8A0 -> 0x0110F1F8
+	"ONCE_BACKWARDS",	// 0x012BB8A4 -> 0x0110F20C
+};
+
+extern const char *x_szDefaultNames[6] =
+{
+	"Diffuse",	// 0x012DE858 -> 0x01122D0C
+	"Power",	// 0x012DE85C -> 0x0114DDD8
+	"Specular",	// 0x012DE860 -> 0x01122D00
+	"Emissive",	// 0x012DE864 -> 0x0114DDCC
+	"Ambient",	// 0x012DE868 -> 0x01116A50
+	"Texture0@Name",	// 0x012DE86C -> 0x0114DDBC
+};
