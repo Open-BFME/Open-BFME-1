@@ -127,9 +127,16 @@ units of this group (object_facts before/after, same driver):
 | Rva002DFD00LuaTagged.cpp, MpGameSetupRva00527930.cpp | gate passes but `object_facts` before == after (no gain) |
 | AsciiString.cpp | cannot be swapped: it defines the out-of-line members the Zero Hour class declares (C2373/C2039/C2065) |
 
-So this group stays blocked behind "the vendored Zero Hour AsciiString is what
-those rows were matched against"; fixing their dtor copy needs the rows re-derived
-against the canonical class first, not an include edit.
+Correction (same day, commit 8e2ebb9577 by the assignment-operator lane):
+`zhcanonascii` is the wrong shim for these units, not include order in general.
+`/Iinputs/reference/shims/asciistring_outofline` leaves copy-assignment, the
+C-string constructor and releaseBuffer *declared only* (the out-of-line retail
+bodies get called instead of the header's inline expansions), and with that shim
+thirteen of these units keep every row byte-identical while dropping the whole
+vendored Zero Hour cluster -- including ??1AsciiString. So the remaining units of
+this group should be tried with `asciistring_outofline` first, then the TU-local
+StringBase view recipe above; `zhcanonascii` only works where the rows do not
+depend on the vendored inline expansions (IPEnumeration.cpp).
 
 ### Cause 3 (3 units): `/Ob0` on the `// cl:` line
 
