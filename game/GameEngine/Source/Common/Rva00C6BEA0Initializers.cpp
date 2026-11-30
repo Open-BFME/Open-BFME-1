@@ -71,7 +71,7 @@ extern void **defaultModuleTag2SourceAt8;
 extern void **renderObjectUpdateSourceAt4;
 extern void **orthoEmissionVelocitySourceAt4;
 extern void **defaultModuleTag3SourceAt8;
-extern void **hemisphericalEmissionVelocitySourceAt4;
+void **hemisphericalEmissionVelocitySourceAt4;
 }
 
 extern char Rva00D139F8;
@@ -233,7 +233,7 @@ extern char Rva00D1408C;
 void Rva00C6C160() { FXParticleSystem::sphericalEmissionVelocitySourceAt4 = (void **)&Rva00D1408C; }
 
 // retired debt: ?Rva00EF6D40@@3PAXA replaced with ?hemisphericalEmissionVelocitySourceAt8@FXParticleSystem@@3PAPAXA
-namespace FXParticleSystem { extern void **hemisphericalEmissionVelocitySourceAt8; }
+namespace FXParticleSystem { void **hemisphericalEmissionVelocitySourceAt8; }
 extern char Rva00D13D7C;
 // 0x00C6C170: independent INT3-bounded initializer.
 void Rva00C6C170() { FXParticleSystem::hemisphericalEmissionVelocitySourceAt8 = (void **)&Rva00D13D7C; }
@@ -244,19 +244,19 @@ extern char Rva00D13D80;
 void Rva00C6C180() { FXParticleSystem::hemisphericalEmissionVelocitySourceAt4 = (void **)&Rva00D13D80; }
 
 // Retire ?Rva00EF6D48@@3PAXA: retail VA 0x012F6D48 records the FX pointer.
-namespace FXParticleSystem { extern void **cylindricalEmissionVelocitySourceAt8; }
+namespace FXParticleSystem { void **cylindricalEmissionVelocitySourceAt8; }
 extern char Rva00D13B3C;
 // 0x00C6C190: independent INT3-bounded initializer.
 void Rva00C6C190() { FXParticleSystem::cylindricalEmissionVelocitySourceAt8 = (void **)&Rva00D13B3C; }
 
 // Retire ?Rva00EF6D4C@@3PAXA: retail VA 0x012F6D4C records the FX pointer.
-namespace FXParticleSystem { extern void **cylindricalEmissionVelocitySourceAt4; }
+namespace FXParticleSystem { void **cylindricalEmissionVelocitySourceAt4; }
 extern char Rva00D13B40;
 // 0x00C6C1A0: independent INT3-bounded initializer.
 void Rva00C6C1A0() { FXParticleSystem::cylindricalEmissionVelocitySourceAt4 = (void **)&Rva00D13B40; }
 
 // Retire ?Rva00EF6D50@@3PAXA: retail VA 0x012F6D50 records the FX pointer.
-namespace FXParticleSystem { extern void **outwardEmissionVelocitySourceAt8; }
+namespace FXParticleSystem { void **outwardEmissionVelocitySourceAt8; }
 extern char Rva00D13F8C;
 // 0x00C6C1B0: independent INT3-bounded initializer.
 void Rva00C6C1B0() { FXParticleSystem::outwardEmissionVelocitySourceAt8 = (void **)&Rva00D13F8C; }
