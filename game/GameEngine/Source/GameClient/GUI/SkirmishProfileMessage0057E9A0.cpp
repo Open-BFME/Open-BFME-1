@@ -96,6 +96,10 @@ public:
 		int argumentCount, const void *argument1,
 		int unused1, int unused2, int unused3, int unused4 );
 	void bfme_setAptText( const AsciiString &name, const UnicodeString &text );
+// Nothing defines this name; its pin is the five-byte ILT ?j_00015235@@YAXXZ
+// (game/gen_small/thunks_009.cpp, matched gen-thunk, target 0x008675f0), so bind it there.
+#pragma comment(linker, "/alternatename:?unidentified_00015235@WindowManager@@QAEXHPBDHPBXHHHH@Z=?j_00015235@@YAXXZ")
+
 };
 
 class GameTextInterface

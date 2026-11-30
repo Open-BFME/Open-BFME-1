@@ -103,6 +103,10 @@ class Bridge
 public:
 	// pin: targets/game/reverse/symbols.csv ?getBounds@Bridge@@QBEXPAURegion2D@@@Z -> ILT 0x0000FEE8
 	void getBounds(Region2D *bounds) const;
+// Nothing defines this name; its pin is the five-byte ILT ?j_0000fee8@@YAXXZ
+// (game/gen_small/thunks_007.cpp, matched gen-thunk, target 0x0058f830), so bind it there.
+#pragma comment(linker, "/alternatename:?getBounds@Bridge@@QBEXPAURegion2D@@@Z=?j_0000fee8@@YAXXZ")
+
 	Bridge *getNext(void) const { return m_next; }
 private:
 	char m_bfmeHead[4];

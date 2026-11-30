@@ -94,6 +94,10 @@ struct ModelConditionInfo
 {
 	void validateStuff(RenderObjClass *robj, Real scale, const AsciiStringVec &extraPublicBones,
 		const ModelConditionInfo *barrels, const Rva00774AA0DrawableBones &bones) const;
+// Nothing defines this name; its pin is the five-byte ILT ?j_00006e92@@YAXXZ
+// (game/gen_small/thunks_002.cpp, matched gen-thunk, target 0x00b74aa0), so bind it there.
+#pragma comment(linker, "/alternatename:?validateStuff@ModelConditionInfo@@QBEXPAVRenderObjClass@@MABV?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@PBU1@ABURva00774AA0DrawableBones@@@Z=?j_00006e92@@YAXXZ")
+
 
 	char m_unmodelled000[0x7c];
 	WeaponBarrelInfoVec m_weaponBarrelInfoVec[1];			// +0x7C

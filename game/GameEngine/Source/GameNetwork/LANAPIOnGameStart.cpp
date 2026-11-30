@@ -199,6 +199,10 @@ class BfmeGameLogicPause
 public:
 	void clearGameData(Bool showScoreScreen, Bool unused);
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_0001c46d@@YAXXZ
+// (game/gen_small/thunks_013.cpp, matched gen-thunk, target 0x00796b00), so bind it there.
+#pragma comment(linker, "/alternatename:?clearGameData@BfmeGameLogicPause@@QAEX_N0@Z=?j_0001c46d@@YAXXZ")
+
 
 class GameLogic;
 extern GameLogic *TheGameLogic;

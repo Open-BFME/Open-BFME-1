@@ -53,6 +53,10 @@ public:
     void setName(AsciiString name);
     void setFilename(AsciiString name);
     void _bfme_setTexture(const Rva0044F4D0 &texture);
+// Nothing defines this name; its pin is the five-byte ILT ?j_0002c9c1@@YAXXZ
+// (game/gen_small/thunks_021.cpp, matched gen-thunk, target 0x009d2330), so bind it there.
+#pragma comment(linker, "/alternatename:?_bfme_setTexture@Image@@QAEXABVRva0044F4D0@@@Z=?j_0002c9c1@@YAXXZ")
+
     unsigned int setStatus(unsigned int bit);
     void setUV(Region2D *uv) { if (uv) m_uv = *uv; }
     void setTextureHeight(int height) { m_textureHeight = height; }
