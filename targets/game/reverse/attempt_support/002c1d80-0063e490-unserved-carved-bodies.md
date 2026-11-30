@@ -190,3 +190,34 @@ still ship address-derived (`Rva002C1D80::…`) with this note cited. Reconstruc
 is otherwise well-supported: all 15 callees are rowed, slot 0's source
 (`GiantBirdAIUpdate_aiDoCommand.cpp`) is matched and is the style template, and
 the 1015 B extent contains two inline jump tables at `0x2C213C`/`0x2C2160`.
+
+## 5. The two sub-300 B picker candidates are frame-sharing fragments, not bodies
+
+`carve_unclaimed.py` also serves `0x0007AC77` (131 B, "rel32-call/jmp, 1 caller")
+and `0x00C2C9B7` (11 B, ghidra `Unwind@0102c9b7`). Neither is a function; both
+are measured here so the picker is not walked again.
+
+**`0x0007AC77`.** It has no prologue: the first instructions are
+`cmp eax,esi / je / mov edx,[eax] / mov ecx,eax / call [edx+4]`, and the body
+freely reads `[ebp+0xf]`, `[ebp+0xb]`, `[ebp-0xc]` and finishes
+`mov ecx,[ebp-0xc] / pop edi / pop esi / mov fs:[0],ecx / pop ebx / mov esp,ebp
+/ pop ebp / ret 8` — i.e. it consumes an ebp/edi/esi frame its caller built and
+restores that caller's SEH cookie. The only xref is a `jmp` from `0x0007A9FE`
+inside `?b_0047a9e0@@YAXXZ` (`0x0007A9E0`, 40 B, itself an address-named
+fragment), which is `test al,al / je 0x7AC72 / push 0xa; push 0xa; push 0x12c;
+call ?j_0002a5ae / mov [0x12EF18C],eax / jmp 0x7AC77` — the cold half of a
+`if (!global) global = alloc(...)` that rejoins at `0x7AC77`, with its warm half
+at `0x7AC72` (`mov eax,[0x12EF18C] / cmp eax,esi / …`). Both entries are
+fragments of one unrowed, EH-heavy enclosing function laid out in pieces; the
+region's other fragments are ad-hoc rows, not the head.
+
+**`0x00C2C9B7`.** Eleven bytes: `mov ecx,[ebp-0x1DC] / jmp ?j_0003b304`. A
+frame-relative load plus a tail `jmp` is an unwind/thunk fragment, and ghidra's
+own name (`Unwind@0102c9b7`) says the same. Nothing to reconstruct.
+
+Consequence: the lane's real surface is exactly the eight bodies of §1 — the
+sub-1 KB end of the carved lane is exhausted, and a reconstruction of any of the
+eight would be a multi-hundred-byte blind match. The two candidates above are
+false positives of the carve heuristic (a `rel32` into the middle of a function
+counts as "start evidence"), which is worth knowing before trusting a carved
+start again.
