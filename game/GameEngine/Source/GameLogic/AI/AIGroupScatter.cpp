@@ -12,7 +12,7 @@
 #include "../../../Include/Common/ScalarTypes.h"
 
 extern const float g_rva01075350;
-extern const float g_bfmeDefaultBU;
+extern float g_bfmeDefaultBU;
 
 // class-gate: allow Coord2D ZH's inline length()/normalize() (absent from the canonical header) are inlined into retail's scatter delta
 struct Coord2D
