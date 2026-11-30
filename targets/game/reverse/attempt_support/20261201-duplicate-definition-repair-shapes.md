@@ -142,3 +142,39 @@ and `?removeLastChar@UnicodeString@@QAEXXZ` families emit their copies from
 `inputs/reference/shims/*/Common/AsciiString.h` and from local views whose body
 calls `StringBase<T>::removeLastChar()`; both need either a shim edit (full
 gate) or hand-edited declaration blocks, not a bulk substitution.
+
+### batch 4 (squad18, tenth and eleventh commits) — measured additions
+
+Shapes that worked (all "rename the stand-in, never delete it", per-TU scoped
+build, `link_check.py` before/after):
+
+- GameInfo_closeOpenSlots.cpp models `GameSlot` in class, so its inline
+  `setState` / `isOccupied` / `isAI` were emitted under retail's mangled names.
+  Renamed to `setStateLocal` / `isOccupiedLocal` / `isAILocal` (the `setState`
+  body calls `isAI`, so both move together): duplicate lines 5 -> 2. The two
+  that remain are `??0GameSlot@@QAE@XZ` and `??1BFMERetailAsciiString@@QAE@XZ`
+  — constructors and destructors cannot be renamed by this shape.
+- W3DViewUpdateBfme.cpp models `GameLogic::isGamePaused` as a forwarder into
+  `BfmeGameLogicPause::isGamePaused`; renamed it and its three call sites to
+  `isGamePausedLocal`, duplicate line 1 -> 0, row still byte-exact (2618 bytes).
+
+Two measured walls, both reverted:
+
+- `??M@YA_NABVAsciiString@@0@Z` (0x00015898, 5 bytes): only two of the 85
+  charged TUs define it TU-locally — ArchiveFileGetFileList.cpp:221 and
+  PopupJoinGame.cpp:121. `static` compiles on both (3/3 and 5/5 rows) but the
+  duplicate survives in ArchiveFileGetFileList.cpp because the copy comes from
+  the donor header inputs/reference/CnC_Generals_Zero_Hour/.../Common/AsciiString.h:613
+  and from the asciistring* shims, and PopupJoinGame.cpp is an uncharged no-op
+  (0 duplicate lines before and after). Retiring this family is a shim edit and
+  therefore a full host gate.
+- `?update@DozerActionMoveToActionPosState@@UAE?AW4StateReturnType@@XZ`
+  (0x002B8100, 310 bytes): renaming the override in DozerAIUpdate.cpp makes the
+  class abstract (C2259) because `State::update` is pure in a shared header the
+  TU cannot respell. Batch 2's "rename the pure base declaration too" trick only
+  works when the base is a TU-local class; it is not available here. Any
+  virtual-override family whose base lives in `#include`d headers is closed to
+  this shape.
+- Also closed: ThingTemplate_parseArmorTemplateSet_Thunk.cpp cannot rename
+  `?parseArmorTemplateSet@ThingTemplate@@...` — the file *is* the row
+  (0x00146020) and the row is keyed on the retail mangled name.
