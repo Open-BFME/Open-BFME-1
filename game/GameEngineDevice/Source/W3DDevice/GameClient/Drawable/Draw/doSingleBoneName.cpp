@@ -35,6 +35,12 @@ private:
 
 public:
 	void toLower();
+	// Retail's own COMDAT names for these two tests: the ledger matches
+	// ?isNone@?$StringBase@D@@QBE_NXZ at 0x008881A0 and
+	// ?isEmpty@?$StringBase@D@@QBE_NXZ at 0x0005E4C0. Declaring them on the
+	// AsciiString stand-in named two bodies retail does not hold.
+	Bool isNone() const;
+	Bool isEmpty() const;
 };
 
 class AsciiString : private StringBase<char>
@@ -46,8 +52,6 @@ public:
 		: StringBase<char>(*(const StringBase<char> *)&other) {}
 	~AsciiString() { releaseBuffer(); }
 
-	Bool isNone() const;
-	Bool isEmpty() const;
 	const char *str() const
 	{
 		return m_data ? m_data->m_text : "";
@@ -93,7 +97,8 @@ extern void setFPMode();
 static Bool findSingleBone(RenderObjClass *robj, const AsciiString &boneName,
 	Matrix3D &mtx, Int &boneIndex)
 {
-	if (boneName.isNone() || boneName.isEmpty())
+	const StringBase<char> *fullName = (const StringBase<char> *)&boneName;
+	if (fullName->isNone() || fullName->isEmpty())
 		return false;
 
 	boneIndex = robj->Get_Bone_Index(boneName.str());
@@ -111,7 +116,8 @@ static Bool findSingleBone(RenderObjClass *robj, const AsciiString &boneName,
 static Bool findSingleSubObj(RenderObjClass *robj, const AsciiString &boneName,
 	Matrix3D &mtx, Int &boneIndex)
 {
-	if (boneName.isNone() || boneName.isEmpty())
+	const StringBase<char> *fullName = (const StringBase<char> *)&boneName;
+	if (fullName->isNone() || fullName->isEmpty())
 		return false;
 
 	RenderObjClass *childObject = robj->Get_Sub_Object_By_Name(boneName.str());
