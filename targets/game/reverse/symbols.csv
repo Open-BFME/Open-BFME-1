@@ -9904,7 +9904,7 @@ name,address,notes
 ??1TaintSpecialPower@@MAE@XZ,0x00020202,destructor ILT to 0x0026B6A0
 ??1TaintSpecialPowerModuleData@@UAE@XZ,0x0000A187,public complete destructor ILT called by scalar wrapper 0x0026B8B0; exact constructor 0x0026B870 installs dedicated vtable 0x010B8550
 ??1TeamFactory@@UAE@XZ,0x00013502,ILT to the matched TeamFactory destructor at RVA 0x000F74C0
-??1TeamInQueue@@MAE@XZ,0x0002C1B5,vtable 0x00C96940 slots name TeamInQueue; protected complete destructor called by wrapper 0x00161260
+??1TeamInQueue@@UAE@XZ,0x0002C1B5,vtable 0x00C96940 slots name TeamInQueue; protected complete destructor called by wrapper 0x00161260;ilt-verified=T1-access(efp=3.91e-04)
 ??1TeamPrototype@@MAE@XZ,0x00023641,route=0x000F6E40; actual TeamPrototype scalar wrapper F7580 calls canonical protected complete destructor through this ILT; campaign=36h-20260908-1018
 ??1TeamRelationMap@@UAE@XZ,0x00003661,ILT to the matched TeamRelationMap destructor at RVA 0x000F21C0
 ??1TemporarilyDefectUpdate@@MAE@XZ,0x000356C0,vtable 0x00CC4DCC slots name TemporarilyDefectUpdate; protected complete destructor called by wrapper 0x002B0C30
@@ -12810,7 +12810,7 @@ name,address,notes
 ??_GTAiData@@UAEPAXI@Z,0x00007941,constructor-installed vtable 0x01095754 slot zero routes through this ILT to 0x0014AD90
 ??_GTBuff@@EAEPAXI@Z,0x00009444,vtable 0x00D1E134 slot zero routes through this ILT to scalar wrapper 0x006DB540;ilt-verified=T1-access(efp=5.22e-03)
 ??_GTaintSpecialPower@@MAEPAXI@Z,0x0000A493,primary class vtable slot zero ILT to 0x0026B770
-??_GTeamInQueue@@MAEPAXI@Z,0x000475AA,vtable 0x00C96940 slot zero routes through this ILT to scalar wrapper 0x00161260
+??_GTeamInQueue@@UAEPAXI@Z,0x000475AA,vtable 0x00C96940 slot zero routes through this ILT to scalar wrapper 0x00161260;ilt-verified=T1-access(efp=3.13e-03)
 ??_GTemporarilyDefectUpdate@@MAEPAXI@Z,0x00038A91,vtable 0x00CC4DCC slot zero routes through this ILT to scalar wrapper 0x002B0C30
 ??_GTerrainType@@UAEPAXI@Z,0x000209D2,exact TerrainType constructor 0x000A82F0 installs vtable 0x01080F0C whose slot zero routes through this ILT to wrapper 0x000A8650
 ??_GTextOnFrameTransition@@MAEPAXI@Z,0x0000D1F2,vtable 0x00D0CC98 slot zero routes through this ILT to scalar wrapper 0x005A03E0

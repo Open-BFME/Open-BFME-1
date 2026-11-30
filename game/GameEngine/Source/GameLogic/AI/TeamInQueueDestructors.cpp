@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME5: lift TeamInQueue dtor MASM dump to clean C++.
-// Retail @0x00160ED0: protected virtual SEH dtor walking the m_workOrders
+// Retail @0x00160ED0: public virtual SEH dtor walking the m_workOrders
 // linked list (+0x14) and deleting each node (m_next at +0x0C) via its
 // scalar deleting destructor, then inlining m_team->setActive() (flag bytes
 // at +0x31/+0x32) and nulling the list head. Unlike ZH, BFME's TeamInQueue
@@ -45,7 +45,7 @@ public:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h
 class TeamInQueue : public TeamInQueueBase
 {
-protected:
+public:
 	virtual ~TeamInQueue();
 
 public:
@@ -54,7 +54,7 @@ public:
 	Team *m_team;	// +0x1c
 };
 
-// ??1TeamInQueue@@MAE@XZ
+// ??1TeamInQueue@@UAE@XZ
 TeamInQueue::~TeamInQueue()
 {
 	WorkOrder *order, *next;
