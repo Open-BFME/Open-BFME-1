@@ -155,3 +155,38 @@ all eight against every rowed body of the same size) and no unclaimed leaf.
    `Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/` only for the
    `AICommandParms` idioms; BFME 2 has no third command-interface virtual, so
    no donor body exists for the switch.
+
+## 4. What slot 1 of the 3-slot table actually is (measured, closes the identity question)
+
+`0x002C1D80` is slot 1 of the table at RVA `0x00CC7E68` (VA `0x010C7E68`). The
+matched row for slot 0, `?aiDoCommand@GiantBirdAIUpdate@@UAEXPBUAICommandParms@@@Z`
+(`0x002C2E30`, 397 B), already names that table in its own notes: *"constructor
+`0x002C2430` installs secondary AICommandInterface vtable `0x010C7E68`; slot 0
+ILT `0x00005DA8` resolves to this body."* So the table is the secondary
+`AICommandInterface` vtable that `GiantBirdAIUpdate` (or the class the matched
+ctor `0x002C2430` builds) installs at owner+0x10, and slot 1 is that interface's
+**second virtual**.
+
+Slot 2 looked like the informative one and is not: it is the 13-byte gen-alias
+`?dup_0027f4a0@@YAXXZ` (`0x0027F4A0`, matched, `gen-alias;object-symbol=
+?getDisabledTypesToProcess@AutoHealBehavior@@UBE?AV?$BitFlags@$0N@@@XZ`). Its
+whole body is `mov eax,[esp+4] / mov dword ptr [eax],8 / ret 4` — a constant-8
+flag write, i.e. COMDAT-shared by shape, not by semantics. It tells us slot 2
+returns/writes a flags word and nothing about slot 1.
+
+The donor cannot name slot 1 either, and this is now evidence rather than
+assumption: BFME 2's interface declares **one** pure virtual and then inline
+non-virtual command wrappers —
+`inputs/reference/open-bfme-2/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h:120-123`
+(`class AICommandInterface { public: virtual void aiDoCommand(const
+AICommandParms *) = 0; ... }`). BFME 1 grew the interface to three virtuals; the
+donor never had virtual 2 at all, so no donor body for `0x002C1D80` exists and
+the name cannot be proven from source.
+
+Consequence for whoever takes this body: the identity of `0x002C1D80` **is**
+proven (virtual 2 of `AICommandInterface` as BFME 1 extended it, installed by
+`0x002C2430`), but the virtual's *name* is not, so per the identity rule it must
+still ship address-derived (`Rva002C1D80::…`) with this note cited. Reconstruction
+is otherwise well-supported: all 15 callees are rowed, slot 0's source
+(`GiantBirdAIUpdate_aiDoCommand.cpp`) is matched and is the style template, and
+the 1015 B extent contains two inline jump tables at `0x2C213C`/`0x2C2160`.
