@@ -74,7 +74,7 @@ public:
 	virtual LANGameInfo *GetMyGame(void);
 };
 
-extern char g_rva004CAF70_gate;
+char g_rva004CAF70_gate = 0;
 class BfmeAptScreenLanLobby;
 extern BfmeAptScreenLanLobby *g_rva012F4998LanLobby;
 

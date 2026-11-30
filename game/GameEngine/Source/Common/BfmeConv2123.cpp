@@ -80,7 +80,7 @@ extern bool g_bfmeDirtyYH;
 extern int g_bfmeArgAAV;
 extern unsigned char g_bfmeFlagAAV;
 extern void *g_bfmePtrAAV;
-extern unsigned char g_bfmeDoneAAV;
+unsigned char g_bfmeDoneAAV = 0;
 
 void bfmeClearAAV(int a);
 void bfmeAltAAV(void);

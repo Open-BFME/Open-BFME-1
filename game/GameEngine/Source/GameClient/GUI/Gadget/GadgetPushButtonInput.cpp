@@ -124,7 +124,7 @@ struct Rva004BBFC0Keyboard { unsigned int rva00[2]; unsigned int m_modifiers; };
 class Keyboard;
 extern Keyboard *TheKeyboard;
 struct Rva004BBFC0PushButtonData { unsigned char rva00[0x1c]; AsciiString rva1c; unsigned int rva20; int rva24; };
-extern unsigned long rva004BBFC0_lastRepeat;
+unsigned long rva004BBFC0_lastRepeat = 0;
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 enum {
  GWM_LEFT_DOWN=5, GWM_LEFT_UP=6, GWM_LEFT_DRAG=8, GWM_RIGHT_DOWN=13, GWM_RIGHT_UP=14,

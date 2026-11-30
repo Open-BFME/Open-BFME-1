@@ -219,7 +219,7 @@ public:
 // Retail 0x012F415C: use the existing data owner; retain the local pointee view.
 extern class GameWindow *parent;
 extern Bool Rva012F4180;
-extern Int Rva012F4134;
+Int Rva012F4134 = 0;
 extern NameKeyGenerator* TheNameKeyGenerator;
 extern GameInfo* TheGameInfo;
 extern GameSpyStagingRoom* TheGameSpyGame;

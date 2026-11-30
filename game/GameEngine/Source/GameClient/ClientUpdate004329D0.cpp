@@ -235,7 +235,7 @@ class ParticleSystemManager;
 
 class InGameUI;
 extern BfmeOwnVVD *g_bfmeSingletonVVD;
-extern Gen_005B42F0 *g_bfmeInstanceXE;
+Gen_005B42F0 *g_bfmeInstanceXE = 0;
 extern SnowManager *TheSnowManager;
 extern CloudEffectSystem *TheCloudEffectSystem;
 extern CloudSystem *TheCloudSystem;

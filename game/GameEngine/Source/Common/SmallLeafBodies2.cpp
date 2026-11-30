@@ -218,7 +218,7 @@ extern unsigned int g_Va012D71BC;
 // Keep the type incomplete here; write its verified four-byte representation.
 template <int NUMBITS> class BitFlags;
 extern BitFlags<13> DISABLEDMASK_ALL;
-extern unsigned int g_Va012F4020;
+unsigned int g_Va012F4020 = 0;
 extern unsigned int g_Va0111015C;
 extern unsigned int g_Va0112B954;
 extern unsigned int g_Va0112BEB0;

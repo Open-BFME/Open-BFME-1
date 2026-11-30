@@ -7,7 +7,7 @@ public:
 };
 
 extern BfmeItemKA **g_bfmeBegKA;
-extern BfmeItemKA **g_bfmeEndKA;
+BfmeItemKA **g_bfmeEndKA = 0;
 
 void bfmeGoKA(void)
 {

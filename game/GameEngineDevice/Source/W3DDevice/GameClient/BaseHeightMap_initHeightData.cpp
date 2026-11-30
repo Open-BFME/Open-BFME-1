@@ -142,7 +142,7 @@ extern GlobalData *TheWritableGlobalData;
 
 extern "C" char bfmeTagBNH[];
 struct BfmeObjRB;
-extern BfmeObjRB *g_bfmeGlobRB;
+BfmeObjRB *g_bfmeGlobRB = 0;
 extern unsigned Rva012BA6DC;
 extern void Rva009EBAC0(int);
 extern void *bfmeGoEMEb(void *);

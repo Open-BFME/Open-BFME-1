@@ -114,7 +114,7 @@ private:
 	SkirmishPreferences m_prefs;
 };
 
-extern Rva00566EC0Profile *Rva012F4B3CProfile;
+Rva00566EC0Profile *Rva012F4B3CProfile = 0;
 
 static FunctorMethodSingle rawFunctorMethod( unsigned int address )
 {

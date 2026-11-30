@@ -175,7 +175,7 @@ class GameLogic;
 extern GameLogic *TheGameLogic;
 extern ScriptEngine *TheScriptEngine;
 extern int TheCurrentBannerMovie;
-extern unsigned fadeQueueKey;
+unsigned fadeQueueKey = 0;
 extern void __cdecl j_00020194();
 extern void __cdecl j_0000fbb9();
 

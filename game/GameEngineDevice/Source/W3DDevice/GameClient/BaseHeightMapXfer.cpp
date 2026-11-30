@@ -15,7 +15,7 @@ extern void __declspec(noreturn) __stdcall _CxxThrowException(
 	void *object, void *throwInfo);
 
 // Retail 0x01239CE0: ThrowInfo for the xfer version throw (not in dir32_addresses.csv).
-extern int g_01239CE0;
+int g_01239CE0 = 0;
 
 class Xfer
 {

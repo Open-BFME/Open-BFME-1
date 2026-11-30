@@ -162,7 +162,7 @@ int Rva007EB650Shutdown(int);
 void Rva007EB270Shutdown();
 class ServiceHubImpl;
 ServiceHubImpl *createServiceHubImpl(void *,void *,void *,void *,void *,void *);
-extern Rva007E9D70 *g_Rva012F71BC;
+Rva007E9D70 *g_Rva012F71BC = 0;
 extern unsigned char g_bfmeFlagAGA, g_bfmeFlagBGA;
 
 class BuddyThreadClass
