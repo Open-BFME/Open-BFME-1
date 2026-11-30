@@ -113,6 +113,54 @@ def test_a_relocation_to_a_tu_local_cannot_be_placed(tmp_path, monkeypatch):
     assert not ok and "TU-local" in message
 
 
+def literal_object(tmp_path, monkeypatch, rdata=b"\0\0\0\0teamHome\0", pointer=BASE + 0x2004):
+    """A row of {0, &"teamHome"}: our .rdata holds the literal, retail .data the pointer."""
+    img = image_with(rdata=rdata, data=struct.pack("<2I", pointer, 0))
+    compiled(tmp_path, monkeypatch,
+             [(".rdata", 0x40300040, b"teamHome\0", 9, []), (".data", 0xC0300040, bytes(8), 8, [(0, 1)])],
+             [("?t@@3PAUX@@A", 0, 2), ("??_C@_08OGFKLPMO@teamHome?$AA@", 0, 1)],
+             'struct K { unsigned key; const char *name; };\n'
+             'extern const K t[2] = { { 0, "teamHome" } };\n')
+    return img
+
+
+def test_a_string_literal_relocation_is_checked_by_its_content(tmp_path, monkeypatch):
+    # a `??_C@` literal has no ledger address: MSVC names it by its content, so the
+    # object's own bytes for it must be retail's bytes at retail's pointer
+    img = literal_object(tmp_path, monkeypatch)
+    ok, message = verify(img, row("?t@@3PAUX@@A", size="8"), {})
+    assert ok and "1 literal(s) by content" in message
+    ok, message = verify(img, row("?t@@3PAUX@@A", size="8"), {"??_C@_08OGFKLPMO@teamHome?$AA@": {BASE + 0x2004}})
+    assert ok and "literal(s) by content" not in message   # a pinned literal keeps the address check
+
+
+def test_a_string_literal_whose_retail_bytes_differ_is_refused(tmp_path, monkeypatch):
+    # same shape, different literal in retail: the name is the content, so this fails
+    img = literal_object(tmp_path, monkeypatch, rdata=b"\0\0\0\0teamOther")
+    ok, message = verify(img, row("?t@@3PAUX@@A", size="8"), {})
+    assert not ok and "does not hold the 9 byte(s)" in message
+    # a pointer into code cannot hold a literal either
+    img = literal_object(tmp_path, monkeypatch, pointer=BASE + 0x1004)
+    ok, message = verify(img, row("?t@@3PAUX@@A", size="8"), {})
+    assert not ok and "is not data" in message
+
+
+def test_only_a_string_literal_skips_the_ledger_address(tmp_path, monkeypatch):
+    # the same bytes under an ordinary name: no exemption, the ledger must know it
+    img = image_with(rdata=b"\0\0\0\0teamHome\0", data=struct.pack("<2I", BASE + 0x2004, 0))
+    compiled(tmp_path, monkeypatch,
+             [(".rdata", 0x40300040, b"teamHome\0", 9, []), (".data", 0xC0300040, bytes(8), 8, [(0, 1)])],
+             [("?t@@3PAUX@@A", 0, 2), ("?Other@@3PADA", 0, 1)])
+    ok, message = verify(img, row("?t@@3PAUX@@A", size="8"), {"?Other@@3PADA": {BASE + 0x2004}})
+    assert ok
+    ok, message = verify(img, row("?t@@3PAUX@@A", size="8"), {})
+    assert not ok and "no retail address in the ledgers" in message
+    # a literal that IS pinned keeps the ordinary address check
+    img = literal_object(tmp_path, monkeypatch)
+    ok, message = verify(img, row("?t@@3PAUX@@A", size="8"), {"??_C@_08OGFKLPMO@teamHome?$AA@": {BASE + 0x2008}})
+    assert not ok and "retail points at 0x00402004" in message
+
+
 def test_provider_repair_data_mode_names_globals_and_ranks_the_queue(tmp_path):
     import provider_repair
     assert provider_repair.data_identifier("?OurLanguage@@3W4LanguageID@@A") == ("OurLanguage", "OurLanguage")

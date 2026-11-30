@@ -33,6 +33,12 @@ Verification (build.py, per source and in the full gate), per row:
             the ledgers (functions.csv object symbols, data_rows, dir32 names,
             symbols.csv pins read as RVA or VA; an ILT stub counts for its body).
             A relocation to a TU-local symbol cannot be placed and fails.
+            A `??_C@` string literal has no ledger address to hold -- MSVC
+            names it by its content and retail holds only the bytes -- so it is
+            checked the way the function verifier checks the same names: by
+            content, the object's own bytes for the literal against retail's
+            bytes at the address retail's pointer holds. That is the only
+            exemption; every other name still needs a ledger address.
             uninitialised (.bss / COMMON): retail holds zeros over the extent.
             Each symbol is checked alone at its own address: MSVC 7.1 lays a
             TU's zero-filled globals out by name, so no TU-internal order is
@@ -59,6 +65,7 @@ IMAGE_BASE = 0x400000
 DIR32, DIR32NB = 0x0006, 0x0007
 EXTERNAL, STATIC = 2, 3
 UNINIT = 0x80
+LITERAL_PREFIX = "??_C@"  # MSVC string-literal COMDAT: named by its content, not by an address
 SOURCE_SUFFIXES = (".c", ".cpp")
 
 
@@ -497,6 +504,37 @@ class Resolver:
         return self.homes.get(name, set())
 
 
+def string_literal(sections, target, img, actual):
+    """(verdict, text) for a relocation to a `??_C@` string literal.
+
+    `verdict` is None when the target is not a literal at all (an ordinary name
+    that still needs a ledger address), True when the object's own bytes for the
+    literal ARE retail's bytes at the address retail's pointer holds, False with
+    the reason otherwise. MSVC names a string-literal COMDAT by its content
+    (`??_C@_08OGFKLPMO@teamHome?$AA@`), so the name itself cannot be wrong while
+    the bytes match -- but nothing else is exempt: the check runs only for a
+    `??_C@` target, and only against bytes, never against an assumed address.
+    """
+    if not target["name"].startswith(LITERAL_PREFIX):
+        return None, ""
+    section = sections[target["section"] - 1] if target["section"] > 0 else None
+    if section is None or section["body"] is None:
+        return False, f"{target['name']} is uninitialised"
+    body = section["body"][target["value"]:]
+    nul = body.find(b"\0")
+    if nul < 0:
+        return False, f"{target['name']} is not a NUL-terminated literal"
+    literal = bytes(body[:nul + 1])
+    if any(target["value"] <= w < target["value"] + len(literal) for w, _, _ in section["relocs"]):
+        return False, f"{target['name']} carries a relocation"
+    if not img.is_data(actual):
+        return False, f"retail 0x{actual:08X} is not data, so it cannot hold {target['name']}"
+    if img.read(actual, len(literal)) != literal:
+        return False, (f"retail 0x{actual:08X} does not hold the {len(literal)} byte(s) of "
+                       f"{target['name']}")
+    return True, f"{target['name']} is retail's literal at 0x{actual:08X}"
+
+
 def verify_row(row, img, resolve, compile=True, sizer=compiled_size):
     """(ok, message) for one data row against its source's current object."""
     build, rl = _tools()
@@ -541,6 +579,7 @@ def verify_row(row, img, resolve, compile=True, sizer=compiled_size):
     if bytes(masked) != retail:
         diff = next(i for i in range(size) if masked[i] != retail[i])
         return False, f"initializer differs from retail at +{diff:#x}"
+    literals = 0
     for w, index, kind in relocs:
         target = symbols.get(index)
         site = va + w - lo
@@ -550,17 +589,24 @@ def verify_row(row, img, resolve, compile=True, sizer=compiled_size):
         if target["storage"] != EXTERNAL:
             return False, f"+{w - lo:#x}: relocation to TU-local {target['name']} cannot be placed"
         addend = struct.unpack_from("<i", sec["body"], w)[0]
+        actual = value if kind == DIR32 else value + IMAGE_BASE
         want = {(home + addend - (IMAGE_BASE if kind == DIR32NB else 0)) & 0xFFFFFFFF
                 for home in resolve(target["name"])}
         if not want:
-            return False, f"+{w - lo:#x}: {target['name']} has no retail address in the ledgers"
-        actual = value if kind == DIR32 else value + IMAGE_BASE
+            verdict, why = string_literal(sections, target, img, actual)
+            if verdict is None:
+                return False, f"+{w - lo:#x}: {target['name']} has no retail address in the ledgers"
+            if not verdict:
+                return False, f"+{w - lo:#x} (0x{site:08X}): {why}"
+            literals += 1
+            continue
         head = img.read(actual, 5) if img.section(actual) == ".text" else None
         stub = (actual + 5 + struct.unpack_from("<i", head, 1)[0]) & 0xFFFFFFFF if head and head[0] == 0xE9 else None
         if value not in want and stub not in want:
             return False, (f"+{w - lo:#x} (0x{site:08X}): retail points at 0x{value:08X}, "
                            f"{target['name']}+{addend:#x} is " + ", ".join(f"0x{x:08X}" for x in sorted(want)))
-    return True, f"{size} B at 0x{va:08X} equal to retail, {len(relocs)} relocation(s) on target ({why})"
+    return True, (f"{size} B at 0x{va:08X} equal to retail, {len(relocs)} relocation(s) on target "
+                  f"({why})" + (f", {literals} literal(s) by content" if literals else ""))
 
 
 def verify(rows=None, sources=None, compile=True, log=print):
