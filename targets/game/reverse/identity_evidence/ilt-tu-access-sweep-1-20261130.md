@@ -57,3 +57,62 @@ The remaining `tu-access` groups need one of: (a) a `friend` line added beside
 the protected destructor for the `UAE -> MAE` direction, (b) a caller-view edit
 that keeps the member public where a re-identified interface class calls it, or
 (c) a matching data-row rename. Nothing here justifies a shared-header change.
+
+## Batch 2: the >12-naming-file route, and three walls worth not re-deriving
+
+Batch 1 covered every group the tool's own `apply --kind tu-access` prechecks
+accept. Batch 2 drove the same writers (`rewrite_ledger`, `tombstone`,
+`relabel`, `build`) for the groups that exceed the tool's twelve-naming-file cap
+or whose defining TU has no class body, per AGENTS' ">12 naming files" note.
+
+Landed this way (each: view moves to retail's access, row plus its pins renamed
+in place, gate over every naming file):
+
+  MapTransferLoadScreen 0x004912C0 + pins 0x00034081 0x0000F538   (12 files)
+  LoadScreen            0x00491060 + pins 0x0004634E 0x0003A571   (13 files)
+  LocomotorTemplate     0x001B60B0 + pins 0x0003296B 0x0000F9AC   (18 files)
+  NetCommandList        0x00673550                                 (18 files)
+  BuildListInfo         0x00194320 0x00195550                      (24 files)
+  AIAttackState         0x0017CA40 0x001840E0                      (21 files)
+
+`LoadScreen.cpp`, `Locomotor.cpp`, `NetCommandList.cpp` and friends define the
+destructor *without* a class body (the spelling comes from a header those TUs
+include). They need no edit; the gate proves the header already spells the
+member retail's way. Only a file whose own class body declares the member is
+edited.
+
+### Wall: caller-decided bodies outrank the ILT table
+
+`??1DozerAIUpdate@@UAE@XZ` (0x002B6640) and `??1BattlePlanUpdate@@UAE@XZ`
+(0x00285650) are listed in
+`targets/game/reverse/identity_evidence/caller-decided-1.md`: exactly one
+matched C++ caller reaches each body and names the *public* spelling, and the
+protected spelling is retired (0x002B6640 is also tombstoned in
+`deleted_rows.csv`). The oracle CONFIRMS `@@MAE` there, so the two levers
+disagree and the caller wins. Moving the view to `protected:` compiles and the
+four rows byte-match 6/6, but `check_csv` refuses the resurrected tombstone, and
+the caller evidence says the rename is wrong anyway. Both families were
+reverted; `re_attempts.log` records `blocker=caller-decided-access-digit`.
+**Check `caller-decided-1.md` and `deleted_rows.csv` for the row RVA and the
+new name before renaming any access digit.**
+
+### Wall: Contain-bases and other big destructors keep their public spelling
+
+`GarrisonContain` (0x0021D9C0/0x0021E310) and `HordeContain`
+(0x0023EF90/0x002408B0) compile under `protected:` but then fail their own byte
+rows (2/959 and 1/87). Their callers name `@@UAE`, so the same rule applies
+without needing the identity file: the body shape, not the access digit, is
+what the row proves. `blocker=dtor-body-shape`.
+
+### Wall: a cleanup funclet follows the class view
+
+`PeerThreadClass::packStatKey` (0x00647CD0, QAE->AAE) compiles, and the row's
+own bytes match, but the TU's cleanup funclet `?Rva00C42038Cleanup@@YAXXZ` goes
+red: the funclet's bytes change with the class view, so the commit needs a
+funclet-row repair (and a pin) in the same change. `blocker=funclet-cleanup-shape`.
+
+### Wall: the oracle's own clash test
+
+`InactiveBody` (0x00213E10) is refused before any edit: renaming
+`??_GInactiveBody@@MAEPAXI@Z` contradicts a sibling row at 0x001CEFC0
+(`blocker=oracle-clash`).
