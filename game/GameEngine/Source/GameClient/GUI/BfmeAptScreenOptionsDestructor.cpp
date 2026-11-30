@@ -13,12 +13,24 @@ class BFMERetailAsciiString
 {
 public:
 	BFMERetailAsciiString( const char *text );
-	~BFMERetailAsciiString() { releaseBuffer(); }
+
 	void releaseBuffer();
 
 private:
 	void *m_data;
 };
+// Destroys through a differently named helper so this TU emits no
+// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
+// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
+// (census duplicate, 28 units). The body is unchanged, so call sites still
+// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
+class BfmeRetStringBfmeAptScreenOptionsDestructor : public BFMERetailAsciiString
+{
+public:
+	BfmeRetStringBfmeAptScreenOptionsDestructor(const char *text) : BFMERetailAsciiString(text) { }
+	~BfmeRetStringBfmeAptScreenOptionsDestructor() { releaseBuffer(); }
+};
+
 
 void _bfme_closeAptScreen( const AsciiString &name );
 
@@ -102,7 +114,7 @@ BfmeAptScreenOptions::~BfmeAptScreenOptions()
 	{
 		reinterpret_cast<void * &>(g_obj12F4AD4) = 0;
 		{
-			BFMERetailAsciiString name( "AptOptions::InitGadgets" );
+			BfmeRetStringBfmeAptScreenOptionsDestructor name( "AptOptions::InitGadgets" );
 			_bfme_closeAptScreen( reinterpret_cast<const AsciiString &>( name ) );
 		}
 

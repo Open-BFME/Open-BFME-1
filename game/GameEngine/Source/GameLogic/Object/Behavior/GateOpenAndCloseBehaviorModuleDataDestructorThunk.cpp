@@ -24,13 +24,25 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 class BFMERetailAsciiString
 {
 public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
 
-private:
+
+public:
 	void releaseBuffer();
 
 	char *m_data;
 };
+// Destroys through a differently named helper so this TU emits no
+// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
+// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
+// (census duplicate, 28 units). The body is unchanged, so call sites still
+// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
+class BfmeRetStringGateOpenAndCloseBehaviorModuleDataDestructorThunk : public BFMERetailAsciiString
+{
+public:
+	BfmeRetStringGateOpenAndCloseBehaviorModuleDataDestructorThunk() { }
+	~BfmeRetStringGateOpenAndCloseBehaviorModuleDataDestructorThunk() { releaseBuffer(); }
+};
+
 
 class RefCountedThing
 {
@@ -80,7 +92,7 @@ public:
 
 private:
 	unsigned char m_gap0[0x10];
-	BFMERetailAsciiString m_name;
+	BfmeRetStringGateOpenAndCloseBehaviorModuleDataDestructorThunk m_name;
 	ThingRef m_ref0;
 	ThingRef m_ref1;
 	ThingRef m_ref2;

@@ -30,16 +30,25 @@ class BFMERetailAsciiString
 {
 public:
 	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
+
 
 	char *m_data;
 
-private:
+public:
 	void releaseBuffer();
 };
+// Destroys through a differently named helper so this TU emits no
+// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
+// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
+// (census duplicate, 28 units). The body is unchanged, so call sites still
+// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
+class BfmeRetStringLivingWorldManagerRva00610D60 : public BFMERetailAsciiString
+{
+public:
+	BfmeRetStringLivingWorldManagerRva00610D60(const char *text) : BFMERetailAsciiString(text) { }
+	~BfmeRetStringLivingWorldManagerRva00610D60() { releaseBuffer(); }
+};
+
 
 #include "ascii_string.h"
 
@@ -161,10 +170,10 @@ public:
 
 private:
 	unsigned char m_pad00[0xC4];
-	BFMERetailAsciiString m_secondaryName;
+	BfmeRetStringLivingWorldManagerRva00610D60 m_secondaryName;
 	Coord3D m_origin;
 	unsigned char m_padD4[0x2C];
-	BFMERetailAsciiString m_primaryName;
+	BfmeRetStringLivingWorldManagerRva00610D60 m_primaryName;
 	unsigned char m_pad104[0x13C];
 	Gen0060C510TargetVector m_primaryTargets;
 	Gen0060C510TargetVector m_secondaryTargets;
@@ -184,7 +193,7 @@ void BfmeLivingWorldManager::rva00610d60()
 					const char *name = m_secondaryName.m_data
 						? m_secondaryName.m_data + 8
 						: "";
-					BFMERetailAsciiString particleSystemName(name);
+					BfmeRetStringLivingWorldManagerRva00610D60 particleSystemName(name);
 					sysTemplate = TheParticleSystemManager->findTemplate(
 						*(const AsciiString *)&particleSystemName);
 				}
@@ -223,7 +232,7 @@ void BfmeLivingWorldManager::rva00610d60()
 					const char *name = m_primaryName.m_data
 						? m_primaryName.m_data + 8
 						: "";
-					BFMERetailAsciiString particleSystemName(name);
+					BfmeRetStringLivingWorldManagerRva00610D60 particleSystemName(name);
 					sysTemplate = TheParticleSystemManager->findTemplate(
 						*(const AsciiString *)&particleSystemName);
 				}

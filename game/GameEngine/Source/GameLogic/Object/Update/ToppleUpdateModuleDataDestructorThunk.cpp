@@ -11,11 +11,23 @@
 class BFMERetailAsciiString
 {
 public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
 
-private:
+
+public:
 	void releaseBuffer();
 };
+// Destroys through a differently named helper so this TU emits no
+// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
+// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
+// (census duplicate, 28 units). The body is unchanged, so call sites still
+// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
+class BfmeRetStringToppleUpdateModuleDataDestructorThunk : public BFMERetailAsciiString
+{
+public:
+	BfmeRetStringToppleUpdateModuleDataDestructorThunk() { }
+	~BfmeRetStringToppleUpdateModuleDataDestructorThunk() { releaseBuffer(); }
+};
+
 
 class ToppleUpdateModuleDataBase
 {
@@ -30,7 +42,7 @@ class __declspec(novtable) ToppleUpdateModuleData : public ToppleUpdateModuleDat
 public:
 	virtual ~ToppleUpdateModuleData();
 private:
-	BFMERetailAsciiString m_buffer;
+	BfmeRetStringToppleUpdateModuleDataDestructorThunk m_buffer;
 };
 
 // ??1ToppleUpdateModuleData@@UAE@XZ

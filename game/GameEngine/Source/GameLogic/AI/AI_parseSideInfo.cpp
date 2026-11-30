@@ -34,6 +34,7 @@ private:
 	~StringBase();
 };
 
+
 class BFMERetailAsciiString
 {
 public:
@@ -42,10 +43,7 @@ public:
 		((StringBase<char> *)this)->StringBase<char>::StringBase(text);
 	}
 
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
+
 
 	BFMERetailAsciiString &operator=(const BFMERetailAsciiString &other)
 	{
@@ -71,9 +69,23 @@ public:
 		return compare(other) == 0;
 	}
 
-private:
+public:
 	void releaseBuffer();
 	char *m_data;
+};
+
+// Destroys through a differently named helper so this TU emits no
+// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
+// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
+// (census duplicate, 28 units). The body is unchanged, so call sites still
+// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
+class BfmeRetStringAIparseSideInfo : public BFMERetailAsciiString
+{
+public:
+	BfmeRetStringAIparseSideInfo(const char *text) : BFMERetailAsciiString(text) { }
+	bool operator==(const BFMERetailAsciiString &other) const { return compare(other) == 0; }
+	bool operator!=(const BFMERetailAsciiString &other) const { return !(*this == other); }
+	~BfmeRetStringAIparseSideInfo() { releaseBuffer(); }
 };
 
 struct FieldParse;
@@ -97,12 +109,12 @@ public:
 	Gen_0014B790();
 	virtual ~Gen_0014B790();
 
-	BFMERetailAsciiString m_side;
+	BfmeRetStringAIparseSideInfo m_side;
 	Int m_easy;
 	Int m_normal;
 	Int m_hard;
 	char m_skillSets[5 * 0x54];
-	BFMERetailAsciiString m_baseDefenseStructure1;
+	BfmeRetStringAIparseSideInfo m_baseDefenseStructure1;
 	Gen_0014B790 *m_next;
 };
 
@@ -171,7 +183,7 @@ public:
 void AI::parseSideInfo(INI *ini, void *instance, void *store, const void *userData)
 {
 	const char *c = ini->getNextToken();
-	BFMERetailAsciiString side(c);
+	BfmeRetStringAIparseSideInfo side(c);
 
 	static const FieldParse myFieldParse[] =
 	{

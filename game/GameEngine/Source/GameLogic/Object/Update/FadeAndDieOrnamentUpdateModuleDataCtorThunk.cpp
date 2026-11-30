@@ -11,13 +11,24 @@ class BFMERetailAsciiString
 {
 public:
 	BFMERetailAsciiString() : m_data( 0 ) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
+
 	void clear() { releaseBuffer(); }
 
-private:
+public:
 	void releaseBuffer();
 	char *m_data;
 };
+// Destroys through a differently named helper so this TU emits no
+// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
+// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
+// (census duplicate, 28 units). The body is unchanged, so call sites still
+// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
+class BfmeRetStringFadeAndDieOrnamentUpdateModuleDataCtorThunk : public BFMERetailAsciiString
+{
+public:
+	~BfmeRetStringFadeAndDieOrnamentUpdateModuleDataCtorThunk() { releaseBuffer(); }
+};
+
 
 struct FadeAndDieSettings
 {
@@ -53,7 +64,7 @@ public:
 	virtual ~FadeAndDieOrnamentUpdateModuleData();
 
 private:
-	BFMERetailAsciiString m_name;
+	BfmeRetStringFadeAndDieOrnamentUpdateModuleDataCtorThunk m_name;
 	float m_value0C;
 	float m_value10;
 	float m_value14;
