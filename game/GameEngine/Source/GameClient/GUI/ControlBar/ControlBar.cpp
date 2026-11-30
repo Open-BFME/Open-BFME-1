@@ -2589,19 +2589,8 @@ void ControlBar::setCommandBarBorder( GameWindow *button, CommandButtonMappedBor
 // Retail ControlBar::setControlCommand is implemented in ControlBar_setControlCommand_GameWindow.cpp.
 
 //-------------------------------------------------------------------------------------------------
-// ?cacheButtonImage@CommandButton@@QAEXXZ present-unmatched
-void CommandButton::cacheButtonImage()
-{
-	if (!TheMappedImageCollection) {
-		return;
-	}
-	if( m_buttonImageName.isNotEmpty() )
-	{
-		m_buttonImage = TheMappedImageCollection->findImageByName( m_buttonImageName );
-		DEBUG_ASSERTCRASH( m_buttonImage, ("CommandButton: %s is looking for button image %s but can't find it. Skipping...", m_name.str(), m_buttonImageName.str() ) );
-		m_buttonImageName.clear();	// we're done with this, so nuke it
-	}
-}
+// The retail body is owned by game/GameEngine/Source/GameClient/GUI/ControlBar/CommandButton_cacheButtonImageVector.cpp.
+// Single-identity split; the standalone TU reproduces retail (0x0049C3F0).
 
 //-------------------------------------------------------------------------------------------------
 /** post process step, after all commands and command sets are loaded */

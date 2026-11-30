@@ -72,11 +72,8 @@ Bool LANGameSlot::isUser( UnicodeString userName )
 	return (m_state == SLOT_PLAYER && !userName.compareNoCase(getName()));
 }
 
-// ?isLocalPlayer@LANGameSlot@@QBE_NXZ present-unmatched
-Bool LANGameSlot::isLocalPlayer( void ) const
-{
-	return isHuman() && TheLAN && TheLAN->GetLocalIP() == getIP();
-}
+// The retail body is owned by game/GameEngine/Source/GameNetwork/LANGameInfoBodies.cpp.
+// Single-identity split; the merged TU reproduces retail (0x0068D340).
 
 // LANGameInfo ----------------------------------------
 
@@ -184,20 +181,8 @@ void LANGameInfo::setSeed( Int seed )
 	GameInfo::setSeed(seed);
 }
 
-// ?resetAccepted@LANGameInfo@@UAEXXZ present-unmatched
-void LANGameInfo::resetAccepted( void )
-{
-	if (TheLAN)
-	{
-		TheLAN->ResetGameStartTimer();
-		if (TheLAN->GetMyGame() == this && TheLAN->AmIHost())
-			LANEnableStartButton(true);
-	}
-	for(int i = 0; i< MAX_SLOTS; i++)
-	{
-		m_LANSlot[i].unAccept();
-	}
-}
+// The retail body is owned by game/GameEngine/Source/GameNetwork/LANGameInfoBodies.cpp.
+// Single-identity split; the merged TU reproduces retail (0x0068D490).
 // Misc game-related functionality --------------------
 
 

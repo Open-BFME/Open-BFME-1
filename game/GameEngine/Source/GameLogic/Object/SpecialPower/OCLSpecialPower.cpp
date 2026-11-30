@@ -235,21 +235,8 @@ void OCLSpecialPower::doSpecialPowerAtLocation( const Coord3D *loc, Real angle, 
 // OCLSpecialPowerDoSpecialPowerAtObject.cpp.
 
 // ------------------------------------------------------------------------------------------------
-// ?doSpecialPower@OCLSpecialPower@@UAEXI@Z present-unmatched
-void OCLSpecialPower::doSpecialPower( UnsignedInt commandOptions )
-{
-	if (getObject()->isDisabled())
-		return;
-
-	Coord3D creationCoord;
-	creationCoord.set( getObject()->getPosition() );
-	
-	// call the base class action cause we are *EXTENDING* functionality
-	SpecialPowerModule::doSpecialPowerAtLocation( &creationCoord, INVALID_ANGLE, commandOptions );
-
-	const ObjectCreationList* ocl = findOCL();
-	ObjectCreationList::create( ocl, getObject(), &creationCoord, &creationCoord, false );
-}
+// The retail body is owned by game/GameEngine/Source/GameLogic/Object/SpecialPower/OCLSpecialPowerDoSpecialPower.cpp.
+// Single-identity split; the standalone TU reproduces retail (0x00262DA0).
 
 // ------------------------------------------------------------------------------------------------
 // ?getReferenceThingTemplate@OCLSpecialPower@@UBEPBVThingTemplate@@XZ present-unmatched
