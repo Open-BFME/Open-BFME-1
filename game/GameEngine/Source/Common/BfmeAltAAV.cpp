@@ -133,7 +133,7 @@ struct Rva006C9270GlobalData
 
 class GlobalData;								///< retail pointee at 0x012ED5C8
 extern GlobalData *TheWritableGlobalData;		///< retail [0x012ED5C8]
-extern void *g_bfmePtrAAV;
+void *g_bfmePtrAAV = 0;
 
 #define LANAPI_SLOT(n) virtual void bfmeSlot##n(void);
 

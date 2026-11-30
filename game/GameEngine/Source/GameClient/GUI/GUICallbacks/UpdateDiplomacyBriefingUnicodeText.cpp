@@ -133,7 +133,7 @@ Int GadgetListBoxAddEntryText(GameWindow *listbox, UnicodeString text,
 
 typedef _STL::list<UnicodeString> BriefingList;
 class BfmeGlobLF;
-extern BfmeGlobLF *g_bfmeGlobLF;
+BfmeGlobLF *g_bfmeGlobLF = 0;
 #define theWindow ((GameWindow *)g_bfmeGlobLF)
 BriefingList Rva00EF3884BriefingList;
 #define theBriefingList Rva00EF3884BriefingList

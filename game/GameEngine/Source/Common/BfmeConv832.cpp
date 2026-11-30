@@ -10,7 +10,7 @@ public:
 	virtual void vfn4(int zero);
 	virtual void vfn5();
 };
-extern BfmeMgr418 *g_mgr12F4184;
+BfmeMgr418 *g_mgr12F4184 = 0;
 
 void bfmeRunMgr418_6D0()
 {

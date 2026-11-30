@@ -185,10 +185,12 @@ extern GameTextInterface *TheGameText;
 extern PlayerTemplateStore *ThePlayerTemplateStore;
 
 extern void *gameInfoWindowLayout;
-extern GameWindow *gameInfoWindowParent;
-extern GameWindow *gameInfoWindowStaticTextGameName;
-extern GameWindow *gameInfoWindowStaticTextMapName;
-extern GameWindow *gameInfoWindowListBoxPlayers;
+// Retail's .data holds four zero-filled GameWindow* cells here; this unit owns
+// them (0x012F3A58/5C/60/64) so the readers below stop being unresolved.
+GameWindow *gameInfoWindowParent = 0;
+GameWindow *gameInfoWindowStaticTextGameName = 0;
+GameWindow *gameInfoWindowStaticTextMapName = 0;
+GameWindow *gameInfoWindowListBoxPlayers = 0;
 extern const Image *gameInfoWindowRandomIcon;
 extern const Image *gameInfoWindowObserverIcon;
 

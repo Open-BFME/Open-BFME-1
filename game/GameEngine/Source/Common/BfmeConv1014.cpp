@@ -53,7 +53,7 @@ public:
 	virtual void bfmeStop1014();
 };
 
-extern BfmeE1014 *g_bfmeE1014;
+BfmeE1014 *g_bfmeE1014 = 0;
 
 void bfmeGo1014E(void)
 {
