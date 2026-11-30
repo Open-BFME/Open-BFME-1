@@ -81,7 +81,16 @@ public:
 	static void parseBool( INI *ini, void *instance, void *store, const void *userData );
 	static void parseVelocityReal( INI *ini, void *instance, void *store, const void *userData );
 	static void parseDurationUnsignedInt( INI *ini, void *instance, void *store, const void *userData );
+	static void parseAsciiString( INI *ini, void *instance, void *store, const void *userData );
+	static void parseCoord3D( INI *ini, void *instance, void *store, const void *userData );
 };
+
+// Upstream object-filter parser: a free __cdecl callback with the same four
+// arguments, already in the ledger as ?iniParseObjectFilter@@YAXPAVINI@@PAX1PBX@Z
+// at 0x00439865 (retail's own spelling of the name, taken from the ledger), so
+// it is declared by its decorated name rather than re-derived here.
+extern "C" void __identifier( "?iniParseObjectFilter@@YAXPAVINI@@PAX1PBX@Z" )
+	( INI *, void *, void *, const void * );
 
 const FieldParse *q4BaseFields002DEEB0();
 
@@ -115,5 +124,59 @@ const FieldParse q4Fields002DD2B0[] =
 	{ "InvertShockWave", INI::parseBool, 0, 0x74 },
 	{ "FlipDirection", INI::parseBool, 0, 0x75 },
 	{ "HeroResist", INI::parseReal, 0, 0x78 },
+	{ 0, 0, 0, 0 }
+};
+
+// The four tables below are the ones the four callbacks above only
+// forward-declared. Each is retail's own entry list read out of .rdata: token
+// VA, decorated parser, userData 0, field offset, closed by the all-zero
+// 16-byte FieldParse. The parser spellings are the ledger's, and every slot
+// offset is the one retail stores. Their literals are each unique in the image
+// (one standalone occurrence), and each one sits at the exact VA the slot holds
+// -- see targets/game/reverse/identity_evidence/010CEC08-q4Fields-tables.md.
+
+// Retail .rdata VA 0x010CEC08 (128 B), the table Rva002DC830 adds: seven
+// entries plus a zero terminator. The two OnEffect switches are adjacent bool
+// bytes (0x58, 0x59) after the shared base block the callback prepends, and
+// the five ShockWave fields run 0x5C..0x6C as reals -- note that this table
+// parses them all through ?parseReal@INI@@SAXPAV1@PAX1PBX@Z (ILT 0x00C52B20),
+// not through the parseVelocityReal ILT the sibling 0x010CEE68 table uses.
+const FieldParse q4Fields002DC830[] =
+{
+	{ "ContainTargetOnEffect", INI::parseBool, 0, 0x58 },
+	{ "ImpactTargetOnEffect", INI::parseBool, 0, 0x59 },
+	{ "ShockWaveAmount", INI::parseReal, 0, 0x5C },
+	{ "ShockWaveRadius", INI::parseReal, 0, 0x60 },
+	{ "ShockWaveTaperOff", INI::parseReal, 0, 0x64 },
+	{ "ShockWaveSpeed", INI::parseReal, 0, 0x68 },
+	{ "ShockWaveZMult", INI::parseReal, 0, 0x6C },
+	{ 0, 0, 0, 0 }
+};
+
+// Retail .rdata VA 0x010CF0C8 (48 B), the table Rva002DE280 adds: two
+// AsciiString template names at 0x60 and 0x64, plus the zero terminator.
+const FieldParse q4Fields002DE280[] =
+{
+	{ "WarheadTemplateName", INI::parseAsciiString, 0, 0x60 },
+	{ "ProjectileTemplateName", INI::parseAsciiString, 0, 0x64 },
+	{ 0, 0, 0, 0 }
+};
+
+// Retail .rdata VA 0x010CF178 (64 B), the table Rva002DE890 adds: an object
+// filter through the free iniParseObjectFilter callback (0x00439865), the
+// spawned object's name and its Coord3D spawn offset, plus the zero terminator.
+const FieldParse q4Fields002DE890[] =
+{
+	{ "ObjectTargetFilter", __identifier( "?iniParseObjectFilter@@YAXPAVINI@@PAX1PBX@Z" ), 0, 0x58 },
+	{ "SpawnedObjectName", INI::parseAsciiString, 0, 0x5C },
+	{ "SpawnOffset", INI::parseCoord3D, 0, 0x60 },
+	{ 0, 0, 0, 0 }
+};
+
+// Retail .rdata VA 0x010CF35C (32 B), the table Rva002DF520 adds: a single
+// AsciiString key at 0x5C plus the zero terminator.
+const FieldParse q4Fields002DF520[] =
+{
+	{ "WeaponOCLName", INI::parseAsciiString, 0, 0x5C },
 	{ 0, 0, 0, 0 }
 };
