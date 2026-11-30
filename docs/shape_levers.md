@@ -4398,3 +4398,23 @@ Measured on 11 TUs in the `??1AsciiString` definer set (census bae96e9c26), e.g.
 units: none of the 95 wrong definers puts `campaignmanagerascii` ahead of
 `zhcanonascii`; the 29 units that do compile against the vendored Zero Hour
 standalone `AsciiString` are a separate case.
+
+### VC7.1: `/Ob0` also moves `??1AsciiString`'s jmp target (2026-12-01)
+
+Symptom, same as the entry above (object_facts digest 962200cd5d8e for
+`??1AsciiString@@QAE@XZ`, retail 0x0005EE90), but the TU already includes the
+canonical `game/Libraries/Source/WWVegas/WWLib/ascii_string.h` -- so the header
+is not the cause. A `/Ob0` on the `// cl:` line is: with inlining off, MSVC emits
+the empty inline `~AsciiString() {}` as `jmp ??1?$StringBase@D@@AAE@XZ` and emits
+the base destructor body separately, where retail (built with inlining on) folds
+both onto `jmp ?releaseBuffer@?$StringBase@D@@AAEXXZ`.
+
+Lever: drop `/Ob0` (it is not what fixes these two bodies -- they are
+constructors and free functions that do not depend on inlining). Measured on
+`game/GameEngine/Source/Common/Rva00770E70Ctor.cpp`,
+`Rva002D8590Ctor.cpp` and `Gen002EADF0Forward.cpp`: `./build.sh` Functions OK
+1/1, 2/2 and 1/1 respectively both before and after, and object_facts takes
+`??1AsciiString` and `??1?$StringBase@D@@` from wrong to retail in all three.
+Do not drop `/Ob0` blindly: it is often on the `// cl:` line because a specific
+body's shape needs it, so re-run the scoped gate on the TU and re-check the
+copy's verdict.

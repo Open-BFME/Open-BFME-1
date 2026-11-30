@@ -1,6 +1,6 @@
 // Retail 0x002EADF0 forwards to the S4 pop specialization. The 12-byte
 // tail facade and StringBase access match the existing canonical owners.
-// cl: /O2 /Ob0 /DNDEBUG /MD /EHsc
+// cl: /O2 /DNDEBUG /MD /EHsc
 
 struct BfmeSortTailElement12;
 

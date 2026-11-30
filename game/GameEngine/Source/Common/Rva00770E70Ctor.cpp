@@ -1,4 +1,4 @@
-// cl: /O2 /Ob0 /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /O2 /Igame/Libraries/Source/WWVegas/WWLib
 
 #include "ascii_string.h"
 

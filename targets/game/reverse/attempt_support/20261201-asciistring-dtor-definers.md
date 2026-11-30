@@ -131,6 +131,16 @@ So this group stays blocked behind "the vendored Zero Hour AsciiString is what
 those rows were matched against"; fixing their dtor copy needs the rows re-derived
 against the canonical class first, not an include edit.
 
+### Cause 3 (3 units): `/Ob0` on the `// cl:` line
+
+`Rva00770E70Ctor.cpp`, `Rva002D8590Ctor.cpp` and `Gen002EADF0Forward.cpp` already
+compile the canonical header; their `??1AsciiString` is `jmp ??1?$StringBase@D@@`
+only because `/Ob0` disables the inlining that folds both destructors onto
+`jmp releaseBuffer`. Dropping `/Ob0` leaves every row byte-identical
+(Functions OK) and turns both copies retail. Recorded as a shape lever; the
+other 8 units that still show the 962200cd5d8e digest use a class view with no
+out-of-line `~StringBase();` at all and need their own inspection.
+
 ## Negative results, do not repeat
 
 - The lane brief's premise -- "the `// cl:` line lists campaignmanagerascii

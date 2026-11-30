@@ -7,8 +7,8 @@ template <class Type> class StringBase
 private:
 	StringBase() : m_data( 0 ) {}
 	StringBase( const Type *text );
-	~StringBase();
-
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 	void *m_data;
 };
 
