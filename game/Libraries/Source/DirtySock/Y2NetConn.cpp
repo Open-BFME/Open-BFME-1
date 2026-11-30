@@ -6,10 +6,11 @@
 // this directory carries.
 //
 // The three module words it reports are address-derived; nothing names them but
-// the selectors they answer.
-extern int g_Rva0130A590State;   // 'open'
-extern int g_Rva0130A594Conn;    // 'conn'
-extern int g_Rva0130A598Online;  // 'onln'
+// the selectors they answer. Retail owns each as a zero dword, so the unit
+// defines them.
+int g_Rva0130A590State = 0;		// retail 0x0130A590, 'open'
+int g_Rva0130A594Conn = 0;		// retail 0x0130A594, 'conn'
+int g_Rva0130A598Online = 0;		// retail 0x0130A598, 'onln'
 
 int  Rva007FE780Printf( const char *format, ... );    // 0x007FE780
 int  Rva007FDEE0( void );                             // 0x007FDEE0
@@ -34,7 +35,7 @@ struct IdleHandlerSlot
 extern IdleHandlerSlot g_Rva0130A7B0Idle[ 16 ];
 
 // The tick the pump at 0x007F8C90 will next run at.
-extern unsigned int g_Rva0130A850Next;
+unsigned int g_Rva0130A850Next = 0;		// retail 0x0130A850
 
 unsigned int Rva007FEA00Tick( void );                 // 0x007FEA00
 

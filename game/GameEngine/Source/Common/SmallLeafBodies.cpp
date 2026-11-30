@@ -51,19 +51,19 @@ void *Rva004581C0Address::address()
 // mov byte ptr [<address>],<imm8> / ret -- a fixed byte written to a .data
 // global with no arguments at all.  Two members write the same global.
 extern unsigned char g_Va012D6DFC;
-extern unsigned char g_Va012EF1DC;
+unsigned char g_Va012EF1DC = 0;		// retail 0x012EF1DC
 // Retail 0x012F13FC: use the existing data owner; retain the local pointee view.
 extern bool g_bfmeDirtyCU;
 extern unsigned char g_Va012F1B23;
-extern unsigned char g_Va012F4125;
-extern unsigned char g_Va012F4126;
+unsigned char g_Va012F4125 = 0;		// retail 0x012F4125
+unsigned char g_Va012F4126 = 0;		// retail 0x012F4126
 extern unsigned char g_guiFxLoaded;
 extern volatile bool reOpenPlayerInfoFlag;
 extern unsigned char g_Va0130E9F8;
 // 0x0130E9F9, the memory pool's neighbouring flag byte (memorypool_allocator.cpp).
 extern unsigned char g_rva0130E9F9;
 extern char g_rva00061DE0;
-extern unsigned char g_Va0134CB4D;
+unsigned char g_Va0134CB4D = 0;		// retail 0x0134CB4D
 
 void Rva00061BE0SetFlag( void )
 {
@@ -297,13 +297,13 @@ BFME_SMALL_BACK_CHAIN_BYTE( Rva002C8520BackChain, 0x340, 0x80 )
 
 // mov al,[esp+4] / mov [<address>],al / ret -- one byte argument stored to a
 // .data global, caller cleanup.
-extern unsigned char g_Va012D6D84;
+unsigned char g_Va012D6D84 = 1;		// retail 0x012D6D84
 // Retail 0x012D6DA8: use the existing data owner; retain the local pointee view.
 extern bool g_flag12D6DA8;
 // Retail 0x012ED611: use the existing data owner; retain the local pointee view.
 extern bool TheBfmeOverrideCopyInProgress;
-extern unsigned char g_Va0133F42B;
-extern unsigned char g_Va0133F42D;
+unsigned char g_Va0133F42B = 0;		// retail 0x0133F42B
+unsigned char g_Va0133F42D = 0;		// retail 0x0133F42D
 
 void Rva00060840StoreFlag( unsigned char value )
 {
