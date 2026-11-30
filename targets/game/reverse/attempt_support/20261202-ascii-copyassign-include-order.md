@@ -1,0 +1,100 @@
+# The `??4AsciiString` copy-assignment family: what the include order can and cannot fix
+
+Census bae96e9c26 (2026-11-29) charges 27 units with a `??4AsciiString@@QAEAAV0@ABV0@@Z`
+copy that is not retail's. Retail's body is 19 bytes at RVA 0x0005C500
+(`mov eax,[esp+4] / push esi / push eax / mov esi,ecx / call ?set@StringBase<char> /
+mov eax,esi / pop esi / ret 4`), matched in
+`game/Libraries/Source/WWVegas/WWLib/AsciiStringNative.cpp`.
+
+## The cause is the AsciiString provider, not the copy-assignment
+
+A unit that reaches Zero Hour's standalone
+`inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h`
+compiles a class that does **not** derive from `StringBase<char>`. Its inline
+members are emitted as COMDATs under BFME names retail cannot have, and the
+census verdict for each is `wrong` or `unknown`:
+
+    ??4AsciiString@@QAEAAV0@ABV0@@Z        61 B, InterlockedDecrement/freeBytes
+    ?set@AsciiString@@QAEXABV1@@Z          (family owner: strings)
+    ?set@AsciiString@@QAEXPBD@Z            (family owner: strings)
+    ?clear@AsciiString@@QAEXXZ             (family owner: strings)
+    ??0AsciiString@@QAE@PBD@Z              (family owner: strings)
+    ?releaseBuffer@AsciiString@@IAEXXZ
+    ??8@YA_NABVAsciiString@@0@Z, ??M@YA_NABVAsciiString@@0@Z
+
+`inputs/reference/shims/asciistring_outofline/Common/AsciiString.h` is the
+existing lever: it is Zero Hour's header with `operator=(const AsciiString &)`,
+the C-string ctor and `releaseBuffer` left **declared only**, so the unit calls
+the out-of-line retail bodies instead of emitting the inline expansions.
+
+    // cl: ... /Iinputs/reference/shims/asciistring_outofline /Iinputs/reference/shims/sweep ...
+
+That one `-I` insert fixed 13 units with no source change and no row movement
+(commit 389488fd1d): CommandLine, INIMapCache, AudioEventRTS, MapUtil,
+LadderDefs, AIStates, Locomotor, ObjectTypes, ObjectCreationList, ScoreScreen,
+WOLQuickMatchMenu, ScriptConditions, W3DDisplay. In every one
+`??4AsciiString@@QAEAAV0@ABV0@@Z` becomes an undefined reference and
+`?set@AsciiString@@`, `?releaseBuffer@AsciiString@@` (and usually
+`??0AsciiString@@PBD@@`) leave the object. Re-run the sweep with a script that
+patches the `// cl:` line, runs `./build.sh <file>`, keeps what still matches and
+`git checkout`s the rest; the recorded verdicts are in
+`build/zh_route_results.tsv` (untracked).
+
+## What is left, and why the same lever does not reach it (measured)
+
+1. **Ten units keep Zero Hour's inline `releaseBuffer` inside their own matched
+   rows.** They were reverted because one row moved:
+
+   | unit | failing row | build.sh |
+   | --- | --- | --- |
+   | `Player.cpp` | `uw_00c30026` | FAIL 1/352 |
+   | `BridgeBehavior.cpp` | `uw_00c0aa00` | FAIL 3/25 |
+   | `GameState.cpp` | `uw_00bfdb70` | FAIL 1/24 |
+   | `ReplayMenu.cpp` | `uw_00c3318d` | FAIL 1/12 |
+   | `WOLLobbyMenu.cpp` | `uw_00c2cf08` | FAIL 2/21 |
+   | `WOLLoginMenu.cpp` | `uw_00bf49a..` | FAIL 3/47 |
+   | `W3DTreeBuffer.cpp` | `uw_00c38a32` | FAIL 1/7 |
+   | `ScriptActions.cpp` | `uw_00c15fe6` | FAIL 1/170 |
+   | `AIUpdate.cpp` | `?Rva00C102B0Cleanup@@YAXXZ` | FAIL 1/63 |
+   | `GameAudio.cpp` | `?clear@?$vector@VAsciiString..` | FAIL 2/3030 |
+
+   Every one is a by-value `AsciiString` destruction site (an unwind funclet, or
+   an STL `clear`) whose retail bytes carry the reference-count work **in line**.
+   `shims/asciistringsetoutofline` (releaseBuffer inline) and
+   `shims/asciistring_thin` (releaseBuffer and `set` out of line) were both
+   tried on `Player.cpp` and `BridgeBehavior.cpp`: same failing rows. There is
+   no existing shim that unsets **only** copy-assignment.
+   `ScriptActions.cpp` additionally uses `AsciiString::copyConstructStringBaseArg`,
+   which only `shims/asciistring8outofline` still declares, and that variant
+   leaves copy-assignment inline (it fails `uw_00c15fe6` too).
+
+2. **`ModuleFactory.cpp` (239 rows) and `W3DModelDraw.cpp` (158 rows) take
+   AsciiString from `shims/asciistring8`**, the 8-byte-header variant (their
+   inlined `str()` emits `add eax,8`). `shims/asciistring8outofline` keeps
+   copy-assignment inline, so the wrong COMDAT survives, and putting
+   `shims/zhcanonascii` ahead of `asciistring8` (canonical 4-byte-header class)
+   moves their rows: FAIL 3/239 and FAIL 2/158.
+
+3. `game/gen_small/zhstl_000.cpp` and `zhstl_004.cpp` are the remaining two
+   emitters of the 27 and are generated claims: never edited by hand.
+
+## The next lever
+
+Add a shim that unsets copy-assignment and nothing else — one 4-byte-header
+variant for the ten units above, one 8-byte-header variant for the two
+`asciistring8` units. Copy `inputs/reference/shims/asciistring_outofline` (or
+`asciistring8outofline`) and delete only
+`inline AsciiString& AsciiString::operator=(const AsciiString& stringSrc) {...}`,
+leaving the declaration at the top of the class. Then:
+
+    python3 tools/header_dependents.py --staged   # a NEW Common/AsciiString.h
+
+Considering the cost first: `header_dependents.py` matches includes **by file
+name**, so a new `Common/AsciiString.h` reaches every Zero Hour unit and the
+pre-commit hook falls back to the full 40-60 minute gate. Budget it once, for
+the 4-byte variant first (ten units), and never launch the gate twice.
+
+The alternative lever, if a full gate is impossible, is per-unit: the failing
+row needs a body that inlines the reference-count work while the copy-assignment
+is out of line. That is a class-definition split C++ cannot express, so the
+units stay blocked rather than half-fixed.
