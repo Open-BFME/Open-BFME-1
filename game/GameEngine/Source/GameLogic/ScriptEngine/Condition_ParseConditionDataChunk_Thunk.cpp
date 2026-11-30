@@ -1,5 +1,7 @@
 // ?ParseConditionDataChunk@Condition@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z
 // cl: /DNDEBUG /MD /EHsc
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME: clean C++ reconstruction of Condition::ParseConditionDataChunk.
 //
 // The retail BFME parser uses the 0x4c-byte Condition layout and scans the

@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME5: WeaponFireSpecialAbilityUpdateModuleData dtor. SEH BFMERetailAsciiString @+0x254 then base.
 
 // Retail destroys this member with a direct call to

@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME5: ParticleUplinkCannonUpdateModuleData dtor.
 // Members @+0x08/+0xa0/+0xac/+0xb0.
 

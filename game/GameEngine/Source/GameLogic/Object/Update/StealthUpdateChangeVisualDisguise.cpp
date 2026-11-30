@@ -1,3 +1,5 @@
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // BFME StealthUpdate::changeVisualDisguise, retail 0x002AC620..0x002ACA5D.
 // StealthUpdate::update calls through ILT0x000378DF. Actual destructor is
 // 0x002AC070, reached from deleting destructor0x002ACD50 viaILT0x0003EFC7.

@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME5: clean C++ reconstruction of the SpecialAbilityUpdateModuleData
 // destructor. The four AudioEventRTS members sit at +0x08, +0x78, +0xE8 and
 // +0x158. The reference and four string members explain the remaining cleanup.
