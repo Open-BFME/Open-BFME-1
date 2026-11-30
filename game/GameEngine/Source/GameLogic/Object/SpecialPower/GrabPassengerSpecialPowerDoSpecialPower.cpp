@@ -14,6 +14,13 @@
 
 class Object;
 
+void j_00016f7c();	// ILT 0x00016F7C onto 0x001DCCA0 (0x010B243C slot [1])
+
+// Names this TU calls but does not own: each resolves onto a matched row.
+#pragma comment(linker, "/alternatename:?getClosestObject@PartitionManager@@QAEPAVObject@@PBUCoord3D@@MW4DistanceCalculationType@@PAVPartitionFilter@@@Z=?bfmeGo1050D@BfmeC1050@@QAEPAXHHHH@Z")
+#pragma comment(linker, "/alternatename:?queryPointImplAt001A4630@TerrainLogic@@QAEXPBUCoord3D@@MPAURva001A62D0TerrainQueryResult@@_N2@Z=?queryPointImplAt001A4630@Rva001A4630TerrainRecordQuery@@QAEXPBUCoord3D@@MPAURva001A62D0TerrainQueryResult@@_NH@Z")
+#pragma comment(linker, "/alternatename:??0Rva001A62D0TerrainQueryResult@@QAE@XZ=??0Rva001A31B0@@QAE@XZ")
+
 
 typedef BitFlags<192> Rva0025F2D0KindOfMask;
 typedef BitFlags<86> Rva0025F2D0ObjectStatusMask;
@@ -51,7 +58,13 @@ public:
 	Rva0025F2D0KindOfAnyFilter(const Rva0025F2D0KindOfMask &mask)
 		: m_mask(mask) {}
 	virtual ~Rva0025F2D0KindOfAnyFilter() {}
-	virtual Bool allow(Object *);
+	// vtable ??_7Rva0025F2D0KindOfAnyFilter@@6B@ (0x010B243C) slot [1] is
+	// 0x00416F7C = ?j_00016f7c, the thunk onto 0x001DCCA0.
+	virtual Bool allow(Object *obj)
+	{
+		typedef Bool (__stdcall *Call)(Object *);
+		return ((Call)j_00016f7c)(obj);
+	}
 	Rva0025F2D0KindOfMask m_mask;
 };
 
