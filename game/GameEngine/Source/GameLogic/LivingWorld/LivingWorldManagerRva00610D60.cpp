@@ -1,4 +1,6 @@
 // cl: /Igame/Libraries/Source/WWVegas/WWLib
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // ?rva00610d60@BfmeLivingWorldManager@@QAEXXZ
 // Walks both Living World target lists and creates missing particle systems.
 

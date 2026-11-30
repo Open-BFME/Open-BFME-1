@@ -2,6 +2,8 @@
 // Retail resets the SubsystemInterface subobject first, then destroys the
 // tree range, waypoint list, filename, boundary vector, and base subobject.
 // cl: /DNDEBUG /MD /EHsc
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 
 #include <new>
 
