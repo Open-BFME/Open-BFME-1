@@ -201,19 +201,6 @@ BfmeRetailNarrowString Rva0037B100Host::copyStringAtF4( void )
 		reinterpret_cast<const char *>( this ) + 0xF4 );
 }
 
-class Rva00385F20Host
-{
-public:
-	BfmeWideStringBase copyStringAt418( void );
-};
-
-// retail 0x00385F20, the string at +0x418
-BfmeWideStringBase Rva00385F20Host::copyStringAt418( void )
-{
-	return *reinterpret_cast<const BfmeWideStringBase *>(
-		reinterpret_cast<const char *>( this ) + 0x418 );
-}
-
 class Rva00415BF0Host
 {
 public:

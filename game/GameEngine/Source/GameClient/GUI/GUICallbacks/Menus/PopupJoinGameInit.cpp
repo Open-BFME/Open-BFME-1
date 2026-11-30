@@ -195,7 +195,7 @@ extern GameSpyInfoInterface *TheGameSpyInfo;
 class GameSpyStagingRoom
 {
 public:
-    UnicodeString getGameName();
+    UnicodeString getGameName() const;
 };
 
 void GadgetTextEntrySetText(GameWindow *window, UnicodeString text);

@@ -140,7 +140,7 @@ class GameSpyStagingRoom
 public:
 	// This is the BFME non-const accessor.  The canonical symbol is the ILT at
 	// 0x0002C7B4, whose body copies the UnicodeString at this+0x418.
-	UnicodeString getGameName();
+	UnicodeString getGameName() const;
 
 	Int getID() const
 	{

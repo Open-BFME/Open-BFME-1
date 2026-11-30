@@ -124,7 +124,7 @@ class GameSpyStagingRoom : public GameInfo
 {
 public:
 	void cleanUpSlotPointers(void);
-	UnicodeString getGameName(void);
+	UnicodeString getGameName() const;
 	AsciiString getLadderIP(void) const;
 	Int getID(void) const { return *reinterpret_cast<const Int *>(reinterpret_cast<const char *>(this) + 0x41C); }
 	Bool getHasPassword(void) const { return *reinterpret_cast<const Bool *>(reinterpret_cast<const char *>(this) + 0x428); }

@@ -122,14 +122,11 @@ public:
 	virtual void bfmeSlot03(void) = 0;
 	virtual void bfmeSlot04(void) = 0;
 	virtual Int getLocalSlotNum(void) const = 0;
-};
 
-// 0x00041FC9 is an ILT pinned under LANGameInfo::getName.  The body behind
-// that thunk is the staging-room getter, so the live identity is used here.
-class GameSpyStagingRoom
-{
-public:
-	UnicodeString getGameName(void) const;
+	// 0x00041FC9 is `jmp 0x004CE820`, the body the thunk table names
+	// ?getName@LANGameInfo@@QAE?AVUnicodeString@@XZ -- the wide string at +0x3a0.
+	// (The +0x418 staging-room getter is a different body at 0x00385F20.)
+	UnicodeString getName(void);
 };
 
 class GameState
@@ -302,8 +299,8 @@ void LANAPI::RequestHasMap(void)
 	msg.MapStatus.hasMap = reinterpret_cast<GameInfo *>(m_currentGame)->getSlot(
 		m_currentGame->getLocalSlotNum())->hasMap();
 	wcsncpy(msg.MapStatus.gameName,
-		reinterpret_cast<const GameSpyStagingRoom *>(m_currentGame)
-			->getGameName().str(), 16);
+		reinterpret_cast<LANGameInfo *>(m_currentGame)
+			->getName().str(), 16);
 	msg.MapStatus.gameName[16] = 0;
 
 	AsciiString portableMapName = TheGameState->realMapPathToPortableMapPath(

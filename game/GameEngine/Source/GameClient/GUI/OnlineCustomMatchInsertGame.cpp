@@ -78,7 +78,7 @@ class GameSpyStagingRoom : public GameInfo
 {
 public:
 	void cleanUpSlotPointers();
-	UnicodeString getGameName();
+	UnicodeString getGameName() const;
 	int getID() const { return m_id; }
 	int getPingAsInt() const { return m_ping; }
 	int getReportedNumPlayers() const { return m_num; }

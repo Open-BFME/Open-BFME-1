@@ -22310,5 +22310,15 @@
   "after_sha256": "9e2e87f5e014f912006666f8b38f8a7a5bb5ae1dca1ee4a8826fc43deffa043b",
   "evidence": "targets/game/reverse/identity_evidence/001cabe0-colour-callers-retired-name.md",
   "reason": "Callee through ILT 0x0002CA61: the retired pin ?value@ObjectAttemptDamageFlagHook@@QAEHXZ (removed in 221a96741) is refuted by the matched body at 0x001CABE0, which returns a player/indicator colour (default 0xff000000), not a damage flag; the caller now uses the ledger's existing row ?rva001CABE0@BfmeSubBIC@@QAEHXZ, as 94adfea7e did for BfmeConv553.cpp."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "GameSpyStagingRoom",
+  "new_name": "Rva004CE820Host",
+  "before_sha256": "6faa9d4efeb01ea51c0d5a1eb65a39df2f16a7515dc18b40969e658cd337c089",
+  "after_sha256": "9a97c1fa5d73c83448ccfaf3f96c2862af70b4f289dda6f5ff5bc40ef5c3111e",
+  "evidence": "targets/game/reverse/identity_evidence/00385f20-getGameName.md",
+  "reason": "Retail's incremental-link thunk table (tools/ilt_oracle.py) contradicts ?getGameName@GameSpyStagingRoom@@QBE?AVUnicodeString@@XZ at the 0x004CE820 body (p_false 8.48e-04) and confirms it exactly on slot 35619, whose thunk jumps to 0x00385F20; the two bodies are the same 35-byte by-value accessor differing only in the member offset (0x3a0 here, 0x418 there) and eight lobby TUs call the 0x418 one, so the 0x004CE820 body's owner is unknown and its name keeps the address, as the sibling accessors in RvaStringAccessor.cpp do."
  }
 ]

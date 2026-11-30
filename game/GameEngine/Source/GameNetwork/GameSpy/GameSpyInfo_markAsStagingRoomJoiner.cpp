@@ -110,7 +110,7 @@ class GameSpyStagingRoom : public GameInfo
 public:
 	void cleanUpSlotPointers();
 	void setLocalName(AsciiString name);
-	UnicodeString getGameName();
+	UnicodeString getGameName() const;
 	void setGameName(UnicodeString name);
 };
 

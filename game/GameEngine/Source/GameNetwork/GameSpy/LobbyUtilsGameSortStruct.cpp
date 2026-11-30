@@ -34,7 +34,7 @@ public:
 class GameSpyStagingRoom : public GameInfo
 {
 public:
-	UnicodeString getGameName();
+	UnicodeString getGameName() const;
 	unsigned int getIniCRC() { return m_iniCRC; }
 
 	unsigned char m_head[ 0x430 ];

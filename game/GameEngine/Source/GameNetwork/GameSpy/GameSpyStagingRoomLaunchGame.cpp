@@ -115,7 +115,7 @@ public:
 class GameSpyStagingRoom : public GameInfo
 {
 public:
-	UnicodeString getGameName();
+	UnicodeString getGameName() const;
 	void launchGame();
 
 	char m_slots[0x43c - 0x58];

@@ -85,7 +85,7 @@ public:
   void setLadderPort(unsigned short p) { ladderPort = p; }
   bool getHasPassword() { return hasPassword; }
   AsciiString getLadderIP() const;
-  UnicodeString getGameName();
+  UnicodeString getGameName() const;
   void setGameName(UnicodeString);
   void setLadderIP(AsciiString);
 };

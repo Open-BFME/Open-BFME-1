@@ -53,14 +53,15 @@ public:
 	int winEnable( bool enable );
 };
 
-class GameSpyStagingRoom;
-
-// Retail ILT 0x0002C7B4 reaches the matched +0x418 wide-string accessor,
-// not the separately named +0x3A0 GameSpyStagingRoom::getGameName body.
-class Rva00385F20Host
+// Retail ILT 0x0002C7B4 is `jmp 0x00385F20`, the +0x418 wide-string accessor,
+// and the thunk table names that slot with the const GameSpyStagingRoom
+// getGameName mangling (tools/ilt_oracle.py check: CONFIRMED exact; evidence
+// targets/game/reverse/identity_evidence/00385f20-getGameName.md).  So the body
+// has one identity and this call reaches it by its real name.
+class GameSpyStagingRoom
 {
 public:
-	StringBase<unsigned short> copyStringAt418();
+	UnicodeString getGameName() const;
 };
 
 #define GAMESPY_SLOT( n ) virtual void gamespySlot##n() = 0
@@ -129,7 +130,7 @@ void BfmeAptScreenOnlineCustomMatch::applyPreferredGameNamePassword( bool fromPr
 	{
 		GameSpyStagingRoom *room = findSelectedStagingRoom();
 		if( room )
-			nameText.set( reinterpret_cast<Rva00385F20Host *>(room)->copyStringAt418() );
+			nameText.set( reinterpret_cast<const GameSpyStagingRoom *>(room)->getGameName() );
 	}
 
 	m_namePasswordApplied = 1;
