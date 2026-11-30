@@ -5221,7 +5221,6 @@ functions	0x00750B00	?xfer@W3DDebrisDraw@@MAEXPAVXfer@@@Z
 functions	0x00751C30	??0W3DHordeModelDrawModuleData@@QAE@XZ
 functions	0x00752600	??$fill@PAPAVObject@@PAV1@@_STL@@YAXPAPAVObject@@0ABQAV1@@Z
 functions	0x00752DD0	??_GW3DHordeModelDrawModuleData@@UAEPAXI@Z
-functions	0x00752FC0	??_GW3DHordeModelDraw@@UAEPAXI@Z
 functions	0x00753280	??$__copy@PAVProductionPrerequisite@@PAV1@H@_STL@@YAPAVProductionPrerequisite@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 functions	0x00753670	??$__copy_ptrs@PAVProductionPrerequisite@@PAV1@@_STL@@YAPAVProductionPrerequisite@@PAV1@00ABU__false_type@0@@Z
 functions	0x00753840	??_GProductionPrerequisite@@QAEPAXI@Z
@@ -7316,7 +7315,6 @@ pins	0x0003025B	??0MissileLauncherBuildingUpdateModuleData@@QAE@XZ
 pins	0x00030495	?write@CustomMatchPreferences@@UAE_NXZ
 pins	0x00030495	?write@LANPreferences@@QAE_NXZ
 pins	0x00030512	?insert_unique@?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@M@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@M@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@M@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4NameKeyType@@M@_STL@@U?$_Nonconst_traits@U?$pair@$$CBW4NameKeyType@@M@_STL@@@2@@2@U32@ABU?$pair@$$CBW4NameKeyType@@M@2@@Z
-pins	0x000305F3	??1W3DHordeModelDraw@@UAE@XZ
 pins	0x00030634	?getCurrentVictimPos@AIUpdateInterface@@QBEPBUCoord3D@@XZ
 pins	0x00030652	??1?$RefCountPtr@VTextureClass@@@@QAE@XZ
 pins	0x00030684	?resize@?$hashtable@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@@_STL@@QAEXI@Z
@@ -7504,7 +7502,6 @@ pins	0x00036E49	??0TC_Base@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x00036E49	??0TransportContainBase@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x00036EBC	?winGetSize@GameWindow@@QAEXPAH0@Z
 pins	0x00037024	?_M_insert_overflow@?$vector@VW3DAnimationInfo@@V?$allocator@VW3DAnimationInfo@@@_STL@@@_STL@@IAEXPAVW3DAnimationInfo@@ABV3@ABU__false_type@2@I_N@Z
-pins	0x000370B0	??_GW3DHordeModelDraw@@UAEPAXI@Z
 pins	0x00037187	??0W3DHordeModelDrawModuleData@@QAE@XZ
 pins	0x0003729F	?resize@?$hashtable@U?$pair@$$CBW4NameKeyType@@VDamageFX@@@_STL@@W4NameKeyType@@U?$hash@W4NameKeyType@@@rts@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@VDamageFX@@@_STL@@@2@U?$equal_to@W4NameKeyType@@@5@V?$allocator@U?$pair@$$CBW4NameKeyType@@VDamageFX@@@_STL@@@2@@_STL@@AAEXI@Z
 pins	0x0003747A	??0AttributeHandleStandIn@@QAE@XZ

@@ -8,8 +8,15 @@
 
 class W3DHordeModelDraw
 {
-public:
+protected:
+	// Protected: retail mangles this class's scalar deleting destructor
+	// ??_GW3DHordeModelDraw@@MAEPAXI@Z and its complete destructor
+	// ??1W3DHordeModelDraw@@MAE@XZ (ILT slots 14626 and 0x000305F3 both
+	// CONTRADICT the @@UAE spellings). The forcing function below has to reach
+	// the destructor to emit it, and a subclass would add COMDATs this TU does
+	// not own, so it is a friend.
 	virtual ~W3DHordeModelDraw();
+	friend void forceW3DHordeModelDrawDeletingDestructor();
 };
 
 void forceW3DHordeModelDrawDeletingDestructor()

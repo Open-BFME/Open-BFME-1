@@ -9996,7 +9996,7 @@ name,address,notes
 ??1W3DGameWindow@@MAE@XZ,0x0000DCBA,route=0x004655F0; scalar deleting destructor retail call targets the matched protected W3DGameWindow destructor through this ILT
 ??1W3DGhostObject@@UAE@XZ,0x00033F96,route=0x006BC6E0; scalar deleting destructor retail call targets the matched W3DGhostObject destructor through this ILT
 ??1W3DGhostObjectManager@@UAE@XZ,0x0000C694,exact constructor 0x006BC8C0 and dedicated vtable 0x0111CFE0 establish the complete destructor thunk called by wrapper 0x006BDBE0
-??1W3DHordeModelDraw@@UAE@XZ,0x000305F3,exact constructor 0x00751CF0 and dedicated vtable 0x01122470 establish the complete destructor thunk called by wrapper 0x00752FC0
+??1W3DHordeModelDraw@@MAE@XZ,0x000305F3,exact constructor 0x00751CF0 and dedicated vtable 0x01122470 establish the complete destructor thunk called by wrapper 0x00752FC0;ilt-verified=T1-access(efp=3.91e-03)
 ??1W3DHordeModelDrawModuleData@@UAE@XZ,0x00026B6B,exact constructor 0x00751C30 and dedicated vtable 0x01122348 establish the complete destructor thunk called by wrapper 0x00752DD0
 ??1W3DInGameUI@@UAE@XZ,0x0004A610,route=0x006FBED0; scalar deleting destructor retail call calls the matched W3DInGameUI destructor through this ILT
 ??1W3DLaserDrawModuleDataBase@@UAE@XZ,0x00887940,Open-BFME5 base dtor pin
@@ -12836,7 +12836,7 @@ name,address,notes
 ??_GW3DFloorBuffer@@UAEPAXI@Z,0x006F92A0,W3DFloorBuffer scalar deleting destructor
 ??_GW3DFunctionLexicon@@UAEPAXI@Z,0x0002B17F,constructor-installed vtable 0x0111D740 slot zero routes through this ILT to 0x006C0670
 ??_GW3DGhostObjectManager@@UAEPAXI@Z,0x0000A3CB,constructor-installed vtable 0x0111CFE0 slot zero routes through this ILT to 0x006BDBE0
-??_GW3DHordeModelDraw@@UAEPAXI@Z,0x000370B0,constructor-installed vtable 0x01122470 slot zero routes through this ILT to 0x00752FC0
+??_GW3DHordeModelDraw@@MAEPAXI@Z,0x000370B0,constructor-installed vtable 0x01122470 slot zero routes through this ILT to 0x00752FC0;ilt-verified=T1-access(efp=5.22e-04)
 ??_GW3DHordeModelDrawModuleData@@UAEPAXI@Z,0x000444AE,constructor-installed vtable 0x01122348 slot zero routes through this ILT to 0x00752DD0
 ??_GW3DProjectedShadowManager@@UAEPAXI@Z,0x000352D3,constructor-installed vtable 0x01128404 slot zero routes through this ILT to 0x007B4FB0
 ??_GW3DShadowGeometryManagerIterator@@UAEPAXI@Z,0x00022598,dedicated vtable 0x00D284A8 slot zero routes through this ILT to scalar wrapper 0x007BB4F0;ilt-verified=T1-access(efp=2.94e-03)
