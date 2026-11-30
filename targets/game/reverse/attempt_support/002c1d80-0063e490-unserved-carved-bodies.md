@@ -271,3 +271,66 @@ though a finished donor reconstruction is parked unlanded in
 `?isMusicAlreadyLoaded@AudioManager` has four earlier attempts
 (411/413/465 B against 456 B, +0x70 vs +0x40 hash table); `?reloadWithBonus@Weapon`
 is one of the six measured codegen walls.
+
+## 7. `WaypointMap::update`: the 5-byte gap, now attributed (probe evidence)
+
+The donor reconstruction parked in
+`inputs/reference/open-bfme-2/Code/GameEngine/Source/GameClient/WaypointMapUpdate.cpp`
+compiles against the donor include roots and probes as **333 B vs retail 366**
+(`python3 tools/probe.py <copy> '?update@WaypointMap@@QAEXXZ' 0x00454EF0`; the
+copy needs the `// cl:` line rewritten to
+`/Iinputs/reference/open-bfme-2/...` roots plus
+`/Iinputs/reference/open-bfme-2/Code/GameEngine/Source/GameClient` so the
+`"../../Include/Common/NameKeyGenerator.h"` spelling resolves). Measurements
+taken this session:
+
+* baseline donor body: `333 B, 23 relocs, 227 non-reloc diffs, 20 relocation
+  sites misaligned`;
+* the same body with `clear();` deleted: `330 B` — so our `clear()` costs **6
+  bytes (a `mov ecx,ebx; call` pair) while retail inlines 36 bytes** at
+  +0x43..+0x66 (`cmp [ebx+4],edi` / `je` / `mov eax,[ebx]` / `mov ecx,[eax+4]` /
+  `push ecx` / `call _M_erase` / three header resets / `mov [ebx+4],edi`).
+  Inlining that reset is therefore worth ~30 bytes, which is the whole size gap
+  and the reason the earlier attempt measured 361: 333 − 6 + 36 ≈ 363.
+* `/Ob2` on the `// cl:` line changes nothing (still 333), and the shim's
+  `clear()` has no inline body to expand, so the reset has to be spelled out
+  against the tree view, not forced with a flag.
+* `__try`/`__except` around the find/insert region is **not** the source of
+  retail's trylevel writes: MSVC rejects it with C2712 ("cannot use __try in
+  functions that require object unwinding") precisely because the AsciiString
+  local needs a destructor. Retail's `mov [esp+0x24],edi` (state 0 at +0x8F) and
+  `mov [esp+0x20],-1` (state −1 at +0x14E) are `/EHsc` object-lifetime state
+  stores around the one destructible local, not an exception region.
+* What is left after the inline reset is register allocation: retail keeps
+  `ebx=this`, `ebp=&numStartSpots`, `esi=node`, `edi=0` live from the prologue
+  (it pushes all four at +0x1D..+0x20 and hoists `mov eax,[0x12F1588]` into the
+  registration block), while ours keeps `this` in ebp, pushes esi/edi only at
+  the loop, and tests `m_waypoints` after `sub esp,8`. That is what the 3-byte
+  and prologue-order differences come from.
+
+So the body is not a frame-shape or EH wall: it is one spelled-out inline tree
+reset plus a register-promotion rewrite. Banked at this diagnosis rather than
+half-landed.
+
+**Also confirmed for the next agent**: the three tree operations this body calls
+are three *different* STLport instantiations and all rowed —
+`_Rb_tree<AsciiString,pair<const AsciiString,Coord3D>,...>::_M_erase` at
+`0x00077390` (INIMapCache.cpp), `_Rb_tree<AsciiString,Rva0038BFE0Value,...>::
+_M_find<AsciiString>` at `0x0038BFE0` (WWLib/RvaTreeFindAsciiString.cpp), and
+`map<AsciiString,Rva000C0D00Value,...>::operator[]` at `0x000C0D00`
+(GameClient/Rva000C0D00WaypointMapIndex.cpp) — which is why the source must
+reinterpret_cast the same object to three views instead of using one typed map.
+
+Two more measured facts about spelling that reset, so the next attempt does not
+pay for them twice:
+
+* `_M_node_count` on this STLport's `_Rb_tree<AsciiString, pair<const
+  AsciiString,Coord3D>, ...>` is **protected**, so the reset needs the TU-local
+  `#define protected public` bridge (then `#undef protected`) before `<map>`.
+* With the bridge in place the compiler then rejects `_M_begin` as "not a
+  member" — this STLport's `_Rb_tree` does not expose `_M_begin`/`_M_end` under
+  those names, so the reset has to be written against the raw node layout
+  (`[this]` is the end-node pointer, `[this+4]` the count, and the end node's
+  +4/+8/+0xC are parent/left/right) rather than against STLport accessors. That
+  layout is what retail's 36-byte sequence at +0x43..+0x66 proves, so a
+  TU-local view struct plus the rowed `_M_erase` at `0x00077390` is the way.
