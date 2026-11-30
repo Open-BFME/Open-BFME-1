@@ -747,7 +747,7 @@ DECLARE_PERF_TIMER(GameEngine_update)
 // Retail update is defined in GameEngineUpdate.cpp.
 
 // Horrible reference, but we really, really need to know if we are windowed.
-extern bool DX8Wrapper_IsWindowed;
+bool DX8Wrapper_IsWindowed = 1;
 extern HWND ApplicationHWnd;
 
 /** -----------------------------------------------------------------------------------------------

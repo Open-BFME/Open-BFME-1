@@ -1817,7 +1817,7 @@ struct BfmeGlobalData0074BEB0TileIndex
 	Bool m_adjustCliffTextures;
 };
 
-extern double Gen01085F58;
+double Gen01085F58 = 0.0;
 extern float Gen01121AE4;
 extern const BfmeGlobalData0074BEB0TileIndex *TheGlobalData0074BEB0TileIndex;
 

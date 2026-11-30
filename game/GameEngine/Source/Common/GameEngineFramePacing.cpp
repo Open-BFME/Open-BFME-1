@@ -251,7 +251,7 @@ extern CDManagerInterface *TheCDManager;
 #define AuxiliarySubsystem ((ClientSubsystem *)TheCDManager)
 extern int *g_Va012A7244;
 extern int BfmeSavedClientFrame;
-extern int BfmeSkippedClientFrames;
+int BfmeSkippedClientFrames = 0;
 #define SavedClientFrame BfmeSavedClientFrame
 #define SkippedClientFrames BfmeSkippedClientFrames
 extern int TimedOperationInputLocked;

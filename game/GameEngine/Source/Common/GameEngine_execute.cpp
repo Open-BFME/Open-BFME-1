@@ -203,7 +203,7 @@ extern GlobalData *TheWritableGlobalData;
 extern void *g_Rva00F36E5C;
 
 extern int *g_Va012A7244;
-extern int BfmeSavedClientFrame;
+int BfmeSavedClientFrame = 0;
 extern UnsignedInt g_012ED510;
 extern UnsignedInt g_012ED514;
 extern UnsignedInt g_012ED518;
