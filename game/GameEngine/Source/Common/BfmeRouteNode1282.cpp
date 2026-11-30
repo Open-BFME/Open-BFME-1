@@ -13,6 +13,13 @@ public:
 	void *m_detail;
 };
 
+// The emitter is retail 0x008D22C0, whose only definition is the carved body in
+// game/gen_asm/d_00882630.asm under its address name, ?d_008d22c0@@YAXXZ. The
+// alternatename makes the two spellings one address; BfmeNode1236Activate.cpp
+// needs the same line, and without it in *both* units the census reported the
+// call as `unresolved ?bfmeEmit1281@BfmeNodeDX@@QAEXHPAXH@Z`.
+#pragma comment(linker, "/alternatename:?bfmeEmit1281@BfmeNodeDX@@QAEXHPAXH@Z=?d_008d22c0@@YAXXZ")
+
 class Rva008ACFC0RegisteredObject
 {
 };
