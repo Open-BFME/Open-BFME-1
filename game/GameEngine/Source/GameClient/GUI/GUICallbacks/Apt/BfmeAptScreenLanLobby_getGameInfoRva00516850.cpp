@@ -115,7 +115,7 @@ public:
 };
 
 extern GameLogic *TheGameLogic;
-extern int chatSystemColor;
+extern const int chatSystemColor;
 
 class BfmeLevelAN
 {
