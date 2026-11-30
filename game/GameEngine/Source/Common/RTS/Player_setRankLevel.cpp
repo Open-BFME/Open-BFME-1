@@ -44,6 +44,10 @@ class ControlBar
 public:
 	void onPlayerRankChanged(const Player *player);
 	void onPlayerSciencePurchasePointsChanged(Player *player);
+// Nothing defines this name; its pin is the five-byte ILT ?j_000439d7@@YAXXZ
+// (game/gen_small/thunks_032.cpp, matched gen-thunk, target 0x0089dd20), so bind it there.
+#pragma comment(linker, "/alternatename:?onPlayerSciencePurchasePointsChanged@ControlBar@@QAEXPAVPlayer@@@Z=?j_000439d7@@YAXXZ")
+
 };
 
 struct BfmePlayerList

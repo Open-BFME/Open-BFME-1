@@ -40,6 +40,10 @@ public:
 	}
 
 	void bfmeRecordTransform( UnsignedInt flags );
+// Nothing defines this name; its pin is the five-byte ILT ?j_0002bb43@@YAXXZ
+// (game/gen_small/thunks_020.cpp, matched gen-thunk, target 0x005c0be0), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeRecordTransform@Object@@QAEXI@Z=?j_0002bb43@@YAXXZ")
+
 	Int getLayer() const;
 };
 

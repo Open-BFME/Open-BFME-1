@@ -101,6 +101,10 @@ public:
  class MidVirtualSlot90Receiver; Xfer &Rva0010C3C0(MidVirtualSlot90Receiver *receiver, void *value);
 // ILT 0x00012508 -> 0x0010C440, the enum forwarder onto Xfer slot 0x90.
 void bfmeXferSiegeType(Xfer *xfer, void *value);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00012508@@YAXXZ
+// (game/gen_small/thunks_008.cpp, matched gen-thunk, target 0x0050c440), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeXferSiegeType@@YAXPAVXfer@@PAX@Z=?j_00012508@@YAXXZ")
+
 
 class UpdateModule
 {

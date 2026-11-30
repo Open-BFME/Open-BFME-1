@@ -94,6 +94,10 @@ class Drawable
 {
 public:
 	void **getDrawModules();
+// Nothing defines this name; its pin is the five-byte ILT ?j_00021472@@YAXXZ
+// (game/gen_small/thunks_015.cpp, matched gen-thunk, target 0x00811580), so bind it there.
+#pragma comment(linker, "/alternatename:?getDrawModules@Drawable@@QAEPAPAXXZ=?j_00021472@@YAXXZ")
+
 	bool isDrawableEffectivelyHidden() const;
 };
 

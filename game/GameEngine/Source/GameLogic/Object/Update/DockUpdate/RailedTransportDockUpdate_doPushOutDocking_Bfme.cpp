@@ -164,8 +164,15 @@ public:
 	}
 
 	void convertBonePosToWorldPos(const Coord3D *position,
+// Nothing defines this name; its pin is the five-byte ILT ?j_00002243@@YAXXZ
+// (game/gen_small/thunks_000.cpp, matched gen-thunk, target 0x00532530), so bind it there.
 		const Matrix3D *transform, Coord3D *worldPosition,
 		Matrix3D *worldTransform) const;
+
+// Nothing defines this name; its pin is the five-byte ILT ?j_00002243@@YAXXZ
+// (game/gen_small/thunks_000.cpp, matched gen-thunk, target 0x00532530), so bind it there.
+#pragma comment(linker, "/alternatename:?convertBonePosToWorldPos@Object@@QBEXPBUCoord3D@@PBVMatrix3D@@PAU2@PAV3@@Z=?j_00002243@@YAXXZ")
+
 
 	unsigned char m_beforeID[0x74 - 0x44];
 	ObjectID m_id;

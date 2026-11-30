@@ -96,6 +96,10 @@ class BfmeObjE10
 {
 public:
 	void actionA(Int flag);
+// Nothing defines this name; its pin is the five-byte ILT ?j_000348ec@@YAXXZ
+// (game/gen_small/thunks_025.cpp, matched gen-thunk, target 0x005c9a10), so bind it there.
+#pragma comment(linker, "/alternatename:?actionA@BfmeObjE10@@QAEXH@Z=?j_000348ec@@YAXXZ")
+
 };
 
 void BattlePlanUpdate::onObjectCreated(void)

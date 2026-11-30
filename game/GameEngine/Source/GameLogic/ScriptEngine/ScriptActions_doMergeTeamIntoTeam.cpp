@@ -220,6 +220,10 @@ class Radar
 {
 public:
 	void refreshObjectColor(void *object);		// ILT 0x00011383
+// Nothing defines this name; its pin is the five-byte ILT ?j_00011383@@YAXXZ
+// (game/gen_small/thunks_007.cpp, matched gen-thunk, target 0x00507a50), so bind it there.
+#pragma comment(linker, "/alternatename:?refreshObjectColor@Radar@@QAEXPAX@Z=?j_00011383@@YAXXZ")
+
 };
 
 class GlobalData
