@@ -19,7 +19,7 @@ class Overridable
 public:
 	void *m_vtable;
 	Overridable *m_next;
-	Overridable *getFinalOverride();
+	const Overridable *getFinalOverride() const;
 };
 
 class ThingTemplate : public Overridable

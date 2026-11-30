@@ -19,7 +19,7 @@ class Overridable
 public:
 	virtual ~Overridable();
 	Overridable *m_nextOverride;
-	Overridable *getFinalOverride();
+	const Overridable *getFinalOverride() const;
 };
 
 class ThingTemplate : public Overridable

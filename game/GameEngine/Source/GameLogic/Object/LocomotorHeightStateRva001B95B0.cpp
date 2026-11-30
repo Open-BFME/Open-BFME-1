@@ -146,7 +146,7 @@ class Overridable {
 public:
     void *vtable;
     Overridable *m_nextOverride;
-    Overridable *getFinalOverride();
+    const Overridable *getFinalOverride() const;
 };
 struct Rva001B95B0Template : Overridable {
     char before60[0x60-8];

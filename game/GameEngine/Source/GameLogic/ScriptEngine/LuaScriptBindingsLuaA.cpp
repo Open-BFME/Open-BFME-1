@@ -255,7 +255,7 @@ class Overridable
 public:
 	void *m_vftable;
 	Overridable *m_nextOverride;
-	Overridable *getFinalOverride();
+	const Overridable *getFinalOverride() const;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/ThingTemplate.h

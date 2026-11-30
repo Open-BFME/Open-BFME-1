@@ -18,7 +18,7 @@ struct Coord3D
 class Overridable
 {
 public:
-	Overridable *getFinalOverride();
+	const Overridable *getFinalOverride() const;
 
 	void *m_vftable;
 	Overridable *m_nextOverride;

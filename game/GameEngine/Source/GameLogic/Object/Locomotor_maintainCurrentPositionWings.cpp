@@ -33,7 +33,7 @@ class Overridable
 public:
 	void *m_vtable;
 	Overridable *m_nextOverride;
-	Overridable *getFinalOverride();
+	const Overridable *getFinalOverride() const;
 };
 
 class LocomotorTemplate : public Overridable

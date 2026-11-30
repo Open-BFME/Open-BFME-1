@@ -13,7 +13,7 @@ extern "C" int __cdecl strcmp(const char *, const char *);
 class Overridable
 {
 public:
-	Overridable *getFinalOverride();
+	const Overridable *getFinalOverride() const;
 
 	void *m_vtable;
 	Overridable *m_nextOverride;

@@ -132,7 +132,6 @@ public:
 class Overridable
 {
 public:
-	Overridable *getFinalOverride();
 	const Overridable *getFinalOverride() const
 	{
 		if (m_nextOverride)

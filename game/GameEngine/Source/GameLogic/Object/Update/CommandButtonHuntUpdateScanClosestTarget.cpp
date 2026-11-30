@@ -49,31 +49,17 @@
 
 #include "../../../../Include/Common/ScalarTypes.h"
 
-
-
-
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
-
-
-
 
 #include "../../command_source_type.h"
 
-
-
-
 #include "../../../../Include/Common/Enums/SpecialPowerType.h"
-
-
-
 
 class Object;
 class Player;
 
-
 class SpecialPowerModuleInterface;
 class SpecialPowerTemplate;
-
 
 #include "../../../../../Libraries/Include/Lib/Coord3D.h"
 
@@ -105,9 +91,6 @@ typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
 #include "../../../../Include/Common/Enums/KindOfType.h"
-
-
-
 
 // BFME filters (same model as ScriptConditions.cpp Rva00327D30): virtual
 // destructor, allow, getPlayerMask, then next at +4.
@@ -200,8 +183,6 @@ struct BfmeWideResultItem
 	Object *m_object;
 	UnsignedInt m_distance;
 };
-
-
 
 struct BfmeWideResultPayload
 {
@@ -339,7 +320,7 @@ class Overridable
 {
 public:
 	virtual ~Overridable();
-	Overridable *getFinalOverride();
+
 	const Overridable *getFinalOverride() const;
 	Overridable *friend_getFinalOverride()
 	{

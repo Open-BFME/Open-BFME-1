@@ -41,7 +41,7 @@ enum PathfindLayerEnum
 class Overridable
 {
 public:
-	Overridable *getFinalOverride();
+	const Overridable *getFinalOverride() const;
 
 	void *m_vtable;
 	Overridable *m_nextOverride;
