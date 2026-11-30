@@ -20,7 +20,7 @@ public:
 	SubsystemInterface();
 	virtual ~SubsystemInterface();
 	virtual void init() = 0;
-	virtual void postProcessLoad() {}
+	virtual void postProcessLoadStandIn() {}
 	virtual void reset() = 0;
 	virtual void update() = 0;
 	virtual void draw() {}

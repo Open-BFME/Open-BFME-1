@@ -45,3 +45,66 @@ and rowed funclets in the files that own the wrong copy.
 Order the families by `dig` (distinct bodies) ascending and prefer members that a
 TU spells inline: rename those. Leave out-of-line duplicates until the funclet /
 template rows they anchor have an owner in the retail TU.
+
+## Batch 2: virtual stand-in overrides renamed per TU (12 duplicates, 7 TUs)
+
+Shape: a mini-TU spells a *dummy* override of a retail class inline
+(`virtual void init() {}`) so its own row (a ctor or a dtor) compiles. That dummy
+body is a COMDAT copy of the real, rowed body elsewhere, so the census counts it
+as a duplicate. Renaming the dummy is codegen-neutral -- the class layout and the
+vtable slot *order* do not change, only the mangled name of a local body -- and it
+retires the duplicate. This is the same shape as the landed AIGroupScatter
+`normalize` repair, generalised to virtual overrides.
+
+Landed (one commit): `AIConstructor.cpp` (`AI::init/reset/update`),
+`AIDestructors.cpp` (same three), `ParticleSystemManagerCtor.cpp`,
+`ParticleSystemManagerDestructor.cpp`, `GameStateUpdate.cpp`,
+`RTS2DScene_Ctor_Thunk.cpp` (`SubsystemInterface::postProcessLoad`),
+`ModuleFactoryConstructor.cpp` (`SubsystemInterface::postProcessLoad` +
+`ModuleFactory::loadPostProcess`). Every renamed member got the `StandIn`
+suffix, and where the file also spells the *pure* base declaration
+(`virtual void init() = 0;`) that was renamed with it, so the class stays
+concrete and the vtable is still emitted.
+
+Measured with `tools/link_check.py`: AIConstructor 5 -> 2 duplicate lines,
+AIDestructors 4 -> 1, ParticleSystemManagerCtor 2 -> 1,
+ParticleSystemManagerDestructor 1 -> 0, ModuleFactoryConstructor 5 -> 3,
+GameStateUpdate 2 -> 1, RTS2DScene_Ctor_Thunk 3 -> 2. All 7 TUs keep every row
+(1/1, 3/3, 1/1, 3/3, 1/1, 1/1, 1/1).
+
+Finding recipe (reusable, no compiler):
+`python3 -` over `build/link_census/link_index.pkl` -> collect `duplicates`,
+keep names matching `^\?(\w+)@(\w+)@@(UAE|QAE|QBE|SA)XXZ$` (no-arg members),
+then grep `game/**.cpp` for `virtual <type> NAME() {` in a file that also
+declares `class CLASS`. 93 no-arg member duplicate names, 6 of them still with
+an inline stand-in after this batch's rename.
+
+## Two measured walls found the same session (do not repeat)
+
+1. `~BFMERetailAsciiString() {}` stand-ins (11 TUs) must stay **empty**.
+   Declaring the dtor (`~BFMERetailAsciiString();`) makes the call resolve to the
+   carved 5-byte ILT thunk at 0x0000D828, while retail emits *no* call at those
+   sites: 7 of the 11 TUs then fail at their first dtor site
+   (`retail inlines nothing; emitted 0x0000D828`). The other 4 are codegen
+   neutral (the dtor is never ODR-used there) so the edit is a no-op -- the
+   census `??1BFMERetailAsciiString@@QAE@XZ` duplicate count (153) comes from the
+   114 TUs that spell `~BFMERetailAsciiString() { releaseBuffer(); }`, not from
+   these 11.
+2. Renaming those `releaseBuffer` stand-ins is blocked by the 0x00887940
+   over-claim. Measured on `BuddyMessageDestructorThunk.cpp`: renaming the class
+   leaves `unresolved call(s): ?releaseBuffer@BfmeRetailAsciiCharBuffer@@AAEXXZ`
+   and the row fails, because the call site is patched through the aliased name.
+   The 114-TU family needs the 0x00887940 multi-name pin retired to one canonical
+   name first (`??1AsciiString@@QAE@XZ` / `?releaseBuffer@?$StringBase@D@@AAEXXZ`),
+   then the stand-in classes can be renamed. 341 `symbols.csv` lines mention that
+   RVA, so it is its own task.
+
+## ModuleFactory's last 9 duplicates
+
+The `friend_newModuleData` bodies cannot be wrapped declare-only (measured
+earlier: 8 rowed `<cls>ModuleData` ctor/deleting-dtor rows live in
+ModuleFactory.cpp *because* the friend body ODR-uses them). Repair order is:
+re-home `??0<cls>ModuleData@@QAE@XZ` / `??_G<cls>ModuleData@@UAEPAXI@Z` to the TU
+that must emit them (the `<cls>FriendNewModuleDataThunk.cpp` emits the ctor; the
+`<cls>ModuleDataDestructorThunk.cpp` is MASM and would have to become a C++ TU
+that also emits the deleting dtor), then wrap. Per class, not bulk.

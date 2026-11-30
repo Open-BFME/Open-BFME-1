@@ -9,9 +9,9 @@ class SubsystemInterface
 {
 public:
 	virtual ~SubsystemInterface();
-	virtual void init() = 0;
-	virtual void reset() = 0;
-	virtual void update() = 0;
+	virtual void initStandIn() = 0;
+	virtual void resetStandIn() = 0;
+	virtual void updateStandIn() = 0;
 
 private:
 	unsigned char padding[4];
@@ -79,9 +79,9 @@ class AI : public SubsystemInterface, public Snapshot
 {
 public:
 	virtual ~AI();
-	virtual void init() {}
-	virtual void reset() {}
-	virtual void update() {}
+	virtual void initStandIn() {}
+	virtual void resetStandIn() {}
+	virtual void updateStandIn() {}
 
 private:
 	Pathfinder *m_pathfinder;

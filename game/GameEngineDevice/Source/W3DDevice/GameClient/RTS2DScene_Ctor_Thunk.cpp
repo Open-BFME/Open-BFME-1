@@ -152,7 +152,7 @@ public:
 	virtual ~SubsystemInterface();
 	virtual void init() {}
 	virtual Bool loadIniFilesFromLegend();
-	virtual void postProcessLoad() {}
+	virtual void postProcessLoadStandIn() {}
 	virtual void reset() {}
 	virtual void update() {}
 	virtual void draw() {}

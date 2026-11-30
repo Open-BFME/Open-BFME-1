@@ -26,9 +26,9 @@ public:
 		*(volatile unsigned int *)this = (unsigned int)bfmeVftSnapshot;
 	}
 	virtual ~Snapshot() {}
-	virtual void crc() {}
-	virtual void xfer() {}
-	virtual void loadPostProcess() {}
+	virtual void crcStandIn() {}
+	virtual void xferStandIn() {}
+	virtual void loadPostProcessStandIn() {}
 };
 
 class TAiData
@@ -51,9 +51,9 @@ class AI : public SubsystemInterface, public Snapshot
 {
 public:
 	AI();
-	virtual void init() {}
-	virtual void reset() {}
-	virtual void update() {}
+	virtual void initStandIn() {}
+	virtual void resetStandIn() {}
+	virtual void updateStandIn() {}
 
 private:
 	Pathfinder *m_pathfinder;

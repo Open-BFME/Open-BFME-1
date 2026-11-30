@@ -10,7 +10,7 @@ public:
 	SubsystemInterface();
 	virtual ~SubsystemInterface();
 	virtual void init() = 0;
-	virtual void postProcessLoad() {}
+	virtual void postProcessLoadStandIn() {}
 	virtual void reset() = 0;
 	virtual void update() = 0;
 	virtual void draw() {}
@@ -28,7 +28,7 @@ public:
 	virtual ~Snapshot();
 	virtual void crc(Xfer *) = 0;
 	virtual void xfer(Xfer *) = 0;
-	virtual void loadPostProcess() = 0;
+	virtual void loadPostProcessStandIn() = 0;
 };
 
 #include <map>
@@ -44,7 +44,7 @@ public:
 	virtual void draw() {}
 	virtual void crc(Xfer *) {}
 	virtual void xfer(Xfer *) {}
-	virtual void loadPostProcess() {}
+	virtual void loadPostProcessStandIn() {}
 
 private:
 	class ModuleTemplate
