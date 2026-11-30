@@ -1,5 +1,7 @@
 // ??0BfmeAptScreenOnlineQuickMatch@@QAE@H@Z
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 //
 // BfmeAptScreenOnlineQuickMatch constructor, retail 0x00559400, 755 bytes.
 // The vtable, callback selector strings, and guarded 124-byte factory identify

@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // MapTransferLoadScreen::setCurrentFilename(AsciiString), legacy GUI body.
 // Matches the readable LoadScreen method and MapTransfer vtable family;
 // no direct retail caller is asserted. The ret 4 at RVA 0x00492097 ends
