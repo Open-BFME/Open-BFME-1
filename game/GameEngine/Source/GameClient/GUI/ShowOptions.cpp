@@ -23,16 +23,16 @@ unsigned char g_optByte12F4AD1;
 // The Options constructor clears this four-byte cell; Save and Cancel
 // pass its value to stopAudioEvent. Retail's loader initializes it to zero.
 void *g_Va012F4AE4 = 0;
-extern unsigned char g_optFlag12F4AD8;
-extern unsigned char g_optFlag12F4AD9;
-extern unsigned char g_optFlag12F4ADA;
-extern unsigned char g_optFlag12F4ADB;
-extern unsigned char g_optFlag12F4ADC;
-extern unsigned char g_optFlag12F4ADD;
-extern unsigned char g_optFlag12F4ADE;
-extern unsigned char g_optFlag12F4ADF;
-extern unsigned char g_optFlag12F4AE0;
-extern unsigned char g_optFlag12F4AE1;
+unsigned char g_optFlag12F4AD8;
+unsigned char g_optFlag12F4AD9;
+unsigned char g_optFlag12F4ADA;
+unsigned char g_optFlag12F4ADB;
+unsigned char g_optFlag12F4ADC;
+unsigned char g_optFlag12F4ADD;
+unsigned char g_optFlag12F4ADE;
+unsigned char g_optFlag12F4ADF;
+unsigned char g_optFlag12F4AE0;
+unsigned char g_optFlag12F4AE1;
 
 // ?_bfme_showOptions@@YAXHH@Z
 void _bfme_showOptions( int a, int b )
