@@ -1,0 +1,131 @@
+# The ??1AsciiString COMDAT definers: 95 units, three different causes
+
+Measured 2026-12-01 (squad6) against census 2026-11-29 14:56 at bae96e9c26 with
+`links_census`'s own `object_facts`/`RetailTruth`, one object at a time.
+
+## What the family actually is
+
+`??1AsciiString@@QAE@XZ` has 2668 COMDAT copies in the census; 95 of them are
+judged **wrong**. Retail 0x0005EE90 is `e9 ab8a8200` = `jmp 0x00887940`
+(`?releaseBuffer@?$StringBase@D@@AAEXXZ`); 0x0005E490 (`??1?$StringBase@D@@AAE@XZ`)
+is the identical five bytes. Two wrong digests dominate:
+
+| digest | copies | shape |
+| --- | --- | --- |
+| 962200cd5d8e | 53 | `jmp ??1?$StringBase@D@@AAE@XZ` (0x0005E490) |
+| fe79a0d1a8d2 | 35 | 39-byte ZH-standalone body (InterlockedDecrement + freeBytes) |
+| others | 7 | one-offs: 5-byte, 147..164-byte and `unknown` variants |
+
+## Cause 1 (53 units): the TU's own private StringBase, dtor declared out of line
+
+46 of the 53 declare `template <class T> class StringBase` locally, with
+`~StringBase();` **out of line** and no `releaseBuffer` member. `inline
+~AsciiString() {}` can then only fold onto the base-dtor symbol, so the copy is
+`jmp ??1?$StringBase@D@@` instead of `jmp releaseBuffer`.
+
+Fix (2 lines, TU-local): private `void releaseBuffer();` + inline
+`~StringBase() { releaseBuffer(); }`. The public spelling mangles `QAE`, which
+no ledger row owns, and the scoped gate then fails with
+`unresolved ?releaseBuffer@?$StringBase@D@@QAEXXZ` even though every byte
+matches. See `docs/shape_levers.md` (2026-12-01 entry).
+
+**Landed, batch 1 (11 TUs)**: byte gates unchanged, `??1AsciiString` wrong ->
+retail in all 11, `??1UnicodeString` wrong -> retail in
+`GameState_findNextSaveFilename.cpp`. Per file (before -> after, link_check):
+
+
+- `game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishPreferencesUserNameRemove.cpp`
+  - ??1AsciiString None -> None; fixed: (manual)
+  - before: game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishPreferencesUserNameRemove.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at b
+  - after: game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishPreferencesUserNameRemove.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at b
+    - unresolved  ??0?$StringBase@D@@QAE@ABV0@@Z
+    - unresolved  ?g_Va0108066C@@3QBDB
+- `game/GameEngine/Source/GameLogic/Object/Contain/OpenContainGetNaturalRallyPoint.cpp`
+  - ??1AsciiString wrong -> retail; fixed: ??1AsciiString@@QAE@XZ
+  - before: game/GameEngine/Source/GameLogic/Object/Contain/OpenContainGetNaturalRallyPoint.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26; 
+  - after: game/GameEngine/Source/GameLogic/Object/Contain/OpenContainGetNaturalRallyPoint.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26; 
+    - duplicate   ?getNaturalRallyPoint@OpenContain@@UBE_NAAUCoord3D@@_N@Z
+- `game/GameEngineDevice/Source/W3DDevice/GameClient/RTS2DScene_Ctor_Thunk.cpp`
+  - ??1AsciiString wrong -> retail; fixed: ??1AsciiString@@QAE@XZ
+  - before: game/GameEngineDevice/Source/W3DDevice/GameClient/RTS2DScene_Ctor_Thunk.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26; file's o
+  - after: game/GameEngineDevice/Source/W3DDevice/GameClient/RTS2DScene_Ctor_Thunk.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26; file's o
+    - unresolved  ?Create_Iterator@SimpleSceneClass@@UAEPAXXZ
+    - duplicate   ??0RTS2DScene@@QAE@XZ
+    - duplicate   ?setName@SubsystemInterface@@QAEXVAsciiString@@@Z
+- `game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_ctor_Thunk.cpp`
+  - ??1AsciiString wrong -> retail; fixed: ??1AsciiString@@QAE@XZ
+  - before: game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_ctor_Thunk.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at 
+  - after: game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_ctor_Thunk.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at 
+    - duplicate   ??0GameSpyLoginPreferences@@QAE@XZ
+- `game/GameEngine/Source/Common/System/SaveGame/GameState_findNextSaveFilename.cpp`
+  - ??1AsciiString wrong -> retail; fixed: ??1AsciiString@@QAE@XZ, ??1UnicodeString@@QAE@XZ
+  - before: game/GameEngine/Source/Common/System/SaveGame/GameState_findNextSaveFilename.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26; fil
+  - after: game/GameEngine/Source/Common/System/SaveGame/GameState_findNextSaveFilename.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26; fil
+    - unresolved  ?set@?$StringBase@D@@AAEXABV1@@Z
+    - duplicate   ?findNextSaveFilename@GameState@@AAE?AVAsciiString@@VUnicodeString@@@Z
+- `game/GameEngine/Source/GameClient/MapCacheClearUnseenMaps.cpp`
+  - ??1AsciiString wrong -> retail; fixed: ??1AsciiString@@QAE@XZ
+  - before: game/GameEngine/Source/GameClient/MapCacheClearUnseenMaps.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26; file's own bytes 290)
+  - after: game/GameEngine/Source/GameClient/MapCacheClearUnseenMaps.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26; file's own bytes 290)
+    - duplicate   ??M@YA_NABVAsciiString@@0@Z
+    - duplicate   ?clearUnseenMaps@MapCache@@AAE_NVAsciiString@@@Z
+- `game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadPlayerInfoCallback.cpp`
+  - ??1AsciiString wrong -> retail; fixed: ??1AsciiString@@QAE@XZ
+  - before: game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadPlayerInfoCallback.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26; f
+  - after: game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadPlayerInfoCallback.cpp: LINKED PREVIEW UNKNOWN  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae9
+- `game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadPlayerFlagsChangedCallback.cpp`
+  - ??1AsciiString wrong -> retail; fixed: ??1AsciiString@@QAE@XZ
+  - before: game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadPlayerFlagsChangedCallback.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96
+  - after: game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadPlayerFlagsChangedCallback.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96
+    - duplicate   ??0PeerResponse@@QAE@XZ
+    - duplicate   ??1PeerResponse@@QAE@XZ
+- `game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenuShutdown_Thunk.cpp`
+  - ??1AsciiString wrong -> retail; fixed: ??1AsciiString@@QAE@XZ
+  - before: game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenuShutdown_Thunk.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c
+  - after: game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenuShutdown_Thunk.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c
+    - unresolved  ?g_Va012F45C0@@3_NA
+    - unresolved  ?g_Va012F4628@@3PAVGameWindow@@A
+    - duplicate   ??0PeerRequest@@QAE@XZ
+    - duplicate   ??1PeerRequest@@QAE@XZ
+    - addresses   1 hard-coded image address(es), e.g. 0x012F4624
+- `game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadPlayerJoinedCallback.cpp`
+  - ??1AsciiString wrong -> retail; fixed: ??1AsciiString@@QAE@XZ
+  - before: game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadPlayerJoinedCallback.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26;
+  - after: game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadPlayerJoinedCallback.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26;
+    - duplicate   ??0PeerResponse@@QAE@XZ
+    - duplicate   ??1PeerResponse@@QAE@XZ
+- `game/GameEngine/Source/GameNetwork/GameSpy/Thread/GlobalKeyChangedCallback.cpp`
+  - ??1AsciiString wrong -> retail; fixed: ??1AsciiString@@QAE@XZ
+  - before: game/GameEngine/Source/GameNetwork/GameSpy/Thread/GlobalKeyChangedCallback.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26; file'
+  - after: game/GameEngine/Source/GameNetwork/GameSpy/Thread/GlobalKeyChangedCallback.cpp: does not link  LINKED 0 -> 0 bytes (census 2026-11-29 14:56 at bae96e9c26; file'
+    - duplicate   ??0PeerResponse@@QAE@XZ
+    - duplicate   ??1PeerResponse@@QAE@XZ
+
+## Cause 2 (29 units): the vendored Zero Hour standalone AsciiString
+
+These TUs put no ascii shim on the `// cl:` line at all, so
+`inputs/reference/CnC_Generals_Zero_Hour/.../Common/AsciiString.h` wins and the
+copy is the 39-byte ZH body. Prepending
+`/Iinputs/reference/shims/zhcanonascii` fixes the whole family at once
+(??0/??1/?str/?set/UnicodeString), measured on
+`game/GameEngine/Source/GameNetwork/IPEnumeration.cpp`: 4/4 bytes still match,
+every AsciiString copy retail. Two adaptations such a TU can need:
+`return NULL;` in an `AsciiString`-returning function is C2668 with the
+canonical header (two ctors) -> `return AsciiString();` (bytes still match), and
+`AsciiString.cpp` cannot be swapped at all (it defines the out-of-line members
+the ZH class declares).
+
+## Negative results, do not repeat
+
+- The lane brief's premise -- "the `// cl:` line lists campaignmanagerascii
+  before zhcanonascii" -- is **false for all 95 wrong definers**: not one of them
+  lists `inputs/reference/shims/campaignmanagerascii`. The include order the
+  brief describes is real (59 TUs do put campaignmanagerascii first) but it does
+  not produce this COMDAT body.
+- A pure `// cl:` zhcanonascii insertion changes nothing for the 46 cause-1 TUs:
+  `object_facts` before == after, because the header is not what they use.
+- Making `releaseBuffer` public (`QAE`) even with the inline dtor: gate fails
+  with `unresolved ?releaseBuffer@?$StringBase@D@@QAEXXZ`, FAIL 1/1.
+- Turning `~AsciiString()` out of line in these TUs does not help either: the
+  derived dtor then calls the base dtor symbol again.
+

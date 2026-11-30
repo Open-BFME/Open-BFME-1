@@ -24,8 +24,8 @@ class StringBase
 private:
 	StringBase() {}
 	StringBase(const StringBase<T> &other);
-	~StringBase();
-
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 	struct Data
 	{
 		Int m_refCount;

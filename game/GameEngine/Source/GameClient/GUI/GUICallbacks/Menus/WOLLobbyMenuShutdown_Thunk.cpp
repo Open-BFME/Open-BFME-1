@@ -20,8 +20,8 @@ private:
 	StringBase() : m_data( 0 ) {}
 	StringBase( const T *text );
 	StringBase( const StringBase<T> &other );
-	~StringBase();
-
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 	WOLLobbyStringInlineData<T> *m_data;
 };
 

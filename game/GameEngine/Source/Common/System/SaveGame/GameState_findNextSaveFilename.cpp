@@ -15,7 +15,8 @@ private:
 	StringBase() : m_data(0) {}
 	StringBase(const StringBase<T> &other);
 	StringBase(const T *text);
-	~StringBase();
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 	void set(const StringBase<T> &other);
 
 	struct Header

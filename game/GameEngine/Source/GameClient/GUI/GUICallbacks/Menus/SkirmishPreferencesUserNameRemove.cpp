@@ -25,11 +25,17 @@ template <class T> class StringBase
 public:
 	StringBase(void) : m_data(0) {}
 	StringBase(const StringBase<T> &other);
-	void releaseBuffer(void);
 	void concat(const T *text, int length);
 
 	private:
-	~StringBase();
+	// Retail's ??1?$StringBase@D@@AAE@XZ (0x0005E490) and ??1AsciiString
+	// (0x0005EE90) are both a bare `jmp ?releaseBuffer@?$StringBase@D@@AAEXXZ`
+	// (0x00887940): the base destructor is inline and tail-calls the private
+	// out-of-line releaseBuffer, so the derived dtor folds onto the same jmp.
+	// An out-of-line `~StringBase();` here instead emits a jmp to the base dtor
+	// itself and a `QAE` releaseBuffer spelling nothing owns.
+	~StringBase() { releaseBuffer(); }
+	void releaseBuffer(void);
 	void *m_data;
 };
 

@@ -4365,3 +4365,36 @@ general position-based rename. Evidence: targets/game/reverse/identity_evidence/
 ### VC7.1: store an owned vptr before activating a local destructor guard
 
 A manual store in a novtable EH destructor body moved after the EH-state write. A local guard constructor that first saves this and then stores the existing owned vptr retains the73-byte primary sequence. Preserve the real guard destructor body for unwind; importing it leaves an invalid helper import. Only its always-inlined constructor uses dllimport plus forceinline suppression. Review the changed LEA-to-local-cleanup unwind path and all other retained sections, SafeSEH and COMDAT mappings, emitted helpers and provider/consumer gates. This is specific to MSVC13.10 EHsc/O2 and the observed opaque prefix, not a recovered full-class ABI. See targets/game/reverse/attempt_support/20261119-next500-1927-particle-vtable-binding.md.
+
+### VC7.1: a TU-local out-of-line `~StringBase();` moves `??1AsciiString`'s jmp target (2026-12-01)
+
+Symptom: the TU's own `??1AsciiString@@QAE@XZ` COMDAT copy (object_facts digest
+962200cd5d8e) is judged "wrong" against retail 0x0005EE90 (`e9 ab8a8200`, a bare
+`jmp 0x00887940`), while every other AsciiString copy in the same object
+(`??0AsciiString@PBD`, `?str`, `??0` default) is retail. The body is five bytes
+either way and the byte gate passes after relocation masking, so only the
+relocation's target shows it.
+
+Cause: the TU carries its own `template <class T> class StringBase` with
+`~StringBase();` declared out of line and no `releaseBuffer` member at all, so
+`inline ~AsciiString() {}` folds onto `jmp ??1?$StringBase@D@@AAE@XZ`
+(0x0005E490) instead of retail's `jmp ?releaseBuffer@?$StringBase@D@@AAEXXZ`.
+
+Lever (TU-local, two lines): inside that local StringBase, declare
+`void releaseBuffer();` in the **private** section and give the base destructor
+the inline body `~StringBase() { releaseBuffer(); }`. The empty derived dtor then
+folds onto retail's `jmp releaseBuffer`, and the base dtor COMDAT is emitted as
+the same jmp (retail's 0x0005E490 is identical to 0x0005EE90). Access digit is
+part of the identity: a `public` `releaseBuffer` mangles `QAE`, which no ledger
+row owns, and the gate then fails with `unresolved ?releaseBuffer@?$StringBase@D@@QAEXXZ`
+even though every byte still matches. The canonical header
+`game/Libraries/Source/WWVegas/WWLib/string_base.h` already spells exactly this.
+
+Measured on 11 TUs in the `??1AsciiString` definer set (census bae96e9c26), e.g.
+`game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishPreferencesUserNameRemove.cpp`:
+`./build.sh` Functions OK 1/1 both before and after, object_facts
+`??1AsciiString` wrong -> retail, `??1UnicodeString` wrong -> retail in
+`GameState_findNextSaveFilename.cpp`. An *include-order* fix does not help these
+units: none of the 95 wrong definers puts `campaignmanagerascii` ahead of
+`zhcanonascii`; the 29 units that do compile against the vendored Zero Hour
+standalone `AsciiString` are a separate case.

@@ -21,7 +21,8 @@ friend class AsciiString;
 
 private:
 	StringBase(const T *text);
-	~StringBase();
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 	void *m_data;
 };
 
