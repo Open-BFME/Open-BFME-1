@@ -113,23 +113,23 @@ class Rva00892360
 public:
 	static int s_value;
 };
-extern int g_Va0133F460;
-extern int g_Va013400CC;
-extern int g_Va013400F8;
-extern int g_Va0134052C;
+int g_Va0133F460 = 0;					// retail 0x0133F460
+int g_Va013400CC = 0;					// retail 0x013400CC
+int g_Va013400F8 = 0;					// retail 0x013400F8
+int g_Va0134052C = 0;					// retail 0x0134052C
 extern int g_Va01340578;
-extern int g_Va01341140;
+int g_Va01341140 = 0;					// retail 0x01341140
 namespace Debug_Statistics { extern int last_frame_sorting_polygons; }
 namespace Debug_Statistics { extern int last_frame_dx8_skin_vertices; }
 namespace Debug_Statistics { extern int last_frame_dx8_polygons; }
-extern int g_Va01346E08;
+int g_Va01346E08 = 0;					// retail 0x01346E08
 namespace Debug_Statistics { extern int last_frame_dx8_vertices; }
 namespace Debug_Statistics { extern int last_frame_dx8_renders; }
 extern int g_Va01346E48;
 namespace Debug_Statistics { extern int last_frame_sorting_vertices; }
 namespace Debug_Statistics { extern int last_frame_dx8_skin_renders; }
-extern int g_Va0134B20C;
-extern int g_Va0134FBB0;
+int g_Va0134B20C = 0;					// retail 0x0134B20C
+int g_Va0134FBB0 = 0;					// retail 0x0134FBB0
 extern unsigned int FreeCount;
 extern unsigned int AllocateCount;
 
