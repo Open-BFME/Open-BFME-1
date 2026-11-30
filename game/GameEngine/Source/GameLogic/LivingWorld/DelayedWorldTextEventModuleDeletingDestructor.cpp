@@ -17,13 +17,13 @@ struct Rva003BC170
 
 class DelayedWorldTextEventModule : public Rva003BC170
 {
-protected:
+public:
 	virtual ~DelayedWorldTextEventModule();
 private:
 	friend void forceDelayedWorldTextEventModuleDeletingDestructor();
 };
 
-// ??1DelayedWorldTextEventModule@@MAE@XZ present-unmatched
+// ??1DelayedWorldTextEventModule@@UAE@XZ present-unmatched
 DelayedWorldTextEventModule::~DelayedWorldTextEventModule()
 {
 }

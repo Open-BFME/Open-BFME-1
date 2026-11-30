@@ -4809,7 +4809,7 @@ name,address,notes
 ??1BeaconClientUpdate@@UAE@XZ,0x0003B31D,exact constructor 0x006030C0 and dedicated vtable 0x01115248 establish the complete destructor thunk called by wrapper 0x00603210
 ??1BeaconClientUpdateModuleData@@UAE@XZ,0x0000AC9A,exact constructor 0x006031C0 and dedicated vtable 0x01115280 establish the complete destructor thunk called by wrapper 0x006032C0
 ??1BehaviorModule@@UAE@XZ,0x00019565,Open-BFME5 SiegeDeploySpecialPower base dtor pin
-??1BezierProjectileBehaviorModuleData@@MAE@XZ,0x0004A14C,exact constructor 0x001EFD50 and dedicated vtable 0x00CA23E0 establish the protected complete destructor called by wrapper 0x001EFE50
+??1BezierProjectileBehaviorModuleData@@UAE@XZ,0x0004A14C,exact constructor 0x001EFD50 and dedicated vtable 0x00CA23E0 establish the protected complete destructor called by wrapper 0x001EFE50;ilt-verified=T1-access(efp=7.18e-03)
 ??1Bfme5RefPairVal@@QAE@XZ,0x0000EA43,ILT thunk to Mem004C5700 pair destructor used by Rva004C6370
 ??1Bfme5RefPairValE@@QAE@XZ,0x0003F148,ILT thunk to Mem004C57D0 pair destructor used by Rva004C64E0
 ??1BfmeAptScreenDisconnectScreen@@UAE@XZ,0x0050EA10,virtual dtor of the class whose ctor is pinned ??0BfmeAptScreenDisconnectScreen@@QAE@PAX@Z: resets vtables 0x01104DE8 and 0x01104DE4(+0x218) clears TheDisconnectMenu 0x012F4964 when it is this calls g_theWindowManager 0x00468090(0) unless the Quit flag this+0x261 is set unregisters DisconnectScreen::InitGadgets via 0x004629A0 then base dtor 0x00465430; called by the deleting dtor at 0x0050F633; ILT 0x00011C84
@@ -5154,7 +5154,7 @@ name,address,notes
 ??1DelayedLuaEventUpdateModuleData@@UAE@XZ,0x00049B4D,exact constructor 0x0028BBF0 and dedicated vtable 0x00CBD278 establish the protected complete destructor called by wrapper 0x0028BC70;ilt-verified=T1-access(efp=6.52e-03)
 ??1DelayedUpgrade@@MAE@XZ,0x00014C04,vtable 0x00CCC814 slots name DelayedUpgrade; protected complete destructor called by wrapper 0x002D4E20
 ??1DelayedWeaponSetUpgradeUpdate@@MAE@XZ,0x000241EF,destructor ILT to 0x0028C230
-??1DelayedWorldTextEventModule@@MAE@XZ,0x00013183,vtable 0x00CED9C0 slots name DelayedWorldTextEventModule; protected complete destructor called by wrapper 0x003BC2B0
+??1DelayedWorldTextEventModule@@UAE@XZ,0x00013183,vtable 0x00CED9C0 slots name DelayedWorldTextEventModule; protected complete destructor called by wrapper 0x003BC2B0;ilt-verified=T1-access(efp=4.57e-03)
 ??1DeletionUpdate@@MAE@XZ,0x00021B93,vtable 0x00CBD69C slots name DeletionUpdate; protected complete destructor called by wrapper 0x0028C6B0
 ??1DeletionUpdateModuleDataBase@@UAE@XZ,0x0000E421,Open-BFME5 pin
 ??1DemoTrapUpdate@@MAE@XZ,0x00010FD7,vtable 0x00CBD7A4 slots name DemoTrapUpdate; protected complete destructor called by wrapper 0x0028C900
@@ -8969,7 +8969,7 @@ name,address,notes
 ??1HordeGarrisonContain@@UAE@XZ,0x00038622,complete destructor route called by scalar wrapper 0x00249110; chain 0x00038622 -> 0x0021A2B0 -> 0x00037A24 -> GarrisonContain destructor 0x0021D9C0; existing forwarding pin only; evidence=diemodule-slot0-container-ondie.md
 ??1HordeGarrisonContainModuleData@@UAE@XZ,0x000486AD,destructor ILT used by the HordeGarrisonContainModuleData scalar-deleting destructor
 ??1HordeMemberCollide@@MAE@XZ,0x0002BA71,vtable 0x00CA9F04 slots name HordeMemberCollide; protected complete destructor called by wrapper 0x00216890
-??1HordeMemberCollideModuleData@@MAE@XZ,0x000424FB,exact constructor 0x00216790 and dedicated vtable 0x00CA9DD0 establish the protected complete destructor called by wrapper 0x00216900
+??1HordeMemberCollideModuleData@@UAE@XZ,0x000424FB,exact constructor 0x00216790 and dedicated vtable 0x00CA9DD0 establish the protected complete destructor called by wrapper 0x00216900;ilt-verified=T1-access(efp=4.57e-03)
 ??1HordeSiegeEngineContain@@MAE@XZ,0x00030099,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x0024A180;ilt-verified=T1-access(efp=2.28e-03)
 ??1HordeSiegeEngineContainModuleData@@UAE@XZ,0x000471A4,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x0022B0E0
 ??1HordeSiegeEngineContainModuleDataBase@@UAE@XZ,0x000179B8,Open-BFME5 pin
@@ -9922,7 +9922,7 @@ name,address,notes
 ??1TileData@@UAE@XZ,0x000397B6,TileData complete destructor ILT called by the scalar-deleting destructor at 0x006D68C0
 ??1TimeCodedMorphKeysClass@@QAE@XZ,0x0002BFF3,exact retail rel32 target of ??_ETimeCodedMorphKeysClass@@QAEPAXI@Z -- a deleting destructor calls its own class's scalar body and nothing else; replaces a pinharvest x1 guess at 0x00029BEA whose body 0x005D6280 is ??1SphereEmissionVolumeModuleTemplate@FXParticleSystem@@UAE@XZ
 ??1TimedOperationNode@@UAE@XZ,0x00018593,ILT for the identified TimedOperationNode complete destructor at RVA 0x0007B8B0
-??1TintDrawableFXNugget@@MAE@XZ,0x00044477,vtable 0x00CF34F0 slots name TintDrawableFXNugget; protected complete destructor called by wrapper 0x00429DF0
+??1TintDrawableFXNugget@@UAE@XZ,0x00044477,vtable 0x00CF34F0 slots name TintDrawableFXNugget; protected complete destructor called by wrapper 0x00429DF0;ilt-verified=T1-access(efp=2.61e-03)
 ??1ToggleHiddenSpecialAbilityUpdate@@MAE@XZ,0x0003610B,destructor ILT to 0x0026C030
 ??1ToggleMountedSpecialAbilityUpdate@@MAE@XZ,0x0003E5E5,vtable 0x00CB88E8 slots name ToggleMountedSpecialAbilityUpdate; protected complete destructor called by wrapper 0x0026C790
 ??1TooltipUpgradeModuleDataBase@@UAE@XZ,0x0001B97D,Open-BFME5 pin
@@ -12538,7 +12538,7 @@ name,address,notes
 ??_GBaseUpgrade@@MAEPAXI@Z,0x0000DEF9,vtable 0x00CCC0EC slot zero routes through this ILT to scalar wrapper 0x002D3900
 ??_GBeaconClientUpdate@@UAEPAXI@Z,0x00041E25,constructor-installed vtable 0x01115248 slot zero routes through this ILT to 0x00603210
 ??_GBeaconClientUpdateModuleData@@UAEPAXI@Z,0x000217BA,constructor-installed vtable 0x01115280 slot zero routes through this ILT to 0x006032C0
-??_GBezierProjectileBehaviorModuleData@@MAEPAXI@Z,0x0004B06F,dedicated vtable 0x00CA23E0 slot zero routes through this ILT to scalar wrapper 0x001EFE50
+??_GBezierProjectileBehaviorModuleData@@UAEPAXI@Z,0x0004B06F,dedicated vtable 0x00CA23E0 slot zero routes through this ILT to scalar wrapper 0x001EFE50;ilt-verified=T1-access(efp=7.18e-03)
 ??_GBfmeAptScreenDisconnectScreen@@UAEPAXI@Z,0x0050F630,scalar deleting dtor: vtable 0x01104DE8 slot 0 through ILT 0x00041F8D and the +0x218 adjustor 0x0050EAF0; calls ??1 0x0050EA10 via ILT 0x00011C84 then operator delete when flag bit 0; ledger row ??_GGen_dtor_0050f630 is this body
 ??_GBfmeAptScreenDisconnectScreen@@WCBI@AEPAXI@Z,0x0050EAF0,EXTRA(not in W3 list) adjustor{536} thunk: sub ecx 0x218 then jmp ILT 0x00041F8D to the deleting dtor 0x0050F630; vtable 0x01104DE4 slot 0 (the +0x218 base of the screen)
 ??_GBfmeAptScreenMapTransfer@@MAEPAXI@Z,0x0002B51C,dedicated vtable 0x00D05048 slot zero routes through this ILT to scalar wrapper 0x005102E0
@@ -12579,7 +12579,7 @@ name,address,notes
 ??_GDelayedLuaEventUpdateModuleData@@UAEPAXI@Z,0x0000DECC,dedicated vtable 0x00CBD278 slot zero routes through this ILT to scalar wrapper 0x0028BC70;ilt-verified=T1-access(efp=6.52e-03)
 ??_GDelayedUpgrade@@MAEPAXI@Z,0x0000F7CC,vtable 0x00CCC814 slot zero routes through this ILT to scalar wrapper 0x002D4E20
 ??_GDelayedWeaponSetUpgradeUpdate@@MAEPAXI@Z,0x0002350B,primary class vftable slot zero ILT to 0x0028C3E0
-??_GDelayedWorldTextEventModule@@MAEPAXI@Z,0x00007F36,vtable 0x00CED9C0 slot zero routes through this ILT to scalar wrapper 0x003BC2B0
+??_GDelayedWorldTextEventModule@@UAEPAXI@Z,0x00007F36,vtable 0x00CED9C0 slot zero routes through this ILT to scalar wrapper 0x003BC2B0;ilt-verified=T1-access(efp=4.57e-03)
 ??_GDeletionUpdate@@MAEPAXI@Z,0x00041849,vtable 0x00CBD69C slot zero routes through this ILT to scalar wrapper 0x0028C6B0
 ??_GDemoTrapUpdate@@MAEPAXI@Z,0x000330C3,vtable 0x00CBD7A4 slot zero routes through this ILT to scalar wrapper 0x0028C900
 ??_GDemoTrapUpdateModuleData@@MAEPAXI@Z,0x0000C784,dedicated vtable 0x00CBD7D8 slot zero routes through this ILT to scalar wrapper 0x0028CA30
@@ -12646,7 +12646,7 @@ name,address,notes
 ??_GHitReactionBehavior@@MAEPAXI@Z,0x0003046D,vtable 0x00CA4CB4 slot zero routes through this ILT to scalar wrapper 0x00200350
 ??_GHordeAIUpdate@@MAEPAXI@Z,0x00011B44,vtable 0x00CC8398 slot zero routes through this ILT to scalar wrapper 0x002C4450
 ??_GHordeMemberCollide@@MAEPAXI@Z,0x00017760,vtable 0x00CA9F04 slot zero routes through this ILT to scalar wrapper 0x00216890
-??_GHordeMemberCollideModuleData@@MAEPAXI@Z,0x00044521,dedicated vtable 0x00CA9DD0 slot zero routes through this ILT to scalar wrapper 0x00216900
+??_GHordeMemberCollideModuleData@@UAEPAXI@Z,0x00044521,dedicated vtable 0x00CA9DD0 slot zero routes through this ILT to scalar wrapper 0x00216900;ilt-verified=T1-access(efp=4.57e-03)
 ??_GHordeWorkerAIUpdate@@MAEPAXI@Z,0x0001E53D,vtable 0x00CC8790 slot zero routes through this ILT to scalar wrapper 0x002C4B30
 ??_GHotKeyManager@@UAEPAXI@Z,0x00046F1A,constructor-installed vtable 0x0110DE08 slot zero routes through this ILT to scalar wrapper 0x005B3AA0
 ??_GImmortalBody@@MAEPAXI@Z,0x0003C8AD,primary class vtable slot zero ILT to 0x00213AA0;ilt-verified=T1-access(efp=3.26e-03)
@@ -12814,7 +12814,7 @@ name,address,notes
 ??_GTemporarilyDefectUpdate@@MAEPAXI@Z,0x00038A91,vtable 0x00CC4DCC slot zero routes through this ILT to scalar wrapper 0x002B0C30
 ??_GTerrainType@@UAEPAXI@Z,0x000209D2,exact TerrainType constructor 0x000A82F0 installs vtable 0x01080F0C whose slot zero routes through this ILT to wrapper 0x000A8650
 ??_GTextOnFrameTransition@@MAEPAXI@Z,0x0000D1F2,vtable 0x00D0CC98 slot zero routes through this ILT to scalar wrapper 0x005A03E0
-??_GTintDrawableFXNugget@@MAEPAXI@Z,0x00028AD3,vtable 0x00CF34F0 slot zero routes through this ILT to scalar wrapper 0x00429DF0
+??_GTintDrawableFXNugget@@UAEPAXI@Z,0x00028AD3,vtable 0x00CF34F0 slot zero routes through this ILT to scalar wrapper 0x00429DF0;ilt-verified=T1-access(efp=2.61e-03)
 ??_GToggleHiddenSpecialAbilityUpdate@@MAEPAXI@Z,0x0002C8CC,primary class vtable slot zero ILT to 0x0026C1E0
 ??_GToggleMountedSpecialAbilityUpdate@@MAEPAXI@Z,0x000301F2,vtable 0x00CB88E8 slot zero routes through this ILT to scalar wrapper 0x0026C790
 ??_GToppleUpdate@@MAEPAXI@Z,0x0000CCCF,primary class vftable slot zero ILT to 0x002B1210

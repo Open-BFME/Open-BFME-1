@@ -7,7 +7,7 @@
 
 class HordeMemberCollideModuleData
 {
-protected:
+public:
 	virtual ~HordeMemberCollideModuleData();
 private:
 	friend void forceHordeMemberCollideModuleDataDeletingDestructor(const HordeMemberCollideModuleData &that);

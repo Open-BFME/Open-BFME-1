@@ -112,6 +112,7 @@ class ScriptEngine
 {
 public:
 	AsciiString getStats( Real *curTimePtr, Real *script1Time, Real *script2Time );
+protected:
 	bool evaluateTimer(Condition *condition);
 
 protected:

@@ -7,7 +7,7 @@
 
 class BezierProjectileBehaviorModuleData
 {
-protected:
+public:
 	virtual ~BezierProjectileBehaviorModuleData();
 private:
 	friend void forceBezierProjectileBehaviorModuleDataDeletingDestructor(const BezierProjectileBehaviorModuleData &);

@@ -41,6 +41,7 @@ class ScriptEngine
 {
 public:
 	// Matches the already recovered evaluateTimer declaration.
+protected:
 	bool evaluateTimer(Condition *condition);
 protected:
 	bool evaluateCounter(Condition *condition);

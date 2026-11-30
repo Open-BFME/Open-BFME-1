@@ -7,7 +7,7 @@
 
 class TintDrawableFXNugget
 {
-protected:
+public:
 	virtual ~TintDrawableFXNugget();
 private:
 	friend void forceTintDrawableFXNuggetDeletingDestructor(const TintDrawableFXNugget &);
