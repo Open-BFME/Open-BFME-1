@@ -39,8 +39,15 @@ public:
 // identity of the builder it reaches is
 // ?buildFieldParse@TransportAIUpdateModuleData@@SAXAAVMultiIniFieldParse@@@Z,
 // still address-derived in the ledger.
-// retired debt: ?j_0003572e@@YAXXZ replaced with _TransportAIUpdateFieldParse
+// The pointer this unit installs is retail's five-byte incremental-link thunk at
+// RVA 0x0003572E. dir32_addresses.csv records five ICF-folded buildFieldParse
+// names at that address, this one included, so the reference keeps the C
+// spelling it had; what it lacked was a definition, which is why the census link
+// reported `unresolved _TransportAIUpdateFieldParse`. The alias below supplies
+// one from the matched gen-thunk row without changing the reference's name (the
+// DIR32 site is masked, but a renamed reference would be a new identity row).
 extern "C" void TransportAIUpdateFieldParse();
+#pragma comment(linker, "/alternatename:_TransportAIUpdateFieldParse=?j_0003572e@@YAXXZ")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/TransportAIUpdate.h
 class TransportAIUpdate
