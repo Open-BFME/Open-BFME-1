@@ -63,6 +63,16 @@ public:
 	virtual void sendOne(BfmeMsgVJH *msg, int a) throw();
 };
 
+// Three unresolved names, each a spelling of a body the ledger already has:
+// the dir32-recorded completion callback (0x00BF5AC0) is the rowed forwarder
+// ?Rva007F5AC0@@YAXPAVRva007E8810Message@@PAVRva007F7980Browser@@@Z (RVA 0x007F5AC0, V2FeslBrowserEvents.cpp); setError is
+// ?m@Gen_007e88c0@@QAEXH@Z (10 B, 0x007E88C0) and bfmeGet992C is
+// ?m@Gen_007e88b0@@QAEHXZ (4 B, 0x007E88B0), both the addresses
+// symbols.csv pins those spellings to.
+#pragma comment(linker, "/alternatename:?BfmeGameBrowserVJQCallback@@YGXXZ=?Rva007F5AC0@@YAXPAVRva007E8810Message@@PAVRva007F7980Browser@@@Z")
+#pragma comment(linker, "/alternatename:?setError@Rva007E8810Message@@QAEXH@Z=?m@Gen_007e88c0@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?bfmeGet992C@BfmeAsk992@@QAEHXZ=?m@Gen_007e88b0@@QAEHXZ")
+
 extern void __stdcall BfmeGameBrowserVJQCallback();
 
 class BfmeBVJQ
