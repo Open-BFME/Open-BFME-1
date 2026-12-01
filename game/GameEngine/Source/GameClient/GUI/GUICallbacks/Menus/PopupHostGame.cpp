@@ -144,14 +144,16 @@ _Rb_tree<const LadderInfo *, const LadderInfo *, _Identity<const LadderInfo *>,
 // DEFINES ////////////////////////////////////////////////////////////////////
 //-----------------------------------------------------------------------------
 
+// Retail 0x012F3EF0 / 0x012F3EF4 / 0x012F3F08 are external NameKeyType cells, so
+// these three window ids are not TU-local (their neighbours here still are).
 static NameKeyType parentPopupID = NAMEKEY_INVALID;
-static NameKeyType textEntryGameNameID = NAMEKEY_INVALID;
-static NameKeyType buttonCreateGameID = NAMEKEY_INVALID;
+NameKeyType textEntryGameNameID = NAMEKEY_INVALID;
+NameKeyType buttonCreateGameID = NAMEKEY_INVALID;
 static NameKeyType checkBoxAllowObserversID = NAMEKEY_INVALID;
 static NameKeyType textEntryGameDescriptionID = NAMEKEY_INVALID;
 static NameKeyType buttonCancelID = NAMEKEY_INVALID;
 static NameKeyType textEntryLadderPasswordID = NAMEKEY_INVALID;
-static NameKeyType comboBoxLadderNameID = NAMEKEY_INVALID;
+NameKeyType comboBoxLadderNameID = NAMEKEY_INVALID;
 static NameKeyType textEntryGamePasswordID = NAMEKEY_INVALID;
 static NameKeyType checkBoxLimitArmiesID = NAMEKEY_INVALID;
 static NameKeyType checkBoxUseStatsID = NAMEKEY_INVALID;

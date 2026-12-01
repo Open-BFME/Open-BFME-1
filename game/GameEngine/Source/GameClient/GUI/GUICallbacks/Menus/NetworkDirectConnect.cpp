@@ -279,11 +279,14 @@ extern Bool LANbuttonPushed;
 extern Bool LANisShuttingDown;
 
 static Bool isShuttingDown = false;
-static Bool buttonPushed = false;
+// Retail 0x012F3E9D / 0x012F3EA4 / 0x012F3EA8 are external cells of this TU:
+// NetworkDirectConnectSystem.cpp reads the two window ids through `extern
+// NameKeyType buttonHostID/buttonJoinID`, so neither is TU-local.
+Bool buttonPushed = false;
 
 static NameKeyType buttonBackID = NAMEKEY_INVALID;
-static NameKeyType buttonHostID = NAMEKEY_INVALID;
-static NameKeyType buttonJoinID = NAMEKEY_INVALID;
+NameKeyType buttonHostID = NAMEKEY_INVALID;
+NameKeyType buttonJoinID = NAMEKEY_INVALID;
 static NameKeyType editPlayerNameID = NAMEKEY_INVALID;
 static NameKeyType comboboxRemoteIPID = NAMEKEY_INVALID;
 static NameKeyType staticLocalIPID = NAMEKEY_INVALID;
