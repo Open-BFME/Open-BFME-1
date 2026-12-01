@@ -61,6 +61,9 @@ public:
 private:
 	int m_bfmeBody[3];
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_00033640@@YAXXZ
+// (game/gen_small/thunks_024.cpp, matched gen-thunk, target 0x006e13b0), so bind it there.
+#pragma comment(linker, "/alternatename:?set@BfmeSortElem20Tail@@QAEXABV1@@Z=?j_00033640@@YAXXZ")
 
 struct S4SortElem20
 {
