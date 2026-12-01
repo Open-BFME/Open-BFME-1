@@ -36,7 +36,7 @@ class SidesInfo
     Dict m_dict;
 public:
     Dict *getDict() { return &m_dict; }
-    BuildListInfo *getBuildList() { return m_buildList; }
+    BuildListInfo *getBuildListLocal() { return m_buildList; }
     void releaseBuildList() { m_buildList = 0; }
 };
 class SidesList
@@ -69,7 +69,7 @@ class Player
     NameKeyType m_playerNameKey;
 public:
     int m_playerIndex;
-    int getPlayerIndex() const { return m_playerIndex; }
+    int getPlayerIndexLocal() const { return m_playerIndex; }
     NameKeyType getPlayerNameKey() const { return m_playerNameKey; }
     // 0x000DB020 through ILT 0x0000E5E8; identity_evidence/0x000db020.md.
     void initFromDict(const Dict *);
@@ -99,9 +99,9 @@ public:
     virtual void init();
     virtual void newGame();
     Player *getNeutralPlayer() { return m_players[0]; }
-    Player *getNthPlayer(int i)
+    Player *getNthPlayerLocal(int i)
     { return i < 0 || i >= 32 ? 0 : m_players[i]; }
-    Player *findPlayerWithNameKey(NameKeyType key)
+    Player *findPlayerWithNameKeyLocal(NameKeyType key)
     {
         for (int i=0; i<m_playerCount; ++i)
             if (m_players[i]->getPlayerNameKey() == key) return m_players[i];
@@ -127,7 +127,7 @@ void PlayerList::setLocalPlayer(Player *player)
         player->becomingLocalPlayer(true);
     }
     if (TheShroudManager)
-        TheShroudManager->m_008F7380(player->getPlayerIndex(), d_001072a0);
+        TheShroudManager->m_008F7380(player->getPlayerIndexLocal(), d_001072a0);
     if ((*reinterpret_cast<Gen_012ED5C0 **>(&TheTaintManager))) (*reinterpret_cast<Gen_012ED5C0 **>(&TheTaintManager))->m_00880E10(d_001072f0);
 }
 
@@ -156,14 +156,14 @@ void PlayerList::newGame()
             setLocalPlayer(p);
             setLocal = true;
         }
-        p->setBuildList(TheSidesList->getSideInfo(i)->getBuildList());
+        p->setBuildList(TheSidesList->getSideInfo(i)->getBuildListLocal());
         TheSidesList->getSideInfo(i)->releaseBuildList();
     }
     if (!setLocal)
     {
         for (i=0; i<TheSidesList->getNumSides(); ++i)
         {
-            Player *p = getNthPlayer(i);
+            Player *p = getNthPlayerLocal(i);
             if (p != getNeutralPlayer())
             {
                 p->setPlayerType(PLAYER_HUMAN, false);
@@ -177,18 +177,18 @@ void PlayerList::newGame()
     for (i=0; i<TheSidesList->getNumSides(); ++i)
     {
         Dict *d = TheSidesList->getSideInfo(i)->getDict();
-        Player *p = findPlayerWithNameKey(TheNameKeyGenerator->nameToKey(d->getAsciiString(TheKey_playerName.key()).str()));
+        Player *p = findPlayerWithNameKeyLocal(TheNameKeyGenerator->nameToKey(d->getAsciiString(TheKey_playerName.key()).str()));
         AsciiString tok;
         AsciiString enemies = d->getAsciiString(TheKey_playerEnemies.key());
         while (enemies.nextToken(&tok))
         {
-            Player *p2 = findPlayerWithNameKey(TheNameKeyGenerator->nameToKey(tok.str()));
+            Player *p2 = findPlayerWithNameKeyLocal(TheNameKeyGenerator->nameToKey(tok.str()));
             if (p2) p->setPlayerRelationship(p2, ENEMIES);
         }
         AsciiString allies = d->getAsciiString(TheKey_playerAllies.key());
         while (allies.nextToken(&tok))
         {
-            Player *p2 = findPlayerWithNameKey(TheNameKeyGenerator->nameToKey(tok.str()));
+            Player *p2 = findPlayerWithNameKeyLocal(TheNameKeyGenerator->nameToKey(tok.str()));
             if (p2) p->setPlayerRelationship(p2, ALLIES);
         }
         p->setPlayerRelationship(p, ALLIES);

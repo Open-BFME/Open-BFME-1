@@ -87,11 +87,11 @@ public:
 	virtual void slot48() = 0;
 	virtual void slot4c() = 0;
 
-	const ThingTemplate *getTemplate() const { return m_template; }
+	const ThingTemplate *getTemplateLocal() const { return m_template; }
 
-	Bool isKindOf(KindOfType kind) const
+	Bool isKindOfLocal(KindOfType kind) const
 	{
-		return (getTemplate()->m_kindOf & kind) != 0;
+		return (getTemplateLocal()->m_kindOf & kind) != 0;
 	}
 
 	OVERRIDE<ThingTemplate> m_template;
@@ -275,8 +275,8 @@ class BuildListInfo
 public:
 	Bool isSupplyBuilding() const { return *(const Bool *)((const char *)this + 0x7c); }
 	Int getDesiredGatherers() const { return *(const Int *)((const char *)this + 0x80); }
-	Int getCurrentGatherers() const { return *(const Int *)((const char *)this + 0x84); }
-	void setCurrentGatherers(Int count) { *(Int *)((char *)this + 0x84) = count; }
+	Int getCurrentGatherersLocal() const { return *(const Int *)((const char *)this + 0x84); }
+	void setCurrentGatherersLocal(Int count) { *(Int *)((char *)this + 0x84) = count; }
 	ObjectID getObjectID() const { return *(const ObjectID *)((const char *)this + 0x48); }
 	BuildListInfo *getNext() const { return *(BuildListInfo *const *)((const char *)this + 0x2c); }
 };
@@ -368,7 +368,7 @@ void AIPlayer::onUnitProduced(Object *factory, Object *unit)
 		for (order = team->m_workOrders; order; order = order->m_next)
 		{
 			if (order->m_factoryID == factory->getID() && order->m_numCompleted < order->m_numRequired &&
-				unit->getTemplate()->isEquivalentTo(order->m_thing))
+				unit->getTemplateLocal()->isEquivalentTo(order->m_thing))
 			{
 				order->m_numCompleted++;
 				if (team->m_team)
@@ -404,12 +404,12 @@ void AIPlayer::onUnitProduced(Object *factory, Object *unit)
 							for (BuildListInfo *info = m_player->getBuildList(); info; info = info->getNext())
 							{
 								if (info->isSupplyBuilding() && info->getDesiredGatherers() > 0 &&
-									info->getDesiredGatherers() > info->getCurrentGatherers())
+									info->getDesiredGatherers() > info->getCurrentGatherersLocal())
 								{
 									Object *obj = TheGameLogic->findObjectByID(info->getObjectID());
 									if (obj)
 									{
-										info->setCurrentGatherers(info->getCurrentGatherers() + 1);
+										info->setCurrentGatherersLocal(info->getCurrentGatherersLocal() + 1);
 										ai->aiDock(obj, CMD_FROM_PLAYER);
 									}
 								}
@@ -422,7 +422,7 @@ void AIPlayer::onUnitProduced(Object *factory, Object *unit)
 			}
 		}
 	}
-	if (!supplyTruck && unit->isKindOf(KINDOF_DOZER))
+	if (!supplyTruck && unit->isKindOfLocal(KINDOF_DOZER))
 	{
 		if (m_dozerQueuedForRepair)
 		{

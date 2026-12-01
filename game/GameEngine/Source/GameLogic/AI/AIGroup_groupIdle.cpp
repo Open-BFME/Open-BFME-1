@@ -186,7 +186,7 @@ class Object
 public:
 	AIUpdateInterface *getAIUpdateInterface() { return m_ai; }
 	UnsignedInt getStatusBits() const { return m_statusBits; }
-	ContainModuleInterface *getContain() const { return m_contain; }
+	ContainModuleInterface *getContainLocal() const { return m_contain; }
 
 protected:
 	// Retail's Object::findModule (ILT 0x0002AE23): protected, const, returns
@@ -288,7 +288,7 @@ void AIGroup::groupIdle(Int commandSource)
 		}
 		else
 		{
-			ContainModuleInterface *contain = obj->getContain();
+			ContainModuleInterface *contain = obj->getContainLocal();
 			if (contain)
 				contain->iterateContained(bfmeGoBUA,
 					(void *)&commandSource, true);
