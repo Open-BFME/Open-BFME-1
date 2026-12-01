@@ -7,7 +7,7 @@
 
 #include "ascii_string.h"
 
-struct FieldParse;
+#include "../../Include/Common/FieldParse.h"
 extern const FieldParse g_01084130[];
 
 class INI
@@ -35,3 +35,16 @@ LibraryMap::LibraryMap(INI *ini)
 	((StringBase<char> *)this)->set(name, length);
 	source->initFromINI(this, g_01084130);
 }
+
+// The table this TU's matched body pushes, at retail VA 0x01084130: 1 FieldParse
+// entries read out of .rdata (keyword pointer, decorated parser, userData, field
+// offset) and closed by the all-zero 16-byte terminator, 32 B in all.  The single keyword is a LibraryMap name the parse
+// callback appends to the vector at +0x4 through the stub 0x0003D834.
+
+extern "C" void __identifier( "?j_0003d834@@YAXXZ" )( INI *, void *, void *, const void * );
+
+const FieldParse g_01084130[] =
+{
+	{ "LibraryMap", __identifier( "?j_0003d834@@YAXXZ" ), 0, 0x0 },
+	{ 0, 0, 0, 0 }
+};
