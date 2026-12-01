@@ -9,6 +9,9 @@ public:
 private:
 	char m_pad[0x54];
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_0000af38@@YAXXZ
+// (game/gen_small/thunks_004.cpp, matched gen-thunk, target 0x00baf200), so bind it there.
+#pragma comment(linker, "/alternatename:??0Rva007B12F0Base@@QAE@XZ=?j_0000af38@@YAXXZ")
 
 class Rva007B1380 : public Rva007B12F0Base
 {
