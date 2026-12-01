@@ -84,3 +84,7 @@ Rva00361960 *Rva00363360LivingWorldEntryStore::findByField10(
 	}
 	return 0;
 }
+
+// ??1BfmeSharedString@@QAE@XZ is rowed at 0x00887940, the same address as
+// ?releaseBuffer@?$StringBase@D@@AAEXXZ, so the declared-only dtor binds to that body.
+#pragma comment(linker, "/alternatename:??1BfmeSharedString@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
