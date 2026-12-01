@@ -1,4 +1,15 @@
 // cl: /Igame/Libraries/Source/WWVegas/WWLib
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeGet1052@BfmeE1052@@QAEHXZ=?j_00020824@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeHas1052@BfmeTab1052@@QAEDHH@Z=?j_0001da34@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeReg1052@BfmeN1052@@QAEXPAHP6AXXZ@Z=?j_00043e4b@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeStep1052@BfmeSubF1052@@QAEXXZ=?j_000107c6@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeTail1052@BfmeL1052@@QAEXPAUBfmeM1052@@@Z=?j_0004115a@@YAXXZ")
+#pragma comment(linker, "/alternatename:_bfmeHook1052=?j_0003695d@@YAXXZ")
 // Open-BFME5 conversions.
 
 class BfmeTab1052

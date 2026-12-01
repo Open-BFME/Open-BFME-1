@@ -1,3 +1,15 @@
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeAllocUNB@@YAPAXI@Z=??2Gen007F0130@@SAPAXI@Z")
+#pragma comment(linker, "/alternatename:?bfmeBaseUNC@BfmeThingUNC@@QAEXXZ=?bfmeReset@Gen_00808B80@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFreeArrayUND@@YAXPAX@Z=??_V@YAXPAX@Z")
+#pragma comment(linker, "/alternatename:?bfmeFreeRecUNA@@YAXPAX@Z=?Rva00806580@@YAXPAURva00806580Record@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeFreeUNA@@YAXPAXH@Z=??3Gen007F0170@@SAXPAX@Z")
+#pragma comment(linker, "/alternatename:?bfmeNextIdUNC@@YAHXZ=_Rva0080E440")
+#pragma comment(linker, "/alternatename:?bfmeSetUND@BfmeStrUND@@QAEXPBD@Z=?set@?$StringBase@D@@QAEXABV1@@Z")
 // Open-BFME5 conversions.
 
 extern void *g_bfmeVftAUNA[];
