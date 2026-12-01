@@ -151,7 +151,9 @@ struct Gen_t_000ef440_k4
 	int a[1];
 	Gen_t_000ef440_k4();
 	Gen_t_000ef440_k4(const Gen_t_000ef440_k4&);
-	~Gen_t_000ef440_k4();
+	// Retail emits no out-of-line ??1Gen_t_000ef440_k4 (the 0x000EF440 body is the
+	// enclosing _Rb_tree dtor), so the element dtor is trivial and inline.
+	~Gen_t_000ef440_k4() {}
 	Gen_t_000ef440_k4& operator=(const Gen_t_000ef440_k4&);
 };
 
