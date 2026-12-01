@@ -13,7 +13,7 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-struct FieldParse;
+#include "../../../Include/Common/FieldParse.h"
 
 class INIException
 {
@@ -63,3 +63,19 @@ void Rva00365B40( INI *ini, void *instance, void *, const void * )
 	else
 		throw INIException( 3, "ParseEnableRegion::Invalid data passed in." );
 }
+
+// The table this TU's matched body pushes, at retail VA 0x010E8FE8: 3 FieldParse
+// entries read out of .rdata (keyword pointer, decorated parser, userData 0, field
+// offset) and closed by the all-zero 16-byte terminator, 64 B in all.
+
+extern "C" void __identifier( "?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?parseInt@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?parseBool@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+
+extern const FieldParse Rva00365B40RecordFieldParseTable[] =
+{
+	{ "ThingTemplate", __identifier( "?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x4 },
+	{ "Quantity", __identifier( "?parseInt@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x34 },
+	{ "Default", __identifier( "?parseBool@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x38 },
+	{ 0, 0, 0, 0 }
+};

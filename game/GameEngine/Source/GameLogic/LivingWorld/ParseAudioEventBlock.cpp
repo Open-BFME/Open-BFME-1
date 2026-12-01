@@ -10,7 +10,7 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-struct FieldParse;
+#include "../../../Include/Common/FieldParse.h"
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement( long volatile *lpAddend );
 
@@ -88,3 +88,19 @@ void ParseAudioEventBlock( INI *ini, void *instance, void *, const void * )
 	else
 		throw INIException( 3, "ParseAudioEventBlock::Invalid data passed in." );
 }
+
+// The table this TU's matched body pushes, at retail VA 0x010ECDC8: 3 FieldParse
+// entries read out of .rdata (keyword pointer, decorated parser, userData 0, field
+// offset) and closed by the all-zero 16-byte terminator, 64 B in all.
+
+extern "C" void __identifier( "?parseSecondsToMillis@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_00018e7b@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?parseBool@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+
+extern const FieldParse Rva003B7780FieldParseTable[] =
+{
+	{ "DelayFromActStart", __identifier( "?parseSecondsToMillis@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x4 },
+	{ "Sound", __identifier( "?j_00018e7b@@YAXXZ" ), 0, 0x8 },
+	{ "SummaryEvent", __identifier( "?parseBool@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0xC },
+	{ 0, 0, 0, 0 }
+};

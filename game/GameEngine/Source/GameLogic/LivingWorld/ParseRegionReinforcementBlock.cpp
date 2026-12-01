@@ -98,7 +98,7 @@ private:
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-struct FieldParse;
+#include "../../../Include/Common/FieldParse.h"
 
 class INIException
 {
@@ -264,3 +264,25 @@ void ParseRegionReinforcementBlock( INI *ini, void *instance, void *, const void
 	else
 		throw INIException( 3, "ParseRegionReinforcementBlock::Invalid data passed in." );
 }
+
+// The table this TU's matched body pushes, at retail VA 0x010ED6A0: 7 FieldParse
+// entries read out of .rdata (keyword pointer, decorated parser, userData 0, field
+// offset) and closed by the all-zero 16-byte terminator, 128 B in all.
+
+extern "C" void __identifier( "?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?parseAsciiStringVectorAppend@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?parseInt@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_00016478@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?parseBool@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+
+extern const FieldParse Rva003BABE0RecordFieldParseTable[] =
+{
+	{ "RegionName", __identifier( "?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x4 },
+	{ "AddReinforcementArmy", __identifier( "?parseAsciiStringVectorAppend@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x8 },
+	{ "CloseDistanceTime", __identifier( "?parseInt@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x14 },
+	{ "MediumDistanceTime", __identifier( "?parseInt@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x18 },
+	{ "FarDistanceTime", __identifier( "?parseInt@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x1C },
+	{ "PathFindRule", __identifier( "?j_00016478@@YAXXZ" ), 0, 0x0 },
+	{ "AutoSummon", __identifier( "?parseBool@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x22 },
+	{ 0, 0, 0, 0 }
+};

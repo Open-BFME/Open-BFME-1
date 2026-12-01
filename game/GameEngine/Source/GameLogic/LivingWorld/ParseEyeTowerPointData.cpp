@@ -9,7 +9,7 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-struct FieldParse;
+#include "../../../Include/Common/FieldParse.h"
 
 class INIException
 {
@@ -59,3 +59,15 @@ void ParseEyeTowerPointData( INI *ini, void *instance, void *, const void * )
 	else
 		throw INIException( 3, "ParseEyeTowerPointData::Invalid data passed in." );
 }
+
+// The table this TU's matched body pushes, at retail VA 0x010ED784: 1 FieldParse
+// entries read out of .rdata (keyword pointer, decorated parser, userData 0, field
+// offset) and closed by the all-zero 16-byte terminator, 32 B in all.
+
+extern "C" void __identifier( "?j_0000b960@@YAXXZ" )( INI *, void *, void *, const void * );
+
+extern const FieldParse Rva003BAE20RecordFieldParseTable[] =
+{
+	{ "LookPoint", __identifier( "?j_0000b960@@YAXXZ" ), 0, 0x0 },
+	{ 0, 0, 0, 0 }
+};

@@ -14,7 +14,7 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-struct FieldParse;
+#include "../../../Include/Common/FieldParse.h"
 
 struct Rva003B2BB0StringData
 {
@@ -76,3 +76,48 @@ void ParseLivingWorldCampaignAct( INI *ini, void *instance, void *, const void *
 	ini->initFromINI( &record, Rva003B2BB0FieldParseTable );
 	((Rva003B2BB0Owner *)instance)->append( &record );
 }
+
+// The table this TU's matched body pushes, at retail VA 0x010EC9B8: 18 FieldParse
+// entries read out of .rdata (keyword pointer, decorated parser, userData 0, field
+// offset) and closed by the all-zero 16-byte terminator, 304 B in all.
+
+extern "C" void __identifier( "?j_0002d943@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_000139e4@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_00005a4c@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?parseAsciiStringVectorAppend@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_0000d8fa@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_0002e974@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_00020fa4@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_0003db4f@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_00034cd4@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_00029ca3@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_0002c65b@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_00044382@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?parseBool@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_0003d212@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_0003d04b@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_0004ad5e@@YAXXZ" )( INI *, void *, void *, const void * );
+
+extern const FieldParse Rva003B2BB0FieldParseTable[] =
+{
+	{ "EnableRegion", __identifier( "?j_0002d943@@YAXXZ" ), 0, 0x0 },
+	{ "ForceBattle", __identifier( "?j_000139e4@@YAXXZ" ), 0, 0x0 },
+	{ "SpawnArmy", __identifier( "?j_00005a4c@@YAXXZ" ), 0, 0x0 },
+	{ "DespawnArmy", __identifier( "?parseAsciiStringVectorAppend@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x38 },
+	{ "CallActSubroutine", __identifier( "?parseAsciiStringVectorAppend@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x44 },
+	{ "JumpToAct", __identifier( "?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x50 },
+	{ "MoveArmy", __identifier( "?j_0000d8fa@@YAXXZ" ), 0, 0x0 },
+	{ "ToggleArmyControl", __identifier( "?j_0002e974@@YAXXZ" ), 0, 0x0 },
+	{ "RegionReinforcements", __identifier( "?j_00020fa4@@YAXXZ" ), 0, 0x0 },
+	{ "MergePlayerArmy", __identifier( "?j_0003db4f@@YAXXZ" ), 0, 0x0 },
+	{ "MoveCamera", __identifier( "?j_00034cd4@@YAXXZ" ), 0, 0x0 },
+	{ "SplineCamera", __identifier( "?j_00029ca3@@YAXXZ" ), 0, 0x0 },
+	{ "WorldText", __identifier( "?j_0002c65b@@YAXXZ" ), 0, 0x0 },
+	{ "AudioEvent", __identifier( "?j_00044382@@YAXXZ" ), 0, 0x0 },
+	{ "EndAct", __identifier( "?parseBool@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0xD8 },
+	{ "UpdateAnimObject", __identifier( "?j_0003d212@@YAXXZ" ), 0, 0x0 },
+	{ "EyeTowerPoints", __identifier( "?j_0003d04b@@YAXXZ" ), 0, 0x0 },
+	{ "ModifyArmyEntry", __identifier( "?j_0004ad5e@@YAXXZ" ), 0, 0x0 },
+	{ 0, 0, 0, 0 }
+};
