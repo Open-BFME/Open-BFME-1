@@ -53,8 +53,8 @@ public:
     GameFont *m_font;
     // ?getStyle@WinInstanceData@@QAEIXZ absent-from-retail
     unsigned int getStyle() { return m_style; }
-    // ?getFont@WinInstanceData@@QAEPAVGameFont@@XZ absent-from-retail
-    GameFont *getFont() { return m_font; }
+    // ?getFontLocal@WinInstanceData@@QAEPAVGameFont@@XZ absent-from-retail
+    GameFont *getFontLocal() { return m_font; }
     void setText(UnicodeString text);
 };
 struct Rva004B42F0Image
@@ -183,8 +183,8 @@ class Keyboard
     unsigned char m_head[8];
     int m_modifiers;
 public:
-    // ?getModifierFlags@Keyboard@@QAEHXZ absent-from-retail
-    int getModifierFlags() { return m_modifiers; }
+    // ?getModifierFlagsLocal@Keyboard@@QAEHXZ absent-from-retail
+    int getModifierFlagsLocal() { return m_modifiers; }
 };
 extern Keyboard *TheKeyboard;
 class AudioManager
@@ -265,7 +265,7 @@ static __declspec(noinline) void Rva004B3E30(GameWindow *window)
             if (listData->slider) listData->slider->winHide(false);
         }
         ICoord2D newSize;
-        newSize.y = (TheWindowManager->winFontHeight(listInstData->getFont()) + 2) * multiplier + 4;
+        newSize.y = (TheWindowManager->winFontHeight(listInstData->getFontLocal()) + 2) * multiplier + 4;
         window->winSetSize(winSize.x, winSize.y + newSize.y);
         listBox->winSetPosition(0, winSize.y);
         listBox->winSetSize(listX, newSize.y);
@@ -312,7 +312,7 @@ WindowMsgHandledType GadgetComboBoxInput(GameWindow *window, unsigned int msg, u
         case KEY_TAB:
             if (mData2 & KEY_STATE_DOWN)
             {
-                if ((unsigned char)TheKeyboard->getModifierFlags() & 0x10)
+                if ((unsigned char)TheKeyboard->getModifierFlagsLocal() & 0x10)
                     TheWindowManager->winPrevTab(window);
                 else
                     TheWindowManager->winNextTab(window);
@@ -562,7 +562,7 @@ WindowMsgHandledType GadgetComboBoxSystem( GameWindow *window, UnsignedInt msg,
 					if(listData->slider)
 						listData->slider->winHide(FALSE);
 				}
-				newSize.y = (TheWindowManager->winFontHeight(listInstData->getFont()) + 2) * multiplier + 4;
+				newSize.y = (TheWindowManager->winFontHeight(listInstData->getFontLocal()) + 2) * multiplier + 4;
 				listBox->winSetPosition(0, editBoxSize.y);
 				listBox->winSetSize(listX , newSize.y);
                 if (listBox->winGetStatus() & 8)

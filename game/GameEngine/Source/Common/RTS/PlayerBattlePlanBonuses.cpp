@@ -113,12 +113,12 @@ class Object
 public:
 	void friend_adjustPowerForPlayer(Bool yes);
 
-	UpdateModule *findUpdateModule(NameKeyType key) const
+	UpdateModule *findUpdateModuleLocal(NameKeyType key) const
 	{
 		return (UpdateModule *)findModule(key);
 	}
 
-	Bool areModulesReady() const
+	Bool areModulesReadyLocal() const
 	{
 		return m_modulesReady;
 	}
@@ -229,12 +229,12 @@ public:
 		return m_bombardBattlePlans + m_holdTheLineBattlePlans + m_searchAndDestroyBattlePlans;
 	}
 
-	void applyBattlePlanBonusesForObject(Object *object) const
+	void applyBattlePlanBonusesForObjectLocal(Object *object) const
 	{
 		localApplyBattlePlanBonusesToObject(object, m_battlePlanBonuses);
 	}
 
-	Int getPlayerIndex() const
+	Int getPlayerIndexLocal() const
 	{
 		return m_playerIndex;
 	}
@@ -279,15 +279,15 @@ void Player::becomingTeamMember(Object *object, Bool yes)
 	if (this != ThePlayerList->getNeutralPlayer() && yes)
 	{
 		NameKeyType key = TheNameKeyGenerator->nameToKey("AutoDepositUpdate");
-		AutoDepositUpdate *update = (AutoDepositUpdate *)object->findUpdateModule(key);
+		AutoDepositUpdate *update = (AutoDepositUpdate *)object->findUpdateModuleLocal(key);
 		if (update)
 			update->awardInitialCaptureBonus(this);
 	}
 
-	if (getNumBattlePlansActive() > 0 && object->areModulesReady())
+	if (getNumBattlePlansActive() > 0 && object->areModulesReadyLocal())
 	{
 		if (yes)
-			applyBattlePlanBonusesForObject(object);
+			applyBattlePlanBonusesForObjectLocal(object);
 		else
 			removeBattlePlanBonusesForObject(object);
 	}
@@ -297,6 +297,6 @@ void Player::becomingTeamMember(Object *object, Bool yes)
 		if (yes)
 			TheInGameUI->addIdleWorker(object);
 		else
-			TheInGameUI->removeIdleWorker(object, getPlayerIndex());
+			TheInGameUI->removeIdleWorker(object, getPlayerIndexLocal());
 	}
 }

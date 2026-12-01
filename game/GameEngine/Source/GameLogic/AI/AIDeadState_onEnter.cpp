@@ -125,7 +125,7 @@ extern void j_000022bb();
 class ThingTemplate : public Overridable
 {
 public:
-	Bool isKindOf(KindOfType kind) const
+	Bool isKindOfLocal(KindOfType kind) const
 	{
 		return (m_kindof[(UnsignedInt)kind >> 5] & (1 << ((UnsignedInt)kind & 31))) != 0;
 	}
@@ -139,7 +139,7 @@ private:
 class Thing
 {
 public:
-	const ThingTemplate *getTemplate() const
+	const ThingTemplate *getTemplateLocal() const
 	{
 		const ThingTemplate *tmpl = m_template;
 		if (tmpl == 0)
@@ -157,9 +157,9 @@ public:
 		return tmpl;
 	}
 
-	Bool isKindOf(KindOfType kind) const
+	Bool isKindOfLocal(KindOfType kind) const
 	{
-		return getTemplate()->isKindOf(kind);
+		return getTemplateLocal()->isKindOfLocal(kind);
 	}
 
 protected:
@@ -254,7 +254,7 @@ StateReturnType AIDeadState::onEnter()
 		} u = { j_0003b15b };
 		(TheScriptEngine->*u.call)();
 
-		if (obj->isKindOf(KINDOF_INFANTRY))
+		if (obj->isKindOfLocal(KINDOF_INFANTRY))
 			TheAI->pathfinder()->removeObjectFromPathfindMap(obj);
 	}
 

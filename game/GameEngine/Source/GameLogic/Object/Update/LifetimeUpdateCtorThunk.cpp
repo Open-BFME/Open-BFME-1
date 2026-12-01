@@ -45,7 +45,7 @@ private:
 class ThingTemplate : public Overridable
 {
 public:
-    Bool isKindOf(KindOfType kind) const
+    Bool isKindOfLocal(KindOfType kind) const
     {
         return (m_kindOf[(UnsignedInt)kind >> 5]
                 & (1U << ((UnsignedInt)kind & 31))) != 0;
@@ -78,14 +78,14 @@ class Thing
 public:
     virtual ~Thing();
 
-    const ThingTemplate *getTemplate() const
+    const ThingTemplate *getTemplateLocal() const
     {
         return m_template;
     }
 
-    Bool isKindOf(KindOfType kind) const
+    Bool isKindOfLocal(KindOfType kind) const
     {
-        return getTemplate()->isKindOf(kind);
+        return getTemplateLocal()->isKindOfLocal(kind);
     }
 
 private:
@@ -185,7 +185,7 @@ LifetimeUpdate::LifetimeUpdate(Thing *thing, const ModuleData *moduleData)
     }
     else
     {
-        if (getObject()->isKindOf(KINDOF_HULK)
+        if (getObject()->isKindOfLocal(KINDOF_HULK)
             && TheGameLogic->getHulkMaxLifetimeOverride() != -1)
             delay = calcSleepDelay(TheGameLogic->getHulkMaxLifetimeOverride(),
                                    TheGameLogic->getHulkMaxLifetimeOverride());
