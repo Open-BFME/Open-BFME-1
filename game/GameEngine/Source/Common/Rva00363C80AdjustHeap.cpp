@@ -1,5 +1,11 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /GX
 
+// Retail's call lands on the incremental-link ILT 0x0002DE8E, rowed as ?j_0002de8e@@YAXXZ
+// and jumping to the matched body this TU only declares. symbols.csv pins the
+// name below at that ILT, but a pin is an address, not a definition, so bind the
+// name the call emits to the rowed thunk (call-site codegen unchanged).
+#pragma comment(linker, "/alternatename:?rva00362400PushHeap@@YAXPAURva00364980HeapElement@@HHU1@URva00364980HeapCompare@@@Z=?j_0002de8e@@YAXXZ")
+
 struct Rva00364980HeapElement
 {
 	Rva00364980HeapElement( const Rva00364980HeapElement &other );

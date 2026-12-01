@@ -45,6 +45,11 @@ public:
 #define THING_TU_MEMBERS \
 public: void setPosition(const Coord3D*);
 #include "../../../../Common/Thing/thing.h"
+// Retail's call lands on the incremental-link ILT 0x0001621B, rowed as ?j_0001621b@@YAXXZ
+// and jumping to the matched body this TU only declares. symbols.csv pins the
+// name below at that ILT, but a pin is an address, not a definition, so bind the
+// name the call emits to the rowed thunk (call-site codegen unchanged).
+#pragma comment(linker, "/alternatename:?setPosition@StructureCollapseRetailObject@@QAEXABVStructureCollapsePosition@@_N@Z=?j_0001621b@@YAXXZ")
 #undef THING_TU_MEMBERS
 class GameLogic {public:char pad[0x3c]; unsigned int frame;};
 extern GameLogic *TheGameLogic;

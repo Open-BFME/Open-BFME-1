@@ -5,6 +5,11 @@
 #include <map>
 
 #include "../../../../Include/Common/ScalarTypes.h"
+// Retail's call lands on the incremental-link ILT 0x00028D0D, rowed as ?j_00028d0d@@YAXXZ
+// and jumping to the matched body this TU only declares. symbols.csv pins the
+// name below at that ILT, but a pin is an address, not a definition, so bind the
+// name the call emits to the rowed thunk (call-site codegen unchanged).
+#pragma comment(linker, "/alternatename:??AEmotionShortMap@@QAEAAHABG@Z=?j_00028d0d@@YAXXZ")
 
 struct XferVersion
 {

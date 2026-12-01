@@ -26,6 +26,11 @@ enum { BFME_AI_IDLE = 0 };
 
 #include "../../../../Include/Common/Enums/KindOfType.h"
 #include "../../../../Include/Common/Enums/WeaponSetType.h"
+// Retail's call lands on the incremental-link ILT 0x000209FA, rowed as ?j_000209fa@@YAXXZ
+// and jumping to the matched body this TU only declares. symbols.csv pins the
+// name below at that ILT, but a pin is an address, not a definition, so bind the
+// name the call emits to the rowed thunk (call-site codegen unchanged).
+#pragma comment(linker, "/alternatename:?getWeaponSetFlags@Object@@QBEABVWeaponSetFlags@@XZ=?j_000209fa@@YAXXZ")
 enum ModelConditionFlagType
 {
 	MODELCONDITION_MOVING = 60,

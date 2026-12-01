@@ -120,6 +120,11 @@ public:
 };
 
 #include "../../Common/Thing/GameLogicObjectLookup.h"
+// Retail's call lands on the incremental-link ILT 0x000317A5, rowed as ?j_000317a5@@YAXXZ
+// and jumping to the matched body this TU only declares. symbols.csv pins the
+// name below at that ILT, but a pin is an address, not a definition, so bind the
+// name the call emits to the rowed thunk (call-site codegen unchanged).
+#pragma comment(linker, "/alternatename:?lookForInnerTarget@AIGuardMachine@@QAE_NXZ=?j_000317a5@@YAXXZ")
 class AIData
 {
 public:
