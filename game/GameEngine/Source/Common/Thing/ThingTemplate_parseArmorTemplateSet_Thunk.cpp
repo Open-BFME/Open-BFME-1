@@ -23,7 +23,7 @@ class ArmorTemplateSet
 public:
 	ArmorTemplateSet() : m_types(0), m_template(0), m_fx(0) {}
 
-	void parseArmorTemplateSet(INI *ini)
+	void parseArmorTemplateSetLocal(INI *ini)
 	{
 		ini->initFromINI(this, __identifier("?g_armorTemplateSetFieldParse@@3QBEB"));
 	}
@@ -85,7 +85,7 @@ void __cdecl ThingTemplate::parseArmorTemplateSet(INI *ini, void *instance,
 	}
 
 	ArmorTemplateSet armorSet;
-	armorSet.parseArmorTemplateSet(ini);
+	armorSet.parseArmorTemplateSetLocal(ini);
 	self->m_armorTemplateSets.push_back(armorSet);
 	self->m_armorTemplateSetFinder.clear();
 }

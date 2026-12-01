@@ -268,7 +268,7 @@ class HijackerUpdate : public Rva00295D70UpdateModule
 {
 public:
 	virtual UpdateSleepTime update(void);
-	void setTargetObject(const Object *object)
+	void setTargetObjectLocal(const Object *object)
 	{
 		if (object)
 			m_targetID = object->getID();
@@ -346,7 +346,7 @@ UpdateSleepTime HijackerUpdate::update(void)
 				}
 			}
 
-			setTargetObject(0);
+			setTargetObjectLocal(0);
 			setIsInVehicle(0);
 			setUpdate(0);
 			m_wasTargetAirborne = false;

@@ -156,7 +156,7 @@ class GameLODManager
 {
 public:
 	void init(void);
-	const char *getStaticGameLODLevelName(StaticGameLODLevel level) { return StaticGameLODNames[level]; }
+	const char *getStaticGameLODLevelNameLocal(StaticGameLODLevel level) { return StaticGameLODNames[level]; }
 	Bool setStaticLODLevel(StaticGameLODLevel level);
 
 	// Zero Hour's refreshCustomStaticLODLevel: ilt_oracle confirms that name
@@ -206,7 +206,7 @@ void GameLODManager::init(void)
 	m_field16C4 = optionPref.getFixedStaticGameDetail();
 	if (m_field16C4 == STATIC_GAME_LOD_UNKNOWN && m_idealDetailLevel != STATIC_GAME_LOD_UNKNOWN)
 	{
-		optionPref["FixedStaticGameLOD"] = getStaticGameLODLevelName(m_idealDetailLevel);
+		optionPref["FixedStaticGameLOD"] = getStaticGameLODLevelNameLocal(m_idealDetailLevel);
 		m_field16C4 = m_idealDetailLevel;
 	}
 

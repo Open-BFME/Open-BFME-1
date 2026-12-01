@@ -108,7 +108,7 @@ public:
 	UnsignedInt m_seed;
 	char m_fields50[0x58 - 0x50];
 
-	void setGameInProgress(Bool inProgress) { m_inProgress = inProgress; }
+	void setGameInProgressLocal(Bool inProgress) { m_inProgress = inProgress; }
 	UnsignedInt getSeed() const { return m_seed; }
 };
 
@@ -317,7 +317,7 @@ enum
 
 void GameSpyStagingRoom::launchGame()
 {
-	setGameInProgress(true);
+	setGameInProgressLocal(true);
 
 	for (Int i = 0; i < MAX_SLOTS; ++i)
 	{

@@ -99,8 +99,8 @@ class MeshLoadContextClass {
     BfmeHandleCX Peek_Texture(int index);
     BfmeHandleCX Peek_Legacy_Texture(int legacy_material_index);
     int Add_Texture(const BfmeHandleCX &tex) { int index=Textures.Count(); Textures.Add(tex); return index; }
-    int Add_Vertex_Material(VertexMaterialClass *vmat) { vmat->Add_Ref(); int index=VertexMaterials.Count(); VertexMaterials.Add(vmat); return index; }
-    int Add_Shader(ShaderClass shader) {
+    int AddVertexMaterialLocal(VertexMaterialClass *vmat) { vmat->Add_Ref(); int index=VertexMaterials.Count(); VertexMaterials.Add(vmat); return index; }
+    int AddShaderLocal(ShaderClass shader) {
         int index=Shaders.Count();
         Shaders.Add(shader);
         return index;
@@ -120,7 +120,7 @@ bool MeshModelClass::read_shaders(ChunkLoadClass &cload,MeshLoadContextClass *co
         // BFME default shader word; the shared header retains the legacy cull bit.
         ShaderClass newshader(0x0010441b);
         W3dUtilityClass::Convert_Shader(shader,&newshader);
-        int index=context->Add_Shader(newshader);
+        int index=context->AddShaderLocal(newshader);
     }
     return true;
 }
@@ -140,7 +140,7 @@ bool MeshModelClass::read_vertex_materials(ChunkLoadClass &cload,MeshLoadContext
             vmat->Release_Ref();
             return error;
         }
-        context->Add_Vertex_Material(vmat);
+        context->AddVertexMaterialLocal(vmat);
         vmat->Release_Ref();
         cload.Close_Chunk();
     }

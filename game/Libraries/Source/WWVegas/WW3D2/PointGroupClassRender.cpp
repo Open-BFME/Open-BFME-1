@@ -51,8 +51,8 @@ public:
 		BILLBOARD,
 	};
 
-	// Same body as the matched out-of-line Get_Flag at 0x009120D0.
-	int Get_Flag(FlagsType flag) { return (Flags >> flag) & 0x1; }
+	// Same body as the matched out-of-line GetFlagLocal at 0x009120D0.
+	int GetFlagLocal(FlagsType flag) { return (Flags >> flag) & 0x1; }
 
 	void Render(RenderInfoClass &rinfo, int unknown);
 
@@ -160,7 +160,7 @@ void PointGroupClass::Render(RenderInfoClass &rinfo, int unknown)
 	Matrix4x4 view;
 	DX8Wrapper::Get_Transform(D3DTS_VIEW, view);
 
-	if (Get_Flag(TRANSFORM) && Get_Flag(BILLBOARD)) {
+	if (GetFlagLocal(TRANSFORM) && GetFlagLocal(BILLBOARD)) {
 		if (compressed_loc.Length() < PointCount) {
 			compressed_loc.Resize(PointCount * 2);
 		}
