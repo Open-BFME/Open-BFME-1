@@ -4972,7 +4972,6 @@ functions	0x006F0300	?gatherDebugStats@W3DDisplay@@
 functions	0x006F47D0	?setTextColor@W3DDisplayString@@QAEXPAH@Z
 functions	0x006F48B0	?setDropColor@W3DDisplayString@@QAEXPAH@Z
 functions	0x006F4990	?draw@W3DDisplayString@@UAEXHH@Z
-functions	0x006F4C50	??1W3DDisplayString@@MAE@XZ
 functions	0x006F4F20	??_GW3DDisplayString@@MAEPAXI@Z
 functions	0x006F4F50	?checkForChangedTextData@W3DDisplayString@@IAE_NPA_N@Z
 functions	0x006F5420	?computeExtents@W3DDisplayString@@IAEXXZ

@@ -62,7 +62,14 @@
 // The renderer-shaped member contract is the existing opaque body pin at
 // 0x009409F0. Avoid giving that body the unsupported Render2DSentence name.
 #define Render2DSentenceClass W3DDisplayStringMemberB
+// Retail's destructor is public: ILT slot 55466 CONFIRMS ??1W3DDisplayString@@UAE@XZ
+// (p=9.78e-04) and CONTRADICTS @@MAE.  The class's protected declaration comes
+// from MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE in the donor GameMemory.h, so the
+// access is bridged in this TU only; the file defines nothing but the destructor,
+// so no other emitted name moves.
+#define protected public
 #include "W3DDevice/GameClient/W3DDisplayString.h"
+#undef protected
 #undef Render2DSentenceClass
 #include "GameClient/HotKey.h"
 #include "GameClient/GameFont.h"
