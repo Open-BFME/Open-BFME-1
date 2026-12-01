@@ -1,6 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+// Nothing defines ??1WeaponModeSpecialPowerUpdateModuleDataBase@@UAE@XZ; its pin 0x0001BBE4 is the matched five-byte ILT
+// ?j_0001bbe4@@YAXXZ, so bind the declaration there instead of giving it a body
+// retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1WeaponModeSpecialPowerUpdateModuleDataBase@@UAE@XZ=?j_0001bbe4@@YAXXZ")
 // Open-BFME5: WeaponModeSpecialPowerUpdateModuleData dtor.
 // SEH: BFMERetailAsciiString @+0x1d0 then base dtor pin 0x1bbe4.
 
@@ -40,3 +44,9 @@ private:
 WeaponModeSpecialPowerUpdateModuleData::~WeaponModeSpecialPowerUpdateModuleData()
 {
 }
+
+
+// Nothing defines ??1WeaponModeSpecialPowerUpdateModuleDataBase@@UAE@XZ; its pin 0x0001BBE4 is the matched five-byte ILT
+// ?j_0001bbe4@@YAXXZ, so bind the declaration there instead of giving it a body
+// retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1WeaponModeSpecialPowerUpdateModuleDataBase@@UAE@XZ=?j_0001bbe4@@YAXXZ")

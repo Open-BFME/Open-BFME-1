@@ -38,3 +38,9 @@ private:
 ArrowStormUpdateModuleData::~ArrowStormUpdateModuleData()
 {
 }
+
+
+// Nothing defines ??1ArrowStormUpdateModuleDataBase@@UAE@XZ; its pin 0x0001980D is the matched five-byte ILT
+// ?j_0001980d@@YAXXZ, so bind the declaration there instead of giving it a body
+// retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1ArrowStormUpdateModuleDataBase@@UAE@XZ=?j_0001980d@@YAXXZ")

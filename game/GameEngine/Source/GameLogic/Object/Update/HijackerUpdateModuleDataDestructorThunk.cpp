@@ -1,6 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+// Nothing defines ??1HijackerUpdateModuleDataBase@@UAE@XZ; its pin 0x009A1A40 is the matched five-byte ILT
+// ??1SubsystemInterface@@UAE@XZ, so bind the declaration there instead of giving it a body
+// retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1HijackerUpdateModuleDataBase@@UAE@XZ=??1SubsystemInterface@@UAE@XZ")
 // Field names come from retail's own INI field table joined to upstream's
 // parse table on the key: retail supplies every offset, upstream only the
 // word. The offsets were derived from this class's declaration sequence and
@@ -45,3 +49,9 @@ private:
 HijackerUpdateModuleData::~HijackerUpdateModuleData()
 {
 }
+
+
+// Nothing defines ??1HijackerUpdateModuleDataBase@@UAE@XZ; its pin 0x009A1A40 is the matched five-byte ILT
+// ??1SubsystemInterface@@UAE@XZ, so bind the declaration there instead of giving it a body
+// retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1HijackerUpdateModuleDataBase@@UAE@XZ=??1SubsystemInterface@@UAE@XZ")

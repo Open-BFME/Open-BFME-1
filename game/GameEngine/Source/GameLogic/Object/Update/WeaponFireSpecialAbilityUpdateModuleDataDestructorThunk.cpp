@@ -1,6 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+// Nothing defines ??1WeaponFireSpecialAbilityUpdateModuleDataBase@@UAE@XZ; its pin 0x0001980D is the matched five-byte ILT
+// ?j_0001980d@@YAXXZ, so bind the declaration there instead of giving it a body
+// retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1WeaponFireSpecialAbilityUpdateModuleDataBase@@UAE@XZ=?j_0001980d@@YAXXZ")
 // Open-BFME5: WeaponFireSpecialAbilityUpdateModuleData dtor. SEH BFMERetailAsciiString @+0x254 then base.
 
 // Retail destroys this member with a direct call to
@@ -38,3 +42,9 @@ private:
 WeaponFireSpecialAbilityUpdateModuleData::~WeaponFireSpecialAbilityUpdateModuleData()
 {
 }
+
+
+// Nothing defines ??1WeaponFireSpecialAbilityUpdateModuleDataBase@@UAE@XZ; its pin 0x0001980D is the matched five-byte ILT
+// ?j_0001980d@@YAXXZ, so bind the declaration there instead of giving it a body
+// retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1WeaponFireSpecialAbilityUpdateModuleDataBase@@UAE@XZ=?j_0001980d@@YAXXZ")

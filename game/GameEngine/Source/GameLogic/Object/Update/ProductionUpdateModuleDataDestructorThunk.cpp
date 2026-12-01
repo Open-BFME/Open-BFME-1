@@ -1,6 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+// Nothing defines ??1ProductionUpdateModuleDataBase@@UAE@XZ; its pin 0x0003BD59 is the matched five-byte ILT
+// ?j_0003bd59@@YAXXZ, so bind the declaration there instead of giving it a body
+// retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1ProductionUpdateModuleDataBase@@UAE@XZ=?j_0003bd59@@YAXXZ")
 // Open-BFME5: clean C++ lift of the ProductionUpdateModuleData destructor.
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile *lpAddend);
@@ -87,3 +91,9 @@ private:
 ProductionUpdateModuleData::~ProductionUpdateModuleData()
 {
 }
+
+
+// Nothing defines ??1ProductionUpdateModuleDataBase@@UAE@XZ; its pin 0x0003BD59 is the matched five-byte ILT
+// ?j_0003bd59@@YAXXZ, so bind the declaration there instead of giving it a body
+// retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1ProductionUpdateModuleDataBase@@UAE@XZ=?j_0003bd59@@YAXXZ")

@@ -1,6 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+// Nothing defines ??1TransportContainModuleDataBase@@UAE@XZ; its pin 0x000376E1 is the matched five-byte ILT
+// ?j_000376e1@@YAXXZ, so bind the declaration there instead of giving it a body
+// retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1TransportContainModuleDataBase@@UAE@XZ=?j_000376e1@@YAXXZ")
 // Open-BFME5: TransportContainModuleData dtor. SEH BFMERetailAsciiString @+0x174 then base.
 
 // Retail destroys this member with a direct call to
@@ -38,3 +42,9 @@ private:
 TransportContainModuleData::~TransportContainModuleData()
 {
 }
+
+
+// Nothing defines ??1TransportContainModuleDataBase@@UAE@XZ; its pin 0x000376E1 is the matched five-byte ILT
+// ?j_000376e1@@YAXXZ, so bind the declaration there instead of giving it a body
+// retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1TransportContainModuleDataBase@@UAE@XZ=?j_000376e1@@YAXXZ")
