@@ -32,6 +32,14 @@ public:
 		int a12, int a13, int a14) throw();
 };
 
+// Nothing defines this class spelling: the 76-byte FESL message ctor at
+// 0x007E8850 is rowed as ??0BfmeC994@@QAE@PADH@Z (Common/BfmeConv994.cpp),
+// and symbols.csv pins ??0BfmeMsgVJH@@QAE@PADH@Z to that same address.
+#pragma comment(linker, "/alternatename:??0BfmeMsgVJH@@QAE@PADH@Z=??0BfmeC994@@QAE@PADH@Z")
+// dir32 records the completion callback's name at VA 0x00BF5A70, where the
+// rowed 15-byte reply adapter ?Rva007F5A70Callback@@YAXPAVRva007E8810Message@@PAVRva007F5920Owner@@@Z sits.
+#pragma comment(linker, "/alternatename:?BfmeGameBrowserVJPCallback@@YGXXZ=?Rva007F5A70Callback@@YAXPAVRva007E8810Message@@PAVRva007F5920Owner@@@Z")
+
 void __stdcall BfmeGameBrowserVJPCallback();
 
 class BfmeBVJP

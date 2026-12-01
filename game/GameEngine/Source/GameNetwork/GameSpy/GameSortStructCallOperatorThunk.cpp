@@ -7,4 +7,10 @@
 
 void b_0053edd0();
 
+// Nothing defines ?b_0053edd0: symbols.csv pins that helper name to
+// 0x0053EDD0, where the rowed body is GameSortStruct::operator()
+// (game/GameEngine/Source/GameNetwork/GameSpy/LobbyUtilsGameSortStruct.cpp),
+// so the E9 displacement and the link symbol are the same address.
+#pragma comment(linker, "/alternatename:?b_0053edd0@@YAXXZ=??RGameSortStruct@@QAE_NPAVGameSpyStagingRoom@@0@Z")
+
 void j_000317d7() { b_0053edd0(); }

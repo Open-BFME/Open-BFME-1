@@ -63,6 +63,11 @@ void Rva007F5A70Callback(Rva007E8810Message *message, Rva007F5920Owner *owner)
 
 // Retail registers the dir32-recorded ?BfmeGameBrowserVJPCallback (thunk VA
 // 0x00BF5A70) as the notifier completion callback, not the adapter above.
+// dir32 records the callback name at VA 0x00BF5A70, where the rowed 15-byte
+// reply adapter ?Rva007F5A70Callback@@YAXPAVRva007E8810Message@@PAVRva007F5920Owner@@@Z
+// (this file) sits, so the registration takes that body's address.
+#pragma comment(linker, "/alternatename:?BfmeGameBrowserVJPCallback@@YGXXZ=?Rva007F5A70Callback@@YAXPAVRva007E8810Message@@PAVRva007F5920Owner@@@Z")
+
 void __stdcall BfmeGameBrowserVJPCallback();
 
 void Rva007F5920Owner::requestHostedGame(int first, int second)

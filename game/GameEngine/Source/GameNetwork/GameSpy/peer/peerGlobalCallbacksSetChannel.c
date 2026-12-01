@@ -25,6 +25,7 @@ void piChannelMessageA(void);
 void piChannelKickedA(void);
 void piChannelUserJoinedA(void);
 void piChannelUserPartedA(void);
+/* The nick bridge at 0x0086B810 is dir32-recorded under this name. */
 void piChannelUserChangedNickA(void);
 void piChannelTopicChangedA(void);
 void piChannelNewUserListA(void);

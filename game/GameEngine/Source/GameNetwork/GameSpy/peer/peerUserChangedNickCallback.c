@@ -22,7 +22,7 @@ void piPlayerChangedNick(PEER peer, const char *oldNick, const char *newNick);
 void piAddPlayerChangedNickCallback(
 	PEER peer, RoomType roomType, const char *oldNick, const char *newNick);
 
-void piUserChangedNickCallback(
+void piChannelUserChangedNickA(
 	CHAT chat, const char *channel, const char *oldNick, const char *newNick, void *param)
 {
 	RoomType roomType;

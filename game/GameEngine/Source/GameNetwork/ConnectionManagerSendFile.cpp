@@ -7,6 +7,14 @@
 // LAN OnChat uses an IP/port record reference, witnessed in this call.
 void __cdecl operator delete[](void *) throw();
 #include "StringInline.h"
+
+// This TU's AsciiString is the TU-local StringInline shim class, so the setter
+// reference mangles as VAsciiString@@ while the rowed body
+// (?setRealFilename@NetFileCommandMsg@@QAEXV?$StringBase@D@@@Z, 0x00675480,
+// NetCommandMsg_text.cpp) takes the owning StringBase<char> by value --
+// symbols.csv already pins the AsciiString spelling to that same address, so
+// the binding is the pin itself.
+#pragma comment(linker, "/alternatename:?setRealFilename@NetFileCommandMsg@@QAEXVAsciiString@@@Z=?setRealFilename@NetFileCommandMsg@@QAEXV?$StringBase@D@@@Z")
 class File {
 public:
  virtual void slot00();

@@ -14,6 +14,13 @@ public:
     int count(int playerIndex);
 };
 
+// symbols.csv pins the shim's name to 0x0066B720, which is the rowed
+// ?countVotesForPlayer@DisconnectManager@@IAEHHPAVConnectionManager@@@Z
+// (DisconnectManagerCountVotes.cpp). The shim spells the call the way retail's
+// thunk does -- one stack argument -- so the five-byte tail call is unchanged;
+// only the link symbol needs the body at that address.
+#pragma comment(linker, "/alternatename:?count@DisconnectManagerCountVotesShim@@QAEHH@Z=?countVotesForPlayer@DisconnectManager@@IAEHHPAVConnectionManager@@@Z")
+
 int DisconnectManager::countVotesForPlayer(int playerIndex)
 {
     return ((DisconnectManagerCountVotesShim *)this)->count(playerIndex);
