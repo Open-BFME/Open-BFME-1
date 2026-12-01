@@ -322,7 +322,10 @@ private:
 	typedef std::map<std::string, int> PlayerStatMap;
 	PlayerStatMap m_groupRoomStats;
 	PlayerStatMap m_stagingRoomStats;
+	// Private: retail mangles the row ?packStatKey@PeerThreadClass@@AAE...
+private:
 	std::string packStatKey(const char *nick, const char *key);
+public:
 #endif // USE_BROADCAST_KEYS
 
 	// game-hosting info for GOA callbacks

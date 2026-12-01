@@ -407,7 +407,6 @@ functions	0x0009D2F0	?getRank@SkirmishBattleHonors@@QBEHVAsciiString@@@Z
 functions	0x0009D390	?getPointsToNextRank@SkirmishBattleHonors@@QBEHVAsciiString@@H@Z
 functions	0x0009D450	?getRankDisplay@SkirmishBattleHonors@@QBEHVAsciiString@@@Z
 functions	0x0009D4E0	?getRankWidth@SkirmishBattleHonors@@QBEHVAsciiString@@H@Z
-functions	0x0009DBD0	?getProfileCreatedDate@SkirmishBattleHonors@@QAE?AVAsciiString@@XZ
 functions	0x0009DC90	?setPreferredMap@LANPreferences@@QAEXVAsciiString@@@Z
 functions	0x0009DD30	?getSlotList@SkirmishPreferences@@QAE?AVAsciiString@@XZ
 functions	0x0009DDC0	?setSlotList@SkirmishPreferences@@QAEXXZ
@@ -4471,7 +4470,6 @@ functions	0x00642A10	?getPreferredDockID@WorkerAIUpdate@@UBE?AW4ObjectID@@XZ
 functions	0x00647290	?insert@?$map@HIU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHI@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHI@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHI@_STL@@@2@@2@U32@ABU?$pair@$$CBHI@2@@Z
 functions	0x006472C0	?_M_push_back_aux_v@?$deque@HV?$allocator@H@_STL@@@_STL@@IAEXABH@Z
 functions	0x00647C60	??$_Construct@UupgradePair@@U1@@_STL@@YAXPAUupgradePair@@ABU1@@Z
-functions	0x00647CD0	?packStatKey@PeerThreadClass@@QAE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBD0@Z
 functions	0x00648FF0	?quickmatchEnumPlayersCallback@@YAXPAXHW4RoomType@@HPBDH0@Z
 functions	0x0064C3D0	?_M_insert@?$_Rb_tree@VAsciiString@@UupgradePair@@U?$_Select1st@UupgradePair@@@_STL@@U?$less@VAsciiString@@@4@V?$allocator@UupgradePair@@@4@@_STL@@AAE?AU?$_Rb_tree_iterator@UupgradePair@@U?$_Nonconst_traits@UupgradePair@@@_STL@@@2@PAU_Rb_tree_node_base@2@0ABUupgradePair@@0@Z
 functions	0x0064C710	??1GameResultsQueueWide@@UAE@XZ
@@ -4631,7 +4629,6 @@ functions	0x006A3DB0	?_M_insert_overflow@?$vector@UHideShowSubObjInfo@ModelCondi
 functions	0x006A4540	?clear@?$deque@VThingRef@@V?$allocator@VThingRef@@@_STL@@@_STL@@QAEXXZ
 functions	0x006A5500	?violatesVoice@SoundManager@@MAE_NPAVAudioEventRTS@@@Z
 functions	0x006A64C0	?getProviderIndex@MilesAudioManager@@UBEIABVAsciiString@@@Z
-functions	0x006A6590	?doesViolateLimit@MilesAudioManager@@QBE_NPAVAudioEventRTS@@@Z
 functions	0x006A6960	?isPlayingAlready@MilesAudioManager@@QBE_NPAVAudioEventRTS@@@Z
 functions	0x006A6CA0	?push_back@?$vector@UHideShowSubObjInfo@ModelConditionInfo@@V?$allocator@UHideShowSubObjInfo@ModelConditionInfo@@@_STL@@@_STL@@QAEXABUHideShowSubObjInfo@ModelConditionInfo@@@Z
 functions	0x006A6F00	?erase@?$deque@VPlayingAudioRef@@V?$allocator@VPlayingAudioRef@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@VPlayingAudioRef@@U?$_Nonconst_traits@VPlayingAudioRef@@@_STL@@@2@U32@@Z

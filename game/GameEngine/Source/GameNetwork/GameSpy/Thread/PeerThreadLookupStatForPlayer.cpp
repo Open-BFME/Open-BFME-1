@@ -29,10 +29,12 @@ class PeerThreadClass
 {
 public:
 	int lookupStatForPlayer(RoomType roomType, const char *nick, const char *key);
-	// Matched public row 0x00647CD0 (PeerThreadPackStatKey.cpp).
-	std::string packStatKey(const char *nick, const char *key);
 
 private:
+	// Private: retail mangles the row ?packStatKey@PeerThreadClass@@AAE...
+	// (ILT slot 4175 CONTRADICTS @@QAE); row 0x00647CD0 lives in
+	// PeerThreadPackStatKey.cpp.
+	std::string packStatKey(const char *nick, const char *key);
 	char m_pad[0x94];
 	PlayerStatMap m_groupRoomStats;		// +0x94
 	PlayerStatMap m_stagingRoomStats;	// +0xA0

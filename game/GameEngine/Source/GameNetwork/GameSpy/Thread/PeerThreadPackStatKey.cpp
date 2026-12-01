@@ -1,4 +1,4 @@
-// ?packStatKey@PeerThreadClass@@QAE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBD0@Z
+// ?packStatKey@PeerThreadClass@@AAE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBD0@Z
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 // readable body of ?packStatKey@PeerThreadClass@@: game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThread.cpp
@@ -13,7 +13,9 @@
 
 class PeerThreadClass
 {
-public:
+private:
+	// Private: retail mangles this row ?packStatKey@PeerThreadClass@@AAE...
+	// (ILT slot 4175 CONTRADICTS @@QAE at p=4.57e-04 and CONFIRMS @@AAE).
 	std::string packStatKey(const char *nick, const char *key);
 };
 

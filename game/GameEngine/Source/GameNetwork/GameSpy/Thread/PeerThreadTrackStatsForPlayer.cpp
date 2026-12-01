@@ -46,9 +46,10 @@ public:
 	void trackStatsForPlayer(RoomType roomType, const char *nick,
 		const char *key, const char *val);
 
-	std::string packStatKey(const char *nick, const char *key);
-
 private:
+
+	// Private: retail mangles the row ?packStatKey@PeerThreadClass@@AAE...
+	std::string packStatKey(const char *nick, const char *key);
 
 	char m_beforeStats[0x94];
 	PlayerStatMap m_groupRoomStats;
