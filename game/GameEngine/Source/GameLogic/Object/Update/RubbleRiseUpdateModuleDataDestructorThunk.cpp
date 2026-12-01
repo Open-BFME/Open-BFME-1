@@ -5,7 +5,9 @@
 class RubbleRiseElement
 {
 public:
-	~RubbleRiseElement();
+	// Retail emits no out-of-line ??1RubbleRiseElement: the 0x0c-byte element is
+	// trivially destructible, so its array cleanup is inline.
+	~RubbleRiseElement() {}
 private:
 	unsigned char m_pad[0x0c];
 };

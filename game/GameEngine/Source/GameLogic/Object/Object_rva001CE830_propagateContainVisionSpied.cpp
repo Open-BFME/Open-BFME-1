@@ -148,3 +148,7 @@ void Rva001CE830Object::rva001CE830(Int player)
 	}
 	((BfmeObjE10 *)containerObject)->actionA(player);
 }
+
+// ??1BfmeObjectList@@QAE@XZ is rowed at the same address as ??1?$_List_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ,
+// so bind the reference to that pinned body instead of adding a second one.
+#pragma comment(linker, "/alternatename:??1BfmeObjectList@@QAE@XZ=??1?$_List_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ")

@@ -209,3 +209,7 @@ void Rva000FB4E0::rva000FB4E0()
 	for ( unsigned int i = 0; i < records.size(); ++i )
 		m_vec.push_back( reinterpret_cast<const Rva000FB210Element &>( records[ i ] ) );
 }
+
+// ??1?$vector@URva000FAA30Elem@@V?$allocator@URva000FAA30Elem@@@_STL@@@_STL@@QAE@XZ is rowed at the same address as ?j_0002a081@@YAXXZ,
+// so bind the reference to that pinned body instead of adding a second one.
+#pragma comment(linker, "/alternatename:??1?$vector@URva000FAA30Elem@@V?$allocator@URva000FAA30Elem@@@_STL@@@_STL@@QAE@XZ=?j_0002a081@@YAXXZ")
