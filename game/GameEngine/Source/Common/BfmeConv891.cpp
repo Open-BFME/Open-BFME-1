@@ -1,3 +1,13 @@
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeAskFBD@BfmeObjFBD@@QAE_NXZ=?j_0002188c@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCallFBB@BfmeGlobFBB@@QAEDPAX00@Z=?j_0000f844@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCallFBC@BfmeObjFBC@@QAEDPAX0H0@Z=?j_00005c4a@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFindFBD@BfmeGlobFBD@@QAEPAUBfmeObjFBD@@PAX@Z=?j_0001f253@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeRunFBG@BfmeItemFBG@@QAEXH@Z=?j_00031228@@YAXXZ")
 #define _STLP_NO_EXCEPTIONS 1
 #define _STLP_USE_STATIC_LIB 1
 #define BFME_STLP_NODE_ALLOC 1
