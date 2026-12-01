@@ -23,7 +23,6 @@ extern "C" unsigned long __stdcall htonl( unsigned long );
 bool Use_Non_Blocking_Mode( void );
 unsigned long MyIPAddress( int );
 
-#pragma comment(linker, "/alternatename:?RecvReply@Cftp@@QAEJPBDHPAH@Z=?d_00885570@@YAXXZ")
 
 class Rva00885920Class
 {

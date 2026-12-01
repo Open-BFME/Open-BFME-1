@@ -42,7 +42,6 @@ static __forceinline void destroyVec00900E40(Rva00900FF0VecOfVec &value)
 	(value.*call.method)();
 }
 
-#pragma comment(linker, "/alternatename:??0Rva00900FF0VecOfVec@@QAE@ABV0@@Z=?d_008ffb80@@YAXXZ")
 
 #include "../../../Libraries/Include/Lib/ICoord2D.h"
 

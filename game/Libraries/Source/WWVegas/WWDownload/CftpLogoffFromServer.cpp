@@ -12,7 +12,6 @@ public:
 	void d_00885390(void);
 };
 
-#pragma comment(linker, "/alternatename:?RecvReply@Cftp@@QAEJPBDHPAH@Z=?d_00885570@@YAXXZ")
 
 class Cftp
 {

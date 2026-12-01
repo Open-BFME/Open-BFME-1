@@ -173,7 +173,6 @@ public:
 	Bool bfmePickBridge(const Vector3 &from, const Vector3 &to, Vector3 *pos);
 };
 
-#pragma comment(linker, "/alternatename:?bfmePickBridge@Pathfinder@@QAE_NABVVector3@@0PAV2@@Z=?d_003d8c40@@YAXXZ")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AI.h
 class AI

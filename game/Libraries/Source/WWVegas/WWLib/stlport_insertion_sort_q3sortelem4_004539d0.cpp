@@ -29,7 +29,6 @@ public:
 	UnicodeString getFileName() const;
 };
 
-#pragma comment(linker, "/alternatename:?getFileName@MapMetaData@@QBE?AVUnicodeString@@XZ=?d_00451350@@YAXXZ")
 
 struct BfmeCompAO
 {
