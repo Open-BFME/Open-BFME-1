@@ -254,3 +254,27 @@ void parseLivingWorldPlayerArmy( INI *ini )
 
 	reinterpret_cast<BfmeLivingWorldCampaignManager *>(TheLivingWorldCampaignManager)->addPlayerArmy( &army );
 }
+
+// The table this TU's matched body hands to INI::initFromINI, at retail
+// .rdata VA 0x010E90A8: 8 FieldParse entries
+// (keyword pointer, decorated parser, userData, field offset) closed by the
+// all-zero 16-byte terminator, 144 B in all.  The ArmyEntry
+// keyword goes through the ILT stub 0x0002446F; the rest are INI parsers.
+
+extern "C" void __identifier( "?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?parseRGBColor@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_0002446f@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?parseInt@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+
+const FieldParse LivingWorldPlayerArmy::m_fieldParseTable[] =
+{
+	{ "Name", __identifier( "?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0xC },
+	{ "DisplayNameTag", __identifier( "?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x48 },
+	{ "Color", __identifier( "?parseRGBColor@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x18 },
+	{ "NightColor", __identifier( "?parseRGBColor@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x1C },
+	{ "ArmyEntry", __identifier( "?j_0002446f@@YAXXZ" ), 0, 0x0 },
+	{ "SurvivalThreshhold", __identifier( "?parseInt@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x44 },
+	{ "MinCommandPoints", __identifier( "?parseInt@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x50 },
+	{ "ReplenishArmyName", __identifier( "?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x54 },
+	{ 0, 0, 0, 0 }
+};
