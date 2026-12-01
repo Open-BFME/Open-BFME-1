@@ -574,3 +574,28 @@ GameLogic::~GameLogic(void)
 	closeWindows();
 	TheGameLogic = 0;
 }
+
+// Nothing defines ??1Rva000658A0AsciiVector@@QAE@XZ; its pin 0x000658A0 is the matched body the
+// corresponding container view already reproduces, so bind the member
+// declaration there rather than adding a second copy of the same code.
+#pragma comment(linker, "/alternatename:??1Rva000658A0AsciiVector@@QAE@XZ=??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")
+// Nothing defines ??1Rva000CEBD0IntListState@@QAE@XZ; its pin 0x000CEBD0 is the matched body the
+// corresponding container view already reproduces, so bind the member
+// declaration there rather than adding a second copy of the same code.
+#pragma comment(linker, "/alternatename:??1Rva000CEBD0IntListState@@QAE@XZ=??1?$_List_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ")
+// Nothing defines ??1Rva00386080AsciiStringElement@@QAE@XZ; its pin 0x00386080 is the matched body the
+// corresponding container view already reproduces, so bind the member
+// declaration there rather than adding a second copy of the same code.
+#pragma comment(linker, "/alternatename:??1Rva00386080AsciiStringElement@@QAE@XZ=?invoke@Rva00386080@@QAEXXZ")
+// Nothing defines ??1Rva003894E0HashMap@@QAE@XZ; its pin 0x003894E0 is the matched body the
+// corresponding container view already reproduces, so bind the member
+// declaration there rather than adding a second copy of the same code.
+#pragma comment(linker, "/alternatename:??1Rva003894E0HashMap@@QAE@XZ=??1?$hashtable@U?$pair@$$CBHUGen_t_003894e0_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_003894e0_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_003894e0_p12cd@@@_STL@@@2@@_STL@@QAE@XZ")
+// Nothing defines ??1Rva0038E950HashMap@@QAE@XZ; its pin 0x0038E950 is the matched body the
+// corresponding container view already reproduces, so bind the member
+// declaration there rather than adding a second copy of the same code.
+#pragma comment(linker, "/alternatename:??1Rva0038E950HashMap@@QAE@XZ=??1?$hashtable@U?$pair@$$CBHUGen_t_0038e950_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_0038e950_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0038e950_p12cd@@@_STL@@@2@@_STL@@QAE@XZ")
+// Nothing defines ??1Rva0038EA00HashMap@@QAE@XZ; its pin 0x0038EA00 is the matched body the
+// corresponding container view already reproduces, so bind the member
+// declaration there rather than adding a second copy of the same code.
+#pragma comment(linker, "/alternatename:??1Rva0038EA00HashMap@@QAE@XZ=??1?$hashtable@U?$pair@$$CBHUGen_t_0038ea00_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_0038ea00_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0038ea00_p12cd@@@_STL@@@2@@_STL@@QAE@XZ")
