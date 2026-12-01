@@ -105,3 +105,12 @@ void Rva00800830Owner::send( void *message )
 //   getString 0x007E8A80 57 B  ?bfmeGoUPB@BfmeThingUPB@@QAEDPAXPAD0@Z  (Common/BfmeConv1339.cpp)
 #pragma comment(linker, "/alternatename:?getInt@Rva007E8810Message@@QAEHPBDH@Z=?bfmeGoRF@BfmeThingRF@@QAEPAXPAX0@Z")
 #pragma comment(linker, "/alternatename:?getString@Rva007E8810Message@@QAE_NPBDPADH@Z=?bfmeGoUPB@BfmeThingUPB@@QAEDPAXPAD0@Z")
+
+// The spellings this unit calls are pinned by symbols.csv to bodies the ledger
+// already matches, so each alias names the body retail runs at that address:
+//   ?parse@Rva00800780Addr@@QAEXPBDH@Z
+//     -> ?parse@Rva007E8760Addr@@QAEXPBDH@Z (0x007E86D0, 92 B, GameNetwork/Y2FeslAddressFormat.cpp)
+//   ??0Rva7F4CC0Child@@QAE@XZ
+//     -> ??0SnapshotDupReplica@@QAE@XZ (0x007E86B0, 16 B, Common/System/SnapshotEnergyDupThunk.cpp)
+#pragma comment(linker, "/alternatename:?parse@Rva00800780Addr@@QAEXPBDH@Z=?parse@Rva007E8760Addr@@QAEXPBDH@Z")
+#pragma comment(linker, "/alternatename:??0Rva7F4CC0Child@@QAE@XZ=??0SnapshotDupReplica@@QAE@XZ")

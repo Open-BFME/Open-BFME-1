@@ -290,3 +290,9 @@ void Rva00808C60Owner::rva00808C60( void *message )
 #pragma comment(linker, "/alternatename:?addInt@BfmeC994@@QAEXPBDH@Z=?bfmeGoCIB@BfmeThingCIB@@QAEXPAX0@Z")
 #pragma comment(linker, "/alternatename:?getInt@Rva007E8810Message@@QAEHPBDH@Z=?bfmeGoRF@BfmeThingRF@@QAEPAXPAX0@Z")
 #pragma comment(linker, "/alternatename:?getString@Rva007E8810Message@@QAE_NPBDPADH@Z=?bfmeGoUPB@BfmeThingUPB@@QAEDPAXPAD0@Z")
+
+// The spellings this unit calls are pinned by symbols.csv to bodies the ledger
+// already matches, so each alias names the body retail runs at that address:
+//   ?ji_009f70ba@@YAPADPADPBDI@Z
+//     -> ?ji_009f70ba@@YAXXZ (0x009F70BA, 6 B, game/gen_small/imports_000.cpp)
+#pragma comment(linker, "/alternatename:?ji_009f70ba@@YAPADPADPBDI@Z=?ji_009f70ba@@YAXXZ")

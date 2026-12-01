@@ -123,3 +123,15 @@ void Rva00800E50Owner::onDispatch( Rva00800E50Header *hdr )
 //   getInt   0x007E8900  45 B  ?bfmeGoRF@BfmeThingRF@@QAEPAXPAX0@Z     (Common/BfmeConv908.cpp)
 #pragma comment(linker, "/alternatename:??0Rva007E8810Message@@QAE@XZ=??0Rva007E8810@@QAE@XZ")
 #pragma comment(linker, "/alternatename:?getInt@Rva007E8810Message@@QAEHPBDH@Z=?bfmeGoRF@BfmeThingRF@@QAEPAXPAX0@Z")
+
+// The spellings this unit calls are pinned by symbols.csv to bodies the ledger
+// already matches, so each alias names the body retail runs at that address:
+//   ?onConnectReply@Rva00800E50Owner@@QAEXPAVRva007E8810Message@@@Z
+//     -> ?onConnectReply@Rva00800780Owner@@QAEXPAVRva007E8810Message@@@Z (0x00800780, 174 B, GameNetwork/Y2FeslDemanglerConnectReply.cpp)
+//   ?bfmeDo1052@Rva00800E50Owner@@QAEXHPAURva00800E50Stamp@@H@Z
+//     -> ?bfmeDo1052@BfmeH1052@@QAEXHPAVBfmeI1052@@H@Z (0x00800BD0, 164 B, Common/BfmeConv1052Do.cpp)
+//   ?bfmeFreeVNC@Rva00800E50Owner@@QAEXPAVRva007E8810Message@@@Z
+//     -> ?bfmeFreeVNC@BfmeMgrVNC@@QAEXPAVBfmeKeyVNC@@@Z (0x00800CD0, 132 B, Common/BfmeConv1503.cpp)
+#pragma comment(linker, "/alternatename:?onConnectReply@Rva00800E50Owner@@QAEXPAVRva007E8810Message@@@Z=?onConnectReply@Rva00800780Owner@@QAEXPAVRva007E8810Message@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeDo1052@Rva00800E50Owner@@QAEXHPAURva00800E50Stamp@@H@Z=?bfmeDo1052@BfmeH1052@@QAEXHPAVBfmeI1052@@H@Z")
+#pragma comment(linker, "/alternatename:?bfmeFreeVNC@Rva00800E50Owner@@QAEXPAVRva007E8810Message@@@Z=?bfmeFreeVNC@BfmeMgrVNC@@QAEXPAVBfmeKeyVNC@@@Z")
