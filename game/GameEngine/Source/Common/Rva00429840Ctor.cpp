@@ -6,6 +6,9 @@ public:
 	GenBase000426E0();
 	virtual void handle();
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_000426e0@@YAXXZ
+// (game/gen_small/thunks_032.cpp, matched gen-thunk, target 0x00828590), so bind it there.
+#pragma comment(linker, "/alternatename:??0GenBase000426E0@@QAE@XZ=?j_000426e0@@YAXXZ")
 
 class Rva00429840 : public GenBase000426E0
 {

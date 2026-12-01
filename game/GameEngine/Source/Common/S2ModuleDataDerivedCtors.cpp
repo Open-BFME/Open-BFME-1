@@ -37,6 +37,9 @@ public:
 	char m_gap[ 0xB4 - 8 ];
 	int m_flag;
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_000426e0@@YAXXZ
+// (game/gen_small/thunks_032.cpp, matched gen-thunk, target 0x00828590), so bind it there.
+#pragma comment(linker, "/alternatename:??0GenBase000426E0@@QAE@XZ=?j_000426e0@@YAXXZ")
 
 #define BFME_MODULE_DATA_CTOR( NAME, FLAG, KIND )                         \
 	class NAME : public GenBase000426E0                                   \
