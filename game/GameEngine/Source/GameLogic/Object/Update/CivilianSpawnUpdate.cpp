@@ -72,6 +72,19 @@ int GetGameLogicRandomValue(int lo, int hi, char *file, int line);
 
 #include "ascii_string.h"
 
+// Two names this unit references had no body; both are bound to what retail
+// reaches, read from this row's own calls (tools/callees.py 0x0028A5A0 1025):
+//   ?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HMHHH@Z is this
+//   file's own typing of the wide forwarder. Retail's call reaches 0x009F2960,
+//   whose rowed name is the HHHHH spelling (57 B, matched,
+//   BfmeWideResultForward.cpp), so the second slot is an Int, not this view's
+//   Float.
+//   ?findTemplate@ThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z is the
+//   call at 0x00028560, the rowed 5-byte thunk ?j_00028560 onto 0x00537E80
+//   (?findTemplate@BfmeThingFactory@@..., the same 1-argument query).
+#pragma comment(linker, "/alternatename:?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HMHHH@Z=?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z")
+#pragma comment(linker, "/alternatename:?findTemplate@ThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z=?j_00028560@@YAXXZ")
+
 class Player;
 class Team;
 class ThingTemplate;
