@@ -4820,3 +4820,32 @@ The relocation then resolves to retail's exact target, the copy's verdict moves
 and no copy loses.  Generalisation: before rewriting a body to satisfy
 `selected`, check whether the census is complaining about a *callee spelling*;
 `--census-only` plus the judge above names it without a full build.
+
+## Wall: a COMDAT name retail shipped in two byte-distinct bodies
+
+`keep_rule`'s `first` rule (no retail address for the symbol) keeps the first
+copy in link order and charges every copy that differs from it. That is wrong
+when retail's own image holds two byte-distinct bodies the ledger gives one
+name. Measured on `?isHosting@PeerThreadClass@@QAE_NXZ` (census `0f9e00a444`):
+its three `?dup_` twin rows point at `0x001E1030` and `0x006429E0`
+(`mov al,[ecx+0xac]; ret`) and `0x00427400` (`mov al,[ecx+0xb0]; ret`), four
+objects emit the name, and `PeerThread.cpp`'s `+0xB0` copy is the kept one, so
+three +0xAC copies are charged 2,364 B although a +0xAC body *is* retail's.
+
+Before touching source, know that the two obvious repairs are both measured
+dead ends:
+
+* renaming the local views (`#define isHosting isHosting_LocalView`, the
+  `hasPassword_LocalView` pattern in the same TU) clears the comdat but FAILs
+  `?dup_001e1030`/`?dup_006429e0` — the only emitter of their +0xAC body is
+  gone ("symbol not found in object");
+* a `symbols.csv` pin cannot express it: `pin_consistency`'s invariant is one
+  name, one byte-equal body, and the `+0xB0` body is not byte-equal.
+
+What does work, and is only blocked by ledger policy: `verdict()` returns
+`retail` when a copy matches **any** address in the symbol's ledger home, and
+`link_census.py:764` drops a `gen-alias` row's `object-symbol=` from that home.
+Dropping `gen-alias;` from the three twin rows gives the symbol
+`{0x1E1030, 0x427400, 0x6429E0}` and all four copies judge `retail`, with no
+source change. `AGENTS.md`'s "one body, one identity" is the only thing in the
+way. Full transcript: `targets/game/reverse/attempt_support/isHosting-comdat-two-identities.md`.
