@@ -10029,7 +10029,7 @@ name,address,notes
 ??1W3DStreakDrawModuleData@@UAE@XZ,0x0003F3DC,route=0x0077D490; scalar deleting destructor call target established by retail wrapper
 ??1W3DSupplyDraw@@MAE@XZ,0x00028BD2,route=0x0077DBE0; scalar deleting destructor call target established by retail wrapper
 ??1W3DSupplyDrawModuleData@@UAE@XZ,0x00037CB8,exact constructor 0x0077DD50 and dedicated vtable 0x01125808 establish the complete destructor thunk called by wrapper 0x0077DFD0
-??1W3DTankDraw@@MAE@XZ,0x00025EA5,route=0x0077EDD0; scalar deleting destructor call target established by retail wrapper
+??1W3DTankDraw@@UAE@XZ,0x00025EA5,route=0x0077EDD0; scalar deleting destructor call target established by retail wrapper;ilt-verified=T1-access(efp=5.87e-04)
 ??1W3DTankDrawModuleData@@UAE@XZ,0x0002E7DA,route=0x0077EB20; scalar deleting destructor call target established by retail wrapper
 ??1W3DTankDrawModuleDataBase@@UAE@XZ,0x0002C71E,additive: retail call target of the red row ??1W3DTankDrawModuleData@@UAE@XZ
 ??1W3DTankTruckDraw@@MAE@XZ,0x00025A40,route=0x00781520; scalar deleting destructor call target established by retail wrapper

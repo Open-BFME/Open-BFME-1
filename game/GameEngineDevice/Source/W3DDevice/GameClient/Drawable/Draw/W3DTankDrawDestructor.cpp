@@ -78,7 +78,11 @@ struct TreadObjectInfo
 
 class W3DTankDraw : public Gen_dtor_0077bf80
 {
-protected:
+// Retail's destructor is public: ILT slot windows CONFIRM ??1W3DTankDraw@@UAE@XZ
+// (0x0077EDD0, exact) and ??_GW3DTankDraw@@UAEPAXI@Z (0x0077F190, exact) and
+// CONTRADICT both @@MAE spellings, so the protected digit this stand-in carried
+// was a guess, not a reconstruction.
+public:
 	virtual ~W3DTankDraw();
 
 	BfmeParticleSystemHandle m_treadDebrisLeft;

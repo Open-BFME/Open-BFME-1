@@ -5309,9 +5309,7 @@ functions	0x0077D380	?buildFieldParse@W3DModelDrawModuleData@@SAXAAVMultiIniFiel
 functions	0x0077DC20	?getClassMemoryPool@W3DSupplyDraw@@CAPAVMemoryPool@@XZ
 functions	0x0077E040	?setSecondMaterialPassOpacity@Drawable@@QAEXM@Z
 functions	0x0077E0A0	??0TreadObjectInfo@W3DTankTruckDraw@@QAE@XZ
-functions	0x0077EDD0	??1W3DTankDraw@@MAE@XZ
 functions	0x0077EF60	?getClassMemoryPool@W3DTankDraw@@CAPAVMemoryPool@@XZ
-functions	0x0077F190	??_GW3DTankDraw@@MAEPAXI@Z
 functions	0x0077F2D0	?getClassMemoryPool@W3DTreeDraw@@CAPAVMemoryPool@@XZ
 functions	0x0077FCE0	?getClassMemoryPool@W3DTruckDraw@@CAPAVMemoryPool@@XZ
 functions	0x0077FD80	?tossEmitters@W3DTankTruckDraw@@IAEXXZ
