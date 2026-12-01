@@ -140,6 +140,23 @@ extern Display *TheDisplay;
 extern AptPalantir *TheAptPalantir;
 extern BannerUI *TheBannerUI;
 
+// Retail's call at 0x004C0D8A lands on the incremental-link ILT 0x00020347,
+// which jumps to the separate five-byte thunk at 0x0049D0A0 and only then to
+// ControlBar::hidePurchaseScience. The ledger rows both endpoints under the
+// thunk names, so call the ILT's own rowed name through the member-pointer
+// idiom GameLogic/System/GameLogicCloseWindows.cpp already uses: the reference
+// then resolves to the address retail's instruction names, which the census
+// cannot bridge for this double thunk.
+extern void j_00020347();
+
+static __forceinline void hidePurchaseScienceIlt(ControlBar *bar)
+{
+	typedef void (ControlBar::*Function)();
+	union { void (*raw)(); Function member; } call;
+	call.raw = j_00020347;
+	(bar->*call.member)();
+}
+
 void HideControlBar( bool immediate )
 {
 	hideReplayControls();
@@ -175,7 +192,7 @@ void HideControlBar( bool immediate )
 		}
 
 		if( TheControlBar )
-			TheControlBar->hidePurchaseScience();
+			hidePurchaseScienceIlt( TheControlBar );
 	}
 
 	if( TheAptPalantir )
