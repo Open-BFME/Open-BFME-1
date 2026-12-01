@@ -1,3 +1,13 @@
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeBusyERH@BfmePlayersERH@@QAEDXZ=?j_000330dc@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFindERH@BfmeHostERH@@QAEPAVBfmeModuleERH@@H@Z=?j_0002ae23@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeNameToKeyERH@BfmeKeyGenERH@@QAEHPBD@Z=?j_0003add7@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeRelERH@BfmeLocalERH@@QAEHH@Z=?j_0003e77a@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeStateERH@BfmeModuleERH@@QAEHXZ=?j_0002c39a@@YAXXZ")
 class BfmeModuleERH
 {
 public:

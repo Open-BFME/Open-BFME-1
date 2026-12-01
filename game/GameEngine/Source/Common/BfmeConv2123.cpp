@@ -1,3 +1,13 @@
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeAppendAAV@BfmeMsgAAV@@QAEXH@Z=?j_00001370@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeClearAAV@@YAXH@Z=?j_0002cfa7@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeGoAAV@Shell40D9@@QAEX_N@Z=?j_000428ed@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeShowAAV@Shell40D9@@QAEXXZ=?j_00006aaa@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeStopAAV@Rva00367E30Logic@@QAEXHH@Z=?j_0001c46d@@YAXXZ")
 struct Rva00367E30Logic
 {
 	void bfmeStopAAV(int a, int b);

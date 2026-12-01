@@ -1,3 +1,12 @@
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeApplyEQW@BfmeSubEQW@@QAEXPAVBfmeThingEQW@@H@Z=?j_00022bba@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeDoEQW@BfmeModuleEQW@@QAEXXZ=?j_0000e8db@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFindEQW@BfmeThingEQW@@QAEPAVBfmeModuleEQW@@H@Z=?j_0002ae23@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeNameToKeyEQW@NameKeyGenerator@@QAEHPBD@Z=?j_0003add7@@YAXXZ")
 class NameKeyGenerator
 {
 public:
