@@ -101,3 +101,19 @@ private:
 SlowDeathBehaviorModuleData::~SlowDeathBehaviorModuleData()
 {
 }
+
+// Nothing defines ??1Gen_uw_00026ab2@@QAE@XZ; its pin 0x00026AB2 is thunks_018.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1Gen_uw_00026ab2@@QAE@XZ=?j_00026ab2@@YAXXZ")
+// Nothing defines ??1Gen_uwm_0000513c@@QAE@XZ; its pin 0x0000513C is thunks_001.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1Gen_uwm_0000513c@@QAE@XZ=?j_0000513c@@YAXXZ")
+// Nothing defines ??1Gen_uwm_00017477@@QAE@XZ; its pin 0x00017477 is thunks_010.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1Gen_uwm_00017477@@QAE@XZ=?j_00017477@@YAXXZ")
+// Nothing defines ??1Gen_uwm_00022d3b@@QAE@XZ; its pin 0x00022D3B is thunks_016.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1Gen_uwm_00022d3b@@QAE@XZ=?j_00022d3b@@YAXXZ")
+// Nothing defines ??1InstantDeathBehaviorModuleDataAllocator@@QAE@XZ; its pin 0x00017391 is thunks_010.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1InstantDeathBehaviorModuleDataAllocator@@QAE@XZ=?j_00017391@@YAXXZ")

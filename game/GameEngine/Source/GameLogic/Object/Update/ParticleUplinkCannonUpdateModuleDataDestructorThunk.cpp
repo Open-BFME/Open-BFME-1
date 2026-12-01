@@ -61,3 +61,10 @@ private:
 ParticleUplinkCannonUpdateModuleData::~ParticleUplinkCannonUpdateModuleData()
 {
 }
+
+// Nothing defines ??1ParticleUplinkCannonUpdateModuleDataMemberA@@QAE@XZ; its pin 0x0001A401 is thunks_007.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1ParticleUplinkCannonUpdateModuleDataMemberA@@QAE@XZ=?j_0001a401@@YAXXZ")
+// Nothing defines ??1ParticleUplinkCannonUpdateModuleDataMemberB@@QAE@XZ; its pin 0x0001FD43 is thunks_012.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1ParticleUplinkCannonUpdateModuleDataMemberB@@QAE@XZ=?j_0001fd43@@YAXXZ")

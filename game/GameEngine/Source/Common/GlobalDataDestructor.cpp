@@ -212,3 +212,10 @@ GlobalData::~GlobalData()
 {
 	cleanupBeforeMembers();
 }
+
+// Nothing defines ??1AttributeModifierAuraUpdateModuleDataMemberC@@QAE@XZ; its pin 0x0001A401 is thunks_007.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1AttributeModifierAuraUpdateModuleDataMemberC@@QAE@XZ=?j_0001a401@@YAXXZ")
+// Nothing defines ??1Rva00026AB2Vec12@@QAE@XZ; its pin 0x00026AB2 is thunks_018.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1Rva00026AB2Vec12@@QAE@XZ=?j_00026ab2@@YAXXZ")

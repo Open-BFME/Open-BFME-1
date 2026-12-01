@@ -233,3 +233,10 @@ Rva00592570ResourceImageSlot::Rva00592570ResourceImageSlot()
 				(Rva0058D1A0FunctorSlotWrapper *)0 ) );
 	}
 }
+
+// Nothing defines ??1Gen_uwm_000144a2@@QAE@XZ; its pin 0x000144A2 is thunks_009.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1Gen_uwm_000144a2@@QAE@XZ=?j_000144a2@@YAXXZ")
+// Nothing defines ??1Gen_uwm_00026a53@@QAE@XZ; its pin 0x00026A53 is thunks_018.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1Gen_uwm_00026a53@@QAE@XZ=?j_00026a53@@YAXXZ")

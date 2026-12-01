@@ -228,3 +228,13 @@ BfmeAptScreenLanLobby::~BfmeAptScreenLanLobby()
 		*(volatile unsigned int *)&reinterpret_cast<BfmeObj935C * &>(g_rva012F4998LanLobby) = 0;
 	}
 }
+
+// Nothing defines ??1BfmeE976@@QAE@XZ; its pin 0x0000B42E is thunks_002.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1BfmeE976@@QAE@XZ=?j_0000b42e@@YAXXZ")
+// Nothing defines ??1LanLobbyTail@@QAE@XZ; its pin 0x0004598F is thunks_033.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1LanLobbyTail@@QAE@XZ=?j_0004598f@@YAXXZ")
+// Nothing defines ??1LanLobbyUserNamePrefs@@QAE@XZ; its pin 0x00040DB3 is thunks_029.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1LanLobbyUserNamePrefs@@QAE@XZ=?j_00040db3@@YAXXZ")

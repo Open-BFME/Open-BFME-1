@@ -358,3 +358,13 @@ BannerUI::~BannerUI()
 }
 
 template void std::vector<BannerMovieEntry>::push_back( const BannerMovieEntry &entry );
+
+// Nothing defines ??1BannerStringMember@@QAE@XZ; its pin 0x0001A401 is thunks_007.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1BannerStringMember@@QAE@XZ=?j_0001a401@@YAXXZ")
+// Nothing defines ??1BannerTimerAsciiString@@QAE@XZ; its pin 0x00887940 is (matched 134 B StringBase.cpp),
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1BannerTimerAsciiString@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+// Nothing defines ??1BannerTypeStoreMember@@QAE@XZ; its pin 0x00022F84 is thunks_016.cpp,
+// so bind the declaration there instead of giving it a second body.
+#pragma comment(linker, "/alternatename:??1BannerTypeStoreMember@@QAE@XZ=?j_00022f84@@YAXXZ")
