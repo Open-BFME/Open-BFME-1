@@ -162,3 +162,63 @@ Blocked, not disproven: the reconstruction is byte-exact; only the ledger's
 relocation rule stands in the way.
 
 blocker=identity/literal-reloc-needs-ledger-address; t=25; model=deepseek-v4-1-flash
+
+## Resolved: the ledger rule (landed as ee82bb15c0)
+
+`tools/data_rows.py` now checks a `??_C@` string-literal relocation target by its
+CONTENT (`LITERAL_PREFIX = "??_C@"`, helper `string_literal()`): the object's own
+bytes from that COMDAT section, NUL-terminated, relocation-free, must equal the
+retail bytes at the address retail's pointer holds, in a retail data section. The
+exemption is the `??_C@` prefix alone, nothing else; a literal that also carries a
+pinned ledger address keeps the stricter address check. `Verifier-Change: squared`
+covered the change, and `tools/tests/test_data_rows.py` pins five behaviours
+(accepted literal, wrong retail bytes, pointer into .text, the unchanged refusal
+for the same bytes under an ordinary name, pinned literal keeps the address
+check). So a row whose operand is an unnamed `??_C@` literal is now verifiable as
+written - no per-row exemption, no address invented.
+
+Ownership correction while landing the family: Zero Hour's
+`Common/WellKnownKeys.h` has all 63 of the 66 keys, and `WorldHeightMap.cpp`
+already instantiated them through `INSTANTIATE_WELL_KNOWN_KEYS`. The 51+15
+`extern const StaticNameKey K = {0, "K"};` pairs that other workers had added to
+`TeamTemplateInfoConstructor.cpp` were therefore a SECOND plain external of the
+same names in `.rdata` (51 LNK2005 pairs, wrong section); the family belongs to
+`WorldHeightMap.cpp` (`.data`, `0xC0300040`, 8 bytes = retail). Only three keys
+are BFME-only - `teamEventsList` 0x012A7690, `teamInitialIdleSeconds`
+0x012A7698, `teamLibraryMapName` 0x012A7770 - and they are DEFINE_KEY-spelled in
+that unit beside `alignToTerrain`/`objectPrototypeScale`.
+`?TheKey_multiplayerIsLocal@@3VStaticNameKey@@A` 0x012A7978 is the one non-const
+member (retail decorates it `@@A`); it is defined in `PlayerListNewGame.cpp`.
+All 66 rows are measured and written locally; their commit is blocked only by the
+publish gate below.
+
+## The publish gate is 15-27 minutes for this family (measured)
+
+A push whose range adds or moves rows owned by `WorldHeightMap.cpp` costs 15-27
+minutes of pre-push gate, and it is all one thing: `data_rows.verify` byte-checks
+EVERY row the edited unit owns (146 data rows), and each row's size is proven by
+compiling a fresh sizeof probe TU that `#include`s that unit
+(`tools/data_rows.py:compiled_size` derives the probe name from
+`crc32(source+symbol)`, unlinks any existing object and recompiles - nothing is
+reused across rows or runs). Under fleet load one probe costs 6-11 s, so 146 rows
+= ~20 min. The built `WorldHeightMap.obj` was already current during the runs;
+the probes were the whole cost (measured: one orphaned gate compiled 134 probes
+in 17 min, ~5.3/min).
+
+Consequence, measured over an hour: the hook needs the advertised master tip to
+stay unchanged for that entire window, while ten workers move master every 1-6
+minutes. Four full gates (14 min each) were thrown away as non-fast-forward. A
+tools-only commit from the same branch lands first try in ~70 s, because its
+selector list is empty - the difference is entirely the row probes.
+
+Recommended fix (not in this commit; it needs a full gate, so it is a fleet
+decision): move the key instantiations out of `WorldHeightMap.cpp` into a small
+dedicated unit, exactly as Zero Hour keeps `Common/WellKnownKeys.cpp` -
+`#define INSTANTIATE_WELL_KNOWN_KEYS`, include the header, and keep the 21
+BFME-only `DEFINE_KEY` spellings there. Probes would then include a ~20-line TU
+instead of a 6,000-line one (~0.5 s/row), and any future key row would land
+inside a two-minute gate. Second, smaller lever: let `compiled_size` keep its
+probe object when the probe TU and the source's deps sidecar are unchanged, the
+way `build.py` reuses compile receipts.
+
+blocker=publish-gate-cost (146 probes x 6-11 s vs a moving master); t=90; model=deepseek-v4-1-flash
