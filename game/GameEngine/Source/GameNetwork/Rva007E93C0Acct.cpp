@@ -39,3 +39,14 @@ void __stdcall Rva007E93C0(Rva007E8810Message *msg, const char *name,
 	msg->addBool("eaMailFlag", eaMailFlag);
 	msg->addBool("thirdPartyMailFlag", thirdPartyMailFlag);
 }
+
+// The four FESL message field accessors this unit calls are out-of-line members
+// of Rva007E8810Message that no unit defines, while the ledger already rows a
+// matched body at each of their pinned addresses. symbols.csv pins the call
+// spellings here to those addresses, so each alias names the body retail runs:
+//   addBool  0x007E8980  51 B  ?go@Rva007E8980@@QAEXHE@Z             (Common/Rva007E8980Guard.cpp)
+//   addInt   0x007E88D0  44 B  ?bfmeGoCIB@BfmeThingCIB@@QAEXPAX0@Z   (Common/BfmeConv606.cpp)
+//   addString 0x007E8A10 44 B  ?addString@BfmeC994@@QAEXPBD0@Z        (Common/BfmeConv607.cpp)
+#pragma comment(linker, "/alternatename:?addBool@Rva007E8810Message@@QAEXPBD_N@Z=?go@Rva007E8980@@QAEXHE@Z")
+#pragma comment(linker, "/alternatename:?addInt@Rva007E8810Message@@QAEXPBDH@Z=?bfmeGoCIB@BfmeThingCIB@@QAEXPAX0@Z")
+#pragma comment(linker, "/alternatename:?addString@Rva007E8810Message@@QAEXPBD0@Z=?addString@BfmeC994@@QAEXPBD0@Z")

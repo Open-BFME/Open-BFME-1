@@ -279,3 +279,14 @@ void Rva00808C60Owner::rva00808C60( void *message )
 }
 
 // @?rva00808C60@Rva00808C60Owner@@QAEXPAX@Z 0x00808C60
+
+// The four FESL message field accessors this unit calls are out-of-line members
+// of Rva007E8810Message that no unit defines, while the ledger already rows a
+// matched body at each of their pinned addresses. symbols.csv pins the call
+// spellings here to those addresses, so each alias names the body retail runs:
+//   addInt   0x007E88D0  44 B  ?bfmeGoCIB@BfmeThingCIB@@QAEXPAX0@Z   (Common/BfmeConv606.cpp)
+//   getInt   0x007E8900  45 B  ?bfmeGoRF@BfmeThingRF@@QAEPAXPAX0@Z     (Common/BfmeConv908.cpp)
+//   getString 0x007E8A80 57 B  ?bfmeGoUPB@BfmeThingUPB@@QAEDPAXPAD0@Z  (Common/BfmeConv1339.cpp)
+#pragma comment(linker, "/alternatename:?addInt@BfmeC994@@QAEXPBDH@Z=?bfmeGoCIB@BfmeThingCIB@@QAEXPAX0@Z")
+#pragma comment(linker, "/alternatename:?getInt@Rva007E8810Message@@QAEHPBDH@Z=?bfmeGoRF@BfmeThingRF@@QAEPAXPAX0@Z")
+#pragma comment(linker, "/alternatename:?getString@Rva007E8810Message@@QAE_NPBDPADH@Z=?bfmeGoUPB@BfmeThingUPB@@QAEDPAXPAD0@Z")

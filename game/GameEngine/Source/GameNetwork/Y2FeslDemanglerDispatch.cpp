@@ -114,3 +114,12 @@ void Rva00800E50Owner::onDispatch( Rva00800E50Header *hdr )
 		}
 	}
 }
+
+// The four FESL message field accessors this unit calls are out-of-line members
+// of Rva007E8810Message that no unit defines, while the ledger already rows a
+// matched body at each of their pinned addresses. symbols.csv pins the call
+// spellings here to those addresses, so each alias names the body retail runs:
+//   ctor     0x007E8810  60 B  ??0Rva007E8810@@QAE@XZ                 (Common/Rva007E8810Ctor.cpp)
+//   getInt   0x007E8900  45 B  ?bfmeGoRF@BfmeThingRF@@QAEPAXPAX0@Z     (Common/BfmeConv908.cpp)
+#pragma comment(linker, "/alternatename:??0Rva007E8810Message@@QAE@XZ=??0Rva007E8810@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?getInt@Rva007E8810Message@@QAEHPBDH@Z=?bfmeGoRF@BfmeThingRF@@QAEPAXPAX0@Z")
