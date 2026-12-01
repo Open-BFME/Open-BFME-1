@@ -100,7 +100,12 @@ protected:
 class SpecialPowerTemplate : public Overridable
 {
 public:
-	Real getRadiusCursorRadius(void) const
+	// TU-scoped stand-in: retail's ?getRadiusCursorRadius@SpecialPowerTemplate@@QBEMXZ
+	// is the 33 B body rowed in Common/RTS/SpecialPowerTemplate_isShortcutPower_Thunk.cpp
+	// (m_radiusCursorRadius at +0x10c), so this view must not emit a second COMDAT
+	// under that name.  Renaming it and its two call sites below leaves every other
+	// instruction in this unit untouched.
+	Real getRadiusCursorRadiusLocal(void) const
 	{
 		const SpecialPowerTemplate *self =
 			(const SpecialPowerTemplate *)
@@ -160,8 +165,8 @@ void ScriptActions::doSkirmishFireSpecialPowerAtMostCost(
 		return;
 
 	Real radius = 50.0f;
-	if (power->getRadiusCursorRadius() > 50.0f)
-		radius = power->getRadiusCursorRadius();
+	if (power->getRadiusCursorRadiusLocal() > 50.0f)
+		radius = power->getRadiusCursorRadiusLocal();
 
 	UnsignedShort playerMask =
 		((BfmeScriptEngine_getPlayerMaskFromAsciiString *)TheScriptEngine)
