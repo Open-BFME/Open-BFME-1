@@ -377,14 +377,7 @@ struct BfmeTeamFactoryMap
 	BfmeTeamPrototypeMap m_prototypes;			///< retail this+0x0c
 };
 
-// ------------------------------------------------------------------------------------------------
-// ------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/RTS/TeamRelationMapConstructor.cpp
-// ??0TeamRelationMap@@QAE@XZ present-unmatched
-TeamRelationMap::TeamRelationMap( void )
-{
-
-}  // end TeamRelationMap
+// ??0TeamRelationMap@@QAE@XZ is defined by its retail-proven row, game/GameEngine/Source/Common/RTS/TeamRelationMapConstructor.cpp (0x000F76E0, 92 B).
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

@@ -236,16 +236,7 @@ public:
 
 };
 
-// ------------------------------------------------------------------------------------------------
-// ??0ClosestKindOfData@@QAE@XZ present-unmatched
-ClosestKindOfData::ClosestKindOfData( void )
-{
-	m_setKindOf.clear();
-	m_clearKindOf.clear();
-	m_source = NULL;
-	m_closest = NULL;
-	m_closestDistSq = FLT_MAX;
-}
+// ??0ClosestKindOfData@@QAE@XZ is defined by its retail-proven row, game/GameEngine/Source/Common/RTS/ClosestKindOfDataConstructor.cpp (0x000CFAC0, 107 B).
 
 // ------------------------------------------------------------------------------------------------
 static void findClosestKindOf( Object *obj, void *userData )
