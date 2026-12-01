@@ -1,0 +1,568 @@
+diff --git a/game/GameEngine/Source/Common/Bfme/Rva00C6DC10StaticInit.cpp b/game/GameEngine/Source/Common/Bfme/Rva00C6DC10StaticInit.cpp
+index e55867630a..41ebe16a56 100644
+--- a/game/GameEngine/Source/Common/Bfme/Rva00C6DC10StaticInit.cpp
++++ b/game/GameEngine/Source/Common/Bfme/Rva00C6DC10StaticInit.cpp
+@@ -1,14 +1,9 @@
+-// cl: /O2 /MD
++// cl: /O2 /MD /Igame/Libraries/Source/WWVegas/WWLib
+ // Retail 0x00C6DC10 is the namespace-scope dynamic initializer for the
+ // AsciiString global at 0x01336E50: it runs the default constructor and
+ // registers the 0x00C70F00 atexit cleanup, which destroys the string.
+ // Defining the global here lets MSVC emit those bytes as its compiler-local
+ // _$E1; the ledger row names that COFF symbol via object-symbol=_$E1.
+-class AsciiString
+-{
+-public:
+-    AsciiString();
+-    ~AsciiString();
+-};
++#include "ascii_string.h"
+ 
+ AsciiString Rva01336E50EmptyString;
+diff --git a/game/GameEngine/Source/Common/Bfme5SmallAccessors.cpp b/game/GameEngine/Source/Common/Bfme5SmallAccessors.cpp
+index 806feb99b8..54e4e0922f 100644
+--- a/game/GameEngine/Source/Common/Bfme5SmallAccessors.cpp
++++ b/game/GameEngine/Source/Common/Bfme5SmallAccessors.cpp
+@@ -1,3 +1,4 @@
++// cl: /Igame/Libraries/Source/WWVegas/WWLib
+ // Six small accessors: an emptiness test on a self-linked list, two getters
+ // that fall back on a shared default, and three setters that mark a global
+ // before storing.
+@@ -37,11 +38,7 @@ public:
+ 	int m_bfmeFieldB;					// +0x14
+ };
+ 
+-class AsciiString
+-{
+-public:
+-	static AsciiString TheEmptyString;
+-};
++#include "ascii_string.h"
+ #define g_bfmeDefaultBG ((int *)&AsciiString::TheEmptyString)					// retail 0x01336E50
+ 
+ class Team
+diff --git a/game/GameEngine/Source/Common/BitFlags304BuildDescription.cpp b/game/GameEngine/Source/Common/BitFlags304BuildDescription.cpp
+index 69d5454e5b..74d4b4fe32 100644
+--- a/game/GameEngine/Source/Common/BitFlags304BuildDescription.cpp
++++ b/game/GameEngine/Source/Common/BitFlags304BuildDescription.cpp
+@@ -1,4 +1,4 @@
+-// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB
++// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+ // stlport
+ 
+ #include <bitset>
+@@ -9,13 +9,7 @@
+ 
+ extern const char *const ModelConditionNames[];
+ 
+-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+-class AsciiString
+-{
+-public:
+-	void clear();
+-	void concat( const char *text, Int length );
+-};
++#include "ascii_string.h"
+ 
+ template <size_t NUMBITS>
+ class BitFlags
+diff --git a/game/GameEngine/Source/Common/Rva006ABB80Reset.cpp b/game/GameEngine/Source/Common/Rva006ABB80Reset.cpp
+index fbe009fc7c..7e9b7e36a8 100644
+--- a/game/GameEngine/Source/Common/Rva006ABB80Reset.cpp
++++ b/game/GameEngine/Source/Common/Rva006ABB80Reset.cpp
+@@ -1,3 +1,4 @@
++// cl: /Igame/Libraries/Source/WWVegas/WWLib
+ // Retail 0x006ABB80.  The owning object keeps an STLport tree at +0xA0 and
+ // clears its 48-byte working buffer when the scale is not exactly 1.0f.
+ 
+@@ -43,7 +44,7 @@ namespace _STL
+ 	};
+ }
+ 
+-class AsciiString {};
++#include "ascii_string.h"
+ typedef _STL::_Rb_tree<AsciiString, AsciiString, _STL::_Identity<AsciiString>,
+ 	_STL::less<AsciiString>, _STL::allocator<AsciiString> > Rva006ABB80Tree;
+ 
+diff --git a/game/GameEngine/Source/Common/S3SingletonForwarders.cpp b/game/GameEngine/Source/Common/S3SingletonForwarders.cpp
+index 776f46b41e..42cee9a03a 100644
+--- a/game/GameEngine/Source/Common/S3SingletonForwarders.cpp
++++ b/game/GameEngine/Source/Common/S3SingletonForwarders.cpp
+@@ -1,4 +1,4 @@
+-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
++// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+ // stlport
+ #include "../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"
+ #include <string>
+@@ -291,11 +291,7 @@ public:
+ };
+ 
+ extern std::list<PeerResponse> TheLobbyQueuedUTMs;
+-class AsciiString
+-{
+-public:
+-	~AsciiString();
+-};
++#include "ascii_string.h"
+ 
+ extern AsciiString g_guiFxFile;		// 0x12f4978
+ extern UnicodeString g_unicode12F498C;		// 0x12f498c
+diff --git a/game/GameEngine/Source/GameClient/GUI/Shell/Shell_ctor_Thunk.cpp b/game/GameEngine/Source/GameClient/GUI/Shell/Shell_ctor_Thunk.cpp
+index 199293a85c..42e9b994a4 100644
+--- a/game/GameEngine/Source/GameClient/GUI/Shell/Shell_ctor_Thunk.cpp
++++ b/game/GameEngine/Source/GameClient/GUI/Shell/Shell_ctor_Thunk.cpp
+@@ -1,37 +1,13 @@
+-// cl: /DNDEBUG /MD /EHsc
++// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System
+ // readable body of ??0Shell@@QAE@XZ: game/GameEngine/Source/GameClient/GUI/Shell/Shell.cpp
+ // Open-BFME5: clean C++ reconstruction of Shell::Shell.
+ 
+ #include "../../../../Include/Common/ScalarTypes.h"
+ 
+ 
+-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+-class AsciiString
+-{
+-public:
+-	AsciiString() : m_data(0) {}
+-	~AsciiString();
+-	void set(const char *text, int length);
+-
+-private:
+-	void *m_data;
+-};
++#include "ascii_string.h"
+ 
+-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/SubsystemInterface.h
+-class SubsystemInterface
+-{
+-public:
+-	SubsystemInterface();
+-	virtual ~SubsystemInterface();
+-	virtual void init() = 0;
+-	virtual Bool loadIniFilesFromLegend();
+-	virtual void reset() = 0;
+-	virtual void update() = 0;
+-	virtual void draw() = 0;
+-
+-protected:
+-	AsciiString m_name;
+-};
++#include "subsystem_interface.h"
+ 
+ class WindowLayout;
+ 
+diff --git a/game/GameEngine/Source/GameLogic/Object/Behavior/GettingBuiltBehaviorModuleDataCtorThunk.cpp b/game/GameEngine/Source/GameLogic/Object/Behavior/GettingBuiltBehaviorModuleDataCtorThunk.cpp
+index 6e757ac9dc..aa2f60765e 100644
+--- a/game/GameEngine/Source/GameLogic/Object/Behavior/GettingBuiltBehaviorModuleDataCtorThunk.cpp
++++ b/game/GameEngine/Source/GameLogic/Object/Behavior/GettingBuiltBehaviorModuleDataCtorThunk.cpp
+@@ -1,4 +1,4 @@
+-// cl: /DNDEBUG /MD /EHsc
++// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+ 
+ // Open-BFME5: lift MASM dump to standalone C++ thunk.
+ //
+@@ -49,18 +49,7 @@ private:
+ 	RefCountedThing *m_ptr;
+ };
+ 
+-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+-class AsciiString
+-{
+-public:
+-	AsciiString() : m_data(0) {}
+-	~AsciiString();
+-
+-	void set(const char *s, int len);
+-
+-private:
+-	char *m_data;
+-};
++#include "ascii_string.h"
+ 
+ // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
+ class Xfer;
+diff --git a/game/GameEngine/Source/GameLogic/Object/Behavior/GiantBirdSlowDeathBehaviorCtorThunk.cpp b/game/GameEngine/Source/GameLogic/Object/Behavior/GiantBirdSlowDeathBehaviorCtorThunk.cpp
+index fc43ca6217..379d706be3 100644
+--- a/game/GameEngine/Source/GameLogic/Object/Behavior/GiantBirdSlowDeathBehaviorCtorThunk.cpp
++++ b/game/GameEngine/Source/GameLogic/Object/Behavior/GiantBirdSlowDeathBehaviorCtorThunk.cpp
+@@ -1,14 +1,9 @@
+-// cl: /DNDEBUG /MD /EHsc
++// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+ 
+ class Thing;
+ class ModuleData;
+ 
+-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+-class AsciiString
+-{
+-public:
+-    static AsciiString TheEmptyString;
+-};
++#include "ascii_string.h"
+ 
+ // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AudioEventRTS.h
+ class AudioEventRTS
+diff --git a/game/GameEngine/Source/GameLogic/Object/Collide/CollideModuleModuleDataCtorThunk.cpp b/game/GameEngine/Source/GameLogic/Object/Collide/CollideModuleModuleDataCtorThunk.cpp
+index 539c403c8a..e190793380 100644
+--- a/game/GameEngine/Source/GameLogic/Object/Collide/CollideModuleModuleDataCtorThunk.cpp
++++ b/game/GameEngine/Source/GameLogic/Object/Collide/CollideModuleModuleDataCtorThunk.cpp
+@@ -1,4 +1,4 @@
+-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
++// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System
+ // stlport
+ 
+ #include <vector>
+@@ -6,24 +6,7 @@
+ // Retail allocates this node out of STLport's node pool
+ // (__node_alloc<true,0>::_M_allocate, 0x0082E540), not ::operator new.
+ 
+-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+-// StringBase<char>::releaseBuffer (0x00887940): retail inlines ~AsciiString
+-// at every scope exit and calls it directly, never the 0x0005EE90 stub.
+-template <class T> class StringBase
+-{
+-	void releaseBuffer(void);
+-	friend class AsciiString;
+-};
+-
+-class AsciiString
+-{
+-	void *m_data;
+-public:
+-	AsciiString() : m_data(0) {}
+-	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
+-	AsciiString &operator=(const AsciiString &source);
+-	void set(const char *text, int length);
+-};
++#include "ascii_string.h"
+ 
+ struct AsciiStringVectorLayout
+ {
+diff --git a/game/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/UnitCrateCollideModuleDataCtorThunk.cpp b/game/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/UnitCrateCollideModuleDataCtorThunk.cpp
+index 07a710d190..e9b55336b9 100644
+--- a/game/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/UnitCrateCollideModuleDataCtorThunk.cpp
++++ b/game/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/UnitCrateCollideModuleDataCtorThunk.cpp
+@@ -1,24 +1,8 @@
+-// cl: /DNDEBUG /MD /EHsc
++// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+ 
+ // Open-BFME5: UnitCrateCollideModuleData lifecycle lifted from retail.
+ 
+-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+-class AsciiString
+-{
+-public:
+-	AsciiString()
+-		: m_data(0)
+-	{
+-	}
+-
+-	~AsciiString() { releaseBuffer(); }
+-	void set(const char *text, int length);
+-
+-private:
+-	void releaseBuffer();
+-
+-	char *m_data;
+-};
++#include "ascii_string.h"
+ 
+ // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
+ class Xfer;
+diff --git a/game/GameEngine/Source/GameLogic/Object/Create/GrantUpgradeCreateModuleDataCtor.cpp b/game/GameEngine/Source/GameLogic/Object/Create/GrantUpgradeCreateModuleDataCtor.cpp
+index d03e9112ae..1fe2764474 100644
+--- a/game/GameEngine/Source/GameLogic/Object/Create/GrantUpgradeCreateModuleDataCtor.cpp
++++ b/game/GameEngine/Source/GameLogic/Object/Create/GrantUpgradeCreateModuleDataCtor.cpp
+@@ -1,4 +1,4 @@
+-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
++// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
+ // stlport
+ // readable body of ??0GrantUpgradeCreateModuleData@@QAE@XZ: game/GameEngine/Source/GameLogic/Object/Create/GrantUpgradeCreate.cpp
+ 
+@@ -35,18 +35,7 @@
+ 
+ #include <bitset>
+ 
+-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+-class AsciiString
+-{
+-public:
+-	AsciiString( void ) { m_data = 0; }
+-	~AsciiString( void );
+-
+-	void set( const char *text, int length );
+-
+-private:
+-	char *m_data;
+-};
++#include "ascii_string.h"
+ 
+ // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/CreateModule.h
+ class CreateModuleData
+diff --git a/game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdateModuleDataCtorThunk.cpp b/game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdateModuleDataCtorThunk.cpp
+index fb4eaac62a..121ef1690b 100644
+--- a/game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdateModuleDataCtorThunk.cpp
++++ b/game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdateModuleDataCtorThunk.cpp
+@@ -1,4 +1,4 @@
+-// cl: /DNDEBUG /MD /EHsc
++// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+ // Open-BFME5: clean-C++ SupplyTruckAIUpdateModuleData constructor.
+ 
+ class AnimalAIUpdateModuleDataBaseShim
+@@ -7,12 +7,7 @@ public:
+ 	void construct();
+ };
+ 
+-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+-class AsciiString
+-{
+-public:
+-	static AsciiString TheEmptyString;
+-};
++#include "ascii_string.h"
+ 
+ #include "../../../../../Include/Common/ObjectID.h"
+ 
+diff --git a/game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditionsTeamState.cpp b/game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditionsTeamState.cpp
+index 2f65431c04..09896f8bf1 100644
+--- a/game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditionsTeamState.cpp
++++ b/game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditionsTeamState.cpp
+@@ -1,4 +1,4 @@
+-// cl: /DNDEBUG /MD /EHsc
++// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System
+ // readable body of ?evaluateIsDestroyed@ScriptConditions@@IAE_NPAVParameter@@@Z: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions.cpp
+ // readable body of ?evaluateTeamCreated@ScriptConditions@@IAE_NPAVParameter@@@Z: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions.cpp
+ // readable body of ?evaluateTeamHasNamed@ScriptConditions@@IAE_NPAVParameter@@0@Z: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions.cpp
+@@ -29,33 +29,8 @@
+ 
+ class AsciiString;
+ 
+-template <class T> class StringBase
+-{
+-	friend class AsciiString;
+-
+-private:
+-	StringBase(const StringBase &);
+-	~StringBase();
+-private:
+-	void releaseBuffer(void);
+-};
++#include "ascii_string.h"
+ 
+-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+-class AsciiString
+-{
+-public:
+-	AsciiString(const AsciiString &that)
+-	{
+-		((StringBase<char> *)this)->StringBase<char>::StringBase(
+-			*(const StringBase<char> *)&that);
+-	}
+-	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
+-	// The string comparison the state conditions reach (ILT 0x000220C5 to the StringBase body).
+-	int compare(const AsciiString &other) const throw();
+-
+-private:
+-	char *m_text;
+-};
+ 
+ // Team::contains is reached through ILT 0x0002E23F to this row (0x000F72B0).
+ class Rva000F72B0AsciiHashOwner
+diff --git a/game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineAppendDebugMessage.cpp b/game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineAppendDebugMessage.cpp
+index d9ef580d7a..ee58029aed 100644
+--- a/game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineAppendDebugMessage.cpp
++++ b/game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineAppendDebugMessage.cpp
+@@ -1,4 +1,4 @@
+-// cl: /DNDEBUG /MD /EHsc
++// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System
+ 
+ #include "../../../Include/Common/ScalarTypes.h"
+ 
+@@ -15,41 +15,8 @@ struct AsciiStringData
+ 	char m_text[1];
+ };
+ 
+-template <class T> class StringBase
+-{
+-	friend class AsciiString;
+-
+-public:
+-	void concat(const StringBase &suffix);
++#include "ascii_string.h"
+ 
+-private:
+-	StringBase(const char *);
+-	void releaseBuffer();
+-};
+-
+-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+-class AsciiString
+-{
+-public:
+-	AsciiString() : m_data(0) {}
+-	AsciiString(const char *text)
+-	{
+-		((StringBase<char> *)this)->StringBase<char>::StringBase(text);
+-	}
+-	// Retail releases the buffer through StringBase<char>::releaseBuffer
+-	// (0x00887940) directly, not through ~AsciiString.
+-	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
+-
+-	void __cdecl format(AsciiString format, ...);
+-	const char *str() const
+-	{
+-		static const char TheNullChr = 0;
+-		return m_data ? m_data->m_text : &TheNullChr;
+-	}
+-
+-private:
+-	AsciiStringData *m_data;
+-};
+ 
+ // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h
+ class GameLogic
+diff --git a/game/Libraries/Source/WWVegas/WWLib/ascii_string.h b/game/Libraries/Source/WWVegas/WWLib/ascii_string.h
+index 99ee408b51..1157af140a 100644
+--- a/game/Libraries/Source/WWVegas/WWLib/ascii_string.h
++++ b/game/Libraries/Source/WWVegas/WWLib/ascii_string.h
+@@ -72,7 +72,15 @@ public:
+     void clear() { StringBase<char>::clear(); }
+     void set(const char *s) { StringBase<char>::set(s); }
+     void set(const AsciiString &s) { StringBase<char>::set(s); }
++    // The two declarations above hide StringBase<char>'s (const char *, int)
++    // overloads, so adopted TUs that call `set(ptr, len)` were refused with
++    // C2661 (36 rows in targets/game/reverse/header_adopt_blocked.tsv). Forward
++    // the length form explicitly rather than `using StringBase<char>::set;`,
++    // which would also un-hide set(char) and make an existing `set(0)` call
++    // ambiguous. Length form only: no 1-arg call site changes meaning.
++    void set(const char *s, int len) { StringBase<char>::set(s, len); }
+     void concat(const char *s) { StringBase<char>::concat(s); }
++    void concat(const char *s, int len) { StringBase<char>::concat(s, len); }
+     void concat(char c) { StringBase<char>::concat(c); }
+     void concat(const AsciiString &s) { StringBase<char>::concat(s); }
+     void toLower() { StringBase<char>::toLower(); }
+diff --git a/targets/game/reverse/header_adopt_blocked.tsv b/targets/game/reverse/header_adopt_blocked.tsv
+index 37e7ec8302..882cc7d4f4 100644
+--- a/targets/game/reverse/header_adopt_blocked.tsv
++++ b/targets/game/reverse/header_adopt_blocked.tsv
+@@ -107,7 +107,6 @@ game/GameEngine/Source/GameClient/GUI/AptPalantirDestructor.cpp	SubsystemInterfa
+ game/GameEngine/Source/GameClient/GUI/IMEManagerDestructor.cpp	SubsystemInterface	build.sh exited 2
+ game/GameEngine/Source/GameClient/GUI/IMEManagerInit.cpp	SubsystemInterface	build.sh exited 2
+ game/GameEngine/Source/GameClient/GUI/Shell/ShellDestructor.cpp	SubsystemInterface	Code\GameEngine\Source\Common\System\subsystem_interface.h(25) : error C2146: syntax error : missing ';' before identifier 'loadIniFilesFromLegend'
+-game/GameEngine/Source/GameClient/GUI/Shell/Shell_ctor_Thunk.cpp	SubsystemInterface	Code\GameEngine\Source\GameClient\GUI\Shell\Shell_ctor_Thunk.cpp(80) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameClient/GUI/Shell/Shell_doPush.cpp	SubsystemInterface	build.sh exited 2
+ game/GameEngine/Source/GameClient/GUI/Shell/Shell_popImmediate.cpp	SubsystemInterface	Functions: FAIL 1/1
+ game/GameEngine/Source/GameClient/GameClientDestructor.cpp	SubsystemInterface	build.sh exited 2
+@@ -199,8 +198,6 @@ game/GameEngine/Source/GameNetwork/LANAPIOnGameJoin.cpp	StringBase	game\GameEngi
+ game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap_updateMacroTexture.cpp	StringBase	game\GameEngineDevice\Source\W3DDevice\GameClient\BaseHeightMap_updateMacroTexture.cpp(93) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+ game/GameEngine/Source/GameLogic/LargeGroupAudio/LargeGroupAudioKeyMapXfer.cpp	AsciiString	game/Libraries/Source/WWVegas/WWLib/string_base.h(81) : error C2953: 'StringBase' : template class has already been defined
+ game/GameEngine/Source/GameClient/GUI/Rva00517720ClientStateName.cpp	StringBase	Functions: FAIL 1/1
+-game/GameEngine/Source/GameClient/GUI/WindowFieldParsersBfme.cpp	UnicodeString	game\GameEngine\Source\GameClient\GUI\WindowFieldParsersBfme.cpp(77) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+-game/GameEngine/Source/GameClient/GUI/WindowFieldParsersBfme.cpp	UnicodeString	game\GameEngine\Source\GameClient\GUI\WindowFieldParsersBfme.cpp(77) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameClient/GUI/BfmeAptScreenQuitMenuConstructor.cpp	UnicodeString	game/Libraries/Source/WWVegas/WWLib/string_base.h(81) : error C2953: 'StringBase' : template class has already been defined
+ game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/doSingleBoneName.cpp	StringBase	game\GameEngineDevice\Source\W3DDevice\GameClient\Drawable\Draw\doSingleBoneName.cpp(41) : error C2039: 'm_length' : is not a member of 'StringBase<T>::Header'
+ game/GameEngine/Source/GameClient/GUI/BfmeAptScreenLanLobbyRefreshGame.cpp	UnicodeString	game/Libraries/Source/WWVegas/WWLib/string_base.h(81) : error C2953: 'StringBase' : template class has already been defined
+@@ -315,7 +312,6 @@ game/GameEngine/Source/Common/Bfme5HandOffClears.cpp	AsciiString	game\GameEngine
+ game/GameEngine/Source/Common/Bfme5NamedCommandSelection.cpp	AsciiString	game\GameEngine\Source\Common\Bfme5NamedCommandSelection.cpp(93) : error C2039: 'bfmeHasText' : is not a member of 'AsciiString'
+ game/GameEngine/Source/Common/BfmeConv561.cpp	AsciiString	Functions: FAIL 1/2
+ game/GameEngine/Source/Common/BfmeItemEUARunC.cpp	AsciiString	game\GameEngine\Source\Common\BfmeItemEUARunC.cpp(82) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+-game/GameEngine/Source/Common/BitFlagsParseFromINI.cpp	AsciiString	game\GameEngine\Source\Common\BitFlagsParseFromINI.cpp(84) : error C2661: 'AsciiString::concat' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/Common/ExperienceLevelParseLevelUpFx.cpp	AsciiString	Functions: FAIL 1/1
+ game/GameEngine/Source/Common/GameLODManagerGetAudioLODIndex.cpp	AsciiString	game\GameEngine\Source\Common\GameLODManagerGetAudioLODIndex.cpp(100) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+ game/GameEngine/Source/Common/GameLODManagerGetStaticGameLODIndex.cpp	AsciiString	Functions: FAIL 1/1
+@@ -324,13 +320,11 @@ game/GameEngine/Source/Common/Glo012F1024Type_selectEntry.cpp	AsciiString	game\G
+ game/GameEngine/Source/Common/Glo012F1028Type_Rva003C1C50.cpp	AsciiString	game\GameEngine\Source\Common\Glo012F1028Type_Rva003C1C50.cpp(89) : error C2039: 'set' : is not a member of 'UnicodeString'
+ game/GameEngine/Source/Common/GlobalDataParseDefinition.cpp	AsciiString	game\GameEngine\Source\Common\GlobalDataParseDefinition.cpp(61) : error C2953: 'StringBase' : template class has already been defined
+ game/GameEngine/Source/Common/NameKeyHelperThunk.cpp	AsciiString	game\GameEngine\Source\Common\NameKeyHelperThunk.cpp(37) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+-game/GameEngine/Source/Common/Open2BitFlagsParse.cpp	AsciiString	game\GameEngine\Source\Common\Open2BitFlagsParse.cpp(63) : error C2661: 'AsciiString::concat' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/Common/RTS/PlayerRankAndScience.cpp	AsciiString	game\GameEngine\Source\Common\RTS\PlayerRankAndScience.cpp(68) : error C2953: 'StringBase' : template class has already been defined
+ game/GameEngine/Source/Common/RTS/Player_friend_applyDifficultyBonusesForObject.cpp	AsciiString	Functions: FAIL 1/1
+ game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp	AsciiString	game\GameEngine\Source\Common\System\subsystem_interface.h(25) : error C2146: syntax error : missing ';' before identifier 'loadIniFilesFromLegend'
+ game/GameEngine/Source/Common/Recorder.cpp	AsciiString	Functions: FAIL 1/7
+ game/GameEngine/Source/Common/Rva0007F560FactoryLookup.cpp	AsciiString	game\GameEngine\Source\Common\Rva0007F560FactoryLookup.cpp(111) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+-game/GameEngine/Source/Common/Rva00195FC0JoinPath.cpp	AsciiString	game\GameEngine\Source\Common\Rva00195FC0JoinPath.cpp(12) : error C2661: 'AsciiString::concat' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/Common/Rva00388820FindWaypointByName.cpp	AsciiString	game\GameEngine\Source\Common\Rva00388820FindWaypointByName.cpp(64) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+ game/GameEngine/Source/Common/Rva003B6680Assign.cpp	AsciiString	Functions: FAIL 1/1
+ game/GameEngine/Source/Common/Rva00619FF0LookupByName.cpp	AsciiString	Functions: FAIL 1/1
+@@ -366,19 +360,15 @@ game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/OptionPreferences_ctor.
+ game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/OptionPreferences_getLANIPAddress_Thunk.cpp	AsciiString	c:\Users\Jonathan\Desktop\reverse bfme\build\wt_step2b\game\Libraries\Source\WWVegas\WWLib\string_base.h(120) : error C2953: 'StringBase' : template class has already been defined
+ game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/OptionPreferences_getOnlineIPAddress_Thunk.cpp	AsciiString	c:\Users\Jonathan\Desktop\reverse bfme\build\wt_step2b\game\Libraries\Source\WWVegas\WWLib\string_base.h(120) : error C2953: 'StringBase' : template class has already been defined
+ game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishPreferencesCtorThunk.cpp	AsciiString	c:\Users\Jonathan\Desktop\reverse bfme\build\wt_step2b\game\Libraries\Source\WWVegas\WWLib\string_base.h(120) : error C2953: 'StringBase' : template class has already been defined
+-game/GameEngine/Source/GameClient/GUI/GameWindowManagerMessageBox.cpp	AsciiString	game\GameEngine\Source\GameClient\GUI\GameWindowManagerMessageBox.cpp(179) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameClient/GUI/GameWindowManagerScriptParseLayoutBlockThunk.cpp	AsciiString	game\GameEngine\Source\GameClient\GUI\GameWindowManagerScriptParseLayoutBlockThunk.cpp(91) : error C2039: 'compareHot' : is not a member of 'AsciiString'
+ game/GameEngine/Source/GameClient/GUI/GameWindowTransitionsHandler.cpp	AsciiString	c:\Users\Jonathan\Desktop\reverse bfme\build\wt_step2b\game\Libraries\Source\WWVegas\WWLib\string_base.h(120) : error C2953: 'StringBase' : template class has already been defined
+ game/GameEngine/Source/GameClient/GUI/GameWindowTransitions_findGroup.cpp	AsciiString	c:\Users\Jonathan\Desktop\reverse bfme\build\wt_step2b\game\Libraries\Source\WWVegas\WWLib\string_base.h(120) : error C2953: 'StringBase' : template class has already been defined
+ game/GameEngine/Source/GameClient/GUI/HeaderTemplateManagerGetFontFromTemplate.cpp	AsciiString	c:\Users\Jonathan\Desktop\reverse bfme\build\wt_step2b\game\Libraries\Source\WWVegas\WWLib\string_base.h(120) : error C2953: 'StringBase' : template class has already been defined
+ game/GameEngine/Source/GameClient/GUI/LoadScreenInit.cpp	AsciiString	Functions: FAIL 3/4
+-game/GameEngine/Source/GameClient/GUI/OnlineCustomMatchCopyListRow.cpp	AsciiString	game\GameEngine\Source\GameClient\GUI\OnlineCustomMatchCopyListRow.cpp(56) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameClient/GUI/Rva0051DA30StartGameMode7.cpp	AsciiString	Functions: FAIL 1/1
+ game/GameEngine/Source/GameClient/GUI/Shell/ShellMenuScheme_set.cpp	AsciiString	Functions: FAIL 1/1
+ game/GameEngine/Source/GameClient/GUI/Shell/Shell_push_Thunk.cpp	AsciiString	Functions: FAIL 1/1
+ game/GameEngine/Source/GameClient/GUI/Shell/Shell_showShellMap.cpp	AsciiString	Functions: FAIL 1/1
+-game/GameEngine/Source/GameClient/GUI/parseDrawCallback_Thunk.cpp	AsciiString	game\GameEngine\Source\GameClient\GUI\parseDrawCallback_Thunk.cpp(58) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+-game/GameEngine/Source/GameClient/GUI/parseInputCallback_Thunk.cpp	AsciiString	game\GameEngine\Source\GameClient\GUI\parseInputCallback_Thunk.cpp(58) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameClient/GUI/parseName_Thunk.cpp	AsciiString	game\GameEngine\Source\GameClient\GUI\parseName_Thunk.cpp(61) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameClient/GlobalWeatherSystemSetWeather.cpp	AsciiString	game\GameEngine\Source\GameClient\GlobalWeatherSystemSetWeather.cpp(69) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+ game/GameEngine/Source/GameClient/InGameUIBodies.cpp	AsciiString	c:\Users\Jonathan\Desktop\reverse bfme\build\wt_step2b\game\Libraries\Source\WWVegas\WWLib\string_base.h(120) : error C2953: 'StringBase' : template class has already been defined
+@@ -402,19 +392,13 @@ game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldManagerLookupByName.cpp
+ game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldPlayerArmyLoadPostProcess.cpp	AsciiString	Functions: FAIL 1/1
+ game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldRegionManager_Rva003C8A50.cpp	AsciiString	game\GameEngine\Source\GameLogic\LivingWorld\LivingWorldRegionManager_Rva003C8A50.cpp(28) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+ game/GameEngine/Source/GameLogic/Map/Rva0019BC00SetFields.cpp	AsciiString	Functions: FAIL 1/1
+-game/GameEngine/Source/GameLogic/Map/SidesListAddPlayerByTemplate.cpp	AsciiString	game\GameEngine\Source\GameLogic\Map\SidesListAddPlayerByTemplate.cpp(105) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorInitiateUnpack.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Behavior\CastleBehaviorInitiateUnpack.cpp(153) : error C2039: 'set' : is not a member of 'UnicodeString'
+ game/GameEngine/Source/GameLogic/Object/Behavior/GateOpenAndCloseBehavior_playSound.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Behavior\GateOpenAndCloseBehavior_playSound.cpp(116) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+-game/GameEngine/Source/GameLogic/Object/Behavior/Gen00375FF0IniPair.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Behavior\Gen00375FF0IniPair.cpp(51) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+-game/GameEngine/Source/GameLogic/Object/Behavior/GettingBuiltBehaviorModuleDataCtorThunk.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Behavior\GettingBuiltBehaviorModuleDataCtorThunk.cpp(91) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameLogic/Object/Behavior/Rva001FAB70ParseWayPoint.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Behavior\Rva001FAB70ParseWayPoint.cpp(52) : error C2039: 'bfmeCompare1294' : is not a member of 'AsciiString'
+ game/GameEngine/Source/GameLogic/Object/Collide/CollideModuleModuleDataCtorThunk.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Collide\CollideModuleModuleDataCtorThunk.cpp(137) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+-game/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/UnitCrateCollideModuleDataCtorThunk.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Collide\CrateCollide\UnitCrateCollideModuleDataCtorThunk.cpp(46) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+-game/GameEngine/Source/GameLogic/Object/Contain/GarrisonContainModuleData_parseInitialRoster_Thunk.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Contain\GarrisonContainModuleData_parseInitialRoster_Thunk.cpp(53) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameLogic/Object/Contain/HordeContainMemberNameMatches.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Contain\HordeContainMemberNameMatches.cpp(92) : error C2039: 'bfmeCompare' : is not a member of 'AsciiString'
+ game/GameEngine/Source/GameLogic/Object/Contain/HordeContainParseSplitResult.cpp	AsciiString	Functions: FAIL 1/1
+ game/GameEngine/Source/GameLogic/Object/Contain/Rva00239AF0.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Contain\Rva00239AF0.cpp(168) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+-game/GameEngine/Source/GameLogic/Object/Create/GrantUpgradeCreateModuleDataCtor.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Create\GrantUpgradeCreateModuleDataCtor.cpp(65) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameLogic/Object/Damage/DamageModuleModuleDataCtorThunk.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Damage\DamageModuleModuleDataCtorThunk.cpp(137) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameLogic/Object/DeliverPayloadNugget_parsePayload_Thunk.cpp	AsciiString	Functions: FAIL 1/2
+ game/GameEngine/Source/GameLogic/Object/Gen001B1040ObjectTemplateXfer.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Gen001B1040ObjectTemplateXfer.cpp(144) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+@@ -431,7 +415,6 @@ game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterfaceModuleDataCtorTh
+ game/GameEngine/Source/GameLogic/Object/Update/BfmeObjectReferenceStoreClear.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Update\BfmeObjectReferenceStoreClear.cpp(49) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameLogic/Object/Update/BoneFXUpdateModuleDataParseFXList.cpp	AsciiString	Functions: FAIL 4/4
+ game/GameEngine/Source/GameLogic/Object/Update/FlammableUpdateParseFireFXList.cpp	AsciiString	Functions: FAIL 1/1
+-game/GameEngine/Source/GameLogic/Object/Update/HordeUpdateModuleDataCtorThunk.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Update\HordeUpdateModuleDataCtorThunk.cpp(96) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameLogic/Object/Update/StructureToppleUpdateModuleData_ctor_Thunk.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Update\StructureToppleUpdateModuleData_ctor_Thunk.cpp(215) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameLogic/Object/Update/ToppleUpdateApplyTopplingForce.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Update\ToppleUpdateApplyTopplingForce.cpp(441) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+ game/GameEngine/Source/GameLogic/Object/Update/UpdateModuleModuleData_ctor_Thunk.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Update\UpdateModuleModuleData_ctor_Thunk.cpp(137) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+@@ -462,7 +445,6 @@ game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine_transferObjectName.cp
+ game/GameEngine/Source/GameNetwork/EnumeratedIP_ctor.cpp	AsciiString	Functions: FAIL 1/1
+ game/GameEngine/Source/GameNetwork/GameSpy/BuddyMessageCopyConstructorThunk.cpp	AsciiString	Functions: FAIL 1/1
+ game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGroupRoomCtorThunk.cpp	AsciiString	Functions: FAIL 1/1
+-game/GameEngine/Source/GameNetwork/GameSpy/GameSpyStagingRoom_ctor.cpp	AsciiString	game\GameEngine\Source\GameNetwork\GameSpy\GameSpyStagingRoom_ctor.cpp(92) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngine/Source/GameNetwork/GameSpy/Thread/Pinger_getPing.cpp	AsciiString	Functions: FAIL 1/2
+ game/GameEngine/Source/GameNetwork/LANAPILocalAddress.cpp	AsciiString	Functions: FAIL 1/6
+ game/GameEngine/Source/GameNetwork/LANAPIRequestHasMap.cpp	AsciiString	c:\Users\Jonathan\Desktop\reverse bfme\build\wt_step2b\game\Libraries\Source\WWVegas\WWLib\string_base.h(120) : error C2953: 'StringBase' : template class has already been defined
+@@ -476,12 +458,10 @@ game/GameEngineDevice/Source/W3DDevice/GameClient/MapObjectSetWaypointNameThunk.
+ game/GameEngineDevice/Source/W3DDevice/GameClient/RoadTypeDestructor.cpp	AsciiString	Functions: FAIL 1/2
+ game/GameEngineDevice/Source/W3DDevice/GameClient/RoadTypeLoadTestTexture.cpp	AsciiString	game\GameEngineDevice\Source\W3DDevice\GameClient\RoadTypeLoadTestTexture.cpp(93) : error C2248: 'StringBase<T>::m_data' : cannot access private member declared in class 'StringBase<T>'
+ game/GameEngineDevice/Source/W3DDevice/GameClient/RoadTypeLoadTexture.cpp	AsciiString	game\GameEngineDevice\Source\W3DDevice\GameClient\RoadTypeLoadTexture.cpp(144) : error C2664: 'BFMEGetWaterTrackTexture' : cannot convert parameter 1 from 'const char *' to 'Char *'
+-game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DShadowGeometryManager_Load_Geom_Thunk.cpp	AsciiString	game\GameEngineDevice\Source\W3DDevice\GameClient\Shadow\W3DShadowGeometryManager_Load_Geom_Thunk.cpp(109) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeBufferXfer.cpp	AsciiString	Functions: FAIL 1/1
+ game/GameEngineDevice/Source/W3DDevice/GameClient/Water/WaterPolygon.cpp	AsciiString	game\GameEngineDevice\Source\W3DDevice\GameClient\Water\WaterPolygon.cpp(172) : error C2664: 'BFMEGetWaterTrackTexture' : cannot convert parameter 1 from 'const char *' to 'Char *'
+ game/GameEngineDevice/Source/W3DDevice/GameClient/Water/WaterRenderObjGridAndSkybox.cpp	AsciiString	game\GameEngineDevice\Source\W3DDevice\GameClient\Water\WaterRenderObjGridAndSkybox.cpp(378) : error C2664: 'BFMEGetWaterTrackTexture' : cannot convert parameter 1 from 'const char *' to 'Char *'
+ game/GameEngineDevice/Source/W3DDevice/GameClient/Water/WaterRenderObjLoadSetting.cpp	AsciiString	game\GameEngineDevice\Source\W3DDevice\GameClient\Water\WaterRenderObjLoadSetting.cpp(163) : error C2664: 'BFMEGetWaterTrackTexture' : cannot convert parameter 1 from 'const char *' to 'Char *'
+-game/GameEngineDevice/Source/Win32Device/Common/Win32BIGFileSetName.cpp	AsciiString	game\GameEngineDevice\Source\Win32Device\Common\Win32BIGFileSetName.cpp(66) : error C2661: 'AsciiString::set' : no overloaded function takes 2 arguments
+ game/Libraries/Source/WWVegas/WWLib/quoted_printable.cpp	AsciiString	game\Libraries\Source\WWVegas\WWLib\quoted_printable.cpp(191) : error C2039: 'hasData' : is not a member of 'AsciiString'
+ game/Libraries/Source/WWVegas/WWLib/stlport_rb_tree_asciistring_hotkey_insert.cpp	AsciiString	game\Libraries\Source\WWVegas\WWLib\stlport_rb_tree_asciistring_hotkey_insert.cpp(94) : error C2039: 'bfmeCompare' : is not a member of 'AsciiString'
+ game/GameEngine/Source/Common/GiantBirdNestedTailDestructor.cpp	AsciiString	PRE-COMMIT FAILED: staged sources define functions the ledger does not declare (see above)
+@@ -569,3 +549,11 @@ game/GameEngine/Source/GameClient/GUI/BfmeAptScreenObjectivesProvide.cpp	AsciiSt
+ game/GameEngine/Source/GameNetwork/LANAPIBfmeSerializedGameInfo.cpp	UnicodeString	Functions: FAIL 1/1
+ game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DLaserDrawBfmeConstructor.cpp	AsciiString	game\GameEngineDevice\Source\W3DDevice\GameClient\Drawable\Draw\W3DLaserDrawBfmeConstructor.cpp(389) : error C2440: 'initializing' : cannot convert from 'const char *' to 'Char *'
+ game/GameEngine/Source/Common/GlobalDataConstructor.cpp	AsciiString	Functions: FAIL 1/10
++game/GameEngine/Source/Common/BitFlagsParseFromINI.cpp	AsciiString	Functions: FAIL 2/4
++game/GameEngine/Source/Common/Open2BitFlagsParse.cpp	AsciiString	Functions: FAIL 6/6
++game/GameEngine/Source/Common/Rva00195FC0JoinPath.cpp	AsciiString	Functions: FAIL 1/2
++game/GameEngine/Source/GameClient/GUI/WindowFieldParsersBfme.cpp	AsciiString	Functions: FAIL 3/4
++game/GameEngine/Source/GameLogic/Map/SidesListAddPlayerByTemplate.cpp	AsciiString	game\GameEngine\Source\GameLogic\Map\SidesListAddPlayerByTemplate.cpp(117) : error C2039: 'bfmeCompare1294' : is not a member of 'AsciiString'
++game/GameEngine/Source/GameLogic/Map/SidesListCtorThunk.cpp	AsciiString	game\GameEngine\Source\Common\System\subsystem_interface.h(25) : error C2146: syntax error : missing ';' before identifier 'loadIniFilesFromLegend'
++game/GameEngine/Source/GameLogic/Object/Object_rva001CEAD0_onVeterancyLevelChanged.cpp	AsciiString	Functions: FAIL 1/1
++game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerAIUpdateNewTaskBfme.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Update\AIUpdate\DozerAIUpdateNewTaskBfme.cpp(34) : error C2143: syntax error : missing ';' before '<'
