@@ -168,6 +168,5 @@ Int Team::countObjects( KindOfMaskType setMask, KindOfMaskType clearMask )
 	return retVal;
 }
 
-#pragma comment(linker, "/alternatename:?testSetAndClear@?$BitFlags@$0HE@@@QBE_NABV1@0@Z=?j_00019bcd@@YAXXZ")
 
 

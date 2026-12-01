@@ -197,7 +197,6 @@ private:
 	int m_slot78;
 };
 
-#pragma comment(linker, "/alternatename:??0Rva0002E802QuickMatchPreferences@@QAE@XZ=?j_0002e802@@YAXXZ")
 #pragma comment(linker, "/alternatename:??0Gen_004b5a50@@QAE@H@Z=?j_0001fdcf@@YAXXZ")
 #pragma comment(linker, "/alternatename:??1Gen_004b5a50@@QAE@XZ=?j_0003eb53@@YAXXZ")
 #pragma comment(linker, "/alternatename:??0Rva0050F8B0FunctorHolder@@QAE@UFunctorBindingSingle@@@Z=?j_00013665@@YAXXZ")

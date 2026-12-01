@@ -259,7 +259,6 @@ public:
 };
 
 #pragma comment(linker, "/alternatename:?getControllingPlayer@Object@@QBEPAVPlayer@@XZ=?j_00020824@@YAXXZ")
-#pragma comment(linker, "/alternatename:?getRelationship@Object@@QBE?AW4Relationship@@PBV1@@Z=?j_0004a719@@YAXXZ")
 
 class PlayerHealSpecialPower : public SpecialPowerModule
 {
