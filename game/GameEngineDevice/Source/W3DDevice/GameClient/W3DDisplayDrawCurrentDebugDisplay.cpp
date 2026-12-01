@@ -41,7 +41,6 @@ private:
 	void *m_debugDisplayUserData;
 };
 
-#pragma comment(linker, "/alternatename:?drawThirdDebugDisplay@W3DDisplay@@QAEXXZ=?d_006e8800@@YAXXZ")
 
 void W3DDisplay::drawCurrentDebugDisplay()
 {

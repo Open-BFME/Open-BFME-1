@@ -2512,7 +2512,6 @@ void W3DDisplay::saveScreenShot(char *image, UnsignedInt width, UnsignedInt heig
 }
 
 ///Save Screen Capture to a file
-#pragma comment(linker, "/alternatename:?captureScreen@W3DDisplay@@IAEXPADI@Z=?d_006ea890@@YAXXZ")
 void W3DDisplay::takeScreenShot(void)
 {
 	RECT bounds;
