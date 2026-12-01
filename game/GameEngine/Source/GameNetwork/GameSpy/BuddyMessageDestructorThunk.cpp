@@ -18,6 +18,12 @@ private:
 	unsigned char m_pad[4];
 };
 
+// The +0x14 member is a retail wide string: its destructor call encodes
+// StringBase<unsigned short>::releaseBuffer (0x008881D0), not a stand-in body.
+// The pin at symbols.csv:5114 already puts the stand-in name on that address,
+// so alias the call instead of giving it a second body retail never had.
+#pragma comment(linker, "/alternatename:??1CountUpBuffer@@QAE@XZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
+
 class CountUpBuffer
 {
 public:
