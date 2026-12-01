@@ -205,6 +205,9 @@ protected:
 
 extern LANAPI *TheLAN;
 extern AsciiString GenerateGameOptionsString(void);
+// symbols.csv pins the pump to 0x00039202, the rowed five-byte
+// incremental-link thunk ?j_00039202 (target 0x004CAF70).
+#pragma comment(linker, "/alternatename:?processInactiveLanMessages@@YAXXZ=?j_00039202@@YAXXZ")
 extern void processInactiveLanMessages(void);
 
 

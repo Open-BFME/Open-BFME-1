@@ -174,6 +174,8 @@ public:
 	void update(void);
 };
 
+#pragma comment(linker, "/alternatename:?update@Transport@@QAEXXZ=?j_00001ec4@@YAXXZ")
+
 struct BfmeNetAddress
 {
 	UnsignedInt m_ip;
@@ -311,6 +313,8 @@ void LANAPI::RequestHasMap(void)
 		reinterpret_cast<const UnsignedByte *>(portableMapName.str()),
 		portableMapName.getLength(), 0);
 	sendMessage(&msg, 0);
+	// symbols.csv pins Transport::update to 0x00001EC4, the rowed five-byte
+	// incremental-link thunk ?j_00001ec4 (target 0x00684420).
 	reinterpret_cast<Transport *>(m_transport)->update();
 
 	if (!msg.MapStatus.hasMap)

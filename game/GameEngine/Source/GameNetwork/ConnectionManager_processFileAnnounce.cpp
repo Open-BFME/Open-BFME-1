@@ -21,6 +21,12 @@ public:
 	unsigned char getPlayerMask();
 };
 
+// symbols.csv pins this getter spelling to 0x000106D6, the rowed five-byte
+// incremental-link thunk ?j_000106d6 whose target 0x00675610 is the matched
+// StringBase<char> return body (NetCommandMsg_text.cpp); the call site keeps
+// retail's target.
+#pragma comment(linker, "/alternatename:?getRealFilename@NetFileAnnounceCommandMsg@@QAE?AVAsciiString@@XZ=?j_000106d6@@YAXXZ")
+
 #include <map>
 
 typedef std::map<unsigned short, AsciiString> FileCommandMap;
