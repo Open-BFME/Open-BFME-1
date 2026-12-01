@@ -5182,7 +5182,6 @@ functions	0x00746020	?getPitch@View@@UAEMXZ
 functions	0x007460A0	?isMouseLocked@View@@UAE_NXZ
 functions	0x007460F0	?getAngle@View@@UAEMXZ
 functions	0x00746120	?getFXPitch@W3DView@@UBEMXZ
-functions	0x007463F0	??_GW3DView@@MAEPAXI@Z
 functions	0x00746420	?screenToTerrain@W3DView@@UAE_NPBUICoord2D@@PAUCoord3D@@_N@Z
 functions	0x00747490	?getUVForNdx@WorldHeightMap@@IAEXHPAM000_N@Z
 functions	0x00749300	??$__copy@PBV?$BitFlags@$0HF@@@PAV1@H@_STL@@YAPAV?$BitFlags@$0HF@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
@@ -7780,7 +7779,6 @@ pins	0x00040DC2	?receiveGrant@StealthUpdate@@QAEX_NI@Z
 pins	0x00040DFE	?setMapCRC@GameSpyStagingRoom@@QAEXI@Z
 pins	0x000410BA	?construct@DefaultModuleTemplate6CopyCtorShim@FXParticleSystem@@QAEXPBX@Z
 pins	0x0004115F	?groupGuardPosition@AIGroup@@QAEXPBUCoord3D@@W4GuardMode@1@W4CommandSourceType@1@@Z
-pins	0x00041191	??_GW3DView@@MAEPAXI@Z
 pins	0x000411DC	?loadRoadsHelper4@W3DRoadBuffer@@QAEXXZ
 pins	0x00041272	??1GameSpyLoadScreen@@MAE@XZ
 pins	0x000412C2	?refreshLayout@GameWindowManager@@QAEXPAX@Z
@@ -7856,7 +7854,6 @@ pins	0x00044404	?newOverride@AIParseDefinitionAIShim@@QAEXXZ
 pins	0x000444AE	??_GW3DHordeModelDrawModuleData@@UAEPAXI@Z
 pins	0x00044544	?aptPalantirRenderRadar@@YAXPBUPalantirPoint@@0@Z
 pins	0x00044599	??_GAIPickUpCrateState@@MAEPAXI@Z
-pins	0x00044684	??1W3DView@@MAE@XZ
 pins	0x00044733	??1QueuedDownload@@QAE@XZ
 pins	0x000447FB	??0ClearanceTestingSlowDeathBehaviorBase@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x000447FB	??0CountermeasuresBehaviorBase@@QAE@PAVThing@@PBVModuleData@@@Z
