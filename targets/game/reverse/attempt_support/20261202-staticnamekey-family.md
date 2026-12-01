@@ -222,3 +222,100 @@ probe object when the probe TU and the source's deps sidecar are unchanged, the
 way `build.py` reuses compile receipts.
 
 blocker=publish-gate-cost (146 probes x 6-11 s vs a moving master); t=90; model=deepseek-v4-1-flash
+
+## Next batch: 67 measured, unrowed members of the same array
+
+Both lists below come from one contiguous 146-record scan of
+`0x012A75B8..0x012A7A40`, where each record is `{0, <ptr>}` and `<ptr>` points at
+a NUL-terminated literal in `.rdata` that names the key. 79 records already have
+rows; these 52 are Zero Hour `DEFINE_KEY` names that
+`INSTANTIATE_WELL_KNOWN_KEYS` already emits in `WorldHeightMap.cpp`, so they need
+NO source edit and each is one `add_data_match.py` call:
+
+```
+python3 tools/add_data_match.py '?TheKey_<name>@@3VStaticNameKey@@B' 0x<va> --va \
+    --model deepseek-v4-1-flash --evidence "retail 0x<va> = {0, 0x<litva> \"<name>\"}: ..." \
+    game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMap.cpp
+```
+
+| VA | literal | literal VA |
+| --- | --- | --- |
+| 0x012A7710 | `teamDescription` | 0x0107CBE4 |
+| 0x012A7788 | `lightOuterRadius` | 0x0107CD7C |
+| 0x012A7790 | `lightInnerRadius` | 0x0107CD90 |
+| 0x012A7798 | `lightAmbientColor` | 0x0107CDA4 |
+| 0x012A77A0 | `lightDiffuseColor` | 0x0107CDBC |
+| 0x012A77B8 | `waypointPathLabel1` | 0x0107CDF4 |
+| 0x012A77C0 | `waypointPathLabel2` | 0x0107CE0C |
+| 0x012A77C8 | `waypointPathLabel3` | 0x0107CE24 |
+| 0x012A77D0 | `waypointPathBiDirectional` | 0x0107CE3C |
+| 0x012A77F0 | `exportWithScript` | 0x0107CE94 |
+| 0x012A7808 | `objectMaxHPs` | 0x0107CEDC |
+| 0x012A7810 | `objectEnabled` | 0x0107CEEC |
+| 0x012A7818 | `objectIndestructible` | 0x0107CEFC |
+| 0x012A7828 | `objectTargetable` | 0x0107CF2C |
+| 0x012A7840 | `objectPowered` | 0x0107CF64 |
+| 0x012A7850 | `objectAggressiveness` | 0x0107CF88 |
+| 0x012A7858 | `objectVisualRange` | 0x0107CFA4 |
+| 0x012A7860 | `objectShroudClearingDistance` | 0x0107CFBC |
+| 0x012A7868 | `objectGroupNumber` | 0x0107CFE0 |
+| 0x012A7870 | `objectRecruitableAI` | 0x0107CFF8 |
+| 0x012A7878 | `objectSelectable` | 0x0107D010 |
+| 0x012A7880 | `objectVeterancy` | 0x0107D024 |
+| 0x012A7888 | `objectTime` | 0x0107D038 |
+| 0x012A7890 | `objectWeather` | 0x0107D048 |
+| 0x012A7898 | `objectRadius` | 0x0107D058 |
+| 0x012A78A8 | `objectStoppingDistance` | 0x0107D078 |
+| 0x012A78B0 | `objectLayer` | 0x0107D094 |
+| 0x012A78B8 | `objectGrantUpgrade` | 0x0107D0A4 |
+| 0x012A78C8 | `objectSoundAmbient` | 0x0107D0C8 |
+| 0x012A78D0 | `objectSoundAmbientCustomized` | 0x0107D0E0 |
+| 0x012A78D8 | `objectSoundAmbientEnabled` | 0x0107D104 |
+| 0x012A78E0 | `objectSoundAmbientLooping` | 0x0107D124 |
+| 0x012A78E8 | `objectSoundAmbientMinVolume` | 0x0107D144 |
+| 0x012A78F0 | `objectSoundAmbientVolume` | 0x0107D168 |
+| 0x012A78F8 | `objectSoundAmbientMinRange` | 0x0107D188 |
+| 0x012A7900 | `objectSoundAmbientMaxRange` | 0x0107D1A8 |
+| 0x012A7908 | `objectSoundAmbientPriority` | 0x0107D1C8 |
+| 0x012A7928 | `playerIsSkirmish` | 0x0107D21C |
+| 0x012A7950 | `playerStartMoney` | 0x0107D278 |
+| 0x012A7968 | `multiplayerStartIndex` | 0x0107D2B0 |
+| 0x012A7970 | `skirmishDifficulty` | 0x0107D2CC |
+| 0x012A7980 | `playerIsPreorder` | 0x0107D2FC |
+| 0x012A79A0 | `mapName` | 0x0107D344 |
+| 0x012A79B0 | `compression` | 0x0107D364 |
+| 0x012A7A08 | `Player_1_Start` | 0x0107D478 |
+| 0x012A7A10 | `Player_2_Start` | 0x0107D48C |
+| 0x012A7A18 | `Player_3_Start` | 0x0107D4A0 |
+| 0x012A7A20 | `Player_4_Start` | 0x0107D4B4 |
+| 0x012A7A28 | `Player_5_Start` | 0x0107D4C8 |
+| 0x012A7A30 | `Player_6_Start` | 0x0107D4DC |
+| 0x012A7A38 | `Player_7_Start` | 0x0107D4F0 |
+| 0x012A7A40 | `Player_8_Start` | 0x0107D504 |
+
+The remaining 15 are BFME-only (absent from Zero Hour's header), so they need a
+`extern const StaticNameKey TheKey_X;` + `const StaticNameKey
+TheKey_X("X");` pair in the same BFME-only block of `WorldHeightMap.cpp`
+(beside `alignToTerrain`/`objectPrototypeScale`) before their rows verify:
+
+| VA | literal | literal VA |
+| --- | --- | --- |
+| 0x012A77D8 | `waypointType` | 0x0107CE5C |
+| 0x012A77E0 | `waypointTypeOption` | 0x0107CE6C |
+| 0x012A7830 | `objectIsABase` | 0x0107CF40 |
+| 0x012A7838 | `objectBaseName` | 0x0107CF50 |
+| 0x012A7848 | `objectEventsList` | 0x0107CF74 |
+| 0x012A7990 | `playerFactionIcon` | 0x0107D320 |
+| 0x012A79A8 | `mapDescription` | 0x0107D350 |
+| 0x012A79B8 | `cameraMinHeight` | 0x0107D374 |
+| 0x012A79C0 | `cameraMaxHeight` | 0x0107D388 |
+| 0x012A79C8 | `cameraPitchAngle` | 0x0107D39C |
+| 0x012A79D8 | `cameraScrollSpeedScalar` | 0x0107D3C4 |
+| 0x012A79E0 | `cameraMapHeightSmoothnessScalar` | 0x0107D3E0 |
+| 0x012A79E8 | `isScenarioMultiplayer` | 0x0107D408 |
+| 0x012A79F0 | `cameraGroundMinHeight` | 0x0107D424 |
+| 0x012A79F8 | `cameraGroundMaxHeight` | 0x0107D440 |
+
+Land them in batches; see the publish-gate section above for why each push that
+touches a `WorldHeightMap.cpp` row costs 15-27 minutes of gate.
+
