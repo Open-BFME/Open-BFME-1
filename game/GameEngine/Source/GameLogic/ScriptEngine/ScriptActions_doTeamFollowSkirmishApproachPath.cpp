@@ -44,6 +44,12 @@ class BfmeStringArgBase
 private:
 	BfmeStringArgBase(const BfmeStringArgBase &that);
 	~BfmeStringArgBase(void);
+// Nothing defines this spelling; symbols.csv pins it at 0x00887B60, which is
+// retail's ??0?$StringBase@D@@AAE@ABV0@@Z copy constructor (121 B, rowed in
+// game/Libraries/Source/string/StringBase.cpp), so the by-value string argument
+// this unit builds is that body and the name binds straight onto it.
+#pragma comment(linker, "/alternatename:??0BfmeStringArgBase@@AAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
+
 };
 
 class BfmeAsciiStringArg
