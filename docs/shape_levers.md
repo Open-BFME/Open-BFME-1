@@ -4739,3 +4739,84 @@ A name whose every view is an uneditable many-member line
 (`?isWithinAbilityAbortRange@SpecialAbilityUpdate@@QAE_NXZ` 0x002A65C0, 18
 naming files) is a *declaration-shape* wall, not a byte wall: hand-splitting
 those 18 stubs would land it.
+
+## A pin records an address, not a definition — a "pinned yet unresolved" name is aliased to the rowed `?j_` stub
+
+Measured 2026-12-01 (census `0f9e00a444`, `model=deepseek-v4-1-flash`).  Of the
+link queue's unresolvable names, **70 already carry a `symbols.csv` pin** — the
+caller's spelling is pinned at the address retail's instruction names, but no
+object defines that spelling, so the link still reports `unresolved`.  The pin
+is what the *verifier* reads; the *linker* needs a definition.
+
+When the pinned address is a five-byte incremental-link stub (`E9 rel32`) and
+that address has its own row `?j_<rva>@@YAXXZ` (the `gen-thunk` rows in
+`game/gen_small/`), one pragma closes it and leaves the call site byte-identical:
+
+```
+#pragma comment(linker, "/alternatename:<name link_check calls unresolved>=?j_000246a4@@YAXXZ")
+```
+
+Worked examples: `?Rva00739900ForwardSub@@YAEPAXM@Z` (pin 0x000246A4 → the body
+0x00739900 is rowed under a *different* name) landed be88688d6c;
+`?setTexture006EB000@Render006F1AC0@@QAEXABVBFMEWaterTrackTextureHandle@@@Z`
+(pin 0x006EB000, body rowed as `?method@Rva006EB000@@…` with a different
+parameter type, so no declaration can mangle the caller's spelling) landed
+12de127b51; and seven more in one batch (4bcb4eeda5: 0x000317A5, 0x00028D0D,
+0x0001621B, 0x000209FA, 0x0002DE8E, 0x0001A36B, 0x000466FF).
+
+Rules that keep it honest:
+
+- paste the LEFT spelling from `link_check`'s own `unresolved <mangled>` line —
+  a hand-written one is silently ignored and the name stays unresolved;
+- `alias_guard.py --report` must list it `ok`.  It does when the alias's pinned
+  address and the thunk's `jmp` target are one body ("an alias to
+  `?j_XXXXXXXX` of the pinned body is ok"); +13 aliases in one batch moved
+  `1,120 → 1,133` with 0 new `unknown`;
+- the pin is required: a *fresh* name with no pin and no row is refused as
+  `alias_unknown`;
+- skip a pin that lands on another function's *body* rather than a stub (e.g.
+  `??1BfmeSharedString@@QAE@XZ,0x00887940` = `releaseBuffer`'s body): that is an
+  identity over-claim, not a link repair, and it stays banked.
+
+## A `selected` blocker can be a misnamed *relocation*, not a wrong body — check the census's own judge before touching the source
+
+`link_check` reported `selected ?HideControlBar@@YAX_N@Z (the definition the link
+keeps is not retail's)` for `InGameUIBodies.cpp` while the definition's row was
+matched and rebuilt green.  The two are not contradictory: `link_census`'s
+`RetailTruth.verdict` compares the COMDAT against retail at the row address with
+relocation fields masked, so a body can be byte-exact and still `wrong` if one
+relocation *names* an address retail's instruction does not.  Reproduce it
+cheaply instead of guessing:
+
+```python
+t = link_census.RetailTruth(rows)                 # rows = functions.csv
+for symbol, body, relocs, digest, size in link_census._comdat_sections(obj_bytes):
+    print(symbol['name'], t.verdict(symbol, body, relocs, digest, size))
+```
+
+Instrumenting `_judge` per relocation found the single offender in seconds:
+retail calls ILT `0x00020347` → stub `0x0049D0A0` → `hidePurchaseScience`,
+while the TU spelled `?hidePurchaseScience@ControlBar@@QAEXXZ`, whose **row**
+(0x00598F30) shadows its existing pin (0x00020347) — `RetailTruth.addresses()`
+uses "a ledger row first, a pin only for a name with no row", and its stub test
+follows only *one* hop, so a double thunk cannot be bridged.
+
+Fix (landed c2925f80d6): name the ILT's own row, `?j_00020347@@YAXXZ`, through
+the member-pointer union idiom already used in
+`GameLogic/System/GameLogicCloseWindows.cpp`:
+
+```cpp
+extern void j_00020347();
+static __forceinline void hidePurchaseScienceIlt(ControlBar *bar) {
+    typedef void (ControlBar::*Function)();
+    union { void (*raw)(); Function member; } call;
+    call.raw = j_00020347;
+    (bar->*call.member)();
+}
+```
+
+The relocation then resolves to retail's exact target, the copy's verdict moves
+`wrong → unknown` (only the compiler's `__ehhandler` datum is left unresolved),
+and no copy loses.  Generalisation: before rewriting a body to satisfy
+`selected`, check whether the census is complaining about a *callee spelling*;
+`--census-only` plus the judge above names it without a full build.
