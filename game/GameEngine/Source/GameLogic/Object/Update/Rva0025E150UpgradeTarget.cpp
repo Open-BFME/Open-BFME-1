@@ -26,6 +26,24 @@ class Player;
 class Rva0025E150ThingTemplate;
 struct BfmeNodeND;
 
+// Three filter virtuals this unit references had no body; each is read from the
+// two tables the row installs (store of 0x0109689C and 0x010B5180 in
+// 0x0025E150):
+//   PartitionFilterPlayerAffiliation::allow -> table 0x00C9689C slot [1] =
+//   0x0040992B = ?j_0000992b onto the rowed protected
+//   ?allow@PartitionFilterPlayerAffiliation@@MAE_NPAVObject@@@Z (86 B, 0x001DD140);
+//   its getPlayerMask -> the same table's slot [2] = 0x00437D30 = ?j_00037d30
+//   onto the rowed ?queryMask@Rva001DD100PlayerMaskQuery@@QBEIXZ (0x001DD100),
+//   so the override is real and not the shared base leaf.
+//   Rva0025E150UpgradeFilter::allow -> table 0x00CB5180 slot [1] = 0x0042AAEA =
+//   ?j_0002aaea onto the rowed 0x001DCCC0 ?bfmeGo985C@BfmeC985@@QAEDPAVBfmeArg985@@@Z
+//   (slot [2] there is the shared leaf 0x0043B9E4).
+// All three are virtual spellings with no ledger row, so each override forwards
+// into the pinned ILT instead of inventing a body.
+extern void j_0000992b();	// ILT onto ?allow@PartitionFilterPlayerAffiliation@@MAE_NPAVObject@@@Z (0x001DD140)
+extern void j_00037d30();	// ILT onto ?queryMask@Rva001DD100PlayerMaskQuery@@QBEIXZ (0x001DD100)
+extern void j_0002aaea();	// ILT onto Rva0025E150UpgradeFilter::allow body 0x001DCCC0
+
 class PartitionFilter
 {
 public:
@@ -67,8 +85,16 @@ public:
 	explicit PartitionFilterPlayerAffiliation(Player *player)
 		: m_player(player), m_match(true), m_affiliation(2) {}
 	virtual ~PartitionFilterPlayerAffiliation() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	virtual Bool allow(Object *object)
+	{
+		typedef Bool (__stdcall *Call)(Object *);
+		return ((Call)j_0000992b)(object);
+	}
+	virtual Int getPlayerMask()
+	{
+		typedef Int (__fastcall *Call)(void *);
+		return ((Call)j_00037d30)(this);
+	}
 
 	Player *m_player;
 	Bool m_match;
@@ -84,7 +110,11 @@ public:
 	explicit Rva0025E150UpgradeFilter(BfmeNodeND *node)
 		: m_node(node) {}
 	virtual ~Rva0025E150UpgradeFilter() {}
-	virtual Bool allow(Object *);
+	virtual Bool allow(Object *object)
+	{
+		typedef Bool (__stdcall *Call)(Object *);
+		return ((Call)j_0002aaea)(object);
+	}
 
 	BfmeNodeND *m_node;
 };
