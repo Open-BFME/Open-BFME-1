@@ -1,4 +1,19 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeAllows1285@BfmeRouteManager1285@@QAE_NPAUBfmeNode1285@@@Z=?bfmeAllows@Gen_008A0C30@@QBE_NPAVBfmeNodeDX@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeBroadcast1285@BfmeBroadcast1285@@QAEXPAUBfmeNode1285@@H@Z=?bfmeBroadcast1282@BfmeBroadcast1282@@QAEXPAUBfmeEntry1282@@H@Z")
+#pragma comment(linker, "/alternatename:?bfmeFind1034F@BfmeTab1034@@QAEPAVBfmeN1034@@H@Z=?bfmeFind1024@BfmeTab1024@@QAEHH@Z")
+#pragma comment(linker, "/alternatename:?bfmeFind1285@BfmeLookup1285@@QAEPAUBfmeNode1285@@H@Z=?bfmeFind1024@BfmeTab1024@@QAEHH@Z")
+#pragma comment(linker, "/alternatename:?bfmeFlush1282@BfmeBroadcast1282@@QAEXXZ=?flush@Rva008A1940Queue@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFlush1285@BfmeBroadcast1285@@QAEXXZ=?flush@Rva008A1940Queue@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeGetLookup1282@BfmeEntrySource1282@@QAEPAVBfmeTab1034@@XZ=?bfmeValue@Gen_008C41D0@@QBEHXZ")
+#pragma comment(linker, "/alternatename:?bfmeGetLookup1285@BfmeEntrySource1285@@QAEPAVBfmeLookup1285@@XZ=?bfmeValue@Gen_008C41D0@@QBEHXZ")
+#pragma comment(linker, "/alternatename:?bfmeMirror1281@BfmeSlotDispatcher1281@@QAEXHHI@Z=?d_008bc120@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeSubmit1285@BfmeRouteManager1285@@QAEXPAXPAUBfmeNode1285@@HH@Z=?bfmeSubmit1282@BfmeRouteManager1282@@QAEXPAXPAVBfmeN1034@@HH@Z")
 
 extern "C" int __cdecl isdigit(int value);
 extern "C" int __cdecl atoi(const char *text);

@@ -1,3 +1,16 @@
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeAdj1096@BfmeR1096@@QAEXH@Z=?j_0000e881@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFirst1096@BfmeP1096@@QAEHHH@Z=?j_0004b290@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeLook1096@BfmeD1096@@QAEPAVBfmeR1096@@PAF@Z=?j_0002ee60@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeMake1096@BfmeM1096@@QAEPAVBfmeS1096@@H@Z=?j_00028560@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeOff1096@BfmeR1096@@QAEXPAVBfmeS1096@@@Z=?j_0003d90b@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeOn1096@BfmeR1096@@QAEXPAVBfmeS1096@@@Z=?j_0003529c@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeSet1096@BfmeR1096@@QAEXH@Z=?j_00049b02@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeUse1096@BfmeR1096@@QAEXH@Z=?j_000259cd@@YAXXZ")
 // Open-BFME5 conversions.
 
 class BfmeS1096;
