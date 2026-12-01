@@ -199,7 +199,7 @@ class Thing
 public:
 	// Zero Hour reads the template through OVERRIDE<ThingTemplate>::operator->,
 	// with the first level of Overridable::getFinalOverride inlined.
-	const ThingTemplate *getTemplate() const
+	const ThingTemplate *getTemplateLocal() const
 	{
 		if (!m_template)
 			return NULL;
@@ -233,7 +233,7 @@ class Object : public Thing
 public:
 	UnsignedInt getKindOfWord(Int word) const
 	{
-		return getTemplate()->getKindOfWord(word);
+		return getTemplateLocal()->getKindOfWord(word);
 	}
 
 	ObjectID getID() const
@@ -241,12 +241,12 @@ public:
 		return m_id;
 	}
 
-	const GeometryInfo &getGeometryInfo() const
+	const GeometryInfo &getGeometryInfoLocal() const
 	{
 		return m_geometryInfo;
 	}
 
-	AIUpdateInterface *getAI() const
+	AIUpdateInterface *getAILocal() const
 	{
 		return m_ai;
 	}
@@ -394,11 +394,11 @@ Bool AerialPathfinder::rva00148C70SeparationPush(Object *obj,
 	const Coord3D *pos, Real *worstOverlap, Coord3D *push)
 {
 	Bool clear = true;
-	Real radius = obj->getGeometryInfo().getBoundingSphereRadius();
+	Real radius = obj->getGeometryInfoLocal().getBoundingSphereRadius();
 	ObjectID partnerID = 0;
-	if (obj->getAI() != NULL)
+	if (obj->getAILocal() != NULL)
 	{
-		Rva00148C70AIPartner *partner = obj->getAI()->slot83();
+		Rva00148C70AIPartner *partner = obj->getAILocal()->slot83();
 		if (partner != NULL)
 			partnerID = partner->m_id3f8;
 	}
@@ -408,7 +408,7 @@ Bool AerialPathfinder::rva00148C70SeparationPush(Object *obj,
 			(Int)pos,
 			*(Int *)&radius,
 			FROM_BOUNDINGSPHERE_3D,
-			PartitionFilterWouldCollide(*pos, &obj->getGeometryInfo(),
+			PartitionFilterWouldCollide(*pos, &obj->getGeometryInfoLocal(),
 				obj->getOrientation(), true),
 			0);
 	Object *them;
@@ -436,8 +436,8 @@ Bool AerialPathfinder::rva00148C70SeparationPush(Object *obj,
 
 		BfmeVec3DG delta = ((const Gen_00148990 *)them)->bfmeDelta(
 			(const BfmeVec3DG *)pos);
-		Real overlap = them->getGeometryInfo().getBoundingSphereRadius() * 2.0f
-			+ obj->getGeometryInfo().getBoundingSphereRadius()
+		Real overlap = them->getGeometryInfoLocal().getBoundingSphereRadius() * 2.0f
+			+ obj->getGeometryInfoLocal().getBoundingSphereRadius()
 			- (Real)sqrt(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
 		if (*worstOverlap < overlap)
 			*worstOverlap = overlap;
@@ -498,7 +498,7 @@ extern const Real g_rva01094A50;
 Bool AerialPathfinder::rva00149010Query(Object *obj, BfmeObjGK *query,
 	Real range, Real lowering)
 {
-	if (obj->getAI() == NULL)
+	if (obj->getAILocal() == NULL)
 		return true;
 	if (!query->isReady())
 		return true;
@@ -547,7 +547,7 @@ inline Real Rva00149130HeightAbove(AerialPathfinder *self, const Coord3D &pt)
 Int AerialPathfinder::rva00149130SampleAirspace(Object *object,
 	const Coord3D *position, Coord3D *result)
 {
-	AIUpdateInterface *ai = object->getAI();
+	AIUpdateInterface *ai = object->getAILocal();
 	if (ai == 0)
 		return 2;
 
@@ -558,7 +558,7 @@ Int AerialPathfinder::rva00149130SampleAirspace(Object *object,
 	Real best;
 	Real sampleRadius = ai->m_curLocomotor->m_unknown44;
 	Real halfRadius = sampleRadius * 0.5f;
-	Real objectRadius = object->getGeometryInfo().getBoundingSphereRadius();
+	Real objectRadius = object->getGeometryInfoLocal().getBoundingSphereRadius();
 	Coord3D pt;
 	Real height;
 	{

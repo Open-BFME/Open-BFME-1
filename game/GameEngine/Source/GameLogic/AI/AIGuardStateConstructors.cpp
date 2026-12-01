@@ -33,7 +33,7 @@ public:
 		{ Coord3D *const position = &m_center; position->x = 0.0f; position->y = 0.0f; position->z = 0.0f; }
 	}
 
-	virtual bool shouldExit( const StateMachine *machine ) const { return false; }
+	virtual bool shouldExitLocal( const StateMachine *machine ) const { return false; }
 
 private:
 	int m_conditionsToConsider;

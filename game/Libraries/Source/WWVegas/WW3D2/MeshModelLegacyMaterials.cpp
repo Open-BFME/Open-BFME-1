@@ -92,14 +92,14 @@ class MeshLoadContextClass {
     DynamicVectorClass<unsigned long> VertexMaterialCrcs;
     DynamicVectorClass<BfmeHandleCX> Textures;
     int Vertex_Material_Count() { return VertexMaterials.Count(); }
-    int Texture_Count() { return Textures.Count(); }
+    int TextureCountLocal() { return Textures.Count(); }
     int Shader_Count() { return Shaders.Count(); }
     BfmeHandleCX Peek_Legacy_Texture(int index);
-    ShaderClass Peek_Legacy_Shader(int legacy_material_index) {
+    ShaderClass PeekLegacyShaderLocal(int legacy_material_index) {
         int si=LegacyMaterials[legacy_material_index]->ShaderIdx;
         return Shaders[si];
     }
-    VertexMaterialClass *Peek_Legacy_Vertex_Material(int legacy_material_index) {
+    VertexMaterialClass *PeekLegacyVertexMaterialLocal(int legacy_material_index) {
         int vi=LegacyMaterials[legacy_material_index]->VertexMaterialIdx;
         if (vi != -1) return VertexMaterials[vi];
         return 0;
@@ -131,17 +131,17 @@ bool MeshModelClass::read_per_tri_materials(ChunkLoadClass & cload,MeshLoadConte
 	TriIndex * polys = get_polys();
 
 	bool multi_mtl = (context->Vertex_Material_Count() > 1);
-	bool multi_tex = (context->Texture_Count() > 1);
+	bool multi_tex = (context->TextureCountLocal() > 1);
 	bool multi_shad = (context->Shader_Count() > 1);
 
 	if (!multi_mtl) {
-		Set_Single_Material(context->Peek_Legacy_Vertex_Material(0));
+		Set_Single_Material(context->PeekLegacyVertexMaterialLocal(0));
 	}
 	if (!multi_tex) {
 		Set_Single_Texture(context->Peek_Legacy_Texture(0));
 	}
 	if (!multi_shad) {
-		Set_Single_Shader(context->Peek_Legacy_Shader(0));
+		Set_Single_Shader(context->PeekLegacyShaderLocal(0));
 	}
 
 	/*
@@ -158,15 +158,15 @@ bool MeshModelClass::read_per_tri_materials(ChunkLoadClass & cload,MeshLoadConte
 		}
 
 		if (multi_shad) {
-			Set_Shader(i,context->Peek_Legacy_Shader(matid));
+			Set_Shader(i,context->PeekLegacyShaderLocal(matid));
 		}
 		if (multi_tex) {
 			Set_Texture(i,context->Peek_Legacy_Texture(matid));
 		}
 		if (multi_mtl) {
-			Set_Material(polys[i].I,context->Peek_Legacy_Vertex_Material(matid));
-			Set_Material(polys[i].J,context->Peek_Legacy_Vertex_Material(matid));
-			Set_Material(polys[i].K,context->Peek_Legacy_Vertex_Material(matid));
+			Set_Material(polys[i].I,context->PeekLegacyVertexMaterialLocal(matid));
+			Set_Material(polys[i].J,context->PeekLegacyVertexMaterialLocal(matid));
+			Set_Material(polys[i].K,context->PeekLegacyVertexMaterialLocal(matid));
 		}
 	}
 

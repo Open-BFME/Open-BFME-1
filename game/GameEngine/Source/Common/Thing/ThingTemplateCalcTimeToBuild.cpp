@@ -32,7 +32,7 @@ class Player {
 public:
     char pad00[0xc]; Handicap handicap; char pad0D[0x97]; Energy energy;
     const Handicap *getHandicap() const { return &handicap; }
-    const Energy *getEnergy() const { return &energy; }
+    const Energy *getEnergyLocal() const { return &energy; }
     float getProductionTimeChangePercent(const AsciiString &) const;
     void countObjectsByThingTemplate(int,const ThingTemplate *const *,bool,int *,bool) const;
 };
@@ -88,7 +88,7 @@ int ThingTemplate::calcTimeToBuild(const Player *player,int overrideTime) const
     buildTime*=player->getHandicap()->getHandicap(Handicap::BUILDTIME,this);
     float factionModifier=1+player->getProductionTimeChangePercent(name);
     buildTime*=factionModifier;
-    float energyPercent=player->getEnergy()->getEnergySupplyRatio();
+    float energyPercent=player->getEnergyLocal()->getEnergySupplyRatio();
     if(energyPercent>1.0f) energyPercent=1.0f;
     float energyShort=1.0f-energyPercent;
     energyShort*=TheWritableGlobalData->lowEnergyPenaltyModifier;
