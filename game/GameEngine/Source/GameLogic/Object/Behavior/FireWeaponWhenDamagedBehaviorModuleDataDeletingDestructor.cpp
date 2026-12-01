@@ -7,6 +7,15 @@
 // 0x00049A1C; that route reaches the 67-byte body at 0x0012ACD0, which tears
 // down the module-data base at +0x08 and restores vtable 0x01073744.
 
+// Retail's wrapper calls the complete destructor through ILT 0x00049A1C, i.e.
+// ?j_00049a1c@@YAXXZ (its own landed row, a 5-byte jmp to 0x0012ACD0, the
+// 67-byte body of ??1Rva0012ACD0@@QAE@XZ). This TU only needs the call the
+// wrapper makes, so the virtual dtor stays a declaration and is bound to the
+// thunk row retail actually calls: declaring + calling the row's own name is
+// impossible here -- the call has to be spelled with this class's virtual
+// destructor name (UAE, deleting), which no row defines.
+#pragma comment(linker, "/alternatename:??1FireWeaponWhenDamagedBehaviorModuleData@@UAE@XZ=?j_00049a1c@@YAXXZ")
+
 class FireWeaponWhenDamagedBehaviorModuleData
 {
 public:
