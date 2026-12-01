@@ -95,8 +95,14 @@ extern void *TheScriptDebugWindowDLL;
 extern GameClient *TheGameClient;
 extern GameLogic *TheGameLogic;
 
+// Retail keeps the two CanAppContinue flags as adjacent single bytes: the
+// frozen predicates above read [0x012F075C] (client) and [0x012F075D] (logic)
+// next to TheScriptDebugWindowDLL at [0x012F0758], and the two update pumps in
+// this same unit write them, so this is their owner.
 extern bool g_012F075C;
 extern bool g_012F075D;
+bool g_012F075C = false;
+bool g_012F075D = false;
 #define ClientCanAppContinue g_012F075C
 #define LogicCanAppContinue g_012F075D
 
