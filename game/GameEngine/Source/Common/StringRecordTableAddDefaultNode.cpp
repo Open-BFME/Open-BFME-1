@@ -52,6 +52,12 @@ private:
 	int m_freeHead;
 	int m_activeTail;
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_0003e85b@@YAXXZ
+// (game/gen_small/thunks_030.cpp, matched gen-thunk, target 0x00759530), so bind it there.
+#pragma comment(linker, "/alternatename:?release@Rva0035D2B0StringRecordTable@@QAEXH@Z=?j_0003e85b@@YAXXZ")
+// Nothing defines this name either; its pin is the five-byte ILT ?j_0004599e@@YAXXZ
+// (game/gen_small/thunks_033.cpp, matched gen-thunk, target 0x0075c620).
+#pragma comment(linker, "/alternatename:?findOrCreateIndex@Rva0035D2B0StringRecordTable@@AAEHPAVAsciiString@@@Z=?j_0004599e@@YAXXZ")
 
 int Rva0035D2B0StringRecordTable::addNode(AsciiString *name)
 {
