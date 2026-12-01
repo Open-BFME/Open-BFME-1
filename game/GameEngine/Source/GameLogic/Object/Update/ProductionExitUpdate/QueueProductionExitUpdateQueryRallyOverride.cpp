@@ -28,9 +28,16 @@ struct Rva0021FC80Mask
 	}
 };
 
+#pragma comment(linker, "/alternatename:??0AttributeHandleStandIn@@QAE@XZ=?j_0003747a@@YAXXZ")
+
 class AttributeHandleStandIn
 {
 public:
+	// The unit did not link on this TU-local stand-in's constructor: the row
+	// calls it out of line at +0x38 through `lea ecx,[esp+0x10]`, and nothing
+	// defined it. Retail's own body is the row's call target 0x0003747A, the
+	// rowed thunk ?j_0003747a onto 0x003A0410, so the declaration stays and the
+	// name is aliased below -- no body is invented here.
 	AttributeHandleStandIn();
 	~AttributeHandleStandIn();
 private:
