@@ -882,6 +882,7 @@ address_global	game/GameEngine/Source/GameNetwork/GameSpy/Rva00872950.cpp	g_Rva0
 address_global	game/GameEngine/Source/GameNetwork/GameSpy/Thread/BuddyThreadClassThreadFunction.cpp	g_Rva012F71BC	24
 address_global	game/GameEngine/Source/GameNetwork/GameSpyOverlay.cpp	g_Va012F70A4	10
 address_global	game/GameEngine/Source/GameNetwork/GameSpyOverlay_GSMessageBoxOkCancel.cpp	g_Va012F70A4	4
+address_global	game/GameEngine/Source/GameNetwork/LANAPIBfmeSerializedGameInfo.cpp	g_Va012F7734	5	allow=b595cee0bce5022cd6465f6b26d3749f193a6ffb
 address_global	game/GameEngine/Source/GameNetwork/Rva007E8D30FeslSetField.cpp	g_Rva011293A0HexFirst	2
 address_global	game/GameEngine/Source/GameNetwork/Rva007E8D30FeslSetField.cpp	g_Rva011294A8HexSecond	2
 address_global	game/GameEngine/Source/GameNetwork/Rva007E9310AccountWriter.cpp	g_Rva0130A50CTxn	2

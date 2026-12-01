@@ -42,7 +42,10 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 
 
-extern Int g_Va012F7734;
+// The reparse counter retail keeps at VA 0x012F7734 (.data tail, zero):
+// symbol name is address-derived, value and use are in
+// targets/game/reverse/identity_evidence/012f7734-lan-serialized-reparse-counter.md
+Int g_Va012F7734 = 0;
 extern const char g_Rva0107301CEmptyString[];
 
 enum
