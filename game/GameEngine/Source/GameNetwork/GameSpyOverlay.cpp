@@ -89,6 +89,10 @@ inline UnicodeString::UnicodeString( const UnicodeString &other )
 
 void deleteNotificationBox( void );
 void b_00042a50( void );
+// symbols.csv pins the b_ helper to 0x00042A50, where the rowed body is the
+// five-byte incremental-link thunk ?j_00042a50 (target 0x008C5490) that the
+// three raiseOverlays arms call through.
+#pragma comment(linker, "/alternatename:?b_00042a50@@YAXXZ=?j_00042a50@@YAXXZ")
 static void raiseOverlays( void );
 
 // BFME WindowLayout vtable order (see game/.../window_layout.h):
@@ -322,7 +326,11 @@ static const char * gsOverlays[GSOVERLAY_MAX] =
 	"Menus/OptionsMenu.wnd",			// popup options
 };
 
-static WindowLayout *overlayLayouts[GSOVERLAY_MAX] =
+// Retail keeps this array as the external datum at 0x012F70B4
+// (dir32_addresses.csv: ?overlayLayouts@@3PAPAVWindowLayout@@A, VA 0x012F70B4),
+// read by GameSpyCloseOverlayShim (GameSpyOverlay_close.cpp, +0x20 and
+// +0x40); a file-scope static would leave that reference unresolved.
+WindowLayout *overlayLayouts[GSOVERLAY_MAX] =
 {
 	NULL,
 	NULL,
