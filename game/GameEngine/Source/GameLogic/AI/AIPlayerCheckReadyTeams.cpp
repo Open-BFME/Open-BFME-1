@@ -189,7 +189,7 @@ public:
 class Team
 {
 public:
-	const TeamPrototype *getPrototype(void) { return m_proto; }
+	const TeamPrototype *getPrototypeLocal(void) { return m_proto; }
 	const AsciiString &getName(void) const
 	{
 		if (!m_proto)
@@ -197,7 +197,7 @@ public:
 		return m_proto->m_name;
 	}
 	Bool isIdle(void) const { return ((const Rva000EDB30Team *)this)->isIdle(); }
-	void setActive(void) { if (!m_active) { m_created = true; m_active = true; } }
+	void setActiveLocal(void) { if (!m_active) { m_created = true; m_active = true; } }
 	DLINK_ITERATOR<Object> iterate_TeamMemberList(void) const
 	{
 		return DLINK_ITERATOR<Object>(m_dlinkhead_TeamMemberList, Object::dlink_next_TeamMemberList);
@@ -221,11 +221,11 @@ public:
 	virtual ~TeamInQueue();
 
 	TeamInQueue *dlink_next_TeamReadyQueue() const { return m_dlink_TeamReadyQueue_next; }
-	Bool dlink_isInList_TeamReadyQueue(TeamInQueue *const *pListHead) const
+	Bool dlinkIsInListTeamReadyQueueLocal(TeamInQueue *const *pListHead) const
 	{
 		return *pListHead == this || m_dlink_TeamReadyQueue_prev || m_dlink_TeamReadyQueue_next;
 	}
-	void dlink_removeFrom_TeamReadyQueue(TeamInQueue **pListHead)
+	void dlinkRemoveFromTeamReadyQueueLocal(TeamInQueue **pListHead)
 	{
 		if (m_dlink_TeamReadyQueue_next)
 			m_dlink_TeamReadyQueue_next->m_dlink_TeamReadyQueue_prev = m_dlink_TeamReadyQueue_prev;
@@ -273,8 +273,8 @@ public:
 	}
 	void removeFrom_TeamReadyQueue(TeamInQueue *o)
 	{
-		if (o->dlink_isInList_TeamReadyQueue(&m_dlinkhead_TeamReadyQueue))
-			o->dlink_removeFrom_TeamReadyQueue(&m_dlinkhead_TeamReadyQueue);
+		if (o->dlinkIsInListTeamReadyQueueLocal(&m_dlinkhead_TeamReadyQueue))
+			o->dlinkRemoveFromTeamReadyQueueLocal(&m_dlinkhead_TeamReadyQueue);
 	}
 
 private:
@@ -311,9 +311,9 @@ void AIPlayer::checkReadyTeams( void )
 					}
 				}
 			}
-			if (anyIdle && team->m_team->getPrototype()->m_executeActions) {
+			if (anyIdle && team->m_team->getPrototypeLocal()->m_executeActions) {
 				const Script *script = TheScriptEngine->findScriptByName(&team->m_team->getName(),
-					&team->m_team->getPrototype()->m_productionCondition, NULL);
+					&team->m_team->getPrototypeLocal()->m_productionCondition, NULL);
 				if (script && script->getAction()) {
 					// we have a start action.  So don't wait for allIdle as the team may be guarding.
 					allIdle = true;
@@ -334,12 +334,12 @@ void AIPlayer::checkReadyTeams( void )
 					}
 				} else {
 					// mark our completed team as "active" - this will invoke any OnCreate scripts, etc.
-					team->m_team->setActive();
+					team->m_team->setActiveLocal();
 					if (isSkirmishAI()) {
 						TheScriptEngine->clearTeamFlags();
 					}
 					if (localWritableGlobalData()->m_debugAI) {
-						AsciiString teamName = team->m_team->getPrototype()->getName();
+						AsciiString teamName = team->m_team->getPrototypeLocal()->getName();
 						// StringBase<char>::concat(const char *, int) at 0x00887D60, length folded.
 						((StringBase<char> *)&teamName)->concat(" - team activated.", 18);
 						TheScriptEngine->AppendDebugMessage(teamName, false);

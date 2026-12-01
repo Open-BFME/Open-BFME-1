@@ -14,7 +14,7 @@ class Overridable { public: const Overridable *getFinalOverride() const { if(at0
 #include "Common/Override.h"
 class ThingTemplate : public Overridable { public: unsigned char pad08[0xd4-8]; unsigned int atD4; };
 enum KindOfType { Rva00448337Kind=90 };
-class Thing { public: unsigned char at00[4]; OVERRIDE<ThingTemplate> at04; __declspec(noinline) bool isKindOf(KindOfType) const; const ThingTemplate *getTemplate() const { return at04; } };
+class Thing { public: unsigned char at00[4]; OVERRIDE<ThingTemplate> at04; __declspec(noinline) bool isKindOf(KindOfType) const; const ThingTemplate *getTemplateLocal() const { return at04; } };
 class Rva004482E4Contain { public:
 virtual void rvaSlot00();
 virtual void rvaSlot01();
@@ -261,7 +261,7 @@ virtual void rvaSlot92();
 virtual void setDisplayedMaxWarning(bool);
 };
 
-bool Thing::isKindOf(KindOfType t) const { const ThingTemplate *tmpl=getTemplate(); return (((const unsigned int*)((const char*)tmpl+0xc8))[(unsigned)t>>5] & (1 << ((unsigned)t&31))) != 0; }
+bool Thing::isKindOf(KindOfType t) const { const ThingTemplate *tmpl=getTemplateLocal(); return (((const unsigned int*)((const char*)tmpl+0xc8))[(unsigned)t>>5] & (1 << ((unsigned)t&31))) != 0; }
 
 int InGameUI::selectMatchingAcrossRegion(IRegion2D *region)
 {
@@ -273,8 +273,8 @@ int InGameUI::selectMatchingAcrossRegion(IRegion2D *region)
   draw=*it;
   Object *object = draw ? draw->atFC : 0;
   if(object && object->isLocallyControlled()) {
-   templates.insert((Rva00442AB0Target*)object->getTemplate());
-   if(object->getTemplate()->atD4 & 0x1000) {
+   templates.insert((Rva00442AB0Target*)object->getTemplateLocal());
+   if(object->getTemplateLocal()->atD4 & 0x1000) {
     Rva004482E4Contain *contain=object->at1FC;
     if(contain) {
      HordeContain *horde=contain->rva004482E4();
@@ -283,7 +283,7 @@ int InGameUI::selectMatchingAcrossRegion(IRegion2D *region)
       horde->rva0044831A(&members);
       for(std::list<Object*>::const_iterator j=members.begin();j!=members.end();++j) {
        Object *member=*j;
-       if(member && !member->isKindOf(Rva00448337Kind)) memberTemplates.insert((Rva00442AB0Target*)member->getTemplate());
+       if(member && !member->isKindOf(Rva00448337Kind)) memberTemplates.insert((Rva00442AB0Target*)member->getTemplateLocal());
       }
      }
     }

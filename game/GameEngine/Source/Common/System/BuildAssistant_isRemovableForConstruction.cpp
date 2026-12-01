@@ -47,7 +47,7 @@ private:
 class Thing
 {
 public:
-	const ThingTemplate *getTemplate() const
+	const ThingTemplate *getTemplateLocal() const
 	{
 		const ThingTemplate *tmpl = m_template;
 		if (tmpl != 0 && tmpl->m_nextOverride != 0)
@@ -69,7 +69,7 @@ class Object : public Thing
 public:
 	Bool isInert() const
 	{
-		return getTemplate()->isKindOf(KINDOF_INERT);
+		return getTemplateLocal()->isKindOf(KINDOF_INERT);
 	}
 
 	Bool isEffectivelyDead() const

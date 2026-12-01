@@ -87,7 +87,7 @@ private:
 class Thing
 {
 public:
-	const ThingTemplate *getTemplate() const
+	const ThingTemplate *getTemplateLocal() const
 	{
 		const ThingTemplate *tmpl = m_template;
 		if (tmpl != 0 && tmpl->m_nextOverride != 0)
@@ -107,7 +107,7 @@ class Object : public Thing
 public:
 	UnsignedInt getKindOfWord(Int word) const
 	{
-		return getTemplate()->getKindOfWord(word);
+		return getTemplateLocal()->getKindOfWord(word);
 	}
 
 	UnsignedInt getStatusBits() const

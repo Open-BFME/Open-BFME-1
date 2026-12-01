@@ -94,7 +94,7 @@ public:
 class ThingTemplate : public Overridable
 {
 public:
-	bool isKindOf(KindOfType t) const
+	bool isKindOfLocal(KindOfType t) const
 	{
 		return (m_kindof[(unsigned int)t >> 5] & (1u << ((unsigned int)t & 31))) != 0;
 	}
@@ -272,9 +272,9 @@ public:
 		return tmpl;
 	}
 
-	bool isKindOf(KindOfType t) const
+	bool isKindOfLocal(KindOfType t) const
 	{
-		return getTemplate()->isKindOf(t);
+		return getTemplate()->isKindOfLocal(t);
 	}
 
 	float getPosX(void) const { return m_position.x; }
@@ -437,7 +437,7 @@ void AIGroup::groupScatter(::CommandSourceType cmdSource)
 
 		if (obj->isDisabledByType(3))
 			continue; // don't bother telling the occupants to move.
-		if (obj->isKindOf(KINDOF_IMMOBILE))
+		if (obj->isKindOfLocal(KINDOF_IMMOBILE))
 			continue;
 		if (obj->getAI() == 0)
 			continue;
