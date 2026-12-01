@@ -5903,7 +5903,6 @@ name,va
 ?Campaign00598950@@3PAXA,0x012F1024
 ?Carry@?$Int@$0EA@@@2_NA,0x0134F999
 ?ClientAt012F1464@@3PAVClient0009A580@@A,0x012F1464
-?ClientGlobal007629F0@@3PAVClient007629F0@@A,0x012F1464
 ?Clock00200420@@3PAUFrame00200420@@A,0x012F0898
 ?CmpFunc@@YAHPBX0@Z,0x00E068C7
 ?CommandsAt012ED5F4@@3PADA,0x012ED5F4
@@ -6086,7 +6085,6 @@ name,va
 ?HighlightFVF@@3IA,0x012F9D24
 ?HighlightPixelConstants@@3PAUColor@@A,0x01341150
 ?HighlightPixelSupport@@3IA,0x012F9D0C
-?HighlightRefresh@@3_NA,0x012F13FC
 ?HighlightRendering@@3_NA,0x0133F42C
 ?HighlightVertexSupport@@3IA,0x012F9D04
 ?IID_BfmeNetFwMgr@@3UFirewallGuid@@B,0x0111B908
@@ -6344,7 +6342,6 @@ name,va
 ?Rva004BCCE0@@YAXPAVGameWindow@@@Z,0x0043D942
 ?Rva00510DC0Display@@3PAVRva00510DC0DisplayView@@A,0x012F4974
 ?Rva00510DC0DisplayHeight@@3HA,0x012F4980
-?Rva00510DC0DisplayManagerGlobal@@3PAVRva00510DC0DisplayManager@@A,0x012F12CC
 ?Rva00510DC0DisplayWidth@@3HA,0x012F497C
 ?Rva00510DC0FontLibraryGlobal@@3PAVFontLibraryBFMERetail@@A,0x012F1B38
 ?Rva00579160TheCurrent@@3PAURva00579160Current@@A,0x012F7094
@@ -6561,7 +6558,6 @@ name,va
 ?Rva012F08A0@@3_NA,0x012F08A0
 ?Rva012F1484@@3PAXA,0x012F1484
 ?Rva012F1600@@3PAVRva012F1600Interface@@A,0x012F1600
-?Rva012F1B38@@3PAXA,0x012F1B38
 ?Rva012F4134@@3HA,0x012F4134
 ?Rva012F4180@@3_NA,0x012F4180
 ?Rva012F4820QuickMatchWindows@@3PAVRva00506720Windows@@A,0x012F4820
@@ -6656,7 +6652,6 @@ name,va
 ?ScriptDebugMessagesDisabled@@3_NA,0x012ED4D8
 ?ShaderDirty@ShaderClass@@1_NA,0x012D6DFC
 ?ShaderDirty@ShaderClass@@2_NA,0x012D6DFC
-?ShaderDisplay@@3PAVDisplay@@A,0x012F1270
 ?ShaderQuadBuffer@@3PAVVertexBufferClass@@A,0x012F9D1C
 ?ShaderQuadDevice@@3PAUResource@@A,0x01340534
 ?ShaderQuadIndex@@3HA,0x012F9D20
@@ -6743,7 +6738,6 @@ name,va
 ?TheAutoDepositUpdatePool@?1??getClassMemoryPool@AutoDepositUpdate@@CAPAVMemoryPool@@XZ@4PAV3@A,0x012EFE50
 ?TheAutoFindHealingUpdatePool@?1??getClassMemoryPool@AutoFindHealingUpdate@@CAPAVMemoryPool@@XZ@4PAV3@A,0x012EFE58
 ?TheAutoHealBehaviorPool@?1??getClassMemoryPool@AutoHealBehavior@@CAPAVMemoryPool@@XZ@4PAV3@A,0x012EF764
-?TheBFMEDrawableFactory@@3PAVBFMEDrawableFactory@@A,0x012F1464
 ?TheBannerUI@@3PAVBannerUI@@A,0x012F4B70
 ?TheBattlePlanUpdatePool@?1??getClassMemoryPool@BattlePlanUpdate@@CAPAVMemoryPool@@XZ@4PAV3@A,0x012EFEA4
 ?TheBeaconClientUpdatePool@?1??getClassMemoryPool@BeaconClientUpdate@@CAPAVMemoryPool@@XZ@4PAV3@A,0x012F7020
@@ -6757,13 +6751,10 @@ name,va
 ?TheBfmeBufferFree@@3P6AXPAXH@ZA,0x01337830
 ?TheBfmeCampaignManager@@3PAVBfmeDeletable@@A,0x012F49D0
 ?TheBfmeChainOwner@@3PAVBfmeChainOwner@@A,0x012F086C
-?TheBfmeClientYB@@3PAVBfmeClientYB@@A,0x012F1464
 ?TheBfmeCountScaleA@@3MD,0x010CDFF4
 ?TheBfmeCountScaleB@@3MD,0x010F02F4
 ?TheBfmeCrateNameDefault@@3VAsciiString@@A,0x01336E50
 ?TheBfmeDefaultValue@@3MA,0x01075334
-?TheBfmeDisplayXL@@3PAVBfmeDisplayXL@@A,0x012F1270
-?TheBfmeDisplayXW@@3PAVBfmeDisplayXW@@A,0x012F1270
 ?TheBfmeDownloadState@@3PAVBfmeDownloadState@@A,0x012F49B4
 ?TheBfmeDrawableDirtyFlags@@3HA,0x012EF418
 ?TheBfmeFree@@3P6AXPAXI@ZA,0x01337830
@@ -6796,7 +6787,6 @@ name,va
 ?TheBfmeHeldResource@@3PAXA,0x012F4974
 ?TheBfmeKeyboardModifiers@@3PAVBfmeKeyboardModifiers@@A,0x012F4C50
 ?TheBfmeLivingWorldCampaignState@@3PAVCampaignManager@@A,0x012F1028
-?TheBfmeManagerZE@@3PAVBfmeManagerZE@@A,0x012F1B40
 ?TheBfmeMaskTable@@3PAHA,0x0112EC4C
 ?TheBfmeObject_0005C450@@3VGen_0005C450Target@@A,0x0134FB18
 ?TheBfmeObject_006D1870@@3VGen_006D1870Target@@A,0x012F7FF0
@@ -6813,7 +6803,6 @@ name,va
 ?TheBfmeObject_00C6FF10@@3VGen_00C6FF10Target@@A,0x012F10DC
 ?TheBfmeObject_00C6FF20@@3VGen_00C6FF20Target@@A,0x012F10F8
 ?TheBfmeObject_00C6FF30@@3VGen_00C6FF30Target@@A,0x012F10F4
-?TheBfmeObject_00C6FF60@@3VGen_00C6FF60Target@@A,0x012F1318
 ?TheBfmeObject_00C6FFA0@@3VGen_00C6FFA0Target@@A,0x012F1404
 ?TheBfmeObject_00C6FFC0@@3VGen_00C6FFC0Target@@A,0x012F146C
 ?TheBfmeObject_00C6FFF0@@3VGen_00C6FFF0Target@@A,0x012F15A4
@@ -7007,7 +6996,6 @@ name,va
 ?TheDisplay@@3PAVRva004FC7C0Display@@A,0x012F1270
 ?TheDisplay@@3PAXA,0x012F1270
 ?TheDisplay@@3QAVDisplay@@A,0x012F1270
-?TheDisplayShim@@3PAVDisplayShim@@A,0x012F1270
 ?TheDisplayStringManager@@3PAVBfmeDisplayStringManager@@A,0x012F12CC
 ?TheDisplayStringManager@@3PAVDisplayStringManager@@A,0x012F12CC
 ?TheDownloadManager@@3PAVDownloadManager@@A,0x012F70A0
@@ -7049,8 +7037,6 @@ name,va
 ?TheGameClient@@3PAVGameClient@@A,0x012F1464
 ?TheGameClient@@3PAVRva0043F110ClientRoot4120@@A,0x012F1464
 ?TheGameClient@@3PAVRva004FC7C0Client@@A,0x012F1464
-?TheGameClientClientUpdate@@3PAVBuffManagerRegistry@@A,0x012F1464
-?TheGameClientClientUpdate@@3PAVClientFrameSubsystem@@A,0x012F1464
 ?TheGameEngine@@3PADA,0x012ED524
 ?TheGameEngine@@3PAUBfmeLinearGameEngine@@A,0x012ED524
 ?TheGameEngine@@3PAVGameEngine@@A,0x012ED524
@@ -7121,7 +7107,6 @@ name,va
 ?TheGen012F6D88@@3PAVGen0090F680@@A,0x012F6D88
 ?TheGen012F6DFC@@3PAVGen0090F680@@A,0x012F6DFC
 ?TheGenActionSink@@3PAVGenActionSink@@A,0x012F19E8
-?TheGenSink@@3PAVGenSink@@A,0x012F12CC
 ?TheGhostObjectManager@@3PAVGhostObjectManager@@A,0x012EF4FC
 ?TheGlobalData@@3PAUGlobalData@@A,0x012ED5C8
 ?TheGlobalData@@3PAUGlobalDataShim@@A,0x012ED5C8
@@ -7288,7 +7273,6 @@ name,va
 ?TheMouse@@3PAVBfmeZ1100@@A,0x012F4C5C
 ?TheMouse@@3PAVGen_005A4470@@A,0x012F4C5C
 ?TheMouse@@3PAVMouse@@A,0x012F4C5C
-?TheMovieSourceShim@@3PAVMovieSourceShim@@A,0x012F148C
 ?TheMultiplayerSettings@@3PAVMultiplayerSettings@@A,0x012ED5FC
 ?TheNAT@@3PAVNAT@@A,0x012F770C
 ?TheNameKeyGenerator@@3PAVNameKeyGenerator@@A,0x012ED600
@@ -7301,7 +7285,6 @@ name,va
 ?TheOCLSpecialPowerPool@?1??getClassMemoryPool@OCLSpecialPower@@CAPAVMemoryPool@@XZ@4PAV3@A,0x012EFCE4
 ?TheObjectCreationListStore@@3PAVObjectCreationListStore@@A,0x012EF70C
 ?TheObjectCreationUpgradePool@?1??getClassMemoryPool@ObjectCreationUpgrade@@CAPAVMemoryPool@@XZ@4PAV3@A,0x012F0598
-?TheOpen24590D0Source@@3PAVOpen24590D0Source@@A,0x012F148C
 ?TheOpen27110B0Source@@3PAVOpen27110B0Source@@A,0x01306EEC
 ?TheOpen27110F0Flusher@@3PAVOpen27110F0Flusher@@A,0x01306F18
 ?TheOpen27110F0Sink@@3PAVOpen27110F0Sink@@A,0x01306EEC
@@ -7353,7 +7336,6 @@ name,va
 ?TheRecorder@@3PAVRecorderClass@@A,0x012ED62C
 ?TheRepairDockUpdatePool@?1??getClassMemoryPool@RepairDockUpdate@@CAPAVMemoryPool@@XZ@4PAV3@A,0x012F04DC
 ?TheRiderChangeContainPool@?1??getClassMemoryPool@RiderChangeContain@@CAPAVMemoryPool@@XZ@4PAV3@A,0x012EFA80
-?TheRva0045EF90Registry@@3PAVRva0045EF90Registry@@A,0x012F1B40
 ?TheRva0059EB90FieldParse@@3QBUFieldParse@@B,0x0110CAA4
 ?TheRva006F6330@@3PAVRva006F6330@@A,0x012F8228
 ?TheSalvageCrateCollidePool@?1??getClassMemoryPool@SalvageCrateCollide@@CAPAVMemoryPool@@XZ@4PAV3@A,0x012EFA18
@@ -7521,7 +7503,6 @@ name,va
 ?TheWeaponStore@@3PAVWeaponStore@@A,0x012EF738
 ?TheWeaponTemplateFieldParseTable@WeaponTemplate@@0QBUFieldParse@@B,0x0109FE18
 ?TheWeatherSetting@@3V?$OVERRIDE@VWeatherSetting@@@@A,0x012F15F8
-?TheWeatherSystem@@3PAVWeatherSystem@@A,0x012F0FE0
 ?TheWideRunner@@3PAVWideRunner@@A,0x012F19E8
 ?TheWin32Mouse@@3PAVWin32Mouse@@A,0x012ED240
 ?TheWindowManager@@3PAVBfmeEstablishWindowManager@@A,0x012F1B40
@@ -7768,7 +7749,6 @@ name,va
 ?ZoomPulse@@3HA,0x012BC140
 ?ZoomPulseDown@@3_NA,0x013071D0
 ?ZoomTacticalView@@3PAVZoomView@@A,0x012F1600
-?ZoomTerrain@@3PAVZoomEnvironment@@A,0x012F1464
 ?_Bfme_classic_locale@_STL@@3PAV_Locale_impl@1@A,0x0130BCA0
 ?_Bfme_classic_locale_refs@_STL@@3HA,0x0130BCA8
 ?_D3DX_D3DRM_XTEMPLATES@@3PAEA,0x012DDB58
@@ -7992,8 +7972,6 @@ name,va
 ?bfmeLadderCountCompleted@@YAHHHPAD_JPAX@Z,0x00A5BC80
 ?bfmeLadderRankHttpComplete@@YAHHHPAD_JPAX@Z,0x00A5BCC0
 ?bfmeMemCopy@@3P6APAXPAXPBXI@ZA,0x0135945C
-?bfmeNextCWC@@3HA,0x012F1030
-?bfmeNextCWD@@3HA,0x012F1030
 ?bfmeOnlineHookName@@3PBDB,0x012B3DE4
 ?bfmeOpenHomePage@BfmeAptScreenOnlineLogin@@QAEXPBD@Z,0x00407C93
 ?bfmeOpenTermsPage@BfmeAptScreenOnlineLogin@@QAEXPBD@Z,0x0044A0AC
@@ -8400,7 +8378,6 @@ name,va
 ?g012F0888@@3PAURva0038DA10System@@A,0x012F0888
 ?g012F08A0@@3URva0038C1E0@@A,0x012F08A0
 ?g012F1044@@3PAURva0038DA10System@@A,0x012F1044
-?g012F1464@@3PAURva0038DA10Client@@A,0x012F1464
 ?g012F1600@@3PAURva0038DA10View@@A,0x012F1600
 ?g012F706C@@3PAURva0060D3D0@@A,0x012F706C
 ?g012F708C@@3PAURva0038DA10GameInfo@@A,0x012F708C
@@ -8519,7 +8496,6 @@ name,va
 ?g_Rva002C04D0StateVTable@@3HA,0x010C7C28
 ?g_Rva002C11E0VTableA@@3HA,0x010C7D88
 ?g_Rva002C11E0VTableB@@3HA,0x010C74D4
-?g_Rva002F0DF0Global@@3PAVRva002F0DF0Global@@A,0x012F1464
 ?g_Rva00462DE0_table@@3VRva00462DE0Table@@A,0x012F19B8
 ?g_Rva005127A0InGameChat@@3PAVRva005127A0InGameChat@@A,0x012F4988
 ?g_Rva0060D5E0@@3PAVRva0060D5E0@@A,0x012F706C
@@ -8959,7 +8935,6 @@ name,va
 ?g_Va012F1270@@3PAVVDispatch@@A,0x012F1270
 ?g_Va012F13EC@@3IA,0x012F13EC
 ?g_Va012F13F4@@3IA,0x012F13F4
-?g_Va012F13FC@@3EA,0x012F13FC
 ?g_Va012F1458@@3IA,0x012F1458
 ?g_Va012F1460@@3IA,0x012F1460
 ?g_Va012F148C@@3PAVVDispatch@@A,0x012F148C
@@ -9187,8 +9162,6 @@ name,va
 ?g_bfme1218@@3PAVBfmeG1218@@A,0x01337810
 ?g_bfme1219@@3PAVBfmeG1219@@A,0x01337810
 ?g_bfme1253@@3PAVBfmeR1253@@A,0x012F1600
-?g_bfme1254@@3PAVBfmeR1254@@A,0x012F148C
-?g_bfme1256@@3PAVBfmeR1256@@A,0x012F148C
 ?g_bfme1257@@3PAVBfmeR1257@@A,0x012F1600
 ?g_bfme1264@@3PAVBfmeR1264@@A,0x012F4974
 ?g_bfme5AttachListA@@3PAVBfme5AttachNodeA@@A,0x01338478
@@ -9274,13 +9247,10 @@ name,va
 ?g_bfme967A7@@3PADA,0x010B0A60
 ?g_bfme967A8@@3PADA,0x010B0A50
 ?g_bfme967A9@@3PADA,0x010B0A4C
-?g_bfmeA1019@@3PAVBfmeA1019@@A,0x012F1270
-?g_bfmeA1020@@3PAVBfmeA1020@@A,0x012F1270
 ?g_bfmeA1038@@3PAVBfmeAObj1038@@A,0x013377D8
 ?g_bfmeA1057@@3HA,0x01340594
 ?g_bfmeA1062@@3PAVBfmeA1062@@A,0x01306F18
 ?g_bfmeA1087@@3PAVBfmeA1087@@A,0x012F7FE0
-?g_bfmeA1095@@3PAVBfmeA1095@@A,0x012F148C
 ?g_bfmeA1100@@3PAUBfmeA1100@@A,0x012F7048
 ?g_bfmeA1104@@3HA,0x01340568
 ?g_bfmeA986B@@3PAHA,0x012F9D04
@@ -9366,17 +9336,12 @@ name,va
 ?g_bfmeC1038@@3HA,0x013378D4
 ?g_bfmeC1059@@3PAVBfmeC1059@@A,0x012F1600
 ?g_bfmeC1062@@3PAVBfmeC1062@@A,0x01337A9C
-?g_bfmeC1082@@3PAVBfmeC1082@@A,0x012F1270
 ?g_bfmeC1104@@3PAUBfmeC1104@@A,0x01340534
 ?g_bfmeCVIW@@3PAXA,0x0130A624
 ?g_bfmeCaps1340578@@3PAVBfmeSnowDeviceCaps@@A,0x01340578
 ?g_bfmeCh1035@@3DA,0x0134ECC8
 ?g_bfmeChatColor@@3HA,0x012B73F8
 ?g_bfmeClampTable@@3PAEA,0x01356EE0
-?g_bfmeClientETE@@3PAVBfmeClientETE@@A,0x012F1464
-?g_bfmeClock977@@3PAVBfmeClock977@@A,0x012F1B40
-?g_bfmeClock983@@3PAVBfmeClock983@@A,0x012F1B40
-?g_bfmeClock997@@3PAVBfmeClock997@@A,0x012F1464
 ?g_bfmeClockBL@@3PAVBfmeClockBL@@A,0x012F0898
 ?g_bfmeColorAdjust_00783070@@3UBfmeColorAdjust_00783070@@A,0x01306978
 ?g_bfmeColorBias_00783070@@3MA,0x0107C64C
@@ -9480,11 +9445,9 @@ name,va
 ?g_bfmeDoneTDB@@3DA,0x012D6DFC
 ?g_bfmeDrawVHP@@3PAVAptPalantirGlobeRenderer@@A,0x012F4B98
 ?g_bfmeDrawableEventManager@@3PAVBfmeDrawableEventManager@@A,0x012F7FE0
-?g_bfmeDrop995@@3PAVBfmeDrop995@@A,0x012F12CC
 ?g_bfmeDropDXH@@3P6AXPAVBfmeSubDXH@@@ZA,0x013378A0
 ?g_bfmeDstCF@@3PAHA,0x012B5158
 ?g_bfmeE1014@@3PAVBfmeE1014@@A,0x012F3A90
-?g_bfmeE1021@@3PAVBfmeE1021@@A,0x012F1464
 ?g_bfmeE1022@@3PAVBfmeE1022@@A,0x012F33F8
 ?g_bfmeE1054@@3PAUBfmeE1054@@A,0x01340534
 ?g_bfmeE1056@@3PAUBfmeE1056@@A,0x01340534
@@ -9650,7 +9613,6 @@ name,va
 ?g_bfmeGlo012F15F8@@3PAVBfmeOverrideTBA@@A,0x012F15F8
 ?g_bfmeGlo012F15F8@@3PAVBfmeSnowOverride@@A,0x012F15F8
 ?g_bfmeGlo012F15F8@@3PAVRva00725710Weather@@A,0x012F15F8
-?g_bfmeGlobJB@@3PAVBfmeGlobJB@@A,0x012F148C
 ?g_bfmeGlobLE@@3PAVBfmeGlobLE@@A,0x012F7730
 ?g_bfmeGlobLF@@3PAVBfmeGlobLF@@A,0x012F387C
 ?g_bfmeGlobMB@@3PAVBfmeGlobMB@@A,0x012F33F8
@@ -9661,13 +9623,6 @@ name,va
 ?g_bfmeGlobQE@@3PAVBfmeGlobQE@@A,0x01306EEC
 ?g_bfmeGlobRB@@3PAUBfmeObjRB@@A,0x012F7FDC
 ?g_bfmeGlobalDataOriginal@@3PAVGlobalData@@A,0x012ED5CC
-?g_bfmeGlobalWR@@3PAUBFMEGlobalLanguage@@A,0x012F1484
-?g_bfmeGlobalWR@@3PAUBfmeGlobalWR@@A,0x012F1484
-?g_bfmeGlobalWR@@3PAVBfmeGlobalWR@@A,0x012F1484
-?g_bfmeGlobalWR@@3PAVGlobalLanguageAI@@A,0x012F1484
-?g_bfmeGlobalWS@@3PAVBfmeGlobalWS@@A,0x012F1484
-?g_bfmeGlobalWT@@3PAVBfmeGlobalWT@@A,0x012F1484
-?g_bfmeGlobalWU@@3PAVBfmeGlobalWU@@A,0x012F1484
 ?g_bfmeGlobal_012f1024@@3PAVBfmeGlobal_012f1024@@A,0x012F1024
 ?g_bfmeGlobal_012f706c@@3PAVBfmeGlobal_012f706c@@A,0x012F706C
 ?g_bfmeGuardDwordABF@@3IA,0x012EF1C4
@@ -9683,7 +9638,6 @@ name,va
 ?g_bfmeHeld995B@@3PAXA,0x012F4974
 ?g_bfmeHits1054@@3HA,0x01340594
 ?g_bfmeHoldCW@@3PAVBfmeHoldCW@@A,0x012F706C
-?g_bfmeHolderBP@@3PAVBfmeHolderBP@@A,0x012F1464
 ?g_bfmeHolderBU@@3PADA,0x013377D8
 ?g_bfmeHolderBU@@3PAUBfmeManager1282@@A,0x013377D8
 ?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A,0x013377D8
@@ -9702,7 +9656,6 @@ name,va
 ?g_bfmeHub1013@@3PAVBfmeHub1013@@A,0x012F3330
 ?g_bfmeHub982@@3PAVBfmeHub982@@A,0x01306954
 ?g_bfmeHub985@@3PAVBfmeHub985@@A,0x012F19E8
-?g_bfmeHub993@@3PAVBfmeHub993@@A,0x012F148C
 ?g_bfmeICoord2DFormat@@3QBDB,0x01144414
 ?g_bfmeICoord3DFormat@@3QBDB,0x0114436C
 ?g_bfmeIRegion2DFormat@@3QBDB,0x0114445C
@@ -9721,7 +9674,6 @@ name,va
 ?g_bfmeJ1017Cb@@3PAXA,0x01337808
 ?g_bfmeJ1017Fn@@3P6AXPAXH@ZA,0x01337840
 ?g_bfmeJ1017Other@@3PAXA,0x013377F4
-?g_bfmeJ1023@@3PAVBfmeJ1023@@A,0x012F1044
 ?g_bfmeJ1101@@3PAVBfmeJ1101@@A,0x012F086C
 ?g_bfmeJpegExtendedMessage@@3DA,0x01081238
 ?g_bfmeJpegSingleMessage@@3DA,0x01080FC0
@@ -9824,7 +9776,6 @@ name,va
 ?g_bfmeM1024@@3PAVBfmeM1024@@A,0x012F6924
 ?g_bfmeM1087@@3PAUBfmeM1087@@A,0x012ED5C8
 ?g_bfmeM1091@@3PAUBfmeM1091@@A,0x012ED5C8
-?g_bfmeMakerAWB@@3PAVBfmeMakerAWB@@A,0x012F12CC
 ?g_bfmeMap1024@@3PAUBfmeMap1024@@A,0x0133846C
 ?g_bfmeMap996@@3PAVBfmeMap996@@A,0x012ED600
 ?g_bfmeMaterialXP@@3PAVVertexMaterialClass@@A,0x0134B210
@@ -9839,9 +9790,7 @@ name,va
 ?g_bfmeMissingFloat@@3MA,0x01075350
 ?g_bfmeModeAAA@@3PAUBfmeModeAAA@@A,0x012F19E8
 ?g_bfmeModeAAB@@3PAUBfmeModeAAB@@A,0x012F19E8
-?g_bfmeModeAZC@@3PAUBfmeModeAZC@@A,0x012F0FE0
 ?g_bfmeModeBQ@@3HA,0x0134110C
-?g_bfmeModeGF@@3PAVBfmeModeGF@@A,0x012F0FE0
 ?g_bfmeMsg1037@@3PADA,0x01129AB0
 ?g_bfmeMsg1038@@3PADA,0x01129AD4
 ?g_bfmeMsg1042@@3PADA,0x011E1CE4
@@ -9852,9 +9801,6 @@ name,va
 ?g_bfmeMsgCUUA@@3PADA,0x0112C660
 ?g_bfmeMsgUVB@@3PADA,0x0111C2A0
 ?g_bfmeMulB3@@3NA,0x0107F948
-?g_bfmeN1020@@3PAVBfmeN1020@@A,0x012F1B40
-?g_bfmeN1021@@3PAVBfmeN1021@@A,0x012F1B40
-?g_bfmeN1022@@3PAVBfmeN1022@@A,0x012F1B40
 ?g_bfmeN1024@@3PAVBfmeN1024@@A,0x012F64BC
 ?g_bfmeN1052@@3PAVBfmeN1052@@A,0x012F4B98
 ?g_bfmeName1019@@3PADA,0x0112A5A8
@@ -9869,7 +9815,6 @@ name,va
 ?g_bfmeNumRegions803B60@@3PADA,0x0112B4B8
 ?g_bfmeObj006e1be0@@3PAVBfmeRef006e2480@@A,0x012F8048
 ?g_bfmeObj1006@@3PAUBfmeObj1006@@A,0x012F4C38
-?g_bfmeObj2EGE@@3PAVBfmeObj2EGE@@A,0x012F148C
 ?g_bfmeObj985@@3PAUBfmeObj985@@A,0x012F4B40
 ?g_bfmeObjDXI@@3PAVBfmeGlobDXI@@A,0x012F4B70
 ?g_bfmeObjDXJ@@3PAUAptPalantirRegionOwner@@A,0x012F4B98
@@ -9880,7 +9825,6 @@ name,va
 ?g_bfmeObjECF@@3VBfmeObjECFPtr@@A,0x0134B280
 ?g_bfmeObjECI@@3PAVBfmeObjECI@@A,0x012F7730
 ?g_bfmeObjEDC@@3PAVBfmeObjEDC@@A,0x012F7FE0
-?g_bfmeObjEGD@@3PAVBfmeObjEGD@@A,0x012F1B40
 ?g_bfmeObjELB@@3PAVBfmeObjELB@@A,0x012F4AAC
 ?g_bfmeObjELH@@3PAUBfmeObjELH@@A,0x01340534
 ?g_bfmeObjEME@@3PAVBfmeObjEME@@A,0x0134FAAC
@@ -9891,7 +9835,6 @@ name,va
 ?g_bfmeObjFBA@@3PAUBfmeGlobFBA@@A,0x012F0898
 ?g_bfmeObjFBB@@3PAVBfmeGlobFBB@@A,0x012ED700
 ?g_bfmeObjFBD@@3PAVBfmeGlobFBD@@A,0x012F0898
-?g_bfmeObjFGA@@3PAUBfmeGlobFGA@@A,0x012F1270
 ?g_bfmeObjMD@@3PAVBfmeObjMD@@A,0x012F19E8
 ?g_bfmeObjMG@@3PAVBfmeObjMG@@A,0x012F19E8
 ?g_bfmeObjTDB@@3PAUBfmeObjTDB@@A,0x01340534
@@ -9984,16 +9927,12 @@ name,va
 ?g_bfmeRealFormat@@3QBDB,0x0114433C
 ?g_bfmeRealRangeFormat@@3QBDB,0x01144480
 ?g_bfmeRefEMIa@@3PAUBfmeRefEMI@@A,0x012D5140
-?g_bfmeReg1015@@3PAVBfmeReg1015@@A,0x012F12CC
-?g_bfmeReg1026@@3PAVBfmeReg1026@@A,0x012F12CC
-?g_bfmeReg988@@3PAVBfmeReg988@@A,0x012F1044
 ?g_bfmeRegVLY@@3VBfmeRegVLY@@A,0x0130B250
 ?g_bfmeRegVLZ@@3VBfmeRegVLZ@@A,0x0130B254
 ?g_bfmeRegion2DFormat@@3QBDB,0x0114442C
 ?g_bfmeRegion3DFormat@@3QBDB,0x01144388
 ?g_bfmeRegisterClass1015@@3HA,0x013379A8
 ?g_bfmeRegistryBF@@3PAVBfmeRegistryBF@@A,0x012F6924
-?g_bfmeRegistryCC@@3PAVBfmeRegistryCC@@A,0x012F1270
 ?g_bfmeRegistryVNF@@3PAUAptValueRegistry@@A,0x01337810
 ?g_bfmeRegistryYI@@3PAVBfmeRegistryYI@@A,0x012F33F8
 ?g_bfmeRegistryYT@@3PAVBfmeRegistryYT@@A,0x012F33F8
@@ -10025,8 +9964,6 @@ name,va
 ?g_bfmeRva0112B2B8Vt@@3PAXA,0x0112B2B8
 ?g_bfmeRva0112B3ACVt@@3PAXA,0x0112B3AC
 ?g_bfmeRva0112B3FCVt@@3PAXA,0x0112B3FC
-?g_bfmeRva9140GlobalC@@3PAVBfmeRva9140GlobalC@@A,0x012F148C
-?g_bfmeRvaBA90GlobalC@@3PAVBfmeRvaBA90GlobalC@@A,0x012F148C
 ?g_bfmeS1019@@3PAVBfmeS1019@@A,0x0130A5B0
 ?g_bfmeS1027@@3PAUBfmeS1027@@A,0x012F0898
 ?g_bfmeS1082_0@@3PAVBfmeS1082@@A,0x01338378
@@ -10066,22 +10003,16 @@ name,va
 ?g_bfmeSideNameD1294@@3PADA,0x010804C4
 ?g_bfmeSignedByteFormat@@3QBDB,0x011442AC
 ?g_bfmeSingletonH@@3PAVBfmeSingletonH@@A,0x012F706C
-?g_bfmeSingletonR@@3PAVBfmeSingletonR@@A,0x012F1464
 ?g_bfmeSingletonVVD@@3PAVBfmeOwnVVD@@A,0x012F4C84
 ?g_bfmeSingletonVVD@@3PAVLookAtTranslator@@A,0x012F4C84
 ?g_bfmeSinkAAA@@3PAVBfmeSinkAAA@@A,0x012F33F8
 ?g_bfmeSinkAAB@@3PAVBfmeSinkAAB@@A,0x012F33F8
 ?g_bfmeSinkAM@@3PAVBfmeSinkAM@@A,0x012F706C
-?g_bfmeSinkB1010@@3PAVBfmeSinkB1010@@A,0x012F1464
-?g_bfmeSinkBL@@3PAVBfmeSinkBL@@A,0x012F148C
 ?g_bfmeSinkBLC@@3PAVBfmeSinkBLC@@A,0x012ED600
 ?g_bfmeSinkBLD@@3PAVBfmeSinkBLD@@A,0x012F4B98
-?g_bfmeSinkBM@@3PAVBfmeSinkBM@@A,0x012F148C
 ?g_bfmeSinkBMF@@3PAVBfmeSinkBMF@@A,0x012F1028
 ?g_bfmeSinkBOE@@3PAVBfmeSinkBOE@@A,0x012F1260
 ?g_bfmeSinkBQE@@3PAVBfmeSinkBQE@@A,0x012F1028
-?g_bfmeSinkBRB@@3PAVBfmeSinkBRB@@A,0x012F0FF8
-?g_bfmeSinkBRB@@3PAVLightPointSystem@@A,0x012F0FF8
 ?g_bfmeSinkSTA@@3PAXA,0x012C6FBC
 ?g_bfmeSlot00VA@@3HA,0x0130BD18
 ?g_bfmeSlot00VB@@3P6AXXZA,0x01337828
@@ -10153,9 +10084,7 @@ name,va
 ?g_bfmeSourceYS@@3PAVBfmeSourceYS@@A,0x012F7FE0
 ?g_bfmeSpecialBlock1286@@3DA,0x012D5598
 ?g_bfmeSpecialKeyVtable1279@@3DA,0x012D5298
-?g_bfmeSrc1007@@3PAVBfmeSrc1007@@A,0x012F1464
 ?g_bfmeSrc1044@@3VBfmeSrc1044@@A,0x0134FB38
-?g_bfmeSrc962@@3PAVBfmeSrc962@@A,0x012F1464
 ?g_bfmeSrcCF@@3PAHA,0x012B5100
 ?g_bfmeStartDYB@@3_KA,0x012ED8A0
 ?g_bfmeState00VJ@@3HA,0x012F43F0
@@ -10280,8 +10209,6 @@ name,va
 ?g_bfmeSwitchDR@@3PAVBfmeSwitchDR@@A,0x012F1024
 ?g_bfmeT0DYB@@3HA,0x012ED8A0
 ?g_bfmeT1019@@3PAUBfmeT1019@@A,0x012F1024
-?g_bfmeT1057@@3PAVBfmeT1057@@A,0x012F1464
-?g_bfmeT1058@@3PAVBfmeT1058@@A,0x012F1464
 ?g_bfmeTab1021@@3PAHA,0x012B7D94
 ?g_bfmeTab1053@@3HA,0x012B9670
 ?g_bfmeTableABF@@3PAUFieldParse@@A,0x012AC188
@@ -10308,9 +10235,6 @@ name,va
 ?g_bfmeTargetXP@@3HA,0x012D7300
 ?g_bfmeTbl1064@@3PAPADA,0x01105E9C
 ?g_bfmeTbl1065@@3PAPADA,0x0110C3B0
-?g_bfmeTextAL@@3PAVBfmeTextAL@@A,0x012F147C
-?g_bfmeTextAM@@3PAVBfmeTextAM@@A,0x012F147C
-?g_bfmeTextZE@@3PAVBfmeTextZE@@A,0x012F147C
 ?g_bfmeTgaRow01303808@@3PAEA,0x01303808
 ?g_bfmeThingBHG@@3PAUBfmeThingBHG@@A,0x012F49B4
 ?g_bfmeThingCB@@3PAVBfmeThingCB@@A,0x012F49D0
@@ -10322,7 +10246,6 @@ name,va
 ?g_bfmeThirdEB@@3HA,0x012D718C
 ?g_bfmeThirdEG@@3HA,0x012B87B4
 ?g_bfmeThirdUA@@3VBfmeTableUA@@A,0x01085DBC
-?g_bfmeThreeAOA@@3PAVBfmeThreeAOA@@A,0x012F1B40
 ?g_bfmeTickC976@@3PAVBfmeTickC976@@A,0x012F706C
 ?g_bfmeTokA450@@3QBDB,0x012A6918
 ?g_bfmeToneCoef@@3PAURva009B64A0Coef@@A,0x011432D0
@@ -10420,8 +10343,6 @@ name,va
 ?g_bfmeW1027@@3PAVAptPalantirHeroSelector@@A,0x012F4B98
 ?g_bfmeW1060@@3PAVBfmeW1060@@A,0x012F3330
 ?g_bfmeWhatBGE@@3PAXA,0x012C3BB8
-?g_bfmeWindowManagerAR@@3PAVBfmeWindowManagerAR@@A,0x012F1B40
-?g_bfmeWindowManagerERC@@3PAVBfmeWindowManagerERC@@A,0x012F1B40
 ?g_bfmeWolKey012F43D0@@3W4NameKeyType@@A,0x012F43D0
 ?g_bfmeWordFormat@@3QBDB,0x011442A8
 ?g_bfmeWords1228@@3PAUBfmeW1228@@A,0x012D5DCC
@@ -10559,7 +10480,6 @@ name,va
 ?g_map008FF850@@3V?$map@HPAXU?$less@I@_STL@@V?$allocator@U?$pair@$$CBHPAX@_STL@@@2@@_STL@@A,0x0133F468
 ?g_mgr12EF1D8@@3PAVBFMEThingFactory@@A,0x012EF1D8
 ?g_mgr12EF1D8@@3PAVBfmeMgrF1D@@A,0x012EF1D8
-?g_mgr12F148C@@3PAVBfmeMgrF14@@A,0x012F148C
 ?g_mgr12F1600@@3PAVBfmeMgr160@@A,0x012F1600
 ?g_mgr12F1600@@3PAVBfmeMgr160_D20@@A,0x012F1600
 ?g_mgr12F19E8@@3PAVBfmeMgr19E@@A,0x012F19E8
@@ -10639,7 +10559,6 @@ name,va
 ?g_poolBlockSize@@3P6AIPAX@ZA,0x0130E9B0
 ?g_processVal13596B8@@3P6GXH@ZA,0x013596B8
 ?g_purchaseScienceWindow@@3PAUPurchaseScienceWindow@@A,0x012F4C38
-?g_q1Fallback012F1318@@3VQ1Fallback012F1318@@A,0x012F1318
 ?g_q1Flag0134FAA8@@3_NC,0x0134FAA8
 ?g_q1Receiver012F4820@@3PAVQ1Receiver012F4820@@A,0x012F4820
 ?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A,0x0134FAAC
@@ -10660,7 +10579,6 @@ name,va
 ?g_retailWaterDevice@@3PAVBfmeRetailDevice@@A,0x01340534
 ?g_rva00061150@@3DA,0x012ED4DB
 ?g_rva00061DE0@@3DA,0x0134CB4C
-?g_rva001077D0FrameSource@@3PAVRva001077D0FrameSource@@A,0x012F1464
 ?g_rva001077D0GameLogic@@3PAURva001077D0GameLogic@@A,0x012F0898
 ?g_rva001077D0RefreshDelay@@3MA,0x010888F0
 ?g_rva001178f0_data@@3DA,0x01336E50
@@ -10682,7 +10600,6 @@ name,va
 ?g_rva0040b150_src@@3VUnicodeString@@A,0x012F10F4
 ?g_rva0040b7d0_dst@@3UCloudEffect@@A,0x012F1198
 ?g_rva0040b7d0_src@@3UCloudEffect@@A,0x012F1108
-?g_rva0048E5C0Clock@@3PAURva0048E5C0Clock@@A,0x012F1464
 ?g_rva00494EC0Map@@3V?$hash_map@PAXPAVRva00494EC0EntryView@@URva00494EC0Hash@@U?$equal_to@PAX@_STL@@V?$allocator@U?$pair@QAXPAVRva00494EC0EntryView@@@_STL@@@4@@_STL@@A,0x012F3354
 ?g_rva0049B010Fallback@@3URva0049B010String@@A,0x01336E50
 ?g_rva0049B060Fallback@@3URva0049B060Item@@A,0x01336E50
@@ -10719,9 +10636,7 @@ name,va
 ?g_rva00690cb0Rclsid@@3QBEB,0x0111B930
 ?g_rva00690cb0Riid@@3QBEB,0x0111B91C
 ?g_rva006BC6C0Target@@3PAVRva006BC6C0Target@@A,0x012F8058
-?g_rva006E6CC0Target@@3PAVRva006E6CC0Target@@A,0x012F12CC
 ?g_rva006FB500_slot@@3HA,0x01120450
-?g_rva0073a610@@3HA,0x012F1400
 ?g_rva0075b2e0_value@@3IA,0x012F8064
 ?g_rva00785FD0Dirty@@3DA,0x01306950
 ?g_rva00785FD0Queue@@3PAURva00785FD0Node@@A,0x01306978
@@ -11092,7 +11007,6 @@ name,va
 ?g_u1Empty@@3QBDB,0x0107388B
 ?g_u1False@@3QBDB,0x01092BB0
 ?g_u1True@@3QBDB,0x01092BD0
-?g_u4Clock006038C0@@3PAVU4Clock006038C0@@A,0x012F1464
 ?g_u4FieldParse0060CD80@@3QBUFieldParse@@B,0x01115FA0
 ?g_u4Global006094C0@@3PAVU4Global006094C0@@A,0x012F706C
 ?g_u4Sentinel@@3MB,0x01075350
@@ -11101,7 +11015,6 @@ name,va
 ?g_unicode12F498C@@3VUnicodeString@@A,0x012F498C
 ?g_va012B87AC@@3VCoord3D@@A,0x012B87AC
 ?g_va012F1028@@3PAVRva003968A0@@A,0x012F1028
-?g_va012F1464@@3PAVRva0077B3F0Client@@A,0x012F1464
 ?g_va012F3330@@3PAVRva004891C0@@A,0x012F3330
 ?g_va012F64BC@@3PAVRva0077B3F0Manager@@A,0x012F64BC
 ?g_va012F71B4@@3PAXA,0x012F71B4
