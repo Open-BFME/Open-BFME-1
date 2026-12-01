@@ -32,6 +32,24 @@ public:
 	Real m_radius;
 };
 
+// Three filter virtuals this unit references had no body; each is read from the
+// tables the row stores (0x00298680 stores 0x01085DD0 at +0x50, 0x0109689C at
+// +0x71 and the base 0x01083B5C at +0xC0):
+//   PartitionFilterSameMapStatus::allow is that first store's slot [1] =
+//   0x00427958 = ?j_00027958 onto the rowed 0x001DCDB0 body (the table the
+//   ledger records as Rva0025ED50ObjectFilter; the row's own store is the
+//   evidence, its spelling is not asserted here).
+//   PartitionFilterPlayerAffiliation::allow -> table 0x00C9689C slot [1] =
+//   0x0040992B = ?j_0000992b onto the rowed protected
+//   ?allow@PartitionFilterPlayerAffiliation@@MAE_NPAVObject@@@Z (86 B, 0x001DD140);
+//   its getPlayerMask -> slot [2] = 0x00437D30 = ?j_00037d30 onto the rowed
+//   ?queryMask@Rva001DD100PlayerMaskQuery@@QBEIXZ (0x001DD100).
+// All three are virtual spellings with no ledger row, so each override forwards
+// into the pinned ILT instead of inventing a body.
+extern void j_00027958();	// ILT onto 0x001DCDB0 (table 0x00C85DD0 slot [1])
+extern void j_0000992b();	// ILT onto ?allow@PartitionFilterPlayerAffiliation@@MAE_NPAVObject@@@Z (0x001DD140)
+extern void j_00037d30();	// ILT onto ?queryMask@Rva001DD100PlayerMaskQuery@@QBEIXZ (0x001DD100)
+
 class PartitionFilter
 {
 public:
@@ -48,7 +66,11 @@ class PartitionFilterSameMapStatus : public PartitionFilter
 public:
     explicit PartitionFilterSameMapStatus(const Object *object) : m_object(object) {}
     virtual ~PartitionFilterSameMapStatus() {}
-    virtual Bool allow(Object *);
+    virtual Bool allow(Object *object)
+    {
+        typedef Bool (__stdcall *Call)(Object *);
+        return ((Call)j_00027958)(object);
+    }
     const Object *m_object;
 };
 
@@ -58,8 +80,16 @@ public:
     PartitionFilterPlayerAffiliation(Player *player, UnsignedInt affiliation, Bool match)
         : m_player(player), m_match(match), m_affiliation(affiliation) {}
     virtual ~PartitionFilterPlayerAffiliation() {}
-    virtual Bool allow(Object *);
-    virtual Int getPlayerMask();
+    virtual Bool allow(Object *object)
+    {
+        typedef Bool (__stdcall *Call)(Object *);
+        return ((Call)j_0000992b)(object);
+    }
+    virtual Int getPlayerMask()
+    {
+        typedef Int (__fastcall *Call)(void *);
+        return ((Call)j_00037d30)(this);
+    }
     Player *m_player;
     Bool m_match;
     UnsignedInt m_affiliation;
