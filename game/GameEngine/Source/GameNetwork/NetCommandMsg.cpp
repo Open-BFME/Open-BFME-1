@@ -4,7 +4,15 @@
 
 #include "PreRTS.h"
 
+// Retail's NetWrapperCommandMsg destructor is public: the ILT slot windows CONFIRM
+// ??1NetWrapperCommandMsg@@UAE@XZ (0x00673E20, exact 6.52e-04) and
+// ??_GNetWrapperCommandMsg@@UAEPAXI@Z (0x00674670, exact 1.30e-03) and CONTRADICT
+// both @@MAE spellings.  The protected digit comes from the donor header's
+// MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE, so it is bridged in this TU only
+// (docs/shape_levers.md).  This unit emits no other protected destructor.
+#define protected public
 #include "GameNetwork/NetCommandMsg.h"
+#undef protected
 
 class BfmeNetGameMessageArgument
 {

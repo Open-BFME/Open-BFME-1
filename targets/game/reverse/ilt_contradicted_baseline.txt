@@ -4510,9 +4510,7 @@ functions	0x006708C0	?getAckCommandCount@FrameDataManager@@QAEII@Z
 functions	0x00670CB0	?allConnectionsDone@NAT@@IAE_NXZ
 functions	0x00670E90	??_GEstablishConnectionsMenu@@MAEPAXI@Z
 functions	0x006718A0	?send@NATSendMangledPortShim@@QAEXGPAVGameSlot@@@Z
-functions	0x00673E20	??1NetWrapperCommandMsg@@MAE@XZ
 functions	0x006742A0	?Set_Vertex_Index_Range@DX8PolygonRendererClass@@QAEXII@Z
-functions	0x00674670	??_GNetWrapperCommandMsg@@MAEPAXI@Z
 functions	0x00675180	?setText@NetDisconnectChatCommandMsg@@QAEXV?$StringBase@G@@@Z
 functions	0x006751E0	?getText@NetDisconnectChatCommandMsg@@QAE?AV?$StringBase@G@@XZ
 functions	0x00675250	??1NetChatCommandMsg@@MAE@XZ
@@ -6973,7 +6971,6 @@ pins	0x00025C89	?_M_insert_overflow@?$vector@URunwayInfo@FlightDeckBehavior@@V?$
 pins	0x00025C89	?_M_insert_overflow@?$vector@URunwayInfo@FlightDeckBehavior@@V?$allocator@URunwayInfo@FlightDeckBehavior@@@_STL@@@_STL@@QAEXPAURunwayInfo@FlightDeckBehavior@@ABU34@ABV__false_type@2@I_N@Z
 pins	0x00025CA7	?construct_from@DefaultModuleTemplate0ABaseCopyShim@FXParticleSystem@@QAEXPBX@Z
 pins	0x00025D92	?primaryValueFor@AttributeModifierDefinition@@QBEHPBVObject@@@Z
-pins	0x00025EA5	??1W3DTankDraw@@MAE@XZ
 pins	0x00025EBE	??0SpyVisionSpecialPowerModuleData@@QAE@XZ
 pins	0x00025EBE	??0W3DModelDrawModuleData@@QAE@XZ
 pins	0x00025EBE	??0W3DOverlordAircraftDrawModuleData@@QAE@XZ
