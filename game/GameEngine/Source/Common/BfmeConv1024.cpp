@@ -1,4 +1,14 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeAdd1024@BfmeTab1024@@QAEXHH@Z=?add@Rva8D0D80Table@@QAEXPAVRva8D0D80String@@PAVRva8D0D80Value@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeClear1024@BfmeList1024@@QAEXXZ=?j_00015640@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFind1024@BfmeM1024@@QAEPAVBfmeV1024@@H@Z=?j_0001d606@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFind1024S@BfmeStore1024@@QAEPAUBfmeRec1024@@H@Z=?j_0001f253@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeSlot1024@BfmeSlots1024@@QAEPAPAVBfmeV1024@@H@Z=?j_000100a0@@YAXXZ")
 // stlport
 #include <deque>
 #include <windows.h>

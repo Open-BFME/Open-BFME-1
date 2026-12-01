@@ -1,3 +1,10 @@
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:??1BfmeElemF@@QAE@XZ=?j_000452fa@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeNotify@BfmeOwnedE@@QAEXXZ=?j_000263eb@@YAXXZ")
 // Two more vector clears that copy an empty range over themselves, each with
 // work of its own around the walk.
 //
