@@ -88,6 +88,10 @@ extern LuaScriptEngine *TheLuaScriptEngine;
 struct BfmeCallJ63
 {
 	void *invoke(void *event);
+// Nothing defines this name; symbols.csv pins it at 0x0000634D, the five-byte
+// ILT ?j_0000634d@@YAXXZ (game/gen_small/thunks_002.cpp, matched gen-thunk) that
+// retail's broadcast callbacks reach with the event pointer, so bind it there.
+#pragma comment(linker, "/alternatename:?invoke@BfmeCallJ63@@QAEPAXPAX@Z=?j_0000634d@@YAXXZ")
 };
 
 struct BfmeObjectEventDispatch
