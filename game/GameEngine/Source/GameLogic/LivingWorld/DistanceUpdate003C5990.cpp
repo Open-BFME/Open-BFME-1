@@ -22,6 +22,15 @@ public:
     void update(DistanceNode003C5990 *, bool);
     void remove003C4FF0(PointerVector003C5990 *, DistanceNode003C5990 *);
     void insert003C58E0(PointerVector003C5990 *, DistanceNode003C5990 *);
+// Neither member is defined anywhere: retail's bodies are the matched free
+// helpers symbols.csv pins these spellings to -- 0x003C58E0 is
+// ?Rva003C58E0Insert@@YGXPAVRva003C56F0Vector@@PAVRva003C5890Item@@@Z
+// (Common/Rva003C58E0SortedInsert.cpp, 138 B) and 0x003C4FF0 is
+// ?bfmeRemoveValue@@YGXPAVBfmeVecAI@@H@Z (Common/Bfme5RemoveByIndex.cpp, 99 B).
+// The pins record that the callees ignore ecx and clean their two arguments, so
+// binding these view names onto those bodies is the whole translation.
+#pragma comment(linker, "/alternatename:?insert003C58E0@DistanceUpdate003C5990@@QAEXPAUPointerVector003C5990@@PAUDistanceNode003C5990@@@Z=?Rva003C58E0Insert@@YGXPAVRva003C56F0Vector@@PAVRva003C5890Item@@@Z")
+#pragma comment(linker, "/alternatename:?remove003C4FF0@DistanceUpdate003C5990@@QAEXPAUPointerVector003C5990@@PAUDistanceNode003C5990@@@Z=?bfmeRemoveValue@@YGXPAVBfmeVecAI@@H@Z")
     char m_00[0x10];
     DistanceNode003C5990 *m_10;
     PointerVector003C5990 m_14, m_20;
