@@ -137,6 +137,24 @@ struct Rva0025ED50WideResult
 	}
 };
 
+// Three names this unit references had no body. Each is bound to the code
+// retail reaches, read from this row's own calls (tools/callees.py 0x002803F0
+// 1471) and from the filter table it materialises:
+//   Rva0025F2D0KindOfAnyFilter::allow -> table 0x00CB243C slot [1] = 0x00416F7C
+//   = ?j_00016f7c onto 0x001DCCA0 (slot [2] is the shared mask leaf 0x0043B9E4),
+//   the same table GrabPassengerSpecialPowerDoSpecialPower.cpp decoded.
+//   Thing::isAnyKindOf -> 0x0004250A, the rowed thunk ?j_0004250a onto the
+//   matched 41-byte ?isAnyKindOf@Thing@@QBE_NABV?$BitFlags@$0HE@@@@Z at
+//   0x00132AE0: this TU spells the mask as its own KindOfMask, so the thunk is
+//   the judgeable binding.
+//   BfmeTaintManager::queryAt00880E60 -> 0x00880E60, the rowed 8-byte wrapper
+//   `mov ecx,[ecx+0xC]; jmp 0x00C814A0` (?bfmeValueAtWorld@Gen_008812D0), which
+//   is what the two +0x471/+0x490 call sites reach.
+#pragma comment(linker, "/alternatename:?isAnyKindOf@Thing@@QBE_NABUKindOfMask@@@Z=?j_0004250a@@YAXXZ")
+#pragma comment(linker, "/alternatename:?queryAt00880E60@BfmeTaintManager@@QAEHPBUCoord3D@@@Z=?m@Gen_00880e60@@QAEXXZ")
+
+extern void j_00016f7c();	// ILT onto Rva0025F2D0KindOfAnyFilter::allow body 0x001DCCA0
+
 // The matched 0x009F2960 wrapper has a four-byte hidden result followed by
 // (position, radius, order, filter-head, flag).  The generic decorated
 // wrapper name does not assert the semantic owner; this BFME ABI view does.
@@ -162,7 +180,11 @@ class Rva0025F2D0KindOfAnyFilter : public PartitionFilter {
 public:
  Rva0025F2D0KindOfAnyFilter(const AuraKindMask2803 &mask) : m_mask(mask) {}
  virtual ~Rva0025F2D0KindOfAnyFilter() {}
- virtual Bool allow(Object *);
+ virtual Bool allow(Object *object)
+ {
+  typedef Bool (__stdcall *Call)(Object *);
+  return ((Call)j_00016f7c)(object);
+ }
  AuraKindMask2803 m_mask;
 };
 class Gen_009f2b10 {public: void m();};
