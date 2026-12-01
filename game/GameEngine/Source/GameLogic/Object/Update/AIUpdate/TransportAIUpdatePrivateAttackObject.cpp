@@ -85,7 +85,7 @@ private:
 class ThingTemplate : public Overridable
 {
 public:
-	Bool isKindOf( KindOfType t ) const { return m_kindof.test(t); }
+	Bool isKindOfLocal( KindOfType t ) const { return m_kindof.test(t); }
 
 private:
 	char m_unmodelled_08[0xC8 - 0x08];
@@ -122,8 +122,8 @@ class AIUpdateInterface;
 class Thing
 {
 public:
-	const ThingTemplate *getTemplate() const { return m_template; }
-	Bool isKindOf( KindOfType t ) const { return getTemplate()->isKindOf(t); }
+	const ThingTemplate *getTemplateLocal() const { return m_template; }
+	Bool isKindOfLocal( KindOfType t ) const { return getTemplateLocal()->isKindOfLocal(t); }
 
 private:
 	void *m_vtbl;
@@ -135,7 +135,7 @@ class Object : public Thing
 {
 public:
 	Bool isDisabledByType( DisabledType type ) const { return m_disabledMask.test(type); }
-	ContainModuleInterface *getContain() const { return m_contain; }
+	ContainModuleInterface *getContainLocal() const { return m_contain; }
 	AIUpdateInterface *getAIUpdateInterface() const { return m_ai; }
 
 private:
@@ -203,7 +203,7 @@ protected:
 
 void TransportAIUpdate::privateAttackObject( Object *victim, Int maxShotsToFire, CommandSourceType cmdSource )
 {
-	ContainModuleInterface* contain = getObject()->getContain();
+	ContainModuleInterface* contain = getObject()->getContainLocal();
 	if( contain != 0  &&  contain->isPassengerAllowedToFire() )
 	{
 		if( cmdSource == CMD_FROM_PLAYER  ||  cmdSource == CMD_FROM_SCRIPT )
@@ -218,7 +218,7 @@ void TransportAIUpdate::privateAttackObject( Object *victim, Int maxShotsToFire,
 				//Advance to the next iterator
 				passengerIterator++;
 
-				if ( passenger->isKindOf( KINDOF_BIT56 ) )
+				if ( passenger->isKindOfLocal( KINDOF_BIT56 ) )
 				{
 					if( passenger->isDisabledByType( DISABLED_BIT2 ) 
 						|| passenger->isDisabledByType( DISABLED_BIT4 ) )
@@ -239,7 +239,7 @@ void TransportAIUpdate::privateAttackObject( Object *victim, Int maxShotsToFire,
 
 void TransportAIUpdate::privateForceAttackObject( Object *victim, Int maxShotsToFire, CommandSourceType cmdSource )
 {
-	ContainModuleInterface* contain = getObject()->getContain();
+	ContainModuleInterface* contain = getObject()->getContainLocal();
 	if( contain != 0  &&  contain->isPassengerAllowedToFire() )
 	{
 		if( cmdSource == CMD_FROM_PLAYER  ||  cmdSource == CMD_FROM_SCRIPT )
@@ -254,7 +254,7 @@ void TransportAIUpdate::privateForceAttackObject( Object *victim, Int maxShotsTo
 				//Advance to the next iterator
 				passengerIterator++;
 
-				if ( passenger->isKindOf( KINDOF_BIT56 ) )
+				if ( passenger->isKindOfLocal( KINDOF_BIT56 ) )
 				{
 					if( passenger->isDisabledByType( DISABLED_BIT2 ) 
 						|| passenger->isDisabledByType( DISABLED_BIT4 ) )
@@ -275,7 +275,7 @@ void TransportAIUpdate::privateForceAttackObject( Object *victim, Int maxShotsTo
 
 void TransportAIUpdate::privateAttackPosition( const Coord3D *pos, Int maxShotsToFire, CommandSourceType cmdSource )
 {
-	ContainModuleInterface* contain = getObject()->getContain();
+	ContainModuleInterface* contain = getObject()->getContainLocal();
 	if( contain != 0  &&  contain->isPassengerAllowedToFire() )
 	{
 		if( cmdSource == CMD_FROM_PLAYER  ||  cmdSource == CMD_FROM_SCRIPT )
@@ -290,7 +290,7 @@ void TransportAIUpdate::privateAttackPosition( const Coord3D *pos, Int maxShotsT
 				//Advance to the next iterator
 				passengerIterator++;
 
-				if ( passenger->isKindOf( KINDOF_BIT56 ) )
+				if ( passenger->isKindOfLocal( KINDOF_BIT56 ) )
 				{
 					if( passenger->isDisabledByType( DISABLED_BIT2 ) 
 						|| passenger->isDisabledByType( DISABLED_BIT4 ) )

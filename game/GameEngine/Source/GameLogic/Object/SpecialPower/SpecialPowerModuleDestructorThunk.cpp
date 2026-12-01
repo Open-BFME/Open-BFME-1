@@ -21,7 +21,7 @@ private:
 class Player
 {
 public:
-    int getPlayerIndex() const { return m_playerIndex; }
+    int getPlayerIndexLocal() const { return m_playerIndex; }
 
 private:
     char m_padding[0x24];
@@ -184,7 +184,7 @@ SpecialPowerModule::~SpecialPowerModule()
     if (getSpecialPowerModuleData()->m_specialPowerTemplate->hasPublicTimer() == 1 &&
         getObject()->getControllingPlayer())
         TheInGameUI->removeSuperweapon(
-            getObject()->getControllingPlayer()->getPlayerIndex(),
+            getObject()->getControllingPlayer()->getPlayerIndexLocal(),
             getPowerName(),
             getObject()->getID(),
             getSpecialPowerModuleData()->m_specialPowerTemplate);

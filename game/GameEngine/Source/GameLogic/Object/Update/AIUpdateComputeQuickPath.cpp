@@ -89,7 +89,7 @@ private:
 class ThingTemplate : public Overridable
 {
 public:
-	Bool isKindOf( KindOfType t ) const { return m_kindof.test(t); }
+	Bool isKindOfLocal( KindOfType t ) const { return m_kindof.test(t); }
 
 private:
 	char m_unmodelled_08[0xC8 - 0x08];
@@ -108,7 +108,7 @@ public:
 class Locomotor
 {
 public:
-	LocomotorSurfaceTypeMask getLegalSurfaces() const { return m_template->m_surfaces; }
+	LocomotorSurfaceTypeMask getLegalSurfacesLocal() const { return m_template->m_surfaces; }
 
 private:
 	char m_unmodelled_00[0x04];
@@ -127,7 +127,7 @@ public:
 class Thing
 {
 public:
-	const ThingTemplate *getTemplate() const { return m_template; }
+	const ThingTemplate *getTemplateLocal() const { return m_template; }
 	const Coord3D *getPosition() const { return &m_cachedPos; }
 	void getUnitDirectionVector2D( Coord3D &dir ) const;	// 0x00132190
 
@@ -142,7 +142,7 @@ private:
 class Object : public Thing
 {
 public:
-	__forceinline Bool isKindOf( KindOfType t ) const { return getTemplate()->isKindOf(t); }
+	__forceinline Bool isKindOfLocal( KindOfType t ) const { return getTemplateLocal()->isKindOfLocal(t); }
 	Int getLayer() const;					// ILT 0x0003A391
 	Locomotor *rva001BE010() { return (Locomotor *)((Rva001BE010 *)this)->get(); }
 };
@@ -354,7 +354,7 @@ Bool AIUpdateInterface::computeQuickPath( const Coord3D *destination )
 	}
 	// destroy previous path
 	destroyPathLocal();
-	if (obj->isKindOf(KINDOF_AIRCRAFT) && !obj->isKindOf(KINDOF_PROJECTILE)) {
+	if (obj->isKindOfLocal(KINDOF_AIRCRAFT) && !obj->isKindOfLocal(KINDOF_PROJECTILE)) {
 		m_path = TheAI->pathfinder()->getAircraftPath(getObject(), destination);
 	} else {
 		m_path = new Path;
@@ -372,7 +372,7 @@ Bool AIUpdateInterface::computeQuickPath( const Coord3D *destination )
 
 	Coord3D dir;
 	obj->getUnitDirectionVector2D(dir);
-	m_path->bfmeOptimizeDir(obj, &dir, loco->getLegalSurfaces(), false);
+	m_path->bfmeOptimizeDir(obj, &dir, loco->getLegalSurfacesLocal(), false);
 
 	// timestamp when the path was created
 	m_pathTimestamp = TheGameLogic->getFrame();

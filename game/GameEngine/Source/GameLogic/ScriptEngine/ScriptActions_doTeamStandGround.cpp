@@ -85,7 +85,7 @@ public:
 class ThingTemplate : public Overridable
 {
 public:
-	Bool isKindOf(KindOfType kind) const
+	Bool isKindOfLocal(KindOfType kind) const
 	{
 		return (m_kindOf[(UnsignedInt)kind >> 5]
 			& (1u << ((UnsignedInt)kind & 31))) != 0;
@@ -99,7 +99,7 @@ private:
 class Thing
 {
 public:
-	Bool isKindOf(KindOfType kind) const
+	Bool isKindOfLocal(KindOfType kind) const
 	{
 		const ThingTemplate *thingTemplate = m_template;
 		if (thingTemplate == 0)
@@ -109,7 +109,7 @@ public:
 		else if (thingTemplate->m_nextOverride != 0)
 			thingTemplate = reinterpret_cast<const ThingTemplate *>(
 				thingTemplate->m_nextOverride->getFinalOverride());
-		return thingTemplate->isKindOf(kind);
+		return thingTemplate->isKindOfLocal(kind);
 	}
 
 protected:
@@ -239,7 +239,7 @@ void ScriptActions::doTeamStandGround(ScriptActionParameter *teamParameter,
 		object->setStatus(MAKE_OBJECT_STATUS_MASK(OBJECT_STATUS_STAND_GROUND),
 			standGroundParameter->getInt() != 0);
 
-		if (((Thing *)object)->isKindOf(KINDOF_HORDE))
+		if (((Thing *)object)->isKindOfLocal(KINDOF_HORDE))
 		{
 			BfmeHordeContainInterface *horde =
 				(BfmeHordeContainInterface *)object->unidentified_001BFE20();
