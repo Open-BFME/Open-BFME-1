@@ -65,7 +65,7 @@ class Rva001B6070Owner { public: AsciiString getResolvedValue() const; };
 class LocomotorStore {
 public:
     Locomotor *newLocomotor(const LocomotorTemplate*) const;
-    const LocomotorTemplate *findLocomotorTemplate(NameKeyType key) const {
+    const LocomotorTemplate *findLocomotorTemplateLocal(NameKeyType key) const {
         if (key == NAMEKEY_INVALID) return 0;
         TemplateMap::const_iterator it=m_locomotorTemplates.find(key);
         if (it == m_locomotorTemplates.end()) return 0;
@@ -107,7 +107,7 @@ void LocomotorSet::xfer(Xfer *xfer) {
         for (unsigned short i=0;i<count;++i) {
             AsciiString name;
             xfer->xferAsciiString(name);
-            const LocomotorTemplate *lt=TheLocomotorStore->findLocomotorTemplate(TheNameKeyGenerator->nameToKey(name.str()));
+            const LocomotorTemplate *lt=TheLocomotorStore->findLocomotorTemplateLocal(TheNameKeyGenerator->nameToKey(name.str()));
             if (!lt) {
                 throw XferException(5,0);
             }

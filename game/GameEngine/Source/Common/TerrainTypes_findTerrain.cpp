@@ -3,7 +3,7 @@
 // Open-BFME: TerrainTypeCollection::findTerrain, retail 0x000A7AF0, 246 bytes.
 //
 // The reference's loop unchanged -- walk the list from m_terrainList at
-// this+0x08 through friend_getNext at +0x20 and stop on the first name that
+// this+0x08 through friendGetNextLocal at +0x20 and stop on the first name that
 // matches -- with the name comparison inlined, which is most of the 246 bytes.
 //
 // What it inlines is AsciiString's own compare, and the bytes give its shape
@@ -81,7 +81,7 @@ class TerrainType
 public:
 	AsciiString getName(void);			// ILT 0x00031985
 
-	TerrainType *friend_getNext(void) { return m_next; }
+	TerrainType *friendGetNextLocal(void) { return m_next; }
 
 private:
 	char m_slice_pad[0x20];					// retail this+0x00 .. +0x1F, untouched
@@ -103,7 +103,7 @@ TerrainType *TerrainTypeCollection::findTerrain( AsciiString name )
 {
 	TerrainType *terrain;
 
-	for( terrain = m_terrainList; terrain; terrain = terrain->friend_getNext() )
+	for( terrain = m_terrainList; terrain; terrain = terrain->friendGetNextLocal() )
 	{
 
 		if( terrain->getName() == name )

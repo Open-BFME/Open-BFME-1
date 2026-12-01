@@ -71,7 +71,7 @@ public:
     Dict properties;
     char pad2[0x44-0x28];
     int runtimeFlags;
-    bool isWaypoint() const { return (runtimeFlags & 4) != 0; }
+    bool isWaypointLocal() const { return (runtimeFlags & 4) != 0; }
     const ThingTemplate *getThingTemplate() const { return thing ? static_cast<const ThingTemplate *>(thing->getFinalOverride()) : 0; }
     AsciiString getWaypointName();
     void verifyValidUniqueID();
@@ -84,7 +84,7 @@ void MapObject::verifyValidUniqueID()
     int highestIndex = -1;
     while (obj) {
         if (obj == this) { obj = obj->next; continue; }
-        if (obj->isWaypoint()) { obj = obj->next; continue; }
+        if (obj->isWaypointLocal()) { obj = obj->next; continue; }
         bool iterateExists;
         AsciiString tempStr = obj->properties.getAsciiString(TheKey_uniqueID.key(), &iterateExists);
         const char *lastSpace = tempStr.reverseFind(' ');
@@ -96,12 +96,12 @@ void MapObject::verifyValidUniqueID()
     int indexOfThisObject = highestIndex + 1;
     const char *thingName;
     if (getThingTemplate()) thingName = getThingTemplate()->name.str();
-    else if (isWaypoint()) thingName = getWaypointName().str();
+    else if (isWaypointLocal()) thingName = getWaypointName().str();
     else thingName = name.str();
     const char *pName = thingName;
     while (*thingName) { if (*thingName == '/') pName = thingName + 1; ++thingName; }
     AsciiString newID;
-    if (isWaypoint()) newID.format("%s", pName);
+    if (isWaypointLocal()) newID.format("%s", pName);
     else newID.format("%s %d", pName, indexOfThisObject);
     properties.setAsciiString(TheKey_uniqueID.key(), newID);
 }

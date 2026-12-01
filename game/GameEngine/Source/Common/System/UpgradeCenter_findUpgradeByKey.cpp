@@ -12,8 +12,8 @@ class UpgradeTemplate
 {
 public:
 	NameKeyType getUpgradeNameKey() const { return m_nameKey; }
-	UpgradeTemplate *friend_getNext() { return m_next; }
-	const UpgradeTemplate *friend_getNext() const { return m_next; }
+	UpgradeTemplate *friendGetNextLocal() { return m_next; }
+	const UpgradeTemplate *friendGetNextLocal() const { return m_next; }
 
 private:
 	unsigned char m_unreconstructed_000[0x0C];
@@ -40,7 +40,7 @@ const UpgradeTemplate *UpgradeCenter::findUpgradeByKey(NameKeyType key) const
 {
 	const UpgradeTemplate *upgrade;
 
-	for (upgrade = m_upgradeList; upgrade; upgrade = upgrade->friend_getNext())
+	for (upgrade = m_upgradeList; upgrade; upgrade = upgrade->friendGetNextLocal())
 		if (upgrade->getUpgradeNameKey() == key)
 			return upgrade;
 
@@ -54,7 +54,7 @@ UpgradeTemplate *UpgradeCenter::findNonConstUpgradeByKey(NameKeyType key)
 {
 	UpgradeTemplate *upgrade;
 
-	for (upgrade = m_upgradeList; upgrade; upgrade = upgrade->friend_getNext())
+	for (upgrade = m_upgradeList; upgrade; upgrade = upgrade->friendGetNextLocal())
 		if (upgrade->getUpgradeNameKey() == key)
 			return upgrade;
 

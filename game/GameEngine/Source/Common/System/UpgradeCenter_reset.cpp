@@ -27,7 +27,7 @@ extern ImageCollection *TheMappedImageCollection;
 class UpgradeTemplate
 {
 public:
-	void cacheButtonImage()
+	void cacheButtonImageLocal()
 	{
 		if (m_buttonImageName.isNotEmpty())
 		{
@@ -36,7 +36,7 @@ public:
 		}
 	}
 
-	UpgradeTemplate *friend_getNext()
+	UpgradeTemplate *friendGetNextLocal()
 	{
 		return m_next;
 	}
@@ -66,9 +66,9 @@ void UpgradeCenter::reset()
 	if (TheMappedImageCollection && !buttonImagesCached)
 	{
 		UpgradeTemplate *upgrade;
-		for (upgrade = m_upgradeList; upgrade; upgrade = upgrade->friend_getNext())
+		for (upgrade = m_upgradeList; upgrade; upgrade = upgrade->friendGetNextLocal())
 		{
-			upgrade->cacheButtonImage();
+			upgrade->cacheButtonImageLocal();
 		}
 		buttonImagesCached = true;
 	}
