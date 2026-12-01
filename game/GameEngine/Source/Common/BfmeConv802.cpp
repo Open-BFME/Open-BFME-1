@@ -1,3 +1,16 @@
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeCalcEBH@BfmeThingEBH@@QAEMM@Z=?j_0001feec@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCallEBC@BfmeOwnerEBC@@QAEXXZ=?j_0003c740@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCallEBD@BfmeSubEBD@@QAEXXZ=?j_000349c8@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeLookEBE@BfmeGlobEBE@@QAEPAXPAX@Z=?j_0001f253@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeOneEBF@BfmeThingEBF@@QAEXXZ=?j_000286a0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeOneEBG@BfmeThingEBG@@QAEXXZ=?j_00026684@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeTwoEBF@@YAXXZ=?j_00012d9b@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeTwoEBG@@YAXXZ=?j_0000fb9b@@YAXXZ")
 class BfmeOwnerEBC
 {
 public:
