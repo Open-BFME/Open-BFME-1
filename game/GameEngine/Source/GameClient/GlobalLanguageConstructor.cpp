@@ -152,3 +152,10 @@ GlobalLanguage::GlobalLanguage()
 	m_unicodeFontFileName.clear();
 	m_unicodeFontName.clear();
 }
+
+// Nothing defines ??1BfmeFontList@@QAE@XZ; its pin 0x00439E40 is the matched list-base body at 0x00439E40,
+// so bind the declaration there instead of adding a second body.
+#pragma comment(linker, "/alternatename:??1BfmeFontList@@QAE@XZ=??1?$_List_base@UGen_t_00439e40_p8cd@@V?$allocator@UGen_t_00439e40_p8cd@@@_STL@@@_STL@@QAE@XZ")
+// Nothing defines ??1HeaderTemplateString@@QAE@XZ; its pin 0x00887940 is the matched StringBase<char> releaseBuffer body at 0x00887940,
+// so bind the declaration there instead of adding a second body.
+#pragma comment(linker, "/alternatename:??1HeaderTemplateString@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

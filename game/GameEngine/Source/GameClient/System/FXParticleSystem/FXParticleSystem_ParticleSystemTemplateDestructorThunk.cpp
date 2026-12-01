@@ -54,3 +54,10 @@ ParticleSystemTemplate::~ParticleSystemTemplate()
 }
 
 }
+
+// Nothing defines ??1ParticleSystemTemplateBase@FXParticleSystem@@UAE@XZ; its pin 0x00002F5E is the matched five-byte ILT ?j_00002f5e,
+// so bind the declaration there instead of adding a second body.
+#pragma comment(linker, "/alternatename:??1ParticleSystemTemplateBase@FXParticleSystem@@UAE@XZ=?j_00002f5e@@YAXXZ")
+// Nothing defines ??1ParticleSystemTemplateMemberA@FXParticleSystem@@QAE@XZ; its pin 0x000244BF is the matched five-byte ILT ?j_000244bf,
+// so bind the declaration there instead of adding a second body.
+#pragma comment(linker, "/alternatename:??1ParticleSystemTemplateMemberA@FXParticleSystem@@QAE@XZ=?j_000244bf@@YAXXZ")
