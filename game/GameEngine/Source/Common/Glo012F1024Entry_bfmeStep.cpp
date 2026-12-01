@@ -1,4 +1,17 @@
 // cl: /DNDEBUG /MD /EHsc
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:??0BfmeSubA@@QAE@ABV0@@Z=?set@?$StringBase@D@@QAEXABV1@@Z")
+#pragma comment(linker, "/alternatename:??1BfmeSubA@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCall3426b@BfmeGlobal_012f1024@@QAEXPAX00@Z=?j_0003426b@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCall40F39@BfmeGlobal_012f1024@@QAEXPAX00E@Z=?j_00040f39@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeGoDGE@BfmeGlobal_012f706c@@QAEXPAX0@Z=?j_00035779@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getUser@BfmeGlobal_012f1024@@QAEPAVUser@@PAX@Z=?j_00042523@@YAXXZ")
+#pragma comment(linker, "/alternatename:?j_00008c0b@Glo012F1028Type@@QAEXXZ=?j_00008c0b@@YAXXZ")
+#pragma comment(linker, "/alternatename:?j_00019c36@Glo012F1028Sub@@QAEXAAVBfmeSubA@@H@Z=?j_00019c36@@YAXXZ")
 
 // Open-BFME5: Glo012F1024Entry::bfmeStep, retail 0x003A7320, 62 bytes. The body
 // carried only a machine byte-dump row; the pin naming it went in with

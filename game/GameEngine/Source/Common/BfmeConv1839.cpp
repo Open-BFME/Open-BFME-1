@@ -1,3 +1,9 @@
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeApplyXC@BfmeStateXC@@QAEXPAXH@Z=?j_00047807@@YAXXZ")
 void __cdecl bfmeReleaseXC(void *item);
 
 #include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
