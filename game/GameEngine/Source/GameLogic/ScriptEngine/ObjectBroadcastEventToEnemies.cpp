@@ -318,3 +318,9 @@ int ObjectBroadcastEventToEnemies(lua_State *state)
 
 	return 0;
 }
+
+// Nothing defines ??1BfmeDelayedLuaEventList@@QAE@XZ; its pin 0x00013156 is the
+// matched five-byte ILT ?j_00013156@@YAXXZ (game/gen_small/thunks_008.cpp), the
+// thunk the four broadcast callbacks' own rows already call, so bind it there
+// instead of giving the class a destructor body retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1BfmeDelayedLuaEventList@@QAE@XZ=?j_00013156@@YAXXZ")
