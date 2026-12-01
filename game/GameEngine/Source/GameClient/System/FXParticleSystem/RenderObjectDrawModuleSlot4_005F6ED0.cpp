@@ -72,6 +72,13 @@ void ji_009fb93b();
 extern "C" Matrix4 *__stdcall D3DXMatrixRotationAxis(Matrix4 *, const Vector3 *, float);
 bool Rva007397E0(void *, float, float, float);
 unsigned char Rva00739900ForwardSub(void *, float);
+// The matched body at 0x00739900 is rowed as
+// ?Rva00739900Forward@@YAEPAXH@Z (Common/Rva00739900Forward.cpp). Retail's
+// calls from this walk land on the incremental-link ILT thunk 0x000246A4
+// (rowed as ?j_000246a4@@YAXXZ, symbols.csv pin 0x000246A4 for this name), so
+// bind the name this call spells to that thunk; the call-site codegen is
+// unchanged and alias_guard sees one body at 0x000246A4.
+#pragma comment(linker, "/alternatename:?Rva00739900ForwardSub@@YAEPAXM@Z=?j_000246a4@@YAXXZ")
 bool Rva00739A10(void *, float, float, float);
 
 class Rva005F6ED0 {
