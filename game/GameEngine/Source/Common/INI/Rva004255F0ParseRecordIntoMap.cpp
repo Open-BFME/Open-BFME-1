@@ -6,7 +6,7 @@
 // pair result comes back through the hidden pointer) and destroyed by the
 // record destructor at 0x00423280.  Address-derived names.
 
-struct FieldParse;
+#include "../../../Include/Common/FieldParse.h"
 
 #include "ascii_string.h"
 
@@ -52,3 +52,17 @@ void Rva004255F0::parseRecordIntoMap( INI *ini, void *, void *store, const void 
 	ini->initFromINI( &record, Rva004255F0FieldParseTable );
 	((Rva004255F0Map *)store)->insert_unique( record );
 }
+
+// The table this TU's matched body pushes, at retail VA 0x010F1B34: 2 FieldParse
+// entries read out of .rdata (keyword pointer, decorated parser, userData, field
+// offset) and closed by the all-zero 16-byte terminator, 48 B in all.
+
+extern "C" void __identifier( "?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_00018e7b@@YAXXZ" )( INI *, void *, void *, const void * );
+
+extern const FieldParse Rva004255F0FieldParseTable[] =
+{
+	{ "Side", __identifier( "?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x0 },
+	{ "Sound", __identifier( "?j_00018e7b@@YAXXZ" ), 0, 0x4 },
+	{ 0, 0, 0, 0 }
+};

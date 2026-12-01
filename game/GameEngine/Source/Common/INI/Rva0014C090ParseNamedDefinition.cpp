@@ -42,3 +42,15 @@ void Rva0014C090::parseDefinition( INI *ini, void *instance, void *, const void 
 	ini->initFromINI( definition, Rva0014C090FieldParseTable );
 	((Rva0014C090Store *)instance)->add( definition );
 }
+
+// The table this TU's matched body pushes, at retail VA 0x0109596C: 1 FieldParse
+// entries read out of .rdata (keyword pointer, decorated parser, userData, field
+// offset) and closed by the all-zero 16-byte terminator, 32 B in all.
+
+extern "C" void __identifier( "?j_00018525@@YAXXZ" )( INI *, void *, void *, const void * );
+
+extern const FieldParse Rva0014C090FieldParseTable[] =
+{
+	{ "Structure", __identifier( "?j_00018525@@YAXXZ" ), 0, 0x0 },
+	{ 0, 0, 0, 0 }
+};
