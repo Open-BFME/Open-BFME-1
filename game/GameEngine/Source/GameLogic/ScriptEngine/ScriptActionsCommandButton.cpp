@@ -119,6 +119,13 @@ class Object
 {
 public:
 	Module *findModule(NameKeyType key) const;
+// Nothing defines this public spelling; retail's findModule is the protected
+// ?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z (0x001BEE60, rowed in
+// Object.cpp) reached through the five-byte ILT ?j_0002ae23@@YAXXZ
+// (game/gen_small/thunks_020.cpp, matched gen-thunk, target 0x005BEE60), so bind
+// this caller's name there.
+#pragma comment(linker, "/alternatename:?findModule@Object@@QBEPAVModule@@W4NameKeyType@@@Z=?j_0002ae23@@YAXXZ")
+
 	const AsciiString &getCommandSetString() const;
 };
 
