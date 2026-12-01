@@ -82,6 +82,7 @@ public:
 	static void parseVelocityReal( INI *ini, void *instance, void *store, const void *userData );
 	static void parseDurationUnsignedInt( INI *ini, void *instance, void *store, const void *userData );
 	static void parseAsciiString( INI *ini, void *instance, void *store, const void *userData );
+	static void parseAsciiStringVector( INI *ini, void *instance, void *store, const void *userData );
 	static void parseCoord3D( INI *ini, void *instance, void *store, const void *userData );
 };
 
@@ -91,6 +92,13 @@ public:
 // it is declared by its decorated name rather than re-derived here.
 extern "C" void __identifier( "?iniParseObjectFilter@@YAXPAVINI@@PAX1PBX@Z" )
 	( INI *, void *, void *, const void * );
+
+// Two FieldParse slots store ILT stubs rather than bodies: 0x000324DE forwards
+// to ?parseDurationUnsignedInt@INI and 0x00004B47 to the ParalyzeFX parser. The
+// resolver follows an E9 stub to its named target, so the stub spelling is the
+// one the tables below use.
+extern "C" void __identifier( "?j_000324de@@YAXXZ" )( INI *, void *, void *, const void * );
+extern "C" void __identifier( "?j_00004b47@@YAXXZ" )( INI *, void *, void *, const void * );
 
 const FieldParse *q4BaseFields002DEEB0();
 
@@ -178,5 +186,42 @@ const FieldParse q4Fields002DE890[] =
 const FieldParse q4Fields002DF520[] =
 {
 	{ "WeaponOCLName", INI::parseAsciiString, 0, 0x5C },
+	{ 0, 0, 0, 0 }
+};
+
+// Retail .rdata VA 0x010CECE0 (16 B), the table Rva002DCC80 adds: the zero
+// terminator and nothing else -- the callback contributes no keyword of its own.
+const FieldParse q4Fields002DCC80[] =
+{
+	{ 0, 0, 0, 0 }
+};
+
+// Retail .rdata VA 0x010CE954 (48 B), the table Rva002DAD80 adds: the spawned
+// weapon template's name and its duration, parsed by the
+// parseDurationUnsignedInt body through its ILT stub.
+const FieldParse q4Fields002DAD80[] =
+{
+	{ "WeaponTemplateName", INI::parseAsciiString, 0, 0x60 },
+	{ "Duration", __identifier( "?j_000324de@@YAXXZ" ), 0, 0x5C },
+	{ 0, 0, 0, 0 }
+};
+
+// Retail .rdata VA 0x010CEFF8 (80 B), the table Rva002DDCE0 adds: a radius, a
+// duration through the same stub, the damage arc and the paralyze FX name.
+const FieldParse q4Fields002DDCE0[] =
+{
+	{ "Radius", INI::parseReal, 0, 0x58 },
+	{ "Duration", __identifier( "?j_000324de@@YAXXZ" ), 0, 0x5C },
+	{ "DamageArc", INI::parseAngleReal, 0, 0x60 },
+	{ "ParalyzeFX", __identifier( "?j_00004b47@@YAXXZ" ), 0, 0x64 },
+	{ 0, 0, 0, 0 }
+};
+
+// Retail .rdata VA 0x010CF234 (48 B), the table Rva002DEC40 adds: the model
+// condition name vector and the duration it is held for.
+const FieldParse q4Fields002DEC40[] =
+{
+	{ "ModelConditionNames", INI::parseAsciiStringVector, 0, 0x58 },
+	{ "ModelConditionDuration", __identifier( "?j_000324de@@YAXXZ" ), 0, 0x64 },
 	{ 0, 0, 0, 0 }
 };
