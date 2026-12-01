@@ -40,8 +40,13 @@
 // retail also uses. Same TU-scoped override Team.cpp already carries.
 namespace BfmePoolGlue { extern "C" void __cdecl free(void *); }
 #undef MEMORY_POOL_GLUE_WITHOUT_GCMP
+// Retail's destructors here are public: ILT CONFIRMS ??1NetCommandWrapperListNode,
+// ??1NetCommandWrapperList, ??_GNetCommandWrapperListNode and ??_GNetCommandWrapperList
+// with @@UAE/@@UAEPAXI (exact slots) and CONTRADICTS their @@MAE spellings, so the
+// glue's `protected: virtual ~ARGCLASS();` is an artifact of the donor macro, not of
+// this class.  The override below is TU-local and moves only the destructor's digit.
 #define MEMORY_POOL_GLUE_WITHOUT_GCMP(ARGCLASS) \
-protected: \
+public: \
 	virtual ~ARGCLASS(); \
 public: \
 	enum ARGCLASS##MagicEnum { ARGCLASS##_GLUE_NOT_IMPLEMENTED = 0 }; \

@@ -4523,10 +4523,6 @@ functions	0x00675480	?setRealFilename@NetFileCommandMsg@@QAEXV?$StringBase@D@@@Z
 functions	0x00675610	?getRealFilename@NetFileAnnounceCommandMsg@@QAE?AV?$StringBase@D@@XZ
 functions	0x00675640	?setRealFilename@NetFileAnnounceCommandMsg@@QAEXV?$StringBase@D@@@Z
 functions	0x00676150	??_GNetChatCommandMsg@@MAEPAXI@Z
-functions	0x00676420	??1NetCommandWrapperListNode@@MAE@XZ
-functions	0x00676570	??1NetCommandWrapperList@@MAE@XZ
-functions	0x00676740	??_GNetCommandWrapperListNode@@MAEPAXI@Z
-functions	0x00676820	??_GNetCommandWrapperList@@MAEPAXI@Z
 functions	0x00676BF0	?GetRunAheadCommandSize@NetPacket@@KAIPAVNetCommandMsg@@@Z
 functions	0x00676CC0	?GetDisconnectFrameCommandSize@NetPacket@@KAIPAVNetCommandMsg@@@Z
 functions	0x006770B0	?FillBufferWithRouterFallbackCommand@NetPacket@@KAXPAEPAVNetCommandRef@@@Z
