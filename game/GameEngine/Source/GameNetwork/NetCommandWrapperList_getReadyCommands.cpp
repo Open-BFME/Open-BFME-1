@@ -70,10 +70,13 @@ class NetCommandWrapperListNode
 public:
 	virtual ~NetCommandWrapperListNode();
 
-	Bool isComplete() { return m_numChunksPresent == m_numChunks; }
-	UnsignedShort getCommandID() { return m_commandID; }
-	UnsignedInt getRawDataLength() { return m_dataLength; }
-	UnsignedByte *getRawData() { return m_data; }
+	// NetCommandWrapperList.cpp owns retail's four node accessors; this unit only
+	// inlines them, so they carry TU-unique spellings and no longer emit a second
+	// COMDAT under retail's mangled names.
+	Bool isCompleteLocal() { return m_numChunksPresent == m_numChunks; }
+	UnsignedShort getCommandIDLocal() { return m_commandID; }
+	UnsignedInt getRawDataLengthLocal() { return m_dataLength; }
+	UnsignedByte *getRawDataLocal() { return m_data; }
 
 	NetCommandWrapperListNode *m_next;				// this+0x04
 	UnsignedShort m_commandID;						// this+0x08
@@ -107,7 +110,7 @@ void NetCommandWrapperList::removeFromList(NetCommandWrapperListNode *node) {
 	NetCommandWrapperListNode *temp = m_list;
 	NetCommandWrapperListNode *prev = NULL;
 
-	while ((temp != NULL) && (temp->getCommandID() != node->getCommandID())) {
+	while ((temp != NULL) && (temp->getCommandIDLocal() != node->getCommandIDLocal())) {
 		prev = temp;
 		temp = temp->m_next;
 	}
@@ -137,8 +140,8 @@ NetCommandList *NetCommandWrapperList::getReadyCommands()
 
 	while (temp != NULL) {
 		next = temp->m_next;
-		if (temp->isComplete()) {
-			NetCommandRef *msg = NetPacket::ConstructNetCommandMsgFromRawData(temp->getRawData(), temp->getRawDataLength());
+		if (temp->isCompleteLocal()) {
+			NetCommandRef *msg = NetPacket::ConstructNetCommandMsgFromRawData(temp->getRawDataLocal(), temp->getRawDataLengthLocal());
 			if (msg != NULL) {
 				NetCommandRef *ret = retlist->addMessage(msg->getCommand());
 				ret->setRelay(msg->getRelay());

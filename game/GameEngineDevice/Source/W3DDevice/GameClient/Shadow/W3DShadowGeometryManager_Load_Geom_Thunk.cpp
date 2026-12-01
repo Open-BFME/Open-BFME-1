@@ -141,14 +141,17 @@ public:
 class W3DShadowGeometryManager
 {
 public:
+	// W3DVolumetricShadow.cpp owns retail's Peek_Geom and Add_Geom; only Load_Geom
+	// below is this unit's row. The two helpers are inlined here, so they get
+	// TU-unique spellings and this unit stops defining a second COMDAT for each.
 	int Load_Geom(RenderObjClass *robj, const char *name);
 
-	W3DShadowGeometry *Peek_Geom(const char *name)
+	W3DShadowGeometry *Peek_GeomLocal(const char *name)
 	{
 		return (W3DShadowGeometry *)GeomPtrTable->Find(name);
 	}
 
-	Bool Add_Geom(W3DShadowGeometry *new_geom)
+	Bool Add_GeomLocal(W3DShadowGeometry *new_geom)
 	{
 		new_geom->Add_Ref();
 		GeomPtrTable->Add(new_geom);
@@ -189,14 +192,14 @@ int W3DShadowGeometryManager::Load_Geom(RenderObjClass *robj, const char *name)
 		newgeom->Release_Ref();
 		goto Error;
 	}
-	else if (Peek_Geom(newgeom->Get_Name()) != NULL)
+	else if (Peek_GeomLocal(newgeom->Get_Name()) != NULL)
 	{
 		newgeom->Release_Ref();
 		goto Error;
 	}
 	else
 	{
-		Add_Geom(newgeom);
+		Add_GeomLocal(newgeom);
 		newgeom->Release_Ref();
 	}
 

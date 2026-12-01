@@ -37,6 +37,9 @@ public:
     unsigned long Cur_Chunk_Length();
     unsigned long Read(void *,unsigned long);
 };
+// vertmaterial.cpp owns retail's setters; this private view only inlines them
+// into the parser below, so they carry TU-unique `...Local` spellings: same
+// instructions at every call site, no second COMDAT under retail's names.
 class VertexMaterialClass {
     unsigned char beforeMaterial[8];
     D3DMATERIAL8 *Material;
@@ -48,12 +51,12 @@ class VertexMaterialClass {
 public:
     enum FlagsType { DEPTH_CUE=0,DEPTH_CUE_TO_ALPHA,COPY_SPECULAR_TO_DIFFUSE };
     void Set_Flag(FlagsType flag,bool onoff) { CRCDirty=true; if (onoff) Flags|=(1<<flag); else Flags&=~(1<<flag); }
-    void Set_Ambient(const Vector3 &color) { CRCDirty=true; Material->Ambient.r=color.X; Material->Ambient.g=color.Y; Material->Ambient.b=color.Z; }
-    void Set_Diffuse(const Vector3 &color) { CRCDirty=true; Material->Diffuse.r=color.X; Material->Diffuse.g=color.Y; Material->Diffuse.b=color.Z; }
-    void Set_Specular(const Vector3 &color) { CRCDirty=true; Material->Specular.r=color.X; Material->Specular.g=color.Y; Material->Specular.b=color.Z; }
-    void Set_Emissive(const Vector3 &color) { CRCDirty=true; Material->Emissive.r=color.X; Material->Emissive.g=color.Y; Material->Emissive.b=color.Z; }
-    void Set_Shininess(float shin) { CRCDirty=true; Material->Power=shin; }
-    void Set_Opacity(float o) { CRCDirty=true; Material->Diffuse.a=o; }
+    void Set_AmbientLocal(const Vector3 &color) { CRCDirty=true; Material->Ambient.r=color.X; Material->Ambient.g=color.Y; Material->Ambient.b=color.Z; }
+    void Set_DiffuseLocal(const Vector3 &color) { CRCDirty=true; Material->Diffuse.r=color.X; Material->Diffuse.g=color.Y; Material->Diffuse.b=color.Z; }
+    void Set_SpecularLocal(const Vector3 &color) { CRCDirty=true; Material->Specular.r=color.X; Material->Specular.g=color.Y; Material->Specular.b=color.Z; }
+    void Set_EmissiveLocal(const Vector3 &color) { CRCDirty=true; Material->Emissive.r=color.X; Material->Emissive.g=color.Y; Material->Emissive.b=color.Z; }
+    void Set_ShininessLocal(float shin) { CRCDirty=true; Material->Power=shin; }
+    void Set_OpacityLocal(float o) { CRCDirty=true; Material->Diffuse.a=o; }
     void Set_Name(const char *name) { Name=name; }
     void Init_From_Material3(const W3dMaterial3Struct &);
     void Parse_W3dVertexMaterialStruct(const W3dVertexMaterialStruct &);
@@ -64,19 +67,19 @@ void VertexMaterialClass::Parse_W3dVertexMaterialStruct(const W3dVertexMaterialS
 {
 	Vector3 tmp;
 	Convert_W3d_Color(vmat.Ambient,&tmp);
-	Set_Ambient(tmp);
+	Set_AmbientLocal(tmp);
 	
 	Convert_W3d_Color(vmat.Diffuse,&tmp);
-	Set_Diffuse(tmp);
+	Set_DiffuseLocal(tmp);
 	
 	Convert_W3d_Color(vmat.Specular,&tmp);
-	Set_Specular(tmp);
+	Set_SpecularLocal(tmp);
 
 	Convert_W3d_Color(vmat.Emissive,&tmp);
-	Set_Emissive(tmp);
+	Set_EmissiveLocal(tmp);
 
-	Set_Shininess(vmat.Shininess);
-	Set_Opacity(vmat.Opacity);
+	Set_ShininessLocal(vmat.Shininess);
+	Set_OpacityLocal(vmat.Opacity);
 
 	if (vmat.Attributes & W3DVERTMAT_USE_DEPTH_CUE) {
 		Set_Flag(VertexMaterialClass::DEPTH_CUE,true);
@@ -171,21 +174,21 @@ void VertexMaterialClass::Init_From_Material3(const W3dMaterial3Struct & mat3)
 	modulated_rgb.X = converted_rgb.X * converted_coefficient.X;
 	modulated_rgb.Y = converted_rgb.Y * converted_coefficient.Y;
 	modulated_rgb.Z = converted_rgb.Z * converted_coefficient.Z;
-	Set_Diffuse(modulated_rgb);
+	Set_DiffuseLocal(modulated_rgb);
 
 	Convert_W3d_Color(mat3.SpecularColor,&converted_rgb);
 	Convert_W3d_Color(mat3.SpecularCoefficients,&converted_coefficient);
 	modulated_rgb.X = converted_rgb.X * converted_coefficient.X;
 	modulated_rgb.Y = converted_rgb.Y * converted_coefficient.Y;
 	modulated_rgb.Z = converted_rgb.Z * converted_coefficient.Z;
-	Set_Specular(modulated_rgb);
+	Set_SpecularLocal(modulated_rgb);
 
 	Convert_W3d_Color(mat3.EmissiveCoefficients,&converted_rgb);
-	Set_Emissive(converted_rgb);
+	Set_EmissiveLocal(converted_rgb);
 
 	Convert_W3d_Color(mat3.AmbientCoefficients,&converted_rgb);
-	Set_Ambient(converted_rgb);
+	Set_AmbientLocal(converted_rgb);
 
-	Set_Shininess(mat3.Shininess);
-	Set_Opacity(mat3.Opacity);
+	Set_ShininessLocal(mat3.Shininess);
+	Set_OpacityLocal(mat3.Opacity);
 }
