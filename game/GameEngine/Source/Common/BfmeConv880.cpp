@@ -1,3 +1,17 @@
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeBaseENE@BfmeThingENE@@QAEPAUBfmeSubENE@@XZ=?j_0002cc8c@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCallENA@BfmeThingENA@@QAEXPAX@Z=?j_0004606f@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCallENC@BfmeSubENC@@QAEXPAX@Z=?j_00016414@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCallENG@BfmeGlobENG@@QAEXXZ=?j_0000e0b6@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCallENJ@@YAXPAX0@Z=?j_00004c37@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCmpENF@BfmeSubENF@@QAEHPBD@Z=?j_000405e8@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeGetENK@BfmeObjENK@@QAEPAUBfmeSubENK@@XZ=?j_00046538@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeJoinENLa@@YAPAXPAX0@Z=?j_00023254@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeJoinENLb@@YAPAXPAX0@Z=?j_0003f7ce@@YAXXZ")
 struct BfmeThingENA
 {
 	void bfmeGoENA(void *a, void *b);

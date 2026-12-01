@@ -1,3 +1,9 @@
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:??1BfmeElemN@@QAE@XZ=?j_000295ff@@YAXXZ")
 // Two counted clears: the span is recomputed on every pass, so it is the
 // condition of a for loop, and the unsigned compares make the index unsigned
 // even though the shift that divides the pointer difference is signed.
