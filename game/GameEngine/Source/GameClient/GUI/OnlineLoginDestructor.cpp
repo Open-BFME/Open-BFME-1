@@ -25,6 +25,9 @@ public:
 private:
 	unsigned char m_unmodelled[ 0x38 ];
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_00021fc1@@YAXXZ
+// (game/gen_small/thunks_016.cpp, matched gen-thunk, target 0x00864e20), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeDestroy@BfmeAptGameWindow@@QAEXXZ=?j_00021fc1@@YAXXZ")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/GameWindowManager.h
 class GameWindowManager
