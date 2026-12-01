@@ -36,7 +36,7 @@
 // StringBase<char>::releaseBuffer (0x00887940), not the ??1AsciiString stub.
 inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 
-struct FieldParse;
+#include "../../../Include/Common/FieldParse.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/INI.h
 class INI
@@ -75,10 +75,28 @@ private:
 	char m_unmodelled[ 0x20 ];
 };
 
+extern "C" void __identifier("?ParseLivingWorldCampaignAct@@YAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+
+// Retail's own table at 0x010EC7CC: two 16-byte entries and the all-zero
+// terminator, 48 B.  "Act" recurses into the act block parser, "IsEvilCampaign"
+// sets the bool at record+0x1c.
+const FieldParse LivingWorldCampaign::m_fieldParseTable[] =
+{
+	{ "Act",			__identifier("?ParseLivingWorldCampaignAct@@YAXPAVINI@@PAX1PBX@Z"),	0, 0x0 },
+	{ "IsEvilCampaign",	__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"),		0, 0x1c },
+	{ 0, 0, 0, 0 }
+};
+
 class BfmeLivingWorldCampaignManager
 {
 public:
 	void addCampaign( LivingWorldCampaign *campaign );
+// Nothing defines this name; symbols.csv pins it at 0x003B7030, which is the
+// matched append row ?bfmeAppend@Gen003B7030@@QAEXPBUP6Elem003B7030@@@Z
+// (Common/P6MemberVectorPushBack.cpp, 61 B), the same thiscall-plus-one-pointer
+// shape, so bind the view name onto that body.
+#pragma comment(linker, "/alternatename:?addCampaign@BfmeLivingWorldCampaignManager@@QAEXPAVLivingWorldCampaign@@@Z=?bfmeAppend@Gen003B7030@@QAEXPBUP6Elem003B7030@@@Z")
 };
 
 // The global at 0x012F1024 is EA's
