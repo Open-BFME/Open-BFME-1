@@ -13,6 +13,12 @@ public:
 	virtual ~GameMessageParser();
 };
 
+// symbols.csv pins the public destructor spelling to 0x00623530, where the
+// rowed body is the protected complete destructor ??1GameMessageParser@@MAE@XZ
+// (GameMessageParserDtor.cpp); the scalar-deleting wrapper here only needs
+// that one body, so the two spellings are one address.
+#pragma comment(linker, "/alternatename:??1GameMessageParser@@UAE@XZ=??1GameMessageParser@@MAE@XZ")
+
 void GameMessageParser::forceDeletingDestructor()
 {
 	GameMessageParser value;

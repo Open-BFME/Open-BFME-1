@@ -64,6 +64,11 @@ public:
 
 extern MapCache *TheMapCache;
 
+// symbols.csv pins MapCache::bfmeFind's spelling to 0x000263D7, the rowed
+// five-byte incremental-link thunk ?j_000263d7 (target 0x004773E0) the retail
+// tree lookup is called through; the call site keeps retail's target.
+#pragma comment(linker, "/alternatename:?bfmeFind@MapCache@@QAEPAUMapCacheNode@@ABVAsciiString@@@Z=?j_000263d7@@YAXXZ")
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameInfo.h
 class GameSlot
 {
