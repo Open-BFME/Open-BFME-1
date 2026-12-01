@@ -5,6 +5,11 @@
 // list node and BuddyMessage layouts are the same ones used by the converted
 // BuddyMessage list helpers in this directory.
 
+// symbols.csv pins ?bfmeAllocNode@@YAPAXI@Z to 0x0082E540, the rowed 162-byte
+// STLport node allocator ?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z
+// (WWLib/STL_new_alloc_allocateThunk.cpp) that the node maker calls.
+#pragma comment(linker, "/alternatename:?bfmeAllocNode@@YAPAXI@Z=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")
+
 class GameSpyInfoInterface;
 extern GameSpyInfoInterface *TheGameSpyInfo;
 

@@ -62,6 +62,12 @@ protected:
 	int m_threadPriority;
 };
 
+// The lock-ref constructor is rowed at 0x009DB3B0 under the BFME name, but the
+// body the ledger row carries is emitted as
+// ??0LockClass@MutexClass@@QAE@AAV1@H@Z (WWLib/mutex.cpp), so the consumer
+// binds that spelling at the same address.
+#pragma comment(linker, "/alternatename:??0BFMEAutoLockRef@@QAE@PAVBFMENetworkLock@@I@Z=??0LockClass@MutexClass@@QAE@AAV1@H@Z")
+
 class BFMEAutoLockRef
 {
 public:
