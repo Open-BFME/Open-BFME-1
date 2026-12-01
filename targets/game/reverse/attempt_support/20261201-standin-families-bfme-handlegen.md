@@ -100,3 +100,50 @@ python3 -  # symbols.csv pins ^\?bfme|^\?handle@Gen, no strong/comdat entry in
 
 Pick the TUs where the lane's names are the *only* blockers (they link at once)
 before the ones that are 20 blockers deep.
+
+## Wave-4 measurements: where the alias shape stops working (squad32)
+
+89 stand-ins aliased across 26 units this wave (commits `60e1790182`,
+`ab478e7a30`, `6fb622df07`, `0c957bebf3`, `5410f42659`, `9cfa153adb`,
+`1a713ca6ed`, `510662bae1`).  The units that came out **link-clean** are the
+proof the shape is right: BfmeConv881, 904, 1034, 1051, 1052, 1097, 1962,
+805-range 802/2125, 905, 932, 988, Bfme5CompactAlive.  What is left in the
+others falls into exactly six fences — all of them are *not* naming work:
+
+1. **pin holds no C++ row** (`no C++ row at 0x…`).  Examples:
+   `?bfme{Flush,Done,Release}X{A,C}` (0x14182 / 0x4156 / 0x12E90),
+   `?bfmeStop@BfmeStopF` (0x15E2E), `?bfmeCall934B` (0xBF28),
+   `?bfmeTwo940B` (0x1AFA), the three `?j_*@Glo012F1024Item` member
+   thunks, `_bfmeStrENF`/`_bfmeVft1028A`/`_bfmeGlobalTable12A6918`.
+   The pin is real but `functions.csv` has nothing there — needs a body
+   reconstruction first, then the pin gets a name.
+2. **row fails the alias check** (`row fails the alias check`).  The row at
+   the pin exists but its mangled signature is not respell-compatible:
+   `?bfmeCopyTrivialV46`, `?bfmeDeallocV{46,49,50}`,
+   `?bfmeClearEFG@BfmeThingEFG`, `?bfmeIsReady@BfmeSubEFB`,
+   `?bfmeOneFDD@BfmeOwnFDD`, and every `…QBE?AVBfmeStr*` getter
+   (`?getName@BfmeElementDVB`, `?stringAt0C@…`, `?GetName@User`).  The
+   getters are the AsciiString-return family — squad17's lane.
+3. **duplicate COMDAT copy, not pinned** (`not pinned` /
+   `duplicate …`): `?bfmeGo926A@BfmeThing926A`, `??1Gen_t_009d80b0/20`,
+   `??0BfmeZero1236`, `??1BFMERetailAsciiString` (squad17's eviction lever).
+4. **data**: `?g_bfme*@@3…`, `?bfmeMemCopy@@3P6A…`, `_bfme_memmove_ptr`,
+   `?bfmeStr1004@@3PADA`-style globals.  `plan4.py` refuses these on
+   purpose; they belong to the data-row lane (squad20).
+5. **base-filter virtuals with no pin at all**:
+   `?allow@Rva0025ED50{Object,Root}Filter`, `?getPlayerMask@PartitionFilter`,
+   the eight `?bfmeAptLivingWorldOn*`.  No row, no pin, no alias target —
+   real vtable bodies.
+6. **`?j_*@Class` member thunks** (`?j_0000df76@Glo012F1024Item`): the ILT is
+   spelled with a class qualification, so it is not the plain `?j_<addr>@@YA…`
+   the alias grammar expects; the unqualified spelling does not exist in the
+   ledger.  Needs the thunk to be *defined* under the qualified name.
+
+Enumeration recipe that produced this wave (all under `build/lane/`, all
+re-creatable in a minute): `lane_refs.json` (unit -> pinned-lane-name count),
+`todo{8,9,10}.txt` candidate lists, `run10.sh` (16-unit link_check sweep into
+`build/lane/fresh/`), `plan4.py` (name list -> Judge-validated alias map),
+`apply6.py` (map + fresh link_check output -> pragma block per TU),
+`after*.sh` (before/after link_check into `build/lane/fresh_after/`).
+**Always `setsid nohup … &`** — the in-sandbox process API is not usable here,
+and a link_check left running makes the pre-push verification cache abort.
