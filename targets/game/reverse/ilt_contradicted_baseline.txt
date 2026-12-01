@@ -4545,7 +4545,6 @@ functions	0x00681AF0	?getPingsRecieved@Network@@UAEHXZ
 functions	0x00681BA0	?setSawCRCMismatch@Network@@UAEXXZ
 functions	0x00681C40	?getIncomingPacketsPerSecond@Network@@UAEMXZ
 functions	0x00681D70	?getSlotAverageFPS@Network@@UAEHH@Z
-functions	0x006822A0	?AllCommandsReady@Network@@QAE_NI@Z
 functions	0x00682320	?createTheNetwork@@YAXXZ
 functions	0x006827A0	?processDestroyPlayerCommand@Network@@IAEXPAVNetDestroyPlayerCommandMsg@@@Z
 functions	0x006828D0	?GetCommandsFromCommandList@Network@@IAEXXZ

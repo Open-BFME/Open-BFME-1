@@ -27,7 +27,9 @@ public:
 
 class Network
 {
-public:
+private:
+	// Private: retail mangles this row ?AllCommandsReady@Network@@AAE_NI@Z
+	// (ILT slot 20212 CONTRADICTS both @@QAE and @@IAE at p=1.76e-03).
 	Bool AllCommandsReady(UnsignedInt frame);
 
 private:

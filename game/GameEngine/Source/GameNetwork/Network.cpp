@@ -106,7 +106,10 @@ public:
 protected:
 	void GetCommandsFromCommandList(void);
 	void SendCommandsToConnectionManager(void);
+private:
+	// Private: retail mangles this row ?AllCommandsReady@Network@@AAE_NI@Z.
 	Bool AllCommandsReady(UnsignedInt frame);
+protected:
 	void RelayCommandsToCommandList(UnsignedInt frame);
 	Bool isTransferCommand(GameMessage *msg);
 	Bool processCommand(GameMessage *msg);
