@@ -61,6 +61,11 @@ class Rva003B7650Owner
 {
 public:
 	void addMoveCamera( Rva003B7650Record *record );
+// Nothing defines this name; the body sits at 0x003B1A30, and the REL32 this
+// caller reaches is the five-byte ILT ?j_00001564@@YAXXZ (gen_small/gthunks_000,
+// matched gen-thunk, target 0x003B1A30) that symbols.csv pins at 0x00001564, so
+// bind the name there.
+#pragma comment(linker, "/alternatename:?addMoveCamera@Rva003B7650Owner@@QAEXPAVRva003B7650Record@@@Z=?j_00001564@@YAXXZ")
 };
 
 // ?ParseMoveCameraBlock@@YAXPAVINI@@PAX1PBX@Z

@@ -52,6 +52,11 @@ class Rva003B7BA0Owner
 {
 public:
 	void append( Rva003B7BA0Record *record );
+// Nothing defines this name; the body sits at 0x003B1850, and the REL32 this
+// caller reaches is the five-byte ILT ?j_0003847e@@YAXXZ (gen_small/gthunks_062,
+// matched gen-thunk, target 0x003B1850) that symbols.csv pins at 0x0003847E, so
+// bind the name there.
+#pragma comment(linker, "/alternatename:?append@Rva003B7BA0Owner@@QAEXPAVRva003B7BA0Record@@@Z=?j_0003847e@@YAXXZ")
 };
 
 // ?ParseEnableRegion@@YAXPAVINI@@PAX1PBX@Z
