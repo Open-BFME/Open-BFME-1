@@ -136,7 +136,11 @@ protected:
     ScriptCounter *bfmeCounter(AsciiString name);
     bool evaluateCounter(Condition *condition);
     bool evaluateFlag(Condition *condition);
-    __forceinline bool evaluateTimer(Condition *condition)
+    // TU-scoped stand-in: retail's ?evaluateTimer@ScriptEngine@@IAE_NPAVCondition@@@Z
+    // is the 73 B body rowed in ScriptEngine.cpp, so this private view must not
+    // emit a second COMDAT under that name. Renaming it (and its only call site
+    // below) leaves every inlined instruction untouched.
+    __forceinline bool evaluateTimerLocal(Condition *condition)
     {
         ScriptCounter *counter = bfmeCounter(
             condition->getParameter(0)->m_string);
@@ -159,7 +163,7 @@ protected:
         case Condition::CONDITION_TRUE:
             return true;
         case Condition::TIMER_EXPIRED:
-            return evaluateTimer(condition);
+            return evaluateTimerLocal(condition);
         }
     }
 
