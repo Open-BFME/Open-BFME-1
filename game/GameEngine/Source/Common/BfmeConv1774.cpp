@@ -14,6 +14,9 @@ public:
 
 	int m_bfmeDataCN;
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_0000871a@@YAXXZ
+// (game/gen_small/thunks_003.cpp, matched gen-thunk, target 0x00502610), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeCloseCN@BfmeInnerCN@@QAEXPAX@Z=?j_0000871a@@YAXXZ")
 
 class BfmeBaseVE
 {
