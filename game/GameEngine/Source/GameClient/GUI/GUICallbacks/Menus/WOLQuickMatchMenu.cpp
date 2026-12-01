@@ -183,7 +183,9 @@ static Bool isInInit = FALSE;
 static const Image *selectedImage = NULL;
 static const Image *unselectedImage = NULL;
 
-static bool isPopulatingLadderBox = false;
+// Retail 0x012F3F34 is an external byte: PopupHostGameSystem.cpp reads it
+// through `extern bool isPopulatingLadderBox`, which cannot see a TU-local one.
+bool isPopulatingLadderBox = false;
 static Int maxPingEntries = 0;
 static Int maxPoints= 100;
 static Int minPoints = 0;
