@@ -7,7 +7,7 @@
 // AIFollowPathAsTeamState::computePath (0x001795F0) both call it through the
 // ILT at 0x00029375, which symbols.csv already pins as computeQuickPath and
 // which jumps here. The body is the Zero Hour computeQuickPath
-// (AIUpdate.cpp) with destroyPath inlined, plus a BFME tail: the new path
+// (AIUpdate.cpp) with destroyPathLocal inlined, plus a BFME tail: the new path
 // gets a second optimize pass along the unit's facing
 // (Path::bfmeOptimizeDir, the same pass Pathfinder::buildActualPath runs),
 // and one more AI virtual (slot 117) runs after the timestamp.
@@ -301,7 +301,10 @@ public:
 	Object *getObject( void ) const { return m_object; }
 	Bool computeQuickPath( const Coord3D *destination );
 
-	void destroyPath( void )
+		// AIUpdateInterface::destroyPath is rowed in AIUpdate.cpp; this private view
+	// only needs the same body inlined at its one call site, so it keeps a
+	// TU-unique spelling (identical instructions, no second COMDAT).
+	void destroyPathLocal( void )
 	{
 		if (m_path)
 			m_path->deleteInstance();
@@ -350,7 +353,7 @@ Bool AIUpdateInterface::computeQuickPath( const Coord3D *destination )
 		}
 	}
 	// destroy previous path
-	destroyPath();
+	destroyPathLocal();
 	if (obj->isKindOf(KINDOF_AIRCRAFT) && !obj->isKindOf(KINDOF_PROJECTILE)) {
 		m_path = TheAI->pathfinder()->getAircraftPath(getObject(), destination);
 	} else {

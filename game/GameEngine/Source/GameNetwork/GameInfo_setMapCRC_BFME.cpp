@@ -70,7 +70,9 @@ class GameSlot
 public:
 	virtual void reset();
 
-	void setMapAvailability(bool hasMap)
+		// GameSlot::setMapAvailability is a rowed body elsewhere; this private view
+	// only needs it inlined into setMapCRC, so it keeps a TU-unique spelling.
+	void setMapAvailabilityLocal(bool hasMap)
 	{
 		if (m_state == 5)
 			m_hasMap = hasMap;
@@ -126,15 +128,15 @@ void GameInfo::setMapCRC(unsigned int mapCRC)
 		MapCacheNode *it = cache->bfmeFind(lowerMap);
 		if (it == cache->m_head)
 		{
-			getSlot(getLocalSlotNum())->setMapAvailability(false);
+			getSlot(getLocalSlotNum())->setMapAvailabilityLocal(false);
 		}
 		else if (m_mapCRC != it->m_CRC)
 		{
-			getSlot(getLocalSlotNum())->setMapAvailability(false);
+			getSlot(getLocalSlotNum())->setMapAvailabilityLocal(false);
 		}
 		else
 		{
-			getSlot(getLocalSlotNum())->setMapAvailability(true);
+			getSlot(getLocalSlotNum())->setMapAvailabilityLocal(true);
 		}
 	}
 }
@@ -153,15 +155,15 @@ void GameInfo::setMapSize(unsigned int mapSize)
 		MapCacheNode *it = cache->bfmeFind(lowerMap);
 		if (it == cache->m_head)
 		{
-			getSlot(getLocalSlotNum())->setMapAvailability(false);
+			getSlot(getLocalSlotNum())->setMapAvailabilityLocal(false);
 		}
 		else if (m_mapCRC != it->m_CRC)
 		{
-			getSlot(getLocalSlotNum())->setMapAvailability(false);
+			getSlot(getLocalSlotNum())->setMapAvailabilityLocal(false);
 		}
 		else
 		{
-			getSlot(getLocalSlotNum())->setMapAvailability(true);
+			getSlot(getLocalSlotNum())->setMapAvailabilityLocal(true);
 		}
 	}
 }

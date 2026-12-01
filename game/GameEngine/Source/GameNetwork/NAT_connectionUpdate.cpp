@@ -109,7 +109,7 @@ protected:
     void processManglerResponse(unsigned short);
 public:
     // Definition visible because retail inlines the separately matched body.
-    int getSlotPort(int slot) { return slotList[slot] ? slotList[slot]->getPort() : 0; }
+    int getSlotPortLocal(int slot) { return slotList[slot] ? slotList[slot]->getPort() : 0; }
 protected:
     void *vptr;
     Transport *transport;
@@ -145,7 +145,7 @@ NATConnectionState NAT::connectionUpdate() {
             // Retail retains these format/translation lifetimes before the actual
             // notification call, even though neither local string is consumed here.
             AsciiString options;
-            int port=getSlotPort(connectionNodes[localNodeNumber].slotIndex);
+            int port=getSlotPortLocal(connectionNodes[localNodeNumber].slotIndex);
             options.format(AsciiString("PORT%d %d %08X"),localNodeNumber,(unsigned short)port,localIP);
             AsciiString hostName;
             hostName.translate(targetSlot->getName());
@@ -211,7 +211,7 @@ NATConnectionState NAT::connectionUpdate() {
             if (timeGetTime()>=manglerRetryTime) {
                 ++manglerRetries;
                 if (manglerRetries>m_maxAllowedManglerRetries) {
-                    sendMangledPortNumberToTarget(getSlotPort(connectionNodes[localNodeNumber].slotIndex),targetSlot);
+                    sendMangledPortNumberToTarget(getSlotPortLocal(connectionNodes[localNodeNumber].slotIndex),targetSlot);
                     setConnectionState(localNodeNumber,NATCONNECTIONSTATE_WAITINGFORRESPONSE);
                 } else {
                     if (TheFirewallHelper)TheFirewallHelper->sendToManglerFromPort(manglerAddress,spareSocketPort,packetID,false);

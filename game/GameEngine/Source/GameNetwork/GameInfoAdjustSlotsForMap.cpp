@@ -31,7 +31,7 @@ enum { MAX_SLOTS = 8 };
 
 
 
-// setState at 0061F210 copies IP and the complete port/padding word to +30/+34.
+// setStateLocal at 0061F210 copies IP and the complete port/padding word to +30/+34.
 struct GameSlotConnectInfo {
   GameSlotConnectInfo() : m_ip(0), m_port(0) {}
   unsigned int m_ip;
@@ -55,16 +55,21 @@ public:
 extern GameTextInterface *TheGameText;
 // Scoped BFME layout: the older GameInfo reference shim places IP/NAT
 // incorrectly.
+// GameSlot's own bodies live in GameSlot.cpp / GameInfo.cpp (reset 0x0061F1xx,
+// isAI, isOccupied, getSlot@GameInfo, setState); this scoped view only needs
+// them inlined into adjustSlotsForMap, so they carry TU-unique spellings: same
+// instructions and the same vtable slot order, but no second COMDAT under
+// retail's mangled names.
 class GameSlot {
 public:
   GameSlot();
   GameSlot(const GameSlot &);
   // Implicit destruction releases both native string members without re-seating
   // the vptr.
-  virtual void reset();
-  void setState(SlotState state, UnicodeString name,
+  virtual void resetLocal();
+  void setStateLocal(SlotState state, UnicodeString name,
                 const GameSlotConnectInfo *connectInfo) {
-    if (!(isAI() && (state == SLOT_EASY_AI || state == SLOT_MED_AI ||
+    if (!(isAILocal() && (state == SLOT_EASY_AI || state == SLOT_MED_AI ||
                      state == SLOT_BRUTAL_AI))) {
       m_color = -1;
       m_startPos = -1;
@@ -72,7 +77,7 @@ public:
       m_teamNumber = -1;
     }
     if (state == SLOT_PLAYER) {
-      reset();
+      resetLocal();
       m_state = state;
       m_name = name;
     } else {
@@ -99,8 +104,8 @@ public:
     }
     m_connectInfo = *connectInfo;
   }
-  bool isOccupied() const { return m_state == SLOT_PLAYER || isAI(); }
-  bool isAI() const {
+  bool isOccupiedLocal() const { return m_state == SLOT_PLAYER || isAILocal(); }
+  bool isAILocal() const {
     return m_state == SLOT_EASY_AI || m_state == SLOT_MED_AI ||
            m_state == SLOT_BRUTAL_AI;
   }
@@ -119,8 +124,9 @@ private:
 };
 typedef char GameSlotSizeCheck[sizeof(GameSlot) == 0x44 ? 1 : -1];
 
-inline GameSlot::GameSlot() { reset(); }
-inline void GameSlot::reset() {
+inline GameSlot::GameSlot() { resetLocal(); }
+// ?resetLocal@GameSlot@@UAEXXZ present-unmatched
+inline void GameSlot::resetLocal() {
   m_state = SLOT_CLOSED;
   m_isAccepted = false;
   m_hasMap = true;
@@ -153,9 +159,9 @@ class GameInfo {
 public:
   virtual void adjustSlotsForMap();
   void setSlot(int, GameSlot);
-  // This always-false bounds condition is present in the original getSlot
+  // This always-false bounds condition is present in the original getSlotLocal
   // helper.
-  GameSlot *getSlot(int i) {
+  GameSlot *getSlotLocal(int i) {
     if (m_slots == 0)
       return 0;
     if (i < 0 && i >= 8)
@@ -177,28 +183,28 @@ void GameInfo::adjustSlotsForMap() {
     Int numPlayerSlots = 0;
 
     for (Int i = 0; i < MAX_SLOTS; ++i) {
-      GameSlot *tempSlot = getSlot(i);
-      if (tempSlot->isOccupied())
+      GameSlot *tempSlot = getSlotLocal(i);
+      if (tempSlot->isOccupiedLocal())
         ++numPlayerSlots;
     }
 
     for (i = 0; i < MAX_SLOTS; ++i) {
-      GameSlot *slot = getSlot(i);
+      GameSlot *slot = getSlotLocal(i);
       if (numPlayers > numPlayerSlots) {
-        if (!(slot->isOccupied())) {
+        if (!(slot->isOccupiedLocal())) {
           GameSlot newSlot;
           GameSlotConnectInfo connectInfo;
           connectInfo.m_port = 0;
-          newSlot.setState(SLOT_OPEN, UnicodeString::TheEmptyString, &connectInfo);
+          newSlot.setStateLocal(SLOT_OPEN, UnicodeString::TheEmptyString, &connectInfo);
           setSlot(i, newSlot);
           ++numPlayerSlots;
         }
       } else {
-        if (!(slot->isOccupied())) {
+        if (!(slot->isOccupiedLocal())) {
           GameSlot newSlot;
           GameSlotConnectInfo connectInfo;
           connectInfo.m_port = 0;
-          newSlot.setState(SLOT_CLOSED, UnicodeString::TheEmptyString, &connectInfo);
+          newSlot.setStateLocal(SLOT_CLOSED, UnicodeString::TheEmptyString, &connectInfo);
           setSlot(i, newSlot);
         }
       }
