@@ -18,6 +18,9 @@ class Gen_006A6AF0
 public:
 	void bfmePrep(int first, int third);
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_000299a1@@YAXXZ
+// (game/gen_small/thunks_019.cpp, matched gen-thunk, target 0x00a9f5d0), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmePrep@Gen_006A6AF0@@QAEXHH@Z=?j_000299a1@@YAXXZ")
 
 class Rva006A57D0Owner
 {

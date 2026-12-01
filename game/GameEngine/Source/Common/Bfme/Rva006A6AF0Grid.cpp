@@ -23,6 +23,9 @@ private:
 	BfmeCellAF0 m_bfmeCells[6];
 	int m_bfmeMap[1];
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_000299a1@@YAXXZ
+// (game/gen_small/thunks_019.cpp, matched gen-thunk, target 0x00a9f5d0), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmePrep@Gen_006A6AF0@@QAEXHH@Z=?j_000299a1@@YAXXZ")
 
 void Gen_006A6AF0::bfmeGo(int a, int b, int c)
 {
