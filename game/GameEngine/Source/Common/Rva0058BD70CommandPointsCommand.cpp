@@ -1,6 +1,13 @@
 // cl: /DNDEBUG /MD /EHsc
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:?bfmeDo977B@BfmeMgr977@@QAEXHPAX@Z=?j_0003bccd@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFind977B@BfmeMgr977@@QAEPAXPAVBfmeB977@@@Z=?j_0003b59d@@YAXXZ")
 //
 // Fuzzy twin (r0.895) of BfmeConv977.cpp's bfmeUpdateMaxPowerCommand
 // (retail 0x0058C050, "NonCommand_MaxEvenstarPower"/"NonCommand_MaxRingPower"):

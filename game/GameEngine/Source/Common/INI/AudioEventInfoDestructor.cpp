@@ -1,6 +1,12 @@
 // cl: /DNDEBUG /MD /EHsc
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+// The stand-in callee has no body of its own: the ledger pins the name to the
+// address its call was byte-matched against, so the call must reach the body
+// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
+// stub where the address holds one, which is the spelling retail's REL32
+// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#pragma comment(linker, "/alternatename:??1Gen00018E5DMember@@QAE@XZ=?j_00018e5d@@YAXXZ")
 // Identity: the unique DefaultSoundEffect parser at 0xB1030 calls the audio
 // factory through vtable slot +0x110, reaches 0x6AE710, and assigns this
 // 0x98-byte family through ILT 0x3C6D7 -> 0xB0F00. Its INI table at
