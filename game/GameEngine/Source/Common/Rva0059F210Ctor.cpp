@@ -6,6 +6,9 @@ public:
 	BfmeAttackNuggetBase();
 	virtual void handle();
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_0001b522@@YAXXZ
+// (game/gen_small/thunks_012.cpp, matched gen-thunk, target 0x00889210), so bind it there.
+#pragma comment(linker, "/alternatename:??0BfmeAttackNuggetBase@@QAE@XZ=?j_0001b522@@YAXXZ")
 
 class Rva0059F210 : public BfmeAttackNuggetBase
 {
