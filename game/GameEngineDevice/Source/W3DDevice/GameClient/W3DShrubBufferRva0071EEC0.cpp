@@ -34,7 +34,7 @@ class ScriptEngine
 		return *(const BreezeInfo *)((char *)this + 0x17604);
 	}
 };
-class BfmeScriptEngineFreezeExtra
+class Rva00336EF0ByteField
 {
   public:
 	unsigned char get() const;
@@ -346,7 +346,7 @@ void W3DShrubBuffer::rva0071EEC0(CameraClass *camera, RefMultiListIterator<Rende
 	if (!isTerrainPass || !localGlobalData()->flag18)
 		return;
 	const BreezeInfo &info = TheScriptEngine->getBreezeInfo();
-	bool pause = ((BfmeScriptEngineFreezeExtra *)TheScriptEngine)->get() || TheScriptEngine->isDebugFrozen();
+	bool pause = ((Rva00336EF0ByteField *)TheScriptEngine)->get() || TheScriptEngine->isDebugFrozen();
 	if (TheGameLogic && ((BfmeGameLogicPause *)TheGameLogic)->isGamePaused())
 		pause = true;
 	if (!pause && info.version != swayVersion)

@@ -35,7 +35,7 @@ public:
     return *(const BreezeInfo *)((char *)this + 0x17604);
   }
 };
-class BfmeScriptEngineFreezeExtra {
+class Rva00336EF0ByteField {
 public:
   unsigned char get() const;
 };
@@ -425,7 +425,7 @@ void W3DTreeBuffer::drawTrees(CameraClass *camera,
     return;
   flag391c = false;
   const BreezeInfo &info = TheScriptEngine->getBreezeInfo();
-  bool pause = ((BfmeScriptEngineFreezeExtra *)TheScriptEngine)->get() ||
+  bool pause = ((Rva00336EF0ByteField *)TheScriptEngine)->get() ||
                TheScriptEngine->isDebugFrozen();
   if (TheGameLogic &&
       ((BfmeGameLogicPause *)TheGameLogic)->isGamePaused())

@@ -527,21 +527,17 @@ struct BfmeViewThunk
 // BFME's ScriptEngine carries one extra Bool freeze predicate the ZH reference
 // header doesn't declare, read through a real out-of-line call (not inlined --
 // retail's call site is a genuine `call`, not a folded field load) at
-// this+0x17624. The body is already landed as Rva00336EF0ByteField::get()
+// this+0x17624. The body is landed as Rva00336EF0ByteField::get()
 // (game/GameEngine/Source/Common/DispByteFieldGetters.cpp, RVA 0x00336EF0:
-// mov al,[ecx+0x17624]; ret), but THIS caller's retail bytes route through the
-// incremental-link ILT stub at RVA 0x00027318 rather than that real address
-// (the same shape as the ScriptEngine isTimeFrozenDebug/isTimeFrozenScript
-// calls just above, both pinned at their own ILT addresses). Give this
-// accessor a distinct TU-local name pinned straight at that ILT RVA
-// (targets/game/reverse/symbols.csv) instead of reusing the real symbol, whose matched
-// functions.csv row points at the out-of-line body address instead.
-class BfmeScriptEngineFreezeExtra
+// mov al,[ecx+0x17624]; ret). Retail's call lands on the incremental-link thunk
+// at RVA 0x00027318, whose own ledger row is ?j_00027318@@YAXXZ; the byte gate
+// follows that thunk to the body, so the caller spells the body's row name
+// directly (measured: this row still matches with the row name, and the TU no
+// longer imports a name nothing defines).
+class Rva00336EF0ByteField
 {
 public:
 	unsigned char get() const;
-	char m_lead[0x17624];
-	unsigned char m_value;
 };
 
 // isTimeFrozenDebug@ScriptEngine and isTimeFrozenScript@ScriptEngine are real
@@ -575,7 +571,7 @@ void W3DTankDraw::doDrawModule(const Matrix3D* transformMtx)
 	if (seDebug->isTimeFrozenDebugIlt()
 		|| reinterpret_cast<BfmeScriptEngineScriptFreezeIlt *>(seDebug)->isTimeFrozenScriptIlt())
 		return;
-	if (reinterpret_cast<const BfmeScriptEngineFreezeExtra *>(TheScriptEngine)->get())
+	if (reinterpret_cast<const Rva00336EF0ByteField *>(TheScriptEngine)->get())
 		return;
 	if (getRenderObject()==NULL) return;
 	if (getRenderObject() != m_prevRenderObj) {

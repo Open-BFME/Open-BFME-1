@@ -55,7 +55,7 @@ class GameEngine { public: char head[0x34]; int field34; };
 extern GameEngine *TheGameEngine;
 class ScriptEngine { public: bool isTimeFrozenDebug(); bool _bfme_isClientFrameFrozen(); bool isFrozen() { return isTimeFrozenDebug() || _bfme_isClientFrameFrozen(); } };
 extern ScriptEngine *TheScriptEngine;
-class BfmeScriptEngineFreezeExtra { public: unsigned char get() const; };
+class Rva00336EF0ByteField { public: unsigned char get() const; };
 class View { public:
 virtual void slot00();
 virtual void slot04();
@@ -241,7 +241,7 @@ void W3DTruckDraw::doDrawModule(const Matrix3D* transformMtx)
 
     if(TheTacticalView->isTimeFrozen() && !TheTacticalView->isCameraMovementFinished()) return;
     if(TheScriptEngine->isFrozen()) return;
-    if(((BfmeScriptEngineFreezeExtra *)TheScriptEngine)->get()) return;
+    if(((Rva00336EF0ByteField *)TheScriptEngine)->get()) return;
 
 
 
