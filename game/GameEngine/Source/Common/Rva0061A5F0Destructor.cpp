@@ -108,3 +108,8 @@ private:
 Rva0061A5F0::~Rva0061A5F0()
 {
 }
+
+// Nothing defines ??1AttributeModifierAuraUpdateModuleDataMemberB@@QAE@XZ; its pin 0x00026AB2 is the matched five-byte
+// ILT ?j_00026ab2@@YAXXZ (game/gen_small/thunks_018.cpp), so bind the declaration
+// there instead of giving it a body retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1AttributeModifierAuraUpdateModuleDataMemberB@@QAE@XZ=?j_00026ab2@@YAXXZ")

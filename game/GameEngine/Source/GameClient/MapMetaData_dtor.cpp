@@ -106,3 +106,8 @@ private:
 MapMetaData::~MapMetaData()
 {
 }
+
+// Nothing defines ??1Rva00078460Elem@@QAE@XZ; its pin 0x0001F951 is the matched five-byte
+// ILT ?j_0001f951@@YAXXZ (game/gen_small/gthunks_034.cpp), so bind the declaration
+// there instead of giving it a body retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1Rva00078460Elem@@QAE@XZ=?j_0001f951@@YAXXZ")

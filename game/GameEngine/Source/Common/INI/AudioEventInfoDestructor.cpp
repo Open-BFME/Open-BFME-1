@@ -210,3 +210,8 @@ AudioEventInfo::~AudioEventInfo()
 		localAudio()->notify( this );
 	}
 }
+
+// Nothing defines ??1Gen00018E5DMember@@QAE@XZ; its pin 0x00018E5D is the matched five-byte
+// ILT ?j_00018e5d@@YAXXZ (game/gen_small/thunks_011.cpp), so bind the declaration
+// there instead of giving it a body retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1Gen00018E5DMember@@QAE@XZ=?j_00018e5d@@YAXXZ")

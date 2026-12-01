@@ -61,3 +61,8 @@ TerrainType::TerrainType( void )
 	m_restrictConstruction = false;
 	m_next = 0;
 }
+
+// Nothing defines ??1BfmeOtherX@@QAE@XZ; its pin 0x00024D8E is the matched five-byte
+// ILT ?j_00024d8e@@YAXXZ (game/gen_small/thunks_017.cpp), so bind the declaration
+// there instead of giving it a body retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1BfmeOtherX@@QAE@XZ=?j_00024d8e@@YAXXZ")

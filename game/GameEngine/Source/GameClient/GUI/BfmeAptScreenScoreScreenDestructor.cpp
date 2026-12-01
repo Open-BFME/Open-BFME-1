@@ -128,3 +128,8 @@ BfmeAptScreenScoreScreen::~BfmeAptScreenScoreScreen()
 
 	TheScoreScreen = 0;
 }
+
+// Nothing defines ??1ScoreRowVector@@QAE@XZ; its pin 0x00045E8F is the matched five-byte
+// ILT ?j_00045e8f@@YAXXZ (game/gen_small/thunks_033.cpp), so bind the declaration
+// there instead of giving it a body retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1ScoreRowVector@@QAE@XZ=?j_00045e8f@@YAXXZ")

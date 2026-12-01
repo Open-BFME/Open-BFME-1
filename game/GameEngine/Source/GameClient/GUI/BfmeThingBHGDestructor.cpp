@@ -99,3 +99,8 @@ BfmeThingBHG::~BfmeThingBHG()
 		reinterpret_cast<Rva012F49B4Thing * &>(g_rva012F49B4MainMenu) = 0;
 	}
 }
+
+// Nothing defines ??1Rva00690B40Owner@@QAE@XZ; its pin 0x00013B56 is the matched five-byte
+// ILT ?j_00013b56@@YAXXZ (game/gen_small/thunks_009.cpp), so bind the declaration
+// there instead of giving it a body retail keeps elsewhere.
+#pragma comment(linker, "/alternatename:??1Rva00690B40Owner@@QAE@XZ=?j_00013b56@@YAXXZ")
