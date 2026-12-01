@@ -1,5 +1,12 @@
 // cl: /DNDEBUG /MD /GX
 
+// ConnectionManager::disconnectPlayer has no reconstructed body: retail calls
+// it through the five-byte incremental-link thunk at 0x00028D5D (?j_00028d5d,
+// which symbols.csv pins the name to exactly, target 0x00666300). Binding the
+// referenced name to the pinned thunk reproduces retail's call target without
+// inventing a body.
+#pragma comment(linker, "/alternatename:?disconnectPlayer@ConnectionManager@@QAE?AW4PlayerLeaveCode@@H@Z=?j_00028d5d@@YAXXZ")
+
 enum PlayerLeaveCode
 {
 	PLAYER_LEAVE_CODE_CLIENT
