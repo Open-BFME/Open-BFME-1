@@ -13,7 +13,7 @@ class CameraClass { protected: void Update_Frustum() const; public: void *Get_Fr
 class BFMERopeDrawable { public: const Coord3D *getPosition() const; };
 class Object { char gap[0x38]; public: Coord3D m_position; };
 class ScriptEngine { public: bool isTimeFrozenDebug(); bool _bfme_isClientFrameFrozen(); bool frozen() { return isTimeFrozenDebug() || _bfme_isClientFrameFrozen(); } };
-class BfmeScriptEngineFreezeExtra { public: unsigned char get() const; };
+class Rva00336EF0ByteField { public: unsigned char get() const; };
 extern ScriptEngine *TheScriptEngine;
 class Rva0045A000 { public: float sample(float,float); char data[0x1c]; };
 class PolygonTrigger { public: bool bfmeContainsPointAt0018FA20(Coord3D&) const; };
@@ -584,7 +584,7 @@ void W3DView::update()
                 } else { curpos.x+=dx*FollowFactor007446A0; curpos.y+=dy*FollowFactor007446A0; }
             }
             if(!(TheScriptEngine->frozen()) &&
-                !reinterpret_cast<BfmeScriptEngineFreezeExtra*>(TheScriptEngine)->get() && !TheGameLogic->isGamePausedLocal())
+                !reinterpret_cast<Rva00336EF0ByteField*>(TheScriptEngine)->get() && !TheGameLogic->isGamePausedLocal())
                 m_previousLookAtPosition=*reinterpret_cast<Coord2D*>(&m_pos);
             m_pos=curpos;
             if(m_snapImmediate) m_snapImmediate=false;
