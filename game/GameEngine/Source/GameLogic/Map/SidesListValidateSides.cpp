@@ -1,20 +1,21 @@
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// stlport
 // ?validateSides@SidesList@@QAE_NXZ
-// partial score=0.9989 date=2026-11-10
-// ?validateSides@SidesList@@QAE_NXZ
-// partial date=2026-11-10 (1810/1810, 2 non-reloc bytes; from 0.997 bank)
-// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // Retail ?validateSides@SidesList@@QAE_NXZ at 0x0019C920, 1810 bytes.
 //
 // Port of Zero Hour SidesList::validateSides with BFME's storage: the fixed
 // 0x18-byte side records at +0x2C (count at +0x28, Dict at record +4, as in
 // SidesListAddPlayerByTemplate.cpp) and the indexed team pool at +0x630,
-// whose 0x10-byte nodes start at +0x63C (next/prev shorts, Dict at +0xC),
-// with the live count at +0x648 and the free-list head at +0x64A.  BFME finds
+// whose 0x10-byte nodes live in an STLport vector at +0x63C (next/prev
+// shorts, Dict at +0xC; the same three-pointer vector as the matched append
+// body Rva0019BA40TeamRecAppend.cpp), with the live count at +0x648 and the
+// free-list head at +0x64A.  BFME finds
 // a player's default team by the "owner/name" key built by 0x00195FC0 and
 // looked up by 0x0019B780, and walks the pool's linked list where Zero Hour
 // indexed an array.  Every callee is an existing ledger or pinned identity.
 
 #include "ascii_string.h"
+#include <vector>
 
 typedef bool Bool;
 typedef int Int;
@@ -115,7 +116,7 @@ public:
 	void setTeamOwnerAndName(const Int &index, const AsciiString &owner, const AsciiString &name)
 	{
 		((Rva0019BC00Owner *)this)->prepare(index);
-		Rva0019C520TeamNode *nodes = m_nodes;
+		Rva0019C520TeamNode *nodes = m_nodes.begin();
 		Dict *d = &nodes[index].m_dict;
 		d->setAsciiString(TheKey_teamOwner.key(), owner);
 		d->setAsciiString(TheKey_teamName.key(), name);
@@ -127,9 +128,9 @@ public:
 		((Rva0019BC00Owner *)this)->prepare(index);
 		Rva0019C520TeamNode &node = m_nodes[index];
 		node.m_dict.clear();
-		Rva0019C520TeamNode *nodes = m_nodes;
+		Rva0019C520TeamNode *nodes = m_nodes.begin();
 		nodes[node.m_next].m_prev = node.m_prev;
-		Rva0019C520TeamNode *other = m_nodes;
+		Rva0019C520TeamNode *other = m_nodes.begin();
 		other[node.m_prev].m_next = node.m_next;
 		--m_count;
 		node.m_next = m_freeHead;
@@ -140,9 +141,7 @@ public:
 	Rva0019C520TeamNode *node(Int index) { return &m_nodes[index]; }
 
 	unsigned char m_tree[0xC];
-	Rva0019C520TeamNode *m_nodes;
-	int m_word10;
-	int m_word14;
+	_STL::vector<Rva0019C520TeamNode> m_nodes;
 	short m_count;
 	short m_freeHead;
 };
@@ -261,7 +260,7 @@ Bool SidesList::validateSides()
 validate_team_names:
 	for (Int t = m_teamrec.firstTeam(); t != 0; )
 	{
-		Rva0019C520TeamNode *nodes = m_teamrec.m_nodes;
+		Rva0019C520TeamNode *nodes = m_teamrec.m_nodes.begin();
 		Int offset = t * sizeof(Rva0019C520TeamNode);
 		Int next = *(short *)((char *)nodes + offset);
 		Dict *tdict = (Dict *)((char *)nodes + offset + 0xc);
