@@ -1,7 +1,6 @@
-// ?onContaining@TransportContain@@UAEXPAVObject@@_N@Z
-// partial score=0.9977 date=2026-09-28
-// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Include
 // stlport
+// ?onContaining@TransportContain@@UAEXPAVObject@@_N@Z
 //
 // BFME TransportContain::onContaining, retail 0x0022DD10 (865 bytes).
 //
@@ -10,24 +9,30 @@
 // retail body is the ContainModuleInterface secondary view: module data is at
 // this-0x1c and the owning Object is at this-0x18.  This TU keeps that BFME
 // view local; the vendored Zero Hour TransportContain layout is not used.
+//
+// Codegen note: the grab weapon is passed as the plain module-data member
+// (INI key GrabWeapon, FieldParse entry VA 0x010AD940, offset 0x200) and the
+// position as getObject()->getPosition() inside the argument list, as the
+// pinned BFME 2 donor TransportContainOnContaining.cpp (e2e99959) writes it.
+// A copied template (inline accessor or local) or a position local leaves
+// the scratch-register rotation one step off, which put the list allocator
+// temporary at +0x25F in EAX instead of retail's EDX.
 
-#define _STLP_USE_NEWALLOC 1
+// (no _STLP_USE_NEWALLOC: retail list<Object*> COMDATs allocate through __node_alloc)
 #define _STLP_NO_EXCEPTIONS 1
 #include <list>
 #include <bitset>
+#include "Lib/Coord3D.h"
 
 typedef int Int;
 typedef unsigned int UnsignedInt;
 typedef bool Bool;
 
 class Object;
-void j_0000e68d();
+// Retail destroys the passenger list through ILT 0x0000E68D (0x000CEBD0,
+// owned by OpenContain.cpp).
 namespace _STL {
-template<> inline _List_base<Object*,allocator<Object*> >::~_List_base() {
- typedef _List_base<Object*,allocator<Object*> > Base;
- union { void (*raw)(); void (Base::*member)(); } call;
- call.raw=&j_0000e68d; (this->*call.member)();
-}
+template<> _List_base<Object*,allocator<Object*> >::~_List_base();
 }
 class Player;
 
@@ -37,17 +42,19 @@ enum KindOfType
 	KINDOF_BFME_6C = 0x6c
 };
 
-void j_0003f288(); void j_00046a1f();
 class Drawable
 {
+	friend class TransportContain;
 public:
-	void applyPendingModelConditionFlags(Bool pending);
-	void bfmeDelayA(Int frames) { union {void (*raw)(); void(Drawable::*member)(int);} c; c.raw=&j_0003f288; (this->*c.member)(frames); }
-	void bfmeDelayB(Int frames) { union {void (*raw)(); void(Drawable::*member)(int);} c; c.raw=&j_00046a1f; (this->*c.member)(frames); }
+	void bfmeDelayA(Int frames);	// ILT 0x0003F288 -> 0x00410D30
+	void bfmeDelayB(Int frames);	// ILT 0x00046A1F -> 0x00410D80
+private:
+	void applyPendingModelConditionFlags(Bool pending);	// ILT 0x0002D439 -> 0x0041AA90
 };
 
 template<int N> class BitFlags {public: _STL::bitset<N> bits;};
-extern const BitFlags<116> KINDOFMASK_NONE;
+// One KINDOFMASK_NONE, defined by Common/System/KindOf.cpp (six dwords).
+extern const BitFlags<192> KINDOFMASK_NONE;
 class Thing
 {
 public:
@@ -65,7 +72,6 @@ public:
 	Bool isKindOfMulti(const BitFlags<116>&,const BitFlags<116>&) const;
 };
 
-void j_000348ec();
 enum ObjectStatusTypes { STATUS_003B=0x3b };
 enum DisabledType { DISABLED_HELD=3 };
 enum Relationship { RELATIONSHIP_ENEMY=2 };
@@ -97,8 +103,9 @@ public:
 	void *unidentified_001BFE20() const;
 	void setStatusBit(Int mode, bool value);
  void clearStatus(ObjectStatusTypes);
-	void clearCondition(Int mode) { union {void (*raw)();void(Object::*member)(int);} c;c.raw=&j_000348ec;(this->*c.member)(mode); }
+	void clearCondition(Int mode);	// ILT 0x000348EC -> 0x001C9A10
 	Relationship getRelationship(const Object *other) const;
+	const Coord3D *getPosition() const { return (const Coord3D*)((const char*)this+0x38); }
 };
 
 // Object::unidentified_001BFE20 is the existing address-derived accessor at
@@ -172,16 +179,19 @@ public:
 	virtual void fill(_STL::list<Object *> *objects) = 0; // vtable +0xf0
 };
 
-void j_0001da34();
 class Rva2225E0Filter
 {
 public:
-	Bool accepts(Object *object, Player *player) { union {void (*raw)(); bool(Rva2225E0Filter::*member)(Object*,Player*);} c;c.raw=&j_0001da34;return (this->*c.member)(object,player); }
+	// The retail 72-byte owner is in Rva003A04A0FilterAccepts.cpp (ILT 0x0001DA34).
+	Bool accepts(Object *object, Player *player);
 };
 
+class WeaponTemplate;
 class TransportContainModuleData
 {
 public:
+	char m_unmodelled000[0x200];
+	const WeaponTemplate *m_grabWeapon;	// +0x200 INI GrabWeapon
 	Thing::KindOfMaskType *kindOfMask180() const
 	{
 		return reinterpret_cast<Thing::KindOfMaskType *>(
@@ -231,7 +241,6 @@ public:
 	}
 };
 
-struct Coord3D;
 class WeaponTemplate;
 class WeaponStore
 {
@@ -239,7 +248,7 @@ public:
 	void createAndFireTempWeapon(const WeaponTemplate*, const Object*, const Coord3D*);
 };
 
-extern "C" WeaponStore *g_bfmeRegistryAS;
+extern WeaponStore *TheWeaponStore;
 
 class OpenContain
 {
@@ -388,8 +397,8 @@ if(!containSlot40()) { unsigned flags=((unsigned*)&rider->m_modelConditionFlags)
 		riderDrawable->applyPendingModelConditionFlags(false);
 	}
 
-	if(data->kindOfMask180()->any() && reinterpret_cast<Thing*>(rider)->isKindOfMulti((const BitFlags<116>&)*data->kindOfMask180(),KINDOFMASK_NONE)) owner->clearCondition(4);
-	else if(data->kindOfMask198()->any() && reinterpret_cast<Thing*>(rider)->isKindOfMulti((const BitFlags<116>&)*data->kindOfMask198(),KINDOFMASK_NONE)) owner->clearCondition(5);
+	if(data->kindOfMask180()->any() && reinterpret_cast<Thing*>(rider)->isKindOfMulti((const BitFlags<116>&)*data->kindOfMask180(),(const BitFlags<116>&)KINDOFMASK_NONE)) owner->clearCondition(4);
+	else if(data->kindOfMask198()->any() && reinterpret_cast<Thing*>(rider)->isKindOfMulti((const BitFlags<116>&)*data->kindOfMask198(),(const BitFlags<116>&)KINDOFMASK_NONE)) owner->clearCondition(5);
 
 	containSlot54(rider);
 	containSlot22(rider, false);
@@ -401,7 +410,7 @@ if(!containSlot40()) { unsigned flags=((unsigned*)&rider->m_modelConditionFlags)
 			if (!data->keepStatus())
 				rider->setStatusBit(0x3b, true);
 
-			Object* source=getObject(); const Coord3D* position=(const Coord3D*)((char*)source+0x38); g_bfmeRegistryAS->createAndFireTempWeapon((const WeaponTemplate*)data->createList(),source,position);
+			TheWeaponStore->createAndFireTempWeapon(data->m_grabWeapon, getObject(), getObject()->getPosition());
 			if (!data->keepStatus())
 				rider->clearStatus((ObjectStatusTypes)0x3b);
 		}
