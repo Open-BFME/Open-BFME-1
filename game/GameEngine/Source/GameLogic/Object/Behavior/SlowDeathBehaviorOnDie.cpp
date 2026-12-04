@@ -1,7 +1,6 @@
-// ?onDie@SlowDeathBehavior@@UAEXPBVDamageInfo@@@Z
-// partial score=0.9952 date=2026-10-30
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
+// ?onDie@SlowDeathBehavior@@UAEXPBVDamageInfo@@@Z
 //
 // SlowDeathBehavior::onDie (retail 0x0020A150, 842 B).  Clean C++ conversion
 // of the former __emit lift in
@@ -46,7 +45,21 @@ public:
 	}
 	Overridable *m_nextOverride;
 };
-class ThingTemplate : public Overridable {};
+// m_keepSelectableWhenDead is the INI "KeepSelectableWhenDead" Bool at +0x4CA
+// (ThingTemplate.cpp field table; same view in
+// ObjectAttemptHealingFromSoleBenefactor.cpp).  onDie reads it through a
+// by-value inline accessor: an open-coded field read or a reference accessor
+// gives the same test bytes but reverses the two end-of-storage reloads at
+// the loop-2 exit join (+0x1AF).  The accessor's own out-of-line copy,
+// `mov al,[ecx+0x4CA] / ret`, is byte-identical to retail 0x000C3EC0, the only
+// such body in the image, reached only through an uncalled ILT thunk.
+class ThingTemplate : public Overridable
+{
+public:
+	Bool getKeepSelectableWhenDeadRva000C3EC0() const { return m_keepSelectableWhenDead; }
+	char pad08[0x4ca - 0x08];
+	Bool m_keepSelectableWhenDead;	// +0x4CA
+};
 
 class AIUpdateInterface
 {
@@ -162,7 +175,7 @@ void SlowDeathBehavior::onDie( const DamageInfo *damageInfo )
 	TheGameLogic->deselectObject(getObject(), 0xffff, true);
 
 	Object *obj = getObject();
-	if (obj->getTemplate() && !at<Bool>(obj->getTemplate(), 0x4ca))
+	if (obj->getTemplate() && !obj->getTemplate()->getKeepSelectableWhenDeadRva000C3EC0())
 		obj->setSelectable(false);
 
 	Int total = 0;
