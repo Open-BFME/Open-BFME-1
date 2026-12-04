@@ -1,8 +1,8 @@
 {
   "total": 9702173,
   "census": {
-    "date": "2026-12-03 05:21",
-    "commit": "a06cbb3153",
+    "date": "2026-12-04 06:22",
+    "commit": "5963fd88e7",
     "objects": "23002",
     "unresolved": "87649",
     "alias": "60429",
@@ -28,16 +28,16 @@
     "linked_bytes_prev_rule": "3452701",
     "linked_authored_prev_rule": "3181503"
   },
-  "declared_names": 490622,
-  "readable_names": 346064,
+  "declared_names": 490896,
+  "readable_names": 346303,
   "linked": 3345509,
   "linked_authored": 3074311,
   "linked_game_code": 8496907,
-  "authored": 6426749,
+  "authored": 6432609,
   "vendored": 307665,
   "generated": 1151462,
   "library": 897601,
-  "updated_at": "2026-12-03T16:02:28.772547+00:00",
-  "message_id": "1578078980857135188",
-  "run_id": "47145574548"
+  "updated_at": "2026-12-04T21:35:40.971091+00:00",
+  "message_id": "1578525222577901750",
+  "run_id": "47429951680"
 }
