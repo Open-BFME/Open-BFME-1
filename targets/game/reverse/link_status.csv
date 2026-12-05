@@ -14101,6 +14101,7 @@ game/GameEngine/Source/GameLogic/Map/SidesListFindSkirmishSideInfo.cpp,no,3,0,1,
 game/GameEngine/Source/GameLogic/Map/SidesListReset.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListSlotDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListValidateAllyEnemyList.cpp,no,1,1,6,0,3,0,0
+game/GameEngine/Source/GameLogic/Map/SidesListValidateSides.cpp,no,3,0,2,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListWriteTeams.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesList_isPlayerDefaultTeam_Thunk.cpp,no,0,0,1,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesList_rva0019BE80.cpp,yes,0,0,0,0,0,0,0
@@ -14495,17 +14496,17 @@ game/GameEngine/Source/GameLogic/Object/Behavior/SlaveWatcherBehaviorDestructors
 game/GameEngine/Source/GameLogic/Object/Behavior/SlaveWatcherBehaviorFactories.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlaveWatcherBehaviorModuleDataConstructor.cpp,no,0,0,4,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlaveWatcherBehavior_update.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior.cpp,no,3,3,13,0,17,0,0
+game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior.cpp,no,3,4,13,0,17,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehaviorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehaviorDestructor.cpp,no,0,0,2,0,4,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehaviorIsDieApplicable.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehaviorModuleDataDestructorThunk.cpp,no,0,1,5,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehaviorModuleData_ctor_Thunk.cpp,no,10,1,3,0,1,0,0
+game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehaviorOnDie.cpp,no,0,2,2,0,2,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehaviorUpdate.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior_beginSlowDeath.cpp,no,0,1,0,0,2,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior_ctor_Thunk.cpp,no,7,1,7,0,7,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior_doPhaseStuff_Thunk.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior_onDie_Thunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior_parseDeathFlags.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior_parseSound.cpp,no,0,0,3,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/SpawnBehavior.cpp,no,4,1,9,0,6,0,0
@@ -14770,7 +14771,7 @@ game/GameEngine/Source/GameLogic/Object/Contain/HealContainDeletingDestructor.cp
 game/GameEngine/Source/GameLogic/Object/Contain/HealContainDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HealContainDoHeal.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HealContainIsHealContain.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/Object/Contain/HelixContain.cpp,no,11,1,16,0,12,0,0
+game/GameEngine/Source/GameLogic/Object/Contain/HelixContain.cpp,no,10,1,16,0,12,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/FormationFlags0023C310.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/FormationRefresh0023FA80.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/GroupEntry002432C0.cpp,yes,0,0,0,0,0,0,0
@@ -14886,7 +14887,7 @@ game/GameEngine/Source/GameLogic/Object/Contain/OpenContainStringMap.cpp,no,0,0,
 game/GameEngine/Source/GameLogic/Object/Contain/OpenContainUpdate.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/OpenContainXfer.cpp,no,0,0,0,0,5,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/OpenContain_onContaining.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/Object/Contain/RiderChangeContain.cpp,no,8,3,6,0,3,0,0
+game/GameEngine/Source/GameLogic/Object/Contain/RiderChangeContain.cpp,no,7,3,6,0,3,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/RiderChangeContainCtorThunk.cpp,no,11,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/RiderChangeContainDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/RiderChangeContainDestructor.cpp,no,0,0,0,0,1,0,0
@@ -15007,6 +15008,7 @@ game/GameEngine/Source/GameLogic/Object/Contain/TransportContainModuleDataCtorTh
 game/GameEngine/Source/GameLogic/Object/Contain/TransportContainModuleDataDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/TransportContainModuleDataDestructorThunk.cpp,no,0,2,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/TransportContainOnCapture.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/Object/Contain/TransportContainOnContaining.cpp,no,2,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/TransportContainOnRemoving.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/TransportContainParseBoneSpecificConditionState.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/TransportContainUpdate.cpp,yes,0,0,0,0,0,0,0
@@ -17685,6 +17687,7 @@ game/GameEngine/Source/GameLogic/System/GameLogicRva00383440.cpp,yes,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicRva0066AF40.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicSendObjectCreated.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicSetControlBarOverride.cpp,no,2,1,1,0,1,0,0
+game/GameEngine/Source/GameLogic/System/GameLogicSidePopulation00392D00.cpp,no,3,0,5,0,1,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicValidateBeaconPosition.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/GameLogic_bfmeSwapObjectIDs.cpp,no,0,0,5,0,0,0,0
 game/GameEngine/Source/GameLogic/System/GameLogic_findTOCEntryByName.cpp,no,0,1,1,0,1,0,0
