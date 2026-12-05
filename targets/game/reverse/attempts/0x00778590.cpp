@@ -1,35 +1,55 @@
-// ?d_00778590@@YAXXZ
-// partial score=0.0 date=2026-10-15
+// ?rva00778590@W3DModelDraw@@QAE_NPBURva00778590State@@_NPAURva00778590Template@@@Z
+// partial score=0.5115 date=2026-12-05
+// cl: /Ibuild/wf/0x00778590/incS0b /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
-// BANKED DRAFT of retail 0x00778590 (3986 B, thiscall, 3 args, ret 0xC, returns
-// Bool): W3DModelDraw vtable slot 61 (+0xF4) shared by six W3DModelDraw-family
-// tables (wave20 verdict).  Not byte-true; probe shape 0.944, ours 3971 B.
-// Every name here except W3DModelDraw is an address-derived or shim name; the
-// method spelling is unproven.  Structure decoded from all 1119 retail insns:
-//  * EH states 0..0x15 reproduce in order: modelName(0), rebuild temps(1 +
-//    flags), resolve temps(2,3), special-model path(4..9), random-texture
-//    path(0xA..0xC), time-of-day path(0xD..0x13), bone-name temp(0x14),
-//    anim name(0x15).
+//
+// Open-BFME: W3DModelDraw model-state body, retail 0x00778590, 3986 bytes.
+//
+// OWNER. W3DModelDraw vtable slot 61 (+0xF4), shared by the six W3DModelDraw
+// family tables (0x01122EA8, 0x01123390, 0x01123D38, 0x011256D0, 0x01125AB0,
+// 0x011265B0); the only family override is W3DHordeModelDraw at 0x00755F70.
+// Callers: 0x0076E8F1, 0x0076BD02 (rva00769720, through ILT 0x00009129),
+// 0x0075C36A. The body reads m_moduleData at +0x04 and m_drawable at +0x08
+// of the draw-module base, m_renderObject at +0x34 (witnessed layout).
+// No surviving name proves the method spelling; the address token stands.
+//
+// Split TU in the W3DModelDrawAttachableSubModels.cpp pattern: the local
+// W3DModelDraw view is private to this translation unit. No virtual member is
+// DEFINED here, so no W3DModelDraw vtable COMDAT is emitted from this TU.
+// turretNamesDiffer is copied from W3DModelDraw.cpp (matched static at
+// 0x0075C240) because retail calls it with a compiler-private ABI.
+//
+// Donor guide: BFME 2 4be77618
+// Code/Libraries/Source/WWVegas/WWLib/setModelStateRva000C4E23Farm.cpp,
+// W3DScriptedModelDraw::setModelState (3-arg, 3553 B matched, EH exact):
+// the same flow; member offsets, RenderObj slots, the FXBN bone prefix and
+// the special-model path are BFME 1's own.
+//
+// Ported from the banked draft targets/game/reverse/attempts/0x00778590.cpp
+// (probe shape 0.944, 3971 B). Banked verdicts carried forward:
+//  * Structure decoded from all 1119 retail insns; EH states 0..0x15
+//    reproduce in order: modelName(0), rebuild temps(1 + flags), resolve
+//    temps(2,3), special-model path(4..9), random-texture path(0xA..0xC),
+//    time-of-day path(0xD..0x13), bone-name temp(0x14), anim name(0x15).
 //  * md+0x78 element stride is 20 (0x66666667 sar 3), not 0x28; md+0x6C is
 //    0x2C; md+0x84 is one 0x2C record (copy ctor 0x754D00, dtor 0x753E80,
 //    default ctor 0x754590, operator= 0x755610) whose first STLport string
 //    must be non-empty for the drawable+0x264&0x200000 path.
-//  * turretNamesDiffer is called with a compiler-private ABI (ecx/eax); this
-//    draft copies the static so it compiles that way, so the real body must
-//    live in W3DModelDraw.cpp next to the matched static at 0x0075C240.
-// Known residues:
-//  * Retail sets no EH state before the AsciiString compare (0x0005FEB0):
-//    declaring that compare throw() reproduces flags=3 with one state exactly,
-//    but flips the function's zero register from ebp to ebx (shape 0.767), so
-//    this bank keeps the throwing declaration.  Retail keeps arg3 in ebx from
-//    +0xA9 to the no-rebuild validate call at +0xF07, which ours never does.
-//  * Retail spills the drawable to the dead flags slot [esp+0x14]; the
-//    special-model path calls the out-of-line STLport string dtor (0x41642D)
-//    while the time-of-day and bone paths inline it.
-//  * Ledger callee names (Rva00774AA0Owner::method, Gen_007622C0::method,
-//    Gen_00762380::method, the AnimSet push_back pin for vector<string>) must
-//    replace the shim names before any link; their ABIs are in the decls below.
+//  * Known residues:
+//    - Retail sets no EH state before the AsciiString compare (0x0005FEB0):
+//      declaring that compare throw() reproduces flags=3 with one state
+//      exactly, but flips the function's zero register from ebp to ebx
+//      (shape 0.767), so this keeps the throwing declaration.
+//    - Retail keeps arg3 in ebx from +0xA9 to the no-rebuild validate call
+//      at +0xF07; retail spills the drawable to the dead flags slot
+//      [esp+0x14]; the special-model path calls the out-of-line STLport
+//      string dtor (0x41642D) while the time-of-day and bone paths inline it.
+//    - Ledger callee names (Rva00774AA0Owner::method, Gen_007622C0::method,
+//      Gen_00762380::method, the AnimSet push_back pin for vector<string>)
+//      must replace the shim names before any link; their ABIs are in the
+//      decls below.
+//
+// Mangled symbol: ?rva00778590@W3DModelDraw@@QAE_NPBURva00778590State@@_NPAURva00778590Template@@@Z
 #include "string_base.h"
 #include "ascii_string.h"
 #include <string>
@@ -220,7 +240,7 @@ class Shadow
 {
 public:
 	void bfmeSetABK(int color);
-	bool isEither() const;
+	__declspec(noinline) bool isEither() const { return m_state == 0x400 || m_state == 0x800; }
 	void setOpacity(int value);
 	void setOpacityFade(int a, int b, int c, int d, int e, int f, int g, int h);
 	char m_pad0[4];
@@ -228,6 +248,8 @@ public:
 	bool m_5;
 	char m_pad6[0x30 - 6];
 	bool m_30;
+	char m_pad31[3];
+	int m_state;                                        // +0x34
 };
 
 class W3DShadowManager
@@ -251,7 +273,12 @@ extern Rva00778590WritableGlobalData *TheWritableGlobalData;
 class Overridable
 {
 public:
-	const Overridable *getFinalOverride() const;
+	const Overridable *getFinalOverride() const
+	{
+		if (m_nextOverride)
+			return m_nextOverride->getFinalOverride();
+		return this;
+	}
 	int m_0;
 	Overridable *m_nextOverride;
 };
@@ -288,6 +315,12 @@ public:
 	void setName(const AsciiString &name);
 	bool isDrawableEffectivelyHidden() const;
 	const Rva00778590ThingTemplate *getTemplate() const;
+	const struct Rva00778590Template *getTemplateRec() const
+	{
+		if (!m_template)
+			return 0;
+		return (const struct Rva00778590Template *)m_template->getFinalOverride();
+	}
 	char m_pad0[4];
 	Overridable *m_template;                            // +0x04
 	char m_pad8[0xA8 - 8];
@@ -405,14 +438,29 @@ static bool turretNamesDiffer(const Rva00778590State *a, const Rva00778590State 
 	return false;
 }
 
-struct Rva00778590NoThrowString
+template <>
+inline int StringBase<char>::compare(const char *str, int len) const
 {
-	int compare(const AsciiString &that) const;
-};
+    const int myLen = m_data ? m_data->length : 0;
+    const char *data = m_data ? &m_data->data[0] : "";
+    int result = memcmp(data, str, myLen < len ? myLen : len);
+    if (result == 0) {
+        result = myLen - len;
+    }
+    return result;
+}
+
+template <>
+inline __declspec(noinline) int StringBase<char>::compare(const StringBase<char> &str) const
+{
+    const int len = str.m_data ? str.m_data->length : 0;
+    const char *data = str.m_data ? &str.m_data->data[0] : "";
+    return compare(data, len);
+}
 
 static inline bool rva00778590NamesDiffer(const AsciiString &a, const AsciiString &b)
 {
-	return reinterpret_cast<const Rva00778590NoThrowString &>(a).compare(b) != 0;
+	return static_cast<const StringBase<char> &>(a).compare(static_cast<const StringBase<char> &>(b)) != 0;
 }
 extern void _Gen_0075FB90(const Rva00778590State *state, Rva00778590Template *rec, Rva00778590RenderObj *robj);
 extern Rva00778590RenderObj *Create_Render_Obj(const char *name, float scale, int color);
@@ -457,10 +505,10 @@ public:
 
 };
 
-static inline bool rva00778590IsEmpty(const AsciiString &s)
+template <>
+inline bool StringBase<char>::isEmpty() const
 {
-	const unsigned short *const *data = (const unsigned short *const *)&s;
-	return *data == 0 || (*data)[2] == 0;
+    return m_data == 0 || m_data->length == 0;
 }
 
 class Rva00778590DrawModule
@@ -527,6 +575,7 @@ public:
 	virtual void slot0E8();
 	virtual void slot0EC();
 	virtual void slot0F0();
+	Drawable *getDrawable() const { return m_drawable; }
 	W3DModelDrawModuleData *m_moduleData;
 	Drawable *m_drawable;
 };
@@ -579,7 +628,7 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 	if (newState == 0)
 		return false;
 
-	m_drawable->setName(newState->m_3C);
+	getDrawable()->setName(newState->m_3C);
 	bool changed = m_A0 != m_A4;
 	m_A0 = m_A4;
 	if (m_curState != 0 && m_curState == newState && !changed && !force)
@@ -616,7 +665,7 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 		int timeOfDayCount = m_moduleData->m_timeOfDayModels.size();
 		m_38 = "";
 
-		if (rva00778590IsEmpty(newState->getModelName(draw->m_timeOfDay)))
+		if ((newState->getModelName(draw->m_timeOfDay)).isEmpty())
 		{
 			m_renderObject = 0;
 		}
@@ -627,8 +676,8 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 			_STL::vector<_STL::string> none;
 			Rva00778590Rec rec(m_moduleData->m_specialModel);
 			m_38 = rec.m_name.c_str();
-			names.push_back(_STL::string(rec.m_name.c_str()));
-			subNames.push_back(_STL::string(rec.m_subName.c_str()));
+			names.push_back(rec.m_name.c_str());
+			subNames.push_back(rec.m_subName.c_str());
 			m_renderObject = Rva009016A0CreateRenderObject(modelName.str(), draw->getScale(), m_hexColor, &none, &names, &subNames, rec.m_28);
 		}
 		else if (randomTextureCount != 0)
@@ -648,8 +697,8 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 				Rva00778590Rec cur(*it);
 				if (TheWritableGlobalData->m_timeOfDay == cur.m_timeOfDay)
 				{
-					rec = cur;
 					found = true;
+					rec = cur;
 					break;
 				}
 			}
@@ -657,8 +706,8 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 			_STL::vector<_STL::string> subNames;
 			_STL::vector<_STL::string> none;
 			m_38 = rec.m_name.c_str();
-			names.push_back(_STL::string(rec.m_name.c_str()));
-			subNames.push_back(_STL::string(rec.m_subName.c_str()));
+			names.push_back(rec.m_name.c_str());
+			subNames.push_back(rec.m_subName.c_str());
 			if (found)
 				m_renderObject = Rva009016A0CreateRenderObject(modelName.str(), draw->getScale(), m_hexColor, &none, &names, &subNames, rec.m_28);
 			else
@@ -688,23 +737,15 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 		}
 
 		rva00769720();
-		draw = m_drawable;
 		newState->validate(m_renderObject, draw->getScale(), &m_moduleData->m_bones, tmplRec, draw->m_timeOfDay);
 		rebuildWeaponRecoilInfo(tmplRec);
 
-		Rva00778590Template *thingTmpl = 0;
-		if (draw->m_template != 0)
-		{
-			const Overridable *t = draw->m_template;
-			if (t->m_nextOverride != 0)
-				t = t->getFinalOverride();
-			thingTmpl = (Rva00778590Template *)t;
-			if (thingTmpl != 0 && m_renderObject != 0 && ((thingTmpl->m_kindBits & 0x100) || (thingTmpl->m_kindBits & 0x400)))
-				m_renderObject->slot1C0(1);
-		}
+		const Rva00778590Template *thingTmpl = draw->getTemplateRec();
+		if (thingTmpl != 0 && m_renderObject != 0 && ((thingTmpl->m_kindBits & 0x100) || (thingTmpl->m_kindBits & 0x400)))
+			m_renderObject->slot1C0(1);
 
 		if (m_renderObject != 0 && TheWritableGlobalData->m_220 && m_trackRenderObject == 0 && g_Rva012F9D98 != 0
-			&& !rva00778590IsEmpty(m_moduleData->m_trackTexture))
+			&& !m_moduleData->m_trackTexture.isEmpty())
 		{
 			m_trackRenderObject = g_Rva012F9D98->bindTrack(m_renderObject, 10.0f, m_moduleData->m_trackTexture.str(),
 				m_moduleData->m_track44.str(), m_moduleData->m_track48.str());
