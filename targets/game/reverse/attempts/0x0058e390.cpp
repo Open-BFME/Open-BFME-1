@@ -1,7 +1,5 @@
 // ?rva0058E390@Rva00592640Owner@@QAEXPBURva0058E390Point@@0II@Z
-// partial score=0.9923 date=2026-11-07
-// ?rva0058E390@Rva00592640Owner@@QAEXPBURva0058E390Point@@0II@Z
-// partial wf-retry 2026-11-07: 14 non-reloc diffs (bank was 34); see handoff.md
+// partial score=0.9934 date=2026-12-05
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Include
 #include "unicode_string.h"
 inline UnicodeString::UnicodeString(const UnicodeString &s)
@@ -24,9 +22,6 @@ struct Rva0058E390Point
 class BfmeVec2EV
 {
 public:
-    BfmeVec2EV() {}
-    BfmeVec2EV(const BfmeVec2EV &v) : m_bfmeXEV(v.m_bfmeXEV), m_bfmeYEV(v.m_bfmeYEV) {}
-    BfmeVec2EV &operator=(const BfmeVec2EV &v) { m_bfmeXEV=v.m_bfmeXEV; m_bfmeYEV=v.m_bfmeYEV; return *this; }
     float m_bfmeXEV, m_bfmeYEV;
 };
 struct Rva00579160Manager
@@ -71,7 +66,7 @@ public:
 	BfmeCellEV *m_bfmeSecondEV;
 };
 
-__declspec(noinline) void BfmeHostEV::bfmeExtentsEV(BfmeVec2EV *a, BfmeVec2EV *b, BfmeVec2EV *out)
+inline __declspec(noinline) void BfmeHostEV::bfmeExtentsEV(BfmeVec2EV *a, BfmeVec2EV *b, BfmeVec2EV *out)
 {
 	const float *k = rva00579160TheManagerView()->bfmeScaleEV();
 
@@ -102,8 +97,32 @@ __declspec(noinline) void BfmeHostEV::bfmeExtentsEV(BfmeVec2EV *a, BfmeVec2EV *b
 }
 
 class Rva00589040Vec2 { public: float m_x, m_y; };
-void Rva00589040Draw(int, float, float, const Rva00589040Vec2*, const Rva00589040Vec2*);
 
+class Display
+{
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
+    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void begin(); virtual void s45(); virtual void s46(); virtual void s47();
+    virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51(); virtual void s52();
+    virtual void line(int tag, float x1, float y1, float x2, float y2, int color, int width);
+    virtual void s54(); virtual void end();
+};
+extern Display *TheDisplay;
+inline __declspec(noinline) void Rva00589040Draw(int tag, float bx, float by, const Rva00589040Vec2 *v1, const Rva00589040Vec2 *v2)
+{
+    bx += (v1->m_x - v2->m_x) * 0.5f;
+    by += (v1->m_y - v2->m_y) * 0.5f;
+    float ey = by + v2->m_y;
+    float ex = bx + v2->m_x;
+    Display *display = TheDisplay;
+    TheDisplay->begin();
+    display->line(tag, bx, by, ex, ey, -1, 2);
+    display->end();
+}
 // DisplayString view retains the BFME-only virtual slots.
 class Rva0058E390DisplayString
 {
@@ -138,7 +157,6 @@ public:
     BfmeCellEV *m_at28, *m_at2C;
 };
 
-// ?rva0058E390@Rva00592640Owner@@QAEXPBURva0058E390Point@@0II@Z present-unmatched
 void Rva00592640Owner::rva0058E390(const Rva0058E390Point *pos, const Rva0058E390Point *size, unsigned int, unsigned int)
 {
     if (m_at02 && m_unreconstructed_04 < 0)
@@ -157,15 +175,15 @@ void Rva00592640Owner::rva0058E390(const Rva0058E390Point *pos, const Rva0058E39
     ((BfmeHostEV*)this)->bfmeExtentsEV(&first, &second, &largest);
     UnicodeString text1(m_memberC->at04);
     int image1 = (int)m_at28;
-    BfmeVec2EV imageSize1 = first;
+    BfmeVec2EV imageSize1; imageSize1.m_bfmeXEV = first.m_bfmeXEV; imageSize1.m_bfmeYEV = first.m_bfmeYEV;
     UnicodeString text2(m_memberC->at08);
     int image2 = (int)m_at2C;
-    first = second;
+    BfmeVec2EV imageSize2 = second;
     if (text1.isEmpty() && !text2.isEmpty())
     {
         ((StringBase<unsigned short>*)&text1)->swap(*(StringBase<unsigned short>*)&text2);
         image1 = image2;
-        imageSize1 = first;
+        imageSize1.m_bfmeXEV = imageSize2.m_bfmeXEV; imageSize1.m_bfmeYEV = imageSize2.m_bfmeYEV;
     }
     float y = pos->y;
     int width, height;
@@ -245,7 +263,7 @@ void Rva00592640Owner::rva0058E390(const Rva0058E390Point *pos, const Rva0058E39
         rowHeight = largest.m_bfmeYEV > h3 ? largest.m_bfmeYEV : h3;
         x = pos->x;
         if (center) { float totalWidth = w3+largest.m_bfmeXEV; x += (size->x-totalWidth)*0.5f; }
-        ((DrawImage)Rva00589040Draw)(image2, Rva0058E390Point(x, (rowHeight-largest.m_bfmeYEV)*0.5f+y), &largest, &first);
+        ((DrawImage)Rva00589040Draw)(image2, Rva0058E390Point(x, (rowHeight-largest.m_bfmeYEV)*0.5f+y), &largest, &imageSize2);
         {
             int ix = fast_float2long_round((float)floor(largest.m_bfmeXEV+x+0.5f));
             int iy = fast_float2long_round((float)floor((rowHeight-h3+1.0f)*0.5f+y));
