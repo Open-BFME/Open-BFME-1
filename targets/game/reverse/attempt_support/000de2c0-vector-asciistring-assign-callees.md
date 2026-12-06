@@ -57,3 +57,35 @@ Prior verdicts on this row attributed the failure to "three unpinned helper call
 wrong `_M_clear`/`_Destroy`"; the new information here is that the *body already
 exists* in `Rva000DE460RecordAssignment.cpp`, so landing this lift is a pin/identity
 repair, not a reconstruction.
+
+## Correction after trying it (same session)
+
+Adding those four candidates to `symbols.csv` **does** make the row verify — `add_match`
+reported `Functions: OK 3/3 matched` and recorded `landed` — but the commit cannot ship:
+`pin_consistency.py --check` refuses the second `_M_clear` candidate with
+
+```
+?_M_clear@?$vector@VAsciiString...: divergent-bodies: size=81; first divergence at +0x13;
+class0=0x000630B0 | class1=0x007578F0
+0x000630B0<-0x0003588C owned-by:?_M_clear@?$vector@UGen_t_000630b0_p4cd...
+0x007578F0<-0x0001C9B8 owned-by:?_M_clear@?$vector@UGen_t_007578f0_p4cd...
+```
+
+So retail really has two distinct clear bodies that both call
+`??1BFMERetailAsciiString@@QAE@XZ` with a 4-byte stride (0x000630B0 is 40 bytes and
+continues into the deallocate; 0x007578F0 is 30), and the ledger currently spells both
+with `Gen_t_*_p4cd` placeholders. One name cannot own both, and the existing
+0x0001C9B8 pin is load-bearing for the many matched TUs that use
+`vector<AsciiString>`, so it cannot simply be moved.
+
+The identity decision the next agent needs: which AsciiString-like element type owns
+0x000630B0 and which owns 0x007578F0. Caller evidence is the way in — the 33-byte
+record assignment at 0x000DE460 and the other `_M_clear` callers reach 0x0001C9B8,
+while retail's `vector<AsciiString>::operator=` (0x000DE2C0) reaches 0x0003588C ->
+0x000630B0. Two element types with the same destructor (for example a
+`vector<AsciiString>` in a TU compiled under a different allocator macro) would
+explain it. Once the two names are separated, add the four candidates above (no
+`route=` note: `pin_consistency` rejects a route= whose target the ledger names
+differently, and it wants the 0x000630B0 row to carry the AsciiString name itself),
+rerun `add_match.py --replace-existing`, delete
+`AsciiStringVectorAssignmentThunk.cpp`, and `tools/hatch_counters.py --update`.
