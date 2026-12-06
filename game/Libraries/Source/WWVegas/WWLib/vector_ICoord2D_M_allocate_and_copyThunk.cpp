@@ -6,6 +6,20 @@
 
 namespace _STL
 {
+// The node allocator's pool entry points are private STLport members
+// (_STL::__node_alloc<true, 0>::_M_allocate at 0x0082E540); this TU-local
+// helper reaches them under their real names.
+template <bool __threads, int __inst> class __node_alloc;
+static void *vectorSmallAllocate(unsigned int bytes);
+template <bool __threads, int __inst>
+class __node_alloc
+{
+	friend void *vectorSmallAllocate(unsigned int);
+	static void *__cdecl _M_allocate(unsigned int __n);
+};
+static inline void *vectorLargeAllocate(unsigned int bytes) { return ::operator new(bytes); }
+static inline void *vectorSmallAllocate(unsigned int bytes) { return __node_alloc<true, 0>::_M_allocate(bytes); }
+
 template <class T>
 class allocator
 {
@@ -21,107 +35,38 @@ protected:
 
 template <class T, class A>
 template <class Iter>
-__declspec(naked) T *vector<T, A>::_M_allocate_and_copy(unsigned int, Iter, Iter)
+T *vector<T, A>::_M_allocate_and_copy(unsigned int n, Iter first, Iter last)
 {
-	__asm {
-		__emit 0x8b
-		__emit 0x44
-		__emit 0x24
-		__emit 0x04
-		__emit 0x85
-		__emit 0xc0
-		__emit 0x74
-		__emit 0x1f
-		__emit 0xc1
-		__emit 0xe0
-		__emit 0x03
-		__emit 0x3d
-		__emit 0x80
-		__emit 0x00
-		__emit 0x00
-		__emit 0x00
-		__emit 0x50
-		__emit 0x76
-		__emit 0x0a
-		__emit 0xe8
-		__emit 0xa8
-		__emit 0xcb
-		__emit 0xe8
-		__emit 0xff
-		__emit 0x83
-		__emit 0xc4
-		__emit 0x04
-		__emit 0xeb
-		__emit 0x0c
-		__emit 0xe8
-		__emit 0xae
-		__emit 0x91
-		__emit 0xe3
-		__emit 0xff
-		__emit 0x83
-		__emit 0xc4
-		__emit 0x04
-		__emit 0xeb
-		__emit 0x02
-		__emit 0x33
-		__emit 0xc0
-		__emit 0x8b
-		__emit 0x4c
-		__emit 0x24
-		__emit 0x08
-		__emit 0x57
-		__emit 0x8b
-		__emit 0x7c
-		__emit 0x24
-		__emit 0x10
-		__emit 0x3b
-		__emit 0xcf
-		__emit 0x74
-		__emit 0x24
-		__emit 0x53
-		__emit 0x56
-		__emit 0x8b
-		__emit 0xf0
-		__emit 0x2b
-		__emit 0xf1
-		__emit 0x8d
-		__emit 0x64
-		__emit 0x24
-		__emit 0x00
-		__emit 0x8d
-		__emit 0x14
-		__emit 0x0e
-		__emit 0x85
-		__emit 0xd2
-		__emit 0x74
-		__emit 0x0a
-		__emit 0x8b
-		__emit 0x19
-		__emit 0x89
-		__emit 0x1a
-		__emit 0x8b
-		__emit 0x59
-		__emit 0x04
-		__emit 0x89
-		__emit 0x5a
-		__emit 0x04
-		__emit 0x83
-		__emit 0xc1
-		__emit 0x08
-		__emit 0x3b
-		__emit 0xcf
-		__emit 0x75
-		__emit 0xe8
-		__emit 0x5e
-		__emit 0x5b
-		__emit 0x5f
-		__emit 0xc2
-		__emit 0x0c
-		__emit 0x00
+	T *result;
+	if (n)
+	{
+		unsigned int bytes = n * sizeof(T);
+		if (bytes > 128)
+			result = (T *)vectorLargeAllocate(bytes);
+		else
+			result = (T *)vectorSmallAllocate(bytes);
 	}
+	else
+	{
+		result = 0;
+	}
+
+	const T *source = first;
+	const T *end = last;
+	if (source != end)
+	{
+		int offset = (char *)result - (char *)source;
+		do
+		{
+			if ((T *)((char *)source + offset) != 0)
+				*(T *)((char *)source + offset) = *source;
+			++source;
+		}
+		while (source != end);
+	}
+	return result;
 }
 
 template ICoord2D *vector<ICoord2D, allocator<ICoord2D> >::_M_allocate_and_copy<const ICoord2D *>(
 	unsigned int, const ICoord2D *, const ICoord2D *);
 }
-
