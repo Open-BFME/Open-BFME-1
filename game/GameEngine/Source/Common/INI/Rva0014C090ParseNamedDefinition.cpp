@@ -22,10 +22,16 @@ private:
 
 extern const FieldParse Rva0014C090FieldParseTable[];
 
-class Rva0014C090Store
+// The insertion call is rowed as
+// ?addFactionBuildList@TAiData@@QAEXPAVAISideBuildList@@@Z (AI::newOverride
+// 0x0014E2B0 and this parser 0x0014C090 both reach it through ILT 0x0003E1D0);
+// the receiver is respelled to that class.
+class AISideBuildList;
+
+class TAiData
 {
 public:
-	void add( Gen0014AE40 *definition );
+	void addFactionBuildList( AISideBuildList *definition );
 };
 
 class Rva0014C090
@@ -40,7 +46,7 @@ void Rva0014C090::parseDefinition( INI *ini, void *instance, void *, const void 
 	AsciiString name = ini->getNextToken();
 	Gen0014AE40 *definition = new Gen0014AE40( name );
 	ini->initFromINI( definition, Rva0014C090FieldParseTable );
-	((Rva0014C090Store *)instance)->add( definition );
+	((TAiData *)instance)->addFactionBuildList( (AISideBuildList *)definition );
 }
 
 // The table this TU's matched body pushes, at retail VA 0x0109596C: 1 FieldParse
