@@ -57,7 +57,14 @@ chained thresholds, volatile stores, real STLport vector, G5/G6/G7, Op/Oi/Oa/Ow.
 The scheduler always issues the x87 store ahead of a register-only constant load when both
 become ready at the same point. Retail needs the fstp to become ready strictly after
 `mov eax,0x7fffffff`, i.e. a dependency that ends between them, or a priority (height)
-difference we have not reproduced. Untested ideas: a different alias source for the cache
-barrier (e.g. a cache owned by a base/second class reached through a cast), EA's real
-member types for the cache (copy helper 0x003D21C0 resets it in the same [1],[0],[3],[2]
-order, so a shared inline reset is plausible), or a header-level inline the real TU had.
+difference we have not reproduced. Untested ideas: EA's real member types for the
+cache (copy helper 0x003D21C0 resets it in the same [1],[0],[3],[2] order, so a shared
+inline reset is plausible), or a header-level inline the real TU had.
+
+Measured 2026-12-05, same flags, probe of the bank and three private copies under
+`build/ced50/` (not kept): defining the threshold int before the speed float, defining
+the speed float first, and `m_maximumAudioSpeed *= ...` after the thresholds all stay
+at 8 diffs with the same adjacent swap. A cast view that resets the cache through a
+base pointer moves `fstp` above `mov eax,0xbf800000` (37 diffs, first at +180). That
+was the untested cast-barrier idea above; it is refuted. Do not repeat statement
+order, volatile, G5/G6/G7, the STLport vector, or this cast.
