@@ -221,7 +221,7 @@ public:
 	virtual void slot14();
 
 	void Rva0051B560(void *argument, void *params, bool flag);
-	void Rva0051B5F0(void *argument, void *params, bool flag);
+	void Rva004442AB(void *argument, void *params, bool flag);
 
 private:
 	WindowLayout *m_layout10;
@@ -290,7 +290,7 @@ LoadScreen0051BF30::LoadScreen0051BF30(unsigned int mode)
 		AsciiString typeName("GameLoadingType");
 		g_rva012F19E8WindowManager->bindShownWithArg(typeName, 0,
 			Rva0050F920FunctorHolder(FunctorBindingSingle(
-				reinterpret_cast<FunctorMethodSingle>(&LoadScreen0051BF30::Rva0051B5F0),
+				reinterpret_cast<FunctorMethodSingle>(&LoadScreen0051BF30::Rva004442AB),
 				(FunctorTargetSingle *)this)));
 	}
 
