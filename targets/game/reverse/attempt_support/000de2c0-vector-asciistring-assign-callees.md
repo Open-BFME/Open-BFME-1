@@ -89,3 +89,29 @@ explain it. Once the two names are separated, add the four candidates above (no
 differently, and it wants the 0x000630B0 row to carry the AsciiString name itself),
 rerun `add_match.py --replace-existing`, delete
 `AsciiStringVectorAssignmentThunk.cpp`, and `tools/hatch_counters.py --update`.
+
+## Evidence that decides the 0x000630B0 / 0x007578F0 question
+
+The two clear bodies are instruction-identical except for their element-destructor call:
+
+- 0x000630B0 +0x12: `call 0x40D828  ??1BFMERetailAsciiString@@QAE@XZ` — AsciiString elements.
+- 0x007578F0 +0x12: `call 0x430652  ?j_00030652@@YAXXZ`, and 0x00030652 is `jmp 0x45CC00`,
+  whose ledger row is `??1BfmeHandleCX@@QAE@XZ` — a **different** 4-byte element class.
+
+So 0x007578F0 is not `vector<AsciiString>::_M_clear`; the `symbols.csv` candidate
+`?_M_clear@?$vector@VAsciiString... , 0x0001C9B8` ("ILT thunk to the retail AsciiString
+vector clear body at 0x007578F0") is misattributed. `callers_of.py` finds no named
+caller for either 0x0001C9B8 or 0x0003588C, so nothing in the matched ledger reaches
+these ILTs by address.
+
+Cheapest complete repair, if a lane owns the identity change:
+1. `symbols.csv`: move `?_M_clear@?$vector@VAsciiString...` from 0x0001C9B8 to
+   0x0003588C, and add the three other candidates listed above.
+2. Rename the gen-tgrid row at 0x000630B0 to the AsciiString `_M_clear` spelling and
+   the one at 0x007578F0 to a `Rva007578F0...`-style address-derived clear (its element
+   dtor is `??1BfmeHandleCX@@QAE@XZ`), so one name owns one body.
+3. Rerun the `add_match.py --replace-existing` line, delete
+   `AsciiStringVectorAssignmentThunk.cpp`, `tools/hatch_counters.py --update`.
+
+Step 2 touches rows another lane may own, which is why this session stopped at the
+byte-verified, reverted state.
