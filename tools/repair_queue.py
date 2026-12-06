@@ -298,7 +298,11 @@ def locate_by_identifier(name):
         return None
     rows = {row["source"] for row in csv.DictReader(io.StringIO(_read(LEDGER)))
             if row.get("status") == "matched" and row.get("source")}
-    tokens = [t for t in DECORATED_TOKEN_RE.findall(name) if len(t) >= 5 and t not in MANGLE_NOISE]
+    # `??_7Rva000CBA50@@6B@` is a vtable, `??_GRva...` a deleting destructor: the
+    # two-character marker belongs to the mangling, not to the identifier, and
+    # grepping it glued to the class name finds nothing.
+    spelled = re.sub(r"\?\?_[7GE]", "?", name)
+    tokens = [t for t in DECORATED_TOKEN_RE.findall(spelled) if len(t) >= 5 and t not in MANGLE_NOISE]
     # A class or datum name (a capital or a digit) before a mangling keyword,
     # then the longest first: `BfmeGdElem36` names more than `Elem`.
     tokens.sort(key=lambda t: (not re.search(r"[A-Z0-9]", t), -len(t)))
