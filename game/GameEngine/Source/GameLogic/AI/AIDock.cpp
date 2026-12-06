@@ -363,7 +363,7 @@ void AIDockMachine::xfer( Xfer *xfer )
 /* static */ Bool AIDockMachine::ableToAdvance( State *thisState, void* userData )
 {
 	Object *goalObject = bfmeRetailMachine( thisState )->getGoalObject();
-	AIDockMachine *myMachine = (AIDockMachine *)thisState->getMachine();
+	AIDockMachine *myMachine = *(AIDockMachine **)((char *)thisState + 0x1C);
 
 	if( goalObject == NULL )
 		return FALSE;
@@ -375,7 +375,7 @@ void AIDockMachine::xfer( Xfer *xfer )
 		return FALSE;
 
 	// if the dock says we can advance, then sidetrack to the scoot forward state
-	if( dock->isClearToAdvance( bfmeRetailMachineOwner( thisState ), myMachine->m_approachPosition ) )
+	if( dock->isClearToAdvance( bfmeRetailMachineOwner( thisState ), *(Int *)((char *)myMachine + 0x44) ) )
 		return TRUE;
 
 	// continue to wait

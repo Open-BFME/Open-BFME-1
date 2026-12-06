@@ -24,7 +24,6 @@ dir32,0x00436E7B,??0BfmeGdElem36@@QAE@XZ,"nothing in the ledger owns 0x00436E7B.
 dir32,0x004376AA,??1Message0043DBA0@@QAE@XZ,"nothing in the ledger owns 0x004376AA. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x004376D7,??0RadarEvent@@QAE@XZ,"nothing in the ledger owns 0x004376D7. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x00438BBD,??1Map0044B780@@QAE@XZ,"nothing in the ledger owns 0x00438BBD. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
-dir32,0x00438DE3,?ableToAdvance@AIDockMachine@@SA_NPAVState@@PAX@Z,"nothing in the ledger owns 0x00438DE3. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x004392AC,??1?$vector@PAVUpdateModule@@V?$allocator@PAVUpdateModule@@@_STL@@@_STL@@QAE@XZ,"retail 0x004392AC is already recorded as ??1Rva00387FB0IntVector@@QAE@XZ; reference that name, not a new one"
 dir32,0x00439C2A,??0Rva001976F0@@QAE@XZ,the name encodes 0x001976F0 but retail reads 0x00439C2A
 dir32,0x0043B2B9,??1Rva00478100@@QAE@XZ,the name encodes 0x00478100 but retail reads 0x0043B2B9

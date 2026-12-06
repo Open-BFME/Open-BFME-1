@@ -22410,5 +22410,15 @@
   "after_sha256": "15796867e3549901a8ce7f3d70b6d72c7e5c8560dc03e4058fc655ecc7763cf8",
   "evidence": "targets/game/reverse/identity_evidence/0x0019ff20-addmusicscriptreference.md",
   "reason": "The bank's private class AudioManager was an invented two-slot layout; the real AudioManager header's virtual layout is incompatible, so the slot-72 read uses an address-named view while TheAudio keeps its recorded AudioManager declaration."
- }
+ },
+  {
+    "old_path": "game/GameEngine/Source/GameLogic/AI/AIDockMachineAbleToAdvanceTwin.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/AI/AIDock.cpp",
+    "old_name": "ableToAdvance",
+    "new_name": "bfmeRetailSetAdjustsDestinationFalse",
+    "before_sha256": "8221f323f29f358e4773bad3dba158b283b041f3035aae6062c3cc65778337b0",
+    "after_sha256": "311f8212e5bbd224f9d43086ad2b32670b12cc080fc6955691caaecf1eac53ca",
+    "evidence": "targets/game/reverse/identity_evidence/0014e6b0-aidockmachine-abletoadvance.md",
+    "reason": "The ledger row at 0x0014E6B0 moves from the address-tagged twin back to its real TU; ableToAdvance is not lost, AIDock.cpp still spells it and now byte-matches retail. The paired placeholder is an unrelated converter name the token alignment matched across the two files, not a replacement for the descriptive name"
+  }
 ]
