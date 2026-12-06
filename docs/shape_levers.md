@@ -4866,3 +4866,21 @@ different 41-byte COMDAT.
 
 Source: game/GameEngine/Source/Common/RTS/PlayerRva000D4500CastleSearch.cpp.
 Handoff: targets/game/reverse/attempt_support/20261110-000d4500-kindof-word-narrowing.md.
+
+## Narrow to a byte in each arm, not once at the join (2026-12-06)
+
+Mismatch: `LivingWorldLogic::DoXfer` (0x003C4490, 542 B, VC7.1 `/DNDEBUG /MD /EHsc`).
+The bank computed a byte flag in an if/else and widened it once after the join:
+`unsigned char a; if (v >= 2) a = helper(mode); else a = mode != 8; int s = a;`.
+That gave 16 diffs: the else arm's `TheGameLogic` load went to ECX where retail uses EDX.
+
+Fix: assign the int in each arm, with the narrowing cast written there:
+`if (v >= 2) s = (unsigned char)helper(mode); else s = (unsigned char)(mode != 8);`.
+`(bool)(...)` in the else arm is also exact. Making the helper itself return
+`unsigned char` is worse (51-60 diffs).
+
+Observed: each arm ends with its own `movzx ecx, al`, and the else-arm load moves to EDX.
+Hypothesis, not proven: the true arm's ECX definition steers the allocator before the
+two `movzx` are merged at the join.
+
+Source: game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldLogicDoXfer.cpp.

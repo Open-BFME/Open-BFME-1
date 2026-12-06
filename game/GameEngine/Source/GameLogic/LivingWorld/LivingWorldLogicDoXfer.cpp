@@ -1,18 +1,10 @@
-// ?DoXfer@LivingWorldLogic@@UAEXAAVXfer@@@Z
-// partial score=0.9705 date=2026-11-02
 // cl: /DNDEBUG /MD /EHsc /Igame
+// ?DoXfer@LivingWorldLogic@@UAEXAAVXfer@@@Z
 // LivingWorldLogic::DoXfer, retail 0x003C4490 (542 bytes, ret 4 at +0x21B).
 //
 // Identity: the LivingWorldLogic Snapshot vtable 0x010EDBC8 (second table,
 // installed at +0x08 by the matched constructor 0x003C2FC0) has this body in
 // slot 3 through ILT 0x0000FDBC, and ilt_oracle CONFIRMS
-static inline int Rva003C4490Active(int mode)
-{
-	if (mode == 8 || mode == 4)
-		return 0;
-	return 1;
-}
-
 // ?DoXfer@LivingWorldLogic@@UAEXAAVXfer@@@Z there (the ZH ?xfer@...PAVXfer
 // spellings are CONTRADICTED). The receiver is that Snapshot subobject, so
 // the whole object is this-8.
@@ -25,6 +17,13 @@ static inline int Rva003C4490Active(int mode)
 // names are offset labels.
 #include <stdlib.h>
 #include "GameEngine/Source/Common/System/xfer.h"
+
+static inline int Rva003C4490Active(int mode)
+{
+	if (mode == 8 || mode == 4)
+		return 0;
+	return 1;
+}
 
 class Rva3SlotSnapshotView
 {
@@ -194,17 +193,13 @@ void LivingWorldLogic::DoXfer(Xfer &xfer)
 	}
 	else
 	{
-		unsigned char active;
+		// each arm narrows to a byte and widens into the int on its own;
+		// MSVC tail-merges the two movzx into the join
+		int state;
 		if (version.data[1] >= 2)
-			active = Rva003C4490Active(((Rva003C4490GameLogicView *)TheGameLogic)->m_mode);
+			state = (unsigned char)Rva003C4490Active(((Rva003C4490GameLogicView *)TheGameLogic)->m_mode);
 		else
-			active = ((Rva003C4490GameLogicView *)TheGameLogic)->m_mode != 8;
-		int state = active;
+			state = (unsigned char)(((Rva003C4490GameLogicView *)TheGameLogic)->m_mode != 8);
 		xfer == state;
 	}
 }
-
-
-
-
-// bank s532: 542/542 B, 16 non-reloc diffs: register tie at the save-tail join (+0x1F4..+0x214)

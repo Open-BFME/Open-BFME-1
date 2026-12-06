@@ -37371,7 +37371,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_003bf9c0@@YAXXZ,,0x003BF9C0,1,game/GameEngine/Source/Common/Rva003BF9C0Empty.cpp,matched,carved boundary contains only ret; no semantic identity evidence
 ?d_003c2100@@YAXXZ,,0x003C2100,300,game/gen_asm/d_003c2100.asm,matched,gen-dump;ghidra=FUN_007c2100
 ?d_003c3480@@YAXXZ,,0x003C3480,477,game/gen_asm/d_003c2100.asm,matched,gen-dump;ghidra=FUN_007c3480
-?d_003c4490@@YAXXZ,,0x003C4490,542,game/gen_asm/d_003b74b0.asm,matched,gen-dump;bounds=high
 ?d_003c6580@@YAXXZ,,0x003C6580,8,game/gen_asm/d_003c2100.asm,matched,gen-dump;ghidra=FUN_007c6580
 ?d_003c6760@@YAXXZ,,0x003C6760,8,game/gen_asm/d_003c2100.asm,matched,gen-dump;ghidra=FUN_007c6760
 ?d_003c6950@@YAXXZ,,0x003C6950,8,game/gen_asm/d_003c2100.asm,matched,gen-dump;ghidra=FUN_007c6950
@@ -173473,3 +173472,4 @@ _piChannelUserChangedNickA,,0x0086B810,68,game/GameEngine/Source/GameNetwork/Gam
 ?applyAt0025C010@Rva0025C7C0Owner@@QAEPAXPAVRva0025C7C0Location@@ABVAsciiString@@@Z,,0x0025C010,382,game/GameEngine/Source/GameLogic/Object/SpecialPower/Rva0025C010ElvenWoodApply.cpp,matched,ElvenWood apply; ILT callees; barrier keeps the scale in ECX across the identity matrix;model=grok-4.7;host=cursor
 ?onEnter@AIMoveToState@@UAE?AW4StateReturnType@@XZ,,0x00173470,322,game/GameEngine/Source/GameLogic/AI/AIMoveToState_onEnter_Thunk.cpp,matched,model=claude-opus-5-5;host=vm
 ?step006E0080@Rva006E0080Owner@@QAEXPAVVector3@@0PAURva006E0080Context@@@Z,,0x006E0080,986,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DCamTransformRva006E0080.cpp,matched,model=claude-opus-5-5;host=vm
+?DoXfer@LivingWorldLogic@@UAEXAAVXfer@@@Z,,0x003C4490,542,game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldLogicDoXfer.cpp,matched,model=claude-opus-5-5;host=vm
