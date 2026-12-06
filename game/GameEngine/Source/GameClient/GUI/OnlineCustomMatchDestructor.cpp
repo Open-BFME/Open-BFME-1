@@ -28,10 +28,13 @@ public:
 	virtual ~BfmeAptScreenSecondary() {}
 };
 
-class BfmeCustomMatchMember40
+// The member's destructor is the matched body rowed as
+// ??1SkirmishScreenState@@QAE@XZ (Skirmish APT state teardown, reached here
+// through ILT 0x00027D4F); the class is respelled to that name.
+class SkirmishScreenState
 {
 public:
-	~BfmeCustomMatchMember40();
+	~SkirmishScreenState();
 
 private:
 	unsigned char m_data[ 0x134 ];
@@ -80,7 +83,7 @@ public:
 	virtual ~BfmeAptScreenOnlineCustomMatch();
 
 private:
-	BfmeCustomMatchMember40 m_mid;
+	SkirmishScreenState m_mid;
 	CustomMatchPreferences m_prefs;
 	AsciiString m_unusedName;
 	int m_primarySort;
