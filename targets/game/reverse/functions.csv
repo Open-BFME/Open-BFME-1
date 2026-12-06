@@ -36554,7 +36554,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_000cea70@@YAXXZ,,0x000CEA70,11,game/GameEngine/Source/Common/RvaCEA70ValueCopy.cpp,matched,object-symbol=?copy@RvaCEA70ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
 ?d_000cea80@@YAXXZ,,0x000CEA80,11,game/GameEngine/Source/Common/RvaCEA80ValueCopy.cpp,matched,object-symbol=?copy@RvaCEA80ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
 ?d_000cf200@@YAXXZ,,0x000CF200,55,game/GameEngine/Source/Common/UnsignedShortListInsert.cpp,matched,Open-BFME5 clean two-byte list insert;object-symbol=?insert@BFMEUnsignedShortListABI@@QAE?AUBFMEUnsignedShortListIterator@@U2@ABG@Z
-?d_000d4500@@YAXXZ,,0x000D4500,273,game/gen_asm/d_000d4500.asm,matched,gen-dump;int3-carved start=int3-aligned end=ret+int3 refs=0
 ?d_000dc270@@YAXXZ,,0x000DC270,3401,game/gen_asm/d_00096570.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_004dc270
 ?d_000dfcd0@@YAXXZ,,0x000DFCD0,726,game/gen_asm/d_00096570.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_004dfcd0
 ?d_000e0d50@@YAXXZ,,0x000E0D50,5,game/GameEngine/Source/Common/RvaE0D50IdentityWithArgumentThunk.cpp,matched,object-symbol=?identity@RvaE0D50IdentityWithArgumentThunk@@QAEPAU1@H@Z;Open-BFME5 clean C++ RVA E0D50 identity with one argument
@@ -173473,3 +173472,4 @@ _piChannelUserChangedNickA,,0x0086B810,68,game/GameEngine/Source/GameNetwork/Gam
 ?rva00392d00@GameLogic@@QAEXURva00392D00SkirmishFlag@@H@Z,,0x00392D00,2353,game/GameEngine/Source/GameLogic/System/GameLogicSidePopulation00392D00.cpp,matched,model=claude-opus-5-5;host=vm
 ?addMusicScriptReference@SidesList@@QAEXXZ,,0x0019FF20,693,game/GameEngine/Source/GameLogic/Map/SidesListAddMusicScriptReference.cpp,matched,model=claude-opus-5-5;host=vm
 ?startNewGame@GameLogic@@QAEX_N@Z,,0x00394260,7643,game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp,matched,model=claude-opus-5-5;host=vm
+?d_000d4500@@YAHPAVObject@@PAX@Z,,0x000D4500,273,game/GameEngine/Source/Common/RTS/PlayerRva000D4500CastleSearch.cpp,matched,castle search callback; kind word kept as dword by a file-local two-read test;model=grok;host=cursor

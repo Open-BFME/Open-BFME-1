@@ -4849,3 +4849,20 @@ Dropping `gen-alias;` from the three twin rows gives the symbol
 `{0x1E1030, 0x427400, 0x6429E0}` and all four copies judge `retail`, with no
 source change. `AGENTS.md`'s "one body, one identity" is the only thing in the
 way. Full transcript: `targets/game/reverse/attempt_support/isHosting-comdat-two-identities.md`.
+
+## A one-use kind-word load narrows to a byte; a deleted second read keeps the dword (2026-12-05)
+
+Mismatch: `d_000d4500` (0x000D4500, 273 B, VC7.1 `/DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc`,
+STLport). Retail is `mov eax, dword ptr [tmpl+0xC8]; test al, al`. A single
+`m_kindof[0] & 0x80`, including one inline `isKindOf(KINDOF_STRUCTURE)`, narrows to
+`mov r8, byte ptr [tmpl+0xC8]`.
+
+Fix: read the selected word into a named local and test it again directly. The later
+pass deletes the second test, so the bytes stay the one retail test, but narrowing
+already kept the dword load. At this address the second read is a file-local
+`templateHasKind`, not `ThingTemplate::isKindOf`: that symbol already owns the
+41-byte body at 0x000A2CB0, and emitting this spelling under that name produced a
+different 41-byte COMDAT.
+
+Source: game/GameEngine/Source/Common/RTS/PlayerRva000D4500CastleSearch.cpp.
+Handoff: targets/game/reverse/attempt_support/20261110-000d4500-kindof-word-narrowing.md.

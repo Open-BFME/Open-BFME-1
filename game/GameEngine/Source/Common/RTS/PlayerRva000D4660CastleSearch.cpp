@@ -17,9 +17,9 @@ public:
  char m_unreconstructed00[0xA0];
  int m_ownerID;
 };
-// The frozen callback row has an address-only void() symbol. Its actual
-// visitor ABI is two cdecl pointer arguments; Player ignores its return.
-void d_000d4500();
+// The callback's retail ABI is two cdecl pointer arguments and an int
+// return. Player ignores the return. The symbol keeps the address.
+int d_000d4500(Object *obj, void *userData);
 class Player;
 // Retail passes the callback at RVA 0x000D4500 (VA 0x004D4500).
 // Its original method name is unresolved, so this source keeps the address.

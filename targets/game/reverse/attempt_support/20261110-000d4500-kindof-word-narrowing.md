@@ -80,8 +80,11 @@ These are measured effects; the causes are hypotheses.
   `PlayerDoFindCommandCenter.cpp`, a different callback.
 - Zero Hour `Player.cpp` has no castle search.
 
-## Next step
+## Landed
 
-Look for a natural spelling with two reads of `m_kindof[0]` before any call. For example, an
-EA BitFlags/KindOf helper that copies the word into a local and then calls `test()`, or an
-`isKindOfMulti`-style mask check. Probe each one against the rule in item 5.
+The file-local two-read spelling landed as `?d_000d4500@@YAHPAVObject@@PAX@Z` in
+`game/GameEngine/Source/Common/RTS/PlayerRva000D4500CastleSearch.cpp`. The callback
+itself is the structure-or-foundation check. The second read lives in
+`templateHasKind`, not in `ThingTemplate::isKindOf`: defining that method here
+emitted a 41-byte COMDAT that does not match the existing body at 0x000A2CB0.
+`Thing::getTemplate` in this TU does match 0x00098E50 modulo its relocation.
