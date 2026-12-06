@@ -169,10 +169,10 @@ public:
 	BfmeSink *m_bfme204;
 };
 
-class BfmeObjE10
+class Gen001C9AC0
 {
 public:
-	void actionB(int value);
+	void handle(int value);
 };
 
 class Rva001FAFE0Secondary
@@ -201,7 +201,7 @@ unsigned int Rva001FAFE0Secondary::rva001FAFE0()
 			flags.m_bfmeBits[1] |= 0x200000;
 
 			object->applyRva1C7370(flags, false);
-			((BfmeObjE10 *)object)->actionB(0x16);
+			((Gen001C9AC0 *)object)->handle(0x16);
 
 			BfmeSink *sink = object->m_bfme204;
 			if (sink)
