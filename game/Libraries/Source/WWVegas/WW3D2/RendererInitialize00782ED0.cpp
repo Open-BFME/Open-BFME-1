@@ -4,7 +4,7 @@
 class Rva00785FD0Renderer {
 public:
  Rva00785FD0Renderer();
- void initializeRva0078C070();
+ void rva0078C070();
 private:
  unsigned char storage_00[0xe0];
 };
@@ -26,7 +26,7 @@ void BfmeThingSGA::bfmeOneSGA()
   g_rva00785FD0Renderer = new Rva00785FD0Renderer;
   if (!g_rva00785FD0Renderer) return;
  }
- g_rva00785FD0Renderer->initializeRva0078C070();
+ g_rva00785FD0Renderer->rva0078C070();
  bfmeResetGlobals();
  rva01346DD8 = 0;
  g_open2SyncB = rva0133F420;
