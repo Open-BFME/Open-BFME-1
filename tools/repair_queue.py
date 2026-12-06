@@ -276,7 +276,47 @@ def locate_source(name):
     got = subprocess.run(["git", "grep", "-l", "-F", "--", name, SOURCE_PREFIX], cwd=ROOT,
                          capture_output=True, text=True)
     files = got.stdout.split()
-    return files[0] if files else None
+    return files[0] if files else locate_by_identifier(name)
+
+
+DECORATED_TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+# Mangling fragments that name no source identifier.
+MANGLE_NOISE = {"YAXXZ", "UEAAXZ", "QAEXXZ", "QBEPBDXZ", "PAV", "PBV", "QBE", "SA", "XA"}
+
+
+def locate_by_identifier(name):
+    """The one unit that spells a decorated name's own identifiers.
+
+    A C++ source never spells its COFF name: `??1BfmeGdElem36@@QAE@XZ` comes from
+    `class BfmeGdElem36 { ~BfmeGdElem36() {} }`, so grepping the name itself
+    finds nothing and the caller used to answer "nothing left to verify". Grep
+    the identifiers inside the mangling instead. Only a unit with matched rows
+    can earn a finding, and an identifier that several such units spell decides
+    nothing, so both are refused rather than guessed.
+    """
+    if not name.startswith("?"):
+        return None
+    rows = {row["source"] for row in csv.DictReader(io.StringIO(_read(LEDGER)))
+            if row.get("status") == "matched" and row.get("source")}
+    tokens = [t for t in DECORATED_TOKEN_RE.findall(name) if len(t) >= 5 and t not in MANGLE_NOISE]
+    # A class or datum name (a capital or a digit) before a mangling keyword,
+    # then the longest first: `BfmeGdElem36` names more than `Elem`.
+    tokens.sort(key=lambda t: (not re.search(r"[A-Z0-9]", t), -len(t)))
+    for token in tokens[:8]:
+        got = subprocess.run(["git", "grep", "-l", "-F", "--", token, SOURCE_PREFIX], cwd=ROOT,
+                             capture_output=True, text=True)
+        files = sorted({f for f in got.stdout.split() if f in rows})
+        if len(files) == 1:
+            return files[0]
+        if len(files) > 1:
+            # A constructor, destructor, vtable or function-local static can only
+            # come from the unit that DEFINES what the name belongs to; the other
+            # units merely mention it.
+            typed = re.compile(r"\b(?:class|struct|union)\s+" + re.escape(token) + r"\b")
+            owners = [f for f in files if typed.search((ROOT / f).read_text(encoding="utf-8", errors="replace"))]
+            if len(owners) == 1:
+                return owners[0]
+    return None
 
 
 def pass_test(line, build_cmd=None):
