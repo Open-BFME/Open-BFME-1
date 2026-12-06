@@ -36,7 +36,19 @@
 	}
 
 BFME_VFPTR_CTOR( Rva01129D1C )
-BFME_VFPTR_CTOR( Rva007EFF30VfptrCtor )
+// ??_7Rva007EFF30VfptrCtor@@6B@: nothing records the table at 0x0112A590, so it
+// is taken by its address and the class emits no table of its own.
+extern void *g_Va0112A590[];
+class Rva007EFF30VfptrCtor
+{
+public:
+	Rva007EFF30VfptrCtor();
+	void *m_vftable;
+};
+Rva007EFF30VfptrCtor::Rva007EFF30VfptrCtor()
+{
+	m_vftable = g_Va0112A590;
+}
 // ??_7Rva007F5540VfptrCtor@@6B@: reference recorded ?g_bfmeVftBTWB@@3PAPAXA
 extern void *g_bfmeVftBTWB[];
 class Rva007F5540VfptrCtor
@@ -49,7 +61,19 @@ Rva007F5540VfptrCtor::Rva007F5540VfptrCtor()
 {
 	m_vftable = g_bfmeVftBTWB;
 }
-BFME_VFPTR_CTOR( Rva007F8F60VfptrCtor )
+// ??_7Rva007F8F60VfptrCtor@@6B@: nothing records the table at 0x0112B980, so
+// it is taken by its address and the class emits no table of its own.
+extern void *g_Va0112B980[];
+class Rva007F8F60VfptrCtor
+{
+public:
+	Rva007F8F60VfptrCtor();
+	void *m_vftable;
+};
+Rva007F8F60VfptrCtor::Rva007F8F60VfptrCtor()
+{
+	m_vftable = g_Va0112B980;
+}
 BFME_VFPTR_CTOR( Rva007F9130VfptrCtor )
 // ??_7Rva008011C0VfptrCtor@@6B@: reference recorded ?g_bfmeVftBVHW@@3PAHA
 extern int g_bfmeVftBVHW[];
