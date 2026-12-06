@@ -3701,6 +3701,7 @@ game/GameEngine/Source/Common/RTS/PlayerReadColorsFromDict.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/RTS/PlayerRelationships.cpp,no,0,2,2,0,3,0,0
 game/GameEngine/Source/Common/RTS/PlayerRva000D1E30.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/RTS/PlayerRva000D42A0Sciences.cpp,no,0,0,1,0,1,0,0
+game/GameEngine/Source/Common/RTS/PlayerRva000D4500CastleSearch.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/RTS/PlayerRva000D4660CastleSearch.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/RTS/PlayerSetCurrentlySelectedAIGroup.cpp,no,0,1,0,0,3,0,0
 game/GameEngine/Source/Common/RTS/PlayerTemplate.cpp,no,3,5,31,0,27,0,0
@@ -10310,7 +10311,7 @@ game/GameEngine/Source/Common/System/SaveGame/GameStateGetSaveGameInfoFromFileTh
 game/GameEngine/Source/Common/System/SaveGame/GameStateInit.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/System/SaveGame/GameStateIterateSaveFiles.cpp,no,0,1,1,0,3,0,0
 game/GameEngine/Source/Common/System/SaveGame/GameStateLoadGameThunk.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/System/SaveGame/GameStateMap.cpp,no,0,0,5,0,8,0,0
+game/GameEngine/Source/Common/System/SaveGame/GameStateMap.cpp,no,0,0,5,0,9,0,0
 game/GameEngine/Source/Common/System/SaveGame/GameStateMap_clearScratchPadMaps.cpp,no,0,0,0,0,2,0,0
 game/GameEngine/Source/Common/System/SaveGame/GameStateMap_embedInUseMap.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/System/SaveGame/GameStateMap_embedPristineMap.cpp,yes,0,0,0,0,0,0,0
@@ -13498,9 +13499,9 @@ game/GameEngine/Source/GameLogic/AI/AerialPathfinder_getNoFlyZoneHeight.cpp,yes,
 game/GameEngine/Source/GameLogic/AI/AerialPathfinder_separationPush.cpp,no,1,1,4,0,1,0,0
 game/GameEngine/Source/GameLogic/AI/AttackFireWhileChargingMachineCtor.cpp,no,2,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AttackFireWhileMovingMachineCtor.cpp,no,1,3,3,0,1,0,0
-game/GameEngine/Source/GameLogic/AI/AttackHordeStateMachineCtor.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/AI/AttackHordeStateMachineCtor.cpp,no,1,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AttackMeleeStateMachineCtor.cpp,no,1,2,0,0,1,0,0
-game/GameEngine/Source/GameLogic/AI/AttackStateMachineCtor.cpp,no,1,0,0,0,2,0,0
+game/GameEngine/Source/GameLogic/AI/AttackStateMachineCtor.cpp,no,2,0,0,0,2,0,0
 game/GameEngine/Source/GameLogic/AI/AttackStateMachineDeletingDestructors.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/B000EC390.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/BackAwayAndCowerStateMachineCtor.cpp,no,3,1,1,0,0,0,0
@@ -14090,6 +14091,7 @@ game/GameEngine/Source/GameLogic/Map/SidesInfoConstructorThunk.cpp,yes,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesInfoDestructorThunk.cpp,no,2,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesInfo_clear.cpp,no,2,1,0,0,1,0,0
 game/GameEngine/Source/GameLogic/Map/SidesList.cpp,no,5,4,15,0,12,0,0
+game/GameEngine/Source/GameLogic/Map/SidesListAddMusicScriptReference.cpp,no,0,0,11,0,7,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListAddPlayerByTemplate.cpp,no,2,1,5,0,2,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListAddSideThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListClearSideStorage.cpp,yes,0,0,0,0,0,0,0
@@ -15609,7 +15611,8 @@ game/GameEngine/Source/GameLogic/Object/SpecialPower/Rva00259160FilteredModelCon
 game/GameEngine/Source/GameLogic/Object/SpecialPower/Rva002593F0Finish.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/SpecialPower/Rva00259670Dispatch.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/SpecialPower/Rva00259CD0BoundsCentreApply.cpp,no,3,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/Object/SpecialPower/Rva0025C7C0ElvenWoodChoice.cpp,no,2,0,1,0,1,0,0
+game/GameEngine/Source/GameLogic/Object/SpecialPower/Rva0025C010ElvenWoodApply.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/Object/SpecialPower/Rva0025C7C0ElvenWoodChoice.cpp,no,1,0,1,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/SpecialPower/Rva0025D6A0GetAt4.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/SpecialPower/Rva0025D6E0FreezingRainApply.cpp,no,2,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/SpecialPower/Rva0025D7E0FreezingRainDispatch.cpp,no,3,0,0,0,0,0,0
@@ -17652,7 +17655,7 @@ game/GameEngine/Source/GameLogic/System/EmotionNugget.cpp,no,3,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/EmotionSystemObjectIDAdd.cpp,no,0,1,3,0,1,0,0
 game/GameEngine/Source/GameLogic/System/ExperienceLevelSystem_bfmeAwardBW.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/ExperienceLevelSystem_findExperienceScalarTable.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/System/GameLogic.cpp,no,21,11,27,0,34,0,0
+game/GameEngine/Source/GameLogic/System/GameLogic.cpp,no,21,12,28,0,35,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicAddTOCEntry.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicAwakenUpdate.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicAwakenUpdateModuleThunk.cpp,yes,0,0,0,0,0,0,0
@@ -17662,14 +17665,14 @@ game/GameEngine/Source/GameLogic/System/GameLogicCloseWindows.cpp,yes,0,0,0,0,0,
 game/GameEngine/Source/GameLogic/System/GameLogicConstructor.cpp,no,0,0,6,0,4,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicDestroyObject.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicDestructorThunk.cpp,no,2,2,1,0,2,1,0
-game/GameEngine/Source/GameLogic/System/GameLogicDispatch.cpp,no,24,0,11,0,11,0,0
+game/GameEngine/Source/GameLogic/System/GameLogicDispatch.cpp,no,24,0,11,0,12,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicDispatchDoSetRallyPointThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicDup003865B0.cpp,no,1,0,1,0,2,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicFindControlBarOverrideILT.cpp,no,0,0,0,0,1,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicGameOverDetails.cpp,no,1,0,2,0,0,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicGetLoadScreen.cpp,no,2,0,0,0,1,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicInit.cpp,no,5,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp,no,0,0,4,0,4,0,0
+game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp,no,10,1,4,0,6,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicLoadPostProcess.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicObjectLookupTable.cpp,no,0,2,5,0,2,0,0
 game/GameEngine/Source/GameLogic/System/GameLogicObjectTOCXfer.cpp,no,0,0,0,0,1,0,0
