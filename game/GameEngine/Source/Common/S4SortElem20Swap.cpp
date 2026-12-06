@@ -20,9 +20,10 @@ public:
 		releaseBuffer();
 	}
 
+	void set(const StringBase<T> &other);
+
 private:
 	StringBase(const StringBase<T> &other);
-	void set(const StringBase<T> &other);
 	void releaseBuffer();
 	void *m_data;
 };
