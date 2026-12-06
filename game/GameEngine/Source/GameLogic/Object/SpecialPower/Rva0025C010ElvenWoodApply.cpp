@@ -1,5 +1,3 @@
-// ?applyAt0025C010@Rva0025C7C0Owner@@QAEPAXPAVRva0025C7C0Location@@ABVAsciiString@@@Z
-// partial score=0.87 date=2026-09-15
 // Full266B 25C7C0..25C8CA. File identity from shipped random-site filename;
 // exact member name remains unresolved. The caller passes this unchanged to
 // 25C010 through ILT28C5E with a location pointer and an AsciiString reference.
@@ -42,23 +40,6 @@ public:
     Rva0025C7C0Data *data;
     Object *owner;
 };
-void Rva0025C7C0Owner::chooseAt0025C7C0(Rva0025C7C0Location *location)
-{
-    AsciiString chosen;
-    Rva0025C7C0Data *settings=data;
-    int random=GetGameLogicRandomValue(0,99,"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\SpecialPower\\ElvenWoodSpecialPower.cpp",232);
-    int cumulative=0;
-    for (unsigned int i=0;i<settings->choices.size();++i) {
-        cumulative=static_cast<int>(cumulative+settings->choices[i].weight);
-        if (random<cumulative) {
-            if (settings->choices[i].name.isEmpty()) return;
-            chosen.set(settings->choices[i].name.str());
-            break;
-        }
-    }
-    applyAt0025C010(location,chosen);
-}
-
 class Team;
 class ThingTemplate {
 public:
@@ -94,27 +75,54 @@ public:
     void placeAt001A34C0(const ThingTemplate *,const Coord3D *,const Matrix3D *,float);
 };
 extern TerrainLogic *TheTerrainLogic;
+void j_00028560();
+void j_0004494a();
+void j_0003a1a7();
+void j_000364ad();
+void j_000050c9();
+void j_00037f83();
+struct Rva0025C010Pos { void setPosition(const Coord3D *); };
+typedef char Rva0025C010PtrOk[
+ (sizeof(ThingTemplate *(ThingFactory::*)(const AsciiString &))==4 &&
+  sizeof(void (Rva0025C010Pos::*)(const Coord3D *))==4 &&
+  sizeof(void (TerrainLogic::*)(const ThingTemplate *,const Coord3D *,const Matrix3D *,float))==4) ? 1 : -1];
+extern "C" void _ReadWriteBarrier();
+extern "C" void _WriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#pragma intrinsic(_WriteBarrier)
+// ?applyAt0025C010@Rva0025C7C0Owner@@QAEPAXPAVRva0025C7C0Location@@ABVAsciiString@@@Z
 void *Rva0025C7C0Owner::applyAt0025C010(Rva0025C7C0Location *location,const AsciiString &name)
 {
-    ThingTemplate *thingTemplate=TheThingFactory->findTemplate(name);
+    union { void (*raw)(); ThingTemplate *(ThingFactory::*fn)(const AsciiString &); } findCall;
+    findCall.raw=j_00028560;
+    ThingTemplate *thingTemplate=(TheThingFactory->*findCall.fn)(name);
     if (thingTemplate) {
         if (!(thingTemplate->wordD4&8) && !(thingTemplate->wordD0&0x60000000)) {
             BitFlags<86> status;
-            Object *object=TheThingFactory->newObject(thingTemplate,0,status,0);
+            union { void (*raw)(); Object *(ThingFactory::*fn)(const ThingTemplate *,Team *,const BitFlags<86> &,unsigned); } newCall;
+            newCall.raw=j_0004494a;
+            Object *object=(TheThingFactory->*newCall.fn)(thingTemplate,0,status,0);
             if (object) {
                 object->slot50(owner->m_team);
-                object->setPosition(reinterpret_cast<const Coord3D *>(location));
+                union { void (*raw)(); void (Rva0025C010Pos::*fn)(const Coord3D *); } posCall;
+                posCall.raw=j_0003a1a7;
+                ((Rva0025C010Pos *)object->*posCall.fn)(reinterpret_cast<const Coord3D *>(location));
                 return object;
             }
         } else {
             Matrix3D matrix(true);
             float extra=thingTemplate->m_assetScale;
+            _ReadWriteBarrier();
+            union { void (*raw)(); void (TerrainLogic::*fn)(const ThingTemplate *,const Coord3D *,const Matrix3D *,float); } place;
             if (thingTemplate->wordD0&0x20000000) {
-                TheTerrainLogic->placeAt001AD080(thingTemplate,reinterpret_cast<const Coord3D *>(location),&matrix,extra);
+                place.raw=j_000364ad;
+                (TheTerrainLogic->*place.fn)(thingTemplate,reinterpret_cast<const Coord3D *>(location),&matrix,extra);
             } else if (thingTemplate->wordD0&0x40000000) {
-                TheTerrainLogic->placeAt001A7A90(thingTemplate,reinterpret_cast<const Coord3D *>(location),&matrix,extra);
+                place.raw=j_000050c9;
+                (TheTerrainLogic->*place.fn)(thingTemplate,reinterpret_cast<const Coord3D *>(location),&matrix,extra);
             } else {
-                TheTerrainLogic->placeAt001A34C0(thingTemplate,reinterpret_cast<const Coord3D *>(location),&matrix,extra);
+                place.raw=j_00037f83;
+                (TheTerrainLogic->*place.fn)(thingTemplate,reinterpret_cast<const Coord3D *>(location),&matrix,extra);
             }
         }
         return 0;

@@ -79,3 +79,15 @@ construct that forces the byte live across the mask.
 
 No identity evidence exists for this body (no reference/donor match), so it is
 not worth more than a bounded search.
+
+## 2026-12-06
+
+Unsigned consumption of the materialized byte folds the `movzx` away and also
+loses the ECX allocation (36 bytes, 11 diffs, first at +5): `hi % 2u`,
+`(unsigned)hi & 1u`, `unsigned full = hi; return full & 1u`, and
+`int s = hi; return (unsigned)s & 1u`. `int s = (unsigned char)(bits >> 0x12);
+return s % 2;` stays on the 48-byte signed-remainder tail (6 diffs, first at
++33), same as `% (unsigned char)2`. A dead `if (s < 0) return 0;` before that
+modulo grows the body. The open construct is still one that keeps
+`shr ecx,0x12; movzx eax,cl` and then emits `and eax,1` with no
+`0x80000001` fixup.
