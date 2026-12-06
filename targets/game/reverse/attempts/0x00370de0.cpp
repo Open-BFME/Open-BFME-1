@@ -1,5 +1,5 @@
 // ?onTriggerEntered@CastleBehavior@@QAEXPAVObject@@@Z
-// partial score=0.977 date=2026-10-13
+// partial score=0.4436 date=2026-10-13
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /GX- /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWMath /Igame/GameEngine/Source/GameLogic/Object /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 // ?onTriggerEntered@CastleBehavior@@QAEXPAVObject@@@Z
