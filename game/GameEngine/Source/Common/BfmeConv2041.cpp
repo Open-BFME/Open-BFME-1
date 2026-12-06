@@ -16,11 +16,26 @@ public:
 	BfmeCfgET *m_bfmeCfgET;
 };
 
+// The override walk is Overridable::getFinalOverride (row 0x00087A80) and the
+// turn-rate receiver is Locomotor::getMaxTurnRate (row 0x001B5860); the ledger
+// owns both bodies under those names, so the calls are respelled to them.
+class Object;
+
+class Overridable
+{
+public:
+	const Overridable *getFinalOverride() const;
+};
+
+class Locomotor
+{
+public:
+	float getMaxTurnRate(Object *object) const;
+};
+
 class BfmeTmplET
 {
 public:
-	const BfmeTmplET *bfmeFinalET() const;
-
 	void *m_bfmeVfET;
 	BfmeTmplET *m_bfmeOverET;
 	unsigned char m_bfmeHeadET[0x1c];
@@ -30,7 +45,6 @@ public:
 class BfmeHostET
 {
 public:
-	float bfmeMaxTurnET(BfmeThingET *t) const;
 	float bfmeComputeET(BfmeThingET *t, float *out);
 
 	void *m_bfmeVfET;
@@ -44,13 +58,13 @@ float BfmeHostET::bfmeComputeET(BfmeThingET *t, float *out)
 	const BfmeTmplET *r;
 
 	if (o != 0 && o->m_bfmeOverET != 0)
-		r = o->m_bfmeOverET->bfmeFinalET();
+		r = (const BfmeTmplET *)((const Overridable *)o->m_bfmeOverET)->getFinalOverride();
 	else
 		r = o;
 
 	k = g_rva001B59ScaleConstant * r->m_bfmeFactorET * k;
 
-	float v = bfmeMaxTurnET(t);
+	float v = ((const Locomotor *)this)->getMaxTurnRate((Object *)t);
 	float x;
 
 	if (v > g_rva01075350)
