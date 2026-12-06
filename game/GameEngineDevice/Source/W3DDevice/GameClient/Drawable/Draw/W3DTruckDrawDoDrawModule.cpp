@@ -6,8 +6,10 @@
 // The first cab rotation reads matrix[0][1] through a volatile reference.
 // The probe shows that this emits retail's two x87 operand sequences.
 
-// This TU also defines Drawable::getWheelInfo at RVA 0x0077F6B0. Its matched
-// 17-byte body stays visible while MSVC compiles doDrawModule.
+// This TU also defines Drawable::getWheelInfo at RVA 0x0077F6B0. Retail calls it
+// out of line, as a selectany COMDAT like the header inline W3DTankTruckDraw.cpp
+// emits; inline __declspec(noinline) keeps the call and the COMDAT form, so the
+// two copies no longer collide as a strong definition plus a COMDAT.
 
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWDebug /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WWAudio /Igame/Libraries/Source/Compression /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep
 /*
@@ -444,4 +446,4 @@ void W3DTruckDraw::doDrawModule(const Matrix3D* transformMtx)
     m_wasAirborne=((Thing *)obj)->isSignificantlyAboveTerrain();
 }
 
-const TWheelInfo *Drawable::getWheelInfo() const { return m_locoInfo ? reinterpret_cast<const TWheelInfo *>(reinterpret_cast<const unsigned char *>(m_locoInfo)+0x3c) : 0; }
+inline __declspec(noinline) const TWheelInfo *Drawable::getWheelInfo() const { return m_locoInfo ? reinterpret_cast<const TWheelInfo *>(reinterpret_cast<const unsigned char *>(m_locoInfo)+0x3c) : 0; }
