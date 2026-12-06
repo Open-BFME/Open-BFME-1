@@ -70,10 +70,10 @@ public:
 	Bool bfmeAskAIA(Int kind);
 };
 
-class BfmeObjE10
+class Gen001C9AC0
 {
 public:
-	void actionB(Int kind);
+	void handle(Int kind);
 };
 
 extern void j_000022bb();
@@ -144,7 +144,7 @@ void Rva001CE940Object::rva001CE940(Int player)
 	BfmeObjectList items(*source);
 	for (BfmeObjectList::iterator it = items.begin(); it != items.end(); ++it)
 	{
-		((BfmeObjE10 *)*it)->actionB(player);
+		((Gen001C9AC0 *)*it)->handle(player);
 	}
-	((BfmeObjE10 *)containerObject)->actionB(player);
+	((Gen001C9AC0 *)containerObject)->handle(player);
 }
