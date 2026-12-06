@@ -24,11 +24,19 @@ public:
 	void pop();
 };
 
+// The visibility state call is rowed as
+// ?hide@BfmeQuickMatchHideOptionsGadgetsBody@@QAEX_N@Z (0x00505670, 145 B in
+// WOLQuickMatchMenu.cpp); the receiver is respelled to that class.
+class BfmeQuickMatchHideOptionsGadgetsBody
+{
+public:
+	void hide(bool enabled);
+};
+
 class Rva505C80WindowVisibilityThunk
 {
 public:
 	void updateAt00505B40();
-	void setState(bool enabled);
 
 	char m_pad000[0x22c];
 	GameWindow *m_gate;
@@ -67,7 +75,7 @@ void Rva505C80WindowVisibilityThunk::updateAt00505B40()
 		return;
 	}
 
-	setState(true);
+	reinterpret_cast<BfmeQuickMatchHideOptionsGadgetsBody *>(this)->hide(true);
 	m_firstWindow->winHide(true);
 	m_secondWindow->winHide(true);
 	m_thirdWindow->winHide(true);
