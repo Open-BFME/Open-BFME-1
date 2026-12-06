@@ -115,6 +115,17 @@ unsigned int g_Va0130A774 = 0;
 unsigned int g_Va0130A798 = 0;
 unsigned int g_Va0130A7A4 = 0;
 
+// Loader-zero transaction-name cell read by Rva007F3870 (V2FeslResultCursors.cpp,
+// its only absolute reference in retail .text); same family as the cells above.
+extern const char * const g_Rva0130A708 = 0;
+// Same family, each the sole absolute read of its loader-zero cell:
+// 0x0130A63C Rva007F1F60Feedback::buildRequest, 0x0130A6CC Rva007F2FA0,
+// 0x0130A6E4 Rva007F3170, 0x0130A768 Rva007F3C50.
+extern const char * const g_Rva0130A63C = 0;
+extern const char * const g_Rva0130A6CC = 0;
+extern const char * const g_Rva0130A6E4 = 0;
+extern const char * const g_Rva0130A768 = 0;
+
 void __stdcall Rva007F4310( Rva007E8810Message *msg )
 {
 	const char *txn = reinterpret_cast<const char *>(g_Va0130A7A4);
