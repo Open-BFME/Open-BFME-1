@@ -4,13 +4,15 @@
 // built through the EH vector constructor iterator.
 // Identity unrecovered; named from the address.
 
-// The element destructor is retail's ??1BfmeElemBW@@QAE@XZ (0x004463AD), the
-// out-of-line copy BfmeElemDeleteBW.cpp defines; only the name differs.
-class BfmeElemBW
+// The two-element member array's element. Retail records the constructor at
+// 0x00C92B80 under this name; the destructor is the 0x004463AD body that the
+// out-of-line copies in BfmeElemDeleteBW.cpp and
+// Rva00893E00ContainerDestructor.cpp also refer to.
+class Rva008947A0Elem
 {
 public:
-	BfmeElemBW(void);
-	~BfmeElemBW();
+	Rva008947A0Elem(void);
+	~Rva008947A0Elem();
 
 	int m_data;
 };
@@ -35,8 +37,8 @@ public:
 	Rva008947A0Head m_head;
 	int m_b;
 	int m_c;
-	BfmeElemBW *m_items;
-	BfmeElemBW m_array[2];
+	Rva008947A0Elem *m_items;
+	Rva008947A0Elem m_array[2];
 };
 
 Rva008947A0Owner::Rva008947A0Owner(void)
