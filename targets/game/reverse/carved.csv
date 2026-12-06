@@ -3,7 +3,6 @@ rva,size,start_evidence,callers,end_evidence,ghidra
 0x00165D50,2333,rel32-call/jmp;ghidra-start,1,ret+int3,FUN_00565d50
 0x00289E50,806,rel32-call/jmp;ghidra-start,1,ret+int3,FUN_00689e50
 0x002BB170,1261,rel32-call/jmp;ghidra-start,1,ret+int3,FUN_006bb170
-0x00394260,7643,rel32-call/jmp;ghidra-start,1,ret+int3,FUN_00794260
 0x0068C400,2248,rel32-call/jmp;ghidra-start,1,ret+int3,FUN_00a8c400
 0x00778590,3986,rel32-call/jmp;ghidra-start,1,ret+int3,FUN_00b78590
 0x00C2C9B7,11,ghidra-start,0,jmp-tail,Unwind@0102c9b7
