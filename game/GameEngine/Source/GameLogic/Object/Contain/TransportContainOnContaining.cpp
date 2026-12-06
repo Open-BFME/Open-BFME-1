@@ -42,6 +42,21 @@ enum KindOfType
 	KINDOF_BFME_6C = 0x6c
 };
 
+// Both callees are rowed under their own classes: the fire-at producer-shrouded
+// delay is ?bfmeInit962@BfmeInit962@@QAEXH@Z (ILT 0x0003F288 -> 0x00410D30) and
+// the condition clear is ?handle@Gen001C9A10@@QAEXH@Z (ILT 0x000348EC).
+class BfmeInit962
+{
+public:
+	void bfmeInit962(Int frames);
+};
+
+class Gen001C9A10
+{
+public:
+	void handle(Int mode);
+};
+
 class Drawable
 {
 	friend class TransportContain;
@@ -397,8 +412,8 @@ if(!containSlot40()) { unsigned flags=((unsigned*)&rider->m_modelConditionFlags)
 		riderDrawable->applyPendingModelConditionFlags(false);
 	}
 
-	if(data->kindOfMask180()->any() && reinterpret_cast<Thing*>(rider)->isKindOfMulti((const BitFlags<116>&)*data->kindOfMask180(),(const BitFlags<116>&)KINDOFMASK_NONE)) owner->clearCondition(4);
-	else if(data->kindOfMask198()->any() && reinterpret_cast<Thing*>(rider)->isKindOfMulti((const BitFlags<116>&)*data->kindOfMask198(),(const BitFlags<116>&)KINDOFMASK_NONE)) owner->clearCondition(5);
+	if(data->kindOfMask180()->any() && reinterpret_cast<Thing*>(rider)->isKindOfMulti((const BitFlags<116>&)*data->kindOfMask180(),(const BitFlags<116>&)KINDOFMASK_NONE)) ((Gen001C9A10 *)owner)->handle(4);
+	else if(data->kindOfMask198()->any() && reinterpret_cast<Thing*>(rider)->isKindOfMulti((const BitFlags<116>&)*data->kindOfMask198(),(const BitFlags<116>&)KINDOFMASK_NONE)) ((Gen001C9A10 *)owner)->handle(5);
 
 	containSlot54(rider);
 	containSlot22(rider, false);
@@ -429,13 +444,13 @@ if(!containSlot40()) { unsigned flags=((unsigned*)&rider->m_modelConditionFlags)
 			if(object) {
 				Drawable* drawable=object->getDrawable();
 				if(drawable) {
-					if(data->scalePassengerDelay()) drawable->bfmeDelayA((Int)(data->passengerDelay()*0.03f));
+					if(data->scalePassengerDelay()) ((BfmeInit962 *)drawable)->bfmeInit962((Int)(data->passengerDelay()*0.03f));
 					else drawable->bfmeDelayB((Int)(data->passengerDelay()*0.03f));
 				}
 			}
 		}
 	} else {
-		if(data->scalePassengerDelay()) riderDrawable->bfmeDelayA((Int)(data->passengerDelay()*0.03f));
+		if(data->scalePassengerDelay()) ((BfmeInit962 *)riderDrawable)->bfmeInit962((Int)(data->passengerDelay()*0.03f));
 		else riderDrawable->bfmeDelayB((Int)(data->passengerDelay()*0.03f));
 	}
 }
