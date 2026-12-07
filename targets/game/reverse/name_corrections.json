@@ -10847,7 +10847,7 @@
   "before_sha256": "f7e5d09f1cbf930ac788454f477de0f8a34230a240809a07b39ad4de302464bb",
   "after_sha256": "d2b55bf8e53365558121bbc7b5b9e7ba359746f86886b4d7d44fffbbd6e4b1ec",
   "evidence": "targets/game/reverse/identity_evidence/00905140-gen-handle.md",
-  "reason": "The matched WaterRenderObjClass::ReAcquireResources source declares DX8Wrapper::Create_Render_Target as returning Gen_005D2040 and stores it in a Gen_005D2040 member. That signature refutes the bank\u2019s RefCountPtr<TextureClass> return."
+  "reason": "The matched WaterRenderObjClass::ReAcquireResources source declares DX8Wrapper::Create_Render_Target as returning Gen_005D2040 and stores it in a Gen_005D2040 member. That signature refutes the bank’s RefCountPtr<TextureClass> return."
  },
  {
   "old_path": "targets/game/reverse/attempts/0x00410f90.cpp",
@@ -22430,5 +22430,25 @@
   "after_sha256": "cd18b31fd4b57cec3642f71fdbb232a426ec76969c64d01311ea572869b05cb2",
   "evidence": "targets/game/reverse/identity_evidence/0034C5E0-one-class-ctor-dtor.md",
   "reason": "This TU's private element view of the ScriptEngine attack-priority array has to be spelled with the ledger's own name for the class: the element ctor row is ??0Rva0034C5E0@@QAE@XZ (0x0034C5E0) and its dtor row is ??1Rva0034C5E0@@UAE@XZ (0x0034E2E0, merged in this commit), because dir32_addresses.csv already records vtable 0x010E7D00 under the two Rva0034C5E0/Rva0034E2E0 names and only dir32_record.py (a full gate) may rewrite that record. Naming the class AttackPriorityInfo here is refuted by the oracle-free vtable record: the class's vtable has two recorded names, so unrecorded_dir32_problem refuses a third. The descriptive name stays in the ledger prose and in the identity evidence."
+ },
+ {
+  "old_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/MapObjectDestructor.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/MapObjectDestructor.cpp",
+  "old_name": "MapObjectBase",
+  "new_name": "Rva00087370Deleting",
+  "before_sha256": "f85ef39719147a666443b392f48e1ae595050bfa85a17eff1cbef7d1124a0bc5",
+  "after_sha256": "20e5fc2deb6f37904c9912911792aa945ea5f97640f38c6b50d4281836a2b9f2",
+  "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
+  "reason": "the private MapObjectBase view is the class whose matched scalar deleting destructor 0x00087370 sits in retail table 0x0107C7DC, which dir32_addresses.csv records as ??_7Rva00087370Deleting@@6B@"
+ },
+ {
+  "old_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMapValidateName.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMapValidateName.cpp",
+  "old_name": "MapObjectBase",
+  "new_name": "Rva00087370Deleting",
+  "before_sha256": "2a48bbb811045633ad39eb6d6d19a96964f9b8b08807a6054939ed5526484767",
+  "after_sha256": "b635687375a0d993cbccee3fd9c912fd389286fca0703e6b436ecae2be595d3f",
+  "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
+  "reason": "the private MapObjectBase view is the class whose matched scalar deleting destructor 0x00087370 sits in retail table 0x0107C7DC, which dir32_addresses.csv records as ??_7Rva00087370Deleting@@6B@"
  }
 ]

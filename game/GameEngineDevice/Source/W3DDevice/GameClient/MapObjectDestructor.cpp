@@ -111,13 +111,19 @@ enum BridgeTowerType { BRIDGE_TOWER_FIRST = 0 };
 // 0x0107C7E0 on entry and 0x0107C7DC -- a one-slot vtable whose slot 0 is a
 // jump thunk -- on the way out, which is the compiler restoring the base
 // vtable after the last destructor has run.
-class MapObjectBase
+//
+// dir32_addresses.csv records 0x0107C7DC as ??_7Rva00087370Deleting@@6B@, and
+// retail's table there reaches exactly that class's matched scalar deleting
+// destructor (0x00087370, game/GameEngine/Source/Common/ScalarDeletingDestructors.cpp),
+// so this base -- an earlier private view spelled MapObjectBase -- takes the
+// recorded class name. WorldHeightMapValidateName.cpp holds the other view.
+class Rva00087370Deleting
 {
 public:
-	virtual ~MapObjectBase() {}
+	virtual ~Rva00087370Deleting() {}
 };
 
-class MapObject : public MapObjectBase
+class MapObject : public Rva00087370Deleting
 {
 public:
 	MapObject *getNext(void) const { return m_nextMapObject; }

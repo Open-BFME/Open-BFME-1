@@ -88,17 +88,17 @@ private:
 
 // Retail clears the list link before it installs MapObject's vptr, which is the
 // order a base-class member initializer gives.
-class MapObjectBase
+class Rva00087370Deleting
 {
 public:
-	MapObjectBase() : m_nextMapObject(0) {}
-	virtual ~MapObjectBase() {}
+	Rva00087370Deleting() : m_nextMapObject(0) {}
+	virtual ~Rva00087370Deleting() {}
 
 protected:
 	class MapObject *m_nextMapObject;		///< +0x04
 };
 
-class MapObject : public MapObjectBase
+class MapObject : public Rva00087370Deleting
 {
 public:
 	MapObject(Coord3D loc, const AsciiString &name, Real angle, Int flags, const Dict *props,
