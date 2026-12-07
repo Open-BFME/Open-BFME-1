@@ -19,7 +19,9 @@
 // swap they come out in a different order: MSVC pulls the second pair's load
 // of the other vector ahead of the first pair's second store.
 
-extern void * (__cdecl *bfmeMemCopy)(void *destination, const void *source, unsigned int bytes);
+// Retail calls the CRT memmove import (IAT slot VA 0x0135945C), as the
+// matched STLport copy helpers do.
+extern "C" __declspec(dllimport) void *__cdecl memmove(void *destination, const void *source, unsigned int bytes);
 
 class BfmeItemH
 {
@@ -53,7 +55,7 @@ inline BfmeItemH **bfmeCopyItems(BfmeItemH **destination, BfmeItemH **first, Bfm
 
 	int bytes = (char *)last - (char *)first;
 
-	return (BfmeItemH **)((char *)bfmeMemCopy(destination, first, bytes) + bytes);
+	return (BfmeItemH **)((char *)memmove(destination, first, bytes) + bytes);
 }
 
 class BfmeVecH
@@ -122,7 +124,7 @@ inline BfmeOwnedI **bfmeCopyOwned(BfmeOwnedI **destination, BfmeOwnedI **first, 
 
 	int bytes = (char *)last - (char *)first;
 
-	return (BfmeOwnedI **)((char *)bfmeMemCopy(destination, first, bytes) + bytes);
+	return (BfmeOwnedI **)((char *)memmove(destination, first, bytes) + bytes);
 }
 
 inline void bfmeSwapSlot(BfmeOwnedI **&left, BfmeOwnedI **&right)

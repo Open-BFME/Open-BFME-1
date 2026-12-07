@@ -14,7 +14,9 @@
 // type's destructor is not virtual.
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile *value);
-extern void * (__cdecl *bfmeMemCopy)(void *destination, const void *source, unsigned int bytes);
+// Retail calls the CRT memmove import (IAT slot VA 0x0135945C), as the
+// matched STLport copy helpers do.
+extern "C" __declspec(dllimport) void *__cdecl memmove(void *destination, const void *source, unsigned int bytes);
 namespace _STL
 {
 // retail 0x0082E5F0 is STLport's private node-pool entry; reach it under its real name.
@@ -43,7 +45,7 @@ inline BfmeOwnedM **bfmeCopyOwned(BfmeOwnedM **destination, BfmeOwnedM **first, 
 
 	int bytes = (char *)last - (char *)first;
 
-	return (BfmeOwnedM **)((char *)bfmeMemCopy(destination, first, bytes) + bytes);
+	return (BfmeOwnedM **)((char *)memmove(destination, first, bytes) + bytes);
 }
 
 class BfmeVecM
@@ -113,7 +115,7 @@ inline BfmeElemN **bfmeCopyElems(BfmeElemN **destination, BfmeElemN **first, Bfm
 
 	int bytes = (char *)last - (char *)first;
 
-	return (BfmeElemN **)((char *)bfmeMemCopy(destination, first, bytes) + bytes);
+	return (BfmeElemN **)((char *)memmove(destination, first, bytes) + bytes);
 }
 
 class BfmeVecN

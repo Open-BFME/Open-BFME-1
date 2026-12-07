@@ -18,7 +18,9 @@
 class GameLogic;
 extern GameLogic *TheGameLogic;						// retail 0x012F0898
 
-extern void * (__cdecl *bfmeMemCopy)(void *destination, const void *source, unsigned int bytes);
+// Retail calls the CRT memmove import (IAT slot VA 0x0135945C), as the
+// matched STLport copy helpers do.
+extern "C" __declspec(dllimport) void *__cdecl memmove(void *destination, const void *source, unsigned int bytes);
 
 class BfmeOwnedP
 {
@@ -46,7 +48,7 @@ inline BfmeOwnedP **bfmeCopyOwned(BfmeOwnedP **destination, BfmeOwnedP **first, 
 
 	int bytes = (char *)last - (char *)first;
 
-	return (BfmeOwnedP **)((char *)bfmeMemCopy(destination, first, bytes) + bytes);
+	return (BfmeOwnedP **)((char *)memmove(destination, first, bytes) + bytes);
 }
 
 class BfmeVecP
