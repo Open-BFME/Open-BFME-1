@@ -64,10 +64,14 @@ public:
 	virtual void bfmeObjectSlot0();
 };
 
-class BfmePlayerObjectDlinkBase
+// The getter is ILT 0x00001140 -> 0x000C8980, defined as
+// ?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ; this view
+// keeps that spelling so the PMF names the defined symbol.
+class Object;
+class BfmeObjectDlinkBase
 {
 public:
-	BfmePlayerObjectDlinkObject *dlink_next_TeamMemberList() const;
+	Object *dlink_next_TeamMemberList() const;
 };
 
 class BfmePlayerObjectDlinkPad
@@ -77,7 +81,7 @@ public:
 };
 
 class BfmePlayerObjectDlinkObject : public BfmePlayerObjectVtbl,
-	public BfmePlayerObjectDlinkBase, public BfmePlayerObjectDlinkPad,
+	public BfmeObjectDlinkBase, public BfmePlayerObjectDlinkPad,
 	public BfmePlayerObjectVbptrCarrier
 {
 public:
@@ -115,8 +119,10 @@ public:
 	BfmePlayerDlinkIterator<BfmePlayerObjectDlinkObject>
 	iterate_TeamMemberList() const
 	{
+		typedef Object *(BfmePlayerObjectDlinkObject::*RawNext)() const;
+		RawNext raw = &BfmeObjectDlinkBase::dlink_next_TeamMemberList;
 		return BfmePlayerDlinkIterator<BfmePlayerObjectDlinkObject>(m_head,
-			BfmePlayerObjectDlinkBase::dlink_next_TeamMemberList);
+			reinterpret_cast<BfmePlayerDlinkIterator<BfmePlayerObjectDlinkObject>::GetNextFunc>(raw));
 	}
 };
 
