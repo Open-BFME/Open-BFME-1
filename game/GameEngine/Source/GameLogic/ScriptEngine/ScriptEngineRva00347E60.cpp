@@ -77,11 +77,17 @@ class ConditionTemplate : public Template {};
 // it (retail 0x00339590 through ILT 0x0001053C, tail-jumping ??1Template).
 class ActionTemplate : public Template {};
 
-class AttackPriorityInfo
+// The element class the ScriptEngine constructor pushes to the EH vector
+// constructor iterator for m_attackPriorityInfo. Its constructor body is retail
+// 0x0034C5E0 (ledger ??0Rva0034C5E0@@QAE@XZ) and its destructor body is retail
+// 0x0034E2E0 (ledger ??1Rva0034C5E0@@UAE@XZ, the same class renamed from the
+// separate Rva0034E2E0 placeholder: both bodies install vtable 0x010E7D00).
+// The class keeps the address-derived name of its constructor site.
+class Rva0034C5E0
 {
 public:
-	AttackPriorityInfo();
-	virtual ~AttackPriorityInfo();
+	Rva0034C5E0();
+	virtual ~Rva0034C5E0();
 
 private:
 	AsciiString m_name;
@@ -148,7 +154,7 @@ protected:
 	_STL::map<ScriptNamePair, ObjectID> m_16058;
 	_STL::map<ScriptNamePair, bool> m_16064;
 	_STL::map<AsciiString, bool> m_16070;
-	AttackPriorityInfo m_attackPriorityInfo[256];                     // +0x1607C
+	Rva0034C5E0 m_attackPriorityInfo[256];                            // +0x1607C
 	int m_numAttackInfo;                                              // +0x1707C
 	int m_17080;
 	int m_17084;

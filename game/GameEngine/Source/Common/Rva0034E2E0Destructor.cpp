@@ -58,10 +58,10 @@ typedef _STL::_Rb_tree<ThingTemplate const *,
 
 void __cdecl operator delete(void *block);
 
-class Rva0034E2E0 : public BfmeBaseVUQ
+class Rva0034C5E0 : public BfmeBaseVUQ
 {
 public:
-	~Rva0034E2E0();
+	~Rva0034C5E0();
 
 private:
 	AsciiString m_str;                                         ///< +0x04
@@ -69,8 +69,9 @@ private:
 	ThingTemplateRbTree *m_tree;                                ///< +0x0C
 };
 
-// @??1Rva0034E2E0@@UAE@XZ 0x0034E2E0
-Rva0034E2E0::~Rva0034E2E0()
+// @??1Rva0034C5E0@@UAE@XZ 0x0034E2E0 (one class with the ctor at 0x0034C5E0;
+// see targets/game/reverse/identity_evidence/0034C5E0-one-class-ctor-dtor.md)
+Rva0034C5E0::~Rva0034C5E0()
 {
 	ThingTemplateRbTree *tree = m_tree;
 
