@@ -29,14 +29,10 @@ class ParticleSystemTemplate;
 enum { BODYDAMAGETYPE_COUNT = 4 };
 enum { BONE_FX_MAX_BONES = 8 };
 
-struct BaseBoneListInfo
-{
-	BaseBoneListInfo();
-	~BaseBoneListInfo();
-
-	unsigned char m_locInfoAndDelays[0x1c];	// BoneLocInfo, GameClientRandomVariable, GameLogicRandomVariable
-	Bool onlyOnce;
-};
+// BaseBoneListInfo is declared after its member types below: retail 0x002882B0
+// and 0x002882E0 inline the AsciiString and GameClientRandomVariable
+// initialisation (16 B, four zero dwords), which an opaque member array or an
+// out-of-line base constructor cannot produce.
 
 // Retail 0x00288280 proves this element has no base: its 16-byte ctor only
 // zeroes boneName and gameClientDelay, so the layout is flat (0x24 bytes,
@@ -65,6 +61,16 @@ struct BoneFXListInfo
 	GameLogicRandomVariable gameLogicDelay;
 	Bool onlyOnce;
 	const FXList *fx;
+};
+
+struct BaseBoneListInfo
+{
+	~BaseBoneListInfo();
+
+	AsciiString m_boneName;                                      // +0x00
+	GameClientRandomVariable m_gameClientDelay;                  // +0x04
+	GameLogicRandomVariable m_gameLogicDelay;                    // +0x10
+	Bool onlyOnce;                                               // +0x1c
 };
 
 struct BoneOCLInfo : public BaseBoneListInfo
