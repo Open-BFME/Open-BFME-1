@@ -22,6 +22,14 @@ consumer unit's build with the line deleted.
 
 ## Landed
 
+Items 24 and 14 landed after this map was first written, as `ca9c5883dd` and
+`e53bcbaec4`: 0x002882B0 and 0x002882E0 are the `m_OCL` / `m_particleSystem`
+element ctors of the matched `??0BoneFXUpdateModuleData`, and their 16-byte
+retail body needed `BaseBoneListInfo` to carry typed members instead of an
+opaque `unsigned char[0x1c]` plus an out-of-line constructor (see
+`identity_evidence/002882b0-bonefx-element-ctors.md`). So items 1, 9, 14 and 24
+are closed; the rows below keep their pre-landing owners for the record.
+
 `f4ddf0e448` -- items 1 and 9 (0x0040768A / 0x004268F5). The two bodies
 0x0034C5E0 and 0x0034E2E0 were owned by two *different* address-derived
 placeholder classes (`??0Rva0034C5E0@@QAE@XZ`, `??1Rva0034E2E0@@UAE@XZ`) while
