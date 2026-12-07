@@ -15,7 +15,7 @@ class UserParser;
 class DataChunkInput;
 struct DataChunkInfo;
 extern "C" int _bfmeVftVE[];
-extern "C" int g_0109C030[];
+extern "C" int g_Va0109C030[];
 
 typedef bool (*BfmeParserCallback)(DataChunkInput &, DataChunkInfo *, void *);
 void bfmeChunkParserVE();
@@ -66,6 +66,6 @@ LibraryMapsParser::LibraryMapsParser(
     LibraryMapsParser *self = this;
     self->m_lists = lists;
     self->m_count = (int *)count;
-    self->m_vftable = g_0109C030;
+    self->m_vftable = g_Va0109C030;
     *self->m_count = 0;
 }
