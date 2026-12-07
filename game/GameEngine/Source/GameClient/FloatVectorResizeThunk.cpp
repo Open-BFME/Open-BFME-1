@@ -52,18 +52,6 @@ public:
 	Type *end() { return _M_finish; }
 	unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
 
-	// erase(iterator, iterator) with _Destroy dropped as a no-op for a POD.
-	// Kept as its own function so __copy_trivial's guard is inlined from the
-	// callee side, which is what leaves the dead compare behind: erase passes
-	// end() as both arguments, so the range is empty by construction and the
-	// length always zero, but neither was known when the guard was written.
-	Type *erase(Type *first, Type *last)
-	{
-		Type *i = __copy_trivial(last, _M_finish, first);
-		_M_finish = i;
-		return first;
-	}
-
 	void resize(unsigned int newSize, Type value);
 
 	// ?_M_fill_insert@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEXPAMIABM@Z
@@ -78,8 +66,15 @@ private:
 template <class Type, class Allocator>
 void vector<Type, Allocator>::resize(unsigned int newSize, Type value)
 {
+	// resize IS erase(begin() + newSize, end()) with _Destroy dropped as a
+	// no-op for a POD, spelled inline: the range it copies is empty by
+	// construction (end() is both arguments), so retail keeps __copy_trivial's
+	// guard and leaves the dead compare behind.  Kept inline rather than
+	// calling a member, because an out-of-line vector<float>::erase COMDAT here
+	// would not be retail's body -- that one belongs to
+	// FloatVectorFillInsertThunk.cpp.
 	if (newSize < size())
-		erase(begin() + newSize, end());
+		_M_finish = __copy_trivial(_M_finish, _M_finish, begin() + newSize);
 	else
 		_M_fill_insert(end(), newSize - size(), value);
 }
