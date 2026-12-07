@@ -59,7 +59,6 @@ dir32,0x01096348,??_7AIGuardPickUpCrateState@@6B@,"retail 0x01096348 is already 
 dir32,0x01096650,_bfmeVftAIHarvestMachine,"retail 0x01096650 is already recorded as ??_7Rva0015F730TailDtor@@6B@; reference that name, not a new one"
 dir32,0x01097144,??_7PartitionFilterSamePlayer@@6B@,"retail 0x01097144 is already recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@; reference that name, not a new one"
 dir32,0x01097238,??_7Rva001812B0AIHordeMachine@@6B@,"retail 0x01097238 is already recorded as ??_7Rva0016ABA0TailDtor@@6B@; reference that name, not a new one"
-dir32,0x01097C60,??_7AIAttackAimAtTargetState@?A0x66c5bdcd@@6B@,"retail 0x01097C60 is already recorded as ??_7AIAttackAimAtTargetState@@6B@ (+1 more); reference that name, not a new one"
 dir32,0x01097DC0,??_7AIAttackFireWeaponState@?A0x249e4e26@@6B@,"retail 0x01097DC0 is already recorded as ??_7AIAttackFireWeaponState@@6B@ (+2 more); reference that name, not a new one"
 dir32,0x01097DC0,??_7AIAttackFireWeaponState@?A0x66c5bdcd@@6B@,"retail 0x01097DC0 is already recorded as ??_7AIAttackFireWeaponState@@6B@ (+2 more); reference that name, not a new one"
 dir32,0x0109A2F0,??_7BfmeStateBC@@6B@,"retail 0x0109A2F0 is already recorded as ??_7AIMoveAndTightenState@@6B@ (+1 more); reference that name, not a new one"
