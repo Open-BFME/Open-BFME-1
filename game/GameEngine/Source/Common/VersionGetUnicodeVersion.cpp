@@ -10,13 +10,21 @@
 #include "string_base.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString : private StringBase<char>
+class AsciiString : public StringBase<char>
 {
 public:
 	AsciiString(const AsciiString &other) : StringBase<char>(other) {}
 	~AsciiString() {}
-	char getCharAt(int index) const { return m_data ? m_data->data[index] : 0; }
 };
+
+// ?getCharAt@AsciiString@@QBEDH@Z is only the pin at 0x00038A14, a 5 B ILT jmp to
+// the real 23 B body ?getCharAt@?$StringBase@D@@QBEDH@Z at 0x0007FB80 (matched in
+// string/StringBase.cpp). Declaring it on AsciiString emitted a COMDAT retail has
+// no name for, so the base gets the body and the call sites mangle to it.
+template <> inline char StringBase<char>::getCharAt(int index) const
+{
+	return m_data ? m_data->data[index] : 0;
+}
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
 class UnicodeString : private StringBase<unsigned short>
