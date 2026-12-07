@@ -1,6 +1,10 @@
 // cl: /O2 /Ob2 /DNDEBUG /MD /Igame/Libraries/Source/WWVegas/WWLib
 #include "ascii_string.h"
-namespace _STL { template<bool Threads,int Instance> class __node_alloc { public: static void _M_deallocate(void*,unsigned int); }; }
+// Retail 0x0076B550 inlines the pool allocator's release and calls the outlined
+// _STL::__node_alloc<true,0>::_M_deallocate at RVA 0x0082E5F0 (that row's own
+// mangling, ?..@@CAXPAXI@Z, is a non-public static, so the call needs access).
+class Cleanup0076B550;
+namespace _STL { template<bool Threads,int Instance> class __node_alloc { static void _M_deallocate(void*,unsigned int); friend class ::Cleanup0076B550; }; }
 class BfmeHandleERU;
 class BfmeThingERU { public:
  char pad00[0x98]; BfmeHandleERU* m_head; BfmeHandleERU* m_tail;
@@ -41,7 +45,7 @@ void Cleanup0076B550::stopParticles(bool preserve) {
    previous->next=next;
    next->previous=previous;
    it->value.~Record0076B550();
-   _STL::__node_alloc<false,0>::_M_deallocate(it,0x1c);
+   _STL::__node_alloc<true,0>::_M_deallocate(it,0x1c);
    it=next;
   } else it=it->next;
  }
