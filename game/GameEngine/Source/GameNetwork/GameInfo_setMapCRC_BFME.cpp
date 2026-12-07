@@ -28,23 +28,23 @@ private:
 	Header *m_data;
 private:
 	void releaseBuffer(void);
+
+public:
+	// ?toLower@AsciiString@@QAEXXZ is only the pin at 0x00887DA0, which is
+	// StringBase<char>::toLower's own matched 229 B body
+	// (game/Libraries/Source/string/StringBaseCaseOps.cpp). The member belongs to
+	// the base, so a TU that declares it on AsciiString makes its call site and
+	// any local copy collide with a name retail does not have.
+	void toLower();
 };
 
-class AsciiString
+class AsciiString : public StringBase<char>
 {
 public:
 	// Retail inlines this forwarder, so the call site encodes
 	// StringBase<char>'s copy ctor at 0x00887B60 directly.
-	AsciiString(const AsciiString &other)
-	{
-		((StringBase<char> *)this)->StringBase<char>::StringBase(
-			*(const StringBase<char> *)&other);
-	}
-	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
-	void toLower();
-
-private:
-	void *m_data;
+	AsciiString(const AsciiString &other) : StringBase<char>(other) {}
+	~AsciiString() { releaseBuffer(); }
 };
 
 struct MapCacheNode
