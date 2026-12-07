@@ -102,7 +102,7 @@ struct Rva00C9EDB8VirtualBase
 	virtual void vbaseSlot0(); virtual void vbaseSlot1(); virtual void vbaseSlot2(); virtual void vbaseSlot3(); virtual void vbaseSlot4();
 };
 struct Rva00C9EE28Base : virtual Rva00C9EDB8VirtualBase { virtual void base064Slot0(); };
-struct Rva00C9EE00Base { virtual void base06CSlot0(); };
+struct Rva00C9EE00 { virtual void base06CSlot0(); };
 struct Rva00C9EDD0Base { virtual void base070Slot0(); };
 
 // Owned objects deleted through their virtual scalar-deleting destructor (slot 0).
@@ -178,7 +178,7 @@ extern ShroudManager *TheShroudManager;
 class AIGroup { public: bool remove(Object *); };
 class BfmeQ1086 { public: void bfmeGo1086A(); };
 
-class Object : public Thing, public Snapshot, public Rva00C9EE28Base, public Rva00C9EE00Base, public Rva00C9EDD0Base
+class Object : public Thing, public Snapshot, public Rva00C9EE28Base, public Rva00C9EE00, public Rva00C9EDD0Base
 {
 public:
 	virtual const char *GetSnapshotName(); virtual void LoadPostProcess(); virtual void DoXfer(Xfer &);
