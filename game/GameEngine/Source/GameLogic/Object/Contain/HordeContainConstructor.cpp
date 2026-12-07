@@ -99,6 +99,20 @@ private:
 	unsigned char m_pad[0x0c];					///< out to sizeof() == 0xE4
 };
 
+///< HordeContain's first base. Its own constructor is inline in the shipped
+///< header, so the call HordeContain's constructor makes is TransportContain's
+///< -- retail ILT 0x000023A1, which tools/ilt_oracle.py confirms is exactly
+///< ??0TransportContain@@QAE@PAVThing@@PBVModuleData@@@Z and contradicts every
+///< SiegeEngineContainBase ctor spelling. The name matters because the vtable
+///< HordeContain installs for this base is recorded at 0x010AEFC4 as
+///< ??_7HordeContain@@6BSiegeEngineContainBase@@@.
+class __declspec(novtable) SiegeEngineContainBase : public TransportContain
+{
+public:
+	SiegeEngineContainBase(Thing *thing, const ModuleData *moduleData)
+		: TransportContain(thing, moduleData) {}
+};
+
 // This interface costs a vptr write but introduces no unwind state.
 class HordeContainEleventhBase
 {
@@ -132,7 +146,7 @@ typedef char Rva0023EAF0TenWordsSize[(sizeof(Rva0023EAF0TenWords) == 0x28) ? 1 :
 typedef char Rva0023EAF0TailSize[(sizeof(Rva0023EAF0Tail) == 0x30) ? 1 : -1];
 
 class HordeContain
-	: public TransportContain,
+	: public SiegeEngineContainBase,
 	  public HordeContainEleventhBase			///< vptr at 0xE4
 {
 public:
@@ -164,7 +178,7 @@ private:
 typedef char HordeContainSize[(sizeof(HordeContain) == 0x224) ? 1 : -1];
 
 HordeContain::HordeContain(Thing *thing, const ModuleData *moduleData)
- : TransportContain(thing, moduleData),
+ : SiegeEngineContainBase(thing, moduleData),
  m_e8(false), m_e9(false), 
  m_13c(false), m_140(0), m_150(0), m_154(0),
  m_1b4(0), m_1b8(0), m_1bc(0), m_1cc(0), m_1d0(0), m_1d4(0),
