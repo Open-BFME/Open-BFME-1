@@ -36,3 +36,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?zero@ICoord3D@@QAEXXZ,0x0001B174,11,matched,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,engine-size,export,deepseek-v4-1-flash
 ??0ICoord2D@@QAE@HH@Z,0x0001AA6D,18,matched,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,engine-size,export,deepseek-v4-1-flash
 ??0ICoord3D@@QAE@HHH@Z,0x0001B094,25,matched,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,engine-size,export,deepseek-v4-1-flash
+??4Region3D@@QAEAAU0@ABU0@@Z,0x0001B8A5,20,matched,game/Libraries/Source/WWVegas/WWMath/region.cpp,engine-size,export,deepseek-v4-1-flash
