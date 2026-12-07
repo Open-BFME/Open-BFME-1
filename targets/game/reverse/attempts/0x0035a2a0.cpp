@@ -93,8 +93,9 @@ static inline int rvaCompareNames(const AsciiString &self, const AsciiString &ot
 static inline bool rvaLookupReleasedInline(Rva00359530StringRecordTable *table, AsciiString *name)
 {
 	unsigned int nameIndex = table->findNameIndex( name );
-	std::vector<int>::const_iterator begin = table->m_nameIndexes.begin();
-	unsigned int count = table->m_nameIndexes.end() - begin;
+	const std::vector<int> &nameIndexes = table->m_nameIndexes;
+	std::vector<int>::const_iterator begin = nameIndexes.begin();
+	unsigned int count = nameIndexes.end() - begin;
 	if ( nameIndex < count )
 	{
 		int recordIndex = table->m_nameIndexes[nameIndex];
