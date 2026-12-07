@@ -22,3 +22,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?SetZAxis@Coord3D@@QAEAAV1@XZ,0x0001982D,17,matched,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,engine-size,export,deepseek-v4-1-flash
 ??0Coord2D@@QAE@MM@Z,0x00015E85,18,matched,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,engine-size,export,deepseek-v4-1-flash
 ??0Coord2D@@QAE@ABV0@@Z,0x00015E6E,19,matched,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,engine-size,export,deepseek-v4-1-flash
+??0Coord2D@@QAE@ABUCoord2DBase@@@Z,0x00015E57,19,matched,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,engine-size,export,deepseek-v4-1-flash
