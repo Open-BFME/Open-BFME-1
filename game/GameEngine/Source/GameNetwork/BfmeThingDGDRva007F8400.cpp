@@ -129,8 +129,8 @@ void Rva007F83F0Callback( Rva007E8810Message *message, BfmeHostBT *owner );
 // Retire ?g_00BF7970@@YAXXZ: use ?Rva007F7970Callback@@YAXPAVRva007E8810Message@@PAVBfmeThingZI@@@Z
 void Rva007F7970Callback( Rva007E8810Message *message, BfmeThingZI *owner );
 
-// Unlanded cdecl callback at retail 0x007F83E0, named after its image address.
-void g_00BF83E0();
+// Retire ?g_00BF83E0@@YAXXZ: use ?Rva007F83E0Callback@@YAXPAVRva007E8810Message@@PAVBfmeThingZI@@@Z
+void Rva007F83E0Callback( Rva007E8810Message *message, BfmeThingZI *owner );
 
 class Gen007F0130
 {
@@ -179,7 +179,7 @@ void BfmeThingDGD::rva007F8400( unsigned char arg34, int arg35, void *forwarded 
 	m_14->v4( &bfmeRva0130AAA0TagSlot, (void *)Rva007F6FE0, this );
 	m_14->v4( &bfmeRva0130AA58TagSlot, (void *)Rva007F6FF0, this );
 	m_14->v4( &bfmeRva0130AB18TagSlot, (void *)Rva007F7000, this );
-	m_14->v4( &bfmeRva0130AB30TagSlot, (void *)g_00BF83E0, this );
+	m_14->v4( &bfmeRva0130AB30TagSlot, (void *)Rva007F83E0Callback, this );
 	m_14->v4( &bfmeRva0130AB00TagSlot, (void *)Rva007F7970Callback, this );
 	m_14->v4( &bfmeRva0130AB24TagSlot, (void *)Rva007F7010, this );
 	m_14->v4( &bfmeRva0130AA88TagSlot, (void *)Rva007F7020, this );
