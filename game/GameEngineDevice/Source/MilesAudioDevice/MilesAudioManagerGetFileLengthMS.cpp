@@ -44,9 +44,12 @@ public:
 		return m_data == 0 || m_data->length == 0;
 	}
 
+	// Retail 0x0005F270: mov eax,[ecx]; test; je; add eax,8; ret, and the null
+	// branch returns the empty string. Without the test our emitted copy is a
+	// shorter body that loses to the kept one.
 	const char *str() const
 	{
-		return reinterpret_cast<const char *>(m_data + 1);
+		return m_data ? reinterpret_cast<const char *>(m_data + 1) : "";
 	}
 };
 
