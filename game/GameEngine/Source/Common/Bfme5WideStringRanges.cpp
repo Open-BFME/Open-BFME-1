@@ -29,7 +29,9 @@ inline void *bfmeAllocate(unsigned int bytes)
 	return bfmeAllocNode(bytes);
 }
 
-extern void * (__cdecl *bfmeMemCopy)(void *destination, const void *source, unsigned int bytes);
+// Retail calls the CRT memmove import (IAT slot VA 0x0135945C,
+// __imp__BfmeMemMove), as the matched Bfme5 clear units do.
+extern "C" __declspec(dllimport) void *__cdecl memmove(void *destination, const void *source, unsigned int bytes);
 
 class Gen_004F9C80
 {
@@ -96,7 +98,7 @@ void Gen_004FA770::bfmeAssign(const short *first, const short *last, void *tag)
 	short *cursor = m_bfmeStart;
 
 	if (last != first)
-		cursor = (short *)((char *)bfmeMemCopy(cursor, first, bytes) + bytes);
+		cursor = (short *)((char *)memmove(cursor, first, bytes) + bytes);
 
 	m_bfmeFinish = cursor;
 	*cursor = 0;
@@ -120,7 +122,7 @@ void Gen_006616A0::bfmeAssign(const short *first, const short *last, void *tag)
 	short *cursor = m_bfmeStart;
 
 	if (last != first)
-		cursor = (short *)((char *)bfmeMemCopy(cursor, first, bytes) + bytes);
+		cursor = (short *)((char *)memmove(cursor, first, bytes) + bytes);
 
 	m_bfmeFinish = cursor;
 	*cursor = 0;

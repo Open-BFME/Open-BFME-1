@@ -11,7 +11,9 @@
 // delete their elements through the vftable and so test for null first; the
 // third calls a deleting helper directly with a flag of 1 and has no test.
 
-extern void * (__cdecl *bfmeMemCopy)(void *destination, const void *source, unsigned int bytes);
+// Retail calls the CRT memmove import (IAT slot VA 0x0135945C,
+// __imp__BfmeMemMove), as the matched Bfme5 clear units do.
+extern "C" __declspec(dllimport) void *__cdecl memmove(void *destination, const void *source, unsigned int bytes);
 
 class BfmeOwnedC
 {
@@ -26,7 +28,7 @@ inline BfmeOwnedC **bfmeCopySlots(BfmeOwnedC **destination, BfmeOwnedC **first, 
 
 	int bytes = (char *)last - (char *)first;
 
-	return (BfmeOwnedC **)((char *)bfmeMemCopy(destination, first, bytes) + bytes);
+	return (BfmeOwnedC **)((char *)memmove(destination, first, bytes) + bytes);
 }
 
 class Gen_003788C0
@@ -96,7 +98,7 @@ inline BfmeOwnedD **bfmeCopyOwned(BfmeOwnedD **destination, BfmeOwnedD **first, 
 
 	int bytes = (char *)last - (char *)first;
 
-	return (BfmeOwnedD **)((char *)bfmeMemCopy(destination, first, bytes) + bytes);
+	return (BfmeOwnedD **)((char *)memmove(destination, first, bytes) + bytes);
 }
 
 class Gen_0038A6F0

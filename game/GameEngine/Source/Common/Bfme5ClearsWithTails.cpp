@@ -27,7 +27,9 @@
 // destructor is not virtual and the pointer stays in a callee-saved register
 // across both calls.
 
-extern void * (__cdecl *bfmeMemCopy)(void *destination, const void *source, unsigned int bytes);
+// Retail calls the CRT memmove import (IAT slot VA 0x0135945C,
+// __imp__BfmeMemMove), as the matched Bfme5 clear units do.
+extern "C" __declspec(dllimport) void *__cdecl memmove(void *destination, const void *source, unsigned int bytes);
 
 void __cdecl operator delete(void *block);			// retail 0x00881EB0
 
@@ -46,7 +48,7 @@ inline BfmeOwnedE **bfmeCopySlots(BfmeOwnedE **destination, BfmeOwnedE **first, 
 
 	int bytes = (char *)last - (char *)first;
 
-	return (BfmeOwnedE **)((char *)bfmeMemCopy(destination, first, bytes) + bytes);
+	return (BfmeOwnedE **)((char *)memmove(destination, first, bytes) + bytes);
 }
 
 class BfmeVecE
@@ -111,7 +113,7 @@ inline BfmeElemF **bfmeCopyElems(BfmeElemF **destination, BfmeElemF **first, Bfm
 
 	int bytes = (char *)last - (char *)first;
 
-	return (BfmeElemF **)((char *)bfmeMemCopy(destination, first, bytes) + bytes);
+	return (BfmeElemF **)((char *)memmove(destination, first, bytes) + bytes);
 }
 
 class BfmeStopF

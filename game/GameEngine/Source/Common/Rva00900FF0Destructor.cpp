@@ -81,7 +81,9 @@ struct Rva00900FF0Elem4
 	char m_bytes[ 4 ];
 };
 
-extern void *(__cdecl *bfmeMemCopy)( void *destination, const void *source, unsigned int bytes );
+// Retail calls the CRT memmove import (IAT slot VA 0x0135945C,
+// __imp__BfmeMemMove), as the matched Bfme5 clear units do.
+extern "C" __declspec(dllimport) void *__cdecl memmove(void *destination, const void *source, unsigned int bytes);
 
 inline Rva00900FF0Elem4 *bfmeCopyRange( Rva00900FF0Elem4 *destination, Rva00900FF0Elem4 *first, Rva00900FF0Elem4 *last )
 {
@@ -89,7 +91,7 @@ inline Rva00900FF0Elem4 *bfmeCopyRange( Rva00900FF0Elem4 *destination, Rva00900F
 		return destination;
 
 	unsigned int bytes = (char *)last - (char *)first;
-	return (Rva00900FF0Elem4 *)((char *)bfmeMemCopy( destination, first, bytes ) + bytes);
+	return (Rva00900FF0Elem4 *)((char *)memmove( destination, first, bytes ) + bytes);
 }
 
 struct Rva00900FF0VectorHolder
