@@ -5,7 +5,7 @@
   "image_base": 4194304,
   "address_convention": "All address fields are RVAs; decoded immediate operands are VAs",
   "generator": "tools/worldbuilder_inventory.py",
-  "generator_sha256": "ed325d8a3fc1445ad982eb7e6f2ed9873e0babcbd68a2ae47d612a768ea9beb2",
+  "generator_sha256": "76d819a6b434ac3da8db44af30749a17c0536820cfc70655a3161b6bed00db20",
   "text_hash_normalization": "CRLF-to-LF; binary fingerprints remain byte-exact",
   "ilt": {
     "start_rva": 4101,
@@ -36,6 +36,10 @@
         "sha256": "29124a2fd0226bb5e2144873004b2629344b3fd412a4f7dc079a8e6bdac6f45f"
       },
       {
+        "path": "inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Tools/WorldBuilder/include/wbview.h",
+        "sha256": "33ac3a2e7139d948ba90f211289b2b4313a44e6c23e53ed8bec8211fc401eb8c"
+      },
+      {
         "path": "inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Tools/WorldBuilder/include/wbview3d.h",
         "sha256": "50a964f2e7159bc57ff49ecf88e3f60354fb4bceb35c7da50989de6524084618"
       },
@@ -58,6 +62,10 @@
       {
         "path": "inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Tools/WorldBuilder/src/WorldBuilderView.cpp",
         "sha256": "f0c284c028b64b799c8aed07a44e0e5cd6cc713ee799b59272137467b68354ff"
+      },
+      {
+        "path": "inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Tools/WorldBuilder/src/wbview.cpp",
+        "sha256": "a235c7fba77313b10fe47cd6100a90727bba1642ac60bac101d62fb4c931da10"
       },
       {
         "path": "inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Tools/WorldBuilder/src/wbview3d.cpp",
