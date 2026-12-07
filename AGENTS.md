@@ -284,10 +284,11 @@ candidates and resweep affected units once it is resolved.
 
 Use the `inputs/reference/open-bfme-2` and `inputs/reference/bfme2-rebuild`
 submodules for donor discovery and shared reconstruction, linking and naming
-evidence. On initialization, and before BFME 1
-work when the last successful check is missing or over 72 hours old, fetch
-official `Open-BFME/Open-BFME-2` and `Open-BFME/BFME2-Rebuild` `master`, compare
-commit IDs, and preserve dirty or unpublished submodule work.
+evidence. On initialization, and before BFME 1 work when the last successful
+check is missing or over 72 hours old, fetch `master` from the official
+`Open-BFME/Open-BFME-2` repository and `main` from the official
+`Open-BFME/BFME2-Rebuild` repository. Compare commit IDs and preserve dirty
+or unpublished submodule work.
 
 Initialize cross-repository references without recursion. Do not initialize a
 nested reference back to BFME 1 or BFME 2. Initialize other required build
