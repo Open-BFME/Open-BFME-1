@@ -91,9 +91,33 @@ re-derive it.
 
 ## Reference-source sweeps
 
-Use `inputs/reference/open-bfme-2` as a source and evidence reference, not a
-replacement for BFME 1's own build inputs. Initialize it with
-`git submodule update --init inputs/reference/open-bfme-2`.
+Use `inputs/reference/open-bfme-2` and `inputs/reference/bfme2-rebuild` as
+source and evidence references, not replacements for BFME 1's own build inputs.
+Initialize them with `git submodule update --init inputs/reference/open-bfme-2
+inputs/reference/bfme2-rebuild`.
+
+`bfme2-rebuild` is the better-shaped donor of the two: real clean C++ in real
+files instead of per-function dumps. Read it at these paths:
+
+- `src/Code/<path>` is BFME 1's `game/<path>`; 480 of its 948 game sources are
+  paths this repo also has. `src/unk/O<addr>.cpp` has no confirmed name: no
+  mapping.
+- `include/` holds the shared headers a body needs; `include/Draft/` layouts are
+  unproven.
+- `worklist/files.tsv` (owned functions, bytes not yet matched, header) and
+  `worklist/link_ranked.tsv` rank its per-file progress.
+- `baseline/game.dat` is its retail 1.06 image (VA = RVA + `0x400000`) and
+  `reference/` its Zero Hour copy — neither is BFME 1's.
+- `docs/recipes.md`, `docs/naming.md`, `docs/hard_rows.md` and
+  `docs/anti-patterns.md` carry its shape, naming and dead-end notes.
+
+What does not transfer: addresses, sizes, vtable slots and pins; layouts and
+class keys (reconcile with `tools/class_contract.py`, never copy a header in);
+names (a lead for `docs/naming_evidence.md`, not an EA name or a vendor vote);
+its `// cl:` flags and STLport configuration; and its `config/`, `expected/`,
+`tools/`, `ci/` ledger and gates, which are not evidence for a BFME 1 row.
+Recount the overlap with `comm` over the two file lists; do not assume a path
+maps because a name looks similar.
 Initialize cross-repository references without recursion. Do not initialize a
 nested reference back to BFME 1 or BFME 2. Initialize other required build
 dependencies explicitly. Zero Hour is already available in BFME 1's own
@@ -115,6 +139,10 @@ BFME 2.
    claims; `--offline` means inspection only. Stale input hashes require a new
    scan. Ambiguous, truncated and conflicting-string matches never qualify as
    unique recoveries. No search result establishes identity or verifies a row.
+   The rebuild donor is not indexed by `bfme2_sweep.py`: search it directly with
+   `rg` at the mapped path (`source` field of the row in BFME 1 `game/`), and
+   read its `docs/recipes.md`, `docs/naming.md` and `worklist/` before writing
+   the body yourself.
 2. For Zero Hour, use `GeneralsMD/`, not `Generals/`. Run
    `python3 tools/zh_sweep.py compile` when the object cache is missing or its
    source, headers, toolchain or flags changed (`--force` for changed inputs),
@@ -254,11 +282,12 @@ candidates and resweep affected units once it is resolved.
 
 ## BFME 2 reference freshness
 
-Use the `inputs/reference/open-bfme-2` submodule for donor discovery and shared
-reconstruction, linking and naming evidence. On initialization, and before BFME 1
+Use the `inputs/reference/open-bfme-2` and `inputs/reference/bfme2-rebuild`
+submodules for donor discovery and shared reconstruction, linking and naming
+evidence. On initialization, and before BFME 1
 work when the last successful check is missing or over 72 hours old, fetch
-official `Open-BFME/Open-BFME-2` `master`, compare commit IDs, and preserve dirty
-or unpublished submodule work.
+official `Open-BFME/Open-BFME-2` and `Open-BFME/BFME2-Rebuild` `master`, compare
+commit IDs, and preserve dirty or unpublished submodule work.
 
 Initialize cross-repository references without recursion. Do not initialize a
 nested reference back to BFME 1 or BFME 2. Initialize other required build

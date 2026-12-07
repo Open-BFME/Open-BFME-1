@@ -3,3 +3,8 @@
 	url = https://github.com/Open-BFME/Open-BFME-2.git
 	fetchRecurseSubmodules = false
 	shallow = true
+[submodule "inputs/reference/bfme2-rebuild"]
+	path = inputs/reference/bfme2-rebuild
+	url = https://github.com/Open-BFME/BFME2-Rebuild.git
+	fetchRecurseSubmodules = false
+	shallow = true
