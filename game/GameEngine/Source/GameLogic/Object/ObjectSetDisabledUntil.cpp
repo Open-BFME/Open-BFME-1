@@ -6,7 +6,6 @@
 
 
 #include "ascii_string.h"
-extern AsciiString TheEmptyString;
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 
 class AudioEventRTS
@@ -153,7 +152,7 @@ void ObjectSetDisabledUntilShim::setDisabledUntil(DisabledType type, UnsignedInt
 	if (disabledType < 0 || disabledType >= 11)
 		return;
 
-	AudioEventRTS sound(TheEmptyString, 0);
+	AudioEventRTS sound(AsciiString::TheEmptyString, 0);
 	if (disabledType == 5 && !((Thing *)self)->isKindOf((KindOfType)0x48))
 	{
 		sound = *(AudioEventRTS *)((char *)theAudioClient()->getMiscAudio() + 0x7E0);
