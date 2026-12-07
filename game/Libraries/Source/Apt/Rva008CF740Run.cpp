@@ -1,31 +1,31 @@
-// ?d_008cf740@@YAXXZ
-// partial score=0.8130046748831279 date=2026-09-22
 // ?run@Rva008CF740@@QAEXPAVRva008CF740Value@@0H@Z
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-// Complete address-derived reconstruction of RVA 008CF740, 2353B.
-// See ANALYSIS.md for retail offsets, contracts, and EH states 0..9.
-// No original hub class/member identity is claimed. No naked/inline assembly.
-// Retail frame: push -1/handler/old-FS; sub esp,1c; save ebx,ebp,esi,edi;
-// final ret 0c. Actual compiler frame is measured in PROGRESS.md, not asserted.
-// Callee RVAs and global VAs are distinct: image base is 00400000.
-// Standalone object reconstruction; opaque external declarations are NOT new pins.
-// The active bank is filed under ?d_008cf740@@YAXXZ; probe the run symbol above.
+// Address-derived reconstruction of retail RVA 0x008CF740 (2353 B, thiscall,
+// ret 0x0C). Replaces gen-dump ?d_008cf740@@YAXXZ. Byte-exact (modulo
+// relocation slots) per tools/probe.py; every relocation resolves to the
+// retail operand through existing ledger/pin names (see handoff.md).
+// Identity lead (unproven): AptActionInterpreter::callFunction(AptValue *,
+// AptValue *, int) -- native (kind 9) / script-function (kind 10, slot4C 1|2)
+// dispatch. The address-derived pinned name is kept.
+// No naked/inline assembly.
 
 struct Rva008CF740Block { unsigned short refs; };
-extern Rva008CF740Block g_default012D5298;
-extern void (__cdecl **Rva01337A30ReleaseTable)(void *);
+class EAStringC { public: class StringDataC; };
+extern EAStringC::StringDataC g_rva012D5298Empty;
+struct BfmeStringPool3AF0 { void *m_alloc; void (__cdecl *m_free)(void *storage); };
+extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
 
 class BfmeStrVKI
 {
 public:
-    BfmeStrVKI() { m_block = &g_default012D5298; ++g_default012D5298.refs; }
+    BfmeStrVKI() { m_block = &(*(Rva008CF740Block *)&g_rva012D5298Empty); ++(*(Rva008CF740Block *)&g_rva012D5298Empty).refs; }
     BfmeStrVKI(const char *p) { bfmeSetVKI(p); }
     void bfmeSetVKI(const char *p); // 0089E680, ret4
     __forceinline BfmeStrVKI &operator=(const BfmeStrVKI &other)
     {
         ++other.m_block->refs;
         Rva008CF740Block *old = m_block;
-        if (--old->refs == 0) Rva01337A30ReleaseTable[1](old);
+        if (--old->refs == 0) g_rva01337A30AllocPair->m_free(old);
         m_block = other.m_block;
         return *this;
     }
@@ -33,7 +33,7 @@ public:
     {
         Rva008CF740Block *p = m_block;
         --p->refs;
-        if (p->refs == 0) Rva01337A30ReleaseTable[1](p);
+        if (p->refs == 0) g_rva01337A30AllocPair->m_free(p);
     }
     Rva008CF740Block *m_block;
 };
@@ -54,10 +54,9 @@ public:
     virtual void slot38(); virtual void slot3C();
     virtual void slot40(); virtual void slot44();
     virtual void slot48(); virtual int slot4C();
-    Rva008CF740Value *rva0089C290(BfmeStrVKI *, Rva008CF740Value *);
     __forceinline Rva008CF740StringValue *stringView()
     {
-        if ((m_04 & 0x3f) == 1) return (Rva008CF740StringValue *)this;
+        int t = m_04 & 0x3f; if (t == 1) return (Rva008CF740StringValue *)this;
         return (Rva008CF740StringValue *)m_20;
     }
     unsigned m_04;
@@ -109,12 +108,12 @@ struct Rva008CF740D2
 };
 
 extern void *Rva008C4890(unsigned bytes);
-class Rva8CBC80Derived
+class Rva008C48C0HeaderedDelete { public: static void operator delete(void *storage, unsigned int size); };
+class Rva8CBC80Derived : public Rva008C48C0HeaderedDelete
 {
 public:
     Rva8CBC80Derived();
     static void *operator new(unsigned bytes) { return Rva008C4890(bytes); }
-    static void operator delete(void *, unsigned); // EH only: RVA 008C48C0, cdecl
     char m_00[0x18];
 };
 class BfmeStackBB { public: void bfmePopN(int); };
@@ -128,10 +127,15 @@ class Rva8D0D80Table
 public:
     void add(Rva8D0D80String *, Rva8D0D80Value *);
 };
-extern Value *g_fallback013379BC;
-extern Value *g_value013387D8;
-extern BfmeStrVKI g_string01338710;
-extern BfmeStrVKI g_string01338700;
+class AptValue;
+extern AptValue *g_bfmeFallbackDB;
+struct Rva00899C20Registry;
+extern Rva00899C20Registry *g_Va013387D8;
+extern BfmeStrVKI g_Va01338710String;
+// VA 0x01338700: loader-zero four-byte string cell (one block pointer), written by the
+// Apt init dump d_008bf100 (references at +0x4143/+0x4170) and read here and by
+// Rva008CCED0BytecodeRunner.cpp under the same spelling ?g_Va01338700@@3HA.
+int g_Va01338700;
 
 struct Rva008CF740Array
 {
@@ -143,13 +147,21 @@ struct Rva008CF740Array
     }
 };
 
+class Rva8CD130String;
+class Rva8CD130Value;
+class Rva8CD130State { public: void append(void *, void *, Rva8CD130String *, Rva8CD130Value *, int, int, int); };
+class Rva00899770;
+class Rva008AE770Stack { public: Rva00899770 *createString(void *, int, BfmeStrVKI *, int, int, int); };
+class Rva008CCED0BytecodeRunner { public: unsigned char *run(void *, void *, int); };
+
+class BfmeNode1220 { public: int bfmeTest1220(int *, int); };
+
 class Rva008CF740
 {
 public:
     void run(Value *argument1, Value *argument2, int argument3);
-    bool rva008CC690(Value *, void *, BfmeStrVKI *, Value *, int, int, int); // ret1C, AL
-    Value *rva008CC940(Value *, void *, BfmeStrVKI *, int, int, int); // ret18, EAX
-    unsigned char *rva008CCED0(unsigned char *, Value *, int); // ret0C, EAX cursor
+    __forceinline Value *rva008CC940(Value *context, int scope, BfmeStrVKI *name, int a, int b, int c)
+    { return (Value *)((Rva008AE770Stack *)this)->createString(context, scope, name, a, b, c); }
     int m_00; unsigned m_04; Value **m_08;
     int m_0C; unsigned m_10; Value **m_14;
     char m_18[0x18];
@@ -160,6 +172,17 @@ public:
     int m_5C; void *m_60;
     char m_64[0x18];
     void *m_7C;
+};
+
+struct Rva008CF740Frames
+{
+    int m_count; unsigned m_04; int m_width; Value **m_base; Value **m_top;
+    __forceinline void push() { Value **p = m_base + m_width * m_count++; m_top = p; }
+    __forceinline void pop1() { if (m_count == 0) m_top = m_base; else { --m_count; m_top = m_base + m_width * (m_count - 1); } }
+    __forceinline void pop2() { m_top = m_count == 0 ? m_base : (--m_count, m_base + (m_count - 1) * m_width); }
+    __forceinline void pop3() { Value **t; if (m_count == 0) t = m_base; else { Value **b = m_base; --m_count; t = b + (m_count - 1) * m_width; } m_top = t; }
+    __forceinline void pop4() { if (m_count == 0) { m_top = m_base; return; } --m_count; m_top = m_base + (m_count - 1) * m_width; }
+    __forceinline Value **pushRet() { m_top = m_base + m_width * m_count++; return m_top; }
 };
 
 struct Rva008CF740Slot
@@ -204,7 +227,13 @@ void Rva008CF740::run(Value *argument1, Value *argument2, int argument3)
                     ((unsigned char)bound->isKind13() &&
                      (bound->m_60 & 0xc0000) == 0) ||
                     (bound->m_60 & 0xc0000) == 0x80000)
-                    goto unusable;
+                {
+                    ((BfmeStackBB *)this)->bfmePopN(argument3);
+                    Value *value = (*(Value **)&g_bfmeFallbackDB);
+                    m_08[m_00++] = value;
+                    if (!value->marked()) value->slot00();
+                    goto finished;
+                }
                 m_5C = body->m_10;
                 m_60 = body->m_14;
                 Value *frame = (Value *)function->m_20;
@@ -213,14 +242,14 @@ void Rva008CF740::run(Value *argument1, Value *argument2, int argument3)
                 const int limit = body->m_04 < argument3 ? body->m_04 : argument3;
                 for (int i = 0; i < body->m_04; ++i)
                 {
-                    Value *value = i < limit ? m_08[m_00 - i - 1] : g_fallback013379BC;
+                    Value *value = i < limit ? m_08[m_00 - i - 1] : (*(Value **)&g_bfmeFallbackDB);
                     BfmeStrVKI name(body->m_08[i]);
-                    rva008CC690(function->m_28, 0, &name, value, 0, 1, 0);
+                    ((Rva8CD130State *)this)->append(function->m_28, 0, (Rva8CD130String *)&name, (Rva8CD130Value *)value, 0, 1, 0);
                 }
                 ((BfmeStackBB *)this)->bfmePopN(argument3);
                 m_38[m_30++] = argument1;
                 argument1->slot00();
-                rva008CCED0(body->m_18, function->m_28, body->m_0C);
+                ((Rva008CCED0BytecodeRunner *)this)->run(body->m_18, function->m_28, body->m_0C);
                 ((Rva008CF740Array *)&m_30)->pop();
                 if (m_3C > 0 && m_3C != saved3C)
                 {
@@ -229,7 +258,7 @@ void Rva008CF740::run(Value *argument1, Value *argument2, int argument3)
                     for (; count > 0; --count)
                     {
                         name = BfmeStrVKI(entryText(m_44[m_3C - 1]));
-                        ((Rva8D0D80Table *)((char *)m_14[m_0C - 1] + 8))->add(
+                        Value *scope = m_14[m_0C - 1]; ((Rva8D0D80Table *)((char *)scope + 8))->add(
                             (Rva8D0D80String *)&name, 0);
                         m_44[m_3C - 1]->slot04();
                         --m_3C;
@@ -252,7 +281,7 @@ void Rva008CF740::run(Value *argument1, Value *argument2, int argument3)
                     (bound->m_60 & 0xc0000) == 0x80000)
                 {
                     ((BfmeStackBB *)this)->bfmePopN(argument3);
-                    Value *value = g_fallback013379BC;
+                    Value *value = (*(Value **)&g_bfmeFallbackDB);
                     m_08[m_00++] = value;
                     if (!value->marked()) value->slot00();
                     goto finished;
@@ -262,13 +291,13 @@ void Rva008CF740::run(Value *argument1, Value *argument2, int argument3)
                 Value *frame = (Value *)function->m_20;
                 if (frame == 0) frame = (Value *)new Rva8CBC80Derived;
                 ((BfmeThing937E *)&m_0C)->bfmeGo937E((BfmeItem937E *)frame);
-                m_58 = m_54 + m_50 * m_48++;
+                ((Rva008CF740Frames *)&m_48)->push();
                 const int width = m_50;
-                for (int r = 0; r < width; ++r) m_58[r] = g_fallback013379BC;
+                for (int r = 0; r < width; ++r) m_58[r] = (*(Value **)&g_bfmeFallbackDB);
                 const int limit = body->m_04 < argument3 ? body->m_04 : argument3;
                 for (int i = 0; i < body->m_04; ++i)
                 {
-                    Value *value = i < limit ? m_08[m_00 - i - 1] : g_fallback013379BC;
+                    Value *value = i < limit ? m_08[m_00 - i - 1] : (*(Value **)&g_bfmeFallbackDB);
                     Rva008CF740Formal2 *formal = body->m_0C + i;
                     if (formal->m_00)
                     {
@@ -278,7 +307,7 @@ void Rva008CF740::run(Value *argument1, Value *argument2, int argument3)
                     else
                     {
                         BfmeStrVKI name(formal->m_04);
-                        rva008CC690(function->m_28, 0, &name, value, 0, 1, 0);
+                        ((Rva8CD130State *)this)->append(function->m_28, 0, (Rva8CD130String *)&name, (Rva8CD130Value *)value, 0, 1, 0);
                     }
                 }
                 ((BfmeStackBB *)this)->bfmePopN(argument3);
@@ -288,46 +317,46 @@ void Rva008CF740::run(Value *argument1, Value *argument2, int argument3)
                 Value *value = 0;
                 if (body->m_0A & 1)
                 {
-                    value = function->m_28->rva0089C290(&g_string01338710, 0);
+                    value = (Value *)((BfmeNode1220 *)function->m_28)->bfmeTest1220((int *)&g_Va01338710String, 0);
                     m_58[next++] = value;
                     if (value) value->slot00();
                 }
                 if (body->m_0A & 4)
                 {
-                    value = g_fallback013379BC;
+                    value = (*(Value **)&g_bfmeFallbackDB);
                     m_58[next++] = value;
                     if (value) value->slot00();
                 }
                 if (body->m_0A & 0x10)
                 {
-                    value = rva008CC940(argument1, 0, &g_string01338700, 1, 1, 0);
+                    value = rva008CC940(argument1, 0, &(*(BfmeStrVKI *)&g_Va01338700), 1, 1, 0);
                     if (value == 0 || (value->m_04 & 0x8000) == 0)
-                        value = function->m_28->rva0089C290(&g_string01338700, 0);
+                        value = (Value *)((BfmeNode1220 *)function->m_28)->bfmeTest1220((int *)&(*(BfmeStrVKI *)&g_Va01338700), 0);
                     m_58[next++] = value;
                     if (value) value->slot00();
                 }
                 if (body->m_0A & 0x40)
                 {
                     BfmeStrVKI name("_root");
-                    value = function->m_28->rva0089C290(&name, 0);
+                    value = (Value *)((BfmeNode1220 *)function->m_28)->bfmeTest1220((int *)&name, 0);
                     m_58[next++] = value;
                     if (value) value->slot00();
                 }
                 if (body->m_0A & 0x80)
                 {
                     BfmeStrVKI name("_parent");
-                    value = function->m_28->rva0089C290(&name, 0);
-                    if (value == 0) value = g_fallback013379BC;
+                    value = (Value *)((BfmeNode1220 *)function->m_28)->bfmeTest1220((int *)&name, 0);
+                    if (value == 0) value = (*(Value **)&g_bfmeFallbackDB);
                     m_58[next++] = value;
                     if (value) value->slot00();
                 }
                 if (body->m_0B & 1)
                 {
-                    m_58[next] = g_value013387D8;
+                    m_58[next] = (*(Value **)&g_Va013387D8);
                     // Retail +069D..06B0 retains the previous value, not the global.
                     if (value) value->slot00();
                 }
-                rva008CCED0(body->m_1C, function->m_28, body->m_10);
+                ((Rva008CCED0BytecodeRunner *)this)->run(body->m_1C, function->m_28, body->m_10);
                 ((Rva008CF740Array *)&m_30)->pop();
                 if (m_3C > 0 && m_3C != saved3C)
                 {
@@ -336,7 +365,7 @@ void Rva008CF740::run(Value *argument1, Value *argument2, int argument3)
                     for (; count > 0; --count)
                     {
                         name = BfmeStrVKI(entryText(m_44[m_3C - 1]));
-                        ((Rva8D0D80Table *)((char *)m_14[m_0C - 1] + 8))->add(
+                        Value *scope = m_14[m_0C - 1]; ((Rva8D0D80Table *)((char *)scope + 8))->add(
                             (Rva8D0D80String *)&name, 0);
                         m_44[m_3C - 1]->slot04();
                         --m_3C;
@@ -348,19 +377,18 @@ void Rva008CF740::run(Value *argument1, Value *argument2, int argument3)
                     {
                         if (m_58[body->m_0C[i].m_00])
                             m_58[body->m_0C[i].m_00]->slot04();
-                        m_58[body->m_0C[i].m_00] = g_fallback013379BC;
+                        m_58[body->m_0C[i].m_00] = (*(Value **)&g_bfmeFallbackDB);
                     }
                 }
                 for (int r = 0; r < width; ++r)
                 {
-                    Value *v = m_58[r];
-                    // Retail +0837 reads the flag word before checking v for null.
-                    if (*(unsigned short *)((char *)v + 6) & 0xfff)
-                        ((Rva008CF740Slot *)(m_58 + r))->release();
-                    m_58[r] = g_fallback013379BC;
+                    if (*(unsigned short *)((char *)m_58[r] + 6) & 0xfff)
+                    {
+                        if (m_58[r]) m_58[r]->slot04();
+                    }
+                    m_58[r] = (*(Value **)&g_bfmeFallbackDB);
                 }
-                if (m_48 == 0) m_58 = m_54;
-                else { --m_48; m_58 = m_54 + m_50 * (m_48 - 1); }
+                ((Rva008CF740Frames *)&m_48)->pop2();
                 m_14[m_0C - 1]->slot04();
                 --m_0C;
                 m_5C = saved.saved5C;
@@ -372,11 +400,12 @@ void Rva008CF740::run(Value *argument1, Value *argument2, int argument3)
 unusable:
     ((BfmeStackBB *)this)->bfmePopN(argument3);
     {
-        Value *value = g_fallback013379BC;
+        Value *value = (*(Value **)&g_bfmeFallbackDB);
         m_08[m_00++] = value;
         if (!value->marked()) value->slot00();
     }
 finished:
-    if (m_7C != 0 && m_00 > saved.entryCount - argument3)
-        ((BfmeA1232 *)this)->bfmePop1232(m_00 - saved.entryCount + argument3);
+    int post = m_00;
+    if (m_7C != 0 && post > saved.entryCount - argument3)
+        ((BfmeA1232 *)this)->bfmePop1232(post - saved.entryCount + argument3);
 }

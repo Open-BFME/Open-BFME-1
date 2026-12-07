@@ -38103,7 +38103,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008cde50@@YAXXZ,,0x008CDE50,907,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccde50
 ?d_008cf030@@YAXXZ,,0x008CF030,380,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccf030
 ?d_008cf5a0@@YAXXZ,,0x008CF5A0,408,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccf5a0
-?d_008cf740@@YAXXZ,,0x008CF740,2353,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccf740
 ?d_008d0080@@YAXXZ,,0x008D0080,2566,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00cd0080
 ?d_008d0f10@@YAXXZ,,0x008D0F10,1579,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00cd0f10
 ?d_008d1ca0@@YAXXZ,,0x008D1CA0,419,game/gen_asm/d_008d1540.asm,matched,gen-dump;ghidra=FUN_00cd1ca0
@@ -173473,3 +173472,4 @@ _piChannelUserChangedNickA,,0x0086B810,68,game/GameEngine/Source/GameNetwork/Gam
 ?DoXfer@LivingWorldLogic@@UAEXAAVXfer@@@Z,,0x003C4490,542,game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldLogicDoXfer.cpp,matched,model=claude-opus-5-5;host=vm
 ??$_M_allocate_and_copy@PBUICoord2D@@@?$vector@UICoord2D@@V?$allocator@UICoord2D@@@_STL@@@_STL@@IAEPAUICoord2D@@IPBU2@0@Z,,0x009F5370,94,game/Libraries/Source/WWVegas/WWLib/vector_ICoord2D_M_allocate_and_copyThunk.cpp,matched,Lift: naked __emit body replaced by the real STLport vector member-template body;model=deepseek-v4-1-flash;host=ymo-workstation
 ?ableToAdvance@AIDockMachine@@SA_NPAVState@@PAX@Z,,0x0014E6B0,63,game/GameEngine/Source/GameLogic/AI/AIDock.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0014e6b0-aidockmachine-abletoadvance.md;AIDockMachine state predicate: ILT oracle CONFIRMED for the plain name at 0x0014E6B0 (p_false 6.5e-04); body now reads State::m_machine at +0x1C and m_approachPosition at +0x44 through the file own retail-offset helpers; the address-tagged twin body is retired;model=deepseek-v4-1-flash-1017;host=ymo-workstation
+?run@Rva008CF740@@QAEXPAVRva008CF740Value@@0H@Z,,0x008CF740,2353,game/Libraries/Source/Apt/Rva008CF740Run.cpp,matched,model=claude-opus-5-5;host=vm
