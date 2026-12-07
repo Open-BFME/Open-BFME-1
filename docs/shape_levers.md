@@ -2331,6 +2331,15 @@ is worse (136 B): the real body must be visible. Source:
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/BfmeAptScreenLanLobby_getGameInfoRva00516850.cpp;
 handoff targets/game/reverse/attempt_support/20261106-00519150-lanlobby-update-visible-callee.md.
 
+2026-12-07, Pathfinder::rva003EDF90 (0x003EDF90, 631 B, `/DNDEBUG /MD`): the same
+lever sets the **frame size**. With `worldToCell(const Coord3D*, ICoord2D*)` only declared,
+`&cell` escapes and the goal zone takes its own slot (frame 0x24 or 0x2C, 40 B of diffs).
+Defining it in the TU as `inline __declspec(noinline)` with the matched sibling's body
+(it stays a call to the 0x003D7EC0 COMDAT) lets VC7.1 put the goal zone in the dead
+`cell.x` slot: frame 0x20, EXACT. Source:
+targets/game/reverse/attempts/0x003edf90.cpp (exact bank; landing blocked on a pin conflict,
+targets/game/reverse/attempt_support/20261207-003edf90-exact-pin-delta-ilt-deadlock.md).
+
 ## A datum that is file-static in retail cannot stay a data row (2026-10-21)
 
 When a bank is exact only while a global is `static`, believe it: retail's

@@ -1,5 +1,5 @@
 // ?slowDoesPathExist@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z
-// partial score=0.27 date=2026-09-27
+// partial score=0.233 date=2026-09-27
 // cl: /DNDEBUG /MD /EHsc
 //
 // Retail 0x003EDF90 (631 bytes) checks whether an object can reach a target
