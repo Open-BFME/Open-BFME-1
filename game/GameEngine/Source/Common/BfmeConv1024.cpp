@@ -61,7 +61,10 @@ public:
 	__declspec(noinline) void bfmeDrop1024(int id);
 };
 
-extern BfmeN1024 *g_bfmeN1024;
+// Retail's global at 0x012F64BC is ParticleSystemManager *TheParticleSystemManager;
+// this unit reads it through its BfmeN1024 view.
+class ParticleSystemManager;
+extern ParticleSystemManager *TheParticleSystemManager;
 
 enum ParticleSystemID { RvaParticleSystemIDInvalid = 0 };
 
@@ -99,7 +102,7 @@ public:
 void BfmeB1024::bfmeGo1024B(void)
 {
 	if (m_bfmeList.m_bfmeHead != 0) {
-		g_bfmeN1024->bfmeDrop1024(m_bfmeId);
+		((BfmeN1024 *)TheParticleSystemManager)->bfmeDrop1024(m_bfmeId);
 		m_bfmeList.bfmeClear1024();
 		m_bfmeId = 0;
 	}

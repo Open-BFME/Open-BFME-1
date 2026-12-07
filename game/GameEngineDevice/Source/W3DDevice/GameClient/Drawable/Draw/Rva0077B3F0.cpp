@@ -189,7 +189,10 @@ struct Rva0077B3F0Data
 
 class TerrainLogic;
 extern TerrainLogic *TheTerrainLogic;
-extern Rva0077B3F0Manager *g_va012F64BC;
+// Retail's global at 0x012F64BC is ParticleSystemManager *TheParticleSystemManager;
+// this unit reads it through its Rva0077B3F0Manager view.
+class ParticleSystemManager;
+extern ParticleSystemManager *TheParticleSystemManager;
 extern U32 g_rva0075b2e0_value;
 // Retail 0x012F1464 is EA's GameClient *TheGameClient, defined once in
 // game/GameEngine/Source/GameClient/GameClient.cpp.  Rva0077B3F0Client is a
@@ -316,10 +319,10 @@ void Rva0077B3F0::method(const Matrix3D *transform)
             h018->rva005BDE00(&pos);
         else
         {
-            Rva0077B3F0Template *t = g_va012F64BC->rva005C9F90(data->WadingParticleSys);
+            Rva0077B3F0Template *t = ((Rva0077B3F0Manager *)TheParticleSystemManager)->rva005C9F90(data->WadingParticleSys);
             if (t)
             {
-                h018.rva005C21D0(g_va012F64BC->rva005C3A30(t,true));
+                h018.rva005C21D0(((Rva0077B3F0Manager *)TheParticleSystemManager)->rva005C3A30(t,true));
                 if (h018)
                 {
                     h018->rva005BDE00(&pos);
