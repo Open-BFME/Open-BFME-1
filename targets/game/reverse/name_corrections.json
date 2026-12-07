@@ -22480,5 +22480,25 @@
   "after_sha256": "69f50df1f25c5f97fc2e8d661bfad85055cc8a2e2c048dd337925a870caa22ca",
   "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
   "reason": "the private PlayerFilter0041E9E0 view is the filter class whose table retail reads at 0x01097144, recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@ and already spelled that way in AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp"
+},
+  {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/Rva002A1780NearestObject.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/Rva002A1780NearestObject.cpp",
+  "old_name": "PlayerFilter002A1780",
+  "new_name": "Rva0016A9F0FunctorValueWrapper",
+  "before_sha256": "d0b3c4fdbc668e17c9d8690d87626e7e8a3557d93acdcfe2040cbde263363767",
+  "after_sha256": "a73343a98601a7c6c176374d5d1de86ae2246615c066f4e9a69dff3686a03872",
+  "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
+  "reason": "the private PlayerFilter002A1780 view is the filter class whose table retail reads at 0x01097144, recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@ and already spelled that way in AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp"
+},
+  {
+  "old_path": "game/GameEngine/Source/GameLogic/System/VictorySystemNotifyCell.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/VictorySystemNotifyCell.cpp",
+  "old_name": "PlayerFilter002A1780",
+  "new_name": "Rva0016A9F0FunctorValueWrapper",
+  "before_sha256": "2532e874fd65f85d893aff52c50c4653c353d4ba8844c5be7e151a4626e09dc6",
+  "after_sha256": "0e4ecb2ee238b4d89dc34db6ce81589c54508c8f0bc4ca20545ce479a86d737a",
+  "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
+  "reason": "the private PlayerFilter002A1780 view is the filter class whose table retail reads at 0x01097144, recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@ and already spelled that way in AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp"
 }
 ]

@@ -68,3 +68,13 @@ already-named units model (AIAttackFireWeaponStateUpdateThunk.cpp:270,
 LargeGroupBonusUpdate_update.cpp:228). One retail table cannot belong to four different
 call-site classes, so the per-unit name is the outlier and the recorded spelling is
 used.
+
+## PlayerFilter002A1780 -> Rva0016A9F0FunctorValueWrapper (0x01097144)
+
+`game/GameEngine/Source/GameLogic/System/VictorySystemNotifyCell.cpp` and
+`game/GameEngine/Source/GameLogic/Object/Update/Rva002A1780NearestObject.cpp` each
+declared the same destructor / `allow` / `getPlayerMask` / `Player *` filter under the
+row's own RVA (0x002A1780). Both DIR32 sites read 0x01097144 -- the unit's own comment
+already says `vtable 0x01097144: base vtable, m_next, Player* at +8` -- which
+`dir32_addresses.csv` records as `??_7Rva0016A9F0FunctorValueWrapper@@6B@`, the name two
+other units already use for this filter shape. The per-row spelling is the outlier.
