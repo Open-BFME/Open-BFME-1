@@ -29,6 +29,20 @@ private:
 	unsigned char m_data[8];
 };
 
+///< CivilianSpawnCollide's first base. Retail records the table this
+///< constructor installs as ??_7CivilianSpawnCollide@@6BCivilianSpawnCollideBase@@@
+///< (0x010AA21C), so the base is spelled CivilianSpawnCollideBase; its own
+///< constructor is inline in the shipped header and forwards to the
+///< ObjectModule constructor this body really calls. Spelling the base
+///< ObjectModule emitted the retired
+///< ??_7CivilianSpawnCollide@@6BObjectModule@@@ at that same table.
+class CivilianSpawnCollideBase : public ObjectModule
+{
+public:
+	CivilianSpawnCollideBase(Thing *thing, const ModuleData *moduleData)
+		: ObjectModule(thing, moduleData) {}
+};
+
 class CivilianSpawnCollideIface1
 {
 public:
@@ -41,7 +55,7 @@ public:
 	virtual void civilianSpawnCollideIface2Anchor() = 0;
 };
 
-class CivilianSpawnCollide : public ObjectModule,
+class CivilianSpawnCollide : public CivilianSpawnCollideBase,
 	public CivilianSpawnCollideIface1,
 	public CivilianSpawnCollideIface2
 {
@@ -51,6 +65,6 @@ public:
 
 // ??0CivilianSpawnCollide@@QAE@PAVThing@@PBVModuleData@@@Z
 CivilianSpawnCollide::CivilianSpawnCollide(Thing *thing, const ModuleData *moduleData)
-	: ObjectModule(thing, moduleData)
+	: CivilianSpawnCollideBase(thing, moduleData)
 {
 }
