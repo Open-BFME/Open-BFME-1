@@ -88,11 +88,15 @@ static const FieldParse TheStaticGameLODFieldParseTable[] =
 	{ "TextureReductionFactor",		INI::parseInt,					NULL,	offsetof( StaticGameLODInfo, m_textureReduction ) },
 };
 
-static const char *StaticGameLODNames[]=
+// BFME: six static levels, external linkage (retail VA 0x012A73E4, 24 bytes;
+// read by the INI LOD-level parser in INI_fieldParsers.cpp).
+const char *StaticGameLODNames[]=
 {
+	"VeryLow",
 	"Low",
 	"Medium",
 	"High",
+	"UltraHigh",
 	"Custom"
 };
 
