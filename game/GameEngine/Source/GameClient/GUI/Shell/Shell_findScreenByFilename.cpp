@@ -7,19 +7,6 @@
 
 #define NULL 0
 
-template <typename T>
-class StringBase
-{
-public:
-	Int compareNoCase(const StringBase<T> &that) const throw();
-
-private:
-	void *m_data;
-private:
-	void releaseBuffer(void);
-	friend class AsciiString;
-};
-
 struct BfmeAsciiStringData
 {
 	UnsignedShort m_refCount;
@@ -28,26 +15,37 @@ struct BfmeAsciiStringData
 	UnsignedShort m_pad;
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
+template <typename T>
+class StringBase
 {
 public:
-	AsciiString(const AsciiString &that);
-	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
-
+	// Both of these are retail's on the base: ?isEmpty@AsciiString@@QBE_NXZ and
+	// ?compareNoCase@AsciiString@@QBEHABV1@@Z are only pins (0x0000C752 and
+	// 0x00027471), ILT jmps to the matched 22 B and 91 B bodies
+	// ?isEmpty@?$StringBase@D@@QBE_NXZ (0x0005E4C0) and
+	// ?compareNoCase@?$StringBase@D@@QBEHABV1@@Z (0x00090570) in
+	// string/StringBase.cpp. Declaring them on AsciiString made this TU's kept
+	// definitions names retail does not have.
 	Bool isEmpty(void) const
 	{
 		return m_data == 0 || m_data->m_len == 0;
 	}
 
-	Int compareNoCase(const AsciiString &that) const throw()
-	{
-		return ((const StringBase<char> *)this)->compareNoCase(
-			*(const StringBase<char> *)&that);
-	}
+	Int compareNoCase(const StringBase<T> &that) const throw();
 
 private:
 	BfmeAsciiStringData *m_data;
+private:
+	void releaseBuffer(void);
+	friend class AsciiString;
+};
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+class AsciiString : public StringBase<char>
+{
+public:
+	AsciiString(const AsciiString &that);
+	~AsciiString() { releaseBuffer(); }
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/WindowLayout.h
