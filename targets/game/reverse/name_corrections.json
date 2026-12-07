@@ -22470,5 +22470,15 @@
   "after_sha256": "396d46f5032d2306b12753b86c3042a0520db083164513ce168a4bb1ba8eb7ce",
   "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
   "reason": "the private PlayerFilter0028AE90 view is the filter class whose table retail reads at 0x01097144, recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@ and already spelled that way in AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp"
+},
+  {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableTiming0041E9E0.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/DrawableTiming0041E9E0.cpp",
+  "old_name": "PlayerFilter0041E9E0",
+  "new_name": "Rva0016A9F0FunctorValueWrapper",
+  "before_sha256": "953ae34e479b51e55fd4f39cd966f5702894574375f4f77bee947fb40dcbedc3",
+  "after_sha256": "69f50df1f25c5f97fc2e8d661bfad85055cc8a2e2c048dd337925a870caa22ca",
+  "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
+  "reason": "the private PlayerFilter0041E9E0 view is the filter class whose table retail reads at 0x01097144, recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@ and already spelled that way in AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp"
 }
 ]

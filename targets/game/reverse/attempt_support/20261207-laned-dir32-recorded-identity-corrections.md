@@ -56,3 +56,15 @@ and two other units already model this same filter shape under that name:
 one shared filter class, not one class per call site, which is what the single retail
 table says too. The private per-unit name is therefore the outlier; the recorded
 spelling is used instead, and the row's own gate passes with the exemption deleted.
+
+## PlayerFilter0041E9E0 -> Rva0016A9F0FunctorValueWrapper (0x01097144)
+
+`game/GameEngine/Source/GameClient/DrawableTiming0041E9E0.cpp` declared its private
+`class PlayerFilter0041E9E0 : public PartitionFilter` with the destructor / `allow` /
+`getPlayerMask` shape and named it after the row's own RVA 0x0041E9E0. The row's DIR32
+site reads 0x01097144, which `dir32_addresses.csv` records as
+`??_7Rva0016A9F0FunctorValueWrapper@@6B@`; that is the same single filter table the two
+already-named units model (AIAttackFireWeaponStateUpdateThunk.cpp:270,
+LargeGroupBonusUpdate_update.cpp:228). One retail table cannot belong to four different
+call-site classes, so the per-unit name is the outlier and the recorded spelling is
+used.
