@@ -22,7 +22,57 @@
 // is the pre-decremented value, so the last child is visited first.
 //
 // IDENTITY IS NOT RECOVERED.  Every class name here is derived from the address.
-#include <vector>
+//
+// The vector is a TU-local view, not the header: this body only needs the
+// element type and push_back's shape, and the real <vector> would also emit its
+// own _M_insert_overflow COMDAT, duplicating the strong definition
+// ObjectPointerVectorOverflowThunk.cpp owns for the same instantiation.
+#include <new>
+
+namespace _STL
+{
+struct __true_type
+{
+	__true_type()
+	{
+	}
+};
+
+template <class Type>
+class allocator
+{
+};
+
+template <class T1, class T2>
+inline void _Construct(T1 *destination, const T2 &value)
+{
+	new ((void *)destination) T1(value);
+}
+
+template <class Type, class Allocator = allocator<Type> >
+class vector
+{
+public:
+	void push_back(const Type &value)
+	{
+		if (_M_finish != _M_end_of_storage)
+		{
+			_Construct(_M_finish, value);
+			++_M_finish;
+		}
+		else
+			_M_insert_overflow(_M_finish, value, __true_type(), 1, true);
+	}
+
+protected:
+	void _M_insert_overflow(Type *position, const Type &value,
+		const __true_type &, unsigned int, bool);
+
+	Type *_M_start;
+	Type *_M_finish;
+	Type *_M_end_of_storage;
+};
+}
 
 class Object;
 
