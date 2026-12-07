@@ -62,9 +62,25 @@ private:
 	};
 
 	Header *m_data;
+
+public:
+	// Retail names these on the base, not on AsciiString: ?isNotEmpty@AsciiString@@
+	// is only the pin at 0x0002D5C4, a 5 B ILT jmp to the real 40 B body
+	// ?isNotEmpty@?$StringBase@D@@QBE_NXZ at 0x0005E510 (matched in
+	// string/StringBase.cpp). A TU-local AsciiString copy is therefore a COMDAT
+	// that is not retail's body.
+	bool isEmpty() const
+	{
+		return m_data == 0 || m_data->m_length == 0;
+	}
+
+	bool isNotEmpty() const
+	{
+		return !isEmpty();
+	}
 };
 
-class AsciiString : private StringBase<char>
+class AsciiString : public StringBase<char>
 {
 public:
 	AsciiString() : StringBase<char>() {}
@@ -76,10 +92,6 @@ public:
 	const char *str() const
 	{
 		return m_data ? m_data->m_text : "";
-	}
-	Bool isNotEmpty() const
-	{
-		return m_data != 0 && m_data->m_length != 0;
 	}
 };
 
