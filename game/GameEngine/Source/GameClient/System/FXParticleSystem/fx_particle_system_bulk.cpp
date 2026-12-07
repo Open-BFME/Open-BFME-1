@@ -1844,7 +1844,7 @@ extern const char g_011142AC[] = "Frequency3";
 extern const char g_011142A4[] = "Phase3";
 // ?g_010A141C@FXParticleSystem@@3QBDB: 2 retail bytes including the NUL.
 extern const char g_010A141C[] = "Y";
-extern const char g_010AF400[];
+extern const char g_Va010AF400[];
 // ?g_0109D84C@FXParticleSystem@@3QBDB: 6 retail bytes including the NUL.
 extern const char g_0109D84C[] = "Speed";
 // ?g_01113FD4@FXParticleSystem@@3QBDB: 11 retail bytes including the NUL.
@@ -9299,7 +9299,7 @@ void OrthoEmissionVelocityModuleTemplate::writeINI(File &file, unsigned int flag
 
     U1Pair *zComponent = (U1Pair *)((unsigned char *)this + 0x24);
     if (zComponent->m_x != 0.0f || zComponent->m_y != 0.0f)
-        u1Do_005C9030((void *)&stream, (void *)flags, ( void *)g_010AF400, zComponent);
+        u1Do_005C9030((void *)&stream, (void *)flags, ( void *)g_Va010AF400, zComponent);
 
     {
         writeStreamText(file,

@@ -77,7 +77,6 @@ dir32,0x010AC338,??_7OpenContainModuleData@@6B@,"nothing in the ledger owns 0x01
 dir32,0x010ADE98,??_7GarrisonContainModuleData@@6B@,"nothing in the ledger owns 0x010ADE98. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010AE8E0,??_7HordeContainEleventhBase@@6B@,"retail 0x010AE8E0 is already recorded as ??_7Rva002321A0@@6B@; reference that name, not a new one"
 dir32,0x010AEFC4,??_7HordeContain@@6BTransportContain@@@,"retail 0x010AEFC4 is already recorded as ??_7HordeContain@@6BSiegeEngineContainBase@@@; reference that name, not a new one"
-dir32,0x010AF400,?g_010AF400@FXParticleSystem@@3QBDB,"nothing in the ledger owns 0x010AF400. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010AFAC4,??_7HordeGarrisonContain@@6B?$OpenContainSecondaryBase@$06@@@,"nothing in the ledger owns 0x010AFAC4. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010AFAD4,??_7HordeGarrisonContain@@6B?$OpenContainSecondaryBase@$05@@@,"nothing in the ledger owns 0x010AFAD4. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010AFB10,??_7HordeGarrisonContain@@6B?$OpenContainSecondaryBase@$04@@@,"nothing in the ledger owns 0x010AFB10. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
