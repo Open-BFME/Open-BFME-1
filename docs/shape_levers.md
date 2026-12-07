@@ -4893,3 +4893,32 @@ Hypothesis, not proven: the true arm's ECX definition steers the allocator befor
 two `movzx` are merged at the join.
 
 Source: game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldLogicDoXfer.cpp.
+
+## An inlined helper's vector `size()` rotates the whole caller's `this` (2026-12-07)
+
+Mismatch: the 350-byte unique-name helper `0x0035A2A0`
+(`?rvaUniqueName0035a2a0@...`, VC7.1 `/DNDEBUG /MD /EHsc`, STLport) with the
+inlined bounds check `if (nameIndex < count)` over a `std::vector<int>`. A named
+begin iterator plus a named iterator-difference count reproduces retail everywhere
+except a begin/end register mirror (48 non-relocation bytes: retail `mov ecx,[ebx]`
+/ `mov edx,[ebx+4]` / `sub edx,ecx`, ours swapped). Writing the same test as
+`nameIndex < table->m_nameIndexes.size()` is reported in the earlier note as
+keeping retail's begin/end registers but losing the table-in-EBX attractor.
+
+Measured here, that trade is not local: the `size()` spelling (unnamed 351 B/249
+diffs, named `unsigned count = (unsigned)size()` 353 B/252) rotates the *whole*
+function, starting at +0x20 where retail saves `this` with `mov ebx,ecx` and the
+`size()` builds save it with `mov esi,ecx`. Every later register follows, so the
+attractor does not "fall out of EBX" because of the vector operation - the function
+was compiled with a different callee-saved base register from the prologue on.
+
+Lever, if a `size()` form is ever needed: restore `this`-in-EBX first (reduce
+callee-saved pressure in the enclosing function), then judge the vector spelling.
+Five other bounded spellings of the named form stay at 48 and do not move the
+mirror: `std::distance` 50, a `const std::vector<int>&` local 48, a `const int*`
+begin from `&*begin()` with a cast unnamed count 48, count declared before begin 50,
+`*(begin+i)` with the `!= -1` test first 338 B/179. A record pointer local (347 B/141)
+and a positive `recordIndex >= 0` test (337 B/165) are much worse.
+
+Source: targets/game/reverse/attempts/0x0035a2a0.cpp.
+Handoff: targets/game/reverse/attempt_support/lane3-donor-twin-inventory-20261207.md.
