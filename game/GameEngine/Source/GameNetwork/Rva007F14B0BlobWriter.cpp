@@ -60,8 +60,13 @@ struct Rva007F14B0Record
 	int downloadCount;
 };
 
-// Retail 0x0130A5F4: this request's TXN name pointer (not in dir32_addresses.csv).
+// Retail 0x0130A5F4: this request's TXN name pointer. The VA lies past .data's
+// virtual size, so it is a loader-zero cell, and 0x007F14C1 (the load below) is
+// its only absolute reference in retail .text. Defined here, the consumer being
+// its only reader, the way the Fesl txn cells are defined in
+// V2FeslTxnRequests.cpp.
 extern const char *g_0130A5F4;
+const char *g_0130A5F4 = 0;
 
 class Rva007F14B0BlobWriter
 {
