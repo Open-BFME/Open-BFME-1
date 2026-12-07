@@ -13,6 +13,12 @@
 namespace _STL {
 template <> void vector<unsigned char, allocator<unsigned char> >::_M_insert_overflow(
     unsigned char *, unsigned char const &, __true_type const &, unsigned int, bool);
+
+// Same suppression for the member insert() reaches: this TU's
+// _M_fill_insert COMDAT is not retail's body either, and the ledger's
+// partition-manager copy (PartitionManager.cpp) is.
+template <> void vector<unsigned char, allocator<unsigned char> >::_M_fill_insert(
+    unsigned char *, unsigned int, unsigned char const &);
 }
 
 // Address-derived view: retail passes the fill byte by value, unlike the
