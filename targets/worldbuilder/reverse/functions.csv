@@ -40,3 +40,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??0Region2D@@QAE@ABVCoord2D@@0@Z,0x0001A3AF,34,matched,game/Libraries/Source/WWVegas/WWMath/region.cpp,engine-size,export,deepseek-v4-1-flash
 ??4RGBColor@@QAEAAU0@ABU0@@Z,0x0001BC88,18,matched,game/Libraries/Source/WWVegas/WWMath/color.cpp,engine-size,export,deepseek-v4-1-flash
 ??8@YA_NABURGBColor@@0@Z,0x0001BC9E,58,matched,game/Libraries/Source/WWVegas/WWMath/color.cpp,engine-size,export,deepseek-v4-1-flash
+?Set@Matrix4D@@QAEAAV1@MMMMMMMMMMMMMMMM@Z,0x000198EA,104,matched,game/Libraries/Source/WWVegas/WWMath/Matrix4DSetNative.cpp,engine-size,export,deepseek-v4-1-flash
