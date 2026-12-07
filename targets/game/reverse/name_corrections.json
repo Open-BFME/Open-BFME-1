@@ -22450,5 +22450,25 @@
   "after_sha256": "b635687375a0d993cbccee3fd9c912fd389286fca0703e6b436ecae2be595d3f",
   "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
   "reason": "the private MapObjectBase view is the class whose matched scalar deleting destructor 0x00087370 sits in retail table 0x0107C7DC, which dir32_addresses.csv records as ??_7Rva00087370Deleting@@6B@"
- }
+ },
+  {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/VeterancyCrateCollideExecute.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/VeterancyCrateCollideExecute.cpp",
+  "old_name": "PlayerFilter0028AE90",
+  "new_name": "Rva0016A9F0FunctorValueWrapper",
+  "before_sha256": "4ca98bed9f5b22e8884dbeb9d21c4aed537f73e13f31af1b030202992ab80a9d",
+  "after_sha256": "0995fd8f47c34294703b07c746cfafe9add6fb2b659d91646c53610fd2941ab9",
+  "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
+  "reason": "the private PlayerFilter0028AE90 view is the filter class whose table retail reads at 0x01097144, recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@ and already spelled that way in AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp"
+},
+  {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/CommandButtonHuntUpdateScanClosestTarget.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/CommandButtonHuntUpdateScanClosestTarget.cpp",
+  "old_name": "PlayerFilter0028AE90",
+  "new_name": "Rva0016A9F0FunctorValueWrapper",
+  "before_sha256": "15c4f3712269dd81cd5b39e19f1801b479c84cf393c38675cb2b3e9f23f96223",
+  "after_sha256": "396d46f5032d2306b12753b86c3042a0520db083164513ce168a4bb1ba8eb7ce",
+  "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
+  "reason": "the private PlayerFilter0028AE90 view is the filter class whose table retail reads at 0x01097144, recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@ and already spelled that way in AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp"
+}
 ]

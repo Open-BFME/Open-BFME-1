@@ -37,3 +37,22 @@ enter a derived class's mangling.
 The second recorded spelling at the address, `??_7Rva00087320@@6B@`, is still
 referenced through `__identifier` by
 `game/GameEngine/Source/Common/Rva00C6FCC0Cleanup.cpp` and stays recorded.
+
+## PlayerFilter0028AE90 -> Rva0016A9F0FunctorValueWrapper (0x01097144)
+
+`CommandButtonHuntUpdateScanClosestTarget.cpp` and `VeterancyCrateCollideExecute.cpp`
+each declared a private `class PlayerFilter0028AE90 : public PartitionFilter` whose
+name came from the *row's own* RVA 0x0028AE90, not from the table it installs. The
+scanning row's DIR32 site reads 0x01097144, and the unit's own evidence block already
+records that table as `vtable 0x01097144 (three slots: destructor, allow,
+getPlayerMask)` with slot [1] = 0x00430C6F and slot [2] = 0x0043A9E0.
+`dir32_addresses.csv` records 0x01097144 as `??_7Rva0016A9F0FunctorValueWrapper@@6B@`,
+and two other units already model this same filter shape under that name:
+`game/GameEngine/Source/GameLogic/AI/AIAttackFireWeaponStateUpdateThunk.cpp:270` and
+`game/GameEngine/Source/GameLogic/Object/Update/LargeGroupBonusUpdate_update.cpp:228`
+(both `class ... : public PartitionFilter` with a single `Player *` member and the same
+`allow`/`getPlayerMask` overrides). Zero Hour's
+`GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h:637` shows the shape is
+one shared filter class, not one class per call site, which is what the single retail
+table says too. The private per-unit name is therefore the outlier; the recorded
+spelling is used instead, and the row's own gate passes with the exemption deleted.

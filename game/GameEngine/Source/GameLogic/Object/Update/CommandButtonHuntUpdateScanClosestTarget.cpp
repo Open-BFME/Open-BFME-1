@@ -112,7 +112,12 @@ extern const KindOfMaskType KINDOFMASK_NONE;
 //   ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0); Relationship getPlayerMask -> table
 //   0x00C85DC0 slot [2] = 0x004034DB = ?j_000034db onto the rowed non-virtual
 //   ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (78 B, 0x001DC910).
-//   PlayerFilter0028AE90 is this row's own address-derived class: its table
+//   The player filter this row builds (a private view earlier spelled
+//   PlayerFilter0028AE90 after the row's own RVA 0x0028AE90) is the class whose
+//   table dir32_addresses.csv records at 0x01097144 as
+//   ??_7Rva0016A9F0FunctorValueWrapper@@6B@ -- the spelling
+//   AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp
+//   already use for the same shape -- and this row's own table
 //   (VA 0x00C97144) names slot [1] = 0x00430C6F = ?j_00030c6f onto the rowed
 //   28-byte ?bfmeGoESB@BfmeThingESB@@QAE_NPAVBfmeObjESA@@@Z (0x001DC8B0) and
 //   slot [2] = 0x0043A9E0 = ?j_0003a9e0 onto the rowed 14-byte
@@ -127,8 +132,8 @@ extern void j_0003b9e4();	// ILT onto ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0)
 extern void j_000034db();	// ILT onto ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
 extern void j_00027958();	// ILT onto Rva0025ED50ObjectFilter::allow body 0x001DCDB0
 extern void j_0003e748();	// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD70
-extern void j_00030c6f();	// ILT onto PlayerFilter0028AE90::allow body 0x001DC8B0
-extern void j_0003a9e0();	// ILT onto PlayerFilter0028AE90::getPlayerMask body 0x001DC890
+extern void j_00030c6f();	// ILT onto Rva0016A9F0FunctorValueWrapper::allow body 0x001DC8B0
+extern void j_0003a9e0();	// ILT onto Rva0016A9F0FunctorValueWrapper::getPlayerMask body 0x001DC890
 
 class PartitionFilter
 {
@@ -219,11 +224,11 @@ public:
 };
 
 // vtable 0x01097144 (three slots: destructor, allow, getPlayerMask).
-class PlayerFilter0028AE90 : public PartitionFilter
+class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
 {
 public:
-	PlayerFilter0028AE90(Player *player) : m_player(player) {}
-	virtual ~PlayerFilter0028AE90() {}
+	Rva0016A9F0FunctorValueWrapper(Player *player) : m_player(player) {}
+	virtual ~Rva0016A9F0FunctorValueWrapper() {}
 	virtual Bool allow(Object *object)
 	{
 		typedef Bool (__stdcall *Call)(Object *);
@@ -587,7 +592,7 @@ Object *CommandButtonHuntUpdate::scanClosestTarget()
 				Real range = spTemplate->getViewObjectRange();
 				Object *mine;
 				{
-					PlayerFilter0028AE90 filterPlayer(me->getControllingPlayer());
+					Rva0016A9F0FunctorValueWrapper filterPlayer(me->getControllingPlayer());
 					mine = ThePartitionManager->getClosestObject(
 						other->getPosition(), range, 1,
 						PartitionFilterAcceptByKindOf(
