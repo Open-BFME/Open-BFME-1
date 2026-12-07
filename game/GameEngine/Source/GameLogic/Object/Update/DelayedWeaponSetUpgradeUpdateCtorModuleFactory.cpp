@@ -46,14 +46,29 @@ protected:
 // __purecall (0x00C8C500), and the fourth sub-table at 0x010BD3E8 opens
 // the same way. Declaring the slot pure virtual is what makes the emitted
 // table reference __purecall instead of an undefined body.
+// DelayedWeaponSetUpgradeUpdate's deep base. Retail records the table at
+// 0x010BD53C as ??_7DelayedWeaponSetUpgradeUpdate@@6BDWSU_DeepBase@@@, so the
+// level between the module and ObjectModule is spelled DWSU_DeepBase; spelling
+// it ObjectModule emitted the retired
+// ??_7DelayedWeaponSetUpgradeUpdate@@6BObjectModule@@@ at that same table. Its
+// constructor and destructor are inline in the shipped header: the ctor
+// forwards to ObjectModule's (the shared ILT 0x000170E4 call this body really
+// makes) and the dtor is ObjectModule's, so no new symbol is needed.
+class DWSU_DeepBase : public ObjectModule
+{
+public:
+    DWSU_DeepBase(Thing *thing, const ModuleData *moduleData)
+        : ObjectModule(thing, moduleData) {}
+};
+
 class DWSU_Iface1 { public: virtual void slot() = 0; };
 class DWSU_Iface2 { public: virtual void slot() = 0; };
 
-class DWSU_UpdateModule : public ObjectModule, public DWSU_Iface1, public DWSU_Iface2
+class DWSU_UpdateModule : public DWSU_DeepBase, public DWSU_Iface1, public DWSU_Iface2
 {
 public:
     DWSU_UpdateModule(Thing *thing, const ModuleData *moduleData)
-        : ObjectModule(thing, moduleData), m_f14(0), m_f18(-1), m_f1c(-1) {}
+        : DWSU_DeepBase(thing, moduleData), m_f14(0), m_f18(-1), m_f1c(-1) {}
 
 private:
     unsigned int m_f14;
