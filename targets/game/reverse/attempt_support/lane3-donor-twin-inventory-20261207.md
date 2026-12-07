@@ -99,6 +99,53 @@ a boundary repair. The repairs a later session can still take:
   more bodies. See the note in `re_attempts.log` for the size() mechanism
   discovery (the whole body rotates `this` from EBX to ESI).
 
+## 6. The 60 rows whose attempt records never mention the donor
+
+Of the 73 named rows with a donor body, only **13** have an attempt record that
+mentions the donor at all (`donor`/`BFME 2`/`BFME2`/`rebuild`). The other 60 were
+attempted against Zero Hour, a guessed layout or the assembly alone, so the donor
+body at the listed path and line has never been read for them. Ordered by retail
+size; `hits` is how many `re_attempts.log` lines name the row.
+
+| RVA | retail | donor | hits | identity | donor body |
+| --- | --- | --- | --- | --- | --- |
+| 0x003FDCF0 | 153 | 199 | 12 | Path::PeekPastClimbPortal | pathfinder_path.cpp:123 |
+| 0x00538530 | 279 | 244 | 64 | AptOnlineCustomMatch::UpdatePings | AptOnlineCustomMatch.cpp:141 |
+| 0x001F9180 | 342 | 290 | 10 | DynamicPortalBehaviour::IsEndPortalAboveWall | DynamicPortalBehaviour.cpp:156 |
+| 0x00139B40 | 350 | 211 | 40 | ThingFactory::newTemplate | ThingFactory.cpp:249 |
+| 0x008CF030 | 380 | 1905 | 12 | AptActionInterpreter::_FunctionAptActionCallMethod | AptActionInterpreter.cpp:3437 |
+| 0x003FC380 | 430 | 371 | 17 | PathfindLayer::ClassifyWallCells | pathfinder_path.cpp:411 |
+| 0x0057EDB0 | 514 | 327 | 7 | AptSkirmish::OnUpdateData | AptSkirmish.cpp:387 |
+| 0x00719CD0 | 534 | 394 | 12 | W3DShaderManager::createGaussianVector | W3DShaderManager.cpp:163 |
+| 0x00741360 | 545 | 529 | 18 | W3DView::moveCameraOrLocatorAlongSplinePath | W3DView.cpp:1911 |
+| 0x003EDF90 | 631 | 835 | 18 | Pathfinder::QuickDoesPathExist | pathfinder.cpp:1217 |
+| 0x003EDC50 | 657 | 506 | 72 | Pathfinder::GetAircraftPath | pathfinder.cpp:1183 |
+| 0x000F2A00 | 674 | 487 | 23 | Team::tryToRecruit | Team.cpp:1493 |
+| 0x0041BAC0 | 695 | 513 | 8 | Drawable::createEmbeddedPortals | Drawable.cpp:2004 |
+| 0x006B1690 | 695 | 323 | 16 | MilesAudioManager::processPushMusicRequest | MilesAudioManager.cpp:956 |
+| 0x008BC3E0 | 767 | 688 | 17 | AptAnimationPoolData::HandleFocusButton | AptInput.cpp:609 |
+| 0x0039F0A0 | 781 | 601 | 28 | ObjectFilter::testTemplate | ObjectFilter.cpp:151 |
+| 0x003D2490 | 800 | 442 | 19 | LargeGroupAudio::parseLargeGroupAudioMapDefinition | LargeGroupAudio.cpp:68 |
+| 0x00426C60 | 813 | 635 | 5 | Eva::iniParseNewEvaEvent | Eva.cpp:343 |
+| 0x007BF3C0 | 824 | 736 | 6 | W3DVolumetricShadow::updateVolumes | W3DVolumetricShadow.cpp:179 |
+| 0x00273F90 | 917 | 850 | 7 | AIUpdateInterface::update | AIUpdate.cpp:3539 |
+| 0x000FFE30 | 974 | 1319 | 20 | BuildAssistant::isLocationLegalToBuild | BuildAssistant.cpp:564 |
+| 0x002632F0 | 988 | 1051 | 8 | OCLSpecialPower::doSpecialPowerAtLocation | OCLSpecialPower.cpp:96 |
+| 0x0068BAC0 | 999 | 740 | 14 | LANAPI::handleRequestGameLeave | LANAPIhandlers.cpp:366 |
+| 0x0043E700 | 1002 | 846 | 29 | InGameUI::updateMilitarySubtitle | InGameUI.cpp:945 |
+| 0x0024ED40 | 1066 | 1292 | 8 | SlaughterHordeContain::AddHordeMember | SlaughterHordeContain.cpp:242 |
+| 0x006B9500 | 1071 | 903 | 24 | MilesAudioManager::addOrResumeAudioEvent | MilesAudioManager.cpp:946 |
+| 0x00182F70 | 1107 | 1135 | 19 | AIAttackMeleeHordeApproachTargetState::computePath | AIStates.cpp:3132 |
+| 0x002440E0 | 1147 | 939 | 20 | HordeMeleeSwarm::updateMeleeAttack | HordeMeleeSwarm.cpp:147 |
+| 0x00574500 | 1152 | 890 | 12 | AptScoreScreen::OnSystemMsg | AptScoreScreen.cpp:154 |
+
+These are the only rows in the anonymous pool where a donor body is both
+identifiable and unread, so they are where a donor pass can still change an
+outcome. Two cautions before using the line numbers: a donor body's size is BFME
+2's, and the 0x003EDF90 entry is the opposite case - the exact body there is
+Zero Hour's `clientSafeQuickDoesPathExist` and the donor's `QuickDoesPathExist`
+(835 B) is a different function.
+
 ## 5. Recipe, if the ledger changes
 
 `build/` scratch (untracked) reproduced both counts:
