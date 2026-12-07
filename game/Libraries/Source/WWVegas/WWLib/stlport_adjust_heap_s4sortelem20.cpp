@@ -45,7 +45,11 @@ private:
 	~StringBase() { releaseBuffer(); }
 private:
 	void releaseBuffer();
+
+public:
 	void set(const StringBase<T> &other);
+
+private:
 	friend struct S4SortElem20;
 };
 
