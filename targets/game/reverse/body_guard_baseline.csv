@@ -65,7 +65,6 @@ dir32,0x010A1DE4,??_7?$BezierProjectileBehaviorSecondaryBase@$01@@6B@,"retail 0x
 dir32,0x010A1E00,??_7?$BezierProjectileBehaviorSecondaryBase@$00@@6B@,"retail 0x010A1E00 is already recorded as ??_7Rva001EF4F0@@6B@; reference that name, not a new one"
 dir32,0x010A2580,??_7BridgeBehaviorInterface@@6B@,"retail 0x010A2580 is already recorded as ??_7Rva001F1F20@@6B@; reference that name, not a new one"
 dir32,0x010A4210,??_7GateOpenAndCloseBehaviorModuleData@@6B@,"retail 0x010A4210 is already recorded as ??_7GateProxyBehaviorModuleData@@6B@; reference that name, not a new one"
-dir32,0x010A5F8C,??_7RunOffMapBehavior@@6BObjectModule@@@,"retail 0x010A5F8C is already recorded as ??_7RunOffMapBehavior@@6BRunOffMapBehaviorBase@@@; reference that name, not a new one"
 dir32,0x010A7348,??_7BodyModuleInterface@@6B@,"retail 0x010A7348 is already recorded as ??_7BfmeDamageModuleInterface@@6B@ (+2 more); reference that name, not a new one"
 dir32,0x010A7718,??_7ActiveBody@@6BBodyModuleInterface@@@,"retail 0x010A7718 is already recorded as ??_7Rva0020F8E0Owner@@6B@; reference that name, not a new one"
 dir32,0x010A77E8,??_7ActiveBody@@6BBehaviorModuleInterface@@@,"retail 0x010A77E8 is already recorded as ??_7Rva0020F8E0Owner@@6BRva0020F8E0_Iface1@@@; reference that name, not a new one"

@@ -29,6 +29,19 @@ private:
 	unsigned char m_data[8];
 };
 
+///< RunOffMapBehavior's first base. Retail records the table this constructor
+///< installs as ??_7RunOffMapBehavior@@6BRunOffMapBehaviorBase@@@ (0x010A5F8C),
+///< so the base is spelled RunOffMapBehaviorBase; its own constructor is inline
+///< in the shipped header and forwards to the ObjectModule constructor this
+///< body really calls. Spelling the base ObjectModule emitted the retired
+///< ??_7RunOffMapBehavior@@6BObjectModule@@@ at that same table.
+class RunOffMapBehaviorBase : public ObjectModule
+{
+public:
+	RunOffMapBehaviorBase(Thing *thing, const ModuleData *moduleData)
+		: ObjectModule(thing, moduleData) {}
+};
+
 class RunOffMapBehaviorIface1
 {
 public:
@@ -41,7 +54,7 @@ public:
 	virtual void runOffMapIface2Anchor() = 0;
 };
 
-class RunOffMapBehavior : public ObjectModule,
+class RunOffMapBehavior : public RunOffMapBehaviorBase,
 	public RunOffMapBehaviorIface1,
 	public RunOffMapBehaviorIface2
 {
@@ -51,6 +64,6 @@ public:
 
 // ??0RunOffMapBehavior@@QAE@PAVThing@@PBVModuleData@@@Z
 RunOffMapBehavior::RunOffMapBehavior(Thing *thing, const ModuleData *moduleData)
-	: ObjectModule(thing, moduleData)
+	: RunOffMapBehaviorBase(thing, moduleData)
 {
 }
