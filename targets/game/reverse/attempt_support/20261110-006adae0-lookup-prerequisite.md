@@ -81,3 +81,30 @@ d. Home TU: put it beside the 0x0069D620 lookup. Both are MilesAudioManager
 
 Trial sources: build/wf/006adae0/{v*,a*,b*,c*,d*,e*,f*,g*,h*,i*,j*,k*,m1,n*,r*,t*}.cpp
 (generators gen.py, genget.py, genget2.py).
+
+## 2026-12-08: the erase spelling in the landing notes is contradicted
+
+At BFME 1 revision 44ae3e53b, probe the existing MilesAudioManagerStopChain.cpp
+for the `list<PlayingAudioRef>::erase` spelling in symbols.csv (ILT 00020D24).
+It produces the entire 73-byte 0069DBE0 body with two relocations. The matched
+006B2230 uses this container, and the 006ADAE0 bank with the same handle type
+still produces 458/458 bytes modulo its 15 relocations. However, **both** this
+specialization and the earlier ThingRef specialization are contradicted by
+`ilt_oracle.py check` at 0069DBE0 (slot 26067, buckets 16752–16755). The
+RefCountPtr form used by the local audio sibling Rva006B2D80.cpp also gives
+73/73 but fails the same window, for both class and struct PlayingAudio.
+Do not replace the erase row with any of these names on the strength of the
+matching bytes or the existing pin.
+
+Open-BFME-2 e2e999599, Code/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManager.cpp,
+contains the corresponding search and caller at 5442A and 552C5. BFME2-Rebuild
+2d1a75fbb lists both in src/Code/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManager.cpp.
+The donor's removeCurrentlyPlayingMusic(int,int) spelling is also contradicted
+at BFME 1's 006ADAE0. The donor lookup takes a third filter argument and retains
+a stacked fallback which BFME 1 does not have. Tested its initial end iterator,
+immediate return reconstructed from the iterator's node, split predicates,
+and assignment followed by break against BFME 1's two-argument search. The
+285-byte best still branches at +5C to +A0 instead of +72. Moving the event
+pointer load ahead of the skip test increases the difference from 13 to 25.
+The native element spelling alone does not move these instructions. VC7.1,
+original bank flags. The preferred banks are unchanged.
