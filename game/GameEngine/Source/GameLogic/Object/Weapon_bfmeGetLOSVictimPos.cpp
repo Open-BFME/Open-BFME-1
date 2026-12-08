@@ -14,22 +14,27 @@ struct Coord3D
 class WeaponTemplate
 {
 public:
+	Coord3D *j_00001c17(Coord3D *result, const Object *source,
+		const Object *victim, int flags);
 };
 
-// Retail reaches WeaponTemplate::getAimPosition (0x001E65C0) through its ILT
-// 0x00001C17, a defined ?j_ row.
-extern void j_00001c17();
+// This split and its callers expose the hidden buffer as a struct-keyed
+// pointer. The retail ILT preserves ECX and every incoming stack slot.
+extern "C" void __identifier("?adjustTargetPositionOnVictim@WeaponTemplate@@QBE?AVCoord3D@@PBVObject@@0_N@Z")();
+
+__declspec(noinline) Coord3D *WeaponTemplate::j_00001c17(Coord3D *result,
+	const Object *source, const Object *victim, int flags)
+{
+	typedef Coord3D *(WeaponTemplate::*Body)(Coord3D *, const Object *, const Object *, int);
+	union { void (*raw)(); Body member; } call;
+	call.raw = __identifier("?adjustTargetPositionOnVictim@WeaponTemplate@@QBE?AVCoord3D@@PBVObject@@0_N@Z");
+	return (this->*call.member)(result, source, victim, flags);
+}
 
 Coord3D::Coord3D(WeaponTemplate *weaponTemplate, const Object *source,
 	const Object *victim, int weaponSlot)
 {
-	union {
-		void (*raw)();
-		Coord3D *(WeaponTemplate::*member)(Coord3D *, const Object *,
-			const Object *, int);
-	} aim;
-	aim.raw = j_00001c17;
-	(weaponTemplate->*aim.member)(this, source, victim, weaponSlot);
+	weaponTemplate->j_00001c17(this, source, victim, weaponSlot);
 }
 
 class Weapon

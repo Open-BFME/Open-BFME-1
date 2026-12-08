@@ -58,7 +58,6 @@ public:
 	void bfmeSet(Bool value);
 };
 
-extern void d_001e65c0();
 extern void j_0003f288();
 extern void j_00046a1f();
 extern void j_0002019e();
@@ -155,7 +154,7 @@ class WeaponTemplate
 public:
 	Real getMinimumAttackRange() const;
 	Real getUnmodifiedAttackRange() const;
-	Coord3D *getAimPosition(Coord3D *out, const Object *proj,
+	Coord3D *j_00001c17(Coord3D *out, const Object *proj,
 		const Object *victim, Int flag);
 
 	char m_pad00[0x58];
@@ -303,13 +302,7 @@ void BezierProjectileBehavior::projectileFireAtObjectOrPosition(Object *victim,
 	Coord3D victimPosToUse;
 	if (victim != (Object *)zero)
 	{
-		union
-		{
-			void (*raw)();
-			Coord3D *(WeaponTemplate::*member)(Coord3D *, const Object *, const Object *, Int);
-		} aimCall;
-		aimCall.raw = d_001e65c0;
-		Coord3D *aimed = (m_weapon->*aimCall.member)(&framePad, obj, victim, 1);
+		Coord3D *aimed = m_weapon->j_00001c17(&framePad, obj, victim, 1);
 		victimPosToUse = *aimed;
 	}
 	else

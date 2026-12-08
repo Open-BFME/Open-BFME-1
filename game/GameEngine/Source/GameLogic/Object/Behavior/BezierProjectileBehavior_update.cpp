@@ -103,7 +103,7 @@ public:
 class WeaponTemplate
 {
 public:
-	Coord3D *getAimPosition(Coord3D *out, const Object *source, const Object *victim, Int mode);
+	Coord3D *j_00001c17(Coord3D *out, const Object *source, const Object *victim, Int mode);
 };
 
 class GameLogic
@@ -144,8 +144,7 @@ public:
 };
 extern GlobalData *TheWritableGlobalData;
 
-// The five names this view calls have no body anywhere in the tree, so the unit
-// did not link. Each is bound to the retail code it actually reaches, measured
+// The calls below are bound to their retail targets, measured
 // from this row's own bytes (callees.py on 0x001F0960, 1733 B) and from the
 // filter vtables the row materialises:
 //
@@ -155,7 +154,7 @@ extern GlobalData *TheWritableGlobalData;
 //     the same shape this call site passes.
 //   Object::setPosition -> ILT 0x0003A1A7 (x2 in this row), the 5-byte thunk
 //     onto the rowed Thing::setPosition body 0x00132CE0.
-//   WeaponTemplate::getAimPosition -> ILT 0x00001C17 (this row's own call),
+//   WeaponTemplate::j_00001c17 -> ILT 0x00001C17 (this row's own call),
 //     thunk onto the 444-byte body 0x001E65C0; same binding as
 //     Rva001E7C30WeaponTemplateComputeScatter.cpp.
 //   Rva0025ED50RootFilter::allow -> vtable ??_7Rva0025ED50RootFilter@@6B@ at
@@ -172,7 +171,6 @@ extern GlobalData *TheWritableGlobalData;
 // code and no body is invented here.
 #pragma comment(linker, "/alternatename:?iterate@PartitionManager@@QAE?AURva0025ED50WideResult@@PBUCoord3D@@MW4IterOrderType@@PAVPartitionFilter@@_N@Z=?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z")
 #pragma comment(linker, "/alternatename:?setPosition@Object@@QAEXPBUCoord3D@@@Z=?j_0003a1a7@@YAXXZ")
-#pragma comment(linker, "/alternatename:?getAimPosition@WeaponTemplate@@QAEPAUCoord3D@@PAU2@PBVObject@@1H@Z=?j_00001c17@@YAXXZ")
 
 
 void j_0003e748();		// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD70
@@ -447,7 +445,7 @@ UpdateSleepTime BezierProjectileBehavior::update()
 		if (victim)
 		{
 			Coord3D aim;
-			Coord3D newVictimPos = *m_aimWeapon->getAimPosition(&aim, obj, victim, 1);
+			Coord3D newVictimPos = *m_aimWeapon->j_00001c17(&aim, obj, victim, 1);
 			Coord3D delta;
 			delta.x = newVictimPos.x - m_flightPathEnd.x;
 			delta.y = newVictimPos.y - m_flightPathEnd.y;

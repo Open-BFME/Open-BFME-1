@@ -4923,3 +4923,19 @@ and a positive `recordIndex >= 0` test (337 B/165) are much worse.
 
 Source: targets/game/reverse/attempts/0x0035a2a0.cpp.
 Handoff: targets/game/reverse/attempt_support/lane3-donor-twin-inventory-20261207.md.
+
+## A by-value coordinate's copy constructor changes the x86 frame (2026-12-08)
+
+At `WeaponTemplate::adjustTargetPositionOnVictim` (0x001E65C0), the explicit
+output-pointer bank reproduced 444 bytes with 34 frame-displacement differences.
+The retail ILT and matched callers support a const method returning a class-keyed
+Coord3D by value. With VC7.1 /O2 /DNDEBUG /MD /EHsc and the WWLib AsciiString,
+plain returns with an implicit trivial coordinate copy produced 468 bytes.
+Writing the three component assignments in the inline copy constructor restored
+the 444-byte body. The frame shrank to 12 bytes, the local string occupied the
+dead victim argument and the height delta occupied the dead flag argument.
+An explicit three-float constructor at the return sites also matched the body
+in a private trial. The actual row uses the copy declared in the WWMath header.
+
+Evidence and controls are in
+`targets/game/reverse/identity_evidence/001e65c0-weapon-target-position.md`.

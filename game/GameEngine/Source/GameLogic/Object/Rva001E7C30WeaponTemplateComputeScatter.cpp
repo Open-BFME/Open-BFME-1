@@ -218,7 +218,7 @@ public:
 class WeaponTemplate
 {
 public:
-	Coord3D *getAimPosition(Coord3D *out, const Object *source,
+	Coord3D *j_00001c17(Coord3D *out, const Object *source,
 		const Object *victim, Int flags);
 	Coord3D rva001e7c30(const Object *source, const Object *victim,
 		Coord3D position);
@@ -240,12 +240,6 @@ extern "C" double __cdecl atan2(double y, double x);
 
 #pragma intrinsic(atan2)
 
-// Retail reaches this 4-arg aim helper through ILT 0x00001C17 (call rel32 at
-// 0x001E7C62), whose 5-byte jmp lands on the 444-byte body at 0x001E65C0. The
-// pinned body is still a gen dump (?d_001e65c0@@YAXXZ), so bind the pinned name
-// to that same address through the thunk row rather than invent a second copy.
-#pragma comment(linker, "/alternatename:?getAimPosition@WeaponTemplate@@QAEPAUCoord3D@@PAU2@PBVObject@@1H@Z=?j_00001c17@@YAXXZ")
-
 Coord3D WeaponTemplate::rva001e7c30(const Object *source,
 	const Object *victim, Coord3D position)
 {
@@ -266,7 +260,7 @@ Coord3D WeaponTemplate::rva001e7c30(const Object *source,
 		if (templateValue && templateValue->m_nextOverride)
 			templateValue = reinterpret_cast<const Rva001E7C30TemplateView *>(templateValue->m_nextOverride->getFinalOverride());
 		if ((templateValue->m_kind & 0x80) != 0)
-			position = *getAimPosition(&temporary, source, victim, 1);
+			position = *j_00001c17(&temporary, source, victim, 1);
 		if (m_infantryInaccuracyDist > g_rva01075350 && victim->isKindOf(KINDOF_8))
 			scatterRadius += m_infantryInaccuracyDist;
 		targetLayer = (PathfindLayerEnum)victim->getLayer();

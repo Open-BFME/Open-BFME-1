@@ -84203,7 +84203,6 @@ name,address,notes
 ?getAdjustedVisionRangeForObject@AIAdjustedVisionRangeForObjectShim@@SAMPBVObject@@H@Z,0x0014A620,AI incremental-link static thunk target through a TU-local forwarding shim
 ?getAdjustedVisionRangeForObject@Rva002BD020AI@@SAMPBVObject@@H@Z,0x0002481B,local ABI view of the AI vision-range thunk used by GiantBirdGuardInnerState
 ?getAdjustsDestination@AIInternalMoveToState@@IBE_NXZ,0x00010109,ILT to the assigned 0x001724B0 body called by AIInternalMoveToState computePath at 0x001725B0
-?getAimPosition@WeaponTemplate@@QAEPAUCoord3D@@PAU2@PBVObject@@1H@Z,0x00001C17,ILT 0x00001C17 -> 0x001E65C0; 4-arg aim/center helper from BezierProjectile fire-at
 ?getAmmoPipShowingInfo@Object@@QBE_NAAH0@Z,0x0001858E,Open-BFME5 canonical Object ammo-pip query ILT thunk to body 0x001BE2C0; surviving Object.cpp implementation and retail Object WeaponSet offset 0x264
 ?getArchiveFilenameForFile@ArchiveFileSystem@@QBE?AVAsciiString@@ABV2@@Z,0x009CA2A0,called by ArchiveFileSystem::openFile at 0x009CA62B; ZH openFile calls exactly this before assigning and length-checking the result
 ?getArchivedFileInfo@ArchiveFile@@IBEPBUArchivedFileInfo@@ABVAsciiString@@@Z,0x009D0900,archive entry lookup used by getFileInfo and openFile
@@ -92351,3 +92350,4 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ?j_0002e802@@YAXXZ,0x0002E802,the five-byte ILT the QuickMatchPreferences constructor row at 0x0002E802 emits as ?forward@Rva0002E802QuickMatchPreferences@@QAEXXZ; pinned so the GUICallbacks alias onto this thunk is judgeable
 ?_M_insert_overflow@?$vector@PAVSlowDeathBehaviorInterface@@V?$allocator@PAVSlowDeathBehaviorInterface@@@_STL@@@_STL@@IAEXPAPAVSlowDeathBehaviorInterface@@ABQAV3@ABU__true_type@2@I_N@Z,0x002086C0,vector<SlowDeathBehaviorInterface*> reallocating insert; SlowDeathBehavior::onDie 0x0020A150 +0x18B and push_back 0x00209200 call it through ILT 0x00017CBA; the onDie unit's COMDAT equals the 265-byte body; ilt_oracle CONFIRMED exact (the family-emit Gen_t pin at this body is contradicted)
 ?d_008cf740@@YAXXZ,0x008CF740,Address-only compatibility for withdrawn dump; native ?run@Rva008CF740@@QAEXPAVRva008CF740Value@@0H@Z body (game/Libraries/Source/Apt/Rva008CF740Run.cpp); gen_asm dumps d_008a0830/d_008af650/d_008cb600 and ArraySortScriptFunction008B9850.cpp still call this name
+?j_00001c17@@YAXXZ,0x00001C17,Self-addressed frozen MASM compatibility symbol at the ILT slot itself. Verified E8 from 001E9380 and E9 to 001E65C0. See identity_evidence/001e65c0-weapon-target-position.md.
