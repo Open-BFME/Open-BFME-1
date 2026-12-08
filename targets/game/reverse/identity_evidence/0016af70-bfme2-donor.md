@@ -11,3 +11,13 @@ The complete getGoalObject helper reads the goal ID at +0x20 and returns Object*
 The indirect call was checked independently. AIUpdateInterface's recorded primary Module vtable at VA 0x010BA8A8 has slot 128 pointing through ILT RVA 0x0000F17D to the matched getLastCommandSource body at 0x0027F460. That complete four-byte body loads a 32-bit enum from receiver+0x48 and returns with no arguments or adjustment. The native shim header confirms this slot follows chooseLocomotorSet. The source uses an address-derived virtual view with the canonical const getter signature, avoiding a private copy of the full AI class. Other secondary tables were read as controls and resolve to different methods.
 
 Complete decodes, checked-callee outputs, source variants, raw probes, the raw vtable-slot calculation, and production gate outputs are preserved under build/donor-retry/0016af70/. No owner-class identity beyond the address-derived callback state is claimed.
+
+BFME 1 records the body address itself, VA 0x0056AF70, in four condition-table
+operands at RVAs 0x00171BC1, 0x001808B0, 0x001808FA and 0x0018098E. They belong
+to the matched AttackContesterStateMachine and AttackStateMachine constructors.
+The two state-transition checks call through the first word of the table entry
+at 0x000A0425 and 0x000A065A, push the entry's user data and the state pointer,
+pop eight bytes after the call and test AL. The caller's StateConditionFunction
+typedef continues to describe that interface. In the constructor registration,
+the cast retains this typedef and its operand changes from d_0016af70 to the
+matched rva0016AF70 predicate.

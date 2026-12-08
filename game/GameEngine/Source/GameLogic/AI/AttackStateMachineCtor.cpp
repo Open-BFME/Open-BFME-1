@@ -97,7 +97,8 @@ typedef Bool (*StateConditionFunction)( State *, void * );
 extern void j_0001745e();
 extern void j_0000d7a1();
 extern void j_00035a53();
-extern void d_0016af70();
+class Rva0016AF70State;
+bool __cdecl rva0016AF70(Rva0016AF70State *state, void *userData);
 Bool inWeaponRangeObject( State *thisState, void *userData );
 
 // Retail's own vtables. Binding the decorated symbol directly makes each store
@@ -224,13 +225,13 @@ AttackStateMachine::AttackStateMachine(
 	{
 		StateConditionInfo((StateConditionFunction)j_0001745e, 0x64, 0),
 		StateConditionInfo((StateConditionFunction)j_0000d7a1, 0x64, 0),
-		StateConditionInfo((StateConditionFunction)d_0016af70, 0x270f, (void *)2),
+		StateConditionInfo(reinterpret_cast<StateConditionFunction>(rva0016AF70), 0x270f, (void *)2),
 		StateConditionInfo(0, 0, 0)
 	};
 	static const StateConditionInfo objectConditionsForced[] =
 	{
 		StateConditionInfo((StateConditionFunction)j_0001745e, 0x64, 0),
-		StateConditionInfo((StateConditionFunction)d_0016af70, 0x270f, (void *)3),
+		StateConditionInfo(reinterpret_cast<StateConditionFunction>(rva0016AF70), 0x270f, (void *)3),
 		StateConditionInfo((StateConditionFunction)j_0000d7a1, 0x64, 0),
 		StateConditionInfo(0, 0, 0)
 	};
@@ -244,7 +245,7 @@ AttackStateMachine::AttackStateMachine(
 	};
 	static const StateConditionInfo immobileConditions[] =
 	{
-		StateConditionInfo((StateConditionFunction)d_0016af70, 0x270f, (void *)2),
+		StateConditionInfo(reinterpret_cast<StateConditionFunction>(rva0016AF70), 0x270f, (void *)2),
 		StateConditionInfo(0, 0, 0)
 	};
 	if (((Object *)obj)->isImmobile())

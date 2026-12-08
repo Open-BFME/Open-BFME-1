@@ -9,7 +9,8 @@ struct StateConditionInfo;
 class NotifyWeaponFiredInterface;
 
 bool __cdecl rva00171b20FlagCheck(const void *object);
-extern void d_0016af70();
+class Rva0016AF70State;
+bool __cdecl rva0016AF70(Rva0016AF70State *state, void *userData);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/StateMachine.h
 class StateMachine
@@ -113,7 +114,7 @@ AttackContesterStateMachine::AttackContesterStateMachine(
 		StateConditionInfo(
 			(Rva00171B40StateTransFunc)rva00171b20FlagCheck, 0x270f, 0 ),
 		StateConditionInfo(
-			(Rva00171B40StateTransFunc)d_0016af70, 0x270f, (void *)2 ),
+			reinterpret_cast<Rva00171B40StateTransFunc>(rva0016AF70), 0x270f, (void *)2 ),
 		StateConditionInfo( 0, 0, 0 )
 	};
 
