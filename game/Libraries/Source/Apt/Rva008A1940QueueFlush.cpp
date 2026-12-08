@@ -65,13 +65,20 @@ class BfmeR1226 { public: void bfmeLine1226(char *); };
 class Rva008CF740Value;
 class Rva008CF740 { public: void run(Rva008CF740Value *, Rva008CF740Value *, int); };
 class BfmeThingLN { public: void bfmeClearLN(); };
+class AptValue;
+class Rva008A18C0Holder {
+public:
+    void clear();
+    char m_pad00[0x0c];
+    AptValue **m_values;
+    int m_count;
+};
 class Rva008A1940Queue {
 public:
     Rva008A1940Record *storage, *begin, *end;
     char gap0c[0x12a4];
     int capacity;
     void flush();
-    void rva008A18C0();
 };
 
 void Rva008A1940Queue::flush()
@@ -86,7 +93,7 @@ void Rva008A1940Queue::flush()
                 (it->field08.code >= 0 || -it->field08.code == value->field50->field18)) {
                 ((Rva008CCED0BytecodeRunner *)&Rva008AE770TheStack)->run(*it->field0c.stream, value, -1);
                 ((BfmeR1226 *)&Rva008AE770TheStack)->bfmeLine1226("eActionType == AAT_ACTION");
-                rva008A18C0();
+                reinterpret_cast<Rva008A18C0Holder *>(this)->clear();
             }
         } else if (it->type == 1) {
             Rva008A5250LastKey = it->packed;
@@ -114,6 +121,6 @@ void Rva008A1940Queue::flush()
         ++it;
         if (it == storage + capacity) it = storage;
     }
-    rva008A18C0();
+    reinterpret_cast<Rva008A18C0Holder *>(this)->clear();
     ((BfmeThingLN *)this)->bfmeClearLN();
 }
