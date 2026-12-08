@@ -1,9 +1,11 @@
-// ?onCollide@AODCrushCollide@@UAEXPAVObject@@PBUCoord3D@@1@Z
-// partial score=0.9835 date=2026-10-09
+// ?onCollide@AODCrushCollide@@UAEXPAVObject@@PBVCoord3D@@1@Z
+// partial score=0.9927 date=2026-12-08
+// ?onCollide@AODCrushCollide@@UAEXPAVObject@@PBVCoord3D@@1@Z
 // cl: /O2 /DNDEBUG /MD /EHsc /Igame/GameEngine/Source /D_STLP_NO_EXCEPTIONS /D_STLP_USE_STATIC_LIB
 // stlport
 // AODCrushCollide collide-interface receiver is complete-object +0x20.
 
+class Coord3D;
 class Player;
 enum ObjectID { INVALID_ID = 0 };
 enum DamageType { Rva00215E50DamageTypeZero = 0 };
@@ -32,6 +34,8 @@ static __forceinline void setCondition(Object *object, int bit)
         object->notifyModelConditionChanged();
     }
 }
+
+#include <string.h>
 
 struct Rva00215E50DamageInput
 {
@@ -158,7 +162,7 @@ public:
     virtual void onCollide(Object *, const Coord3D *, const Coord3D *);
 };
 
-// ?onCollide@AODCrushCollide@@UAEXPAVObject@@PBUCoord3D@@1@Z
+// ?onCollide@AODCrushCollide@@UAEXPAVObject@@PBVCoord3D@@1@Z
 void AODCrushCollide::onCollide(Object *other, const Coord3D *loc, const Coord3D *normal)
 {
     if (!other)
@@ -204,19 +208,20 @@ void AODCrushCollide::onCollide(Object *other, const Coord3D *loc, const Coord3D
     BFMEDamageInfo damage;
     const Rva00215E50Data *data = *(const Rva00215E50Data **)((char *)this - 0x1c);
     bool special = const_cast<Rva2225E0Filter &>(data->m_filter2c).accepts(other, object->getControllingPlayer());
-    if (special)
-    {
+    // The transfer is a bitwise copy of the selected float.
+    unsigned amountBits;
+    if (special) {
         damage.in.m_damageType = data->m_type30;
         damage.in.m_deathType = data->m_death34;
-        damage.in.m_amount = data->m_amount38;
-    }
-    else
-    {
+        memcpy(&amountBits, &data->m_amount38, sizeof(amountBits));
+    } else {
         damage.in.m_damageType = data->m_type20;
-        damage.in.m_deathType = data->m_death24;
-        damage.in.m_amount = data->m_amount28;
+        DeathType deathType = static_cast<const volatile DeathType &>(data->m_death24);
+        static_cast<volatile DeathType &>(damage.in.m_deathType) = deathType;
+        memcpy(&amountBits, &data->m_amount28, sizeof(amountBits));
     }
     damage.in.m_sourceID = object->m_id;
+    memcpy(&damage.in.m_amount, &amountBits, sizeof(amountBits));
     ((Rva00215E50DamageDispatch *)other)->attemptDamage(&damage);
     state->m_lastObjectID = other->m_id;
     if (special)
