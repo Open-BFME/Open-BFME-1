@@ -38,6 +38,12 @@ enum RoomType
 	StagingRoom
 };
 
+// PingThread_mapSubscript.cpp provides the retail string-to-int subscript at 0x0064E690.
+namespace _STL
+{
+	template <> int &map<string, int>::operator[](const string &);
+}
+
 typedef std::map<std::string, Int> PlayerStatMap;
 
 class PeerThreadClass

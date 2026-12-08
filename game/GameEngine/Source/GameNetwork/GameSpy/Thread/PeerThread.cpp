@@ -372,27 +372,8 @@ char PeerThreadClass::s_valueBuffers[8][20] = { "", "", "", "", "", "", "", "" }
 const char* PeerThreadClass::s_values[8] = { s_valueBuffers[0], s_valueBuffers[1], s_valueBuffers[2],
 	s_valueBuffers[3], s_valueBuffers[4], s_valueBuffers[5], s_valueBuffers[6], s_valueBuffers[7]};
 
-// ?trackStatsForPlayer@PeerThreadClass@@ present-unmatched
-void PeerThreadClass::trackStatsForPlayer(RoomType roomType, const char *nick, const char *key, const char *val)
-{
-	switch (roomType)
-	{
-		case GroupRoom:
-			m_groupRoomStats[packStatKey(nick, key)] = atoi(val);
-			break;
-		case StagingRoom:
-			m_stagingRoomStats[packStatKey(nick, key)] = atoi(val);
-			break;
-	}
-}
-
-// ?packStatKey@PeerThreadClass@@ present-unmatched
-std::string PeerThreadClass::packStatKey(const char *nick, const char *key)
-{
-	std::string s = nick;
-	s.append(key);
-	return s;
-}
+// The matched stat writer and key builder live in PeerThreadTrackStatsForPlayer.cpp
+// and PeerThreadPackStatKey.cpp. BFME 1 uses stat maps at +0x94 and +0xA0.
 
 // The matched PeerThreadClass::lookupStatForPlayer (0x00647DD0) lives in PeerThreadLookupStatForPlayer.cpp.
 
