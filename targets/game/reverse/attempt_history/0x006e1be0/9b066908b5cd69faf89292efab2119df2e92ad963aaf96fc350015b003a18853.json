@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "sha256": "9b066908b5cd69faf89292efab2119df2e92ad963aaf96fc350015b003a18853",
+  "symbol": "?method@Rva006E1BE0@@UBEMMMM@Z",
+  "score_kind": "measured",
+  "score": 0.9318,
+  "source": "// ?method@Rva006E1BE0@@UBEMMMM@Z\n// partial score=0.9318 date=2026-12-08\n// ?method@Rva006E1BE0@@UBEMMMM@Z\n// cl: /DNDEBUG /MD /EHsc\nstruct Rva006E1BE0Vec4\n{\n\tfloat x;\n\tfloat y;\n\tfloat z;\n\tfloat w;\n};\n\nclass BfmeRef006e2480\n{\npublic:\n\tchar m_pad00[0x84];\n\tRva006E1BE0Vec4 m_row;\n};\n\nextern int g_get_00710fb0;\n\nclass Rva006E1BE0\n{\npublic:\n\tvirtual float method(float x, float y, float z) const;\n};\n\nfloat Rva006E1BE0::method(float x, float y, float z) const\n{\n\tconst BfmeRef006e2480 *material = reinterpret_cast<const BfmeRef006e2480 *>(g_get_00710fb0);\n\tfloat result = 999999.0f;\n\tif (material)\n\t{\n\t\tRva006E1BE0Vec4 row = material->m_row;\n\t\tresult = row.z * z;\n\t\tresult += row.y * y;\n\t\tresult += row.x * x;\n\t\tresult += row.w;\n\t}\n\treturn result;\n}\n"
+}
