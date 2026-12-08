@@ -35,6 +35,9 @@
 // offsets (0x145/0x146); declare it out of line instead, so this unit emits no COMDAT
 // copy unlike retail's 0x00410BA0 (BFME reads 0x3AD/0x3AE).
 #define isDrawableEffectivelyHidden() isDrawableEffectivelyHidden() const; Bool zhInlineIsDrawableEffectivelyHidden()
+// Bind to the retail getter in W3DTruckDrawDoDrawModule.cpp. The Zero Hour
+// inline reads m_locoInfo at +0xB8, while BFME's getter reads it at +0x138.
+#define getWheelInfo(parameters) getWheelInfo(parameters) const; const TWheelInfo *zhInlineGetWheelInfo(parameters)
 #include <stdlib.h>
 #include <math.h>
 
@@ -56,6 +59,7 @@
 #include "W3DDevice/GameClient/Module/W3DTankTruckDraw.h"
 #include "WW3D2/matinfo.h"
 #undef isDrawableEffectivelyHidden
+#undef getWheelInfo
 
 //#define SHOW_TANK_DEBRIS
 //-------------------------------------------------------------------------------------------------
