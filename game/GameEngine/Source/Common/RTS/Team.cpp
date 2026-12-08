@@ -767,23 +767,7 @@ Team *TeamFactory::createTeam(const AsciiString& name)
 }
 
 // ------------------------------------------------------------------------
-// ?createTeamOnPrototype@TeamFactory@@QAEPAVTeam@@PAVTeamPrototype@@@Z present-unmatched
-Team *TeamFactory::createTeamOnPrototype( TeamPrototype *prototype )
-{
-	if( prototype == NULL )
-		throw ERROR_BAD_ARG;
-
-	Team *t = NULL;
-	if( prototype->getIsSingleton() )
-	{
-		t = prototype->getFirstItemIn_TeamInstanceList();
-		if( t )
-			return t;
-	}
-	t = newInstance(Team)( prototype, ++m_uniqueTeamID );
-	t->setActive();
-	return t;
-}
+// createTeamOnPrototype is defined in TeamFactoryCreate.cpp.
 // ------------------------------------------------------------------------
 // Team* TeamFactory::findTeam(const AsciiString& name)
 // Body in TeamFactory_findTeamByName.cpp (exact NB retail).
