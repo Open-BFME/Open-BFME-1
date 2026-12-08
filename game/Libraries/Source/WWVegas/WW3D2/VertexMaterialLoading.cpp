@@ -37,7 +37,7 @@ public:
     unsigned long Cur_Chunk_Length();
     unsigned long Read(void *,unsigned long);
 };
-// vertmaterial.cpp owns retail's setters; this private view only inlines them
+// vertmaterial.cpp owns the colour, shininess and opacity setters. Inline them
 // into the parser below, so they carry TU-unique `...Local` spellings: same
 // instructions at every call site, no second COMDAT under retail's names.
 class VertexMaterialClass {
