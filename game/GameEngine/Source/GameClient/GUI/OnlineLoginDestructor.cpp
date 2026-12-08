@@ -1,17 +1,9 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
+#include "OnlineLoginPreferences.h"
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-
-class BfmeOnlineLoginMember3C
-{
-public:
-	~BfmeOnlineLoginMember3C();
-
-private:
-	unsigned char m_data[ 0x6C ];
-};
 
 class BfmeAptGameWindow
 {
@@ -108,7 +100,8 @@ public:
 	virtual ~BfmeAptScreenOnlineLogin();
 
 private:
-	BfmeOnlineLoginMember3C m_state;
+	GameSpyLoginPreferences m_state;
+	unsigned char m_unmodelled74[ 0xA8 - 0x74 ];
 	AsciiString m_name;
 	unsigned int m_tail;
 };

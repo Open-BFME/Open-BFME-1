@@ -6,22 +6,11 @@
 // plus AptOnlineLogin::InitGadgets, then latches the two gadget-state flags
 // and notifies the IME manager.
 
+#include "OnlineLoginPreferences.h"
 #include "StringInline.h"
 
 extern "C" void _ReadWriteBarrier( void );
 #pragma intrinsic( _ReadWriteBarrier )
-
-// GameSpyLoginPreferences-shaped member at +0x3C; its real body is 0x00082970,
-// reached through ILT 0x00010BE0.
-class BfmeOnlineLoginMember3C
-{
-public:
-	BfmeOnlineLoginMember3C();
-	~BfmeOnlineLoginMember3C();
-
-private:
-	unsigned char m_data[ 0x38 ];
-};
 
 // FunctorBinding/holder plumbing shared by the registration calls below.  All
 // eight callbacks resolve to plain 4-byte addresses (retail stores only
@@ -165,7 +154,7 @@ public:
 	bool _bfme_loginGadgetsState();
 
 private:
-	BfmeOnlineLoginMember3C m_state;
+	GameSpyLoginPreferences m_state;
 	void *m_control74;
 	void *m_control78;
 	void *m_control7C;

@@ -126,8 +126,8 @@ static UnsignedInt loginAttemptTime = 0;
 class GameSpyLoginPreferences : public UserPreferences
 {
 public:
-	GameSpyLoginPreferences() { m_emailPasswordMap.clear(); m_emailNickMap.clear(); }
-	virtual ~GameSpyLoginPreferences() {}
+	GameSpyLoginPreferences();
+	virtual ~GameSpyLoginPreferences();
 
 	virtual Bool load(AsciiString fname);
 	virtual Bool write(void);
@@ -147,6 +147,10 @@ private:
 	NickMap m_emailNickMap;
 	DateMap m_emailDateMap;
 };
+
+GameSpyLoginPreferences::~GameSpyLoginPreferences()
+{
+}
 
 static AsciiString obfuscate( AsciiString in )
 {
