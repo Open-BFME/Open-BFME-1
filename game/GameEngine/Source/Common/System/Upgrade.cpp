@@ -331,7 +331,6 @@ struct BfmeUpgradeTemplateLink
 	const UpgradeTemplate *m_next;				///< retail this+0x108
 };
 
-// ?findUpgradeByKey@UpgradeCenter@@QBEPBVUpgradeTemplate@@W4NameKeyType@@@Z present-unmatched
 const UpgradeTemplate *UpgradeCenter::findUpgradeByKey( NameKeyType key ) const
 {
 	const UpgradeTemplate *upgrade;
