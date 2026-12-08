@@ -4,6 +4,7 @@
 #define __PLACEMENT_VEC_NEW_INLINE
 
 #include "PreRTS.h"
+#include <vector>
 #include "Common/GlobalData.h"
 #include "Common/Player.h"
 #include "GameClient/GameText.h"
@@ -144,5 +145,52 @@ void SalvageCrateCollide::doMoney(Object *other)
 		moneyString.format(TheGameText->fetch("GUI:AddCash"), money);
 		bfmeDrawSalvageText(reinterpret_cast<BfmeA1254 *>(this),
 			reinterpret_cast<BfmeS1254 *>(other), reinterpret_cast<Int>(&moneyString));
+	}
+}
+
+class ExperienceTracker
+{
+public:
+	Bool gainExpForLevel(Int levels, Bool canScaleForBonus, Bool provideFeedback);
+};
+
+struct Rva00218270Slot
+{
+	Object *m_object;
+	float m_distance;
+};
+
+struct Rva00218270Cursor
+{
+	std::vector<Rva00218270Slot> m_entries;
+	Rva00218270Slot *m_current;
+};
+
+class Rva00218270Wrap
+{
+public:
+	Object *next()
+	{
+		if (m_cursor->m_current == m_cursor->m_entries.end())
+			return 0;
+		return (m_cursor->m_current++)->m_object;
+	}
+
+private:
+	Rva00218270Cursor *m_cursor;
+};
+
+// 0x00218270, RET 4. The sweep consumes the iterator passed on the stack.
+// No surviving use of an incoming this pointer distinguishes its source ABI.
+void __stdcall Rva00218270Sweep(Rva00218270Wrap *units)
+{
+	for (Object *unit = units->next(); unit; unit = units->next())
+	{
+		// This TU's Zero Hour Object view puts the tracker at +0x1AC.
+		// BFME 1's object.h and this range scan both place it at +0x210.
+		ExperienceTracker *tracker = *reinterpret_cast<ExperienceTracker *const *>(
+			reinterpret_cast<const char *>(unit) + 0x210);
+		if (tracker)
+			tracker->gainExpForLevel(1, true, false);
 	}
 }

@@ -1,5 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /MD /EHsc /Iinputs/reference/shims/stringbaseunicode /Iinputs/reference/shims/asciistring_downloadmanager /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /DBFME_MODULE_NO_MPO
-// stlport
 // SalvageCrateCollide::executeCrateBehavior (retail 0x002184D0, 263 B).
 // Identity: SalvageCrateCollide vtable 0x010AA8CC slot 10 -> ILT 0x0003C074 ->
 // 0x002184D0. The random roll is 0x002181C0, a separate out-of-line member of
@@ -17,7 +16,6 @@
 typedef unsigned short wchar_t;
 
 #include "Common/UnicodeString.h"
-#include <vector>
 
 // Retail inlines ~UnicodeString: temporaries are released by a direct call to
 // StringBase<unsigned short>::releaseBuffer (0x008881D0), not the ??1UnicodeString stub.
@@ -196,42 +194,4 @@ Bool SalvageCrateCollide::executeCrateBehavior(Object *other)
 	}
 
 	return true;
-}
-
-struct Rva00218270Slot
-{
-	Object *m_object;
-	float m_distance;
-};
-
-struct Rva00218270Cursor
-{
-	std::vector<Rva00218270Slot> m_entries;
-	Rva00218270Slot *m_current;
-};
-
-class Rva00218270Wrap
-{
-public:
-	Object *next()
-	{
-		if (m_cursor->m_current == m_cursor->m_entries.end())
-			return 0;
-		return (m_cursor->m_current++)->m_object;
-	}
-
-private:
-	Rva00218270Cursor *m_cursor;
-};
-
-// 0x00218270, RET 4. The sweep consumes the iterator passed on the stack.
-// No surviving use of an incoming this pointer distinguishes its source ABI.
-void __stdcall Rva00218270Sweep(Rva00218270Wrap *units)
-{
-	for (Object *unit = units->next(); unit; unit = units->next())
-	{
-		ExperienceTracker *tracker = unit->getExperienceTracker();
-		if (tracker)
-			tracker->gainExpForLevel(1, true, false);
-	}
 }

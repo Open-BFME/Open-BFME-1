@@ -31,5 +31,7 @@ One-factor controls against the preferred bank used its original types and
 the same peeled loop. Changing only next()'s receiver from the payload to the
 handle removed all 22 non-relocation differences. Caching the tracker's
 pointer in a local alone left all 22; the handle implementation matched with
-or without that local. The native vector version in the existing BFME 1
-translation unit passes the scoped build for both functions (2/2).
+or without that local. The native vector version is in the approved SalvageCrateCollide.cpp unit
+(tu_map.csv, address continuity 00218200..002182E0). Its Zero Hour Object
+accessor reads +1AC; the explicit BFME offset +210 agrees with both local
+object.h and the target. The original unit passed 5/5 before the change.
