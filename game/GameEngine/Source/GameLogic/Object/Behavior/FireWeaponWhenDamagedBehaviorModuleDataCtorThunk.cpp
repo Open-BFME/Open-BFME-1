@@ -1,4 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
+// ??0FWWD_BaseModuleData@@QAE@XZ is pinned at 0x0000F0A6 (symbols.csv), the 5-byte ILT that game/gen_small/thunks_006.cpp already defines as ?j_0000f0a6@@YAXXZ (matched gen-thunk, route 0x00129C10 = 90 B ??0ArmorUpgradeModuleData@@QAE@XZ); nothing defines the name. Bind the call there.
+#pragma comment(linker, "/alternatename:??0FWWD_BaseModuleData@@QAE@XZ=?j_0000f0a6@@YAXXZ")
+
 // Field names come from retail's INI field table joined to upstream's parse
 // table on the key; retail supplies every offset, upstream only the word. The
 // offsets were derived from the declaration sequence, not from the old m_xNN
