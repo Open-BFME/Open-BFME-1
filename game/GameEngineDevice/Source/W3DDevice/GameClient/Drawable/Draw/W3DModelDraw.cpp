@@ -4437,3 +4437,13 @@ void Rva0075BE60::rva0075BE60(unsigned selected, int color)
 	m_template.create(reinterpret_cast<Rva001C86B0Object *>(object)->bfmeGetPosition421AE(0), selected, color,
 		*reinterpret_cast<RadiusDecal *>(m_decal), scale);
 }
+
+//-------------------------------------------------------------------------------------------------
+// Retail 0x0075B460 / 0x0075B480 (25 bytes each). Their only callers are this unit's model-draw
+// bodies 0x00760660 (Rva00760660ChannelUpdate.cpp) and 0x0076C080 (Rva0076C080AdvanceAnimation.cpp),
+// which call them directly (no thunk) and out of line. Names and bodies are Zero Hour W3DView.cpp's
+// minf/maxf, the ledger names of these rows. They are not inline here: the split callers declare
+// them extern, and an inline definition next to a caller is expanded under /O2 (0x00760660 then
+// emits 582 bytes instead of 536).
+Real minf(Real a, Real b) { if (a < b) return a; else return b; }
+Real maxf(Real a, Real b) { if (a > b) return a; else return b; }

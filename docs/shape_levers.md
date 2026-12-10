@@ -1,5 +1,33 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## Base of a two-arm record window computed after the x87 test: index from the member in each arm, middle record by reference (2026-12-10)
+
+`W3DView::moveAlongWaypointPath` (0x0073CB10, 1540 B, `/DNDEBUG /MD`)
+picks three of the 20-byte path records around `curSegment` in each arm of
+`if (factor < 0.5f)`. Retail runs `fld/fcomp/fnstsw/test ah,5`, then
+`mov eax,[esi+0x2a0]; lea ecx,[eax+eax*4]; lea ecx,[esi+ecx*4]` before the
+`jp`, and in each arm takes the middle record's address (`lea eax,[ecx+...]`)
+before storing `start.z`. Measured with probe.py, changing only the window:
+
+- a `const Window *w = this + curSegment * 20` view before the test (the
+  0.9721 bank): 1540 B, 43 bytes; the base sits ahead of the compare and
+  both `lea`/store pairs are swapped;
+- `Int seg = cameraPath.curSegment;` before the test, arms on `seg`:
+  1540 B, 23 bytes (store pairs fixed, base still ahead of the compare);
+- arms written as Open-BFME-2's matched BFME 2 body does, indexing
+  `cameraPath.waypoints[cameraPath.curSegment - 1 + k]` and reading the
+  middle record through `const Coord3D &cur` (`start.y += cur.y; mid = cur;
+  end = cur;`): EXACT, with or without a second reference for the next
+  record;
+- the same arms without the `cur` reference: 1546 B, 333 bytes.
+
+Measured effect only; the plausible cause is that the arms begin with the
+same address computation, which the compiler places once after the status
+test. Earlier pointer-local, direct-indexing and declaration-order trials are
+listed in `targets/game/reverse/identity_evidence/0073cb10-window-scheduling.md`.
+Source:
+`game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewMoveAlongWaypointPathBfme.cpp`.
+
 ## Three-word status rotation (ESI/EDI/EBX): complement in one inline `flip()` with its high-word mask (2026-12-10)
 
 `FireWeaponCollide::shouldFireWeapon` (0x00216690, 139 B, `/DNDEBUG /DWIN32

@@ -272,8 +272,8 @@ static const Real DRAWABLE_OVERSCAN = 75.0f;  ///< 3D world coords of how much t
 
 
 //=================================================================================================
-inline Real minf(Real a, Real b) { if (a < b) return a; else return b; }
-inline Real maxf(Real a, Real b) { if (a > b) return a; else return b; }
+// Zero Hour's minf/maxf were used only by moveAlongWaypointPath here; BFME's retail copies
+// (0x0075B460, 0x0075B480) are defined in Drawable/Draw/W3DModelDraw.cpp.
 __forceinline Real clampf(Real value, Real lo, Real hi)
 {
 	if (value < lo) return lo;
@@ -2399,151 +2399,7 @@ static Real makeQuadraticS(Real t)
 
 // Retail W3DView::pitchCameraOneFrame (0x0073C890) is implemented in W3DViewPitchCameraOneFrame.cpp.
 
-// ------------------------------------------------------------------------------------------------
-// ------------------------------------------------------------------------------------------------
-// ?moveAlongWaypointPath@W3DView@@ present-unmatched
-void W3DView::moveAlongWaypointPath(Int milliseconds)
-{
-	m_mcwpInfo.elapsedTimeMilliseconds += milliseconds;
-	if (TheGlobalData->m_disableCameraMovement) {
-		if (m_mcwpInfo.elapsedTimeMilliseconds>m_mcwpInfo.totalTimeMilliseconds) {
-			m_doingMoveCameraOnWaypointPath = false;
-			m_freezeTimeForCameraMovement = false;
-		}
-		return;
-	}
-	if (m_mcwpInfo.elapsedTimeMilliseconds>m_mcwpInfo.totalTimeMilliseconds) {
-		m_doingMoveCameraOnWaypointPath = false;
-		m_CameraArrivedAtWaypointOnPathFlag = false;
-
-		m_freezeTimeForCameraMovement = false;
-		m_angle = m_mcwpInfo.cameraAngle[m_mcwpInfo.numWaypoints];
-
-		m_groundLevel = m_mcwpInfo.groundHeight[m_mcwpInfo.numWaypoints];
-		/////////////////////m_cameraOffset.z = m_groundLevel+TheGlobalData->m_cameraHeight;
-		m_cameraOffset.y = -(m_cameraOffset.z / tan(TheGlobalData->m_cameraPitch * (PI / 180.0)));
-		m_cameraOffset.x = -(m_cameraOffset.y * tan(TheGlobalData->m_cameraYaw * (PI / 180.0)));
-
-		Coord3D pos = m_mcwpInfo.waypoints[m_mcwpInfo.numWaypoints];
-		pos.z = 0;
-		setPosition(&pos);
-		// Note - assuming that the scripter knows what he is doing, we adjust the constraints so that
-		// the scripted action can occur.
-		m_cameraConstraint.lo.x = minf(m_cameraConstraint.lo.x, pos.x);
-		m_cameraConstraint.hi.x = maxf(m_cameraConstraint.hi.x, pos.x);
-		m_cameraConstraint.lo.y = minf(m_cameraConstraint.lo.y, pos.y);
-		m_cameraConstraint.hi.y = maxf(m_cameraConstraint.hi.y, pos.y);
-		return;
-	}
-
-	const Real totalTime = m_mcwpInfo.totalTimeMilliseconds;
-	const Real deltaTime = m_mcwpInfo.ease(m_mcwpInfo.elapsedTimeMilliseconds/totalTime) -
-		m_mcwpInfo.ease((m_mcwpInfo.elapsedTimeMilliseconds - milliseconds)/totalTime);
-	m_mcwpInfo.curSegDistance += deltaTime*m_mcwpInfo.totalDistance;
-	while (m_mcwpInfo.curSegDistance >= m_mcwpInfo.waySegLength[m_mcwpInfo.curSegment]) {
-
-		if ( m_doingMoveCameraOnWaypointPath )
-		{
-			//WWDEBUG_SAY(( "MBL TEST: Camera waypoint along path reached!\n" ));
-			m_CameraArrivedAtWaypointOnPathFlag = true;
-		}
-
-		m_mcwpInfo.curSegDistance -= m_mcwpInfo.waySegLength[m_mcwpInfo.curSegment];
-		m_mcwpInfo.curSegment++;
-		if (m_mcwpInfo.curSegment >= m_mcwpInfo.numWaypoints) { 
-			m_mcwpInfo.totalTimeMilliseconds = 0; // Will end following next frame.
-			return;
-		}
-	}
-	Real avgFactor = 1.0/m_mcwpInfo.rollingAverageFrames;
-	m_mcwpInfo.curShutter--;
-	if (m_mcwpInfo.curShutter>0) {
-		return;
-	}
-	m_mcwpInfo.curShutter = m_mcwpInfo.shutter;
-	Real factor = m_mcwpInfo.curSegDistance / m_mcwpInfo.waySegLength[m_mcwpInfo.curSegment];
-	if (m_mcwpInfo.curSegment == m_mcwpInfo.numWaypoints-1) {
-		avgFactor = avgFactor + (1.0-avgFactor)*factor;
-	}
-	Real factor1;
-	Real factor2;
-	factor1 = 1.0-factor;
-	//factor1 = makeQuadraticS(factor1);
-	factor2 = 1.0-factor1;
-	Real angle1 = m_mcwpInfo.cameraAngle[m_mcwpInfo.curSegment];
-	Real angle2 = m_mcwpInfo.cameraAngle[m_mcwpInfo.curSegment+1];
-	if (angle2-angle1 > PI) angle1 += 2*PI;
-	if (angle2-angle1 < -PI) angle1 -= 2*PI;
-	Real angle = angle1 * (factor1) + angle2 * (factor2); 
-
-	normAngle(angle);
-	Real deltaAngle = angle-m_angle;
-	normAngle(deltaAngle);
-	if (fabs(deltaAngle) > PI/10) {
-		DEBUG_LOG(("Huh.\n"));
-	}
-	m_angle += avgFactor*(deltaAngle);
-	normAngle(m_angle);
-
-	Real timeMultiplier = m_mcwpInfo.timeMultiplier[m_mcwpInfo.curSegment]*factor1 + 
-			m_mcwpInfo.timeMultiplier[m_mcwpInfo.curSegment+1]*factor2;
-	m_timeMultiplier = REAL_TO_INT_FLOOR(0.5 + timeMultiplier);
-
-	m_groundLevel = m_mcwpInfo.groundHeight[m_mcwpInfo.curSegment]*factor1 + 
-			m_mcwpInfo.groundHeight[m_mcwpInfo.curSegment+1]*factor2;
-	//////////////m_cameraOffset.z = m_groundLevel+TheGlobalData->m_cameraHeight;
-	m_cameraOffset.y = -(m_cameraOffset.z / tan(TheGlobalData->m_cameraPitch * (PI / 180.0)));
-	m_cameraOffset.x = -(m_cameraOffset.y * tan(TheGlobalData->m_cameraYaw * (PI / 180.0)));
-
-	Coord3D start, mid, end;
-	if (factor<0.5) {
-		start = m_mcwpInfo.waypoints[m_mcwpInfo.curSegment-1];
-		start.x += m_mcwpInfo.waypoints[m_mcwpInfo.curSegment].x;
-		start.y += m_mcwpInfo.waypoints[m_mcwpInfo.curSegment].y;
-		start.x /= 2;
-		start.y /= 2;
-		mid = m_mcwpInfo.waypoints[m_mcwpInfo.curSegment];
-		end = m_mcwpInfo.waypoints[m_mcwpInfo.curSegment];
-		end.x += m_mcwpInfo.waypoints[m_mcwpInfo.curSegment+1].x;
-		end.y += m_mcwpInfo.waypoints[m_mcwpInfo.curSegment+1].y;
-		end.x /= 2;
-		end.y /= 2;
-		factor += 0.5;
-	} else {
-		start = m_mcwpInfo.waypoints[m_mcwpInfo.curSegment];
-		start.x += m_mcwpInfo.waypoints[m_mcwpInfo.curSegment+1].x;
-		start.y += m_mcwpInfo.waypoints[m_mcwpInfo.curSegment+1].y;
-		start.x /= 2;
-		start.y /= 2;
-		mid = m_mcwpInfo.waypoints[m_mcwpInfo.curSegment+1];
-		end = m_mcwpInfo.waypoints[m_mcwpInfo.curSegment+1];
-		end.x += m_mcwpInfo.waypoints[m_mcwpInfo.curSegment+2].x;
-		end.y += m_mcwpInfo.waypoints[m_mcwpInfo.curSegment+2].y;
-		end.x /= 2;
-		end.y /= 2;
-		factor -= 0.5;
-	}
-
-	Coord3D result = start;
-	result.x += factor*(end.x-start.x);
-	result.y += factor*(end.y-start.y);
-	result.x += (1-factor)*factor*(mid.x-end.x + mid.x-start.x);
-	result.y += (1-factor)*factor*(mid.y-end.y + mid.y-start.y);
-	result.z = 0;
-/*
-	static Real prevGround = 0;
-	DEBUG_LOG(("Dx %.2f, dy %.2f, DeltaANgle = %.2f, %.2f DeltaGround %.2f\n", m_pos.x-result.x, m_pos.y-result.y, deltaAngle, m_groundLevel, m_groundLevel-prevGround));
-	prevGround = m_groundLevel;
-*/
-	setPosition(&result);
-	// Note - assuming that the scripter knows what he is doing, we adjust the constraints so that
-	// the scripted action can occur.
-	m_cameraConstraint.lo.x = minf(m_cameraConstraint.lo.x, result.x);
-	m_cameraConstraint.hi.x = maxf(m_cameraConstraint.hi.x, result.x);
-	m_cameraConstraint.lo.y = minf(m_cameraConstraint.lo.y, result.y);
-	m_cameraConstraint.hi.y = maxf(m_cameraConstraint.hi.y, result.y);
-
-}
+// Retail W3DView::moveAlongWaypointPath (0x0073CB10) is implemented in W3DViewMoveAlongWaypointPathBfme.cpp.
 
 
 // ------------------------------------------------------------------------------------------------

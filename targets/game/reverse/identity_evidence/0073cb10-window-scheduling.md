@@ -1,5 +1,10 @@
 # W3DView waypoint path scheduling at 0x0073CB10
 
+Landed on 2026-12-10: the BFME 2 window shape (arms indexed from
+`curSegment`, middle record by reference) closes the three permutations
+below; see `0073cb10-movealongwaypointpath.md`. The rest of this note is the
+earlier partial record.
+
 The target remains a partial reconstruction at revision d723fb900ff6674c0f0edc7e34de65f1d0a94cff. No conversion is claimed. The saved ordinary C++ candidate emits 1540 bytes and has 43 differing bytes outside the probe's relocation mask. Its scoped byte gate fails on its own instruction order. The raw gate output is build/worker7-73cb10/bank-final-byte-gate.log. These are working-tree measurements with model gpt-6.1-sol.
 
 | Candidate | Compiled bytes | Retail bytes | Probe differences | Raw output |

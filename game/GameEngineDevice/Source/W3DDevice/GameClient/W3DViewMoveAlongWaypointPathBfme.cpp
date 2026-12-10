@@ -1,6 +1,28 @@
-// ?moveAlongWaypointPath@W3DView@@AAEXH@Z
-// partial score=0.9721 date=2026-10-16
-// cl: /DNDEBUG /MD /EHs-c- /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /MD
+// BFME W3DView::moveAlongWaypointPath, retail 0x0073CB10 (1540 bytes, ret 4).
+//
+// Identity: the matched W3DView::updateCameraMovements (0x00744530) pushes
+// TheW3DFrameLengthInMsec and calls ILT 0x000321FA -> 0x0073CB10 on its own
+// this, and the thunk table confirms the private Zero Hour spelling
+// (targets/game/reverse/identity_evidence/0073cb10-movealongwaypointpath.md).
+// Semantic guide: Zero Hour W3DView.cpp moveAlongWaypointPath, rewritten on
+// the BFME layout below (the camera path record block at +0x280).
+//
+// Shape notes. The waypoint window follows Open-BFME-2's matched
+// W3DViewMoveAlongWaypointPath.cpp: each arm indexes the path records from
+// curSegment and reads the middle record through a Coord3D reference. Retail
+// then computes this + curSegment * 20 once, after the factor < 0.5 status
+// test and before the branch, and takes the middle record's address before
+// the start.z store. A window pointer built before the test (the 0.9721 bank)
+// put the base ahead of the compare and swapped both store pairs.
+// Retail inlines its min/max helper (0x0073A6F0, matched in updateMinMax.cpp)
+// at the early exit and calls it out of line at the end. The early exit uses
+// a static inline copy, so this unit emits no second definition of the helper.
+// normAngle is W3DView.cpp's file-static (0x0073A900, called directly); its
+// body is repeated here, as in W3DViewRotateCameraOneFrameBfme.cpp, because
+// retail keeps EDX live across the calls.
+
+#include "../../../../Libraries/Include/Lib/Coord2D.h"
 
 typedef float Real;
 typedef int Int;
@@ -8,16 +30,16 @@ typedef bool Bool;
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
-extern const Real g_bfmeK1253;
-extern const Real g_rva001B5860TwoPi;
-
-struct Rva006C9270GlobalData
+// BFME GlobalData view: only the disable-camera flag the body reads (+0xA74).
+// The class name keeps the global's real symbol, defined by GlobalData.cpp.
+class GlobalData
 {
+public:
 	char padding0000[0xA74];
 	Bool m_disableCameraMovement;
 };
 
-extern Rva006C9270GlobalData *TheWritableGlobalData;
+extern GlobalData *TheWritableGlobalData;
 
 class ParabolicEase
 {
@@ -29,6 +51,7 @@ private:
 	Real m_out;
 };
 
+// class-gate: allow Coord3D BFME's user default and copy constructors, absent from the canonical POD header, give retail's copies and frame (the canonical header emits 1558 bytes, 1171 off)
 struct Coord3D
 {
 	Real x;
@@ -44,34 +67,17 @@ struct Coord3D
 	}
 };
 
-struct Coord2D
-{
-	Real x;
-	Real y;
-};
-
 struct Region2D
 {
 	Coord2D lo;
 	Coord2D hi;
 };
 
-inline Real minf(Real a, Real b) { return b > a ? a : b; }
-inline Real maxf(Real a, Real b) { return b < a ? a : b; }
-
 struct Rva00740AE0Elem
 {
 	Coord3D position;
 	char name[4];
 	Int unknown10;
-};
-
-// Projects the four records read from this + curSegment * 20.
-// Its member offsets follow the decoded W3DView accesses.
-struct Rva0073CB10Window
-{
-	char padding0000[0x298];
-	Rva00740AE0Elem waypoints[4];
 };
 
 class Rva00740AE0Base
@@ -133,7 +139,12 @@ public:
 	virtual void rva006DF110(Coord3D *out, Real *angle);
 };
 
-inline void updateMinMax(Real *minimum, Real value, Real *maximum)
+// The 0x0073A6F0 helper, defined in updateMinMax.cpp.
+void updateMinMax(Real *minimum, Real value, Real *maximum);
+
+// The same body, expanded inline at the early exit as retail does there. The helper's
+// name is Open-BFME-2's (W3DViewMoveAlongWaypointPath.cpp, e2e99959950e), not a BFME 1 fact.
+static inline void extendConstraint(Real *minimum, Real value, Real *maximum)
 {
 	if (value < *minimum) {
 		*minimum = value;
@@ -180,7 +191,7 @@ __forceinline long fast_float2long_round(Real value)
 	return result;
 }
 
-__forceinline Real bfme_crt_floor(Real value)
+static __forceinline Real bfme_crt_floor(Real value)
 {
 	return (Real)floor((double)value);
 }
@@ -205,7 +216,6 @@ public:
 
 private:
 	void moveAlongWaypointPath(Int milliseconds);
-	void setPosition(const Coord3D *value) { position = *value; }
 
 	char padding0004[0x0C - 4];
 	Coord3D position;
@@ -235,7 +245,6 @@ private:
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// ?moveAlongWaypointPath@W3DView@@AAEXH@Z
 void W3DView::moveAlongWaypointPath(Int milliseconds)
 {
 	cameraPath.elapsedTimeMilliseconds += milliseconds;
@@ -258,11 +267,11 @@ void W3DView::moveAlongWaypointPath(Int milliseconds)
 		cameraOffset.y *= scale;
 		Coord3D pos = cameraPath.waypoints[cameraPath.numWaypoints].position;
 		pos.z = 0;
-		setPosition(&pos);
+		position = pos;	// View::setPosition (0x003D4E50), expanded inline
 		// Note - assuming that the scripter knows what he is doing, we adjust the constraints so that
 	// the scripted action can occur.
-		updateMinMax(&cameraConstraint.lo.x, pos.x, &cameraConstraint.hi.x);
-		updateMinMax(&cameraConstraint.lo.y, pos.y, &cameraConstraint.hi.y);
+		extendConstraint(&cameraConstraint.lo.x, pos.x, &cameraConstraint.hi.x);
+		extendConstraint(&cameraConstraint.lo.y, pos.y, &cameraConstraint.hi.y);
 		return;
 	}
 
@@ -310,31 +319,34 @@ void W3DView::moveAlongWaypointPath(Int milliseconds)
 	Real &offsetY = cameraOffset.y;
 	offsetY *= scale;
 
-	const Rva0073CB10Window *window = reinterpret_cast<const Rva0073CB10Window *>(reinterpret_cast<const char *>(this) + cameraPath.curSegment * Int(sizeof(Rva00740AE0Elem)));
 	Coord3D start, mid, end;
 	if (factor < 0.5f) {
-		start = window->waypoints[0].position;
-		start.x += window->waypoints[1].position.x;
-		start.y += window->waypoints[1].position.y;
+		start = cameraPath.waypoints[cameraPath.curSegment - 1].position;
+		start.x += cameraPath.waypoints[cameraPath.curSegment].position.x;
+		const Coord3D &cur = cameraPath.waypoints[cameraPath.curSegment].position;
+		start.y += cur.y;
 		start.x /= 2;
 		start.y /= 2;
-		mid = window->waypoints[1].position;
-		end = window->waypoints[1].position;
-		end.x += window->waypoints[2].position.x;
-		end.y += window->waypoints[2].position.y;
+		mid = cur;
+		end = cur;
+		const Coord3D &next = cameraPath.waypoints[cameraPath.curSegment + 1].position;
+		end.x += next.x;
+		end.y += next.y;
 		end.x /= 2;
 		end.y /= 2;
 		factor += 0.5f;
 	} else {
-		start = window->waypoints[1].position;
-		start.x += window->waypoints[2].position.x;
-		start.y += window->waypoints[2].position.y;
+		start = cameraPath.waypoints[cameraPath.curSegment].position;
+		start.x += cameraPath.waypoints[cameraPath.curSegment + 1].position.x;
+		const Coord3D &cur = cameraPath.waypoints[cameraPath.curSegment + 1].position;
+		start.y += cur.y;
 		start.x /= 2;
 		start.y /= 2;
-		mid = window->waypoints[2].position;
-		end = window->waypoints[2].position;
-		end.x += window->waypoints[3].position.x;
-		end.y += window->waypoints[3].position.y;
+		mid = cur;
+		end = cur;
+		const Coord3D &next = cameraPath.waypoints[cameraPath.curSegment + 2].position;
+		end.x += next.x;
+		end.y += next.y;
 		end.x /= 2;
 		end.y /= 2;
 		factor -= 0.5f;
@@ -351,7 +363,7 @@ void W3DView::moveAlongWaypointPath(Int milliseconds)
 	DEBUG_LOG(("Dx %.2f, dy %.2f, DeltaANgle = %.2f, %.2f DeltaGround %.2f\n", m_pos.x-result.x, m_pos.y-result.y, deltaAngle, m_groundLevel, m_groundLevel-prevGround));
 	prevGround = m_groundLevel;
 */
-	setPosition(&result);
+	position = result;	// View::setPosition (0x003D4E50), expanded inline
 	// Note - assuming that the scripter knows what he is doing, we adjust the constraints so that
 	// the scripted action can occur.
 	updateMinMax(&cameraConstraint.lo.x, result.x, &cameraConstraint.hi.x);
