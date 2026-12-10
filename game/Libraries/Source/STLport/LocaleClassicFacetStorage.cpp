@@ -93,3 +93,14 @@ public:
 };
 // Matched data owner: ?g_classic0130B260@@3VBfmeF1124@@A at VA 0x0130B260.
 BfmeF1124 g_classic0130B260;
+
+namespace _STL {
+template <class _C> class numpunct
+{
+public:
+	char m_bfmeStorage[0x10];
+};
+}
+// 0x0130B270 (.bss, 0x10 bytes up to g_classic0130B280)
+// Matched data owner: ?g_classic0130B270@@3V?$numpunct@D@_STL@@A at VA 0x0130B270.
+_STL::numpunct<char> g_classic0130B270;
