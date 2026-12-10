@@ -113,3 +113,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??0Matrix4D@@QAE@ABV0@@Z,0x0001D52C,107,matched,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,engine-size,export,deepseek-v4-1-flash
 ?OnUpdateViewShowSoftWater@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D5580,32,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewShowSoftWater,deepseek-v4-1-flash-1017
 ?OnViewShowclouds@WbView3d@@IAEXXZ,0x000D53D4,52,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnViewShowclouds,deepseek-v4-1-flash-1017
+?OnViewExtraBlends@WbView3d@@IAEXXZ,0x000D55A8,60,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnViewExtraBlends,deepseek-v4-1-flash-1017

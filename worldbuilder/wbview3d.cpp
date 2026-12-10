@@ -47,6 +47,7 @@ protected:
     void OnUpdateViewShowwireframe(CCmdUI *pCmdUI);
     void OnUpdateViewShowSoftWater(CCmdUI *pCmdUI);
     void OnViewShowclouds();
+    void OnViewExtraBlends();
     void OnUpdateViewShowentire3dmap(CCmdUI *pCmdUI);
     void OnUpdateViewShowtopdownview(CCmdUI *pCmdUI);
     void OnUpdateViewShowshadows(CCmdUI *pCmdUI);
@@ -204,4 +205,11 @@ void WbView3d::OnViewShowclouds()
 {
     Rva1064B30->m_useCloudMap = !Rva1064B30->m_useCloudMap;
     ::AfxGetApp()->WriteProfileInt("GameOptions", "cloudMap", Rva1064B30->m_useCloudMap);
+}
+
+void WbView3d::OnViewExtraBlends()
+{
+    Rva1064B30->m_extraBlends = Rva1064B30->m_extraBlends == 1 ? 2 : 1;
+    ::AfxGetApp()->WriteProfileInt("MainFrame", "ShowExtraBlends",
+                                   Rva1064B30->m_extraBlends > 1 ? 1 : 0);
 }
