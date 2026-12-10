@@ -62,3 +62,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnUpdateViewSightRanges@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D565A,28,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewSightRanges,deepseek-v4-1-flash
 ?OnUpdateViewWeaponRanges@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D567D,28,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewWeaponRanges,deepseek-v4-1-flash
 ?OnUpdateHighlightTestArt@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D56A0,28,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateHighlightTestArt,deepseek-v4-1-flash
+?OnUpdateLockHorizontal@WbView@@IAEXPAVCCmdUI@@@Z,0x000D06C9,25,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdateLockHorizontal,deepseek-v4-1-flash

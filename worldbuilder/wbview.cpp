@@ -9,9 +9,15 @@ class WbView
 
 protected:
     void OnLockHorizontal();
+    void OnUpdateLockHorizontal(CCmdUI *pCmdUI);
 };
 
 void WbView::OnLockHorizontal()
 {
     m_lockHorizontal = !m_lockHorizontal;
+}
+
+void WbView::OnUpdateLockHorizontal(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_lockHorizontal ? 1 : 0);
 }
