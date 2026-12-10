@@ -118,3 +118,27 @@ some state still has a funclet (state 0 here); with dead states alone the frame 
 dropped. Retail's state 0 is also NULL, so retail kept the frame after its last funclet
 was gone. Still open: what drops the live state's funclet late, or what keeps the frame
 without one. The push-first order is still not reproduced.
+
+## 2026-12-10, solved (wave 54 decoupe, claude-opus-5-5)
+
+The missing piece was an object whose class has an EMPTY user-declared destructor. Measured
+FuncInfo from our objects:
+
+| source shape | result |
+|---|---|
+| by-value `P {Item *p; ~P(){}}` plus a dead loop holding three destructible locals | **37/37 B EXACT, push-first, maxState 2 {0: -1, NULL}, {1: 0, NULL}, nTry 0 = retail** |
+| same with two dead locals | 37/37 B EXACT bytes, but one state only (retail has two) |
+| same with one dead local | `ret 4`: the frame is dropped |
+| plain local `R r;` (`~R(){}`) plus the same dead loop, in a `bool` method returning true | 37/37 B EXACT against 0x004C6A70, two NULL states (not landed) |
+
+So the empty-destructor object takes state 0 with a NULL action, k dead locals (k >= 2) add
+k-2 nested NULL states, and MSVC 7.1 keeps the frame in the push-first order. The byte gate
+cannot see FuncInfo: the two-local form is byte-exact with the wrong state count, so check
+`.xdata$x` (maxState, actions, nTryBlocks) before landing a sibling.
+
+Landed: 0x003C7D20 as `Rva003C8340::rva003C7D20(Rva003C7D20Arg)` in
+`game/GameEngine/Source/Common/Rva003C8340.cpp`. The caller `set` now passes
+`Rva003C7D20Arg item = { value };` (an aggregate, so the copy is a plain `push edi` as in
+retail; a converting constructor adds in-place construction code: 132 B, 49 diffs).
+Siblings: 0x004C6A70 (`mov al,1; ret`, no argument, two states: the local form above) and
+0x0072EAA0 (`ret`, one state; its row is still inline asm in GridDispatch006D2130.cpp).
