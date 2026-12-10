@@ -150,7 +150,6 @@ dir32,0x012D5298,?g_default012D5298@@3UStringBlock008A73E0@@A,"retail 0x012D5298
 dir32,0x012D5298,?g_default012D5298@@3UStringBlock008B3C40@@A,"retail 0x012D5298 is already recorded as ?Rva012D5298Empty@@3URva00893410Block@@A (+30 more); reference that name, not a new one"
 dir32,0x012D71A4,?_EnableTriangleDraw@SortingRendererClass@@0_NA,"nothing in the ledger owns 0x012D71A4. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x012D9DF0,?_Table@CRC@@0PAKA,"nothing in the ledger owns 0x012D9DF0. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
-dir32,0x012ED5CC,?m_theOriginal@GlobalData@@2PAV1@A,"retail 0x012ED5CC is already recorded as ?g_bfmeGlobalDataOriginal@@3PAVGlobalData@@A (+1 more); reference that name, not a new one"
 dir32,0x012EF4CC,?g_012EF4CC@@3PAVTerrain006E2540@@A,"retail 0x012EF4CC is already recorded as ?Rva012ef4cc@@3PAVRva0041D290Client@@A (+25 more); reference that name, not a new one"
 dir32,0x012F0054,?$S198@?1??getClassMemoryPool@SpecialAbilityUpdate@@CAPAVMemoryPool@@XZ@4IA,"retail 0x012F0054 is already recorded as ?$S281@?1??getClassMemoryPool@SpecialAbilityUpdate@@CAPAVMemoryPool@@XZ@4IA; reference that name, not a new one"
 dir32,0x012F0770,?g_rva012F0770@@3VShellGameLoadScreen@@A,"retail 0x012F0770 is already recorded as ?TheBfmeObject_00C6FE50@@3VGen_00C6FE50Target@@A; reference that name, not a new one"

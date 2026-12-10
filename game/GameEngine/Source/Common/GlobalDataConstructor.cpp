@@ -297,7 +297,13 @@ public:
 	// retail 0x00082AA0, reached through ILT 0x0000BA64
 	Bool setTimeOfDay( TimeOfDay tod );
 
+	// Retail's one GlobalData::m_theOriginal symbol is private: the dir32
+	// record holds ?m_theOriginal@GlobalData@@0PAV1@A at 0x012ED5CC. This view
+	// said public and so emitted a second name
+	// (?m_theOriginal@GlobalData@@2PAV1@A) for the same address.
+private:
 	static GlobalData *m_theOriginal;
+public:
 
 	AsciiString m_mapName;				///< +0x8
 	AsciiString m_moveHintName;				///< +0xc
