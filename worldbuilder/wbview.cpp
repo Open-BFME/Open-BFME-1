@@ -5,7 +5,9 @@ class WbView
 {
     unsigned char m_unrecovered_000[0x6A];
     bool m_showNames;                   // 0x6A
-    unsigned char m_unrecovered_06B[0xD];
+    unsigned char m_unrecovered_06B[0x3];
+    bool m_showTerrain;                 // 0x6E
+    unsigned char m_unrecovered_06F[0x9];
     bool m_lockHorizontal;
     unsigned char m_unrecovered_079[0x7d];
 
@@ -32,6 +34,7 @@ protected:
     void OnPickInfantry();
     void OnUpdatePickInfantry(CCmdUI *pCmdUI);
     void OnUpdateShowNames(CCmdUI *pCmdUI);
+    void OnUpdateShowTerrain(CCmdUI *pCmdUI);
     void OnPickAnything();
     void OnPickWaypoints();
     void OnPickRoads();
@@ -109,4 +112,9 @@ void WbView::OnUpdatePickInfantry(CCmdUI *pCmdUI)
 void WbView::OnUpdateShowNames(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showNames ? 1 : 0);
+}
+
+void WbView::OnUpdateShowTerrain(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_showTerrain ? 1 : 0);
 }
