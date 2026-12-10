@@ -1,5 +1,27 @@
 #include <afxwin.h>
 
+// The map-object list the mirror update walks; no export, string or class record
+// names the datum, so it keeps an address-derived name and only the fields the
+// walk tests are named.
+class MapObject
+{
+public:
+    unsigned char m_unrecovered_000[0x4];
+    MapObject *m_next;                  // 0x04
+    unsigned char m_unrecovered_008[0x18];
+    unsigned char m_drawFlags;          // 0x20, FLAG_DRAWS_IN_MIRROR bit 0
+    unsigned char m_unrecovered_021[0x23];
+    unsigned char m_selectionFlags;     // 0x44, selected bit 0
+};
+
+class Rva1064AE4Object
+{
+public:
+    MapObject *m_firstMapObject;
+};
+
+extern Rva1064AE4Object *Rva1064AE4;
+
 // Only the fields the recovered handlers read are named; the rest stays unnamed storage.
 class WbView
 {
@@ -50,6 +72,7 @@ protected:
     void OnUpdateViewShowwaypoints(CCmdUI *pCmdUI);
     void OnUpdateViewShowpolygontriggers(CCmdUI *pCmdUI);
     void OnViewShowpolygontriggers();
+    void OnUpdateObjectpropertiesReflectsinmirror(CCmdUI *pCmdUI);
     void OnUpdateShowNames(CCmdUI *pCmdUI);
     void OnUpdateShowTerrain(CCmdUI *pCmdUI);
     void OnUpdateViewSnaptogrid(CCmdUI *pCmdUI);
@@ -197,4 +220,35 @@ void WbView::OnViewShowpolygontriggers()
     m_showPolygonTriggers = !m_showPolygonTriggers;
     ::AfxGetApp()->WriteProfileInt("MainFrame", "ShowPolygonTriggers",
                                    m_showPolygonTriggers ? 1 : 0);
+}
+
+void WbView::OnUpdateObjectpropertiesReflectsinmirror(CCmdUI *pCmdUI)
+{
+    bool reflects = false;
+    bool multiple = false;
+    bool first = true;
+
+    for (MapObject *pMapObj = Rva1064AE4->m_firstMapObject; pMapObj; pMapObj = pMapObj->m_next) {
+        if ((pMapObj->m_selectionFlags & 1) == 0) {
+            continue;
+        }
+        if ((pMapObj->m_drawFlags & 1) != 0) {
+            if (!first && !reflects) {
+                multiple = true;
+            }
+            reflects = true;
+        } else if (!first && reflects) {
+            multiple = true;
+        }
+        first = false;
+    }
+
+    int val = 0;
+    if (reflects) {
+        val = 1;
+    }
+    if (multiple) {
+        val = 2;
+    }
+    pCmdUI->SetCheck(val);
 }
