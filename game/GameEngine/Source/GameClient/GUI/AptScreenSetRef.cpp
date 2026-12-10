@@ -32,6 +32,10 @@ class AptScreenRefMap
 public:
 	Rva0050F840FunctorHolder *findOrInsert( const AsciiString &name );
 };
+// Nothing defines this view's name; the 212-byte retail body at 0x00461A00 is the
+// matched _STL hash_map operator[] row (game/GameEngine/Source/Common/Rva00461A00HashIndex.cpp),
+// so bind the view's spelling there.
+#pragma comment(linker, "/alternatename:?findOrInsert@AptScreenRefMap@@QAEPAVRva0050F840FunctorHolder@@ABVAsciiString@@@Z=??A?$hash_map@VAsciiString@@URva00461A00Mapped@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@4@V?$allocator@U?$pair@$$CBVAsciiString@@URva00461A00Mapped@@@_STL@@@_STL@@@_STL@@QAEAAURva00461A00Mapped@@ABVAsciiString@@@Z")
 
 class Gen_00C70090Target;
 extern Gen_00C70090Target TheBfmeObject_00C70090;
