@@ -86,7 +86,10 @@ char g_rva004CAF70_b[0x20] = { 0 };
 char g_rva004CAF70_c[0x20] = { 0 };
 char g_rva004CAF70_d[0x20] = { 0 };
 char g_rva004CAF70_e[0x20] = { 0 };
-extern char g_rva004CAF70_f[];
+// VA 0x012F3CC4: the fifth eight-pointer window array beside _b.._e (0x012F3C44
+// .. 0x012F3CA4): retail addresses its base (8 sites) and each element +4..+0x1C
+// once, and the next object starts at 0x012F3CE4, so it is 32 bytes like them.
+char g_rva004CAF70_f[0x20] = { 0 };
 
 extern void j_000056c8(void);
 extern void j_0001e4bb(void);
