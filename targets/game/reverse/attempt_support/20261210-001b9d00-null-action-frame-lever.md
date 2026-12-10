@@ -80,3 +80,63 @@ Evidence for the three source corrections:
 Bank: `targets/game/reverse/attempts/0x001b9d00.cpp` (934 B, 653 diffs, with the
 extra local). The same bytes without it are in `attempt_history/0x001b9d00/d97c604b…`;
 start from that cleaner source. Older banks stay in the same directory.
+
+## Round 5 (2026-12-10, wave 54 decoupe, claude-opus-5-5, about 15 minutes)
+
+Started from the cleaner source `attempt_history/0x001b9d00/d97c604b…` (934 B,
+653 diffs). Each row changes only the block named; tools/probe.py, size 972,
+scratch compiles only. No variant reproduces the dx spill. The best, B, gains
+3 bytes (650 diffs, shape 0.803 with 22 structural differences, against 0.799
+and 21): too little, and the helper has no evidence, so the bank is unchanged.
+
+| variant | ours | diffs | distance or mirrored block |
+| --- | --- | --- | --- |
+| A: 2D struct temporary `d2.x/.y`, `sqrt(x*x + y*y)` | 934 | 653 | same code as scalars, both on the x87 stack |
+| D: same struct with an inline `length()` member | 934 | 653 | same as A |
+| B: inline helper by value `len(obj.x-goal.x, obj.y-goal.y)`, `sqrt(x*x+y*y)` | 934 | 650 | obj.y loaded first (retail +0x95 matches), but dy finishes before dx; no spill |
+| C: B with `sqrt(y*y + x*x)` | 934 | 650 | same bytes as B |
+| G/H: helper with parameters swapped (y, x), both sum orders | 934 | 651 | dx first, no spill |
+| E/F: `dy` declared before `dx`, both sum orders | 934 | 652 | obj.y first, no spill |
+| L: mirrored goal as copy, `*= 2`, `-= goal` per member | 954 | 672 | only z goes through an integer copy; goalPos lands in EBP |
+| M: copy, then `delta.c = delta.c*2 - goal.c` | 948 | 665 | worse |
+| N: `delta = *obj->getPosition()` through the WWMath `Coord3D` with an inline member-wise `operator=`, then `*= 2`, `-= goal` | 954 | 672 | same bytes as L |
+| Q1: plain `struct Coord3D` (`Lib/Coord3D.h`, implicit copy), same statements as N, plus a local whose class has an empty destructor at the top | 968 | 685 | mirrored block reproduces retail's sequence (below); shape 0.793, 23 structural differences, against 0.799 and 21 for the bank |
+| Q2: Q1 without the empty-destructor local | 925 | 788 | no EH frame at all: with the plain struct, `Coord3D delta` no longer gives the state |
+
+Retail's mirrored-goal block at +0x245 copies obj.x/.y/.z into `delta` with three
+integer moves, reloads x and y with `fld` from the delta slots, doubles each
+with `fadd st0,st0`, stores and reloads only the doubled z, then subtracts goal
+x, y, z. Q1 emits that same instruction sequence (+0x28B..+0x2D8 in ours:
+`mov edx,[esi+0x38]` … `mov [esp+0x24],edx; fld [esp+0x24]; fadd st0,st0` …
+`fld [esp+0x28]; fsub [ebp+8]; fstp [esp+0x28]`). Only the registers and stack
+offsets differ: goalPos is reloaded into EBP (`mov ebp,[esp+0x44]`) because BL
+still holds modelTransition, and every offset is 4 lower (frame 0x1c). This is
+the measured lead from this round: a whole-struct copy with an implicit
+(bitwise) copy assignment, as in the plain canonical `Coord3D`, and not
+member-wise float assignments (L, N), which the compiler forwards into direct
+`fld [esi+…]` loads. The Q1 changes against `d97c604b`:
+
+```
+-// cl: /Igame/Libraries/Source/WWVegas/WWMath /O2 /GR- /DNDEBUG /DWIN32 /MD /EHsc
++// cl: /Igame/Libraries/Include /O2 /GR- /DNDEBUG /DWIN32 /MD /EHsc
+-#include "coord3d.h"
+-inline Coord3D::Coord3D(const Coord3D &p) {x=p.x;y=p.y;z=p.z;}
+-inline Coord3D::~Coord3D() {}
++#include "Lib/Coord3D.h"
+ (Object view)  +const Coord3D *getPosition() const { return (const Coord3D *)&m_x; }
+ (new class)    class Rva001B9D00EmptyDtor { public: ~Rva001B9D00EmptyDtor() {} char *m_unused; };
+ (top of move)  +Rva001B9D00EmptyDtor frameOwner;
+ (mirrored goal)
+-    delta.x=obj->m_x*2.0f-goalPos->x;  (and y, z)
++    delta = *obj->getPosition();
++    delta.x*=2.0f; delta.y*=2.0f; delta.z*=2.0f;
++    delta.x-=goalPos->x; delta.y-=goalPos->y; delta.z-=goalPos->z;
+```
+
+The symbol then mangles with `PBUCoord3D` (struct key). The `getPosition` cast
+is a scratch accessor only; a real body needs the Object view's position as a
+`Coord3D` member (offset 0x38), which is not established yet. The distance
+block has the same signature in reverse (dx stored to the delta.x slot and read
+back twice, dy kept on the stack); none of the scalar, 2D-struct or helper
+forms above reproduces it. Remaining blocker for both blocks: modelTransition
+in BL instead of the dead `obj` parameter slot keeps EBX away from goalPos.
