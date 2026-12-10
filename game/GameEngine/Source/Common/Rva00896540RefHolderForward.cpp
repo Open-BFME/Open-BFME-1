@@ -32,11 +32,17 @@ public:
 		if (m_obj) ++*(int *)m_obj;
 	}
 
+	// Same destructor as Rva00896470RefHolderSubmit.cpp's view: the release
+	// reads the new count through the helper (dec/cmp on memory), so both
+	// units emit one ??1BfmeRefHolder@@QAE@XZ.
 	~BfmeRefHolder()
 	{
-		if (m_obj && --*(int *)m_obj == 0)
+		if (m_obj && decrement((unsigned *)m_obj) == 0)
 			delete m_obj;
 	}
+
+private:
+	static unsigned decrement(unsigned *count) { return --*count; }
 
 public:
 	BfmeDropObjectA *m_obj;
