@@ -9,6 +9,9 @@ extern void j_00031313();
 extern void j_00048068();
 
 #include "../../../Include/Common/ScalarTypes.h"
+// ?clearGameData@GameLogic@@QAEX_N_N@Z is pinned at 0x00396B00 (symbols.csv), which game/GameEngine/Source/Common/U4Sink0060D3B0_push.cpp already defines as the matched 451-byte body ?push@U4Sink0060D3B0@@QAEX_N0@Z (retail 0x00396B00, 451 B); nothing defines this spelling of the name. Bind the call to the body the pin names.
+#pragma comment(linker, "/alternatename:?clearGameData@GameLogic@@QAEX_N_N@Z=?push@U4Sink0060D3B0@@QAEX_N0@Z")
+
 
 class BfmeSharedString
 {
