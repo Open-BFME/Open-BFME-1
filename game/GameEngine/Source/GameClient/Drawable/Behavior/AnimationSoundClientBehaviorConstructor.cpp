@@ -66,10 +66,25 @@ protected:
 	unsigned char m_pad08[4];
 };
 
+// dir32_addresses.csv owns the primary subobject table of this class at
+// 0x011155A0 as ??_7AnimationSoundClientBehavior@@6BASCB_MiddleBase@@@, the
+// spelling AnimationSoundClientBehaviorDestructors.cpp already emits for the
+// same table.  An empty middle level over the pinned ??0DrawableModule carries
+// that name: its inline forward adds no member and no byte, so the `call`
+// still resolves to the pinned DrawableModule constructor and only the class
+// name the primary table is emitted under changes.
+// retired debt: ??_7AnimationSoundClientBehavior@@6BDrawableModule@@@ -> ??_7AnimationSoundClientBehavior@@6BASCB_MiddleBase@@@ (0x011155A0)
 class ASCB_Iface
 {
 public:
 	virtual void ascbIfaceVslot();
+};
+
+class ASCB_MiddleBase : public DrawableModule
+{
+public:
+	ASCB_MiddleBase( Thing *thing, const ModuleData *moduleData )
+		: DrawableModule( thing, moduleData ) {}
 };
 
 struct Rva004091C0Node;
@@ -90,7 +105,7 @@ extern AudioManager *TheAudio;
 class AnimationSoundModuleManager;
 extern AnimationSoundModuleManager *TheAnimationSoundModuleManager;
 
-class AnimationSoundClientBehavior : public DrawableModule, public ASCB_Iface
+class AnimationSoundClientBehavior : public ASCB_MiddleBase, public ASCB_Iface
 {
 public:
 	AnimationSoundClientBehavior(Thing *thing, const ModuleData *moduleData);
@@ -107,7 +122,7 @@ private:
 
 // ??0AnimationSoundClientBehavior@@QAE@PAVThing@@PBVModuleData@@@Z
 AnimationSoundClientBehavior::AnimationSoundClientBehavior(Thing *thing, const ModuleData *moduleData)
-	: DrawableModule(thing, moduleData), m_next(0), m_prev(0)
+	: ASCB_MiddleBase(thing, moduleData), m_next(0), m_prev(0)
 {
 	if (TheAudio == 0)
 	{
