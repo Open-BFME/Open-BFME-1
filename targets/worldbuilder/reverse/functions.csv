@@ -109,3 +109,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??4Keyframe@FXParticleSystem@@QAEAAU01@ABU01@@Z,0x00035001,19,matched,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,engine-size,export,deepseek-v4-1-flash
 ??8Xfer@@UAEAAV0@AAVSnapshot@@@Z,0x007B9BD0,19,matched,game/GameEngine/Source/Common/System/Xfer.cpp,engine-size,export,deepseek-v4-1-flash
 ??0Coord3D@@QAE@HHH@Z,0x00015046,25,matched,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,engine-size,export,deepseek-v4-1-flash
+??0Region2D@@QAE@ABU0@@Z,0x0001A9E6,31,matched,game/Libraries/Source/WWVegas/WWMath/region.cpp,engine-size,export,deepseek-v4-1-flash
