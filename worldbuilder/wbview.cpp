@@ -9,7 +9,7 @@ class WbView
     bool m_showNames;                   // 0x6A
     unsigned char m_unrecovered_06B;
     bool m_showWaypoints;               // 0x6C
-    unsigned char m_unrecovered_06D;
+    bool m_showPolygonTriggers;         // 0x6D
     bool m_showTerrain;                 // 0x6E
     unsigned char m_unrecovered_06F[0x9];
     bool m_lockHorizontal;
@@ -48,6 +48,7 @@ protected:
     void OnUpdatePickSounds(CCmdUI *pCmdUI);
     void OnUpdateViewShowObjects(CCmdUI *pCmdUI);
     void OnUpdateViewShowwaypoints(CCmdUI *pCmdUI);
+    void OnUpdateViewShowpolygontriggers(CCmdUI *pCmdUI);
     void OnUpdateShowNames(CCmdUI *pCmdUI);
     void OnUpdateShowTerrain(CCmdUI *pCmdUI);
     void OnUpdateViewSnaptogrid(CCmdUI *pCmdUI);
@@ -183,4 +184,9 @@ void WbView::OnUpdateViewShowObjects(CCmdUI *pCmdUI)
 void WbView::OnUpdateViewShowwaypoints(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showWaypoints ? 1 : 0);
+}
+
+void WbView::OnUpdateViewShowpolygontriggers(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_showPolygonTriggers ? 1 : 0);
 }
