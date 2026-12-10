@@ -15,6 +15,7 @@ class WbView3d
     bool m_showAmbientSounds;
     unsigned char m_unrecovered_25F[0x1];
     bool m_showBoundingBoxes;
+    bool m_showSightRanges;
 
 protected:
     void OnUpdateViewShowwireframe(CCmdUI *pCmdUI);
@@ -25,6 +26,7 @@ protected:
     void OnUpdateViewShowMapBoundaries(CCmdUI *pCmdUI);
     void OnUpdateViewShowAmbientSounds(CCmdUI *pCmdUI);
     void OnUpdateViewBoundingBoxes(CCmdUI *pCmdUI);
+    void OnUpdateViewSightRanges(CCmdUI *pCmdUI);
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -65,4 +67,9 @@ void WbView3d::OnUpdateViewShowAmbientSounds(CCmdUI *pCmdUI)
 void WbView3d::OnUpdateViewBoundingBoxes(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showBoundingBoxes ? 1 : 0);
+}
+
+void WbView3d::OnUpdateViewSightRanges(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_showSightRanges ? 1 : 0);
 }
