@@ -38,3 +38,11 @@ Coord3D &Coord3D::SetMinVect()
     x = -FLT_MAX;
     return *this;
 }
+
+Coord3D &Coord3D::SetMaxVect()
+{
+    z = FLT_MAX;
+    y = FLT_MAX;
+    x = FLT_MAX;
+    return *this;
+}
