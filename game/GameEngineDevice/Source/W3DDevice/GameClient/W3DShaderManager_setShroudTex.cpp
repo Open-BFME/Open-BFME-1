@@ -100,17 +100,22 @@ struct D3DMATRIX
 	float m[4][4];
 };
 
+// dx8wrapper.cpp defines these statics protected, with the device typed
+// IDirect3DDevice8 (VAs 0x0133F9E0, 0x01340568, 0x0134054C, 0x01340534);
+// this view keeps that spelling and lets the shroud code read them.
+struct IDirect3DDevice8;
 class DX8Wrapper
 {
+	friend class W3DShaderManager;
 public:
-	static unsigned TextureStageStates[8][32];
-	static unsigned texture_stage_state_changes;
-	static unsigned matrix_changes;
-	static void *D3DDevice;
-
 	static void * _Get_D3D_Device8() { return D3DDevice; }
 
 	static void Get_DX8_Texture_Stage_State_Value_Name(StringClass &name, unsigned long state, unsigned value);
+protected:
+	static unsigned TextureStageStates[8][32];
+	static unsigned texture_stage_state_changes;
+	static unsigned matrix_changes;
+	static IDirect3DDevice8 *D3DDevice;
 };
 
 extern unsigned number_of_DX8_calls;

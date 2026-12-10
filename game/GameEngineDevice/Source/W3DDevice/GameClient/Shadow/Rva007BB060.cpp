@@ -58,11 +58,16 @@ public:
 class View;
 extern View *TheTacticalView;
 static inline Rva007BB060View *theTacticalView() { return (Rva007BB060View *)TheTacticalView; }
-extern VertexMaterialClass *Rva01340EC4Material;
-extern unsigned int Rva0133F49CChanged;
+// VAs 0x01340EC0 (shader bits), 0x01340EC4 (material) and 0x0133F49C are
+// DX8Wrapper::render_state and render_state_changed, protected statics that
+// dx8wrapper.cpp defines; this view reads them under those names.
+class Rva007BB060DX8State : public DX8Wrapper {
+public:
+    using DX8Wrapper::render_state;
+    using DX8Wrapper::render_state_changed;
+};
 bool Rva012D6DFCShaderDirty = 1;
 // 0x012D6E08 is ShaderClass::_PresetOpaqueShader; shader.h declares the identity.
-extern unsigned int Rva01340EC0Shader;
 
 
 void Rva007B93E0(Rva007BB060Surface *surface);
@@ -86,13 +91,13 @@ void Rva007BB060()
 
     VertexMaterialClass *material = VertexMaterialClass::Get_Preset(VertexMaterialClass::PRELIT_DIFFUSE);
     if (material) material->Add_Ref();
-    if (Rva01340EC4Material) Rva01340EC4Material->Release_Ref();
-    Rva01340EC4Material = material;
-    Rva0133F49CChanged |= 0x4000;
+    if (Rva007BB060DX8State::render_state.material) Rva007BB060DX8State::render_state.material->Release_Ref();
+    Rva007BB060DX8State::render_state.material = material;
+    Rva007BB060DX8State::render_state_changed |= 0x4000;
     if (material) material->Release_Ref();
-    if (Rva012D6DFCShaderDirty || ShaderClass::_PresetOpaqueShader.Get_Bits() != Rva01340EC0Shader) {
-        Rva01340EC0Shader = ShaderClass::_PresetOpaqueShader.Get_Bits();
-        Rva0133F49CChanged |= 0x8000;
+    if (Rva012D6DFCShaderDirty || ShaderClass::_PresetOpaqueShader.Get_Bits() != *(unsigned int *)&Rva007BB060DX8State::render_state.shader) {
+        *(unsigned int *)&Rva007BB060DX8State::render_state.shader = ShaderClass::_PresetOpaqueShader.Get_Bits();
+        Rva007BB060DX8State::render_state_changed |= 0x8000;
         StringClass text;
     }
 

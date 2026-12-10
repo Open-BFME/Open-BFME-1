@@ -18,19 +18,13 @@ struct Rva00748860LightingData {
     bool field_0dbc;
     char field_0dbd;
 };
-// Linked-build spelling: 0x012B4FD8 and 0x012B4FE8 are the globals
-// WorldHeightMap.cpp already declares under these names with the same
-// three-float layout, so the census can collapse onto one symbol per address.
 struct LightingCoord00747FF0 { float x, y, z; };
-// 0x012B4FC8: left as the stand-in. The census proposes
-// ?HighlightColors@@3PAUColor@@A, which needs a local `struct Color` that
-// impersonates GameClient/Color.h (where Color is `typedef Int Color`, so the
-// real header would mangle ?HighlightColors@@3PAH@@A, not PAUColor). Its
-// sibling at this address is ?Value012B4FC8@@3ULightingCoord00747FF0@@A.
-// was ?g_lighting012B4FC8@@3URva00748860Triple@@A; reference recorded Value012B4FC8
-extern LightingCoord00747FF0 Value012B4FC8;
-extern LightingCoord00747FF0 Value012B4FD8;
-extern LightingCoord00747FF0 Value012B4FE8;
+// All three VAs (0x012B4FC8, 0x012B4FD8, 0x012B4FE8) are the 16-byte entries
+// of the 48-byte table g_bfmeTableFA that Bfme5SeventySeven.cpp defines
+// (data_rows.csv; identity_evidence/012b4fc8-three-entry-table.md); this
+// view reads each entry's first three floats.
+class BfmeEntryFA { public: LightingCoord00747FF0 m_coord; unsigned m_unused0c; };
+extern BfmeEntryFA g_bfmeTableFA[3];
 // Gate debt ?lightingData@@3PAURva00748860LightingData@@A: reference TheWritableGlobalData.
 class GlobalData;
 extern GlobalData *TheWritableGlobalData;
@@ -98,15 +92,15 @@ void WriteGlobalLighting00748860(DataChunkOutput *output)
     float multiplier = lightingData->field_0dbc ? 2.0f : 1.0f;
     output->writeReal(multiplier);
     output->writeInt(lightingData->field_0dbd != 0);
-    x = Value012B4FC8.x; y = Value012B4FC8.y; z = Value012B4FC8.z;
+    x = g_bfmeTableFA[0].m_coord.x; y = g_bfmeTableFA[0].m_coord.y; z = g_bfmeTableFA[0].m_coord.z;
       output->writeReal(x);
       output->writeReal(y);
       output->writeReal(z);
-    x = Value012B4FD8.x; y = Value012B4FD8.y; z = Value012B4FD8.z;
+    x = g_bfmeTableFA[1].m_coord.x; y = g_bfmeTableFA[1].m_coord.y; z = g_bfmeTableFA[1].m_coord.z;
       output->writeReal(x);
       output->writeReal(y);
       output->writeReal(z);
-    x = Value012B4FE8.x; y = Value012B4FE8.y; z = Value012B4FE8.z;
+    x = g_bfmeTableFA[2].m_coord.x; y = g_bfmeTableFA[2].m_coord.y; z = g_bfmeTableFA[2].m_coord.z;
       output->writeReal(x);
       output->writeReal(y);
       output->writeReal(z);

@@ -25,22 +25,31 @@ struct DeviceVtable {
 	int (__stdcall *SetSamplerState)(Device*,unsigned,unsigned long,unsigned);
 };
 struct Device{DeviceVtable *v;};
-extern VertexMaterialClass *ScreenMaterial;
-extern unsigned TheBoxTextureDirtyMask;
-extern bool ScreenShaderDirty;
 #define ScreenOpaqueShader (ShaderClass::_PresetAlphaShader.Get_Bits())
-extern unsigned ScreenCurrentShader;
-extern bool ScreenSnapshot;
-extern Device *ScreenDevice;
+// VA 0x012D6DFC: the shader-dirty flag, defined once in Shadow/Rva007BB060.cpp.
+extern bool Rva012D6DFCShaderDirty;
 extern unsigned number_of_DX8_calls;
 #include "dx8wrapper.h"
+#include "ww3d.h"
 class DX8WrapperState007D3D40 : public DX8Wrapper {
 public:
     using DX8Wrapper::RenderStates;
     using DX8Wrapper::TextureStageStates;
     using DX8Wrapper::render_state_changes;
     using DX8Wrapper::texture_stage_state_changes;
+    using DX8Wrapper::render_state;
+    using DX8Wrapper::render_state_changed;
+    using DX8Wrapper::D3DDevice;
 };
+// The filter reads DX8Wrapper's protected render_state (shader bits at VA
+// 0x01340EC0, material at 0x01340EC4), render_state_changed (0x0133F49C) and
+// D3DDevice (0x01340534), and WW3D's snapshot flag (0x0133F451).
+#define ScreenMaterial (DX8WrapperState007D3D40::render_state.material)
+#define TheBoxTextureDirtyMask (DX8WrapperState007D3D40::render_state_changed)
+#define ScreenCurrentShader (*(unsigned *)&DX8WrapperState007D3D40::render_state.shader)
+#define ScreenDevice ((Device *)DX8WrapperState007D3D40::D3DDevice)
+#define ScreenShaderDirty Rva012D6DFCShaderDirty
+#define ScreenSnapshot (WW3D::Is_Snapshot_Activated())
 
 enum { BFME_SET_TSS_SLOT = 67, BFME_SET_RS_SLOT = 57, BFME_SET_SAMP_SLOT = 69 };
 typedef int (__stdcall *BFMESetTSSFn)(Device *, unsigned, unsigned, unsigned);

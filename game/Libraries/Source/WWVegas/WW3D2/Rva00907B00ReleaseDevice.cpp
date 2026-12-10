@@ -24,8 +24,8 @@ struct Rva006C9270Device
 
 extern unsigned int number_of_DX8_calls;
 
-extern VertexBufferClass *Rva01341120VertexBuffers[];
-extern IndexBufferClass *Rva01341128IndexBuffer;
+// VAs 0x01341120 and 0x01341128 are render_state.vertex_buffers and
+// render_state.index_buffer (render_state at 0x01340EC0, +0x260/+0x268).
 
 // ?Release_Device@DX8Wrapper@@KAXXZ
 void DX8Wrapper::Release_Device( void )
@@ -47,21 +47,21 @@ void DX8Wrapper::Release_Device( void )
 
 	for( unsigned stream = 0; stream < 8; stream += 4 )
 	{
-		if( *(VertexBufferClass **)((unsigned char *)Rva01341120VertexBuffers + stream) != (VertexBufferClass *)zero )
-			(*(VertexBufferClass **)((unsigned char *)Rva01341120VertexBuffers + stream))->Release_Engine_Ref();
-		if( *(VertexBufferClass **)((unsigned char *)Rva01341120VertexBuffers + stream) != (VertexBufferClass *)zero )
+		if( *(VertexBufferClass **)((unsigned char *)render_state.vertex_buffers + stream) != (VertexBufferClass *)zero )
+			(*(VertexBufferClass **)((unsigned char *)render_state.vertex_buffers + stream))->Release_Engine_Ref();
+		if( *(VertexBufferClass **)((unsigned char *)render_state.vertex_buffers + stream) != (VertexBufferClass *)zero )
 		{
-			(*(VertexBufferClass **)((unsigned char *)Rva01341120VertexBuffers + stream))->Release_Ref();
-			*(VertexBufferClass **)((unsigned char *)Rva01341120VertexBuffers + stream) = (VertexBufferClass *)zero;
+			(*(VertexBufferClass **)((unsigned char *)render_state.vertex_buffers + stream))->Release_Ref();
+			*(VertexBufferClass **)((unsigned char *)render_state.vertex_buffers + stream) = (VertexBufferClass *)zero;
 		}
 	}
 
-	if( Rva01341128IndexBuffer != (IndexBufferClass *)zero )
-		Rva01341128IndexBuffer->Release_Engine_Ref();
-	if( Rva01341128IndexBuffer != (IndexBufferClass *)zero )
+	if( render_state.index_buffer != (IndexBufferClass *)zero )
+		render_state.index_buffer->Release_Engine_Ref();
+	if( render_state.index_buffer != (IndexBufferClass *)zero )
 	{
-		Rva01341128IndexBuffer->Release_Ref();
-		Rva01341128IndexBuffer = (IndexBufferClass *)zero;
+		render_state.index_buffer->Release_Ref();
+		render_state.index_buffer = (IndexBufferClass *)zero;
 	}
 
 	DX8Wrapper::Do_Onetime_Device_Dependent_Shutdowns();

@@ -9,17 +9,18 @@
 #include "vertmaterial.h"
 #undef Vector4
 
-extern int BfmeRenderWidth;
-extern int BfmeRenderHeight;
-#define RendererDisplayWidth ((unsigned)BfmeRenderWidth)
-#define RendererDisplayHeight ((unsigned)BfmeRenderHeight)
-
 struct Rva0078B4F0DX8State : DX8Wrapper
 {
     static __forceinline unsigned &dirty() { return render_state_changed; }
     static __forceinline Matrix4 &view() { return render_state.view; }
     static __forceinline Matrix4 &world() { return render_state.world; }
+    // VA 0x012D6DB4/0x012D6DB8: the device resolution DX8Wrapper keeps as
+    // protected statics (dx8wrapper.cpp defines them).
+    static __forceinline int &resolutionWidth() { return ResolutionWidth; }
+    static __forceinline int &resolutionHeight() { return ResolutionHeight; }
 };
+#define RendererDisplayWidth ((unsigned)Rva0078B4F0DX8State::resolutionWidth())
+#define RendererDisplayHeight ((unsigned)Rva0078B4F0DX8State::resolutionHeight())
 
 // Retail pushes ILT 0x00045561 (Vector4's default constructor) for an unused
 // 4x16-byte temporary. The header's Vector4 constructor is __forceinline and

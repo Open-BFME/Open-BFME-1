@@ -6,9 +6,12 @@
 
 void *__cdecl operator new(unsigned int n);
 
-extern void *g_bfmeRva010FE034Vt;
-extern void *g_bfmeRva010FE04CVt;
-extern void *g_bfmeRva010FE040Vt;
+// The three vtables the nodes install are recorded as
+// ??_7Rva004C5EA0VptrZeroRefObject@@6B@ (VA 0x010FE034), ...4C5FB0... (0x010FE04C)
+// and ...4C5F60... (0x010FE040), emitted by VptrZeroPrefixRefCtors.cpp.
+extern "C" void *__identifier("??_7Rva004C5EA0VptrZeroRefObject@@6B@")[];
+extern "C" void *__identifier("??_7Rva004C5FB0VptrZeroRefObject@@6B@")[];
+extern "C" void *__identifier("??_7Rva004C5F60VptrZeroRefObject@@6B@")[];
 
 struct Bfme5RefY
 {
@@ -83,7 +86,7 @@ Rva004C6370::Rva004C6370(Bfme5RefPairVal s)
 
 	if (q) {
 		q->m_bfmeRefCount = 0;
-		q->m_bfmeVptr = &g_bfmeRva010FE034Vt;
+		q->m_bfmeVptr = __identifier("??_7Rva004C5EA0VptrZeroRefObject@@6B@");
 
 		q->m_bfmeInner0 = (Bfme5RefY *)s.m_a.m_ptr;
 		if (s.m_a.m_ptr)
@@ -117,7 +120,7 @@ Rva004C64E0::Rva004C64E0(Bfme5RefPairValE s)
 
 	if (q) {
 		q->m_bfmeRefCount = 0;
-		q->m_bfmeVptr = &g_bfmeRva010FE04CVt;
+		q->m_bfmeVptr = __identifier("??_7Rva004C5FB0VptrZeroRefObject@@6B@");
 
 		q->m_bfmeInner0 = (Bfme5RefY *)s.m_a.m_ptr;
 		if (s.m_a.m_ptr)
@@ -151,7 +154,7 @@ Rva004C6430::Rva004C6430(Bfme5RefPtr s)
 
 	if (q) {
 		q->m_bfmeRefCount = 0;
-		q->m_bfmeVptr = &g_bfmeRva010FE040Vt;
+		q->m_bfmeVptr = __identifier("??_7Rva004C5F60VptrZeroRefObject@@6B@");
 
 		q->m_bfmeInner = (Bfme5RefX *)s.m_ptr;
 		if (s.m_ptr)
