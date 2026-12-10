@@ -36,6 +36,10 @@ public:
     bool bfmeBlocksFormationRefresh();
 };
 
+// Nothing defines this name; its pin is the 99-byte retail guard body at 0x00278830,
+// dumped as ?d_00278830@@YAXXZ (game/gen_asm/d_00272800.asm, matched gen-dump), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeBlocksFormationRefresh@AIUpdateInterface@@QAE_NXZ=?d_00278830@@YAXXZ")
+
 class Overridable {
 public:
     const Overridable *getFinalOverride() const;
