@@ -45,46 +45,46 @@ linked (last census) 0.0%</title><clipPath id="t3"><rect x="210.9" y="184.9" wid
     <g><title>game/GameEngine/Source/GameClient/GUI
 691,239 bytes
 byte-matched 99.2% (own source 97.3%)
-linked (last census) 27.1%</title><clipPath id="t4"><rect x="347.4" y="44.0" width="117.1" height="127.7"/></clipPath><g clip-path="url(#t4)"><rect class="rest" x="347.4" y="44.0" width="117.1" height="127.7"/>
+linked (last census) 27.6%</title><clipPath id="t4"><rect x="347.4" y="44.0" width="117.1" height="127.7"/></clipPath><g clip-path="url(#t4)"><rect class="rest" x="347.4" y="44.0" width="117.1" height="127.7"/>
 <rect x="347.4" y="44.0" width="116.2" height="127.7" fill="#196c2e"/>
 <rect x="347.4" y="44.0" width="113.9" height="127.7" fill="#2ea043"/>
-<rect x="347.4" y="44.0" width="31.7" height="127.7" fill="url(#dots)"/>
+<rect x="347.4" y="44.0" width="32.3" height="127.7" fill="url(#dots)"/>
 <text x="351.4" y="58.5" font-size="11.0" fill="#ffffff" style="paint-order:stroke" stroke="#0008" stroke-width="2">GUI</text>
 </g><rect class="edge" x="347.4" y="44.0" width="117.1" height="127.7" fill="none"/></g>
     <g><title>game/GameEngine/Source/GameLogic/Object
 687,920 bytes
 byte-matched 97.3% (own source 93.7%)
-linked (last census) 42.8%</title><clipPath id="t5"><rect x="347.4" y="171.7" width="117.1" height="127.0"/></clipPath><g clip-path="url(#t5)"><rect class="rest" x="347.4" y="171.7" width="117.1" height="127.0"/>
+linked (last census) 42.7%</title><clipPath id="t5"><rect x="347.4" y="171.7" width="117.1" height="127.0"/></clipPath><g clip-path="url(#t5)"><rect class="rest" x="347.4" y="171.7" width="117.1" height="127.0"/>
 <rect x="347.4" y="171.7" width="113.9" height="127.0" fill="#196c2e"/>
 <rect x="347.4" y="171.7" width="109.7" height="127.0" fill="#2ea043"/>
-<rect x="347.4" y="171.7" width="50.1" height="127.0" fill="url(#dots)"/>
+<rect x="347.4" y="171.7" width="50.0" height="127.0" fill="url(#dots)"/>
 <text x="351.4" y="186.2" font-size="11.0" fill="#ffffff" style="paint-order:stroke" stroke="#0008" stroke-width="2">Object</text>
 </g><rect class="edge" x="347.4" y="171.7" width="117.1" height="127.0" fill="none"/></g>
     <g><title>game/GameEngineDevice/Source/W3DDevice/GameClient
 611,967 bytes
 byte-matched 99.4% (own source 98.3%)
-linked (last census) 38.4%</title><clipPath id="t6"><rect x="464.5" y="44.0" width="90.6" height="146.1"/></clipPath><g clip-path="url(#t6)"><rect class="rest" x="464.5" y="44.0" width="90.6" height="146.1"/>
+linked (last census) 39.1%</title><clipPath id="t6"><rect x="464.5" y="44.0" width="90.6" height="146.1"/></clipPath><g clip-path="url(#t6)"><rect class="rest" x="464.5" y="44.0" width="90.6" height="146.1"/>
 <rect x="464.5" y="44.0" width="90.1" height="146.1" fill="#196c2e"/>
 <rect x="464.5" y="44.0" width="89.0" height="146.1" fill="#2ea043"/>
-<rect x="464.5" y="44.0" width="34.8" height="146.1" fill="url(#dots)"/>
+<rect x="464.5" y="44.0" width="35.4" height="146.1" fill="url(#dots)"/>
 <text x="468.5" y="58.5" font-size="11.0" fill="#ffffff" style="paint-order:stroke" stroke="#0008" stroke-width="2">GameClient</text>
 </g><rect class="edge" x="464.5" y="44.0" width="90.6" height="146.1" fill="none"/></g>
     <g><title>game/Libraries/Source/WWVegas/WW3D2
 454,695 bytes
 byte-matched 98.5% (own source 97.2%)
-linked (last census) 41.6%</title><clipPath id="t7"><rect x="464.5" y="190.1" width="90.6" height="108.6"/></clipPath><g clip-path="url(#t7)"><rect class="rest" x="464.5" y="190.1" width="90.6" height="108.6"/>
+linked (last census) 41.9%</title><clipPath id="t7"><rect x="464.5" y="190.1" width="90.6" height="108.6"/></clipPath><g clip-path="url(#t7)"><rect class="rest" x="464.5" y="190.1" width="90.6" height="108.6"/>
 <rect x="464.5" y="190.1" width="89.2" height="108.6" fill="#196c2e"/>
 <rect x="464.5" y="190.1" width="88.0" height="108.6" fill="#2ea043"/>
-<rect x="464.5" y="190.1" width="37.7" height="108.6" fill="url(#dots)"/>
+<rect x="464.5" y="190.1" width="38.0" height="108.6" fill="url(#dots)"/>
 <text x="468.5" y="204.7" font-size="11.0" fill="#ffffff" style="paint-order:stroke" stroke="#0008" stroke-width="2">WW3D2</text>
 </g><rect class="edge" x="464.5" y="190.1" width="90.6" height="108.6" fill="none"/></g>
     <g><title>game/GameEngine/Source/GameNetwork/GameSpy
 349,811 bytes
 byte-matched 99.2% (own source 94.1%)
-linked (last census) 56.6%</title><clipPath id="t8"><rect x="555.1" y="44.0" width="82.8" height="91.4"/></clipPath><g clip-path="url(#t8)"><rect class="rest" x="555.1" y="44.0" width="82.8" height="91.4"/>
+linked (last census) 56.7%</title><clipPath id="t8"><rect x="555.1" y="44.0" width="82.8" height="91.4"/></clipPath><g clip-path="url(#t8)"><rect class="rest" x="555.1" y="44.0" width="82.8" height="91.4"/>
 <rect x="555.1" y="44.0" width="82.1" height="91.4" fill="#196c2e"/>
 <rect x="555.1" y="44.0" width="77.8" height="91.4" fill="#2ea043"/>
-<rect x="555.1" y="44.0" width="46.8" height="91.4" fill="url(#dots)"/>
+<rect x="555.1" y="44.0" width="46.9" height="91.4" fill="url(#dots)"/>
 <text x="559.1" y="58.5" font-size="11.0" fill="#ffffff" style="paint-order:stroke" stroke="#0008" stroke-width="2">GameSpy</text>
 </g><rect class="edge" x="555.1" y="44.0" width="82.8" height="91.4" fill="none"/></g>
     <g><title>game/Libraries/Source/WWVegas/WWLib
@@ -108,10 +108,10 @@ linked (last census) 63.4%</title><clipPath id="t10"><rect x="555.1" y="220.7" w
     <g><title>Libraries: 39 smaller folders
 296,221 bytes
 byte-matched 99.2% (own source 94.6%)
-linked (last census) 51.0%</title><clipPath id="t11"><rect x="637.8" y="44.0" width="83.1" height="77.1"/></clipPath><g clip-path="url(#t11)"><rect class="rest" x="637.8" y="44.0" width="83.1" height="77.1"/>
+linked (last census) 51.2%</title><clipPath id="t11"><rect x="637.8" y="44.0" width="83.1" height="77.1"/></clipPath><g clip-path="url(#t11)"><rect class="rest" x="637.8" y="44.0" width="83.1" height="77.1"/>
 <rect x="637.8" y="44.0" width="82.4" height="77.1" fill="#196c2e"/>
 <rect x="637.8" y="44.0" width="78.6" height="77.1" fill="#2ea043"/>
-<rect x="637.8" y="44.0" width="42.4" height="77.1" fill="url(#dots)"/>
+<rect x="637.8" y="44.0" width="42.5" height="77.1" fill="url(#dots)"/>
 <text x="641.8" y="58.5" font-size="11.0" fill="#ffffff" style="paint-order:stroke" stroke="#0008" stroke-width="2">Libraries:</text>
 <text x="641.8" y="72.8" font-size="11.0" fill="#ffffff" style="paint-order:stroke" stroke="#0008" stroke-width="2">39 smaller</text>
 <text x="641.8" y="87.2" font-size="11.0" fill="#ffffff" style="paint-order:stroke" stroke="#0008" stroke-width="2">folders</text>
@@ -119,10 +119,10 @@ linked (last census) 51.0%</title><clipPath id="t11"><rect x="637.8" y="44.0" wi
     <g><title>game/GameEngine/Source/GameLogic/AI
 244,831 bytes
 byte-matched 97.7% (own source 96.4%)
-linked (last census) 45.1%</title><clipPath id="t12"><rect x="720.9" y="44.0" width="68.7" height="77.1"/></clipPath><g clip-path="url(#t12)"><rect class="rest" x="720.9" y="44.0" width="68.7" height="77.1"/>
+linked (last census) 45.3%</title><clipPath id="t12"><rect x="720.9" y="44.0" width="68.7" height="77.1"/></clipPath><g clip-path="url(#t12)"><rect class="rest" x="720.9" y="44.0" width="68.7" height="77.1"/>
 <rect x="720.9" y="44.0" width="67.1" height="77.1" fill="#196c2e"/>
 <rect x="720.9" y="44.0" width="66.2" height="77.1" fill="#2ea043"/>
-<rect x="720.9" y="44.0" width="31.0" height="77.1" fill="url(#dots)"/>
+<rect x="720.9" y="44.0" width="31.1" height="77.1" fill="url(#dots)"/>
 <text x="724.9" y="58.5" font-size="11.0" fill="#ffffff" style="paint-order:stroke" stroke="#0008" stroke-width="2">AI</text>
 </g><rect class="edge" x="720.9" y="44.0" width="68.7" height="77.1" fill="none"/></g>
     <g><title>game/GameEngine/Source/GameNetwork
@@ -169,7 +169,7 @@ byte-matched 99.2% (own source 92.9%)
 linked (last census) 38.1%</title><clipPath id="t17"><rect x="701.6" y="121.1" width="55.3" height="55.0"/></clipPath><g clip-path="url(#t17)"><rect class="rest" x="701.6" y="121.1" width="55.3" height="55.0"/>
 <rect x="701.6" y="121.1" width="54.9" height="55.0" fill="#196c2e"/>
 <rect x="701.6" y="121.1" width="51.4" height="55.0" fill="#2ea043"/>
-<rect x="701.6" y="121.1" width="21.0" height="55.0" fill="url(#dots)"/>
+<rect x="701.6" y="121.1" width="21.1" height="55.0" fill="url(#dots)"/>
 <text x="705.6" y="133.6" font-size="9.0" fill="#ffffff" style="paint-order:stroke" stroke="#0008" stroke-width="2">System</text>
 </g><rect class="edge" x="701.6" y="121.1" width="55.3" height="55.0" fill="none"/></g>
     <g><title>game/GameEngine/Source/GameClient/System
@@ -184,10 +184,10 @@ linked (last census) 26.4%</title><clipPath id="t18"><rect x="756.9" y="121.1" w
     <g><title>game/GameEngine/Source/Common/RTS
 114,061 bytes
 byte-matched 96.6% (own source 89.5%)
-linked (last census) 31.1%</title><clipPath id="t19"><rect x="807.1" y="121.1" width="44.9" height="55.0"/></clipPath><g clip-path="url(#t19)"><rect class="rest" x="807.1" y="121.1" width="44.9" height="55.0"/>
+linked (last census) 31.9%</title><clipPath id="t19"><rect x="807.1" y="121.1" width="44.9" height="55.0"/></clipPath><g clip-path="url(#t19)"><rect class="rest" x="807.1" y="121.1" width="44.9" height="55.0"/>
 <rect x="807.1" y="121.1" width="43.3" height="55.0" fill="#196c2e"/>
 <rect x="807.1" y="121.1" width="40.2" height="55.0" fill="#2ea043"/>
-<rect x="807.1" y="121.1" width="14.0" height="55.0" fill="url(#dots)"/>
+<rect x="807.1" y="121.1" width="14.3" height="55.0" fill="url(#dots)"/>
 <text x="811.1" y="133.6" font-size="9.0" fill="#ffffff" style="paint-order:stroke" stroke="#0008" stroke-width="2">RTS</text>
 </g><rect class="edge" x="807.1" y="121.1" width="44.9" height="55.0" fill="none"/></g>
     <g><title>game/Libraries/Source/WWVegas/WWMath
