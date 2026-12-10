@@ -1,53 +1,24 @@
 struct BfmeHolderRM
 {
 	unsigned char m_bfmeHead[0x64];
-	void *m_bfmeWhat;
+	int m_bfmeWhat;
 };
 
 #include "../../Include/Common/ScalarTypes.h"
 
-struct BfmeModelConditionFlagsRM
+// Retail 0x001C8B20, matched in
+// game/GameEngine/Source/GameLogic/Object/Object_updateSupplyStatus.cpp and
+// reached through ILT 0x00006613; this unit only calls it.
+class Object
 {
-	volatile UnsignedInt m_words[9];
-};
-
-struct BfmeDrawableRM
-{
-	void replaceModelConditionState(const BfmeModelConditionFlagsRM &flags,
-		UnsignedInt a, UnsignedInt b);
-	void updateDrawableSupplyStatus(void *what, int many);
-};
-
-struct BfmeAIUpdateRM
-{
-	void friend_notifyStateMachineChanged();
-};
-
-struct BfmeSinkRM
-{
-	void bfmeSendRM(void *what, int many);
-
-	private:
-	void notifyModelConditionChanged()
-	{
-		if (m_drawable)
-			m_drawable->replaceModelConditionState(m_conditionFlags, 0, 0);
-		if (m_ai)
-			m_ai->friend_notifyStateMachineChanged();
-	}
-
-	unsigned char m_pad00[0x80];
-	BfmeDrawableRM *m_drawable;
-	unsigned char m_pad84[0x110 - 0x84];
-	BfmeModelConditionFlagsRM m_conditionFlags;
-	unsigned char m_pad134[0x204 - 0x134];
-	BfmeAIUpdateRM *m_ai;
+public:
+	void updateSupplyStatus(Int maxSupply, Int currentSupply);
 };
 
 struct BfmeOuterRM
 {
 	BfmeHolderRM *m_bfmeHolder;
-	BfmeSinkRM *m_bfmeSink;
+	Object *m_bfmeSink;
 };
 
 class BfmeThingRM
@@ -64,31 +35,7 @@ bool BfmeThingRM::bfmeDrainRM()
 	if (many == 0)
 		return false;
 	m_bfmeCount = --many;
-	((BfmeOuterRM *)((char *)this - 0x340))->m_bfmeSink->bfmeSendRM(
+	((BfmeOuterRM *)((char *)this - 0x340))->m_bfmeSink->updateSupplyStatus(
 		((BfmeOuterRM *)((char *)this - 0x340))->m_bfmeHolder->m_bfmeWhat, many);
 	return true;
-}
-
-void BfmeSinkRM::bfmeSendRM(void *what, int many)
-{
-	if (many > 0)
-	{
-		UnsignedInt mask = 0x100000;
-		if (!(m_conditionFlags.m_words[2] & mask))
-		{
-			m_conditionFlags.m_words[2] |= mask;
-			notifyModelConditionChanged();
-		}
-	}
-	else
-	{
-		if (m_conditionFlags.m_words[2] & 0x100000)
-		{
-			m_conditionFlags.m_words[2] &= 0xffefffff;
-			notifyModelConditionChanged();
-		}
-	}
-
-	if (m_drawable)
-		m_drawable->updateDrawableSupplyStatus(what, many);
 }

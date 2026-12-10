@@ -78,6 +78,9 @@ public:
 	{
 		return *(const UnsignedInt *)((const char *)this + 0x74);
 	}
+
+	// Retail 0x001C8B20 (Object_updateSupplyStatus.cpp), reached through ILT 0x00006613.
+	void updateSupplyStatus(Int maxSupply, Int currentSupply);
 };
 
 class AudioManager
@@ -104,12 +107,6 @@ public:
 };
 
 extern AudioManager *TheAudio;
-
-class BfmeSinkRM
-{
-public:
-	void bfmeSendRM(void *what, Int many);
-};
 
 class WorkerAIUpdateModuleData
 {
@@ -187,8 +184,8 @@ Bool WorkerAIUpdate::gainOneBox(Int remainingStock)
 		}
 	}
 
-	((BfmeSinkRM *)*(Object **)((char *)this - 0x33c))->bfmeSendRM(
-		(void *)((WorkerAIUpdateModuleData *)*(WorkerAIUpdateModuleData **)((char *)this - 0x340))->m_maxBoxesData,
+	(*(Object **)((char *)this - 0x33c))->updateSupplyStatus(
+		((WorkerAIUpdateModuleData *)*(WorkerAIUpdateModuleData **)((char *)this - 0x340))->m_maxBoxesData,
 		m_numberBoxes);
 	return true;
 }
