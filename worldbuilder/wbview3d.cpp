@@ -1,5 +1,20 @@
 #include <afxwin.h>
 
+// The engine GlobalData instance the WorldBuilder toggles read and write through
+// one pointer. Its identity is unproven, so the datum keeps an address-derived
+// name; fields are named only where a recovered handler witnesses the role.
+class Rva1064B30Object
+{
+public:
+    unsigned char m_unrecovered_000[0x38];
+    bool m_useCloudMap;                 // 0x38, ID_VIEW_SHOWCLOUDS
+    unsigned char m_unrecovered_039[0x7];
+    int m_extraBlends;                  // 0x40, ID_VIEW_SHOWEXTRABLENDS (1 <-> 2)
+    bool m_useLightMap;                 // 0x44, ID_VIEW_SHOWMACROTEXTURE
+};
+
+extern Rva1064B30Object *Rva1064B30;
+
 // Only the fields the recovered handlers read are named; the rest stays unnamed storage.
 class WbView3d
 {
@@ -47,6 +62,7 @@ protected:
     void OnUpdateViewPartialmapsize128x128(CCmdUI *pCmdUI);
     void OnViewShowwireframe();
     void OnShowLetterbox();
+    void OnUpdateViewShowmacrotexture(CCmdUI *pCmdUI);
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -150,4 +166,9 @@ void WbView3d::OnShowLetterbox()
     bool show = !m_showLetterbox;
     m_showLetterbox = show;
     ::AfxGetApp()->WriteProfileInt("MainFrame", "ShowLetterBox", show ? 1 : 0);
+}
+
+void WbView3d::OnUpdateViewShowmacrotexture(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(Rva1064B30->m_useLightMap ? 1 : 0);
 }
