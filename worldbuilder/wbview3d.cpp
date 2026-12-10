@@ -64,6 +64,7 @@ protected:
     void OnShowLetterbox();
     void OnUpdateViewShowmacrotexture(CCmdUI *pCmdUI);
     void OnUpdateViewShowclouds(CCmdUI *pCmdUI);
+    void OnViewShowmacrotexture();
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -177,4 +178,9 @@ void WbView3d::OnUpdateViewShowmacrotexture(CCmdUI *pCmdUI)
 void WbView3d::OnUpdateViewShowclouds(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(Rva1064B30->m_useCloudMap ? 1 : 0);
+}
+
+void WbView3d::OnViewShowmacrotexture()
+{
+    Rva1064B30->m_useLightMap = !Rva1064B30->m_useLightMap;
 }
