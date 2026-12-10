@@ -62,14 +62,29 @@ public:
 	virtual void s0();
 };
 
+// The primary store at +0 stamps the table dir32_addresses.csv owns as
+// ??_7U1Ctor_005E3300@@6BU1First_005E3300@@@: the base subobject table is
+// spelled after the 0x005DD290 constructor's ADDRESS, as T1BaseForwardingCtors
+// .cpp and T4BaseForwardingCtors3.cpp already spell that class.  An empty level
+// with an inline forwarding constructor adds no member and no byte -- the
+// `call` still resolves to the matched
+// ??0BfmeHolderCU@@QAE@PAPAVBfmeListCU@@PAX@Z -- so only the class name the
+// base subobject vftable is emitted under changes.
+// retired debt: ??_7U1Ctor_005E3300@@6BBfmeHolderCU@@@ -> ??_7U1Ctor_005E3300@@6BU1First_005E3300@@@
+class U1First_005E3300 : public BfmeHolderCU
+{
+public:
+	U1First_005E3300( BfmeListCU **list, void *b ) : BfmeHolderCU( list, b ) {}
+};
+
 class U1Ctor_005E3300
-	: public BfmeHolderCU, public U1Second_005E3300, public U1Third_005E3300
+	: public U1First_005E3300, public U1Second_005E3300, public U1Third_005E3300
 {
 public:
 	U1Ctor_005E3300( void *a, void *b );
 };
 
 U1Ctor_005E3300::U1Ctor_005E3300( void *a, void *b )
-	: BfmeHolderCU( reinterpret_cast<BfmeListCU **>( a ), b )
+	: U1First_005E3300( reinterpret_cast<BfmeListCU **>( a ), b )
 {
 }
