@@ -2575,21 +2575,9 @@ void DX8Wrapper::Draw(
 //
 // ----------------------------------------------------------------------------
 
-// ?Draw_Triangles@DX8Wrapper@@ present-unmatched
-void DX8Wrapper::Draw_Triangles(
-	unsigned buffer_type,
-	unsigned short start_index,
-	unsigned short polygon_count,
-	unsigned short min_vertex_index,
-	unsigned short vertex_count)
-{
-	if (buffer_type==BUFFER_TYPE_SORTING || buffer_type==BUFFER_TYPE_DYNAMIC_SORTING) {
-		SortingRendererClass::Insert_Triangles(start_index,polygon_count,min_vertex_index,vertex_count);
-	}
-	else {
-		Draw(D3DPT_TRIANGLELIST,start_index,polygon_count,min_vertex_index,vertex_count);
-	}
-}
+// DX8Wrapper::Draw_Triangles(buffer_type, start_index, polygon_count, min_vertex_index,
+// vertex_count) is defined only by its byte-exact reconstruction in
+// DX8Wrapper_Draw_Triangles.cpp (0x00906D70).
 
 // ----------------------------------------------------------------------------
 //

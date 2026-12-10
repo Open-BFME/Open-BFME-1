@@ -1502,42 +1502,8 @@ void W3DVolumetricShadow::RenderMeshVolumeBounds(Int meshIndex, Int lightIndex, 
 // Shadow =====================================================================
 // Shadow default constructor
 // ============================================================================
-// ??0W3DVolumetricShadow@@QAE@XZ present-unmatched
-W3DVolumetricShadow::W3DVolumetricShadow( void )
-{
-	Int i,j;
-
-	m_next = NULL;
-	m_geometry = NULL;
-	m_shadowLengthScale = 0.0f;
-	m_extraExtrusionPadding = 0.0f;
-	m_robj = NULL;
-	m_isEnabled = TRUE;
-	m_isInvisibleEnabled = FALSE;
-
-	for (j=0; j < MAX_SHADOW_CASTER_MESHES; j++)
-	{	m_numSilhouetteIndices[j] = 0;
-		m_maxSilhouetteEntries[j] = 0;
-		m_silhouetteIndex[j] = NULL;
-		m_shadowVolumeCount[j] = 0;
-	}
-
-	for( i = 0; i < MAX_SHADOW_LIGHTS; i++ )
-	{
-		for (j=0; j < MAX_SHADOW_CASTER_MESHES; j++)
-		{
-			m_shadowVolume[ i ][j] = NULL;
-			m_shadowVolumeVB[i][j] = NULL;
-			m_shadowVolumeIB[i][j] = NULL;
-			m_shadowVolumeRenderTask[i][j].m_parentShadow = this;
-			m_shadowVolumeRenderTask[i][j].m_meshIndex = (UnsignedByte)j;
-			m_shadowVolumeRenderTask[i][j].m_lightIndex = (UnsignedByte)i;
-			m_objectXformHistory[ i ][j].Make_Identity();
-			m_lightPosHistory[ i ][j] = Vector3(0,0,0);
-		}
-	}  // end for i
-
-}  // end W3DVolumetricShadow
+// The W3DVolumetricShadow default constructor is defined once, byte-verified, in
+// BfmeVolumetricShadowConstructor.cpp (retail 0x007BA950).
 
 // ~W3DVolumetricShadow ====================================================================
 // W3DVolumetricShadow destructor

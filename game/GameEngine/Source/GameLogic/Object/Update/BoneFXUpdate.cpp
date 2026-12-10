@@ -295,31 +295,8 @@ void BoneFXUpdate::changeBodyDamageState(BodyDamageType oldState, BodyDamageType
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ?doFXListAtBone@BoneFXUpdate@@IAEXPBVFXList@@PBUCoord3D@@@Z present-unmatched
-void BoneFXUpdate::doFXListAtBone(const FXList *fxList, const Coord3D *bonePosition)
-{
-	if (m_bonesResolved[m_curBodyState] == FALSE) {
-		resolveBoneLocations();
-	}
-
-	// if we are restricted by the damage type executing effect, bail out of here
-	const BoneFXUpdateModuleData *d = getBoneFXUpdateModuleData();
-	const DamageInfo *lastDamageInfo = getObject()->getBodyModule()->getLastDamageInfo();
-	if( lastDamageInfo && getDamageTypeFlag( d->m_damageFXTypes, lastDamageInfo->in.m_damageType ) == FALSE )
-		return;
-
-	// the bonePosition variable will have been made right by the call to
-	// resolveBoneLocations.  Either that or it was correct to begin with.
-	Object *building = getObject();
-
-	// Convert the bone's position relative to the origin of the building to the current
-	// bone position in the world.
-	Coord3D newPos;
-	building->convertBonePosToWorldPos(bonePosition, NULL, &newPos, NULL);
-
-	// execute the fx list at the calculated bone position.
-	FXList::doFXPos(fxList, &newPos, NULL);
-}
+// BoneFXUpdate::doFXListAtBone is defined once, byte-verified, in
+// BoneFXUpdate_doFXListAtBone.cpp (retail 0x00287F80).
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

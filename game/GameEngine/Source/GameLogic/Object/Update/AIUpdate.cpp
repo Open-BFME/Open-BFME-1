@@ -5294,36 +5294,8 @@ void AIUpdateInterface::privateBusy( CommandSourceType cmdSource )
 /**
  * Guard the given spot
  */
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterface_privateGuardPosition.cpp
-// ?privateGuardPosition@AIUpdateInterface@@ present-unmatched
-void AIUpdateInterface::privateGuardPosition( const Coord3D *pos, GuardMode guardMode, CommandSourceType cmdSource )
-{
-	if (getObject()->isMobile() == FALSE)
-		return;
-
-	if (getObject()->isKindOf(KINDOF_PROJECTILE))
-		return;
-
-	if (m_guardTargetType[1] == GUARDTARGET_NONE) {
-		m_guardTargetType[1] = GUARDTARGET_LOCATION;
-	} else {
-		m_guardTargetType[0] = GUARDTARGET_LOCATION;
-	}
-	Coord3D adjPos = *pos;
-	if (cmdSource==CMD_FROM_PLAYER) {
-		// Clip to playable area.
-		Region3D r;
-		TheTerrainLogic->getExtent(&r);
-		if (!r.isInRegionNoZ(&adjPos))
-			adjPos = TheTerrainLogic->findClosestEdgePoint(&adjPos);
-	}
-	m_locationToGuard = adjPos;
-	m_guardMode = guardMode;
-
-	getStateMachine()->clear();
-	setLastCommandSource( cmdSource );
-	getStateMachine()->setState( AI_GUARD );
-}
+// AIUpdateInterface::privateGuardPosition is defined once, byte-verified, in
+// AIUpdateInterfacePrivateCommands.cpp (retail 0x00279450).
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

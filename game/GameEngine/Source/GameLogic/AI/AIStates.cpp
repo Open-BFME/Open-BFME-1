@@ -1641,43 +1641,8 @@ StateReturnType AIIdleState::update()
 /**
  * Just sit there, but dead-like.
  */
-// ?onEnter@AIDeadState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AIDeadState::onEnter()
-{
-	Object *obj = getMachineOwner();
-
-	// How can an object be NULL here? I don't think it actually can, but this check must be 
-	// here for a reason. - jkmcd
-	if (obj)
-	{
-		ModelConditionFlags nonDyingStuff;
-		nonDyingStuff.set(MODELCONDITION_USING_WEAPON_A);
-		nonDyingStuff.set(MODELCONDITION_USING_WEAPON_B);
-		nonDyingStuff.set(MODELCONDITION_USING_WEAPON_C);
-		nonDyingStuff.set(MODELCONDITION_FIRING_A);
-		nonDyingStuff.set(MODELCONDITION_FIRING_B);
-		nonDyingStuff.set(MODELCONDITION_FIRING_C);
-		nonDyingStuff.set(MODELCONDITION_BETWEEN_FIRING_SHOTS_A);
-		nonDyingStuff.set(MODELCONDITION_BETWEEN_FIRING_SHOTS_B);
-		nonDyingStuff.set(MODELCONDITION_BETWEEN_FIRING_SHOTS_C);
-		nonDyingStuff.set(MODELCONDITION_RELOADING_A);
-		nonDyingStuff.set(MODELCONDITION_RELOADING_B);
-		nonDyingStuff.set(MODELCONDITION_RELOADING_C);
-		nonDyingStuff.set(MODELCONDITION_PREATTACK_A);
-		nonDyingStuff.set(MODELCONDITION_PREATTACK_B);
-		nonDyingStuff.set(MODELCONDITION_PREATTACK_C);
-#ifdef ALLOW_SURRENDER
-		nonDyingStuff.set(MODELCONDITION_SURRENDER);
-#endif
-		nonDyingStuff.set(MODELCONDITION_MOVING);
-
-		// dying objects are NEVER firing, surrendered, etc, so clear 'em all here.
-		obj->clearAndSetModelConditionFlags(nonDyingStuff, MAKE_MODELCONDITION_MASK(MODELCONDITION_DYING));
-		TheScriptEngine->notifyOfObjectCreationOrDestruction();
-	}
-
-	return STATE_CONTINUE;
-}
+// AIDeadState::onEnter is defined once, byte-verified, in AIDeadState_onEnter.cpp
+// (retail 0x001722F0).
 
 
 // ?update@AIDeadState@@UAE?AW4StateReturnType@@XZ present-unmatched

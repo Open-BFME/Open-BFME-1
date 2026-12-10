@@ -183,21 +183,8 @@ GameSpyBuddyMessageQueue::GameSpyBuddyMessageQueue()
 
 // The matched destructor is defined in GameResultsQueueDestructorThunk.cpp.
 
-void GameSpyBuddyMessageQueue::startThread( void )
-{
-	if (!m_thread)
-	{
-		m_thread = NEW BuddyThreadClass;
-		m_thread->Execute();
-	}
-	else
-	{
-		if (!m_thread->Is_Running())
-		{
-			m_thread->Execute();
-		}
-	}
-}
+// GameSpyBuddyMessageQueue::startThread is defined once, byte-verified, in
+// GameSpyBuddyMessageQueueStartThread.cpp (retail 0x0063C650).
 
 // ?endThread@GameSpyBuddyMessageQueue@@UAEXXZ present-unmatched
 void GameSpyBuddyMessageQueue::endThread( void )
