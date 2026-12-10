@@ -14,7 +14,7 @@ class UserParser;
 class DataChunkInput;
 struct DataChunkInfo;
 extern "C" int _bfmeVftVE[];
-extern "C" int g_010F5E84[];
+extern "C" int g_Va010F5E84[];
 extern void bfmeChunkParserVE();
 typedef bool (*BfmeParserCallback)(DataChunkInput &, DataChunkInfo *, void *);
 
@@ -62,5 +62,5 @@ Rva00450460ParserRegistration::Rva00450460ParserRegistration(
 {
     Rva00450460ParserRegistration *self = this;
     self->m_0c = extra;
-    self->m_vftable = g_010F5E84;
+    self->m_vftable = g_Va010F5E84;
 }
