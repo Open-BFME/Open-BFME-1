@@ -147,3 +147,84 @@ void Rva00211890Owner::applyAt(
         }
     }
 }
+
+// Retail 0x00212610, 285 bytes (RET 8 at +0x11A, INT3 from +0x11D), reached
+// through ILT 0x000498D7. Its secondary interface sits 0x10 bytes into the
+// object that owns applyAt above; the owning Object pointer is at this-8.
+// Open-BFME-2 e2e99959950e Code/GameEngine/Source/GameLogic/Object/Body/
+// ActiveBody.cpp gives the statement shapes (ActiveBody::setInitialHealth);
+// the BFME 1 name is unproven, so the owner keeps an address-derived name.
+// The retail file/line arguments are F:\bfme\...\ActiveBody.cpp lines
+// 1156-1158. applyAt's definition must stay visible here: without it the
+// jitter vector copy is rescheduled. Evidence:
+// targets/game/reverse/identity_evidence/00212610-secondary-health-percent.md
+struct Rva00212610Point
+{
+    float x, y, z;
+    Rva00212610Point(const Rva00212610Point &other) { x = other.x; y = other.y; z = other.z; }
+    ~Rva00212610Point() {}
+};
+
+struct Rva00212610Vector
+{
+    float x, y, z;
+    Rva00212610Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+};
+
+struct Rva00212610Object
+{
+    unsigned char beforePosition[0x38];
+    Rva00212610Point position;
+};
+
+// Unused virtual slots reserve positions only; their signatures are not claimed.
+class Rva00212610Owner
+{
+public:
+    virtual void slot00(); virtual void slot01(); virtual void slot02(); virtual void slot03();
+    virtual void slot04(); virtual void slot05(); virtual void slot06(); virtual void slot07();
+    virtual void slot08(); virtual void slot09(); virtual void slot10(); virtual void slot11();
+    virtual void slot12(); virtual void slot13(); virtual void slot14(); virtual void slot15();
+    virtual void slot16(); virtual void slot17(); virtual void slot18(); virtual void slot19();
+    virtual void slot20(); virtual void slot21(); virtual void slot22(); virtual void slot23();
+    virtual void slot24(); virtual void slot25(); virtual void slot26(); virtual void slot27();
+    virtual void slot28(); virtual void slot29(); virtual void slot30(); virtual void slot31();
+    virtual void slot80(float value, int zero);
+
+    unsigned char beforeCurrent[4];
+    float current;
+    float previous;
+    float maximum;
+    unsigned char beforeInitial[8];
+    float initial;
+    void operation(float percent, bool mode);
+};
+
+extern float GetGameLogicRandomValueReal(float low, float high, char *file, int line);
+
+void Rva00212610Owner::operation(float percent, bool mode)
+{
+    if (percent > 100.0f)
+        maximum = maximum * percent * 0.01f;
+    float factor = percent * 0.01f;
+    if (mode)
+    {
+        float target = maximum * (percent * 0.01f);
+        previous = current;
+        current += target - current;
+        Rva00212610Point pos((*(Rva00212610Object **)((char *)this - 8))->position);
+        pos.x += GetGameLogicRandomValueReal(-1.0f, 1.0f,
+            (char *)"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Body\\ActiveBody.cpp", 1156);
+        pos.y += GetGameLogicRandomValueReal(-1.0f, 1.0f,
+            (char *)"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Body\\ActiveBody.cpp", 1157);
+        pos.z += GetGameLogicRandomValueReal(-1.0f, 1.0f,
+            (char *)"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Body\\ActiveBody.cpp", 1158);
+        Rva00212610Vector jittered(pos.x, pos.y, pos.z);
+        ((Rva00211890Owner *)((char *)this - 0x10))->applyAt(
+            (1.0f - percent * 0.01f) * maximum, (const Rva00211890Coord *)&jittered);
+    }
+    else
+    {
+        slot80(factor * initial - current, 0);
+    }
+}
