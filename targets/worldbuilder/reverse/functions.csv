@@ -174,3 +174,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??0ModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z,0x000350A9,11,matched,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??0?$CategoryModuleInfo@$07@FXParticleSystem@@QAE@XZ,0x0003515A,9,matched,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??0?$CategoryModuleInfo@$07@FXParticleSystem@@QAE@ABV01@@Z,0x00035165,11,matched,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,engine-size,export,deepseek-v4-1-flash-1017
+??0?$CategoryModuleInfo@$0A@@FXParticleSystem@@QAE@XZ,0x0003519D,9,matched,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,engine-size,export,deepseek-v4-1-flash-1017
