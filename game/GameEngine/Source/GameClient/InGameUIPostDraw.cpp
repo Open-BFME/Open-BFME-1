@@ -1,16 +1,34 @@
-// ?postDraw@InGameUI@@UAEXXZ
-// partial score=0.987715 date=2026-09-26
-// ?postDraw@InGameUI@@UAEXXZ
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
-// Retail ?postDraw@InGameUI@@UAEXXZ at 0x004469F0, 3333 bytes.
+// ?postDraw@InGameUI@@UAEXXZ
+// Retail InGameUI::postDraw at 0x004469F0, 3333 bytes: RET at +0xD04, INT3
+// padding from +0xD05.
 //
 // Identity: InGameUI vtable 0x010F5B38 slot 75 (+0x12C, VA 0x010F5C64) holds
-// ILT 0x00446DAD, which jumps here; the same ILT sits at the same slot of the
-// derived table at 0x011206BC.  The body is Zero Hour's InGameUI::postDraw in
-// BFME dress: the six-entry message ring, the superweapon timers ("GUI:%s",
-// "%ls: ", "%d:%2.2d"), the named timers ("%s %d") and the RMB scroll anchor
-// with its two static colours 0xFF00FF00/0xFF000000.
+// VA 0x00446DAD, the ILT jump at RVA 0x00046DAD to this body. The body is
+// Zero Hour's InGameUI::postDraw
+// (GeneralsMD InGameUI.cpp) in BFME dress: the six-entry message ring, the
+// superweapon timers ("GUI:%s", "%ls: ", "%d:%2.2d"), the named timers
+// ("%s %d") and the RMB scroll anchor with its static colours
+// 0xFF00FF00/0xFF000000.
+//
+// The layout views below carry BFME's offsets (message ring +0x56C, per-player
+// superweapon maps +0x5CC, named timers +0x77C, messagesOn +0x839, message
+// position +0x844, RMB anchor flag +0x12BC) and retail's virtual slots; the
+// shared InGameUI.cpp still declares the Zero Hour class, so this body lives in
+// its own unit like the other InGameUI*.cpp methods.
+//
+// Three Zero Hour spellings decide the frame and register allocation; the
+// exact body needs all three (probe.py, 2026-12-10):
+//  - each timer section declares its own block-scoped startX/startY, as Zero
+//    Hour does, instead of one function-scope pair shared by both sections;
+//  - the superweapon draw keeps Zero Hour's three branches (ready with flash,
+//    ready without flash, not ready) instead of one collapsed two-way test;
+//  - the message loop reads the font into a GameFont* local before adding its
+//    height to y.
+// Shared pair and two-way test: 35 differing bytes. Block-scoped pairs alone:
+// 57. Three branches alone: 39. Both: 7, only x and y swapped between EBX and
+// EBP in the message loop. All three: exact.
 
 #include "ascii_string.h"
 #include "unicode_string.h"
@@ -33,8 +51,6 @@ inline UnicodeString::UnicodeString(const UnicodeString &that)
 	((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(*(const StringBase<unsigned short> *)&that);
 }
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
-template <> inline const char *StringBase<char>::str() const {return m_data?m_data->data:"";}
-template <> inline const unsigned short *StringBase<unsigned short>::str() const {return m_data?m_data->data:(const unsigned short*)L"";}
 
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
@@ -112,8 +128,8 @@ public:
 	virtual void slot7call() = 0;							///< +0x1C
 };
 
-struct ICoord2D { Int x, y; };
-struct Coord2D { Real x, y; };
+#include "../../../Libraries/Include/Lib/ICoord2D.h"
+#include "../../../Libraries/Include/Lib/Coord2D.h"
 
 class LookAtTranslator
 {
@@ -243,9 +259,14 @@ extern View *TheTacticalView;
 extern GameLogic *TheBfmeGameLogic;
 extern GameTextInterface *TheGameText;
 extern ScriptEngine *TheScriptEngine;
-extern GlobalLanguageData *g_bfmeGlobalWR;
+class GlobalLanguage;
+extern GlobalLanguage *TheGlobalLanguageData;	// retail 0x012F1484 (data_rows.csv)
 extern FontLibrary *TheFontLibrary;
 extern LookAtTranslator *g_bfmeSingletonVVD;
+
+// Retail .data 0x012B54BC holds cdcc4c3e (0.2f, one logic frame in seconds at
+// BFME's five frames a second); postDraw +0x7A8 is its only reference.
+Real g_Va012B54BC = 0.2f;		// retail 0x012B54BC
 
 void GameGetColorComponents(Color color, UnsignedByte *r, UnsignedByte *g, UnsignedByte *b, UnsignedByte *a);
 inline Color GameMakeColor(UnsignedByte r, UnsignedByte g, UnsignedByte b, UnsignedByte a)
@@ -314,7 +335,6 @@ public:
 
 void InGameUI::postDraw()
 {
- Int startX,startY;
 	if (m_messagesOn)
 	{
 		Int i, x, y;
@@ -337,7 +357,8 @@ void InGameUI::postDraw()
 				dropColor=GameMakeColor(0,0,0,a);
 				ds->setColors(m_uiMessages[i].color, dropColor);
 				ds->draw(x, y, 1, 1);
-				y += ds->getFont()->height;
+				GameFont *font = ds->getFont();
+				y += font->height;
 			}
 		}
 	}
@@ -346,8 +367,8 @@ void InGameUI::postDraw()
 
 	if (TheBfmeGameLogic->getFrame() > 0 && !m_superweaponHiddenByScript)
 	{
-		startX = (Int)(m_superweaponPosition.x * TheDisplay->getWidth());
-		startY = (Int)(m_superweaponPosition.y * TheDisplay->getHeight());
+		Int startX = (Int)(m_superweaponPosition.x * TheDisplay->getWidth());
+		Int startY = (Int)(m_superweaponPosition.y * TheDisplay->getHeight());
 		Int bottomMargin = (Int)((Real)TheTacticalView->getHeight() * 0.82f);
 		Bool marginExceeded = false;
 
@@ -409,15 +430,23 @@ void InGameUI::postDraw()
 							info->setText(name, time);
 						}
 
-						if (isReady && m_superweaponFlashDuration != 0.0f)
+						if (isReady)
 						{
-							if (TheBfmeGameLogic->getFrame() >= m_superweaponLastFlashFrame + (Int)m_superweaponFlashDuration)
+							if (m_superweaponFlashDuration != 0.0f)
 							{
-								m_superweaponUsedFlashColor = !m_superweaponUsedFlashColor;
-								m_superweaponLastFlashFrame = TheBfmeGameLogic->getFrame();
+								if (TheBfmeGameLogic->getFrame() >= m_superweaponLastFlashFrame + (Int)m_superweaponFlashDuration)
+								{
+									m_superweaponUsedFlashColor = !m_superweaponUsedFlashColor;
+									m_superweaponLastFlashFrame = TheBfmeGameLogic->getFrame();
+								}
+								info->drawName(startX, startY, m_superweaponUsedFlashColor ? 0 : m_superweaponFlashColor, GameMakeColor(0, 0, 0, 255));
+								info->drawTime(startX, startY, m_superweaponUsedFlashColor ? 0 : m_superweaponFlashColor, GameMakeColor(0, 0, 0, 255));
 							}
-							info->drawName(startX, startY, m_superweaponUsedFlashColor ? 0 : m_superweaponFlashColor, GameMakeColor(0, 0, 0, 255));
-							info->drawTime(startX, startY, m_superweaponUsedFlashColor ? 0 : m_superweaponFlashColor, GameMakeColor(0, 0, 0, 255));
+							else
+							{
+								info->drawName(startX, startY, 0, GameMakeColor(0, 0, 0, 255));
+								info->drawTime(startX, startY, 0, GameMakeColor(0, 0, 0, 255));
+							}
 						}
 						else
 						{
@@ -438,8 +467,8 @@ void InGameUI::postDraw()
 	if (TheBfmeGameLogic->getFrame() > 0 && m_showNamedTimers)
 	{
 		Bool reverseXDir = !m_namedTimerCentered && m_namedTimerPosition.x >= 0.5f;
-		startX = (Int)(m_namedTimerPosition.x * TheDisplay->getWidth());
-		startY = (Int)(m_namedTimerPosition.y * TheDisplay->getHeight());
+		Int startX = (Int)(m_namedTimerPosition.x * TheDisplay->getWidth());
+		Int startY = (Int)(m_namedTimerPosition.y * TheDisplay->getHeight());
 		for (NamedTimerMap::iterator mapIt=m_namedTimers.begin();mapIt!=m_namedTimers.end();++mapIt)
 		{
 			AsciiString timerName = mapIt->first;
@@ -454,15 +483,15 @@ void InGameUI::postDraw()
 				UnsignedInt readyFrame = TheBfmeGameLogic->getFrame();
 				if (framesLeft > 0)
 					readyFrame += framesLeft;
-				Int readySecs = (Int)((readyFrame - TheBfmeGameLogic->getFrame()) * (1.0f / 5.0f));
+				Int readySecs = (Int)(g_Va012B54BC * (readyFrame - TheBfmeGameLogic->getFrame()));
 				if ((info->isCountdown && readySecs != info->timestamp) || (!info->isCountdown && framesLeft != info->timestamp))
 				{
 					if (!readySecs && info->isCountdown)
 						info->displayString->setFont(TheFontLibrary->getFont(&m_namedTimerReadyFont,
-							(Real)g_bfmeGlobalWR->adjustFontSize(m_namedTimerReadyPointSize), m_namedTimerReadyBold));
+							(Real)((GlobalLanguageData *)TheGlobalLanguageData)->adjustFontSize(m_namedTimerReadyPointSize), m_namedTimerReadyBold));
 					else if (info->timestamp == 0 || info->isCountdown)
 						info->displayString->setFont(TheFontLibrary->getFont(&m_namedTimerNormalFont,
-							(Real)g_bfmeGlobalWR->adjustFontSize(m_namedTimerNormalPointSize), m_namedTimerNormalBold));
+							(Real)((GlobalLanguageData *)TheGlobalLanguageData)->adjustFontSize(m_namedTimerNormalPointSize), m_namedTimerNormalBold));
 
 					Int min = readySecs / 60;
 					Int sec = readySecs - min * 60;
@@ -475,8 +504,8 @@ void InGameUI::postDraw()
 					{
 						info->timestamp = readySecs;
 						UnicodeString separator(L":");
-						if (g_bfmeGlobalWR)
-							separator.translate(*(AsciiString *)((UnsignedByte *)g_bfmeGlobalWR + 0x10));
+						if (TheGlobalLanguageData)
+							separator.translate(*(AsciiString *)((UnsignedByte *)TheGlobalLanguageData + 0x10));
 						if (sec >= 10)
 							line.format(L"%s %d%s%d", info->timerText.str(), min, separator.str(), sec);
 						else
