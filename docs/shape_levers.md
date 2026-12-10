@@ -1,5 +1,26 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## STLport `bitset` views give retail's OR chain on global flag words (2026-12-10)
+
+`GiantBirdAIUpdate::GiantBirdAIUpdate` (0x002C2430, 418 B, `/DNDEBUG /MD /EHsc
+/D_STLP_USE_STATIC_LIB`, stlport) ORs bits into five 32-bit globals. Retail
+keeps the first word in EAX and builds every other word in ECX as
+`mov ecx,[w1]; or ecx,eax; or ecx,4; mov [w1],ecx`, with the `[w0]` store
+sunk below the next load. Plain spellings over named globals all compile to
+the same 422 B with 136 bytes different: int or unsigned words, array
+elements, struct fields, pointer casts, a hand-written class with inline
+`set`, compound or split statements. They compute `bits | 4` first through a
+copy (`mov edx,eax; or edx,4; or ecx,edx`). Absolute-address macros gave
+retail's grouping but one scratch register off (25 bytes) and no relocations.
+The exact body views each word as `_STL::bitset<32>` and writes the updates as
+`set(bit)` and `operator|=` calls in source order:
+`w0.set(3); w0.set(5); w1 |= w0; w1.set(2); ...`. Order matters: `set(bit)`
+before `|= w0` swaps the two ORs (17 bytes). `BitFlags<16>` gives the same
+bytes. Measured effect only. The likely cause is that each inlined bitset
+member stays a separate read-modify-write of the word, which the optimiser
+does not regroup. Source:
+`game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/GiantBirdAIUpdateCtorThunk.cpp`.
+
 ## `inline` -> `static` retires a TU-local free function's duplicate COMDAT (2026-12-03)
 
 Symptom: a TU writes its own `inline bool operator==(const AsciiString &, const

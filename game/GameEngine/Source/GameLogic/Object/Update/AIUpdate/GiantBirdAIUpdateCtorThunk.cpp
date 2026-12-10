@@ -1,434 +1,228 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
+// stlport
+//
+// ??0GiantBirdAIUpdate@@QAE@PAVThing@@PBVModuleData@@@Z, retail 0x002C2430
+// (418 B: ret 8 at +0x19F, int3 padding from +0x1A2).
+//
+// Identity. The matched ?friend_newModuleInstance@GiantBirdAIUpdate (0x00118910)
+// constructs the module through this body, and the matched destructor
+// ??1GiantBirdAIUpdate@@UAE@XZ (0x002C2720) restores the five vtables it stores:
+// 0x010C7F40 (primary), 0x010C7E78, 0x010C7E6C, 0x010C7E68 and 0x010C7E4C.
+// dir32_addresses.csv records them under the base names used below. BFME 1 has
+// no Zero Hour twin for this class.
+//
+// Layout read from this body and its unwind map (tools/eh_info.py 0x002C2430,
+// FuncInfo 0x00E03220, three states): the AIUpdateInterface base (constructor
+// 0x0027F4B0 through ILT 0x000292A3, state 0 destroys it through 0x0027EF60),
+// the 0xA0-byte member at +0x34C (constructor ILT 0x0001A9B0, state 1 destroys
+// it through 0x0027AF40), the STLport list root at +0x3EC (12-byte node from the
+// node allocator, state 2 destroys it through 0x000E6010) and the member at
+// +0x400 (constructor 0x003A3370 through ILT 0x00012300). The scalar zero
+// stores follow in retail's order.
+//
+// The five 32-bit words at VA 0x012F02D4..0x012F02E4 are the goal-data words
+// the giant bird states pass to Rva002BC260GoalOwner::run (matched callers in
+// Rva002BCB60GoalRouting.cpp, GiantBirdSwoopState_update.cpp,
+// AIGiantBirdSwoopStateOnEnter.cpp and others). Their bits are set through
+// STLport bitset operations: set(bit) and operator|= on a bitset<32> view of
+// each word reproduce retail's chain exactly. Plain integer, array, struct,
+// pointer-cast and hand-written class spellings of the same ORs all compile to
+// 422 B with 136 differing bytes (wave 54 probes).
+
+#include <bitset>
 
 class Thing;
 class ModuleData;
+class Object;
 
-class GiantBirdAIUpdate
+// Base chain; the names are the ones dir32_addresses.csv records for the five
+// vtables, and the ones the matched destructor uses.
+class GiantBirdRoot
 {
 public:
-    GiantBirdAIUpdate(Thing *, const ModuleData *);
+	virtual ~GiantBirdRoot();
+
+	unsigned int m_04;
+	Object *m_object;							///< retail this+0x08
 };
 
-__declspec(naked) GiantBirdAIUpdate::GiantBirdAIUpdate(Thing *, const ModuleData *)
+class GiantBirdIface1 { public: virtual void slot() = 0; };
+class GiantBirdIface2 { public: virtual void slot() = 0; };
+class GiantBirdIface3 { public: virtual void slot() = 0; };
+
+class GiantBirdIface4
 {
-    __asm {
-        _emit 06Ah
-        _emit 0FFh
-        _emit 068h
-        _emit 0B4h
-        _emit 03Bh
-        _emit 001h
-        _emit 001h
-        _emit 064h
-        _emit 0A1h
-        _emit 000h
-        _emit 000h
-        _emit 000h
-        _emit 000h
-        _emit 050h
-        _emit 064h
-        _emit 089h
-        _emit 025h
-        _emit 000h
-        _emit 000h
-        _emit 000h
-        _emit 000h
-        _emit 051h
-        _emit 08Bh
-        _emit 044h
-        _emit 024h
-        _emit 018h
-        _emit 053h
-        _emit 056h
-        _emit 08Bh
-        _emit 0F1h
-        _emit 08Bh
-        _emit 04Ch
-        _emit 024h
-        _emit 01Ch
-        _emit 050h
-        _emit 051h
-        _emit 08Bh
-        _emit 0CEh
-        _emit 089h
-        _emit 074h
-        _emit 024h
-        _emit 010h
-        _emit 0E8h
-        _emit 044h
-        _emit 06Eh
-        _emit 0D6h
-        _emit 0FFh
-        _emit 033h
-        _emit 0DBh
-        _emit 08Dh
-        _emit 08Eh
-        _emit 04Ch
-        _emit 003h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 05Ch
-        _emit 024h
-        _emit 014h
-        _emit 0C7h
-        _emit 006h
-        _emit 040h
-        _emit 07Fh
-        _emit 00Ch
-        _emit 001h
-        _emit 0C7h
-        _emit 046h
-        _emit 00Ch
-        _emit 078h
-        _emit 07Eh
-        _emit 00Ch
-        _emit 001h
-        _emit 0C7h
-        _emit 046h
-        _emit 010h
-        _emit 06Ch
-        _emit 07Eh
-        _emit 00Ch
-        _emit 001h
-        _emit 0C7h
-        _emit 046h
-        _emit 020h
-        _emit 068h
-        _emit 07Eh
-        _emit 00Ch
-        _emit 001h
-        _emit 0C7h
-        _emit 046h
-        _emit 024h
-        _emit 04Ch
-        _emit 07Eh
-        _emit 00Ch
-        _emit 001h
-        _emit 0E8h
-        _emit 01Eh
-        _emit 085h
-        _emit 0D5h
-        _emit 0FFh
-        _emit 06Ah
-        _emit 00Ch
-        _emit 0C6h
-        _emit 044h
-        _emit 024h
-        _emit 018h
-        _emit 001h
-        _emit 089h
-        _emit 09Eh
-        _emit 0ECh
-        _emit 003h
-        _emit 000h
-        _emit 000h
-        _emit 0E8h
-        _emit 09Ch
-        _emit 0C0h
-        _emit 056h
-        _emit 000h
-        _emit 089h
-        _emit 000h
-        _emit 089h
-        _emit 040h
-        _emit 004h
-        _emit 083h
-        _emit 0C4h
-        _emit 004h
-        _emit 089h
-        _emit 086h
-        _emit 0ECh
-        _emit 003h
-        _emit 000h
-        _emit 000h
-        _emit 08Dh
-        _emit 08Eh
-        _emit 000h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 0C6h
-        _emit 044h
-        _emit 024h
-        _emit 014h
-        _emit 002h
-        _emit 089h
-        _emit 09Eh
-        _emit 0FCh
-        _emit 003h
-        _emit 000h
-        _emit 000h
-        _emit 0E8h
-        _emit 038h
-        _emit 0FEh
-        _emit 0D4h
-        _emit 0FFh
-        _emit 089h
-        _emit 09Eh
-        _emit 0F0h
-        _emit 003h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 060h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 064h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 068h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 0F4h
-        _emit 003h
-        _emit 000h
-        _emit 000h
-        _emit 088h
-        _emit 09Eh
-        _emit 06Ch
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 070h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 074h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 078h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 07Ch
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 080h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 084h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 088h
-        _emit 09Eh
-        _emit 088h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 0A1h
-        _emit 0D4h
-        _emit 002h
-        _emit 02Fh
-        _emit 001h
-        _emit 08Bh
-        _emit 00Dh
-        _emit 0D8h
-        _emit 002h
-        _emit 02Fh
-        _emit 001h
-        _emit 083h
-        _emit 0C8h
-        _emit 028h
-        _emit 00Bh
-        _emit 0C8h
-        _emit 083h
-        _emit 0C9h
-        _emit 004h
-        _emit 089h
-        _emit 00Dh
-        _emit 0D8h
-        _emit 002h
-        _emit 02Fh
-        _emit 001h
-        _emit 08Bh
-        _emit 00Dh
-        _emit 0DCh
-        _emit 002h
-        _emit 02Fh
-        _emit 001h
-        _emit 0A3h
-        _emit 0D4h
-        _emit 002h
-        _emit 02Fh
-        _emit 001h
-        _emit 00Bh
-        _emit 0C8h
-        _emit 083h
-        _emit 0C9h
-        _emit 002h
-        _emit 089h
-        _emit 00Dh
-        _emit 0DCh
-        _emit 002h
-        _emit 02Fh
-        _emit 001h
-        _emit 08Bh
-        _emit 00Dh
-        _emit 0E0h
-        _emit 002h
-        _emit 02Fh
-        _emit 001h
-        _emit 00Bh
-        _emit 0C8h
-        _emit 0A1h
-        _emit 0E4h
-        _emit 002h
-        _emit 02Fh
-        _emit 001h
-        _emit 083h
-        _emit 0C9h
-        _emit 006h
-        _emit 089h
-        _emit 00Dh
-        _emit 0E0h
-        _emit 002h
-        _emit 02Fh
-        _emit 001h
-        _emit 00Dh
-        _emit 088h
-        _emit 000h
-        _emit 000h
-        _emit 000h
-        _emit 0A3h
-        _emit 0E4h
-        _emit 002h
-        _emit 02Fh
-        _emit 001h
-        _emit 089h
-        _emit 09Eh
-        _emit 08Ch
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 088h
-        _emit 09Eh
-        _emit 090h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 0C7h
-        _emit 086h
-        _emit 094h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 002h
-        _emit 000h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 040h
-        _emit 003h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 044h
-        _emit 003h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 048h
-        _emit 003h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 0F8h
-        _emit 003h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 098h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 09Ch
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 0A0h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 0A4h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 0A8h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 089h
-        _emit 09Eh
-        _emit 0ACh
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 088h
-        _emit 09Eh
-        _emit 0B0h
-        _emit 004h
-        _emit 000h
-        _emit 000h
-        _emit 08Bh
-        _emit 0C6h
-        _emit 05Eh
-        _emit 08Bh
-        _emit 04Ch
-        _emit 024h
-        _emit 008h
-        _emit 05Bh
-        _emit 064h
-        _emit 089h
-        _emit 00Dh
-        _emit 000h
-        _emit 000h
-        _emit 000h
-        _emit 000h
-        _emit 083h
-        _emit 0C4h
-        _emit 010h
-        _emit 0C2h
-        _emit 008h
-        _emit 000h
-    }
+public:
+	virtual void slot() = 0;
+
+	unsigned char m_unreconstructed_28[0x318];	///< retail this+0x28 .. +0x340
+};
+
+class GiantBirdUpdateBase : public GiantBirdRoot,
+	public GiantBirdIface1,
+	public GiantBirdIface2
+{
+public:
+	unsigned char m_state14[0x0c];				///< retail this+0x14 .. +0x20
+};
+
+// The base the constructor calls: the ledger owns its constructor (0x0027F4B0)
+// and its virtual destructor (0x0027EF60, retail's state 0 cleanup).
+class AIUpdateInterface : public GiantBirdUpdateBase,
+	public GiantBirdIface3,
+	public GiantBirdIface4
+{
+public:
+	AIUpdateInterface(Thing *thing, const ModuleData *moduleData);
+	virtual ~AIUpdateInterface();
+};
+
+// The +0x34C member; symbols.csv pins its constructor at ILT 0x0001A9B0.
+class DeployStyleAIUpdateMember
+{
+public:
+	DeployStyleAIUpdateMember();
+	~DeployStyleAIUpdateMember();
+
+	unsigned char m_unreconstructed_00[0xA0];	///< retail this+0x34C .. +0x3EC
+};
+
+// The node retail allocates for +0x3EC: two self-linked links and a word it
+// never touches here.
+class Rva002C2476ListNode
+{
+public:
+	Rva002C2476ListNode *m_next;
+	Rva002C2476ListNode *m_prev;
+	unsigned int m_unreconstructed_08;
+};
+
+// Owns the allocated list root; its constructor is inlined into the ctor below.
+class Rva002C2476ListRoot
+{
+public:
+	Rva002C2476ListRoot()
+	{
+		m_root = 0;
+		Rva002C2476ListNode *root =
+			(Rva002C2476ListNode *)_STL::__node_alloc<true, 0>::allocate(0x0C);
+		root->m_next = root;
+		root->m_prev = root;
+		m_root = root;
+	}
+	~Rva002C2476ListRoot();
+
+	Rva002C2476ListNode *m_root;				///< retail this+0x3EC
+};
+
+// The +0x400 member; its constructor is the matched 0x003A3370 body.
+class BfmeThingIC
+{
+public:
+	BfmeThingIC();
+	~BfmeThingIC();
+
+	void *m_bfmeVftIC;
+	unsigned char m_unreconstructed_04[0x5C];	///< retail this+0x404 .. +0x460
+};
+
+class GiantBirdAIUpdate : public AIUpdateInterface
+{
+public:
+	GiantBirdAIUpdate(Thing *thing, const ModuleData *moduleData);
+	virtual ~GiantBirdAIUpdate();
+
+protected:
+	unsigned int m_340;
+	unsigned int m_344;
+	unsigned int m_348;
+	DeployStyleAIUpdateMember m_34c;			///< retail this+0x34C
+	Rva002C2476ListRoot m_3ec;					///< retail this+0x3EC
+	unsigned int m_3f0;
+	unsigned int m_3f4;
+	unsigned int m_3f8;
+	unsigned int m_3fc;
+	BfmeThingIC m_400;							///< retail this+0x400
+	unsigned int m_460;
+	unsigned int m_464;
+	unsigned int m_468;
+	bool m_46c;
+	unsigned int m_470;
+	unsigned int m_474;
+	unsigned int m_478;
+	unsigned int m_47c;
+	unsigned int m_480;
+	unsigned int m_484;
+	bool m_488;
+	unsigned int m_48c;
+	bool m_490;
+	unsigned int m_494;
+	unsigned int m_498;
+	unsigned int m_49c;
+	unsigned int m_4a0;
+	unsigned int m_4a4;
+	unsigned int m_4a8;
+	unsigned int m_4ac;
+	bool m_4b0;
+};
+
+// The goal-data words, under the names their other users already declare.
+// Nothing else reads 0x012F02E0, so it takes the address form the DIR32 check
+// accepts for a datum without a data row.
+extern int g_012F02D4;
+extern int g_012F02D8;
+extern int g_Rva012F02DC;
+extern int g_Va012F02E0;
+extern int g_Rva012F02E4;
+
+typedef _STL::bitset<32> GoalWordBits;
+
+static inline GoalWordBits &goalWordBits(int &word)
+{
+	return *(GoalWordBits *)&word;
+}
+
+GiantBirdAIUpdate::GiantBirdAIUpdate(Thing *thing, const ModuleData *moduleData)
+	: AIUpdateInterface(thing, moduleData), m_3fc(0)
+{
+	m_3f0 = 0;
+	m_460 = 0;
+	m_464 = 0;
+	m_468 = 0;
+	m_3f4 = 0;
+	m_46c = false;
+	m_470 = 0;
+	m_474 = 0;
+	m_478 = 0;
+	m_47c = 0;
+	m_480 = 0;
+	m_484 = 0;
+	m_488 = false;
+
+	goalWordBits(g_012F02D4).set(3);
+	goalWordBits(g_012F02D4).set(5);
+	goalWordBits(g_012F02D8) |= goalWordBits(g_012F02D4);
+	goalWordBits(g_012F02D8).set(2);
+	goalWordBits(g_Rva012F02DC) |= goalWordBits(g_012F02D4);
+	goalWordBits(g_Rva012F02DC).set(1);
+	goalWordBits(g_Va012F02E0) |= goalWordBits(g_012F02D4);
+	goalWordBits(g_Va012F02E0).set(1);
+	goalWordBits(g_Va012F02E0).set(2);
+	goalWordBits(g_Rva012F02E4).set(3);
+	goalWordBits(g_Rva012F02E4).set(7);
+
+	m_48c = 0;
+	m_490 = false;
+	m_494 = 2;
+	m_340 = 0;
+	m_344 = 0;
+	m_348 = 0;
+	m_3f8 = 0;
+	m_498 = 0;
+	m_49c = 0;
+	m_4a0 = 0;
+	m_4a4 = 0;
+	m_4a8 = 0;
+	m_4ac = 0;
+	m_4b0 = false;
 }
