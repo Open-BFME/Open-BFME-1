@@ -73,3 +73,26 @@ with 355 differences) had not used it.
   Gen_0028F3E0::bfmeSet, Gen_002901C0::bfmeClear, 0x00290E50) and the owner
   have no proven EA names yet, so the body keeps the address-derived
   `Rva0037C310Owner::rva0037C600` name.
+
+## Naming lead from the ILT oracle (2026-12-10, not applied)
+
+The donor's names were tested against retail's incremental-link thunk table
+with `python3 tools/ilt_oracle.py check NAME 0xRVA`. This tests six names
+taken from the donor; it is not a brute-force search. Output as printed:
+
+- `?OnDeactivation@EmotionNugget@@QAEXXZ` at 0x0037C600: `CONFIRMED
+  p_false=2.61e-04  (exact)`; at 0x0037C030: `CONTRADICTED`.
+- `?OnActivation@EmotionNugget@@QAEXPAVObject@@@Z` at 0x0037C030:
+  `CONFIRMED  p_false=1.96e-04  (exact)`; at 0x0037C600: `CONTRADICTED`.
+- `?OnActivation@EmotionNugget@@QAEXPBVObject@@@Z` (const target):
+  `CONTRADICTED` at both addresses.
+- For the owner: `?CanBeActivatedFor@EmotionNugget@@QAE_NHHPBVObject@@@Z`
+  at 0x0037C310 (open, same owner layout): `CONFIRMED  p_false=8.48e-04
+  (exact)`.
+
+BFME 1's OnActivation takes one argument; the donor's BFME 2 spelling
+`?OnActivation@EmotionNugget@@QAEXPAVObject@@H@Z` adds a duration. The
+ledger rows keep their address-derived names (`Rva0037C310Owner::
+apply0037C030`, `Rva0037C310Owner::rva0037C600`). The rename involves a
+class change on hand-written bodies, which `ilt_repair.py` does not apply
+mechanically, so it is left to the naming tools.
