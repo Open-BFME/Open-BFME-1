@@ -1,5 +1,5 @@
 // ?operation@Rva00212610Owner@@QAEXM_N@Z
-// partial score=0.368421 date=2026-09-25
+// partial score=0.5825 date=2026-12-10
 // ?operation@Rva00212610Owner@@QAEXM_N@Z
 // Unused virtual slots reserve positions only; their signatures are not claimed.
 // Address-derived owner for the secondary BodyModule interface.  The +0x08,
@@ -10,10 +10,24 @@ struct Rva00211890Coord
     float x, y, z;
 };
 
+// Componentwise copy as in the BFME 2 donor's ActiveBodySidePoint.
+struct Rva00212610Point
+{
+    float x, y, z;
+    Rva00212610Point(const Rva00212610Point &other) { x = other.x; y = other.y; z = other.z; }
+    ~Rva00212610Point() {}
+};
+
+struct Rva00212610Vector
+{
+    float x, y, z;
+    Rva00212610Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+};
+
 struct Rva00212610Object
 {
     unsigned char beforePosition[0x38];
-    Rva00211890Coord position;
+    Rva00212610Point position;
 };
 
 class Rva00212610Owner
@@ -27,7 +41,7 @@ public:
     virtual void slot20(); virtual void slot21(); virtual void slot22(); virtual void slot23();
     virtual void slot24(); virtual void slot25(); virtual void slot26(); virtual void slot27();
     virtual void slot28(); virtual void slot29(); virtual void slot30(); virtual void slot31();
-    virtual void slot80(float value, float zero);
+    virtual void slot80(float value, int zero);
 
     unsigned char beforeCurrent[4];
     float current;
@@ -38,7 +52,6 @@ public:
     void operation(float percent, bool mode);
 };
 
-extern float g_01076C24;
 extern float GetGameLogicRandomValueReal(float low, float high, char *file, int line);
 
 class Rva00211890Owner
@@ -50,29 +63,25 @@ public:
 void Rva00212610Owner::operation(float percent, bool mode)
 {
     if (percent > 100.0f)
-        maximum = percent * maximum * .01f;
-    float factor = percent * .01f;
-
+        maximum = maximum * percent * 0.01f;
+    float factor = percent * 0.01f;
     if (mode)
     {
         previous = current;
-        current += factor * maximum - current;
-
-        Rva00212610Object *object = *(Rva00212610Object **)((char *)this - 8);
-        Rva00211890Coord original = object->position;
-        Rva00211890Coord point;
-        point.x = original.x + GetGameLogicRandomValueReal(-1.0f, 1.0f,
+        current += maximum * (percent * 0.01f) - current;
+        Rva00212610Point pos((*(Rva00212610Object **)((char *)this - 8))->position);
+        pos.x += GetGameLogicRandomValueReal(-1.0f, 1.0f,
             (char *)"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Body\\ActiveBody.cpp", 0x484);
-        point.y = original.y + GetGameLogicRandomValueReal(-1.0f, 1.0f,
+        pos.y += GetGameLogicRandomValueReal(-1.0f, 1.0f,
             (char *)"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Body\\ActiveBody.cpp", 0x485);
-        point.z = original.z + GetGameLogicRandomValueReal(-1.0f, 1.0f,
+        pos.z += GetGameLogicRandomValueReal(-1.0f, 1.0f,
             (char *)"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Body\\ActiveBody.cpp", 0x486);
-
+        Rva00212610Vector jittered(pos.x, pos.y, pos.z);
         ((Rva00211890Owner *)((char *)this - 0x10))->applyAt(
-            (1.0f - factor) * maximum, &point);
+            (1.0f - percent * 0.01f) * maximum, (const Rva00211890Coord *)&jittered);
     }
     else
     {
-        slot80(factor * initial - current, 0.0f);
+        slot80(factor * initial - current, 0);
     }
 }
