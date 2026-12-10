@@ -16,6 +16,7 @@ class WbView3d
     unsigned char m_unrecovered_25F[0x1];
     bool m_showBoundingBoxes;
     bool m_showSightRanges;
+    bool m_showWeaponRanges;
 
 protected:
     void OnUpdateViewShowwireframe(CCmdUI *pCmdUI);
@@ -27,6 +28,7 @@ protected:
     void OnUpdateViewShowAmbientSounds(CCmdUI *pCmdUI);
     void OnUpdateViewBoundingBoxes(CCmdUI *pCmdUI);
     void OnUpdateViewSightRanges(CCmdUI *pCmdUI);
+    void OnUpdateViewWeaponRanges(CCmdUI *pCmdUI);
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -72,4 +74,9 @@ void WbView3d::OnUpdateViewBoundingBoxes(CCmdUI *pCmdUI)
 void WbView3d::OnUpdateViewSightRanges(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showSightRanges ? 1 : 0);
+}
+
+void WbView3d::OnUpdateViewWeaponRanges(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_showWeaponRanges ? 1 : 0);
 }
