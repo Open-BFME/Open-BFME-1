@@ -42,6 +42,12 @@ class W3DDisplay
 public:
 	static RTS3DScene *m_3DScene;
 	static RTS2DScene *m_2DScene;
+	// Retail 0x012F8060 is the third of the triple: ?m_3DInterfaceScene@W3DDisplay@@2PAVRTS3DInterfaceScene@@A,
+	// right after m_2DScene at 0x012F805C. This unit used to declare it as a
+	// member of the Gen006EF850 placeholder
+	// (?m_3DInterfaceScene@Gen006EF850@@2PAVRTS3DInterfaceScene@@A), a second
+	// identity for one address that the dir32 record refused.
+	static RTS3DInterfaceScene *m_3DInterfaceScene;
 };
 
 // Declared as an object by camerashakesystem.cpp; BFME holds a pointer at its first dword.
@@ -98,7 +104,6 @@ public:
 	Gen006EF850(void);
 	virtual ~Gen006EF850(void);
 
-	static RTS3DInterfaceScene *m_3DInterfaceScene;
 
 private:
 	bool m_initialized;
@@ -132,7 +137,7 @@ Gen006EF850::Gen006EF850(void) :
 
 	W3DDisplay::m_3DScene = 0;
 	W3DDisplay::m_2DScene = 0;
-	m_3DInterfaceScene = 0;
+	W3DDisplay::m_3DInterfaceScene = 0;
 
 	m_averageFPS = (float)TheWritableGlobalData->m_framesPerSecondLimit;
 
