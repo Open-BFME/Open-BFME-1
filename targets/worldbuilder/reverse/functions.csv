@@ -107,3 +107,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnUpdateViewShowpolygontriggers@WbView@@IAEXPAVCCmdUI@@@Z,0x000D0797,25,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdateViewShowpolygontriggers,deepseek-v4-1-flash-1017
 ?OnViewShowpolygontriggers@WbView@@IAEXXZ,0x000D075A,49,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnViewShowpolygontriggers,deepseek-v4-1-flash-1017
 ??4Keyframe@FXParticleSystem@@QAEAAU01@ABU01@@Z,0x00035001,19,matched,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,engine-size,export,deepseek-v4-1-flash
+??8Xfer@@UAEAAV0@AAVSnapshot@@@Z,0x007B9BD0,19,matched,game/GameEngine/Source/Common/System/Xfer.cpp,engine-size,export,deepseek-v4-1-flash
