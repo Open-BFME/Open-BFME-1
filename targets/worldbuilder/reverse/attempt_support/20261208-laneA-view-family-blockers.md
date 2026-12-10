@@ -72,7 +72,7 @@ reuse its `game/` source"). Sweeping the image's 1321 code exports for bodies
 whose relocations all resolve, whose extent decodes completely and ends RET+INT3,
 and which already have a `game/` implementation, produced 41 rows that verify in
 the editor image today. 21 of them landed here (matrix4d.cpp, color.cpp,
-coord2d.cpp, coord3d.cpp, icoord.cpp), +1676 verified bytes.
+coord2d.cpp, coord3d.cpp, icoord.cpp): 1514 verified bytes in 21 commits.
 
 Still verified-now and unlanded when this note was written — each is a plain
 `worldbuilder.py land --profile engine-size --evidence export` with the source
