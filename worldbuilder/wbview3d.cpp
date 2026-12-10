@@ -61,6 +61,7 @@ protected:
     void OnViewShowclouds();
     void OnViewExtraBlends();
     void OnViewShowimpassableareas();
+    void OnUpdateViewShowimpassableareas(CCmdUI *pCmdUI);
     void OnUpdateViewShowentire3dmap(CCmdUI *pCmdUI);
     void OnUpdateViewShowtopdownview(CCmdUI *pCmdUI);
     void OnUpdateViewShowshadows(CCmdUI *pCmdUI);
@@ -232,4 +233,13 @@ void WbView3d::OnViewShowimpassableareas()
     if (Rva104AEC0) {
         Rva104AEC0->m_showImpassableAreas = !Rva104AEC0->m_showImpassableAreas;
     }
+}
+
+void WbView3d::OnUpdateViewShowimpassableareas(CCmdUI *pCmdUI)
+{
+    bool showImpassable = false;
+    if (Rva104AEC0) {
+        showImpassable = Rva104AEC0->m_showImpassableAreas;
+    }
+    pCmdUI->SetCheck(showImpassable ? 1 : 0);
 }

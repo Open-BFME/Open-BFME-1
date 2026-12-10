@@ -115,3 +115,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnViewShowclouds@WbView3d@@IAEXXZ,0x000D53D4,52,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnViewShowclouds,deepseek-v4-1-flash-1017
 ?OnViewExtraBlends@WbView3d@@IAEXXZ,0x000D55A8,60,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnViewExtraBlends,deepseek-v4-1-flash-1017
 ?OnViewShowimpassableareas@WbView3d@@IAEXXZ,0x000D5743,23,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnViewShowimpassableareas,deepseek-v4-1-flash-1017
+?OnUpdateViewShowimpassableareas@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D575F,39,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewShowimpassableareas,deepseek-v4-1-flash-1017
