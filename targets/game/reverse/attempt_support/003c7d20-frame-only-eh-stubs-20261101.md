@@ -36,3 +36,60 @@ yet tried: a loop over a container whose zero count is known only through a
 member store made by an out-of-line base ctor (the 0x13BE40 mechanism, but
 that leaves the ctor call), by-value parameter whose destructor is the only
 state plus a dead nested block.
+
+## 2026-12-10 (wave 54 decoupe, claude-opus-5-5): retail census and FuncInfo decode
+
+Facts from retail. The census decodes, with capstone, every ledger row of 20 B or more that
+starts with `push -1` or `mov eax,fs:[0]` and holds the whole registration (`push -1`,
+`push handler`, `mov eax,fs:[0]`, `push eax`, `mov fs:[0],esp`) in its first 16 instructions:
+8,507 rows. Counts are ledger rows; one address can have several.
+
+- Form, from where `mov eax,fs:[0]` sits: push-first, after both pushes (6,337 rows);
+  fs-first, before them (1,948); hybrid, between them (`push -1; mov eax,fs:[0];
+  push handler; push eax`, 222).
+- Frame allocation is read over the prologue, up to the first other push, branch or call.
+  It is a `push ecx` slot (the first push after the write), a `sub esp,N`, or the
+  `mov eax,N` + `call` __chkstk probe.
+
+| form | `push ecx` slot | `sub esp,N` | __chkstk probe | none |
+|---|---|---|---|---|
+| push-first | 4,019 | 2,311 | 4 | 3 |
+| fs-first | 0 | 878 | 12 | 1,058 |
+| hybrid | 0 | 216 | 5 | 1 |
+
+- Push-first with **no** frame allocation occurs at exactly three addresses: these three
+  stubs, 0x003C7D20, 0x004C6A70 and 0x0072EAA0. The other no-allocation frames are fs-first,
+  except one in the hybrid form: 0x008C6C20 (`push -1; mov eax,fs:[0]; push handler;
+  push eax; mov fs:[0],esp; push ebx`).
+- The instruction right after the write is not an allocation test. Take the 1,442 fs-first
+  rows whose first four instructions are adjacent. 343 of them delay the write behind one
+  instruction (306 rows) or two (37), for example 0x002EBAF0: `push eax;
+  mov eax,[esp+0x10]; mov fs:[0],esp; sub esp,0xC`. fs-first and hybrid rows also often
+  schedule a load between the write and `sub esp`. Counted by the instruction right after
+  the write, these 1,442 rows split into 729 with `sub esp,N` and 713 without.
+- Retail FuncInfo (magic 0x19930520, nTryBlocks 0, nIPMap 0): 0x003C7D20 (FuncInfo VA
+  0x0120F318) and 0x004C6A70 (VA 0x01219A68) have maxState 2 with unwind entries
+  {0: to -1, action NULL} and {1: to 0, action NULL}, so the states are nested. 0x0072EAA0
+  (VA 0x0123CF1C) has maxState 1 {0: to -1, NULL}.
+
+Correction to the table above: the "37/37 B, 5 diffs" variant (by-value `P` with
+`if(!this)` dtor plus `A a`) emits maxState **1** with a real unwind funclet (`$L`, the
+`~P` call) and the COMDATs ??0A/??1A/??1P. Its EH data therefore differs from retail, on
+top of the prologue order. The fs-first 37-B variants measured this session, all with the by-value
+`P` parameter (`{A a;} A b;`, `A a; a.s=0;`, `A();`, `for (A a; a.s;);`, `P copy(item);`),
+have the same 1-state, 1-funclet FuncInfo.
+
+New shapes (`?prepare@Rva003C8340@@QAEXPAVRva003C8340Item@@@Z`, `/DNDEBUG /MD /EHsc`):
+
+| shape | result |
+|---|---|
+| `A a; A b;` | 39 B, push-first, `push ecx` slot, 1 funclet |
+| `A a;` alone | `ret 4` |
+| `try { ext(); } catch (...) {}` | 68 B; NULL actions, but toState -1/-1 and one try block |
+| nested try around an inline empty call | `ret 4` |
+| placement `new (item) T` with an inline empty placement delete (also inside `if (item == 0)`) | `ret 4` |
+| member object `U { T t; }` with dead dtors | 26 B, 1 funclet |
+| by-value `P` plus `A a; A b;`, an address-taken `A`, a dead loop, `A b(a)`, an early return | 39 B, push-first, slot |
+
+Open: two nested states whose actions become NULL (no funclet left) while a slot is planned
+long enough to pick the push-first template. No source in this table does that.
