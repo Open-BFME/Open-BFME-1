@@ -1227,6 +1227,53 @@ def _include_escapes_search_roots(path, stlport, roots=None, anchored=None):
     return False
 
 
+_ESCAPES_MEMO = {}
+
+
+def _include_escapes_memo(path, stlport, roots, anchored, inventory):
+    """_include_escapes_search_roots, remembered per header.
+
+    Every TU of a family re-reads the same few hundred STLport and Zero Hour
+    headers; parsing and resolving them again for each TU was most of a
+    compile's Python time (#208). The key holds everything the answer reads:
+    the file's own stat, the STLport mode, the search roots and the inventory
+    digest of those roots taken before this compile. A header edited, or a
+    file added or removed anywhere under a root, gives a new key. Without an
+    inventory there is no proof that nothing moved, so nothing is cached.
+    """
+    if inventory is None or roots is None:
+        return _include_escapes_search_roots(path, stlport, roots, anchored)
+    try:
+        stat = os.stat(path)
+    except OSError:
+        return _include_escapes_search_roots(path, stlport, roots, anchored)
+    key = (str(path), stat.st_mtime_ns, stat.st_size, stlport,
+           tuple(str(root) for root in roots), inventory)
+    hit = _ESCAPES_MEMO.get(key)
+    if hit is None:
+        found = set()
+        hit = (_include_escapes_search_roots(path, stlport, roots, found), frozenset(found))
+        _ESCAPES_MEMO[key] = hit
+    anchored.update(hit[1])
+    return hit[0]
+
+
+def _under_any_root(path, roots):
+    """any(path.is_relative_to(root) for root in roots), without pathlib's
+    walk over every parent: the same case-folded string test it makes."""
+    fold = str.lower if os.name == "nt" else str
+    text = fold(str(path))
+    for root in roots:
+        if not Path(root).is_absolute():
+            if Path(path).is_relative_to(root):
+                return True
+            continue
+        prefix = fold(str(root))
+        if text == prefix or text.startswith(prefix if prefix.endswith(os.sep) else prefix + os.sep):
+            return True
+    return False
+
+
 def _legacy_header_free(source, command, env):
     if env.get("CL") or env.get("_CL_"):
         return False
@@ -1356,11 +1403,12 @@ def _write_deps_sidecar(source, output, fingerprint, stdout_text, is_cl,
     if is_cl and any(_is_unwatched_include_path(path) for path in dep_paths):
         problems.append("(a header is included from an unwatched checkout directory)")
     anchored = set()
-    if is_cl and any(_include_escapes_search_roots(
-            path, source_needs_stlport(source), roots, anchored) for path in [source, *dep_paths]):
+    stlport = source_needs_stlport(source) if is_cl else False
+    if is_cl and any(_include_escapes_memo(
+            path, stlport, roots, anchored, inventory_before) for path in [source, *dep_paths]):
         problems.append("(macro or parent-traversing include has unknown search roots)")
     if is_cl and (roots is None or any(
-            not any(path.is_relative_to(root) for root in roots)
+            not _under_any_root(path, roots)
             and path.resolve() not in anchored for path in dep_paths)):
         problems.append("(included header lies outside the snapshotted search roots)")
     if is_cl and any(path.suffix.lower() == ".cpp" for path in dep_paths):
