@@ -93,3 +93,28 @@ New shapes (`?prepare@Rva003C8340@@QAEXPAVRva003C8340Item@@@Z`, `/DNDEBUG /MD /E
 
 Open: two nested states whose actions become NULL (no funclet left) while a slot is planned
 long enough to pick the push-first template. No source in this table does that.
+
+## 2026-12-10, second pass (wave 54 decoupe, claude-opus-5-5): dead-loop states
+
+Same symbol and flags (`/DNDEBUG /MD /EHsc`); FuncInfo read from our object's `.xdata$x`.
+`A` as above; `P {Item *p; ~P(){if(!this)release(p);}}` by value; `VC {int n; VC():n(0){}
+virtual int count() const {return n;}}`; `VD` = the same with `virtual ~VD(){}` instead.
+
+| source shape | result |
+|---|---|
+| `prepare(P item) { VC c; for (int i = 0; i < c.n; ++i) { A a; A b; } }` | **37/37 B, 5 diffs (registration order only); FuncInfo maxState 2 {0: -1, ~P funclet}, {1: 0, NULL}, nTry 0** |
+| same with a plain `{int n;}` counter, or `for (int i = 0; i < 0; ++i)` | same 37 B and same two states |
+| same with one local `A a;` in the loop | 37 B, one state (~P) |
+| same with three locals | 37 B, three states: ~P, then {0, NULL}, {1, NULL} |
+| `VD c;` local plus the dead loop, no `P` | 41 B, fs-first, `sub esp,8`; {0: -1, ~VD}, {1: 0, NULL} |
+| the dead loop with no live state (any counter, one to four locals, nested or consecutive loops, `if`/`while`/`switch` forms, placement `new` inside) | `ret 4`: the frame is dropped |
+| a dead `try { A a; } catch (...) {}` inside the loop | 12 B loop residue, no EH |
+| `try` with a call inside the loop | the loop stays (119-134 B, `ebp` frame) |
+
+Facts measured: a destructible local in dead code keeps a numbered EH state with a NULL
+action, nested under the state that is live at that point, and k such locals give k-1
+states. That reproduces retail's state 1. In our compiler the frame survives only while
+some state still has a funclet (state 0 here); with dead states alone the frame is
+dropped. Retail's state 0 is also NULL, so retail kept the frame after its last funclet
+was gone. Still open: what drops the live state's funclet late, or what keeps the frame
+without one. The push-first order is still not reproduced.
