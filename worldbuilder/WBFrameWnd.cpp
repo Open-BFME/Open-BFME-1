@@ -7,6 +7,7 @@ class CWB3dFrameWnd
     int m_field_2844;
 
 protected:
+    void OnUpdateWindowPreview800x600(CCmdUI *pCmdUI);
     void OnUpdateWindowPreview1024x768(CCmdUI *pCmdUI);
     void OnUpdateWindowPreview640x480(CCmdUI *pCmdUI);
 };
@@ -19,4 +20,9 @@ void CWB3dFrameWnd::OnUpdateWindowPreview1024x768(CCmdUI *pCmdUI)
 void CWB3dFrameWnd::OnUpdateWindowPreview640x480(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_3dViewWidth == 640 && m_field_2844 == 480);
+}
+
+void CWB3dFrameWnd::OnUpdateWindowPreview800x600(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_3dViewWidth == 800 && m_field_2844 == 600);
 }
