@@ -186,7 +186,6 @@ dir32,0x0130B2E8,?g_classic0130B2E8@@3V?$num_put@DV?$ostreambuf_iterator@DV?$cha
 dir32,0x0130B310,?g_classic0130B310@@3V?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@A,"nothing in the ledger owns 0x0130B310. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0130B560,?g_classic0130B560@@3V?$numpunct@G@_STL@@A,"nothing in the ledger owns 0x0130B560. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0130B570,?g_classic0130B570@@3V?$time_put@DV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@A,"nothing in the ledger owns 0x0130B570. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
-dir32,0x0130B798,?g_classic0130B798@@3V?$collate@G@_STL@@A,"nothing in the ledger owns 0x0130B798. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0130B7A8,?g_classic0130B7A8@@3V?$num_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@A,"nothing in the ledger owns 0x0130B7A8. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0130B7B8,?g_classic0130B7B8@@3V?$money_put@GV?$ostreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@A,"nothing in the ledger owns 0x0130B7B8. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0130B7E0,?g_classic0130B7E0@@3V?$codecvt@DDH@_STL@@A,"nothing in the ledger owns 0x0130B7E0. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
@@ -194,7 +193,6 @@ dir32,0x0130B7F0,?g_classic0130B7F0@@3V?$time_put@GV?$ostreambuf_iterator@GV?$ch
 dir32,0x0130BA18,?g_classic0130BA18@@3V?$money_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@A,"nothing in the ledger owns 0x0130BA18. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0130BA40,?g_classic0130BA40@@3V?$money_put@DV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@A,"nothing in the ledger owns 0x0130BA40. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0130BA50,?g_classic0130BA50@@3V?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@A,"nothing in the ledger owns 0x0130BA50. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
-dir32,0x0130BC78,?g_classic0130BC78@@3V?$ctype@D@_STL@@A,"nothing in the ledger owns 0x0130BC78. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0130BC90,?g_classic0130BC90@@3V?$collate@D@_STL@@A,"nothing in the ledger owns 0x0130BC90. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x01336E10,?obj@?1??getRva008876E0Singleton@@YAPAXXZ@4VRva008876E0Type@@A,the name encodes 0x008876E0 but retail reads 0x01336E10
 dir32,0x01336E2C,??_B?1??getRva008876E0Singleton@@YAPAXXZ@51,the name encodes 0x008876E0 but retail reads 0x01336E2C

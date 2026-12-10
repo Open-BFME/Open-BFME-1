@@ -115,3 +115,25 @@ public:
 // 0x0130B280 (.bss, 0x10 bytes up to g_classic0130B290)
 // Matched data owner: ?g_classic0130B280@@3V?$ctype@G@_STL@@A at VA 0x0130B280.
 _STL::ctype<unsigned short> g_classic0130B280;
+
+namespace _STL {
+template <class _C> class collate
+{
+public:
+	char m_bfmeStorage[0x10];
+};
+}
+// 0x0130B798 (.bss, 0x10 bytes up to g_classic0130B7A8)
+// Matched data owner: ?g_classic0130B798@@3V?$collate@G@_STL@@A at VA 0x0130B798.
+_STL::collate<unsigned short> g_classic0130B798;
+
+namespace _STL {
+template <> class ctype<char>
+{
+public:
+	char m_bfmeStorage[0x18];
+};
+}
+// 0x0130BC78 (.bss, 0x18 bytes up to g_classic0130BC90)
+// Matched data owner: ?g_classic0130BC78@@3V?$ctype@D@_STL@@A at VA 0x0130BC78.
+_STL::ctype<char> g_classic0130BC78;
