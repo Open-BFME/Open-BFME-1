@@ -5068,3 +5068,27 @@ Evidence and controls are in
 
 Evidence: `targets/game/reverse/identity_evidence/00741360-w3dview-spline-step.md`;
 exact bank `targets/game/reverse/attempts/0x00741360.cpp` (landing blocked by a stale pin).
+
+## A block-scope ID local fixes a call-argument EAX/EDX mirror (2026-12-10)
+
+Mismatch: `Rva00372FA0Owner::method` (0x00372FA0, 181 B, VC7.1 /DNDEBUG
+/DWIN32 /D_WINDOWS /MD /EHsc, STLport) calls a four-argument cdecl helper at
+two sites. The bank passed the element straight from a raw `int *` range
+(`helper(context(), *entry, ...)`) and kept 14 non-relocation bytes: retail
+loads the element into EAX and the +0xA0 word into EDX at both sites, while the
+bank swapped them and loaded the flag first at the second site. The attempt log
+records that a lone `int id = *entry;` local in that form gave 182 B/90 diffs.
+
+Lever: the BFME 2 donor's shape (Open-BFME-2 e2e99959950e
+Code/GameEngine/Source/Common/Rva003980BFSelect.cpp). It loops with a
+`const_iterator` over the vector, puts a block-scope `ObjectID id = *it;` and
+`int result = helper(...)` before each call, and writes the index branch as
+`else if (ids->size() > 0) { ...clamp...; ObjectID id = (*ids)[index]; ... }`.
+That source is EXACT. Measured on the exact source: removing the loop's ID
+local gives 31 differences from +0x00 (the whole function rotates); removing
+the else-branch ID local leaves 8 at +0x90; dropping the `int index = which;`
+copy changes nothing. The ID local is needed, but it helps only in the donor's
+loop and branch form. Why the allocator responds this way is not established.
+
+Source: game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00372FA0.cpp.
+Evidence: `targets/game/reverse/identity_evidence/00372fa0-castlebehavior-id-vector-select.md`.
