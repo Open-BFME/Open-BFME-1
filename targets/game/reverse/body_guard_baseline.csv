@@ -167,7 +167,6 @@ dir32,0x012F7020,?nk@?1??getModuleNameKey@BeaconClientUpdate@@UBE?AW4NameKeyType
 dir32,0x012F7024,??_B?1??getModuleNameKey@BeaconClientUpdate@@UBE?AW4NameKeyType@@XZ@51,"retail 0x012F7024 is already recorded as ?$S288@?1??getClassMemoryPool@BeaconClientUpdate@@CAPAVMemoryPool@@XZ@4IA; reference that name, not a new one"
 dir32,0x012F7FE0,?g_012F7FE0@@3PAVDisplay006E2540@@A,"retail 0x012F7FE0 is already recorded as ?TheBfmeGlobal_012f7fe0@@3PAVBfmeGlobal_012f7fe0@@A (+14 more); reference that name, not a new one"
 dir32,0x012F8058,?g_012F8058@@3PAVSink006E2540@@A,"retail 0x012F8058 is already recorded as ?Rva012F8058@@3PAVRva00712F60@@A (+10 more); reference that name, not a new one"
-dir32,0x01306E08,?shadowDecalIndexBufferD3D@@3PAUShadowDecalBuffer007B14A0@@A,"nothing in the ledger owns 0x01306E08. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x01306EEC,?g_01306EEC@@3PAUState006E2540@@A,"retail 0x01306EEC is already recorded as ?R2Ptr01306EEC@@3PAVGen0003AC38@@A (+10 more); reference that name, not a new one"
 dir32,0x01306F34,?lastActiveVertexBuffer@@3PAUShadowBuffer007BC270@@A,"nothing in the ledger owns 0x01306F34. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x013071E4,?g_rva013071E4Object@@3VRva007D3580@@A,"retail 0x013071E4 is already recorded as ?g_bfmeTarget986B@@3PADA; reference that name, not a new one"

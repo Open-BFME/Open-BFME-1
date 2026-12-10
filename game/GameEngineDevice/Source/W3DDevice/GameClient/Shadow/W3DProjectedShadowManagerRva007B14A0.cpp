@@ -346,7 +346,7 @@ struct SHADOW_DECAL_VERTEX
 #define SHADOW_DECAL_FVF 0x242
 
 extern IDirect3DVertexBuffer8 *shadowDecalVertexBufferD3D;
-extern ShadowDecalBuffer007B14A0 *shadowDecalIndexBufferD3D;
+extern IDirect3DIndexBuffer8 *shadowDecalIndexBufferD3D;
 extern int nShadowDecalVertsInBuf;
 extern int nShadowDecalStartBatchVertex;
 extern int nShadowDecalIndicesInBuf;
@@ -447,7 +447,7 @@ void W3DProjectedShadowManager::flush007B14A0(unsigned type, ShadowTexture007B6D
 	BFMEZBiasSetter::set(9.0f);
 	DX8Wrapper::Apply_Render_State_Changes();
 
-	m_pDev->SetIndices(shadowDecalIndexBufferD3D);
+	m_pDev->SetIndices((ShadowDecalBuffer007B14A0 *)shadowDecalIndexBufferD3D);
 	m_pDev->SetTransform(0x100, &mWorld);
 	m_pDev->SetStreamSource(0, (ShadowDecalBuffer007B14A0 *)shadowDecalVertexBufferD3D, 0, sizeof(SHADOW_DECAL_VERTEX));
 	m_pDev->SetFVF(SHADOW_DECAL_FVF);
