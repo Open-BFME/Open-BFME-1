@@ -43,6 +43,7 @@ protected:
     void OnUpdateViewGarrisoned(CCmdUI *pCmdUI);
     void OnUpdateViewPartialmapsize96x96(CCmdUI *pCmdUI);
     void OnUpdateViewPartialmapsize192x192(CCmdUI *pCmdUI);
+    void OnUpdateViewPartialmapsize160x160(CCmdUI *pCmdUI);
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -123,4 +124,9 @@ void WbView3d::OnUpdateViewPartialmapsize96x96(CCmdUI *pCmdUI)
 void WbView3d::OnUpdateViewPartialmapsize192x192(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_partialMapSize == 192 ? 1 : 0);
+}
+
+void WbView3d::OnUpdateViewPartialmapsize160x160(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_partialMapSize == 161 ? 1 : 0);
 }

@@ -73,3 +73,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnPickNatural@WbView@@IAEXXZ,0x000D08C0,15,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnPickNatural,deepseek-v4-1-flash
 ?OnUpdateViewPartialmapsize192x192@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D5A29,32,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewPartialmapsize192x192,deepseek-v4-1-flash
 ?OnPickDebris@WbView@@IAEXXZ,0x000D08F5,15,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnPickDebris,deepseek-v4-1-flash
+?OnUpdateViewPartialmapsize160x160@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D5AE7,32,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewPartialmapsize160x160,deepseek-v4-1-flash
