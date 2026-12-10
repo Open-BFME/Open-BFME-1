@@ -1,5 +1,26 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## Keep an out-of-line STLport member's template visible: retail caches the local list header across it (2026-12-10)
+
+`HordeGarrisonContain::Rva00249820` (0x00249820, 409 B, `/DNDEBUG /MD /EHsc
+/D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS`, stlport) builds a local
+`list<Object*>` inline, then assigns into it with the out-of-line
+`list<Object*>::operator=` (ILT 0x00049382) inside a loop. Retail drops the
+inline constructor's zero store of the header pointer and keeps the header in
+EDI for the whole body, across the assignment call (`mov edi,eax; mov [edi],edi;
+mov [edi+4],edi; mov [esp+0x14],edi`, inner loop `cmp esi,edi`, inline
+destructor on EDI). With a declaration-only specialization
+`template<> list<Object*>& list<Object*>::operator=(const list<Object*>&);`
+the same source keeps the zero store and reloads the header from the frame at
+every use: 433 B, 300 differing bytes, wrong frame (`sub esp,8`) and
+fs-first EH prologue. Deleting the specialization, so that `_list.c`'s
+template body is instantiated in the unit and the call stays out of line,
+gives EXACT. Measured effect only; the cause (the optimiser using the visible
+callee body when it decides what the call can modify) is a hypothesis. Try it
+when a declaration-only specialization was added only to force a call out of
+line and the residue is a reloaded or spilled local container header. Source:
+`game/GameEngine/Source/GameLogic/Object/Contain/HordeGarrisonContain.cpp`.
+
 ## STLport `bitset` views give retail's OR chain on global flag words (2026-12-10)
 
 `GiantBirdAIUpdate::GiantBirdAIUpdate` (0x002C2430, 418 B, `/DNDEBUG /MD /EHsc
