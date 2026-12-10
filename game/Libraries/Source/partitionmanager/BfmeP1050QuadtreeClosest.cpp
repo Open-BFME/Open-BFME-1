@@ -130,7 +130,11 @@ struct S4Cmp009F4BF0
 };
 
 typedef float (__cdecl *BfmeDistanceProc1050)(const void *, const void *, int);
-extern BfmeDistanceProc1050 g_rva00EDBD60DistanceProcs[];
+// dir32,0x012DBD60: the distance-proc table the closest-node search dispatches
+// through.  The old spelling encoded the Zero Hour 0x00EDBD60, not the address
+// retail reads, and no unit defines the array, so it keeps the address as its
+// name.
+extern BfmeDistanceProc1050 g_Va012DBD60[];
 
 typedef _STL::vector<BfmeNode1050> BfmeNodeVec1050;
 
@@ -177,7 +181,7 @@ void *PartitionManagerImpl::GetClosestObject(int position, int maxDistance, int 
 	if (distanceType != 0 && distanceType != 2 &&
 		distanceType != 1 && distanceType != 3)
 		distanceType = 0;
-	BfmeDistanceProc1050 distanceProc = g_rva00EDBD60DistanceProcs[distanceType];
+	BfmeDistanceProc1050 distanceProc = g_Va012DBD60[distanceType];
 
 	if (filters)
 		filterMask = ((Rva009F2AB0Mask *)filters)->getMask() * 2 + 1;
