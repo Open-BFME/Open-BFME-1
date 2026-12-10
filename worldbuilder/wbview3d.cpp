@@ -12,6 +12,7 @@ class WbView3d
     unsigned char m_unrecovered_25B[0x1];
     bool m_showLayersList;
     bool m_showMapBoundaries;
+    bool m_showAmbientSounds;
 
 protected:
     void OnUpdateViewShowwireframe(CCmdUI *pCmdUI);
@@ -20,6 +21,7 @@ protected:
     void OnUpdateViewShowshadows(CCmdUI *pCmdUI);
     void OnUpdateViewLayersList(CCmdUI *pCmdUI);
     void OnUpdateViewShowMapBoundaries(CCmdUI *pCmdUI);
+    void OnUpdateViewShowAmbientSounds(CCmdUI *pCmdUI);
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -50,4 +52,9 @@ void WbView3d::OnUpdateViewLayersList(CCmdUI *pCmdUI)
 void WbView3d::OnUpdateViewShowMapBoundaries(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showMapBoundaries ? 1 : 0);
+}
+
+void WbView3d::OnUpdateViewShowAmbientSounds(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_showAmbientSounds ? 1 : 0);
 }
