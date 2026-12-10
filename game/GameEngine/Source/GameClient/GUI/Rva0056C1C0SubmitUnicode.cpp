@@ -24,6 +24,9 @@ class BfmeThingME
 public:
 	int bfmeTestME();
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_00003ea4@@YAXXZ
+// (game/gen_small/thunks_001.cpp, matched gen-thunk), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeTestME@BfmeThingME@@QAEHXZ=?j_00003ea4@@YAXXZ")
 
 // Retail calls the consumer through the ILT row ?j_0000c874@@YAXXZ (0x0000C874).
 extern "C" void __cdecl __identifier("?j_0000c874@@YAXXZ")( void *context, BfmeUnicodeString value );
