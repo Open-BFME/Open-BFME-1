@@ -120,3 +120,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnViewShowAmbientSounds@WbView3d@@IAEXXZ,0x000D5CFC,69,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnViewShowAmbientSounds,deepseek-v4-1-flash-1017
 ?OnUpdateObjectpropertiesReflectsinmirror@WbView@@IAEXPAVCCmdUI@@@Z,0x000D0650,87,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdateObjectpropertiesReflectsinmirror,deepseek-v4-1-flash-1017
 ?OnViewShowentire3dmap@WbView3d@@IAEXXZ,0x000D529C,112,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnViewShowentire3dmap,deepseek-v4-1-flash-1017
+??4Matrix4D@@QAEAAV0@ABV0@@Z,0x00019BCE,107,matched,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,engine-size,export,deepseek-v4-1-flash
