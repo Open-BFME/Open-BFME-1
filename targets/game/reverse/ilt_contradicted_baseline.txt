@@ -135,7 +135,6 @@ functions	0x0005E820	??_G?$VectorClass@PAUW3dAggregateSubobjectStruct@@@@UAEPAXI
 functions	0x0005E960	??1?$DynamicVectorClass@K@@UAE@XZ
 functions	0x0005EBC0	?Clone@Image@Gdiplus@@QAEPAV12@XZ
 functions	0x0005F270	?str@AsciiString@@QBEPBDXZ
-functions	0x0005F270	?str@UnicodeString@@QBEPBGXZ
 functions	0x0005F590	??6@YAAAVDebug@@AAV0@ABV?$StringBase@D@@@Z
 functions	0x0005FEB0	?compare@AsciiString@@QBEHABV1@@Z
 functions	0x000607A0	??8@YA_NABV?$StringBase@G@@0@Z
@@ -5792,7 +5791,6 @@ pins	0x00001BAE	?entEnragedInitialValue@@YAHHIPBXH@Z
 pins	0x00001BAE	?largeGroupRandom@@YAHHHPBDH@Z
 pins	0x00001BAE	?spyVisionRandom@@YAHHHPBDH@Z
 pins	0x00001C03	?isMassSelectable@Object@@QBE_NXZ
-pins	0x00001C17	?getAimPosition@WeaponTemplate@@QAEPAUCoord3D@@PAU2@PBVObject@@1H@Z
 pins	0x00001CDA	??0GenerateMinefieldBehavior@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x00001D34	??_GScaleUpTransition@@MAEPAXI@Z
 pins	0x00001DA7	??0?$_Vector_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@IABV?$allocator@PAVObject@@@1@@Z

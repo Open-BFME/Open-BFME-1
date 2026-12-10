@@ -6,7 +6,7 @@
 
 class AIFollowWaypointPathExactState
 {
-protected:
+public:
 	virtual ~AIFollowWaypointPathExactState();
 private:
 	friend void forceAIFollowWaypointPathExactStateDeletingDestructor();
