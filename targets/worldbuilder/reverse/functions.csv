@@ -165,3 +165,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??4RGBAColorInt@@QAEAAU0@ABU0@@Z,0x0001BD17,19,matched,game/Libraries/Source/WWVegas/WWMath/color.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??4RGBAColorReal@@QAEAAU0@ABU0@@Z,0x0001BD00,19,matched,game/Libraries/Source/WWVegas/WWMath/color.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??6@YAAAVDebug@@AAV0@ABVCoord3D@@@Z,0x0001BEBB,103,matched,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,engine-size,export,deepseek-v4-1-flash-1017
+??6@YAAAVDebug@@AAV0@ABUICoord3D@@@Z,0x0001BF3B,91,matched,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,engine-size,export,deepseek-v4-1-flash-1017
