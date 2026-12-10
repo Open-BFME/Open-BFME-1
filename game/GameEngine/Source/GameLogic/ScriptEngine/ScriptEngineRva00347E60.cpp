@@ -207,8 +207,15 @@ protected:
 	double m_17658;
 };
 
-extern int g_scriptFrame012F0760;
-extern int g_scriptFrame012F0764;
+// dir32,0x012F0760 and dir32,0x012F0764: this constructor clears the two
+// script-frame counters, and retail's operand dwords put the first store at
+// 0x012F0760 and the second at 0x012F0764.  The earlier spellings were crossed
+// (the 0x012F0764 name sat on the 0x012F0760 store) and the dir32 rule does not
+// read "scriptFrame012F0760" as an address either, so both counters now keep
+// the address as their name and the inner assignment clears 0x012F0760 first,
+// matching retail's store order.
+extern int g_Va012F0760;
+extern int g_Va012F0764;
 extern bool g_012F075D;
 #define LogicCanAppContinue g_012F075D
 extern bool g_012F075C;
@@ -252,5 +259,5 @@ ScriptEngine::ScriptEngine()
 	setGlobalDifficulty(1);
 	LogicCanAppContinue = true;
 	ClientCanAppContinue = true;
-	g_scriptFrame012F0760 = g_scriptFrame012F0764 = 0;
+	g_Va012F0764 = g_Va012F0760 = 0;
 }
