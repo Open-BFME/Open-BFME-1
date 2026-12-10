@@ -3,6 +3,10 @@
 // Open-BFME5: unique insertion into a hash table with an eight-byte value.
 
 void *bfmeAllocNode(unsigned int bytes);
+// Nothing defines this name; its pin is the 162-byte retail allocator body at
+// 0x0082E540, matched as ?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z
+// (game/Libraries/Source/WWVegas/WWLib/STL_new_alloc_allocateThunk.cpp), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeAllocNode@@YAPAXI@Z=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")
 
 struct BfmeHashValue
 {
@@ -11,6 +15,11 @@ struct BfmeHashValue
 };
 
 void bfmeConstructF(BfmeHashValue *slot, const BfmeHashValue *source);
+// Nothing defines this name; its pin is the 76-byte retail copy-construction body
+// at 0x00852240, matched as the _STL pair _Construct template row
+// ??$_Construct@U?$pair@$$CBHUGen_t_00852240_p12cd@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBHUGen_t_00852240_p12cd@@@0@ABU10@@Z
+// (game/gen_small/tgrid_122.cpp), so bind this stand-in there.
+#pragma comment(linker, "/alternatename:?bfmeConstructF@@YAXPAUBfmeHashValue@@PBU1@@Z=??$_Construct@U?$pair@$$CBHUGen_t_00852240_p12cd@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBHUGen_t_00852240_p12cd@@@0@ABU10@@Z")
 
 struct BfmeHashNode
 {
