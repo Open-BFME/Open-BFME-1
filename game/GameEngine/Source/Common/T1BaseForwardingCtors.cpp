@@ -225,16 +225,34 @@ public:
 #define T1_SECOND_BASE( VT )                                                  \
 	class T1A2_##VT { public: virtual void s0(); };
 
+// The three rows below stamp a primary vftable that dir32_addresses.csv owns as
+// `??_7T1Derived_<row>@@6BT1A1_005DD290@@@`, spelled after the 0x005DD290
+// constructor's ADDRESS -- the spelling T4BaseForwardingCtors3.cpp and
+// V3CopyCtorForwarders.cpp already use for the same base class.  An empty level
+// with an inline forwarding constructor adds no member and no byte: the `call`
+// still resolves to the matched ??0BfmeHolderCU@@QAE@PAPAVBfmeListCU@@PAX@Z,
+// and the only thing that changes is which class name the base subobject's
+// vftable is emitted under.
+class T1A1_005DD290 : public BfmeHolderCU
+{
+public:
+	T1A1_005DD290( BfmeListCU **list, void *b ) : BfmeHolderCU( list, b ) {}
+};
+
 #define T1_FORWARDING_CTOR_2( ROW, VT )                                       \
-	class T1Derived_##ROW : public BfmeHolderCU, public T1A2_##VT              \
+	class T1Derived_##ROW : public T1A1_005DD290, public T1A2_##VT             \
 	{                                                                         \
 	public:                                                                   \
 		T1Derived_##ROW( void *a, void *b );                                  \
 	};                                                                        \
 	T1Derived_##ROW::T1Derived_##ROW( void *a, void *b )                      \
-		: BfmeHolderCU( reinterpret_cast<BfmeListCU **>( a ), b )            \
+		: T1A1_005DD290( reinterpret_cast<BfmeListCU **>( a ), b )           \
 	{                                                                         \
 	}
+
+// retired debt: ??_7T1Derived_005DEC00@@6BBfmeHolderCU@@@ -> ??_7T1Derived_005DEC00@@6BT1A1_005DD290@@@
+// retired debt: ??_7T1Derived_005DEC40@@6BBfmeHolderCU@@@ -> ??_7T1Derived_005DEC40@@6BT1A1_005DD290@@@
+// retired debt: ??_7T1Derived_005E38E0@@6BBfmeHolderCU@@@ -> ??_7T1Derived_005E38E0@@6BT1A1_005DD290@@@
 
 T1_SECOND_BASE( 0110F9AC )
 T1_SECOND_BASE( 0110F9CC )
