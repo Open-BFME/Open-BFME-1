@@ -74,6 +74,9 @@ public:
 	int m_2C;
 	char m_30;
 };
+// Nothing defines this name; its pin is the 10-byte retail body at 0x007E88C0,
+// matched as ?m@Gen_007e88c0@@QAEXH@Z (game/gen_small/fun_005.cpp), so bind it there.
+#pragma comment(linker, "/alternatename:?setError@Rva007E8810Message@@QAEXH@Z=?m@Gen_007e88c0@@QAEXH@Z")
 
 // The error-code accessor at 0x007E88B0 is matched in the ledger as
 // Gen_007e88b0::m; it returns the int at this+0x24, i.e. m_24 above.  Call it
@@ -115,6 +118,9 @@ public:
 	void rva007F97B0(Rva007E8810Message *message, Rva007FA170Slot *slot);
 	void clearSlot(void *slot);
 };
+// Nothing defines this name; its pin is the 79-byte retail body at 0x007F9AC0,
+// matched as ?bfmeGoVCC@@YGXPAUBfmeThingVCC@@@Z (game/GameEngine/Source/Common/BfmeConv1349.cpp), so bind it there.
+#pragma comment(linker, "/alternatename:?clearSlot@Rva007FA2C0@@QAEXPAX@Z=?bfmeGoVCC@@YGXPAUBfmeThingVCC@@@Z")
 
 class FeslConnectionHandler
 {
