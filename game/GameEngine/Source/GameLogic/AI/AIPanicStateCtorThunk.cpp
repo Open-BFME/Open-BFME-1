@@ -11,7 +11,9 @@ public:
 	AIInternalMoveToState(StateMachine *machine, AsciiString name);
 };
 
-extern int g_AIPanicStateVTable;
+// The constructor installs the class vtable, pinned as ??_7AIPanicState@@6B@
+// (symbols.csv) and emitted by AIMovementStateDeletingDestructors.cpp.
+extern "C" int __identifier("??_7AIPanicState@@6B@")[];
 
 // upstream source: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIStateMachine.h
 // The declared AIFollowWaypointPathState constructor is inline in the retail header;
@@ -52,5 +54,5 @@ AIPanicState::AIPanicState(StateMachine *machine) :
 	m_waitFrames = 0;
 	m_timer = 0;
 	m_isFollowWaypointPathState = true;
-	m_vftable = &g_AIPanicStateVTable;
+	m_vftable = __identifier("??_7AIPanicState@@6B@");
 }

@@ -129,15 +129,17 @@ public:
 // (game/gen_small/thunks_003.cpp, matched gen-thunk, target 0x00502610), so bind it there.
 #pragma comment(linker, "/alternatename:?bfmeCloseCN@BfmeInnerCN@@QAEXPAX@Z=?j_0000871a@@YAXXZ")
 
-// Retail vtable 0x0107C7D0, pinned as _bfmeVftVE (targets/game/reverse/symbols.csv).
-extern "C" int _bfmeVftVE[];
+// Retail vtable 0x0107C7D0 is recorded as ??_7BfmeParserBindingBaseVE@@6B@,
+// defined by Common/System/BfmeDataChunkParserBinding.cpp (the C spelling
+// _bfmeVftVE decorates to __bfmeVftVE, which nothing defines).
+extern "C" int __identifier("??_7BfmeParserBindingBaseVE@@6B@")[];
 
 class BfmeParserRegistrationVE
 {
 public:
 	~BfmeParserRegistrationVE()
 	{
-		m_vftable = _bfmeVftVE;
+		m_vftable = __identifier("??_7BfmeParserBindingBaseVE@@6B@");
 		((BfmeInnerCN *)m_table)->bfmeCloseCN( m_parser );
 	}
 protected:

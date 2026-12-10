@@ -12,7 +12,9 @@ public:
 	AIInternalMoveToState( void *machine, AsciiString name );
 };
 
-extern int g_AIFollowWaypointPathStateVTable;
+// The constructor installs the class vtable, pinned as ??_7AIFollowWaypointPathState@@6B@
+// (symbols.csv) and emitted by AIFollowWaypointPathStateDeletingDestructor.cpp.
+extern "C" int __identifier("??_7AIFollowWaypointPathState@@6B@")[];
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIStateMachine.h
 class AIFollowWaypointPathState : public AIInternalMoveToState
@@ -38,7 +40,7 @@ AIFollowWaypointPathState::AIFollowWaypointPathState( StateMachine *machine, boo
 	: AIInternalMoveToState( machine, AsciiString( "AIFollowWaypointPathState" ) )
 {
 	bool savedAsGroup = asGroup;
-	m_vftable = &g_AIFollowWaypointPathStateVTable;
+	m_vftable = __identifier("??_7AIFollowWaypointPathState@@6B@");
 	m_groupOffsetX = 0;
 	m_groupOffsetY = 0;
 	m_angle = 0;

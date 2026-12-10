@@ -64,7 +64,9 @@ public:
 		void (__cdecl *buildFieldParse)(MultiIniFieldParse &));
 };
 
-extern "C" void __cdecl QueueProductionExitUpdateFieldParse(MultiIniFieldParse &parse);
+// Retail passes the ILT thunk at 0x00010451 (?j_00010451@@YAXXZ, a gen_small
+// row), which jumps to the field-parse forwarder at 0x00124190.
+extern "C" void __cdecl __identifier("?j_00010451@@YAXXZ")(MultiIniFieldParse &parse);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/QueueProductionExitUpdate.h
 class QueueProductionExitUpdate
@@ -78,6 +80,6 @@ ModuleData *QueueProductionExitUpdate::friend_newModuleData(INI *ini)
 {
 	QueueProductionExitUpdateModuleData *data = new QueueProductionExitUpdateModuleData;
 	if (ini)
-		ini->initFromINIMultiProc(data, &QueueProductionExitUpdateFieldParse);
+		ini->initFromINIMultiProc(data, &__identifier("?j_00010451@@YAXXZ"));
 	return (ModuleData *)data;
 }

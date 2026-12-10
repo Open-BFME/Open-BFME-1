@@ -27,7 +27,9 @@ public:
 	}
 };
 
-extern "C" void *bfmeVftableBA[];
+// The constructor installs the AIFollowWaypointPathState vtable (VA 0x0109A7B0),
+// pinned as ??_7AIFollowWaypointPathState@@6B@ (symbols.csv).
+extern "C" void *__identifier("??_7AIFollowWaypointPathState@@6B@")[];
 
 class BfmeStateBA
 {
@@ -53,7 +55,7 @@ BfmeStateBA::BfmeStateBA(void *owner, char first, char second)
 {
 	bfmeBaseInitBA(owner, AsciiStringBA("AIFollowWaypointPathState"));
 
-	m_bfmeVfptrBA = bfmeVftableBA;
+	m_bfmeVfptrBA = __identifier("??_7AIFollowWaypointPathState@@6B@");
 
 	m_bfmeABA = 0;
 	m_bfmeBBA = 0;

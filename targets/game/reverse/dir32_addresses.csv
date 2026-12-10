@@ -8353,10 +8353,8 @@ name,va
 ?g_AIEnterStateVTable@@3HA,0x0109ABD0
 ?g_AIFaceStateVTable@@3HA,0x0109AD20
 ?g_AIFollowPathAsTeamStateVTable@@3HA,0x01099C08
-?g_AIFollowWaypointPathStateVTable@@3HA,0x0109A7B0
 ?g_AIIdleStateVTable@@3HA,0x010985B0
 ?g_AIMoveToStateVTable@@3HA,0x01098F08
-?g_AIPanicStateVTable@@3HA,0x0109A988
 ?g_AIPickUpCrateStateVTable@@3HA,0x010960D0
 ?g_AITNGuardAttackAggressorStateVTable@@3HA,0x0109B7A0
 ?g_AITNGuardIdleStateVTable@@3HA,0x0109B5E0
@@ -8364,7 +8362,6 @@ name,va
 ?g_AITNGuardOuterStateVTable@@3HA,0x0109B650
 ?g_AITNGuardPickUpCrateStateVTable@@3HA,0x0109B748
 ?g_AITNGuardReturnStateVTable@@3HA,0x0109B6D0
-?g_AIWanderStateVTable@@3HA,0x0109A8A8
 ?g_BFMEIndexBufferDebug@@3PAVBFMEDebugClass008FC660@@A,0x01336E5C
 ?g_BFMEIndexBufferDebug@@3PAVBFMEDebugClass008FC710@@A,0x01336E5C
 ?g_BFMEIndexBufferDebug@@3PAVBFMEDebugClass008FCF40@@A,0x01336E5C
@@ -11821,7 +11818,6 @@ _ObjectDefectionHelper_vtbl0,0x0109E574
 _ObjectDefectionHelper_vtbl0C,0x0109E4B0
 _ObjectDefectionHelper_vtbl10,0x0109E4A0
 _PartTheHeavensUpdateFieldParse,0x004248A2
-_QueueProductionExitUpdateFieldParse,0x00410451
 _RadarUpgradeFieldParse,0x00429F41
 _RadiusDecalUpdateFieldParse,0x004420F0
 _RandomSoundSelectorClientBehaviorFieldParse,0x004260F3
@@ -13519,7 +13515,6 @@ _bfmeVftableAW,0x0109B748
 _bfmeVftableAX,0x0109AE00
 _bfmeVftableAY,0x0109B650
 _bfmeVftableAZ,0x0109B7A0
-_bfmeVftableBA,0x0109A7B0
 _bfmeVftableBB,0x0109A6C0
 _bfmeVftableBG,0x01115C60
 _bfmeVftableBX,0x01073744

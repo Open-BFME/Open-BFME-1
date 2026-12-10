@@ -147,7 +147,9 @@ extern Rva008D2A80 *g_rva008D2A80;
 extern Rva00899560Pool *g_rva01337810GcRoots;
 // Retire _bfmeVftAptValue: use ??_7AptValue@@6B@
 extern "C" const void *__identifier("??_7AptValue@@6B@")[];
-extern const char vtable011360A8[];
+// VA 0x011360A8 is the Apt boolean value vtable, recorded as
+// ??_7Rva008995E0Value@@6B@ (Rva008A58C0CallStrings.cpp stores it the same way).
+extern "C" const char __identifier("??_7Rva008995E0Value@@6B@")[];
 extern void *(__cdecl *Rva008C5D70Alloc)(UnsignedInt bytes);
 
 struct Rva008CEE40Boolean
@@ -179,7 +181,7 @@ struct Rva008CEE40Boolean
 			object->m_vtable = (void *)__identifier("??_7AptValue@@6B@");
 			object->m_flags = (object->m_flags & 0xf0008005) | 0x40008005;
 			g_rva01337810GcRoots->addPooled((Rva008D2A30Node *)object);
-			object->m_vtable = (void *)vtable011360A8;
+			object->m_vtable = (void *)__identifier("??_7Rva008995E0Value@@6B@");
 			object->m_value = value;
 			return object;
 		}
