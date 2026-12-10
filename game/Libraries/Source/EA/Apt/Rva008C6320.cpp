@@ -214,6 +214,9 @@ class Rva008AE770Stack
 public:
 	Rva00899770 *createString(void *, int, BfmeStrVKI *, int, int, int);
 };
+// Nothing defines this name; its pin is the 917-byte retail body at 0x008CC940,
+// dumps as ?d_008cc940@@YAXXZ (game/gen_asm/d_008cb600.asm, matched gen-dump), so bind it there.
+#pragma comment(linker, "/alternatename:?createString@Rva008AE770Stack@@QAEPAVRva00899770@@PAXHPAVBfmeStrVKI@@HHH@Z=?d_008cc940@@YAXXZ")
 class Rva008CF740Value;
 class Rva008CF740
 {

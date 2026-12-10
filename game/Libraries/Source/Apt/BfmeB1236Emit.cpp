@@ -95,6 +95,10 @@ public:
 		int one, int another, int zero);
 };
 
+// Nothing defines this name; its pin is the 917-byte retail body at 0x008CC940,
+// dumps as ?d_008cc940@@YAXXZ (game/gen_asm/d_008cb600.asm, matched gen-dump), so bind it there.
+#pragma comment(linker, "/alternatename:?createString@Rva008AE770Stack@@QAEPAVRva00899770@@PAXHPAVBfmeStrVKI@@HHH@Z=?d_008cc940@@YAXXZ")
+
 extern Rva008AE770Stack Rva008AE770TheStack;
 
 // Opaque Apt emit keys at retail VAs 0x013384C0/0x013384C8: used only by

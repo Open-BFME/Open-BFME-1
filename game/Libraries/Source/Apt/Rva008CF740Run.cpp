@@ -156,6 +156,9 @@ class Rva8CD130Value;
 class Rva8CD130State { public: void append(void *, void *, Rva8CD130String *, Rva8CD130Value *, int, int, int); };
 class Rva00899770;
 class Rva008AE770Stack { public: Rva00899770 *createString(void *, int, BfmeStrVKI *, int, int, int); };
+// Nothing defines this name; its pin is the 917-byte retail body at 0x008CC940,
+// dumps as ?d_008cc940@@YAXXZ (game/gen_asm/d_008cb600.asm, matched gen-dump), so bind it there.
+#pragma comment(linker, "/alternatename:?createString@Rva008AE770Stack@@QAEPAVRva00899770@@PAXHPAVBfmeStrVKI@@HHH@Z=?d_008cc940@@YAXXZ")
 class Rva008CCED0BytecodeRunner { public: unsigned char *run(void *, void *, int); };
 
 class BfmeNode1220 { public: int bfmeTest1220(int *, int); };
