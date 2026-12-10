@@ -6,8 +6,9 @@
 
 // Retail string storage. These addresses contain separate NUL-terminated
 // strings, not members of the preceding vtables in the address index.
-// Match the existing declaration in GameEngine/Source/Common/BfmeConv492.cpp.
-extern "C" unsigned char bfmeTextBME[];
+// VA 0x0107301C is the one-byte empty string defined once as
+// ?g_Rva0107301CEmptyString@@3QBDB (Rva00770E70Ctor.cpp, data_rows.csv).
+extern const char g_Rva0107301CEmptyString[];
 // _g_01132DD4: 3 retail bytes including the NUL.
 extern "C" const char g_01132DD4[] = "0x";
 // _g_01134280: 2 retail bytes including the NUL.
@@ -16,7 +17,8 @@ extern "C" const char g_01134280[] = "%";
 extern "C" const char g_011343E4[] = "EAX:";
 // _g_011343DC: 6 retail bytes including the NUL.
 extern "C" const char g_011343DC[] = " EBX:";
-extern "C" const char g_011343D4[];
+// _g_011343D4: 6 retail bytes including the NUL.
+extern "C" const char g_011343D4[] = " ECX:";
 // _g_01080294: 2 retail bytes including the NUL.
 extern "C" const char g_01080294[] = "\n";
 // _g_011343CC: 5 retail bytes including the NUL.
@@ -30,7 +32,8 @@ extern "C" const char g_011343B4[] = "EIP:";
 extern "C" const char g_011343AC[] = " ESP:";
 // _g_011343A4: 6 retail bytes including the NUL.
 extern "C" const char g_011343A4[] = " EBP:";
-extern "C" const char g_0113439C[];
+// _g_0113439C: 7 retail bytes including the NUL.
+extern "C" const char g_0113439C[] = "Flags:";
 // _g_01134398: 4 retail bytes including the NUL.
 extern "C" const char g_01134398[] = "CS:";
 // _g_01134390: 5 retail bytes including the NUL.
@@ -106,7 +109,7 @@ public:
 
     Debug &operator<<(const Dec &)
     {
-        SetPrefixAndRadix((const char *)bfmeTextBME, 10);
+        SetPrefixAndRadix(g_Rva0107301CEmptyString, 10);
         return *this;
     }
 
