@@ -1,4 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
+// ??1RandomSoundSelectorMap@@QAE@XZ is pinned at 0x00035B34 (symbols.csv), the 5-byte ILT that game/gen_small/thunks_025.cpp already defines as ?j_00035b34@@YAXXZ (matched gen-thunk, route 0x00129B20 = 114 B ??1?$_Rb_tree@IU?$pair@$$CBIPAUOpen2State129B20@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUOpen2State129B20@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUOpen2State129B20@@@_STL@@@2@@_STL@@QAE@XZ); nothing defines the name. Bind the call there.
+#pragma comment(linker, "/alternatename:??1RandomSoundSelectorMap@@QAE@XZ=?j_00035b34@@YAXXZ")
+
 // Rva00608FE0Element destructor, retail 0x00608480 (130 bytes).
 // The caller at 0x006089C0 names this 0x210-byte sound-upgrade record.
 // Its member order explains the retail exception-state sequence: the map
