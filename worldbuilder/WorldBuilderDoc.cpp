@@ -9,6 +9,7 @@ class CWorldBuilderDoc
 protected:
     void OnEditLinkCenters();
     void OnTexturesizingTile4x4();
+    void OnTexturesizingTile6x6();
     void OnUpdateEditLinkCenters(CCmdUI *pCmdUI);
 };
 
@@ -23,6 +24,11 @@ void CWorldBuilderDoc::OnUpdateEditLinkCenters(CCmdUI *pCmdUI)
 }
 
 void CWorldBuilderDoc::OnTexturesizingTile4x4()
+{
+    ::AfxMessageBox("Feature not currently enabled.", MB_OK);
+}
+
+void CWorldBuilderDoc::OnTexturesizingTile6x6()
 {
     ::AfxMessageBox("Feature not currently enabled.", MB_OK);
 }
