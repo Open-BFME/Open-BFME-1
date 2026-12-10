@@ -25,12 +25,31 @@
 
 class StateMachine;
 
-class AIInternalMoveToState
+// The same base chain as AIMoveAndTightenStateCtorThunk.cpp and
+// AIMoveAndTightenStateDeletingDestructor.cpp (both linked at the 2026-12-09
+// census): State and AIInternalMoveToState carry the virtual destructors, so
+// this unit emits their ??_7AIMoveAndTightenState@@6B@, ??_G and implicit ??1
+// copies instead of a table built on an invented anchor slot.
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/StateMachine.h
+class State
+{
+public:
+	State(StateMachine *machine, AsciiString name);
+
+	virtual ~State();
+
+private:
+	unsigned char m_head[0x20];
+};
+
+class AIInternalMoveToState : public State
 {
 public:
 	AIInternalMoveToState( StateMachine *machine, AsciiString name );
+	virtual ~AIInternalMoveToState();
 
-	virtual void stateBaseAnchor() {}
+private:
+	unsigned char m_body[0x2C];
 };
 
 class AIMoveAndTightenState : public AIInternalMoveToState
@@ -38,9 +57,8 @@ class AIMoveAndTightenState : public AIInternalMoveToState
 public:
 	AIMoveAndTightenState(StateMachine *machine, const char *name);
 
-	char m_bfmePadBC[0x4c];
-	volatile int m_bfmeCountBC;
-	volatile char m_bfmeFlagBC;
+	volatile int m_bfmeCountBC;		// +0x50
+	volatile char m_bfmeFlagBC;		// +0x54
 };
 
 AIMoveAndTightenState::AIMoveAndTightenState(StateMachine *machine, const char *name)
