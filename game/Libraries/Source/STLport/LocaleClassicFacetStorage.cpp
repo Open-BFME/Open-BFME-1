@@ -185,6 +185,10 @@ public:
 // Matched data owner: ?g_classic0130B7A8@@3V?$num_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@A at VA 0x0130B7A8.
 _STL::num_get<unsigned short, _STL::istreambuf_iterator<unsigned short, _STL::char_traits<unsigned short> > > g_classic0130B7A8;
 
+// 0x0130B2B8 (.bss, 0x10 bytes up to g_classic0130B2C8)
+// Matched data owner: ?g_classic0130B2B8@@3V?$num_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@A at VA 0x0130B2B8.
+_STL::num_get<char, _STL::istreambuf_iterator<char, _STL::char_traits<char> > > g_classic0130B2B8;
+
 namespace _STL {
 template <class _C> class char_traits;
 template <class _C, class _Traits> class ostreambuf_iterator;
