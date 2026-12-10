@@ -105,6 +105,10 @@ public:
 // Matched data owner: ?g_classic0130B270@@3V?$numpunct@D@_STL@@A at VA 0x0130B270.
 _STL::numpunct<char> g_classic0130B270;
 
+// 0x0130B560 (.bss, 0x10 bytes up to g_classic0130B570)
+// Matched data owner: ?g_classic0130B560@@3V?$numpunct@G@_STL@@A at VA 0x0130B560.
+_STL::numpunct<unsigned short> g_classic0130B560;
+
 namespace _STL {
 template <class _C> class ctype
 {
