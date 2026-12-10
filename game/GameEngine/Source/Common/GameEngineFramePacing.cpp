@@ -58,8 +58,11 @@ public:
 };
 
 extern NetworkInterface *TheNetwork;
-extern float g_012A72A4;
-#define LogicTimeScale g_012A72A4
+// LogicTimeScale is the retail float at 0x012A72A4; it is spelled with its
+// address (dir32 baseline row `?g_012A72A4@@3MA`) because no ledger identity
+// owns the datum yet.
+extern float g_Va012A72A4;
+#define LogicTimeScale g_Va012A72A4
 #define One 1.0f
 
 class BfmeGameLogicPause
