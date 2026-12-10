@@ -13,6 +13,18 @@ public:
 	int *c;
 };
 
+// The four converter stand-ins this lift calls, each pinned to a body that is
+// already matched under its own name:
+//   0x00037C54 ?j_00037c54@@YAXXZ                      (gen_small/thunks_026.cpp)
+//   0x0082E540 ?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z
+//                                                      (WWLib/STL_new_alloc_allocateThunk.cpp)
+//   0x00030940 ?j_00030940@@YAXXZ                      (gen_small/thunks_023.cpp)
+//   0x00028006 ?j_00028006@@YAXXZ                      (gen_small/thunks_019.cpp)
+#pragma comment(linker, "/alternatename:?bfmeBigAllocPR@@YAPAXI@Z=?j_00037c54@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeNodeAllocV46@@YAPAXI@Z=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")
+#pragma comment(linker, "/alternatename:?bfmeAllocQL@@YAPAXHPAX@Z=?j_00030940@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFreeV47@BfmeVecV47@@QAEXXZ=?j_00028006@@YAXXZ")
+
 void __stdcall bfmeAssignRangeV47(int *first, int *last, int extra, unsigned n, char ch)
 {
 	char pad[128];
