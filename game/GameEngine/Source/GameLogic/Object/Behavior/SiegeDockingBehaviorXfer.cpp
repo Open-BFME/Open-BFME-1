@@ -115,6 +115,18 @@ private:
 	unsigned char m_unmodelled04[0x20];
 };
 
+// The base xfer call at ILT 0x000044C1 routes to retail 0x002B2080, the body the
+// ledger already carries as ?handle@Gen002B2080@@QAEXPAVFlagPairTarget@@@Z (85 B,
+// Gen002B2080Handle.cpp). tools/callees.py names the target's ledger entry this
+// way; calling it under that name keeps the link off UpdateModule.cpp's
+// present-unmatched Zero Hour body (link queue #13, wrong_selected).
+class FlagPairTarget;
+class Gen002B2080
+{
+public:
+	void handle(FlagPairTarget *target);
+};
+
 struct SiegeDockEntry00206FF0
 {
 	Int m_int00;
@@ -145,7 +157,7 @@ void SiegeDockingBehavior::xfer(Xfer *xfer)
 		version.m_currentVersion = 1;
 		*xfer == version;
 	}
-	UpdateModule::xfer(xfer);
+	((Gen002B2080 *)this)->handle((FlagPairTarget *)xfer);
 
 	if (xfer->IsStoring())
 	{

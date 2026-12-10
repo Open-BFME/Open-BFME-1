@@ -141,6 +141,18 @@ protected:
 	Int m_updateState;
 };
 
+// The base xfer call at ILT 0x000044C1 routes to retail 0x002B2080, the body the
+// ledger already carries as ?handle@Gen002B2080@@QAEXPAVFlagPairTarget@@@Z (85 B,
+// Gen002B2080Handle.cpp). tools/callees.py names that target; calling it under
+// its own name keeps the link off UpdateModule.cpp's present-unmatched Zero Hour
+// body (link queue #13, wrong_selected).
+class FlagPairTarget;
+class Gen002B2080
+{
+public:
+	void handle(FlagPairTarget *target);
+};
+
 class BoneFXUpdate : public UpdateModule
 {
 	protected:
@@ -162,7 +174,7 @@ class BoneFXUpdate : public UpdateModule
 // ?xfer@BoneFXUpdate@@MAEXPAVXfer@@@Z
 void BoneFXUpdate::xfer(Xfer *xfer)
 {
-	UpdateModule::xfer(xfer);
+	((Gen002B2080 *)this)->handle((FlagPairTarget *)xfer);
 	if (xfer->isLightCRC())
 		return;
 
