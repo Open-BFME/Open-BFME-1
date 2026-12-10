@@ -17,7 +17,10 @@ class INI { public: const char *getNextToken(const char *seps=0); };
 class NameKeyGenerator { public: NameKeyType nameToKey(const char *); };
 extern NameKeyGenerator *TheNameKeyGenerator;
 class Rva000BD260 { public: static void parseIndexListVector(INI *,void *,void *,const void *); };
-extern const char *const Names00377AF0[];
+// dir32,0x012B4180: the name list both parseIndexListVector calls pass sits at
+// retail 0x012B4180; the old spelling encoded the parser own 0x00377AF0
+// instead, and no unit defines the array, so it keeps the address as its name.
+extern const char *const g_Va012B4180[];
 // Enumeration identity is unproved; the callback writes 32-bit table indices.
 enum Index00377AF0 { Index00377AF0_Unknown = -1 };
 typedef _STL::vector<Index00377AF0> IndexList00377AF0;
@@ -29,10 +32,10 @@ void __cdecl parseNamedIndexLists00377AF0(INI *ini, void *, void *store, const v
     IndexMap00377AF0 *map=(IndexMap00377AF0 *)store;
     IndexMap00377AF0::iterator it=map->find(key);
     if (it != map->end()) {
-        Rva000BD260::parseIndexListVector(ini,0,&it->second,Names00377AF0);
+        Rva000BD260::parseIndexListVector(ini,0,&it->second,g_Va012B4180);
     } else {
         IndexList00377AF0 values;
-        Rva000BD260::parseIndexListVector(ini,0,&values,Names00377AF0);
+        Rva000BD260::parseIndexListVector(ini,0,&values,g_Va012B4180);
         map->insert(_STL::make_pair(key,values));
     }
 }
