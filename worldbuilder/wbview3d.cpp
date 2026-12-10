@@ -68,6 +68,7 @@ protected:
     void OnViewShowimpassableareas();
     void OnUpdateViewShowimpassableareas(CCmdUI *pCmdUI);
     void OnViewShowMapBoundaries();
+    void OnViewShowAmbientSounds();
     void OnUpdateViewShowentire3dmap(CCmdUI *pCmdUI);
     void OnUpdateViewShowtopdownview(CCmdUI *pCmdUI);
     void OnUpdateViewShowshadows(CCmdUI *pCmdUI);
@@ -256,4 +257,12 @@ void WbView3d::OnViewShowMapBoundaries()
     ::AfxGetApp()->WriteProfileInt("MainFrame", "ShowMapBoundaries",
                                    m_showMapBoundaries ? 1 : 0);
     Rva100C89C = m_showMapBoundaries;
+}
+
+void WbView3d::OnViewShowAmbientSounds()
+{
+    m_showAmbientSounds = !m_showAmbientSounds;
+    ::AfxGetApp()->WriteProfileInt("MainFrame", "ShowAmbientSounds",
+                                   m_showAmbientSounds ? 1 : 0);
+    Rva100C89D = m_showAmbientSounds;
 }
