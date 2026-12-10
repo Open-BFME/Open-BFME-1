@@ -1,6 +1,8 @@
 // cl: /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common
 #include "coord3d.h"
 
+#include <float.h>
+
 // The WorldBuilder editor links the engine statically and its Coord3D setters
 // keep the float-literal shape: retail stores the constants with the x87
 // immediate loads fld1/fldz (0x00019803 SetXAxis, 0x0001986C SetZero), while the
@@ -23,5 +25,16 @@ Coord3D &Coord3D::SetZero()
     z = 0.0f;
     y = 0.0f;
     x = 0.0f;
+    return *this;
+}
+
+// Retail loads the shared +-FLT_MAX pool entry once and stores it to z, y and
+// x (0x00019842 SetMinVect, 0x00019857 SetMaxVect); the data rows in
+// targets/worldbuilder/reverse/data.csv carry those two .rdata dwords.
+Coord3D &Coord3D::SetMinVect()
+{
+    z = -FLT_MAX;
+    y = -FLT_MAX;
+    x = -FLT_MAX;
     return *this;
 }
