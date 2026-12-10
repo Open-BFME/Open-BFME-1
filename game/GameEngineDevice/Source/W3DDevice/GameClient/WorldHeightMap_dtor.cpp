@@ -102,10 +102,12 @@ public:
 // The destructor address passed to __ehvec_dtor is the retail helper
 // ?j_00041b32@@YAXXZ (ILT 0x00041B32 -> 0x00749770).  Its element identity is
 // not otherwise named here; the 0x28 stride and two 0x200 counts are witnessed.
-class Rva0074DE60TextureSlot
+// The opaque view reuses the name dir32_addresses.csv records for VA
+// 0x00441B32, as WorldHeightMap_stream_ctor.cpp and WorldHeightMap_ctor_Thunk.cpp do.
+class Rva0074E990TextureSlot
 {
 public:
-	~Rva0074DE60TextureSlot(void);
+	~Rva0074E990TextureSlot(void);
 
 private:
 	char m_body[0x28];
@@ -154,9 +156,9 @@ private:
 	Rva0074DE60Vector<Rva0074DE60Element16> m_vectorA4;      // +0x80A4
 	Rva0074DE60Vector<Rva0074DE60Element36> m_vectorB0;      // +0x80B0
 	char m_gap80bc[4];                                       // +0x80BC
-	Rva0074DE60TextureSlot m_textureSlotsA[0x200];           // +0x80C0
+	Rva0074E990TextureSlot m_textureSlotsA[0x200];           // +0x80C0
 	char m_gapD0c0[4];                                       // +0xD0C0
-	Rva0074DE60TextureSlot m_textureSlotsB[0x200];           // +0xD0C4
+	Rva0074E990TextureSlot m_textureSlotsB[0x200];           // +0xD0C4
 	Rva0074DE60TextureRef m_texture0;                        // +0x120C4
 	int m_terrainTexHeight;                                  // +0x120C8
 	Rva0074DE60TextureRef m_texture1;                        // +0x120CC
