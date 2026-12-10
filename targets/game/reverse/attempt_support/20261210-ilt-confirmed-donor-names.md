@@ -109,3 +109,39 @@ for row in E.open_dumps():
 | 0x00785300 | 1264 | 4 | `?render@AptShapeContainer@@QAEXXZ` | 1471 | stub | AptShapeContainer::render |
 | 0x007B23F0 | 4823 | 44 | `?queueDualDecal@W3DProjectedShadowManager@@QAEXPAVW3DDualProjectedShadow@@@Z` | 4737 | printed |  |
 | 0x007BF3C0 | 824 | 6 | `?updateVolumes@W3DVolumetricShadow@@IAEXM@Z` | 736 | stub | W3DVolumetricShadow::updateVolumes |
+
+## Addendum: neighbour-class scan (same day)
+
+The scan above only reaches dumps with an `ea_evidence.csv` file. A second
+pass took, for every open dump that is an ILT target, the classes of the
+real-tier names among its ten ledger neighbours on each side (gen rows
+skipped), and checked every real-tier donor marker of those classes whose
+size is within 0.6-1.7x. It keeps rows with exactly one confirmation and
+prints the number of names tested; `E` = tested x `Oracle.p_target(rva)`,
+the expected count of chance confirmations for that row. It found the
+rows above again plus these twelve:
+
+| RVA | B | attempts | ILT-confirmed decorated name | donor B | donor body | tested | E | what it changes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0x00216690 | 139 | 10 | `?shouldFireWeapon@FireWeaponCollide@@MAE_NXZ` | 94 | printed | 3 | 0.003 | the attempts' public spelling `UAE_NXZ` is CONTRADICTED; the method is protected |
+| 0x003FC380 | 430 | 15 | `?ClassifyWallCells@PathfindLayer@@QAEXXZ` | 371 | stub | 3 | 0.001 | replaces the invented `bfmeNotifyPlain@PathfindLayer@@AAEXXZ` (CONTRADICTED; pinned at ILT 0x0003A03F with a `BFMEPathfindLayerFields` alias); the donor's `PathfindLayer::setDestroyed` (pathfinder_layer.cpp) calls `ClassifyWallCells()` when no bridge is attached, the call BFME 1's `setDestroyed` (0x003FCEC0) makes through that ILT |
+| 0x0022AC00 | 808 | 5 | `?onRemoving@RiderChangeContain@@UAEXPAVObject@@@Z` | 599 | stub | 2 | 0.002 | the ledger gives this name to the `__emit` row at 0x004A747F, already `identity-suspect` (interior block of 0x004A6E20, ret 12); the real body is here |
+| 0x00702920 | 1057 | 25 | `?drawProps@W3DPropBuffer@@QAEXAAVRenderInfoClass@@@Z` | 976 | stub | 3 | 0.001 | the attempts found no caller, slot or literal for drawProps; the ILT window supplies it |
+| 0x001FB5D0 | 652 | 11 | `??0FireWeaponWhenDamagedBehavior@@QAE@PAVThing@@PBVModuleData@@@Z` | 586 | printed | 1 | 0.001 | the ledger's `??0MobMemberSlavedUpdate@@...` lift name is CONTRADICTED (agrees with the 2026-11-29 handoff) |
+| 0x00440B40 | 1091 | 8 | `?init@InGameUI@@UAEXXZ` | 888 | stub | 8 | 0.005 | the ledger's `?createReplayControl@InGameUI@@IAEXXZ` lift name is CONTRADICTED (agrees with the vtable-slot verdicts) |
+| 0x0040F260 | 508 | 14 | `??0Display@@QAE@XZ` | 509 | stub | 2 | 0.001 | agrees with the attempts |
+| 0x004A9300 | 634 | 87 | `?populateMultiSelect@ControlBar@@IAEXXZ` | 439 | stub | 18 | 0.025 | agrees with the attempts |
+| 0x00732130 | 672 | 6 | `?addFactionBib@W3DTerrainVisual@@UAEXPAVObject@@_NM@Z` | 717 | stub | 15 | 0.005 | agrees with the attempts |
+| 0x0022A860 | 739 | 15 | `?onContaining@RiderChangeContain@@UAEXPAVObject@@_N@Z` | 507 | stub | 2 | 0.003 | agrees with the attempts |
+| 0x002A5500 | 858 | 11 | `?update@SlavedUpdate@@UAE?AW4UpdateSleepTime@@XZ` | 1395 | stub | 5 | 0.001 | agrees with the ledger lift row |
+| 0x00715DC0 | 1391 | 5 | `?Visibility_Check@RTS3DScene@@UAEXPAVCameraClass@@@Z` | 961 | stub | 4 | 0.002 | agrees with the attempts |
+
+Landing under a corrected name still needs the old pins or rows retired
+through their tools first (`ilt_repair.py`, `name_lane.py`, or the
+maintainers), as for 0x00741360.
+
+0x00240B10 (`removeMemberFromHorde`, first table): a real
+multiple-inheritance model (primary at +0x00, contain base at +0x20,
+`HordeContainInterface` at +0xE4, the body a genuine secondary-base
+override) compiles with ESI = complete+0xE4 as retail does but still
+hoists `lea edi,[esi-0xe4]` out of the slot-34 loop; see re_attempts.log.
