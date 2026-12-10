@@ -32,3 +32,19 @@ public:
 
 // Matched data owner: ?g_classic0130B550@@3V?$codecvt@GDH@_STL@@A at VA 0x0130B550.
 _STL::codecvt<unsigned short, char, int> g_classic0130B550;
+
+// Extent: g_classic0130B538 is the wide classic ctype/char_traits channel pair
+// (BfmeChannelPair847F90) the builder constructs at line 171, and the codecvt
+// buffer above begins exactly 0x18 bytes later, so 0x18 is the whole
+// allocation -- the same 0x18 extent the 0x0130B538 row of the earlier
+// storage note already records. BfmeChannelPair847F90 is not a template, so a
+// plain class shadow reproduces the `VBfmeChannelPair847F90@@` decoration the
+// builder's extern emits.
+class BfmeChannelPair847F90
+{
+public:
+	char m_bfmeStorage[0x18];
+};
+
+// Matched data owner: ?g_classic0130B538@@3VBfmeChannelPair847F90@@A at VA 0x0130B538.
+BfmeChannelPair847F90 g_classic0130B538;
