@@ -75,3 +75,12 @@ public:
 };
 // Matched data owner: ?g_classic0130BA28@@3VBfmeChannelPair847EF0@@A at VA 0x0130BA28.
 BfmeChannelPair847EF0 g_classic0130BA28;
+
+// 0x0130B290 (.bss, 0x10 bytes up to g_classic0130B2A0)
+class BfmeE1124
+{
+public:
+	char m_bfmeStorage[0x10];
+};
+// Matched data owner: ?g_classic0130B290@@3VBfmeE1124@@A at VA 0x0130B290.
+BfmeE1124 g_classic0130B290;
