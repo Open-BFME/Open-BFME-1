@@ -155,3 +155,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?GetZVector@Matrix4D@@QBEAAVCoord3D@@AAV2@@Z,0x0001A32D,24,matched,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?GetTranslationVector@Matrix4D@@QBEAAVCoord3D@@AAV2@@Z,0x0001A34B,24,matched,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?Transpose@Matrix4D@@QAEAAV1@XZ,0x000199EF,111,matched,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,engine-size,export,deepseek-v4-1-flash-1017
+?RotateCoord@Matrix4D@@QAEAAVCoord3D@@ABV2@AAV2@@Z,0x00019F8C,85,matched,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,engine-size,export,deepseek-v4-1-flash-1017
