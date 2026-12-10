@@ -150,3 +150,16 @@ public:
 // 0x0130B2C8 (.bss, 0x10 bytes up to g_classic0130B2D8)
 // Matched data owner: ?g_classic0130B2C8@@3V?$num_put@GV?$ostreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@A at VA 0x0130B2C8.
 _STL::num_put<unsigned short, _STL::ostreambuf_iterator<unsigned short, _STL::char_traits<unsigned short> > > g_classic0130B2C8;
+
+namespace _STL {
+template <class _C> class char_traits;
+template <class _C, class _Traits> class istreambuf_iterator;
+template <class _C, class _In> class money_get
+{
+public:
+	char m_bfmeStorage[0x10];
+};
+}
+// 0x0130B2D8 (.bss, 0x10 bytes up to g_classic0130B2E8)
+// Matched data owner: ?g_classic0130B2D8@@3V?$money_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@A at VA 0x0130B2D8.
+_STL::money_get<unsigned short, _STL::istreambuf_iterator<unsigned short, _STL::char_traits<unsigned short> > > g_classic0130B2D8;
