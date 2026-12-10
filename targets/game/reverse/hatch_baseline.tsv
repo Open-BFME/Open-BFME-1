@@ -2110,7 +2110,6 @@ emit	game/GameEngine/Source/GameLogic/Object/SpecialPower/CashHackSpecialPower_d
 emit	game/GameEngine/Source/GameLogic/Object/SpecialPower/DarknessSpecialPowerModuleDataDestructorThunk.cpp	*	426
 emit	game/GameEngine/Source/GameLogic/Object/SpecialPower/DefectorSpecialPowerModuleData_dtor.cpp	*	263
 emit	game/GameEngine/Source/GameLogic/Object/SpecialPower/StopSpecialPowerModuleDataDestructorThunk.cpp	*	426
-emit	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AnimalAIUpdateDestructorThunk.cpp	*	843
 emit	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WorkerAIUpdate_getModuleNameKey_Thunk.cpp	*	155
 emit	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/findObjectToRepair_Thunk.cpp	*	505
 emit	game/GameEngine/Source/GameLogic/Object/Update/FlammableUpdateTryToIgniteThunk.cpp	*	961

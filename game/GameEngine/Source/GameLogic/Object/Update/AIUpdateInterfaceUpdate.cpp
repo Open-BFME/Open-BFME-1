@@ -1,5 +1,3 @@
-// ?update@AIUpdateInterface@@UAE?AW4UpdateSleepTime@@XZ
-// partial score=0.0 date=2026-11-12
 // cl: /DNDEBUG /MD /EHsc
 // AIUpdateInterface::update, retail 0x0027E5A0 (843 bytes).
 //
@@ -20,6 +18,14 @@
 // the stored command is flagged by a bool at +0x31C, no lone-unit or
 // script-tracker/team tail. Offsets below are read from the retail body;
 // member names past the ledger's callees are structural.
+//
+// x87 compare: retail evaluates the planar-distance estimate first and the
+// doubled bounding radius after it, then `fcompp` / `test ah,0x41` with no
+// fxch. That needs the estimate as an unnamed left operand
+// (`estimate < radius * 2`) and the radius read through a const-reference
+// getter, so the read is not snapshotted before the call. The offset local
+// sits in its own block, which gives the entry status mask its own frame
+// slot and lets the end mask share the offset's slot, as retail does.
 #include <string.h>
 #include "../../command_source_type.h"
 
@@ -38,6 +44,7 @@ enum UpdateSleepTime
 // ?GetLengthEstimate2D@Coord3D@@QBEMXZ (0x000C3D10) in WWMath/coord3d.cpp.
 // Retail registers no unwind state for the geometry copy live across the
 // planar-offset call and this estimate: both are declared non-throwing.
+// class-gate: allow Coord3D the body calls the matched member GetLengthEstimate2D (0x000C3D10) declared throw() (load-bearing: removing it adds two EH state stores); the canonical Lib header is a member-less POD
 struct Coord3D
 {
 	Real x, y, z;
@@ -163,7 +170,7 @@ class GeometryInfo
 public:
 	GeometryInfo( const GeometryInfo &that );
 	virtual ~GeometryInfo();
-	Real getBoundingCircleRadius() const { return m_boundingCircleRadius; }
+	const Real &getBoundingCircleRadius() const { return m_boundingCircleRadius; }
 
 	Bool m_isSmall;
 	char m_unmodelled_005[0x10 - 0x05];
@@ -386,9 +393,10 @@ UpdateSleepTime AIUpdateInterface::update()
 			if ( victim == 0 )
 			{
 				GeometryInfo geom( source->getGeometryInfo() );
+				{
 				Coord3D offset = source->rva001E3E40( getObject() );
-				Real dist = offset.GetLengthEstimate2D();
-				inRange = geom.getBoundingCircleRadius() * 2.0f > dist;
+				inRange = offset.GetLengthEstimate2D() < geom.getBoundingCircleRadius() * 2.0f;
+				}
 			}
 			else if ( source->crushPolicy( victim, TEST_CRUSH_OR_SQUISH ) )
 			{

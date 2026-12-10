@@ -1,5 +1,35 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## x87 `fcompp` with no `fxch`: unnamed call result on the left, const-reference getter on the right (2026-12-10)
+
+`AIUpdateInterface::update` (0x0027E5A0, 843 B, `/DNDEBUG /MD /EHsc`)
+compares a planar distance estimate (a `throw()` call returning float) with a
+doubled bounding radius read from a local `GeometryInfo` copy. Retail emits
+`call est; fld [geom+0x10]; fadd st0,st0; fcompp; fnstsw ax; test ah,0x41`.
+Measured forms:
+
+- `Real d = est(); in = r * 2.0f > d;` (and 24 other named-`d` spellings, an
+  inline helper whose parameter receives the call):
+  `fcomp st(1)` ... `fstp st(0)`, +2 B.
+- `in = d < r * 2.0f;` with `d` named: `fxch st(1); fcompp; test ah,5; jp`.
+- `in = r * 2.0f > est();`: the radius sum is spilled across the call.
+- `in = est() < r * 2.0f;` with a by-value getter: the compare is right
+  (`fcompp`, `test ah,0x41`), but the radius is copied through EDX to a
+  frame slot *before* the call, because the copy's address escaped into its
+  copy constructor.
+- The same with `const Real &getBoundingCircleRadius() const`: retail's
+  sequence, with no snapshot. The read happens through the reference after
+  the call.
+
+The residue that remained was the frame slots of two `BitFlags<86>`
+temporaries (entry and end `setStatus` masks): retail lets the end mask share
+the named `Coord3D offset` local's slot. Putting `offset` and the compare in
+their own `{ }` block inside the branch gave EXACT. Named masks, block-scoped
+masks, `const Coord3D &offset`, and an inline mask helper were all inert.
+These are measured effects. The causes (load scheduling around escaped
+locals, and the slot packer's ordering of scopes) are hypotheses. Source:
+`game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterfaceUpdate.cpp`.
+
 ## Keep an out-of-line STLport member's template visible: retail caches the local list header across it (2026-12-10)
 
 `HordeGarrisonContain::Rva00249820` (0x00249820, 409 B, `/DNDEBUG /MD /EHsc
