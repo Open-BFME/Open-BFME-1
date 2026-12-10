@@ -15,7 +15,7 @@ extern RvaTriple bfmeRva012B5134Source;
 extern RvaTriple bfmeFirstCopyRva012B5140;
 extern RvaTriple bfmeRva012B5128SecondCopy;
 extern RvaTriple bfmeRva012B518CSource;
-extern RvaTriple bfmeRva012B5198FirstCopy;
+extern RvaTriple bfmeFirstCopyRva012B5198;
 extern RvaTriple bfmeRva012B5180SecondCopy;
 
 void bfmeRva00C6B500CopyTripleTwice()
@@ -62,9 +62,9 @@ void bfmeRva00C6B5F0CopyTripleTwice()
     unsigned first = bfmeRva012B518CSource.first;
     unsigned second = bfmeRva012B518CSource.second;
     unsigned third = bfmeRva012B518CSource.third;
-    bfmeRva012B5198FirstCopy.first = first;
-    bfmeRva012B5198FirstCopy.second = second;
-    bfmeRva012B5198FirstCopy.third = third;
+    bfmeFirstCopyRva012B5198.first = first;
+    bfmeFirstCopyRva012B5198.second = second;
+    bfmeFirstCopyRva012B5198.third = third;
     bfmeRva012B5180SecondCopy.first = first;
     bfmeRva012B5180SecondCopy.second = second;
     bfmeRva012B5180SecondCopy.third = third;
