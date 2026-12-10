@@ -100,3 +100,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnUpdatePickWaypoints@WbView@@IAEXPAVCCmdUI@@@Z,0x000D096A,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdatePickWaypoints,deepseek-v4-1-flash-1017
 ?OnUpdatePickRoads@WbView@@IAEXPAVCCmdUI@@@Z,0x000D099F,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdatePickRoads,deepseek-v4-1-flash-1017
 ?OnUpdatePickSounds@WbView@@IAEXPAVCCmdUI@@@Z,0x000D09D4,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdatePickSounds,deepseek-v4-1-flash-1017
+??4ICoord2D@@QAEAAU0@ABUICoord2DBase@@@Z,0x0001AA9A,19,matched,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,engine-size,export,deepseek-v4-1-flash
