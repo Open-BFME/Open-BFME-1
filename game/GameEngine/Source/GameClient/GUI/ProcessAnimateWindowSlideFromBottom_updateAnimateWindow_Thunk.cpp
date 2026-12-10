@@ -74,7 +74,23 @@ private:
 	Bool m_isFinished;
 };
 
-class ProcessAnimateWindowSlideFromBottom
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ProcessAnimateWindow.h
+// The Zero Hour base as ProcessAnimateWindow.cpp sees it: its inline
+// setMaxDuration is the sixth slot of every processor's vftable.
+class ProcessAnimateWindow
+{
+public:
+	ProcessAnimateWindow( void ){};
+	virtual ~ProcessAnimateWindow( void ){};
+
+	virtual void initAnimateWindow( AnimateWindow *animWin ) = 0;
+	virtual void initReverseAnimateWindow( AnimateWindow *animWin, UnsignedInt maxDelay = 0 ) = 0;
+	virtual Bool updateAnimateWindow( AnimateWindow *animWin ) = 0;
+	virtual Bool reverseAnimateWindow( AnimateWindow *animWin ) = 0;
+	virtual void setMaxDuration(UnsignedInt maxDuration) { }
+};
+
+class ProcessAnimateWindowSlideFromBottom : public ProcessAnimateWindow
 {
 public:
 	virtual ~ProcessAnimateWindowSlideFromBottom();
