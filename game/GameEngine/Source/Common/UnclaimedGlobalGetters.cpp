@@ -22,8 +22,7 @@
 class AptValue;
 extern AptValue *g_bfmeFallbackDB;
 
-// 0x0134050C and 0x012D6DB4/0x012D6DB8 still have no free spelling anything
-// defines, and all three ARE DX8Wrapper statics:
+// 0x0134050C and 0x012D6DB4/0x012D6DB8 are DX8Wrapper statics:
 //
 //   0x01340500 ZFar           0x012D6DB0 CurRenderDevice
 //   0x0134050C <bool>        0x012D6DB4 ResolutionWidth  (640 in retail .data)
@@ -38,15 +37,15 @@ extern AptValue *g_bfmeFallbackDB;
 // to ZFar (IsInitted +0x88 / IsWindowed +0x89 / DisplayFormat +0x8C / ... /
 // D3DInterface +0xAC against retail's +0xD/+0xD/+0x10/.../+0x30, a constant
 // +0x7C shift), which fixes the unnamed bool at 0x0134050C as
-// DX8Wrapper::IsInitted.  All four are PROTECTED static members, though, and
-// MSVC encodes access in the mangling: the defining spellings are
-// ?ResolutionWidth@DX8Wrapper@@1HA and friends, and no spelling a free
-// function may write produces them.  Referencing them here is impossible, not
-// merely unproven -- a `friend` or a derived view would be invented, and
-// `#define protected public` would renumber the access digit in the symbol.
-extern bool g_0134050C;
-extern int g_Va012D6DB4;
-extern int g_Va012D6DB8;
+// DX8Wrapper::IsInitted; the matched DX8Wrapper::Init, Reset_Device and
+// Shutdown (dxwrapper.cpp) read it there.  All three are PROTECTED static
+// members whose defining spellings carry the access digit
+// (?IsInitted@DX8Wrapper@@1_NA, ?ResolutionWidth@DX8Wrapper@@1HA, ...), so the
+// getters reach them through __identifier, as the IsWindowed getters below do;
+// the loads are plain `mov eax,[...]` / `mov al,[...]`.
+extern "C" bool __identifier("?IsInitted@DX8Wrapper@@1_NA");
+extern "C" int __identifier("?ResolutionWidth@DX8Wrapper@@1HA");
+extern "C" int __identifier("?ResolutionHeight@DX8Wrapper@@1HA");
 
 // 0x0130CE50 is INI's registration head: ini.cpp defines it as
 // `BlockParse *theBlockParseList`, proves 0x0130CE50 is that head in its own
@@ -56,12 +55,12 @@ extern int g_Va012D6DB8;
 struct BlockParse;
 extern BlockParse *theBlockParseList;
 
-int Rva008FD5F0Global() { return g_Va012D6DB4; }
-int Rva008FD600Global() { return g_Va012D6DB8; }
+int Rva008FD5F0Global() { return __identifier("?ResolutionWidth@DX8Wrapper@@1HA"); }
+int Rva008FD600Global() { return __identifier("?ResolutionHeight@DX8Wrapper@@1HA"); }
 void *Rva008A4B00Global() { return g_bfmeFallbackDB; }
 void *Rva008A4B10Global() { return g_bfmeFallbackDB; }
 void *Rva00850720Global() { return theBlockParseList; }
-bool Rva0090C7F0Global() { return g_0134050C; }
+bool Rva0090C7F0Global() { return __identifier("?IsInitted@DX8Wrapper@@1_NA"); }
 
 // 0x0134050D is DX8Wrapper::IsWindowed, a protected static (data_rows.csv
 // ?IsWindowed@DX8Wrapper@@1_NA, defined in dxwrapper.cpp).  The free functions
