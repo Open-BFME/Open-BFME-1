@@ -251,3 +251,73 @@ _STL::time_put<unsigned short, _STL::ostreambuf_iterator<unsigned short, _STL::c
 // 0x0130BA50 (.bss, 0x228 bytes up to g_classic0130BC78)
 // Matched data owner: ?g_classic0130BA50@@3V?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@A at VA 0x0130BA50.
 _STL::time_get<char, _STL::istreambuf_iterator<char, _STL::char_traits<char> > > g_classic0130BA50;
+
+// 0x012C7388 (.data, 0xA0 bytes up to the int table at 0x012C7428): the classic
+// locale's facet pointer array. The builder
+// (game/Libraries/Source/WWVegas/WWLib/stlport_classic_locale_impl.cpp:151)
+// declares it `extern _STL::locale::facet *g_classicFacets012C7388[]` and hands
+// it to the classic _Locale_impl at line 160 (classic->m_facets = ...); MSVC
+// decorates an array datum as a pointer to its element, so the row's
+// ?g_classicFacets012C7388@@3PAPAVfacet@locale@_STL@@A is exactly this
+// definition.
+//
+// Extent and content are retail's: 40 dwords, each either NULL or the address of
+// one of the matched classic facet storages above, and retail's 13 NULL slots
+// land in the same positions. The next object (an int table whose first entry is
+// 39) begins at 0x012C7428, so 0xA0 is the whole allocation with no gap. The
+// facet storages are unrelated shadow types, so each non-null slot takes its
+// retail address through a pointer cast.
+namespace _STL {
+namespace locale
+{
+class facet
+{
+public:
+	char m_bfmeStorage[4];
+};
+}
+}
+
+// Matched data owner: ?g_classicFacets012C7388@@3PAPAVfacet@locale@_STL@@A at VA 0x012C7388.
+_STL::locale::facet *g_classicFacets012C7388[40] = {
+	0,
+	(_STL::locale::facet *)&g_classic0130BC90,
+	(_STL::locale::facet *)&g_classic0130BC78,
+	(_STL::locale::facet *)&g_classic0130B7E0,
+	(_STL::locale::facet *)&g_classic0130BA28,
+	(_STL::locale::facet *)&g_classic0130B538,
+	(_STL::locale::facet *)&g_classic0130B270,
+	(_STL::locale::facet *)&g_classic0130B290,
+	(_STL::locale::facet *)&g_classic0130BA18,
+	0,
+	(_STL::locale::facet *)&g_classic0130BA40,
+	0,
+	(_STL::locale::facet *)&g_classic0130B2B8,
+	0,
+	(_STL::locale::facet *)&g_classic0130B2E8,
+	0,
+	(_STL::locale::facet *)&g_classic0130BA50,
+	0,
+	(_STL::locale::facet *)&g_classic0130B570,
+	0,
+	(_STL::locale::facet *)&g_classic0130B798,
+	(_STL::locale::facet *)&g_classic0130B280,
+	(_STL::locale::facet *)&g_classic0130B550,
+	(_STL::locale::facet *)&g_classic0130B2F8,
+	(_STL::locale::facet *)&g_classic0130B7C8,
+	(_STL::locale::facet *)&g_classic0130B560,
+	(_STL::locale::facet *)&g_classic0130B260,
+	(_STL::locale::facet *)&g_classic0130B2D8,
+	0,
+	(_STL::locale::facet *)&g_classic0130B7B8,
+	0,
+	(_STL::locale::facet *)&g_classic0130B7A8,
+	0,
+	(_STL::locale::facet *)&g_classic0130B2C8,
+	0,
+	(_STL::locale::facet *)&g_classic0130B310,
+	0,
+	(_STL::locale::facet *)&g_classic0130B7F0,
+	0,
+	0,
+};
