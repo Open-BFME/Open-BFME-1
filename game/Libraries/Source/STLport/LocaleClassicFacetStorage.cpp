@@ -131,6 +131,10 @@ public:
 // Matched data owner: ?g_classic0130B798@@3V?$collate@G@_STL@@A at VA 0x0130B798.
 _STL::collate<unsigned short> g_classic0130B798;
 
+// 0x0130BC90 (.bss, 0x10 bytes up to _Bfme_classic_locale at 0x0130BCA0)
+// Matched data owner: ?g_classic0130BC90@@3V?$collate@D@_STL@@A at VA 0x0130BC90.
+_STL::collate<char> g_classic0130BC90;
+
 namespace _STL {
 template <> class ctype<char>
 {
