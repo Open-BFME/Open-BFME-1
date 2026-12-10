@@ -5053,3 +5053,18 @@ in a private trial. The actual row uses the copy declared in the WWMath header.
 
 Evidence and controls are in
 `targets/game/reverse/identity_evidence/001e65c0-weapon-target-position.md`.
+
+## A shared float divisor gives retail's `fld 1.0 / fdiv st(1)` reciprocal; an address-taken Coord3D reloads (2026-12-10)
+
+`W3DView::moveCameraOrLocatorAlongSplinePath(Int, Bool)` (0x00741360, 545 B) went from a
+563-byte bank (257 diffs) to exact with three source facts, all measured with
+`probe.py` in `W3DViewSetupWaypointPathBfme.cpp` (`/O2 /DNDEBUG /MD`):
+
+| retail shape | spelling that emits it | spelling that does not |
+| --- | --- | --- |
+| `fild total; fld 1.0; fdiv st(1); fstp tmp; fstp st(0)` then two `fmul tmp` | `Real t = (Real)total; ease(a / t) - ease(b / t)` (VC7.1 forms the reciprocal itself) | `const Real inv = 1.0f / total;` and its variants: `fdivr [1.0]` |
+| node position stored to [esp+0x14..0x1c], both branches reload it | `Coord3D pos; copyCoord3D(&pos, &node.m_position);` (a pointer helper makes the local address-taken) | `Coord3D pos = node.m_position;` keeps x/y/z in registers and drops the stores |
+| `add edi,0x243C` / `add edi,0xC` into one shared 3-dword copy | plain `if (locator) a = src; else b = src;` (VC7.1 cross-jumps the tails) | `Coord3D *dest = locator ? &a : &b;` selects with `lea eax`; a `set(&src)` member per branch gives two direct copies |
+
+Evidence: `targets/game/reverse/identity_evidence/00741360-w3dview-spline-step.md`;
+exact bank `targets/game/reverse/attempts/0x00741360.cpp` (landing blocked by a stale pin).

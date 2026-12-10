@@ -1,0 +1,259 @@
+diff --git a/game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewSetupWaypointPathBfme.cpp b/game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewSetupWaypointPathBfme.cpp
+index 78eddcc35..94a50cb5f 100644
+--- a/game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewSetupWaypointPathBfme.cpp
++++ b/game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewSetupWaypointPathBfme.cpp
+@@ -14,6 +14,7 @@
+ #include "vector3.h"
+ 
+ #include "Lib/Coord3D.h"
++#include "Lib/Coord2D.h"
+ 
+ struct WaypointRecord
+ {
+@@ -80,6 +81,113 @@ struct Rva003FD060TerrainLogic
+ class TerrainLogic;
+ extern TerrainLogic *TheTerrainLogic;
+ 
++// W3DView::moveCameraOrLocatorAlongSplinePath(Int, Bool), retail 0x00741360 (545 B, ret 8):
++// steps one of the two BFME spline motion states (camera at +0x22F4, locator
++// at +0x2358). Structure from the BFME 2 rebuild donor's
++// W3DView::moveCameraOrLocatorAlongSplinePath (2d1a75fbbfef W3DView.cpp:1911);
++// the method name is confirmed by retail's ILT order (tools/ilt_oracle.py); member
++// names follow the earlier bank and the donor (leads, not EA names). Evidence:
++// targets/game/reverse/identity_evidence/00741360-w3dview-spline-step.md
++class ParabolicEase
++{
++public:
++	Real operator()(Real param) const;		// 0x00094AF0
++	Real m_in;
++	Real m_out;
++};
++
++// Retail calls the node vector's size() out of line once (the ledger's
++// Rva003A1320::count, 0x003A1320) and inlines it the second time.
++class WideElem184
++{
++	char m_bytes[184];
++};
++
++class Rva003A1320
++{
++public:
++	int count() const;
++	WideElem184 *m_first;
++	WideElem184 *m_last;
++};
++
++// One 0xB8-byte path node; the step reads its position at +0xA4 and the
++// waypoint ID it hands to W3DView slot 27 at +0xB4. (The banked view calls
++// it WaypointRecord; this unit already uses that name for Rva00740440's
++// record.)
++struct CameraPathNode
++{
++	char m_padding00[0xa4];
++	Coord3D position;				// +0xA4
++	char m_paddingB0[4];
++	Int waypointID;					// +0xB4
++};
++
++struct WaypointRange
++{
++	CameraPathNode *current;
++	CameraPathNode *end;
++	Int size(void) const { return end - current; }
++	CameraPathNode &operator[](Int i) { return current[i]; }
++};
++
++struct CameraMovementState
++{
++	char m_padding00[4];
++	Int totalTime;
++	Int elapsedTime;
++	Int finishTime;
++	ParabolicEase ease;				// +0x10
++	Real currentDistance;
++	Real unmodelled1c;
++	char m_padding20[4];
++	Bool active;
++	char m_padding25[7];
++	WaypointRange waypoints;		// +0x2C
++	char m_padding34[4];
++	Real distanceScale;
++	char m_padding3C[9];
++	Bool segmentChanged;
++	Bool movementFinished;
++	char m_padding47;
++	Coord3D result;					// +0x48
++	char m_padding54[0x60 - 0x54];
++};
++
++struct Region2D
++{
++	Coord2D lo;
++	Coord2D hi;
++};
++
++void updateMinMax(Real *minimum, Real value, Real *maximum);	// 0x0073A6F0
++
++// Retail copies the node position into a stack local and reads it back;
++// only an address-taken local does that.
++static inline void copyCoord3D(Coord3D *dest, const Coord3D *src)
++{
++	dest->x = src->x;
++	dest->y = src->y;
++	dest->z = src->z;
++}
++
++// 0x003A1A30 is still a dump; the only definition the tree has for its ILT
++// entry is the gen-thunk ?j_000481fd@@YAXXZ (BfmeConv2065.cpp and
++// Rva003A2070Update.cpp call it the same way). Retail pushes the sete byte
++// unextended, so the second argument is a bool.
++class BfmeMgrGK;
++extern BfmeMgrGK *g_bfmeMgrGK;
++class Rva003A1A30Dispatch {};
++extern void j_000481fd();
++
++class GlobalData
++{
++public:
++	char m_padding[0xa74];
++	Bool m_disableCameraMovement;		// +0xA74
++};
++extern GlobalData *TheWritableGlobalData;
++
+ #define V(N) virtual void slot##N() = 0
+ class W3DView
+ {
+@@ -94,18 +202,26 @@ public:
+ 
+ private:
+ 	void setupWaypointPath(Int shutter, Bool orient, Real easeIn, Real easeOut);
++	void moveCameraOrLocatorAlongSplinePath(Int milliseconds, Bool locator);
+ 
+-	char m_padding0004[0x1dc - 0x04];
++	char m_padding0004[0x0c - 0x04];
++	Coord3D m_pos;								// +0x0C (Zero Hour View::m_pos)
++	char m_padding0018[0x1dc - 0x18];
+ 	Bool m_doingRotateCamera;					// +0x1DC
+ 	char m_padding01dd[0x280 - 0x1dd];
+ 	Rva00740440 m_mcwpInfo;						// +0x280
+-	char m_padding22f4[0x2354 - 0x22f4];
++	CameraMovementState standardMovement;	// +0x22F4 (camera)
+ 	Int m_doingMoveCameraOnWaypointPath;		// +0x2354
+-	char m_padding2358[0x23c4 - 0x2358];
++	CameraMovementState alternateMovement;	// +0x2358 (locator)
++	char m_padding23b8[0x23c0 - 0x23b8];
++	Bool m_freezeTimeForCameraMovement;			// +0x23C0
++	char m_padding23c1[0x23c4 - 0x23c1];
+ 	Int m_timeMultiplier;						// +0x23C4
+ 	char m_padding23c8[0x23f8 - 0x23c8];
+ 	Real m_groundLevel;							// +0x23F8
+-	char m_padding23fc[0x2448 - 0x23fc];
++	Region2D m_cameraConstraint;				// +0x23FC
++	char m_padding240c[0x243c - 0x240c];
++	Coord3D alternatePosition;						// +0x243C (locator position)
+ 	Rva0045A000 m_heightField;					// +0x2448
+ };
+ 
+@@ -145,3 +261,69 @@ void W3DView::setupWaypointPath(Int shutter, Bool orient, Real easeIn, Real ease
+ 	slot27(0);
+ 	m_doingRotateCamera = false;
+ }
++
++// ?moveCameraOrLocatorAlongSplinePath@W3DView@@AAEXH_N@Z
++void W3DView::moveCameraOrLocatorAlongSplinePath(Int milliseconds, Bool locator)
++{
++	CameraMovementState *info = locator ? &alternateMovement : &standardMovement;
++	if (!info->active)
++		return;
++
++	Real oldTime = (Real)info->elapsedTime;
++	info->elapsedTime += milliseconds;
++	if (TheWritableGlobalData->m_disableCameraMovement)
++	{
++		if (info->elapsedTime > info->totalTime)
++			m_freezeTimeForCameraMovement = false;
++		return;
++	}
++
++	if (info->elapsedTime > info->totalTime)
++	{
++		if (!locator && !info->segmentChanged)
++			slot27(info->waypoints.current[((Rva003A1320 *)&info->waypoints)->count() - 2].waypointID);
++		m_freezeTimeForCameraMovement = false;
++		Coord3D pos;
++		copyCoord3D(&pos, &info->waypoints[info->waypoints.size() - 2].position);
++		if (locator)
++		{
++			alternatePosition = pos;
++		}
++		else
++		{
++			m_pos = pos;
++			updateMinMax(&m_cameraConstraint.lo.x, pos.x, &m_cameraConstraint.hi.x);
++			updateMinMax(&m_cameraConstraint.lo.y, pos.y, &m_cameraConstraint.hi.y);
++		}
++		if (!info->segmentChanged)
++			info->segmentChanged = true;
++		info->elapsedTime -= milliseconds;
++		oldTime = (Real)info->elapsedTime;
++	}
++
++	Real totalTime = (Real)info->totalTime;
++	Real delta = info->ease(info->elapsedTime / totalTime) - info->ease(oldTime / totalTime);
++	info->currentDistance += delta * info->distanceScale;
++	if (info->movementFinished)
++	{
++		info->currentDistance = 0.0f;
++		if (info->elapsedTime > info->finishTime)
++		{
++			info->movementFinished = false;
++			info->elapsedTime = 0;
++		}
++	}
++
++	if (!info->segmentChanged)
++	{
++		typedef char (Rva003A1A30Dispatch::*Check)(CameraMovementState *, Bool, Real *);
++		union { void (*function)(); Check member; } check;
++		check.function = j_000481fd;
++		(((Rva003A1A30Dispatch *)g_bfmeMgrGK)->*check.member)(info, !locator, 0);
++	}
++
++	if (locator)
++		alternatePosition = info->result;
++	else
++		m_pos = info->result;
++}
+diff --git a/game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewUpdateCameraMovementsBfme.cpp b/game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewUpdateCameraMovementsBfme.cpp
+index 5ce46fa7c..3f0a51e04 100644
+--- a/game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewUpdateCameraMovementsBfme.cpp
++++ b/game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewUpdateCameraMovementsBfme.cpp
+@@ -57,7 +57,8 @@ private:
+ 	void rotateCameraOneFrame(void);
+ 	void lerpCameraOneFrame(void);
+ 	void moveAlongWaypointPath(Int milliseconds);
+-	void moveAlongWaypointPath(Int milliseconds, Bool alternate);
++	// 0x00741360; name confirmed by retail's ILT order (tools/ilt_oracle.py).
++	void moveCameraOrLocatorAlongSplinePath(Int milliseconds, Bool locator);
+ 
+ 	char m_padding000[0x0C];
+ 	Coord3D m_pos;
+@@ -116,7 +117,7 @@ Bool W3DView::updateCameraMovements(void)
+ 		didUpdate = true;
+ 	}
+ 	if (m_doingMoveCameraOnWaypointPath) {
+-		moveAlongWaypointPath(TheW3DFrameLengthInMsec, true);
++		moveCameraOrLocatorAlongSplinePath(TheW3DFrameLengthInMsec, true);
+ 		didUpdate = true;
+ 	}
+ 
+@@ -127,7 +128,7 @@ Bool W3DView::updateCameraMovements(void)
+ 		goto camera_movement_updated;
+ 	case 2:
+ 		m_previousLookAtPosition = *(const Coord2D *)&m_pos;
+-		moveAlongWaypointPath(TheW3DFrameLengthInMsec, false);
++		moveCameraOrLocatorAlongSplinePath(TheW3DFrameLengthInMsec, false);
+ 		goto camera_movement_updated;
+ 	case 3:
+ 		lerpCameraOneFrame();
