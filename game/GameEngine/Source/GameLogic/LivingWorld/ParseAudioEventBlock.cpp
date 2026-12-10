@@ -75,6 +75,9 @@ class Rva003B7780Owner
 public:
 	void addAudioEvent( Rva003B7740 *record );
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_00015dd4@@YAXXZ
+// (game/gen_small/gthunks_023.cpp, matched gen-thunk, target 0x003B1A80), so bind it there.
+#pragma comment(linker, "/alternatename:?addAudioEvent@Rva003B7780Owner@@QAEXPAVRva003B7740@@@Z=?j_00015dd4@@YAXXZ")
 
 // ?ParseAudioEventBlock@@YAXPAVINI@@PAX1PBX@Z
 void ParseAudioEventBlock( INI *ini, void *instance, void *, const void * )
