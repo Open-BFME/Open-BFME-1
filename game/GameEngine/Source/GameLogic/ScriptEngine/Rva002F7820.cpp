@@ -40,6 +40,9 @@ class BfmeMgr2B0
 public:
 	BfmeNode2B0 *lookupByField(void *field10);
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_0003a751@@YAXXZ
+// (game/gen_small/thunks_028.cpp, matched gen-thunk), so bind it there.
+#pragma comment(linker, "/alternatename:?lookupByField@BfmeMgr2B0@@QAEPAUBfmeNode2B0@@PAX@Z=?j_0003a751@@YAXXZ")
 
 class BfmeGlobFEA : public BfmeMgr2B0
 {
