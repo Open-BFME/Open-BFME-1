@@ -15,8 +15,8 @@ Wave 53, rebuild-corps lane. Donor `inputs/reference/bfme2-rebuild` @
   LANAPI rows). String-literal matching of all 883 dumps against the donor
   added no new pair.
 - Landed this wave: 0x0057EDB0 (BfmeAptScreenSkirmish slot 5, donor
-  `AptSkirmish::OnUpdateData`), commit 6f91b804d. Exact but blocked by a
-  stale pin: 0x00741360 (commit e937473eb).
+  `AptSkirmish::OnUpdateData`), commit f958b76fb. Exact but blocked by a
+  stale pin: 0x00741360 (commit 6bbe21f3f).
 
 | RVA | B | identity lead | donor body | state on 2026-12-10 |
 | --- | --- | --- | --- | --- |

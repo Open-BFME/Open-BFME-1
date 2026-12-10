@@ -64,6 +64,10 @@ The four dispatcher calls and the two slot-5 tail calls only take retail's
 scratch registers when the text entry reaches GadgetTextEntrySetText through
 an inline accessor (one rotation step, docs/shape_levers.md "Scratch
 registers rotate"); a direct member read leaves 39 bytes (the 2026-10-29
-bank). The accessor is not emitted. Measured with probe.py in the file's
+bank). The accessor is inlined at both call sites; the object still
+carries its unreferenced 4-byte COMDAT
+`?getTarget@Rva0057EDB0WindowLink@@QBEPAVGameWindow@@XZ`
+(`mov eax,[ecx+8]` / `ret`, referenced only by its own `.debug$F` record),
+which no row and no call uses. Measured with probe.py in the file's
 own flags: 514/514 exact modulo relocations, and
 RankProgress00579990::write in the same TU stays exact.
