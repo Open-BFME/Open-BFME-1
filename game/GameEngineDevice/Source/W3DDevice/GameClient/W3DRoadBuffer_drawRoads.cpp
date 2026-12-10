@@ -172,8 +172,11 @@ private:
 void __cdecl BoxSetTexture(unsigned stage, TextureBaseClass *&texture);
 
 // The two road shaders (ZH detailAlphaShader / detailShader file statics).
-extern ShaderClass g_roadShader012BAD1C;
-extern ShaderClass g_roadShader012BAD20;
+// Retail places them at 0x012BAD1C and 0x012BAD20 -- the two Set_Shader
+// operand dwords below witness it -- and nothing in dir32_addresses.csv or
+// data_rows.csv owns either datum, so each keeps its address as its name.
+extern ShaderClass g_Va012BAD1C;
+extern ShaderClass g_Va012BAD20;
 
 struct Glo012ED5C8Type
 {
@@ -429,10 +432,10 @@ void W3DRoadBuffer::drawRoads(CameraClass *camera, const TextureHandle &cloudTex
 			if (wireframe) {
 				m_roadTypes[i].applyTexture();
 				BoxSetTexture(0, TextureHandle());
-				DX8Wrapper::Set_Shader(g_roadShader012BAD20);
+				DX8Wrapper::Set_Shader(g_Va012BAD20);
 			} else {
 				m_roadTypes[i].applyTexture();
-				DX8Wrapper::Set_Shader(g_roadShader012BAD1C);
+				DX8Wrapper::Set_Shader(g_Va012BAD1C);
 			}
 			for (int pass=0; pass < devicePasses; pass++)
 			{
