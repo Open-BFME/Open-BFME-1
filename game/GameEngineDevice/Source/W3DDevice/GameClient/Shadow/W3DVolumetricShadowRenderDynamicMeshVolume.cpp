@@ -148,7 +148,13 @@ struct ShadowDevice007BC270 {
 extern ShadowBuffer007BC270* lastActiveVertexBuffer;
 extern int nShadowVertsInBuf,nShadowStartBatchVertex,nShadowIndicesInBuf,nShadowStartBatchIndex;
 extern int SHADOW_VERTEX_SIZE,SHADOW_INDEX_SIZE;
-struct W3DShadowManager { char pad[8]; int m_stencilShadowMask; int getStencilShadowMask(){return m_stencilShadowMask;} };
+// class, not struct: retail's datum at 0x01306EEC is
+// ?TheW3DShadowManager@@3PAVW3DShadowManager@@A -- the spelling every other unit
+// and the matched W3DShadow.cpp data row use -- and MSVC mangles `class` and
+// `struct` differently even though the member list is the same. This TU used to
+// emit ?TheW3DShadowManager@@3PAUW3DShadowManager@@A, a second identity for one
+// address that the dir32 record refused.
+class W3DShadowManager { public: char pad[8]; int m_stencilShadowMask; int getStencilShadowMask(){return m_stencilShadowMask;} };
 extern W3DShadowManager* TheW3DShadowManager;
 
 namespace Debug_Statistics { void Record_DX8_Polys_And_Vertices(int,int,const ShaderClass&); }
