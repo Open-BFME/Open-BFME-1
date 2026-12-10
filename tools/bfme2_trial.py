@@ -72,6 +72,32 @@ def flags_from(text, root, donor, mappings):
     return flags, includes
 
 
+def traced_dependencies(log):
+    """(resolved dependency paths, unresolved notes) from -showIncludes output.
+
+    Wine prints the requested spelling, often a lowercased prefix such as
+    .../open-bfme-2/code/gameengine/include/..., which an exact lookup misses on a
+    case-sensitive host. Resolve each note to its on-disk spelling so both traces
+    hash the same files; a note that still has no file is returned, not dropped."""
+    import build
+    forbidden = (work.DONOR / 'reference/open-bfme-1').resolve()
+    found, unresolved = [], []
+    for line in log.splitlines():
+        if 'including file:' not in line:
+            continue
+        note = line.split('including file:', 1)[1].strip()
+        host = build._host_path(note)
+        real = build._case_resolve(host) if host else None
+        if real is None or not Path(real).is_file():
+            unresolved.append(note)
+            continue
+        path = Path(real).resolve()
+        if path == forbidden or forbidden in path.parents:
+            raise ValueError(f'compile reached forbidden nested reference: {path}')
+        found.append(path)
+    return found, unresolved
+
+
 def compile_trial(args):
     import build
     source = work.DONOR / args.source
@@ -113,18 +139,11 @@ def compile_trial(args):
     completed = subprocess.run(command, cwd=work.ROOT, env=env, capture_output=True, text=True, errors='replace')
     log = completed.stdout + completed.stderr
     (folder / 'compile.log').write_text(log, encoding='utf-8')
-    dependencies = []
-    forbidden = (work.DONOR / 'reference/open-bfme-1').resolve()
-    for line in log.splitlines():
-        if 'including file:' in line:
-            value = build._host_path(line.split('including file:', 1)[1].strip())
-            if value and Path(value).is_file():
-                path = Path(value).resolve()
-                if path == forbidden or forbidden in path.parents:
-                    raise ValueError(f'compile reached forbidden nested reference: {path}')
-                dependencies.append(path)
     # A failed compile is an inspectable outcome, never cached as a success.
     status = 'compiled' if completed.returncode == 0 and obj.is_file() else 'failed'
+    dependencies, unresolved = traced_dependencies(log)
+    if status == 'compiled' and unresolved:
+        raise ValueError(f'traced dependency has no on-disk file: {unresolved[0]}')
     if status == 'compiled' and '#include' in text and not dependencies:
         raise ValueError('compiler emitted no dependency trace; cannot establish trial inputs')
     work.validate_receipt(stamps)
@@ -136,13 +155,8 @@ def compile_trial(args):
         (folder / 'compile.log').write_text(second.stdout + second.stderr, encoding='utf-8')
         if second.returncode:
             raise ValueError('second dependency-stability compile failed')
-        second_deps = set()
-        for line in (second.stdout + second.stderr).splitlines():
-            if 'including file:' in line:
-                value = build._host_path(line.split('including file:', 1)[1].strip())
-                if value:
-                    second_deps.add(str(Path(value).resolve()))
-        if second_deps != {str(p) for p in dependencies}:
+        second_deps, second_unresolved = traced_dependencies(second.stdout + second.stderr)
+        if second_unresolved or set(second_deps) != set(dependencies):
             raise ValueError('header dependency set changed during trial')
         work.validate_receipt(stamps)
     payload = dict(schema=work.SCHEMA, status=status, returncode=completed.returncode,

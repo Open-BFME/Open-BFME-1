@@ -90,6 +90,21 @@ def test_reverse_layout_mapping_never_uses_nested_reference(tmp_path):
         trial.mapped_path('../escape',root,donor,{})
 
 
+def test_dependency_trace_resolves_wine_spelling_and_reports_missing(tmp_path):
+    # Wine reports lowercased prefixes; dropping them only in the first trace
+    # false-rejected most donor TUs as "header dependency set changed".
+    header=tmp_path/'Code/GameEngine/Include/Common/Pool.h'
+    header.parent.mkdir(parents=True)
+    header.write_text('')
+    missing=tmp_path/'Code/Missing.h'
+    log=(f'Note: including file: {header}\n'
+         f'Note: including file:  {tmp_path}/code/gameengine/include/common/Pool.h\n'
+         f'Note: including file: {missing}\n')
+    found, unresolved=trial.traced_dependencies(log)
+    assert found == [header.resolve(), header.resolve()]
+    assert unresolved == [str(missing)]
+
+
 def test_explicit_mapping_and_quoted_flags_preserve_context(tmp_path):
     root=tmp_path/'bfme1'; donor=root/'donor'
     (root/'inputs/reference/shims/local').mkdir(parents=True)
