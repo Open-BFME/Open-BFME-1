@@ -118,6 +118,8 @@ class CategoryModuleTemplateSlice
 {
 };
 
+// retired debt: ??_7SphericalEmissionVelocityModule@FXParticleSystem@@6BBfmeHolderCU@@@ ->
+// ??_7SphericalEmissionVelocityModule@FXParticleSystem@@6BT1A1_005DD290@@@ (0x011119F4)
 #define EMISSION_VELOCITY_MODULE( NAME )                                  \
 	class NAME##ModuleTemplate                                              \
 		: public CategoryModuleTemplateSlice, public NAME##Info              \
