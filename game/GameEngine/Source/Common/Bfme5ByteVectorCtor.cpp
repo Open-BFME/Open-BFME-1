@@ -1,4 +1,7 @@
 // A byte-element sized-vector constructor.
+// ??0BfmeAllocProxy1@@QAE@PAXPAD@Z is pinned at 0x000281E6 (symbols.csv), the 5-byte ILT that game/gen_small/thunks_019.cpp already defines as ?j_000281e6@@YAXXZ (matched gen-thunk, route 0x002D8570 = 11 B ?m@Gen_002d8570@@QAEPAXHH@Z); nothing defines the name. Bind the call there.
+#pragma comment(linker, "/alternatename:??0BfmeAllocProxy1@@QAE@PAXPAD@Z=?j_000281e6@@YAXXZ")
+
 //
 // Same family as the other sized-vector constructors, with three differences.
 // The allocator comes first and the count second. The element is one byte, so
