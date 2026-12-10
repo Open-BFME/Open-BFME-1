@@ -2,7 +2,9 @@
 
 class BfmeThingTHB;
 
-void __stdcall bfmeInitTHB(BfmeThingTHB *a, BfmeThingTHB *b, void *p);
+// Retail calls this __stdcall routine through the import-jump row ?ji_009facad@@YAXXZ (0x009FACAD).
+extern "C" void __identifier("?ji_009facad@@YAXXZ")(void);
+#define bfmeInitTHB ((void (__stdcall *)(BfmeThingTHB *, BfmeThingTHB *, void *))__identifier("?ji_009facad@@YAXXZ"))
 
 class BfmeThingTHB
 {

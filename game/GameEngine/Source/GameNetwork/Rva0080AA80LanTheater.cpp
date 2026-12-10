@@ -58,7 +58,9 @@ public:
 	char m_tail24[ 0x10 ];
 };
 
-void bfmeCopyBZD( char *dest, const char *source, unsigned int size );
+// Retail calls the CRT import thunk ?ji_009f70ba@@YAXXZ (0x009F70BA, jmp [__imp__strncpy]).
+extern "C" void __cdecl __identifier("?ji_009f70ba@@YAXXZ")( char *dest, const char *source, unsigned int size );
+#define bfmeCopyBZD __identifier("?ji_009f70ba@@YAXXZ")
 
 class BfmeMsgVJJ
 {

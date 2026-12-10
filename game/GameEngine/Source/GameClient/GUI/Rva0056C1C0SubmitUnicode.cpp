@@ -25,7 +25,9 @@ public:
 	int bfmeTestME();
 };
 
-void Rva0056C1C0Consume( void *context, BfmeUnicodeString value );
+// Retail calls the consumer through the ILT row ?j_0000c874@@YAXXZ (0x0000C874).
+extern "C" void __cdecl __identifier("?j_0000c874@@YAXXZ")( void *context, BfmeUnicodeString value );
+#define Rva0056C1C0Consume __identifier("?j_0000c874@@YAXXZ")
 
 class Rva0056C1C0Owner : public BfmeThingME
 {

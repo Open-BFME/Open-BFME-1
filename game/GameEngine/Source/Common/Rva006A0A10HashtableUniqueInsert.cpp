@@ -10,7 +10,8 @@ struct BfmeHashValue
 	int m_bfmeSecond;
 };
 
-void bfmeConstructC(BfmeHashValue *slot, const BfmeHashValue *source);
+// Retail calls the value constructor through the ILT row ?j_00001ab9@@YAXXZ (0x00001AB9).
+extern "C" void __cdecl __identifier("?j_00001ab9@@YAXXZ")(BfmeHashValue *slot, const BfmeHashValue *source);
 
 struct BfmeHashNode
 {
@@ -77,7 +78,7 @@ BfmeInsertResultC Gen_006A0A10::bfmeInsertUnique(const BfmeHashValue *value)
 	BfmeHashNode *created = (BfmeHashNode *)bfmeAllocNode(sizeof(BfmeHashNode));
 
 	created->m_bfmeNext = 0;
-	bfmeConstructC(&created->m_bfmeValue, value);
+	__identifier("?j_00001ab9@@YAXXZ")(&created->m_bfmeValue, value);
 	created->m_bfmeNext = first;
 	m_bfmeBuckets[index] = created;
 	++m_bfmeCount;

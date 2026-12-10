@@ -8,7 +8,8 @@ int bfmeMakeOX(void *one);
 // (game/gen_small/thunks_002.cpp, matched gen-thunk, target 0x004a30d0), so bind it there.
 #pragma comment(linker, "/alternatename:?bfmeMakeOX@@YAHPAX@Z=?j_00006b9a@@YAXXZ")
 
-void bfmeDoPW(char *first, char *last, char *otherFirst, char *otherLast);
+// Retail calls the range helper through the ILT row ?j_00005934@@YAXXZ (0x00005934).
+extern "C" void __cdecl __identifier("?j_00005934@@YAXXZ")(char *first, char *last, char *otherFirst, char *otherLast);
 
 struct BfmeThingPW
 {
@@ -22,5 +23,5 @@ void BfmeThingPW::bfmeGoPW(char *at)
 {
 	unsigned char spare[0x10];
 
-	bfmeDoPW(m_bfmeAt, m_bfmeEnd, at, at + bfmeMakeOX(at));
+	__identifier("?j_00005934@@YAXXZ")(m_bfmeAt, m_bfmeEnd, at, at + bfmeMakeOX(at));
 }

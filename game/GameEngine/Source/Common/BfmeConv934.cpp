@@ -35,7 +35,9 @@ void BfmeThing934A::bfmeGo934A(BfmeOther934A *o, void *b)
 	o->bfmeCall934A(&m_bfmeSub);
 }
 
-void __stdcall bfmeCall934B(void *a, int f, int g);
+// Retail calls this __stdcall helper through the ILT row ?j_0000bf28@@YAXXZ (0x0000BF28).
+extern "C" void __identifier("?j_0000bf28@@YAXXZ")(void);
+#define bfmeCall934B ((void (__stdcall *)(void *, int, int))__identifier("?j_0000bf28@@YAXXZ"))
 
 void __stdcall bfmeGo934B(void *a)
 {

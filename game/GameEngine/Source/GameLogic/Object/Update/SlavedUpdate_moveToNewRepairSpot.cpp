@@ -35,7 +35,8 @@ enum WeaponSlotType
 int GetGameLogicRandomValue(int lo, int hi, char *file, int line);
 Real GetGameLogicRandomValueReal(Real lo, Real hi, char *file, int line);
 Real Cos(Real value);
-Real bfmeSinVNB(Real value);
+// Retail calls 0x00873910, the row Trig.cpp matches as Sin(Real), beside Cos.
+Real Sin(Real value);
 
 class Object;
 
@@ -314,7 +315,7 @@ void SlavedUpdate::moveToNewRepairSpot()
 
         m_guardPointOffset.set(master->getPosition());
         m_guardPointOffset.x += data->m_repairRange * Cos(randomDirection);
-        m_guardPointOffset.y += data->m_repairRange * bfmeSinVNB(randomDirection);
+        m_guardPointOffset.y += data->m_repairRange * Sin(randomDirection);
         m_guardPointOffset.z = TheTerrainLogic->getGroundHeight(
             m_guardPointOffset.x, m_guardPointOffset.y, 0);
 
