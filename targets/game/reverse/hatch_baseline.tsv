@@ -2116,7 +2116,6 @@ emit	game/GameEngine/Source/GameLogic/Object/Update/FlammableUpdateTryToIgniteTh
 emit	game/GameEngine/Source/GameLogic/Object/Update/MobMemberSlavedUpdateCtorThunk.cpp	*	652
 emit	game/GameEngine/Source/GameLogic/Object/Update/PathfindLayer_isPointOnWall_Thunk.cpp	*	257
 emit	game/GameEngine/Source/GameLogic/Object/Update/StealthUpdate_ctor_Thunk.cpp	*	252
-emit	game/GameEngine/Source/GameLogic/Object/Update/StructureCollapseUpdateUpdateThunk.cpp	*	944
 emit	game/GameEngine/Source/GameLogic/Object/Update/StructureToppleUpdate_onDie_Thunk.cpp	*	145
 emit	game/GameEngine/Source/GameLogic/Object/Update/WeaponSetSpecialAbilityUpdateDestructorThunk.cpp	*	2403
 emit	game/GameEngine/Source/GameLogic/Object/Upgrade/UpgradeModuleModuleDataDestructorThunk.cpp	*	273

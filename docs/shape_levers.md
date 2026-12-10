@@ -51,6 +51,39 @@ when a declaration-only specialization was added only to force a call out of
 line and the residue is a reloaded or spilled local container header. Source:
 `game/GameEngine/Source/GameLogic/Object/Contain/HordeGarrisonContain.cpp`.
 
+## A `BitFlags` test/set and the twin's `set(...)` arguments close a register and frame residue (2026-12-10)
+
+`StructureCollapseUpdate::update` (0x002AE950, 944 B, `/DNDEBUG /MD /EHsc
+/D_STLP_USE_STATIC_LIB`, stlport) sat at 945 bytes with EDI and EBX swapped
+(module data and object) and the object's model-condition bit 58 folded into
+`test eax,0x4000000` / `or eax,0x4000000`. The flags start at object+0x110,
+so bit 58 is `0x4000000` in the word at +0x114; retail's name table at VA
+0x012A6918 calls it POST_RUBBLE. Retail holds the bit in EAX for both:
+`mov eax,0x4000000; test eax,ecx; jne; or ecx,eax`. Two shapes closed it:
+
+- the flag as `if (!flags.test(58)) { flags.set(58); notifyModelConditionChanged(); }`
+  over a `BitFlags<304>` view whose `test`/`set` forward to the STLport
+  `bitset`, as Zero Hour's `BitFlags.h` does. The bank records that a masked
+  write on a plain word folded the constant with a bare literal or a named
+  constant, and that an inline helper taking the bit as a run-time argument
+  kept the bit in a register but split the test into
+  `mov ecx,eax; shr ecx,0x1a; test cl,1`. This change alone also fixed the
+  EDI/EBX swap: 945 B, 286 bytes, shape 0.983 became 944 B, 47 bytes, shape
+  1.000. The same test/set inside an in-class `Object` helper stayed out of
+  line (a push of the bit index and a call). These trials used a view that put
+  the flags at +0x114 and tested bit 26, the same word and mask; the landed
+  layout (flags at +0x110 as object.h checks, bit 58) also probes exact;
+- the shudder filled by one `set(x, y, z)` call and then `add(&origin)`, as
+  Zero Hour's `shudder.Set(...)` fills it, instead of member-wise assignments.
+  The right-to-left arguments park the random result for y in its own slot,
+  which gives retail's 0x74 frame instead of 0x70. Collapsing branch alone:
+  47 bytes to 8; both branches: exact. `Coord3D` member functions and static
+  helpers over the canonical `Lib/Coord3D.h` measured the same; the landed
+  source uses the helpers (`class_gate` refuses a private `Coord3D`).
+
+Measured effect only. Source:
+`game/GameEngine/Source/GameLogic/Object/Update/StructureCollapseUpdateUpdateThunk.cpp`.
+
 ## Regalloc and slot residues: restore the twin's statement shape (2026-12-10)
 
 `InGameUI::postDraw` (0x004469F0, 3333 B) sat at 35 bytes for nine sessions:
