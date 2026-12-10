@@ -94,3 +94,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??0EventModuleInfo@FXParticleSystem@@QAE@XZ,0x0003513B,10,matched,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,engine-size,export,deepseek-v4-1-flash
 ??0ICoord2D@@QAE@ABUICoord2DBase@@@Z,0x0001AA83,19,matched,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,engine-size,export,deepseek-v4-1-flash
 ?OnUpdatePickManMade@WbView@@IAEXPAVCCmdUI@@@Z,0x000D089D,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdatePickManMade,deepseek-v4-1-flash-1017
+??4ICoord2D@@QAEAAU0@ABU0@@Z,0x0001ACE1,19,matched,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,engine-size,export,deepseek-v4-1-flash
