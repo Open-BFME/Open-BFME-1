@@ -76,41 +76,97 @@ static __forceinline void rva00248f90SetCondition(Thing *object, int bit)
 	}
 }
 
-class OpenContainPrimaryBase
+// The nine subobjects retail's constructor installs a vptr for, in its store
+// order, each named after the vtable the store proves it owns: retail writes
+// +0x00 0x010AFDC0, +0x0c 0x010AFCF8, +0x10 0x010AFCE8, +0x20 0x010AFB40,
+// +0x24 0x010AFB24, +0x28 0x010AFB20, +0x2c 0x010AFB10, +0x30 0x010AFAD4 and
+// +0x34 0x010AFAC4 (dis_retail 0x00248F90). No ledger identity owns those
+// tables -- GarrisonContainCtor.cpp's siblings are recorded under the plain
+// `??_7GarrisonContain@@6B<base>@@@` spelling, Horde's are not, and no name the
+// record lacks can be added (`dir32_record_guard` re-runs
+// unrecorded_dir32_problem on every added line). The subobject name is
+// therefore address-derived, and the retired spellings were
+//   ??_7HordeGarrisonContain@@6BOpenContainPrimaryBase@@@          (0x010AFDC0)
+//   ??_7HordeGarrisonContain@@6B?$OpenContainSecondaryBase@$00@@@  (0x010AFCF8)
+//   ??_7HordeGarrisonContain@@6BOpenContainWideSecondaryBase@@@    (0x010AFCE8)
+//   ??_7HordeGarrisonContain@@6B?$OpenContainSecondaryBase@$01@@@  (0x010AFB40)
+//   ??_7HordeGarrisonContain@@6B?$OpenContainSecondaryBase@$02@@@  (0x010AFB24)
+//   ??_7HordeGarrisonContain@@6B?$OpenContainSecondaryBase@$03@@@  (0x010AFB20)
+//   ??_7HordeGarrisonContain@@6B?$OpenContainSecondaryBase@$04@@@  (0x010AFB10)
+//   ??_7HordeGarrisonContain@@6B?$OpenContainSecondaryBase@$05@@@  (0x010AFAD4)
+//   ??_7HordeGarrisonContain@@6B?$OpenContainSecondaryBase@$06@@@  (0x010AFAC4)
+// whose identity is unproven beyond "a four-byte secondary base table of
+// HordeGarrisonContain at that address".
+class OpenContainPrimaryBaseRva010AFDC0
 {
 public:
-	virtual ~OpenContainPrimaryBase() {}
+	virtual ~OpenContainPrimaryBaseRva010AFDC0() {}
 
 	UnsignedInt m_unmodelled04;
 	Thing *m_thing;
 };
 
-template <int Number>
-class OpenContainSecondaryBase
+class OpenContainSecondaryBaseRva010AFCF8
 {
 public:
-	virtual ~OpenContainSecondaryBase() {}
+	virtual ~OpenContainSecondaryBaseRva010AFCF8() {}
 };
 
-class OpenContainWideSecondaryBase
+class OpenContainWideSecondaryBaseRva010AFCE8
 {
 public:
-	virtual ~OpenContainWideSecondaryBase() {}
+	virtual ~OpenContainWideSecondaryBaseRva010AFCE8() {}
 
 private:
 	unsigned char m_pad[12];
 };
 
+class OpenContainSecondaryBaseRva010AFB40
+{
+public:
+	virtual ~OpenContainSecondaryBaseRva010AFB40() {}
+};
+
+class OpenContainSecondaryBaseRva010AFB24
+{
+public:
+	virtual ~OpenContainSecondaryBaseRva010AFB24() {}
+};
+
+class OpenContainSecondaryBaseRva010AFB20
+{
+public:
+	virtual ~OpenContainSecondaryBaseRva010AFB20() {}
+};
+
+class OpenContainSecondaryBaseRva010AFB10
+{
+public:
+	virtual ~OpenContainSecondaryBaseRva010AFB10() {}
+};
+
+class OpenContainSecondaryBaseRva010AFAD4
+{
+public:
+	virtual ~OpenContainSecondaryBaseRva010AFAD4() {}
+};
+
+class OpenContainSecondaryBaseRva010AFAC4
+{
+public:
+	virtual ~OpenContainSecondaryBaseRva010AFAC4() {}
+};
+
 class __declspec(novtable) OpenContain
-	: public OpenContainPrimaryBase,
-	  public OpenContainSecondaryBase<1>,
-	  public OpenContainWideSecondaryBase,
-	  public OpenContainSecondaryBase<2>,
-	  public OpenContainSecondaryBase<3>,
-	  public OpenContainSecondaryBase<4>,
-	  public OpenContainSecondaryBase<5>,
-	  public OpenContainSecondaryBase<6>,
-	  public OpenContainSecondaryBase<7>
+	: public OpenContainPrimaryBaseRva010AFDC0,
+	  public OpenContainSecondaryBaseRva010AFCF8,
+	  public OpenContainWideSecondaryBaseRva010AFCE8,
+	  public OpenContainSecondaryBaseRva010AFB40,
+	  public OpenContainSecondaryBaseRva010AFB24,
+	  public OpenContainSecondaryBaseRva010AFB20,
+	  public OpenContainSecondaryBaseRva010AFB10,
+	  public OpenContainSecondaryBaseRva010AFAD4,
+	  public OpenContainSecondaryBaseRva010AFAC4
 {
 public:
 	OpenContain(Thing *, const ModuleData *);
