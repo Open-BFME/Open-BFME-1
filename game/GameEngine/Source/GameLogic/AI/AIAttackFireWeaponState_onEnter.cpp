@@ -268,6 +268,11 @@ extern void j_00028f74();
 extern void j_0003dc6c();
 
 #pragma comment(linker, "/alternatename:?setGoalPosition@StateMachine@@QAEXPBUCoord3D@@@Z=?j_000314d@@YAXXZ")
+// ?bfmeBusyNW@BfmeCheckerNW@@QAEDXZ is pinned at 0x00006EEC
+// (targets/game/reverse/symbols.csv), the five-byte ILT that
+// game/gen_small/thunks_002.cpp already defines as ?j_00006eec@@YAXXZ (matched
+// gen-thunk, route 0x0029A7A0); nothing defines the name. Bind the call there.
+#pragma comment(linker, "/alternatename:?bfmeBusyNW@BfmeCheckerNW@@QAEDXZ=?j_00006eec@@YAXXZ")
 
 StateReturnType AIAttackFireWeaponState::onEnter()
 {
