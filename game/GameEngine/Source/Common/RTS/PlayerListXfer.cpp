@@ -2,6 +2,9 @@
 // Clean C++ reconstruction of PlayerList::xfer().
 
 #include "../../../Include/Common/ScalarTypes.h"
+// ?_CxxThrowException@@YGXPAX0@Z is pinned at 0x009F6D00 (symbols.csv), the 6-byte ILT that game/gen_small/imports_000.cpp already defines as ?ji_009f6d00@@YAXXZ (matched gen-thunk, route 0x009F6D00 = 6 B ?ji_009f6d00@@YAXXZ); nothing defines the name. Bind the call there.
+#pragma comment(linker, "/alternatename:?_CxxThrowException@@YGXPAX0@Z=?ji_009f6d00@@YAXXZ")
+
 
 struct XferVersion
 {
