@@ -1,3 +1,4 @@
+// cl: /DNDEBUG /MD /EHsc
 // Open-BFME5 conversions.
 
 extern "C" void bfmeFnA1033(void);
@@ -5,23 +6,61 @@ extern "C" void bfmeFnB1033(void);
 int g_012F3930;
 int g_012F3934;
 
+// Objects of the deleted code in bfmeReg1033 (see below); their real types are
+// unknown.
+class Rva004C6AA0Object
+{
+public:
+	// ??1Rva004C6AA0Object@@QAE@XZ absent-from-retail (empty, never referenced)
+	~Rva004C6AA0Object() {}
+
+	char *m_text;
+};
+
+class Rva004C6AA0Local
+{
+public:
+	// ??0Rva004C6AA0Local@@QAE@XZ absent-from-retail (dead code only)
+	Rva004C6AA0Local() : m_text(0) {}
+	// ??1Rva004C6AA0Local@@QAE@XZ absent-from-retail (dead code only)
+	~Rva004C6AA0Local() { delete[] m_text; }
+
+	char *m_text;
+};
+
+// Retail 0x004C6AA0, 51 bytes through RET: an EH registration (fs-first, no frame
+// allocation, no state store), the two global clears, the call through the first
+// argument and the restore. FuncInfo 0x00E19AA0 holds three NULL-action states,
+// {0: -1}, {1: 0} and {2: -1}, and no try block. The second argument is unused.
+// Each block below is the EH footprint of deleted code, as in 0x003C7D20 and
+// 0x004C6A70 (the frame-only EH stub row of docs/shape_levers.md): an object
+// whose destructor is empty takes a top-level NULL state and the dead locals add
+// the nested one. The deleted code cannot be recovered from the bytes.
+// noinline keeps the call in bfmeGo1033B below, which retail (0x00579960) makes
+// through ILT 0x0002FCB1.
 __declspec(noinline) void bfmeReg1033(void (*a)(void), void (*b)(void))
 {
-	__asm
 	{
-		mov eax, fs:[0]
-		push -1
-		push 01029600h
-		push eax
-		xor eax, eax
-		mov fs:[0], esp
-		mov dword ptr [g_012F3930], eax
-		mov dword ptr [g_012F3934], eax
-		call dword ptr [esp + 10h]
-		mov ecx, [esp]
-		mov fs:[0], ecx
-		add esp, 0Ch
+		Rva004C6AA0Object object;
+		for (int i = 0; i < 0; ++i)
+		{
+			Rva004C6AA0Local first;
+			Rva004C6AA0Local second;
+			Rva004C6AA0Local third;
+		}
 	}
+	{
+		Rva004C6AA0Object object;
+		for (int i = 0; i < 0; ++i)
+		{
+			Rva004C6AA0Local first;
+			Rva004C6AA0Local second;
+		}
+	}
+
+	g_012F3930 = 0;
+	g_012F3934 = 0;
+	a();
 }
 
 class BfmeB1033
