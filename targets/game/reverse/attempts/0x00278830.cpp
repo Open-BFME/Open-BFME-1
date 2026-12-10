@@ -4,6 +4,17 @@
 //
 // Retail 0x00278830: walk Object+0x214 while not isKindOf(0x6c), then
 // flag at AI+0x324, isIdle at vtable +0x180, locomotor-goal at +0x1d8.
+//
+// 2026-12-10 (wave 9, lane E): the bank kept in this file was the 101 B form
+// (`return ai->m_locomotorGoalType != 0;`), two bytes over retail because the
+// load lands in ECX and MSVC then needs `xor eax,eax` before `setne al`. The
+// explicit `(Bool)(...)` cast below is the 99/99 B spelling the 2026-12-01
+// handoff measured: 26 non-reloc diffs, shape 0.974, two structural ones only
+// (the ai/next ESI-EDI pair and the `ai = next` copy placed after the reload).
+// Four further loop shapes (for(;linked;), while with the copy last, for(;;)
+// with a bottom test, combined guard) are all 99/99 B with the same two, so
+// the pair is not reachable from the loop's shape. Pragma-scoped /Os measured
+// and closed: see 20261210-laneE-wave9-donor-disposition.md.
 
 typedef bool Bool;
 
@@ -93,5 +104,5 @@ Bool AIUpdateInterface::bfmeBlocksFormationRefresh()
 		return true;
 	if (ai->isIdle())
 		return false;
-	return ai->m_locomotorGoalType != 0;
+	return (Bool)(ai->m_locomotorGoalType != 0);
 }
