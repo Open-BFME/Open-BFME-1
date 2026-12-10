@@ -1974,6 +1974,7 @@ argument spelling; the lever is for NEW scratch-class banks.
 | `Rva21B310RelationshipCapacity::accepts` 0x0021B310 (75 B) | `getOwner()` into `getRelationship`; the bank's `volatile` became unnecessary | 2 bytes |
 | `Gen0029BDE0::walk` 0x0029BDE0 (98 B) | local `key` into `isEquivalentTo` | 4 bytes |
 | `Rva0024C420Owner::notifyNested` 0x0024C420 (210 B) | local for the sibling argument `*(this-0x18)` | 2 bytes |
+| `BfmeAptScreenSkirmish::rva0057EDB0` 0x0057EDB0 (514 B, 2026-12-10) | inline accessor on the +0x424 window link for the `GadgetTextEntrySetText` argument; a named block-scope local instead put the entry in EDI (+8 bytes, 337 diffs) | 39 bytes: four Apt dispatcher call sites and two tail-call vptr temps, each one step along |
 
 This lever does not reach callee-saved swaps (ESI/EDI, EBX/EBP), stack-slot
 or SIB residues. It also does nothing when the mismatch is in the function's
