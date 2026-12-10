@@ -15,3 +15,13 @@ Coord3D &Coord3D::SetXAxis()
     z = 0.0f;
     return *this;
 }
+
+// Retail stores z, then y, then x (0x0001986C), the reverse of the member
+// order, so the assignments are written in that order.
+Coord3D &Coord3D::SetZero()
+{
+    z = 0.0f;
+    y = 0.0f;
+    x = 0.0f;
+    return *this;
+}
