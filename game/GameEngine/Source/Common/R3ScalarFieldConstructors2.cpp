@@ -401,22 +401,25 @@ Rva00459D20::Rva00459D20()
 BFME_ZERO_SKIP_TWO_WIDE( Rva005CE7F0 )
 BFME_ZERO_SKIP_TWO_WIDE( Rva005CE8F0 )
 
-class Rva00651840
+// OverallStats::OverallStats, retail 0x00651840 (28 bytes): the Generals
+// WOLWelcomeMenu constructor, `wins[i] = losses[i] = 0` for the four stats
+// periods, losses stored first. ilt_oracle confirms the decoration exactly;
+// the seven static initializers in StaticInit/Rva00C6BC70BlockInitializers.cpp
+// run it on the stats blocks calcPercent reads. Evidence:
+// targets/game/reverse/identity_evidence/00651840-overallstats-ctor.md.
+// Four periods, as Generals' STATS_MAX.
+struct OverallStats
 {
-public:
-	Rva00651840();
-	int m_00, m_04, m_08, m_0C, m_10, m_14, m_18, m_1C;
+	OverallStats();
+	int wins[4];
+	int losses[4];
 };
-Rva00651840::Rva00651840()
+OverallStats::OverallStats()
 {
-	m_10 = 0;
-	m_00 = 0;
-	m_14 = 0;
-	m_04 = 0;
-	m_18 = 0;
-	m_08 = 0;
-	m_1C = 0;
-	m_0C = 0;
+	for (int i = 0; i < 4; ++i)
+	{
+		wins[i] = losses[i] = 0;
+	}
 }
 
 // Geometry::Geometry, retail 0x007BA110 (32 bytes): the W3D volumetric shadow
