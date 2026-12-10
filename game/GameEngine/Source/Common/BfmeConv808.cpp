@@ -10,6 +10,8 @@
 #pragma comment(linker, "/alternatename:?bfmeTwoEFFb@@YAXHPAX@Z=?j_0001327d@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeUpdEFE@BfmeNodeEFE@@QAEPAU1@XZ=?j_00048c61@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeUpdEFH@BfmeNodeEFH@@QAEPAU1@XZ=?j_00048c61@@YAXXZ")
+// ?bfmeClearEFG@BfmeThingEFG@@QAEXXZ is pinned at 0x0001D4B7 (symbols.csv), the 5-byte ILT that game/gen_small/thunks_013.cpp already defines as ?j_0001d4b7@@YAXXZ (matched gen-thunk, route 0x000D66F0 = 95 B Gen_hashraw_000d66f0); nothing defines the name. Bind the call there.
+#pragma comment(linker, "/alternatename:?bfmeClearEFG@BfmeThingEFG@@QAEXXZ=?j_0001d4b7@@YAXXZ")
 struct BfmeAEFC
 {
 	unsigned char m_bfmeHead[0x40];
