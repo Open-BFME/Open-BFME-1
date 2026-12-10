@@ -17,6 +17,18 @@ public:
 
 extern Rva1064B30Object *Rva1064B30;
 
+// The engine terrain-render pointer the impassable-area handlers read through a
+// null check; no export, string or class record names it, so the datum keeps an
+// address-derived name and only the flag byte its own bias proves is named.
+class Rva104AEC0Object
+{
+public:
+    unsigned char m_unrecovered_0000[0x3014];
+    bool m_showImpassableAreas;         // 0x3014, ID_VIEW_SHOWIMPASSABLEAREAS
+};
+
+extern Rva104AEC0Object *Rva104AEC0;
+
 // Only the fields the recovered handlers read are named; the rest stays unnamed storage.
 class WbView3d
 {
@@ -48,6 +60,7 @@ protected:
     void OnUpdateViewShowSoftWater(CCmdUI *pCmdUI);
     void OnViewShowclouds();
     void OnViewExtraBlends();
+    void OnViewShowimpassableareas();
     void OnUpdateViewShowentire3dmap(CCmdUI *pCmdUI);
     void OnUpdateViewShowtopdownview(CCmdUI *pCmdUI);
     void OnUpdateViewShowshadows(CCmdUI *pCmdUI);
@@ -212,4 +225,11 @@ void WbView3d::OnViewExtraBlends()
     Rva1064B30->m_extraBlends = Rva1064B30->m_extraBlends == 1 ? 2 : 1;
     ::AfxGetApp()->WriteProfileInt("MainFrame", "ShowExtraBlends",
                                    Rva1064B30->m_extraBlends > 1 ? 1 : 0);
+}
+
+void WbView3d::OnViewShowimpassableareas()
+{
+    if (Rva104AEC0) {
+        Rva104AEC0->m_showImpassableAreas = !Rva104AEC0->m_showImpassableAreas;
+    }
 }
