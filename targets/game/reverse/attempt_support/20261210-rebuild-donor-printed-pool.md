@@ -15,7 +15,8 @@ Wave 53, rebuild-corps lane. Donor `inputs/reference/bfme2-rebuild` @
   LANAPI rows). String-literal matching of all 883 dumps against the donor
   added no new pair.
 - Landed this wave: 0x0057EDB0 (BfmeAptScreenSkirmish slot 5, donor
-  `AptSkirmish::OnUpdateData`), commit 6f91b804d.
+  `AptSkirmish::OnUpdateData`), commit 6f91b804d. Exact but blocked by a
+  stale pin: 0x00741360 (commit e937473eb).
 
 | RVA | B | identity lead | donor body | state on 2026-12-10 |
 | --- | --- | --- | --- | --- |
@@ -32,7 +33,7 @@ Wave 53, rebuild-corps lane. Donor `inputs/reference/bfme2-rebuild` @
 | 0x00680980 | 1380 | NetPacket::getCommandList | NetPacket.cpp:4244 | BFME 2 adds an `S` tag and an `offset` local; retail BFME 1 passes `&i` |
 | 0x0068BAC0 | 999 | LANAPI::handleRequestGameLeave | LANAPIhandlers.cpp:366 | donor fixed the OnGameList path; zero-register residue, see 20261210-0068bac0-donor-ongamelist.md |
 | 0x008A15F0 | 718 | AptAnimationPoolData::tickIntervalTimers | AptAnimation.cpp:465 | 418 B |
-| 0x00741360 | 545 | W3DView::moveCameraOrLocatorAlongSplinePath | W3DView.cpp:1911 | its callee 0x003A1A30 is still a dump, so the unit cannot link yet |
+| 0x00741360 | 545 | W3DView::moveCameraOrLocatorAlongSplinePath (ILT-confirmed) | W3DView.cpp:1911 | EXACT, banked; landing blocked by the stale pin `moveAlongWaypointPath` (20261210-00741360-spline-step-landing.md) |
 | 0x0017E480 | 800 | AIHuntState::update | AIStates.cpp:2638 | ESI/EDI mirror |
 | 0x001043B0 | 572 | DataChunkOutput::writeDict | DataChunk.cpp:534 | 13 B scheduling |
 
