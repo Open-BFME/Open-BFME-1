@@ -13,6 +13,9 @@
 #include "Common/GameType.h"
 
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
+// ?rva001CA2E0@Object@@QAEXXZ is pinned at 0x001CA2E0 (symbols.csv), which game/gen_asm/d_001c7e60.asm already defines as the matched 367-byte body ?d_001ca2e0@@YAXXZ (retail 0x001CA2E0, 367 B); nothing defines this spelling of the name. Bind the call to the body the pin names.
+#pragma comment(linker, "/alternatename:?rva001CA2E0@Object@@QAEXXZ=?d_001ca2e0@@YAXXZ")
+
 
 
 
