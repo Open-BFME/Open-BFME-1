@@ -23,6 +23,8 @@ class WbView3d
     bool m_showWeaponRanges;
     bool m_highlightTestArt;
     bool m_showLetterbox;
+    unsigned char m_unrecovered_265[0xF];
+    int m_partialMapSize;
 
 protected:
     void OnUpdateViewShowwireframe(CCmdUI *pCmdUI);
@@ -39,6 +41,7 @@ protected:
     void OnUpdateShowLetterbox(CCmdUI *pCmdUI);
     void OnUpdateViewShowModels(CCmdUI *pCmdUI);
     void OnUpdateViewGarrisoned(CCmdUI *pCmdUI);
+    void OnUpdateViewPartialmapsize96x96(CCmdUI *pCmdUI);
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -109,4 +112,9 @@ void WbView3d::OnUpdateViewShowModels(CCmdUI *pCmdUI)
 void WbView3d::OnUpdateViewGarrisoned(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showGarrisoned ? 1 : 0);
+}
+
+void WbView3d::OnUpdateViewPartialmapsize96x96(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_partialMapSize == 97 ? 1 : 0);
 }
