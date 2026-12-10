@@ -48,6 +48,9 @@ class Weapon;
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
 
 #include "../../../Include/Common/Enums/PathfindLayerEnum.h"
+// ?iterateCellsAlongLine@Pathfinder@@AAEXPBUICoord2D@@0W4PathfindLayerEnum@@PAUMADStruct@@@Z is pinned at 0x00014092 (symbols.csv), the 5-byte ILT that game/gen_small/thunks_009.cpp already defines as ?j_00014092@@YAXXZ (matched gen-thunk, route 0x003ED9F0 = 478 B ?iterateCellsAlongLine@Pathfinder@@AAEHPBUICoord2D@@0W4PathfindLayerEnum@@PAUMADStruct@@@Z); nothing defines the name. Bind the call there.
+#pragma comment(linker, "/alternatename:?iterateCellsAlongLine@Pathfinder@@AAEXPBUICoord2D@@0W4PathfindLayerEnum@@PAUMADStruct@@@Z=?j_00014092@@YAXXZ")
+
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h
 class AIUpdateInterface
