@@ -5207,3 +5207,29 @@ loop and branch form. Why the allocator responds this way is not established.
 
 Source: game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00372FA0.cpp.
 Evidence: `targets/game/reverse/identity_evidence/00372fa0-castlebehavior-id-vector-select.md`.
+
+## An MMX/SSE intrinsic forces the `and esp,-8` prologue even with no `__m64` object (2026-12-10)
+
+Mismatch: 0x009C6C20 `?bfmePackXor80Mmx@@YAXPAX0PBXH@Z` (55 B) is retail's
+`push ebp / mov ebp,esp / push ebx` frame with MMX in the loop body and no stack
+realignment. It is one of 35 servable `__emit` lifts whose retail body contains
+MMX/XMM instructions inside a plain frame.
+
+Two intrinsic spellings were compiled for this function this round (`/DNDEBUG
+/MD /EHsc`), and both emit `and esp,0xfffffff8` at +0x03 plus a spilled 4-byte
+slot, which is the whole difference:
+
+- `const __m64 *m` dereferenced twice inside `_mm_xor_si64` — 75 B;
+- **no `__m64` object of any kind**, every operand a dereferenced memory
+  location and every value an intrinsic result — 69 B, same prologue.
+
+So the trigger is not a *declared local* of aligned type, which is what the
+align(8)/align(16) row above describes: the frame is realigned as soon as the
+function contains an MMX/SSE intrinsic at all. That closes the "write the
+intrinsics without a local" escape, and it means these bodies cannot be
+authored as C++ with this toolchain — retail's source form for them was
+hand-written `__asm`, which the ledger scores as `asm_only` and hooks refuse as
+a conversion.
+
+Evidence: `targets/game/reverse/re_attempts.log` entry for 0x009C6C20;
+family map in `targets/game/reverse/attempt_support/wave9-laneG-lift-queue-saturation.md`.
