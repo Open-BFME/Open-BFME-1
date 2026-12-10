@@ -28,6 +28,7 @@ protected:
     void OnLockHorizontal();
     void OnUpdateLockHorizontal(CCmdUI *pCmdUI);
     void OnPickInfantry();
+    void OnPickRoads();
     void OnPickSounds();
     void OnPickDebris();
     void OnPickNatural();
@@ -73,4 +74,9 @@ void WbView::OnPickDebris()
 void WbView::OnPickSounds()
 {
     m_pickSounds = !m_pickSounds;
+}
+
+void WbView::OnPickRoads()
+{
+    m_pickRoads = !m_pickRoads;
 }
