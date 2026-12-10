@@ -163,6 +163,15 @@ enum D3DCMPFUNC { D3DCMP_NOTEQUAL = 6, D3DCMP_GREATEREQUAL = 7, D3DCMP_ALWAYS = 
 enum D3DSTENCILOP { D3DSTENCILOP_KEEP = 1, D3DSTENCILOP_REPLACE = 3 };
 
 struct ShadowDecalBuffer007B14A0;
+// The real D3D types of the two decal buffers. The matched pointers at
+// 0x01306F1C/0x01306F20 are defined this way, and 0x01306E04/0x01306E08 are the
+// decal pair W3DProjectedShadow.cpp:120-121 defines; declaring them as the
+// ShadowDecalBuffer007B14A0 shadow gave retail's data two identities per address
+// (?shadowDecalVertexBufferD3D@@3PAUShadowDecalBuffer007B14A0@@A and
+// ?shadowDecalIndexBufferD3D@@3PAUShadowDecalBuffer007B14A0@@A), which the dir32
+// record refused.
+struct IDirect3DVertexBuffer8;
+struct IDirect3DIndexBuffer8;
 
 // The D3D9 device interface; only the slots this body calls are named.
 #define DEVICE_SLOT(n) virtual void __stdcall slot##n();
@@ -336,7 +345,7 @@ struct SHADOW_DECAL_VERTEX
 
 #define SHADOW_DECAL_FVF 0x242
 
-extern ShadowDecalBuffer007B14A0 *shadowDecalVertexBufferD3D;
+extern IDirect3DVertexBuffer8 *shadowDecalVertexBufferD3D;
 extern ShadowDecalBuffer007B14A0 *shadowDecalIndexBufferD3D;
 extern int nShadowDecalVertsInBuf;
 extern int nShadowDecalStartBatchVertex;
@@ -440,7 +449,7 @@ void W3DProjectedShadowManager::flush007B14A0(unsigned type, ShadowTexture007B6D
 
 	m_pDev->SetIndices(shadowDecalIndexBufferD3D);
 	m_pDev->SetTransform(0x100, &mWorld);
-	m_pDev->SetStreamSource(0, shadowDecalVertexBufferD3D, 0, sizeof(SHADOW_DECAL_VERTEX));
+	m_pDev->SetStreamSource(0, (ShadowDecalBuffer007B14A0 *)shadowDecalVertexBufferD3D, 0, sizeof(SHADOW_DECAL_VERTEX));
 	m_pDev->SetFVF(SHADOW_DECAL_FVF);
 
 	if (DX8Wrapper::_Is_Triangle_Draw_Enabled()) {
