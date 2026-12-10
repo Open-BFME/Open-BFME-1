@@ -45,6 +45,7 @@ protected:
     void OnUpdateViewPartialmapsize192x192(CCmdUI *pCmdUI);
     void OnUpdateViewPartialmapsize160x160(CCmdUI *pCmdUI);
     void OnUpdateViewPartialmapsize128x128(CCmdUI *pCmdUI);
+    void OnViewShowwireframe();
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -135,4 +136,10 @@ void WbView3d::OnUpdateViewPartialmapsize160x160(CCmdUI *pCmdUI)
 void WbView3d::OnUpdateViewPartialmapsize128x128(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_partialMapSize == 129 ? 1 : 0);
+}
+
+void WbView3d::OnViewShowwireframe()
+{
+    m_showWireframe = !m_showWireframe;
+    ::AfxGetApp()->WriteProfileInt("MainFrame", "ShowWireframe", m_showWireframe ? 1 : 0);
 }
