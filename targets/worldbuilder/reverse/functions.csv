@@ -58,3 +58,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnTexturesizingTile8x8@CWorldBuilderDoc@@IAEXXZ,0x000F9D45,15,matched,worldbuilder/WorldBuilderDoc.cpp,editor-size,mfc:CWorldBuilderDoc::OnTexturesizingTile8x8,deepseek-v4-1-flash
 ?OnUpdateViewShowAmbientSounds@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D5D52,28,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewShowAmbientSounds,deepseek-v4-1-flash
 ?OnUpdateViewBoundingBoxes@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D5637,28,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewBoundingBoxes,deepseek-v4-1-flash
+?OnLockHorizontal@WbView@@IAEXXZ,0x000D06BC,11,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnLockHorizontal,deepseek-v4-1-flash
