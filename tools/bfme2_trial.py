@@ -99,6 +99,24 @@ def flags_from(text, root, donor, mappings):
     return flags, includes
 
 
+def platform_sdk_include(text, env, root):
+    """Search the toolchain's PlatformSDK headers for a `// platformsdk` donor unit.
+
+    The donor's build (its tools/build.py source_needs_platformsdk) appends
+    Vc7/PlatformSDK/Include after Vc7/include for a unit that opts in with a
+    `// platformsdk` line; without it windows.h is missing. BFME 1 ships the
+    same VS2003 toolchain, so append the same directory of this repo's
+    toolchain, last: -I directories and Vc7/include keep precedence."""
+    if not re.search(r'^// platformsdk[ \t]*$', text, re.M):
+        return env
+    sdk = root / 'Vc7' / 'PlatformSDK' / 'Include'
+    if not sdk.is_dir():
+        raise ValueError(f'platformsdk include directory missing: {sdk}')
+    import build
+    env['INCLUDE'] = env['INCLUDE'] + (os.pathsep if os.name == 'nt' else ';') + build.wine_path(sdk)
+    return env
+
+
 def traced_dependencies(log):
     """(resolved dependency paths, unresolved notes) from -showIncludes output.
 
@@ -157,6 +175,7 @@ def compile_trial(args):
     staged.write_text(rewritten, encoding='utf-8')
     obj = folder / 'donor.obj'
     command, env = build.compiler_command(staged, obj)
+    env = platform_sdk_include(text, env, build.vc71_root())
     command = command[:-2] + flags + ['-I' + str(p) for p in includes] + ['-showIncludes'] + command[-2:]
     env.pop('CL', None)
     env.pop('_CL_', None)

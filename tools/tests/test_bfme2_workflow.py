@@ -117,6 +117,20 @@ def test_quoted_include_maps_nested_reference_and_windows_case(tmp_path):
     assert trial.quoted_include('Missing.h', [unit], root, donor) is None
 
 
+def test_platformsdk_unit_searches_toolchain_sdk_last(tmp_path, monkeypatch):
+    # A `// platformsdk` donor unit needs the toolchain's own SDK headers
+    # (windows.h), searched after Vc7/include as the donor build does.
+    import build
+    monkeypatch.setattr(build, 'wine_path', lambda path: 'W:' + Path(path).name)
+    sdk=tmp_path/'Vc7/PlatformSDK/Include'; sdk.mkdir(parents=True)
+    sep=';' if trial.os.name != 'nt' else trial.os.pathsep
+    env=trial.platform_sdk_include('// platformsdk\n#include <windows.h>\n', {'INCLUDE':'W:include'}, tmp_path)
+    assert env['INCLUDE'] == 'W:include' + sep + 'W:Include'
+    assert trial.platform_sdk_include('// not platformsdk\n', {'INCLUDE':'W:include'}, tmp_path)['INCLUDE'] == 'W:include'
+    with pytest.raises(ValueError, match='platformsdk include directory missing'):
+        trial.platform_sdk_include('// platformsdk\n', {'INCLUDE':'W:include'}, tmp_path/'none')
+
+
 def test_explicit_mapping_and_quoted_flags_preserve_context(tmp_path):
     root=tmp_path/'bfme1'; donor=root/'donor'
     (root/'inputs/reference/shims/local').mkdir(parents=True)
