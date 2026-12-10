@@ -28,6 +28,7 @@ protected:
     void OnLockHorizontal();
     void OnUpdateLockHorizontal(CCmdUI *pCmdUI);
     void OnPickInfantry();
+    void OnUpdatePickInfantry(CCmdUI *pCmdUI);
     void OnPickAnything();
     void OnPickWaypoints();
     void OnPickRoads();
@@ -95,4 +96,9 @@ void WbView::OnPickAnything()
     for (int i = 0; i < 16; ++i) {
         flags[i] = 1;
     }
+}
+
+void WbView::OnUpdatePickInfantry(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_pickInfantry ? 1 : 0);
 }
