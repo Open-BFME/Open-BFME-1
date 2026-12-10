@@ -116,7 +116,6 @@ dir32,0x0110B5F0,?m_shellMenuSchemeFieldParseTable@ShellMenuSchemeManager@@2QBUF
 dir32,0x0110B638,?g_shellMenuSchemeImageFieldParse@@3QBUFieldParse@@B,"retail 0x0110B638 is already recorded as ?g_shellMenuSchemeImageFieldParse@@3QBEB; reference that name, not a new one"
 dir32,0x0110B6A0,?g_shellMenuSchemeLineFieldParse@@3QBUFieldParse@@B,"retail 0x0110B6A0 is already recorded as ?g_shellMenuSchemeLineFieldParse@@3QBEB; reference that name, not a new one"
 dir32,0x01110500,?g_01110500@FXParticleSystem@@3QBUModuleCategoryEntry@1@B,"nothing in the ledger owns 0x01110500. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
-dir32,0x01111360,??_7T1Derived_005DEC40@@6BBfmeHolderCU@@@,"retail 0x01111360 is already recorded as ??_7Rva005ED310@@6BV3NodeHead@@@ (+1 more); reference that name, not a new one"
 dir32,0x01111824,?g_01111824@@3QBDB,"retail 0x01111824 is already recorded as ??_7?$DefaultParticleModule@$04@FXParticleSystem@@6BParticleModuleSnapshotSlice@1@@ (+3 more); reference that name, not"
 dir32,0x0111182C,??_7U1Ctor_005E3300@@6BBfmeHolderCU@@@,"retail 0x0111182C is already recorded as ??_7?$DefaultParticleModule@$04@FXParticleSystem@@6BT1A1_005DD290@@@ (+3 more); reference that name, not a new one"
 dir32,0x01111994,??_7T1Derived_005E38E0@@6BBfmeHolderCU@@@,"retail 0x01111994 is already recorded as ??_7?$DefaultParticleModule@$03@FXParticleSystem@@6BT1A1_005DD290@@@ (+3 more); reference that name, not a new one"
