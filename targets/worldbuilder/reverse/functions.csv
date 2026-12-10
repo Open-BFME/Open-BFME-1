@@ -49,3 +49,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??8Xfer@@UAEAAV0@AAM@Z,0x00015A84,28,matched,game/GameEngine/Source/Common/System/Xfer.cpp,engine-size,export,deepseek-v4-1-flash
 ?OnEditCameraoptions@CMainFrame@@IAEXXZ,0x000723CD,14,matched,worldbuilder/MainFrm.cpp,editor-size,mfc:CMainFrame::OnEditCameraoptions,deepseek-v4-1-flash
 ?OnUpdateWindowPreview800x600@CWB3dFrameWnd@@IAEXPAVCCmdUI@@@Z,0x000CC5BE,44,matched,worldbuilder/WBFrameWnd.cpp,editor-size,mfc:CWB3dFrameWnd::OnUpdateWindowPreview800x600,deepseek-v4-1-flash
+?OnTexturesizingTile4x4@CWorldBuilderDoc@@IAEXXZ,0x000F9D1B,15,matched,worldbuilder/WorldBuilderDoc.cpp,editor-size,mfc:CWorldBuilderDoc::OnTexturesizingTile4x4,deepseek-v4-1-flash

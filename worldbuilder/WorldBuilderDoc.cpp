@@ -8,6 +8,7 @@ class CWorldBuilderDoc
 
 protected:
     void OnEditLinkCenters();
+    void OnTexturesizingTile4x4();
     void OnUpdateEditLinkCenters(CCmdUI *pCmdUI);
 };
 
@@ -19,4 +20,9 @@ void CWorldBuilderDoc::OnEditLinkCenters()
 void CWorldBuilderDoc::OnUpdateEditLinkCenters(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_linkCenters ? 1 : 0);
+}
+
+void CWorldBuilderDoc::OnTexturesizingTile4x4()
+{
+    ::AfxMessageBox("Feature not currently enabled.", MB_OK);
 }
