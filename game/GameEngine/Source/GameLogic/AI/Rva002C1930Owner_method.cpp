@@ -19,6 +19,9 @@
 // answers getCurrentVictim() and receives the final steering delta.
 
 #include "../../../Include/Common/ScalarTypes.h"
+// ?bfmeDeltaTo@BfmeDeltaOwner@@QAEXPAXPAD@Z is pinned at 0x0002EB59 (symbols.csv), the 5-byte ILT that game/gen_small/thunks_022.cpp already defines as ?j_0002eb59@@YAXXZ (matched gen-thunk, route 0x001DD650 = 25 B ?bfmeGoBLB@@YGPAXPAXPAD@Z); nothing defines the name. Bind the call there.
+#pragma comment(linker, "/alternatename:?bfmeDeltaTo@BfmeDeltaOwner@@QAEXPAXPAD@Z=?j_0002eb59@@YAXXZ")
+
 
 
 
