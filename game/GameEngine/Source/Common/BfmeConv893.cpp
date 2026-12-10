@@ -118,6 +118,9 @@ class BfmeOwnFDD
 public:
 	void bfmeOneFDD();
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_0003c8d0@@YAXXZ
+// (game/gen_small/thunks_029.cpp, matched gen-thunk, target 0x00650D80), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeOneFDD@BfmeOwnFDD@@QAEXXZ=?j_0003c8d0@@YAXXZ")
 
 struct BfmeThingFDD
 {
