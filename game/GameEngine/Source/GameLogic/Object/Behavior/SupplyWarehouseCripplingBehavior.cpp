@@ -1,9 +1,11 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/sweep
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SupplyWarehouseCripplingBehavior.h
+// Slot zero of the dedicated table 0x00CA7048 is this class's scalar deleting
+// destructor (ILT 0x0000D10C -> 0x0020D8F0): the module data's virtual
+// destructor, as in BFME2-Rebuild's ModuleData-derived declaration.
 class SupplyWarehouseCripplingBehaviorModuleData
 {
-	virtual void virtualAnchor( void ) = 0;
 	unsigned int m_padding;
 	unsigned int m_first;
 	unsigned int m_second;
@@ -11,6 +13,7 @@ class SupplyWarehouseCripplingBehaviorModuleData
 
 public:
 	SupplyWarehouseCripplingBehaviorModuleData( void );
+	virtual ~SupplyWarehouseCripplingBehaviorModuleData();
 };
 
 SupplyWarehouseCripplingBehaviorModuleData::SupplyWarehouseCripplingBehaviorModuleData( void )
