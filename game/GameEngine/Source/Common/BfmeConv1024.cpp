@@ -7,19 +7,12 @@
 #pragma comment(linker, "/alternatename:?bfmeAdd1024@BfmeTab1024@@QAEXHH@Z=?add@Rva8D0D80Table@@QAEXPAVRva8D0D80String@@PAVRva8D0D80Value@@@Z")
 #pragma comment(linker, "/alternatename:?bfmeClear1024@BfmeList1024@@QAEXXZ=?j_00015640@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeFind1024@BfmeM1024@@QAEPAVBfmeV1024@@H@Z=?j_0001d606@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeFind1024S@BfmeStore1024@@QAEPAUBfmeRec1024@@H@Z=?j_0001f253@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeSlot1024@BfmeSlots1024@@QAEPAPAVBfmeV1024@@H@Z=?j_000100a0@@YAXXZ")
 // stlport
 #include <deque>
 #include <windows.h>
 
 // Open-BFME5 conversions.
-
-// Retail 0x012F0898 is EA's GameLogic *TheGameLogic, defined once in
-// game/GameEngine/Source/GameLogic/System/GameLogic.cpp.  BfmeStore1024 is a
-// TU-local view of that object, reached here through the canonical global.
-class GameLogic;
-extern GameLogic *TheGameLogic;
 
 class BfmeV1024;
 
@@ -260,49 +253,4 @@ void AssetManagerImpl::UnloadAsset(BfmeE1024 *item)
 		item->slot1C();
 		item->m_bfmeFlags = (item->m_bfmeFlagsShared & 0xff07ffff) | 0x70000;
 	}
-}
-
-
-struct BfmeRec1024
-{
-	char m_bfmePad[0x344];
-	char m_bfmeFlags;
-};
-
-class BfmeStore1024
-{
-public:
-	BfmeRec1024 *bfmeFind1024S(int id);
-};
-
-static inline BfmeStore1024 *bfmeStore1024(void)
-{
-	return (BfmeStore1024 *)TheGameLogic;
-}
-
-class BfmeF1024
-{
-public:
-	char bfmeGo1024F(void);
-
-	char m_bfmePad[0x20];
-	int m_bfmeId;
-};
-
-char BfmeF1024::bfmeGo1024F(void)
-{
-	int id = m_bfmeId;
-
-	if (id == 0)
-		return 0;
-
-	BfmeRec1024 *r = bfmeStore1024()->bfmeFind1024S(id);
-
-	if (r == 0)
-		return 1;
-
-	char f = r->m_bfmeFlags;
-
-	f &= 1;
-	return f;
 }

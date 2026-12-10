@@ -626,15 +626,9 @@ void StateMachine::setGoalObject( const Object *obj )
 }
 
 //-----------------------------------------------------------------------------
-// ?isGoalObjectDestroyed@StateMachine@@ present-unmatched
-Bool StateMachine::isGoalObjectDestroyed() const
-{ 
-	if (m_goalObjectID == 0) 
-	{
-		return false; // never had a goal object
-	}
-	return getGoalObject() == NULL;
-}
+// Retail StateMachine::isGoalObjectDestroyed (0x000A1D80) is implemented in
+// StateMachine_getGoalObject.cpp: BFME also tests the found goal's
+// effectively-dead bit, so this Zero Hour body is not retail's.
 
 //-----------------------------------------------------------------------------
 // StateMachine::halt is defined by the matched body in StateMachine_getGoalObject.cpp (retail 0x000A00A0).
@@ -653,16 +647,8 @@ void StateMachine::internalSetGoalObject( const Object *obj )
 }
 
 //-----------------------------------------------------------------------------
-// Retail StateMachine::getGoalObject (0x000A1490) is implemented in
-// StateMachine_getGoalObject.cpp.
-
-//-----------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/StateMachine_getGoalObject.cpp
-// ?getGoalObject@StateMachine@@ present-unmatched
-const Object *StateMachine::getGoalObject() const
-{ 
-	return TheGameLogic->findObjectByID( m_goalObjectID ); 
-}
+// Retail StateMachine::getGoalObject (0x000A1490) and its const overload
+// (0x000A14B0) are implemented in StateMachine_getGoalObject.cpp.
 
 //-----------------------------------------------------------------------------
 // Retail has no call here: the lock flag at +0x40 and a null argument both fall

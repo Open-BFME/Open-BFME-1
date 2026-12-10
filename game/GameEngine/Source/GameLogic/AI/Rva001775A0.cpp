@@ -62,23 +62,13 @@ class StateMachine
 {
 public:
 	Object *getGoalObject();
+	bool isGoalObjectDestroyed() const;
 
 	void *m_vtable;							// +0x00
 	unsigned char m_pad004[0x10 - 0x04];
 	Object *m_owner;							// +0x10
 	unsigned char m_pad014[0x20 - 0x14];
 	int m_goalObjectID;						// +0x20
-};
-
-// The helper's recovered declaration and +0x20 id layout are in
-// BfmeConv1024.cpp; this receiver is the state-machine pointer at this+0x1c.
-class BfmeF1024
-{
-public:
-	char bfmeGo1024F();
-
-	unsigned char m_pad000[0x20];
-	int m_bfmeId;							// +0x20
 };
 
 // Recovered helper signature in Bfme5TinyTwentyFive.cpp.
@@ -149,7 +139,7 @@ StateReturnType Rva001775A0::method()
 			objectTemplate = objectTemplate->m_nextOverride->getFinalOverride();
 		if (((const unsigned char *)objectTemplate)[0x49d] != 0)
 		{
-			if (((BfmeF1024 *)machine)->bfmeGo1024F() == 0)
+			if (!machine->isGoalObjectDestroyed())
 			{
 				if (Glo012F0239 && TheCRCParameterCheck)
 					((Rva001775A0CritterLog)j_0003a17a)(TheCRCParameterCheck,
