@@ -76,6 +76,20 @@ public:
 	int m_pad[ 4 ];
 };
 
+// The rows the macros below still build stamp a primary vftable that
+// dir32_addresses.csv owns as `??_7T4Derived_<row>@@6BT1A1_005DD290@@@`: the
+// base subobject table is spelled after the 0x005DD290 constructor's ADDRESS,
+// the spelling the explicit rows above and T1BaseForwardingCtors.cpp already
+// use for the same class.  An empty level with an inline forwarding
+// constructor adds no member and no byte -- the `call` still resolves to the
+// matched ??0BfmeHolderCU@@QAE@PAPAVBfmeListCU@@PAX@Z -- so only the class
+// name the base subobject's vftable is emitted under changes.
+class T1A1_005DD290 : public BfmeHolderCU
+{
+public:
+	T1A1_005DD290( BfmeListCU **list, void *b ) : BfmeHolderCU( list, b ) {}
+};
+
 // A secondary base is a bare vptr.  Named after the vftable address retail
 // stores through it.
 #define T4_SECOND_BASE( VT )                                                  \
@@ -94,40 +108,40 @@ public:
 // three vptrs: first base at 0, bare vptr bases at 0x14 and 0x18
 #define T4_FORWARDING_CTOR_3( ROW, VT1, VT2 )                                 \
 	class T4Derived_##ROW                                                     \
-		: public BfmeHolderCU, public T4A2_##VT1, public T4A2_##VT2            \
+		: public T1A1_005DD290, public T4A2_##VT1, public T4A2_##VT2           \
 	{                                                                         \
 	public:                                                                   \
 		T4Derived_##ROW( void *a, void *b );                                  \
 	};                                                                        \
 	T4Derived_##ROW::T4Derived_##ROW( void *a, void *b )                      \
-		: BfmeHolderCU( reinterpret_cast<BfmeListCU **>( a ), b )            \
+		: T1A1_005DD290( reinterpret_cast<BfmeListCU **>( a ), b )          \
 	{                                                                         \
 	}
 
 // two vptrs: first base at 0, one bare vptr base at 0x14
 #define T4_FORWARDING_CTOR_2( ROW, VT1 )                                      \
 	class T4Derived_##ROW                                                     \
-		: public BfmeHolderCU, public T4A2_##VT1                               \
+		: public T1A1_005DD290, public T4A2_##VT1                              \
 	{                                                                         \
 	public:                                                                   \
 		T4Derived_##ROW( void *a, void *b );                                  \
 	};                                                                        \
 	T4Derived_##ROW::T4Derived_##ROW( void *a, void *b )                      \
-		: BfmeHolderCU( reinterpret_cast<BfmeListCU **>( a ), b )            \
+		: T1A1_005DD290( reinterpret_cast<BfmeListCU **>( a ), b )          \
 	{                                                                         \
 	}
 
 // three vptrs plus the flag base at 0x1C
 #define T4_FORWARDING_CTOR_3F( ROW, VT1, VT2 )                                \
 	class T4Derived_##ROW                                                     \
-		: public BfmeHolderCU, public T4A2_##VT1, public T4A2_##VT2,           \
+		: public T1A1_005DD290, public T4A2_##VT1, public T4A2_##VT2,          \
 		  public T4A4_Flags2                                                  \
 	{                                                                         \
 	public:                                                                   \
 		T4Derived_##ROW( void *a, void *b );                                  \
 	};                                                                        \
 	T4Derived_##ROW::T4Derived_##ROW( void *a, void *b )                      \
-		: BfmeHolderCU( reinterpret_cast<BfmeListCU **>( a ), b )            \
+		: T1A1_005DD290( reinterpret_cast<BfmeListCU **>( a ), b )          \
 	{                                                                         \
 	}
 
@@ -145,6 +159,13 @@ T4_SECOND_BASE( 0110F9E4 )
 T4_SECOND_BASE( 0110FA14 )
 T4_SECOND_BASE( 0110F9E8 )
 
+// retired debt: ??_7T4Derived_005EEA10@@6BBfmeHolderCU@@@ -> ??_7T4Derived_005EEA10@@6BT1A1_005DD290@@@ (0x0111305C)
+// retired debt: ??_7T4Derived_005FC870@@6BBfmeHolderCU@@@ -> ??_7T4Derived_005FC870@@6BT1A1_005DD290@@@ (0x01113260)
+// retired debt: ??_7T4Derived_005FEA00@@6BBfmeHolderCU@@@ -> ??_7T4Derived_005FEA00@@6BT1A1_005DD290@@@ (0x011131F8)
+// retired debt: ??_7T4Derived_005FFB60@@6BBfmeHolderCU@@@ -> ??_7T4Derived_005FFB60@@6BT1A1_005DD290@@@ (0x011131AC)
+// retired debt: ??_7T4Derived_005FFD60@@6BBfmeHolderCU@@@ -> ??_7T4Derived_005FFD60@@6BT1A1_005DD290@@@ (0x01113190)
+// retired debt: ??_7T4Derived_005F2C60@@6BBfmeHolderCU@@@ -> ??_7T4Derived_005F2C60@@6BT1A1_005DD290@@@ (0x01112EA0)
+// retired debt: ??_7T4Derived_005FC8C0@@6BBfmeHolderCU@@@ -> ??_7T4Derived_005FC8C0@@6BT1A1_005DD290@@@ (0x01113244)
 T4_FORWARDING_CTOR_3( 005EEA10, 01110898, 0110F978 )
 // 0x01113040 is the vftable the dir32 record owns as
 // ??_7T1BaseForward_005EEBC0@@6BBfmeHolderCU@@@ (+2 more); this class's own
