@@ -17,6 +17,7 @@ class WbView3d
     bool m_showBoundingBoxes;
     bool m_showSightRanges;
     bool m_showWeaponRanges;
+    bool m_highlightTestArt;
 
 protected:
     void OnUpdateViewShowwireframe(CCmdUI *pCmdUI);
@@ -29,6 +30,7 @@ protected:
     void OnUpdateViewBoundingBoxes(CCmdUI *pCmdUI);
     void OnUpdateViewSightRanges(CCmdUI *pCmdUI);
     void OnUpdateViewWeaponRanges(CCmdUI *pCmdUI);
+    void OnUpdateHighlightTestArt(CCmdUI *pCmdUI);
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -79,4 +81,9 @@ void WbView3d::OnUpdateViewSightRanges(CCmdUI *pCmdUI)
 void WbView3d::OnUpdateViewWeaponRanges(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showWeaponRanges ? 1 : 0);
+}
+
+void WbView3d::OnUpdateHighlightTestArt(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_highlightTestArt ? 1 : 0);
 }
