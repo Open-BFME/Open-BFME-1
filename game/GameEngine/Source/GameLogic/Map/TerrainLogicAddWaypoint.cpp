@@ -35,7 +35,10 @@ public:
   call.raw=j_00009304; return (this->*call.typed)();
  }
 };
-extern Key001ABC90 g_Key001ABC90_012A77B8,g_Key001ABC90_012A77C0,g_Key001ABC90_012A77C8,g_Key001ABC90_012A77D0,g_Key001ABC90_012A77D8,g_Key001ABC90_012A77E0;
+// The six name keys addWaypoint reads sit at 0x012A77B8..0x012A77E0, one 8-byte
+// Key001ABC90 each; retail's operand dwords witness the addresses and nothing in
+// the record or the data ledger owns them, so they keep the address as their name.
+extern Key001ABC90 g_Va012A77B8,g_Va012A77C0,g_Va012A77C8,g_Va012A77D0,g_Va012A77D8,g_Va012A77E0;
 
 class Rva0002FF6DStringPresenceThunk {
 public: AsciiString forward(int key, bool *exists) const;
@@ -66,12 +69,12 @@ void TerrainLogic::addWaypoint(MapObject *object) {
  Position001ABC90 loc=*object->location001ABC90();
  bool exists;
  AsciiString label1,label2,label3;
- label1=object->properties001ABC90()->forward(g_Key001ABC90_012A77B8.key(),&exists);
- label2=object->properties001ABC90()->forward(g_Key001ABC90_012A77C0.key(),&exists);
- label3=object->properties001ABC90()->forward(g_Key001ABC90_012A77C8.key(),&exists);
- bool bidirectional=(object->properties001ABC90()->*boolCall.typed)(g_Key001ABC90_012A77D0.key(),&exists);
+ label1=object->properties001ABC90()->forward(g_Va012A77B8.key(),&exists);
+ label2=object->properties001ABC90()->forward(g_Va012A77C0.key(),&exists);
+ label3=object->properties001ABC90()->forward(g_Va012A77C8.key(),&exists);
+ bool bidirectional=(object->properties001ABC90()->*boolCall.typed)(g_Va012A77D0.key(),&exists);
  new Rva001A2D50Node((object->*idCall.typed)(),object->getWaypointName(),
   *(const Rva001AB600Arg*)&loc,label1,label2,label3,bidirectional,
-  (object->properties001ABC90()->*intCall.typed)(g_Key001ABC90_012A77D8.key(),&exists),
-  object->properties001ABC90()->forward(g_Key001ABC90_012A77E0.key(),&exists));
+  (object->properties001ABC90()->*intCall.typed)(g_Va012A77D8.key(),&exists),
+  object->properties001ABC90()->forward(g_Va012A77E0.key(),&exists));
 }
