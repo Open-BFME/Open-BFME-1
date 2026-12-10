@@ -277,7 +277,7 @@ extern ScriptEngine *TheScriptEngine;
 class ObjectTypesTemp
 {
 public:
-	ObjectTypesTemp() { m_types = new ObjectTypes; }
+	ObjectTypesTemp() : m_types(0) { m_types = new ObjectTypes; }
 	~ObjectTypesTemp() { delete m_types; }
 
 	ObjectTypes *m_types;
