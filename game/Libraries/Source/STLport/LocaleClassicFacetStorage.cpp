@@ -231,3 +231,7 @@ public:
 // 0x0130B570 (.bss, 0x228 bytes up to g_classic0130B798)
 // Matched data owner: ?g_classic0130B570@@3V?$time_put@DV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@A at VA 0x0130B570.
 _STL::time_put<char, _STL::ostreambuf_iterator<char, _STL::char_traits<char> > > g_classic0130B570;
+
+// 0x0130B7F0 (.bss, 0x228 bytes up to g_classic0130BA18)
+// Matched data owner: ?g_classic0130B7F0@@3V?$time_put@GV?$ostreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@A at VA 0x0130B7F0.
+_STL::time_put<unsigned short, _STL::ostreambuf_iterator<unsigned short, _STL::char_traits<unsigned short> > > g_classic0130B7F0;
