@@ -105,3 +105,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnUpdateViewShowObjects@WbView@@IAEXPAVCCmdUI@@@Z,0x000D04D9,25,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdateViewShowObjects,deepseek-v4-1-flash-1017
 ?OnUpdateViewShowwaypoints@WbView@@IAEXPAVCCmdUI@@@Z,0x000D073B,25,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdateViewShowwaypoints,deepseek-v4-1-flash-1017
 ?OnUpdateViewShowpolygontriggers@WbView@@IAEXPAVCCmdUI@@@Z,0x000D0797,25,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdateViewShowpolygontriggers,deepseek-v4-1-flash-1017
+?OnViewShowpolygontriggers@WbView@@IAEXXZ,0x000D075A,49,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnViewShowpolygontriggers,deepseek-v4-1-flash-1017

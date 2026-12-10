@@ -49,6 +49,7 @@ protected:
     void OnUpdateViewShowObjects(CCmdUI *pCmdUI);
     void OnUpdateViewShowwaypoints(CCmdUI *pCmdUI);
     void OnUpdateViewShowpolygontriggers(CCmdUI *pCmdUI);
+    void OnViewShowpolygontriggers();
     void OnUpdateShowNames(CCmdUI *pCmdUI);
     void OnUpdateShowTerrain(CCmdUI *pCmdUI);
     void OnUpdateViewSnaptogrid(CCmdUI *pCmdUI);
@@ -189,4 +190,11 @@ void WbView::OnUpdateViewShowwaypoints(CCmdUI *pCmdUI)
 void WbView::OnUpdateViewShowpolygontriggers(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showPolygonTriggers ? 1 : 0);
+}
+
+void WbView::OnViewShowpolygontriggers()
+{
+    m_showPolygonTriggers = !m_showPolygonTriggers;
+    ::AfxGetApp()->WriteProfileInt("MainFrame", "ShowPolygonTriggers",
+                                   m_showPolygonTriggers ? 1 : 0);
 }
