@@ -21,6 +21,35 @@ when a declaration-only specialization was added only to force a call out of
 line and the residue is a reloaded or spilled local container header. Source:
 `game/GameEngine/Source/GameLogic/Object/Contain/HordeGarrisonContain.cpp`.
 
+## Regalloc and slot residues: restore the twin's statement shape (2026-12-10)
+
+`InGameUI::postDraw` (0x004469F0, 3333 B) sat at 35 bytes for nine sessions:
+the message-loop x/y on EBX/EBP swapped, the superweapon `startX` and list
+cursor on each other's slots, and the named-timer coordinates on fresh slots
+where retail reuses the dead `bottomMargin`/`mapIt` slots. Declaration orders,
+scopes of single locals, accessor spellings and compiler flags had all failed.
+The bank had tidied three Zero Hour statements; restoring them as GeneralsMD
+writes them closed it (VC7.1, `/DNDEBUG /MD /EHsc`, STLport, probe.py):
+
+- one block-scoped `startX`/`startY` pair per timer section instead of one
+  function-scope pair shared by both;
+- the three-way draw `if (isReady) { if (flash) {...} else {...} } else {...}`
+  instead of `if (isReady && flash) {...} else {...}`; the two identical
+  branches merge in the output, so the size does not change;
+- `GameFont *font = ds->getFont(); y += font->height;` instead of
+  `y += ds->getFont()->height;`.
+
+Shared pair with the two-way test: 35 bytes. Block-scoped pairs alone: 57.
+Three branches alone: 39. Both: 7, only the x/y register swap. All three:
+exact. Comment padding (2-240 KB), local renames and 37-1500 dummy
+declarations left the 35-byte bank unchanged, so here the allocation followed
+the statements, not the unit's size or symbol table. Before chasing a frame or
+register residue in a body with a Zero Hour twin, diff the bank's statement
+shapes against the twin. Likely cause, not measured: merged branches, shared
+locals and folded temporaries change the per-variable weights VC7.1 uses to
+order slots and registers.
+Source: `game/GameEngine/Source/GameClient/InGameUIPostDraw.cpp` (aeb244e34).
+
 ## STLport `bitset` views give retail's OR chain on global flag words (2026-12-10)
 
 `GiantBirdAIUpdate::GiantBirdAIUpdate` (0x002C2430, 418 B, `/DNDEBUG /MD /EHsc
