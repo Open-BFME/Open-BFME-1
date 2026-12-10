@@ -161,28 +161,9 @@ PathNode::~PathNode()
 }
 								 
 //-----------------------------------------------------------------------------------
-// ?setNextOptimized@PathNode@@QAEXPAV1@@Z present-unmatched
-void PathNode::setNextOptimized(PathNode *node)
-{
-	m_nextOpti = node;
-	if (node)
-	{
-		m_nextOptiDirNorm2D.x = node->getPosition()->x - getPosition()->x;
-		m_nextOptiDirNorm2D.y = node->getPosition()->y - getPosition()->y;
-		m_nextOptiDist2D = m_nextOptiDirNorm2D.length();
-		if (m_nextOptiDist2D == 0.0f) 
-		{
-			//DEBUG_LOG(("Warning - Path Seg length == 0, adjusting. john a.\n"));
-			m_nextOptiDist2D = 0.01f;
-		}
-		m_nextOptiDirNorm2D.x /= m_nextOptiDist2D;
-		m_nextOptiDirNorm2D.y /= m_nextOptiDist2D;
-	}
-	else
-	{
-		m_nextOptiDist2D = 0;
-	}
-}
+// PathNode::setNextOptimized is not this Zero Hour body in BFME: retail's is the
+// 10-byte setter behind ILT 0x0002E5FA (0x003FCF90), which PathOptimize.cpp's
+// inline emits byte for byte; the declaration stays in the header.
 
 //-----------------------------------------------------------------------------------
 /// given a list, prepend this node, return new list
