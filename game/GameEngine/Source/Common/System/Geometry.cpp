@@ -52,11 +52,8 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 //=============================================================================
-/*static*/ void GeometryInfo::parseGeometryType( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	((GeometryInfo*)store)->m_type = (GeometryType)INI::scanIndexList(ini->getNextToken(), GeometryNames);
-	((GeometryInfo*)store)->calcBoundingStuff();
-}
+// GeometryInfo::parseGeometryType is defined once, byte-verified, in GeometryParseType.cpp
+// (retail 0x00880480).
 
 // Retail callbacks are defined in GeometryIsSmall_Thunk.cpp,
 // GeometryParseHeightAndMajorRadius.cpp and GeometryParseMinorRadius.cpp.

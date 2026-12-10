@@ -177,11 +177,8 @@ const char *TheShellHookNames[]=
 	"ShellLANClosed", //SHELL_SCRIPT_HOOK_LAN_CLOSED,
 	"ShellLANEnteredFromGame", //SHELL_SCRIPT_HOOK_LAN_ENTERED_FROM_GAME,
 };
-void SignalUIInteraction(Int interaction)
-{
-	if (TheScriptEngine)
-		TheScriptEngine->signalUIInteract(TheShellHookNames[interaction]);
-}
+// SignalUIInteraction is defined once, byte-verified, in SignalUIInteraction.cpp
+// (retail 0x00352550).
 
 
 // Changing the order or meaning of either of these will require you to update the maps

@@ -516,26 +516,8 @@ SaveCode GameState::saveGame( AsciiString filename, UnicodeString desc,
 // ------------------------------------------------------------------------------------------------
 /** A mission save */
 // ------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/GameState_missionSave_Thunk.cpp
-// ?missionSave@GameState@@QAE?AW4SaveCode@@XZ present-unmatched
-SaveCode GameState::missionSave( void )
-{
-
-	// get campaign
-	Campaign *campaign = TheCampaignManager->getCurrentCampaign();
-
-	// get mission #
-	Int missionNumber = TheCampaignManager->getCurrentMissionNumber() + 1;
-
-	// format a string for the mission save description
-	UnicodeString format = TheGameText->fetch( "GUI:MissionSave" );
-	UnicodeString desc;
-	desc.format( format, TheGameText->fetch( campaign->m_campaignNameLabel ).str(), missionNumber );
-
-	// do an automatic mission save
-	return TheGameState->saveGame( AsciiString(""), desc, SAVE_FILE_TYPE_MISSION );
-
-}  // end missionSave
+// GameState::missionSave is defined once, byte-verified, in
+// Common/System/SaveGame/GameState_missionSave_Thunk.cpp (retail 0x00110600).
 
 // ------------------------------------------------------------------------------------------------
 /** Load the save game pointed to by filename */

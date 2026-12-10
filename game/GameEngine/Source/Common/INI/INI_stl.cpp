@@ -540,54 +540,8 @@ maintain existing code.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/INI_getNextQuotedAsciiString_Thunk.cpp
-// ?getNextQuotedAsciiString@INI@@ present-unmatched
-AsciiString INI::getNextQuotedAsciiString()
-{
-	AsciiString result;
-	char buff[INI_MAX_CHARS_PER_LINE];
-
-	const char *token = getNextTokenOrNull();	// if null, just leave an empty string
-	if (token != NULL)
-	{
-		if (token[0] != '\"') 
-		{	
-			// if token is simply "
-			result.set( token );	// Start following the "
-		}
-		else
-		{	int strLen=0;
-			Bool done=FALSE;
-			if ((strLen=strlen(token)) > 1)
-			{
-				strcpy(buff, &token[1]);	//skip the starting quote
-				//Check for end of quoted string.  Checking here fixes cases where quoted string on same line with other data.
-				if (buff[strLen-2]=='"')	//skip ending quote if present
-				{	buff[strLen-2]='\0';
-					done=TRUE;
-				}
-			}
-
-			if (!done)
-			{
-				token = getNextToken(getSepsQuote());
-				
-				if (strlen(token) > 1 && token[1] != '\t')
-				{
-					strcat(buff, " ");
-					strcat(buff, token);
-				}
-				else
-				{	Int buflen=strlen(buff);
-					if (buff[buflen-1]=='\"')
-						buff[buflen-1]='\0';
-				}
-			}
-			result.set(buff);
-		}
-	}
-	return result;
-}
+// INI::getNextQuotedAsciiString is defined once, byte-verified, in ini_parsers.cpp
+// (retail 0x00851540).
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
