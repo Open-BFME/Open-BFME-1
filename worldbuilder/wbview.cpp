@@ -7,7 +7,9 @@ class WbView
     bool m_showObjects;                 // 0x68
     unsigned char m_unrecovered_069;
     bool m_showNames;                   // 0x6A
-    unsigned char m_unrecovered_06B[0x3];
+    unsigned char m_unrecovered_06B;
+    bool m_showWaypoints;               // 0x6C
+    unsigned char m_unrecovered_06D;
     bool m_showTerrain;                 // 0x6E
     unsigned char m_unrecovered_06F[0x9];
     bool m_lockHorizontal;
@@ -45,6 +47,7 @@ protected:
     void OnUpdatePickRoads(CCmdUI *pCmdUI);
     void OnUpdatePickSounds(CCmdUI *pCmdUI);
     void OnUpdateViewShowObjects(CCmdUI *pCmdUI);
+    void OnUpdateViewShowwaypoints(CCmdUI *pCmdUI);
     void OnUpdateShowNames(CCmdUI *pCmdUI);
     void OnUpdateShowTerrain(CCmdUI *pCmdUI);
     void OnUpdateViewSnaptogrid(CCmdUI *pCmdUI);
@@ -175,4 +178,9 @@ void WbView::OnUpdatePickSounds(CCmdUI *pCmdUI)
 void WbView::OnUpdateViewShowObjects(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showObjects ? 1 : 0);
+}
+
+void WbView::OnUpdateViewShowwaypoints(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_showWaypoints ? 1 : 0);
 }
