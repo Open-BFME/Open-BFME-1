@@ -1,4 +1,7 @@
 // cl: /Od
+// ?bfmeDoInsertQX@BfmeThingQX@@QAEXPADIE@Z is pinned at 0x0082FBB0 (symbols.csv), which game/GameEngine/Source/Common/BfmeConv1491.cpp already defines as the matched 660-byte body ?bfmeInsertNChV48@@YGPADPADID@Z (retail 0x0082FBB0, 660 B); nothing defines this spelling of the name. Bind the call to the body the pin names.
+#pragma comment(linker, "/alternatename:?bfmeDoInsertQX@BfmeThingQX@@QAEXPADIE@Z=?bfmeInsertNChV48@@YGPADPADID@Z")
+
 // A stretch of one byte put into the run at a given place, after the place has
 // been checked against the length and the new length against the limit. The
 // record is handed back. Built without optimisation; all three callees are
