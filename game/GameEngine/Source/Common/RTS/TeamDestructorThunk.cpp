@@ -247,9 +247,11 @@ public:
 	Team *m_teamInstanceList;
 };
 
+// Public, as in fx_particle_system.h, whose ??_7BfmeBaseVUQ@@6B@ copy the
+// link keeps first; a protected destructor made this unit's copy differ.
 class BfmeBaseVUQ
 {
-protected:
+public:
 	virtual ~BfmeBaseVUQ() {}
 };
 
