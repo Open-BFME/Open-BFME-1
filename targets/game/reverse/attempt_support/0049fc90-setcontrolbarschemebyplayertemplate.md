@@ -125,3 +125,29 @@ ControlBar.cpp, next to this body, with the same views and `!p->isPlayerActive()
 gives 790/790 with 61 bytes, identical to its bank. Retail gives that body p=EBX but
 this one pt=EBP; our compiler gives EBP to both. Moving it into the TU therefore
 does not shrink its residue.
+
+## 2026-12-10 (wave 54 lifts-petits, claude-opus-5-5): retail's fourth, NULL unwind state
+
+Fact from retail (`tools/eh_info.py`): both scheme setters have FOUR unwind states, not
+three. 0x0049FC90 (FuncInfo RVA 0x00E18384) and 0x0049F8B0 (0x00E18340): states 0-2 are
+the three static-guard cleanups (clear bit 1/2/4 of the guard word), and state 3 -> -1 has
+NO cleanup action. Neither body ever stores 3 into the state slot (stores seen: 0, -1, 1,
+-1, 2, -1; the 2 comes from `ebx` in 0x0049FC90 and is an immediate in 0x0049F8B0). Both banks emit only the three guard states (FuncInfo decoded from our
+objects: maxState 3).
+
+Measured (standalone banks, `/DNDEBUG /MD /EHsc`, FuncInfo read from `.xdata$x`):
+
+| change | 0x0049FC90 | 0x0049F8B0 |
+|---|---|---|
+| bank as is | 818/818, 6 bytes at +0x17A, maxState 3 | 790/790, 61 bytes from +0x17, maxState 3 |
+| `for (int i = 0; i < 0; ++i) { L a; L b; }` (`L` with a non-empty destructor) after the window lookups, at the start of the observer arm, before or after the inlined selection block, after the inlined switchToContext, in the else arm, or before the tail | same 6 bytes; maxState 4 with {3: -1, NULL} = retail (all seven positions) | same 61 bytes; maxState 4 with {3: -1, NULL} = retail (six positions, all but after the selection block) |
+| a plain local with an empty user-declared destructor (any of six positions) | same bytes, maxState 3 (no state) | not run |
+| empty-destructor local plus the two-local dead loop, after the window lookups | same bytes, maxState 4 = retail | not run |
+| three dead locals, after the window lookups or before the tail | same bytes, maxState 5 ({3: -1}, {4: 3}) | not run |
+
+So a top-level dead loop with two destructible locals reproduces retail's FuncInfo at every
+position tried (k dead locals at top level give k-1 NULL states when the function already
+has a frame), but the extra state does not move either register residue. A landing should
+still carry the two dead locals so that its FuncInfo matches retail; the byte gate cannot
+see it. switchToContext (0x0049E780) and switchControlBarStage (0x0049F140) have no EH
+frame in retail, so the NULL state does not come from their inlined bodies.
