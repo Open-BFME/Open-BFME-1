@@ -54,3 +54,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnTexturesizingTile6x6@CWorldBuilderDoc@@IAEXXZ,0x000F9D30,15,matched,worldbuilder/WorldBuilderDoc.cpp,editor-size,mfc:CWorldBuilderDoc::OnTexturesizingTile6x6,deepseek-v4-1-flash
 ?OnUpdateViewShowshadows@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D54D6,28,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewShowshadows,deepseek-v4-1-flash
 ?OnUpdateViewLayersList@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D5C60,28,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewLayersList,deepseek-v4-1-flash
+?OnUpdateViewShowMapBoundaries@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D5CD9,28,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewShowMapBoundaries,deepseek-v4-1-flash
