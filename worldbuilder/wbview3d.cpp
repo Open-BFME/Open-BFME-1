@@ -3,7 +3,9 @@
 // Only the fields the recovered handlers read are named; the rest stays unnamed storage.
 class WbView3d
 {
-    unsigned char m_unrecovered_000[0x224];
+    unsigned char m_unrecovered_000[0x69];
+    bool m_showModels;
+    unsigned char m_unrecovered_06A[0x1BA];
     bool m_showWireframe;
     unsigned char m_unrecovered_225[0x33];
     bool m_projection;
@@ -33,6 +35,7 @@ protected:
     void OnUpdateViewWeaponRanges(CCmdUI *pCmdUI);
     void OnUpdateHighlightTestArt(CCmdUI *pCmdUI);
     void OnUpdateShowLetterbox(CCmdUI *pCmdUI);
+    void OnUpdateViewShowModels(CCmdUI *pCmdUI);
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -93,4 +96,9 @@ void WbView3d::OnUpdateHighlightTestArt(CCmdUI *pCmdUI)
 void WbView3d::OnUpdateShowLetterbox(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showLetterbox ? 1 : 0);
+}
+
+void WbView3d::OnUpdateViewShowModels(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_showModels ? 1 : 0);
 }
