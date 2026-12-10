@@ -107,3 +107,40 @@ rejects it in one second and the rejected body must not stay in `worldbuilder/`.
 The unblock is a verifier path for unexported callees with independent code
 evidence (a caller's witnessed relocation set plus a decodable extent), not a
 different body.
+
+## Round 2 (same day, wave 9 re-dispatch of the same lane)
+
+Model `deepseek-v4-1-flash-1017`; this round's lane is `worldbuilder/wbview3d.cpp`
+alone. The finding above is unchanged: all 17 open candidates in that file still stop
+at the callee-identity rule. What this round adds is the measurement that was missing,
+and a tested successor lane.
+
+**The body is shape-exact, not approximate.** `?OnViewShowModels@WbView3d@@IAEXXZ`
+(0x000DC0D0, 69 B) compiled from the banked stash with `editor-size` yields a 69-byte
+body with 5 relocations; copying every relocated operand from retail leaves an empty
+diff (`masked diff offsets: []`, offsets +0x0F, +0x1F, +0x24, +0x2B, +0x32 are the two
+MFC imports, the two profile strings and the helper call). `worldbuilder.py probe` on
+that source returns only
+
+    ?resetRenderObjects@WbView3d@@IAEXXZ: unresolved target callee at RVA 0x5ca9;
+    add independently verified identity
+
+so no extent, branch, literal, data or compiler-shape doubt remains for the family.
+
+**Dependencies are now machine-readable.** `attempts.jsonl` carries one `blocked`
+record per open `wbview3d.cpp` candidate naming the exact unresolved RVA, so a future
+verifier feature can retry each one directly. One identity buys the most: 0x000DB52A
+(`resetRenderObjects`, entered through ILT 0x0005CA9) alone releases
+0x000DC0D0, 0x000DC126, 0x000DC181, 0x000DC1DC, 0x000DC237 and 0x000DC292, and is one of
+two to four callees each for 0x000DBFFA and 0x000DC066. The four
+`OnViewPartialmapsize*` bodies need only 0x0015A559 (`WorldHeightMap` draw-origin
+setter); `::InvalidateRect` and vtable slot 0x198 there are already resolvable.
+
+**Tested, not just claimed: the engine-export vein still pays.** All twelve
+`FXParticleSystem` constructors listed above pass the whole land path, not only
+`probe` — `target_verify.verify` with the row appended validates
+`_check_definitions`, the relocations, the extent and the no-op image, for every row
+of `game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp`
+(five rows per trial, one new row at a time, `--profile engine-size --evidence export`).
+That is 210 verified bytes in twelve commits with no source edit. They are left unlanded
+here only because this round's lane is `worldbuilder/wbview3d.cpp` alone.
