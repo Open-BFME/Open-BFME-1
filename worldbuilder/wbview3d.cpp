@@ -29,6 +29,11 @@ public:
 
 extern Rva104AEC0Object *Rva104AEC0;
 
+// Two .data bytes the map-boundary and ambient-sound toggles publish after their
+// profile writes; nothing names them, so both keep address-derived names.
+extern bool Rva100C89C;
+extern bool Rva100C89D;
+
 // Only the fields the recovered handlers read are named; the rest stays unnamed storage.
 class WbView3d
 {
@@ -62,6 +67,7 @@ protected:
     void OnViewExtraBlends();
     void OnViewShowimpassableareas();
     void OnUpdateViewShowimpassableareas(CCmdUI *pCmdUI);
+    void OnViewShowMapBoundaries();
     void OnUpdateViewShowentire3dmap(CCmdUI *pCmdUI);
     void OnUpdateViewShowtopdownview(CCmdUI *pCmdUI);
     void OnUpdateViewShowshadows(CCmdUI *pCmdUI);
@@ -242,4 +248,12 @@ void WbView3d::OnUpdateViewShowimpassableareas(CCmdUI *pCmdUI)
         showImpassable = Rva104AEC0->m_showImpassableAreas;
     }
     pCmdUI->SetCheck(showImpassable ? 1 : 0);
+}
+
+void WbView3d::OnViewShowMapBoundaries()
+{
+    m_showMapBoundaries = !m_showMapBoundaries;
+    ::AfxGetApp()->WriteProfileInt("MainFrame", "ShowMapBoundaries",
+                                   m_showMapBoundaries ? 1 : 0);
+    Rva100C89C = m_showMapBoundaries;
 }
