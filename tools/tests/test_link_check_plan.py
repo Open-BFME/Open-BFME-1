@@ -43,3 +43,15 @@ def test_plan_skips_files_a_later_census_saw_link():
     ix = index({"a": entry("p"), "b": entry("q")}, {"a": 50, "b": 40})
     rows = C.plan_rows(ix, linked=frozenset({"a"}))
     assert [r["name"] for r in rows] == ["q"]
+
+
+def test_publish_plan_writes_the_rows_next_plan_reads(tmp_path, monkeypatch):
+    import csv
+    monkeypatch.setattr(C, "linked_since", lambda census: (frozenset(), "", ""))
+    ix = index({"a": entry("shared", "x"), "b": entry("shared")}, {"a": 30, "b": 20})
+    out = tmp_path / "plan.csv"
+    C.publish_plan(ix, out)
+    rows = list(csv.DictReader(out.open(newline="", encoding="utf-8")))
+    assert list(rows[0]) == C.PLAN_FIELDS
+    assert [r["name"] for r in rows] == ["shared", "x"]
+    assert rows[-1]["plan_bytes"] == "50" and rows[0]["census"] == "c"

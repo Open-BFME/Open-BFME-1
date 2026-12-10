@@ -1820,6 +1820,8 @@ def _report(source, obj, result, index, now_bytes):
 
 QUEUE = ROOT / "targets" / "game" / "reverse" / "link_queue.csv"
 QUEUE_FIELDS = ["rank", "name", "kind", "family", "bytes_unlocked", "files", "hint", "census"]
+PLAN = ROOT / "targets" / "game" / "reverse" / "link_plan.csv"
+PLAN_FIELDS = ["rank", "name", "kind", "family", "score", "step_bytes", "plan_bytes", "files", "hint", "census"]
 QUEUE_LIMIT = 500  # measured 2026-09-30: past ~500 names a fix unlocks under 100 B
 # One owner each (AGENTS.md): `next` serves these only with --family, which claims the family.
 # Matched on the name's own scope, not its parameter types. `plain` is a
@@ -2035,6 +2037,18 @@ def publish(index, path=QUEUE, limit=QUEUE_LIMIT):
           f"census {index['meta'].get('commit', '?')} -> {path}")
 
 
+def publish_plan(index, path=PLAN, limit=QUEUE_LIMIT):
+    """Write the greedy plan's top `limit` rows (plan_rows) as a CSV `next --plan` serves."""
+    rows = plan_rows(index, linked_since(index["meta"].get("commit", ""))[0], limit)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, PLAN_FIELDS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"link_check: {len(rows)} plan rows, {rows[-1]['plan_bytes'] if rows else 0:,} bytes if all are fixed, "
+          f"census {index['meta'].get('commit', '?')} -> {path}")
+
+
 def claim_key(name):
     """The claims.py key for a queue name: refs are keyed by a 32-bit number,
     and 0xF0000000 and up is far past any image RVA, so a name never shares a
@@ -2056,10 +2070,21 @@ def serve(argv):
     ap.add_argument("--family", choices=[family for family, _ in FAMILIES],
                     help="family owner: claim the family and list its open rows")
     ap.add_argument("--no-claim", action="store_true", help="show the pick without claiming it (dry run)")
-    ap.add_argument("--queue", default=str(QUEUE))
+    ap.add_argument("--queue", default=None, help=f"default {QUEUE.relative_to(ROOT).as_posix()}")
+    ap.add_argument("--plan", action="store_true",
+                    help=f"serve the greedy plan ({PLAN.relative_to(ROOT).as_posix()}, `--plan` ranking) "
+                         "instead of the sole-blocker queue")
     args = ap.parse_args(argv)
-    with open(args.queue, newline="", encoding="utf-8") as handle:
+    source = Path(args.queue) if args.queue else PLAN if args.plan else QUEUE
+    if not source.exists():
+        raise SystemExit(f"link_check next: no {source.relative_to(ROOT).as_posix()}; "
+                         + ("write it with `link_check.py --publish-plan`" if args.plan else "the census publishes it"))
+    with source.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
+    for row in rows:
+        # A plan row's gain is cumulative: what the plan links once this row
+        # and every row before it are fixed.
+        row.setdefault("bytes_unlocked", row.get("plan_bytes", "0"))
     if not rows:
         print("link_check next: the queue is empty")
         return 1
@@ -2120,8 +2145,13 @@ def serve(argv):
                 lease = got.leases[key]
             gone = (f"; {len(files) - len(still)} other(s) linked or changed since the census"
                     if len(still) < len(files) else "")
-            print(f"link queue #{row['rank']} (census {census}; {_freshness(linked, status, note)}): {row['name']}\n"
-                  f"  {row['kind']}; unlocked {int(row['bytes_unlocked']):,} B in {len(files)} file(s) at the census\n"
+            gain = (f"plan step {row['rank']}: links {int(row['step_bytes']):,} B itself, "
+                    f"{int(row['plan_bytes']):,} B with every earlier plan row; blocks {len(files)} file(s)"
+                    if "plan_bytes" in row else
+                    f"unlocked {int(row['bytes_unlocked']):,} B in {len(files)} file(s)")
+            print(f"link {'plan' if 'plan_bytes' in row else 'queue'} #{row['rank']} (census {census}; "
+                  f"{_freshness(linked, status, note)}): {row['name']}\n"
+                  f"  {row['kind']}; {gain} at the census\n"
                   f"  fix: {row['hint']}\n  files: {len(still)} open{gone}: "
                   f"{' '.join(still[:8])}{' ...' if len(still) > 8 else ''}")
             if lease:
@@ -2489,6 +2519,8 @@ def main(argv=None, hook=False):
     ap.add_argument("--refresh-compile", action="store_true",
                     help=f"with --refresh: compile more than {REFRESH_COMPILE_LIMIT} stale or missing objects "
                          "(a cold worktree: the whole tree)")
+    ap.add_argument("--publish-plan", metavar="CSV", nargs="?", const=str(PLAN),
+                    help=f"write the greedy plan's top {QUEUE_LIMIT} rows (default {PLAN.relative_to(ROOT).as_posix()})")
     ap.add_argument("--publish", metavar="CSV", nargs="?", const=str(QUEUE),
                     help=f"write the queue's top {QUEUE_LIMIT} rows (default {QUEUE.relative_to(ROOT).as_posix()})")
     if "--hook" in argv:
@@ -2507,7 +2539,7 @@ def main(argv=None, hook=False):
             return 0
         return hook_main(args)
     args = ap.parse_args(argv)
-    if not args.paths and not args.next and not args.publish and not args.plan:
+    if not args.paths and not args.next and not args.publish and not args.plan and not args.publish_plan:
         ap.error("give sources, --next, --plan, --publish or `next`")
     # BUILD_RECOMPILE_ONLY trusts every object it is not told to rebuild: a
     # stale checked object would be judged as current; CL/_CL_ would change
@@ -2520,6 +2552,8 @@ def main(argv=None, hook=False):
     index = load_index()
     if args.publish:
         publish(index, Path(args.publish))
+    if args.publish_plan:
+        publish_plan(index, Path(args.publish_plan))
     if args.next:
         next_names(index, args.limit)
     if args.plan:
