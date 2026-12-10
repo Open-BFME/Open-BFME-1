@@ -110,3 +110,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??8Xfer@@UAEAAV0@AAVSnapshot@@@Z,0x007B9BD0,19,matched,game/GameEngine/Source/Common/System/Xfer.cpp,engine-size,export,deepseek-v4-1-flash
 ??0Coord3D@@QAE@HHH@Z,0x00015046,25,matched,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,engine-size,export,deepseek-v4-1-flash
 ??0Region2D@@QAE@ABU0@@Z,0x0001A9E6,31,matched,game/Libraries/Source/WWVegas/WWMath/region.cpp,engine-size,export,deepseek-v4-1-flash
+??0Matrix4D@@QAE@ABV0@@Z,0x0001D52C,107,matched,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,engine-size,export,deepseek-v4-1-flash
