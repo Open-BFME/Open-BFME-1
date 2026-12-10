@@ -28,13 +28,14 @@ private:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIStateMachine.h
+// The destructor is implicit: retail's complete destructor 0x0017FF80 (ILT
+// 0x00047B9F, ilt_oracle CONFIRMED ??1AIDeadState@@UAE@XZ) is a bare tail jump
+// to State::~State through ILT 0x00016725 with no vptr reset, the shape VC7.1
+// gives an implicit virtual destructor (as in AIMovementStateDeletingDestructors.cpp).
 class AIDeadState : public State
 {
 public:
 	AIDeadState(StateMachine *machine);
-
-public:
-	virtual ~AIDeadState();
 };
 
 // ??0AIDeadState@@QAE@PAVStateMachine@@@Z
