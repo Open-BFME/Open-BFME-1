@@ -1,4 +1,7 @@
 // ?drawRemainingRectClock@W3DDisplay@@UAEXMMMMMK@Z
+// ?bfmeDo1207@BfmeA1207@@QAEXABUBfmeV1207@@00000H@Z is pinned at 0x00024BCC (targets/game/reverse/symbols.csv), the five-byte ILT that game/gen_small/thunks_017.cpp already defines as ?j_00024bcc@@YAXXZ (matched gen-thunk, route 0x006EB070); nothing defines the name. Bind the call there.
+#pragma comment(linker, "/alternatename:?bfmeDo1207@BfmeA1207@@QAEXABUBfmeV1207@@00000H@Z=?j_00024bcc@@YAXXZ")
+
 // Retail RVA 0x006ECA80; W3DDisplay vtable slot +0xCC (slot 51).
 // Exact BFME body: 544 bytes, 14 relocations, verified by the limited fleet probe.
 // The adjacent matched drawRectClock slot is +0xC8; this method owns the next slot.
