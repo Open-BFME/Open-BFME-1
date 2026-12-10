@@ -7,6 +7,9 @@
 // Constructors tagged `__declspec(dllimport) __forceinline` are inlined into 0x00185A20 as in
 // retail and leave no out-of-line COMDAT: retail's own copies live in the *CtorThunk.cpp units.
 // Proof: targets/game/reverse/identity_evidence/00185A20-ai-state-machine-constructor.md
+// Seven states leave their destructors implicit: retail's complete destructors are bare
+// 5-byte jumps to ~State (through ILT 0x00016725) or ~AIInternalMoveToState (ILT 0x0004AAF7),
+// the compiler-generated shape, and ilt_oracle confirms each ??1<state>@@UAE@XZ at its body.
 // stlport
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include
 #include "ascii_string.h"
@@ -73,7 +76,6 @@ class AIIdleState : public State
         m_inited = false;
         m_initialSleepOffset = 0xffff;
     }
-    virtual ~AIIdleState();
     unsigned short m_initialSleepOffset;
     bool m_shouldLookForTargets, m_inited;
 };
@@ -244,7 +246,6 @@ class AIStartAttackObjState : public State
 {
   public:
     AIStartAttackObjState(StateMachine *m) : State(m, AsciiString("AIStartAttackObjState")) {}
-    virtual ~AIStartAttackObjState();
 };
 class AIMoveOntoWallState : public State
 {
@@ -294,7 +295,6 @@ class AIFearState : public Rva00185C80MovePrefix
         m_58 = false;
         m_5c = 0;
     }
-    virtual ~AIFearState();
     bool m_58;
     int m_5c;
 };
@@ -376,7 +376,6 @@ class AICombineState : public AIInternalMoveToState
 {
   public:
     AICombineState(StateMachine *m) : AIInternalMoveToState(m, AsciiString("AICombineState")) {}
-    virtual ~AICombineState();
 };
 class AIEnterAndAttackState : public AIInternalMoveToState
 {
@@ -387,7 +386,6 @@ class AIEnterAndAttackState : public AIInternalMoveToState
         m_50 = 0;
         m_54 = 0;
     }
-    virtual ~AIEnterAndAttackState();
     int m_50, m_54;
 };
 class AIExitState : public State
@@ -404,13 +402,11 @@ class AIHordeEnterState : public State
 {
   public:
     AIHordeEnterState(StateMachine *m) : State(m, AsciiString("AIHordeEnterState")) {}
-    virtual ~AIHordeEnterState();
 };
 class AIHordeExitState : public State
 {
   public:
     AIHordeExitState(StateMachine *m) : State(m, AsciiString("AIHordeExitState")) {}
-    virtual ~AIHordeExitState();
 };
 class AIGuardState : public State
 {
