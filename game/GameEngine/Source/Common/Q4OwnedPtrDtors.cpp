@@ -1,12 +1,14 @@
 // cl: /EHsc
 //
-// Six 106-byte virtual destructors that shut down and delete one owned
+// Five 106-byte virtual destructors that shut down and delete one owned
 // pointer held at +0x24, then run a shared polymorphic base destructor.
-// Two former members of this family now live under their ILT-proven names in
-// their constructor units: 0x0017E870 is ??1AIAttackAreaState@@UAE@XZ
-// (AIAttackAreaStateCtorThunk.cpp) and 0x0017D1F0 is ??1AIAttackSquadState@@UAE@XZ
-// (AIAttackSquadStateCtorThunk.cpp); see
-// targets/game/reverse/identity_evidence/0017e870-aiattack-state-destructors.md. The shape:
+// Three former members of this family now live under their ILT-proven names
+// in their constructor units: 0x0017E870 is ??1AIAttackAreaState@@UAE@XZ
+// (AIAttackAreaStateCtorThunk.cpp), 0x0017D1F0 is ??1AIAttackSquadState@@UAE@XZ
+// (AIAttackSquadStateCtorThunk.cpp) and 0x0017E2F0 is
+// ??1AITunnelNetworkGuardState@@UAE@XZ (AITunnelNetworkGuardStateCtorThunk.cpp);
+// see targets/game/reverse/identity_evidence/0017e870-aiattack-state-destructors.md
+// and 0017e2f0-aitunnelnetworkguardstate-dtor.md. The shape:
 //
 //     mov [esi],<VFTABLE>                 (this class's vptr)
 //     mov ecx,[esi+0x24] / test / je skip
@@ -35,20 +37,20 @@
 // is polymorphic; vtable slot 0 of each retail vftable here holds a scalar
 // deleting destructor that calls this body, so THIS destructor is virtual.
 //
-// ONE FIELD VARIES AND IT IS NOT EVIDENCE.  The nine bodies differ in exactly
-// one dword: the vftable address stored at [esi].  That is a DIR32 operand,
-// which build.py resolves by copying retail's four bytes, so it proves nothing
-// on its own -- but it does force the data model.  NINE DISTINCT VFTABLE
-// ADDRESSES AT THE SAME SITE MEANS NINE DISTINCT CLASSES; declaring one class
-// nine times would gate green and be wrong, and would fail
+// ONE FIELD VARIES AND IT IS NOT EVIDENCE.  The family's bodies differ in
+// exactly one dword: the vftable address stored at [esi].  That is a DIR32
+// operand, which build.py resolves by copying retail's four bytes, so it proves
+// nothing on its own -- but it does force the data model.  DISTINCT VFTABLE
+// ADDRESSES AT THE SAME SITE MEAN DISTINCT CLASSES; declaring one class for
+// all of them would gate green and be wrong, and would fail
 // verify_dir32_consistency, which is the only thing that would catch it.  The
-// base destructor's REL32 is identical in all nine, and that IS evidence: they
-// really do share one base.
+// base destructor's REL32 is identical in every body, and that IS evidence:
+// they really do share one base.
 //
-// The owned pointee is spelled as ONE type across all nine because nothing
+// The owned pointee is spelled as ONE type across these bodies because nothing
 // distinguishes them -- same offset, same slot, no relocation of its own.  That
-// asserts less than minting nine unrelated pointee types, but it is a choice,
-// not a finding: the bytes are equally consistent with nine.
+// asserts less than minting one unrelated pointee type per body, but it is a
+// choice, not a finding: the bytes are equally consistent with one per body.
 //
 // IDENTITY IS NOT RECOVERED.  Every name is address-derived; 0x000A1B30 is
 // unnamed in the ledger and is pinned here under an address-derived alias.
@@ -108,5 +110,4 @@ Q4_OWNED_PTR_DTOR( Rva0017D7A0 )
 Q4_OWNED_PTR_DTOR( Rva0017D830 )
 Q4_OWNED_PTR_DTOR( Rva0017E060 )
 Q4_OWNED_PTR_DTOR( Rva0017E160 )
-Q4_OWNED_PTR_DTOR( Rva0017E2F0 )
 Q4_OWNED_PTR_DTOR( Rva0017E3F0 )
