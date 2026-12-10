@@ -1,7 +1,12 @@
 // cl: /EHsc
 //
-// Nine 106-byte virtual destructors that shut down and delete one owned
-// pointer held at +0x24, then run a shared polymorphic base destructor:
+// Six 106-byte virtual destructors that shut down and delete one owned
+// pointer held at +0x24, then run a shared polymorphic base destructor.
+// Two former members of this family now live under their ILT-proven names in
+// their constructor units: 0x0017E870 is ??1AIAttackAreaState@@UAE@XZ
+// (AIAttackAreaStateCtorThunk.cpp) and 0x0017D1F0 is ??1AIAttackSquadState@@UAE@XZ
+// (AIAttackSquadStateCtorThunk.cpp); see
+// targets/game/reverse/identity_evidence/0017e870-aiattack-state-destructors.md. The shape:
 //
 //     mov [esi],<VFTABLE>                 (this class's vptr)
 //     mov ecx,[esi+0x24] / test / je skip
@@ -99,11 +104,9 @@ public:
 		}                                                                 \
 	}
 
-Q4_OWNED_PTR_DTOR( Rva0017D1F0 )
 Q4_OWNED_PTR_DTOR( Rva0017D7A0 )
 Q4_OWNED_PTR_DTOR( Rva0017D830 )
 Q4_OWNED_PTR_DTOR( Rva0017E060 )
 Q4_OWNED_PTR_DTOR( Rva0017E160 )
 Q4_OWNED_PTR_DTOR( Rva0017E2F0 )
 Q4_OWNED_PTR_DTOR( Rva0017E3F0 )
-Q4_OWNED_PTR_DTOR( Rva0017E870 )

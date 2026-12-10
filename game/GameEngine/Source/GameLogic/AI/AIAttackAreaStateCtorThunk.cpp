@@ -22,14 +22,40 @@ private:
 	unsigned char m_head[0x20];
 };
 
+// The attack sub-machine: its scalar deleting destructor owns slot 0 and the
+// destructor below calls slot 15 (0x3C) before deleting it -- Zero Hour's
+// m_attackMachine->halt(). The fourteen slots between are spacers, as in
+// Q4OwnedPtrDtors.cpp, not recovered methods.
+class Callee00171DB0
+{
+public:
+	virtual ~Callee00171DB0();
+	virtual void slot01();
+	virtual void slot02();
+	virtual void slot03();
+	virtual void slot04();
+	virtual void slot05();
+	virtual void slot06();
+	virtual void slot07();
+	virtual void slot08();
+	virtual void slot09();
+	virtual void slot10();
+	virtual void slot11();
+	virtual void slot12();
+	virtual void slot13();
+	virtual void slot14();
+	virtual void shutdown();
+};
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIStateMachine.h
 class AIAttackAreaState : public State
 {
 public:
 	AIAttackAreaState(StateMachine *machine);
+	virtual ~AIAttackAreaState();
 
 private:
-	int m_24;
+	Callee00171DB0 *m_24;
 	int m_28;
 };
 
@@ -39,4 +65,15 @@ AIAttackAreaState::AIAttackAreaState(StateMachine *machine) :
 	m_24(0),
 	m_28(0)
 {
+}
+
+// ??1AIAttackAreaState@@UAE@XZ
+AIAttackAreaState::~AIAttackAreaState()
+{
+	if( m_24 )
+	{
+		m_24->shutdown();
+		delete m_24;
+		m_24 = 0;
+	}
 }
