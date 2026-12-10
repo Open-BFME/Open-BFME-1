@@ -38,6 +38,12 @@ public:
 	AIDeadState(StateMachine *machine);
 };
 
+// The complete destructor's only route is the five-byte ILT 0x00047B9F
+// (?j_00047b9f@@YAXXZ, game/gen_small/thunks_034.cpp, target 0x0017FF80), which
+// is this name's symbols.csv pin. Nothing in the tree defines the name itself,
+// so bind the scalar-deleting destructor's call there.
+#pragma comment(linker, "/alternatename:??1AIDeadState@@UAE@XZ=?j_00047b9f@@YAXXZ")
+
 // ??0AIDeadState@@QAE@PAVStateMachine@@@Z
 AIDeadState::AIDeadState(StateMachine *machine) :
 	State(machine, "AIDeadState")
