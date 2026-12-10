@@ -66,7 +66,7 @@ Keep the retired spelling in a leading comment when the file's own style does
 (sibling commits do, e.g. 5e1bf009b2); do not leave it there alone and call it
 verified.
 
-## 4. What this wave closed (23 rows, 11 commits)
+## 4. What this wave closed (24 rows, 11 close commits)
 
 | rows | commit subject |
 | --- | --- |
