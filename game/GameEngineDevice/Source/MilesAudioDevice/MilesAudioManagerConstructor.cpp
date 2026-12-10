@@ -170,7 +170,20 @@ private:
 	char m_body[0x1c0];
 };
 class Rva0069CEE0 { public: Rva0069CEE0( void ); ~Rva0069CEE0( void ); char m_body[0xc]; };
-class Rva006967A0 { public: Rva006967A0( void ); ~Rva006967A0( void ); char m_body[0x4]; };
+// m_ad0's EH vector constructor iterator (ctor +0x370) pairs ILT 0x00031EDF ->
+// 0x006967A0 (9 B: m_ptr = 0) with ILT 0x000046F6 -> 0x00696870, the 4-byte
+// handle destructor ledgered as ??1PlayingAudioRef@@QAE@XZ. Retail's ILT
+// order contradicts the PlayingAudioRef spelling, so the class keeps its
+// address name: targets/game/reverse/identity_evidence/006967a0-handle-ctor.md
+class Rva006967A0
+{
+public:
+	Rva006967A0( void ) : m_ptr( 0 ) {}
+	~Rva006967A0( void );
+
+private:
+	void *m_ptr;
+};
 
 class MilesAudioManager : public Rva00694E00
 {
