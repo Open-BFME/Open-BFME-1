@@ -1,4 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
+// ?createInternal@ObjectCreationList@@ABEPAVObject@@PBV2@PBVCoord3D@@1MI@Z is pinned at 0x0003E360 (symbols.csv), which game/GameEngine/Source/GameClient/FXListDoFXPosThunk.cpp already defines as the matched 5-byte body ?doFXPos@FXList@@IBEXPBUCoord3D@@PBVMatrix3D@@M0M@Z (retail 0x001D6770, 62 B); nothing defines this spelling of the name. Bind the call to the body the pin names.
+#pragma comment(linker, "/alternatename:?createInternal@ObjectCreationList@@ABEPAVObject@@PBV2@PBVCoord3D@@1MI@Z=?doFXPos@FXList@@IBEXPBUCoord3D@@PBVMatrix3D@@M0M@Z")
+
 //
 // OCLSpecialPower::doSpecialPower, retail RVA 0x00262DA0 -- what the
 // OCLSpecialPower module does when its power fires.
