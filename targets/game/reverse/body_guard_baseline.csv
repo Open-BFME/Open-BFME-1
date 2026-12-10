@@ -186,7 +186,6 @@ dir32,0x01340100,?RenderStates@DX8Wrapper@@0PAIA,"retail 0x01340100 is already r
 dir32,0x01340534,?D3DDevice@DX8Wrapper@@0PAVShadowDecalDevice007B14A0@@A,"retail 0x01340534 is already recorded as ?D3DDevice@DX8Wrapper@@0PAUBfmeDevice@@A (+47 more); reference that name, not a new one"
 dir32,0x01340564,?render_state_changes@DX8Wrapper@@0IA,"retail 0x01340564 is already recorded as ?ScreenRenderStateChanges@@3IA (+3 more); reference that name, not a new one"
 dir32,0x01340578,?g_bfmeCaps1340578@@3PAUBfmeVertexMaterialCaps@@A,"retail 0x01340578 is already recorded as ?BfmeCurrentCaps@@3PAEA (+7 more); reference that name, not a new one"
-dir32,0x0134058C,?m_pCleanupHook@DX8Wrapper@@1PAVDX8_CleanupHook@@A,"retail 0x0134058C is already recorded as ?s_value@Rva006C5730@@2HA; reference that name, not a new one"
 dir32,0x01340600,?Vertex_Shader_Constants@DX8Wrapper@@2PAVVector4@@A,"retail 0x01340600 is already recorded as ?Vertex_Shader_Constants@DX8Wrapper@@0PAVVector4@@A (+1 more); reference that name, not a new one"
 dir32,0x01340EC0,?render_state@DX8Wrapper@@2URenderStateStruct@@A,"retail 0x01340EC0 is already recorded as ?Rva01340EC0Shader@@3IA (+4 more); reference that name, not a new one"
 dir32,0x01341150,?Pixel_Shader_Constants@DX8Wrapper@@2PAVVector4@@A,"retail 0x01341150 is already recorded as ?HighlightPixelConstants@@3PAUColor@@A (+2 more); reference that name, not a new one"
