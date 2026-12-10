@@ -96,3 +96,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnUpdatePickManMade@WbView@@IAEXPAVCCmdUI@@@Z,0x000D089D,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdatePickManMade,deepseek-v4-1-flash-1017
 ??4ICoord2D@@QAEAAU0@ABU0@@Z,0x0001ACE1,19,matched,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,engine-size,export,deepseek-v4-1-flash
 ?OnUpdatePickNatural@WbView@@IAEXPAVCCmdUI@@@Z,0x000D08D2,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdatePickNatural,deepseek-v4-1-flash-1017
+?OnUpdatePickDebris@WbView@@IAEXPAVCCmdUI@@@Z,0x000D0907,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdatePickDebris,deepseek-v4-1-flash-1017
