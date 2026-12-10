@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD
+// cl: /DNDEBUG /MD /EHsc
 // RVA 0x006D2130: 250-byte budgeted grid dispatch; owner identity remains opaque.
 // Retail table at VA 0x00AD222C: case 0 returns; case 1 sets state 3 and
 // returns; case 2 sets budget 1 then state 3; case 3 sets budget 2.
@@ -14,7 +14,6 @@ public:
 };
 
 void j_00013de5();
-void j_0002db41();
 
 class Rva006D2130Elem
 {
@@ -28,26 +27,47 @@ public:
         return (this->*call.method)();
     }
 	unsigned char extent[0xc4];
-	__forceinline void callRva0072EAA0()
-    {
-        union { void (*thunk)(); void (Rva006D2130Elem::*method)(); } call;
-        call.thunk = &j_0002db41;
-        (this->*call.method)();
-    }
 };
 
+// An object whose class has an EMPTY user-declared destructor: it becomes
+// EH state 0 of 0x0072EAA0 with a NULL unwind action.
+class Rva0072EAA0EmptyDtorLocal
+{
+public:
+	// ??1Rva0072EAA0EmptyDtorLocal@@QAE@XZ absent-from-retail (empty, never referenced)
+	~Rva0072EAA0EmptyDtorLocal() {}
+};
+
+// Destructible local of the deleted code in 0x0072EAA0 (see below).
+class Rva0072EAA0DeadLocal
+{
+public:
+	// ??0Rva0072EAA0DeadLocal@@QAE@XZ absent-from-retail (dead code only)
+	Rva0072EAA0DeadLocal() : m_text(0) {}
+	// ??1Rva0072EAA0DeadLocal@@QAE@XZ absent-from-retail (dead code only)
+	~Rva0072EAA0DeadLocal() { delete[] m_text; }
+
+	char *m_text;
+};
+
+// Retail 0x0072EAA0, 35 bytes through RET (INT3 padding from +0x23), called by
+// dispatch below with the element in ECX and no stack arguments. The body is
+// an EH registration and its restore, nothing else: push-first prologue, no
+// frame allocation, no state store. FuncInfo (RVA 0x00E3CF1C) holds one state
+// {0: -1} with a NULL action and no try block. State 0 is the empty-destructor
+// local. Both pieces are needed: the local alone, the local with one dead
+// local, or the dead loop alone compile to a bare RET; three dead locals keep
+// the 35 bytes but add a nested second NULL state. The deleted code itself
+// cannot be recovered from the bytes: this loop only reproduces its EH
+// footprint. Same lever as 0x003C7D20 (Rva003C8340.cpp), see the frame-only
+// stub row of docs/shape_levers.md.
 void Rva006D2130Elem::rva0072EAA0()
 {
-	__asm
+	Rva0072EAA0EmptyDtorLocal scope;
+	for (int i = 0; i < 0; ++i)
 	{
-		push -1
-		push 0104D340h
-		mov eax, fs:[0]
-		push eax
-		mov fs:[0], esp
-		mov ecx, [esp]
-		mov fs:[0], ecx
-		add esp, 0Ch
+		Rva0072EAA0DeadLocal a;
+		Rva0072EAA0DeadLocal b;
 	}
 }
 
@@ -120,7 +140,7 @@ void Rva006D2130::dispatch()
 				{
 					--budget;
 				}
-				elem->callRva0072EAA0();
+				elem->rva0072EAA0();
 
 				++ib;
 			} while (ib < m_innerCount);
