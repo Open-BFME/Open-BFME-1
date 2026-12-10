@@ -5695,17 +5695,8 @@ void GameLogic::crc( Xfer *xfer )
 // ------------------------------------------------------------------------------------------------
 /** Given a string name, find the object TOC entry (if any) associated with it */
 // ------------------------------------------------------------------------------------------------
-// ?findTOCEntryByName@GameLogic@@AAEPAUObjectTOCEntry@1@VAsciiString@@@Z present-unmatched
-GameLogic::ObjectTOCEntry *GameLogic::findTOCEntryByName( AsciiString name )
-{
-
-	for( ObjectTOCListIterator it = m_objectTOC.begin(); it != m_objectTOC.end(); ++it )
-		if( (*it).name == name )
-			return &(*it);
-
-	return NULL;
-
-}  // end findTOCEntryByname
+// GameLogic::findTOCEntryByName is defined once, byte-verified, in
+// GameLogic_findTOCEntryByName.cpp (retail 0x00388AC0).
 
 // ------------------------------------------------------------------------------------------------
 /** Given a object TOC identifier, find the object TOC if any */

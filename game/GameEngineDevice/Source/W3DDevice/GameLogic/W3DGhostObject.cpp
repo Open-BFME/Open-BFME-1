@@ -271,14 +271,8 @@ void W3DRenderObjectSnapshot::addToScene(void)
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// ??0W3DRenderObjectSnapshot@@AAE@PAVRenderObjClass@@PAUDrawableInfo@@_N@Z present-unmatched
-W3DRenderObjectSnapshot::W3DRenderObjectSnapshot(RenderObjClass *robj, DrawableInfo *drawInfo,
-																								 Bool cloneParentRobj)
-{
-	m_robj=NULL;
-	m_next=NULL;
-	update(robj, drawInfo, cloneParentRobj);
-}
+// The W3DRenderObjectSnapshot constructor is defined once, byte-verified, in
+// Rva006BCD80Constructor.cpp (retail 0x006BCD80).
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */

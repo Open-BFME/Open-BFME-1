@@ -4026,61 +4026,8 @@ Real AIUpdateInterface::getLocomotorDistanceToGoal()
 /**
  * Catch up with the rest of the team.
  */
-// ?joinTeam@AIUpdateInterface@@ present-unmatched
-void AIUpdateInterface::joinTeam( void )
-{
-	// the dead don't listen very well
-	if (isAiInDeadState())
-		return;
-
-	if (getObject()->isMobile() == FALSE)
-		return;
-
-	chooseLocomotorSet(LOCOMOTORSET_NORMAL);
-	getStateMachine()->clear();
-	getStateMachine()->setGoalWaypoint(NULL);
-	Object *obj = getObject();
-	Object *other = NULL;
-	Team *team = obj->getTeam();
-	for (DLINK_ITERATOR<Object> iter = team->iterate_TeamMemberList(); !iter.done(); iter.advance())
-	{
-		Object *anObj = iter.cur();
-		if (!anObj) 
-		{
-			continue;
-		}
-		if (obj == anObj) 
-		{
-			// it's us.
-			continue;
-		}	
-		else if (anObj->getAI()) 
-		{
-			if( !anObj->isDisabledByType( DISABLED_HELD ) ) 
-			{
-				other = anObj;
-				break;
-			}
-		}
-	}
-	if (other) {
-		AIUpdateInterface* ai = other->getAI();
-		if (ai->isIdle()) {
-			aiMoveToPosition(other->getPosition(), CMD_FROM_AI);
-			return;
-		}
-		if (ai->getGoalObject()) {
-			getStateMachine()->setGoalObject(ai->getGoalObject());
-		} else {
-			getStateMachine()->setGoalPosition(ai->getGoalPosition());
-		}
-		StateID	state = getCurrentStateID();
-		setLastCommandSource( CMD_FROM_AI );
-		// Match the state.
-		getStateMachine()->setState( state );
-	}
-
-}  // end joinTeam
+// AIUpdateInterface::joinTeam is defined once, byte-verified, in
+// AIUpdateInterface_joinTeam.cpp (retail 0x0027D4F0).
 
 //-------------------------------------------------------------------------------------------------
 // ?isAllowedToRespondToAiCommands@AIUpdateInterface@@MBE_NPBUAICommandParms@@@Z

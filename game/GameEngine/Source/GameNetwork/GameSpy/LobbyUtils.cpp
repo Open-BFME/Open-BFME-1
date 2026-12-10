@@ -463,59 +463,8 @@ static void clearBuddyGames(void)
 
 struct GameSortStruct
 {
-	bool operator()(GameSpyStagingRoom *g1, GameSpyStagingRoom *g2)
-	{
-		// sort CRC mismatches to the bottom
-		Bool g1Good = (g1->getExeCRC() != TheGlobalData->m_exeCRC || g1->getIniCRC() != TheGlobalData->m_iniCRC);
-		Bool g2Good = (g1->getExeCRC() != TheGlobalData->m_exeCRC || g1->getIniCRC() != TheGlobalData->m_iniCRC);
-		if ( g1Good ^ g2Good )
-		{
-			return g1Good;
-		}
-
-		// sort games with private ladders to the bottom
-		Bool g1UnknownLadder = (g1->getLadderPort() && TheLadderList->findLadder(g1->getLadderIP(), g1->getLadderPort()) == NULL);
-		Bool g2UnknownLadder = (g2->getLadderPort() && TheLadderList->findLadder(g2->getLadderIP(), g2->getLadderPort()) == NULL);
-		if ( g1UnknownLadder ^ g2UnknownLadder )
-		{
-			return g2UnknownLadder;
-		}
-
-		// sort full games to the bottom
-		Bool g1Full = (g1->getNumNonObserverPlayers() == g1->getMaxPlayers() || g1->getNumPlayers() == MAX_SLOTS);
-		Bool g2Full = (g2->getNumNonObserverPlayers() == g2->getMaxPlayers() || g2->getNumPlayers() == MAX_SLOTS);
-		if ( g1Full ^ g2Full )
-		{
-			return g2Full;
-		}
-
-		if (sortBuddies)
-		{
-			Bool g1HasBuddies = (theBuddyGames->find(g1) != theBuddyGames->end());
-			Bool g2HasBuddies = (theBuddyGames->find(g2) != theBuddyGames->end());
-			if ( g1HasBuddies ^ g2HasBuddies )
-			{
-				return g1HasBuddies;
-			}
-		}
-
-		switch(theGameSortType)
-		{
-		case GAMESORT_ALPHA_ASCENDING:
-			return wcsicmp(g1->getGameName().str(), g2->getGameName().str()) < 0;
-			break;
-		case GAMESORT_ALPHA_DESCENDING:
-			return wcsicmp(g1->getGameName().str(),g2->getGameName().str()) > 0;
-			break;
-		case GAMESORT_PING_ASCENDING:
-			return g1->getPingAsInt() < g2->getPingAsInt();
-			break;
-		case GAMESORT_PING_DESCENDING:
-			return g1->getPingAsInt() > g2->getPingAsInt();
-			break;
-		}
-		return false;
-	}
+	// Defined once, byte-verified, in LobbyUtilsGameSortStruct.cpp (retail 0x0053EDD0).
+	bool operator()(GameSpyStagingRoom *g1, GameSpyStagingRoom *g2);
 };
 
 // ?insertGame@@YAHPAVGameWindow@@PAVGameSpyStagingRoom@@_N@Z

@@ -1620,21 +1620,8 @@ const Image *ControlBar::getStarImage(void )
 // InGameUI+0x0d AND allowed at +0x0e -- so the arrow transition fires only when
 // input is both enabled and allowed. The setGroup ILT at 0x00045C28 is pinned in
 // targets/game/reverse/symbols.csv and was byte-proved by this attempt's rel32.
-void ControlBar::onPlayerRankChanged(const Player *p)
-{
-	if (!p->isLocalPlayer())
-		return;
-
-	if(!(m_lastFlashedAtPointValue > ThePlayerList->getLocalPlayer()->getSciencePurchasePoints()))
-	{
-		if(TheTransitionHandler && TheInGameUI->getInputEnabled())
-			TheTransitionHandler->setGroup("ControlBarArrow");
-	}
-//	populateSpecialPowerShortcut((Player *)p);
-	m_genStarFlash = TRUE;
-	/// @todo implement me
-	markUIDirty();
-}
+// The body is defined once, byte-verified, in ControlBar_onPlayerRankChanged_Thunk.cpp
+// (retail 0x0049DC90).
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
