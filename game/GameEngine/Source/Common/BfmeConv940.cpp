@@ -8,6 +8,8 @@
 #pragma comment(linker, "/alternatename:?bfmeFind940D@BfmeSrc940D@@QAEPAVBfmeRes940D@@XZ=?j_0000f498@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeOne940B@BfmeThing940B@@QAEXXZ=?j_0003d0eb@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeOne940C@BfmeThing940C@@QAEXXZ=?j_00015e0b@@YAXXZ")
+// ?bfmeTwo940B@BfmeThing940B@@QAEXXZ is pinned at 0x00001AFA (symbols.csv), the 5-byte ILT that game/gen_small/thunks_000.cpp already defines as ?j_00001afa@@YAXXZ (matched gen-thunk, route 0x002A9000 = 833 B ?d_002a9000@@YAXXZ); nothing defines the name. Bind the call there.
+#pragma comment(linker, "/alternatename:?bfmeTwo940B@BfmeThing940B@@QAEXXZ=?j_00001afa@@YAXXZ")
 // Open-BFME5 conversions.
 
 int __stdcall bfmeCall940A(void *a);
