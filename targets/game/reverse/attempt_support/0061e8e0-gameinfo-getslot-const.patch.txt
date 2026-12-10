@@ -1,0 +1,131 @@
+diff --git a/game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptFileTransferPopup.cpp b/game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptFileTransferPopup.cpp
+index 774386889..c6dc1954e 100644
+--- a/game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptFileTransferPopup.cpp
++++ b/game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptFileTransferPopup.cpp
+@@ -34,10 +34,12 @@ public:
+ 	UnicodeString getName() const;
+ };
+ 
++// Retail reaches 0x0061E8E0 through ILT 0x000170BC: GameInfo's const getSlot
++// overload, not getConstSlot (0x0061E900).
+ class GameInfo
+ {
+ public:
+-	const GameSlot *getConstSlot( int index ) const;
++	const GameSlot *getSlot( int index ) const;
+ };
+ 
+ class WindowManager
+@@ -213,7 +215,7 @@ BfmeAptScreenMapTransfer::BfmeAptScreenMapTransfer( void *context )
+ 	int display = 0;
+ 	for( int i = 0; i < 8; ++i )
+ 	{
+-		const GameSlot *slot = ((GameInfo *)context)->getConstSlot( i );
++		const GameSlot *slot = ((GameInfo *)context)->getSlot( i );
+ 		if( slot == 0 || !slot->isHuman() )
+ 			continue;
+ 
+diff --git a/game/GameEngine/Source/GameClient/GUI/Rva0050FE50SlotColorProvide.cpp b/game/GameEngine/Source/GameClient/GUI/Rva0050FE50SlotColorProvide.cpp
+index 11d9f2153..078c674dc 100644
+--- a/game/GameEngine/Source/GameClient/GUI/Rva0050FE50SlotColorProvide.cpp
++++ b/game/GameEngine/Source/GameClient/GUI/Rva0050FE50SlotColorProvide.cpp
+@@ -9,10 +9,12 @@ public:
+ 	int getApparentColor( void ) const;
+ };
+ 
++// Retail reaches 0x0061E8E0 through ILT 0x000170BC: GameInfo's const getSlot
++// overload, not getConstSlot (0x0061E900).
+ class GameInfo
+ {
+ public:
+-	const GameSlot *getConstSlot( int index ) const;
++	const GameSlot *getSlot( int index ) const;
+ };
+ 
+ class MultiplayerColorDefinition
+@@ -52,7 +54,7 @@ void Rva0050FE50Host::bfmeProvide( int index, char *output, bool setting )
+ 	if ( index < 0 || index >= 8 )
+ 		return;
+ 
+-	const GameSlot *slot = m_game->getConstSlot( index );
++	const GameSlot *slot = m_game->getSlot( index );
+ 	MultiplayerColorDefinition *color =
+ 		TheMultiplayerSettings->getColor( slot->getApparentColor() );
+ 	sprintf( output, "%d", color->m_color );
+diff --git a/game/GameEngine/Source/GameNetwork/GameInfo.cpp b/game/GameEngine/Source/GameNetwork/GameInfo.cpp
+index 079e841af..827b4780b 100644
+--- a/game/GameEngine/Source/GameNetwork/GameInfo.cpp
++++ b/game/GameEngine/Source/GameNetwork/GameInfo.cpp
+@@ -424,6 +424,20 @@ GameSlot* GameInfo::getSlot( Int slotNum )
+ 	return m_slot[slotNum];
+ }
+ 
++// BFME has a const overload of getSlot between getSlot and getConstSlot
++// (0x0061E8E0, the same 25 bytes as getConstSlot at 0x0061E900; retail was
++// linked without identical-code folding). ILT 0x000170BC jumps here and the
++// ILT oracle confirms this decorated name; see
++// targets/game/reverse/identity_evidence/0061e8e0-gameinfo-getslot-const.md.
++const GameSlot* GameInfo::getSlot( Int slotNum ) const
++{
++	DEBUG_ASSERTCRASH( slotNum >= 0 && slotNum < MAX_SLOTS, ("GameInfo::getSlot - Invalid slot number"));
++	if (slotNum < 0 || slotNum >= MAX_SLOTS)
++		return NULL;
++
++	return m_slot[slotNum];
++}
++
+ const GameSlot* GameInfo::getConstSlot( Int slotNum ) const
+ {
+ 	DEBUG_ASSERTCRASH( slotNum >= 0 && slotNum < MAX_SLOTS, ("GameInfo::getSlot - Invalid slot number"));
+diff --git a/game/GameEngine/Source/GameNetwork/GameSpy/LanLobbyGamesTooltip.cpp b/game/GameEngine/Source/GameNetwork/GameSpy/LanLobbyGamesTooltip.cpp
+index 38c41d368..3b20acbc2 100644
+--- a/game/GameEngine/Source/GameNetwork/GameSpy/LanLobbyGamesTooltip.cpp
++++ b/game/GameEngine/Source/GameNetwork/GameSpy/LanLobbyGamesTooltip.cpp
+@@ -82,23 +82,14 @@ __forceinline void appendLanTooltipName(UnicodeString &tooltip,
+ 	((StringBase<WideChar> *)&tooltip)->concat(name.str(), name.getLength());
+ }
+ 
++// Retail calls ILT 0x000170BC (-> 0x0061E8E0): GameInfo's const getSlot
++// overload, not getConstSlot (0x0061E900).
+ class GameInfo
+ {
+ public:
+-	const GameSlot *getConstSlot(Int slot) const;
++	const GameSlot *getSlot(Int slot) const;
+ };
+ 
+-// Retail calls ILT 0x000170BC (-> 0x0061E8E0, the dup copy of getConstSlot),
+-// not the 0x0061E900 body that GameInfo::getConstSlot is pinned to.
+-extern void j_000170bc();
+-
+-__forceinline const GameSlot *(GameInfo::*lanTooltipConstSlot())(Int) const
+-{
+-	union { void (*raw)(); const GameSlot *(GameInfo::*member)(Int) const; } fn;
+-	fn.raw = j_000170bc;
+-	return fn.member;
+-}
+-
+ class LANGameInfo : public GameInfo
+ {
+ };
+@@ -169,7 +160,7 @@ void Rva00518150LanLobbyTooltip(GameWindow *window, WinInstanceData *,
+ 	UnicodeString tooltip;
+ 	for (Int i = 0; i < 8; ++i)
+ 	{
+-		const GameSlot *slot = (game->*lanTooltipConstSlot())(i);
++		const GameSlot *slot = game->getSlot(i);
+ 		if (slot->isHuman())
+ 		{
+ 			if (tooltip.getLength() != 0)
+diff --git a/inputs/reference/shims/gameinfo/GameNetwork/GameInfo.h b/inputs/reference/shims/gameinfo/GameNetwork/GameInfo.h
+index 07e61733e..f92ca6eb3 100644
+--- a/inputs/reference/shims/gameinfo/GameNetwork/GameInfo.h
++++ b/inputs/reference/shims/gameinfo/GameNetwork/GameInfo.h
+@@ -210,6 +210,7 @@ public:
+ 	inline void setGameInProgress( Bool inProgress ); ///< Set whether the game is in progress or not.
+ 	void setSlot( Int slotNum, GameSlot slotInfo );		///< Set the slot state (human, open, AI, etc)
+ 	GameSlot* getSlot( Int slotNum );									///< Get the slot
++	const GameSlot* getSlot( Int slotNum ) const;				///< BFME's const overload (retail 0x0061E8E0)
+ 	const GameSlot* getConstSlot( Int slotNum ) const;	///< Get the slot
+ 	virtual Bool amIHost( void ) const;															///< Convenience function - is the local player the game host?
+ 	virtual Int getLocalSlotNum( void ) const;				///< Get the local slot number, or -1 if we're not present
