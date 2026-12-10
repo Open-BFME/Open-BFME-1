@@ -149,3 +149,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??4RGBColorKeyframe@FXParticleSystem@@QAEAAU01@ABU01@@Z,0x00035032,19,matched,game/Libraries/Source/WWVegas/WWMath/color.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??9@YA_NABURGBColor@@0@Z,0x0001BCE6,21,matched,game/Libraries/Source/WWVegas/WWMath/color.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??6@YAAAVDebug@@AAV0@ABVCoord2D@@@Z,0x0001BD8F,78,matched,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,engine-size,export,deepseek-v4-1-flash-1017
+??6@YAAAVDebug@@AAV0@ABURGBColor@@@Z,0x0001C020,103,matched,game/Libraries/Source/WWVegas/WWMath/color.cpp,engine-size,export,deepseek-v4-1-flash-1017
