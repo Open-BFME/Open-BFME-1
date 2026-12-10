@@ -4843,7 +4843,7 @@ name,address,notes
 ??1BfmeCtorListD@@QAE@XZ,0x000FD4A0,Open-BFME5 list member destructor called by Gen_000FDA80 at 0x000FDB40
 ??1BfmeCustomMatchMember40@@QAE@XZ,0x0000B42E,CustomMatch member at +0x40 destructor ILT used by 0x00538CE0
 ??1BfmeDBaseA@@UAE@XZ,0x00033F6E,Open-BFME5 the first base destructor the clearing destructor at 0x0042B9F0 chains to
-??1BfmeDBaseB@Rva003828E0@@UAE@XZ,0x003828E0,"EH action C21598 from parent42B9F0 state1 independently proves secondary-base destructor; ILT3A0FD reaches7B vptr-store body; address-qualified existing local base view"
+??1BfmeDBaseB@@UAE@XZ,0x003828E0,"EH action C21598 from parent42B9F0 state1 independently proves secondary-base destructor; ILT3A0FD reaches7B vptr-store body; address-qualified existing local base view"
 ??1BfmeDelayedLuaEvent@@QAE@XZ,0x00041362,Open-BFME5 ILT the DelayedLuaEventList constructor at 0x000EDBB0 hands to the EH vector constructor iterator as the element destructor
 ??1BfmeDelayedLuaEventList@@QAE@XZ,0x00013156,local destructor identity adapter to DelayedLuaEventList thunk
 ??1BfmeDelayedLuaEventList@@UAE@XZ,0x00013156,virtual spelling of the DelayedLuaEventList destructor used by its scalar-deleting wrapper at 0x000EDCA0

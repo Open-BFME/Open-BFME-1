@@ -59,18 +59,19 @@ public:
 	char m_bfmePad[0x1C];					// +0x08
 };
 
-// The retail unwind action proves this base destructor at 0x003828E0.
-// Keep the inherited local view name qualified by its actual body address.
-namespace Rva003828E0
-{
+// The retail unwind action proves this base destructor at 0x003828E0. The class
+// is a top-level BfmeDBaseB: dir32_addresses.csv records its own table at
+// 0x010EAD58 as ??_7BfmeDBaseB@@6B@ and this unit's second base table at
+// 0x010F3554 as ??_7Gen_0042B9F0@@6BBfmeDBaseB@@@, so an enclosing namespace
+// would respell both as Rva003828E0::BfmeDBaseB (the retired spelling kept in
+// this comment: ??_7BfmeDBaseB@Rva003828E0@@6B@ and
+// ??_7Gen_0042B9F0@@6BBfmeDBaseB@Rva003828E0@@@). Nothing else changes: the
+// class has no member, so no offset moves.
 class BfmeDBaseB
 {
 public:
 	virtual ~BfmeDBaseB(void) {}
 };
-
-}
-using Rva003828E0::BfmeDBaseB;
 
 class Gen_0042B9F0 : public BfmeDBaseA, public BfmeDBaseB
 {
