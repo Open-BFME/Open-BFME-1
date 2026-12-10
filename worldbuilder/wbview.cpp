@@ -27,6 +27,8 @@ class WbView
     bool m_pickRoads;                   // 0x101
     bool m_pickWaypoints;               // 0x102
     unsigned char m_unrecovered_103[0x3];
+    unsigned char m_unrecovered_106[0xB];
+    bool m_snapToGrid;                  // 0x111
 
 protected:
     void OnLockHorizontal();
@@ -35,6 +37,7 @@ protected:
     void OnUpdatePickInfantry(CCmdUI *pCmdUI);
     void OnUpdateShowNames(CCmdUI *pCmdUI);
     void OnUpdateShowTerrain(CCmdUI *pCmdUI);
+    void OnUpdateViewSnaptogrid(CCmdUI *pCmdUI);
     void OnPickAnything();
     void OnPickWaypoints();
     void OnPickRoads();
@@ -117,4 +120,9 @@ void WbView::OnUpdateShowNames(CCmdUI *pCmdUI)
 void WbView::OnUpdateShowTerrain(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showTerrain ? 1 : 0);
+}
+
+void WbView::OnUpdateViewSnaptogrid(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_snapToGrid ? 1 : 0);
 }
