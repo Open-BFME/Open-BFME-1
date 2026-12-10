@@ -38,6 +38,8 @@ private:
 	~StringBase();
 private:
 	void releaseBuffer(void);
+public:
+	int compare(const StringBase<T> &other) const throw();	// 0x0005FEB0 (ILT 0x000220C5)
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
@@ -51,7 +53,10 @@ public:
 	}
 	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 	// The string comparison the state conditions reach (ILT 0x000220C5 to the StringBase body).
-	int compare(const AsciiString &other) const throw();
+	int compare(const AsciiString &other) const throw()	// retail calls StringBase<char>::compare (0x0005FEB0)
+	{
+		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&other));
+	}
 
 private:
 	char *m_text;

@@ -38,6 +38,8 @@ private:
 private:
 	void releaseBuffer();
 	Header *m_data;
+public:
+	int compare(const StringBase<T> &other) const;	// 0x0005FEB0 (ILT 0x000220C5)
 };
 
 class AsciiString : private StringBase<char>
@@ -50,7 +52,10 @@ public:
 
 	static AsciiString TheEmptyString;
 
-	int compare(const AsciiString &other) const;
+	int compare(const AsciiString &other) const	// retail calls StringBase<char>::compare (0x0005FEB0)
+	{
+		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&other));
+	}
 };
 
 namespace _STL

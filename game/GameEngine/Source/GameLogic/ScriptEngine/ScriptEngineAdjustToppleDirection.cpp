@@ -33,6 +33,8 @@ template <class T> class StringBase
 	StringBase(const StringBase &);
 	~StringBase();
 	void releaseBuffer();
+public:
+	int compare(const StringBase<T> &other) const throw();	// 0x0005FEB0 (ILT 0x000220C5)
 };
 
 class AsciiString
@@ -48,13 +50,15 @@ public:
 		((StringBase<char> *)this)->releaseBuffer();
 	}
 
-	Int compare(const AsciiString &right) const throw();
+	Int compare(const AsciiString &right) const throw()	// retail calls StringBase<char>::compare (0x0005FEB0)
+	{
+		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&right));
+	}
 
 public:
 	BfmeAsciiStringData *m_data;
 };
 
-#pragma comment(linker, "/alternatename:?compare@AsciiString@@QBEHABV1@@Z=?j_000220c5@@YAXXZ")
 
 class Object
 {

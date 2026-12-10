@@ -11,13 +11,18 @@ class StringBase
 {
 public:
 	void set(const StringBase &other);
+public:
+	int compare(const StringBase<T> &other) const;	// 0x0005FEB0 (ILT 0x000220C5)
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 class AsciiString : public StringBase<char>
 {
 public:
-	int compare(const AsciiString &other) const;
+	int compare(const AsciiString &other) const	// retail calls StringBase<char>::compare (0x0005FEB0)
+	{
+		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&other));
+	}
 
 	bool bfmeHasText(void) const
 	{

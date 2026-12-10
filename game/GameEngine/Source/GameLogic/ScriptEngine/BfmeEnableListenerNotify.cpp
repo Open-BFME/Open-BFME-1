@@ -31,7 +31,10 @@ public:
 	}
 	Int getLength() const { return m_data ? m_data->length : 0; }
 	void concat(const char *str, Int len);
-	Int compare(const AsciiString &other) const;
+	Int compare(const AsciiString &other) const	// retail calls StringBase<char>::compare (0x0005FEB0)
+	{
+		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&other));
+	}
 };
 
 class UnicodeString : private StringBase<char>

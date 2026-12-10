@@ -50,7 +50,10 @@ public:
 		return ((const StringBase<char> *)this)->compare(text);
 	}
 
-	Int compare(const AsciiString &other) const;
+	Int compare(const AsciiString &other) const	// retail calls StringBase<char>::compare (0x0005FEB0)
+	{
+		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&other));
+	}
 };
 
 // Script parameters keep their string at +0x10, as shown by the initial copy
