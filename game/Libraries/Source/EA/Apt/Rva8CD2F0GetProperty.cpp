@@ -45,7 +45,16 @@ public:
 	Rva8CCCE0Value **m_stack;
 };
 
-extern int g_rva8CD3F0RouteIndices[];
+// VA 0x012D5A10: the property-index table this handler and SetProperty
+// (Rva8CD3F0RouteDispatch.cpp, 0x008CD3F0) map an ActionScript property
+// number (0..21) through to its key slot in bfmeObjDAE. Retail .data holds
+// these 22 dwords; the next absolute reference is the opcode table at
+// 0x012D5A68. Open BFME 2 defines the same values as
+// g_aptPropertyCodesAtDDC928[22] (AptActionInterpreterConstantHandlers.cpp).
+int g_rva8CD3F0RouteIndices[22] = {
+	23, 26, 25, 28, 2, 17, 1, 21, 22, 8, 14,
+	16, 6, 11, 4, 20, 9, 5, 15, 12, 24, 27
+};
 extern "C" int __identifier("bfmeObjDAE")[];
 #define g_bfmeRouteKeys1282 __identifier("bfmeObjDAE")
 extern AptValue *g_bfmeFallbackDB;

@@ -99,7 +99,9 @@ struct BfmeApplyRecord1236 {
     int m_ownerRect[4];
 };
 
-extern void (__cdecl *g_bfmeFreePair1286)(void *handle, int flags);
+// VA 0x01337874 is the handler slot g_bfmeSlot15VB that bfmeInstallHandlersVB
+// fills (data_rows.csv); retail calls it here as free(handle, flags).
+extern void (*g_bfmeSlot15VB)(void);
 extern void (*g_bfmeSlot14VB)(void);
 typedef Rva008AD8F0Handle *(__cdecl *Rva008AD8F0LayoutCallback)(BfmeApplyRecord1236 *request);
 
@@ -130,7 +132,7 @@ __forceinline bool Rva008AD750StringBinding::layout(Rva008AD8F0 *character, Rva0
     if (m_flags6c & 1)
         return false;
     if (m_handle20 && m_handle20 != reinterpret_cast<Rva008AD8F0Handle *>(&g_bfmeSpecialBlock1286))
-        g_bfmeFreePair1286(m_handle20, m_flags6c);
+        ((void (__cdecl *)(void *, int))g_bfmeSlot15VB)(m_handle20, m_flags6c);
 
     char *movieText = ((BfmeApplyArgument1236 *)a)->m_node->m_movie->m_base04 + 8;
     BfmeStringData3AF0 *string = m_string18.m_data;

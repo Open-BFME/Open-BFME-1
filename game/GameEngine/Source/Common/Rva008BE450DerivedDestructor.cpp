@@ -19,7 +19,9 @@ struct BfmeStringPool3AF0;
 extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
 
 extern char g_bfmeSpecialBlock1286;
-extern void (__cdecl *g_bfmeFreePair1286)(void *storage, int count);
+// VA 0x01337874 is the handler slot g_bfmeSlot15VB that bfmeInstallHandlersVB
+// fills (data_rows.csv); retail calls it here as free(storage, count).
+extern void (*g_bfmeSlot15VB)(void);
 extern void (__cdecl *g_bfmeFreeDWF)(void *storage);
 extern void (__cdecl *TheBfmeFree)(void *storage, unsigned int size);
 
@@ -111,7 +113,7 @@ Rva008BE450SizedDeleting::~Rva008BE450SizedDeleting()
 		m_heapString68 = 0;
 	}
 	if (m_special20 != 0 && m_special20 != &g_bfmeSpecialBlock1286) {
-		g_bfmeFreePair1286(m_special20, 2);
+		((void (__cdecl *)(void *, int))g_bfmeSlot15VB)(m_special20, 2);
 		m_special20 = 0;
 	}
 	if ((m_flags74 & 1) != 0) {

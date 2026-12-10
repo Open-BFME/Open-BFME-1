@@ -184,7 +184,11 @@ typedef void (__cdecl *RvaEmitRender1236)(void *, void *);
 
 extern void (*g_bfmeSlot16VB)(void);
 extern void (*g_bfmeSlot29VB)(void);
-extern char g_bfmeSpecialBlock1286;
+// VA 0x012D5598: the Apt text-handle sentinel. Each retail absolute reference
+// (0x008AD922, 0x008AD951, 0x008ADBA2, 0x008ADE6A, 0x008BE4DA) compares a
+// handle with its address or stores the address; none reads it. Retail .data
+// holds 0xFF there. Open BFME 2 defines its twin as char g_00DDC2E0 = -1.
+char g_bfmeSpecialBlock1286 = -1;
 
 struct RvaEmitShape1236
 {

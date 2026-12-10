@@ -199,7 +199,9 @@ struct BfmeChild1236
 	int m_value6c;
 };
 
-extern void (__cdecl *g_bfmeFreePair1286)(void *storage, int count);
+// VA 0x01337874 is the handler slot g_bfmeSlot15VB that bfmeInstallHandlersVB
+// fills (data_rows.csv); retail calls it here as free(storage, count).
+extern void (*g_bfmeSlot15VB)(void);
 extern char g_bfmeSpecialBlock1286;
 
 #define BIT15(x) (((unsigned char)~((x) >> 15)) & 1)
@@ -235,7 +237,7 @@ void BfmeNode1236::bfmeVisit1236()
 		if (value != 0 && value != &g_bfmeSpecialBlock1286)
 		{
 			child->m_value6c = 6;
-			g_bfmeFreePair1286(value, 2);
+			((void (__cdecl *)(void *, int))g_bfmeSlot15VB)(value, 2);
 		}
 		child->m_value20 = 0;
 	}
