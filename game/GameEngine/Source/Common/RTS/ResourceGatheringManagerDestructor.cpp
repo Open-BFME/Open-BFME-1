@@ -11,13 +11,15 @@ public:
 	virtual ~ResourceGatheringManagerBase() {}
 };
 
+// Retail's table 0x00C84C40 holds this destructor's scalar wrapper and then
+// three implemented slots (0x000E6120, 0x000E6130, 0x000E6910), none of them
+// pure. BFME2-Rebuild's ResourceGatheringManager.h puts Snapshot's
+// loadPostProcess, GetSnapshotName and xfer overrides there; their BFME 1
+// names are not established, so this view declares slot zero only.
 class ResourceGatheringManager : public ResourceGatheringManagerBase
 {
 public:
 	virtual ~ResourceGatheringManager();
-	virtual void slot1() = 0;
-	virtual const char *name() const = 0;
-	virtual void seed(void *) = 0;
 
 private:
 	_STL::list<int> m_supplyWarehouses;
