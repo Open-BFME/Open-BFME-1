@@ -1,31 +1,22 @@
-// ?gameTooltip@@YAXPAVGameWindow@@PAVWinInstanceData@@I@Z
-// partial score=0.6492 date=2026-10-24
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // Copyright 2025 Electronic Arts Inc. SPDX-License-Identifier: GPL-3.0-or-later
-// BFME gameTooltip 0062CFF0..0062D668 (1656 B). Saved whole-body reconstruction.
-// Source twin: GeneralsMD LobbyUtils.cpp; retail tooltip literals and complete call order.
+// BFME gameTooltip 0062CFF0..0062D668 (1656 B), the GameSpy game-list
+// tooltip callback.  Source twin: GeneralsMD LobbyUtils.cpp gameTooltip;
+// retail tooltip literals and complete call order.
 // Retail-derived views: GameSpyInfoInterface lookup slot 0x9c; room password 0x428;
 // CRC fields 0x430/434/438; ladder port 0x450; slot wins/losses 0x58/5c.
-// String payload +8 and forwarding copy ctor are native, unlike the previous ZH bank.
+// String payload +8 and forwarding copy ctor are native.
 // reverseFind below is independently exact at 00072C40 (56 B); making it visible
 // removes two otherwise-spurious EH state stores in the caller.
-// Residue, 2026-10-10 refresh: the WWLib string_base.h now defines str() and
-// ~StringBase inline (TheNullChr static local), so the old template<>
-// specializations of str()/~StringBase no longer compile; this copy drops them
-// and uses the header bodies. New lever applied: hoisting m_ladderPort into a
-// const unsigned short local before the ladder test takes the body from
-// 1662B/18 structural diffs to 1655B/15 (retail 1656B). Still blocked by the
-// retail unwind map's two leading NULL-action states 0/1 (transitions
-// 1->0->-1, no state store anywhere in the body reaches them, ours starts
-// checkTooltip-era states at 0 so every state immediate is retail-2), plus the
-// port-load/virtual-call register schedule and one frame dword (retail state
-// slot at [esp+0x50] vs ours [esp+0x4c] at equal depth).
+// Retail unwind states 0 and 1 are reproduced by the if(0) block (see there).
+// The ladder port is an inline 16-bit accessor read twice (test, then the
+// zero-extended findLadder argument).
 // Canonical unicode_string.h currently has no inherited StringBase model; this
-// native forwarding view is confined to banked evidence, not a shared-header edit.
+// native forwarding view stays private to this unit.
 #include <wchar.h>
 #include "ascii_string.h"
 
-template<> __declspec(noinline) const char *StringBase<char>::reverseFind(char c) const {
+template<> inline __declspec(noinline) const char *StringBase<char>::reverseFind(char c) const {
 const char *start=m_data ? m_data->data : "";
 const char *p=start+(m_data ? m_data->length : 0);
 while(p!=start){--p;if(*p==c)return p;}return 0;
@@ -92,7 +83,8 @@ class GameSpyStagingRoom : public GameInfo {public:
 char field_000[0x428];bool m_requiresPassword;char field_429[7];
 unsigned m_exeCRC,m_iniCRC,m_bfme438;char field_43c[0x14];unsigned short m_ladderPort;
 unsigned short getLadderPort() const { return m_ladderPort; }
-UnicodeString getGameName();AsciiString getLadderIP()const;
+unsigned getExeCRC()const{return m_exeCRC;} unsigned getIniCRC()const{return m_iniCRC;} unsigned getBfme438()const{return m_bfme438;}
+UnicodeString getGameName() const;AsciiString getLadderIP()const;
 GameSpyGameSlot *getGameSpySlot(int);
 };
 class GameSpyInfoInterface {public:
@@ -144,7 +136,10 @@ extern MapCache *TheMapCache;
 class LadderInfo {public:UnicodeString name;};
 class LadderList {public: const LadderInfo *findLadder(const AsciiString&,unsigned short);};
 extern LadderList *TheLadderList;
-class GlobalData;extern GlobalData *TheGlobalData;
+// BFME GlobalData words read here: +0xBC8 is compared with the room's INI CRC,
+// +0xBD0 seeds the hooked exe-CRC call, +0xBD4 is compared with room +0x438.
+class GlobalData {public: char field_000[0xbc8]; unsigned m_iniCRC, field_bcc, m_bfmeExeCRCSeed, m_bfmeBD4;};
+extern GlobalData *TheGlobalData;
 int Rva0009B4B0(int,int);
 // Retail unwind states 0 and 1 (FuncInfo 0x00E2FEEC): two class-typed
 // lifetimes in a scope the optimizer deleted, numbered before checkTooltip
@@ -250,13 +245,14 @@ void gameTooltip(GameWindow *window,
 			concat(tooltip,tmp);
 		}
 	}
-	// BFME GlobalData words: +0xBD0 feeds the CRC hook, +0xBC8 and +0xBD4 are
-	// compared directly.
-	
-	const UnsignedInt exeCRC = bfmeRoom->m_exeCRC;
-	if (exeCRC != (UnsignedInt)Rva0009B4B0(((const UnsignedInt *)TheGlobalData)[0xbd0/4], ((const UnsignedInt *)TheGlobalData)[0xbd0/4]) ||
-			bfmeRoom->m_iniCRC != ((const UnsignedInt *)TheGlobalData)[0xbc8/4] ||
-			bfmeRoom->m_bfme438 != ((const UnsignedInt *)TheGlobalData)[0xbd4/4])
+	// Zero Hour's spelling, room->getExeCRC() != TheGlobalData->m_exeCRC,
+	// with BFME's hooked exe CRC and third word.  The inline room getters are
+	// load-bearing: direct member reads or a hoisted exeCRC local shift the
+	// scratch-register rotation (TheGlobalData reload in EAX instead of ECX,
+	// and swapped vtable/sret registers in the three fetch blocks below).
+	if (bfmeRoom->getExeCRC() != (UnsignedInt)Rva0009B4B0(TheGlobalData->m_bfmeExeCRCSeed, TheGlobalData->m_bfmeExeCRCSeed) ||
+			bfmeRoom->getIniCRC() != TheGlobalData->m_iniCRC ||
+			bfmeRoom->getBfme438() != TheGlobalData->m_bfmeBD4)
 	{
 		tmp.format(TheGameText->fetch("TOOLTIP:InvalidGameVersion"), mapName.str());
 		concat(tooltip,tmp);

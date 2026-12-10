@@ -1,5 +1,34 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## A compare chain's getters set the rotation for everything after it (2026-12-10)
+
+`gameTooltip` 0x0062CFF0 (1656 B) sat at 1657/1656 B, shape 0.992, with 579
+differing bytes. Three residues looked unrelated:
+- after the hooked exe-CRC call, retail reloads `TheGlobalData` into ECX and
+  compares both room words through EAX; ours used EAX, ECX and EDX;
+- the `InvalidGameVersion` and `GameInfoMap` fetch blocks swap their
+  vtable/sret scratch registers (EDX/EAX against EAX/EDX);
+- retail shares one `mov ecx,esi` above the human/AI branch.
+
+Fourteen respellings, plus `rotation_sweep.py` (argument copies), left all
+of them unchanged. Writing the test as Zero Hour does fixed every byte:
+
+```cpp
+const UnsignedInt exeCRC = room->m_exeCRC;               // 579 bytes off
+if (exeCRC != hook(g->seed, g->seed) || room->m_iniCRC != g->m_iniCRC || ...)
+if (room->getExeCRC() != hook(g->seed, g->seed) ||       // EXACT
+    room->getIniCRC() != g->m_iniCRC || room->get438() != g->m_bd4)
+```
+
+The getters are in-class inline `const` members returning by value.
+
+A diagnostic that points at this lever: a named `const GlobalData *gd` local
+fixed the downstream blocks, but hoisted the reload above the first compare
+(11 bytes off). When a local fixes later blocks but misplaces its own load,
+look for the Zero Hour accessor that costs the same rotation step without the
+statement. Source:
+`game/GameEngine/Source/GameNetwork/GameSpy/LobbyUtilsGameTooltip.cpp`.
+
 ## x87 `fcompp` with no `fxch`: unnamed call result on the left, const-reference getter on the right (2026-12-10)
 
 `AIUpdateInterface::update` (0x0027E5A0, 843 B, `/DNDEBUG /MD /EHsc`)
