@@ -347,7 +347,10 @@ extern "C" void *__identifier("??_7GenX005ED510@@6B@")[];
 extern "C" void *__identifier("??_7T1Derived_005E6940@@6BT1P2_005E3C90@@@")[];
 // ?g_vtbl_011122A8@@3PAPAXA: use the owner recorded at 0x011122A8.
 extern "C" void *__identifier("??_7MidX005ED630@@6B@")[];
-extern void *g_vtbl_011122AC[];
+// Former ?g_vtbl_011122AC@@3PAPAXA: retail 0x011122AC is recorded vtable
+// ??_7T1Derived_005E6940@@6BT1P0_005E3C90@@@ (beside ??_7GenX005ED630@@6B@), the
+// T1P0 slot of the class whose T1P2 slot the 0x01112294 row above already uses.
+extern "C" void *__identifier("??_7T1Derived_005E6940@@6BT1P0_005E3C90@@@")[];
 // ?g_vtbl_011122C4@@3PAPAXA: use the owner recorded at 0x011122C4.
 extern "C" void *__identifier("??_7Rva005ED7D0@@6BV3Slot3@@@")[];
 // ?g_vtbl_011122D8@@3PAPAXA now references its recorded retail vtable directly.
@@ -1064,7 +1067,7 @@ public:
 
 __forceinline void initializeOutwardEmissionVelocityModule(void *module)
 {
-    *(unsigned int *)module = (unsigned int)g_vtbl_011122AC;
+    *(unsigned int *)module = (unsigned int)__identifier("??_7T1Derived_005E6940@@6BT1P0_005E3C90@@@");
     *(unsigned int *)((unsigned char *)module + 0x14) = (unsigned int)__identifier("??_7MidX005ED630@@6B@");
     *(unsigned int *)((unsigned char *)module + 0x18) = (unsigned int)__identifier("??_7T1Derived_005E6940@@6BT1P2_005E3C90@@@");
 }
