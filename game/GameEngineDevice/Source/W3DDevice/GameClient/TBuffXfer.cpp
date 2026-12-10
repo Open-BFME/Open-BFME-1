@@ -12,7 +12,8 @@ struct XferVersion
 	UnsignedByte m_currentVersion;
 };
 
-__declspec(noreturn) void __stdcall _CxxThrowException(void *, void *);
+// The CRT throw helper has C linkage (__CxxThrowException@8, the import thunk at 0x009F6D00).
+extern "C" void __stdcall _CxxThrowException(void *, _ThrowInfo *);
 
 // Retail 0x01239CE0: the ThrowInfo for the "xfer version too new" throw. The
 // address is not in dir32_addresses.csv, so it keeps an address-derived name.
@@ -87,7 +88,7 @@ void TBuff::xfer(Xfer *xfer)
 	if (version.m_currentVersion < 5)
 	{
 		int error = 2;
-		_CxxThrowException(&error, (void *)&g_01239CE0);
+		_CxxThrowException(&error, (_ThrowInfo *)&g_01239CE0);
 	}
 
 	UnsignedInt value = m_04;
