@@ -66,3 +66,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnUpdateShowLetterbox@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D5701,28,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateShowLetterbox,deepseek-v4-1-flash
 ?OnPickInfantry@WbView@@IAEXXZ,0x000D0821,15,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnPickInfantry,deepseek-v4-1-flash
 ?OnUpdateViewShowModels@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D5618,25,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewShowModels,deepseek-v4-1-flash
+?OnUpdateViewGarrisoned@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D5724,25,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewGarrisoned,deepseek-v4-1-flash

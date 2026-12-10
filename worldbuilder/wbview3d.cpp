@@ -5,7 +5,9 @@ class WbView3d
 {
     unsigned char m_unrecovered_000[0x69];
     bool m_showModels;
-    unsigned char m_unrecovered_06A[0x1BA];
+    unsigned char m_unrecovered_06A[0x1];
+    bool m_showGarrisoned;
+    unsigned char m_unrecovered_06C[0x1B8];
     bool m_showWireframe;
     unsigned char m_unrecovered_225[0x33];
     bool m_projection;
@@ -36,6 +38,7 @@ protected:
     void OnUpdateHighlightTestArt(CCmdUI *pCmdUI);
     void OnUpdateShowLetterbox(CCmdUI *pCmdUI);
     void OnUpdateViewShowModels(CCmdUI *pCmdUI);
+    void OnUpdateViewGarrisoned(CCmdUI *pCmdUI);
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -101,4 +104,9 @@ void WbView3d::OnUpdateShowLetterbox(CCmdUI *pCmdUI)
 void WbView3d::OnUpdateViewShowModels(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showModels ? 1 : 0);
+}
+
+void WbView3d::OnUpdateViewGarrisoned(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_showGarrisoned ? 1 : 0);
 }
