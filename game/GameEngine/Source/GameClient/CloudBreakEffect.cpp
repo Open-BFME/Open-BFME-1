@@ -59,8 +59,13 @@ public:
 	virtual void settingsChanged() = 0;		// slot 9, +0x24
 };
 
-extern CloudBreakEffect TheCloudBreakEffectSaved;		// 0x012F10F4
-extern CloudBreakEffect TheCloudBreakEffectActive;		// 0x012F10F8
+// 0x012F10F4 and 0x012F10F8 are defined once, under the names their DIR32
+// records carry, by Common/Rva00C6B390StaticInitializers.cpp (whose .CRT
+// initializers construct them); this TU binds the same storage.
+extern "C" CloudBreakEffect __identifier("?TheBfmeObject_00C6FF30@@3VGen_00C6FF30Target@@A");
+extern "C" CloudBreakEffect __identifier("?TheBfmeObject_00C6FF20@@3VGen_00C6FF20Target@@A");
+#define TheCloudBreakEffectSaved __identifier("?TheBfmeObject_00C6FF30@@3VGen_00C6FF30Target@@A")	// 0x012F10F4
+#define TheCloudBreakEffectActive __identifier("?TheBfmeObject_00C6FF20@@3VGen_00C6FF20Target@@A")	// 0x012F10F8
 CloudSystem *TheCloudSystem = 0;						// 0x012F10F0
 
 void parseCloudBreakEffect( INI *ini )
