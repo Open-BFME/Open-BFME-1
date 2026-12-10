@@ -64,6 +64,8 @@ struct BfmeCallJ63
 // ILT ?j_0000634d@@YAXXZ (game/gen_small/thunks_002.cpp, matched gen-thunk) that
 // retail's broadcast callbacks reach with the event pointer, so bind it there.
 #pragma comment(linker, "/alternatename:?invoke@BfmeCallJ63@@QAEPAXPAX@Z=?j_0000634d@@YAXXZ")
+// ?doProcess@BfmeThingED8@@QAEXPAUBfmeArgED8@@W4NameKeyType@@1@Z is pinned at 0x0026ED80 (symbols.csv), which game/GameEngine/Source/Common/BfmeConv818.cpp already defines as the matched 22-byte body ?doProcess@BfmeThingED8@@QAEXPAUBfmeArgED8@@@Z (retail 0x0026ED80, 22 B); nothing defines this spelling of the name. Bind the call to the body the pin names.
+#pragma comment(linker, "/alternatename:?doProcess@BfmeThingED8@@QAEXPAUBfmeArgED8@@W4NameKeyType@@1@Z=?doProcess@BfmeThingED8@@QAEXPAUBfmeArgED8@@@Z")
 };
 
 struct Gen_002E3AB0
