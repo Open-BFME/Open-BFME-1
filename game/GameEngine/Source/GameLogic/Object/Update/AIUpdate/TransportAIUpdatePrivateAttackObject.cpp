@@ -192,6 +192,10 @@ class Rva0027DB50
 public:
 	void slot36(const Coord3D *pos, Int maxShotsToFire, CommandSourceType cmdSource);
 };
+// Nothing defines this view's name; the 562-byte retail body at 0x0027DB50 is the
+// matched row ?privateAttackPosition@AIUpdateInterface@@MAEXPBVCoord3D@@HW4...
+// (AIUpdateInterfacePrivateAttackPosition.cpp), so bind the view there.
+#pragma comment(linker, "/alternatename:?slot36@Rva0027DB50@@QAEXPBUCoord3D@@HW4CommandSourceType@@@Z=?privateAttackPosition@AIUpdateInterface@@MAEXPBVCoord3D@@HW4CommandSourceType@@@Z")
 
 class TransportAIUpdate : public AIUpdateInterface
 {
