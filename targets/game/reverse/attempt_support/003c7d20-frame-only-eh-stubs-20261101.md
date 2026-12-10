@@ -142,3 +142,28 @@ Landed: 0x003C7D20 as `Rva003C8340::rva003C7D20(Rva003C7D20Arg)` in
 retail; a converting constructor adds in-place construction code: 132 B, 49 diffs).
 Siblings: 0x004C6A70 (`mov al,1; ret`, no argument, two states: the local form above) and
 0x0072EAA0 (`ret`, one state; its row is still inline asm in GridDispatch006D2130.cpp).
+
+## 2026-12-10, round 3 (wave 54 decoupe, claude-opus-5-5): the family
+
+FuncInfo checked by hand on each landed object (`.xdata$x`), since the byte gate does not read it.
+
+| body | form landed | retail FuncInfo reproduced |
+|---|---|---|
+| 0x004C6A70, 37 B, `mov al,1` | `R object;` (empty destructor) plus a dead loop of three locals, free function `rva004C6A70`, in `game/GameEngine/Source/Common/Rva004C6A40.cpp` | {0: -1}, {1: 0}, NULL, no try; push-first |
+| 0x004C6AA0, 51 B, bfmeReg1033 | two blocks, `{ R; 3 dead locals }` then `{ R; 2 dead locals }`, replacing the inline-asm frame in `BfmeConv1033.cpp` | {0: -1}, {1: 0}, {2: -1}, NULL, no try; fs-first (the body calls) |
+| 0x002C4910, 86 B, bfmeDoBESE | slot object with an empty destructor, its address taken in `if (0) { L local; use(&slot); }`, in `BfmeConv1969.cpp` | {0: -1}, NULL, no try; push-first with `push ecx` slot |
+
+0x002C4910 trials (`/DNDEBUG /MD /EHsc`):
+
+| shape | result |
+|---|---|
+| empty-destructor slot object plus two or three dead locals (also a volatile member, a late-dead `Counter` loop, the dead loop reading the member, the destructor defined after the function) | 71 B, fs-first, object deleted: no slot, no guarded store |
+| destructor `m_p = 0` or `if (0) sink(m_p)`, with or without dead locals | 94 B, push-first with slot and store, but a `$L` funclet and the state store |
+| empty destructor and `if (0) use(&slot)`, no dead local | 52 B: slot and store, no frame |
+| empty destructor, `use(&slot)` in the dead code next to one or two dead locals (loop or `if (0)`, any placement) | 86 B; one NULL state, except two locals before the use (two states) |
+| constructor `if (p) m_p = p;` | 4 bytes off: argument loads in ecx/edx |
+| constructor `if (owner->m_04) m_p = owner->m_04;` | exact: eax/ecx as retail |
+
+Still open in the family: 0x0072EAA0 (claimed by the lifts-petits lane this wave), 0x004DAFA0
+(RankPoints constructor, a MASM TU; fs-first, one NULL state: the empty-destructor object plus
+dead locals gives that prologue in a calling body, untested there), 0x001B9D00 and 0x00149470.

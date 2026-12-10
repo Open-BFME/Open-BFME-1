@@ -7,12 +7,11 @@
 #include "../../../command_source_type.h"
 extern GameLogic *TheGameLogic;
 class BfmeC979 { public: void bfmeGo979C(); };
-class Rva002C4910 {};
-// Body at 0x002C4910 is linked as the gen-dump ?d_002c4910@@YAXXZ, so the
-// thiscall (Object *, CommandSourceType) method is reached through a
-// member-pointer call, as the Apt callers of ?d_008cc940 do.
-extern void d_002c4910();
-typedef void (Rva002C4910::*Rva002C4910Method)(Object *, CommandSourceType);
+// The body at 0x002C4910 is the matched BfmeHostESE::bfmeDoBESE
+// (game/GameEngine/Source/Common/BfmeConv1969.cpp), whose placeholder name
+// is pinned at its ILT 0x000376C8; this TU-local view only declares it.
+class BfmeThingESE;
+class BfmeHostESE { public: void bfmeDoBESE(BfmeThingESE *thing, void *ctx); };
 #include "../../../../../Include/GameLogic/Module/UpdateSleepTime.h"
 class HordeAIUpdate { public: virtual UpdateSleepTime update(); };
 class AICommandInterface { public: void aiIdle(CommandSourceType); };
@@ -65,8 +64,8 @@ int Rva002C4CC0::update() {
     if (field<unsigned int>(this, 0x33C)) {
         Object *target = TheGameLogic->findObjectByID(field<unsigned int>(this, 0x33C));
         if (target) {
-            union { void (*fn)(); Rva002C4910Method call; } u = { d_002c4910 };
-            (reinterpret_cast<Rva002C4910 *>(primary)->*u.call)(target, CMD_FROM_AI);
+            reinterpret_cast<BfmeHostESE *>(primary)->bfmeDoBESE(
+                reinterpret_cast<BfmeThingESE *>(target), (void *)CMD_FROM_AI);
         }
         field<unsigned int>(this, 0x33C) = 0;
         return 1;
