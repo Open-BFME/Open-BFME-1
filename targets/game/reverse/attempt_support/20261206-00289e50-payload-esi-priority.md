@@ -37,3 +37,31 @@ EDI. Every probe is logged in results.jsonl and the sources are in v/*.cpp.
 - Replicate the retail TU order: loadPostProcess (0x289D40) sits right before update in
   retail, and the dtor 0x289B00 / xfer come earlier. Compile update after those bodies in one TU.
 - Run tools/flag_sweep.py systematically (only spot flags were tried here).
+
+## 2026-12-10 (wave 54 decoupe, claude-opus-5-5): both remaining ideas tested, no lever
+
+Bank re-probed unchanged: 806/806, 24 relocs, 6 non-reloc bytes, first at +695 (the same
+ESI/EDI tail swap). Every trial below starts from the bank and changes one thing.
+
+- Retail TU order: a `loadPostProcess()` body (the 0x289D40 logic: empty check and throw,
+  `m_ids` walk, `findObjectByID`, `push_back`, `clear`) defined **before** `update()` in the
+  same TU, with `_STL::list<Int> m_ids` at +0x30: 6 diffs, unchanged. A non-callee sibling
+  earlier in the TU does not steer the tie.
+- `tools/flag_sweep.py` (90 variants of /O1 /O2 /Ox x /Ob0-2 x /G5 /G6 /G7 /GB x /Oy-):
+  best is /O2 /Ob2 at 6 diffs. /Ox and the /G5 /G6 /GB variants tie at 6 diffs. No flag set
+  does better.
+- BFME 2 donor accessor (Open-BFME-2 `BroadcastStealthUpdate.cpp`: `return
+  getBroadcastStealthUpdateModuleData()->m_28;` with the accessor casting `m_moduleData`),
+  using a typed `BroadcastStealthUpdateModuleData : ModuleData`: with the accessor at the top
+  and in the return, or in the return only, 8 diffs. The return value coalesces into EBX, as
+  the earlier `getModuleData()` trial did. The ZH form of the accessor (via `getModuleData()`)
+  also gives 8 diffs. With the accessor at the top only and a cast in the return, the result
+  is still 6 diffs.
+- Destructor spellings, all 806 B with the same 6 diffs: `--refs; if (refs == 0)`,
+  `if (!--refs)`, `refs--;` as a statement, explicit `this->value`, a user-declared inline
+  `~ResultData() {}`, `release()` or `destroy()` inline members of BfmeWideResult, and a cast
+  `delete (ResultData *)value`. Worse: `ResultData::release()` with `delete this` (803 B, 92
+  diffs) and a `doomed` local with `value = 0` (812 B, 96 diffs).
+
+Still untested: nothing from the earlier list. The next attempt needs new target evidence
+(another exact body with retail's return-ESI/payload-EDI tail).

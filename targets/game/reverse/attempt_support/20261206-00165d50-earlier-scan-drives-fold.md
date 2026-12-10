@@ -40,3 +40,27 @@ All probes: tools/probe.py, logs in v/*.log|*.all, one JSON line each in results
 - callees.py: 17 targets all ledger-named (ILT j_ thunks + StringBase/link/new). No new pins.
 - Home: bank header names AIPlayer split TU (cl line kept); 5-state EH map (3 filters, key
   guard, string temp) per earlier notes.
+
+## 2026-12-10 (wave 54 decoupe, claude-opus-5-5): flag sweep and scan-structure leads refuted
+
+Bank re-probed unchanged: 2333/2333, 63 relocs, 10 non-reloc bytes at +0x376..+0x389.
+
+- `tools/flag_sweep.py` (90 variants): best is /O2 /Ob2 at 10 diffs. /Ox and the /G5 /G6 /GB
+  variants tie at 10 diffs. No flag lever.
+- BFME 2 donor structure (Open-BFME-2 `AIPlayerQueueSupplyTruck.cpp` moves the first scan
+  into `countSupplyHarvesters(Player *const &)`): `static inline` gives 2076 B and 1716 diffs.
+  `static __forceinline` gives 2269 B and 1569 diffs. A by-value parameter, or an inline
+  AIPlayer member, gives 2061 B. Each one changes the frame (sub esp 0xd4/0xd8). Refuted.
+- Visible ZH inline recursive `Overridable::getFinalOverride()` (`if (m_nextOverride) return
+  m_nextOverride->getFinalOverride(); return this;`) with `getTemplate()` spelled `if
+  (!m_template) return 0; return (const ThingTemplate *)m_template->getFinalOverride();`,
+  or with the bank's `d` or `f` locals: byte-identical to the bank (10 diffs, same fold).
+  This is a cleaner equivalent spelling, but it is not a lever. Keeping the bank's own
+  `?:`-on-`m_nextOverride` getTemplate together with the visible body gives 2391 B and 1837
+  diffs.
+- Reusing the first scan's `PlayerTeamList::const_iterator it` in the second and third
+  scans (dropping their redeclarations): 23, 56 or 29 diffs, because stack slots move. The
+  fold at +0x376 does not change.
+- Not tested: other DLINK PMF representations. Retail keeps the Object PMF
+  {0x401140, -100, 0} in EDI/EBX/EBP across the member loop (+0xA0..+0xAE), and the bank's
+  virtual-base PMF from ObjectDlinkPmf.h already reproduces those bytes.
