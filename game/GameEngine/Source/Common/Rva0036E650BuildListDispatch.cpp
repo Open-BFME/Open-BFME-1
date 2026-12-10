@@ -27,7 +27,11 @@ public:
 
 extern NameKeyGenerator *TheNameKeyGenerator;
 
-class AsciiStringBN
+// One element of the range at +0x54: the name plus its four-byte companion.
+// It used to borrow the spelling AsciiStringBN, which BfmeTwoNameResolveBN.cpp
+// gives an unrelated string view; the two classes then emitted different
+// ??1AsciiStringBN@@QAE@XZ copies, and the link kept the other unit's.
+class Rva0036E650NameEntry
 {
 public:
 	AsciiString m_name;
@@ -107,8 +111,8 @@ class Rva0036E650Owner
 {
 public:
 	char m_prefix[0x54];
-	AsciiStringBN *m_begin;
-	AsciiStringBN *m_end;
+	Rva0036E650NameEntry *m_begin;
+	Rva0036E650NameEntry *m_end;
 	char m_gap[0x10];
 	Rva0036E650NameMap m_names;
 };
@@ -144,7 +148,7 @@ void Rva0036E650BuildListDispatch(
 	for (unsigned index = 0; index < count; ++index)
 	{
 		const unsigned int begin = (unsigned int)owner->m_begin;
-		AsciiStringBN name = *(const AsciiStringBN *)(begin + index * sizeof(AsciiStringBN));
+		Rva0036E650NameEntry name = *(const Rva0036E650NameEntry *)(begin + index * sizeof(Rva0036E650NameEntry));
 		ThingTemplate *found = (TheThingFactory->*findTemplateCall.member)(name.m_name);
 		if (found)
 			(reinterpret_cast<BfmeResGH *>(found)->*bfmeTwoGHCall.member)(first, second);
