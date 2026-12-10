@@ -50,10 +50,17 @@ private:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/TunnelContain.h
+// The destructor is protected, as in TunnelContainDeletingDestructor.cpp:
+// ilt_oracle confirms ??_GTunnelContain@@MAEPAXI@Z at 0x0022F0E0 exactly and
+// contradicts the public spelling, so the nine tables this constructor
+// stores name the same deleting destructor and adjustor thunks.
 class TunnelContain : public OpenContain
 {
 public:
     TunnelContain(Thing *, const ModuleData *);
+
+protected:
+    virtual ~TunnelContain();
 
 private:
     bool m_d4;
