@@ -193,3 +193,7 @@ _STL::money_put<unsigned short, _STL::ostreambuf_iterator<unsigned short, _STL::
 // 0x0130B7E0 (.bss, 0x10 bytes up to g_classic0130B7F0)
 // Matched data owner: ?g_classic0130B7E0@@3V?$codecvt@DDH@_STL@@A at VA 0x0130B7E0.
 _STL::codecvt<char, char, int> g_classic0130B7E0;
+
+// 0x0130B2E8 (.bss, 0x10 bytes up to g_classic0130B2F8)
+// Matched data owner: ?g_classic0130B2E8@@3V?$num_put@DV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@A at VA 0x0130B2E8.
+_STL::num_put<char, _STL::ostreambuf_iterator<char, _STL::char_traits<char> > > g_classic0130B2E8;
