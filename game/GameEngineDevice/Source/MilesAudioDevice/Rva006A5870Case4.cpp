@@ -84,6 +84,9 @@ class Rva006A56A0
 public:
 	void rva006A56A0(int a, int b, int c);
 };
+// Nothing defines this view's name; the 237-byte retail body at 0x006A56A0 is the
+// matched gen-dump ?d_006a56a0@@YAXXZ (game/gen_asm/d_006a0bb0.asm), so bind it there.
+#pragma comment(linker, "/alternatename:?rva006A56A0@Rva006A56A0@@QAEXHHH@Z=?d_006a56a0@@YAXXZ")
 
 class Rva006A5870
 {
