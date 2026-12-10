@@ -201,3 +201,7 @@ _STL::num_put<char, _STL::ostreambuf_iterator<char, _STL::char_traits<char> > > 
 // 0x0130BA18 (.bss, 0x10 bytes up to g_classic0130BA28)
 // Matched data owner: ?g_classic0130BA18@@3V?$money_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@A at VA 0x0130BA18.
 _STL::money_get<char, _STL::istreambuf_iterator<char, _STL::char_traits<char> > > g_classic0130BA18;
+
+// 0x0130BA40 (.bss, 0x10 bytes up to g_classic0130BA50)
+// Matched data owner: ?g_classic0130BA40@@3V?$money_put@DV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@A at VA 0x0130BA40.
+_STL::money_put<char, _STL::ostreambuf_iterator<char, _STL::char_traits<char> > > g_classic0130BA40;
