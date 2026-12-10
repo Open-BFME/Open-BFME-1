@@ -46,6 +46,10 @@ enum { PATHFIND_CELL_SIZE = 10 };
 
 #include "../../../../Libraries/Include/Lib/Coord2D.h"
 
+// Same STLport configuration as the other Object views that spell
+// setModelConditionState (PreorderCreate_onBuildComplete.cpp,
+// BezierProjectileBehavior.cpp).
+#define _STLP_NO_EXCEPTIONS 1
 #include <bitset>
 
 class Waypoint;
@@ -61,7 +65,8 @@ private:
 	_STL::bitset<NUMBITS> m_bits;
 };
 
-enum ModelConditionFlagType { MODELCONDITION_PANICKING = 12 };
+// The flags start at Object+0x110; retail tests dword +0x118 mask 0x1000.
+enum ModelConditionFlagType { MODELCONDITION_PANICKING = 76 };
 
 class Overridable
 {
@@ -140,9 +145,9 @@ public:
 private:
 	unsigned char m_pad00[0x74];
 	UnsignedInt m_id;
-	unsigned char m_pad78[0x118 - 0x78];
-	BitFlags<32> m_modelConditionFlags;
-	unsigned char m_pad11C[0x204 - 0x11C];
+	unsigned char m_pad78[0x110 - 0x78];
+	BitFlags<288> m_modelConditionFlags;	// +0x110, BFME's 288 model conditions
+	unsigned char m_pad134[0x204 - 0x134];
 	AIUpdateInterface *m_ai;
 };
 
