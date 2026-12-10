@@ -40,6 +40,7 @@ protected:
     void OnUpdatePickNatural(CCmdUI *pCmdUI);
     void OnUpdatePickDebris(CCmdUI *pCmdUI);
     void OnUpdatePickWaypoints(CCmdUI *pCmdUI);
+    void OnUpdatePickRoads(CCmdUI *pCmdUI);
     void OnUpdateShowNames(CCmdUI *pCmdUI);
     void OnUpdateShowTerrain(CCmdUI *pCmdUI);
     void OnUpdateViewSnaptogrid(CCmdUI *pCmdUI);
@@ -155,4 +156,9 @@ void WbView::OnUpdatePickDebris(CCmdUI *pCmdUI)
 void WbView::OnUpdatePickWaypoints(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_pickWaypoints ? 1 : 0);
+}
+
+void WbView::OnUpdatePickRoads(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_pickRoads ? 1 : 0);
 }

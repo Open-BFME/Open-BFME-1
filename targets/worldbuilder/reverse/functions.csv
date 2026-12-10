@@ -98,3 +98,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnUpdatePickNatural@WbView@@IAEXPAVCCmdUI@@@Z,0x000D08D2,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdatePickNatural,deepseek-v4-1-flash-1017
 ?OnUpdatePickDebris@WbView@@IAEXPAVCCmdUI@@@Z,0x000D0907,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdatePickDebris,deepseek-v4-1-flash-1017
 ?OnUpdatePickWaypoints@WbView@@IAEXPAVCCmdUI@@@Z,0x000D096A,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdatePickWaypoints,deepseek-v4-1-flash-1017
+?OnUpdatePickRoads@WbView@@IAEXPAVCCmdUI@@@Z,0x000D099F,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdatePickRoads,deepseek-v4-1-flash-1017
