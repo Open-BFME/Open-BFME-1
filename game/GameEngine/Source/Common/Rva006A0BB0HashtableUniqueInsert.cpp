@@ -3,6 +3,10 @@
 // Open-BFME5: unique insertion into a hash table with an eight-byte value.
 
 void *bfmeAllocNode(unsigned int bytes);
+// Nothing defines this name; its pin is the 162-byte retail allocator body at
+// 0x0082E540, matched as ?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z
+// (game/Libraries/Source/WWVegas/WWLib/STL_new_alloc_allocateThunk.cpp), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeAllocNode@@YAPAXI@Z=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")
 
 struct BfmeHashValue
 {
