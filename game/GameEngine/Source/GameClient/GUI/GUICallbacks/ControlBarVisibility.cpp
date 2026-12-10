@@ -211,6 +211,10 @@ public:
     char opaque0[0x2EC];
     int word2EC;
 };
+// Nothing defines this view's name; the retail body at 0x0049E5A0 is the matched
+// row ?Rva0049E5A0@ControlBar@@QAEHXZ (201 B, ControlBar_Rva0049E5A0ToggleMode.cpp),
+// and the shared header cannot yet carry the member, so bind the view there.
+#pragma comment(linker, "/alternatename:?transition@Rva0049E5A0View@@QAEHXZ=?Rva0049E5A0@ControlBar@@QAEHXZ")
 // Vtable010F6F2C slot10 -> ILT0002848E -> reset0045DAB0.
 // BFME inserted loadIniFilesFromLegend before postProcessLoad.
 class Rva004C0E10AnimationView {
