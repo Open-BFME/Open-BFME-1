@@ -1,6 +1,6 @@
-// ?move@Rva001B9D00Mover@@QAEXPAVObject@@PBUCoord3D@@MM@Z
-// partial score=0.35 date=2026-09-10
-// cl: /O2 /GR- /DNDEBUG /DWIN32 /MD /EHsc-
+// ?move@Rva001B9D00Mover@@QAEXPAVObject@@PBVCoord3D@@MM@Z
+// partial score=0.25 date=2026-12-10
+// cl: /Igame/Libraries/Source/WWVegas/WWMath /O2 /GR- /DNDEBUG /DWIN32 /MD /EHsc
 // Retail 0x001BC820 is a second locomotor movement dispatcher.  Its named
 // callees and the appearance jump table distinguish it from the already
 // claimed Locomotor::locoUpdate_moveTowardsPosition at 0x002BAFB8.
@@ -24,12 +24,10 @@ extern "C" void _ReadWriteBarrier(void);
 typedef bool Bool;
 typedef float Real;
 
-struct Coord3D
-{
-	Real x;
-	Real y;
-	Real z;
-};
+struct Coord3D;
+#include "coord3d.h"
+inline Coord3D::Coord3D(const Coord3D &p) {x=p.x;y=p.y;z=p.z;}
+inline Coord3D::~Coord3D() {}
 
 class Matrix3D
 {
@@ -134,13 +132,13 @@ class LocomotorTemplate : public Overridable
 {
 public:
 	char m_pad008[0x60 - 0x08];
-	Real m_field60;
+	Real m_circlingRadius;
 	char m_pad064[0x70 - 0x64];
 	int m_appearance;
 	char m_pad074[0xcf - 0x74];
-	unsigned char m_fieldcf;
+	unsigned char m_downhillOnly;
 	char m_pad0d0[0xd4 - 0xd0];
-	void *m_fieldd4;
+	void *m_canMoveBackward;
 };
 
 class Rva001B9D00Mover
@@ -258,148 +256,55 @@ private:
 	char m_moving;
 };
 
-void Rva001BC820Locomotor::locoUpdate_moveTowardsPosition(Object *obj,
-	const Coord3D &goalPos, Real onPathDistToGoal, Real desiredSpeed, Bool *blocked)
-{
-	unsigned flags = m_flags;
-	flags &= ~4u;
-	m_flags = flags;
-	// Copy the transform representation in twelve four-byte pieces. Keeping
-	// the source and destination pointers materialized preserves retail codegen
-	// without accessing float storage through an incompatible integer pointer.
-	Matrix3D *saved = &m_savedTransform;
-	const Matrix3D *live = &obj->m_transform;
-	memcpy(&saved->m_cell[0], &live->m_cell[0], sizeof(Real));
-	memcpy(&saved->m_cell[1], &live->m_cell[1], sizeof(Real));
-	memcpy(&saved->m_cell[2], &live->m_cell[2], sizeof(Real));
-	memcpy(&saved->m_cell[3], &live->m_cell[3], sizeof(Real));
-	memcpy(&saved->m_cell[4], &live->m_cell[4], sizeof(Real));
-	memcpy(&saved->m_cell[5], &live->m_cell[5], sizeof(Real));
-	memcpy(&saved->m_cell[6], &live->m_cell[6], sizeof(Real));
-	memcpy(&saved->m_cell[7], &live->m_cell[7], sizeof(Real));
-	memcpy(&saved->m_cell[8], &live->m_cell[8], sizeof(Real));
-	memcpy(&saved->m_cell[9], &live->m_cell[9], sizeof(Real));
-	memcpy(&saved->m_cell[10], &live->m_cell[10], sizeof(Real));
-	memcpy(&saved->m_cell[11], &live->m_cell[11], sizeof(Real));
-
-	if (TheBfmeGameLogic->m_stamp <= m_stampLimit && desiredSpeed > m_maxSpeed)
-		desiredSpeed = m_maxSpeed;
-
-	Real cap = ((Rva001B7E90Receiver *)this)->query(obj);
-	if (desiredSpeed > cap)
-		desiredSpeed = cap;
-
-	if (obj->m_blocker && obj->m_blocker->m_blocked)
-		return;
-	if (obj->m_statusBits & 0x10)
-		return;
-
-	m_moving = 0;
-	BfmeOwnerJC *owner;
-	if (obj->m_ai)
-	{
-		owner = obj->m_ai->m_owner;
-	}
-	else
-	{
-		owner = 0;
-	}
-	// Keep the compiler from collapsing the explicit zero/owner merge; the
-	// intrinsic above has no emitted bytes.
-	_ReadWriteBarrier();
-	if (owner)
-		m_moving = owner->bfmeNearJC();
-
-	if (!obj->isKindOf((KindOfType)0x85) && obj->m_ai &&
-		!obj->m_ai->layersCompatible(&goalPos) &&
-		!((BfmeThingEGF *)obj->m_ai)->bfmeGoEGFa() &&
-		((Rva00270360Query *)obj->m_ai)->test())
-		return;
-
-	LocomotorTemplate *locoTemplate = m_template;
-	if (locoTemplate && locoTemplate->m_nextOverride)
-		locoTemplate = (LocomotorTemplate *)locoTemplate->m_nextOverride->getFinalOverride();
-
-	switch (locoTemplate->m_appearance)
-	{
-		case 0:
-		case 4:
-		case 7:
-			((Rva001B9D00Mover *)this)->move(obj, &goalPos,
-				onPathDistToGoal, desiredSpeed);
-			break;
-		case 6:
-			((Rva001BB530Mover *)this)->move(obj, &goalPos,
-				onPathDistToGoal, desiredSpeed);
-			break;
-		case 2:
-			((Rva001BC560Mover *)this)->move(obj, &goalPos,
-				onPathDistToGoal, desiredSpeed);
-			break;
-		case 8:
-			((Rva001BB0D0Mover *)this)->move(obj, &goalPos,
-				onPathDistToGoal, desiredSpeed);
-			break;
-		case 3:
-			((Rva001BC510Mover *)this)->move(obj, &goalPos,
-				onPathDistToGoal, desiredSpeed);
-			break;
-		case 1:
-			((Rva001BB0D0Mover *)this)->move(obj, &goalPos,
-				onPathDistToGoal, desiredSpeed);
-			break;
-		case 5:
-			break;
-		default:
-			((Rva001BBBC0Mover *)this)->move(obj, &goalPos,
-				onPathDistToGoal, desiredSpeed);
-			break;
-	}
-
-	BfmeOwnerJC *tail;
-	if (obj->m_ai)
-	{
-		tail = obj->m_ai->m_owner;
-	}
-	else
-	{
-		tail = 0;
-	}
-	// As above, this compiler-only barrier retains the retail shared merge and
-	// contributes no machine-code instruction.
-	_ReadWriteBarrier();
-	if (!(tail && ((Rva001B3FE0 *)tail)->test()))
-		((Rva001BA1C0Handler *)this)->behavior(obj, &goalPos);
-
-	((Thing *)obj)->rva00132200(&m_savedTransform);
-	m_moving = 0;
-}
-
 extern const Real BfmeZeroRange;
 extern Real g_bfmeDefaultBU;
 extern Real normalizeAngle(Real angle);
 
-#define BfmeMovementEpsilon (*(const Real *)0x01075c70)
-#define BfmeAngleOffset (*(const Real *)0x01087b14)
-#define BfmeAngleScale (*(const Real *)0x0109df60)
-#define BfmeHalfScale (*(const Real *)0x0107533c)
+#define BfmeMovementEpsilon 0.1f
+#define BfmeAngleOffset 3.1415927410125732f
+#define BfmeAngleScale 1.2732394933700562f
+#define BfmeHalfScale 0.5f
 
 // ?move@Rva001B9D00Mover@@QAEXPAVObject@@PBUCoord3D@@MM@Z
 //
 // This is the ordinary-ground movement arm reached by the appearance switch
 // above.  The field names remain address-qualified until the BFME locomotor
 // template and movement-controller layouts are unified with their siblings.
+// EH frame (2026-12-10): retail FuncInfo 0x00DF73D8 has maxState 1, no try
+// block and one NULL unwind action, with an fs-first prologue and no state
+// store. The frame-only lever of docs/shape_levers.md reproduces it exactly
+// here (our FuncInfo: maxState 1, nTry 0, {-1 NULL}): an EMPTY user-declared
+// destructor local is state 0 with a NULL action, and two destructible locals
+// in a dead loop keep the frame. Prologue bytes +0x00..+0x14 now match; the
+// remaining residue (frame 0x1c vs 0x20, dx spill, modelTransition in BL vs
+// the obj parameter slot) is listed in
+// targets/game/reverse/attempt_support/20261210-001b9d00-null-action-frame-lever.md.
+class Rva001B9D00EmptyDtorLocal
+{
+public:
+	~Rva001B9D00EmptyDtorLocal() {}
+};
+
+class Rva001B9D00DeadLocal
+{
+public:
+	Rva001B9D00DeadLocal() : m_text(0) {}
+	~Rva001B9D00DeadLocal() { delete[] m_text; }
+
+	char *m_text;
+};
+
 void Rva001B9D00Mover::move(Object *obj, const Coord3D *goalPos,
 	Real onPathDistToGoal, Real desiredSpeed)
 {
+	Rva001B9D00EmptyDtorLocal scope;
 	Rva001BC820Locomotor *locomotor = (Rva001BC820Locomotor *)this;
 	LocomotorTemplate *locoTemplate = locomotor->m_template;
 	if (locoTemplate && locoTemplate->m_nextOverride)
 		locoTemplate = (LocomotorTemplate *)locoTemplate->m_nextOverride->getFinalOverride();
 
-	if (locoTemplate->m_fieldcf && !(obj->m_z < goalPos->z))
+	if (locoTemplate->m_downhillOnly && obj->m_z < goalPos->z)
 	{
-		locomotor->m_field3c = BfmeZeroRange;
 		return;
 	}
 
@@ -407,22 +312,25 @@ void Rva001B9D00Mover::move(Object *obj, const Coord3D *goalPos,
 	if (desiredSpeed > movementSpeed)
 		desiredSpeed = movementSpeed;
 
-	Real desiredAngle = (Real)atan2(goalPos->y - obj->m_y,
-		goalPos->x - obj->m_x);
+	Real oldField3c = locomotor->m_field3c;
+	Real currentAngle = obj->m_orientation;
+	Real towardY = goalPos->y - obj->m_y;
+	Real towardX = goalPos->x - obj->m_x;
+	Real desiredAngle = (Real)atan2(towardY, towardX);
 	Real dx = obj->m_x - goalPos->x;
 	Real dy = obj->m_y - goalPos->y;
 	Real distance = (Real)sqrt(dx * dx + dy * dy);
-	if (distance <= BfmeMovementEpsilon)
-		desiredAngle = obj->m_orientation;
-	desiredAngle = normalizeAngle(desiredAngle - locomotor->m_field3c);
+	if (distance < BfmeMovementEpsilon)
+		desiredAngle = currentAngle;
+	Real relativeAngle = normalizeAngle(desiredAngle - currentAngle);
 
-	Coord3D delta;
-	delta.x = obj->m_x - goalPos->x;
-	delta.y = obj->m_y - goalPos->y;
-	delta.z = obj->m_z - goalPos->z;
+	Coord3D delta = *goalPos;
+	locoTemplate = locomotor->m_template;
+	if (locoTemplate && locoTemplate->m_nextOverride)
+		locoTemplate = (LocomotorTemplate*)locoTemplate->m_nextOverride->getFinalOverride();
 
 	Bool modelTransition = 0;
-	if (locoTemplate->m_fieldd4 && (obj->m_modelFlagsByte & 1))
+	if (locoTemplate->m_canMoveBackward && (obj->m_modelFlagsByte & 1))
 		modelTransition = 1;
 	if ((obj->m_statusBits & 0x20) && obj->m_containedBy)
 	{
@@ -435,12 +343,13 @@ void Rva001B9D00Mover::move(Object *obj, const Coord3D *goalPos,
 		}
 	}
 
-	Real one = g_bfmeDefaultBU;
+	Real one = 1.0f;
+	if(oldField3c == 0.0f) {
 	if (modelTransition)
 	{
 		locomotor->m_flags &= ~0x100u;
 		locomotor->m_flags |= 0x80u;
-		locomotor->m_field3c = delta.x;
+		movementSpeed *= 0.5f;
 	}
 	else
 	{
@@ -450,6 +359,9 @@ void Rva001B9D00Mover::move(Object *obj, const Coord3D *goalPos,
 			obj->notifyModelConditionChanged();
 		}
 		locomotor->m_flags &= ~0x80u;
+	}
+
+	*((unsigned char*)locomotor+0x94)=0;
 	}
 
 	if (!modelTransition && (locomotor->m_flags & 0x80u))
@@ -471,23 +383,26 @@ void Rva001B9D00Mover::move(Object *obj, const Coord3D *goalPos,
 		}
 	}
 
-	Real relativeAngle = normalizeAngle(
-		normalizeAngle(obj->m_orientation - BfmeAngleOffset) - desiredAngle);
-	desiredSpeed = (desiredSpeed > BfmeZeroRange) ? desiredSpeed : BfmeZeroRange;
+	if(modelTransition) {
+	    relativeAngle=normalizeAngle(normalizeAngle(desiredAngle-BfmeAngleOffset)-currentAngle);
+	    delta.x=obj->m_x*2.0f-goalPos->x;
+	    delta.y=obj->m_y*2.0f-goalPos->y;
+	    delta.z=obj->m_z*2.0f-goalPos->z;
+	}
 
 	((Rva0012F5DStepper *)this)->step(obj, &delta, 0);
 
 	locoTemplate = locomotor->m_template;
 	if (locoTemplate && locoTemplate->m_nextOverride)
 		locoTemplate = (LocomotorTemplate *)locoTemplate->m_nextOverride->getFinalOverride();
-	if (locoTemplate->m_field60 <= BfmeZeroRange)
+	if (locoTemplate->m_circlingRadius > 0.0f)
 	{
 		Real movementStep = ((BfmeAIUpdateInterface *)this)->getFormationMovementStep(
 			(BfmeUpdateObject *)obj);
-		if (movementStep >= onPathDistToGoal)
-			desiredSpeed += desiredSpeed;
-		else if (movementSpeed * BfmeHalfScale < onPathDistToGoal)
-			desiredSpeed = BfmeZeroRange;
+		if (movementStep >= oldField3c)
+			relativeAngle += relativeAngle;
+		else if (movementSpeed * BfmeHalfScale < oldField3c)
+			relativeAngle = 0.0f;
 	}
 
 	Bool fullSpeed = 1;
@@ -496,11 +411,13 @@ void Rva001B9D00Mover::move(Object *obj, const Coord3D *goalPos,
 		locoTemplate = (LocomotorTemplate *)locoTemplate->m_nextOverride->getFinalOverride();
 	if (locoTemplate->m_appearance == 7)
 		fullSpeed = 0;
+	else {
 	locoTemplate = locomotor->m_template;
 	if (locoTemplate && locoTemplate->m_nextOverride)
 		locoTemplate = (LocomotorTemplate *)locoTemplate->m_nextOverride->getFinalOverride();
 	if (locoTemplate->m_appearance == 4)
 		fullSpeed = 0;
+	}
 
 	Real turnFactor = (Real)fabs(relativeAngle) * BfmeAngleScale;
 	if (turnFactor > one)
@@ -509,7 +426,14 @@ void Rva001B9D00Mover::move(Object *obj, const Coord3D *goalPos,
 	if (!fullSpeed)
 		forceSpeed = (one - turnFactor) * desiredSpeed;
 
-	if (desiredSpeed > BfmeZeroRange)
+	if (desiredSpeed > 0.0f)
 		((Rva001C7ECFinisher *)this)->finish(obj, goalPos,
 			onPathDistToGoal, forceSpeed);
+	else locomotor->m_field3c=0.0f;
+
+	for (int i = 0; i < 0; ++i)
+	{
+		Rva001B9D00DeadLocal a;
+		Rva001B9D00DeadLocal b;
+	}
 }
