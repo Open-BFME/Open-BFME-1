@@ -209,7 +209,10 @@ Int bfmeRankPointsFromStats(Gen_uw_00025c1b *stats, Int side);
 Bool Rva004D8F50(Int side);
 UnicodeString Rva0052DEB0RankText(Int value);
 
-extern const char *g_rva012B7828EvilRanks[];
+// dir32,0x012B7828: the evil-rank name table rankLabel indexes.  Nothing in
+// dir32_addresses.csv or data_rows.csv owns it and the old spelling is not a
+// form dir32 reads as an address, so it keeps the address as its name.
+extern const char *g_Va012B7828[];
 extern const char *g_rva012B7800GoodRanks[];
 
 class AptOnlineCustomMatch
@@ -308,7 +311,7 @@ void AptOnlineCustomMatch::MpOwnerUpdatePlayerTooltip(AsciiString name)
 		AsciiString rankKey("TOOLTIP:");
 		AsciiString rankLabel;
 		if (evil)
-			rankLabel.set(g_rva012B7828EvilRanks[rank]);
+			rankLabel.set(g_Va012B7828[rank]);
 		else
 			rankLabel.set(g_rva012B7800GoodRanks[rank]);
 		rankKey.concat(rankLabel);
