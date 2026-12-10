@@ -1,7 +1,15 @@
 // ?handleRequestGameLeave@LANAPI@@IAEXPAULANMessage@@ABUIPAddr@@_N@Z
-// partial score=0.3754 date=2026-11-04
+// partial score=0.3764 date=2026-12-10
 // ?handleRequestGameLeave@LANAPI@@IAEXPAULANMessage@@ABUIPAddr@@_N@Z
 // partial date=2026-11-04 model=claude-opus-5-5
+// 2026-12-10 (w53 rebuild-corps, claude-opus-5-5): body restructured on the BFME 2
+// rebuild donor (2d1a75fbbfef LANAPIhandlers.cpp:366 handleRequestGameLeave).
+// Retail calls OnGameList (+0x6C) whether or not the Bool removes the game
+// (je at +0x397 lands on the call at +0x3C1); the 11-04 body skipped it, now fixed.
+// GameSlotConnectInfo is a POD zeroed field by field (dword+word) as retail does.
+// Residue unchanged: the entry zero register (xor ebp,ebp) and the lobby-loop
+// rotation. Under /GX instead of /EHsc the entry matches through +0x68 (no zero
+// hoist) but EH states appear in the lobby: 1018 B / 245 diffs, a lead only.
 // cl: /DNDEBUG /MD /EHsc
 //
 // Fresh rewrite from the retail stream (ZH LANAPIhandlers.cpp twin on the BFME
@@ -111,8 +119,6 @@ struct IPAddr
 
 struct GameSlotConnectInfo
 {
-	GameSlotConnectInfo() : m_ip(0), m_port(0) {}
-
 	UnsignedInt m_ip;
 	UnsignedShort m_port;
 };
@@ -166,8 +172,7 @@ public:
 class GameSlot
 {
 public:
-	void setState(SlotState state, UnicodeString name = UnicodeString::TheEmptyString,
-		const GameSlotConnectInfo *connectInfo = &GameSlotConnectInfo());
+	void setState(SlotState state, UnicodeString name, const GameSlotConnectInfo *connectInfo);
 
 	UnsignedByte m_bfmeBeforeAddress[0x30];
 	IPAddr m_address;					// +0x30
@@ -302,6 +307,8 @@ protected:
 // ?handleRequestGameLeave@LANAPI@@IAEXPAULANMessage@@ABUIPAddr@@_N@Z
 void LANAPI::handleRequestGameLeave(LANMessage *msg, const IPAddr &senderIP, bool removeLobbyGame)
 {
+	LANPlayer *lanPlayer;
+	LANGameInfo *game;
 	if (!m_inLobby && m_currentGame && !m_currentGame->isGameInProgress())
 	{
 		int player;
@@ -317,8 +324,8 @@ void LANAPI::handleRequestGameLeave(LANMessage *msg, const IPAddr &senderIP, boo
 					delete m_currentGame;
 					m_currentGame = 0;
 
-					LANPlayer *lanPlayer = LookupPlayer(getLocalAddress());
-					if (!lanPlayer)
+					lanPlayer = LookupPlayer(getLocalAddress());
+					if (lanPlayer == 0)
 					{
 						lanPlayer = new LANPlayer;
 						lanPlayer->setIP(*getLocalAddress());
@@ -335,25 +342,30 @@ void LANAPI::handleRequestGameLeave(LANMessage *msg, const IPAddr &senderIP, boo
 				}
 				else
 				{
+					GameSlotConnectInfo info;
 					if (AmIHost())
 					{
 						LANGameSlot slot;
-						slot.setState(SLOT_OPEN);
+						info.m_ip = 0;
+						info.m_port = 0;
+						slot.setState(SLOT_OPEN, UnicodeString::TheEmptyString, &info);
 						m_currentGame->setSlot(player, slot);
 					}
 					OnPlayerLeave(UnicodeString(msg->name));
-					((Rva0068D3E0Arr *)m_currentGame)->at(player)->setState(SLOT_OPEN);
+					info.m_ip = 0;
+					info.m_port = 0;
+					((Rva0068D3E0Arr *)m_currentGame)->at(player)->setState(SLOT_OPEN, UnicodeString::TheEmptyString, &info);
 					m_currentGame->resetAccepted();
 					requestSerializedGameInfo(false, senderIP);
 				}
-				return;
+				break;
 			}
 		}
 	}
 	else if (m_inLobby)
 	{
-		LANGameInfo *game = m_games;
-		while (game)
+		game = m_games;
+		while (game != 0)
 		{
 			if (game->getName().compare(msg->GameToLeave.gameName) == 0)
 			{
@@ -363,8 +375,8 @@ void LANAPI::handleRequestGameLeave(LANMessage *msg, const IPAddr &senderIP, boo
 					if (game == m_currentGame)
 						m_currentGame = 0;
 					delete game;
-					OnGameList(m_games);
 				}
+				OnGameList(m_games);
 				break;
 			}
 			game = game->getNext();
