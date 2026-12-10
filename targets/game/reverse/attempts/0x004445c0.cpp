@@ -1,21 +1,25 @@
 // ?createMouseoverHint@InGameUI@@UAEXPBVGameMessage@@@Z
-// partial score=0.946 date=2026-09-28
+// partial score=0.9175 date=2026-12-10
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/stringbaseunicode /Iinputs/reference/shims/stringbaseascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 // InGameUI::createMouseoverHint, RVA 0x004445C0, retail extent 2194 bytes.
-// Bank refreshed 2026-09-28 by gpt-6-astra-medium. NOT byte-matched.
-// Stack-read variant: 2192/2194 bytes; normalized shape 0.946. Explicit reads of player and warehouseModule local slots recover the 0x58 frame but do not match all allocation decisions.
-// Started with the earlier complete bank; all descriptive names retained.
-// Native string headers expose forwarding copy/character constructors. Both
-// format calls take native by-value string temporaries. Retail EH map has no
-// cleanup around isEmpty or compare: both existing StringBase bodies are pure
-// read-only queries, so explicit nothrow specializations remove excess states.
-// Current residue: underWindow return block placement; message-type load;
-// self/label/player frame-slot permutation; ESI/EDI disguise scratch choice;
-// zero-value lifetime around the tactical-view call and late EH-state reload.
+// Bank refreshed 2026-12-10 by claude-opus-5-5 (wave 54 lifts-grands). NOT byte-matched.
+// probe: ours=2194 retail=2194, 181 non-reloc bytes, shape 0.998, 2 structural diffs (was 2192, 1516, 0.946, 17).
+// Lever: read view fields through inline accessors where Zero Hour calls one
+// (msg->getType(), draw->getObject(), getContain(), getPosition(), getLocalPlayer(),
+// getDefaultTeam(), getPlayerIndex(), getBoxesStored(), play->getPlayerColor()).
+// That alone fixed the underWindow return-block placement, the message-type load,
+// the this/draw/label frame-slot permutation and the zero-register lifetime, and
+// made both volatile forced reads of the old bank unnecessary (removed).
+// The disguised branch keeps the direct ->color read: getPlayerColor() there lets
+// MSVC cross-jump it into the garrison branch's load (2195 B, 427 diffs).
+// Residue (registers only): garrison branch +0x56D..+0x593 (retail mov eax,[esi]
+// for isGarrisonable, ThePlayers via ECX; ours EDX and the 1-byte shorter A1 load);
+// ControlBar record block +0x63F..+0x667 (retail self->ECX, field74->EAX first,
+// TheControlBar->ECX before lea edx,record); GlobalData+0xA88 and &rgb registers.
+// Native string headers expose forwarding copy/character constructors; the
+// nothrow isEmpty/compare specializations of the earlier bank are kept.
 // Three original external view bindings remain unlanded; no pins were added.
-// Original shape normalized by this probe version: 0.907 (2166/2194 bytes).
-// Scores below are INSTRUCTION similarity, not positional byte acceptance.
 
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
@@ -325,12 +329,15 @@ struct BfmeHintMessage
 {
 	UnsignedByte pad0[0x10];
 	Int type;										///< +0x10
+	Int getType( void ) const { return type; }
 };
 
 struct BfmeHintDrawable
 {
 	UnsignedByte pad0[0xfc];
 	Object *object;									///< +0xFC
+	Object *getObject( void ) { return object; }
+	const Object *getObject( void ) const { return object; }
 };
 
 struct BfmeHintObject
@@ -341,6 +348,8 @@ struct BfmeHintObject
 	Int field74;									///< +0x74
 	UnsignedByte pad2[0x1fc - 0x78];
 	BfmeHintContainView *contain;					///< +0x1FC
+	BfmeHintContainView *getContain( void ) const { return contain; }
+	const Coord3D *getPosition( void ) const { return &position; }
 };
 
 struct BfmeHintPlayer
@@ -351,12 +360,16 @@ struct BfmeHintPlayer
 	Color color;									///< +0x1C4
 	UnsignedByte pad2[0x230 - 0x1c8];
 	Team *defaultTeam;								///< +0x230
+	Int getPlayerIndex( void ) const { return playerIndex; }
+	Color getPlayerColor( void ) const { return color; }
+	Team *getDefaultTeam( void ) { return defaultTeam; }
 };
 
 struct BfmeHintPlayerList
 {
 	UnsignedByte pad0[0xc];
 	Player *local;									///< +0x0C
+	Player *getLocalPlayer( void ) { return local; }
 };
 
 struct BfmeHintThingTemplate
@@ -371,6 +384,7 @@ struct BfmeHintWarehouse
 {
 	UnsignedByte pad0[0x88];
 	Int boxesStored;								///< +0x88
+	Int getBoxesStored( void ) const { return boxesStored; }
 };
 
 struct BfmeHintGlobalData
@@ -519,12 +533,12 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 
 	DrawableID oldID = self->mousedOverDrawableID;
 
-	if (reinterpret_cast<const BfmeHintMessage *>( msg )->type == 0x94)	// BFME MSG_MOUSEOVER_DRAWABLE_HINT
+	if (reinterpret_cast<const BfmeHintMessage *>( msg )->getType() == 0x94)	// BFME MSG_MOUSEOVER_DRAWABLE_HINT
 	{
 		reinterpret_cast<BfmeHintMouseTooltipView *>( TheMouse )->setCursorTooltip( UnicodeString::TheEmptyString );
 		self->mousedOverDrawableID = INVALID_DRAWABLE_ID;
 		Drawable *draw = ((BfmeGameClientGarrisonView *)TheGameClient)->findDrawableByID(msg->getArgument(0)->drawableID);
-		Object *obj = draw ? reinterpret_cast<BfmeHintDrawable *>( draw )->object : NULL;
+		Object *obj = draw ? reinterpret_cast<BfmeHintDrawable *>( draw )->getObject() : NULL;
 		if( obj )
 		{
 			if (!obj->isKindOf( (KindOfType)0x2f ))
@@ -533,9 +547,9 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 			const Player* player = NULL;
 			const ThingTemplate *thingTemplate = obj->getTemplate();
 
-			BfmeHintContainView *contain = reinterpret_cast<BfmeHintObject *>( obj )->contain;
+			BfmeHintContainView *contain = reinterpret_cast<BfmeHintObject *>( obj )->getContain();
 			if( contain )
-				player = contain->bfmeSlot15(reinterpret_cast<BfmeHintPlayerList *>( Rva002EE330ThePlayers )->local);
+				player = contain->bfmeSlot15(reinterpret_cast<BfmeHintPlayerList *>( Rva002EE330ThePlayers )->getLocalPlayer());
 
 			if (player == NULL)
 				player = obj->getControllingPlayer();
@@ -547,8 +561,8 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 				BfmeThing78F *update = (BfmeThing78F *)obj->findUpdateModule( key_disguise );
 				if( update )
 				{
-					Player *clientPlayer = reinterpret_cast<BfmeHintPlayerList *>( Rva002EE330ThePlayers )->local;
-					if( player->getRelationship( reinterpret_cast<BfmeHintPlayer *>( clientPlayer )->defaultTeam ) != ALLIES && clientPlayer->isPlayerActive() )
+					Player *clientPlayer = reinterpret_cast<BfmeHintPlayerList *>( Rva002EE330ThePlayers )->getLocalPlayer();
+					if( player->getRelationship( reinterpret_cast<BfmeHintPlayer *>( clientPlayer )->getDefaultTeam() ) != ALLIES && clientPlayer->isPlayerActive() )
 					{
 						const ThingTemplate *disguisedTemplate = (const ThingTemplate *)update->reg25C();
 						if( disguisedTemplate )
@@ -578,7 +592,7 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 			BfmeHintWarehouse *warehouseModule = (BfmeHintWarehouse *)obj->findUpdateModule( warehouseModuleKey );
 			if( warehouseModule != NULL )
 			{
-				Int boxes = warehouseModule->boxesStored;
+				Int boxes = warehouseModule->getBoxesStored();
 				Int value = boxes * reinterpret_cast<const BfmeHintGlobalData *>( TheGlobalData )->baseValuePerSupplyBox;
 				warehouseFeedback.format(TheGameText->fetch("TOOLTIP:SupplyWarehouse"), value);
 				reinterpret_cast<StringBase<WideChar> &>( str ).concat( reinterpret_cast<StringBase<WideChar> &>( warehouseFeedback ) );
@@ -592,7 +606,7 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 				else
 					tooltip = str;
 
-				Int localPlayerIndex = Rva002EE330ThePlayers ? reinterpret_cast<BfmeHintPlayer *>( reinterpret_cast<BfmeHintPlayerList *>( Rva002EE330ThePlayers )->local )->playerIndex : 0;
+				Int localPlayerIndex = Rva002EE330ThePlayers ? reinterpret_cast<BfmeHintPlayer *>( reinterpret_cast<BfmeHintPlayerList *>( Rva002EE330ThePlayers )->getLocalPlayer() )->getPlayerIndex() : 0;
 
 				Coord3D pos;
 				pos.x = 0.0f;
@@ -600,29 +614,29 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 				pos.z = 0.0f;
 				if( io )
 					reinterpret_cast<BfmeHintTacticalView *>( TheTacticalView )->bfmeSlot89( &io->pos, &pos, 0 );
-				if( TheShroudManager->getShroudStatusForPlayer(localPlayerIndex, &reinterpret_cast<BfmeHintObject *>( obj )->position) == CELLSHROUD_CLEAR ||
+				if( TheShroudManager->getShroudStatusForPlayer(localPlayerIndex, reinterpret_cast<BfmeHintObject *>( obj )->getPosition()) == CELLSHROUD_CLEAR ||
 						( obj->isKindOf( (KindOfType)0x5d ) && TheShroudManager->getShroudStatusForPlayer(localPlayerIndex, &pos) == CELLSHROUD_CLEAR ) )
 				{
 					RGBColor rgb;
 					if( disguised )
 					{
-						rgb.setFromInt( reinterpret_cast<const BfmeHintPlayer *>( *reinterpret_cast<const Player* volatile*>(&player) )->color );
+						rgb.setFromInt( reinterpret_cast<const BfmeHintPlayer *>( player )->color );
 					}
 					else
 					{
-						rgb.setFromInt(reinterpret_cast<BfmeHintDrawable *>( draw )->object->getIndicatorColor());
+						rgb.setFromInt(reinterpret_cast<BfmeHintDrawable *>( draw )->getObject()->getIndicatorColor());
 
 						// Unless this is a stealth garrisoned building,
 						// Let's not use the contained's housecolor
-						const Object *obj = reinterpret_cast<BfmeHintDrawable *>( draw )->object;
+						const Object *obj = reinterpret_cast<BfmeHintDrawable *>( draw )->getObject();
 						if ( obj )
 						{
-							BfmeHintContainView *contain = reinterpret_cast<const BfmeHintObject *>( obj )->contain;
+							BfmeHintContainView *contain = reinterpret_cast<const BfmeHintObject *>( obj )->getContain();
 							if ( contain && contain->bfmeSlot2() )
 							{
-								const Player *play = contain->bfmeSlot15( reinterpret_cast<BfmeHintPlayerList *>( Rva002EE330ThePlayers )->local );
+								const Player *play = contain->bfmeSlot15( reinterpret_cast<BfmeHintPlayerList *>( Rva002EE330ThePlayers )->getLocalPlayer() );
 								if ( play )
-									rgb.setFromInt( reinterpret_cast<const BfmeHintPlayer *>( play )->color );
+									rgb.setFromInt( reinterpret_cast<const BfmeHintPlayer *>( play )->getPlayerColor() );
 							}
 						}
 
@@ -642,7 +656,7 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 								BfmeHintRecord010F5738 record( reinterpret_cast<BfmeHintObject *>( obj )->field74, self->field13A8 );
 								reinterpret_cast<Rva004C15D0ControlBar *>( TheControlBar )->rva004C15D0( &record );
 							}
-							if( !reinterpret_cast<const BfmeHintGlobalData *>( TheGlobalData )->fieldA88 && *reinterpret_cast<BfmeHintWarehouse* volatile*>(&warehouseModule) == NULL )
+							if( !reinterpret_cast<const BfmeHintGlobalData *>( TheGlobalData )->fieldA88 && warehouseModule == NULL )
 								showTooltip = FALSE;
 						}
 						if( showTooltip )
@@ -671,7 +685,7 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 			Drawable *draw = ((BfmeGameClientGarrisonView *)TheGameClient)->findDrawableByID(self->mousedOverDrawableID);
 
 			//Add basic logic to determine if we can select a unit (or hint)
-			const Object *obj = draw ? reinterpret_cast<BfmeHintDrawable *>( draw )->object : NULL;
+			const Object *obj = draw ? reinterpret_cast<BfmeHintDrawable *>( draw )->getObject() : NULL;
 			Bool drawSelectable = CanSelectDrawable(draw, FALSE);
 			if( !obj )
 			{
