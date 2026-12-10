@@ -1,0 +1,17 @@
+// cl: /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common
+#include "coord3d.h"
+
+// The WorldBuilder editor links the engine statically and its Coord3D setters
+// keep the float-literal shape: retail stores the constants with the x87
+// immediate loads fld1/fldz (0x00019803 SetXAxis, 0x0001986C SetZero), while the
+// BFME 1 game target's coord3d.cpp stores the same values through integer
+// aliases and matches its own image only. This divergence is real, so the
+// editor implementation lives here instead of changing the game's source.
+
+Coord3D &Coord3D::SetXAxis()
+{
+    x = 1.0f;
+    y = 0.0f;
+    z = 0.0f;
+    return *this;
+}

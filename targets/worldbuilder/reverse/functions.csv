@@ -183,3 +183,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??0?$CategoryModuleTemplateBase@$07@FXParticleSystem@@QAE@XZ,0x00036C70,23,matched,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??0?$CategoryModuleTemplateBase@$07@FXParticleSystem@@QAE@ABV01@@Z,0x00036CAA,25,matched,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??0Snapshot@@QAE@XZ,0x00014E17,9,matched,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,engine-size,export,deepseek-v4-1-flash-1017
+?SetXAxis@Coord3D@@QAEAAV1@XZ,0x00019803,17,matched,worldbuilder/Libraries/Source/Math/MathCoord3D.cpp,engine-size,export,deepseek-v4-1-flash-1017
