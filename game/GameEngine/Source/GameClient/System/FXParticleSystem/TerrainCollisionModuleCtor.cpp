@@ -68,6 +68,11 @@ protected:
     ~CategoryModuleInfo() {}
 };
 
+// retired debt: ??_7TerrainCollisionParticleBase@FXParticleSystem@@6B?$CategoryModuleInfo@$07@1@@ ->
+// ??_7TerrainCollisionParticleBase@FXParticleSystem@@6BTerrainCollisionFlagsSlice@1@@ (0x0111323C)
+// retired debt: ??_7TerrainCollisionModule@FXParticleSystem@@6B?$CategoryModuleInfo@$07@1@@ ->
+// ??_7TerrainCollisionModule@FXParticleSystem@@6BTerrainCollisionFlagsSlice@1@@ (0x011132B8)
+
 class TerrainCollisionEventFXLookupShim
 {
 public:
@@ -83,12 +88,26 @@ public:
     virtual __declspec(nothrow) ~TerrainCollisionCategorySlice() {}
 };
 
-// The two flag bytes follow the vtable pointer in the retail subobject, so the
-// vtable pointer sits in its own base and this one carries only the flags.
-class TerrainCollisionFlagsSlice
+// The third subobject's vtable is the CategoryModuleInfo<8> table retail
+// stores at 0x0107375C, but dir32_addresses.csv owns the subobject tables
+// ??_7TerrainCollisionParticleBase@FXParticleSystem@@6BTerrainCollisionFlagsSlice@1@@
+// (0x0111323C) and ??_7TerrainCollisionModule@FXParticleSystem@@6BTerrainCollisionFlagsSlice@1@@
+// (0x011132B8) under that base class's name.  An empty novtable level carries
+// the name without adding a member, a vtable or a vptr store, so the third
+// subobject is still exactly the CategoryModuleInfo<8> table and the emitted
+// subobject table name is the recorded one.
+class __declspec(novtable) TerrainCollisionFlagsSlice : public CategoryModuleInfo<8>
 {
 public:
-    TerrainCollisionFlagsSlice()
+    TerrainCollisionFlagsSlice() {}
+};
+
+// The two flag bytes follow the vtable pointer in the retail subobject, so the
+// vtable pointer sits in its own base and this one carries only the flags.
+class TerrainCollisionFlagBytes
+{
+public:
+    TerrainCollisionFlagBytes()
     {
         bool one = true;
         m_flag0 = one;
@@ -96,7 +115,7 @@ public:
     }
 
 protected:
-    ~TerrainCollisionFlagsSlice() {}
+    ~TerrainCollisionFlagBytes() {}
 
 private:
     bool m_flag0;
@@ -136,8 +155,8 @@ struct TerrainCollisionModuleTemplateImage
 class TerrainCollisionParticleBase
     : public BfmeHolderCU,
       public TerrainCollisionCategorySlice,
-      public CategoryModuleInfo<8>,
-      public TerrainCollisionFlagsSlice
+      public TerrainCollisionFlagsSlice,
+      public TerrainCollisionFlagBytes
 {
 public:
     __forceinline TerrainCollisionParticleBase(

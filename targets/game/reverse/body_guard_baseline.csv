@@ -121,7 +121,6 @@ dir32,0x01111F04,??_7GenY005E5D90@@6BBfmeA1189@@@,"retail 0x01111F04 is already 
 dir32,0x01111F18,??_7GenY005E5D90@@6BPolymorphicVptrBase01073760@@@,"retail 0x01111F18 is already recorded as ??_7MidY005E5D90@@6B@ (+1 more); reference that name, not a new one"
 dir32,0x01111F1C,??_7GenY005E5D90@@6BBaseY005E5D90Primary@@@,"retail 0x01111F1C is already recorded as ??_7GenY005E5D90@@6B@ (+1 more); reference that name, not a new one"
 dir32,0x011122AC,?g_vtbl_011122AC@@3PAPAXA,"retail 0x011122AC is already recorded as ??_7GenX005ED630@@6B@ (+1 more); reference that name, not a new one"
-dir32,0x0111323C,??_7TerrainCollisionParticleBase@FXParticleSystem@@6B?$CategoryModuleInfo@$07@1@@,"retail 0x0111323C is already recorded as ??_7ParticleLifeEventModule@FXParticleSystem@@6BLifeEventFlagsSlice@1@@ (+4 more); reference that name, not a new one"
 dir32,0x011132B8,??_7TerrainCollisionModule@FXParticleSystem@@6B?$CategoryModuleInfo@$07@1@@,"retail 0x011132B8 is already recorded as ??_7TerrainCollisionModule@FXParticleSystem@@6BTerrainCollisionFlagsSlice@1@@ (+1 more); reference that name, not a new"
 dir32,0x01114BB0,?m_terrainRoadFieldParseTable@TerrainRoadType@@1QBUFieldParse@@B,"retail 0x01114BB0 is already recorded as ?m_terrainRoadFieldParseTable@TerrainRoadType@@2QBUFieldParse@@B; reference that name, not a new one"
 dir32,0x01115588,??_7ASCB_Iface@@6B@,"retail 0x01115588 is already recorded as ??_7Rva00604B30@@6B@ (+1 more); reference that name, not a new one"
