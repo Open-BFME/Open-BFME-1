@@ -12,7 +12,6 @@
 #include "../../../Include/Common/ScalarTypes.h"
 
 
-extern "C" void __cdecl __identifier("?buildBeacons@TerrainLogic@@IAEXXZ")();
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 
 // Layout shared with the byte-matched TerrainLogic name lookups: the target
@@ -50,16 +49,11 @@ public:
 	virtual void newMap(Bool saveGame);
 	virtual Real getGroundHeight(Real x, Real y, Coord3D *normal) const = 0;
 
-private:
+protected:
 	// Retail calls this no-argument member through ILT 0x00010DCA after
-	// updating every waypoint.  Its 0x001ADF10 body consumes ECX as the same
-	// TerrainLogic receiver; no public semantic spelling is yet proven.
-	void rva001ADF10() {
-	 // retail body is ledgered as ?buildBeacons@TerrainLogic@@IAEXXZ; call it by that defined name
-	 union { void (__cdecl *symbol)(); void (TerrainLogic::*member)(); } c;
-	 c.symbol = &__identifier("?buildBeacons@TerrainLogic@@IAEXXZ");
-	 (this->*c.member)();
-	}
+	// updating every waypoint; its 0x001ADF10 body is the matched
+	// TerrainLogic::buildBeacons (TerrainLogicBuildBeacons.cpp).
+	void buildBeacons(void);
 };
 
 void TerrainLogic::newMap(Bool)
@@ -70,5 +64,5 @@ void TerrainLogic::newMap(Bool)
 		location->z += getGroundHeight(location->x, location->y, 0);
 	}
 
-	rva001ADF10();
+	buildBeacons();
 }
