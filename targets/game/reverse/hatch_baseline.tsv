@@ -2100,7 +2100,6 @@ emit	game/GameEngine/Source/GameLogic/Object/Contain/GarrisonContain.cpp	*	732
 emit	game/GameEngine/Source/GameLogic/Object/Contain/GarrisonContain_xfer_Thunk.cpp	*	72
 emit	game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeTransportContainDestructorThunk.cpp	*	820
 emit	game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/WeaponStorePostProcessLoadThunk.cpp	*	1017
-emit	game/GameEngine/Source/GameLogic/Object/Contain/HordeGarrisonContainDestructorThunk.cpp	*	409
 emit	game/GameEngine/Source/GameLogic/Object/Contain/RiderChangeContain_onRemoving_Thunk.cpp	*	715
 emit	game/GameEngine/Source/GameLogic/Object/Contain/SlaughterHordeContainDestructorThunk.cpp	*	329
 emit	game/GameEngine/Source/GameLogic/Object/ObjectConstructorThunk.cpp	*	4246
@@ -6805,7 +6804,6 @@ object_symbol	targets/game/reverse/functions.csv	0x0023E220	1
 object_symbol	targets/game/reverse/functions.csv	0x00240560	1
 object_symbol	targets/game/reverse/functions.csv	0x00244AE0	1
 object_symbol	targets/game/reverse/functions.csv	0x00247170	1
-object_symbol	targets/game/reverse/functions.csv	0x00249820	1
 object_symbol	targets/game/reverse/functions.csv	0x0024A2A0	1
 object_symbol	targets/game/reverse/functions.csv	0x0024A710	1
 object_symbol	targets/game/reverse/functions.csv	0x0024CEE0	1
