@@ -1911,6 +1911,101 @@ def queue_rows(index, linked=frozenset()):
             for rank, (name, count) in enumerate(sorted(gain.items(), key=lambda kv: (-kv[1], kv[0])), 1)]
 
 
+def _file_blockers(index, linked=frozenset()):
+    """{source: set of blocker names} for every unlinked file, the same names
+    queue_rows reads (ADDRESSES stands for a file's hard-coded addresses)."""
+    found = {}
+    for source, entry in index["blockers"].items():
+        if entry["linked"] or source in linked:
+            continue
+        names = (set(entry["unresolved"]) | set(entry["duplicates"]) | set(entry["losers"])
+                 | set(entry.get("wrong_selected", ())) | set(entry.get("alias_target", ()))
+                 | set(entry.get("alias_unknown", ())))
+        if entry["addresses"]:
+            names.add(ADDRESSES)
+        if names:
+            found[source] = names
+    return found
+
+
+def plan_rows(index, linked=frozenset(), limit=QUEUE_LIMIT):
+    """A fix order over ALL unlinked files, not only single-blocker ones.
+
+    queue_rows serves a name only when it is some file's sole blocker; at the
+    2026-12-09 census that is 150 KB of the 3.4 MB that does not link, and
+    58% of the unlinked bytes sit in files with six or more blockers. This
+    orders names greedily: each step takes the name with the largest
+    sum(bytes(f) / blockers left in f) over the files it still blocks, so a
+    name shared by many nearly-done files ranks first, then treats it as
+    fixed. `step_bytes` is what that step alone links (files whose last
+    blocker it was); `plan_bytes` is the running total. Both assume every
+    earlier row was fixed: a row is a step of a plan, not a standalone gain.
+    """
+    import heapq
+    blocked = _file_blockers(index, linked)
+    size = {source: index["bytes"].get(source, 0) for source in blocked}
+    left = {source: len(names) for source, names in blocked.items()}
+    users = collections.defaultdict(list)
+    for source, names in blocked.items():
+        for name in names:
+            users[name].append(source)
+    score = {name: sum(size[s] / left[s] for s in sources) for name, sources in users.items()}
+    heap = [(-value, name) for name, value in score.items()]
+    heapq.heapify(heap)
+    kinds = {}
+    for entry in index["blockers"].values():
+        for kind in ("unresolved", "duplicates", "losers", "wrong_selected", "alias_target", "alias_unknown"):
+            for name in entry.get(kind, ()):
+                kinds.setdefault(name, kind)
+    census = index["meta"].get("commit", "")
+    done, rows, total = set(), [], 0
+    while heap and len(rows) < limit:
+        value, name = heapq.heappop(heap)
+        if name in done or abs(-value - score[name]) > 1e-6:
+            continue  # fixed already, or a stale heap entry
+        done.add(name)
+        step = 0
+        touched = collections.Counter()
+        for source in users[name]:
+            before = left[source]
+            left[source] -= 1
+            if left[source] == 0:
+                step += size[source]
+            for other in blocked[source]:
+                if other not in done:
+                    touched[other] += (size[source] / left[source] if left[source] else 0) - size[source] / before
+        for other, delta in touched.items():
+            score[other] += delta
+            heapq.heappush(heap, (-score[other], other))
+        total += step
+        kind = kinds.get(name, "addresses")
+        rows.append({"rank": len(rows) + 1, "name": name, "kind": kind, "family": family_of(name),
+                     "score": round(-value), "step_bytes": step, "plan_bytes": total,
+                     "files": ";".join(sorted(users[name])), "hint": HINTS[kind], "census": census})
+    return rows
+
+
+def plan_names(index, limit):
+    """Print the head of the greedy plan (plan_rows)."""
+    linked, status, note = linked_since(index["meta"].get("commit", ""))
+    blocked = _file_blockers(index, linked)
+    unlinked = sum(index["bytes"].get(source, 0) for source in blocked)
+    rows = plan_rows(index, linked, max(limit, QUEUE_LIMIT))
+    print(f"greedy fix plan over {len(blocked):,} unlinked files, {unlinked:,} bytes (census "
+          f"{index['meta'].get('date', '?')} at {index['meta'].get('commit', '?')}; {_freshness(linked, status, note)}):")
+    print(f"  {'rank':>4} {'score':>8} {'step B':>8} {'plan B':>9} {'files':>5}  kind            name")
+    for row in rows[:limit]:
+        family = f"  [family {row['family']}]" if row["family"] else ""
+        print(f"  {row['rank']:>4} {row['score']:>8,} {row['step_bytes']:>8,} {row['plan_bytes']:>9,} "
+              f"{row['files'].count(';') + 1:>5}  {row['kind']:<14}  {row['name']}{family}")
+    for mark in (10, 50, 100, 250, 500):
+        if mark <= len(rows):
+            got = rows[mark - 1]["plan_bytes"]
+            print(f"  first {mark:>3} names: {got:>9,} B ({100 * got / max(unlinked, 1):.1f}% of unlinked)")
+    queue = queue_rows(index, linked)
+    print(f"  (the sole-blocker queue holds {len(queue):,} names, {sum(r['bytes_unlocked'] for r in queue):,} bytes)")
+
+
 def next_names(index, limit):
     """Print the head of the queue (queue_rows)."""
     linked, status, note = linked_since(index["meta"].get("commit", ""))
@@ -2372,6 +2467,8 @@ def main(argv=None, hook=False):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("paths", nargs="*", help="sources (compiled when stale) or objects; or `next [-h]`")
     ap.add_argument("--next", action="store_true", help="rank blocker names by the bytes their fix alone unlocks")
+    ap.add_argument("--plan", action="store_true",
+                    help="greedy fix order over every unlinked file, multi-blocker files included")
     ap.add_argument("--limit", type=int, default=30)
     ap.add_argument("--census-only", action="store_true",
                     help="check against the census's definitions of the given files, not their current objects")
@@ -2410,8 +2507,8 @@ def main(argv=None, hook=False):
             return 0
         return hook_main(args)
     args = ap.parse_args(argv)
-    if not args.paths and not args.next and not args.publish:
-        ap.error("give sources, --next, --publish or `next`")
+    if not args.paths and not args.next and not args.publish and not args.plan:
+        ap.error("give sources, --next, --plan, --publish or `next`")
     # BUILD_RECOMPILE_ONLY trusts every object it is not told to rebuild: a
     # stale checked object would be judged as current; CL/_CL_ would change
     # the compile itself (the pre-commit hook unsets all three)
@@ -2425,6 +2522,8 @@ def main(argv=None, hook=False):
         publish(index, Path(args.publish))
     if args.next:
         next_names(index, args.limit)
+    if args.plan:
+        plan_names(index, args.limit)
     if not args.paths:
         return 0
     require_common_index(index)
