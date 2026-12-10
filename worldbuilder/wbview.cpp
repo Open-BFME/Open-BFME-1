@@ -35,6 +35,7 @@ protected:
     void OnUpdateLockHorizontal(CCmdUI *pCmdUI);
     void OnPickInfantry();
     void OnUpdatePickInfantry(CCmdUI *pCmdUI);
+    void OnUpdatePickShrubbery(CCmdUI *pCmdUI);
     void OnUpdateShowNames(CCmdUI *pCmdUI);
     void OnUpdateShowTerrain(CCmdUI *pCmdUI);
     void OnUpdateViewSnaptogrid(CCmdUI *pCmdUI);
@@ -125,4 +126,9 @@ void WbView::OnUpdateShowTerrain(CCmdUI *pCmdUI)
 void WbView::OnUpdateViewSnaptogrid(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_snapToGrid ? 1 : 0);
+}
+
+void WbView::OnUpdatePickShrubbery(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_pickShrubbery ? 1 : 0);
 }

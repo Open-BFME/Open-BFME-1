@@ -89,3 +89,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnUpdateShowTerrain@WbView@@IAEXPAVCCmdUI@@@Z,0x000D0A16,25,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdateShowTerrain,deepseek-v4-1-flash
 ?OnUpdateViewSnaptogrid@WbView@@IAEXPAVCCmdUI@@@Z,0x000D0563,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdateViewSnaptogrid,deepseek-v4-1-flash
 ?OnUpdateViewShowExtraBlends@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D55F3,30,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewShowExtraBlends,deepseek-v4-1-flash
+?OnUpdatePickShrubbery@WbView@@IAEXPAVCCmdUI@@@Z,0x000D0868,28,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnUpdatePickShrubbery,deepseek-v4-1-flash-1017
