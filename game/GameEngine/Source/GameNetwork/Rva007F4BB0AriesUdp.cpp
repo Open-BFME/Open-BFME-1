@@ -1,4 +1,7 @@
 // cl: /O2 /GX- /DNDEBUG /MD
+// ??1Rva00800780Addr@@QAE@XZ is pinned at 0x007E86C0 (symbols.csv), which game/GameEngine/Source/GameNetwork/Rva007E8810MessageDestructor.cpp already defines as the matched 7-byte body ??1Rva007E8810Message@@QAE@XZ (retail 0x007E86C0, 7 B); nothing defines this spelling of the name. Bind the call to the body the pin names.
+#pragma comment(linker, "/alternatename:??1Rva00800780Addr@@QAE@XZ=??1Rva007E8810Message@@QAE@XZ")
+
 
 
 struct Rva007EB810Diag
