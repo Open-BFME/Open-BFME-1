@@ -58,6 +58,10 @@ private:
 // Nothing defines this name either; its pin is the five-byte ILT ?j_0004599e@@YAXXZ
 // (game/gen_small/thunks_033.cpp, matched gen-thunk, target 0x0075c620).
 #pragma comment(linker, "/alternatename:?findOrCreateIndex@Rva0035D2B0StringRecordTable@@AAEHPAVAsciiString@@@Z=?j_0004599e@@YAXXZ")
+// The default-node entry's own table view calls the same accessor under its
+// 0x00359330 spelling; its pin is the five-byte ILT ?j_000333c5@@YAXXZ
+// (game/gen_small/thunks_024.cpp, matched gen-thunk, target 0x0075C400), so bind that spelling too.
+#pragma comment(linker, "/alternatename:?findOrCreateIndex@Rva00359330StringRecordTable@@AAEHPAVAsciiString@@@Z=?j_000333c5@@YAXXZ")
 
 int Rva0035D2B0StringRecordTable::addNode(AsciiString *name)
 {
