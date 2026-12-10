@@ -47,3 +47,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??0Coord3D@@QAE@ABVCoord2D@@@Z,0x00017558,24,matched,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,engine-size,export,deepseek-v4-1-flash
 ??4RealRange@@QAEAAU0@ABU0@@Z,0x0001A369,19,matched,game/Libraries/Source/WWVegas/WWMath/region.cpp,engine-size,export,deepseek-v4-1-flash
 ??8Xfer@@UAEAAV0@AAM@Z,0x00015A84,28,matched,game/GameEngine/Source/Common/System/Xfer.cpp,engine-size,export,deepseek-v4-1-flash
+?OnEditCameraoptions@CMainFrame@@IAEXXZ,0x000723CD,14,matched,worldbuilder/MainFrm.cpp,editor-size,mfc:CMainFrame::OnEditCameraoptions,deepseek-v4-1-flash
