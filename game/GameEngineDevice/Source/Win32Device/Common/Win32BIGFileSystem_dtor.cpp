@@ -14,17 +14,15 @@
 // because a 30-byte deleting destructor is otherwise the classic unfalsifiable
 // row: strip the two relocations and every one of them looks the same.
 //
-// The base is declared with the vtable slots BFME actually uses, not Zero Hour's
-// order -- see docs/filesystem_family.md. Only the count and the destructor
-// matter for these two bodies, but getting the count wrong would silently move
-// slot 0.
+// The destructor emits this unit's copy of ??_7Win32BIGFileSystem@@6B@. Retail's
+// table at 0x01143B40 is slot 0 above and then ten implemented slots, none of
+// them pure: init 0x009CC590, the unnamed 0x009CC710, closeArchiveFile
+// 0x009CD660, closeAllArchiveFiles 0x009CD780, ArchiveFileSystem's two openFile
+// 0x009CA5E0/0x009CA6E0, closeAllFiles 0x009CC3B0, doesFileExist 0x009CA150,
+// loadBigFilesFromDirectory 0x009CDB90 and loadIntoDirectoryTree 0x009CACF0.
+// Ten pure placeholders here made the copy [??_E, __purecall x10]. Slot 2 has
+// no ledger name to reference, so the view declares slot zero only.
 
-
-class ArchiveFile;
-class File;
-#include "../../../../GameEngine/Include/Common/ScalarTypes/Char.h"
-#include "../../../../GameEngine/Include/Common/ScalarTypes/Int.h"
-typedef int Bool;
 
 class ArchiveFileMapStandIn
 {
@@ -36,16 +34,6 @@ class ArchiveFileSystem
 {
 public:
 	virtual ~ArchiveFileSystem();											// slot 0
-	virtual void init( void ) = 0;											// slot 1
-	virtual ArchiveFile *openArchiveFile( const Char *filename ) = 0;		// slot 2
-	virtual void closeArchiveFile( const Char *filename ) = 0;				// slot 3
-	virtual void closeAllArchiveFiles( void ) = 0;							// slot 4
-	virtual File *openFile( const Char *f, Int a, Int offset, Int size ) = 0;		// slot 6
-	virtual File *openFile( const Char *f, Int a ) = 0;						// slot 5
-	virtual void closeAllFiles( void ) = 0;									// slot 7
-	virtual Bool doesFileExist( const Char *filename ) const = 0;			// slot 8
-	virtual Bool loadBigFilesFromDirectory( void ) = 0;						// slot 9
-	virtual void loadIntoDirectoryTree( void ) = 0;							// slot 10
 
 protected:
 	ArchiveFileMapStandIn m_archiveFileMap;	// +0x04
