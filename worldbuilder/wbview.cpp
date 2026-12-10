@@ -5,14 +5,30 @@ class WbView
 {
     unsigned char m_unrecovered_000[0x78];
     bool m_lockHorizontal;
-    unsigned char m_unrecovered_079[0x7f];
-    bool m_pickInfantry;
-    unsigned char m_unrecovered_0F9[0x0d];
+    unsigned char m_unrecovered_079[0x7d];
+
+    // Sixteen pick-category bytes at 0xF6..0x105: each OnPick handler inverts
+    // its own byte, its OnUpdate handler checks that byte, and OnPickAnything
+    // fills the whole block with 1s. Only the eight offsets a body reads are
+    // named; the other eight keep unnamed storage.
+    unsigned char m_unrecovered_0F6[0x2];
+    bool m_pickInfantry;                // 0xF8
+    bool m_pickShrubbery;               // 0xF9
+    bool m_pickManMade;                 // 0xFA
+    bool m_pickNatural;                 // 0xFB
+    bool m_pickDebris;                  // 0xFC
+    unsigned char m_unrecovered_0FD;
+    bool m_pickSounds;                  // 0xFE
+    unsigned char m_unrecovered_0FF[0x2];
+    bool m_pickRoads;                   // 0x101
+    bool m_pickWaypoints;               // 0x102
+    unsigned char m_unrecovered_103[0x3];
 
 protected:
     void OnLockHorizontal();
     void OnUpdateLockHorizontal(CCmdUI *pCmdUI);
     void OnPickInfantry();
+    void OnPickShrubbery();
 };
 
 void WbView::OnLockHorizontal()
@@ -28,4 +44,9 @@ void WbView::OnUpdateLockHorizontal(CCmdUI *pCmdUI)
 void WbView::OnPickInfantry()
 {
     m_pickInfantry = !m_pickInfantry;
+}
+
+void WbView::OnPickShrubbery()
+{
+    m_pickShrubbery = !m_pickShrubbery;
 }
