@@ -1,4 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
+// ?construct@Rva0012A170ModuleData@@QAEPAV1@XZ is pinned at 0x00012233 (symbols.csv), the 5-byte ILT that game/gen_small/thunks_008.cpp already defines as ?j_00012233@@YAXXZ (matched gen-thunk, route 0x0012A100 = 81 B ??0FireWeaponWhenDamagedBehaviorModuleData@@QAE@XZ); nothing defines the name. Bind the call there.
+#pragma comment(linker, "/alternatename:?construct@Rva0012A170ModuleData@@QAEPAV1@XZ=?j_00012233@@YAXXZ")
+
 
 // FireWeaponWhenDamagedBehavior::friend_newModuleData, retail 0x0012A170,
 // 54 bytes.
