@@ -91,6 +91,10 @@ public:
 	void *bfmeDeleteSelf(unsigned int flags);		// retail thunk 0x0000E4A8 -> 0x001CBDC0
 };
 
+// Nothing defines this name; its pin is the five-byte ILT ?j_0000e4a8@@YAXXZ
+// (game/gen_small/thunks_006.cpp, matched gen-thunk, target 0x005CBDC0), so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeDeleteSelf@BfmeOwnedD@@QAEPAXI@Z=?j_0000e4a8@@YAXXZ")
+
 inline BfmeOwnedD **bfmeCopyOwned(BfmeOwnedD **destination, BfmeOwnedD **first, BfmeOwnedD **last)
 {
 	if (first == last)
