@@ -34,7 +34,16 @@ private:
 	int m_field04;
 };
 
-class BfmeThingAVB : public SubsystemInterface, public BfmeThingAVBSecondary
+// dir32_addresses.csv records this base's subobject table at 0x010ECB78 as
+// ??_7BfmeThingAVB@@6BS4Base009A1A40@@@, so retail's primary-base vptr sits in an
+// intermediate level named S4Base009A1A40 (the retired spelling this unit used to
+// emit is ??_7BfmeThingAVB@@6BSubsystemInterface@@@). The level adds no member and
+// no virtual, so every offset below is unchanged.
+class S4Base009A1A40 : public SubsystemInterface
+{
+};
+
+class BfmeThingAVB : public S4Base009A1A40, public BfmeThingAVBSecondary
 {
 public:
 	virtual ~BfmeThingAVB();

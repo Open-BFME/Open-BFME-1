@@ -106,7 +106,6 @@ dir32,0x010E8538,_g_010E8538,"nothing in the ledger owns 0x010E8538. Give the da
 dir32,0x010EA21C,??_7Gen_00378650@@6BSnapshot@@@,"retail 0x010EA21C is already recorded as ??_7Gen_00378650@@6BBfmeBaseQ@@@ (+1 more); reference that name, not a new one"
 dir32,0x010EA230,??_7Gen_00378650@@6BSubsystemInterface@@@,"retail 0x010EA230 is already recorded as ??_7Gen_00378650@@6BBfmeBaseP@@@ (+1 more); reference that name, not a new one"
 dir32,0x010EB560,??_7GameLogic@@6BSnapshot@@@,"retail 0x010EB560 is already recorded as ??_7GameLogic@@6BBfmeBaseVUQ@@@; reference that name, not a new one"
-dir32,0x010ECB78,??_7BfmeThingAVB@@6BSubsystemInterface@@@,"retail 0x010ECB78 is already recorded as ??_7BfmeThingAVB@@6BS4Base009A1A40@@@ (+1 more); reference that name, not a new one"
 dir32,0x010EDBC8,??_7LivingWorldLogic@@6BSnapshot@@@,"nothing in the ledger owns 0x010EDBC8. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010EDBDC,??_7LivingWorldLogic@@6BSubsystemInterface@@@,"nothing in the ledger owns 0x010EDBDC. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010F0AE0,??_9@$BBI@AE,"retail 0x010F0AE0 is already recorded as ??_7BfmeA1134@@6B@ (+1 more); reference that name, not a new one"
