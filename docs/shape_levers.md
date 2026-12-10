@@ -1,5 +1,30 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## Three-word status rotation (ESI/EDI/EBX): complement in one inline `flip()` with its high-word mask (2026-12-10)
+
+`FireWeaponCollide::shouldFireWeapon` (0x00216690, 139 B, `/DNDEBUG /DWIN32
+/D_WINDOWS /MD /EHsc`) copies an 86-bit status mask into three callee-saved
+registers. It tests the copy, complements it (`not` x3, `and` high word
+`0x3FFFFF`), and tests it again; each test stores the words into one 12-byte
+temporary. Retail gives the words ESI/EDI/EBX and spills `this` with no help.
+Measured with probe.py:
+
+- `tmp.set(~w0, ~w1, ~w2 & 0x3FFFFF)` (the 2026-10-16 bank): 139 B, 20 bytes
+  different, words in EDI/EBX/ESI, and it needed a `volatile` copy of `this`
+  (without it `this` takes EBP: 144 B).
+- `status.flip(); tmp = status;` with an inline member that complements the
+  three words in a loop *and* masks the high word, as STLport's
+  `bitset::flip` does (`_M_do_flip` then `_M_do_sanitize`): EXACT, with or
+  without the `volatile`, and with `tmp` copy-initialised or assigned.
+- The same loop and mask written in the body, or a `flip()` with the loop
+  only and the mask in the body: 149 B, 70 bytes. Writing the complement
+  straight into `tmp` from `status`: 145 B, 74 bytes.
+
+Measured effect only. The likely cause is that the member keeps the mask
+with the complement as one inlined unit, which changes the per-word weights
+VC7.1 uses to order the callee-saved registers. Source:
+`game/GameEngine/Source/GameLogic/Object/Collide/FireWeaponCollideShouldFireWeapon.cpp`.
+
 ## A compare chain's getters set the rotation for everything after it (2026-12-10)
 
 `gameTooltip` 0x0062CFF0 (1656 B) sat at 1657/1656 B, shape 0.992, with 579

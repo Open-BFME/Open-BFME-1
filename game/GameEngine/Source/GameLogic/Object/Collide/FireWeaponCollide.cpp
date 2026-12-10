@@ -100,26 +100,9 @@ void FireWeaponCollide::onCollide( Object *other, const Coord3D *loc, const Coor
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?shouldFireWeapon@FireWeaponCollide@@ present-unmatched
-Bool FireWeaponCollide::shouldFireWeapon()
-{
-	const FireWeaponCollideModuleData *d = getFireWeaponCollideModuleData();
-
-	ObjectStatusMaskType status = getObject()->getStatusBits();
-	
-	//We need all required status or else we fail
-	if( !status.testForAll( d->m_requiredStatus ) )
-		return FALSE; 
-
-	//If we have any forbidden statii, then fail
-	if( status.testForAny( d->m_forbiddenStatus ) )
-		return FALSE; 
-
-	if( m_everFired && d->m_fireOnce )
-		return FALSE;// can only fire once ever
-
-	return TRUE;
-}
+// ?shouldFireWeapon@FireWeaponCollide@@MAE_NXZ
+// Exact retail body emitted by FireWeaponCollideShouldFireWeapon.cpp (BFME tests the
+// forbidden status first, then the required status through an in-place flip).
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */
