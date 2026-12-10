@@ -217,6 +217,11 @@ extern AudioManager *TheAudio;
 struct FlamePrimary00294410 { char pad00[0x34]; int at34; void stopSound() { if(at34) { ((Audio00294410*)TheAudio)->remove(at34); at34=0; } } };
 class BfmeE1081;
 class BfmeD1081 { public: char bfmeDo1081(BfmeE1081*,char*,char*,int); };
+// symbols.csv puts this view's name on 0x0004A327, the five-byte ILT
+// ?j_0004a327@@YAXXZ (gen_small/thunks_035.cpp, target FUN_007edf90). Nothing
+// else defines it, so bind it there; the call shape is unchanged (thiscall,
+// four stack arguments, the target's own ret).
+#pragma comment(linker, "/alternatename:?bfmeDo1081@BfmeD1081@@QAEDPAVBfmeE1081@@PAD1H@Z=?j_0004a327@@YAXXZ")
 struct PathSystem00294410 { char pad00[12]; BfmeD1081* at0c; BfmeD1081* getPathfinder() { return at0c; } };
 // 0x012EF214 is retail's TheAI singleton (`AI *TheAI`, mangled
 // ?TheAI@@3PAVAI@@A), defined in GameLogic/AI/ai.cpp. PathSystem00294410
