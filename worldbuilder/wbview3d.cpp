@@ -9,12 +9,15 @@ class WbView3d
     bool m_projection;
     bool m_showEntireMap;
     bool m_showShadows;
+    unsigned char m_unrecovered_25B[0x1];
+    bool m_showLayersList;
 
 protected:
     void OnUpdateViewShowwireframe(CCmdUI *pCmdUI);
     void OnUpdateViewShowentire3dmap(CCmdUI *pCmdUI);
     void OnUpdateViewShowtopdownview(CCmdUI *pCmdUI);
     void OnUpdateViewShowshadows(CCmdUI *pCmdUI);
+    void OnUpdateViewLayersList(CCmdUI *pCmdUI);
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -35,4 +38,9 @@ void WbView3d::OnUpdateViewShowtopdownview(CCmdUI *pCmdUI)
 void WbView3d::OnUpdateViewShowshadows(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_showShadows ? 1 : 0);
+}
+
+void WbView3d::OnUpdateViewLayersList(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_showLayersList ? 1 : 0);
 }
