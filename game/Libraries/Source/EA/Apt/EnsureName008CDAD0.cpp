@@ -18,6 +18,9 @@ class Rva008AE770Stack { public: Rva00899770 *createString(void *,int,BfmeStrVKI
 // dumps as ?d_008cc940@@YAXXZ (game/gen_asm/d_008cb600.asm, matched gen-dump), so bind it there.
 #pragma comment(linker, "/alternatename:?createString@Rva008AE770Stack@@QAEPAVRva00899770@@PAXHPAVBfmeStrVKI@@HHH@Z=?d_008cc940@@YAXXZ")
 class Rva008CF3C0State { public: void append(void *,void *,Rva008CF3C0String *,Rva008A9B00 *,int,int,int); };
+// Nothing defines this name; its pin is the 687-byte retail body at 0x008CC690,
+// dumps as ?d_008cc690@@YAXXZ (game/gen_asm/d_008cb600.asm, matched gen-dump), so bind it there.
+#pragma comment(linker, "/alternatename:?append@Rva008CF3C0State@@QAEXPAX0PAVRva008CF3C0String@@PAVRva008A9B00@@HHH@Z=?d_008cc690@@YAXXZ")
 struct Rva008CDAD0Stack { int m_count; int m_unused; void **m_items; int size() { return m_count; } void *top() { return m_items[m_count-1]; } };
 struct Rva008CDAD0State {
  int sizeOwner() { return m_owner.size(); }
