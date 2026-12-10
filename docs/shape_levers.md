@@ -2244,6 +2244,16 @@ local unsigned helper retains the color bits without inventing a second public
 signature. Strict calls and global binding pass. See
 `targets/game/reverse/identity_evidence/001c15f0-native-getters.md`.
 
+The 508-byte owner body at 0x0037C600 (`Rva0037C310Owner::rva0037C600`,
+EmotionNugget.cpp, MSVC 7.1 /O2 /EHsc) shows the same effect three times.
+These are direct member reads that trivial inline getters fix: the frame in
+`frame + delay` (the delay register takes the sum, as in retail), the delay
+in `frame >= start + delay` (retail adds the delay to the start in EDI, not
+the start to the delay in EDX), and the int argument
+next to a temporary string (`mov ecx,[ecx+0x48]; push ecx` before
+`mov ecx,[esi]`). The differing bytes went from 21 to 9 to 4 to 0. See
+`targets/game/reverse/identity_evidence/0037c600-owner-deadlines-and-revert.md`.
+
 ## Store through the typed member before passing its array
 
 RVA008B6F90's 73-byte bank stored through a separate `int *` in the first
