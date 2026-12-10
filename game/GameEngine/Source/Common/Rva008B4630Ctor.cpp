@@ -2,6 +2,8 @@
 
 extern "C" const void *bfmeVftRva008B46D0HeaderedDeleting[];
 #pragma comment(linker, "/alternatename:_bfmeVftRva008B46D0HeaderedDeleting=??_7Rva008B46D0HeaderedDeleting@@6B@")
+// ??1Rva00899F00Base@@UAE@XZ is pinned at 0x00899380 (symbols.csv), which game/GameEngine/Source/Common/GenUwm00899380Dtor.cpp already defines as the matched 94-byte body ??1Gen_uwm_00899380@@QAE@XZ (retail 0x00899380, 94 B); nothing defines this spelling of the name. Bind the call to the body the pin names.
+#pragma comment(linker, "/alternatename:??1Rva00899F00Base@@UAE@XZ=??1Gen_uwm_00899380@@QAE@XZ")
 
 class Rva00899F00Base
 {
