@@ -115,3 +115,53 @@ Cheapest complete repair, if a lane owns the identity change:
 
 Step 2 touches rows another lane may own, which is why this session stopped at the
 byte-verified, reverted state.
+
+## 2026-12-10 (wave 9 round 3): the twin question is settled, the allocator guess was wrong
+
+Re-measured this round, and one earlier hypothesis is now refuted with bytes.
+
+`tools/probe.py` on `Rva000DE460RecordAssignment.cpp` still reports
+`result EXACT (modulo relocation slots)` at 212/212, and `add_match --replace-existing`
+still fails on exactly two relocations (plus two unpinned helper names):
+
+```
++0x3b ?_M_clear@vector<VAsciiString>:  retail 0x0003588C -> 0x000630B0, ours 0x0001C9B8
++0x79 ??$_Destroy@PAVAsciiString@@:    retail 0x0001AAF5 -> 0x00063080, ours 0x006FA4C0
+unresolved: ??$_M_allocate_and_copy@PBVAsciiString@@, ??$__copy@PBVAsciiString@@...PAH@_STL@@
+```
+
+The *whole* difference between the two `_M_clear` bodies is nine bytes, all inside
+three call displacements (`python3` diff of the retail images at 0x000630B0 and
+0x007578F0, 81 B each):
+
+| call | 0x000630B0 | 0x007578F0 |
+| --- | --- | --- |
+| +0x12 element destructor | `0x0000D828` -> `??1BFMERetailAsciiString` (string releaseBuffer) | `0x00030652` -> `0x0045CC00` `??1BfmeHandleCX` |
+| +0x37 deallocate | `0x00881EB0` `??3@YAXPAX@Z` | same |
+| +0x45 pooled free | `0x0082E5F0` `?_M_deallocate@?$__node_alloc@$00$0A@@_STL` | same |
+
+So the two copies share **one** allocator instantiation (same `__node_alloc<0,0>`
+and the same 0x80-byte `deallocate` threshold) and differ only in the element
+type: 0x000630B0 is the string-vector clear, 0x007578F0 is the `BfmeHandleCX`
+vector clear. The earlier note's "a `vector<AsciiString>` in a TU compiled under a
+different allocator macro would explain it" is therefore wrong, and so is the
+round-2 verdict that named "two allocator/config instantiations" as the cause.
+
+That makes this one instance of the wall already recorded in `docs/shape_levers.md`,
+"a COMDAT name retail shipped in two byte-distinct bodies": one mangled
+`?_M_clear@?$vector@VAsciiString...` name, two byte-distinct retail homes, and
+`pin_consistency.py`'s one-name-one-byte-equal-body invariant refuses both. Adding
+the four candidates does make the row verify, and it was measured in an earlier
+session; the gate then rejects the second candidate as `divergent-bodies`.
+
+What a landing needs, in order, and none of it is body work:
+
+1. a policy decision (or a `gen-alias`-style twin row without `object-symbol=`) that
+   lets `?_M_clear@?$vector@VAsciiString...` own **both** 0x0003588C and 0x0001C9B8;
+   the `isHosting` precedent in `docs/shape_levers.md` describes exactly this;
+2. then `python3 tools/add_match.py '??4?$vector@VAsciiString...' 0x000DE2C0 212
+   game/GameEngine/Source/Common/Containers/Rva000DE460RecordAssignment.cpp
+   --replace-existing`, delete `AsciiStringVectorAssignmentThunk.cpp` (212 `__emit`
+   bytes, one row), and `tools/hatch_counters.py --update`.
+
+No source-shape variant is worth trying: `shape 1.000`, size exact, only relocations.
