@@ -42,8 +42,12 @@ typedef _STL::_Rb_tree<LargeGroupAudioUpdateModuleDataPtr,
 	_STL::allocator<LargeGroupAudioUpdateModuleDataPtr> >
 	LargeGroupAudioUpdateModuleDataRegistry;
 
-class LGA_Global;
-extern LGA_Global g_lgaGlobal;
+// The 12-byte registry tree at VA 0x012EFFA0 is defined once as
+// TheBfmeObject_00C6FE10 (LargeGroupAudioUpdateRegistryGlobal.cpp, data_rows.csv);
+// this TU keeps its descriptive LGA_Global for that address-derived class.
+class Gen_00C6FE10Target;
+typedef Gen_00C6FE10Target LGA_Global;
+extern LGA_Global TheBfmeObject_00C6FE10;
 
 // The independently matched constructors insert `this` into the tree at
 // 0x012EFFA0 and the matched destructor removes it.  Each node's object has the
@@ -54,7 +58,7 @@ LargeGroupAudioUpdateModuleData::bfmeCollectRegisteredKeyMap(void)
 	LargeGroupAudioKeyMap result;
 	typedef _STL::_Rb_tree_node<LargeGroupAudioUpdateModuleDataPtr> RegistryNode;
 	_STL::_Rb_tree_node_base *end =
-		*(_STL::_Rb_tree_node_base **)&g_lgaGlobal;
+		*(_STL::_Rb_tree_node_base **)&TheBfmeObject_00C6FE10;
 	RegistryNode *it = (RegistryNode *)end->_M_left;
 
 	for (; it != end; it = (RegistryNode *)_STL::_Rb_global<bool>::_M_increment(it))

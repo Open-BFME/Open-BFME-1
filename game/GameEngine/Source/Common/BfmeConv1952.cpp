@@ -40,7 +40,11 @@ public:
 	int bfmeNameToKeyERH(const char *name);
 };
 
-extern BfmeKeyGenERH *g_bfmeKeyGenERH;
+// Retail 0x012ED600 is the name-key generator singleton; the call reaches
+// NameKeyGenerator::nameToKey(const char *) through ILT 0x0003ADD7, so read
+// it under its one definition, TheNameKeyGenerator (NameKeyGenerator.cpp).
+class NameKeyGenerator;
+extern NameKeyGenerator *TheNameKeyGenerator;
 
 class BfmeHostERH
 {
@@ -67,7 +71,7 @@ int BfmeHostERH::bfmeGoERH()
 		return 0;
 
 	static int s_bfmeKeyERH =
-		g_bfmeKeyGenERH->bfmeNameToKeyERH("SpecialDisguiseUpdate");
+		((BfmeKeyGenERH *)TheNameKeyGenerator)->bfmeNameToKeyERH("SpecialDisguiseUpdate");
 
 	BfmeModuleERH *mod = bfmeFindERH(s_bfmeKeyERH);
 

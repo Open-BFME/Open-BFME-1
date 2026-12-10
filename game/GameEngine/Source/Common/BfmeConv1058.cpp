@@ -48,7 +48,9 @@ public:
 class AudioManager;
 extern AudioManager *TheAudio;
 
-extern char g_bfmeLit1058[];
+// Retail 0x0107301C is the one-byte empty C string defined once as
+// ?g_Rva0107301CEmptyString@@3QBDB in Rva00770E70Ctor.cpp (data_rows.csv).
+extern const char g_Rva0107301CEmptyString[];
 
 class BfmeA1058
 {
@@ -75,7 +77,7 @@ void BfmeA1058::bfmeGo1058A(void)
 	((BfmeB1058 *)TheAudio)->bfmeKill1058(v);
 	m_bfme10 = 1;
 	m_bfme14 = z;
-	m_bfmeStr.bfmeSet1058(g_bfmeLit1058, 0);
+	m_bfmeStr.bfmeSet1058(const_cast<char *>(g_Rva0107301CEmptyString), 0);
 	m_bfme20 = z;
 	m_bfme24 = (short)z;
 }
@@ -113,7 +115,7 @@ void BfmeC1058::bfmeGo1058C(void)
 	m_bfme0c = z;
 	m_bfme18 = z;
 	m_bfme1c = 1.0f;
-	m_bfmeStr.bfmeSet1058(g_bfmeLit1058, 0);
+	m_bfmeStr.bfmeSet1058(const_cast<char *>(g_Rva0107301CEmptyString), 0);
 	m_bfme24 = (char)z;
 	reinterpret_cast<BfmeJ1058 *>(TheExperienceLevelSystem)->bfmeSet1058J(m_bfme04, true);
 }

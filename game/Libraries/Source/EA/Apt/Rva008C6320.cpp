@@ -149,15 +149,19 @@ struct Rva8D0D80StringBlock
 	char text[1];
 };
 
-extern Rva8D0D80StringBlock g_bfmeDefaultString1284;
+// VA 0x012D5298 is the shared empty EA string block, defined once as
+// g_rva012D5298Empty in Data/Rva012D5298.cpp (data_rows.csv); this view reads
+// it through the local block layout.
+class EAStringC { public: class StringDataC; };
+extern EAStringC::StringDataC g_rva012D5298Empty;
 
 class Rva8D0B00String
 {
 public:
 	Rva8D0B00String()
 	{
-		m_block = &g_bfmeDefaultString1284;
-		++g_bfmeDefaultString1284.m_refs;
+		m_block = (Rva8D0D80StringBlock *)&g_rva012D5298Empty;
+		++((Rva8D0D80StringBlock *)&g_rva012D5298Empty)->m_refs;
 	}
 	Rva8D0B00String(const char *text) { setText0089E680(text); }
 	void setText0089E680(const char *text);

@@ -74,8 +74,11 @@ struct Rva007F1220Record
 	int downloadCount;
 };
 
-extern void *g_Va0130A5D0;
-#define g_Rva0130A5D0 g_Va0130A5D0
+// VA 0x0130A5D0 is the +4 (transaction-name) field of the 12-byte Rva007F01F0
+// slot at 0x0130A5CC ("AddBlob"): StaticRva007F01F0Initializers.cpp defines it
+// once and its .CRT initializer 0x00C6CAC0 constructs it through 0x007F01F0.
+class Rva007F01F0;
+extern Rva007F01F0 bfmeRva0130A5CCSlot;
 
 class Rva007F1220BlobWriter
 {
@@ -95,7 +98,7 @@ void Rva007F1220BlobWriter::write(Rva007E8810Message *message,
 	void *contentSize,
 	const Rva007F1220Record *record)
 {
-	const char *txn = (const char *)g_Rva0130A5D0;
+	const char *txn = reinterpret_cast<const char *const *>(&bfmeRva0130A5CCSlot)[1];
 	((Rva007E8AC0 *)message)->run();
 	message->m_category = 'blob';
 	message->addString("TXN", txn);

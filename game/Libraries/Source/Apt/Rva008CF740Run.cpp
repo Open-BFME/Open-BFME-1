@@ -131,7 +131,11 @@ class AptValue;
 extern AptValue *g_bfmeFallbackDB;
 struct Rva00899C20Registry;
 extern Rva00899C20Registry *g_Va013387D8;
-extern BfmeStrVKI g_Va01338710String;
+// VA 0x01338710 is element 164 of the 178-entry string array the .CRT initializer
+// 0x00C6DC90 vector-constructs at VA 0x01338480 (stride 4, count 0xB2), defined once
+// as bfmeObjDAE in Rva00C6DC90ArrayInit.cpp; Rva8CE890PushNamedString.cpp passes the
+// same element.
+extern "C" BfmeStrVKI bfmeObjDAE[178];
 // VA 0x01338700: loader-zero four-byte string cell (one block pointer), written by the
 // Apt init dump d_008bf100 (references at +0x4143/+0x4170) and read here and by
 // Rva008CCED0BytecodeRunner.cpp under the same spelling ?g_Va01338700@@3HA.
@@ -317,7 +321,7 @@ void Rva008CF740::run(Value *argument1, Value *argument2, int argument3)
                 Value *value = 0;
                 if (body->m_0A & 1)
                 {
-                    value = (Value *)((BfmeNode1220 *)function->m_28)->bfmeTest1220((int *)&g_Va01338710String, 0);
+                    value = (Value *)((BfmeNode1220 *)function->m_28)->bfmeTest1220((int *)&bfmeObjDAE[164], 0);
                     m_58[next++] = value;
                     if (value) value->slot00();
                 }

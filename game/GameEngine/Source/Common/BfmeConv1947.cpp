@@ -13,7 +13,9 @@ public:
 	int bfmeNameToKeyEQW(const char *name);
 };
 
-extern NameKeyGenerator *g_bfmeKeyGenEQW;
+// Retail 0x012ED600: the name-key generator singleton, defined once as
+// TheNameKeyGenerator in NameKeyGenerator.cpp.
+extern NameKeyGenerator *TheNameKeyGenerator;
 
 class BfmeModuleEQW
 {
@@ -71,7 +73,7 @@ void BfmeHostEQW::bfmeGoEQW(BfmeThingEQW *thing)
 	if ((owner->m_bfmeFlagsEQW & 0x40) != 0)
 	{
 		static int detachableRiderUpdateKey =
-			g_bfmeKeyGenEQW->bfmeNameToKeyEQW("DetachableRiderUpdate");
+			TheNameKeyGenerator->bfmeNameToKeyEQW("DetachableRiderUpdate");
 
 		BfmeModuleEQW *mod = thing->bfmeFindEQW(detachableRiderUpdateKey);
 

@@ -16,14 +16,18 @@ public:
 // retail 0x007E8AC0
 class Rva007E8AC0 { public: void run(); };
 
-extern const char *g_Rva0130A4F4Txn;
+// VA 0x0130A4F4 is the +4 (transaction-name) field of the 12-byte Rva007F01F0
+// slot at 0x0130A4F0 ("AddAccount"): StaticRva007F01F0Initializers.cpp defines it
+// once and its .CRT initializer 0x00C6C820 constructs it through 0x007F01F0.
+class Rva007F01F0;
+extern Rva007F01F0 bfmeRva0130A4F0Slot;
 
 void __stdcall Rva007E93C0(Rva007E8810Message *msg, const char *name,
 	const char *password, const char *email, int dobDay, int dobMonth,
 	int dobYear, const char *countryCode, const char *parentalEmail,
 	bool eaMailFlag, bool thirdPartyMailFlag)
 {
-	const char *txn = g_Rva0130A4F4Txn;
+	const char *txn = reinterpret_cast<const char *const *>(&bfmeRva0130A4F0Slot)[1];
 	((Rva007E8AC0*)msg)->run();
 	msg->m_category = 'acct';
 	msg->addString("TXN", txn);
