@@ -65,6 +65,7 @@ protected:
     void OnUpdateViewShowmacrotexture(CCmdUI *pCmdUI);
     void OnUpdateViewShowclouds(CCmdUI *pCmdUI);
     void OnViewShowmacrotexture();
+    void OnUpdateViewShowExtraBlends(CCmdUI *pCmdUI);
 };
 
 void WbView3d::OnUpdateViewShowwireframe(CCmdUI *pCmdUI)
@@ -183,4 +184,9 @@ void WbView3d::OnUpdateViewShowclouds(CCmdUI *pCmdUI)
 void WbView3d::OnViewShowmacrotexture()
 {
     Rva1064B30->m_useLightMap = !Rva1064B30->m_useLightMap;
+}
+
+void WbView3d::OnUpdateViewShowExtraBlends(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(Rva1064B30->m_extraBlends > 1 ? 1 : 0);
 }
