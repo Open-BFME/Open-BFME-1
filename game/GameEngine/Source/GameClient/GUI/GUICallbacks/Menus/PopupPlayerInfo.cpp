@@ -313,9 +313,9 @@ inline void GetAdditionalDisconnectsFromUserFile(PSPlayerStats *stats)
 // 0x30-byte layout: int m_ranks[10] plus m_winMultiplier = 3.0f (0x28) and
 // m_lostMultiplier = 1.0f (0x2C); the Zero Hour body that used to live here
 // is four floats longer and is not this function.  The reconstruction is in
-// PopupPlayerInfo_RankPoints_ctor.asm: retail wraps the bare body in a VC7.1
-// EH frame whose single unwind state has no cleanup action, which no tested
-// C++ spelling reproduces on this toolchain (see the .asm header).
+// PopupPlayerInfo_RankPoints_ctor.cpp, with a BFME view of the struct: retail
+// wraps the bare body in a VC7.1 EH frame whose single unwind state has no
+// cleanup action (see the comment there).
 
 RankPoints *TheRankPointValues = NULL;
 
