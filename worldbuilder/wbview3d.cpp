@@ -34,10 +34,139 @@ extern Rva104AEC0Object *Rva104AEC0;
 extern bool Rva100C89C;
 extern bool Rva100C89D;
 
+// The 2D region the entire-map refresh re-renders; only its size is witnessed.
+struct IRegion2D
+{
+    int m_minX;
+    int m_minY;
+    int m_maxX;
+    int m_maxY;
+};
+
+// The one virtual dispatch a recovered handler makes: the whole-map refresh calls
+// the terrain view's updateHeightMapInView through slot 0x198. Slots 0x000..0x194
+// are unnamed; only their count is witnessed, so they stay opaque declarations.
+struct WbView3dVtbl
+{
+    virtual void m_unrecoveredSlot000();
+    virtual void m_unrecoveredSlot004();
+    virtual void m_unrecoveredSlot008();
+    virtual void m_unrecoveredSlot00C();
+    virtual void m_unrecoveredSlot010();
+    virtual void m_unrecoveredSlot014();
+    virtual void m_unrecoveredSlot018();
+    virtual void m_unrecoveredSlot01C();
+    virtual void m_unrecoveredSlot020();
+    virtual void m_unrecoveredSlot024();
+    virtual void m_unrecoveredSlot028();
+    virtual void m_unrecoveredSlot02C();
+    virtual void m_unrecoveredSlot030();
+    virtual void m_unrecoveredSlot034();
+    virtual void m_unrecoveredSlot038();
+    virtual void m_unrecoveredSlot03C();
+    virtual void m_unrecoveredSlot040();
+    virtual void m_unrecoveredSlot044();
+    virtual void m_unrecoveredSlot048();
+    virtual void m_unrecoveredSlot04C();
+    virtual void m_unrecoveredSlot050();
+    virtual void m_unrecoveredSlot054();
+    virtual void m_unrecoveredSlot058();
+    virtual void m_unrecoveredSlot05C();
+    virtual void m_unrecoveredSlot060();
+    virtual void m_unrecoveredSlot064();
+    virtual void m_unrecoveredSlot068();
+    virtual void m_unrecoveredSlot06C();
+    virtual void m_unrecoveredSlot070();
+    virtual void m_unrecoveredSlot074();
+    virtual void m_unrecoveredSlot078();
+    virtual void m_unrecoveredSlot07C();
+    virtual void m_unrecoveredSlot080();
+    virtual void m_unrecoveredSlot084();
+    virtual void m_unrecoveredSlot088();
+    virtual void m_unrecoveredSlot08C();
+    virtual void m_unrecoveredSlot090();
+    virtual void m_unrecoveredSlot094();
+    virtual void m_unrecoveredSlot098();
+    virtual void m_unrecoveredSlot09C();
+    virtual void m_unrecoveredSlot0A0();
+    virtual void m_unrecoveredSlot0A4();
+    virtual void m_unrecoveredSlot0A8();
+    virtual void m_unrecoveredSlot0AC();
+    virtual void m_unrecoveredSlot0B0();
+    virtual void m_unrecoveredSlot0B4();
+    virtual void m_unrecoveredSlot0B8();
+    virtual void m_unrecoveredSlot0BC();
+    virtual void m_unrecoveredSlot0C0();
+    virtual void m_unrecoveredSlot0C4();
+    virtual void m_unrecoveredSlot0C8();
+    virtual void m_unrecoveredSlot0CC();
+    virtual void m_unrecoveredSlot0D0();
+    virtual void m_unrecoveredSlot0D4();
+    virtual void m_unrecoveredSlot0D8();
+    virtual void m_unrecoveredSlot0DC();
+    virtual void m_unrecoveredSlot0E0();
+    virtual void m_unrecoveredSlot0E4();
+    virtual void m_unrecoveredSlot0E8();
+    virtual void m_unrecoveredSlot0EC();
+    virtual void m_unrecoveredSlot0F0();
+    virtual void m_unrecoveredSlot0F4();
+    virtual void m_unrecoveredSlot0F8();
+    virtual void m_unrecoveredSlot0FC();
+    virtual void m_unrecoveredSlot100();
+    virtual void m_unrecoveredSlot104();
+    virtual void m_unrecoveredSlot108();
+    virtual void m_unrecoveredSlot10C();
+    virtual void m_unrecoveredSlot110();
+    virtual void m_unrecoveredSlot114();
+    virtual void m_unrecoveredSlot118();
+    virtual void m_unrecoveredSlot11C();
+    virtual void m_unrecoveredSlot120();
+    virtual void m_unrecoveredSlot124();
+    virtual void m_unrecoveredSlot128();
+    virtual void m_unrecoveredSlot12C();
+    virtual void m_unrecoveredSlot130();
+    virtual void m_unrecoveredSlot134();
+    virtual void m_unrecoveredSlot138();
+    virtual void m_unrecoveredSlot13C();
+    virtual void m_unrecoveredSlot140();
+    virtual void m_unrecoveredSlot144();
+    virtual void m_unrecoveredSlot148();
+    virtual void m_unrecoveredSlot14C();
+    virtual void m_unrecoveredSlot150();
+    virtual void m_unrecoveredSlot154();
+    virtual void m_unrecoveredSlot158();
+    virtual void m_unrecoveredSlot15C();
+    virtual void m_unrecoveredSlot160();
+    virtual void m_unrecoveredSlot164();
+    virtual void m_unrecoveredSlot168();
+    virtual void m_unrecoveredSlot16C();
+    virtual void m_unrecoveredSlot170();
+    virtual void m_unrecoveredSlot174();
+    virtual void m_unrecoveredSlot178();
+    virtual void m_unrecoveredSlot17C();
+    virtual void m_unrecoveredSlot180();
+    virtual void m_unrecoveredSlot184();
+    virtual void m_unrecoveredSlot188();
+    virtual void m_unrecoveredSlot18C();
+    virtual void m_unrecoveredSlot190();
+    virtual void m_unrecoveredSlot194();
+    virtual void m_updateHeightMapInView(void *pHeightMap, int bShowImpassable,
+                                         IRegion2D &range);
+};
+
+// The document pointer the entire-map refresh reaches its height map through.
+struct WbDocView
+{
+    unsigned char m_unrecovered_000[0x54];
+    void *m_heightMap;                  // 0x54
+};
+
 // Only the fields the recovered handlers read are named; the rest stays unnamed storage.
 class WbView3d
 {
-    unsigned char m_unrecovered_000[0x69];
+    unsigned char m_unrecovered_000[0x54];
+    WbDocView *m_doc;                   // 0x54
+    unsigned char m_unrecovered_058[0x11];
     bool m_showModels;
     unsigned char m_unrecovered_06A[0x1];
     bool m_showGarrisoned;
@@ -69,6 +198,7 @@ protected:
     void OnUpdateViewShowimpassableareas(CCmdUI *pCmdUI);
     void OnViewShowMapBoundaries();
     void OnViewShowAmbientSounds();
+    void OnViewShowentire3dmap();
     void OnUpdateViewShowentire3dmap(CCmdUI *pCmdUI);
     void OnUpdateViewShowtopdownview(CCmdUI *pCmdUI);
     void OnUpdateViewShowshadows(CCmdUI *pCmdUI);
@@ -265,4 +395,15 @@ void WbView3d::OnViewShowAmbientSounds()
     ::AfxGetApp()->WriteProfileInt("MainFrame", "ShowAmbientSounds",
                                    m_showAmbientSounds ? 1 : 0);
     Rva100C89D = m_showAmbientSounds;
+}
+
+void WbView3d::OnViewShowentire3dmap()
+{
+    m_showEntireMap = !m_showEntireMap;
+    IRegion2D range = {0, 0, 0, 0};
+    reinterpret_cast<WbView3dVtbl *>(this)->m_updateHeightMapInView(
+        m_doc->m_heightMap, false, range);
+    reinterpret_cast<CWnd *>(this)->Invalidate(false);
+    ::AfxGetApp()->WriteProfileInt("MainFrame", "ShowEntireMap",
+                                   m_showEntireMap ? 1 : 0);
 }
