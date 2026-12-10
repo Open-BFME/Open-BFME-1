@@ -111,6 +111,9 @@ public:
  void clearAndSetModelConditionFlags(const ModelConditionFlags &, const ModelConditionFlags &); \
  void bfmeApplySpecialModelCondition(Int, const void *, Int);
 #include "object.h"
+// ?bfmeDoRY@BfmeItemRY@@QAEXPAX0@Z is pinned at 0x0002852E (symbols.csv), the five-byte ILT game/gen_small/thunks_019.cpp defines as ?j_0002852e@@YAXXZ (matched gen-thunk, route 0x001BE220); nothing defines the name.
+#pragma comment(linker, "/alternatename:?bfmeDoRY@BfmeItemRY@@QAEXPAX0@Z=?j_0002852e@@YAXXZ")
+
 #undef OBJECT_TU_MEMBERS
 
 typedef _STL::hash_map<ObjectID, Object *, _STL::hash<ObjectID>,
