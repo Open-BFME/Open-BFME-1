@@ -111,3 +111,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??0Coord3D@@QAE@HHH@Z,0x00015046,25,matched,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,engine-size,export,deepseek-v4-1-flash
 ??0Region2D@@QAE@ABU0@@Z,0x0001A9E6,31,matched,game/Libraries/Source/WWVegas/WWMath/region.cpp,engine-size,export,deepseek-v4-1-flash
 ??0Matrix4D@@QAE@ABV0@@Z,0x0001D52C,107,matched,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,engine-size,export,deepseek-v4-1-flash
+?OnUpdateViewShowSoftWater@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D5580,32,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewShowSoftWater,deepseek-v4-1-flash-1017

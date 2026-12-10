@@ -11,6 +11,8 @@ public:
     unsigned char m_unrecovered_039[0x7];
     int m_extraBlends;                  // 0x40, ID_VIEW_SHOWEXTRABLENDS (1 <-> 2)
     bool m_useLightMap;                 // 0x44, ID_VIEW_SHOWMACROTEXTURE
+    unsigned char m_unrecovered_045[0x47];
+    bool m_showSoftWaterEdge;           // 0x8c, ID_VIEW_SHOWSOFTWATER
 };
 
 extern Rva1064B30Object *Rva1064B30;
@@ -43,6 +45,7 @@ class WbView3d
 
 protected:
     void OnUpdateViewShowwireframe(CCmdUI *pCmdUI);
+    void OnUpdateViewShowSoftWater(CCmdUI *pCmdUI);
     void OnUpdateViewShowentire3dmap(CCmdUI *pCmdUI);
     void OnUpdateViewShowtopdownview(CCmdUI *pCmdUI);
     void OnUpdateViewShowshadows(CCmdUI *pCmdUI);
@@ -189,4 +192,9 @@ void WbView3d::OnViewShowmacrotexture()
 void WbView3d::OnUpdateViewShowExtraBlends(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(Rva1064B30->m_extraBlends > 1 ? 1 : 0);
+}
+
+void WbView3d::OnUpdateViewShowSoftWater(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(Rva1064B30->m_showSoftWaterEdge ? 1 : 0);
 }
