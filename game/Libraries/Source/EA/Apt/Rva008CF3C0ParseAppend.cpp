@@ -24,8 +24,14 @@ struct Rva008CF3C0Pool
 struct BfmeStringPool3AF0;
 extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
 extern void *(*Rva008C5D70Alloc)(unsigned int bytes);
-extern char *(__cdecl *g_rva01337860Empty)(void);
-extern char *(__cdecl *g_rva0133785CDuplicate)(const char *);
+// VA 0x01337860: a zero-filled callback cell between the installed handler
+// slots 11 (0x0133785C) and 12 (0x01337864); bfmeInstallHandlersVB skips it and
+// this reader is its only absolute reference, so it is defined here.
+char *(__cdecl *g_rva01337860Empty)(void) = 0;
+// VA 0x0133785C is the handler slot g_bfmeSlot11VB that bfmeInstallHandlersVB
+// fills (data_rows.csv); this reader calls it as duplicate(text).
+extern void (*g_bfmeSlot11VB)(void);
+#define g_rva0133785CDuplicate ((char *(__cdecl *)(const char *))g_bfmeSlot11VB)
 extern void (__cdecl *g_bfmeFreeDWF)(void *);
 
 class BfmeStrVKK

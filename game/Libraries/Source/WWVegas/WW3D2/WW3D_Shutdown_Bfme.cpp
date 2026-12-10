@@ -28,8 +28,10 @@ class FrameGrabClass
 public:
 	virtual ~FrameGrabClass();
 };
-extern void (__stdcall *g_WW3D_ShutdownTextures)(int);
-extern DefaultStaticSortListClass *g_WW3D_SecondaryResource;
+// VA 0x01359540 is the winmm IAT slot __imp__timeEndPeriod@4: the call is
+// timeEndPeriod(1), declared dllimport by the WWLib mmsystem stand-in.
+#include "../WWLib/mmsys.h"
+class StaticSortListClass;
 
 class WW3D
 {
@@ -41,7 +43,10 @@ private:
 	static bool IsInitted;
 	static bool Lite;
 	static bool IsCapturing;
+	// VA 0x0133F444, defined in ww3d.cpp.
+	static StaticSortListClass *DefaultStaticSortLists;
 };
+#define g_WW3D_SecondaryResource ((DefaultStaticSortListClass *)WW3D::DefaultStaticSortLists)
 
 bool WW3D::Shutdown(void)
 {
@@ -53,7 +58,7 @@ bool WW3D::Shutdown(void)
 			delete movie;
 		Movie = 0;
 	}
-	g_WW3D_ShutdownTextures(1);
+	timeEndPeriod(1);
 	if (!Lite)
 	{
 		BfmeRadarResetGuard guard;
