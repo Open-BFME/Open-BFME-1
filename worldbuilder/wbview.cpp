@@ -3,7 +3,9 @@
 // Only the fields the recovered handlers read are named; the rest stays unnamed storage.
 class WbView
 {
-    unsigned char m_unrecovered_000[0x78];
+    unsigned char m_unrecovered_000[0x6A];
+    bool m_showNames;                   // 0x6A
+    unsigned char m_unrecovered_06B[0xD];
     bool m_lockHorizontal;
     unsigned char m_unrecovered_079[0x7d];
 
@@ -29,6 +31,7 @@ protected:
     void OnUpdateLockHorizontal(CCmdUI *pCmdUI);
     void OnPickInfantry();
     void OnUpdatePickInfantry(CCmdUI *pCmdUI);
+    void OnUpdateShowNames(CCmdUI *pCmdUI);
     void OnPickAnything();
     void OnPickWaypoints();
     void OnPickRoads();
@@ -101,4 +104,9 @@ void WbView::OnPickAnything()
 void WbView::OnUpdatePickInfantry(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_pickInfantry ? 1 : 0);
+}
+
+void WbView::OnUpdateShowNames(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_showNames ? 1 : 0);
 }
