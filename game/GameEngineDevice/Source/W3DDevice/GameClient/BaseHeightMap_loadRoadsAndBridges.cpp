@@ -5,6 +5,9 @@
 #include "dx8wrapper.h"
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
+// ?W3DRadarResetUnlock@@YAXXZ is pinned at 0x00905B10 (symbols.csv), which game/GameEngine/Source/Common/BfmeConv1179.cpp already defines as the matched 95-byte body ?bfmeUnlock1179@@YADXZ (retail 0x00905B10, 95 B); nothing defines this spelling of the name. Bind the call to the body the pin names.
+#pragma comment(linker, "/alternatename:?W3DRadarResetUnlock@@YAXXZ=?bfmeUnlock1179@@YADXZ")
+
 
 class W3DTerrainLogic;
 
