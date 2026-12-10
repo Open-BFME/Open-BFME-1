@@ -124,6 +124,9 @@ extern BfmeOwnVVD *g_bfmeSingletonVVD;
 
 extern "C" __declspec(dllimport) double ceil(double);
 extern Real bfmeSinVNB(Real);
+// 0x00873910 is the matched ?Sin@@YAMM@Z body (Trig.cpp); the view's name is
+// only a pin, so bind the call to retail's own definition.
+#pragma comment(linker, "/alternatename:?bfmeSinVNB@@YAMM@Z=?Sin@@YAMM@Z")
 
 // ?update@RadiusDecal@@QAEXXZ
 void RadiusDecal::update()

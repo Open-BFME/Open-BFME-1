@@ -43,6 +43,12 @@ typedef BitFlags<86> ObjectStatusMaskType;
 int GetGameLogicRandomValue(int lo, int hi, char *file, int line);
 float bfmeCosVNB(float value);
 float bfmeSinVNB(float value);
+// 0x00873910 is the matched ?Sin@@YAMM@Z body (Trig.cpp, 7 B, __cdecl
+// float(float)); this view's name is only a pin, so bind the call there.
+#pragma comment(linker, "/alternatename:?bfmeSinVNB@@YAMM@Z=?Sin@@YAMM@Z")
+// 0x00873920 is the matched ?Cos@@YAMM@Z body (Trig.cpp, 7 B, __cdecl
+// float(float)); same repair for the cosine view.
+#pragma comment(linker, "/alternatename:?bfmeCosVNB@@YAMM@Z=?Cos@@YAMM@Z")
 
 #include "../../../../../Libraries/Include/Lib/Coord3D.h"
 

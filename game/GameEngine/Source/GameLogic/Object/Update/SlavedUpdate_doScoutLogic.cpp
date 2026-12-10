@@ -223,6 +223,9 @@ private:
 
 extern Real Cos(Real value);
 extern Real bfmeSinVNB(Real value);
+// 0x00873910 is the matched ?Sin@@YAMM@Z body (Trig.cpp); the view's name is
+// only a pin, so bind the call to retail's own definition.
+#pragma comment(linker, "/alternatename:?bfmeSinVNB@@YAMM@Z=?Sin@@YAMM@Z")
 extern int GetGameLogicRandomValue(int lo, int hi, char *file, int line);
 
 // ?doScoutLogic@SlavedUpdate@@QAEXPBUCoord3D@@@Z
