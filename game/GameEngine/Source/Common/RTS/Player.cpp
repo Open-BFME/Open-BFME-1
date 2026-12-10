@@ -60,6 +60,15 @@
 // no out-of-line body at either offset.
 #define setTemplateName setTemplateName_LocalView
 #define markPriorityBuild markPriorityBuild_LocalView
+// The Zero Hour SidesList.h inline BuildListInfo::setLocation stores at the Zero
+// Hour m_location offset, and this object sits early enough in link order that
+// the link keeps its copy over retail's. Retail's body (0x000C8F10, 26 bytes)
+// adds 0x0C and writes the three Coord3D words there; SidesList.cpp,
+// Player_addToBuildList.cpp, Rva001695B0AdjustBuildList.cpp and
+// Rva0019A470ChunkParser.cpp all emit that copy. Rename this unit's so only
+// retail-equal copies carry the name; the two inlined calls below are unchanged
+// and no retail row binds the name from this object.
+#define setLocation setLocation_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #define DEFINE_SCIENCE_AVAILABILITY_NAMES
