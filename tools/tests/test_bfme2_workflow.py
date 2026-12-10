@@ -105,6 +105,18 @@ def test_dependency_trace_resolves_wine_spelling_and_reports_missing(tmp_path):
     assert unresolved == [str(missing)]
 
 
+def test_quoted_include_maps_nested_reference_and_windows_case(tmp_path):
+    root=tmp_path/'bfme1'; donor=root/'donor'
+    unit=donor/'Code/GameEngine/Source/Object'; unit.mkdir(parents=True)
+    own=root/'game/GameEngine/Include/Enums/ExitDoorType.h'; own.parent.mkdir(parents=True)
+    own.write_text('')
+    shim=donor/'shims/dx8wrapper.h'; shim.parent.mkdir(parents=True); shim.write_text('')
+    nested='../../../../reference/open-bfme-1/game/GameEngine/Include/Enums/ExitDoorType.h'
+    assert trial.quoted_include(nested, [unit], root, donor).resolve() == own.resolve()
+    assert trial.quoted_include('Dx8Wrapper.h', [unit, shim.parent], root, donor).resolve() == shim.resolve()
+    assert trial.quoted_include('Missing.h', [unit], root, donor) is None
+
+
 def test_explicit_mapping_and_quoted_flags_preserve_context(tmp_path):
     root=tmp_path/'bfme1'; donor=root/'donor'
     (root/'inputs/reference/shims/local').mkdir(parents=True)

@@ -13,6 +13,39 @@ import bfme2_sweep as donor_tool
 import bfme2_workflow as work
 
 
+def nested_local(tail):
+    """This repo's path for a path inside the donor's nested BFME 1 reference."""
+    for old, new in (('reference/', 'inputs/reference/'), ('Code/', 'game/'),
+                     ('vendor/', 'inputs/vendor/'), ('build/toolchains/', 'inputs/toolchains/')):
+        if tail.startswith(old):
+            return new + tail[len(old):]
+    return tail
+
+
+def quoted_include(name, bases, root, donor):
+    """The file a quoted include names, searched in order like cl on Windows.
+
+    A path that walks into the donor's nested BFME 1 reference names this
+    repo's own file (the -I translation in mapped_path). Each base is matched
+    case-insensitively, as the donor's Windows build does: Dx8Wrapper.h is
+    dx8wrapper.h. Returns None when no base has the file."""
+    import build
+    nested = Path(os.path.normpath(donor / 'reference/open-bfme-1'))
+    for base in bases:
+        candidate = base / name
+        if candidate.is_file():
+            return candidate
+        candidate = Path(os.path.normpath(candidate))
+        if candidate.is_relative_to(nested):
+            candidate = root / nested_local(candidate.relative_to(nested).as_posix())
+            if candidate.is_file():
+                return candidate
+        real = build._case_resolve(candidate.as_posix())
+        if real and Path(real).is_file():
+            return Path(real)
+    return None
+
+
 def mapped_path(value, root, donor, mappings):
     value = value.replace('\\', '/').strip('"')
     if Path(value).is_absolute() or '..' in Path(value).parts:
@@ -24,13 +57,7 @@ def mapped_path(value, root, donor, mappings):
     else:
         prefix = 'reference/open-bfme-1/'
         if value.startswith(prefix):
-            tail = value[len(prefix):]
-            for old, new in (('reference/', 'inputs/reference/'), ('Code/', 'game/'),
-                             ('vendor/', 'inputs/vendor/'), ('build/toolchains/', 'inputs/toolchains/')):
-                if tail.startswith(old):
-                    tail = new + tail[len(old):]
-                    break
-            result = root / tail
+            result = root / nested_local(value[len(prefix):])
         elif value.startswith('vendor/'):
             result = root / 'inputs' / value
         else:
@@ -114,7 +141,7 @@ def compile_trial(args):
     # retain donor context. Any nested-reference dependency is rejected by trace.
     def include(match):
         name = match.group(1)
-        found = next((p / name for p in [source.parent] + includes if (p / name).is_file()), None)
+        found = quoted_include(name, [source.parent] + includes, work.ROOT, work.DONOR)
         if found is None:
             raise ValueError(f'quoted include unresolved: {name}')
         resolved = found.resolve()
