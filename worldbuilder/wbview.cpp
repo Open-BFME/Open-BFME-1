@@ -28,6 +28,7 @@ protected:
     void OnLockHorizontal();
     void OnUpdateLockHorizontal(CCmdUI *pCmdUI);
     void OnPickInfantry();
+    void OnPickAnything();
     void OnPickWaypoints();
     void OnPickRoads();
     void OnPickSounds();
@@ -85,4 +86,13 @@ void WbView::OnPickRoads()
 void WbView::OnPickWaypoints()
 {
     m_pickWaypoints = !m_pickWaypoints;
+}
+
+void WbView::OnPickAnything()
+{
+    // Pick every category: the sixteen byte flags at 0xF6..0x105 all go to 1.
+    unsigned char *flags = reinterpret_cast<unsigned char *>(&m_unrecovered_0F6);
+    for (int i = 0; i < 16; ++i) {
+        flags[i] = 1;
+    }
 }

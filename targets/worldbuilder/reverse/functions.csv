@@ -80,3 +80,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnPickRoads@WbView@@IAEXXZ,0x000D098D,15,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnPickRoads,deepseek-v4-1-flash
 ?OnPickWaypoints@WbView@@IAEXXZ,0x000D0958,15,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnPickWaypoints,deepseek-v4-1-flash
 ?OnShowLetterbox@WbView3d@@IAEXXZ,0x000D56C3,50,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnShowLetterbox,deepseek-v4-1-flash
+?OnPickAnything@WbView@@IAEXXZ,0x000D092A,18,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnPickAnything,deepseek-v4-1-flash
