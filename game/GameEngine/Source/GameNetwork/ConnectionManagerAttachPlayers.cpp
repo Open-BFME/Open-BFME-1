@@ -7,6 +7,9 @@
 // retail calls StringBase<unsigned short> directly for both operations.
 #include "ascii_string.h"
 #include "unicode_string.h"
+// ?SeedNextCommandIDFromPlayerCount@@YAXG@Z is pinned at 0x00682CF0 (symbols.csv), which game/GameEngine/Source/GameNetwork/SeedNextCommandIDFromPlayerCount.cpp already defines as the matched 20-byte body ?SeedNextCommandIDFromPlayerCount@@YAXH@Z (retail 0x00682CF0, 20 B); nothing defines this spelling of the name. Bind the call to the body the pin names.
+#pragma comment(linker, "/alternatename:?SeedNextCommandIDFromPlayerCount@@YAXG@Z=?SeedNextCommandIDFromPlayerCount@@YAXH@Z")
+
 inline UnicodeString::~UnicodeString() { reinterpret_cast<StringBase<unsigned short> *>(this)->~StringBase(); }
 inline UnicodeString &UnicodeString::operator=(const UnicodeString &other) {
  reinterpret_cast<StringBase<unsigned short> *>(this)->set(*reinterpret_cast<const StringBase<unsigned short> *>(&other)); return *this;
