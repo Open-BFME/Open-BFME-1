@@ -35,7 +35,9 @@ class StringBase
 	friend class NetFileAnnounceCommandMsg;
 
 public:
-	void clear();
+	// Inline: retail's file-message constructors call releaseBuffer at
+	// 0x00887940 directly, never the out-of-line clear at 0x000680C0.
+	void clear() { releaseBuffer(); }
 	void set(const StringBase<T> &src);
 
 	// Inline, and it really is inline in retail: assignment through it lands
