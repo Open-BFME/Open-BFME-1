@@ -40,16 +40,20 @@ struct ModuleCategoryEntry {
     const char *key;
 };
 
-extern const ModuleCategoryEntry g_01110500[];
+// dir32,0x01110500: the category table GetKey/GetName index sits at retail
+// 0x01110500 -- the operand dwords of both bodies witness it -- and neither
+// dir32_addresses.csv nor data_rows.csv owns the datum, so it keeps the
+// address as its name, the spelling the dir32 rule reads.
+extern const ModuleCategoryEntry g_Va01110500[];
 
 const char *GetKey(ModuleCategory category)
 {
-    return g_01110500[category].key;
+    return g_Va01110500[category].key;
 }
 
 const char *GetName(ModuleCategory category)
 {
-    return g_01110500[category].name;
+    return g_Va01110500[category].name;
 }
 
 // The retail body is this exact initialization order. The final call is
