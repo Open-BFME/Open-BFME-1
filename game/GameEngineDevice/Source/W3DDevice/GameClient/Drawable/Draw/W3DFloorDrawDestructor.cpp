@@ -21,14 +21,17 @@ public:
 class BaseHeightMapRenderObjClass;
 extern BaseHeightMapRenderObjClass *TheTerrainRenderObject;
 
-class Rva00759350TailDtor
+// The tail call goes through ILT 0x0002CA0C to 0x00759350, the matched
+// ??1W3DPropDraw@@MAE@XZ (ilt_oracle: exact), the base BFME2-Rebuild's
+// W3DFloorDraw.h names too. Slot zero of W3DFloorDraw's table 0x00D22220 is
+// its scalar deleting destructor 0x00751A40; no pure slot follows it.
+class W3DPropDraw
 {
-public:
-	virtual ~Rva00759350TailDtor();
-	virtual void drawModuleAnchor() = 0;
+protected:
+	virtual ~W3DPropDraw();
 };
 
-class W3DFloorDraw : public Rva00759350TailDtor
+class W3DFloorDraw : public W3DPropDraw
 {
 protected:
 	virtual ~W3DFloorDraw();

@@ -2,17 +2,21 @@
 
 // W3DFloorDraw's constructor, retail 0x007517A0.
 //
-// The base constructor it forwards to is 0x007592C0, which the ledger already
-// carries as W3DPropDraw's - the two are byte-identical and the linker folded
-// them, so the address cannot say which draw class W3DFloorDraw actually
-// derives from. This file gives that base a stand-in name and pins the address
-// under it; the name is this tree's, not the image's.
+// The base constructor it calls through ILT 0x00039770 is 0x007592C0, the
+// matched W3DPropDraw constructor. ilt_oracle confirms
+// ??0W3DPropDraw@@QAE@PAVThing@@PBVModuleData@@@Z at that slot exactly and
+// contradicts the stand-in base name this file used before; BFME2-Rebuild's
+// W3DFloorDraw.h derives W3DFloorDraw from W3DPropDraw as well.
 //
 // What the bytes do fix: the base runs to +0x10, the flag W3DFloorDraw adds
 // sits there, and it is set from a byte at +0x0E of the module data - which the
 // base left at this+0x04. Retail zeroes the flag first and only overwrites it
 // on the true side, which is a member-init plus an `if', not an assignment of
 // the module-data byte.
+//
+// Slot zero of the table this constructor installs (0x00D22220) is the
+// protected scalar deleting destructor 0x00751A40, the only virtual this view
+// declares.
 
 class Thing;
 class ModuleData;
@@ -24,33 +28,35 @@ struct W3DFloorDrawModuleData
 	bool m_unmodelled_0E;					// +0x0E
 };
 
-class W3DFloorDrawBase
+class W3DPropDraw
 {
 public:
-	W3DFloorDrawBase( Thing *thing, const ModuleData *moduleData );
-
-	virtual void drawModuleAnchor();
+	W3DPropDraw( Thing *thing, const ModuleData *moduleData );
 
 protected:
-	const ModuleData *getModuleData() const { return m_moduleData; }
+	virtual ~W3DPropDraw();
+
+	const ModuleData *m_moduleData;			// +0x04
 
 private:
-	const ModuleData *m_moduleData;			// +0x04
 	unsigned char m_unmodelled_08[8];
 };
 
-class W3DFloorDraw : public W3DFloorDrawBase
+class W3DFloorDraw : public W3DPropDraw
 {
 public:
 	W3DFloorDraw( Thing *thing, const ModuleData *moduleData );
+
+protected:
+	virtual ~W3DFloorDraw();
 
 private:
 	bool m_unmodelled_10;					// +0x10
 };
 
 W3DFloorDraw::W3DFloorDraw( Thing *thing, const ModuleData *moduleData )
-	: W3DFloorDrawBase( thing, moduleData ), m_unmodelled_10( false )
+	: W3DPropDraw( thing, moduleData ), m_unmodelled_10( false )
 {
-	if( ((const W3DFloorDrawModuleData *)getModuleData())->m_unmodelled_0E )
+	if( ((const W3DFloorDrawModuleData *)m_moduleData)->m_unmodelled_0E )
 		m_unmodelled_10 = true;
 }
