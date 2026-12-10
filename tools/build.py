@@ -1831,6 +1831,39 @@ def _compiler_output_files():
         yield stdout, stderr
 
 
+_CREATE_SUSPENDED = 0x00000004
+_TOKEN_VIRTUALIZATION_ENABLED = 24  # TOKEN_INFORMATION_CLASS
+
+
+def _start_unvirtualized(process):
+    """Turn UAC file virtualization off in a suspended compiler, then resume it.
+
+    MSVC 7.1's cl.exe is a 32-bit executable with no manifest, so native
+    Windows runs it with UAC file virtualization (the luafv filter) on. On
+    Windows 11 build 26300, luafv then keeps kernel File handles in the System
+    process that are never released: about 420 per real TU, so a full gate of
+    ~20,000 TUs took 8 GB of paged pool and pushed the host into paging (#208).
+    The same compile with virtualization off leaks none and writes the same
+    object; the build never writes where virtualization would redirect it.
+    Whatever fails here, the process is resumed and compiles as before.
+    """
+    import ctypes
+    handle = ctypes.c_void_p(int(process._handle))
+    try:
+        advapi32 = ctypes.WinDLL("advapi32", use_last_error=True)
+        token = ctypes.c_void_p()
+        # TOKEN_QUERY | TOKEN_ADJUST_DEFAULT
+        if advapi32.OpenProcessToken(handle, 0x0008 | 0x0080, ctypes.byref(token)):
+            try:
+                off = ctypes.c_ulong(0)
+                advapi32.SetTokenInformation(token, _TOKEN_VIRTUALIZATION_ENABLED,
+                                             ctypes.byref(off), ctypes.sizeof(off))
+            finally:
+                ctypes.windll.kernel32.CloseHandle(token)
+    finally:
+        ctypes.WinDLL("ntdll").NtResumeProcess(handle)
+
+
 def watch_compiler(command, env, *, merge_output, timeout=None, timeout_note=b""):
     """Run one compiler process; return a CompletedProcess with bytes output.
 
@@ -1844,9 +1877,13 @@ def watch_compiler(command, env, *, merge_output, timeout=None, timeout_note=b""
     """
     watch_fatal = hasattr(os, "pread")  # POSIX hosts, where Wine runs cl.exe
     with _compiler_output_files() as (stdout, stderr):
+        native = os.name == "nt"
         process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=stdout,
                                    stderr=subprocess.STDOUT if merge_output else stderr,
-                                   start_new_session=True)
+                                   start_new_session=True,
+                                   creationflags=_CREATE_SUSPENDED if native else 0)
+        if native:
+            _start_unvirtualized(process)
         diagnostics = stdout if merge_output else stderr
         started = time.monotonic()
         fatal_at = None
