@@ -69,3 +69,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?OnUpdateViewGarrisoned@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D5724,25,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewGarrisoned,deepseek-v4-1-flash
 ?OnPickShrubbery@WbView@@IAEXXZ,0x000D0856,15,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnPickShrubbery,deepseek-v4-1-flash
 ?OnUpdateViewPartialmapsize96x96@WbView3d@@IAEXPAVCCmdUI@@@Z,0x000D596F,29,matched,worldbuilder/wbview3d.cpp,editor-size,mfc:WbView3d::OnUpdateViewPartialmapsize96x96,deepseek-v4-1-flash
+?OnPickManMade@WbView@@IAEXXZ,0x000D088B,15,matched,worldbuilder/wbview.cpp,editor-size,mfc:WbView::OnPickManMade,deepseek-v4-1-flash
