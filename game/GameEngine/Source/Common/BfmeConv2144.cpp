@@ -14,12 +14,24 @@ public:
 	unsigned char m_bfmePadXZ[0x40];
 };
 
-extern "C" BfmeDynBufXZ *_bfmeDynBufXZ[];
-extern "C" unsigned int _bfmeDynFvfXZ[];
-extern "C" unsigned char _bfmeDynInUseXZ[];
-extern "C" unsigned short _bfmeDynSizeXZ[];
-extern "C" unsigned short _bfmeDynOffsetXZ[];
-extern "C" BFMEVertexFVFInfo _bfmeDynElemXZ[];
+// The six 15-entry tables are rowed in data_rows.csv: BfmeDynamicDX8VertexBuffer
+// (0x01346754), BfmeDynamicFVFTable (.rdata 0x0113BD28) and BfmeDynamicDX8VertexBufferSize
+// (0x013467B4) and BfmeDynamicVBSlots (0x013467F0) in DynamicVBAccessClassDeinitBFME.cpp,
+// BfmeDynamicDX8VertexBufferInUse (0x01346740) and ...Offset (0x01346794) in
+// BoxDynamicVBAccessClassDestructor.cpp. The old spellings stay as this TU's views.
+class BfmeDX8VertexBuffer;
+extern BfmeDX8VertexBuffer *BfmeDynamicDX8VertexBuffer[];
+extern const unsigned int BfmeDynamicFVFTable[];
+extern bool BfmeDynamicDX8VertexBufferInUse[];
+extern unsigned short BfmeDynamicDX8VertexBufferSize[];
+extern unsigned short BfmeDynamicDX8VertexBufferOffset[];
+extern BFMEVertexFVFInfo BfmeDynamicVBSlots[];
+#define _bfmeDynBufXZ ((BfmeDynBufXZ **)BfmeDynamicDX8VertexBuffer)
+#define _bfmeDynFvfXZ BfmeDynamicFVFTable
+#define _bfmeDynInUseXZ BfmeDynamicDX8VertexBufferInUse
+#define _bfmeDynSizeXZ BfmeDynamicDX8VertexBufferSize
+#define _bfmeDynOffsetXZ BfmeDynamicDX8VertexBufferOffset
+#define _bfmeDynElemXZ BfmeDynamicVBSlots
 
 void bfmeResetDynXZ()
 {

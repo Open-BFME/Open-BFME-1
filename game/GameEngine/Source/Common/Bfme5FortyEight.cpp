@@ -1,8 +1,11 @@
 // Four more: a two-level constructor, a range comparison, a fastcall offset
 // and a mode comparison.
 
-extern int g_bfmeVtableDQa[];					// retail 0x010F9AD8
-extern int g_bfmeVtableDQb[];					// retail 0x010F9B0C
+// Retail 0x010F9AD8 and 0x010F9B0C are recorded as ??_7BfmeLinkedSingleton@@6B@
+// (S3LinkedSingletonCtor.cpp) and ??_7Rva00490550MultiTailDtor@@6BRva0004634EMultiBase@@@
+// (MultiVptrTailJumpDestructors.cpp), which emit them.
+extern "C" int __identifier("??_7BfmeLinkedSingleton@@6B@")[];
+extern "C" int __identifier("??_7Rva00490550MultiTailDtor@@6BRva0004634EMultiBase@@@")[];
 
 class BfmeBaseDQ;
 
@@ -15,7 +18,7 @@ public:
 	// Forced inline so the base constructor leaves no body of its own.
 	__forceinline BfmeBaseDQ(void)
 	{
-		m_bfmeVtable = g_bfmeVtableDQa;
+		m_bfmeVtable = __identifier("??_7BfmeLinkedSingleton@@6B@");
 
 		m_bfmeNext = reinterpret_cast<BfmeBaseDQ *>(g_bfmeHeadCA);
 
@@ -43,7 +46,7 @@ private:
 // ??0Gen_00490500@@QAE@XZ
 Gen_00490500::Gen_00490500(void)
 {
-	m_bfmeVtable = g_bfmeVtableDQb;
+	m_bfmeVtable = __identifier("??_7Rva00490550MultiTailDtor@@6BRva0004634EMultiBase@@@");
 
 	m_bfmeExtra = 0;
 }
