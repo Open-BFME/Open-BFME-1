@@ -36,6 +36,7 @@ protected:
     void OnPickInfantry();
     void OnUpdatePickInfantry(CCmdUI *pCmdUI);
     void OnUpdatePickShrubbery(CCmdUI *pCmdUI);
+    void OnUpdatePickManMade(CCmdUI *pCmdUI);
     void OnUpdateShowNames(CCmdUI *pCmdUI);
     void OnUpdateShowTerrain(CCmdUI *pCmdUI);
     void OnUpdateViewSnaptogrid(CCmdUI *pCmdUI);
@@ -131,4 +132,9 @@ void WbView::OnUpdateViewSnaptogrid(CCmdUI *pCmdUI)
 void WbView::OnUpdatePickShrubbery(CCmdUI *pCmdUI)
 {
     pCmdUI->SetCheck(m_pickShrubbery ? 1 : 0);
+}
+
+void WbView::OnUpdatePickManMade(CCmdUI *pCmdUI)
+{
+    pCmdUI->SetCheck(m_pickManMade ? 1 : 0);
 }
