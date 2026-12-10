@@ -140,3 +140,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??4IRegion3D@@QAEAAU0@ABU0@@Z,0x0001BBCE,20,matched,game/Libraries/Source/WWVegas/WWMath/region.cpp,engine-size,export,deepseek-v4-1-flash
 ??0Xfer@@QAE@XZ,0x00015414,9,matched,game/GameEngine/Source/Common/System/Xfer.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??0AsciiString@@QAE@ABV0@@Z,0x0001E938,18,matched,game/Libraries/Source/WWVegas/WWLib/AsciiStringNative.cpp,engine-size,export,deepseek-v4-1-flash-1017
+??0AsciiString@@QAE@PBD@Z,0x0001E94E,18,matched,game/Libraries/Source/WWVegas/WWLib/AsciiStringNative.cpp,engine-size,export,deepseek-v4-1-flash-1017
