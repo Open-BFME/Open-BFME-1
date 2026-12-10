@@ -144,3 +144,22 @@ of `game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system
 (five rows per trial, one new row at a time, `--profile engine-size --evidence export`).
 That is 210 verified bytes in twelve commits with no source edit. They are left unlanded
 here only because this round's lane is `worldbuilder/wbview3d.cpp` alone.
+
+### Two callees measured, and a second blocker class
+
+* `0x000DB52A` linear-decodes 384 B to a tail `jmp` (not a clean RET+INT3 extent) and
+  has 24 witnessed `E8` call sites; `0x0015A559` decodes 179 B the same way with 6
+  call sites, four of which are exactly the four `OnViewPartialmapsize*` handlers
+  (0x000D5927, 0x000D59E1, 0x000D5A9F, 0x000D5B5D). Neither is an export, so a
+  callee-identity rule would have to rest on witnesses, not on a decodable extent
+  alone.
+* `0x007E1FF8` is `__EH_prolog`: `push -1; push eax; mov eax, fs:[0]; push eax; ...
+  push eax; ret`, 31 B ending RET+INT3 with **7715** call sites. A `try`/`catch` in a
+  member function emits `call __EH_prolog` (REL32, kind 20) plus `__ehhandler$...` and
+  `__except_list` relocations — measured on a scratch TU compiled with this target's
+  `editor-size` profile. So the four handlers that open an SEH frame
+  (`OnEditMapSettings` 0x000DBFFA, `OnEditShadows` 0x000DC066,
+  `OnEditSelectmacrotexture` 0x000D8446, `OnViewShowSoundCircles` 0x000D849E) need a
+  CRT/compiler-helper allowance in addition to callee identity, and that gap will hit
+  every future editor body carrying a try block. A compiler-emitted helper with 7715
+  witnessed callers is the cheapest and safest thing to admit first.
