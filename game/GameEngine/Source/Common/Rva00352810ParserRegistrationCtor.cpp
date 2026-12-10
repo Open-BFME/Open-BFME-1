@@ -15,7 +15,10 @@ class UserParser;
 class DataChunkInput;
 struct DataChunkInfo;
 extern "C" int _bfmeVftVE[];
-extern "C" int g_010E8538[];
+// Address-derived, as an unrecorded datum must be: no ledger identity owns
+// 0x010E8538, and the spelling this unit used to carry (`_g_010E8538`) has no
+// va/rva/dat/addr token for ENCODED_ADDRESS_RE to read.
+extern "C" int g_Va010E8538[];
 extern void bfmeChunkParserVE();
 extern void j_00004877();
 typedef bool (*BfmeParserCallback)(DataChunkInput &, DataChunkInfo *, void *);
@@ -71,7 +74,7 @@ Rva00352810ParserRegistration::Rva00352810ParserRegistration(
 {
     Rva00352810ParserRegistration *self = this;
     self->m_0c = dataContext;
-    self->m_vftable = g_010E8538;
+    self->m_vftable = g_Va010E8538;
     self->m_10 = localList;
 }
 

@@ -93,7 +93,6 @@ dir32,0x010C9538,??_7SupplyTruckIdleState@@6B@,"retail 0x010C9538 is already rec
 dir32,0x010C995C,??_7RootFilter0041E9E0@@6B@,"retail 0x010C995C is already recorded as ?g_target_002C74F0@@3HA; reference that name, not a new one"
 dir32,0x010E7A18,??_7ScriptEngine@@6BSnapshot@@@,"nothing in the ledger owns 0x010E7A18. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010E7A30,??_7ScriptEngine@@6BSubsystemInterface@@@,"nothing in the ledger owns 0x010E7A30. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
-dir32,0x010E8538,_g_010E8538,"nothing in the ledger owns 0x010E8538. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010EA21C,??_7Gen_00378650@@6BSnapshot@@@,"retail 0x010EA21C is already recorded as ??_7Gen_00378650@@6BBfmeBaseQ@@@ (+1 more); reference that name, not a new one"
 dir32,0x010EA230,??_7Gen_00378650@@6BSubsystemInterface@@@,"retail 0x010EA230 is already recorded as ??_7Gen_00378650@@6BBfmeBaseP@@@ (+1 more); reference that name, not a new one"
 dir32,0x010EB560,??_7GameLogic@@6BSnapshot@@@,"retail 0x010EB560 is already recorded as ??_7GameLogic@@6BBfmeBaseVUQ@@@; reference that name, not a new one"
