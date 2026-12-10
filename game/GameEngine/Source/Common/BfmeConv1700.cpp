@@ -29,6 +29,8 @@ public:
 // Nothing defines this name either; its pin is the five-byte ILT ?j_0004599e@@YAXXZ
 // (game/gen_small/thunks_033.cpp, matched gen-thunk, target 0x0075c620).
 #pragma comment(linker, "/alternatename:?findOrCreateIndex@Rva0035D2B0StringRecordTable@@AAEHPAVAsciiString@@@Z=?j_0004599e@@YAXXZ")
+// ?bfmeAdvanceFR@BfmeTableFR@@QAEHHH@Z is pinned at 0x0000A817 (symbols.csv), the 5-byte ILT that game/gen_small/gthunks_010.cpp already defines as ?j_0000a817@@YAXXZ (matched gen-thunk, route 0x0035CDF0 = 85 B ?bfmeMoveXQ@BfmeOwnerXQ@@QAEHHPAX@Z); nothing defines the name. Bind the call there.
+#pragma comment(linker, "/alternatename:?bfmeAdvanceFR@BfmeTableFR@@QAEHHH@Z=?j_0000a817@@YAXXZ")
 
 class BfmeTableFQ
 {
