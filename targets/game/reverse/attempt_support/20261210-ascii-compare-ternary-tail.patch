@@ -1,0 +1,75 @@
+diff --git a/game/Libraries/Source/WWVegas/WWLib/ascii_string.h b/game/Libraries/Source/WWVegas/WWLib/ascii_string.h
+index 99ee408b51..e67713a87c 100644
+--- a/game/Libraries/Source/WWVegas/WWLib/ascii_string.h
++++ b/game/Libraries/Source/WWVegas/WWLib/ascii_string.h
+@@ -98,9 +98,7 @@ public:
+         const char *thisData = m_data ? &m_data->data[0] : (const char *)"";
+         int n = thisLen < thatLen ? thisLen : thatLen;
+         int c = memcmp(thisData, thatData, n);
+-        if (c != 0)
+-            return c;
+-        return thisLen - thatLen;
++        return c ? c : thisLen - thatLen;
+     }
+     int compareNoCase(const AsciiString &s) const { return StringBase<char>::compareNoCase(s); }
+ 
+diff --git a/inputs/reference/shims/asciistring_downloadmanager/ascii_string.h b/inputs/reference/shims/asciistring_downloadmanager/ascii_string.h
+index 56b99a28af..f2811f30b2 100644
+--- a/inputs/reference/shims/asciistring_downloadmanager/ascii_string.h
++++ b/inputs/reference/shims/asciistring_downloadmanager/ascii_string.h
+@@ -94,9 +94,7 @@ public:
+         const char *thisData = self->m_data ? &self->m_data->data[0] : (const char *)"";
+         int n = thisLen < thatLen ? thisLen : thatLen;
+         int c = memcmp(thisData, thatData, n);
+-        if (c != 0)
+-            return c;
+-        return thisLen - thatLen;
++        return c ? c : thisLen - thatLen;
+     }
+     int compareNoCase(const AsciiString &s) const { return ((const StringBase<char>*)this)->compareNoCase(*(const StringBase<char>*)&s); }
+ 
+diff --git a/inputs/reference/shims/campaignmanagerascii/Common/AsciiString.h b/inputs/reference/shims/campaignmanagerascii/Common/AsciiString.h
+index 8de86cb2a3..6388596bb1 100644
+--- a/inputs/reference/shims/campaignmanagerascii/Common/AsciiString.h
++++ b/inputs/reference/shims/campaignmanagerascii/Common/AsciiString.h
+@@ -80,9 +80,7 @@ public:
+         const char *thisData = self->m_data ? &self->m_data->data[0] : (const char *)"";
+         int n = thisLen < thatLen ? thisLen : thatLen;
+         int c = memcmp(thisData, thatData, n);
+-        if (c != 0)
+-            return c;
+-        return thisLen - thatLen;
++        return c ? c : thisLen - thatLen;
+     }
+     int compareNoCase(const AsciiString &s) const { return ((const StringBase<char>*)this)->compareNoCase(*(const StringBase<char>*)&s); }
+ 
+diff --git a/inputs/reference/shims/gameclientxfer/Common/AsciiString.h b/inputs/reference/shims/gameclientxfer/Common/AsciiString.h
+index 7a26cfe1f5..f08827aafd 100644
+--- a/inputs/reference/shims/gameclientxfer/Common/AsciiString.h
++++ b/inputs/reference/shims/gameclientxfer/Common/AsciiString.h
+@@ -96,9 +96,7 @@ public:
+         const char *thisData = self->m_data ? &self->m_data->data[0] : (const char *)"";
+         int n = thisLen < thatLen ? thisLen : thatLen;
+         int c = memcmp(thisData, thatData, n);
+-        if (c != 0)
+-            return c;
+-        return thisLen - thatLen;
++        return c ? c : thisLen - thatLen;
+     }
+     int compareNoCase(const AsciiString &s) const { return ((const StringBase<char>*)this)->compareNoCase(*(const StringBase<char>*)&s); }
+ 
+diff --git a/inputs/reference/shims/stringbaseascii/Common/AsciiString.h b/inputs/reference/shims/stringbaseascii/Common/AsciiString.h
+index 28b432a396..393cd9a7ac 100644
+--- a/inputs/reference/shims/stringbaseascii/Common/AsciiString.h
++++ b/inputs/reference/shims/stringbaseascii/Common/AsciiString.h
+@@ -96,9 +96,7 @@ public:
+         const char *thisData = self->m_data ? &self->m_data->data[0] : (const char *)"";
+         int n = thisLen < thatLen ? thisLen : thatLen;
+         int c = memcmp(thisData, thatData, n);
+-        if (c != 0)
+-            return c;
+-        return thisLen - thatLen;
++        return c ? c : thisLen - thatLen;
+     }
+     int compareNoCase(const AsciiString &s) const { return ((const StringBase<char>*)this)->compareNoCase(*(const StringBase<char>*)&s); }
+ 
