@@ -130,3 +130,46 @@ float. No lever was tried; the bank's own note already lists the ruled-out set.
    (0x00278830, 99 B) first and carry the answer across.
 3. Nothing else. The 16-row printed pool and its four extra rows are otherwise
    spent, and the ledger markers that remain are stubs with no donor body.
+
+## 6. The receiver-mirror family is not a source-shape or a flag problem (measured)
+
+The instruction was to grind the family (0x00278830 99 B, 0x001EBA30 214 B,
+0x0037C310 465 B). Result: the mirror is **invariant**. Every measurement below
+was taken with `tools/probe.py` against the retail body.
+
+Retail's callee-saved pair is not a fixed preference, it is per body:
+
+- 0x00278830: retail `mov esi,ecx` (walk pointer → ESI) and `mov edi,[ecx+0x204]`
+  (successor → EDI); ours is the exact mirror.
+- 0x001EBA30: retail `mov edi,ecx` (`this` → EDI) and `mov esi,eax` (owner →
+  ESI); ours is the exact mirror again. Two bodies, opposite retail choices, and
+  our build inverts both.
+
+Shapes tried on 0x00278830 (all 99/99 B unless noted, all 26 diffs / shape 0.974,
+2 structural): the shipped do/while; `for (; linked; )`; `while (linked)` with the
+`ai = next` copy last (101 B / 74 diffs); `for (;;)` with a bottom test (114 B);
+a combined `if (!next || isKindOf)` guard; a reload through an explicit
+`Object *mobj` local; nested `if`/`else break`; a scoped `const cur` copy; and
+`while (linked != 0)`. Four earlier shapes and four boolean tails from the
+previous wave behave the same. `/Os` is the only thing that moved the pair, and
+it does so by changing the loop rotation: `#pragma optimize("s", on)` around the
+body gives 98 B with the first divergence moving *earlier* to retail +0x26.
+
+Shapes tried on 0x0037C310 (all 467/465 B, 34 diffs, shape 0.994, one structural
+difference): the shipped double accessor call; accessor into a named local;
+`object->m_ai` twice and once with a cast; nested `if`; scoped block;
+function-scope declaration; `!= NULL`, `!= 0`; a `bool` result local; a `bool s45`
+local; swapped comparison; assignment inside the condition (`if ((ai = ...))`,
+both the `&&` and the nested form); and a dead `object = object;` after it. The
+inserted `mov ecx,esi` is byte-invariant, so it is the same allocator tie-break.
+
+0x001EBA30 under `/Os` (whole TU) and under `#pragma optimize("s", on)`: 202/214 B,
+164 diffs, shape 0.767 — the flag is not a lever for this family, it only moves
+the loop/switch layout.
+
+Conclusion to carry forward: do not spend another session on source spellings for
+these three. Either the retail build's allocator ordered callee-saved registers
+differently (the Rich header says the same cl 13.10.3077, so it is not a service
+pack, and no flag we can set reproduces the pair without breaking the layout), or
+the pair follows from a whole-program decision our per-TU build cannot see. A
+landing needs one of those explanations, not another body.
