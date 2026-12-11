@@ -1,4 +1,4 @@
-# Lane A, wave 10 round 3 — the dir32 "already recorded as" rows: five closed, the recipe's exact reach measured, and one unit red at HEAD
+# Lane A, wave 10 round 3 — the dir32 "already recorded as" rows: nine closed, the recipe's exact reach measured, and one unit red at HEAD
 
 Lane A of dispatch wave 10 round 3, model `deepseek-v4-1-flash-1017`, base
 `origin/master` `5b8b3ed8e0`. Queue: `build/dispatch100/wave10/laneA-dir32-recorded.txt`,
@@ -46,7 +46,7 @@ Adding a constructor to the TU renumbers its `$L` funclets; `eh_state_pins.py
 --fix --model <m> --source <file>` repins them (byte-verified, unique) and the
 commit carries the `functions.csv` update.
 
-## 2. Five rows closed (5 commits)
+## 2. Nine rows closed (9 commits)
 
 | row | unit | recorded table |
 | --- | --- | --- |
@@ -55,6 +55,20 @@ commit carries the `functions.csv` update.
 | 0x010A1E00 `??_7?$BezierProjectileBehaviorSecondaryBase@$00@@6B@` | BezierProjectileBehaviorConstructor.cpp | `??_7Rva001EF4F0@@6B@` |
 | 0x010C722C `??_7FoundationAIUpdateIface3@@6B@` | FoundationAIUpdateCtor.cpp | `??_7Rva002B9D50@@6B@` |
 | 0x010AE8E0 `??_7HordeContainEleventhBase@@6B@` | HordeContainConstructor.cpp | `??_7Rva002321A0@@6B@` |
+| 0x010B7C6C `??_7SpecialPowerUpdateInterface@@6B@` | BattlePlanUpdateCtorThunk.cpp | `??_7Rva0026A700@@6B@` |
+| 0x01115588 `??_7ASCB_Iface@@6B@` | AnimationSoundClientBehaviorConstructor.cpp | `??_7Rva00604B30@@6B@` |
+| 0x010C8E30 `??_7Rva010C8E90Base@@6B@` | SupplyTruckAIUpdate_ctor.cpp | `??_7BfmeWorkerInterfaceTail1@@6B@` |
+| 0x010A7348 `??_7BodyModuleInterface@@6B@` | ActiveBody_Constructor.cpp | `??_7BfmeDamageModuleInterface@@6B@` |
+
+The four later rows are the ones whose record text ends "(+1 more)" or
+"(+2 more)". The extra names do **not** make them ambiguous work: the check
+passes when the reference names *any* name the record holds at the address, so
+the first one listed is enough. What decides those rows is §1 — the last four
+are base-owned tables, and only the unit that inlines that base constructor
+emits the symbol (retail's other stores of the same dword are the *derived*
+tables of other classes, a different symbol entirely). `ActiveBody_Constructor`
+needed round 2 §3a's ordering fix: the base wrote `field14` in its
+mem-initialiser list, so the assignment moved after the stamp.
 
 Two things made these five cheap and are the selection rule for the rest of the
 queue:
@@ -108,7 +122,7 @@ either record `??_7GameLogic@@6BSnapshot@@@` as a second legitimate identity for
 
 ## 5. What is left, and what not to retry
 
-The 63 rows still open fall in the families round 2 listed, and this round adds
+The 59 rows still open fall in the families round 2 listed, and this round adds
 only the three measured "cannot reach" verdicts 0x0111EDD0, 0x010A4210 (both
 most-derived primary stores) and the 0x010EB560 ruling above. Specifically
 re-measured this round and still dead:
