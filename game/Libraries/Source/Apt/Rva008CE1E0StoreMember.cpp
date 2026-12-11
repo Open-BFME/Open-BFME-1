@@ -50,9 +50,11 @@ class Rva008CF3C0State {
 public:
     void append(void *owner, void *scope, Rva008CF3C0String *name, Rva008A9B00 *node, int a, int b, int c);
 };
-class BfmeG1211 { public: void bfmeStep1211C(); };
+// 0x008A30C0 is ?rva008A30C0@Rva00899560Pool@@QAEXXZ (62 B, matched in
+// AptValue/AptValueVector.cpp): the GC-root registry drain. The call below
+// spells that body's own name instead of an address-derived stand-in.
 struct Rva008CE1E0Registry { int m_capacity, m_count; };
-struct Rva00899560Pool;
+struct Rva00899560Pool { void rva008A30C0(); };
 // 0x01337810: the Apt GC-root registry vector pointer, defined in
 // game/Libraries/Source/Apt/Apt.cpp. Incomplete here, so the uses below cast.
 extern Rva00899560Pool *g_rva01337810GcRoots;
@@ -100,5 +102,5 @@ void rva008CE1E0StoreMember(Rva008CE1E0State *state, Rva008CE1E0Context *context
     state->m_count -= 3;
     int count = state->m_count;
     if (((Rva008CE1E0Registry *)g_rva01337810GcRoots)->m_count != 0 && count == 0)
-        ((BfmeG1211 *)g_rva01337810GcRoots)->bfmeStep1211C();
+        g_rva01337810GcRoots->rva008A30C0();
 }
