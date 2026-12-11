@@ -83,7 +83,6 @@ dir32,0x01106070,??_7LoadScreen0051BF30@@6B@,"nothing in the ledger owns 0x01106
 dir32,0x01111F04,??_7GenY005E5D90@@6BBfmeA1189@@@,"retail 0x01111F04 is already recorded as ??_7T1Derived_005E9540@@6BT1P2_005E9570@@@ (+1 more); reference that name, not a new one"
 dir32,0x01111F18,??_7GenY005E5D90@@6BPolymorphicVptrBase01073760@@@,"retail 0x01111F18 is already recorded as ??_7MidY005E5D90@@6B@ (+1 more); reference that name, not a new one"
 dir32,0x01111F1C,??_7GenY005E5D90@@6BBaseY005E5D90Primary@@@,"retail 0x01111F1C is already recorded as ??_7GenY005E5D90@@6B@ (+1 more); reference that name, not a new one"
-dir32,0x01115588,??_7ASCB_Iface@@6B@,"retail 0x01115588 is already recorded as ??_7Rva00604B30@@6B@ (+1 more); reference that name, not a new one"
 dir32,0x0111A2B0,??_7ConnectionManager@@6B@,"nothing in the ledger owns 0x0111A2B0. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0111C0AC,??_7MilesAudioManager@@6BSnapshot@@@,"nothing in the ledger owns 0x0111C0AC. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0111C0C0,??_7MilesAudioManager@@6BSubsystemInterface@@@,"nothing in the ledger owns 0x0111C0C0. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"

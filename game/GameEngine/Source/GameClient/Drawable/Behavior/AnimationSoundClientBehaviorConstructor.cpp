@@ -74,9 +74,21 @@ protected:
 // still resolves to the pinned DrawableModule constructor and only the class
 // name the primary table is emitted under changes.
 // retired debt: ??_7AnimationSoundClientBehavior@@6BDrawableModule@@@ -> ??_7AnimationSoundClientBehavior@@6BASCB_MiddleBase@@@ (0x011155A0)
-class ASCB_Iface
+// Address 0x01115588 is one table with one recorded identity:
+// ??_7Rva00604B30@@6B@ (TinyVfptrCtors.cpp rows that class's constructor at
+// 0x00604B30; the record lists a second name for the same address, so either
+// spelling satisfies the check). This view's private table spelled it
+// ??_7ASCB_Iface@@6B@.
+extern "C" void *__identifier("??_7Rva00604B30@@6B@")[];
+
+class __declspec(novtable) ASCB_Iface
 {
 public:
+	ASCB_Iface(void)
+	{
+		*(volatile void **)this = (void *)__identifier("??_7Rva00604B30@@6B@");
+	}
+
 	virtual void ascbIfaceVslot();
 };
 
