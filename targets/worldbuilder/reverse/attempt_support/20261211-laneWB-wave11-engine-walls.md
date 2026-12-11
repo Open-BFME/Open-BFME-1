@@ -14,7 +14,7 @@ only the 104 MFC editor candidates and the one `assertion_candidate` — engine
 exports are in its separate `exports` list and `record` selects from
 `candidates` only, so it answers "no WorldBuilder row matches".
 
-## The complete open set (20 exports: 18 functions, 2 data; 7 code bodies with a provable extent)
+## The complete open set (20 exports: 18 functions, 2 data; 6 code bodies with a provable extent)
 
 Found by following every ILT thunk of the family's exports
 (`targets.py: Target.follow_ilt`) and taking the first end whose last
@@ -56,8 +56,9 @@ Every one of the 253 ledgered rows satisfies it (checked: 253 of 253). The
 0x15435 `Version1`. Each body starts on the previous body's last byte, so every
 member of the chain except the last is unrowable however exactly it is spelled.
 The same packing holds for the three `GameClientRandomVariable` getters
-(0x249D6/0x249DA/0x249DE) and for the two `Get`/`Release` halves of the string
-layer. Direct measurement:
+(0x249D6/0x249DA/0x249DE) and for the string layer's exported `peek`,
+`releaseBuffer` and `getBufferForRead`, which lose on Wall 2's callee as well.
+Direct measurement:
 
     $ python3 tools/worldbuilder.py probe --name '?IsCRC@Xfer@@UBE_NXZ' \
         --rva 0x1542C --size 3 --source game/.../Xfer.cpp --profile engine-size
