@@ -216,3 +216,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??0Region3D@@QAE@ABU0@@Z,0x0001B870,43,matched,worldbuilder/Libraries/Source/Math/MathRegion3D.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??4UnicodeString@@QAEAAV0@PBG@Z,0x0001EB23,18,matched,worldbuilder/Libraries/Source/WWVegas/WWLib/unicode_string.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??YUnicodeString@@QAEAAV0@PBG@Z,0x0001EB39,18,matched,worldbuilder/Libraries/Source/WWVegas/WWLib/unicode_string.cpp,engine-size,export,deepseek-v4-1-flash-1017
+??YUnicodeString@@QAEAAV0@ABV0@@Z,0x0001FD35,18,matched,worldbuilder/Libraries/Source/WWVegas/WWLib/unicode_string.cpp,engine-size,export,deepseek-v4-1-flash-1017
