@@ -1,4 +1,9 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// DIR32 debt this unit used to emit: the four sites at 0x00AAD332, 0x00AB1082,
+// 0x01048438 and 0x01048B39 store the ILT thunk 0x0043B2B9, whose jmp reaches
+// 0x004775F0 (the ledger's ??1?$_Rb_tree@VAsciiString@@...). The unit now spells that
+// destructor under its own name, so the retired placeholder ??1Rva00478100@@QAE@XZ is
+// dead debt: no source under game/ spells it any more.
 // DIR32 debt this unit emits: retail stores the ILT thunk 0x0042A392
 // for the reference ??_F?$vector@UGen00026F35@@V?$allocator@UGen00026F35@@@_STL@@@_STL@@QAEXXZ, so the operand is the thunk and not its body.
 // targets/game/reverse/symbols.csv pins that name at the thunk (see the row note).
