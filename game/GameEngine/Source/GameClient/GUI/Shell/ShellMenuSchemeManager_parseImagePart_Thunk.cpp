@@ -62,7 +62,12 @@ private:
 // and cast. Retired spelling this TU alone emitted:
 // ?g_shellMenuSchemeImageFieldParse@@3QBUFieldParse@@B
 extern const unsigned char g_shellMenuSchemeImageFieldParse[];
-extern const FieldParse g_shellMenuSchemeLineFieldParse[];
+// Retail 0x0110B6A0: the LinePart field-parse table, same story as the ImagePart
+// one above (record spelling ?g_shellMenuSchemeLineFieldParse@@3QBEB; its four
+// entries are StartPosition/EndPosition/Width/Color at +0x00/+0x10/+0x20/+0x30
+// then a terminator). Retired spelling this TU alone emitted:
+// ?g_shellMenuSchemeLineFieldParse@@3QBUFieldParse@@B
+extern const unsigned char g_shellMenuSchemeLineFieldParse[];
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ShellMenuScheme.h
 class ShellMenuSchemeManager
@@ -91,7 +96,7 @@ void __cdecl ShellMenuSchemeManager::parseLinePart(INI *ini, void *instance,
 	void *, const void *)
 {
 	ShellMenuSchemeLine *schemeLine = new ShellMenuSchemeLine;
-	ini->initFromINI(schemeLine, g_shellMenuSchemeLineFieldParse);
+	ini->initFromINI(schemeLine, (const FieldParse *)g_shellMenuSchemeLineFieldParse);
 
 	if (schemeLine != 0)
 	{
