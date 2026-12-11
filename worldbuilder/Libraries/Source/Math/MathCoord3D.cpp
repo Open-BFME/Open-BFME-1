@@ -1,5 +1,6 @@
 // cl: /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common
 #include "coord3d.h"
+#include "icoord.h"
 
 #include <float.h>
 
@@ -10,6 +11,11 @@
 // the body reaches it by address-derived name and claims nothing about its
 // content.
 extern float RvaCFE3B8;
+
+// The integer twin reads the shared dword 0x10FE3B0 instead (retail
+// 0x0001B050, three loads, one per int member); ?RvaCFE3B0@@3HA witnesses it
+// with the same no-claim-about-content contract as its float neighbour.
+extern int RvaCFE3B0;
 
 // The WorldBuilder editor links the engine statically and its Coord3D setters
 // keep the float-literal shape: retail stores the constants with the x87
@@ -109,6 +115,13 @@ Coord3D::Coord3D()
     x = RvaCFE3B8;
     y = RvaCFE3B8;
     z = RvaCFE3B8;
+}
+
+ICoord3D::ICoord3D()
+{
+    x = RvaCFE3B0;
+    y = RvaCFE3B0;
+    z = RvaCFE3B0;
 }
 
 // The editor's normalize (0x00015481, 55 bytes) is the donor's own spelling:
