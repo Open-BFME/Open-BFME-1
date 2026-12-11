@@ -47,6 +47,15 @@ Coord3D &Coord3D::SetMaxVect()
     return *this;
 }
 
+// Retail stores the three zeros in member order (0x000156C9): fldz/fstp to
+// +0, +4 and +8, the forward order SetZero above does not use.
+void Coord3D::zero()
+{
+    x = 0.0f;
+    y = 0.0f;
+    z = 0.0f;
+}
+
 // The two constructors are emitted here as well: the game rows live with the
 // inline emitters that instantiate them (ActionManagerCanDoSpecialPower.cpp and
 // ParticleSystemComputeParticleVelocity.cpp), while the editor's copies are the
