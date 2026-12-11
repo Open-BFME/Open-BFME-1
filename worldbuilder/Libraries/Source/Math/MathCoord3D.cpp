@@ -46,3 +46,14 @@ Coord3D &Coord3D::SetMaxVect()
     x = FLT_MAX;
     return *this;
 }
+
+// The two constructors are emitted here as well: the game rows live with the
+// inline emitters that instantiate them (ActionManagerCanDoSpecialPower.cpp and
+// ParticleSystemComputeParticleVelocity.cpp), while the editor's copies are the
+// same three member copies.
+Coord3D::Coord3D(const Coord3D &that)
+{
+    x = that.x;
+    y = that.y;
+    z = that.z;
+}
