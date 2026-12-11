@@ -10,9 +10,16 @@ public:
  virtual ~Rva007E86B0Base();
  int m_04;
 };
-class Rva008038F0Tail : public Rva007E86B0Base {
+// Retail 0x011296B0, the table this tail owns, is recorded as
+// ??_7Energy@@6B@ (dir32_addresses.csv, one of nine names on that folded
+// address); the private vftable was a second name for it. novtable suppresses
+// the private table and the ctor stores the recorded one exactly where the
+// implicit store went -- ahead of the three field stores retail emits after it.
+// retired debt: ??_7Rva008038F0Tail@@6B@ replaced with ??_7Energy@@6B@
+extern "C" void *__identifier("??_7Energy@@6B@")[];
+class __declspec(novtable) Rva008038F0Tail : public Rva007E86B0Base {
 public:
- Rva008038F0Tail() { m_08 = 0; m_0c = 0; m_04 = 0; }
+ Rva008038F0Tail() { *(volatile void **)this = (void *)__identifier("??_7Energy@@6B@"); m_08 = 0; m_0c = 0; m_04 = 0; }
  int m_08;
  int m_0c;
 };

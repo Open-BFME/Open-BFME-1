@@ -74,7 +74,22 @@ Rva007F8F60VfptrCtor::Rva007F8F60VfptrCtor()
 {
 	m_vftable = g_Va0112B980;
 }
-BFME_VFPTR_CTOR( Rva007F9130VfptrCtor )
+// ??_7Rva007F9130VfptrCtor@@6B@: reference recorded ?g_0112B9C0@@3QBQBXB
+// (data_rows.csv, 16 B, four readonly pointer cells installed by the matched
+// constructors RVA007F9B80/208 and RVA00803820/104). retail 0x0112B9C0 already
+// has that owner, so this class takes the table by name instead of emitting a
+// second one.
+extern "C" void *__identifier("?g_0112B9C0@@3QBQBXB")[];
+class Rva007F9130VfptrCtor
+{
+public:
+	Rva007F9130VfptrCtor();
+	void *m_vftable;
+};
+Rva007F9130VfptrCtor::Rva007F9130VfptrCtor()
+{
+	m_vftable = __identifier("?g_0112B9C0@@3QBQBXB");
+}
 // ??_7Rva008011C0VfptrCtor@@6B@: reference recorded ?g_bfmeVftBVHW@@3PAHA
 extern int g_bfmeVftBVHW[];
 class Rva008011C0VfptrCtor
