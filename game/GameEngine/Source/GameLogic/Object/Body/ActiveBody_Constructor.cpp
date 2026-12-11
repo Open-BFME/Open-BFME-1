@@ -8,7 +8,20 @@
 class Thing;class ModuleData;
 class ObjectModule { public: ObjectModule(Thing*,const ModuleData*);virtual ~ObjectModule();const ModuleData *m_data;Thing *m_object; };
 class BehaviorModuleInterface { public: virtual void facet(); };
-class BodyModuleInterface { public: BodyModuleInterface():field14(1.0f){} virtual void body()=0;float field14; };
+// Address 0x010A7348 is one table with recorded identities;
+// ??_7BfmeDamageModuleInterface@@6B@ is the first the record lists (and the
+// record lists more for the same address, so any of them satisfies the check).
+// This view spelled it ??_7BodyModuleInterface@@6B@. novtable plus an explicit
+// store keeps retail's order: vptr first, then field14.
+extern "C" void *__identifier("??_7BfmeDamageModuleInterface@@6B@")[];
+
+class __declspec(novtable) BodyModuleInterface
+{
+public:
+	BodyModuleInterface() { *(volatile void **)this = (void *)__identifier("??_7BfmeDamageModuleInterface@@6B@"); field14 = 1.0f; }
+	virtual void body() = 0;
+	float field14;
+};
 class __declspec(novtable) BodyModule:public ObjectModule,public BehaviorModuleInterface,public BodyModuleInterface { public:BodyModule(Thing*t,const ModuleData*d):ObjectModule(t,d){} ~BodyModule(); };
 struct CtorTriple00211A50 { float x,y,z;void zero(){x=0.0f;y=0.0f;z=0.0f;} };
 class DamageInfoInput { public:
