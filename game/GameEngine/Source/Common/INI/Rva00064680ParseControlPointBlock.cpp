@@ -57,7 +57,11 @@ extern const FieldParse Rva00064680FieldParseTable[] =
 	{ "EaseOut",	__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"),	0, 0x14 },
 	{ 0, 0, 0, 0 }
 };
-extern const Real Rva00064680NegativeScale;
+// Retail VA 0x01075354 holds the 0.03f the rescale multiplies by (bytes
+// 8f c2 f5 3c). The name is address-derived and shared with the two other TUs
+// that read the same constant, so it is defined once here, next to the table
+// this TU already owns, and rowed in data_rows.csv.
+extern const Real Rva00064680NegativeScale = 0.03f;
 
 // Retail 0x00064020 (31 bytes): the rescale as its own file static; the parser
 // inlines it, but VC7.1 still emits a copy that takes the value in EAX.
