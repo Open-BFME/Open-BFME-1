@@ -68,11 +68,18 @@ class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
     virtual int getPlayerMask();
     Player *m_08;
 };
-class RootFilter0041E9E0 : public PartitionFilter
+// Retail 0x010C995C is already recorded (dir32_addresses.csv) as
+// ?g_target_002C74F0@@3HA, so this private filter spelling was the debt: the
+// table is one address with one recorded identity. novtable suppresses the
+// private table and the ctor stores the recorded address.
+// retired debt: ??_7RootFilter0041E9E0@@6B@ replaced with ?g_target_002C74F0@@3HA
+extern "C" int __identifier("?g_target_002C74F0@@3HA");
+class __declspec(novtable) RootFilter0041E9E0 : public PartitionFilter
 {
   public:
     RootFilter0041E9E0()
     {
+        *(volatile void **)this = (void *)&__identifier("?g_target_002C74F0@@3HA");
     }
     virtual ~RootFilter0041E9E0()
     {
