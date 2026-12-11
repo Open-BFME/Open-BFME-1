@@ -1,6 +1,18 @@
 // cl: -Igame/Libraries/Source/WWVegas/WWMath
 #include "region.h"
 
+// Retail zeroes the six bounds in member order (0x0001B48E): six fldz/fstp
+// pairs to +0 .. +0x14.
+void Region3D::zero()
+{
+    x_min = 0.0f;
+    y_min = 0.0f;
+    z_min = 0.0f;
+    x_max = 0.0f;
+    y_max = 0.0f;
+    z_max = 0.0f;
+}
+
 // The game row for this body lives in taintmanager_impl.cpp, the TU that
 // instantiates the inline copy constructor; the editor's own copy is here.
 Region3D::Region3D(const Region3D &that)
