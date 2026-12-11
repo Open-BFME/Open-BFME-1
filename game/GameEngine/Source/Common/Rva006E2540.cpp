@@ -32,7 +32,12 @@ public:
     virtual void p10(); virtual void p14(); virtual void p18(); virtual void p1c();
     virtual void slot20(Box006E2540 *);
 };
-extern Terrain006E2540 *g_012EF4CC;
+// Retail 0x012EF4CC is owned by TerrainLogic *TheTerrainLogic (data_rows.csv).
+// This TU's vtable-ABI view of it is Terrain006E2540; slot20() is the same
+// call, so the cast at the use is free and the bytes match.
+// Retired spelling this TU alone emitted: ?g_012EF4CC@@3PAVTerrain006E2540@@A
+class TerrainLogic;
+extern TerrainLogic *TheTerrainLogic;
 class Client006E2540 {
 public:
     virtual void p00(); virtual void p04(); virtual void p08(); virtual void p0c();
@@ -287,7 +292,7 @@ void Rva006E2540::update() {
                 }
                 if(fec) {
                     Box006E2540 box;
-                    g_012EF4CC->slot20(&box);
+                    ((Terrain006E2540 *)TheTerrainLogic)->slot20(&box);
                     Coord3D pos;
                     pos.x=(box.lo.x+box.hi.x)*0.5f;
                     pos.y=(box.lo.y+box.hi.y)*0.5f;
