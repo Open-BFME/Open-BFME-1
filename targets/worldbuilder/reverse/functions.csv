@@ -196,3 +196,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??0Matrix4D@@QAE@ABVCoord3D@@@Z,0x0001D5B1,105,matched,worldbuilder/Libraries/Source/Math/MathMatrix4D.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?debugIgnoreLeaks@?$StringBase@D@@QAEXXZ,0x0012B8A0,1,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?debugIgnoreLeaks@?$StringBase@G@@QAEXXZ,0x0012BB50,1,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,deepseek-v4-1-flash-1017
+?clear@?$StringBase@G@@QAEXXZ,0x0012CF80,5,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,deepseek-v4-1-flash-1017
