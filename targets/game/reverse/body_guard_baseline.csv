@@ -44,7 +44,6 @@ dir32,0x0109EE44,??_7Object@@6BSnapshot@@@,"nothing in the ledger owns 0x0109EE4
 dir32,0x0109EE58,??_7Object@@6BThing@@@,"nothing in the ledger owns 0x0109EE58. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010A1DE4,??_7?$BezierProjectileBehaviorSecondaryBase@$01@@6B@,"retail 0x010A1DE4 is already recorded as ??_7?$BfmeBasePB@$00@@6B@ (+7 more); reference that name, not a new one"
 dir32,0x010A1E00,??_7?$BezierProjectileBehaviorSecondaryBase@$00@@6B@,"retail 0x010A1E00 is already recorded as ??_7Rva001EF4F0@@6B@; reference that name, not a new one"
-dir32,0x010A2580,??_7BridgeBehaviorInterface@@6B@,"retail 0x010A2580 is already recorded as ??_7Rva001F1F20@@6B@; reference that name, not a new one"
 dir32,0x010A4210,??_7GateOpenAndCloseBehaviorModuleData@@6B@,"retail 0x010A4210 is already recorded as ??_7GateProxyBehaviorModuleData@@6B@; reference that name, not a new one"
 dir32,0x010A7348,??_7BodyModuleInterface@@6B@,"retail 0x010A7348 is already recorded as ??_7BfmeDamageModuleInterface@@6B@ (+2 more); reference that name, not a new one"
 dir32,0x010A7718,??_7ActiveBody@@6BBodyModuleInterface@@@,"retail 0x010A7718 is already recorded as ??_7Rva0020F8E0Owner@@6B@; reference that name, not a new one"

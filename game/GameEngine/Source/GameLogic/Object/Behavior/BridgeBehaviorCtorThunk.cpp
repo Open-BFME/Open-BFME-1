@@ -89,10 +89,22 @@ private:
 	Int m_updateState;
 };
 
+// Address 0x010A2580 is one table with one recorded identity:
+// ??_7Rva001F1F20@@6B@ (TinyVfptrCtors.cpp rows that class's constructor at
+// 0x001F1F20). This view's private table spelled it
+// ??_7BridgeBehaviorInterface@@6B@, so the base subobject's vptr store names the
+// record instead.
+extern "C" void *__identifier("??_7Rva001F1F20@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BridgeBehavior.h
-class BridgeBehaviorInterface
+class __declspec(novtable) BridgeBehaviorInterface
 {
 public:
+	BridgeBehaviorInterface(void)
+	{
+		*(volatile void **)this = (void *)__identifier("??_7Rva001F1F20@@6B@");
+	}
+
 	virtual void setTower();
 };
 
