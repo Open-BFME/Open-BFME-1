@@ -1,4 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// DIR32 debt this unit emits: retail stores the ILT thunk 0x0041E6F0
+// for the reference ??1Rva0069CEE0@@QAE@XZ, so the operand is the thunk and not its body.
+// targets/game/reverse/symbols.csv pins that name at the thunk (see the row note).
 // stlport
 // RVA 006B0E00: MilesAudioManager::MilesAudioManager (1550 B; RET at +0x60D, INT3 after).
 // RVA 006ACF50: MilesAudioManager::~MilesAudioManager (1256 B), reached from
