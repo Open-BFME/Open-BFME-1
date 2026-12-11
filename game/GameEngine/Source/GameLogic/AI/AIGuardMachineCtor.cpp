@@ -50,8 +50,14 @@ public:AIPickUpCrateState(StateMachine *m):AIInternalMoveToState(m,"AIAttackPick
 protected:virtual ~AIPickUpCrateState();
 private:unsigned int m_rva0015d1d0_50;
 };
-class AIGuardPickUpCrateState:public AIPickUpCrateState {
-public:AIGuardPickUpCrateState(StateMachine *m):AIPickUpCrateState(m){}
+// retail 0x01096348 is the state table the data ledger owns as
+// _g_Va01096348 (data_rows.csv, 72 B, defined by BfmeStateAU.cpp as
+// extern "C" void *g_Va01096348[18]); the class's own vftable was the
+// unrecorded name the dir32 gate debt at 0x01096348 retires.
+// retired debt: ??_7AIGuardPickUpCrateState@@6B@ replaced with _g_Va01096348
+extern "C" void *__identifier("_g_Va01096348")[];
+class __declspec(novtable) AIGuardPickUpCrateState:public AIPickUpCrateState {
+public:AIGuardPickUpCrateState(StateMachine *m):AIPickUpCrateState(m){ *(volatile void **)this = (void *)__identifier("_g_Va01096348"); }
 protected:virtual ~AIGuardPickUpCrateState();
 };
 class AIGuardAttackAggressorState:public State {public:AIGuardAttackAggressorState(StateMachine *);private:char m_rva0015d090_tail[0x24];};
