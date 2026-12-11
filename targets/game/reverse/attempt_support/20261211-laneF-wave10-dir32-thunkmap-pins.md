@@ -156,9 +156,14 @@ row"; drop the second copy, never `dedup_csv`.
   twins, the `0x0134B0E8` two-owner contradiction, `0x012F0898`'s pointer-to-
   member view and the stale `0x012D5298` triplet. Every one is lane A's or lane
   E's recorded wall; nothing there moved this round.
-- **104 of the 134 remaining rows still have no emitter at all**
-  (`locate_source` returns nothing and the site scan finds no site either):
-  they close when the unit that reads the datum is written.
+- **"No emitter" was never true — run `python3 tools/dir32_site.py
+  --from-baseline`.** All 134 remaining rows have a `.text` site holding their
+  base as a dword; what failed is `repair_queue.locate_source`'s ability to *name*
+  the unit (an STL operand, a class four units declare, or a unit that spells only
+  the type). Both earlier notes count those as emitterless: lane A's 54 "needs the
+  C++ unit" rows and lane E's 57. They are not unwritable work; they are rows
+  whose emitter this round could now name. What they still need is a name (see
+  wall 2) or an accepted respell, not a new unit.
 - **Do not trust these locators**: `PlayerListConstructorClean.cpp` for the seven
   `??_7…@@6BSnapshot@@@` rows (spells the names literally, emits none of them —
   a false green) and `game/gen_asm/d_004844f0.asm` for `?d_00551db0` ("no
