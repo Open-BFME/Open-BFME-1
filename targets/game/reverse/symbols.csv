@@ -92361,3 +92361,4 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ??0?$map@VAsciiString@@HU?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@H@_STL@@@3@@_STL@@QAE@XZ,0x0002BC01,ILT slot 35020: retail encodes this thunk at 0x0042BC01 for a matched table's DIR32, and its jmp reaches the body the ledger rows below it
 ??0ConditionTemplate@@QAE@XZ,0x0003ECF7,ILT slot 50634: retail encodes this thunk at 0x0043ECF7 for a matched table's DIR32, and its jmp reaches the body the ledger rows below it
 ??_F?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@QAEXXZ,0x0003EE50,ILT slot 50703: retail encodes this thunk at 0x0043EE50 for a matched table's DIR32, and its jmp reaches the body the ledger rows below it
+??1?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@QAE@XZ,0x00048DD3,ILT slot 58870: retail encodes this thunk at 0x00448DD3 for a matched table's DIR32, and its jmp reaches the body the ledger rows below it

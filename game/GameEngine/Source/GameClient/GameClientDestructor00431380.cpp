@@ -193,6 +193,13 @@ public:
 	UnsignedInt m_rva00431380Field0B4;			// +0xb4
 	AsciiString m_rva00431380String0B8;			// +0xb8
 	char m_unmodelled_0bc[0xe0 - 0xbc];
+	// Retail's destructor destroys this list through the incremental-link thunk at
+	// 0x00448DD3 (body 0x000FD750), so the DIR32 operand is the thunk. The
+	// destructor's decorated spelling, so `repair_queue.py pass-test` can find this
+	// unit: ??1?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@QAE@XZ.
+	// ilt_oracle CONFIRMS it at that slot (p_false 5.9e-4) and symbols.csv pins it
+	// there; the same body also backs the game's Drawable list teardown, whose
+	// gen_small grid row keeps its own name.
 	_STL::list<Drawable *> m_rva00431380List0E0;		// +0xe0
 	_STL::vector<Drawable *> m_rva00431380Vector0E4;	// +0xe4
 	DrawableTOCList m_drawableTOC;				// +0xf0
