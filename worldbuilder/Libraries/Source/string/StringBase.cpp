@@ -48,6 +48,12 @@ void StringBase<char>::set(const char *str)
     set(str, str ? (int)strlen(str) : 0);
 }
 
+template <>
+void StringBase<wchar_t>::set(const wchar_t *str)
+{
+    set(str, str ? (int)wcslen(str) : 0);
+}
+
 template void StringBase<char>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::clear();
