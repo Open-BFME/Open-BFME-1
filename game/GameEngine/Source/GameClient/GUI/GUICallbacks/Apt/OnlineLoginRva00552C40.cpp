@@ -7,6 +7,11 @@
 // ZH WOLLoginMenu login branch as BFME ships it, the same request build as the
 // matched neighbour OnlineLoginSubmit00551620.cpp (declarations copied from it),
 // ending in one GSMessageBoxOk whose message label is picked by the ZH chain.
+// DIR32 debt this unit used to emit: the callback it stores at 0x00552C78 is the
+// matched 21-byte Rva00551DB0 body (ledger ?Rva00551DB0@@YAXXZ, source
+// OnlineLoginSubmit00551620.cpp), so the reference is ?Rva00551DB0@@YAXXZ. The
+// withdrawn dump name ?d_00551db0@@YAXXZ no longer appears in this unit or anywhere
+// under game/; its body_guard_baseline.csv dir32 line for 0x00951DB0 is stale debt.
 #include "ascii_string.h"
 #include <wchar.h>
 #include <string.h>
