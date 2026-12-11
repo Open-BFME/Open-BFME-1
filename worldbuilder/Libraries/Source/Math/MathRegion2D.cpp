@@ -7,6 +7,19 @@
 Debug &operator<<(Debug &debug, const Coord2D &coord);
 Debug &operator<<(Debug &debug, const ICoord2DBase &coord);
 
+// The editor default-constructs a Coord2D from a shared .rdata dword rather
+// than from an immediate zero: retail 0x00015E3E loads 0x10FE3B8 once per
+// member. The dword is witnessed in targets/worldbuilder/reverse/data.csv and
+// holds no zero in this image, so the body reaches it by address-derived name
+// and claims nothing about its content.
+extern float RvaCFE3B8;
+
+Coord2D::Coord2D()
+{
+    x = RvaCFE3B8;
+    y = RvaCFE3B8;
+}
+
 // The editor prints a Region2D's two halves through the Coord2D streamer
 // instead of inlining the four coordinates the way the game build does, so
 // its body is 47 bytes rather than the game row's 142. The cast spelling is
