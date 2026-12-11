@@ -5233,3 +5233,75 @@ a conversion.
 
 Evidence: `targets/game/reverse/re_attempts.log` entry for 0x009C6C20;
 family map in `targets/game/reverse/attempt_support/wave9-laneG-lift-queue-saturation.md`.
+
+## A `// cl:` flag overrides the base `/O2`, and `/Os` is not the spilling lever (2026-12-11)
+
+Mismatch: every remaining integer `__emit` lift is "retail spills more than we
+do" -- 0x0021FDC0 (2 B), 0x00357FC0 (6 B), 0x00204B50 (frame 12 B larger),
+0x00293990 (loop cursor not spilled). A per-TU `/Os` is the obvious explanation.
+
+Mechanism: `tools/build.py` emits `-O2 -GR- -EHsc-` and then appends the source's
+`// cl:` flags (`source_extra_flags`), so a directive's `/Os` is the *last* `/O`
+on the command line and wins. Two `// cl:` lines in one file are refused.
+
+Measured on 0x00293990 `FlammableUpdate::tryToIgnite` (961 B, probe.py, same
+source, only the directive changed):
+
+- `/O2` (base): 950/961, shape 0.978, 7 structural, first diff +0x1d4;
+- `/Os`: 755/961, shape 0.578, 49 structural, and the prologue itself becomes
+  `mov eax,0 / call ... / sub esp,0xa8` where retail is
+  `push ebp / mov ebp,esp / and esp,-8 / push -1 / ...`.
+
+So retail's bodies are not `/Os`-built, and the extra spilling this queue keeps
+meeting has another cause. Do not re-run this lever.
+
+Evidence: `targets/game/reverse/re_attempts.log` entry for 0x00293990;
+`targets/game/reverse/attempt_support/wave10r2-laneB-integer-residue.md`.
+
+## A lift's extent can swallow a jump table: check that the bytes after `ret` decode as code (2026-12-11)
+
+Mismatch: 0x001043B0 `?writeDict@DataChunkOutput` (lift row, 572 B) recompiled to
+572 bytes with 13 differing bytes and **five structural differences**, all after
++0x228.
+
+What the tail really is: retail's body ends on
+`mov fs:[0],ecx / pop ebx / add esp,0x1c / ret 4` at +0x21a..+0x227, and the next
+twenty bytes at 0x001045D8 are five RVAs -- 0x005044F9, 0x00504525, 0x00504549,
+0x0050456D, 0x0050458D. `dis_retail.py` decodes them as
+`stc / inc esp / push eax / add byte ptr [0x49005045],ah`, and `probe.py` counts
+the difference as structural.
+
+Effect: measuring the same bank with `--size 552` leaves the same 13 bytes and
+drops the five structural differences to zero. A lift byte-matches whatever
+extent it claims (`lift_lane.py`'s own note), so an extent that runs past the
+`ret` will always look like a body defect.
+
+Check: after the last `ret` in a lift row, decode the remaining bytes and look
+for 4-byte little-endian values that land inside `.text`. If they do, the extent
+is too long and the row needs a size correction before any body work.
+
+Source: `targets/game/reverse/attempt_support/wave10r2-laneB-integer-residue.md`.
+
+## `probe.py` measures the symbol the *bank* defines, not the name the row carries (2026-12-11)
+
+Mismatch: rows that "have 11 verdicts" but read `NOT IN OBJECT` under their own
+name, or measure beautifully under another one.
+
+Measured across the 39 integer lift banks this round: **15 cannot be measured as
+banked.** Three do not compile standalone (0x004A2500, 0x00440B40 -- hunks that
+read ControlBar/InGameUI members -- and 0x003F2F60, whose
+`#include "../../Common/BfmeOneHundredSixtyEight.cpp"` only resolves from
+`game/GameEngine/Source/GameLogic/Pathfinder/`). Twelve compile and define no
+symbol by the row's name; two of those carry a different identity outright
+(0x000E0640 defines `?Rva000E0640@PlayerList@@QAEPAVTeam@@VAsciiString@@H@Z`,
+0x00204B50 defines `?update@ReplenishUnitsBehavior@@...` where the row claims
+`??1`).
+
+Rule: before quoting a residue for a banked lift, run
+`python3 tools/probe.py <attempt> <row name> <rva>`. `NOT IN OBJECT` is not a
+failure of your command -- the tool then prints the `nearest` list of symbols the
+TU does define, and one of those is what you must measure. A verdict on a
+fragment is not a verdict on the function, and the queue does not distinguish
+them.
+
+Source: `targets/game/reverse/attempt_support/wave10r2-laneB-integer-residue.md`.
