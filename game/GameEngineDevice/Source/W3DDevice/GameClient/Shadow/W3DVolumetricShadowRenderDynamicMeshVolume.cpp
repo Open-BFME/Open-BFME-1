@@ -211,7 +211,12 @@ class ShadowDebug007BC270 { public:
  virtual void slot68();
  virtual ShadowLog007BC270* stream(int,int);
 };
-extern ShadowDebug007BC270* debug01336E5C;
+// Retail 0x01336E5C is the debug-manager pointer cell; the dir32 record already
+// holds the address spelling below, so reference the slot by address and cast.
+// Retired spelling this TU alone emitted: ?debug01336E5C@@3PAVShadowDebug007BC270@@A
+class VDispatch;
+extern VDispatch *g_Va01336E5C;
+static inline ShadowDebug007BC270 *debugAt() { return (ShadowDebug007BC270 *)g_Va01336E5C; }
 bool _bfme_debugReportingEnabled();
 void _bfme_debugRecordCallsite(int);
 class RenderObjClass { public:
@@ -258,16 +263,16 @@ void W3DVolumetricShadow::RenderDynamicMeshVolume(int meshIndex,int lightIndex,c
  if(numVerts>SHADOW_VERTEX_SIZE) {
   if(_bfme_debugReportingEnabled()) {
    _bfme_debugRecordCallsite(1);
-   debug01336E5C->begin();
-   debug01336E5C->stream(0,0)->text("Shadow geometry for ")->text(m_robj->Get_Name())->text(" has too many vertices (")->number(numVerts)->text(" with a limit of ")->number(SHADOW_VERTEX_SIZE)->text("). Either reduce the geometric complexity or have engineering increase SHADOW_VERTEX_SIZE. Unless this is fixed the given object will not have a volumetric shadow. [mh]")->end(2);
+   debugAt()->begin();
+   debugAt()->stream(0,0)->text("Shadow geometry for ")->text(m_robj->Get_Name())->text(" has too many vertices (")->number(numVerts)->text(" with a limit of ")->number(SHADOW_VERTEX_SIZE)->text("). Either reduce the geometric complexity or have engineering increase SHADOW_VERTEX_SIZE. Unless this is fixed the given object will not have a volumetric shadow. [mh]")->end(2);
   }
   return;
  }
  if(numIndex>SHADOW_INDEX_SIZE) {
   if(_bfme_debugReportingEnabled()) {
    _bfme_debugRecordCallsite(1);
-   debug01336E5C->begin();
-   debug01336E5C->stream(0,0)->text("Shadow geometry for ")->text(m_robj->Get_Name())->text(" has too many indices (")->number(numIndex)->text(" with a limit of ")->number(SHADOW_INDEX_SIZE)->text("). Either reduce the geometric complexity or have engineering increase SHADOW_INDEX_SIZE. Unless this is fixed the given object will not have a volumetric shadow. [mh]")->end(2);
+   debugAt()->begin();
+   debugAt()->stream(0,0)->text("Shadow geometry for ")->text(m_robj->Get_Name())->text(" has too many indices (")->number(numIndex)->text(" with a limit of ")->number(SHADOW_INDEX_SIZE)->text("). Either reduce the geometric complexity or have engineering increase SHADOW_INDEX_SIZE. Unless this is fixed the given object will not have a volumetric shadow. [mh]")->end(2);
   }
   return;
  }
