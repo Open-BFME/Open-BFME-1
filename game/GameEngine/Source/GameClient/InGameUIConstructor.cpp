@@ -1,4 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System
+// DIR32 debt this unit emits: retail stores the ILT thunk 0x004376AA
+// for the reference ??1Message0043DBA0@@QAE@XZ, so the operand is the thunk and not its body.
+// targets/game/reverse/symbols.csv pins that name at the thunk (see the row note).
 // stlport
 // This TU has BFME's complete 0x13ac layout. InGameUI.cpp retains the ZH
 // readable body and flags; editing its layout would affect 43 unrelated rows.
