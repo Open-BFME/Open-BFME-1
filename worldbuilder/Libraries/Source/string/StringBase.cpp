@@ -45,3 +45,4 @@ template void StringBase<wchar_t>::clear();
 template void StringBase<char>::concat(char);
 template void StringBase<wchar_t>::concat(wchar_t);
 template void StringBase<char>::set(char);
+template void StringBase<wchar_t>::set(wchar_t);
