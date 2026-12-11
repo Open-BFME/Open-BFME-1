@@ -1,0 +1,31 @@
+// cl: /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib
+#include "matrix4d.h"
+
+// The WorldBuilder editor links the engine statically and its Matrix4D bodies
+// keep the float-literal shape: retail stores the identity entries through the
+// x87 immediates fld1/fldz followed by fstp into each of the sixteen slots
+// (0x00019884 is `fld1 / fstp [eax] ... fstp [eax+0x3c]`, 82 bytes). The
+// BFME 1 game target's Matrix4DSetNative.cpp writes the same two values
+// through integer aliases and matches its own image only, so the editor
+// implementation lives here instead of changing the game's source.
+
+Matrix4D &Matrix4D::SetIdentity()
+{
+    values[0] = 1.0f;
+    values[1] = 0.0f;
+    values[2] = 0.0f;
+    values[3] = 0.0f;
+    values[4] = 0.0f;
+    values[5] = 1.0f;
+    values[6] = 0.0f;
+    values[7] = 0.0f;
+    values[8] = 0.0f;
+    values[9] = 0.0f;
+    values[10] = 1.0f;
+    values[11] = 0.0f;
+    values[12] = 0.0f;
+    values[13] = 0.0f;
+    values[14] = 0.0f;
+    values[15] = 1.0f;
+    return *this;
+}
