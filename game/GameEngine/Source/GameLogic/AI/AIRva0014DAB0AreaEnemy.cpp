@@ -178,10 +178,24 @@ public:
 	PartitionFilter *m_next;
 };
 
-class PartitionFilter01095734 : public PartitionFilter
+// The two private filter views below emitted unrecorded vftables: retail
+// 0x01095734 is the table the record owns as ??_7Rva0014A580FunctorValueWrapper@@6B@
+// and 0x010956C4 is the 12-byte three-slot table data_rows.csv owns as
+// ?g_010956C4@@3PAPBXA (dtor, allow, third slot this view does not declare).
+// novtable suppresses the private tables; the inline ctors store the recorded
+// ones, so every body keeps its bytes.
+// retired debt: ??_7PartitionFilter01095734@@6B@ replaced with ??_7Rva0014A580FunctorValueWrapper@@6B@
+// retired debt: ??_7PartitionFilter010956C4@@6B@ replaced with ?g_010956C4@@3PAPBXA
+extern "C" void *__identifier("??_7Rva0014A580FunctorValueWrapper@@6B@")[];
+extern "C" void *__identifier("?g_010956C4@@3PAPBXA")[];
+class __declspec(novtable) PartitionFilter01095734 : public PartitionFilter
 {
 public:
-	PartitionFilter01095734(const Object *obj) : m_obj(obj) {}
+	PartitionFilter01095734(const Object *obj)
+	{
+		*(volatile void **)this = (void *)__identifier("??_7Rva0014A580FunctorValueWrapper@@6B@");
+		m_obj = obj;
+	}
 	virtual ~PartitionFilter01095734() {}
 	virtual Bool allow(Object *);
 	const Object *m_obj;
@@ -236,11 +250,16 @@ public:
 	ObjectStatusMask0014DAB0 m_mustClear;
 };
 
-class PartitionFilter010956C4 : public PartitionFilter
+class __declspec(novtable) PartitionFilter010956C4 : public PartitionFilter
 {
 public:
 	PartitionFilter010956C4(Int kind, const Object *obj, Int source)
-		: m_obj(obj), m_kind(kind), m_source(source) {}
+	{
+		*(volatile void **)this = (void *)__identifier("?g_010956C4@@3PAPBXA");
+		m_obj = obj;
+		m_kind = kind;
+		m_source = source;
+	}
 	virtual ~PartitionFilter010956C4() {}
 	virtual Bool allow(Object *);
 	const Object *m_obj;
