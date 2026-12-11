@@ -656,4 +656,25 @@ BFME_OFFSET_TAIL_THUNK( Rva00943970, Gen009435A0, 4 )
 BFME_OFFSET_TAIL_THUNK( Rva0094F960, Gen00960050, 224 )
 BFME_OFFSET_TAIL_THUNK( Rva0094F970, Gen0095FEF0, 224 )
 BFME_OFFSET_TAIL_THUNK( Rva00955880, Gen00975020, 232 )
-BFME_OFFSET_TAIL_THUNK( Rva009ED2F0, Gen00887940, 8 )
+// 0x009ED2F0 is SList<TagBlockIndex>::Node's destructor: a node is
+// { Next, Prev, Data } (LISTNODE.H), so Data is the AsciiString at +8 the body
+// releases, and its caller is SList<TagBlockIndex>::Remove_All.
+class TagBlockIndex {};
+template <class T>
+class SList
+{
+public:
+	class Node
+	{
+	public:
+		~Node();
+		void *m_next;
+		void *m_prev;
+	};
+};
+template <class T>
+SList<T>::Node::~Node()
+{
+	( (Gen00887940 *)( (char *)this + 8 ) )->handle();
+}
+template class SList<TagBlockIndex>;
