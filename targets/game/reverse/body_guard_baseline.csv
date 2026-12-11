@@ -95,7 +95,6 @@ dir32,0x0111C0C0,??_7MilesAudioManager@@6BSubsystemInterface@@@,"nothing in the 
 dir32,0x0111EDD0,??_7Gen006EF850@@6B@,"retail 0x0111EDD0 is already recorded as ??_7W3DDisplay@@6B@; reference that name, not a new one"
 dir32,0x011217A0,??_7Rva00745B10Owner@@6BView@@@,"retail 0x011217A0 is already recorded as ??_7Rva00745B10Owner@@6BRva0045C1B0Base@@@; reference that name, not a new one"
 dir32,0x01121AE8,??_7GDIFileStream@@6B@,"retail 0x01121AE8 is already recorded as ??_7Gen_00749740@@6B@; reference that name, not a new one"
-dir32,0x011229A0,??_7LaserDrawInterface@@6B@,"retail 0x011229A0 is already recorded as ??_7Rva00756C70@@6B@; reference that name, not a new one"
 dir32,0x01126CCC,??_7Rva00789900Init@@6B@,"retail 0x01126CCC is already recorded as ?g_Rva00789900Table@@3PAPAXA; reference that name, not a new one"
 dir32,0x01126D84,??_7Rva0078CFB0SentenceHolderBase@@6B@,"retail 0x01126D84 is already recorded as ??_7Gen0078D1C0Base@@6B@ (+1 more); reference that name, not a new one"
 dir32,0x01126DA0,??_7Rva0078CFB0SentenceHolder@@6B@,"retail 0x01126DA0 is already recorded as ??_7Gen0078D1C0@@6B@ (+1 more); reference that name, not a new one"

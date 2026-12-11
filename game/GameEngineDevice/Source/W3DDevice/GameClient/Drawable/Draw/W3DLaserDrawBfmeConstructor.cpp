@@ -179,9 +179,19 @@ public:
 	virtual void doDrawModule(const Matrix3D *transform) = 0;
 };
 
-class LaserDrawInterface
+// Address 0x011229A0 is one table with one recorded identity: ??_7Rva00756C70@@6B@
+// (TinyVfptrCtors.cpp holds its constructor). This view's private table spelled it
+// ??_7LaserDrawInterface@@6B@, so the base subobject's vptr store names the record.
+extern "C" void *__identifier("??_7Rva00756C70@@6B@")[];
+
+class __declspec(novtable) LaserDrawInterface
 {
 public:
+	LaserDrawInterface(void)
+	{
+		*(volatile void **)this = (void *)__identifier("??_7Rva00756C70@@6B@");
+	}
+
 	virtual void bfmeLaserDrawInterfaceSlot(void);
 };
 
