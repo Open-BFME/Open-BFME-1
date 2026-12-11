@@ -401,7 +401,20 @@ BFME_OFFSET_TAIL_THUNK( Rva000C93C0, Gen000C7DA0, 48 )
 BFME_OFFSET_TAIL_THUNK( Rva000C93D0, Gen000C7DC0, 48 )
 BFME_OFFSET_TAIL_THUNK_ILT( Rva000CFF30, j_00031f8e, 140 )
 BFME_OFFSET_TAIL_THUNK( Rva000DD430, Gen000DD310, 4 )
-BFME_OFFSET_TAIL_THUNK( Rva000E49E0, Gen00887940, 8 )
+// 0x000E49E0 is ?Rva000E5450Record's destructor, not an address-derived
+// stand-in: the record's AsciiString sits at +8 (Rva000E5450VectorErase.cpp
+// declares {word0, word4, AsciiString name}), and the retail body is
+// `add ecx,8 / jmp releaseBuffer`. Its one caller is that vector's erase.
+class Rva000E5450Record
+{
+public:
+	~Rva000E5450Record();
+	char m_lead[ 8 ];
+};
+Rva000E5450Record::~Rva000E5450Record()
+{
+	( (Gen00887940 *)( (char *)this + 8 ) )->handle();
+}
 BFME_OFFSET_TAIL_THUNK( Rva000ED410, Gen00887C90, 624 )
 BFME_OFFSET_TAIL_THUNK( Rva000ED570, Gen00887940, 8 )
 BFME_OFFSET_TAIL_THUNK( Rva000FD010, Gen00887940, 28 )

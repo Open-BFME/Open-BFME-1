@@ -4,8 +4,9 @@
 #include <vector>
 
 #include "ascii_string.h"
-// ??1Rva000E5450Record@@QAE@XZ is pinned at 0x000E49E0 (symbols.csv), which game/GameEngine/Source/Common/MemberOffsetTailThunks.cpp already defines as the matched 8-byte body ?invoke@Rva000E49E0@@QAEXXZ (retail 0x000E49E0, 8 B); nothing defines this spelling of the name. Bind the call to the body the pin names.
-#pragma comment(linker, "/alternatename:??1Rva000E5450Record@@QAE@XZ=?invoke@Rva000E49E0@@QAEXXZ")
+// The destructor is defined in MemberOffsetTailThunks.cpp under this exact
+// name (retail 0x000E49E0: `add ecx,8 / jmp releaseBuffer`), so the erase
+// binds to it directly. The record's AsciiString is the member at +8.
 
 
 struct Rva000E5450Record
