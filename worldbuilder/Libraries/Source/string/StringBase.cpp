@@ -42,3 +42,4 @@ bool StringBase<T>::isNotNone() const
 template void StringBase<char>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::clear();
+template void StringBase<char>::concat(char);
