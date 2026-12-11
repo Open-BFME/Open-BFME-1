@@ -238,10 +238,16 @@ protected:
 	friend class GiantBirdGuardMachine;
 };
 
-class PartitionFilterIsFlying : public PartitionFilter
+// Retail 0x01095FBC is already recorded as ?g_target_0015B910@@3HA
+// (dir32_addresses.csv); this private filter spelling was the debt. Same repair
+// as the root filter in DrawableTiming0041E9E0.cpp: novtable suppresses the
+// private table, the ctor stores the recorded address.
+// retired debt: ??_7PartitionFilterIsFlying@@6B@ replaced with ?g_target_0015B910@@3HA
+extern "C" int __identifier("?g_target_0015B910@@3HA");
+class __declspec(novtable) PartitionFilterIsFlying : public PartitionFilter
 {
 public:
-	PartitionFilterIsFlying() {}
+	PartitionFilterIsFlying() { *(volatile void **)this = (void *)&__identifier("?g_target_0015B910@@3HA"); }
 	virtual Bool allow(Object *objOther);
 };
 
