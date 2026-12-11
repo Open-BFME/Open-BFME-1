@@ -58,3 +58,28 @@ Matrix4D &Matrix4D::Set(const Coord3D &translation)
     values[11] = translation.z;
     return *this;
 }
+
+// Retail 0x0001D4BB tests the flag first (`cmp byte [esp+4], 0`), keeps the
+// this pointer, and expands the identity inline only on the true branch, so
+// the false case leaves the sixteen slots untouched.
+Matrix4D::Matrix4D(bool identity)
+{
+    if (identity) {
+        values[0] = 1.0f;
+        values[1] = 0.0f;
+        values[2] = 0.0f;
+        values[3] = 0.0f;
+        values[4] = 0.0f;
+        values[5] = 1.0f;
+        values[6] = 0.0f;
+        values[7] = 0.0f;
+        values[8] = 0.0f;
+        values[9] = 0.0f;
+        values[10] = 1.0f;
+        values[11] = 0.0f;
+        values[12] = 0.0f;
+        values[13] = 0.0f;
+        values[14] = 0.0f;
+        values[15] = 1.0f;
+    }
+}

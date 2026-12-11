@@ -192,3 +192,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?SetMaxVect@Coord2D@@QAEAAV1@XZ,0x00017538,14,matched,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?SetIdentity@Matrix4D@@QAEAAV1@XZ,0x00019884,82,matched,worldbuilder/Libraries/Source/Math/MathMatrix4D.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?Set@Matrix4D@@QAEAAV1@ABVCoord3D@@@Z,0x0001996C,105,matched,worldbuilder/Libraries/Source/Math/MathMatrix4D.cpp,engine-size,export,deepseek-v4-1-flash-1017
+??0Matrix4D@@QAE@_N@Z,0x0001D4BB,91,matched,worldbuilder/Libraries/Source/Math/MathMatrix4D.cpp,engine-size,export,deepseek-v4-1-flash-1017
