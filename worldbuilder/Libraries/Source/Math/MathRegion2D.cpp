@@ -13,11 +13,21 @@ Debug &operator<<(Debug &debug, const ICoord2DBase &coord);
 // holds no zero in this image, so the body reaches it by address-derived name
 // and claims nothing about its content.
 extern float RvaCFE3B8;
+extern int RvaCFE3B0;
 
 Coord2D::Coord2D()
 {
     x = RvaCFE3B8;
     y = RvaCFE3B8;
+}
+
+// The integer twin takes its dword from 0x10FE3B0 (0x0001AA54, four bytes
+// each), the address 473 HIGHLOW sites address; it is witnessed by the data
+// row ?RvaCFE3B0@@3HA for the same reason as the float one above.
+ICoord2D::ICoord2D()
+{
+    x = RvaCFE3B0;
+    y = RvaCFE3B0;
 }
 
 // The editor prints a Region2D's two halves through the Coord2D streamer
