@@ -113,10 +113,22 @@ public:
 		: TransportContain(thing, moduleData) {}
 };
 
+// Address 0x010AE8E0 is one table with one recorded identity:
+// ??_7Rva002321A0@@6B@ (TinyVfptrCtors.cpp rows that class's constructor at
+// 0x002321A0). This view's private table spelled it
+// ??_7HordeContainEleventhBase@@6B@, so the interface subobject's vptr store
+// names the record instead.
+extern "C" void *__identifier("??_7Rva002321A0@@6B@")[];
+
 // This interface costs a vptr write but introduces no unwind state.
-class HordeContainEleventhBase
+class __declspec(novtable) HordeContainEleventhBase
 {
 public:
+	HordeContainEleventhBase(void)
+	{
+		*(volatile void **)this = (void *)__identifier("??_7Rva002321A0@@6B@");
+	}
+
 	virtual void slot();
 };
 

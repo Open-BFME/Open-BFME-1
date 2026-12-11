@@ -52,7 +52,6 @@ dir32,0x010A8E18,??_7PorcupineFormationBodyModule@@6B@,"retail 0x010A8E18 is alr
 dir32,0x010AA378,??_7CrateCollideModuleData@@6B@,"??_7CrateCollideModuleData@@6B@ is a function the ledger places elsewhere, not at 0x010AA378"
 dir32,0x010AC338,??_7OpenContainModuleData@@6B@,"nothing in the ledger owns 0x010AC338. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010ADE98,??_7GarrisonContainModuleData@@6B@,"nothing in the ledger owns 0x010ADE98. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
-dir32,0x010AE8E0,??_7HordeContainEleventhBase@@6B@,"retail 0x010AE8E0 is already recorded as ??_7Rva002321A0@@6B@; reference that name, not a new one"
 dir32,0x010B7C6C,??_7SpecialPowerUpdateInterface@@6B@,"retail 0x010B7C6C is already recorded as ??_7Rva0026A700@@6B@ (+1 more); reference that name, not a new one"
 dir32,0x010BAD08,??_7AttributeModifierAuraUpdate@@6B@,"retail 0x010BAD08 is already recorded as ??_7AttributeModifierAuraUpdate@@6BAttributeModifierAuraUpdateInterface@@@; reference that name, not a new one"
 dir32,0x010BAFA0,??_7AttributeModifierAuraUpdate@@6BPB_Iface2@@@,"nothing in the ledger owns 0x010BAFA0. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
