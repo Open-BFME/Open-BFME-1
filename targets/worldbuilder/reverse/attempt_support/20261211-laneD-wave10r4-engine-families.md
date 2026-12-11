@@ -35,8 +35,8 @@ highest immediate branch target seen, and only accept a candidate end at a
 `ret`/`jmp` when that end is **at or past** every recorded target; then
 require 0xCC at the end. Round 3's warning about rejecting an extent that
 contains an *earlier* ret/jmp is the same rule from the other side, and it is
-why 130 open family exports measure 125 extent-ok under the corrected sweep
-instead of 65 under the naive one. `target_verify._extent` itself never
+why 133 open family exports measure 128 extent-ok under the corrected sweep
+instead of 66 under the naive one. `target_verify._extent` itself never
 rejects an inner RET - it only decodes the object's own bytes - so the naive
 sweep, not the verifier, was the bottleneck.
 
@@ -141,11 +141,12 @@ editor side. Do not respend it: 29 `coord2d.cpp`, 32 `coord3d.cpp`, 18
    `<Class>@@` for `Coord2D Coord3D ICoord2D ICoord3D Coord2DBase Coord3DBase
    ICoord2DBase ICoord3DBase Region2D Region3D IRegion2D IRegion3D RealRange
    RGBColor RGBAColorReal RGBAColorInt RGBColorKeyframe`, minus the names
-   already in `targets/worldbuilder/reverse/functions.csv`. That is 130 open
-   exports over 208 family exports; a `@Class@`-style regex misses every
+   already in `targets/worldbuilder/reverse/functions.csv`. That is 133 open
+   exports over 208 family exports at the round's start (129 open, 124
+   extent-ok, now that four have landed); a `@Class@`-style regex misses every
    constructor and assignment operator (`??0Class@@`, `??4Class@@`), which
    alone hides 5 of the 9 pool rows.
-2. extent: the corrected sweep above. 125 of the 130 pass.
+2. extent: the corrected sweep above. 128 of the 133 pass.
 3. triage by callee: the assert preamble (0x0012E0E0) for 58, the shared zero
    pool for 9, unexported callees for 2, sub-object members for 2, and the
    twelve `??8Xfer@@UAEAAV0@AAU<T>@@@Z` rows for another lane.
