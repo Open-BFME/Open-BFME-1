@@ -49,16 +49,28 @@ class FunctorWrapperHead
 {
 public:
 	FunctorWrapperHead() : m_refCount(0) {}
+	// The recorded-vtable form: retail zeroes the counter first, then stores the
+	// vptr, then copies the binding (FunctorBindSingleWrapperCtors.cpp measures
+	// the same order on the 33-byte out-of-line twin). A body statement in the
+	// derived ctor would land after the member copy instead.
+	FunctorWrapperHead(void *vtable) : m_refCount(0) { *(volatile void **)this = vtable; }
 	virtual ~FunctorWrapperHead();
 
 	int m_refCount;
 };
 
-// Vtable 0x011060C0: the wrapper both registrations below allocate.
-class FunctorWrapper011060C0 : public FunctorWrapperHead
+// Vtable 0x011060C0: the wrapper both registrations below allocate. The record
+// already owns that address as ??_7Rva0051BDE0FunctorSingleWrapper@@6B@, so the
+// private spelling here was the debt: novtable suppresses it and the ctor stores
+// the recorded table.
+// retired debt: ??_7FunctorWrapper011060C0@@6B@ replaced with ??_7Rva0051BDE0FunctorSingleWrapper@@6B@
+extern "C" void *__identifier("??_7Rva0051BDE0FunctorSingleWrapper@@6B@")[];
+class __declspec(novtable) FunctorWrapper011060C0 : public FunctorWrapperHead
 {
 public:
-	FunctorWrapper011060C0(const FunctorBindingSingle &binding) : m_binding(binding) {}
+	FunctorWrapper011060C0(const FunctorBindingSingle &binding)
+		: FunctorWrapperHead((void *)__identifier("??_7Rva0051BDE0FunctorSingleWrapper@@6B@")),
+		  m_binding(binding) {}
 
 	FunctorBindingSingle m_binding;
 };
