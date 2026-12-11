@@ -1,0 +1,15 @@
+// cl: -Igame/Libraries/Source/WWVegas/WWLib
+// The WorldBuilder target keeps the engine's assertion paths, so this TU
+// compiles the engine-profile copy of the UnicodeString ctors and assignments
+// without the game TU's /MD /EHsc directive, which target_verify refuses for a
+// target profile. Only the bodies whose WorldBuilder rows this file claims are
+// defined: the verifier requires the compile's authored PROC set to equal the
+// claimed set exactly, so each body is added with its row.
+#include "ascii_string.h"
+#include "unicode_string.h"
+#include "string_base.h"
+
+UnicodeString::UnicodeString(wchar_t c)
+{
+    ((StringBase<wchar_t> *)this)->StringBase<wchar_t>::StringBase(c);
+}

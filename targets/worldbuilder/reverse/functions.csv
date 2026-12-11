@@ -205,3 +205,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?isNotNone@?$StringBase@G@@QBE_NXZ,0x0012D4A0,17,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?swap@?$StringBase@D@@QAEXAAV1@@Z,0x0001E656,17,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?swap@?$StringBase@G@@QAEXAAV1@@Z,0x0012C070,17,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,deepseek-v4-1-flash-1017
+??0UnicodeString@@QAE@G@Z,0x0001EAED,18,matched,worldbuilder/Libraries/Source/WWVegas/WWLib/unicode_string.cpp,engine-size,export,deepseek-v4-1-flash-1017
