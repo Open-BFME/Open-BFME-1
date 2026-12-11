@@ -3,6 +3,14 @@
 
 #include <float.h>
 
+// The editor default-constructs a Coord3D out of the shared .rdata dword
+// 0x10FE3B8 rather than out of an immediate zero: retail 0x0014FC5 loads it
+// once per member, in member order. The dword is witnessed in
+// targets/worldbuilder/reverse/data.csv and holds no zero in this image, so
+// the body reaches it by address-derived name and claims nothing about its
+// content.
+extern float RvaCFE3B8;
+
 // The WorldBuilder editor links the engine statically and its Coord3D setters
 // keep the float-literal shape: retail stores the constants with the x87
 // immediate loads fld1/fldz (0x00019803 SetXAxis, 0x0001986C SetZero), while the
@@ -94,6 +102,13 @@ Coord3D::Coord3D(float x, float y, float z)
     this->x = x;
     this->y = y;
     this->z = z;
+}
+
+Coord3D::Coord3D()
+{
+    x = RvaCFE3B8;
+    y = RvaCFE3B8;
+    z = RvaCFE3B8;
 }
 
 // The editor's normalize (0x00015481, 55 bytes) is the donor's own spelling:
