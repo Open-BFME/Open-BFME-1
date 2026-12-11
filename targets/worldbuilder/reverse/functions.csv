@@ -264,3 +264,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??4?$CategoryModuleTemplate@$07@FXParticleSystem@@QAEAAV01@ABV01@@Z,0x0003517C,27,matched,worldbuilder/GameEngine/Source/GameClient/System/FXParticleSystem/CategoryModuleTemplate07Assign.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??0ICoord3D@@QAE@XZ,0x0001B050,29,matched,worldbuilder/Libraries/Source/Math/MathCoord3D.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??0Keyframe@FXParticleSystem@@QAE@XZ,0x00034FF4,11,matched,worldbuilder/GameEngine/Source/GameClient/System/FXParticleSystem/KeyframeCtor.cpp,engine-size,export,deepseek-v4-1-flash-1017
+??0RGBColorKeyframe@FXParticleSystem@@QAE@XZ,0x00035018,21,matched,worldbuilder/GameEngine/Source/GameClient/System/FXParticleSystem/RGBColorKeyframeCtor.cpp,engine-size,export,deepseek-v4-1-flash-1017
