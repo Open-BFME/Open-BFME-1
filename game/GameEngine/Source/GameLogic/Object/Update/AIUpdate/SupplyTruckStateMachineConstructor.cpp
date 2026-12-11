@@ -2,6 +2,19 @@
 // Native BFME constructor/layout view. The full SupplyTruckAIUpdate.cpp uses
 // Zero Hour State and StateMachine headers with different layouts/signatures.
 // Identity and ABI evidence: targets/game/reverse/identity_evidence/002C6430-supply-truck-constructor.md
+// The condition tables encode each predicate's ILT thunk, not its body, so
+// retail's DIR32 operand for one reads e.g. 0x00425C7A while the function sits at
+// 0x006C5C10. targets/game/reverse/symbols.csv therefore pins the predicate at
+// the thunk; ilt_oracle confirms each pinned name against that thunk's slot.
+// Names, so that `repair_queue.py pass-test` can find this unit (three other
+// units declare the class): ?ownerIdle@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z,
+// ?isForcedIntoWantingState@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z and
+// ?ownerAvailableForSupplying@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z.
+// Two siblings are not pinnable and stay baselined: the ILT window of slot 22336
+// is too wide for p_false < 1e-3 on
+// ?isForcedIntoBusyState@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z, and
+// ilt_oracle CONTRADICTS ?ownerNotDockingOrIdle@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z
+// at the body its thunk 0x0040C5E0 reaches, so that table entry's name is wrong.
 // These virtual declarations select the existing retail vtables; they do not
 // claim the complete virtual interfaces. State is 0x24 and StateMachine 0x44.
 #include "ascii_string.h"
