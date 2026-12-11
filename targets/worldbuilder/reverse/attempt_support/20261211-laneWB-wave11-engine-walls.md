@@ -82,6 +82,22 @@ string layer of this image is in the assert family.
 `?getValue` (0x384557) and `?setRange` (0x3844D2) open with `push 0; call
 0x12E0E0` as well, so they are walled even before their source-file question.
 
+The `??0GameClientRandomVariable@@QAE@XZ` extent is clean (0x249C2, 16 B, `0xCC`
+after it at 0x249D2), and it is the only body in the family that fails on
+emission rather than on bytes:
+
+    $ python3 tools/worldbuilder.py probe --name '??0GameClientRandomVariable@@QAE@XZ' \
+        --rva 0x249C2 --size 16 --source game/.../game_client_random_variable.cpp
+    worldbuilder: symbol not found in object: ??0GameClientRandomVariable@@QAE@XZ
+
+The constructor is inline in `game_client_random_variable.h`, so the family's own
+TU never emits it; the editor's copy comes out of the `fx_particle_system_bulk.cpp`
+member (`ParticleSystemInfo`), which wave 10 measured as refused whole
+("contains a naked or emitted-byte body"). A dedicated WorldBuilder TU cannot
+help: a TU that constructs the class emits the constructor *and* the enclosing
+function, and `_check_definitions` requires the authored PROC set to equal the
+claimed set exactly.
+
 ## Wall 3, measured: `Version1` needs the EH prolog, which is also unexported
 
 Retail 0x15435 (61 B) is `mov eax, 0x01070308; call 0x7E1FF8` — the absolute
