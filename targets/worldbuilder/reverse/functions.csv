@@ -187,3 +187,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?SetZero@Coord3D@@QAEAAV1@XZ,0x0001986C,17,matched,worldbuilder/Libraries/Source/Math/MathCoord3D.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?SetMinVect@Coord3D@@QAEAAV1@XZ,0x00019842,17,matched,worldbuilder/Libraries/Source/Math/MathCoord3D.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?SetMaxVect@Coord3D@@QAEAAV1@XZ,0x00019857,17,matched,worldbuilder/Libraries/Source/Math/MathCoord3D.cpp,engine-size,export,deepseek-v4-1-flash-1017
+?SetMinVect@Coord2D@@QAEAAV1@XZ,0x00017527,14,matched,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,engine-size,export,deepseek-v4-1-flash-1017
