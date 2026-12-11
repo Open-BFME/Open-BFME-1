@@ -62,10 +62,12 @@ public:
 	virtual void *v5(void *arg, int first, int second);
 };
 
-class T_007ea5e0
+// 0x007EA5E0 is ?dispatch@Rva007EAServiceList@@QAEXXZ (87 B, matched in
+// Rva007EA5E0Dispatch.cpp); the call here spells that body's own name.
+class Rva007EAServiceList
 {
 public:
-	void m();
+	void dispatch();
 };
 
 struct Rva007E9B70Obj
@@ -91,7 +93,7 @@ private:
 	void *m_14;
 	char m_pad18[4];
 	void *m_1C;
-	T_007ea5e0 *m_20;
+	Rva007EAServiceList *m_20;
 	Rva007FA2C0Hub *m_24;
 	char m_pad28[0x680];
 	Rva007FA3D0Id *m_6A8;
@@ -138,7 +140,7 @@ void Rva007FA2C0::rva007FA3D0(Rva007FA5E0Arg *arg,
 	dispatch(arg, (void *)"->B");
 	do
 	{
-		m_20->m();
+		m_20->dispatch();
 		Rva007E9B70Get()->v1(10);
 	} while (slot->m_04 != 2);
 	clearSlot((void *)slot);
