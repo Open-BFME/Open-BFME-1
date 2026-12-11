@@ -300,6 +300,12 @@ public:
 
 private:
 	static IDirect3DDevice8 *D3DDevice;
+// The three counters/tables below are the protected static members
+// dx8wrapper.h declares (the header's "Protected Member Variables" block), and
+// the dir32 record holds them under those spellings at 0x01340100,
+// 0x01340564 and 0x01340EC0. This view had them private, which mangles
+// @@0 instead of @@1 and invented three names for one address each.
+protected:
 	static unsigned int RenderStates[256];
 	static unsigned int render_state_changes;
 	static RenderStateStruct render_state;
