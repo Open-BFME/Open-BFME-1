@@ -155668,7 +155668,7 @@ uw_00c10df6,,0x00C10DF6,11,game/GameEngine/Source/GameLogic/Object/Update/Battle
 uw_00c10e01,,0x00C10E01,11,game/GameEngine/Source/GameLogic/Object/Update/BattlePlanUpdate.cpp,matched,gen-funclet;parent=??1BattlePlanUpdateModuleData@@UAE@XZ;object-symbol=$L85431
 uw_00c10e0c,,0x00C10E0C,11,game/GameEngine/Source/GameLogic/Object/Update/BattlePlanUpdate.cpp,matched,gen-funclet;parent=??1BattlePlanUpdateModuleData@@UAE@XZ;object-symbol=$L85432
 uw_00c10e50,,0x00C10E50,8,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L7733
-uw_00c10e58,,0x00C10E58,22,game/GameEngine/Source/GameLogic/Object/Update/BattlePlanUpdateCtorThunk.cpp,matched,gen-funclet;parent=??0BattlePlanUpdate@@QAE@PAVThing@@PBVModuleData@@@Z;object-symbol=$L604;unwind state 1 of FuncInfo 0x00E00118 (parent prologue handler 0x00C10E6E): eh vector dtor of the AudioEventRTS array at +0x44;model=claude-opus-5-5
+uw_00c10e58,,0x00C10E58,22,game/GameEngine/Source/GameLogic/Object/Update/BattlePlanUpdateCtorThunk.cpp,matched,gen-funclet;parent=??0BattlePlanUpdate@@QAE@PAVThing@@PBVModuleData@@@Z;object-symbol=$L623;unwind state 1 of FuncInfo 0x00E00118 (parent prologue handler 0x00C10E6E): eh vector dtor of the AudioEventRTS array at +0x44;model=claude-opus-5-5;eh-state-pin $L604->$L623: retail unwind map (??0BattlePlanUpdate@@QAE@PAVThing@@PBVModuleData@@@Z states [1]) binds this address to $L623;repin-model=deepseek-v4-1-flash-1017
 uw_00c10e90,,0x00C10E90,8,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L13718
 uw_00c10e98,,0x00C10E98,11,game/gen_small/uw_gen_014.cpp,matched,gen-funclet;object-symbol=$L11510
 uw_00c10ea3,,0x00C10EA3,11,game/gen_small/uw_gen_014.cpp,matched,gen-funclet;object-symbol=$L13871

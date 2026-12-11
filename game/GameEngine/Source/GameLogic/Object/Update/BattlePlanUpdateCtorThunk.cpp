@@ -92,10 +92,22 @@ extern "C" void *__cdecl memset(void *, int, unsigned int);
 // BFME's KindOf mask is a 192-bit bitset; its ctor clears the words with memset.
 struct KindOfMaskType { unsigned int m_bits[6]; KindOfMaskType() { memset(m_bits, 0, sizeof(m_bits)); } };
 
+// Address 0x010B7C6C is one table with one recorded identity:
+// ??_7Rva0026A700@@6B@ (TinyVfptrCtors.cpp rows that class's constructor at
+// 0x0026A700). This view's private table spelled it
+// ??_7SpecialPowerUpdateInterface@@6B@, so the interface subobject's vptr store
+// names the record instead.
+extern "C" void *__identifier("??_7Rva0026A700@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialPowerUpdateModule.h
-class SpecialPowerUpdateInterface
+class __declspec(novtable) SpecialPowerUpdateInterface
 {
 public:
+	SpecialPowerUpdateInterface(void)
+	{
+		*(volatile void **)this = (void *)__identifier("??_7Rva0026A700@@6B@");
+	}
+
 	virtual void initiateIntentToDoSpecialPower();
 };
 
