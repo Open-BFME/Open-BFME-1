@@ -1,4 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
+// DIR32 debt this unit emits: retail stores the ILT thunk 0x00439C2A
+// for the reference ??0Rva001976F0@@QAE@XZ, so the operand is the thunk and not its body.
+// targets/game/reverse/symbols.csv pins that name at the thunk (see the row note).
 // stlport
 //
 // Real BFME layout for ??0SidesList@@QAE@XZ at retail RVA 0x0019EA80.
