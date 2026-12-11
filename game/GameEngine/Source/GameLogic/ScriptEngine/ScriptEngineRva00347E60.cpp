@@ -77,6 +77,21 @@ class ConditionTemplate : public Template {};
 // it (retail 0x00339590 through ILT 0x0001053C, tail-jumping ??1Template).
 class ActionTemplate : public Template {};
 
+// The EH unwind map also pushes the element constructors and destructors of the
+// STL members below, and each is reached through its own ILT slot, so retail's
+// DIR32 operand is the thunk rather than the body. symbols.csv pins each name at
+// its thunk (ilt_oracle CONFIRMED the naming against that slot):
+//   ??0?$map@VAsciiString@@HU?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@H@_STL@@@3@@_STL@@QAE@XZ
+//       ILT 0x0002BC01 -> 0x00744050, m_170E0[32] (retail stores it at 0x0042BC01)
+//   ??1?$map@VAsciiString@@HU?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@H@_STL@@@3@@_STL@@QAE@XZ
+//       ILT 0x0001AF00 -> 0x00742E30, the same array's unwind (0x0041AF00)
+//   ??_F?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@QAEXXZ
+//       ILT 0x0003EE50 -> 0x0073D8A0, m_17474[32] default construct (0x0043EE50)
+//   ??0ConditionTemplate@@QAE@XZ
+//       ILT 0x0003ECF7 -> 0x00739580, m_conditionTemplates[184] element ctor
+//       (0x0043ECF7; the destructor above is ILT 0x0001053C)
+// The decorated spellings, so `repair_queue.py pass-test` can find this unit.
+
 // The element class the ScriptEngine constructor pushes to the EH vector
 // constructor iterator for m_attackPriorityInfo. Its constructor body is retail
 // 0x0034C5E0 (ledger ??0Rva0034C5E0@@QAE@XZ) and its destructor body is retail
