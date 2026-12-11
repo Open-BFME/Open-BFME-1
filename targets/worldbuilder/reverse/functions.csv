@@ -199,3 +199,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?clear@?$StringBase@G@@QAEXXZ,0x0012CF80,5,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?concat@?$StringBase@D@@QAEXD@Z,0x0001C7C5,15,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?concat@?$StringBase@G@@QAEXG@Z,0x0001C7E9,15,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,deepseek-v4-1-flash-1017
+?set@?$StringBase@D@@QAEXD@Z,0x0001C7B3,15,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,deepseek-v4-1-flash-1017
