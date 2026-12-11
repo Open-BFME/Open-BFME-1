@@ -25,7 +25,11 @@ public:
 };
 extern Sink006E2540 *g_012F8058;
 struct State006E2540 { int pad; unsigned color; };
-extern State006E2540 *g_01306EEC;
+// Retail 0x01306EEC is owned by W3DShadowManager *TheW3DShadowManager
+// (data_rows.csv); the local view reads the same colour word at +4.
+// Retired spelling this TU alone emitted: ?g_01306EEC@@3PAUState006E2540@@A
+class W3DShadowManager;
+extern W3DShadowManager *TheW3DShadowManager;
 class Terrain006E2540 {
 public:
     virtual void p00(); virtual void p04(); virtual void p08(); virtual void p0c();
@@ -251,7 +255,7 @@ void Rva006E2540::update() {
                 unsigned *d=(unsigned*)&fc4, *s=(unsigned*)&value; fc4.x=value.x; fc4.y=value.y; d[2]=s[2];
                 if(--fbc<=0) {
                     fb8=false; fbc=0; fc0=0; ff4=0; fc4.set(0,0,0);
-                    if(f4c) {g_012F8058->write(reinterpret_cast<const Open2Triple5*>(&fd0)); if(g_01306EEC) g_01306EEC->color=fe8;}
+                    if(f4c) {g_012F8058->write(reinterpret_cast<const Open2Triple5*>(&fd0)); if(TheW3DShadowManager) ((State006E2540 *)TheW3DShadowManager)->color=fe8;}
                     g_012F8058->adjust(&fdc,true);
                     fd0.set(0,0,0); fdc.set(0,0,0);
                     return;
@@ -284,10 +288,10 @@ void Rva006E2540::update() {
                     g_012F8058->read(reinterpret_cast<Open2Triple*>(&fd0));
                     reinterpret_cast<BfmeObjBC*>(this)->bfmeGoBC(reinterpret_cast<BfmeVecBC*>(&other));
                     g_012F8058->write(reinterpret_cast<const Open2Triple5*>(&other));
-                    if(g_01306EEC) {
-                        unsigned saved=g_01306EEC->color;
+                    if(TheW3DShadowManager) {
+                        unsigned saved=((State006E2540 *)TheW3DShadowManager)->color;
                         fe8=saved;
-                        g_01306EEC->color=reinterpret_cast<BfmeObjB3*>(this)->bfmeGoB3();
+                        ((State006E2540 *)TheW3DShadowManager)->color=reinterpret_cast<BfmeObjB3*>(this)->bfmeGoB3();
                     }
                 }
                 g_012F8058->adjust(&fdc,false);
