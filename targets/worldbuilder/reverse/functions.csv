@@ -258,3 +258,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??1?$CategoryModuleTemplate@$0A@@FXParticleSystem@@UAE@XZ,0x000360D7,24,matched,worldbuilder/GameEngine/Source/GameClient/System/FXParticleSystem/CategoryModuleTemplate0ADestructor.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??1?$CategoryModuleTemplateBase@$07@FXParticleSystem@@UAE@XZ,0x00036C8C,24,matched,worldbuilder/GameEngine/Source/GameClient/System/FXParticleSystem/CategoryModuleTemplateBase07Destructor.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??1?$CategoryModuleTemplate@$07@FXParticleSystem@@UAE@XZ,0x00036D6F,24,matched,worldbuilder/GameEngine/Source/GameClient/System/FXParticleSystem/CategoryModuleTemplate07Destructor.cpp,engine-size,export,deepseek-v4-1-flash-1017
+??0Region2D@@QAE@XZ,0x0001A380,38,matched,worldbuilder/Libraries/Source/Math/MathRegion2D.cpp,engine-size,export,deepseek-v4-1-flash-1017

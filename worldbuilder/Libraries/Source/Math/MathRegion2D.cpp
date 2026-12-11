@@ -30,6 +30,16 @@ ICoord2D::ICoord2D()
     y = RvaCFE3B0;
 }
 
+// Retail zeroes the four bounds out of the same shared dword, in member order
+// (0x0001A380): four loads of 0x10FE3B8, each stored to the next bound.
+Region2D::Region2D()
+{
+    x_min = RvaCFE3B8;
+    y_min = RvaCFE3B8;
+    x_max = RvaCFE3B8;
+    y_max = RvaCFE3B8;
+}
+
 // The editor prints a Region2D's two halves through the Coord2D streamer
 // instead of inlining the four coordinates the way the game build does, so
 // its body is 47 bytes rather than the game row's 142. The cast spelling is
