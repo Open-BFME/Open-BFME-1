@@ -29,3 +29,32 @@ Matrix4D &Matrix4D::SetIdentity()
     values[15] = 1.0f;
     return *this;
 }
+
+// Retail 0x0001996C expands the identity inline instead of calling it, then
+// copies the three Coord3D components straight into slots 3, 7 and 11
+// (`mov edx, [ecx] / mov [eax+0xc], edx` for each), so the sixteen stores are
+// written here rather than reached through SetIdentity().
+Matrix4D &Matrix4D::Set(const Coord3D &translation)
+{
+    values[0] = 1.0f;
+    values[1] = 0.0f;
+    values[2] = 0.0f;
+    values[3] = 0.0f;
+    values[4] = 0.0f;
+    values[5] = 1.0f;
+    values[6] = 0.0f;
+    values[7] = 0.0f;
+    values[8] = 0.0f;
+    values[9] = 0.0f;
+    values[10] = 1.0f;
+    values[11] = 0.0f;
+    values[12] = 0.0f;
+    values[13] = 0.0f;
+    values[14] = 0.0f;
+    values[15] = 1.0f;
+
+    values[3] = translation.x;
+    values[7] = translation.y;
+    values[11] = translation.z;
+    return *this;
+}
