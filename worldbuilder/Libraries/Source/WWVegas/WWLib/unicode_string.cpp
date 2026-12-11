@@ -42,6 +42,12 @@ UnicodeString &UnicodeString::operator=(const wchar_t *str)
     return *this;
 }
 
+UnicodeString &UnicodeString::operator+=(const wchar_t *str)
+{
+    ((StringBase<wchar_t> *)this)->concat(str);
+    return *this;
+}
+
 UnicodeString &UnicodeString::operator+=(wchar_t c)
 {
     wchar_t ch = c;
