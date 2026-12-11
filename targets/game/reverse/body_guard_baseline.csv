@@ -150,7 +150,6 @@ dir32,0x012D9DF0,?_Table@CRC@@0PAKA,"nothing in the ledger owns 0x012D9DF0. Give
 dir32,0x012F0054,?$S198@?1??getClassMemoryPool@SpecialAbilityUpdate@@CAPAVMemoryPool@@XZ@4IA,"retail 0x012F0054 is already recorded as ?$S281@?1??getClassMemoryPool@SpecialAbilityUpdate@@CAPAVMemoryPool@@XZ@4IA; reference that name, not a new one"
 dir32,0x012F0770,?g_rva012F0770@@3VShellGameLoadScreen@@A,"retail 0x012F0770 is already recorded as ?TheBfmeObject_00C6FE50@@3VGen_00C6FE50Target@@A; reference that name, not a new one"
 dir32,0x012F0898,?g00251530Va012F0898@@3PAVRoute00251530@@A,"retail 0x012F0898 is already recorded as ?Clock00200420@@3PAUFrame00200420@@A (+147 more); reference that name, not a new one"
-dir32,0x012F49B0,?g_loadScreen012F49B0@@3PAVLoadScreen0051BF30@@A,"retail 0x012F49B0 is already recorded as ?g_Va012F49B0@@3HA; reference that name, not a new one"
 dir32,0x012F7020,?nk@?1??getModuleNameKey@BeaconClientUpdate@@UBE?AW4NameKeyType@@XZ@4W43@A,"retail 0x012F7020 is already recorded as ?TheBeaconClientUpdatePool@?1??getClassMemoryPool@BeaconClientUpdate@@CAPAVMemoryPool@@XZ@4PAV3@A; reference that name,"
 dir32,0x012F7024,??_B?1??getModuleNameKey@BeaconClientUpdate@@UBE?AW4NameKeyType@@XZ@51,"retail 0x012F7024 is already recorded as ?$S288@?1??getClassMemoryPool@BeaconClientUpdate@@CAPAVMemoryPool@@XZ@4IA; reference that name, not a new one"
 dir32,0x01306F34,?lastActiveVertexBuffer@@3PAUShadowBuffer007BC270@@A,"nothing in the ledger owns 0x01306F34. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"

@@ -234,7 +234,12 @@ private:
 	bool m_A0;
 };
 
-extern LoadScreen0051BF30 *g_loadScreen012F49B0;
+// Retail 0x012F49B0 is the current load-screen pointer; the data ledger owns the
+// slot under the address spelling ?g_Va012F49B0@@3HA, so the datum is written
+// through a cast instead of a second name for the same address.
+// Retired spelling this TU alone emitted: ?g_loadScreen012F49B0@@3PAVLoadScreen0051BF30@@A
+extern int g_Va012F49B0;
+static inline LoadScreen0051BF30 *&loadScreenSlot() { return *(LoadScreen0051BF30 **)&g_Va012F49B0; }
 
 class Rva005A00B0AudioClient
 {
@@ -269,7 +274,7 @@ LoadScreen0051BF30::LoadScreen0051BF30(unsigned int mode)
 	  m_5C(-1),
 	  m_A0(false)
 {
-	g_loadScreen012F49B0 = this;
+	loadScreenSlot() = this;
 	for (int i = 0; i < 8; ++i)
 	{
 		m_60[i] = -1;
@@ -350,5 +355,5 @@ LoadScreen0051BF30::~LoadScreen0051BF30()
 		g_rva012F19E8WindowManager->bfme_setAptText(level, TheGameText->fetch("GUI:Level", 0));
 	}
 	TheTransitionHandler->setGroup(AsciiString("MainMenuToSubMenu"));
-	g_loadScreen012F49B0 = 0;
+	loadScreenSlot() = 0;
 }
