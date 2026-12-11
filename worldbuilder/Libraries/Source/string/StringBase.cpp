@@ -60,6 +60,12 @@ void StringBase<char>::concat(const char *str)
     concat(str, str ? (int)strlen(str) : 0);
 }
 
+template <>
+void StringBase<wchar_t>::concat(const wchar_t *str)
+{
+    concat(str, str ? (int)wcslen(str) : 0);
+}
+
 template void StringBase<char>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::clear();
