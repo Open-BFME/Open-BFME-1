@@ -107,33 +107,26 @@ the vtable pair (which is where the pop lands correctly) is not usable: includin
 `fx_particle_system.h` pulls in six extra `PROC`s (both base destructors, three
 `??_G` scalars and the class destructor) and the definition check refuses it.
 
-### Four rows blocked on unverified callees outside this family
+### Four rows that did not finish
 
-Each of these has a reconstruction in reach; each stops at `_relocate`'s kind-20
-rule, which accepts a call target only when it is an image export, an IAT thunk,
-or a **landed ledger row**.
+The call targets of all four are **exported**, so `_relocate`'s kind-20 route
+check (which resolves against `_exports`, not against landed rows) is not the
+obstacle. Each stops on something else:
 
-| row | RVA | bytes | unresolved call targets |
+| row | RVA | bytes | what stops it |
 | --- | --- | --- | --- |
-| `??0RandomAlphaKeyframe@…@@QAE@XZ` | 0x0035049 | 44 | 0x003844D2 (`GameClientRandomVariable`, `56 8b f1 83 3e 00 75 65`) |
-| `??1ParticleSystemInfo@…@@UAE@XZ` | 0x0039FDD | 75 | 0x007E1FF8 (EH prolog), 0x0012C400 ×3 (AsciiString release) |
-| `??0ParticleSystemInfo@…@@QAE@ABV01@@Z` | 0x003A03A | 293 | 0x007E1FF8, 0x0012C6D0 ×3 |
-| `??4ParticleSystemInfo@…@@QAE@AAV01@ABV01@@Z` | 0x00351C1 | 236 | 0x0012C7F0 ×3 |
+| `??0RandomAlphaKeyframe@…@@QAE@XZ` | 0x0035049 | 44 | source shape: retail zeroes `var`'s `[0]`, `[4]`, `[8]` *before* the `?setRange@GameClientRandomVariable@@QAEXMMW4DistributionType@1@@Z(0.0f, 0.0f, 1)` call and `[0Ch]` after it, so the initializer is not the header's plain `setRange(...); frame = 0.0f;` and the field order of `GameClientRandomVariable` has to be settled first |
+| `??1ParticleSystemInfo@…@@UAE@XZ` | 0x0039FDD | 75 | SEH: the body opens `mov eax, 0x010716E7; call 0x007E1FF8` (`__EH_prolog`) and closes `mov fs:[0], ecx; leave`. 0x007E1FF8 has no export identity and 0x010716E7 is the `__ehhandler$…` record, so neither relocation can be verified |
+| `??0ParticleSystemInfo@…@@QAE@ABV01@@Z` | 0x003A03A | 293 | same SEH prologue, plus three `??0?$StringBase@D@@AAE@ABV0@@Z` calls |
+| `??4ParticleSystemInfo@…@@QAE@AAV01@ABV01@@Z` | 0x00351C1 | 236 | no SEH and only exported `?set@?$StringBase@D@@QAEXABV1@@Z` calls, so this one is open work: it is the compiler-generated memberwise assignment over the layout `fx_particle_system_bulk.cpp` documents (offsets 4, 8, 0Ch, 10h, 14h, 20h, 24h, 28h, 34h, 40h, 44h, 50h, 5Ch, 68h, 6Ch, 78h, 7Ch, 80h–83h, 84h, 94h). The editor body is 236 bytes against the game's 341, and a `worldbuilder/` unit that includes `fx_particle_system.h` will trip the definition check on the inline `StringBase` instantiations, so it needs a frozen layout and an `__identifier` call binding — the same shape as the landed template rows |
 
-0x0039FDD is an SEH-framed destructor and is the cheapest of the four: retail is
-`mov eax, 0x010716E7; call __EH_prolog` then three `lea ecx, [esi + 0x78/0x68/0x10];
-call 0x0012C400` with the EH state descending 2→1→0, `mov dword ptr [esi], 0x010DC2FC`,
-`pop esi`, `mov fs:[0], ecx`, `leave`, `ret`. The game target's twin,
-`ParticleSystemInfoDestructorThunk.cpp`, reaches the same shape through
-`/alternatename` aliases that the editor target cannot use.
-
-StringBase and `GameClientRandomVariable` are not this lane's files, so the
-unblock is another lane's: land any of 0x0012C400, 0x0012C6D0, 0x0012C7F0,
-0x007E1FF8 or 0x003844D2 in the WorldBuilder ledger and all four rows above
-become verifiable in one pass, with the bodies already known from their `game/`
-twins. Note that wave 11's other WB lane independently recorded
-`game_client_random_variable.cpp` as an emission wall, which is consistent with
-0x003844D2 staying unresolved.
+The three StringBase entry points the last two rows call are themselves
+extent-clean exports with `game/Libraries/Source/string/StringBase.cpp` rows in
+the game ledger (0x0012C400 `?releaseBuffer@?$StringBase@D@@AAEXXZ`, 137 bytes;
+0x0012C6D0 `??0?$StringBase@D@@AAE@ABV0@@Z`, 122 bytes), so they are landable
+leads for whoever owns that file. Landing them would not by itself unblock
+0x0039FDD or 0x003A03A: the `__EH_prolog`/`__ehhandler` pair is unexported and has
+no identity path at all.
 
 ## Reusable instrument
 
