@@ -255,3 +255,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??0Coord2D@@QAE@XZ,0x00015E3E,20,matched,worldbuilder/Libraries/Source/Math/MathRegion2D.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??0ICoord2D@@QAE@XZ,0x0001AA54,20,matched,worldbuilder/Libraries/Source/Math/MathRegion2D.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??1?$CategoryModuleTemplateBase@$0A@@FXParticleSystem@@UAE@XZ,0x00035FF9,24,matched,worldbuilder/GameEngine/Source/GameClient/System/FXParticleSystem/CategoryModuleTemplateBase0ADestructor.cpp,engine-size,export,deepseek-v4-1-flash-1017
+??1?$CategoryModuleTemplate@$0A@@FXParticleSystem@@UAE@XZ,0x000360D7,24,matched,worldbuilder/GameEngine/Source/GameClient/System/FXParticleSystem/CategoryModuleTemplate0ADestructor.cpp,engine-size,export,deepseek-v4-1-flash-1017
