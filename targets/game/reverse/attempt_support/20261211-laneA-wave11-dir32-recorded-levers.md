@@ -123,12 +123,30 @@ shared header, which this lane may not do.
   `@@2`.
 
 The record holds `@@0`/`@@1` (not `@@2`) for these addresses, so the `@@2` TUs
-are the failing ones -- but `W3DShaderManager.cpp` emits `@@2` while including the
-repo header whose members are protected, so its `DX8Wrapper` view is **not** the
-one in `game/Libraries/Source/WWVegas/WW3D2/dx8wrapper.h`; its `// cl:` line puts
-the Zero Hour reference include dirs first. That is a build-configuration
-question, not a source spelling, and the same copy is protected. Cause not
-established; recorded so the next agent does not redo the scan.
+are the failing ones. `W3DShaderManager.cpp` is the one that matters: it emits
+`@@2` while including the repo header whose members are protected, because it
+wraps that include in an access override (lines 74-84, with the reason spelled
+out at 64-73):
+
+```c
+#define private public
+#define protected public
+#include "dx8wrapper.h"
+#undef private
+#undef protected
+```
+
+The file needs it because `BFME_SET_TSS`/`BFME_SET_RS` cannot call DX8Wrapper's
+own inline wrappers (MSVC 7.1 refuses them there). So the `@@2` spelling is a
+deliberate workaround, and the row cannot be respelled from this side --
+removing the override re-mangles every protected member declared later in the
+file, which the file's own comment records as breaking ledger rows.
+
+Header-bound in the same way: 0x013436B8
+`?_QuadVertexLocationOrientationTable@PointGroupClass@@0PAY03VVector3@@A` is
+declared `private:` in `pointgr.h:223` while the record holds `@@2`; the only
+emitter is `pointgr.obj`, so the close is a header edit, which this lane may not
+make.
 
 ## What was *not* attempted, and why
 
