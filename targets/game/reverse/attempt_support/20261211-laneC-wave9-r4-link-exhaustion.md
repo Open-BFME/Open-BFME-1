@@ -76,8 +76,13 @@ of +0x44, because this TU takes Zero Hour's `AI.h`. Two levers, both refuse:
   `gen-alias` rows on this very symbol: size-only matches, so the ledger keeps
   them while the census calls the copy wrong);
 - adding `-Iinputs/reference/shims/aiupdatelayout` (the shim five other TUs use)
-  fixes the offset but breaks the TU's `?winGetDrawFunc@GameWindow@@...` row,
-  which is hosted in this file.
+  fixes the offset but breaks the TU's 7-byte `?winGetDrawFunc@GameWindow@@...`
+  row, which is hosted in this file: retail is `8b 81 e0 01 00 00 c3` and the
+  shim build emits `8b 81 f8 01 00 00 c3`, i.e. the shim moves that field by
+  0x18. The shim's `AIUpdate.h` differs from Zero Hour's only after
+  `m_turretAI` (four `_bfme_hole_*` members and two inline corrections), so the
+  shift is not stated by the shim itself -- treat the shim as a poisoned lever
+  for this TU until someone explains it.
 
 Prerequisite: reconcile those five facts, then the emitted copy is retail-equal
 by construction.
