@@ -55,7 +55,13 @@ private:
 	friend class ShellMenuSchemeManager;
 };
 
-extern const FieldParse g_shellMenuSchemeImageFieldParse[];
+// Retail 0x0110B638: the ImagePart field-parse table. The dir32 record spells the
+// datum as a const byte array (?g_shellMenuSchemeImageFieldParse@@3QBEB), which is
+// the only spelling the table's own TU can emit until its three parse functions
+// (retail 0x00C53420 x2, 0x0040FC3B) are in the ledger, so reference it that way
+// and cast. Retired spelling this TU alone emitted:
+// ?g_shellMenuSchemeImageFieldParse@@3QBUFieldParse@@B
+extern const unsigned char g_shellMenuSchemeImageFieldParse[];
 extern const FieldParse g_shellMenuSchemeLineFieldParse[];
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ShellMenuScheme.h
@@ -71,7 +77,7 @@ void __cdecl ShellMenuSchemeManager::parseImagePart(INI *ini, void *instance,
 	void *, const void *)
 {
 	ShellMenuSchemeImage *schemeImage = new ShellMenuSchemeImage;
-	ini->initFromINI(schemeImage, g_shellMenuSchemeImageFieldParse);
+	ini->initFromINI(schemeImage, (const FieldParse *)g_shellMenuSchemeImageFieldParse);
 
 	if (schemeImage != 0)
 	{
