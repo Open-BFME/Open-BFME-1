@@ -182,3 +182,15 @@ extern "C" const char *__identifier("?g_012B8018@@3PAPBDA")[11] =
 	"Wizard", "Scum", "Vermin", "Beast", "Goblin", "Orc",
 	"MountainTroll", "Berserker", "DarkWizard", "RingWraith", "DarkLord"
 };
+
+// The good-side table at 0x012B7FF0, ten 4-byte slots: slot 0 is the null
+// pointer retail keeps there, slots 1..9 are the nine shared rank literals
+// (Peasant..King) the sibling tables at 0x012B7AE0/0x012B7DAC/0x012B7DD4 and
+// 0x012B8018 already point at. See
+// targets/game/reverse/identity_evidence/012b7ff0-012b8018-current-level-tooltip-arrays.md.
+extern const char *g_Va012B7FF0[10];
+extern "C" const char *__identifier("?g_Va012B7FF0@@3PAPBDA")[10] =
+{
+	0, "Peasant", "Page", "Squire", "Knight", "RoyalGuard",
+	"CaptainOfTheGuard", "HighLord", "Prince", "King"
+};
