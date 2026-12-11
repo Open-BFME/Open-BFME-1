@@ -184,3 +184,24 @@ a particle-emitter class and take the gate green on a false identity. Refused
 (AGENTS.md "Names and identity": a wrong name compiles to the same bytes and no
 gate can see it). The row needs whoever owns `AI::findClosestRepulsor`'s filter
 type to decide which of the two the retail dword really is.
+
+## 9. Census of the 134 rows, so the next round starts from numbers
+
+Counting, per row, every name reachable from `dir32_addresses.csv`,
+`data_rows.csv` and the matched `functions.csv` rows that satisfies
+`build.unrecorded_dir32_problem` at the row's base:
+
+| rows | shape | closeable by |
+| --- | --- | --- |
+| 97 | no reachable name at all | nothing this lane can name; needs the ledger to own the body first |
+| 15 | mixed / `?j_`-only or foreign-owner | a `?j_` name is a matched thunk row, and no member declaration mangles to one |
+| 10 | a datum or vtable name is reachable | see §3 and the four DX8Wrapper access twins (header) |
+| 6 | class ctor/dtor with a reachable rename | **§2's pair split**: the rename closes one and opens the other |
+| 6 | STL instantiation (a `??_1?$…@_STL@` name) | no source can rename an STL instantiation to a placeholder |
+
+The 10 `datum/vtable` rows are exactly the walls already on record:
+`?TheNullChr`/`?g_pool` (no source spells them), `??_7Rva000CBA50` (a vtable
+whose recorded owner is `?R2Data01083CFC@@3HA`, an int datum no vtable mangling
+can equal), `?g_rva012F0770`/`?g00251530Va012F0898`/`?TheDX8MeshRenderer`
+(two-owner contradictions for a maintainer), and the four DX8Wrapper access twins
+(`@@0`/`@@2` vs the recorded `@@1`, a `dx8wrapper.h` contract -> full gate).
