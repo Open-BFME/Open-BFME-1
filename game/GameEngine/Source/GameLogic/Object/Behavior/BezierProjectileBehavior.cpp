@@ -61,6 +61,11 @@ class BfmeD1054
 public:
 	void bfmeAdd1054(BfmeSubC1054 *item);
 };
+// Nothing defines this view's name. symbols.csv pins it at 0x000361CE, the
+// five-byte ILT ?j_000361ce@@YAXXZ (gen_small/thunks_026.cpp, a matched 5-byte
+// gen-thunk), so bind the call to that body: same __thiscall, one pointer
+// argument, no byte moves.
+#pragma comment(linker, "/alternatename:?bfmeAdd1054@BfmeD1054@@QAEXPAVBfmeSubC1054@@@Z=?j_000361ce@@YAXXZ")
 
 class Object
 {
