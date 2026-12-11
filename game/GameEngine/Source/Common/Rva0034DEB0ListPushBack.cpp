@@ -34,8 +34,6 @@ private:
 private:
 	void releaseBuffer();
 	StringInlineData<T> *m_data;
-public:
-	int compare(const StringBase<T> &other) const;	// 0x0005FEB0 (ILT 0x000220C5)
 };
 
 class AsciiString : private StringBase<char>
@@ -45,10 +43,7 @@ public:
 	AsciiString( const AsciiString &other ) : StringBase<char>( other ) {}
 	~AsciiString() {}
 	const char *str( void ) const { return m_data ? m_data->m_text : ""; }
-	int compare(const AsciiString &other) const	// retail calls StringBase<char>::compare (0x0005FEB0)
-	{
-		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&other));
-	}
+	int compare( const AsciiString &other ) const;
 };
 
 struct Rva0034DEB0Elem

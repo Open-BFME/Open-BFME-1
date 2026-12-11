@@ -31,10 +31,7 @@ public:
 	void clear() { m_data.releaseBuffer(); }
 	AsciiString &operator=(const AsciiString &o) { m_data.set(o.m_data); return *this; }
 	void setEmpty() { m_data.set("", 0); }
-	int compare(const AsciiString &str) const	// retail calls StringBase<char>::compare (0x0005FEB0)
-	{
-		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&str));
-	}
+	int compare(const AsciiString &str) const;
 	StringBase<char> m_data;
 	static const AsciiString TheEmptyString;
 };

@@ -29,20 +29,10 @@
 struct BfmeRbTreeInsertAnchorHelper;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-// StringBase<char>::compare is the retail body at 0x0005FEB0 (ILT 0x000220C5).
-template <class T> class StringBase
-{
-public:
-	int compare(const StringBase<T> &other) const;
-};
-
 class AsciiString
 {
 public:
-	int compare(const AsciiString &other) const	// retail calls StringBase<char>::compare (0x0005FEB0)
-	{
-		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&other));
-	}
+	int compare(const AsciiString &other) const;	// ILT 0x000220C5
 
 private:
 	char *m_bfmeData;

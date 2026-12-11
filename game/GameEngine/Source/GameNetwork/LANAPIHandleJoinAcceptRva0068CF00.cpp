@@ -53,8 +53,6 @@ public:
 
 private:
 	BfmeStringData<T> *m_data;
-public:
-	int compare(const StringBase<T> &other) const;	// 0x0005FEB0 (ILT 0x000220C5)
 };
 
 class UnicodeString : private StringBase<WideChar>
@@ -99,10 +97,7 @@ public:
 	AsciiString(const AsciiString &other)
 		: StringBase<char>(*(const StringBase<char> *)&other) {}
 	~AsciiString(void) {}
-	Int compare(const AsciiString &other) const	// retail calls StringBase<char>::compare (0x0005FEB0)
-	{
-		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&other));
-	}
+	Int compare(const AsciiString &other) const;
 };
 
 typedef char BfmeUnicodeStringSizeCheck[sizeof(UnicodeString) == 4 ? 1 : -1];

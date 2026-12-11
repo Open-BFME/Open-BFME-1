@@ -22,20 +22,10 @@
 
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-// StringBase<char>::compare is the retail body at 0x0005FEB0 (ILT 0x000220C5).
-template <class T> class StringBase
-{
-public:
-	int compare(const StringBase<T> &other) const;
-};
-
 class AsciiString
 {
 public:
-	Int compare(const AsciiString &other) const	// retail calls StringBase<char>::compare (0x0005FEB0)
-	{
-		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&other));
-	}
+	Int compare( const AsciiString &other ) const;		///< ILT thunk at 0x000220C5 -> 0x0005FEB0
 
 private:
 	void *m_bfmeData;

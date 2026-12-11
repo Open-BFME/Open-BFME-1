@@ -75,8 +75,6 @@ public:
 private:
 	void releaseBuffer(void);			// retail 0x00887940
 	friend class AsciiString;
-public:
-	int compare(const StringBase<T> &other) const throw();	// 0x0005FEB0 (ILT 0x000220C5)
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
@@ -86,10 +84,7 @@ public:
 	AsciiString(const AsciiString &other) : StringBase<char>(other) {}
 	~AsciiString() { releaseBuffer(); }
 
-	__declspec(nothrow) int compare(const AsciiString &other) const	// retail calls StringBase<char>::compare (0x0005FEB0)
-	{
-		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&other));
-	}
+	__declspec(nothrow) int compare(const AsciiString &other) const;		// retail 0x000220C5
 	int compare(const char *text) const;					// retail 0x0004B01A
 	__declspec(nothrow) int compareNoCase(const AsciiString &other) const;	// retail 0x00027471
 

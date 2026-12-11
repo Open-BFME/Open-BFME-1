@@ -38,10 +38,7 @@
 class AsciiString : public StringBase<char>
 {
 public:
-	int compare(const AsciiString &other) const	// retail calls StringBase<char>::compare (0x0005FEB0)
-	{
-		return reinterpret_cast<const StringBase<char> *>(this)->compare(*reinterpret_cast<const StringBase<char> *>(&other));
-	}
+	int compare( const AsciiString &other ) const;
 };
 
 typedef StringBase<unsigned short> BfmeWideString;
