@@ -39,6 +39,15 @@ bool StringBase<T>::isNotNone() const
     return compareNoCase(sizeof(T) == 1 ? (const T *)"None" : (const T *)L"None") != 0;
 }
 
+// The editor's set(const T *) takes the length inline - `test str; push str;
+// call strlen; xor eax,eax` at 0x1E433 - so each instantiation is specialised
+// here instead of sharing a helper PROC the verifier cannot claim.
+template <>
+void StringBase<char>::set(const char *str)
+{
+    set(str, str ? (int)strlen(str) : 0);
+}
+
 template void StringBase<char>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::clear();
