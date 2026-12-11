@@ -166,7 +166,7 @@ moving that body:
 ## 3 remaining structural walls, measured again
 
 - **Multi-name addresses**: 24 of the 59 bases carry more than one recorded name
-  (up to 31 at 0x012D5298-class addresses; 0x0107388B has 25). A reference can be
+  (54 at 0x012F0898, 30 at 0x01337A30, 25 at 0x0107388B). A reference can be
   the record's *only* name at an address only after every other name there is
   retired, and each retirement needs its own owner proof. `one_identity.py`
   reports 2079 surplus real names beyond one per body, so this is the same debt
