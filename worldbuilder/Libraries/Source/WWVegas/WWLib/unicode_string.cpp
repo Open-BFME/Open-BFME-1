@@ -28,3 +28,10 @@ UnicodeString::UnicodeString(const UnicodeString &that, int start, int len)
 {
     ((StringBase<wchar_t> *)this)->StringBase<wchar_t>::StringBase(*(const StringBase<wchar_t> *)&that, start, len);
 }
+
+UnicodeString &UnicodeString::operator=(wchar_t c)
+{
+    wchar_t ch = c;
+    ((StringBase<wchar_t> *)this)->set(&ch, 1);
+    return *this;
+}
