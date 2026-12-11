@@ -12,3 +12,9 @@ AsciiString &AsciiString::operator=(const char *str)
     StringBase<char>::set(str);
     return *this;
 }
+
+AsciiString &AsciiString::operator+=(const char *str)
+{
+    StringBase<char>::concat(str);
+    return *this;
+}
