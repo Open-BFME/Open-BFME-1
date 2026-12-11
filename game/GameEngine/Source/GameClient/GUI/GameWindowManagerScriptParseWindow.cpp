@@ -190,7 +190,12 @@ class Display00487F80 { public:
  virtual void s20(); virtual void s24(); virtual void s28();
  virtual int getWidth(); virtual int getHeight();
 };
-extern Display00487F80 *display00487F80;
+// Retail 0x012F1270 is Display *TheDisplay (data_rows.csv); the dir32 record
+// sanctions the address spelling below, so this TU references it by address and
+// casts to the two-method view it reads.
+// Retired spelling this TU alone emitted: ?display00487F80@@3PAVDisplay00487F80@@A
+class VDispatch;
+extern VDispatch *g_Va012F1270;
 class HeaderTemplateManager { public: GameFont *getFontFromTemplate(AsciiString name); };
 extern HeaderTemplateManager *TheHeaderTemplateManager;
 void readUntilSemicolon(File*,char*,int);
@@ -370,8 +375,8 @@ GameWindow *parseWindow( File *inFile, char *buffer )
 	}  // end if
 	else
 	{
-		parentSize.x = display00487F80->getWidth();
-		parentSize.y = display00487F80->getHeight();
+		parentSize.x = ((Display00487F80 *)g_Va012F1270)->getWidth();
+		parentSize.y = ((Display00487F80 *)g_Va012F1270)->getHeight();
 	}  // end else
 
 	// Initialize the instance data to the defaults
