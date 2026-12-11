@@ -115,7 +115,6 @@ dir32,0x01336E4C,??_B?1??getRva008877A0Singleton@@YAPAXXZ@51,the name encodes 0x
 dir32,0x01337A30,?g_pool01337A30@@3PAUStringPool008B3AA0@@A,"retail 0x01337A30 is already recorded as ?Rva00892ED0ReleaseTable@@3PAP6AXPAX@ZA (+29 more); reference that name, not a new one"
 dir32,0x0133F49C,?render_state_changed@DX8Wrapper@@2IA,"retail 0x0133F49C is already recorded as ?Rva0133F49CChanged@@3IA (+3 more); reference that name, not a new one"
 dir32,0x01340100,?RenderStates@DX8Wrapper@@0PAIA,"retail 0x01340100 is already recorded as ?RenderStates@DX8Wrapper@@1PAIA (+3 more); reference that name, not a new one"
-dir32,0x01340534,?D3DDevice@DX8Wrapper@@0PAVShadowDecalDevice007B14A0@@A,"retail 0x01340534 is already recorded as ?D3DDevice@DX8Wrapper@@0PAUBfmeDevice@@A (+47 more); reference that name, not a new one"
 dir32,0x01340564,?render_state_changes@DX8Wrapper@@0IA,"retail 0x01340564 is already recorded as ?ScreenRenderStateChanges@@3IA (+3 more); reference that name, not a new one"
 dir32,0x01340578,?g_bfmeCaps1340578@@3PAUBfmeVertexMaterialCaps@@A,"retail 0x01340578 is already recorded as ?BfmeCurrentCaps@@3PAEA (+7 more); reference that name, not a new one"
 dir32,0x01340600,?Vertex_Shader_Constants@DX8Wrapper@@2PAVVector4@@A,"retail 0x01340600 is already recorded as ?Vertex_Shader_Constants@DX8Wrapper@@0PAVVector4@@A (+1 more); reference that name, not a new one"

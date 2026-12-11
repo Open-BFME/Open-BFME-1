@@ -175,7 +175,7 @@ struct IDirect3DIndexBuffer8;
 
 // The D3D9 device interface; only the slots this body calls are named.
 #define DEVICE_SLOT(n) virtual void __stdcall slot##n();
-class ShadowDecalDevice007B14A0
+struct IDirect3DDevice8
 {
 public:
 	DEVICE_SLOT(00) DEVICE_SLOT(01) DEVICE_SLOT(02) DEVICE_SLOT(03) DEVICE_SLOT(04)
@@ -226,7 +226,7 @@ public:
 	static void Apply_Render_State_Changes();
 	static bool Has_Stencil();
 	static void Get_DX8_Render_State_Value_Name(StringClass &, unsigned long, unsigned int);
-	static ShadowDecalDevice007B14A0 *_Get_D3D_Device8() { return D3DDevice; }
+	static IDirect3DDevice8 *_Get_D3D_Device8() { return D3DDevice; }
 	static bool _Is_Triangle_Draw_Enabled() { return _EnableTriangleDraw; }
 protected:
 	static bool _EnableTriangleDraw;
@@ -299,7 +299,7 @@ public:
 	}
 
 private:
-	static ShadowDecalDevice007B14A0 *D3DDevice;
+	static IDirect3DDevice8 *D3DDevice;
 	static unsigned int RenderStates[256];
 	static unsigned int render_state_changes;
 	static RenderStateStruct render_state;
@@ -370,7 +370,7 @@ void W3DProjectedShadowManager::flush007B14A0(unsigned type, ShadowTexture007B6D
 	if (nShadowDecalVertsInBatch == 0 && nShadowDecalPolysInBatch == 0)
 		return;
 
-	ShadowDecalDevice007B14A0 *m_pDev = DX8Wrapper::_Get_D3D_Device8();
+	IDirect3DDevice8 *m_pDev = DX8Wrapper::_Get_D3D_Device8();
 	if (!m_pDev)
 		return;
 
