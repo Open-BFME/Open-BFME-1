@@ -23,3 +23,8 @@ UnicodeString::UnicodeString(const wchar_t *str, int len)
 {
     ((StringBase<wchar_t> *)this)->StringBase<wchar_t>::StringBase(str, len);
 }
+
+UnicodeString::UnicodeString(const UnicodeString &that, int start, int len)
+{
+    ((StringBase<wchar_t> *)this)->StringBase<wchar_t>::StringBase(*(const StringBase<wchar_t> *)&that, start, len);
+}
