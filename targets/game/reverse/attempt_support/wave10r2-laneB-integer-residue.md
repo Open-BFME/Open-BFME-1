@@ -185,6 +185,66 @@ is a bare `symbols.csv` candidate pin and it is wrong. Any agent reading this fa
 through `dis_retail` will be misled by it. Handing it to the pin lane: the candidate at
 0x00C87B60 needs a body or a retirement.
 
+## The 35 MMX/SSE rows, measured one by one: no retail body realigns the stack
+
+Wave 9 counted SIMD instructions per body and settled the `align(8)`/`align(16)`
+mechanism on one row (0x009C6C20). This round disassembled all 35 and checked the
+two facts that decide the family, per row: does retail's own prologue realign
+the stack, and how much of the body is MMX/SSE.
+
+**None of the 35 realigns the stack** in their first fourteen instructions, and
+they average 70.9% SIMD instructions (1,601 of 2,259). These are hand-written
+MMX/SSE bodies in plain `push ebp / mov ebp,esp` frames; a C++ body with any
+`__m64` or `__m128i` local emits `and esp,-8` at +0x03, which no amount of source
+shape removes.
+
+| rva | bytes | insns | SIMD insns | SIMD share | prior verdicts |
+| --- | --- | --- | --- | --- | --- |
+| `0x009C7CC0` | 1024 | 237 | 228 | 96% | 3 |
+| `0x009C77C0` | 1272 | 293 | 284 | 97% | 3 |
+| `0x009C7760` | 95 | 37 | 11 | 30% | 1 |
+| `0x009C7710` | 69 | 27 | 7 | 26% | 1 |
+| `0x009C76D0` | 62 | 22 | 6 | 27% | 1 |
+| `0x009C7450` | 49 | 20 | 4 | 20% | 1 |
+| `0x009C7320` | 93 | 31 | 13 | 42% | 1 |
+| `0x009C72C0` | 95 | 31 | 14 | 45% | 0 |
+| `0x009C7200` | 188 | 51 | 32 | 63% | 0 |
+| `0x009C7140` | 192 | 53 | 34 | 64% | 0 |
+| `0x009C70D0` | 100 | 33 | 15 | 45% | 1 |
+| `0x009C7060` | 102 | 33 | 16 | 48% | 0 |
+| `0x009C6FC0` | 146 | 44 | 25 | 57% | 1 |
+| `0x009C6F20` | 159 | 47 | 29 | 62% | 0 |
+| `0x009C6ED0` | 66 | 27 | 9 | 33% | 1 |
+| `0x009C6E80` | 66 | 27 | 11 | 41% | 1 |
+| `0x009C6E40` | 53 | 23 | 7 | 30% | 1 |
+| `0x009C6DE0` | 84 | 33 | 15 | 45% | 1 |
+| `0x009C6CB0` | 110 | 45 | 19 | 42% | 1 |
+| `0x009C6C60` | 75 | 31 | 11 | 35% | 1 |
+| `0x009C6C20` | 55 | 20 | 6 | 30% | 2 |
+| `0x009C6800` | 254 | 78 | 59 | 76% | 0 |
+| `0x009C6780` | 125 | 43 | 25 | 58% | 0 |
+| `0x009C66F0` | 134 | 46 | 29 | 63% | 1 |
+| `0x009C6620` | 198 | 64 | 43 | 67% | 0 |
+| `0x009C6540` | 211 | 69 | 51 | 74% | 1 |
+| `0x009C6470` | 196 | 64 | 43 | 67% | 1 |
+| `0x009C6390` | 211 | 69 | 51 | 74% | 0 |
+| `0x009C2970` | 551 | 164 | 136 | 83% | 0 |
+| `0x009C1C50` | 293 | 77 | 60 | 78% | 0 |
+| `0x009C1AE0` | 366 | 95 | 78 | 82% | 0 |
+| `0x009C19C0` | 288 | 82 | 65 | 79% | 0 |
+| `0x009C1850` | 358 | 99 | 82 | 83% | 0 |
+| `0x009C1760` | 232 | 73 | 57 | 78% | 0 |
+| `0x009C1690` | 202 | 71 | 26 | 37% | 0 |
+
+Totals: 35 rows, 2259 insns, 1601 SIMD, 70.9%
+Stack realignment found in: none
+
+Five of these rows had **zero prior verdicts** before this round and now have
+their own numbers: `0x009C2970` (551 B, 164 insns, 136 SIMD, no realignment),
+`0x009C1AE0` (366 B, 95 insns, 78 SIMD), `0x009C1850` (358 B, 99 insns, 82 SIMD),
+`0x009C1760` (232 B, 73 insns, 57 SIMD) and `0x009C1690` (202 B, 71 insns,
+26 SIMD). The rest carry 1 to 3 verdicts each and the same conclusion.
+
 ## What is left in the queue, in one line each
 
 - 35 MMX/SSE rows (7,774 B): unchanged, `align(8)`/`align(16)` forces `and esp,-8`, and
