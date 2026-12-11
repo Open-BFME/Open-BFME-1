@@ -10847,7 +10847,7 @@
   "before_sha256": "f7e5d09f1cbf930ac788454f477de0f8a34230a240809a07b39ad4de302464bb",
   "after_sha256": "d2b55bf8e53365558121bbc7b5b9e7ba359746f86886b4d7d44fffbbd6e4b1ec",
   "evidence": "targets/game/reverse/identity_evidence/00905140-gen-handle.md",
-  "reason": "The matched WaterRenderObjClass::ReAcquireResources source declares DX8Wrapper::Create_Render_Target as returning Gen_005D2040 and stores it in a Gen_005D2040 member. That signature refutes the bank’s RefCountPtr<TextureClass> return."
+  "reason": "The matched WaterRenderObjClass::ReAcquireResources source declares DX8Wrapper::Create_Render_Target as returning Gen_005D2040 and stores it in a Gen_005D2040 member. That signature refutes the bank\u2019s RefCountPtr<TextureClass> return."
  },
  {
   "old_path": "targets/game/reverse/attempts/0x00410f90.cpp",
@@ -22451,7 +22451,7 @@
   "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
   "reason": "the private MapObjectBase view is the class whose matched scalar deleting destructor 0x00087370 sits in retail table 0x0107C7DC, which dir32_addresses.csv records as ??_7Rva00087370Deleting@@6B@"
  },
-  {
+ {
   "old_path": "game/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/VeterancyCrateCollideExecute.cpp",
   "new_path": "game/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/VeterancyCrateCollideExecute.cpp",
   "old_name": "PlayerFilter0028AE90",
@@ -22460,8 +22460,8 @@
   "after_sha256": "0995fd8f47c34294703b07c746cfafe9add6fb2b659d91646c53610fd2941ab9",
   "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
   "reason": "the private PlayerFilter0028AE90 view is the filter class whose table retail reads at 0x01097144, recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@ and already spelled that way in AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp"
-},
-  {
+ },
+ {
   "old_path": "game/GameEngine/Source/GameLogic/Object/Update/CommandButtonHuntUpdateScanClosestTarget.cpp",
   "new_path": "game/GameEngine/Source/GameLogic/Object/Update/CommandButtonHuntUpdateScanClosestTarget.cpp",
   "old_name": "PlayerFilter0028AE90",
@@ -22470,8 +22470,8 @@
   "after_sha256": "396d46f5032d2306b12753b86c3042a0520db083164513ce168a4bb1ba8eb7ce",
   "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
   "reason": "the private PlayerFilter0028AE90 view is the filter class whose table retail reads at 0x01097144, recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@ and already spelled that way in AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp"
-},
-  {
+ },
+ {
   "old_path": "game/GameEngine/Source/GameClient/DrawableTiming0041E9E0.cpp",
   "new_path": "game/GameEngine/Source/GameClient/DrawableTiming0041E9E0.cpp",
   "old_name": "PlayerFilter0041E9E0",
@@ -22480,8 +22480,8 @@
   "after_sha256": "69f50df1f25c5f97fc2e8d661bfad85055cc8a2e2c048dd337925a870caa22ca",
   "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
   "reason": "the private PlayerFilter0041E9E0 view is the filter class whose table retail reads at 0x01097144, recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@ and already spelled that way in AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp"
-},
-  {
+ },
+ {
   "old_path": "game/GameEngine/Source/GameLogic/Object/Update/Rva002A1780NearestObject.cpp",
   "new_path": "game/GameEngine/Source/GameLogic/Object/Update/Rva002A1780NearestObject.cpp",
   "old_name": "PlayerFilter002A1780",
@@ -22490,8 +22490,8 @@
   "after_sha256": "a73343a98601a7c6c176374d5d1de86ae2246615c066f4e9a69dff3686a03872",
   "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
   "reason": "the private PlayerFilter002A1780 view is the filter class whose table retail reads at 0x01097144, recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@ and already spelled that way in AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp"
-},
-  {
+ },
+ {
   "old_path": "game/GameEngine/Source/GameLogic/System/VictorySystemNotifyCell.cpp",
   "new_path": "game/GameEngine/Source/GameLogic/System/VictorySystemNotifyCell.cpp",
   "old_name": "PlayerFilter002A1780",
@@ -22500,17 +22500,17 @@
   "after_sha256": "0e4ecb2ee238b4d89dc34db6ce81589c54508c8f0bc4ca20545ce479a86d737a",
   "evidence": "targets/game/reverse/attempt_support/20261207-laned-dir32-recorded-identity-corrections.md",
   "reason": "the private PlayerFilter002A1780 view is the filter class whose table retail reads at 0x01097144, recorded as ??_7Rva0016A9F0FunctorValueWrapper@@6B@ and already spelled that way in AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp"
-},
+ },
  {
- "old_path": "game/GameEngine/Source/GameLogic/AI/AttackStateMachineCtor.cpp",
- "new_path": "game/GameEngine/Source/GameLogic/AI/AttackStateMachineCtor.cpp",
- "old_name": "StateConditionFunction",
- "new_name": "rva0016AF70",
- "before_sha256": "74e958d4f7b48451318a326692cb25a21157c2cad3805979071e392744ce80ba",
- "after_sha256": "61e059a11a8d096e68e9fcae11c045604a51c5318d99fd2cd20ea82400f36c2e",
- "evidence": "targets/game/reverse/identity_evidence/0016af70-bfme2-donor.md",
- "reason": "StateConditionFunction remains the table callback typedef and the cast target. Only its operand changes from d_0016af70 to the matched predicate stored by the three direct retail callback relocations in AttackStateMachine."
-},
+  "old_path": "game/GameEngine/Source/GameLogic/AI/AttackStateMachineCtor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/AttackStateMachineCtor.cpp",
+  "old_name": "StateConditionFunction",
+  "new_name": "rva0016AF70",
+  "before_sha256": "74e958d4f7b48451318a326692cb25a21157c2cad3805979071e392744ce80ba",
+  "after_sha256": "61e059a11a8d096e68e9fcae11c045604a51c5318d99fd2cd20ea82400f36c2e",
+  "evidence": "targets/game/reverse/identity_evidence/0016af70-bfme2-donor.md",
+  "reason": "StateConditionFunction remains the table callback typedef and the cast target. Only its operand changes from d_0016af70 to the matched predicate stored by the three direct retail callback relocations in AttackStateMachine."
+ },
  {
   "old_path": "game/GameEngine/Source/Common/Rva0036E650BuildListDispatch.cpp",
   "new_path": "game/GameEngine/Source/Common/Rva0036E650BuildListDispatch.cpp",
@@ -22520,5 +22520,15 @@
   "after_sha256": "712e9ed2fae0bd556eb452f81d40746a579c5f15f76df81948f69e96cb138eb9",
   "evidence": "targets/game/reverse/identity_evidence/0036e650-name-entry-not-asciistring.md",
   "reason": "Retail 0x0036E650 walks the +0x54 range in 8-byte steps (sar 3, lea [eax+edi*8]) and copies a string at +0 plus a dword at +4, so the element is a string-plus-index record, not an AsciiString; the spelling was borrowed from BfmeTwoNameResolveBN.cpp's unrelated 4-byte string view and made both units emit different ??1AsciiStringBN@@QAE@XZ copies."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x005ccab0.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/System/FXParticleSystem/ParticleSystemTemplateWriteINI.cpp",
+  "old_name": "if",
+  "new_name": "Rva005EE070WriteIndentedLine",
+  "before_sha256": "0d6c7dab01aa97addaf2aee1eb370513fb2f0c412a1111147b52d2d01924aa88",
+  "after_sha256": "6d28fddf5b5e3fa0c19c32a9b6f6652adf89907d011cbab8523962fe50dc055e",
+  "evidence": "targets/game/reverse/attempt_support/20261211-005ccab0-stream-text-pin.md",
+  "reason": "False pair, not a rename: the 0d6c7dab bank spells the Priority/Shader/Type blocks as 'if (...) u1Call_005C7110(...)', which difflib aligns against the neighbouring Rva005EE070WriteIndentedLine call of the converted body (0x005CCAB0 writeINI landed 2026-12-11). The converted source keeps every call name the bank used and renames nothing; 'if' is a control keyword the checker's KEYWORDS set does not list."
  }
 ]
