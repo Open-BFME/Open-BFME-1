@@ -1,5 +1,5 @@
 // ?parseModuleName@ThingTemplate@@KAXPAVINI@@PAX1PBX@Z
-// partial score=0.95 date=2026-09-28
+// partial score=0.9365 date=2026-09-28
 // cl: /DNDEBUG /MD /EHsc /Oy- /Igame/Libraries/Source/WWVegas/WWLib
 // BFME ThingTemplate::parseModuleName at retail RVA 0x001458A0.
 //
