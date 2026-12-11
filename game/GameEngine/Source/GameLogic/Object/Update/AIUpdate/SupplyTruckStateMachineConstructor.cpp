@@ -47,14 +47,22 @@ public:
     static bool ownerAvailableForSupplying(State *, void *);
 };
 extern void j_000032dd();
-class SupplyTruckBusyState : public State {
+// 0x010C94C8 and 0x010C9538 are the vftables the dir32 record owns as
+// ??_7Rva002C62D0State@@6B@ and ??_7Rva002C63A0State@@6B@. Same shape as
+// RegroupingState/DockingState above: novtable suppresses the private vftable
+// and the inline ctor stores the recorded one, so every body keeps its bytes.
+// retired debt: ??_7SupplyTruckBusyState@@6B@ replaced with ??_7Rva002C62D0State@@6B@
+// retired debt: ??_7SupplyTruckIdleState@@6B@ replaced with ??_7Rva002C63A0State@@6B@
+extern "C" void *__identifier("??_7Rva002C62D0State@@6B@")[];
+extern "C" void *__identifier("??_7Rva002C63A0State@@6B@")[];
+class __declspec(novtable) SupplyTruckBusyState : public State {
 public:
-    SupplyTruckBusyState(StateMachine *m) : State(m, AsciiString("SupplyTruckBusyState")) {}
+    SupplyTruckBusyState(StateMachine *m) : State(m, AsciiString("SupplyTruckBusyState")) { *(volatile void **)this = (void *)__identifier("??_7Rva002C62D0State@@6B@"); }
     virtual ~SupplyTruckBusyState();
 };
-class SupplyTruckIdleState : public State {
+class __declspec(novtable) SupplyTruckIdleState : public State {
 public:
-    SupplyTruckIdleState(StateMachine *m) : State(m, AsciiString("SupplyTruckIdleState")) {}
+    SupplyTruckIdleState(StateMachine *m) : State(m, AsciiString("SupplyTruckIdleState")) { *(volatile void **)this = (void *)__identifier("??_7Rva002C63A0State@@6B@"); }
     virtual ~SupplyTruckIdleState();
 };
 class SupplyTruckWantsToPickUpOrDeliverBoxesState : public State {
