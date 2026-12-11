@@ -161,7 +161,11 @@ extern "C" const char __identifier("??_7?$DefaultParticleModule@$04@FXParticleSy
 // retired debt: ?g_0111182C@@3QBDB replaced with ??_7?$DefaultParticleModule@$04@FXParticleSystem@@6BT1A1_005DD290@@@
 extern "C" const char __identifier("??_7?$DefaultParticleModule@$04@FXParticleSystem@@6BT1A1_005DD290@@@")[];
 #define g_0111182C __identifier("??_7?$DefaultParticleModule@$04@FXParticleSystem@@6BT1A1_005DD290@@@")
-extern const char g_01111824[];
+// retired debt: ?g_01111824@@3QBDB replaced with
+// ??_7?$DefaultParticleModule@$04@FXParticleSystem@@6BParticleModuleSnapshotSlice@1@@
+// (dir32_addresses.csv records that table at 0x01111824)
+extern "C" const char __identifier("??_7?$DefaultParticleModule@$04@FXParticleSystem@@6BParticleModuleSnapshotSlice@1@@")[];
+#define g_01111824 __identifier("??_7?$DefaultParticleModule@$04@FXParticleSystem@@6BParticleModuleSnapshotSlice@1@@")
 // Gate debt ?g_011132E8@@3QBDB: reference ??_7LightningEmissionModule@FXParticleSystem@@6BParticleModuleSnapshotSlice@1@@.
 extern "C" void *__identifier("??_7LightningEmissionModule@FXParticleSystem@@6BParticleModuleSnapshotSlice@1@@")[];
 // retired debt: ?g_011132EC@@3QBDB replaced with ??_7LightningEmissionModule@FXParticleSystem@@6BParticleModuleCategorySlice@1@@
