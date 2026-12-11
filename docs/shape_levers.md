@@ -28,6 +28,32 @@ listed in `targets/game/reverse/identity_evidence/0073cb10-window-scheduling.md`
 Source:
 `game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewMoveAlongWaypointPathBfme.cpp`.
 
+## A POD copy assignment is retail's `movsd` block copy, not element stores (2026-12-11)
+
+`Coord3D::operator=`/`Coord3DBase::operator=` (0x007B9CB0's editor twins at
+0x00015DDD and 0x00014F3B, 18 B, engine profile `-O1 -Gy -GR- -EHsc`) and
+`IRegion2D::operator=` (0x0001B039, 19 B) copy a 12- or 16-byte aggregate.
+Retail is the compiler's own block copy: `push esi; mov esi,[esp+8]; push edi;
+mov eax,ecx; mov edi,eax; movsd x3/x4; pop edi; pop esi; ret 4`. Measured with
+`worldbuilder.py probe`:
+
+- element stores (`x = that.x; y = that.y; z = that.z;`): 25 B, three `movss`,
+  no `edi` push and no `movsd`;
+- the same three stores in reverse order: 25 B, same shapes reordered;
+- `*(Coord3DBlock *)this = *(const Coord3DBlock *)&that;` with a file-local
+  `struct Coord3DBlock { float value[3]; };`: EXACT, and the 16-byte
+  `IRegion2DBlock { int value[4]; }` reproduces the `movsd`-quad body.
+
+Measured effect only. The plausible cause is that a same-sized named aggregate
+selects the compiler's block-move idiom, which a member-wise assignment never
+does even when the members are contiguous and scalar. Sources:
+`worldbuilder/Libraries/Source/Math/MathCoord3D.cpp`,
+`worldbuilder/Libraries/Source/Math/MathRegion3D.cpp`. A related trap for
+template members: a shared length helper (`?stringLength@@YAHPBD@Z`, or the
+template form) becomes an authored PROC in a target-owned TU and blocks the row;
+`static`, `__forceinline` and template specialization of the helper all still
+emit it, so specialize the *member* and take the length inline instead.
+
 ## Three-word status rotation (ESI/EDI/EBX): complement in one inline `flip()` with its high-word mask (2026-12-10)
 
 `FireWeaponCollide::shouldFireWeapon` (0x00216690, 139 B, `/DNDEBUG /DWIN32
