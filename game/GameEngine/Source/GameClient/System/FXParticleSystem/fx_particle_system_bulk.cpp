@@ -115,7 +115,10 @@ extern "C" int __cdecl atexit(void (__cdecl *function)());
 // (one #define covers all 27 use sites; the emitted reference is the recorded name)
 extern "C" void *__identifier("??_7?$BasicTimerClass@VSystemTimerClass@@@@6B@")[];
 #define g_vtbl_01073744 __identifier("??_7?$BasicTimerClass@VSystemTimerClass@@@@6B@")
-extern void *g_vtbl_01073758[];
+// retired debt ?g_vtbl_01073758@@3PAPAXA: use recorded owner ??_7ModuleTemplate@FXParticleSystem@@6B@
+// (one #define covers all 28 use sites; the emitted reference is the recorded name)
+extern "C" void *__identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")[];
+#define g_vtbl_01073758 __identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")
 // retired debt ?g_vtbl_01073760@@3PAPAXA: use recorded owner ??_7?$CategoryModuleInfo@$0A@@FXParticleSystem@@6B@
 extern "C" void *__identifier("??_7?$CategoryModuleInfo@$0A@@FXParticleSystem@@6B@")[];
 // retired debt ?g_vtbl_0110F978@@3PAPAXA: use recorded owner ??_7BaseY005E7360Secondary@@6B@
