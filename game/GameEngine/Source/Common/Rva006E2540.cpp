@@ -197,7 +197,12 @@ public:
     virtual void pad137();
     virtual void slot228(int);
 };
-extern Display006E2540 *g_012F7FE0;
+// Retail 0x012F7FE0 is owned by
+// BaseHeightMapRenderObjClass *TheTerrainRenderObject (data_rows.csv). The local
+// vtable-ABI view carries the slot this TU calls, so cast at the use.
+// Retired spelling this TU alone emitted: ?g_012F7FE0@@3PAVDisplay006E2540@@A
+class BaseHeightMapRenderObjClass;
+extern BaseHeightMapRenderObjClass *TheTerrainRenderObject;
 
 class Matrix3D;
 #include "../../../Libraries/Include/Lib/Coord3D.h"
@@ -309,6 +314,6 @@ void Rva006E2540::update() {
         fc4.x=value.x*factor;
         fc4.y=value.y*factor;
         fc4.z=value.z*factor;
-        if(clientAt()->slot68()%10==0) g_012F7FE0->slot228(0);
+        if(clientAt()->slot68()%10==0) ((Display006E2540 *)TheTerrainRenderObject)->slot228(0);
     }
 }
