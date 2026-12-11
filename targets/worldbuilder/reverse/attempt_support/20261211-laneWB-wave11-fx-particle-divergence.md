@@ -107,7 +107,7 @@ the vtable pair (which is where the pop lands correctly) is not usable: includin
 `fx_particle_system.h` pulls in six extra `PROC`s (both base destructors, three
 `??_G` scalars and the class destructor) and the definition check refuses it.
 
-### Four rows, three of which did not finish
+### Remaining rows
 
 The call targets of all four are **exported**, so `_relocate`'s kind-20 route
 check (which resolves against `_exports`, not against landed rows) is not the
@@ -115,12 +115,13 @@ obstacle. Each stops on something else:
 
 | row | RVA | bytes | what stops it |
 | --- | --- | --- | --- |
-| `??0RandomAlphaKeyframe@…@@QAE@XZ` | 0x0035049 | 44 | source shape: retail zeroes `var`'s `[0]`, `[4]`, `[8]` *before* the `?setRange@GameClientRandomVariable@@QAEXMMW4DistributionType@1@@Z(0.0f, 0.0f, 1)` call and `[0Ch]` after it, so the initializer is not the header's plain `setRange(...); frame = 0.0f;` and the field order of `GameClientRandomVariable` has to be settled first |
+| `??0RandomAlphaKeyframe@…@@QAE@XZ` | 0x0035049 | 44 | **landed after this note was first written** (see `RandomAlphaKeyframeCtor.cpp`): the source zeroes `var`'s `[0]`, `[4]`, `[8]` before the `?setRange@GameClientRandomVariable@@QAEXMMW4DistributionType@1@@Z(0.0f, 0.0f, 1)` call and `[0Ch]` after it |
 | `??1ParticleSystemInfo@…@@UAE@XZ` | 0x0039FDD | 75 | SEH: the body opens `mov eax, 0x010716E7; call 0x007E1FF8` (`__EH_prolog`) and closes `mov fs:[0], ecx; leave`. 0x007E1FF8 has no export identity and 0x010716E7 is the `__ehhandler$…` record, so neither relocation can be verified |
 | `??0ParticleSystemInfo@…@@QAE@ABV01@@Z` | 0x003A03A | 293 | same SEH prologue, plus three `??0?$StringBase@D@@AAE@ABV0@@Z` calls |
 | `??4ParticleSystemInfo@…@@QAE@AAV01@ABV01@@Z` | 0x00351C1 | 236 | **landed after this note was first written** (see `ParticleSystemInfoAssign.cpp`): it is the compiler-generated memberwise assignment over the layout `fx_particle_system_bulk.cpp` documents (offsets 4, 8, 0Ch, 10h, 14h, 20h, 24h, 28h, 34h, 40h, 44h, 50h, 5Ch, 68h, 6Ch, 78h, 7Ch, 80h–83h, 84h, 94h). The editor body is 236 bytes against the game's 341, and a `worldbuilder/` unit that includes `fx_particle_system.h` will trip the definition check on the inline `StringBase` instantiations, so it needs a frozen layout and an `__identifier` call binding — the same shape as the landed template rows |
 
-The three StringBase entry points the last two rows call are themselves
+The two rows below still open are both SEH-framed destructor chains, and the
+three StringBase entry points they call are themselves
 extent-clean exports with `game/Libraries/Source/string/StringBase.cpp` rows in
 the game ledger (0x0012C400 `?releaseBuffer@?$StringBase@D@@AAEXXZ`, 137 bytes;
 0x0012C6D0 `??0?$StringBase@D@@AAE@ABV0@@Z`, 122 bytes), so they are landable
