@@ -85,8 +85,6 @@ dir32,0x010C722C,??_7FoundationAIUpdateIface3@@6B@,"retail 0x010C722C is already
 dir32,0x010C8E30,??_7Rva010C8E90Base@@6B@,"retail 0x010C8E30 is already recorded as ??_7BfmeWorkerInterfaceTail1@@6B@ (+1 more); reference that name, not a new one"
 dir32,0x010C8E90,??_7SupplyTruckAIUpdate@@6BRva010C8E90Base@@@,"retail 0x010C8E90 is already recorded as ??_7SupplyTruckAIUpdate@@6B@; reference that name, not a new one"
 dir32,0x010C9280,??_7SupplyTruckStateMachine@@6B@,"retail 0x010C9280 is already recorded as ??_7Rva002C59E0TailDtor@@6B@; reference that name, not a new one"
-dir32,0x010C93F8,??_7DockingState@@6B@,"retail 0x010C93F8 is already recorded as ??_7Rva002C61F0State@@6B@; reference that name, not a new one"
-dir32,0x010C9460,??_7HarvestingState@@6B@,"retail 0x010C9460 is already recorded as ??_7Rva002C6260State@@6B@; reference that name, not a new one"
 dir32,0x010C94C8,??_7SupplyTruckBusyState@@6B@,"retail 0x010C94C8 is already recorded as ??_7Rva002C62D0State@@6B@; reference that name, not a new one"
 dir32,0x010C9538,??_7SupplyTruckIdleState@@6B@,"retail 0x010C9538 is already recorded as ??_7Rva002C63A0State@@6B@; reference that name, not a new one"
 dir32,0x010C995C,??_7RootFilter0041E9E0@@6B@,"retail 0x010C995C is already recorded as ?g_target_002C74F0@@3HA; reference that name, not a new one"

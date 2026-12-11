@@ -73,14 +73,23 @@ public:
     RegroupingState(StateMachine *m) : State(m, AsciiString("RegroupingState")) { *(volatile void **)this = (void *)__identifier("??_7Rva002C6170State@@6B@"); }
     virtual ~RegroupingState();
 };
-class DockingState : public State {
+// 0x010C93F8 and 0x010C9460 are the vftables the dir32 record owns as
+// ??_7Rva002C61F0State@@6B@ and ??_7Rva002C6260State@@6B@; the two private
+// class names below were the unrecorded spelling of those debts. Same shape as
+// RegroupingState above: novtable suppresses the private vftable, and the
+// inline ctor stores the recorded one.
+// retired debt: ??_7DockingState@@6B@ replaced with ??_7Rva002C61F0State@@6B@
+// retired debt: ??_7HarvestingState@@6B@ replaced with ??_7Rva002C6260State@@6B@
+extern "C" void *__identifier("??_7Rva002C61F0State@@6B@")[];
+extern "C" void *__identifier("??_7Rva002C6260State@@6B@")[];
+class __declspec(novtable) DockingState : public State {
 public:
-    DockingState(StateMachine *m) : State(m, AsciiString("DockingState")) {}
+    DockingState(StateMachine *m) : State(m, AsciiString("DockingState")) { *(volatile void **)this = (void *)__identifier("??_7Rva002C61F0State@@6B@"); }
     virtual ~DockingState();
 };
-class HarvestingState : public State {
+class __declspec(novtable) HarvestingState : public State {
 public:
-    HarvestingState(StateMachine *m) : State(m, AsciiString("HarvestingState")) {}
+    HarvestingState(StateMachine *m) : State(m, AsciiString("HarvestingState")) { *(volatile void **)this = (void *)__identifier("??_7Rva002C6260State@@6B@"); }
     virtual ~HarvestingState();
 };
 SupplyTruckStateMachine::SupplyTruckStateMachine(Object *owner)
