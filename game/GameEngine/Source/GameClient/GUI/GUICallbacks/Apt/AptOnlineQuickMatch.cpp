@@ -782,7 +782,13 @@ class WindowManager;
 extern WindowManager *g_rva012F19E8WindowManager;
 struct Rva0055A240Context {char opaque00[0x250]; unsigned rva250;};
 struct Rva0055A240Global {char opaque00[0x34]; Rva0055A240Context *rva34;};
-extern Rva0055A240Global *g_rva012F4ABC;
+// Retail 0x012F4ABC is owned by
+// BfmeAptScreenOnlineQuickMatch *g_s4Guard0055BC20 (data_rows.csv); this TU
+// reads two nested fields of it, so keep the offset view and cast.
+// Retired spelling this TU alone emitted: ?g_rva012F4ABC@@3PAURva0055A240Global@@A
+class BfmeAptScreenOnlineQuickMatch;
+extern BfmeAptScreenOnlineQuickMatch *g_s4Guard0055BC20;
+static inline Rva0055A240Global *s4At() { return (Rva0055A240Global *)g_s4Guard0055BC20; }
 void Rva00559840QuickMatch::rva0055A240() {
   HandleBuddyResponses();
   HandlePersistentStorageResponses();
@@ -816,7 +822,7 @@ void Rva00559840QuickMatch::rva0055A240() {
       callback.raw=j_00021328;
       typedef void (__cdecl *Send)(void *,const UnicodeString &,const UnicodeString &,Rva00559280FunctorSingleHolder);
       ((Send)bfmeSendZB)(0,TheGameText->fetch("GUI:Error"),TheGameText->fetch("GUI:NATNegotiationFailed"),Rva00559280FunctorSingleHolder(FunctorBindingSingle(callback.method,(FunctorTargetSingle*)this)));
-      ((BfmeLevelAN *)g_rva012F19E8WindowManager)->bfmeBuildAN(g_rva012F4ABC->rva34->rva250,(int)"CallChild",1,(int)"CloseFoundAndReset",0,0,0,0);
+      ((BfmeLevelAN *)g_rva012F19E8WindowManager)->bfmeBuildAN(s4At()->rva34->rva250,(int)"CallChild",1,(int)"CloseFoundAndReset",0,0,0,0);
       return;
     }
   }
@@ -931,7 +937,7 @@ void Rva00559840QuickMatch::rva0055A240() {
         case QM_WORKING: {UnicodeString s; s.format(TheGameText->fetch("QM:WORKING"),resp.qmStatus.poolSize);} break;
         case QM_POOLSIZE: {UnicodeString s; s.format(TheGameText->fetch("QM:POOLSIZE"),resp.qmStatus.poolSize);} break;
         case QM_MATCHED: {
-          unsigned level = g_rva012F4ABC->rva34->rva250;
+          unsigned level = s4At()->rva34->rva250;
           BfmeLevelAN *manager = (BfmeLevelAN *)g_rva012F19E8WindowManager;
           manager->bfmeBuildAN(level,(int)"CallChild",1,(int)"DoOpenFound",0,0,0,0);
           handleMatched(resp);
