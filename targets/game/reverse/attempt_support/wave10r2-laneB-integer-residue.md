@@ -68,27 +68,38 @@ verdicts are about fragments, not about the function.
 
 ## Five corrections to the wave-9/round-1 record
 
-### 1. `0x001043B0` `writeDict`: the row is 20 bytes too long, and the body is 5 sites away
+### 1. `0x001043B0` `writeDict`: CORRECTED twice -- the 572 extent is right, the tail is the function's own table
 
-Retail's body ends on `mov dword ptr fs:[0],ecx / pop ebx / add esp,0x1c / ret 4` at
-+0x21a..+0x227. The next twenty bytes are **not code**: at `0x001045D8` retail holds
-five RVAs -- `0x005044F9`, `0x00504525`, `0x00504549`, `0x0050456D`, `0x0050458D` --
-a five-entry table with no encoder operand pointing at it. `dis_retail.py` decodes them
-as `stc / inc esp / push eax / add byte ptr [0x49005045],ah`, which is what a table looks
-like when it is read as instructions.
+I first reported this row as "20 bytes too long, proven extent 552", on the
+evidence that retail's body ends on `ret 4` at +0x21a..+0x227 and the twenty
+bytes at 0x001045D8 are five 4-byte values (0x005044F9, 0x00504525, 0x00504549,
+0x0050456D, 0x0050458D) that `dis_retail.py` decodes as
+`stc / inc esp / push eax / add byte ptr [0x49005045],ah`.
 
-- **Proven extent: 552, not the ledger's 572.** That is a third to add to the queue's
-  three proven corrections. `probe.py ... --size 552` gives retail=552 and leaves the
-  same 13 differing bytes, so our body is 552 bytes of code plus `probe`'s padding, and
-  the row's 5 "structural differences" were entirely the table tail.
-- The real residue is five **register/order sites, 13 bytes**, the first at +0x0c8:
-  retail `mov ecx,[ebx+0x10] / inc ecx / lea edx,[esp+0x14] / mov [ebx+0x10],ecx /
-  push edx` against ours `mov eax,[ebx+0x10] / lea edx,[esp+0x14] / inc eax / push edx /
-  mov [ebx+0x10],eax`. The counter (an `m_nextId`-shaped member at `+0x10`) is in ECX in
-  retail and EAX in ours; the scheduler then places the address-of local on either side
-  of the `inc`.
-- Wave 9 recorded this row's stash as "for another symbol". That is stale: the bank
-  defines `?writeDict@DataChunkOutput@@QAEXABVDict@@@Z` exactly.
+**That conclusion was wrong, and the object file refutes it.** Our own compiled
+COMDAT for `?writeDict@DataChunkOutput` is 572 bytes, and its `.text` section
+carries exactly 30 relocations, five of which sit at VAs 0x228, 0x22c, 0x230,
+0x234, 0x238 -- the five dwords after the `ret 4`. They are a five-entry table
+of code addresses that `writeDict` uses, the compiler fills them at link time,
+and the object simply shows zeros there. Retail's five values are the same table
+with its real targets.
+
+So the ledger's 572 is correct, `probe.py` was right to compare 572 against 572,
+and the row must not be resized. What the 13 differing bytes actually are:
+
+- the five table entries' relocation **targets** (retail points at 0x005044F9 and
+  friends; our five relocations go to different symbols -- this is what
+  `probe.py` reports as "3 relocation site(s) do not align");
+- the displacements of two unresolved calls (`call 0x783590` at +0x1d6 and
+  +0x200, whose displacement bytes +0x201 etc. are unmasked because an
+  unresolved call is emitted with a zero displacement and no relocation).
+
+`callees.py 0x001043B0 572` lists 12 distinct named call targets, so this row is
+a **callee/table-identity** problem, not a register-allocation or extent problem:
+the five table entries must name the same functions retail's do. That is exactly
+the case the lane file describes -- "a link failure against a real retail body
+usually means a callee is named wrong, not that the body is wrong" -- and it is
+the most actionable row in the queue.
 
 ### 2. `0x0021FDC0`: the round-1 "liveness" premise is refuted by the prologue
 

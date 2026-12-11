@@ -5258,27 +5258,37 @@ meeting has another cause. Do not re-run this lever.
 Evidence: `targets/game/reverse/re_attempts.log` entry for 0x00293990;
 `targets/game/reverse/attempt_support/wave10r2-laneB-integer-residue.md`.
 
-## A lift's extent can swallow a jump table: check that the bytes after `ret` decode as code (2026-12-11)
+## Bytes after a lift's `ret` can be its own link-time table: check the object's relocations before resizing (2026-12-11)
+
+Not a shape lever -- a check that cost a wrong extent claim this round, kept
+because the reasoning is easy to repeat.
 
 Mismatch: 0x001043B0 `?writeDict@DataChunkOutput` (lift row, 572 B) recompiled to
-572 bytes with 13 differing bytes and **five structural differences**, all after
-+0x228.
+572 bytes with 13 differing bytes and five "structural differences", all after
++0x228. Retail's body ends on `mov fs:[0],ecx / pop ebx / add esp,0x1c / ret 4`
+at +0x21a..+0x227, and the next twenty bytes are five dwords --
+0x005044F9, 0x00504525, 0x00504549, 0x0050456D, 0x0050458D -- that
+`dis_retail.py` decodes as `stc / inc esp / push eax / add byte
+ptr [0x49005045],ah`.
 
-What the tail really is: retail's body ends on
-`mov fs:[0],ecx / pop ebx / add esp,0x1c / ret 4` at +0x21a..+0x227, and the next
-twenty bytes at 0x001045D8 are five RVAs -- 0x005044F9, 0x00504525, 0x00504549,
-0x0050456D, 0x0050458D. `dis_retail.py` decodes them as
-`stc / inc esp / push eax / add byte ptr [0x49005045],ah`, and `probe.py` counts
-the difference as structural.
+The tempting reading ("the extent is 20 bytes too long; proven size 552") is
+wrong. Our own COMDAT is 572 bytes and its `.text` section has 30 relocations,
+five of them at VAs 0x228, 0x22c, 0x230, 0x234, 0x238 -- the five dwords after
+the `ret 4` are a table of code addresses the compiler fills at link time, and
+the object shows zeros there. Retail's five values are the same table.
 
-Effect: measuring the same bank with `--size 552` leaves the same 13 bytes and
-drops the five structural differences to zero. A lift byte-matches whatever
-extent it claims (`lift_lane.py`'s own note), so an extent that runs past the
-`ret` will always look like a body defect.
+How to tell the two cases apart (`build/experiments/<hash>/object-*.obj` holds
+the last probe compile):
 
-Check: after the last `ret` in a lift row, decode the remaining bytes and look
-for 4-byte little-endian values that land inside `.text`. If they do, the extent
-is too long and the row needs a size correction before any body work.
+- if the object has DIR32 relocations inside the suspicious tail, the tail is
+  part of the function: do not resize the row, and read the residue as
+  table-target identity (`callees.py <rva> <size>` lists what it points at);
+- if it has none and the bytes decode as data, the extent really is too long.
+
+Measured residue on this row after the check: the five table entries' relocation
+targets differ from retail's, and two calls (`call 0x783590` at +0x1d6 and
++0x200) have unresolved zero displacements -- so it is a callee/table-identity
+row, not an allocation row, and it is the most actionable one in the queue.
 
 Source: `targets/game/reverse/attempt_support/wave10r2-laneB-integer-residue.md`.
 
