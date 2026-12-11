@@ -1,4 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System
+// DIR32 debt this unit emits: retail stores the ILT thunk 0x0044454E
+// for the reference ??1MoveHint0043AAD0@@QAE@XZ, so the operand is the thunk and not its body.
+// targets/game/reverse/symbols.csv pins that name at the thunk (see the row note).
 // DIR32 debt this unit emits: retail stores the ILT thunk 0x00438BBD
 // for the reference ??1Map0044B780@@QAE@XZ, so the operand is the thunk and not its body.
 // targets/game/reverse/symbols.csv pins that name at the thunk (see the row note).
