@@ -94,12 +94,26 @@ and the row must not be resized. What the 13 differing bytes actually are:
   +0x200, whose displacement bytes +0x201 etc. are unmasked because an
   unresolved call is emitted with a zero displacement and no relocation).
 
-`callees.py 0x001043B0 572` lists 12 distinct named call targets, so this row is
-a **callee/table-identity** problem, not a register-allocation or extent problem:
-the five table entries must name the same functions retail's do. That is exactly
-the case the lane file describes -- "a link failure against a real retail body
-usually means a callee is named wrong, not that the body is wrong" -- and it is
-the most actionable row in the queue.
+The last link in the chain, measured after the first correction: retail's
+`writeDict` has `jmp dword ptr [esi*4 + 0x5045d8]` at +0x142, i.e. a switch
+dispatch through a table at VA 0x005045D8 = **RVA 0x001045D8 = row+0x228**, and
+its five entries decode to RVAs 0x001044F9, 0x00104525, 0x00104549, 0x0010456D
+and 0x0010458D -- all five inside the row. Our object's five relocations at
+0x228..0x238 point at `$L34407`, `$L34408`, `$L34409`, `$L34410`, `$L34412`, the
+same case labels. So the tail is the function's own switch table, both sides
+agree on its shape, and the 572-byte extent is right beyond doubt.
+
+`callees.py 0x001043B0 572` lists 12 distinct named call targets, one of which
+-- the `call 0x783590` at +0x1d6 and +0x200 -- has **no ledger row at all**, and
+that is the row's real residue together with the 13-byte register/order window at
++0xc8. Concrete plan for the next session:
+
+1. identify 0x00783590 (no `functions.csv` row; find it through the writers'
+   table or its callers) and pin it, or give the source the correct callee;
+2. then attack the +0xc8 window: retail keeps the id counter in ECX and stores
+   `[ebx+0x10]` before `push edx`, ours uses EAX and stores after.
+
+Everything else in the 552 bytes of code matches.
 
 ### 2. `0x0021FDC0`: the round-1 "liveness" premise is refuted by the prologue
 
