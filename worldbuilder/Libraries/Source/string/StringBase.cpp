@@ -49,3 +49,4 @@ template void StringBase<wchar_t>::set(wchar_t);
 template bool StringBase<char>::isNotNone() const;
 template bool StringBase<wchar_t>::isNotNone() const;
 template void StringBase<char>::swap(StringBase<char> &);
+template void StringBase<wchar_t>::swap(StringBase<wchar_t> &);
