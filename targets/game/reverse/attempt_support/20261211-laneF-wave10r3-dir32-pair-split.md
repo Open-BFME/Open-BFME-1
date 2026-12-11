@@ -205,3 +205,49 @@ whose recorded owner is `?R2Data01083CFC@@3HA`, an int datum no vtable mangling
 can equal), `?g_rva012F0770`/`?g00251530Va012F0898`/`?TheDX8MeshRenderer`
 (two-owner contradictions for a maintainer), and the four DX8Wrapper access twins
 (`@@0`/`@@2` vs the recorded `@@1`, a `dx8wrapper.h` contract -> full gate).
+
+## 10. The one row this round fully characterised: 0x012B5AB0
+
+`?gameWindowFieldList@@3PAUGameWindowParse@@A` is not stale and not
+unspellable — the table is **live** at
+`game/GameEngine/Source/GameClient/GUI/GameWindowManagerScript.cpp:1677` and the
+row's own `pass-test` answer ("no source spells") is a `locate_source`
+limitation (`GameWindowManagerScript.cpp` has 31 matched rows and spells the bare
+identifier `gameWindowFieldList`, never the decorated name).
+
+It is **one record short**. Diffing our initializer against retail
+0x012B5AB0 record by record (8 B: `char *name; Bool (*parse)(...)`):
+
+```
+idx  ours                                        retail
+ 3   SYSTEMCALLBACK -> parseSystemCallback       SYSTEMCALLBACK -> 0x00886850
+ 4   INPUTCALLBACK  -> parseInputCallback        WINCLASS       -> 0x008867A0   <-- missing
+ 5   TOOLTIPCALLBACK -> parseTooltipCallback     INPUTCALLBACK  -> 0x00886900
+ ...  everything else identical, ours shifted one slot
+ 46  NULL/NULL terminator                        TOOLTIP        -> 0x00885AB0
+                                                 NULL/NULL terminator
+```
+
+so retail's extent is 48 records = 384 B, ours is 47 = 376 B, and
+`add_data_match` refuses exactly there:
+`initializer differs from retail at +0x170`, `sizeof(...) = 376`.
+
+Two things have to happen before this row closes, in this order:
+
+1. **A body at 0x008867A0.** `functions.csv` has no row anywhere in 0x008867xx
+   and the tree has no `parseWinClass`/`WINCLASS` at all, so the array cannot
+   reference the record's parser. That is a reconstruction target for the normal
+   queue, not for this lane.
+2. **Then the data row**, which is fully pinned already: extent 0x180 is bounded
+   above by 0x012B5C30, where an unrelated parser table starts (LAYOUTINIT
+   0x00416EF5, LAYOUTUPDATE 0x004466C3, LAYOUTSHUTDOWN 0x0042A987 — code targets
+   outside the 0x0088xxxx GUI parser block), and below by 0x012B5AB0 itself.
+
+Also measured: the definition must lose its `static`. A TU-local `gameWindowFieldList`
+is **discarded** by the compiler (the object does not define the symbol), which is
+why `add_data_match` first answered "is not defined once in …manager_script.obj";
+with `static` removed the unit still builds `Functions: OK 31/31` and
+`DIR32 addresses: OK (43 reference(s) checked)`. I reverted that because a
+376-byte definition placed at 0x012B5AB0 would move the 0x012B5C30 table down 8 B
+and break a data layout that is currently correct — the linkage change belongs in
+the same commit as the missing record, not before it.
