@@ -3,6 +3,11 @@
 // readable body of ??1InGameUI@@UAE@XZ: game/GameEngine/Source/GameClient/InGameUI.cpp
 // Handoff: targets/game/reverse/attempt_support/20261107-0044ae70-ingameui-dtor.md
 // Retail 0x0044AE70, 936 bytes.
+// DIR32 debt this unit emits: the container teardown at 0x0044AFFB stores the ILT thunk
+// 0x00418949 of the placeholder class List00442C90, i.e. the reference
+// ??1List00442C90@@QAE@XZ, whose jmp reaches 0x004CEBD0 (the ledger's
+// ??1?$_List_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ). symbols.csv
+// pins that thunk name, so the DIR32 row no longer needs a baseline line.
 // The primary vtable identifies InGameUI at +0. The Snapshot vtable sits at +8.
 // Retail cleanup sites set the member offsets. Compile-time checks verify each offset.
 // The destructor uses thirty EH states and destroys twenty-eight members in reverse order.
