@@ -124,6 +124,25 @@ public:
 	virtual void secondarySlot();
 };
 
+// Address 0x010A1E00 is one table with one recorded identity:
+// ??_7Rva001EF4F0@@6B@, whose constructor TinyVfptrCtors.cpp rows at 0x001EF4F0.
+// `<1>`'s implicit table spelled it ??_7?$BezierProjectileBehaviorSecondaryBase@$00@@6B@,
+// so that specialisation is novtable and stores the recorded table itself; `<2>`
+// keeps its implicit table (its address carries several recorded names).
+extern "C" void *__identifier("??_7Rva001EF4F0@@6B@")[];
+
+template <>
+class __declspec(novtable) BezierProjectileBehaviorSecondaryBase<1>
+{
+public:
+	BezierProjectileBehaviorSecondaryBase(void)
+	{
+		*(volatile void **)this = (void *)__identifier("??_7Rva001EF4F0@@6B@");
+	}
+
+	virtual void secondarySlot();
+};
+
 // vector elements: retail copies them 12 bytes at a time (__copy instantiates on
 // Coord3D*), so only the size reaches the bytes.
 #include "../../../../../Libraries/Include/Lib/Coord3D.h"
