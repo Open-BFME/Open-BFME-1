@@ -12,6 +12,13 @@
 // GetLengthSqrd2D, Normalize, normalize, Scale, both Sub, equals): each row
 // lives with a retail-verified inline COMDAT emitter.  GetLength2D stays here
 // as an inline definition (Normalize2D inlines it).
+//
+// operator+=(const Coord3DBase &) joins them: retail 0x00148730 (33 bytes) is
+// the same three-add pick-any body that the inline definitions emit, and an
+// exclusive out-of-line copy here made the link keep a strong definition ahead
+// of three identical COMDATs (the `duplicates` blocker on
+// AI/AIAttackApproachTargetState_updateInternal.cpp).  Its row now lives with
+// that inline emitter; nothing here defines it.
 
 Coord3D::Coord3D(const Coord2D &that)
 {
@@ -89,14 +96,6 @@ Coord3D &Coord3D::operator+=(const Coord2D &that)
 {
     x += that.x;
     y += that.y;
-    return *this;
-}
-
-Coord3D &Coord3D::operator+=(const Coord3DBase &that)
-{
-    x += that.x;
-    y += that.y;
-    z += that.z;
     return *this;
 }
 
