@@ -185,9 +185,16 @@ deleted by any tool this lane may use. A stale row is not the same as an open na
    0x012BADE8`, then NULL (40 B) — the source only lists four (Default, BW,
    MotionBlur, CrossFade) so five lists must be identified. Each list is
    `{... , NULL}` (0x012BAE14 = `012BC340, 012BC304, 012BC2E8, 0`) and its entries
-   are shader objects the DIR32 record already holds, so `data_rows.Resolver`
-   resolves them: row the sixteen lists bottom-up and both master rows follow with
-   no source change beyond the two initializers.
+   are shader objects. Measured this round: `TerrainShaderList` (0x012BAE14) and
+   `FlatTerrainShaderList` (0x012BAE24) rowed cleanly because their objects are in
+   the dir32 record; the other five fail at `+0x0` on their own object --
+   0x012BBF84, 0x012BBF90, 0x012BC0B4/0x012BC0C8, 0x012BC080, 0x012BBF48 have no
+   retail address in any ledger -- so those five shader objects are the next group,
+   not the lists. `MasterFilterList` is further away: five of its nine lists are
+   missing from the source entirely (contents 0x012BADCC = 0x01307284/0x013072B8,
+   0x012BADD8 = 0x013073C0, 0x012BADB4 = 0x013071D4/0x013071E4, 0x012BADE0 =
+   0x01307348, 0x012BADE8 = 0x01307228), and the four the source does list map in
+   source order to 0x012BADA4, 0x012BADC0, 0x012BADAC, 0x012BADF0.
 4. **`0x0134B0E8` `TheDX8MeshRenderer` is a genuine two-owner contradiction, not a
    spelling**: the data row says a 4-byte pointer (`DX8Wrapper::Do_Onetime_
    Device_Dependent_Inits` stores `new DX8MeshRendererClass`), `dxwrapper.cpp`
