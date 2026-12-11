@@ -138,7 +138,19 @@ class __declspec(novtable) ST_Iface1 { public: virtual void slot00() = 0; };
 class __declspec(novtable) ST_Iface2 { public: virtual void slot00() = 0; private: unsigned int m_unreconstructed_10[3]; };
 class __declspec(novtable) ST_Iface3 { public: virtual void slot00() = 0; };
 class __declspec(novtable) ST_Iface4 { public: virtual void slot00() = 0; private: unsigned char m_unreconstructed_28[0x340 - 0x28]; };
-class Rva010C8E90Base { public: virtual ~Rva010C8E90Base(); virtual void slot00(); };
+// Address 0x010C8E30 is one table with one recorded identity:
+// ??_7BfmeWorkerInterfaceTail1@@6B@ (the record also lists a second name for the
+// same address, so either spelling satisfies the check). This view spelled it
+// ??_7Rva010C8E90Base@@6B@.
+extern "C" void *__identifier("??_7BfmeWorkerInterfaceTail1@@6B@")[];
+
+class __declspec(novtable) Rva010C8E90Base
+{
+public:
+	Rva010C8E90Base(void) { *(volatile void **)this = (void *)__identifier("??_7BfmeWorkerInterfaceTail1@@6B@"); }
+	virtual ~Rva010C8E90Base();
+	virtual void slot00();
+};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SupplyTruckAIUpdate.h
 class SupplyTruckAIUpdateModuleData
