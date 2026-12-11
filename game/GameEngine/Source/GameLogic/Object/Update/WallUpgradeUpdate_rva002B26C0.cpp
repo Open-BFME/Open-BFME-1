@@ -101,9 +101,15 @@ public:
 };
 
 
-class Rva000FBDC0Filter : public PartitionFilter {
+// Retail 0x010860B0 is already recorded as ?g_target_000FBDC0@@3HA
+// (dir32_addresses.csv); both private views of this filter (here and in
+// BuildAssistant_moveObjectsForConstruction.cpp) spell it themselves, so both
+// move together.
+// retired debt: ??_7Rva000FBDC0Filter@@6B@ replaced with ?g_target_000FBDC0@@3HA
+extern "C" int __identifier("?g_target_000FBDC0@@3HA");
+class __declspec(novtable) Rva000FBDC0Filter : public PartitionFilter {
 public:
-    Rva000FBDC0Filter() {}
+    Rva000FBDC0Filter() { *(volatile void **)this = (void *)&__identifier("?g_target_000FBDC0@@3HA"); }
     virtual ~Rva000FBDC0Filter() {}
     virtual Bool allow(Object *);
 };

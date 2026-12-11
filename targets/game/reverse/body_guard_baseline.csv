@@ -33,7 +33,6 @@ dir32,0x0107388B,?TheNullChr@?1??str@?$StringBase@D@@QBEPBDXZ@4DB,"retail 0x0107
 dir32,0x0107F984,??_7NameKeyGenerator@@6B@,"retail 0x0107F984 is already recorded as ??_7Rva0008FE00Owner@@6B@; reference that name, not a new one"
 dir32,0x01083CFC,??_7Rva000CBA50@@6B@,"retail 0x01083CFC is already recorded as ?R2Data01083CFC@@3HA; reference that name, not a new one"
 dir32,0x01083D34,??_7Rva000CBAF0@@6B@,"retail 0x01083D34 is already recorded as ?Gen01083D34@@3HA; reference that name, not a new one"
-dir32,0x010860B0,??_7Rva000FBDC0Filter@@6B@,"retail 0x010860B0 is already recorded as ?g_target_000FBDC0@@3HA; reference that name, not a new one"
 dir32,0x010860C4,??_7Rva000FC2E0Filter@@6B@,"retail 0x010860C4 is already recorded as ??_7DecalMeshClass@@6B@; reference that name, not a new one"
 dir32,0x01089644,??_7Rva001129B0@@6BSubsystemInterface@@@,"retail 0x01089644 is already recorded as ??_7BfmeOwnCE@@6BSubsystemInterface@@@ (+1 more); reference that name, not a new one"
 dir32,0x0108E9F0,??_7RunOffMapBehaviorModuleData@@6B@,"nothing in the ledger owns 0x0108E9F0. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
