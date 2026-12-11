@@ -47,6 +47,19 @@ Coord3D &Coord3D::SetMaxVect()
     return *this;
 }
 
+// Retail copies the twelve bytes as three movsd at 0x00015DDD, the compiler's
+// own block copy rather than three separate stores; naming the block keeps that
+// shape.
+struct Coord3DBlock {
+    float value[3];
+};
+
+Coord3D &Coord3D::operator=(const Coord3D &that)
+{
+    *(Coord3DBlock *)this = *(const Coord3DBlock *)&that;
+    return *this;
+}
+
 // Retail stores the three zeros in member order (0x000156C9): fldz/fstp to
 // +0, +4 and +8, the forward order SetZero above does not use.
 void Coord3D::zero()
