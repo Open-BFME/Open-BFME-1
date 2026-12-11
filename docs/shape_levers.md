@@ -5341,3 +5341,27 @@ fragment is not a verdict on the function, and the queue does not distinguish
 them.
 
 Source: `targets/game/reverse/attempt_support/wave10r2-laneB-integer-residue.md`.
+
+## An extent sweep must not stop at the first RET when a branch targets past it (2026-12-11)
+
+Mismatch: a WorldBuilder engine row is rejected as "extent lacks following INT3
+boundary evidence" at 51 bytes when retail is 55 and the body is exactly right.
+
+`?normalize@Coord3D@@QAEXXZ` at 0x00015481 has **two tails**. The main path ends
+at a RET at 0x000154B3; the early-out branch `jnp 0x000154B4` targets a second
+three-instruction tail (`fstp st(0); pop esi; ret`) whose last byte is followed
+by INT3 at 0x000154B8. A sweep that stops at the first RET tests the byte after
+0x000154B3, finds 0xDD instead of 0xCC, and discards a landable row.
+
+Rule: decode forward, record the highest immediate branch target seen, and only
+accept a candidate end at a `ret`/`jmp` when that end is at or past every
+recorded target; then require 0xCC. `target_verify._extent` never rejects an
+inner RET itself (it decodes only the object's own bytes), so this is a sweep
+bug, not a verifier limit: over 130 open WorldBuilder family exports the naive
+sweep reports 65 extent-ok and the corrected one reports 125.
+
+The converse still holds: an extent that *starts* by running into a first RET
+with nothing branching past it is a one-byte body followed by the next
+function, and is not landable.
+
+Source: `targets/worldbuilder/reverse/attempt_support/20261211-laneD-wave10r4-engine-families.md`.
