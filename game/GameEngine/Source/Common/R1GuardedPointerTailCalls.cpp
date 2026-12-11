@@ -115,8 +115,8 @@ void Rva004AD970::go() { if( m_receiver ) m_receiver->update(); }
 class Rva00681A80 { public: void go(); char m_lead[ 8 ]; BFMEConnectionManager *m_receiver; };
 void Rva00681A80::go() { if( m_receiver ) m_receiver->sendLoadCompleteCommand(); }
 
-class Rva007D2340 { public: void go(); char m_lead[ 8 ]; TextureClass *m_receiver; };
-void Rva007D2340::go() { if( m_receiver ) m_receiver->Release_Ref(); }
+class Rva007D2360 { public: ~Rva007D2360(); char m_lead[ 8 ]; TextureClass *m_receiver; };
+Rva007D2360::~Rva007D2360() { if( m_receiver ) m_receiver->Release_Ref(); }
 
 class Rva007D2350 { public: void go(); char m_lead[ 8 ]; TextureClass *m_receiver; };
 void Rva007D2350::go() { if( m_receiver ) m_receiver->Release_Ref(); }
