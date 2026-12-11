@@ -21,6 +21,11 @@ typedef bool Bool;
 // Map0044B780:     0002254D / 00038BBD -> 0044B780 / 0044AE60
 // List00442C90:    00026A8A / 00018949 -> 00442C90 / 000CEBD0
 // RadiusDecalTemplate: 00029C71 / 00023B41 -> 00458830 / 001D6450
+// The destructor's own spelling, so `repair_queue.py pass-test` can find this
+// unit: ??1RadiusDecalTemplate@@QAE@XZ. Its base 0x00423B41 is the ILT thunk the
+// constructor's unwind map stores, and ilt_oracle CONFIRMS the name at that slot
+// (p_false 5.9e-4), so symbols.csv pins it there instead of at the body
+// 0x001D6450. The constructor's base 0x00429C71 already resolves.
 // The cleanup table corroborates each array's start, stride and count.
 struct MoveHint0043AAD0 {
     MoveHint0043AAD0();
