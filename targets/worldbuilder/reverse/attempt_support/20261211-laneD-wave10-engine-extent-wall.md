@@ -115,3 +115,44 @@ ledger change beyond their own row.
 The scratch drivers were untracked under `build/wbscan/` and are gone with
 `build/`. The three steps above plus `git show` on the six `WorldBuilder:
 match` commits of this session reproduce every number.
+
+## Addendum: the twelve `Xfer::operator==` rows and a measured compile trap
+
+The best remaining vein is twelve rows, all with a valid padded extent, no
+assertion preamble and no unexported callee:
+
+    ??8Xfer@@UAEAAV0@AAUCoord3DBase@@@Z   0x0007B9CB0  retail 45, ours 44
+    ??8Xfer@@UAEAAV0@AAUICoord3D@@@Z      0x0007B9CE0  retail 45, ours 44
+    ??8Xfer@@UAEAAV0@AAVCoord2D@@@Z       0x0007B9DB0  retail 45, ours 44
+    ??8Xfer@@UAEAAV0@AAUICoord2D@@@Z      0x0007B9DE0  retail 45, ours 44
+    ??8Xfer@@UAEAAV0@AAURealRange@@@Z     0x0007B9EB0  retail 45, ours 44
+    ??8Xfer@@UAEAAV0@AAURGBColor@@@Z      0x0007B9EE0  retail 45, ours 44
+    ??8Xfer@@UAEAAV0@AAURGBAColorReal@@@Z 0x0007B9F10  retail 45, ours 44
+    ??8Xfer@@UAEAAV0@AAURGBAColorInt@@@Z  0x0007B9F40  retail 45, ours 44
+    ??8Xfer@@UAEAAV0@AAURegion3D@@@Z      0x0007B9D10  retail 65, ours 65
+    ??8Xfer@@UAEAAV0@AAUIRegion3D@@@Z     0x0007B9D60  retail 65, ours 65
+    ??8Xfer@@UAEAAV0@AAURegion2D@@@Z      0x0007B9E10  retail 65, ours 65
+    ??8Xfer@@UAEAAV0@AAUIRegion2D@@@Z     0x0007B9E60  retail 65, ours 65
+
+The 44/45 difference is one instruction choice. Retail materialises the
+address for the second `XferEnum` into eax before the pushes
+(`mov eax, [esp+8]`, `mov edx, [esi]`, `push 0xc`, `push eax`, `push 0`,
+`mov ecx, esi`, `call [edx+0x94]`); the game source reloads the stack slot
+(`push 0xc`, `push [esp+0xc]`, `mov ecx, esi`, `push 0`, `call [eax+0x94]`), so
+the same source reproduces the game row only. Authoring a shadow editor TU is
+the right shape of fix, and the two obvious spellings were tried:
+
+- `void *p = &v; XferEnum(0, p, 12);` after the string call;
+- the same with the game TU's full include list (`xfer.h`, `ascii_string.h`,
+  `unicode_string.h`, `snapshot.h`, `coord3d.h`, `coord2d.h`, `icoord.h`,
+  `region.h`, `color.h`).
+
+**Both hang cl.exe's `-EP` preprocessing for over four minutes at 100% CPU**,
+from a shadow TU under `build/worldbuilder/scratch/` and from
+`worldbuilder/GameEngine/Source/Common/System/Xfer.cpp`, while the real
+`game/GameEngine/Source/Common/System/Xfer.cpp` with the identical `// cl:`
+include list preprocesses in seconds. Four attempts, same result; the scratch
+file was removed, no non-matching source was left in the tree. Start from the
+question "why does `-EP` diverge between the two paths" before re-authoring:
+compare `-EP` output sizes for the game TU and the shadow TU, or copy the game
+TU wholesale and delete bodies from it, rather than writing a minimal shadow TU.
