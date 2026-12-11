@@ -230,7 +230,45 @@ start) or the class spelling differs.
    0x010860C4 to `??_7DecalMeshClass@@6B@`. Both reconstructions are 32 bytes at
    one address: one of them is wrong and byte evidence cannot say which.
 
-## 9. Leads for the next round
+## 9. The five phase-2 respells, each measured dead (do not retry)
+
+The lane file's phase 2 lists the rows whose reference could name the ledger's
+own symbol. Each of the plausible ones is dead for a reason a tool states:
+
+1. **`??1BfmeGdElem36` + `??0BfmeGdElem36` 0x004128FA / 0x00436E7B
+   (`GlobalDataConstructor.cpp`) → `GdElemSlot`.** The class is a stand-in for
+   the 36-byte terrain-lighting slot and the record already owns the dtor's
+   operand: `??1GdElemSlot@@QAE@XZ,0x004128FA`. The rename still fails, twice
+   over: `??0GdElemSlot@@QAE@XZ` is CONTRADICTED where retail's ctor operand
+   reaches (`ilt_oracle check … 0x36E7B` → `CONTRADICTED p_false=3.26e-04`,
+   slot 44158), so renaming the class *moves* the ctor finding instead of
+   closing it and leaves a new unbaselined one (`0x36E7B` is an `E9` thunk to
+   `0x00083440`, i.e. a thunk target the ILT does not name `??0GdElemSlot`); and
+   the TU carries 2 `?dup_` rows, which is §3's rule.
+2. **`??1Rva00386070` 0x0042A8E2 (`GameLogicConstructor.cpp`) →
+   `??1Rva00386080AsciiStringElement`.** The class's *constructor* is a matched
+   row under the old spelling (`??0Rva00386070@@QAE@XZ` 0x00386070), and the
+   array construction calls it: renaming the class renames that call to
+   `??0Rva00386080AsciiStringElement`, which no ledger row carries, so the byte
+   gate emits a zero displacement (`unresolved call`) and the TU fails. The two
+   ledger names disagree with each other as well — the ctor places the class at
+   0x00386070, the dtor's name at 0x00386080.
+3. **`??0Rva001976F0` 0x00439C2A → `??0Rva001976D0`.** The body the operand's
+   thunk reaches *is* `??0Rva001976D0@@QAE@XZ` (matched, 23 B,
+   `R3ScalarFieldConstructors.cpp`), and the predicate would pass on that name.
+   But no single emitter exists — three units spell the class
+   (`R4TwoMemberDestructors.cpp:78`, `SidesListCtorThunk.cpp:125`,
+   `SidesListDestructorThunk.cpp:126`), `locate_source` refuses, so `pass-test`
+   cannot delete the line; and renaming the class renames the matched
+   `??1Rva001976F0@@QAE@XZ` row at 0x001976F0.
+4. **`??_7Gen006EF850@@6B@` 0x0111EDD0 → `??_7W3DDisplay@@6B@`.** Renaming the
+   class renames the matched `??0Gen006EF850@@QAE@XZ` body and its size check;
+   wave 9 §6 already recorded this and put the three W3DDisplay statics in a
+   separate view instead.
+5. **`??_7Rva000FC2E0Filter@@6B@` 0x010860C4 → `??_7DecalMeshClass@@6B@`.**
+   Not a name dispute: two 32-byte reconstructions claim 0x000FC2E0 (§8.3).
+
+## 10. Leads for the next round
 
 1. **Do not re-run this lane's survey.** The 85 emitterless rows are outside what
    any tool can close; the 40 emitter rows are classified above by refusal text.
