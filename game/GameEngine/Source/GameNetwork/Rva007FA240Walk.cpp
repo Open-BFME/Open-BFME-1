@@ -65,7 +65,7 @@ public:
 	void scan(void *key);
 	void dispatch(void *a, void *b);
 	int onAccept(void *a);
-	void onBusy(void *a);
+	int onBusy(void *a);
 	void helper(void *slot, int line) throw();
 	void clearSlot(void *slot);
 
