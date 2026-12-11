@@ -4,7 +4,6 @@ dir32,0x0040C5E0,?ownerNotDockingOrIdle@SupplyTruckStateMachine@@SA_NPAVState@@P
 dir32,0x004128FA,??1BfmeGdElem36@@QAE@XZ,"retail 0x004128FA is already recorded as ??1GdElemSlot@@QAE@XZ; reference that name, not a new one"
 dir32,0x0041C445,?isForcedIntoBusyState@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z,"nothing in the ledger owns 0x0041C445. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0041E6F0,??1Rva0069CEE0@@QAE@XZ,the name encodes 0x0069CEE0 but retail reads 0x0041E6F0
-dir32,0x0042254D,??0Map0044B780@@QAE@XZ,"nothing in the ledger owns 0x0042254D. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x00423A1F,??0Rva006ABC60@@QAE@XZ,the name encodes 0x006ABC60 but retail reads 0x00423A1F
 dir32,0x00426A8A,??0List00442C90@@QAE@XZ,"nothing in the ledger owns 0x00426A8A. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0042A392,??_F?$vector@UGen00026F35@@V?$allocator@UGen00026F35@@@_STL@@@_STL@@QAEXXZ,"nothing in the ledger owns 0x0042A392. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
