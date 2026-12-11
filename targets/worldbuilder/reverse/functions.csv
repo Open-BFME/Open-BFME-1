@@ -237,3 +237,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??6@YAAAVDebug@@AAV0@ABURegion2D@@@Z,0x0001BE47,47,matched,worldbuilder/Libraries/Source/Math/MathRegion2D.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??6@YAAAVDebug@@AAV0@ABUIRegion2D@@@Z,0x0001BE81,47,matched,worldbuilder/Libraries/Source/Math/MathRegion2D.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ?setFromInt@RGBColor@@QAEXH@Z,0x0001BC2D,73,matched,worldbuilder/Libraries/Source/Math/MathColor.cpp,engine-size,export,deepseek-v4-1-flash-1017
+?normalize@Coord3D@@QAEXXZ,0x00015481,55,matched,worldbuilder/Libraries/Source/Math/MathCoord3D.cpp,engine-size,export,deepseek-v4-1-flash-1017

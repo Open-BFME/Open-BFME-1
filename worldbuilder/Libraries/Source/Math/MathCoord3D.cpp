@@ -95,3 +95,20 @@ Coord3D::Coord3D(float x, float y, float z)
     this->y = y;
     this->z = z;
 }
+
+// The editor's normalize (0x00015481, 55 bytes) is the donor's own spelling:
+// the length is taken out of line, a zero length returns early through a
+// separate `fstp st(0); pop esi; ret` tail that sits *after* the main path's
+// RET, and the non-zero path multiplies by 1/len. The extent is therefore 55
+// bytes and not the 51 a first-RET linear sweep reports: the early-out branch
+// targets 0x000154B4, past the main RET at 0x000154B3.
+void Coord3D::normalize()
+{
+    float len = length();
+    if (len != 0.0f) {
+        float scale = 1.0f / len;
+        x *= scale;
+        y *= scale;
+        z *= scale;
+    }
+}
