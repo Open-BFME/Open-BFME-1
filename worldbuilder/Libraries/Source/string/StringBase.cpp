@@ -72,6 +72,12 @@ bool operator==(const StringBase<char> &left, const StringBase<char> &right)
     return left.compare(right) == 0;
 }
 
+template <>
+bool operator!=(const StringBase<char> &left, const StringBase<char> &right)
+{
+    return left.compare(right) != 0;
+}
+
 template void StringBase<char>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::clear();
