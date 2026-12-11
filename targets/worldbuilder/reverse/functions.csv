@@ -210,3 +210,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??0UnicodeString@@QAE@PBGH@Z,0x0001EAD2,22,matched,worldbuilder/Libraries/Source/WWVegas/WWLib/unicode_string.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??0UnicodeString@@QAE@ABV0@HH@Z,0x0001EB03,26,matched,worldbuilder/Libraries/Source/WWVegas/WWLib/unicode_string.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??4UnicodeString@@QAEAAV0@G@Z,0x0001CCDA,30,matched,worldbuilder/Libraries/Source/WWVegas/WWLib/unicode_string.cpp,engine-size,export,deepseek-v4-1-flash-1017
+??YUnicodeString@@QAEAAV0@G@Z,0x0001CCFF,30,matched,worldbuilder/Libraries/Source/WWVegas/WWLib/unicode_string.cpp,engine-size,export,deepseek-v4-1-flash-1017

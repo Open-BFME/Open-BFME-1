@@ -35,3 +35,10 @@ UnicodeString &UnicodeString::operator=(wchar_t c)
     ((StringBase<wchar_t> *)this)->set(&ch, 1);
     return *this;
 }
+
+UnicodeString &UnicodeString::operator+=(wchar_t c)
+{
+    wchar_t ch = c;
+    ((StringBase<wchar_t> *)this)->concat(&ch, 1);
+    return *this;
+}
