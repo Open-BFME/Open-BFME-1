@@ -13,6 +13,18 @@ void Region3D::zero()
     z_max = 0.0f;
 }
 
+// IRegion2D's copy assignment is the compiler's sixteen-byte block copy - four
+// movsd, ret 4 at 0x0001B039 - the same shape as the landed Coord3D operator=.
+struct IRegion2DBlock {
+    int value[4];
+};
+
+IRegion2D &IRegion2D::operator=(const IRegion2D &that)
+{
+    *(IRegion2DBlock *)this = *(const IRegion2DBlock *)&that;
+    return *this;
+}
+
 // The game row for this body lives in taintmanager_impl.cpp, the TU that
 // instantiates the inline copy constructor; the editor's own copy is here.
 Region3D::Region3D(const Region3D &that)
