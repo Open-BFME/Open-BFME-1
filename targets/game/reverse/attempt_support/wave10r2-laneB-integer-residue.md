@@ -174,16 +174,27 @@ directive overrides it. On `0x00293990` `FlammableUpdate::tryToIgnite`:
 Do not spend another round on `/Os` for this queue. (A control on a second row was not
 run; the prologue divergence makes the result decisive for this family.)
 
-## Identity note found on the way: a wrong `symbols.csv` candidate misreads the family
+## Correction to a lead I published earlier this round: there is no stray pin
 
-`dis_retail.py 0x00293990` labels the call at +0x1ee `??0GameSpyGroupRoom@@QAE@ABV0@Z`
-and the body then reads like lobby code. It is not: `callers_of.py 0x00293990` gives
-`?update@FireSpreadUpdate`, `?onDamage@FlammableUpdate` and `?helper@Rva002EFB20`, which
-fixes the identity as `FlammableUpdate::tryToIgnite`. There is **no ledger row at
-0x00C87B60** (`rg 0x00C87B60 targets/game/reverse/functions.csv` is empty), so that label
-is a bare `symbols.csv` candidate pin and it is wrong. Any agent reading this family
-through `dis_retail` will be misled by it. Handing it to the pin lane: the candidate at
-0x00C87B60 needs a body or a retirement.
+An earlier commit in this session (and its `re_attempts.log` row) said the
+`??0GameSpyGroupRoom@@QAE@ABV0@Z` label on 0x00293990's call at +0x1ee was "a
+bare `symbols.csv` candidate pin with no ledger row". That was wrong, and the
+error is mine:
+
+`dis_retail.py` prints call targets as **VAs** and subtracts 0x400000 to look up
+its label. The printed `call 0xc87b60` is RVA **0x00887B60**, which has a matched
+ledger row -- `??0?$StringBase@D@@AAE@ABV0@@Z` (121 B,
+`game/Libraries/Source/string/StringBase.cpp`) -- and four deliberate aliases on
+the same body (`??0BuddyInfo`, `??0GameSpyGroupRoom`, the `list<FXNugget*>`
+copy ctor, ...), each carrying `object-symbol=?0?$StringBase@D@@...; C++ alias`
+in its note. So the label is a documented alias cluster, not a stray candidate,
+and no pin needs repair.
+
+What survives from the observation: `FlammableUpdate::tryToIgnite` calls the
+StringBase<char> copy constructor, which is a real and useful statement about
+that body's residue (it is one of the calls whose placement differs), and the
+address printed by dis_retail must always be read as a VA before it is searched
+in `functions.csv`.
 
 ## The 35 MMX/SSE rows, measured one by one: no retail body realigns the stack
 
