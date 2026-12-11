@@ -156,7 +156,10 @@ extern "C" const char __identifier("??_7BfmeAptScreenLanLobby@@6BBfmeAptScreenBa
 // retired debt: ?g_01105A74@@3QBDB replaced with ??_7BfmeAptScreenLanLobby@@6BS4Owner@@@
 extern "C" const char __identifier("??_7BfmeAptScreenLanLobby@@6BS4Owner@@@")[];
 #define g_01105A74 __identifier("??_7BfmeAptScreenLanLobby@@6BS4Owner@@@")
-extern const char g_01105A28[];
+// retired debt: ?g_01105A28@@3QBDB replaced with ??_7BfmeAptScreenLanLobby@@6B@
+// (dir32_addresses.csv records the primary table at 0x01105A28 under that name)
+extern "C" const char __identifier("??_7BfmeAptScreenLanLobby@@6B@")[];
+#define g_01105A28 __identifier("??_7BfmeAptScreenLanLobby@@6B@")
 
 class BfmeAptScreenSecondary
 {
