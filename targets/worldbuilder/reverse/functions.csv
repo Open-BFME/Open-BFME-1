@@ -244,3 +244,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??8Xfer@@UAEAAV0@AAUIRegion2D@@@Z,0x007B9E60,65,matched,game/GameEngine/Source/Common/System/Xfer.cpp,engine-speed,export,deepseek-v4-1-flash-1017
 ??8Xfer@@UAEAAV0@AAUCoord3DBase@@@Z,0x007B9CB0,45,matched,game/GameEngine/Source/Common/System/Xfer.cpp,engine-speed,export,deepseek-v4-1-flash-1017
 ??8Xfer@@UAEAAV0@AAUICoord3D@@@Z,0x007B9CE0,45,matched,game/GameEngine/Source/Common/System/Xfer.cpp,engine-speed,export,deepseek-v4-1-flash-1017
+??8Xfer@@UAEAAV0@AAVCoord2D@@@Z,0x007B9DB0,45,matched,game/GameEngine/Source/Common/System/Xfer.cpp,engine-speed,export,deepseek-v4-1-flash-1017
