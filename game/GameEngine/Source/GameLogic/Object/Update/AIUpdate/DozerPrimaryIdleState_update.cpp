@@ -258,10 +258,21 @@ public:
 	PartitionFilter *m_next;
 };
 
-class PartitionFilterSamePlayer : public PartitionFilter
+// Retail 0x01097144 is already recorded as
+// ??_7Rva0016A9F0FunctorValueWrapper@@6B@ (dir32_addresses.csv); both private
+// views of this filter spell it themselves, so both stamp. novtable suppresses
+// the private table and the ctor stores the recorded one -- first, before the
+// member store, which is the order retail emits.
+// retired debt: ??_7PartitionFilterSamePlayer@@6B@ replaced with ??_7Rva0016A9F0FunctorValueWrapper@@6B@
+extern "C" void *__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@")[];
+class __declspec(novtable) PartitionFilterSamePlayer : public PartitionFilter
 {
 public:
-	PartitionFilterSamePlayer(const Player *player) : m_player(player) {}
+	PartitionFilterSamePlayer(const Player *player)
+	{
+		*(volatile void **)this = (void *)__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@");
+		m_player = player;
+	}
 	virtual ~PartitionFilterSamePlayer() {}
 	virtual Bool allow(Object *obj);
 
