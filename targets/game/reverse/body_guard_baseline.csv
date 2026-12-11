@@ -62,7 +62,6 @@ dir32,0x010BBE90,??_7BattlePlanUpdate@@6BSpecialPowerUpdateInterface@@@,"retail 
 dir32,0x010C1324,??_7ProneUpdate@@6BUpdateModuleInterface@@@,"nothing in the ledger owns 0x010C1324. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010C1330,??_7ProneUpdate@@6BBehaviorModuleInterface@@@,"nothing in the ledger owns 0x010C1330. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010C13F4,??_7ProneUpdate@@6BObjectModule@@@,"nothing in the ledger owns 0x010C13F4. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
-dir32,0x010C722C,??_7FoundationAIUpdateIface3@@6B@,"retail 0x010C722C is already recorded as ??_7Rva002B9D50@@6B@; reference that name, not a new one"
 dir32,0x010C8E30,??_7Rva010C8E90Base@@6B@,"retail 0x010C8E30 is already recorded as ??_7BfmeWorkerInterfaceTail1@@6B@ (+1 more); reference that name, not a new one"
 dir32,0x010C8E90,??_7SupplyTruckAIUpdate@@6BRva010C8E90Base@@@,"retail 0x010C8E90 is already recorded as ??_7SupplyTruckAIUpdate@@6B@; reference that name, not a new one"
 dir32,0x010C9280,??_7SupplyTruckStateMachine@@6B@,"retail 0x010C9280 is already recorded as ??_7Rva002C59E0TailDtor@@6B@; reference that name, not a new one"

@@ -110,10 +110,22 @@ private:
 	int m_pad;
 };
 
+// Address 0x010C722C is one table with one recorded identity:
+// ??_7Rva002B9D50@@6B@ (TinyVfptrCtors.cpp rows that class's constructor at
+// 0x002B9D50). This view's private table spelled it
+// ??_7FoundationAIUpdateIface3@@6B@, so the base subobject's vptr store names
+// the record instead.
+extern "C" void *__identifier("??_7Rva002B9D50@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h
-class FoundationAIUpdateIface3
+class __declspec(novtable) FoundationAIUpdateIface3
 {
 public:
+	FoundationAIUpdateIface3(void)
+	{
+		*(volatile void **)this = (void *)__identifier("??_7Rva002B9D50@@6B@");
+	}
+
 	virtual void iface3Slot00() = 0;
 	virtual void iface3Slot04() = 0;
 	virtual void iface3Slot08() = 0;
