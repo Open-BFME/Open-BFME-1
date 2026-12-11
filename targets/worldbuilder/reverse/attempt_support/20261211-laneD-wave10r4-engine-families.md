@@ -112,9 +112,9 @@ pass establishes which view the editor used.
   and `cos` from MSVCR71.dll, so import-routed callees in this image resolve
   normally; it is only the static-CRT helpers that do not.
 
-## Wall: assertions, with the exact reason (the rest of the pool)
+## Wall: assertions, with the exact reason (99 of the 124)
 
-The remaining open family bodies (58) all open with the same three-step check
+The remaining open family bodies (99) all open with the same three-step check
 preamble. Wave 9 and wave 10 both recorded it; the root cause is now pinned
 down and it is one address:
 
@@ -130,8 +130,7 @@ function that the editor's export list does not carry. `_relocate` requires an
 unresolved callee to be an `ff 25` import stub, so no reconstruction of the
 assert-carrying variant can be verified however exactly it is spelled. This is
 the same gap Lane A's `20261208-laneA-view-family-blockers.md` records from the
-editor side. Do not respend it: 29 `coord2d.cpp`, 32 `coord3d.cpp`, 18
-`region.cpp`, 4 `icoord.cpp` open names are behind it.
+editor side. Do not respend it.
 
 ## Reproducing the current open set
 
@@ -147,9 +146,13 @@ editor side. Do not respend it: 29 `coord2d.cpp`, 32 `coord3d.cpp`, 18
    constructor and assignment operator (`??0Class@@`, `??4Class@@`), which
    alone hides 5 of the 9 pool rows.
 2. extent: the corrected sweep above. 128 of the 133 pass.
-3. triage by callee: the assert preamble (0x0012E0E0) for 58, the shared zero
-   pool for 9, unexported callees for 2, sub-object members for 2, and the
-   twelve `??8Xfer@@UAEAAV0@AAU<T>@@@Z` rows for another lane.
+3. triage by callee. The 124 extent-ok bodies divide exactly, with nothing
+   left over: 99 open with the assert preamble (0x0012E0E0), 21 make no call
+   at all - the 9 shared-zero-pool bodies above and the twelve
+   `??8Xfer@@UAEAAV0@AAU<T>@@@Z` rows that belong to another lane - 2 call an
+   unexported helper (0x000080C6/0x00003346 for `combine`, 0x007E2018 for
+   `getAsInt`), and 2 call an exported sub-object constructor
+   (0x0000242D/0x00003184) that the header's member view cannot express.
 
 What is left after those five are removed is nothing landable in these
 families this round: the vein is exhausted until the `.rdata` tail or the
