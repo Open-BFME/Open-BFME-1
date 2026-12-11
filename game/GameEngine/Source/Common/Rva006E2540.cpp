@@ -9,7 +9,11 @@ struct Triple006E2540 {
 };
 struct Box006E2540 { Triple006E2540 lo,hi; };
 class Gen_0039B020 { public: unsigned char bfmeFlag() const; };
-extern Gen_0039B020 *g_012F0FE0;
+// Retail 0x012F0FE0 is owned by
+// RetailGlobalWeatherSystem *TheGlobalWeatherSystem (data_rows.csv).
+// Retired spelling this TU alone emitted: ?g_012F0FE0@@3PAVGen_0039B020@@A
+struct RetailGlobalWeatherSystem;
+extern RetailGlobalWeatherSystem *TheGlobalWeatherSystem;
 class BfmeSubXW { public: float bfmeScaleXW(); char data[12]; };
 struct BfmeVecBC { float x, y, z; };
 class BfmeObjBC { public: BfmeVecBC *bfmeGoBC(BfmeVecBC *); };
@@ -247,7 +251,7 @@ void Rva006E2540::update() {
     Triple006E2540 value;
     if(fb0==2) {
         value=f2c;
-        unsigned char on = g_012F0FE0 ? g_012F0FE0->bfmeFlag() : 0;
+        unsigned char on = TheGlobalWeatherSystem ? ((Gen_0039B020 *)TheGlobalWeatherSystem)->bfmeFlag() : 0;
         if(on) {
             if(fb8) {
                 // Retail mixes x87 float copies with raw 32-bit transfers here; these
