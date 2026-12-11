@@ -251,3 +251,35 @@ with `static` removed the unit still builds `Functions: OK 31/31` and
 376-byte definition placed at 0x012B5AB0 would move the 0x012B5C30 table down 8 B
 and break a data layout that is currently correct — the linkage change belongs in
 the same commit as the missing record, not before it.
+
+## 11. The 40-row `??_7` "already recorded as" family: both directions are refused
+
+Forty of the 133 remaining rows read `already recorded as ??_7<Something>@@6B…`.
+The record holds a placeholder and the source spells a descriptive class (or the
+reverse), and neither sanctioned direction works:
+
+- **Retire the placeholder for the descriptive name** (`dir32_record.py retire`,
+  the clean direction because a placeholder may not displace a descriptive name):
+
+  ```
+  $ python3 tools/dir32_record.py retire '??_7Rva0018C2D0TailDtor@@6B@' \
+        --for '??_7TurretStateMachine@@6B@'
+  dir32_record: refused: ??_7Rva0018C2D0TailDtor@@6B@ (or Rva0018C2D0TailDtor)
+      still appears in game/GameEngine/Source/Common/VptrTailJumpDestructors.cpp
+  ```
+
+  The placeholder is *spelled by the unit that rows its tail destructor*, so it is
+  never retirable. This is the same shape in every one of the 40.
+- **Stamp the store with the recorded name** (the technique commit `7a3a98a5f1`
+  used for `??_7Rva00756C70@@6B@`: `__declspec(novtable)` plus an explicit
+  `__identifier("<recorded>")` vptr store) is available but is a *name downgrade*
+  for these rows, so it must not be applied blind.
+- For `0x01095704` specifically it is worse than a downgrade: retail stores that
+  one dword in **two** functions — `part_ldr.cpp`'s `??0ParticleEmitterPrototypeClass`
+  (site 0x00549F9F, already passing under the record's name) and
+  `AI::findClosestRepulsor`'s filter temporary (site 0x0054B0EA) — while the file's
+  own evidence note says the table's `allow` slot reaches the matched body at
+  0x001DDB10. One address, one recorded identity
+  (`??_7ParticleEmitterPrototypeClass@@6B@`), two classes in our tree. That is a
+  maintainer ruling about which of the two the retail table belongs to, not a
+  respell.
