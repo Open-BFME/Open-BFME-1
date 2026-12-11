@@ -282,8 +282,13 @@ def load_target(target_id, *, root=ROOT):
                                       ("build root", build_root, root / "build" / target_id)):
         if path != expected_path:
             raise TargetError(f"{target_id}: {label} must not redirect through a symlink")
+    # The editor image was linked without identical-COMDAT folding, so it keeps
+    # two compilations of some engine TUs: Xfer.cpp's scalar wrappers at
+    # 0x15414..0x15A9F and its aggregate ones at 0x7B9B40..0x7B9F70 differ only
+    # by -Os/-O1 versus -Ot/-O2. A row names the profile whose copy retail kept.
     profiles = _profiles({
         "engine-size": {"flags": ["-O1", "-Gy", "-GR-", "-EHsc"], "toolchain_includes": []},
+        "engine-speed": {"flags": ["-O2", "-Gy", "-GR-", "-EHsc"], "toolchain_includes": []},
         "editor-size": {"flags": ["-O1", "-Gy", "-GR-", "-EHsc", "-MD", "-D_AFXDLL"],
                         "toolchain_includes": ["Vc7/atlmfc/include", "Vc7/PlatformSDK/Include"]},
     }) if target_id == "worldbuilder" else MappingProxyType({})
