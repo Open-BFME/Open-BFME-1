@@ -1,12 +1,29 @@
 // cl: -Igame/Libraries/Source/WWVegas/WWMath -Igame/GameEngine/Source/Common
 #include "region.h"
+#include "icoord.h"
 
 #include "debug.h"
 
 Debug &operator<<(Debug &debug, const Coord2D &coord);
+Debug &operator<<(Debug &debug, const ICoord2DBase &coord);
 
+// The editor prints a Region2D's two halves through the Coord2D streamer
+// instead of inlining the four coordinates the way the game build does, so
+// its body is 47 bytes rather than the game row's 142. The cast spelling is
+// the one game/.../WWMath/region.cpp already uses for the landed Region3D
+// twin at 0x0001BFAC; the member view is unchanged.
 Debug &operator<<(Debug &debug, const Region2D &region)
 {
     debug << *(const Coord2D *)&region.x_min << " - " << *(const Coord2D *)&region.x_max;
+    return debug;
+}
+
+// The integer twin prints the same two halves, and the editor's streamer for
+// them is the ICoord2DBase overload: retail's two call sites (0x0001BE8B,
+// 0x0001BEA3) both enter 0x000022ED, the export entry of
+// ??6@YAAAVDebug@@AAV0@ABUICoord2DBase@@@Z.
+Debug &operator<<(Debug &debug, const IRegion2D &region)
+{
+    debug << *(const ICoord2DBase *)&region.x_min << " - " << *(const ICoord2DBase *)&region.x_max;
     return debug;
 }

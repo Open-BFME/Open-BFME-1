@@ -235,3 +235,4 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ??$?MD@@YA_NABV?$StringBase@D@@0@Z,0x0001FE43,23,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??4IRegion2D@@QAEAAU0@ABU0@@Z,0x0001B039,19,matched,worldbuilder/Libraries/Source/Math/MathRegion3D.cpp,engine-size,export,deepseek-v4-1-flash-1017
 ??6@YAAAVDebug@@AAV0@ABURegion2D@@@Z,0x0001BE47,47,matched,worldbuilder/Libraries/Source/Math/MathRegion2D.cpp,engine-size,export,deepseek-v4-1-flash-1017
+??6@YAAAVDebug@@AAV0@ABUIRegion2D@@@Z,0x0001BE81,47,matched,worldbuilder/Libraries/Source/Math/MathRegion2D.cpp,engine-size,export,deepseek-v4-1-flash-1017
