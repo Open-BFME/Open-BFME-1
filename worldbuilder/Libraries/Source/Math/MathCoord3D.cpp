@@ -57,3 +57,10 @@ Coord3D::Coord3D(const Coord3D &that)
     y = that.y;
     z = that.z;
 }
+
+Coord3D::Coord3D(float x, float y, float z)
+{
+    this->x = x;
+    this->y = y;
+    this->z = z;
+}
