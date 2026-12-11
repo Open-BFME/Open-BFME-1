@@ -60,6 +60,15 @@ Coord3D &Coord3D::operator=(const Coord3D &that)
     return *this;
 }
 
+// The base struct's own copy assignment (0x00014F3B) is the same twelve-byte
+// block copy.
+Coord3DBase &Coord3DBase::operator=(const Coord3DBase &that)
+{
+    *(Coord3DBlock *)this = *(const Coord3DBlock *)&that;
+    return *this;
+}
+
+
 // Retail stores the three zeros in member order (0x000156C9): fldz/fstp to
 // +0, +4 and +8, the forward order SetZero above does not use.
 void Coord3D::zero()
