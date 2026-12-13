@@ -1,5 +1,5 @@
 // ?Render@LineGroupClass@@QAEXAAVRenderInfoClass@@@Z
-// partial score=0.9915 date=2026-09-26
+// partial score=0.9924 date=2026-12-13
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/Wwutil /Igame/Libraries/Source/WWVegas/WWDownload /Igame/Libraries/Source/Compression /Igame/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/shims/sweep
 // BFME renamed GeneralsMD Matrix4x4 -> Matrix4; neutralize the old name in this TU.
 #define Matrix4x4 Matrix4
@@ -121,7 +121,7 @@ static __forceinline void TransformLineOffset(const Matrix3D & A,const Vector3 &
 
 	out->X = (A[0][0] * v->X + A[0][1] * v->Y + A[0][2] * v->Z + A[0][3]);
 	out->Y = (A[1][0] * v->X + A[1][1] * v->Y + A[1][2] * v->Z + A[1][3]);
-	float product = A[2][2] * v->Z; out->Z = product + A[2][0] * v->X + A[2][1] * v->Y + A[2][3];
+	float s1 = A[2][2] * v->Z + A[2][3]; out->Z = s1 + A[2][0] * v->X + A[2][1] * v->Y;
 }
 
 
