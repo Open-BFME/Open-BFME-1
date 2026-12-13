@@ -1,5 +1,5 @@
 // ?onCollide@AODCrushCollide@@UAEXPAVObject@@PBVCoord3D@@1@Z
-// partial score=0.9927 date=2026-12-08
+// partial score=0.9945 date=2026-12-13
 // ?onCollide@AODCrushCollide@@UAEXPAVObject@@PBVCoord3D@@1@Z
 // cl: /O2 /DNDEBUG /MD /EHsc /Igame/GameEngine/Source /D_STLP_NO_EXCEPTIONS /D_STLP_USE_STATIC_LIB
 // stlport
@@ -208,21 +208,24 @@ void AODCrushCollide::onCollide(Object *other, const Coord3D *loc, const Coord3D
     BFMEDamageInfo damage;
     const Rva00215E50Data *data = *(const Rva00215E50Data **)((char *)this - 0x1c);
     bool special = const_cast<Rva2225E0Filter &>(data->m_filter2c).accepts(other, object->getControllingPlayer());
-    // The transfer is a bitwise copy of the selected float.
-    unsigned amountBits;
+    // The transfer is a bitwise copy of the selected float; each arm issues the damage call.
     if (special) {
         damage.in.m_damageType = data->m_type30;
         damage.in.m_deathType = data->m_death34;
+        unsigned amountBits;
         memcpy(&amountBits, &data->m_amount38, sizeof(amountBits));
+        damage.in.m_sourceID = object->m_id;
+        memcpy(&damage.in.m_amount, &amountBits, sizeof(amountBits));
+        ((Rva00215E50DamageDispatch *)other)->attemptDamage(&damage);
     } else {
         damage.in.m_damageType = data->m_type20;
-        DeathType deathType = static_cast<const volatile DeathType &>(data->m_death24);
-        static_cast<volatile DeathType &>(damage.in.m_deathType) = deathType;
+        damage.in.m_deathType = data->m_death24;
+        unsigned amountBits;
         memcpy(&amountBits, &data->m_amount28, sizeof(amountBits));
+        damage.in.m_sourceID = object->m_id;
+        memcpy(&damage.in.m_amount, &amountBits, sizeof(amountBits));
+        ((Rva00215E50DamageDispatch *)other)->attemptDamage(&damage);
     }
-    damage.in.m_sourceID = object->m_id;
-    memcpy(&damage.in.m_amount, &amountBits, sizeof(amountBits));
-    ((Rva00215E50DamageDispatch *)other)->attemptDamage(&damage);
     state->m_lastObjectID = other->m_id;
     if (special)
     {
