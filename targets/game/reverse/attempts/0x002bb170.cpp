@@ -1,93 +1,220 @@
-// ?move@Rva002BB170@@QAE_NPBVThingTemplate@@PBVCoord3D@@MPAVPlayer@@@Z
-// partial score=0.3488 date=2026-10-02
-// cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Source /Igame/Libraries/Source/WWVegas/WWMath
-// ?move@Rva002BB170@@QAE_NPBVThingTemplate@@PBVCoord3D@@MPAVPlayer@@@Z
-// Resumed bank: native Object/Coord3D; correct 1.5 scale; declared real filter slot.
-// Still unmatched: 1253/1261 bytes; 816 differing non-relocation bytes.
+// ?rva002BB170@FoundationAIUpdate@@QAE_NPBVThingTemplate@@PBUCoord3D@@MPAVPlayer@@@Z
+// partial score=0.9619 date=2026-12-13
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Source /Igame/GameEngine/Include /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug
 // stlport
-#include <vector>
-#include <math.h>
-#pragma intrinsic(sin,cos)
-typedef bool Bool;
-typedef float Real;
-typedef int Int;
-typedef unsigned int UnsignedInt;
+//
+// FoundationAIUpdate, retail 0x002BB170 (1261 bytes, ret 0x10): clears the
+// ground for a building placed on a foundation.
+//
+// Identity: the three GetGameLogicRandomValueReal calls pass the literal
+// "F:\bfme\Code\gameengine\Source\GameLogic\Object\Update\AIUpdate\
+// FoundationAIUpdate.cpp" (lines 637, 641 and 649); the body calls the
+// FoundationAIUpdate member at 0x002BA9C0 with its own this and reads the
+// module's object at this+0x08. The real member name is unproven, so the
+// row keeps the address (BFME 2's twin is the unconverted 1180-byte
+// rva00455C98 in its FoundationAIUpdate.cpp, same four arguments).
+//
+// The algorithm is BuildAssistant::moveObjectsForConstruction (0x001012B0)
+// with BFME's foundation changes, all read from the retail body:
+//  * a GEOMETRY_BOX 50-high GeometryInfo from the template's box radii times
+//    1.5, one PartitionFilterWouldCollide on its bounding sphere times 1.5;
+//  * a contained object stands in for its container;
+//  * skip INERT, BASE_FOUNDATION, WALK_ON_TOP_OF_WALL and MOVE_ONLY templates,
+//    ALWAYS_SELECTABLE objects and the module's removable objects;
+//  * two candidate destinations, the nearer one wins: two random directions
+//    for an ordinary building; for a wall piece (template WALK_ON_TOP_OF_WALL)
+//    either side of the wall, along the line to the foundation's own object
+//    (kind 119) or along the object's facing.
 
-#include "coord3d.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &v) { x=v.x; y=v.y; z=v.z; }
-inline Coord3D::~Coord3D() {}
-inline Coord3D &Coord3D::operator=(const Coord3D &v) { x=v.x; y=v.y; z=v.z; return *this; }
+#define _STLP_NO_EXCEPTIONS 1
+#define __PLACEMENT_VEC_NEW_INLINE
+#include <vector>
+#include "vector3.h"
+
+#include "Common/ScalarTypes.h"
+
+#define NULL 0
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/GameCommon.h
+struct Coord3DBase
+{
+	Real x;
+	Real y;
+	Real z;
+};
+
+// A struct, as the matched Thing::getUnitDirectionVector3D (0x00132970) requires.
+struct Coord3D : public Coord3DBase
+{
+	Coord3D() {}
+	Coord3D(const Coord3D &v) { x = v.x; y = v.y; z = v.z; }
+	Coord3D &Sub(const Coord3DBase &that);				///< 0x000C3D40, ILT 0x000179EF
+};
 #define BFME_HAVE_COORD3D
 
+#include "Common/Enums/KindOfType.h"
+
+class Team;
+
+#define THING_TU_MEMBERS \
+	Bool isKindOf(KindOfType t) const; \
+	void getUnitDirectionVector3D(Coord3D &dir) const; \
+	const ThingTemplate *getTemplate() const; \
+	const Coord3D *getPosition() const { return &m_cachedPos; }
+#define OBJECT_TU_MEMBERS \
+	Team *getTeam() const { return m_team; }
+#include "GameLogic/Object/object.h"
+
+#include "GameLogic/command_source_type.h"
+
+extern Real GetGameLogicRandomValueReal(Real lo, Real hi, char *file, int line);
+
+#include "Common/Enums/GeometryType.h"
+
+// BFME's 0x5C-byte GeometryInfo (see GeometryInfoConstructor.cpp).
+class GeometryInfo
+{
+public:
+	GeometryInfo(GeometryType type, Bool isSmall, Real height,
+		Real majorRadius, Real minorRadius);
+	virtual ~GeometryInfo();								///< 0x000FFCA0
+
+	Real getRadiusAt10() const { return m_radius10; }
+	Real getBoundingSphereRadius() const { return m_boundingSphereRadius; }
+
+private:
+	Bool m_isSmall;
+	UnsignedInt m_word08;
+	UnsignedInt m_word0c;
+	Real m_radius10;
+	Real m_boundingSphereRadius;
+	UnsignedByte m_unmodelled18[0x44];
+};
+
+// The box radii of a template's geometry (BfmeGeometryInfo_boxRadii.cpp).
+class BfmeGeometryInfo
+{
+public:
+	Real boxMajorRadius() const;							///< 0x0087DC20
+	Real boxMinorRadius() const;							///< 0x0087DC30
+};
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Overridable.h
 class Overridable
 {
 public:
 	const Overridable *getFinalOverride() const;
 
-	void *m_vptr;
+	void *_vptr;
 	Overridable *m_nextOverride;
 };
 
-enum GeometryType { GEOMETRY_SPHERE, GEOMETRY_CYLINDER, GEOMETRY_BOX };
-class GeometryInfo {
-public:
- GeometryInfo(GeometryType,bool,float,float,float);
- virtual ~GeometryInfo();
- unsigned char at004[0x0c];
- float at010,at014;
- unsigned char at018[0x44];
- Real getBoundingSphereRadius()const{return at014;}
-};
-class BfmeGeometryInfo {public: float boxMajorRadius()const; float boxMinorRadius()const;};
-enum KindOfMask
-{
-	KINDOF_SHRUBBERY_MASK = 0x00000040,
-	KINDOF_CLEARED_BY_BUILD_MASK = 0x00040000,
-	KINDOF_ALWAYS_SELECTABLE_MASK = 0x02000000,
-	KINDOF_INERT_MASK = 0x01000000
-};
-
-// Retail stores geometry at +0x60 and the three kind words at +0xC8.
-enum KindOfType { K_PLACEHOLDER=0 };
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/ThingTemplate.h
 class ThingTemplate : public Overridable
 {
 public:
- bool isKindOf(KindOfType)const;
-	UnsignedInt getKindOfWord(Int word) const
+	const BfmeGeometryInfo &getBoxGeometry() const
 	{
-		return m_kindof[word];
+		return *(const BfmeGeometryInfo *)m_geometryInfo;
 	}
-
-	const GeometryInfo *getTemplateGeometryInfo() const
+	Bool isKindOf(KindOfType t) const;					///< 0x000A2CB0
+	Bool testKindOf(KindOfType t) const
 	{
-		return &m_geometryInfo;
+		return (m_kindof[(UnsignedInt)t >> 5] & (1 << ((UnsignedInt)t & 31))) != 0;
 	}
 
 private:
-	unsigned char m_pad[0x58];
-	GeometryInfo m_geometryInfo;
-	unsigned char m_pad2[0x0c];
-	UnsignedInt m_kindof[5];
+	UnsignedByte m_unmodelled08[0x58];
+	UnsignedByte m_geometryInfo[0x5c];					///< +0x60
+	UnsignedByte m_unmodelledBC[0x0c];
+	UnsignedInt m_kindof[6];							///< +0xC8
 };
 
-#define THING_TU_MEMBERS \
- bool isKindOf(KindOfType) const; \
- void getUnitDirectionVector3D(Coord3D &) const; \
- const ThingTemplate *getTemplate() const;
-#define OBJECT_TU_MEMBERS \
- UnsignedInt getKindOfWord(Int word) const { return getTemplate()->getKindOfWord(word); }
-#include "GameLogic/Object/object.h"
-inline const ThingTemplate *Thing::getTemplate() const {
- const ThingTemplate *tmpl=m_template;
- if (tmpl && tmpl->m_nextOverride) tmpl=(const ThingTemplate *)tmpl->m_nextOverride->getFinalOverride();
- return tmpl;
+inline const ThingTemplate *Thing::getTemplate() const
+{
+	const ThingTemplate *tmpl = m_template;
+	if (tmpl == 0)
+		return 0;
+	if (tmpl->m_nextOverride)
+		tmpl = (const ThingTemplate *)tmpl->m_nextOverride->getFinalOverride();
+	return tmpl;
 }
 
-// Each result entry stores an object pointer and a distance as two dwords.
+#include "Common/Enums/Relationship.h"
+
+class Player
+{
+public:
+	Relationship getRelationship(const Team *that) const;
+};
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AI.h
+// BFME places AICommandInterface's vptr at AIUpdateInterface +0x20.
+class AICommandParms;
+
+class AICommandInterface
+{
+public:
+	virtual void aiDoCommand(const AICommandParms *parms) = 0;
+	void aiBfmeCommand54(const Coord3D *pos, CommandSourceType cmdSource);	///< 0x000FFB80
+};
+
+class UpdateModule
+{
+public:
+	virtual ~UpdateModule();
+
+private:
+	UnsignedByte m_unmodelled04[0x1c];
+};
+
+class AIUpdateInterface : public UpdateModule, public AICommandInterface
+{
+public:
+	Bool bfmeBlocksFormationRefresh();					///< 0x00278830
+};
+
+// 2D distance squared from an object's position (Rva000CBA20DistSq.cpp).
+class Rva000CBA20Point;
+class Rva000CBA20
+{
+public:
+	float distSq(const Rva000CBA20Point *p);			///< 0x000CBA20
+};
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
+class PartitionFilter
+{
+public:
+	PartitionFilter() : m_next(0) {}
+	virtual ~PartitionFilter() {}
+	virtual Bool allow(Object *obj) = 0;
+	virtual Int getPlayerMask();
+
+	PartitionFilter *m_next;
+};
+
+// vtable 0x010860A0; the Zero Hour members, as in clearRemovableForConstruction.
+class PartitionFilterWouldCollide : public PartitionFilter
+{
+public:
+	PartitionFilterWouldCollide(const Coord3D &pos, const GeometryInfo &geom,
+		Real angle, Bool desired)
+		: m_position(pos), m_geom(geom), m_angle(angle), m_desired(desired)
+	{
+	}
+	virtual Bool allow(Object *obj);
+
+	Coord3D m_position;
+	const GeometryInfo &m_geom;
+	Real m_angle;
+	Bool m_desired;
+};
+
+// The owning query result: a pointer to the refcounted iterator payload.
 struct SimpleObjectIteratorClump
 {
-	Int m_valueBits;
+	Object *m_object;
 	Int m_distanceBits;
 };
 
@@ -103,167 +230,179 @@ struct BfmeWideResult
 	SimpleObjectIterator *m_mpo;
 	BfmeWideResult();
 	BfmeWideResult(const BfmeWideResult &that);
-
-	Object *next() const
-	{
-		if (m_mpo->m_cursor == m_mpo->m_entries.end())
-			return 0;
-		return reinterpret_cast<Object *>((m_mpo->m_cursor++)->m_valueBits);
-	}
-
 	~BfmeWideResult()
 	{
 		if (--m_mpo->m_refCount == 0)
 			delete m_mpo;
 	}
-};
 
-class PartitionFilter
-{
-public:
-	PartitionFilter() : m_base(0) { }
-	virtual ~PartitionFilter() { }
-	virtual Bool allow(Object *obj) = 0;
- virtual Int getPlayerMask();
-
-private:
-	UnsignedInt m_base;
-};
-
-class PartitionFilterWouldCollide : public PartitionFilter
-{
-public:
-	PartitionFilterWouldCollide(const Coord3D &pos, const GeometryInfo *geometry,
-		Real angle, Bool desired)
+	Object *next() const
 	{
-		m_position.x = pos.x;
-		m_position.y = pos.y;
-		m_position.z = pos.z;
-		m_geometry = geometry;
-		m_angle = angle;
-		m_desired = desired;
+		if (m_mpo->m_cursor == m_mpo->m_entries.end())
+			return NULL;
+		return (m_mpo->m_cursor++)->m_object;
 	}
-
-	virtual Bool allow(Object *obj);
-
-	operator Int()
-	{
-		return (Int)this;
-	}
-
-private:
-	Coord3D m_position;
-	const GeometryInfo *m_geometry;
-	Real m_angle;
-	Bool m_desired;
 };
 
-enum DistanceCalculationType
-{
-	FROM_CENTER_2D = 0,
-	FROM_CENTER_3D = 1,
-	FROM_BOUNDINGSPHERE_2D = 2,
-	FROM_BOUNDINGSPHERE_3D = 3
-};
+#include "Common/Enums/DistanceCalculationType.h"
 
-class PartitionManager
-{
-};
-
+// The 0x009F2960 range query, spelled as in clearRemovableForConstruction.
 class BfmeWideForwardC
 {
 private:
-	unsigned char m_pad[0x0c];
+	UnsignedByte m_pad[0x0c];
 	void *m_source;
 
 public:
 	BfmeWideResult bfmeForwardWideC(Int a, Real b, Int c, Int d, Int e);
 };
 
-class GameLogic
+class PartitionManager;
+extern PartitionManager *ThePartitionManager;
+
+class ModuleData;
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
+class FoundationAIUpdate
 {
 public:
-	void destroyObject(Object *obj);
+	Object *getObject() const { return m_object; }
+
+	Bool isRemovableForConstruction(Object *obj);		///< 0x002BA9C0, ILT 0x0000BB9F
+	Bool rva002BB170(const ThingTemplate *whatToBuild, const Coord3D *pos,
+		Real angle, Player *playerToBuild);
+
+private:
+	void *_vptr;
+	const ModuleData *m_moduleData;
+	Object *m_object;									///< +0x08
 };
 
-extern PartitionManager *ThePartitionManager;
-extern GameLogic *TheBfmeGameLogic;
+#define PI 3.14159265359f
+#define FOUNDATION_AI_UPDATE_FILE \
+	"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate\\FoundationAIUpdate.cpp"
 
+// ?rva002BB170@FoundationAIUpdate@@QAE_NPBVThingTemplate@@PBUCoord3D@@MPAVPlayer@@@Z
+Bool FoundationAIUpdate::rva002BB170(const ThingTemplate *whatToBuild,
+	const Coord3D *pos, Real angle, Player *playerToBuild)
+{
+	FoundationAIUpdate * volatile self = this;
+	const BfmeGeometryInfo &box = whatToBuild->getBoxGeometry();
+	GeometryInfo gi(GEOMETRY_BOX, false, 50.0f,
+		box.boxMajorRadius() * 1.5f, box.boxMinorRadius() * 1.5f);
 
-class Team;
-enum Relationship { R0, R1, R2 };
-class Player {public: Relationship getRelationship(const Team *)const;};
-enum CommandSourceType { CMD0,CMD1,CMD2 };
-class AICommandInterface {public: void aiBfmeCommand54(const Coord3D *,CommandSourceType);};
-class AIUpdateInterface {public: bool bfmeBlocksFormationRefresh();};
-class BuildAssistant {public: bool isRemovableForConstruction(Object *);};
-class Rva000CBA20Point;
-class Rva000CBA20 {public: float distSq(const Rva000CBA20Point *);};
-extern float GetGameLogicRandomValueReal(float,float,char*,int);
-static char sourcePath[]="F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate\\FoundationAIUpdate.cpp";
-struct Rva002BB170Vector {
- float x,y,z;
- Rva002BB170Vector(float a,float b,float c):x(a),y(b),z(c){}
- __forceinline void rotate(float angle) { float sa=(float)sin(angle),ca=(float)cos(angle); float ox=x,oy=y; x=ca*ox-sa*oy; y=sa*ox+ca*oy; }
-};
-class Rva002BB170 {
-public: bool move(const ThingTemplate *,const Coord3D *,float,Player *);
-};
-bool Rva002BB170::move(const ThingTemplate *what,const Coord3D *pos,float angle,Player *player) {
- Rva002BB170 *self=this;
- const BfmeGeometryInfo *shape=(const BfmeGeometryInfo *)((const char*)what+0x60);
- GeometryInfo gi(GEOMETRY_BOX,false,50.0f,shape->boxMajorRadius()*1.5f,shape->boxMinorRadius()*1.5f);
- float radius=gi.at010*1.5f;
- bool anyUnmovables=false;
- const BfmeWideResult &found=((BfmeWideForwardC*)ThePartitionManager)->bfmeForwardWideC((int)pos,gi.at014*1.5f,3,PartitionFilterWouldCollide(*pos,&gi,angle,true),0);
- while(true) {
-  Object *them=found.next();
-  if(!them)break;
-  Object *sub=*(Object**)((char*)them+0x214);
-  if(sub)them=sub;
-  if(!them)continue;
-  if(them->getKindOfWord(2)&0x01000000)continue;
-  if(them->getKindOfWord(3)&0x80)continue;
-  if(them->getKindOfWord(1)&0x08000000)continue;
-  if(them->getKindOfWord(4)&0x20)continue;
-  if(them->isKindOf((KindOfType)0x39))continue;
-  if(((BuildAssistant*)self)->isRemovableForConstruction(them))continue;
-  Team *team=*(Team**)((char*)them+0x23c);
-  Relationship rel=player->getRelationship(team);
-  if(rel==R1 || rel==R2) {
-   AIUpdateInterface *ai=*(AIUpdateInterface**)((char*)them+0x204);
-   if(ai) {
-    float variedRadius=GetGameLogicRandomValueReal(0.5f,1.5f,sourcePath,637)*radius;
-    Coord3D dest1,dest2;
-    if(!what->isKindOf((KindOfType)0x3b)) {
-     float dir=GetGameLogicRandomValueReal(-3.14159265358979323846f,3.14159265358979323846f,sourcePath,641);
-     Rva002BB170Vector vec(variedRadius,0,0);
-     vec.rotate(dir);
-     dest1.x=pos->x+vec.x;dest1.y=pos->y+vec.y;dest1.z=pos->z+vec.z;
-     dir=GetGameLogicRandomValueReal(-3.14159265358979323846f,3.14159265358979323846f,sourcePath,649);
-     vec.rotate(dir);
-     dest2.x=pos->x+vec.x;dest2.y=pos->y+vec.y;dest2.z=pos->z+vec.z;
-    } else {
-     Coord3D vec;
-     Object *owner=*(Object**)((char*)self+8);
-     if(owner->isKindOf((KindOfType)0x77)) {
-      vec=*(Coord3D*)((char*)owner+0x38);
-      vec.Sub(*pos);
-      vec.x*=0.5f;vec.y*=0.5f;vec.z*=0.5f;
-     } else {
-      them->getUnitDirectionVector3D(vec);
-      float scale=variedRadius+radius;
-      vec.x*=scale;vec.y*=scale;vec.z*=scale;
-     }
-     dest1.x=pos->x+vec.x;dest1.y=pos->y+vec.y;dest1.z=pos->z+vec.z;
-     dest2.x=pos->x-vec.x;dest2.y=pos->y-vec.y;dest2.z=pos->z-vec.z;
-    }
-    Coord3D dest;
-    float distance1=((Rva000CBA20*)them)->distSq((Rva000CBA20Point*)&dest1);
-    if(((Rva000CBA20*)them)->distSq((Rva000CBA20Point*)&dest2)>distance1)dest=dest1;else dest=dest2;
-    if(!ai->bfmeBlocksFormationRefresh()) ((AICommandInterface*)((char*)ai+0x20))->aiBfmeCommand54(&dest,CMD2);
-   }else anyUnmovables=true;
-  }else anyUnmovables=true;
- }
- return !anyUnmovables;
+	Real radius = gi.getRadiusAt10() * 1.5f;
+	Bool anyUnmovables = false;
+	const BfmeWideResult &iter =
+		((BfmeWideForwardC *)ThePartitionManager)->bfmeForwardWideC(
+			(Int)pos,
+			gi.getBoundingSphereRadius() * 1.5f,
+			FROM_BOUNDINGSPHERE_3D,
+			(Int)&PartitionFilterWouldCollide(*pos, gi, angle, true),
+			0);
+
+	Object *them;
+	while ((them = iter.next()) != NULL)
+	{
+		if (them->m_containedBy)
+			them = them->m_containedBy;
+		if (them == NULL)
+			continue;
+
+		if (them->getTemplate()->testKindOf(KINDOF_INERT))
+			continue;
+		if (them->getTemplate()->testKindOf(KINDOF_BASE_FOUNDATION))
+			continue;
+		if (them->getTemplate()->testKindOf(KINDOF_WALK_ON_TOP_OF_WALL))
+			continue;
+		if (them->getTemplate()->testKindOf(KINDOF_MOVE_ONLY))
+			continue;
+		if (them->isKindOf(KINDOF_ALWAYS_SELECTABLE))
+			continue;
+		if (self->isRemovableForConstruction(them))
+			continue;
+
+		Relationship rel = playerToBuild->getRelationship(them->getTeam());
+		if (rel == NEUTRAL || rel == ALLIES)
+		{
+			AIUpdateInterface *ai = them->m_ai;
+			if (ai)
+			{
+				Real variedRadius = GetGameLogicRandomValueReal(0.5f, 1.5f,
+					FOUNDATION_AI_UPDATE_FILE, 637) * radius;
+
+				Coord3D destA;
+				Coord3D destB;
+				if (!whatToBuild->isKindOf(KINDOF_WALK_ON_TOP_OF_WALL))
+				{
+					Real dir = GetGameLogicRandomValueReal(-PI, PI,
+						FOUNDATION_AI_UPDATE_FILE, 641);
+					Vector3 vec(variedRadius, 0, 0);
+					vec.Rotate_Z(dir);
+
+					destA.x = pos->x + vec.X;
+					destA.y = pos->y + vec.Y;
+					destA.z = pos->z;
+
+					dir = GetGameLogicRandomValueReal(-PI, PI,
+						FOUNDATION_AI_UPDATE_FILE, 649);
+					vec.Rotate_Z(dir);
+
+					destB.x = pos->x + vec.X;
+					destB.y = pos->y + vec.Y;
+					destB.z = pos->z;
+				}
+				else
+				{
+					Coord3D offset;
+					Object *me = self->getObject();
+					if (me->isKindOf((KindOfType)119))
+					{
+						offset = *me->getPosition();
+						offset.Sub(*pos);
+						offset.x *= 0.5f;
+						offset.y *= 0.5f;
+						offset.z *= 0.5f;
+					}
+					else
+					{
+						them->getUnitDirectionVector3D(offset);
+						Real scale = variedRadius + radius;
+						offset.x *= scale;
+						offset.y *= scale;
+						offset.z *= scale;
+					}
+
+					destA.x = pos->x + offset.x;
+					destA.y = pos->y + offset.y;
+					destA.z = pos->z + offset.z;
+
+					destB.x = pos->x - offset.x;
+					destB.y = pos->y - offset.y;
+					destB.z = pos->z - offset.z;
+				}
+
+				Coord3D destPos;
+				if (((Rva000CBA20 *)them)->distSq((const Rva000CBA20Point *)&destA) <
+					((Rva000CBA20 *)them)->distSq((const Rva000CBA20Point *)&destB))
+					destPos = destA;
+				else
+					destPos = destB;
+
+				if (ai->bfmeBlocksFormationRefresh())
+					continue;
+				ai->aiBfmeCommand54(&destPos, CMD_FROM_AI);
+			}
+			else
+			{
+				anyUnmovables = true;
+			}
+		}
+		else
+		{
+			anyUnmovables = true;
+		}
+	}
+
+	return !anyUnmovables;
 }
