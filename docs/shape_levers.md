@@ -5365,3 +5365,22 @@ with nothing branching past it is a one-byte body followed by the next
 function, and is not landable.
 
 Source: `targets/worldbuilder/reverse/attempt_support/20261211-laneD-wave10r4-engine-families.md`.
+
+## A conditional `ai ? ai->state() : 0` loads the receiver straight into ECX (2026-12-13)
+
+Mismatch: `EmotionNugget::CanBeActivatedFor` (0x0037C310, 465 B) ended
+`mov esi,[esi+0x204]; test esi,esi; je; mov ecx,esi; call getAIStateType`,
+two bytes longer than retail's `mov ecx,[esi+0x204]; test ecx,ecx; je; call`.
+The pointer was null-tested and then used only as the call's `this`, and the
+dying object register (ESI) won the allocation over ECX. Some 70 spellings of
+`if (ai && ai->getAIStateType() == 45) return false;` (AI local or not, nested
+ifs, `!= NULL`, reference locals, map wrappers, barriers) all kept ESI.
+
+Fix: read the state through a conditional and compare the result:
+`int state = ai ? ai->getAIStateType() : 0; if (state == 45) return false;`
+(the inline `(ai ? ai->getAIStateType() : 0) == 45` form is identical). The
+null test then belongs to the conditional's own value web, and the allocator
+loads the pointer straight into the receiver register. VC7.1 `/O2`, STLport
+TU, measured exact 465/465.
+
+Source: `game/GameEngine/Source/GameLogic/System/EmotionNuggetCanBeActivatedFor.cpp`.
