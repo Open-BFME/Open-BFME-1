@@ -1,8 +1,15 @@
-// ?unpack@CastleBehavior@@QAEX_N@Z
-// partial score=0.9964 date=2026-09-29
-// ?unpack@CastleBehavior@@QAEX_N@Z
+// ?unpack@CastleBehavior@@AAEX_N@Z
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
+//
+// CastleBehavior::unpack(Bool) (private), retail 0x00376590 (1104 B, ret 4 at +0x44D).
+// Identity: matched CastleBehavior::initiateUnpack calls it through ILT
+// 0x000084D6 with one Bool, and the retail CRC trace literal 0x010E9D50 reads
+// "Castle %s(%d) ::unpack() called by %s".
+// Both member loops write the castle ID and the owner object ID through two
+// separate inline setters; the pair in the first loop sets the scratch
+// register rotation retail has in the second loop (docs/shape_levers.md,
+// paired inline setters).
 
 #define _STLP_NO_EXCEPTIONS 1
 #define _STLP_USE_NEWALLOC 1
@@ -21,10 +28,7 @@ typedef Int ObjectID;
 
 enum NameKeyType { NAMEKEY_INVALID = 0 };
 
-struct Coord3D
-{
-	Real x, y, z;
-};
+#include "../../../../../Libraries/Include/Lib/Coord3D.h"
 
 template <int NUMBITS>
 class BitFlags
@@ -189,7 +193,8 @@ public:
 	unsigned char m_pad00[0x14];
 	Int m_castleID014;
 	ObjectID m_castleObjectID018;
-	void setCastle(Int castleID, ObjectID objectID) { m_castleID014 = castleID; m_castleObjectID018 = objectID; }
+	void setCastleID(Int id) { m_castleID014 = id; }
+	void setCastleObjectID(ObjectID id) { m_castleObjectID018 = id; }
 };
 
 class CastleBehaviorModuleData
@@ -228,10 +233,10 @@ extern void j_0000796e(void);
 
 class CastleBehavior
 {
-public:
+private:
+	// Private: retail's ILT slot order fits only the AAE (private) decoration.
 	void unpack(Bool unpack);
 
-private:
 	Object *getObject() const { return m_object; }
 	const CastleBehaviorModuleData *getCastleBehaviorModuleData() const { return m_moduleData; }
 
@@ -287,7 +292,7 @@ void CastleBehavior::unpack(Bool unpack)
 			if (created)
 				created->m_unpackCost258 = (Real)cost;
 		}
-		m_pendingObjectName.set(*(const AsciiString *)0x01336E50);
+		m_pendingObjectName.set(AsciiString::TheEmptyString);
 	}
 	else
 	{
@@ -329,8 +334,8 @@ void CastleBehavior::unpack(Bool unpack)
 			CastleMemberBehavior *cmb = (CastleMemberBehavior *)member->findModule(key);
 			if (cmb)
 			{
-				cmb->m_castleID014 = m_castleID0A0;
-				cmb->m_castleObjectID018 = getObject()->getID();
+				cmb->setCastleID(m_castleID0A0);
+				cmb->setCastleObjectID(getObject()->getID());
 			}
 		}
 	}
@@ -344,9 +349,8 @@ void CastleBehavior::unpack(Bool unpack)
 			CastleMemberBehavior *cmb = (CastleMemberBehavior *)member->findModule(key);
 			if (cmb)
 			{
-				*(volatile Int *)&cmb->m_castleID014 = m_castleID0A0;
-				Object *owner = *(Object * volatile *)&m_object;
-				cmb->m_castleObjectID018 = owner->getID();
+				cmb->setCastleID(m_castleID0A0);
+				cmb->setCastleObjectID(getObject()->getID());
 			}
 		}
 	}
