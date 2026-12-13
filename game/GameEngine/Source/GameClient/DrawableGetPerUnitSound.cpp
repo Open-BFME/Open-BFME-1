@@ -1,5 +1,11 @@
 // ?getPerUnitSound@Drawable@@QBEPBVAudioEventRTS@@ABVAsciiString@@@Z
-// partial score=0.8041 date=2026-09-09
+// cl: /O1
+// Drawable::getPerUnitSound(const AsciiString &) const, retail 0x00416FE0 (97 B, ret 4).
+// Identity: ILT pin 0x0003B548 (tools/ilt_oracle.py CONFIRMED) and the DozerAction,
+// VoiceCrush and VoiceSupply callers. Walks the per-unit sound providers at +0x158,
+// then asks the final override of the parent template; falls back to the shared
+// empty event (0x012F1318). /O1 settles retail's register choice (name in EBX,
+// this in EDI) and with no barrier the name loads first, as in retail.
 class AudioEventRTS;
 class AsciiString;
 
@@ -57,13 +63,8 @@ private:
 	BfmePerUnitSoundEntry **m_perUnitSounds;
 };
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-
 const AudioEventRTS *Drawable::getPerUnitSound(const AsciiString &name) const
 {
-	const AsciiString *soundName = &name;
-	_ReadWriteBarrier();
 	BfmePerUnitSoundEntry **entry = getPerUnitSounds();
 	if (entry != 0)
 	{
@@ -75,7 +76,7 @@ const AudioEventRTS *Drawable::getPerUnitSound(const AsciiString &name) const
 			BfmePerUnitSoundFinder *finder = current->getFinder();
 			if (finder != 0)
 			{
-				const AudioEventRTS *sound = finder->find(*soundName);
+				const AudioEventRTS *sound = finder->find(name);
 				if (sound != 0)
 					return sound;
 			}
@@ -85,9 +86,9 @@ const AudioEventRTS *Drawable::getPerUnitSound(const AsciiString &name) const
 
 	const AudioEventRTS *sound;
 	if (m_parent == 0)
-		sound = ((BfmeOverridable *)0)->bfmeLookupPerUnitSound(*soundName);
+		sound = ((BfmeOverridable *)0)->bfmeLookupPerUnitSound(name);
 	else
-		sound = resolveParent(m_parent)->bfmeLookupPerUnitSound(*soundName);
+		sound = resolveParent(m_parent)->bfmeLookupPerUnitSound(name);
 	if (sound != 0)
 		return sound;
 	return &BfmeTheEmptyAudioEvent;
