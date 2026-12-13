@@ -1,12 +1,17 @@
 // ?CanBeActivatedFor@EmotionNugget@@QAE_NHHPBVObject@@@Z
-// partial score=0.9183 date=2026-10-30
-// ?CanBeActivatedFor@EmotionNugget@@QAE_NHHPBVObject@@@Z
-// Retail 0x0037C310..0x0037C4E1. Established address-derived identity from
-// matched TargetEligibility00290990::accepts and pinned ILT 0x000466B4.
+// Retail 0x0037C310..0x0037C4E1 (465 B, ret 0xC). tools/ilt_oracle.py confirms
+// this name at ILT 0x000466B4; the caller is the matched
+// TargetEligibility00290990::accepts.
 // Two native maps at +0x14/+0x20 record object/template cooldown frames.
 // The AI/contain virtual declarations are read-only vtable slot views, not
 // complete class layouts; no instances or vtables are emitted here.
-// Unresolved template helper identities remain to be reconciled if byte exact.
+// Shape follows Open-BFME-2 EmotionNuggetCanBeActivatedFor.cpp (BFME 1 has no
+// leading status test and a fixed attribute kind 4). The final AI test reads
+// the state through a conditional (ai ? state : 0): the `ai && state == 45`
+// spelling puts the AI pointer in ESI and copies it to ECX (2 bytes longer).
+// The body sits beside EmotionNugget.cpp because that unit's owner view keeps
+// the maps behind pinned out-of-line operator[], while this body inlines the
+// STLport find/erase.
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Source/GameLogic/Object
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
@@ -14,7 +19,7 @@
 enum KindOfType { Kind108 = 108 };
 enum AIStateType { State45 = 45 };
 #define THING_TU_MEMBERS bool isKindOf(KindOfType) const; const ThingTemplate *getTemplate() const;
-#define OBJECT_TU_MEMBERS bool bfmeIsComputerControlled() const; void *unidentified_001BFE20() const; bool getAttributeModifierBonus(int,float *) const; AIUpdateInterface *getAIUpdateInterface() const { return m_ai; }
+#define OBJECT_TU_MEMBERS bool bfmeIsComputerControlled() const; void *unidentified_001BFE20() const; bool getAttributeModifierBonus(int,float *) const;
 #include "object.h"
 class AIUpdateInterface { public:
     virtual void slot000();
@@ -182,12 +187,21 @@ struct ContainView0037C310 {
 };
 class ThingTemplate { public: char pad00[0x478]; unsigned short at478; };
 struct GameLogic0037C310 { char pad00[0x3c]; unsigned frame3c; };
-extern GameLogic0037C310 *TheGameLogic0037C310;
+// ?TheGameLogic@@3PAVGameLogic@@A, read through the frame view as EmotionNugget.cpp does.
+class GameLogic;
+extern GameLogic *TheGameLogic;
 struct Config0037C310 {
     int at00,at04; unsigned char at08,at09; char pad0a[0x12];
     int at1c,at20,at24,at28; unsigned char at2c,at2d;
 };
-typedef _STL::map<int,unsigned> ObjectFrameMap0037C310;
+// Retail finds through ILT 0x00026530 (body 0x002231C0) and erases through
+// ILT 0x0000179E (body 0x00223760), the same pair OpenContainOnRemoving.cpp
+// calls for its rider-time map; its find and erase views are reused here.
+// The mapped type stays unproven (ilt_oracle contradicts map<int,unsigned>
+// for this find).
+struct Rva002231C0Time { unsigned int m_frame; };
+typedef _STL::map<int,Rva002231C0Time> ObjectFrameMap0037C310;
+typedef _STL::map<int,unsigned int> ObjectFrameEraseView0037C310;
 typedef _STL::map<unsigned short,unsigned> TemplateFrameMap0037C310;
 class EmotionNugget {
 public:
@@ -213,19 +227,19 @@ bool EmotionNugget::CanBeActivatedFor(int a,int b,const Object *target)
     const Config0037C310 *data=data04;
     if(data->at1c*a+data->at20>=0) return false;
     if(data->at24*b+data->at28>=0) return false;
-    unsigned frame=TheGameLogic0037C310->frame3c;
+    unsigned frame=((GameLogic0037C310 *)TheGameLogic)->frame3c;
     if(frame<frame10) return false;
     if(target) {
         int id=target->m_id;
         ObjectFrameMap0037C310::iterator it=objects14.find(id);
         if(it!=objects14.end()) {
-            if(frame<it->second) return false;
-            objects14.erase(it);
+            if(frame<it->second.m_frame) return false;
+            ((ObjectFrameEraseView0037C310 &)objects14).erase((const ObjectFrameEraseView0037C310::iterator &)it);
         }
         unsigned short type=target->getTemplate()->at478;
         TemplateFrameMap0037C310::iterator ti=templates20.find(type);
         if(ti!=templates20.end()) {
-            if(TheGameLogic0037C310->frame3c<ti->second) return false;
+            if(((GameLogic0037C310 *)TheGameLogic)->frame3c<ti->second) return false;
             templates20.erase(ti);
         }
     }
@@ -240,7 +254,9 @@ bool EmotionNugget::CanBeActivatedFor(int a,int b,const Object *target)
                 if(object->getAttributeModifierBonus(4,&bonus)) {
                     if (bonus < 0.5f) allowed=true; else allowed=false;
                 }
-                if(object->getAIUpdateInterface() && object->getAIUpdateInterface()->getAIStateType()==State45) return false;
+                AIUpdateInterface *ai=object->m_ai;
+                int state=ai ? ai->getAIStateType() : 0;
+                if(state==State45) return false;
                 if(!allowed) return false;
             }
         }
