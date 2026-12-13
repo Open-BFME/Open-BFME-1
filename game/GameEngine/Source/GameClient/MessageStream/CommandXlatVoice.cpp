@@ -25,7 +25,6 @@ struct IRegion2D { ICoord2D lo,hi; int width() const { return hi.x-lo.x; } int h
 // Existing ledger declarations. These are symbol bindings, not new identity claims.
 // Retail 0x00417060, landed as ?rva00417060@Rva00417060@@QBEPAXXZ (address-keyed).
 class Rva00417060 { public: void *rva00417060() const; };
-void d_00416fe0();
 class BfmeObjAS { public: BfmeObjAS *bfmeParentAS(int); };
 struct Q3IndexedItem;
 struct Q3IndexedOwner { public:
@@ -207,11 +206,8 @@ __forceinline bool rva00416FC0(int a) const {
 __forceinline const AudioEventRTS* rva00416FA0(int a) const {
  typedef const AudioEventRTS* (Drawable::*Function)(int) const;
  return (this->*reinterpret_cast<Function>(&ThingTemplate::getSound))(a);
-}const AudioEventRTS* rva00416FE0(const AsciiString& a) const {
- typedef const AudioEventRTS* (Drawable::*Function)(const AsciiString&) const;
- union { void (*raw)(); Function member; } fn; fn.raw=d_00416fe0;
- return (this->*fn.member)(a);
 }
+ const AudioEventRTS* getPerUnitSound(const AsciiString& name) const;	// 0x00416FE0, DrawableGetPerUnitSound.cpp
 __forceinline int rva00417060() const {
  typedef int (Drawable::*Function)() const;
  return (this->*reinterpret_cast<Function>(&Rva00417060::rva00417060))();
@@ -926,23 +922,23 @@ specialCases:
  if(msg!=0x7e8 && TheInGameUI->m_forceMoveMode && info && info->m_drawTarget) {
   Object* target=info->m_drawTarget->getObject();
   if(target && obj->rva001CC790(target,2)) {
-   const AudioEventRTS* custom=draw->rva00416FE0(AsciiString("VoiceCrush"));
+   const AudioEventRTS* custom=draw->getPerUnitSound(AsciiString("VoiceCrush"));
    if(TheAudio->rvaSlot5c(custom)) {
     sound=custom;
-    group=draw->rva00416FE0(AsciiString("VoiceCrushGroup"));
-    sound2=draw->rva00416FE0(AsciiString("VoiceCrush2"));
-    group2=draw->rva00416FE0(AsciiString("VoiceCrushGroup2"));
+    group=draw->getPerUnitSound(AsciiString("VoiceCrushGroup"));
+    sound2=draw->getPerUnitSound(AsciiString("VoiceCrush2"));
+    group2=draw->getPerUnitSound(AsciiString("VoiceCrushGroup2"));
     *rank0=1;
    }
   }
  }
  if(msg==0x441) {
-  const AudioEventRTS* custom=draw->rva00416FE0(AsciiString("VoiceSalvage"));
+  const AudioEventRTS* custom=draw->getPerUnitSound(AsciiString("VoiceSalvage"));
   if(TheAudio->rvaSlot5c(custom)) {
    sound=custom;
-   group=draw->rva00416FE0(AsciiString("VoiceSalvageGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceSalvage2"));
-   group2=draw->rva00416FE0(AsciiString("VoiceSalvageGroup2"));
+   group=draw->getPerUnitSound(AsciiString("VoiceSalvageGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceSalvage2"));
+   group2=draw->getPerUnitSound(AsciiString("VoiceSalvageGroup2"));
    *rank0=2;
   }
  }
@@ -990,10 +986,10 @@ static __declspec(noinline) void Rva005A92D0(Drawable* draw,GameMessage::Type ms
   choices[3][3]=draw->rva00416FA0(67);
   choices[3][4]=draw->rva00416FA0(69);
   if(msg==0x426) {
-   sound=draw->rva00416FE0(AsciiString("VoiceBombard"));
-   group=draw->rva00416FE0(AsciiString("VoiceBombardGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceBombard2"));
-   group2=draw->rva00416FE0(AsciiString("VoiceBombardGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceBombard"));
+   group=draw->getPerUnitSound(AsciiString("VoiceBombardGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceBombard2"));
+   group2=draw->getPerUnitSound(AsciiString("VoiceBombardGroup2"));
   }
  }
  if(!TheAudio->rvaSlot5c(sound) && info && info->m_drawTarget) {
@@ -1002,10 +998,10 @@ static __declspec(noinline) void Rva005A92D0(Drawable* draw,GameMessage::Type ms
    const AsciiString& targetName=targetTemplate->field20;
    AsciiString name(msg==0x7e7?"VoiceEnterStateAttackUnit":"VoiceAttackUnit");
    name+=targetName;
-   sound=draw->rva00416FE0(name);
-   group=draw->rva00416FE0(name+"Group");
-   sound2=draw->rva00416FE0(name+"2");
-   group2=draw->rva00416FE0(name+"Group2");
+   sound=draw->getPerUnitSound(name);
+   group=draw->getPerUnitSound(name+"Group");
+   sound2=draw->getPerUnitSound(name+"2");
+   group2=draw->getPerUnitSound(name+"Group2");
    if(!TheAudio->rvaSlot5c(sound)) {
     if(targetTemplate->rva000A2CB0(7)) {
      sound=choices[0][3];group=choices[1][3];sound2=choices[2][3];group2=choices[3][3];
@@ -1281,10 +1277,10 @@ bool pickAndPlayUnitVoiceResponse(const DrawableList* list,GameMessage::Type msg
   }
   switch(msgType) {
   case 0x42c: case 0x42d:
-   sound=draw->rva00416FE0(AsciiString("VoiceSupply"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceSupplyGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceSupply2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceSupplyGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceSupply"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceSupplyGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceSupply2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceSupplyGroup2"));
    break;
   case 0x422:
    if(info->m_drawTarget) {
@@ -1297,22 +1293,22 @@ bool pickAndPlayUnitVoiceResponse(const DrawableList* list,GameMessage::Type msg
    else { if(obj->field90&4) sound=draw->rva00416FA0(1);else sound=draw->rva00416FA0(0);groupSound=draw->rva00416FA0(2);sound2=draw->rva00416FA0(0x2a);groupSound2=draw->rva00416FA0(0x2b); }
    break;
   case 0x41d: case 0x41e:
-   sound=draw->rva00416FE0(AsciiString("VoiceUnload"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceUnloadGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceUnload2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceUnloadGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceUnload"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceUnloadGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceUnload2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceUnloadGroup2"));
    break;
   case 0x429:
-   sound=draw->rva00416FE0(AsciiString("VoiceRepair"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceRepairGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceRepair2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceRepairGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceRepair"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceRepairGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceRepair2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceRepairGroup2"));
    break;
   case 0x420: case 0x421:
-   sound=draw->rva00416FE0(AsciiString("VoiceCombatDrop"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceCombatDropGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceCombatDrop2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceCombatDropGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceCombatDrop"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceCombatDropGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceCombatDrop2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceCombatDropGroup2"));
    break;
   case 0x42b: {
    bool custom=false;
@@ -1321,64 +1317,64 @@ bool pickAndPlayUnitVoiceResponse(const DrawableList* list,GameMessage::Type msg
     if(((Rva00098E50*)target)->getTemplate()) {
      const AsciiString& targetName=((Rva00098E50*)target)->getTemplate()->field20;
      AsciiString name("VoiceEnterUnit");name+=targetName;
-     sound=draw->rva00416FE0(name);groupSound=draw->rva00416FE0(name+"Group");
-     sound2=draw->rva00416FE0(name+"2");groupSound2=draw->rva00416FE0(name+"Group2");
+     sound=draw->getPerUnitSound(name);groupSound=draw->getPerUnitSound(name+"Group");
+     sound2=draw->getPerUnitSound(name+"2");groupSound2=draw->getPerUnitSound(name+"Group2");
      custom=TheAudio->rvaSlot5c(sound);
     }
     if(custom) break;
     if(target->isKindOf(0x20)) {
-   sound=draw->rva00416FE0(AsciiString("VoiceGetHealed"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceGetHealedGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceGetHealed2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceGetHealedGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceGetHealed"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceGetHealedGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceGetHealed2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceGetHealedGroup2"));
     } else if(target->isKindOf(7)) {
-   sound=draw->rva00416FE0(AsciiString("VoiceGarrison"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceGarrisonGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceGarrison2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceGarrisonGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceGarrison"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceGarrisonGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceGarrison2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceGarrisonGroup2"));
     } else if(obj->getRelationship(target)!=2) {
-   sound=draw->rva00416FE0(AsciiString("VoiceEnterHostile"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceEnterHostileGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceEnterHostile2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceEnterHostileGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceEnterHostile"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceEnterHostileGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceEnterHostile2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceEnterHostileGroup2"));
     } else {
      goto ordinaryEnter;
     }
    }
    break;
 ordinaryEnter:
-   sound=draw->rva00416FE0(AsciiString("VoiceEnter"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceEnterGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceEnter2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceEnterGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceEnter"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceEnterGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceEnter2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceEnterGroup2"));
    break;
   }
   case 0x418: case 0x42a:
-   sound=draw->rva00416FE0(AsciiString("VoiceBuildResponse"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceBuildResponseGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceBuildResponse2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceBuildResponseGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceBuildResponse"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceBuildResponseGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceBuildResponse2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceBuildResponseGroup2"));
    break;
   case 0x439:
    if(info && info->m_weaponSlot) {
     switch(*info->m_weaponSlot) {
     case 0:
-   sound=draw->rva00416FE0(AsciiString("VoicePrimaryWeaponMode"));
-   groupSound=draw->rva00416FE0(AsciiString("VoicePrimaryWeaponModeGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoicePrimaryWeaponMode2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoicePrimaryWeaponModeGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoicePrimaryWeaponMode"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoicePrimaryWeaponModeGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoicePrimaryWeaponMode2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoicePrimaryWeaponModeGroup2"));
      break;
     case 1:
-   sound=draw->rva00416FE0(AsciiString("VoiceSecondaryWeaponMode"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceSecondaryWeaponModeGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceSecondaryWeaponMode2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceSecondaryWeaponModeGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceSecondaryWeaponMode"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceSecondaryWeaponModeGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceSecondaryWeaponMode2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceSecondaryWeaponModeGroup2"));
      break;
     case 2:
-   sound=draw->rva00416FE0(AsciiString("VoiceTertiaryWeaponMode"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceTertiaryWeaponModeGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceTertiaryWeaponMode2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceTertiaryWeaponModeGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceTertiaryWeaponMode"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceTertiaryWeaponModeGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceTertiaryWeaponMode2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceTertiaryWeaponModeGroup2"));
      break;
    } } break;
   case 0x432: case 0x433:
@@ -1394,22 +1390,22 @@ ordinaryEnter:
   case 0x7e0: sound=draw->rva00416FA0(0xb);sound2=draw->rva00416FA0(0x34);break;
   case 0x7e1: sound=draw->rva00416FA0(0x13);sound2=draw->rva00416FA0(0x3c);break;
   case 0x7db:
-   sound=draw->rva00416FE0(AsciiString("VoiceDesperateAttack"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceDesperateAttackGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceDesperateAttack2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceDesperateAttackGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceDesperateAttack"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceDesperateAttackGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceDesperateAttack2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceDesperateAttackGroup2"));
    break;
   case 0x7dc:
-   sound=draw->rva00416FE0(AsciiString("VoiceRapidFire"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceRapidFireGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceRapidFire2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceRapidFireGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceRapidFire"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceRapidFireGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceRapidFire2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceRapidFireGroup2"));
    break;
   case 0x7dd:
-   sound=draw->rva00416FE0(AsciiString("VoiceCaptureBuildingComplete"));
-   groupSound=draw->rva00416FE0(AsciiString("VoiceCaptureBuildingCompleteGroup"));
-   sound2=draw->rva00416FE0(AsciiString("VoiceCaptureBuildingComplete2"));
-   groupSound2=draw->rva00416FE0(AsciiString("VoiceCaptureBuildingCompleteGroup2"));
+   sound=draw->getPerUnitSound(AsciiString("VoiceCaptureBuildingComplete"));
+   groupSound=draw->getPerUnitSound(AsciiString("VoiceCaptureBuildingCompleteGroup"));
+   sound2=draw->getPerUnitSound(AsciiString("VoiceCaptureBuildingComplete2"));
+   groupSound2=draw->getPerUnitSound(AsciiString("VoiceCaptureBuildingCompleteGroup2"));
    break;
   case 0x427: case 0x428: case 0x42e: case 0x42f: case 0x441: case 0x7e8:
    Rva005A8A10(draw,msgType,obj,info,sound,groupSound,sound2,groupSound2,&rank.field00,&best.field00);break;
