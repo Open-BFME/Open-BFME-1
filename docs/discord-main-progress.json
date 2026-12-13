@@ -1,16 +1,16 @@
 {
   "total": 9702173,
   "census": {
-    "date": "2026-12-11 22:27",
-    "commit": "58e5561016",
+    "date": "2026-12-12 21:29",
+    "commit": "d425aa689b",
     "objects": "23008",
-    "unresolved": "87446",
+    "unresolved": "87443",
     "alias": "60439",
-    "pinned_elsewhere": "7486",
+    "pinned_elsewhere": "7496",
     "dump": "692",
     "data": "2439",
     "import": "926",
-    "unpinned": "15458",
+    "unpinned": "15445",
     "duplicates": "1719",
     "comdat_conflicts": "6589",
     "comdat_vtables": "843",
@@ -19,7 +19,7 @@
     "scaffold_crashed": "",
     "files": "22598",
     "files_linked": "16090",
-    "blocking_names": "86690",
+    "blocking_names": "86687",
     "addresses": "71",
     "linked_bytes": "3427362",
     "linked_authored": "3156164",
@@ -37,7 +37,7 @@
   "vendored": 307665,
   "generated": 1151365,
   "library": 897601,
-  "updated_at": "2026-12-12T06:42:29.423934+00:00",
-  "message_id": "1581199544308338730",
-  "run_id": "48942916934"
+  "updated_at": "2026-12-13T05:21:04.331956+00:00",
+  "message_id": "1581541444714365019",
+  "run_id": "49071084477"
 }
