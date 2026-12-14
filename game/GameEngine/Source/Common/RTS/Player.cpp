@@ -69,6 +69,11 @@
 // retail-equal copies carry the name; the two inlined calls below are unchanged
 // and no retail row binds the name from this object.
 #define setLocation setLocation_LocalView
+// Player::addToBuildList is defined once, for retail 0x000CD830, in
+// GameClient/Player_addToBuildList.cpp. This unit's Zero Hour-layout view is not
+// byte-exact but must still be emitted here for the BuildListInfo inline COMDATs
+// (setObjectID) its rows bind, so rename it to stop colliding with the retail copy.
+#define addToBuildList addToBuildList_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #define DEFINE_SCIENCE_AVAILABILITY_NAMES
@@ -854,7 +859,7 @@ void Player::setBuildList(BuildListInfo *pBuildList)
 } 
 
 //=============================================================================
-// ?addToBuildList@Player@@QAEXPAVObject@@@Z present-unmatched
+// ?addToBuildList_LocalView@Player@@QAEXPAVObject@@@Z present-unmatched
 void Player::addToBuildList(Object *obj)
 {
 	BuildListInfo *newInfo = newInstance( BuildListInfo );
