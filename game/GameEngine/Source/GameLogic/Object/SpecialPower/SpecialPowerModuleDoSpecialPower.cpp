@@ -22,7 +22,7 @@
 
 
 class Object;
-class Coord3D;
+struct Coord3D;
 class Waypoint;
 
 class SpecialPowerModuleInterface
@@ -49,8 +49,10 @@ public:
 
 class SpecialPowerModule : public SpecialPowerModuleBaseView, public SpecialPowerModuleInterface
 {
+protected:
+	void initiateIntentToDoSpecialPower(const Object *targetObj, const Coord3D *targetPos, UnsignedInt commandOptions, UnsignedInt arg4);
+
 public:
-	Bool initiateIntentToDoSpecialPower(const Object *targetObj, const Coord3D *targetPos, const Waypoint *way, UnsignedInt commandOptions);
 	void finishSpecialPower(UnsignedInt arg);
 	virtual void doSpecialPower(UnsignedInt commandOptions);
 
@@ -59,6 +61,7 @@ private:
 	Int m_pausedCount;
 };
 
+/** @ai-edited */
 void SpecialPowerModule::doSpecialPower(UnsignedInt commandOptions)
 {
 	if ((commandOptions & 0x40000) == 0)
@@ -68,7 +71,7 @@ void SpecialPowerModule::doSpecialPower(UnsignedInt commandOptions)
 		if (m_object[0x1a4 / 4] != 0)
 			return;
 	}
-	initiateIntentToDoSpecialPower(0, 0, (const Waypoint *)commandOptions, 0);
+	initiateIntentToDoSpecialPower(0, 0, commandOptions, 0);
 	if (m_moduleData[0xc] == 0)
 		finishSpecialPower(0);
 }

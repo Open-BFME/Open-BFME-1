@@ -28,7 +28,6 @@ class Waypoint;
 class SpecialPowerModule
 {
 public:
-	Bool initiateIntentToDoSpecialPower(const Object *targetObj, const Coord3D *targetPos, const Waypoint *way, UnsignedInt commandOptions);
 	void finishSpecialPower(UnsignedInt arg);
 };
 
@@ -56,6 +55,13 @@ static SpecialPowerModuleBase *specialPowerModuleBase(SpecialPowerModuleInterfac
 	return (SpecialPowerModuleBase *)((char *)self - 0x10);
 }
 
+extern "C" void __cdecl __identifier("?j_000361ab@@YAXXZ")();
+
+/**
+ * @ai-edited
+ * Calls the intent gate (protected, retail ?initiateIntentToDoSpecialPower...IAEXPBVObject@@PBUCoord3D@@II@Z)
+ * through its ILT thunk, as sibling SpecialPowerModule TUs do.
+ */
 void SpecialPowerModuleInterface::doSpecialPowerAtLocation(const Coord3D *loc, UnsignedInt commandOptions)
 {
 	if ((commandOptions & 0x40000) == 0)
@@ -66,7 +72,10 @@ void SpecialPowerModuleInterface::doSpecialPowerAtLocation(const Coord3D *loc, U
 			return;
 	}
 	SpecialPowerModule *mod = (SpecialPowerModule *)specialPowerModuleBase(this);
-	mod->initiateIntentToDoSpecialPower(0, loc, (const Waypoint *)commandOptions, 0);
+	union { void (*raw)(); void (SpecialPowerModule::*member)(
+		const Object *, const Coord3D *, UnsignedInt, UnsignedInt); }
+		intent = { __identifier("?j_000361ab@@YAXXZ") };
+	(mod->*intent.member)(0, loc, commandOptions, 0);
 	if (specialPowerModuleBase(this)->m_moduleData[0xc] == 0)
 		mod->finishSpecialPower((UnsignedInt)loc);
 }
