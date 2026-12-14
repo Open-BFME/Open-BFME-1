@@ -5,8 +5,10 @@
 // Two native maps at +0x14/+0x20 record object/template cooldown frames.
 // The AI/contain virtual declarations are read-only vtable slot views, not
 // complete class layouts; no instances or vtables are emitted here.
-// Shape follows Open-BFME-2 EmotionNuggetCanBeActivatedFor.cpp (BFME 1 has no
-// leading status test and a fixed attribute kind 4). The final AI test reads
+// Donor: the body's shape follows inputs/reference/open-bfme-2 at e2e99959,
+// Code/GameEngine/Source/GameLogic/Object/Update/EmotionNuggetCanBeActivatedFor.cpp
+// (BFME 1 has no leading status test and a fixed attribute kind 4). Identity
+// rests on the BFME 1 ILT above, not on the donor. The final AI test reads
 // the state through a conditional (ai ? state : 0): the `ai && state == 45`
 // spelling puts the AI pointer in ESI and copies it to ECX (2 bytes longer).
 // The body sits beside EmotionNugget.cpp because that unit's owner view keeps

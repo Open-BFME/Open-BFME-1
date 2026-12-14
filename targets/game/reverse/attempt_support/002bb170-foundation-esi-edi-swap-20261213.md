@@ -1,12 +1,12 @@
 # 0x002BB170 FoundationAIUpdate move-objects-for-construction: size exact, ESI/EDI swap left
 
-Base: the bank at `targets/game/reverse/attempts/0x002bb170.cpp` (this session's N1_vol),
+Base: the bank at `targets/game/reverse/attempts/0x002bb170.cpp`,
 symbol `?rva002BB170@FoundationAIUpdate@@QAE_NPBVThingTemplate@@PBUCoord3D@@MPAVPlayer@@@Z`,
-VC7.1 with stlport, s1213 (claude-opus-5-5).
+VC7.1 with stlport, claude-opus-5-5.
 
 Identity: the body names `F:\bfme\Code\gameengine\Source\GameLogic\Object\Update\AIUpdate\FoundationAIUpdate.cpp`
-(VA 0x010C73A0) at lines 637/641/649. BFME 2 twin `rva00455C98@FoundationAIUpdate` (1180 B,
-unconverted). Cousin of the matched `BuildAssistant::moveObjectsForConstruction` (0x001012B0).
+(VA 0x010C73A0) at lines 637/641/649. BFME 2 twin `rva00455C98@FoundationAIUpdate` (1180 B, unconverted) in
+`inputs/reference/open-bfme-2` at e2e99959, `Code/GameEngine/Source/GameLogic/Object/Update/FoundationAIUpdate.cpp`. Cousin of the matched `BuildAssistant::moveObjectsForConstruction` (0x001012B0).
 
 Measured (tools/probe.py, size 1261):
 
@@ -21,11 +21,11 @@ Left: retail keeps `them` in EDI and `me` (getObject result) in ESI; ours swaps 
 cascades into the scratch registers of the destPos copy and moves one `fstp [esp+0x20]` before the
 second `lea` of the distSq compare (+0x3F6). Without the swap the rest is identical.
 
-Inert on the N1_vol base (all 48 diffs): declaring `me` at function scope (before or after `them`),
+Inert on the bank (all 48 diffs): declaring `me` at function scope (before or after `them`),
 `const Object *me`, `them = NULL` initializer, a second local for the loop result, separate
 container local, `!them`, `offset` declared after `me`, `destA, destB` in one declaration,
 destPos declared first, `ai` assigned in the condition, distSq through named locals or a cast local,
-`self` declared after `them`. shape_search over 12 choices (choices3: rel order, variedRadius operand
+`self` declared after `them`. shape_search over 12 choices (rel order, variedRadius operand
 order, Vector3 literals, offset scaling spellings, me casts, `if (!blocks) cmd`) found nothing in 121
 trials. Worse: `self->getObject()` twice (reloads, 1243 B), `for (Object *them = ...)` (1291 B),
 ternary destPos (1251 B), dropping volatile (842+ diffs), `self` declared after `radius` (222 diffs).
