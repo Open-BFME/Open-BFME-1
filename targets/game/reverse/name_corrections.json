@@ -22590,5 +22590,45 @@
     "after_sha256": "9367f16170c96b0477f1634ca026c8a3319386b7568d122eeca7c9c9f19990b1",
     "evidence": "targets/game/reverse/attempt_support/20261214-00440b40-ingameui-init-landing.md",
     "reason": "False pair: BfmeDeletableSuperweaponInfo already exists in InGameUI.cpp at HEAD; the checker aligned it against the InGameUI view leaving the retired lift InGameUICreateReplayControlThunk.cpp. InGameUI keeps its name."
+  },
+  {
+    "old_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+    "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+    "old_name": "TheGameLogic",
+    "new_name": "BFME_CONTEXT_GAME_LOGIC",
+    "before_sha256": "df30de0e4f6db5441d9494b32ad5afd947ee36967000b6020b8a8793db1bad22",
+    "after_sha256": "bd0c2587873fcea824cfd6c1145c183ef92e353279d942fe7a8eca7615823f58",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0049f8b0-0049fc90-controlbar-static-cache.md",
+    "reason": "False pair: the setters read GameLogic through the existing view macro BFME_CONTEXT_GAME_LOGIC ((BfmeContextSwitchGameLogicView *)TheGameLogic); TheGameLogic is not renamed and stays in use."
+  },
+  {
+    "old_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarSetControlBarSchemeByPlayerThunk.cpp",
+    "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+    "old_name": "Player",
+    "new_name": "BfmeSourceCB",
+    "before_sha256": "09cbb8e171c2c370f1c27a335d6991925a10b460b2187280cb7adf955adebf69",
+    "after_sha256": "bd0c2587873fcea824cfd6c1145c183ef92e353279d942fe7a8eca7615823f58",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0049f8b0-0049fc90-controlbar-static-cache.md",
+    "reason": "False pair: BfmeSourceCB already exists in ControlBar.cpp at HEAD (4 uses); the checker aligned it against the Player token of the deleted lift ControlBarSetControlBarSchemeByPlayerThunk.cpp. Player is not renamed."
+  },
+  {
+    "old_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarSetControlBarSchemeByPlayerThunk.cpp",
+    "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+    "old_name": "setControlBarSchemeByPlayer",
+    "new_name": "bfmeTake",
+    "before_sha256": "09cbb8e171c2c370f1c27a335d6991925a10b460b2187280cb7adf955adebf69",
+    "after_sha256": "bd0c2587873fcea824cfd6c1145c183ef92e353279d942fe7a8eca7615823f58",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0049f8b0-0049fc90-controlbar-static-cache.md",
+    "reason": "False pair: bfmeTake already exists in ControlBar.cpp at HEAD (2 uses); the checker aligned it against the deleted lift. setControlBarSchemeByPlayer is not renamed: it is the landed row name."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x0049fc90.cpp",
+    "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+    "old_name": "TheGameLogic",
+    "new_name": "BFME_CONTEXT_GAME_LOGIC",
+    "before_sha256": "db7456eeaaf90928a92efbbbe68b1c6adc150b41ced5f7df5c3ca1131eaf3bdb",
+    "after_sha256": "bd0c2587873fcea824cfd6c1145c183ef92e353279d942fe7a8eca7615823f58",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0049f8b0-0049fc90-controlbar-static-cache.md",
+    "reason": "False pair: the setters read GameLogic through the existing view macro BFME_CONTEXT_GAME_LOGIC ((BfmeContextSwitchGameLogicView *)TheGameLogic); TheGameLogic is not renamed and stays in use."
   }
 ]
