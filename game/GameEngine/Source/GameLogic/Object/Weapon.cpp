@@ -1638,47 +1638,139 @@ void Weapon::rebuildScatterTargets()
 }
 
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Weapon_reloadWithBonus_Thunk.cpp
-// ?reloadWithBonus@Weapon@@IAEXPBVObject@@ABVWeaponBonus@@_N@Z present-unmatched
-#if 0 // non-retail copy; retail 0x001E8720 is Weapon_reloadWithBonus_Thunk.cpp
+// ?reloadWithBonus@Weapon@@IAEXPBVObject@@ABVWeaponBonus@@_N@Z
+//
+// BFME reload view: offsets witnessed directly by 001E8720 and 001E8670.
+// The reference Weapon declaration remains canonical; this local view makes no
+// claim that its older layout matches BFME's runtime storage.
+class BfmeHostERT { public: char bfmeQueryERT(); };
+class Rva001EB140 { public: bool get(); };
+class Rva001E8670Weapon { public: void rebuildScatterTargets(); };
+struct Rva001E8720Template {
+	char at00[0x4ac];
+	int at4ac;
+	char at4b0[0x38];
+	BfmeHostERT at4e8;
+};
+class Rva001E8720Contain {
+public:
+	virtual void unused00();
+	virtual void unused01();
+	virtual void unused02();
+	virtual void unused03();
+	virtual void unused04();
+	virtual void unused05();
+	virtual void unused06();
+	virtual void unused07();
+	virtual void unused08();
+	virtual void unused09();
+	virtual void unused10();
+	virtual void unused11();
+	virtual void unused12();
+	virtual void unused13();
+	virtual void unused14();
+	virtual void unused15();
+	virtual void unused16();
+	virtual void unused17();
+	virtual void unused18();
+	virtual void unused19();
+	virtual void unused20();
+	virtual void unused21();
+	virtual void unused22();
+	virtual void unused23();
+	virtual void unused24();
+	virtual void unused25();
+	virtual void unused26();
+	virtual void unused27();
+	virtual void unused28();
+	virtual void unused29();
+	virtual void unused30();
+	virtual void unused31();
+	virtual void unused32();
+	virtual void unused33();
+	virtual void unused34();
+	virtual void unused35();
+	virtual void unused36();
+	virtual void unused37();
+	virtual void unused38();
+	virtual void unused39();
+	virtual void unused40();
+	virtual void unused41();
+	virtual void unused42();
+	virtual void unused43();
+	virtual void unused44();
+	virtual void unused45();
+	virtual void unused46();
+	virtual void unused47();
+	virtual void unused48();
+	virtual void unused49();
+	virtual void unused50();
+	virtual void unused51();
+	virtual void unused52();
+	virtual void unused53();
+	virtual void unused54();
+	virtual void unused55();
+	virtual void unused56();
+	virtual void unused57();
+	virtual void unused58();
+	virtual void unused59();
+	virtual void unused60();
+	virtual void unused61();
+	virtual void unused62();
+	virtual void unused63();
+	virtual unsigned at100(BfmeHostERT*);
+};
+struct Rva001E8720Object {
+	char at00[0x1fc];
+	Rva001E8720Contain* at1fc;
+	Rva001E8720Contain* contain() const { return at1fc; }
+};
+void j_0001f253();
+class Rva001E8720Lookup {};
+typedef Object* (Rva001E8720Lookup::*Rva001E8720LookupCall)(ObjectID);
+typedef char Rva001E8720LookupSize[sizeof(Rva001E8720LookupCall)==4 ? 1 : -1];
+struct RetailWeaponStorageView {
+	int at00;
+	const Rva001E8720Template* at04;
+	ObjectID at08;
+	int at0c;
+	int at10;
+	unsigned at14,at18;
+	char at1c[12];
+	unsigned at28;
+	__forceinline unsigned count() const {
+		if(const_cast<BfmeHostERT*>(&at04->at4e8)->bfmeQueryERT()) {
+			union { void (*raw)(); Rva001E8720LookupCall member; } call;
+			call.raw=j_0001f253;
+			Object *o=(((Rva001E8720Lookup*)TheGameLogic)->*call.member)(at08);
+			Rva001E8720Contain *contain=o?((Rva001E8720Object*)o)->contain():0;
+			if(contain) { BfmeHostERT *h=const_cast<BfmeHostERT*>(&at04->at4e8); return contain->at100(h); }
+		}
+		return at14;
+	}
+	void status(int s) { if(at10!=s) at10=s; }
+};
 void Weapon::reloadWithBonus(const Object *sourceObj, const WeaponBonus& bonus, Bool loadInstantly)
 {
-	if (m_template->getClipSize() > 0 
-			&& m_ammoInClip == m_template->getClipSize()
-			&& !sourceObj->isReloadTimeShared())
-		return;	// don't restart our reload delay.
-
-	m_ammoInClip = m_template->getClipSize();
-	if (m_ammoInClip <= 0)
-		m_ammoInClip = 0x7fffffff;	// 0 == unlimited (or effectively so)
-
-	m_status = RELOADING_CLIP;
-	Real reloadTime = loadInstantly ? 0 : m_template->getClipReloadTime(bonus);
-	m_whenLastReloadStarted = TheGameLogic->getFrame();
-	m_whenWeCanFireAgain = m_whenLastReloadStarted + reloadTime;			
-	//CRCDEBUG_LOG(("Just set m_whenWeCanFireAgain to %d in Weapon::reloadWithBonus 1\n", m_whenWeCanFireAgain));
-
-			// if we are sharing reload times
-			// go through other weapons in weapon set
-			// set their m_whenWeCanFireAgain to this guy's delay	
-			// set their m_status to this guy's status
-	if (sourceObj->isReloadTimeShared())
-	{	
-		for (Int wt = 0; wt<WEAPONSLOT_COUNT; wt++)
-		{
-			Weapon *weapon = sourceObj->getWeaponInWeaponSlot((WeaponSlotType)wt);
-			if (weapon)
-			{
-				weapon->setPossibleNextShotFrame(m_whenWeCanFireAgain);
-				//CRCDEBUG_LOG(("Just set m_whenWeCanFireAgain to %d in Weapon::reloadWithBonus 2\n", m_whenWeCanFireAgain));
-				weapon->setStatus(RELOADING_CLIP);
+	RetailWeaponStorageView *w=(RetailWeaponStorageView*)this;
+	if(w->at04->at4ac>0 && w->count()==w->at04->at4ac && !((Rva001EB140*)((char*)sourceObj+0x264))->get()) return;
+	w->at14=w->at04->at4ac;
+	if(w->count()<=0) w->at14=0x7fffffff;
+	w->status(3);
+	Real reloadTime=loadInstantly?0:((const WeaponTemplate*)w->at04)->getClipReloadTime(bonus);
+	w->at28=*(unsigned*)((char*)TheGameLogic+0x3c);
+	w->at18=w->at28+reloadTime;
+	if(((Rva001EB140*)((char*)sourceObj+0x264))->get()) {
+		for(int slot=0;slot<4;++slot) {
+			RetailWeaponStorageView *weapon=(RetailWeaponStorageView*)((const WeaponSet*)((char*)sourceObj+0x264))->getWeaponInWeaponSlot((WeaponSlotType)slot);
+			if(weapon) {
+				weapon->at18=w->at18;
+				weapon->status(3);
 			}
 		}
 	}
-
-	rebuildScatterTargets();
+	((Rva001E8670Weapon*)this)->rebuildScatterTargets();
 }
-#endif
 
 //-------------------------------------------------------------------------------------------------
 static void clipToTerrainExtent(Coord3D& approachTargetPos)
