@@ -1,0 +1,231 @@
+--- game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp	2026-12-14 00:41:43.107618973 +0000
++++ build/wf/0x004a2500/home/ControlBar.best.cpp	2026-12-14 06:42:05.433022108 +0000
+@@ -2881,11 +2881,72 @@
+ // ControlBarSetControlBarSchemeByPlayerThunk.cpp.
+ 
+ // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar_setControlBarSchemeByPlayerTemplate_Thunk.cpp
+-// ?setControlBarSchemeByPlayerTemplate@ControlBar@@ present-unmatched
++// ---- private in-TU probe of 0x0049F8B0 / 0x0049FC90 (wf 0x0049f8b0) ----
++struct BfmeSchemeObserverView
++{
++	char pad[0x270];
++	Bool isObserverCommandBar;
++};
++class BfmeSchemeGameInfoView
++{
++public:
++	virtual void s00() = 0; virtual void s04() = 0; virtual void s08() = 0;
++	virtual void s0C() = 0; virtual void s10() = 0; virtual void s14() = 0;
++	virtual void s18() = 0; virtual void s1C() = 0; virtual void s20() = 0;
++	virtual void s24() = 0; virtual void s28() = 0;
++	virtual Bool isMultiPlayer() const = 0;
++};
++void hidePurchaseScience( void );
++struct BfmeSchemeDeadLocal { ~BfmeSchemeDeadLocal(); };
++
++void ControlBar::setControlBarSchemeByPlayer(Player *p)
++{
++	if(m_controlBarSchemeManager)
++		m_controlBarSchemeManager->setControlBarSchemeByPlayer(p);
++
++	static NameKeyType buttonPlaceBeaconID = NAMEKEY( "ControlBar.wnd:ButtonPlaceBeacon" );
++	static NameKeyType buttonIdleWorkerID = NAMEKEY("ControlBar.wnd:ButtonIdleWorker");
++	static NameKeyType buttonGeneralID = NAMEKEY("ControlBar.wnd:ButtonGeneral");
++	GameWindow *buttonPlaceBeacon = TheWindowManager->winGetWindowFromId( NULL, buttonPlaceBeaconID );
++	GameWindow *buttonIdleWorker = TheWindowManager->winGetWindowFromId( NULL, buttonIdleWorkerID );
++	GameWindow *buttonGeneral = TheWindowManager->winGetWindowFromId( NULL, buttonGeneralID );
++
++	if(!p->isPlayerActive())
++	{
++		((BfmeSchemeObserverView *)this)->isObserverCommandBar = TRUE;
++		switchToContext( (ControlBarContext)9, NULL );
++
++		if (buttonPlaceBeacon)
++			buttonPlaceBeacon->winHide(TRUE);
++		if (buttonIdleWorker)
++			buttonIdleWorker->winHide(TRUE);
++		if (buttonGeneral)
++			buttonGeneral->winEnable(FALSE);
++	}
++	else
++	{
++		switchToContext( CB_CONTEXT_NONE, NULL );
++		((BfmeSchemeObserverView *)this)->isObserverCommandBar = FALSE;
++
++		if (buttonPlaceBeacon)
++			buttonPlaceBeacon->winHide(
++			(BFME_CONTEXT_GAME_LOGIC->mode != GAME_LAN && BFME_CONTEXT_GAME_LOGIC->mode != GAME_INTERNET) ||
++			!((BfmeSchemeGameInfoView *)TheGameInfo)->isMultiPlayer());
++		if (buttonIdleWorker)
++			buttonIdleWorker->winHide(FALSE);
++		if (buttonGeneral)
++		{
++			buttonGeneral->winHide(FALSE);
++			buttonGeneral->winEnable(TRUE);
++		}
++	}
++	switchControlBarStage(CONTROL_BAR_STAGE_DEFAULT);
++}
++
+ void ControlBar::setControlBarSchemeByPlayerTemplate( const PlayerTemplate *pt)
+ {
+ 	if(m_controlBarSchemeManager)
+-		m_controlBarSchemeManager->setControlBarSchemeByPlayerTemplate(pt);
++		m_controlBarSchemeManager->setControlBarSchemeByPlayerTemplate(pt, FALSE);
+ 
+ 	static NameKeyType buttonPlaceBeaconID = NAMEKEY( "ControlBar.wnd:ButtonPlaceBeacon" );
+ 	static NameKeyType buttonIdleWorkerID = NAMEKEY("ControlBar.wnd:ButtonIdleWorker");
+@@ -2896,9 +2957,8 @@
+ 
+ 	if(pt == ThePlayerTemplateStore->findPlayerTemplate(TheNameKeyGenerator->nameToKey("FactionObserver")))
+ 	{
+-		m_isObserverCommandBar = TRUE;
+-		switchToContext( CB_CONTEXT_OBSERVER_LIST, NULL );
+-		DEBUG_LOG(("We're loading the Observer Command Bar\n"));
++		((BfmeSchemeObserverView *)this)->isObserverCommandBar = TRUE;
++		switchToContext( (ControlBarContext)9, NULL );
+ 
+ 		if (buttonPlaceBeacon)
+ 			buttonPlaceBeacon->winHide(TRUE);
+@@ -2910,12 +2970,12 @@
+ 	else
+ 	{
+ 		switchToContext( CB_CONTEXT_NONE, NULL );
+-		m_isObserverCommandBar = FALSE;
++		((BfmeSchemeObserverView *)this)->isObserverCommandBar = FALSE;
+ 
+ 		if (buttonPlaceBeacon)
+ 			buttonPlaceBeacon->winHide(
+-			(TheGameLogic->getGameMode() != GAME_LAN && TheGameLogic->getGameMode() != GAME_INTERNET) ||
+-			!TheGameInfo->isMultiPlayer());
++			(BFME_CONTEXT_GAME_LOGIC->mode != GAME_LAN && BFME_CONTEXT_GAME_LOGIC->mode != GAME_INTERNET) ||
++			!((BfmeSchemeGameInfoView *)TheGameInfo)->isMultiPlayer());
+ 		if (buttonIdleWorker)
+ 			buttonIdleWorker->winHide(FALSE);
+ 		if (buttonGeneral)
+@@ -2926,8 +2986,9 @@
+ 	}
+ 	switchControlBarStage(CONTROL_BAR_STAGE_DEFAULT);
+ 
+-	hidePurchaseScience();
++	::hidePurchaseScience();
+ }
++// ---- end probe ----
+ 
+ // ?setControlBarSchemeByName@ControlBar@@QAEXABVAsciiString@@@Z
+ // Body in game/masm_dumps/ControlBar_setControlBarSchemeByName.asm (exact 68B @ 0x4A0090).
+@@ -4032,8 +4093,17 @@
+ // template name; retail reads the player template before the thing template.
+ static __forceinline Int bfmeCompareBeaconTemplate(Object *obj)
+ {
+-	const AsciiString &beacon = ((BfmeEvaluatePlayerView *)obj->getControllingPlayer())->playerTemplate->beaconTemplate;
+-	return beacon.compare(((const BfmeEvaluateThingTemplateView *)obj->getTemplate())->name);
++	const BfmeEvaluatePlayerTemplateView *pt = ((BfmeEvaluatePlayerView *)obj->getControllingPlayer())->playerTemplate;
++	const BfmeEvaluateThingTemplateView *tt = (const BfmeEvaluateThingTemplateView *)obj->getTemplate();
++	return pt->beaconTemplate.compare(tt->name);
++}
++
++
++static __forceinline Int bfmeCompareBeaconTail004A2500(Object *obj)
++{
++ const BfmeEvaluatePlayerView *player = (const BfmeEvaluatePlayerView *)obj->getControllingPlayer();
++ const BfmeEvaluateThingTemplateView *thing = (const BfmeEvaluateThingTemplateView *)obj->getTemplate();
++ return player->playerTemplate->beaconTemplate.compare(thing->name);
+ }
+ 
+ void ControlBar::evaluateContextUI( void )
+@@ -4099,7 +4169,9 @@
+ 				const Player *otherPlayer = contain->getApparentControllingPlayer( localPlayer );
+ 				if( !otherPlayer )
+ 					otherPlayer = obj->getControllingPlayer();
+-				if( !((BfmeShortcutPlayerList *)ThePlayerList)->getLocalPlayer() || !otherPlayer )
++				Player *player = (Player *)((BfmeShortcutPlayerList *)ThePlayerList)->getLocalPlayer();
++				Bool playersKnown = player && otherPlayer;
++				if( !playersKnown )
+ 				{
+ 					switchToContext( CB_CONTEXT_NONE, NULL );
+ 					return;
+@@ -4108,22 +4180,20 @@
+ 		}
+ 	}
+ 
+-	Drawable *drawToEvaluateFor = NULL;
+-	Bool multiSelect = FALSE;
+-
++	Drawable *drawToEvaluateFor;
+ 	if( BFME_CONTEXT_INGAME_UI->getSelectCount() > 1 )
+ 	{
+ 		drawToEvaluateFor = ((BFMEGameClientDrawables *)TheGameClient)->findDrawableByID( BFME_CONTEXT_INGAME_UI->getSoloNexusSelectedDrawableID() );
+-		multiSelect = ( drawToEvaluateFor == NULL );
++		Bool multiSelect = ( drawToEvaluateFor == NULL );
++		if( multiSelect )
++		{
++			switchToContext( (ControlBarContext)7, NULL );
++			return;
++		}
+ 	}
+ 	else
+ 		drawToEvaluateFor = selectedDrawables->front();
+ 
+-	if( multiSelect )
+-	{
+-		switchToContext( (ControlBarContext)7, NULL );
+-		return;
+-	}
+ 
+ 	if( !drawToEvaluateFor )
+ 	{
+@@ -4146,22 +4216,19 @@
+ 		Real multiplier = 0.0f;
+ 		if( ((BfmeEvaluateContextCalls *)obj)->getAttributeModifierMultiplier( 3, &multiplier ) && multiplier == 0.0f )
+ 		{
+-			switchToContext( (ControlBarContext)6, drawToEvaluateFor );
+-			return;
++			goto rva004A2500UnderConstruction;
+ 		}
+ 	}
+ 	if( ((BFMESelectionStatusBits *)obj)->test( 0xd0 ) )
+ 	{
+-		switchToContext( (ControlBarContext)6, drawToEvaluateFor );
+-		return;
++		goto rva004A2500UnderConstruction;
+ 	}
+ 	if( ((BFMEActionObject *)obj)->testStatus( 2 ) )
+ 	{
+ 		BfmeEvaluateCompletionInterface *completion = ((BfmeEvaluateContextCalls *)obj)->getCompletionInterface();
+ 		if( completion && ( completion->slot13() || completion->slot10() ) )
+ 		{
+-			switchToContext( (ControlBarContext)6, drawToEvaluateFor );
+-			return;
++			goto rva004A2500UnderConstruction;
+ 		}
+ 	}
+ 	else
+@@ -4169,11 +4236,16 @@
+ 		BfmeEvaluateCompletionInterface *completion = ((BfmeEvaluateContextCalls *)obj)->getCompletionInterface();
+ 		if( completion && completion->slot10() )
+ 		{
+-			switchToContext( (ControlBarContext)6, drawToEvaluateFor );
+-			return;
++			goto rva004A2500UnderConstruction;
+ 		}
+ 	}
+ 
++	goto rva004A2500EvaluateContain;
++rva004A2500UnderConstruction:
++	switchToContext( (ControlBarContext)6, drawToEvaluateFor );
++	return;
++rva004A2500EvaluateContain:
++
+ 	BfmeEvaluateContain *cmi = ((BfmeEvaluateObjectView *)obj)->contain;
+ 	if( cmi && cmi->isGarrisonable() && obj->getCommandSetString().isEmpty() )
+ 	{
+@@ -4191,7 +4263,7 @@
+ 	}
+ 	else if( obj->getControllingPlayer()
+ 			&& ((BfmeEvaluatePlayerView *)obj->getControllingPlayer())->playerTemplate
+-			&& bfmeCompareBeaconTemplate( obj ) == 0 )
++			&& bfmeCompareBeaconTail004A2500( obj ) == 0 )
+ 	{
+ 		switchToContext( (ControlBarContext)5, drawToEvaluateFor );
+ 	}
