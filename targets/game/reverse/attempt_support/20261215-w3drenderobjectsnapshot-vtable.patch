@@ -1,0 +1,86 @@
+diff --git a/game/GameEngine/Source/Common/Rva006BCE40DeletingDestructor.cpp b/game/GameEngine/Source/Common/Rva006BCE40DeletingDestructor.cpp
+index ae7750af92..6106a20b98 100644
+--- a/game/GameEngine/Source/Common/Rva006BCE40DeletingDestructor.cpp
++++ b/game/GameEngine/Source/Common/Rva006BCE40DeletingDestructor.cpp
+@@ -6,7 +6,7 @@
+ // owns the +0x4 reference-counted member before chaining through the
+ // BfmeBaseVUQ base.
+ 
+-class W3DRenderObjectSnapshot
++class __declspec(novtable) W3DRenderObjectSnapshot
+ {
+ private:
+ 	virtual ~W3DRenderObjectSnapshot();
+@@ -14,10 +14,10 @@ private:
+ 	// Retail's destructor is private: ILT 0x00045966 CONFIRMS the @@EAE spelling
+ 	// and contradicts @@UAE. Only a friend can instantiate the class to make MSVC
+ 	// emit the scalar-deleting destructor; a friend declaration changes no code.
+-	friend void forceRva006BCE40DeletingDestructor();
++	friend void forceRva006BCE40DeletingDestructor( W3DRenderObjectSnapshot *p );
+ };
+ 
+-void forceRva006BCE40DeletingDestructor()
++void forceRva006BCE40DeletingDestructor( W3DRenderObjectSnapshot *p )
+ {
+-	W3DRenderObjectSnapshot value;
++	delete p;
+ }
+diff --git a/game/GameEngineDevice/Source/W3DDevice/GameLogic/Rva006BCD80Constructor.cpp b/game/GameEngineDevice/Source/W3DDevice/GameLogic/Rva006BCD80Constructor.cpp
+index 59cb159588..2f36be3ee9 100644
+--- a/game/GameEngineDevice/Source/W3DDevice/GameLogic/Rva006BCD80Constructor.cpp
++++ b/game/GameEngineDevice/Source/W3DDevice/GameLogic/Rva006BCD80Constructor.cpp
+@@ -11,7 +11,10 @@ public:
+ class RenderObjClass;
+ struct DrawableInfo;
+ 
+-class W3DRenderObjectSnapshot : public BfmeBaseVUQ
++class W3DRenderObjectSnapshot;
++extern "C" void (__cdecl *const __identifier("??_7W3DRenderObjectSnapshot@@6B@")[1])(void);
++
++class __declspec(novtable) W3DRenderObjectSnapshot : public BfmeBaseVUQ
+ {
+ private:
+ 	virtual ~W3DRenderObjectSnapshot();
+@@ -27,5 +30,6 @@ private:
+ W3DRenderObjectSnapshot::W3DRenderObjectSnapshot( RenderObjClass *parentRobj, DrawableInfo *drawInfo, bool cloneParentRobj )
+ 	: m_robj( 0 ), m_next( 0 )
+ {
++	*(volatile void **)this = (void *)__identifier("??_7W3DRenderObjectSnapshot@@6B@");
+ 	update( parentRobj, drawInfo, cloneParentRobj );
+ }
+diff --git a/game/GameEngineDevice/Source/W3DDevice/GameLogic/Rva006BCE40Destructor.cpp b/game/GameEngineDevice/Source/W3DDevice/GameLogic/Rva006BCE40Destructor.cpp
+index 19dcf72bec..518e8c2bbc 100644
+--- a/game/GameEngineDevice/Source/W3DDevice/GameLogic/Rva006BCE40Destructor.cpp
++++ b/game/GameEngineDevice/Source/W3DDevice/GameLogic/Rva006BCE40Destructor.cpp
+@@ -42,7 +42,11 @@ public:
+ 	}
+ };
+ 
+-class W3DRenderObjectSnapshot : public BfmeBaseVUQ
++// Retail's vftable is one symbol (0x0111D024); this view is novtable and the
++// destructor stores the recorded table itself, so no private vftable is emitted.
++extern "C" void (__cdecl *const __identifier("??_7W3DRenderObjectSnapshot@@6B@")[1])(void);
++
++class __declspec(novtable) W3DRenderObjectSnapshot : public BfmeBaseVUQ
+ {
+ private:
+ 	~W3DRenderObjectSnapshot();
+@@ -52,14 +56,16 @@ public:
+ };
+ 
+ // @??1Rva006BCE40@@UAEXXZ 0x006BCE40
++/** @ai-edited */
+ W3DRenderObjectSnapshot::~W3DRenderObjectSnapshot()
+ {
+-	Rva006BCE40Member *member = m_member;
++	*(volatile unsigned int *)this = (unsigned int)__identifier("??_7W3DRenderObjectSnapshot@@6B@");
++	Rva006BCE40Member *member = *(Rva006BCE40Member *volatile *)&m_member;
+ 
+ 	if (member != 0)
+ 		member->notify();
+ 
+-	member = m_member;
++	member = *(Rva006BCE40Member *volatile *)&m_member;
+ 	if (member != 0)
+ 	{
+ 		member->Release_Ref();
