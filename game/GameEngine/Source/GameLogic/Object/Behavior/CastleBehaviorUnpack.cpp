@@ -207,7 +207,9 @@ extern AI *TheAI;
 extern BfmeThingFactory *TheThingFactory;
 extern NameKeyGenerator *TheNameKeyGenerator;
 // Retail calls these bodies through their ILT thunks, which carry no name pin,
-// so the calls go through the generated j_ thunk symbols. Ledger names:
+// so the calls go through the generated j_ thunk symbols. Current ledger names
+// of the bodies: tools/ilt_oracle.py confirms only chargePlayerForUnpack at its
+// ILT and contradicts the other seven, so their real names are still unknown.
 //   j_0002d740  0x001ACCC0  TerrainArea001ACCC0::clear
 //   j_0003091d  0x0036F1B0  SetMemberPayload0036F1B0
 //   j_0003d0af  0x00375000  CastleBehavior::createOwnedObject
