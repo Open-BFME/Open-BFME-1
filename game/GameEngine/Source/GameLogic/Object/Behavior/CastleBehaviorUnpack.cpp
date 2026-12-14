@@ -186,7 +186,6 @@ public:
 	BfmeResFFG *bfmeFindFFG(BfmeSubFFG *source);
 };
 
-extern void j_0002d740(void);
 class CastleMemberBehavior
 {
 public:
@@ -207,10 +206,21 @@ public:
 extern AI *TheAI;
 extern BfmeThingFactory *TheThingFactory;
 extern NameKeyGenerator *TheNameKeyGenerator;
+// Retail calls these bodies through their ILT thunks, which carry no name pin,
+// so the calls go through the generated j_ thunk symbols. Ledger names:
+//   j_0002d740  0x001ACCC0  TerrainArea001ACCC0::clear
+//   j_0003091d  0x0036F1B0  SetMemberPayload0036F1B0
+//   j_0003d0af  0x00375000  CastleBehavior::createOwnedObject
+//   j_0000eb97  0x0036B9F0  Rva0036BA60PurchaseContext::withdrawPurchaseCost
+//   j_000150cd  0x0036F0A0  CastleBehavior::chargePlayerForUnpack
+//   j_000293f7  0x00374F20  Rva00374F20Receiver::instantiateBuildListObjects
+//   j_00036070  0x00375590  Gen_00375590::createPlayerObject
+//   j_0000796e  0x00371D10  Rva00371D10Owner::bfmeGo00371D10
+extern void j_0002d740(void);
 class TerrainLogic
 {
 public:
-	void clearNear001ACCC0(const Coord3D *pos, Real radius)
+	void clearArea(const Coord3D *pos, Real radius)
 	{
 		union { void *raw; void (TerrainLogic::*fn)(const Coord3D *, Real); } clear;
 		clear.raw = (void *)j_0002d740;
@@ -316,7 +326,7 @@ void CastleBehavior::unpack(Bool unpack)
 		Real radius = 0.0f;
 		if (getCastleBehaviorModuleData())
 			radius = getCastleBehaviorModuleData()->m_clearRadius038;
-		TheTerrainLogic->clearNear001ACCC0(obj->getPosition(), radius);
+		TheTerrainLogic->clearArea(obj->getPosition(), radius);
 	}
 
 	typedef void (__cdecl *SetMemberPayload)(_STL::vector<ObjectID> *, Int);
@@ -368,14 +378,9 @@ void CastleBehavior::unpack(Bool unpack)
 			return;
 		const char *callerName = obj->getControllingPlayer()->m_playerName.str();
 		const ObjectID castleID = obj->getID();
-		const ThingTemplate *thingTemplate = obj->getTemplate();
-		const ThingTemplate *finalTemplate = thingTemplate;
-		if (thingTemplate == 0)
-			finalTemplate = 0;
-		else if (thingTemplate->m_nextOverride)
-			finalTemplate = (const ThingTemplate *)thingTemplate->m_nextOverride->getFinalOverride();
-		else
-			finalTemplate = thingTemplate;
+		const ThingTemplate *finalTemplate = obj->getTemplate();
+		if (finalTemplate && finalTemplate->m_nextOverride)
+			finalTemplate = (const ThingTemplate *)finalTemplate->m_nextOverride->getFinalOverride();
 		const char *castleName = finalTemplate->m_name.str();
 		bfmeRetailCritterDesyncLog(TheCRCParameterCheck, "CAMP: Frame %d: Castle %s(%d) ::unpack() called by %s",
 			TheBfmeGameLogic->getFrame(), castleName, castleID, callerName);
