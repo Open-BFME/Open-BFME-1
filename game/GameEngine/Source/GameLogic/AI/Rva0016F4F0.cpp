@@ -7,7 +7,7 @@
 // AIUpdateInterface; nothing names the method, so it keeps the address name.
 // Aims 50 units past the victim along the source->victim direction, fires
 // slot 14 of the +0x1C object, removes the source's pathfinder goal
-// (Pathfinder::removeGoal, ILT 0x00015D02), clears +0x4C, records the point
+// (Pathfinder::removeGoal003E3D20, ILT 0x00015D02), clears +0x4C, records the point
 // at +0x24 and requests a final path (AIUpdateInterface::requestPathLocal, ILT
 // 0x0003BCFF).
 //
@@ -43,7 +43,7 @@ private:
 class Pathfinder
 {
 public:
-	void removeGoal(Object *obj);
+	void removeGoal003E3D20(Object *obj);
 };
 
 class AI
@@ -106,7 +106,7 @@ void Rva0016F4F0::method(Object *origin, Object *target, AIUpdateInterface *ai)
 	destination.scale(s_Rva010977EC);
 	destination.add(target->getPosition());
 	m_callback1C->slot38(0);
-	TheAI->pathfinder()->removeGoal(origin);
+	TheAI->pathfinder()->removeGoal003E3D20(origin);
 	m_flag4C = 0;
 	m_position24 = destination;
 	ai->requestPathLocal(&destination, true);
