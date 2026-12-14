@@ -1,5 +1,5 @@
 // ?updateGenericScripts@Team@@QAEXXZ
-// partial score=0.6626 date=2026-10-02
+// partial score=0.9806 date=2026-10-02
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/asciistringsetoutofline /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 #include "ascii_string.h"
@@ -102,6 +102,21 @@ public:
 // getGenericScript callee ILT 0x1fa8c -> 0xed6f0 independently decoded as
 // ECX receiver, index, narrow-string output, ret 8. The opaque invoke declaration
 // intentionally has no production pin yet; masked probes are not link proof.
+//
+// 2026-12-13: body now measures 415 B with 2 non-relocation diffs (was 414 B,
+// 137 diffs). Only remaining difference, the whole residue:
+//   +00ec retail 8b 56 04  mov edx, [esi+4]   ours 8b 46 04  mov eax, [esi+4]
+//   +00f1 retail 03 ca     add ecx, edx       ours 03 c8     add ecx, eax
+// i.e. which scratch register carries m_proto into the final add. Tested and
+// inert (all still 415 B / 2 diffs): direct slot_1f0[i] member access, raw
+// 0x1f0+4*i offset spelling, __forceinline accessor, pointer-returning
+// accessor, nested/multiplied block scopes, pre-declared and pre-msg p2
+// placement, reference-to-pointer p2, comma/ternary/do-while wrappers,
+// BFME 2 TeamUpdateGenericScripts.cpp member shape, and the removal of the
+// `fields` and/or `sf` locals. Worse: named const-ref binding (417 B/137),
+// p2 hoisted above the loop or above `msg` (420-427 B/237-301), a second
+// concat on p2 (427 B/301). The tie-break is a register-allocation
+// preference, not a source-shape effect reachable from this spelling.
 struct Rva000F1430TeamFields {
     void *slot_00;
     TeamPrototype *slot_04;
@@ -181,7 +196,16 @@ void Team::updateGenericScripts(void)
                         ScriptAction *actions = sf->slot_20;
                         ((Rva000F1430ScriptEngineView *)TheScriptEngine)->slot_64(&scriptName, actions, this);
                         AsciiString msg("Generic script '");
-                        msg.concat(((Rva000ED6F0Prototype *)fields->slot_04)->name(i));
+                        // The block-scoped local is load-bearing: it splits the
+                        // name(i) address expression so MSVC re-associates the
+                        // strength-reduced sum as (M + ebp) + proto with M loaded
+                        // first into ECX (12 bytes at +0xE8). Without it the
+                        // compiler emits a proto-first 11-byte form, the body is
+                        // 414 B instead of 415 B, and every forward branch target
+                        // shifts by one (137 non-relocation diffs). With it the
+                        // body is exactly 415 B and only the scratch register for
+                        // [esi+4] differs (EDX in retail, EAX here: 2 diffs).
+                        { TeamPrototype *p2 = fields->slot_04; msg.concat(((Rva000ED6F0Prototype *)p2)->name(i)); }
                         msg.concat("' run on team ");
                         msg.concat(rva000F1430TeamName(fields->slot_04));
                         TheScriptEngine->AppendDebugMessage(msg, false);
