@@ -30,12 +30,6 @@ struct Rva00443910Coord
 	Int m_y;
 };
 
-class BfmeSubXW
-{
-public:
-	Real bfmeScaleXW();
-};
-
 class Rva00443910Client
 {
 public:
@@ -72,7 +66,7 @@ struct Rva00443910GlobalDataDirect
 	GameClientRandomVariable m_xVelocity;
 	GameClientRandomVariable m_yVelocity;
 	GameClientRandomVariable m_zVelocity;
-	BfmeSubXW m_randomFrame;
+	GameClientRandomVariable m_randomFrame;
 };
 
 class GameClient;
@@ -154,7 +148,7 @@ void Rva00443910OwnerDirect::addDirect(Anim2DTemplate *animTemplate,
 	value->m_options = options;
 	value->m_x = pos->m_x;
 	value->m_y = pos->m_y;
-	value->m_randomFrame = (Int)(((Rva00443910GlobalDataDirect *)TheWritableGlobalData)->m_randomFrame.bfmeScaleXW() +
+	value->m_randomFrame = (Int)(((Rva00443910GlobalDataDirect *)TheWritableGlobalData)->m_randomFrame.getValue() +
 		0.5f);
 
 	Rva00443910RandomPair random;
