@@ -26,7 +26,6 @@ dir32,0x0109B828,??_7TurretStateMachine@@6B@,"retail 0x0109B828 is already recor
 dir32,0x0109D860,?TheFieldParse@?1??getFieldParse@LocomotorTemplate@@QBEPBUFieldParse@@XZ@4QBU3@B,"retail 0x0109D860 is already recorded as ?g_0109D860@@3PADA; reference that name, not a new one"
 dir32,0x0109DEF0,??_7Locomotor@@6B@,"retail 0x0109DEF0 is already recorded as _bfmeVftTH; reference that name, not a new one"
 dir32,0x0109EE28,??_7Object@@6BRva00C9EE28Base@@@,"nothing in the ledger owns 0x0109EE28. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
-dir32,0x0109EE44,??_7Object@@6BSnapshot@@@,"nothing in the ledger owns 0x0109EE44. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0109EE58,??_7Object@@6BThing@@@,"nothing in the ledger owns 0x0109EE58. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x010A1DE4,??_7?$BezierProjectileBehaviorSecondaryBase@$01@@6B@,"retail 0x010A1DE4 is already recorded as ??_7?$BfmeBasePB@$00@@6B@ (+7 more); reference that name, not a new one"
 dir32,0x010A4210,??_7GateOpenAndCloseBehaviorModuleData@@6B@,"retail 0x010A4210 is already recorded as ??_7GateProxyBehaviorModuleData@@6B@; reference that name, not a new one"
