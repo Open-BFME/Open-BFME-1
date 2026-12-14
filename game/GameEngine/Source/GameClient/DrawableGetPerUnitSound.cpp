@@ -4,9 +4,9 @@
 // Identity: ILT 0x0000FD44 (tools/ilt_oracle.py CONFIRMED); matched callers include
 // CommandXlatVoice and AIChargeTargetState::onEnter.
 // /O1 is unusual for game code (other Drawable units use the default flags) and is
-// why this body has its own file: only /O1 reproduces retail's registers (name in
-// EBX, this in EDI). Other game units built with /O1: BfmeConv778.cpp,
-// BfmeThreeHundredFiftySix.cpp.
+// why this body has its own file: /O1 reproduces retail's registers (name in
+// EBX, this in EDI); at default flags the bank stayed 16 bytes off. Other game
+// units built with /O1 include BfmeConv778.cpp and BfmeThreeHundredFiftySix.cpp.
 class AudioEventRTS;
 class AsciiString;
 
