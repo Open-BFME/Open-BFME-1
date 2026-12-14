@@ -142,12 +142,8 @@ private:
 	int m_extra;
 };
 
-BfmeZero1236::BfmeZero1236()
-{
-	m_extra = 0;
-	for (int i = 0; i < 32; ++i)
-		m_values[i] = 0;
-}
+// ??0BfmeZero1236@@QAE@XZ (0x008BD530) is defined once, in BfmeConv1038.cpp,
+// which uses it; a second strong copy here collided at link.
 
 class BfmeChild1236;
 
