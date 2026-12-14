@@ -124,10 +124,29 @@ private:
 	bool m_disguised;
 };
 
+// The throw pushes retail's ThrowInfo 0x011DFE5C, which the data ledger owns
+// as g_guardTargetTypeThrowInfo; `throw XferException` would reference a fresh
+// __TI1 COMDAT the DIR32 gate refuses, so construct in place and call the
+// throw helper (as GameLogicDoXfer.cpp does).
+extern int g_guardTargetTypeThrowInfo;
+extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
+struct Rva002AC200ErrorStorage
+{
+	char *text;
+	int tag;
+};
+
+extern void j_000044c1();
+
 // ?xfer@StealthUpdate@@MAEXPAVXfer@@@Z
+// Retail reaches UpdateModule::xfer through ILT 0x000044C1, so the base call
+// binds to that thunk instead of emitting a private UpdateModule::xfer.
+// @ai-edited
 void StealthUpdate::xfer(Xfer *xfer)
 {
-	UpdateModule::xfer(xfer);
+	union { void (*raw)(); void (UpdateModule::*method)(Xfer *); } base;
+	base.raw = j_000044c1;
+	(static_cast<UpdateModule *>(this)->*base.method)(xfer);
 	if (xfer->IsLightCRC())
 		return;
 
@@ -152,7 +171,9 @@ void StealthUpdate::xfer(Xfer *xfer)
 			m_disguiseAsTemplate = TheThingFactory->findTemplate(name);
 			if (m_disguiseAsTemplate == 0)
 			{
-				throw XferException(5, 0);
+				Rva002AC200ErrorStorage error;
+				((XferException *)&error)->XferException::XferException(5, 0);
+				_CxxThrowException(&error, &g_guardTargetTypeThrowInfo);
 			}
 		}
 	}
