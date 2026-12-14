@@ -10,6 +10,13 @@ class XferException {public:
  ~XferException();
  char *text; int tag;
 };
+// Retail pushes ThrowInfo VA 0x011DFE5C (?g_guardTargetTypeThrowInfo@@3HA);
+// construct in place into POD storage and call the throw helper, as
+// GameLogicDoXfer.cpp does, so no fresh __TI1 COMDAT is referenced.
+extern int g_guardTargetTypeThrowInfo;
+extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
+struct ThrowStorage0040A260 { char *text; int tag; };
+#define THROW_XFER_0040A260(a,b) do { ThrowStorage0040A260 e_; ((XferException *)&e_)->XferException::XferException(a,b); _CxxThrowException(&e_,&g_guardTargetTypeThrowInfo); } while(0)
 struct BlockView0040A260 {
  virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
  virtual void begin(const char*); virtual void end(); virtual void skip(const char*);
@@ -24,10 +31,10 @@ class ThingTemplate;
 class ThingFactory { public: const ThingTemplate *findTemplate(const AsciiString&); };
 extern ThingFactory *TheThingFactory;
 struct BuffLogic { Snapshot0040A260 *addBuff(const ThingTemplate*,void*); };
-// The datum's recorded type keeps the pre-EA spelling until it is data-matched:
-// retail 0x012EF4F0 is recorded as ?Effects0040A260@@3PAUEffectFactory0040A260@@A.
-struct EffectFactory0040A260;
-extern EffectFactory0040A260 *Effects0040A260;
+// Retail 0x012EF4F0 is defined once as ?g_012EF4F0@@3PAVManager012EF4F0@@A
+// (GameLogicReset.cpp); this TU reads it through its own BuffLogic view.
+class Manager012EF4F0;
+extern Manager012EF4F0 *g_012EF4F0;
 void *Owner0040A260 = 0;
 #include "../../../Libraries/Source/WWVegas/WWMath/color.h"
 struct BuffTransfer0040A260 {
@@ -36,11 +43,12 @@ struct BuffTransfer0040A260 {
  Snapshot0040A260 field30;
  void transfer(Xfer*);
 };
+// @ai-edited
 void BuffTransfer0040A260::transfer(Xfer *xfer) {
  { struct VersionStorage { Xfer::Version value; unsigned short padding; } storage; Xfer::Version &version=storage.value; version.data[0]=1; version.data[1]=5;
  *xfer == version;
  if(xfer->IsCRC()) return;
- if(version.data[1]<5) throw XferException(2,0); }
+ if(version.data[1]<5) THROW_XFER_0040A260(2,0); }
  *xfer == field04;
  xfer->XferRawBytes(&field08,4);
  xfer->XferRawBytes(&field0c,4);
@@ -52,7 +60,7 @@ void BuffTransfer0040A260::transfer(Xfer *xfer) {
   if(hasTemplate) {
    *xfer == name;
    field1c=TheThingFactory->findTemplate(name);
-   if(!field1c) throw XferException(4,0);
+   if(!field1c) THROW_XFER_0040A260(4,0);
   } else field1c=0;
  } else if(hasTemplate) {
   name=*(const AsciiString*)((const char*)field1c+0x20);
@@ -63,7 +71,7 @@ void BuffTransfer0040A260::transfer(Xfer *xfer) {
  if(xfer->IsLoading()) {
   if(hasEffect) {
    if(field1c && Owner0040A260) {
-    field18=((BuffLogic *)Effects0040A260)->addBuff(field1c,Owner0040A260);
+    field18=((BuffLogic *)g_012EF4F0)->addBuff(field1c,Owner0040A260);
     ((BlockView0040A260*)xfer)->begin("TBUFF");
     field18->transfer(xfer);
     ((BlockView0040A260*)xfer)->end();
