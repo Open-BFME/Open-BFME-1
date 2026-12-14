@@ -50,7 +50,14 @@
 #include "GameClient/GadgetRadioButton.h"
 #include "GameClient/Display.h"
 #include "GameNetwork/GameSpyOverlay.h"
+// Retail destroys every BuddyMessage copy through the out-of-line body at
+// 0x004EA4B0 (~BuddyMessage, owned by BuddyMessageDestructorThunk.cpp). The
+// header's implicit destructor would emit a non-retail COMDAT that calls the
+// ??1AsciiString/??1UnicodeString stubs, so declare it here (declaration only)
+// by splicing it in after the class's first member.
+#define m_timestamp m_timestamp; ~BuddyMessage()
 #include "GameNetwork/GameSpy/PeerDefs.h"
+#undef m_timestamp
 #include "GameNetwork/GameSpy/BuddyDefs.h"
 #include "GameNetwork/GameSpy/BuddyThread.h"
 #include "GameNetwork/GameSpy/LobbyUtils.h"
