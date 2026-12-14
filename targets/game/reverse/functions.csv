@@ -35747,7 +35747,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?createRayEffectByTemplate@W3DGameClient@@UAEXPBUCoord3D@@0PBVThingTemplate@@@Z,,0x006FBC00,129,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DGameClient.cpp,matched,
 ?createRecorder@@YAPAVRecorderClass@@XZ,,0x0009A2A0,89,game/GameEngine/Source/Common/RecorderCreate.cpp,matched,Open-BFME5 clean C++ recorder factory
 ?createRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z,,0x0061DB70,103,game/GameEngineDevice/Source/W3DDevice/GameClient/BfmeRenderObjectHolderCreate.cpp,matched,by-value model name render object creation exact clean C++
-?createReplayControl@InGameUI@@IAEXXZ,,0x00440B40,1091,game/GameEngine/Source/GameClient/InGameUICreateReplayControlThunk.cpp,matched,Open-BFME5 exact C++ __emit thunk converted from MASM dump
 ?createRoomCallback@@YAXPAXHW4PEERJoinResult@@W4RoomType@@0@Z,,0x00642CD0,15,game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThread.cpp,matched,
 ?createScaffolding@BridgeBehavior@@UAEXXZ,,0x001F3F10,2122,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorCreateScaffoldingThunk.cpp,matched,clean native C++; ZH BridgeBehavior twin and interface vtable identity; native STLport list and BitFlags86; visible setScaffoldData helper recovers alias and stack shape; complete 2122B exact;model=openai-codex/gpt-6-sol
 ?createServiceHubImpl@@YAPAVServiceHubImpl@@PAX00000@Z,,0x007EB1C0,151,game/GameEngine/Source/GameNetwork/createServiceHubImpl.cpp,matched,FESL hubsingle.cpp ServiceHubImpl singleton factory
@@ -173471,3 +173470,4 @@ uw_00c13350,,0x00C13350,8,game/GameEngine/Source/GameLogic/Object/Update/AIUpdat
 ?writeINI@ParticleSystemTemplate@FXParticleSystem@@QBEXAAVFile@@I@Z,0x0003ACB5,0x005CCAB0,1568,game/GameEngine/Source/GameClient/System/FXParticleSystem/ParticleSystemTemplateWriteINI.cpp,matched,model=deepseek-v4-1-flash-1017;host=ymo-workstation
 ??0BfmeZero1236@@QAE@XZ,,0x008BD530,112,game/GameEngine/Source/Common/BfmeConv1038.cpp,matched,model=claude-opus-5-5;host=vm
 ?update@AIHuntState@@UAE?AW4StateReturnType@@XZ,,0x0017E480,800,game/GameEngine/Source/GameLogic/AI/AIStates.cpp,matched,model=claude-opus-5-5;host=vm
+?init@InGameUI@@UAEXXZ,,0x00440B40,1091,game/GameEngine/Source/GameClient/InGameUI.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0x00440b40-ingameui-init.md;model=claude-opus-5-5;host=vm

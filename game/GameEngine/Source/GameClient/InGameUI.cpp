@@ -1529,100 +1529,329 @@ InGameUI::InGameUI()
 //-------------------------------------------------------------------------------------------------
 /** Initialize the in game user interface */
 //-------------------------------------------------------------------------------------------------
-// ?init@InGameUI@@UAEXXZ present-unmatched
+// BFME InGameUI::init (retail 0x00440B40, 1091 B).  Identity: InGameUI vtable
+// 0x010F5B38 slot 1 (SubsystemInterface::init) is ILT 0x00425027 -> 0x00440B40.
+// BFME loads the INI through the subsystem legend, copies eight font triples
+// from TheGlobalLanguageData, builds the tactical view, inlines
+// createControlBar / createReplayControl, news ControlBar (0x2F8 B), clears
+// m_windowLayouts over retail's 12-byte node, then creates the 0x30-byte
+// subsystem at 0x012F4B78 and TheBannerUI.  Members are spelled at retail
+// offsets: the vendored ZH InGameUI/GlobalLanguage/ControlBar layouts differ.
+// The one-dword by-value window-file argument.
+template <typename T> class BannerStringBase
+{
+	friend class BfmeInitWindowFile;
+private:
+	BannerStringBase( const T *text );
+	T *m_data;
+};
+
+class BfmeInitWindowFile : private BannerStringBase<char>
+{
+public:
+	BfmeInitWindowFile( const char *name ) : BannerStringBase<char>( name ) {}
+};
+
+namespace {
+
+#define BFME_INIT_SLOT(n) virtual void bfmeInitSlot##n() = 0;
+
+// TheGlobalLanguageData's font records (name/size/bold), retail offsets.
+struct BfmeInitStringData
+{
+	Int refCount;
+	unsigned short length;
+	unsigned short capacity;
+};
+
+struct BfmeInitFontName
+{
+	BfmeInitStringData *m_data;
+	Bool isNotEmpty( void ) const { return m_data && m_data->length != 0; }
+	const StringBase<char> &str( void ) const { return reinterpret_cast<const StringBase<char> &>( *this ); }
+	BfmeInitFontName &operator=( const BfmeInitFontName &src )
+	{
+		reinterpret_cast<StringBase<char> &>( *this ).set( reinterpret_cast<const StringBase<char> &>( src ) );
+		return *this;
+	}
+};
+
+struct BfmeInitFontDesc
+{
+	BfmeInitFontName name;
+	Int size;
+	Bool bold;
+};
+
+struct BfmeInitLanguage
+{
+	UnsignedByte pad0[0x34];
+	BfmeInitFontDesc messageFont;						///< +0x34
+	BfmeInitFontDesc militaryCaptionTitleFont;			///< +0x40
+	BfmeInitFontDesc militaryCaptionFont;				///< +0x4C
+	UnsignedByte pad1[0x64 - 0x58];
+	BfmeInitFontDesc superweaponCountdownNormalFont;	///< +0x64
+	BfmeInitFontDesc superweaponCountdownReadyFont;	///< +0x70
+	BfmeInitFontDesc namedTimerCountdownNormalFont;	///< +0x7C
+	BfmeInitFontDesc namedTimerCountdownReadyFont;		///< +0x88
+	BfmeInitFontDesc drawableCaptionFont;				///< +0x94
+};
+
+struct BfmeInitWindowLayoutListNode
+{
+	BfmeInitWindowLayoutListNode *next;
+	BfmeInitWindowLayoutListNode *prev;
+	void *layout;
+};
+
+struct BfmeInitSelfLayout
+{
+	UnsignedByte pad0[0x10];
+	BfmeInitWindowLayoutListNode *windowLayouts;		///< +0x010
+	UnsignedByte pad1[0x758 - 0x14];
+	BfmeInitFontName superweaponNormalFont;			///< +0x758
+	Int superweaponNormalPointSize;
+	Bool superweaponNormalBold;
+	BfmeInitFontName superweaponReadyFont;				///< +0x764
+	Int superweaponReadyPointSize;
+	Bool superweaponReadyBold;
+	UnsignedByte pad2[0x7a4 - 0x770];
+	BfmeInitFontName namedTimerNormalFont;				///< +0x7A4
+	Int namedTimerNormalPointSize;
+	Bool namedTimerNormalBold;
+	UnsignedByte pad3[0x7b4 - 0x7b0];
+	BfmeInitFontName namedTimerReadyFont;				///< +0x7B4
+	Int namedTimerReadyPointSize;
+	Bool namedTimerReadyBold;
+	UnsignedByte pad4[0x7c4 - 0x7c0];
+	BfmeInitFontName drawableCaptionFont;				///< +0x7C4
+	Int drawableCaptionPointSize;
+	Bool drawableCaptionBold;
+	UnsignedByte pad5[0x84c - 0x7d0];
+	BfmeInitFontName messageFont;						///< +0x84C
+	Int messagePointSize;
+	Bool messageBold;
+	UnsignedByte pad6[0x878 - 0x858];
+	BfmeInitFontName militaryCaptionTitleFont;			///< +0x878
+	Int militaryCaptionTitlePointSize;
+	Bool militaryCaptionTitleBold;
+	BfmeInitFontName militaryCaptionFont;				///< +0x884
+	Int militaryCaptionPointSize;
+	Bool militaryCaptionBold;
+	UnsignedByte pad7[0x13a4 - 0x890];
+	Int soloNexusSelectedDrawableID;					///< +0x13A4
+};
+
+// InGameUI's own slots 108 (+0x1B0, createView) and 109 (+0x1B4).
+struct BfmeInitSelfView
+{
+	BFME_INIT_SLOT(0)  BFME_INIT_SLOT(1)  BFME_INIT_SLOT(2)  BFME_INIT_SLOT(3)
+	BFME_INIT_SLOT(4)  BFME_INIT_SLOT(5)  BFME_INIT_SLOT(6)  BFME_INIT_SLOT(7)
+	BFME_INIT_SLOT(8)  BFME_INIT_SLOT(9)  BFME_INIT_SLOT(10) BFME_INIT_SLOT(11)
+	BFME_INIT_SLOT(12) BFME_INIT_SLOT(13) BFME_INIT_SLOT(14) BFME_INIT_SLOT(15)
+	BFME_INIT_SLOT(16) BFME_INIT_SLOT(17) BFME_INIT_SLOT(18) BFME_INIT_SLOT(19)
+	BFME_INIT_SLOT(20) BFME_INIT_SLOT(21) BFME_INIT_SLOT(22) BFME_INIT_SLOT(23)
+	BFME_INIT_SLOT(24) BFME_INIT_SLOT(25) BFME_INIT_SLOT(26) BFME_INIT_SLOT(27)
+	BFME_INIT_SLOT(28) BFME_INIT_SLOT(29) BFME_INIT_SLOT(30) BFME_INIT_SLOT(31)
+	BFME_INIT_SLOT(32) BFME_INIT_SLOT(33) BFME_INIT_SLOT(34) BFME_INIT_SLOT(35)
+	BFME_INIT_SLOT(36) BFME_INIT_SLOT(37) BFME_INIT_SLOT(38) BFME_INIT_SLOT(39)
+	BFME_INIT_SLOT(40) BFME_INIT_SLOT(41) BFME_INIT_SLOT(42) BFME_INIT_SLOT(43)
+	BFME_INIT_SLOT(44) BFME_INIT_SLOT(45) BFME_INIT_SLOT(46) BFME_INIT_SLOT(47)
+	BFME_INIT_SLOT(48) BFME_INIT_SLOT(49) BFME_INIT_SLOT(50) BFME_INIT_SLOT(51)
+	BFME_INIT_SLOT(52) BFME_INIT_SLOT(53) BFME_INIT_SLOT(54) BFME_INIT_SLOT(55)
+	BFME_INIT_SLOT(56) BFME_INIT_SLOT(57) BFME_INIT_SLOT(58) BFME_INIT_SLOT(59)
+	BFME_INIT_SLOT(60) BFME_INIT_SLOT(61) BFME_INIT_SLOT(62) BFME_INIT_SLOT(63)
+	BFME_INIT_SLOT(64) BFME_INIT_SLOT(65) BFME_INIT_SLOT(66) BFME_INIT_SLOT(67)
+	BFME_INIT_SLOT(68) BFME_INIT_SLOT(69) BFME_INIT_SLOT(70) BFME_INIT_SLOT(71)
+	BFME_INIT_SLOT(72) BFME_INIT_SLOT(73) BFME_INIT_SLOT(74) BFME_INIT_SLOT(75)
+	BFME_INIT_SLOT(76) BFME_INIT_SLOT(77) BFME_INIT_SLOT(78) BFME_INIT_SLOT(79)
+	BFME_INIT_SLOT(80) BFME_INIT_SLOT(81) BFME_INIT_SLOT(82) BFME_INIT_SLOT(83)
+	BFME_INIT_SLOT(84) BFME_INIT_SLOT(85) BFME_INIT_SLOT(86) BFME_INIT_SLOT(87)
+	BFME_INIT_SLOT(88) BFME_INIT_SLOT(89) BFME_INIT_SLOT(90) BFME_INIT_SLOT(91)
+	BFME_INIT_SLOT(92) BFME_INIT_SLOT(93) BFME_INIT_SLOT(94) BFME_INIT_SLOT(95)
+	BFME_INIT_SLOT(96) BFME_INIT_SLOT(97) BFME_INIT_SLOT(98) BFME_INIT_SLOT(99)
+	BFME_INIT_SLOT(100) BFME_INIT_SLOT(101) BFME_INIT_SLOT(102) BFME_INIT_SLOT(103)
+	BFME_INIT_SLOT(104) BFME_INIT_SLOT(105) BFME_INIT_SLOT(106) BFME_INIT_SLOT(107)
+	virtual View *createView( void ) = 0;				///< +0x1B0
+	virtual void bfmeInitSlot109( void ) = 0;			///< +0x1B4
+};
+
+struct BfmeInitWindowManager
+{
+	BFME_INIT_SLOT(0)  BFME_INIT_SLOT(1)  BFME_INIT_SLOT(2)  BFME_INIT_SLOT(3)
+	BFME_INIT_SLOT(4)  BFME_INIT_SLOT(5)  BFME_INIT_SLOT(6)  BFME_INIT_SLOT(7)
+	BFME_INIT_SLOT(8)  BFME_INIT_SLOT(9)  BFME_INIT_SLOT(10) BFME_INIT_SLOT(11)
+	BFME_INIT_SLOT(12) BFME_INIT_SLOT(13) BFME_INIT_SLOT(14) BFME_INIT_SLOT(15)
+	BFME_INIT_SLOT(16) BFME_INIT_SLOT(17) BFME_INIT_SLOT(18) BFME_INIT_SLOT(19)
+	BFME_INIT_SLOT(20) BFME_INIT_SLOT(21) BFME_INIT_SLOT(22) BFME_INIT_SLOT(23)
+	BFME_INIT_SLOT(24) BFME_INIT_SLOT(25)
+	virtual GameWindow *winCreateFromScript( BfmeInitWindowFile file, Int flags, void *info ) = 0;	///< +0x68
+};
+
+struct BfmeInitDisplay
+{
+	BFME_INIT_SLOT(0)  BFME_INIT_SLOT(1)  BFME_INIT_SLOT(2)  BFME_INIT_SLOT(3)
+	BFME_INIT_SLOT(4)  BFME_INIT_SLOT(5)  BFME_INIT_SLOT(6)  BFME_INIT_SLOT(7)
+	BFME_INIT_SLOT(8)  BFME_INIT_SLOT(9)  BFME_INIT_SLOT(10)
+	virtual UnsignedInt getWidth( void ) = 0;			///< +0x2C
+	virtual UnsignedInt getHeight( void ) = 0;			///< +0x30
+	BFME_INIT_SLOT(13) BFME_INIT_SLOT(14) BFME_INIT_SLOT(15) BFME_INIT_SLOT(16)
+	BFME_INIT_SLOT(17) BFME_INIT_SLOT(18) BFME_INIT_SLOT(19) BFME_INIT_SLOT(20)
+	BFME_INIT_SLOT(21) BFME_INIT_SLOT(22) BFME_INIT_SLOT(23) BFME_INIT_SLOT(24)
+	BFME_INIT_SLOT(25) BFME_INIT_SLOT(26) BFME_INIT_SLOT(27)
+	virtual void attachView( View *view ) = 0;			///< +0x70
+};
+
+struct BfmeInitView
+{
+	BFME_INIT_SLOT(0)  BFME_INIT_SLOT(1)  BFME_INIT_SLOT(2)  BFME_INIT_SLOT(3)
+	virtual void init( void ) = 0;						///< +0x10
+	BFME_INIT_SLOT(5)  BFME_INIT_SLOT(6)  BFME_INIT_SLOT(7)  BFME_INIT_SLOT(8)
+	BFME_INIT_SLOT(9)  BFME_INIT_SLOT(10) BFME_INIT_SLOT(11) BFME_INIT_SLOT(12)
+	BFME_INIT_SLOT(13)
+	virtual void setWidth( Int width ) = 0;			///< +0x38
+	BFME_INIT_SLOT(15)
+	virtual void setHeight( Int height ) = 0;			///< +0x40
+	BFME_INIT_SLOT(17) BFME_INIT_SLOT(18) BFME_INIT_SLOT(19) BFME_INIT_SLOT(20)
+	BFME_INIT_SLOT(21) BFME_INIT_SLOT(22) BFME_INIT_SLOT(23) BFME_INIT_SLOT(24)
+	BFME_INIT_SLOT(25) BFME_INIT_SLOT(26) BFME_INIT_SLOT(27) BFME_INIT_SLOT(28)
+	BFME_INIT_SLOT(29) BFME_INIT_SLOT(30) BFME_INIT_SLOT(31) BFME_INIT_SLOT(32)
+	BFME_INIT_SLOT(33) BFME_INIT_SLOT(34) BFME_INIT_SLOT(35) BFME_INIT_SLOT(36)
+	BFME_INIT_SLOT(37) BFME_INIT_SLOT(38) BFME_INIT_SLOT(39) BFME_INIT_SLOT(40)
+	BFME_INIT_SLOT(41) BFME_INIT_SLOT(42) BFME_INIT_SLOT(43) BFME_INIT_SLOT(44)
+	BFME_INIT_SLOT(45) BFME_INIT_SLOT(46) BFME_INIT_SLOT(47) BFME_INIT_SLOT(48)
+	BFME_INIT_SLOT(49) BFME_INIT_SLOT(50) BFME_INIT_SLOT(51) BFME_INIT_SLOT(52)
+	BFME_INIT_SLOT(53) BFME_INIT_SLOT(54) BFME_INIT_SLOT(55)
+	virtual void setDefaultView( Real pitch, Real angle, Real maxHeight ) = 0;	///< +0xE0
+};
+
+
+#undef BFME_INIT_SLOT
+
+}  // namespace
+
+// retail sizeof(ControlBar) is 0x2F8 (push 0x2F8 at +0x332; the matched ctor
+// 0x0049D660 initialises its last member at +0x2F4).
+enum BfmeInitControlBarSize { BFME_INIT_CONTROL_BAR_SIZE };
+inline void *operator new( size_t, BfmeInitControlBarSize ) { return ::operator new( 0x2F8 ); }
+inline void operator delete( void *p, BfmeInitControlBarSize ) { ::operator delete( p ); }
+
+class BannerUI
+{
+public:
+	BannerUI( void );
+	virtual ~BannerUI( void );
+	virtual void init( void );
+	virtual void bfmeSlot2( void );
+private:
+	UnsignedByte m_unmodelled[ 0x44 - 4 ];
+};
+// BannerUI singleton (retail 0x012F4B70); its data row stays with
+// InGameUICreateReplayControlThunk.cpp, which now holds only that definition.
+extern BannerUI *TheBannerUI;
+
+class Gen00587600;
+class Gen_00587D40
+{
+public:
+	Gen_00587D40( void );
+	virtual ~Gen_00587D40( void );
+	virtual void init( void );
+private:
+	UnsignedByte m_unmodelled[ 0x30 - 4 ];
+};
+extern Gen00587600 *g_bfmeSubsystem012F4B78;
+
+extern void bfmeCall938D( char *subsystem, char *parse );
+
+#define BFME_INIT_FONT( dst, src ) \
+	{ \
+		const BfmeInitFontName &name = lang->src.name; \
+		if( name.isNotEmpty() ) \
+		{ \
+			self->dst##Font = name; \
+			self->dst##PointSize = reinterpret_cast<BfmeInitLanguage *>( TheGlobalLanguageData )->src.size; \
+			self->dst##Bold = reinterpret_cast<BfmeInitLanguage *>( TheGlobalLanguageData )->src.bold; \
+		} \
+	}
+
+// ?init@InGameUI@@UAEXXZ
 void InGameUI::init( void )
 {
-	INI ini;
-	ini.load( AsciiString( "Data\\INI\\InGameUI.ini" ), INI_LOAD_OVERWRITE, NULL );
+	BfmeInitSelfLayout *self = reinterpret_cast<BfmeInitSelfLayout *>( this );
 
-	//override INI values with language localized values:
-	if (TheGlobalLanguageData)
+	bfmeCall938D( "InGameUI", (char *)INI::parseInGameUIDefinition );
+
+	if( TheGlobalLanguageData )
 	{
-		if (((TheGlobalLanguageData->m_drawableCaptionFont.name).str()[0] != 0))
-		{	m_drawableCaptionFont = TheGlobalLanguageData->m_drawableCaptionFont.name;
-			m_drawableCaptionPointSize = TheGlobalLanguageData->m_drawableCaptionFont.size;
-			m_drawableCaptionBold = TheGlobalLanguageData->m_drawableCaptionFont.bold;
-		}
-
-		if (((TheGlobalLanguageData->m_messageFont.name).str()[0] != 0))
-		{	m_messageFont = TheGlobalLanguageData->m_messageFont.name;
-			m_messagePointSize = TheGlobalLanguageData->m_messageFont.size;
-			m_messageBold = TheGlobalLanguageData->m_messageFont.bold;
-		}
-
-		if (((TheGlobalLanguageData->m_militaryCaptionTitleFont.name).str()[0] != 0))
-		{	m_militaryCaptionTitleFont = TheGlobalLanguageData->m_militaryCaptionTitleFont.name;
-			m_militaryCaptionTitlePointSize = TheGlobalLanguageData->m_militaryCaptionTitleFont.size;
-			m_militaryCaptionTitleBold = TheGlobalLanguageData->m_militaryCaptionTitleFont.bold;
-		}
-
-		if (((TheGlobalLanguageData->m_militaryCaptionFont.name).str()[0] != 0))
-		{	m_militaryCaptionFont = TheGlobalLanguageData->m_militaryCaptionFont.name;
-			m_militaryCaptionPointSize = TheGlobalLanguageData->m_militaryCaptionFont.size;
-			m_militaryCaptionBold = TheGlobalLanguageData->m_militaryCaptionFont.bold;
-		}
-
-		if (((TheGlobalLanguageData->m_superweaponCountdownNormalFont.name).str()[0] != 0))
-		{	m_superweaponNormalFont = TheGlobalLanguageData->m_superweaponCountdownNormalFont.name;
-			m_superweaponNormalPointSize = TheGlobalLanguageData->m_superweaponCountdownNormalFont.size;
-			m_superweaponNormalBold = TheGlobalLanguageData->m_superweaponCountdownNormalFont.bold;
-		}
-
-		if (((TheGlobalLanguageData->m_superweaponCountdownReadyFont.name).str()[0] != 0))
-		{	m_superweaponReadyFont = TheGlobalLanguageData->m_superweaponCountdownReadyFont.name;
-			m_superweaponReadyPointSize = TheGlobalLanguageData->m_superweaponCountdownReadyFont.size;
-			m_superweaponReadyBold = TheGlobalLanguageData->m_superweaponCountdownReadyFont.bold;
-		}
-
-		if (((TheGlobalLanguageData->m_namedTimerCountdownNormalFont.name).str()[0] != 0))
-		{	m_namedTimerNormalFont = TheGlobalLanguageData->m_namedTimerCountdownNormalFont.name;
-			m_namedTimerNormalPointSize = TheGlobalLanguageData->m_namedTimerCountdownNormalFont.size;
-			m_namedTimerNormalBold = TheGlobalLanguageData->m_namedTimerCountdownNormalFont.bold;
-		}
-
-		if (((TheGlobalLanguageData->m_namedTimerCountdownReadyFont.name).str()[0] != 0))
-		{	m_namedTimerReadyFont = TheGlobalLanguageData->m_namedTimerCountdownReadyFont.name;
-			m_namedTimerReadyPointSize = TheGlobalLanguageData->m_namedTimerCountdownReadyFont.size;
-			m_namedTimerReadyBold = TheGlobalLanguageData->m_namedTimerCountdownReadyFont.bold;
-		}
+		BfmeInitLanguage *lang;
+		lang = reinterpret_cast<BfmeInitLanguage *>( TheGlobalLanguageData );
+		BFME_INIT_FONT( drawableCaption, drawableCaptionFont )
+		lang = reinterpret_cast<BfmeInitLanguage *>( TheGlobalLanguageData );
+		BFME_INIT_FONT( message, messageFont )
+		lang = reinterpret_cast<BfmeInitLanguage *>( TheGlobalLanguageData );
+		BFME_INIT_FONT( militaryCaptionTitle, militaryCaptionTitleFont )
+		lang = reinterpret_cast<BfmeInitLanguage *>( TheGlobalLanguageData );
+		BFME_INIT_FONT( militaryCaption, militaryCaptionFont )
+		lang = reinterpret_cast<BfmeInitLanguage *>( TheGlobalLanguageData );
+		BFME_INIT_FONT( superweaponNormal, superweaponCountdownNormalFont )
+		lang = reinterpret_cast<BfmeInitLanguage *>( TheGlobalLanguageData );
+		BFME_INIT_FONT( superweaponReady, superweaponCountdownReadyFont )
+		lang = reinterpret_cast<BfmeInitLanguage *>( TheGlobalLanguageData );
+		BFME_INIT_FONT( namedTimerNormal, namedTimerCountdownNormalFont )
+		lang = reinterpret_cast<BfmeInitLanguage *>( TheGlobalLanguageData );
+		BFME_INIT_FONT( namedTimerReady, namedTimerCountdownReadyFont )
 	}
-
-	/**@ todo we used to put in the hint spy translator, but it's difficult
-	to order the translators when the code is not centralized so it has
-	been moved to where all the other translators are attached in game client */
 
 	// create the tactical view
-	if (TheDisplay)
+	if( TheDisplay )
 	{
-		TheTacticalView = createView();
-		TheTacticalView->init();
-		TheDisplay->attachView( TheTacticalView );
-
-		// make the tactical display the full screen width for now
-		TheTacticalView->setWidth( TheDisplay->getWidth());
-		// make the tactical display 0.76 of full screen so no drawing under GUI.
-		TheTacticalView->setHeight( TheDisplay->getHeight() * 0.77f);
+		TheTacticalView = reinterpret_cast<BfmeInitSelfView *>( this )->createView();
+		reinterpret_cast<BfmeInitView *>( TheTacticalView )->init();
+		reinterpret_cast<BfmeInitDisplay *>( TheDisplay )->attachView( TheTacticalView );
+		reinterpret_cast<BfmeInitView *>( TheTacticalView )->setWidth( reinterpret_cast<BfmeInitDisplay *>( TheDisplay )->getWidth() );
+		reinterpret_cast<BfmeInitView *>( TheTacticalView )->setHeight( reinterpret_cast<BfmeInitDisplay *>( TheDisplay )->getHeight() * 0.77f );
 	}
-	TheTacticalView->setDefaultView(0.0f, 0.0f, 1.0f);
+	reinterpret_cast<BfmeInitView *>( TheTacticalView )->setDefaultView( 0.0f, 0.0f, 1.0f );
 
-	/** @todo this may be the wrong place to create the sidebar, but for now
-	this is where it lives */
-	createControlBar();
+	// createControlBar
+	reinterpret_cast<BfmeInitWindowManager *>( TheWindowManager )->winCreateFromScript( "ControlBar.wnd", 0, NULL );
+	HideControlBar( TRUE );
 
-	/** @todo This may be the wrong place to create the replay menu, but for now
-	this is where it lives */
-	createReplayControl();
+	// createReplayControl
+	m_replayWindow = reinterpret_cast<BfmeInitWindowManager *>( TheWindowManager )->winCreateFromScript( "ReplayControl.wnd", 0, NULL );
 
 	// create the command bar
-	TheControlBar = NEW ControlBar;
+	TheControlBar = new( BFME_INIT_CONTROL_BAR_SIZE ) ControlBar;
 	TheControlBar->init();
 
-	m_windowLayouts.clear();
+	// m_windowLayouts.clear(), over retail's 12-byte node
+	{
+		BfmeInitWindowLayoutListNode *cur = self->windowLayouts->next;
+		while( cur != self->windowLayouts )
+		{
+			BfmeInitWindowLayoutListNode *tmp = cur;
+			cur = cur->next;
+			_STL::allocator<BfmeInitWindowLayoutListNode>().deallocate( tmp, 1 );
+		}
+		self->windowLayouts->next = self->windowLayouts;
+		self->windowLayouts->prev = self->windowLayouts;
+	}
 
-	m_soloNexusSelectedDrawableID = INVALID_DRAWABLE_ID;
+	reinterpret_cast<Gen_00587D40 *&>( g_bfmeSubsystem012F4B78 ) = new Gen_00587D40;
+	reinterpret_cast<Gen_00587D40 *&>( g_bfmeSubsystem012F4B78 )->init();
 
+	reinterpret_cast<BfmeInitSelfView *>( this )->bfmeInitSlot109();
+
+	TheBannerUI = new BannerUI;
+	TheBannerUI->init();
+	TheBannerUI->bfmeSlot2();
+
+	self->soloNexusSelectedDrawableID = 0;
 
 }  // end init
+
+#undef BFME_INIT_FONT
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
