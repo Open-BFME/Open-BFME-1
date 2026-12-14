@@ -55,7 +55,10 @@ private:
 		char data[1];
 	};
 
+protected:
+	// Retail's StringBase release is protected (mangled IAE), not private.
 	void releaseBuffer();
+private:
 	Data *m_data;
 };
 
