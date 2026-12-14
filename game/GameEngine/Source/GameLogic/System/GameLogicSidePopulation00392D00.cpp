@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-// ?rva00392d00@GameLogic@@QAEXURva00392D00SkirmishFlag@@H@Z
+// ?CreateMPPlayers@GameLogic@@QAEXURva00392D00SkirmishFlag@@H@Z
 // Retail 0x00392D00..0x00393631 (2353 bytes, ret 0x0C at +0x92E).
 //
 // Identity (BFME 1 target evidence): the sole caller is GameLogic::startNewGame
@@ -11,9 +11,7 @@
 // +0x120/+0x128 (initTimeOutValues' m_progressCompleteTimeout). It is the
 // side-population block of Zero Hour's startNewGame (GameLogic.cpp, from
 // `progressCount = LOAD_PROGRESS_SIDE_POPULATION` through the per-slot
-// addSide/addTeam loop), moved into its own GameLogic member. The EA name is
-// not proven (BFME 2's WorldBuilder labels its twin GameLogic::CreateMPPlayers;
-// ilt_oracle cannot confirm a BFME 1 spelling), so the method keeps the address.
+// addSide/addTeam loop), moved into its own GameLogic member.
 //
 // Donor provenance: BFME 2 inputs/reference/open-bfme-2 @ e2e99959950e,
 // Code/GameEngine/Source/GameLogic/System/GameLogicInit.cpp
@@ -24,6 +22,10 @@
 // skirmish flag is the encoded by-value object, the first loop skips slots for
 // which GameInfo vslot 13 is true, slot names live at GameSlot+0x2C, start
 // money is GameInfo+0x50 and there is no living-world id.
+//
+// Name (EA evidence): targets/game/reverse/ea_evidence.csv records
+// 0x00392D00 -> GameLogic::CreateMPPlayers with kind=chain, strength=strong
+// (ea-worldbuilder-labels.md), which is this row's own name now.
 //
 // Compiler shape notes (measured in build/wf/0x00392d00, see handoff.md):
 // - UnicodeString::compare(const WideChar*) must be inlined; only __forceinline
@@ -350,7 +352,7 @@ public:
 class GameLogic
 {
 public:
-	void rva00392d00(Rva00392D00SkirmishFlag isSkirmish, Int progressBase);
+	void CreateMPPlayers(Rva00392D00SkirmishFlag isSkirmish, Int progressBase);
 	void updateLoadProgressRva00392D00(Int progress)
 	{
 		if (m_loadScreen)
@@ -368,7 +370,7 @@ public:
 	UnsignedInt m_progressCompleteTimeout[MAX_SLOTS];	// +0x128
 };
 
-void GameLogic::rva00392d00(Rva00392D00SkirmishFlag isSkirmish, Int progressBase)
+void GameLogic::CreateMPPlayers(Rva00392D00SkirmishFlag isSkirmish, Int progressBase)
 {
 	if (!TheGameInfo)
 		return;
