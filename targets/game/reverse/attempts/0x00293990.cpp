@@ -1,7 +1,7 @@
 // ?tryToIgnite@FlammableUpdate@@QAEXXZ
-// partial score=0.5598 date=2026-10-24
+// partial score=0.871 date=2026-12-14
 // ?tryToIgnite@FlammableUpdate@@QAEXXZ
-// Candidate: 950 bytes versus 961; 128 non-reloc diffs, first at +01c4.
+// Candidate: 962 bytes versus 961; 122 non-reloc diffs, shape 0.993 (3 structural): doFXPos wrapper WITHOUT a named self local, doFXObj WITH one.
 // FXList static wrappers now carry the landed FXListDoFXObjStatic.cpp shape
 // (named `self` const_cast local): that alone fixed the whole prologue and
 // callee-saved assignment (me->ebp, 1->edi, data->edi reuse), 391->128 diffs.
@@ -276,12 +276,7 @@ private:
 // ?tryToIgnite@FlammableUpdate@@QAEXXZ
 __forceinline void FXList::doFXPos(const FXList *fxList, const Coord3D *pos, const Matrix3D *matrix, float speed, const Coord3D *secondary)
 {
-    if (fxList)
-    {
-        FXList *self = const_cast<FXList *>(fxList);
-        if (!self->bfmeIsBlocked())
-            self->doFXPos(pos,matrix,speed,secondary);
-    }
+    if (fxList) { if (!fxList->bfmeIsBlocked()) fxList->doFXPos(pos,matrix,speed,secondary); }
 }
 __forceinline void FXList::doFXObj(const FXList *fxList, const Object *object, const Object *secondary)
 {
@@ -357,30 +352,22 @@ void FlammableUpdate::tryToIgnite()
 	for( FireFXElement *e = data->m_fireFXListBegin; e != data->m_fireFXListEnd; )
 	{
 		FireFXElement elem = *e;
-		if( elem.boneName.isNotEmpty() )
+		if( elem.boneName.isNotEmpty() && getObject()->getDrawable() )
 		{
-			if( getObject()->getDrawable() )
-			{
-				Matrix3D boneTransform;
-				boneTransform.Make_Identity();
-				getObject()->getDrawable()->getCurrentWorldspaceClientBonePositions( elem.boneName.str(), boneTransform );
-
-				Coord3D pos;
-				pos.x = boneTransform.Get_X_Translation();
-				pos.y = boneTransform.Get_Y_Translation();
-				pos.z = boneTransform.Get_Z_Translation();
-
-				FXList::doFXPos(elem.fx, &pos, &boneTransform, 0.0f, 0);
-                goto next;
-			}
+			Matrix3D boneTransform;
+			boneTransform.Make_Identity();
+			getObject()->getDrawable()->getCurrentWorldspaceClientBonePositions( elem.boneName.str(), boneTransform );
+			Coord3D pos;
+			pos.x = boneTransform.Get_X_Translation();
+			pos.y = boneTransform.Get_Y_Translation();
+			pos.z = boneTransform.Get_Z_Translation();
+			FXList::doFXPos(elem.fx, &pos, &boneTransform, 0.0f, 0);
 		}
-		Object *obj = getObject();
-        FXList::doFXObj(elem.fx, obj, 0);
-	next: ;
-		// Retail steps the cursor at +030f, ahead of the element destructor
-		// at +0326, so the step is the last statement of the body rather
-		// than the for-increment.
-		advanceFireFXCursor( &e );
+		else
+		{
+			FXList::doFXObj(elem.fx, getObject(), 0);
+		}
+		++e;
 	}
 
 	if( data->m_extra0 > 0 )

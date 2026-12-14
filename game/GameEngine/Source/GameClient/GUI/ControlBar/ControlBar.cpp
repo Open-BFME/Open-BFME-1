@@ -211,12 +211,6 @@ struct BfmeContextSwitchControlBarView
 	void *contextOverlay;
 };
 
-struct BfmeContextSwitchSelectionState
-{
-	void *chat;
-	Drawable *oldSelected;
-};
-
 class BfmeSourceCB
 {
 public:
@@ -354,7 +348,10 @@ extern BfmeAptScreenSpellStore *g_purchaseScienceWindow;
 class AptPalantir;
 extern AptPalantir *TheAptPalantir;
 // No recovered source name exists for this retail selection cache.
-extern volatile Drawable *g_Rva012F340C;
+// File-static in retail: every reference to 0x012F340C (ten in .text) lies in
+// switchToContext or one of its three inlined copies in this TU. Internal
+// linkage lets VC7.1 sink the store below the chat test (docs/shape_levers.md).
+static Drawable *g_Rva012F340C;
 #define BFME_CONTEXT_TRANSITION ((BfmeContextSwitchBfmeTransitionMD *)reinterpret_cast<BfmeTransitionMD *>(TheHotKeyManager))
 #define BFME_CONTEXT_INGAME_UI ((BfmeContextSwitchInGameUI *)TheInGameUI)
 #define BFME_CONTEXT_IN_GAME_CHAT g_Rva005127A0InGameChat
@@ -2349,21 +2346,11 @@ void ControlBar::switchToContext(ControlBarContext context, Drawable *draw)
 		incomingDraw != self->currentSelectedDrawable)
 		((BfmeContextSwitchOverlaySink *)self->contextOverlay)->slot04();
 
-	BfmeContextSwitchSelectionState state;
-	state.oldSelected = self->currentSelectedDrawable;
+	BFME_CONTEXT_SELECTION_CACHE = self->currentSelectedDrawable;
 	self->currentSelectedDrawable = incomingDraw;
-	state.chat = BFME_CONTEXT_IN_GAME_CHAT;
-	if (state.chat == 0)
-	{
-		BFME_CONTEXT_SELECTION_CACHE = state.oldSelected;
-		if (BFME_CONTEXT_OBJECT_12F4C38 == 0 && BFME_CONTEXT_GAME_LOGIC != 0 &&
+	if (BFME_CONTEXT_IN_GAME_CHAT == 0 && BFME_CONTEXT_OBJECT_12F4C38 == 0 && BFME_CONTEXT_GAME_LOGIC != 0 &&
 			BFME_CONTEXT_GAME_LOGIC->mode != 8 && BFME_CONTEXT_GAME_LOGIC->mode != 4)
 			TheWindowManager->winSetFocus(0);
-	}
-	else
-	{
-		BFME_CONTEXT_SELECTION_CACHE = state.oldSelected;
-	}
 
 	((Gen_004AFA80 *)self->contextOverlay)->bfmeTake((BfmeSourceCB *)drawObject);
 	showRallyPoint(0);
@@ -2877,15 +2864,28 @@ void ControlBar::showRallyPoint( const Coord3D *loc )
 /** Show a rally point marker at the world location specified.  If no location is specified
 	* any marker that we might have visible is hidden */
 // ------------------------------------------------------------------------------------------------
-// ?setControlBarSchemeByPlayer@ControlBar@@ exact retail body is emitted by
-// ControlBarSetControlBarSchemeByPlayerThunk.cpp.
+struct BfmeSchemeObserverView
+{
+	char pad[0x270];
+	Bool isObserverCommandBar;
+};
+class BfmeSchemeGameInfoView
+{
+public:
+	virtual void s00() = 0; virtual void s04() = 0; virtual void s08() = 0;
+	virtual void s0C() = 0; virtual void s10() = 0; virtual void s14() = 0;
+	virtual void s18() = 0; virtual void s1C() = 0; virtual void s20() = 0;
+	virtual void s24() = 0; virtual void s28() = 0;
+	virtual Bool isMultiPlayer() const = 0;
+};
+void hidePurchaseScience( void );
 
-// byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar_setControlBarSchemeByPlayerTemplate_Thunk.cpp
-// ?setControlBarSchemeByPlayerTemplate@ControlBar@@ present-unmatched
-void ControlBar::setControlBarSchemeByPlayerTemplate( const PlayerTemplate *pt)
+// ?setControlBarSchemeByPlayer@ControlBar@@QAEXPAVPlayer@@@Z
+// Retail 0x0049F8B0 (790 B): inlines switchToContext(9, NULL) and showRallyPoint.
+void ControlBar::setControlBarSchemeByPlayer(Player *p)
 {
 	if(m_controlBarSchemeManager)
-		m_controlBarSchemeManager->setControlBarSchemeByPlayerTemplate(pt);
+		m_controlBarSchemeManager->setControlBarSchemeByPlayer(p);
 
 	static NameKeyType buttonPlaceBeaconID = NAMEKEY( "ControlBar.wnd:ButtonPlaceBeacon" );
 	static NameKeyType buttonIdleWorkerID = NAMEKEY("ControlBar.wnd:ButtonIdleWorker");
@@ -2894,11 +2894,10 @@ void ControlBar::setControlBarSchemeByPlayerTemplate( const PlayerTemplate *pt)
 	GameWindow *buttonIdleWorker = TheWindowManager->winGetWindowFromId( NULL, buttonIdleWorkerID );
 	GameWindow *buttonGeneral = TheWindowManager->winGetWindowFromId( NULL, buttonGeneralID );
 
-	if(pt == ThePlayerTemplateStore->findPlayerTemplate(TheNameKeyGenerator->nameToKey("FactionObserver")))
+	if(!p->isPlayerActive())
 	{
-		m_isObserverCommandBar = TRUE;
-		switchToContext( CB_CONTEXT_OBSERVER_LIST, NULL );
-		DEBUG_LOG(("We're loading the Observer Command Bar\n"));
+		((BfmeSchemeObserverView *)this)->isObserverCommandBar = TRUE;
+		switchToContext( (ControlBarContext)9, NULL );
 
 		if (buttonPlaceBeacon)
 			buttonPlaceBeacon->winHide(TRUE);
@@ -2910,12 +2909,58 @@ void ControlBar::setControlBarSchemeByPlayerTemplate( const PlayerTemplate *pt)
 	else
 	{
 		switchToContext( CB_CONTEXT_NONE, NULL );
-		m_isObserverCommandBar = FALSE;
+		((BfmeSchemeObserverView *)this)->isObserverCommandBar = FALSE;
 
 		if (buttonPlaceBeacon)
 			buttonPlaceBeacon->winHide(
-			(TheGameLogic->getGameMode() != GAME_LAN && TheGameLogic->getGameMode() != GAME_INTERNET) ||
-			!TheGameInfo->isMultiPlayer());
+			(BFME_CONTEXT_GAME_LOGIC->mode != GAME_LAN && BFME_CONTEXT_GAME_LOGIC->mode != GAME_INTERNET) ||
+			!((BfmeSchemeGameInfoView *)TheGameInfo)->isMultiPlayer());
+		if (buttonIdleWorker)
+			buttonIdleWorker->winHide(FALSE);
+		if (buttonGeneral)
+		{
+			buttonGeneral->winHide(FALSE);
+			buttonGeneral->winEnable(TRUE);
+		}
+	}
+	switchControlBarStage(CONTROL_BAR_STAGE_DEFAULT);
+}
+
+// ?setControlBarSchemeByPlayerTemplate@ControlBar@@QAEXPBVPlayerTemplate@@@Z
+// Retail 0x0049FC90 (818 B): same shape as setControlBarSchemeByPlayer.
+void ControlBar::setControlBarSchemeByPlayerTemplate( const PlayerTemplate *pt)
+{
+	if(m_controlBarSchemeManager)
+		m_controlBarSchemeManager->setControlBarSchemeByPlayerTemplate(pt, FALSE);
+
+	static NameKeyType buttonPlaceBeaconID = NAMEKEY( "ControlBar.wnd:ButtonPlaceBeacon" );
+	static NameKeyType buttonIdleWorkerID = NAMEKEY("ControlBar.wnd:ButtonIdleWorker");
+	static NameKeyType buttonGeneralID = NAMEKEY("ControlBar.wnd:ButtonGeneral");
+	GameWindow *buttonPlaceBeacon = TheWindowManager->winGetWindowFromId( NULL, buttonPlaceBeaconID );
+	GameWindow *buttonIdleWorker = TheWindowManager->winGetWindowFromId( NULL, buttonIdleWorkerID );
+	GameWindow *buttonGeneral = TheWindowManager->winGetWindowFromId( NULL, buttonGeneralID );
+
+	if(pt == ThePlayerTemplateStore->findPlayerTemplate(TheNameKeyGenerator->nameToKey("FactionObserver")))
+	{
+		((BfmeSchemeObserverView *)this)->isObserverCommandBar = TRUE;
+		switchToContext( (ControlBarContext)9, NULL );
+
+		if (buttonPlaceBeacon)
+			buttonPlaceBeacon->winHide(TRUE);
+		if (buttonIdleWorker)
+			buttonIdleWorker->winHide(TRUE);
+		if (buttonGeneral)
+			buttonGeneral->winEnable(FALSE);
+	}
+	else
+	{
+		switchToContext( CB_CONTEXT_NONE, NULL );
+		((BfmeSchemeObserverView *)this)->isObserverCommandBar = FALSE;
+
+		if (buttonPlaceBeacon)
+			buttonPlaceBeacon->winHide(
+			(BFME_CONTEXT_GAME_LOGIC->mode != GAME_LAN && BFME_CONTEXT_GAME_LOGIC->mode != GAME_INTERNET) ||
+			!((BfmeSchemeGameInfoView *)TheGameInfo)->isMultiPlayer());
 		if (buttonIdleWorker)
 			buttonIdleWorker->winHide(FALSE);
 		if (buttonGeneral)
@@ -2926,7 +2971,7 @@ void ControlBar::setControlBarSchemeByPlayerTemplate( const PlayerTemplate *pt)
 	}
 	switchControlBarStage(CONTROL_BAR_STAGE_DEFAULT);
 
-	hidePurchaseScience();
+	::hidePurchaseScience();
 }
 
 // ?setControlBarSchemeByName@ControlBar@@QAEXABVAsciiString@@@Z

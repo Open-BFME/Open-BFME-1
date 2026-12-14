@@ -79,6 +79,17 @@ private: \
 public:
 
 
+// BFME keeps StateMachine::getCurrentStateID (0x0009FF60) and isInIdleState
+// (0x0016A190 in this unit) out of line where AIHuntState::update calls them,
+// and the shared header's inline bodies use Zero Hour offsets. Hide those two
+// inline definitions behind TU-local names so calls bind to the retail
+// out-of-line symbols (same definition-hiding pattern as Waypoint::getName).
+#define getCurrentStateID() getCurrentStateID() const; StateID zhInlineGetCurrentStateID()
+#define isInIdleState() isInIdleState() const; Bool zhInlineIsInIdleState()
+#include "Common/StateMachine.h"
+#undef getCurrentStateID
+#undef isInIdleState
+
 #include "Common/ActionManager.h"
 #include "Common/AudioHandleSpecialValues.h"
 #include "Common/CRCDebug.h"
@@ -6744,105 +6755,313 @@ AsciiString AIHuntState::getName(  ) const
 #endif
 
 //----------------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIHuntState_update_Thunk.cpp
-// ?update@AIHuntState@@UAE?AW4StateReturnType@@XZ present-unmatched
+// byte-exact reconstruction: retail 0x0017E480..0x0017E7A0 (800 bytes).
+// Identity: ctor 0x00171820 installs vtable 0x01098330; slot 6 routes through
+// ILT 0x00013CDC to this body. BFME layouts differ from the shared headers, so
+// fields are read through the retail-offset views below; calls keep their real
+// owners' names except three callees reached through their ILT rows.
+class BfmeHuntCurrentState : public BFMEVirtualSlots<13>
+{
+public:
+	virtual Bool slot34() = 0;	// BFME-only State slot 13 (+0x34), unnamed
+	UnsignedInt m_id;			// +0x04
+};
 
+class BfmeHuntMachine
+{
+public:
+	virtual void slot00() = 0;
+	virtual void slot04() = 0;
+	virtual void slot08() = 0;
+	virtual void slot0c() = 0;
+	virtual StateReturnType updateStateMachine() = 0;	// +0x10
+	virtual void slot14() = 0;
+	virtual void slot18() = 0;
+	virtual void slot1c() = 0;
+	virtual StateReturnType setState(StateID state) = 0;	// +0x20
+	virtual void slot24() = 0;
+	virtual void slot28() = 0;
+	virtual void slot2c() = 0;
+	virtual void slot30() = 0;
+	virtual void slot34() = 0;
+	virtual void setGoalObject(const Object *object) = 0;	// +0x38
+
+	ObjectID getGoalObjectID() { return m_goalObjectID; }
+	Object *getOwner() { return m_owner; }
+	Object *getGoalObject() { return ((StateMachine *)this)->getGoalObject(); }
+	Bool isInIdleState() { return ((StateMachine *)this)->isInIdleState(); }
+	StateID getCurrentStateID() { return ((StateMachine *)this)->getCurrentStateID(); }
+	// inlined at +0x163 in retail: a stateless machine answers true
+	Bool currentSlot34() { return m_currentState ? m_currentState->slot34() : true; }
+	void lock() { m_locked = true; }
+	void unlock() { m_locked = false; }
+
+	unsigned char m_fields04[0x0c];
+	Object *m_owner;							// +0x10
+	unsigned char m_fields14[0x08];
+	BfmeHuntCurrentState *m_currentState;		// +0x1c
+	ObjectID m_goalObjectID;					// +0x20
+	unsigned char m_fields24[0x1c];
+	Bool m_locked;								// +0x40
+};
+
+class BfmeHuntAI : public BFMEVirtualSlots<76>
+{
+public:
+	virtual Bool isGiantBird() const = 0;		// +0x130
+	unsigned char m_fields04[0x6c];
+	const AttackPriorityInfo *m_attackInfo;	// +0x70
+};
+
+class BfmeHuntContain : public BFMEVirtualSlots<26>
+{
+public:
+	virtual Object *slot26() = 0;				// +0x68
+};
+
+class BfmeHuntContained : public BFMEVirtualSlots<76>
+{
+public:
+	virtual Bool slot76(Object *goal) = 0;		// +0x130
+};
+
+class BfmeHuntTemplate
+{
+public:
+	unsigned char m_fields00[0xd4];
+	UnsignedInt m_flags;						// +0xd4
+};
+
+class BfmeHuntTeamPrototype
+{
+public:
+	unsigned char m_fields00[0x1c2];
+	Bool m_attackCommonTarget;					// +0x1c2
+};
+
+class BfmeHuntTeam
+{
+public:
+	void *m_vtbl;
+	BfmeHuntTeamPrototype *m_prototype;		// +0x04
+};
+
+class BfmeHuntPlayer
+{
+public:
+	unsigned char m_fields00[0x29d];
+	Bool m_unitsShouldHunt;					// +0x29d
+};
+
+class BfmeHuntObject
+{
+public:
+	void *m_vtbl;
+	const Overridable *m_template;				// +0x04
+	unsigned char m_fields08[0x88];
+	UnsignedInt m_status;						// +0x90
+	unsigned char m_fields94[0x168];
+	BfmeHuntContain *m_contain;				// +0x1fc
+	unsigned char m_fields200[4];
+	BfmeHuntAI *m_ai;							// +0x204
+	unsigned char m_fields208[0x34];
+	Team *m_team;								// +0x23c
+};
+
+class BfmeHuntStateView
+{
+public:
+	void *m_vtbl;
+	unsigned char m_fields04[0x18];
+	BfmeHuntMachine *m_machine;				// +0x1c
+	unsigned char m_fields20[4];
+	BfmeHuntMachine *m_huntMachine;			// +0x24
+	UnsignedInt m_nextEnemyScanTime;			// +0x28
+};
+
+// Callees reached through their ILT rows (no header declares them with the
+// retail owner/ABI): Object::isOutOfAmmo tail thunk 0x001BE0F0,
+// AI::findClosestEnemy 0x0014D120, AIUpdateInterface::playAttackVoiceResponse 0x002730E0.
+extern void j_000331c7(void);
+extern void j_0003f990(void);
+extern void j_00002ef0(void);
+
+struct BfmeHuntOutOfAmmoCall { Bool call(); };
+static __forceinline Bool bfmeHuntIsOutOfAmmo(Object *obj)
+{
+	typedef Bool (BfmeHuntOutOfAmmoCall::*Function)();
+	union { void (*raw)(void); Function member; } fn;
+	fn.raw = j_000331c7;
+	return (((BfmeHuntOutOfAmmoCall *)obj)->*fn.member)();
+}
+
+struct BfmeHuntFindClosestCall
+{
+	Object *call(const Object *owner, Real range, UnsignedInt qualifiers,
+		const AttackPriorityInfo *info, PartitionFilter *filter);
+};
+static __forceinline Object *bfmeHuntFindClosestEnemy(AI *ai, const Object *owner,
+	Real range, UnsignedInt qualifiers, const AttackPriorityInfo *info, PartitionFilter *filter)
+{
+	typedef Object *(BfmeHuntFindClosestCall::*Function)(const Object *, Real,
+		UnsignedInt, const AttackPriorityInfo *, PartitionFilter *);
+	union { void (*raw)(void); Function member; } fn;
+	fn.raw = j_0003f990;
+	return (((BfmeHuntFindClosestCall *)ai)->*fn.member)(owner, range, qualifiers, info, filter);
+}
+
+struct BfmeHuntVoiceCall { void call(Object *victim); };
+static __forceinline void bfmeHuntPlayAttackVoice(BfmeHuntAI *ai, Object *victim)
+{
+	typedef void (BfmeHuntVoiceCall::*Function)(Object *);
+	union { void (*raw)(void); Function member; } fn;
+	fn.raw = j_00002ef0;
+	(((BfmeHuntVoiceCall *)ai)->*fn.member)(victim);
+}
+
+#define BFME_HUNT_SELF ((BfmeHuntStateView *)this)
+
+// BFME rescans every 15 logic frames (retail +0x5a, +0x188); the shared
+// header's ENEMY_SCAN_RATE is Zero Hour's 30.
+enum { BFME_HUNT_SCAN_RATE = 15 };
+// BFME's AIStateType enum has one more entry before AI_PICK_UP_CRATE than
+// Zero Hour's (retail pushes 0x27 at +0x144; the shared header gives 0x26).
+enum { BFME_HUNT_AI_PICK_UP_CRATE = 0x27 };
+
+// ?update@AIHuntState@@UAE?AW4StateReturnType@@XZ
 StateReturnType AIHuntState::update()
 {
-
-	// look around for better victims every so often
-	UnsignedInt now = TheGameLogic->getFrame();
-	if (now >= m_nextEnemyScanTime)
+	if (BFME_HUNT_SELF->m_machine->getGoalObjectID() != INVALID_ID
+		&& ((BfmeHuntMachine *)m_huntMachine)->getGoalObjectID() != BFME_HUNT_SELF->m_machine->getGoalObjectID())
 	{
-		Object* owner = getMachineOwner();
-
-		// if all of our weapons are out of ammo, can't hunt.
-		// (this can happen for units which never auto-reload, like the Raptor)
-		if (owner->isOutOfAmmo() && !owner->isKindOf(KINDOF_PROJECTILE))
-			return STATE_FAILURE;
-
-		// Check to see if we have created a crate we need to pick up.
-		AIUpdateInterface *ai = owner->getAI();
-		Object* crate = ai->checkForCrateToPickup();
-		if (crate)
+		Object *goal = ((StateMachine *)BFME_HUNT_SELF->m_machine)->getGoalObject();
+		if (goal == NULL)
 		{
-			m_huntMachine->setGoalObject(crate);
-			m_huntMachine->setState( AI_PICK_UP_CRATE );
-			return STATE_CONTINUE;
-		}
-
-		m_nextEnemyScanTime = now + ENEMY_SCAN_RATE;
-
-		const AttackPriorityInfo *info = NULL;
-		info = ai->getAttackInfo();
-
-		// Check if team auto targets same victim.
-		Object* teamVictim = NULL;
-		if (owner->getTeam()->getPrototype()->getTemplateInfo()->m_attackCommonTarget)
-		{
-			teamVictim = owner->getTeam()->getTeamTargetObject();
-		}
-		Object* victim = NULL;
-		if (teamVictim && info==NULL)
-		{
-			victim = teamVictim;
+			BFME_HUNT_SELF->m_machine->setGoalObject(NULL);
 		}
 		else
 		{
-			// do NOT do line of sight check - we want to find everything
-			victim = TheAI->findClosestEnemy( owner, 9999.9f, AI::CAN_ATTACK, info );
-			if (victim==NULL && owner->getControllingPlayer() && owner->getControllingPlayer()->getUnitsShouldHunt()) {
-				// If we are doing an all hunt, try hunting without the attack priority info. jba.
-				victim = TheAI->findClosestEnemy(owner, 9999.9f, AI::CAN_ATTACK, NULL);
-			}
-			if (owner->getTeam()->getPrototype()->getTemplateInfo()->m_attackCommonTarget)
+			((BfmeHuntMachine *)m_huntMachine)->setGoalObject(goal);
+			BfmeHuntCurrentState *current = ((BfmeHuntMachine *)m_huntMachine)->m_currentState;
+			if (current == NULL || current->m_id != AI_IDLE)
 			{
-				// Check priorities.
-				if (teamVictim && info) {
-					if (victim==NULL) {
-						DEBUG_LOG(("Couldnt' find victim. hmm."));
-						victim = teamVictim;
-					}
-					Int teamVictimPriority = info->getPriority(teamVictim->getTemplate());
-					Int victimPriority;
-					if( victim )
-						victimPriority = info->getPriority(victim->getTemplate());
-					else
-						victimPriority = 0;
-
-					if (teamVictimPriority>=victimPriority) {
-						victim = teamVictim;
-					}
-				}
-				owner->getTeam()->setTeamTargetObject(victim);
 			}
+			else
+			{
+				((BfmeHuntMachine *)m_huntMachine)->setState(AI_ATTACK_OBJECT);
+			}
+			m_nextEnemyScanTime = TheGameLogic->getFrame() + BFME_HUNT_SCAN_RATE;
 		}
-		m_huntMachine->setGoalObject( victim );
+	}
 
-		if (m_huntMachine->getCurrentStateID() == AI_IDLE && victim)
+	UnsignedInt now = TheGameLogic->getFrame();
+	BfmeHuntObject *owner = (BfmeHuntObject *)BFME_HUNT_SELF->m_machine->getOwner();
+	Bool statusBit = (owner->m_status & 0x10000000) != 0;
+	Object *huntGoal = m_huntMachine->getGoalObject();
+
+	const Overridable *ownerTemplate = owner->m_template;
+	if (ownerTemplate != NULL)
+		ownerTemplate = ownerTemplate->getFinalOverride();
+	if ((((const BfmeHuntTemplate *)ownerTemplate)->m_flags & 0x1000) != 0)
+	{
+		BfmeHuntContain *contain = owner->m_contain;
+		if (contain != NULL)
 		{
-			m_huntMachine->setState( AI_ATTACK_OBJECT );
-		}
-		if (owner->getControllingPlayer() && owner->getControllingPlayer()->getUnitsShouldHunt()==FALSE) {
-			// If we are not doing an all hunt, then exit hunt state - no more victims.
-			if (m_huntMachine->getCurrentStateID() == AI_IDLE && victim==NULL) {
-				return STATE_SUCCESS; // we killed everything :) jba.
+			Object *contained = contain->slot26();
+			if (contained != NULL && huntGoal != NULL && !huntGoal->isKindOf((KindOfType)7))
+			{
+				if (((BfmeHuntContained *)contained)->slot76(huntGoal))
+					goto update_state_machine;
 			}
 		}
 	}
 
-	lockBfmeMachine(getMachine());	// The idle state in the sub machine can sometimes acquire targets.
-																	// It is important to not switch out of this state via a sub machine call. jba.
-	/*
-		Note the use of CONVERT_SLEEP_TO_CONTINUE; even if the sub-machine
-		sleeps, we still need to be called every frame.
-	*/
-			/// @todo srj -- find a way to sleep for a number of frames here, if possible
-	StateReturnType ret = CONVERT_SLEEP_TO_CONTINUE(m_huntMachine->updateStateMachine());
-	getMachine()->unlock();
-	return ret;
-}
+	if (statusBit)
+		goto update_state_machine;
+	if (now < m_nextEnemyScanTime)
+		goto update_state_machine;
 
+	if (bfmeHuntIsOutOfAmmo((Object *)owner) && !((Object *)owner)->isKindOf((KindOfType)0x19))
+		return STATE_FAILURE;
+
+	BfmeHuntAI *ai = owner->m_ai;
+	Object *crate = ((AIUpdateInterface *)ai)->checkForCrateToPickup();
+	if (crate != NULL)
+	{
+		((BfmeHuntMachine *)m_huntMachine)->setGoalObject(crate);
+		((BfmeHuntMachine *)m_huntMachine)->setState(BFME_HUNT_AI_PICK_UP_CRATE);
+		return STATE_CONTINUE;
+	}
+
+	Bool scan = true;
+	if (ai->isGiantBird() && !((BfmeHuntMachine *)m_huntMachine)->currentSlot34()
+		&& !m_huntMachine->isInIdleState())
+		scan = false;
+	m_nextEnemyScanTime = now + BFME_HUNT_SCAN_RATE;
+	if (!scan)
+		goto update_state_machine;
+
+	const AttackPriorityInfo *info = ai->m_attackInfo;
+	Object *teamVictim = NULL;
+	if (((BfmeHuntTeam *)owner->m_team)->m_prototype->m_attackCommonTarget)
+		teamVictim = owner->m_team->getTeamTargetObject();
+
+	Object *victim = NULL;
+	if (teamVictim != NULL && info == NULL)
+	{
+		victim = teamVictim;
+	}
+	else
+	{
+		victim = bfmeHuntFindClosestEnemy(TheAI, (Object *)owner, 9999.9f, 0x4a, info, NULL);
+		if (victim == NULL)
+		{
+			Player *player = ((Object *)owner)->getControllingPlayer();
+			if (player != NULL && ((BfmeHuntPlayer *)((Object *)owner)->getControllingPlayer())->m_unitsShouldHunt)
+				victim = bfmeHuntFindClosestEnemy(TheAI, (Object *)owner, 9999.9f, 0x4a, NULL, NULL);
+		}
+		if (((BfmeHuntTeam *)owner->m_team)->m_prototype->m_attackCommonTarget)
+		{
+			if (teamVictim != NULL && info != NULL)
+			{
+				if (victim == NULL)
+					victim = teamVictim;
+				Int teamVictimPriority = info->getPriority(teamVictim->getTemplate());
+				Int victimPriority;
+				if (victim != NULL)
+					victimPriority = info->getPriority(victim->getTemplate());
+				else
+					victimPriority = 0;
+				if (teamVictimPriority >= victimPriority)
+					victim = teamVictim;
+			}
+			owner->m_team->setTeamTargetObject(victim);
+		}
+	}
+
+	Object *oldGoal = m_huntMachine->getGoalObject();
+	Bool changed = victim != oldGoal;
+	if (changed)
+	{
+		((BfmeHuntMachine *)m_huntMachine)->setGoalObject(victim);
+		if (oldGoal == NULL)
+			bfmeHuntPlayAttackVoice(ai, victim);
+	}
+	if (changed || (m_huntMachine->isInIdleState() && victim != NULL))
+		((BfmeHuntMachine *)m_huntMachine)->setState(AI_ATTACK_OBJECT);
+
+	if (((Object *)owner)->getControllingPlayer() != NULL
+		&& !((BfmeHuntPlayer *)((Object *)owner)->getControllingPlayer())->m_unitsShouldHunt
+		&& m_huntMachine->getCurrentStateID() == AI_IDLE && victim == NULL)
+		return STATE_SUCCESS;
+
+update_state_machine:
+	BFME_HUNT_SELF->m_machine->lock();
+	StateReturnType result = ((BfmeHuntMachine *)m_huntMachine)->updateStateMachine();
+	BFME_HUNT_SELF->m_machine->unlock();
+	return result > STATE_CONTINUE ? STATE_CONTINUE : result;
+}
+#undef BFME_HUNT_SELF
 
 //----------------------------------------------------------------------------------------------------------
 //----------------------------------------------------------------------------------------------------------

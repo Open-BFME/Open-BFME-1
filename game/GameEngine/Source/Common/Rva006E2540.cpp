@@ -14,7 +14,8 @@ class Gen_0039B020 { public: unsigned char bfmeFlag() const; };
 // Retired spelling this TU alone emitted: ?g_012F0FE0@@3PAVGen_0039B020@@A
 struct RetailGlobalWeatherSystem;
 extern RetailGlobalWeatherSystem *TheGlobalWeatherSystem;
-class BfmeSubXW { public: float bfmeScaleXW(); char data[12]; };
+// ILT 0x0000D7B5 -> matched GameClientRandomVariable::getValue (0x00096F60).
+class GameClientRandomVariable { public: float getValue() const; char data[12]; };
 struct BfmeVecBC { float x, y, z; };
 class BfmeObjBC { public: BfmeVecBC *bfmeGoBC(BfmeVecBC *); };
 class BfmeObjB3 { public: unsigned bfmeGoB3(); };
@@ -234,9 +235,9 @@ public:
     char pad4d[3];
     float f50;
     char pad54[0x10];
-    BfmeSubXW f64;
+    GameClientRandomVariable f64;
     float f70;
-    BfmeSubXW f74;
+    GameClientRandomVariable f74;
     bool f80, f81;
     char pad82[0x2e];
     int fb0, fb4;
@@ -270,7 +271,7 @@ void Rva006E2540::update() {
                     return;
                 }
                 if(f81) {
-                    fc0=f74.bfmeScaleXW();
+                    fc0=f74.getValue();
                     if(fc0>0.9) fc0=0.9f;
                     sceneAt()->adjust(&fdc,true);
                     fdc.set(fc0,fc0,fc0);
@@ -289,8 +290,8 @@ void Rva006E2540::update() {
             if(random < probability() && ++ff4>3) {
                 Triple006E2540 other;
                 fb8=true;
-                fbc=(int)f64.bfmeScaleXW();
-                fc0=f74.bfmeScaleXW();
+                fbc=(int)f64.getValue();
+                fc0=f74.getValue();
                 if(fc0>0.9) fc0=0.9f;
                 fdc.set(fc0,fc0,fc0);
                 if(f4c) {

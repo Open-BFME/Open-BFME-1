@@ -1,765 +1,211 @@
-// cl: /DNDEBUG /MD /EHsc
-// Open-BFME5: lift the exact retail Parameter::ReadParameter MASM body.
+// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+// Clean C++ Parameter::ReadParameter (retail 0x00357FC0, 748 B).
+//
+// The StringBase<char> calls are spelled as qualified base calls rather than
+// through AsciiString's inline forwarders: going through the forwarder for the
+// loop's first compareNoCase leaves the throw temporary and the empty-string
+// KIND_OF arm one scratch register off retail (lea eax vs lea ecx at +0x26C,
+// mov ecx/edx vs mov edx/eax at +0x2C5).
+//
+// The readable Zero Hour twin appears in `inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp`.
+// Matched callers `ScriptAction::ParseAction` at 0x00358370 and `Condition::ParseConditionDataChunk` at 0x0035A510 reach this body through an ILT.
+// The body retains the `Upgrade_*CaptureBuilding`, `CRUSHER`, `CRUSHABLE`, `OVERLAPPABLE`, `MISSILE`, and `SMALL_MISSILE` literals.
+//
+// Retail allocates a 0x28-byte `Parameter` with plain `operator new` and no vptr, so its members sit four bytes above their Zero Hour offsets.
+// Retail stores the single bit index from 0x001C09C0 in `m_int` for `OBJECT_STATUS`; Zero Hour builds a mask.
+// Retail also maps `CASH_GENERATOR` to `SUPPLY_GATHERING_CENTER` for `KIND_OF_PARAM`.
+// The four parameter values keep the Zero Hour ordinals: `COORD3D` 0x10, `KIND_OF_PARAM` 0x1B, `UPGRADE` 0x21, and `OBJECT_STATUS` 0x29.
 
-class DataChunkInput;
+#include <string.h>
+#include "ascii_string.h"
+
+typedef int Int;
+typedef float Real;
+typedef bool Bool;
+
+// Retail inlines these StringBase<char> members at every site in this body.
+template <> inline bool StringBase<char>::isEmpty() const { return m_data == 0 || m_data->length == 0; }
+
+static inline int stringLength(const char *str)
+{
+	return str ? strlen(str) : 0;
+}
+
+template <> inline void StringBase<char>::set(const char *str)
+{
+	set(str, stringLength(str));
+}
+
+// upstream: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Errors.h
+enum ErrorCode { ERROR_BUG = 0xDEAD0001 };
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
+#include "../../../../Libraries/Include/Lib/Coord3D.h"
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/DataChunk.h
+class DataChunkInput
+{
+public:
+	Int readInt();
+	Real readReal();
+	AsciiString readAsciiString();
+};
+
+// ObjectStatusMaskType: the matched 0x001C09C0 lookup (ledger BitFlags<86>) walks the object
+// status names at 0x012A6670.
+template <int NUMBITS> class BitFlags
+{
+public:
+	BitFlags() { m_bits[0] = 0; m_bits[1] = 0; }
+	static Int getSingleBitFromName(const char *token);
+
+private:
+	unsigned int m_bits[2];
+};
+typedef BitFlags<86> ObjectStatusMaskType;	// ledger 0x001C09C0 instantiation
+
+// ZH KindOfMaskType::getBitNames(); the same retail array 0x012AA068 that
+// Parameter::WriteParameter indexes (Parameter_WriteParameter_Thunk.cpp).
+extern const char *TheKindOfBitNames[0xB5];
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Scripts.h
 class Parameter
 {
 public:
-    static Parameter *__cdecl ReadParameter(DataChunkInput &);
+	enum ParameterType
+	{
+		COORD3D = 0x10,
+		KIND_OF_PARAM = 0x1B,
+		UPGRADE = 0x21,
+		OBJECT_STATUS = 0x29
+	};
+
+	Parameter(ParameterType type, Int val = 0) :
+		m_paramType(type),
+		m_initialized(false),
+		m_int(val),
+		m_real(0)
+	{
+		m_coord.x = 0; m_coord.y = 0; m_coord.z = 0;
+	}
+
+	ParameterType getParameterType(void) const { return m_paramType; }
+	static Parameter *ReadParameter(DataChunkInput &file);
+
+protected:
+	void setInt(Int i) { m_int = i; }
+	void setCoord3D(const Coord3D *pLoc)
+	{
+		if (m_paramType == COORD3D) {
+			m_coord = *pLoc;
+		}
+	}
+
+private:
+	ParameterType m_paramType;				///< retail this+0x00
+	Bool m_initialized;						///< retail this+0x04
+	Int m_int;								///< retail this+0x08
+	Real m_real;							///< retail this+0x0C
+	AsciiString m_string;					///< retail this+0x10
+	Coord3D m_coord;						///< retail this+0x14
+	ObjectStatusMaskType m_objectStatus;	///< retail this+0x20
 };
 
-__declspec(naked) Parameter *__cdecl Parameter::ReadParameter(DataChunkInput &)
+Parameter *Parameter::ReadParameter(DataChunkInput &file)
 {
-    __asm {
-        __emit 0x6a;
-        __emit 0xff;
-        __emit 0x68;
-        __emit 0xa3;
-        __emit 0x95;
-        __emit 0x01;
-        __emit 0x01;
-        __emit 0x64;
-        __emit 0xa1;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x50;
-        __emit 0x64;
-        __emit 0x89;
-        __emit 0x25;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x83;
-        __emit 0xec;
-        __emit 0x14;
-        __emit 0x53;
-        __emit 0x55;
-        __emit 0x56;
-        __emit 0x57;
-        __emit 0x6a;
-        __emit 0x28;
-        __emit 0xe8;
-        __emit 0x4d;
-        __emit 0x9f;
-        __emit 0x52;
-        __emit 0x00;
-        __emit 0x8b;
-        __emit 0xf0;
-        __emit 0x83;
-        __emit 0xc4;
-        __emit 0x04;
-        __emit 0x89;
-        __emit 0x74;
-        __emit 0x24;
-        __emit 0x14;
-        __emit 0x8b;
-        __emit 0x7c;
-        __emit 0x24;
-        __emit 0x34;
-        __emit 0x33;
-        __emit 0xdb;
-        __emit 0x3b;
-        __emit 0xf3;
-        __emit 0x89;
-        __emit 0x5c;
-        __emit 0x24;
-        __emit 0x2c;
-        __emit 0x74;
-        __emit 0x26;
-        __emit 0x8b;
-        __emit 0xcf;
-        __emit 0xe8;
-        __emit 0x04;
-        __emit 0x28;
-        __emit 0xce;
-        __emit 0xff;
-        __emit 0x89;
-        __emit 0x06;
-        __emit 0x88;
-        __emit 0x5e;
-        __emit 0x04;
-        __emit 0x89;
-        __emit 0x5e;
-        __emit 0x08;
-        __emit 0x89;
-        __emit 0x5e;
-        __emit 0x0c;
-        __emit 0x89;
-        __emit 0x5e;
-        __emit 0x10;
-        __emit 0x89;
-        __emit 0x5e;
-        __emit 0x20;
-        __emit 0x89;
-        __emit 0x5e;
-        __emit 0x24;
-        __emit 0x89;
-        __emit 0x5e;
-        __emit 0x14;
-        __emit 0x89;
-        __emit 0x5e;
-        __emit 0x18;
-        __emit 0x89;
-        __emit 0x5e;
-        __emit 0x1c;
-        __emit 0xeb;
-        __emit 0x02;
-        __emit 0x33;
-        __emit 0xf6;
-        __emit 0x8b;
-        __emit 0x06;
-        __emit 0x83;
-        __emit 0xcd;
-        __emit 0xff;
-        __emit 0x83;
-        __emit 0xf8;
-        __emit 0x10;
-        __emit 0x89;
-        __emit 0x6c;
-        __emit 0x24;
-        __emit 0x2c;
-        __emit 0xc6;
-        __emit 0x46;
-        __emit 0x04;
-        __emit 0x01;
-        __emit 0x8b;
-        __emit 0xcf;
-        __emit 0x75;
-        __emit 0x3d;
-        __emit 0xe8;
-        __emit 0xa6;
-        __emit 0x65;
-        __emit 0xcd;
-        __emit 0xff;
-        __emit 0xd9;
-        __emit 0x5c;
-        __emit 0x24;
-        __emit 0x18;
-        __emit 0x8b;
-        __emit 0xcf;
-        __emit 0xe8;
-        __emit 0x9b;
-        __emit 0x65;
-        __emit 0xcd;
-        __emit 0xff;
-        __emit 0xd9;
-        __emit 0x5c;
-        __emit 0x24;
-        __emit 0x1c;
-        __emit 0x8b;
-        __emit 0xcf;
-        __emit 0xe8;
-        __emit 0x90;
-        __emit 0x65;
-        __emit 0xcd;
-        __emit 0xff;
-        __emit 0xd9;
-        __emit 0x5c;
-        __emit 0x24;
-        __emit 0x20;
-        __emit 0x83;
-        __emit 0x3e;
-        __emit 0x10;
-        __emit 0x75;
-        __emit 0x55;
-        __emit 0x8b;
-        __emit 0x4c;
-        __emit 0x24;
-        __emit 0x18;
-        __emit 0x8b;
-        __emit 0x54;
-        __emit 0x24;
-        __emit 0x1c;
-        __emit 0x8d;
-        __emit 0x46;
-        __emit 0x14;
-        __emit 0x89;
-        __emit 0x08;
-        __emit 0x8b;
-        __emit 0x4c;
-        __emit 0x24;
-        __emit 0x20;
-        __emit 0x89;
-        __emit 0x50;
-        __emit 0x04;
-        __emit 0x89;
-        __emit 0x48;
-        __emit 0x08;
-        __emit 0xeb;
-        __emit 0x3c;
-        __emit 0xe8;
-        __emit 0x8d;
-        __emit 0x27;
-        __emit 0xce;
-        __emit 0xff;
-        __emit 0x8b;
-        __emit 0xcf;
-        __emit 0x89;
-        __emit 0x46;
-        __emit 0x08;
-        __emit 0xe8;
-        __emit 0x5f;
-        __emit 0x65;
-        __emit 0xcd;
-        __emit 0xff;
-        __emit 0xd9;
-        __emit 0x5e;
-        __emit 0x0c;
-        __emit 0x8d;
-        __emit 0x54;
-        __emit 0x24;
-        __emit 0x10;
-        __emit 0x52;
-        __emit 0x8b;
-        __emit 0xcf;
-        __emit 0xe8;
-        __emit 0x38;
-        __emit 0xc1;
-        __emit 0xca;
-        __emit 0xff;
-        __emit 0x8d;
-        __emit 0x4e;
-        __emit 0x10;
-        __emit 0x50;
-        __emit 0xc7;
-        __emit 0x44;
-        __emit 0x24;
-        __emit 0x30;
-        __emit 0x01;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0xe8;
-        __emit 0xee;
-        __emit 0xfb;
-        __emit 0x52;
-        __emit 0x00;
-        __emit 0x8d;
-        __emit 0x4c;
-        __emit 0x24;
-        __emit 0x10;
-        __emit 0x89;
-        __emit 0x6c;
-        __emit 0x24;
-        __emit 0x2c;
-        __emit 0xe8;
-        __emit 0x91;
-        __emit 0xf8;
-        __emit 0x52;
-        __emit 0x00;
-        __emit 0x83;
-        __emit 0x3e;
-        __emit 0x21;
-        __emit 0x75;
-        __emit 0x41;
-        __emit 0x8d;
-        __emit 0x7e;
-        __emit 0x10;
-        __emit 0x68;
-        __emit 0x1c;
-        __emit 0x8c;
-        __emit 0x0e;
-        __emit 0x01;
-        __emit 0x8b;
-        __emit 0xcf;
-        __emit 0xe8;
-        __emit 0x57;
-        __emit 0x2f;
-        __emit 0xcf;
-        __emit 0xff;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x74;
-        __emit 0x20;
-        __emit 0x68;
-        __emit 0xf0;
-        __emit 0x8b;
-        __emit 0x0e;
-        __emit 0x01;
-        __emit 0x8b;
-        __emit 0xcf;
-        __emit 0xe8;
-        __emit 0x47;
-        __emit 0x2f;
-        __emit 0xcf;
-        __emit 0xff;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x74;
-        __emit 0x10;
-        __emit 0x68;
-        __emit 0xc8;
-        __emit 0x8b;
-        __emit 0x0e;
-        __emit 0x01;
-        __emit 0x8b;
-        __emit 0xcf;
-        __emit 0xe8;
-        __emit 0x37;
-        __emit 0x2f;
-        __emit 0xcf;
-        __emit 0xff;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x75;
-        __emit 0x0e;
-        __emit 0x6a;
-        __emit 0x1f;
-        __emit 0x68;
-        __emit 0xa0;
-        __emit 0x8b;
-        __emit 0x0e;
-        __emit 0x01;
-        __emit 0x8b;
-        __emit 0xcf;
-        __emit 0xe8;
-        __emit 0x2b;
-        __emit 0xfc;
-        __emit 0x52;
-        __emit 0x00;
-        __emit 0x83;
-        __emit 0x3e;
-        __emit 0x29;
-        __emit 0x75;
-        __emit 0x1d;
-        __emit 0x8b;
-        __emit 0x46;
-        __emit 0x10;
-        __emit 0x3b;
-        __emit 0xc3;
-        __emit 0x74;
-        __emit 0x05;
-        __emit 0x83;
-        __emit 0xc0;
-        __emit 0x08;
-        __emit 0xeb;
-        __emit 0x05;
-        __emit 0xb8;
-        __emit 0x8b;
-        __emit 0x38;
-        __emit 0x07;
-        __emit 0x01;
-        __emit 0x50;
-        __emit 0xe8;
-        __emit 0x2e;
-        __emit 0xe9;
-        __emit 0xcc;
-        __emit 0xff;
-        __emit 0x83;
-        __emit 0xc4;
-        __emit 0x04;
-        __emit 0x89;
-        __emit 0x46;
-        __emit 0x08;
-        __emit 0x83;
-        __emit 0x3e;
-        __emit 0x1b;
-        __emit 0x0f;
-        __emit 0x85;
-        __emit 0x77;
-        __emit 0x01;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x8b;
-        __emit 0x46;
-        __emit 0x10;
-        __emit 0x3b;
-        __emit 0xc3;
-        __emit 0x8d;
-        __emit 0x6e;
-        __emit 0x10;
-        __emit 0x0f;
-        __emit 0x84;
-        __emit 0x57;
-        __emit 0x01;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x66;
-        __emit 0x39;
-        __emit 0x58;
-        __emit 0x04;
-        __emit 0x0f;
-        __emit 0x84;
-        __emit 0x4d;
-        __emit 0x01;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0xa1;
-        __emit 0x68;
-        __emit 0xa0;
-        __emit 0x2a;
-        __emit 0x01;
-        __emit 0x32;
-        __emit 0xdb;
-        __emit 0x33;
-        __emit 0xff;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x0f;
-        __emit 0x84;
-        __emit 0xde;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x8d;
-        __emit 0xa4;
-        __emit 0x24;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x8b;
-        __emit 0x04;
-        __emit 0xbd;
-        __emit 0x68;
-        __emit 0xa0;
-        __emit 0x2a;
-        __emit 0x01;
-        __emit 0x50;
-        __emit 0x8b;
-        __emit 0xcd;
-        __emit 0xe8;
-        __emit 0x89;
-        __emit 0x84;
-        __emit 0xce;
-        __emit 0xff;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x0f;
-        __emit 0x84;
-        __emit 0xd7;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x68;
-        __emit 0x94;
-        __emit 0x8b;
-        __emit 0x0e;
-        __emit 0x01;
-        __emit 0x8b;
-        __emit 0xcd;
-        __emit 0xe8;
-        __emit 0x75;
-        __emit 0x84;
-        __emit 0xce;
-        __emit 0xff;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x0f;
-        __emit 0x84;
-        __emit 0xc3;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x68;
-        __emit 0x88;
-        __emit 0x8b;
-        __emit 0x0e;
-        __emit 0x01;
-        __emit 0x8b;
-        __emit 0xcd;
-        __emit 0xe8;
-        __emit 0x61;
-        __emit 0x84;
-        __emit 0xce;
-        __emit 0xff;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x0f;
-        __emit 0x84;
-        __emit 0xaf;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x68;
-        __emit 0x78;
-        __emit 0x8b;
-        __emit 0x0e;
-        __emit 0x01;
-        __emit 0x8b;
-        __emit 0xcd;
-        __emit 0xe8;
-        __emit 0x4d;
-        __emit 0x84;
-        __emit 0xce;
-        __emit 0xff;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x0f;
-        __emit 0x84;
-        __emit 0x9b;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x68;
-        __emit 0x64;
-        __emit 0x8b;
-        __emit 0x0e;
-        __emit 0x01;
-        __emit 0x8b;
-        __emit 0xcd;
-        __emit 0xe8;
-        __emit 0x39;
-        __emit 0x84;
-        __emit 0xce;
-        __emit 0xff;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x0f;
-        __emit 0x84;
-        __emit 0x9f;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x68;
-        __emit 0x58;
-        __emit 0x8b;
-        __emit 0x0e;
-        __emit 0x01;
-        __emit 0x8b;
-        __emit 0xcd;
-        __emit 0xe8;
-        __emit 0x25;
-        __emit 0x84;
-        __emit 0xce;
-        __emit 0xff;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x75;
-        __emit 0x4c;
-        __emit 0x51;
-        __emit 0x89;
-        __emit 0x64;
-        __emit 0x24;
-        __emit 0x14;
-        __emit 0x8b;
-        __emit 0xcc;
-        __emit 0x68;
-        __emit 0xc4;
-        __emit 0x84;
-        __emit 0x08;
-        __emit 0x01;
-        __emit 0xe8;
-        __emit 0xe8;
-        __emit 0x09;
-        __emit 0x53;
-        __emit 0x00;
-        __emit 0x55;
-        __emit 0xe8;
-        __emit 0x12;
-        __emit 0x0e;
-        __emit 0x53;
-        __emit 0x00;
-        __emit 0xa1;
-        __emit 0x68;
-        __emit 0xa0;
-        __emit 0x2a;
-        __emit 0x01;
-        __emit 0x83;
-        __emit 0xc4;
-        __emit 0x08;
-        __emit 0x33;
-        __emit 0xff;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x74;
-        __emit 0x27;
-        __emit 0x8d;
-        __emit 0x64;
-        __emit 0x24;
-        __emit 0x00;
-        __emit 0x68;
-        __emit 0xc4;
-        __emit 0x84;
-        __emit 0x08;
-        __emit 0x01;
-        __emit 0x8b;
-        __emit 0xcd;
-        __emit 0xe8;
-        __emit 0xec;
-        __emit 0x83;
-        __emit 0xce;
-        __emit 0xff;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x74;
-        __emit 0x0e;
-        __emit 0x8b;
-        __emit 0x04;
-        __emit 0xbd;
-        __emit 0x6c;
-        __emit 0xa0;
-        __emit 0x2a;
-        __emit 0x01;
-        __emit 0x47;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x75;
-        __emit 0xe4;
-        __emit 0xeb;
-        __emit 0x05;
-        __emit 0x89;
-        __emit 0x7e;
-        __emit 0x08;
-        __emit 0xb3;
-        __emit 0x01;
-        __emit 0x8b;
-        __emit 0x04;
-        __emit 0xbd;
-        __emit 0x6c;
-        __emit 0xa0;
-        __emit 0x2a;
-        __emit 0x01;
-        __emit 0x47;
-        __emit 0x85;
-        __emit 0xc0;
-        __emit 0x0f;
-        __emit 0x85;
-        __emit 0x2d;
-        __emit 0xff;
-        __emit 0xff;
-        __emit 0xff;
-        __emit 0x84;
-        __emit 0xdb;
-        __emit 0x75;
-        __emit 0x70;
-        __emit 0x68;
-        __emit 0x04;
-        __emit 0x00;
-        __emit 0x1e;
-        __emit 0x01;
-        __emit 0x8d;
-        __emit 0x4c;
-        __emit 0x24;
-        __emit 0x18;
-        __emit 0x51;
-        __emit 0xc7;
-        __emit 0x44;
-        __emit 0x24;
-        __emit 0x1c;
-        __emit 0x01;
-        __emit 0x00;
-        __emit 0xad;
-        __emit 0xde;
-        __emit 0xe8;
-        __emit 0xc2;
-        __emit 0xea;
-        __emit 0x69;
-        __emit 0x00;
-        __emit 0x89;
-        __emit 0x7e;
-        __emit 0x08;
-        __emit 0x8b;
-        __emit 0xc6;
-        __emit 0x8b;
-        __emit 0x4c;
-        __emit 0x24;
-        __emit 0x24;
-        __emit 0x64;
-        __emit 0x89;
-        __emit 0x0d;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x5f;
-        __emit 0x5e;
-        __emit 0x5d;
-        __emit 0x5b;
-        __emit 0x83;
-        __emit 0xc4;
-        __emit 0x20;
-        __emit 0xc3;
-        __emit 0x51;
-        __emit 0x89;
-        __emit 0x64;
-        __emit 0x24;
-        __emit 0x14;
-        __emit 0x8b;
-        __emit 0xcc;
-        __emit 0x68;
-        __emit 0xd4;
-        __emit 0x85;
-        __emit 0x08;
-        __emit 0x01;
-        __emit 0xe8;
-        __emit 0x59;
-        __emit 0x09;
-        __emit 0x53;
-        __emit 0x00;
-        __emit 0x55;
-        __emit 0xe8;
-        __emit 0x83;
-        __emit 0x0d;
-        __emit 0x53;
-        __emit 0x00;
-        __emit 0x83;
-        __emit 0xc4;
-        __emit 0x08;
-        __emit 0x8b;
-        __emit 0xc6;
-        __emit 0x8b;
-        __emit 0x4c;
-        __emit 0x24;
-        __emit 0x24;
-        __emit 0x64;
-        __emit 0x89;
-        __emit 0x0d;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x5f;
-        __emit 0x5e;
-        __emit 0x5d;
-        __emit 0x5b;
-        __emit 0x83;
-        __emit 0xc4;
-        __emit 0x20;
-        __emit 0xc3;
-        __emit 0x8b;
-        __emit 0x56;
-        __emit 0x08;
-        __emit 0x8b;
-        __emit 0x04;
-        __emit 0x95;
-        __emit 0x68;
-        __emit 0xa0;
-        __emit 0x2a;
-        __emit 0x01;
-        __emit 0x50;
-        __emit 0x8b;
-        __emit 0xcd;
-        __emit 0xe8;
-        __emit 0x22;
-        __emit 0x09;
-        __emit 0xcd;
-        __emit 0xff;
-        __emit 0x8b;
-        __emit 0x4c;
-        __emit 0x24;
-        __emit 0x24;
-        __emit 0x5f;
-        __emit 0x8b;
-        __emit 0xc6;
-        __emit 0x5e;
-        __emit 0x5d;
-        __emit 0x64;
-        __emit 0x89;
-        __emit 0x0d;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x00;
-        __emit 0x5b;
-        __emit 0x83;
-        __emit 0xc4;
-        __emit 0x20;
-        __emit 0xc3;
-    }
+	Parameter *pParm = new Parameter((ParameterType)file.readInt());
+	pParm->m_initialized = true;
+	if (pParm->getParameterType() == COORD3D) {
+		Coord3D pos;
+		pos.x = file.readReal();
+		pos.y = file.readReal();
+		pos.z = file.readReal();
+		pParm->setCoord3D(&pos);
+	}
+	else
+	{
+		pParm->m_int = file.readInt();
+		pParm->m_real = file.readReal();
+		pParm->m_string = file.readAsciiString();
+	}
+
+	if (pParm->getParameterType() == UPGRADE)
+	{
+		if (pParm->m_string.StringBase<char>::compare("Upgrade_AmericaRangerCaptureBuilding") == 0 ||
+			pParm->m_string.StringBase<char>::compare("Upgrade_ChinaRedguardCaptureBuilding") == 0 ||
+			pParm->m_string.StringBase<char>::compare("Upgrade_GLARebelCaptureBuilding") == 0)
+		{
+			pParm->m_string.StringBase<char>::set("Upgrade_InfantryCaptureBuilding");
+		}
+	}
+
+	if (pParm->getParameterType() == OBJECT_STATUS)
+	{
+		pParm->setInt(ObjectStatusMaskType::getSingleBitFromName(pParm->m_string.StringBase<char>::str()));
+	}
+
+	if (pParm->getParameterType() == KIND_OF_PARAM)
+	{
+		const char **kindofNames = TheKindOfBitNames;
+		if (!pParm->m_string.StringBase<char>::isEmpty())
+		{
+			Bool found = false;
+			for (int i = 0; kindofNames[i]; ++i)
+			{
+				if (pParm->m_string.StringBase<char>::compareNoCase(kindofNames[i]) == 0)
+				{
+					pParm->setInt(i);
+					found = true;
+					break;
+				}
+				if( !pParm->m_string.StringBase<char>::compareNoCase( "CRUSHER" ) )
+				{
+					pParm->setInt(i);
+					found = true;
+					break;
+				}
+				else if( !pParm->m_string.StringBase<char>::compareNoCase( "CRUSHABLE" ) )
+				{
+					pParm->setInt(i);
+					found = true;
+					break;
+				}
+				else if( !pParm->m_string.StringBase<char>::compareNoCase( "OVERLAPPABLE" ) )
+				{
+					pParm->setInt(i);
+					found = true;
+					break;
+				}
+				else if( !pParm->m_string.StringBase<char>::compareNoCase( "CASH_GENERATOR" ) )
+				{
+					pParm->m_string.format( "SUPPLY_GATHERING_CENTER" );
+					found = true;
+					break;
+				}
+				else if( !pParm->m_string.StringBase<char>::compareNoCase( "MISSILE" ) )
+				{
+					pParm->m_string.format( "SMALL_MISSILE" );
+					for( i = 0; kindofNames[i]; ++i )
+					{
+						if (pParm->m_string.StringBase<char>::compareNoCase("SMALL_MISSILE") == 0)
+						{
+							pParm->setInt(i);
+							found = true;
+							break;
+						}
+					}
+				}
+			}
+			if (!found)
+			{
+				throw ERROR_BUG;
+			}
+		}
+		else
+		{
+			pParm->m_string = kindofNames[pParm->m_int];
+		}
+	}
+
+	return pParm;
 }

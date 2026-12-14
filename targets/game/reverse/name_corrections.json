@@ -22530,5 +22530,105 @@
   "after_sha256": "6d28fddf5b5e3fa0c19c32a9b6f6652adf89907d011cbab8523962fe50dc055e",
   "evidence": "targets/game/reverse/attempt_support/20261211-005ccab0-stream-text-pin.md",
   "reason": "False pair, not a rename: the 0d6c7dab bank spells the Priority/Shader/Type blocks as 'if (...) u1Call_005C7110(...)', which difflib aligns against the neighbouring Rva005EE070WriteIndentedLine call of the converted body (0x005CCAB0 writeINI landed 2026-12-11). The converted source keeps every call name the bank used and renames nothing; 'if' is a control keyword the checker's KEYWORDS set does not list."
- }
+ },
+  {
+    "old_path": "game/GameEngine/Source/GameLogic/AI/AIStates.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/AI/AIStates.cpp",
+    "old_name": "AIUpdateInterface",
+    "new_name": "BfmeHuntAI",
+    "before_sha256": "9155f6e330689bea0c5c6c23d4c05dd7c4690e49376a93e103b1d4eb7d8e60e1",
+    "after_sha256": "1e94e431a85e9b99362eacfbd5cbc67c5ac13521799a60c81e86c6bf73050eab",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0017e480-aihuntstate-update-views.md",
+    "reason": "False pair: BfmeHuntAI is a new TU-local view of BFME AI vtable slots; AIUpdateInterface keeps its name and header declaration."
+  },
+  {
+    "old_path": "game/GameEngine/Source/GameLogic/AI/AIStates.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/AI/AIStates.cpp",
+    "old_name": "AI_PICK_UP_CRATE",
+    "new_name": "BFME_HUNT_AI_PICK_UP_CRATE",
+    "before_sha256": "9155f6e330689bea0c5c6c23d4c05dd7c4690e49376a93e103b1d4eb7d8e60e1",
+    "after_sha256": "1e94e431a85e9b99362eacfbd5cbc67c5ac13521799a60c81e86c6bf73050eab",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0017e480-aihuntstate-update-views.md",
+    "reason": "Not a rename of the header enumerator: BFME_HUNT_AI_PICK_UP_CRATE is a TU-local constant for BFME value 0x27 (header value 0x26); the header name is untouched."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x0017e480.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/AI/AIStates.cpp",
+    "old_name": "Object",
+    "new_name": "BfmeHuntObject",
+    "before_sha256": "df892f94ad20333f769a45e7b5c17e3ede51dbdc60395315346fadfdf94076b6",
+    "after_sha256": "1e94e431a85e9b99362eacfbd5cbc67c5ac13521799a60c81e86c6bf73050eab",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0017e480-aihuntstate-update-views.md",
+    "reason": "False pair: BfmeHuntObject is a new TU-local view of BFME Object offsets (+0x1FC contain, +0x204 AI); Object keeps its name."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x0017e480.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/AI/AIStates.cpp",
+    "old_name": "Team",
+    "new_name": "BfmeHuntTeam",
+    "before_sha256": "df892f94ad20333f769a45e7b5c17e3ede51dbdc60395315346fadfdf94076b6",
+    "after_sha256": "1e94e431a85e9b99362eacfbd5cbc67c5ac13521799a60c81e86c6bf73050eab",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0017e480-aihuntstate-update-views.md",
+    "reason": "False pair: BfmeHuntTeam is a new TU-local view of the BFME team prototype at +0x04; Team keeps its name."
+  },
+  {
+    "old_path": "game/GameEngine/Source/GameClient/InGameUI.cpp",
+    "new_path": "game/GameEngine/Source/GameClient/InGameUI.cpp",
+    "old_name": "str",
+    "new_name": "BFME_INIT_FONT",
+    "before_sha256": "913d6bff97e8ce4d31b63c677700366ff20dad2268db5ba79ff333a5c775e17f",
+    "after_sha256": "9367f16170c96b0477f1634ca026c8a3319386b7568d122eeca7c9c9f19990b1",
+    "evidence": "targets/game/reverse/attempt_support/20261214-00440b40-ingameui-init-landing.md",
+    "reason": "False pair: the InGameUI::init body replaces the Zero Hour font.name.str()[0] tests with the TU-local BFME_INIT_FONT macro (inline isNotEmpty plus StringBase<char>::set) to match retail; StringBase::str is not renamed and stays in use."
+  },
+  {
+    "old_path": "game/GameEngine/Source/GameClient/InGameUICreateReplayControlThunk.cpp",
+    "new_path": "game/GameEngine/Source/GameClient/InGameUI.cpp",
+    "old_name": "InGameUI",
+    "new_name": "BfmeDeletableSuperweaponInfo",
+    "before_sha256": "fcb23dd641868f8544f177854ddd1e7588fa929534dac19f35041d3293289226",
+    "after_sha256": "9367f16170c96b0477f1634ca026c8a3319386b7568d122eeca7c9c9f19990b1",
+    "evidence": "targets/game/reverse/attempt_support/20261214-00440b40-ingameui-init-landing.md",
+    "reason": "False pair: BfmeDeletableSuperweaponInfo already exists in InGameUI.cpp at HEAD; the checker aligned it against the InGameUI view leaving the retired lift InGameUICreateReplayControlThunk.cpp. InGameUI keeps its name."
+  },
+  {
+    "old_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+    "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+    "old_name": "TheGameLogic",
+    "new_name": "BFME_CONTEXT_GAME_LOGIC",
+    "before_sha256": "df30de0e4f6db5441d9494b32ad5afd947ee36967000b6020b8a8793db1bad22",
+    "after_sha256": "bd0c2587873fcea824cfd6c1145c183ef92e353279d942fe7a8eca7615823f58",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0049f8b0-0049fc90-controlbar-static-cache.md",
+    "reason": "False pair: the setters read GameLogic through the existing view macro BFME_CONTEXT_GAME_LOGIC ((BfmeContextSwitchGameLogicView *)TheGameLogic); TheGameLogic is not renamed and stays in use."
+  },
+  {
+    "old_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarSetControlBarSchemeByPlayerThunk.cpp",
+    "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+    "old_name": "Player",
+    "new_name": "BfmeSourceCB",
+    "before_sha256": "09cbb8e171c2c370f1c27a335d6991925a10b460b2187280cb7adf955adebf69",
+    "after_sha256": "bd0c2587873fcea824cfd6c1145c183ef92e353279d942fe7a8eca7615823f58",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0049f8b0-0049fc90-controlbar-static-cache.md",
+    "reason": "False pair: BfmeSourceCB already exists in ControlBar.cpp at HEAD (4 uses); the checker aligned it against the Player token of the deleted lift ControlBarSetControlBarSchemeByPlayerThunk.cpp. Player is not renamed."
+  },
+  {
+    "old_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarSetControlBarSchemeByPlayerThunk.cpp",
+    "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+    "old_name": "setControlBarSchemeByPlayer",
+    "new_name": "bfmeTake",
+    "before_sha256": "09cbb8e171c2c370f1c27a335d6991925a10b460b2187280cb7adf955adebf69",
+    "after_sha256": "bd0c2587873fcea824cfd6c1145c183ef92e353279d942fe7a8eca7615823f58",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0049f8b0-0049fc90-controlbar-static-cache.md",
+    "reason": "False pair: bfmeTake already exists in ControlBar.cpp at HEAD (2 uses); the checker aligned it against the deleted lift. setControlBarSchemeByPlayer is not renamed: it is the landed row name."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x0049fc90.cpp",
+    "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+    "old_name": "TheGameLogic",
+    "new_name": "BFME_CONTEXT_GAME_LOGIC",
+    "before_sha256": "db7456eeaaf90928a92efbbbe68b1c6adc150b41ced5f7df5c3ca1131eaf3bdb",
+    "after_sha256": "bd0c2587873fcea824cfd6c1145c183ef92e353279d942fe7a8eca7615823f58",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0049f8b0-0049fc90-controlbar-static-cache.md",
+    "reason": "False pair: the setters read GameLogic through the existing view macro BFME_CONTEXT_GAME_LOGIC ((BfmeContextSwitchGameLogicView *)TheGameLogic); TheGameLogic is not renamed and stays in use."
+  }
 ]
