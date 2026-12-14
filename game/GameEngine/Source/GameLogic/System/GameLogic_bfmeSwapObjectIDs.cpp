@@ -3,7 +3,6 @@
 // The BFME object lookup is a STLport hash_map at GameLogic+0xB0.  This
 // two-object helper removes both old keys, exchanges the Object IDs, then
 // restores the two map entries.
-#define _STLP_USE_NEWALLOC 1
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 
