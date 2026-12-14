@@ -17,7 +17,10 @@ __forceinline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &p) {
 }
 __forceinline Coord3D &Coord3D::operator=(const Coord3D &p) { Coord3DBase *base=this; *base=p; return *this; }
 inline Coord3D::Coord3D(const Coord3D &p) {x=p.x; y=p.y; z=p.z;}
-inline Coord3D &Coord3D::Sub2D(const Coord3DBase &p) {x-=p.x; y-=p.y; return *this;}
+// Retail inlines Coord3D::Sub2D here; the 0x007E5E10 COMDAT is owned by
+// AIAttackMeleeApproachState_computePath.cpp, so this unit uses a TU-local
+// copy (no external symbol) instead of defining that member again.
+static inline Coord3D &localSub2D(Coord3D &d, const Coord3DBase &p) {d.x-=p.x; d.y-=p.y; return d;}
 typedef unsigned char Byte;
 template<int N> struct Slots : Slots<N-1> { virtual void unused(char(*)[N])=0; };
 template<> struct Slots<0> {};
@@ -156,7 +159,7 @@ StateReturnType AIAttackMeleeApproachState::onEnter() {
     if (!source->crushPolicy(victim,TEST_CRUSH_OR_SQUISH)) {
         const TAiData *data=TheAI->getAiData();
         Coord3D delta(*source->getPosition());
-        delta.Sub2D(previous54);
+        localSub2D(delta,previous54);
         delta.z=0.0f;
         if (delta.length()<data->m_float94+data->m_float90) return STATE_SUCCESS;
     }
@@ -167,7 +170,7 @@ StateReturnType AIAttackMeleeApproachState::onEnter() {
         const Coord3D *pos=source->getPosition();
         Coord3D raw; raw.y=pos->y; raw.x=pos->x;
         const TAiData *data=TheAI->getAiData();
-        Coord3D delta; delta.z=0.0f; delta.x=raw.x; delta.y=raw.y; delta.Sub2D(previous54);
+        Coord3D delta; delta.z=0.0f; delta.x=raw.x; delta.y=raw.y; localSub2D(delta,previous54);
         if (delta.length()<data->m_float94+data->m_float90) return STATE_SUCCESS;
     }
     if (Glo012F0239 && TheCRCParameterCheck) bfmeRetailCritterDesyncLog(TheCRCParameterCheck,"CritterDesync: ComputePath19");
