@@ -134601,7 +134601,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?winGetDisabledColor@GameWindow@@QAEHH@Z,,0x0059E4A0,14,game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Gadget/W3DHorizontalSlider.cpp,matched,
 ?winGetDisabledTextBorderColor@GameWindow@@QAEHXZ,,0x00478730,7,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,identity-correction=reverse/identity_evidence/00478700.md;BFME m_instData text colour via BFME_WIN_AT 0x198; run order and TextEntry draw call profile
 ?winGetDisabledTextColor@GameWindow@@QAEHXZ,,0x00478720,7,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,identity-correction=reverse/identity_evidence/00478700.md;BFME m_instData text colour via BFME_WIN_AT 0x194; run order and TextEntry draw call profile
-?winGetDrawFunc@GameWindow@@QAEP6AXPAV1@PAVWinInstanceData@@@ZXZ,,0x00661BD0,7,game/GameEngine/Source/GameLogic/AI/AIStates.cpp,matched,gen-alias;object-symbol=?getNextMoodCheckTime@AIUpdateInterface@@QBEIXZ;C++ alias
 ?winGetEnabledBorderColor@GameWindow@@QAEHH@Z,,0x0047A260,14,game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Gadget/W3DHorizontalSlider.cpp,matched,
 ?winGetEnabledColor@GameWindow@@QAEHH@Z,,0x00484260,14,game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Gadget/W3DHorizontalSlider.cpp,matched,
 ?winGetEnabledTextBorderColor@GameWindow@@QAEHXZ,,0x00478710,7,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,BFME m_enabledText.borderColor@0x190; ICF twin getContain
@@ -173471,3 +173470,4 @@ uw_00c13350,,0x00C13350,8,game/GameEngine/Source/GameLogic/Object/Update/AIUpdat
 uw_00c2bb20,,0x00C2BB20,11,game/GameEngine/Source/GameNetwork/GameSpy/BuddyMessageDestructorThunk.cpp,matched,gen-funclet;parent=??1BuddyMessage@@QAE@XZ;object-symbol=$L1944;model=claude-sonnet-5-5;host=ymo-workstation
 uw_00c2bb2b,,0x00C2BB2B,11,game/GameEngine/Source/GameNetwork/GameSpy/BuddyMessageDestructorThunk.cpp,matched,gen-funclet;parent=??1BuddyMessage@@QAE@XZ;object-symbol=$L1945;model=claude-sonnet-5-5;host=ymo-workstation
 ?RTSFlagsToOSFlags@@YAXIIAAI@Z,,0x006BAFD0,78,game/GameEngine/Source/Common/OSDisplayWarningBox_Thunk.cpp,matched,static helper emitted by its OSDisplayWarningBox owner; rehomed from the duplicate Win32OSDisplay.cpp;model=claude-sonnet-5-5;host=ymo-workstation
+?winGetDrawFunc@GameWindow@@QAEP6AXPAV1@PAVWinInstanceData@@@ZXZ,,0x00661BD0,7,game/GameEngine/Source/GameClient/GUI/GameWindowWinGetDrawFunc.cpp,matched,model=claude-sonnet-5-5;host=ymo-workstation
