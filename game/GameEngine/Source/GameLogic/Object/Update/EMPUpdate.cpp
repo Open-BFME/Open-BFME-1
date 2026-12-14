@@ -37,6 +37,13 @@
 // unit emits that COMDAT copy; rename it so only retail's 0x000E59A0 (BFME reads
 // 0x204) is ?getAI@Object@@QAEPAVAIUpdateInterface@@XZ. Inlined calls are unchanged.
 #define getAI getAI_ZHLayout
+// Retail calls SimpleObjectIterator::firstWithNumeric through its single out-of-line
+// body (0x001DE040, emitted by SimpleObjectIterator.cpp). ZH's header defines it inline,
+// which would emit a non-retail COMDAT here (reset/nextWithNumeric as calls), so declare
+// it out of line for this unit: the macros rename the inline body and splice in a plain
+// declaration (__identifier keeps the name from being renamed too). @ai-generated
+#define firstWithNumeric(x) firstWithNumeric_ZHInline(x)
+#define m_curClump m_curClump; public: Object *__identifier("firstWithNumeric")(Real *num); private: struct FirstWithNumericSplice
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/Thing.h"
@@ -55,6 +62,8 @@
 #include "GameClient/Drawable.h"
 #include "Common/KindOf.h"
 #include "GameClient/ParticleSys.h"
+#undef firstWithNumeric
+#undef m_curClump
 
 
 
