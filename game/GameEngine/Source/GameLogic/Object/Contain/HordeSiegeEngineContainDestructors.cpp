@@ -24,7 +24,9 @@
 //
 // The members are read off the destructor's own call sites:
 //
-//   0x0EC  _STL::list<int>                         thunk 0x0000E68D -> 0x000CEBD0
+//   0x0EC  _STL::list<Object*>                     thunk 0x0000E68D -> 0x000CEBD0
+//          (retail 0xCEBD0 is ??1?$_List_base@PAVObject@@..., identity-corrected;
+//          same correction as SiegeEngineContainDestructors.cpp)
 //   0x0F8  _STL::map<int, 4-byte pod>              thunk 0x0001311A -> 0x00223550
 //   0x104  _STL::list<int>                         thunk 0x00013449 -> 0x000E5E70
 //
@@ -36,6 +38,8 @@
 
 #include <list>
 #include <map>
+
+class Object;
 
 // 0x00223550 tree_int_p4pod -- payload spelling from game/gen_small/tgrid_108.cpp
 struct Gen_t_00223550_p4pod { int a[1]; };
@@ -110,7 +114,7 @@ protected:
 
 private:
 	unsigned char m_unreconstructed_e4[8];								///< retail this+0x0E4
-	_STL::list<int> m_listA;											///< retail this+0x0EC
+	_STL::list<Object*> m_listA;										///< retail this+0x0EC
 	// _List_base<int> is one pointer, so the destructor's `lea ecx,[esi+0xF8]`
 	// puts eight unmodelled bytes between the list and the map. They are never
 	// touched here -- whatever lives there is trivially destructible.
