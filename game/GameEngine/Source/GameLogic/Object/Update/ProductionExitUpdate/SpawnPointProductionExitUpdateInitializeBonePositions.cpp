@@ -38,7 +38,17 @@ public:
 	float W;
 };
 
+// Retail's Matrix3D default constructor is the 3-byte body in Thing.cpp. Matrix3D
+// stays a data-less view here so this unit emits no ??0Matrix3D COMDAT of its
+// own; the three-row storage lives in BoneRows, which the retail stack array
+// constructs through the Vector4 row constructor.
 class Matrix3D
+{
+public:
+	float Get_Z_Rotation(void) const;
+};
+
+class BoneRows : public Matrix3D
 {
 public:
 	void Make_Identity(void)
@@ -50,7 +60,6 @@ public:
 
 	float Get_X_Translation(void) const { return Row[0].W; }
 	float Get_Y_Translation(void) const { return Row[1].W; }
-	float Get_Z_Rotation(void) const;
 
 	Vector4 Row[3];
 };
@@ -103,6 +112,7 @@ private:
 	float m_worldAngleSpawnPoints[MAX_SPAWN_POINTS];
 };
 
+// @ai-edited: local row-storage type keeps this unit from emitting ??0Matrix3D.
 void SpawnPointInitializeBonePositionsShim::init()
 {
 	Object *me = m_object;
@@ -111,7 +121,7 @@ void SpawnPointInitializeBonePositionsShim::init()
 	if (myDrawable == 0)
 		return;
 
-	Matrix3D boneTransforms[MAX_SPAWN_POINTS];
+	BoneRows boneTransforms[MAX_SPAWN_POINTS];
 	for (int matrixIndex = 0; matrixIndex < MAX_SPAWN_POINTS; matrixIndex++)
 		boneTransforms[matrixIndex].Make_Identity();
 
@@ -120,7 +130,7 @@ void SpawnPointInitializeBonePositionsShim::init()
 
 	for (matrixIndex = 0; matrixIndex < m_spawnPointCount; matrixIndex++)
 	{
-		Matrix3D *currentTransform = &(boneTransforms[matrixIndex]);
+		BoneRows *currentTransform = &(boneTransforms[matrixIndex]);
 		me->convertBonePosToWorldPos(0, currentTransform, 0, currentTransform);
 
 		m_worldCoordSpawnPoints[matrixIndex].x = currentTransform->Get_X_Translation();
