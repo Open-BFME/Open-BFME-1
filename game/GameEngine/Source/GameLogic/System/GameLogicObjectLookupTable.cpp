@@ -21,7 +21,6 @@
 // the incoming argument's own stack slot -- `obj` is dead by then, so MSVC
 // reuses the four bytes rather than growing the frame.  Neither body has a
 // frame of its own because of it.
-#define _STLP_USE_NEWALLOC 1
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 
