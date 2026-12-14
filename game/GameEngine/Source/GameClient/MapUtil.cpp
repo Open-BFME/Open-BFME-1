@@ -108,6 +108,29 @@ public:
 #include "GameNetwork/GameInfo.h"
 #include "GameNetwork/NetworkDefs.h"
 
+// Retail's MapMetaData::operator= (0x000C1050) is the body MapMetaData_assign.cpp
+// reproduces.  The Zero Hour header declares none, so `a = b` in this unit would
+// emit a second, non-retail COMDAT copy of it (link queue #106); assign the
+// members one by one instead, which keeps the member-assignment instantiations
+// this unit's rows own.
+// @ai-generated
+static __forceinline void assignMapMetaData(MapMetaData &dst, const MapMetaData &src)
+{
+	dst.m_displayName = src.m_displayName;
+	dst.m_nameLookupTag = src.m_nameLookupTag;
+	dst.m_extent = src.m_extent;
+	dst.m_numPlayers = src.m_numPlayers;
+	dst.m_isMultiplayer = src.m_isMultiplayer;
+	dst.m_isOfficial = src.m_isOfficial;
+	dst.m_filesize = src.m_filesize;
+	dst.m_CRC = src.m_CRC;
+	dst.m_timestamp = src.m_timestamp;
+	dst.m_waypoints = src.m_waypoints;
+	dst.m_supplyPositions = src.m_supplyPositions;
+	dst.m_techPositions = src.m_techPositions;
+	dst.m_fileName = src.m_fileName;
+}
+
 #ifdef _INTERNAL
 // for occasional debugging...
 //#pragma optimize("", off)
@@ -443,7 +466,7 @@ Bool MapCache::addMap( AsciiString dirName, AsciiString fname, FileInfo *fileInf
 	if (it != end())
 	{
 		// Found the map in our cache.  Check to see if it has changed.
-		md = it->second;
+		assignMapMetaData(md, it->second);
 
 		if ((md.m_filesize == filesize) &&
 				(md.m_CRC != 0))
@@ -540,7 +563,7 @@ Bool MapCache::addMap( AsciiString dirName, AsciiString fname, FileInfo *fileInf
 
 	getExtent(&(md.m_extent));
 
-	(*this)[lowerFname] = md;
+	assignMapMetaData((*this)[lowerFname], md);
 
 	DEBUG_LOG(("  filesize = %d bytes\n", md.m_filesize));
 	DEBUG_LOG(("  displayName = %ls\n", md.m_displayName.str()));
