@@ -973,6 +973,7 @@ address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewRva00743
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Water/WaterRenderObjUpdate.cpp	g_Rva00EEF418	3
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMapRva0074ACB0Load.cpp	g_Va012A7A48	2
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMapRva0074ACB0Load.cpp	g_Va012ED5E0	2
+address_global	game/Libraries/Source/Apt/AptOpcodeTable.cpp	g_Va012D5A68	1	allow=56377889af7751570ac577439740fa67cf05a28c
 address_global	game/Libraries/Source/Benchmark/nbench1.c	g_Rva0107301CEmptyString	9
 address_global	game/Libraries/Source/DirtySock/ProtoSSLParseCertificate.c	g_Rva0112C9C8	4
 address_global	game/Libraries/Source/DirtySock/ProtoSSLParseCertificate.c	g_Rva0112CB48	3
