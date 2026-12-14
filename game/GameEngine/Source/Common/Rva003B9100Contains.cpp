@@ -19,24 +19,28 @@ struct BfmeStringData
 class AsciiString
 {
 public:
-	Int compare(const AsciiString &that) const
-	{
-		Int thatLen = that.m_data ? that.m_data->m_len : 0;
-		const char *thatData = that.m_data ? (const char *)(that.m_data + 1) : "";
-		Int thisLen = m_data ? m_data->m_len : 0;
-		const char *thisData = m_data ? (const char *)(m_data + 1) : "";
-		Int n = thisLen < thatLen ? thisLen : thatLen;
-		Int c = memcmp(thisData, thatData, n);
-		if (c != 0)
-			return c;
-		return thisLen - thatLen;
-	}
 	BfmeStringData *m_data;
 };
 
+// Free function, not a member, so no ?compare@AsciiString COMDAT is emitted
+// (retail inlines the compare here; its out-of-line body is the ILT thunk).
+// @ai-edited
+static int bfmeCompareInline(const AsciiString &self, const AsciiString &that)
+{
+	Int thatLen = that.m_data ? that.m_data->m_len : 0;
+	const char *thatData = that.m_data ? (const char *)(that.m_data + 1) : "";
+	Int thisLen = self.m_data ? self.m_data->m_len : 0;
+	const char *thisData = self.m_data ? (const char *)(self.m_data + 1) : "";
+	Int n = thisLen < thatLen ? thisLen : thatLen;
+	Int c = memcmp(thisData, thatData, n);
+	if (c != 0)
+		return c;
+	return thisLen - thatLen;
+}
+
 static bool operator==(const AsciiString &a, const AsciiString &b)
 {
-	return a.compare(b) == 0;
+	return bfmeCompareInline(a, b) == 0;
 }
 
 class Rva003B9100

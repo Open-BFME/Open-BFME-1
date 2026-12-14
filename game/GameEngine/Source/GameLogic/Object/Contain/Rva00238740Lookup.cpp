@@ -35,26 +35,30 @@ private:
 class AsciiString
 {
 public:
-	Int compare(const AsciiString &other) const
-	{
-		Int otherLength = other.m_data ? other.m_data->m_length : 0;
-		const char *otherText = other.m_data ? other.m_data->m_text : "";
-		Int thisLength = m_data ? m_data->m_length : 0;
-		const char *thisText = m_data ? m_data->m_text : "";
-		Int count = thisLength < otherLength ? thisLength : otherLength;
-		Int result = memcmp(thisText, otherText, count);
-		if (result != 0)
-			return result;
-		return thisLength - otherLength;
-	}
 
 	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 	RetailStringData *m_data;
 };
 
+// Free function, not a member, so no ?compare@AsciiString COMDAT is emitted
+// (retail inlines the compare here; its out-of-line body is the ILT thunk).
+// @ai-edited
+static int bfmeCompareInline(const AsciiString &self, const AsciiString &other)
+{
+	Int otherLength = other.m_data ? other.m_data->m_length : 0;
+	const char *otherText = other.m_data ? other.m_data->m_text : "";
+	Int thisLength = self.m_data ? self.m_data->m_length : 0;
+	const char *thisText = self.m_data ? self.m_data->m_text : "";
+	Int count = thisLength < otherLength ? thisLength : otherLength;
+	Int result = memcmp(thisText, otherText, count);
+	if (result != 0)
+		return result;
+	return thisLength - otherLength;
+}
+
 static bool operator==(const AsciiString &left, const AsciiString &right)
 {
-	return left.compare(right) == 0;
+	return bfmeCompareInline(left, right) == 0;
 }
 
 struct Rva00238740Entry
