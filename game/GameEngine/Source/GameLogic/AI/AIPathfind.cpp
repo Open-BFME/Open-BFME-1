@@ -251,21 +251,10 @@ const Coord3D *PathNode::computeDirectionVector( void )
 
 
 //-----------------------------------------------------------------------------------
-// ??0Path@@QAE@XZ present-unmatched
-Path::Path():
-m_path(NULL),
-m_pathTail(NULL),
-m_isOptimized(FALSE), 
-m_blockedByAlly(FALSE),
-m_cpopRecentStart(NULL),
-m_cpopCountdown(MAX_CPOP),
-m_cpopValid(FALSE)
-{
-	m_cpopIn.zero();
-	m_cpopOut.distAlongPath=0;
-	m_cpopOut.layer = LAYER_GROUND;
-	m_cpopOut.posOnPath.zero();
-}
+// Path::Path (??0Path@@QAE@XZ) is retail's ILT 0x000335B4 -> body 0x003FD790
+// (matched as ??0Path@@QAE@XZ in R3ScalarFieldConstructors3.cpp). A
+// non-retail definition here made the link keep it over retail's, so none is
+// emitted; callers bind the pinned ILT.
 
 // Path::~Path (retail 0x003FEB80) is matched in PathDestructor.cpp.
 

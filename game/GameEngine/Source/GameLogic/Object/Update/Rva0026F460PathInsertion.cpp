@@ -2,10 +2,10 @@
 // stlport
 #include "GameLogic/TerrainLogic.h"
 
-class Rva003FD790
+class Path
 {
 public:
-    Rva003FD790();
+    Path();
     int m_00, m_04, m_08;
     char m_0C, m_0D;
     int m_10, m_14, m_18, m_1C, m_20;
@@ -164,7 +164,7 @@ public:
     int m_unknown04;
     Object *m_object;
     char m_beforePath[0x134];
-    Rva003FD790 *m_path;
+    Path *m_path;
 };
 
 // ?method@Rva0026F460@@QAEXPBUCoord3D@@H@Z
@@ -173,7 +173,7 @@ void Rva0026F460::method(const Coord3D *position, int cost)
     slot1DC(position);
     if (!m_path)
     {
-        m_path = new Rva003FD790;
+        m_path = new Path;
         Object *object = m_object;
         int layer = reinterpret_cast<Gen_001BEC20 *>(object)->bfmeScale();
         reinterpret_cast<PathAppendNodeILT *>(m_path)->appendNode(&reinterpret_cast<Object0026F460Fields *>(object)->m_position, static_cast<PathfindLayerEnum>(layer));

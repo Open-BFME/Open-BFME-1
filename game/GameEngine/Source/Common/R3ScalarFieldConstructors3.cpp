@@ -100,15 +100,15 @@ Rva0023E250::Rva0023E250()
 	m_18 = 0;
 }
 
-class Rva003FD790
+class Path
 {
 public:
-	Rva003FD790();
+	Path();
 	int m_00, m_04, m_08;
 	char m_0C, m_0D;
 	int m_10, m_14, m_18, m_1C, m_20;
 };
-Rva003FD790::Rva003FD790()
+Path::Path()
 {
 	m_00 = 0;
 	m_04 = 0;
