@@ -2617,6 +2617,17 @@ EXTERNAL symbol, so `data_rows.py` reports "not defined once").
 Callers elsewhere that reached the body through a retired `?d_` symbol must
 call it by name in the same commit, or the pre-commit dependency check fails.
 
+
+Inlined copies (2026-12-14): ControlBar::switchToContext (0x0049E780) is inlined into
+setControlBarSchemeByPlayer (0x0049F8B0) and ...Template (0x0049FC90). Every inlined copy put the
+selection-cache store after the chat-global load test, where retail puts it before. Two changes
+were both needed: make the cache (0x012F340C) `static` (all 10 retail references are in this TU)
+and write the store first, in natural order (`cache = current; current = draw; if (chat == 0 && ...)`).
+With internal linkage VC7.1 sinks that early store below the chat load whenever the old pointer and
+chat are in different registers; with an extern datum it never moves. The setters went from 61 and 6
+diffs to EXACT. A struct-wrapped state or splitting the store across if/else arms only imitated it
+out of line. Source: game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp (commit 27e61b297).
+
 ## A visible out-of-line constructor lets VC7.1 reuse an argument temporary's slot (2026-10-21)
 
 Symptom: frame 12+ bytes bigger than retail, everything else structurally equal,
