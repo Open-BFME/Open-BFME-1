@@ -84,23 +84,27 @@ public:
 
 extern GameTextInterface *TheGameText;
 extern const bool TheSystemIsUnicode;
+// @ai-edited: written as Zero Hour's BitTest and enum names, which retail's scheduling follows.
+enum { OSDBT_OK_FLAG = 2, OSDBT_CANCEL_FLAG = 1, OSDOF_SYSTEMMODAL = 4, OSDOF_APPLICATIONMODAL = 8,
+    OSDOF_TASKMODAL = 0x10, OSDOF_EXCLAMATIONICON = 0x11, OSDOF_INFORMATIONICON = 0x12 };
+#define BitTest( x, i ) ( ( (x) & (i) ) != 0 )
 static void RTSFlagsToOSFlags( UnsignedInt buttonFlags, UnsignedInt otherFlags,
     UnsignedInt &outWindowsFlags )
 {
     outWindowsFlags = 0;
-    if ( buttonFlags & 2 )
+    if ( BitTest( buttonFlags, OSDBT_OK_FLAG ) )
         outWindowsFlags |= 1;
-    if ( buttonFlags & 1 )
+    if ( BitTest( otherFlags, OSDBT_CANCEL_FLAG ) )
         outWindowsFlags |= 0x1000;
-    if ( otherFlags & 4 )
+    if ( BitTest( otherFlags, OSDOF_SYSTEMMODAL ) )
         outWindowsFlags |= 0x2000;
-    if ( otherFlags & 8 )
+    if ( BitTest( otherFlags, OSDOF_APPLICATIONMODAL ) )
         outWindowsFlags |= 0x30;
-    if ( otherFlags & 0x10 )
+    if ( BitTest( otherFlags, OSDOF_TASKMODAL ) )
         outWindowsFlags |= 0x40;
-    if ( otherFlags & 0x11 )
+    if ( BitTest( otherFlags, OSDOF_EXCLAMATIONICON ) )
         outWindowsFlags |= 0x10;
-    if ( otherFlags & 0x12 )
+    if ( BitTest( otherFlags, OSDOF_INFORMATIONICON ) )
         outWindowsFlags |= 0x10;
 }
 // Retail 0x012ED238 is ?ApplicationHWnd@@3PAXA (data_rows.csv,
