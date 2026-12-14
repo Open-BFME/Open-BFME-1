@@ -118,6 +118,9 @@ public:
 // Nothing defines this name; its pin is the five-byte ILT ?j_0000af38@@YAXXZ
 // (game/gen_small/thunks_004.cpp, matched gen-thunk, target 0x00baf200), so bind it there.
 #pragma comment(linker, "/alternatename:??0Rva007B12F0Base@@QAE@XZ=?j_0000af38@@YAXXZ")
+// The unwind funclet's base destructor call goes through ILT 0x0003F562
+// (?j_0003f562@@YAXXZ, matched gen-thunk, target 0x00baf2b0); bind to it too.
+#pragma comment(linker, "/alternatename:??1Rva007B12F0Base@@QAE@XZ=?j_0003f562@@YAXXZ")
 
 struct BfmeShadowBufferEntry
 {

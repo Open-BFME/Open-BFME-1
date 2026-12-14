@@ -3720,6 +3720,7 @@ name,address,notes
 ??0Rva0078FA30Base@@QAE@H@Z,0x00048F09,retail ILT constructor call decoded from the exact 0x0078FA30 factory body
 ??0Rva007A12C0CachedVolume@@QAE@PAX0@Z,0x0002687D,address-derived cached-volume constructor ILT forwarding to assigned body 0x007A0DF0
 ??0Rva007B12F0Base@@QAE@XZ,0x0000AF38,Open-BFME5 fresh thiscall ctor at ILT of derived ctor 0x007B12F0
+??1Rva007B12F0Base@@QAE@XZ,0x0003F562,thiscall base dtor at ILT 0x0003F562 (target 0x007AF2B0) named by the unwind funclet of the 0x007C2F20 ctor
 ??0Rva007E86B0Base@@QAE@XZ,0x007E86B0,neutral direct-body constructor used as the base of the entry built by 0x00808CB0; complete 16B body installs vtable 0x01129358 and zeroes the observed dword +4; target immediately installs its derived table; campaign=luna36h-20260907;lane=netpacket_next;model=gpt-5.6-sol-ultra
 ??0Rva007E8810Message@@QAE@XZ,0x007E8810,FESL message ctor used by 0x007FA170 nonblock timeout
 ??0Rva007F01F0@@QAE@HH@Z,0x007F01F0,address-derived two-argument slot initializer witnessed at 0x00C6C8E0
