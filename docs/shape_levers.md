@@ -5365,3 +5365,17 @@ with nothing branching past it is a one-byte body followed by the next
 function, and is not landable.
 
 Source: `targets/worldbuilder/reverse/attempt_support/20261211-laneD-wave10r4-engine-families.md`.
+
+## Calling a StringBase member through AsciiString's inline forwarder costs a register turn (2026-12-14)
+
+Mismatch: `Parameter::ReadParameter` (0x00357FC0, 748 B, `/DNDEBUG /MD /EHsc`). The bank
+was 6 bytes off at +0x26C and +0x2C5: a scratch-register rotation one step behind retail
+in the KindOf name loop.
+
+Fix: call the base member directly, `m_string.StringBase<char>::compareNoCase(name)`,
+instead of the `AsciiString::compareNoCase` inline forwarder from `ascii_string.h`. The
+forwarder emits no instruction of its own, but it still moves VC7.1's EAX/ECX/EDX rotation
+by one turn. Changing only the loop's first compare is already EXACT. Dead `(void)str()`
+calls, which the compiler removes before register allocation, change nothing.
+
+Source: game/GameEngine/Source/GameLogic/ScriptEngine/ParameterReadParameterThunk.cpp.
