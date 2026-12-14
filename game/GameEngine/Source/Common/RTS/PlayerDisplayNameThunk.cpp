@@ -22,7 +22,7 @@ inline UnicodeString::UnicodeString(const UnicodeString &stringSrc)
 class Player
 {
 public:
-	UnicodeString getPlayerDisplayName();
+	inline UnicodeString getPlayerDisplayName();
 
 private:
 	void *m_leading[2];
@@ -30,7 +30,13 @@ private:
 };
 
 // ?getPlayerDisplayName@Player@@QAE?AVUnicodeString@@XZ
-UnicodeString Player::getPlayerDisplayName()
+// Retail's body is a COMDAT (an inline member in Player.h): every consumer TU
+// emits its own copy, so a strong definition here collides with them at link.
+// @ai-edited
+inline UnicodeString Player::getPlayerDisplayName()
 {
 	return m_playerDisplayName;
 }
+
+// Force the COMDAT out; nothing in this TU calls it.
+UnicodeString (Player::*_bfme_force_getPlayerDisplayName)() = &Player::getPlayerDisplayName;
