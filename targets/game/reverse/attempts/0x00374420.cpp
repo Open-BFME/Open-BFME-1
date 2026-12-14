@@ -1,4 +1,8 @@
 // ?rva00374420Update@Gen_00374420@@QAEXPAVRva003720F0Context@@0@Z
+// partial score=0.8912 date=2026-12-14
+// ?rva00374420Update@Gen_00374420@@QAEXPAVRva003720F0Context@@0@Z
+// partial score=0.89 model=claude-sonnet-5-5 (386B = retail, 42 non-reloc diffs, register rotation only)
+// ?rva00374420Update@Gen_00374420@@QAEXPAVRva003720F0Context@@0@Z
 // partial score=0.256858 date=2026-09-28
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
@@ -100,19 +104,26 @@ public:
 typedef _STL::hash_map<ObjectID, Object *, _STL::hash<ObjectID>,
 	_STL::equal_to<ObjectID> > ObjectPtrHash;
 
+struct HNode { HNode *next; ObjectID key; Object *value; };
 class GameLogic
 {
 public:
-	__forceinline Object *findObjectByID(ObjectID id) {
- if(!id) return 0;
- ObjectPtrHash::iterator it=m_objHash.find(id);
- if(it==m_objHash.end()) return 0;
- return it->second;
- }
-
-	char m_slice_pad[0xB0];
-	ObjectPtrHash m_objHash;	// bucket vector at this+0xB4
+	char m_slice_pad[0xB4];
+	HNode **m_begin;
+	HNode **m_end;
 };
+static inline GameLogic *gl() { return *(GameLogic * volatile *)&TheBfmeGameLogic; }
+struct HIt { HNode *n; HNode *cur; };
+static inline Object *findObj(ObjectID id) {
+	if (!id) return 0;
+	GameLogic *g = gl();
+	unsigned n = g->m_end - g->m_begin;
+	HNode *first;
+	for (first = gl()->m_begin[(unsigned)id % n]; first && first->key != id; first = first->next) {}
+	HIt it; it.n = first;
+	if (it.n == 0) return 0;
+	return it.n->value;
+}
 
 class Gen_00374420
 {
@@ -152,7 +163,7 @@ void Gen_00374420::rva00374420Update(Rva003720F0Context *previous,
  {
 	for (unsigned i = 0; i < objects.size(); ++i)
 	{
-		Object *found=((GameLogic*)TheBfmeGameLogic)->findObjectByID(objects[i]);
+		Object *found=findObj(objects[i]);
         if(!found) continue;
 		((BfmeThingVKP *)found)->bfmeSetVKP((int)previous, (int)current);
 
