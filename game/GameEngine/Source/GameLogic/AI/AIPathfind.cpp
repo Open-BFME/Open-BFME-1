@@ -6367,34 +6367,10 @@ Bool Pathfinder::clientSafeQuickDoesPathExist( const LocomotorSet& locomotorSet,
 // ?clientSafeQuickDoesPathExistForUI@Pathfinder@@QAE_NABVLocomotorSet@@PBUCoord3D@@1@Z
 // Body in AIPathfind_clientSafeQuickDoesPathExistForUI.asm (exact 375B retail).
 
-/**
- * Does any path exist from 'from' to 'to' given the locomotor set
- * This is the careful check, looks at whether the terrain, buindings and units are possible or
- * impossible to path over.  Takes other units into account.
- * False means it is impossible to path.
- * True means it is possible to path.
- */
-// ?slowDoesPathExist@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z present-unmatched
-Bool Pathfinder::slowDoesPathExist( Object *obj, 
-																const Coord3D *from, 
-																const Coord3D *to,
-																ObjectID ignoreObject)
-{
-	AIUpdateInterface *ai = obj->getAI();
-	if (ai==NULL) {
-		return false;
-	}
-	const LocomotorSet &locoSet = ai->getLocomotorSet();
-	m_ignoreObstacleID = ignoreObject;
-	Path *path = findPath(obj, locoSet, from, to);
-	m_ignoreObstacleID = INVALID_ID;
-	Bool found = (path!=NULL);
-	if (path) {
-		path->deleteInstance();
-		path = NULL;
-	}
-	return found;
-}
+// Pathfinder::slowDoesPathExist is not defined here: retail's body (0x003EDF90, ILT
+// 0x0004A327) is the pinned definition, and an unverified copy emitted from this unit
+// won the link ahead of it (link_queue #22). @ai-edited
+#pragma comment(linker, "/alternatename:?slowDoesPathExist@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z=?j_0004a327@@YAXXZ")
 
 // Retail Pathfinder::clip (0x003D5DE0) is implemented in pathfind_getcell.cpp.
 
