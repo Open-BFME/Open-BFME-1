@@ -3067,6 +3067,18 @@ struct BfmeWeaponFormattedText
 	int tag;
 };
 
+// Retail pushes ThrowInfo VA 0x011DFE5C before the _CxxThrowException import
+// thunk at 0x009F6D00. A `throw XferException(5, 0)` makes MSVC 7.1 reference a
+// fresh __TI1?AVXferException@@ COMDAT, which the DIR32 gate refuses because
+// data_rows.csv already owns the head of that VA as
+// ?g_guardTargetTypeThrowInfo@@3HA. The site therefore constructs the exception
+// in place into POD storage (no destructor registration, so the frame stays
+// retail-shaped) and calls the recorded throw helper, exactly as the landed
+// GameLogicDoXfer.cpp, BoneFXUpdateXfer.cpp, TeamInQueueXfer.cpp and
+// PlayerListXfer.cpp do.
+extern int g_guardTargetTypeThrowInfo;
+extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
+
 class XferException
 {
 public:
@@ -3188,7 +3200,9 @@ void Weapon::xfer( Xfer *xfer )
 		weapon->m_template = TheWeaponStore->findWeaponTemplate(tmplName);
 		if (weapon->m_template == NULL)
 		{
-			throw XferException(5, 0);
+			BfmeWeaponFormattedText error;
+			((XferException *)&error)->XferException::XferException(5, 0);
+			_CxxThrowException(&error, &g_guardTargetTypeThrowInfo);
 		}
 	}
 
