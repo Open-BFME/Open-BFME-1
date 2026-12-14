@@ -1,11 +1,12 @@
 // ?getPerUnitSound@Drawable@@QBEPBVAudioEventRTS@@ABVAsciiString@@@Z
 // cl: /O1
 // Drawable::getPerUnitSound(const AsciiString &) const, retail 0x00416FE0 (97 B, ret 4).
-// Identity: ILT pin 0x0003B548 (tools/ilt_oracle.py CONFIRMED) and the DozerAction,
-// VoiceCrush and VoiceSupply callers. Walks the per-unit sound providers at +0x158,
-// then asks the final override of the parent template; falls back to the shared
-// empty event (0x012F1318). /O1 settles retail's register choice (name in EBX,
-// this in EDI) and with no barrier the name loads first, as in retail.
+// Identity: ILT 0x0000FD44 (tools/ilt_oracle.py CONFIRMED); matched callers include
+// CommandXlatVoice and AIChargeTargetState::onEnter.
+// /O1 is unusual for game code (other Drawable units use the default flags) and is
+// why this body has its own file: only /O1 reproduces retail's registers (name in
+// EBX, this in EDI). Other game units built with /O1: BfmeConv778.cpp,
+// BfmeThreeHundredFiftySix.cpp.
 class AudioEventRTS;
 class AsciiString;
 
@@ -86,6 +87,8 @@ const AudioEventRTS *Drawable::getPerUnitSound(const AsciiString &name) const
 
 	const AudioEventRTS *sound;
 	if (m_parent == 0)
+		// Retail calls the lookup with a null this when there is no parent;
+		// the callee checks for it. Spelled out because the bytes need this form.
 		sound = ((BfmeOverridable *)0)->bfmeLookupPerUnitSound(name);
 	else
 		sound = resolveParent(m_parent)->bfmeLookupPerUnitSound(name);
