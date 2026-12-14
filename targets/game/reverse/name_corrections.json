@@ -22630,5 +22630,15 @@
     "after_sha256": "bd0c2587873fcea824cfd6c1145c183ef92e353279d942fe7a8eca7615823f58",
     "evidence": "targets/game/reverse/attempt_support/20261214-0049f8b0-0049fc90-controlbar-static-cache.md",
     "reason": "False pair: the setters read GameLogic through the existing view macro BFME_CONTEXT_GAME_LOGIC ((BfmeContextSwitchGameLogicView *)TheGameLogic); TheGameLogic is not renamed and stays in use."
+  },
+  {
+    "old_path": "game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterface_privateGuardPositionClipped.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterface_privateGuardPositionClipped.cpp",
+    "old_name": "privateGuardPosition",
+    "new_name": "rva00279230",
+    "before_sha256": "25ae22871b93a76b16f4f28875ab88f43200ca5469514ed021e0a8746ffba580",
+    "after_sha256": "e2e2de9975bd49ed78f1c3b699b6509678162d7dcc7668a02207c32d6d48f745",
+    "evidence": "targets/game/reverse/identity_evidence/00279230-guard-position-zh-clone.md",
+    "reason": "0x00279230 is a retained Zero Hour clone (guard target 0, terrain clipping) reached via a thunk; retail's privateGuardPosition virtual is the matched body at 0x00279450."
   }
 ]

@@ -103,10 +103,14 @@ extern TerrainLogic *TheTerrainLogic;
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h
 class AIUpdateInterface
 {
-protected:
-	virtual void privateGuardPosition(const Coord3D *position,
+public:
+	// Opaque name: this retained Zero Hour clone is not the retail virtual
+	// (privateGuardPosition lives at 0x00279450).
+	void rva00279230(const Coord3D *position,
 		GuardMode guardMode, CommandSourceType cmdSource);
 
+protected:
+	void *m_vptr;
 	unsigned char m_unmodelled_04[4];
 	Object *m_object;
 	unsigned char m_unmodelled_0C[0x30 - 0x0C];
@@ -118,7 +122,8 @@ protected:
 	Coord3D m_locationToGuard;
 };
 
-void AIUpdateInterface::privateGuardPosition(const Coord3D *position,
+/** @ai-edited */
+void AIUpdateInterface::rva00279230(const Coord3D *position,
 	GuardMode guardMode, CommandSourceType cmdSource)
 {
 	if (m_object->m_flags & 0x20)
