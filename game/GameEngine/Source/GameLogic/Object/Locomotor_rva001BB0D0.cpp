@@ -35,13 +35,14 @@ struct ModelConditionFlags {
 // ?set@ModelConditionFlags@@QAEXH@Z COMDAT ahead of the bitset copy.
 static inline void setModelConditionBit(ModelConditionFlags &flags, int i) { flags.bits[i>>5] |= (1u<<(i&31)); }
 #define BFME_HAVE_COORD3D
+// TU-local name (not Object::clearModelConditionState(int)): retail inlines it, so no COMDAT of the real name. @ai-edited
 #define BFME_HAVE_MODELCONDITIONFLAGS
 #define OBJECT_TU_MEMBERS \
  void notifyModelConditionChanged(); \
  void setModelConditionState(int bit) { \
   if (!m_modelConditionFlags.test(bit)) { setModelConditionBit(m_modelConditionFlags, bit); notifyModelConditionChanged(); } \
  } \
- void clearModelConditionState(int bit) { \
+ void clearModelConditionStateIfSet(int bit) { \
   if (m_modelConditionFlags.test(bit)) { m_modelConditionFlags.clear(bit); notifyModelConditionChanged(); } \
  }
 #include "object.h"
@@ -93,7 +94,7 @@ void Rva001BB0D0Mover::move(Object *obj,const Coord3D *goalPos,Real onPathDistTo
   obj->setModelConditionState(146);
   setFlag(7,true);
  } else {
-  obj->clearModelConditionState(146);
+  obj->clearModelConditionStateIfSet(146);
   setFlag(7,false);
  }
  if(getFlag(7)) desiredAngle=normalizeAngle(desiredAngle-3.1415927f);

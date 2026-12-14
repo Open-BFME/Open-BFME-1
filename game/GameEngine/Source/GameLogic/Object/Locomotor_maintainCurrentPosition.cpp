@@ -22,10 +22,11 @@ struct ModelConditionFlags
 #define BFME_HAVE_MODELCONDITIONFLAGS
 #define BFME_HAVE_COORD3D
 #define THING_TU_MEMBERS void rva00132200(const Matrix3D *matrix);
-// ?clearModelConditionState@Object@@QAEXH@Z absent-from-retail
+// Retail inlines the test/clear/notify at each call site and calls the ILT for none; a
+// TU-local name keeps this TU from emitting a non-retail ?clearModelConditionState@Object@@QAEXH@Z COMDAT. @ai-edited
 #define OBJECT_TU_MEMBERS \
 	void notifyModelConditionChanged(); \
-	void clearModelConditionState(int bit) { \
+	void clearModelConditionStateIfSet(int bit) { \
 		if (m_modelConditionFlags.test(bit)) { m_modelConditionFlags.clear(bit); notifyModelConditionChanged(); } \
 	}
 #include "object.h"
@@ -138,13 +139,13 @@ Bool Locomotor::locoUpdate_maintainCurrentPosition(Object *obj)
 
 	if (!obj->m_modelConditionFlags.test(60))
 	{
-		obj->clearModelConditionState(125);
-		obj->clearModelConditionState(126);
-		obj->clearModelConditionState(129);
-		obj->clearModelConditionState(130);
-		obj->clearModelConditionState(127);
-		obj->clearModelConditionState(128);
-		obj->clearModelConditionState(123);
+		obj->clearModelConditionStateIfSet(125);
+		obj->clearModelConditionStateIfSet(126);
+		obj->clearModelConditionStateIfSet(129);
+		obj->clearModelConditionStateIfSet(130);
+		obj->clearModelConditionStateIfSet(127);
+		obj->clearModelConditionStateIfSet(128);
+		obj->clearModelConditionStateIfSet(123);
 	}
 
 	unsigned braking = state->m_flags;
