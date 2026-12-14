@@ -9,6 +9,15 @@
 
 #include "../../../../Include/Common/ScalarTypes.h"
 
+// Retail's member-count call lands on the ILT thunk at 0x0000C176 (body
+// 0x004F88F0). The element type behind that thunk is unproven, so the list is
+// viewed through an address-named element of the observed 0x30-byte node
+// payload (same one-node list layout); the pin at 0xC176 names this view.
+struct Rva0000C176Element
+{
+	unsigned char m_bytes[0x30];
+};
+
 class HordeTransportContainResult
 {
 };
@@ -76,7 +85,7 @@ class HordeTransportContain
 {
 public:
 	unsigned char m_pad04[0x14];
-	_STL::list<int> m_memberList;
+	_STL::list<Rva0000C176Element> m_memberList;
 
 	HordeTransportContainModuleData *getModuleData(void) const
 	{
@@ -87,6 +96,7 @@ public:
 };
 
 // ?isValidContainerFor@HordeTransportContain@@UBE_NPBVObject@@_N@Z
+// @ai-edited
 Bool HordeTransportContain::isValidContainerFor(const Object *object,
 	Bool checkCapacity) const
 {

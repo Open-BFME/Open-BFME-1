@@ -88765,7 +88765,7 @@ name,address,notes
 ?shutdownCompleteLanGameOptionsMenu@@YAXPAVWindowLayout@@@Z,0x004CBA70,LanGameOptionsMenu.cpp file-static shutdownComplete; spelled per-TU because ~30 menu files each define one
 ?shutdownCompleteWOLLoginMenu@@YAXPAVWindowLayout@@@Z,0x004FFA40,per-TU static; retail ?shutdownComplete@@YAXPAVWindowLayout@@@Z in WOLLoginMenu.cpp renamed in source so one key means one body
 ?sibling@W3DSnowManager@@QAEXXZ,0x00027435,callee of W3DSnowManager::extraAfterFmod at 0x00725620
-?size@?$list@HV?$allocator@H@_STL@@@_STL@@QBEIXZ,0x0000C176,STLport list<int>::size thunk used by HordeTransportContain validity check
+?size@?$list@URva0000C176Element@@V?$allocator@URva0000C176Element@@@_STL@@@_STL@@QBEIXZ,0x0000C176,address-named list view for the ILT thunk retail HordeTransportContain::isValidContainerFor calls to the list size body; element type unproven (ilt_oracle contradicts list<int> and list<SubsystemLegendEntry>)
 ?size@?$list@PAVBaseHeightMapFloorElement@@V?$allocator@PAVBaseHeightMapFloorElement@@@_STL@@@_STL@@QBEIXZ,0x006F9140,0x006F9A90 stores the +0x20 list count into +0x24 via ILT 0x000360D4
 ?size@?$list@PAVCreditsLine@@V?$allocator@PAVCreditsLine@@@_STL@@@_STL@@QBEIXZ,0x0040CDA0,CreditsManager update call0x0040CF18 via ILT0x00033005 with receiver this+0x10 identifies displayed CreditLine list; target counts next links until sentinel; native STLport CreditsLine list size independently exact24B
 ?size@?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@QBEIXZ,0x0043FF80,selection-table00594D60 direct calls at +D7 +E6 +16E route through ILT00014C6D to0043FF80; UI slot63 returns sentinel list whose node+8 compares with virtual Object drawable result; native STLport list Drawable pointer size independently exact24B
