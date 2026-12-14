@@ -1329,6 +1329,11 @@ private:
 
 // Native C176A8 slot4 is GiantBirdGuardOuterState::onEnter; same guide
 // as named guard sibling, with native 8.0 minimum chase duration.
+// The area centre is read through retail's ILT 0x00007AD6 (j_00007ad6), not a
+// source-defined PolygonTrigger::getCenterPoint.
+// @ai-edited
+extern void j_00007ad6();
+typedef void (PolygonTrigger::*GetCenterPointCall)(Coord3D *) const;
 StateReturnType GiantBirdGuardOuterState::onEnter( void )
 {
 	if (getGuardMachine()->getGuardMode() == GUARDMODE_GUARD_WITHOUT_PURSUIT)
@@ -1364,7 +1369,15 @@ StateReturnType GiantBirdGuardOuterState::onEnter( void )
 		if (getGuardMachine()->hasBfmeAreaCenter())
 			pos = *getGuardMachine()->getBfmeAreaCenter();
 		else
-			area->getCenterPoint(&pos);
+		{
+			union
+			{
+				void *asVoid;
+				GetCenterPointCall asMember;
+			} getCenterPointCast;
+			getCenterPointCast.asVoid = (void *)j_00007ad6;
+			(area->*getCenterPointCast.asMember)(&pos);
+		}
 	}
 	m_exitConditions.m_center = pos;
 	m_exitConditions.m_radiusSqr = range * range;
