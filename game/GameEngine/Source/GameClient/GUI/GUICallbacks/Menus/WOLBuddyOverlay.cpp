@@ -135,7 +135,7 @@ enum { NOTIFICATION_EXPIRES = 3000 };
 void setUnignoreText( WindowLayout *layout, AsciiString nick, GPProfile id);
 void refreshIgnoreList( void );
 void showNotificationBox( AsciiString nick, UnicodeString message);
-void deleteNotificationBox( void );
+void bfmeGo1086B( void );
 Bool lastNotificationWasStatus = FALSE;
 Int numOnlineInNotification = 0;
 
@@ -294,7 +294,7 @@ void showNotificationBox( AsciiString nick, UnicodeString message)
 	GameWindow *win = TheWindowManager->winGetWindowFromId(NULL,buttonNotificationID);
 	if(!win)
 	{
-		deleteNotificationBox();
+		bfmeGo1086B();
 		return;
 	}
 
@@ -319,17 +319,8 @@ void showNotificationBox( AsciiString nick, UnicodeString message)
 
 }
 
-void deleteNotificationBox( void )
-{
-	lastNotificationWasStatus = FALSE;
-	numOnlineInNotification = 0;
-	if(noticeLayout)
-	{
-		noticeLayout->destroyWindows();
-		noticeLayout->deleteInstance();
-		noticeLayout = NULL;
-	}
-}
+// deleteNotificationBox: retail body is bfmeGo1086B (Rva004E9CF0OnlineShellTeardown.cpp),
+// reached through the pinned ILT 0x000271DD; no definition here.
 
 void PopulateOldBuddyMessages(void)
 {

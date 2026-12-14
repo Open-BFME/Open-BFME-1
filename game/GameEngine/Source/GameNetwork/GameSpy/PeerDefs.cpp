@@ -83,7 +83,7 @@ PeerRequest::~PeerRequest()
 
 GameSpyInfoInterface *TheGameSpyInfo = NULL;
 extern GameSpyStagingRoom *TheGameSpyGame = NULL;
-void deleteNotificationBox( void );
+void bfmeGo1086B( void );
 
 // AsciiComparator::operator(): retail body in PeerDefs_AsciiComparator.cpp.
 

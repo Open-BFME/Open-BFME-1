@@ -87,7 +87,7 @@ inline UnicodeString::UnicodeString( const UnicodeString &other )
 		*(const StringBase<wchar_t> *)&other);
 }
 
-void deleteNotificationBox( void );
+void bfmeGo1086B( void );
 void b_00042a50( void );
 // symbols.csv pins the b_ helper to 0x00042A50, where the rowed body is the
 // five-byte incremental-link thunk ?j_00042a50 (target 0x008C5490) that the
@@ -459,7 +459,7 @@ void GameSpyCloseAllOverlays( void )
 	}
 
 	// if we're shutting down the rest, chances are we don't want this popping up.
-	deleteNotificationBox();
+	bfmeGo1086B();
 }
 
 void GameSpyUpdateOverlays( void )

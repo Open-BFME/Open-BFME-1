@@ -130,7 +130,7 @@ public:
 extern GameSpyConfigInterface *TheGameSpyConfig;
 
 extern void SignalUIInteraction( Int interaction );
-extern void deleteNotificationBox( void );
+extern void bfmeGo1086B( void );
 
 // BFME's GameSpyInfo vtable has seven slots before getLocalProfileID and four
 // net additional slots before getInternalIP relative to the shared interface
@@ -300,5 +300,5 @@ void TearDownGameSpy( void )
 		TheGameSpyConfig = NULL;
 	}
 
-	deleteNotificationBox();
+	bfmeGo1086B();
 }
