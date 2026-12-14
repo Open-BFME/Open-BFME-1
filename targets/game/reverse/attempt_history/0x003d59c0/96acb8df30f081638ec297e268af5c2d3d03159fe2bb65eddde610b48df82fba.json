@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "sha256": "96acb8df30f081638ec297e268af5c2d3d03159fe2bb65eddde610b48df82fba",
+  "symbol": "?d_003d59c0@@YAXXZ",
+  "score_kind": "measured",
+  "score": 0.5641,
+  "source": "// ?d_003d59c0@@YAXXZ\n// partial score=0.5641 date=2026-12-14\n// cl: /O2 /Ob0\r\n\r\nstruct Rva003D59C0Rec\r\n{\r\n\tint m_00;\r\n\tint m_04;\r\n\tint m_08;\r\n\tunsigned int m_kind : 3;\r\n\tunsigned int m_pad : 15;\r\n\tunsigned int m_flags : 8;\r\n\tunsigned int m_rest : 6;\r\n};\r\n\r\nclass Rva003D59C0\r\n{\r\npublic:\r\n\tint method(int a, const Rva003D59C0Rec *rec, int c, int d);\r\n};\r\n\r\n// ?method@Rva003D59C0@@QAEHHPBURva003D59C0Rec@@HH@Z\r\nint Rva003D59C0::method(int, const Rva003D59C0Rec *rec, int, int)\r\n{\r\n\tunsigned int kind = rec->m_kind;\r\n\tif (kind == 0 || kind == 1)\r\n\t{\r\n\t\tunsigned char flags = (unsigned char)rec->m_flags;\r\n\t\treturn flags & 1;\r\n\t}\r\n\treturn 1;\r\n}\r\n"
+}

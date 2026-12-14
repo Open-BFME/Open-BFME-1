@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "sha256": "72ce76025c78fd6cd4acfc0418275ee69bd6531302646b7a46f5a50ff7f80c17",
+  "symbol": "?rva003D59C0@@YGHHPBURva003D59C0Obj@@HH@Z",
+  "score_kind": "author-estimate",
+  "score": 0.7692,
+  "source": "// ?rva003D59C0@@YGHHPBURva003D59C0Obj@@HH@Z\r\n// partial score=0.7692 date=2026-11-01\r\n// cl: /O2 /Ob0 /DNDEBUG /DWIN32 /D_WINDOWS /MD\r\n//\r\n// Open-BFME5: stdcall filter at retail 0x003D59C0 (39B).\r\n// Sibling of rva003D5AE0 (0x003D5AE0): same msg+0xC bitfield shape.\r\n//\r\n// PARTIAL: the conjunction reproduces retail's two JE branches and early\r\n// return. MSVC 7.1 still keeps the word in EAX instead of ECX and eliminates\r\n// retail's MOVZX EAX,CL before the final AND 1.\r\n\r\nstruct Rva003D59C0Obj\r\n{\r\n\tchar m_pad[0xC];\r\n\tunsigned m_bits;\r\n};\r\n\r\nint __stdcall rva003D59C0(int, const Rva003D59C0Obj *obj, int, int)\r\n{\r\n\tunsigned bits = obj->m_bits;\r\n\tunsigned low = bits & 7u;\r\n\tif (low != 0u && low != 1u)\r\n\t\treturn 1;\r\n\tunsigned char b2 = (unsigned char)(bits >> 16);\r\n\treturn (b2 >> 2) & 1;\r\n}\r\n"
+}
