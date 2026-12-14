@@ -1,5 +1,5 @@
 // ?bfmePrep@Gen_006A6AF0@@QAEXHH@Z
-// partial score=0.4847 date=2026-10-29
+// partial score=0.4847 date=2026-12-13
 // cl: /O2 /EHsc /DNDEBUG /DWIN32 /D_WINDOWS /MD /D_STLP_USE_STATIC_LIB
 // stlport
 //
@@ -473,7 +473,7 @@ public:
 
 public:
 	void bfmePrep0069F5D0(int index, int flag);
-private:
+public:
 	friend class Rva006B0630Owner;
 	void setHardwareAccelerated(unsigned char accelerated);
 
@@ -908,7 +908,14 @@ void Rva006B0630Owner::rva006B0410(unsigned char enabled)
 	}
 }
 
-void MilesAudioManager::bfmePrep0069F5D0(int index, int flag)
+class Gen_006A6AF0 : public MilesAudioManager
+{
+public:
+	void bfmePrep(int index, int flag);
+};
+
+// ?bfmePrep@Gen_006A6AF0@@QAEXHH@Z
+void Gen_006A6AF0::bfmePrep(int index, int flag)
 {
 	unsigned int current = m_ac4[index];
 	if (m_ad0[index])
