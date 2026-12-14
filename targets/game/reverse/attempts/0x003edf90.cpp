@@ -1,135 +1,166 @@
-// ?slowDoesPathExist@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z
-// partial score=0.233 date=2026-09-27
-// cl: /DNDEBUG /MD /EHsc
+// ?rva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z
+// partial score=1.0 date=2026-12-14
+// cl: /DNDEBUG /MD
 //
-// Retail 0x003EDF90 (631 bytes) checks whether an object can reach a target
-// zone. The matched ScriptConditions callers name it
-// Pathfinder::slowDoesPathExist.
-// Its fourth stack slot uses the ObjectID ABI in those callers, but retail reads
-// a nonzero value as a LocomotorSet pointer. The callers we checked pass zero,
-// so the method uses the default set at AIUpdateInterface +0x1A8.
-// At +0x268, the method calls BfmeAttackQuery::validMovement through ILT
-// 0x0002F798 with the object, both zone IDs, and the optional set.
+// Retail 0x003EDF90 (631 bytes, ret 0x10 at +0x274, INT3 at +0x277):
+// Address-derived Pathfinder::rva003EDF90.  Callers in ScriptConditionsPathfinding
+// and pins at ILT 0x0004A327 suggest Pathfinder::slowDoesPathExist, but
+// tools/ilt_oracle.py contradicts that and every nearby decoration (2026-12-07),
+// so the name keeps the address.  BFME replaced Zero Hour's findPath-based body
+// with the clientSafeQuickDoesPathExist zone test (ZH AIPathfind.cpp) on BFME's
+// compact PathfindMovementProfile, built from the object's template the way
+// PathfinderAdjustToPossibleDestination.cpp (0x003EAC80) builds it.  The fourth
+// argument keeps the ObjectID ABI of the callers, but retail reads it as an
+// optional LocomotorSet pointer (default: AIUpdateInterface +0x1A8), and
+// passes it on to the final zone-transition query at ILT 0x0002F798.
+//
+// Frame: worldToCell carries its body (noinline, ANY-COMDAT, retail
+// 0x003D7EC0) so VC7.1 knows the cell does not escape; the goal zone then
+// reuses the dead cell slot and the frame is retail's 0x20.  With a
+// declaration-only worldToCell the frame grows to 0x24.
 
-typedef int Int;
-typedef unsigned int UnsignedInt;
-typedef unsigned char Bool;
-typedef unsigned short zoneStorageType;
+#include "../../../../game/GameEngine/Include/Common/ScalarTypes.h"
+#include "../../../../game/GameEngine/Include/Common/ScalarTypes/Source/zoneStorageType.h"
+#include "../../../../game/Libraries/Include/Lib/ICoord2D.h"
+#include "../../../../game/GameEngine/Include/Common/Enums/PathfindLayerEnum.h"
+
+#define PATHFIND_CELL_SIZE 10
+#define PATHFIND_CELL_SIZE_F 10.0f
+
+extern "C" __declspec(dllimport) double __cdecl floor( double );
+
+// BFME's REAL_TO_INT_FLOOR, as in inputs/reference/shims/pathfind/GameLogic/AIPathfind.h.
+__forceinline Real fast_float_floor( Real f )
+{
+	return (Real)floor( (double)f );
+}
+
+__forceinline long fast_float2long_round( Real f )
+{
+	long i;
+	__asm {
+		fld [f]
+		fistp [i]
+	}
+	return i;
+}
+
+#define REAL_TO_INT_FLOOR(x) (fast_float2long_round(fast_float_floor(x)))
+
+struct IRegion2D { ICoord2D lo, hi; };
+
 enum ObjectID { INVALID_ID = 0, FORCE_OBJECTID_TO_LONG_SIZE = 0x7fffffff };
 
 struct Coord3D
 {
-	float x, y, z;
+	Real x, y, z;
 };
 
-struct ICoord2D
+struct PathfindMovementProfile
 {
-	Int x, y;
-};
-
-enum PathfindLayerEnum
-{
-	LAYER_GROUND = 1
+	int acceptableSurfaces;
+	Bool crusher;
+	Bool terrainOnly;
+	unsigned char padding[2];
+	int layer;
 };
 
 class Overridable
 {
 public:
-	const Overridable *getFinalOverride(void) const;
+	const Overridable *getFinalOverride() const;
 
-	void *m_vtable;
-	Overridable *m_nextOverride;
+	void *m_vptr;
+	const Overridable *m_nextOverride;
 };
 
 class ThingTemplate : public Overridable
 {
 public:
-	char m_pad0444[0x444 - 8];
-	Int m_scalar0444;
-	char m_pad0448[0x4cc - 0x448];
-	unsigned char m_byte04cc;
+	unsigned char m_pad08[0x444 - 8];
+	Int m_pathfindMaxLayer;
+	unsigned char m_pad448[0x4cc - 0x448];
+	unsigned char m_aircraftGoalFlag;
 };
 
-class BfmeLocomotorSet
+class LocomotorSet
 {
 public:
-	char m_pad00[0x10];
-	Int m_acceptableSurfaces;
+	Int getValidSurfaces() const { return m_validLocomotorSurfaces; }
+
+private:
+	unsigned char m_pad[0x10];
+	Int m_validLocomotorSurfaces;
 };
 
 class AIUpdateInterface
 {
 public:
-	BfmeLocomotorSet *getDefaultLocomotorSet(void)
-	{
-		return &m_defaultLocomotorSet;
-	}
+	const LocomotorSet &getLocomotorSet() const { return m_locomotorSet; }
 
-	char m_pad00[0x1a8];
-	BfmeLocomotorSet m_defaultLocomotorSet;
+private:
+	unsigned char m_pad[0x1a8];
+	LocomotorSet m_locomotorSet;
 };
 
 class Rva001BF140ByteField
 {
 public:
-	unsigned char get(void) const;
-
-	char m_pad00[0x3a8];
-	unsigned char m_value;
+	unsigned char get() const;
 };
 
 class Object
 {
 public:
-	bool bfmeIsComputerControlled(void) const;
+	Bool bfmeIsComputerControlled() const;
+	const ThingTemplate *getTemplate() const
+	{
+		const ThingTemplate *d = m_template;
+		if (d == 0)
+			return d;
+		return (const ThingTemplate *)(d->m_nextOverride ? d->m_nextOverride->getFinalOverride() : d);
+	}
+	AIUpdateInterface *getAI() { return m_ai; }
+	unsigned char bf140() const { return ((const Rva001BF140ByteField *)this)->get(); }
 
-	char m_pad00[4];
-	ThingTemplate *m_template;
-	char m_pad08[0x204 - 8];
+private:
+	void *m_vptr;
+	const ThingTemplate *m_template;
+	unsigned char m_pad08[0x204 - 0x08];
 	AIUpdateInterface *m_ai;
-	char m_pad208[0x3a8 - 0x208];
 };
 
 class TerrainLogic
 {
 public:
-	PathfindLayerEnum getLayerForDestination(Object *object,
-		const Coord3D *destination);
+	PathfindLayerEnum getLayerForDestination( Object *object, const Coord3D *position );
 };
 
 extern TerrainLogic *TheTerrainLogic;
 
-struct PathfindMovementProfile
+class PathfindCell
 {
-	Int acceptableSurfaces;
-	bool crusher;
-	bool terrainOnly;
-	unsigned char padding[2];
-	Int layer;
-};
+public:
+	enum CellType { CELL_CLIFF = 2, CELL_OBSTACLE = 4 };
+	zoneStorageType getZone() const { return m_zone; }
+	CellType getType() const { return (CellType)(m_packed & 7); }
 
-struct PathfindCell
-{
-	char m_prefix[8];
+private:
+	void *m_info;
+	Int m_unused04;
 	zoneStorageType m_zone;
-	char m_pad0a[2];
+	unsigned short m_unused0A;
 	unsigned int m_packed;
-
-	Int getType(void) const { return (Int)(m_packed & 7); }
 };
 
 class PathfindZoneManager
 {
 public:
-	zoneStorageType getEffectiveZone(const PathfindMovementProfile &profile,
-		zoneStorageType zone) const;
+	enum { UNINITIALIZED_ZONE = 0 };
+	zoneStorageType getEffectiveZone(
+		const PathfindMovementProfile &profile, zoneStorageType zone ) const;
 	zoneStorageType bfmeEffectiveTerrainZone(
-		const PathfindMovementProfile &profile, zoneStorageType zone) const;
-
-private:
-	char m_opaque[0x23634];
-	Int m_maxZone;
-	char m_equivalencies[9 * 24];
+		const PathfindMovementProfile &profile, zoneStorageType zone ) const;
 };
 
 class BfmeAttackQuery
@@ -142,96 +173,91 @@ public:
 class Pathfinder
 {
 public:
-	bool worldToCell(const Coord3D *position, ICoord2D *cell);
-	PathfindCell *getCell(PathfindLayerEnum layer, Int x, Int y);
-	bool validMovementPosition(const Coord3D *position,
-		PathfindLayerEnum layer, Int acceptableSurfaces, Object *object);
-	bool slowDoesPathExist(Object *object, const Coord3D *from,
-		const Coord3D *to, ObjectID ignoreObject);
+	Bool rva003EDF90( Object *obj, const Coord3D *from, const Coord3D *to, ObjectID ignoreObject );
+	Bool worldToCell( const Coord3D *worldPosition, ICoord2D *cellIndex );
+	PathfindCell *getCell( PathfindLayerEnum layer, Int cellX, Int cellY );
+	PathfindCell *getClippedCell( PathfindLayerEnum layer, const Coord3D *pos )
+	{
+		ICoord2D cell;
+		worldToCell( pos, &cell );
+		return getCell( layer, cell.x, cell.y );
+	}
+	Bool validMovementPosition( const Coord3D *position, PathfindLayerEnum layer,
+		UnsignedInt acceptableSurfaces, Object *object );
 
 private:
-	char m_prefix[0xc9c];
-	PathfindZoneManager m_zoneManager;
+	unsigned char m_prefix[0x14];
+	IRegion2D m_extent;
+	unsigned char m_mid[0xc9c - 0x24];
+	PathfindZoneManager m_zoneManager;		// +0xC9C
 };
 
-// ?slowDoesPathExist@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z
-bool Pathfinder::slowDoesPathExist(Object *object,
-	const Coord3D *from, const Coord3D *to, ObjectID ignoreObject)
+inline __declspec(noinline) Bool Pathfinder::worldToCell( const Coord3D *worldPosition, ICoord2D *cellIndex )
 {
-	if (((const Rva001BF140ByteField *)object)->get() == 1)
+	cellIndex->x = REAL_TO_INT_FLOOR(worldPosition->x/PATHFIND_CELL_SIZE);
+	cellIndex->y = REAL_TO_INT_FLOOR(worldPosition->y/PATHFIND_CELL_SIZE);
+	Bool overflow = false;
+	if (cellIndex->x < m_extent.lo.x) {overflow = true; cellIndex->x = m_extent.lo.x;}
+	if (cellIndex->y < m_extent.lo.y) {overflow = true; cellIndex->y = m_extent.lo.y;}
+	if (cellIndex->x > m_extent.hi.x) {overflow = true; cellIndex->x = m_extent.hi.x;}
+	if (cellIndex->y > m_extent.hi.y) {overflow = true; cellIndex->y = m_extent.hi.y;}
+	return overflow;
+}
+
+Bool Pathfinder::rva003EDF90( Object *obj, const Coord3D *from, const Coord3D *to,
+	ObjectID ignoreObject )
+{
+	if (obj->bf140() == 1)
 		return true;
-
-	AIUpdateInterface *ai = object->m_ai;
-	if (ai == 0 && *(volatile UnsignedInt *)&ignoreObject == 0)
+	AIUpdateInterface *ai = obj->getAI();
+	const LocomotorSet *set = (const LocomotorSet *)ignoreObject;
+	if (ai == 0 && set == 0)
+		return false;
+	const LocomotorSet &locoSet = set ? *set : ai->getLocomotorSet();
+	if ((locoSet.getValidSurfaces() & 0xf) == 0)
 		return false;
 
-	const BfmeLocomotorSet *selected = (const BfmeLocomotorSet *)(UnsignedInt)ignoreObject;
-	if (selected == 0)
-		selected = ai->getDefaultLocomotorSet();
-	if ((selected->m_acceptableSurfaces & 0xf) == 0)
+	PathfindLayerEnum destinationLayer = TheTerrainLogic->getLayerForDestination( obj, to );
+	PathfindLayerEnum fromLayer = TheTerrainLogic->getLayerForDestination( obj, from );
+	PathfindCell *parentCell = getClippedCell( fromLayer, from );
+	PathfindCell *goalCell = getClippedCell( destinationLayer, to );
+	if (goalCell->getType() == PathfindCell::CELL_CLIFF)
 		return false;
 
-	PathfindLayerEnum destinationLayer =
-		TheTerrainLogic->getLayerForDestination(object, to);
-	PathfindLayerEnum sourceLayer =
-		TheTerrainLogic->getLayerForDestination(object, from);
-
-	ICoord2D cell;
-	worldToCell(from, &cell);
-	PathfindCell *parentCell = getCell(sourceLayer, cell.x, cell.y);
-
-	worldToCell(to, &cell);
-	PathfindCell *goalCell = getCell(destinationLayer,
-		cell.x, cell.y);
-	if (goalCell->getType() == 2)
-		return false;
-
-	ThingTemplate *templateObject = object->m_template;
-	if (templateObject != 0 && templateObject->m_nextOverride != 0)
-		templateObject = (ThingTemplate *)templateObject->m_nextOverride->getFinalOverride();
-	Int templateLayer = templateObject->m_scalar0444;
-
-	templateObject = object->m_template;
-	if (templateObject != 0 && templateObject->m_nextOverride != 0)
-		templateObject = (ThingTemplate *)templateObject->m_nextOverride->getFinalOverride();
-	unsigned char templateTerrainOnly = templateObject->m_byte04cc;
-
+	Bool doingTerrainZone = false;
+	Int maxLayer = obj->getTemplate()->m_pathfindMaxLayer;
+	unsigned char aircraftGoalFlag = obj->getTemplate()->m_aircraftGoalFlag;
+	Bool computerControlled = obj->bfmeIsComputerControlled();
 	PathfindMovementProfile profile;
-	profile.acceptableSurfaces = selected->m_acceptableSurfaces;
-	profile.crusher = object->bfmeIsComputerControlled();
-	profile.terrainOnly = templateTerrainOnly == 0;
-	profile.layer = templateLayer - 1;
+	profile.acceptableSurfaces = locoSet.getValidSurfaces();
+	profile.crusher = aircraftGoalFlag == 0;
+	profile.terrainOnly = computerControlled;
+	profile.layer = maxLayer - 1;
 
-	zoneStorageType parentZone =
-		m_zoneManager.getEffectiveZone(profile, parentCell->m_zone);
-	bool doingTerrainZone = false;
-	if (parentCell->getType() == 4)
-	{
+	Int zone1, zone2;
+	zone1 = m_zoneManager.getEffectiveZone( profile, parentCell->getZone() );
+	if (parentCell->getType() == PathfindCell::CELL_OBSTACLE) {
 		doingTerrainZone = true;
-		if (parentZone == 0)
+		if (zone1 == PathfindZoneManager::UNINITIALIZED_ZONE)
 			return true;
 	}
-	zoneStorageType goalZone =
-		m_zoneManager.getEffectiveZone(profile, goalCell->m_zone);
-
-	if (goalCell->getType() == 4 || doingTerrainZone)
-	{
-		parentZone = m_zoneManager.bfmeEffectiveTerrainZone(profile,
-			parentCell->m_zone);
-		parentZone = m_zoneManager.getEffectiveZone(profile, parentZone);
-		parentZone = m_zoneManager.bfmeEffectiveTerrainZone(profile, parentZone);
-		goalZone = m_zoneManager.bfmeEffectiveTerrainZone(profile,
-			goalCell->m_zone);
-		goalZone = m_zoneManager.getEffectiveZone(profile, goalZone);
-		goalZone = m_zoneManager.bfmeEffectiveTerrainZone(profile, goalZone);
+	zone2 = m_zoneManager.getEffectiveZone( profile, goalCell->getZone() );
+	if (goalCell->getType() == PathfindCell::CELL_OBSTACLE)
+		doingTerrainZone = true;
+	if (doingTerrainZone) {
+		zone1 = parentCell->getZone();
+		zone1 = m_zoneManager.bfmeEffectiveTerrainZone( profile, zone1 );
+		zone1 = m_zoneManager.getEffectiveZone( profile, zone1 );
+		zone1 = m_zoneManager.bfmeEffectiveTerrainZone( profile, zone1 );
+		zone2 = goalCell->getZone();
+		zone2 = m_zoneManager.bfmeEffectiveTerrainZone( profile, zone2 );
+		zone2 = m_zoneManager.getEffectiveZone( profile, zone2 );
+		zone2 = m_zoneManager.bfmeEffectiveTerrainZone( profile, zone2 );
 	}
-
-	if (!validMovementPosition(to, destinationLayer,
-		profile.acceptableSurfaces, object))
+	if (!validMovementPosition( to, destinationLayer, locoSet.getValidSurfaces(), obj ))
 		return false;
-	if (parentZone == goalZone)
+	if (zone1 == zone2)
 		return true;
-	return reinterpret_cast<BfmeAttackQuery *>(this)->validMovement(
-		(Int)(UnsignedInt)object, (Int)parentZone, goalZone,
-		(const void *)(UnsignedInt)ignoreObject);
+	return ((BfmeAttackQuery *)this)->validMovement( (Int)obj, zone1, zone2,
+		(const void *)ignoreObject );
 }
