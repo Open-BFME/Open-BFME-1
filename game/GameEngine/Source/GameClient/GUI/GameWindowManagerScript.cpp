@@ -758,7 +758,9 @@ struct ParseStringData
 	void set( const char *str, int len );
 };
 
-static Bool parseSystemCallback( char *token, WinInstanceData *instData,
+// External linkage: GameWindowManagerScriptParseLayoutBlockThunk.cpp
+// (retail layout table) references it from another unit.
+Bool parseSystemCallback( char *token, WinInstanceData *instData,
 																 char *buffer, void *data )
 {
 	char *seps = " \n\r\t";
