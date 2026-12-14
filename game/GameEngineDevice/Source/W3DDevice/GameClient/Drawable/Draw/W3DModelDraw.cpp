@@ -1785,12 +1785,17 @@ static Int countOnBits(UnsignedInt val)
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?findBestInfo@W3DModelDrawModuleData@@QBEPBUModelConditionInfo@@ABV?$BitFlags@$0HF@@@@Z present-unmatched
-const ModelConditionInfo* W3DModelDrawModuleData::findBestInfo(const ModelConditionFlags& c) const
+// ?readableFindBestInfo@@YAPBUModelConditionInfo@@PBVW3DModelDrawModuleData@@ABV?$BitFlags@$0HF@@@@Z present-unmatched
+// Zero Hour's W3DModelDrawModuleData::findBestInfo, kept under a private name: retail's member is
+// the 473-byte body at 0x00765B70 (symbols.csv pin on ILT 0x00005024), and defining the member here
+// made this 63-byte non-retail COMDAT win the link over it. The other matched rows in this unit
+// (vector operator[], begin, getNthConditionsYes) are emitted by this body.
+// @ai-edited
+const ModelConditionInfo* readableFindBestInfo(const W3DModelDrawModuleData* d, const ModelConditionFlags& c)
 {
 	ModelConditionFlags bits = c;
-	bits.clear(m_ignoreConditionStates);
-	return m_conditionStateMap.findBestInfo(m_conditionStates, bits);
+	bits.clear(d->m_ignoreConditionStates);
+	return d->m_conditionStateMap.findBestInfo(d->m_conditionStates, bits);
 }
 
 //-------------------------------------------------------------------------------------------------
