@@ -12,7 +12,6 @@
 // +0xB4 and +0xB8. The pointer-vector overflow call reaches the existing
 // four-byte STLport body at 0x0018B700 through ILT 0x0001F6CC.
 
-#define _STLP_USE_NEWALLOC 1
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 #include <vector>
