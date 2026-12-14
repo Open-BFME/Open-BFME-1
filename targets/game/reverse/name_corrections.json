@@ -22530,5 +22530,45 @@
   "after_sha256": "6d28fddf5b5e3fa0c19c32a9b6f6652adf89907d011cbab8523962fe50dc055e",
   "evidence": "targets/game/reverse/attempt_support/20261211-005ccab0-stream-text-pin.md",
   "reason": "False pair, not a rename: the 0d6c7dab bank spells the Priority/Shader/Type blocks as 'if (...) u1Call_005C7110(...)', which difflib aligns against the neighbouring Rva005EE070WriteIndentedLine call of the converted body (0x005CCAB0 writeINI landed 2026-12-11). The converted source keeps every call name the bank used and renames nothing; 'if' is a control keyword the checker's KEYWORDS set does not list."
- }
+ },
+  {
+    "old_path": "game/GameEngine/Source/GameLogic/AI/AIStates.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/AI/AIStates.cpp",
+    "old_name": "AIUpdateInterface",
+    "new_name": "BfmeHuntAI",
+    "before_sha256": "9155f6e330689bea0c5c6c23d4c05dd7c4690e49376a93e103b1d4eb7d8e60e1",
+    "after_sha256": "1e94e431a85e9b99362eacfbd5cbc67c5ac13521799a60c81e86c6bf73050eab",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0017e480-aihuntstate-update-views.md",
+    "reason": "False pair: BfmeHuntAI is a new TU-local view of BFME AI vtable slots; AIUpdateInterface keeps its name and header declaration."
+  },
+  {
+    "old_path": "game/GameEngine/Source/GameLogic/AI/AIStates.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/AI/AIStates.cpp",
+    "old_name": "AI_PICK_UP_CRATE",
+    "new_name": "BFME_HUNT_AI_PICK_UP_CRATE",
+    "before_sha256": "9155f6e330689bea0c5c6c23d4c05dd7c4690e49376a93e103b1d4eb7d8e60e1",
+    "after_sha256": "1e94e431a85e9b99362eacfbd5cbc67c5ac13521799a60c81e86c6bf73050eab",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0017e480-aihuntstate-update-views.md",
+    "reason": "Not a rename of the header enumerator: BFME_HUNT_AI_PICK_UP_CRATE is a TU-local constant for BFME value 0x27 (header value 0x26); the header name is untouched."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x0017e480.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/AI/AIStates.cpp",
+    "old_name": "Object",
+    "new_name": "BfmeHuntObject",
+    "before_sha256": "df892f94ad20333f769a45e7b5c17e3ede51dbdc60395315346fadfdf94076b6",
+    "after_sha256": "1e94e431a85e9b99362eacfbd5cbc67c5ac13521799a60c81e86c6bf73050eab",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0017e480-aihuntstate-update-views.md",
+    "reason": "False pair: BfmeHuntObject is a new TU-local view of BFME Object offsets (+0x1FC contain, +0x204 AI); Object keeps its name."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x0017e480.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/AI/AIStates.cpp",
+    "old_name": "Team",
+    "new_name": "BfmeHuntTeam",
+    "before_sha256": "df892f94ad20333f769a45e7b5c17e3ede51dbdc60395315346fadfdf94076b6",
+    "after_sha256": "1e94e431a85e9b99362eacfbd5cbc67c5ac13521799a60c81e86c6bf73050eab",
+    "evidence": "targets/game/reverse/attempt_support/20261214-0017e480-aihuntstate-update-views.md",
+    "reason": "False pair: BfmeHuntTeam is a new TU-local view of the BFME team prototype at +0x04; Team keeps its name."
+  }
 ]
