@@ -381,12 +381,10 @@ Coord3D &Coord3D::Sub(const Coord3DBase &left, const Coord2D &right)
     return *this;
 }
 
-Coord3D &Coord3D::Sub2D(const Coord3DBase &that)
-{
-    x -= that.x;
-    y -= that.y;
-    return *this;
-}
+// Coord3D::Sub2D(const Coord3DBase &) (0x007E5E10, 24 bytes) is a header inline in
+// retail, emitted as a pick-any COMDAT; an out-of-line copy here was an
+// exclusive duplicate. Its row lives with an inline emitter
+// (GameLogic/AI/AIAttackMeleeApproachState_computePath.cpp).
 
 Coord3D &Coord3D::Sub2D(const Coord3DBase &left, const Coord3DBase &right)
 {
