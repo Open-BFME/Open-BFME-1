@@ -138,7 +138,7 @@ void BfmeOwnAC::bfmeShowRoomAC(void *unused)
 		return;
 
 	if (TheDisplay)
-		TheDisplay->bfmeShowAC(m_bfmeRoomAC, 0x800014);
+		TheDisplay->bfmeShowAC(m_bfmeRoomAC, 0x800000 | 0x14);  // display flag word, not a retail address
 
 	TheDisplay->m_bfmeShownAC = 1;
 	TheAudioClientUpdate->bfmeSetModeAC(2);
