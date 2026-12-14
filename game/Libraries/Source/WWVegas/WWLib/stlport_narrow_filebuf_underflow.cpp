@@ -110,13 +110,35 @@ private:
 	int _M_underflow_aux();
 };
 
+// Retail has no standalone copy<char*, char*> body: the narrow underflow
+// helper carries the memmove inline. Spelling the move locally keeps this TU
+// from emitting a stray COMDAT copy of _STL::copy and its helper chain. The
+// body mirrors STLport's __copy_trivial (void* compare, memmove result reused)
+// because a simplified spelling folds the equality test into the caller.
+/** @ai-generated */
+static inline void *copyTrivialNarrow(const void *first, const void *last, void *result)
+{
+	return (last == first)
+		? result
+		: ((char *)memmove(result, first, (const char *)last - (const char *)first)) + ((const char *)last - (const char *)first);
+}
+
+/** @ai-generated */
+static inline char *copyNarrow(char *first, char *last, char *result)
+{
+	return (char *)copyTrivialNarrow(first, last, result);
+}
+
+/**
+ * @ai-edited
+ */
 template <class CharT, class Traits>
 int basic_filebuf<CharT, Traits>::_M_underflow_aux()
 {
 	m_state = m_end_state;
 
 	if (m_ext_buf_end > m_ext_buf_converted)
-		m_ext_buf_end = copy(m_ext_buf_converted, m_ext_buf_end, m_ext_buf);
+		m_ext_buf_end = copyNarrow(m_ext_buf_converted, m_ext_buf_end, m_ext_buf);
 	else
 		m_ext_buf_end = m_ext_buf;
 
