@@ -6,13 +6,13 @@
 // Rva00808CB0LanGameEntry view. Ordinary constructors explain the interleaved
 // vtable stores and ECX setup; no volatile fields or hand-written vptrs.
 // cl: /O2 /GX-
-class Rva007E86B0Base {
+class SnapshotDupReplica {
 public:
- Rva007E86B0Base();
- virtual ~Rva007E86B0Base();
+ SnapshotDupReplica();
+ virtual ~SnapshotDupReplica();
  int field04;
 };
-class Rva00808CB0LanGameEntry : public Rva007E86B0Base {
+class Rva00808CB0LanGameEntry : public SnapshotDupReplica {
 public:
  Rva00808CB0LanGameEntry() { field08=0; field0c=0; field04=0; }
  virtual ~Rva00808CB0LanGameEntry();
