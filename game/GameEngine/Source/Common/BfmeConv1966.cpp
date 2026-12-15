@@ -20,7 +20,11 @@ public:
 	void *m_bfmeDataESA;
 };
 
-extern BfmeStrESA g_bfmeDefaultESA;
+// retail 0x01336E50 is ?TheEmptyString@AsciiString@@2V1@A, defined by
+// Common/System/AsciiString.cpp; this TU only passes its address (the pinned
+// g_bfmeDefaultESA stand-in resolved nothing).
+extern "C" BfmeStrESA __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define g_bfmeDefaultESA __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 class BfmeRecESA
 {
