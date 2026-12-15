@@ -10,12 +10,12 @@
 // +0x30, +0x34) that a nested-block header loses to dead-store elimination.
 #include <string.h>
 
-class Rva007E86B0Base
+class SnapshotDupReplica
 {
 public:
-	Rva007E86B0Base();
-	virtual ~Rva007E86B0Base();
-	Rva007E86B0Base &operator=(const Rva007E86B0Base &other)
+	SnapshotDupReplica();
+	virtual ~SnapshotDupReplica();
+	SnapshotDupReplica &operator=(const SnapshotDupReplica &other)
 	{
 		m_field04 = other.m_field04;
 		return *this;
@@ -23,7 +23,7 @@ public:
 	int m_field04;
 };
 
-class Rva00808CB0LanGameEntry : public Rva007E86B0Base
+class Rva00808CB0LanGameEntry : public SnapshotDupReplica
 {
 public:
 	Rva00808CB0LanGameEntry()
@@ -34,7 +34,7 @@ public:
 	}
 	Rva00808CB0LanGameEntry &operator=(const Rva00808CB0LanGameEntry &other)
 	{
-		Rva007E86B0Base::operator=(other);
+		SnapshotDupReplica::operator=(other);
 		m_field08 = other.m_field08;
 		m_field0c = other.m_field0c;
 		return *this;
