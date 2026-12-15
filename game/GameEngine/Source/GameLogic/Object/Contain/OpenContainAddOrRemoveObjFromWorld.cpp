@@ -37,10 +37,12 @@ public:
 
 extern AI *TheAI;
 
-class BfmeThingXV
+// Retail calls ILT 0x00025806 -> 0x001BF300, the matched
+// BfmeQ1086::bfmeGo1086A (BfmeConv1086.cpp), on this Object.
+class BfmeQ1086
 {
 public:
-	void bfmeStopXV();
+	void bfmeGo1086A();
 };
 
 struct ContainedItemNode
@@ -174,7 +176,7 @@ void OpenContain::addOrRemoveObjFromWorld(Object *obj, Bool add, Bool unused)
 	else
 	{
 		obj->leaveGroup();
-		((BfmeThingXV *)obj)->bfmeStopXV();
+		((BfmeQ1086 *)obj)->bfmeGo1086A();
 
 		if (obj->getDrawable())
 			obj->getDrawable()->bfmeSet(true);
