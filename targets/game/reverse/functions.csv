@@ -3997,7 +3997,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0RadarUpdate@@QAE@PAVThing@@PBVModuleData@@@Z,,0x002A01E0,83,game/GameEngine/Source/GameLogic/Object/Update/RadarUpdateConstructor.cpp,matched,thunk-dump converted to clean C++ constructor body at destination 0x2A01E0
 ??0RadarUpdateModuleData@@QAE@XZ,,0x002A01C0,16,game/GameEngine/Source/GameLogic/Object/Update/RadarUpdate.cpp,matched,exact 13B no-call ModuleData ctor (m_radarExtendTime=0); moduledata shim; replaces 5B thunk @0x1670C
 ??0RadarUpgrade@@QAE@PAVThing@@PBVModuleData@@@Z,,0x002D7AA0,53,game/GameEngine/Source/GameLogic/Object/Upgrade/RadarUpgradeConstructor.cpp,matched,thunk-dump converted to clean C++ constructor body at destination 0x2D7AA0
-??0RadarUpgradeModuleData@@QAE@XZ,,0x00129C10,90,game/GameEngine/Source/GameLogic/Object/Upgrade/RadarUpgradeModuleDataCtorThunk.cpp,matched,Open-BFME5 exact C++ ICF-alias module-data constructor
 ??0RadiusDecal@@QAE@XZ,,0x004582F0,17,game/GameEngine/Source/GameClient/RadiusDecal.cpp,matched,Open-BFME5 small body
 ??0RadiusDecalTemplate@@QAE@XZ,,0x00458830,122,game/GameEngine/Source/GameClient/RadiusDecalTemplate_ctor.cpp,matched,Open-BFME5 BFME template with a second AsciiString and four extra fields
 ??0RadiusDecalUpdate@@QAE@PAVThing@@PBVModuleData@@@Z,,0x002A0640,168,game/GameEngine/Source/GameLogic/Object/Update/RadiusDecalUpdateCtorThunk.cpp,matched,Exact 168B @ 0x002A0640; Exact retail MASM module ctor; unique friend_newModuleInstance factory 0x11A580

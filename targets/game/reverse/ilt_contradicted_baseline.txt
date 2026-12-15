@@ -1384,7 +1384,6 @@ functions	0x00129C10	??0ArmorUpgradeModuleData@@QAE@XZ
 functions	0x00129C10	??0AttributeModifierUpgradeModuleData@@QAE@XZ
 functions	0x00129C10	??0DelayedUpgradeModuleData@@QAE@XZ
 functions	0x00129C10	??0GarrisonUpgradeModuleData@@QAE@XZ
-functions	0x00129C10	??0RadarUpgradeModuleData@@QAE@XZ
 functions	0x00129C10	??0StatusBitsUpgradeModuleData@@QAE@XZ
 functions	0x00129C10	??0StealthUpgradeModuleData@@QAE@XZ
 functions	0x00129C10	??0WeaponBonusUpgradeModuleData@@QAE@XZ
