@@ -4,10 +4,17 @@
 // destruction recover the stack initialization order. See identity evidence
 // 008038f0-native-envelope.md for the independent lifetime and slot contracts.
 
-class Rva007E86B0Base {
+// @ai-edited: the base is spelled SnapshotDupReplica (the ledger's object symbol for the
+// 0x007E86B0 constructor, link queue 207) and its cleanup is the retail
+// 0x007E86C0 Message destructor, so both calls bind to retail bodies.
+class Rva007E8810Message {
 public:
- Rva007E86B0Base();
- virtual ~Rva007E86B0Base();
+ ~Rva007E8810Message();
+};
+class SnapshotDupReplica {
+public:
+ SnapshotDupReplica();
+ virtual void crc();
  int m_04;
 };
 // Retail 0x011296B0, the table this tail owns, is recorded as
@@ -17,8 +24,9 @@ public:
 // implicit store went -- ahead of the three field stores retail emits after it.
 // retired debt: ??_7Rva008038F0Tail@@6B@ replaced with ??_7Energy@@6B@
 extern "C" void *__identifier("??_7Energy@@6B@")[];
-class __declspec(novtable) Rva008038F0Tail : public Rva007E86B0Base {
+class __declspec(novtable) Rva008038F0Tail : public SnapshotDupReplica {
 public:
+ ~Rva008038F0Tail() { ((Rva007E8810Message *)this)->~Rva007E8810Message(); }
  Rva008038F0Tail() { *(volatile void **)this = (void *)__identifier("??_7Energy@@6B@"); m_08 = 0; m_0c = 0; m_04 = 0; }
  int m_08;
  int m_0c;

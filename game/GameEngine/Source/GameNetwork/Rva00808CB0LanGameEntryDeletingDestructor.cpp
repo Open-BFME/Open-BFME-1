@@ -9,6 +9,9 @@
 class Rva007E86B0Base
 {
 public:
+	// Declared, not defined: retail's body at 0x007E86B0 is the one the link must keep
+	// (link queue 207); the implicit constructor was a wrong COMDAT copy.
+	Rva007E86B0Base();
 	virtual ~Rva007E86B0Base();
 };
 
