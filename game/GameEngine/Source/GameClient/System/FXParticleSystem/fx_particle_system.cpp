@@ -204,6 +204,10 @@ template<> CategoryModuleTemplateBase<7>::~CategoryModuleTemplateBase();
 // The verified CategoryModuleTemplateBase<0> destructor is owned by CategoryModuleTemplateBase0ADestructorThunk.cpp.
 template<> CategoryModuleTemplateBase<0>::~CategoryModuleTemplateBase();
 
+// The verified CategoryModuleTemplateBase<1> destructor (retail 0x005BF100) is owned by
+// CategoryModuleTemplateBase00DestructorThunk.cpp.
+template<> CategoryModuleTemplateBase<1>::~CategoryModuleTemplateBase();
+
 template class CategoryModuleInfo<0>;
 template class CategoryModuleInfo<1>;
 template class CategoryModuleInfo<2>;
