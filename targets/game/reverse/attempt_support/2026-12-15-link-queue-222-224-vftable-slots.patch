@@ -1,0 +1,24 @@
+diff --git a/game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDebugDisplay.cpp b/game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDebugDisplay.cpp
+index b42e5f36a1..a306bd5969 100644
+--- a/game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDebugDisplay.cpp
++++ b/game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDebugDisplay.cpp
+@@ -60,6 +60,19 @@ class DebugDisplayInterface
+ {
+ public:
+ 	virtual ~DebugDisplayInterface() {}
++	// Retail's vftable at 0x0110F898 is twelve slots: the destructor, then
++	// eleven slots that all point at the same _purecall stub.
++	virtual void pure01( void ) = 0;
++	virtual void pure02( void ) = 0;
++	virtual void pure03( void ) = 0;
++	virtual void pure04( void ) = 0;
++	virtual void pure05( void ) = 0;
++	virtual void pure06( void ) = 0;
++	virtual void pure07( void ) = 0;
++	virtual void pure08( void ) = 0;
++	virtual void pure09( void ) = 0;
++	virtual void pure10( void ) = 0;
++	virtual void pure11( void ) = 0;
+ };
+ 
+ // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/DebugDisplay.h
