@@ -7,7 +7,49 @@
 
 class StateMachine;
 
-extern const UnsignedInt g_0109A4C0[];
+void j_0004a22d();
+void j_00026c60();
+void j_00009412();
+void j_00011630();
+void j_00048a95();
+void j_0001c6b6();
+void j_0004abd3();
+void j_0003c808();
+void j_00028b87();
+void j_00023416();
+void j_00015d9d();
+void j_000273bd();
+void j_0002cb42();
+void j_00021a7b();
+void j_000351b1();
+void j_00007405();
+void j_00016b3a();
+void j_0000cdb5();
+
+// Retail .rdata 0x0109A4C0, 72 bytes: AIAttackApproachTargetState's 18-slot
+// vftable, every slot an ILT thunk (slot 4 onEnter, 5 onExit, 17 computePath).
+// @ai-generated
+extern const UnsignedInt g_0109A4C0[] =
+{
+	(UnsignedInt)&::j_0004a22d,
+	(UnsignedInt)&::j_00026c60,
+	(UnsignedInt)&::j_00009412,
+	(UnsignedInt)&::j_00011630,
+	(UnsignedInt)&::j_00048a95,
+	(UnsignedInt)&::j_0001c6b6,
+	(UnsignedInt)&::j_0004abd3,
+	(UnsignedInt)&::j_0003c808,
+	(UnsignedInt)&::j_00028b87,
+	(UnsignedInt)&::j_00023416,
+	(UnsignedInt)&::j_00015d9d,
+	(UnsignedInt)&::j_000273bd,
+	(UnsignedInt)&::j_0002cb42,
+	(UnsignedInt)&::j_00021a7b,
+	(UnsignedInt)&::j_000351b1,
+	(UnsignedInt)&::j_00007405,
+	(UnsignedInt)&::j_00016b3a,
+	(UnsignedInt)&::j_0000cdb5,
+};
 
 class State
 {
