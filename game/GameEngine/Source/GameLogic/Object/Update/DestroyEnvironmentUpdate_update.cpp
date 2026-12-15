@@ -41,7 +41,35 @@ public:
 	virtual void apply(float value);
 };
 
-BfmeDestroyable *bfmeFindModule();
+class BfmeModuleInterface
+{
+public:
+#define BFME_MODULE_SLOT(n) virtual void slot##n();
+	BFME_MODULE_SLOT(00) BFME_MODULE_SLOT(01) BFME_MODULE_SLOT(02) BFME_MODULE_SLOT(03)
+	BFME_MODULE_SLOT(04) BFME_MODULE_SLOT(05) BFME_MODULE_SLOT(06) BFME_MODULE_SLOT(07)
+	BFME_MODULE_SLOT(08) BFME_MODULE_SLOT(09) BFME_MODULE_SLOT(10) BFME_MODULE_SLOT(11)
+	BFME_MODULE_SLOT(12) BFME_MODULE_SLOT(13) BFME_MODULE_SLOT(14) BFME_MODULE_SLOT(15)
+	BFME_MODULE_SLOT(16) BFME_MODULE_SLOT(17) BFME_MODULE_SLOT(18) BFME_MODULE_SLOT(19)
+	BFME_MODULE_SLOT(20) BFME_MODULE_SLOT(21) BFME_MODULE_SLOT(22) BFME_MODULE_SLOT(23)
+	BFME_MODULE_SLOT(24) BFME_MODULE_SLOT(25) BFME_MODULE_SLOT(26) BFME_MODULE_SLOT(27)
+	BFME_MODULE_SLOT(28) BFME_MODULE_SLOT(29)
+#undef BFME_MODULE_SLOT
+	virtual BfmeDestroyable *bfmeFind();
+};
+
+// TU-local copy of retail 0x0028CCD0 (matched in Bfme5OwnedObjectRelease.cpp): compiled
+// with its caller so the private EAX convention is reproduced instead of a cross-TU call.
+// absent-from-retail copy.
+// @ai-edited
+static __declspec(noinline) BfmeDestroyable *bfmeFindModule(Object *obj)
+{
+	for (char **u = *reinterpret_cast<char ***>(reinterpret_cast<char *>(obj) + 0x1F0); *u; ++u) {
+		BfmeDestroyable *found = reinterpret_cast<BfmeModuleInterface *>(*u + 0xC)->bfmeFind();
+		if (found)
+			return found;
+	}
+	return 0;
+}
 int rva0028D0C0();
 
 class Gen_0028CF50
@@ -56,7 +84,6 @@ public:
 	virtual UpdateSleepTime update();
 };
 
-#pragma comment(linker, "/alternatename:?bfmeFindModule@@YAPAVBfmeDestroyable@@XZ=?d_0028ccd0@@YAXXZ")
 
 // ?update@DestroyEnvironmentUpdate@@UAE?AW4UpdateSleepTime@@XZ
 UpdateSleepTime DestroyEnvironmentUpdate::update()
@@ -94,7 +121,7 @@ UpdateSleepTime DestroyEnvironmentUpdate::update()
 	Object *object = logic->findObjectByID((int)*objectId);
 	if (object != 0)
 	{
-		BfmeDestroyable *module = bfmeFindModule();
+		BfmeDestroyable *module = bfmeFindModule(object);
 		if (module != 0)
 			module->apply(-1.0f / (float)(unsigned int)data->m_duration);
 	}
