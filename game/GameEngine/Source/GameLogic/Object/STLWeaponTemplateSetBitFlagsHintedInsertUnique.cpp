@@ -32,6 +32,28 @@ class BitFlags
 {
 public:
 	unsigned int m_bits;
+	bool test(int pos) const { return (m_bits & (1u << (pos & 0x1f))) != 0; }
+};
+
+// @ai-edited: the retail 0x00010B1D thunk and 0x001407A0 loop live here as
+// identical COMDATs (formerly strong defs in SparseMatchFinderMapHelperThunks.cpp).
+class WeaponMapHelperShim
+{
+public:
+	__declspec(noinline) bool call(const BitFlags<17> &a, const BitFlags<17> &b) const
+	{
+		int i;
+		for (i = 0; i < 11; ++i)
+		{
+			bool aVal = a.test(i);
+			bool bVal = b.test(i);
+			if (aVal && bVal) continue;
+			if (!aVal && !bVal) continue;
+			if (!aVal) return true;
+			return false;
+		}
+		return false;
+	}
 };
 
 template <class Set, class Flags>
@@ -42,7 +64,7 @@ public:
 	{
 		__declspec(noinline) bool operator()(const Flags &a, const Flags &b) const
 		{
-			return a.m_bits < b.m_bits;
+			return ((const WeaponMapHelperShim *)this)->call(a, b);
 		}
 	};
 };
