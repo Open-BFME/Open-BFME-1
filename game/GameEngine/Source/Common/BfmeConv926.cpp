@@ -32,21 +32,8 @@ public:
 class GameWindow;
 void GadgetListBoxSetItemData(GameWindow *listBox, void *data, int row, int column);
 
-class BfmeThing926A
-{
-public:
-	void bfmeGo926A(void *a, void *b);
-	BfmeKeyLC *m_bfmeKey;
-};
-
-void BfmeThing926A::bfmeGo926A(void *a, void *b)
-{
-	BfmeKeyLC *k = m_bfmeKey;
-	if (k) {
-		BfmeNodeLC *o = k->bfmeFindLC();
-		GadgetListBoxSetItemData((GameWindow *)o->m_bfmeP, b, (int)a, 0);
-	}
-}
+// bfmeGo926A (0x004B5C00) lives in Gadget/GadgetImageComboBox.cpp: its caller there
+// needs the visible noinline body for the exact stack frame.
 
 BfmeNodeLC *bfmeMake926B(void);
 

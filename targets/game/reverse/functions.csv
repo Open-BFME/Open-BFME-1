@@ -30327,7 +30327,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeGo925C@BfmeThing925C@@QAEXXZ,,0x004B5B70,22,game/GameEngine/Source/Common/BfmeConv925.cpp,matched,
 ?bfmeGo925D@BfmeThing925D@@QAEXPAX@Z,,0x004B5B90,29,game/GameEngine/Source/Common/BfmeConv925.cpp,matched,
 ?bfmeGo925E@BfmeThing925E@@QAEHXZ,,0x004B5C60,27,game/GameEngine/Source/Common/BfmeConv925.cpp,matched,
-?bfmeGo926A@BfmeThing926A@@QAEXPAX0@Z,,0x004B5C00,38,game/GameEngine/Source/Common/BfmeConv926.cpp,matched,
 ?bfmeGo926B@@YAXPAVBfmeKeyLC@@D@Z,,0x004BCB70,42,game/GameEngine/Source/Common/BfmeConv926.cpp,matched,
 ?bfmeGo926D@BfmeThing926D@@QAEHPAX@Z,,0x0022F280,42,game/GameEngine/Source/Common/BfmeConv926.cpp,matched,
 ?bfmeGo927A@BfmeThing927A@@QAEXXZ,,0x0037EAC0,28,game/GameEngine/Source/Common/BfmeConv927.cpp,matched,
@@ -173469,3 +173468,4 @@ uw_00c2bb2b,,0x00C2BB2B,11,game/GameEngine/Source/GameNetwork/GameSpy/BuddyMessa
 ?areModulesReady@Object@@QBE_NXZ,,0x002ED260,7,game/GameEngine/Source/GameLogic/Object/ObjectAreModulesReady.cpp,matched,model=claude-sonnet-5-5;host=ymo-workstation
 ??RMapHelper@?$SparseMatchFinder@VWeaponTemplateSet@@V?$BitFlags@$0BB@@@@@QBE_NABV?$BitFlags@$0BB@@@0@Z,,0x00010B1D,5,game/GameEngine/Source/GameLogic/Object/STLWeaponTemplateSetBitFlagsHintedInsertUnique.cpp,matched,model=claude-sonnet-5-5;host=ymo-workstation
 ?call@WeaponMapHelperShim@@QBE_NABV?$BitFlags@$0BB@@@0@Z,,0x001407A0,75,game/GameEngine/Source/GameLogic/Object/STLWeaponTemplateSetBitFlagsHintedInsertUnique.cpp,matched,model=claude-sonnet-5-5;host=ymo-workstation
+?bfmeGo926A@BfmeThing926A@@QAEXPAX0@Z,,0x004B5C00,38,game/GameEngine/Source/GameClient/GUI/Gadget/GadgetImageComboBox.cpp,matched,Re-homed from BfmeConv926.cpp: ImageComboBox TU needs the visible noinline body; removes duplicate definition (link queue #212);model=claude-sonnet-5-5;host=ymo-workstation
