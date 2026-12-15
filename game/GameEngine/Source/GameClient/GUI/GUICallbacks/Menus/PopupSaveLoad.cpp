@@ -61,7 +61,13 @@
 // BFME's matched GameState::saveGame takes a fifth Bool argument. Adapt only
 // this TU's vendored declaration; other GameState methods retain their ABI.
 #define saveGame(a, b, c, d) saveGame(a, b, c, d, Bool showMessage = TRUE)
+#include "Common/MessageStream.h"
+// BFME defines the AvailableGameInfo copy constructor out of line (retail
+// 0x0010DFC0, AvailableGameInfoCopy.cpp); declare it so the by-value loadGame
+// argument calls it instead of emitting a second COMDAT copy.
+#define prev prev; AvailableGameInfo(const AvailableGameInfo &)
 #include "Common/GameState.h"
+#undef prev
 #undef saveGame
 #include "Common/MessageStream.h"
 #include "GameClient/CampaignManager.h"
