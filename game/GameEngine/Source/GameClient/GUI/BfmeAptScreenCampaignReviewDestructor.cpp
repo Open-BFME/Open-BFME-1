@@ -17,10 +17,10 @@ private:
 	BfmeAptScreenBaseLayout<> m_primaryStorage;
 };
 
-class BfmeAptFunctorMarker
+class __declspec(novtable) BfmeAptFunctorMarker
 {
 public:
-	virtual void marker() = 0;
+	virtual ~BfmeAptFunctorMarker() {}
 };
 
 class Shell
