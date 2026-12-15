@@ -1,11 +1,15 @@
 // One more: a copy constructor that carries eighteen fields.
 
+// The vfptr is retail's own vftable at 0x01085DE0 (dir32_addresses.csv), named
+// ??_7DamageInfoInput@@6B@ as in Rva000ED2D0Ctor.cpp, so this TU emits no vtable copy.
+extern "C" const void *__identifier("??_7DamageInfoInput@@6B@")[];
+
 class Gen_001C07A0
 {
 public:
 	Gen_001C07A0(const Gen_001C07A0 &other);
-	virtual void bfmeTick(void) = 0;
 private:
+	void *m_bfmeVptr;							// +0x00
 	int m_bfmeA;								// +0x04
 	unsigned short m_bfmeB;						// +0x08
 	unsigned short m_bfmeGap;					// +0x0a
@@ -30,6 +34,7 @@ private:
 
 Gen_001C07A0::Gen_001C07A0(const Gen_001C07A0 &other)
 {
+	m_bfmeVptr = (void *)__identifier("??_7DamageInfoInput@@6B@");
 	m_bfmeA = other.m_bfmeA;
 	m_bfmeB = other.m_bfmeB;
 	m_bfmeC = other.m_bfmeC;
