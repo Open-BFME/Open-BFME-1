@@ -2820,7 +2820,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CastleMemberBehavior@@QAE@PAVThing@@PBVModuleData@@@Z,,0x0036CEA0,84,game/GameEngine/Source/GameLogic/Object/Behavior/CastleMemberBehaviorConstructor.cpp,matched,Open-BFME5 two-round module constructor
 ??0CastleMemberBehaviorModuleData@@QAE@XZ,,0x0036CDD0,58,game/GameEngine/Source/GameLogic/Object/Behavior/CastleMemberBehaviorModuleDataCtor.cpp,matched,ModuleFactory data-create proc for CastleMemberBehavior reaches this ICF-folded constructor
 ??0CastleUpgrade@@QAE@PAVThing@@PBVModuleData@@@Z,,0x002D3E30,53,game/GameEngine/Source/GameLogic/Object/Upgrade/CastleUpgrade.cpp,matched,Luna Open-BFME5.0 clean C++ empty UpgradeModule derivative
-??0CastleUpgradeModuleData@@QAE@XZ,,0x00129C10,90,game/GameEngine/Source/GameLogic/Object/Upgrade/CastleUpgradeModuleDataCtorThunk.cpp,matched,Open-BFME5 exact C++ ICF-alias module-data constructor
 ??0CaveContain@@QAE@PAVThing@@PBVModuleData@@@Z,,0x00219B90,129,game/GameEngine/Source/GameLogic/Object/Contain/CaveContainCtorThunk.cpp,matched,Open-BFME5 clean C++ module ctor; field base at +0xD8; immediate tail store
 ??0CellGrid@@QAE@HHMM@Z,,0x001B1830,516,game/GameEngine/Source/GameLogic/System/BfmeCellGrid.cpp,matched,Clean BfmeCellGrid allocation and initialization constructor
 ??0Cftp@@QAE@XZ,,0x00885AD0,18,game/Libraries/Source/WWVegas/WWDownload/CftpConstructorThunk.cpp,matched,Open-BFME5 exact C++ constructor byte prefix replacing MASM dump;object-symbol=??0Cftp@@QAE@XZ

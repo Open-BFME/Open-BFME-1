@@ -1382,7 +1382,6 @@ functions	0x00129810	?parseFromINI@?$BitFlags@$0HE@@@SAXPAVINI@@PAX1PBX@Z
 functions	0x00129AC0	?addModuleInternal@ModuleFactory@@IAEXPBX00HABVAsciiString@@H@Z
 functions	0x00129C10	??0ArmorUpgradeModuleData@@QAE@XZ
 functions	0x00129C10	??0AttributeModifierUpgradeModuleData@@QAE@XZ
-functions	0x00129C10	??0CastleUpgradeModuleData@@QAE@XZ
 functions	0x00129C10	??0DelayedUpgradeModuleData@@QAE@XZ
 functions	0x00129C10	??0GarrisonUpgradeModuleData@@QAE@XZ
 functions	0x00129C10	??0LevelUpUpgradeModuleData@@QAE@XZ
