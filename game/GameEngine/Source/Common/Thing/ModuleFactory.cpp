@@ -566,7 +566,11 @@ public: \
 #include "GameLogic/Module/MissileAIUpdate.h"
 #include "GameLogic/Module/NeutronMissileUpdate.h"
 #include "GameLogic/Module/OCLUpdate.h"
+#pragma push_macro("MAKE_STANDARD_MODULE_MACRO")
+#undef MAKE_STANDARD_MODULE_MACRO
+#define MAKE_STANDARD_MODULE_MACRO( cls ) BFME_DECLARED_MODULE_MACRO( cls )
 #include "GameLogic/Module/PhysicsUpdate.h"
+#pragma pop_macro("MAKE_STANDARD_MODULE_MACRO")
 #ifdef ALLOW_SURRENDER
 #include "GameLogic/Module/POWTruckAIUpdate.h"
 #endif
