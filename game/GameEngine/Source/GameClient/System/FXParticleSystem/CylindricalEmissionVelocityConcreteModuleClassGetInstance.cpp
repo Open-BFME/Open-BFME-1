@@ -16,6 +16,9 @@ extern template FXParticleSystem::CategoryModuleClass<4> *
 // inline semantic view is needed only so MSVC7.1 materializes their body
 // inside the guarded function-local static.
 
+void j_0003ddc5();
+void j_000277d2();
+
 namespace FXParticleSystem
 {
 
@@ -51,7 +54,14 @@ typedef ModuleTag<4, CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY,
 // declarations; their DIR32 relocations are checked against those operands.
 extern void **cylindricalEmissionVelocitySourceAt4;
 extern void **cylindricalEmissionVelocitySourceAt8;
-extern void *cylindricalEmissionVelocityVtable[];
+// Retail .rdata 0x01110F00, 8 bytes: this ConcreteModuleClass's two-slot vftable
+// (createTemplate overloads through ILT slots j_0003ddc5 and j_000277d2).
+// @ai-generated
+void *cylindricalEmissionVelocityVtable[] =
+{
+	(void *)&::j_0003ddc5,
+	(void *)&::j_000277d2,
+};
 
 template <>
 class ConcreteModuleClass<CylindricalEmissionVelocityTag>

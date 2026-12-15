@@ -16,6 +16,9 @@ extern template FXParticleSystem::CategoryModuleClass<4> *
 // inline semantic view is needed only so MSVC7.1 materializes their body
 // inside the guarded function-local static.
 
+void j_00042050();
+void j_0001ec63();
+
 namespace FXParticleSystem
 {
 
@@ -51,7 +54,14 @@ typedef ModuleTag<4, HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY,
 // declarations; their DIR32 relocations are checked against those operands.
 extern void **hemisphericalEmissionVelocitySourceAt4;
 extern void **hemisphericalEmissionVelocitySourceAt8;
-extern void *hemisphericalEmissionVelocityVtable[];
+// Retail .rdata 0x01110EF4, 8 bytes: this ConcreteModuleClass's two-slot vftable
+// (createTemplate overloads through ILT slots j_00042050 and j_0001ec63).
+// @ai-generated
+void *hemisphericalEmissionVelocityVtable[] =
+{
+	(void *)&::j_00042050,
+	(void *)&::j_0001ec63,
+};
 
 template <>
 class ConcreteModuleClass<HemisphericalEmissionVelocityTag>
