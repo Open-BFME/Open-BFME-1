@@ -11,12 +11,22 @@
 
 #include "Common/AsciiString.h"
 
-class SaveGameInfo
+// The member copy is retail 0x0010DB80, reached through the ILT at 0x00029B86
+// (?j_00029b86@@YAXXZ -> 0x0010DB80). That body is the row
+// ??0Gen_0010DB80@@QAE@ABV0@@Z, matched in Common/BfmeNineMemberCopyWL.cpp
+// (189 B, the nine-member copy constructor), and nothing defines the
+// SaveGameInfo spelling this view declared -- so the call was unresolved. Call
+// the row's own name instead: it is one body, thiscall to thiscall, and the
+// caller keeps the same bytes because the REL32 still encodes the ILT the
+// compiler emits for it.
+class Gen_0010DB80
 {
 public:
-	SaveGameInfo(const SaveGameInfo &other);
+	Gen_0010DB80(const Gen_0010DB80 &other);
 
 private:
+	// 0x30 bytes: the copy leaves the two pointers that follow at +0x34 and
+	// +0x38, so the sub-object occupies +0x04..+0x34 of AvailableGameInfo.
 	char m_data[0x30];
 };
 
@@ -25,7 +35,7 @@ struct AvailableGameInfo
 	AvailableGameInfo(const AvailableGameInfo &other);
 
 	AsciiString filename;
-	SaveGameInfo saveGameInfo;
+	Gen_0010DB80 saveGameInfo;
 	AvailableGameInfo *next;
 	AvailableGameInfo *prev;
 };
