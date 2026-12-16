@@ -18,18 +18,30 @@ class Rva004A8F10Gate
 {
 public:
 	bool isSet( void );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000330dc@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?isSet@Rva004A8F10Gate@@QAE_NXZ=?j_000330dc@@YAXXZ")
 };
 
 class Rva004A8F10Sink
 {
 public:
 	int send( void *data, bool second, bool first );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00044409@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?send@Rva004A8F10Sink@@QAEHPAX_N1@Z=?j_00044409@@YAXXZ")
 };
 
 class Rva004A8F10CurrentOwner
 {
 public:
 	int current( void );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00035c92@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?current@Rva004A8F10CurrentOwner@@QAEHXZ=?j_00035c92@@YAXXZ")
 };
 
 class PlayerList;

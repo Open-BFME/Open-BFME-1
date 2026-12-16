@@ -15,6 +15,10 @@ class BfmeVecRQ
 {
 public:
 	void bfmeInsertRQ(void **where, void **key);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00034d7e@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeInsertRQ@BfmeVecRQ@@QAEXPAPAX0@Z=?j_00034d7e@@YAXXZ")
 
 	void **m_bfmeBeginRQ;
 	void **m_bfmeEndRQ;

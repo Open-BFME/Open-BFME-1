@@ -65,7 +65,15 @@ class Rva00475680Tree
 {
 public:
 	Rva00475680Node *find( const AsciiString &key ) const;
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000019c9@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?find@Rva00475680Tree@@QBEPAURva00475680Node@@ABVAsciiString@@@Z=?j_000019c9@@YAXXZ")
 	Rva004779C0Vector **at( const AsciiString &key );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00032a3d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?at@Rva00475680Tree@@QAEPAPAVRva004779C0Vector@@ABVAsciiString@@@Z=?j_00032a3d@@YAXXZ")
 
 	Rva00475680Node *m_header;
 };

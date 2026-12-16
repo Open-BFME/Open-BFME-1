@@ -2,6 +2,10 @@ class BfmeObjAS
 {
 public:
 	void bfmeClearAS(int what);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00031f7a@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeClearAS@BfmeObjAS@@QAEXH@Z=?j_00031f7a@@YAXXZ")
 	BfmeObjAS *bfmeParentAS(int which);
 };
 
@@ -12,6 +16,10 @@ class GameLogic;
 struct Rva00367E30Logic
 {
 	BfmeObjAS *bfmeFindAS(int id);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFindAS@Rva00367E30Logic@@QAEPAVBfmeObjAS@@H@Z=?j_0001f253@@YAXXZ")
 };
 
 extern GameLogic *TheGameLogic;
@@ -26,6 +34,10 @@ class BfmeHostAS
 public:
 	void bfmeResetAS(void *a, void *b);
 	void bfmeFinishAS(void *a, void *b);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000f975@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFinishAS@BfmeHostAS@@QAEXPAX0@Z=?j_0000f975@@YAXXZ")
 
 	unsigned char m_bfmeHeadAS[0xac];
 	int m_bfmeIdAS;

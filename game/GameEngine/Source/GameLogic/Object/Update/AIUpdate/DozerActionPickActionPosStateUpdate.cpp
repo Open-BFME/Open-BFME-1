@@ -52,6 +52,10 @@ class BfmeStructureToppleCoord2DCall
 {
 public:
 	Real toAngle() const;
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00046e52@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?toAngle@BfmeStructureToppleCoord2DCall@@QBEMXZ=?j_00046e52@@YAXXZ")
 };
 
 class GameLogic
@@ -181,6 +185,10 @@ public:
 	virtual DozerAIInterface *getDozerAIInterface();
 
 	void ignoreObstacle( Object *obj );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000315c@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?ignoreObstacle@AIUpdateInterface@@QAEXPAVObject@@@Z=?j_0000315c@@YAXXZ")
 
 	char m_unmodelled04[0x1C];
 	AICommandInterface m_commandInterface;

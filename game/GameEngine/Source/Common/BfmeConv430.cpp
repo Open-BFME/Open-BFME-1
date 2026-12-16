@@ -26,7 +26,15 @@ public:
 	virtual void bfmeSpareAZAb2();
 	virtual bool bfmeAskOneAZA();
 	void bfmeStepAZA();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00048d6a@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeStepAZA@BfmeThingAZA@@QAEXXZ=?j_00048d6a@@YAXXZ")
 	void bfmeSetAZA(int what);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002becc@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeSetAZA@BfmeThingAZA@@QAEXH@Z=?j_0002becc@@YAXXZ")
 	void bfmeGoAZA();
 	unsigned char m_bfmeHead[0x2c];
 	bool m_bfmeFlag;

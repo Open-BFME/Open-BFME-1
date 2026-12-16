@@ -23,6 +23,10 @@ class BFMEObjectLayerQuery
 {
 public:
 	Int getLayer() const;
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003a391@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?getLayer@BFMEObjectLayerQuery@@QBEHXZ=?j_0003a391@@YAXXZ")
 };
 
 class Object : public BFMEObjectLayerQuery
@@ -86,6 +90,10 @@ class Pathfinder
 {
 public:
 	PathfindCell *bfmeObjectCell(Object *object);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00022e5d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeObjectCell@Pathfinder@@QAEPAVPathfindCell@@PAVObject@@@Z=?j_00022e5d@@YAXXZ")
 	Bool worldToCell(const Coord3D *worldPosition, ICoord2D *cellIndex);
 	PathfindCell *getCell(PathfindLayerEnum layer, Int cellX, Int cellY);
 

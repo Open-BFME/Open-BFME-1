@@ -16,6 +16,10 @@ class BfmeXCQE
 {
 public:
 	void bfmeRunCQE(int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00008337@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeRunCQE@BfmeXCQE@@QAEXH@Z=?j_00008337@@YAXXZ")
 };
 
 class BfmeObjectView
@@ -50,6 +54,10 @@ class BfmeThingXV
 {
 public:
 	void bfmeStopXV();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00025806@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeStopXV@BfmeThingXV@@QAEXXZ=?j_00025806@@YAXXZ")
 };
 
 class BfmeHostCL;
@@ -58,6 +66,10 @@ class BfmePathCL
 {
 public:
 	void bfmeDropOneCL(BfmeHostCL *object);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00006d7f@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeDropOneCL@BfmePathCL@@QAEXPAVBfmeHostCL@@@Z=?j_00006d7f@@YAXXZ")
 };
 
 class AI
@@ -78,6 +90,16 @@ public:
 	char *text;
 	int tag;
 };
+// Retail pushes ThrowInfo VA 0x011DFE5C, which the data ledger owns as
+// ?g_guardTargetTypeThrowInfo@@3HA, before the _CxxThrowException import thunk.
+// `throw XferException(5,0)` would reference a fresh __TI1?AVXferException@@
+// COMDAT the DIR32 gate cannot own, so each site constructs the exception in POD
+// storage and throws through the recorded name, as GameLogicDoXfer.cpp and
+// MapPreviewImage.cpp do.
+extern int g_guardTargetTypeThrowInfo;
+extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
+struct TunnelTrackerXferErrorStorage { char *text; int tag; };
+#define THROW_XFER_TUNNEL(a, b) do { TunnelTrackerXferErrorStorage e_; ((XferException *)&e_)->XferException::XferException(a, b); _CxxThrowException(&e_, &g_guardTargetTypeThrowInfo); } while (0)
 
 class TunnelTracker
 {
@@ -104,7 +126,7 @@ void TunnelTracker::loadPostProcess()
 
 	if (m_containList.size() != 0)
 	{
-		throw XferException(5, 0);
+		THROW_XFER_TUNNEL(5, 0);
 		return;
 	}
 
@@ -113,7 +135,7 @@ void TunnelTracker::loadPostProcess()
 		object = reinterpret_cast<BfmeX1011 *>(TheGameLogic->findObjectByID(*it));
 		if (object == 0)
 		{
-			throw XferException(5, 0);
+			THROW_XFER_TUNNEL(5, 0);
 			return;
 		}
 

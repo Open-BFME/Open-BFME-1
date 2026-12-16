@@ -105,6 +105,10 @@ class CommandSetShim
 {
 public:
 	const CommandButton *getCommandButton(Int index) const;
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00003f80@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?getCommandButton@CommandSetShim@@QBEPBVCommandButton@@H@Z=?j_00003f80@@YAXXZ")
 };
 
 // BFME stores the button name at +0x0C.  Its string data length is the word at
@@ -138,6 +142,10 @@ class AsciiStringCompareShim
 {
 public:
 	Int compare(const AsciiString &other) const;
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000220c5@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?compare@AsciiStringCompareShim@@QBEHABVAsciiString@@@Z=?j_000220c5@@YAXXZ")
 };
 
 class ControlBar

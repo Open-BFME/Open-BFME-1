@@ -35,7 +35,15 @@ class BfmeSub1CC_EC3
 {
 public:
 	float queryCached(Object *val);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001ff19@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?queryCached@BfmeSub1CC_EC3@@QAEMPAVObject@@@Z=?j_0001ff19@@YAXXZ")
 	void cache1B4980(float value, unsigned int frames);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00013016@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?cache1B4980@BfmeSub1CC_EC3@@QAEXMI@Z=?j_00013016@@YAXXZ")
 };
 
 class AIUpdateInterface

@@ -47,6 +47,10 @@ public:
 	BFMEFlagName(const AsciiString &canonical, const AsciiString &name) :
 		m_canonical(canonical), m_name(name) {}
 	~BFMEFlagName();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000444ea@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1BFMEFlagName@@QAE@XZ=?j_000444ea@@YAXXZ")
 
 private:
 	AsciiString m_canonical;
@@ -64,6 +68,10 @@ struct BFMEFlagMap
 {
 	BFMEFlagMapNode *m_header;
 	__declspec(nothrow) BFMEFlagMapNode *find(const BFMEFlagName &name);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000243cf@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?find@BFMEFlagMap@@QAEPAUBFMEFlagMapNode@@ABVBFMEFlagName@@@Z=?j_000243cf@@YAXXZ")
 };
 
 class BFMEScriptEngineFlagLookup
@@ -73,6 +81,10 @@ public:
 
 private:
 	AsciiString canonicalFlagName(const AsciiString &name);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00036336@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?canonicalFlagName@BFMEScriptEngineFlagLookup@@AAE?AVAsciiString@@ABV2@@Z=?j_00036336@@YAXXZ")
 	char m_flagMapPad[0x1604C];
 	BFMEFlagMap m_flags;
 };

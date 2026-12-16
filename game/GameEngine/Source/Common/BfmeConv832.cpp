@@ -37,6 +37,10 @@ public:
 	unsigned char m_padding[0x1b0];
 	BfmeMsgHandler *m_handler;
 	int notify();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000290d2@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?notify@BfmeMgr19E@@QAEHXZ=?j_000290d2@@YAXXZ")
 };
 
 // The retail global at 0x012F19E8, named by its one linked-build definition
@@ -129,6 +133,10 @@ class BfmeSubMap3B3
 {
 public:
 	void** insert(void *key);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00038b22@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?insert@BfmeSubMap3B3@@QAEPAPAXPAX@Z=?j_00038b22@@YAXXZ")
 };
 
 class BfmeMap3B3

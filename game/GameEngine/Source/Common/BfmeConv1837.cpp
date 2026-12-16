@@ -7,6 +7,10 @@
 #pragma comment(linker, "/alternatename:?bfmeNotifyXA@@YGXH@Z=?j_00010aa0@@YAXXZ")
 void __stdcall bfmeNotifyXA(int kind);
 void __cdecl bfmeReleaseXA(void *item);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00012e90@@YAXXZ, a matched
+// gen-thunk that pin_consistency routes to the body the call was byte-matched
+// against, so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeReleaseXA@@YAXPAX@Z=?j_00012e90@@YAXXZ")
 
 class BfmeStateXA
 {
@@ -15,7 +19,15 @@ public:
 
 	void bfmeApplyXA(void *item, int kind);
 	void bfmeFlushXA();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00014182@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFlushXA@BfmeStateXA@@QAEXXZ=?j_00014182@@YAXXZ")
 	void bfmeDoneXA();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00004156@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeDoneXA@BfmeStateXA@@QAEXXZ=?j_00004156@@YAXXZ")
 
 	unsigned char m_bfmeHeadXA[0x40];
 	void *m_bfmeFirstXA;

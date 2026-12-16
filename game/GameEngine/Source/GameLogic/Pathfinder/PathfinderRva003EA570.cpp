@@ -127,6 +127,10 @@ public:
 
 	// Retail 0x001C2380 (ILT 0x0001D31D); its semantic name is not evidenced.
 	Real rva001C2380(const Coord3D *pos, const Object *other, const Coord3D *goalPos) const;
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001d31d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?rva001C2380@Object@@QBEMPBUCoord3D@@PBV1@0@Z=?j_0001d31d@@YAXXZ")
 
 	char m_unreconstructed_044[0x74 - 0x44];
 	UnsignedInt m_id;
@@ -167,9 +171,17 @@ class Pathfinder
 {
 public:
 	Int bfmeCheckAttackViewHelper(Object *object, Coord3D *pos, void *ids);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00005484@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeCheckAttackViewHelper@Pathfinder@@QAEHPAVObject@@PAUCoord3D@@PAX@Z=?j_00005484@@YAXXZ")
 	Int bfmeCheckAttackViewAltHelper(Object *object, Coord3D *pos, void *ids);
 	// Retail 0x003E4DA0 (ILT 0x00037196).
 	Bool rva003E4DA0(const Object *source, const Coord3D *goalPos);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00037196@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?rva003E4DA0@Pathfinder@@QAE_NPBVObject@@PBUCoord3D@@@Z=?j_00037196@@YAXXZ")
 
 	Bool isAttackViewBlockedByObstacle(const Object *source, const Coord3D &goalPos,
 		const Object *target);

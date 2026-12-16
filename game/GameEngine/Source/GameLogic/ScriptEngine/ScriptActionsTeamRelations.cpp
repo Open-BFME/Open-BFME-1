@@ -35,7 +35,15 @@ public:
 	}
 
 	void setOverrideTeamRelationship(unsigned int id, int relation);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000340b3@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?setOverrideTeamRelationship@Team@@QAEXIH@Z=?j_000340b3@@YAXXZ")
 	void removeOverrideTeamRelationship(unsigned int id);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001a48d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?removeOverrideTeamRelationship@Team@@QAEXI@Z=?j_0001a48d@@YAXXZ")
 	void getTeamAsAIGroup(AIGroup *group);
 
 private:

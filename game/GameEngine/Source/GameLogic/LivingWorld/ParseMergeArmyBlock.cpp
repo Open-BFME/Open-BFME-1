@@ -33,7 +33,15 @@ class Rva003B8500Record
 {
 public:
 	Rva003B8500Record();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00033942@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0Rva003B8500Record@@QAE@XZ=?j_00033942@@YAXXZ")
 	~Rva003B8500Record();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00013228@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Rva003B8500Record@@QAE@XZ=?j_00013228@@YAXXZ")
 
 private:
 	char m_body[ 0x14 ];
@@ -57,6 +65,10 @@ class Rva003B8500Owner
 {
 public:
 	void append( Rva003B8500Record *record );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00016cf2@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?append@Rva003B8500Owner@@QAEXPAVRva003B8500Record@@@Z=?j_00016cf2@@YAXXZ")
 };
 
 // ?ParseMergeArmyBlock@@YAXPAVINI@@PAX1PBX@Z

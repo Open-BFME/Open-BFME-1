@@ -4,6 +4,10 @@ class Rva00199180Held
 {
 public:
 	void release();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000384e7@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?release@Rva00199180Held@@QAEXXZ=?j_000384e7@@YAXXZ")
 };
 
 struct Rva00199180Slot
@@ -17,6 +21,10 @@ class Rva00199180Tail
 {
 public:
 	~Rva00199180Tail();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000023d8@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Rva00199180Tail@@QAE@XZ=?j_000023d8@@YAXXZ")
 };
 
 class Rva00199180Owner

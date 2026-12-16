@@ -27,6 +27,10 @@ class BfmeActionsESE
 {
 public:
 	char bfmeCheckESE(void *owner, BfmeThingESE *thing, void *ctx);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000338d4@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeCheckESE@BfmeActionsESE@@QAEDPAXPAVBfmeThingESE@@0@Z=?j_000338d4@@YAXXZ")
 };
 
 // The retail global at 0x012ED700 is EA's `ActionManager *TheActionManager`
@@ -42,6 +46,10 @@ class BfmeHostESE
 public:
 	void bfmeStepESE(BfmeThingESE *thing, void *ctx);
 	void bfmeDoAESE(BfmeThingESE *thing, void *ctx);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003c8cb@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeDoAESE@BfmeHostESE@@QAEXPAVBfmeThingESE@@PAX@Z=?j_0003c8cb@@YAXXZ")
 	void bfmeDoBESE(BfmeThingESE *thing, void *ctx);
 
 	unsigned char m_bfmeHeadESE[8];

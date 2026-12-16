@@ -14,6 +14,10 @@ class Glo012F1024Item
 public:
  void bfmeEnter(void);
  AsciiString name003A72F0(void);
+ // Nothing defines this name; its pin is the five-byte ILT ?j_0000ca95@@YAXXZ, a matched
+ // gen-thunk that pin_consistency routes to the body the call was byte-matched
+ // against, so bind it there.
+ #pragma comment(linker, "/alternatename:?name003A72F0@Glo012F1024Item@@QAE?AVAsciiString@@XZ=?j_0000ca95@@YAXXZ")
 };
 
 class Glo012F1024Entry
@@ -43,6 +47,10 @@ class Glo012F1028Type
 {
 public:
 	void m(const AsciiString &name);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00030b3e@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?m@Glo012F1028Type@@QAEXABVAsciiString@@@Z=?j_00030b3e@@YAXXZ")
 	char m_bfmeHead[0x28];
 	Glo012F1028Sub *m_bfmeSub;
 };

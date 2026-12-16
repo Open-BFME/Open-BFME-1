@@ -142,6 +142,10 @@ void Gen_00359B50::bfmeReserve(unsigned int count)
 	{
 		block = bfmeMoveTo(count, start, m_bfmeFinish);
 		bfmeReleaseOld();
+		// Nothing defines this name; its pin is the five-byte ILT ?j_00015e56@@YAXXZ, a matched
+		// gen-thunk that pin_consistency routes to the body the call was byte-matched
+		// against, so bind it there.
+		#pragma comment(linker, "/alternatename:?bfmeReleaseOld@Gen_00359B50@@QAEXXZ=?j_00015e56@@YAXXZ")
 	}
 	else if (count)
 	{

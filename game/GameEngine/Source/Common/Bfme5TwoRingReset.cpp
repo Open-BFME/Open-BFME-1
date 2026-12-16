@@ -1,6 +1,14 @@
 int g_bfmeRingReset;
 bool bfmeRingReady(void);
+// Nothing defines this name; its pin is the five-byte ILT ?j_0002c82c@@YAXXZ, a matched
+// gen-thunk that pin_consistency routes to the body the call was byte-matched
+// against, so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeRingReady@@YA_NXZ=?j_0002c82c@@YAXXZ")
 void bfmeRingPrepare(void);
+// Nothing defines this name; its pin is the five-byte ILT ?j_0002832b@@YAXXZ, a matched
+// gen-thunk that pin_consistency routes to the body the call was byte-matched
+// against, so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeRingPrepare@@YAXXZ=?j_0002832b@@YAXXZ")
 
 struct BfmeResetBlock
 {
@@ -14,6 +22,10 @@ class BfmeRingOwnerA
 {
 public:
 	void bfmeRelease(int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00039d97@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeRelease@BfmeRingOwnerA@@QAEXH@Z=?j_00039d97@@YAXXZ")
 	void bfmeClear(void)
 	{
 		if (m_bfmeCount != 0)

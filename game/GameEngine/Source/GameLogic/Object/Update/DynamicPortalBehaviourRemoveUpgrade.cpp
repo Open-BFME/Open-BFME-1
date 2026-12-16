@@ -18,6 +18,10 @@ class BfmeHostZJ
 {
 public:
 	BfmeTargetZJ *bfmeTopZJ();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000de9f@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeTopZJ@BfmeHostZJ@@QAEPAVBfmeTargetZJ@@XZ=?j_0000de9f@@YAXXZ")
 
 	unsigned char m_bfmeHeadZJ[0x204];
 	void *m_bfmeThingZJ;
@@ -27,7 +31,15 @@ class BfmeBaseZJ
 {
 public:
 	void bfmeStopZJ();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003c740@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeStopZJ@BfmeBaseZJ@@QAEXXZ=?j_0003c740@@YAXXZ")
 	void bfmeClearZJ();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00041970@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeClearZJ@BfmeBaseZJ@@QAEXXZ=?j_00041970@@YAXXZ")
 
 	unsigned char m_bfmeHeadZJ[8];
 	BfmeHostZJ *m_bfmeHostZJ;

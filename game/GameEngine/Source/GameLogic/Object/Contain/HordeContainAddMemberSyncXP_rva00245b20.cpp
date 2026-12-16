@@ -26,6 +26,10 @@ class Rva0023CDD0Owner
 {
 public:
 	Int rva0023cdd0( Int p2, Int *outFlag );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003087d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?rva0023cdd0@Rva0023CDD0Owner@@QAEHHPAH@Z=?j_0003087d@@YAXXZ")
 };
 
 // landed: game/GameEngine/Source/GameLogic/Object/Contain/Rva002459D0HordeMemberAdd.cpp
@@ -43,6 +47,10 @@ class HordeContain
 {
 public:
 	BfmeX1002 *bfmeFind1002( BfmeArg1002 *arg );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003f5da@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFind1002@HordeContain@@QAEPAUBfmeX1002@@PAUBfmeArg1002@@@Z=?j_0003f5da@@YAXXZ")
 };
 
 // pinned targets/game/reverse/symbols.csv: ?bfmeDo1037@BfmeG1037@@QAEXHH@Z @ 0x00013CCD
@@ -50,6 +58,10 @@ class BfmeG1037
 {
 public:
 	void bfmeDo1037( Int, Int );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00013ccd@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeDo1037@BfmeG1037@@QAEXHH@Z=?j_00013ccd@@YAXXZ")
 };
 
 // landed: game/GameEngine/Source/GameLogic/Object/ExperienceTrackerProgression.cpp

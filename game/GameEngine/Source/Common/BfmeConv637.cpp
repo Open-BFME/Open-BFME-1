@@ -20,13 +20,25 @@ class BfmeXCQE
 {
 public:
 	char bfmeKindCQE();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00012e3b@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeKindCQE@BfmeXCQE@@QAEDXZ=?j_00012e3b@@YAXXZ")
 	void bfmeRunCQE(int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00008337@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeRunCQE@BfmeXCQE@@QAEXH@Z=?j_00008337@@YAXXZ")
 };
 
 class BfmeSubCQE
 {
 public:
 	void bfmeAddCQE(BfmeArgCQE *what);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00005c22@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeAddCQE@BfmeSubCQE@@QAEXPAVBfmeArgCQE@@@Z=?j_00005c22@@YAXXZ")
 };
 
 class BfmeThingCQE

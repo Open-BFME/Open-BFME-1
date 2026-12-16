@@ -165,9 +165,17 @@ class AIGroup
 public:
 	char isReady();
 	void prepSpecial();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00006258@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?prepSpecial@AIGroup@@QAEXXZ=?j_00006258@@YAXXZ")
 	bool checkSpecial(const Coord3D *position, int commandSource);
 	void prepFollow(CommandSourceType commandSource, int flag);
 	void sendSpecial(const Coord3D *position, int commandSource, int b, int d, int zero);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001a6b3@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?sendSpecial@AIGroup@@QAEXPBUCoord3D@@HHHH@Z=?j_0001a6b3@@YAXXZ")
 
 	bool tryGroupSpecial(const Coord3D *position, int commandSource, int b, int c, int d);
 	void groupAttackMoveToPosition(const Coord3D *position, int maxShotsToFire,

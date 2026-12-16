@@ -20,6 +20,10 @@ class Rva000940F0Definition
 {
 public:
 	Rva000940F0Definition( const AsciiString &name, Bool flag );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00031502@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0Rva000940F0Definition@@QAE@ABVAsciiString@@_N@Z=?j_00031502@@YAXXZ")
 
 private:
 	char m_unreconstructed[ 12 ];
@@ -29,6 +33,10 @@ class Rva00094470Definition
 {
 public:
 	Rva00094470Definition( const AsciiString &name, Real value );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004848c@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0Rva00094470Definition@@QAE@ABVAsciiString@@M@Z=?j_0004848c@@YAXXZ")
 
 private:
 	char m_unreconstructed[ 16 ];

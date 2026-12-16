@@ -68,6 +68,10 @@ struct FxNode007764E0 { FxNode007764E0* next; FxNode007764E0* prev; FxNugget0077
 struct Rva0042D170Member04 {
  FxNode007764E0* head;
  Rva0042D170Member04(const Rva0042D170Member04&);
+ // Nothing defines this name; its pin is the five-byte ILT ?j_00033ec4@@YAXXZ, a matched
+ // gen-thunk that pin_consistency routes to the body the call was byte-matched
+ // against, so bind it there.
+ #pragma comment(linker, "/alternatename:??0Rva0042D170Member04@@QAE@ABU0@@Z=?j_00033ec4@@YAXXZ")
  ~Rva0042D170Member04() {
   FxNode007764E0* node=head->next;
   while(node!=head) { FxNode007764E0* old=node; node=node->next; _STL::allocator<FxNode007764E0>().deallocate(old,1); }

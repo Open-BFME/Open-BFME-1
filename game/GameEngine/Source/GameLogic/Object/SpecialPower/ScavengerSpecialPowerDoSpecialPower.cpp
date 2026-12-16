@@ -11,12 +11,20 @@ class Rva00265A00Result
 {
 public:
 	void touch();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00034383@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?touch@Rva00265A00Result@@QAEXXZ=?j_00034383@@YAXXZ")
 };
 
 class Rva00265A00Owner
 {
 public:
 	Rva00265A00Result *lookup( int key );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00020824@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?lookup@Rva00265A00Owner@@QAEPAVRva00265A00Result@@H@Z=?j_00020824@@YAXXZ")
 };
 
 struct Rva00265A00Record

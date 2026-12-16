@@ -96,7 +96,15 @@ class BfmeBBP
 {
 public:
 	void bfmeSetBP(int mode);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000c87e@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeSetBP@BfmeBBP@@QAEXH@Z=?j_0000c87e@@YAXXZ")
 	BfmeItemBP **bfmeListBP();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00021472@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeListBP@BfmeBBP@@QAEPAPAVBfmeItemBP@@XZ=?j_00021472@@YAXXZ")
 };
 
 class BfmeABM

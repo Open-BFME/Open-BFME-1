@@ -6,6 +6,10 @@ class WindowManager
 {
 public:
     void unidentified_000144bb(int value);
+    // Nothing defines this name; its pin is the five-byte ILT ?j_000144bb@@YAXXZ, a matched
+    // gen-thunk that pin_consistency routes to the body the call was byte-matched
+    // against, so bind it there.
+    #pragma comment(linker, "/alternatename:?unidentified_000144bb@WindowManager@@QAEXH@Z=?j_000144bb@@YAXXZ")
 };
 
 class Shell
@@ -116,6 +120,10 @@ class BfmeHost961
 {
 public:
     void bfmeFallback961(int first, int second);
+    // Nothing defines this name; its pin is the five-byte ILT ?j_0001c46d@@YAXXZ, a matched
+    // gen-thunk that pin_consistency routes to the body the call was byte-matched
+    // against, so bind it there.
+    #pragma comment(linker, "/alternatename:?bfmeFallback961@BfmeHost961@@QAEXHH@Z=?j_0001c46d@@YAXXZ")
 };
 
 class GameLogic : public BfmeHost961

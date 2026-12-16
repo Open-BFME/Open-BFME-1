@@ -6,6 +6,10 @@ class BfmeStateMachine
 {
 public:
 	BfmeTargetObject *getGoalObject();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000e570@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?getGoalObject@BfmeStateMachine@@QAEPAVBfmeTargetObject@@XZ=?j_0000e570@@YAXXZ")
 };
 
 #define BFME_EIGHT_SLOTS(prefix) \
@@ -33,6 +37,10 @@ public:
 	virtual char hasCurrentTarget();
 
 	BfmeTargetObject *resolveMeleeTarget(char includeContained);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000faa6@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?resolveMeleeTarget@BfmeTargetObject@@QAEPAV1@D@Z=?j_0000faa6@@YAXXZ")
 
 	unsigned char m_pad04[0x2c];
 	BfmeStateMachine *m_stateMachine;

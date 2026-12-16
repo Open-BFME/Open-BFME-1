@@ -205,6 +205,10 @@ class BfmeCommandButtonResolveILT
 {
 public:
 	BfmeCommandButtonDispatchILT *resolve();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000205cc@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?resolve@BfmeCommandButtonResolveILT@@QAEPAVBfmeCommandButtonDispatchILT@@XZ=?j_000205cc@@YAXXZ")
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Player.h
@@ -262,6 +266,10 @@ protected:
 
 private:
 	void setPortraitByObject( Object *obj );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002262e@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?setPortraitByObject@ControlBar@@AAEXPAVObject@@@Z=?j_0002262e@@YAXXZ")
 	void evaluateContextUI()
 	{
 		union { void (*raw)(); void (ControlBar::*fn)(); } call = { j_0000238d };

@@ -31,6 +31,10 @@ struct Rva003B88F0Record
 {
 	Rva003B88F0Record() : m_00( 0 ), m_04( 0 ), m_08( 0 ) {}
 	~Rva003B88F0Record();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004ae49@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Rva003B88F0Record@@QAE@XZ=?j_0004ae49@@YAXXZ")
 
 	Int m_00, m_04, m_08;
 };
@@ -51,6 +55,10 @@ class Rva003B88F0Owner
 {
 public:
 	void append( Rva003B88F0Record *record );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000280ba@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?append@Rva003B88F0Owner@@QAEXPAURva003B88F0Record@@@Z=?j_000280ba@@YAXXZ")
 };
 
 // ?Rva003B88F0ParseAnimObjectUpdate@@YAXPAVINI@@PAX1PBX@Z

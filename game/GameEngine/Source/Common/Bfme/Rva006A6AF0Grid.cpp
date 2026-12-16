@@ -3,6 +3,10 @@
 struct BfmeCellAF0
 {
 	void bfmeFill(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000038d7@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFill@BfmeCellAF0@@QAEXXZ=?j_000038d7@@YAXXZ")
 	int m_bfmeFirst;
 	char m_bfmeMiddle[0x0c];
 	int m_bfmeLast;
@@ -18,6 +22,10 @@ public:
 
 private:
 	void bfmeFinishCell(int group, int cell, void *arg0, void *arg1);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00001762@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFinishCell@Gen_006A6AF0@@AAEXHHPAX0@Z=?j_00001762@@YAXXZ")
 
 	char m_bfmePad[0x9D4];
 	BfmeCellAF0 m_bfmeCells[6];

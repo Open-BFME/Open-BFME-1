@@ -110,7 +110,15 @@ class Player
 public:
 	Bool isPlayerDead() const;
 	void bfmeObjectEnteringInfluence(Object *object);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00029875@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeObjectEnteringInfluence@Player@@QAEXPAVObject@@@Z=?j_00029875@@YAXXZ")
 	void bfmeObjectLeavingInfluence(Object *object);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000eaca@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeObjectLeavingInfluence@Player@@QAEXPAVObject@@@Z=?j_0000eaca@@YAXXZ")
 
 	PlayerType getPlayerType() const { return m_playerType; }
 

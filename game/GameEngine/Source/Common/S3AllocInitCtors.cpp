@@ -160,6 +160,10 @@ Gen_00764DA0::Gen_00764DA0(int flags)
 	Bool ok;
 
 	bfmeInit(&ok, 0);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00043306@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeInit@Gen_00764DA0@@AAEXPA_NH@Z=?j_00043306@@YAXXZ")
 
 	m_bfmePtr = bfmeAllocNode(0x48);
 }

@@ -220,6 +220,10 @@ Gen_00764C70::Gen_00764C70(int flags)
 	Bool ok;
 
 	bfmeInit(&ok, 0);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002f018@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeInit@Gen_00764C70@@AAEXPA_NH@Z=?j_0002f018@@YAXXZ")
 
 	BfmeRing *ring = (BfmeRing *)bfmeAllocNode(0x1c);
 

@@ -16,7 +16,15 @@ class BfmeVector12DK
 public:
 	BfmeVector12DK(const BfmeVector12DK &other);
 	BfmeAllocatorDK *bfmeGetAllocator(BfmeAllocatorDK *result) const;
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00008580@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeGetAllocator@BfmeVector12DK@@QBEPAUBfmeAllocatorDK@@PAU2@@Z=?j_00008580@@YAXXZ")
 	void bfmeInitialize(int count, const BfmeAllocatorDK *allocator);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00028b28@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeInitialize@BfmeVector12DK@@QAEXHPBUBfmeAllocatorDK@@@Z=?j_00028b28@@YAXXZ")
 
 private:
 	BfmeRecord12DK *m_start;

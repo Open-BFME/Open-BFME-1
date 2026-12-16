@@ -8,6 +8,10 @@ class BfmeElemCC
 {
 public:
 	~BfmeElemCC(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000145bf@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1BfmeElemCC@@QAE@XZ=?j_000145bf@@YAXXZ")
 
 	char m_bfmePadECC[0x14];
 };
@@ -16,6 +20,10 @@ class BfmeRegistryCC
 {
 public:
 	void bfmeForgetCC(void *owner);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002cab1@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeForgetCC@BfmeRegistryCC@@QAEXPAX@Z=?j_0002cab1@@YAXXZ")
 };
 
 // Retail 0x012F1270 is EA's `Display *TheDisplay` (defined in
@@ -38,6 +46,10 @@ public:
 	virtual ~BfmeOwnerCC(void);
 
 	void bfmeCleanupCC(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00047fb4@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeCleanupCC@BfmeOwnerCC@@QAEXXZ=?j_00047fb4@@YAXXZ")
 
 	char m_bfmePadCC[0x28];
 	BfmeElemCC m_bfmeElemsCC[1];

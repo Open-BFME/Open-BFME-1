@@ -106,6 +106,10 @@ class BfmeSubFFC
 {
 public:
 	void bfmeTailFFC(int f);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001c882@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeTailFFC@BfmeSubFFC@@QAEXH@Z=?j_0001c882@@YAXXZ")
 };
 
 struct BfmeHoldFFC
@@ -223,11 +227,19 @@ class BfmeMidFFG
 {
 public:
 	BfmeResFFG *bfmeFindFFG(BfmeSubFFG *s);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003b890@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFindFFG@BfmeMidFFG@@QAEPAUBfmeResFFG@@PAUBfmeSubFFG@@@Z=?j_0003b890@@YAXXZ")
 };
 
 struct BfmeHeldFFG
 {
 	BfmeMidFFG *bfmeGetFFG();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00020824@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeGetFFG@BfmeHeldFFG@@QAEPAVBfmeMidFFG@@XZ=?j_00020824@@YAXXZ")
 	unsigned char m_bfmeHead[0x38];
 	BfmeSubFFG m_bfmeSub;
 };

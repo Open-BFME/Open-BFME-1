@@ -4,6 +4,10 @@ class BfmeQ1282
 {
 public:
 	void bfmeBind1282(void *p);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000361ce@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeBind1282@BfmeQ1282@@QAEXPAX@Z=?j_000361ce@@YAXXZ")
 };
 
 extern "C" void __stdcall bfmeStep1282(BfmeQ1282 *a, int b, int c);

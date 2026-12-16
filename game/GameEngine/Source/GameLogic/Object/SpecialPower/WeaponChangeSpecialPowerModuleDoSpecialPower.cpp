@@ -18,6 +18,10 @@ public:
 };
 typedef BitFlags<320> ConditionMask0026CF90;
 int bfmeLookup_001c62b0(void*);
+// Nothing defines this name; its pin is the five-byte ILT ?j_000190f1@@YAXXZ, a matched
+// gen-thunk that pin_consistency routes to the body the call was byte-matched
+// against, so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeLookup_001c62b0@@YAHPAX@Z=?j_000190f1@@YAXXZ")
 inline int lookupCondition0026CF90(const char* s) { return bfmeLookup_001c62b0((void*)s); }
 // Existing pinned ABI spellings below are retained solely to resolve retail calls.
 // They are not new semantic identities or new layout claims.

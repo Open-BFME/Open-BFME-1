@@ -10,6 +10,10 @@ class BfmeStore1014
 {
 public:
 	BfmeRec1014 *bfmeFind1014(int id);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFind1014@BfmeStore1014@@QAEPAUBfmeRec1014@@H@Z=?j_0001f253@@YAXXZ")
 };
 
 // Retail 0x012f0898: use the existing data owner; retain the local pointee view.
@@ -71,12 +75,20 @@ class BfmeF1014A
 {
 public:
 	void bfmeDo1014F(int a);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001c927@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeDo1014F@BfmeF1014A@@QAEXH@Z=?j_0001c927@@YAXXZ")
 };
 
 class BfmeF1014B
 {
 public:
 	void bfmeDo1014G(int a);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001e9f2@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeDo1014G@BfmeF1014B@@QAEXH@Z=?j_0001e9f2@@YAXXZ")
 };
 
 class BfmeF1014

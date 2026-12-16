@@ -55,6 +55,10 @@ void Gen_005876D0::bfmeDisposeChain(BfmeChainNode *node)
 	while (node)
 	{
 		bfmeNotify(node->m_right);
+		// Nothing defines this name; its pin is the five-byte ILT ?j_00037353@@YAXXZ, a matched
+		// gen-thunk that pin_consistency routes to the body the call was byte-matched
+		// against, so bind it there.
+		#pragma comment(linker, "/alternatename:?bfmeNotify@Gen_005876D0@@QAEXPAX@Z=?j_00037353@@YAXXZ")
 
 		BfmeChainNode *next = node->m_left;
 

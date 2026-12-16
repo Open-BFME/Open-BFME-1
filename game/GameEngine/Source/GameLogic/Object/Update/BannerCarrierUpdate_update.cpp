@@ -41,6 +41,10 @@ class BFMESelectionStatusBits
 {
 public:
 	Bool test(UnsignedInt bit) const;
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003ab20@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?test@BFMESelectionStatusBits@@QBE_NI@Z=?j_0003ab20@@YAXXZ")
 };
 
 // Receiver is Object::m_ai; same callee pin and +0x31E flag
@@ -131,7 +135,15 @@ public:
 	virtual void s00();
 
 	void j0003767d();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003767d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?j0003767d@Rva00285300Base@@QAEXXZ=?j_0003767d@@YAXXZ")
 	void j000454d0(Object *object);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000454d0@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?j000454d0@Rva00285300Base@@QAEXPAVObject@@@Z=?j_000454d0@@YAXXZ")
 
 protected:
 	const BannerCarrierUpdateModuleData *m_moduleData;	// +0x04

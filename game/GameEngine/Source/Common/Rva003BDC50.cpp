@@ -34,6 +34,10 @@ class Gen003C9470Owner
 {
 public:
 	void fill( void * source, Gen003BC9C0Pair * result );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00033eba@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?fill@Gen003C9470Owner@@QAEXPAXPAUGen003BC9C0Pair@@@Z=?j_00033eba@@YAXXZ")
 };
 
 // Local adapter to the incremental-link thunk at 0x000378F8. The body that
@@ -45,6 +49,10 @@ class BfmeCallJ378F8
 {
 public:
 	void invoke( Gen003BDC50CallPair pair, int third );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000378f8@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?invoke@BfmeCallJ378F8@@QAEXUGen003BDC50CallPair@@H@Z=?j_000378f8@@YAXXZ")
 
 	char m_pad00[ 0xC ];
 	int  m_at0C;

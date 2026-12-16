@@ -16,6 +16,10 @@ class BfmeMgr19E
 {
 public:
 	void bfmeOneMD( int h );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00033857@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeOneMD@BfmeMgr19E@@QAEXH@Z=?j_00033857@@YAXXZ")
 };
 
 // Retail 0x012F19E8 is the game-wide manager pointer EA defines as
@@ -31,6 +35,10 @@ class Rva0001FF0ABase
 {
 public:
 	virtual ~Rva0001FF0ABase();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001ff0a@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Rva0001FF0ABase@@UAE@XZ=?j_0001ff0a@@YAXXZ")
 };
 
 struct Rva00470360Inner
@@ -47,6 +55,10 @@ class Gen0003A4AE
 {
 public:
 	void cleanupRva0003A4AE();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003a4ae@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?cleanupRva0003A4AE@Gen0003A4AE@@QAEXXZ=?j_0003a4ae@@YAXXZ")
 };
 
 class Rva00470360 : public Rva0001FF0ABase

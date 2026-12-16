@@ -28,7 +28,15 @@ class Rva002BC470StateAction
 public:
 	void run( void *first, void *second );
 	void prepare( void *first, void *second );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000284b1@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?prepare@Rva002BC470StateAction@@QAEXPAX0@Z=?j_000284b1@@YAXXZ")
 	void finish( void *second );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003f42c@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?finish@Rva002BC470StateAction@@QAEXPAX@Z=?j_0003f42c@@YAXXZ")
 
 private:
 	unsigned char m_unreconstructed00[ 0x08 ];

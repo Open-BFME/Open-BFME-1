@@ -170,6 +170,10 @@ class BfmeGlobFHH
 {
 public:
 	BfmeResFHH *bfmeLookFHH(BfmeSubFHH *s);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00028560@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeLookFHH@BfmeGlobFHH@@QAEPAVBfmeResFHH@@PAUBfmeSubFHH@@@Z=?j_00028560@@YAXXZ")
 };
 
 class ThingFactory;

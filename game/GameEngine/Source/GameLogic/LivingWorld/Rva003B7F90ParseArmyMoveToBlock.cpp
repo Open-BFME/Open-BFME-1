@@ -32,6 +32,10 @@ class Rva003B7F90Record
 public:
 	Rva003B7F90Record() : m_04( 0 ), m_08( 0 ), m_0C( 0 ), m_10( 0 ), m_14( 0 ), m_flag18( false ), m_flag19( false ), m_1C( 0 ), m_20( 0 ), m_24( 0 ), m_28( 0 ), m_flag2C( false ) {}
 	virtual ~Rva003B7F90Record();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00006253@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Rva003B7F90Record@@UAE@XZ=?j_00006253@@YAXXZ")
 
 private:
 	Int m_04, m_08, m_0C, m_10, m_14;
@@ -66,6 +70,10 @@ class Rva003B7F90Owner
 {
 public:
 	void append( Rva003B7F90Record *record );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001d1d3@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?append@Rva003B7F90Owner@@QAEXPAVRva003B7F90Record@@@Z=?j_0001d1d3@@YAXXZ")
 };
 
 // ?Rva003B7F90ParseArmyMoveToBlock@@YAXPAVINI@@PAX1PBX@Z

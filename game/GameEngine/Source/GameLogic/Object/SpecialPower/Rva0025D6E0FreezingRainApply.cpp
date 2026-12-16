@@ -16,6 +16,10 @@ struct BfmeModeAZC
 	unsigned char pad[0x0c];
 	int mode;
 	void bfmeStopAZC(int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003db77@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeStopAZC@BfmeModeAZC@@QAEXH@Z=?j_0003db77@@YAXXZ")
 };
 
 // Retail 0x012f0fe0: use the existing data owner; retain the local pointee view.
@@ -53,6 +57,10 @@ public:
 	virtual void slot25();
 	bool bfmeAskCOF();
 	void bfmeRunCOF(void *, void *, void *, void *);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001bb21@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeRunCOF@BfmeThingCOF@@QAEXPAX000@Z=?j_0001bb21@@YAXXZ")
 
 	private:
 		unsigned char pad[0x214 - 0x04];

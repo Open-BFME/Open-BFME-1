@@ -2,11 +2,19 @@
 
 void *__stdcall bfmeMakeV18(unsigned n, int a, int b);
 void bfmeImplVMY(int a, int b, int c);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00018179@@YAXXZ, a matched
+// gen-thunk that pin_consistency routes to the body the call was byte-matched
+// against, so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeImplVMY@@YAXHHH@Z=?j_00018179@@YAXXZ")
 
 class BfmeVecV29
 {
 public:
 	void bfmeFreeV29();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00028006@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFreeV29@BfmeVecV29@@QAEXXZ=?j_00028006@@YAXXZ")
 
 	int *b;
 	int *e;

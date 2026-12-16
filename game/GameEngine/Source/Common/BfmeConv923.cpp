@@ -14,6 +14,10 @@ class BfmeGlob923A
 {
 public:
 	void bfmeTail923A(BfmeSub923A *s, void *a);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000eab6@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeTail923A@BfmeGlob923A@@QAEXPAUBfmeSub923A@@PAX@Z=?j_0000eab6@@YAXXZ")
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -35,6 +39,10 @@ class BfmeSub923B
 {
 public:
 	void bfmeTail923B(char v);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000182f0@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeTail923B@BfmeSub923B@@QAEXD@Z=?j_000182f0@@YAXXZ")
 };
 
 class BfmeThing923B

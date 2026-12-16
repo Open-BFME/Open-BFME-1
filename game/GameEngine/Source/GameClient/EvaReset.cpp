@@ -49,6 +49,10 @@ public:
 	// Out-of-line in retail (0x004263D0 through the ILT entry at 0x00031DBD):
 	// self-assignment guarded, then a copy sized by the 28-byte stride.
 	void _bfme_assign( const EvaCheckInfoVec &rhs );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00031dbd@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?_bfme_assign@EvaCheckInfoVec@@QAEXABV1@@Z=?j_00031dbd@@YAXXZ")
 
 	Int size( void ) const { return m_end - m_begin; }
 
@@ -79,9 +83,17 @@ public:
 	// 0x00424300 through the ILT entry at 0x00037BF0: walks the owned pointer
 	// array and releases each element.
 	void _bfme_releaseElements( void );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00037bf0@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?_bfme_releaseElements@EvaSideSoundsVec@@QAEXXZ=?j_00037bf0@@YAXXZ")
 	// 0x00424380 through the ILT entry at 0x00033E1A: deep-copies the elements
 	// of another container into this one.
 	void _bfme_copyElements( const EvaSideSoundsVec &rhs );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00033e1a@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?_bfme_copyElements@EvaSideSoundsVec@@QAEXABV1@@Z=?j_00033e1a@@YAXXZ")
 
 	EvaSideSoundsVec &operator=( const EvaSideSoundsVec &rhs )
 	{

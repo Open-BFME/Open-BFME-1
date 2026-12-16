@@ -44,10 +44,18 @@ public:
 	void groupAttackTeam(const Team *team, int maxShotsToFire,
 		CommandSourceType cmd);
 	void groupAttackArea(PolygonTrigger *area, CommandSourceType cmd);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002d5b5@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?groupAttackArea@AIGroup@@QAEXPAVPolygonTrigger@@W4CommandSourceType@@@Z=?j_0002d5b5@@YAXXZ")
 	void groupEnter(Object *transport, CommandSourceType cmd);
 	void groupEvacuate(CommandSourceType cmd);
 	void groupHunt(CommandSourceType cmd);
 	void groupHarvest(const Coord3D *pos, CommandSourceType cmd);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000fafb@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?groupHarvest@AIGroup@@QAEXPBUCoord3D@@W4CommandSourceType@@@Z=?j_0000fafb@@YAXXZ")
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Team.h

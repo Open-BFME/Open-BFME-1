@@ -19,6 +19,10 @@ bool operator<(const BfmeRva449E0Key &left,
 struct BfmeRva449E0Value
 {
 	BfmeRva449E0Value(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000dcd3@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0BfmeRva449E0Value@@QAE@XZ=?j_0000dcd3@@YAXXZ")
 	unsigned char m_data[16];
 };
 

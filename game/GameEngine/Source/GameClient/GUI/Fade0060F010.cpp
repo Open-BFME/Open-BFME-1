@@ -22,6 +22,10 @@ class BfmeHost961
 {
 public:
 	void bfmeFallback961( int first, int second );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001c46d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFallback961@BfmeHost961@@QAEXHH@Z=?j_0001c46d@@YAXXZ")
 };
 
 class GameLogic
@@ -204,6 +208,10 @@ class BfmeCallJ378F8
 {
 public:
 	void invoke( Gen003BDC50CallPair pair, int third );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000378f8@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?invoke@BfmeCallJ378F8@@QAEXUGen003BDC50CallPair@@H@Z=?j_000378f8@@YAXXZ")
 };
 
 class BfmeHostESM;

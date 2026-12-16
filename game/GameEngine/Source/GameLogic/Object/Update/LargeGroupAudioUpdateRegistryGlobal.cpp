@@ -12,7 +12,15 @@ class Gen_00C6FE10Target
 {
 public:
 	Gen_00C6FE10Target();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000b1f9@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0Gen_00C6FE10Target@@QAE@XZ=?j_0000b1f9@@YAXXZ")
 	~Gen_00C6FE10Target();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000390c7@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Gen_00C6FE10Target@@QAE@XZ=?j_000390c7@@YAXXZ")
 
 private:
 	void *m_header;

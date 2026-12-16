@@ -53,6 +53,10 @@ class BfmeGlobEZF
 {
 public:
 	void bfmeRunEZF();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00009ec1@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeRunEZF@BfmeGlobEZF@@QAEXXZ=?j_00009ec1@@YAXXZ")
 };
 
 class ControlBar;

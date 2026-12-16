@@ -17,6 +17,10 @@ class BfmeVecBaseAY
 {
 public:
 	BfmeVecBaseAY(unsigned int count, const BfmeAllocAY &alloc) throw();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00004af7@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0BfmeVecBaseAY@@QAE@IABUBfmeAllocAY@@@Z=?j_00004af7@@YAXXZ")
 
 	int *m_start;
 	int *m_finish;
@@ -28,6 +32,10 @@ class BfmeVecAY : public BfmeVecBaseAY
 public:
 	BfmeVecAY(const BfmeVecAY &other);
 	BfmeAllocAY get_allocator() const throw();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00035724@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?get_allocator@BfmeVecAY@@QBE?AUBfmeAllocAY@@XZ=?j_00035724@@YAXXZ")
 };
 
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *destination, const void *source, unsigned int bytes);

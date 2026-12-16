@@ -34,6 +34,10 @@ class Rva005121A0Service
 {
 public:
 	void dispatch( void *first, void *second, bool selected, int state );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000267f1@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?dispatch@Rva005121A0Service@@QAEXPAX0_NH@Z=?j_000267f1@@YAXXZ")
 };
 
 extern GameState *TheGameState;
@@ -56,8 +60,16 @@ public:
 	int m_auxiliaryState;
 
 	void prepareFinish();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00006b3b@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?prepareFinish@Rva56E070StateOwner@@QAEXXZ=?j_00006b3b@@YAXXZ")
 	void finishCurrent();
 	void finishTail();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004895f@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?finishTail@Rva56E070StateOwner@@QAEXXZ=?j_0004895f@@YAXXZ")
 	void finishState14();
 	void finishState15();
 	void deleteSelectedFile();

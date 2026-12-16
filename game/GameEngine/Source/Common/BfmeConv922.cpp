@@ -15,6 +15,10 @@ class BfmeTail922A
 {
 public:
 	char bfmeTail922A();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001773d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeTail922A@BfmeTail922A@@QAEDXZ=?j_0001773d@@YAXXZ")
 };
 
 // Retail's load in bfmeGo922A is 0x012F1028: the global BfmeConv2113.cpp
@@ -82,6 +86,10 @@ class BfmeTail922F
 {
 public:
 	void bfmeCall922F(void *a, int f);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002b4f9@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeCall922F@BfmeTail922F@@QAEXPAXH@Z=?j_0002b4f9@@YAXXZ")
 };
 
 struct BfmeS922F
@@ -120,6 +128,10 @@ class BfmeSub922G
 {
 public:
 	void bfmeCall922G(void **p);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003b5ac@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeCall922G@BfmeSub922G@@QAEXPAPAX@Z=?j_0003b5ac@@YAXXZ")
 };
 
 class BfmeThing922G

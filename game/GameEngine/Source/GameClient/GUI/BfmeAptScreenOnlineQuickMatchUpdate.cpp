@@ -8,7 +8,15 @@ public:
 	bool rva005588E0Ready();
 	bool rva00558A30Ready();
 	bool rva00559E60Ready();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004a9d0@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?rva00559E60Ready@BfmeAptScreenOnlineQuickMatch@@QAE_NXZ=?j_0004a9d0@@YAXXZ")
 	void _bfme_sendStartQuickMatchRequest();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00006d8e@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?_bfme_sendStartQuickMatchRequest@BfmeAptScreenOnlineQuickMatch@@QAEXXZ=?j_00006d8e@@YAXXZ")
 
 
 private:

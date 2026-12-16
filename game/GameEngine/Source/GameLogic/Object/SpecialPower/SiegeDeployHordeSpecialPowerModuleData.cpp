@@ -6,6 +6,10 @@ class ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData
 {
 public:
 	ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00023fe7@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData@@QAE@XZ=?j_00023fe7@@YAXXZ")
 	virtual ~ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData();
 private:
 	unsigned char m_base[460];

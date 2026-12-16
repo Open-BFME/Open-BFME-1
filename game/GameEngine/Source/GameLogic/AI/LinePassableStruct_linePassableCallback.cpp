@@ -66,7 +66,15 @@ public:
 	// Address-derived names already pinned in targets/game/reverse/symbols.csv at the
 	// incremental-link thunks 0x00024299, 0x0004A980 and 0x0002B9E0.
 	Bool bfmeStepE0930( Object *object, ICoord2D *currentCell, ICoord2D *queryCell );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00024299@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeStepE0930@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@1@Z=?j_00024299@@YAXXZ")
 	Bool bfmeStepE05B0( Object *object, ICoord2D *currentCell );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004a980@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeStepE05B0@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@@Z=?j_0004a980@@YAXXZ")
 	Bool bfmeStepD4F90( void *parms, PathfindCell *cell );
 };
 

@@ -74,6 +74,10 @@ class Thing
 public:
     bool isKindOf(KindOfType kind) const;
     const Coord3D *getUnitDirectionVector2D() const;
+    // Nothing defines this name; its pin is the five-byte ILT ?j_00040246@@YAXXZ, a matched
+    // gen-thunk that pin_consistency routes to the body the call was byte-matched
+    // against, so bind it there.
+    #pragma comment(linker, "/alternatename:?getUnitDirectionVector2D@Thing@@QBEPBVCoord3D@@XZ=?j_00040246@@YAXXZ")
     const Coord3D *getPosition() const { return &m_cachedPos; }
     char pad00[0x38];
     Coord3D m_cachedPos;

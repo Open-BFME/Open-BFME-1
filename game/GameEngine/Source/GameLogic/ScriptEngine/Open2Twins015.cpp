@@ -29,6 +29,10 @@ public:
 	Open2FlagName344B20(const AsciiString &canonical, const AsciiString &name) :
 		m_canonical(canonical), m_name(name) {}
 	~Open2FlagName344B20();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000444ea@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Open2FlagName344B20@@QAE@XZ=?j_000444ea@@YAXXZ")
 
 private:
 	AsciiString m_canonical;
@@ -46,6 +50,10 @@ struct Open2FlagMap344B20
 {
 	Open2FlagNode344B20 *m_header;
 	__declspec(nothrow) Open2FlagNode344B20 *find(const Open2FlagName344B20 &name);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003b32c@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?find@Open2FlagMap344B20@@QAEPAUOpen2FlagNode344B20@@ABVOpen2FlagName344B20@@@Z=?j_0003b32c@@YAXXZ")
 };
 
 
@@ -56,6 +64,10 @@ public:
 
 private:
 	AsciiString canonicalFlagName(const AsciiString &name);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00036336@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?canonicalFlagName@Open2Lookup344B20@@AAE?AVAsciiString@@ABV2@@Z=?j_00036336@@YAXXZ")
 	char m_flagMapPad[0x16040];
 	Open2FlagMap344B20 m_flags;
 };

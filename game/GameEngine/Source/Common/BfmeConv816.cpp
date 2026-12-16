@@ -31,6 +31,10 @@ class BfmeObjELB
 {
 public:
 	void bfmeTailELB(int n);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00049e1d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeTailELB@BfmeObjELB@@QAEXH@Z=?j_00049e1d@@YAXXZ")
 };
 
 
@@ -168,6 +172,10 @@ class BfmeSubELGb
 {
 public:
 	void bfmeTailELGb(void *a);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00032975@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeTailELGb@BfmeSubELGb@@QAEXPAX@Z=?j_00032975@@YAXXZ")
 };
 
 struct BfmeThingELGb

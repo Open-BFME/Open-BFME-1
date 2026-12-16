@@ -2,6 +2,10 @@ class BfmeStateXV
 {
 public:
 	char bfmeKindXV();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00012e3b@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeKindXV@BfmeStateXV@@QAEDXZ=?j_00012e3b@@YAXXZ")
 };
 
 class BfmeThingXV
@@ -20,7 +24,15 @@ public:
 	virtual BfmeStateXV *bfmeStateXV();
 
 	void bfmeStartXV();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002ae5f@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeStartXV@BfmeThingXV@@QAEXXZ=?j_0002ae5f@@YAXXZ")
 	void bfmeStopXV();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00025806@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeStopXV@BfmeThingXV@@QAEXXZ=?j_00025806@@YAXXZ")
 
 	unsigned char m_bfmeHeadXV[0x364];
 	char m_bfmeDoneXV;

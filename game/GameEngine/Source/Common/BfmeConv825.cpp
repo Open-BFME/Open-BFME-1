@@ -67,8 +67,16 @@ public:
 	unsigned char pad[0x40];
 	char m_flag40;
 	void step1();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002d308@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?step1@BfmeSub30_7F0@@QAEXXZ=?j_0002d308@@YAXXZ")
 	void step2(void *arg);
 	void notify(int a, int b);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00044319@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?notify@BfmeSub30_7F0@@QAEXHH@Z=?j_00044319@@YAXXZ")
 };
 
 struct BfmeThing7F0

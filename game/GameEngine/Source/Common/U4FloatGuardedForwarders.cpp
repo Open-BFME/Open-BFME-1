@@ -45,8 +45,20 @@ class INI
 {
 public:
 	void u4Indent( int width );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001b77a@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?u4Indent@INI@@QAEXH@Z=?j_0001b77a@@YAXXZ")
 	void u4Append( const void *value );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002dfec@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?u4Append@INI@@QAEXPBX@Z=?j_0002dfec@@YAXXZ")
 	void u4Finish( int radix );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002408c@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?u4Finish@INI@@QAEXH@Z=?j_0002408c@@YAXXZ")
 };
 struct U4Vec3
 {

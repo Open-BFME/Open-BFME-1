@@ -12,6 +12,10 @@
 struct BfmePartCDF
 {
 	void bfmeCopyOneCDF(BfmePartCDF *other);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000d8a5@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeCopyOneCDF@BfmePartCDF@@QAEXPAU1@@Z=?j_0000d8a5@@YAXXZ")
 	int m_0, m_1, m_2;
 };
 
@@ -19,6 +23,10 @@ class Rva0018B8B0Arg
 {
 public:
 	BfmePartCDF *getPart();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00017436@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?getPart@Rva0018B8B0Arg@@QAEPAUBfmePartCDF@@XZ=?j_00017436@@YAXXZ")
 };
 
 class Rva0018B8B0Holder

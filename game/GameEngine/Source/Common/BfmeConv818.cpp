@@ -3,6 +3,10 @@ class BfmeSubED8
 {
 public:
 	void process(void *val);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000283f8@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?process@BfmeSubED8@@QAEXPAX@Z=?j_000283f8@@YAXXZ")
 };
 
 struct BfmeArgED8
@@ -27,6 +31,10 @@ class BfmeSubD4C
 {
 public:
 	bool fallback();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002fe05@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?fallback@BfmeSubD4C@@QAE_NXZ=?j_0002fe05@@YAXXZ")
 };
 
 struct BfmeSub4_D4C
@@ -82,6 +90,10 @@ struct BfmeThingDE0
 	unsigned char pad2[0x24];
 	int m_val2C;
 	void doInit();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003fa30@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?doInit@BfmeThingDE0@@QAEXXZ=?j_0003fa30@@YAXXZ")
 	void updateFrame();
 };
 

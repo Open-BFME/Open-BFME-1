@@ -5,6 +5,10 @@
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeApplyXC@BfmeStateXC@@QAEXPAXH@Z=?j_00047807@@YAXXZ")
 void __cdecl bfmeReleaseXC(void *item);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00012e90@@YAXXZ, a matched
+// gen-thunk that pin_consistency routes to the body the call was byte-matched
+// against, so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeReleaseXC@@YAXPAX@Z=?j_00012e90@@YAXXZ")
 
 #include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
 
@@ -80,7 +84,15 @@ public:
 	void bfmeNotifyXC(int kind);
 	void bfmeApplyXC(void *item, int kind);
 	void bfmeFlushXC();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00014182@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFlushXC@BfmeStateXC@@QAEXXZ=?j_00014182@@YAXXZ")
 	void bfmeDoneXC();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00004156@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeDoneXC@BfmeStateXC@@QAEXXZ=?j_00004156@@YAXXZ")
 
 	unsigned char m_bfmeHeadXC[0x34];
 	BfmeNotifyOwnerXC *m_bfmeOwnerXC;

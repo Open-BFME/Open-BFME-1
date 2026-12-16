@@ -61,6 +61,10 @@ class BfmeThing938H
 public:
 	virtual void bfmeVirt938H(int f);
 	void bfmeCall938H();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00035170@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeCall938H@BfmeThing938H@@QAEXXZ=?j_00035170@@YAXXZ")
 };
 
 void __fastcall bfmeGo938H(BfmeThing938H *t)

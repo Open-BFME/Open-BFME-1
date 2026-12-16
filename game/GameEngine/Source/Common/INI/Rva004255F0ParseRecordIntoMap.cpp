@@ -14,6 +14,10 @@ struct Rva004255F0Record
 {
 	Rva004255F0Record() : m_value( 0 ) {}
 	~Rva004255F0Record();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004010b@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Rva004255F0Record@@QAE@XZ=?j_0004010b@@YAXXZ")
 
 	AsciiString m_name;
 	int m_value;
@@ -29,6 +33,10 @@ class Rva004255F0Map
 {
 public:
 	Rva004255F0InsertResult insert_unique( const Rva004255F0Record &record );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002a6b2@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?insert_unique@Rva004255F0Map@@QAE?AURva004255F0InsertResult@@ABURva004255F0Record@@@Z=?j_0002a6b2@@YAXXZ")
 };
 
 class INI

@@ -25,6 +25,10 @@ protected:
 
 public:
     char bfmeTry996(int first, int second, char *stop);
+    // Nothing defines this name; its pin is the five-byte ILT ?j_00038163@@YAXXZ, a matched
+    // gen-thunk that pin_consistency routes to the body the call was byte-matched
+    // against, so bind it there.
+    #pragma comment(linker, "/alternatename:?bfmeTry996@BfmeB996@@QAEDHHPAD@Z=?j_00038163@@YAXXZ")
 };
 
 class Rva007E32A0State : public BfmeB996
@@ -32,6 +36,10 @@ class Rva007E32A0State : public BfmeB996
 public:
     bool readUntil(int first, int second);
     bool forward(int first, int second, int third, int *thirdOut, int enabled);
+    // Nothing defines this name; its pin is the five-byte ILT ?j_0003f80f@@YAXXZ, a matched
+    // gen-thunk that pin_consistency routes to the body the call was byte-matched
+    // against, so bind it there.
+    #pragma comment(linker, "/alternatename:?forward@Rva007E32A0State@@QAE_NHHHPAHH@Z=?j_0003f80f@@YAXXZ")
 
 };
 

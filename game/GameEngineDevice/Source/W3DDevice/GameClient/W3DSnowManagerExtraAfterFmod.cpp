@@ -48,7 +48,15 @@ class W3DSnowManager
 public:
 	void extraAfterFmod(void);
 	void copyFromOverride(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002c36d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?copyFromOverride@W3DSnowManager@@QAEXXZ=?j_0002c36d@@YAXXZ")
 	void sibling(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00027435@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?sibling@W3DSnowManager@@QAEXXZ=?j_00027435@@YAXXZ")
 
 private:
 	unsigned char m_unmodelled_00[0x4c];

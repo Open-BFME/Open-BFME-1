@@ -109,8 +109,20 @@ protected:
 	void updateContextContestedStructureInventory();
 public:
 	void bfmeFallbackZA(BfmeCZA *c, BfmeAZA *a);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000329d4@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFallbackZA@ControlBar@@QAEXPAVBfmeCZA@@PAVBfmeAZA@@@Z=?j_000329d4@@YAXXZ")
 	void bfmeApplyZA(BfmeBZA *b, int flag);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001df4d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeApplyZA@ControlBar@@QAEXPAVBfmeBZA@@H@Z=?j_0001df4d@@YAXXZ")
 	void bfmeOtherZA();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000238d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeOtherZA@ControlBar@@QAEXXZ=?j_0000238d@@YAXXZ")
 
 	unsigned char m_bfmeHeadZA[0x5c];
 	BfmeAZA *m_currentSelectedDrawable;

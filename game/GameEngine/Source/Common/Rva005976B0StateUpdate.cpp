@@ -15,12 +15,20 @@ class BfmeThingBRF : public BfmeThingAOA
 {
 public:
 	void bfmeStepBRF();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00047b6d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeStepBRF@BfmeThingBRF@@QAEXXZ=?j_00047b6d@@YAXXZ")
 };
 
 class BfmeThingCDA
 {
 public:
 	void j_0001bc70();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001bc70@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?j_0001bc70@BfmeThingCDA@@QAEXXZ=?j_0001bc70@@YAXXZ")
 };
 
 class Rva005976B0

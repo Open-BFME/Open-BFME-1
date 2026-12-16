@@ -121,6 +121,10 @@ class Rva003DB640Info
 {
 public:
 	Rva003DB640Info(Pathfinder *pathfinder, Object *object, Int validSurfaces);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00042262@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0Rva003DB640Info@@QAE@PAVPathfinder@@PAVObject@@H@Z=?j_00042262@@YAXXZ")
 
 	unsigned char m_body[0x50];
 };
@@ -137,6 +141,10 @@ class Rva003E5A50Info
 {
 public:
 	Rva003E5A50Info(Pathfinder *pathfinder, Object *obj, Int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00038e88@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0Rva003E5A50Info@@QAE@PAVPathfinder@@PAVObject@@H@Z=?j_00038e88@@YAXXZ")
 
 	unsigned char m_body[0x54];
 };

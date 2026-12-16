@@ -17,12 +17,20 @@ class Rva0016F9E0SourceLockShim
 {
 public:
 	Bool isCurWeaponLocked() const;
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002443d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?isCurWeaponLocked@Rva0016F9E0SourceLockShim@@QBE_NXZ=?j_0002443d@@YAXXZ")
 };
 
 class Rva0016F9E0WeaponNameShim
 {
 public:
 	AsciiString getName() const;
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00027a48@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?getName@Rva0016F9E0WeaponNameShim@@QBE?AVAsciiString@@XZ=?j_00027a48@@YAXXZ")
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/StateMachine.h

@@ -64,12 +64,20 @@ class Rva00032B46Pathfinder
 {
 public:
 	bool check(Object *, Coord3D *, bool, bool);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00032b46@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?check@Rva00032B46Pathfinder@@QAE_NPAVObject@@PAUCoord3D@@_N2@Z=?j_00032b46@@YAXXZ")
 };
 
 class Rva0003BC05State
 {
 public:
 	bool check(Coord3D *, Object *);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003bc05@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?check@Rva0003BC05State@@QAE_NPAUCoord3D@@PAVObject@@@Z=?j_0003bc05@@YAXXZ")
 };
 
 class Rva0001246DAIUpdateInterface : public AIUpdateInterface

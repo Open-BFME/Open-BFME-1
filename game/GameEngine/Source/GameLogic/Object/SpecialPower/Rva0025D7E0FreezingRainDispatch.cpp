@@ -21,6 +21,10 @@ class Rva0025D7E0FreezingRainDispatch
 public:
 	void run( Rva0025D7E0Subject *subject, Rva0025D7E0Context *context );
 	void apply( Rva0025D7E0Subject *subject, Rva0025D7E0Context *context );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000170da@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?apply@Rva0025D7E0FreezingRainDispatch@@QAEXPAVRva0025D7E0Subject@@PAVRva0025D7E0Context@@@Z=?j_000170da@@YAXXZ")
 };
 
 void Rva0025D7E0FreezingRainDispatch::run(

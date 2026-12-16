@@ -17,7 +17,15 @@ class Rva0007F560
 public:
 	Rva0007F560( const char *name );
 	Bool get( void );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001b74d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?get@Rva0007F560@@QAE_NXZ=?j_0001b74d@@YAXXZ")
 	Rva0007F560 *set( Bool value );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001492f@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?set@Rva0007F560@@QAEPAV1@_N@Z=?j_0001492f@@YAXXZ")
 
 private:
 	void *m_ptr;

@@ -27,7 +27,15 @@ public:
 
 private:
 	void grow(int n);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000256cb@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?grow@Rva006AAC20@@AAEXH@Z=?j_000256cb@@YAXXZ")
 	void makeInto(Rva006AAC20Result *dest, void *arg);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00005a42@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?makeInto@Rva006AAC20@@AAEXPAURva006AAC20Result@@PAX@Z=?j_00005a42@@YAXXZ")
 
 	char m_lead[0x10];
 	int m_count;

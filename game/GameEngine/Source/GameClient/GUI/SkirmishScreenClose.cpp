@@ -9,6 +9,10 @@ public:
 		int argumentCount, const void *argument1, const void *argument2,
 		int unused1, int unused2, int unused3 );
 	void hideQuitMenu();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000290d2@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?hideQuitMenu@WindowManager@@QAEXXZ=?j_000290d2@@YAXXZ")
 };
 
 extern WindowManager *g_rva012F19E8WindowManager;	// retail 0x012F19E8
@@ -22,6 +26,10 @@ public:
 	virtual void close();
 
 	bool unidentified_00017AF8();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00017af8@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?unidentified_00017AF8@SkirmishPreferences@@QAE_NXZ=?j_00017af8@@YAXXZ")
 
 private:
 	char m_unmodelled[ 0x50 ];

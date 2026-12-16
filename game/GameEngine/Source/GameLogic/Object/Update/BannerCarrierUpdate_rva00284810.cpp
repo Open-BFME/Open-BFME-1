@@ -33,6 +33,10 @@ class FXList
 {
 public:
 	Bool isEmpty() const;
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00011f77@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?isEmpty@FXList@@QBE_NXZ=?j_00011f77@@YAXXZ")
 	void doFXObj(const Object *primary, const Object *secondary) const;
 };
 

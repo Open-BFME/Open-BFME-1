@@ -91,12 +91,20 @@ class Open27110F0Sink
 {
 public:
 	void submit( int which, int x, int y, int z );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00031840@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?submit@Open27110F0Sink@@QAEXHHHH@Z=?j_00031840@@YAXXZ")
 };
 
 class Open27110F0Flusher
 {
 public:
 	void flush( void );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003139a@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?flush@Open27110F0Flusher@@QAEXXZ=?j_0003139a@@YAXXZ")
 };
 
 
@@ -149,6 +157,10 @@ class Open2List
 {
 public:
 	void drop( Open2Node *node );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00016ed2@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?drop@Open2List@@QAEXPAVOpen2Node@@@Z=?j_00016ed2@@YAXXZ")
 	Open2Node *m_head;
 	int m_count;
 };

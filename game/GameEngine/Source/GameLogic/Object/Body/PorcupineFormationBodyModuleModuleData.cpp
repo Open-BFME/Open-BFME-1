@@ -6,6 +6,10 @@ class ModuleDataBase
 {
 public:
 	ModuleDataBase();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00036818@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0ModuleDataBase@@QAE@XZ=?j_00036818@@YAXXZ")
 	virtual ~ModuleDataBase();
 private:
 	unsigned char m_base[0x58]; // fields at +0x5c after vptr+0x58? 
@@ -19,6 +23,10 @@ class PorcupineFormationBodyModuleModuleData : public ModuleDataBase
 {
 public:
 	PorcupineFormationBodyModuleModuleData();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00019d0d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1PorcupineFormationBodyModuleModuleData@@UAE@XZ=?j_00019d0d@@YAXXZ")
 	virtual ~PorcupineFormationBodyModuleModuleData();
 private:
 	unsigned int m_a; // +0x5c

@@ -26,6 +26,10 @@ public:
 
 	void resize(int n, EvaCheck value);
 	void fillInsert(EvaCheck *pos, unsigned n, const EvaCheck &value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00047429@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?fillInsert@EvaCheckVecBase@@QAEXPAUEvaCheck@@IABU2@@Z=?j_00047429@@YAXXZ")
 
 	EvaCheck *m_start;
 	EvaCheck *m_finish;

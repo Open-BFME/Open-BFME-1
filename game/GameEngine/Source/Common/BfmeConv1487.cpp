@@ -2,11 +2,19 @@
 
 void *bfmeAllocQL(int n, void *p);
 void bfmeCopyBwdV45(int *a, int *b, int *c);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00008b75@@YAXXZ, a matched
+// gen-thunk that pin_consistency routes to the body the call was byte-matched
+// against, so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeCopyBwdV45@@YAXPAH00@Z=?j_00008b75@@YAXXZ")
 
 class BfmeVecV45
 {
 public:
 	void bfmeOverflowV45(int *pos, int *val, char *t, unsigned n, bool b);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f4fb@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeOverflowV45@BfmeVecV45@@QAEXPAH0PADI_N@Z=?j_0001f4fb@@YAXXZ")
 
 	int *b;
 	int *e;

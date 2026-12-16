@@ -205,6 +205,10 @@ void Gen_005899B0::bfmeSet(int value)
 		m_bfmeValue = value;
 
 		bfmeChanged();
+		// Nothing defines this name; its pin is the five-byte ILT ?j_0000271b@@YAXXZ, a matched
+		// gen-thunk that pin_consistency routes to the body the call was byte-matched
+		// against, so bind it there.
+		#pragma comment(linker, "/alternatename:?bfmeChanged@Gen_005899D0@@AAEXXZ=?j_0000271b@@YAXXZ")
 	}
 }
 

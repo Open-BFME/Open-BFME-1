@@ -13,6 +13,10 @@ class Gen003C0350Owner
 {
 public:
 	void *probe( void * key );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002bf0d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?probe@Gen003C0350Owner@@QAEPAXPAX@Z=?j_0002bf0d@@YAXXZ")
 };
 
 struct Gen003BC9C0Pair
@@ -38,6 +42,10 @@ class Gen003C9470Owner
 {
 public:
 	void fill( void *source, Gen003BC9C0Pair *out );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00033eba@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?fill@Gen003C9470Owner@@QAEXPAXPAUGen003BC9C0Pair@@@Z=?j_00033eba@@YAXXZ")
 };
 
 class Gen003C0350Range
@@ -88,6 +96,10 @@ class Gen003C0350Lookup
 {
 public:
 	void apply( void * local );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002e898@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?apply@Gen003C0350Lookup@@QAEXPAX@Z=?j_0002e898@@YAXXZ")
 };
 
 Gen003C0350Lookup * __stdcall Gen003C0350Find( void * key );

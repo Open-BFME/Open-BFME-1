@@ -25,12 +25,20 @@ class SidesInfoSegmentShim
 {
 public:
 	void finish(void *, void *);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00024c17@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?finish@SidesInfoSegmentShim@@QAEXPAX0@Z=?j_00024c17@@YAXXZ")
 };
 
 class MemberA
 {
 public:
 	~MemberA();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00026ab2@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1MemberA@@QAE@XZ=?j_00026ab2@@YAXXZ")
 	unsigned char m_pad[8];
 };
 

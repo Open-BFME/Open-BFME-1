@@ -24,6 +24,10 @@ class Rva006DED60RoadRef
 {
 public:
 	~Rva006DED60RoadRef();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002266f@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Rva006DED60RoadRef@@QAE@XZ=?j_0002266f@@YAXXZ")
 
 	Rva006DED60RoadResource *m_resource;
 	unsigned int m_name;
@@ -34,6 +38,10 @@ class Rva006DED60RoadSet
 {
 public:
 	~Rva006DED60RoadSet();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00029b9f@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Rva006DED60RoadSet@@QAE@XZ=?j_00029b9f@@YAXXZ")
 
 private:
 	unsigned int m_data[3];

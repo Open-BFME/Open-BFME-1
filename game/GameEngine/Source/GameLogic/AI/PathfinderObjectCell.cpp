@@ -58,6 +58,10 @@ class BFMEObjectLayerQuery
 {
 public:
 	Int getLayer( void ) const;
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003a391@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?getLayer@BFMEObjectLayerQuery@@QBEHXZ=?j_0003a391@@YAXXZ")
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
@@ -109,6 +113,10 @@ void Pathfinder::bfmeObjectCell( Object *object )
 
 	Int cellY = *(volatile Int *)&radius.i;
 	bfmeGetCellByIndicesTwin( (PathfindLayerEnum)object->getLayer(), cell.x, cellY );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00042249@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeGetCellByIndicesTwin@Pathfinder@@QAEPAVPathfindCell@@W4PathfindLayerEnum@@HH@Z=?j_00042249@@YAXXZ")
 }
 
 void Pathfinder::bfmeObjectCell( Object *object, ICoord2D *cellIndex )

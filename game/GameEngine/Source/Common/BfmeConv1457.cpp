@@ -5,7 +5,15 @@ class BfmeVecV17
 public:
 	void bfmeResizeV17(unsigned n, int v);
 	void bfmeEraseV17(int *first, int *last);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00002a3b@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeEraseV17@BfmeVecV17@@QAEXPAH0@Z=?j_00002a3b@@YAXXZ")
 	void bfmeInsertV17(int *at, unsigned n, int *pv);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002a059@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeInsertV17@BfmeVecV17@@QAEXPAHI0@Z=?j_0002a059@@YAXXZ")
 
 	int *b;
 	int *e;

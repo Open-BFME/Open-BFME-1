@@ -18,7 +18,15 @@ class BfmeReqCZ
 {
 public:
 	BfmeReqCZ(BfmeSlotCZ *slot, int mode);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001ec13@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0BfmeReqCZ@@QAE@PAVBfmeSlotCZ@@H@Z=?j_0001ec13@@YAXXZ")
 	~BfmeReqCZ();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00026f35@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1BfmeReqCZ@@QAE@XZ=?j_00026f35@@YAXXZ")
 
 	unsigned char m_bfmeHeadCZ[0x49];
 	unsigned char m_bfmeFlagCZ;
@@ -29,6 +37,10 @@ class BfmeGameCZ
 {
 public:
 	void bfmeSendCZ(BfmeReqCZ *req);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00031e9e@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeSendCZ@BfmeGameCZ@@QAEXPAVBfmeReqCZ@@@Z=?j_00031e9e@@YAXXZ")
 };
 
 class BfmeHostCZ
