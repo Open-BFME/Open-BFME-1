@@ -53,6 +53,21 @@ public:
 		Real onPathDistToGoal, Real desiredSpeed);
 };
 
+// The finish step is retail 0x001B8D30, whose only definition is the carved body
+// in game/gen_asm/d_001b5b40.asm under its address name, ?d_001b8d30@@YAXXZ
+// (1676 B, matched, ghidra FUN_005b8d30). symbols.csv pins this spelling at the
+// same address, so the two names are one body and the link only has to know
+// that: without it the unit fails the census with `unresolved 2`.
+// Same mechanism as BfmeNode1236Activate.cpp's bfmeEmit1281 -> ?d_008d22c0.
+// The alias is ABI-forced rather than a respelling: the dump's symbol is a
+// zero-argument __cdecl, but its bytes end `ret 0x10` and read ecx, so this
+// call site is a thiscall whose callee cleans 16 bytes. Declaring ?d_001b8d30
+// and calling it directly would make the caller pop the arguments and change
+// the matched bytes of move@Rva001BC560Mover. Aliasing the ILT
+// ?j_0001c7ec@@YAXXZ instead would not resolve at all: that stub lives in
+// game/gen_small/thunks_013.cpp, whose own ?b_001b8d30@@YAXXZ is unresolved.
+#pragma comment(linker, "/alternatename:?bfmeFinish1282@BfmeA1282@@QAEXPAVBfmeQ1282@@PBUCoord3D@@MM@Z=?d_001b8d30@@YAXXZ")
+
 template<int NUMBITS>
 class BfmeBitFlags
 {
