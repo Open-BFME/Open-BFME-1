@@ -131,6 +131,10 @@ public:
 
 private:
 	void resize(size_type numElementsHint);			// ILT 0x0003729F
+// Nothing defines this name; its pin is the five-byte ILT ?j_0003729f@@YAXXZ, a
+// matched gen-thunk that pin_consistency routes to the hashtable resize body the
+// _M_insert at 0x000675E0 calls, so bind it there.
+#pragma comment(linker, "/alternatename:?resize@?$hashtable@U?$pair@$$CBW4NameKeyType@@VDamageFX@@@_STL@@W4NameKeyType@@U?$hash@W4NameKeyType@@@rts@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@VDamageFX@@@_STL@@@2@U?$equal_to@W4NameKeyType@@@5@V?$allocator@U?$pair@$$CBW4NameKeyType@@VDamageFX@@@_STL@@@2@@_STL@@AAEXI@Z=?j_0003729f@@YAXXZ")
 
 	size_type _M_bkt_num_key(const Key &key) const
 	{

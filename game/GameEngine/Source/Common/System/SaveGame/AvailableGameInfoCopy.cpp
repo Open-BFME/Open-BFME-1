@@ -33,6 +33,10 @@ private:
 struct AvailableGameInfo
 {
 	AvailableGameInfo(const AvailableGameInfo &other);
+// Nothing defines the SaveGameInfo spelling; its pin is the five-byte ILT
+// ?j_00029b86@@YAXXZ, a matched gen-thunk to the matched 189 B nine-member copy
+// constructor at 0x0010DB80 the retail call reaches, so bind it there.
+#pragma comment(linker, "/alternatename:??0SaveGameInfo@@QAE@ABV0@@Z=?j_00029b86@@YAXXZ")
 
 	AsciiString filename;
 	Gen_0010DB80 saveGameInfo;

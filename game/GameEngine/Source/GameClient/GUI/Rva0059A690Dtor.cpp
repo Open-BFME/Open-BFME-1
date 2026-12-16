@@ -11,6 +11,10 @@ class Rva0001AA9BTailBase
 {
 public:
 	virtual ~Rva0001AA9BTailBase();
+// Nothing defines this name; its pin is the five-byte ILT ?j_0001aa9b@@YAXXZ, a
+// matched gen-thunk that pin_consistency routes to the base destructor this body
+// tail-jumps to at ILT 0x0001AA9B, so bind it there.
+#pragma comment(linker, "/alternatename:??1Rva0001AA9BTailBase@@UAE@XZ=?j_0001aa9b@@YAXXZ")
 };
 
 class Rva0059AA90 : public Rva0001AA9BTailBase

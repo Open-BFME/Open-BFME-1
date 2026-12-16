@@ -37,6 +37,10 @@ public:
 	BfmeStateBA(void *owner, char first, char second);
 
 	void bfmeBaseInitBA(void *owner, AsciiStringBA name) throw();
+// Nothing defines this name; its pin is the five-byte ILT ?j_00032182@@YAXXZ, a
+// matched gen-thunk that pin_consistency routes to the base initialiser the state
+// constructor at 0x0017FA10 calls, so bind it there.
+#pragma comment(linker, "/alternatename:?bfmeBaseInitBA@BfmeStateBA@@QAEXPAXVAsciiStringBA@@@Z=?j_00032182@@YAXXZ")
 
 	void *volatile m_bfmeVfptrBA;
 	char m_bfmePadBA[0x4c];

@@ -6,6 +6,10 @@ class ModuleDataBase_DefectorSpecialPowerModuleData
 {
 public:
 	ModuleDataBase_DefectorSpecialPowerModuleData();
+// Nothing defines this name; its pin is the five-byte ILT ?j_00015c44@@YAXXZ, a
+// matched gen-thunk that pin_consistency routes to the base constructor body the
+// retail call encodes, so bind it there.
+#pragma comment(linker, "/alternatename:??0ModuleDataBase_DefectorSpecialPowerModuleData@@QAE@XZ=?j_00015c44@@YAXXZ")
 	virtual ~ModuleDataBase_DefectorSpecialPowerModuleData();
 private:
 	unsigned char m_base[524];

@@ -90,6 +90,10 @@ public:
 	typedef _Rb_tree_iterator<Value, _Nonconst_traits<Value> > iterator;
 	template <class SearchKey>
 	iterator find(const SearchKey &key);
+// Nothing defines this name; its pin is the five-byte ILT ?j_0000b221@@YAXXZ, a
+// matched gen-thunk that pin_consistency routes to the set<int> find body at
+// 0x00765520 the retail call at 0x00769D00 reaches, so bind it there.
+#pragma comment(linker, "/alternatename:??$find@H@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE?AU?$_Rb_tree_iterator@HU?$_Nonconst_traits@H@_STL@@@1@ABH@Z=?j_0000b221@@YAXXZ")
 	__forceinline void erase(iterator position)
 	{
 		_Rb_tree_node_base *y = _Rb_global<bool>::_Rebalance_for_erase((_Rb_tree_node_base *)position._M_node,
