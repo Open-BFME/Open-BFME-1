@@ -9,18 +9,21 @@
 
 extern void *DebugAllocMemory(unsigned size);
 
+// The constructor is only declared: symbols.csv pins its name to the matched
+// ??0DebugIOCon@@QAE@XZ at 0x00891320 (DebugIOConConstructor.cpp; 0x110 bytes
+// is sizeof(DebugIOCon) there). The empty body that stood here was a
+// non-retail COMDAT copy the link kept. This factory is very likely
+// DebugIOCon::Create (Zero Hour debug_io_con.cpp; Debug::PostStaticInit
+// registers it as "con"), but its function-pointer DIR32 record keeps the
+// address-derived spelling until that record can be retired.
 class Rva00891540DebugIOCon
 {
 public:
-    __declspec(noinline) Rva00891540DebugIOCon(void);
+    Rva00891540DebugIOCon(void);
 
 private:
     char m_body[0x110];
 };
-
-__declspec(noinline) Rva00891540DebugIOCon::Rva00891540DebugIOCon(void)
-{
-}
 
 class Rva00891540DebugIOConFactory
 {
