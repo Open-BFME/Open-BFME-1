@@ -20,7 +20,7 @@ class AIInternalMoveToState
 public:
 	AIInternalMoveToState( void *machine, AsciiString name );
 
-	virtual void stateBaseAnchor();
+	virtual void stateBaseAnchor() = 0; // slot not modelled; pure so the COMDAT vftable links
 };
 
 class Rva0017F4F0State : public AIInternalMoveToState
