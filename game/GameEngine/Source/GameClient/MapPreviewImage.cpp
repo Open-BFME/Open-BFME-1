@@ -91,17 +91,27 @@ private: char *text;int tag;
 // are different bodies at 0x00881F30 and 0x00881EB0.
 void * __cdecl operator new[](unsigned int bytes);
 void __cdecl operator delete[](void *block);
+// Retail pushes ThrowInfo VA 0x011DFE5C, which the data ledger owns as
+// ?g_guardTargetTypeThrowInfo@@3HA, before the _CxxThrowException import thunk.
+// `throw XferException(5,0)` would reference a fresh __TI1?AVXferException@@
+// COMDAT the DIR32 gate cannot own, so each site constructs the exception in
+// POD storage and throws through the recorded name, as GameLogicDoXfer.cpp and
+// SequentialScript_xfer.cpp do.
+extern int g_guardTargetTypeThrowInfo;
+extern void __declspec(noreturn) __stdcall _CxxThrowException(void *,void *);
+struct MapPreviewXferErrorStorage {char *text;int tag;};
+#define THROW_XFER_5() do {MapPreviewXferErrorStorage e_;((XferException *)&e_)->XferException::XferException(5,0);_CxxThrowException(&e_,&g_guardTargetTypeThrowInfo);} while(0)
 static void copyFromBigToDir(const AsciiString &infile,const AsciiString &outfile) {
  File *file=TheFileSystem->openFile(infile.str(),0x41);
- if(!file) throw XferException(5,0);
+ if(!file) THROW_XFER_5();
  int fileSize=file->seek(0,2);
  file->seek(0,0);
  char *buffer=new char[fileSize];
- if(!buffer) throw XferException(5,0);
- if(file->read(buffer,fileSize)<fileSize) throw XferException(5,0);
+ if(!buffer) THROW_XFER_5();
+ if(file->read(buffer,fileSize)<fileSize) THROW_XFER_5();
  file->close();
  File *filenew=TheFileSystem->openFile(outfile.str(),0x4a);
- if(!filenew || filenew->write(buffer,fileSize)<fileSize) throw XferException(5,0);
+ if(!filenew || filenew->write(buffer,fileSize)<fileSize) THROW_XFER_5();
  filenew->close();
  delete [] buffer;
 }
@@ -150,4 +160,16 @@ Image *getMapPreviewImage(AsciiString mapName) {
   } else image=0;
  }
  return image;
+}
+
+// Image::setFilename at 0x00450270 (75 bytes). Zero Hour defines it inline in
+// Image.h as m_filename = name; BFME keeps it out of line, here beside its
+// map-preview caller, exactly as Image::setName moved out to 0x000C2420. The
+// AptMapPreview and map-preview loaders call it through ILT 0x00008C15, whose
+// symbols.csv pin carries this name. Binding the member as a reference first
+// forms this+8 after the argument push, as retail does.
+void Image::setFilename(AsciiString name)
+{
+ StringBase<char> &text=m_filename;
+ text.set(name);
 }

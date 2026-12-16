@@ -878,6 +878,16 @@ Bool isOfficialMap( AsciiString mapName )
 // relocs to retail 0x00881F70 and 0x00881EF0.
 void copyFromBigToDir( const AsciiString& infile, const AsciiString& outfile );
 
+// The disabled copy below was this unit's only pooled Image allocation, whose
+// constructor unwind emits the placement delete ??3Image (row 0x007EFFF0); this
+// helper keeps that COMDAT emitted now that the copy is gone.
+// ?keepImagePlacementDelete@@ present-unmatched
+Image *keepImagePlacementDelete( void )
+{
+	return newInstance(Image);
+}
+
+#if 0 // non-retail Zero Hour copy; retail 0x004516E0 (and Image::setFilename 0x00450270) are MapPreviewImage.cpp
 Image *getMapPreviewImage( AsciiString mapName )
 {
 	if(!TheGlobalData)
@@ -1027,6 +1037,7 @@ Image *getMapPreviewImage( AsciiString mapName )
 */
 	return NULL;
 }
+#endif
 
 Bool parseMapPreviewChunk(DataChunkInput &file, DataChunkInfo *info, void *userData)
 {

@@ -52,9 +52,6 @@ public:
     virtual ~Image();
     void setName(AsciiString name);
     void setFilename(AsciiString name);
-// Nothing in the link defines this name; its pin is the five-byte ILT ?j_00008c15@@YAXXZ
-// (game/gen_small/thunks_003.cpp, matched gen-thunk) onto retail's body 0x00450270.
-#pragma comment(linker, "/alternatename:?setFilename@Image@@QAEXVAsciiString@@@Z=?j_00008c15@@YAXXZ")
     void _bfme_setTexture(const Rva0044F4D0 &texture);
 // Nothing defines this name; its pin is the five-byte ILT ?j_0002c9c1@@YAXXZ
 // (game/gen_small/thunks_021.cpp, matched gen-thunk, target 0x009d2330), so bind it there.
