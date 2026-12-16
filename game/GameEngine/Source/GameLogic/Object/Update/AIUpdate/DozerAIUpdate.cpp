@@ -464,13 +464,9 @@ class DozerActionDoActionState : public State
 
 public:
 
-	DozerActionDoActionState( StateMachine *machine, DozerTask task ) : State( machine, "DozerActionDoActionState" ) 
-	{ 
-		m_task = task; 
-		//Added By Sadullah Nader
-		// Initializations missing and needed
-		m_enterFrame = 0;
-	}
+	// Defined in DozerActionStateMachine_ctor_Thunk.cpp, whose out-of-line copy
+	// is retail's 0x002B73E0; BFME's version also zeroes the field at +0x28.
+	DozerActionDoActionState( StateMachine *machine, DozerTask task );
 	virtual StateReturnType update( void );
 	virtual StateReturnType onEnter( void );
 	virtual void onExit( StateExitType status ) { }
