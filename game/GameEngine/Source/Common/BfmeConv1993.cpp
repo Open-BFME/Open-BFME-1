@@ -52,6 +52,40 @@ struct BfmeResultEVB
 	void *m_bfmeDEVB;
 };
 
+// Both spellings below exist only as symbols.csv pins; no tree unit defines
+// either, so this TU failed the census with `unresolved 2`. Retail binds them
+// to bodies that are matched under other names, and the pins record where:
+//
+//   ??1BfmeResultEVB@@QAE@XZ is pinned at 0x000463AD, the ILT stub
+//   ?j_000463ad@@YAXXZ (functions.csv: target=FUN_00b84a70), i.e. Ghidra VA
+//   0x00B84A70 = RVA 0x00784A70 -- the matched row
+//   ??1RefHandle008958D0@@QAE@XZ in Common/Rva00784A70Cleanup.cpp (35 B). Its
+//   row notes the unwind funclets 0x00C570B8/0x00C570E8 "reach it via ILT
+//   0x000463AD", which is this pin, so the two names are one retail body. The
+//   ILT itself is not the alias target: it lives in game/gen_small/thunks_033.cpp,
+//   which is itself blocked, so aliasing there would only move the blocker.
+//
+//   ?bfmeBuildEVB@Rva00893030Manager@@QAE?AUBfmeResultEVB@@PAVBfmeStrVKI@@@Z is
+//   pinned at 0x00895A00, which is the matched row
+//   ?rva00895A00@Rva00893030Manager@@QAE?AVRefHandle008958D0@@PAVBfmeStrVKI@@@Z
+//   in Libraries/Source/Apt/Rva00895A00CreateHandle.cpp (274 B). One address,
+//   two names: the pin is "manager build for BfmeConv1993", the row is the
+//   donor-recovered body at that address.
+//
+// The alias is the only route here, and it is ABI-neutral rather than a
+// shortcut. Respelling was refuted (re_attempts.log, verdict 59098): the
+// matched row ?bfmeMakeEVB@@YA?AUBfmeResultEVB@@PBD@Z carries BfmeResultEVB as
+// its return type, so renaming the view type canonicalizes that row's own name
+// and the row stops matching. Linking the calls to the rows' names instead is
+// impossible for the same reason -- the dtor name is spelled by the funclet
+// this row already verifies against. What a link-time rebinding cannot change
+// is the call shape: BfmeResultEVB is a 16-byte struct returned through a
+// hidden pointer, the callee is thiscall, and the destructor is a plain
+// thiscall, so neither the argument pushes nor the callee's stack cleanup move.
+// tools/alias_guard.py judges both pairs ok.
+#pragma comment(linker, "/alternatename:??1BfmeResultEVB@@QAE@XZ=??1RefHandle008958D0@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?bfmeBuildEVB@Rva00893030Manager@@QAE?AUBfmeResultEVB@@PAVBfmeStrVKI@@@Z=?rva00895A00@Rva00893030Manager@@QAE?AVRefHandle008958D0@@PAVBfmeStrVKI@@@Z")
+
 class Rva00893030Manager
 {
 public:
