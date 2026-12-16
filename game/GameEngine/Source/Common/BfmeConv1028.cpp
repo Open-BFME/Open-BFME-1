@@ -7,6 +7,10 @@
 #pragma comment(linker, "/alternatename:?bfmeFill1028@BfmeSub1028@@QAEXPAH0@Z=?j_00021562@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeReport1028@@YAXHHPADH@Z=?j_00027aac@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeSet1028@BfmeSet1028@@QAEXH@Z=?Set_Font@Render2DSentenceClass@@QAEXPAVFontCharsClass@@@Z")
+// retail 0x0111A174 is PingThreadClass's vtable: slot 0 ??_G 0x0065EA50,
+// slot 1 ThreadClass::Execute 0x009DB650, slot 2 PingThreadClass::
+// Thread_Function 0x00660C00 (ILT 0x00043FE5); PingThread.obj defines it.
+#pragma comment(linker, "/alternatename:_bfmeVft1028A=??_7PingThreadClass@@6B@")
 // Open-BFME5 conversions.
 
 extern "C" void *bfmeVft1028A[];

@@ -10912,6 +10912,7 @@ name,address,notes
 ??_7PartitionFilterRejectByObjectStatus@@6B@,0x00C956D4,full three-slot table: deleting wrapper ILT2C38B to14AB40; allow ILT2AC52 to exact31B1DD890 tests Object+90 against set-mask+8 and clear-mask+14 then negates; default player mask ILT3B9E4 toC3BA0
 ??_7PartitionFilterRelationship@@6B@,0x00C85DC0,vtable whose slots name PartitionFilterRelationship
 ??_7PartitionFilterRelationship@Rva00327D30@@6B@,0x00C85DC0,retail 00327D30 +177 installs relationship filter table; existing canonical vtable pin identifies slots
+??_7PingThreadClass@@6B@,0x00D1A174,PingThreadClass vtable: slot 1 ThreadClass::Execute 0x009DB650; slot 2 ILT 0x00043FE5 to matched PingThreadClass::Thread_Function 0x00660C00; slot 0 ILT 0x0001B310 to scalar deleting wrapper 0x0065EA50 beside ??1PingThreadClass 0x0065EA80; constructor 0x0065E4D0 installs it after ThreadClass base construction
 ??_7PhysicsBehaviorModuleData@@6B@,0x00CC0910,exact constructor 0x0029A090 installs this dedicated vtable
 ??_7Player@@6B@,0x00C840CC,vtable whose slots name Player
 ??_7PlayingAudio@@6B@,0x00D1C8C4,PlayingAudio vtable installed by the exact 0x006B9F70 constructor and 0x006BA030 destructor; sole slot 0x004219C2 routes to deleting destructor 0x006BA0E0;campaign=luna36h-20260907;lane=expand23;model=gpt-5.6-sol-ultra
