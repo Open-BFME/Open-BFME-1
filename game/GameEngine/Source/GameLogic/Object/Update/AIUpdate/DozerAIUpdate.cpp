@@ -562,19 +562,18 @@ EMPTY_DTOR(DozerActionStateMachine)
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// matched via game/masm_dumps/_sa5___0DozerActionStateMachine__QAE_PAVObject__W4DozerTask___Z_2B7450.asm (AsciiString-ctor shape C++ can't reproduce)
-DozerActionStateMachine::DozerActionStateMachine( Object *owner, DozerTask task ) :
-												 StateMachine( owner, "DozerActionStateMachine" )
-{
+// The pool deletes of the three action states were instantiated by the
+// machine constructor that used to live here; keep them emitted.
+typedef void (*DozerActionPickActionPosStateDeleteFunction)( void *, DozerActionPickActionPosState::DozerActionPickActionPosStateMagicEnum );
+volatile DozerActionPickActionPosStateDeleteFunction DozerActionPickActionPosStateDeleteAnchor = &DozerActionPickActionPosState::operator delete;
+typedef void (*DozerActionMoveToActionPosStateDeleteFunction)( void *, DozerActionMoveToActionPosState::DozerActionMoveToActionPosStateMagicEnum );
+volatile DozerActionMoveToActionPosStateDeleteFunction DozerActionMoveToActionPosStateDeleteAnchor = &DozerActionMoveToActionPosState::operator delete;
+typedef void (*DozerActionDoActionStateDeleteFunction)( void *, DozerActionDoActionState::DozerActionDoActionStateMagicEnum );
+volatile DozerActionDoActionStateDeleteFunction DozerActionDoActionStateDeleteAnchor = &DozerActionDoActionState::operator delete;
 
-	// initialize our task
-	m_task = task;
-
-	// order matters: first state is the default state.
-	defineState( DOZER_ACTION_PICK_ACTION_POS, newInstance(DozerActionPickActionPosState)( this, task ), DOZER_ACTION_MOVE_TO_ACTION_POS, EXIT_MACHINE_WITH_FAILURE );
-	defineState( DOZER_ACTION_MOVE_TO_ACTION_POS, newInstance(DozerActionMoveToActionPosState)( this, task ), DOZER_ACTION_DO_ACTION, DOZER_ACTION_PICK_ACTION_POS );
-	defineState( DOZER_ACTION_DO_ACTION, newInstance(DozerActionDoActionState)( this, task ), EXIT_MACHINE_WITH_SUCCESS, EXIT_MACHINE_WITH_FAILURE );
-}
+// DozerActionStateMachine::DozerActionStateMachine (0x002B7450) is defined in
+// DozerActionStateMachine_ctor_Thunk.cpp; this unit's Zero Hour copy was a
+// second, non-retail strong definition.
 
 
 // ------------------------------------------------------------------------------------------------
