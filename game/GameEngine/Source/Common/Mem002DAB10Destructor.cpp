@@ -46,11 +46,13 @@ private:
 // wrapper here (and removes the `anchor` reference), but it re-mangles the
 // matched destructor from ??1Mem002DAB10@@QAE@XZ to ??1Mem002DAB10@@UAE@XZ,
 // which is the name the ledger row pins. 0x010CE8C0 itself is not pinned, so
-// there is no other spelling to aim at.
+// there is no other spelling to aim at. `anchor` is therefore pure: the
+// COMDAT vftable this TU emits then reaches _purecall, which links, instead
+// of a stand-in nothing defines (the vptr store is a DIR32 either way).
 class Mem002DAB10
 {
 public:
-	virtual void anchor();
+	virtual void anchor() = 0;
 	~Mem002DAB10();
 
 private:
