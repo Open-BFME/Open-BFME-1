@@ -83,6 +83,20 @@ public:
 	int tag;
 };
 extern void __cdecl BfmeParticleSystemXferHandle(Xfer &, void *);
+// Nothing defines this name; its pin is the five-byte ILT ?j_00008ca1@@YAXXZ, a
+// matched gen-thunk that pin_consistency routes to the particle-system handle
+// serialization helper the retail calls reach, so bind it there.
+#pragma comment(linker, "/alternatename:?BfmeParticleSystemXferHandle@@YAXAAVXfer@@PAX@Z=?j_00008ca1@@YAXXZ")
+// Retail pushes ThrowInfo VA 0x011DFE5C, which the data ledger owns as
+// ?g_guardTargetTypeThrowInfo@@3HA, before the _CxxThrowException import thunk.
+// `throw XferException(4,...)` would reference a fresh __TI1?AVXferException@@
+// COMDAT the DIR32 gate cannot own, so the site constructs the exception in POD
+// storage and throws through the recorded name, as GameLogicDoXfer.cpp and
+// MapPreviewImage.cpp do.
+extern int g_guardTargetTypeThrowInfo;
+extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
+struct Rva0076AEA0XferErrorStorage { char *text; int tag; };
+#define THROW_XFER_0076AEA0(a, b) do { Rva0076AEA0XferErrorStorage e_; ((XferException *)&e_)->XferException::XferException(a, b); _CxxThrowException(&e_, &g_guardTargetTypeThrowInfo); } while (0)
 
 Xfer *rva0076AEA0ParticleSystemIdSetXfer(Xfer *xfer, BfmeSub1028 *tree)
 {
@@ -112,7 +126,7 @@ Xfer *rva0076AEA0ParticleSystemIdSetXfer(Xfer *xfer, BfmeSub1028 *tree)
 	{
 		if (t->m_size != 0)
 		{
-			throw XferException(4, "Set must be empty on load");
+			THROW_XFER_0076AEA0(4, "Set must be empty on load");
 		}
 		while (count)
 		{
