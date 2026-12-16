@@ -4838,6 +4838,7 @@ name,address,notes
 ??1BfmeBufERR@@QAE@XZ,0x00026F35,pin
 ??1BfmeCell@@QAE@XZ,0x0003DC2B,BfmeCellGrid vector cleanup calls this ILT to the 0x001B1200 cell destructor
 ??1BfmeChainValue@@QAE@XZ,0x000402BE,Open-BFME5 the carried value destructor the chain disposal at 0x005876D0 runs
+??1BfmeBase1283@@UAE@XZ,0x008AB8E0,base destructor of the 0x008BE700 BfmeDerived1283 constructor: its FuncInfo 0x01248480 has one unwind entry (state -1) whose funclet 0x00C59320 reloads this and jumps to 0x008AB8E0
 ??1BfmeChildA@@QAE@XZ,0x008976E0,Open-BFME5 the child destructor the teardown at 0x008AB8E0 calls
 ??1BfmeChildB@@QAE@XZ,0x0089CC70,Open-BFME5 the child destructor the teardowns at 0x008BD820 0x008BD880 and 0x008BD8E0 call
 ??1BfmeCtorBaseD@@UAE@XZ,0x009A1A40,Open-BFME5 base destructor called by Gen_000FDA80 at 0x000FDB40

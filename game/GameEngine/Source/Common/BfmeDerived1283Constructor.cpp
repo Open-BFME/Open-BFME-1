@@ -7,6 +7,12 @@ private:
 	void *m_value;
 };
 
+// The constructor's only unwind action (FuncInfo 0x01248480, funclet
+// 0x00C59320) destroys the base by jumping to 0x008AB8E0, the matched
+// ??1Gen_008AB8E0@@QAE@XZ (S3ChildTeardown.cpp); the base's virtual
+// destructor name is pinned there, so bind it to that row.
+#pragma comment(linker, "/alternatename:??1BfmeBase1283@@UAE@XZ=??1Gen_008AB8E0@@QAE@XZ")
+
 class BfmeBase1283
 {
 public:
