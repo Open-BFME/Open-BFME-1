@@ -2,6 +2,17 @@
 // stlport
 #include <vector>
 #include "ascii_string.h"
+// The output path is a vector<AsciiString>; retail clears it through ILT
+// 0x00024C17, the 76-byte erase(first,last) copy at 0x00065960, not the
+// GameAudio copy 0x006FA560 that _STL's own name is ledgered at.  A stand-in
+// view names that ILT (the spelling CRCParameterList and the other
+// 0x00065960 callers use).
+class Rva00065960Names {
+public:
+    void erase(AsciiString *first, AsciiString *last);
+    AsciiString *m_start, *m_finish;
+};
+#pragma comment(linker, "/alternatename:?erase@Rva00065960Names@@QAEXPAVAsciiString@@0@Z=?j_00024c17@@YAXXZ")
 struct DistanceNode003C5990 { char m_00[0x1c]; float m_1C,m_20,m_24; DistanceNode003C5990 *m_parent; };
 class DistanceUpdate003C5990 { public: void update(DistanceNode003C5990 *, int); };
 class BfmeObjHC {
@@ -16,7 +27,7 @@ public:
 bool BfmeObjHC::bfmeDoHC(void *a,void *b,void *out,int flag) {
     m_openList.clear();
     m_20.clear();
-    if(out) ((std::vector<AsciiString>*)out)->clear();
+    if(out) ((Rva00065960Names*)out)->erase(((Rva00065960Names*)out)->m_start,((Rva00065960Names*)out)->m_finish);
     DistanceNode003C5990 *start=find003C5360(this,a);
     m_startNode=start;
     m_goalNode=find003C5360(this,b);
