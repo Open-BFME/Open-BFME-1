@@ -42,7 +42,7 @@ class VptrZeroMixedHead
 public:
 	VptrZeroMixedHead() : m_unmodelled_04( 0 ) {}
 
-	virtual void vptrZeroMixedAnchor();
+	virtual void vptrZeroMixedAnchor() = 0; // slot not modelled; pure so the COMDAT vftable links
 
 	unsigned int m_unmodelled_04;
 };
