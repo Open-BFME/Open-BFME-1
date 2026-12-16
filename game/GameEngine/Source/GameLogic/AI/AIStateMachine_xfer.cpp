@@ -20,7 +20,14 @@ struct XferVersion : Xfer::Version
 };
 
 // The waypoint ILT pin uses this return spelling for the AsciiString layout.
-class BfmeWaypointNameString : public AsciiString {};
+// Its destructor is declared, not implicit: retail runs the shared StringBase
+// body 0x00887940 that symbols.csv pins under this name, and an implicit one
+// made this object emit a non-retail ??1BfmeWaypointNameString COMDAT.
+class BfmeWaypointNameString : public AsciiString
+{
+public:
+	~BfmeWaypointNameString();
+};
 
 class Waypoint
 {
