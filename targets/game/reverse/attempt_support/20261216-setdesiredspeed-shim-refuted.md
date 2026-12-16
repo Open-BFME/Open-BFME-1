@@ -74,11 +74,14 @@ which fails on whichever of the six rows still names the old symbol. Running
 all six still fails every one of them, because each run verifies the other
 five. `add_match.py` restores its row on failure, so nothing lands.
 
-What is needed is one of:
-
-1. a batch mode in `add_match.py` that applies N row repoints and verifies
-   them together (the scoped gate would then see all six repointed);
-2. or a way for the scoped gate to accept the pending state.
+What is needed is a way to land SIX same-key notes updates at once. Note
+`tools/add_match_batch.py` does NOT provide it: its `replace_rva` column refuses
+a same-name claim (`add_match_batch.py:188` -- "replace_rva keeps the scaffold
+name ... use single-row add_match --replace-existing for a same-key metadata
+update"), and a claim without `replace_rva` fails as "already in the ledger".
+So the batch tool cannot express this batch either. The gap is narrower than
+"no batch mode": it is that no sanctioned writer can update notes on N existing
+rows whose whole-TU gate depends on all N being updated.
 
 Until then the repair is known-correct and blocked only on the tool. Do not
 re-run the shim lever: it is measured not to change the offset.
