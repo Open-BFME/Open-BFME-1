@@ -16,7 +16,7 @@ private:
 class W3DModelDrawInterface
 {
 public:
-	virtual void w3dModelDrawInterfaceAnchor();
+	virtual void w3dModelDrawInterfaceAnchor() = 0; // slot not modelled; pure so the COMDAT vftable links
 };
 
 class W3DSupplyDraw : public W3DModelDraw, public W3DModelDrawInterface
