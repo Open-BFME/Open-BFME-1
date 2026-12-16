@@ -33,6 +33,18 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #define _STLP_NO_EXCEPTIONS 1
 #define BFME_STLP_NODE_ALLOC 1
+
+// TeamPrototype::evaluateProductionCondition is defined once, for retail
+// 0x000ED850 (216 bytes), in Common/RTS/TeamPrototypeScripts.cpp. This unit's
+// copy is not byte-exact but must still be emitted here: it is the only emitter
+// of the Script::setFrameToEvaluate COMDATs this file's rows bind
+// (?setFrameToEvaluate@Script@@QAEXI@Z at 0x00191490 plus the five ?dup_ funclet
+// rows), so deleting it breaks six matched rows. The member is non-virtual and
+// this TU never calls it out of line, so rename this unit's view to stop the
+// link keeping it over retail's copy. Same repair as Player.cpp's
+// addToBuildList (f2fd98ca57).
+#define evaluateProductionCondition evaluateProductionCondition_LocalView
+
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 // Keep Waypoint's by-value name accessor on its verified out-of-line provider.
@@ -1571,7 +1583,7 @@ void TeamPrototype::moveTeamTo(Coord3D destination)
 }
 
 // ------------------------------------------------------------------------
-// ?evaluateProductionCondition@TeamPrototype@@QAE_NXZ present-unmatched
+// ?evaluateProductionCondition_LocalView@TeamPrototype@@QAE_NXZ present-unmatched
 Bool TeamPrototype::evaluateProductionCondition(void)
 {
 	if (m_productionConditionAlwaysFalse) {
