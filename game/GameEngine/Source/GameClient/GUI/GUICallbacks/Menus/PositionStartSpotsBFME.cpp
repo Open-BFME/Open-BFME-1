@@ -118,7 +118,13 @@ public:
 	// inputs/reference/.../GameEngine/Include/GameClient/GameWindow.h:256,262
 	UnsignedInt winClearStatus(UnsignedInt status);
 	void winSetUserData(void *data);
-	UnsignedInt winSetStatus(UnsignedInt status);
+	// Retail reaches the status setter only through ILT 0x00033523 -> 0x00478420
+	// (?_bfme_winSetStatus@GameWindow@@QAEII@Z, status dword at this+8).  The
+	// EA-spelled ?winSetStatus@GameWindow@@QAEII@Z is a different body at 0x00840FC0
+	// (status at this+4) that nothing in the image references, so spelling the call
+	// the way the shared header does makes retail truth read the wrong home and
+	// charge this TU wrong_selected.
+	UnsignedInt _bfme_winSetStatus(UnsignedInt status);
 	void winSetEnabledImage(Int index, const Image *image);
 	Int winHide(Bool hide);
 };
@@ -227,7 +233,7 @@ void positionStartSpots(AsciiString mapName, GameWindow *buttonMapStartPositions
 			g_Rva012F15EC = TheMappedImageCollection->findImageByName("MissingMap");
 		if (g_Rva012F15EC)
 		{
-			mapWindow->winSetStatus(0x80);
+			mapWindow->_bfme_winSetStatus(0x80);
 			mapWindow->winSetEnabledImage(0, g_Rva012F15EC);
 		}
 		else
@@ -256,7 +262,7 @@ void positionStartSpots(AsciiString mapName, GameWindow *buttonMapStartPositions
 			mapWindow->winSetUserData((void *)TheMapCache->findMap(mapName));
 			if (image)
 			{
-				mapWindow->winSetStatus(0x80);
+				mapWindow->_bfme_winSetStatus(0x80);
 				mapWindow->winSetEnabledImage(0, image);
 			}
 			else
@@ -265,7 +271,7 @@ void positionStartSpots(AsciiString mapName, GameWindow *buttonMapStartPositions
 					g_Rva012F15E8 = TheMappedImageCollection->findImageByName("MissingMap");
 				if (g_Rva012F15E8)
 				{
-					mapWindow->winSetStatus(0x80);
+					mapWindow->_bfme_winSetStatus(0x80);
 					mapWindow->winSetEnabledImage(0, g_Rva012F15E8);
 				}
 				else

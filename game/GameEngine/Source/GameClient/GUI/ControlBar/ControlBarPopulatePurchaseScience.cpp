@@ -56,7 +56,13 @@ class GameWindow
 public:
 	Int winHide(Bool hide);
 	Int winEnable(Bool enable);
-	UnsignedInt winSetStatus(UnsignedInt status);
+	// Retail reaches the status setter only through ILT 0x00033523 -> 0x00478420
+	// (?_bfme_winSetStatus@GameWindow@@QAEII@Z, status dword at this+8).  The
+	// EA-spelled ?winSetStatus@GameWindow@@QAEII@Z is a different body at 0x00840FC0
+	// (status at this+4) that nothing in the image references, so spelling the call
+	// the way the shared header does makes retail truth read the wrong home and
+	// charge this TU wrong_selected.
+	UnsignedInt _bfme_winSetStatus(UnsignedInt status);
 	UnsignedInt winClearStatus(UnsignedInt status);
 };
 
@@ -350,7 +356,7 @@ void ControlBar::populatePurchaseScience(Player *player)
 			setControlCommand(win, commandButton);
 		win->winEnable(canPurchase);
 		if (hasScience)
-			m_sciencePurchaseWindowsRank3[i]->winSetStatus(WIN_STATUS_ALWAYS_COLOR);
+			m_sciencePurchaseWindowsRank3[i]->_bfme_winSetStatus(WIN_STATUS_ALWAYS_COLOR);
 		else
 			m_sciencePurchaseWindowsRank3[i]->winClearStatus(WIN_STATUS_ALWAYS_COLOR);
 	}

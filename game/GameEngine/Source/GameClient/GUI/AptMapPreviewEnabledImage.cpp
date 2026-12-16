@@ -37,7 +37,13 @@ public:
 
 	int winSetEnabledImage(int index, const Image *image);
 	void winSetUserData(void *userData);
-	unsigned int winSetStatus(unsigned int status);
+	// Retail reaches the status setter only through ILT 0x00033523 -> 0x00478420
+	// (?_bfme_winSetStatus@GameWindow@@QAEII@Z, status dword at this+8).  The
+	// EA-spelled ?winSetStatus@GameWindow@@QAEII@Z is a different body at 0x00840FC0
+	// (status at this+4) that nothing in the image references, so spelling the call
+	// the way the shared header does makes retail truth read the wrong home and
+	// charge this TU wrong_selected.
+	unsigned int _bfme_winSetStatus(unsigned int status);
 	unsigned int winClearStatus(unsigned int status);
 	int bfmeSetEnabledImage( int index, const Image *image );
 	void bfmeSetUserData( void *userData );
@@ -156,7 +162,7 @@ void AptMapPreview::rva00521390(MapMetaData *metadata)
 			TheMappedImageCollection->findImageByName(AsciiString("MissingMap"));
 		if (BFME_MAP_PREVIEW_NULL_IMAGE)
 		{
-			m_currentMap->winSetStatus(0x80);
+			m_currentMap->_bfme_winSetStatus(0x80);
 			m_currentMap->winSetEnabledImage(0, BFME_MAP_PREVIEW_NULL_IMAGE);
 		}
 		else
@@ -177,7 +183,7 @@ void AptMapPreview::rva00521390(MapMetaData *metadata)
 		m_currentMap->winSetUserData(metadata);
 		if (image)
 		{
-			m_currentMap->winSetStatus(0x80);
+			m_currentMap->_bfme_winSetStatus(0x80);
 			m_currentMap->winSetEnabledImage(0, image);
 		}
 		else
@@ -186,7 +192,7 @@ void AptMapPreview::rva00521390(MapMetaData *metadata)
 				TheMappedImageCollection->findImageByName(AsciiString("MissingMap"));
 			if (BFME_MAP_PREVIEW_MISSING_IMAGE)
 			{
-				m_currentMap->winSetStatus(0x80);
+				m_currentMap->_bfme_winSetStatus(0x80);
 				m_currentMap->winSetEnabledImage(0, BFME_MAP_PREVIEW_MISSING_IMAGE);
 			}
 			else

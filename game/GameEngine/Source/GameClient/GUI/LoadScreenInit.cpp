@@ -116,7 +116,13 @@ public:
 	void winSetEnabledTextColors( Int color, Int borderColor );
 	Int winGetEnabledTextBorderColor( void );
 	void winSetUserData( void *data );
-	UnsignedInt winSetStatus( UnsignedInt status );
+	// Retail reaches the status setter only through ILT 0x00033523 -> 0x00478420
+	// (?_bfme_winSetStatus@GameWindow@@QAEII@Z, status dword at this+8).  The
+	// EA-spelled ?winSetStatus@GameWindow@@QAEII@Z is a different body at 0x00840FC0
+	// (status at this+4) that nothing in the image references, so spelling the call
+	// the way the shared header does makes retail truth read the wrong home and
+	// charge this TU wrong_selected.
+	UnsignedInt _bfme_winSetStatus( UnsignedInt status );
 	UnsignedInt winClearStatus( UnsignedInt status );
 
 	unsigned char m_unmodelled_000[0x1f4];
@@ -639,7 +645,7 @@ void MultiPlayerLoadScreen::init( GameInfo *game )
 		updateMapStartSpots( game, m_buttonMapStartPosition, TRUE );
 		if( image )
 		{
-			m_mapPreview->winSetStatus( WIN_STATUS_IMAGE );
+			m_mapPreview->_bfme_winSetStatus( WIN_STATUS_IMAGE );
 			m_mapPreview->winSetEnabledImage( 0, image );
 		}
 		else
@@ -938,7 +944,7 @@ void GameSpyLoadScreen::init( GameInfo *game )
 		updateMapStartSpots( game, m_buttonMapStartPosition, TRUE );
 		if( image )
 		{
-			m_mapPreview->winSetStatus( WIN_STATUS_IMAGE );
+			m_mapPreview->_bfme_winSetStatus( WIN_STATUS_IMAGE );
 			m_mapPreview->winSetEnabledImage( 0, image );
 		}
 		else

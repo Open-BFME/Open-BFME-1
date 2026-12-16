@@ -59,7 +59,13 @@ public:
 	UnsignedInt winGetStyle(void);
 	void *winGetUserData(void);
 	unsigned int winClearStatus(unsigned int status);
-	unsigned int winSetStatus(unsigned int status);
+	// Retail reaches the status setter only through ILT 0x00033523 -> 0x00478420
+	// (?_bfme_winSetStatus@GameWindow@@QAEII@Z, status dword at this+8).  The
+	// EA-spelled ?winSetStatus@GameWindow@@QAEII@Z is a different body at 0x00840FC0
+	// (status at this+4) that nothing in the image references, so spelling the call
+	// the way the shared header does makes retail truth read the wrong home and
+	// charge this TU wrong_selected.
+	unsigned int _bfme_winSetStatus(unsigned int status);
 };
 
 UnicodeString GadgetTextEntryGetText(GameWindow *textEntry);
@@ -122,5 +128,5 @@ void GadgetComboBoxSetIsEditable(GameWindow *comboBox, bool isEditable)
 	if (isEditable)
 		editBox->winClearStatus(0x600);
 	else
-		editBox->winSetStatus(0x600);
+		editBox->_bfme_winSetStatus(0x600);
 }

@@ -15,7 +15,13 @@ template<typename T> inline int StringBase<T>::compare(const T *s) const {
  int b=s ? strlen(s):0;int n=a<b?a:b;int c=memcmp(d,s,n);return c ? c:a-b;
 }
 inline AsciiString &AsciiString::operator=(const char*s){StringBase<char>::set(s);return *this;}
-class GameWindow {public:unsigned winGetStatus();void winSetStatus(unsigned);};
+class GameWindow {public:unsigned winGetStatus();	// Retail reaches the status setter only through ILT 0x00033523 -> 0x00478420
+	// (?_bfme_winSetStatus@GameWindow@@QAEII@Z, status dword at this+8).  The
+	// EA-spelled ?winSetStatus@GameWindow@@QAEII@Z is a different body at 0x00840FC0
+	// (status at this+4) that nothing in the image references, so spelling the call
+	// the way the shared header does makes retail truth read the wrong home and
+	// charge this TU wrong_selected.
+unsigned _bfme_winSetStatus(unsigned);};
 class GameFont;
 class File {public:virtual ~File()=0;virtual void open()=0;virtual void close()=0;virtual int read(void*,int)=0;virtual int write(const void*,int)=0;virtual int seek(int,int)=0;virtual void nextLine(char*,int)=0;virtual bool scanInt(int&)=0;virtual bool scanReal(float&)=0;virtual bool scanString(AsciiString&)=0;};
 class FileSystem {public:File *openFile(const char*,int);};extern FileSystem *TheFileSystem;
@@ -133,7 +139,7 @@ GameWindow *GameWindowManager::winCreateFromScript(AsciiString filenameString,Wi
  else if(asciibuf.compare("TEXTCOLOR")==0){if(!parseDefaultColor(&defTextColor,inFile,buffer)){inFile->close();inFile=0;return 0;}}
  else if(asciibuf.compare("BACKGROUNDCOLOR")==0){if(!parseDefaultColor(&defBackgroundColor,inFile,buffer)){inFile->close();inFile=0;return 0;}}
  else if(asciibuf.compare("FONT")==0){if(!parseDefaultFont(defFont,inFile,buffer)){inFile->close();inFile=0;return 0;}}
- else if(asciibuf.compare("WINDOW")==0){window=parseWindow(inFile,buffer);if(inherit)window->winSetStatus(0x8000000);if(firstWindow==0)firstWindow=window;scriptInfo.windows.push_back(window);}
+ else if(asciibuf.compare("WINDOW")==0){window=parseWindow(inFile,buffer);if(inherit)window->_bfme_winSetStatus(0x8000000);if(firstWindow==0)firstWindow=window;scriptInfo.windows.push_back(window);}
  }
  inFile->close();inFile=0;if(info)*info=scriptInfo;if(parent)popWindow();return firstWindow;
 }
