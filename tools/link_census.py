@@ -2438,19 +2438,24 @@ def head():
                           capture_output=True, text=True, check=True).stdout.strip()
 
 
-_INPUT_RECEIPTS = None
 _DEFAULT_RECEIPTS = object()
+_INPUT_RECEIPTS = _DEFAULT_RECEIPTS
 
 
 def input_receipts():
-    """Only the recorded census's fresh proof, never a reusable build cache."""
+    """Only the recorded census's fresh proof, never a reusable build cache.
+
+    The answer, None included, is cached for the process: census.json is tens
+    of MB, and re-reading it for every object made a per-file link_check spend
+    minutes decoding JSON when the census records no compile-input run."""
     global _INPUT_RECEIPTS
-    if _INPUT_RECEIPTS is not None:
+    if _INPUT_RECEIPTS is not _DEFAULT_RECEIPTS:
         return _INPUT_RECEIPTS
     import census_receipts
     try:
         run = json.loads((OUT / "census.json").read_text()).get("compile_input_run")
     except (OSError, ValueError, TypeError):
+        _INPUT_RECEIPTS = None
         return None
     _INPUT_RECEIPTS = census_receipts.Receipts.load(OUT / "compile_inputs.json", run)
     return _INPUT_RECEIPTS
