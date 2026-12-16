@@ -313,12 +313,12 @@ const FieldParse WeaponTemplate::TheWeaponTemplateFieldParseTable[] =
 
 	const char* token = ini->getNextTokenOrNull(ini->getSepsColon());
 
-	if( stricmp(token, MIN_LABEL) == 0 )
+	if( _strcmpi(token, MIN_LABEL) == 0 )
 	{
 	// Two entry min/max
 		*reinterpret_cast<Int *>(reinterpret_cast<char *>(self) + 0x4B0) = INI::scanInt(ini->getNextToken(ini->getSepsColon()));
 		token = ini->getNextTokenOrNull(ini->getSepsColon());
-		if( stricmp(token, MAX_LABEL) != 0 )
+		if( _strcmpi(token, MAX_LABEL) != 0 )
 		{
 			// Messed up double entry
 			*reinterpret_cast<Int *>(reinterpret_cast<char *>(self) + 0x4B4) = *reinterpret_cast<Int *>(reinterpret_cast<char *>(self) + 0x4B0);
