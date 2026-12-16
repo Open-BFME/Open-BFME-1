@@ -1,5 +1,18 @@
 // ?rva009148C0@PointGroupClass@@QAEXPAVVector3@@PAMPAEH@Z
-// partial score=0.9965 date=2026-11-07
+// partial score=0.9994 date=2026-12-15
+// Banked 2026-12-15: 32 -> 6 non-reloc diffs (was 0.9965). Two levers, both in
+// case QUADS_SIZE_ORIENT only:
+//   1. `Vector3 &v0 = vertex_loc[0];` alias used ONLY for the first view
+//      transform (the handoff rejected all four aliases together, which is
+//      what broke the ground cursor bias; a single alias on v0 keeps the
+//      retail +0x10 bias and fixes the v0 row sums: 32 -> 12).
+//   2. result modes IAAA (v0 initialises its own result; v1..v3 assign the
+//      shared one) with orientedVecX/Y both initialised: 12 -> 6.
+// Residual (6 B): v1 view row 1 operand order is YZX in ours, XYZ in retail
+// (+1a13/+1a17/+1a1a/+1a1e/+1a23/+1a27). An 81-way sweep over per-vertex
+// result modes (I=initialise / A=assign shared / D=declare-then-assign)
+// never goes below 6; IAAA/AIAA/AAIA/AAAI all tie. See
+// targets/game/reverse/attempt_support/20261215-009148c0-v0-alias-6-diffs.md.
 // ?rva009148C0@PointGroupClass@@QAEXPAVVector3@@PAMPAEH@Z
 // cl: /O2 /DNDEBUG /MD /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/Wwutil /Igame/Libraries/Source/WWVegas/WWDownload /Igame/Libraries/Source/Compression /Igame/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/shims/sweep
 // Ported from Open-BFME-2 Code/Libraries/Source/WWVegas/WW3D2/PointGroupClassRva0017A890.cpp
@@ -313,23 +326,24 @@ void PointGroupClass::rva009148C0(Vector3 *point_loc, float *point_size, unsigne
 						vertex_loc[3].X = point_loc->X - dx1;
 						vertex_loc[3].Y = point_loc->Y - dy1;
 						vertex_loc[3].Z = point_loc->Z;
+						Vector3 &v0 = vertex_loc[0];
 						Vector4 result;
-						result = view * vertex_loc[0];
-						vertex_loc[0].X = result.X;
-						vertex_loc[0].Y = result.Y;
-						vertex_loc[0].Z = result.Z;
-						Vector4 result1 = view * vertex_loc[1];
-						vertex_loc[1].X = result1.X;
-						vertex_loc[1].Y = result1.Y;
-						vertex_loc[1].Z = result1.Z;
-						Vector4 result2 = view * vertex_loc[2];
-						vertex_loc[2].X = result2.X;
-						vertex_loc[2].Y = result2.Y;
-						vertex_loc[2].Z = result2.Z;
-						Vector4 result3 = view * vertex_loc[3];
-						vertex_loc[3].X = result3.X;
-						vertex_loc[3].Y = result3.Y;
-						vertex_loc[3].Z = result3.Z;
+						Vector4 result0 = view * v0;
+						vertex_loc[0].X = result0.X;
+						vertex_loc[0].Y = result0.Y;
+						vertex_loc[0].Z = result0.Z;
+						result = view * vertex_loc[1];
+						vertex_loc[1].X = result.X;
+						vertex_loc[1].Y = result.Y;
+						vertex_loc[1].Z = result.Z;
+						result = view * vertex_loc[2];
+						vertex_loc[2].X = result.X;
+						vertex_loc[2].Y = result.Y;
+						vertex_loc[2].Z = result.Z;
+						result = view * vertex_loc[3];
+						vertex_loc[3].X = result.X;
+						vertex_loc[3].Y = result.Y;
+						vertex_loc[3].Z = result.Z;
 						vertex_loc += 4;
 						point_loc++;
 						point_orientation++;
