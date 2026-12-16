@@ -105,7 +105,24 @@ public:
 #include "Common/GameType.h"
 #include "Common/MessageStream.h"
 #include "Common/PerfTimer.h"
+// The Zero Hour header's inline Player::getPlayerDisplayName compiles to a
+// non-retail COMDAT here for the same reason.  InGameUI.obj is the FIRST definer
+// of ?getPlayerDisplayName@Player@@QAE?AVUnicodeString@@XZ in link order, so the
+// link keeps this TU's copy, and its 32 bytes differ from retail 0x00098FD0 only
+// in the copy-constructor relocation: this TU binds
+// ??0UnicodeString@@QAE@ABV0@@Z (pinned to the NARROW body 0x00887B60, which
+// one_identity.py lists as owned by ??0?$StringBase@D@@AAE@ABV0@@Z) where retail
+// binds the WIDE ??0?$StringBase@G@@AAE@ABV0@@Z at 0x00888400.  Defined and
+// undefined around this one include only, the macro turns the inline definition
+// into a declaration, so no COMDAT is emitted at all and calls bind to the
+// matched retail body Common/RTS/PlayerDisplayNameThunk.cpp emits -- which is how
+// retail's own createMouseoverHint reaches it too (ILT 0x00033285 -> 0x98FD0).
+// A TU-scoped copy-constructor shim does not work: it fixes the relocation but is
+// odr-used by eight bodies here, so it adds a non-retail 19-byte COMDAT for a name
+// with 363 retail copies (measured; __forceinline does not suppress it).
+#define getPlayerDisplayName() getPlayerDisplayName(); UnicodeString zhInlineGetPlayerDisplayName()
 #include "Common/Player.h"
+#undef getPlayerDisplayName
 #include "Common/PlayerList.h"
 #include "Common/Radar.h"
 #include "Common/Team.h"
