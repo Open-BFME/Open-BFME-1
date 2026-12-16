@@ -68,7 +68,12 @@ public:
 	virtual void *alloc(unsigned size, int flags);
 	virtual void release(void *block, int flags);
 };
-GenAlloc *Gen007EFFC0();
+// The getter at 0x007EFFC0 is the ledger row ?bfmeGo929C@@YAPAXXZ (matched in
+// Common/BfmeConv929.cpp, 28 bytes), so the address-derived Gen007EFFC0 spelling
+// this view declared is unresolved. V2FeslElementLists.cpp reaches the same
+// allocator the same way; do that here.
+extern void *bfmeGo929C();
+#define Gen007EFFC0() ( (GenAlloc *)bfmeGo929C() )
 
 struct Rva007EB810Diag
 {
