@@ -83,10 +83,17 @@ private:
 	int m_bfmeField;					// +0x00
 };
 
-class Gen_0009F7A0 : public BfmeDtorBaseW
+// 0x0009F7A0 is SkirmishPreferences' complete destructor: the Skirmish start
+// callback destroys its SkirmishPreferences through ILT 0x00046B82, which
+// jumps here (symbols.csv); the vtable it stores, 0x010806B0, is the one the
+// SkirmishPreferences constructor 0x0009F850 installs, and slot 0 of that table
+// is the matched ??_GSkirmishPreferences 0x0009FA30. BfmeDtorBaseW is its
+// UserPreferences base (destructor ILT 0x0003F25B); the list at +0x14 is BFME's
+// UserNames list. See identity_evidence/0009f7a0-skirmishpreferences-dtor.md.
+class SkirmishPreferences : public BfmeDtorBaseW
 {
 public:
-	virtual ~Gen_0009F7A0(void);
+	virtual ~SkirmishPreferences(void);
 
 private:
 	BfmeListA m_bfmeList;					// +0x14
@@ -101,8 +108,8 @@ private:
 	BfmeListB m_bfmeList;					// +0x04
 };
 
-// ??1Gen_0009F7A0@@UAE@XZ
-Gen_0009F7A0::~Gen_0009F7A0(void)
+// ??1SkirmishPreferences@@UAE@XZ
+SkirmishPreferences::~SkirmishPreferences(void)
 {
 }
 

@@ -212,10 +212,8 @@ SkirmishPreferences::SkirmishPreferences( void )
 	load("Skirmish.ini");
 }
 
-// ??1SkirmishPreferences@@ present-unmatched
-SkirmishPreferences::~SkirmishPreferences()
-{
-}
+// SkirmishPreferences' destructor is defined once, by its retail body (0x0009F7A0)
+// in game/GameEngine/Source/Common/Bfme5ListMemberDtors.cpp.
 
 // ?setSlotList@SkirmishPreferences@@QAEXXZ: retail body is in SkirmishPreferences_setSlotList.cpp
 
