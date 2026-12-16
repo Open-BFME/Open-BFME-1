@@ -233,6 +233,29 @@ public:
 	}
 };
 
+// Retail's two status-setter calls below encode ILT 0x00033523, which jumps to
+// the 19-byte body at 0x00478420 (status dword at this+8). That body is the
+// ledger's ?_bfme_winSetStatus@GameWindow@@QAEII@Z. The EA-spelled
+// ?winSetStatus@GameWindow@@QAEII@Z is a DIFFERENT body at 0x00840FC0 (status
+// at this+4) that no retail call site references, so naming the call the way
+// the shared header does makes retail truth read the wrong home and charge this
+// TU wrong_selected. Use the established pointer-to-member cast idiom
+// (RTS3DScene_Render_Thunk.cpp): the call keeps ECX=this and one stack
+// argument while the relocation names the proven body instead of the other one.
+extern "C" void __identifier("?_bfme_winSetStatus@GameWindow@@QAEII@Z")(void);
+struct Rva004A9CD0StatusView
+{
+	UnsignedInt setStatus( UnsignedInt status );
+};
+typedef UnsignedInt (Rva004A9CD0StatusView::*Rva004A9CD0StatusCall)( UnsignedInt );
+
+static __forceinline UnsignedInt rva004A9CD0SetStatus( GameWindow *window, UnsignedInt status )
+{
+	union { void (*asFunction)(); Rva004A9CD0StatusCall asMember; } fnCast;
+	fnCast.asFunction = __identifier("?_bfme_winSetStatus@GameWindow@@QAEII@Z");
+	return (reinterpret_cast<Rva004A9CD0StatusView *>(window)->*fnCast.asMember)( status );
+}
+
 // EA's ControlBar::populateObserverList (0x004A9CD0; retail callers reach it
 // through ILT 0x00036BA1, see ControlBarPopulateObserverListThunk.cpp).
 void ControlBar::populateObserverList( void )
@@ -259,7 +282,7 @@ void ControlBar::populateObserverList( void )
 				//GadgetButtonSetDisabledImage( buttonPlayer[currentButton], p->getPlayerTemplate()->getDisabledImage() );
 				buttonPlayer[currentButton]->winSetTooltip(p->getPlayerDisplayName());
 				buttonPlayer[currentButton]->winHide(FALSE);
-				buttonPlayer[currentButton]->winSetStatus( WIN_STATUS_USE_OVERLAY_STATES );
+				rva004A9CD0SetStatus( buttonPlayer[currentButton], WIN_STATUS_USE_OVERLAY_STATES );
 
 				const GameSlot *slot = TheGameInfo->getConstSlot(currentButton);
 				Color playerColor = *(Color *)((char *)p + 0x1c4);
@@ -301,7 +324,7 @@ void ControlBar::populateObserverList( void )
 				//GadgetButtonSetDisabledImage( buttonPlayer[currentButton], p->getPlayerTemplate()->getDisabledImage() );
 				buttonPlayer[currentButton]->winSetTooltip(p->getPlayerDisplayName());
 				buttonPlayer[currentButton]->winHide(FALSE);
-				buttonPlayer[currentButton]->winSetStatus( WIN_STATUS_USE_OVERLAY_STATES );
+				rva004A9CD0SetStatus( buttonPlayer[currentButton], WIN_STATUS_USE_OVERLAY_STATES );
 
 				Color playerColor = *(Color *)((char *)p + 0x1c4);
 				Color backColor = GameMakeColor(0, 0, 0, 255);
