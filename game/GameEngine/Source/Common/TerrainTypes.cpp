@@ -152,37 +152,18 @@ TerrainTypeCollection::~TerrainTypeCollection( void )
 //-------------------------------------------------------------------------------------------------
 /** Allocate a new type, assign the name, and tie to type list */
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/TerrainTypeCollectionNewTerrainThunk.cpp
-// ?newTerrain@TerrainTypeCollection@@ present-unmatched
-TerrainType *TerrainTypeCollection::newTerrain( AsciiString name )
+// TerrainTypeCollection::newTerrain is defined once, by its retail body (0x000A8680) in
+// game/GameEngine/Source/Common/TerrainTypeCollectionNewTerrain.cpp; the Zero Hour copy that
+// stood here was a second strong definition the link kept ahead of it.
+//
+// That copy was also the only user of the pooled allocation's placement delete
+// (??3TerrainType, row 0x007EFFF0, emitted for the constructor's unwind) and of the
+// header's inline friend_setNext, whose out-of-line COMDAT ten gen-alias rows
+// (?dup_00063e40 ... ?dup_007b7f50) read. This helper keeps both emitted.
+// ?keepTerrainTypeCompanions@@ present-unmatched
+TerrainType *keepTerrainTypeCompanions( TerrainType *next )
 {
-	TerrainType *terrain = NULL;
-
-	// allocate a new type
-	terrain = newInstance(TerrainType);
-
-	// copy default values from the default terrain entry
-	TerrainType *defaultTerrain = findTerrain( AsciiString( "DefaultTerrain" ) );
-	if( defaultTerrain )
-		*terrain = *defaultTerrain;
-/*
-	{
-
-		terrain->friend_setTexture( defaultTerrain->getTexture() );
-		terrain->friend_setClass( defaultTerrain->getClass() );
-		terrain->friend_setBlendEdge( defaultTerrain->isBlendEdge() );
-			
-	}  // end if
-*/
-
-	// assign a name
-	terrain->friend_setName( name );
-
-	// tie to list
-	terrain->friend_setNext( m_terrainList );
-	m_terrainList = terrain;
-			
-	// return the new terrain
+	TerrainType *terrain = newInstance(TerrainType);
+	terrain->friend_setNext( next );
 	return terrain;
-
-}  // end newTerrain
+}
