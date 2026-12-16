@@ -9,6 +9,10 @@ class __declspec(novtable) SpecialPowerModuleData
 {
 public:
 	virtual ~SpecialPowerModuleData();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004770d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was matched against,
+	// so bind it there.
+	#pragma comment(linker, "/alternatename:??1FreezingRainSpecialPowerModuleData@@UAE@XZ=?j_0004770d@@YAXXZ")
 
 private:
 	unsigned char m_data[ 0x20c ];

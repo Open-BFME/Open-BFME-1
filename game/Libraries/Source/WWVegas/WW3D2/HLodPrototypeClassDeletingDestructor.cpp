@@ -10,6 +10,10 @@ class HLodPrototypeClass
 {
 public:
 	virtual ~HLodPrototypeClass();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000390f9@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was matched against,
+	// so bind it there.
+	#pragma comment(linker, "/alternatename:??1HLodPrototypeClass@@UAE@XZ=?j_000390f9@@YAXXZ")
 };
 
 void forceHLodPrototypeClassDeletingDestructor()

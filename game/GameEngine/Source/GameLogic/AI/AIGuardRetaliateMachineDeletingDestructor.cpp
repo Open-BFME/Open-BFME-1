@@ -9,6 +9,10 @@ class AIGuardRetaliateMachine
 {
 public:
 	virtual ~AIGuardRetaliateMachine();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f4f1@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was matched against,
+	// so bind it there.
+	#pragma comment(linker, "/alternatename:??1AIGuardRetaliateMachine@@UAE@XZ=?j_0001f4f1@@YAXXZ")
 
 private:
 	friend void forceAIGuardRetaliateMachineDeletingDestructor();

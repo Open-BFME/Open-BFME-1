@@ -10,6 +10,10 @@ class W3DHordeModelDrawModuleData
 {
 public:
 	virtual ~W3DHordeModelDrawModuleData();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00026b6b@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was matched against,
+	// so bind it there.
+	#pragma comment(linker, "/alternatename:??1W3DHordeModelDrawModuleData@@UAE@XZ=?j_00026b6b@@YAXXZ")
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

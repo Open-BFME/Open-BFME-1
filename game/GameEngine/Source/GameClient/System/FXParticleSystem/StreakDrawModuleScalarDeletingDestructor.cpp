@@ -8,6 +8,10 @@ class StreakDrawModule
 {
 public:
     virtual ~StreakDrawModule();
+    // Nothing defines this name; its pin is the five-byte ILT ?j_00019ca4@@YAXXZ, a matched
+    // gen-thunk that pin_consistency routes to the body the call was matched against,
+    // so bind it there.
+    #pragma comment(linker, "/alternatename:??1StreakDrawModule@FXParticleSystem@@UAE@XZ=?j_00019ca4@@YAXXZ")
 private:
     unsigned char m_data[0x18];
 };

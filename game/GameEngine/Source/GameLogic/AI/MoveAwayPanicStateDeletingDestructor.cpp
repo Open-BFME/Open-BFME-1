@@ -10,6 +10,10 @@ class MoveAwayPanicState
 {
 protected:
 	virtual ~MoveAwayPanicState();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003018e@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was matched against,
+	// so bind it there.
+	#pragma comment(linker, "/alternatename:??1MoveAwayPanicState@@MAE@XZ=?j_0003018e@@YAXXZ")
 
 private:
 	friend void forceMoveAwayPanicStateDeletingDestructor();
