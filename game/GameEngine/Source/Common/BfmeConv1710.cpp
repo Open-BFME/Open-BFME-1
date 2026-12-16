@@ -1,6 +1,6 @@
 // Callees (tools/callees.py 0x1FCE70 55): ILT 0x44161 -> 0x0026F630
 // Gen_0026F630::bfmeMatches, ILT 0xB627 -> 0x001FCD40
-// AICommandInterface::bfmeCommand52 (source CMD_FROM_AI).
+// AICommandInterface::aiMoveAwayFromUnit (source CMD_FROM_AI).
 #include "../GameLogic/command_source_type.h"
 
 class Object;
@@ -15,7 +15,7 @@ public:
 class AICommandInterface
 {
 public:
-	void bfmeCommand52(Object *obj, CommandSourceType cmdSource);
+	void aiMoveAwayFromUnit(Object *obj, CommandSourceType cmdSource);
 };
 
 class BfmeItemGB;
@@ -59,5 +59,5 @@ void BfmeOwnerGB::bfmeAddGB(BfmeCtxGB *ctx, int unused)
 	if (reinterpret_cast<Gen_0026F630 *>(list)->bfmeMatches((const BfmeThingEP *)item))
 		return;
 
-	reinterpret_cast<AICommandInterface *>(list->m_bfmeSubGB)->bfmeCommand52((Object *)item, CMD_FROM_AI);
+	reinterpret_cast<AICommandInterface *>(list->m_bfmeSubGB)->aiMoveAwayFromUnit((Object *)item, CMD_FROM_AI);
 }

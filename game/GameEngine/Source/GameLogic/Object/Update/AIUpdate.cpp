@@ -2929,6 +2929,23 @@ Bool AIUpdateInterface::needToRotate(void)
 //-------------------------------------------------------------------------------------------------
 /* Returns TRUE if the physics collide should apply the force.  Normally not.  
 Also determines whether objects are blocked, and if so, if they are stuck.  jba.*/
+// AICommandInterface::aiMoveAwayFromUnit is out of line in BFME (0x001FCD40) and
+// retail reaches it through ILT 0x0000B627. The AI.h this unit compiles still
+// defines the Zero Hour inline, so the Zero Hour processCollision below calls
+// through the ILT, as privateMoveAwayFromUnit does, instead of making this
+// object emit a non-retail copy of the command.
+extern void j_0000b627( void );
+class BFMEMoveAwayCommand
+{
+public:
+	typedef void (BFMEMoveAwayCommand::*Call)( Object *, CommandSourceType );
+	__forceinline void aiMoveAwayFromUnit( Object *obj, CommandSourceType cmdSource )
+	{
+		union { void (*address)(); Call member; } route = { j_0000b627 };
+		(this->*route.member)( obj, cmdSource );
+	}
+};
+
 // ?processCollision@AIUpdateInterface@@ present-unmatched
 Bool AIUpdateInterface::processCollision(PhysicsBehavior *physics, Object *other)
 {
@@ -2986,7 +3003,7 @@ Bool AIUpdateInterface::processCollision(PhysicsBehavior *physics, Object *other
 					{
 						return FALSE;
 					}
-					aiOther->aiMoveAwayFromUnit(getObject(), CMD_FROM_AI);
+					reinterpret_cast<BFMEMoveAwayCommand *>( static_cast<AICommandInterface *>( aiOther ) )->aiMoveAwayFromUnit(getObject(), CMD_FROM_AI);
 					return FALSE;
 				}
 #define dont_MOVE_AROUND // It just causes more problems than it fixes. jba.
@@ -3027,7 +3044,7 @@ Bool AIUpdateInterface::processCollision(PhysicsBehavior *physics, Object *other
 						if (!hasHigherPathPriority(aiOther)) 
 						{
 							// get out of his way.
-							aiMoveAwayFromUnit(aiOther->getObject(), CMD_FROM_AI);
+							reinterpret_cast<BFMEMoveAwayCommand *>( static_cast<AICommandInterface *>( this ) )->aiMoveAwayFromUnit(aiOther->getObject(), CMD_FROM_AI);
 							//m_isBlockedAndStuck = TRUE;
 							// Intense logging jba.
 							// DEBUG_LOG(("Blocked&Stuck other is blockedByUs, has higher priority\n"));
@@ -4449,7 +4466,6 @@ public:
 // AICommandInterface::aiMoveAwayFromUnit (0x001FCD40) are reached through
 // their ILTs; the reference declarations here are inline or ZH-shaped.
 extern void j_00029aa5( void );
-extern void j_0000b627( void );
 class BFMEMoveAwayPathfinder
 {
 public:
@@ -4462,16 +4478,7 @@ public:
 	}
 };
 
-class BFMEMoveAwayCommand
-{
-public:
-	typedef void (BFMEMoveAwayCommand::*Call)( Object *, CommandSourceType );
-	__forceinline void aiMoveAwayFromUnit( Object *obj, CommandSourceType cmdSource )
-	{
-		union { void (*address)(); Call member; } route = { j_0000b627 };
-		(this->*route.member)( obj, cmdSource );
-	}
-};
+// BFMEMoveAwayCommand is defined above AIUpdateInterface::processCollision.
 
 // BFME numbers the move-out-of-the-way state 0x1A (Zero Hour: 0x17).
 enum { BFME_AI_MOVE_OUT_OF_THE_WAY = 0x1A };

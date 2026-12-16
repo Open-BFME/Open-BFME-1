@@ -5,7 +5,7 @@
 //
 //   ?bfmeCommand01@     0x00187440, 203 bytes, AICMD 0x01
 //   ?bfmeCommand3C@     0x00187760, 203 bytes, AICMD 0x3C
-//   ?bfmeCommand52@     0x001FCD40, 203 bytes, AICMD 0x34
+//   ?aiMoveAwayFromUnit@ 0x001FCD40, 203 bytes, AICMD 0x34 (named; see below)
 //   ?aiBfmeCommand2F@   0x002E9030, 203 bytes, AICMD 0x2F
 //   ?aiBfmeCommand3A@   0x002E9130, 192 bytes, AICMD 0x3A
 //
@@ -13,22 +13,22 @@
 // one pointer at m_obj (+0x14), aiDoCommand at vtable slot 0 -- and differ from
 // each other in nothing but the command id. The fifth stores no field at all,
 // which is the 192-byte shape aiWanderInPlace also has (see
-// AICommandInterfaceStandingOrders.cpp). No caller has been recovered for any
-// of them, so the parameter names below are guesses and the AICMD constant is
+// AICommandInterfaceStandingOrders.cpp). No caller has been recovered for the
+// four still unnamed, so the parameter names below are guesses and the AICMD constant is
 // the only thing here that is evidence.
 //
 // The method names are worse than guesses, and having the five in one place is
 // the only way to see it: THREE numbering schemes are in play. bfmeCommand01
-// and bfmeCommand3C spell the command byte in hex; bfmeCommand52 spells it in
-// decimal, so it is command 0x34, and its own enumerator says AICMD_BFME_34
-// while its method says 52. The same decimal spelling hides four more elsewhere
+// and bfmeCommand3C spell the command byte in hex; the former bfmeCommand52
+// spelled it in decimal (command 0x34, now named aiMoveAwayFromUnit)
+// -- and the same decimal spelling hides four more elsewhere
 // -- aiBfmeCommand39 (position) is 0x27, aiBfmeCommand54 is 0x36,
 // aiBfmeCommand36FollowPath is 0x24 and aiBfmeCommand37FollowPath is 0x25.
 // And the `ai` prefix is not a signal either: aiBfmeCommand2F and
 // aiBfmeCommand3A carry it, bfmeCommand01 and its two siblings do not, and all
 // five are the same kind of unnamed body. Read the AICMD constant.
 //
-// bfmeCommand52's file also pointed at "Rva00187440AICommand.cpp" for its twin.
+// The former bfmeCommand52's file also pointed at "Rva00187440AICommand.cpp" for its twin.
 // That file was renamed away in 60d19aab7e; the twin it meant is bfmeCommand01,
 // three declarations up.
 //
@@ -56,7 +56,7 @@ enum AICommandType
 {
 	AICMD_BFME_01	= 0x01,
 	AICMD_BFME_2F	= 0x2F,
-	AICMD_BFME_34	= 0x34,		// ?bfmeCommand52@ -- 52 decimal
+	AICMD_MOVE_AWAY_FROM_UNIT	= 0x34,	// AI.h ordinal 52
 	AICMD_BFME_3A	= 0x3A,
 	AICMD_BFME_3C	= 0x3C
 };
@@ -97,7 +97,7 @@ public:
 
 	void bfmeCommand01(Object *object, CommandSourceType commandSource);
 	void bfmeCommand3C(Object *object, CommandSourceType commandSource);
-	void bfmeCommand52(Object *object, CommandSourceType commandSource);
+	void aiMoveAwayFromUnit(Object *object, CommandSourceType commandSource);
 	void aiBfmeCommand2F(Object *object, CommandSourceType commandSource);
 	void aiBfmeCommand3A(CommandSourceType commandSource);
 };
@@ -116,9 +116,14 @@ void AICommandInterface::bfmeCommand3C(Object *object, CommandSourceType command
 	aiDoCommand(&parms);
 }
 
-void AICommandInterface::bfmeCommand52(Object *object, CommandSourceType commandSource)
+// 0x001FCD40 is AICommandInterface::aiMoveAwayFromUnit, out of line in BFME:
+// symbols.csv pins that name to ILT 0x0000B627, which jumps here; the matched
+// move-allies cell callback (0x003EC070) calls it on each blocking ally, as
+// Zero Hour's does; and 0x34 is AICMD_MOVE_AWAY_FROM_UNIT's ordinal in AI.h.
+// See identity_evidence/001fcd40-aimoveawayfromunit.md.
+void AICommandInterface::aiMoveAwayFromUnit(Object *object, CommandSourceType commandSource)
 {
-	AICommandParms parms(AICMD_BFME_34, commandSource);
+	AICommandParms parms(AICMD_MOVE_AWAY_FROM_UNIT, commandSource);
 	parms.m_obj = object;
 	aiDoCommand(&parms);
 }

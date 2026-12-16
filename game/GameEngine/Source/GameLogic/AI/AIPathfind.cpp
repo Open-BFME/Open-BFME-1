@@ -5521,6 +5521,22 @@ Path *Pathfinder::buildGroundPath(Bool isCrusher, const Coord3D *fromPos, Pathfi
  */
 
 
+// AICommandInterface::aiMoveAwayFromUnit is out of line in BFME (0x001FCD40) and
+// retail reaches it through ILT 0x0000B627. This unit compiles Zero Hour's AI.h,
+// which defines it inline, so the two callers below go through the ILT (as
+// AIUpdate.cpp does) instead of making this object emit a non-retail copy.
+extern void j_0000b627( void );
+class BFMEMoveAwayCommand
+{
+public:
+	typedef void (BFMEMoveAwayCommand::*Call)( Object *, CommandSourceType );
+	__forceinline void aiMoveAwayFromUnit( Object *obj, CommandSourceType cmdSource )
+	{
+		union { void (*address)(); Call member; } route = { j_0000b627 };
+		(this->*route.member)( obj, cmdSource );
+	}
+};
+
 struct MADStruct
 {
 	Pathfinder					*thePathfinder;
@@ -5555,7 +5571,7 @@ struct MADStruct
 				return 0; // Packing or unpacking objects for example 
 			}
 			//DEBUG_LOG(("Moving ally\n"));
-			otherObj->getAI()->aiMoveAwayFromUnit(d->obj, CMD_FROM_AI);
+			reinterpret_cast<BFMEMoveAwayCommand *>( static_cast<AICommandInterface *>( otherObj->getAI() ) )->aiMoveAwayFromUnit(d->obj, CMD_FROM_AI);
 		}
 	}
 
@@ -12058,7 +12074,7 @@ if (g_UT_startTiming) return false;
 						}
 						
 						//DEBUG_LOG(("Moving ally\n"));
-						otherObj->getAI()->aiMoveAwayFromUnit(obj, CMD_FROM_AI);
+						reinterpret_cast<BFMEMoveAwayCommand *>( static_cast<AICommandInterface *>( otherObj->getAI() ) )->aiMoveAwayFromUnit(obj, CMD_FROM_AI);
 					}
 				}
 			}
