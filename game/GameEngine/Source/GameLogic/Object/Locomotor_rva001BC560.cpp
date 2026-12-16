@@ -30,16 +30,22 @@ public:
 	char m_pad000[4];
 };
 
-class BfmeD1054
+// Retail calls ILT 0x000361CE, which jumps to the matched
+// Thing::rva00132200 (0x00132200, Rva00132200ThingTransform.cpp).
+class Matrix3D;
+class Thing
 {
 public:
-	void bfmeAdd1054(BfmeSubC1054 *item);
+	void rva00132200(const Matrix3D *m);
 };
 
-class BfmeC1054
+// Retail calls ILT 0x00012F5D, which jumps to the matched
+// BfmeSub1CC_EC3::copyMatrixAndGo (0x001B9C50, Locomotor_copyMatrixAndGo.cpp).
+struct Mat12;
+class BfmeSub1CC_EC3
 {
 public:
-	void bfmeStep1054(BfmeD1054 *item, int value, int zero);
+	void copyMatrixAndGo(Mat12 *m, int a, int b);
 };
 
 class BfmeQ1282
@@ -184,9 +190,9 @@ private:
 void Rva001BC560Mover::move(Object *object, const Coord3D *goalPos,
 	Real onPathDistToGoal, Real desiredSpeed)
 {
-	((BfmeC1054 *)this)->bfmeStep1054((BfmeD1054 *)object,
+	((BfmeSub1CC_EC3 *)this)->copyMatrixAndGo((Mat12 *)object,
 		(int)goalPos, 0);
-	((BfmeD1054 *)object)->bfmeAdd1054(&m_bfmeSub);
+	((Thing *)object)->rva00132200((const Matrix3D *)&m_bfmeSub);
 	((BfmeA1282 *)this)->bfmeFinish1282((BfmeQ1282 *)object,
 		goalPos, onPathDistToGoal, desiredSpeed);
 

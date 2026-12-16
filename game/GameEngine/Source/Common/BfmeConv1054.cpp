@@ -162,15 +162,29 @@ public:
 
 class BfmeD1054
 {
+};
+
+// Retail's two calls go through ILTs 0x00012F5D and 0x000361CE, which jump to
+// the matched BfmeSub1CC_EC3::copyMatrixAndGo (0x001B9C50) and
+// Thing::rva00132200 (0x00132200).
+struct Mat12;
+class BfmeSub1CC_EC3
+{
 public:
-	void bfmeAdd1054(BfmeSubC1054 *s);
+	void copyMatrixAndGo(Mat12 *m, int a, int b);
+};
+
+class Matrix3D;
+class Thing
+{
+public:
+	void rva00132200(const Matrix3D *m);
 };
 
 class BfmeC1054
 {
 public:
 	void bfmeGo1054C(BfmeD1054 *p, int b, int c);
-	void bfmeStep1054(BfmeD1054 *p, int b, int c);
 
 	char m_bfmePad[0x64];
 	BfmeSubC1054 m_bfmeSub;
@@ -178,8 +192,8 @@ public:
 
 void BfmeC1054::bfmeGo1054C(BfmeD1054 *p, int b, int c)
 {
-	bfmeStep1054(p, b, c);
-	p->bfmeAdd1054(&m_bfmeSub);
+	((BfmeSub1CC_EC3 *)this)->copyMatrixAndGo((Mat12 *)p, b, c);
+	((Thing *)p)->rva00132200((const Matrix3D *)&m_bfmeSub);
 }
 
 struct BfmeVt1054
