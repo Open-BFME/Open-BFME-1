@@ -71,6 +71,10 @@ public:
 	typedef _Rb_tree_iterator<Value, _Nonconst_traits<Value> > iterator;
 
 	iterator insert_unique( iterator position, const Value &value );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00045a7f@@YAXXZ, a matched gen-thunk
+	// that pin_consistency routes to the body the call was byte-matched against, so bind
+	// it there.
+	#pragma comment(linker, "/alternatename:?insert_unique@?$_Rb_tree@URva0008EF50Key@@U?$pair@$$CBURva0008EF50Key@@URva0008EF50Value@@@_STL@@U?$_Select1st@U?$pair@$$CBURva0008EF50Key@@URva0008EF50Value@@@_STL@@@3@U?$less@URva0008EF50Key@@@3@V?$allocator@U?$pair@$$CBURva0008EF50Key@@URva0008EF50Value@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBURva0008EF50Key@@URva0008EF50Value@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBURva0008EF50Key@@URva0008EF50Value@@@_STL@@@2@@2@U32@ABU?$pair@$$CBURva0008EF50Key@@URva0008EF50Value@@@2@@Z=?j_00045a7f@@YAXXZ")
 };
 
 template <class Key, class Value, class Compare, class Alloc>
