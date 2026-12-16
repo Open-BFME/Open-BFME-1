@@ -1618,6 +1618,7 @@ Bool AIPlayer::isPossibleToBuildTeam( TeamPrototype *proto, Bool requireIdleFact
 // ------------------------------------------------------------------------------------------------
 /** See if any existing teams need reinforcements, and have higher priority. */
 // ------------------------------------------------------------------------------------------------
+#if 0 // non-retail Zero Hour copy; retail 0x00167080 is AIPlayerSelectTeamToReinforce.cpp
 Bool AIPlayer::selectTeamToReinforce( Int minPriority )
 {
 	// Find a high production priority team that needs reinforcements.
@@ -1731,6 +1732,7 @@ Bool AIPlayer::selectTeamToReinforce( Int minPriority )
 	}
 	return false;
 }
+#endif
 
 // ?selectTeamToBuild@AIPlayer@@MAE_NXZ: retail body is in game/GameEngine/Source/GameLogic/AI/AIPlayerSelectTeamToBuild.cpp
 
