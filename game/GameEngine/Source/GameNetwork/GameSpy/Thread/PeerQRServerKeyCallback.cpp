@@ -22,6 +22,27 @@
 // retail's (+0xB1) and emits that COMDAT copy; rename it so only retail-equal
 // copies carry the name. Inlined calls are unchanged.
 #define hasPassword hasPassword_LocalView
+
+// Same shape, same reason, for isHosting. This view reads the flag at +0xAC, which
+// is retail's body for the name (0x001E1030 and 0x006429E0 are both
+// `mov al,[ecx+0xAC]; ret`), but retail's PeerThread.cpp emits the +0xB0 variant at
+// 0x00427400 under the same name, and keep_rule's first-copy rule keeps whichever
+// copy leads in link order and charges every copy that differs. That charged this
+// file's copy and blocked all 1,709 B on a COMDAT this TU's own callback never
+// calls: QRServerKeyCallback inlines the read, so the name appears in this object
+// exactly once -- as the definition -- and no relocation names it.
+//
+// Renaming only this view is what the three earlier attempts did not try. They
+// renamed the local views of every emitter at once, which broke the two gen-alias
+// rows ?dup_001e1030 and ?dup_006429e0, whose only emitter is
+// PeerThreadQRTeamKeyCallbackThunk.cpp (handoff isHosting-comdat-two-identities.md,
+// measured: it trades 1,756 linked bytes for 14 rowed bytes). Nothing rows this
+// unit's copy -- this source owns one row, ?QRServerKeyCallback@@YAXPAXH00@Z, and
+// no row anywhere names isHosting with this TU -- so the rename costs no row. The
+// +0xAC/+0xB0 identity question those handoffs raised is untouched: this file still
+// reads the same retail offset, it just stops claiming to define the symbol.
+// PeerThreadQRCountCallback.cpp already avoids the COMDAT the same way.
+#define isHosting isHosting_LocalView
 #include <string>
 #include <string.h>
 #include "../../../../Include/Common/ScalarTypes.h"
