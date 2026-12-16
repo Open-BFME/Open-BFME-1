@@ -49,6 +49,25 @@ struct Rva007F27C0User
 	Rva007F27C0UserData data;
 };
 
+// Loader-zero transaction-name cell at VA 0x0130A690. This body's `mov edi,
+// [0x0130A690]` at +0x19 (retail 0x007F27D9) is its only absolute reference in
+// retail .text, so this file owns the definition. Same family as the cells
+// V2FeslTxnRequests.cpp defines (g_Rva0130A63C, g_Rva0130A6CC, g_Rva0130A6E4,
+// g_Rva0130A768) and as g_bfme0130A6A8, which the sibling rank serializer
+// Rva007F2C10RankSerialize.cpp owns and reads in its own TU.
+//
+// The cell is BSS, not file-backed data: .data's virtual size is 0xB3000 but its
+// raw size is 0x49000, and this VA is at offset 0x65690, so the loader zeroes it
+// and the four bytes are 0 at runtime. Naming it here replaces the hard-coded
+// image address link_debt charges this file for.
+//
+// It is deliberately a non-const, uninitialized global, the shape
+// Rva007F2C10RankSerialize.cpp uses. A `const char * const` with a visible
+// initializer is a const object, so /O2 folds the read to `push 0`; retail loads
+// the cell with `mov edi,[abs]`. Non-const with external linkage cannot be folded
+// because another TU may write it, which is what emits the load.
+const char *g_Rva0130A690;
+
 void __stdcall buildRva007F27C0( Rva007E8810Message *msg, const char *gsid,
 	const Rva007F27C0User *users, int userCount )
 {
@@ -59,7 +78,7 @@ void __stdcall buildRva007F27C0( Rva007E8810Message *msg, const char *gsid,
 	int i;
 
 	message = msg;
-	txn = *(const char * const *)0x0130A690;
+	txn = g_Rva0130A690;
 	((Rva007E8AC0 *)message)->run();
 	message->m_category = 'rank';
 	message->addString( "TXN", txn );
@@ -82,7 +101,8 @@ void __stdcall buildRva007F27C0( Rva007E8810Message *msg, const char *gsid,
 			for( j = 0; j < data->statCount; ++j )
 			{
 				sprintf( name, "u.%d.s.%d.ut", i, j );
-				message->addInt( name, data->stats[ j ].userType );
+				int userType = data->stats[ j ].userType;
+				message->addInt( name, userType );
 				sprintf( name, "u.%d.s.%d.k", i, j );
 				message->addString( name, data->stats[ j ].key );
 				sprintf( name, "u.%d.s.%d.v", i, j );

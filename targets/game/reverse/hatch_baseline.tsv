@@ -896,6 +896,7 @@ address_global	game/GameEngine/Source/GameNetwork/Rva007EB920Assert.cpp	g_Va0130
 address_global	game/GameEngine/Source/GameNetwork/Rva007EBAA0Create.cpp	g_Va0130A5A0	4
 address_global	game/GameEngine/Source/GameNetwork/Rva007EFF10GlobalRelease.cpp	g_Rva0130A5B0	3
 address_global	game/GameEngine/Source/GameNetwork/Rva007F1220BlobWriter.cpp	g_Rva0130A5D0	2
+address_global	game/GameEngine/Source/GameNetwork/Rva007F27C0RankRequest.cpp	g_Rva0130A690	2	allow=c1eec48146410595cb4e558533f187c503bb40f3
 address_global	game/GameEngine/Source/GameNetwork/Rva007F2FA0RecordRequest.cpp	g_Rva0130A6CC	2
 address_global	game/GameEngine/Source/GameNetwork/Rva007F3170RecordRequest.cpp	g_Rva0130A6E4	2
 address_global	game/GameEngine/Source/GameNetwork/Rva007F3C50ClubUpdate.cpp	g_Rva0130A768	2

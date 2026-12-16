@@ -109,6 +109,25 @@ extern const wchar_t g_Va01073048[] =
 	L"E99E8455-CC9B-488a-BA22-0E8A8F74F9FA";
 const wchar_t *g_Va012A6504WindowClassName = g_Va01073048;
 
+// The window procedure retail registers. The WNDCLASSW initializer below used to
+// spell it as the raw image address (WNDPROC)0x0043206A, which link_debt charges
+// this file for. That VA is RVA 0x0003206A, which is the matched row
+// ?j_0003206a@@YAXXZ (functions.csv: gen-thunk, 5 B, defined in
+// game/gen_small/gthunks_055.cpp) -- an ILT stub jumping to ?b_0005cc20@@YAXXZ,
+// the real window procedure at 0x0005CC20. A full .text scan finds retail
+// 0x0005F2E2 as the only place this address is materialized, so this is its
+// sole use.
+//
+// Naming the stub rather than the body it jumps to is deliberate: the body is
+// ?b_0005cc20@@YAXXZ, whose only definition is a gen-thunk pin that
+// gthunks_055.cpp itself leaves unresolved (497 names in that object), so
+// calling it by name would move the blocker onto this file. The stub's own
+// definition is the matched row, so a reference to it resolves. Same shape as
+// MilesAudioCache.cpp's `extern void j_00007027(void);`. The zero-argument
+// declaration is the stub's real signature; the WNDPROC cast supplies the
+// calling convention this call site needs without a new alias or pin.
+extern void j_0003206a(void);
+
 // ?Rva0005F2B0InitializeAppWindows@@YA_NPAXH_N@Z
 static Bool Rva0005F2B0InitializeAppWindows(
 	HINSTANCE hInstance, Int nCmdShow, WindowedFlag runWindowed)
@@ -119,7 +138,7 @@ static Bool Rva0005F2B0InitializeAppWindows(
 	WindowedFlag debugFlag = runWindowed;
 	TheBfmeAwakenDebug->slotA0(debugFlag);
 	WNDCLASSW wndClass = { CS_HREDRAW | CS_VREDRAW | CS_DBLCLKS,
-		(WNDPROC)0x0043206A, 0, 0, hInstance,
+		(WNDPROC)j_0003206a, 0, 0, hInstance,
 		(HICON)LoadImageA(hInstance, "lotrbfme.ico", IMAGE_ICON, 0, 0,
 		LR_LOADFROMFILE | LR_DEFAULTSIZE),
 		NULL, (HBRUSH)GetStockObject(BLACK_BRUSH), NULL, g_Va012A6504WindowClassName };
