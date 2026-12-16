@@ -7,6 +7,13 @@
 
 #include <stddef.h>
 extern void j_000022bb( void );
+// This view class declares friend_getFinalOverride but nothing defines it, so
+// its call sites were unresolved.  Retail's ?rebuildPathFromStatePoints calls
+// the ILT ?j_000022bb@@YAXXZ (0x000022BB -> 0x00087A80, the matched
+// Overridable::getFinalOverride) at both sites, and symbols.csv already pins this
+// spelling to that ILT.  Bind the declared name to the thunk, the way the other
+// units that reach this walk do.
+#pragma comment(linker, "/alternatename:?friend_getFinalOverride@BFMELocomotorOverride@@QAEPAV1@XZ=?j_000022bb@@YAXXZ")
 
 #include "../../../../../Include/Common/Enums/PathfindLayerEnum.h"
 
