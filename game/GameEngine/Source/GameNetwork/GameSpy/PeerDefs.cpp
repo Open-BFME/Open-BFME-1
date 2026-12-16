@@ -53,7 +53,25 @@ namespace _STL { template <> void _Construct(UnicodeString *, const UnicodeStrin
 #include "GameClient/ShellHooks.h"
 #include "GameClient/GameText.h"
 #include "GameNetwork/GameSpy/LadderDefs.h"
+// PeerDefs.h's implicit ~BuddyMessage emits a COMDAT here, and this TU is the
+// FIRST definer of ??1BuddyMessage@@QAE@XZ in link order, so the link keeps this
+// copy instead of the ledger owner's (BuddyMessageDestructorThunk.cpp). The body
+// is 90 bytes matching retail 0x004EA4B0, but the census judges the kept
+// definition wrong because the name also has an exclusive definition and the
+// holder is not the owner. Declare the destructor instead, splicing it in after
+// the class's first member, so this TU stops emitting the name and the link
+// falls to the owner's retail body. Unlike the files that already use this
+// idiom, nothing here inlines the destructor: all three of its call sites (two
+// of them matched rows, ??_GBuddyMessage and ?clear@?$_List_base@VBuddyMessage,
+// plus ??$_Destroy@VBuddyMessage) call it out of line, so retail's bytes do not
+// depend on the inline body. That is the difference from
+// Rva004EDED0BuddyMessageNotification.cpp and PopulateOldBuddyMessages.cpp,
+// where retail inlines the destructor and this repair breaks their bytes.
+// m_timestamp also occurs in GameClient/MapUtil.h, already included above, so
+// the macro is scoped to this one include and undefined right after it.
+#define m_timestamp m_timestamp; ~BuddyMessage()
 #include "GameNetwork/GameSpy/PeerDefsImplementation.h"
+#undef m_timestamp
 #include "GameNetwork/GameSpy/BuddyThread.h"
 #include "GameNetwork/GameSpy/PeerThread.h"
 #include "GameNetwork/GameSpy/PingThread.h"
