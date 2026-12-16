@@ -40,8 +40,17 @@ public:
 
 class BfmeOverridable : public Overridable
 {
+};
+
+// Retail calls ILT 0x0003B548, which jumps to the matched 48-byte name lookup
+// BfmeThingSD::bfmeLookSD (0x001462D0, BfmeThreeHundredThirtyTwo.cpp): an
+// empty-name check, then a find in the map at this+0x328, returning the
+// mapped value's address or null.
+struct BfmeKeySD;
+class BfmeThingSD
+{
 public:
-	const AudioEventRTS *bfmeLookupPerUnitSound(const AsciiString &name);
+	void **bfmeLookSD(BfmeKeySD *key);
 };
 
 __forceinline BfmeOverridable *resolveParent(BfmeOverridable *parent)
@@ -89,9 +98,9 @@ const AudioEventRTS *Drawable::getPerUnitSound(const AsciiString &name) const
 	if (m_parent == 0)
 		// Retail calls the lookup with a null this when there is no parent;
 		// the callee checks for it. Spelled out because the bytes need this form.
-		sound = ((BfmeOverridable *)0)->bfmeLookupPerUnitSound(name);
+		sound = (const AudioEventRTS *)((BfmeThingSD *)0)->bfmeLookSD((BfmeKeySD *)&name);
 	else
-		sound = resolveParent(m_parent)->bfmeLookupPerUnitSound(name);
+		sound = (const AudioEventRTS *)((BfmeThingSD *)resolveParent(m_parent))->bfmeLookSD((BfmeKeySD *)&name);
 	if (sound != 0)
 		return sound;
 	return &BfmeTheEmptyAudioEvent;
