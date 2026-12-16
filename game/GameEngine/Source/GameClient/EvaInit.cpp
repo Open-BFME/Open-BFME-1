@@ -90,6 +90,10 @@ class EvaMessageVector
 {
 public:
 	void assign( const EvaMessageVector &that );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00031dbd@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?assign@EvaMessageVector@@QAEXABV1@@Z=?j_00031dbd@@YAXXZ")
 	Int size( void ) const { return m_end - m_begin; }
 
 private:
@@ -106,7 +110,15 @@ public:
 		if ( &that != this )
 		{
 			destroy();
+			// Nothing defines this name; its pin is the five-byte ILT ?j_00037bf0@@YAXXZ, a matched
+			// gen-thunk that pin_consistency routes to the body the call was byte-matched
+			// against, so bind it there.
+			#pragma comment(linker, "/alternatename:?destroy@EvaSideSoundVector@@QAEXXZ=?j_00037bf0@@YAXXZ")
 			assign( that );
+			// Nothing defines this name; its pin is the five-byte ILT ?j_00033e1a@@YAXXZ, a matched
+			// gen-thunk that pin_consistency routes to the body the call was byte-matched
+			// against, so bind it there.
+			#pragma comment(linker, "/alternatename:?assign@EvaSideSoundVector@@QAEXABV1@@Z=?j_00033e1a@@YAXXZ")
 		}
 		return *this;
 	}
@@ -142,6 +154,10 @@ class EvaCheckVector
 {
 public:
 	void resize( Int count, EvaCheck value );
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000247da@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?resize@EvaCheckVector@@QAEXHUEvaCheck@@@Z=?j_000247da@@YAXXZ")
 
 private:
 	char m_unported[0x0c];

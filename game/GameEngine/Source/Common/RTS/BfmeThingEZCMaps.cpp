@@ -4,11 +4,35 @@ class BfmeMapEZC
 {
 public:
 	int *find(void *key);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00037d6c@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?find@BfmeMapEZC@@QAEPAHPAX@Z=?j_00037d6c@@YAXXZ")
 	int *insert(void *key);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000b271@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?insert@BfmeMapEZC@@QAEPAHPAX@Z=?j_0000b271@@YAXXZ")
 	int *fetch(void *key);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00043c43@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?fetch@BfmeMapEZC@@QAEPAHPAX@Z=?j_00043c43@@YAXXZ")
 	void drop1(void *key);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00009aa2@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?drop1@BfmeMapEZC@@QAEXPAX@Z=?j_00009aa2@@YAXXZ")
 	void drop2(void *key);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f979@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?drop2@BfmeMapEZC@@QAEXPAX@Z=?j_0001f979@@YAXXZ")
 	void erase(void **pair);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001a5be@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?erase@BfmeMapEZC@@QAEXPAPAX@Z=?j_0001a5be@@YAXXZ")
 
 private:
 	unsigned char m_bytes[0x14];

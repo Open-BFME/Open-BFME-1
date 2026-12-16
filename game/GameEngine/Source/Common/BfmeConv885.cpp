@@ -2,9 +2,21 @@ struct BfmeItemEUA
 {
 
 	void bfmeRunEUAa(void *ctx);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00025554@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeRunEUAa@BfmeItemEUA@@QAEXPAX@Z=?j_00025554@@YAXXZ")
 	void bfmeRunEUAb(void *ctx);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00039716@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeRunEUAb@BfmeItemEUA@@QAEXPAX@Z=?j_00039716@@YAXXZ")
 	void bfmeRunEUAc(void *ctx);
 	void bfmeRunEUAd(void *ctx);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000b66d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeRunEUAd@BfmeItemEUA@@QAEXPAX@Z=?j_0000b66d@@YAXXZ")
 	void bfmeRunEUAe(void *ctx);
 };
 
@@ -12,12 +24,20 @@ class BfmeGlobAEUA
 {
 public:
 	int bfmeFirstEUA(int id, int z);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004b290@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFirstEUA@BfmeGlobAEUA@@QAEHHH@Z=?j_0004b290@@YAXXZ")
 };
 
 class BfmeGlobBEUA
 {
 public:
 	BfmeItemEUA *bfmeLookEUA(int *id);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002ee60@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeLookEUA@BfmeGlobBEUA@@QAEPAUBfmeItemEUA@@PAH@Z=?j_0002ee60@@YAXXZ")
 };
 
 // 0x012F076C is retail's ScriptEngine singleton (defined once in

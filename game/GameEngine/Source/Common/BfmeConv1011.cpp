@@ -10,6 +10,10 @@ class BfmeLook1011
 {
 public:
 	BfmeX1011 *bfmeFind1011(int id);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFind1011@BfmeLook1011@@QAEPAVBfmeX1011@@H@Z=?j_0001f253@@YAXXZ")
 };
 
 // Retail's game-logic singleton (GameLogic *TheGameLogic, defined once in
@@ -57,7 +61,15 @@ class BfmeB1011
 public:
 	void bfmeGo1011B(void *a, BfmeHeld1011 *b);
 	BfmeSlot1011 *bfmeFind1011B(void *a);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000288b7@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFind1011B@BfmeB1011@@QAEPAUBfmeSlot1011@@PAX@Z=?j_000288b7@@YAXXZ")
 	void **bfmeAdd1011(void *a);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002af13@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeAdd1011@BfmeB1011@@QAEPAPAXPAX@Z=?j_0002af13@@YAXXZ")
 
 	BfmeSlot1011 *m_bfmeEnd;
 };
@@ -139,6 +151,10 @@ class UpdateModule
 {
 public:
 	void setWakeFrame(Object*,int);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000157da@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?setWakeFrame@UpdateModule@@QAEXPAVObject@@H@Z=?j_000157da@@YAXXZ")
 };
 class SpecialAbilityUpdate
 {

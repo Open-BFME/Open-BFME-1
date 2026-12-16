@@ -4,6 +4,10 @@ class BfmeX1001
 {
 public:
 	void *bfmeOwner1001();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00020824@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeOwner1001@BfmeX1001@@QAEPAXXZ=?j_00020824@@YAXXZ")
 };
 
 struct BfmeY1001
@@ -16,6 +20,10 @@ class BfmeLook1001
 {
 public:
 	BfmeX1001 *bfmeFindA1001(int id);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFindA1001@BfmeLook1001@@QAEPAVBfmeX1001@@H@Z=?j_0001f253@@YAXXZ")
 	BfmeY1001 *bfmeFindB1001(int id);
 };
 
@@ -52,7 +60,15 @@ class BfmeUnit1001
 {
 public:
 	char bfmeReady1001();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000331c7@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeReady1001@BfmeUnit1001@@QAEDXZ=?j_000331c7@@YAXXZ")
 	char bfmeKind1001(int k);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003251f@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeKind1001@BfmeUnit1001@@QAEDH@Z=?j_0003251f@@YAXXZ")
 };
 
 struct BfmeHold1001

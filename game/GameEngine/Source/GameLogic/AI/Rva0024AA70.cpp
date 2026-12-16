@@ -55,24 +55,40 @@ class BfmeRvaBA90Member
 {
 public:
 	int getCount(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00020824@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?getCount@BfmeRvaBA90Member@@QAEHXZ=?j_00020824@@YAXXZ")
 };
 
 class Rva0025FA10Object
 {
 public:
 	bool hasCondition(int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004a74b@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?hasCondition@Rva0025FA10Object@@QAE_NH@Z=?j_0004a74b@@YAXXZ")
 };
 
 class BfmeRvaAA70MemberAction
 {
 public:
 	void set(int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000348ec@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?set@BfmeRvaAA70MemberAction@@QAEXH@Z=?j_000348ec@@YAXXZ")
 };
 
 class BfmeRvaAA70Owner
 {
 public:
 	void finish(Object *object);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00034955@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?finish@BfmeRvaAA70Owner@@QAEXPAVObject@@@Z=?j_00034955@@YAXXZ")
 };
 
 class BfmeSubBIA

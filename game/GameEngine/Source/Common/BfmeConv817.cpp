@@ -3,12 +3,20 @@ class BfmeObjF62
 {
 public:
 	void trigger(int a, int b);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00014506@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?trigger@BfmeObjF62@@QAEXHH@Z=?j_00014506@@YAXXZ")
 };
 
 class BfmeMgrF62
 {
 public:
 	BfmeObjF62* find(int id);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?find@BfmeMgrF62@@QAEPAVBfmeObjF62@@H@Z=?j_0001f253@@YAXXZ")
 };
 
 // Retail 0x012f0898: use the existing data owner; retain the local pointee view.
@@ -45,6 +53,10 @@ class BfmeFilterC9E
 {
 public:
 	bool filter(void *arg);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000250f4@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?filter@BfmeFilterC9E@@QAE_NPAX@Z=?j_000250f4@@YAXXZ")
 };
 
 struct BfmeArgC9E
@@ -73,6 +85,10 @@ class BfmeSubInnerD77
 {
 public:
 	void* getFinal();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000022bb@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?getFinal@BfmeSubInnerD77@@QAEPAXXZ=?j_000022bb@@YAXXZ")
 };
 
 struct BfmeSubD77
@@ -91,6 +107,10 @@ class BfmeHelperD77
 {
 public:
 	char query(void *p);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003e80b@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?query@BfmeHelperD77@@QAEDPAX@Z=?j_0003e80b@@YAXXZ")
 };
 
 struct BfmeThingD77

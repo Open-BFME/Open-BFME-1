@@ -13,13 +13,25 @@ public:
 	unsigned int m_status;
 
 	void apply(int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000122ab@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?apply@BfmeRvaA760Object@@QAEXH@Z=?j_000122ab@@YAXXZ")
 	void notify(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002191d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?notify@BfmeRvaA760Object@@QAEXXZ=?j_0002191d@@YAXXZ")
 };
 
 class BfmeRvaA760CountOwner
 {
 public:
 	int getCount(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00020824@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?getCount@BfmeRvaA760CountOwner@@QAEHXZ=?j_00020824@@YAXXZ")
 };
 
 class BfmeRvaA760Probe
@@ -33,12 +45,20 @@ class BfmeRvaA760ProbeInterface
 {
 public:
 	bool accepts(BfmeRvaA760Object *object, int count);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001da34@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?accepts@BfmeRvaA760ProbeInterface@@QAE_NPAVBfmeRvaA760Object@@H@Z=?j_0001da34@@YAXXZ")
 };
 
 class BfmeRvaA760Output
 {
 public:
 	void fill(int *value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00031525@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?fill@BfmeRvaA760Output@@QAEXPAH@Z=?j_00031525@@YAXXZ")
 };
 
 // Retail ILT 0x0003DEE7 reaches Rva223440PointerList::remove with this object as receiver.

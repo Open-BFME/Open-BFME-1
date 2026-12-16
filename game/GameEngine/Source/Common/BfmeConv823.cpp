@@ -3,6 +3,10 @@ class BfmeSub58_E80
 {
 public:
 	bool execute(void *b, int zero);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001da34@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?execute@BfmeSub58_E80@@QAE_NPAXH@Z=?j_0001da34@@YAXXZ")
 };
 
 struct BfmeThingE80
@@ -24,6 +28,10 @@ class BfmeSub58_ACF
 {
 public:
 	bool run(void *b, void *a);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00004633@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?run@BfmeSub58_ACF@@QAE_NPAX0@Z=?j_00004633@@YAXXZ")
 };
 
 struct BfmeThingACF
@@ -79,6 +87,10 @@ public:
 	unsigned char pad2[0x24 - 0xc];
 	int m_mode24;
 	void doInit();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003fa30@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?doInit@BfmeThing3E0@@QAEXXZ=?j_0003fa30@@YAXXZ")
 	void process();
 };
 
@@ -99,6 +111,10 @@ class BfmeSubEntry960
 {
 public:
 	int lookup(int *arg1, void **arg2);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002c746@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?lookup@BfmeSubEntry960@@QAEHPAHPAPAX@Z=?j_0002c746@@YAXXZ")
 };
 
 struct BfmeThing960

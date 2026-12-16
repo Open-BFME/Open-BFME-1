@@ -33,6 +33,10 @@ class BfmeFinderD02
 {
 public:
 	int find(int val);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002b81e@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?find@BfmeFinderD02@@QAEHH@Z=?j_0002b81e@@YAXXZ")
 };
 
 struct BfmeThingD02
@@ -81,12 +85,20 @@ class BfmeObjEB2
 {
 public:
 	void trigger(int a, int b);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00014506@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?trigger@BfmeObjEB2@@QAEXHH@Z=?j_00014506@@YAXXZ")
 };
 
 class BfmeMgrEB2
 {
 public:
 	BfmeObjEB2* find(int id);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?find@BfmeMgrEB2@@QAEPAVBfmeObjEB2@@H@Z=?j_0001f253@@YAXXZ")
 };
 
 class GameLogic;
@@ -118,6 +130,10 @@ class BfmeSubHelperCAB
 {
 public:
 	int checkState(void *a, void *b, void *c);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00034c93@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?checkState@BfmeSubHelperCAB@@QAEHPAX00@Z=?j_00034c93@@YAXXZ")
 };
 
 struct BfmeThingCAB
@@ -144,6 +160,10 @@ struct BfmeItemE63
 	unsigned char pad2[0x24 - 0x18];
 	char m_flag24;
 	bool checkValid();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004b015@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?checkValid@BfmeItemE63@@QAE_NXZ=?j_0004b015@@YAXXZ")
 };
 
 BfmeItemE63* __cdecl bfmeFindItemE63(int id);

@@ -21,6 +21,10 @@ class BfmeUseA980
 {
 public:
 	void *bfmeApply980A(int a, int b);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000da8a@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeApply980A@BfmeUseA980@@QAEPAXHH@Z=?j_0000da8a@@YAXXZ")
 };
 
 class BfmeUseB980
@@ -33,12 +37,20 @@ class BfmeFindA980
 {
 public:
 	BfmeUseA980 *bfmeFind980A(BfmeRecA980 *r);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00028560@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFind980A@BfmeFindA980@@QAEPAVBfmeUseA980@@PAUBfmeRecA980@@@Z=?j_00028560@@YAXXZ")
 };
 
 class BfmeFindB980
 {
 public:
 	BfmeUseB980 *bfmeFind980B(BfmeRecB980 *r);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00028560@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFind980B@BfmeFindB980@@QAEPAVBfmeUseB980@@PAUBfmeRecB980@@@Z=?j_00028560@@YAXXZ")
 };
 
 // Retail 0x012ef1d8: use the existing data owner; retain the local pointee view.
@@ -49,6 +61,10 @@ class BfmeA980
 public:
 	void *bfmeGo980A(int a);
 	BfmeRecA980 *bfmeMake980A(int a);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00025347@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeMake980A@BfmeA980@@QAEPAUBfmeRecA980@@H@Z=?j_00025347@@YAXXZ")
 
 	char m_bfmePad[0x10];
 	int m_bfmeSlot;
@@ -74,6 +90,10 @@ class BfmeB980
 public:
 	void *bfmeGo980B(int a);
 	BfmeRecB980 *bfmeMake980B(int a);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00025347@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeMake980B@BfmeB980@@QAEPAUBfmeRecB980@@H@Z=?j_00025347@@YAXXZ")
 
 	char m_bfmePad[0x10];
 	int m_bfmeSlot;

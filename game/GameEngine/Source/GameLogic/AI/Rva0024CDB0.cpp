@@ -22,7 +22,15 @@ public:
 	unsigned int m_status;
 
 	bool check(int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004a74b@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?check@BfmeRvaCDB0Member@@QAE_NH@Z=?j_0004a74b@@YAXXZ")
 	void set(int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000348ec@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?set@BfmeRvaCDB0Member@@QAEXH@Z=?j_000348ec@@YAXXZ")
 };
 
 class BfmeRvaCDB0Result
@@ -91,6 +99,10 @@ class BfmeRvaCDB0Owner
 {
 public:
 	BfmeRvaCDB0Result *find(BfmeRvaCDB0Member *member);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000037c4@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?find@BfmeRvaCDB0Owner@@QAEPAVBfmeRvaCDB0Result@@PAVBfmeRvaCDB0Member@@@Z=?j_000037c4@@YAXXZ")
 	virtual void unused00(void) = 0;
 	virtual void unused01(void) = 0;
 	virtual void unused02(void) = 0;
@@ -115,6 +127,10 @@ class BfmeRvaCDB0Callback
 {
 public:
 	void finish(BfmeRvaCDB0Member *member, int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004874d@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?finish@BfmeRvaCDB0Callback@@QAEXPAVBfmeRvaCDB0Member@@H@Z=?j_0004874d@@YAXXZ")
 };
 
 class Rva0024CDB0 : public BfmeRvaCDB0Owner

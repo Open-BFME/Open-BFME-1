@@ -10,8 +10,20 @@ public:
 	unsigned char m_flag;
 
 	int getCount(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00020824@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?getCount@BfmeRva9140Member@@QAEHXZ=?j_00020824@@YAXXZ")
 	void setMode(int mode, int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00032dee@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?setMode@BfmeRva9140Member@@QAEXHH@Z=?j_00032dee@@YAXXZ")
 	void finish(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00025806@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?finish@BfmeRva9140Member@@QAEXXZ=?j_00025806@@YAXXZ")
 };
 
 class BfmeRva9140AI
@@ -41,6 +53,10 @@ class BfmeRva9140Query
 {
 public:
 	void find(BfmeRva9140Member *member);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00004d63@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?find@BfmeRva9140Query@@QAEXPAVBfmeRva9140Member@@@Z=?j_00004d63@@YAXXZ")
 };
 
 class BfmeRva9140GlobalA
@@ -60,6 +76,10 @@ class BfmeRva9140GlobalBResult
 {
 public:
 	void consume(int value);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002bcec@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?consume@BfmeRva9140GlobalBResult@@QAEXH@Z=?j_0002bcec@@YAXXZ")
 };
 
 class BfmeRva9140GlobalB

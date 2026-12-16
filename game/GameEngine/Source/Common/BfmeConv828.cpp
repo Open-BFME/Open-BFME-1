@@ -3,6 +3,10 @@ class BfmeMgr089_152
 {
 public:
 	void reset();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00003486@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?reset@BfmeMgr089_152@@QAEXXZ=?j_00003486@@YAXXZ")
 };
 
 class GameLogic;
@@ -67,6 +71,10 @@ struct BfmeThing152
 	unsigned char pad[8];
 	char m_flag8;
 	void clear();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00039595@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?clear@BfmeThing152@@QAEXXZ=?j_00039595@@YAXXZ")
 	void resetAll();
 };
 
@@ -218,6 +226,10 @@ class BfmeObjE10
 public:
 	void actionA(int code);
 	void actionB(int code);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000122ab@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?actionB@BfmeObjE10@@QAEXH@Z=?j_000122ab@@YAXXZ")
 };
 
 void __stdcall bfmeLookupAndActionE10(void *key, BfmeInfoE10 *info)
@@ -263,6 +275,10 @@ class BfmeObj9E0
 {
 public:
 	BfmeSubVfn9E0* findSub(int code);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001b185@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?findSub@BfmeObj9E0@@QAEPAVBfmeSubVfn9E0@@H@Z=?j_0001b185@@YAXXZ")
 };
 
 void __stdcall bfmeLookupAndRun9E0(void *key)
@@ -287,6 +303,10 @@ class BfmeMgr2B0
 public:
 	BfmeNode2B0* lookupByField(void *field10);
 	void forwardVal(void *val4);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000201da@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?forwardVal@BfmeMgr2B0@@QAEXPAX@Z=?j_000201da@@YAXXZ")
 };
 
 struct BfmeArg2B0

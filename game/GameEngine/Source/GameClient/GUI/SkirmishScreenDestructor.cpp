@@ -45,6 +45,10 @@ class Gen_uwm_0000b42e
 {
 public:
 	~Gen_uwm_0000b42e();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000b42e@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Gen_uwm_0000b42e@@QAE@XZ=?j_0000b42e@@YAXXZ")
 
 private:
 	void *m_vftable;
@@ -55,6 +59,10 @@ class Gen_uwm_0004ac4b
 {
 public:
 	~Gen_uwm_0004ac4b();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004ac4b@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Gen_uwm_0004ac4b@@QAE@XZ=?j_0004ac4b@@YAXXZ")
 
 private:
 	void *m_vftable;
@@ -65,6 +73,10 @@ class Gen_uwm_00046b82
 {
 public:
 	~Gen_uwm_00046b82();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00046b82@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Gen_uwm_00046b82@@QAE@XZ=?j_00046b82@@YAXXZ")
 
 private:
 	void *m_vftable;
@@ -75,6 +87,10 @@ class Gen_uwm_0003f6d4
 {
 public:
 	~Gen_uwm_0003f6d4();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003f6d4@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Gen_uwm_0003f6d4@@QAE@XZ=?j_0003f6d4@@YAXXZ")
 
 private:
 	void *m_vftable;
@@ -85,6 +101,10 @@ class Gen_uwm_0004598f
 {
 public:
 	~Gen_uwm_0004598f();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004598f@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1Gen_uwm_0004598f@@QAE@XZ=?j_0004598f@@YAXXZ")
 
 private:
 	void *m_vftable;

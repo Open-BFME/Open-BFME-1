@@ -7,6 +7,10 @@ class BfmeInnerZK
 {
 public:
 	BfmeThingZK *bfmeResolveZK(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000022bb@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeResolveZK@BfmeInnerZK@@QAEPAVBfmeThingZK@@XZ=?j_000022bb@@YAXXZ")
 };
 
 class BfmeThingZK
@@ -22,6 +26,10 @@ class BfmeActorZK
 {
 public:
 	bool bfmeCanZK(int what);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003251f@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeCanZK@BfmeActorZK@@QAE_NH@Z=?j_0003251f@@YAXXZ")
 
 	unsigned char m_bfmeHeadZK[0x90];
 	unsigned char m_bfmeFlagsZK;
@@ -30,6 +38,10 @@ public:
 struct Rva00367E30Logic
 {
 	BfmeActorZK *bfmeFindZK(void *key);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFindZK@Rva00367E30Logic@@QAEPAVBfmeActorZK@@PAX@Z=?j_0001f253@@YAXXZ")
 };
 
 // Retail 0x012F0898 is ?TheGameLogic@@3PAVGameLogic@@A (data_rows.csv,
@@ -42,6 +54,10 @@ class BfmeOwnerZK
 {
 public:
 	char bfmeCheckZK(void);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00001c03@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeCheckZK@BfmeOwnerZK@@QAEDXZ=?j_00001c03@@YAXXZ")
 };
 
 class Object

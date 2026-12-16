@@ -5,12 +5,20 @@ class BfmeThingBU
 {
 public:
 	void bfmeStopBU(int mode);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00008337@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeStopBU@BfmeThingBU@@QAEXH@Z=?j_00008337@@YAXXZ")
 };
 
 class Radar
 {
 public:
 	void bfmeRemoveBU(BfmeHostBU *o);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000251e4@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeRemoveBU@Radar@@QAEXPAVBfmeHostBU@@@Z=?j_000251e4@@YAXXZ")
 };
 
 extern Radar *TheRadar;
@@ -19,6 +27,10 @@ class BfmePathBU
 {
 public:
 	void bfmeDropBU(BfmeHostBU *o);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000b81b@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeDropBU@BfmePathBU@@QAEXPAVBfmeHostBU@@@Z=?j_0000b81b@@YAXXZ")
 };
 
 class AI
@@ -63,8 +75,20 @@ public:
 
 	void bfmeDieBU();
 	void bfmeCleanBU();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002ae5f@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeCleanBU@BfmeHostBU@@QAEXXZ=?j_0002ae5f@@YAXXZ")
 	void bfmeFinishBU();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001d2c8@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeFinishBU@BfmeHostBU@@QAEXXZ=?j_0001d2c8@@YAXXZ")
 	void bfmeNotifyBU(int what);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00031f7a@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeNotifyBU@BfmeHostBU@@QAEXH@Z=?j_00031f7a@@YAXXZ")
 
 	unsigned char m_bfmeHeadBU[0x90];
 	int m_bfmeFlagsBU;

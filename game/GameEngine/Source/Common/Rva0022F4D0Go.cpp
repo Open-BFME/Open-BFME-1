@@ -6,24 +6,40 @@ class BfmeClear4D0
 {
 public:
 	bool bfmeClear4D0(int);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003c06a@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeClear4D0@BfmeClear4D0@@QAE_NH@Z=?j_0003c06a@@YAXXZ")
 };
 
 class BfmeRva491F0Object
 {
 public:
 	void activate();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002ae5f@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?activate@BfmeRva491F0Object@@QAEXXZ=?j_0002ae5f@@YAXXZ")
 };
 
 class BfmeThingPositionSetter
 {
 public:
 	void setPosition(const Coord3D *);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003a1a7@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?setPosition@BfmeThingPositionSetter@@QAEXPBUCoord3D@@@Z=?j_0003a1a7@@YAXXZ")
 };
 
 class BfmeXCQE
 {
 public:
 	void bfmeRunCQE(int);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00008337@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeRunCQE@BfmeXCQE@@QAEXH@Z=?j_00008337@@YAXXZ")
 };
 
 class BfmeV28NoArg
@@ -104,6 +120,10 @@ class Gen_0022F4D0
 {
 public:
 	void bfmeInit4D0(void *);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00032e61@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeInit4D0@Gen_0022F4D0@@QAEXPAX@Z=?j_00032e61@@YAXXZ")
 	void bfmeGo4D0(void *);
 };
 

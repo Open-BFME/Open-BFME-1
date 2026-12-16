@@ -38,10 +38,18 @@ class PassiveAreaEffectBehaviorModuleDataMemberA
 public:
 	PassiveAreaEffectBehaviorModuleDataMemberA() {}
 	~PassiveAreaEffectBehaviorModuleDataMemberA();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00026ab2@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1PassiveAreaEffectBehaviorModuleDataMemberA@@QAE@XZ=?j_00026ab2@@YAXXZ")
 
 	void clear()
 	{
 		erase( m_first.m_begin, m_first.m_end );
+		// Nothing defines this name; its pin is the five-byte ILT ?j_00024c17@@YAXXZ, a matched
+		// gen-thunk that pin_consistency routes to the body the call was byte-matched
+		// against, so bind it there.
+		#pragma comment(linker, "/alternatename:?erase@PassiveAreaEffectBehaviorModuleDataMemberA@@AAEXPAX0@Z=?j_00024c17@@YAXXZ")
 	}
 
 private:
@@ -54,7 +62,15 @@ class PassiveAreaEffectBehaviorModuleDataMemberB
 {
 public:
 	PassiveAreaEffectBehaviorModuleDataMemberB();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003747a@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0PassiveAreaEffectBehaviorModuleDataMemberB@@QAE@XZ=?j_0003747a@@YAXXZ")
 	~PassiveAreaEffectBehaviorModuleDataMemberB();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001a401@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1PassiveAreaEffectBehaviorModuleDataMemberB@@QAE@XZ=?j_0001a401@@YAXXZ")
 
 private:
 	unsigned int m_value;

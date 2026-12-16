@@ -59,6 +59,10 @@ class BfmeSub928C
 {
 public:
 	void bfmeTail928C(void *p);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002b526@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeTail928C@BfmeSub928C@@QAEXPAX@Z=?j_0002b526@@YAXXZ")
 };
 
 class BfmeThing928C
@@ -120,6 +124,10 @@ class BfmeSub928F
 {
 public:
 	void bfmeTail928F();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00007ea5@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeTail928F@BfmeSub928F@@QAEXXZ=?j_00007ea5@@YAXXZ")
 };
 
 struct Rva007B4CD0Entry
@@ -145,6 +153,10 @@ public:
 	void bfmeGo928F();
 	void bfmeOne928F();
 	void bfmeTwo928F();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001c9a9@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeTwo928F@BfmeThing928F@@QAEXXZ=?j_0001c9a9@@YAXXZ")
 
 	void *m_pad00;
 	Rva007B4CD0Entry *m_list04;
@@ -192,6 +204,10 @@ class BfmeThing928G
 public:
 	void bfmeGo928G();
 	void bfmeTail928G();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000495f8@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?bfmeTail928G@BfmeThing928G@@QAEXXZ=?j_000495f8@@YAXXZ")
 	char *m_bfmeVft;
 	char m_bfmePad[0x58];
 	void *m_bfmeH;

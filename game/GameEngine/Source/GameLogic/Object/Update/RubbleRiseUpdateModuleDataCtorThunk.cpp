@@ -41,7 +41,15 @@ class StructureCollapseFXVector
 {
 public:
 	StructureCollapseFXVector();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00047db1@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0StructureCollapseFXVector@@QAE@XZ=?j_00047db1@@YAXXZ")
 	~StructureCollapseFXVector();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00022d3b@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1StructureCollapseFXVector@@QAE@XZ=?j_00022d3b@@YAXXZ")
 
 private:
 	unsigned char m_pad[0x0c];
@@ -51,7 +59,15 @@ class StructureCollapseOCLVector
 {
 public:
 	StructureCollapseOCLVector();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003475c@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??0StructureCollapseOCLVector@@QAE@XZ=?j_0003475c@@YAXXZ")
 	~StructureCollapseOCLVector();
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00017477@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:??1StructureCollapseOCLVector@@QAE@XZ=?j_00017477@@YAXXZ")
 
 private:
 	unsigned char m_pad[0x0c];

@@ -3,12 +3,20 @@ class BfmeObjE65
 {
 public:
 	void sendSignal(int code, int zero);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00014506@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?sendSignal@BfmeObjE65@@QAEXHH@Z=?j_00014506@@YAXXZ")
 };
 
 class BfmeMgr089_E5E
 {
 public:
 	void forwardObj(void *obj);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001d0de@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?forwardObj@BfmeMgr089_E5E@@QAEXPAX@Z=?j_0001d0de@@YAXXZ")
 };
 // Retail's singleton at 0x012F0898 is GameLogic *TheGameLogic;
 // BfmeMgr089_E5E is this TU's view of that pointee.
@@ -19,6 +27,10 @@ class BfmeObjE61
 {
 public:
 	void action4(void *p2, void *p3, void *p4, void *p5);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000287ae@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?action4@BfmeObjE61@@QAEXPAX000@Z=?j_000287ae@@YAXXZ")
 };
 
 class BfmeObjNotify3F0
@@ -36,6 +48,10 @@ class BfmeMgrD74
 {
 public:
 	BfmeObjNotify3F0* getNext(short *pIter);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002ee60@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?getNext@BfmeMgrD74@@QAEPAVBfmeObjNotify3F0@@PAF@Z=?j_0002ee60@@YAXXZ")
 };
 extern PlayerList *ThePlayerList;
 static inline BfmeMgrD74 *localThePlayerList() { return (BfmeMgrD74 *)ThePlayerList; }
@@ -71,6 +87,10 @@ public:
 	virtual void v25();
 	virtual void* vfn26(void *key);
 	int findSomething(void *key, int zero);
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004b290@@YAXXZ, a matched
+	// gen-thunk that pin_consistency routes to the body the call was byte-matched
+	// against, so bind it there.
+	#pragma comment(linker, "/alternatename:?findSomething@BfmeMgrF07@@QAEHPAXH@Z=?j_0004b290@@YAXXZ")
 };
 // Retail 0x012f076c: use the existing data owner; retain the local pointee view.
 extern class ScriptEngine *TheScriptEngine;
