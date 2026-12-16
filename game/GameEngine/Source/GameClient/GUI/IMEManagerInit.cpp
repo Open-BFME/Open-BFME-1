@@ -15,8 +15,12 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-
-typedef unsigned int NameKeyType;
+// Retail's three nameToKey calls here encode ILT 0x0003ADD7, which jumps to
+// 0x0008FFC0: the ledger's ?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z.
+// Spelling NameKeyType as a typedef made the call mangle as QAEIPBD@Z, a name
+// nothing defines, so the TU never linked.  Use the shared enum header, whose
+// 32-bit enum mangles as retail's W4NameKeyType@@ and still passes in a register.
+#include "../../../Include/Common/NameKeyType.h"
 
 
 class WindowLayoutInfo;
