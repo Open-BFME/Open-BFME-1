@@ -108,6 +108,11 @@ class W3DModelDrawModuleData
 {
 public:
 	const ModelConditionInfo *findBestInfo(const ModelConditionFlags &c) const;
+// Nothing defines this name; its pin is the five-byte ILT ?j_00005024@@YAXXZ
+// (game/gen_small/thunks_001.cpp, matched gen-thunk, target 0x00b65b70), which
+// pin_consistency routes to the matched 473-byte body ?d_00765b70 at 0x00765B70,
+// so bind it there. Same shape as the validateStuff alias above.
+#pragma comment(linker, "/alternatename:?findBestInfo@W3DModelDrawModuleData@@QBEPBUModelConditionInfo@@ABV?$BitFlags@$0HF@@@@Z=?j_00005024@@YAXXZ")
 	const ModelConditionInfo *rva00765DC0(const ModelConditionFlags &c) const;
 
 	char m_unmodelled000[0x30];
