@@ -5,12 +5,15 @@
 // ??0?$StringBase@D@@AAE@ABV0@@Z (game/Libraries/Source/string/StringBase.cpp).
 // BfmeStrVTM keeps this ledger's placeholder spelling -- the mangled name
 // ?bfmeNameVTM@BfmeOwnVTM@@QAE?AVBfmeStrVTM@@XZ depends on it -- and adds no
-// data, so its implicit copy constructor forwards to that base copy and the
-// only symbol the object references is the one retail calls.
+// data. Its copy constructor is declared, not implicit: symbols.csv pins
+// ??0BfmeStrVTM@@QAE@ABV0@@Z to that base copy, and an implicit one made this
+// object emit its own non-retail COMDAT under the pinned name.
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class BfmeStrVTM : public AsciiString
 {
+public:
+	BfmeStrVTM(const BfmeStrVTM &other);
 };
 
 struct BfmeNodeVTM
