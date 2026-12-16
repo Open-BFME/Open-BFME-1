@@ -6,6 +6,9 @@
 typedef unsigned char Byte;
 
 extern int vftable_011296B0;
+// Retail VA 0x011296B0 is the pinned ??_7Rva00808CB0LanGameEntry@@6B@
+// (slot zero the deleting destructor 0x007E8E70); bind the stand-in to it.
+#pragma comment(linker, "/alternatename:?vftable_011296B0@@3HA=??_7Rva00808CB0LanGameEntry@@6B@")
 
 class Rva007E86B0Base
 {

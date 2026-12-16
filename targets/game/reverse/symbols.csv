@@ -83577,6 +83577,7 @@ name,address,notes
 ?g_bfmeVftTQA@@3PAPAXA,0x00CC7450,pin
 ?g_bfmeVftTQD@@3PAPAXA,0x00D29D30,pin
 ?g_bfmeVftTUA@@3PAPAXA,0x00D296B0,pin
+?vftable_011296B0@@3HA,0x00D296B0,pin
 ?g_bfmeVftTVA@@3PAPAXA,0x00D29A9C,pin
 ?g_bfmeVftTXA@@3PAPAXA,0x00D3DEE4,pin
 ?g_bfmeVftTXB@@3PAPAXA,0x00D439F8,pin
