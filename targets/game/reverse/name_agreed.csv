@@ -3252,3 +3252,4 @@ game/GameEngineDevice/Source/W3DDevice/GameClient/Water/WaterRenderObjConstructo
 game/GameEngineDevice/Source/W3DDevice/GameClient/Water/WaterRenderObjConstructor.cpp|member||f29c,m_gridCellSize,claude-sonnet+gpt-6.1-sol,applied,2026-11-17
 game/GameEngineDevice/Source/W3DDevice/GameClient/Water/WaterRenderObjConstructor.cpp|member||a2a0,m_gridCellsX,claude-sonnet+gpt-6.1-sol,applied,2026-11-17
 game/GameEngineDevice/Source/W3DDevice/GameClient/Water/WaterRenderObjConstructor.cpp|member||a2a4,m_gridCellsY,claude-sonnet+gpt-6.1-sol,applied,2026-11-17
+game/GameEngine/Source/GameLogic/Map/SidesListClearSideStorage.cpp|function|Rva0019BE80SidesList@|clearSideStorageAt0019B4C0,emptySides,gpt-6.1-sol+grok,agreed,2026-12-16
