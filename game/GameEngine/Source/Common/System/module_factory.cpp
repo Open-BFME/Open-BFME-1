@@ -1,5 +1,16 @@
 // cl: /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // readable body of ?init@ModuleFactory@@UAEXXZ: game/GameEngine/Source/Common/Thing/ModuleFactory.cpp
+//
+// This unit's header declares ModuleFactory with NameKeyType/ModuleType as int
+// typedefs, so its calls spell makeDecoratedNameKey
+// ?makeDecoratedNameKey@ModuleFactory@@KAHABVAsciiString@@H@Z. The only
+// definition in the tree is Common/Thing/ModuleFactory.cpp, which sees the real
+// enums and emits ?makeDecoratedNameKey@ModuleFactory@@KA?AW4NameKeyType@@ABVAsciiString@@W4ModuleType@@@Z.
+// Both spellings are retail-proven to be one body: symbols.csv pins the int
+// spelling at ILT 0x0004B439 -> body 0x00126260, which is the enum spelling's
+// matched row (80 B), and alias_guard judges the binding ok. Same ABI-neutral
+// /alternatename repair as BfmeConv1993.cpp (836f75182e).
+#pragma comment(linker, "/alternatename:?makeDecoratedNameKey@ModuleFactory@@KAHABVAsciiString@@H@Z=?makeDecoratedNameKey@ModuleFactory@@KA?AW4NameKeyType@@ABVAsciiString@@W4ModuleType@@@Z")
 #include "module_factory.h"
 
 // Masked DIR32 targets: distinct symbols so each createProc/createDataProc/
