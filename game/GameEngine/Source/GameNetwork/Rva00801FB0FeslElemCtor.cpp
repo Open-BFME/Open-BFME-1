@@ -24,7 +24,7 @@ class Rva00801FB0Elem
 {
 public:
 	__declspec(noinline) Rva00801FB0Elem();
-	virtual void slot();
+	virtual void slot() = 0; // slot not modelled; pure so the COMDAT vftable links
 
 	int m_04;
 	V2ZeroInt m_08;
