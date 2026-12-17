@@ -9,7 +9,8 @@
 class GameMessageParser
 {
 public:
-	static void forceDeletingDestructor();
+	GameMessageParser();
+	static void forceDeletingDestructor(const GameMessageParser &that);
 	virtual ~GameMessageParser();
 };
 
@@ -19,7 +20,12 @@ public:
 // that one body, so the two spellings are one address.
 #pragma comment(linker, "/alternatename:??1GameMessageParser@@UAE@XZ=??1GameMessageParser@@MAE@XZ")
 
-void GameMessageParser::forceDeletingDestructor()
+// Copy-construct rather than default-construct: the implicit default ctor was a
+// non-retail inline copy of the real ??0GameMessageParser@@QAE@XZ (0x00623510,
+// GameMessageParser.cpp). The implicit copy ctor (no retail twin) still emits
+// the vftable and with it ??_G.
+// ?forceDeletingDestructor@GameMessageParser@@SAXABV1@@Z absent-from-retail
+void GameMessageParser::forceDeletingDestructor(const GameMessageParser &that)
 {
-	GameMessageParser value;
+	GameMessageParser value(that);
 }
