@@ -58,6 +58,9 @@ class WeaponChangeSpecialPowerModuleModuleData
 {
 public:
 	WeaponChangeSpecialPowerModuleModuleData();
+	// Declared so this unit does not emit an implicit inline copy beside the
+	// matched body (0x0026CF10, WeaponChangeSpecialPowerModuleModuleDataDestructorThunk.cpp).
+	virtual ~WeaponChangeSpecialPowerModuleModuleData();
 
 private:
 	ZeroWord m_flagsUsedForToggle;
