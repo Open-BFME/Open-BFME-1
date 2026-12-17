@@ -7,13 +7,20 @@
 class AIGiantBirdAttackState
 {
 public:
+	// A unit-only ctor: constructing through it emits the vftable and ??_G.
+	// ??0AIGiantBirdAttackState@@QAE@H@Z absent-from-retail
+	explicit AIGiantBirdAttackState(int) {}
 	virtual ~AIGiantBirdAttackState();
 };
 
-__declspec(noinline) AIGiantBirdAttackState::~AIGiantBirdAttackState() {}
+// symbols.csv pins this name at ILT 0x00002EA0, the matched thunk
+// ?j_00002ea0@@YAXXZ; an empty stand-in defined here was a non-retail
+// strong copy, so bind the name to the thunk instead.
+#pragma comment(linker, "/alternatename:??1AIGiantBirdAttackState@@UAE@XZ=?j_00002ea0@@YAXXZ")
 
 void Force_AIGiantBirdAttackState_Deleting_Destructor(
 	AIGiantBirdAttackState *state)
 {
 	delete state;
+	AIGiantBirdAttackState value(0);
 }
