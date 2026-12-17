@@ -10,10 +10,16 @@
 class LargeGroupAudioUnusedKnownKeys
 {
 public:
+	// A unit-only ctor: constructing through it emits the vftable and with it
+	// ??_G. The implicit default ctor was a non-retail inline copy of the real
+	// ??0LargeGroupAudioUnusedKnownKeys@@QAE@XZ (0x003CD450), and the copy ctor
+	// has a retail twin (0x003CD590), so neither may be emitted here.
+	// ??0LargeGroupAudioUnusedKnownKeys@@QAE@H@Z absent-from-retail
+	explicit LargeGroupAudioUnusedKnownKeys(int) {}
 	virtual ~LargeGroupAudioUnusedKnownKeys();
 };
 
 void forceLargeGroupAudioUnusedKnownKeysDeletingDestructor()
 {
-	LargeGroupAudioUnusedKnownKeys value;
+	LargeGroupAudioUnusedKnownKeys value(0);
 }
