@@ -3846,7 +3846,6 @@ name,address,notes
 ??0SpecialDisguiseUpdateModuleDataBase@@QAE@XZ,0x0003F503,SpecialDisguiseUpdateModuleData ctor base
 ??0SpecialPowerCreate@@QAE@PAVThing@@PBVModuleData@@@Z,0x00005BFA,link thunk to the SpecialPowerCreate constructor; named from the ModuleFactory registration that pairs "SpecialPowerCreate" with factory 0x0011E780
 ??0SpecialPowerModule@@QAE@PAVThing@@PBVModuleData@@@Z,0x00011E50,BFME constructor body called by special-power module constructors
-??0SpecialPowerModuleData@@QAE@XZ,0x3f503,FellBeastSwoopPowerModuleData base ctor
 ??0SpectreGunshipUpdateModuleData@@QAE@XZ,0x0000B997,pinharvest x1 (thunk)
 ??0SpellStoreHolder@@QAE@UFunctorBinding@@@Z,0x000340EF,SpellStore callback holder constructor
 ??0SplitHordeSpecialPowerModuleData@@QAE@XZ,0x00014619,SplitHordeSpecialPower ModuleData ctor

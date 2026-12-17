@@ -3,18 +3,20 @@
 // Open-BFME5: FellBeastSwoopPowerModuleData ctor - base size 0x254, then two dwords.
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialPowerModule.h
-class SpecialPowerModuleData
+// The base ctor call goes through ILT 0x0003F503, which jumps to the matched
+// SpecialAbilityUpdateModuleData ctor at 0x002A5AA0 (0x254 bytes, vptr first).
+class SpecialAbilityUpdateModuleData
 {
 public:
-	SpecialPowerModuleData();
-	virtual ~SpecialPowerModuleData();
+	SpecialAbilityUpdateModuleData();
+	virtual ~SpecialAbilityUpdateModuleData();
 
 private:
 	// vptr (4) + 0x250 = 0x254 total base
 	unsigned char m_base[0x250];
 };
 
-class FellBeastSwoopPowerModuleData : public SpecialPowerModuleData
+class FellBeastSwoopPowerModuleData : public SpecialAbilityUpdateModuleData
 {
 public:
 	FellBeastSwoopPowerModuleData();
@@ -27,7 +29,7 @@ private:
 
 // ??0FellBeastSwoopPowerModuleData@@QAE@XZ
 FellBeastSwoopPowerModuleData::FellBeastSwoopPowerModuleData()
-	: SpecialPowerModuleData()
+	: SpecialAbilityUpdateModuleData()
 {
 	m_field254 = 0;
 	m_field258 = 0;

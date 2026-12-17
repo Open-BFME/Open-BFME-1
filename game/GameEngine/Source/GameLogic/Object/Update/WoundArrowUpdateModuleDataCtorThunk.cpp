@@ -3,17 +3,19 @@
 // Open-BFME5: WoundArrowUpdateModuleData - base + float 100.0f + zero dword.
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialPowerModule.h
-class SpecialPowerModuleData
+// The base ctor call goes through ILT 0x0003F503, which jumps to the matched
+// SpecialAbilityUpdateModuleData ctor at 0x002A5AA0 (0x254 bytes, vptr first).
+class SpecialAbilityUpdateModuleData
 {
 public:
-	SpecialPowerModuleData();
-	virtual ~SpecialPowerModuleData();
+	SpecialAbilityUpdateModuleData();
+	virtual ~SpecialAbilityUpdateModuleData();
 
 private:
 	unsigned char m_base[0x250];
 };
 
-class WoundArrowUpdateModuleData : public SpecialPowerModuleData
+class WoundArrowUpdateModuleData : public SpecialAbilityUpdateModuleData
 {
 public:
 	WoundArrowUpdateModuleData();
@@ -26,7 +28,7 @@ private:
 
 // ??0WoundArrowUpdateModuleData@@QAE@XZ
 WoundArrowUpdateModuleData::WoundArrowUpdateModuleData()
-	: SpecialPowerModuleData()
+	: SpecialAbilityUpdateModuleData()
 {
 	m_field254 = 100.0f;
 	m_field258 = 0;
