@@ -22640,5 +22640,15 @@
     "after_sha256": "e2e2de9975bd49ed78f1c3b699b6509678162d7dcc7668a02207c32d6d48f745",
     "evidence": "targets/game/reverse/identity_evidence/00279230-guard-position-zh-clone.md",
     "reason": "0x00279230 is a retained Zero Hour clone (guard target 0, terrain clipping) reached via a thunk; retail's privateGuardPosition virtual is the matched body at 0x00279450."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x004b25d0.cpp",
+    "new_path": "game/GameEngine/Source/GameClient/GUI/Rva004B25D0.cpp",
+    "old_name": "construct",
+    "new_name": "rva00888400",
+    "before_sha256": "b6ef35e68d0fc7e87efcb0e0984996cbccb8c4d8ff9fa3c3b7d8b32c412e289c",
+    "after_sha256": "29b031239b7cd244835b176d0b5e06d69930e99225d19c60c8117dc00780973a",
+    "evidence": "targets/game/reverse/identity_evidence/004b25d0-wide-copy-view.md",
+    "reason": "construct was an /alternatename facade, never an identity; the landed abi-view pin of the wide StringBase copy constructor at 0x00888400 must spell its address."
   }
 ]

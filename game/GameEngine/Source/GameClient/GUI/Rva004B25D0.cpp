@@ -1,5 +1,4 @@
 // ?method@Rva004B25D0@@QAEXAAVUnicodeString@@000@Z
-// partial score=0.978 date=2026-09-30
 // stlport
 // cl: /EHsc /Igame/Libraries/Source/WWVegas/WWLib /I.
 // Complete control-flow reconstruction of retail RVA 004B25D0, 1365 bytes.
@@ -14,14 +13,15 @@
 // Typed ABI view of the wide StringBase copy constructor. Avoid a placement-new
 // expression's extra EH temporary when using the standalone UnicodeString header.
 class WideCopy00888400 {
-public: void construct(const UnicodeString&);
+public: void rva00888400(const UnicodeString&);
 };
-#pragma comment(linker, "/alternatename:?construct@WideCopy00888400@@QAEXABVUnicodeString@@@Z=??0?$StringBase@G@@AAE@ABV0@@Z")
 
 template<class T> inline bool StringBase<T>::isEmpty() const { return !m_data || !m_data->length; }
+// ??0UnicodeString@@QAE@XZ
 inline UnicodeString::UnicodeString() { ((StringBase<unsigned short>*)this)->m_data=0; }
+// ??0UnicodeString@@QAE@ABV0@@Z
 __forceinline UnicodeString::UnicodeString(const UnicodeString& other) {
-    ((WideCopy00888400*)this)->construct(other);
+    ((WideCopy00888400*)this)->rva00888400(other);
 }
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short>*)this)->releaseBuffer(); }
 inline UnicodeString& UnicodeString::operator=(const UnicodeString& other) {
@@ -40,7 +40,8 @@ class Object;
 class GameLogic { public: Object *findObjectByID(int); };
 extern GameLogic *TheBfmeGameLogic;
 class BfmeHostERH { public: int bfmeGoERH(); };
-class Overridable { public: const Overridable *getFinalOverride() const; };
+class Overridable { public: virtual ~Overridable(); Overridable *m_nextOverride;
+    const Overridable *getFinalOverride() const { if (m_nextOverride) return m_nextOverride->getFinalOverride(); return this; } };
 class Rva0036CA00Str;
 class Rva00415A60 { public: bool take(Rva0036CA00Str&); };
 class Rva00415AE0 { public: bool take(Rva0036CA00Str&); };
@@ -69,7 +70,8 @@ class Rva0010A950UpgradeTemplate;
 class Rva0010A950UpgradeCenter {
 public: const Rva0010A950UpgradeTemplate *findByKey(NameKeyType) const;
 };
-extern Rva0010A950UpgradeCenter *UpgradeCenter004B25D0;
+class UpgradeCenter;
+extern UpgradeCenter *TheUpgradeCenter;
 
 // The following four static helpers must remain visible to MSVC: retail uses
 // private EAX/EDI/ESI/EBX inputs. These definitions are evidence, not new claims.
@@ -88,9 +90,8 @@ public:
 extern ExperienceView004B25D0 *Experience004B25D0;
 class RankLimit004B25D0 { public: bool at001B2030(int*); };
 inline void *template004B25D0(Object *object) {
-    void *p=object->m_template;
-    return !p ? 0 : field004B25D0<void*>(p,4) ?
-        (void*)((Overridable*)field004B25D0<void*>(p,4))->getFinalOverride() : p;
+    const Overridable *p=(const Overridable*)object->m_template;
+    return !p ? 0 : (void*)p->getFinalOverride();
 }
 struct UpgradeBits004B25D0 {
     char pad[0x224];
@@ -99,7 +100,7 @@ struct UpgradeBits004B25D0 {
     bool test(unsigned bit) const { return bits._Unchecked_test(bit); }
 };
 extern "C" __declspec(dllimport) double __cdecl floor(double);
-static __declspec(noinline) void damage004B2260(Object *object,void *templ,int& melee,int& ranged) {
+static __declspec(noinline) void Rva004B2260(Object *object,void *templ,int& melee,int& ranged) {
     float bonus;
     if (!object->getAttributeModifierBonus(2,&bonus)) bonus=0;
     int value=(int)floor(bonus+0.5f);
@@ -114,7 +115,7 @@ static __declspec(noinline) int rank004B24F0(Object *object) {
     if (!Experience004B25D0->at0037E810(it)) return 0;
     return Experience004B25D0->at0037D810(it);
 }
-static __declspec(noinline) int maxRank004B2330(Object *object) {
+static __declspec(noinline) int Rva004B2330(Object *object) {
     Iterator004B25D0 it;
     Experience004B25D0->at0037F190(&it,object);
     if (!Experience004B25D0->at0037E810(it)) return 0;
@@ -128,10 +129,17 @@ static __declspec(noinline) int maxRank004B2330(Object *object) {
     if (field004B25D0<RankLimit004B25D0*>(object,0x210)->at001B2030(&cap) && cap<rank) rank=cap;
     return rank;
 }
-static __declspec(noinline) void append004B2560(UnicodeString& out,const UnicodeString& line) {
-    StringBase<unsigned short>& dest=*(StringBase<unsigned short>*)&out;
+static __declspec(noinline) void appendLine004B2560(StringBase<unsigned short>* outBase,
+                                                     const StringBase<unsigned short>& lineBase) {
+    UnicodeString& out=*(UnicodeString*)outBase;
+    const UnicodeString& line=*(const UnicodeString*)&lineBase;
+    StringBase<unsigned short>& dest=*outBase;
     if (!out.isEmpty()) { unsigned short newline=10; dest.concat(&newline,1); }
     dest.concat((const unsigned short*)line.str(),line.getLength());
+}
+
+static __forceinline void append004B2560(UnicodeString& out,const UnicodeString& line) {
+    appendLine004B2560((StringBase<unsigned short>*)&out,*(const StringBase<unsigned short>*)&line);
 }
 
 class Rva004B25D0 {
@@ -168,7 +176,7 @@ void Rva004B25D0::method(UnicodeString& name,UnicodeString& unused2,
     }
     int rank=disguised ? 1 : rank004B24F0(object);
     if (rank>0) {
-        int maximum=maxRank004B2330(object);
+        int maximum=Rva004B2330(object);
         if (maximum>1) {
             UnicodeString text;
             text.format(TheGameText->fetch("TOOLTIP:Rank",0),rank,maximum);
@@ -190,7 +198,7 @@ void Rva004B25D0::method(UnicodeString& name,UnicodeString& unused2,
             }
         }
         int melee,ranged;
-        damage004B2260(object,templ,melee,ranged);
+        Rva004B2260(object,templ,melee,ranged);
         if (melee>=0) {
             text.format(TheGameText->fetch("TOOLTIP:MeleeDamage",0),melee);
             append004B2560(description,text);
@@ -204,7 +212,7 @@ void Rva004B25D0::method(UnicodeString& name,UnicodeString& unused2,
 hasUpgrades:
     for (int bit=0;bit<192;++bit) {
         if (((UpgradeBits004B25D0*)object)->test(bit)) {
-            const Rva0010A950UpgradeTemplate *upgrade=UpgradeCenter004B25D0->findByKey((NameKeyType)bit);
+            const Rva0010A950UpgradeTemplate *upgrade=((Rva0010A950UpgradeCenter *)TheUpgradeCenter)->findByKey((NameKeyType)bit);
             if (upgrade && !field004B25D0<AsciiString>((void*)upgrade,0x14).isEmpty())
                 append004B2560(description,TheGameText->fetch(field004B25D0<AsciiString>((void*)upgrade,0x14),0));
         }
