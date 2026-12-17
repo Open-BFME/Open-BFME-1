@@ -9,6 +9,11 @@ public:
 };
 
 
+// The ledger row for ~AptPalantir (0x0079D1D0) is built from
+// AptPalantirDestructor.cpp's object symbol ??1Rva0079D1D0AptPalantir@@UAE@XZ,
+// so nothing defines this spelling: bind it to that row's body.
+#pragma comment(linker, "/alternatename:??1AptPalantir@@UAE@XZ=??1Rva0079D1D0AptPalantir@@UAE@XZ")
+
 void Force_AptPalantir_Deleting_Destructor(AptPalantir *palantir)
 {
 	delete palantir;
