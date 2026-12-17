@@ -11,6 +11,11 @@ public:
 	void bfmeDoPO(int *count);
 };
 
+// symbols.csv pins bfmeDoPO at 0x0082F580, the matched body ?bfmePushV34@@YGXPAH@Z
+// (BfmeConv1475.cpp). That body reads ecx as this and pops its one argument,
+// so the member call here binds to it unchanged.
+#pragma comment(linker, "/alternatename:?bfmeDoPO@BfmeThingPO@@QAEXPAH@Z=?bfmePushV34@@YGXPAH@Z")
+
 void BfmeThingPO::bfmeGoPO(void)
 {
 	unsigned char spare[0x40];
