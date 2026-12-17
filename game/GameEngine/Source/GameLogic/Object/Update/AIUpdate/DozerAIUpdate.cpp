@@ -176,16 +176,8 @@ EMPTY_DTOR(DozerActionPickActionPosState)
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// matched via game/masm_dumps/_sa___0DozerActionPickActionPosState__QAE_PAVStateMachine__W4DozerTask___Z_2B7300.asm (true body 0x2B7300/60B; queue 0x2B74B6 was mid-inlined fragment in DozerActionStateMachine; AsciiString thin path)
-DozerActionPickActionPosState::DozerActionPickActionPosState( StateMachine *machine,
-																															DozerTask task ) :
-															 State( machine, "DozerActionPickActionPosState" )
-{
-
-	m_task = task;
-	m_failedAttempts = 0;
-
-}  // end DozerActionPickActionPosState
+// DozerActionPickActionPosState's ctor (0x002B7300) is defined in
+// DozerActionStateMachine_ctor_Thunk.cpp, which emits retail's copy.
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */
@@ -321,7 +313,9 @@ class DozerActionMoveToActionPosState : public State
 
 public:
 
-	DozerActionMoveToActionPosState( StateMachine *machine, DozerTask task ) : State( machine, "DozerActionMoveToActionPosState" ) { m_task = task; }
+	// Defined in DozerActionStateMachine_ctor_Thunk.cpp, which emits retail's
+	// 0x002B7370 copy.
+	DozerActionMoveToActionPosState( StateMachine *machine, DozerTask task );
 	virtual StateReturnType update( void );
 
 protected:
