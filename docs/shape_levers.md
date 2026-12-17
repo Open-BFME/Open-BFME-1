@@ -5393,6 +5393,17 @@ calls, which the compiler removes before register allocation, change nothing.
 
 Source: game/GameEngine/Source/GameLogic/ScriptEngine/ParameterReadParameterThunk.cpp.
 
+Second case, `concat` (2026-12-17): `Team::updateGenericScripts` (0x000F1430, 415 B,
+same flags). Through the forwarder, `msg.concat(proto->name(i))` builds the
+strength-reduced argument address proto-first (414 B, 137 diffs). A block-scoped
+`TeamPrototype *p2` local restored retail's M-first `mov ecx,[esp+0x1c]` /
+`add ecx,ebp` / `add ecx,edx` sum but kept proto in EAX instead of EDX (415 B,
+2 diffs). `msg.StringBase<char>::concat(...)` with no local is EXACT, and adding
+the `p2` local back to it gives the same 2 diffs. So the forwarder can change
+operand order as well as the rotation; drop locals that compensated for it.
+
+Source: game/GameEngine/Source/Common/RTS/Team_updateGenericScriptsMethodThunk.cpp.
+
 ## EmotionNugget::CanBeActivatedFor: a conditional `ai ? ai->state() : 0` loads the receiver into ECX (2026-12-13)
 
 Mismatch: `EmotionNugget::CanBeActivatedFor` (0x0037C310, 465 B) ended
