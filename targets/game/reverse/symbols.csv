@@ -81081,7 +81081,6 @@ name,address,notes
 ?clearModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BDA@@@@Z,0x0000B95B,Object clearModelConditionFlags ILT used by WeaponSet::setWeaponLock / releaseWeaponLock (USING_A/B/C)
 ?clearModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@@Z,0x0000B95B,BFME 320-bit model mask; MonsterDockUpdate action slot12 calls existing clear ILT with ten-word temporary
 ?clearModelConditionFlags@Object@@QAEXABVBfmeE1166@@@Z,0x0000B95B,BFME model-condition clear ICF spelling used by Rva0026C7C0Owner::bfmeAdvance
-?clearModelConditionState@Object@@QAEXH@Z,0x00031F7A,Rva00227B60ContainDispatch dependency pin
 ?clearModelConditionState@Object@@QAEXW4ModelConditionFlagType@@@Z,0x00031F7A,exact retail rel32 target of the five callers; the body at 0x00162CD0 is retail's ICF fold with ?clearStatus@Object@@QAEXW4ObjectStatusTypes@@@Z
 ?clearModuleDataWithTag@ModuleInfo@@QAE_NABVAsciiString@@AAV2@@Z,0x001415D0,ModuleInfo clearModuleDataWithTag body identified by four calls in ThingTemplate removeModuleInfo
 ?clearOne001AC3D0@TerrainArea001ACCC0@@QAEXPBXH@Z,0x000017CB,route=0x001AC3D0; retail caller001ACCC0 at+0xC9 and+0xE0 passes unchanged terrain receiver in ECX plus position and radius bits; body001AC3D0 ret8; opaque identity

@@ -6,6 +6,7 @@ class Player;
 class Object;
 
 #include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Include/Common/Enums/ObjectStatusTypes.h"
 
 enum DisabledType { DISABLED_TYPE_ZERO };
 
@@ -157,7 +158,9 @@ class Object
 {
 public:
 	Player *getControllingPlayer() const;
-	void clearModelConditionState(int flag);
+	// Retail calls ILT 0x00031F7A, which jumps to the matched
+	// Object::clearStatus(ObjectStatusTypes) at 0x00162CD0.
+	void clearStatus(ObjectStatusTypes status);
 	void setMode(int flag, int value);
 	void clearCondition(int flag);
 	bool testStatus(int status) const;
@@ -385,7 +388,7 @@ unsigned int Rva00291F20Self::Rva00291F20()
 
 		if (!m_flag1f)
 		{
-			obj->clearModelConditionState(0x35);
+			obj->clearStatus((ObjectStatusTypes)0x35);
 			((BfmeRvaBA00Object *)obj)->action(0x16);
 			Rva00291F20Vt204 *hook = obj->m_slot204;
 			if (hook != 0)

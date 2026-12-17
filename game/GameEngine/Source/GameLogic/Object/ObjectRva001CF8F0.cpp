@@ -8,6 +8,7 @@
 #include <bitset>
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/Enums/ObjectStatusTypes.h"
 
 
 
@@ -56,7 +57,10 @@ public:
 // (game/gen_small/thunks_023.cpp, matched gen-thunk, target 0x005c7370), so bind it there.
 #pragma comment(linker, "/alternatename:?applyRva1C7370@Object@@QAEXABVModelConditionFlags@@_N@Z=?j_000307e7@@YAXXZ")
 
-	void clearModelConditionState(Int flag);
+	// Retail calls ILT 0x00031F7A, which jumps to the matched
+	// Object::clearStatus(ObjectStatusTypes) at 0x00162CD0
+	// (ObjectClearStatusType.cpp): build a one-bit status mask, setStatus(mask, false).
+	void clearStatus(ObjectStatusTypes status);
 	void rva001CF8F0(Bool flag);
 
 private:
@@ -79,7 +83,7 @@ void Object::rva001CF8F0(Bool flag)
 		}
 		else
 		{
-			object->clearModelConditionState(0x34);
+			object->clearStatus((ObjectStatusTypes)0x34);
 		}
 
 		object = object->m_containedBy;

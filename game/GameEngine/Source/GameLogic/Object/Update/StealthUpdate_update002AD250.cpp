@@ -13,6 +13,7 @@
 
 typedef unsigned char Bool;
 #include "../../../../Include/Common/ScalarTypes/UnsignedInt.h"
+#include "../../../../Include/Common/Enums/ObjectStatusTypes.h"
 
 enum DisabledType
 {
@@ -22,7 +23,10 @@ enum DisabledType
 class Object
 {
 public:
-	void clearModelConditionState(int condition);
+	// Retail calls ILT 0x00031F7A, which jumps to the matched
+	// Object::clearStatus(ObjectStatusTypes) at 0x00162CD0
+	// (ObjectClearStatusType.cpp): build a one-bit status mask, setStatus(mask, false).
+	void clearStatus(ObjectStatusTypes status);
 	void notifyModelConditionChanged();
 	void setDisabledUntil(DisabledType type, UnsignedInt frame);
 
@@ -131,7 +135,7 @@ void StealthUpdate::update002AD250()
 
 		m_stealthAllowedFrame = data->m_stealthDelay + now;
 		m_detectionExpiresFrame = 0;
-		object->clearModelConditionState(0x10);
+		object->clearStatus((ObjectStatusTypes)0x10);
 
 		if (object->m_modelConditionFlags.test(248))
 		{
