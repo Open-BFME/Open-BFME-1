@@ -9,6 +9,7 @@ with `tools/ilt_oracle.py check`:
 
 Repository tools offer pin renaming but no retirement command for this
 contradicted row, which is referenced elsewhere; it was removed individually
-under the maintainer's explicit decision for issue #210. Oracle output on
+under the maintainer's explicit decision for issue #210. Once the body landed,
+the confirmed ILT pin was routed to it. Oracle output on
 2026-12-17: `moveAlongWaypointPath` CONTRADICTED (`p_false=1.70e-03`) and
 `moveCameraOrLocatorAlongSplinePath` CONFIRMED (`p_false=1.70e-03`).

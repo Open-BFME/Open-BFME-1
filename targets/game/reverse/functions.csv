@@ -37835,7 +37835,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00734cb0@@YAXXZ,,0x00734CB0,3285,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00b34cb0
 ?d_00739d90@@YAXXZ,,0x00739D90,14,game/GameEngine/Source/Common/VirtualSlot5CallThunk.cpp,matched,object-symbol=?invokeAndSet@VirtualSlot3FlagThunk@@QAEXXZ;Open-BFME5 clean C++ virtual slot three invoke and flag
 ?d_0073e050@@YAXXZ,,0x0073E050,5126,game/gen_asm/d_0073e050.asm,matched,gen-dump;ghidra=FUN_00b3e050
-?d_00741360@@YAXXZ,,0x00741360,545,game/gen_asm/d_0073e050.asm,matched,gen-dump;ghidra=FUN_00b41360
 ?d_00747940@@YAXXZ,,0x00747940,180,game/gen_asm/d_00745b10.asm,matched,gen-dump;ghidra=FUN_00b47940
 ?d_0074cdd0@@YAXXZ,,0x0074CDD0,271,game/gen_asm/d_00745b10.asm,matched,gen-dump;ghidra=FUN_00b4cdd0
 ?d_0074d6d0@@YAXXZ,,0x0074D6D0,1,game/GameEngine/Source/Common/Rva0074D6D0TinyBody.cpp,matched,one-byte carved return at a proven ret boundary
@@ -173469,3 +173468,4 @@ __RTC_CheckEsp,,0x009F7502,35,game/masm_dumps/RTC_CheckEsp.asm,matched,BFME2 don
 ?parse@Rva0035DD40GroupParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z,,0x0035DD40,363,game/GameEngine/Source/GameLogic/ScriptEngine/Rva0035DD40GroupParserParse.cpp,matched,model=DeepSeek-V4.1-Flash-1214;host=167f67325cbc
 ?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z,,0x0035DF10,227,game/GameEngine/Source/GameLogic/ScriptEngine/Rva0035DF10ScriptParserParse.cpp,matched,model=DeepSeek-V4.1-Flash-1214;host=167f67325cbc
 ?helper@Rva006AE610@@AAEXHPAX@Z,,0x006ADAE0,458,game/GameEngineDevice/Source/MilesAudioDevice/Rva006AE610Helper.cpp,matched,model=DeepSeek-V4.1-Flash-1214;host=167f67325cbc
+?moveCameraOrLocatorAlongSplinePath@W3DView@@AAEXH_N@Z,,0x00741360,545,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewSetupWaypointPathBfme.cpp,matched,model=gpt-6-luna;host=DESKTOP-SQO37DA
