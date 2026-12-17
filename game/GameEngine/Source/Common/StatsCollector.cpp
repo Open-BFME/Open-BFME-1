@@ -13,7 +13,7 @@ public:
 	const char *str() const { return m_data ? m_data + 8 : ""; }
 	Int compare( const char *other ) const
 	{
-		Int otherLength = strlen( other );
+		Int otherLength = other ? strlen( other ) : 0;
 		Int thisLength = m_data ? *reinterpret_cast<const UnsignedShort *>( m_data + 4 ) : 0;
 		const char *thisData = str();
 		Int length = thisLength < otherLength ? thisLength : otherLength;

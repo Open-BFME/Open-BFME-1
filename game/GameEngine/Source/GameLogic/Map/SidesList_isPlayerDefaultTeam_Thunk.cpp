@@ -45,9 +45,7 @@ public:
 		const char *thisData = m_data ? m_data->data : "";
 		int count = thisLength < otherLength ? thisLength : otherLength;
 		int result = memcmp(thisData, text, count);
-		if (result != 0)
-			return result;
-		return thisLength - otherLength;
+		return result ? result : thisLength - otherLength;
 	}
 };
 
