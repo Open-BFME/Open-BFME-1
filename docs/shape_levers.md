@@ -5421,3 +5421,35 @@ ECX is not established. Applied to 27 `p && p->f()` spellings in 14 other banks
 it closed none, so treat it as one body's lever, not a general rule.
 
 Source: `game/GameEngine/Source/GameLogic/System/EmotionNuggetCanBeActivatedFor.cpp`.
+
+## One volatile and one plain read of the same global: blocks hoisting but keeps retail's registers (2026-12-17)
+
+Mismatch: 0x00374420 (386 B) walks TheBfmeGameLogic's object hash inline in a
+loop. Retail reloads the global inside the loop and keeps `this`/previous/
+current in EBP/EBX/EDI. Our versions failed two different ways:
+
+- With both reads plain, the load is hoisted into EDI and `this` is spilled
+  (401 B).
+- With both reads through `*(GameLogic *volatile *)&g`, the id becomes a
+  register variable in ESI and the callee-saved registers rotate (42 diffs).
+
+Fix: read volatile only for the bucket count (`m_end - m_begin`) and plainly
+for `m_begin[id % n]`. Exact (VC7.1 `/O2`, STLport TU). The opposite split
+(plain first, volatile second) leaves 14 diffs. Measured on this body only.
+
+Source: `game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00374420.cpp`.
+
+## Zero Hour OVERRIDE accessor: inline recursive getFinalOverride moves a dead-argument home (2026-12-17)
+
+Mismatch: in 0x004B25D0 (1365 B), with `Overridable::getFinalOverride` only
+declared out of line, our build homed a dead argument at [esp+0x34]. That
+pushed `this` out of ESI and broke the null-template arm (30 diffs).
+
+Fix: define it inline and recursive, as in Zero Hour:
+`if (m_nextOverride) return m_nextOverride->getFinalOverride(); return this;`.
+Write the accessor as `!p ? 0 : p->getFinalOverride()`. The extra inline layer
+moves the home to [esp+0x38] and restores ESI and retail's `jne / xor eax,eax
+/ jmp` arm. The `p ? ... : 0` order leaves 14 diffs of block order; the
+statement forms leave 65. Measured on this body only (VC7.1, `/EHsc`).
+
+Source: `game/GameEngine/Source/GameClient/GUI/Rva004B25D0.cpp`.
