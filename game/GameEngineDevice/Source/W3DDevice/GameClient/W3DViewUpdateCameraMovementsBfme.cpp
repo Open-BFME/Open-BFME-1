@@ -57,7 +57,8 @@ private:
 	void rotateCameraOneFrame(void);
 	void lerpCameraOneFrame(void);
 	void moveAlongWaypointPath(Int milliseconds);
-	void moveAlongWaypointPath(Int milliseconds, Bool alternate);
+	// 0x00741360; name confirmed by retail's ILT order (tools/ilt_oracle.py).
+	void moveCameraOrLocatorAlongSplinePath(Int milliseconds, Bool locator);
 
 	char m_padding000[0x0C];
 	Coord3D m_pos;
@@ -116,7 +117,7 @@ Bool W3DView::updateCameraMovements(void)
 		didUpdate = true;
 	}
 	if (m_doingMoveCameraOnWaypointPath) {
-		moveAlongWaypointPath(TheW3DFrameLengthInMsec, true);
+		moveCameraOrLocatorAlongSplinePath(TheW3DFrameLengthInMsec, true);
 		didUpdate = true;
 	}
 
@@ -127,7 +128,7 @@ Bool W3DView::updateCameraMovements(void)
 		goto camera_movement_updated;
 	case 2:
 		m_previousLookAtPosition = *(const Coord2D *)&m_pos;
-		moveAlongWaypointPath(TheW3DFrameLengthInMsec, false);
+		moveCameraOrLocatorAlongSplinePath(TheW3DFrameLengthInMsec, false);
 		goto camera_movement_updated;
 	case 3:
 		lerpCameraOneFrame();
