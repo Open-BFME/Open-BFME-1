@@ -1,9 +1,4 @@
-// ?rva00374420Update@Gen_00374420@@QAEXPAVRva003720F0Context@@0@Z
-// partial score=0.8912 date=2026-12-14
-// ?rva00374420Update@Gen_00374420@@QAEXPAVRva003720F0Context@@0@Z
-// partial score=0.89 model=claude-sonnet-5-5 (386B = retail, 42 non-reloc diffs, register rotation only)
-// ?rva00374420Update@Gen_00374420@@QAEXPAVRva003720F0Context@@0@Z
-// partial score=0.256858 date=2026-09-28
+// ?rva00374420Update@Gen_00374420@@QAEXPAURva003720F0Context@@0@Z
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 //
@@ -17,7 +12,7 @@
 // over TheBfmeGameLogic's object registry matches GameLogicFindObjectByID.cpp
 // byte-for-byte (same STLport hash_map<ObjectID,Object*> instantiation,
 // node layout next@0/key@4/value@8); and the per-object action block calls
-// bfmeSetVKP (clearAndSetModelConditionFlags@Object), a vtable-slot-0x28
+// Object::clearAndSetModelConditionFlags (ILT 0x95ED), a vtable-slot-0x28
 // Drawable accessor, DrawableApplyPendingThunk::apply(false)
 // (applyPendingModelConditionFlags@Drawable), Object::findModule with the
 // cached key, and Rva003720F0Owner::update (the SAME real landed method as
@@ -40,14 +35,16 @@ class BfmeLook1011
 public:
 	BfmeX1011 *bfmeFind1011(int id);
 };
-extern BfmeLook1011 *TheBfmeGameLogic;
+class GameLogic;
+extern GameLogic *TheBfmeGameLogic;
 
 class BfmeQ1060
 {
 public:
 	int bfmeConv1060(int name);
 };
-extern BfmeQ1060 *TheNameKeyGenerator;
+class NameKeyGenerator;
+extern NameKeyGenerator *TheNameKeyGenerator;
 
 class BfmeItemDJ;
 class BfmeThingDJ
@@ -56,11 +53,6 @@ public:
 	BfmeItemDJ *bfmeFindDJ(int key);
 };
 
-class BfmeThingVKP
-{
-public:
-	void bfmeSetVKP(int a, int b);
-};
 
 class DrawableApplyPendingThunk
 {
@@ -68,7 +60,7 @@ public:
 	void apply(bool pending);
 };
 
-class Rva003720F0Context;
+struct Rva003720F0Context;
 class Rva003720F0Owner
 {
 public:
@@ -95,9 +87,14 @@ public:
 // Object as this function reaches it: the hash_map's mapped_type. Same slice
 // as GameLogicFindObjectByID.cpp's ObjectPtrHash value; here it is also a
 // polymorphic pointer used for the vtable-0x28 call and the pinned wrappers.
+template <int N> class BitFlags;
+typedef BitFlags<320> ModelConditionFlags;
+
 class Object
 {
 public:
+	void clearAndSetModelConditionFlags(const ModelConditionFlags &clr,
+		const ModelConditionFlags &set);
 	void *m_vtable;
 };
 
@@ -112,6 +109,7 @@ public:
 	HNode **m_begin;
 	HNode **m_end;
 };
+static inline GameLogic *glp() { return (GameLogic *)TheBfmeGameLogic; }
 static inline GameLogic *gl() { return *(GameLogic * volatile *)&TheBfmeGameLogic; }
 struct HIt { HNode *n; HNode *cur; };
 static inline Object *findObj(ObjectID id) {
@@ -119,7 +117,7 @@ static inline Object *findObj(ObjectID id) {
 	GameLogic *g = gl();
 	unsigned n = g->m_end - g->m_begin;
 	HNode *first;
-	for (first = gl()->m_begin[(unsigned)id % n]; first && first->key != id; first = first->next) {}
+	for (first = glp()->m_begin[(unsigned)id % n]; first && first->key != id; first = first->next) {}
 	HIt it; it.n = first;
 	if (it.n == 0) return 0;
 	return it.n->value;
@@ -138,19 +136,20 @@ private:
 	_STL::vector<ObjectID> objects;
 };
 
-// ?d_00374420@@YAXXZ
+// ?rva00374420Update@Gen_00374420@@QAEXPAURva003720F0Context@@0@Z
 void Gen_00374420::rva00374420Update(Rva003720F0Context *previous,
 	Rva003720F0Context *current)
 {
-	static int key = TheNameKeyGenerator->bfmeConv1060(
+	static int key = ((BfmeQ1060 *)TheNameKeyGenerator)->bfmeConv1060(
 		(int)"CastleMemberBehavior");
 
  {
-	Object *object = (Object *)TheBfmeGameLogic->bfmeFind1011(
+	Object *object = (Object *)((BfmeLook1011 *)TheBfmeGameLogic)->bfmeFind1011(
 		m_singleObjectID);
 	if (object)
 	{
-		((BfmeThingVKP *)object)->bfmeSetVKP((int)previous, (int)current);
+		object->clearAndSetModelConditionFlags(
+			*(const ModelConditionFlags *)previous, *(const ModelConditionFlags *)current);
 
 		reinterpret_cast<ObjectSlot10View *>(object)->getDrawableSlot10()->apply(false);
 
@@ -165,7 +164,8 @@ void Gen_00374420::rva00374420Update(Rva003720F0Context *previous,
 	{
 		Object *found=findObj(objects[i]);
         if(!found) continue;
-		((BfmeThingVKP *)found)->bfmeSetVKP((int)previous, (int)current);
+		found->clearAndSetModelConditionFlags(
+			*(const ModelConditionFlags *)previous, *(const ModelConditionFlags *)current);
 
 		reinterpret_cast<ObjectSlot10View *>(found)->getDrawableSlot10()->apply(false);
 
