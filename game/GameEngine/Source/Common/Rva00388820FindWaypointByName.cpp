@@ -69,6 +69,9 @@ public:
 // Nothing defines this name; its pin is the five-byte ILT ?j_0001026c@@YAXXZ
 // (game/gen_small/thunks_007.cpp, matched gen-thunk, target 0x004ee6d0), so bind it there.
 #pragma comment(linker, "/alternatename:?getName@Waypoint@@QBE?AVBfmeWaypointNameString@@XZ=?j_0001026c@@YAXXZ")
+// BfmeWaypointNameString's destructor is the shared StringBase<char>
+// releaseBuffer body at 0x00887940 (symbols.csv pins this name there).
+#pragma comment(linker, "/alternatename:??1BfmeWaypointNameString@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 
 
 	Waypoint *getNext(void) const

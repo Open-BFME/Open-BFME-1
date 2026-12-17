@@ -103,6 +103,12 @@ private:
 	char *m_text;
 };
 
+// BfmeWaypointNameString's destructor is the shared StringBase<char>
+// releaseBuffer body at 0x00887940 (symbols.csv pins this name there), and
+// Waypoint::getName is reached through its ILT 0x0001026C (?j_0001026c).
+#pragma comment(linker, "/alternatename:??1BfmeWaypointNameString@@AAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?getName@Waypoint@@QBE?AVBfmeWaypointNameString@@XZ=?j_0001026c@@YAXXZ")
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/TerrainLogic.h
 class Waypoint
 {
