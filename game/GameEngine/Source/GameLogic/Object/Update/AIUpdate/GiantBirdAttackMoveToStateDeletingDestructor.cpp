@@ -7,13 +7,21 @@
 class GiantBirdAttackMoveToState
 {
 public:
+	// A unit-only ctor: constructing through it emits the vftable and ??_G.
+	// ??0GiantBirdAttackMoveToState@@QAE@H@Z absent-from-retail
+	explicit GiantBirdAttackMoveToState(int) {}
 	virtual ~GiantBirdAttackMoveToState();
 };
 
-__declspec(noinline) GiantBirdAttackMoveToState::~GiantBirdAttackMoveToState() {}
+// The complete destructor is retail's 0x002BF7D0, matched as ??1Rva002BF7D0@@UAE@XZ
+// (R4OwnedPointerDestructors.cpp) and reached through ILT 0x00030FD0, where
+// symbols.csv pins this name. An empty stand-in defined here was a non-retail
+// strong copy; bind the name to the ILT thunk instead.
+#pragma comment(linker, "/alternatename:??1GiantBirdAttackMoveToState@@UAE@XZ=?j_00030fd0@@YAXXZ")
 
 void Force_GiantBirdAttackMoveToState_Deleting_Destructor(
 	GiantBirdAttackMoveToState *state)
 {
 	delete state;
+	GiantBirdAttackMoveToState value(0);
 }
