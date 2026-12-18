@@ -1,5 +1,4 @@
-// ?d_005625c0@@YAXXZ
-// partial score=0.9957 date=2026-09-16
+// ?_bfme_onInitGadget@BfmeAptScreenOptions@@QAEXPBDPAXPAVGameWindow@@@Z
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // BfmeAptScreenOptions::_bfme_onInitGadget, retail 0x005625C0, 2797 bytes.
 // The matched Options constructor at 0x00563370 pushes the selector string
@@ -23,6 +22,7 @@ extern "C" int __cdecl strcmp( const char *left, const char *right );
 extern "C" __declspec( dllimport ) int __cdecl bfmeScanDYG(
 	const char *source, const char *format, ... );
 
+// class-gate: allow AsciiString the canonical WWLib ascii_string.h/unicode_string.h pair emits 2814 B with 2067 diffs (2026-12-18 probe); this private-base by-value view with out-of-line StringBase copy ctor/dtor gives retail's 2797 B
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 template <typename T> struct BfmeStringHeader
 {
@@ -121,11 +121,6 @@ public:
 	unsigned int getOnlineIPAddress( void );
 	void setOnlineIPAddress( AsciiString address );
 
-	// The ideal-detail chooser reads GameLODManager, not the preferences, so
-	// retail calls it with TheGameLODManager in ecx. The ledger already carries
-	// the body under this decorated name.
-	int getIdealStaticGameDetail( void );
-
 	unsigned char m_vtable[ 4 ];						///< retail this+0x00
 	PreferenceMap m_map;								///< retail this+0x04
 };
@@ -187,6 +182,7 @@ enum StaticGameLODLevel
 class GameLODManager
 {
 public:
+	StaticGameLODLevel findStaticLODLevel( void );
 	bool setStaticLODLevel( StaticGameLODLevel level );
 	StaticGameLODLevel getStaticLODLevel( void ) const { return m_staticLODLevel; }
 
@@ -441,6 +437,7 @@ void BfmeAptScreenOptions::_bfme_onInitGadget(
 			GadgetComboBoxSetSelectedPos( window, selected, false );
 			if ( !g_optByte12F4AD0 )
 				window->winEnable( false );
+			return;
 		}
 		else if ( strcmp( name, "Options::Detail" ) == 0 )
 		{
@@ -454,8 +451,7 @@ void BfmeAptScreenOptions::_bfme_onInitGadget(
 
 			if ( TheGameLODManager->getStaticLODLevel() == STATIC_GAME_LOD_UNKNOWN )
 			{
-				TheGameLODManager->setStaticLODLevel( (StaticGameLODLevel)
-					( (OptionPreferences *)TheGameLODManager )->getIdealStaticGameDetail() );
+				TheGameLODManager->setStaticLODLevel( TheGameLODManager->findStaticLODLevel() );
 			}
 			( (BfmeAptScreenSetComboFromIndex *)this )->setComboFromIndex(
 				TheGameLODManager->getStaticLODLevel() );
