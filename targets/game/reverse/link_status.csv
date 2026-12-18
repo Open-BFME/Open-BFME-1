@@ -2135,7 +2135,7 @@ game/GameEngine/Source/Common/BfmeConv928.cpp,no,3,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv929.cpp,no,4,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv930.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv932.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/BfmeConv933.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/Common/BfmeConv933.cpp,no,1,0,1,0,1,0,0
 game/GameEngine/Source/Common/BfmeConv934.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv935.cpp,no,7,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv936.cpp,no,4,0,0,0,0,0,0
@@ -11143,6 +11143,7 @@ game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsCancel.cpp,no,1,0,1,0,
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsConstructor.cpp,no,13,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsDestructor.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsInitGadget.cpp,no,5,0,4,0,5,0,0
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsRefreshNat.cpp,no,0,0,0,0,2,0,0
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsReset.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenQuitMenuConstructor.cpp,no,13,2,1,0,0,0,0
@@ -11982,6 +11983,7 @@ game/GameEngine/Source/GameClient/GUI/Rva00494410Ratio.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva004B2260.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva004B2330.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva004B24F0.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameClient/GUI/Rva004B25D0.cpp,no,7,0,1,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva004C7820Close.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva0050FE50SlotColorProvide.cpp,no,0,0,1,0,1,0,0
 game/GameEngine/Source/GameClient/GUI/Rva00516A30.cpp,yes,0,0,0,0,0,0,0
@@ -14266,6 +14268,7 @@ game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00371B00.cpp,y
 game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00371EE0StatusBit.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00372FA0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00373090.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00374420.cpp,no,3,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00377740.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorUnpack.cpp,no,1,0,1,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorUnpackCost.cpp,yes,0,0,0,0,0,0,0
@@ -14789,7 +14792,7 @@ game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContainSlotRec
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeGarrisonContain.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeMemberOrder00245420.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeTransportContain.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeTransportContainDestructorThunk.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeTransportContainRva0024C530.cpp,no,0,0,3,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/MemberAttack00242270.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/MemberBroadcast00237950.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/MemberDestroy002408E0.cpp,no,0,0,2,0,0,0,0
@@ -14850,7 +14853,7 @@ game/GameEngine/Source/GameLogic/Object/Contain/HordeGarrisonContainModuleDataCo
 game/GameEngine/Source/GameLogic/Object/Contain/HordeGarrisonContainModuleDataDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeGarrisonContainOrderAllPassengersToExit.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeSiegeEngineContainCreatePayload.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/Object/Contain/HordeSiegeEngineContainCtorThunk.cpp,no,0,0,9,0,9,0,0
+game/GameEngine/Source/GameLogic/Object/Contain/HordeSiegeEngineContainCtorThunk.cpp,no,1,0,9,0,9,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeSiegeEngineContainDestructors.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeSiegeEngineContainFriendNewModuleDataThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeSiegeEngineContainFriendNewModuleInstanceThunk.cpp,yes,0,0,0,0,0,0,0
@@ -14861,7 +14864,7 @@ game/GameEngine/Source/GameLogic/Object/Contain/HordeSiegeEngineContainModuleDat
 game/GameEngine/Source/GameLogic/Object/Contain/HordeSiegeEngineContainModuleDataDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeSiegeEngineContainModuleDataDestructorThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeTransportContainCtorThunk.cpp,no,11,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/Object/Contain/HordeTransportContainDeletingDestructor.cpp,no,0,0,1,0,1,0,0
+game/GameEngine/Source/GameLogic/Object/Contain/HordeTransportContainDeletingDestructor.cpp,no,1,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeTransportContainFriendNewModuleInstanceThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeTransportContainIsValidContainerFor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HorseHordeContainCtorThunk.cpp,no,12,0,0,0,0,0,0
@@ -21815,7 +21818,7 @@ game/Libraries/Source/WWVegas/WWLib/draw.cpp,no,2,0,1,0,1,0,0
 game/Libraries/Source/WWVegas/WWLib/ffactory.cpp,no,0,0,2,0,1,0,0
 game/Libraries/Source/WWVegas/WWLib/gcd_lcm.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WWLib/hash.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/WWVegas/WWLib/ini.cpp,no,2,0,0,0,0,0,0
+game/Libraries/Source/WWVegas/WWLib/ini.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WWLib/int.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WWLib/md5.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WWLib/mem_ops.cpp,yes,0,0,0,0,0,0,0
