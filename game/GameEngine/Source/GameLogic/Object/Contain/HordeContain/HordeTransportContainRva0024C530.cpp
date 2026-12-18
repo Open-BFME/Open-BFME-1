@@ -1,5 +1,4 @@
 // ?rva0024C530@Rva0024C530Owner@@QAEXXZ
-// partial score=0.9537 date=2026-12-10
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Include
 // stlport
 //
@@ -108,7 +107,7 @@ public:
 	void setPosition(const Coord3D *pos);
 	const Matrix3D *getTransformMatrix(void) const { return &m_transform; }
 	void *m_vtbl;
-	void *m_snapshotVtbl;
+	void *m_template;
 	Matrix3D m_transform;
 };
 
@@ -165,6 +164,8 @@ public:
 	AsciiString getPassengerBoneName(Object *rider);
 };
 
+struct PosC : public Coord3D { PosC(float a, float b, float c) { x = a; y = b; z = c; } };
+
 class Rva0024C530Owner : public OpenContain
 {
 public:
@@ -218,10 +219,7 @@ void Rva0024C530Owner::rva0024C530(void)
 			// (S+0x24); this aggregate costs 12 and shifts every slot.
 			Rva0024C530Vector3 translation;
 			transforms[boneIndex].Get_Translation(&translation);
-			Coord3D pos;
-			pos.x = translation.X;
-			pos.y = translation.Y;
-			pos.z = translation.Z;
+			PosC pos(translation.X, translation.Y, translation.Z);
 			rider->setPosition(&pos);
 			PhysicsBehavior *physics = rider->m_physics;
 			if (physics)
