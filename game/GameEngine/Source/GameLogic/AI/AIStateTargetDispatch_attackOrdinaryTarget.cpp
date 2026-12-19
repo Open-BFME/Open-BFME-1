@@ -81,6 +81,11 @@ public:
 		Rva001B7200PathPoint *out, Bool flag);
 };
 
+// Pin 0x00008A9E -> ILT ?j_00008a9e -> byte-matched body ?d_003fd7d0 (940 B, gen dump).
+// The caller's spelling has no object definition; alias to the rowed ILT stub.
+// This links the caller only; it does not recover the body as C++.
+#pragma comment(linker, "/alternatename:?computePointOnPath@Path@@QAEXPAVObject@@PAVRva001B7200Locomotor@@PAURva001B7200PathPoint@@_N@Z=?j_00008a9e@@YAXXZ")
+
 class AIUpdateInterface : public UpdateModule, public AICommandInterface
 {
 public:
