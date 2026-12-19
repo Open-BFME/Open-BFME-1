@@ -53,6 +53,9 @@ class Module;
 class Rva00266340 { public: bool is() const; };
 class BehaviorModule;
 class DynamicPortalBehaviour { public: bool rva001F9180(Coord3D *pos); };
+// Pin 0x0003BFF7 -> ILT ?j_0003bff7 -> matched body ?Rva001F9180@@YAXXZ (342 B).
+// Another caller (SiegeDeploySpecialPowerUpdate.cpp) already calls j_0003bff7 directly.
+#pragma comment(linker, "/alternatename:?rva001F9180@DynamicPortalBehaviour@@QAE_NPAVCoord3D@@@Z=?j_0003bff7@@YAXXZ")
 class Pathfinder { public: bool bfmeGroundCellThreshold(const Coord3D *pos, bool flag); };
 class AIUpdateInterface
 {

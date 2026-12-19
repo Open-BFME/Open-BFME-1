@@ -255,6 +255,9 @@ public:
 	Int call( const CommandButton *command, GameWindow *win, Object *obj,
 		Real *percent, Bool forceDisabledEvaluation ) const;
 };
+// Pin 0x000414D4 -> ILT ?j_000414d4 -> matched body ?d_004a4240@@YAXXZ (4572 B).
+// ControlBarMultiSelect.cpp independently calls j_000414d4 directly.
+#pragma comment(linker, "/alternatename:?call@BfmeRva004A4240CommandAvailabilityView@@QBEHPBVCommandButton@@PAVGameWindow@@PAVObject@@PAM_N@Z=?j_000414d4@@YAXXZ")
 
 enum { MAX_COMMANDS_PER_SET = 20 };
 enum { CP_BUILD_QUEUE = 3 };

@@ -10,6 +10,9 @@ struct BfmeCmpRQ
 };
 
 void ** __cdecl bfmeLowerRQ(void **begin, void **end, void **key, BfmeCmpRQ compare, int spare);
+// Pin 0x00016B21 -> ILT ?j_00016b21 -> matched body tg_003ce2a0 (63 B, FXList.cpp).
+// The caller's spelling has no object definition; alias to the rowed ILT stub.
+#pragma comment(linker, "/alternatename:?bfmeLowerRQ@@YAPAPAXPAPAX00UBfmeCmpRQ@@H@Z=?j_00016b21@@YAXXZ")
 
 class BfmeVecRQ
 {
