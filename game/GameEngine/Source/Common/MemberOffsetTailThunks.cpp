@@ -97,7 +97,7 @@
 #pragma comment(linker, "/alternatename:?handle@Gen0089CC30@@QAEXXZ=?bfmeAt1238B@BfmeS1238@@QAEPAV1@H@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen008BDE20@@QAEXXZ=?bfmeGo1046D@BfmeD1046@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?handle@Gen008FC5B0@@QAEXXZ=??1W3DRadarResetSurface@@QAE@XZ")
-#pragma comment(linker, "/alternatename:?handle@Gen0090DF10@@QAEXXZ=?d_0090df10@@YAXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen0090DF10@@QAEXXZ=?bfmeOneBKF@BfmePartBKF@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?handle@Gen009435A0@@QAEXXZ=??1?$MultiListClass@VDX8TextureCategoryClass@@@@UAE@XZ")
 #pragma comment(linker, "/alternatename:?handle@Gen0095FEF0@@QAEXXZ=?Set_Texture_Tile_Factor@SegLineRendererClass@@QAEXM@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen00960050@@QAEXXZ=?Set_Texture@SegLineRendererClass@@QAEXPAVTextureClass@@@Z")
