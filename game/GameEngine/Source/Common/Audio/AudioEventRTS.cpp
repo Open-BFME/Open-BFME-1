@@ -155,16 +155,10 @@ AudioEventRTS::AudioEventRTS( const AsciiString& eventName, const Coord3D *posit
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?setEventName@AudioEventRTS@@ present-unmatched
-void AudioEventRTS::setEventName( AsciiString name )
-{
-	if ((name != m_eventName) && m_eventInfo != NULL) {
-		// Clear out the audio event info, cause its not valid for the new event.
-		m_eventInfo = NULL;
-	}
-
-	m_eventName = name;
-}
+// Retail's AudioEventRTS::setEventName is the 140-byte body at 0x000B38C0 (ledgered as
+// AudioEventTQ::bfmeSetNameTQ), reached through ILT 0x00025266. The Zero Hour body that
+// stood here is not retail's and the link kept it; bind the name to the ILT.
+#pragma comment(linker, "/alternatename:?setEventName@AudioEventRTS@@QAEXVAsciiString@@@Z=?j_00025266@@YAXXZ")
 
 //-------------------------------------------------------------------------------------------------
 // ?generateFilename@AudioEventRTS@@ present-unmatched
