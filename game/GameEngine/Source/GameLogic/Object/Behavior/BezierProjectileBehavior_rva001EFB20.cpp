@@ -37,7 +37,7 @@ public:
 	void setPosition(const Coord3D *pos);
 	const Coord3D *getPosition() const { return &m_position; }
 	Real getOrientation() const { return m_orientation; }
-	const GeometryInfo &getGeometryInfo() const { return m_geometryInfo; }
+	const GeometryInfo &getGeometryInfoView() const { return m_geometryInfo; }
 
 private:
 	char m_unreconstructed00[0x38];
@@ -90,7 +90,7 @@ void BezierProjectileBehavior::rva001EFB20(Object *victim)
 	delta.z *= 0.1f;
 
 	Real angle = me->getOrientation();
-	const GeometryInfo &geom = me->getGeometryInfo();
+	const GeometryInfo &geom = me->getGeometryInfoView();
 	Int i = 0;
 	do
 	{
@@ -99,7 +99,7 @@ void BezierProjectileBehavior::rva001EFB20(Object *victim)
 		pos.x += delta.x;
 		pos.y += delta.y;
 		pos.z += delta.z;
-	} while (geom.bfmeIntersects(pos, angle, victim->getGeometryInfo(),
+	} while (geom.bfmeIntersects(pos, angle, victim->getGeometryInfoView(),
 			*victim->getPosition(), victim->getOrientation()));
 
 	pos.x -= delta.x;
