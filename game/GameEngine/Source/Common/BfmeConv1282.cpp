@@ -10,7 +10,9 @@ public:
 	#pragma comment(linker, "/alternatename:?bfmeBind1282@BfmeQ1282@@QAEXPAX@Z=?j_000361ce@@YAXXZ")
 };
 
-extern "C" void __stdcall bfmeStep1282(BfmeQ1282 *a, int b, int c);
+// Retail calls the five-byte ILT entry for 0x1b9c50 with this signature.
+void j_00012f5d();
+typedef void (__stdcall *BfmeStep1282Call)(BfmeQ1282 *a, int b, int c);
 
 class BfmeA1282
 {
@@ -36,7 +38,7 @@ public:
 
 void BfmeA1282::bfmeGo1282(BfmeQ1282 *a1, int a2, int a3, int a4)
 {
-	bfmeStep1282(a1, a2, 0);
+	reinterpret_cast<BfmeStep1282Call>(j_00012f5d)(a1, a2, 0);
 	a1->bfmeBind1282(&m_bfme64);
 	bfmeFinish1282(a1, a2, a3, a4);
 }
