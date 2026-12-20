@@ -8,11 +8,12 @@ public:
 	#pragma comment(linker, "/alternatename:?bfmeRunDGH@BfmeSubDGH@@QAEXPAX@Z=?j_00036f7a@@YAXXZ")
 };
 
-BfmeSubDGH *__stdcall bfmeFindDGH(void *a);
+void j_00032786(); // ILT to 0x615cb0
+typedef BfmeSubDGH *(__stdcall *Call)(void *);
 
 void __stdcall bfmeGoDGH(void *a, void *b)
 {
-	BfmeSubDGH *s = bfmeFindDGH(a);
+	BfmeSubDGH *s = reinterpret_cast<Call>(&j_00032786)(a);
 	if (s != 0)
 		s->bfmeRunDGH(b);
 }
