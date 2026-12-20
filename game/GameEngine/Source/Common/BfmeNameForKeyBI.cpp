@@ -14,13 +14,6 @@
 // StringBaseNarrowBI / g_bfmeDefaultBI spellings were invented here and nothing
 // defined them; the local view of the return type stays AsciiStringBI.
 //
-// Still open (both need work outside this file):
-//   ?bfmeLookupBI@@YGPAVBfmeThingBI@@H@Z -- retail 0x00765B70, reached through
-//     the already-matched incremental-link thunk ?j_00005024@@YAXXZ
-//     (0x00005024, game/gen_small/thunks_001.cpp).  No ledger row owns
-//     0x00765B70, so it needs a body.
-//   ?bfmeNameBI@BfmeThingBI@@QAE?AVAsciiStringBI@@XZ -- retail 0x007622C0,
-//     thunk ?j_00012a7b@@YAXXZ (0x00012A7B).  Same: needs a body.
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 // StringBase<char>'s constructors and destructor are private with AsciiString
@@ -48,12 +41,14 @@ public:
 	#pragma comment(linker, "/alternatename:?bfmeNameBI@BfmeThingBI@@QAE?AVAsciiStringBI@@XZ=?j_00012a7b@@YAXXZ")
 };
 
-BfmeThingBI *__stdcall bfmeLookupBI(int key) throw();
+// Retail calls the five-byte ILT entry for 0x765b70 with this signature.
+void j_00005024();
+typedef BfmeThingBI * (__stdcall *BfmeLookupBICall)(int key);
 
 // ?bfmeNameForBI@@YG?AVAsciiStringBI@@H@Z
 AsciiStringBI __stdcall bfmeNameForBI(int key)
 {
-	BfmeThingBI *thing = bfmeLookupBI(key);
+	BfmeThingBI *thing = reinterpret_cast<BfmeLookupBICall>(j_00005024)(key);
 
 	if (thing != 0)
 		return thing->bfmeNameBI();
