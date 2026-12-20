@@ -1785,14 +1785,7 @@ GameWinTooltipFunc GameWindow::winGetTooltipFunc( void )
 
 // GameWindow::winGetDrawFunc =================================================
 //=============================================================================
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIStates.cpp
-// ?winGetDrawFunc@GameWindow@@QAEP6AXPAV1@PAVWinInstanceData@@@ZXZ present-unmatched
-GameWinDrawFunc GameWindow::winGetDrawFunc( void )
-{
-
-	return m_draw;
-
-}  // end winGetDrawFunc
+// Defined in GameWindowWinGetDrawFunc.cpp at retail 0x00661BD0.
 
 // GameWindow::winSetEditData =================================================
 //=============================================================================
