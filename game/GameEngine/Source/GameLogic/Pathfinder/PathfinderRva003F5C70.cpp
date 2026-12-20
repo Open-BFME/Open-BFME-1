@@ -205,7 +205,7 @@ Bool Pathfinder::rva003f5c70(Object *obj, void *arg3, Coord3D *dest)
 	return false;
 }
 
-__declspec(noinline) void Pathfinder::getRadiusAndCenter( const Object *object, Int &radius, Bool &centerInCell )
+inline __declspec(noinline) void Pathfinder::getRadiusAndCenter( const Object *object, Int &radius, Bool &centerInCell )
 {
 	Real diameter;
 	Int maxRadius = 2;

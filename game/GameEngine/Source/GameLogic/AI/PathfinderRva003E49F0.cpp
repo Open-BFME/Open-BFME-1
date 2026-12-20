@@ -179,7 +179,7 @@ inline PathfindCell *Pathfinder::getCell( PathfindLayerEnum layer, Int cellX, In
 	return 0;
 }
 
-__declspec(noinline) void Pathfinder::getRadiusAndCenter( const Object *object, Int &radius, Bool &centerInCell )
+inline __declspec(noinline) void Pathfinder::getRadiusAndCenter( const Object *object, Int &radius, Bool &centerInCell )
 {
 	Real diameter;
 	Int maxRadius = 2;

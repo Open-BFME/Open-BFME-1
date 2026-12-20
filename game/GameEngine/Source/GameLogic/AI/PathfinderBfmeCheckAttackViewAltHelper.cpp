@@ -166,7 +166,7 @@ private:
 
 // The authentic 297-byte radius helper (0x003DEE30) stays visible, as in
 // PathfinderRva003E49F0.cpp; its visibility sets the caller's frame.
-__declspec(noinline) void Pathfinder::getRadiusAndCenter( const Object *object, Int &radius, Bool &centerInCell )
+inline __declspec(noinline) void Pathfinder::getRadiusAndCenter( const Object *object, Int &radius, Bool &centerInCell )
 {
 	Real diameter;
 	Int maxRadius = 2;
