@@ -136,19 +136,7 @@ VertexMaterialClass * MatBufferClass::Peek_Element(int index)
 **
 **
 **************************************************************************************************/
-// byte-exact reconstruction: game/Libraries/Source/WWVegas/WW3D2/TexBufferClassCtorThunk.cpp
-// ??0TexBufferClass@@ present-unmatched
-TexBufferClass::TexBufferClass(const TexBufferClass & that) :
-	ShareBufferClass<TextureClass *>(that)
-{
-	// add a reference for each pointer that was copied...
-	for (int i=0; i<Count; i++) {
-		if (Array[i]) {
-			Array[i]->Add_Ref();
-		}
-	}
-}
-
+// The copy constructor lives in MeshMatDescAssignment.cpp.
 // ??1TexBufferClass@@UAE@XZ present-unmatched
 TexBufferClass::~TexBufferClass(void)
 {
