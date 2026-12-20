@@ -8,11 +8,12 @@ public:
 	#pragma comment(linker, "/alternatename:?bfmeRunDGI@BfmeSubDGI@@QAEXPAX@Z=?j_000223c2@@YAXXZ")
 };
 
-BfmeSubDGI *__stdcall bfmeFindDGI(void *a);
+void j_00032786(); // ILT to 0x615cb0
+typedef BfmeSubDGI *(__stdcall *Call)(void *);
 
 void __stdcall bfmeGoDGI(void *a, void *b)
 {
-	BfmeSubDGI *s = bfmeFindDGI(a);
+	BfmeSubDGI *s = reinterpret_cast<Call>(&j_00032786)(a);
 	if (s != 0)
 		s->bfmeRunDGI(b);
 }
