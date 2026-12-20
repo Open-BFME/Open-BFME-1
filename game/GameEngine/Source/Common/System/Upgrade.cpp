@@ -58,16 +58,10 @@ class UpgradeCenter *TheUpgradeCenter = NULL;
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ??0Upgrade@@QAE@PBVUpgradeTemplate@@@Z present-unmatched
-Upgrade::Upgrade( const UpgradeTemplate *upgradeTemplate )
-{
-
-	m_template = upgradeTemplate;
-	m_status = UPGRADE_STATUS_INVALID;
-	m_next = NULL;
-	m_prev = NULL;
-
-}  // end Upgrade
+// Retail's Upgrade constructor is the 29-byte body at 0x0010A7A0 (shared with the
+// AABTreeLinkClass constructor bytes), reached through ILT 0x00005BB4. The Zero Hour
+// body that stood here is not retail's and the link kept it; bind the name to the ILT.
+#pragma comment(linker, "/alternatename:??0Upgrade@@QAE@PBVUpgradeTemplate@@@Z=?j_00005bb4@@YAXXZ")
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
