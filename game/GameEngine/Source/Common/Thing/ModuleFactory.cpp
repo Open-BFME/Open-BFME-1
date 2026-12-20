@@ -847,9 +847,19 @@ ModuleFactory::~ModuleFactory( void )
 	* to objects or drawables as modules needs to add a template
 	* for that class here */
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/System/module_factory.cpp
-// ?init@ModuleFactory@@UAEXXZ present-unmatched
-void ModuleFactory::init( void )
+// The retail body of ?init@ModuleFactory@@UAEXXZ (0x0012C2E0, 18,040 B) is owned by
+// game/GameEngine/Source/Common/System/module_factory.cpp. This vendored copy is not
+// retail's and only gave the link a second strong definition. It still compiles, under a
+// TU-local stand-in name, because its addModule calls are what emit this file's rowed
+// friend_newModuleInstance / friend_newModuleData / getInterfaceMask COMDATs (dropping the
+// body loses 39 of the 239 byte-verified rows).
+struct BfmeModuleFactoryInitStandIn : public ModuleFactory
+{
+	void initStandIn( void );
+};
+
+// ?initStandIn@BfmeModuleFactoryInitStandIn@@QAEXXZ absent-from-retail
+void BfmeModuleFactoryInitStandIn::initStandIn( void )
 {
 
 	// behavior modules
@@ -1092,7 +1102,7 @@ void ModuleFactory::init( void )
 	addModule( SwayClientUpdate );
 	addModule( BeaconClientUpdate );
 
-}  // end init
+}  // end initStandIn
 
 //-------------------------------------------------------------------------------------------------
 // The interface mask is at ModuleTemplate+0x0C, not the vendored +0x08. Nothing
