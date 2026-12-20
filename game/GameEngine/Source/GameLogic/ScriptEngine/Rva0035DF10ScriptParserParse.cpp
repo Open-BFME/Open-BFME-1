@@ -1,12 +1,10 @@
-// ?d_0035df10@@YAXXZ
-// partial score=1.0 date=2026-11-06
-// ?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z (row ?d_0035df10@@YAXXZ)
-// partial: the caller 0x0035DF10 is probe-EXACT (227/227, relocations masked) but it cannot
-// land until the compiler-private static helper rvaUniqueName0035a2a0 (0x0035A2A0, owner in
-// ECX, name on the stack, caller cleans) also matches; that helper is 0.917 shape here.
-// Handoff: targets/game/reverse/attempt_support/0x0035a2a0-20261106-unique-name-helper.md
+// ?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
+// Probe-EXACT 227B body at 0x0035DF10. The TU also carries the compiler-private
+// static unique-name helper rvaUniqueName0035a2a0 (0x0035A2A0) declared in
+// attempt_support/0x0035a2a0-20261106-unique-name-helper.md; the call site is
+// bound by a symbols.csv alias pin at that retail address.
 #include <vector>
 #include "ascii_string.h"
 
