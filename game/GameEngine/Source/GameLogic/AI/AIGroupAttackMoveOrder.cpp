@@ -62,6 +62,8 @@ class BfmeUpdateObject
 public:
 	BfmeAIUpdateInterface *getAIUpdateInterface();		// ILT 0x00021017
 };
+// Nothing defines the accessor under this spelling; bind it to its pinned ILT.
+#pragma comment(linker, "/alternatename:?getAIUpdateInterface@BfmeUpdateObject@@QAEPAVBfmeAIUpdateInterface@@XZ=?j_00021017@@YAXXZ")
 
 class TAiData
 {
