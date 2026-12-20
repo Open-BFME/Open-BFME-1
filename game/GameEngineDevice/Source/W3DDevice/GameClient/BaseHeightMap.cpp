@@ -2763,20 +2763,7 @@ void BaseHeightMapRenderObjClass::crc( Xfer *xfer )
 	* Version Info:
 	* 1: Initial version */
 // ------------------------------------------------------------------------------------------------
-// ?xfer@BaseHeightMapRenderObjClass@@MAEXPAVXfer@@@Z present-unmatched
-void BaseHeightMapRenderObjClass::xfer( Xfer *xfer )
-{
-
-	// version
-	XferVersion currentVersion = 1;
-	XferVersion version = currentVersion;
-	xfer->xferVersion( &version, currentVersion );
-
-	xfer->xferSnapshot( m_treeBuffer );
-	xfer->xferSnapshot( m_propBuffer );
-
-
-}  // end xfer
+// Defined in BaseHeightMapXfer.cpp (retail 0x006C8FF0).
 
 // ------------------------------------------------------------------------------------------------
 /** Load post process */
