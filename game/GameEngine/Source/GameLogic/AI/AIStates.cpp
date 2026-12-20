@@ -610,8 +610,8 @@ void AIRappelState::onExit( StateExitType status )
 // Retail AIStateMachine::AIStateMachine (0x00185A20) is defined in
 // AIStateMachineConstructor.cpp; the Zero Hour-only duplicate strong definition
 // that lived here kept retail's copy out of the link, so it is removed.
-// ?emitAIStateMachineDependencies@@YAXXZ absent-from-retail
-void emitAIStateMachineDependencies()
+// ?emitAIStateMachineDependencies@@YAXPAVAIBusyState@@@Z absent-from-retail
+void emitAIStateMachineDependencies(AIBusyState *state)
 {
 	StateMachine *machine = NULL;
 	// Retain this TU's matched per-class placement-delete wrappers (and the
@@ -651,7 +651,11 @@ void emitAIStateMachineDependencies()
 	AIFaceState::operator delete(machine, AIFaceState::AIFaceState_GLUE_NOT_IMPLEMENTED);
 	AIPickUpCrateState::operator delete(machine, AIPickUpCrateState::AIPickUpCrateState_GLUE_NOT_IMPLEMENTED);
 	AIRappelState::operator delete(machine, AIRappelState::AIRappelState_GLUE_NOT_IMPLEMENTED);
-	(void)newInstance(AIBusyState)(machine);
+	// Keep these inline state methods and the placement delete without
+	// asking the compiler to emit the constructor owned by AIBusyStateCtorThunk.cpp.
+	state->AIBusyState::onEnter();
+	state->AIBusyState::update();
+	AIBusyState::operator delete(machine, AIBusyState::AIBusyState_GLUE_NOT_IMPLEMENTED);
 }
 
 //----------------------------------------------------------------------------------------------------------
