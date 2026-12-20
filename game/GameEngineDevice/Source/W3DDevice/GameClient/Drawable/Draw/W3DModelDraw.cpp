@@ -3791,27 +3791,7 @@ Bool W3DModelDraw::handleWeaponFireFX(WeaponSlotType wslot, Int specificBarrelTo
 } 
 
 //-------------------------------------------------------------------------------------------------
-// ?setAnimationLoopDuration@W3DModelDraw@@UAEXI@Z present-unmatched
-void W3DModelDraw::setAnimationLoopDuration(UnsignedInt numFrames)
-{
-// this is never defined -- srj
-#ifdef NO_DURATIONS_ON_TRANSITIONS
-	if (m_curState != NULL && m_curState->m_transition != NO_TRANSITION && 
-			m_nextState != NULL && m_nextState->m_transition == NO_TRANSITION)
-	{
-		DEBUG_LOG(("deferring pending duration of %d frames\n",numFrames));
-		m_nextStateAnimLoopDuration = numFrames;
-		return;
-	}
-
-	m_nextStateAnimLoopDuration = NO_NEXT_DURATION;
-	DEBUG_ASSERTCRASH(m_curState != NULL && m_curState->m_transition == NO_TRANSITION, ("Hmm, setAnimationLoopDuration on a transition state is probably not right... see srj"));
-#else
-	m_nextStateAnimLoopDuration = NO_NEXT_DURATION;
-#endif
-	Real desiredDurationInMsec = ceilf(numFrames * MSEC_PER_LOGICFRAME_REAL);
-	setCurAnimDurationInMsec(desiredDurationInMsec);
-}
+// Defined in W3DModelDraw_setAnimationLoopDuration.cpp (retail 0x0075C760).
 
 //-------------------------------------------------------------------------------------------------
 /**
