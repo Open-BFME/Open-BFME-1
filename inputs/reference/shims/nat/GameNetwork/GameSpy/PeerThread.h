@@ -49,6 +49,12 @@ enum SerialAuthResult
 class PeerRequest
 {
 public:
+	// PeerRequestCopies.cpp owns the 0x194-byte request's copy operations
+	// at 0x00647470 and 0x00648C00. Keep the payload union uninitialized.
+	PeerRequest() {}
+	PeerRequest(const PeerRequest &);
+	PeerRequest &operator=(const PeerRequest &);
+
 	enum
 	{
 		PEERREQUEST_LOGIN,				// attempt to login

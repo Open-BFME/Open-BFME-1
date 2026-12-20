@@ -145,6 +145,10 @@ enum
 //-------------------------------------------------------------------------
 
 
+// PeerRequestCopies.cpp supplies the request copy operations. This unit
+// still owns the qmMaps vector copy constructor at 0x00645970.
+template _STL::vector<bool>::vector(const _STL::vector<bool> &);
+
 typedef std::queue<PeerRequest> RequestQueue;
 typedef std::queue<PeerResponse> ResponseQueue;
 class PeerThreadClass;
