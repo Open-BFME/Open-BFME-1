@@ -32,7 +32,9 @@ private:
 	BfmeRecord12DK *m_end;
 };
 
-BfmeRecord12DK *__cdecl bfmeCopyRecords12DK(
+// Retail calls the five-byte ILT entry for 0x1924e0 with this signature.
+void j_00020ce3();
+typedef BfmeRecord12DK * (__cdecl *BfmeCopyRecords12DKCall)(
 	BfmeRecord12DK *first,
 	BfmeRecord12DK *last,
 	BfmeRecord12DK *result,
@@ -44,6 +46,6 @@ BfmeVector12DK::BfmeVector12DK(const BfmeVector12DK &other)
 	BfmeAllocatorDK allocator;
 	BfmeAllocatorDK *allocatorPtr = other.bfmeGetAllocator(&allocator);
 	bfmeInitialize(other.m_finish - other.m_start, allocatorPtr);
-	m_finish = bfmeCopyRecords12DK(
+	m_finish = reinterpret_cast<BfmeCopyRecords12DKCall>(j_00020ce3)(
 		other.m_start, other.m_finish, m_start, &allocator);
 }
