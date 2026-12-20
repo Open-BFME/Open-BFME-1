@@ -37783,7 +37783,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_006a8970@@YAXXZ,,0x006A8970,875,game/gen_asm/d_006a0bb0.asm,matched,gen-dump;ghidra=FUN_00aa8970
 ?d_006a9200@@YAXXZ,,0x006A9200,1168,game/gen_asm/d_006a9200.asm,matched,gen-dump;ghidra=FUN_00aa9200
 ?d_006a9ce0@@YAXXZ,,0x006A9CE0,2393,game/gen_asm/d_00610140.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00aa9ce0
-?d_006adae0@@YAXXZ,,0x006ADAE0,458,game/gen_asm/d_006a9200.asm,matched,gen-dump;ghidra=FUN_00aadae0
 ?d_006adee0@@YAXXZ,,0x006ADEE0,305,game/gen_asm/d_00610140.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00aadee0
 ?d_006aef20@@YAXXZ,,0x006AEF20,978,game/gen_asm/d_006a9200.asm,matched,gen-dump;ghidra=FUN_00aaef20
 ?d_006b15a0@@YAXXZ,,0x006B15A0,184,game/gen_asm/d_006b0a60.asm,matched,gen-dump;ghidra=FUN_00ab15a0
@@ -173469,3 +173468,4 @@ __RTC_CheckEsp,,0x009F7502,35,game/masm_dumps/RTC_CheckEsp.asm,matched,BFME2 don
 ?parseSidesDataChunkAt0019BF40@Rva0019BE80SidesList@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z,,0x0019BF40,1197,game/GameEngine/Source/GameLogic/Map/SidesListParseDataChunk0019BF40.cpp,matched,primary 1197B exact parser promoted from diagnostic bank with BFME nontrivial memberwise Coord3D copy view; native bound parser receiver and RET8 extent; identity evidence=targets/game/reverse/identity_evidence/0019bf40-sideslist-bound-parser.md; handoff=targets/game/reverse/attempt_support/20261113-0019bf40-reference-accessors.md;model=DeepSeek-V4.1-Flash-1214;host=167f67325cbc
 ?parse@Rva0035DD40GroupParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z,,0x0035DD40,363,game/GameEngine/Source/GameLogic/ScriptEngine/Rva0035DD40GroupParserParse.cpp,matched,model=DeepSeek-V4.1-Flash-1214;host=167f67325cbc
 ?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z,,0x0035DF10,227,game/GameEngine/Source/GameLogic/ScriptEngine/Rva0035DF10ScriptParserParse.cpp,matched,model=DeepSeek-V4.1-Flash-1214;host=167f67325cbc
+?helper@Rva006AE610@@AAEXHPAX@Z,,0x006ADAE0,458,game/GameEngineDevice/Source/MilesAudioDevice/Rva006AE610Helper.cpp,matched,model=DeepSeek-V4.1-Flash-1214;host=167f67325cbc

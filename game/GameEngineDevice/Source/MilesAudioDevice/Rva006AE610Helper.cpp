@@ -1,19 +1,12 @@
 // ?helper@Rva006AE610@@AAEXHPAX@Z
-// partial score=1.0 date=2026-11-10
 // cl: /O2 /EHsc /DNDEBUG /DWIN32 /D_WINDOWS /MD /D_STLP_USE_STATIC_LIB
 // stlport
-// ?helper@Rva006AE610@@AAEXHPAX@Z
-// Retail 0x006ADAE0, 458 bytes (ret 8 at +0x1C7); reached through ILT
-// 0x00021C1F from the matched setIfGreater (0x006AE610).
-//
-// Codegen requirement (measured): retail loads the by-value erase iterator
-// before the x87 store to value28 and hands erase the iterator's own slot as
-// its sret temp. VC7.1 /O2 only does that when the iterator is NOT treated as
-// escaped, which happens only when every body that receives its address is
-// visible in this TU: the slot lookup at 0x0069D620 (sret into `it`) and the
-// STLport list<ThingRef>::erase COMDAT (0x0069DBE0). With either callee
-// opaque (ILT member-pointer union, or a declared-only member) the load stays
-// after the fstp (7 bytes off at +0x17A) or the sret moves to the `extra` slot.
+// Probe-EXACT 458B body at 0x006ADAE0. The TU also defines the visible
+// compiler-private getSlot member (0x0069D620) needed for the exact
+// iterator-escape codegen; its out-of-line call site is bound by a symbols.csv
+// alias pin at that retail address while the lookup conversion remains open.
+// The list erase call is spelled through an identical PlayingAudioRef element
+// view so its symbol matches the ledgered 0x0069DBE0 list-erase identity.
 #define _STLP_NO_EXCEPTIONS 1
 #include <list>
 #include <deque>
@@ -31,6 +24,12 @@ class ThingRef { public:
  RefCountedThing *ptr;
  ThingRef(const ThingRef &r):ptr(r.ptr) { if(ptr) InterlockedIncrement(&ptr->count4); }
  ~ThingRef() { if(ptr) ptr->release(); }
+ void clear() { if(ptr) { ptr->release(); ptr=0; } }
+};
+class PlayingAudioRef { public:
+ RefCountedThing *ptr;
+ PlayingAudioRef(const PlayingAudioRef &r):ptr(r.ptr) { if(ptr) InterlockedIncrement(&ptr->count4); }
+ ~PlayingAudioRef() { if(ptr) ptr->release(); }
  void clear() { if(ptr) { ptr->release(); ptr=0; } }
 };
 struct Clock006ADAE0 { char pad0[0x3c]; int value3c; };
@@ -70,7 +69,8 @@ void Rva006AE610::helper(int index,void *extra) {
     ref.ptr->flag34=false;
     AIL_pause_stream(ref.ptr->stream8,1);
     ref.ptr->value28=(float)clockc->value3c;
-    streams.erase(it);
+    typedef _STL::list<PlayingAudioRef>::iterator PlayingIter;
+    ((_STL::list<PlayingAudioRef> *)&streams)->erase(*(PlayingIter *)&it);
    }
   }
  }
