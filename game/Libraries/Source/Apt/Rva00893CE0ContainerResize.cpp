@@ -36,6 +36,8 @@ Rva00892640Item::Rva00892640Item()
 	m_extra = 0;
 }
 
+// As in Rva00895050InlineContainerSwap.cpp, resize inlines this assignment.
+// ??4Rva00892640Item@@QAEAAU0@ABU0@@Z present-unmatched
 Rva00892640Item &Rva00892640Item::operator=(const Rva00892640Item &other)
 {
 	BfmeStringData3AF0 *incoming = other.m_handle;
