@@ -25,8 +25,9 @@ public:
 
 extern NameKeyGenerator *TheNameKeyGenerator;
 
-void bfmeDoERK(BfmeThingERK *first, BfmeModERK *firstMod,
-	BfmeThingERK *second, BfmeModERK *secondMod);
+class Object;
+class CastleBehavior;
+int Rva000CDA90Compare(Object *, CastleBehavior *, Object *, CastleBehavior *);
 
 void bfmeApplyERK(BfmeThingERK *first, BfmeThingERK *second)
 {
@@ -36,5 +37,7 @@ void bfmeApplyERK(BfmeThingERK *first, BfmeThingERK *second)
 	BfmeModERK *firstMod = first->bfmeFindERK(s_bfmeKeyERK);
 	BfmeModERK *secondMod = second->bfmeFindERK(s_bfmeKeyERK);
 
-	bfmeDoERK(first, firstMod, second, secondMod);
+	// The caller discards the comparison result from ILT 0x00043888.
+	Rva000CDA90Compare(reinterpret_cast<Object *>(first), reinterpret_cast<CastleBehavior *>(firstMod),
+		reinterpret_cast<Object *>(second), reinterpret_cast<CastleBehavior *>(secondMod));
 }
