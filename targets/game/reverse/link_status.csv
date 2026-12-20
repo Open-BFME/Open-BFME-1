@@ -65,6 +65,7 @@ game/GameEngine/Source/Common/Audio/DynamicAudioEventInfo.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Audio/GameAudio.cpp,no,4,7,27,0,21,0,0
 game/GameEngine/Source/Common/Audio/GameSounds.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Audio/Gen00087C30AudioRelease.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/Common/Audio/Gen000F9C60Destructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Audio/MiscAudio.cpp,no,0,2,0,0,2,0,0
 game/GameEngine/Source/Common/Audio/MiscAudioDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Audio/QueuedAudioEvent006AD660.cpp,yes,0,0,0,0,0,0,0
@@ -1605,7 +1606,6 @@ game/GameEngine/Source/Common/BfmeConv2063.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv2064.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv2065.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv2068.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/BfmeConv2070.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv2071.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv2072.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv2073.cpp,yes,0,0,0,0,0,0,0
@@ -1754,7 +1754,7 @@ game/GameEngine/Source/Common/BfmeConv476.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv477.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv479.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv480.cpp,no,2,0,0,0,0,0,0
-game/GameEngine/Source/Common/BfmeConv481.cpp,no,1,0,0,0,0,0,0
+game/GameEngine/Source/Common/BfmeConv481.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv482.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv483.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv484.cpp,yes,0,0,0,0,0,0,0
@@ -2045,7 +2045,7 @@ game/GameEngine/Source/Common/BfmeConv789.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv790.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv791.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv792.cpp,no,8,0,0,0,0,0,0
-game/GameEngine/Source/Common/BfmeConv793.cpp,no,2,0,0,0,0,0,0
+game/GameEngine/Source/Common/BfmeConv793.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv794.cpp,no,8,0,1,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv795.cpp,no,2,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv796.cpp,no,3,0,0,0,0,0,0
@@ -2185,7 +2185,6 @@ game/GameEngine/Source/Common/BfmeConv996.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv996Advance.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv996RangeCheck.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv996ReadPacket.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/BfmeConv997.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv998.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv999.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeConv9BD470.cpp,yes,0,0,0,0,0,0,0
@@ -2498,7 +2497,6 @@ game/GameEngine/Source/Common/BfmeResourceMultiplierZC.cpp,no,5,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeResultForwardA.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeRing008A0890.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeRoomForwarder.cpp,no,1,0,1,0,1,0,0
-game/GameEngine/Source/Common/BfmeRouteNode1282.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeRva00298530Update.cpp,no,54,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeRva008C3AF0Unlink.cpp,no,3,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeRva008C4310Release.cpp,no,2,0,0,0,0,0,0
@@ -2564,7 +2562,6 @@ game/GameEngine/Source/Common/BfmeSubAJKInitJK.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeSubB1035Destroy.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeSubBJE_do.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeSubZF_bfmeGoZF.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/BfmeSubmitColors1283.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeT1035Use.cpp,no,1,1,4,0,2,0,0
 game/GameEngine/Source/Common/BfmeTableC7E0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/BfmeTableClearC880.cpp,yes,0,0,0,0,0,0,0
@@ -3006,20 +3003,17 @@ game/GameEngine/Source/Common/GameLODManager_findDynamicLODLevel_Thunk.cpp,yes,0
 game/GameEngine/Source/Common/GameLogic_resetMethodThunk.cpp,no,0,1,0,0,2,0,0
 game/GameEngine/Source/Common/GameMessageListDestructorThunk.cpp,no,1,0,0,0,0,0,0
 game/GameEngine/Source/Common/GameMessage_destructor.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/GameStateMapDefaultVirtuals.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/GatedUnitKillOnSecondaryBase.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/GdipAllocImportThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/GdipCloneImageImportThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Gen00008E68Test.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Gen0000D33CCtor004354F0.cpp,no,3,0,0,0,0,0,0
 game/GameEngine/Source/Common/Gen0002857EHandle.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/Gen0002857EOwnerDestroy.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Gen0002857EOwnerRva00693FB0.cpp,no,0,0,2,0,1,0,0
 game/GameEngine/Source/Common/Gen0002857ERelease.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Gen00038951Refresh.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Gen000871D0StartingSuppliesSetters.cpp,no,0,1,12,0,6,0,0
 game/GameEngine/Source/Common/Gen000D5110Allows.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/Gen000F9C60Destructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Gen00135D10TreeCopy.cpp,no,0,0,3,0,1,0,0
 game/GameEngine/Source/Common/Gen0016C690Seed.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Gen001B6410Seed.cpp,yes,0,0,0,0,0,0,0
@@ -3229,6 +3223,7 @@ game/GameEngine/Source/Common/INI/INIGetNextToken.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/INI/INILargeGroupAudioUnusedKnownKeys.cpp,no,3,0,2,0,0,0,0
 game/GameEngine/Source/Common/INI/INILineBuffer.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/INI/INILivingWorld.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/Common/INI/INILoadBFMERetail.cpp,no,4,1,2,0,2,0,0
 game/GameEngine/Source/Common/INI/INILoadDirectory.cpp,no,1,0,6,0,2,0,0
 game/GameEngine/Source/Common/INI/INIMapCache.cpp,no,0,5,17,0,17,0,0
 game/GameEngine/Source/Common/INI/INIMappedImage.cpp,yes,0,0,0,0,0,0,0
@@ -4400,7 +4395,6 @@ game/GameEngine/Source/Common/Rva000ECBA0Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva000ECC00Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva000ECC10.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva000ECCD0Noop.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/Rva000ED2D0Ctor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva000ED480NoOp.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva000EDC20NoOp.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva000EDC40Destructor.cpp,yes,0,0,0,0,0,0,0
@@ -4659,7 +4653,6 @@ game/GameEngine/Source/Common/Rva00160E00False.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00161060ByteGetter.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00161180Self.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva001611D0Noop.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/Rva00161220Ctor.cpp,no,0,1,0,0,1,0,0
 game/GameEngine/Source/Common/Rva00163C30Has.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva001686F0Ret.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00168850ThingDTKVariantUpdate.cpp,yes,0,0,0,0,0,0,0
@@ -4825,7 +4818,6 @@ game/GameEngine/Source/Common/Rva001B6F20Destructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva001B7030Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva001B70E0Lookup.cpp,no,2,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva001B7480Noop.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/Rva001B74A0Ctor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva001BD3A0ByteGetter.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva001BD530Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva001BD540PairReset.cpp,yes,0,0,0,0,0,0,0
@@ -5414,7 +5406,6 @@ game/GameEngine/Source/Common/Rva002C4200TrueResult.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva002C4230.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva002C4270.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva002C42A0Empty.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/Rva002C44B0Dock.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva002C4530Fetch.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva002C4EA0RepairContained.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva002C56F0Copy.cpp,yes,0,0,0,0,0,0,0
@@ -6212,7 +6203,7 @@ game/GameEngine/Source/Common/Rva003CDB10Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva003CDDB0BitsetOverlap.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva003CEAA0LowerRQ.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva003CEFE0NoOp.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/Rva003D0190Ensure.cpp,no,1,0,0,0,0,0,0
+game/GameEngine/Source/Common/Rva003D0190Ensure.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva003D2B80ElementApply.cpp,no,3,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva003D2E00ExtentUpdate.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva003D3070Noop.cpp,yes,0,0,0,0,0,0,0
@@ -6549,7 +6540,6 @@ game/GameEngine/Source/Common/Rva00465410NoOp.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00465730ConstantGetter.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00465770MovieProperties.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00465B70Empty.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/Rva00465C50Set.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00465CB0Get.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00465D50PointConvert.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00465F00Self.cpp,yes,0,0,0,0,0,0,0
@@ -8179,8 +8169,6 @@ game/GameEngine/Source/Common/Rva007D4FE0TinyBodies.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva007D4FF0Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva007D74B0ConditionalGlobals.cpp,no,2,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva007D75C0Identity.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/Rva007D85C0FilterPreRender.cpp,no,2,0,0,0,0,0,0
-game/GameEngine/Source/Common/Rva007D85C0FilterShutdown.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva007D8750Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva007E3080MovePair.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva007E3110NestedRelease.cpp,yes,0,0,0,0,0,0,0
@@ -8377,10 +8365,8 @@ game/GameEngine/Source/Common/Rva00891E00ReleaseChain.cpp,no,0,0,0,0,1,0,0
 game/GameEngine/Source/Common/Rva00891FA0Diagnostics.cpp,no,2,1,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00892500InlinePointerPredicate.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00892640RefcountCopy.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/Rva00893030ManagerFind.cpp,no,0,0,1,0,0,0,0
 game/GameEngine/Source/Common/Rva00893030RefDispatch.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00893230StatusRelease.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/Rva00893CE0ContainerResize.cpp,no,0,3,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00893E00ContainerDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00894120VectorInsert.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva008947A0OwnerCtor.cpp,no,3,0,0,0,0,0,0
@@ -9876,7 +9862,6 @@ game/GameEngine/Source/Common/SmallGaps/Rva00892D40VectorDeletingDtor.cpp,no,0,0
 game/GameEngine/Source/Common/SmallGaps/Rva00896060Owner.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/SmallGaps/Rva008993E0Bit8Access.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/SmallGaps/Rva008A1050FindNamedSlot.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/SmallGaps/Rva008A12C0Fixups.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/SmallGaps/Rva008A4570NameCompare.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/SmallGaps/Rva008A45D0NameCompare.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/SmallGaps/Rva008AC080NameCompare.cpp,yes,0,0,0,0,0,0,0
@@ -10081,7 +10066,6 @@ game/GameEngine/Source/Common/System/BuildAssistant_moveObjectsForConstruction.c
 game/GameEngine/Source/Common/System/BuildAssistant_reset.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/System/BuildAssistant_sellObject.cpp,no,1,2,1,0,1,0,0
 game/GameEngine/Source/Common/System/BuildAssistant_update.cpp,no,1,1,0,0,1,0,0
-game/GameEngine/Source/Common/System/BuildListInfo_getTemplateName.cpp,no,0,1,0,0,0,0,0
 game/GameEngine/Source/Common/System/CDManager.cpp,no,0,0,3,0,3,0,0
 game/GameEngine/Source/Common/System/CDManagerInterfaceSlotDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/System/CollisionManagerConstructor.cpp,no,6,0,2,0,1,0,0
@@ -10310,6 +10294,7 @@ game/GameEngine/Source/Common/System/SaveGame/GameStateInit.cpp,yes,0,0,0,0,0,0,
 game/GameEngine/Source/Common/System/SaveGame/GameStateIterateSaveFiles.cpp,no,0,1,1,0,3,0,0
 game/GameEngine/Source/Common/System/SaveGame/GameStateLoadGameThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/System/SaveGame/GameStateMap.cpp,no,0,0,5,0,9,0,0
+game/GameEngine/Source/Common/System/SaveGame/GameStateMapDefaultVirtuals.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/System/SaveGame/GameStateMap_clearScratchPadMaps.cpp,no,0,0,0,0,2,0,0
 game/GameEngine/Source/Common/System/SaveGame/GameStateMap_embedInUseMap.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/System/SaveGame/GameStateMap_embedPristineMap.cpp,yes,0,0,0,0,0,0,0
@@ -10337,6 +10322,7 @@ game/GameEngine/Source/Common/System/SaveGame/GetUnicodeTimeBuffer.cpp,yes,0,0,0
 game/GameEngine/Source/Common/System/SaveGame/Rva0010D090SaveInfoXfer.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/System/SaveGame/Rva0010EA60Owner.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/System/SaveGame/Rva0010F100CallbackForward.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/Common/System/SaveGame/Rva0010FE90CallbackLists.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/System/SaveGame/Rva00112F30WakName.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/System/SaveGame/Rva00621170MapPathHelper.cpp,no,0,0,5,0,2,0,0
 game/GameEngine/Source/Common/System/SaveGame/addGameToAvailableList_Thunk.cpp,no,2,0,3,0,2,0,0
@@ -10543,7 +10529,7 @@ game/GameEngine/Source/Common/Thing/UpgradeMuxData_dtor_Thunk.cpp,yes,0,0,0,0,0,
 game/GameEngine/Source/Common/Thing/UpgradeMuxData_getUpgradeActivationMasks.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/ThingRefDequeClear.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/ThingRefDequePopFront.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/ThingRefDequePushBackAux.cpp,no,1,0,0,0,0,0,0
+game/GameEngine/Source/Common/ThingRefDequePushBackAux.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/ThirdCdeclPointerIdentityThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/ThirdShardSevenIdentityWithArgumentThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/ThisReturningForwarders.cpp,yes,0,0,0,0,0,0,0
@@ -10827,6 +10813,7 @@ game/GameEngine/Source/GameClient/AttachedModelFXNugget_doFXObj_Thunk.cpp,yes,0,
 game/GameEngine/Source/GameClient/BFMERopeDrawableInterpolatedPosition.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/BFMERopeDrawableLinearInterpolatedPosition.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/Bfme5EvaSideSoundsCleanup.cpp,no,1,1,18,0,8,0,0
+game/GameEngine/Source/GameClient/BfmeConv997.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/BfmeDrawableEventForwarder.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/BfmeDrawableEventManagerForwardDrawableEvent.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/BfmeObject00C6FF10Data.cpp,yes,0,0,0,0,0,0,0
@@ -11101,8 +11088,6 @@ game/GameEngine/Source/GameClient/GUI/AptScreenShow.cpp,no,0,0,6,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/BFMETransitionGroupDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/BannerMovieFindEntry.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/BannerUI.cpp,no,6,1,4,0,3,0,0
-game/GameEngine/Source/GameClient/GUI/BannerUIRva005841D0.cpp,no,0,1,4,0,2,0,0
-game/GameEngine/Source/GameClient/GUI/BannerUIRva00584330.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/BannerUIUnitCategory.cpp,no,1,0,1,0,1,0,0
 game/GameEngine/Source/GameClient/GUI/BannerUIUpdate.cpp,no,3,0,1,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/BfmeAptGameWindowConstructor.cpp,no,1,1,0,0,0,0,0
@@ -11142,7 +11127,6 @@ game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsCancel.cpp,no,1,0,1,0,
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsConstructor.cpp,no,13,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsDestructor.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsInitGadget.cpp,no,5,0,4,0,5,0,0
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsRefreshNat.cpp,no,0,0,0,0,2,0,0
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsReset.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenQuitMenuConstructor.cpp,no,13,2,1,0,0,0,0
@@ -11233,7 +11217,7 @@ game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarSetLowControlBarConfi
 game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarSetPortraitByObject.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarStructureInventory.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarUnderConstruction.cpp,no,6,0,0,0,1,0,0
-game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarUpdateContextCommand.cpp,no,1,0,0,0,0,0,0
+game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarUpdateContextCommand.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarUpdateSlotExitImageThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarUpdateVirtual.cpp,no,2,1,0,0,4,0,0
 game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar_Rva0049E5A0ToggleMode.cpp,yes,0,0,0,0,0,0,0
@@ -11258,6 +11242,7 @@ game/GameEngine/Source/GameClient/GUI/ControlBar/Rva000FA610GetPortrait.cpp,no,0
 game/GameEngine/Source/GameClient/GUI/ControlBar/Rva000FA830PortraitEntry.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/ControlBar/Rva0049D310Empty.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/ControlBar/Rva004A41D0UpgradeSinkCallback.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameClient/GUI/ControlBar/Rva004B2330.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/ControlBar/Rva004BC8A0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/ControlBar/Rva004BCCE0ProductionClock.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/ControlBar/Rva0058DA50SelectAllHeroes.cpp,no,0,0,1,0,1,0,0
@@ -11328,6 +11313,7 @@ game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/BfmeAptScreenLanLobby_rva
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/BfmeAptScreenOnlineChatInitGadgets.cpp,no,4,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/BfmeAptScreenOnlineChatOnBttnAccept.cpp,no,7,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/BfmeAptScreenOptionsCheckMsg.cpp,no,0,1,1,0,0,0,0
+game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/BfmeAptScreenOptionsInitGadget.cpp,no,5,0,4,0,5,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/BfmeAptScreenOptionsSave.cpp,no,0,1,9,0,5,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/BfmeAptScreenQuitMenuLoadMenu.cpp,no,1,0,0,0,1,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/BfmeAptScreenSaveLoadConstructor.cpp,no,3,4,3,0,1,0,0
@@ -11343,6 +11329,7 @@ game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/BfmeOnlineProfileScreenDe
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/EscapeDispatch00539D40.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/GameSpyAddText.cpp,no,0,0,1,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/Glo00EF4988RemoveFriends.cpp,no,5,3,2,0,3,0,0
+game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/LobbyUtilsGameSortStruct.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/MapTransferProcessProgress.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/MpGameSetupOnInitGadget.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/MpGameSetupRva00527930.cpp,no,0,0,2,0,9,0,0
@@ -11439,6 +11426,7 @@ game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameInfoWindowInit_Thun
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferencesGetEmails.cpp,no,0,0,3,0,3,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferencesLoadThunk.cpp,no,2,1,3,0,5,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferencesWriteThunk.cpp,no,2,0,10,0,5,0,0
+game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_addLogin.cpp,no,0,2,17,0,13,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_ctor_Thunk.cpp,no,0,0,5,0,6,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_getDateForEmail_Thunk.cpp,no,2,1,2,0,1,0,0
 game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_getNicksForEmail_Thunk.cpp,no,1,1,4,0,3,0,0
@@ -11878,6 +11866,8 @@ game/GameEngine/Source/GameClient/GUI/Palantir/AptPalantirShowSpellStore.cpp,yes
 game/GameEngine/Source/GameClient/GUI/Palantir/AptScreenSpellStoreUpdate000062DF.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Palantir/BannerMovieCallback00582A10.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Palantir/BannerUIConstructor.cpp,no,6,0,3,0,1,0,0
+game/GameEngine/Source/GameClient/GUI/Palantir/BannerUIRva005841D0.cpp,no,0,1,4,0,2,0,0
+game/GameEngine/Source/GameClient/GUI/Palantir/BannerUIRva00584330.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Palantir/BfmeConv1824.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Palantir/BfmeConv2043.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Palantir/BfmeObserverDispatchYU.cpp,no,5,0,0,0,0,0,0
@@ -11886,6 +11876,7 @@ game/GameEngine/Source/GameClient/GUI/Palantir/PalantirRankAndButtons00590480.cp
 game/GameEngine/Source/GameClient/GUI/Palantir/Palantir_rva005900C0.cpp,no,0,1,1,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Palantir/Rva00588AD0Selection.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Palantir/Rva00589320LivingWorldStatus.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameClient/GUI/Palantir/Rva00592640OwnerConstructor.cpp,no,5,0,1,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Palantir/Rva00592D60Update.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Palantir/Rva00594AD0CostModifierText.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Palantir/Rva00595160PanelUpdate.cpp,yes,0,0,0,0,0,0,0
@@ -11947,6 +11938,7 @@ game/GameEngine/Source/GameClient/GUI/Rva00463E30AptWindowShow.cpp,no,0,1,4,0,1,
 game/GameEngine/Source/GameClient/GUI/Rva004650F0AptScreenShow.cpp,no,0,0,6,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva00465200PalantirScreen.cpp,no,0,0,7,0,1,0,0
 game/GameEngine/Source/GameClient/GUI/Rva00465430AptGameWindowDestructor.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameClient/GUI/Rva00465C50Set.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva0046A870CreateMainWindow.cpp,no,4,0,4,0,2,0,0
 game/GameEngine/Source/GameClient/GUI/Rva0046C7D0ImageLookup.cpp,no,0,1,3,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva0046F910RankDisplay.cpp,yes,0,0,0,0,0,0,0
@@ -11980,7 +11972,6 @@ game/GameEngine/Source/GameClient/GUI/Rva00493F30UpdateState.cpp,yes,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva00493FF0TransitionHandler.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva00494410Ratio.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva004B2260.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/GUI/Rva004B2330.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva004B24F0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva004B25D0.cpp,no,7,0,1,0,0,0,0
 game/GameEngine/Source/GameClient/GUI/Rva004C7820Close.cpp,yes,0,0,0,0,0,0,0
@@ -12488,7 +12479,6 @@ game/GameEngine/Source/GameClient/Rva0058DBC0OwnerDestructor.cpp,yes,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/Rva0058DBC0OwnerUpdate.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/Rva0058E220Finish.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/Rva00591C40GameClientMemberDestructor.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/Rva00592640OwnerConstructor.cpp,no,5,0,1,0,0,0,0
 game/GameEngine/Source/GameClient/Rva00592640OwnerDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/Rva00592E10Copy.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/Rva00593E60HelpBoxRecordUpdate.cpp,yes,0,0,0,0,0,0,0
@@ -12509,6 +12499,7 @@ game/GameEngine/Source/GameClient/Rva0060BBD0PositionForward.cpp,yes,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/Rva0060D7A0NoOp.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/Rva0060FFC0OptionalReset.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/Rva0060FFC0UiReset.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameClient/Rva0061A0F0Dispatch.cpp,no,2,0,1,0,0,0,0
 game/GameEngine/Source/GameClient/Rva00628330Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/Rva0063AD70NoOp.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/Rva00691740NoOp.cpp,yes,0,0,0,0,0,0,0
@@ -12601,7 +12592,7 @@ game/GameEngine/Source/GameClient/System/FXParticleSystem/BoxEmissionVolumeConcr
 game/GameEngine/Source/GameClient/System/FXParticleSystem/BoxEmissionVolumeConcreteModuleTemplateCloneThunk.cpp,no,4,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/BoxEmissionVolumeConcreteModuleTemplateScalarDeletingDestructor.cpp,no,1,1,1,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/BoxEmissionVolumeConcreteModuleTemplateVectorDeletingDestructor.cpp,no,1,1,2,0,0,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/BoxEmissionVolumeModuleCtor.cpp,no,5,2,1,0,3,0,0
+game/GameEngine/Source/GameClient/System/FXParticleSystem/BoxEmissionVolumeModuleCtor.cpp,no,5,2,3,0,1,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/BoxEmissionVolumeModuleTemplateVectorDeletingDestructor.cpp,no,0,0,0,0,1,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/ButterflyDrawConcreteModuleClassGetInstance.cpp,no,3,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/ButterflyDrawConcreteModuleTemplateCloneThunk.cpp,yes,0,0,0,0,0,0,0
@@ -12609,7 +12600,7 @@ game/GameEngine/Source/GameClient/System/FXParticleSystem/ButterflyDrawConcreteM
 game/GameEngine/Source/GameClient/System/FXParticleSystem/ButterflyDrawConcreteModuleTemplateVectorDeletingDestructor.cpp,no,1,1,2,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/ButterflyDrawModuleInfoVectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/ButterflyDrawModuleScalarDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/ButterflyDrawModuleTemplateVectorDeletingDestructor.cpp,no,0,0,1,0,1,0,1
+game/GameEngine/Source/GameClient/System/FXParticleSystem/ButterflyDrawModuleTemplateVectorDeletingDestructor.cpp,no,0,0,1,0,0,0,1
 game/GameEngine/Source/GameClient/System/FXParticleSystem/CategoryModuleTemplate00DestructorThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/CategoryModuleTemplate00VectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/CategoryModuleTemplate01DestructorThunk.cpp,yes,0,0,0,0,0,0,0
@@ -12671,7 +12662,7 @@ game/GameEngine/Source/GameClient/System/FXParticleSystem/CylinderEmissionVolume
 game/GameEngine/Source/GameClient/System/FXParticleSystem/CylinderEmissionVolumeConcreteModuleTemplateScalarDeletingDestructor.cpp,no,1,1,1,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/CylinderEmissionVolumeConcreteModuleTemplateVectorDeletingDestructor.cpp,no,1,1,2,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/CylinderEmissionVolumeInfoVectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/CylinderEmissionVolumeModuleCtor.cpp,no,5,2,1,0,3,0,0
+game/GameEngine/Source/GameClient/System/FXParticleSystem/CylinderEmissionVolumeModuleCtor.cpp,no,5,2,3,0,1,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/CylinderEmissionVolumeModuleSample.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/CylinderEmissionVolumeModuleTemplateVectorDeletingDestructor.cpp,no,0,0,0,0,1,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/CylindricalEmissionVelocityConcreteModuleClassGetInstance.cpp,yes,0,0,0,0,0,0,0
@@ -12684,7 +12675,6 @@ game/GameEngine/Source/GameClient/System/FXParticleSystem/CylindricalEmissionVel
 game/GameEngine/Source/GameClient/System/FXParticleSystem/CylindricalEmissionVelocityModuleTemplateDestructorThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/CylindricalEmissionVelocityModuleTemplateVectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/DefaultAlphaModuleInfoCtorThunk.cpp,no,2,0,1,0,0,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/DefaultDrawModuleDraw_005F31A0.cpp,no,11,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/DefaultDrawModuleInfoDeletingDestructor.cpp,no,0,0,1,0,1,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/DefaultDrawModuleInfoVectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/DefaultModule0ScalarDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
@@ -12814,7 +12804,7 @@ game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningDrawConcreteM
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningDrawGetInstanceIltThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningDrawModuleCtor005F4E90.cpp,no,1,0,1,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningDrawModuleDraw005F43B0.cpp,no,10,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningDrawModuleInfoCtorThunk.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningDrawModuleInfoCtorThunk.cpp,no,0,0,1,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningDrawModuleInfoVectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningDrawModuleScalarDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningDrawModuleTemplateCtorThunk.cpp,no,0,0,0,0,4,0,0
@@ -12824,19 +12814,19 @@ game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionConcr
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionConcreteModuleTemplateCopyCtorThunk.cpp,no,3,0,1,0,1,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionConcreteModuleTemplateScalarDeletingDestructor.cpp,no,1,1,2,0,1,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionGetInstanceIltThunk.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionInfoCtor.cpp,no,0,1,2,0,3,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionInfoVectorDeletingDestructor.cpp,no,0,1,1,0,2,0,0
+game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionInfoCtor.cpp,no,0,1,1,0,1,0,0
+game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionInfoVectorDeletingDestructor.cpp,no,0,1,1,0,1,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionModuleCtor.cpp,no,5,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionModuleGetVelocity.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionModuleTemplateCopyCtorThunk.cpp,no,3,0,1,0,1,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionModuleTemplateCtorThunk.cpp,no,0,0,0,0,4,0,0
+game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionModuleTemplateCopyCtorThunk.cpp,no,3,0,2,0,0,0,0
+game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionModuleTemplateCtorThunk.cpp,no,0,0,1,0,3,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionModuleTemplateDestructorThunk.cpp,no,0,1,0,0,1,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LineEmissionVolumeConcreteModuleClassGetInstance.cpp,no,3,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LineEmissionVolumeConcreteModuleTemplateCloneThunk.cpp,no,4,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LineEmissionVolumeConcreteModuleTemplateScalarDeletingDestructor.cpp,no,1,1,1,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LineEmissionVolumeConcreteModuleTemplateVectorDeletingDestructor.cpp,no,1,1,2,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LineEmissionVolumeInfoVectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/LineEmissionVolumeModuleCtor.cpp,no,6,2,0,0,3,0,0
+game/GameEngine/Source/GameClient/System/FXParticleSystem/LineEmissionVolumeModuleCtor.cpp,no,6,2,2,0,1,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/LineEmissionVolumeModuleGetPosition.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/ModuleInfoVectorDeletingDtors.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/OrthoEmissionVelocityConcreteModuleClassGetInstance.cpp,no,3,0,0,0,0,0,0
@@ -12877,7 +12867,7 @@ game/GameEngine/Source/GameClient/System/FXParticleSystem/PointEmissionVolumeCon
 game/GameEngine/Source/GameClient/System/FXParticleSystem/PointEmissionVolumeConcreteModuleTemplateScalarDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/PointEmissionVolumeConcreteModuleTemplateVectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/PointEmissionVolumeGetInstanceIltThunk.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/PointEmissionVolumeModuleCtor.cpp,no,5,1,0,0,1,0,0
+game/GameEngine/Source/GameClient/System/FXParticleSystem/PointEmissionVolumeModuleCtor.cpp,no,5,1,1,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/PointEmissionVolumeModuleTemplateDestructorThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/PointEmissionVolumeModuleTemplateVectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/PointEmissionVolumeVelocity.cpp,yes,0,0,0,0,0,0,0
@@ -12888,7 +12878,7 @@ game/GameEngine/Source/GameClient/System/FXParticleSystem/QuadDrawConcreteModule
 game/GameEngine/Source/GameClient/System/FXParticleSystem/QuadDrawGetInstanceIltThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/QuadDrawModuleInfoVectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/QuadDrawModuleScalarDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/QuadDrawModuleTemplateVectorDeletingDestructor.cpp,no,0,0,1,0,1,0,1
+game/GameEngine/Source/GameClient/System/FXParticleSystem/QuadDrawModuleTemplateVectorDeletingDestructor.cpp,no,0,0,1,0,0,0,1
 game/GameEngine/Source/GameClient/System/FXParticleSystem/RenderObjectDrawConcreteModuleClassGetInstance.cpp,no,3,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/RenderObjectDrawConcreteModuleTemplateScalarDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/RenderObjectDrawConcreteModuleTemplateVectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
@@ -12949,7 +12939,7 @@ game/GameEngine/Source/GameClient/System/FXParticleSystem/SphereEmissionVolumeCo
 game/GameEngine/Source/GameClient/System/FXParticleSystem/SphereEmissionVolumeConcreteModuleTemplateVectorDeletingDestructor.cpp,no,1,1,2,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/SphereEmissionVolumeGetInstanceIltThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/SphereEmissionVolumeInfoVectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/SphereEmissionVolumeModuleCtor.cpp,no,6,2,1,0,3,0,0
+game/GameEngine/Source/GameClient/System/FXParticleSystem/SphereEmissionVolumeModuleCtor.cpp,no,6,2,3,0,1,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/SphereEmissionVolumeModuleGetPosition.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/SphereEmissionVolumeModuleGetVelocity.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/SphereEmissionVolumeModuleTemplateDestructorThunk.cpp,yes,0,0,0,0,0,0,0
@@ -12998,12 +12988,13 @@ game/GameEngine/Source/GameClient/System/FXParticleSystem/WindModuleConstructor.
 game/GameEngine/Source/GameClient/System/FXParticleSystem/WindModuleInfoCtorThunk.cpp,no,3,0,1,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/WindModuleInfoVectorDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/WindModuleTemplateWriteINI.cpp,no,3,0,0,0,1,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,no,2,12,41,0,36,0,0
-game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,no,261,42,76,0,79,0,2
+game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,no,2,12,31,0,25,0,0
+game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,no,261,42,62,0,64,0,2
 game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_category_accessors.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_module_names.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_tail_assignment.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_virtual_destructors.cpp,no,0,0,0,0,3,0,0
+game/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsdefaultdrawmodule.cpp,no,11,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterboxvolumemodule.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/fxpswindmodule.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/System/FXParticleSystem/xferRandomVariable.cpp,yes,0,0,0,0,0,0,0
@@ -13139,7 +13130,6 @@ game/GameEngine/Source/GameClient/ViewShakeFXNugget_doFXPos_Thunk.cpp,yes,0,0,0,
 game/GameEngine/Source/GameClient/ViewTinyMethodsBfme.cpp,no,0,2,0,0,1,0,0
 game/GameEngine/Source/GameClient/ViewXferBfme.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/W3DDisplayStringManagerUnlink.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameClient/W3DInGameUISubtitleTail0043B4F0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/W3DViewGetAngleBfme.cpp,no,0,1,0,0,1,0,0
 game/GameEngine/Source/GameClient/W3DViewGetPitchBfme.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameClient/W3DViewIsMouseLockedBfme.cpp,yes,0,0,0,0,0,0,0
@@ -13169,7 +13159,7 @@ game/GameEngine/Source/GameLogic/AI/AIAttackFollowWaypointPathStateCtorThunk.cpp
 game/GameEngine/Source/GameLogic/AI/AIAttackFollowWaypointPathState_update_Bfme.cpp,no,2,1,0,0,3,0,0
 game/GameEngine/Source/GameLogic/AI/AIAttackMeleeApproachStateDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AIAttackMeleeApproachStateDestructor.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/AI/AIAttackMeleeApproachState_computePath.cpp,no,1,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/AI/AIAttackMeleeApproachState_computePath.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AIAttackMeleeApproachState_onEnter.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AIAttackMeleeEngageStateCtor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AIAttackMeleeEngageState_computePath.cpp,yes,0,0,0,0,0,0,0
@@ -13383,7 +13373,7 @@ game/GameEngine/Source/GameLogic/AI/AIMoveToStateSADeletingDestructor.cpp,yes,0,
 game/GameEngine/Source/GameLogic/AI/AIMoveToStateSADestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AIMoveToStateSA_computePath_rva00173680.cpp,no,1,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AIMoveToStateSA_onEnter_rva001737C0.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/AI/AIMoveToState_onEnter_Thunk.cpp,no,1,1,1,0,0,0,0
+game/GameEngine/Source/GameLogic/AI/AIMoveToState_onEnter_Thunk.cpp,no,1,2,1,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AIMoveToState_update_Bfme.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AIMovementStateDeletingDestructors.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AINewOverride.cpp,no,3,2,2,0,2,0,0
@@ -13453,7 +13443,7 @@ game/GameEngine/Source/GameLogic/AI/AIStateMachine_xfer.cpp,no,5,1,5,0,3,0,0
 game/GameEngine/Source/GameLogic/AI/AIStateOnEnterBodies.cpp,no,0,4,0,0,4,0,0
 game/GameEngine/Source/GameLogic/AI/AIStateTargetDispatch_attackOptimizedTarget.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AIStateTargetDispatch_attackOrdinaryTarget.cpp,no,1,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/AI/AIStates.cpp,no,6,27,53,0,56,0,0
+game/GameEngine/Source/GameLogic/AI/AIStates.cpp,no,6,28,53,0,56,0,0
 game/GameEngine/Source/GameLogic/AI/AITNGuard.cpp,no,0,2,5,0,10,0,0
 game/GameEngine/Source/GameLogic/AI/AITNGuardAttackAggressorStateDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/AITNGuardAttackAggressorStateDestructor.cpp,yes,0,0,0,0,0,0,0
@@ -13511,6 +13501,7 @@ game/GameEngine/Source/GameLogic/AI/BannerCarrierParseExpLevelDraw.cpp,no,0,0,2,
 game/GameEngine/Source/GameLogic/AI/BfmeAttackQueryCandidateE2B0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/BfmeAudioPairStateDestructor.cpp,no,1,0,1,0,1,0,0
 game/GameEngine/Source/GameLogic/AI/BfmeConv1892.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/AI/BfmeConv2070.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/BfmeFacingDotProduct.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/BfmeHostEZ_bfmeConsiderEZ.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/BfmeLinkedConditionScan.cpp,yes,0,0,0,0,0,0,0
@@ -13525,7 +13516,6 @@ game/GameEngine/Source/GameLogic/AI/ContinueStateCtorThunk.cpp,no,0,1,0,0,1,0,0
 game/GameEngine/Source/GameLogic/AI/DozerActionMoveToActionPosStateDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/DozerActionPickActionPosStateDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/DozerActionStateDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/AI/DozerPrimaryIdleStateDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/ExamineCellsStructCellCallback.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/FailureContinueStateDeletingDestructors.cpp,no,0,0,2,0,1,0,0
 game/GameEngine/Source/GameLogic/AI/FailureStateCtorThunk.cpp,yes,0,0,0,0,0,0,0
@@ -13662,6 +13652,7 @@ game/GameEngine/Source/GameLogic/AI/PathfinderRva003DF250.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/PathfinderRva003E4190.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/PathfinderRva003E49F0.cpp,no,1,1,1,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/PathfinderRva003E5E40.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/AI/PathfinderRva003EDF90.cpp,no,1,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/PathfinderRva003F1690.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/PathfinderSetArea.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/PathfinderSetDebugPath.cpp,yes,0,0,0,0,0,0,0
@@ -13701,6 +13692,7 @@ game/GameEngine/Source/GameLogic/AI/Rva00160700AddNode.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/Rva00160740RemoveNode.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/Rva001608D0AddNode.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/Rva00160910RemoveNode.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/AI/Rva00161220Ctor.cpp,no,0,1,0,0,1,0,0
 game/GameEngine/Source/GameLogic/AI/Rva001676A0Repair.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/Rva00168AE0TeamBuildCheck.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/AI/Rva001695B0AdjustBuildList.cpp,yes,0,0,0,0,0,0,0
@@ -13905,7 +13897,6 @@ game/GameEngine/Source/GameLogic/LivingWorld/DelayedWorldTextEventModule.cpp,yes
 game/GameEngine/Source/GameLogic/LivingWorld/DelayedWorldTextEventModuleDeletingDestructor.cpp,no,0,0,2,0,1,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/DistanceUpdate003C5990.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/Gen00362760ElemHandle.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/LivingWorld/Gen003BFB20OwnerProbe.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/INILivingWorldAnimObject.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/INILivingWorldCampaign.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/INILivingWorldPlayerArmy.cpp,no,2,0,10,0,9,0,0
@@ -13919,7 +13910,6 @@ game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldCampaignManagerDestructo
 game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldLogic.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldLogicConstructor.cpp,no,6,0,5,0,1,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldLogicDestructor.cpp,no,12,0,2,0,0,0,0
-game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldLogicDoXfer.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldLogicReset.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldLogicRva003C3760.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldLogicRva003C3850.cpp,no,2,0,2,0,2,0,0
@@ -13989,6 +13979,7 @@ game/GameEngine/Source/GameLogic/LivingWorld/ParseMergeArmyBlock.cpp,yes,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/ParseMoveCameraBlock.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/ParseRegionReinforcementBlock.cpp,no,3,0,3,0,2,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/ParseWorldTextBlock.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/LivingWorld/RegionTransfer003C9EF0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/Rva0020C9C0ForceAttack.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/Rva0020CA90Attack.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/Rva00361250IndicatorColor.cpp,yes,0,0,0,0,0,0,0
@@ -14019,7 +14010,6 @@ game/GameEngine/Source/GameLogic/LivingWorld/Rva00616BC0LinkXB.cpp,no,3,0,3,0,1,
 game/GameEngine/Source/GameLogic/LivingWorld/Rva00618980.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/Rva00618A00.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/Rva00618A90Update.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/LivingWorld/Rva0061A0F0Dispatch.cpp,no,2,0,1,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/Rva0061DA30BaseConstructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/Rva0061DA30BaseDestructor.cpp,no,2,0,1,0,1,0,0
 game/GameEngine/Source/GameLogic/LivingWorld/SpawnBehaviorSpawnData.cpp,no,3,0,0,0,0,0,0
@@ -14043,6 +14033,7 @@ game/GameEngine/Source/GameLogic/Map/Bridge_createTower_Thunk.cpp,yes,0,0,0,0,0,
 game/GameEngine/Source/GameLogic/Map/Bridge_ctor.cpp,no,1,0,1,0,1,0,0
 game/GameEngine/Source/GameLogic/Map/Bridge_isCellOnSide_Thunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/BuildListInfoDestructors.cpp,no,0,1,1,0,1,0,0
+game/GameEngine/Source/GameLogic/Map/BuildListInfo_getTemplateName.cpp,no,0,1,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/BuildListsWriter00198A10.cpp,no,0,0,0,0,2,0,0
 game/GameEngine/Source/GameLogic/Map/CachedSidesLoader0019EC80.cpp,no,6,0,3,0,3,0,0
 game/GameEngine/Source/GameLogic/Map/FindPosition001AEA80.cpp,no,0,0,1,0,3,0,0
@@ -14102,6 +14093,7 @@ game/GameEngine/Source/GameLogic/Map/SidesListDeletingDestructor.cpp,yes,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListDestructorThunk.cpp,no,2,1,1,0,1,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListFindSideInfo.cpp,no,3,0,1,0,1,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListFindSkirmishSideInfo.cpp,no,3,0,1,0,1,0,0
+game/GameEngine/Source/GameLogic/Map/SidesListParseDataChunk0019BF40.cpp,no,3,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListReset.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListSlotDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListValidateAllyEnemyList.cpp,no,1,1,6,0,4,0,0
@@ -14109,6 +14101,7 @@ game/GameEngine/Source/GameLogic/Map/SidesListValidateSides.cpp,no,3,0,2,0,1,0,0
 game/GameEngine/Source/GameLogic/Map/SidesListWriteTeams.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesList_isPlayerDefaultTeam_Thunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/SidesList_rva0019BE80.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/Map/TeamsInfoRecCopyConstructor.cpp,no,0,0,5,0,2,0,0
 game/GameEngine/Source/GameLogic/Map/TeamsInfoRec_clear.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Map/TerrainArea001ACCC0.cpp,no,0,0,2,0,3,0,0
 game/GameEngine/Source/GameLogic/Map/TerrainLogic.cpp,no,7,8,13,0,12,0,0
@@ -14308,6 +14301,7 @@ game/GameEngine/Source/GameLogic/Object/Behavior/DualWeaponBehaviorModuleDataCon
 game/GameEngine/Source/GameLogic/Object/Behavior/DualWeaponBehaviorModuleDataDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/DualWeaponBehaviorModuleDataDestructor.cpp,no,0,0,2,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/DumbProjectileBehavior.cpp,no,3,1,9,0,8,0,0
+game/GameEngine/Source/GameLogic/Object/Behavior/DynamicPortalBehaviour.cpp,no,0,0,1,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/DynamicPortalBehaviourRva001F8AB0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/DynamicPortalBehaviourRva001F8E20.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/DynamicPortalBehaviourRva001F96E0.cpp,no,1,0,0,0,3,0,0
@@ -14419,7 +14413,6 @@ game/GameEngine/Source/GameLogic/Object/Behavior/PassiveAreaEffectBehavior_rva00
 game/GameEngine/Source/GameLogic/Object/Behavior/PassiveAreaEffectBehavior_update.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/PassiveAreaEffectCollect00202490.cpp,no,0,0,1,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/PhysicsBehaviorModuleDataDeletingDestructor.cpp,no,0,0,0,0,1,0,0
-game/GameEngine/Source/GameLogic/Object/Behavior/PhysicsBehaviorModuleDataDestructor.cpp,no,0,1,2,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/PoisonedBehavior.cpp,no,3,1,7,0,5,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/PoisonedBehaviorCtorModuleFactory.cpp,no,7,0,1,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/PoisonedBehaviorDeletingDestructor.cpp,no,0,0,1,0,1,0,0
@@ -14466,7 +14459,6 @@ game/GameEngine/Source/GameLogic/Object/Behavior/Rva00126080ModuleData.cpp,no,2,
 game/GameEngine/Source/GameLogic/Object/Behavior/Rva00128780GateBehaviorResolver.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/Rva0012B580ModuleData.cpp,no,2,1,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/Rva0012B650ModuleDataFactory.cpp,no,2,1,0,0,0,0,0
-game/GameEngine/Source/GameLogic/Object/Behavior/Rva001FAB70ParseWayPoint.cpp,no,1,0,2,0,2,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/Rva001FAE30StatusToggle.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/Rva001FD120.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Behavior/Rva00200DF0OnDie.cpp,yes,0,0,0,0,0,0,0
@@ -14816,6 +14808,7 @@ game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva002435F0Formatio
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva00243D50NearbyEntries.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva00245010RecordBuild.cpp,no,0,0,2,0,4,0,1
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva002458B0FormationPosition.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva00249F50.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/WeaponStorePostProcessLoadThunk.cpp,no,0,1,0,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContainAddMemberSyncXP_rva00245b20.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContainAnyMemberHeldByAI.cpp,yes,0,0,0,0,0,0,0
@@ -14961,7 +14954,6 @@ game/GameEngine/Source/GameLogic/Object/Contain/Rva002494D0FindClosest.cpp,no,0,
 game/GameEngine/Source/GameLogic/Object/Contain/Rva00249C80Accessor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/Rva00249D70GetStatus.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/Rva00249E10ClearList.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/Object/Contain/Rva00249F50.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/Rva0024ABA0Transfer.cpp,no,0,0,0,0,2,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/Rva0024B7C0Forward.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Contain/Rva0024BE00FindClosest.cpp,no,0,0,2,0,0,0,0
@@ -15281,6 +15273,7 @@ game/GameEngine/Source/GameLogic/Object/ObjectCreation001DA4B0.cpp,no,1,0,2,0,1,
 game/GameEngine/Source/GameLogic/Object/ObjectCreationList.cpp,no,4,14,50,0,46,0,0
 game/GameEngine/Source/GameLogic/Object/ObjectCreationListMapOperator.cpp,no,0,0,6,0,3,0,0
 game/GameEngine/Source/GameLogic/Object/ObjectCreationListStoreCtor.cpp,no,0,2,9,0,7,0,0
+game/GameEngine/Source/GameLogic/Object/ObjectCreationListStoreDefaultVirtuals.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/ObjectCreationListStoreDeletingDestructor.cpp,no,0,0,0,0,2,0,0
 game/GameEngine/Source/GameLogic/Object/ObjectCreationListStoreDestructorThunk.cpp,no,1,1,2,0,2,0,0
 game/GameEngine/Source/GameLogic/Object/ObjectCreationListStoreSlotDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
@@ -15435,7 +15428,6 @@ game/GameEngine/Source/GameLogic/Object/ProjectileNuggetDispatch.cpp,yes,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Rva0001636FWeaponTemplateSetThunk.cpp,no,0,0,0,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Rva000B94B0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Rva000D5980.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/Object/Rva0010FE90CallbackLists.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Rva00110790CallbackForward.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Rva0014C850ListStoreDtorThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Rva0015FC60ClearCondition.cpp,yes,0,0,0,0,0,0,0
@@ -15446,6 +15438,7 @@ game/GameEngine/Source/GameLogic/Object/Rva0018E210TurretAngleConditions.cpp,yes
 game/GameEngine/Source/GameLogic/Object/Rva001B0820HashMapDtorThunk.cpp,no,4,0,1,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Rva001B0BC0HashMapCtorThunk.cpp,no,5,0,1,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Rva001B4A50.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/Object/Rva001B74A0Ctor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Rva001B7CD0ConditionMove.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Rva001BD400.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Rva001BE7A0ObjectStatus.cpp,yes,0,0,0,0,0,0,0
@@ -15794,6 +15787,7 @@ game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerActionStateCtorThun
 game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerActionStateLifecycle.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerActionStateMachine_ctor_Thunk.cpp,no,2,1,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerPrimaryIdleStateCtorThunk.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerPrimaryIdleStateDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerPrimaryIdleState_update.cpp,no,0,0,5,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerPrimaryStateMachine.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerPrimaryStateMachinePlacementDeletes.cpp,yes,0,0,0,0,0,0,0
@@ -15882,6 +15876,7 @@ game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/Rva002C12E0GiantBirdLoco
 game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/Rva002C1480PassengerRelease.cpp,no,1,0,0,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/Rva002C3E00SamplePosition.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/Rva002C3FE0HeightClearance.cpp,no,0,0,2,0,2,0,0
+game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/Rva002C44B0Dock.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/Rva002C45E0Dispatch.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/Rva002C48A0HordeMemberStatus.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/Rva002C4CC0.cpp,yes,0,0,0,0,0,0,0
@@ -16435,6 +16430,7 @@ game/GameEngine/Source/GameLogic/Object/Update/PhysicsBehaviorConstructor.cpp,no
 game/GameEngine/Source/GameLogic/Object/Update/PhysicsBehaviorDestructors.cpp,no,3,0,4,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Update/PhysicsBehaviorFriendNewModuleInstanceThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Update/PhysicsBehaviorModuleDataCtorThunk.cpp,no,0,0,0,0,1,0,0
+game/GameEngine/Source/GameLogic/Object/Update/PhysicsBehaviorModuleDataDestructor.cpp,no,0,1,2,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Update/PhysicsBehaviorRva0029A150.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Update/PhysicsBehaviorRva0029A6A0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Update/PhysicsBehaviorRva0029A7D0.cpp,yes,0,0,0,0,0,0,0
@@ -16873,6 +16869,7 @@ game/GameEngine/Source/GameLogic/Object/Upgrade/GarrisonUpgradeCtor.cpp,no,4,0,0
 game/GameEngine/Source/GameLogic/Object/Upgrade/GarrisonUpgradeModuleDataCtor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Upgrade/GarrisonUpgradeRemoveUpgrade.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Upgrade/GarrisonUpgradeUpgradeImplementation.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/Object/Upgrade/GeometryUpgrade.cpp,no,1,0,2,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Upgrade/GeometryUpgradeConstructor.cpp,no,5,0,2,0,3,0,0
 game/GameEngine/Source/GameLogic/Object/Upgrade/GeometryUpgradeDestructor.cpp,no,0,0,4,0,3,0,0
 game/GameEngine/Source/GameLogic/Object/Upgrade/GeometryUpgradeFactories.cpp,no,1,0,0,0,1,0,0
@@ -16922,7 +16919,6 @@ game/GameEngine/Source/GameLogic/Object/Upgrade/RadarUpgradeDestructor.cpp,no,0,
 game/GameEngine/Source/GameLogic/Object/Upgrade/RadarUpgradeFriendNewModuleDataThunk.cpp,no,3,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Upgrade/RadarUpgradeImplementationBodyThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Upgrade/RadarUpgradeOnCapture.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameLogic/Object/Upgrade/Rva002D5980.cpp,no,1,0,2,0,1,0,0
 game/GameEngine/Source/GameLogic/Object/Upgrade/Rva002D8D90.cpp,no,2,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Upgrade/Rva002D9610.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Upgrade/Rva002D9F90ClearCondition.cpp,yes,0,0,0,0,0,0,0
@@ -17075,7 +17071,6 @@ game/GameEngine/Source/GameLogic/Object/Weapon_rva001F01D0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/Weapon_setClipPercentFull.cpp,no,1,0,1,0,2,0,0
 game/GameEngine/Source/GameLogic/Object/WtTail_CopyAssign.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Object/module_pool_glue_bulk.cpp,no,5,0,11,0,21,0,0
-game/GameEngine/Source/GameLogic/ObjectCreationListStoreDefaultVirtuals.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/PartitionFilterLink.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Pathfinder/AIPathfind_classifyCells.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/Pathfinder/BfmeAttackQueryCanAttackTarget.cpp,yes,0,0,0,0,0,0,0
@@ -17284,6 +17279,8 @@ game/GameEngine/Source/GameLogic/ScriptEngine/Rva0035A220LookupReleased.cpp,yes,
 game/GameEngine/Source/GameLogic/ScriptEngine/Rva0035D2B0NodeCtor.cpp,no,3,1,2,0,2,0,0
 game/GameEngine/Source/GameLogic/ScriptEngine/Rva0035D800Lookup.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/ScriptEngine/Rva0035D880Lookup.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/ScriptEngine/Rva0035DD40GroupParserParse.cpp,no,2,0,4,0,1,0,0
+game/GameEngine/Source/GameLogic/ScriptEngine/Rva0035DF10ScriptParserParse.cpp,no,1,0,2,0,1,0,0
 game/GameEngine/Source/GameLogic/ScriptEngine/Rva00362670Reset.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/ScriptEngine/Rva006185E0Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/ScriptEngine/ScoreKeeperXferObjectCountMap.cpp,yes,0,0,0,0,0,0,0
@@ -17582,7 +17579,7 @@ game/GameEngine/Source/GameLogic/ScriptEngine/ScriptGroupXfer.cpp,yes,0,0,0,0,0,
 game/GameEngine/Source/GameLogic/ScriptEngine/ScriptListCopyCtor0035E3B0.cpp,no,5,0,3,0,0,0,0
 game/GameEngine/Source/GameLogic/ScriptEngine/ScriptListDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/ScriptEngine/ScriptListDestructor.cpp,no,1,0,1,0,0,0,0
-game/GameEngine/Source/GameLogic/ScriptEngine/ScriptListParseScriptListDataChunk.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/ScriptEngine/ScriptListParseScriptListDataChunk.cpp,no,0,0,1,0,0,0,0
 game/GameEngine/Source/GameLogic/ScriptEngine/ScriptList_WriteScriptDataChunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/ScriptEngine/ScriptList_updateDefaults_Thunk.cpp,no,1,2,1,0,2,0,0
 game/GameEngine/Source/GameLogic/ScriptEngine/ScriptList_xferMethodThunk.cpp,no,1,1,1,0,1,0,0
@@ -17709,13 +17706,14 @@ game/GameEngine/Source/GameLogic/System/GameLogic_rva00385e70.cpp,yes,0,0,0,0,0,
 game/GameEngine/Source/GameLogic/System/Gen0014E030ListAssign.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/INILightPointLevel.cpp,no,2,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/INI_parseVictorySystemDefinition.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/System/LivingWorld/Gen003BFB20OwnerProbe.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/LivingWorld/Glo012F1024Type_enterSelected.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldLogic.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldLogicDoXfer.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldPathFinder.cpp,no,3,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldRegionManager_Rva003C8C60.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldRegionManager_Rva003C8D50.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldRegionManager_Rva003C9CB0.cpp,no,0,0,1,0,1,0,0
-game/GameEngine/Source/GameLogic/System/LivingWorld/RegionTransfer003C9EF0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003A4FD0StateUpdate.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003A7460CurrentMission.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003B4250.cpp,yes,0,0,0,0,0,0,0
@@ -17729,6 +17727,7 @@ game/GameEngine/Source/GameLogic/System/RankInfoConstructorThunk.cpp,no,1,0,2,0,
 game/GameEngine/Source/GameLogic/System/RankInfoDestructors.cpp,no,0,2,2,0,2,0,0
 game/GameEngine/Source/GameLogic/System/RankInfoSkillPoints.cpp,no,2,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/RankInfoStoreSlotDeletingDestructor.cpp,yes,0,0,0,0,0,0,0
+game/GameEngine/Source/GameLogic/System/Rva000ED2D0Ctor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/Rva0014C5A0ListInsert.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/Rva00364270MaskSetter.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameLogic/System/Rva00364B10ScanArmyGroups.cpp,yes,0,0,0,0,0,0,0
@@ -17965,7 +17964,6 @@ game/GameEngine/Source/GameNetwork/GameSpy/LadderParse.cpp,no,0,1,9,0,9,0,0
 game/GameEngine/Source/GameNetwork/GameSpy/LanLobbyGamesTooltip.cpp,no,0,0,1,0,0,0,0
 game/GameEngine/Source/GameNetwork/GameSpy/LobbyUtils.cpp,no,2,1,10,0,7,0,0
 game/GameEngine/Source/GameNetwork/GameSpy/LobbyUtilsBuddyGameTreeInsert.cpp,no,0,0,1,0,1,0,0
-game/GameEngine/Source/GameNetwork/GameSpy/LobbyUtilsGameSortStruct.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameNetwork/GameSpy/LobbyUtilsGameTooltip.cpp,no,1,1,3,0,1,0,0
 game/GameEngine/Source/GameNetwork/GameSpy/LobbyUtilsInsertGame.cpp,no,3,1,8,0,4,0,0
 game/GameEngine/Source/GameNetwork/GameSpy/LobbyUtilsIstringstreamCtor0053FB00.cpp,yes,0,0,0,0,0,0,0
@@ -18078,7 +18076,7 @@ game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadRemoveServerFromMap.
 game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadReverseServerLookup.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadTrackStatsForPlayer.cpp,no,0,0,2,0,1,0,0
 game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThread_DoQuickMatch.cpp,no,2,1,1,0,2,0,0
-game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThread_ThreadFunction.cpp,no,20,2,13,0,9,0,0
+game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThread_ThreadFunction.cpp,no,19,2,13,0,9,0,0
 game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThread_stopHostingAlready.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameNetwork/GameSpy/Thread/PersistentAuthRva006517E0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameNetwork/GameSpy/Thread/PersistentStorageDataCallback.cpp,no,0,0,1,0,2,0,0
@@ -18436,7 +18434,6 @@ game/GameEngine/Source/GameNetwork/Rva00698DC0Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameNetwork/Rva006FC330_Glo012F4B98Factory.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameNetwork/Rva00719A20Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameNetwork/Rva007E8810MessageDestructor.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/GameNetwork/Rva007E88A0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameNetwork/Rva007E8A40BufferedWrite.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/GameNetwork/Rva007E8B00FeslSetField.cpp,no,2,0,0,0,0,0,0
 game/GameEngine/Source/GameNetwork/Rva007E8D30FeslSetField.cpp,yes,0,0,0,0,0,0,0
@@ -18707,6 +18704,7 @@ game/GameEngine/Source/Rva00768C30Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Rva00768DA0Noop.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/MilesAudioDevice/BufferedStreamAttach006B5900.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/MilesAudioDevice/BufferedStreamStarter006B7E70.cpp,yes,0,0,0,0,0,0,0
+game/GameEngineDevice/Source/MilesAudioDevice/Gen0002857EOwnerDestroy.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/MilesAudioDevice/Gen0002857EOwnerDestructor.cpp,no,0,0,2,0,2,0,0
 game/GameEngineDevice/Source/MilesAudioDevice/IndexedAudioEvent006B0210.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioCache.cpp,yes,0,0,0,0,0,0,0
@@ -18773,6 +18771,7 @@ game/GameEngineDevice/Source/MilesAudioDevice/Rva006A3200EntryList.cpp,no,1,0,1,
 game/GameEngineDevice/Source/MilesAudioDevice/Rva006A5080ReleaseSlot.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/MilesAudioDevice/Rva006A5870Case4.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/MilesAudioDevice/Rva006AD9B0GetAllowAudioReinitialize.cpp,yes,0,0,0,0,0,0,0
+game/GameEngineDevice/Source/MilesAudioDevice/Rva006AE610Helper.cpp,no,0,0,1,0,1,0,0
 game/GameEngineDevice/Source/MilesAudioDevice/Rva006B2D80.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/MilesAudioDevice/Rva006B3F90Configure3D.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/MilesAudioDevice/Rva006B3F90InitFilters3D.cpp,yes,0,0,0,0,0,0,0
@@ -19076,6 +19075,7 @@ game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DRopeDrawDestr
 game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DRopeDrawModuleDataFactory.cpp,no,0,0,2,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DRopeDrawReleaseShadows.cpp,no,0,1,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DRopeDrawSetFullyObscured.cpp,no,0,1,0,0,0,0,0
+game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DScriptedModelDrawFriendNewModuleDataThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DStreakDrawBody.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DStreakDrawConstructor.cpp,no,6,0,2,0,2,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DStreakDrawDestructor.cpp,yes,0,0,0,0,0,0,0
@@ -19119,7 +19119,6 @@ game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Rva00752F40Handle.cpp
 game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Rva00769B60StringForwarder.cpp,no,0,0,1,0,1,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/SplineEffectParseGeometryName.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DRopeDrawSegInfoInsertOverflowBody.cpp,no,2,0,0,0,1,0,0
-game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DScriptedModelDrawFriendNewModuleDataThunk.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/FlatHeightMap.cpp,no,0,1,1,0,6,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/FlatHeightMapUpdateCenter.cpp,no,3,1,0,0,1,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/FlatShroudTextureShaderReset.cpp,no,6,1,2,0,0,0,0
@@ -19182,7 +19181,6 @@ game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/W3DGameWindow.cpp,no,0,0,1
 game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/W3DGameWindowDrawText.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/W3DGameWindowManager.cpp,no,3,0,1,0,11,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Gen006EF850Constructor.cpp,no,2,0,0,0,0,0,0
-game/GameEngineDevice/Source/W3DDevice/GameClient/Gen00920BC0Handle.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Gen_006C6140_ResourceRelease.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Gen_006C6300_ResourceRelease.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Gen_006C6E20_TerrainBitPlaneQuery.cpp,yes,0,0,0,0,0,0,0
@@ -19370,6 +19368,8 @@ game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007D0B90Method.cpp,yes,0,0,
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007D6B70Ctor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007D6B70FilterDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007D6B70FilterShutdown.cpp,yes,0,0,0,0,0,0,0
+game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007D85C0FilterPreRender.cpp,no,2,0,0,0,0,0,0
+game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007D85C0FilterShutdown.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007D9940ResetStages.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007DB820FilterDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007DB820FilterShutdown.cpp,yes,0,0,0,0,0,0,0
@@ -19380,7 +19380,6 @@ game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007FACB0VirtualForward.cpp,
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva0093E7B0DynVecDelete.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva0094CDF0ResetListDestructor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva0094D1E0List_clear.cpp,yes,0,0,0,0,0,0,0
-game/GameEngineDevice/Source/W3DDevice/GameClient/Rva0094D1E0List_ctor.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva0094D1E0List_rva0094D250.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva009EBDC0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva00C6C4A0MouseTextureArrayInit.cpp,yes,0,0,0,0,0,0,0
@@ -19624,6 +19623,7 @@ game/GameEngineDevice/Source/W3DDevice/GameClient/W3DGameClient_createWindowMana
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DGameClient_friendCreateDrawable.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DGetBackBufferSurface.cpp,no,2,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DInGameUIDraw.cpp,yes,0,0,0,0,0,0,0
+game/GameEngineDevice/Source/W3DDevice/GameClient/W3DInGameUISubtitleTail0043B4F0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DInGameUI_ctor.cpp,no,2,0,0,0,1,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DInGameUI_drawMoveHints.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DInGameUI_drawPlaceAngle.cpp,yes,0,0,0,0,0,0,0
@@ -19668,6 +19668,7 @@ game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroud.cpp,yes,0,0,0,0,0,0,
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroudBfme.cpp,no,1,1,4,0,11,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroudCollectDirtyCells.cpp,no,1,0,1,0,3,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroudInitBfme.cpp,yes,0,0,0,0,0,0,0
+game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroudMaterialPassClassDeletingDestructor.cpp,no,0,0,1,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroudMaterialPassClass_Install_Materials.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroudRenderBfme.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroud_fillBorderShroudData.cpp,yes,0,0,0,0,0,0,0
@@ -19776,6 +19777,7 @@ game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeBuffer_freeTreeBuffers.
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeBuffer_removeTreeAtIndex_Rva00733FD0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeLighting_006F7DA0.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeTypeLifecycle.cpp,yes,0,0,0,0,0,0,0
+game/GameEngineDevice/Source/W3DDevice/GameClient/W3DVideoBuffer.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DVideoBufferAllocateBfme.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DVideoBufferCtorBfme.cpp,no,11,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DView.cpp,no,2,1,7,0,7,0,0
@@ -19825,7 +19827,7 @@ game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewSetZoomToDefaultBfme.cp
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewSetupWaypointPathBfme.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewShakeBfme.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewUpdateBfme.cpp,yes,0,0,0,0,0,0,0
-game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewUpdateCameraMovementsBfme.cpp,no,1,0,0,0,0,0,0
+game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewUpdateCameraMovementsBfme.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewWorldToScreenBfme.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewZoomCameraBfme.cpp,yes,0,0,0,0,0,0,0
 game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewZoomCameraOneFrame.cpp,yes,0,0,0,0,0,0,0
@@ -19977,6 +19979,7 @@ game/Libraries/Source/Apt/AptGC.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/AptGCShutdown.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/AptInput.cpp,no,3,0,0,0,0,0,0
 game/Libraries/Source/Apt/AptLoad.cpp,no,1,0,1,0,0,0,0
+game/Libraries/Source/Apt/AptMovie.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/AptNativeHash.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/AptObject/AptScriptFunction.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/AptOpcodeTable.cpp,yes,0,0,0,0,0,0,0
@@ -20000,9 +20003,10 @@ game/Libraries/Source/Apt/BfmeFlushSlots1289.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/BfmeLookup008ACCF0.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/BfmeN1235InitEmpty.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/BfmeN1242Rva008B8E10.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/Apt/BfmeNode1236ListProcess.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/BfmePoolXA008C6130Setup.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/BfmePrepareSlots1281.cpp,no,2,0,0,0,0,0,0
+game/Libraries/Source/Apt/BfmeRouteNode1282.cpp,yes,0,0,0,0,0,0,0
+game/Libraries/Source/Apt/BfmeSubmitColors1283.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/BfmeSubmitter1283CreateCharacter.cpp,no,4,1,1,0,0,0,0
 game/Libraries/Source/Apt/BfmeThingUEW_ctor.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/BfmeThingXSApply.cpp,yes,0,0,0,0,0,0,0
@@ -20013,7 +20017,10 @@ game/Libraries/Source/Apt/Rva00892C00InlineHandles.cpp,no,2,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva00892EB0.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva00893020KeyPairChecks.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva00893030ManagerCopyOut.cpp,yes,0,0,0,0,0,0,0
+game/Libraries/Source/Apt/Rva00893030ManagerFind.cpp,no,0,0,1,0,0,0,0
+game/Libraries/Source/Apt/Rva008930C0AptLookup.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008939C0RefArrayResize.cpp,no,2,0,0,0,0,0,0
+game/Libraries/Source/Apt/Rva00893CE0ContainerResize.cpp,no,0,3,0,0,0,0,0
 game/Libraries/Source/Apt/Rva00893E70ContainerDestructor.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva00894FF0EraseAfter.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva00895340InlineContainer.cpp,yes,0,0,0,0,0,0,0
@@ -20022,8 +20029,10 @@ game/Libraries/Source/Apt/Rva008958B0Forward.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva00895A00CreateHandle.cpp,no,0,0,1,0,0,0,0
 game/Libraries/Source/Apt/Rva00895B20Dependencies.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva00895D30ManagerSubmit.cpp,no,2,1,1,0,0,0,0
+game/Libraries/Source/Apt/Rva008A12C0Fixups.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008A1460AptCleanup.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008A1940QueueFlush.cpp,yes,0,0,0,0,0,0,0
+game/Libraries/Source/Apt/Rva008AD8F0TextBinding.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008AE180.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008AE2E0BoundsGetter.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008AE490AptDispatch.cpp,yes,0,0,0,0,0,0,0
@@ -20033,9 +20042,11 @@ game/Libraries/Source/Apt/Rva008AEEC0HitTest.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008AF0B0CreateNode.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008AF650SetMember.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008BE2C0NodeWalk.cpp,yes,0,0,0,0,0,0,0
+game/Libraries/Source/Apt/Rva008CAAE0CallFrame.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008CCED0BytecodeRunner.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008CE1E0StoreMember.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008CF740Run.cpp,yes,0,0,0,0,0,0,0
+game/Libraries/Source/Apt/Rva008D1E70.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva008D6010PackedRelease.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/Rva8CD520ConfigureState.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/Apt/UnclaimedAptHookTails.cpp,yes,0,0,0,0,0,0,0
@@ -20271,7 +20282,6 @@ game/Libraries/Source/EA/Apt/ResolveOperand008CE430.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/ResolveTopName008CD210.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva00892000.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008921B0Atof.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/EA/Apt/Rva008930C0AptLookup.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva00893270.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva00893410InvokeStrings.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008937A0GetField18.cpp,yes,0,0,0,0,0,0,0
@@ -20320,7 +20330,6 @@ game/Libraries/Source/EA/Apt/Rva008ACEA0AptConsumeResolved.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008ACF00AptConsumeResolved.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008AD530ResolveString.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008AD750RefreshString.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/EA/Apt/Rva008AD8F0TextBinding.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008AE450AptHelperDispatch.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008AE470AptHelperDispatch.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008AE600AptString.cpp,no,3,0,0,0,0,0,0
@@ -20390,7 +20399,6 @@ game/Libraries/Source/EA/Apt/Rva008C7950StackSubstring.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008C7BF0Action.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008C8350TypeOf.cpp,no,4,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008C9B70StackString.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/EA/Apt/Rva008CAAE0CallFrame.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008CAC20GotoFrame2.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008CAE40NodeAppend.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008CAEA0NodeAppend.cpp,yes,0,0,0,0,0,0,0
@@ -20405,7 +20413,6 @@ game/Libraries/Source/EA/Apt/Rva008D1540ConvertPairDispatch.cpp,yes,0,0,0,0,0,0,
 game/Libraries/Source/EA/Apt/Rva008D16A0StringDispatch.cpp,no,3,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008D19C0PopAfterStep.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008D1E50CountLinks.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/EA/Apt/Rva008D1E70.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008D20F0ParentWalk.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/EA/Apt/Rva008D2130.cpp,no,2,0,1,0,1,0,0
 game/Libraries/Source/EA/Apt/Rva008D2AA0.cpp,yes,0,0,0,0,0,0,0
@@ -20591,7 +20598,6 @@ game/Libraries/Source/WWVegas/WW3D2/CameraClass_Get_View_Space_Frustum.cpp,yes,0
 game/Libraries/Source/WWVegas/WW3D2/CompositeRenderObjClass_Get_Name_Thunk.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/CreateScaledRenderObj00901F80.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/Create_Render_Obj.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/WWVegas/WW3D2/CullLinkClass_Dtor_Thunk.cpp,no,0,1,0,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/D3DXVec4TransformThunk.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/DX8CapsComputeCapsThunk.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/DX8CapsDepthFormat.cpp,yes,0,0,0,0,0,0,0
@@ -20674,6 +20680,7 @@ game/Libraries/Source/WWVegas/WW3D2/FontCharsClass_Store_GDI_Char.cpp,yes,0,0,0,
 game/Libraries/Source/WWVegas/WW3D2/FontCharsClass_loadCharacterData.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/FrameGrabClassFlushBufferedFrames.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/FrameGrabClassGetBuffer.cpp,yes,0,0,0,0,0,0,0
+game/Libraries/Source/WWVegas/WW3D2/Gen00920BC0Handle.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/Gen_0093C400.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/Gen_0093E730.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/Gen_009431F0.cpp,yes,0,0,0,0,0,0,0
@@ -20717,7 +20724,7 @@ game/Libraries/Source/WWVegas/WW3D2/Line3DClass_Render.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/Line3DDeletingDestructor.cpp,no,0,1,1,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/LineGroupClassDestructor.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/Load_Animation_W3D.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/WWVegas/WW3D2/Load_Texture.cpp,no,3,0,0,0,0,0,0
+game/Libraries/Source/WWVegas/WW3D2/Load_Texture.cpp,no,2,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/MatBufferDestructor0092A220.cpp,no,0,0,0,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/MatInfoVectorScalarOpsInstances.cpp,no,0,0,4,0,3,0,0
 game/Libraries/Source/WWVegas/WW3D2/MaterialCollectorClass_ctor_Thunk.cpp,no,2,1,0,0,2,0,0
@@ -21087,7 +21094,6 @@ game/Libraries/Source/WWVegas/WW3D2/W3DAnimationInfoUninitializedCopy.cpp,no,0,0
 game/Libraries/Source/WWVegas/WW3D2/W3DAnimationInfoUninitializedCopyBody.cpp,no,0,1,0,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/W3DRadarGetSurfaceLevel.cpp,no,2,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/W3DRadarResetLock.cpp,no,4,0,0,0,0,0,0
-game/Libraries/Source/WWVegas/WW3D2/W3DShroudMaterialPassClassDeletingDestructor.cpp,no,0,0,1,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/WW3D2_PrototypeConstructors.cpp,no,2,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/WW3DEndRender.cpp,no,2,0,0,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/WW3DMakeScreenShot.cpp,yes,0,0,0,0,0,0,0
@@ -21152,7 +21158,7 @@ game/Libraries/Source/WWVegas/WW3D2/matpass.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/mesh.cpp,no,1,3,12,0,14,0,0
 game/Libraries/Source/WWVegas/WW3D2/meshbuild.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/meshgeometry.cpp,no,1,3,5,0,5,0,0
-game/Libraries/Source/WWVegas/WW3D2/meshmatdesc.cpp,no,1,2,18,0,15,0,0
+game/Libraries/Source/WWVegas/WW3D2/meshmatdesc.cpp,no,0,2,18,0,15,0,0
 game/Libraries/Source/WWVegas/WW3D2/meshmdl.cpp,no,3,6,14,0,18,0,0
 game/Libraries/Source/WWVegas/WW3D2/meshmdl_sidehash.cpp,no,0,4,0,0,2,0,0
 game/Libraries/Source/WWVegas/WW3D2/meshmdlio.cpp,no,3,3,10,0,14,0,0
@@ -21195,6 +21201,7 @@ game/Libraries/Source/WWVegas/WW3D2/texproject.cpp,no,3,0,0,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/texture.cpp,no,5,0,1,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/texturefilter.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/textureloader.cpp,no,7,0,1,0,2,0,0
+game/Libraries/Source/WWVegas/WW3D2/texturepacker.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/texturethumbnail.cpp,no,3,0,9,0,6,0,0
 game/Libraries/Source/WWVegas/WW3D2/txt.cpp,no,2,0,1,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/vertmaterial.cpp,no,7,2,3,0,1,0,0
@@ -21446,7 +21453,7 @@ game/Libraries/Source/WWVegas/WWLib/Rva00138F00VectorAssign.cpp,no,0,0,2,0,1,0,0
 game/Libraries/Source/WWVegas/WWLib/Rva00197430PairLess.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WWLib/Rva00197480NestedVectorCopy.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WWLib/Rva00199EC0TreeInsertUnique.cpp,no,0,0,3,0,2,0,0
-game/Libraries/Source/WWVegas/WWLib/Rva0019AA50TreeInsertUnique.cpp,no,1,0,2,0,2,0,0
+game/Libraries/Source/WWVegas/WWLib/Rva0019AA50TreeInsertUnique.cpp,no,0,0,2,0,2,0,0
 game/Libraries/Source/WWVegas/WWLib/Rva001A6BD0VectorDtor.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WWLib/Rva001ACA90VectorInsertOverflow.cpp,no,4,0,1,0,1,0,0
 game/Libraries/Source/WWVegas/WWLib/Rva001B0780HashtableInsert.cpp,yes,0,0,0,0,0,0,0
@@ -22071,6 +22078,7 @@ game/Libraries/Source/WWVegas/WWMath/CollisionMathCollideLineSegObb.cpp,yes,0,0,
 game/Libraries/Source/WWVegas/WWMath/CollisionMathMovingAABox.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WWMath/CollisionMath_Collide_LineSeg_AABox_Thunk.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WWMath/CullLinkClass_Ctor_Thunk.cpp,no,1,0,0,0,0,0,0
+game/Libraries/Source/WWVegas/WWMath/CullLinkClass_Dtor_Thunk.cpp,no,0,1,0,0,1,0,0
 game/Libraries/Source/WWVegas/WWMath/GridCullSystemClass_Get_Object_Count_Thunk.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WWMath/GridLinkClass_PoolDelete.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WWMath/Matrix3D_Rotate_Vector.cpp,yes,0,0,0,0,0,0,0
@@ -22237,7 +22245,6 @@ game/Libraries/Source/file/StreamingArchiveFile.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/file/TextFile.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/geometry/Rva0087E150At.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/geometry/Rva0087FA50UpdateFlags.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/ini/INILoadBFMERetail.cpp,no,4,1,2,0,2,0,0
 game/Libraries/Source/ini/INIPrepFileThunk.cpp,no,0,1,0,0,1,0,0
 game/Libraries/Source/memorypool/Rva008833B0.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/memorypool/memorypool_allocator.cpp,yes,0,0,0,0,0,0,0
@@ -22275,7 +22282,6 @@ game/Libraries/Source/string/StringBaseSubstringConstructors.cpp,yes,0,0,0,0,0,0
 game/Libraries/Source/string/StringBaseToLower.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/string/StringBaseToUpper.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/string/StringBaseWideScan.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/subsystem/GameSpyLoginPreferences_addLogin.cpp,no,2,1,17,0,13,0,0
 game/Libraries/Source/subsystem/Rva009A2030OwnedRecordDtor.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/subsystem/SubsystemInterface.cpp,no,2,4,3,0,4,0,0
 game/Libraries/Source/subsystem/SubsystemListPushBack.cpp,no,0,0,0,0,2,0,0
@@ -22438,7 +22444,7 @@ game/gen_small/gthunks_085.cpp,no,306,0,0,0,0,0,0
 game/gen_small/gthunks_086.cpp,no,47,0,0,0,0,0,0
 game/gen_small/gthunks_087.cpp,no,11,0,0,0,0,0,0
 game/gen_small/imports_000.cpp,no,207,0,0,0,0,0,0
-game/gen_small/named_000.cpp,no,1,1,0,0,0,0,0
+game/gen_small/named_000.cpp,no,1,0,0,0,0,0,0
 game/gen_small/tgrid_000.cpp,no,24,1,26,0,20,0,0
 game/gen_small/tgrid_001.cpp,no,31,0,6,0,6,0,0
 game/gen_small/tgrid_002.cpp,no,11,0,0,0,0,0,0
