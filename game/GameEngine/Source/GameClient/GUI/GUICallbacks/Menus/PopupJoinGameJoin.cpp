@@ -92,6 +92,8 @@ class StlWStr
 {
 public:
 	StlWStr &assign( const WideChar *first, const WideChar *last );
+	// Nothing defines this name either; its pin is the five-byte ILT ?j_00004a75@@YAXXZ.
+	#pragma comment(linker, "/alternatename:?assign@StlWStr@@QAEAAV1@PBG0@Z=?j_00004a75@@YAXXZ")
 	StlWStr &operator=( const WideChar *text )
 	{
 		int length = 0;
