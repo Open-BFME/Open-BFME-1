@@ -103,6 +103,8 @@ public:
 };
 
 Gen003C0350Lookup * __stdcall Gen003C0350Find( void * key );
+// Nothing defines this name; its pin is the ILT ?j_00032a56@@YAXXZ (body 0x003C0110).
+#pragma comment(linker, "/alternatename:?Gen003C0350Find@@YGPAVGen003C0350Lookup@@PAX@Z=?j_00032a56@@YAXXZ")
 
 class Rva003C0350
 {
