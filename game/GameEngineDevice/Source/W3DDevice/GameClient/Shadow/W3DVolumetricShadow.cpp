@@ -3785,6 +3785,7 @@ private:
 */
 class W3DShadowGeometryManagerIterator : public HashTableIteratorClass {
 public:
+	virtual ~W3DShadowGeometryManagerIterator();
 	W3DShadowGeometryManagerIterator( W3DShadowGeometryManager & manager ) : HashTableIteratorClass( *manager.GeomPtrTable ) {}
 	W3DShadowGeometry * Get_Current_Geom( void );
 };
