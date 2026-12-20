@@ -14241,6 +14241,7 @@ _piChannelKickedA,0x00C6B570
 _piChannelMessageA,0x00C6B430
 _piChannelModeChangedA,0x00C6B9D0
 _piChannelNewUserListA,0x00C6B8D0
+_piChannelUserChangedNickA,0x00C6B810
 _piChannelTopicChangedA,0x00C6B860
 _piChannelUserJoinedA,0x00C6B5E0
 _piChannelUserPartedA,0x00C6B710
