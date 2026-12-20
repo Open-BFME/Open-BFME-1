@@ -970,12 +970,8 @@ TeamsInfoRec::TeamsInfoRec() :
 {
 }
 
-// ??0TeamsInfoRec@@QAE@ABV0@@Z present-unmatched
-TeamsInfoRec::TeamsInfoRec(const TeamsInfoRec& thatref) : 
-	m_numTeams(0), m_numTeamsAllocated(0), m_teams(NULL)
-{
-	*this = thatref;
-}
+// ??0TeamsInfoRec@@QAE@ABV0@@Z: retail's BFME 1 copy constructor (0x0019D2E0)
+// is in TeamsInfoRecCopyConstructor.cpp; the Zero Hour layout differs.
 
 // ??1TeamsInfoRec@@QAE@XZ present-unmatched
 TeamsInfoRec::~TeamsInfoRec() 

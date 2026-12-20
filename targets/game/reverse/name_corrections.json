@@ -22650,5 +22650,15 @@
     "after_sha256": "29b031239b7cd244835b176d0b5e06d69930e99225d19c60c8117dc00780973a",
     "evidence": "targets/game/reverse/identity_evidence/004b25d0-wide-copy-view.md",
     "reason": "construct was an /alternatename facade, never an identity; the landed abi-view pin of the wide StringBase copy constructor at 0x00888400 must spell its address."
+  },
+  {
+    "old_path": "targets/game/reverse/attempts/0x0019d2e0.cpp",
+    "new_path": "game/GameEngine/Source/GameLogic/Map/TeamsInfoRecCopyConstructor.cpp",
+    "old_name": "iterator",
+    "new_name": "Rva0019BC70Tree",
+    "before_sha256": "3c386e701ce52d6895d0297b6ed6af1924c15133e2aa94c0fdbc857d524b4d78",
+    "after_sha256": "b97395802e7e9335abf8a96712141a8e9794898e887e915874df89bc25b0ba7f",
+    "evidence": "targets/game/reverse/attempt_support/20261210-ilt-confirmed-donor-names.md",
+    "reason": "The old bank hand-declared a stub _Rb_tree template whose nested typedef was spelled iterator; the landed C++ adopts the real STLport headers, where iterator comes from the container and Rva0019BC70Tree is the tree typedef. No descriptive identity is lost; the ILT oracle confirms the real constructor name."
   }
 ]
