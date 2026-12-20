@@ -45,6 +45,11 @@
 // addToBuildList (f2fd98ca57).
 #define evaluateProductionCondition evaluateProductionCondition_LocalView
 
+// Retail's Team::updateGenericScripts (0x000F1430, 415 B) is owned by
+// Team_updateGenericScriptsMethodThunk.cpp. This unit's Zero Hour body is not retail's
+// but anchors the rowed unwind funclet uw_00bfb9f0, so rename it instead of keeping a
+// second definition of the retail name.
+#define updateGenericScripts updateGenericScripts_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 // Keep Waypoint's by-value name accessor on its verified out-of-line provider.
@@ -2602,7 +2607,7 @@ void Team::moveTeamTo(Coord3D destination)
 // ------------------------------------------------------------------------
 //DECLARE_PERF_TIMER(updateGenericScripts)
 // byte-exact reconstruction: game/GameEngine/Source/Common/Team_updateGenericScriptsMethodThunk.cpp
-// ?updateGenericScripts@Team@@QAEXXZ present-unmatched
+// ?updateGenericScripts_LocalView@Team@@QAEXXZ absent-from-retail
 void Team::updateGenericScripts(void)
 {
 	//USE_PERF_TIMER(updateGenericScripts)

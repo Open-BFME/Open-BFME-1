@@ -152175,7 +152175,7 @@ uw_00bfb966,,0x00BFB966,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;obje
 uw_00bfb96e,,0x00BFB96E,8,game/GameEngine/Source/Common/RTS/Team.cpp,matched,gen-funclet;parent=??0TeamTemplateInfo@@QAE@PAVDict@@@Z;object-symbol=$L84676
 uw_00bfb976,,0x00BFB976,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1317
 uw_00bfb97e,,0x00BFB97E,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1317
-uw_00bfb9f0,,0x00BFB9F0,8,game/GameEngine/Source/Common/RTS/Team.cpp,matched,gen-funclet;parent=?updateGenericScripts@Team@@QAEXXZ;object-symbol=$L83892
+uw_00bfb9f0,,0x00BFB9F0,8,game/GameEngine/Source/Common/RTS/Team.cpp,matched,gen-funclet;parent=?updateGenericScripts_LocalView@Team@@QAEXXZ;object-symbol=$L83153
 uw_00bfb9f8,,0x00BFB9F8,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L379
 uw_00bfba10,,0x00BFBA10,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;object-symbol=$L315
 uw_00bfba18,,0x00BFBA18,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;object-symbol=$L300
