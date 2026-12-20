@@ -155669,14 +155669,14 @@ uw_00c11b10,,0x00C11B10,14,game/GameEngine/Source/GameLogic/Object/module_pool_g
 uw_00c11b30,,0x00C11B30,8,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L7733
 uw_00c11b50,,0x00C11B50,8,game/gen_small/uw_gen_005.cpp,matched,gen-funclet;object-symbol=$L7080
 uw_00c11b70,,0x00C11B70,17,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L9711
-uw_00c11ba0,,0x00C11BA0,14,game/GameEngine/Source/GameLogic/Object/Update/FlammableUpdate.cpp,matched,gen-funclet;parent=?tryToIgnite@FlammableUpdate@@QAEXXZ;object-symbol=$L42144
+uw_00c11ba0,,0x00C11BA0,14,game/GameEngine/Source/GameLogic/Object/Update/FlammableUpdate.cpp,matched,gen-funclet;parent=?tryToIgnite_LocalView@FlammableUpdate@@QAEXXZ;object-symbol=$L42714
 uw_00c11bae,,0x00C11BAE,8,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L6355
 uw_00c11bb6,,0x00C11BB6,11,game/gen_small/uw_gen_004.cpp,matched,gen-funclet;object-symbol=$L4060
 uw_00c11bee,,0x00C11BEE,8,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L6346
 uw_00c11bf6,,0x00C11BF6,8,game/gen_small/uw_gen_000.cpp,matched,gen-funclet;object-symbol=$L2778
 uw_00c11c20,,0x00C11C20,8,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L7450
 uw_00c11c60,,0x00C11C60,8,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L13718
-uw_00c11c68,,0x00C11C68,11,game/GameEngine/Source/GameLogic/Object/Update/FlammableUpdate.cpp,matched,gen-funclet;parent=??0FlammableUpdateModuleData@@QAE@XZ;object-symbol=$L41382
+uw_00c11c68,,0x00C11C68,11,game/GameEngine/Source/GameLogic/Object/Update/FlammableUpdate.cpp,matched,gen-funclet;parent=??0FlammableUpdateModuleData@@QAE@XZ;object-symbol=$L42087
 uw_00c11c73,,0x00C11C73,11,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L7350
 uw_00c11ca0,,0x00C11CA0,8,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L13718
 uw_00c11ca8,,0x00C11CA8,11,game/gen_small/uw_gen_012.cpp,matched,gen-funclet;object-symbol=$L532

@@ -31,6 +31,11 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+// Retail's FlammableUpdate::tryToIgnite (0x00293990, 961 B) is owned by
+// FlammableUpdateTryToIgniteThunk.cpp. This unit's Zero Hour body is not retail's,
+// but it still anchors the rowed unwind funclet uw_00c11ba0, so rename it here
+// instead of keeping a second definition of the retail name.
+#define tryToIgnite tryToIgnite_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/AudioEventRTS.h"
@@ -166,6 +171,7 @@ UpdateSleepTime FlammableUpdate::update( void )
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
+// ?tryToIgnite_LocalView@FlammableUpdate@@QAEXXZ absent-from-retail
 void FlammableUpdate::tryToIgnite()
 {
 	if( m_status == FS_NORMAL )
