@@ -296,6 +296,7 @@ class GlobalData : public SubsystemInterface
 {
 public:
 	GlobalData();
+	virtual ~GlobalData();
 
 	// retail 0x00082AA0, reached through ILT 0x0000BA64
 	Bool setTimeOfDay( TimeOfDay tod );
