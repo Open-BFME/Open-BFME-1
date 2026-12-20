@@ -1,9 +1,9 @@
 // cl: /DNDEBUG /MD /EHsc
 // BFME2 GenericObjectCreationNugget::parseObject reconstruction.
 //
-// parseObject feeds MultiIniFieldParse::add two TU-local const tables: the common
-// field table at retail .rdata VA 0x0109F320 (496 bytes: 30 fields plus the zero
-// terminator) and the object field table at VA 0x0109F8A8 (256 bytes: 15 fields
+// parseObject and parseDebris share the common field table. parseObject
+// feeds MultiIniFieldParse::add that table at retail .rdata VA 0x0109F320 (496 bytes: 30 fields plus the zero
+// terminator) and the private object field table at VA 0x0109F8A8 (256 bytes: 15 fields
 // plus the terminator). Tokens, parsers, user data and offsets are read from the
 // retail image; parsers retail reaches through incremental-link thunks are named
 // by those thunks. The Disposition row's user data is the fifteen-name
@@ -78,7 +78,7 @@ public:
 // INI::parseBitString32 matches "Disposition" tokens against. Retail carries no
 // NULL terminator here (the mutable 0.2f global parseExtraFriction scales by sits
 // at 0x012AD1A0), and the upstream Zero Hour source spells the array the same way.
-static const char *s_debrisDispositionNames[] =
+const char *s_debrisDispositionNames[] =
 {
 	"LIKE_EXISTING",
 	"ON_GROUND_ALIGNED",
@@ -104,7 +104,7 @@ void j_00038708();
 void j_000324de();
 void j_00022be7();
 
-static const FieldParse s_commonFieldParse[] =
+extern const FieldParse GenericObjectCreationNuggetCommonFields[] =
 {
 	{ "PutInContainer", INI::parseAsciiString, 0, 0x10 },
 	{ "ParticleSystem", INI::parseAsciiString, 0, 0x24 },
@@ -163,7 +163,7 @@ void GenericObjectCreationNugget::parseObject(INI *ini, void *instance,
 	void *, const void *)
 {
 	MultiIniFieldParse fields;
-	fields.add(s_commonFieldParse);
+	fields.add(GenericObjectCreationNuggetCommonFields);
 	fields.add(s_objectFieldParse);
 
 	GenericObjectCreationNugget *nugget = new GenericObjectCreationNugget;
