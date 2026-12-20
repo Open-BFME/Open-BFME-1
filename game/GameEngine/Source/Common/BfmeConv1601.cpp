@@ -16,7 +16,7 @@ void __cdecl j_0001ab86(void);
 class BfmeStrVSY
 {
 public:
-	__forceinline BfmeStrVSY(const BfmeStrVSY &other)
+	__forceinline BfmeStrVSY(const BfmeStrVSY *other)
 	{
 		union CopyCall
 		{
@@ -24,7 +24,7 @@ public:
 			void (BfmeStrVSY::*memberCall)(const BfmeStrVSY &);
 		} copyCall;
 		copyCall.freeCall = &j_0001ab86;
-		(this->*copyCall.memberCall)(other);
+		(this->*copyCall.memberCall)(*other);
 	}
 
 	~BfmeStrVSY() { ((StringBase<char> *)this)->clear(); }
@@ -35,7 +35,7 @@ public:
 struct BfmeEntVSY
 {
 	__forceinline BfmeEntVSY(const BfmeEntVSY &other)
-		: m_bfme00(other.m_bfme00), m_bfme08(other.m_bfme08), m_bfme0c(other.m_bfme0c)
+		: m_bfme00(&other.m_bfme00), m_bfme08(other.m_bfme08), m_bfme0c(other.m_bfme0c)
 	{
 	}
 
