@@ -14,7 +14,9 @@ struct EvaCheckCopyTag
 {
 };
 
-EvaCheck *evaCheckCopy(EvaCheck *first, EvaCheck *last, EvaCheck *result,
+// Retail calls the five-byte ILT entry for 0x422a20 with this signature.
+void j_0000320b();
+typedef EvaCheck * (__cdecl *EvaCheckCopyCall)(EvaCheck *first, EvaCheck *last, EvaCheck *result,
 	const EvaCheckCopyTag &, int *);
 
 class EvaCheckVecBase
@@ -41,7 +43,7 @@ void EvaCheckVecBase::resize(int n, EvaCheck value)
 	if ((unsigned)n < size())
 	{
 		EvaCheck *dest = m_start + n;
-		m_finish = evaCheckCopy(end(), end(), dest,
+		m_finish = reinterpret_cast<EvaCheckCopyCall>(j_0000320b)(end(), end(), dest,
 			*reinterpret_cast<EvaCheckCopyTag *>(&n), (int *)0);
 	}
 	else
