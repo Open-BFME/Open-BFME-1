@@ -43,7 +43,11 @@ public:
 	float W;
 };
 
-class Matrix3D
+// The arrays use a same-layout stand-in: an implicit ??0Matrix3D@@QAE@XZ from
+// this TU is not retail's 3-byte body (0x000C8DD0), so the local name keeps the
+// emitted COMDAT apart.  Matrix3D itself only names the callee parameters.
+class Matrix3D;
+class BoneMatrix3D
 {
 	Vector4 Row[3];
 };
@@ -118,21 +122,21 @@ void FXListAtBonePosDoFxAtBonesShim::run(const Object *obj, int startIndex) cons
 {
 	const Object *object = obj;
 	Coord3D bonePositions[MAX_BONE_POINTS];
-	Matrix3D boneTransforms[MAX_BONE_POINTS];
+	BoneMatrix3D boneTransforms[MAX_BONE_POINTS];
 
 	Drawable *drawable = object->getDrawable();
 	if (drawable)
 	{
-		int boneCount = drawable->getPristineBonePositions(m_boneName.str(), startIndex, bonePositions, boneTransforms, MAX_BONE_POINTS);
+		int boneCount = drawable->getPristineBonePositions(m_boneName.str(), startIndex, bonePositions, reinterpret_cast<Matrix3D *>(boneTransforms), MAX_BONE_POINTS);
 		for (int boneIndex = 0; boneIndex < boneCount; ++boneIndex)
 		{
 			WorldPos worldPosition;
-			Matrix3D worldMtx[1];
-			object->convertBonePosToWorldPos(&bonePositions[boneIndex], &boneTransforms[boneIndex],
-				reinterpret_cast<Coord3D *>(&worldPosition), worldMtx);
+			BoneMatrix3D worldMtx[1];
+			object->convertBonePosToWorldPos(&bonePositions[boneIndex], reinterpret_cast<Matrix3D *>(&boneTransforms[boneIndex]),
+				reinterpret_cast<Coord3D *>(&worldPosition), reinterpret_cast<Matrix3D *>(worldMtx));
 			const FXList *fxList = m_fx;
 			if (fxList && !fxList->isEmpty())
-				fxList->doFXPos(reinterpret_cast<const Coord3D *>(&worldPosition), worldMtx, 0.0f, 0);
+				fxList->doFXPos(reinterpret_cast<const Coord3D *>(&worldPosition), reinterpret_cast<const Matrix3D *>(worldMtx), 0.0f, 0);
 		}
 	}
 }
