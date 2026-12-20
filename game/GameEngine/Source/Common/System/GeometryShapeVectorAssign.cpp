@@ -13,6 +13,10 @@
 
 struct GeometryShape
 {
+	// GeometryShapeCopyConstructor.cpp owns the 0x24-byte copy at 0x000FCED0.
+	GeometryShape();
+	GeometryShape(const GeometryShape &other);
+
 	int m_type;
 	float m_height;
 	float m_majorRadius;
