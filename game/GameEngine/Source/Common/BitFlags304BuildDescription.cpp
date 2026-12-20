@@ -7,7 +7,9 @@
 #include "../../Include/Common/ScalarTypes.h"
 
 
-extern const char *const ModelConditionNames[];
+// The table at 0x012A6918 is owned as ?Rva00EA6918ModelConditionNames@@3PAPBDA
+// (parseModelConditionFlags.cpp); read it under that name.
+extern const char *Rva00EA6918ModelConditionNames[];
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 class AsciiString
@@ -41,7 +43,7 @@ void BitFlags<NUMBITS>::buildDescription( AsciiString *str, Int maxPerLine ) con
 		if ( !m_bits._Unchecked_test( i ) )
 			continue;
 
-		const char *bitName = ModelConditionNames[i];
+		const char *bitName = Rva00EA6918ModelConditionNames[i];
 		if ( bitName == 0 )
 			continue;
 

@@ -27,6 +27,14 @@ public:
 	int tag;
 };
 extern int __cdecl bfmeLookup_001c62b0(void *);
+// Retail pushes ThrowInfo VA 0x011DFE5C, which the data ledger owns as
+// ?g_guardTargetTypeThrowInfo@@3HA. `throw XferException(0,0)` would reference a
+// fresh __TI1?AVXferException@@ COMDAT the DIR32 gate cannot own, so the site
+// builds the exception in POD storage and throws through the recorded name, as
+// Rva0076AEA0ParticleSystemIdSetXfer.cpp does.
+extern int g_guardTargetTypeThrowInfo;
+extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
+struct Rva001CB270XferErrorStorage { char *text; int tag; };
 
 struct __declspec(align(4)) Version1CB270 { unsigned char version,current; };
 
@@ -71,7 +79,9 @@ template<int N> class BitFlags { public:
 };
 
 // Retire ?names1CB270@@3PAPBDA
-extern const char *const ModelConditionNames[];
+// The table at 0x012A6918 is owned as ?Rva00EA6918ModelConditionNames@@3PAPBDA
+// (parseModelConditionFlags.cpp); read it under that name.
+extern const char *Rva00EA6918ModelConditionNames[];
 
 class Rva001CB270BitFlags { _STL::bitset<304> bits; public: void xfer(Xfer *xfer); };
 
@@ -84,8 +94,8 @@ void Rva001CB270BitFlags::xfer(Xfer *xfer)
   int count=bits.count();
   xfer->integer(&count);
   for (int i=0;i<304;++i) {
-   if (bits._Unchecked_test(i) && ModelConditionNames[i]) {
-    AsciiString name(ModelConditionNames[i]);
+   if (bits._Unchecked_test(i) && Rva00EA6918ModelConditionNames[i]) {
+    AsciiString name(Rva00EA6918ModelConditionNames[i]);
     xfer->text(&name);
     --count;
    }
@@ -99,7 +109,7 @@ void Rva001CB270BitFlags::xfer(Xfer *xfer)
    xfer->text(&name);
    int bit=bfmeLookup_001c62b0(const_cast<char *>(name.str()));
    if (bit<0) {
-    throw XferException(0,0);
+    Rva001CB270XferErrorStorage e_; ((XferException *)&e_)->XferException::XferException(0,0); _CxxThrowException(&e_, &g_guardTargetTypeThrowInfo);
    }
    bits._Unchecked_set(bit);
   }
