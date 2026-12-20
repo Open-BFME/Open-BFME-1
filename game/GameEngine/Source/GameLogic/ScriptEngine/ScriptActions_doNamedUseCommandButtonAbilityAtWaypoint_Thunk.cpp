@@ -53,7 +53,8 @@ public:
 	virtual Object *getUnitNamed(const AsciiString &name) = 0;
 };
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+// Only pointers cross this interface. Match the class key in ObjectDoCommandButtonAtPosition.cpp.
+class Coord3D;
 
 class Waypoint
 {
