@@ -1,36 +1,12 @@
-// ?parseSidesDataChunk@Rva0019BE80SidesList@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z
-// partial score=0.8254 date=2026-09-24
-// ?parseSidesDataChunk@Rva0019BE80SidesList@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z
+// ?parseSidesDataChunkAt0019BF40@Rva0019BE80SidesList@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath
-// Retail 0x0019BF40: SidesList's DataChunk parse callback -- the BFME variant
-// of ZH SidesList::ParseSidesDataChunk (reference/CnC_Generals_Zero_Hour/
-// GeneralsMD/Code/GameEngine/Source/GameLogic/Map/SidesList.cpp:243-319).
-// Identity: direct sibling of the landed loadTeams (SidesList_rva0019BE80.cpp)
-// and reset/clear (SidesListReset.cpp / SidesListClearSideStorage.cpp) and
-// addPlayerByTemplate (SidesListAddPlayerByTemplate.cpp) bodies in this same
-// directory -- identical 0x630/0x64c TeamRec offsets, identical
-// clearSideStorageAt0019B4C0 clear-all, identical 0x18-byte side record at
-// this+0x2c stepping up to 32 slots (count cached at this+0x28).
-//
-// BFME diverges from the ZH source in five ways proven directly from the
-// disassembly: (1) this is a __thiscall member (this=SidesList*) taking only
-// (DataChunkInput&, DataChunkInfo*) -- ZH's static function took an unused
-// third void*userData and read the TheSidesList global instead of an
-// implicit this; (2) a version>=6 gated extra byte flag stored at this+0x668
-// right after the inlined clear(): `if (info->version>=6) m_flag668 =
-// (file.readByte()!=0);`; (3) a 9999 safety clamp on each side's build-list
-// count; (4) the team-list gate is narrowed to 2<=version<5 (ZH: unconditional
-// >=2); (5) an outright early return for version>=5 that skips the
-// PlayerScriptsList registration/parse/script-retrieval tail entirely (ZH
-// always ran it). info->version is a 16-bit field (word compares throughout).
-
-// Corrected attempt, 2026-09-22: 1195/1197 bytes, 351 masked differences.
-// This remains evidence, not matched source. The native Coord3D copy/assignment
-// variant is the closest measured candidate; its D8-byte frame differs from
-// retail CC. The released POD Coord3D variant has the right CC frame but is
-// 1179 bytes with 603 differences. Neither establishes the inlined type family.
-// See reverse/attempt_history/0x0019bf40/20260922-review.md for the independently
-// decoded behavior fixes and the unresolved coordinate-copy contract.
+// Primary body: 1197B / 47 relocations EXACT modulo relocation slots.
+// BFME's user memberwise Coord3D copy constructor is absent from the canonical
+// POD header; the canonical view emits 1181B and 616 masked differences here.
+// Native receiver/role and RET8 extent: identity_evidence/0019bf40-sideslist-bound-parser.md.
+// The member spelling is address-qualified because the original EA name is unproven.
+// Reference-expression handoff: attempt_support/20261113-0019bf40-reference-accessors.md.
+// class-gate: allow Coord3D exact 1197B body needs BFME's nontrivial memberwise copy constructor; canonical POD emits 1181B with 616 masked differences
 
 typedef int Int;
 
@@ -51,7 +27,6 @@ private:
 };
 
 #include "ascii_string.h"
-inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 struct Coord3D
 {
     Coord3D() {}
@@ -77,15 +52,17 @@ public:
 };
 
 class Q1Forwardee0000871A { public: void handle(int node); };
+extern "C" int _bfmeVftVE[];
 class BfmeParserRegistrationVE
 {
 public:
-    virtual ~BfmeParserRegistrationVE()
+    ~BfmeParserRegistrationVE()
     {
+        m_vftable = _bfmeVftVE;
         ((Q1Forwardee0000871A *)m_table)->handle((int)m_parser);
     }
-    virtual bool parse(DataChunkInput &, DataChunkInfo *) = 0;
 protected:
+    void *m_vftable;
     DataChunkInput *m_table;
     void *m_parser;
 };
@@ -94,7 +71,7 @@ class Rva00352810ParserRegistration : public BfmeParserRegistrationVE
 public:
     Rva00352810ParserRegistration(void *dataContext, void *localList,
         DataChunkInput *table, AsciiString *labelOverride);
-    virtual bool parse(DataChunkInput &, DataChunkInfo *);
+    bool parse(DataChunkInput &, const AsciiString &);
 private:
     void *m_0c;
     void *m_10;
@@ -130,6 +107,8 @@ private:
 	unsigned char m_pad04[4];		// +0x04 (Dict m_dict)
 public:
 	ScriptList *m_scripts;			// +0x08
+    ScriptList *getScriptList() { return m_scripts; }
+    void setScriptList(ScriptList *scripts) { m_scripts = scripts; }
 private:
 	unsigned char m_pad0c[0x0c];		// +0x0c..+0x18 (Rva0019BE80UnicodeStrings)
 };
@@ -139,6 +118,12 @@ class BuildListInfo
 public:
 	virtual ~BuildListInfo();
 	BuildListInfo();
+    void setInitiallyBuilt(bool value) { m_initiallyBuilt = value; }
+    void setWhiner(bool value) { m_whiner = value; }
+    void setUnsellable(bool value) { m_unsellable = value; }
+    void setRepairable(bool value) { m_repairable = value; }
+    BuildListInfo *getNext() const { return m_next; }
+    void setNextBuildList(BuildListInfo *next) { m_next = next; }
     void setLocation(Coord3D loc) { m_location=loc; }
     void setBuildingName(AsciiString name) { m_buildingName=name; }
     void setTemplateName(AsciiString name) { m_templateName=name; }
@@ -166,7 +151,8 @@ typedef char BuildListSize[sizeof(BuildListInfo)==0x8c?1:-1];
 class Rva0019BE80SidesList
 {
 public:
-	bool parseSidesDataChunk(DataChunkInput &file, DataChunkInfo *info);
+	bool parseSidesDataChunkAt0019BF40(DataChunkInput &file, DataChunkInfo *info);
+    int getNumSides() { return m_numSides; }
 
 private:
 	void clearSideStorageAt0019B4C0();
@@ -182,7 +168,7 @@ private:
 	unsigned char m_flag668;		// +0x668
 };
 
-bool Rva0019BE80SidesList::parseSidesDataChunk(DataChunkInput &file, DataChunkInfo *info)
+bool Rva0019BE80SidesList::parseSidesDataChunkAt0019BF40(DataChunkInput &file, DataChunkInfo *info)
 {
 	// TheSidesList->clear(): clearSideStorageAt0019B4C0() + both TeamRec
 	// clears + m_flag668=1, inlined (matches the landed reset()/
@@ -232,16 +218,16 @@ bool Rva0019BE80SidesList::parseSidesDataChunk(DataChunkInput &file, DataChunkIn
             loc.z=0;
             pBuildList->setLocation(loc);
 			pBuildList->m_angle = file.readReal();
-			pBuildList->m_initiallyBuilt = (file.readByte() != 0) ? 1 : 0;
+			pBuildList->setInitiallyBuilt(file.readByte());
 			pBuildList->m_numRebuilds = file.readInt();
 
 			if (info->m_version >= 3)
 			{
 				pBuildList->setScript(file.readAsciiString());
 				pBuildList->m_health = file.readInt();
-				pBuildList->m_whiner = (file.readByte() != 0) ? 1 : 0;
-				pBuildList->m_unsellable = (file.readByte() != 0) ? 1 : 0;
-				pBuildList->m_repairable = (file.readByte() != 0) ? 1 : 0;
+				pBuildList->setWhiner(file.readByte());
+				pBuildList->setUnsellable(file.readByte());
+				pBuildList->setRepairable(file.readByte());
 			}
 
 			// SidesInfo::addToBuildList(pBuildList, j), inlined; the side
@@ -259,21 +245,21 @@ bool Rva0019BE80SidesList::parseSidesDataChunk(DataChunkInput &file, DataChunkIn
 				}
 				else
 				{
-					if (pCur->m_next)
-						pCur = pCur->m_next;
+					if (pCur->getNext())
+						pCur = pCur->getNext();
 					else
 						break;
 				}
 			}
 			if (pCur == 0)
 			{
-				pBuildList->m_next = side->m_buildList;
+				pBuildList->setNextBuildList(side->m_buildList);
 				side->m_buildList = pBuildList;
 			}
 			else
 			{
-				pBuildList->m_next = pCur->m_next;
-				pCur->m_next = pBuildList;
+				pBuildList->setNextBuildList(pCur->getNext());
+				pCur->setNextBuildList(pBuildList);
 			}
 		}
 	}
@@ -290,9 +276,7 @@ bool Rva0019BE80SidesList::parseSidesDataChunk(DataChunkInput &file, DataChunkIn
 		}
 	}
 
-	if (info->m_version >= 5)
-		return true;
-
+	if (info->m_version < 5) {
 	ScriptList *scripts[32];
 	count=0;
 	Rva00352810ParserRegistration reg((void *)&scripts[0], (void *)&count, &file, (AsciiString *)info);
@@ -302,12 +286,12 @@ bool Rva0019BE80SidesList::parseSidesDataChunk(DataChunkInput &file, DataChunkIn
 
 	for (Int k = 0; k < count; k++)
 	{
-		if (k < m_numSides)
+		if (k < getNumSides())
 		{
-			ScriptList *pSL = getSideInfo(k)->m_scripts;
+			ScriptList *pSL = getSideInfo(k)->getScriptList();
 			if (pSL)
 				delete pSL;
-			getSideInfo(k)->m_scripts = scripts[k];
+			getSideInfo(k)->setScriptList(scripts[k]);
 		}
 		else
 		{
@@ -317,6 +301,7 @@ bool Rva0019BE80SidesList::parseSidesDataChunk(DataChunkInput &file, DataChunkIn
 		scripts[k] = 0;
 	}
 
+	}
 
 	return true;
 }
