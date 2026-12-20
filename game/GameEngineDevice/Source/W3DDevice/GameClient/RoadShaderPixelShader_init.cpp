@@ -136,15 +136,22 @@ void BoxSetTexture(unsigned stage, TextureBaseClass *&texture);
 		DX8Wrapper::render_state_changes++;                                                  \
 	}
 
+class TextureObject
+{
+public:
+	int m_head;							// +0x00
+	unsigned short m_refs;				// +0x04
+};
+
 class TextureHandle
 {
-    BFMETextureRelease *m_texture;
+    TextureObject *m_texture;
 public:
     TextureHandle() : m_texture(0) {}
     TextureHandle(const TextureHandle &other) : m_texture(other.m_texture) {
-        if (m_texture) ++*(unsigned short *)((char *)m_texture + 4);
+        if (m_texture) ++m_texture->m_refs;
     }
-    ~TextureHandle() { if (m_texture) m_texture->Release_Ref(); }
+    ~TextureHandle() { if (m_texture) reinterpret_cast<BFMETextureRelease *>(m_texture)->Release_Ref(); }
     operator TextureBaseClass *&() { return *(TextureBaseClass **)&m_texture; }
     operator TextureBaseClass &() { return *(TextureBaseClass *)&m_texture; }
 };
