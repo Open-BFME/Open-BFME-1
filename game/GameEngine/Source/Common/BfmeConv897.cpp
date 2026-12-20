@@ -143,12 +143,14 @@ void BfmeThingFHD::bfmeGoFHD()
 	}
 }
 
-void __stdcall bfmeTailFHG(void *a, void *b, int c, int d);
+// Retail calls the five-byte ILT entry for 0x42a270 with this signature.
+void j_0000f105();
+typedef void (__stdcall *BfmeTailFHGCall)(void *a, void *b, int c, int d);
 
 void __stdcall bfmeGoFHG(void *a, void *b, void *c, void *d)
 {
 	if (a)
-		bfmeTailFHG(a, b, 0, 0);
+		reinterpret_cast<BfmeTailFHGCall>(j_0000f105)(a, b, 0, 0);
 }
 
 // The thunk at 0x00017A12 reaches the matched ThingTemplate row 0x00144DC0.
