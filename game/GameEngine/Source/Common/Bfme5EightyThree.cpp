@@ -127,13 +127,6 @@ private:
 	int m_bfmeCursor;							// +0x834
 };
 
-int Gen_003D6440::bfmeFirstLive(void)
-{
-	while (m_bfmeCursor < 512)
-	{
-		if (m_bfmeSlots[m_bfmeCursor] != 0)
-			return m_bfmeSlots[m_bfmeCursor]->m_bfmeValue;
-		++m_bfmeCursor;
-	}
-	return 0;
-}
+// ?bfmeFirstLive@Gen_003D6440@@QAEHXZ (0x003D6440) is defined in
+// GameLogic/Pathfinder/PathfinderFindSafePathBfme.cpp, where its caller must see
+// the body (x87 lever); a second strong copy here duplicated it (link queue #103).

@@ -29537,7 +29537,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeFirst@Gen_0022A7F0@@QAEPAXXZ,,0x0022A7F0,47,game/GameEngine/Source/Common/Rva0022A7F0First.cpp,matched,volatile head reload and local definition order preserve retail walk registers
 ?bfmeFirst@Gen_00752E80@@QBEHXZ,,0x00752E80,48,game/GameEngine/Source/Common/Bfme5SeventyFive.cpp,matched,
 ?bfmeFirstEmpty@Gen_00581920@@QBEHXZ,,0x00581920,20,game/GameEngine/Source/Common/Bfme5TinyFive5.cpp,matched,
-?bfmeFirstLive@Gen_003D6440@@QAEHXZ,,0x003D6440,60,game/GameEngine/Source/Common/Bfme5EightyThree.cpp,matched,
+?bfmeFirstLive@Gen_003D6440@@QAEHXZ,,0x003D6440,60,game/GameEngine/Source/GameLogic/Pathfinder/PathfinderFindSafePathBfme.cpp,matched,
 ?bfmeFixNJ@BfmeThingNJ@@QAEXXZ,,0x005A4370,109,game/GameEngine/Source/Common/BfmeTwoHundredForty.cpp,matched,
 ?bfmeFixup@@YADPAVMeshClass@@@Z,,0x00739690,185,game/Libraries/Source/WWVegas/WW3D2/MeshShaderFixup.cpp,matched,BFME mesh shader fixup uses MeshClass virtual slots and model material layouts with refcount releases plus recursive thunk 0x0002C43A
 ?bfmeFlag9DB@BfmeThing9DB@@QAEXI@Z,,0x00409DB0,87,game/GameEngine/Source/Common/Rva00409DB0Flag.cpp,matched,Open-BFME5; flag and slot-empty then hold->go(1) and clear
