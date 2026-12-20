@@ -153,6 +153,10 @@ public:
 };
 
 MemoryPool *SiegeDeploySpecialPower_getPool(Object *object);
+// Nothing defines this spelling; its pin is the five-byte ILT ?j_0002fc7a@@YAXXZ,
+// a matched gen-thunk to the body at 0x001F8AB0 the retail call reaches, so bind
+// it there (docs/shape_levers.md, pinned-yet-unresolved).
+#pragma comment(linker, "/alternatename:?SiegeDeploySpecialPower_getPool@@YAPAVMemoryPool@@PAVObject@@@Z=?j_0002fc7a@@YAXXZ")
 
 class Rva00266340
 {
