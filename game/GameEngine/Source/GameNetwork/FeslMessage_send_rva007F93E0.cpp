@@ -10,11 +10,12 @@ extern int vftable_011296B0;
 // (slot zero the deleting destructor 0x007E8E70); bind the stand-in to it.
 #pragma comment(linker, "/alternatename:?vftable_011296B0@@3HA=??_7Rva00808CB0LanGameEntry@@6B@")
 
-class Rva007E86B0Base
+// The call at 0x007F9400 reaches the LAN base constructor at 0x007E86B0.
+class SnapshotDupReplica
 {
 public:
-	Rva007E86B0Base();
-	virtual ~Rva007E86B0Base();
+	SnapshotDupReplica();
+	virtual void crc();
 
 	int m_field04;
 };
@@ -37,8 +38,21 @@ struct Rva007F93E0Prefix
 	Byte m_10;
 };
 
-class Rva007F93E0Tail : public Rva007E86B0Base
+// The complete destructor at 0x007E86C0 restores the same base table.
+// Use the lifetime pattern already verified in Rva008038F0Sender.cpp.
+class Rva007E8810Message
 {
+public:
+	~Rva007E8810Message();
+};
+
+class __declspec(novtable) Rva007F93E0Tail : public SnapshotDupReplica
+{
+public:
+	~Rva007F93E0Tail()
+	{
+		reinterpret_cast<Rva007E8810Message *>(this)->~Rva007E8810Message();
+	}
 };
 
 class Rva007F93E0Envelope
