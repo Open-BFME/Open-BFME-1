@@ -68,11 +68,9 @@ public:
     Rva00895D30Dependencies *object00895D30() const { return m_object; }
 };
 
-class Rva00894D90Accessor
-{
-public:
-    static unsigned int decrement(unsigned int *value) { return --*value; }
-};
+// Keep the inlined reference count operations local. The out-of-line
+// accessor at 0x00894D90 is defined in Rva00894D90DecrementPointer.cpp.
+static inline unsigned int decrement(unsigned int *value) { return --*value; }
 
 class RefHandle008958D0
 {
@@ -82,7 +80,7 @@ public:
     ~RefHandle008958D0()
     {
         BfmeDropObjectA *o = m_object;
-        if (o && Rva00894D90Accessor::decrement(&o->m_refCount) == 0)
+        if (o && decrement(&o->m_refCount) == 0)
             delete o;
     }
     BfmeDropObjectA *m_object;
@@ -101,7 +99,7 @@ public:
     ~RefHandle008956C0()
     {
         BfmeDropObjectA *o = m_object;
-        if (o && Rva00894D90Accessor::decrement(&o->m_refCount) == 0)
+        if (o && decrement(&o->m_refCount) == 0)
             delete o;
     }
     BfmeDropObjectA *m_object;
@@ -180,6 +178,6 @@ void Rva00893030Manager::bfmeSubmitEVA(BfmeStrVKI *name)
                 bfmeSubmitEVA(&BfmeStrVKI(object->object00895D30()->m_entries[i].m_name));
         }
     }
-    if (Rva00894D90Accessor::decrement(&object->m_refCount) == 0)
+    if (decrement(&object->m_refCount) == 0)
         delete object;
 }
