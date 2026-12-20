@@ -208,7 +208,8 @@ private:
 
 // Visible so VC7.1 sees the coordinate is copied, not retained (the same lever
 // as setPathFromWaypoint 0x00270B40); independently matches 0x0026E4D0.
-void Path::prependNode( const Coord3D *pos, PathfindLayerEnum layer )
+// inline: a COMDAT helper copy; the strong retail body is PathNodeInsertion.cpp.
+inline void Path::prependNode( const Coord3D *pos, PathfindLayerEnum layer )
 {
 	PathNode *node = new PathNode( pos, layer );
 	PathNode *head = m_path;

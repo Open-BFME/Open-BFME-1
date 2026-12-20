@@ -204,7 +204,8 @@ void AIUpdateInterface::setPathFromWaypoint(const Waypoint *way,const Coord2D *o
  wakeUpNow();
 }
 
-void Path::prependNode(const Coord3D*pos,PathfindLayerEnum layer){
+// inline: a COMDAT helper copy; the strong retail body is PathNodeInsertion.cpp.
+inline void Path::prependNode(const Coord3D*pos,PathfindLayerEnum layer){
 PathNode *node=new PathNode(pos,layer);PathNode*old=head;
 node->opti=old;node->next=old;if(old)old->prev=node;head=node;optimized=false;if(tail==0)tail=node;
 }
