@@ -111,6 +111,12 @@ UnicodeString GetReplayFilenameFromListbox(GameWindow *listbox, Int index)
 //-------------------------------------------------------------------------------------------------
 /** Populate the listbox with the names of the available replay files */
 //-------------------------------------------------------------------------------------------------
+// Retail's PopulateReplayFileListbox (0x004E1450, 1774 B) is owned by
+// ReplayMenuPopulateReplayFileListbox.cpp. This Zero Hour body is not retail's but
+// anchors the rowed unwind funclets uw_00c3318d and uw_00c3f63e, so it stays under a
+// unit-local name; the calls below still bind the retail name.
+#define PopulateReplayFileListbox PopulateReplayFileListbox_LocalView
+// ?PopulateReplayFileListbox_LocalView@@YAXPAVGameWindow@@@Z absent-from-retail
 void PopulateReplayFileListbox(GameWindow *listbox)
 {
 	if (!TheMapCache)
@@ -272,6 +278,8 @@ void PopulateReplayFileListbox(GameWindow *listbox)
 	}
 	GadgetListBoxSetSelected(listbox, 0);
 }
+#undef PopulateReplayFileListbox
+void PopulateReplayFileListbox(GameWindow *listbox);
 
 //-------------------------------------------------------------------------------------------------
 /** Initialize the single player menu */

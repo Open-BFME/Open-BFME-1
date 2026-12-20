@@ -162055,7 +162055,7 @@ uw_00c33161,,0x00C33161,11,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;obj
 uw_00c3316c,,0x00C3316C,11,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L4011
 uw_00c33177,,0x00C33177,11,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L3372
 uw_00c33182,,0x00C33182,11,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L3372
-uw_00c3318d,,0x00C3318D,11,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/ReplayMenu.cpp,matched,gen-funclet;parent=?PopulateReplayFileListbox@@YAXPAVGameWindow@@@Z;object-symbol=$L47369
+uw_00c3318d,,0x00C3318D,11,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/ReplayMenu.cpp,matched,gen-funclet;parent=?PopulateReplayFileListbox_LocalView@@YAXPAVGameWindow@@@Z;object-symbol=$L47369
 uw_00c33198,,0x00C33198,11,game/gen_small/uw_gen_013.cpp,matched,gen-funclet;object-symbol=$L8397
 uw_00c331a3,,0x00C331A3,11,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L14800
 uw_00c331e0,,0x00C331E0,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L379
@@ -164451,7 +164451,7 @@ uw_00c3f5a9,,0x00C3F5A9,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;obje
 uw_00c3f5e0,,0x00C3F5E0,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1317
 uw_00c3f600,,0x00C3F600,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1317
 uw_00c3f620,,0x00C3F620,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1316
-uw_00c3f63e,,0x00C3F63E,11,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/ReplayMenu.cpp,matched,gen-funclet;parent=?PopulateReplayFileListbox@@YAXPAVGameWindow@@@Z;object-symbol=$L47363
+uw_00c3f63e,,0x00C3F63E,11,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/ReplayMenu.cpp,matched,gen-funclet;parent=?PopulateReplayFileListbox_LocalView@@YAXPAVGameWindow@@@Z;object-symbol=$L47363
 uw_00c3f65f,,0x00C3F65F,11,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L3426
 uw_00c3f66a,,0x00C3F66A,11,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L4074
 uw_00c3f675,,0x00C3F675,11,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L4065
