@@ -7,8 +7,11 @@ public:
 class Gen_007f0300 {
 public:
     void m();
+private:
+    void *m_vtable;
 };
-extern Gen_007f0300 g_bfme912B;
+// One vptr at 0x0130A580. The mutex handle occupies the next dword.
+Gen_007f0300 g_bfme912B;
 extern void *g_bfme912A;
 extern char g_bfme912Str[];
 extern "C" __declspec(dllimport) void *__stdcall CreateMutexA(void *, int, const char *);
