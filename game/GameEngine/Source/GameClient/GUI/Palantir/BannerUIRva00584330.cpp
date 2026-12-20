@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // Retail RVA 0x00584330 (435 bytes, ret 4). Places a banner in the first of
 // the two BannerUI banner slots that no movie entry occupies, and returns the
 // slot or -1. The banner type name comes from a game logic callee (ILT
@@ -12,32 +12,7 @@
 // table pointer of the lookup result is volatile because retail stores it to
 // the frame and nothing reads it back.
 
-template <typename T> class StringBase
-{
-	friend class AsciiString;
-	friend class UnicodeString;
-
-private:
-	StringBase() : m_data( 0 ) {}
-	StringBase( const T *text );
-	StringBase( const StringBase<T> &other );
-	~StringBase() { releaseBuffer(); }
-private:
-	void releaseBuffer();
-
-	void *m_data;
-};
-
-class AsciiString : private StringBase<char>
-{
-public:
-	AsciiString() : StringBase<char>() {}
-	AsciiString( const char *text ) : StringBase<char>( text ) {}
-	AsciiString( const AsciiString &other ) : StringBase<char>( other ) {}
-	~AsciiString() {}
-	AsciiString &operator=( const char *text );
-	void __cdecl format( AsciiString fmt, ... );
-};
+#include "ascii_string.h"
 
 class UnicodeString : private StringBase<unsigned short>
 {
