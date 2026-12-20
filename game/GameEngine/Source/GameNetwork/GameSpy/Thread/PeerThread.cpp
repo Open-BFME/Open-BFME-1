@@ -171,7 +171,7 @@ public:
 	virtual Bool getResponse( PeerResponse& resp );
 
 	virtual SerialAuthResult getSerialAuthResult( void ) { return m_serialAuth; }
-	void setSerialAuthResult( SerialAuthResult result ) { m_serialAuth = result; }
+	void setSerialAuthResult( SerialAuthResult result );
 
 	PeerThreadClass* getThread( void );
 
@@ -262,9 +262,9 @@ public:
 	Int findServer( SBServer server );
 
 	// get info about the game we are hosting
-	Bool isHosting( void ) { return m_isHosting; }
+	Bool isHosting( void );
 	void stopHostingAlready(PEER peer);
-	Bool hasPassword( void ) { return m_hasPassword; }
+	Bool hasPassword( void );
 	Bool allowObservers( void ) { return m_allowObservers; }
   Bool useStats(void) const { return m_useStats; }
 	std::string getMapName( void ) { return m_mapName; }
@@ -277,7 +277,7 @@ public:
 	UnsignedShort ladderPort( void ) { return m_ladderPort; }
 	std::string pingStr( void ) { return m_pingStr; }
 	std::string getPlayerName(Int idx); // defined at retail 0x00647810 in PeerThreadGetPlayerName.cpp
-	Int getPlayerWins(Int idx) { return m_playerWins[idx]; }
+	Int getPlayerWins(Int idx);
 	Int getPlayerLosses(Int idx) { return m_playerLosses[idx]; }
 	Int getPlayerProfileID(Int idx) { return m_playerProfileID[idx]; }
 	Int getPlayerFaction(Int idx) { return m_playerFactions[idx]; }
@@ -294,7 +294,7 @@ public:
 	void handleQMMatch(PEER peer, Int mapIndex, Int seed, char *playerName[MAX_SLOTS], char *playerIP[MAX_SLOTS], char *playerSide[MAX_SLOTS], char *playerColor[MAX_SLOTS], char *playerNAT[MAX_SLOTS]);
 	std::string getQMBotName( void ) { return m_matchbotName; }
 	Int getQMGroupRoom( void ) { return m_qmGroupRoom; }
-	Int getQMLadder( void ) { return m_qmInfo.QM.ladderID; }
+	Int getQMLadder( void );
 
 	Int getCurrentGroupRoom(void) { return m_groupRoomID; }
 
@@ -306,7 +306,7 @@ public:
 	void clearPlayerStats(RoomType roomType);
 #endif // USE_BROADCAST_KEYS
 
-	void setSawCompleteGameList(Bool val) { m_sawCompleteGameList = val; }
+	void setSawCompleteGameList(Bool val);
 	Bool getSawCompleteGameList() { return m_sawCompleteGameList; }
 
 private:
@@ -661,7 +661,7 @@ static void updateBuddyStatus( GameSpyBuddyStatus status, Int groupRoom = 0, std
 	TheGameSpyBuddyMessageQueue->addRequest(req);
 }
 
-static void createRoomCallback(PEER peer, PEERBool success, PEERJoinResult result, RoomType roomType, void *param)
+void createRoomCallback(PEER peer, PEERBool success, PEERJoinResult result, RoomType roomType, void *param)
 {
 	Int *s = (Int *)param;
 	if (s)
@@ -875,7 +875,7 @@ static void QRTeamKeyCallback
 	qr2_buffer_add(buffer, "");
 }
 
-static void QRKeyListCallback
+void QRKeyListCallback
 (
 	PEER peer,
 	qr2_key_type type,
@@ -1014,7 +1014,7 @@ static void NewPlayerListCallback
 	DEBUG_LOG(("NewPlayerListCallback\n"));
 }
 
-static void AuthenticateCDKeyCallback
+void AuthenticateCDKeyCallback
 (
 	PEER peer,
 	int result,
@@ -1104,624 +1104,19 @@ void checkQR2Queries( PEER peer, SOCKET sock )
 
 static UnsignedInt localIP = 0;
 
-// ?Thread_Function@PeerThreadClass@@ present-unmatched
-void PeerThreadClass::Thread_Function()
-{
-	try {
-	_set_se_translator( DumpExceptionInfo ); // Hook that allows stack trace.
+Bool PeerThreadClass::isHosting( void ) { return m_isHosting; }
 
-	PEER peer;
+Bool PeerThreadClass::hasPassword( void ) { return m_hasPassword; }
 
-	// Setup the callbacks.
-	///////////////////////
-	PEERCallbacks callbacks;
-	memset(&callbacks, 0, sizeof(PEERCallbacks));
-	callbacks.disconnected = disconnectedCallback;
-	//callbacks.readyChanged = readyChangedCallback;
-	callbacks.roomMessage = roomMessageCallback;
-	callbacks.playerMessage = playerMessageCallback;
-	callbacks.gameStarted = gameStartedCallback;
-	callbacks.playerJoined = playerJoinedCallback;
-	callbacks.playerLeft = playerLeftCallback;
-	callbacks.playerChangedNick = playerChangedNickCallback;
-	callbacks.playerFlagsChanged = playerFlagsChangedCallback;
-	callbacks.playerInfo = playerInfoCallback;
-	callbacks.roomUTM = roomUTMCallback;
-	callbacks.playerUTM = playerUTMCallback;
-	callbacks.globalKeyChanged = globalKeyChangedCallback;
-	callbacks.roomKeyChanged = roomKeyChangedCallback;
+Int PeerThreadClass::getPlayerWins(Int idx) { return m_playerWins[idx]; }
 
-	callbacks.qrServerKey = QRServerKeyCallback;
-	callbacks.qrPlayerKey = QRPlayerKeyCallback;
-	callbacks.qrTeamKey = QRTeamKeyCallback;
-	callbacks.qrKeyList = QRKeyListCallback;
-	callbacks.qrCount = QRCountCallback;
-	callbacks.qrAddError = QRAddErrorCallback;
-	callbacks.qrNatNegotiateCallback = QRNatNegotiateCallback;
+Int PeerThreadClass::getQMLadder( void ) { return m_qmInfo.QM.ladderID; }
 
-	callbacks.kicked = KickedCallback;
-	callbacks.newPlayerList = NewPlayerListCallback;
+void PeerThreadClass::setSawCompleteGameList(Bool val) { m_sawCompleteGameList = val; }
 
-	callbacks.param = this;
+void GameSpyPeerMessageQueue::setSerialAuthResult( SerialAuthResult result ) { m_serialAuth = result; }
 
-	m_qmGroupRoom = 0;
-
-	peer = peerInitialize( &callbacks );
-	DEBUG_ASSERTCRASH( peer != NULL, ("NULL peer!") );
-	m_isConnected = m_isConnecting = false;
-
-	qr2_register_key(EXECRC_KEY, EXECRC_STR);
-	qr2_register_key(INICRC_KEY, INICRC_STR);
-	qr2_register_key(PW_KEY, PW_STR);
-	qr2_register_key(OBS_KEY, OBS_STR);
-  qr2_register_key(USE_STATS_KEY, USE_STATS_STR);
-	qr2_register_key(LADIP_KEY, LADIP_STR);
-	qr2_register_key(LADPORT_KEY, LADPORT_STR);
-	qr2_register_key(PINGSTR_KEY, PINGSTR_STR);
-	qr2_register_key(NUMOBS_KEY, NUMOBS_STR);
-	qr2_register_key(NUMPLAYER_KEY, NUMPLAYER_STR);
-	qr2_register_key(MAXPLAYER_KEY, MAXPLAYER_STR);
-	qr2_register_key(NAME__KEY, NAME__STR "_");
-	qr2_register_key(WINS__KEY, WINS__STR "_");
-	qr2_register_key(LOSSES__KEY, LOSSES__STR "_");
-	qr2_register_key(FACTION__KEY, FACTION__STR "_");
-	qr2_register_key(COLOR__KEY, COLOR__STR "_");
-
-	const Int NumKeys = 15;
-	unsigned char allKeysArray[NumKeys] = {
-		/*
-		PID__KEY,
-		NAME__KEY,
-		WINS__KEY,
-		LOSSES__KEY,
-		FACTION__KEY,
-		COLOR__KEY,
-		*/
-		MAPNAME_KEY,
-		GAMEVER_KEY,
-		GAMENAME_KEY,
-		EXECRC_KEY,
-		INICRC_KEY,
-		PW_KEY,
-		OBS_KEY,
-    USE_STATS_KEY,
-		LADIP_KEY,
-		LADPORT_KEY,
-		PINGSTR_KEY,
-		NUMOBS_KEY,
-		NUMPLAYER_KEY,
-		MAXPLAYER_KEY,
-		HOSTNAME_KEY
-  };
-
-	/*
-	const char *allKeys = "\\pid_\\mapname\\gamever\\gamename" \
-		"\\" EXECRC_STR "\\" INICRC_STR \
-		"\\" PW_STR "\\" OBS_STR "\\" USE_STATS_STR "\\" LADIP_STR "\\" LADPORT_STR \
-		"\\" PINGSTR_STR "\\" NUMOBS_STR \
-		"\\" NUMPLAYER_STR "\\" MAXPLAYER_STR \
-		"\\" NAME__STR "_" "\\" WINS__STR "_" "\\" LOSSES__STR "_" "\\" FACTION__STR "_" "\\" COLOR__STR "_";
-	*/
-
-	const char * key = "username";
-	peerSetRoomWatchKeys(peer, StagingRoom, 1, &key, PEERTrue);
-	peerSetRoomWatchKeys(peer, GroupRoom, 1, &key, PEERTrue);
-
-	m_localRoomID = 0;
-	m_localStagingServerName = L"";
-
-	m_qmStatus = QM_IDLE;
-
-	// Setup which rooms to do pings and cross-pings in.
-	////////////////////////////////////////////////////
-	PEERBool pingRooms[NumRooms];
-	PEERBool crossPingRooms[NumRooms];
-	pingRooms[TitleRoom] = PEERFalse;
-	pingRooms[GroupRoom] = PEERFalse;
-	pingRooms[StagingRoom] = PEERFalse;
-	crossPingRooms[TitleRoom] = PEERFalse;
-	crossPingRooms[GroupRoom] = PEERFalse;
-	crossPingRooms[StagingRoom] = PEERFalse;
-	
-	/*********
-	First step, set our game authentication info
-	We could do:
-		strcpy(gcd_gamename,"ccgenzh");
-		strcpy(gcd_secret_key,"D6s9k3");
-	or
-		strcpy(gcd_gamename,"ccgeneralsb");
-		strcpy(gcd_secret_key,"whatever the key is");
-	...but this is more secure:
-	**********/
-	char gameName[12] = {0};
-	char secretKey[7] = {0};
-	/**
-	gameName[0]='c';gameName[1]='c';gameName[2]='g';gameName[3]='e';
-	gameName[4]='n';gameName[5]='e';gameName[6]='r';gameName[7]='a';
-	gameName[8]='l';gameName[9]='s';gameName[10]='b';gameName[11]='\0';
-	secretKey[0]='g';secretKey[1]='3';secretKey[2]='T';secretKey[3]='9';
-	secretKey[4]='s';secretKey[5]='2';secretKey[6]='\0';
-	/**/
-	gameName[0]='c';gameName[1]='c';gameName[2]='g';gameName[3]='e';
-	gameName[4]='n';gameName[5]='z';gameName[6]='h';gameName[7]='\0';
-	secretKey[0]='D';secretKey[1]='6';secretKey[2]='s';secretKey[3]='9';
-	secretKey[4]='k';secretKey[5]='3';secretKey[6]='\0';
-	/**/
-
-	// Set the title.
-	/////////////////
-	if(!peerSetTitle( peer , gameName, secretKey, gameName, secretKey, GetRegistryVersion(), 30, PEERTrue, pingRooms, crossPingRooms))
-	{
-		DEBUG_CRASH(("Error setting title"));
-		peerShutdown( peer );
-		peer = NULL;
-		return;
-	}
-
-	OptionPreferences pref;
-	UnsignedInt preferredIP = INADDR_ANY;
-	UnsignedInt selectedIP = pref.getOnlineIPAddress();
-	DEBUG_LOG(("Looking for IP %X\n", selectedIP));
-	IPEnumeration IPs;
-	EnumeratedIP *IPlist = IPs.getAddresses();
-	while (IPlist)
-	{
-		DEBUG_LOG(("Looking at IP %s\n", IPlist->getIPstring().str()));
-		if (selectedIP == IPlist->getIP())
-		{
-			preferredIP = IPlist->getIP();
-			DEBUG_LOG(("Connecting to GameSpy chat server via IP address %8.8X\n", preferredIP));
-			break;
-		}
-		IPlist = IPlist->getNext();
-	}
-	chatSetLocalIP(preferredIP);
-
-	UnsignedInt preferredQRPort = 0;
-	AsciiString selectedQRPort = pref["GameSpyQRPort"];
-	if (selectedQRPort.isNotEmpty())
-	{
-		preferredQRPort = atoi(selectedQRPort.str());
-	}
-
-	PeerRequest incomingRequest;
-	while ( running )
-	{
-		// deal with requests
-		if (TheGameSpyPeerMessageQueue->getRequest(incomingRequest))
-		{
-			DEBUG_LOG(("TheGameSpyPeerMessageQueue->getRequest() got request of type %d\n", incomingRequest.peerRequestType));
-			switch (incomingRequest.peerRequestType)
-			{
-			case PeerRequest::PEERREQUEST_LOGIN:
-				{
-				m_isConnecting = true;
-				m_originalName = incomingRequest.nick;
-				m_loginName = incomingRequest.nick;
-				m_profileID = incomingRequest.login.profileID;
-				m_password = incomingRequest.password;
-				m_email = incomingRequest.email;
-				peerConnect( peer, incomingRequest.nick.c_str(), incomingRequest.login.profileID, nickErrorCallbackWrapper, connectCallbackWrapper, this, PEERTrue );
-#ifdef SERVER_DEBUGGING
-				DEBUG_LOG(("After peerConnect()\n"));
-				CheckServers(peer);
-#endif // SERVER_DEBUGGING
-				if (m_isConnected)
-				{
-					SerialAuthResult ret = doCDKeyAuthentication( peer );
-					if (ret != SERIAL_OK)
-					{
-						m_isConnecting = m_isConnected = false;
-						MESSAGE_QUEUE->setSerialAuthResult( ret );
-						peerDisconnect( peer );
-					}
-				}
-				m_isConnecting = false;
-
-				// check our connection
-				//if (m_isConnected)
-				//{
-				//	GetLocalChatConnectionAddress("peerchat.gamespy.com", 6667, localIP);
-				//}
-				}
-
-				break;
-
-			case PeerRequest::PEERREQUEST_LOGOUT:
-				m_isConnecting = m_isConnected = false;
-				peerDisconnect( peer );
-				break;
-
-			case PeerRequest::PEERREQUEST_JOINGROUPROOM:
-				m_groupRoomID = incomingRequest.groupRoom.id;
-				isThreadHosting = 0; // debugging
-				s_lastStateChangedHeartbeat = 0;
-				s_wantStateChangedHeartbeat = FALSE;
-				peerStopGame( peer );
-				peerLeaveRoom( peer, GroupRoom, NULL );
-				peerLeaveRoom( peer, StagingRoom, NULL );
-				if (qr2Sock != INVALID_SOCKET)
-				{
-					closesocket(qr2Sock);
-					qr2Sock = INVALID_SOCKET;
-				}
-				m_isHosting = false;
-				m_localRoomID = m_groupRoomID;
-				DEBUG_LOG(("Requesting to join room %d in thread %X\n", m_localRoomID, this));
-				peerJoinGroupRoom( peer, incomingRequest.groupRoom.id, joinRoomCallback, (void *)this, PEERTrue );
-				break;
-
-			case PeerRequest::PEERREQUEST_LEAVEGROUPROOM:
-				m_groupRoomID = 0;
-				updateBuddyStatus( BUDDY_ONLINE );
-				peerLeaveRoom( peer, GroupRoom, NULL );
-				peerLeaveRoom( peer, StagingRoom, NULL ); m_isHosting = false;
-				break;
-
-			case PeerRequest::PEERREQUEST_JOINSTAGINGROOM:
-				{
-					m_groupRoomID = 0;
-					updateBuddyStatus( BUDDY_ONLINE );
-					peerLeaveRoom( peer, GroupRoom, NULL );
-					peerLeaveRoom( peer, StagingRoom, NULL ); m_isHosting = false;
-					SBServer server = findServerByID(incomingRequest.stagingRoom.id);
-					m_localStagingServerName = incomingRequest.text;
-					DEBUG_LOG(("Setting m_localStagingServerName to [%ls]\n", m_localStagingServerName.c_str()));
-					m_localRoomID = incomingRequest.stagingRoom.id;
-					DEBUG_LOG(("Requesting to join room %d\n", m_localRoomID));
-					if (server)
-					{
-						peerJoinStagingRoom( peer, server, incomingRequest.password.c_str(), joinRoomCallback, (void *)this, PEERTrue );
-					}
-					else
-					{
-						PeerResponse resp;
-						resp.peerResponseType = PeerResponse::PEERRESPONSE_JOINSTAGINGROOM;
-						resp.joinStagingRoom.id = incomingRequest.stagingRoom.id;
-						resp.joinStagingRoom.ok = FALSE;
-						resp.joinStagingRoom.result = PEERJoinFailed;
-						TheGameSpyPeerMessageQueue->addResponse(resp);
-					}
-				}
-				break;
-
-			case PeerRequest::PEERREQUEST_LEAVESTAGINGROOM:
-				m_groupRoomID = 0;
-				updateBuddyStatus( BUDDY_ONLINE );
-				peerLeaveRoom( peer, GroupRoom, NULL );
-				peerLeaveRoom( peer, StagingRoom, NULL );
-				isThreadHosting = 0; // debugging
-				s_lastStateChangedHeartbeat = 0;
-				s_wantStateChangedHeartbeat = FALSE;
-				if (m_isHosting)
-				{
-					peerStopGame( peer );
-					if (qr2Sock != INVALID_SOCKET)
-					{
-						closesocket(qr2Sock);
-						qr2Sock = INVALID_SOCKET;
-					}
-					m_isHosting = false;
-				}
-				break;
-
-			case PeerRequest::PEERREQUEST_MESSAGEPLAYER:
-				{
-					std::string s = WideCharStringToMultiByte(incomingRequest.text.c_str());
-					peerMessagePlayer( peer, incomingRequest.nick.c_str(), s.c_str(), (incomingRequest.message.isAction)?ActionMessage:NormalMessage );
-				}
-				break;
-
-			case PeerRequest::PEERREQUEST_MESSAGEROOM:
-				{
-					std::string s = WideCharStringToMultiByte(incomingRequest.text.c_str());
-					peerMessageRoom( peer, (m_groupRoomID)?GroupRoom:StagingRoom, s.c_str(), (incomingRequest.message.isAction)?ActionMessage:NormalMessage );
-				}
-				break;
-
-			case PeerRequest::PEERREQUEST_PUSHSTATS:
-				{
-					DEBUG_LOG(("PEERREQUEST_PUSHSTATS: stats are %d,%d,%d,%d,%d,%d\n",
-						incomingRequest.statsToPush.locale, incomingRequest.statsToPush.wins, incomingRequest.statsToPush.losses, incomingRequest.statsToPush.rankPoints, incomingRequest.statsToPush.side, incomingRequest.statsToPush.preorder));
-
-					// Testing alternate way to push stats
-#ifdef USE_BROADCAST_KEYS
-					_snprintf(s_valueBuffers[0], 20, "%d", incomingRequest.statsToPush.locale);
-					_snprintf(s_valueBuffers[1], 20, "%d", incomingRequest.statsToPush.wins);
-					_snprintf(s_valueBuffers[2], 20, "%d", incomingRequest.statsToPush.losses);
-					_snprintf(s_valueBuffers[3], 20, "%d", incomingRequest.statsToPush.rankPoints);
-					_snprintf(s_valueBuffers[4], 20, "%d", incomingRequest.statsToPush.side);
-					_snprintf(s_valueBuffers[5], 20, "%d", incomingRequest.statsToPush.preorder);
-					pushStatsToRoom(peer);
-#else
-					const char *keys[6] = { "locale", "wins", "losses", "points", "side", "pre" };
-					char valueStrings[6][20];
-					char *values[6] = { valueStrings[0], valueStrings[1], valueStrings[2],
-						valueStrings[3], valueStrings[4], valueStrings[5]};
-					_snprintf(values[0], 20, "%d", incomingRequest.statsToPush.locale);
-					_snprintf(values[1], 20, "%d", incomingRequest.statsToPush.wins);
-					_snprintf(values[2], 20, "%d", incomingRequest.statsToPush.losses);
-					_snprintf(values[3], 20, "%d", incomingRequest.statsToPush.rankPoints);
-					_snprintf(values[4], 20, "%d", incomingRequest.statsToPush.side);
-					_snprintf(values[5], 20, "%d", incomingRequest.statsToPush.preorder);
-					peerSetGlobalKeys(peer, 6, (const char **)keys, (const char **)values);
-					peerSetGlobalWatchKeys(peer, GroupRoom,   0, NULL, PEERFalse);
-					peerSetGlobalWatchKeys(peer, StagingRoom, 0, NULL, PEERFalse);
-					peerSetGlobalWatchKeys(peer, GroupRoom,   6, keys, PEERTrue);
-					peerSetGlobalWatchKeys(peer, StagingRoom, 6, keys, PEERTrue);
-#endif
-				}
-				break;
-				
-			case PeerRequest::PEERREQUEST_SETGAMEOPTIONS:
-				{
-					m_mapName = incomingRequest.gameOptsMapName;
-					m_numPlayers = incomingRequest.gameOptions.numPlayers;
-					m_numObservers = incomingRequest.gameOptions.numObservers;
-					m_maxPlayers = incomingRequest.gameOptions.maxPlayers;
-					DEBUG_LOG(("peerStateChanged(): Marking game options state as changed - %d players, %d observers\n", m_numPlayers, m_numObservers));
-					for (Int i=0; i<MAX_SLOTS; ++i)
-					{
-						m_playerNames[i] = incomingRequest.gameOptsPlayerNames[i];
-						m_playerWins[i] = incomingRequest.gameOptions.wins[i];
-						m_playerLosses[i] = incomingRequest.gameOptions.losses[i];
-						m_playerProfileID[i] = incomingRequest.gameOptions.profileID[i];
-						m_playerFactions[i] = incomingRequest.gameOptions.faction[i];
-						m_playerColors[i] = incomingRequest.gameOptions.color[i];
-					}
-
-					s_wantStateChangedHeartbeat = TRUE;
-
-					/*
-					peerStateChanged( peer );
-
-#ifdef DEBUG_LOGGING
-					static UnsignedInt prev = 0;
-					UnsignedInt now = timeGetTime();
-					UnsignedInt diff = now - prev;
-					prev = now;
-#endif
-					STATECHANGED_LOG(("peerStateChanged() at time %d (difference of %d ms)\n", now, diff));
-					*/
-
-					peerUTMRoom( peer, StagingRoom, "SL/", incomingRequest.options.c_str(), PEERFalse ); // send the full string to people in the room
-				}
-				break;
-
-			case PeerRequest::PEERREQUEST_GETEXTENDEDSTAGINGROOMINFO:
-				{
-					SBServer server = findServerByID( incomingRequest.stagingRoom.id );
-					if (server)
-					{
-						DEBUG_LOG(("Requesting full update on a game\n"));
-						peerUpdateGame( peer, server, PEERTrue );
-					}
-					else
-					{
-						DEBUG_LOG(("Tried to update non-existent server!\n"));
-					}
-				}
-				break;
-
-			case PeerRequest::PEERREQUEST_CREATESTAGINGROOM:
-				{
-					Int oldGroupID = m_groupRoomID;
-					m_groupRoomID = 0;
-					updateBuddyStatus( BUDDY_ONLINE );
-					if (!incomingRequest.stagingRoomCreation.restrictGameList)
-					{
-						peerLeaveRoom( peer, GroupRoom, NULL );
-						peerLeaveRoom( peer, StagingRoom, NULL );
-					}
-					m_isHosting = TRUE;
-
-					Int res = PEERJoinFailed;
-					if (qr2Sock == INVALID_SOCKET)
-					{
-						// allocate a port
-						if (preferredQRPort < 1024)
-						{
-							preferredQRPort = 6500 + (ntohl(localIP) & 0xff);
-						}
-						DEBUG_LOG(("Using %8.8X:%d for QR2\n", ntohl(localIP), preferredQRPort));
-					}
-					else
-					{
-						closesocket(qr2Sock);
-						qr2Sock = INVALID_SOCKET;
-					}
-					qr2Sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
-					struct sockaddr_in saddr;
-					saddr.sin_port=htons(preferredQRPort);
-					saddr.sin_addr.s_addr=localIP;
-					saddr.sin_family=AF_INET;
-					if (bind(qr2Sock, (sockaddr *)&saddr, sizeof(saddr)) != 0)
-					{
-						DEBUG_LOG(("Could not bind to %d!  Falling back to GameSpy's default port\n", preferredQRPort));
-						closesocket(qr2Sock);
-						qr2Sock = INVALID_SOCKET;
-						preferredQRPort = 0;
-					}
-					std::string compositeGame = m_loginName;
-					compositeGame.append(" ");
-					compositeGame.append(WideCharStringToMultiByte(incomingRequest.text.c_str()));
-					m_localStagingServerName = incomingRequest.text;
-					m_playerNames[0] = m_loginName;
-					peerCreateStagingRoomWithSocket(peer, compositeGame.c_str(), MAX_SLOTS, incomingRequest.password.c_str(), qr2Sock, preferredQRPort, createRoomCallback, (void *)&res, PEERTrue);
-					//peerCreateStagingRoomWithSocket(peer, WideCharStringToMultiByte(incomingRequest.text.c_str()).c_str(), MAX_SLOTS, incomingRequest.password.c_str(), qr2Sock, preferredQRPort, createRoomCallback, (void *)&res, PEERTrue);
-					DEBUG_LOG(("PEERREQUEST_CREATESTAGINGROOM - creating staging room, name is %ls, passwd is %s, result = %d\n",
-						incomingRequest.text.c_str(), incomingRequest.password.c_str(), res));
-
-					PeerResponse resp;
-					resp.peerResponseType = PeerResponse::PEERRESPONSE_CREATESTAGINGROOM;
-					resp.createStagingRoom.result = res;
-					TheGameSpyPeerMessageQueue->addResponse(resp);
-
-					if (res != PEERJoinSuccess && res != PEERAlreadyInRoom)
-					{
-						m_localRoomID = oldGroupID;
-						DEBUG_LOG(("Requesting to join room %d\n", m_localRoomID));
-						if (incomingRequest.stagingRoomCreation.restrictGameList)
-						{
-							peerLeaveRoom( peer, StagingRoom, NULL );
-						}
-						else
-						{
-							peerJoinGroupRoom( peer, oldGroupID, joinRoomCallback, (void *)this, PEERTrue );
-						}
-						m_isHosting = FALSE;
-						m_localStagingServerName = L"";
-						m_playerNames[0] = "";
-					}
-					else
-					{
-						if (incomingRequest.stagingRoomCreation.restrictGameList)
-						{
-							peerLeaveRoom( peer, GroupRoom, NULL );
-						}
-						isThreadHosting = 1; // debugging
-						s_lastStateChangedHeartbeat = timeGetTime(); // wait the full interval before updating state
-						s_wantStateChangedHeartbeat = FALSE;
-						m_isHosting = TRUE;
-						m_allowObservers = incomingRequest.stagingRoomCreation.allowObservers;
-            m_useStats = incomingRequest.stagingRoomCreation.useStats;
-						m_mapName = "";
-						for (Int i=0; i<MAX_SLOTS; ++i)
-						{
-							m_playerNames[i] = "";
-							m_playerWins[i] = 0;
-							m_playerLosses[i] = 0;
-							m_playerProfileID[i] = 0;
-							m_playerFactions[i] = 0;
-							m_playerColors[i] = 0;
-						}
-						if (incomingRequest.password.length() > 0)
-							m_hasPassword = true;
-						else
-							m_hasPassword = false;
-						m_playerNames[0] = m_loginName;
-						m_exeCRC = incomingRequest.stagingRoomCreation.exeCRC;
-						m_iniCRC = incomingRequest.stagingRoomCreation.iniCRC;
-						m_gameVersion = incomingRequest.stagingRoomCreation.gameVersion;
-						m_localStagingServerName = incomingRequest.text;
-						m_ladderIP = incomingRequest.ladderIP;
-						m_pingStr = incomingRequest.hostPingStr;
-						m_ladderPort = incomingRequest.stagingRoomCreation.ladPort;
-
-#ifdef USE_BROADCAST_KEYS
-						pushStatsToRoom(peer);
-#endif // USE_BROADCAST_KEYS
-
-						DEBUG_LOG(("Setting m_localStagingServerName to [%ls]\n", m_localStagingServerName.c_str()));
-						updateBuddyStatus( BUDDY_STAGING, 0, WideCharStringToMultiByte(m_localStagingServerName.c_str()) );
-					}
-				}
-				break;
-
-			case PeerRequest::PEERREQUEST_STARTGAMELIST:
-				{
-					m_sawCompleteGameList = FALSE;
-					PeerResponse resp;
-					resp.peerResponseType = PeerResponse::PEERRESPONSE_STAGINGROOM;
-					resp.stagingRoom.action = PEER_CLEAR;
-					resp.stagingRoom.isStaging = TRUE;
-					resp.stagingRoom.percentComplete = 0;
-					clearServers();
-					TheGameSpyPeerMessageQueue->addResponse(resp);
-					peerStartListingGames( peer, allKeysArray, NumKeys, (incomingRequest.gameList.restrictGameList?"~":NULL), listingGamesCallback, this );
-				}
-				break;
-
-			case PeerRequest::PEERREQUEST_STOPGAMELIST:
-				{
-					peerStopListingGames( peer );
-				}
-				break;
-				
-			case PeerRequest::PEERREQUEST_STARTGAME:
-				{
-					peerStartGame( peer, NULL, PEER_STOP_REPORTING);
-				}
-				break;
-
-			case PeerRequest::PEERREQUEST_UTMPLAYER:
-				{
-					if (incomingRequest.nick.length() > 0)
-					{
-						peerUTMPlayer( peer, incomingRequest.nick.c_str(), incomingRequest.id.c_str(), incomingRequest.options.c_str(), PEERFalse );
-					}
-				}
-				break;
-
-			case PeerRequest::PEERREQUEST_UTMROOM:
-				{
-					peerUTMRoom( peer, (incomingRequest.UTM.isStagingRoom)?StagingRoom:GroupRoom, incomingRequest.id.c_str(), incomingRequest.options.c_str(), PEERFalse );
-				}
-				break;
-
-			case PeerRequest::PEERREQUEST_STARTQUICKMATCH:
-				{
-					m_qmInfo = incomingRequest;
-					doQuickMatch( peer );
-				}
-				break;
-
-			}
-		}
-
-		if (isThreadHosting && s_wantStateChangedHeartbeat)
-		{
-			UnsignedInt now = timeGetTime();
-			if (now > s_lastStateChangedHeartbeat + s_heartbeatInterval)
-			{
-				s_lastStateChangedHeartbeat = now;
-				s_wantStateChangedHeartbeat = FALSE;
-				peerStateChanged( peer );
-
-#ifdef DEBUG_LOGGING
-				static UnsignedInt prev = 0;
-				UnsignedInt now = timeGetTime();
-				UnsignedInt diff = now - prev;
-				prev = now;
-#endif
-				STATECHANGED_LOG(("peerStateChanged() at time %d (difference of %d ms)\n", now, diff));
-			}
-		}
-
-		// update the network
-		PEERBool isConnected = PEERTrue;
-		isConnected = peerIsConnected( peer );
-		if ( isConnected == PEERTrue )
-		{
-			if (qr2Sock != INVALID_SOCKET)
-			{
-				// check hosting activity
-				checkQR2Queries( peer, qr2Sock );
-			}
-			peerThink( peer );
-		}
-
-		// end our timeslice
-		Switch_Thread();
-	}
-
-	DEBUG_LOG(("voluntarily ending peer thread %d\n", running));
-	peerShutdown( peer );
-
-	} catch ( ... ) {
-		DEBUG_CRASH(("Exception in peer thread!"));
-
-		try {
-			PeerResponse resp;
-			resp.peerResponseType = PeerResponse::PEERRESPONSE_DISCONNECT;
-			resp.discon.reason = DISCONNECT_LOSTCON;
-			TheGameSpyPeerMessageQueue->addResponse(resp);
-		}
-		catch (...)
-		{
-		}
-	}
-}
+// Thread_Function is defined in PeerThread_ThreadFunction.cpp (retail 0x0064FB90).
 
 static void qmProfileIDCallback( PEER peer, PEERBool success, const char *nick, int profileID, void *param )
 {
