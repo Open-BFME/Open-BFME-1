@@ -133,8 +133,47 @@ public:
 
 extern GameWindowManager *TheWindowManager;
 
-int __cdecl getListboxBottomEntry(ListboxData *listData);
-typedef int (__fastcall *GetListboxBottomEntryCall)(ListboxData *listData);
+struct AddEntryTextListRow
+{
+	int listHeight;
+	short rowTop;
+	short unused6;
+	void *cell;
+};
+
+struct AddEntryTextListView
+{
+	char unused00[0x18];
+	AddEntryTextListRow *listData;		// +0x18
+	char unused1c[0x10];
+	short endPos;				// +0x2c
+	char unused2e[0x0e];
+	short displayHeight;			// +0x3c
+	char unused3e[6];
+	short displayPos;			// +0x44
+};
+
+// Retail's 0x004B6BA0 is a register-convention static of GadgetListBox.cpp;
+// like GadgetListBox.cpp and GadgetListBoxInput.cpp, this split TU keeps its
+// own static copy so the compiler picks that convention and the call binds by
+// the pinned ?getListboxBottomEntry@@YAHPAU_ListboxData@@@Z.
+static int getListboxBottomEntry(ListboxData *raw)
+{
+	AddEntryTextListView *list = (AddEntryTextListView *)raw;
+	for (int entry = list->endPos - 1;; --entry)
+	{
+		if (entry < 0)
+			return 0;
+		if (list->listData[entry].listHeight == list->displayPos + list->displayHeight)
+			return entry;
+		if (list->listData[entry].listHeight < list->displayPos + list->displayHeight)
+		{
+			if (entry != list->endPos - 1)
+				return entry + 1;
+			return entry;
+		}
+	}
+}
 bool GadgetListBoxIsFull(GameWindow *window);
 void GadgetListBoxSetBottomVisibleEntry(GameWindow *window, Int newPos);
 
@@ -168,7 +207,7 @@ Int GadgetListBoxAddEntryText(GameWindow *listbox, UnicodeString text,
 	if (bottomData == 0)
 		oldBottomIndex = 0;
 	else
-		oldBottomIndex = ((GetListboxBottomEntryCall)getListboxBottomEntry)(bottomData);
+		oldBottomIndex = getListboxBottomEntry(bottomData);
 
 	index = TheWindowManager->winSendSystemMsg(listbox, 0x4011,
 		(WindowMsgData)&addInfo, (WindowMsgData)color);
