@@ -451,7 +451,7 @@ __declspec(noinline) void AIPlayer::getPlayerStructureBounds(Region2D *bounds, I
 	}
 }
 
-__declspec(noinline) Int AIPlayer::getPlayerSuperweaponValue(Coord3D *searchCenter, Int playerIndex,
+inline __declspec(noinline) Int AIPlayer::getPlayerSuperweaponValue(Coord3D *searchCenter, Int playerIndex,
 	Real searchRadius)
 {
 	if (searchRadius < 4 * 10.0f)
