@@ -4969,39 +4969,7 @@ void ScriptActions::doNamedUseCommandButtonAbility( const AsciiString& unit, con
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doNamedUseCommandButtonAbilityOnNamed_Thunk.cpp
-// ?doNamedUseCommandButtonAbilityOnNamed@ScriptActions@@IAEXABVAsciiString@@00@Z present-unmatched
-void ScriptActions::doNamedUseCommandButtonAbilityOnNamed( const AsciiString& unit, const AsciiString& ability, const AsciiString& target )
-{
-	Object *theObj = TheScriptEngine->getUnitNamed( unit );
-	Object *theTarget = TheScriptEngine->getUnitNamed( target );
-	
-	//Sanity check
-	if( !theObj || !theTarget )
-	{
-		return;
-	}
-
-	const CommandSet *commandSet = TheControlBar->findCommandSet( theObj->getCommandSetString() );
-	if( commandSet )
-	{
-		for( Int i = 0; i < MAX_COMMANDS_PER_SET; i++ )
-		{
-			//Get the command button.
-			const CommandButton *commandButton = commandSet->getCommandButton(i);
-
-			if( commandButton )
-			{
-				if( !commandButton->getName().isEmpty() )
-				{
-					if( commandButton->getName() == ability )
-					{
-						theObj->doCommandButtonAtObject( commandButton, theTarget, CMD_FROM_SCRIPT );
-					}
-				}
-			}
-		}
-	}
-}
+// Defined in ScriptActions_doNamedUseCommandButtonAbilityOnNamed_Thunk.cpp (retail 0x002F9E40).
 
 //-------------------------------------------------------------------------------------------------
 /** doNamedUseCommandButtonAbilityAtWaypoint */
