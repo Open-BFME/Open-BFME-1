@@ -311,11 +311,10 @@ void AttackStateMachine::loadPostProcess( void )
 //----------------------------------------------------------------------------------------------------------
 static Bool inWeaponRangeObject(State *thisState, void* userData);
 
-// ?emitAttackStateMachineDependencies@@YAXXZ absent-from-retail
-void emitAttackStateMachineDependencies()
+// ?emitAttackStateMachineDependencies@@YAXPAVContinueState@@@Z absent-from-retail
+void emitAttackStateMachineDependencies(ContinueState *state)
 {
 	Bool (*volatile keepCondition)(State *, void *) = inWeaponRangeObject;
-	StateMachine *machine = NULL;
 	(void)keepCondition;
 	// Retain this TU's matched delete wrappers without emitting duplicate state
 	// constructor definitions owned by AIAttackActionStates.cpp.
@@ -325,7 +324,11 @@ void emitAttackStateMachineDependencies()
 		0, AIAttackFireWeaponState::AIAttackFireWeaponState_GLUE_NOT_IMPLEMENTED);
 	AIAttackPursueTargetState::operator delete(0, AIAttackPursueTargetState::AIAttackPursueTargetState_GLUE_NOT_IMPLEMENTED);
 	AIAttackApproachTargetState::operator delete(0, AIAttackApproachTargetState::AIAttackApproachTargetState_GLUE_NOT_IMPLEMENTED);
-	(void)newInstance(ContinueState)(machine);
+	// Keep these inline state methods and the placement delete without
+	// asking the compiler to emit the constructor owned by ContinueStateCtorThunk.cpp.
+	state->ContinueState::onEnter();
+	state->ContinueState::update();
+	ContinueState::operator delete(0, ContinueState::ContinueState_GLUE_NOT_IMPLEMENTED);
 	FailureState::operator delete(0, FailureState::FailureState_GLUE_NOT_IMPLEMENTED);
 }
 
