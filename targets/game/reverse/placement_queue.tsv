@@ -1,4 +1,3 @@
-game/GameEngine/Source/Common/System/BuildListInfo_getTemplateName.cpp	game/GameEngine/Source/GameLogic/Map/BuildListInfo_getTemplateName.cpp	BuildListInfo
 game/GameEngine/Source/GameClient/GUI/BannerUIRva005841D0.cpp	game/GameEngine/Source/GameClient/GUI/Palantir/BannerUIRva005841D0.cpp	EA
 game/GameEngine/Source/GameClient/GUI/BannerUIRva00584330.cpp	game/GameEngine/Source/GameClient/GUI/Palantir/BannerUIRva00584330.cpp	EA
 game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOptionsInitGadget.cpp	game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/BfmeAptScreenOptionsInitGadget.cpp	EA
