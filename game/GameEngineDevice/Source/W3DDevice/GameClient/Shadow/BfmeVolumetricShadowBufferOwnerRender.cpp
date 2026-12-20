@@ -130,6 +130,8 @@ struct BfmeShadowBufferEntry
 	#pragma comment(linker, "/alternatename:?fill@BfmeShadowBufferEntry@@QAEXPAE@Z=?j_00034be9@@YAXXZ")
 	void render(void *vertex, unsigned short vertexCount, void *index,
 		unsigned short *scratch);
+	// Pinned to the ILT ?j_0003d253@@YAXXZ (target 0x007C2490), bind it there too.
+	#pragma comment(linker, "/alternatename:?render@BfmeShadowBufferEntry@@QAEXPAXG0PAG@Z=?j_0003d253@@YAXXZ")
 };
 
 struct BfmeShadowVector3
