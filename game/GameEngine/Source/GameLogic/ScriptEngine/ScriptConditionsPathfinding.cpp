@@ -10,7 +10,7 @@
 //   0x00326830  evaluateTeamCanPathToWaypoint   team's lead -> waypoint
 //   0x003268D0  evaluateTeamCanPathToNamed      team's lead -> named unit
 //
-// All three end in the same call -- TheAI->pathfinder()->slowDoesPathExist with
+// All three end in the same call -- TheAI->pathfinder()->slowDoesPathExistRva003EDF90 with
 // a null blocker -- and differ only in where the two Coord3D's come from: an
 // Object's position at +0x38, or a Waypoint's location at +0x0C. They sat in
 // three files that each carried a private copy of AsciiString, Parameter,
@@ -153,7 +153,7 @@ public:
 class Pathfinder
 {
 public:
-	Bool slowDoesPathExist(Object *, const Coord3D *, const Coord3D *, ObjectID);
+	Bool slowDoesPathExistRva003EDF90(Object *, const Coord3D *, const Coord3D *, ObjectID);
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AI.h
@@ -193,7 +193,7 @@ Bool ScriptConditions::evaluateNamedCanPathToWaypoint(
 		return false;
 	}
 
-	return TheAI->pathfinder()->slowDoesPathExist(
+	return TheAI->pathfinder()->slowDoesPathExistRva003EDF90(
 		theUnit, theUnit->getPosition(), waypoint->getLocation(), (ObjectID)0);
 }
 
@@ -216,7 +216,7 @@ Bool ScriptConditions::evaluateTeamCanPathToWaypoint(
 		return false;
 	}
 
-	return TheAI->pathfinder()->slowDoesPathExist(
+	return TheAI->pathfinder()->slowDoesPathExistRva003EDF90(
 		firstUnit, firstUnit->getPosition(), waypoint->getLocation(), (ObjectID)0);
 }
 
@@ -239,6 +239,6 @@ Bool ScriptConditions::evaluateTeamCanPathToNamed(
 		return false;
 	}
 
-	return TheAI->pathfinder()->slowDoesPathExist(
+	return TheAI->pathfinder()->slowDoesPathExistRva003EDF90(
 		firstUnit, firstUnit->getPosition(), target->getPosition(), (ObjectID)0);
 }

@@ -184,7 +184,7 @@ private:
 class Pathfinder
 {
 public:
-	Bool slowDoesPathExist(Object *obj, const Coord3D *from, const Coord3D *to,
+	Bool slowDoesPathExistRva003EDF90(Object *obj, const Coord3D *from, const Coord3D *to,
 		ObjectID ignoreObject);
 };
 
@@ -424,7 +424,7 @@ UpdateSleepTime CivilianSpawnUpdate::update()
 	pos.z = runToObject->getPosition()->z;
 	ai->ignoreObstacle(runToObject);
 	reinterpret_cast<Rva003D5620DwordSlot *>(TheAI->pathfinder())->set(runToObject->getID());
-	if (TheAI->pathfinder()->slowDoesPathExist(newObj, newObj->getPosition(), &pos, INVALID_ID))
+	if (TheAI->pathfinder()->slowDoesPathExistRva003EDF90(newObj, newObj->getPosition(), &pos, INVALID_ID))
 		ai->m_commandInterface.aiMoveToPosition(&pos, CMD_FROM_AI);
 	else
 		TheGameLogic->destroyObject(newObj);

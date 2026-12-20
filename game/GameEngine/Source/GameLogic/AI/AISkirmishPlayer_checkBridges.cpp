@@ -111,7 +111,7 @@ private:
 class Pathfinder
 {
 public:
-    bool clientSafeQuickDoesPathExist(Object *, const Coord3D *, const Coord3D *, int);
+    bool clientSafeQuickDoesPathExistRva003EDF90(Object *, const Coord3D *, const Coord3D *, int);
     __declspec(noinline) int findBrokenBridge(const void *, const Coord3D *, const Coord3D *);
     bool worldToCell(const Coord3D *, ICoord2D *);
     PathfindCell *getCell(PathfindLayerEnum, int, int);
@@ -151,7 +151,7 @@ bool AISkirmishPlayer::checkBridges(Object *unit, Waypoint *way)
     const void *locoSet = ai->getLocomotorSet();
     for (Waypoint *curWay = way; curWay; curWay = curWay->getNext()) {
         const Coord3D *location = curWay->getLocation();
-        if (TheAI->pathfinder()->clientSafeQuickDoesPathExist(unit, &unitPos, location, 0))
+        if (TheAI->pathfinder()->clientSafeQuickDoesPathExistRva003EDF90(unit, &unitPos, location, 0))
             continue;
         int bridge = TheAI->pathfinder()->findBrokenBridge(locoSet, &unitPos, location);
         if (bridge) {

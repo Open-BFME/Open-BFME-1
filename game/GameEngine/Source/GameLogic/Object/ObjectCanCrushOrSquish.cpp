@@ -52,7 +52,7 @@ public:
 class Pathfinder
 {
 public:
-	Bool slowDoesPathExist(class Object *source, const Coord3D *sourcePosition,
+	Bool slowDoesPathExistRva003EDF90(class Object *source, const Coord3D *sourcePosition,
 		const Coord3D *targetPosition, ObjectID objectID);	///< ILT 0x0004A327
 };
 
@@ -143,7 +143,7 @@ Bool Object::canCrushOrSquish(Object *otherObj, CrushSquishTestType testType) co
 			pathOk = path->test();
 	}
 	if (!pathOk)
-		pathOk = TheAI->pathfinder()->slowDoesPathExist(
+		pathOk = TheAI->pathfinder()->slowDoesPathExistRva003EDF90(
 			const_cast<Object *>(this), getPosition(), otherObj->getPosition(), OBJECT_ID_NONE);
 	if (!pathOk)
 		return false;

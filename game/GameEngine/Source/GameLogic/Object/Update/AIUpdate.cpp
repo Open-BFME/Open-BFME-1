@@ -39,6 +39,7 @@
 // The Zero Hour AI.h inline AICommandInterface::aiMoveToPosition compiles to a
 // non-retail 142-byte COMDAT here (Zero Hour AICommandParms); this macro turns it
 // into a declaration so calls bind to the retail body 0x000D86C0.
+#define slowDoesPathExist slowDoesPathExistRva003EDF90
 #define aiMoveToPosition(a, b) aiMoveToPosition(a, b); void zhInlineAiMoveToPosition(a, b)
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 #include "Common/INIException.h"
@@ -84,6 +85,7 @@
 #include "GameLogic/TurretAI.h"
 #include "GameLogic/Weapon.h"
 #include "Common/Radar.h"									// For TheRadar
+#undef slowDoesPathExist
 
 // BFME keeps StateMachine's lock flag at +0x40 (lock at retail 0x0014E5E0); the Zero
 // Hour header this unit uses says +0x34, so calling lock() would emit a wrong copy.
@@ -3579,7 +3581,7 @@ Bool AIUpdateInterface::isPathAvailable( const Coord3D *destination ) const
 	const BFMEApproachPathFields *retail = reinterpret_cast<const BFMEApproachPathFields *>( this );
 	Object *obj = retail->m_object;
 	const Coord3D *myPos = reinterpret_cast<const Coord3D *>( reinterpret_cast<const char *>( obj ) + 0x38 );
-	return TheAI->pathfinder()->slowDoesPathExist( obj, myPos, destination, static_cast<ObjectID>( 0 ) );
+	return TheAI->pathfinder()->slowDoesPathExistRva003EDF90( obj, myPos, destination, static_cast<ObjectID>( 0 ) );
 
 }  // end isPathAvailable
 
@@ -3595,7 +3597,7 @@ Bool AIUpdateInterface::isQuickPathAvailable( const Coord3D *destination ) const
 	const BFMEApproachPathFields *retail = reinterpret_cast<const BFMEApproachPathFields *>( this );
 	Object *obj = retail->m_object;
 	const Coord3D *myPos = reinterpret_cast<const Coord3D *>( reinterpret_cast<const char *>( obj ) + 0x38 );
-	return TheAI->pathfinder()->slowDoesPathExist( obj, myPos, destination, static_cast<ObjectID>( 0 ) );
+	return TheAI->pathfinder()->slowDoesPathExistRva003EDF90( obj, myPos, destination, static_cast<ObjectID>( 0 ) );
 
 }  // end isQuickPathAvailable
 

@@ -18,7 +18,7 @@ public:
 class Pathfinder
 {
 public:
-	bool slowDoesPathExist(Object *obj, const Coord3D *from, const Coord3D *to, ObjectID id);
+	bool slowDoesPathExistRva003EDF90(Object *obj, const Coord3D *from, const Coord3D *to, ObjectID id);
 	bool worldLineNoHit(const Coord3D *from, const Coord3D *to);
 // Nothing defines this name; its pin is the five-byte ILT ?j_00030ecc@@YAXXZ
 // (game/gen_small/thunks_023.cpp, matched gen-thunk, target 0x007dac20), so bind it there.
@@ -75,7 +75,7 @@ void BfmeHostEZ::bfmeConsiderEZ(BfmeNodeEZ *n, const BfmeVec2EZ *p)
 		return;
 
 	Pathfinder *path = TheAI->m_pathfinder;
-	if (!path->slowDoesPathExist(m_bfmeObjEZ,
+	if (!path->slowDoesPathExistRva003EDF90(m_bfmeObjEZ,
 		&m_bfmeObjEZ->m_bfmePosEZ, &n->m_bfmePosEZ, OBJECT_ID_NONE))
 		return;
 

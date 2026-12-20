@@ -151,7 +151,7 @@ class Pathfinder
 {
 public:
 	Int bfmeCellTypeFiveOrOutside(const Coord3D *, PathfindLayerEnum);
-	Bool slowDoesPathExist(Object *, const Coord3D *, const Coord3D *, ObjectID);
+	Bool slowDoesPathExistRva003EDF90(Object *, const Coord3D *, const Coord3D *, ObjectID);
 };
 
 class AI
@@ -375,7 +375,7 @@ Bool Rva001AEA80TryPosition(const Coord3D *center,
 	if (options->sourceToPathToDest)
 	{
 
-		if (!TheAI->pathfinder()->slowDoesPathExist(
+		if (!TheAI->pathfinder()->slowDoesPathExistRva003EDF90(
 				const_cast<Object *>(options->sourceToPathToDest), options->sourceToPathToDest->getPosition(), &pos, (ObjectID)0))
 			return FALSE;
 	}

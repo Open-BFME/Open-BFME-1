@@ -120,7 +120,7 @@ public:
 class Pathfinder
 {
 public:
-	Bool slowDoesPathExist(Object *object, const Coord3D *from,
+	Bool slowDoesPathExistRva003EDF90(Object *object, const Coord3D *from,
 		const Coord3D *to, ObjectID blocker);
 };
 
@@ -173,6 +173,6 @@ Bool ScriptConditions::evaluateRva00329C20(Parameter *teamParm,
 	}
 	if (!candidate) return false;
 
-	return TheAI->pathfinder()->slowDoesPathExist(
+	return TheAI->pathfinder()->slowDoesPathExistRva003EDF90(
 		unit, unit->getPosition(), candidate->getPosition(), (ObjectID)0);
 }

@@ -81,7 +81,7 @@ typedef BfmeAttackQuery PathfinderAttackQueryView;
 class Pathfinder
 {
 public:
-	Bool slowDoesPathExist(Object *source, const Coord3D *sourcePosition,
+	Bool slowDoesPathExistRva003EDF90(Object *source, const Coord3D *sourcePosition,
 		const Coord3D *targetPosition, ObjectID objectID);
 };
 
@@ -162,7 +162,7 @@ StateReturnType AIAttackMeleeHordeWaitPathState::update()
 
 		if (structureAttackQueryPassed)
 			goto returnToApproach;
-		if (TheAI->pathfinder()->slowDoesPathExist(
+		if (TheAI->pathfinder()->slowDoesPathExistRva003EDF90(
 			attacker, attacker->getPosition(), machineGoal->getPosition(), OBJECT_ID_NONE))
 			goto returnToApproach;
 		goto schedulePathRetry;
