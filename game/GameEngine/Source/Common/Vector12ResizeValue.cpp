@@ -9,7 +9,9 @@ struct Rva007705D0Element
 
 struct Rva007705D0RandomAccessTag {};
 
-Rva007705D0Element *Rva007705D0Copy(
+// Retail calls the five-byte ILT entry for 0x75e820 with this signature.
+void j_0000db89();
+typedef Rva007705D0Element * (__cdecl *Rva007705D0CopyCall)(
 	Rva007705D0Element *first,
 	Rva007705D0Element *last,
 	Rva007705D0Element *result,
@@ -37,7 +39,7 @@ void Rva007705D0Vector::resizeValue(
 	{
 		Rva007705D0Element *newEnd = m_begin + newSize;
 		Rva007705D0RandomAccessTag tag;
-		m_end = Rva007705D0Copy(
+		m_end = reinterpret_cast<Rva007705D0CopyCall>(j_0000db89)(
 			m_end, m_end, newEnd, tag, 0);
 	}
 	else
