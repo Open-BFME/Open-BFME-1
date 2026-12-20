@@ -167,6 +167,8 @@ struct BfmeItemE63
 };
 
 BfmeItemE63* __cdecl bfmeFindItemE63(int id);
+// Nothing defines this name; its pin is the ILT ?j_0000e6e7@@YAXXZ.
+#pragma comment(linker, "/alternatename:?bfmeFindItemE63@@YAPAUBfmeItemE63@@H@Z=?j_0000e6e7@@YAXXZ")
 
 struct BfmeThingE63
 {
