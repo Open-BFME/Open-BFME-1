@@ -81,6 +81,11 @@ public:
 		Rva001B7200PathPoint *out, Bool flag);
 };
 
+// Nothing defines this spelling; its pin is the five-byte ILT ?j_00008a9e@@YAXXZ,
+// a matched gen-thunk to the Path::computePointOnPath body at 0x003FD7D0 the
+// retail call reaches, so bind it there (docs/shape_levers.md, pinned-yet-unresolved).
+#pragma comment(linker, "/alternatename:?computePointOnPath@Path@@QAEXPAVObject@@PAVRva001B7200Locomotor@@PAURva001B7200PathPoint@@_N@Z=?j_00008a9e@@YAXXZ")
+
 class AIUpdateInterface : public UpdateModule, public AICommandInterface
 {
 public:
