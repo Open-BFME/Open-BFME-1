@@ -70,14 +70,9 @@ public:
 ** StreakLineClass implementation:
 */
 
-// ??0StreakLineClass@@ present-unmatched
-StreakLineClass::StreakLineClass(void) :
-		MaxSubdivisionLevels(0),
-		NormalizedScreenArea(0.0f)
-{
-		Personalities = NULL;
-
-}
+// The default constructor is defined in StreakLineCtor.cpp.
+// Retain the verified float vector constructor used by the original body.
+template SimpleDynVecClass<float>::SimpleDynVecClass(int);
 
 // ??0StreakLineClass@@ present-unmatched
 StreakLineClass::StreakLineClass(const StreakLineClass & src) :
