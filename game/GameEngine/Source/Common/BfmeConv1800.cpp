@@ -8,7 +8,8 @@ public:
 	#pragma comment(linker, "/alternatename:?bfmeGoQZ@BfmeThingQZ@@QAEXXZ=?j_0003c740@@YAXXZ")
 };
 
-BfmeThingQZ * __cdecl bfmeLookupQZ(void *key);
+void j_0002fc7a(); // ILT to 0x1f8ab0
+typedef BfmeThingQZ * (__cdecl *Call)(void *);
 
 class BfmeOwnerQZ
 {
@@ -22,7 +23,7 @@ public:
 void BfmeOwnerQZ::bfmeRunQZ(void)
 {
 	void *key = m_bfmeKeyQZ;
-	BfmeThingQZ *thing = bfmeLookupQZ(key);
+	BfmeThingQZ *thing = reinterpret_cast<Call>(&j_0002fc7a)(key);
 
 	if (thing)
 		thing->bfmeGoQZ();
