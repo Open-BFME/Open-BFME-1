@@ -32128,7 +32128,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeRewindZU@BfmeRewindZU@@QAEXXZ,,0x003A7370,52,game/GameEngine/Source/Common/BfmeConv2113.cpp,matched,Open-BFME5 index rewind to zero entering the first item then notifying the global sub-object
 ?bfmeRollAO@BfmeOwnAO@@QAEHXZ,,0x002181C0,48,game/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/BfmeConv1741.cpp,matched,random roll against a chance member; returns 2 or 3
 ?bfmeRouteEncoded1281@BfmeSlotDispatcher1281@@QAEXI@Z,,0x008BCCC0,189,game/Libraries/Source/Apt/AptInput.cpp,matched,
-?bfmeRouteNode1282@BfmeSubmitter1283@@QAEXPAVBfmeNodeDX@@H@Z,,0x008BD910,231,game/GameEngine/Source/Common/BfmeRouteNode1282.cpp,matched,Address-derived submitter family; 0x008BEE50 matched wrapper pins 0x008BEBF0 caller which preserves this in ECX and passes node plus emit; ret8; registry and emitter callees independently matched; campaign=36h-20260908-1018;lane=lane11;model=gpt-5.6-luna-max
+?bfmeRouteNode1282@BfmeSubmitter1283@@QAEXPAVBfmeNodeDX@@H@Z,,0x008BD910,231,game/Libraries/Source/Apt/BfmeRouteNode1282.cpp,matched,Address-derived submitter family; 0x008BEE50 matched wrapper pins 0x008BEBF0 caller which preserves this in ECX and passes node plus emit; ret8; registry and emitter callees independently matched; campaign=36h-20260908-1018;lane=lane11;model=gpt-5.6-luna-max
 ?bfmeRun@Gen_0015BCB0@@QAEHXZ,,0x0015BCB0,46,game/GameEngine/Source/Common/S3BitSetAndFind.cpp,matched,
 ?bfmeRun@Gen_00189D00@@QAEHXZ,,0x00189D00,46,game/GameEngine/Source/Common/S3BitSetAndFind.cpp,matched,
 ?bfmeRun@Gen_002875C0@@QAEXXZ,,0x002875C0,129,game/GameEngine/Source/Common/Bfme5GatedOwnerReset.cpp,matched,
