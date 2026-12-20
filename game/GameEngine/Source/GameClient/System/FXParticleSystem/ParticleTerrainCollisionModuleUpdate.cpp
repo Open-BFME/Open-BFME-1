@@ -11,10 +11,10 @@
 
 extern const Real g_rva01075350;
 
-class Matrix3D
+class ParticleTerrainMatrix3D
 {
 public:
-	__forceinline Matrix3D(bool init)
+	__forceinline ParticleTerrainMatrix3D(bool init)
 	{
 		if (init)
 		{
@@ -138,7 +138,7 @@ void ParticleTerrainCollisionModule::update()
 		if (TheTerrainLogic->getGroundHeight(
 			system->m_position.x, system->m_position.y, 0) >= system->m_position.z)
 		{
-			Matrix3D matrix(true);
+			ParticleTerrainMatrix3D matrix(true);
 			if (m_alignToDirection)
 				matrix.Rotate_Z(atan2(m_system->m_directionY, m_system->m_directionX));
 
