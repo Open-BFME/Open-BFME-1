@@ -36,6 +36,9 @@ void __cdecl _initterm(InitProc *,InitProc *);
 int __cdecl atexit(InitProc);
 void __cdecl _amsg_exit(int);
 int WINAPI WinMain(HINSTANCE,HINSTANCE,LPSTR,int);
+// WinMain (0x000600F0) is not defined yet; retail calls it through the five-byte
+// ILT ?j_0004ac0a@@YAXXZ (jmp 0x000600F0), so bind the unresolved name there.
+#pragma comment(linker, "/alternatename:_WinMain@16=?j_0004ac0a@@YAXXZ")
 static int check_managed_app() {
  IMAGE_DOS_HEADER *dos=(IMAGE_DOS_HEADER *)GetModuleHandleA(0);
  if(dos->e_magic!=IMAGE_DOS_SIGNATURE)return 0;
