@@ -8,7 +8,8 @@
 // flag.  Names remain descriptive because no trustworthy class identity is
 // known.
 
-extern int Gen01083E78;
+// Both constructor stores resolve to the Squad vtable at VA 0x01083E78.
+extern "C" char *__identifier("??_7Squad@@6B@");
 
 class Rva001705A0Inner
 {
@@ -80,7 +81,7 @@ public:
 
 inline Rva001705A0Inner::Rva001705A0Inner()
 {
-	m_vtable = &Gen01083E78;
+	m_vtable = (int *)&__identifier("??_7Squad@@6B@");
 	m_04 = 0;
 	m_08 = 0;
 	m_0C = 0;

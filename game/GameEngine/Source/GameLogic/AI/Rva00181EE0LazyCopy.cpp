@@ -1,12 +1,13 @@
 // cl: /DNDEBUG /MD
 //
 // Retail 0x00181EE0: lazily allocate the 0x1C-byte inner object at +0x54
-// (vtable Gen01083E78 plus six zero dwords) and copy its two 12-byte parts
+// (Squad vtable 0x01083E78 plus six zero dwords) and copy its two 12-byte parts
 // from the argument.  The inner constructor is the same store run as
 // Rva001705A0Inner; the two copy callees are already pinned as
 // BfmePartCDF::bfmeCopyOneCDF / bfmeCopyTwoCDF.
 
-extern int Gen01083E78;
+// Both constructor stores resolve to the Squad vtable at VA 0x01083E78.
+extern "C" char *__identifier("??_7Squad@@6B@");
 
 struct BfmePartCDF
 {
@@ -29,7 +30,7 @@ public:
 
 inline Rva00181EE0Inner::Rva00181EE0Inner()
 {
-	m_vtable = &Gen01083E78;
+	m_vtable = (int *)&__identifier("??_7Squad@@6B@");
 	m_a.m_0 = 0;
 	m_a.m_1 = 0;
 	m_a.m_2 = 0;
