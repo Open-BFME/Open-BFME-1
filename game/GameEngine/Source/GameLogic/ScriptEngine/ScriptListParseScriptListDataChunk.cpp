@@ -134,6 +134,10 @@ public:
 // _bfmeVftVE decorates to __bfmeVftVE, which nothing defines).
 extern "C" int __identifier("??_7BfmeParserBindingBaseVE@@6B@")[];
 
+// Retail inlines this destructor; the COMDATs of ??1BfmeParserRegistrationVE@@QAE@XZ
+// from other views differ (the link kept SidesListParseDataChunk's copy), so this
+// TU's view emits under a local name.
+#define BfmeParserRegistrationVE BfmeParserRegistrationVE_LocalView
 class BfmeParserRegistrationVE
 {
 public:
