@@ -22670,5 +22670,25 @@
   "after_sha256": "0811f72d679731ee7f2a0c9a4699b2d765f744e9d2023df0c759e9542df1ca3e",
   "evidence": "targets/game/reverse/identity_evidence/20261120-0017cae0-native-attack-update.md",
   "reason": "False token alignment: bank Coord3D::y is a float coordinate now supplied by the shared header, whereas bfmeReady1001 was already declared and called in that same bank and keeps the unchanged 0x000331C7 native pin. No coordinate member was renamed to a function."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Map/BuildListInfo_getTemplateName.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Map/SidesList.cpp",
+  "old_name": "BuildListInfo",
+  "new_name": "BfmeSidesListXfer",
+  "before_sha256": "02f2963f5767e0bf90e9f60c00c8de0fd26f73d4659552c9485a93d27d5ce410",
+  "after_sha256": "e7949f94b3d99272607a6600b8e701b295169fa7978fe21419c65297059a7cb0",
+  "evidence": "targets/game/reverse/identity_evidence/00161dc0-buildlistinfo-gettemplatename.md",
+  "reason": "False pairing during removal of the duplicate accessor. SidesList.cpp is unchanged and includes GameLogic/SidesList.h, which defines BuildListInfo::getTemplateName. The original decorated name and the +8 string copy at 0x00161DC0 both remain. BfmeSidesListXfer was already present as the transfer interface used to serialize the list."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Map/BuildListInfo_getTemplateName.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Map/SidesList.cpp",
+  "old_name": "BuildListInfo",
+  "new_name": "Rva00194150Table",
+  "before_sha256": "02f2963f5767e0bf90e9f60c00c8de0fd26f73d4659552c9485a93d27d5ce410",
+  "after_sha256": "e7949f94b3d99272607a6600b8e701b295169fa7978fe21419c65297059a7cb0",
+  "evidence": "targets/game/reverse/identity_evidence/00161dc0-buildlistinfo-gettemplatename.md",
+  "reason": "False pairing during removal of the duplicate accessor. SidesList.cpp is unchanged and includes GameLogic/SidesList.h, which defines BuildListInfo::getTemplateName. The original decorated name and the +8 string copy at 0x00161DC0 both remain. Rva00194150Table was already present as the lookup table whose getIndexedRecord takes a BuildListInfo reference."
  }
 ]
