@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/asciistring8outofline /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 // Open-BFME7: QuotedPrintableToUnicodeString, retail 0x001062C0, zh_sweep
-// packet 001062c0. The Zero Hour file is unchanged -- the whole gap was the
+// packet 001062c0. The Zero Hour decoder is unchanged -- the whole gap was the
 // AsciiString spelling. str() reads +0x08, so the data header is BFME's
 // four-field one, and the by-value argument's destructor is a call rather
 // than an inlined releaseBuffer, which is the asciistring8outofline shim.
@@ -56,17 +56,6 @@ inline UnicodeString::UnicodeString(const UnicodeString &stringSrc)
 
 #define MAGIC_CHAR '_'
 
-// takes an integer and returns an ASCII representation
-static char intToHexDigit(int num)
-{
-	if (num<0 || num >15) return '\0';
-	if (num<10)
-	{
-		return '0' + num;
-	}
-	return 'A' + (num-10);
-}
-
 // convert an ASCII representation of a hex digit into the digit itself
 static int hexDigitToInt(char c)
 {
@@ -76,65 +65,7 @@ static int hexDigitToInt(char c)
 	return 0;
 }
 
-// Convert unicode strings into ascii quoted-printable strings
-AsciiString UnicodeStringToQuotedPrintable(UnicodeString original)
-{
-	static char dest[1024];
-	const char *src = (const char *)original.str();
-	int i=0;
-	while ( !(src[0]=='\0' && src[1]=='\0') && i<1021 )
-	{
-		if (!isalnum(*src))
-		{
-			dest[i++] = MAGIC_CHAR;
-			dest[i++] = intToHexDigit((*src)>>4);
-			dest[i++] = intToHexDigit((*src)&0xf);
-		} else
-		{
-			dest[i++] = *src;
-		}
-		src ++;
-		if (!isalnum(*src))
-		{
-			dest[i++] = MAGIC_CHAR;
-			dest[i++] = intToHexDigit((*src)>>4);
-			dest[i++] = intToHexDigit((*src)&0xf);
-		}
-		else
-		{
-			dest[i++] = *src;
-		}
-		src ++;
-	}
-	dest[i] = '\0';
-
-	return dest;
-}
-
-// Convert ascii strings into ascii quoted-printable strings
-AsciiString AsciiStringToQuotedPrintable(AsciiString original)
-{
-	static char dest[1024];
-	const char *src = (const char *)original.str();
-	int i=0;
-	while ( src[0]!='\0' && i<1021 )
-	{
-		if (!isalnum(*src))
-		{
-			dest[i++] = MAGIC_CHAR;
-			dest[i++] = intToHexDigit((*src)>>4);
-			dest[i++] = intToHexDigit((*src)&0xf);
-		} else
-		{
-			dest[i++] = *src;
-		}
-		src ++;
-	}
-	dest[i] = '\0';
-
-	return dest;
-}
-
+// The other three converters are defined in WWLib/quoted_printable.cpp.
 // Convert ascii quoted-printable strings into unicode strings
 UnicodeString QuotedPrintableToUnicodeString(AsciiString original)
 {
@@ -186,44 +117,3 @@ UnicodeString QuotedPrintableToUnicodeString(AsciiString original)
 	UnicodeString out(dest);
 	return out;
 }
-
-// Convert ascii quoted-printable strings into ascii strings
-AsciiString QuotedPrintableToAsciiString(AsciiString original)
-{
-	static unsigned char dest[1024];
-	int i=0;
-
-	unsigned char *c = (unsigned char *)dest;
-	const unsigned char *src = (const unsigned char *)original.str();
-
-	while (*src && i<1023)
-	{
-		if (*src == MAGIC_CHAR)
-		{
-			if (src[1] == '\0')
-			{
-				// string ends with MAGIC_CHAR
-				break;
-			}
-			*c = hexDigitToInt(src[1]);
-			src++;
-			if (src[1] != '\0')
-			{
-				*c = *c<<4;
-				*c = *c | hexDigitToInt(src[1]);
-				src++;
-			}
-		}
-		else
-		{
-			*c = *src;
-		}
-		src++;
-		c++;
-	}
-
-	*c = 0;
-
-	return AsciiString((const char *)dest);
-}
-
