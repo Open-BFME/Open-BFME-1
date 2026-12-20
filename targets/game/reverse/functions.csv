@@ -132715,7 +132715,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?shutdown@Rva006407D0@@QAEXXZ,,0x006407D0,69,game/GameEngine/Source/Common/Open2Conv003.cpp,matched,Open2 conversion of a gen-dump scaffold
 ?shutdown@Rva00644950@@QAEXXZ,,0x00644950,68,game/GameEngine/Source/Common/Open2Conv003.cpp,matched,Open2 conversion of a gen-dump scaffold
 ?shutdown@Rva007D6B70@@QAEHXZ,,0x007D4F10,158,game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007D6B70FilterShutdown.cpp,matched,filter shutdown releases nine COM resources
-?shutdown@Rva007D85C0@@QAEHXZ,,0x007D86B0,122,game/GameEngine/Source/Common/Rva007D85C0FilterShutdown.cpp,matched,filter shutdown COM Release plus vector clear
+?shutdown@Rva007D85C0@@QAEHXZ,,0x007D86B0,122,game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007D85C0FilterShutdown.cpp,matched,filter shutdown COM Release plus vector clear
 ?shutdown@Rva007DB820@@QAEHXZ,,0x007D99D0,158,game/GameEngineDevice/Source/W3DDevice/GameClient/Rva007DB820FilterShutdown.cpp,matched,filter shutdown releases nine COM resources
 ?shutdown@Rva007DCA80@@UAEHXZ,,0x007DCAF0,138,game/GameEngineDevice/Source/W3DDevice/GameClient/ScreenFilterRva007DCA80Shutdown.cpp,matched,vtable0x01128C5C slot1;matched constructor identity;COM and12B vector cleanup;real C++
 ?shutdown@ScreenHilightFilter@@QAEHXZ,,0x007D8600,138,game/GameEngineDevice/Source/W3DDevice/GameClient/ScreenHilightFilterShutdown.cpp,matched,filter shutdown COM releases and vector clear exact C++
