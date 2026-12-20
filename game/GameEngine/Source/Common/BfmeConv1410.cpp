@@ -33,7 +33,9 @@ struct BfmeStateVKU
 	BfmeBlockVKT m_bfme28;
 };
 
-void __cdecl bfmeCallVKU(void *a, int b, BfmeStateVKU *c, int d);
+// Retail calls the five-byte ILT entry for 0x369ad0 with this signature.
+void j_00022be7();
+typedef void (__cdecl *BfmeCallVKUCall)(void *a, int b, BfmeStateVKU *c, int d);
 
 // The INI `EmotionNugget` block reaches this address, 0x0037A9A0, from both
 // its `ModelConditions` and its `ModelConditionsClear` keys (docs/ini_schema.md
@@ -42,6 +44,6 @@ void __cdecl bfmeCallVKU(void *a, int b, BfmeStateVKU *c, int d);
 // the second set 0x28 bytes on.
 void __cdecl parseEmotionNuggetModelConditions(void *a, int unused, BfmeStateVKU *b)
 {
-	bfmeCallVKU(a, 0, b, 0);
+	reinterpret_cast<BfmeCallVKUCall>(j_00022be7)(a, 0, b, 0);
 	b->m_bfme28 = b->m_bfme00;
 }
