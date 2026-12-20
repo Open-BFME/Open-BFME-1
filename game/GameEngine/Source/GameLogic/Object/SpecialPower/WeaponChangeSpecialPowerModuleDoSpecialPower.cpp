@@ -27,6 +27,8 @@ inline int lookupCondition0026CF90(const char* s) { return bfmeLookup_001c62b0((
 // They are not new semantic identities or new layout claims.
 class BfmeOwnFDH { public: char bfmeAskFDH(int); };
 class BfmeRvaBA00Object { public: void action(int); };
+// Nothing defines this name either; its pin is the five-byte ILT ?j_000122ab@@YAXXZ.
+#pragma comment(linker, "/alternatename:?action@BfmeRvaBA00Object@@QAEXH@Z=?j_000122ab@@YAXXZ")
 class BfmeObjE10 { public: void actionA(int); };
 class BfmeItemRY { public: void bfmeDoRY(void*,void*); };
 class SpecialPowerModule { public: virtual void doSpecialPower(unsigned); };
