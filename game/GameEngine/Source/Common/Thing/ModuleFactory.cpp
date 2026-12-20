@@ -828,19 +828,11 @@ ModuleFactory *TheModuleFactory = NULL;  ///< the module factory singleton
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ??1ModuleFactory@@UAE@XZ present-unmatched
-ModuleFactory::~ModuleFactory( void )
-{
-	m_moduleTemplateMap.clear();
-
-	for (ModuleDataList::iterator i = m_moduleDataList.begin(); i != m_moduleDataList.end(); ++i)
-	{
-		const ModuleData* data = *i;
-		delete data;
-	}
-	m_moduleDataList.clear();
-
-}
+// Destruction is defined in ModuleFactoryDestructor.cpp (retail 0x00128FA0).
+// Keep the verified pointer-copy specialization at 0x00122A50 in this unit.
+// ??$__copy_ptrs@PAPBVModuleData@@PAPBV1@@_STL@@YAPAPBVModuleData@@PAPBV1@00ABU__true_type@0@@Z
+template const ModuleData **_STL::__copy_ptrs(const ModuleData **, const ModuleData **,
+                                              const ModuleData **, const _STL::__true_type &);
 
 //-------------------------------------------------------------------------------------------------
 /** Initialize the module factory.  Any class that needs to be attached

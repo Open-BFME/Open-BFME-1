@@ -38,6 +38,7 @@ class ModuleFactory : public SubsystemInterface, public Snapshot
 {
 public:
 	ModuleFactory();
+	virtual ~ModuleFactory();
 	virtual void init();
 	virtual void reset() {}
 	virtual void update() {}
