@@ -22460,7 +22460,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva00892A00Query@@YAXPAPAX0@Z,,0x00892A00,112,game/Libraries/Source/Apt/Apt.cpp,matched,exact holder query flag and output propagation
 ?Rva00892A70@@YAHI@Z,,0x00892A70,258,game/Libraries/Source/Apt/AptTick00894660.cpp,matched,Opaque static tick helper with elapsed in EAX and int result; Open BFME 2 Apt.cpp donor Rva006CF040Tick; evidence=targets/game/reverse/identity_evidence/00894660-donor-tick.md;model=gpt-6.1-sol;host=fleet
 ?Rva00893030@@YAXVRva00893030Ref@@PAX11@Z,,0x00893030,132,game/GameEngine/Source/Common/Rva00893030RefDispatch.cpp,matched,retail caller 0x007892F0 passes a refcounted value by value into the 0x013377D4 manager
-?Rva008930C0AptLookup@@YAPAVBfmeNestedBE@@H@Z,,0x008930C0,209,game/Libraries/Source/EA/Apt/Rva008930C0AptLookup.cpp,matched,holder linked-node lookup and type 0x13 creation from the three named callers
+?Rva008930C0AptLookup@@YAPAVBfmeNestedBE@@H@Z,,0x008930C0,209,game/Libraries/Source/Apt/Rva008930C0AptLookup.cpp,matched,holder linked-node lookup and type 0x13 creation from the three named callers
 ?Rva00893270@@YAXPBD0@Z,,0x00893270,269,game/Libraries/Source/EA/Apt/Rva00893270.cpp,matched,address-derived Apt body with exact string and node handling;model=gpt-6-luna
 ?Rva00893670@@YA_NPBD@Z,,0x00893670,302,game/Libraries/Source/EA/Apt/Rva00893410InvokeStrings.cpp,matched,gap-seat; INT3-delimited 302-byte cdecl body; Apt holder selection; type check 12..19 and defined bit; calls decoded against retail;model=gpt-6-astra
 ?Rva008939C0@@YAPAXPAVBfmeElemCU@@HH@Z,,0x008939C0,359,game/Libraries/Source/Apt/Rva008939C0RefArrayResize.cpp,matched,Open BFME 2 AptRefArrayResize donor;caller-proven cdecl handle array;identity_evidence/008939c0-donor-port.md;model=gpt-6.1-sol;host=fleet
@@ -31358,7 +31358,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeInitZI@BfmeLockZI@@QAEPAV1@PAVBfmeSurfaceZI@@PAPAXPAHHHHH@Z,,0x006C1390,51,game/GameEngine/Source/Common/BfmeConv1876.cpp,matched,store the surface then lock it into the out pointer
 ?bfmeInitZQ@BfmeOwnerZQ@@QAEPAV1@PAX000@Z,,0x006D4620,46,game/GameEngine/Source/Common/BfmeConv1803.cpp,matched,forwards four arguments plus two constants to the base initialiser then installs the vftable and returns this
 ?bfmeInsert1242@@YAPAXPAVBfmeN1242@@H@Z,,0x008B9780,193,game/GameEngine/Source/Common/BfmeConv1242.cpp,matched,
-?bfmeInsert1279@BfmeQuery1279@@QAEPAVBfmeNestedBE@@HPAV2@@Z,,0x008BD230,75,game/Libraries/Source/EA/Apt/Rva008930C0AptLookup.cpp,matched,matched list insertion identity from caller and query layout
+?bfmeInsert1279@BfmeQuery1279@@QAEPAVBfmeNestedBE@@HPAV2@@Z,,0x008BD230,75,game/Libraries/Source/Apt/Rva008930C0AptLookup.cpp,matched,matched list insertion identity from caller and query layout
 ?bfmeInsert@@YAXPAHH@Z,,0x00511710,37,game/GameEngine/Source/Common/Bfme5FortyFive.cpp,matched,
 ?bfmeInsert@BfmeJ1017@@QAEXI@Z,,0x008A0700,100,game/GameEngine/Source/Common/BfmeJ1017Insert.cpp,matched,unique packed-int insert with optional trace callback
 ?bfmeInsert@Gen009D76F0@@QAEPAUBfmeHashPair@@PBU2@@Z,,0x009D7AF0,136,game/GameEngine/Source/Common/Gen009D7AF0.cpp,matched,C-string hash table insert uses the pinned resize and allocator callees

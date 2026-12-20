@@ -1,5 +1,4 @@
 game/GameEngineDevice/Source/W3DDevice/GameClient/Rva00C6C4A0MouseTextureArrayInit.cpp	game/Libraries/Source/WWVegas/WW3D2/Rva00C6C4A0MouseTextureArrayInit.cpp	BfmeHandleCX
-game/Libraries/Source/EA/Apt/Rva008930C0AptLookup.cpp	game/Libraries/Source/Apt/Rva008930C0AptLookup.cpp	BfmeQuery1279
 game/Libraries/Source/EA/Apt/Rva008AD8F0TextBinding.cpp	game/Libraries/Source/Apt/Rva008AD8F0TextBinding.cpp	EA
 game/Libraries/Source/EA/Apt/Rva008CAAE0CallFrame.cpp	game/Libraries/Source/Apt/Rva008CAAE0CallFrame.cpp	EA
 game/Libraries/Source/EA/Apt/Rva008D1E70.cpp	game/Libraries/Source/Apt/Rva008D1E70.cpp	EA
