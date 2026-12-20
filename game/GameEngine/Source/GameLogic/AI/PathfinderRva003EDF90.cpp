@@ -170,6 +170,8 @@ public:
 	bool validMovement(Int layer, Int fromZone, zoneStorageType toZone,
 		const void *extra);
 };
+// Nothing defines this name; its pin is the five-byte ILT ?j_0002f798@@YAXXZ.
+#pragma comment(linker, "/alternatename:?validMovement@BfmeAttackQuery@@QAE_NHHGPBX@Z=?j_0002f798@@YAXXZ")
 
 class Pathfinder
 {
