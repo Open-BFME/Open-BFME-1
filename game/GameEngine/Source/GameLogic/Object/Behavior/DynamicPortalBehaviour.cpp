@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 // Open-BFME: the WayPoint INI field parser at retail 0x001FA0B0, 254 bytes.
 //
@@ -20,18 +20,7 @@
 // leaves it uninitialized too.
 #include <vector>
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
-{
-public:
-	AsciiString( const char *text );
-	~AsciiString() { releaseBuffer(); }
-	int bfmeCompare1294( const char *text ) const;
-
-private:
-	void releaseBuffer( void );
-	void *m_data;
-};
+#include "ascii_string.h"
 
 class INI
 {
@@ -60,11 +49,11 @@ void Rva001FAB70::parseWayPoint( INI *ini, void *, void *store, const void * )
 	Gen_t_001fa030_p8pod entry;
 	entry.m_index = INI::scanInt( ini->getNextSubToken( "Index" ) );
 	AsciiString type( ini->getNextSubToken( "Type" ) );
-	if ( type.bfmeCompare1294( "Walk" ) == 0 )
+	if ( type.compare( "Walk" ) == 0 )
 		entry.m_type = 2;
-	else if ( type.bfmeCompare1294( "Climb" ) == 0 )
+	else if ( type.compare( "Climb" ) == 0 )
 		entry.m_type = 3;
-	else if ( type.bfmeCompare1294( "PreClimb" ) == 0 )
+	else if ( type.compare( "PreClimb" ) == 0 )
 		entry.m_type = 4;
 	( (_STL::vector<Gen_t_001fa030_p8pod> *)store )->push_back( entry );
 }

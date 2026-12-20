@@ -126401,7 +126401,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?parseWaterSettingDefinition@INI@@SAXPAV1@@Z,,0x000C37E0,261,game/GameEngine/Source/Common/INI/INIWater.cpp,matched,INI block table node binds keyword WaterSet to this address
 ?parseWaterTextureListDefinition@INI@@SAXPAV1@@Z,,0x000C2BC0,281,game/GameEngine/Source/Common/INI/INIWaterTextureList.cpp,matched,named by the INI block registry row at 0x012A87A8 which pairs the block name WaterTextureList with this body
 ?parseWaterTransparencyDefinition@INI@@SAXPAV1@@Z,,0x000C3A00,287,game/GameEngine/Source/Common/INI/INIWater.cpp,matched,INI block table node binds keyword WaterTransparency to this address
-?parseWayPoint@Rva001FAB70@@SAXPAVINI@@PAX1PBX@Z,,0x001FA0B0,254,game/GameEngine/Source/GameLogic/Object/Behavior/Rva001FAB70ParseWayPoint.cpp,matched,FieldParse table 0x010A3B28 WayPoint at offset 0xA8; types Walk Climb PreClimb store 2 3 4
+?parseWayPoint@Rva001FAB70@@SAXPAVINI@@PAX1PBX@Z,,0x001FA0B0,254,game/GameEngine/Source/GameLogic/Object/Behavior/DynamicPortalBehaviour.cpp,matched,FieldParse table 0x010A3B28 WayPoint at offset 0xA8; types Walk Climb PreClimb store 2 3 4
 ?parseWaypointData@TerrainLogic@@IAE_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z,,0x001A7860,60,game/GameEngine/Source/GameLogic/Map/TerrainLogic.cpp,matched,
 ?parseWaypointDataChunk@TerrainLogic@@KA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z,,0x001A8BB0,21,game/GameEngine/Source/GameLogic/Map/TerrainLogic.cpp,matched,icf-owner=?ParseBlendTileDataChunk@WorldHeightMap@@KA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z
 ?parseWeapon@WeaponTemplateSet@@CAXPAVINI@@PAX1PBX@Z,,0x001EAC70,48,game/GameEngine/Source/GameLogic/Object/WeaponSet.cpp,matched,

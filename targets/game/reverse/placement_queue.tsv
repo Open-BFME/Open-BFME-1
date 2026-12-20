@@ -1,4 +1,3 @@
-game/GameEngine/Source/GameLogic/Object/Behavior/Rva001FAB70ParseWayPoint.cpp	game/GameEngine/Source/GameLogic/Object/Behavior/DynamicPortalBehaviour.cpp	EA
 game/GameEngine/Source/GameLogic/Object/Contain/Rva00249F50.cpp	game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva00249F50.cpp	EA
 game/GameEngine/Source/GameLogic/Object/Rva0010FE90CallbackLists.cpp	game/GameEngine/Source/Common/System/SaveGame/Rva0010FE90CallbackLists.cpp	EA
 game/GameEngine/Source/GameLogic/Object/Upgrade/Rva002D5980.cpp	game/GameEngine/Source/GameLogic/Object/Upgrade/GeometryUpgrade.cpp	EA
