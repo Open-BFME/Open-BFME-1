@@ -1,7 +1,16 @@
 // cl: /Od
 
 void *bfmeBigAllocPR(unsigned n);
-void *bfmeNodeAllocSmall(unsigned n);
+// The small branch calls the STLport node pool at 0x0082E540.
+namespace _STL
+{
+	template<bool Threads, int Inst> class __node_alloc;
+	template<> class __node_alloc<true, 0>
+	{
+		static void *__cdecl _M_allocate(unsigned int bytes);
+	};
+}
+typedef _STL::__node_alloc<true, 0> NodePool;
 void bfmeImplVMY(int a, int b, int c);
 
 void *__stdcall bfmeMakeV18(unsigned n, int a, int b)
@@ -27,7 +36,7 @@ void *__stdcall bfmeMakeV18(unsigned n, int a, int b)
 	small_alloc:
 		mov edx, dword ptr [ebp-0x0C]
 		push edx
-		call bfmeNodeAllocSmall
+		call NodePool::_M_allocate
 		add esp, 4
 		mov dword ptr [ebp-0x1C], eax
 	got_ptr:

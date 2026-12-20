@@ -28,7 +28,19 @@
 // IDENTITY IS NOT RECOVERED beyond the shape: the value type is named for the
 // body's address and modelled by width, and its copy is pinned per body.
 
-void *__cdecl bfmeNodeAllocSmall( unsigned int size );		// 0x0082E540
+namespace _STL
+{
+	template<bool Threads, int Inst> class __node_alloc;
+	template<> class __node_alloc<true, 0>
+	{
+	public:
+		static inline void *allocate(unsigned int bytes) { return _M_allocate(bytes); }
+
+	private:
+		static void *__cdecl _M_allocate(unsigned int bytes); // 0x0082E540
+	};
+}
+typedef _STL::__node_alloc<true, 0> NodePool;
 
 struct BfmeValue00064970
 {
@@ -193,7 +205,7 @@ struct BfmeNode009D02C0
 // ?bfmeCloneNode00064970@@YGPAUBfmeNode00064970@@PBU1@@Z		50B
 BfmeNode00064970 *__stdcall bfmeCloneNode00064970( const BfmeNode00064970 *source )
 {
-	BfmeNode00064970 *node = (BfmeNode00064970 *)bfmeNodeAllocSmall( sizeof( BfmeNode00064970 ) );
+	BfmeNode00064970 *node = (BfmeNode00064970 *)NodePool::allocate( sizeof( BfmeNode00064970 ) );
 
 	BfmeCopy00064970( &node->m_bfmeValue, &source->m_bfmeValue );
 
@@ -207,7 +219,7 @@ BfmeNode00064970 *__stdcall bfmeCloneNode00064970( const BfmeNode00064970 *sourc
 // ?bfmeCloneNode000BF3B0@@YGPAUBfmeNode000BF3B0@@PBU1@@Z		50B
 BfmeNode000BF3B0 *__stdcall bfmeCloneNode000BF3B0( const BfmeNode000BF3B0 *source )
 {
-	BfmeNode000BF3B0 *node = (BfmeNode000BF3B0 *)bfmeNodeAllocSmall( sizeof( BfmeNode000BF3B0 ) );
+	BfmeNode000BF3B0 *node = (BfmeNode000BF3B0 *)NodePool::allocate( sizeof( BfmeNode000BF3B0 ) );
 
 	BfmeCopy000BF3B0( &node->m_bfmeValue, &source->m_bfmeValue );
 
@@ -221,7 +233,7 @@ BfmeNode000BF3B0 *__stdcall bfmeCloneNode000BF3B0( const BfmeNode000BF3B0 *sourc
 // ?bfmeCloneNode000BFA00@@YGPAUBfmeNode000BFA00@@PBU1@@Z		50B
 BfmeNode000BFA00 *__stdcall bfmeCloneNode000BFA00( const BfmeNode000BFA00 *source )
 {
-	BfmeNode000BFA00 *node = (BfmeNode000BFA00 *)bfmeNodeAllocSmall( sizeof( BfmeNode000BFA00 ) );
+	BfmeNode000BFA00 *node = (BfmeNode000BFA00 *)NodePool::allocate( sizeof( BfmeNode000BFA00 ) );
 
 	BfmeCopy000BFA00( &node->m_bfmeValue, &source->m_bfmeValue );
 
@@ -235,7 +247,7 @@ BfmeNode000BFA00 *__stdcall bfmeCloneNode000BFA00( const BfmeNode000BFA00 *sourc
 // ?bfmeCloneNode000EFCB0@@YGPAUBfmeNode000EFCB0@@PBU1@@Z		50B
 BfmeNode000EFCB0 *__stdcall bfmeCloneNode000EFCB0( const BfmeNode000EFCB0 *source )
 {
-	BfmeNode000EFCB0 *node = (BfmeNode000EFCB0 *)bfmeNodeAllocSmall( sizeof( BfmeNode000EFCB0 ) );
+	BfmeNode000EFCB0 *node = (BfmeNode000EFCB0 *)NodePool::allocate( sizeof( BfmeNode000EFCB0 ) );
 
 	BfmeCopy000EFCB0( &node->m_bfmeValue, &source->m_bfmeValue );
 
@@ -263,7 +275,7 @@ BfmeNode00136770 *__stdcall bfmeCloneNode00136770( const BfmeNode00136770 *sourc
 // ?bfmeCloneNode00138250@@YGPAUBfmeNode00138250@@PBU1@@Z		50B
 BfmeNode00138250 *__stdcall bfmeCloneNode00138250( const BfmeNode00138250 *source )
 {
-	BfmeNode00138250 *node = (BfmeNode00138250 *)bfmeNodeAllocSmall( sizeof( BfmeNode00138250 ) );
+	BfmeNode00138250 *node = (BfmeNode00138250 *)NodePool::allocate( sizeof( BfmeNode00138250 ) );
 
 	BfmeCopy00138250( &node->m_bfmeValue, &source->m_bfmeValue );
 
@@ -277,7 +289,7 @@ BfmeNode00138250 *__stdcall bfmeCloneNode00138250( const BfmeNode00138250 *sourc
 // ?bfmeCloneNode004D55C0@@YGPAUBfmeNode004D55C0@@PBU1@@Z		50B
 BfmeNode004D55C0 *__stdcall bfmeCloneNode004D55C0( const BfmeNode004D55C0 *source )
 {
-	BfmeNode004D55C0 *node = (BfmeNode004D55C0 *)bfmeNodeAllocSmall( sizeof( BfmeNode004D55C0 ) );
+	BfmeNode004D55C0 *node = (BfmeNode004D55C0 *)NodePool::allocate( sizeof( BfmeNode004D55C0 ) );
 
 	BfmeCopy004D55C0( &node->m_bfmeValue, &source->m_bfmeValue );
 
@@ -291,7 +303,7 @@ BfmeNode004D55C0 *__stdcall bfmeCloneNode004D55C0( const BfmeNode004D55C0 *sourc
 // ?bfmeCloneNode00769060@@YGPAUBfmeNode00769060@@PBU1@@Z		50B
 BfmeNode00769060 *__stdcall bfmeCloneNode00769060( const BfmeNode00769060 *source )
 {
-	BfmeNode00769060 *node = (BfmeNode00769060 *)bfmeNodeAllocSmall( sizeof( BfmeNode00769060 ) );
+	BfmeNode00769060 *node = (BfmeNode00769060 *)NodePool::allocate( sizeof( BfmeNode00769060 ) );
 
 	BfmeCopy00769060( &node->m_bfmeValue, &source->m_bfmeValue );
 
@@ -305,7 +317,7 @@ BfmeNode00769060 *__stdcall bfmeCloneNode00769060( const BfmeNode00769060 *sourc
 // ?bfmeCloneNode009C94C0@@YGPAUBfmeNode009C94C0@@PBU1@@Z		50B
 BfmeNode009C94C0 *__stdcall bfmeCloneNode009C94C0( const BfmeNode009C94C0 *source )
 {
-	BfmeNode009C94C0 *node = (BfmeNode009C94C0 *)bfmeNodeAllocSmall( sizeof( BfmeNode009C94C0 ) );
+	BfmeNode009C94C0 *node = (BfmeNode009C94C0 *)NodePool::allocate( sizeof( BfmeNode009C94C0 ) );
 
 	BfmeCopy009C94C0( &node->m_bfmeValue, &source->m_bfmeValue );
 
@@ -319,7 +331,7 @@ BfmeNode009C94C0 *__stdcall bfmeCloneNode009C94C0( const BfmeNode009C94C0 *sourc
 // ?bfmeCloneNode009D02C0@@YGPAUBfmeNode009D02C0@@PBU1@@Z		50B
 BfmeNode009D02C0 *__stdcall bfmeCloneNode009D02C0( const BfmeNode009D02C0 *source )
 {
-	BfmeNode009D02C0 *node = (BfmeNode009D02C0 *)bfmeNodeAllocSmall( sizeof( BfmeNode009D02C0 ) );
+	BfmeNode009D02C0 *node = (BfmeNode009D02C0 *)NodePool::allocate( sizeof( BfmeNode009D02C0 ) );
 
 	BfmeCopy009D02C0( &node->m_bfmeValue, &source->m_bfmeValue );
 
