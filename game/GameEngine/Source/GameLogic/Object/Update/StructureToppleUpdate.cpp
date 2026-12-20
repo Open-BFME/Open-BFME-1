@@ -517,22 +517,9 @@ void StructureToppleUpdate::doToppleDoneStuff()
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ?doAngleFX@StructureToppleUpdate@@IAEXMM@Z present-unmatched
-void StructureToppleUpdate::doAngleFX(Real curAngle, Real newAngle) 
-{
-	const StructureToppleUpdateModuleData *d = getStructureToppleUpdateModuleData();
-	const DamageInfo *lastDamageInfo = getObject()->getBodyModule()->getLastDamageInfo();
-
-	for (std::vector<AngleFXInfo>::const_iterator it = d->angleFX.begin(); it != d->angleFX.end(); ++it)
-	{
-		if ((it->angle > curAngle) && (it->angle <= newAngle)) 
-		{
-			if( lastDamageInfo == NULL || getDamageTypeFlag( d->m_damageFXTypes, lastDamageInfo->in.m_damageType ) )
-				FXList::doFXObj(it->fxList, getObject());
-		}
-	}
-
-}
+// Defined in StructureToppleUpdate_doAngleFX.cpp (retail 0x002AF5B0).
+// Retain the verified const iterator entry point in this unit.
+template AngleFXInfoVector::const_iterator _STL::vector<AngleFXInfo>::begin() const;
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
