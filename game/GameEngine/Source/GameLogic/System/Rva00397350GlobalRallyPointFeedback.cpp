@@ -107,7 +107,9 @@ public:
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &eventName, ObjectID ownerID = INVALID_ID);
+	// Retail's static initializer calls ILT 0x00025306 -> 0x000B2CC0, the
+	// (const AsciiString&, Int) constructor; the ObjectID overload is 0x000B4350.
+	AudioEventRTS(const AsciiString &eventName, Int extra = 0);
 	virtual void slot00();
 	~AudioEventRTS();
 	void setPosition(const Coord3D *position);
