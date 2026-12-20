@@ -42,6 +42,7 @@ class EnragedBehavior : public UpdateModule
 {
 public:
     EnragedBehavior(Thing *, const ModuleData *);
+    virtual ~EnragedBehavior();
 
 private:
     unsigned int m_f20;
