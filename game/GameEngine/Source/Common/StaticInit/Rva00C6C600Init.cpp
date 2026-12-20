@@ -5,8 +5,12 @@ struct ShadowPool
     char m_prefix[4];
     Vector3 *m_buffer;
     int m_available;
+    // The vector constructor at 0x007BB9E0 writes +0x10 and +0x14.
+    unsigned char m_flags[4];
+    int m_count;
+    int m_growthStep;
 };
-extern ShadowPool ShadowPoolB;
+ShadowPool ShadowPoolB;
 extern void j_0002a40a();
 void bfmeForward_00C70B10();
 struct Rva00C6C600Caller
