@@ -25,13 +25,10 @@ static inline void nodePoolDeallocate(void *block, unsigned int bytes) { __node_
 }
 static inline void bfmeDeallocate(void *block, unsigned int bytes) { _STL::nodePoolDeallocate(block, bytes); }
 
-class BfmeChainValue
+class Rva005871C0
 {
 public:
-	~BfmeChainValue(void);					// retail 0x000402BE
-
-private:
-	char m_bfmeBytes[0x40];
+	~Rva005871C0(void);					// ILT 0x000402BE to 0x005871C0
 };
 
 struct BfmeChainNode
@@ -39,7 +36,7 @@ struct BfmeChainNode
 	int m_bfmeHead[2];					// +0x00
 	BfmeChainNode *m_left;				// +0x08
 	void *m_right;					// +0x0C
-	BfmeChainValue m_bfmeValue;				// +0x10
+	char m_bfmeValue[0x40];				// +0x10
 };
 
 class Gen_005876D0
@@ -62,7 +59,7 @@ void Gen_005876D0::bfmeDisposeChain(BfmeChainNode *node)
 
 		BfmeChainNode *next = node->m_left;
 
-		node->m_bfmeValue.~BfmeChainValue();
+		reinterpret_cast<Rva005871C0 *>(node->m_bfmeValue)->~Rva005871C0();
 
 		bfmeDeallocate(node, sizeof(BfmeChainNode));
 
