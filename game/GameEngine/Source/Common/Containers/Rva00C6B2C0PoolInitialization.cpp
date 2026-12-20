@@ -4,18 +4,20 @@
 struct Rva0039D5B0UnusedTag {};
 struct Rva00EF1000Storage
 {
-    void initialize(const Rva0039D5B0UnusedTag &);
+    typedef void (Rva00EF1000Storage::*Initialize)(const Rva0039D5B0UnusedTag &);
     void *word0;
     void *word4;
     void *word8;
 };
 Rva00EF1000Storage Rva00EF1000Global;
+void j_00048667(); // ILT to 0x0039D5B0
 void bfmeForward_00C6FEF0();
 extern "C" int __cdecl atexit(void (__cdecl *callback)());
 
 void Rva00C6B2C0Initialize()
 {
     Rva0039D5B0UnusedTag allocator;
-    Rva00EF1000Global.initialize(allocator);
+    union { void (*address)(); Rva00EF1000Storage::Initialize member; } init = { j_00048667 };
+    (Rva00EF1000Global.*init.member)(allocator);
     atexit(bfmeForward_00C6FEF0);
 }
