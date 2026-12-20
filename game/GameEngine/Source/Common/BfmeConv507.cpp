@@ -8,10 +8,11 @@ public:
 	#pragma comment(linker, "/alternatename:?bfmeSetBPC@BfmeThingBPC@@QAEXH@Z=?j_0001e402@@YAXXZ")
 };
 
-void __stdcall bfmeDoBPC(BfmeThingBPC *one, void *two);
+void j_000476f9(); // ILT to 0x221720
+typedef void (__stdcall *Call)(BfmeThingBPC *, void *);
 
 void __stdcall bfmeGoBPC(BfmeThingBPC *one, void *two)
 {
-	bfmeDoBPC(one, two);
+	reinterpret_cast<Call>(&j_000476f9)(one, two);
 	one->bfmeSetBPC(3);
 }
