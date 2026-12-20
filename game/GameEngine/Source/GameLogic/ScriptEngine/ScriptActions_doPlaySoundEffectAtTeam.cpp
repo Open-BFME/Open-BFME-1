@@ -114,6 +114,7 @@ class BfmeAudioEventRTS
 {
 public:
 	BfmeAudioEventRTS(const AsciiString &name, ObjectID owner);	// ILT 0x0003961C
+	#pragma comment(linker, "/alternatename:??0BfmeAudioEventRTS@@QAE@ABVAsciiString@@W4ObjectID@@@Z=?j_0003961c@@YAXXZ")
 	~BfmeAudioEventRTS();										// ILT 0x00026F35
 	void setPlayerIndex(Int index);								// ILT 0x0003AC88
 
