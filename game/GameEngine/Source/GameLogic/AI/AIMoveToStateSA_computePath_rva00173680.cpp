@@ -84,6 +84,8 @@ class Rva0001246DAIUpdateInterface : public AIUpdateInterface
 {
 public:
 	void reset();
+	// Nothing defines this name; its pin is the ILT ?j_0001246d@@YAXXZ (target 0x0026F0E0).
+	#pragma comment(linker, "/alternatename:?reset@Rva0001246DAIUpdateInterface@@QAEXXZ=?j_0001246d@@YAXXZ")
 };
 
 class GameLogic
