@@ -12,10 +12,10 @@ class CullSystemClass
 {
 };
 
-// The installed table at 0x01137808 is referenced by its address: the class
-// keeps its address-derived name, emits no table of its own, and stores the
-// table at +0 the way the compiler's vptr store does.
-extern void *g_Va01137808[];
+// The single slot at 0x01137808 belongs to the CullLinkClass deleting
+// destructor. Its translation unit emits the table.
+extern "C" void *__identifier("??_7CullLinkClass@@6B@")[];
+
 
 class Rva008DCC70Link
 {
@@ -30,7 +30,7 @@ protected:
 
 // ??0Rva008DCC70Link@@QAE@PAVCullSystemClass@@@Z
 Rva008DCC70Link::Rva008DCC70Link(CullSystemClass *system) :
-	m_vftable(g_Va01137808),
+	m_vftable(__identifier("??_7CullLinkClass@@6B@")),
 	System(system)
 {
 }
