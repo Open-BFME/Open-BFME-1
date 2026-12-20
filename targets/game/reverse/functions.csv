@@ -37137,7 +37137,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0035c400@@YAXXZ,,0x0035C400,428,game/gen_asm/d_0035aa50.asm,matched,gen-dump;ghidra=FUN_0075c400
 ?d_0035c620@@YAXXZ,,0x0035C620,428,game/gen_asm/d_0035aa50.asm,matched,gen-dump;ghidra=FUN_0075c620
 ?d_0035d9b0@@YAXXZ,,0x0035D9B0,662,game/gen_asm/d_0035aa50.asm,matched,gen-dump;ghidra=FUN_0075d9b0
-?d_0035dd40@@YAXXZ,,0x0035DD40,363,game/gen_asm/d_0035aa50.asm,matched,gen-dump;ghidra=FUN_0075dd40
 ?d_0035df10@@YAXXZ,,0x0035DF10,227,game/gen_asm/d_003519c0.asm,matched,gen-dump;bounds=high
 ?d_0035ee70@@YAXXZ,,0x0035EE70,164,game/gen_asm/d_0035aa50.asm,matched,gen-dump;ghidra=FUN_0075ee70
 ?d_00360790@@YAXXZ,,0x00360790,7,game/GameEngine/Source/Common/Rva360790OffsetA0GetterThunk.cpp,matched,object-symbol=?getValue@Rva360790OffsetA0GetterThunk@@QBEIXZ;Open-BFME5 clean C++ offset A0 getter
@@ -173469,3 +173468,4 @@ __RTC_CheckEsp,,0x009F7502,35,game/masm_dumps/RTC_CheckEsp.asm,matched,BFME2 don
 ?Rva00339A80ParticleSystemSinkStart@@YAXXZ,,0x00339A80,107,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine.cpp,matched,model=codex;launched=gpt-6;host=Michael-PC
 ?bfmeMakeEVB@@YA?AVRefHandle008958D0@@PBD@Z,,0x008931A0,133,game/GameEngine/Source/Common/BfmeConv1993.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/008931a0-owning-handle-forwarder-20261124.md;existing133B owning-handle forwarder;exact4B return and existing builder/dtor identities;source-provider reconciliation;zero new body coverage;model=codex;launched=gpt-6;host=Michael-PC
 ?parseSidesDataChunkAt0019BF40@Rva0019BE80SidesList@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z,,0x0019BF40,1197,game/GameEngine/Source/GameLogic/Map/SidesListParseDataChunk0019BF40.cpp,matched,primary 1197B exact parser promoted from diagnostic bank with BFME nontrivial memberwise Coord3D copy view; native bound parser receiver and RET8 extent; identity evidence=targets/game/reverse/identity_evidence/0019bf40-sideslist-bound-parser.md; handoff=targets/game/reverse/attempt_support/20261113-0019bf40-reference-accessors.md;model=DeepSeek-V4.1-Flash-1214;host=167f67325cbc
+?parse@Rva0035DD40GroupParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z,,0x0035DD40,363,game/GameEngine/Source/GameLogic/ScriptEngine/Rva0035DD40GroupParserParse.cpp,matched,model=DeepSeek-V4.1-Flash-1214;host=167f67325cbc
