@@ -14,6 +14,10 @@
 // destructor inlined at +0x20, __forceinline middle destructor that calls
 // Q4Base00D35D68::notify. EH try-levels 0 then 2 then 1.
 
+// Retail calls this member's destructor through the jmp thunk 0x0089CC70, whose
+// pinned name is ??1Q4Sub00C9CC70@@QAE@XZ (as in Rva008B2DF0Destructor.cpp).
+#define Q3EhMember0089C900 Q4Sub00C9CC70
+#pragma comment(linker, "/alternatename:??1Q4Sub00C9CC70@@QAE@XZ=?j_0089cc70@@YAXXZ")
 class Q3EhMember0089C900
 {
 public:
