@@ -62,11 +62,13 @@ public:
 class ControlBar;
 
 extern ControlBar *TheControlBar;
-bool __stdcall bfmeAskEZF(int k, BfmeSubEZF *s);
+// Retail calls the five-byte ILT entry for 0x108520 with this signature.
+void j_0001b6d0();
+typedef bool (__stdcall *BfmeAskEZFCall)(int k, BfmeSubEZF *s);
 
 void __stdcall bfmeGoEZF(BfmeArgEZF *a)
 {
-	if (a && bfmeAskEZF(3, &a->m_bfmeSub))
+	if (a && reinterpret_cast<BfmeAskEZFCall>(j_0001b6d0)(3, &a->m_bfmeSub))
 		((BfmeGlobEZF *)TheControlBar)->bfmeRunEZF();
 }
 
