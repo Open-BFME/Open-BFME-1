@@ -12,7 +12,7 @@
 // 0x00028560 -> 0x00137E80; GameLogic::friend_createObject via ILT 0x000168DD
 // -> 0x003830C0; the CRCParameterCheck logger via ILT 0x0003A17A -> 0x00065C80.
 // The build variations must be the real std::vector read through the ZH
-// getBuildVariations()/empty()/size()/operator[] inlines. Raw begin/end
+// getBuildVariationsView()/empty()/size()/operator[] inlines. Raw begin/end
 // pointers compile to the same variation code but rotate the registers of the
 // friend_createObject argument shuttle (extra/team/statusBits).
 // The status mask is three DWORDs, as both hub calls independently witness.
@@ -40,7 +40,7 @@ class CRCParameterCheck;
 class ThingTemplate
 {
 public:
-	const std::vector<AsciiString> &getBuildVariations() const
+	const std::vector<AsciiString> &getBuildVariationsView() const
 	{
 		return m_buildVariations;
 	}
@@ -131,7 +131,7 @@ Object *ThingFactory::newObject(const ThingTemplate *thingTemplate, Team *team,
 	if (g_Va012EF1DC)
 		Sleep(0);
 
-	const std::vector<AsciiString> &buildVariations = thingTemplate->getBuildVariations();
+	const std::vector<AsciiString> &buildVariations = thingTemplate->getBuildVariationsView();
 	if (!buildVariations.empty())
 	{
 		int variationIndex = GetGameLogicRandomValue(0, buildVariations.size() - 1,

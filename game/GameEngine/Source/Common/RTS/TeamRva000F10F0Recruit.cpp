@@ -46,7 +46,7 @@ public:
 		return m_name;
 	}
 
-	const std::vector<AsciiString> &getBuildVariations() const
+	const std::vector<AsciiString> &getBuildVariationsView() const
 	{
 		return m_buildVariations;
 	}
@@ -78,7 +78,7 @@ private:
 static Bool isInBuildVariations(const ThingTemplate *ttWithVariations,
 	const ThingTemplate *b)
 {
-	const std::vector<AsciiString> &bv = ttWithVariations->getBuildVariations();
+	const std::vector<AsciiString> &bv = ttWithVariations->getBuildVariationsView();
 	if (bv.empty())
 		return false;
 
