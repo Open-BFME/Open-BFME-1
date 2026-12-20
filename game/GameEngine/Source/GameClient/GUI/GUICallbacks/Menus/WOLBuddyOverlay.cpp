@@ -154,7 +154,7 @@ public:
 	Bool isInit;
 };
 
-static BuddyControls buddyControls;
+BuddyControls buddyControls;
 BuddyControls::BuddyControls(	void )
 {
 	listboxChat = NULL;
