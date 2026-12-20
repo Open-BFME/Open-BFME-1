@@ -48,7 +48,8 @@ typedef BitFlags<86> ObjectStatusMaskType;   // NOT ModelConditionFlags: those a
 class Object
 {
 public:
-	void rva001CD540(const ObjectStatusMaskType &flags, bool arg);
+	// Match the pointer overload emitted by ObjectRva001CD540PropagateStatus.cpp.
+	void rva001CD540(const ObjectStatusMaskType * volatile flags, bool arg);
 	void setSingleModelCondition(Int bit);
 };
 
@@ -56,5 +57,5 @@ void Object::setSingleModelCondition(Int bit)
 {
 	ObjectStatusMaskType flags;
 	flags.set(bit);
-	rva001CD540(flags, false);
+	rva001CD540(&flags, false);
 }

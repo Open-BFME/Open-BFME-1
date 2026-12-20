@@ -162,13 +162,3 @@ void Object::rva001CD540(const ObjectStatusMaskType * volatile flags, Bool set)
 		setStatus(*flags, set);
 	}
 }
-
-// The reference overload is the retail name of this body; nothing here calls it,
-// and the ledger anchors the 294 bytes at the TU-local pointer overload
-// (functions.csv note object-symbol=?rva001CD540@Object@@QAEXRBV?$BitFlags@$0FG@@@_N@Z),
-// which the byte verifier reads out of this object.  Callers outside this TU spell
-// the reference overload, so it still has to resolve here; deleting the alias would
-// leave them undefined, and giving the reference signature its own out-of-line body
-// would put a second retail-named definition at a non-retail address.  Retired when
-// the row's object-symbol is repointed at ?rva001CD540@Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z.
-#pragma comment(linker, "/alternatename:?rva001CD540@Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z=?rva001CD540@Object@@QAEXRBV?$BitFlags@$0FG@@@_N@Z")
