@@ -5,15 +5,14 @@
 // ??0?$StringBase@D@@AAE@ABV0@@Z (game/Libraries/Source/string/StringBase.cpp).
 // BfmeStrVTM keeps this ledger's placeholder spelling -- the mangled name
 // ?bfmeNameVTM@BfmeOwnVTM@@QAE?AVBfmeStrVTM@@XZ depends on it -- and adds no
-// data. Its copy constructor is declared, not implicit: symbols.csv pins
-// ??0BfmeStrVTM@@QAE@ABV0@@Z to that base copy, and an implicit one made this
-// object emit its own non-retail COMDAT under the pinned name.
+// data. Copy from the AsciiString base so the return slot is constructed
+// by StringBase<char> without a separate BfmeStrVTM copy operation.
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class BfmeStrVTM : public AsciiString
 {
 public:
-	BfmeStrVTM(const BfmeStrVTM &other);
+	BfmeStrVTM(const AsciiString &other) : AsciiString(other) {}
 };
 
 struct BfmeNodeVTM
@@ -48,7 +47,7 @@ BfmeStrVTM BfmeOwnVTM::bfmeNameVTM()
 	BfmeNodeVTM *head = host->m_bfme174;
 	BfmeNodeVTM *node;
 	int count = 0;
-	const BfmeStrVTM *source;
+	const AsciiString *source;
 
 	for (node = head->m_bfme00; node != head; node = node->m_bfme00)
 		++count;
@@ -56,7 +55,7 @@ BfmeStrVTM BfmeOwnVTM::bfmeNameVTM()
 	if (count == 1)
 		source = &host->m_bfme174->m_bfme00->m_bfme08;
 	else
-		source = (const BfmeStrVTM *)&Rva01336E50EmptyString;
+		source = &Rva01336E50EmptyString;
 
 	return *source;
 }
