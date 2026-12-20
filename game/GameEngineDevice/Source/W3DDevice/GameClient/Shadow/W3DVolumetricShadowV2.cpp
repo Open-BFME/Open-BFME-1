@@ -122,6 +122,8 @@ struct BfmeShadowBufferEntry
 	#pragma comment(linker, "/alternatename:?fill@BfmeShadowBufferEntry@@QAEXPAE@Z=?j_00034be9@@YAXXZ")
 	unsigned int copy(void *a, unsigned short b, void *c,
 		unsigned short *d);
+	// Pinned to the ILT ?j_0000553d@@YAXXZ (target 0x007C05E0), bind it there too.
+	#pragma comment(linker, "/alternatename:?copy@BfmeShadowBufferEntry@@QAEIPAXG0PAG@Z=?j_0000553d@@YAXXZ")
 };
 
 struct BfmeShadowVertexLock
