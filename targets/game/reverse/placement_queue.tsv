@@ -1,4 +1,3 @@
-game/GameEngine/Source/Common/BfmeSubmitColors1283.cpp	game/Libraries/Source/Apt/BfmeSubmitColors1283.cpp	BfmeSubmitter1283
 game/GameEngine/Source/Common/GameStateMapDefaultVirtuals.cpp	game/GameEngine/Source/Common/System/SaveGame/GameStateMapDefaultVirtuals.cpp	GameStateMap
 game/GameEngine/Source/Common/Gen0002857EOwnerDestroy.cpp	game/GameEngineDevice/Source/MilesAudioDevice/Gen0002857EOwnerDestroy.cpp	Gen0002857EOwner
 game/GameEngine/Source/Common/Gen000F9C60Destructor.cpp	game/GameEngine/Source/Common/Audio/Gen000F9C60Destructor.cpp	EA

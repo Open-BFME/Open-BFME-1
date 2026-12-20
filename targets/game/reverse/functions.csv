@@ -33019,7 +33019,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeSubKAll1158@BfmeOwner1158@@QAEXHHH@Z,,0x00411DF0,71,game/GameEngine/Source/Common/BfmeConv1158.cpp,matched,
 ?bfmeSubVIY@BfmeThingVIY@@QAEXPAVBfmeMsgVIX@@PAX1@Z,,0x007F1400,171,game/GameEngine/Source/Common/BfmeConv1380.cpp,matched,campaign=luna36h-20260907;lane=mesh;matched caller bfmeGoVIY at 0x007F16F0;neutral FESL allocator/message/CIB ABI
 ?bfmeSubmit1282@BfmeRouteManager1282@@QAEXPAXPAVBfmeN1034@@HH@Z,,0x008A0960,106,game/GameEngine/Source/Common/BfmeRing008A0890.cpp,matched,gen-dump conversion; 20-byte ring submit
-?bfmeSubmit1283@BfmeSubmitter1283@@QAEXHHHHHHHPAMHHHH@Z,,0x008BEBF0,402,game/GameEngine/Source/Common/BfmeSubmitColors1283.cpp,matched,caller at 0x008BEE50 names the submitter method;model=gpt-6-luna
+?bfmeSubmit1283@BfmeSubmitter1283@@QAEXHHHHHHHPAMHHHH@Z,,0x008BEBF0,402,game/Libraries/Source/Apt/BfmeSubmitColors1283.cpp,matched,caller at 0x008BEE50 names the submitter method;model=gpt-6-luna
 ?bfmeSubmit@Gen_00790310@@QAEHPAX@Z,,0x00790310,22,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/S3ShadowSubmits.cpp,matched,Open-BFME5 cdecl helper taking this then the argument; the return-TRUE tail is part of this body
 ?bfmeSubmit@Gen_00790330@@QAEHPAX@Z,,0x00790330,22,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/S3ShadowSubmits.cpp,matched,Open-BFME5 cdecl helper taking this then the argument; the return-TRUE tail is part of this body
 ?bfmeSubmit@Gen_00790b60@@QAEHPAX@Z,,0x00790B60,22,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/S3ShadowSubmits.cpp,matched,Open-BFME5 cdecl helper taking this then the argument; the return-TRUE tail is part of this body
@@ -33042,7 +33042,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeSubmit@Gen_00799c90@@QAEHPAX@Z,,0x00799C90,22,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/S3ShadowSubmits.cpp,matched,Open-BFME5 cdecl helper taking this then the argument; the return-TRUE tail is part of this body
 ?bfmeSubmit@Gen_00799cb0@@QAEHPAX@Z,,0x00799CB0,22,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/S3ShadowSubmits.cpp,matched,Open-BFME5 cdecl helper taking this then the argument; the return-TRUE tail is part of this body
 ?bfmeSubmitBL@BfmeSinkBL@@QAEXVAsciiStringBL@@HPAVBfmeBlobBL@@111@Z,,0x0044A240,127,game/GameEngine/Source/Common/BfmeSinkSubmitBL.cpp,matched,ILT 0x00039333 and BfmeReportBL and BfmeReportBM callers prove BfmeSinkBL ownership; four-block copy and by-value name sequence matches retail
-?bfmeSubmitColors1283@BfmeSubmitter1283@@QAEXHHHHHHHPBIHHH@Z,,0x008BEE50,167,game/GameEngine/Source/Common/BfmeSubmitColors1283.cpp,matched,
+?bfmeSubmitColors1283@BfmeSubmitter1283@@QAEXHHHHHHHPBIHHH@Z,,0x008BEE50,167,game/Libraries/Source/Apt/BfmeSubmitColors1283.cpp,matched,
 ?bfmeSubmitEVA@Rva00893030Manager@@QAEXPAVBfmeStrVKI@@@Z,,0x00895D30,462,game/Libraries/Source/Apt/Rva00895D30ManagerSubmit.cpp,matched,Address-derived manager submit established by matched bfmeSubmitNameEVA caller;dependency accessor restores retail temporary structure;complete ABI and unwind evidence targets/game/reverse/identity_evidence/00895d30-dependency-accessor.md;model=gpt-6.1-sol;host=fleet
 ?bfmeSubmitNameEVA@@YAXPBD@Z,,0x00891F30,107,game/GameEngine/Source/Common/BfmeConv1992.cpp,matched,BfmeStrVKI temporary submitted to the 0x00893030 manager; inlined refcount release
 ?bfmeSubtract@@YA?AVBfmeVec2CY@@MMPBV1@@Z,,0x0079CFF0,29,game/GameEngine/Source/Common/Bfme5ThirtyOne.cpp,matched,
