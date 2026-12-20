@@ -43,6 +43,7 @@ class RespawnUpdate : public UpdateModule
 {
 public:
     RespawnUpdate(Thing *, const ModuleData *);
+    virtual ~RespawnUpdate();
 
 private:
     float m_f20;
