@@ -351,10 +351,8 @@ extern unsigned char g_Va0133F548[0x40];
 extern unsigned char g_0133F500[0x40];
 // Retail owns each of these as a zero dword in .data; dir32_addresses.csv
 // records the name at the VA, and this unit is where they are read and written.
-unsigned g_01340570 = 0;		// retail 0x01340570
 extern void *g_013405CC;
 extern void *g_013405D0;
-extern bool g_0134050C;
 unsigned g_01340598 = 0;		// retail 0x01340598
 unsigned g_0134059C = 0;		// retail 0x0134059C
 unsigned g_013405A0 = 0;		// retail 0x013405A0
@@ -412,7 +410,7 @@ bool DX8Wrapper::Init(void *hwnd, bool lite)
 	memset(Pixel_Shader_Constants, 0, 0x80);
 	memset(&render_state, 0, 0x270);
 	_Hwnd = (HWND)hwnd;
-	BFME_RVA_G32(g_01340570) = GetCurrentThreadId();
+	_MainThreadID = GetCurrentThreadId();
 	InitializeCriticalSection((LPCRITICAL_SECTION)&g_bfmeCsVHM);
 	BFME_RVA_G32(g_bfmeEventVHM) = (unsigned)CreateMutexA(0, 0, 0);
 	W3DRadarResetLock();
@@ -469,7 +467,7 @@ bool DX8Wrapper::Init(void *hwnd, bool lite)
 			bfmeUnlock1179();
 			return false;
 		}
-		BFME_RVA_G8(g_0134050C) = 1;
+		IsInitted = true;
 		Enumerate_Devices();
 	}
 
