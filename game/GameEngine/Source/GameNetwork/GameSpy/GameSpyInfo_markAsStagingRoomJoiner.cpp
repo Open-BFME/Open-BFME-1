@@ -111,7 +111,15 @@ public:
 	void cleanUpSlotPointers();
 	void setLocalName(AsciiString name);
 	UnicodeString getGameName() const;
-	void setGameName(UnicodeString name);
+};
+
+// The +0x418 wide setter retail calls through ILT 0x0002416D is matched as
+// Gen004D4880::bfmeSet (P7ByValueStringSetters.cpp); other TUs emit non-retail
+// inline setGameName copies, so bind the matched body's own name.
+class Gen004D4880
+{
+public:
+	void bfmeSet(UnicodeString name);
 };
 
 class BfmeStagingRoomResetView
@@ -183,7 +191,7 @@ void GameSpyInfo::markAsStagingRoomJoiner(Int game)
 			reinterpret_cast<const BfmeStagingRoomFieldsView *>(info)->getTailByte429());
 		reinterpret_cast<BfmeStagingRoomFieldsView *>(&m_localStagingRoom)->setTailByte428(
 			reinterpret_cast<const BfmeStagingRoomFieldsView *>(info)->getTailByte428());
-		reinterpret_cast<GameSpyStagingRoom *>(&m_localStagingRoom)->setGameName(
+		reinterpret_cast<Gen004D4880 *>(&m_localStagingRoom)->bfmeSet(
 		reinterpret_cast<GameSpyStagingRoom *>(info)->getGameName());
 	}
 }
