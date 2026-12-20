@@ -1,5 +1,5 @@
 // ?addLogin@GameSpyLoginPreferences@@QAEXVAsciiString@@000@Z
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
 #include <map>
@@ -11,32 +11,7 @@
 // inline allocate() reaches _M_allocate (retail 0x0082E540) for sizes
 // up to _MAX_BYTES.
 
-template <class T> class StringBase
-{
-	friend class AsciiString;
-private:
-	StringBase(const StringBase &source);
-	StringBase();
-	void releaseBuffer();
-	~StringBase() { releaseBuffer(); }
-	void set(const StringBase &source);
-	void *m_data;
-};
-
-class AsciiString : private StringBase<char>
-{
-public:
-	AsciiString() : StringBase<char>() {}
-	AsciiString(const AsciiString &source) : StringBase<char>(source) {}
-	~AsciiString() {}
-	AsciiString &operator=(const AsciiString &source)
-	{
-		set(source);
-		return *this;
-	}
-	bool operator==(const AsciiString &other) const { return m_data == other.m_data; }
-	bool operator<(const AsciiString &other) const;
-};
+#include "ascii_string.h"
 
 struct BFMEFindStringHeader
 {
