@@ -3627,44 +3627,9 @@ Real InGameUI::getPlacementAngle( void )
 //-------------------------------------------------------------------------------------------------
 /** Clear "selected" status of Drawable. */
 //-------------------------------------------------------------------------------------------------
-// ?deselectDrawable@InGameUI@@UAEXPAVDrawable@@@Z is matched from InGameUIDeselectDrawable.cpp
-// (BFME offsets, entry reset at +0x44). This Zero Hour copy stays: it instantiates
-// the out-of-line _STL::find rows this TU carries.
-void InGameUI::deselectDrawable( Drawable *draw )
-{
-
-	if( draw->isSelected() )
-	{
-
-		m_frameSelectionChanged = TheGameLogic->getFrame();
-		// clear the selected bit out of the drawable
-		draw->friend_clearSelected();
-
-		// find the drawable entry in our list
-		DrawableListIt findIt = std::find( m_selectedDrawables.begin(), 
-																			 m_selectedDrawables.end(), 
-																			 draw );
-
-		// sanity
-		DEBUG_ASSERTCRASH( findIt != m_selectedDrawables.end(),
-											 ("deselectDrawable: Drawable not found in the selected drawable list '%s'\n",
-											 draw->getTemplate()->getName().str()) );
-
-		// remove it from the selected drawable list		
-		m_selectedDrawables.erase( findIt );
-
-		// keep out own internal count happy
-		decrementSelectCount(); 
-
-		// evaluate whether our selection consists of exactly one angry mob
-		evaluateSoloNexus();
-
-		// the control needs to update its context sensitive display now
-		TheControlBar->onDrawableDeselected( draw );
-
-	}  // end if
-
-}  // end deselectDrawable
+// Defined in InGameUIDeselectDrawable.cpp (retail 0x00446490).
+// This file still owns the two list search instantiations used by deselection.
+template DrawableListIt _STL::find(DrawableListIt, DrawableListIt, Drawable *const &);
 
 //-------------------------------------------------------------------------------------------------
 /** Clear all drawables' "select" status */
