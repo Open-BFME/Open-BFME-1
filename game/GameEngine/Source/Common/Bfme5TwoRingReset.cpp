@@ -43,15 +43,23 @@ private:
 	int m_bfmeCount;
 };
 
+struct BfmeChainNode;
+class Gen_005876D0
+{
+public:
+	void bfmeDisposeChain(BfmeChainNode *node);
+};
+
 class BfmeRingOwnerB
 {
 public:
-	void bfmeRelease(int value);
 	void bfmeClear(void)
 	{
 		if (m_bfmeCount != 0)
 		{
-			bfmeRelease(m_bfmeBlock->m_bfmeWord);
+			// Both reset paths call 0x005876D0 via ILT 0x00037353.
+			reinterpret_cast<Gen_005876D0 *>(this)->bfmeDisposeChain(
+				reinterpret_cast<BfmeChainNode *>(m_bfmeBlock->m_bfmeWord));
 			m_bfmeBlock->m_bfmeNext = m_bfmeBlock;
 			m_bfmeBlock->m_bfmeWord = 0;
 			m_bfmeBlock->m_bfmePrev = m_bfmeBlock;
