@@ -38438,7 +38438,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?deselectDrawable@InGameUI@@UAEXPAVDrawable@@@Z,,0x00446490,148,game/GameEngine/Source/GameClient/InGameUIDeselectDrawable.cpp,matched,InGameUI vtable 0x00CF5B38 slot 57; called through +0xE4 by setSelectable and deselectAllDrawables
 ?deselectObject@GameLogic@@QAEXPAVObject@@G_N@Z,,0x00382F50,178,game/GameEngine/Source/GameLogic/System/GameLogic_objectSelection.cpp,matched,BFME selection removal client deselection and Object callback proven by retail body and onDie caller
 ?destroy@BFMENetworkDestructorShim@@QAEXXZ,,0x00658AF0,397,game/GameEngine/Source/GameNetwork/native_network.cpp,matched,object-symbol=??1BFMENetwork@@UAE@XZ;real C++ destructor with retail EH cleanup and member lifetime order
-?destroy@Gen0002857EOwner@@QAEXPAVGen0002857E@@H@Z,,0x00693E20,127,game/GameEngine/Source/Common/Gen0002857EOwnerDestroy.cpp,matched,owner cleanup after Gen0002857E release; accounting unlink destruction and free
+?destroy@Gen0002857EOwner@@QAEXPAVGen0002857E@@H@Z,,0x00693E20,127,game/GameEngineDevice/Source/MilesAudioDevice/Gen0002857EOwnerDestroy.cpp,matched,owner cleanup after Gen0002857E release; accounting unlink destruction and free
 ?destroy@LListNode@@QAEXXZ,,0x001059F0,15,game/GameEngine/Source/Common/System/List.cpp,matched,
 ?destroy@ParticleSystem@@QAEXXZ,,0x005C1FB0,52,game/GameEngine/Source/GameClient/System/ParticleSys.cpp,matched,reloc-derived;call-sites=1;identity=real
 ?destroy@ProductionPrerequisiteDestroyShim@_STL@@SAXPAVProductionPrerequisite@@0@Z,,0x003A9010,34,game/GameEngine/Source/Common/RTS/ProductionPrerequisiteShims.cpp,matched,
