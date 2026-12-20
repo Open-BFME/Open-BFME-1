@@ -204,13 +204,8 @@ static Int getNextSelectablePlayer(Int start)
 	return -1;
 }
 
-// byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishPreferencesCtorThunk.cpp
-// ??0SkirmishPreferences@@ present-unmatched
-SkirmishPreferences::SkirmishPreferences( void )
-{
-	// note, the superclass will put this in the right dir automatically, this is just a leaf name
-	load("Skirmish.ini");
-}
+// SkirmishPreferences' constructor is defined once, by its retail body (0x0009F850)
+// in game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishPreferencesCtorThunk.cpp.
 
 // SkirmishPreferences' destructor is defined once, by its retail body (0x0009F7A0)
 // in game/GameEngine/Source/Common/Bfme5ListMemberDtors.cpp.
