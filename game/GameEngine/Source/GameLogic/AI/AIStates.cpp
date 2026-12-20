@@ -38,6 +38,12 @@ extern class CRCParameterCheck *TheCRCParameterCheck;
 // (0x264 weapon set) and emits that COMDAT copy; rename it so only retail-equal
 // copies carry the name. Inlined calls are unchanged.
 #define isCurWeaponLocked isCurWeaponLocked_LocalView
+// The Zero Hour AIUpdate.h inline AIUpdateInterface::setDesiredSpeed stores at
+// the Zero Hour m_desiredSpeed offset +0x38; BFME's body (0x0026EDC0, owned by
+// Object/Update/AIUpdateInterfaceSetDesiredSpeed.cpp) stores at +0x44. Rename
+// this unit's copy so only the retail body carries the name. Its +0x38 bytes
+// still back the six ?dup_ setter rows, which bind the renamed symbol.
+#define setDesiredSpeed setDesiredSpeed_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 // Keep Waypoint's by-value name accessor on its verified out-of-line provider.
