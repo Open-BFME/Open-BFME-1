@@ -38,11 +38,8 @@ public:
 
 extern TeamFactory *TheTeamFactory; // VA 0x012ED810
 
-class Drawable
-{
-public:
-	void forward4125F0(int slot, Bool flag); // retail ILT 0x00039BAD
-};
+class __single_inheritance Drawable;
+void j_00039bad(); // Drawable member at 0x4125f0
 
 class ContainModuleInterface
 {
@@ -161,8 +158,10 @@ void Object::onDestroy()
 	Drawable *drawable = getDrawable();
 	if (drawable)
 	{
+		typedef void (Drawable::*Forward)(int, Bool);
+		union { void (*address)(); Forward member; } forward = { j_00039bad };
 		for (int slot = 1; slot < 6; ++slot)
-			drawable->forward4125F0(slot, true);
+			(drawable->*forward.member)(slot, true);
 	}
 
 	for (BehaviorModule **module = m_behaviors; *module; ++module)
