@@ -37309,7 +37309,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_003ecc70@@YAXXZ,,0x003ECC70,640,game/gen_asm/d_003e5ca0.asm,matched,gen-dump;ghidra=FUN_007ecc70
 ?d_003ed070@@YAXXZ,,0x003ED070,1708,game/gen_asm/d_002e22f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_007ed070
 ?d_003edc50@@YAXXZ,,0x003EDC50,657,game/gen_asm/d_003e5ca0.asm,matched,gen-dump;ghidra=FUN_007edc50
-?d_003edf90@@YAXXZ,,0x003EDF90,631,game/gen_asm/d_003e5ca0.asm,matched,gen-dump;ghidra=FUN_007edf90
 ?d_003eeb90@@YAXXZ,,0x003EEB90,4836,game/gen_asm/d_003eeb90.asm,matched,gen-dump;ghidra=FUN_007eeb90
 ?d_003f0f40@@YAXXZ,,0x003F0F40,1496,game/gen_asm/d_003eeb90.asm,matched,gen-dump;ghidra=FUN_007f0f40
 ?d_003f4190@@YAXXZ,,0x003F4190,2830,game/gen_asm/d_003f4190.asm,matched,gen-dump;carved start=rel32-call/jmp end=ret+int3 refs=1
@@ -173469,3 +173468,4 @@ __RTC_CheckEsp,,0x009F7502,35,game/masm_dumps/RTC_CheckEsp.asm,matched,BFME2 don
 ?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z,,0x0035DF10,227,game/GameEngine/Source/GameLogic/ScriptEngine/Rva0035DF10ScriptParserParse.cpp,matched,model=DeepSeek-V4.1-Flash-1214;host=167f67325cbc
 ?helper@Rva006AE610@@AAEXHPAX@Z,,0x006ADAE0,458,game/GameEngineDevice/Source/MilesAudioDevice/Rva006AE610Helper.cpp,matched,model=DeepSeek-V4.1-Flash-1214;host=167f67325cbc
 ?moveCameraOrLocatorAlongSplinePath@W3DView@@AAEXH_N@Z,,0x00741360,545,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewSetupWaypointPathBfme.cpp,matched,model=gpt-6-luna;host=DESKTOP-SQO37DA
+?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z,,0x003EDF90,631,game/GameEngine/Source/GameLogic/AI/PathfinderRva003EDF90.cpp,matched,model=DeepSeek-V4.1-Flash-1214;host=167f67325cbc

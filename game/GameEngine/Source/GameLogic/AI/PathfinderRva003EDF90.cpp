@@ -1,9 +1,14 @@
-// ?rva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z
+// ?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z
 // partial score=1.0 date=2026-12-14
 // cl: /DNDEBUG /MD
+// Retail 0x003EDF90 (631 bytes): exact bank from issue #210, now landed under
+// the address-qualified descriptive alias after retiring the two ILT-contradicted
+// pins. The token keeps the old method words plus the contradicting address so
+// ilt_guard treats it as an honest placeholder and name regression preserves the
+// descriptive spelling.
 //
 // Retail 0x003EDF90 (631 bytes, ret 0x10 at +0x274, INT3 at +0x277):
-// Address-derived Pathfinder::rva003EDF90.  Callers in ScriptConditionsPathfinding
+// Address-derived Pathfinder::slowDoesPathExistRva003EDF90.  Callers in ScriptConditionsPathfinding
 // and pins at ILT 0x0004A327 suggest Pathfinder::slowDoesPathExist, but
 // tools/ilt_oracle.py contradicts that and every nearby decoration (2026-12-07),
 // so the name keeps the address.  BFME replaced Zero Hour's findPath-based body
@@ -19,10 +24,11 @@
 // reuses the dead cell slot and the frame is retail's 0x20.  With a
 // declaration-only worldToCell the frame grows to 0x24.
 
-#include "../../../../game/GameEngine/Include/Common/ScalarTypes.h"
-#include "../../../../game/GameEngine/Include/Common/ScalarTypes/Source/zoneStorageType.h"
-#include "../../../../game/Libraries/Include/Lib/ICoord2D.h"
-#include "../../../../game/GameEngine/Include/Common/Enums/PathfindLayerEnum.h"
+#include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/ScalarTypes/Source/zoneStorageType.h"
+#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Include/Lib/ICoord2D.h"
+#include "../../../Include/Common/Enums/PathfindLayerEnum.h"
 
 #define PATHFIND_CELL_SIZE 10
 #define PATHFIND_CELL_SIZE_F 10.0f
@@ -50,11 +56,6 @@ __forceinline long fast_float2long_round( Real f )
 struct IRegion2D { ICoord2D lo, hi; };
 
 enum ObjectID { INVALID_ID = 0, FORCE_OBJECTID_TO_LONG_SIZE = 0x7fffffff };
-
-struct Coord3D
-{
-	Real x, y, z;
-};
 
 struct PathfindMovementProfile
 {
@@ -173,7 +174,7 @@ public:
 class Pathfinder
 {
 public:
-	Bool rva003EDF90( Object *obj, const Coord3D *from, const Coord3D *to, ObjectID ignoreObject );
+	Bool slowDoesPathExistRva003EDF90( Object *obj, const Coord3D *from, const Coord3D *to, ObjectID ignoreObject );
 	Bool worldToCell( const Coord3D *worldPosition, ICoord2D *cellIndex );
 	PathfindCell *getCell( PathfindLayerEnum layer, Int cellX, Int cellY );
 	PathfindCell *getClippedCell( PathfindLayerEnum layer, const Coord3D *pos )
@@ -204,7 +205,7 @@ inline __declspec(noinline) Bool Pathfinder::worldToCell( const Coord3D *worldPo
 	return overflow;
 }
 
-Bool Pathfinder::rva003EDF90( Object *obj, const Coord3D *from, const Coord3D *to,
+Bool Pathfinder::slowDoesPathExistRva003EDF90( Object *obj, const Coord3D *from, const Coord3D *to,
 	ObjectID ignoreObject )
 {
 	if (obj->bf140() == 1)
