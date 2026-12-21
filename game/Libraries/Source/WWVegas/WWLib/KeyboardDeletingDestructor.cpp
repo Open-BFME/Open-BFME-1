@@ -6,6 +6,10 @@
 // destructor also calls this base destructor through ILT 0x0002208E, which is
 // the same callee used by this wrapper before scalar operator delete.
 
+// The complete destructor 0x005A3B20 is matched as ??1Rva005A3B20 (reached
+// through ILT 0x0002208E, where ??1Keyboard is pinned).
+#pragma comment(linker, "/alternatename:??1Keyboard@@UAE@XZ=??1Rva005A3B20@@UAE@XZ")
+
 class Keyboard
 {
 public:

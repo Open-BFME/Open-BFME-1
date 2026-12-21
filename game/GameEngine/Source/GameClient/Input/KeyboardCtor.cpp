@@ -37,6 +37,8 @@
 
 #include <string.h>
 
+#pragma comment(linker, "/alternatename:??1Keyboard@@UAE@XZ=??1Rva005A3B20@@UAE@XZ")
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/SubsystemInterface.h
 class SubsystemInterface
 {
@@ -78,6 +80,9 @@ public:
 	int                m_tail;
 
 	Keyboard();
+	// Declared only: the implicit inline destructor would emit a non-retail
+	// ??1Keyboard COMDAT; retail's body is 0x005A3B20.
+	virtual ~Keyboard();
 };
 
 Keyboard::Keyboard()
