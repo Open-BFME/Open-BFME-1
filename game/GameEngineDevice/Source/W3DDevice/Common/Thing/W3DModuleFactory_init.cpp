@@ -58,13 +58,22 @@ extern void j_00041722();
 extern void j_00045e12();
 extern void j_00047753();
 
+// W3DTankDraw's module-data factory: retail stores its ILT slot 0x00024AFA
+// (jmp 0x006BF600), pinned under the real name.
+class ModuleData;
+class INI;
+class W3DTankDraw
+{
+public:
+	static ModuleData *friend_newModuleData( INI *ini );
+};
+
 void W3DModuleFactory::init(void)
 {
 	ModuleFactory::init();
 
 	// The registration block proves callback/data roles. Use the already
 	// ledgered ILT identities without assigning semantic callback names.
-	// VA00424AFA has no existing symbol anchor and still needs a separate repair.
 	addModuleInternal(reinterpret_cast<const void *>(&j_000063bb),
 		reinterpret_cast<const void *>(&dp007), 0, 1,
 		AsciiString("W3DDefaultDraw"), 0x400);
@@ -98,7 +107,7 @@ void W3DModuleFactory::init(void)
 		reinterpret_cast<const void *>(&j_00018282), 1,
 		AsciiString("W3DTruckDraw"), 0x400);
 	addModuleInternal(reinterpret_cast<const void *>(&j_00040444),
-		reinterpret_cast<const void *>(0x00424AFAu),
+		reinterpret_cast<const void *>(&W3DTankDraw::friend_newModuleData),
 		reinterpret_cast<const void *>(&j_0001c373), 1,
 		AsciiString("W3DTankDraw"), 0x400);
 	addModuleInternal(reinterpret_cast<const void *>(&j_0003abf7),
