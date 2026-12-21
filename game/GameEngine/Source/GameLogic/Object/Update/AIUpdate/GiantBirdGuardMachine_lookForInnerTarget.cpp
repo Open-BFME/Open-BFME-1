@@ -192,6 +192,15 @@ private:
 
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
+// Retail builds the KINDOF_UNATTACKABLE mask through ILT 0x00008D0F, the
+// alternate thunk to the one-index BitFlags<192> constructor copy 0x000C4B00,
+// not the canonical 0x001C5450.  This TU-only subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public KindOfMaskType
+{
+public:
+	KindOfMaskTypeAltThunk(BogusInitType k, Int idx1);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 
 class PartitionFilter
 {
@@ -427,7 +436,7 @@ Bool GiantBirdGuardMachine::lookForInnerTarget(void)
 		Rva0025ED50RootFilter root;
 		f1.link(&root);
 		PartitionFilterAcceptByKindOf kindFilter(KINDOFMASK_NONE,
-			KindOfMaskType(KindOfMaskType::kInit, KINDOF_UNATTACKABLE));
+			KindOfMaskTypeAltThunk(KindOfMaskType::kInit, KINDOF_UNATTACKABLE));
 		f1.link(&kindFilter);
 		PartitionFilterIsFlying f4;
 		if (getGuardMode() == GUARDMODE_GUARD_FLYING_UNITS_ONLY)
