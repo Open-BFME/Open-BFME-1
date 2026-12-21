@@ -3,6 +3,9 @@
 // Keeping the constructor out of this TU preserves retail cleanup if construction throws.
 // The registration proves the CritterEmitter role; the derived class and factory spellings remain unknown.
 #include <vector>
+// Retail create 0x001219D0 pushes ILT 0x00002D10 (-> the 17-byte forwarder
+// 0x0028BBA0) as the field-parse builder; nothing defines this spelling.
+#pragma comment(linker, "/alternatename:?buildFieldParse@Rva0028BB10ModuleData@@SAXAAVMultiIniFieldParse@@@Z=?j_00002d10@@YAXXZ")
 
 class INI;
 class MultiIniFieldParse;
