@@ -9,8 +9,8 @@ class EmotionTrackerUpdateEntry;
 // ILT 0x0002DD08, which jumps to the matched body 0x0037BF60.  The ledger
 // carries that body under ??0Rva0037BF60Owner@@QAE@HH@Z, while the pinned
 // ??0Emotion@@QAE@PAVObject@@PAVEmotionTrackerUpdateEntry@@@Z has no other
-// definition.  Forward through placement construction so the constructor
-// symbol exists without changing the byte-exact createEmotion call site.
+// definition.  An /alternatename binds it to that body, so the constructor
+// call resolves without changing the byte-exact createEmotion call site.
 class Rva0037BF60Owner
 {
 public:
@@ -26,10 +26,8 @@ private:
 	unsigned char m_unknown00[0x34];
 };
 
-__declspec(noinline) Emotion::Emotion(Object *object, EmotionTrackerUpdateEntry *entry)
-{
-	new (this) Rva0037BF60Owner((int)object, (int)entry);
-}
+// The pinned constructor name binds the matched body directly.
+#pragma comment(linker, "/alternatename:??0Emotion@@QAE@PAVObject@@PAVEmotionTrackerUpdateEntry@@@Z=??0Rva0037BF60Owner@@QAE@HH@Z")
 
 class EmotionSystem
 {
