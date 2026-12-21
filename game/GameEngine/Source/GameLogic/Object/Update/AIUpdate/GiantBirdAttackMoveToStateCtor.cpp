@@ -53,7 +53,22 @@ public:
 
 
 
-class GiantBirdAttackMoveToState : public Rva000A19E0StateBase
+// The direct base is GiantBirdNormalFlightState (constructor 0x002BE000), whose
+// constructor inlines here: it hands the State base its own name.  The unwind
+// funclet 0x00C13860 destroys that base through its pinned destructor ILT
+// 0x00022CE6.
+class GiantBirdNormalFlightState : public Rva000A19E0StateBase
+{
+public:
+	__forceinline GiantBirdNormalFlightState( void *machine )
+		: Rva000A19E0StateBase( machine, AsciiString( "GiantBirdNormalFlightState" ) )
+	{
+	}
+
+	virtual ~GiantBirdNormalFlightState();
+};
+
+class GiantBirdAttackMoveToState : public GiantBirdNormalFlightState
 {
 public:
 	GiantBirdAttackMoveToState( void *machine );
@@ -73,8 +88,7 @@ private:
 };
 
 GiantBirdAttackMoveToState::GiantBirdAttackMoveToState( void *machine )
-	: Rva000A19E0StateBase( machine,
-		AsciiString( "GiantBirdNormalFlightState" ) ),
+	: GiantBirdNormalFlightState( machine ),
 	m_byte24( 0 ),
 	m_retryCount( 5 )
 {
