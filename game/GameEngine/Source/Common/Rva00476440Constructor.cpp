@@ -74,10 +74,8 @@ Mem0001FD66::Mem0001FD66()
 	m_header->m_right = m_header;
 }
 
-// ??1Mem0001FD66@@QAE@XZ absent-from-retail
-Mem0001FD66::~Mem0001FD66()
-{
-}
+// ~Mem0001FD66 is retail's ILT 0x0001FD66 (-> _Rb_tree dtor 0x00474AF0).
+#pragma comment(linker, "/alternatename:??1Mem0001FD66@@QAE@XZ=?j_0001fd66@@YAXXZ")
 
 class Rva00476440Base
 {

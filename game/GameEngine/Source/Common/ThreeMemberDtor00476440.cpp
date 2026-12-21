@@ -39,6 +39,8 @@ private:
 
 }
 
+#pragma comment(linker, "/alternatename:??1Mem0001FD66@@QAE@XZ=?j_0001fd66@@YAXXZ")
+
 class Mem0001FD66
 {
 public:
