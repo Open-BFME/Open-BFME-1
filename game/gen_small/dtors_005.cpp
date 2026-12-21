@@ -557,6 +557,8 @@ void gen_force_004ace00() { Gen_dtor_004ace00 v; }
 struct Gen_dtor_004b01a0 { virtual ~Gen_dtor_004b01a0(); };
 void gen_force_004b01a0() { Gen_dtor_004b01a0 v; }
 
+// ~Gen_dtor_004b05d0 is the matched ??1Gen_ctor_004b02a0 row (same class, vftable 0x010FD1CC).
+#pragma comment(linker, "/alternatename:??1Gen_dtor_004b05d0@@UAE@XZ=??1Gen_ctor_004b02a0@@UAE@XZ")
 struct Gen_dtor_004b05d0 { virtual ~Gen_dtor_004b05d0(); };
 void gen_force_004b05d0() { Gen_dtor_004b05d0 v; }
 

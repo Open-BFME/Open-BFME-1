@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 //
-// Gen_dtor_004b05d0 is the polymorphic teardown at retail 0x004B0350.  The
+// Gen_ctor_004b02a0's destructor is the polymorphic teardown at retail 0x004B0350.  The
 // derived object owns an AsciiString at +0x08.  Its destructor first reports
 // DeleteButtonFlash for that string, then releases the string and reseats the
 // base vftable.
@@ -31,16 +31,16 @@ private:
 	int m_baseField;
 };
 
-class Gen_dtor_004b05d0 : public Gen_dtor_004b05d0Base
+class Gen_ctor_004b02a0 : public Gen_dtor_004b05d0Base
 {
 public:
-	virtual ~Gen_dtor_004b05d0();
+	virtual ~Gen_ctor_004b02a0();
 
 private:
 	AsciiString m_flashName;
 };
 
-Gen_dtor_004b05d0::~Gen_dtor_004b05d0()
+Gen_ctor_004b02a0::~Gen_ctor_004b02a0()
 {
 	DeleteButtonFlash((const GenString *)&m_flashName);
 }
