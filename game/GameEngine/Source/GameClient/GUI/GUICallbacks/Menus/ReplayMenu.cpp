@@ -281,58 +281,7 @@ void PopulateReplayFileListbox(GameWindow *listbox)
 #undef PopulateReplayFileListbox
 void PopulateReplayFileListbox(GameWindow *listbox);
 
-//-------------------------------------------------------------------------------------------------
-/** Initialize the single player menu */
-//-------------------------------------------------------------------------------------------------
-void ReplayMenuInit( WindowLayout *layout, void *userData )
-{
-	TheShell->showShellMap(TRUE);
-
-	// get ids for our children controls
-	parentReplayMenuID = TheNameKeyGenerator->nameToKey( AsciiString("ReplayMenu.wnd:ParentReplayMenu") );
-	buttonLoadID = TheNameKeyGenerator->nameToKey( AsciiString("ReplayMenu.wnd:ButtonLoadReplay") );
-	buttonBackID = TheNameKeyGenerator->nameToKey( AsciiString("ReplayMenu.wnd:ButtonBack") );
-	listboxReplayFilesID = TheNameKeyGenerator->nameToKey( AsciiString("ReplayMenu.wnd:ListboxReplayFiles") );
-	buttonDeleteID = TheNameKeyGenerator->nameToKey( AsciiString("ReplayMenu.wnd:ButtonDeleteReplay") );
-	buttonCopyID = TheNameKeyGenerator->nameToKey( AsciiString("ReplayMenu.wnd:ButtonCopyReplay") );
-
-	parentReplayMenu = TheWindowManager->winGetWindowFromId( NULL, parentReplayMenuID );
-	buttonLoad = TheWindowManager->winGetWindowFromId( parentReplayMenu, buttonLoadID );
-	buttonBack = TheWindowManager->winGetWindowFromId( parentReplayMenu, buttonBackID );
-	listboxReplayFiles = TheWindowManager->winGetWindowFromId( parentReplayMenu, listboxReplayFilesID );
-	buttonDelete = TheWindowManager->winGetWindowFromId( parentReplayMenu, buttonDeleteID );
-	buttonCopy = TheWindowManager->winGetWindowFromId( parentReplayMenu, buttonCopyID );
-
-	//Load the listbox shiznit
-	GadgetListBoxReset(listboxReplayFiles);
-	PopulateReplayFileListbox(listboxReplayFiles);
-
-#if defined _DEBUG || defined _INTERNAL
-	WinInstanceData instData;
-	instData.init();
-	BitSet( instData.m_style, GWS_PUSH_BUTTON | GWS_MOUSE_TRACK );
-	instData.m_textLabelString = "Debug: Analyze Replay";
-	instData.setTooltipText(UnicodeString(L"Only Used in Debug and Internal!"));
-	buttonAnalyzeReplay = TheWindowManager->gogoGadgetPushButton( parentReplayMenu, 
-																									 WIN_STATUS_ENABLED | WIN_STATUS_IMAGE, 
-																									 4, 4, 
-																									 180, 26, 
-																									 &instData, NULL, TRUE );
-#endif
-
-	// show menu
-	layout->hide( FALSE );
-
-	// set keyboard focus to main parent
-	TheWindowManager->winSetFocus( parentReplayMenu );
-	justEntered = TRUE;
-	initialGadgetDelay = 2;
-	GameWindow *win = TheWindowManager->winGetWindowFromId(NULL, TheNameKeyGenerator->nameToKey("ReplayMenu.wnd:GadgetParent"));
-	if(win)
-		win->winHide(TRUE);
-	isShuttingDown = FALSE;
-
-}  // end ReplayMenuInit
+// ReplayMenuInit: retail body 0x004E1D00 is in ReplayMenuInit.cpp.
 
 //-------------------------------------------------------------------------------------------------
 /** single player menu shutdown method */
