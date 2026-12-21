@@ -7,6 +7,10 @@
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Weapon.h
 class WeaponTemplate;
+class Xfer;
+
+// Retail vtable 0x010A13F4: ??_G, loadPostProcess, name getter 0x001E53B0, xfer.
+#pragma comment(linker, "/alternatename:?GetSnapshotName@Weapon@@MAEPBDXZ=?j_0000fd08@@YAXXZ")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h
 class GameLogic
@@ -34,6 +38,9 @@ class Weapon
 protected:
 	Weapon(const WeaponTemplate *tmpl, WeaponSlotType wslot);
 	virtual ~Weapon();
+	virtual void loadPostProcess();
+	virtual const char *GetSnapshotName();
+	virtual void xfer(Xfer *);
 
 private:
 	const WeaponTemplate *m_template;

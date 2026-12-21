@@ -13,6 +13,10 @@
 // The mangling is MAE rather than UAE, which makes the destructor protected.
 #include <vector>
 
+// Retail vtable 0x010A13F4: ??_G, loadPostProcess, the literal name getter
+// 0x001E53B0 (returns "Weapon"), xfer -- BFME's Snapshot order, no crc slot.
+#pragma comment(linker, "/alternatename:?GetSnapshotName@Weapon@@MAEPBDXZ=?j_0000fd08@@YAXXZ")
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;
 
@@ -20,9 +24,9 @@ class Snapshot
 {
 public:
 	virtual ~Snapshot() {}
-	virtual void crc(Xfer *) = 0;
-	virtual void xfer(Xfer *) = 0;
 	virtual void loadPostProcess() = 0;
+	virtual const char *GetSnapshotName() = 0;
+	virtual void xfer(Xfer *) = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Weapon.h
@@ -30,6 +34,9 @@ class Weapon : public Snapshot
 {
 protected:
 	virtual ~Weapon();
+	virtual void loadPostProcess();
+	virtual const char *GetSnapshotName();
+	virtual void xfer(Xfer *);
 
 private:
 	unsigned char m_gap[0x3C];
