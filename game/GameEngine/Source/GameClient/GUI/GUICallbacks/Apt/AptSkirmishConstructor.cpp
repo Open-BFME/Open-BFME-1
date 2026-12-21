@@ -24,7 +24,6 @@ template <>
 int StringBase<unsigned short>::compare(
     const StringBase<unsigned short> &) const throw();
 extern void j_00010924();
-extern void j_00047767();
 extern void j_00049bc0();
 extern void j_000338ed();
 extern void j_0000acfe();
@@ -139,14 +138,7 @@ public:
 };
 class __declspec(novtable) SkirmishPreferences {
 public:
-  SkirmishPreferences() {
-    union {
-      void (*raw)();
-      void (SkirmishPreferences::*member)();
-    } f;
-    f.raw = j_00047767;
-    (this->*f.member)();
-  }
+  SkirmishPreferences();
   virtual ~SkirmishPreferences();
   UnicodeString getUserName();
   char field04[0x14];

@@ -25,7 +25,6 @@ public:
 private:
 	StringBase(const T *text);
 	StringBase(const StringBase<T> &other);
-	~StringBase();
 
 	public:
 	Bool nextToken(StringBase<T> *token, const T *separators);
@@ -52,7 +51,10 @@ public:
 			*(const StringBase<char> *)&other);
 	}
 
-	~AsciiString();
+	~AsciiString()
+	{
+		((StringBase<char> *)this)->releaseBuffer();
+	}
 
 private:
 	char *m_text;

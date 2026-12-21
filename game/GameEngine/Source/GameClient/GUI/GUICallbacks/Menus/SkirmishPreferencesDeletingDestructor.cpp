@@ -7,10 +7,20 @@
 class SkirmishPreferences
 {
 public:
+	// The real default constructor is the retail body 0x0009F850
+	// (SkirmishPreferencesCtorThunk.cpp); an implicit one here would be a
+	// second, non-retail ??0SkirmishPreferences@@QAE@XZ.  This tagged
+	// constructor only makes the TU emit the vtable and ??_G.
+	SkirmishPreferences( int );
 	virtual ~SkirmishPreferences();
 };
 
+// ??0SkirmishPreferences@@QAE@H@Z absent-from-retail
+inline SkirmishPreferences::SkirmishPreferences( int )
+{
+}
+
 void Force_SkirmishPreferences_Deleting_Destructor()
 {
-	SkirmishPreferences value;
+	SkirmishPreferences value( 0 );
 }

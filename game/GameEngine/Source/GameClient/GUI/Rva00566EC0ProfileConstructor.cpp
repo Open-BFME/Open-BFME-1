@@ -10,22 +10,12 @@
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-extern void j_00047767( void );
 extern void j_0004219f( void );
 
 class __declspec(novtable) SkirmishPreferences
 {
 public:
-	SkirmishPreferences( void )
-	{
-		union
-		{
-			void (*raw)( void );
-			void (SkirmishPreferences::*member)( void );
-		} call;
-		call.raw = j_00047767;
-		(this->*call.member)();
-	}
+	SkirmishPreferences( void );
 
 	virtual ~SkirmishPreferences();
 	char m_unknown04[0x14];
