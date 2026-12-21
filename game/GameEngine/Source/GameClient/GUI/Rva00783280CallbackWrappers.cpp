@@ -57,14 +57,19 @@ void Rva007832F0(Rva007832F0Object *object, unsigned int flags)
 
 // Handler slot 24 (DIR32 0x00789536, recorded as bfmeHandler24VB): returns a
 // block to its memory pool.
-class MemoryPool
+class MemoryPool;
+
+// Retail 0x00786C90 calls ILT 0x0003291B, which jumps to
+// ?find@Rva00786BD0Owner@@QAEPAXI@Z (0x00786BD0), not to MemoryPool::freeBlock;
+// the parameter keeps its MemoryPool spelling for the row's mangled name.
+class Rva00786BD0Owner
 {
 public:
-	void freeBlock(void *block);
+	void *find(unsigned int key);
 };
 
 // ?Rva00786C90@@YAXPAVMemoryPool@@PAX@Z
 void Rva00786C90(MemoryPool *pool, void *block)
 {
-	pool->freeBlock(block);
+	reinterpret_cast<Rva00786BD0Owner *>(pool)->find(reinterpret_cast<unsigned int>(block));
 }
