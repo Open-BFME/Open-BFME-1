@@ -35,6 +35,17 @@ private:
 	char m_bfmeBody[0x2C];
 };
 
+// ILT 0x0002EDF7 reaches the per-site constructor copy 0x00470720, whose ledger
+// row is ??0Rva00470360@@QAE@PAX@Z; ??0Locomotor itself resolves to 0x001B60E0.
+class Rva00470360
+{
+public:
+	Rva00470360(void *tmpl);
+
+private:
+	char m_bfmeBody[0x2C];
+};
+
 // Shape of ZH LocomotorStore::newLocomotor (upstream layout:
 // inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Locomotor.h).
 class Rva00465AB0LocomotorStore
@@ -46,5 +57,5 @@ public:
 // ?newLocomotor@Rva00465AB0LocomotorStore@@QBEPAVLocomotor@@PBVLocomotorTemplate@@@Z
 Locomotor *Rva00465AB0LocomotorStore::newLocomotor(const LocomotorTemplate *tmpl) const
 {
-	return new Locomotor(tmpl);
+	return reinterpret_cast<Locomotor *>(new Rva00470360((void *)tmpl));
 }
