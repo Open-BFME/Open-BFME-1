@@ -195,8 +195,8 @@ public:
     ButterflyDrawModuleInfo();
     __declspec(nothrow) ButterflyDrawModuleInfo(const ButterflyDrawModuleInfo &that);
     virtual ~ButterflyDrawModuleInfo() {}
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     ButterflyDrawModuleInfo &operator=(const ButterflyDrawModuleInfo &that);
 };
@@ -206,8 +206,8 @@ class DefaultAlphaModuleInfo {
 public:
     DefaultAlphaModuleInfo();
     virtual ~DefaultAlphaModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     DefaultAlphaModuleInfo &operator=(const DefaultAlphaModuleInfo &that);
 
@@ -218,8 +218,8 @@ class DefaultColorModuleInfo {
 public:
     DefaultColorModuleInfo();
     virtual ~DefaultColorModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     DefaultColorModuleInfo &operator=(const DefaultColorModuleInfo &that);
     void tintAllColors(int tint);
@@ -233,8 +233,8 @@ public:
     DefaultDrawModuleInfo();
     DefaultDrawModuleInfo(const DefaultDrawModuleInfo &that);
     virtual ~DefaultDrawModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     DefaultDrawModuleInfo &operator=(const DefaultDrawModuleInfo &that);
 };
@@ -256,8 +256,8 @@ public:
     DefaultPhysicsModuleInfo();
     DefaultPhysicsModuleInfo(const DefaultPhysicsModuleInfo &that);
     virtual ~DefaultPhysicsModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     DefaultPhysicsModuleInfo &operator=(const DefaultPhysicsModuleInfo &that);
 
@@ -272,8 +272,8 @@ public:
     DefaultUpdateModuleInfo();
     DefaultUpdateModuleInfo(const DefaultUpdateModuleInfo &that);
     virtual ~DefaultUpdateModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     DefaultUpdateModuleInfo &operator=(const DefaultUpdateModuleInfo &that);
 
@@ -290,8 +290,8 @@ public:
     EmissionVelocityInfo() {}
     __declspec(nothrow) EmissionVelocityInfo(const EmissionVelocityInfo &that);
     virtual ~EmissionVelocityInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     EmissionVelocityInfo &operator=(const EmissionVelocityInfo &that);
 };
@@ -358,8 +358,8 @@ public:
 #endif
     __declspec(nothrow) EmissionVolumeInfo(const EmissionVolumeInfo &that);
     virtual ~EmissionVolumeInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     EmissionVolumeInfo &operator=(const EmissionVolumeInfo &that);
 
@@ -468,8 +468,8 @@ public:
     LifeEventModuleInfo();
     LifeEventModuleInfo(const LifeEventModuleInfo &that);
     virtual ~LifeEventModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     LifeEventModuleInfo &operator=(const LifeEventModuleInfo &that);
     const FXList *getEventFX();
@@ -497,8 +497,8 @@ public:
     ParticleSystemInfo();
     ParticleSystemInfo(const ParticleSystemInfo &that);
     virtual ~ParticleSystemInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     ParticleSystemInfo &operator=(const ParticleSystemInfo &that);
 };
@@ -508,8 +508,8 @@ public:
     QuadDrawModuleInfo();
     __declspec(nothrow) QuadDrawModuleInfo(const QuadDrawModuleInfo &that);
     virtual ~QuadDrawModuleInfo() {}
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     QuadDrawModuleInfo &operator=(const QuadDrawModuleInfo &that);
 };
@@ -520,8 +520,8 @@ public:
     RenderObjectDrawModuleInfo();
     RenderObjectDrawModuleInfo(const RenderObjectDrawModuleInfo &that);
     virtual ~RenderObjectDrawModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     RenderObjectDrawModuleInfo &operator=(const RenderObjectDrawModuleInfo &that);
 };
@@ -531,8 +531,8 @@ public:
     RenderObjectUpdateModuleInfo();
     RenderObjectUpdateModuleInfo(const RenderObjectUpdateModuleInfo &that);
     virtual ~RenderObjectUpdateModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     RenderObjectUpdateModuleInfo &operator=(const RenderObjectUpdateModuleInfo &that);
 };
@@ -542,8 +542,8 @@ public:
     StreakDrawModuleInfo();
     StreakDrawModuleInfo(const StreakDrawModuleInfo &that);
     virtual ~StreakDrawModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     StreakDrawModuleInfo &operator=(const StreakDrawModuleInfo &that);
 };
@@ -561,8 +561,8 @@ public:
     TerrainCollisionModuleInfo();
     TerrainCollisionModuleInfo(const TerrainCollisionModuleInfo &that);
     virtual ~TerrainCollisionModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     TerrainCollisionModuleInfo &operator=(const TerrainCollisionModuleInfo &that);
     const FXList *getEventFX();
@@ -573,8 +573,8 @@ public:
     WindModuleInfo();
     WindModuleInfo(const WindModuleInfo &that);
     virtual ~WindModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     WindModuleInfo &operator=(const WindModuleInfo &that);
     int m_type;
