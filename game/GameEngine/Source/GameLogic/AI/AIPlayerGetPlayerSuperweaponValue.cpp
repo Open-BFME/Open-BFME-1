@@ -263,12 +263,16 @@ extern PlayerList *ThePlayerList;
 
 class AIPlayer
 {
+	friend void *forceGetPlayerSuperweaponValue();
 protected:
 	static Int getPlayerSuperweaponValue(Coord3D *searchCenter, Int playerIndex,
 		Real searchRadius);
 };
 
-Int AIPlayer::getPlayerSuperweaponValue(Coord3D *searchCenter, Int playerIndex,
+// Emitted as a select-any COMDAT, like the helper copy in
+// AIPlayerComputeSuperweaponTarget.cpp (same bytes), so the two do not collide
+// as a strong definition plus a COMDAT.
+inline __declspec(noinline) Int AIPlayer::getPlayerSuperweaponValue(Coord3D *searchCenter, Int playerIndex,
 	Real searchRadius)
 {
 	if (searchRadius < 4 * 10.0f)
@@ -320,4 +324,10 @@ Int AIPlayer::getPlayerSuperweaponValue(Coord3D *searchCenter, Int playerIndex,
 		}
 	}
 	return cash;
+}
+
+// ?forceGetPlayerSuperweaponValue@@YAPAXXZ absent-from-retail
+void *forceGetPlayerSuperweaponValue()
+{
+	return (void *)&AIPlayer::getPlayerSuperweaponValue;
 }
