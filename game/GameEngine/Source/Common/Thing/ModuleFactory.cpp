@@ -450,7 +450,10 @@ public: \
 #include "GameLogic/Module/OpenContain.h"
 #include "GameLogic/Module/OverchargeBehavior.h"
 #include "GameLogic/Module/HealContain.h"
+// ZH inline parseInitialRoster is not retail's 0x001230B0 body (GarrisonContainModuleData_parseInitialRoster_Thunk.cpp)
+#define parseInitialRoster parseInitialRoster_LocalView
 #include "GameLogic/Module/GarrisonContain.h"
+#undef parseInitialRoster
 #include "GameLogic/Module/InternetHackContain.h"
 #include "GameLogic/Module/RailedTransportContain.h"
 #include "GameLogic/Module/RiderChangeContain.h"
