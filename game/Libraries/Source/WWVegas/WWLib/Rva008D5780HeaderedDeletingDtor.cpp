@@ -2,12 +2,13 @@
 // Complete destructor at retail 0x008D56E0.  The paired scalar deleting
 // destructor is at 0x008D5780.  The body clears the derived field at +0x20,
 // then performs the common Q4 teardown through vtables 0x01136058 and
-// 0x01135D68.
+// 0x01135D68.  The +0x08 member destructor is called through ILT 0x0089CC70,
+// pinned as ??1Q4Sub00C9CC70@@QAE@XZ.
 
-class Q3EhMember0089C900
+class Q4Sub00C9CC70
 {
 public:
-	~Q3EhMember0089C900();
+	~Q4Sub00C9CC70();
 };
 
 class Q4Base00D35D68
@@ -33,7 +34,7 @@ public:
 
 private:
 	char m_gap0[ 8 - 4 ];
-	Q3EhMember0089C900 m_sub;
+	Q4Sub00C9CC70 m_sub;
 	char m_gap1[ 0x18 - 9 ];
 	int m_flag;
 	char m_gap2[ 0x20 - 0x1C ];
