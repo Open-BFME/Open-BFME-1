@@ -8,6 +8,15 @@
 
 #include "string_base.h"
 
+// Retail destroys the two UnicodeString temporaries by calling the wide
+// releaseBuffer body 0x008881D0 directly (StringBase<G> destructor, folded).
+// The shared ~StringBase name binds the ILT row 0x0005E4E0 in the link, so this
+// TU spells the destructor inline as that call.
+template <> __forceinline StringBase<unsigned short>::~StringBase()
+{
+	releaseBuffer();
+}
+
 class UnicodeString : private StringBase<unsigned short>
 {
 public:
