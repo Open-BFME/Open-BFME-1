@@ -1540,27 +1540,13 @@ void WeaponStore::postProcessLoad()
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
-// ??0Weapon@@ present-unmatched
-Weapon::Weapon(const WeaponTemplate* tmpl, WeaponSlotType wslot)
-{
-	// Weapons start empty; you must reload before use.
-	// (however, there is no delay for reloading the first time.)
-	m_template = tmpl;
-	m_wslot = wslot;
-	m_status = OUT_OF_AMMO;
-	m_ammoInClip = 0;
-	m_whenWeCanFireAgain = 0;
-	m_whenPreAttackFinished = 0;
-	m_whenLastReloadStarted = 0;
-	m_projectileStreamID = INVALID_ID;
-	m_leechWeaponRangeActive = false;
-	m_pitchLimited = (m_template->getMinTargetPitch() > -PI || m_template->getMaxTargetPitch() < PI);
-	m_maxShotCount = NO_MAX_SHOTS_LIMIT;
-	m_curBarrel = 0;
-	m_numShotsForCurBarrel = 	m_template->getShotsPerBarrel();
-	m_lastFireFrame = 0;
-	m_suspendFXFrame = TheGameLogic->getFrame() + m_template->getSuspendFXDelay();
-}
+// Weapon::Weapon(const WeaponTemplate *, WeaponSlotType) is defined in
+// WeaponConstructor.cpp (retail 0x001E52D0); the Zero Hour body that stood
+// here was a second strong definition of the same name.
+// It was the only user of the inline getSuspendFXDelay in this TU; the gen-alias
+// rows 0x000C8C40 / 0x0047A320 / 0x005C3090 still need its COMDAT here.
+// ?forceGetSuspendFXDelay@@YAPAXXZ absent-from-retail
+void *forceGetSuspendFXDelay(){ UnsignedInt (WeaponTemplate::*f)(void) const = &WeaponTemplate::getSuspendFXDelay; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 // ??0Weapon@@ present-unmatched
