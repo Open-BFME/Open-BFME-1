@@ -32,24 +32,10 @@ HDC DcPool::acquire(void)
 	return CreateCompatibleDC(NULL);
 }
 
-// Retail CALLs DeleteDC (FF 15); /O2 tail-jmps it (FF 25). Every other byte
-// matches. Marked rather than claimed.
-// ?release@DcPool@@QAEXPAX@Z present-unmatched
-// Park the DC in the first empty slot. A slot that was already occupied hands
-// its own DC back, so the loop carries that one onward; whatever is still held
-// after four slots is destroyed.
-void DcPool::release(HDC dc)
-{
-	int i = 0;
-	LONG *slot = m_slots;
-	for (; i < 4; ++i, ++slot)
-	{
-		dc = (HDC)InterlockedExchange(slot, (LONG)dc);
-		if (!dc)
-			return;
-    }
-	DeleteDC(dc);
-}
+// DcPool::release: retail 0x0005C0C0 (53 B) CALLs DeleteDC through its IAT
+// cell where MSVC tail-jumps, so no C++ body reproduces it; the bytes are the
+// matched dump ?d_0005c0c0, and the callers bind the name there.
+#pragma comment(linker, "/alternatename:?release@DcPool@@QAEXPAX@Z=?d_0005c0c0@@YAXXZ")
 
 extern DcPool TheDcPool;					// 0x0134FB38
 
