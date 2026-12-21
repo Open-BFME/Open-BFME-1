@@ -131,16 +131,12 @@ Pinger::~Pinger()
 	endThreads();
 }
 
-// ?startThreads@Pinger@@ present-unmatched
-void Pinger::startThreads( void )
-{
-	endThreads();
-	for (Int i=0; i<NumWorkerThreads; ++i)
-	{
-		m_workerThreads[i] = NEW PingThreadClass;
-		m_workerThreads[i]->Execute();
-	}
-}
+// Pinger::startThreads is defined in Pinger_startThreads.cpp (retail 0x0065EFD0);
+// the Zero Hour body that stood here was a second strong definition.
+// It was the only place this TU built a PingThreadClass, which emitted the
+// inline ~PingThreadClass row; forcePingThreadClassDestructor keeps that COMDAT.
+// ?forcePingThreadClassDestructor@@YAXPAVPingThreadClass@@@Z absent-from-retail
+void forcePingThreadClassDestructor(PingThreadClass *thread){ thread->PingThreadClass::~PingThreadClass(); }
 
 // ?endThreads@Pinger@@ present-unmatched
 void Pinger::endThreads( void )
