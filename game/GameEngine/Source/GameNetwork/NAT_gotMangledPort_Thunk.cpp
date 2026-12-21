@@ -11,7 +11,8 @@
 class GameSlot
 {
 public:
-	unsigned int getIP() const { return m_connectInfo; }
+	// TU-local name: this view reads +0x30, retail ?getIP@GameSlot reads +0x2C.
+	unsigned int getIPView() const { return m_connectInfo; }
 	unsigned short getPort() const { return m_port; }
 	void setPort(unsigned short port) { m_port = port; }
 	unsigned char getNATBehavior() const { return m_natBehavior; }
@@ -71,7 +72,7 @@ void NAT::gotMangledPort(int nodeNumber, unsigned short mangledPort)
 	if (m_connectionStates[m_localNodeNumber] == 2) return;
 	if (!(localSlot->getNATBehavior() & 8) || m_beenProbed == 1 ||
 		((localSlot->getNATBehavior() & 8) && (targetSlot->getNATBehavior() & 8))) {
-		sendAProbe(targetSlot->getIP(), targetSlot->getPort(), m_localNodeNumber);
+		sendAProbe(targetSlot->getIPView(), targetSlot->getPort(), m_localNodeNumber);
 		notifyTargetOfProbe(targetSlot);
 		setConnectionStateRetail(m_localNodeNumber, 4);
 	}
