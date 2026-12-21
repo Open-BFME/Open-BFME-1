@@ -4,7 +4,9 @@ class GenBase000426E0
 {
 public:
 	GenBase000426E0();
-	virtual void handle();
+	// Pure: nothing defines GenBase000426E0::handle, and retail's derived
+	// tables (pinned by DIR32) carry five type-specific slots instead.
+	virtual void handle() = 0;
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_000426e0@@YAXXZ
 // (game/gen_small/thunks_032.cpp, matched gen-thunk, target 0x00828590), so bind it there.
