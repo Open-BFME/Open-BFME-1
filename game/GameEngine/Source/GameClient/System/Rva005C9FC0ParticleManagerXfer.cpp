@@ -68,6 +68,8 @@ public:
 	char *text;
 	int tag;
 };
+extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
+extern int g_guardTargetTypeThrowInfo;
 extern "C" void __cdecl __identifier("?j_0000240a@@YAXXZ")(Xfer *,void *);
 namespace FXParticleSystem { class ParticleSystemManager {
 public:
@@ -125,11 +127,11 @@ void Rva005C9FC0::method(Xfer &xfer) {
             Rva005C9FC0TemplateMap::const_iterator find=table.find(systemName);
             if(find!=table.end()) systemTemplate=(FXParticleSystem::ParticleSystemTemplate *)find->second;
             if(!systemTemplate) {
-                throw XferException(5,0);
+                { BfmeFormattedText error; ((XferException *)&error)->XferException::XferException(5,0); _CxxThrowException(&error,&g_guardTargetTypeThrowInfo); }
             }
             ParticleSystemHandle system=manager->createParticleSystem(systemTemplate,false);
             if(!system.m_system) {
-                throw XferException(5,0);
+                { BfmeFormattedText error; ((XferException *)&error)->XferException::XferException(5,0); _CxxThrowException(&error,&g_guardTargetTypeThrowInfo); }
             }
             xfer==*(Snapshot *)system.m_system;
         }

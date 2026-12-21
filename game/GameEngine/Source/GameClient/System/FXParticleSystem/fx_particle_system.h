@@ -480,8 +480,8 @@ public:
     LightningDrawModuleInfo();
     LightningDrawModuleInfo(const LightningDrawModuleInfo &that);
     virtual ~LightningDrawModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     LightningDrawModuleInfo &operator=(const LightningDrawModuleInfo &that);
     GameClientRandomVariable m_gcrv1;
