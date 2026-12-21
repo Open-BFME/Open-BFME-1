@@ -193,7 +193,8 @@ __declspec(noinline) int BfmeThingCCH::bfmeGoCCH(void* what) {
     GameWindow* list=((Rva004B6190Data*)window->winGetUserData())->m_08;
     return (int)GadgetListBoxGetItemData(list,(int)what,0);
 }
-__declspec(noinline) int Rva004B5AA0::m(const Image* image,int height,int width,int color) {
+// Helper copy: the strong retail body lives in Rva004B5AA0.cpp; inline keeps this one a COMDAT.
+inline __declspec(noinline) int Rva004B5AA0::m(const Image* image,int height,int width,int color) {
     if(!m_00) return -1;
     GameWindow* list=((Rva004B6190Data*)m_00->winGetUserData())->m_08;
     unsigned char* data=(unsigned char*)((Rva004B6190Data*)m_00->winGetUserData())->m_08->winGetUserData();
