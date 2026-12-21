@@ -85,19 +85,9 @@ WinInstanceData::WinInstanceData( void )
 
 // WinInstanceData::~WinInstanceData ==========================================
 //=============================================================================
-// ??1WinInstanceData@@UAE@XZ present-unmatched
-WinInstanceData::~WinInstanceData( void )
-{
-
-	if( m_text )
-		TheDisplayStringManager->freeDisplayString( m_text );
-
-	if( m_tooltip )
-		TheDisplayStringManager->freeDisplayString( m_tooltip );
-
-	m_videoBuffer = NULL; //Video Buffer needs to be clean up by the control that is in charge of the video.
-
-}  // end ~WinInstanceData
+// ??1WinInstanceData@@UAE@XZ: retail 0x00499BD0 is the matched ??1BfmeHostEAZ@@QAE@XZ
+// body (BfmeConv2016.cpp); the Zero Hour destructor here was not retail's.
+#pragma comment(linker, "/alternatename:??1WinInstanceData@@UAE@XZ=??1BfmeHostEAZ@@QAE@XZ")
 
 // WinInstanceData::init ======================================================
 /** Set initial values for instance data if desired */
