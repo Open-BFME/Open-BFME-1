@@ -32,6 +32,12 @@ public:
 };
 
 // ??1BuddyMessage@@QAE@XZ
-BuddyMessage::~BuddyMessage()
+// inline __declspec(noinline): the four GUI TUs that destroy a BuddyMessage
+// emit the same body as a "pick any" COMDAT; a strong definition here would
+// collide with them. forceBuddyMessageDestructor below emits this copy.
+inline __declspec(noinline) BuddyMessage::~BuddyMessage()
 {
 }
+
+// ?forceBuddyMessageDestructor@@YAXPAVBuddyMessage@@@Z absent-from-retail
+void forceBuddyMessageDestructor(BuddyMessage *message){ message->~BuddyMessage(); }
