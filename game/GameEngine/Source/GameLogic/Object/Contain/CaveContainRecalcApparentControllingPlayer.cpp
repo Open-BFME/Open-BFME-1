@@ -38,6 +38,11 @@ class Object;
 
 typedef _STL::list<Object *> ContainedItemsList;
 
+// Retail inlines Player::getPlayerColor here (mov eax,[eax+0x1C4]); the view's
+// inline body still left a COMDAT that differs from the copy other TUs emit
+// under the same name. A TU-local name keeps the inline without that COMDAT.
+#define getPlayerColor getPlayerColor_LocalView
+
 class Player
 {
 public:
