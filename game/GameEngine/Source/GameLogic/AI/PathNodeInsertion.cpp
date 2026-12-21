@@ -123,7 +123,10 @@ void Path::appendNode( const Coord3D *nodePosition, PathfindLayerEnum pathLayer 
 }
 
 // ?prependNode@Path@@QAEXPBUCoord3D@@W4PathfindLayerEnum@@@Z
-void Path::prependNode(const Coord3D *nodePosition, PathfindLayerEnum pathLayer)
+// Defined inline (noinline) so this body is a "pick any" COMDAT like the
+// identical copies in AIUpdateWaypointPath.cpp and AIUpdateComputeQuickPath.cpp
+// instead of a strong definition next to them; forcePrependNode below emits it.
+inline __declspec(noinline) void Path::prependNode(const Coord3D *nodePosition, PathfindLayerEnum pathLayer)
 {
 	PathNode *node = new PathNode(nodePosition, pathLayer);
 	PathNode *head = m_path;
@@ -136,3 +139,6 @@ void Path::prependNode(const Coord3D *nodePosition, PathfindLayerEnum pathLayer)
 	if (m_pathTail == 0)
 		m_pathTail = node;
 }
+
+// ?forcePrependNode@@YAPAXXZ absent-from-retail
+void *forcePrependNode(){ void (Path::*f)(const Coord3D *, PathfindLayerEnum) = &Path::prependNode; return *(void **)&f; }
