@@ -12,6 +12,8 @@ class BfmeObjEBN;
 char bfmeGoEBNb(BfmeObjEBN *object);
 void d_00794790(GameWindow *window, WinInstanceData *instData);
 void W3DGadgetPushButtonImageDrawOne(GameWindow *window, WinInstanceData *instData);
+// Retail's DrawOne is the body at 0x00795140 (matched as ?d_00795140).
+#pragma comment(linker, "/alternatename:?W3DGadgetPushButtonImageDrawOne@@YAXPAVGameWindow@@PAVWinInstanceData@@@Z=?d_00795140@@YAXXZ")
 void W3DGadgetPushButtonImageDrawThree(GameWindow *window, WinInstanceData *instData);
 
 static inline const Image *BfmeMiddleEnabledImage(GameWindow *window)

@@ -320,6 +320,9 @@ static void drawPushButtonImageDispatchLocal( GameWindow *window,
 	}
 }
 
+// Zero Hour body; retail's DrawOne is the BFME body at 0x00795140, which the
+// callers reach through W3DPushButtonImageDispatch_Thunk.cpp's alias.
+#define W3DGadgetPushButtonImageDrawOne W3DGadgetPushButtonImageDrawOne_LocalView
 void W3DGadgetPushButtonImageDrawOne( GameWindow *window, 
 																	 WinInstanceData *instData )
 {
@@ -492,6 +495,7 @@ void W3DGadgetPushButtonImageDrawOne( GameWindow *window,
 		}
 	}
 }  // end W3DGadgetPushButtonImageDraw
+#undef W3DGadgetPushButtonImageDrawOne
 
 
 // Retail W3DGadgetPushButtonImageDrawThree (0x00794120) is defined in
