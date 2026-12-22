@@ -6,6 +6,25 @@
 // and StagingRoom=2.
 
 #include <string>
+#include <string.h>
+#pragma intrinsic(strlen)
+
+extern "C" void __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z")();
+extern "C" void __identifier("??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z")();
+
+static __forceinline void assignStdString(std::string &dst, const char *src)
+{
+	typedef std::string &(std::string::*AssignFn)(const char *, const char *);
+	union { void (*fn)(); AssignFn call; } u = { __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z") };
+	(dst.*u.call)(src, src + strlen(src));
+}
+
+static __forceinline void assignStdStringOp(std::string &dst, const char *src)
+{
+	typedef std::string &(std::string::*AssignFn)(const char *);
+	union { void (*fn)(); AssignFn call; } u = { __identifier("??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z") };
+	(dst.*u.call)(src);
+}
 
 template <typename T> struct StringInlineData
 {
@@ -165,7 +184,7 @@ __declspec(noinline) static void getPlayerInfo(PeerThreadClass *thread,
 	Int localeIndex = thread->lookupStatForPlayer(roomType, nick, "b_locale");
 	AsciiString tmp;
 	tmp.format("%d", localeIndex);
-	locale = tmp.str();
+	assignStdString(locale, tmp.str());
 	wins = thread->lookupStatForPlayer(roomType, nick, "b_wins");
 	losses = thread->lookupStatForPlayer(roomType, nick, "b_losses");
 	rankPoints = thread->lookupStatForPlayer(roomType, nick, "b_points");
@@ -196,7 +215,7 @@ void roomKeyChangedCallback(PEER peer, RoomType roomType, const char *nick,
 	PeerResponse &resp = *(PeerResponse *)raw.bytes;
 	// Retail stores the BFME-specific response discriminator 0x16 here.
 	resp.peerResponseType = 22;
-	resp.nick = nick;
+	assignStdStringOp(resp.nick, nick);
 	resp.player.roomType = roomType;
 
 	getPlayerInfo(t, peer, nick, resp.player.profileID, resp.player.IP,

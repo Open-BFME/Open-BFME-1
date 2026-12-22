@@ -3,6 +3,25 @@
 // stlport
 
 #include <string>
+#include <string.h>
+#pragma intrinsic(strlen)
+
+extern "C" void __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z")();
+extern "C" void __identifier("??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z")();
+
+static __forceinline void assignStdString(std::string &dst, const char *src)
+{
+	typedef std::string &(std::string::*AssignFn)(const char *, const char *);
+	union { void (*fn)(); AssignFn call; } u = { __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z") };
+	(dst.*u.call)(src, src + strlen(src));
+}
+
+static __forceinline void assignStdStringOp(std::string &dst, const char *src)
+{
+	typedef std::string &(std::string::*AssignFn)(const char *);
+	union { void (*fn)(); AssignFn call; } u = { __identifier("??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z") };
+	(dst.*u.call)(src);
+}
 #include <cstring>
 
 #define DEBUG_ASSERTCRASH(c, x)
@@ -143,7 +162,7 @@ __declspec(noinline) static void getPlayerInfo(PeerThreadClass *thread,
 	Int localeIndex = thread->lookupStatForPlayer(roomType, nick, "b_locale");
 	AsciiString tmp;
 	tmp.format("%d", localeIndex);
-	locale = tmp.str();
+	assignStdString(locale, tmp.str());
 	wins = thread->lookupStatForPlayer(roomType, nick, "b_wins");
 	losses = thread->lookupStatForPlayer(roomType, nick, "b_losses");
 	rankPoints = thread->lookupStatForPlayer(roomType, nick, "b_points");
@@ -156,8 +175,28 @@ __declspec(noinline) static void getPlayerInfo(PeerThreadClass *thread,
 	peerGetPlayerFlagsA(peer, nick, roomType, &flags);
 }
 
-#pragma comment(linker, "/alternatename:??0PeerResponse@@QAE@XZ=?j_00042069@@YAXXZ")
-#pragma comment(linker, "/alternatename:??1PeerResponse@@QAE@XZ=?j_00044733@@YAXXZ")
+extern void j_00042069();
+extern void j_00044733();
+
+class RespThunkRoute {};
+
+class RespThunkedPeerResponse
+{
+public:
+	inline RespThunkedPeerResponse()
+	{
+		typedef void (RespThunkRoute::*Route)();
+		union { void (*fn)(); Route call; } u = { j_00042069 };
+		(reinterpret_cast<RespThunkRoute *>(this)->*u.call)();
+	}
+	inline ~RespThunkedPeerResponse()
+	{
+		typedef void (RespThunkRoute::*Route)();
+		union { void (*fn)(); Route call; } u = { j_00044733 };
+		(reinterpret_cast<RespThunkRoute *>(this)->*u.call)();
+	}
+	char raw[sizeof(PeerResponse)];
+};
 
 #pragma optimize("y", on)
 void getRoomKeysCallback(PEER peer, PEERBool success, RoomType roomType,
@@ -177,9 +216,10 @@ void getRoomKeysCallback(PEER peer, PEERBool success, RoomType roomType,
 		t->trackStatsForPlayer(roomType, nick, keys[i], values[i]);
 	}
 
-	PeerResponse resp;
+	RespThunkedPeerResponse storage;
+	PeerResponse &resp = *reinterpret_cast<PeerResponse *>(storage.raw);
 	resp.peerResponseType = PeerResponse::PEERRESPONSE_PLAYERINFO;
-	resp.nick = nick;
+	assignStdStringOp(resp.nick, nick);
 	resp.player.roomType = roomType;
 
 	getPlayerInfo(t, peer, nick, resp.player.profileID, resp.player.IP,
