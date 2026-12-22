@@ -98,7 +98,7 @@ private:
 class AssetRegistry;
 AssetRegistry *g_theAssetRegistry = 0;
 
-AssetReference Rva009EBEC0( const AssetName &name )
+Rva009EBCE0AssetReference Rva009EBEC0( const AssetName &name )
 {
 	// Retail state 1 uses the same inner-handle destructor as the registry lookup.
 	// Keep the canonical provider and the wrapper's public result type.
