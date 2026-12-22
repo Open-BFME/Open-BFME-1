@@ -21,6 +21,10 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Scripts.h
+// Retail inlines Parameter::Parameter here; keep a TU-local name so this TU
+// does not emit a colliding COMDAT copy of ??0Parameter@@QAE@W4ParameterType@0@H@Z.
+#define Parameter Rva00354220Parameter
+
 class Parameter
 {
 public:
