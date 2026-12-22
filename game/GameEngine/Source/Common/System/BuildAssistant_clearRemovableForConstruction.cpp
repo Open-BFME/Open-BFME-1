@@ -156,13 +156,18 @@ public:
     }
 };
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterWouldCollide@@6B@");
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_base(0) { }
-	virtual ~PartitionFilter() { }
-	virtual Bool allow(Object *obj) = 0;
+	inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
+
+protected:
+	void *m_vptr;
 
 private:
 	UnsignedInt m_base;
@@ -174,6 +179,7 @@ public:
 	PartitionFilterWouldCollide(const Coord3D &pos, const GeometryInfo *geometry,
 		Real angle, Bool desired)
 	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterWouldCollide@@6B@")));
 		m_position.x = pos.x;
 		m_position.y = pos.y;
 		m_position.z = pos.z;
@@ -181,9 +187,6 @@ public:
 		m_angle = angle;
 		m_desired = desired;
 	}
-
-	// defined once, in AerialPathfinder_separationPush.cpp (retail vftable 0x010860A0)
-	virtual Bool allow(Object *obj);
 
 	operator Int()
 	{

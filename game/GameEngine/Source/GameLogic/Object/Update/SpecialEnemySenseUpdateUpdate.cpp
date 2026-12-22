@@ -37,24 +37,29 @@ class Player;
 
 typedef _STL::list<Object *> ObjectList;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0025ED50RootFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva00265150RJFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterRelationship@@6B@");
+
 // The filter family as AutoPickUpUpdateUpdate.cpp declares it.
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
 	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	Rva0025ED50RootFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025ED50RootFilter@@6B@")));
+	}
 };
 
 class Rva002DC6D0Filter
@@ -71,9 +76,12 @@ class Rva00265150RJFilter : public PartitionFilter
 {
 public:
 	__forceinline Rva00265150RJFilter(const Rva002DC6D0Filter &filter, Player *p, Bool match)
-		: m_subobject(&filter), m_player(p), m_match(match) {}
-	virtual ~Rva00265150RJFilter() {}
-	virtual Bool allow(Object *);
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva00265150RJFilter@@6B@")));
+		m_subobject = &filter;
+		m_player = p;
+		m_match = match;
+	}
 	const Rva002DC6D0Filter *m_subobject;
 	Player *m_player;
 	Bool m_match;
@@ -86,10 +94,12 @@ public:
 	enum { ALLOW_ENEMIES = 1 };
 
 	PartitionFilterRelationship(Object *p, Int flags, Bool match)
-		: m_object(p), m_flags(flags), m_match(match) {}
-	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterRelationship@@6B@")));
+		m_object = p;
+		m_flags = flags;
+		m_match = match;
+	}
 	Object *m_object;
 	Int m_flags;
 	Bool m_match;

@@ -92,14 +92,15 @@ struct BfmeObjectEventDispatch
 	void invoke(void *event, void *object, BfmeDelayedLuaEventList *eventList);
 };
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *) { return false; }
-	virtual int getPlayerMask();
+	inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
