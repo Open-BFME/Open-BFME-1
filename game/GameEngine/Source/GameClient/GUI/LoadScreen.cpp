@@ -1278,22 +1278,9 @@ void ShellGameLoadScreen::init( GameInfo *game )
 	m_progressBar->winHide(FALSE);	
 }
 
-// ?reset@ShellGameLoadScreen@@ present-unmatched
-void ShellGameLoadScreen::reset( void )
-{
- setLoadScreen(NULL);
- m_progressBar = NULL;
-}
+// ?reset@ShellGameLoadScreen@@UAEXXZ: retail body 0x00490570 lives in game/GameEngine/Source/GameClient/GUI/LoadScreenUpdates.cpp; the Zero Hour body here was a second strong definition.
 
-// ?update@ShellGameLoadScreen@@ present-unmatched
-void ShellGameLoadScreen::update( Int percent )
-{
-	TheMouse->setCursorTooltip(UnicodeString::TheEmptyString);
-	GadgetProgressBarSetProgress(m_progressBar, percent);
-
-	// Do this last!
-	LoadScreen::update( percent );
-}
+// ?update@ShellGameLoadScreen@@UAEXH@Z: retail body 0x00491550 lives in game/GameEngine/Source/GameClient/GUI/LoadScreenUpdates.cpp; the Zero Hour body here was a second strong definition.
 
 // MultiPlayerLoadScreen Class //////////////////////////////////////////////////
 //-----------------------------------------------------------------------------
@@ -1526,28 +1513,7 @@ void MultiPlayerLoadScreen::reset( void )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/MultiPlayerLoadScreenUpdate.cpp
-// ?update@MultiPlayerLoadScreen@@ present-unmatched
-void MultiPlayerLoadScreen::update( Int percent )
-{
-	if (TheNetwork)
-	{
-		if(percent <= 100)
-			TheNetwork->updateLoadProgress( percent );
-		TheNetwork->liteupdate();
-	}
-	else
-	{
-		if (percent <= 100)
-			TheGameLogic->processProgress( TheGameInfo->getLocalSlotNum(), percent );
-	}
-
-	//GadgetProgressBarSetProgress(m_progressBars[TheNetwork->getLocalPlayerID()], percent );	
-
-	TheMouse->setCursorTooltip(UnicodeString::TheEmptyString);
-
-	// Do this last!
-	LoadScreen::update( percent );
-}
+// ?update@MultiPlayerLoadScreen@@UAEXH@Z: retail body 0x00491EB0 lives in game/GameEngine/Source/GameClient/GUI/LoadScreenUpdates.cpp; the Zero Hour body here was a second strong definition.
 
 void MultiPlayerLoadScreen::processProgress(Int playerId, Int percentage)
 {
@@ -1916,20 +1882,7 @@ void GameSpyLoadScreen::reset( void )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/GameSpyLoadScreenUpdate.cpp
-// ?update@GameSpyLoadScreen@@ present-unmatched
-void GameSpyLoadScreen::update( Int percent )
-{
-	if(percent <= 100)
-		TheNetwork->updateLoadProgress( percent );
-	TheNetwork->liteupdate();
-
-	//GadgetProgressBarSetProgress(m_progressBars[TheNetwork->getLocalPlayerID()], percent );	
-
-	TheMouse->setCursorTooltip(UnicodeString::TheEmptyString);
-
-	// Do this last!
-	LoadScreen::update( percent );
-}
+// ?update@GameSpyLoadScreen@@UAEXH@Z: retail body 0x00491F30 lives in game/GameEngine/Source/GameClient/GUI/LoadScreenUpdates.cpp; the Zero Hour body here was a second strong definition.
 
 void GameSpyLoadScreen::processProgress(Int playerId, Int percentage)
 {
@@ -2087,25 +2040,7 @@ void MapTransferLoadScreen::update( Int percent )
 	LoadScreen::update( percent );
 }
 
-// ?processProgress@MapTransferLoadScreen@@ present-unmatched
-void MapTransferLoadScreen::processProgress(Int playerId, Int percentage, AsciiString stateStr)
-{
-
-	if( percentage < 0 || percentage > 100 || playerId >= MAX_SLOTS || playerId < 0 || m_playerLookup[playerId] == -1)
-	{
-		DEBUG_ASSERTCRASH(FALSE, ("Percentage %d was passed in for Player %d\n", percentage, playerId));
-	}
-
-	if (m_oldProgress[playerId] == percentage)
-		return;
-	m_oldProgress[playerId] = percentage;
-
-	Int translatedSlot = m_playerLookup[playerId];
-	if(m_progressBars[translatedSlot])
-		GadgetProgressBarSetProgress(m_progressBars[translatedSlot], percentage );	
-	if (m_progressText[translatedSlot])
-		GadgetStaticTextSetText(m_progressText[translatedSlot], TheGameText->fetch(stateStr));
-}
+// ?processProgress@MapTransferLoadScreen@@QAEXHHVAsciiString@@@Z: retail body 0x004912F0 lives in game/GameEngine/Source/GameClient/GUI/MapTransferLoadScreenProcessProgress.cpp; the Zero Hour body here was a second strong definition.
 
 // ?processTimeout@MapTransferLoadScreen@@ present-unmatched
 void MapTransferLoadScreen::processTimeout(Int secondsLeft)
@@ -2123,14 +2058,4 @@ void MapTransferLoadScreen::processTimeout(Int secondsLeft)
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/MapTransferLoadScreenSetCurrentFilenameThunk.cpp
-// ?setCurrentFilename@MapTransferLoadScreen@@ present-unmatched
-void MapTransferLoadScreen::setCurrentFilename(AsciiString filename)
-{
-	if (m_fileNameText)
-	{
-		UnicodeString txt;
-		txt.translate(TheGameState->getMapLeafName(filename));
-		txt.format(TheGameText->fetch("MapTransfer:CurrentFile"), txt.str());
-		GadgetStaticTextSetText(m_fileNameText, txt);
-	}
-}
+// ?setCurrentFilename@MapTransferLoadScreen@@QAEXVAsciiString@@@Z: retail body 0x00491FA0 lives in game/GameEngine/Source/GameClient/GUI/MapTransferLoadScreenSetCurrentFilenameThunk.cpp; the Zero Hour body here was a second strong definition.
