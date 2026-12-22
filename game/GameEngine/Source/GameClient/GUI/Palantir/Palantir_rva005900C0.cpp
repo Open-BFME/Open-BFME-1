@@ -6,9 +6,9 @@
 // use slots +4 (UnicodeString by value) and +3C (two integer out pointers).
 #include "unicode_string.h"
 
-
-template<class T> inline bool StringBase<T>::isEmpty() const { return !m_data || !m_data->length; }
-template<class T> inline bool StringBase<T>::isNotEmpty() const { return m_data && m_data->length; }
+struct UnicodeHeader005900C0 { int ref; unsigned short length; unsigned short cap; };
+static inline bool isEmpty005900C0(const UnicodeString &s) { UnicodeHeader005900C0 *p = *(UnicodeHeader005900C0 *const *)&s; return !p || !p->length; }
+static inline bool isNotEmpty005900C0(const UnicodeString &s) { UnicodeHeader005900C0 *p = *(UnicodeHeader005900C0 *const *)&s; return p && p->length; }
 inline UnicodeString::UnicodeString() { m_text=0; }
 inline UnicodeString::UnicodeString(const UnicodeString &s) { ((StringBase<unsigned short>*)this)->StringBase<unsigned short>::StringBase(*(const StringBase<unsigned short>*)&s); }
 inline UnicodeString::UnicodeString(const wchar_t *s) { ((StringBase<unsigned short>*)this)->StringBase<unsigned short>::StringBase((const unsigned short*)s); }
@@ -53,7 +53,7 @@ void Rva00593E60State::rva005900C0(Rva0058BE30FourString *record) {
     if(m_value4<0) return;
     UnicodeString first(record->m_string4);
     UnicodeString second(record->m_string8);
-    if(first.isEmpty() && second.isNotEmpty())
+    if(isEmpty005900C0(first) && isNotEmpty005900C0(second))
         ((StringBase<unsigned short>*)&first)->swap(*(StringBase<unsigned short>*)&second);
     BfmeVec2EV extents;
     { BfmeVec2EV a,b;
@@ -65,7 +65,7 @@ void Rva00593E60State::rva005900C0(Rva0058BE30FourString *record) {
     m_ptr18->slot04(first);
     m_ptr18->slot3C(&width,&firstHeight);
     float firstSize=(float)firstHeight;
-    if(first.isNotEmpty() && extents.m_bfmeYEV>firstSize) firstSize=extents.m_bfmeYEV;
+    if(isNotEmpty005900C0(first) && extents.m_bfmeYEV>firstSize) firstSize=extents.m_bfmeYEV;
     UnicodeString hotkey;
     if(record->m_word10) {
         UnicodeString letter((const wchar_t*)&record->m_word10,1);
@@ -75,17 +75,17 @@ void Rva00593E60State::rva005900C0(Rva0058BE30FourString *record) {
     m_ptr20->slot3C(&width,&hotkeyHeight);
     float hotkeySize=(float)hotkeyHeight;
     if(record->m_word10) {
-        if(first.isNotEmpty() && firstSize>hotkeySize) hotkeySize=firstSize;
+        if(isNotEmpty005900C0(first) && firstSize>hotkeySize) hotkeySize=firstSize;
     } else hotkeySize=firstSize;
     total+=hotkeySize;
     m_ptr1C->slot04(second);
-    if(second.isNotEmpty()) {
+    if(isNotEmpty005900C0(second)) {
         m_ptr1C->slot3C(&width,&height);
         float secondSize=(float)height;
         if(extents.m_bfmeYEV>secondSize) secondSize=extents.m_bfmeYEV;
         total+=secondSize;
     }
-    m_ptr24->slot04(record->m_stringC.isEmpty()?UnicodeString(L" "):record->m_stringC);
+    m_ptr24->slot04(isEmpty005900C0(record->m_stringC)?UnicodeString(L" "):record->m_stringC);
     m_ptr24->slot3C(&width,&height);
     bfmeGo1065C((int)(total+(float)height));
     m_byte0=1;

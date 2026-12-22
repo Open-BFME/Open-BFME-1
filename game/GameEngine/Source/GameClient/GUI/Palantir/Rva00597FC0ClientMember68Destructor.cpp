@@ -19,12 +19,11 @@
 
 // Retail expands concat(char) here: the character goes into a two-byte buffer
 // at the bottom of its stack dword and the length-1 concat is called.
-template <>
-inline void StringBase<char>::concat(char c)
+static inline void concatChar00591640(AsciiString &s, char c)
 {
 	char text[2];
 	text[0] = c;
-	concat(text, 1);
+	((StringBase<char> *)&s)->concat(text, 1);
 }
 
 struct Rva0046AF20Mapped
@@ -129,7 +128,7 @@ Rva00597FC0ClientMember68::~Rva00597FC0ClientMember68()
 		{
 			AsciiString name;
 			bfmeGoVHH((char)index, (BfmeLayoutVHH *)&name);
-			name.concat('/');
+			concatChar00591640(name, '/');
 			g_theWindowManager->removeAptObject(
 				AsciiString("Palantir/") + name);
 			name.StringBase<char>::concat("Timer", 5);

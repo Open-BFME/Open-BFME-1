@@ -77,9 +77,9 @@ public:
 	const WideChar *str() const { return m_data ? m_data->m_text : &BFMEEmptyUnicodeString; }
 	Int getLength() const { return m_data ? m_data->m_length : 0; }
 
-	void concat(const UnicodeString &other) { StringBase<WideChar>::concat(other.str(), other.getLength()); }
-	void concat(const WideChar *text) { StringBase<WideChar>::concat(text, wcslen(text)); }
-	void concat(WideChar c) { StringBase<WideChar>::concat(&c, 1); }
+	void concatLocal(const UnicodeString &other) { StringBase<WideChar>::concat(other.str(), other.getLength()); }
+	void concatLocal(const WideChar *text) { StringBase<WideChar>::concat(text, wcslen(text)); }
+	void concatLocal(WideChar c) { StringBase<WideChar>::concat(&c, 1); }
 };
 
 struct BfmeNetAddress
@@ -234,15 +234,15 @@ void LANAPI::OnChat(UnicodeString player, BfmeNetAddress *address,
 	{
 		case LANCHAT_SYSTEM:
 			unicodeChat = L"";
-			unicodeChat.concat(message);
-			unicodeChat.concat(L"");
+			unicodeChat.concatLocal(message);
+			unicodeChat.concatLocal(L"");
 			index = GadgetListBoxAddEntryText(m_chatWindow, unicodeChat, chatSystemColor, -1, -1, true);
 			break;
 		case LANCHAT_EMOTE:
 		{
 			unicodeChat = player;
-			unicodeChat.concat(L' ');
-			unicodeChat.concat(message);
+			unicodeChat.concatLocal(L' ');
+			unicodeChat.concatLocal(message);
 			BfmeNetAddress *local = getLocalAddress();
 			if (address->m_ip == local->m_ip && address->m_port == local->m_port)
 				index = GadgetListBoxAddEntryText(m_chatWindow, unicodeChat, chatLocalActionColor, -1, -1, true);
@@ -272,9 +272,9 @@ void LANAPI::OnChat(UnicodeString player, BfmeNetAddress *address,
 			}
 
 			unicodeChat = L"[";
-			unicodeChat.concat(player);
-			unicodeChat.concat(L"] ");
-			unicodeChat.concat(message);
+			unicodeChat.concatLocal(player);
+			unicodeChat.concatLocal(L"] ");
+			unicodeChat.concatLocal(message);
 			BfmeNetAddress *local = getLocalAddress();
 			if (address->m_ip == local->m_ip && address->m_port == local->m_port)
 				index = GadgetListBoxAddEntryText(m_chatWindow, unicodeChat, chatColor, -1, -1, true);
