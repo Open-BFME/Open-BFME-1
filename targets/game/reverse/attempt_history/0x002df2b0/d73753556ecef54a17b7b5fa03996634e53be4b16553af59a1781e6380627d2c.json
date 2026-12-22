@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "sha256": "d73753556ecef54a17b7b5fa03996634e53be4b16553af59a1781e6380627d2c",
+  "symbol": "??0GenBase002DF2B0@@QAE@XZ",
+  "score_kind": "measured",
+  "score": 0.3478,
+  "source": "// ??0GenBase002DF2B0@@QAE@XZ\n// partial score=0.3478 date=2026-12-22\n// ??0GenBase002DF2B0@@QAE@XZ\n// cl: /DNDEBUG /MD /EHsc\n\nclass RS_Member\n{\npublic:\n\tRS_Member();\n\t~RS_Member();\n\nprivate:\n\tvoid *m_data;\n};\n\nclass Guard4\n{\npublic:\n\tGuard4() { m = 0; }\n\t~Guard4();\n\tint m;\n};\n\nclass Zero24\n{\npublic:\n\tZero24() : m_00(0), m_04(0), m_08(0), m_0c(0), m_10(0), m_14(0) {}\nprivate:\n\tint m_00, m_04, m_08, m_0c, m_10, m_14;\n};\n\nclass GenBase002DF2B0\n{\npublic:\n\tGenBase002DF2B0();\n\tvirtual void slot();\n\nprivate:\n\tZero24 m_04;\n\tZero24 m_1c;\n\tZero24 m_34;\n\tGuard4 m_4c;\n\tRS_Member m_50;\n\tchar m_54;\n};\n\n// ??0GenBase002DF2B0@@QAE@XZ\nGenBase002DF2B0::GenBase002DF2B0()\n{\n\tm_54 = 0;\n}\n"
+}

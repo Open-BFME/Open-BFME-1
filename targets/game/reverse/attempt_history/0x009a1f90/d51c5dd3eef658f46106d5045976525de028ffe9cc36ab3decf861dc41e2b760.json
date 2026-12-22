@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "sha256": "d51c5dd3eef658f46106d5045976525de028ffe9cc36ab3decf861dc41e2b760",
+  "symbol": "?releaseContents@Rva009A2030OwnedRecord@@AAEXXZ",
+  "score_kind": "measured",
+  "score": 0.3656,
+  "source": "// ?releaseContents@Rva009A2030OwnedRecord@@AAEXXZ\n// partial score=0.3656 date=2026-12-22\n// ?releaseContents@Rva009A2030OwnedRecord@@AAEXXZ\n// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /GX /D_STLP_USE_STATIC_LIB\n// stlport\n\n#include <vector>\n\nclass Rva009A2030Owned\n{\npublic:\n\tvirtual ~Rva009A2030Owned();\n};\n\nstruct Rva009A2030Pair\n{\n\tvoid *m_first;\n\tRva009A2030Owned *m_second;\n};\n\nclass Rva009A2030OwnedRecord\n{\npublic:\n\t~Rva009A2030OwnedRecord();\n\nprivate:\n\tvoid releaseContents();\n\n\tstd::vector<Rva009A2030Pair> m_pairs;\n\tint m_count;\n};\n\nRva009A2030OwnedRecord::~Rva009A2030OwnedRecord()\n{\n\treleaseContents();\n}\n\nvoid Rva009A2030OwnedRecord::releaseContents()\n{\n\tfor (Rva009A2030Pair *p = m_pairs.end(); p != m_pairs.begin(); )\n\t{\n\t\tif (p[-1].m_second)\n\t\t\tdelete p[-1].m_second;\n\t\tp[-1].m_first = 0;\n\t\tp[-1].m_second = 0;\n\t\t--p;\n\t}\n\tm_pairs.clear();\n\tm_count = 0;\n}\n"
+}
