@@ -67,7 +67,17 @@ public:
 	unsigned char m_pad0C[ 0x24 - 0xC ];
 };
 
-class Rva00470360 : public BfmeQuickMatchScreenBase
+// Retail's unwind funclet destroys the base subobject through ILT 0x0001FF0A,
+// pinned as ??1Rva0001FF0ABase@@UAE@XZ. This intermediate base carries that
+// destructor name; its constructor only forwards and stores no vptr.
+class __declspec(novtable) Rva0001FF0ABase : public BfmeQuickMatchScreenBase
+{
+public:
+	Rva0001FF0ABase( void *screen ) : BfmeQuickMatchScreenBase( screen ) {}
+	virtual ~Rva0001FF0ABase();
+};
+
+class Rva00470360 : public Rva0001FF0ABase
 {
 public:
 	Rva00470360( void *screen );
@@ -77,7 +87,7 @@ public:
 	bool m_registered;
 };
 
-Rva00470360::Rva00470360( void *screen ) : BfmeQuickMatchScreenBase( screen )
+Rva00470360::Rva00470360( void *screen ) : Rva0001FF0ABase( screen )
 {
 	int parent = m_bfme08;
 	m_window = 0;
