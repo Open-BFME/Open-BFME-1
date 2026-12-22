@@ -92400,3 +92400,11 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??D?$_Rb_tree_iterator@U?$pair@$$CBKPAUModifierRecord@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKPAUModifierRecord@@@_STL@@@2@@_STL@@QBEAAU?$pair@$$CBKPAUModifierRecord@@@1@XZ,0x0004A985,ILT 0x0004A985 -> 0x000777D0; iterator operator* in Rva00077CE0Apply
 ?method@Rva00077C70Receiver@@QAEXK@Z,0x00077C70,address-derived; direct call in Rva00077CE0Apply at +0x12d
 ?insert@?$set@KU?$less@K@_STL@@V?$allocator@K@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Const_traits@K@_STL@@@_STL@@_N@2@ABK@Z,0x0001DB29,ILT 0x0001DB29 -> 0x000779E0; set insert in Rva00077C70ReceiverMethod
+??$find@I@?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@QBE?AU?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@1@ABI@Z,0x00017A9E,ILT 0x00017A9E -> 0x000779E0; set<int> find in Rva00077A90Grow
+?end@?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@QBE?AU?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@2@XZ,0x0002803D,ILT 0x0002803D -> 0x000762B0; set<int> end in Rva00077A90Grow
+??0?$pair@II@_STL@@QAE@ABI0@Z,0x00023FE2,ILT 0x00023FE2 -> 0x00061B60; pair<int,int> ctor in Rva00077A90Grow
+??0?$pair@IPAURva00077a90Record@@@_STL@@QAE@ABIABQAURva00077a90Record@@@Z,0x00039C70,ILT 0x00039C70 -> 0x00072510; pair<int,Record*> ctor in Rva00077A90Grow
+??$?0II@?$pair@$$CBII@_STL@@QAE@ABU?$pair@II@1@@Z,0x000053D0,ILT 0x000053D0 -> 0x0006C5C0; pair<const int,int> copy ctor in Rva00077A90Grow
+??$?0IPAURva00077a90Record@@@?$pair@$$CBIPAURva00077a90Record@@@_STL@@QAE@ABU?$pair@IPAURva00077a90Record@@@1@@Z,0x00014673,ILT 0x00014673 -> 0x0006B520; pair<const int,Record*> copy ctor in Rva00077A90Grow
+?insert@?$map@IIU?$less@I@_STL@@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBII@_STL@@U?$_Nonconst_traits@U?$pair@$$CBII@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBII@2@@Z,0x0002576B,ILT 0x0002576B -> 0x00077880; map<int,int> insert in Rva00077A90Grow
+?insert@?$map@IPAURva00077a90Record@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAURva00077a90Record@@@_STL@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBIPAURva00077a90Record@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAURva00077a90Record@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBIPAURva00077a90Record@@@2@@Z,0x00022CB9,ILT 0x00022CB9 -> 0x00077930; map<int,Record*> insert in Rva00077A90Grow

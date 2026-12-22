@@ -36208,7 +36208,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00072500@@YAXXZ,,0x00072500,11,game/GameEngine/Source/Common/Rva72500ValueCopy.cpp,matched,object-symbol=?copy@Rva72500ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
 ?d_00072510@@YAXXZ,,0x00072510,11,game/GameEngine/Source/Common/Rva72510ValueCopy.cpp,matched,object-symbol=?copy@Rva72510ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
 ?d_00072830@@YAXXZ,,0x00072830,11,game/GameEngine/Source/Common/Rva72830ValueCopy.cpp,matched,object-symbol=?copy@Rva72830ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
-?d_00077a90@@YAXXZ,,0x00077A90,373,game/gen_asm/d_0006bc3e.asm,matched,gen-dump;ghidra=FUN_00477a90
 ?d_00077e90@@YAXXZ,,0x00077E90,220,game/gen_asm/d_0006bc3e.asm,matched,gen-dump;ghidra=FUN_00477e90
 ?d_00078640@@YAXXZ,,0x00078640,502,game/gen_small/dumps_000.cpp,matched,gen-dump;ghidra=FUN_00478640
 ?d_0007cc10@@YAXXZ,,0x0007CC10,11,game/GameEngine/Source/Common/Rva7CC10ValueCopy.cpp,matched,object-symbol=?copy@Rva7CC10ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
@@ -173469,3 +173468,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ??1Gen_ctor_004b02a0@@UAE@XZ,,0x004B0350,91,game/GameEngine/Source/Common/Gen_dtor_004b05d0.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/004b0350-gen-ctor-004b02a0-one-class.md;model=claude-opus-5-5;host=DESKTOP-SQO37DA
 ?apply@Rva00077ce0@@QAEXK@Z,,0x00077CE0,339,game/GameEngine/Source/GameLogic/Rva00077CE0Apply.cpp,matched,SecuROM marker blocks proven codegen blocker; /O2 /Ob2 label demotes to /Odty; frame 0x48 exact;model=Muse-Glimmer-1.5-30B-Unbound;host=zerout-VirtualBox
 ?method@Rva00077C70Receiver@@QAEXK@Z,,0x00077C70,89,game/GameEngine/Source/GameLogic/Rva00077C70ReceiverMethod.cpp,matched,SecuROM marker blocks proven codegen blocker; /O2 /Ob2 label demotes to /Odty;model=Muse-Glimmer-1.5-30B-Unbound;host=zerout-VirtualBox
+?grow@Rva00077a90@@QAEXPAUInputArg@@@Z,,0x00077A90,373,game/GameEngine/Source/GameLogic/Rva00077A90Grow.cpp,matched,SecuROM marker blocks; /Od /Ob0 exact;model=Muse-Glimmer-1.5-30B-Unbound;host=zerout-VirtualBox
