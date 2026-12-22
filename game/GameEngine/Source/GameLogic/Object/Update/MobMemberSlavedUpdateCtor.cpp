@@ -1,12 +1,12 @@
-// ??0FireWeaponWhenDamagedBehavior@@QAE@PAVThing@@PBVModuleData@@@Z
+// ??0MobMemberSlavedUpdate@@QAE@PAVThing@@PBVModuleData@@@Z
 // partial score=1.0 date=2026-11-29
 // cl: /DNDEBUG /MD /EHsc /Igame/GameEngine/Source/GameLogic/Object
 //
-// ??0FireWeaponWhenDamagedBehavior@@QAE@PAVThing@@PBVModuleData@@@Z, retail
+// ??0MobMemberSlavedUpdate@@QAE@PAVThing@@PBVModuleData@@@Z, retail
 // 0x001FB5D0 (652 B, ret 8 at +0x289).
 //
 // BFME 1 retail evidence: the module factory at 0x00116F30
-// (?friend_newModuleInstance@FireWeaponWhenDamagedBehavior@@...) allocates 0x4C
+// (?friend_newModuleInstance@MobMemberSlavedUpdate@@...) allocates 0x4C
 // bytes and calls ILT 0x0002A379, which jumps here. The body runs the
 // out-of-line ObjectModule constructor (0x00113C60), the inline Behavior and
 // Update module constructors (+0x14 = 0, +0x18 = +0x1C = -1), the out-of-line
@@ -14,8 +14,8 @@
 // DamageModuleInterface vtable at +0x28, then this class's five vtables, and
 // zeroes eight Weapon pointers at +0x2C..+0x48.
 //
-// Zero Hour FireWeaponWhenDamagedBehavior::FireWeaponWhenDamagedBehavior
-// (GeneralsMD FireWeaponWhenDamagedBehavior.cpp) on BFME 1's layout, with
+// Zero Hour MobMemberSlavedUpdate::MobMemberSlavedUpdate
+// (GeneralsMD MobMemberSlavedUpdate.cpp) on BFME 1's layout, with
 // BFME's additions: each new weapon receives the owning object's ID at
 // Weapon +0x08 after reloadAmmo, and UpgradeMux::giveSelfUpgrade is four
 // virtual calls (slots 11, 13, 9 and 8) on the +0x20 subobject.
@@ -135,10 +135,10 @@ private:
 // BFME's UpgradeMux table has 16 slots (this class's is at 0x010A3DE8). Slots
 // are named where the function ledger names the body this class installs;
 // the rest carry their slot number and that body's address.
-class UpgradeMux
+class MobMemberSlavedUpdateSecondaryBase1
 {
 public:
-	UpgradeMux();
+	MobMemberSlavedUpdateSecondaryBase1();
 
 	virtual bool upgradeMuxSlot00_002D9AB0() const;		// slot 0: the byte at +0x04
 	virtual void upgradeMuxSlot01_002D9AD0();
@@ -176,7 +176,7 @@ private:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DamageModule.h
 // A plain virtual rather than a virtual destructor: retail gives this
 // subobject a vptr write and no unwind state.
-class DamageModuleInterface
+class MobMemberSlavedUpdateSecondaryBase2
 {
 public:
 	virtual void onDamage();
@@ -184,10 +184,10 @@ public:
 	virtual void onBodyDamageStateChange();
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/FireWeaponWhenDamagedBehavior.h
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/MobMemberSlavedUpdate.h
 // BFME's module data: the flag at +0x70 and the eight templates at +0x7C..+0x98
 // are the fields the module's FieldParse table names (tools/name_oracle.py).
-class FireWeaponWhenDamagedBehaviorModuleData
+class MobMemberSlavedUpdateModuleData
 {
 public:
 	unsigned char m_unmodelled000[0x70];
@@ -203,20 +203,20 @@ public:
 	const WeaponTemplate *m_continuousWeaponRubble;		///< +0x98
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/FireWeaponWhenDamagedBehavior.h
-class FireWeaponWhenDamagedBehavior
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/MobMemberSlavedUpdate.h
+class MobMemberSlavedUpdate
 	: public UpdateModule,
-	  public UpgradeMux,								///< vptr at 0x20
-	  public DamageModuleInterface						///< vptr at 0x28
+	  public MobMemberSlavedUpdateSecondaryBase1,								///< vptr at 0x20
+	  public MobMemberSlavedUpdateSecondaryBase2						///< vptr at 0x28
 {
 public:
-	FireWeaponWhenDamagedBehavior(Thing *thing, const ModuleData *moduleData);
-	virtual ~FireWeaponWhenDamagedBehavior();
+	MobMemberSlavedUpdate(Thing *thing, const ModuleData *moduleData);
+	virtual ~MobMemberSlavedUpdate();
 
 private:
-	const FireWeaponWhenDamagedBehaviorModuleData *getFireWeaponWhenDamagedBehaviorModuleData() const
+	const MobMemberSlavedUpdateModuleData *getMobMemberSlavedUpdateModuleData() const
 	{
-		return (const FireWeaponWhenDamagedBehaviorModuleData *)m_moduleData;
+		return (const MobMemberSlavedUpdateModuleData *)m_moduleData;
 	}
 	const Object *getObject() const { return m_object; }
 	Object *getObject() { return m_object; }
@@ -237,8 +237,8 @@ static inline void setWeaponOwnerID(Weapon *weapon, const Object *obj)
 	weapon->m_unmodelled008 = obj->m_id;
 }
 
-// ??0FireWeaponWhenDamagedBehavior@@QAE@PAVThing@@PBVModuleData@@@Z
-FireWeaponWhenDamagedBehavior::FireWeaponWhenDamagedBehavior(Thing *thing, const ModuleData *moduleData) :
+// ??0MobMemberSlavedUpdate@@QAE@PAVThing@@PBVModuleData@@@Z
+MobMemberSlavedUpdate::MobMemberSlavedUpdate(Thing *thing, const ModuleData *moduleData) :
 	UpdateModule(thing, moduleData),
 	m_reactionWeaponPristine(NULL),
 	m_reactionWeaponDamaged(NULL),
@@ -249,7 +249,7 @@ FireWeaponWhenDamagedBehavior::FireWeaponWhenDamagedBehavior(Thing *thing, const
 	m_continuousWeaponReallyDamaged(NULL),
 	m_continuousWeaponRubble(NULL)
 {
-	const FireWeaponWhenDamagedBehaviorModuleData *d = getFireWeaponWhenDamagedBehaviorModuleData();
+	const MobMemberSlavedUpdateModuleData *d = getMobMemberSlavedUpdateModuleData();
 	const Object *obj = getObject();
 
 	if (d->m_reactionWeaponPristine)
