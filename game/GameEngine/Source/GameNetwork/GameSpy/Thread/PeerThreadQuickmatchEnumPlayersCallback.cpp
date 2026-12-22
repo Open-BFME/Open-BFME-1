@@ -26,6 +26,17 @@
 // source identities.
 
 #include <string>
+#include <string.h>
+#pragma intrinsic(strlen)
+
+extern "C" void __identifier("??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z")();
+
+static __forceinline void assignStdString(std::string &dst, const char *src)
+{
+	typedef std::string &(std::string::*AssignFn)(const char *);
+	union { void (*fn)(); AssignFn call; } u = { __identifier("??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z") };
+	(dst.*u.call)(src);
+}
 
 typedef void *PEER;
 #include "../../../../Include/Common/ScalarTypes.h"
@@ -152,7 +163,7 @@ void quickmatchEnumPlayersCallback(PEER peer, PEERBool success, RoomType roomTyp
 
 	PeerResponse resp;
 	resp.peerResponseType = 10;
-	resp.nick = nick;
+	assignStdString(resp.nick, nick);
 	resp.player.roomType = roomType;
 	resp.player.IP = 0;
 	TheGameSpyPeerMessageQueue->addResponse(resp);

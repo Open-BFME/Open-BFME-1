@@ -14,6 +14,17 @@
 
 #include <string>
 #include <vector>
+#include <string.h>
+#pragma intrinsic(strlen)
+
+extern "C" void __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z")();
+
+static __forceinline void assignStdString(std::string &dst, const char *src)
+{
+	typedef std::string &(std::string::*AssignFn)(const char *, const char *);
+	union { void (*fn)(); AssignFn call; } u = { __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z") };
+	(dst.*u.call)(src, src + strlen(src));
+}
 
 #include "strtok_r.h"
 
@@ -162,15 +173,36 @@ public:
 extern Int g_012F750C;
 #define MATCHBOT_PROFILE_ID g_012F750C
 
-#pragma comment(linker, "/alternatename:??0PeerResponse@@QAE@XZ=?j_00042069@@YAXXZ")
-#pragma comment(linker, "/alternatename:??1PeerResponse@@QAE@XZ=?j_00044733@@YAXXZ")
+extern void j_00042069();
+extern void j_00044733();
+
+class RespThunkRoute {};
+
+class RespThunkedPeerResponse
+{
+public:
+	inline RespThunkedPeerResponse()
+	{
+		typedef void (RespThunkRoute::*Route)();
+		union { void (*fn)(); Route call; } u = { j_00042069 };
+		(reinterpret_cast<RespThunkRoute *>(this)->*u.call)();
+	}
+	inline ~RespThunkedPeerResponse()
+	{
+		typedef void (RespThunkRoute::*Route)();
+		union { void (*fn)(); Route call; } u = { j_00044733 };
+		(reinterpret_cast<RespThunkRoute *>(this)->*u.call)();
+	}
+	char raw[sizeof(PeerResponse)];
+};
 
 #pragma optimize("y", on)
 void roomMessageCallback(PEER peer, RoomType roomType, const char *nick,
 	const char *message, MessageType messageType, void *param)
 {
 	PeerThreadClass *t = (PeerThreadClass *)param;
-	PeerResponse resp;
+	RespThunkedPeerResponse storage;
+	PeerResponse &resp = *reinterpret_cast<PeerResponse *>(storage.raw);
 	if (messageType == NoticeMessage)
 	{
 		resp.peerResponseType = PeerResponse::PEERRESPONSE_MAX;
@@ -180,7 +212,7 @@ void roomMessageCallback(PEER peer, RoomType roomType, const char *nick,
 	else
 	{
 		resp.peerResponseType = PeerResponse::PEERRESPONSE_MESSAGE;
-		resp.nick = nick;
+		assignStdString(resp.nick, nick);
 		resp.text = MultiByteToWideCharSingleLine(message);
 		resp.message.isPrivate = false;
 		resp.message.isAction = (messageType == ActionMessage);
@@ -217,7 +249,8 @@ void roomMessageCallback(PEER peer, RoomType roomType, const char *nick,
 						}
 					}
 
-					PeerResponse resp;
+					RespThunkedPeerResponse storage;
+					PeerResponse &resp = *reinterpret_cast<PeerResponse *>(storage.raw);
 					resp.peerResponseType = PeerResponse::PEERRESPONSE_QUICKMATCHSTATUS;
 					resp.qmStatus.status = QM_POOLSIZE;
 					resp.qmStatus.poolSize = poolSize;

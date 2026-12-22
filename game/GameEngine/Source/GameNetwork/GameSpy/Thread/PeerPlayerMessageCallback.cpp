@@ -17,6 +17,16 @@
 #include <string>
 #include <string.h>
 #include <stdlib.h>
+#pragma intrinsic(strlen)
+
+extern "C" void __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z")();
+
+static __forceinline void assignStdString(std::string &dst, const char *src)
+{
+	typedef std::string &(std::string::*AssignFn)(const char *, const char *);
+	union { void (*fn)(); AssignFn call; } u = { __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z") };
+	(dst.*u.call)(src, src + strlen(src));
+}
 
 char *strtok_r(char *text, const char *delimiters, char **lasts);
 
@@ -137,7 +147,7 @@ void playerMessageCallback(PEER peer, const char *nick, const char *message,
 {
 	PeerResponse resp;
 	resp.peerResponseType = 2;
-	resp.nick = nick;
+	assignStdString(resp.nick, nick);
 	resp.text = MultiByteToWideCharSingleLine(message);
 	resp.message.isPrivate = 1;
 	resp.message.isAction = (messageType == ActionMessage);
