@@ -74,7 +74,7 @@ public:
 class AssetRegistry;
 extern AssetRegistry *g_theAssetRegistry;
 
-AssetReference Rva009EBDC0()
+Rva009EBCE0AssetReference Rva009EBDC0()
 {
 	// Retail state 1 destroys the lookup temporary through the handle at 5C640.
 	// Preserve the canonical provider and the wrapper's public result type.
