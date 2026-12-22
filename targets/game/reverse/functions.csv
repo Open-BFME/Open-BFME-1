@@ -38083,7 +38083,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c06ca0@@YAXXZ,,0x00C06CA0,19,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01006ca0
 ?d_00c07a18@@YAXXZ,,0x00C07A18,39,game/gen_asm/d_00bf4ec3.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail refs=0
 ?d_00c07e39@@YAXXZ,,0x00C07E39,23,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01007e39
-?d_00c08e90@@YAXXZ,,0x00C08E90,25,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01008e90
 ?d_00c08eb1@@YAXXZ,,0x00C08EB1,25,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01008eb1
 ?d_00c08eca@@YAXXZ,,0x00C08ECA,25,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01008eca
 ?d_00c09615@@YAXXZ,,0x00C09615,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009615
@@ -173469,3 +173468,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?Rva00C0B050Cleanup@@YAXXZ,,0x00C0B050,22,game/GameEngine/Source/GameLogic/Object/Behavior/DynamicPortalBehaviourRva001F96E0.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L6808;parent=?createWaypoints@DynamicPortalBehaviour@@QAEXXZ;identical 22-byte cleanup bytes as 0x00C0B0B0;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
 ?Rva00C1F973Cleanup@@YAXXZ,,0x00C1F973,17,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva00776AC0ModelTransfer.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L11815;parent=?rva00776AC0@Rva00776AC0Owner@@QAEXPAVXfer@@@Z;identical 17-byte cleanup bytes as 0x00C4FEFC;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
 ?Rva00C57AD0Cleanup@@YAXXZ,,0x00C57AD0,25,game/Libraries/Source/EA/Apt/AptString/EAStringCReserveCtor.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L461;parent=?rva0089E930@EAStringC@@QBE?AV1@PBD@Z;identical 25-byte cleanup bytes as 0x00C57A80;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
+?Rva00C08E90Cleanup@@YAXXZ,,0x00C08E90,25,game/GameEngine/Source/Common/SkirmishBattleHonors_getPreferredSide.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L33228;parent=?getPreferredSide@SkirmishBattleHonors@@QAE?AVAsciiString@@XZ;identical 25-byte cleanup bytes as 0x00BF66A0;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
