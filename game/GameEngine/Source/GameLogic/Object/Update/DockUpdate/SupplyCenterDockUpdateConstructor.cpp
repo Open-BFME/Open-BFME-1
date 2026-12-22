@@ -9,32 +9,28 @@ class ModuleData;
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule
 {
-public:
-	virtual void behaviorModuleAnchor() = 0;
-
 private:
+	void *m_vptr;
 	unsigned char m_data[8];
 };
 
 class SupplyCenterDockUpdateIface1
 {
-public:
-	virtual void supplyCenterDockUpdateIface1Anchor() = 0;
+private:
+	void *m_vptr;
 };
 
 class SupplyCenterDockUpdateIface2
 {
-public:
-	virtual void supplyCenterDockUpdateIface2Anchor() = 0;
-
 private:
+	void *m_vptr;
 	unsigned char m_pad[0xC];
 };
 
 class SupplyCenterDockUpdateIface3
 {
-public:
-	virtual void supplyCenterDockUpdateIface3Anchor() = 0;
+private:
+	void *m_vptr;
 };
 
 // The base call leaves through ILT 0x00048EA5, whose jmp target is
@@ -58,8 +54,18 @@ public:
 	SupplyCenterDockUpdate(Thing *thing, const ModuleData *moduleData);
 };
 
+extern "C" void * const __identifier("??_7SupplyCenterDockUpdate@@6BBehaviorModule@@@");
+extern "C" void * const __identifier("??_7SupplyCenterDockUpdate@@6BSupplyCenterDockUpdateIface1@@@");
+extern "C" void * const __identifier("??_7SupplyCenterDockUpdate@@6BSupplyCenterDockUpdateIface2@@@");
+extern "C" void * const __identifier("??_7SupplyCenterDockUpdate@@6BSupplyCenterDockUpdateIface3@@@");
+
 // ??0SupplyCenterDockUpdate@@QAE@PAVThing@@PBVModuleData@@@Z
 SupplyCenterDockUpdate::SupplyCenterDockUpdate(Thing *thing, const ModuleData *moduleData)
 	: DockUpdate(thing, moduleData)
 {
+	char *base = reinterpret_cast<char *>(this);
+	*reinterpret_cast<void * const **>(base + 0x00) = &__identifier("??_7SupplyCenterDockUpdate@@6BBehaviorModule@@@");
+	*reinterpret_cast<void * const **>(base + 0x0C) = &__identifier("??_7SupplyCenterDockUpdate@@6BSupplyCenterDockUpdateIface1@@@");
+	*reinterpret_cast<void * const **>(base + 0x10) = &__identifier("??_7SupplyCenterDockUpdate@@6BSupplyCenterDockUpdateIface2@@@");
+	*reinterpret_cast<void * const **>(base + 0x20) = &__identifier("??_7SupplyCenterDockUpdate@@6BSupplyCenterDockUpdateIface3@@@");
 }

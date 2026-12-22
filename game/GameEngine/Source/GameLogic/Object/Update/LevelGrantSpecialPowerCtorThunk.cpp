@@ -9,33 +9,28 @@ class ModuleData;
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule
 {
-public:
-	virtual void behaviorModuleAnchor() = 0;
-
 private:
+	void *m_vptr;
 	unsigned char m_data[8];
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialPowerModule.h
 class SpecialPowerModuleInterface
 {
-public:
-	virtual void specialPowerModuleInterfaceAnchor() = 0;
+private:
+	void *m_vptr;
 };
 
 class SpecialPowerModuleExtra
 {
-public:
-	virtual void specialPowerExtraAnchor() = 0;
-
 private:
+	void *m_vptr;
 	unsigned char m_pad[12];
 };
 
 class ModuleInterface
 {
-public:
-	virtual void moduleInterfaceAnchor() = 0;
+private:
+	void *m_vptr;
 };
 
 // The retail base call leaves through ILT 0x00013462, whose jmp target is
@@ -60,7 +55,17 @@ public:
 };
 
 // ??0LevelGrantSpecialPower@@QAE@PAVThing@@PBVModuleData@@@Z
+extern "C" void * const __identifier("??_7LevelGrantSpecialPower@@6BBehaviorModule@@@");
+extern "C" void * const __identifier("??_7LevelGrantSpecialPower@@6BSpecialPowerModuleInterface@@@");
+extern "C" void * const __identifier("??_7LevelGrantSpecialPower@@6BSpecialPowerModuleExtra@@@");
+extern "C" void * const __identifier("??_7LevelGrantSpecialPower@@6BModuleInterface@@@");
+
 LevelGrantSpecialPower::LevelGrantSpecialPower( Thing *thing, const ModuleData *moduleData )
 	: SpecialAbilityUpdate( thing, moduleData )
 {
+	char *base = reinterpret_cast<char *>( this );
+	*reinterpret_cast<void * const **>( base + 0x00 ) = &__identifier("??_7LevelGrantSpecialPower@@6BBehaviorModule@@@");
+	*reinterpret_cast<void * const **>( base + 0x0C ) = &__identifier("??_7LevelGrantSpecialPower@@6BSpecialPowerModuleInterface@@@");
+	*reinterpret_cast<void * const **>( base + 0x10 ) = &__identifier("??_7LevelGrantSpecialPower@@6BSpecialPowerModuleExtra@@@");
+	*reinterpret_cast<void * const **>( base + 0x20 ) = &__identifier("??_7LevelGrantSpecialPower@@6BModuleInterface@@@");
 }
