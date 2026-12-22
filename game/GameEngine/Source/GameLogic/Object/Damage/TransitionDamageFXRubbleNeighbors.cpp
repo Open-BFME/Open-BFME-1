@@ -78,14 +78,22 @@ struct Rva002539F0KindOfMask
 	UnsignedInt m_words[6];
 };
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0025F2D0KindOfAnyFilter@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	Bool allow(Object *);
+	Int getPlayerMask();
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -94,9 +102,9 @@ class Rva0025F2D0KindOfAnyFilter : public PartitionFilter
 {
 public:
 	Rva0025F2D0KindOfAnyFilter(const Rva002539F0KindOfMask &mask)
-		: m_mask(mask) {}
-	virtual ~Rva0025F2D0KindOfAnyFilter() {}
-	virtual Bool allow(Object *);
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025F2D0KindOfAnyFilter@@6B@")))), m_mask(mask) {}
+	~Rva0025F2D0KindOfAnyFilter() {}
+	Bool allow(Object *);
 
 	Rva002539F0KindOfMask m_mask;
 };

@@ -59,18 +59,27 @@ extern void j_00030c6f();	// ILT onto Rva0016A9F0FunctorValueWrapper::allow body
 extern void j_0003a9e0();	// ILT onto Rva0016A9F0FunctorValueWrapper::getPlayerMask body 0x001DC890
 extern void j_0003b9e4();	// ILT onto ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0)
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@");
+extern "C" void * const __identifier("??_7Rva00265150RJFilter@@6B@");
+
 // Retail vtable 0x01097144; the matched consumer at 0x0041E9E0 uses the same
 // table with the player payload at +8.
 class PartitionFilter
 {
   public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	bool allow(Object *);
+	Int getPlayerMask();
 
 	PartitionFilter *link(PartitionFilter *next);
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -82,14 +91,17 @@ class PartitionFilter
 class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
 {
   public:
-	Rva0016A9F0FunctorValueWrapper(Player *p) : m_08(p) {}
-	virtual ~Rva0016A9F0FunctorValueWrapper() {}
-	virtual bool allow(Object *object)
+	Rva0016A9F0FunctorValueWrapper(Player *p)
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@")))), m_08(p)
+	{
+	}
+	~Rva0016A9F0FunctorValueWrapper() {}
+	bool allow(Object *object)
 	{
 		typedef Bool (__stdcall *Call)(Object *);
 		return ((Call)j_00030c6f)(object);
 	}
-	virtual Int getPlayerMask()
+	Int getPlayerMask()
 	{
 		typedef Int (__fastcall *Call)(void *);
 		return ((Call)j_0003a9e0)(this);
@@ -105,10 +117,12 @@ class Rva00265150RJFilter : public PartitionFilter
 {
   public:
 	Rva00265150RJFilter(void *subobject, void *extra, Bool match)
-		: m_subobject(subobject), m_extra(extra), m_match(match) {}
-	virtual ~Rva00265150RJFilter() {}
-	virtual bool allow(Object *);
-	virtual Int getPlayerMask()
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva00265150RJFilter@@6B@")))), m_subobject(subobject), m_extra(extra), m_match(match)
+	{
+	}
+	~Rva00265150RJFilter() {}
+	bool allow(Object *);
+	Int getPlayerMask()
 	{
 		typedef Int (__fastcall *Call)(void *);
 		return ((Call)j_0003b9e4)(this);

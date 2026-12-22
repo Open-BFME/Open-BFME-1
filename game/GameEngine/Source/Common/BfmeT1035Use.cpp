@@ -87,13 +87,21 @@ public:
 
 extern TerrainVisual *TheTerrainVisual;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva000C3DD0VptrZeroBlockObject@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) { return false; }
+	PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	Bool allow(Object *) { return false; }
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -124,9 +132,9 @@ public:
 	// noinline so VC7.1 knows the mask references are copied, not retained.
 	__declspec(noinline) Rva000C3DD0VptrZeroBlockObject(
 		const VptrZeroBlock24 &first, const VptrZeroBlock24 &second)
-		: m_first(first), m_second(second) {}
-	virtual ~Rva000C3DD0VptrZeroBlockObject() {}
-	virtual Bool allow(Object *object);
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva000C3DD0VptrZeroBlockObject@@6B@")))), m_first(first), m_second(second) {}
+	~Rva000C3DD0VptrZeroBlockObject() {}
+	Bool allow(Object *object);
 
 	VptrZeroBlock24 m_first;
 	VptrZeroBlock24 m_second;

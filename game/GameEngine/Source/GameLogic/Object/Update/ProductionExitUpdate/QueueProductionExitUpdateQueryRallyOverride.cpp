@@ -50,14 +50,22 @@ public:
 	void setMasks(Rva0021FC80Mask, Rva0021FC80Mask);
 };
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva00265150RJFilter@@6B@");
+
 class Object;
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	Bool allow(Object *);
+	Int getPlayerMask();
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -65,9 +73,11 @@ class Rva00265150RJFilter : public PartitionFilter
 {
 public:
 	Rva00265150RJFilter(void *subobject, void *extra, Bool match)
-		: m_subobject(subobject), m_extra(extra), m_match(match) {}
-	virtual ~Rva00265150RJFilter() {}
-	virtual Bool allow(Object *);
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva00265150RJFilter@@6B@")))), m_subobject(subobject), m_extra(extra), m_match(match)
+	{
+	}
+	~Rva00265150RJFilter() {}
+	Bool allow(Object *);
 	void *m_subobject;
 	void *m_extra;
 	Bool m_match;

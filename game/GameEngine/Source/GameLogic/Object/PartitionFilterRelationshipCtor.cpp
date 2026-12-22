@@ -17,14 +17,22 @@
 
 class Object;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterRelationship@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	Bool allow(Object *);
+	Int getPlayerMask();
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -33,7 +41,7 @@ class PartitionFilterRelationship : public PartitionFilter
 public:
 	PartitionFilterRelationship(const Object *obj, Int flags, Bool allowRelationship);
 
-	virtual Bool allow(Object *objOther);
+	Bool allow(Object *objOther);
 
 private:
 	const Object *m_obj;
@@ -43,6 +51,6 @@ private:
 
 // ??0PartitionFilterRelationship@@QAE@PBVObject@@H_N@Z
 PartitionFilterRelationship::PartitionFilterRelationship(const Object *obj, Int flags, Bool allowRelationship)
-	: m_obj(obj), m_flags(flags), m_allow(allowRelationship)
+	: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterRelationship@@6B@")))), m_obj(obj), m_flags(flags), m_allow(allowRelationship)
 {
 }
