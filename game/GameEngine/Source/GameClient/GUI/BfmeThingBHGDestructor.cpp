@@ -44,15 +44,19 @@ private:
 class BFMERetailAsciiString
 {
 public:
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
 	void releaseBuffer( void );
 
 private:
 	char *m_data;
+};
+
+// Destroys through a differently named helper so this TU emits no colliding
+// ??1BFMERetailAsciiString@@QAE@XZ COMDAT (retail keeps the 0x0000D828 carve).
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString() {}
+	~BfmeRetString() { releaseBuffer(); }
 };
 
 class Rva00690B40Owner
@@ -87,7 +91,7 @@ public:
 private:
 	unsigned char m_unreconstructed250[ 0x268 - 0x250 ];
 	Rva00690B40Owner m_comOwner;
-	BFMERetailAsciiString m_filename27C;
+	BfmeRetString m_filename27C;
 };
 
 // ??1BfmeThingBHG@@UAE@XZ
