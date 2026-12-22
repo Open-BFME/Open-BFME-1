@@ -907,14 +907,7 @@ void CommandSet::parseCommandButton( INI* ini, void *instance, void *store, cons
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/ControlBar/CommandSetConstructor.cpp
-// ??0CommandSet@@QAE@ABVAsciiString@@@Z present-unmatched
-CommandSet::CommandSet(const AsciiString& name) : 
-	m_name(name),
-	m_next(NULL)
-{
-	for( Int i = 0; i < MAX_COMMANDS_PER_SET; i++ )
-		m_command[ i ] = NULL;
-}
+// ??0CommandSet@@QAE@ABVAsciiString@@@Z: retail body 0x0049C680 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/CommandSetLifetime.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -2261,26 +2254,7 @@ CommandSet *ControlBar::newCommandSet( const AsciiString& name )
 /** Create an overridden command set. */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/ControlBar_newCommandSetOverride.cpp
-// ?newCommandSetOverride@ControlBar@@IAEPAVCommandSet@@PAV2@@Z present-unmatched
-CommandSet *ControlBar::newCommandSetOverride( CommandSet *setToOverride )
-{
-	if (!setToOverride) {
-		return NULL;
-	}
-
-	// allocate a new set
-	CommandSet* set = newInstance(CommandSet)(setToOverride->getName());
-
-	// it's an override; DON'T add it to the main list.
-	// !!! DO NOT DO THIS !!! -- > set->friend_addToList(&m_commandSets); <-- !!! DO NOT DO THIS !!!
-
-	*set = *setToOverride;
-	set->markAsOverride();
-
-	setToOverride->setNextOverride(set);
-
-	return set;
-}
+// ?newCommandSetOverride@ControlBar@@IAEPAVCommandSet@@PAV2@@Z: retail body 0x0049DE40 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/CommandSetLifetime.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Process a button click for the context sensitive GUI */
@@ -3087,23 +3061,7 @@ void ControlBar::updatePurchaseScience( void )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar_showPurchaseScience.cpp
-// ?showPurchaseScience@ControlBar@@QAEXXZ present-unmatched
-void ControlBar::showPurchaseScience( void )
-{
-	
-	if(TheScriptEngine->isGameEnding())
-		return;
-	populatePurchaseScience(ThePlayerList->getLocalPlayer());
-	m_genStarFlash = FALSE;
-	if(!m_contextParent[ CP_PURCHASE_SCIENCE ]->winIsHidden())
-		return;
-	//switchToContext(CB_CONTEXT_PURCHASE_SCIENCE, NULL);
-	m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide(FALSE);
-	if (TheGlobalData->m_animateWindows)
-		TheTransitionHandler->setGroup("GenExpFade");
-		//m_generalsScreenAnimate->registerGameWindow( m_contextParent[ CP_PURCHASE_SCIENCE ], WIN_ANIMATION_SLIDE_TOP, TRUE, 200 );
-
-}
+// ?showPurchaseScience@ControlBar@@QAEXXZ: retail body 0x004A2290 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarPurchaseScience.cpp; the Zero Hour body here was a second strong definition.
 
 // The BFME purchase-science path uses these singleton slots directly.  The
 // ZH declarations describe a different window and Shell layout, so the
@@ -3147,14 +3105,7 @@ void ControlBar::hidePurchaseScience( void )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar_togglePurchaseScience.cpp
-// ?togglePurchaseScience@ControlBar@@QAEXXZ present-unmatched
-void ControlBar::togglePurchaseScience( void )
-{
-	if(m_contextParent[ CP_PURCHASE_SCIENCE ]->winIsHidden())
-		showPurchaseScience();
-	else
-		hidePurchaseScience();
-}
+// ?togglePurchaseScience@ControlBar@@QAEXXZ: retail body 0x004A22F0 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarPurchaseScience.cpp; the Zero Hour body here was a second strong definition.
 
 void ControlBar::toggleControlBarStage( void )
 {
