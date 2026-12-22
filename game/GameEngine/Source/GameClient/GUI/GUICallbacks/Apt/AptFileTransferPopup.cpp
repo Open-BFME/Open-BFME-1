@@ -38,7 +38,11 @@ class GameInfo
 {
 public:
 	const GameSlot *getConstSlot( int index ) const;
+	// BFME const overload; retail reaches it through ILT 0x000170BC (ilt_oracle exact).
+	const GameSlot *getSlot( int index ) const;
 };
+// Nothing defines the const getSlot overload yet; its pin is the ILT itself.
+#pragma comment(linker, "/alternatename:?getSlot@GameInfo@@QBEPBVGameSlot@@H@Z=?j_000170bc@@YAXXZ")
 
 class WindowManager
 {
@@ -213,7 +217,7 @@ BfmeAptScreenMapTransfer::BfmeAptScreenMapTransfer( void *context )
 	int display = 0;
 	for( int i = 0; i < 8; ++i )
 	{
-		const GameSlot *slot = ((GameInfo *)context)->getConstSlot( i );
+		const GameSlot *slot = ((const GameInfo *)context)->getSlot( i );
 		if( slot == 0 || !slot->isHuman() )
 			continue;
 
