@@ -54,7 +54,7 @@ extern const char* RelationshipsAt012A9FC8[];
 
 template<class T> __forceinline T& field0009A580(const void* p,int offset) { return *(T*)((char*)p+offset); }
 template<class T> __forceinline T read0009A580(const void* p,int offset) { return *(const T*)((const char*)p+offset); }
-__forceinline void write0009A580(CommandDumpFile0009A580* file,const AsciiString& text) { file->write(text.str(),text.getLength()); }
+__forceinline void write0009A580(CommandDumpFile0009A580* file,const AsciiString& text) { file->write(text.str(),((const StringBase<char>&)text).getLength()); }
 // Receiver unused; the caller passes the file and the last frame to dump (ret 8).
 class RecorderClass { public: void dumpCommandHistory0009A580(CommandDumpFile0009A580*,unsigned); };
 void RecorderClass::dumpCommandHistory0009A580(CommandDumpFile0009A580* file,unsigned maxFrame)

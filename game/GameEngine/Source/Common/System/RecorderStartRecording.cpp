@@ -160,7 +160,7 @@ void RecorderClass::Rva0009B6C0RecorderStart(int difficulty, int gameMode, int r
         }
     }
     logGameStart(theSlotList);
-    fwrite(theSlotList.str(),theSlotList.getLength()+1,1,m_file);
+    fwrite(theSlotList.str(),((const StringBase<char> &)theSlotList).getLength()+1,1,m_file);
     fprintf(m_file,"%d",localIndex); fputc(0,m_file);
     fwrite(&difficulty,4,1,m_file); fwrite(&gameMode,4,1,m_file);
     fwrite(&rankPoints,4,1,m_file); fwrite(&maxFPS,4,1,m_file);

@@ -62,7 +62,7 @@ public:
 		unsigned short length;
 		unsigned short capacity;
 	};
-	int getLength() const
+	int getLengthLocal() const
 	{
 		return m_data == 0 ? 0 : m_data->length;
 	}
@@ -168,7 +168,7 @@ void Rva00476B00FontLibrary::adjustFont(AsciiString *name,
 	if (next != last && next != first)
 	{
 		previous = next - 1;
-		if (previous->m_name.getLength() != 0)
+		if (previous->m_name.getLengthLocal() != 0)
 			*name = previous->m_name;
 
 		flags = previous->m_flags;
@@ -185,7 +185,7 @@ void Rva00476B00FontLibrary::adjustFont(AsciiString *name,
 		if (next == last)
 			previous = last - 1;
 
-		if (previous->m_name.getLength() != 0)
+		if (previous->m_name.getLengthLocal() != 0)
 			((StringBase<char> *)name)->set(
 				*(const StringBase<char> *)&previous->m_name);
 		flags = previous->m_flags;
