@@ -21,12 +21,12 @@ inline Coord3D::Coord3D(const Coord3D &p) {x=p.x;y=p.y;z=p.z;}
 inline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &p) {struct Raw {unsigned x,y,z;};*(Raw*)this=*(const Raw*)&p;return *this;}
 inline Coord3D &Coord3D::operator=(const Coord3D &p) {Coord3DBase *base=this;*base=p;return *this;}
 inline void Coord3D::set(const Coord3DBase *p) {x=p->x;y=p->y;z=p->z;}
-inline void Coord3D::sub(const Coord3DBase *p) {x-=p->x;y-=p->y;z-=p->z;}
+static inline void subLocal(Coord3D &d, const Coord3DBase *p) {d.x-=p->x;d.y-=p->y;d.z-=p->z;}
+static inline float getLength2DLocal(const Coord3D &d) {float a=d.x,b=d.y;return (float)sqrt(a*a+b*b);}
+static inline float getLengthLocal(const Coord3D &d) {float a=d.x*d.x; a+=d.y*d.y;a+=d.z*d.z;return (float)sqrt(a);}
+static inline float normalizeLocal(Coord3D &d) {float len=getLengthLocal(d);float inv=1.0f/len;d.x*=inv;d.y*=inv;d.z*=inv;return len;}
 inline void Coord3D::scale(float s) {x*=s;y*=s;z*=s;}
-inline float Coord3D::GetLength2D() const {float a=x,b=y;return (float)sqrt(a*a+b*b);}
-inline float Coord3D::GetLength() const {float a=x*x; a+=y*y;a+=z*z;return (float)sqrt(a);}
 __forceinline void Coord3D::normalize() {float len=(float)sqrt(x*x+y*y+z*z);if(len!=0.0f){float inv=1.0f/len;x*=inv;y*=inv;z*=inv;}}
-inline float Coord3D::Normalize() {float len=GetLength();float inv=1.0f/len;x*=inv;y*=inv;z*=inv;return len;}
 class Receiver {};
 extern void j_0003a391();
 extern void j_0004a327();
@@ -50,26 +50,26 @@ bool Rva0016E9C0::method(Coord3D *destination, void *object)
  if(!ai) return false;
  Coord3D delta; delta.x=destination->x; delta.y=destination->y;
  const Coord3D *position=(Coord3D*)((char*)object+0x38);
- delta.z=destination->z; delta.sub(position); float distance=delta.GetLength2D();
+ delta.z=destination->z; subLocal(delta, position); float distance=getLength2DLocal(delta);
  Coord3D direction;direction=*destination;
  Coord3D candidate=*destination;
- direction.sub(position);
+ subLocal(direction, position);
  direction.z=0.0f;
- int count=-(int)(direction.GetLength2D()*-0.05f)-1;
- direction.Normalize();
+ int count=-(int)(getLength2DLocal(direction)*-0.05f)-1;
+ normalizeLocal(direction);
  direction.scale(20.0f);
  int i;
  for(i=0;i<count;++i) {
-  candidate.sub(&direction);
+  subLocal(candidate, &direction);
   void *pathfinder=TheAI->pathfinder;
   if(CALL(Check,pathfinder,j_0004a327)(object,position,&candidate,0)) {
  float clearance=*(float*)((char*)TheAI->data+0xd0)+*(float*)((char*)object+0xbc);
  direction.normalize();
  direction.scale(clearance);
- candidate.sub(&direction);
+ subLocal(candidate, &direction);
  direction=*destination;
- direction.sub(&candidate);
- if(direction.GetLength2D()+20.0f>distance) return false;
+ subLocal(direction, &candidate);
+ if(getLength2DLocal(direction)+20.0f>distance) return false;
  CALL(Prepare,TheAI->pathfinder,j_00011252)(object,(char*)ai+0x1a8,&candidate);
  CALL(Adjust,TheAI->pathfinder,j_00027ffc)(object,(char*)ai+0x1a8,&candidate,0);
  *destination=candidate;

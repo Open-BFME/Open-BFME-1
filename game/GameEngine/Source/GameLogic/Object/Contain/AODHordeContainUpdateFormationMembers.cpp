@@ -48,10 +48,10 @@ inline Coord3D::Coord3D(float ax,float ay,float az) {x=ax;y=ay;z=az;}
 inline Coord3D::Coord3D(const Coord3D &other) {x=other.x;y=other.y;z=other.z;}
 inline Coord3D::~Coord3D() {}
 inline Coord3D &Coord3D::operator=(const Coord3D &o) {memcpy(this,&o,sizeof(*this));return *this;}
-inline void Coord3D::sub(const Coord3DBase *that) {x-=that->x;y-=that->y;z-=that->z;}
+static inline void subLocal(Coord3D &a, const Coord3DBase *that) {a.x-=that->x;a.y-=that->y;a.z-=that->z;}
+static inline float dotLocal(const Coord3D &a, const Coord3DBase &that) {float v=a.x*that.x;v=v+a.z*that.z;v=v+a.y*that.y;return v;}
 inline void Coord3D::add(const Coord3DBase *that) {x+=that->x;y+=that->y;z+=that->z;}
 inline void Coord3D::scale(float s) {x*=s;y*=s;z*=s;}
-inline float Coord3D::operator*(const Coord3DBase &that) const {float v=x*that.x;v=v+z*that.z;v=v+y*that.y;return v;}
 
 class Pathfinder {
 public:
@@ -167,7 +167,7 @@ void BfmeAODHordeContainOwner::updateFormationMembers()
 					if (distSq < 410.0f)
 						member->bfmeClearYG(m_flags158);
 					pos = *(const Coord3D *)member->m_cachedPos;
-					pos.sub(aPos);
+					subLocal(pos, aPos);
 					pos.normalize();
 					pos.scale(20.0f);
 					pos.add(aPos);
@@ -177,7 +177,7 @@ void BfmeAODHordeContainOwner::updateFormationMembers()
 					member->bfmeClearYG(m_flags180);
 					angle = (member->*angleCall.member)(aPos) + member->m_cachedAngle;
 					pos = *(const Coord3D *)member->m_cachedPos;
-					pos.sub(aPos);
+					subLocal(pos, aPos);
 					pos.normalize();
 					pos.scale((Real)index);
 					pos.add(aPos);
@@ -191,7 +191,7 @@ void BfmeAODHordeContainOwner::updateFormationMembers()
 						Coord3D toRider = *(const Coord3D *)rider->m_cachedPos;
 						toRider -= *(const Coord3D *)member->m_cachedPos;
 						side.normalize();
-						int offset = (toRider * side > g_rva01075350) ? -4 : 4;
+						int offset = (dotLocal(toRider, side) > g_rva01075350) ? -4 : 4;
 						side *= (Real)offset;
 						pos.add(&side);
 					}
@@ -201,7 +201,7 @@ void BfmeAODHordeContainOwner::updateFormationMembers()
 				if (found != m_map144.end()) {
 					if (target && data->at288 != g_rva01075350) {
 						Coord3D delta = *(const Coord3D *)member->m_cachedPos;
-						delta.sub((const Coord3D *)target->m_cachedPos);
+						subLocal(delta, (const Coord3D *)target->m_cachedPos);
 						Real len = delta.length();
 						if (len < data->at288 * 0.9) {
 							pos = delta;
