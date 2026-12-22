@@ -1,5 +1,5 @@
 // ?playSound@BfmeLivingWorldManager@@QAEXXZ
-// partial score=0.95 date=2026-09-07
+// partial score=0.9293 date=2026-09-07
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
 // The LivingWorldManager plays a queued Living World audio event, drops the

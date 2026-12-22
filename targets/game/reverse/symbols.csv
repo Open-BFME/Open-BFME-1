@@ -92399,3 +92399,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0?$pair@$$CBKPAUModifierRecord@@@_STL@@QAE@ABU01@@Z,0x0003803C,ILT 0x0003803C -> 0x00061B60; pair copy ctor in Rva00077CE0Apply
 ??D?$_Rb_tree_iterator@U?$pair@$$CBKPAUModifierRecord@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKPAUModifierRecord@@@_STL@@@2@@_STL@@QBEAAU?$pair@$$CBKPAUModifierRecord@@@1@XZ,0x0004A985,ILT 0x0004A985 -> 0x000777D0; iterator operator* in Rva00077CE0Apply
 ?method@Rva00077C70Receiver@@QAEXK@Z,0x00077C70,address-derived; direct call in Rva00077CE0Apply at +0x12d
+?insert@?$set@KU?$less@K@_STL@@V?$allocator@K@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Const_traits@K@_STL@@@_STL@@_N@2@ABK@Z,0x0001DB29,ILT 0x0001DB29 -> 0x000779E0; set insert in Rva00077C70ReceiverMethod
