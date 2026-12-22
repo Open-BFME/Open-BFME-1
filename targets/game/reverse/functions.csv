@@ -38138,7 +38138,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c37efb@@YAXXZ,,0x00C37EFB,24,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01037efb
 ?d_00c3dc08@@YAXXZ,,0x00C3DC08,11,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@0103dc08
 ?d_00c3e7d7@@YAXXZ,,0x00C3E7D7,24,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@0103e7d7
-?d_00c3e998@@YAXXZ,,0x00C3E998,39,game/gen_asm/d_00bf4ec3.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail refs=0
 ?d_00c43f90@@YAXXZ,,0x00C43F90,11,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01043f90
 ?d_00c43f9b@@YAXXZ,,0x00C43F9B,11,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01043f9b
 ?d_00c46e56@@YAXXZ,,0x00C46E56,22,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01046e56
@@ -173469,3 +173468,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?Rva00C57AD0Cleanup@@YAXXZ,,0x00C57AD0,25,game/Libraries/Source/EA/Apt/AptString/EAStringCReserveCtor.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L461;parent=?rva0089E930@EAStringC@@QBE?AV1@PBD@Z;identical 25-byte cleanup bytes as 0x00C57A80;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
 ?Rva00C08E90Cleanup@@YAXXZ,,0x00C08E90,25,game/GameEngine/Source/Common/SkirmishBattleHonors_getPreferredSide.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L33228;parent=?getPreferredSide@SkirmishBattleHonors@@QAE?AVAsciiString@@XZ;identical 25-byte cleanup bytes as 0x00BF66A0;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
 ?Rva00C22240Cleanup@@YAXXZ,,0x00C22240,25,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LANPreferences_getUserName.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L5327;parent=?getUserName@LANPreferences@@QAE?AVUnicodeString@@XZ;identical 25-byte cleanup bytes as 0x00BF5388;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
+?Rva00C3E998Cleanup@@YAXXZ,,0x00C3E998,39,game/GameEngine/Source/Common/System/SaveGame/GameStateDtorThunk.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L5354;parent=??1GameState@@UAE@XZ;identical 39-byte cleanup bytes as 0x00BFDC78;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
