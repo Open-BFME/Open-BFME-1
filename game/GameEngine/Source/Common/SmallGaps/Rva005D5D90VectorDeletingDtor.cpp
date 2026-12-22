@@ -9,10 +9,6 @@ struct Rva005D5D90Elem {
 	char m_body[0x28 - 4];
 	static void operator delete[](void* block) { ::operator delete[](block); }
 };
-// ??1Rva005D5D90Elem@@UAE@XZ absent-from-retail
-__declspec(noinline) Rva005D5D90Elem::~Rva005D5D90Elem()
-{
-}
 // ?Rva005D5D90MakeArray@@YAPAURva005D5D90Elem@@H@Z absent-from-retail
 Rva005D5D90Elem* Rva005D5D90MakeArray(int count)
 {

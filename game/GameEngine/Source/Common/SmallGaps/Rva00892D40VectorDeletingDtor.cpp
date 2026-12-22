@@ -7,10 +7,6 @@ struct Rva00892890 {
 	virtual ~Rva00892890();
 	int m_value;
 };
-// ??1Rva00892890@@UAE@XZ absent-from-retail
-__declspec(noinline) Rva00892890::~Rva00892890()
-{
-}
 // ?Rva00892D40MakeArray@@YAPAURva00892890@@H@Z absent-from-retail
 Rva00892890* Rva00892D40MakeArray(int count)
 {
