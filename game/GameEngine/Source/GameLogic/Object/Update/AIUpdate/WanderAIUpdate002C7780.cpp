@@ -26,33 +26,39 @@ public:
     void aiMoveToPosition(const Coord3D *, CommandSourceType);
     void aiAttackObject(Object *, int, CommandSourceType);
 };
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva00260180SelfFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0025ED50RootFilter@@6B@");
+
 class PartitionFilter {
 public:
     PartitionFilter() : m_next(0) {}
-    virtual ~PartitionFilter() {}
-    virtual bool allow(Object *) = 0;
-    virtual int rva000C3BA0();
+    PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+    inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
+    bool allow(Object *);
+    int rva000C3BA0();
     PartitionFilter *link(PartitionFilter *next);
+    void *m_vptr;
     PartitionFilter *m_next;
 };
 class Rva00260180SelfFilter : public PartitionFilter {
 public:
-    Rva00260180SelfFilter(Object *object) : m_object(object) {}
-    virtual ~Rva00260180SelfFilter() {}
-    virtual bool allow(Object *);
+    Rva00260180SelfFilter(Object *object) : PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva00260180SelfFilter@@6B@")))), m_object(object) {}
+    ~Rva00260180SelfFilter() {}
+    bool allow(Object *);
     Object *m_object;
 };
 class Rva0025ED50RootFilter : public PartitionFilter {
 public:
-    Rva0025ED50RootFilter() {}
-    virtual ~Rva0025ED50RootFilter() {}
-    virtual bool allow(Object *);
+    Rva0025ED50RootFilter() : PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025ED50RootFilter@@6B@")))) {}
+    ~Rva0025ED50RootFilter() {}
+    bool allow(Object *);
 };
 class __declspec(novtable) Rva001DCBB0Filter : public PartitionFilter {
 public:
     Rva001DCBB0Filter(Object *, unsigned char);
-    virtual ~Rva001DCBB0Filter() {}
-    virtual bool allow(Object *);
+    ~Rva001DCBB0Filter() {}
+    bool allow(Object *);
     class Player *m_player;
     unsigned char m_match;
 };
@@ -60,14 +66,14 @@ extern int g_target_002C74F0;
 class __declspec(novtable) Rva002C74F0 : public PartitionFilter {
 public:
     Rva002C74F0() { *reinterpret_cast<const void **>(this) = &g_target_002C74F0; }
-    virtual ~Rva002C74F0() {}
-    virtual bool allow(Object *);
+    ~Rva002C74F0() {}
+    bool allow(Object *);
 };
 class __declspec(novtable) PartitionFilterRejectBuildings : public PartitionFilter {
 public:
     PartitionFilterRejectBuildings(const Object *);
-    virtual ~PartitionFilterRejectBuildings() {}
-    virtual bool allow(Object *);
+    ~PartitionFilterRejectBuildings() {}
+    bool allow(Object *);
     const Object *m_self;
     bool m_acquireEnemies;
 };

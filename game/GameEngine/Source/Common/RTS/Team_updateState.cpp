@@ -220,16 +220,26 @@ public:
 
 extern const BitFlags<192> KINDOFMASK_NONE;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0025ED50ObjectFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0025ED50RootFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterRelationship@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	Bool allow(Object *);
+	Int getPlayerMask();
 
 	PartitionFilter *link(PartitionFilter *next);
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -238,8 +248,8 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const BitFlags<192> &mustBeSet,
 		const BitFlags<192> &mustBeClear);
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
+	~PartitionFilterAcceptByKindOf() {}
+	Bool allow(Object *);
 
 	BitFlags<192> m_mustBeSet;
 	BitFlags<192> m_mustBeClear;
@@ -249,9 +259,9 @@ class Rva0025ED50ObjectFilter : public PartitionFilter
 {
 public:
 	explicit Rva0025ED50ObjectFilter(Object *object)
-		: m_object(object) {}
-	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025ED50ObjectFilter@@6B@")))), m_object(object) {}
+	~Rva0025ED50ObjectFilter() {}
+	Bool allow(Object *);
 
 	Object *m_object;
 };
@@ -259,9 +269,10 @@ public:
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	Rva0025ED50RootFilter()
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025ED50RootFilter@@6B@")))) {}
+	~Rva0025ED50RootFilter() {}
+	Bool allow(Object *);
 };
 
 class PartitionFilterRelationship : public PartitionFilter
@@ -275,10 +286,10 @@ public:
 	};
 
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
-		: m_obj(object), m_flags(flags), m_match(match) {}
-	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterRelationship@@6B@")))), m_obj(object), m_flags(flags), m_match(match) {}
+	~PartitionFilterRelationship() {}
+	Bool allow(Object *);
+	Int getPlayerMask();
 
 	Object *m_obj;
 	Int m_flags;
