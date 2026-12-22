@@ -187,14 +187,20 @@ class Drawable
 
 typedef BitFlags<192> Rva004182A0KindOfMask;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0025ED50RootFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterOnMap@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterPlayer@@6B@");
+extern "C" void * const __identifier("??_7Rva00410750VptrZeroBlockObject@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+	inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
 	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -203,27 +209,31 @@ public:
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	Rva0025ED50RootFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025ED50RootFilter@@6B@")));
+	}
 };
 
 // Retail vtable 0x0109687C is recorded as PartitionFilterOnMap's.
 class PartitionFilterOnMap : public PartitionFilter
 {
 public:
-	PartitionFilterOnMap() {}
-	virtual ~PartitionFilterOnMap() {}
-	virtual Bool allow(Object *);
+	PartitionFilterOnMap()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterOnMap@@6B@")));
+	}
 };
 
 class PartitionFilterPlayer : public PartitionFilter
 {
 public:
 	PartitionFilterPlayer(const Player *player, Bool match)
-		: m_player(player), m_match(match) {}
-	virtual ~PartitionFilterPlayer() {}
-	virtual Bool allow(Object *);
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterPlayer@@6B@")));
+		m_player = player;
+		m_match = match;
+	}
 	const Player *m_player;
 	Bool m_match;
 };
@@ -242,8 +252,6 @@ class BfmeA1196 : public PartitionFilter
 {
 public:
 	BfmeA1196(BfmeSrc1196 *owner, char match);
-	virtual ~BfmeA1196() {}
-	virtual Bool allow(Object *);
 	Coord3D m_position;
 	Real m_range;
 	Bool m_match;
@@ -257,9 +265,8 @@ class Rva00410750VptrZeroBlockObject : public PartitionFilter
 {
 public:
 	Rva00410750VptrZeroBlockObject(const Rva004182A0KindOfMask &mask)
-		: m_mask(mask) {}
-	virtual ~Rva00410750VptrZeroBlockObject() {}
-	virtual Bool allow(Object *);
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva00410750VptrZeroBlockObject@@6B@")))),
+		  m_mask(mask) {}
 	Rva004182A0KindOfMask m_mask;
 };
 

@@ -164,17 +164,24 @@ public:
 };
 extern AI *TheAI;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0025ED50RootFilter@@6B@");
+extern "C" void * const __identifier("??_7VptrZeroHead@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterRejectByObjectStatus@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterPolygonTrigger@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
+	PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+	inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
 	PartitionFilter *link(PartitionFilter *next);
 	Bool allowChain(Object *other)
 	{
 		return reinterpret_cast<BfmeThingEQ *>(this)->bfmeAskEQ(other) != 0;
 	}
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -188,7 +195,7 @@ public:
 // retired debt: ??_7PartitionFilter010956C4@@6B@ replaced with ?g_010956C4@@3PAPBXA
 extern "C" void *__identifier("??_7Rva0014A580FunctorValueWrapper@@6B@")[];
 extern "C" void *__identifier("?g_010956C4@@3PAPBXA")[];
-class __declspec(novtable) PartitionFilter01095734 : public PartitionFilter
+class PartitionFilter01095734 : public PartitionFilter
 {
 public:
 	PartitionFilter01095734(const Object *obj)
@@ -196,25 +203,22 @@ public:
 		*(volatile void **)this = (void *)__identifier("??_7Rva0014A580FunctorValueWrapper@@6B@");
 		m_obj = obj;
 	}
-	virtual ~PartitionFilter01095734() {}
-	virtual Bool allow(Object *);
 	const Object *m_obj;
 };
 
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	Rva0025ED50RootFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025ED50RootFilter@@6B@")));
+	}
 };
 
 class PartitionFilterRejectBuildings : public PartitionFilter
 {
 public:
 	PartitionFilterRejectBuildings(const Object *obj);
-	virtual ~PartitionFilterRejectBuildings() {}
-	virtual Bool allow(Object *);
 	const Object *m_obj;
 	Bool m_acquireEnemies;
 };
@@ -223,7 +227,8 @@ class VptrZeroHead
 {
 public:
 	VptrZeroHead() : m_unmodelled_04(0) {}
-	virtual ~VptrZeroHead() {}
+	inline ~VptrZeroHead() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7VptrZeroHead@@6B@"))); }
+	void *m_vptr;
 	UnsignedInt m_unmodelled_04;
 };
 
@@ -231,7 +236,6 @@ class Rva001DCBB0Filter : public VptrZeroHead
 {
 public:
 	Rva001DCBB0Filter(Object *object, unsigned char match);
-	virtual ~Rva001DCBB0Filter() {}
 	void *m_player;
 	unsigned char m_match;
 };
@@ -243,14 +247,13 @@ class PartitionFilterRejectByObjectStatus : public PartitionFilter
 public:
 	PartitionFilterRejectByObjectStatus(const ObjectStatusMask0014DAB0 &mustSet,
 		const ObjectStatusMask0014DAB0 &mustClear)
-		: m_mustSet(mustSet), m_mustClear(mustClear) {}
-	virtual ~PartitionFilterRejectByObjectStatus() {}
-	virtual Bool allow(Object *);
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterRejectByObjectStatus@@6B@")))),
+		  m_mustSet(mustSet), m_mustClear(mustClear) {}
 	ObjectStatusMask0014DAB0 m_mustSet;
 	ObjectStatusMask0014DAB0 m_mustClear;
 };
 
-class __declspec(novtable) PartitionFilter010956C4 : public PartitionFilter
+class PartitionFilter010956C4 : public PartitionFilter
 {
 public:
 	PartitionFilter010956C4(Int kind, const Object *obj, Int source)
@@ -260,8 +263,6 @@ public:
 		m_kind = kind;
 		m_source = source;
 	}
-	virtual ~PartitionFilter010956C4() {}
-	virtual Bool allow(Object *);
 	const Object *m_obj;
 	Int m_kind;
 	Int m_source;
@@ -270,9 +271,11 @@ public:
 class PartitionFilterPolygonTrigger : public PartitionFilter
 {
 public:
-	PartitionFilterPolygonTrigger(const PolygonTrigger *trigger) : m_trigger(trigger) {}
-	virtual ~PartitionFilterPolygonTrigger() {}
-	virtual Bool allow(Object *);
+	PartitionFilterPolygonTrigger(const PolygonTrigger *trigger)
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterPolygonTrigger@@6B@")));
+		m_trigger = trigger;
+	}
 	const PolygonTrigger *m_trigger;
 };
 
