@@ -44,14 +44,20 @@
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
-	virtual Int getPlayerMask();
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	Bool allow(Object *obj);
+	Int getPlayerMask();
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -61,7 +67,7 @@ public:
 	// throw() lets VC7.1 put the mask and the loop's delta on separate slots.
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear) throw();
-	virtual Bool allow(Object *obj);
+	Bool allow(Object *obj);
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;

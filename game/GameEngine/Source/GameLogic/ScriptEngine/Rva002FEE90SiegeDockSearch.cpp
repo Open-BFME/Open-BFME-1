@@ -62,12 +62,13 @@ class TerrainLogic { public:
 };
 template<unsigned N> class BitFlags { public: enum BogusInitType {kInit}; BitFlags(BogusInitType,int); unsigned bits[6]; };
 extern const BitFlags<192> KINDOFMASK_NONE;
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
 class PartitionFilter { public:
- PartitionFilter():m_next(0) {} virtual ~PartitionFilter() {} virtual bool allow(Object*)=0; virtual int getPlayerMask(); PartitionFilter *m_next;
+ PartitionFilter():m_next(0) {} inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); } bool allow(Object*); int getPlayerMask(); void *m_vptr; PartitionFilter *m_next;
 };
 class PartitionFilterAcceptByKindOf: public PartitionFilter {public:
  PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&);
- virtual bool allow(Object*); BitFlags<192> first,second;
+ bool allow(Object*); BitFlags<192> first,second;
 };
 struct Rva002FEE90Entry { Object *object; int unknown04; };
 struct Rva002FEE90Data { Rva002FEE90Entry *begin,*end,*capacity,*current; };

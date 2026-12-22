@@ -178,13 +178,19 @@ public:
 	Real getMaxHeightAbovePosition() const;
 };
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual int getPlayerMask();
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	Bool allow(Object *);
+	int getPlayerMask();
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -194,8 +200,8 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 	KindOfMaskType m_mustBeClear;
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet, const KindOfMaskType &mustBeClear);
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
+	~PartitionFilterAcceptByKindOf() {}
+	Bool allow(Object *);
 };
 
 struct BfmeWideEntry

@@ -94,13 +94,19 @@ struct VptrZeroBlock24
 	UnsignedInt m_dwords[6];
 };
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	Bool allow(Object *);
+	Int getPlayerMask();
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -108,8 +114,8 @@ class Rva00251980VptrZeroBlockObject : public PartitionFilter
 {
 public:
 	Rva00251980VptrZeroBlockObject(const VptrZeroBlock24 &mask);
-	virtual ~Rva00251980VptrZeroBlockObject() {}
-	virtual Bool allow(Object *);
+	~Rva00251980VptrZeroBlockObject() {}
+	Bool allow(Object *);
 	VptrZeroBlock24 m_block;
 };
 

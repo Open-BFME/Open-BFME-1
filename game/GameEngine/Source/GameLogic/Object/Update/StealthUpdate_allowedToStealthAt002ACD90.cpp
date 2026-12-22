@@ -124,16 +124,23 @@ private:
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0025ED50RootFilter@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
-	virtual Int getPlayerMask();
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	Bool allow(Object *obj);
+	Int getPlayerMask();
 
 	PartitionFilter *link(PartitionFilter *next);			///< 0x009F2AE0
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -142,7 +149,7 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear);				///< 0x000C3DD0 (ILT 0x000382FD)
-	virtual Bool allow(Object *obj);
+	Bool allow(Object *obj);
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -152,8 +159,11 @@ public:
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *obj);
+	Rva0025ED50RootFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025ED50RootFilter@@6B@")));
+	}
+	Bool allow(Object *obj);
 };
 
 #include "../../../../Include/Common/Enums/DistanceCalculationType.h"

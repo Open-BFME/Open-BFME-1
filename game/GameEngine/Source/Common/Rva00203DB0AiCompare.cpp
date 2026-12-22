@@ -49,12 +49,19 @@ static __forceinline Player *bfmeControllingPlayer(const Object *object)
 	return (reinterpret_cast<BfmeNoArgPlayerCall *>(const_cast<Object *>(object))->*fn.member)();
 }
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7VptrZeroHead@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
 	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -80,7 +87,7 @@ public:
 		setFilterVptr(this, (unsigned int)__identifier("??_7Rva0014A580FunctorValueWrapper@@6B@"));
 		m_object = object;
 	}
-	virtual ~Rva00203DB0FilterA() {}
+	~Rva00203DB0FilterA() {}
 	const Object *m_object;
 };
 
@@ -92,7 +99,7 @@ public:
 		setFilterVptr(this, (unsigned int)__identifier("??_7Rva0014A5E0FunctorValueWrapper@@6B@"));
 		m_object = object;
 	}
-	virtual ~Rva00203DB0FilterC() {}
+	~Rva00203DB0FilterC() {}
 	const Object *m_object;
 };
 
@@ -100,8 +107,8 @@ class __declspec(novtable) PartitionFilterRejectBuildings : public PartitionFilt
 {
 public:
 	explicit PartitionFilterRejectBuildings(const Object *object);
-	virtual ~PartitionFilterRejectBuildings() {}
-	virtual unsigned char allow(Object *) { return 0; }
+	~PartitionFilterRejectBuildings() {}
+	unsigned char allow(Object *) { return 0; }
 	const Object *m_object;
 	unsigned char m_acquireEnemies;
 };
@@ -110,7 +117,11 @@ class VptrZeroHead
 {
 public:
 	VptrZeroHead() : m_unmodelled_04(0) {}
-	virtual ~VptrZeroHead() {}
+	inline ~VptrZeroHead()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7VptrZeroHead@@6B@")));
+	}
+	void *m_vptr;
 	unsigned int m_unmodelled_04;
 };
 
@@ -118,7 +129,7 @@ class Rva001DCBB0Filter : public VptrZeroHead
 {
 public:
 	Rva001DCBB0Filter(Object *object, unsigned char match);
-	virtual ~Rva001DCBB0Filter() {}
+	~Rva001DCBB0Filter() {}
 	void *m_player;
 	unsigned char m_match;
 };
@@ -131,7 +142,7 @@ public:
 		setFilterVptr(this, (unsigned int)__identifier("??_7BfmeObjEQT@@6B@"));
 		m_owner = owner;
 	}
-	virtual ~Rva00203DB0ObjectFilter() {}
+	~Rva00203DB0ObjectFilter() {}
 	void *m_owner;
 };
 
@@ -145,7 +156,7 @@ public:
 		m_flags = 2;
 		m_state = 0;
 	}
-	virtual ~Rva00203DB0RelationFilter() {}
+	~Rva00203DB0RelationFilter() {}
 	const Object *m_object;
 	int m_flags;
 	int m_state;
@@ -160,7 +171,7 @@ public:
 		m_allowNonBuildings = 1;
 		m_allowInsignificant = 0;
 	}
-	virtual ~Rva00203DB0InsignificantFilter() {}
+	~Rva00203DB0InsignificantFilter() {}
 	unsigned char m_allowNonBuildings;
 	unsigned char m_allowInsignificant;
 };
@@ -173,7 +184,7 @@ public:
 		setFilterVptr(this, (unsigned int)__identifier("??_7HLodPrototypeClass@@6B@"));
 		m_player = player;
 	}
-	virtual ~Rva00203DB0FogFilter() {}
+	~Rva00203DB0FogFilter() {}
 	int m_player;
 };
 
