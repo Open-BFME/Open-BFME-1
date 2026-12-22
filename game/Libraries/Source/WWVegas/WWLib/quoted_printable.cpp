@@ -48,13 +48,15 @@ public:
 	void set(const StringBase<T> &other);
 private:
 	void releaseBuffer();
+	// Library code calls this body (0x00888BC0) directly, not the ILT 0x0005EE70.
+	StringBase(const T *);
 };
-class AsciiString
+class AsciiString : public StringBase<char>
 {
 	void *m_data;
 public:
 	AsciiString();
-	AsciiString(const char *);
+	AsciiString(const char *str) : StringBase<char>(str) {}
 	AsciiString(const AsciiString &);
 	bool hasData() const { return m_data != 0; }
 	const char *str() const
