@@ -135,20 +135,21 @@ extern void j_0003e748();	// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD
 extern void j_00030c6f();	// ILT onto Rva0016A9F0FunctorValueWrapper::allow body 0x001DC8B0
 extern void j_0003a9e0();	// ILT onto Rva0016A9F0FunctorValueWrapper::getPlayerMask body 0x001DC890
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0025ED50ObjectFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0025ED50RootFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterRelationship@@6B@");
+extern "C" void * const __identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask()
-	{
-		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_0003b9e4)(this);
-	}
+	inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
 
 	PartitionFilter *link(PartitionFilter *next);
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -158,8 +159,6 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear) throw();
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -170,12 +169,9 @@ class Rva0025ED50ObjectFilter : public PartitionFilter
 {
 public:
 	explicit Rva0025ED50ObjectFilter(Object *object)
-		: m_object(object) {}
-	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *object)
 	{
-		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)j_00027958)(object);
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025ED50ObjectFilter@@6B@")));
+		m_object = object;
 	}
 
 	Object *m_object;
@@ -185,12 +181,9 @@ public:
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *object)
+	Rva0025ED50RootFilter()
 	{
-		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)j_0003e748)(object);
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025ED50RootFilter@@6B@")));
 	}
 };
 
@@ -209,13 +202,11 @@ public:
 	};
 
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
-		: m_obj(object), m_flags(flags), m_match(match) {}
-	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask()
 	{
-		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_000034db)(this);
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterRelationship@@6B@")));
+		m_obj = object;
+		m_flags = flags;
+		m_match = match;
 	}
 
 	Object *m_obj;
@@ -227,17 +218,10 @@ public:
 class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
 {
 public:
-	Rva0016A9F0FunctorValueWrapper(Player *player) : m_player(player) {}
-	virtual ~Rva0016A9F0FunctorValueWrapper() {}
-	virtual Bool allow(Object *object)
+	Rva0016A9F0FunctorValueWrapper(Player *player)
 	{
-		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)j_00030c6f)(object);
-	}
-	virtual Int getPlayerMask()
-	{
-		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_0003a9e0)(this);
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@")));
+		m_player = player;
 	}
 
 	Player *m_player;
