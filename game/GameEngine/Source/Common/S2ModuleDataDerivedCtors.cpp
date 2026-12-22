@@ -28,29 +28,27 @@
 // 9, 1 and 6 are written as plain ints because a dword immediate cannot tell an
 // int from an enum.
 
+extern void j_000426e0();
+extern "C" void * const __identifier("??_7Rva004286B0@@6B@");
+extern "C" void * const __identifier("??_7Rva00428980@@6B@");
+extern "C" void * const __identifier("??_7Rva00429980@@6B@");
+
 class GenBase000426E0
 {
 public:
-	GenBase000426E0();
-	// The derived tables' slots are not modelled; a pure slot keeps their
-	// COMDAT vftables resolvable (they reach _purecall, never a stand-in).
-	// Lead: ILT 0x000426E0 fronts ??0FXNugget@@QAE@XZ 0x00428590, and the
-	// three tables are the pinned ??_7ParticleSysBoneFXNugget@@6B@,
-	// ??_7SoundFXNugget@@6B@ and ??_7ViewShakeFXNugget@@6B@, so these are
-	// those classes' constructors.  Their one-slot COMDAT copies here stay
-	// non-retail until the constructors move to the real classes' home TU: a
-	// plain-word vptr store byte-matches but DIR32 refuses any new name for
-	// tables recorded only under ??_7 spellings.
-	virtual void keep() = 0;
+	inline GenBase000426E0()
+	{
+		typedef void (GenBase000426E0::*CtorFn)();
+		union { void (*fn)(); CtorFn call; } u = { j_000426e0 };
+		(this->*u.call)();
+	}
+	void *m_vptr;
 	int m_kind;
 	char m_gap[ 0xB4 - 8 ];
 	int m_flag;
 };
-// Nothing defines this name; its pin is the five-byte ILT ?j_000426e0@@YAXXZ
-// (game/gen_small/thunks_032.cpp, matched gen-thunk, target 0x00828590), so bind it there.
-#pragma comment(linker, "/alternatename:??0GenBase000426E0@@QAE@XZ=?j_000426e0@@YAXXZ")
 
-#define BFME_MODULE_DATA_CTOR( NAME, FLAG, KIND )                         \
+#define BFME_MODULE_DATA_CTOR( NAME, VFT, FLAG, KIND )                    \
 	class NAME : public GenBase000426E0                                   \
 	{                                                                     \
 	public:                                                               \
@@ -58,13 +56,14 @@ public:
 	};                                                                    \
 	NAME::NAME()                                                          \
 	{                                                                     \
+		m_vptr = const_cast<void *>( static_cast<const void *>( &__identifier( VFT ) ) ); \
 		m_flag = FLAG;                                                    \
 		m_kind = KIND;                                                    \
 	}
 
 // @??0Rva004286B0@@QAE@XZ 0x004286B0
-BFME_MODULE_DATA_CTOR( Rva004286B0, 0, 9 )
+BFME_MODULE_DATA_CTOR( Rva004286B0, "??_7Rva004286B0@@6B@", 0, 9 )
 // @??0Rva00428980@@QAE@XZ 0x00428980
-BFME_MODULE_DATA_CTOR( Rva00428980, 0, 1 )
+BFME_MODULE_DATA_CTOR( Rva00428980, "??_7Rva00428980@@6B@", 0, 1 )
 // @??0Rva00429980@@QAE@XZ 0x00429980
-BFME_MODULE_DATA_CTOR( Rva00429980, 1, 6 )
+BFME_MODULE_DATA_CTOR( Rva00429980, "??_7Rva00429980@@6B@", 1, 6 )
