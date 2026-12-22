@@ -1009,17 +1009,6 @@ public ?d_00891e70@@YAXXZ
     db 04h, 8Bh, 4Ch, 24h, 0Ch, 64h, 89h, 0Dh, 00h, 00h, 00h, 00h, 83h, 0C4h, 18h, 0C3h
 ?d_00891e70@@YAXXZ ENDP
 
-; ghidra: FUN_00c91fa0  retail @ 0x00891FA0 size 81
-public ?d_00891fa0@@YAXXZ
-?d_00891fa0@@YAXXZ PROC
-    db 0A1h, 08h, 78h, 33h, 01h, 83h, 0ECh, 18h, 85h, 0C0h, 74h, 41h, 0A1h, 0F4h, 77h, 33h
-    db 01h, 50h, 8Dh, 4Ch, 24h, 0Ch, 68h, 0A8h, 5Dh, 13h, 01h, 51h, 0E8h, 21h, 4Eh, 16h
-    db 00h, 8Dh, 54h, 24h, 14h, 52h, 0FFh, 15h, 44h, 78h, 33h, 01h, 0A1h, 0F4h, 77h, 33h
-    db 01h, 8Dh, 4Ch, 24h, 10h, 6Ah, 05h, 51h, 89h, 44h, 24h, 18h, 0C7h, 44h, 24h, 1Ch
-    db 03h, 00h, 00h, 00h, 0FFh, 15h, 40h, 78h, 33h, 01h, 83h, 0C4h, 18h, 83h, 0C4h, 18h
-    db 0C3h
-?d_00891fa0@@YAXXZ ENDP
-
 ; ghidra: FUN_00c92040  retail @ 0x00892040 size 53
 public ?d_00892040@@YAXXZ
 ?d_00892040@@YAXXZ PROC

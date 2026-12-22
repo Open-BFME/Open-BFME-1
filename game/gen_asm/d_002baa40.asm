@@ -1616,12 +1616,6 @@ public ?d_002c11a0@@YAXXZ
     db 0E8h, 0FBh, 0Ch, 5Ch, 00h, 83h, 0C4h, 04h, 8Bh, 0C6h, 5Eh, 0C2h, 04h, 00h
 ?d_002c11a0@@YAXXZ ENDP
 
-; ghidra: thunk_FUN_00572430  retail @ 0x002C11D0 size 5
-public ?d_002c11d0@@YAXXZ
-?d_002c11d0@@YAXXZ PROC
-    db 0E9h, 22h, 99h, 0D8h, 0FFh
-?d_002c11d0@@YAXXZ ENDP
-
 ; ghidra: FUN_006c1260  retail @ 0x002C1260 size 99
 public ?d_002c1260@@YAXXZ
 ?d_002c1260@@YAXXZ PROC

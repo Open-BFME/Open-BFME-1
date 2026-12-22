@@ -716,46 +716,6 @@ public ?d_008ac9f0@@YAXXZ
     db 00h
 ?d_008ac9f0@@YAXXZ ENDP
 
-; ghidra: FUN_00cacac0  retail @ 0x008ACAC0 size 551
-public ?d_008acac0@@YAXXZ
-?d_008acac0@@YAXXZ PROC
-    db 8Bh, 0Dh, 0FCh, 82h, 33h, 01h, 56h, 33h, 0F6h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 01h, 0FFh
-    db 50h, 04h, 89h, 35h, 0FCh, 82h, 33h, 01h, 8Bh, 0Dh, 0F8h, 82h, 33h, 01h, 3Bh, 0CEh
-    db 74h, 0Bh, 8Bh, 11h, 0FFh, 52h, 04h, 89h, 35h, 0F8h, 82h, 33h, 01h, 8Bh, 0Dh, 48h
-    db 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 01h, 0FFh, 50h, 04h, 89h, 35h, 48h, 83h
-    db 33h, 01h, 8Bh, 0Dh, 44h, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 11h, 0FFh, 52h
-    db 04h, 89h, 35h, 44h, 83h, 33h, 01h, 8Bh, 0Dh, 3Ch, 83h, 33h, 01h, 3Bh, 0CEh, 74h
-    db 0Bh, 8Bh, 01h, 0FFh, 50h, 04h, 89h, 35h, 3Ch, 83h, 33h, 01h, 8Bh, 0Dh, 40h, 83h
-    db 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 11h, 0FFh, 52h, 04h, 89h, 35h, 40h, 83h, 33h
-    db 01h, 8Bh, 0Dh, 38h, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 01h, 0FFh, 50h, 04h
-    db 89h, 35h, 38h, 83h, 33h, 01h, 8Bh, 0Dh, 00h, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh
-    db 8Bh, 11h, 0FFh, 52h, 04h, 89h, 35h, 00h, 83h, 33h, 01h, 8Bh, 0Dh, 04h, 83h, 33h
-    db 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 01h, 0FFh, 50h, 04h, 89h, 35h, 04h, 83h, 33h, 01h
-    db 8Bh, 0Dh, 08h, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 11h, 0FFh, 52h, 04h, 89h
-    db 35h, 08h, 83h, 33h, 01h, 8Bh, 0Dh, 0Ch, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh
-    db 01h, 0FFh, 50h, 04h, 89h, 35h, 0Ch, 83h, 33h, 01h, 8Bh, 0Dh, 10h, 83h, 33h, 01h
-    db 3Bh, 0CEh, 74h, 0Bh, 8Bh, 11h, 0FFh, 52h, 04h, 89h, 35h, 10h, 83h, 33h, 01h, 8Bh
-    db 0Dh, 18h, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 01h, 0FFh, 50h, 04h, 89h, 35h
-    db 18h, 83h, 33h, 01h, 8Bh, 0Dh, 14h, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 11h
-    db 0FFh, 52h, 04h, 89h, 35h, 14h, 83h, 33h, 01h, 8Bh, 0Dh, 1Ch, 83h, 33h, 01h, 3Bh
-    db 0CEh, 74h, 0Bh, 8Bh, 01h, 0FFh, 50h, 04h, 89h, 35h, 1Ch, 83h, 33h, 01h, 8Bh, 0Dh
-    db 28h, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 11h, 0FFh, 52h, 04h, 89h, 35h, 28h
-    db 83h, 33h, 01h, 8Bh, 0Dh, 30h, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 01h, 0FFh
-    db 50h, 04h, 89h, 35h, 30h, 83h, 33h, 01h, 8Bh, 0Dh, 2Ch, 83h, 33h, 01h, 3Bh, 0CEh
-    db 74h, 0Bh, 8Bh, 11h, 0FFh, 52h, 04h, 89h, 35h, 2Ch, 83h, 33h, 01h, 8Bh, 0Dh, 34h
-    db 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 01h, 0FFh, 50h, 04h, 89h, 35h, 34h, 83h
-    db 33h, 01h, 8Bh, 0Dh, 58h, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 11h, 0FFh, 52h
-    db 04h, 89h, 35h, 58h, 83h, 33h, 01h, 8Bh, 0Dh, 5Ch, 83h, 33h, 01h, 3Bh, 0CEh, 74h
-    db 0Bh, 8Bh, 01h, 0FFh, 50h, 04h, 89h, 35h, 5Ch, 83h, 33h, 01h, 8Bh, 0Dh, 54h, 83h
-    db 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 11h, 0FFh, 52h, 04h, 89h, 35h, 54h, 83h, 33h
-    db 01h, 8Bh, 0Dh, 4Ch, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 01h, 0FFh, 50h, 04h
-    db 89h, 35h, 4Ch, 83h, 33h, 01h, 8Bh, 0Dh, 50h, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh
-    db 8Bh, 11h, 0FFh, 52h, 04h, 89h, 35h, 50h, 83h, 33h, 01h, 8Bh, 0Dh, 20h, 83h, 33h
-    db 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 01h, 0FFh, 50h, 04h, 89h, 35h, 20h, 83h, 33h, 01h
-    db 8Bh, 0Dh, 24h, 83h, 33h, 01h, 3Bh, 0CEh, 74h, 0Bh, 8Bh, 11h, 0FFh, 52h, 04h, 89h
-    db 35h, 24h, 83h, 33h, 01h, 5Eh, 0C3h
-?d_008acac0@@YAXXZ ENDP
-
 ; ghidra: FUN_00caccf0  retail @ 0x008ACCF0 size 203
 _TEXT ENDS
 _TEXT$d00caccf0 SEGMENT BYTE PUBLIC FLAT 'CODE'
