@@ -743,40 +743,7 @@ AsciiString GameState::realMapPathToPortableMapPath(const AsciiString& in) const
 
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/SaveGame/GameStatePortableMapPathToRealMapPathThunk.cpp
-// ?portableMapPathToRealMapPath@GameState@@QBE?AVAsciiString@@ABV2@@Z present-unmatched
-AsciiString GameState::portableMapPathToRealMapPath(const AsciiString& in) const
-{
-	AsciiString prefix;
-	if (in.startsWithNoCase(PORTABLE_SAVE))
-	{
-		// the save dir ends with "\\"
-		prefix = getSaveDirectory();
-		prefix.concat(getMapLeafName(in));
-	}
-	else if (in.startsWithNoCase(PORTABLE_MAPS))
-	{
-		// the map dir DOES NOT end with "\\", must add it
-		prefix = TheMapCache->getMapDir();
-		prefix.concat("\\");
-		prefix.concat(getMapLeafAndDirName(in));
-	}
-	else if (in.startsWithNoCase(PORTABLE_USER_MAPS))
-	{
-		// the map dir DOES NOT end with "\\", must add it
-		prefix = TheMapCache->getUserMapDir();
-		prefix.concat("\\");
-		prefix.concat(getMapLeafAndDirName(in));
-	}
-	else
-	{
-		DEBUG_CRASH(("Map file was not found in any of the expected directories; this is impossible"));
-		//throw INI_INVALID_DATA;
-		// uncaught exceptions crash us. better to just use a bad path.
-		prefix = in;
-	}
-	prefix.toLower();
-	return prefix;
-}
+// ?portableMapPathToRealMapPath@GameState@@QBE?AVAsciiString@@ABV2@@Z: retail body 0x0010F550 lives in game/GameEngine/Source/Common/System/SaveGame/GameStatePortableMapPathToRealMapPathThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Does the save game file exist */
