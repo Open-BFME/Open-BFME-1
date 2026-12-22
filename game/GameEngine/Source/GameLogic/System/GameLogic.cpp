@@ -5549,16 +5549,7 @@ void GameLogic::timeOutGameStart( void )
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/System/GameLogic_initTimeOutValues.cpp
-// ?initTimeOutValues@GameLogic@@QAEXXZ present-unmatched
-void GameLogic::initTimeOutValues( void )
-{
-	if (!TheNetwork)
-		return;
-	for(Int i = 0; i < TheNetwork->getNumPlayers(); ++i)
-	{
-		m_progressCompleteTimeout[i] = timeGetTime();
-	}
-}
+// ?initTimeOutValues@GameLogic@@QAEXXZ: retail body 0x00383740 lives in game/GameEngine/Source/GameLogic/System/GameLogicOverridesAndTimeouts.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** returns the total number of objects in the world */
@@ -5619,34 +5610,11 @@ Bool GameLogic::findBuildableStatusOverride(const ThingTemplate* tt, BuildableSt
 
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/GameLogicSetControlBarOverride.cpp
-// ?setControlBarOverride@GameLogic@@QAEXABVAsciiString@@HPBVCommandButton@@@Z present-unmatched
-void GameLogic::setControlBarOverride(const AsciiString& commandSetName, Int slot, ConstCommandButtonPtr commandButton)
-{
-	char buf[256];
-	buf[0] = '0' + slot;
-	strcpy(&buf[1], commandSetName.str());
-	m_controlBarOverrides[buf] = commandButton;
-}
+// ?setControlBarOverride@GameLogic@@QAEXABVAsciiString@@HPBVCommandButton@@@Z: retail body 0x00391A50 lives in game/GameEngine/Source/GameLogic/System/GameLogicSetControlBarOverride.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/GameLogicFindControlBarOverride.cpp
-// ?findControlBarOverride@GameLogic@@QBE_NABVAsciiString@@HAAPBVCommandButton@@@Z present-unmatched
-Bool GameLogic::findControlBarOverride(const AsciiString& commandSetName, Int slot, ConstCommandButtonPtr& commandButton) const
-{
-	char buf[256];
-	buf[0] = '0' + slot;
-	strcpy(&buf[1], commandSetName.str());
-
-	ControlBarOverrideMap::const_iterator it = m_controlBarOverrides.find(buf);
-	if (it != m_controlBarOverrides.end())
-	{
-		commandButton = it->second;	// could be null.
-		return true;
-	}
-
-	// leave commandButton unmodified.
-	return false;
-}
+// ?findControlBarOverride@GameLogic@@QBE_NABVAsciiString@@HAAPBVCommandButton@@@Z: retail body 0x00391B30 lives in game/GameEngine/Source/GameLogic/System/GameLogicOverridesAndTimeouts.cpp; the Zero Hour body here was a second strong definition.
 
 #ifdef DUMP_PERF_STATS
 // ------------------------------------------------------------------------------------------------
