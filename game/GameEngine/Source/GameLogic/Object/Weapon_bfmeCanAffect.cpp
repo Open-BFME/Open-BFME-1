@@ -35,14 +35,17 @@ public:
 
 extern const Real g_rva01075350;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterAcceptByKindOf@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual int getPlayerMask();
+	PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+	inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -54,9 +57,8 @@ public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(
 		const Rva001E6CE0KindOfMask &mustBeSet,
 		const Rva001E6CE0KindOfMask &mustBeClear)
-		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterAcceptByKindOf@@6B@")))),
+		  m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
 
 	Rva001E6CE0KindOfMask m_mustBeSet;
 	Rva001E6CE0KindOfMask m_mustBeClear;

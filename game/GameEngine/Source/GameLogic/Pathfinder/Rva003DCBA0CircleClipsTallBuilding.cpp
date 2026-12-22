@@ -32,13 +32,16 @@ public:
 #define OBJECT_TU_MEMBERS const GeometryInfo &getGeometryInfo() const { return *(const GeometryInfo *)m_geometryInfo; }
 #include "object.h"
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterAcceptByKindOf@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual int getPlayerMask();
+	PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+	inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -47,8 +50,6 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear);
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
 
 private:
 	KindOfMaskType m_mustBeSet;
@@ -57,7 +58,8 @@ private:
 
 __declspec(noinline) PartitionFilterAcceptByKindOf::PartitionFilterAcceptByKindOf(
     const KindOfMaskType &mustBeSet, const KindOfMaskType &mustBeClear)
-    : m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
+    : PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterAcceptByKindOf@@6B@")))),
+      m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
 
 enum DistanceCalculationType
 {

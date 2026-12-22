@@ -24,13 +24,16 @@ public:
 	~BfmeAsciiStringArg();
 };
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterThing@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter(void) : m_next(0) {}
-	virtual ~PartitionFilter(void) {}
-	virtual Bool allow(Object *object) = 0;
+	inline ~PartitionFilter(void) { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
 	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -38,9 +41,11 @@ class PartitionFilterThing : public PartitionFilter
 {
 public:
 	PartitionFilterThing(const ThingTemplate *thingTemplate, Bool match)
-		: m_thingTemplate(thingTemplate), m_match(match) {}
-
-	virtual Bool allow(Object *object);
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterThing@@6B@")));
+		m_thingTemplate = thingTemplate;
+		m_match = match;
+	}
 
 private:
 	const ThingTemplate *m_thingTemplate;

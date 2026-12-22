@@ -51,9 +51,11 @@ virtual Object *getUnitNamed(Parameter*)=0;
 class BfmeScriptEngine_getPlayerMaskFromAsciiString { public: unsigned short getPlayerMaskFromAsciiString(const AsciiString&,bool*); };
 template<size_t N> class BitFlags { public: enum BogusInitType { kInit=0 }; BitFlags(BogusInitType,int); private: _STL::bitset<N> m_bits; };
 extern const BitFlags<192> KINDOFMASK_NONE;
-class PartitionFilter { public: PartitionFilter():m_next(0){} virtual ~PartitionFilter(){} virtual bool allow(Object*)=0; PartitionFilter *link(PartitionFilter*); PartitionFilter *m_next; };
-class PartitionFilterPlayer:public PartitionFilter { public: PartitionFilterPlayer(const Player*p,bool match):m_player(p),m_match(match){} virtual bool allow(Object*); private: const Player*m_player;bool m_match; };
-class PartitionFilterAcceptByKindOf:public PartitionFilter { public: PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&); virtual bool allow(Object*); private: BitFlags<192> setBits,clearBits; };
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterPlayer@@6B@");
+class PartitionFilter { public: PartitionFilter():m_next(0){} inline ~PartitionFilter(){m_vptr=const_cast<void*>(static_cast<const void*>(&__identifier("??_7PartitionFilter@@6B@")));} PartitionFilter *link(PartitionFilter*); void *m_vptr; PartitionFilter *m_next; };
+class PartitionFilterPlayer:public PartitionFilter { public: PartitionFilterPlayer(const Player*p,bool match){m_vptr=const_cast<void*>(static_cast<const void*>(&__identifier("??_7PartitionFilterPlayer@@6B@")));m_player=p;m_match=match;} private: const Player*m_player;bool m_match; };
+class PartitionFilterAcceptByKindOf:public PartitionFilter { public: PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&); private: BitFlags<192> setBits,clearBits; };
 class PartitionManager { public: Object *getClosestObject(const Coord3D*,float,int,PartitionFilter*); };
 // WWMath defines Coord3D as a class; the existing engine pin spells the same 12-byte type as struct.
 
