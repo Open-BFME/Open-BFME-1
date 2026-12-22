@@ -30,8 +30,8 @@ bool RadiusDecalTemplate::operator==( const RadiusDecalTemplate &that ) const
 		|| m_maxOpacity != that.m_maxOpacity
 		|| m_opacityThrobTime != that.m_opacityThrobTime
 		|| m_color != that.m_color
-		|| m_name != that.m_name
-		|| m_secondName != that.m_secondName
+		|| ( (const StringBase<char> &)m_name != (const StringBase<char> &)that.m_name )
+		|| ( (const StringBase<char> &)m_secondName != (const StringBase<char> &)that.m_secondName )
 		|| m_unmodelled_24 != that.m_unmodelled_24
 		|| m_unmodelled_20 != that.m_unmodelled_20
 		|| m_unmodelled_28 != that.m_unmodelled_28

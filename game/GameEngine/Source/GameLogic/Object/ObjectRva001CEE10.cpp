@@ -132,7 +132,11 @@ struct TriggerInfo
 	unsigned char padding;
 };
 
-typedef std::pair<Int, AsciiString> TriggerNameEntry;
+struct TriggerNameEntry
+{
+	Int first;
+	AsciiString second;
+};
 
 class Object : public Thing, public Snapshot
 {
