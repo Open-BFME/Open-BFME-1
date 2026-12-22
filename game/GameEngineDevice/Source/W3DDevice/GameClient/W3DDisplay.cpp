@@ -620,34 +620,7 @@ void W3DDisplay::init2DScene( void )
 /** Reset the W3D display system.  Here we need to
   * remove the objects from the previous map. */
 //=============================================================================
-// ?reset@W3DDisplay@@UAEXXZ present-unmatched
-void W3DDisplay::reset( void )
-{
-
-	Display::reset();
-
-	// Remove all render objects.
-
-	SceneIterator *sceneIter = m_3DScene->Create_Iterator();
-	sceneIter->First();
-	while(!sceneIter->Is_Done()) {
-		RenderObjClass * robj = sceneIter->Current_Item();
-		robj->Add_Ref();
-		m_3DScene->Remove_Render_Object(robj);
-		robj->Release_Ref();
-		sceneIter->Next();
-	}
-	m_3DScene->Destroy_Iterator(sceneIter);
-
-	m_isClippedEnabled = FALSE;
-
-	// release any unused assets from W3D
-	/// @todo really need that "scene abstraction", having this stuff in the display is icky
-	m_assetManager->Release_Unused_Assets();
-
-	if (TheWritableGlobalData)
-		TheWritableGlobalData->m_drawSkyBox =0;
-}
+// ?reset@W3DDisplay@@UAEXXZ: retail body 0x006E8210 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayReset.cpp; the Zero Hour body here was a second strong definition.
 
 const UnsignedInt START_CUMU_FRAME = LOGICFRAMES_PER_SECOND / 2;	// skip first half-sec
 
@@ -1506,135 +1479,29 @@ void W3DDisplay::renderLetterBox(UnsignedInt currentTime)
 #endif
 
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayIsLetterBoxFading.cpp
-// ?isLetterBoxFading@W3DDisplay@@UAE_NXZ present-unmatched
-Bool W3DDisplay::isLetterBoxFading(void)
-{
-	if (m_letterBoxEnabled && m_letterBoxFadeLevel != 1.0f)
-		return TRUE;
-	if (!m_letterBoxEnabled && m_letterBoxFadeLevel != 0.0f)
-		return TRUE;
-	return FALSE;
-}
+// ?isLetterBoxFading@W3DDisplay@@UAE_NXZ: retail body 0x006E94E0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayLetterBox.cpp; the Zero Hour body here was a second strong definition.
 
 //WST 10/2/2002 added query function.  JSC Integrated 5/20/03
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayIsLetterBoxed.cpp
-// ?isLetterBoxed@W3DDisplay@@UAE_NXZ present-unmatched
-Bool W3DDisplay::isLetterBoxed(void)
-{
-	return (m_letterBoxEnabled);
-}
+// ?isLetterBoxed@W3DDisplay@@UAE_NXZ: retail body 0x006E9530 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayLetterBox.cpp; the Zero Hour body here was a second strong definition.
 
 // W3DDisplay::createLightPulse ===============================================
 /** Create a "light pulse" which is a dynamic light that grows, decays 
 	* and vanishes over several frames */
 //=============================================================================
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayCreateLightPulse.cpp
-// ?createLightPulse@W3DDisplay@@UAEXPBUCoord3D@@PBURGBColor@@MMII@Z present-unmatched
-void W3DDisplay::createLightPulse( const Coord3D *pos, const RGBColor *color, 
-																	 Real innerRadius, Real attenuationWidth, 
-																	 UnsignedInt increaseFrameTime, 
-																	 UnsignedInt decayFrameTime//, Bool donut
-																	 )
-{
-	if (innerRadius+attenuationWidth<2.0*PATHFIND_CELL_SIZE_F + 1.0f) {
-		return; // it basically won't make any visual difference.  jba.
-	}
-	W3DDynamicLight * theDynamicLight = m_3DScene->getADynamicLight();
-	// turn it on.
-	theDynamicLight->setEnabled(true);
-
-	theDynamicLight->Set_Ambient( Vector3( color->red, color->green, color->blue ) );
-	theDynamicLight->Set_Diffuse( Vector3( color->red, color->green, color->blue) );
-	theDynamicLight->Set_Position(Vector3(pos->x, pos->y, pos->z));
-	theDynamicLight->Set_Far_Attenuation_Range(innerRadius, innerRadius + attenuationWidth);
-	theDynamicLight->setFrameFade(increaseFrameTime, decayFrameTime);
-	theDynamicLight->setDecayRange();
-	theDynamicLight->setDecayColor();
-	//theDynamicLight->setDonut(donut);
-	// (gth) CNC3 enable far attenuation.  C&C3 defaults to disabled.  Must enable to match Generals. MW 8-06-03
-	theDynamicLight->Set_Flag(LightClass::FAR_ATTENUATION,true);
-}
+// ?createLightPulse@W3DDisplay@@UAEXPBUCoord3D@@PBURGBColor@@MMII@Z: retail body 0x006E9540 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayCreate.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayToggleLetterBox.cpp
-// ?toggleLetterBox@W3DDisplay@@UAEXXZ present-unmatched
-void W3DDisplay::toggleLetterBox(void)
-{
-	m_letterBoxEnabled = !m_letterBoxEnabled;
-	m_letterBoxFadeStartTime = timeGetTime();
-
-	//WST  9/18/2002 This is not a script api to prevent cheat. JSC Integrated 5/20/03
-	if( TheTacticalView )
-	{
-		TheTacticalView->setZoomLimited( !m_letterBoxEnabled );
-	}  
-}
+// ?toggleLetterBox@W3DDisplay@@UAEXXZ: retail body 0x006E9680 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayLetterBox.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayEnableLetterBox.cpp
-// ?enableLetterBox@W3DDisplay@@UAEX_N@Z present-unmatched
-void W3DDisplay::enableLetterBox(Bool enable)
-{
-	if (enable)
-	{
-		if (!m_letterBoxEnabled)
-		{	//letterbox mode not previously enabled
-			m_letterBoxEnabled = TRUE;
-			m_letterBoxFadeStartTime = timeGetTime();
-
-			//WST  9/18/2002 - This is not a script api to prevent cheat.  JSC Integrated 5/20/03
-			if( TheTacticalView )
-			{
-				TheTacticalView->setZoomLimited( 0 );
-			}  
-		}
-	}
-	else
-	{
-		if (m_letterBoxEnabled)
-		{	//letterbox mode no previously disabled
-			m_letterBoxEnabled = FALSE;
-			m_letterBoxFadeStartTime = timeGetTime();
-
-			//WST  9/18/2002. JSC Integrated 5/20/03
-			if( TheTacticalView )
-			{
-				TheTacticalView->setZoomLimited( 1 );
-			}
-		}
-	}
-}
+// ?enableLetterBox@W3DDisplay@@UAEX_N@Z: retail body 0x006E96D0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayLetterBox.cpp; the Zero Hour body here was a second strong definition.
 
 // W3DDisplay::setTimeOfDay ===================================================
 /** */
 //=============================================================================
-// ?setTimeOfDay@W3DDisplay@@UAEXW4TimeOfDay@@@Z present-unmatched
-void W3DDisplay::setTimeOfDay( TimeOfDay tod )
-{
-	const GlobalData::TerrainLighting *ol=&TheGlobalData->m_terrainObjectsLighting[tod][0];
-
-	if( m_3DScene )
-	{
-		m_3DScene->Set_Ambient_Light( Vector3(ol->ambient.red, ol->ambient.green, ol->ambient.blue) );
-	}
-
-	for (Int i=0; i<LightEnvironmentClass::MAX_LIGHTS; i++)
-	{
-		if( m_myLight[i] )
-		{
-			ol=&TheGlobalData->m_terrainObjectsLighting[tod][i];
-
-			m_myLight[i]->Set_Ambient( Vector3( 0.0f, 0.0f, 0.0f ) );
-			m_myLight[i]->Set_Diffuse( Vector3(ol->diffuse.red, ol->diffuse.green, ol->diffuse.blue ) );
-			m_myLight[i]->Set_Specular( Vector3(0,0,0) );
-			Matrix3D mtx;
-			mtx.Set(Vector3(1,0,0), Vector3(0,1,0), Vector3(ol->lightPos.x, ol->lightPos.y, ol->lightPos.z), Vector3(0,0,0));
-			m_myLight[i]->Set_Transform(mtx);
-		}
-	}
-	if(TheTerrainRenderObject) {
-		TheTerrainRenderObject->setTimeOfDay(tod);
-		TheTacticalView->forceRedraw();
-	}
-}
+// ?setTimeOfDay@W3DDisplay@@UAEXW4TimeOfDay@@@Z: retail body 0x006EBC30 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplaySetTimeOfDayLights.cpp; the Zero Hour body here was a second strong definition.
 
 // W3DDisplay::drawLine =======================================================
 /** draw a line on the display in pixel coordinates with the specified color */
@@ -2350,38 +2217,11 @@ void W3DDisplay::setClipRegion( IRegion2D *region )
 */
 //=============================================================================
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplaySetBorderShroudLevel.cpp
-// ?setBorderShroudLevel@W3DDisplay@@UAEXE@Z present-unmatched
-void W3DDisplay::setBorderShroudLevel(UnsignedByte level)
-{
-	if (TheTerrainRenderObject && TheTerrainRenderObject->getShroud())
-	{
-		TheTerrainRenderObject->getShroud()->setBorderShroudLevel((W3DShroudLevel)level);
-	}
-}
+// ?setBorderShroudLevel@W3DDisplay@@UAEXE@Z: retail body 0x006EA5D0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplaySetBorderShroudLevel.cpp; the Zero Hour body here was a second strong definition.
 
 //=============================================================================
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplaySetBorderShroudLevel.cpp
-// ?setShroudLevel@W3DDisplay@@UAEXHHW4CellShroudStatus@@@Z present-unmatched
-void W3DDisplay::setShroudLevel( Int x, Int y, CellShroudStatus setting )
-{
-	if (TheTerrainRenderObject && TheTerrainRenderObject->getShroud())
-	{
-		#ifdef INTENSE_DEBUG
-		TheTerrainRenderObject->getShroud()->setShroudFilter(false);
-		#endif
-		if( setting == CELLSHROUD_SHROUDED )
-			TheTerrainRenderObject->getShroud()->setShroudLevel(x, y, (W3DShroudLevel)TheGlobalData->m_shroudAlpha );
-		else if( setting == CELLSHROUD_FOGGED )
-			TheTerrainRenderObject->getShroud()->setShroudLevel(x, y, (W3DShroudLevel)TheGlobalData->m_fogAlpha );///< @todo placeholder to get feedback on logic work while graphic side being decided
-		else
-			TheTerrainRenderObject->getShroud()->setShroudLevel(x, y, (W3DShroudLevel)TheGlobalData->m_clearAlpha );
-		//Logic is saying shroud.  We can add alpha levels here in client if needed.  
-		// W3DShroud is a 0-255 alpha byte.  Logic shroud is a double reference count.
-
-		TheTerrainRenderObject->notifyShroudChanged();
-	
-	}
-}
+// ?setShroudLevel@W3DDisplay@@UAEXHHW4CellShroudStatus@@@Z: retail body 0x006EA600 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplaySetBorderShroudLevel.cpp; the Zero Hour body here was a second strong definition.
 
 //=============================================================================
 ///Utility function to dump data into a .BMP file
