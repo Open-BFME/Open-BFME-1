@@ -5,6 +5,11 @@
 #include "ascii_string.h"
 #include "unicode_string.h"
 
+// Macro-rename the TU-local helper so this TU emits neither the colliding
+// ??1BFMERetailAsciiString@@QAE@XZ duplicate nor the losing
+// ??0BFMERetailAsciiString@@QAE@PBD@Z COMDAT.
+#define BFMERetailAsciiString BfmeRetString
+
 class BFMERetailAsciiString : public AsciiString
 {
 public:
