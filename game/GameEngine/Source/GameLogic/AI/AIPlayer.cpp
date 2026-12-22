@@ -210,75 +210,7 @@ void bfmeKeepAIPlayerVftable(Player *p)
 /** Invoked when a structure I am building is finished building. */
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIPlayerOnStructureProducedThunk.cpp
-// ?onStructureProduced@AIPlayer@@UAEXPAVObject@@0@Z present-unmatched
-void AIPlayer::onStructureProduced( Object *factory, Object *bldg )
-{
-	m_teamDelay = 0; // Cause the update queues & selection to happen immediately.
-	m_buildDelay = 0; // Cause 
-	/* Find the info building this. */
-	BuildListInfo *info;
-	for( info = m_player->getBuildList(); info; info = bfmeBuildListNext(info) )
-	{
-		if (info->getObjectID() != bldg->getID()) continue;
-		Dict d;
-		d.setAsciiString(TheKey_objectName, info->getBuildingName());
-		d.setAsciiString(TheKey_objectScriptAttachment, info->getScript());
-		d.setInt(TheKey_objectInitialHealth, info->getHealth());
-		d.setBool(TheKey_objectUnsellable, info->getUnsellable());
-		
-		info->setUnderConstruction(false);
-		bldg->updateObjValuesFromMapProperties(&d);
-		// clear the under construction status
-		bldg->clearStatus( MAKE_OBJECT_STATUS_MASK2( OBJECT_STATUS_UNDER_CONSTRUCTION, OBJECT_STATUS_RECONSTRUCTING ) );
-
-		// UnderConstruction just cleared, so update our upgrades
-		bldg->updateUpgradeModules();
-
-		TheScriptEngine->addObjectToCache(bldg);
-		TheScriptEngine->runObjectScript(info->getScript(), bldg);
-		if (TheGlobalData->m_debugAI) {
-			AsciiString bldgName = bldg->getTemplate()->getName();
-			bldgName.concat(" - Building completed.");
-			TheScriptEngine->AppendDebugMessage(bldgName, false);
-		}
-		checkForSupplyCenter(info, bldg);
-		return;
-	}
-
-	// Look in build list & see if this is spawned from a hole.
-	for( info = m_player->getBuildList(); info; info = bfmeBuildListNext(info) )
-	{
-		const ThingTemplate *bldgPlan = TheThingFactory->findTemplate( bfmeTemplateName(info) );
-		if (!bldgPlan) {																											 
-			continue;
-		}		
-		if (!bldgPlan->isEquivalentTo(bldg->getTemplate())) {
-			continue; // not the same kind of building we're looking for.
-		}
-		// check for hole.
-		if (info->getObjectID() != INVALID_ID) {
-			// used to have a building.
-			Object *obj = TheGameLogic->findObjectByID( info->getObjectID() );
-			if (obj!=NULL) {
-				if (obj->isKindOf(KINDOF_REBUILD_HOLE)) {
-					RebuildHoleBehaviorInterface *rhbi = RebuildHoleBehavior::getRebuildHoleBehaviorInterfaceFromObject( obj );
-					if( rhbi ) {
-						ObjectID spawnedID = rhbi->getReconstructedBuildingID();
-						if (bldg->getID() == spawnedID) {
-							DEBUG_LOG(("AI got rebuilt %s\n", bldgPlan->getName().str()));
-							info->setObjectID(bldg->getID());
-							return;
-						}
-					}
-				}
-			} 
-		}
-	}
-
-	if (TheGameLogic->getFrame()>0) {
-		DEBUG_LOG(("***AI PLAYER-Structure not found in production queue.\n"));
-	}
-}
+// ?onStructureProduced@AIPlayer@@UAEXPAVObject@@0@Z: retail body 0x00162D30 lives in game/GameEngine/Source/GameLogic/AI/AIPlayerOnStructureProduced.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** See if the building is a supply center, and see how many supply trucks we want. */
@@ -956,75 +888,13 @@ void AIPlayer::processBaseBuilding( void )
 //-------------------------------------------------------------------------------------------------
 /** A team is about to be destroyed */
 //-------------------------------------------------------------------------------------------------
-// ?aiPreTeamDestroy@AIPlayer@@QAEXPBVTeam@@@Z present-unmatched
-void AIPlayer::aiPreTeamDestroy( const Team *deletedTeam )
-{
-	{
-		for (DLINK_ITERATOR<TeamInQueue> iter = iterate_TeamBuildQueue(); !iter.done(); iter.advance())
-		{
-			TeamInQueue *team = iter.cur();
-			if (team->m_team == deletedTeam) {
-				// The members of the team all got killed before we could finish building the team.
-				removeFrom_TeamBuildQueue(team);
-				team->deleteInstance();
-				iter = iterate_TeamBuildQueue();
-			}
-		}
-	}
-	{
-		for ( DLINK_ITERATOR<TeamInQueue> iter = iterate_TeamReadyQueue(); !iter.done(); iter.advance())
-		{
-			TeamInQueue *team = iter.cur();
-			if (team->m_team == deletedTeam) {
-				// The members of the team all got killed before we could activate the team.
-				removeFrom_TeamReadyQueue(team);
-				team->deleteInstance();
-				iter = iterate_TeamReadyQueue();
-			}
-		}
-	}
-}
+// ?aiPreTeamDestroy@AIPlayer@@QAEXPBVTeam@@@Z: retail body 0x00161430 lives in game/GameEngine/Source/GameLogic/AI/AIPlayer_aiPreTeamDestroyThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Guard supply center */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIPlayer_guardSupplyCenter_Thunk.cpp
-// ?guardSupplyCenter@AIPlayer@@QAEXPAVTeam@@H@Z present-unmatched
-void AIPlayer::guardSupplyCenter( Team *team, Int minSupplies )
-{
-	m_supplySourceAttackCheckFrame = 0; // force check.
-	Object *warehouse = NULL;
-	if (isSupplySourceAttacked()) {
-		warehouse = TheGameLogic->findObjectByID(m_attackedSupplyCenter);
-	}
-	if (warehouse==NULL) {
-		warehouse = findSupplyCenter(minSupplies);
-	}
-	if (warehouse) {
-
-		AIGroup* theGroup = TheAI->createGroup();
-		if (!theGroup) {
-			return;
-		}
-		team->getTeamAsAIGroup(theGroup);
-		Coord3D location = *warehouse->getPosition();
-		// It's probably a defensive move - position towards the enemy.
-		Region2D bounds;
-		Int enemyNdx = TheScriptEngine->getSkirmishEnemyPlayer()->getPlayerIndex();
-		getPlayerStructureBounds(&bounds, enemyNdx);
-		Coord3D offset;
-		offset.zero();
-		offset.x = location.x - (bounds.lo.x+bounds.hi.x)*0.5f;
-		offset.y = location.y - (bounds.lo.y+bounds.hi.y)*0.5f;
-		offset.normalize();
-		Real radius = warehouse->getGeometryInfo().getBoundingCircleRadius()*0.8f;
-
-		location.x -= offset.x*radius;
-		location.y -= offset.y*radius;
-		theGroup->groupGuardPosition( &location, GUARDMODE_NORMAL, CMD_FROM_SCRIPT );
-
-	}
-}
+// ?guardSupplyCenter@AIPlayer@@QAEXPAVTeam@@H@Z: retail body 0x001668C0 lives in game/GameEngine/Source/GameLogic/AI/AIPlayerSupply.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Is a supply source attacked? */
@@ -2087,81 +1957,7 @@ void AIPlayer::buildSpecificBuildingNearestTeam( const AsciiString &thingName, c
 // ------------------------------------------------------------------------------------------------
 /** Find a supply center we haven't built a supply depot near yet. */
 // ------------------------------------------------------------------------------------------------
-// ?findSupplyCenter@AIPlayer@@ present-unmatched
-Object *AIPlayer::findSupplyCenter(Int minimumCash)
-{
-	Object *bestSupplyWarehouse = NULL;
-	Real bestDistSqr = 0;
-	Object *obj;
-	Coord3D enemyCenter;
-	enemyCenter.zero();
-	Region2D bounds;
-	Player *enemy = getAiEnemy();
-	if (enemy) {
-		getPlayerStructureBounds(&bounds, enemy->getPlayerIndex());
-		enemyCenter.set( (bounds.lo.x+bounds.hi.x)*0.5f, (bounds.lo.y+bounds.hi.y)*0.5f, 0);
-	}
-
-	do {
-		for( obj = TheGameLogic->getFirstObject(); obj; obj = obj->getNextObject() )
-		{
-			if (!obj->isKindOf(KINDOF_STRUCTURE)) continue;
-			if (!obj->isKindOf(KINDOF_SUPPLY_SOURCE)) continue;
-			static const NameKeyType key_warehouseUpdate = NAMEKEY("SupplyWarehouseDockUpdate");
-			SupplyWarehouseDockUpdate *warehouseModule = (SupplyWarehouseDockUpdate*)obj->findUpdateModule( key_warehouseUpdate );
-			if( warehouseModule )	{	 
-				Int availableCash = warehouseModule->getBoxesStored()*TheGlobalData->m_baseValuePerSupplyBox;
-				if (availableCash<minimumCash) continue;
-				if( m_player->getRelationship(obj->getTeam()) == ENEMIES ) {
-					continue;
-				}
-
-				// Make sure we don't have a supply center near it.
-				Coord3D center = *obj->getPosition();
-				Real radius = SUPPLY_CENTER_CLOSE_DIST + obj->getGeometryInfo().getBoundingCircleRadius();
-
-				PartitionFilterAcceptByKindOf f1(MAKE_KINDOF_MASK(KINDOF_CASH_GENERATOR), KINDOFMASK_NONE);
-				PartitionFilterPlayer f2(m_player, true);	// Only find your own units.
-				PartitionFilterOnMap filterMapStatus;
-
-
-				PartitionFilter *filters[] = { &f1, &f2, &filterMapStatus, 0 };
-
-				Object *supplyCenter = ThePartitionManager->getClosestObject(&center, radius, FROM_BOUNDINGSPHERE_2D, filters);
-				if (supplyCenter) {
-					// We already have a supply center.
-					continue;
-				}
-
-				Real dx, dy;
-				dx = obj->getPosition()->x - m_baseCenter.x;
-				dy = obj->getPosition()->y - m_baseCenter.y;
-				Real distSqr = dx*dx + dy*dy;
-				if (enemy) {
-					// make sure this isn't closer to our enemy than us.
-					dx = obj->getPosition()->x - enemyCenter.x;
-					dy = obj->getPosition()->y - enemyCenter.y;
-					if (distSqr*0.4>(dx*dx+dy*dy)*0.6f) {
-						// closer than 60/40 to enemy than to us, probably not a good candidate for expansion.
-						continue;
-					}
-				}
-
-				if (bestSupplyWarehouse==NULL) {
-					bestSupplyWarehouse = obj;
-					bestDistSqr = distSqr;
-				} else if (bestDistSqr>distSqr) {
-					bestSupplyWarehouse = obj;
-					bestDistSqr = distSqr;
-				}
-			}
-		}
-		if (bestSupplyWarehouse) break;
-		minimumCash /= 2;
- 	} while (minimumCash > 100);
-
-	return bestSupplyWarehouse;
-}
+// ?findSupplyCenter@AIPlayer@@IAEPAVObject@@H@Z: retail body 0x00164C10 lives in game/GameEngine/Source/GameLogic/AI/AIPlayerFindSupplyCenter.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /**  Build a base defense. */
@@ -2834,21 +2630,7 @@ void AIPlayer::computeCenterAndRadiusOfBase(Coord3D *center, Real *radius)
  * Checks to see if we're building a dozer.
  */
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIPlayer_dozerInQueue.cpp
-// ?dozerInQueue@AIPlayer@@IAE_NXZ present-unmatched
-Bool AIPlayer::dozerInQueue( void )
-{
-	{	// needed to scope iter.  silly ms c++.
-		for ( DLINK_ITERATOR<TeamInQueue> iter = iterate_TeamBuildQueue(); !iter.done(); iter.advance())
-		{
-			TeamInQueue *team = iter.cur();
-			if (team && team->includesADozer() )
-			{
-				return true; // dozer is building already.
-			}
-		}
-	}
-	return false;
-}
+// ?dozerInQueue@AIPlayer@@IAE_NXZ: retail body 0x00165780 lives in game/GameEngine/Source/GameLogic/AI/AIPlayerDozer.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 /**
