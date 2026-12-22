@@ -15,19 +15,12 @@ class Rva0037BF60Owner
 {
 public:
 	Rva0037BF60Owner(int object, int entry);
-};
-
-class Emotion
-{
-public:
-	__declspec(noinline) Emotion(Object *object, EmotionTrackerUpdateEntry *entry);
 
 private:
 	unsigned char m_unknown00[0x34];
 };
 
-// The pinned constructor name binds the matched body directly.
-#pragma comment(linker, "/alternatename:??0Emotion@@QAE@PAVObject@@PAVEmotionTrackerUpdateEntry@@@Z=??0Rva0037BF60Owner@@QAE@HH@Z")
+class Emotion;
 
 class EmotionSystem
 {
@@ -41,5 +34,5 @@ Emotion *EmotionSystem::createEmotion(EmotionTrackerUpdateEntry *entry, Object *
 	if (entry == 0 || object == 0)
 		return 0;
 
-	return new Emotion(object, entry);
+	return reinterpret_cast<Emotion *>(new Rva0037BF60Owner(reinterpret_cast<int>(object), reinterpret_cast<int>(entry)));
 }
