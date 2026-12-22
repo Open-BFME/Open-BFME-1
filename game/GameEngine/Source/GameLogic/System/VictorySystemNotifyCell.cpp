@@ -19,23 +19,32 @@ public:
 
 extern PlayerList *ThePlayerList;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	bool allow(Object *);
+	Int getPlayerMask();
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
 class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
 {
 public:
-	Rva0016A9F0FunctorValueWrapper(Player *player) : m_08(player) {}
-	virtual ~Rva0016A9F0FunctorValueWrapper() {}
-	virtual bool allow(Object *);
-	virtual Int getPlayerMask();
+	Rva0016A9F0FunctorValueWrapper(Player *player)
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@")))), m_08(player) {}
+	~Rva0016A9F0FunctorValueWrapper() {}
+	bool allow(Object *);
+	Int getPlayerMask();
 
 	Player *m_08;
 };

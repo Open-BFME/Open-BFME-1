@@ -12,13 +12,19 @@
 class Object;
 typedef BitFlags<192> Rva0028D0C0KindOfMask;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	Bool allow(Object *);
+	Int getPlayerMask();
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -27,8 +33,8 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const Rva0028D0C0KindOfMask &,
 		const Rva0028D0C0KindOfMask &);
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
+	~PartitionFilterAcceptByKindOf() {}
+	Bool allow(Object *);
 	Rva0028D0C0KindOfMask m_mustBeSet;
 	Rva0028D0C0KindOfMask m_mustBeClear;
 };

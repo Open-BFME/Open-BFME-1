@@ -17,19 +17,22 @@ public:
 };
 extern const BitFlags<192> KINDOFMASK_NONE;
 class Object;
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+
 class PartitionFilter {
 public:
- virtual ~PartitionFilter() {}
- virtual bool allow(Object *)=0;
- virtual int getPlayerMask();
+ inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
+ bool allow(Object *);
+ int getPlayerMask();
+ void *m_vptr;
  PartitionFilter *m_next;
 };
 class PartitionFilterAcceptByKindOf:public PartitionFilter {
  BitFlags<192> a,b;
 public:
  PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&);
- virtual ~PartitionFilterAcceptByKindOf() {}
- virtual bool allow(Object*);
+ ~PartitionFilterAcceptByKindOf() {}
+ bool allow(Object*);
 };
 extern void j_0002c471();
 struct Entry001ACCC0 {Object *object; unsigned unknown04;};

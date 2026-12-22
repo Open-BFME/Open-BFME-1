@@ -61,13 +61,19 @@ template <size_t NUMBITS> class BitFlags
 
 extern const BitFlags<192> KINDOFMASK_NONE;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *object) = 0;
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	Bool allow(Object *object);
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -86,8 +92,8 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const BitFlags<192> &mustBeSet,
 		const BitFlags<192> &mustBeClear);
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *object);
+	~PartitionFilterAcceptByKindOf() {}
+	Bool allow(Object *object);
 
 	Rva002C3FE0MaskBlock m_mustBeSet;
 	Rva002C3FE0MaskBlock m_mustBeClear;

@@ -61,14 +61,20 @@ private:
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	inline ~PartitionFilter()
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@")));
+	}
+	bool allow(Object *);
+	Int getPlayerMask();
 	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -87,7 +93,7 @@ public:
 		*(volatile void **)this = (void *)__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@");
 		m_player = player;
 	}
-	virtual bool allow(Object *);
+	bool allow(Object *);
 private:
 	const Player *m_player;
 };
@@ -96,7 +102,7 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 {
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &, const KindOfMaskType &);
-	virtual bool allow(Object *);
+	bool allow(Object *);
 private:
 	KindOfMaskType m_set;
 	KindOfMaskType m_clear;
