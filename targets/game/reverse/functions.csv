@@ -38148,7 +38148,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c4a819@@YAXXZ,,0x00C4A819,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104a819
 ?d_00c4b9b8@@YAXXZ,,0x00C4B9B8,17,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104b9b8
 ?d_00c4d2b0@@YAXXZ,,0x00C4D2B0,11,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104d2b0
-?d_00c4dfe8@@YAXXZ,,0x00C4DFE8,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104dfe8
 ?d_00c4e8a0@@YAXXZ,,0x00C4E8A0,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8a0
 ?d_00c4e8c2@@YAXXZ,,0x00C4E8C2,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8c2
 ?d_00c4e8e4@@YAXXZ,,0x00C4E8E4,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8e4
@@ -173469,3 +173468,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?Rva00C3E998Cleanup@@YAXXZ,,0x00C3E998,39,game/GameEngine/Source/Common/System/SaveGame/GameStateDtorThunk.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L5354;parent=??1GameState@@UAE@XZ;identical 39-byte cleanup bytes as 0x00BFDC78;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
 ?Rva00C1CE50Cleanup@@YAXXZ,,0x00C1CE50,22,game/GameEngine/Source/GameLogic/Object/Behavior/FlightDeckBehaviorRunwayInfoDestructor.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L879;parent=??1RunwayInfo@FlightDeckBehavior@@QAE@XZ;identical 22-byte cleanup bytes as 0x00C13700;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
 ?Rva00C07A18Cleanup@@YAXXZ,,0x00C07A18,39,game/GameEngine/Source/GameLogic/Map/SidesListDestructorThunk.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L5734;parent=??1SidesList@@UAE@XZ;identical 39-byte cleanup bytes as 0x00BF3B38;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
+?Rva00C4DFE8Cleanup@@YAXXZ,,0x00C4DFE8,25,game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMapRva0074C4F0.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L488;parent=?rva0074C4F0@WorldHeightMap@@QAE?AVShroudTexture@@HHHHH@Z;retail state 0 cleanup of ShroudTexture return;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
