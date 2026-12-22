@@ -122,31 +122,7 @@ void LANAPI::init( void )
 #endif
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANAPI_RequestAccept_Thunk.cpp
-// ?sendMessage@LANAPI@@IAEXPAULANMessage@@I@Z present-unmatched
-void LANAPI::sendMessage(LANMessage *msg, UnsignedInt ip /* = 0 */)
-{
-	if (ip != 0)
-	{
-		m_transport->queueSend(ip, lobbyPort, (unsigned char *)msg, sizeof(LANMessage) /*, 0, 0 */);
-	}
-	else if ((m_currentGame != NULL) && (m_currentGame->getIsDirectConnect()))
-	{
-		Int localSlot = m_currentGame->getLocalSlotNum();
-		for (Int i = 0; i < MAX_SLOTS; ++i)
-		{
-			if (i != localSlot) {
-				GameSlot *slot = m_currentGame->getSlot(i);
-				if ((slot != NULL) && (slot->isHuman())) {
-					m_transport->queueSend(slot->getIP(), lobbyPort, (unsigned char *)msg, sizeof(LANMessage) /*, 0, 0 */);
-				}
-			}
-		}
-	}
-	else
-	{
-		m_transport->queueSend(m_broadcastAddr, lobbyPort, (unsigned char *)msg, sizeof(LANMessage) /*, 0, 0 */);
-	}
-}
+// ?sendMessage@LANAPI@@IAEXPAULANMessage@@I@Z: retail body 0x00684CF0 lives in game/GameEngine/Source/GameNetwork/LANAPISendPath.cpp; the Zero Hour body here was a second strong definition.
 
 
 AsciiString GetMessageTypeString(UnsignedInt type)
@@ -748,45 +724,10 @@ void LANAPI::RequestGameLeave( void )
 #endif
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANAPI_RequestGameAnnounce.cpp
-// ?RequestGameAnnounce@LANAPI@@UAEXXZ present-unmatched
-void LANAPI::RequestGameAnnounce( void )
-{
-	// In game - are we a game host?
-	if (m_currentGame && !(m_currentGame->getIsDirectConnect()))
-	{
-		if (m_currentGame->getIP(0) == m_localIP || (m_currentGame->isGameInProgress() && TheNetwork && TheNetwork->isPacketRouter())) // if we're in game we should reply if we're the packet router
-		{
-			LANMessage reply;
-			fillInLANMessage( &reply );
-			reply.LANMessageType = LANMessage::MSG_GAME_ANNOUNCE;
-
-			AsciiString gameOpts = GameInfoToAsciiString(m_currentGame);
-			strncpy(reply.GameInfo.options,gameOpts.str(),m_lanMaxOptionsLength);
-			wcsncpy(reply.GameInfo.gameName, m_currentGame->getName().str(), g_lanGameNameLength);
-			reply.GameInfo.gameName[g_lanGameNameLength] = 0;
-			reply.GameInfo.inProgress = m_currentGame->isGameInProgress();
-			reply.GameInfo.isDirectConnect = m_currentGame->getIsDirectConnect();
-
-			sendMessage(&reply);
-		}
-	}
-}
+// ?RequestGameAnnounce@LANAPI@@UAEXXZ: retail body 0x00685FC0 lives in game/GameEngine/Source/GameNetwork/LANAPISendPath.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANAPI_RequestAccept_Thunk.cpp
-// ?RequestAccept@LANAPI@@UAEXXZ present-unmatched
-void LANAPI::RequestAccept( void )
-{
-	if (m_inLobby || !m_currentGame)
-		return;
-
-	LANMessage msg;
-	fillInLANMessage( &msg );
-	msg.LANMessageType = LANMessage::MSG_SET_ACCEPT;
-	msg.Accept.isAccepted = true;
-	wcsncpy(msg.Accept.gameName, m_currentGame->getName().str(), g_lanGameNameLength);
-	msg.Accept.gameName[g_lanGameNameLength] = 0;
-	sendMessage(&msg);
-}
+// ?RequestAccept@LANAPI@@UAEXXZ: retail body 0x00686110 lives in game/GameEngine/Source/GameNetwork/LANAPISendPath.cpp; the Zero Hour body here was a second strong definition.
 
 // ?RequestHasMap@LANAPI@@UAEXXZ present-unmatched
 #if 0 // non-retail Zero Hour copy; retail 0x006861C0 is LANAPIRequestHasMap.cpp
@@ -852,20 +793,7 @@ void LANAPI::RequestChat( UnicodeString message, ChatType format )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANAPI_RequestGameStart.cpp
-// ?RequestGameStart@LANAPI@@UAEXXZ present-unmatched
-void LANAPI::RequestGameStart( void )
-{
-	if (m_inLobby || !m_currentGame || m_currentGame->getIP(0) != m_localIP)
-		return;
-
-	LANMessage msg;
-	msg.LANMessageType = LANMessage::MSG_GAME_START;
-	fillInLANMessage( &msg );
-	sendMessage(&msg);
-	m_transport->update(); // force a send
-
-	OnGameStart();
-}
+// ?RequestGameStart@LANAPI@@UAEXXZ: retail body 0x00684E70 lives in game/GameEngine/Source/GameNetwork/LANAPISendPath.cpp; the Zero Hour body here was a second strong definition.
 
 void LANAPI::ResetGameStartTimer( void )
 {
@@ -874,25 +802,7 @@ void LANAPI::ResetGameStartTimer( void )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANAPI_RequestGameStart.cpp
-// ?RequestGameStartTimer@LANAPI@@UAEXH@Z present-unmatched
-void LANAPI::RequestGameStartTimer( Int seconds )
-{
-	if (m_inLobby || !m_currentGame || m_currentGame->getIP(0) != m_localIP)
-		return;
-
-	UnsignedInt now = timeGetTime();
-	m_gameStartTime = now + 1000;
-	m_gameStartSeconds = (seconds) ? seconds - 1 : 0;
-
-	LANMessage msg;
-	msg.LANMessageType = LANMessage::MSG_GAME_START_TIMER;
-	msg.StartTimer.seconds = seconds;
-	fillInLANMessage( &msg );
-	sendMessage(&msg);
-	m_transport->update(); // force a send
-
-	OnGameStartTimer(seconds);
-}
+// ?RequestGameStartTimer@LANAPI@@UAEXH@Z: retail body 0x00684F30 lives in game/GameEngine/Source/GameNetwork/LANAPISendPath.cpp; the Zero Hour body here was a second strong definition.
 
 
 // BFME identifies a LAN participant by an ADDRESS PAIR -- the ip and port that
