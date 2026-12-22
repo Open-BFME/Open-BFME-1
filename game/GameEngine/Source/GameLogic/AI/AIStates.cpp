@@ -907,19 +907,7 @@ StateReturnType AIStateMachine::setTemporaryState( StateID newStateID, Int frame
  * Add a point to a simple path
  */
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIStateMachineAddToGoalPath.cpp
-// ?addToGoalPath@AIStateMachine@@QAEXPBUCoord3D@@@Z present-unmatched
-void AIStateMachine::addToGoalPath( const Coord3D *pathPoint)
-{	
-	if (m_goalPath.size()==0) {
-		m_goalPath.push_back(*pathPoint);
-	}	else {
-		Coord3D *finalPoint = &m_goalPath[ m_goalPath.size() - 1 ];
-		if( !finalPoint->equals( *pathPoint ) )
-		{
-			m_goalPath.push_back(*pathPoint);
-		}
-	}
-}
+// ?addToGoalPath@AIStateMachine@@QAEXPBUCoord3D@@@Z: retail body 0x00187FA0 lives in game/GameEngine/Source/GameLogic/AI/AIStateMachineAddToGoalPath.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 /**
@@ -1579,86 +1567,7 @@ void AIIdleState::doInitIdleState()
 /**
  * Just sit there.
  */
-// ?update@AIIdleState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AIIdleState::update()
-{
-	USE_PERF_TIMER(AIIdleState)
-
-	doInitIdleState();
-
-	UnsignedInt timeToSleep = IDLE_COUNTDOWN_DELAY + m_initialSleepOffset;
-	UnsignedInt oldSleepOffset = m_initialSleepOffset;
-	m_initialSleepOffset = 0;
-
-	// This state is used internally some places, so we don't necessarily want to be looking for targets
-	// Places that use AI_IDLE internally should set this to false in the constructor. jkmcd
-	if ( m_shouldLookForTargets && !getMachine()->isLocked() )
-	{
-		// if we are here, it's time to check again
-		Object *obj = getMachineOwner();
-		AIUpdateInterface *ai = obj->getAI();
-
-		// do repulsor logic
-		if (obj->isKindOf(KINDOF_CAN_BE_REPULSED) && ai->isIdle()) 
-		{
-			Object* enemy = TheAI->findClosestRepulsor(obj, obj->getVisionRange());
-			if (enemy) 
-			{
-				getMachine()->setState(AI_MOVE_AWAY_FROM_REPULSORS);
-				// since we just changed the state, it doesn't really matter what we return here.
-				return STATE_CONTINUE;
-			}
-		}
-
-		// Check to see if we have created a crate we need to pick up.
-		Object* crate = ai->checkForCrateToPickup();
-		if (crate)
-		{
-			ai->aiMoveToObject(crate, CMD_FROM_AI);
-			// since we just changed the state, it doesn't really matter what we return here.
-			return STATE_CONTINUE;
-		}
-
-		
-		if (! obj->isDisabledByType( DISABLED_PARALYZED ) &&
-				! obj->isDisabledByType( DISABLED_UNMANNED ) &&
-				! obj->isDisabledByType( DISABLED_EMP ) &&
-				! obj->isDisabledByType( DISABLED_SUBDUED ) &&
-				! obj->isDisabledByType( DISABLED_HACKED ) )
-		{
-			// mood targeting
-			UnsignedInt moodAdjust = ai->getMoodMatrixActionAdjustment(MM_Action_Idle);
-			if ((moodAdjust & MAA_Affect_Range_IgnoreAll) == 0)
-			{
-				// If we're supposed to attack based on mood, etc, then we will do so.
-				Object* enemy = ai->getNextMoodTarget( true, true );
-				if (enemy) 
-				{
-	 				ai->aiAttackObject(enemy, NO_MAX_SHOTS_LIMIT, CMD_FROM_AI);
-					// weird but true. return state_continue, because if we're here, we're actually an attack state
-					// since we just changed the state, it doesn't really matter what we return here.
-					return STATE_CONTINUE;
-				}
-			}
-		}
-
-		UnsignedInt now = TheGameLogic->getFrame();
-		UnsignedInt nextMoodCheckTime = ai->getNextMoodCheckTime();
-		if (nextMoodCheckTime > now)
-		{
-			// if we need to look for targets, might need to sleep less.
-			UnsignedInt moodSleep = nextMoodCheckTime - now;
-			if (moodSleep < timeToSleep)
-			{
-				timeToSleep = moodSleep;
-				// if we do this, save the random sleep offset for next time.
-				m_initialSleepOffset = oldSleepOffset;
-			}
-		}
-	}  // end if, should look for targets
-	
-	return STATE_SLEEP(timeToSleep);
-}
+// ?update@AIIdleState@@UAE?AW4StateReturnType@@XZ: retail body 0x00188090 lives in game/GameEngine/Source/GameLogic/AI/AIIdleState_update.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------
 /**
@@ -2494,46 +2403,7 @@ StateReturnType AIAttackApproachTargetState::onEnter()
 // AIAttackApproachTargetState_updateInternal.cpp.
 
 //----------------------------------------------------------------------------------------------------------
-// ?update@AIAttackApproachTargetState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AIAttackApproachTargetState::update()
-{
-	// contained by AIAttackState, so no separate timer
-
-	StateReturnType code = updateInternal();
-	Object* source = getMachineOwner();
-	AIUpdateInterface *ai = source->getAI();
-
-	if (m_follow && m_isAttackingObject)
-	{
-		// Basically, if the object is alive, we continue, in case the target moves.
-		Object* victim = getMachineGoalObject();
-		if (source && victim && source->isMobile() && !victim->getTemplate()->isKindOf(KINDOF_IMMOBILE)) 
-		{
-			if (code != STATE_CONTINUE) 
-			{
-				m_isInitialApproach = false;
-			}
-			// Object is still alive (and so are we)
-			// It could move (and so can we), so just continue & keep checking.
-			code = STATE_CONTINUE;
-		}
-	}
-
-	if (m_isInitialApproach) 
-	{
-		WhichTurretType tur = ai->getWhichTurretForCurWeapon();
-		if (tur != TURRET_INVALID) 
-		{
-			Object *temporaryTarget = ai->getNextMoodTarget( true, false );
-			if (temporaryTarget) 
-			{
-				ai->setTurretTargetObject(tur, temporaryTarget, m_isForceAttacking);
-			}
-		}
-	}
-
-	return code;
-}
+// ?update@AIAttackApproachTargetState@@UAE?AW4StateReturnType@@XZ: retail body 0x00182EA0 lives in game/GameEngine/Source/GameLogic/AI/AIAttackApproachTargetState_update_Bfme.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIAttackApproachTargetState_onExit_Clean.cpp
@@ -2694,86 +2564,7 @@ void AIAttackPursueTargetState::loadPostProcess( void )
 }  // end loadPostProcess
 
 //----------------------------------------------------------------------------------------------------------
-// ?onEnter@AIAttackPursueTargetState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AIAttackPursueTargetState::onEnter()
-{
-	// contained by AIAttackState, so no separate timer
-	// If we return STATE_SUCCESS or STATE_FAILURE, we proceed to AIAttackApproachTargetState.
-	Object* source = getMachineOwner();
-	AIUpdateInterface* ai = source->getAI();	 
-
-	if (source->isKindOf(KINDOF_PROJECTILE))
-	{
-		//CRCDEBUG_LOG(("AIAttackPursueTargetState::onEnter() - is a projectile for object %d (%s)\n", getMachineOwner()->getID(), getMachineOwner()->getTemplate()->getName().str()));
-		return STATE_SUCCESS;	 // Projectiles go directly to AIAttackApproachTargetState.
-	}
-
-	if (getMachine()->isGoalObjectDestroyed()) 
-	{
-		//CRCDEBUG_LOG(("AIAttackPursueTargetState::onEnter() - goal object is destroyed for object %d (%s)\n", getMachineOwner()->getID(), getMachineOwner()->getTemplate()->getName().str()));
-		return STATE_SUCCESS; // Already killed victim.
-	}
-	if (!m_isAttackingObject)	{
-		//CRCDEBUG_LOG(("AIAttackPursueTargetState::onEnter() - not attacking for object %d (%s)\n", getMachineOwner()->getID(), getMachineOwner()->getTemplate()->getName().str()));
-		return STATE_SUCCESS; // only pursue objects - positions don't move.
-	}
-
-	setAdjustsDestination(false);
-
-	// Check here:  If we are a player, and we got to this state via an ai command (ie we auto-acquired), 
-	// we don't want to chase the unit. 
-	// Kris (July 2003): If we are retaliating... don't succeed out!
-	if( ai->getCurrentStateID() != AI_GUARD_RETALIATE )
-	{
-		if (source->getControllingPlayer()->getPlayerType() == PLAYER_HUMAN) 
-		{
-			if (ai->getLastCommandSource() == CMD_FROM_AI) 
-			{
-				return STATE_SUCCESS;
-
-			}
-		}
-	}
-
-	m_prevVictimPos.x = 0.0f;
-	m_prevVictimPos.y = 0.0f;
-	m_prevVictimPos.z = 0.0f;
-
-	m_approachTimestamp = -MIN_RECOMPUTE_TIME;
-
-	// See if we're close enough.
-	Object *victim = getMachineGoalObject();
-	if (victim) {	
-		Weapon* weapon = source->getCurrentWeapon();
-		if (!weapon) 
-		{
-			return STATE_FAILURE;
-		}
-		if (!canPursue(source, weapon, victim) ) 
-		{
-			//CRCDEBUG_LOG(("AIAttackPursueTargetState::onEnter() - can't pursue for object %d (%s)\n", getMachineOwner()->getID(), getMachineOwner()->getTemplate()->getName().str()));
-			return STATE_SUCCESS;
-		}
-	}	else {
-		//CRCDEBUG_LOG(("AIAttackPursueTargetState::onEnter() - no victim for object %d (%s)\n", getMachineOwner()->getID(), getMachineOwner()->getTemplate()->getName().str()));
-		return STATE_SUCCESS; // gotta have a victim.
-	}
-	// If we have a turret, start aiming.
-	WhichTurretType tur = ai->getWhichTurretForCurWeapon();
-	if (tur != TURRET_INVALID)
-	{
-		ai->setTurretTargetObject(tur, victim, m_isForceAttacking);
-	} else {
-		//CRCDEBUG_LOG(("AIAttackPursueTargetState::onEnter() - no turret for object %d (%s)\n", getMachineOwner()->getID(), getMachineOwner()->getTemplate()->getName().str()));
-		return STATE_SUCCESS; // we only pursue with turrets, as non-turreted weapons can't fire on the run.
-	}
-
-	// find a good spot to shoot from
-	if (computePath() == false)
-		return STATE_SUCCESS;
-
-	return AIInternalMoveToState::onEnter();
-}
+// ?onEnter@AIAttackPursueTargetState@@UAE?AW4StateReturnType@@XZ: retail body 0x00176070 lives in game/GameEngine/Source/GameLogic/AI/AIAttackPursueTargetState_onEnter.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 // ?updateInternal@AIAttackPursueTargetState@@AAE?AW4StateReturnType@@XZ present-unmatched
@@ -2911,19 +2702,7 @@ void AIPickUpCrateState::loadPostProcess( void )
 
 //----------------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIPickUpCrateState_onEnter.cpp
-// ?onEnter@AIPickUpCrateState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AIPickUpCrateState::onEnter()
-{
-	Object* goalObj = getMachineGoalObject();
-	if (!goalObj) {
-		return STATE_FAILURE;
-	}
-	setAdjustsDestination(true);
-	m_goalPosition = *goalObj->getPosition();
-	m_delayCounter = 3;
-	return STATE_CONTINUE;
-
-}
+// ?onEnter@AIPickUpCrateState@@UAE?AW4StateReturnType@@XZ: retail body 0x0016C0A0 lives in game/GameEngine/Source/GameLogic/AI/AIStateOnEnterBodies.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 void AIPickUpCrateState::onExit( StateExitType status )
@@ -3598,44 +3377,7 @@ StateReturnType AIMoveAndDeleteState::update()
 #define ALLOW_BACKTRACK
 //----------------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIFollowWaypointPathState_getNextWaypoint.cpp
-// ?getNextWaypoint@AIFollowWaypointPathState@@IAEPBVWaypoint@@XZ present-unmatched
-const Waypoint * AIFollowWaypointPathState::getNextWaypoint(void)
-{
-#ifdef ALLOW_BACKTRACK
-	Int linkCount = m_currentWaypoint->getNumLinks();
-	Int which = GameLogicRandomValue( 0, linkCount-1 );
-	const Waypoint *nextWay = m_currentWaypoint->getLink( which );
-	m_priorWaypoint = m_currentWaypoint;
-
-	getMachine()->setGoalPosition(m_currentWaypoint->getLocation());// THANKS, JOHN
-	return nextWay;
-#else 
-	if (!hasNextWaypoint()) {
-		m_priorWaypoint = m_currentWaypoint;
-		return NULL;
-	}
-	Int skip = -1;
-	Int i;
-	Int linkCount = m_currentWaypoint->getNumLinks();
-	for (i=0; i<linkCount; i++) {
-		if (m_priorWaypoint == m_currentWaypoint->getLink(i)) {
-			skip = i;
-			break;
-		}
-	}
-	Int which = 0;
-	if (skip >= 0) {
-		which = GameLogicRandomValue( 0, linkCount-2 );
-		if (which == skip) which = linkCount-1;
-	}	else {
-		// pick a random link
-		which = GameLogicRandomValue( 0, linkCount-1 );
-	}
-	const Waypoint *nextWay = m_currentWaypoint->getLink( which );
-	m_priorWaypoint = m_currentWaypoint;
-	return nextWay;
-#endif
-}
+// ?getNextWaypoint@AIFollowWaypointPathState@@IAEPBVWaypoint@@XZ: retail body 0x0016C480 lives in game/GameEngine/Source/GameLogic/AI/AIWaypointPathStates.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 // ?hasNextWaypoint@AIFollowWaypointPathState@@IAE_NXZ present-unmatched
@@ -3950,19 +3692,7 @@ StateReturnType AIFollowWaypointPathExactState::onEnter()
 
 //----------------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIFollowWaypointPathExactState_onExit_Bfme.cpp
-// ?onExit@AIFollowWaypointPathExactState@@UAEXW4StateExitType@@@Z present-unmatched
-void AIFollowWaypointPathExactState::onExit( StateExitType status )
-{
-	AIInternalMoveToState::onExit( status );
-
-	// turn off precision-z-pos when we exit, just in case.
-	AIUpdateInterface *ai = getMachineOwner()->getAI();
-	if (ai) {
-		ai->setCompletedWaypoint(m_lastWaypoint);			
-		ai->setCanPathThroughUnits(false);
-		ai->getCurLocomotor()->setAllowInvalidPosition(false); // turn off allow it to move off the map.
-	}
-}
+// ?onExit@AIFollowWaypointPathExactState@@UAEXW4StateExitType@@@Z: retail body 0x001790F0 lives in game/GameEngine/Source/GameLogic/AI/AIWaypointPathStates.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 StateReturnType AIFollowWaypointPathExactState::update()
@@ -3989,16 +3719,7 @@ StateReturnType AIFollowWaypointPathExactState::update()
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIAttackFollowWaypointPathStateCtorThunk.cpp
-// ??0AIAttackFollowWaypointPathState@@QAE@PAVStateMachine@@_N@Z present-unmatched
-AIAttackFollowWaypointPathState::AIAttackFollowWaypointPathState ( StateMachine *machine, Bool asGroup ) : 
-AIFollowWaypointPathState ( machine, asGroup, false ) 
-{
-#ifdef STATE_MACHINE_DEBUG
-	setName("AIAttackFollowWaypointPathState");
-#endif	
-	m_attackFollowMachine = newInstance(AIAttackMoveStateMachine)(getMachineOwner(), "AIAttackFollowMachine");
-	m_attackFollowMachine->initDefaultState();
-}
+// ??0AIAttackFollowWaypointPathState@@QAE@PAVStateMachine@@_N@Z: retail body 0x00183C90 lives in game/GameEngine/Source/GameLogic/AI/AIAttackFollowWaypointPathStateCtorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ??1AIAttackFollowWaypointPathState@@MAE@XZ present-unmatched
@@ -4063,69 +3784,7 @@ StateReturnType AIAttackFollowWaypointPathState ::onEnter()
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?update@AIAttackFollowWaypointPathState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AIAttackFollowWaypointPathState::update()
-{
-
-	Object *owner = getMachineOwner();
-	AIUpdateInterface *ai = owner->getAI();
-
-	Bool forceRetargetThisFrame = false;
-	Bool shouldRepathThisFrame = false;
-	if (!bfmeMachineIsIdle(m_attackFollowMachine)) 
-	{
-		ai->setLocomotorGoalNone();
-		owner->clearModelConditionState(MODELCONDITION_MOVING);
-		m_attackFollowMachine->updateStateMachine();
-		
-		// if the machine is now idling, then we need to attempt to get a new target
-		if (bfmeMachineIsIdle(m_attackFollowMachine)) 
-		{
-			forceRetargetThisFrame = true;
-			shouldRepathThisFrame = true;
-		} 
-		else 
-		{
-			return STATE_CONTINUE;
-		}
-	}
-
-	if (bfmeMachineIsIdle(m_attackFollowMachine))
-	{
-		// Check to see if we have created a crate we need to pick up.
-		Object* crate = ai->checkForCrateToPickup();
-		if (crate)
-		{
-			m_attackFollowMachine->setGoalObject(crate);
-			m_attackFollowMachine->setState( AI_PICK_UP_CRATE );
-			return STATE_CONTINUE;
-		}
-
-		Object* nextObjectToAttack;
-		{
-
-			nextObjectToAttack = ai->getNextMoodTarget( !forceRetargetThisFrame, false );
-		}
-		if (nextObjectToAttack != NULL)
-		{
-			m_attackFollowMachine->setGoalObject(nextObjectToAttack);
-			m_attackFollowMachine->setState( AI_ATTACK_OBJECT );
-			shouldRepathThisFrame = false;	// we're about to drop out of this function, but this is semantic emphasis.
-
-			// we don't want an update to take place 'till next frame.
-			return STATE_CONTINUE;
-		}
-	}
-
-	if (shouldRepathThisFrame) 
-	{
-		// Update the goal waypoint if we've moved along the path.
-		computeGoal(m_moveAsGroup);
-		computePath();
-	}
-
-	return AIFollowWaypointPathState::update();
-}
+// ?update@AIAttackFollowWaypointPathState@@UAE?AW4StateReturnType@@XZ: retail body 0x00188CD0 lives in game/GameEngine/Source/GameLogic/AI/AIAttackFollowWaypointPathState_update_Bfme.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 void AIAttackFollowWaypointPathState ::onExit( StateExitType status )
@@ -5450,19 +5109,7 @@ AsciiString AIAttackSquadState::getName(  ) const
  * To do this, we use a sub attack machine.
  */
 // byte-exact reconstruction: game/GameEngine/Source/Common/AIAttackSquadState_onEnter_Thunk.cpp
-// ?onEnter@AIAttackSquadState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AIAttackSquadState::onEnter( void )
-{
-	// create new state machine for attack behavior
-	m_attackSquadMachine = newInstance(AIAttackThenIdleStateMachine)( getMachineOwner(), "AIAttackMachine"  );
-	
-	Object *victim = chooseVictim();
-	// tell the attack machine who the victim of the attack is
-	m_attackSquadMachine->setGoalObject( victim );
-
-	// initial state of attack state machine
-	return m_attackSquadMachine->initDefaultState();
-}
+// ?onEnter@AIAttackSquadState@@UAE?AW4StateReturnType@@XZ: retail body 0x00184C80 lives in game/GameEngine/Source/GameLogic/AI/AIAttackSquadStateOnEnter.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 /**
@@ -6722,21 +6369,7 @@ Bool AIHuntState::isAttack() const
  */
 
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIHuntState_onEnter.cpp
-// ?onEnter@AIHuntState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AIHuntState::onEnter()
-{
-	// create new state machine for hunt behavior
-	m_huntMachine = newInstance(AIAttackThenIdleStateMachine)( getMachineOwner(), "AIAttackThenIdleStateMachine");
-
-	// first time thru, use a random amount so that everyone doesn't scan on the same frame,
-	// to avoid "spikes". 
-	UnsignedInt sleepTime = GameLogicRandomValue(0, ENEMY_SCAN_RATE);
-	UnsignedInt now = TheGameLogic->getFrame();
-	m_nextEnemyScanTime = now + sleepTime;
-
-	// initial state of hunt state machine
-	return m_huntMachine->initDefaultState();
-}
+// ?onEnter@AIHuntState@@UAE?AW4StateReturnType@@XZ: retail body 0x0016DCE0 lives in game/GameEngine/Source/GameLogic/AI/AIStateOnEnterBodies.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 // ?onExit@AIHuntState@@UAEXW4StateExitType@@@Z present-unmatched
