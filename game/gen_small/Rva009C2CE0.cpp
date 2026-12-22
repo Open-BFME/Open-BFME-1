@@ -5,7 +5,7 @@
 // compiler saves ebx itself ahead of the __asm block, so this body
 // differs from retail only in the order of the three entry pushes and
 // the three exit pops (see build/gap_009c2cdd/GAP.md).
-extern "C" short Rva009B3A00Table[];
+extern unsigned short Rva009B3A00Table[];
 
 __declspec(naked) void __cdecl Rva009C2CE0(const short *coeffs, const short *quant, short *out)
 {
