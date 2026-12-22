@@ -1941,17 +1941,7 @@ void ScriptActions::doOversizeTheTerrain(Int amount)
 /** doModCameraFinalLookToward */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doModCameraLookToward.cpp
-// ?doModCameraFinalLookToward@ScriptActions@@IAEXABVAsciiString@@@Z present-unmatched
-void ScriptActions::doModCameraFinalLookToward(const AsciiString& waypoint)
-{
-	for (Waypoint *way = TheTerrainLogic->getFirstWaypoint(); way; way = way->getNext()) {
-		if (way->getName() == waypoint) {
-			Coord3D destination = *way->getLocation();
-			TheTacticalView->cameraModFinalLookToward(&destination);			
-			break;
-		}
-	}
-}
+// ?doModCameraFinalLookToward@ScriptActions@@IAEXABVAsciiString@@@Z: retail body 0x002F8D70 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsCamera.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** doModCameraMoveToSelection */
@@ -2481,56 +2471,13 @@ void ScriptActions::updateNamedSetAttitude(const AsciiString& unitName, Int atti
 /** doNamedAttackArea */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doNamedAttackArea.cpp
-// ?doNamedAttackArea@ScriptActions@@IAEXABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doNamedAttackArea(const AsciiString& unitName, const AsciiString& areaName)
-{
-	Object *theSrcUnit = TheScriptEngine->getUnitNamed( unitName );
-	if (!theSrcUnit) {
-		return;
-	}
-	
-	PolygonTrigger *pTrig = TheScriptEngine->getQualifiedTriggerAreaByName(areaName);
-	if (!pTrig) {
-		return;
-	}
-
-
-	AIUpdateInterface* aiUpdate = theSrcUnit->getAIUpdateInterface();
-	if( !aiUpdate )
-	{
-		return;
-	}
-	theSrcUnit->leaveGroup();
-	aiUpdate->chooseLocomotorSet(LOCOMOTORSET_NORMAL);
-	aiUpdate->aiAttackArea(pTrig, CMD_FROM_SCRIPT);
-}
+// ?doNamedAttackArea@ScriptActions@@IAEXABVAsciiString@@0@Z: retail body 0x00301330 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsNamedUnitAttack.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** doNamedAttackTeam */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doNamedAttackTeam.cpp
-// ?doNamedAttackTeam@ScriptActions@@IAEXABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doNamedAttackTeam(const AsciiString& unitName, const AsciiString& teamName)
-{
-	Object *theSrcUnit = TheScriptEngine->getUnitNamed( unitName );
-	if (!theSrcUnit) {
-		return;
-	}
-	
-	const Team *theTeam = TheScriptEngine->getTeamNamed( teamName );
-	if (!theTeam) {
-		return;
-	}
-
-	AIUpdateInterface* aiUpdate = theSrcUnit->getAIUpdateInterface();
-	if (!aiUpdate) {
-		return;
-	}
-
-	theSrcUnit->leaveGroup();
-	aiUpdate->chooseLocomotorSet(LOCOMOTORSET_NORMAL);
-	aiUpdate->aiAttackTeam(theTeam, NO_MAX_SHOTS_LIMIT, CMD_FROM_SCRIPT);
-}
+// ?doNamedAttackTeam@ScriptActions@@IAEXABVAsciiString@@0@Z: retail body 0x00301440 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsNamedUnitAttack.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** doTeamAttackArea */
@@ -2555,27 +2502,7 @@ void ScriptActions::doNamedAttackTeam(const AsciiString& unitName, const AsciiSt
 /** doNamedEnterNamed */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doNamedEnterNamed.cpp
-// ?doNamedEnterNamed@ScriptActions@@IAEXABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doNamedEnterNamed(const AsciiString& unitSrcName, const AsciiString& unitDestName)
-{
-	Object *theSrcUnit = TheScriptEngine->getUnitNamed( unitSrcName );
-	if (!theSrcUnit) {
-		return;
-	}
-	
-	Object *theTransport = TheScriptEngine->getUnitNamed( unitDestName );
-	if (!theTransport) {
-		return;
-	}
-
-	AIUpdateInterface* aiUpdate = theSrcUnit->getAIUpdateInterface();
-	if (!aiUpdate) {
-		return;
-	}
-	theSrcUnit->leaveGroup();
-	aiUpdate->chooseLocomotorSet(LOCOMOTORSET_NORMAL);
-	aiUpdate->aiEnter(theTransport, CMD_FROM_SCRIPT);
-}
+// ?doNamedEnterNamed@ScriptActions@@IAEXABVAsciiString@@0@Z: retail body 0x00301990 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsNamedUnitAttack.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** doTeamEnterNamed */
@@ -3827,22 +3754,7 @@ void ScriptActions::doMergeTeamIntoTeam(const AsciiString& teamSrcName, const As
 /** doDisableInput */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/BfmeConv832.cpp
-// ?doDisableInput@ScriptActions@@IAEXXZ present-unmatched
-void ScriptActions::doDisableInput()
-{
-#if defined(_DEBUG) || defined(_INTERNAL)
-	if (!TheGlobalData->m_disableScriptedInputDisabling)
-#endif
-	{
-		TheInGameUI->setInputEnabled(false);
-		TheMouse->setVisibility(false);
-		TheInGameUI->deselectAllDrawables();
-		TheInGameUI->clearAttackMoveToMode();
-		TheInGameUI->setWaypointMode( FALSE );
-		TheControlBar->deleteBuildTooltipLayout();
-		TheLookAtTranslator->resetModes();
-	}
-}
+// ?doDisableInput@ScriptActions@@IAEXXZ: retail body 0x002EF010 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doDisableInput_BFME.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** doEnableInput */
@@ -5132,39 +5044,7 @@ void ScriptActions::doNamedStop(const AsciiString& unitName)
 /** doTeamStop */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doTeamStop.cpp
-// ?doTeamStop@ScriptActions@@IAEXABVAsciiString@@_N@Z present-unmatched
-void ScriptActions::doTeamStop(const AsciiString& teamName, Bool shouldDisband)
-{
-	Team *theTeam = TheScriptEngine->getTeamNamed(teamName);
-	if (!theTeam) {
-		return;
-	}
-
-	AIGroup* theGroup = TheAI->createGroup();
-	if (!theGroup) {
-		return;
-	}
-
-	theTeam->getTeamAsAIGroup(theGroup);
-	theGroup->groupIdle(CMD_FROM_SCRIPT);
-
-	if (shouldDisband) {
-		Team *playerDefaultTeam = theTeam->getControllingPlayer()->getDefaultTeam();
-		
-		for (DLINK_ITERATOR<Object> iter = theTeam->iterate_TeamMemberList(); !iter.done(); iter.advance()) {
-			Object *obj = iter.cur();
-
-			AIUpdateInterface *ai = obj->getAIUpdateInterface();
-			if (!ai) {
-				continue;
-			}
-
-			ai->setIsRecruitable(TRUE);
-		}
-
-		doMergeTeamIntoTeam(teamName, playerDefaultTeam->getName());
-	}
-}
+// ?doTeamStop@ScriptActions@@IAEXABVAsciiString@@_N@Z: retail body 0x002FDDB0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsTeamMemberWalk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** doTeamSetOverrideRelationToTeam */
@@ -5285,53 +5165,13 @@ void ScriptActions::doUnitStopSequentialScript(const AsciiString& unitName)
 //-------------------------------------------------------------------------------------------------
 /** doTeamStartSequentialScript */
 //-------------------------------------------------------------------------------------------------
-// ?doTeamStartSequentialScript@ScriptActions@@IAEXABVAsciiString@@0H@Z present-unmatched
-void ScriptActions::doTeamStartSequentialScript(const AsciiString& teamName, const AsciiString& scriptName, Int loopVal)
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
-	if (!team) {
-		return;
-	}
-
-	Script *script = const_cast<Script*>(TheScriptEngine->findScriptByName(scriptName));
-	if (!script) {
-		return;
-	}
-
-	// Idle the team so the seq script will start executing. jba.
-	AIGroup* theGroup = TheAI->createGroup();
-	if (!theGroup) {
-		return;
-	}
-
-	team->getTeamAsAIGroup(theGroup);
-	theGroup->groupIdle(CMD_FROM_SCRIPT);
-
-
-	SequentialScript* seqScript = newInstance(SequentialScript);
-	seqScript->m_teamToExecOn = team;
-	seqScript->m_scriptToExecuteSequentially = script;
-	seqScript->m_timesToLoop = loopVal;
-	
-	TheScriptEngine->appendSequentialScript(seqScript);
-
-	seqScript->deleteInstance();
-}
+// ?doTeamStartSequentialScript@ScriptActions@@IAEXABVAsciiString@@0H@Z: retail body 0x002F4E80 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doTeamStartSequentialScript.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** doTeamStopSequentialScript */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doTeamStopSequentialScript_Thunk.cpp
-// ?doTeamStopSequentialScript@ScriptActions@@IAEXABVAsciiString@@@Z present-unmatched
-void ScriptActions::doTeamStopSequentialScript(const AsciiString& teamName)
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
-	if (!team) {
-		return;
-	}
-
-	TheScriptEngine->removeAllSequentialScripts(team);
-}
+// ?doTeamStopSequentialScript@ScriptActions@@IAEXABVAsciiString@@@Z: retail body 0x002F4FF0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsNamedTeam.cpp; the Zero Hour body here was a second strong definition.
 
 
 //-------------------------------------------------------------------------------------------------
@@ -5626,22 +5466,7 @@ void ScriptActions::doSetCaveIndex( const AsciiString& caveName, Int caveIndex )
 /** doSetWarehouseValue */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doSetWarehouseValue_Thunk.cpp
-// ?doSetWarehouseValue@ScriptActions@@ present-unmatched
-void ScriptActions::doSetWarehouseValue( const AsciiString& warehouseName, Int cashValue )
-{
-	Object *obj = TheScriptEngine->getUnitNamed(warehouseName);
-	if (!obj) 
-	{
-		return;
-	}
-
-	static const NameKeyType warehouseModuleKey = TheNameKeyGenerator->nameToKey( "SupplyWarehouseDockUpdate" );
-	SupplyWarehouseDockUpdate *warehouseModule = (SupplyWarehouseDockUpdate *)obj->findUpdateModule( warehouseModuleKey );
-	if( warehouseModule == NULL )
-		return;
-
-	warehouseModule->setCashValue( cashValue );
-}
+// ?doSetWarehouseValue@ScriptActions@@IAEXABVAsciiString@@H@Z: retail body 0x002F52B0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doSetWarehouseValue_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** doSoundEnableType */
@@ -5878,16 +5703,7 @@ void ScriptActions::doSkirmishCommandButtonOnMostValuable( const AsciiString& te
 /** doTeamSpinForFramecount */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doTeamSpinForFramecount_Thunk.cpp
-// ?doTeamSpinForFramecount@ScriptActions@@IAEXABVAsciiString@@H@Z present-unmatched
-void ScriptActions::doTeamSpinForFramecount( const AsciiString& teamName, Int waitForFrames )
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
-	if (!team) {
-		return;
-	}
-
-	TheScriptEngine->setSequentialTimer(team, waitForFrames);
-}
+// ?doTeamSpinForFramecount@ScriptActions@@IAEXABVAsciiString@@H@Z: retail body 0x002F5470 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsNamedTeam.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** doTeamUseCommandButtonOnNamed */
@@ -6107,46 +5923,13 @@ void ScriptActions::doTeamPartialUseCommandButton( Real percentage, const AsciiS
 //-------------------------------------------------------------------------------------------------
 /** doTeamCaptureNearestUnownedFactionUnit */
 //-------------------------------------------------------------------------------------------------
-// ?doTeamCaptureNearestUnownedFactionUnit@ScriptActions@@IAEXABVAsciiString@@@Z present-unmatched
-void ScriptActions::doTeamCaptureNearestUnownedFactionUnit( const AsciiString& teamName )
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
-	if (!team) {
-		return;
-	}
-
-	AIGroup *theGroup = TheAI->createGroup();
-	team->getTeamAsAIGroup(theGroup);
-
-	PartitionFilterPlayerAffiliation f1(team->getControllingPlayer(), ALLOW_ENEMIES | ALLOW_NEUTRAL, true);
-	PartitionFilterUnmannedObject f2(true);
-	PartitionFilterOnMap filterMapStatus;
-
-	Coord3D pos;
-	theGroup->getCenter(&pos);
-
-	PartitionFilter *filters[] = { &f1, &f2, &filterMapStatus, 0 };
-	Object *obj = ThePartitionManager->getClosestObject(&pos, REALLY_FAR, FROM_CENTER_2D, filters);
-	if (!obj) {
-		return;
-	}
-
-	theGroup->groupEnter(obj, CMD_FROM_SCRIPT);
-}
+// ?doTeamCaptureNearestUnownedFactionUnit@ScriptActions@@IAEXABVAsciiString@@@Z: retail body 0x002F55C0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doTeamCaptureNearestUnownedFactionUnit.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** doCreateTeamFromCapturedUnits */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doCreateTeamFromCapturedUnits_Thunk.cpp
-// ?doCreateTeamFromCapturedUnits@ScriptActions@@IAEXABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doCreateTeamFromCapturedUnits( const AsciiString& playerName, const AsciiString& teamName )
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
-	if (!team) {
-		return;
-	}
-
-}
+// ?doCreateTeamFromCapturedUnits@ScriptActions@@IAEXABVAsciiString@@0@Z: retail body 0x002F5730 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsNamedTeam.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // The BFME body converts the integer script value before it calls the
@@ -6299,25 +6082,7 @@ void ScriptActions::doPlayerSetScienceAvailability( const AsciiString& playerNam
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doTeamEmoticon_Thunk.cpp
-// ?doTeamEmoticon@ScriptActions@@IAEXABVAsciiString@@0M@Z present-unmatched
-void ScriptActions::doTeamEmoticon(const AsciiString& teamName, const AsciiString& emoticonName, Real duration)
-{
-	Team *theTeam = TheScriptEngine->getTeamNamed( teamName );
-	if( !theTeam ) 
-	{
-		return;
-	}
-
-	AIGroup* theGroup = TheAI->createGroup();
-	if( !theGroup ) 
-	{
-		return;
-	}
-	theTeam->getTeamAsAIGroup( theGroup );
-	
-	Int frames = (Int)( duration * LOGICFRAMES_PER_SECOND );
-	theGroup->groupSetEmoticon( emoticonName, frames );
-}
+// ?doTeamEmoticon@ScriptActions@@IAEXABVAsciiString@@0M@Z: retail body 0x002F5880 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsNamedTeam.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ?doNamedEmoticon@ScriptActions@@IAEXABVAsciiString@@0M@Z
@@ -6501,88 +6266,15 @@ void ScriptActions::doC3CameraShake
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doNamedFaceWaypoint.cpp
-// ?doNamedFaceWaypoint@ScriptActions@@IAEXABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doNamedFaceWaypoint( const AsciiString &unitName, const AsciiString &faceWaypointName )
-{
-	Object *obj = TheScriptEngine->getUnitNamed( unitName );
-	if( obj ) 
-	{
-		Waypoint *way = TheTerrainLogic->getWaypointByName( faceWaypointName );
-		if( way )
-		{
-			AIUpdateInterface *ai = obj->getAI();
-			if( ai )
-			{
-				ai->clearWaypointQueue();
-				obj->leaveGroup();
-				ai->chooseLocomotorSet( LOCOMOTORSET_NORMAL );
-				ai->aiFacePosition( way->getLocation(), CMD_FROM_SCRIPT );
-			}
-		}
-	}
-}
+// ?doNamedFaceWaypoint@ScriptActions@@IAEXABVAsciiString@@0@Z: retail body 0x00303180 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsNamedUnitMovement.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doTeamFaceNamed.cpp
-// ?doTeamFaceNamed@ScriptActions@@IAEXABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doTeamFaceNamed( const AsciiString &teamName, const AsciiString &faceUnitName )
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
-	if( team )
-	{
-		Object *faceObj = TheScriptEngine->getUnitNamed( faceUnitName );
-		if( faceObj )
-		{
-			DLINK_ITERATOR<Object> iter = team->iterate_TeamMemberList();
-			for( iter = team->iterate_TeamMemberList(); !iter.done(); iter.advance() )
-			{
-				Object *obj = iter.cur();
-				if( obj )
-				{
-					AIUpdateInterface *ai = obj->getAI();
-					if( ai )
-					{
-						ai->clearWaypointQueue();
-						obj->leaveGroup();
-						ai->chooseLocomotorSet( LOCOMOTORSET_NORMAL );
-						ai->aiFaceObject( faceObj, CMD_FROM_SCRIPT );
-					}
-				}
-			}
-		}
-	}
-}
+// ?doTeamFaceNamed@ScriptActions@@IAEXABVAsciiString@@0@Z: retail body 0x00303200 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsTeamMovement.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doTeamFaceWaypoint.cpp
-// ?doTeamFaceWaypoint@ScriptActions@@IAEXABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doTeamFaceWaypoint( const AsciiString &teamName, const AsciiString &faceWaypointName )
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
-	if( team )
-	{
-		Waypoint *way = TheTerrainLogic->getWaypointByName( faceWaypointName );
-		if( way )
-		{
-			DLINK_ITERATOR<Object> iter = team->iterate_TeamMemberList();
-			for( iter = team->iterate_TeamMemberList(); !iter.done(); iter.advance() )
-			{
-				Object *obj = iter.cur();
-				if( obj )
-				{
-					AIUpdateInterface *ai = obj->getAI();
-					if( ai )
-					{
-						ai->clearWaypointQueue();
-						obj->leaveGroup();
-						ai->chooseLocomotorSet( LOCOMOTORSET_NORMAL );
-						ai->aiFacePosition( way->getLocation(), CMD_FROM_SCRIPT );
-					}
-				}
-			}
-		}
-	}
-}
+// ?doTeamFaceWaypoint@ScriptActions@@IAEXABVAsciiString@@0@Z: retail body 0x00303300 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsTeamMovement.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 void ScriptActions::doAffectObjectPanelFlagsUnit(const AsciiString& unitName, const AsciiString& flagName, Bool enable)
@@ -6599,20 +6291,7 @@ void ScriptActions::doAffectObjectPanelFlagsUnit(const AsciiString& unitName, co
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doAffectObjectPanelFlagsTeam.cpp
-// ?doAffectObjectPanelFlagsTeam@ScriptActions@@IAEXABVAsciiString@@0_N@Z present-unmatched
-void ScriptActions::doAffectObjectPanelFlagsTeam(const AsciiString& teamName, const AsciiString& flagName, Bool enable)
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
-	if (!team) {
-		return;
-	}
-
-	DLINK_ITERATOR<Object> iter = team->iterate_TeamMemberList();
-	for (iter = team->iterate_TeamMemberList(); !iter.done(); iter.advance()) {
-		Object *obj = iter.cur();
-		changeObjectPanelFlagForSingleObject(obj, flagName, enable);
-	}
-}
+// ?doAffectObjectPanelFlagsTeam@ScriptActions@@IAEXABVAsciiString@@0_N@Z: retail body 0x002FC4C0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsTeamMemberWalk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ?doAffectPlayerSkillset@ScriptActions@@IAEXABVAsciiString@@H@Z present-unmatched
@@ -6629,20 +6308,7 @@ void ScriptActions::doAffectPlayerSkillset(const AsciiString& playerName, Int sk
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doGuardSupplyCenter_Thunk.cpp
-// ?doGuardSupplyCenter@ScriptActions@@IAEXABVAsciiString@@H@Z present-unmatched
-void ScriptActions::doGuardSupplyCenter(const AsciiString& teamName, Int supplies)
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
-	if (!team) {
-		return;
-	}
-	Player *player = team->getControllingPlayer();
-	if (!player) {
-		return;
-	}
-
-	player->guardSupplyCenter(team, supplies);
-}
+// ?doGuardSupplyCenter@ScriptActions@@IAEXABVAsciiString@@H@Z: retail body 0x002F5960 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsNamedTeam.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ?doTeamGuardInTunnelNetwork@ScriptActions@@IAEXABVAsciiString@@@Z: retail body is in ScriptActions_doTeamGuardInTunnelNetwork.cpp
