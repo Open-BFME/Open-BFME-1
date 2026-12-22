@@ -451,12 +451,7 @@ Bool GetLocalChatConnectionAddress(AsciiString serverName, UnsignedShort serverP
 // GameSpyGameSlot ----------------------------------------
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp
-// ?setPingString@GameSpyGameSlot@@ present-unmatched
-void GameSpyGameSlot::setPingString( AsciiString pingStr )
-{
-	m_pingStr = pingStr;
-	m_pingInt = TheGameSpyInfo->getPingValue(pingStr);
-}
+// ?setPingString@GameSpyGameSlot@@QAEXVAsciiString@@@Z: retail body 0x00638240 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp; the Zero Hour body here was a second strong definition.
 
 // GameSpyStagingRoom ----------------------------------------
 
@@ -499,12 +494,7 @@ void GameSpyStagingRoom::init( void )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp
-// ?setPingString@GameSpyStagingRoom@@ present-unmatched
-void GameSpyStagingRoom::setPingString( AsciiString pingStr )
-{
-	m_pingStr = pingStr;
-	m_pingInt = TheGameSpyInfo->getPingValue(pingStr);
-}
+// ?setPingString@GameSpyStagingRoom@@QAEXVAsciiString@@@Z: retail body 0x006382C0 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/promoted__amIHost_GameSpyStagingRoom_UBE_NXZ_00638350.cpp
 // ?amIHost@GameSpyStagingRoom@@ present-unmatched
@@ -518,42 +508,10 @@ Bool GameSpyStagingRoom::amIHost( void ) const
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp
-// ?resetAccepted@GameSpyStagingRoom@@ present-unmatched
-void GameSpyStagingRoom::resetAccepted( void )
-{
-	GameInfo::resetAccepted();
-
-	if (amIHost())
-	{
-		/*
-		peerStateChanged(TheGameSpyChat->getPeer());
-		m_hasBeenQueried = false;
-		DEBUG_LOG(("resetAccepted() called peerStateChange()\n"));
-		*/
-	}
-}
+// ?resetAccepted@GameSpyStagingRoom@@UAEXXZ: retail body 0x00637D50 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp
-// ?getLocalSlotNum@GameSpyStagingRoom@@ present-unmatched
-Int GameSpyStagingRoom::getLocalSlotNum( void ) const
-{
-	DEBUG_ASSERTCRASH(m_inGame, ("Looking for local game slot while not in game"));
-	if (!m_inGame)
-		return -1;
-
-	AsciiString localName = TheGameSpyInfo->getLocalName();
-
-	for (Int i=0; i<MAX_SLOTS; ++i)
-	{
-		const GameSlot *slot = getConstSlot(i);
-		if (slot == NULL) {
-			continue;
-		}
-		if (slot->isPlayer(localName))
-			return i;
-	}
-	return -1;
-}
+// ?getLocalSlotNum@GameSpyStagingRoom@@UBEHXZ: retail body 0x006383E0 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp; the Zero Hour body here was a second strong definition.
 
 // ?startGame@GameSpyStagingRoom@@ present-unmatched
 void GameSpyStagingRoom::startGame(Int gameID)
@@ -821,109 +779,7 @@ AsciiString GameSpyStagingRoom::generateLadderGameResultsPacket( void )
 	return results;
 }
 
-// ?launchGame@GameSpyStagingRoom@@ present-unmatched
-void GameSpyStagingRoom::launchGame( void )
-{
-	setGameInProgress(TRUE);
-	
-	for (Int i=0; i<MAX_SLOTS; ++i)
-	{
-		const GameSpyGameSlot *slot = getGameSpySlot(i);
-		if (slot->isHuman())
-		{
-			if (TheGameSpyInfo->didPlayerPreorder(slot->getProfileID()))
-				markPlayerAsPreorder(i);
-		}
-	}
-
-	// Set up the game network
-	AsciiString user;
-	AsciiString userList;
-	DEBUG_ASSERTCRASH(TheNetwork == NULL, ("For some reason TheNetwork isn't NULL at the start of this game.  Better look into that."));
-
-	if (TheNetwork != NULL) {
-		delete TheNetwork;
-		TheNetwork = NULL;
-	}
-
-	// Time to initialize TheNetwork for this game.
-	TheNetwork = NetworkInterface::createNetwork();
-	TheNetwork->init();
-	
-	TheNetwork->setLocalAddress(getLocalIP(), (TheNAT)?TheNAT->getSlotPort(getLocalSlotNum()):8888);
-	if (TheNAT)
-		TheNetwork->attachTransport(TheNAT->getTransport());
-	else
-		TheNetwork->initTransport();
-
-	TheNetwork->parseUserList(this);
-
-
-	if (TheGameLogic->isInGame()) {
-		TheGameLogic->clearGameData();
-	}
-
-	Bool filesOk = DoAnyMapTransfers(this);
-
-	// see if we really have the map.  if not, back out.
-	TheMapCache->updateCache();
-	if (!filesOk || TheMapCache->findMap(getMap()) == NULL)
-	{
-		DEBUG_LOG(("After transfer, we didn't really have the map.  Bailing...\n"));
-		if (TheNetwork != NULL) {
-			delete TheNetwork;
-			TheNetwork = NULL;
-		}
-		GSMessageBoxOk(TheGameText->fetch("GUI:Error"), TheGameText->fetch("GUI:CouldNotTransferMap"));
-
-		void PopBackToLobby( void );
-		PopBackToLobby();
-		return;
-	}
-
-
-	// shutdown the top, but do not pop it off the stack
-//		TheShell->hideShell();
-	// setup the Global Data with the Map and Seed
-	TheWritableGlobalData->m_pendingFile = TheGameSpyGame->getMap();
-
-	// send a message to the logic for a new game
-	GameMessage *msg = TheMessageStream->appendMessage( GameMessage::MSG_NEW_GAME );
-	msg->appendIntegerArgument(GAME_INTERNET);
-
-	TheWritableGlobalData->m_useFpsLimit = false;
-
-	// Set the random seed
-	InitGameLogicRandom( getSeed() );
-	DEBUG_LOG(("InitGameLogicRandom( %d )\n", getSeed()));
-
-	// mark us as "Loading" in the buddy list
-	BuddyRequest req;
-	req.buddyRequestType = BuddyRequest::BUDDYREQUEST_SETSTATUS;
-	req.arg.status.status = GP_PLAYING;
-	strcpy(req.arg.status.statusString, "Loading");
-	sprintf(req.arg.status.locationString, "%s", WideCharStringToMultiByte(TheGameSpyGame->getGameName().str()).c_str());
-	TheGameSpyBuddyMessageQueue->addRequest(req);
-
-	if (TheNAT != NULL) {
-		delete TheNAT;
-		TheNAT = NULL;
-	}
-}
+// ?launchGame@GameSpyStagingRoom@@QAEXXZ: retail body 0x00639950 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyStagingRoomLaunchGame.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp
-// ?reset@GameSpyStagingRoom@@ present-unmatched
-void GameSpyStagingRoom::reset(void)
-{
-#ifdef DEBUG_LOGGING
-	if (this == TheGameSpyGame)
-	{
-		WindowLayout *theLayout = TheShell->findScreenByFilename("Menus/GameSpyGameOptionsMenu.wnd");
-		if (theLayout)
-		{
-			DEBUG_LOG(("Resetting TheGameSpyGame on the game options menu!\n"));
-		}
-	}
-#endif
-	GameInfo::reset();
-}
+// ?reset@GameSpyStagingRoom@@UAEXXZ: retail body 0x00637D20 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp; the Zero Hour body here was a second strong definition.
