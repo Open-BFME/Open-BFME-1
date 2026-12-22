@@ -970,29 +970,7 @@ Bool ScriptGroup::ParseGroupDataChunk(DataChunkInput &file, DataChunkInfo *info,
   Ctor - initializes members.
 */
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptCtor.cpp
-// ??0Script@@QAE@XZ present-unmatched
-Script::Script(void) :
-m_isActive(true),
-m_isOneShot(true),
-m_easy(true),
-m_normal(true),
-m_hard(true),	
-m_delayEvaluationSeconds(0),
-m_conditionTime(0),
-m_conditionExecutedCount(0),
-m_frameToEvaluateAt(0),
-m_isSubroutine(false),
-m_hasWarnings(false),
-m_nextScript(NULL),
-m_condition(NULL),
-m_action(NULL),
-//Added By Sadullah Nader
-//Initializations inserted
-m_actionFalse(NULL),
-m_curTime(0.0f)
-//
-{
-}
+// ??0Script@@QAE@XZ: retail body 0x00352BA0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptCtor.cpp; the Zero Hour body here was a second strong definition.
 
 /**
   Dtor - The condition and action deletes the rest of the list, but we have to loop & delete
@@ -1617,22 +1595,7 @@ m_nextAndCondition(NULL)
 // Retail Condition::Condition (0x00357CC0) is implemented in Condition_duplicate.cpp.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/Condition_setConditionType_Thunk.cpp
-// ?setConditionType@Condition@@QAEXW4ConditionType@1@@Z present-unmatched
-void Condition::setConditionType(enum ConditionType type)
-{
-	Int i;
-	for (i=0; i<m_numParms; i++) {
-		if (m_parms[i]) 
-			m_parms[i]->deleteInstance();
-		m_parms[i] = NULL;
-	}
-	m_conditionType = type;
-	const ConditionTemplate *pTemplate = TheScriptEngine->getConditionTemplate(m_conditionType);
-	m_numParms = pTemplate->getNumParameters();
-	for (i=0; i<m_numParms; i++) {
-		m_parms[i] = newInstance(Parameter)(pTemplate->getParameterType(i));	
-	}
-}
+// ?setConditionType@Condition@@QAEXW4ConditionType@1@@Z: retail body 0x00355D10 lives in game/GameEngine/Source/GameLogic/ScriptEngine/Condition_setConditionType_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ?duplicateAndQualify@Condition@@QBEPAV1@ABVAsciiString@@00@Z present-unmatched
 Condition *Condition::duplicateAndQualify(const AsciiString& qualifier, 
@@ -1720,29 +1683,7 @@ AsciiString Condition::getUiText(void)
 *	Input: DataChunkInput 
 *		
 */
-// ?WriteConditionDataChunk@Condition@@SAXAAVDataChunkOutput@@PAV1@@Z present-unmatched
-void Condition::WriteConditionDataChunk(DataChunkOutput &chunkWriter, Condition	*pCondition)
-{
-	/**********Condition  DATA ***********************/
-	while (pCondition) {
-		chunkWriter.openDataChunk("Condition", K_SCRIPT_CONDITION_VERSION_4);
-			chunkWriter.writeInt(pCondition->m_conditionType);
-			const ConditionTemplate* ct = TheScriptEngine->getConditionTemplate(pCondition->m_conditionType);
-			if (ct) {
-				chunkWriter.writeNameKey(ct->m_internalNameKey);
-			}	else {
-				DEBUG_CRASH(("Invalid condition."));
-				chunkWriter.writeNameKey(NAMEKEY("Bogus"));
-			}
-			chunkWriter.writeInt(pCondition->m_numParms);
-			Int i;
-			for (i=0; i<pCondition->m_numParms; i++) {
-				pCondition->m_parms[i]->WriteParameter(chunkWriter);
-			}
-		chunkWriter.closeDataChunk();
-		pCondition = pCondition->getNext();
-	}	
-}
+// ?WriteConditionDataChunk@Condition@@SAXAAVDataChunkOutput@@PAV1@@Z: retail body 0x00352DB0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ConditionWriteDataChunk.cpp; the Zero Hour body here was a second strong definition.
 /**
 * Condition::ParseConditionDataChunk - read a condition.
 * Format is the newer CHUNKY format.
@@ -1838,15 +1779,7 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 // The exact retail constructor is emitted by Template.cpp.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptAction_getUiText_Thunk.cpp
-// ?getUiStrings@Template@@QBEHQAVAsciiString@@@Z present-unmatched
-Int Template::getUiStrings(AsciiString strings[MAX_PARMS]) const
-{
-	Int i;
-	for (i=0; i<m_numUiStrings; i++) {
-		strings[i] = m_uiStrings[i];
-	}
-	return m_numUiStrings;
-}
+// ?getUiStrings@Template@@QBEHQAVAsciiString@@@Z: retail body 0x0034FE70 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptAction_getUiText_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ******************************** class Parameter ***********************************************
@@ -2379,175 +2312,7 @@ void ScriptAction::WriteActionDataChunk(DataChunkOutput &chunkWriter, ScriptActi
 *	Input: DataChunkInput 
 *		
 */
-// ?ParseAction@ScriptAction@@KAPAV1@AAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z present-unmatched
-ScriptAction *ScriptAction::ParseAction(DataChunkInput &file, DataChunkInfo *info, void *userData)
-{
-	ScriptAction	*pScriptAction = newInstance(ScriptAction);
-
-	pScriptAction->m_actionType = (enum ScriptActionType)file.readInt();
-
-	const ActionTemplate* at = TheScriptEngine->getActionTemplate(pScriptAction->m_actionType);
-	if (info->version >= K_SCRIPT_ACTION_VERSION_2) {
-		NameKeyType key = file.readNameKey();
-		Bool match = false;
-		if (at && at->m_internalNameKey == key) {
-			match = TRUE; // All good. jba. [3/20/2003]
-		}
-		if (!match) {
-			//  name and id don't match.  Find the name [3/20/2003]
-			Int i;
-			for (i=0; i<ScriptAction::NUM_ITEMS; i++) {
-				at = TheScriptEngine->getActionTemplate(i);
-				if (key == at->m_internalNameKey) {
-					match = true;
-					DEBUG_LOG(("Rematching script action %s\n", KEYNAME(key).str()));
-					pScriptAction->m_actionType = (enum ScriptActionType)i;
-					break;
-				}
-			}
-			if (!match) {
-				// Invalid script [3/20/2003]
-				DEBUG_CRASH(("Invalid script action.  Making it noop. jba."));
-				pScriptAction->m_actionType = ScriptAction::NO_OP;
-				pScriptAction->m_numParms = 0;
-			}
-		}
-	}
-#if defined(_DEBUG) || defined(_INTERNAL)
-	Script *pScript = (Script *)userData;
-	if (at && (at->getName().StringBase<char>::isEmpty() || (at->getName().compareNoCase("(placeholder)") == 0))) {
-		DEBUG_CRASH(("Invalid Script Action found in script '%s'\n", pScript->getName().str()));
-	}
-#endif
-#ifdef COUNT_SCRIPT_USAGE
-	const ActionTemplate* at2 = TheScriptEngine->getActionTemplate(pScriptAction->m_actionType);
-	at2->m_numTimesUsed++;
-	at2->m_firstMapUsed = TheGlobalData->m_mapName;
-#endif
-	pScriptAction->m_numParms =file.readInt();
-	Int i;
-	for (i=0; i<pScriptAction->m_numParms; i++) 
-	{
-		pScriptAction->m_parms[i] = Parameter::ReadParameter(file);
-	}
-
-	// heal old files.
-	switch (pScriptAction->getActionType()) 
-	{
-		case SKIRMISH_FIRE_SPECIAL_POWER_AT_MOST_COST:
-			if (pScriptAction->m_numParms == 1)
-			{
-				pScriptAction->m_numParms = 2;
-				pScriptAction->m_parms[1] = pScriptAction->m_parms[0];
-				pScriptAction->m_parms[0] = newInstance(Parameter)(Parameter::SIDE, 0);
-				pScriptAction->m_parms[0]->friend_setString(THIS_PLAYER);
-			}
-			break;
-		case TEAM_FOLLOW_WAYPOINTS:
-			if (pScriptAction->m_numParms == 2)
-			{
-				pScriptAction->m_numParms = 3;
-				pScriptAction->m_parms[2] = newInstance(Parameter)(Parameter::BOOLEAN, 1);
-			}
-			break;
-		case SKIRMISH_BUILD_BASE_DEFENSE_FRONT:
-			if (pScriptAction->m_numParms == 1)
-			{		
-				Bool flank = pScriptAction->m_parms[0]->getInt()!=0;
-				pScriptAction->m_parms[0]->deleteInstance();
-				pScriptAction->m_numParms = 0;
-				if (flank) pScriptAction->m_actionType = SKIRMISH_BUILD_BASE_DEFENSE_FLANK;
-			}
-			break;
-		case NAMED_SET_ATTITUDE:
-		case TEAM_SET_ATTITUDE:
-			if (pScriptAction->m_numParms >= 2 && pScriptAction->m_parms[1]->getParameterType() == Parameter::INT) 
-			{
-				pScriptAction->m_parms[1] = newInstance(Parameter)(Parameter::AI_MOOD, pScriptAction->m_parms[1]->getInt());
-			}
-			break;
-		case MAP_REVEAL_AT_WAYPOINT:
-		case MAP_SHROUD_AT_WAYPOINT:
-			if (pScriptAction->getNumParameters() == 2)
-			{
-				pScriptAction->m_numParms = 3;
-				pScriptAction->m_parms[2] = newInstance(Parameter)(Parameter::SIDE);
-			}
-			break;
-		case MAP_REVEAL_ALL:
-		case MAP_REVEAL_ALL_PERM:
-		case MAP_REVEAL_ALL_UNDO_PERM:
-		case MAP_SHROUD_ALL:
-			if (pScriptAction->getNumParameters() == 0)
-			{
-				pScriptAction->m_numParms = 1;
-				pScriptAction->m_parms[0] = newInstance(Parameter)(Parameter::SIDE);
-			}
-			break;
-		case SPEECH_PLAY:
-			if (pScriptAction->getNumParameters() == 1) 
-			{
-				pScriptAction->m_numParms = 2;
-				// Default it to TRUE, as per conversation with JohnL
-				pScriptAction->m_parms[1] = newInstance(Parameter)(Parameter::BOOLEAN, 1);
-				break;
-			}
-		case CAMERA_MOD_SET_FINAL_ZOOM:
-		case CAMERA_MOD_SET_FINAL_PITCH:
-			if (pScriptAction->getNumParameters() == 1)
-			{
-				pScriptAction->m_numParms = 3;
-				pScriptAction->m_parms[1] = newInstance(Parameter)(Parameter::PERCENT, 0.0f);
-				pScriptAction->m_parms[2] = newInstance(Parameter)(Parameter::PERCENT, 0.0f);
-			}
-			break;
-		case MOVE_CAMERA_TO:
-		case MOVE_CAMERA_ALONG_WAYPOINT_PATH:
-		case CAMERA_LOOK_TOWARD_OBJECT:
-			if (pScriptAction->getNumParameters() == 3)
-			{
-				pScriptAction->m_numParms = 5;
-				pScriptAction->m_parms[3] = newInstance(Parameter)(Parameter::REAL, 0.0f);
-				pScriptAction->m_parms[4] = newInstance(Parameter)(Parameter::REAL, 0.0f);
-			}
-			break;
-		case RESET_CAMERA:
-		case ZOOM_CAMERA:
-		case PITCH_CAMERA:
-		case ROTATE_CAMERA:
-			if (pScriptAction->getNumParameters() == 2)
-			{
-				pScriptAction->m_numParms = 4;
-				pScriptAction->m_parms[2] = newInstance(Parameter)(Parameter::REAL, 0.0f);
-				pScriptAction->m_parms[3] = newInstance(Parameter)(Parameter::REAL, 0.0f);
-			}
-			break;
-		case CAMERA_LOOK_TOWARD_WAYPOINT:
-			if (pScriptAction->getNumParameters() == 2)
-			{
-				pScriptAction->m_numParms = 5;
-				pScriptAction->m_parms[2] = newInstance(Parameter)(Parameter::REAL, 0.0f);
-				pScriptAction->m_parms[3] = newInstance(Parameter)(Parameter::REAL, 0.0f);
-				pScriptAction->m_parms[4] = newInstance(Parameter)(Parameter::BOOLEAN, FALSE);
-			}
-			else if (pScriptAction->getNumParameters() == 4)
-			{
-				pScriptAction->m_numParms = 5;
-				pScriptAction->m_parms[4] = newInstance(Parameter)(Parameter::BOOLEAN, FALSE);
-			}
-
-			break;
-	}
-
-	if (at->getNumParameters() != pScriptAction->getNumParameters()) {
-		// Invalid script [3/20/2003]
-		DEBUG_CRASH(("Invalid script action.  Making it noop. jba."));
-		pScriptAction->m_actionType = ScriptAction::NO_OP;
-		pScriptAction->m_numParms = 0;
-	}
-	DEBUG_ASSERTCRASH(file.atEndOfChunk(), ("Unexpected data left over."));	
-	return pScriptAction;
-}
+// ?ParseAction@ScriptAction@@KAPAV1@AAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z: retail body 0x00358370 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionParseAction.cpp; the Zero Hour body here was a second strong definition.
 
 /**
 * ScriptAction::ParseActionDataChunk - read an action chunk in a script list.
