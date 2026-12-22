@@ -688,31 +688,7 @@ void INI::parseMappedImage( INI *ini, void * /*instance*/, void *store, const vo
 /** Parse an audio event and assign to the 'AudioEventRTS*' at store */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/RTS/INIParseDynamicAudioEventRTSThunk.cpp
-// ?parseDynamicAudioEventRTS@INI@@ present-unmatched
-void INI::parseDynamicAudioEventRTS( INI *ini, void * /*instance*/, void *store, const void* userData )
-{
-	const char *token = ini->getNextToken();
-	DynamicAudioEventRTS** theSound = (DynamicAudioEventRTS**)store;
-	
-	// translate the string into a sound
-	if (stricmp(token, "NoSound") == 0) 
-	{
-		if (*theSound)
-		{
-			(*theSound)->deleteInstance();
-			*theSound = NULL;
-		}
-	}
-	else
-	{
-		if (*theSound == NULL)
-			*theSound = newInstance(DynamicAudioEventRTS);
-		(*theSound)->m_event.setEventName(AsciiString(token));
-	}
-	
-	if (*theSound)
-		TheAudio->getInfoForAudioEvent(&(*theSound)->m_event);
-}
+// ?parseDynamicAudioEventRTS@INI@@SAXPAV1@PAX1PBX@Z: retail body 0x0002E2DA lives in game/GameEngine/Source/Common/INI/INIParseDynamicAudioEventRTSThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Parse an audio event and assign to the 'AudioEventRTS*' at store */
