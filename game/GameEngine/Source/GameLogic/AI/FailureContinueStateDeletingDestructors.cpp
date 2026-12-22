@@ -29,7 +29,7 @@ class ContinueState : public State
 	friend void forceContinueStateDeletingDestructor();
 
 protected:
-	virtual ~ContinueState() {}
+	virtual ~ContinueState();
 };
 
 void forceFailureStateDeletingDestructor()
