@@ -40,29 +40,33 @@ public:
  void setMode(int bit,int value);
  unsigned char prefix[0x344]; unsigned char flags;
 };
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterSameMapStatus@@6B@");
+
 class PartitionFilter {
 public:
  PartitionFilter():next(0) {}
- virtual ~PartitionFilter() {}
- virtual Bool allow(Object *)=0;
+ inline ~PartitionFilter() { vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
  PartitionFilter *link(PartitionFilter *);
+ void *vptr;
  PartitionFilter *next;
 };
 class PartitionFilterSameMapStatus:public PartitionFilter {
 public:
- PartitionFilterSameMapStatus(const Object *p):source(p) {}
-protected: virtual Bool allow(Object *);
+ PartitionFilterSameMapStatus(const Object *p) {
+  vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterSameMapStatus@@6B@")));
+  source = p;
+ }
 private: const Object *source;
 };
 extern const void *g_010956C4[];
-class __declspec(novtable) Rva010956C4AttackFilter:public PartitionFilter {
+class Rva010956C4AttackFilter:public PartitionFilter {
 public:
  Rva010956C4AttackFilter(const Object *p,CommandSourceType c)
  {
   *reinterpret_cast<unsigned int *>(this)=(unsigned int)g_010956C4;
   source=p; command=c; attackType=0;
  }
-protected: virtual Bool allow(Object *);
 private: const Object *source; CommandSourceType command; int attackType;
 };
 class PartitionManager {

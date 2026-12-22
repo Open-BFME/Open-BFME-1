@@ -102,41 +102,49 @@ public:
     UInt m_privateStatus;
 };
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0025ED50ObjectFilter@@6B@");
+extern "C" void * const __identifier("??_7BfmeObjEQT@@6B@");
+extern "C" void * const __identifier("??_7Rva0025ED50RootFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva00260180SelfFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterValidCommandButtonTarget@@6B@");
+
 class PartitionFilter {
 public:
     PartitionFilter() : m_next(0) {}
-    virtual ~PartitionFilter() {}
-    virtual bool allow(Object *) = 0;
-    virtual int getPlayerMask();
+    inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
     PartitionFilter *link(PartitionFilter *);
+    void *m_vptr;
     PartitionFilter *m_next;
 };
 class Rva0025ED50ObjectFilter : public PartitionFilter {
 public:
-    Rva0025ED50ObjectFilter(Object *p) : m_object(p) {}
-    virtual ~Rva0025ED50ObjectFilter() {}
-    virtual bool allow(Object *);
+    Rva0025ED50ObjectFilter(Object *p) {
+        m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025ED50ObjectFilter@@6B@")));
+        m_object = p;
+    }
     Object *m_object;
 };
 class BfmeObjEQT : public PartitionFilter {
 public:
-    BfmeObjEQT(Object *p) : m_object(p) {}
-    virtual ~BfmeObjEQT() {}
-    virtual bool allow(Object *);
-    virtual int getPlayerMask();
+    BfmeObjEQT(Object *p) {
+        m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7BfmeObjEQT@@6B@")));
+        m_object = p;
+    }
     Object *m_object;
 };
 class Rva0025ED50RootFilter : public PartitionFilter {
 public:
-    Rva0025ED50RootFilter() {}
-    virtual ~Rva0025ED50RootFilter() {}
-    virtual bool allow(Object *);
+    Rva0025ED50RootFilter() {
+        m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025ED50RootFilter@@6B@")));
+    }
 };
 class Rva00260180SelfFilter : public PartitionFilter {
 public:
-    Rva00260180SelfFilter(Object *p) : m_object(p) {}
-    virtual ~Rva00260180SelfFilter() {}
-    virtual bool allow(Object *);
+    Rva00260180SelfFilter(Object *p) {
+        m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva00260180SelfFilter@@6B@")));
+        m_object = p;
+    }
     Object *m_object;
 };
 class PartitionFilterValidCommandButtonTarget : public PartitionFilter {
@@ -146,9 +154,10 @@ public:
     // constructor in the class; retail emitted it out of line next to the other
     // AutoAbilityBehavior bodies, and update() only matches with its body visible here.
     __declspec(noinline) PartitionFilterValidCommandButtonTarget(Object *source,
-        const CommandButton *button, bool match, CommandSourceType sourceType)
-        : m_source(source), m_commandButton(button), m_match(match), m_commandSource(sourceType) {}
-    virtual bool allow(Object *);
+        const CommandButton *button, bool match, CommandSourceType sourceType) {
+        m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterValidCommandButtonTarget@@6B@")));
+        m_source = source; m_commandButton = button; m_match = match; m_commandSource = sourceType;
+    }
     Object *m_source;
     const CommandButton *m_commandButton;
     bool m_match;
@@ -159,8 +168,6 @@ public:
     // Retail 0x00160CE0 through ILT 0x00034BB7 (symbols.csv pin). This is Zero Hour's
     // signature; ilt_oracle confirms it and contradicts the other eleven tried.
     PartitionFilterPlayerAffiliation(const Player *player, unsigned int whichAffiliation, bool match);
-    virtual bool allow(Object *);
-    virtual int getPlayerMask();
     const Player *m_player;
     bool m_match;
     unsigned int m_affiliation;
