@@ -1,8 +1,12 @@
-// ?apply@Rva00077ce0@@QAEXH@Z
-// partial score=0.9764 date=2026-10-11
-// cl: /DNDEBUG /MD /EHsc /Od /Ob0 /Og
+// ?apply@Rva00077ce0@@QAEXK@Z
+// cl: /DNDEBUG /MD /EHsc /O2 /Ob2
 // stlport
 // Decoded 0x00077CE0; unsigned keys and copied key-pointer value.
+// SecuROM post-link marker blocks (push eax / mov eax,0xCFCECDCC /
+// mov eax,OFFSET marker / mov eax,0 x2 / pop eax) are a proven codegen
+// blocker: the label demotes the function to /Odty-style code and the
+// inline candidates reserve the 28-byte frame region (see
+// targets/game/reverse/attempt_support/20261106-00077ce0-marker-stream-frame.md).
 
 #include <map>
 #include <set>
@@ -26,17 +30,38 @@ BfmeTreeYK *bfmeTreeYK();
 class Rva00077C70Receiver
 {
 public:
-    void method(int key);
-    bool flag;
+    void method(unsigned long key)
+    {
+        __asm {
+            push eax
+            mov eax, 0CFCECDCCh
+        rva00077c70Marker:
+            mov eax, OFFSET rva00077c70Marker
+            mov eax, 0
+            mov eax, 0
+            mov eax, 0CFCECDCCh
+            pop eax
+        }
+        ((_STL::set<unsigned long> *)bfmeTreeYN())->insert(key);
+        __asm {
+            push eax
+            mov eax, 0CFCECDCCh
+            mov eax, OFFSET rva00077c70Marker
+            mov eax, 0
+            mov eax, 0
+            mov eax, 0CECDCCCBh
+            pop eax
+        }
+    }
 };
 class Rva00077ce0
 {
 public:
-    void apply(int key);
+    void apply(unsigned long key);
 };
 
-// ?apply@Rva00077ce0@@QAEXH@Z
-void Rva00077ce0::apply(int key)
+// ?apply@Rva00077ce0@@QAEXK@Z
+void Rva00077ce0::apply(unsigned long key)
 {
     __asm {
         push eax
@@ -48,12 +73,12 @@ void Rva00077ce0::apply(int key)
         mov eax, 0CFCECDCCh
         pop eax
     }
-    typedef _STL::set<unsigned int> Set;
-    typedef _STL::map<unsigned int, ModifierRecord *> Map;
-    Set::iterator range1first = ((Set *)bfmeTreeYN())->find(reinterpret_cast<const unsigned int &>(key));
+    typedef _STL::set<unsigned long> Set;
+    typedef _STL::map<unsigned long, ModifierRecord *> Map;
+    Set::iterator range1first = ((Set *)bfmeTreeYN())->find(key);
     if (range1first == ((Set *)bfmeTreeYN())->end())
     {
-        Map::iterator range2first = ((Map *)bfmeTreeYK())->find(reinterpret_cast<const unsigned int &>(key));
+        Map::iterator range2first = ((Map *)bfmeTreeYK())->find(key);
         if (range2first != ((Map *)bfmeTreeYK())->end())
         {
             ModifierRecord *rec;
