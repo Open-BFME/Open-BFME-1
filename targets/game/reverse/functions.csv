@@ -38124,7 +38124,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c1c559@@YAXXZ,,0x00C1C559,25,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c559
 ?d_00c1c939@@YAXXZ,,0x00C1C939,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c939
 ?d_00c1c958@@YAXXZ,,0x00C1C958,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c958
-?d_00c1ce50@@YAXXZ,,0x00C1CE50,22,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101ce50
 ?d_00c1f8b9@@YAXXZ,,0x00C1F8B9,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101f8b9
 ?d_00c1fd60@@YAXXZ,,0x00C1FD60,11,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101fd60
 ?d_00c20b7b@@YAXXZ,,0x00C20B7B,22,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@01020b7b
@@ -173469,3 +173468,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?Rva00C08E90Cleanup@@YAXXZ,,0x00C08E90,25,game/GameEngine/Source/Common/SkirmishBattleHonors_getPreferredSide.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L33228;parent=?getPreferredSide@SkirmishBattleHonors@@QAE?AVAsciiString@@XZ;identical 25-byte cleanup bytes as 0x00BF66A0;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
 ?Rva00C22240Cleanup@@YAXXZ,,0x00C22240,25,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LANPreferences_getUserName.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L5327;parent=?getUserName@LANPreferences@@QAE?AVUnicodeString@@XZ;identical 25-byte cleanup bytes as 0x00BF5388;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
 ?Rva00C3E998Cleanup@@YAXXZ,,0x00C3E998,39,game/GameEngine/Source/Common/System/SaveGame/GameStateDtorThunk.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L5354;parent=??1GameState@@UAE@XZ;identical 39-byte cleanup bytes as 0x00BFDC78;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
+?Rva00C1CE50Cleanup@@YAXXZ,,0x00C1CE50,22,game/GameEngine/Source/GameLogic/Object/Behavior/FlightDeckBehaviorRunwayInfoDestructor.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L879;parent=??1RunwayInfo@FlightDeckBehavior@@QAE@XZ;identical 22-byte cleanup bytes as 0x00C13700;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
