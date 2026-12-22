@@ -237,14 +237,18 @@ public:
 	virtual Real RvaBodySlot05() = 0;
 };
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterPlayerAffiliation@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterAcceptByKindOf@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) { }
-	virtual ~PartitionFilter() { }
-	virtual Bool allow(Object *object) = 0;
+	inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
 	PartitionFilter *link(PartitionFilter *next);
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -253,9 +257,12 @@ class PartitionFilterPlayerAffiliation : public PartitionFilter
 public:
 	PartitionFilterPlayerAffiliation(const Player *player,
 		unsigned int affiliation, Bool match)
-		: m_player(player), m_match(match), m_affiliation(affiliation) { }
-
-	virtual Bool allow(Object *object);
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterPlayerAffiliation@@6B@")));
+		m_player = player;
+		m_match = match;
+		m_affiliation = affiliation;
+	}
 
 private:
 	const Player *m_player;
@@ -268,8 +275,10 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear)
-		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) { }
-	virtual Bool allow(Object *object);
+		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear)
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterAcceptByKindOf@@6B@")));
+	}
 
 private:
 	KindOfMaskType m_mustBeSet;
