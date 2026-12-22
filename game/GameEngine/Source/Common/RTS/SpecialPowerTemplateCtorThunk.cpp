@@ -17,13 +17,21 @@ public:
 	virtual ~AudioEventRTS();
 };
 
+extern "C" const int __identifier("??_7Overridable@@6B@")[];
+extern "C" const int __identifier("??_7SpecialPowerTemplate@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Overridable.h
 class Overridable
 {
 protected:
 	__forceinline Overridable() : m_nextOverride(0), m_isOverride(false) {}
-	virtual ~Overridable();
+	__forceinline Overridable(void *vptr) : m_nextOverride(0), m_isOverride(false) { m_vptr = vptr; }
+	inline ~Overridable()
+	{
+		m_vptr = const_cast<int *>(__identifier("??_7Overridable@@6B@"));
+	}
 
+	void *m_vptr;
 	Overridable *m_nextOverride;
 	bool m_isOverride;
 };
@@ -55,6 +63,7 @@ private:
 
 // ??0SpecialPowerTemplate@@QAE@XZ
 SpecialPowerTemplate::SpecialPowerTemplate()
+	: Overridable(const_cast<int *>(__identifier("??_7SpecialPowerTemplate@@6B@")))
 {
 	m_id = 0;
 	m_type = 0;

@@ -25,13 +25,16 @@
 // those seven carry reference names; BFME's five -1 words have no counterpart
 // there and nothing in this body says what they are, so they stay unnamed.
 
+extern "C" const int __identifier("??_7RankInfo@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Overridable.h
 class Overridable
 {
 public:
 	Overridable() : m_nextOverride(0), m_isAllocatedOverride(0) {}
+	Overridable(void *vptr) : m_nextOverride(0), m_isAllocatedOverride(0) { m_vptr = vptr; }
 
-	virtual void overridableAnchor();
+	void *m_vptr;
 
 private:
 	Overridable *m_nextOverride;
@@ -72,6 +75,7 @@ public:
 };
 
 RankInfo::RankInfo()
+	: Overridable(const_cast<int *>(__identifier("??_7RankInfo@@6B@")))
 {
 	m_skillPointsNeeded = 0;
 	_bfme_14 = -1;
