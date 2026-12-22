@@ -695,17 +695,7 @@ Bool Drawable::clientOnly_getFirstRenderObjInfo(Coord3D* pos, Real* boundingSphe
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/BfmeThreeHundredNine.cpp
-// ?getProjectileLaunchOffset@Drawable@@QBE_NW4WeaponSlotType@@HPAVMatrix3D@@W4WhichTurretType@@PAUCoord3D@@3@Z present-unmatched
-Bool Drawable::getProjectileLaunchOffset(WeaponSlotType wslot, Int specificBarrelToUse, Matrix3D* launchPos, WhichTurretType tur, Coord3D* turretRotPos, Coord3D* turretPitchPos) const
-{
-	for (const DrawModule** dm = getDrawModules(); *dm; ++dm)
-	{
-		const ObjectDrawInterface* di = (*dm)->getObjectDrawInterface();
-		if (di && di->getProjectileLaunchOffset(m_conditionState, wslot, specificBarrelToUse, launchPos, tur, turretRotPos, turretPitchPos))
-			return true;
-	}
-	return false;
-}
+// ?getProjectileLaunchOffset@Drawable@@QBE_NW4WeaponSlotType@@HPAVMatrix3D@@W4WhichTurretType@@PAUCoord3D@@3@Z: retail body 0x0041B9C0 lives in game/GameEngine/Source/GameClient/DrawableBFME.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // Drawable::setAnimationLoopDuration: retail body (0x00413490) in DrawableBFME.cpp.
@@ -4109,25 +4099,7 @@ void Drawable::enableAmbientSound( Bool enable )
 //-------------------------------------------------------------------------------------------------
 // Enable and disable sound because the map designer wants us too
 // byte-exact reconstruction: game/GameEngine/Source/Common/BfmeThreeHundredNine.cpp
-// ?enableAmbientSoundFromScript@Drawable@@QAEX_N@Z present-unmatched
-void Drawable::enableAmbientSoundFromScript( Bool enable )
-{
-  // Note: deliberately skipping if( m_ambientSoundEnabledFromScript == enable ) check here
-  // Allow ENABLE_OBJECT_SOUND to trigger one-shot attached sound multiple times
-
-  m_ambientSoundEnabledFromScript = enable;
-  if( enable )
-  {
-    if ( m_ambientSoundEnabled )
-    {
-      startAmbientSound();
-    }
-  }
-  else
-  {
-    stopAmbientSound();
-  }
-}
+// ?enableAmbientSoundFromScript@Drawable@@QAEX_N@Z: retail body 0x0041B040 lives in game/GameEngine/Source/GameClient/DrawableBFME.cpp; the Zero Hour body here was a second strong definition.
 
 
 //-------------------------------------------------------------------------------------------------
