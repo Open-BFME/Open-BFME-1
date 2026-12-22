@@ -301,10 +301,33 @@ protected:
 
 };
 
-class PartitionFilter {public:PartitionFilter():next(0){} virtual ~PartitionFilter(){} virtual bool allow(Object*)=0;virtual int getPlayerMask();PartitionFilter *link(PartitionFilter*);PartitionFilter *next;};
-class PartitionFilterSameMapStatus:public PartitionFilter {public:PartitionFilterSameMapStatus(Object*o):obj(o){} virtual ~PartitionFilterSameMapStatus(){} virtual bool allow(Object*);Object*obj;};
-class PartitionFilterAcceptByKindOf:public PartitionFilter {public:PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&);virtual ~PartitionFilterAcceptByKindOf(){}virtual bool allow(Object*);BitFlags<192> yes,no;};
-class PartitionFilterRelationship:public PartitionFilter {public:PartitionFilterRelationship(Object*o,int f,bool b):obj(o),flags(f),flag(b){}virtual ~PartitionFilterRelationship(){}virtual bool allow(Object*);virtual int getPlayerMask();Object*obj;int flags;bool flag;};
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterSameMapStatus@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterRelationship@@6B@");
+
+class PartitionFilter {
+public:
+ PartitionFilter():next(0){}
+ inline ~PartitionFilter(){vptr=const_cast<void*>(static_cast<const void*>(&__identifier("??_7PartitionFilter@@6B@")));}
+ PartitionFilter *link(PartitionFilter*);
+ void *vptr;
+ PartitionFilter *next;
+};
+class PartitionFilterSameMapStatus:public PartitionFilter {
+public:
+ PartitionFilterSameMapStatus(Object*o){vptr=const_cast<void*>(static_cast<const void*>(&__identifier("??_7PartitionFilterSameMapStatus@@6B@")));obj=o;}
+ Object*obj;
+};
+class PartitionFilterAcceptByKindOf:public PartitionFilter {
+public:
+ PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&);
+ BitFlags<192> yes,no;
+};
+class PartitionFilterRelationship:public PartitionFilter {
+public:
+ PartitionFilterRelationship(Object*o,int f,bool b){vptr=const_cast<void*>(static_cast<const void*>(&__identifier("??_7PartitionFilterRelationship@@6B@")));obj=o;flags=f;flag=b;}
+ Object*obj;int flags;bool flag;
+};
 
 struct Rva002AB690Entry{Object *obj;unsigned value;};
 struct Rva002AB690ResultData{std::vector<Rva002AB690Entry> entries;Rva002AB690Entry* current;int references;};

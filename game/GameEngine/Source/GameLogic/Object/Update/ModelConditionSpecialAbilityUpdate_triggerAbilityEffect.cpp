@@ -50,26 +50,27 @@ extern void j_00027958();	// ILT onto 0x001DCDB0 (table 0x00C85DD0 slot [1])
 extern void j_0000992b();	// ILT onto ?allow@PartitionFilterPlayerAffiliation@@MAE_NPAVObject@@@Z (0x001DD140)
 extern void j_00037d30();	// ILT onto ?queryMask@Rva001DD100PlayerMaskQuery@@QBEIXZ (0x001DD100)
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterSameMapStatus@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterPlayerAffiliation@@6B@");
+
 class PartitionFilter
 {
 public:
     PartitionFilter() : m_next(0) {}
-    virtual ~PartitionFilter() {}
-    virtual Bool allow(Object *) = 0;
-    virtual Int getPlayerMask();
+    inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
     PartitionFilter *link(PartitionFilter *next);
+    void *m_vptr;
     PartitionFilter *m_next;
 };
 
 class PartitionFilterSameMapStatus : public PartitionFilter
 {
 public:
-    explicit PartitionFilterSameMapStatus(const Object *object) : m_object(object) {}
-    virtual ~PartitionFilterSameMapStatus() {}
-    virtual Bool allow(Object *object)
+    explicit PartitionFilterSameMapStatus(const Object *object)
     {
-        typedef Bool (__stdcall *Call)(Object *);
-        return ((Call)j_00027958)(object);
+        m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterSameMapStatus@@6B@")));
+        m_object = object;
     }
     const Object *m_object;
 };
@@ -78,17 +79,11 @@ class PartitionFilterPlayerAffiliation : public PartitionFilter
 {
 public:
     PartitionFilterPlayerAffiliation(Player *player, UnsignedInt affiliation, Bool match)
-        : m_player(player), m_match(match), m_affiliation(affiliation) {}
-    virtual ~PartitionFilterPlayerAffiliation() {}
-    virtual Bool allow(Object *object)
     {
-        typedef Bool (__stdcall *Call)(Object *);
-        return ((Call)j_0000992b)(object);
-    }
-    virtual Int getPlayerMask()
-    {
-        typedef Int (__fastcall *Call)(void *);
-        return ((Call)j_00037d30)(this);
+        m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterPlayerAffiliation@@6B@")));
+        m_player = player;
+        m_match = match;
+        m_affiliation = affiliation;
     }
     Player *m_player;
     Bool m_match;

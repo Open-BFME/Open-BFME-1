@@ -38,14 +38,19 @@ enum SpecialPowerType
 	RVA0025F2D0_SPECIAL_POWER_TYPE_27 = 0x27
 };
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7Rva0025F2D0KindOfAnyFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterRejectByObjectStatus@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterRelationship@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+	inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
 	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -56,15 +61,8 @@ class Rva0025F2D0KindOfAnyFilter : public PartitionFilter
 {
 public:
 	Rva0025F2D0KindOfAnyFilter(const Rva0025F2D0KindOfMask &mask)
-		: m_mask(mask) {}
-	virtual ~Rva0025F2D0KindOfAnyFilter() {}
-	// vtable ??_7Rva0025F2D0KindOfAnyFilter@@6B@ (0x010B243C) slot [1] is
-	// 0x00416F7C = ?j_00016f7c, the thunk onto 0x001DCCA0.
-	virtual Bool allow(Object *obj)
-	{
-		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)j_00016f7c)(obj);
-	}
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7Rva0025F2D0KindOfAnyFilter@@6B@")))),
+		  m_mask(mask) {}
 	Rva0025F2D0KindOfMask m_mask;
 };
 
@@ -74,9 +72,8 @@ public:
 	PartitionFilterRejectByObjectStatus(
 		const Rva0025F2D0ObjectStatusMask &mustSet,
 		const Rva0025F2D0ObjectStatusMask &mustClear)
-		: m_mustSet(mustSet), m_mustClear(mustClear) {}
-	virtual ~PartitionFilterRejectByObjectStatus() {}
-	virtual Bool allow(Object *);
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterRejectByObjectStatus@@6B@")))),
+		  m_mustSet(mustSet), m_mustClear(mustClear) {}
 	Rva0025F2D0ObjectStatusMask m_mustSet;
 	Rva0025F2D0ObjectStatusMask m_mustClear;
 };
@@ -85,10 +82,12 @@ class PartitionFilterRelationship : public PartitionFilter
 {
 public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
-		: m_object(object), m_flags(flags), m_match(match) {}
-	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterRelationship@@6B@")));
+		m_object = object;
+		m_flags = flags;
+		m_match = match;
+	}
 	Object *m_object;
 	Int m_flags;
 	Bool m_match;
