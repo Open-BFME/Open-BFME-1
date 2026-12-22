@@ -56,19 +56,19 @@ namespace _STL
 void j_0003b9e4();	// ILT onto ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0)
 void j_000034db();	// ILT onto ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterAcceptByKindOf@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterRelationship@@6B@");
+
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask()
-	{
-		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_0003b9e4)(this);
-	}
+	PartitionFilter(void *vptr) : m_vptr(vptr), m_next(0) {}
+	inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
 
 	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -78,9 +78,8 @@ public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(
 		const Rva002622D0KindOfMask &mustBeSet,
 		const Rva002622D0KindOfMask &mustBeClear)
-		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterAcceptByKindOf@@6B@")))),
+		  m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
 
 	Rva002622D0KindOfMask m_mustBeSet;
 	Rva002622D0KindOfMask m_mustBeClear;
@@ -90,13 +89,11 @@ class PartitionFilterRelationship : public PartitionFilter
 {
 public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
-		: m_object(object), m_flags(flags), m_match(match) {}
-	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask()
 	{
-		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_000034db)(this);
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterRelationship@@6B@")));
+		m_object = object;
+		m_flags = flags;
+		m_match = match;
 	}
 
 	Object *m_object;

@@ -246,35 +246,35 @@ extern GameLogic *TheGameLogic;
 extern InGameUI *TheInGameUI;
 
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterAcceptByKindOf@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterSameMapStatus@@6B@");
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
+	PartitionFilter(void *vptr) : m_vptr(vptr), m_next(0) {}
+	inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
 	PartitionFilter *link(PartitionFilter *next);
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
 // Retail 0x01097144 is already recorded as
 // ??_7Rva0016A9F0FunctorValueWrapper@@6B@ (dir32_addresses.csv); both private
-// views of this filter spell it themselves, so both stamp. novtable suppresses
-// the private table and the ctor stores the recorded one -- first, before the
-// member store, which is the order retail emits.
-// retired debt: ??_7PartitionFilterSamePlayer@@6B@ replaced with ??_7Rva0016A9F0FunctorValueWrapper@@6B@
+// views of this filter spell it themselves, so both stamp.
 extern "C" void *__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@")[];
-class __declspec(novtable) PartitionFilterSamePlayer : public PartitionFilter
+class PartitionFilterSamePlayer : public PartitionFilter
 {
 public:
 	PartitionFilterSamePlayer(const Player *player)
 	{
-		*(volatile void **)this = (void *)__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@");
+		m_vptr = (void *)__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@");
 		m_player = player;
 	}
-	virtual ~PartitionFilterSamePlayer() {}
-	virtual Bool allow(Object *obj);
 
 private:
 	const Player *m_player;
@@ -301,14 +301,9 @@ extern const KindOfMaskType KINDOFMASK_NONE;
 class PartitionFilterAcceptByKindOf : public PartitionFilter
 {
 public:
-	// 0x000C3DD0 (ILT 0x000382FD). Visible but out of line, as in
-	// Weapon_bfmeCanAffect.cpp: seeing that the masks are only copied lets
-	// VC7.1 reuse the STRUCTURE mask's stack slot for the SamePlayer filter
-	// built after it, which is retail's 0x68-byte frame.
 	__declspec(noinline) PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet, const KindOfMaskType &mustBeClear)
-		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *obj);
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterAcceptByKindOf@@6B@")))),
+		  m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
 
 private:
 	KindOfMaskType m_mustBeSet, m_mustBeClear;
@@ -317,9 +312,11 @@ private:
 class PartitionFilterSameMapStatus : public PartitionFilter
 {
 public:
-	PartitionFilterSameMapStatus(const Object *obj) : m_obj(obj) {}
-	virtual ~PartitionFilterSameMapStatus() {}
-	virtual Bool allow(Object *obj);
+	PartitionFilterSameMapStatus(const Object *obj)
+	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterSameMapStatus@@6B@")));
+		m_obj = obj;
+	}
 
 private:
 	const Object *m_obj;
