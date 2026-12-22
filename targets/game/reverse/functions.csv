@@ -38192,7 +38192,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c55644@@YAXXZ,,0x00C55644,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01055644
 ?d_00c5566b@@YAXXZ,,0x00C5566B,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105566b
 ?d_00c5568a@@YAXXZ,,0x00C5568A,33,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105568a
-?d_00c56490@@YAXXZ,,0x00C56490,25,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056490
 ?d_00c56f60@@YAXXZ,,0x00C56F60,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f60
 ?d_00c56f6f@@YAXXZ,,0x00C56F6F,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f6f
 ?d_00c56f7e@@YAXXZ,,0x00C56F7E,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f7e
@@ -173469,3 +173468,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ??1MobMemberSlavedUpdate@@UAE@XZ,,0x001FB0C0,226,game/GameEngine/Source/GameLogic/Object/Update/MobMemberSlavedUpdateDestructor.cpp,matched,EXACT 226B; BFME2 donor FireWeaponWhenDamagedBehavior dtor under recorded MobMemberSlavedUpdate names;model=Muse-Glimmer-1.5-30B-Unbound;host=zerout-VirtualBox
 ??_GMobMemberSlavedUpdate@@UAEPAXI@Z,,0x001FB900,30,game/GameEngine/Source/GameLogic/Object/Update/MobMemberSlavedUpdateDeletingDestructor.cpp,matched,EXACT 30B BFME2 donor FireWeaponWhenDamagedBehavior deleting dtor recorded vtable names;model=Muse-Glimmer-1.5-30B-Unbound;host=zerout-VirtualBox
 ?Rva009C2CE0@@YAXPBF0PAF@Z,,0x009C2CE0,2374,game/gen_small/Rva009C2CE0.cpp,matched,EXACT 2374B naked MMX body; entry push order edx ecx ebx;model=Muse-Glimmer-1.5-30B-Unbound;host=zerout-VirtualBox
+?Rva00C56490Cleanup@@YAXXZ,,0x00C56490,25,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_getPasswordForEmail_Thunk.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L396;parent=?getPasswordForEmail@GameSpyLoginPreferences@@QAE?AVAsciiString@@V2@@Z;identical AsciiString cleanup bytes;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
