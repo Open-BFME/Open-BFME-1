@@ -105,8 +105,8 @@ Bool AISkirmishPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString
 				// BFME's AsciiString methods are StringBase<char>'s; calling it directly
 				// (not through ascii_string.h's forwarding inline) keeps retail's registers.
 				((StringBase<char> *)&teamStr)->concat(*(const StringBase<char> *)&order->m_thing->getName());
-				teamStr.concat(" for ");
-				teamStr.concat(teamName);
+				((StringBase<char> *)&teamStr)->concat(" for ");
+				((StringBase<char> *)&teamStr)->concat(*(const StringBase<char> *)&teamName);
 				TheScriptEngine->AppendDebugMessage(teamStr, false);
 			}
 			return true;

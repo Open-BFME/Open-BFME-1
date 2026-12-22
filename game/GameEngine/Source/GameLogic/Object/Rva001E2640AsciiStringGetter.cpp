@@ -12,10 +12,8 @@
 #include "../../../Include/Common/ScalarTypes.h"
 #include <string.h>
 
-template <> inline bool StringBase<char>::isNotEmpty() const
-{
-	return m_data && m_data->length != 0;
-}
+struct Rva001E2640AsciiView { struct Header { int ref; unsigned short length; unsigned short cap; } *m_data; };
+static inline bool rva001E2640IsNotEmpty(const AsciiString &s) { const Rva001E2640AsciiView &v = (const Rva001E2640AsciiView &)s; return v.m_data && v.m_data->length != 0; }
 
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
@@ -100,7 +98,7 @@ Coord3D WeaponTemplate::adjustTargetPositionOnVictim(
 	typedef bool (Object::*BoneQuery)(const char *, Coord3D *, Matrix3D *) const;
 	union { void (*symbol)(); BoneQuery member; } bone;
 	bone.symbol = __identifier("?getSingleLogicalBonePosition@Object@@QBE_NPBDPAUCoord3D@@PAVMatrix3D@@@Z");
-	if (preferredTargetBone.isNotEmpty() &&
+	if (rva001E2640IsNotEmpty(preferredTargetBone) &&
 		(victim->*bone.member)(preferredTargetBone.str(), &pos, 0))
 	{
 		return pos;

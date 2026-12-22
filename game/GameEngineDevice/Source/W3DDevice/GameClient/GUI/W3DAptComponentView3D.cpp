@@ -43,11 +43,11 @@ public:
 	AsciiString(const AsciiString &other) : StringBase<char>(other) {}
 	~AsciiString() {}
 
-	void concat(const char *text)
+	void concatLocal(const char *text)
 	{
 		((StringBase<char> *)this)->StringBase<char>::concat(text);
 	}
-	void concat(const AsciiString &other)
+	void concatLocal(const AsciiString &other)
 	{
 		StringBase<char>::concat(*(const StringBase<char> *)&other);
 	}
@@ -128,8 +128,8 @@ bool Rva007896C0::bindHAnim(const AsciiString &name, Rva0078A5D0Owner *owner, in
 		return false;
 
 	AsciiString path(name);
-	path.concat(".");
-	path.concat(name);
+	path.concatLocal(".");
+	path.concatLocal(name);
 
 	if (FirstUpdateSubsystem)
 	{

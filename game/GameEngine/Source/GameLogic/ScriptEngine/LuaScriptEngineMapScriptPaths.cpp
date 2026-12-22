@@ -2,7 +2,8 @@
 // Reconstructs the Lua script path loader at retail RVA 0x002ECF40.
 
 #include "ascii_string.h"
-template <> inline bool StringBase<char>::isNotEmpty() const { return m_data != 0 && m_data->length != 0; }
+struct Rva002ECF40AsciiView { struct Header { int ref; unsigned short length; unsigned short cap; } *m_data; };
+static inline bool rva002ECF40IsNotEmpty(const AsciiString &s) { const Rva002ECF40AsciiView &v = (const Rva002ECF40AsciiView &)s; return v.m_data != 0 && v.m_data->length != 0; }
 #include <string.h>
 #include <stdio.h>
 
@@ -45,7 +46,7 @@ extern FileSystem *TheFileSystem;
 void LuaScriptEngine::rva002ECF40(const AsciiString &mapName)
 {
     rva002EC990RegisterScriptFunctions();
-    if (mapName.isNotEmpty())
+    if (rva002ECF40IsNotEmpty(mapName))
     {
         char mapPath[260];
         memset(mapPath, 0, sizeof(mapPath));

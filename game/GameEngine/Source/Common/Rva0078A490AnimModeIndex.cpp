@@ -24,12 +24,12 @@ public:
 		T data[1];
 	};
 
-	int compareNoCase(const T *str) const
+	int compareNoCaseLocal(const T *str) const
 	{
-		return compareNoCase(str, str ? (int)strlen(str) : 0);
+		return compareNoCaseLocal(str, str ? (int)strlen(str) : 0);
 	}
 
-	int compareNoCase(const T *str, int len) const
+	int compareNoCaseLocal(const T *str, int len) const
 	{
 		const int myLen = m_data ? m_data->length : 0;
 		const T *data = m_data ? &m_data->data[0] : "";
@@ -54,7 +54,7 @@ int __cdecl bfmeComputeQW(void *item)
 	const AsciiString &name = *(const AsciiString *)item;
 	for (int i = 0; Rva012BB88CAnimModeNames[i]; ++i)
 	{
-		if (name.compareNoCase(Rva012BB88CAnimModeNames[i]) == 0)
+		if (name.compareNoCaseLocal(Rva012BB88CAnimModeNames[i]) == 0)
 			return i;
 	}
 	return 0;
