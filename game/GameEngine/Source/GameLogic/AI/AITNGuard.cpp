@@ -552,20 +552,13 @@ AITNGuardAttackAggressorState::AITNGuardAttackAggressorState( StateMachine *mach
 // Body in AITNGuardAttackAggressorState_onEnter.cpp (slot 4).
 
 //-------------------------------------------------------------------------------------------------
-// ?update@AITNGuardAttackAggressorState@@ present-unmatched
-StateReturnType AITNGuardAttackAggressorState::update( void )
-{	
-	if (m_attackState->getMachine()->getCurrentStateID() == AttackStateMachine::FIRE_WEAPON) {
-		Object *nemesis = TheGameLogic->findObjectByID(getGuardMachine()->getNemesisID());
-		Player *ownerPlayer = getMachineOwner()->getControllingPlayer();
-		TunnelTracker *tunnels = NULL;
-		if (ownerPlayer) {
-			tunnels = ownerPlayer->getTunnelSystem();
-		}
-		if (tunnels) tunnels->updateNemesis(nemesis);
-	}
-	return m_attackState->update();
-}
+// ?update@AITNGuardAttackAggressorState@@ lives in AITNGuardAttackAggressorState_update_Bfme.cpp
+// (retail 0x0018ABD0); the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these two inline rows; keep them emitted.
+// ?forceGetTunnelSystem@@YAPAXXZ absent-from-retail
+void *forceGetTunnelSystem() { TunnelTracker *(Player::*f)(void) = &Player::getTunnelSystem; return *(void **)&f; }
+// ?forceStateGetID@@YAPAXXZ absent-from-retail
+void *forceStateGetID() { StateID (State::*f)(void) const = &State::getID; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 // ?onExit@AITNGuardAttackAggressorState@@ present-unmatched
