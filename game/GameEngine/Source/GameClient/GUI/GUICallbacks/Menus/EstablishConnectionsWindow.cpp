@@ -49,6 +49,10 @@ public:
 
 extern NameKeyGenerator *TheNameKeyGenerator;
 
+// Keep a TU-local helper name so this TU does not emit colliding COMDATs for
+// BFMERetailAsciiString's ctor/dtor (retail carves ??1 at 0x0000D828).
+#define BFMERetailAsciiString BfmeRetString
+
 class BFMERetailAsciiString;
 
 template <typename T> class StringBase
