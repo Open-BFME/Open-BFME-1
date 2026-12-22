@@ -27,12 +27,15 @@ extern const BitFlags<192> KINDOFMASK_NONE;
 
 
 class Object;
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterAcceptByKindOf@@6B@");
+
 class PartitionFilter {
 public:
  PartitionFilter():m_next(0) {}
- virtual ~PartitionFilter() {}
- virtual bool allow(Object*)=0;
- virtual int getPlayerMask();
+ PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
+ inline ~PartitionFilter() { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
+ void *m_vptr;
  PartitionFilter *m_next;
 };
 extern "C" float __cdecl sinf(float value);
@@ -56,9 +59,9 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(
 		const BfmeSweepKindOfMask &mustBeSet,
-		const BfmeSweepKindOfMask &mustBeClear) : m_mustBeSet(mustBeSet),m_mustBeClear(mustBeClear) {}
- virtual ~PartitionFilterAcceptByKindOf() {}
- virtual bool allow(Object*);
+		const BfmeSweepKindOfMask &mustBeClear)
+		: PartitionFilter(const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterAcceptByKindOf@@6B@")))),
+		  m_mustBeSet(mustBeSet),m_mustBeClear(mustBeClear) {}
  BfmeSweepKindOfMask m_mustBeSet;
  BfmeSweepKindOfMask m_mustBeClear;
 };
