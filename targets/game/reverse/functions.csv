@@ -38197,7 +38197,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c57308@@YAXXZ,,0x00C57308,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01057308
 ?d_00c57317@@YAXXZ,,0x00C57317,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01057317
 ?d_00c5732e@@YAXXZ,,0x00C5732E,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105732e
-?d_00c57ad0@@YAXXZ,,0x00C57AD0,25,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01057ad0
 ?d_00c58780@@YAXXZ,,0x00C58780,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058780
 ?d_00c587d0@@YAXXZ,,0x00C587D0,11,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010587d0
 ?d_00c587db@@YAXXZ,,0x00C587DB,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010587db
@@ -173469,3 +173468,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?Rva00C1F7B8Cleanup@@YAXXZ,,0x00C1F7B8,39,game/GameEngine/Source/GameLogic/AI/AIDestructors.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L490;parent=??1AI@@UAE@XZ;identical 39-byte cleanup bytes as 0x00C04638;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
 ?Rva00C0B050Cleanup@@YAXXZ,,0x00C0B050,22,game/GameEngine/Source/GameLogic/Object/Behavior/DynamicPortalBehaviourRva001F96E0.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L6808;parent=?createWaypoints@DynamicPortalBehaviour@@QAEXXZ;identical 22-byte cleanup bytes as 0x00C0B0B0;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
 ?Rva00C1F973Cleanup@@YAXXZ,,0x00C1F973,17,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva00776AC0ModelTransfer.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L11815;parent=?rva00776AC0@Rva00776AC0Owner@@QAEXPAVXfer@@@Z;identical 17-byte cleanup bytes as 0x00C4FEFC;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
+?Rva00C57AD0Cleanup@@YAXXZ,,0x00C57AD0,25,game/Libraries/Source/EA/Apt/AptString/EAStringCReserveCtor.cpp,matched,authored C++ cleanup;gen-funclet;object-symbol=$L461;parent=?rva0089E930@EAStringC@@QBE?AV1@PBD@Z;identical 25-byte cleanup bytes as 0x00C57A80;model=opencode/opencode-go/deepseek-v4.1-flash;host=zerout-VirtualBox
