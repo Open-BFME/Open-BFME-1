@@ -8,6 +8,8 @@ namespace FXParticleSystem
 template<int N> class CategoryModuleTemplate
 {
 public:
+    // Declared only: the retail constructor lives in CategoryModuleTemplate8CtorThunk.cpp.
+    CategoryModuleTemplate();
     virtual ~CategoryModuleTemplate();
 private:
     unsigned char m_data[8];
