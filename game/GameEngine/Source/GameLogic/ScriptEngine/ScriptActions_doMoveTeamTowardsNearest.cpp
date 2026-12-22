@@ -135,15 +135,19 @@ public:
 
 class ThingFactory;
 
+extern "C" void * const __identifier("??_7PartitionFilter@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterThing@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterPolygonTrigger@@6B@");
+extern "C" void * const __identifier("??_7PartitionFilterSameMapStatus@@6B@");
+
 class PartitionFilter
 {
 public:
 	__forceinline PartitionFilter(void) { m_next = 0; }
-	virtual ~PartitionFilter(void) {}
-	virtual Bool allow(Object *object) = 0;
-	virtual Int getPlayerMask(void);
+	inline ~PartitionFilter(void) { m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilter@@6B@"))); }
 	PartitionFilter *link(PartitionFilter *next);
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -153,13 +157,12 @@ public:
 	__forceinline PartitionFilterThing(const ThingTemplate *thingTemplate, Bool match)
 		: PartitionFilter()
 	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterThing@@6B@")));
 		m_thingTemplate = thingTemplate;
 		m_match = match;
 	}
 
 protected:
-	virtual Bool allow(Object *object);
-
 	const ThingTemplate *m_thingTemplate;
 	Bool m_match;
 };
@@ -170,12 +173,11 @@ public:
 	__forceinline PartitionFilterPolygonTrigger(const PolygonTrigger *trigger)
 		: PartitionFilter()
 	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterPolygonTrigger@@6B@")));
 		m_trigger = trigger;
 	}
 
 protected:
-	virtual Bool allow(Object *object);
-
 	const PolygonTrigger *m_trigger;
 };
 
@@ -185,12 +187,11 @@ public:
 	__forceinline PartitionFilterSameMapStatus(const Object *object)
 		: PartitionFilter()
 	{
+		m_vptr = const_cast<void *>(static_cast<const void *>(&__identifier("??_7PartitionFilterSameMapStatus@@6B@")));
 		m_object = object;
 	}
 
 protected:
-	virtual Bool allow(Object *object);
-
 	const Object *m_object;
 };
 
