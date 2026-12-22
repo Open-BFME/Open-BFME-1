@@ -1544,24 +1544,7 @@ void BaseHeightMapRenderObjClass::freeScorchBuffers(void)
 //=============================================================================
 /** Allocates the vertex buffer and texture for scorches.*/
 //=============================================================================
-// ?allocateScorchBuffers@BaseHeightMapRenderObjClass@@IAEXXZ present-unmatched
-void BaseHeightMapRenderObjClass::allocateScorchBuffers(void)
-{
-	m_vertexScorch=NEW_REF(DX8VertexBufferClass,(DX8_FVF_XYZDUV1,MAX_SCORCH_VERTEX,DX8VertexBufferClass::USAGE_DEFAULT));
-	m_indexScorch=NEW_REF(DX8IndexBufferClass,((unsigned)MAX_SCORCH_INDEX, DX8IndexBufferClass::USAGE_DEFAULT));
-	m_scorchTexture=NEW ScorchTextureClass;
-	m_scorchesInBuffer = 0; // If we just allocated the buffers, we got no scorches in the buffer.
-	m_curNumScorchVertices=0;
-	m_curNumScorchIndices=0;
-#ifdef _DEBUG
-	Vector3 loc(4*MAP_XY_FACTOR,4*MAP_XY_FACTOR,0);
-	addScorch(loc, 1*MAP_XY_FACTOR, SCORCH_1);
-	loc.Y += 10*MAP_XY_FACTOR;
-	loc.X += 5*MAP_XY_FACTOR;
-	addScorch(loc, 3*MAP_XY_FACTOR, SCORCH_1);
-#endif
-
-}
+// ?allocateScorchBuffers@BaseHeightMapRenderObjClass@@IAEXXZ: retail body 0x006CB080 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMapRva006CB080.cpp; the Zero Hour body here was a second strong definition.
 
 //=============================================================================
 // BaseHeightMapRenderObjClass::updateScorches
