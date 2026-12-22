@@ -3111,20 +3111,7 @@ void NetPacket::readGameMessageArgumentFromPacket(GameMessageArgumentDataType ty
  * Reads the data portion of the frame message at this position in the packet.
  */
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/NetPacket_read.cpp
-// ?readFrameMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z present-unmatched
-NetCommandMsg * NetPacket::readFrameMessage(UnsignedByte *data, Int &i) {
-	NetFrameCommandMsg *msg = newInstance(NetFrameCommandMsg);
-
-//	DEBUG_LOG(("NetPacket::readFrameMessage, "));
-	UnsignedShort cmdCount = 0;
-
-	memcpy(&cmdCount, data + i, sizeof(UnsignedShort));
-	i += sizeof(UnsignedShort);
-	msg->setCommandCount(cmdCount);
-//	DEBUG_LOG(("command count = %d, ", cmdCount));
-
-	return msg;
-}
+// ?readFrameMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z: retail body 0x006789E0 lives in game/GameEngine/Source/GameNetwork/NetPacket_read.cpp; the Zero Hour body here was a second strong definition.
 
 /**
  * Reads the player leave message at this position in the packet.
