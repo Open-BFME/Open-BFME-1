@@ -392,14 +392,7 @@ HAnimClass* W3DAnimationInfo::getAnimHandle() const
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/Libraries/Source/WWVegas/WW3D2/W3DAnimationInfoDestructorThunk.cpp
-// ??1W3DAnimationInfo@@QAE@XZ present-unmatched
-W3DAnimationInfo::~W3DAnimationInfo() 
-{ 
-#ifdef RETAIN_ANIM_HANDLES
-	REF_PTR_RELEASE(m_handle); 
-	m_handle = NULL; 
-#endif
-}
+// ??1W3DAnimationInfo@@QAE@XZ: retail body 0x00020018 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DAnimationInfoDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ?preloadAssets@ModelConditionInfo@@QAEXW4TimeOfDay@@M@Z present-unmatched
@@ -1048,34 +1041,7 @@ void ModelConditionInfo::clear()
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/INI/ini_parsers.cpp
-// ??0W3DModelDrawModuleData@@QAE@XZ present-unmatched
-W3DModelDrawModuleData::W3DModelDrawModuleData() : 
-	m_validated(0),
-	m_okToChangeModelColor(false),
-  m_particlesAttachedToAnimatedBones(false),
-	m_animationsRequirePower(true),
-#ifdef CACHE_ATTACH_BONE
-	m_attachToDrawableBoneOffsetValid(false),
-#endif
-	m_minLODRequired(STATIC_GAME_LOD_LOW),
-	m_defaultState(-1)
-{
-	const Real MAX_SHIFT = 3.0f;			
-	const Real INITIAL_RECOIL_RATE = 2.0f;	
-	const Real RECOIL_DAMPING = 0.4f;	
-	const Real SETTLE_RATE = 0.065f;		
-
-	m_projectileBoneFeedbackEnabledSlots = 0;
-	m_initialRecoil = INITIAL_RECOIL_RATE;
-	m_maxRecoil = MAX_SHIFT;
-	m_recoilDamping = RECOIL_DAMPING;
-	m_recoilSettle = SETTLE_RATE;
-
-
-  m_receivesDynamicLights = TRUE;
-
-	// m_ignoreConditionStates defaults to all zero, which is what we want
-}
+// ??0W3DModelDrawModuleData@@QAE@XZ: retail body 0x002136E0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawModuleDataConstructorBfme.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ?validateStuffForTimeAndWeather@W3DModelDrawModuleData@@QBEXPBVDrawable@@_N1@Z present-unmatched
@@ -1148,11 +1114,7 @@ void W3DModelDrawModuleData::validateStuffForTimeAndWeather(const Drawable* draw
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawModuleDataDestructorThunk.cpp
-// ??1W3DModelDrawModuleData@@UAE@XZ present-unmatched
-W3DModelDrawModuleData::~W3DModelDrawModuleData()
-{
-	m_conditionStateMap.clear();
-}
+// ??1W3DModelDrawModuleData@@UAE@XZ: retail body 0x00213750 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawModuleDataDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ?preloadAssets@W3DModelDrawModuleData@@QBEXW4TimeOfDay@@M@Z present-unmatched
@@ -1230,36 +1192,7 @@ static void parseAsciiStringLC( INI* ini, void * /*instance*/, void *store, cons
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?buildFieldParse@W3DModelDrawModuleData@@ present-unmatched
-void W3DModelDrawModuleData::buildFieldParse(MultiIniFieldParse& p) 
-{
-  ModuleData::buildFieldParse(p);
-
-	static const FieldParse dataFieldParse[] = 
-	{
-		{ "InitialRecoilSpeed",	INI::parseVelocityReal, NULL, offsetof(W3DModelDrawModuleData, m_initialRecoil) },
-		{ "MaxRecoilDistance",	INI::parseReal, NULL, offsetof(W3DModelDrawModuleData, m_maxRecoil) },
-		{ "RecoilDamping",	INI::parseReal, NULL, offsetof(W3DModelDrawModuleData, m_recoilDamping) },
-		{ "RecoilSettleSpeed",	INI::parseVelocityReal, NULL, offsetof(W3DModelDrawModuleData, m_recoilSettle) },
-		{ "OkToChangeModelColor",	INI::parseBool, NULL, offsetof(W3DModelDrawModuleData, m_okToChangeModelColor) },
-		{ "AnimationsRequirePower",	INI::parseBool, NULL, offsetof(W3DModelDrawModuleData, m_animationsRequirePower) },
-		{ "ParticlesAttachedToAnimatedBones",	INI::parseBool, NULL, offsetof(W3DModelDrawModuleData, m_particlesAttachedToAnimatedBones) },
-		{ "MinLODRequired",		INI::parseStaticGameLODLevel,	NULL,	offsetof(W3DModelDrawModuleData, m_minLODRequired) },
-		{ "ProjectileBoneFeedbackEnabledSlots", INI::parseBitString32, TheWeaponSlotTypeNames, offsetof(W3DModelDrawModuleData, m_projectileBoneFeedbackEnabledSlots) },
-		{ "DefaultConditionState", W3DModelDrawModuleData::parseConditionState, (void*)PARSE_DEFAULT, 0 },
-		{ "ConditionState", W3DModelDrawModuleData::parseConditionState, (void*)PARSE_NORMAL, 0 },
-		{ "AliasConditionState", W3DModelDrawModuleData::parseConditionState, (void*)PARSE_ALIAS, 0 },
-		{ "TransitionState", W3DModelDrawModuleData::parseConditionState, (void*)PARSE_TRANSITION, 0 },
-		{ "TrackMarks", parseAsciiStringLC, NULL, offsetof(W3DModelDrawModuleData, m_trackFile) },
-		{ "ExtraPublicBone", INI::parseAsciiStringVectorAppend, NULL, offsetof(W3DModelDrawModuleData, m_extraPublicBones) },
-		{ "AttachToBoneInAnotherModule", parseAsciiStringLC, NULL, offsetof(W3DModelDrawModuleData, m_attachToDrawableBone) },
-		{ "IgnoreConditionStates", ModelConditionFlags::parseFromINI, NULL, offsetof(W3DModelDrawModuleData, m_ignoreConditionStates) },
-		{ "ReceivesDynamicLights", INI::parseBool, NULL, offsetof(W3DModelDrawModuleData, m_receivesDynamicLights) },
-    { 0, 0, 0, 0 }
-	};
-  p.add(dataFieldParse);
-
-}
+// ?buildFieldParse@W3DModelDrawModuleData@@SAXAAVMultiIniFieldParse@@@Z: retail body 0x0077D380 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawModuleData_buildFieldParse.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 enum AnimParseType
