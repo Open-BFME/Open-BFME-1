@@ -516,11 +516,7 @@ TeamFactory::TeamFactory()
 
 // ------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp
-// ??1TeamFactory@@UAE@XZ present-unmatched
-TeamFactory::~TeamFactory()
-{
-	clear();
-}
+// ??1TeamFactory@@UAE@XZ: retail body 0x000F74C0 lives in game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------
 // ?init@TeamFactory@@UAEXXZ present-unmatched
@@ -545,18 +541,7 @@ void TeamFactory::update( void )
 
 // ------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp
-// ?clear@TeamFactory@@QAEXXZ present-unmatched
-void TeamFactory::clear()
-{
-		// must remove it from the map before deleting the TeamProto, since
-		// the TeamProto will try to remove itself from the list when it goes away
-	TeamPrototypeMap tmp = m_prototypes;
-	m_prototypes.clear();
-	for (TeamPrototypeMap::iterator it = tmp.begin(); it != tmp.end(); ++it)
-	{
-		it->second->deleteInstance();
-	}
-}
+// ?clear@TeamFactory@@QAEXXZ: retail body 0x000F6CA0 lives in game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------
 // BFME does not keep the teams in a counted array, so there is no getNumTeams()
@@ -1233,32 +1218,7 @@ TeamPrototype::TeamPrototype( TeamFactory *tf,
 		}
 	}
 
-// ??1TeamPrototype@@MAE@XZ present-unmatched
-TeamPrototype::~TeamPrototype()
-{
-	removeAll_TeamInstanceList(deleteTeamCallback);
-
-	if (m_owningPlayer)
-		m_owningPlayer->removeTeamFromList(this);
-
-	if (m_factory)
-		m_factory->removeTeamPrototypeFromList(this);
-
-	if (m_productionConditionScript) 
-	{
-		m_productionConditionScript->deleteInstance();
-	}
-	m_productionConditionScript = NULL;
-
-	for (Int i = 0; i < MAX_GENERIC_SCRIPTS; ++i) 
-	{
-		if (m_genericScriptsToRun[i]) 
-		{
-			m_genericScriptsToRun[i]->deleteInstance();
-			m_genericScriptsToRun[i] = NULL;
-		}
-	}
-}
+// ??1TeamPrototype@@MAE@XZ: retail body 0x000F6E40 lives in game/GameEngine/Source/Common/RTS/TeamPrototypeDestructor.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------
 // ?getControllingPlayer@TeamPrototype@@QBEPAVPlayer@@XZ present-unmatched
