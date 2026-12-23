@@ -37954,7 +37954,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008b2f50@@YAXXZ,,0x008B2F50,2396,game/gen_asm/d_0084de40.asm,matched,gen-dump;switch-carved start=int3-aligned end=switch-table+int3 refs=0
 ?d_008b64e0@@YAXXZ,,0x008B64E0,65,game/GameEngine/Source/Common/LeapYearPredicateThunk.cpp,matched,object-symbol=?isLeapYear@@YG_NH@Z;Open-BFME5 clean C++ Gregorian leap-year predicate
 ?d_008b65e0@@YAXXZ,,0x008B65E0,207,game/gen_asm/d_008af650.asm,matched,gen-dump;ghidra=FUN_00cb65e0
-?d_008b8e70@@YAXXZ,,0x008B8E70,267,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00cb8e70
 ?d_008b9080@@YAXXZ,,0x008B9080,107,game/gen_asm/d_008a5160.asm,matched,gen-dump;int3-carved start=int3-aligned end=ret+int3 refs=0
 ?d_008bb1a0@@YAXXZ,,0x008BB1A0,96,game/GameEngine/Source/Common/Rva8BB1A0BoundsCheckThunk.cpp,matched,object-symbol=?contains@Rva8BB1A0BoundsCheckThunk@@QAE_NPAURva8BB1A0BoundsSource@@PAX@Z;Open-BFME5 clean C++ bounds check
 ?d_008bc120@@YAXXZ,,0x008BC120,544,game/gen_asm/d_008b9460.asm,matched,gen-dump;ghidra=FUN_00cbc120
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?winSetOwner@GameWindow@@QAEHPAV1@@Z,,0x00478D80,22,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,object-symbol=?winSetOwner@GameWindow@@QAEHPAV1@@Z;C++ alias;retail owner setter reached through ILT 0x00047230; BFME_WIN_AT +0x44 spelling matches winGetOwner
 ?rva0069AE40@Rva006B9320Owner@@AAE_NPAURva006B9320Request@@@Z,,0x0069AE40,90,game/GameEngineDevice/Source/MilesAudioDevice/Rva0069AE40RequestReady.cpp,matched,first test of the audio request dispatcher at 0x006B9320; address-derived name because the thunk order contradicts validate;model=claude-opus-5-6;host=vm
 ?rva003A50F0@Rva003A50F0Element@@QAEXXZ,,0x003A50F0,179,game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003A50F0ViewStep.cpp,matched,one step of the living world view towards its target; address-derived name kept from the draft;model=claude-opus-5-6;host=vm
+?bfmeBuildString1284@BfmeStringWriter1284@@QAEXPAVBfmeString1284@@H@Z,,0x008B8E70,267,game/GameEngine/Source/Common/BfmeStringWriter1284.cpp,matched,joins element names into one EA string; EA Apt library code without a thunk so the ILT oracle cannot test the name;model=claude-opus-5-6;host=vm
