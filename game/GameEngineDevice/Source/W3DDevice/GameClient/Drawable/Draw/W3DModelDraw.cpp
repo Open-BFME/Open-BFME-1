@@ -1809,9 +1809,9 @@ void W3DModelDraw::onDrawableBoundToObject(void)
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/W3DModelDrawDestructorThunk.cpp
+// byte-exact reconstruction: W3DModelDrawDestructor.cpp
 // ??1W3DModelDraw@@MAE@XZ present-unmatched
-#if 0 // non-retail Zero Hour copy; retail 0x0077B090 is W3DModelDrawDestructorThunk.cpp
+#if 0 // non-retail Zero Hour copy; retail 0x0077B090 is W3DModelDrawDestructor.cpp
 W3DModelDraw::~W3DModelDraw(void)
 {
 	if (m_trackRenderObject && TheTerrainTracksRenderObjClassSystem)

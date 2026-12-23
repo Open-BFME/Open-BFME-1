@@ -92414,6 +92414,7 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0UpgradeMux@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; FireWeaponWhenDamagedBehavior ctor calls it on +0x20 subobject
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
+??1Rva0076A8E0Vector@@QAE@XZ,0x0076A8E0,element destructor the W3DModelDraw destructor passes for its four 12-byte vectors at +0xAC; address-derived name
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
 ?Compute_Caps@DX8Caps@@QAEXW4WW3DFormat@@ABU_D3DADAPTER_IDENTIFIER8@@@Z,0x0091C230,public as in the Zero Hour header; replaces the private spelling nothing used
 ?checkDestinationRva003DF580@Pathfinder@@QAE_NPAVObject@@HHW4PathfindLayerEnum@@H_NPAPAHH@Z,0x00049F3F,address-qualified descriptive spelling of the 8-argument destination check at 0x003DF580; the CheckDestination trace in Pathfinder::findPath names it
