@@ -1,5 +1,3 @@
-// ?Visibility_Check@RTS3DScene@@UAEXPAVCameraClass@@@Z
-// partial score=0.3738 date=2026-10-03
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
@@ -28,7 +26,7 @@ inline const ThingTemplate *Thing::getTemplate() const {
 
 class Gen_00943CF0 { public: void update(void *); };
 class Rva00944430 { void rva00944430(void **, CameraClass *, const float *); friend class RTS3DScene; };
-class Gen_00410BA0 { public: int bfmeBusy() const; };
+class Drawable { public: bool isDrawableEffectivelyHidden() const; };
 class GlobalData;
 class GameLogic;
 extern GlobalData *TheGlobalData;
@@ -39,6 +37,7 @@ struct Rva00715DC0GlobalView {
  int m_maxVisibleOccluderObjects, m_maxVisibleOccludeeObjects, m_maxVisibleNonOccluderOrOccludeeObjects;
 };
 struct Rva00715DC0DrawableView {
+ Object *getObject() const { return m_object; }
  char pad0[0xb0]; float m_explicitOpacity, m_effectiveStealthOpacity;
  char pad1[0xfc-0xb8]; Object *m_object;
  char pad2[0x110-0x100]; unsigned m_status;
@@ -74,6 +73,13 @@ private:
 static __forceinline void clearPending00715DC0(MultiListClass<RenderObjClass> &pending) {
  while (pending.Peek_Head()!=0) pending.Remove_Head();
 }
+// Identity: the RTS3DScene constructor installs VA 0x01120BE0; slot 27 reaches
+// ILT 0x00010DF7 and then 0x00715DC0, the Zero Hour Visibility_Check slot.
+// RET 4 at 0x0071632C, then INT3 at 0x0071632F.
+// Drawable +0xFC is m_object; opacity +0xB0/+0xB4 is witnessed in the matched
+// RTS3DSceneRva00715530.cpp. The byte at +0x3B0 keeps its address name. The
+// GlobalData limits match the Zero Hour twin's classification arms and the
+// matched constructor. KindOf ordinals stay numeric; the mask is template+0xC8.
 void RTS3DScene::Visibility_Check(CameraClass *camera)
 {
  MultiListIterator<RenderObjClass> it(&pending);
@@ -94,9 +100,8 @@ void RTS3DScene::Visibility_Check(CameraClass *camera)
  if (ShaderClass::Is_Backface_Culling_Inverted()) {
   for (_STL::slist<RenderObjClass *>::iterator it=objects.begin(); it!=objects.end(); ++it) {
    robj=*it;
-   draw=0;
    info=static_cast<Rva00715DC0Info *>(robj->Get_User_Data());
-   if (info) draw=info->m_drawable;
+   draw=info ? info->m_drawable : 0;
    if (robj->Is_Force_Visible() ||
       ((!draw || (draw->m_status & 1) ||
        ((*reinterpret_cast<const unsigned char *>(reinterpret_cast<const char *>(reinterpret_cast<const Thing *>(draw)->getTemplate())+0xc8)&0x20)!=0)) &&
@@ -115,12 +120,13 @@ void RTS3DScene::Visibility_Check(CameraClass *camera)
    } else if (!robj->Is_Hidden()) {
     SphereClass sphere=robj->Get_Bounding_Sphere();
     sphere.Radius+=robj->_bfme_ro_get_8c();
-    if (!viewCamera->Cull_Sphere(sphere)) {
+    if (viewCamera->Cull_Sphere(sphere)) {
+    } else {
      visible.Add(robj); robj->Set_Visible((int)this, serial);
      info=static_cast<Rva00715DC0Info *>(robj->Get_User_Data());
 
      if (info && (draw=info->m_drawable)!=0) {
-      if (static_cast<unsigned char>(reinterpret_cast<const Gen_00410BA0 *>(draw)->bfmeBusy()) || draw->m_field3b0) {
+      if (reinterpret_cast<const Drawable *>(draw)->isDrawableEffectivelyHidden() || draw->m_field3b0) {
        visible.Remove(robj); robj->Set_Visible((int)this,0);
       } else {
        info->m_flags=0;
@@ -131,11 +137,12 @@ void RTS3DScene::Visibility_Check(CameraClass *camera)
         if (robj->Get_Render_Hook()) field890.push_back(robj);
         const Thing *thing=reinterpret_cast<const Thing *>(draw);
         if (thing->isKindOf((KindOfType)7) && m_numPotentialOccluders<DATA->m_maxVisibleOccluderObjects && !thing->isKindOf((KindOfType)110)) {
-         m_potentialOccluders[m_numPotentialOccluders++]=robj; info->m_flags|=2;
+         int index=m_numPotentialOccluders;
+         m_potentialOccluders[index]=robj; ++m_numPotentialOccluders; info->m_flags|=2;
         } else if (draw->m_object && draw->m_object->getControllingPlayer() &&
          (thing->isKindOf((KindOfType)8)||thing->isKindOf((KindOfType)10)||thing->isKindOf((KindOfType)9)||thing->isKindOf((KindOfType)11)) &&
          !thing->isKindOf((KindOfType)47) && !thing->isKindOf((KindOfType)88) &&
-         *reinterpret_cast<unsigned *>((char *)draw->m_object+0x330)<=currentFrame && m_numPotentialOccludees<DATA->m_maxVisibleOccludeeObjects) {
+         *reinterpret_cast<unsigned *>((char *)draw->getObject()+0x330)<=currentFrame && m_numPotentialOccludees<DATA->m_maxVisibleOccludeeObjects) {
           m_potentialOccludees[m_numPotentialOccludees++]=robj; info->m_flags|=4;
         } else if (!info->m_flags && m_numNonOccluderOrOccludee<DATA->m_maxVisibleNonOccluderOrOccludeeObjects) {
           m_nonOccludersOrOccludees[m_numNonOccluderOrOccludee++]=robj; info->m_flags|=16;
@@ -149,28 +156,3 @@ void RTS3DScene::Visibility_Check(CameraClass *camera)
  }
  for (RefMultiListIterator<RenderObjClass> it(&fieldD4); !it.Is_Done(); it.Next()) visible.Add(it.Peek_Obj());
 }
-
-/* BANK ONLY: full1391B Visibility_Check draft; not a production byte match.
-Identity: RTS3DScene constructor installs VA01120BE0; slot27 reaches ILT00010DF7
-then00715DC0, aligned with the ZH Visibility_Check slot. Retail RET4 at0071632C,
-INT3 at0071632F. Raw disassembly and Ghidra-created1391B function agree.
-The pending multilist contains RenderObjClass*, not spatial-cell receivers:
-9434E0 receives scene+34 and each pending object. Native slist node cleanup is8B;
-FuncInfo00E3C428 state0 dispatches C4C940 -> ILT2E866 ->712E90 (44B destructor).
-Layout: Drawable+FC=m_object (oracle); opacity+B0/B4 witnessed in matched
-RTS3DSceneRva00715530.cpp. Unknown shroud byte remains address-qualified.
-GlobalData+1B4 and+A44 are oracle witnesses; other limits match the ZH twin's
-classification arms and the already matched RTS3DScene constructor. KindOf
-ordinals remain numeric; BFME mask at template+C8, not reference+68.
-Callees were inventoried before writing. Native noinline vector push_back
-independently matches50B at715D40 modulo its overflow relocation; it removes
-false spills caused by a bodyless declaration. Its binding remains unverified.
-Native clear(), pending helper, and out-of-line final override restore the
-complete first212B and the1391B extent. Final draft differs at871 non-relocation
-bytes, first+D5; normalized instruction shape.974,16 structural differences,
-26 displaced relocation sites. Remaining camera/iterator homes and saved list
-receiver reloads affect both branches. No strict binding/EH gate passed.
-Failed levers: camera pointer/reference/register forms and const_iterator do
-not change code; explicit visible-list pointer only moves its initial spill.
-Do not promote this bank on normalized shape or matching size alone.
-*/
