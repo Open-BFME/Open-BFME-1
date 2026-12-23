@@ -36060,8 +36060,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0005c5c0@@YAXXZ,,0x0005C5C0,7,game/GameEngine/Source/Common/Offset94ByteGetterThunk.cpp,matched,object-symbol=?getValue@Offset94ByteGetterThunk@@QBEEXZ;Open-BFME5 clean C++ offset 94 byte getter
 ?d_0005c650@@YAXXZ,,0x0005C650,9,game/GameEngine/Source/Common/FirstWordZeroInitializerThunk.cpp,matched,object-symbol=?initialize@FirstWordZeroInitializerThunk@@QAEPAU1@XZ;Open-BFME5 clean C++ first word zero initializer
 ?d_0005c690@@YAXXZ,,0x0005C690,9,game/GameEngine/Source/Common/FirstWordZeroInitializerThunk.cpp,matched,object-symbol=?initializeAlternate@FirstWordZeroInitializerThunk@@QAEPAU1@XZ;Open-BFME5 clean C++ alternate first word zero initializer
-?d_0005d18d@@YAXXZ,,0x0005D18D,63,game/gen_asm/d_0001466e.asm,matched,gen-dump;ghidra=Catch@0045d18d
-?d_0005d1d2@@YAXXZ,,0x0005D1D2,78,game/gen_asm/d_0001466e.asm,matched,gen-dump;ghidra=FUN_0045d1d2
 ?d_0005d5a0@@YAXXZ,,0x0005D5A0,1,game/GameEngine/Source/Common/Rva0005D5A0Noop.cpp,matched,carved one-byte ret at 0x0005D5A0; one caller; identity remains address-derived
 ?d_0005d7e0@@YIXPAPAX@Z,,0x0005D7E0,18,game/GameEngine/Source/Common/Bfme5TinyFree18.cpp,matched,
 ?d_0005db90@@YAXXZ,,0x0005DB90,20,game/GameEngine/Source/Common/AlignUpThunk.cpp,matched,object-symbol=?alignUp@@YGKKK@Z;Open-BFME5 clean C++ stdcall alignment helper
@@ -173476,3 +173474,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z,,0x008B0EE0,7162,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,Apt object member lookup by name; BFME 2 donor AptCharacterObjectMemberLookup.cpp; all bytes and both switch tables match;model=claude-opus-5-6;host=vm
 ?lookup@Rva008C3E50@@UAEPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z,,0x008C3E50,21,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,virtual forwarder to the Apt object member lookup at 0x008B0EE0; replaces the wrong list equality reading;model=claude-opus-5-6;host=vm
 ?bfmeClipSegmentAt0018FBF0@PolygonTrigger@@QBE_NPAUCoord3D@@00_N@Z,,0x0018FBF0,951,game/GameEngine/Source/GameLogic/Map/PolygonTriggerClipSegment0018FBF0.cpp,matched,address-named PolygonTrigger clip and slide along the outline; BFME 2 donor 0x002E3AA8; caller 0x006DF730;model=claude-opus-5-6;host=vm
+?WndProc@@YGJPAUHWND__@@IIJ@Z,,0x0005CC20,1881,game/GameEngineDevice/Source/Win32Device/Common/WndProc.cpp,matched,Zero Hour Main/WinMain.cpp WndProc; registered by 0005F2B0 through ILT 0003206A; extent includes catch funclet and switch tables;model=claude-opus-5-6;host=vm
