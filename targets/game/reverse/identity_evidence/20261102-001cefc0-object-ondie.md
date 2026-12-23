@@ -50,3 +50,10 @@ and land with
 `add_match.py ?onDie@Object@@QAEXPAVDamageInfo@@@Z 0x1CEFC0 1493 <src> --correct-identity ??1InactiveBody@@UAE@XZ --identity-evidence <this file> --model <model>`.
 The naked lift TU must be emptied as part of the landing. The two consumer
 TUs need no changes (their externs resolve once the body exists).
+
+## Landed (2026-12-23)
+
+`game/GameEngine/Source/GameLogic/Object/ObjectOnDie.cpp` now matches the whole
+1493-byte extent as real C++, and the naked lift is gone. The last differences
+came from two spellings: the flag and status tests go through a real STLport
+`bitset::test`, and the EVA branch reads the team through an accessor.

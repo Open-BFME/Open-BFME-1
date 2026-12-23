@@ -1,17 +1,16 @@
-// ??1InactiveBody@@UAE@XZ
-// partial score=0.0 date=2026-10-26
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 #include <bitset>
 #include "../../Common/Thing/GameLogicObjectLookup.h"
+#include "../../../Include/Common/Enums/RadarEventType.h"
 
 // Object::onDie, retail 0x001CEFC0 (1493 bytes).  Identity: retail ILT
 // 0x0003369F jumps here and ilt_oracle CONFIRMS ?onDie@Object@@QAEXPAVDamageInfo@@@Z
 // there; the body ends `ret 4`.  The old ??1InactiveBody row on this address
 // was a misnaming (the InactiveBody destructor ILT 0x0003C867 goes to
-// 0x00213B70).  Evidence: identity_evidence/001cefc0-object-ondie.md.
+// 0x00213B70).  Evidence: identity_evidence/20261102-001cefc0-object-ondie.md.
 //
 // The Zero Hour body (upstream GameLogic/Object/Object.cpp) is the guide: die
 // modules first, radar removal, terrain decal fade, spawner notification,
@@ -45,7 +44,9 @@ class ModelConditionFlags
 {
 public:
 	unsigned m_bits[3];
-	__forceinline unsigned test(int i) const { return m_bits[i >> 5] & (1u << (i & 31)); }
+	// The real bitset test matters: VC7.1 then keeps the mask as an immediate
+	// instead of sharing one register between the test and the edit.
+	bool test(int i) const { return ((const _STL::bitset<96> *)m_bits)->test(i); }
 	__forceinline void set(int i) { m_bits[i >> 5] |= (1u << (i & 31)); }
 	__forceinline void clear(int i) { m_bits[i >> 5] &= ~(1u << (i & 31)); }
 };
@@ -306,7 +307,6 @@ class Radar
 {
 public:
 	void removeObject(Object *obj);
-	enum RadarEventType { RADAR_EVENT_FAKE = 10 };
 	bool tryEvent(RadarEventType event, const Coord3D *pos);
 };
 extern Radar *TheRadar;
@@ -544,9 +544,12 @@ public:
 	virtual void attemptDamage(DamageInfo *damageInfo);
 
 	const ThingTemplate *getTemplate() const { return m_template; }
+	bool testStatus(int i) const { return ((const _STL::bitset<96> *)&m_status94)->test(i); }
+	Team *getTeam() const { return m_team; }
+	const Coord3D *getPosition() const { return (const Coord3D *)&m_positionAnchor; }
 	ContainModuleInterface *getContain() const { return m_contain; }
 	int getID() const { return m_id; }
-	unsigned testFlag(int i) const { return m_flags.test(i); }
+	bool testFlag(int i) const { return m_flags.test(i); }
 	__forceinline void notifyFlagsChanged()
 	{
 		if (m_drawable)
@@ -620,7 +623,8 @@ static __forceinline void drawableBroadcast(Drawable *draw)
 
 void Object::onDie(DamageInfo *damageInfo)
 {
-	Bool selfInflicted = ((unsigned)m_id == damageInfo->in.m_sourceID);
+	unsigned myID = m_id;
+	Bool selfInflicted = (damageInfo->in.m_sourceID == myID);
 
 	// FIRST, call our die modules.
 	for (BehaviorModule **d = m_behaviors; *d; ++d)
@@ -636,7 +640,7 @@ void Object::onDie(DamageInfo *damageInfo)
 	if (m_influencing)
 	{
 		Player *player = getControllingPlayer();
-		if (m_status94 & 0x20000000)
+		if (testStatus(29))
 		{
 			Team *team = TheTeamFactory->findTeam(*(const AsciiString *)m_teamName);
 			if (team)
@@ -718,24 +722,24 @@ void Object::onDie(DamageInfo *damageInfo)
 			int message;
 			if (owner == local)
 				message = tmpl->evaMessage(0x44C);
-			else if (local && local->getRelationship(m_team) == ALLIES)
+			else if (local != 0 && local->getRelationship(getTeam()) == ALLIES)
 				message = tmpl->evaMessage(0x450);
 			else
 				message = tmpl->evaMessage(0x454);
 			if (message != EVA_INVALID)
 			{
 				if (TheEva->setShouldPlay((EvaMessage)message, 0))
-					TheRadar->tryEvent(Radar::RADAR_EVENT_FAKE, (const Coord3D *)&m_positionAnchor);
+					TheRadar->tryEvent(RADAR_EVENT_FAKE, getPosition());
 			}
 		}
 	}
 
-	TheInGameUI->removeIdleWorker(this, getControllingPlayer()->m_playerIndex);
+	int playerIndex = getControllingPlayer()->m_playerIndex;
+	TheInGameUI->removeIdleWorker(this, playerIndex);
 
 	if (getTemplate()->isKindOf(8))
 	{
-		int killerID = damageInfo->in.m_sourceID;
-		Object *killer = TheGameLogic->findObjectByID(killerID);
+		Object *killer = TheGameLogic->findObjectByID(damageInfo->in.m_sourceID);
 		if (killer && killer->getTemplate()->isKindOf(164))
 		{
 			setStatus(BitFlags<86>(BitFlags<86>::kInit, 70), true);
