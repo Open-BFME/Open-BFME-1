@@ -7106,6 +7106,8 @@ name,va
 ?TheKey_multiplayerIsLocal@@3VStaticNameKey@@A,0x012A7978
 ?TheKey_objectInitialHealth@@3VStaticNameKey@@B,0x012A77F8
 ?TheKey_objectName@@3VStaticNameKey@@B,0x012A77E8
+?g_Va012A7830@@3VStaticNameKey@@B,0x012A7830
+?g_Va012A7838@@3VStaticNameKey@@B,0x012A7838
 ?TheKey_objectUnsellable@@3VStaticNameKey@@B,0x012A7820
 ?TheKey_originalOwner@@3VStaticNameKey@@B,0x012A7778
 ?TheKey_playerAllies@@3VStaticNameKey@@A,0x012A7948
