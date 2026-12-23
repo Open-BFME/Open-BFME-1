@@ -37188,7 +37188,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00404b10@@YAXXZ,,0x00404B10,3209,game/gen_asm/d_003fbbc0.asm,matched,gen-dump;ghidra=FUN_00804b10
 ?d_00407030@@YAXXZ,,0x00407030,3949,game/gen_asm/d_003fa5b0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00807030
 ?d_00409bb0@@YAXXZ,,0x00409BB0,14,game/GameEngine/Source/Common/VtableSlot2StoreThunk.cpp,matched,object-symbol=?getHundredEighth@VtableSlot2StoreThunk@@QBE?AUVtableSlot2Result@@XZ;Open-BFME5 clean C++ vtable slot 2 value return
-?d_0040f260@@YAXXZ,,0x0040F260,508,game/gen_small/dumps_000.cpp,matched,gen-dump;ghidra=FUN_0080f260
 ?d_00410e10@@YAXXZ,,0x00410E10,195,game/gen_asm/d_00405e80.asm,matched,gen-dump;ghidra=FUN_00810e10
 ?d_00415b60@@YAXXZ,,0x00415B60,11,game/GameEngine/Source/Common/SecondArgumentStoreThunk.cpp,matched,object-symbol=?setFromSecondArgument@SecondArgumentStoreThunk@@QAEPAU1@KK@Z;Open-BFME5 clean C++ second argument store
 ?d_00415b70@@YAXXZ,,0x00415B70,22,game/GameEngine/Source/Common/PointerValueNotEqualThunk.cpp,matched,object-symbol=?pointerValuesDiffer@@YA_NPBK0@Z;Open-BFME5 clean C++ pointer value inequality
@@ -173474,3 +173473,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?populateStructureInventory@ControlBar@@IAEXPAVObject@@_N@Z,,0x004AEE00,1188,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarPopulateStructureInventory.cpp,matched,Real C++ replaces the byte dump; ILT 0x0001DF4D confirms the name;model=claude-opus-5-6;host=vm
 ?createMouseoverHint@InGameUI@@UAEXPBVGameMessage@@@Z,,0x004445C0,2194,game/GameEngine/Source/GameClient/InGameUICreateMouseoverHint.cpp,matched,Real C++ replaces the byte dump; InGameUI vtable 0x010F5B38 slot 30;model=claude-opus-5-6;host=vm
 ?findPath@Pathfinder@@EAEPAVPath@@PAVObject@@ABVLocomotorSet@@PBUCoord3D@@2@Z,,0x003F2F60,1016,game/GameEngine/Source/GameLogic/Pathfinder/PathfinderFindPath.cpp,matched,Zero Hour and BFME 2 twin; replaces a byte dump;model=claude-opus-5-6;host=vm
+??0BfmeObjEE@@QAE@XZ,,0x0040F260,508,game/GameEngine/Source/GameClient/DisplayConstructor.cpp,matched,Display constructor; BFME 2 twin; replaces a byte dump;model=claude-opus-5-6;host=vm
