@@ -37949,7 +37949,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c04810@@YAXXZ,,0x00C04810,34,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@01004810
 ?d_00c06b13@@YAXXZ,,0x00C06B13,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01006b13
 ?d_00c06ca0@@YAXXZ,,0x00C06CA0,19,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01006ca0
-?d_00c07e39@@YAXXZ,,0x00C07E39,23,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01007e39
 ?d_00c08eb1@@YAXXZ,,0x00C08EB1,25,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01008eb1
 ?d_00c08eca@@YAXXZ,,0x00C08ECA,25,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01008eca
 ?d_00c09615@@YAXXZ,,0x00C09615,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009615
@@ -37987,8 +37986,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c18af0@@YAXXZ,,0x00C18AF0,17,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018af0
 ?d_00c18b01@@YAXXZ,,0x00C18B01,20,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018b01
 ?d_00c18b1d@@YAXXZ,,0x00C18B1D,17,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018b1d
-?d_00c1c540@@YAXXZ,,0x00C1C540,25,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c540
-?d_00c1c559@@YAXXZ,,0x00C1C559,25,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c559
 ?d_00c1c939@@YAXXZ,,0x00C1C939,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c939
 ?d_00c1c958@@YAXXZ,,0x00C1C958,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c958
 ?d_00c1f8b9@@YAXXZ,,0x00C1F8B9,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101f8b9
@@ -173473,3 +173470,6 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva00290B90@EmotionTrackerUpdate@@QAEPAVEmotion@@XZ,,0x00290B90,536,game/GameEngine/Source/GameLogic/Object/Update/EmotionTrackerUpdatePickEmotion.cpp,matched,Walk over the tracker's emotions; address-derived method name; members from the constructor at 0x00290740;model=claude-opus-5-6;host=vm
 ?Rva005337E0@BfmeAptScreenOnlineChat@@QAEXXZ,,0x005337E0,1382,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/OnlineChatRefreshPlayerList.cpp,matched,Refresh of the online chat player list; address-derived method name; owner proven by the InitGadgets call;model=claude-opus-5-6;host=vm
 ?translateGameMessage@SelectionTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z,,0x005B8520,4578,game/GameEngine/Source/GameClient/MessageStream/SelectionTranslator_translateGameMessage.cpp,matched,SelectionTranslator message handler from the Zero Hour body with the BFME 2 selection rules; name confirmed by the ILT oracle;model=claude-opus-5-6;host=vm
+?Rva00C07E39Cleanup@@YAXXZ,,0x00C07E39,23,game/GameEngine/Source/GameLogic/Map/SidesListAddMusicScriptReference.cpp,matched,gen-funclet;object-symbol=$L34389;parent=?addMusicScriptReference@SidesList@@QAEXXZ;retail 0019FF20 -> handler -> FuncInfo unwind state 6 judged by eh_state_pins;model=claude-opus-5-6;host=vm
+?Rva00C1C540Cleanup@@YAXXZ,,0x00C1C540,25,game/GameEngine/Source/GameLogic/System/GameLogicSidePopulation00392D00.cpp,matched,gen-funclet;object-symbol=$L2786;parent=?CreateMPPlayers@GameLogic@@QAEXURva00392D00SkirmishFlag@@H@Z;retail 00392D00 -> handler -> FuncInfo unwind state 8 judged by eh_state_pins;model=claude-opus-5-6;host=vm
+?Rva00C1C559Cleanup@@YAXXZ,,0x00C1C559,25,game/GameEngine/Source/GameLogic/System/GameLogicSidePopulation00392D00.cpp,matched,gen-funclet;object-symbol=$L2788;parent=?CreateMPPlayers@GameLogic@@QAEXURva00392D00SkirmishFlag@@H@Z;retail 00392D00 -> handler -> FuncInfo unwind state 9 judged by eh_state_pins;model=claude-opus-5-6;host=vm
