@@ -25,8 +25,8 @@
 //    scale +0x20). worldToCellDist is ZH PartitionManager's inline
 //    REAL_TO_INT_CEIL(w * m_cellSizeInv); written as that inline method the
 //    second call site allocates EAX as retail does.
-//  - 0x008F8520 and 0x008F7F00 are still ledger dumps, reached by their dump
-//    symbols through member-pointer casts (thiscall, 3 and 5 floats).
+//  - 0x008F7F00 is reached by its dump symbol through a member-pointer cast
+//    (thiscall, 5 floats).
 //  - Callee owner classes are the names their matched ledger rows carry.
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
@@ -183,14 +183,7 @@ public:
 	Int m_0c;
 };
 
-extern void d_008f8520();
 extern void d_008f7f00();
-
-class Rva008F8520Fill
-{
-public:
-	void call(Real x, Real y, Real radius);
-};
 
 class Rva008F7F00Fill
 {
@@ -202,7 +195,8 @@ class PartitionData
 {
 private:
 	void updateCellsTouched();
-	Bool doSmallFill(Real x, Real y, Real radius);
+	Bool doSmallFill(Real x, Real y, Real radius);	// 0x008F83F0, the circle fill
+	Bool DoSmallFill(Real x, Real y, Real radius);	// 0x008F8520
 
 	PartitionGrid008F8800 *m_grid;
 	Object *m_object;
@@ -250,9 +244,7 @@ void PartitionData::updateCellsTouched()
 	Bool isSmall = geom->m_isSmall;
 	if (isSmall)
 	{
-		union { void (*asFunction)(); void (Rva008F8520Fill::*asMember)(Real, Real, Real); } fnCast;
-		fnCast.asFunction = d_008f8520;
-		(reinterpret_cast<Rva008F8520Fill *>(this)->*fnCast.asMember)(pos->x, pos->y, shape.m_majorRadius);
+		DoSmallFill(pos->x, pos->y, shape.m_majorRadius);
 	}
 	else
 	{
