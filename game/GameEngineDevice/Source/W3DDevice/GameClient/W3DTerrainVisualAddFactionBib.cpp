@@ -1,7 +1,4 @@
-// ?addFactionBib@W3DTerrainVisual@@UAEXPAVObject@@_NM@Z
-// partial score=0.48 date=2026-09-16
-// Scratch reconstruction for retail 0x00732130..0x007323CF (672 bytes).
-// The retail owner is W3DTerrainVisual::addFactionBib, vtable slot 23.
+// RVA 0x00732130 (672 bytes): W3DTerrainVisual::addFactionBib, vtable slot 23.
 // BFME's Object and GeometryInfo layouts differ from the old ZH headers, so
 // those two views are local; the coordinate and matrix types are native.
 //
@@ -134,6 +131,10 @@ public:
 	// The retail tail thunk forwards these three arguments unchanged.
 	void invoke(Vector3 *corners, ObjectID id, Bool highlight);
 };
+typedef void (Rva006C8D40::*AddTerrainBibCall)(Vector3 *, ObjectID, Bool);
+
+// ILT of the tail thunk 0x006C8D40, matched as ?invoke@Rva006C8D40@@QAEXXZ.
+extern void j_0000a704(void);
 
 class W3DTerrainVisualSnapshot
 {
@@ -196,13 +197,20 @@ void W3DTerrainVisual::addFactionBib(Object *factionBuilding,
 		corners[2].X += sizeX + exitWidth + extraWidth;
 		corners[2].Y += sizeY + extraWidth;
 		corners[3].Set(pos.x, pos.y, pos.z);
-		corners[3].X -= sizeX + extraWidth;
+		Real &left = corners[3].X;
+		left -= sizeX + extraWidth;
 		corners[3].Y += sizeY + extraWidth;
 
 		mtx->Transform_Vector(*mtx, corners[0], &corners[0]);
 		mtx->Transform_Vector(*mtx, corners[1], &corners[1]);
 		mtx->Transform_Vector(*mtx, corners[2], &corners[2]);
 		mtx->Transform_Vector(*mtx, corners[3], &corners[3]);
-		m_terrainRenderObject->invoke(corners, factionBuilding->getID(), highlight);
+		union
+		{
+			void (*asFunction)(void);
+			AddTerrainBibCall asMember;
+		} addBib;
+		addBib.asFunction = j_0000a704;
+		(m_terrainRenderObject->*addBib.asMember)(corners, factionBuilding->getID(), highlight);
 	}
 }
