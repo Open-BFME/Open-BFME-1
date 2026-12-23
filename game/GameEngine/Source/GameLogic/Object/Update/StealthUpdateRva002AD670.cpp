@@ -1,33 +1,21 @@
-// ?rva002AD670@StealthUpdate@@QAE?AW4UpdateSleepTime@@XZ
-// partial score=0.3034 date=2026-09-28
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
-// Retail 0x002AD670 (1885 B): the per-frame stealth step that the real
-// StealthUpdate::update (0x002ADFB0, entered through the UpdateModule
-// subobject at +0x10) calls through ILT 0x0002DA79 after its disguise-restore
-// prologue. Name keeps the address. Cold rewrite 2026-09-28 (opus-5.5) on the
-// matched filter/result models (AIFindAllyNear.cpp,
-// BuildAssistant_moveObjectsForConstruction.cpp) and markAsDetected's
-// StealthUpdate layout: probe shape 0.967, 1873/1885 B, 1289 differing bytes
-// (the old stash re-probed at shape 0.523, 1424 B).
-// Open: this/self registers swapped (retail ESI=this, EDI=self), which moves
-// most bytes; retail keeps draw in EBP from the stealth-allowed branch on; the
-// toggle-module body block spills the compare value, ours the body pointer;
-// null-owner branch computes the position twice. Landing needs pins:
-// Drawable::rva00416820 (0x00416820), a bool alias of
-// Object::bfmeHasSignificantPreferredLocomotorHeight (retail tests AL only),
-// ~BfmeWideResult at 0x000C5FC0, the kind-filter ctor at 0x000C3DD0, and
-// Object::findModule must be declared protected (IBE).
+// StealthUpdate step at retail 0x002AD670 (1885 bytes): the per-frame work that
+// the matched StealthUpdate::update (0x002ADFB0) calls through ILT 0x0002DA79.
+// It advances the disguise fade, sets the drawable's stealth look, checks the
+// conditions that reveal the object, and updates the stealthed and detected
+// status with their sounds. The name keeps the address.
+// Structure from Open-BFME-2 StealthUpdateLogic.cpp (0x00374FD5).
 
 #define _STLP_NO_EXCEPTIONS 1
 #include <bitset>
 #include <vector>
+#include "../../../../../Libraries/Include/Lib/Coord3D.h"
 
 typedef bool Bool;
 typedef int Int;
 typedef unsigned int UnsignedInt;
 typedef float Real;
-
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 
@@ -37,16 +25,22 @@ enum UpdateSleepTime
 	UPDATE_SLEEP_FOREVER = 0x3fffffff
 };
 
-enum NameKeyType { NAMEKEY_INVALID = 0 };
-enum ObjectID { INVALID_ID = 0 };
-enum ObjectStatusTypes { OBJECT_STATUS_STEALTHED = 15, OBJECT_STATUS_DETECTED = 17 };
-enum StealthLookType { STEALTHLOOK_NONE = 0 };
-
-struct Coord3D
+enum NameKeyType
 {
-	Real x;
-	Real y;
-	Real z;
+	NAMEKEY_INVALID = 0
+};
+enum ObjectID
+{
+	INVALID_ID = 0
+};
+enum ObjectStatusTypes
+{
+	OBJECT_STATUS_STEALTHED = 15,
+	OBJECT_STATUS_DETECTED = 17
+};
+enum StealthLookType
+{
+	STEALTHLOOK_NONE = 0
 };
 
 class NameKeyGenerator
@@ -102,35 +96,37 @@ public:
 class Drawable
 {
 public:
-	const AudioEventRTS *getSound(Int which) const
-	{
-		return ((const ThingTemplate *)this)->getSound(which);
-	}
-	void rva00416820(StealthLookType look, Real minOpacity, Real maxOpacity, Real pulse);
+	const AudioEventRTS *getSound(Int which) const { return ((const ThingTemplate *)this)->getSound(which); }
+	void setStealthLook(StealthLookType look, Real minOpacity, Real maxOpacity, Real pulse);
 
 	unsigned char m_unmodelled000[0xb0];
 	Real m_effectiveOpacity;
 };
 
-template <size_t NUMBITS>
-class BitFlags
+template <size_t NUMBITS> class BitFlags
 {
 public:
 	Bool test(Int i) const { return m_bits.test(i); }
+	Bool any() const { return m_bits.any(); }
+	Bool testForAny(const BitFlags &that) const
+	{
+		BitFlags common = that;
+		common.m_bits &= m_bits;
+		return common.m_bits.any();
+	}
 
 private:
 	_STL::bitset<NUMBITS> m_bits;
 };
 
-class KindOfMask
+typedef BitFlags<192> KindOfMaskType;
+
+class KindOfMask : public KindOfMaskType
 {
 public:
 	KindOfMask(Int init, Int bit1, Int bit2);
-
-private:
-	UnsignedInt m_words[6];
 };
-extern const KindOfMask KINDOFMASK_NONE;
+extern const KindOfMaskType KINDOFMASK_NONE;
 
 class Object;
 
@@ -315,10 +311,22 @@ public:
 
 class Module;
 class Player;
-class Gen001C9AC0 { public: void handle(Int value); };
-class Rva001BEF20FieldAddress { public: char *get(); };
-class RvaC4390First;
-class RvaC4390Second { public: RvaC4390First *resolve(Int index); };
+class Gen001C9AC0
+{
+public:
+	void handle(Int value);
+};
+class Rva001BEF20FieldAddress
+{
+public:
+	char *get();
+};
+struct RvaC4390First;
+class RvaC4390Second
+{
+public:
+	RvaC4390First *resolve(Int index);
+};
 
 class Object
 {
@@ -344,6 +352,8 @@ public:
 
 	const BitFlags<86> &getStatusBits() const { return m_status; }
 	ObjectID getID() const { return m_id; }
+	AIUpdateInterface *getAI() const { return m_ai; }
+	const Coord3D *getPosition() const { return &m_position; }
 	Object *getContainedBy() const { return m_containedBy; }
 	ContainModuleInterface *getContain() const { return m_contain; }
 
@@ -367,6 +377,7 @@ class PlayerList
 {
 public:
 	unsigned char m_unmodelled00[0x0c];
+	Player *getLocalPlayer() const { return m_localPlayer; }
 	Player *m_localPlayer;
 };
 extern PlayerList *ThePlayerList;
@@ -400,13 +411,15 @@ public:
 class PartitionFilterAcceptByKindOf : public PartitionFilter
 {
 public:
-	__declspec(noinline) PartitionFilterAcceptByKindOf(const KindOfMask &mustBeSet,
-		const KindOfMask &mustBeClear)
-		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
+	__declspec(noinline) PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
+	                                                   const KindOfMaskType &mustBeClear)
+	    : m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear)
+	{
+	}
 	virtual Bool allow(Object *obj);
 
-	KindOfMask m_mustBeSet;
-	KindOfMask m_mustBeClear;
+	KindOfMaskType m_mustBeSet;
+	KindOfMaskType m_mustBeClear;
 };
 
 class Rva0025ED50ObjectFilter : public PartitionFilter
@@ -422,7 +435,9 @@ class PartitionFilterRelationship : public PartitionFilter
 {
 public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
-		: m_object(object), m_flags(flags), m_match(match) {}
+	    : m_object(object), m_flags(flags), m_match(match)
+	{
+	}
 	virtual Bool allow(Object *obj);
 
 	Object *m_object;
@@ -430,10 +445,13 @@ public:
 	Bool m_match;
 };
 
-class Rva000FBDC0Filter : public PartitionFilter
+// Retail 0x010860B0, this filter's vtable, is recorded as ?g_target_000FBDC0@@3HA.
+extern "C" int __identifier("?g_target_000FBDC0@@3HA");
+
+class __declspec(novtable) Rva000FBDC0Filter : public PartitionFilter
 {
 public:
-	Rva000FBDC0Filter() {}
+	Rva000FBDC0Filter() { *(void **)this = (void *)&__identifier("?g_target_000FBDC0@@3HA"); }
 	virtual Bool allow(Object *obj);
 };
 
@@ -462,6 +480,7 @@ struct SimpleObjectIteratorClump
 struct SimpleObjectIterator
 {
 	_STL::vector<SimpleObjectIteratorClump> m_entries;
+	UnsignedInt count() const { return m_entries.size(); }
 	SimpleObjectIteratorClump *m_cursor;
 	Int m_refCount;
 };
@@ -474,15 +493,29 @@ struct BfmeWideResult
 	~BfmeWideResult();
 };
 
-class BfmeWideForwardC
+enum IterOrderType
+{
+	ITER_FASTEST,
+	ITER_SORTED_NEAR_TO_FAR,
+	ITER_SORTED_FAR_TO_NEAR
+};
+
+class PartitionManager
 {
 public:
-	BfmeWideResult bfmeForwardWideC(Int a, Int b, Int c, Int d, Int e);
+	BfmeWideResult iterate(const Coord3D *position, Real range, IterOrderType order, PartitionFilter *filter,
+	                       Bool flag);
 };
-extern BfmeWideForwardC *ThePartitionManager;
+extern PartitionManager *ThePartitionManager;
+
+typedef BitFlags<32> WeaponSetFlags;
 
 struct StealthUpdateModuleData
 {
+	Real getRevealDistanceFromTarget() const { return m_revealDistanceFromTarget; }
+	Real getRange() const { return m_range5C; }
+	const WeaponSetFlags &getRevealFlags() const { return m_mask60; }
+
 	unsigned char m_unmodelled000[0x08];
 	UnsignedInt m_stealthDelay;
 	unsigned char m_unmodelled00C[0x14];
@@ -497,7 +530,7 @@ struct StealthUpdateModuleData
 	UnsignedInt m_disguiseTransitionFrames;
 	UnsignedInt m_disguiseRevealTransitionFrames;
 	Real m_range5C;
-	UnsignedInt m_mask60;
+	WeaponSetFlags m_mask60;
 	unsigned char m_unmodelled064[0x2bc];
 	UnsignedInt m_delay320;
 };
@@ -510,9 +543,12 @@ public:
 	UpdateSleepTime rva002AD670();
 
 	void markAsDetected(UnsignedInt frames, Bool propagate);
+	Bool isEnabled() const { return m_enabled; }
 	UpdateSleepTime calcSleepTime() const
 	{
-		return m_enabled ? UPDATE_SLEEP_NONE : UPDATE_SLEEP_FOREVER;
+		if (m_enabled)
+			return UPDATE_SLEEP_NONE;
+		return UPDATE_SLEEP_FOREVER;
 	}
 
 protected:
@@ -521,6 +557,8 @@ protected:
 	void hintDetectableWhileUnstealthed();
 
 public:
+	Object *getObject() const { return m_object; }
+	const StealthUpdateModuleData *getData() const { return m_moduleData; }
 	Bool allowedToStealthAt002ACD90(const Coord3D *a, const Coord3D *b) const;
 
 	const StealthUpdateModuleData *m_moduleData;
@@ -541,10 +579,10 @@ public:
 UpdateSleepTime StealthUpdate::rva002AD670()
 {
 	UnsignedInt now = TheGameLogic->getFrame();
-	const StealthUpdateModuleData *data = m_moduleData;
-	Object *self = m_object;
+	const StealthUpdateModuleData *data = getData();
+	Object *self = getObject();
 
-	if (!m_enabled && !m_restoring2D)
+	if (!isEnabled() && !m_restoring2D)
 		return UPDATE_SLEEP_FOREVER;
 
 	Drawable *draw = self->getDrawable();
@@ -574,7 +612,8 @@ UpdateSleepTime StealthUpdate::rva002AD670()
 			if (m_transitioningToDisguise)
 				factor = 1.0f - (Real)m_disguiseTransitionFrames / (Real)data->m_disguiseTransitionFrames;
 			else
-				factor = 1.0f - (Real)m_disguiseTransitionFrames / (Real)data->m_disguiseRevealTransitionFrames;
+				factor =
+				    1.0f - (Real)m_disguiseTransitionFrames / (Real)data->m_disguiseRevealTransitionFrames;
 			if (factor >= 0.5f && !m_disguiseHalfpointReached)
 			{
 				changeVisualDisguise();
@@ -590,9 +629,9 @@ UpdateSleepTime StealthUpdate::rva002AD670()
 			}
 		}
 
-		StealthLookType look = calcStealthedStatusForPlayer(self, ThePlayerList->m_localPlayer);
-		draw->rva00416820(look, data->m_opacityMin20, data->m_opacityMax24,
-			(Real)data->m_pulseFrames28 * g_Rva012B22D4Scale);
+		StealthLookType look = calcStealthedStatusForPlayer(self, ThePlayerList->getLocalPlayer());
+		draw->setStealthLook(look, data->m_opacityMin20, data->m_opacityMax24,
+		                     (Real)data->m_pulseFrames28 * g_Rva012B22D4Scale);
 	}
 
 	static NameKeyType key_Toggle = TheNameKeyGenerator->nameToKey("ToggleHiddenSpecialAbilityUpdate");
@@ -600,18 +639,21 @@ UpdateSleepTime StealthUpdate::rva002AD670()
 	if (toggle && !m_restoring2D)
 	{
 		AIUpdateInterface *ai = self->m_ai;
-		if (!self->bfmeHasSignificantPreferredLocomotorHeight())
+		if (self->bfmeHasSignificantPreferredLocomotorHeight() || (ai && ai->slot097()))
 		{
-			if (ai && ai->slot097())
-				markAsDetected(0, true);
+			markAsDetected(0, true);
+			toggle->slot21(self);
 		}
-		toggle->slot21(self);
 		BodyModuleInterface *body = self->m_body;
-		if (body && body->slot16() > toggle->slot24())
-			toggle->slot22(self, body->slot15());
+		if (body)
+		{
+			UnsignedInt h = body->slot16();
+			if (h > toggle->slot24())
+				toggle->slot22(self, body->slot15());
+		}
 	}
 
-	Real revealDistance = m_moduleData->m_revealDistanceFromTarget;
+	Real revealDistance = getData()->getRevealDistanceFromTarget();
 	if (revealDistance > 0.0f && !m_restoring2D && self->m_ai)
 	{
 		Object *target = self->m_ai->getCurrentVictim();
@@ -628,33 +670,29 @@ UpdateSleepTime StealthUpdate::rva002AD670()
 		}
 	}
 
-	UnsignedInt mask = m_moduleData->m_mask60;
-	if (mask && !m_restoring2D)
+	WeaponSetFlags mask = getData()->getRevealFlags();
+	if (mask.any() && !m_restoring2D)
 	{
-		UnsignedInt bits = *(UnsignedInt *)((Rva001BEF20FieldAddress *)m_object)->get() & mask;
-		if (bits)
+		WeaponSetFlags current = *(const WeaponSetFlags *)((Rva001BEF20FieldAddress *)getObject())->get();
+		if (current.testForAny(mask))
 		{
 			markAsDetected(0, true);
 			return calcSleepTime();
 		}
 	}
-	if (0)
-	{
-		markAsDetected(0, true);
-		return calcSleepTime();
-	}
 
-	if (m_moduleData->m_range5C > 0.0f && !m_restoring2D)
+	if (getData()->getRange() > 0.0f && !m_restoring2D)
 	{
 		Int relationship = data->m_flag52 ? 4 : 1;
-		const BfmeWideResult &iter = ThePartitionManager->bfmeForwardWideC(
-			(Int)&self->m_position, *(const Int *)&m_moduleData->m_range5C, 2,
-			(Int)Rva00260180SelfFilter(self).link(&Rva0025ED50RootFilter())
-				->link(&Rva000FBDC0Filter())
-				->link(&PartitionFilterRelationship(self, relationship, true))
-				->link(&Rva0025ED50ObjectFilter(self))
-				->link(&PartitionFilterAcceptByKindOf(KINDOFMASK_NONE, KindOfMask(0, 25, 157))),
-			1);
+		const BfmeWideResult &iter = ThePartitionManager->iterate(
+		    &self->m_position, getData()->m_range5C, ITER_SORTED_FAR_TO_NEAR,
+		    Rva00260180SelfFilter(self)
+		        .link(&Rva0025ED50RootFilter())
+		        ->link(&Rva000FBDC0Filter())
+		        ->link(&PartitionFilterRelationship(self, relationship, true))
+		        ->link(&Rva0025ED50ObjectFilter(self))
+		        ->link(&PartitionFilterAcceptByKindOf(KINDOFMASK_NONE, KindOfMask(0, 25, 157))),
+		    true);
 		if (iter.m_mpo->m_entries.size() > 0)
 		{
 			markAsDetected(0, true);
@@ -665,9 +703,9 @@ UpdateSleepTime StealthUpdate::rva002AD670()
 	Object *owner = (Object *)((RvaC4390Second *)m_object)->resolve(0);
 	Bool allowed;
 	if (!owner)
-		allowed = allowedToStealthAt002ACD90(&m_object->m_position, &m_object->m_position);
+		allowed = allowedToStealthAt002ACD90(getObject()->getPosition(), getObject()->getPosition());
 	else
-		allowed = allowedToStealthAt002ACD90(&m_object->m_position, &owner->m_position);
+		allowed = allowedToStealthAt002ACD90(getObject()->getPosition(), owner->getPosition());
 	if (allowed)
 	{
 		if (m_stealthAllowedFrame > now)
@@ -683,7 +721,7 @@ UpdateSleepTime StealthUpdate::rva002AD670()
 	else
 	{
 		if (!m_restoring2D)
-			m_stealthAllowedFrame = now + m_moduleData->m_stealthDelay;
+			m_stealthAllowedFrame = now + getData()->m_stealthDelay;
 		if (self->getStatusBits().test(OBJECT_STATUS_STEALTHED))
 		{
 			if (draw)
