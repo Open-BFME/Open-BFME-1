@@ -20,6 +20,10 @@ public:
 	virtual void loadPostProcess() = 0;
 };
 
+// Keep a TU-local base name so this TU does not emit a colliding COMDAT copy
+// of ??1ModuleData@@UAE@XZ (retail inlines the empty base vtable store here).
+#define ModuleData Rva0028BB10ModuleDataBase
+
 class ModuleData : public Snapshot
 {
 private:
