@@ -36480,7 +36480,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_000eea20@@YAXXZ,,0x000EEA20,14,game/GameEngine/Source/Common/VtableSlot2StoreThunk.cpp,matched,object-symbol=?getFortyFirst@VtableSlot2StoreThunk@@QBE?AUVtableSlot2Result@@XZ;Open-BFME5 clean C++ vtable slot 2 value return
 ?d_000f2fb0@@YAXXZ,,0x000F2FB0,528,game/gen_asm/d_000f2fb0.asm,matched,gen-dump;ghidra=FUN_004f2fb0
 ?d_000f9410@@YAXXZ,,0x000F9410,5,game/GameEngine/Source/Common/RvaF9410IdentityWithArgumentThunk.cpp,matched,object-symbol=?identity@RvaF9410IdentityWithArgumentThunk@@QAEPAU1@H@Z;Open-BFME5 clean C++ RVA F9410 identity with one argument
-?d_000fa8b0@@YAXXZ,,0x000FA8B0,188,game/gen_asm/d_000f2fb0.asm,matched,gen-dump;ghidra=FUN_004fa8b0
 ?d_000fc4a0@@YAXXZ,,0x000FC4A0,5,game/GameEngine/Source/Common/RvaFC4A0IdentityWithArgumentThunk.cpp,matched,object-symbol=?identity@RvaFC4A0IdentityWithArgumentThunk@@QAEPAU1@H@Z;Open-BFME5 clean C++ RVA FC4A0 identity with one argument
 ?d_000fc4b0@@YAXXZ,,0x000FC4B0,5,game/GameEngine/Source/Common/RvaFC4B0IdentityWithArgumentThunk.cpp,matched,object-symbol=?identity@RvaFC4B0IdentityWithArgumentThunk@@QAEPAU1@H@Z;Open-BFME5 clean C++ RVA FC4B0 identity with one argument
 ?d_000fc4c0@@YAXXZ,,0x000FC4C0,5,game/GameEngine/Source/Common/RvaFC4C0IdentityWithArgumentThunk.cpp,matched,object-symbol=?identity@RvaFC4C0IdentityWithArgumentThunk@@QAEPAU1@H@Z;Open-BFME5 clean C++ RVA FC4C0 identity with one argument
@@ -173475,3 +173474,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva0089EDF0@@YAXPAVBfmeStrVKI@@PBDZZ,,0x0089EDF0,256,game/Libraries/Source/EA/Apt/AptString/EAStringCFormat.cpp,matched,formatted assign of the EA Apt string; replacing twin of 0x0089ECD0;model=claude-opus-5-6;host=vm
 ?doFXObj@BuffNugget@@UBEXPBVObject@@0@Z,,0x0042D460,435,game/GameEngine/Source/GameClient/BuffNuggetDoFXObj.cpp,matched,BuffNugget object effect; name confirmed by the ILT oracle;model=claude-opus-5-6;host=vm
 ?rva001c7200@Object@@QAEXXZ,,0x001C7200,289,game/GameEngine/Source/GameLogic/Object/ObjectRva001C7200.cpp,matched,resets the object's pathfinding goal and clears the goals of the objects around it;model=claude-opus-5-6;host=vm
+?findBuildIndex@Rva000FA8B0@@QAEHPBVThingTemplate@@H@Z,,0x000FA8B0,188,game/GameEngine/Source/Common/RTS/UnitRevivalTrackerFind000FA8B0.cpp,matched,hero revival list lookup by template name and key;model=claude-opus-5-6;host=vm
