@@ -10,11 +10,15 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class ModuleData
+extern "C" void * const __identifier("??_7ModuleData@@6B@");
+
+class ModuleData;
+
+class RvaW3DRopeDrawModuleDataBase
 {
 public:
-	ModuleData() {}
-	virtual ~ModuleData();
+	RvaW3DRopeDrawModuleDataBase() { *(void * const **)this = &__identifier("??_7ModuleData@@6B@"); }
+	virtual void moduleDataAnchor();
 
 private:
 	int m_moduleTagNameKey;
@@ -29,7 +33,7 @@ public:
 
 ModuleData *W3DRopeDraw::friend_newModuleData(INI *ini)
 {
-	ModuleData *data = ::new ModuleData;
+	ModuleData *data = (ModuleData *)(::new RvaW3DRopeDrawModuleDataBase);
 	if (ini)
 		ini->initFromINI(data, 0);
 	return data;
