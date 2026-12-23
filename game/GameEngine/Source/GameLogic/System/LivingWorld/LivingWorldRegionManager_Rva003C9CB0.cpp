@@ -29,7 +29,7 @@
 class AsciiString : private StringBase<char>
 {
 public:
-	void set(const AsciiString &source)
+	void setForC9CB0(const AsciiString &source)
 	{
 		((StringBase<char> *)this)->set(
 			*(const StringBase<char> *)&source);
@@ -117,7 +117,7 @@ void LivingWorldRegionManager::rva003C9CB0(void *first, void *second,
 		return;
 
 	if (second != 0)
-		region->m_fieldB8.set(*(const AsciiString *)second);
+		region->m_fieldB8.setForC9CB0(*(const AsciiString *)second);
 	else
 		region->m_fieldB8.clearForC9CB0();
 

@@ -43,7 +43,7 @@ bool Rva00769B60Interface::forwardString(
 	{
 		void *relatedObject = *reinterpret_cast<void **>(
 			static_cast<char *>(interfaceThis) - 8);
-		local.set(*reinterpret_cast<const AsciiString *>(
+		((StringBase<char> *)&local)->set(*reinterpret_cast<const AsciiString *>(
 			static_cast<char *>(relatedObject) + 0xE8));
 	}
 
