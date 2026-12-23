@@ -36,18 +36,25 @@ class Object
     virtual DrawableTiming0041E9E0 *s28();
     Player *getControllingPlayer() const;
 };
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@")[];
 class PartitionFilter
 {
   public:
     PartitionFilter() : m_next(0)
     {
+        m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@"));
     }
-    virtual ~PartitionFilter()
+    PartitionFilter(void *vptr) : m_next(0)
     {
+        m_vptr = vptr;
     }
-    virtual bool allow(Object *) = 0;
-    virtual int getPlayerMask();
+    ~PartitionFilter()
+    {
+        m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@"));
+    }
     PartitionFilter *link(PartitionFilter *);
+    void *m_vptr;
     PartitionFilter *m_next;
 };
 // The player filter this unit builds is the class whose table dir32_addresses.csv
@@ -58,14 +65,13 @@ class PartitionFilter
 class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
 {
   public:
-    Rva0016A9F0FunctorValueWrapper(Player *p) : m_08(p)
+    Rva0016A9F0FunctorValueWrapper(Player *p)
+        : PartitionFilter(const_cast<int *>(__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@"))), m_08(p)
     {
     }
-    virtual ~Rva0016A9F0FunctorValueWrapper()
+    ~Rva0016A9F0FunctorValueWrapper()
     {
     }
-    virtual bool allow(Object *);
-    virtual int getPlayerMask();
     Player *m_08;
 };
 // Retail 0x010C995C is already recorded (dir32_addresses.csv) as
@@ -79,12 +85,11 @@ class __declspec(novtable) RootFilter0041E9E0 : public PartitionFilter
   public:
     RootFilter0041E9E0()
     {
-        *(volatile void **)this = (void *)&__identifier("?g_target_002C74F0@@3HA");
+        *(volatile void **)&m_vptr = (void *)&__identifier("?g_target_002C74F0@@3HA");
     }
-    virtual ~RootFilter0041E9E0()
+    ~RootFilter0041E9E0()
     {
     }
-    virtual bool allow(Object *);
 };
 struct Entry0041E9E0
 {

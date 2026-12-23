@@ -156,15 +156,19 @@ public:
 	}
 };
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterAcceptByKindOf@@6B@")[];
+
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) { }
-	virtual ~PartitionFilter() { }
-	virtual Bool allow(Object *obj) = 0;
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 
 private:
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -172,9 +176,10 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 {
 public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
-		const KindOfMaskType &mustBeClear) : m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-	virtual ~PartitionFilterAcceptByKindOf() { }
-	virtual Bool allow(Object *obj);
+		const KindOfMaskType &mustBeClear)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterAcceptByKindOf@@6B@"))),
+		  m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
+	~PartitionFilterAcceptByKindOf() { }
 
 	operator Int()
 	{

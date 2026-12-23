@@ -260,13 +260,16 @@ extern const KindOfMaskType KINDOFMASK_NONE;
 // ?link@PartitionFilter@@QAEPAV1@PAV1@@Z, pinned at 0x009F2AE0.  The body
 // walks to the tail of the m_next chain and appends, so each of the four calls
 // below leaves the chain root as the receiver.
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterRelationship@@6B@")[];
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 	PartitionFilter *link(PartitionFilter *next);
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -297,7 +300,7 @@ public:
 		m_flags = flags;
 		m_match = match;
 	}
-	virtual ~PartitionFilterRelationship() {}
+	~PartitionFilterRelationship() {}
 
 	Object *m_object;
 	Int m_flags;
@@ -319,7 +322,7 @@ public:
 		m_flags = flags;
 		m_state = state;
 	}
-	virtual ~Rva0017D2F0DwordTailFilter() {}
+	~Rva0017D2F0DwordTailFilter() {}
 
 	const Object *m_object;
 	Int m_flags;
@@ -335,7 +338,7 @@ public:
 		setFilterVptr(this, (UnsignedInt)__identifier("??_7PartitionFilterSameMapStatus@@6B@"));
 		m_object = object;
 	}
-	virtual ~Rva0025ED50ObjectFilter() {}
+	~Rva0025ED50ObjectFilter() {}
 
 	Object *m_object;
 };
@@ -347,7 +350,7 @@ class __declspec(novtable) PartitionFilterRejectBuildings : public PartitionFilt
 {
 public:
 	PartitionFilterRejectBuildings(const Object *object);
-	virtual ~PartitionFilterRejectBuildings() {}
+	~PartitionFilterRejectBuildings() {}
 
 	const Object *m_self;
 	Bool m_acquireEnemies;
@@ -369,7 +372,7 @@ public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(
 		const KindOfMaskType &mustBeClear,
 		const KindOfMaskType &mustBeSet) throw();
-	virtual ~PartitionFilterAcceptByKindOf() {}
+	~PartitionFilterAcceptByKindOf() {}
 
 	KindOfMaskType m_mustBeClear;
 	KindOfMaskType m_mustBeSet;

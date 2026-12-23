@@ -56,31 +56,33 @@ __forceinline void feedback(VeterancyCrateCollide *module, Object *object, const
     (((Rva00218EE0Calls *)module)->*u.call)(object, text);
 }
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50ObjectFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@")[];
 class PartitionFilter
 {
 public:
-    PartitionFilter() : m_next(0) {}
-    virtual ~PartitionFilter() {}
-    virtual bool allow(Object *) = 0;
-    virtual int getPlayerMask();
+    PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+    PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+    ~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
     PartitionFilter *link(PartitionFilter *next);
+    void *m_vptr;
     PartitionFilter *m_next;
 };
 class Rva0025ED50ObjectFilter : public PartitionFilter
 {
 public:
-    Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
-    virtual ~Rva0025ED50ObjectFilter() {}
-    virtual bool allow(Object *);
+    Rva0025ED50ObjectFilter(Object *object)
+        : PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50ObjectFilter@@6B@"))), m_object(object) {}
+    ~Rva0025ED50ObjectFilter() {}
     Object *m_object;
 };
 class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
 {
 public:
-    Rva0016A9F0FunctorValueWrapper(Player *player) : m_player(player) {}
-    virtual ~Rva0016A9F0FunctorValueWrapper() {}
-    virtual bool allow(Object *);
-    virtual int getPlayerMask();
+    Rva0016A9F0FunctorValueWrapper(Player *player)
+        : PartitionFilter(const_cast<int *>(__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@"))), m_player(player) {}
+    ~Rva0016A9F0FunctorValueWrapper() {}
     Player *m_player;
 };
 struct Rva00218EE0Item

@@ -235,21 +235,23 @@ class NotifyWeaponFiredInterface {
     virtual bool isAttackingObject() const = 0;
     virtual const Coord3D *getOriginalVictimPos() const = 0;
 };
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterSameMapStatus@@6B@")[];
+extern "C" const int __identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@")[];
 class PartitionFilter {
   public:
-    PartitionFilter() : m_next(0) {}
-    virtual ~PartitionFilter() {}
-    virtual bool allow(Object *) = 0;
-    virtual void slot2() = 0;
+    PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+    PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+    ~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+    void *m_vptr;
     PartitionFilter *m_next;
     PartitionFilter *link(PartitionFilter *);
 };
 class PartitionFilterSameMapStatus : public PartitionFilter {
   public:
     const Object *m_object;
-    PartitionFilterSameMapStatus(const Object *p) : m_object(p) {}
-    virtual bool allow(Object *);
-    virtual void slot2();
+    PartitionFilterSameMapStatus(const Object *p)
+        : PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterSameMapStatus@@6B@"))), m_object(p) {}
 };
 // Zero Hour's PartitionFilterPossibleToAttack shape. Its out-of-line constructor is
 // retail 0x00149E60 (through ILT 0x0001960F): it stores vtable 0x010956C4, m_next = 0,
@@ -264,15 +266,12 @@ class Rva00149E60 : public PartitionFilter {
     CommandSourceType m_commandSource;
     AbleToAttackType m_attackType;
     Rva00149E60(AbleToAttackType t, const Object *obj, CommandSourceType commandSource);
-    virtual bool allow(Object *);
-    virtual void slot2();
 };
 class Rva0016A9F0FunctorValueWrapper : public PartitionFilter {
   public:
     Player *m_08;
-    Rva0016A9F0FunctorValueWrapper(Player *p) : m_08(p) {}
-    virtual bool allow(Object *);
-    virtual void slot2();
+    Rva0016A9F0FunctorValueWrapper(Player *p)
+        : PartitionFilter(const_cast<int *>(__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@"))), m_08(p) {}
 };
 class PartitionManager {
   public:
