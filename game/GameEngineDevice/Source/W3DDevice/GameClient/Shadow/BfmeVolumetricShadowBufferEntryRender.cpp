@@ -51,9 +51,36 @@ struct BfmeShadowBufferEntry
 	unsigned int m_reserved10;
 	unsigned char m_reserved14;
 
+	void fill(unsigned char *value);
 	void render(Vector3 *vertex, unsigned short vertexBase, unsigned short *index,
 		const Vector3 &offset);
 };
+
+// Retail 0x007C1F30, 1,089 bytes, called through ILT 0x00034BE9: mark every
+// triangle that faces against the light direction.  Summing the three products
+// in separate statements keeps retail's x87 order.
+void BfmeShadowBufferEntry::fill(unsigned char *value)
+{
+	const Vector3 *lightDir = (const Vector3 *)value;
+	BfmeShadowMeshModel *model = m_mesh->m_model;
+	BfmeShadowTriIndex *tri = model->m_poly->m_data;
+	int count = model->m_polyCount;
+	unsigned char *out = m_allocation1;
+
+	for (; count > 0; --count, ++tri, ++out)
+	{
+		const Vector3 &p0 = m_allocation0[tri->I];
+		const Vector3 &p1 = m_allocation0[tri->J];
+		const Vector3 &p2 = m_allocation0[tri->K];
+		Vector3 e1 = p1, e2 = p1;
+		e1 -= p2;
+		e2 -= p0;
+		float dot = (e1.Y * e2.Z - e1.Z * e2.Y) * lightDir->X;
+		dot += (e1.Z * e2.X - e1.X * e2.Z) * lightDir->Y;
+		dot += (e1.X * e2.Y - e1.Y * e2.X) * lightDir->Z;
+		*out = dot < 0.0f ? 1 : 0;
+	}
+}
 
 // Same thiscall ABI (four dwords, ret 0x10) as the erased declaration in
 // BfmeVolumetricShadowBufferOwnerRender.cpp, which reaches this body through ILT 0x0003D253.
