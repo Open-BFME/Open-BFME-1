@@ -37846,7 +37846,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0079d530@@YAXXZ,,0x0079D530,961,game/gen_asm/d_0079d530.asm,matched,gen-dump;ghidra=FUN_00b9d530
 ?d_007a8400@@YAXXZ,,0x007A8400,2443,game/gen_asm/d_00776ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00ba8400
 ?d_007ab170@@YAXXZ,,0x007AB170,1,game/GameEngine/Source/Common/Rva007AB170NoOp.cpp,matched,carved one-byte ret; identity remains address-derived
-?d_007afd10@@YAXXZ,,0x007AFD10,396,game/gen_asm/d_007a4d40.asm,matched,gen-dump;ghidra=FUN_00bafd10
 ?d_007b23f0@@YAXXZ,,0x007B23F0,4823,game/gen_asm/d_00776ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00bb23f0
 ?d_007b4fe0@@YAXXZ,,0x007B4FE0,4341,game/gen_asm/d_00776ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00bb4fe0
 ?d_007b77e0@@YAXXZ,,0x007B77E0,12,game/GameEngine/Source/Common/VirtualSlot5CallThunk.cpp,matched,object-symbol=?invokeArgument@VirtualSlot2ArgumentCallOwner@@QAEXPAUVirtualSlot2ArgumentThunk@@@Z;Open-BFME5 clean C++ virtual slot 2 argument call
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?invoke@Rva001AA5B0Receiver@@QAEPAVObject@@PBUCoord3D@@@Z,,0x001AA5B0,367,game/GameEngine/Source/GameLogic/Map/Rva001A4630TerrainRecordQuery.cpp,matched,fire spread lookup: nearest terrain record within 10 units becomes a real object; else the closest object of kind 85; Open-BFME-2 donor 0x00283D70;model=claude-opus-5-6;host=vm
 ?ClassifyWallCells@PathfindLayer@@QAEXXZ,,0x003FC380,430,game/GameEngine/Source/GameLogic/AI/PathfindLayer_bfmeContainsPoint.cpp,matched,reclassifies a wall layer's cells by corners on its triggers; ILT oracle confirms the name; Open-BFME-2 donor 0x00366B77;model=claude-opus-5-6;host=vm
 ?rva009D7DE0@XferSave@@UAEAAV1@AAUXferReservedTag@@@Z,,0x009D7DE0,438,game/Libraries/Source/xfer/xfer_save.cpp,matched,interned string writer; Open-BFME-2 donor 0x0060CE41;model=claude-opus-5-6;host=vm
+?getTexture@W3DProjectedShadowManager@@AAEPAVW3DShadowTexture@@PBD@Z,,0x007AFD10,396,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DProjectedShadowManagerGetTexture.cpp,matched,cached shadow texture lookup by name; private member confirmed by the ILT oracle;model=claude-opus-5-6;host=vm

@@ -2,26 +2,21 @@
 
 class W3DShadowTexture;
 
-void d_007afd10();
-
 class BFMEShadowManagerLayout
 {
 public:
     W3DShadowTexture *getTexture(const char *name);
 };
 
-class BFMEShadowManagerLayoutGetTextureShim
+class W3DProjectedShadowManager
 {
-public:
-    W3DShadowTexture *getTexture(const char *);
+    friend class BFMEShadowManagerLayout;
+
+private:
+    W3DShadowTexture *getTexture(const char *name);
 };
 
 W3DShadowTexture *BFMEShadowManagerLayout::getTexture(const char *name)
 {
-    union {
-        void (*asFunction)(void);
-        W3DShadowTexture *(BFMEShadowManagerLayoutGetTextureShim::*asMember)(const char *);
-    } target;
-    target.asFunction = d_007afd10;
-    return (((BFMEShadowManagerLayoutGetTextureShim *)this)->*target.asMember)(name);
+    return ((W3DProjectedShadowManager *)this)->getTexture(name);
 }

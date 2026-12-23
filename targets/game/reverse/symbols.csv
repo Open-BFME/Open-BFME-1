@@ -84695,7 +84695,7 @@ name,address,notes
 ?getText@SubtitleEntry@@QBE?AVAsciiString@@XZ,0x00014952,ILT thunk to the exact SubtitleEntry text getter called by SubtitleManager::getText at 0x006ED3D0
 ?getText@WinInstanceData@@QAE?AVUnicodeString@@XZ,0x0003E112,Open-BFME5 ILT; called by ?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ at 0x005CB9F0
 ?getTexture@BFMEShadowManagerLayout@@QAEPAVW3DShadowTexture@@PBD@Z,0x0004088B,retail projected-shadow texture lookup ILT thunk
-?getTexture@BFMEShadowManagerLayoutGetTextureShim@@QAEPAVW3DShadowTexture@@PBD@Z,0x007AFD10,BFME ShadowManager incremental-link thunk target through a TU-local forwarding shim
+?getTexture@W3DProjectedShadowManager@@AAEPAVW3DShadowTexture@@PBD@Z,0x007AFD10,private member name and access confirmed by the ILT oracle; EA evidence names W3DProjectedShadowManager::getTexture
 ?getTexture@LineGroupShim@ParticleBufferClass@@QBE?AVTextureHandleClass@2@XZ,0x0098ECC0,ParticleBufferClass Get_Texture line-group accessor
 ?getTexture@LineRendererShim@ParticleBufferClass@@QBE?AVTextureHandleClass@2@XZ,0x00960080,ParticleBufferClass Get_Texture line-renderer accessor
 ?getTexture@PointGroupShim@ParticleBufferClass@@QBE?AVTextureHandleClass@2@XZ,0x00912830,ParticleBufferClass Get_Texture point-group accessor
