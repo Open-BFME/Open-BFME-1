@@ -1,5 +1,3 @@
-// ?bfmeMarkAB@BfmeOwnAB@@QAEXPAXABVBfmeRoomAB@@@Z
-// partial score=0.8421 date=2026-10-13
 // cl: /DNDEBUG /MD /O2 /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // ?bfmeMarkAB@BfmeOwnAB@@QAEXPAXABVBfmeRoomAB@@@Z (identity unknown)
 // Native one-word string payload: matched Rva006F9900Find.cpp accepts
@@ -58,10 +56,12 @@ void BfmeOwnAB::bfmeMarkAB(void *first, const BfmeRoomAB &room)
 	if (client == 0)
 		return;
 
-	void *target = first;
-	BfmeNodeAB *node;
-
-	if (client->bfmeCheckAB(target) && m_bfmeFlagAB
-		&& (node = bfmeFindAB(target, room)) != 0)
-		node->m_bfmeMarkAB = 1;
+	// The reference binding keeps `this` in EDI and `first` in ESI.
+	const int &known = client->bfmeCheckAB(first);
+	if (known && m_bfmeFlagAB)
+	{
+		BfmeNodeAB *node = bfmeFindAB(first, room);
+		if (node != 0)
+			node->m_bfmeMarkAB = 1;
+	}
 }

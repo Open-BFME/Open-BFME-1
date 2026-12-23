@@ -37700,7 +37700,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_006f21b0@@YAXXZ,,0x006F21B0,1285,game/gen_asm/d_006ebf20.asm,matched,gen-dump;ghidra=FUN_00af21b0
 ?d_006f2cc0@@YAXXZ,,0x006F2CC0,3881,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00af2cc0
 ?d_006f83f0@@YAXXZ,,0x006F83F0,618,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00af83f0
-?d_006f9a30@@YAXXZ,,0x006F9A30,76,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00af9a30
 ?d_006fb0b0@@YAXXZ,,0x006FB0B0,835,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00afb0b0
 ?d_006fd700@@YAXXZ,,0x006FD700,524,game/gen_asm/d_006fb8e0.asm,matched,gen-dump;ghidra=FUN_00afd700
 ?d_006ff160@@YAXXZ,,0x006FF160,3023,game/gen_asm/d_006fb8e0.asm,matched,gen-dump;ghidra=FUN_00aff160
@@ -173473,3 +173472,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?angle0075F210@AttachmentTransform007629F0@@QAE_NPAM@Z,,0x0075F210,349,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/AttachmentTransform007629F0.cpp,matched,turret-style target angle helper; object pointer held by const reference;model=claude-opus-5-6;host=vm
 ?run@Rva00235150@@QAEXPBUCoord3D@@0HW4PathfindLayerEnum@@@Z,,0x00235150,299,game/GameEngine/Source/GameLogic/Object/Contain/Rva00235150Run.cpp,matched,horde member path spread; inline getObject and dereferenced owner give retail's register homes;model=claude-opus-5-6;host=vm
 ?bfmeSelectSplitResult@BfmeHordeContainOwner@@QAEHPAVBfmeSplitResultInput@@PAUBfmeSelectedTemplate@@@Z,,0x0023CDD0,184,game/GameEngine/Source/GameLogic/Object/Contain/HordeContainSelectSplitResult.cpp,matched,inverted guards jumping forward close the tail rotation;model=claude-opus-5-6;host=vm
+?bfmeMarkAB@BfmeOwnAB@@QAEXPAXABVBfmeRoomAB@@@Z,,0x006F9A30,76,game/GameEngine/Source/Common/BfmeOwnABMark.cpp,matched,call result bound to a const int reference swaps ESI and EDI;model=claude-opus-5-6;host=vm
