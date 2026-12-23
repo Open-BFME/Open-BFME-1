@@ -80841,7 +80841,6 @@ name,address,notes
 ?check@Rva0051D690Shell@@QAE_NXZ,0x0002000E,ILT TheShell predicate used by 0x0051D690
 ?checkBoxAllowObservers@@3PAVGameWindow@@A,0x012F3F1C,PopupHostGame.wnd:CheckBoxAllowObservers static used by createGame
 ?checkDestination@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_N@Z,0x00027C96,ILT to the matched checkDestination body at 0x003DD7A0; reached from the adjust cascade at 0x003DEAB0
-?checkForAdjust@Pathfinder@@QAEEPAVObject@@ABVLocomotorSet@@EHHHHEPAUCoord3D@@PBU4@MPAPAVPathfindCell@@H@Z,0x003F0F40,BFME 13-arg checkForAdjust; arg11 originalZ is float (fld at +0xC9 and +0x39B); arg13 onlyIfLayer is int (dword load at +0x2F1); TightenPathCallbackInfo caller verified
 ?checkForCrateToPickup@AIUpdateInterface@@QAEPAVObject@@XZ,0x000265A8,route=0x00272F70; ilt_oracle CONFIRMED exact at this thunk; AIAttackSquadState callers reach the matched row through it
 ?checkForDrag@Mouse@@IAEXXZ,0x005A4370,Full109B matched helper; processMouseEvent5A46FC via3EB80; threebuttondrag predicates and ECX preserved; canonicalMouse body verified
 ?checkForPossible@Pathfinder@@QAE_NABUPathfindMovementProfile@@H_NHHW4PathfindLayerEnum@@PAUCoord3D@@1@Z,0x00018BE7,ILT to the BFME checkForPossible body: ZH twin shape (getCell / impassable 4-5 reject / getEffectiveZone of goal cell with the movement profile / terrain zone when startingInObstacle / zone compare / adjust coord) and the aligned spiral call sites in matched adjustToPossibleDestination 0x003EAC80 pass (profile* zone center i j layer dest isObstacle)
