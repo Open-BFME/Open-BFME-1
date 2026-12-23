@@ -7820,6 +7820,16 @@
   "reason": "targets/game/reverse/symbols.csv pins ?run@Rva008CF740@@QAEXPAVRva008CF740Value@@0H@Z at 0x008CF740, which spells the name Rva008CF740; the source uses that pinned spelling instead of Hub008CF740."
  },
  {
+  "old_path": "targets/game/reverse/attempts/0x003e8e10.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderRva003E8E10.cpp",
+  "old_name": "RVA_CALL",
+  "new_name": "rva003E5E40",
+  "before_sha256": "899c13ec9c08e5ddc450104e041d847dd96e2c3f0043943830aab7081d03b18d",
+  "after_sha256": "cdd065146242813bf016e28d30b8ec0f735ffa340a6ca83d4247d36e0cf5cffb",
+  "evidence": "targets/game/reverse/identity_evidence/003e8e10-rva-call-macro.md",
+  "reason": "RVA_CALL is a file-local call macro of the attempt; the landed file calls the matched ?rva003E5E40@Pathfinder@@QAE_NPAVObject@@@Z directly"
+ },
+ {
   "old_path": "targets/game/reverse/attempts/0x008bc3e0.cpp",
   "new_path": "targets/game/reverse/attempts/0x008bc3e0.cpp",
   "old_name": "Stack008BC3E0",
