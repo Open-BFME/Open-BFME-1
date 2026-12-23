@@ -11,10 +11,16 @@
 class BFMERetailAsciiString
 {
 public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
 	void releaseBuffer();
+};
+
+// Destroys through a differently named helper so this TU emits no colliding
+// ??1BFMERetailAsciiString@@QAE@XZ COMDAT (retail keeps the 0x0000D828 carve).
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString() {}
+	~BfmeRetString() { releaseBuffer(); }
 };
 
 namespace FXParticleSystem
@@ -31,7 +37,7 @@ class __declspec(novtable) TerrainCollisionModuleInfo : public TerrainCollisionM
 public:
 	virtual ~TerrainCollisionModuleInfo();
 private:
-	BFMERetailAsciiString m_eventName;
+	BfmeRetString m_eventName;
 };
 
 // ??1TerrainCollisionModuleInfo@FXParticleSystem@@UAE@XZ

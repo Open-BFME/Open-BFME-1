@@ -12,12 +12,19 @@ class BFMERetailAsciiString
 {
 public:
 	BFMERetailAsciiString(const char *s) throw();
-	__forceinline ~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
 	void releaseBuffer();
 
+private:
 	char *m_bfmeDataCA;
+};
+
+// Destroys through a differently named helper so this TU emits no colliding
+// ??1BFMERetailAsciiString@@QAE@XZ COMDAT (retail keeps the 0x0000D828 carve).
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString(const char *s) throw() : BFMERetailAsciiString(s) {}
+	__forceinline ~BfmeRetString() { releaseBuffer(); }
 };
 
 class BfmeThingCA
@@ -64,7 +71,7 @@ void BfmeHostCA::bfmeRemoveCA(const char *name)
 	if (name == 0)
 		return;
 
-	BFMERetailAsciiString key(name);
+	BfmeRetString key(name);
 
 	BfmeMapCA *m = &m_bfme224CA;
 
