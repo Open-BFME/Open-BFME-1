@@ -92420,3 +92420,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
 ?randomFrame0075CE50@Draw00765FB0@@QAEHH@Z,0x000494F9,ILT thunk to the matched 0x0075CE50; the caller at 0x00765FB0 passes its owner in ecx and uses the result
 ?play00760660@Draw00765FB0@@QAEXPAVHAnimClass@@EHMMMHM@Z,0x00017364,ILT thunk to the matched 0x00760660; the caller at 0x00765FB0 pushes a byte flag and a float end frame
+?d_00896710@@YAXXZ,0x00896710,legacy address-only alias of ?rva00896710@BfmeTracker4310@@QAEXXZ; game/gen_asm/d_0084de40.asm (0x00894380) and game/gen_asm/d_0088a430.asm still call this name
