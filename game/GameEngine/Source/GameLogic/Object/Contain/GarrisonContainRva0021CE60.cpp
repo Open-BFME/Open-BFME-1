@@ -1,34 +1,12 @@
-// ?handle@Gen0021CE60@@QAEXH@Z
-// partial score=0.54 date=2026-09-21
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 //
-// pins: ?handle@Gen0021CE60@@QAEXH@Z -- Gen0021CE60 is declared as an
-// address-derived receiver in R1ForwardToStoredObject.cpp
-// ("void handle(int value); target->handle(value);"); this file supplies the
-// real body. Identity of the receiver is unproven, but every field and callee
-// it touches is proven: this+8 is read exactly like GarrisonContain::m_object
-// (GarrisonContainTrackTargets.cpp, retail 0x0021E260) and it makes a direct
-// pinned thiscall to GarrisonContain::removeObjectFromGarrisonPoint(Object*,
-// int) with index -1. `value` is a disguised Object*: Object::m_contain at
-// +0x1FC and Object::unidentified_001BFE20 (both ObjectTeamAndPlayer.cpp) are
-// the pinned bfmeFind1004 target (retail 0x0000D3B9 -> 0x001BFE20). Two
-// virtual calls at ContainModuleInterface slot 63 (+0xFC, uncharted beyond
-// the two named slots in that file) appear to register `this` as a listener
-// on the object's contain module. A miss on Object+0x94 bit 0x20 (when no
-// hold module, or via fallthrough otherwise) inserts into the already-landed
-// _STL::_Rb_tree<unsigned int, pair<const unsigned int, 8-byte value>, ...>
-// instantiation at this+0x9C4 (RvaTreeInsertUniqueUnsigned.cpp, retail
-// 0x0000EE2B -> 0x0021BE20, Rva0021BE20Tree/Rva0021BE20Pair). The tail always
-// runs: remove the object from every garrison point (index -1); set
-// ObjectStatusMaskType bit 4 (ObjectStatusBits.cpp pattern,
-// MAKE_OBJECT_STATUS_MASK); forward to the vision-spied-mask handle() shared
-// body with player index 9 (retail 0x000348EC, still-dump alias pinned as
-// actionA@BfmeObjE10, ICF-shared with Gen001C9A10::handle in
-// BfmeVisionSpiedMaskHandlers.cpp -- routed here via alternatename since
-// Object's real relationship to that body is unproven); then move the object
-// to this receiver's own m_object's cached position (Thing::setPosition,
-// retail 0x00132CE0).
+// ?handle@Gen0021CE60@@QAEXH@Z, retail 0x0021CE60 (214 bytes).
+// Takes an object into a garrison: its contain module gets this container's
+// callback, the object is entered in the tree at +0x9C4, hidden, removed from
+// its old garrison point, given status 36 and moved to the container's
+// position. The receiver's class name is not proven; +8 is read exactly like
+// GarrisonContain::m_object (GarrisonContainTrackTargets.cpp).
 
 typedef bool Bool;
 typedef unsigned int UnsignedInt;
@@ -38,13 +16,7 @@ typedef int Int;
 #include <map>
 #include <bitset>
 
-// upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-struct Coord3D
-{
-	float x;
-	float y;
-	float z;
-};
+#include "../../../../../Libraries/Include/Lib/Coord3D.h"
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Thing.h
 class Thing
@@ -58,14 +30,18 @@ public:
 	Coord3D m_cachedPos;
 };
 
+class Drawable
+{
+public:
+	void rva00411DD0( bool value );
+};
+
 class HordeContainInterface;
-struct Gen0021CE60;
+class Gen0021CE60;
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/ContainModule.h
 // Slot count and slot-26 signature match the proven declaration in
-// ObjectTeamAndPlayer.cpp; only slot 63 (+0xFC), which this body reaches
-// through an indirect vtable call with no REL32 evidence, is given real
-// arguments here.
+// ObjectTeamAndPlayer.cpp.
 class ContainModuleInterface
 {
 public:
@@ -111,11 +87,15 @@ typedef BitFlags<86> ObjectStatusMaskType;
 class Object
 {
 public:
+	virtual void vf00(); virtual void vf04(); virtual void vf08(); virtual void vf0C();
+	virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
+	virtual void vf20(); virtual void vf24();
+	virtual Drawable *getDrawable();
 	void *unidentified_001BFE20( void ) const;
 	void setStatus( const ObjectStatusMaskType &objectStatus, Bool set );
-	void actionA( Int player );	// still-dump alias, routed via alternatename
+	void clearCondition( Int condition );
 
-	unsigned char m_unmodelled_000[ 0x94 ];
+	unsigned char m_unmodelled_004[ 0x94 - 4 ];
 	unsigned char m_flags94;			// +0x94, bit 0x20 tested
 	unsigned char m_unmodelled_095[ 0x1fc - 0x95 ];
 	ContainModuleInterface *m_contain;		// +0x1FC
@@ -125,13 +105,16 @@ public:
 // one member this body reaches is redeclared here.
 class GarrisonContain
 {
-public:
+	friend class Gen0021CE60;
+protected:
 	void removeObjectFromGarrisonPoint( Object *object, int index );
 };
 
 struct Rva0021BE20Value
 {
-	char m_body[ 8 ];
+	Rva0021BE20Value() : m_value( 0 ), m_flag( false ) { }
+	int m_value;
+	bool m_flag;
 };
 
 typedef _STL::pair<const unsigned int, Rva0021BE20Value> Rva0021BE20Pair;
@@ -142,8 +125,9 @@ typedef _STL::_Rb_tree<unsigned int,
 	_STL::less<unsigned int>,
 	_STL::allocator<Rva0021BE20Pair> > Rva0021BE20Tree;
 
-struct Gen0021CE60
+class Gen0021CE60
 {
+public:
 	unsigned char m_pad00[ 8 ];
 	Object *m_object;				// +8, matches GarrisonContain::m_object
 	unsigned char m_pad0c[ 0x9c4 - 0xc ];
@@ -161,32 +145,23 @@ void Gen0021CE60::handle( int value )
 {
 	Object *obj = ( Object * )value;
 	ContainModuleInterface *hold = obj->m_contain;
-	bool doInsert = true;
 
 	if ( hold != 0 )
 	{
-		void *x = obj->unidentified_001BFE20();
-		if ( x != 0 )
+		if ( obj->unidentified_001BFE20() != 0 )
 		{
 			hold->slot63( &Rva0021A2D0, this, 1 );
 			hold->slot63( &Rva0021A2D0, this, 0x10 );
 		}
 	}
-	else if ( obj->m_flags94 & 0x20 )
+	if ( hold != 0 || !( obj->m_flags94 & 0x20 ) )
 	{
-		doInsert = false;
+		m_tree.insert_unique( Rva0021BE20Pair( ( unsigned int )obj, Rva0021BE20Value() ) );
 	}
 
-	if ( doInsert )
-	{
-		Rva0021BE20Pair pairValue( ( unsigned int )obj, Rva0021BE20Value() );
-		m_tree.insert_unique( pairValue );
-	}
-
+	obj->getDrawable()->rva00411DD0( true );
 	( ( GarrisonContain * )this )->removeObjectFromGarrisonPoint( obj, -1 );
-	obj->setStatus( MAKE_OBJECT_STATUS_MASK( 4 ), true );
-	obj->actionA( 9 );
+	obj->setStatus( MAKE_OBJECT_STATUS_MASK( 36 ), true );
+	obj->clearCondition( 9 );
 	( ( Thing * )obj )->setPosition( &( ( Thing * )m_object )->m_cachedPos );
 }
-
-#pragma comment( linker, "/alternatename:?actionA@Object@@QAEXH@Z=?j_000348ec@@YAXXZ" )
