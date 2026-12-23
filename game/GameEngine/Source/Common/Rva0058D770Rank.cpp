@@ -9,6 +9,9 @@
 // compiler emit that private convention. Identity stays address-derived.
 
 #include <list>
+#include <math.h>
+#include "ascii_string.h"
+#include "unicode_string.h"
 #define BFME_GAMELOGIC_LOOKUP_VISIBLE
 #include "Thing/GameLogicObjectLookup.h"
 
@@ -61,6 +64,8 @@ public:
 	int m_id;							//retail +0x74
 	char m_pad78[0x210 - 0x78];
 	class Gen_001b2030 *m_210;			//retail +0x210
+
+	class Player *getControllingPlayer() const;
 };
 
 struct Iterator004B25D0
@@ -223,6 +228,8 @@ float rva0058B610Caller(Object *object)
 // template +0x4D0 order, or appended once TheGameLogic +0x3C reaches 6.
 struct BfmeRankEntry
 {
+	int getID() const { return id; }
+	int getRank() const { return rank; }
 	int id;
 	int rank;
 	int zero;
@@ -293,4 +300,306 @@ void BfmeSubBU::bfmeUnlinkBU(BfmeHostBU *host)
 	}
 	else
 		m_list.push_back(entry);
+}
+
+inline UnicodeString::UnicodeString() { m_text = 0; }
+inline UnicodeString::UnicodeString(const wchar_t *str)
+{
+	((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase((const unsigned short *)str);
+}
+inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
+
+class Player
+{
+public:
+	bool isLocalPlayer() const;
+};
+
+class GameWindow
+{
+public:
+	int winEnable(bool enable);
+	int winHide(bool hide);
+};
+
+class HotKeyManager;
+extern HotKeyManager *TheHotKeyManager;
+class Rva005B3270Owner
+{
+public:
+	void remove(GameWindow *window);
+};
+
+class WindowManager
+{
+public:
+	void bfme_setAptText(const AsciiString &name, const UnicodeString &text);
+	void _bfme_removeNamedAptGadget(const AsciiString &name);
+};
+extern WindowManager *g_rva012F19E8WindowManager;
+
+class BfmeThingBIF
+{
+public:
+	void bfmeGoBIF(void *name, void *image);
+};
+
+class Rva00564010 { public: static void go(); };
+void bfmeGoDZEd(int hero);
+void bfmeGoDZEc(int hero);
+void bfmeGoEAAb(int hero, bool visible);
+void bfmeGoEAAc(int hero, bool value);
+void bfmeGoEAAd(int hero, bool value);
+void bfmeGo1068A(int hero, int percent);
+void bfmeGo1068B(int hero, int percent);
+void Rva00564E10();
+
+// upstream: GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
+__forceinline long fast_float2long_round(float f)
+{
+	long i;
+	__asm {
+		fld [f]
+		fistp [i]
+	}
+	return i;
+}
+
+class Rva00595E60Body
+{
+public:
+	virtual void slot00(); virtual void slot01(); virtual void slot02();
+	virtual void slot03(); virtual void slot04();
+	virtual float slot05();
+};
+
+struct Rva00595E60Update
+{
+	char m_pad000[0x3ac];
+	bool m_3ac;
+};
+
+class Rva00595E60Object
+{
+public:
+	virtual void slot00(); virtual void slot01(); virtual void slot02();
+	virtual void slot03(); virtual void slot04(); virtual void slot05();
+	virtual void slot06(); virtual void slot07(); virtual void slot08();
+	virtual void slot09();
+	virtual Rva00595E60Update *slot10();
+
+	char m_pad004[0x200 - 4];
+	Rva00595E60Body *m_body200;
+};
+
+class Rva0058DA50Owner { public: void update(); };
+
+struct Gen_p24pod
+{
+	_STL::list<BfmeRankEntry>::iterator m_hero;
+	const Image *m_image;
+	int m_rank;
+	int m_experience;
+	int m_health;
+	bool m_flag14;
+	bool m_flag15;
+};
+
+class AptPalantirHeroSelector
+{
+public:
+	void rva00595d40();
+	void rva0058d930();
+	void rva00595e60();
+
+private:
+	bool m_active;
+	_STL::list<BfmeRankEntry> m_heroes;
+	Gen_p24pod m_slots[17];
+	bool m_selectAll;
+	GameWindow *m_window;
+};
+
+// The same lookup as GameLogic::findObjectByID, inlined by the update below.
+static inline Object *lookupObject(GameLogic *logic, const ObjectID &id)
+{
+	if (id == 0)
+		return 0;
+	ObjectPtrHash &hash = *(ObjectPtrHash *)((char *)logic + 0xb0);
+	ObjectPtrHash::iterator it = hash.find(id);
+	if (it == hash.end())
+		return 0;
+	return (*it).second;
+}
+
+// Retail 0x00595E60, 1350 bytes: the per-frame update of the hero buttons on
+// the palantir. It creates the hidden hot-key window on first use, turns the
+// panel on once a listed hero belongs to the local player, then refreshes the
+// 17 slots (portrait, rank text, experience and health percent, two flags),
+// clears the unused ones, and drops the select-all button when no hero is left.
+// It is the real caller that gives 0x0058B610 its private convention.
+void AptPalantirHeroSelector::rva00595e60()
+{
+	if (m_window == 0)
+	{
+		rva00595d40();
+		rva0058d930();
+	}
+
+	if (!m_active)
+	{
+		for (_STL::list<BfmeRankEntry>::iterator it = m_heroes.begin(); it != m_heroes.end(); ++it)
+		{
+			Object *object = TheGameLogic->findObjectByID((*it).getID());
+			if (object && object->getControllingPlayer()->isLocalPlayer())
+			{
+				Rva00564010::go();
+				m_active = true;
+				break;
+			}
+		}
+	}
+
+	if (m_active)
+	{
+		int hero = 0;
+		bool shown = false;
+		for (_STL::list<BfmeRankEntry>::iterator it = m_heroes.begin(); it != m_heroes.end(); ++it)
+		{
+			Object *object = lookupObject(TheGameLogic, (*it).getID());
+			if (object)
+			{
+				int rank = 0;
+				float experience = 0.0f;
+				rva0058B610(object, &rank, &experience);
+				bool gained = (*it).getRank() > 0 && rank > (*it).getRank();
+				(*it).rank = rank;
+
+				if (object->getControllingPlayer()->isLocalPlayer() && hero < 17)
+				{
+					Gen_p24pod &slot = m_slots[hero];
+					if (it != slot.m_hero)
+					{
+						bfmeGoDZEd(hero);
+						slot.m_hero = it;
+					}
+
+					const Image *image = _bfme_getSelectedPortraitImage((const ThingTemplatePortraitShim *)object->getTemplate(), (const ThingTemplatePortraitShim *)object);
+					if (image != slot.m_image)
+					{
+						if (slot.m_image == 0)
+							bfmeGoEAAb(hero, true);
+						AsciiString name;
+						name.format("HeroSelectUI/Hero%d", hero + 1);
+						((BfmeThingBIF *)g_rva012F19E8WindowManager)->bfmeGoBIF(&name, (void *)image);
+						slot.m_image = image;
+					}
+
+					if (rank != slot.m_rank)
+					{
+						AsciiString name;
+						name.format("APT:PalantirHero%dRank", hero + 1);
+						UnicodeString text;
+						text.format(L"%d", rank);
+						g_rva012F19E8WindowManager->bfme_setAptText(name, text);
+						slot.m_rank = rank;
+					}
+
+					int percent;
+					if (experience >= 0.0f)
+						percent = fast_float2long_round(floor(experience * 100.0f + 0.5f));
+					else
+						percent = 0;
+					if (percent != slot.m_experience)
+					{
+						bfmeGo1068B(hero, percent);
+						slot.m_experience = percent;
+					}
+
+					int health;
+					Rva00595E60Body *body = ((Rva00595E60Object *)object)->m_body200;
+					if (body)
+					{
+						int value = (int)(body->slot05() * 100.0f + 0.5f);
+						if (value > 100)
+							value = 100;
+						else if (value < 0)
+							value = 0;
+						health = value;
+					}
+					else
+						health = 100;
+					if (health != slot.m_health)
+					{
+						bfmeGo1068A(hero, health);
+						slot.m_health = health;
+					}
+
+					Rva00595E60Update *update = ((Rva00595E60Object *)object)->slot10();
+					bool flag14 = update && update->m_3ac;
+					if (flag14 != slot.m_flag14)
+					{
+						bfmeGoEAAc(hero, flag14);
+						slot.m_flag14 = flag14;
+					}
+
+					bool flag15 = (*it).zero > 0;
+					if (flag15 != slot.m_flag15)
+					{
+						bfmeGoEAAd(hero, flag15);
+						slot.m_flag15 = flag15;
+					}
+
+					if (gained)
+						bfmeGoDZEc(hero);
+					shown = true;
+					++hero;
+				}
+				if ((*it).zero > 0)
+					--(*it).zero;
+			}
+		}
+
+		for (; hero < 17; ++hero)
+		{
+			Gen_p24pod &slot = m_slots[hero];
+			if (slot.m_hero != m_heroes.end())
+			{
+				bfmeGoDZEd(hero);
+				slot.m_hero = m_heroes.end();
+			}
+			if (slot.m_image != 0)
+			{
+				bfmeGoEAAb(hero, false);
+				AsciiString name;
+				name.format("HeroSelectUI/Hero%d", hero + 1);
+				g_rva012F19E8WindowManager->_bfme_removeNamedAptGadget(name);
+				slot.m_image = 0;
+			}
+			slot.m_rank = -1;
+			slot.m_experience = -1;
+			slot.m_health = -1;
+			slot.m_flag14 = false;
+			if (slot.m_flag15)
+			{
+				bfmeGoEAAd(hero, false);
+				slot.m_flag15 = false;
+			}
+		}
+
+		if (shown)
+			((Rva0058DA50Owner *)this)->update();
+		else if (m_selectAll)
+		{
+			if (m_window)
+			{
+				if (TheHotKeyManager)
+					((Rva005B3270Owner *)TheHotKeyManager)->remove(m_window);
+				m_window->winEnable(false);
+				m_window->winHide(true);
+			}
+			Rva00564E10();
+			m_selectAll = false;
+		}
+	}
 }
