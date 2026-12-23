@@ -247,14 +247,19 @@ extern InGameUI *TheInGameUI;
 
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterAcceptByKindOf@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterSameMapStatus@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 	PartitionFilter *link(PartitionFilter *next);
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -265,16 +270,15 @@ public:
 // member store, which is the order retail emits.
 // retired debt: ??_7PartitionFilterSamePlayer@@6B@ replaced with ??_7Rva0016A9F0FunctorValueWrapper@@6B@
 extern "C" void *__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@")[];
-class __declspec(novtable) PartitionFilterSamePlayer : public PartitionFilter
+class PartitionFilterSamePlayer : public PartitionFilter
 {
 public:
 	PartitionFilterSamePlayer(const Player *player)
 	{
-		*(volatile void **)this = (void *)__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@");
+		*(volatile void **)&m_vptr = (void *)__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@");
 		m_player = player;
 	}
-	virtual ~PartitionFilterSamePlayer() {}
-	virtual Bool allow(Object *obj);
+	~PartitionFilterSamePlayer() {}
 
 private:
 	const Player *m_player;
@@ -306,9 +310,9 @@ public:
 	// VC7.1 reuse the STRUCTURE mask's stack slot for the SamePlayer filter
 	// built after it, which is retail's 0x68-byte frame.
 	__declspec(noinline) PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet, const KindOfMaskType &mustBeClear)
-		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *obj);
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterAcceptByKindOf@@6B@"))),
+		  m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
+	~PartitionFilterAcceptByKindOf() {}
 
 private:
 	KindOfMaskType m_mustBeSet, m_mustBeClear;
@@ -317,9 +321,10 @@ private:
 class PartitionFilterSameMapStatus : public PartitionFilter
 {
 public:
-	PartitionFilterSameMapStatus(const Object *obj) : m_obj(obj) {}
-	virtual ~PartitionFilterSameMapStatus() {}
-	virtual Bool allow(Object *obj);
+	PartitionFilterSameMapStatus(const Object *obj)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterSameMapStatus@@6B@"))),
+		  m_obj(obj) {}
+	~PartitionFilterSameMapStatus() {}
 
 private:
 	const Object *m_obj;

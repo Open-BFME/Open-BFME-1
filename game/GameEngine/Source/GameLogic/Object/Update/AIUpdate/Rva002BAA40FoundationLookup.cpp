@@ -79,14 +79,18 @@ public:
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterWouldCollide@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterAcceptByKindOf@@6B@")[];
+
 class PartitionFilter
 {
 public:
-    PartitionFilter() : m_next(0) {}
-    virtual ~PartitionFilter() {}
-    virtual Bool allow(Object *object) = 0;
-    virtual Int getPlayerMask();
+    PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+    PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+    ~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
     PartitionFilter *link(PartitionFilter *next);
+    void *m_vptr;
     PartitionFilter *m_next;
 };
 
@@ -94,6 +98,7 @@ class PartitionFilterWouldCollide : public PartitionFilter
 {
 public:
     PartitionFilterWouldCollide(const Coord3D &position, const GeometryInfo &geometry, Real angle, Bool desired)
+        : PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterWouldCollide@@6B@")))
     {
         m_position.x = position.x;
         m_position.y = position.y;
@@ -102,7 +107,6 @@ public:
         m_angle = angle;
         m_desired = desired;
     }
-    virtual Bool allow(Object *object);
     Coord3D m_position;
     const GeometryInfo *m_geometry;
     Real m_angle;
@@ -113,8 +117,8 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 {
 public:
     __declspec(noinline) PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet, const KindOfMaskType &mustBeClear)
-        : m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-    virtual Bool allow(Object *object);
+        : PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterAcceptByKindOf@@6B@"))),
+          m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
     KindOfMaskType m_mustBeSet, m_mustBeClear;
 };
 
