@@ -34,11 +34,18 @@ public:
 	virtual void behaviorModuleInterfaceAnchor() = 0;
 };
 
+extern "C" const void *__identifier("??_7BehaviorModule@@6BObjectModule@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
-class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
+class __declspec(novtable) BehaviorModuleView : public ObjectModule, public BehaviorModuleInterface
 {
 public:
-	virtual ~BehaviorModule() {}
+	virtual ~BehaviorModuleView()
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BObjectModule@@@");
+		*(const void ***)((unsigned char *)this + sizeof(ObjectModule)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DieModule.h
@@ -51,7 +58,7 @@ public:
 // DieModule (upstream DieModule.h). Its vftable 0x010A4CEC is recorded in
 // dir32_addresses.csv only under the address-derived name below, so the layout
 // keeps that name until the vftable identity is pinned.
-class Rva00255840NestedDtor : public BehaviorModule, public DieModuleInterface
+class Rva00255840NestedDtor : public BehaviorModuleView, public DieModuleInterface
 {
 public:
 	virtual ~Rva00255840NestedDtor() {}
