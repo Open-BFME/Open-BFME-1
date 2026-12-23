@@ -23670,5 +23670,55 @@
   "after_sha256": "5a6484a66378d14e33a70abae990fe0b4cd62fc924aaf9539fffd224ffb6c0b1",
   "evidence": "targets/game/reverse/identity_evidence/20261223-004005d0-path-corner.md",
   "reason": "The banked attempt called the member method, which says nothing; it keeps its address until a name is proven."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0035c620.cpp",
+  "new_path": "game/GameEngine/Source/Common/Rva00359330StringRecordAllocate.cpp",
+  "old_name": "AsciiString",
+  "new_name": "Gen_t_00356ed0_p4pod",
+  "before_sha256": "8765be079fe67c9c2c4a684ba27c150440d1215831133fc8805f768bfbbc6e76",
+  "after_sha256": "b59af0d51586443e1be7f8fd0ecc172f53ac43fae84cc9b24da7b37304594fb8",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-cleared-attempts-pairing.md",
+  "reason": "The attempt's private string class gave way to the shared ascii_string.h; not a rename."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0035c620.cpp",
+  "new_path": "game/GameEngine/Source/Common/Rva00359330StringRecordAllocate.cpp",
+  "old_name": "m_data",
+  "new_name": "m_value",
+  "before_sha256": "8765be079fe67c9c2c4a684ba27c150440d1215831133fc8805f768bfbbc6e76",
+  "after_sha256": "b59af0d51586443e1be7f8fd0ecc172f53ac43fae84cc9b24da7b37304594fb8",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-cleared-attempts-pairing.md",
+  "reason": "The attempt's private string class gave way to the shared ascii_string.h; not a rename."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ecc70.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathRva004005D0.cpp",
+  "old_name": "Coord3D",
+  "new_name": "BfmeArcFlags",
+  "before_sha256": "3f2fed543d577cb062900360b5df8925e744bb3a82399e58a444edb772fcaf45",
+  "after_sha256": "5a6484a66378d14e33a70abae990fe0b4cd62fc924aaf9539fffd224ffb6c0b1",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-cleared-attempts-pairing.md",
+  "reason": "Git pairs the cleared attempt of 0x003ECC70 with an unrelated new file; the name lives on where that function landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ecc70.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathRva004005D0.cpp",
+  "old_name": "iterateCellsAlongLine",
+  "new_name": "bfmeBuildTurnArc",
+  "before_sha256": "3f2fed543d577cb062900360b5df8925e744bb3a82399e58a444edb772fcaf45",
+  "after_sha256": "5a6484a66378d14e33a70abae990fe0b4cd62fc924aaf9539fffd224ffb6c0b1",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-cleared-attempts-pairing.md",
+  "reason": "Git pairs the cleared attempt of 0x003ECC70 with an unrelated new file; the name lives on where that function landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ecc70.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathRva004005D0.cpp",
+  "old_name": "worldToCell",
+  "new_name": "rva004005D0",
+  "before_sha256": "3f2fed543d577cb062900360b5df8925e744bb3a82399e58a444edb772fcaf45",
+  "after_sha256": "5a6484a66378d14e33a70abae990fe0b4cd62fc924aaf9539fffd224ffb6c0b1",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-cleared-attempts-pairing.md",
+  "reason": "Git pairs the cleared attempt of 0x003ECC70 with an unrelated new file; the name lives on where that function landed."
  }
 ]
