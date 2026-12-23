@@ -27,7 +27,7 @@ class RespawnPolicyMember
 public:
 	RespawnPolicyMember();
 	~RespawnPolicyMember();
-	void setPolicies( RespawnPolicy first, RespawnPolicy second );
+	void setPoliciesRva0039FBA0( RespawnPolicy first, RespawnPolicy second );
 
 private:
 	unsigned int m_value;
@@ -94,7 +94,7 @@ AutoPickUpUpdateModuleData::AutoPickUpUpdateModuleData()
 	m_pickupCount = 5;
 	m_pickupRadius = 300.0f;
 	m_enabled = 0;
-	m_policy.setPolicies( *(const RespawnPolicy *)&KINDOFMASK_NONE,
+	m_policy.setPoliciesRva0039FBA0( *(const RespawnPolicy *)&KINDOFMASK_NONE,
 	                      *(const RespawnPolicy *)&KINDOFMASK_NONE );
 	m_flag3C = 0;
 	m_flag3D = 0;

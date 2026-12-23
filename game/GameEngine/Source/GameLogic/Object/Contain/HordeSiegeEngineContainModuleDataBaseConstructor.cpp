@@ -13,7 +13,7 @@ class KindOfMask { public: std::bitset<181> m_bits; KindOfMask() {} };
 template<int N> class BitFlags { public: unsigned int m_bits[(N + 31) / 32]; };
 extern const BitFlags<192> KINDOFMASK_NONE;
 static inline const KindOfMask *kindOfMaskNoneView() { return (const KindOfMask *)&KINDOFMASK_NONE; }
-class EmotionTrackerUpdateName { public: void setPolicies(KindOfMask, KindOfMask); };
+class EmotionTrackerUpdateName { public: void setPoliciesRva0039FBA0(KindOfMask, KindOfMask); };
 struct BfmeAttributePlainBlock { unsigned int m_values[6]; };
 class BfmeSecondPlainMember { public: void setSecondPlain(BfmeAttributePlainBlock); };
 class Gen003A0410 { public: Gen003A0410(); ~Gen003A0410(); int m_value; };
@@ -54,10 +54,10 @@ HordeSiegeEngineContainModuleDataBase::HordeSiegeEngineContainModuleDataBase() {
  m_accept3 = *kindOfMaskNoneView();
  m_accept4 = *kindOfMaskNoneView();
  m_word208=-1;
- ((EmotionTrackerUpdateName*)((char*)this + 0x114))->setPolicies(*kindOfMaskNoneView(),*kindOfMaskNoneView());
+ ((EmotionTrackerUpdateName*)((char*)this + 0x114))->setPoliciesRva0039FBA0(*kindOfMaskNoneView(),*kindOfMaskNoneView());
  ((BfmeSecondPlainMember*)((char*)this + 0x118))->setSecondPlain(*(const BfmeAttributePlainBlock*)&KINDOFMASK_NONE);
  m_flag210=0; m_flag211=0; m_word214=0; m_word218=0;
- ((EmotionTrackerUpdateName*)&m_attribute)->setPolicies(*kindOfMaskNoneView(),*kindOfMaskNoneView());
+ ((EmotionTrackerUpdateName*)&m_attribute)->setPoliciesRva0039FBA0(*kindOfMaskNoneView(),*kindOfMaskNoneView());
  m_flag21c=0;
  m_word200=0;
  m_value220=0.7f;

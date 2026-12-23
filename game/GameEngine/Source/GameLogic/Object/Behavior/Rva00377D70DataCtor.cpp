@@ -38,7 +38,7 @@ struct Gen003A0410 {
 };
 struct Rva0039FF30Filter { void setMasks(Rva0021FC80Mask,Rva0021FC80Mask); };
 struct RespawnPolicy { std::bitset<192> bits; };
-class RespawnPolicyMember { public: void setPolicies(RespawnPolicy,RespawnPolicy); };
+class RespawnPolicyMember { public: void setPoliciesRva0039FBA0(RespawnPolicy,RespawnPolicy); };
 struct Rva00377D70Data : Rva00377D70Base {
     Rva00377D70Data();
     ~Rva00377D70Data();
@@ -64,7 +64,7 @@ Rva00377D70Data::Rva00377D70Data() : Rva00377D70Base(Rva00377D70Table) {
     field24=1.0f;field28=2.0f;field2c=2.0f;field30=5.0f;field34=100.0f;field38=0;
     field78=false;
     ((Rva0039FF30Filter*)&field3c)->setMasks(BfmeF1166(0,7,0x3b,0x67,0x98,0x72),Rva0021FC80Mask(135));
-    ((RespawnPolicyMember*)&field40)->setPolicies(*(const RespawnPolicy*)&KINDOFMASK_NONE,*(const RespawnPolicy*)&KINDOFMASK_NONE);
+    ((RespawnPolicyMember*)&field40)->setPoliciesRva0039FBA0(*(const RespawnPolicy*)&KINDOFMASK_NONE,*(const RespawnPolicy*)&KINDOFMASK_NONE);
     field50=0;field4c=0;field44=18;field48=10;
 }
 

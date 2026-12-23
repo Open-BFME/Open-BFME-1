@@ -88606,8 +88606,8 @@ name,address,notes
 ?setPlayerTemplate@CustomMatchPreferences@@QAEXH@Z,0x00031BC9,ILT of CustomMatchPreferences player-template setter used by 0x005392B0
 ?setPlayerTimeoutTime@DisconnectMenu@@QAEXHH@Z,0x00020EB4,DisconnectManager status update percentage setter through ILT to the existing 0x0050ED70 body
 ?setPoints@SkirmishBattleHonors@@QAEXVAsciiString@@H@Z,0x0009C370,BFME per-side variant of ZH SkirmishBattleHonors::setPoints: concat("Points" at VA 0x01080498) onto the by-value AsciiString side prefix (the callers pass Gondor/Rohan/Isengard/Mordor) then setInt ILT 0x00009B3D (pinned) -> 0x000A96F0; ret 8
-?setPolicies@EmotionTrackerUpdateName@@QAEXVKindOfMask@@0@Z,0x0000D3E1,EmotionTrackerUpdateModuleData assigns the two 181-bit kind masks to each owned handle through this retail ILT
-?setPolicies@RespawnPolicyMember@@QAEXURespawnPolicy@@0@Z,0x0000D3E1,RespawnBody policy assignment ILT
+?setPoliciesRva0039FBA0@EmotionTrackerUpdateName@@QAEXVKindOfMask@@0@Z,0x0000D3E1,EmotionTrackerUpdateModuleData assigns the two 181-bit kind masks to each owned handle through this retail ILT
+?setPoliciesRva0039FBA0@RespawnPolicyMember@@QAEXURespawnPolicy@@0@Z,0x0000D3E1,RespawnBody policy assignment ILT
 ?setPortraitByObject@ControlBar@@AAEXPAVObject@@@Z,0x0002262E,incremental-link thunk read out of the call displacement in populateOCLTimer
 ?setPosition@BfmeThingPositionSetter@@QAEXPBUCoord3D@@@Z,0x0003A1A7,Open-BFME5 Thing setPosition thunk alias
 ?setPosition@Drawable@@QAEXPBUCoord3D@@@Z,0x0001742C
