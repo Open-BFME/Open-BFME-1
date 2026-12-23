@@ -13,7 +13,7 @@ public:
 class BfmeNodeDX
 {
 public:
-	void bfmeEmit1281(int mode, void *tail, int zero);
+	bool bfmeEmit1281(int mode, void *tail, int zero);
 };
 
 class BfmeSlotDispatcher1281
