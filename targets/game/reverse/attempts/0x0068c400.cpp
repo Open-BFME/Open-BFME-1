@@ -1,20 +1,24 @@
 // ?handleRequestJoinRva0068C400@LANAPI@@QAEXPAULANMessage@@PAUBfmeNetAddress@@@Z
-// partial score=0.5074 date=2026-10-03
+// partial score=0.9355 date=2026-12-23
 // ?handleRequestJoinRva0068C400@LANAPI@@QAEXPAULANMessage@@PAUBfmeNetAddress@@@Z
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-// Gap-seat reconstruction of LAN join-request handler RVA 0x0068C400.
-// Boundary: INT3 before the prologue; ILT RVA 0x00006A87; RET 8 at
-// 0x0068CCC5, then INT3 through 0x0068CF00. Size 2248.
-// This is NOT byte-exact. Probe: 2288 bytes, 1091 masked differences.
-// The eight normalized structural differences are chiefly conditional-name
-// temporary EH bookkeeping and a reset temporary. No callee pins added.
-// Method semantic declarations below remain candidate ABI models; the ILT
-// inventory in build/astra_seat/callees_c400.txt is the call-route authority.
-// Canonical AsciiString/UnicodeString headers are used; no shared files edited.
-// Compared with the older 1517-byte bank this restores the pointer address,
-// packed port fields, skip-CRC virtual, three CRC results, and slot copy/dtors.
-// RET_GAME_STARTED intentionally leaves CRC-result fields untouched in retail.
-
+// Unclaimed LAN join-request handler, RVA 0x0068C400, 2,248 bytes, RET 8 at
+// 0x0068CCC5. ILT RVA 0x00006A87.
+// NOT byte-exact: same length, and every instruction matches except the
+// duplicate-name test. Retail branches on the comparison
+// (`test eax,eax; jne; mov bl,1; jmp; xor bl,bl`); this conditional
+// expression gives `mov ebx,eax; neg ebx; sbb bl,bl; inc bl` plus alignment.
+// What fixed the rest (see also Open-BFME-2 e2e99959950e,
+// Code/GameEngine/Source/GameNetwork/LANAPIhandlers.cpp, 0x0058277C):
+//  - StringBase<wchar>::compare is taken not to throw: no EH state for the name;
+//  - the serial denial keeps two identical arms on `player == 0`;
+//  - NoConnectInfo is an eight-byte temporary; response is a plain structure;
+//  - LANGameSlot has no written destructor.
+// Remaining blocker: writing the test as `isHuman() && compare()==0` gives the
+// retail branch, but `player` then loses EBP to `slot` in that loop and is
+// spilled. One extra live test of `player` in the loop (player >= 0) restores
+// every register, so the loop index lacks one weight unit. About 1,200
+// spellings were tried without finding a natural one that disappears.
 
 typedef int Int;
 typedef unsigned int UnsignedInt;
@@ -36,22 +40,23 @@ inline UnicodeString::UnicodeString():m_text(0){}
 inline UnicodeString::UnicodeString(const wchar_t*p){((StringBase<wchar_t>*)this)->StringBase<wchar_t>::StringBase(p);}
 inline UnicodeString::UnicodeString(const UnicodeString&o){((StringBase<wchar_t>*)this)->StringBase<wchar_t>::StringBase(*(const StringBase<wchar_t>*)&o);}
 inline UnicodeString::~UnicodeString(){((StringBase<wchar_t>*)this)->releaseBuffer();}
-inline int Rva0010EB40Compare(const UnicodeString &s,const unsigned short*p){return ((const StringBase<unsigned short>*)&s)->compare(p);}
+class Rva0010EB40Name { public: int compare(const unsigned short *text) const throw(); };
 struct BfmeNetAddress
 {
 	UnsignedInt m_ip;
 	UnsignedShort m_port;
- BfmeNetAddress(UnsignedInt ip=0,UnsignedShort port=0):m_ip(ip),m_port(port){}
  bool operator==(const BfmeNetAddress &r)const{return m_ip==r.m_ip && m_port==r.m_port;}
 };
 
+struct NoAddress:BfmeNetAddress{NoAddress(){m_ip=0;m_port=0;}BfmeNetAddress*self(){return this;}};
 #pragma pack(push, 1)
 struct GameSlotConnectInfo
 {
 	Int m_nat;
-	UnsignedShort m_port;
+	UnsignedShort m_port; UnsignedShort pad;
 };
 
+struct NoConnectInfo:GameSlotConnectInfo{NoConnectInfo(){m_nat=0;m_port=0;}const GameSlotConnectInfo*self()const{return this;}};
 enum SlotState
 {
 	SLOT_OPEN = 0,
@@ -99,7 +104,7 @@ class LANGameSlot : public GameSlot
 public:
 	LANGameSlot(void);
 	LANGameSlot(const LANGameSlot &o): GameSlot(o),m_user(o.m_user),m_serial(o.m_serial),m_lastHeard(o.m_lastHeard) {}
-	~LANGameSlot(void) {}
+	
  AsciiString getSerial()const;
  void setSerial(AsciiString s){m_serial=s;}
 
@@ -177,6 +182,10 @@ typedef char BfmeLANGameInfoSizeCheck[sizeof(LANGameInfo) == 0x3a8 ? 1 : -1];
 
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char*,const char*,unsigned);
 extern "C" __declspec(dllimport) WideChar* __cdecl wcsncpy(WideChar*,const WideChar*,unsigned);
+inline bool operator==(const UnicodeString&a,const WideChar*b){return ((const Rva0010EB40Name&)a).compare(b)==0;}
+inline bool eqn(const UnicodeString&a,const WideChar*b){if(((const Rva0010EB40Name&)a).compare(b)==0) return true; return false;}
+inline int eqi(const UnicodeString&a,const WideChar*b){return ((const Rva0010EB40Name&)a).compare(b)==0;}
+inline bool human(const GameSlot*s){return s->isHuman();}
 struct LANMessage;
 class LANAPI { public:
 virtual void slot0()=0;
@@ -286,7 +295,7 @@ void LANAPI::handleRequestJoinRva0068C400(LANMessage *msg,BfmeNetAddress *sender
     if(player==0) GetStringFromRegistry("\\ergc","",serial);
     else if(slot->isHuman()) {serial=slot->getSerial();if(serial.isEmpty())serial="<Munkee>";}
     if(serial.isNotEmpty() && !strncmp(serial.str(),msg->request.serial,23)) {
-     reply.type=5;reply.reply.reason=5;
+     if(player==0){reply.reply.reason=5;reply.type=5;}else{reply.reply.reason=5;reply.type=5;}
      reply.reply.gameIP=localAddress()->m_ip;reply.reply.gamePort=(unsigned short)localAddress()->m_port;
      reply.reply.playerIP=sender->m_ip;reply.reply.playerPort=(unsigned short)sender->m_port;
      reply.reply.exeOK=false;reply.reply.iniOK=false;reply.reply.extraOK=false;canJoin=false;break;
@@ -294,7 +303,7 @@ void LANAPI::handleRequestJoinRva0068C400(LANMessage *msg,BfmeNetAddress *sender
    }
    for(player=0;canJoin && player<8;++player) {
     LANGameSlot *slot=current->getLANSlot(player);
-    if(slot->isHuman() && Rva0010EB40Compare(slot->GameSlot::getName(),msg->name)==0) {
+    if((slot->isHuman() ? ((const Rva0010EB40Name &)slot->GameSlot::getName()).compare(msg->name)==0 : false)) {
      reply.type=5;reply.reply.reason=3;
      reply.reply.gameIP=localAddress()->m_ip;reply.reply.gamePort=(unsigned short)localAddress()->m_port;
      reply.reply.playerIP=sender->m_ip;reply.reply.playerPort=(unsigned short)sender->m_port;
@@ -315,12 +324,11 @@ void LANAPI::handleRequestJoinRva0068C400(LANMessage *msg,BfmeNetAddress *sender
       reply.reply.gameIP=localAddress()->m_ip;reply.reply.gamePort=(unsigned short)localAddress()->m_port;
       reply.reply.playerIP=sender->m_ip;reply.reply.playerPort=(unsigned short)sender->m_port;
       LANGameSlot newSlot;
-      GameSlotConnectInfo info;info.m_nat=0;info.m_port=0;
-      newSlot.setState(SLOT_PLAYER,UnicodeString(msg->name),&info);
+      newSlot.setState(SLOT_PLAYER,UnicodeString(msg->name),NoConnectInfo().self());
       newSlot.setAddress(*sender);
       newSlot.setLastHeard(timeGetTime());newSlot.setSerial(msg->request.serial);
       current->setSlot(player,newSlot);onJoin(player,UnicodeString(msg->name));
-      response=BfmeNetAddress();break;
+      response=NoAddress();break;
      }
     }
    }
@@ -338,5 +346,5 @@ void LANAPI::handleRequestJoinRva0068C400(LANMessage *msg,BfmeNetAddress *sender
   reply.reply.playerIP=sender->m_ip;reply.reply.playerPort=(unsigned short)sender->m_port;
   reply.reply.exeOK=false;reply.reply.iniOK=false;reply.reply.extraOK=false;
  }
- sendMessage(&reply,&response); { BfmeNetAddress empty;requestOptions(true,&empty); }
+ sendMessage(&reply,&response); requestOptions(true,NoAddress().self());
 }
