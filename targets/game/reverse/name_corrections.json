@@ -23370,5 +23370,55 @@
   "after_sha256": "b58a4075a91febb20defb121fa474f4b14fd5a120d671d96884affcdf304575d",
   "evidence": "targets/game/reverse/identity_evidence/0076b980-scriptedmodel-condition.md",
   "reason": "The draft called this target through a cast helper; the ledger row of the callee at 0x00208350 has the name bfmeAndWith"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0022ed10.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/BfmeRvaB7E0OwnerFinish.cpp",
+  "old_name": "add",
+  "new_name": "bfmeSubCAll1158",
+  "before_sha256": "9ecee2df4681b4eda36da5e0a2e9accc011ccc2a81fbd2171a78201a90af02de",
+  "after_sha256": "e51149df1d1d1c0da7a40bf3f04a584f78da6ef1138ddd8b5c01ebc98ec9f428",
+  "evidence": "targets/game/reverse/identity_evidence/0022ed10-drawable-callees.md",
+  "reason": "The bank's add was an invented method on a local Drawable stand-in bound by /alternatename; the landed call uses the retail target's own ledger name or ILT (see the call-site table)."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0022ed10.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/BfmeRvaB7E0OwnerFinish.cpp",
+  "old_name": "add",
+  "new_name": "rva00411DD0",
+  "before_sha256": "9ecee2df4681b4eda36da5e0a2e9accc011ccc2a81fbd2171a78201a90af02de",
+  "after_sha256": "e51149df1d1d1c0da7a40bf3f04a584f78da6ef1138ddd8b5c01ebc98ec9f428",
+  "evidence": "targets/game/reverse/identity_evidence/0022ed10-drawable-callees.md",
+  "reason": "The bank's add was an invented method on a local Drawable stand-in bound by /alternatename; the landed call uses the retail target's own ledger name or ILT (see the call-site table)."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0022ed10.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/BfmeRvaB7E0OwnerFinish.cpp",
+  "old_name": "flag",
+  "new_name": "j_000418e4",
+  "before_sha256": "9ecee2df4681b4eda36da5e0a2e9accc011ccc2a81fbd2171a78201a90af02de",
+  "after_sha256": "e51149df1d1d1c0da7a40bf3f04a584f78da6ef1138ddd8b5c01ebc98ec9f428",
+  "evidence": "targets/game/reverse/identity_evidence/0022ed10-drawable-callees.md",
+  "reason": "The bank's flag was an invented method on a local Drawable stand-in bound by /alternatename; the landed call uses the retail target's own ledger name or ILT (see the call-site table)."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0022ed10.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/BfmeRvaB7E0OwnerFinish.cpp",
+  "old_name": "flag",
+  "new_name": "rva00411DD0",
+  "before_sha256": "9ecee2df4681b4eda36da5e0a2e9accc011ccc2a81fbd2171a78201a90af02de",
+  "after_sha256": "e51149df1d1d1c0da7a40bf3f04a584f78da6ef1138ddd8b5c01ebc98ec9f428",
+  "evidence": "targets/game/reverse/identity_evidence/0022ed10-drawable-callees.md",
+  "reason": "The bank's flag was an invented method on a local Drawable stand-in bound by /alternatename; the landed call uses the retail target's own ledger name or ILT (see the call-site table)."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0022ed10.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/BfmeRvaB7E0OwnerFinish.cpp",
+  "old_name": "remove",
+  "new_name": "bfmeSubAAll1158",
+  "before_sha256": "9ecee2df4681b4eda36da5e0a2e9accc011ccc2a81fbd2171a78201a90af02de",
+  "after_sha256": "e51149df1d1d1c0da7a40bf3f04a584f78da6ef1138ddd8b5c01ebc98ec9f428",
+  "evidence": "targets/game/reverse/identity_evidence/0022ed10-drawable-callees.md",
+  "reason": "The bank's remove was an invented method on a local Drawable stand-in bound by /alternatename; the landed call uses the retail target's own ledger name or ILT (see the call-site table)."
  }
 ]
