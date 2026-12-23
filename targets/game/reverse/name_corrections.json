@@ -23630,5 +23630,15 @@
   "after_sha256": "84e0693fb2509e8011d9276362897d8840cd89dafa1035f294c0c92b8544b8b1",
   "evidence": "targets/game/reverse/identity_evidence/20261223-002666a0-siege-approach-point.md",
   "reason": "The draft's stand-in word method was never a name. The thunk table contradicts BFME 2's computeApproachPoint, so the member is address-derived."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/AI/Rva003D60E0RadialOffset.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderIterateCellsAlongLineRva003E3650.cpp",
+  "old_name": "m_beforeGeometryInfo",
+  "new_name": "m_unmodelled_000",
+  "before_sha256": "2de1b60f9de87c21d7759c0b7c45bdfd9428423407d6d7e26ba184c3e22211e5",
+  "after_sha256": "7b1e876155dd865abb029d6955e3e2a8f0fba8ea96cfa88d2673411808eead3e",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-003ecc70-tall-building-detour.md",
+  "reason": "The pad m_beforeGeometryInfo belonged to a private Object view that is gone; the moved helper uses the shared object.h layout."
  }
 ]
