@@ -38989,3 +38989,4 @@ tg_003880e0,0x003880E0,claim superseded by the gate-required claim for ?begin@?$
 ?d_0083d930@@YAXXZ,0x0083D930,gen-dump scaffold retired: these 122 bytes are the prologue and the end-of-stream return of money_get<wchar_t>::do_get(wstring&) at 0x0083D930. The whole 2792-byte body is now claimed from game/Libraries/Source/WWVegas/WWLib/stlport_money_get_wide_string.cpp.
 ?gogoGadgetComboBox@GameWindowManager@@UAEPAVGameWindow@@PAV2@IHHHHPAVWinInstanceData@@PAU_ComboBoxData@@PAVGameFont@@_N@Z,0x0047F757,MASM fragment inside gogoGadgetComboBox 0x0047F6E0 which now has a matched C++ row
 ?update@AIFollowWaypointPathState@@UAE?AW4StateReturnType@@XZ,0x001888D9,__emit tail of AIFollowWaypointPathState::update 0x001888B0 which now has a matched C++ row
+?d_003ec141@@YAXXZ,0x003EC141,"started 0x21 bytes inside Pathfinder::patchPath (0x003EC120), now matched as one body"

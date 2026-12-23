@@ -5588,3 +5588,16 @@ permuting its cases.
   exactly: `iostate &` in EBP, loop index in memory, frame 0xA0. The narrow twin needs the visible bodies.
 - When a library body has the right calls but the wrong registers, toggle each `noinline` callee between
   "defined" and "declared only" before trying source changes.
+
+## Frame a few bytes too big, spills not sharing slots with address-taken locals: make the callee bodies visible (2026-12-23)
+
+Pathfinder::patchPath (0x003EC120, 1553 B) had every instruction right but an
+0x80 frame against 0x78, and about 1,400 scope variants never gave 0x78. Two
+callees take the address of a short-lived ICoord2D: `worldToCell` (0x003D7EC0)
+and `bfmeAcquirePathfindCellInfo` (0x003D7DB0). While either is opaque, VC7.1
+keeps the temporary alive to the end and gives later spills their own slots.
+With both authentic bodies in the unit as `inline __declspec(noinline)`, the
+spills reuse the temporaries and the frame is exact. Measured: neither visible
+0x88, one visible 0x7C to 0x90, both 0x78 (0 bytes differing). Try this before a
+scope sweep whenever retail overlays a local whose address went to a function of
+the same original file.

@@ -1,17 +1,24 @@
-// ?patchPath@Pathfinder@@EAEPAVPath@@PBVObject@@ABVLocomotorSet@@PAV2@_N@Z
-// partial score=0.5692 date=2026-11-02
+// ?rva003EC120@Pathfinder@@EAEPAVPath@@PBVObject@@ABVLocomotorSet@@PAV2@_N@Z
+// ?bfmeAcquirePathfindCellInfo@@YAPAUPathfindCellInfo@@PAPAU1@PAVPathfindCell@@PBUICoord2D@@@Z present-unmatched
 // cl: /DNDEBUG /MD /EHsc
 // stlport
 //
-// BANKED 0x003EC120 (1553 B) Pathfinder::patchPath, s538 a1: 1553 B = retail,
-// shape 0.979, 669 diffs, all frame-slot offsets: frame 0x80 vs retail 0x78.
-// Handoff: targets/game/reverse/attempt_support/0x003ec120-patchpath-frame-slots.md
-// Declarations copied from PathfinderFindSafePathBfme.cpp (its sibling slot 4).
-// Retail 0x003EC8C0 (750 B): Pathfinder::findSafePath.  Identity: slot 4 of the
-// Pathfinder PathfindServicesInterface vtable, the slot Zero Hour gives
-// findSafePath.  The body is the Zero Hour search on the BFME open/closed-list
-// helpers that the matched checkPathCost (0x003E11E0, PathfinderStepD4F90.cpp)
-// already uses; the helper names are that file's address-derived names.
+// Zero Hour's Pathfinder::patchPath, retail 0x003EC120, 1553 bytes. Identity: slot 3 of the
+// Pathfinder PathfindServicesInterface vtable (0x010EE5C8), the slot Zero Hour
+// gives patchPath; slot 4 is the matched findSafePath
+// (PathfinderFindSafePathBfme.cpp), whose declarations this unit shares.
+// The thunk table contradicts that decorated name, so the symbol keeps its address.
+// See targets/game/reverse/identity_evidence/003ec120-pathfinder-patch-path.md.
+//
+// Reference: Zero Hour AIPathfind.cpp patchPath, and Open-BFME-2 e2e99959950e
+// Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder.cpp PatchPath
+// (0x002FB558).
+//
+// Helper visibility is required. In the original unit worldToCell and the
+// cell-info pool pop are defined beside this function. With their bodies
+// visible (noinline), VC7.1 knows the cell out-parameters are not retained and
+// packs the later spills into those slots; retail's frame is 0x78. With either
+// one opaque the frame is 0x7C to 0x90.
 
 #include <vector>
 
@@ -21,6 +28,7 @@ typedef unsigned short UnsignedShort;
 typedef bool Bool;
 typedef float Real;
 
+// class-gate: allow Coord3D the canonical bare header drops the member-wise operator=, which decides the frame and copy order here (1585 bytes instead of retail's 1553)
 struct Coord3D
 {
 	Coord3D &operator=(const Coord3D &other) { x = other.x; y = other.y; z = other.z; return *this; }
@@ -29,11 +37,7 @@ struct Coord3D
 	Real z;
 };
 
-struct ICoord2D
-{
-	Int x;
-	Int y;
-};
+#include "../../../../Libraries/Include/Lib/ICoord2D.h"
 
 enum PathfindLayerEnum
 {
@@ -53,18 +57,59 @@ struct PathfindCellInfo
 {
 	static void allocateCellInfos();
 
-	ICoord2D m_pos;
-	PathfindCellInfo *m_nextOpen;
-	PathfindCellInfo *m_prevOpen;
-	unsigned char m_pad10[0x24 - 0x10];
-	UnsignedInt m_bits0 : 3;
-	UnsignedInt m_open : 1;
-	UnsignedInt m_closed : 1;
-	PathfindCell *m_cell;
+	ICoord2D m_pos;							// +0x00
+	PathfindCellInfo *m_nextOpen;			// +0x08
+	PathfindCellInfo *m_prevOpen;			// +0x0C
+	UnsignedShort m_totalCost;				// +0x10
+	UnsignedShort m_costSoFar;				// +0x12
+	UnsignedInt m_pathParent;				// +0x14
+	UnsignedInt m_goalUnitID;				// +0x18
+	UnsignedInt m_posUnitID;				// +0x1C
+	UnsignedInt m_goalAircraftID;			// +0x20
+	union
+	{
+		struct
+		{
+			UnsignedInt m_bits0 : 3;
+			UnsignedInt m_open : 1;
+			UnsignedInt m_closed : 1;
+		};
+		UnsignedInt m_flags;				// +0x24
+	};
+	PathfindCell *m_cell;					// +0x28
+	PathfindCellInfo *m_freeNext;			// +0x2C
+	PathfindCellInfo **m_freePrevLink;		// +0x30
 };
 extern void *g_rva012F1094;
-PathfindCellInfo *__cdecl bfmeAcquirePathfindCellInfo(
-	PathfindCellInfo **freeList, PathfindCell *cell, const ICoord2D *pos);
+extern int g_rva012F1098;
+// The matched pool pop at 0x003D7DB0 (PathfindCellInfoAcquire.cpp), visible here.
+inline __declspec(noinline) PathfindCellInfo *__cdecl bfmeAcquirePathfindCellInfo(
+	PathfindCellInfo **freeListHead, PathfindCell *pathfindCell, const ICoord2D *cellPosition)
+{
+	PathfindCellInfo *cellInfoRecord = *freeListHead;
+	if (cellInfoRecord->m_freePrevLink != 0)
+	{
+		*cellInfoRecord->m_freePrevLink = cellInfoRecord->m_freeNext;
+		if (cellInfoRecord->m_freeNext != 0)
+			cellInfoRecord->m_freeNext->m_freePrevLink = cellInfoRecord->m_freePrevLink;
+		cellInfoRecord->m_freePrevLink = 0;
+		cellInfoRecord->m_freeNext = 0;
+	}
+
+	cellInfoRecord->m_cell = pathfindCell;
+	cellInfoRecord->m_pos = *cellPosition;
+	cellInfoRecord->m_nextOpen = 0;
+	cellInfoRecord->m_prevOpen = 0;
+	cellInfoRecord->m_totalCost = 0;
+	cellInfoRecord->m_costSoFar = 0;
+	cellInfoRecord->m_pathParent = 0;
+	cellInfoRecord->m_goalUnitID = 0;
+	cellInfoRecord->m_posUnitID = 0;
+	cellInfoRecord->m_goalAircraftID = 0;
+	cellInfoRecord->m_flags &= 0xffffffe0;
+	++g_rva012F1098;
+	return cellInfoRecord;
+}
 
 class PathfindCell
 {
@@ -185,17 +230,6 @@ public:
 	void bfmeFillAL();
 };
 
-// Open-list view of the Pathfinder at 0x003D6440 (Bfme5EightyThree.cpp).
-class Gen_003D6440
-{
-public:
-	__declspec(noinline) int bfmeFirstLive(void);
-private:
-	int m_bfmeGap[13];							// +0x000
-	PathfindCellInfo *m_bfmeSlots[512];			// +0x034
-	int m_bfmeCursor;							// +0x834
-};
-
 class AIUpdateInterface
 {
 public:
@@ -260,7 +294,13 @@ struct TCheckMovementInfo
 {
 	TCheckMovementInfo()
 		: allyFixedCount(0), enemyFixed(false), allyMoving(false),
-		  obstacleID(-1), m_28(0), m_2c(false), m_2d(false), m_2e(false), m_30(0) {}
+		  obstacleID(-1), m_28(0)
+	{
+		m_2d = false;
+		m_2e = false;
+		m_2c = false;
+		m_30 = 0;
+	}
 
 	ICoord2D cell;
 	PathfindLayerEnum layer;
@@ -364,7 +404,7 @@ protected:
 	}
 
 private:
-	virtual Path *patchPath(const Object *obj, const LocomotorSet &locomotorSet,
+	virtual Path *rva003EC120(const Object *obj, const LocomotorSet &locomotorSet,
 		Path *originalPath, Bool blocked);
 	virtual Path *findSafePath(const Object *obj,
 		const LocomotorSet &locomotorSet, const Coord3D *from,
@@ -379,7 +419,7 @@ private:
 	Int m_extentHiX;					// +0x1C
 	Int m_extentHiY;					// +0x20
 	unsigned char m_pad24[0x34 - 0x24];
-	PathfindCellInfo *m_bfme0034[512];	// +0x34: open-list buckets (Gen_003D6440 view)
+	PathfindCellInfo *m_bfme0034[512];	// +0x34: open-list buckets
 	Int m_bfme0834;						// +0x834: first bucket cursor
 	PathfindCellInfo *m_closedList;		// +0x838
 	Bool m_isTunneling;					// +0x83C
@@ -431,24 +471,21 @@ inline __declspec(noinline) void Pathfinder::getRadiusAndCenter( const Object *o
 	}
 }
 
-// Retail 0x003D6440 (ILT 0x00028844): the first live open-list bucket entry of
-// the Pathfinder, under its ledger name and view (Bfme5EightyThree.cpp).  It is
-// defined here so the caller sees its body: only then does VC7.1 keep the
-// distance on the x87 stack across the call, as retail does.
-int Gen_003D6440::bfmeFirstLive(void)
+// The matched worldToCell at 0x003D7EC0 (PathfinderRva003D84A0.cpp), visible here.
+inline __declspec(noinline) Bool Pathfinder::worldToCell(const Coord3D *worldPosition, ICoord2D *cellIndex)
 {
-	while (m_bfmeCursor < 512)
-	{
-		if (m_bfmeSlots[m_bfmeCursor] != 0)
-			return (int)m_bfmeSlots[m_bfmeCursor]->m_cell;
-		++m_bfmeCursor;
-	}
-	return 0;
+	cellIndex->x = REAL_TO_INT_FLOOR(worldPosition->x/10);
+	cellIndex->y = REAL_TO_INT_FLOOR(worldPosition->y/10);
+	Bool overflow = false;
+	if (cellIndex->x < m_extentLoX) {overflow = true; cellIndex->x = m_extentLoX;}
+	if (cellIndex->y < m_extentLoY) {overflow = true; cellIndex->y = m_extentLoY;}
+	if (cellIndex->x > m_extentHiX) {overflow = true; cellIndex->x = m_extentHiX;}
+	if (cellIndex->y > m_extentHiY) {overflow = true; cellIndex->y = m_extentHiY;}
+	return overflow;
 }
 
-
-// ?patchPath@Pathfinder@@EAEPAVPath@@PBVObject@@ABVLocomotorSet@@PAV2@_N@Z
-Path *Pathfinder::patchPath(const Object *obj, const LocomotorSet &locomotorSet,
+// ?rva003EC120@Pathfinder@@EAEPAVPath@@PBVObject@@ABVLocomotorSet@@PAV2@_N@Z
+Path *Pathfinder::rva003EC120(const Object *obj, const LocomotorSet &locomotorSet,
 	Path *originalPath, Bool blocked)
 {
 	if (originalPath == 0)
@@ -476,10 +513,7 @@ Path *Pathfinder::patchPath(const Object *obj, const LocomotorSet &locomotorSet,
 		goalPos.x += 10.0f * 0.5f;
 	}
 	worldToCell(&goalPos, &startCellNdx);
-	ICoord2D cell;
-	PathfindLayerEnum layer = (PathfindLayerEnum)obj->getLayer();
-	worldToCell(&currentPosition, &cell);
-	PathfindCell *parentCell = getCell(layer, cell.x, cell.y);
+	PathfindCell *parentCell = getClippedCell((PathfindLayerEnum)obj->getLayer(), &currentPosition);
 	if (parentCell == 0)
 		return 0;
 	if (!obj->getAIUpdateInterface())
@@ -532,13 +566,12 @@ Path *Pathfinder::patchPath(const Object *obj, const LocomotorSet &locomotorSet,
 	}
 
 	PathfindCell *candidateGoal;
-	Bool overflow = worldToCell(&goalPos, &cell);
-	if (overflow)
-		candidateGoal = 0;
-	else
-		candidateGoal = getGroundCell(cell.x, cell.y);
-	worldToCell(&goalPos, &cellCoord);
-	candidateGoal->allocateInfo(&cellCoord);
+	candidateGoal = getGroundCell(&goalPos);
+	{
+		ICoord2D goalCellNdx;
+		worldToCell(&goalPos, &goalCellNdx);
+		candidateGoal->allocateInfo(&goalCellNdx);
+	}
 
 	while ((parentCell = takeFirstOpen()) != 0)
 	{
