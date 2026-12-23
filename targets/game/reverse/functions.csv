@@ -37146,7 +37146,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_003df580@@YAXXZ,,0x003DF580,2029,game/gen_asm/d_002e22f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_007df580
 ?d_003e3f70@@YAXXZ,,0x003E3F70,424,game/gen_asm/d_003dd7a0.asm,matched,gen-dump;ghidra=FUN_007e3f70
 ?d_003e6ee0@@YAXXZ,,0x003E6EE0,2308,game/gen_asm/d_002e22f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_007e6ee0
-?d_003e8e10@@YAXXZ,,0x003E8E10,1852,game/gen_asm/d_003e5ca0.asm,matched,gen-dump;ghidra=FUN_007e8e10
 ?d_003e9720@@YAXXZ,,0x003E9720,1305,game/gen_asm/d_003e5ca0.asm,matched,gen-dump;ghidra=FUN_007e9720
 ?d_003e9d80@@YAXXZ,,0x003E9D80,1206,game/gen_asm/d_003e5ca0.asm,matched,gen-dump;ghidra=FUN_007e9d80
 ?d_003ec141@@YAXXZ,,0x003EC141,1520,game/gen_asm/d_003e5ca0.asm,matched,gen-dump;ghidra=FUN_007ec141
@@ -173186,6 +173185,7 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?rva00896710@BfmeTracker4310@@QAEXXZ,,0x00896710,871,game/Libraries/Source/Apt/Rva00896710TrackerLink.cpp,matched,Links loaded movies: creates the instance in every value that waits for a movie in the tracker's vector and empties it. Structure from Open-BFME-2 AptLinker::rva006D17F0;model=claude-opus-5-6;host=vm
 ?iniParseNewEvaEvent@Eva@@SAXPAVINI@@@Z,,0x00426C60,813,game/GameEngine/Source/GameClient/INIEvaEvent.cpp,matched,Eva::iniParseNewEvaEvent; ILT oracle confirms the name; structure from Open-BFME-2 Eva.cpp;model=claude-opus-5-6;host=vm
 ?rva002AD670@StealthUpdate@@QAE?AW4UpdateSleepTime@@XZ,,0x002AD670,1885,game/GameEngine/Source/GameLogic/Object/Update/StealthUpdateRva002AD670.cpp,matched,The per-frame stealth step called by StealthUpdate::update; structure from Open-BFME-2 0x00374FD5;model=claude-opus-5-6;host=vm
+?rva003E8E10@Pathfinder@@QAE_NPAVObject@@PBVWeapon@@PBVLocomotorSet@@PAUCoord3D@@0@Z,,0x003E8E10,1852,game/GameEngine/Source/GameLogic/AI/PathfinderRva003E8E10.cpp,matched,melee attack position search next to the victim then in rings of cells;model=claude-opus-5-6;host=vm
 ?dup_000BBE70@@YAXXZ,,0x000BBE70,265,game/GameEngine/Source/Common/Rva0039C8C0UniqueInteger.cpp,matched,object-symbol=?_M_insert_overflow@?$vector@HV?$allocator@H@_STL@@@_STL@@IAEXPAHABHABU__true_type@2@I_N@Z;C++ alias;ICF twin of the vector<int> overflow body reached through ILT 0x0003B075
 ?dup_00032FD3@@YAXXZ,,0x00032FD3,5,game/gen_small/thunks_024.cpp,matched,gen-thunk;object-symbol=??1?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@XZ;C++ alias;ILT thunk to the 124B set<int> tree destructor at 0x006360C0
 ?winSetOwner@GameWindow@@QAEHPAV1@@Z,,0x00478D80,22,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,object-symbol=?winSetOwner@GameWindow@@QAEHPAV1@@Z;C++ alias;retail owner setter reached through ILT 0x00047230; BFME_WIN_AT +0x44 spelling matches winGetOwner

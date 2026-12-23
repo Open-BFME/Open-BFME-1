@@ -23720,5 +23720,15 @@
   "after_sha256": "5a6484a66378d14e33a70abae990fe0b4cd62fc924aaf9539fffd224ffb6c0b1",
   "evidence": "targets/game/reverse/identity_evidence/20261223-cleared-attempts-pairing.md",
   "reason": "Git pairs the cleared attempt of 0x003ECC70 with an unrelated new file; the name lives on where that function landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e8e10.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderRva003E8E10.cpp",
+  "old_name": "RVA_CALL",
+  "new_name": "rva003E5E40",
+  "before_sha256": "899c13ec9c08e5ddc450104e041d847dd96e2c3f0043943830aab7081d03b18d",
+  "after_sha256": "cdd065146242813bf016e28d30b8ec0f735ffa340a6ca83d4247d36e0cf5cffb",
+  "evidence": "targets/game/reverse/identity_evidence/003e8e10-rva-call-macro.md",
+  "reason": "RVA_CALL is a file-local call macro of the attempt; the landed file calls the matched ?rva003E5E40@Pathfinder@@QAE_NPAVObject@@@Z directly"
  }
 ]

@@ -16687,6 +16687,7 @@ name,address,notes
 ?adjust@Rva006AE150Entry@@QAEMPAVRva006AE150Argument@@@Z,0x0001D39F,address-derived entry scale helper used by Rva006AE150Owner::compute
 ?adjust@Rva006AE150Owner@@QAEMPAVRva006AE150Argument@@@Z,0x0001DE85,address-derived owner scale helper used by Rva006AE150Owner::compute
 ?adjust@Sink006E2540@@QAEXPAUTriple006E2540@@_N@Z,0x00034608,0x006E2540 witnessed caller ABI;route=0x00711130
+?adjust@VectorAdjust003E3B20@@QAEXPAUObject003E3B20@@0PAUCoord3D@@@Z,0x0000187A,ILT to 0x003E3B20; the matched name with Coord3D declared as a struct; called by 0x003E8E10
 ?adjustCoordToCell@Pathfinder@@IAEXHH_NAAVCoord3D@@W4PathfindLayerEnum@@@Z,0x003D6040,abi-view=?adjustCoordToCell@Pathfinder@@IAEXHH_NAAUCoord3D@@W4PathfindLayerEnum@@@Z;Coord3D class-tag ABI view of matched Pathfinder helper; caller 0x003F6090+0x2E0 pushes five arguments and ECX
 ?adjustDestination@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@PAUCoord3D@@PBU4@@Z,0x00027FFC,DefaultProductionExitUpdate exitObjectViaDoor retail call
 ?adjustDisplay@@YAXPAVGameWindow@@H_N@Z,0x004B7CA0,general 3-arg overload; 3 pushes + add esp 0xc at the GadgetListBoxSetBottomVisibleEntry call site 0x004B857A
