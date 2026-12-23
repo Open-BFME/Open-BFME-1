@@ -5,11 +5,13 @@
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;
 
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-	Snapshot() {}
-	virtual ~Snapshot() {}
+	SnapshotView() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 	virtual void crc(Xfer *) = 0;
 	virtual void xfer(Xfer *) = 0;
 	virtual void loadPostProcess() = 0;
@@ -28,7 +30,7 @@ private:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DieModule.h
-class DieModuleData : public Snapshot
+class DieModuleData : public SnapshotView
 {
 public:
 	DieModuleData() {}

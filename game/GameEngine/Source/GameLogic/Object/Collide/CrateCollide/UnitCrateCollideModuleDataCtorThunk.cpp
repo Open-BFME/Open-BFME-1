@@ -23,10 +23,12 @@ private:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;
 
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-	virtual ~Snapshot() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 	virtual void crc(Xfer *) = 0;
 	virtual void xfer(Xfer *) = 0;
 	virtual void loadPostProcess() = 0;
@@ -35,7 +37,7 @@ public:
 // The base string at +0x44 and the derived string at +0x58 are destroyed in
 // reverse ownership order. Keeping the base's trailing bytes explicit also
 // preserves the constructor's +0x54 derived-field boundary.
-class __declspec(novtable) CrateCollideModuleData : public Snapshot
+class __declspec(novtable) CrateCollideModuleData : public SnapshotView
 {
 public:
 	CrateCollideModuleData();

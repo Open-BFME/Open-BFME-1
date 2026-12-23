@@ -12,13 +12,15 @@ class MultiIniFieldParse;
 class FXList;
 class ObjectCreationList;
 
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-	virtual ~Snapshot() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 };
 
-class ModuleData : public Snapshot
+class ModuleData : public SnapshotView
 {
 private:
 	unsigned int m_moduleTag;
