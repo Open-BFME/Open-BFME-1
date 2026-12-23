@@ -22750,5 +22750,25 @@
   "after_sha256": "9920a350e8023e697894e676d65b7b6740435819234ea66ddb8e655b856e3c93",
   "evidence": "targets/game/reverse/identity_evidence/20261223-00370de0-castle-trigger-entered.md",
   "reason": "The incremental link table contradicts CastleBehavior::onTriggerEntered at 0x00370DE0, so the member keeps its address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004005d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathRva004005D0.cpp",
+  "old_name": "call",
+  "new_name": "bfmeBuildTurnArc",
+  "before_sha256": "11ef91a05062fc039ec285c6cee20c1eb0aea8f36d5b061dbf8bb3b7bd4d5f80",
+  "after_sha256": "5a6484a66378d14e33a70abae990fe0b4cd62fc924aaf9539fffd224ffb6c0b1",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-004005d0-path-corner.md",
+  "reason": "The banked attempt's bridge member named call is gone: the body calls 0x003FFB50 through its own declaration."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004005d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathRva004005D0.cpp",
+  "old_name": "method",
+  "new_name": "rva004005D0",
+  "before_sha256": "11ef91a05062fc039ec285c6cee20c1eb0aea8f36d5b061dbf8bb3b7bd4d5f80",
+  "after_sha256": "5a6484a66378d14e33a70abae990fe0b4cd62fc924aaf9539fffd224ffb6c0b1",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-004005d0-path-corner.md",
+  "reason": "The banked attempt called the member method, which says nothing; it keeps its address until a name is proven."
  }
 ]
