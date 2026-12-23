@@ -112,16 +112,22 @@ extern const KindOfMaskType KINDOFMASK_NONE;
 
 void j_000034db();	// ILT onto ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50ObjectFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterRelationship@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50RootFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterAcceptByKindOf@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next( 0 ) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow( Object * ) = 0;
-	virtual int getPlayerMask();
+	PartitionFilter() : m_next( 0 ) { m_vptr = const_cast<int *>( __identifier("??_7PartitionFilter@@6B@") ); }
+	PartitionFilter( void *vptr ) : m_next( 0 ) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>( __identifier("??_7PartitionFilter@@6B@") ); }
 
 	PartitionFilter *link( PartitionFilter *next );
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -129,9 +135,8 @@ class Rva0025ED50ObjectFilter : public PartitionFilter
 {
 public:
 	explicit Rva0025ED50ObjectFilter( Object *object )
-		: m_object( object ) {}
-	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow( Object * );
+		: PartitionFilter( const_cast<int *>( __identifier("??_7Rva0025ED50ObjectFilter@@6B@") ) ), m_object( object ) {}
+	~Rva0025ED50ObjectFilter() {}
 
 	Object *m_object;
 };
@@ -140,19 +145,9 @@ class PartitionFilterRelationship : public PartitionFilter
 {
 public:
 	PartitionFilterRelationship( Object *object, Int mode, Bool match )
-		: m_obj( object ), m_flags( mode ), m_match( match ) {}
-	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow( Object * );
-	  // vtable ??_7PartitionFilterRelationship@@6B@ slot [2] = 0x004034DB =
-	  // ?j_000034db, the thunk onto the rowed non-virtual
-	  // ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910). The virtual
-	  // spelling has no ledger row, so an /alternatename is unjudgeable here;
-	  // forward into the pinned thunk instead of inventing a body.
-	  virtual Int getPlayerMask()
-	  {
-	    typedef Int (__fastcall *Call)(void *);
-	    return ((Call)j_000034db)(this);
-	  }
+		: PartitionFilter( const_cast<int *>( __identifier("??_7PartitionFilterRelationship@@6B@") ) ),
+		  m_obj( object ), m_flags( mode ), m_match( match ) {}
+	~PartitionFilterRelationship() {}
 
 	Object *m_obj;
 	Int m_flags;
@@ -162,9 +157,9 @@ public:
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow( Object * );
+	Rva0025ED50RootFilter()
+		: PartitionFilter( const_cast<int *>( __identifier("??_7Rva0025ED50RootFilter@@6B@") ) ) {}
+	~Rva0025ED50RootFilter() {}
 };
 
 class PartitionFilterAcceptByKindOf : public PartitionFilter
@@ -175,9 +170,9 @@ public:
 	// and its storage is reused for the relationship filter.
 	__declspec( noinline ) PartitionFilterAcceptByKindOf( const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear )
-		: m_mustBeSet( mustBeSet ), m_mustBeClear( mustBeClear ) {}
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow( Object * );
+		: PartitionFilter( const_cast<int *>( __identifier("??_7PartitionFilterAcceptByKindOf@@6B@") ) ),
+		  m_mustBeSet( mustBeSet ), m_mustBeClear( mustBeClear ) {}
+	~PartitionFilterAcceptByKindOf() {}
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;

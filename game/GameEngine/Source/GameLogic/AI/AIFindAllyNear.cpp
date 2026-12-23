@@ -24,38 +24,41 @@ public:
 	Object *findAllyNear(Object *object, Real range, Int flags);
 };
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50RootFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva00260180SelfFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50ObjectFilter@@6B@")[];
+extern "C" const int __identifier("??_7BfmeObjEQT@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterRelationship@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 	PartitionFilter *link(PartitionFilter *next);
 
 protected:
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
-
-// Each filter below is an ordinary (non-novtable) class, so VC7.1 emits its
-// own vftable under the retail name (??_7Rva0025ED50RootFilter@@6B@ and
-// friends) and installs that vftable pointer as the first act of the implicit
-// constructor. That store is byte for byte the one retail performs, so no
-// extern stand-in and no linker alias is needed.
 
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual ~Rva0025ED50RootFilter() {}
+	Rva0025ED50RootFilter() : PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50RootFilter@@6B@"))) {}
+	~Rva0025ED50RootFilter() {}
 };
 
 class Rva00260180SelfFilter : public PartitionFilter
 {
 public:
-	Rva00260180SelfFilter(Object *object)
+	Rva00260180SelfFilter(Object *object) : PartitionFilter(const_cast<int *>(__identifier("??_7Rva00260180SelfFilter@@6B@")))
 	{
 		m_object = object;
 	}
-	virtual ~Rva00260180SelfFilter() {}
+	~Rva00260180SelfFilter() {}
 
 	Object *m_object;
 };
@@ -63,11 +66,11 @@ public:
 class Rva0025ED50ObjectFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50ObjectFilter(Object *object)
+	Rva0025ED50ObjectFilter(Object *object) : PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50ObjectFilter@@6B@")))
 	{
 		m_object = object;
 	}
-	virtual ~Rva0025ED50ObjectFilter() {}
+	~Rva0025ED50ObjectFilter() {}
 
 	Object *m_object;
 };
@@ -75,11 +78,11 @@ public:
 class BfmeObjEQT : public PartitionFilter
 {
 public:
-	BfmeObjEQT(Object *object)
+	BfmeObjEQT(Object *object) : PartitionFilter(const_cast<int *>(__identifier("??_7BfmeObjEQT@@6B@")))
 	{
 		m_object = object;
 	}
-	virtual ~BfmeObjEQT() {}
+	~BfmeObjEQT() {}
 
 	Object *m_object;
 };
@@ -88,7 +91,7 @@ class __declspec(novtable) PartitionFilterRejectBuildings : public PartitionFilt
 {
 public:
 	PartitionFilterRejectBuildings(const Object *object);
-	virtual ~PartitionFilterRejectBuildings() {}
+	~PartitionFilterRejectBuildings() {}
 
 private:
 	const Object *m_self;
@@ -99,12 +102,13 @@ class PartitionFilterRelationship : public PartitionFilter
 {
 public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterRelationship@@6B@")))
 	{
 		m_object = object;
 		m_flags = flags;
 		m_match = match;
 	}
-	virtual ~PartitionFilterRelationship() {}
+	~PartitionFilterRelationship() {}
 
 	Object *m_object;
 	Int m_flags;
