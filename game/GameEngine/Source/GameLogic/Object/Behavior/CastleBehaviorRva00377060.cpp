@@ -103,8 +103,6 @@ class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 extern "C" void __cdecl bfmeRetailCritterDesyncLog( void *sink, const char *format, ... );
 
-class Rva00413F00Str;
-class Rva00413F00 { public: void set( const Rva00413F00Str &value ); };
 class BfmeQ1086 { public: void bfmeGo1086A(); };
 class Gen_00371120 { public: void bfmeClear(); };
 
@@ -155,6 +153,10 @@ static __forceinline Object *findOwnedObject( ObjectID id )
 		return 0;
 	return ( *it ).second;
 }
+
+// The matched string setter 0x00413F00, called on the building's drawable.
+class Rva00413F00Str;
+class Rva00413F00 { public: void set( const Rva00413F00Str &value ); };
 
 void CastleBehavior::rva00377060()
 {
