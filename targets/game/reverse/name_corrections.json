@@ -23640,5 +23640,15 @@
   "after_sha256": "7b1e876155dd865abb029d6955e3e2a8f0fba8ea96cfa88d2673411808eead3e",
   "evidence": "targets/game/reverse/identity_evidence/20261223-003ecc70-tall-building-detour.md",
   "reason": "The pad m_beforeGeometryInfo belonged to a private Object view that is gone; the moved helper uses the shared object.h layout."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00370de0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00370DE0.cpp",
+  "old_name": "onTriggerEntered",
+  "new_name": "rva00370DE0",
+  "before_sha256": "54c0a2329d83f4db857a5a98c413ef20652303fb3f4db1df7748157744fdaf01",
+  "after_sha256": "9920a350e8023e697894e676d65b7b6740435819234ea66ddb8e655b856e3c93",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-00370de0-castle-trigger-entered.md",
+  "reason": "The incremental link table contradicts CastleBehavior::onTriggerEntered at 0x00370DE0, so the member keeps its address."
  }
 ]
