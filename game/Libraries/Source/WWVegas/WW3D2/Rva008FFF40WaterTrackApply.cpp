@@ -224,6 +224,8 @@ public:
 			m_bfmeThing->Release_Ref();
 	}
 
+	StringClass Get_Texture_Name(void) const;
+
 	TextureClass *m_bfmeThing;			// +0x00
 };
 
@@ -303,6 +305,40 @@ static __declspec(noinline) bool Rva008FF060Method(RenderObjClass *self, char *n
     return result;
 }
 
+
+// RVA 0x008FF6A0: swaps one named texture on an object and all its sub objects.
+void Rva008FF6A0(RenderObjClass *object, const Rva00900FF0InnerVector &first,
+	const Rva00900FF0InnerVector &second, int index)
+{
+	if (!object)
+		return;
+	MaterialInfoClass *material = object->Get_Material_Info();
+	if (material)
+	{
+		if (material->m_bfme30 > index)
+		{
+			BfmeHandleCX handle = material->Get_Texture(index);
+			bool same = _strcmpi(handle.Get_Texture_Name(), first.c_str()) == 0;
+			if (same)
+				Rva008FF060Method(object, (char *)second.c_str(), index);
+		}
+		if (--material->m_ref_count == 0)
+			material->Delete_This();
+	}
+	{
+		// Reading the count through a reference lets it share the dead `object`
+		// argument home with `handle`, as retail does.
+		const int &subObjects = object->Get_Num_Sub_Objects();
+		int count = subObjects;
+		for (int i = 0; i < count; ++i)
+		{
+			RenderObjClass *sub = object->Get_Sub_Object(i);
+			Rva008FF6A0(sub, first, second, index);
+			if (sub && --sub->m_ref_count == 0)
+				sub->slot00();
+		}
+	}
+}
 
 static __declspec(noinline) bool Rva008FF0F0Method(RenderObjClass *object, Rva00900FF0VecOfVec *first, Rva00900FF0VecOfVec *second, int index)
 {
