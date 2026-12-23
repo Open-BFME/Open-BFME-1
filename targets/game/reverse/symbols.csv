@@ -92583,6 +92583,8 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva0061E9C0@GameInfo@@QAEXH@Z,0x0001C78D,ILT thunk to the +0x48 setter 0x0061E9C0; called by 0x0068EF70
 ?assign00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called by 0x006AEF20
 ?setSeed@GameInfo@@QAEXI@Z,0x0001F4A6,ILT thunk to the +0x4C setter 0x0061E9D0; called by 0x0068EF70; tools/ilt_oracle.py confirms the name
+??A?$map@W4ObjectID@@HU?$less@W4ObjectID@@@_STL@@V?$allocator@U?$pair@$$CBW4ObjectID@@H@_STL@@@3@@_STL@@QAEAAHABW4ObjectID@@@Z,0x0001F91F,ILT jmp to 0x00226FA0: map<ObjectID int> subscript called by OpenContain::privateRedeployOccupants; ilt_oracle CONFIRMED
+??A?$map@W4ObjectID@@VAsciiString@@U?$less@W4ObjectID@@@_STL@@V?$allocator@U?$pair@$$CBW4ObjectID@@VAsciiString@@@_STL@@@4@@_STL@@QAEAAVAsciiString@@ABW4ObjectID@@@Z,0x0004352C,ILT jmp to 0x00228310: map<ObjectID AsciiString> subscript called by OpenContain::privateRedeployOccupants; ilt_oracle CONFIRMED
 ?Add@Coord3D@@QAEAAU1@ABUCoord3DBase@@@Z,0x000EC6F0,abi-view=?Add@Coord3D@@QAEAAV1@ABUCoord3DBase@@@Z;struct-key ABI view of the matched Coord3D helper; same pointer layout and thiscall ret4; caller Path::bfmeBuildTurnArc 0x003FFB50
 ?bfmeScaledCount@Path@@QAEHMM@Z,0x00014015,ILT jmp to 0x003FE1E0: member spelling; bfmeFinishTurnArc loads the path into ECX before the call at 0x003FF103
 ?computePathRva00274E30@AIUpdateInterface@@QAE_NPAVPathfindServicesInterface@@PAUCoord3D@@@Z,0x00023209,ILT jmp to 0x00274E30: AIUpdateInterface::computePath called by computeAttackPath at 0x00276131 with the services and a copied destination
