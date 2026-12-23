@@ -37,18 +37,29 @@ public:
 	virtual void updateModuleInterfaceAnchor() = 0;
 };
 
+extern "C" const void *__identifier("??_7BehaviorModule@@6BObjectModule@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+extern "C" const void *__identifier("??_7UpdateModule@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
-class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
+class __declspec(novtable) BehaviorModuleView : public ObjectModule, public BehaviorModuleInterface
 {
 public:
-	virtual ~BehaviorModule() {}
+	virtual ~BehaviorModuleView()
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BObjectModule@@@");
+		*(const void ***)((unsigned char *)this + sizeof(ObjectModule)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
-class UpdateModule : public BehaviorModule, public UpdateModuleInterface
+class __declspec(novtable) UpdateModuleView : public BehaviorModuleView, public UpdateModuleInterface
 {
 public:
-	virtual ~UpdateModule() {}
+	virtual ~UpdateModuleView()
+	{
+		*(const void ***)((unsigned char *)this + sizeof(BehaviorModuleView)) = __identifier("??_7UpdateModule@@6B@");
+	}
 
 private:
 	unsigned int m_14;
@@ -60,7 +71,7 @@ private:
 #include "ascii_string.h"
 
 
-class Open2Module28AC90 : public UpdateModule
+class Open2Module28AC90 : public UpdateModuleView
 {
 public:
 	virtual ~Open2Module28AC90();

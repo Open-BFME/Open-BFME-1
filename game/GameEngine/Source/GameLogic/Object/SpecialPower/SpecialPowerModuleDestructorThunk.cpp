@@ -101,10 +101,16 @@ public:
     virtual void behaviorModuleAnchor();
 };
 
-class BehaviorModule : public Module, public BehaviorModuleInterface
+extern "C" const void *__identifier("??_7BehaviorModule@@6BModule@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+class __declspec(novtable) BehaviorModuleView : public Module, public BehaviorModuleInterface
 {
 protected:
-    virtual ~BehaviorModule() {}
+    virtual ~BehaviorModuleView()
+    {
+        *(const void ***)this = __identifier("??_7BehaviorModule@@6BModule@@@");
+        *(const void ***)((unsigned char *)this + sizeof(Module)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+    }
 
 public:
     virtual void behaviorAnchor();
@@ -158,7 +164,7 @@ public:
 
 extern InGameUI *TheInGameUI;
 
-class SpecialPowerModule : public BehaviorModule,
+class SpecialPowerModule : public BehaviorModuleView,
     public SpecialPowerModuleInterface
 {
 public:

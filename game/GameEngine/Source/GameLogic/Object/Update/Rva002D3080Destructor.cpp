@@ -32,13 +32,19 @@ private:
 	void *m_object;
 };
 
-class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
+extern "C" const void *__identifier("??_7BehaviorModule@@6BObjectModule@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+class __declspec(novtable) BehaviorModuleView : public ObjectModule, public BehaviorModuleInterface
 {
 public:
-	virtual ~BehaviorModule() {}
+	virtual ~BehaviorModuleView()
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BObjectModule@@@");
+		*(const void ***)((unsigned char *)this + sizeof(ObjectModule)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
 };
 
-class UpdateModule : public BehaviorModule, public UpdateModuleInterface
+class UpdateModule : public BehaviorModuleView, public UpdateModuleInterface
 {
 private:
 	unsigned int m_nextCallFrameAndPhase;

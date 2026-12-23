@@ -25,20 +25,30 @@ protected:
 };
 
 class BehaviorModuleInterface { public: virtual BodyModuleInterface *getBody(); };
-class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
+extern "C" const void *__identifier("??_7BehaviorModule@@6BObjectModule@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+class __declspec(novtable) BehaviorModuleView : public ObjectModule, public BehaviorModuleInterface
 {
 public:
-    BehaviorModule(Thing *thing, const ModuleData *moduleData)
-        : ObjectModule(thing, moduleData) {}
-    virtual ~BehaviorModule() {}
+    BehaviorModuleView(Thing *thing, const ModuleData *moduleData)
+        : ObjectModule(thing, moduleData)
+    {
+        *(const void ***)this = __identifier("??_7BehaviorModule@@6BObjectModule@@@");
+        *(const void ***)((unsigned char *)this + sizeof(ObjectModule)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+    }
+    virtual ~BehaviorModuleView()
+    {
+        *(const void ***)this = __identifier("??_7BehaviorModule@@6BObjectModule@@@");
+        *(const void ***)((unsigned char *)this + sizeof(ObjectModule)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+    }
 };
 
 class UpdateModuleInterface { public: virtual UpdateSleepTime update(); };
-class UpdateModule : public BehaviorModule, public UpdateModuleInterface
+class UpdateModule : public BehaviorModuleView, public UpdateModuleInterface
 {
 public:
     UpdateModule(Thing *thing, const ModuleData *moduleData)
-        : BehaviorModule(thing, moduleData), m_bfmeField14(0),
+        : BehaviorModuleView(thing, moduleData), m_bfmeField14(0),
           m_bfmeField18(-1), m_bfmeField1c(-1) {}
     virtual ~UpdateModule() {}
 protected:
