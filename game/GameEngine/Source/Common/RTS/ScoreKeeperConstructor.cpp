@@ -23,16 +23,19 @@ private:
 	Int m_capacity;
 };
 
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-	virtual ~Snapshot(void) { }
+	SnapshotView(void) { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
+	virtual ~SnapshotView(void) { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 	virtual void crc(void) = 0;
 	virtual void xfer(void) = 0;
 	virtual void loadPostProcess(void) = 0;
 };
 
-class ScoreKeeper : public Snapshot
+class ScoreKeeper : public SnapshotView
 {
 public:
 	ScoreKeeper(void);
