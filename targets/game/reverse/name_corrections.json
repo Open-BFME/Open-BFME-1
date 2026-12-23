@@ -24050,5 +24050,25 @@
   "after_sha256": "cd70953a66999bef5415c627e43bd175c9d0763294e2c43d1e952745b90ed50a",
   "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
   "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x005409a0.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/OnlineCustomMatchRva005409A0.cpp",
+  "old_name": "run",
+  "new_name": "rva005409A0",
+  "before_sha256": "cdf4e6b10c2e56ff6e76d3446feddcdf2d7abe55ff3f3da89e4213d7befd7bb4",
+  "after_sha256": "ac4ef060939919e655f244444b0547075dbc79052ae628ecf50fc0f478fd53ec",
+  "evidence": "targets/game/reverse/identity_evidence/005409a0-online-custom-match-entry.md",
+  "reason": "The draft's filler name for the body itself; nothing in retail names it, so the address-derived name stays."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x005409a0.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/OnlineCustomMatchRva005409A0.cpp",
+  "old_name": "routeBackToLobby",
+  "new_name": "Rva005406E0",
+  "before_sha256": "cdf4e6b10c2e56ff6e76d3446feddcdf2d7abe55ff3f3da89e4213d7befd7bb4",
+  "after_sha256": "ac4ef060939919e655f244444b0547075dbc79052ae628ecf50fc0f478fd53ec",
+  "evidence": "targets/game/reverse/identity_evidence/005409a0-online-custom-match-entry.md",
+  "reason": "The call at 0x00540B5A reaches ILT 0x000080AD and the matched row Rva005406E0; the draft's name had no evidence."
  }
 ]
