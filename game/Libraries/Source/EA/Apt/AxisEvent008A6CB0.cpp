@@ -14,10 +14,14 @@ struct Rva00899560Pool {
 };
 extern Rva00899560Pool *g_rva01337810GcRoots;
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned);
+extern "C" const int __identifier("??_7Rva00899560Value@@6B@")[];
+extern "C" const int __identifier("??_7Rva008A1110Value@@6B@")[];
+extern "C" const int __identifier("??_7Rva008A4C00Value@@6B@")[];
 struct Rva00899560Value {
-    virtual ~Rva00899560Value();
+    void *m_vptr;
     unsigned m_flags;
     __forceinline Rva00899560Value(int type) {
+        m_vptr = const_cast<int *>(__identifier("??_7Rva00899560Value@@6B@"));
         unsigned flags = (((m_flags & ~0x3f) | type) & 0xf000803f) | 0x8000;
         m_flags = flags;
         if (type != 0x1c && type != 0xa) {
@@ -29,11 +33,11 @@ struct Rva00899560Value {
 };
 struct Rva008A1110Value : Rva00899560Value {
     union { int m_value; Rva008A1110Value *m_next; };
-    __forceinline Rva008A1110Value(int value) : Rva00899560Value(7), m_value(value) {}
+    __forceinline Rva008A1110Value(int value) : Rva00899560Value(7) { m_vptr = const_cast<int *>(__identifier("??_7Rva008A1110Value@@6B@")); m_value = value; }
 };
 struct Rva008A4C00Value : Rva00899560Value {
     union { float m_value; Rva008A4C00Value *m_next; };
-    __forceinline Rva008A4C00Value(float value) : Rva00899560Value(6), m_value(value) {}
+    __forceinline Rva008A4C00Value(float value) : Rva00899560Value(6) { m_vptr = const_cast<int *>(__identifier("??_7Rva008A4C00Value@@6B@")); m_value = value; }
 };
 // The pooled-integer free head at 0x013387D0 is the defining Rva008D2A10 list
 // (see game/GameEngine/Source/Common/Rva008D2A10Link.cpp); it has no header,

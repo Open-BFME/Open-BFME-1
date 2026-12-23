@@ -46,11 +46,14 @@ struct Rva00899560Pool {
     }
 };
 extern Rva00899560Pool *g_rva01337810GcRoots;
+extern "C" const int __identifier("??_7Rva00899560Value@@6B@")[];
+extern "C" const int __identifier("??_7Rva008A4C00Value@@6B@")[];
 class Rva00899560Value {
 public:
-    virtual ~Rva00899560Value();
+    void *m_vptr;
     unsigned int m_flags;
     __forceinline Rva00899560Value(int type) {
+        m_vptr = const_cast<int *>(__identifier("??_7Rva00899560Value@@6B@"));
         unsigned int flags = (((m_flags & ~0x3f) | type) & 0xF000803F) | 0x8000;
         m_flags = flags;
         if (type != 0x1c && type != 0xa) {
@@ -66,7 +69,7 @@ extern void *(__cdecl *Rva008C5D70Alloc)(unsigned int);
 class Rva008A4C00Value : public Rva00899560Value {
 public:
     static void *operator new(unsigned int bytes) { return Rva008C5D70Alloc(bytes); }
-    __forceinline Rva008A4C00Value(float value) : Rva00899560Value(6), m_value(value) {}
+    __forceinline Rva008A4C00Value(float value) : Rva00899560Value(6) { m_vptr = const_cast<int *>(__identifier("??_7Rva008A4C00Value@@6B@")); m_value = value; }
     union { Rva008A4C00Value *m_next; float m_value; };
 };
 
