@@ -97,14 +97,16 @@ public:
 	int m_tail3;
 };
 
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-	Snapshot() {}
-	virtual ~Snapshot() {}
+	SnapshotView() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 };
 
-class PartTheHeavensUpdateModuleData : public Snapshot
+class PartTheHeavensUpdateModuleData : public SnapshotView
 {
 public:
 	PartTheHeavensUpdateModuleData();
