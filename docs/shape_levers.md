@@ -5601,3 +5601,16 @@ spills reuse the temporaries and the frame is exact. Measured: neither visible
 0x88, one visible 0x7C to 0x90, both 0x78 (0 bytes differing). Try this before a
 scope sweep whenever retail overlays a local whose address went to a function of
 the same original file.
+
+The same lever fixed GiantBirdAIUpdate::update (0x002C1D80): the address-taken
+`goal` shares its slot only with `Thing::bfmeRelativeAngleTo` visible.
+
+## `mov eax,[eax+4]; jmp; mov eax,0F423Fh; cmp ...` that ours threads past the switch: read the ID through a second inline (2026-12-23)
+
+`getCurrentStateID()` is `m_currentState ? m_currentState->getID() : 999999`.
+With the field read written in place of `getID()`, VC7.1 threads the constant
+arm straight to the comparison it fails, so the 999999 arm never rejoins. With
+`getID()` as its own inline the arms rejoin before the first compare, as retail.
+0x002C1D80 went from 1019 to 1015 bytes on that change alone; 0x002BC870 was
+matched with the same spelling. The order of the arms and head spellings tried
+(8 heads by 12 arm orders) did not matter to it.
