@@ -23,13 +23,15 @@ private:
 	Int m_capacity;
 };
 
+extern "C" const int __identifier("??_7Snapshot@@6B@")[];
+extern "C" const int __identifier("??_7ScoreKeeper@@6B@")[];
+
 class Snapshot
 {
 public:
-	virtual ~Snapshot(void) { }
-	virtual void crc(void) = 0;
-	virtual void xfer(void) = 0;
-	virtual void loadPostProcess(void) = 0;
+	void *m_vptr;
+	inline Snapshot() {}
+	inline ~Snapshot(void) { m_vptr = const_cast<int *>(__identifier("??_7Snapshot@@6B@")); }
 };
 
 class ScoreKeeper : public Snapshot
@@ -38,12 +40,8 @@ public:
 	ScoreKeeper(void);
 	void reset(Int playerIdx);
 
-	virtual void crc(void) { }
-	virtual void xfer(void) { }
-	virtual void loadPostProcess(void) { }
-
 private:
-	unsigned char m_pad004[0x140];
+	struct Pad004 { unsigned char bytes[0x140]; Pad004(void **slot, void *v) { *(volatile void **)slot = v; } } m_pad004;
 	ObjectCountMap m_objectsBuilt;
 	ObjectCountMap m_objectsDestroyed[32];
 	ObjectCountMap m_objectsLost;
@@ -55,6 +53,7 @@ typedef char VerifyScoreKeeperSize[sizeof(ScoreKeeper) == 0x2F4 ? 1 : -1];
 
 // ??0ScoreKeeper@@QAE@XZ
 ScoreKeeper::ScoreKeeper(void)
+	: m_pad004(&m_vptr, const_cast<int *>(__identifier("??_7ScoreKeeper@@6B@")))
 {
 	reset(0);
 }
