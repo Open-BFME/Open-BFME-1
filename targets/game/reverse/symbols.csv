@@ -88349,7 +88349,7 @@ name,address,notes
 ?sendNetCommandMsg@Connection@@QAEXPAVNetCommandMsg@@E@Z,0x00026D3C,ILT thunk for body 0x006624A0
 ?sendPlayerDestruct@DisconnectManager@@IAEXHPAVConnectionManager@@@Z,0x000201F3,route=0x0066B550; ilt_oracle CONFIRMED exact; updateDisconnectStatus (first call) reaches the matched row through it
 ?sendSignal@BfmeObjE65@@QAEXHH@Z,0x00014506,pin
-?sendSpecial@AIGroup@@QAEXPBUCoord3D@@HHHH@Z,0x0001A6B3,ILT to 0x00157BE0 from tryGroupSpecial 0x001599A0
+?rva00157BE0@AIGroup@@QAEXPBUCoord3D@@HHHH@Z,0x0001A6B3,ILT to 0x00157BE0 from tryGroupSpecial 0x001599A0
 ?sendToManglerFromPort@FirewallHelperClass@@QAE_NIGG_N@Z,0x00022C00
 ?sendToManglerFromPort@FirewallHelperClassSendToManglerFromPortShim@@QAE_NIGG_N@Z,0x0066EC50,FirewallHelperClass incremental-link thunk target through a TU-local forwarding shim
 ?sendVoteCommand@BfmeDisconnectVoteSender@@QAEXHPAVConnectionManager@@@Z,0x0002EE79,alias of the DisconnectManager spelling pinned below; voteForPlayerDisconnect reaches sendVoteCommand through a view class because both callees are defined earlier in the same TU and MSVC inlines them where retail calls
