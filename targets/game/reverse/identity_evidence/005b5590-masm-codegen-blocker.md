@@ -47,3 +47,13 @@ member name is not). Source: `game/masm_dumps/Rva005B5590BfmeOwnVVDFrameUpdate.a
   body text is the dump_apply-rewritten gen-dump body of `?d_005b5590@@YAXXZ`
   in `game/gen_asm/d_005b3e30.asm`, verbatim; all 27 reloc sites symbolic, no
   literal image address authored).
+
+## Reopened and closed as C++
+
+The four-byte residue was not a wall. Retail's compiler could see the body of
+`Coord2D::normalize` (Zero Hour defines it in BaseType.h), although it calls it
+out of line. With that body in the file as a `__declspec(noinline)` member the
+two loads at +0x299 and +0x29C come out in retail's order and every byte
+matches. The source is
+`game/GameEngine/Source/GameClient/MessageStream/Rva005B5590BfmeOwnVVDFrameUpdate.cpp`;
+the MASM dump is removed.
