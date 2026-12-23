@@ -1,13 +1,31 @@
-// cl: /O2 /Ob2 /DNDEBUG /MD /EHsc
-// 0x0041ABE0 and private singleton helper 0x00415C20.
+// cl: /O2 /Ob2 /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+// 0x0041ABE0, the ambient sound getter 0x00417430 and their private singleton
+// helper 0x00415C20.
 // The helper returns its four-byte owning reference through EDI. Keeping it
 // visible with its caller lets VC7.1 select this private ABI without assembly.
 // Retail allocates 0xA4 bytes and calls ILT 0x000430CC -> 0x000B5450:
 // base construction, vtable 0x010827DC, two zero fields, argument at +0xA0.
 // Owner slots +0x144/+0x148 supply handles at +0x10 to audio slot +0x4C.
 // Semantic owner/resource identities remain unclaimed.
+#include "ascii_string.h"
+
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile *);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile *);
+
+// The first test reads the name's header inline, while the pristine one calls
+// the out-of-line isNotEmpty (0x0005E510).
+template <> inline bool StringBase<char>::isEmpty() const
+{
+	return m_data == 0 || m_data->length == 0;
+}
+
+enum BodyDamageType
+{
+	BODY_PRISTINE,
+	BODY_DAMAGED,
+	BODY_REALLYDAMAGED,
+	BODY_RUBBLE
+};
 
 // Identical refcount and deletion contract to Rva000B5FD0ThingRefAssign.cpp.
 class RefCountedThing {
@@ -33,6 +51,7 @@ public:
   }
   return *this;
  }
+ bool operator!=(const Rva000B5FD0Ref &other) const { return m_ptr != other.m_ptr; }
  void clear() { if (m_ptr) { m_ptr->Release_Ref(); m_ptr = 0; } }
  RefCountedThing *m_ptr;
 };
@@ -47,15 +66,64 @@ static __declspec(noinline) Rva000B5FD0Ref Rva00415C20()
  if (!singleton.m_ptr) singleton.assign(new Rva000B5450Thing(0));
  return singleton;
 }
-struct Rva005A00B0AudioClient {
- virtual void slot00(); virtual void slot04(); virtual void slot08();
- virtual void slot0C(); virtual void slot10(); virtual void slot14();
- virtual void slot18(); virtual void slot1C(); virtual void slot20();
- virtual void slot24(); virtual void slot28(); virtual void slot2C();
- virtual void slot30(); virtual void slot34(); virtual void slot38();
- virtual void slot3C(); virtual void slot40(); virtual void slot44();
- virtual void slot48(); virtual void slot4C(void *);
+// The same one owning pointer under its established name: the getter below
+// returns it, and its out-of-line copy constructor is retail 0x000B97D0.
+class AudioEventInfoRef
+{
+public:
+	AudioEventInfoRef() : m_info(0) { }
+	explicit AudioEventInfoRef(RefCountedThing *info) : m_info(info)
+	{
+		if (info)
+			info->Add_Ref();
+	}
+	AudioEventInfoRef(const AudioEventInfoRef &other) : m_info(other.m_info)
+	{
+		if (m_info)
+			m_info->Add_Ref();
+	}
+	~AudioEventInfoRef()
+	{
+		if (m_info)
+			m_info->Release_Ref();
+	}
+
+	RefCountedThing *m_info;
 };
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AudioEventRTS.h
+class AudioEventRTS
+{
+public:
+	virtual ~AudioEventRTS();
+
+	AsciiString m_filenameToLoad;			// +0x04
+	AudioEventInfoRef m_eventInfo;			// +0x08
+	int m_playingHandle;				// +0x0C
+	int m_killThisHandle;				// +0x10
+	AsciiString m_eventName;			// +0x14
+};
+
+extern AudioEventRTS BfmeTheEmptyAudioEvent;
+
+struct Rva005A00B0AudioClient
+{
+	virtual void slot00(); virtual void slot04(); virtual void slot08(); virtual void slot0C();
+	virtual void slot10(); virtual void slot14(); virtual void slot18(); virtual void slot1C();
+	virtual void slot20(); virtual void slot24(); virtual void slot28(); virtual void slot2C();
+	virtual void slot30(); virtual void slot34(); virtual void slot38(); virtual void slot3C();
+	virtual void slot40(); virtual void slot44(); virtual void slot48(); virtual void slot4C(void *handle);
+	virtual void slot50(); virtual void slot54(); virtual void slot58(); virtual void slot5C();
+	virtual void slot60(); virtual void slot64(); virtual void slot68(); virtual void slot6C();
+	virtual void slot70(); virtual void slot74(); virtual void slot78(); virtual void slot7C();
+	virtual void slot80(); virtual void slot84(); virtual void slot88(); virtual void slot8C();
+	virtual void slot90(); virtual void slot94(); virtual void slot98(); virtual void slot9C();
+	virtual void slotA0(); virtual void slotA4(); virtual void slotA8();
+	virtual void slotAC(const AudioEventRTS *event) const;	// fills m_eventInfo
+};
+
+extern Rva005A00B0AudioClient *TheAudioClientUpdate;
+
 class AudioManager;
 extern AudioManager *TheAudio;
 struct Rva0041ABE0Slot { char m_beforeHandle[0x10]; void *m_handle; };
@@ -74,4 +142,89 @@ void Rva0041ABE0Owner::rva0041abe0()
  if (m_slot148) { void *handle = m_slot148->m_handle; ((Rva005A00B0AudioClient *)TheAudio)->slot4C(handle); }
  m_ref.clear();
  m_ref = Rva00415C20();
+}
+
+// Drawable method at retail 0x00417430, 351 bytes: the audio-event info of the
+// drawable's first ambient sound for a body damage state.
+//
+// Drawable::startAmbientSound (0x00417710) feeds its +0x144 sound slot from it.
+// The body is the selection Zero Hour's Drawable::startAmbientSound spells out:
+// a customized sound wins unless the state is rubble (and the shared marker set
+// by 0x0041ABE0 means "no sound"), then the sound of the damage state, then the
+// pristine one for a damaged state. It lives here because it calls the singleton
+// helper through the private EDI convention. The method's own name is not
+// recovered, so it stays address-derived.
+
+// The ledger's owner of the per-unit sound lookup at 0x00416F20. The body reads
+// a template override at +0x04 and a module list at +0x150, both of which the
+// Drawable receiver passed here has.
+class ThingTemplate
+{
+public:
+	void *getPerUnitFx(int index) const;		// ILT 0x0000286A
+};
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/Drawable.h
+class Drawable
+{
+public:
+	AudioEventInfoRef rva00417430AmbientInfo(BodyDamageType dt);	// ILT 0x0001B77F
+
+private:
+	const AudioEventRTS *getPerUnitSound(int index) const
+	{
+		const AudioEventRTS *sound = (const AudioEventRTS *)reinterpret_cast<const ThingTemplate *>(this)->getPerUnitFx(index);
+		if (sound)
+			return sound;
+		return &BfmeTheEmptyAudioEvent;
+	}
+
+	const AudioEventRTS *getPerUnitSoundByDamage(BodyDamageType dt) const
+	{
+		switch (dt)
+		{
+			case BODY_DAMAGED:
+				return getPerUnitSound(0x58);
+			case BODY_REALLYDAMAGED:
+				return getPerUnitSound(0x59);
+			case BODY_RUBBLE:
+				return getPerUnitSound(0x5a);
+			default:
+				return getPerUnitSound(0x57);
+		}
+	}
+
+	unsigned char m_beforeRef[0x10c];
+	Rva000B5FD0Ref m_customSoundAmbientInfo;	// +0x10C
+};
+
+// ?rva00417430AmbientInfo@Drawable@@QAE?AVAudioEventInfoRef@@W4BodyDamageType@@@Z
+AudioEventInfoRef Drawable::rva00417430AmbientInfo(BodyDamageType dt)
+{
+	if (dt != BODY_RUBBLE && m_customSoundAmbientInfo.m_ptr)
+	{
+		if (m_customSoundAmbientInfo != Rva00415C20())
+			return AudioEventInfoRef(m_customSoundAmbientInfo.m_ptr);
+	}
+	else
+	{
+		const AudioEventRTS *sound = getPerUnitSoundByDamage(dt);
+		if (!sound->m_eventName.isEmpty())
+		{
+			if (!sound->m_eventInfo.m_info)
+				TheAudioClientUpdate->slotAC(sound);
+			return AudioEventInfoRef(sound->m_eventInfo.m_info);
+		}
+		else if (dt != BODY_PRISTINE && dt != BODY_RUBBLE)
+		{
+			const AudioEventRTS *pristineSound = getPerUnitSound(0x57);
+			if (pristineSound->m_eventName.isNotEmpty())
+			{
+				if (!pristineSound->m_eventInfo.m_info)
+					TheAudioClientUpdate->slotAC(pristineSound);
+				return pristineSound->m_eventInfo;
+			}
+		}
+	}
+	return AudioEventInfoRef();
 }
