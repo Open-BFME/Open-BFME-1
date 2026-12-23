@@ -25,7 +25,7 @@ public:
 	UnicodeString( const UnicodeString &other ) : StringBase<unsigned short>( other ) {}
 	~UnicodeString() {}
 	void translate( const AsciiString &source );
-	int compareNoCase( const UnicodeString &other ) const throw()
+	int compareNoCaseLocal( const UnicodeString &other ) const throw()
 	{
 		typedef int (StringBase<unsigned short>::*Fn)( const StringBase<unsigned short> & ) const throw();
 		union { void (*fn)(); Fn call; } u = { j_0001609f };
@@ -54,7 +54,7 @@ protected:
 __forceinline Bool GameSlot::isPlayerLocal(UnicodeString userName) const throw()
 {
 	Bool result;
-	if (m_state == 5 && m_name.compareNoCase(userName) == 0)
+	if (m_state == 5 && m_name.compareNoCaseLocal(userName) == 0)
 		result = true;
 	else
 		result = false;

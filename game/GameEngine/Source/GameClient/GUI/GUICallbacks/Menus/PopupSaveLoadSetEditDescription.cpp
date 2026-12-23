@@ -51,7 +51,7 @@ public:
 		return m_data ? m_data->m_text : "";
 	}
 
-	const char *reverseFind( char c ) const
+	const char *reverseFindLocal( char c ) const
 	{
 		const char *start = m_data ? m_data->m_text : "";
 		const char *p = start + ( m_data ? m_data->m_length : 0 );
@@ -141,7 +141,7 @@ void setEditDescription( GameWindow *editControl )
 			TheCampaignManager->getCurrentMissionNumber() + 1 );
 	else
 	{
-		const char *mapName = TheWritableGlobalData->m_mapName.reverseFind( '\\' );
+		const char *mapName = TheWritableGlobalData->m_mapName.reverseFindLocal( '\\' );
 
 		if ( mapName )
 			defaultDesc.format( UnicodeString( L"%S" ), mapName + 1 );

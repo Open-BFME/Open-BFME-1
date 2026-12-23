@@ -25,7 +25,7 @@ class AsciiString
 public:
 	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 
-	Int compareNoCase(const char *other) const
+	Int compareNoCaseLocal(const char *other) const
 	{
 		Int otherLength = other ? strlen(other) : 0;
 		Int thisLength;
@@ -73,7 +73,7 @@ Int GameLODManager::getStaticGameLODIndex(AsciiString name)
 {
 	for (Int i = 0; i < 6; ++i)
 	{
-		if (name.compareNoCase(StaticGameLODNames[i]) == 0)
+		if (name.compareNoCaseLocal(StaticGameLODNames[i]) == 0)
 			return i;
 	}
 	return -1;

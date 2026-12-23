@@ -43,7 +43,7 @@ public:
 	}
 	Int getLength(void) const
 	{
-		return AsciiString::getLength();
+		return ((const StringBase<char> *)this)->getLength();
 	}
 	const char *str(void) const
 	{
