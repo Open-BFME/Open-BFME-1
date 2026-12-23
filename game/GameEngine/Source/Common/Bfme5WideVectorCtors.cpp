@@ -65,17 +65,18 @@ private:
 
 struct BfmeElem_0013B200 { char m_bfmeBytes[0xBC]; };
 
-class Gen_0013a420
-{
-public:
-	void *m(int allocator, int data);
-};
-
 class BfmeAllocProxy_0013B200
 {
 public:
+	__declspec(noinline) BfmeAllocProxy_0013B200(void *, BfmeElem_0013B200 *end);
 	BfmeElem_0013B200 *m_bfmeEnd;					// +0x00
 };
+
+// The sized vector at 0x0013B200 constructs its storage at +8 through ILT 0x0000675D.
+BfmeAllocProxy_0013B200::BfmeAllocProxy_0013B200(void *, BfmeElem_0013B200 *end)
+	: m_bfmeEnd(end)
+{
+}
 
 class Gen_0013B200
 {
@@ -181,9 +182,8 @@ Gen_0013B110::Gen_0013B110(unsigned int count, void *allocator)
 
 // ??0Gen_0013B200@@QAE@IPAX@Z
 Gen_0013B200::Gen_0013B200(unsigned int count, void *allocator)
-	: m_bfmeStart(0), m_bfmeFinish(0)
+	: m_bfmeStart(0), m_bfmeFinish(0), m_bfmeStorage(allocator, 0)
 {
-	BFME_INITIALIZE_ALLOC_PROXY(Gen_0013a420, m_bfmeStorage, allocator);
 	BfmeElem_0013B200 *block;
 
 	if (count)
