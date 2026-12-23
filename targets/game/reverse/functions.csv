@@ -37229,7 +37229,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_003a1a30@@YAXXZ,,0x003A1A30,566,game/gen_asm/d_002e22f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_007a1a30
 ?d_003a1d00@@YAXXZ,,0x003A1D00,702,game/gen_asm/d_003a04a0.asm,matched,gen-dump;ghidra=FUN_007a1d00
 ?d_003a2700@@YAXXZ,,0x003A2700,2291,game/gen_asm/d_002e22f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_007a2700
-?d_003a50f0@@YAXXZ,,0x003A50F0,179,game/gen_asm/d_003a04a0.asm,matched,gen-dump;ghidra=FUN_007a50f0
 ?d_003a60a0@@YAXXZ,,0x003A60A0,1,game/GameEngine/Source/Common/Rva003A60C0Noop.cpp,matched,carved one byte ret with no semantic evidence; address-derived identity preserves the boundary
 ?d_003a6150@@YAXXZ,,0x003A6150,1,game/GameEngine/Source/Common/Rva003A6150.cpp,matched,carved ret body; caller and ret plus int3 boundary evidence; address-derived identity
 ?d_003ad560@@YAXXZ,,0x003AD560,548,game/gen_asm/d_003ad560.asm,matched,gen-dump;ghidra=FUN_007ad560
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?dup_00032FD3@@YAXXZ,,0x00032FD3,5,game/gen_small/thunks_024.cpp,matched,gen-thunk;object-symbol=??1?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@XZ;C++ alias;ILT thunk to the 124B set<int> tree destructor at 0x006360C0
 ?winSetOwner@GameWindow@@QAEHPAV1@@Z,,0x00478D80,22,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,object-symbol=?winSetOwner@GameWindow@@QAEHPAV1@@Z;C++ alias;retail owner setter reached through ILT 0x00047230; BFME_WIN_AT +0x44 spelling matches winGetOwner
 ?rva0069AE40@Rva006B9320Owner@@AAE_NPAURva006B9320Request@@@Z,,0x0069AE40,90,game/GameEngineDevice/Source/MilesAudioDevice/Rva0069AE40RequestReady.cpp,matched,first test of the audio request dispatcher at 0x006B9320; address-derived name because the thunk order contradicts validate;model=claude-opus-5-6;host=vm
+?rva003A50F0@Rva003A50F0Element@@QAEXXZ,,0x003A50F0,179,game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003A50F0ViewStep.cpp,matched,one step of the living world view towards its target; address-derived name kept from the draft;model=claude-opus-5-6;host=vm
