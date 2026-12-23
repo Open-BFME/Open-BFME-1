@@ -47,7 +47,7 @@ public:
 		return m_data ? m_data->data : &BFMEEmptyUnicodeString;
 	}
 
-	Int getLength() const
+	Int getLengthLocal() const
 	{
 		return m_data ? m_data->length : 0;
 	}
@@ -79,7 +79,7 @@ public:
 __forceinline void appendLanTooltipName(UnicodeString &tooltip,
 	const UnicodeString &name)
 {
-	((StringBase<WideChar> *)&tooltip)->concat(name.str(), name.getLength());
+	((StringBase<WideChar> *)&tooltip)->concat(name.str(), name.getLengthLocal());
 }
 
 class GameInfo
@@ -172,7 +172,7 @@ void Rva00518150LanLobbyTooltip(GameWindow *window, WinInstanceData *,
 		const GameSlot *slot = (game->*lanTooltipConstSlot())(i);
 		if (slot->isHuman())
 		{
-			if (tooltip.getLength() != 0)
+			if (tooltip.getLengthLocal() != 0)
 				tooltip += reinterpret_cast<const WideChar *>(L"\n");
 			appendLanTooltipName(tooltip, slot->getName());
 		}

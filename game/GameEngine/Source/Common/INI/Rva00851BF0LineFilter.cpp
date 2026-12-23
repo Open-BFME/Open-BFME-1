@@ -31,8 +31,8 @@ bool __cdecl INI::isDeclarationOfType(AsciiString blockType,
 
 	char restoreChar;
 	char *tempBuff = bufferToCheck;
-	int blockTypeLength = blockType.getLength();
-	int blockNameLength = blockName.getLength();
+	int blockTypeLength = ((const StringBase<char> &)blockType).getLength();
+	int blockNameLength = ((const StringBase<char> &)blockName).getLength();
 
 	while (isspace(*tempBuff)) {
 		++tempBuff;

@@ -167,7 +167,7 @@ void Rva004ECD10BuddyMessageNotify(BuddyMessage message)
 		}
 
 		UnicodeString snippet = message.m_message;
-		while (snippet.getLength() > 30)
+		while (((const StringBase<wchar_t> *)&snippet)->getLength() > 30)
 			((StringBase<unsigned short> *)&snippet)->removeLastChar();
 
 		UnicodeString notification;
