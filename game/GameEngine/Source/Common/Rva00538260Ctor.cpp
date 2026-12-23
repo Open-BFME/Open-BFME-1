@@ -5,7 +5,7 @@ class ios_base
 {
 protected:
 	ios_base();
-	virtual void handle();
+	virtual void handle() = 0;
 
 private:
 	char m_pad[0x50];
