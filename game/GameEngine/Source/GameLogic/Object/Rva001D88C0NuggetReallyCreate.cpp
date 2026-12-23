@@ -1,26 +1,41 @@
-// ?reallyCreate@GenericObjectCreationNugget@@QBE?AV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@PBUCoord3D@@PBVMatrix3D@@MPBVObject@@I@Z
-// partial score=0.2477 date=2026-10-11
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/GameLogic/Object /Igame/Libraries/Include/Lib
+// ?rva001D88C0@GenericObjectCreationNugget@@QBE?AV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@PBUCoord3D@@PBVMatrix3D@@MPBVObject@@I@Z
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/GameLogic/Object /Igame/Libraries/Include/Lib /Igame/Libraries/Source/WWVegas/WWMath
 // stlport
+//
+// Zero Hour's GenericObjectCreationNugget::reallyCreate (ObjectCreationList.cpp) with BFME's additions. Retail's thunk
+// table contradicts that decorated name, so the method carries its address; see
+// identity_evidence/001d88c0-method-name.md.
+// The body stays inside the class, as in Zero Hour: VC7.1 then compiles it before the small helpers it
+// uses are known, which keeps the vector destructor and Matrix3D row constructor calls retail has.
 // Evidence: targets/game/reverse/identity_evidence/001d88c0-layout-and-cleanup.md
+#define __PLACEMENT_VEC_NEW_INLINE // always.h supplies placement new[]
 #include <vector>
 #include <list>
 #include <bitset>
 #include "ascii_string.h"
+template <typename T> inline bool StringBase<T>::isNotEmpty() const { return m_data != 0 && m_data->length != 0; }
 
+namespace _STL {
+template<> void __node_alloc<true, 0>::deallocate(void *, size_t);
+}
 typedef bool Bool;
 enum ObjectID { INVALID_ID = 0 };
 #define BFME_HAVE_OBJECTID
 #define BFME_HAVE_ASCIISTRING
 #include "Coord3D.h"
 #define BFME_HAVE_COORD3D
-class Matrix3D;
+#include "matrix3d.h"
 class Player;
 class Team;
 enum KindOfType { KINDOF_TREE = 93, KINDOF_SHRUB = 94, KINDOF_OPTIMIZED_PROP = 99, KINDOF_HORDE = 108 };
 enum PathfindLayerEnum { LAYER_INVALID = 0, LAYER_GROUND = 1 };
 #define THING_TU_MEMBERS Bool isKindOf(KindOfType t) const;
 #define OBJECT_TU_MEMBERS \
+	BehaviorModule **getBehaviorModules() const { return m_behaviors; } \
+	const AsciiString &getName() const { return m_name; } \
+	ObjectID getID() const { return m_id; } \
+	ContainModuleInterface *getContain() const { return m_contain; } \
+	ExperienceTracker *getExperienceTracker() const { return m_experienceTracker; } \
 	Player *getControllingPlayer() const; \
 	void setProducer(const Object *obj); \
 	int getLayer() const; \
@@ -28,18 +43,12 @@ enum PathfindLayerEnum { LAYER_INVALID = 0, LAYER_GROUND = 1 };
 	const Coord3D *getPosition() const { return &m_cachedPos; }
 #include "object.h"
 
-
-namespace _STL {
-template<> _Vector_base<Object *, allocator<Object *> >::_Vector_base(const allocator<Object *> &a);
-template<> vector<Object *, allocator<Object *> >::vector(const vector<Object *, allocator<Object *> > &x);
-template<> vector<Object *, allocator<Object *> >::iterator vector<Object *, allocator<Object *> >::erase(iterator first, iterator last);
-template<> void vector<Object *, allocator<Object *> >::push_back(Object *const &x);
-}
-
 class Drawable
 {
-public:
+private:
+	friend class GenericObjectCreationNugget;
 	void applyPendingModelConditionFlags(Bool);
+public:
 	void bfmeDelayB(int frames); // fade in
 	void bfmeDelayA(int frames); // fade out
 };
@@ -76,8 +85,8 @@ public:
 	Team *getDefaultTeam() { return m_defaultTeam; }
 };
 
-class ObjectCreationFlags { public: UnsignedInt m_bits[3]; ObjectCreationFlags() { m_bits[0] = 0; m_bits[1] = 0; m_bits[2] = 0; } };
-template <int N> class BitFlags { public: UnsignedInt m_bits[3]; BitFlags() { m_bits[0] = 0; m_bits[1] = 0; m_bits[2] = 0; } };
+#include <string.h>
+template <int N> class BitFlags { public: UnsignedInt m_bits[3]; BitFlags() { memset(m_bits, 0, sizeof(m_bits)); } };
 
 class ThingFactory
 {
@@ -86,12 +95,34 @@ public:
 	Object *newObject(const ThingTemplate *tmpl, Team *team, const BitFlags<86> &flags, UnsignedInt reserved);
 };
 
+extern void j_000364ad();
+extern void j_000050c9();
+extern void j_00037f83();
+
+// Placement helpers at 0x001AD080, 0x001A7A90 and 0x001A34C0, called through their thunks. The last two
+// ignore ECX, but this caller loads TheTerrainLogic for all three.
 class TerrainLogic
 {
 public:
-	void onTreeTemplate001AD080(const ThingTemplate *tmpl, const Coord3D *pos, const Matrix3D *mtx, Real scale);
-	void onShrubTemplate001A7A90(const ThingTemplate *tmpl, const Coord3D *pos, const Matrix3D *mtx, Real scale);
-	void onOptimizedPropTemplate001A34C0(const ThingTemplate *tmpl, const Coord3D *pos, const Matrix3D *mtx, Real scale);
+	typedef void (TerrainLogic::*Placer)(const ThingTemplate *, const Coord3D *, const Matrix3D *, Real);
+	__forceinline void placeTree(const ThingTemplate *tmpl, const Coord3D *pos, const Matrix3D *mtx, Real scale)
+	{
+		union { void (*entry)(); Placer member; } call;
+		call.entry = j_000364ad;
+		(this->*call.member)(tmpl, pos, mtx, scale);
+	}
+	__forceinline void addShrub(const ThingTemplate *tmpl, const Coord3D *pos, const Matrix3D *mtx, Real scale)
+	{
+		union { void (*entry)(); Placer member; } call;
+		call.entry = j_000050c9;
+		(this->*call.member)(tmpl, pos, mtx, scale);
+	}
+	__forceinline void addProp(const ThingTemplate *tmpl, const Coord3D *pos, const Matrix3D *mtx, Real scale)
+	{
+		union { void (*entry)(); Placer member; } call;
+		call.entry = j_00037f83;
+		(this->*call.member)(tmpl, pos, mtx, scale);
+	}
 };
 
 class GameLODManager
@@ -100,7 +131,7 @@ public:
 	unsigned char m_pad[0x16d8];
 	UnsignedInt m_debrisCounter; // +0x16d8
 	UnsignedInt m_debrisMask; // +0x16dc
-	Bool isDebrisSkipped() { ++m_debrisCounter; return (m_debrisCounter & m_debrisMask) != m_debrisMask; }
+	Bool isDebrisSkipped() { return (++m_debrisCounter & m_debrisMask) != m_debrisMask; }
 };
 
 class ScriptEngine
@@ -188,9 +219,9 @@ class AudioEventRTS
 {
 public:
 	AudioEventRTS(const AsciiString &eventName, int ownerID);
-	virtual ~AudioEventRTS();
+	~AudioEventRTS();
 	void setObjectID(ObjectID id);
-	unsigned char m_storage[0x6c];
+	unsigned char m_storage[0x70];
 };
 
 class AudioManager
@@ -222,15 +253,19 @@ struct FindPositionOptions
 	}
 };
 
-class SpawnBoneRow { public: SpawnBoneRow(); float x, y, z, w; };
-typedef SpawnBoneRow MatrixRows001D88C0[3];
-
 extern ThingFactory *TheThingFactory;
 extern TerrainLogic *TheTerrainLogic;
 extern GameLODManager *TheGameLODManager;
 extern ScriptEngine *TheScriptEngine;
 extern AudioManager *TheAudio;
 extern const AsciiString Rva01336E50EmptyString;
+
+// File-local so that the static and its guard flag (0x012EF720) stay file-local too; inlined into reallyCreate.
+static __forceinline const ThingTemplate *&genericDebrisTemplate()
+{
+	static const ThingTemplate *debrisTemplate = TheThingFactory->findTemplate("GenericDebris");
+	return debrisTemplate;
+}
 
 int GetGameLogicRandomValue(int lo, int hi, char *file, int line);
 Real GetGameLogicRandomValueReal(Real lo, Real hi, char *file, int line);
@@ -245,8 +280,8 @@ public:
 class GenericObjectCreationNugget : public ObjectCreationNugget
 {
 public:
-	_STL::vector<Object *> reallyCreate(const Coord3D *pos, const Matrix3D *mtx, Real orientation, const Object *sourceObj, UnsignedInt lifetimeFrames) const;
-	void doStuffToObj(Object *obj, const AsciiString &name, const Coord3D *pos, const Matrix3D *mtx, Real orientation, const Object *sourceObj, UnsignedInt lifetimeFrames, int index) const;
+	// Zero Hour doStuffToObj; see identity_evidence/001d9630-method-name.md
+	void rva001D9630(Object *obj, const AsciiString &name, const Coord3D *pos, const Matrix3D *mtx, Real orientation, const Object *sourceObj, UnsignedInt lifetimeFrames, int index) const;
 
 	_STL::vector<AsciiString> m_names; // +0x4
 	AsciiString m_putInContainer; // +0x10
@@ -283,94 +318,112 @@ public:
 	Bool m_inheritsVeterancy; // +0x11a
 	Bool m_skipIfSignificantlyAirborne; // +0x11b
 	int m_veterancyLevel; // +0x11c
-};
 
-_STL::vector<Object *> GenericObjectCreationNugget::reallyCreate(const Coord3D *pos, const Matrix3D *mtx, Real orientation, const Object *sourceObj, UnsignedInt lifetimeFrames) const
-{
-	static const ThingTemplate *debrisTemplate = TheThingFactory->findTemplate("GenericDebris");
-
-	_STL::vector<Object *> objects;
-	objects.clear();
-
-	if (m_names.size() <= 0)
-		return objects;
-
-	if (m_requiresLivePlayer && (!sourceObj || !sourceObj->getControllingPlayer()->isPlayerActive()))
-		return objects; // don't spawn useful objects for dead players.  Avoid the zombie units from Yuri's.
-
-	// Object type debris might need this information to process visual UpgradeModules.
-	Object *debris = NULL;
-	Team *debrisOwner = NULL;
-	if (sourceObj)
-		debrisOwner = sourceObj->getControllingPlayer()->getDefaultTeam();
-
-	Object *container = NULL;
-	if (!m_putInContainer.isEmpty())
+	enum EmitRva001D88C0 { EMIT_RVA001D88C0 };
+	GenericObjectCreationNugget(EmitRva001D88C0); // TU-local, absent from retail: emits the vtable, whose create reaches the in-class body
+	virtual void create(const Object *s, const Object *t, UnsignedInt f) const
 	{
-		const ThingTemplate *containerTmpl = TheThingFactory->findTemplate(m_putInContainer);
-		if (containerTmpl)
+		if (s) {
+			if (m_skipIfSignificantlyAirborne && s->isKindOf(KINDOF_TREE))
+				return;
+			rva001D88C0(s->getPosition(), (const Matrix3D *)s, 0.0f, s, f);
+		}
+	}
+	_STL::vector<Object *> rva001D88C0(const Coord3D *pos, const Matrix3D *mtx, Real orientation, const Object *sourceObj, UnsignedInt lifetimeFrames) const
+	{
+		const ThingTemplate *&debrisTemplate = genericDebrisTemplate();
+
+		_STL::vector<Object *> objects;
+		objects.clear();
+
+		if (m_names.size() <= 0)
+			return objects;
+
+		if (m_requiresLivePlayer && (!sourceObj || !sourceObj->getControllingPlayer()->isPlayerActive()))
+			return objects; // don't spawn useful objects for dead players.  Avoid the zombie units from Yuri's.
+
+		// Object type debris might need this information to process visual UpgradeModules.
+		Object *debris = NULL;
+		Team *debrisOwner = NULL;
+		if (sourceObj)
+			debrisOwner = sourceObj->getControllingPlayer()->getDefaultTeam();
+
+		Object *container = NULL;
+		if (m_putInContainer.isNotEmpty())
 		{
-			if (!containerTmpl->isKindOf(KINDOF_OPTIMIZED_PROP) && !containerTmpl->isKindOf(KINDOF_TREE) && !containerTmpl->isKindOf(KINDOF_SHRUB))
+			const ThingTemplate *containerTmpl = TheThingFactory->findTemplate(m_putInContainer);
+			if (containerTmpl)
 			{
-				container = TheThingFactory->newObject(containerTmpl, debrisOwner, BitFlags<86>(), 0);
-				container->setProducer(sourceObj);
+				if (containerTmpl->isKindOf(KINDOF_OPTIMIZED_PROP) || containerTmpl->isKindOf(KINDOF_TREE) || containerTmpl->isKindOf(KINDOF_SHRUB))
+				{
+					Matrix3D rows(*mtx);
+					rows[2][3] = 0.0f; rows[1][3] = 0.0f; rows[0][3] = 0.0f;
+					Real scale = containerTmpl->m_3c0;
+					if (containerTmpl->isKindOf(KINDOF_TREE))
+						TheTerrainLogic->placeTree(containerTmpl, pos, &rows, scale);
+					else if (containerTmpl->isKindOf(KINDOF_SHRUB))
+						TheTerrainLogic->addShrub(containerTmpl, pos, &rows, scale);
+					else
+						TheTerrainLogic->addProp(containerTmpl, pos, &rows, scale);
+				}
+				else
+				{
+					container = TheThingFactory->newObject(containerTmpl, debrisOwner, BitFlags<86>(), 0);
+					container->setProducer(sourceObj);
+				}
+			}
+		}
+
+		for (int nn = 0; nn < m_debrisToGenerate; nn++)
+		{
+			int hi = m_names.size() - 1;
+			int pick = GetGameLogicRandomValue(0, hi, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\ObjectCreationList.cpp", 1373);
+
+			const ThingTemplate *tmpl;
+			if (m_nameAreObjects)
+			{
+				Player *player = sourceObj->getControllingPlayer();
+				tmpl = TheThingFactory->findTemplate(m_names[pick]);
+				if (!tmpl)
+					continue;
+				if (!m_ignoreCommandPointLimit)
+				{
+					if (!player->m_030.ok((Rva000C7CD0Obj *)tmpl, 1))
+						return objects;
+				}
+				if (tmpl->m_maxSimultaneousOfType != 0)
+				{
+					int count;
+					player->countObjectsByThingTemplate(1, &tmpl, true, &count, false);
+					if ((UnsignedInt)count >= tmpl->m_maxSimultaneousOfType)
+						return objects;
+				}
 			}
 			else
 			{
-				MatrixRows001D88C0 rows;
-				const SpawnBoneRow *src = (const SpawnBoneRow *)mtx;
-				rows[0].x = src[0].x; rows[0].y = src[0].y; rows[0].z = src[0].z;
-				rows[1].x = src[1].x; rows[1].y = src[1].y; rows[1].z = src[1].z;
-				rows[2].x = src[2].x; rows[2].y = src[2].y; rows[2].z = src[2].z;
-				rows[2].w = 0.0f; rows[1].w = 0.0f; rows[0].w = 0.0f;
-				Real scale = containerTmpl->m_3c0;
-				if (containerTmpl->isKindOf(KINDOF_TREE))
-					TheTerrainLogic->onTreeTemplate001AD080(containerTmpl, pos, (const Matrix3D *)&rows, scale);
-				else if (containerTmpl->isKindOf(KINDOF_SHRUB))
-					TheTerrainLogic->onShrubTemplate001A7A90(containerTmpl, pos, (const Matrix3D *)&rows, scale);
-				else
-					TheTerrainLogic->onOptimizedPropTemplate001A34C0(containerTmpl, pos, (const Matrix3D *)&rows, scale);
+				//this is using the generic debris type so it's probably safe to
+				//remove if requested by the GameLOD manager.
+				if (TheGameLODManager->isDebrisSkipped())
+					continue;
+				tmpl = debrisTemplate;
 			}
-		}
-	}
-
-	for (int nn = 0; nn < m_debrisToGenerate; nn++)
-	{
-		int pick = GetGameLogicRandomValue(0, m_names.size() - 1, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\ObjectCreationList.cpp", 1373);
-
-		const ThingTemplate *tmpl;
-		if (m_nameAreObjects)
-		{
-			Player *player = sourceObj->getControllingPlayer();
-			tmpl = TheThingFactory->findTemplate(m_names[pick]);
 			if (!tmpl)
 				continue;
-			if (!m_ignoreCommandPointLimit)
-			{
-				if (!player->m_030.ok((Rva000C7CD0Obj *)tmpl, 1))
-					return objects;
-			}
-			if (tmpl->m_maxSimultaneousOfType != 0)
-			{
-				int count = 0;
-				player->countObjectsByThingTemplate(1, &tmpl, true, &count, false);
-				if ((UnsignedInt)count >= tmpl->m_maxSimultaneousOfType)
-					return objects;
-			}
-		}
-		else
-		{
-			//this is using the generic debris type so it's probably safe to
-			//remove if requested by the GameLOD manager.
-			if (TheGameLODManager->isDebrisSkipped())
-				continue;
-			tmpl = debrisTemplate;
-		}
-		if (!tmpl)
-			continue;
 
-		if (!tmpl->isKindOf(KINDOF_OPTIMIZED_PROP) && !tmpl->isKindOf(KINDOF_TREE) && !tmpl->isKindOf(KINDOF_SHRUB))
-		{
+			if (tmpl->isKindOf(KINDOF_OPTIMIZED_PROP) || tmpl->isKindOf(KINDOF_TREE) || tmpl->isKindOf(KINDOF_SHRUB))
+			{
+				Matrix3D rows(*mtx);
+				rows[2][3] = 0.0f; rows[1][3] = 0.0f; rows[0][3] = 0.0f;
+				Real scale = tmpl->m_3c0;
+				if (tmpl->isKindOf(KINDOF_TREE))
+					TheTerrainLogic->placeTree(tmpl, pos, &rows, scale);
+				else if (tmpl->isKindOf(KINDOF_SHRUB))
+					TheTerrainLogic->addShrub(tmpl, pos, &rows, scale);
+				else
+					TheTerrainLogic->addProp(tmpl, pos, &rows, scale);
+				continue;
+			}
+
 			debris = TheThingFactory->newObject(tmpl, debrisOwner, BitFlags<86>(), 0);
 			objects.push_back(debris);
 
@@ -378,8 +431,9 @@ _STL::vector<Object *> GenericObjectCreationNugget::reallyCreate(const Coord3D *
 			if (m_inheritAttributesFromSource && draw)
 				draw->applyPendingModelConditionFlags(true);
 
-			if (m_nameAreObjects && m_inheritScriptingName && sourceObj && !sourceObj->m_name.isEmpty() && m_debrisToGenerate == 1)
-				TheScriptEngine->transferObjectName(sourceObj->m_name, debris);
+			if (m_nameAreObjects && m_inheritScriptingName && sourceObj && !sourceObj->getName().isEmpty())
+				if (m_debrisToGenerate == 1)
+					TheScriptEngine->transferObjectName(sourceObj->getName(), debris);
 
 			if (m_preserveLayer && sourceObj && container == NULL)
 			{
@@ -388,8 +442,8 @@ _STL::vector<Object *> GenericObjectCreationNugget::reallyCreate(const Coord3D *
 					debris->setLayer((PathfindLayerEnum)layer);
 			}
 
-			if (container != NULL && container->m_contain != NULL && container->m_contain->isValidContainerFor(debris, true))
-				container->m_contain->addToContain(debris);
+			if (container != NULL && container->getContain() != NULL && container->getContain()->isValidContainerFor(debris, true))
+				container->getContain()->addToContain(debris);
 
 			// if we want the objects being created to appear in a spread formation
 			// PLEASE NOTE --> if/when the object placement logic is modified so that
@@ -398,13 +452,13 @@ _STL::vector<Object *> GenericObjectCreationNugget::reallyCreate(const Coord3D *
 			// longer be necessary and can be taken out -- amit
 			if (m_spreadFormation)
 			{
+				UnsignedInt flags = 0x80;
 				Coord3D resultPos;
 				FindPositionOptions fpOptions;
 				fpOptions.minRadius = GetGameLogicRandomValueReal(m_minDistanceAFormation, m_minDistanceBFormation, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\ObjectCreationList.cpp", 1482);
 				fpOptions.maxRadius = m_maxDistanceFormation;
-				UnsignedInt flags = 0x80;
 				if (m_ignoreAllObjects)
-					flags = 0x84;
+					flags |= 0x4;
 				if (m_ignoreEnemyUnits)
 					flags |= 0x20;
 				if (m_ignoreAllyUnits)
@@ -412,15 +466,15 @@ _STL::vector<Object *> GenericObjectCreationNugget::reallyCreate(const Coord3D *
 				fpOptions.flags = flags;
 				if (!findPositionAround(pos, &fpOptions, &resultPos))
 					resultPos = *sourceObj->getPosition();
-				doStuffToObj(debris, m_names[pick], &resultPos, mtx, orientation, sourceObj, lifetimeFrames, nn);
+				rva001D9630(debris, m_names[pick], &resultPos, mtx, orientation, sourceObj, lifetimeFrames, nn);
 			}
 			else
 			{
 				// do stuff to contained objects too
-				doStuffToObj(debris, m_names[pick], pos, mtx, orientation, sourceObj, lifetimeFrames, nn);
+				rva001D9630(debris, m_names[pick], pos, mtx, orientation, sourceObj, lifetimeFrames, nn);
 			}
 
-			for (BehaviorModule **m = debris->m_behaviors; *m; ++m)
+			for (BehaviorModule **m = debris->getBehaviorModules(); *m; ++m)
 			{
 				CreateModuleInterface *create = (*m)->m_interface.getCreate();
 				if (create)
@@ -428,18 +482,18 @@ _STL::vector<Object *> GenericObjectCreationNugget::reallyCreate(const Coord3D *
 			}
 
 			if (m_veterancyLevel > 0)
-				debris->m_experienceTracker->gainExpForLevel(m_veterancyLevel, true, false);
+				debris->getExperienceTracker()->gainExpForLevel(m_veterancyLevel, true, false);
 
 			debris->setProducer(sourceObj);
 
 			if (m_fadeIn)
 			{
 				AudioEventRTS fadeAudioEvent(m_fadeSoundName, 0);
-				fadeAudioEvent.setObjectID(sourceObj->m_id);
+				fadeAudioEvent.setObjectID(sourceObj->getID());
 				TheAudio->addAudioEvent(&fadeAudioEvent);
 				if (debris->isKindOf(KINDOF_HORDE))
 				{
-					ContainModuleInterface *contain = debris->m_contain;
+					ContainModuleInterface *contain = debris->getContain();
 					Rva001D88C0Horde *horde;
 					if (contain && (horde = contain->getHorde()) != NULL)
 					{
@@ -460,34 +514,21 @@ _STL::vector<Object *> GenericObjectCreationNugget::reallyCreate(const Coord3D *
 			if (m_fadeOut)
 			{
 				AudioEventRTS fadeAudioEvent(m_fadeSoundName, 0);
-				fadeAudioEvent.setObjectID(sourceObj->m_id);
+				fadeAudioEvent.setObjectID(sourceObj->getID());
 				TheAudio->addAudioEvent(&fadeAudioEvent);
 				debris->getDrawable()->bfmeDelayA(m_fadeFrames);
 			}
+
 		}
-		else
+
+		if (container)
 		{
-			MatrixRows001D88C0 rows;
-			const SpawnBoneRow *src = (const SpawnBoneRow *)mtx;
-			rows[0].x = src[0].x; rows[0].y = src[0].y; rows[0].z = src[0].z;
-			rows[1].x = src[1].x; rows[1].y = src[1].y; rows[1].z = src[1].z;
-			rows[2].x = src[2].x; rows[2].y = src[2].y; rows[2].z = src[2].z;
-			rows[2].w = 0.0f; rows[1].w = 0.0f; rows[0].w = 0.0f;
-			Real scale = tmpl->m_3c0;
-			if (tmpl->isKindOf(KINDOF_TREE))
-				TheTerrainLogic->onTreeTemplate001AD080(tmpl, pos, (const Matrix3D *)&rows, scale);
-			else if (tmpl->isKindOf(KINDOF_SHRUB))
-				TheTerrainLogic->onShrubTemplate001A7A90(tmpl, pos, (const Matrix3D *)&rows, scale);
-			else
-				TheTerrainLogic->onOptimizedPropTemplate001A34C0(tmpl, pos, (const Matrix3D *)&rows, scale);
+			rva001D9630(container, Rva01336E50EmptyString, pos, mtx, orientation, sourceObj, lifetimeFrames, 0);
+			container->setProducer(sourceObj);
 		}
-	}
 
-	if (container)
-	{
-		doStuffToObj(container, Rva01336E50EmptyString, pos, mtx, orientation, sourceObj, lifetimeFrames, 0);
-		container->setProducer(sourceObj);
+		return objects;
 	}
+};
 
-	return objects;
-}
+GenericObjectCreationNugget::GenericObjectCreationNugget(EmitRva001D88C0) {}
