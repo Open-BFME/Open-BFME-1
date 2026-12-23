@@ -68,13 +68,16 @@ private:
 	int *m_bfmeEnd;
 };
 
-class Overridable
+extern "C" const void *__identifier("??_7Overridable@@6B@")[];
+
+class __declspec(novtable) OverridableView
 {
 public:
-	Overridable *m_nextOverride;
+	OverridableView *m_nextOverride;
 
-	virtual ~Overridable(void)
+	virtual ~OverridableView(void)
 	{
+		*(const void ***)this = __identifier("??_7Overridable@@6B@");
 		if (m_nextOverride)
 			delete m_nextOverride;
 		m_nextOverride = 0;
@@ -90,7 +93,7 @@ struct Rva00380C00TailStrings
 	AsciiString m_str7c;
 };
 
-class __declspec(novtable) Rva00380C00Object : public Overridable
+class __declspec(novtable) Rva00380C00Object : public OverridableView
 {
 protected:
 	virtual ~Rva00380C00Object(void);

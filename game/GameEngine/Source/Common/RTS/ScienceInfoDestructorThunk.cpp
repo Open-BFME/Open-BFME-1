@@ -17,24 +17,27 @@ private:
     void *m_capacity;
 };
 
+extern "C" const void *__identifier("??_7Overridable@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Overridable.h
-class Overridable
+class __declspec(novtable) OverridableView
 {
 public:
-    virtual ~Overridable()
+    virtual ~OverridableView()
     {
+        *(const void ***)this = __identifier("??_7Overridable@@6B@");
         if (m_nextOverride)
             delete m_nextOverride;
         m_nextOverride = 0;
     }
 
 private:
-    Overridable *m_nextOverride;
+    OverridableView *m_nextOverride;
     bool m_isOverride;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Science.h
-class ScienceInfo : public Overridable
+class ScienceInfo : public OverridableView
 {
 protected:
     virtual ~ScienceInfo();
