@@ -2,16 +2,18 @@
 
 class ShaderClass;
 
-class RefCountClass
+extern "C" const void *__identifier("??_7RefCountClass@@6B@")[];
+
+class __declspec(novtable) RefCountClassView
 {
 public:
 	virtual void Delete_This();
 protected:
-	virtual ~RefCountClass() {}
+	virtual ~RefCountClassView() { *(const void ***)this = __identifier("??_7RefCountClass@@6B@"); }
 private:
 	int NumRefs;
 };
-template <class T> class ShareBufferClass : public RefCountClass
+template <class T> class ShareBufferClass : public RefCountClassView
 {
 public:
 	virtual ~ShareBufferClass();

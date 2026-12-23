@@ -73,20 +73,22 @@ private:
 	int ActiveCount, GrowthStep;
 };
 
-class RefCountClass
+extern "C" const void *__identifier("??_7RefCountClass@@6B@")[];
+
+class __declspec(novtable) RefCountClassView
 {
 public:
-	RefCountClass() : Count(1) {}
+	RefCountClassView() : Count(1) {}
 	virtual void Delete_This() { delete this; }
 
 protected:
-	virtual ~RefCountClass() {}
+	virtual ~RefCountClassView() { *(const void ***)this = __identifier("??_7RefCountClass@@6B@"); }
 
 private:
 	int Count;
 };
 
-class MaterialInfoClass : public RefCountClass
+class MaterialInfoClass : public RefCountClassView
 {
 public:
 	MaterialInfoClass(const MaterialInfoClass &);
