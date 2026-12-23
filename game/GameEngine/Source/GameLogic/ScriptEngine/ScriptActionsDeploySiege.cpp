@@ -1,9 +1,10 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 //
-// The DEPLOY_SIEGE_ON_WAYPOINT script action, m_actionTemplates[466].
-// executeAction's jump-table arm passes its three Parameters here through ILT
-// 0x00012085. Retail's thunk table confirms the decorated name.
+// The two DEPLOY_SIEGE script actions. m_actionTemplates[466] is
+// DEPLOY_SIEGE_ON_WAYPOINT and [467] is DEPLOY_SIEGE_NEAR_TEAM; executeAction's
+// jump-table arms pass their three Parameters here through ILT 0x00012085 and
+// ILT 0x0003F576. Retail's thunk table confirms both decorated names.
 //
 // For every object near the target point that owns a SiegeDockingBehavior, walk
 // the team (one shared member iterator, since the retail loop never restarts
@@ -248,6 +249,7 @@ public:
 class Team
 {
 public:
+	Coord3D *getEstimateTeamPosition(Coord3D *out) const;
 	void *m_vptr;
 	void *m_proto;
 	void *m_id;
@@ -326,6 +328,7 @@ public:
 		const KindOfMaskType &mustBeClear);
 	virtual ~PartitionFilterAcceptByKindOf() {}
 	virtual Bool allow(Object *);
+	PartitionFilter *asFilter() { return this; }
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -385,6 +388,7 @@ class ScriptActions
 {
 protected:
 	void doDeploySiegeOnWaypoint(const Parameter &teamParm, const Parameter &waypointParm, const Parameter &radiusParm);
+	void doDeploySiegeOnTeam(const Parameter &teamParm, const Parameter &targetTeamParm, const Parameter &radiusParm);
 };
 
 // ?doDeploySiegeOnWaypoint@ScriptActions@@IAEXABVParameter@@00@Z
@@ -414,6 +418,64 @@ void ScriptActions::doDeploySiegeOnWaypoint(const Parameter &teamParm, const Par
 			KindOfMaskType(KindOfMaskType::kInit, SiegeTargetKindOf),
 			KINDOFMASK_NONE)
 			.link(&Rva0025ED50RootFilter()),
+		1);
+
+	Object *other;
+	while (result.next(other))
+	{
+		static NameKeyType siegeDockKey = TheNameKeyGenerator->nameToKey("SiegeDockingBehavior");
+		SiegeDeployModuleView *dock = (SiegeDeployModuleView *)
+			other->findModule(siegeDockKey);
+		if (!dock)
+			continue;
+
+		for (; !iter.done(); iter.advance())
+		{
+			Object *member = iter.cur();
+			if (!((Thing *)member)->getTemplate()->isKindOf(SiegeMemberKindOf))
+				continue;
+
+			SpecialPowerModuleInterface *power =
+				member->findSpecialPowerModuleInterface(SiegeDeployPower);
+			if (!power)
+				continue;
+			if (!power->isReady())
+				continue;
+			if (member->testStatus(SiegeSkipStatus))
+				continue;
+			if (!dock->slot03(member->getID()))
+				break;
+
+			power->doSpecialPowerAtObject(other, CMD_FROM_SCRIPT);
+		}
+	}
+}
+
+// ?doDeploySiegeOnTeam@ScriptActions@@IAEXABVParameter@@00@Z
+void ScriptActions::doDeploySiegeOnTeam(const Parameter &teamParm, const Parameter &targetTeamParm, const Parameter &radiusParm)
+{
+	Team *team = TheScriptEngine->getTeamNamed(teamParm.getString(), false);
+	if (!team)
+		return;
+
+	DLINK_ITERATOR<Object> iter = team->iterate_TeamMemberList();
+	if (iter.done())
+		return;
+
+	Team *targetTeam = TheScriptEngine->getTeamNamed(targetTeamParm.getString(), false);
+	if (!targetTeam)
+		return;
+
+	Coord3D pos;
+	targetTeam->getEstimateTeamPosition(&pos);
+	Real radius = radiusParm.getReal();
+
+	BfmeWideResult result = ThePartitionManager->bfmeForwardWideC(
+		(int)&pos, *(int *)&radius, 0,
+		(int)PartitionFilterAcceptByKindOf(
+			KindOfMaskType(KindOfMaskType::kInit, SiegeTargetKindOf),
+			KINDOFMASK_NONE)
+			.asFilter(),
 		1);
 
 	Object *other;
