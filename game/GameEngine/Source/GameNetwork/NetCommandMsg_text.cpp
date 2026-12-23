@@ -80,12 +80,15 @@ enum NetCommandType
 	NETCOMMANDTYPE_FILEANNOUNCE = 20
 };
 
+extern "C" const void *__identifier("??_7NetCommandMsg@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
-class NetCommandMsg
+class __declspec(novtable) NetCommandMsgView
 {
 public:
-	NetCommandMsg()
+	NetCommandMsgView()
 	{
+		*(const void ***)this = __identifier("??_7NetCommandMsg@@6B@");
 		m_executionFrame = -1;
 		m_id = 0;
 		m_playerID = 0;
@@ -94,7 +97,10 @@ public:
 		m_commandType = NETCOMMANDTYPE_UNKNOWN;
 	}
 
-	virtual ~NetCommandMsg() {}
+	virtual ~NetCommandMsgView()
+	{
+		*(const void ***)this = __identifier("??_7NetCommandMsg@@6B@");
+	}
 
 protected:
 	UnsignedInt m_timestamp;						// this+0x04
@@ -106,7 +112,7 @@ protected:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
-class NetDisconnectChatCommandMsg : public NetCommandMsg
+class NetDisconnectChatCommandMsg : public NetCommandMsgView
 {
 public:
 	UnicodeString getText();
@@ -133,7 +139,7 @@ UnicodeString NetDisconnectChatCommandMsg::getText()
 }
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
-class NetChatCommandMsg : public NetCommandMsg
+class NetChatCommandMsg : public NetCommandMsgView
 {
 public:
 	UnicodeString getText();
@@ -173,7 +179,7 @@ UnicodeString NetChatCommandMsg::getText()
 // them. The repo already uses this convention where semantics are unrecoverable
 // (copyState6C, findList90, pushQueue0). The offsets themselves are exact.
 
-class BFMENetRequestGameSpyStatsAuthKeyCommandMsg : public NetCommandMsg
+class BFMENetRequestGameSpyStatsAuthKeyCommandMsg : public NetCommandMsgView
 {
 public:
 	BFMENetRequestGameSpyStatsAuthKeyCommandMsg();
@@ -209,7 +215,7 @@ void BFMENetRequestGameSpyStatsAuthKeyCommandMsg::setText1C(AsciiString text)
 	m_text1C = text;
 }
 
-class BFMENetGameSpyStatsAuthKeyCommandMsg : public NetCommandMsg
+class BFMENetGameSpyStatsAuthKeyCommandMsg : public NetCommandMsgView
 {
 public:
 	BFMENetGameSpyStatsAuthKeyCommandMsg();
@@ -276,7 +282,7 @@ public:
 extern GameState *TheGameState;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
-class NetFileCommandMsg : public NetCommandMsg
+class NetFileCommandMsg : public NetCommandMsgView
 {
 public:
 	NetFileCommandMsg();
@@ -318,7 +324,7 @@ void NetFileCommandMsg::setRealFilename(AsciiString filename)
 }
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
-class NetFileAnnounceCommandMsg : public NetCommandMsg
+class NetFileAnnounceCommandMsg : public NetCommandMsgView
 {
 public:
 	NetFileAnnounceCommandMsg();

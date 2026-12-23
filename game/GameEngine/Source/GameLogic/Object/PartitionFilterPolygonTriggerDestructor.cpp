@@ -7,14 +7,19 @@
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
 class Object;
 
-class PartitionFilter
+extern "C" const void *__identifier("??_7PartitionFilter@@6B@")[];
+
+class __declspec(novtable) PartitionFilterView
 {
 public:
 	virtual bool allow(Object *other) = 0;
-	virtual ~PartitionFilter() {}
+	virtual ~PartitionFilterView()
+	{
+		*(const void ***)this = __identifier("??_7PartitionFilter@@6B@");
+	}
 };
 
-class PartitionFilterPolygonTrigger : public PartitionFilter
+class PartitionFilterPolygonTrigger : public PartitionFilterView
 {
 public:
 	virtual ~PartitionFilterPolygonTrigger();

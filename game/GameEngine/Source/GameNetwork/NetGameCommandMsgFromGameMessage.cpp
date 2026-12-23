@@ -38,11 +38,14 @@ private:
 	unsigned char m_argCount;
 };
 
-class NetCommandMsg
+extern "C" const void *__identifier("??_7NetCommandMsg@@6B@")[];
+
+class __declspec(novtable) NetCommandMsgView
 {
 public:
-	NetCommandMsg()
+	NetCommandMsgView()
 	{
+		*(const void ***)this = __identifier("??_7NetCommandMsg@@6B@");
 		m_executionFrame = -1;
 		m_id = 0;
 		m_playerID = 0;
@@ -50,7 +53,10 @@ public:
 		m_referenceCount = 1;
 		m_commandType = NETCOMMANDTYPE_UNKNOWN;
 	}
-	virtual ~NetCommandMsg() {}
+	virtual ~NetCommandMsgView()
+	{
+		*(const void ***)this = __identifier("??_7NetCommandMsg@@6B@");
+	}
 
 protected:
 	unsigned int m_timestamp;
@@ -63,7 +69,7 @@ protected:
 
 class GameMessageArgument;
 
-class NetGameCommandMsg : public NetCommandMsg
+class NetGameCommandMsg : public NetCommandMsgView
 {
 public:
 	NetGameCommandMsg(GameMessage *msg);
@@ -78,7 +84,7 @@ private:
 	GameMessageArgument *m_argTail;
 };
 
-NetGameCommandMsg::NetGameCommandMsg(GameMessage *msg) : NetCommandMsg()
+NetGameCommandMsg::NetGameCommandMsg(GameMessage *msg) : NetCommandMsgView()
 {
 	m_numArgs = 0;
 	m_argSize = 0;

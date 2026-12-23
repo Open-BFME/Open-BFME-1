@@ -135,11 +135,16 @@ struct GameMessageArgument
 	GameMessageArgumentDataType m_type;
 };
 
+extern "C" const void *__identifier("??_7NetCommandMsg@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
-class NetCommandMsg
+class __declspec(novtable) NetCommandMsgView
 {
 public:
-	virtual ~NetCommandMsg() {}
+	virtual ~NetCommandMsgView()
+	{
+		*(const void ***)this = __identifier("??_7NetCommandMsg@@6B@");
+	}
 
 	UnsignedInt getPlayerID() { return m_playerID; }
 
@@ -152,7 +157,7 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
-class NetGameCommandMsg : public NetCommandMsg
+class NetGameCommandMsg : public NetCommandMsgView
 {
 public:
 	GameMessage *constructGameMessage();

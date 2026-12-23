@@ -12,10 +12,15 @@ public:
     GameMessageArgument *m_next;
 };
 
-class NetCommandMsg
+extern "C" const void *__identifier("??_7NetCommandMsg@@6B@")[];
+
+class __declspec(novtable) NetCommandMsgView
 {
 public:
-    virtual ~NetCommandMsg() {}
+    virtual ~NetCommandMsgView()
+    {
+        *(const void ***)this = __identifier("??_7NetCommandMsg@@6B@");
+    }
 
     UnsignedInt m_timestamp;
     UnsignedInt m_executionFrame;
@@ -25,7 +30,7 @@ public:
     Int m_referenceCount;
 };
 
-class NetGameCommandMsg : public NetCommandMsg
+class NetGameCommandMsg : public NetCommandMsgView
 {
 public:
     virtual ~NetGameCommandMsg();

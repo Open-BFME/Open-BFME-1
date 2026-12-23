@@ -14,16 +14,15 @@ enum NetCommandType
 	NETCOMMANDTYPE_GAMECOMMAND = 4
 };
 
+extern "C" const void *__identifier("??_7NetCommandMsg@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
-class NetCommandMsg
+class __declspec(novtable) NetCommandMsgView
 {
 public:
-	// Defined in-class, so it is implicitly inline: retail inlines this base ctor
-	// into the derived ctor below, but the out-of-line copy is already matched at
-	// 0x006735D0 in NetCommandMsg_ctors.cpp. An in-class body gives the inlining
-	// without emitting a second external definition of the same mangled name.
-	NetCommandMsg()
+	NetCommandMsgView()
 	{
+		*(const void ***)this = __identifier("??_7NetCommandMsg@@6B@");
 		m_executionFrame = -1;
 		m_id = 0;
 		m_playerID = 0;
@@ -31,7 +30,10 @@ public:
 		m_referenceCount = 1;
 		m_commandType = NETCOMMANDTYPE_UNKNOWN;
 	}
-	virtual ~NetCommandMsg() {}
+	virtual ~NetCommandMsgView()
+	{
+		*(const void ***)this = __identifier("??_7NetCommandMsg@@6B@");
+	}
 
 	void attach();
 
@@ -54,7 +56,7 @@ protected:
 // above is enough for the base-ctor call below to resolve at link time.
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
-class NetGameCommandMsg : public NetCommandMsg
+class NetGameCommandMsg : public NetCommandMsgView
 {
 public:
 	NetGameCommandMsg();
@@ -64,7 +66,7 @@ public:
 };
 
 // ??0NetGameCommandMsg@@QAE@XZ
-NetGameCommandMsg::NetGameCommandMsg() : NetCommandMsg()
+NetGameCommandMsg::NetGameCommandMsg() : NetCommandMsgView()
 {
 	m_gameMessageFields[1] = 0;
 	m_gameMessageFields[0] = 0;
