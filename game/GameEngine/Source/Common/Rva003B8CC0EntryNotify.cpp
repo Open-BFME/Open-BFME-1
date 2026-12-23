@@ -1,5 +1,3 @@
-// ?run@Rva003B8CC0Owner@@QAEXXZ
-// partial score=0.8913 date=2026-11-02
 // cl: /DNDEBUG /DWIN32 /MD /D_STLP_USE_STATIC_LIB
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
@@ -79,7 +77,10 @@ void Rva003B8CC0Owner::run()
     for (unsigned int i = 0; i < m_entries.size(); ++i) {
         for (_STL::set<int>::iterator it = m_entries[i].m_keys.begin(); it != m_entries[i].m_keys.end(); ++it) {
             Rva003B8CC0Result *result = m_entries[i].m_item->slot29(*it);
-            Rva007397E0(result, *(float *)&output.v0, *(float *)&output.v4, *(float *)&output.v8);
+            int z = output.v8;
+            int y = output.v4;
+            int x = output.v0;
+            Rva007397E0(result, *(float *)&x, *(float *)&y, *(float *)&z);
             if (--result->m_refCount == 0)
                 result->release();
         }
