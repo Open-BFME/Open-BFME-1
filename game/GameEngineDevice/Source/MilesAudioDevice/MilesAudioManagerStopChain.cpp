@@ -44,6 +44,8 @@ extern void j_00002f13();
 
 extern "C" __declspec(dllimport) void __stdcall AIL_set_stream_loop_count(void *stream, int count);
 extern "C" __declspec(dllimport) void __stdcall AIL_start_stream(void *stream);
+extern "C" __declspec(dllimport) void __stdcall AIL_lock_mutex(void);
+extern "C" __declspec(dllimport) void __stdcall AIL_unlock_mutex(void);
 
 // Loop count for a stream (Rva006990E0Weight.cpp): the request pointer is in EDX.
 struct Rva006990E0Request;
@@ -478,12 +480,31 @@ __forceinline Function rva006A59F0Thunk()
     return fn.member;
 }
 
+class MilesMutexLock
+{
+public:
+	MilesMutexLock(void)
+	{
+		AIL_lock_mutex();
+		m_locked = true;
+	}
+	~MilesMutexLock(void)
+	{
+		if (m_locked)
+			AIL_unlock_mutex();
+	}
+
+private:
+	bool m_locked;
+};
+
 class MilesAudioManager
 {
 public:
 	void rva006ABDA0(PlayingAudioRef *playing);
 	bool rva006ABFD0(PlayingAudioRef *playing);
 	void rva006ADD50(PlayingAudioRef *playing);
+	void rva006ADEE0(void);
 	void rva006AE250(PlayingAudioRef *playing);
 	void rva006AFD00(unsigned int handle);
 	bool rva006B2230(AudioEventRTS *event);
@@ -573,6 +594,7 @@ private:
 	PlayingAudioRef m_ad0[3];					// +0xad0
 	char m_padadc[0xb00 - 0xadc];
 	Rva00694710AudioWorker *m_worker;	// +0xb00
+	_STL::list<PlayingAudioRef> m_listb04;		// +0xb04
 };
 
 
@@ -675,6 +697,24 @@ void MilesAudioManager::rva006ADD50(PlayingAudioRef *playing)
 	if (!event->flag45 && !event->m_6c.isEmpty())
 		audio->m_3d = true;
 	(*playing)->m_status = 1;
+}
+
+// 0x006ADEE0: handles every playing audio the Miles callbacks queued at +0xb04.
+// The queue is locked only while an entry is taken out.
+void MilesAudioManager::rva006ADEE0(void)
+{
+	for (;;)
+	{
+		PlayingAudioRef playing;
+		{
+			MilesMutexLock lock;
+			if (m_listb04.empty())
+				return;
+			playing = m_listb04.front();
+			m_listb04.pop_front();
+		}
+		rva006ADD50(&playing);
+	}
 }
 
 // 0x006AE250
