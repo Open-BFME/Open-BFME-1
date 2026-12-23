@@ -181,6 +181,7 @@ private:
 class NetAckBothCommandMsg : public NetCommandMsg
 {
 public:
+	NetAckBothCommandMsg(NetCommandMsg *msg);
 	UnsignedShort getCommandID();
 	unsigned char getOriginalPlayerID();
 	unsigned int getOriginalExecutionFrame() { return m_originalExecutionFrame; }
@@ -190,6 +191,17 @@ private:
 	unsigned int m_originalExecutionFrame;
 };
 
+class NetAckStage1CommandMsg : public NetCommandMsg
+{
+public:
+	NetAckStage1CommandMsg(NetCommandMsg *msg);
+private:
+	UnsignedShort m_commandID;
+	unsigned char m_originalPlayerID;
+	unsigned int m_originalExecutionFrame;
+};
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
 class NetAckStage2CommandMsg : public NetCommandMsg
 {
 public:
@@ -466,6 +478,12 @@ public:
 	void setFrameCommandCount(unsigned int frame, unsigned int count);
 };
 
+struct ConnectionAddress
+{
+	unsigned int ip;
+	unsigned short port;
+};
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/Connection.h
 class Connection
 {
@@ -478,8 +496,11 @@ class Connection
 	// ConnectionManager::update compares +0 with the logic frame as the
 	// connection's quit frame (the BFME 2 donor names it m_quitFrame).
 	unsigned int getQuitFrame() { return (unsigned int)m_openState; }
+	int getOpenState() { return m_openState; }
+	ConnectionAddress getAddress() { return m_address; }
 	int m_openState;
-	char m_unknown04[0x10];
+	char m_unknown04[8];
+	ConnectionAddress m_address;
 	UnicodeString m_playerName;
 	char m_unknown18[8];
 	float m_averageLatency;
@@ -816,7 +837,6 @@ public:
 	void processWrappedCommand(NetCommandRef *ref);
 	void sendFileChunk(AsciiString path, unsigned char playerMask, unsigned short commandID);
 	void buildPlayerStatusText(void *out);
-	void queueLocalCommand(void *msg); // legacy assembly identity; actual ABI is ackCommand below
 	void ackCommand(NetCommandRef *ref, NetPacketAddress *source);
 	void sendGameCommand(void *msg);
 	Bool isDuplicateCommand(NetCommandMsg *msg);
@@ -1767,244 +1787,68 @@ int ConnectionManager::getFileTransferProgress(int playerID, AsciiString path)
 
 // Emits ACKBOTH or ACKSTAGE1 for a received command reference, selecting the
 // original player, source address, or packet router as the return route. The
-// runRelayPass caller and ret 8 prove the two-argument ABI. A clean C++ attempt
-// is banked at targets/game/reverse/attempts/0x00662e80.cpp; this original body remains.
-__declspec(naked) void BFMEConnectionManager::queueLocalCommand(void *msg)
+// runRelayPass caller and ret 8 prove the two-argument ABI. A command that
+// arrived straight from a known connection is acknowledged on that connection.
+static inline bool sameAddress(ConnectionAddress a, const NetPacketAddress *b)
 {
-	__asm {
-		mov eax, dword ptr fs:[0h]
-		push 0FFFFFFFFh
-		push 1043FA6h
-		push eax
-		mov dword ptr fs:[0h], esp
-		push ebx
-		push ebp
-		push esi
-		mov esi, ecx
-		mov eax, dword ptr [esi+4h]
-		push edi
-		mov edi, dword ptr [esp+20h]
-		mov ebx, dword ptr [edi]
-		xor cl, cl
-		or ebp, 0FFFFFFFFh
-		test eax, eax
-		je L00_662EB3
-		cmp dword ptr [eax], ebp
-		jne L00_662EB3
-		mov cl, 1h
-L00_662EB3:
-		mov eax, dword ptr [esi+8h]
-		test eax, eax
-		je L01_662EC1
-		cmp dword ptr [eax], ebp
-		jne L01_662EC1
-		or cl, 2h
-L01_662EC1:
-		mov eax, dword ptr [esi+0Ch]
-		test eax, eax
-		je L02_662ECF
-		cmp dword ptr [eax], ebp
-		jne L02_662ECF
-		or cl, 4h
-L02_662ECF:
-		mov eax, dword ptr [esi+10h]
-		test eax, eax
-		je L03_662EDD
-		cmp dword ptr [eax], ebp
-		jne L03_662EDD
-		or cl, 8h
-L03_662EDD:
-		mov eax, dword ptr [esi+14h]
-		test eax, eax
-		je L04_662EEB
-		cmp dword ptr [eax], ebp
-		jne L04_662EEB
-		or cl, 10h
-L04_662EEB:
-		mov eax, dword ptr [esi+18h]
-		test eax, eax
-		je L05_662EF9
-		cmp dword ptr [eax], ebp
-		jne L05_662EF9
-		or cl, 20h
-L05_662EF9:
-		mov eax, dword ptr [esi+1Ch]
-		test eax, eax
-		je L06_662F07
-		cmp dword ptr [eax], ebp
-		jne L06_662F07
-		or cl, 40h
-L06_662F07:
-		mov eax, dword ptr [esi+20h]
-		test eax, eax
-		je L07_662F15
-		cmp dword ptr [eax], ebp
-		jne L07_662F15
-		or cl, 80h
-L07_662F15:
-		and cl, byte ptr [edi+0Ch]
-		push 24h
-		jne L08_662F40
-		__emit 0E8h
-		__emit 00Fh
-		__emit 0F0h
-		__emit 021h
-		__emit 000h   // call 0x881F30
-		add esp, 4h
-		mov dword ptr [esp+20h], eax
-		test eax, eax
-		mov dword ptr [esp+18h], 0h
-		je L09_662F64
-		mov edx, dword ptr [edi]
-		push edx
-		mov ecx, eax
-		__emit 0E8h
-		__emit 0CAh
-		__emit 054h
-		__emit 09Bh
-		__emit 0FFh   // call 0x18408
-		jmp L10_662F66
-L08_662F40:
-		__emit 0E8h
-		__emit 0EBh
-		__emit 0EFh
-		__emit 021h
-		__emit 000h   // call 0x881F30
-		add esp, 4h
-		mov dword ptr [esp+20h], eax
-		test eax, eax
-		mov dword ptr [esp+18h], 1h
-		je L09_662F64
-		mov ecx, dword ptr [edi]
-		push ecx
-		mov ecx, eax
-		__emit 0E8h
-		__emit 0B1h
-		__emit 0E2h
-		__emit 09Dh
-		__emit 0FFh   // call 0x41213
-		jmp L10_662F66
-L09_662F64:
-		xor eax, eax
-L10_662F66:
-		mov dword ptr [esp+18h], ebp
-		mov ebp, eax
-		mov eax, dword ptr [esi+12028h]
-		push ebx
-		mov dword ptr [ebp+0Ch], eax
-		__emit 0E8h
-		__emit 0D9h
-		__emit 0C1h
-		__emit 09Bh
-		__emit 0FFh   // call 0x1F154
-		add esp, 4h
-		test al, al
-		je L11_662FA8
-		mov eax, dword ptr [ebx+0Ch]
-		cmp eax, 8h
-		jae L12_663048
-		mov ecx, dword ptr [esi+eax*4+4h]
-		test ecx, ecx
-		je L12_663048
-		xor edx, edx
-		mov dl, 1h
-		mov ecx, eax
-		shl dl, cl
-		push edx
-		jmp L13_66303E
-L11_662FA8:
-		mov edi, dword ptr [esp+24h]
-		xor dl, dl
-		mov edi, edi
-L16_662FB0:
-		movzx eax, dl
-		mov eax, dword ptr [esi+eax*4+4h]
-		test eax, eax
-		je L14_662FCF
-		test edi, edi
-		je L14_662FCF
-		mov ecx, dword ptr [eax+0Ch]
-		cmp ecx, dword ptr [edi]
-		mov eax, dword ptr [eax+10h]
-		jne L14_662FCF
-		cmp ax, word ptr [edi+4h]
-		je L15_662FF4
-L14_662FCF:
-		inc dl
-		cmp dl, 8h
-		jb L16_662FB0
-		mov ecx, dword ptr [esi+1202Ch]
-		cmp ecx, 8h
-		jae L12_663048
-		mov eax, dword ptr [esi+ecx*4+4h]
-		test eax, eax
-		je L17_66301D
-		xor edx, edx
-		mov dl, 1h
-		shl dl, cl
-		mov ecx, eax
-		push edx
-		jmp L18_663042
-L15_662FF4:
-		movzx ecx, dl
-		xor edx, edx
-		mov dl, 1h
-		shl dl, cl
-		mov ecx, dword ptr [esi+ecx*4+4h]
-		push edx
-		push ebp
-		__emit 0E8h
-		__emit 034h
-		__emit 03Dh
-		__emit 09Ch
-		__emit 0FFh   // call 0x26D3C
-		mov ecx, dword ptr [esp+10h]
-		mov dword ptr fs:[0h], ecx
-		pop edi
-		pop esi
-		pop ebp
-		pop ebx
-		add esp, 0Ch
-		ret 8h
-L17_66301D:
-		cmp dword ptr [esi+12028h], ecx
-		jne L12_663048
-		mov eax, dword ptr [ebx+0Ch]
-		cmp eax, 8h
-		jae L12_663048
-		mov ecx, dword ptr [esi+eax*4+4h]
-		test ecx, ecx
-		je L12_663048
-		mov ecx, eax
-		xor eax, eax
-		mov al, 1h
-		shl al, cl
-		push eax
-L13_66303E:
-		mov ecx, dword ptr [esi+ecx*4+4h]
-L18_663042:
-		push ebp
-		__emit 0E8h
-		__emit 0F4h
-		__emit 03Ch
-		__emit 09Ch
-		__emit 0FFh   // call 0x26D3C
-L12_663048:
-		mov ecx, ebp
-		__emit 0E8h
-		__emit 055h
-		__emit 0D0h
-		__emit 09Bh
-		__emit 0FFh   // call 0x200A4
-		mov ecx, dword ptr [esp+10h]
-		pop edi
-		pop esi
-		pop ebp
-		mov dword ptr fs:[0h], ecx
-		pop ebx
-		add esp, 0Ch
-		ret 8h
+	return a.ip == b->ip && a.port == b->port;
+}
+
+void BFMEConnectionManager::ackCommand(NetCommandRef *ref, NetPacketAddress *source)
+{
+	NetCommandMsg *msg = ref->getCommand();
+	NetCommandMsg *ackmsg;
+	unsigned char sendRelay = 0;
+
+	for (int i = 0; i < 8; ++i)
+	{
+		if (m_connections[i] != 0 && m_connections[i]->getOpenState() == -1)
+			sendRelay = sendRelay | (1 << i);
 	}
+
+	sendRelay = sendRelay & ref->getRelay();
+	if (sendRelay == 0)
+		ackmsg = new NetAckBothCommandMsg(ref->getCommand());
+	else
+		ackmsg = new NetAckStage1CommandMsg(ref->getCommand());
+
+	ackmsg->setPlayerID(m_localSlot);
+
+	if ((unsigned char)CommandRequiresDirectSend(msg))
+	{
+		if (msg->getPlayerID() < 8 && m_connections[msg->getPlayerID()] != 0)
+			m_connections[msg->getPlayerID()]->sendNetCommandMsg(ackmsg, 1 << msg->getPlayerID());
+	}
+	else
+	{
+		for (unsigned char i = 0; i < 8; ++i)
+		{
+			if (m_connections[i] != 0 && source != 0)
+			{
+				if (sameAddress(m_connections[i]->getAddress(), source))
+				{
+					m_connections[i]->sendNetCommandMsg(ackmsg, 1 << i);
+					return;
+				}
+			}
+		}
+
+		if ((unsigned int)m_packetRouterSlot < 8)
+		{
+			Connection *router = m_connections[m_packetRouterSlot];
+			if (router != 0)
+			{
+				router->sendNetCommandMsg(ackmsg, 1 << m_packetRouterSlot);
+			}
+			else if (m_localSlot == m_packetRouterSlot)
+			{
+				if (msg->getPlayerID() < 8 && m_connections[msg->getPlayerID()] != 0)
+					m_connections[msg->getPlayerID()]->sendNetCommandMsg(ackmsg, 1 << msg->getPlayerID());
+			}
+		}
+	}
+
+	ackmsg->detach();
 }
 
 
