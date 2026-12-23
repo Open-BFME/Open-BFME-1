@@ -1,8 +1,12 @@
-// ?d_003ca0e0@@YAXXZ
-// partial score=0.3547 date=2026-09-30
-// ?d_003ca0e0@@YAXXZ
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-// LivingWorldRegionManager slot 3 (vtable 0x010EE010) xfer; 682 of 685 bytes, frame 0x0C matches.
+//
+// LivingWorldRegionManager's xfer, retail 0x003CA0E0 (685 bytes), slot 3 of the
+// vtable at 0x010EE010. Saves and loads the enabled flag, the next handle, the
+// campaign name and the selected region. On loading it finds the region again,
+// hands it the player's name when one is known, and sets the game's map.
+//
+// The version 2 check reads the active byte twice in its condition: retail
+// keeps that byte in a register, and a single read folds into the compare.
 
 #include "ascii_string.h"
 
@@ -80,6 +84,8 @@ public:
 	char m_unmodelled00[0x2c];
 	UnsignedByte m_flag2c;
 	UnsignedByte m_flag2d;
+	Bool isActive() const { return m_flag2c; }
+	Bool isActivePaused() const { return m_flag2c && m_flag2d; }
 	char m_unmodelled2e[2];
 	AsciiString m_field30;
 };
@@ -109,7 +115,7 @@ public:
 	void setMap(AsciiString mapName);
 };
 
-extern GameInfo *g_012F7090;
+extern GameInfo *g_Va012F7090;
 
 class Glo012F1028Sub
 {
@@ -160,7 +166,8 @@ void LivingWorldRegionManager::rva003CA0E0(Xfer *xfer)
 	xfer->xferInt(&m_nextHandle);
 
 	if (version.m_currentVersion >= 2 && xfer->isLoading() && Glo012F1028 != 0
-		&& Glo012F1028->m_flag2c && !Glo012F1028->m_flag2d)
+		&& (Glo012F1028->isActive() || Glo012F1028->isActive())
+		&& !Glo012F1028->isActivePaused())
 	{
 		m_enabled = 0;
 	}
@@ -189,7 +196,8 @@ void LivingWorldRegionManager::rva003CA0E0(Xfer *xfer)
 			if (logic != 0 && logic->m_flag2c
 				&& !((Rva003968A0 *)logic)->test())
 			{
-				campaignName = logic->m_field30;
+				const AsciiString &source = logic->m_field30;
+				campaignName = source;
 				m_selectedRegion = rva003C8A50(campaignName);
 			}
 		}
@@ -199,27 +207,26 @@ void LivingWorldRegionManager::rva003CA0E0(Xfer *xfer)
 		LivingWorldRegion *region = m_selectedRegion;
 		if (region != 0)
 		{
+			Rva003C0110Owner::Rva003C0110ElementResult *found = 0;
 			if (region->m_armyEnd - region->m_armyBegin != 0
-				&& Glo012F1028 != 0 && Glo012F1028->m_flag2c
+				&& Glo012F1028 != 0 && Glo012F1028->isActive()
 				&& !((Rva003968A0 *)Glo012F1028)->test())
 			{
-				Rva003C0110Owner::Rva003C0110ElementResult *found;
-				{
-					AsciiString key(region->m_fieldB8);
-					found = ((Rva003C0110Owner *)Glo012F1028)->findByName(&key);
-				}
-				if (found != 0)
-					regionAsciiCall(m_selectedRegion, j_00002e46, found->m_name);
-				else
-					regionAsciiCall(m_selectedRegion, j_00002e46, AsciiString::TheEmptyString);
+				const AsciiString &source = region->m_fieldB8;
+				AsciiString key(source);
+				found = ((Rva003C0110Owner *)Glo012F1028)->findByName(&key);
 			}
+			if (found != 0)
+				regionAsciiCall(m_selectedRegion, j_00002e46, found->m_name);
+			else
+				regionAsciiCall(m_selectedRegion, j_00002e46, AsciiString::TheEmptyString);
 
-			if (g_012F7090 != 0)
+			if (g_Va012F7090 != 0)
 			{
 				const char *mapName = m_selectedRegion->m_mapName.str();
 				AsciiString path;
 				path.format("maps\\%s\\%s.map", mapName, mapName);
-				g_012F7090->setMap(path);
+				g_Va012F7090->setMap(path);
 			}
 		}
 	}
