@@ -37677,7 +37677,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008b0ee0@@YAXXZ,,0x008B0EE0,7162,game/gen_asm/d_0083c710.asm,matched,gen-dump;switch-carved start=int3-aligned end=switch-table+int3 refs=0
 ?d_008b2f50@@YAXXZ,,0x008B2F50,2396,game/gen_asm/d_0084de40.asm,matched,gen-dump;switch-carved start=int3-aligned end=switch-table+int3 refs=0
 ?d_008b64e0@@YAXXZ,,0x008B64E0,65,game/GameEngine/Source/Common/LeapYearPredicateThunk.cpp,matched,object-symbol=?isLeapYear@@YG_NH@Z;Open-BFME5 clean C++ Gregorian leap-year predicate
-?d_008b8e70@@YAXXZ,,0x008B8E70,267,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00cb8e70
 ?d_008bb1a0@@YAXXZ,,0x008BB1A0,96,game/GameEngine/Source/Common/Rva8BB1A0BoundsCheckThunk.cpp,matched,object-symbol=?contains@Rva8BB1A0BoundsCheckThunk@@QAE_NPAURva8BB1A0BoundsSource@@PAX@Z;Open-BFME5 clean C++ bounds check
 ?rva008BDE60@Rva008D2130List@@QAEXPAVBfmeThingBE@@PAVRva0089C860State@@1@Z,,0x008BDE60,1117,game/Libraries/Source/Apt/AptDisplayListMerge008BDE60.cpp,matched,Apt display list merge by depth; layout and callers from retail; called by 0x008D2130;model=claude-opus-5-6;host=vm
 ?d_008bf100@@YAXXZ,,0x008BF100,18655,game/gen_asm/d_008bf100.asm,matched,gen-dump;ghidra=FUN_00cbf100
@@ -173475,3 +173474,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ??0AudioMap@LargeGroupAudio@@QAE@VAsciiString@@@Z,,0x003CED50,290,game/GameEngine/Source/Common/LargeGroupAudioMapConstructor.cpp,matched,named constructor of the large group audio map; layout and vtable shared with the matched copy and destructor;model=claude-opus-5-6;host=vm
 ?rva0069AE40@Rva006B9320Owner@@AAE_NPAURva006B9320Request@@@Z,,0x0069AE40,90,game/GameEngineDevice/Source/MilesAudioDevice/Rva0069AE40RequestReady.cpp,matched,first test of the audio request dispatcher at 0x006B9320; address-derived name because the thunk order contradicts validate;model=claude-opus-5-6;host=vm
 ?rva003A50F0@Rva003A50F0Element@@QAEXXZ,,0x003A50F0,179,game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003A50F0ViewStep.cpp,matched,one step of the living world view towards its target; address-derived name kept from the draft;model=claude-opus-5-6;host=vm
+?bfmeBuildString1284@BfmeStringWriter1284@@QAEXPAVBfmeString1284@@H@Z,,0x008B8E70,267,game/GameEngine/Source/Common/BfmeStringWriter1284.cpp,matched,joins element names into one EA string; EA Apt library code without a thunk so the ILT oracle cannot test the name;model=claude-opus-5-6;host=vm

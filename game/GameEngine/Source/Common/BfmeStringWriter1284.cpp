@@ -28,6 +28,39 @@ public:
 extern EAStringC::StringDataC g_rva012D5298Empty;
 extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
 
+class BfmeStrVKI
+{
+public:
+	BfmeStrVKI(const char *text) { bfmeSetVKI(text); }
+	~BfmeStrVKI()
+	{
+		BfmeStringData1284 *data = m_data;
+		if (--data->m_refCount == 0)
+			g_rva01337A30AllocPair->free(data);
+	}
+	void bfmeSetVKI(const char *text);
+
+	BfmeStringData1284 *m_data;
+};
+
+class BfmeStrVKJ
+{
+public:
+	BfmeStrVKJ *bfmeAssignVKJ(const BfmeStrVKJ &text);
+};
+
+class Rva8CD130String
+{
+public:
+	Rva8CD130String &rva0089EA60Append(const char *text);
+};
+
+class Rva8CD130Value
+{
+public:
+	void getName(Rva8CD130String *name);
+};
+
 class BfmeString1284
 {
 public:
@@ -39,43 +72,82 @@ public:
 
 	~BfmeString1284()
 	{
-		BfmeStringData1284 *data = m_data;
+		release(m_data);
+	}
+
+	static void release(BfmeStringData1284 *data)
+	{
 		if (--data->m_refCount == 0)
 			g_rva01337A30AllocPair->free(data);
+	}
+
+	// The three string classes are existing views of the same one-pointer EA
+	// string; the casts keep the ledgered names of their methods.
+	BfmeString1284 &operator=(const BfmeStrVKI &text)
+	{
+		++text.m_data->m_refCount;
+		release(m_data);
+		m_data = text.m_data;
+		return *this;
+	}
+	void append(const BfmeString1284 &text)
+	{
+		reinterpret_cast<BfmeStrVKJ *>(this)->bfmeAssignVKJ(
+			reinterpret_cast<const BfmeStrVKJ &>(text));
+	}
+	void append(int text)
+	{
+		reinterpret_cast<Rva8CD130String *>(this)->rva0089EA60Append(
+			reinterpret_cast<const char *>(text));
 	}
 
 	BfmeStringData1284 *m_data;
 };
 
-// The two calls at 0x8B9498 (this row) and 0x8B9594
-// (game/Libraries/Source/EA/Apt/JoinArray008B94F0.cpp) reach retail 0x008B8E70,
-// whose ledger row is the matched gen dump ?d_008b8e70@@YAXXZ
-// (game/gen_asm/d_00882630.asm), as tools/callees.py 0x8b9460 139 prints for
-// the callee.  Nothing defines a member named bfmeBuildString1284, so the calls
-// name the dump through the raw pointer bridge; the bridge sits at the call
-// site rather than in a member, because a body emitted under the pinned
-// placeholder name would be judged against retail's 267-byte body at
-// 0x008B8E70 and charged as a comdat loser.  A plain __cdecl reference to the
-// dump cannot keep the bytes: the caller pushes two stack words and passes the
-// writer in ECX, which is the thiscall shape below.
-void d_008b8e70();
-
 class BfmeStringWriter1284
 {
 public:
+	void bfmeBuildString1284(BfmeString1284 *result, int value);
 	void bfmeWriteString1284(char *destination, int value);
+
+private:
+	// The low bit of a stored element is a tag.
+	static Rva8CD130Value *untag(unsigned int bits)
+	{
+		return reinterpret_cast<Rva8CD130Value *>(bits & ~1U);
+	}
+	unsigned int getElement(int index) const { return m_elements[index]; }
+
+	char m_pad0[0x20];
+	unsigned int *m_elements;
+	char m_pad24[4];
+	int m_size;
 };
+
+// 0x008B8E70: joins the names of the elements.  The separator arrives as an
+// int in the pinned signature; it is the text pointer the append takes.
+void BfmeStringWriter1284::bfmeBuildString1284(BfmeString1284 *result, int value)
+{
+	*result = BfmeStrVKI("");
+	for (int index = 0; index < m_size; ++index)
+	{
+		Rva8CD130Value *entry = untag(getElement(index));
+		if (entry)
+		{
+			BfmeString1284 element;
+			Rva8CD130Value *named = entry;
+			named->getName(reinterpret_cast<Rva8CD130String *>(&element));
+			result->append(element);
+		}
+		if (index < m_size - 1)
+			result->append(value);
+	}
+}
 
 void BfmeStringWriter1284::bfmeWriteString1284(char *destination, int value)
 {
 	BfmeString1284 result;
-	union
-	{
-		void (*raw)(void);
-		void (BfmeStringWriter1284::*typed)(BfmeString1284 *, int);
-	} buildString;
-	buildString.raw = &d_008b8e70;
-	(this->*buildString.typed)(&result, value);
+	bfmeBuildString1284(&result, value);
 	strcpy(destination, result.m_data->m_text);
 }
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
