@@ -1,6 +1,7 @@
-// ??1LivingWorldSound@@UAE@XZ
-// partial score=0.93 date=2026-09-08
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/campaignmanagerascii /Igame/Libraries/Source/WWVegas/WWLib
+
+// LivingWorldSound::~LivingWorldSound, retail 0x0061BD90, 179 bytes.  Stops the
+// sound if it is playing, then releases it and the name.
 
 #include "Common/AsciiString.h"
 
@@ -26,7 +27,8 @@ public:
 
 	void Release_Ref()
 	{
-		if (InterlockedDecrement(&m_refCount) <= 0)
+		long refs = InterlockedDecrement(&m_refCount);
+		if (refs <= 0)
 			delete this;
 	}
 
@@ -90,6 +92,20 @@ class LivingWorldSound : public Snapshot
 {
 public:
 	virtual ~LivingWorldSound();
+	// The destructor inlines this: written in the destructor's own body, `this`
+	// and the sound pointer swap registers.
+	void stop()
+	{
+		if (TheAudioClientUpdate != 0 && static_cast<unsigned int>(m_playState) >= 5)
+		{
+			if (m_sound.m_sound != 0 && m_sound.m_sound->getPlayingHandle() == 0)
+				TheAudioClientUpdate->startAudio(1, 1, 0);
+			else
+				TheAudioClientUpdate->removeAudioEvent(m_playState);
+
+			m_playState = 1;
+		}
+	}
 	virtual void LoadPostProcess();
 	virtual const char *GetSnapshotName();
 	virtual void DoXfer(Xfer &xfer);
@@ -107,13 +123,5 @@ public:
 
 LivingWorldSound::~LivingWorldSound()
 {
-	if (TheAudioClientUpdate != 0 && static_cast<unsigned int>(m_playState) >= 5)
-	{
-		if (m_sound.m_sound != 0 && m_sound.m_sound->getPlayingHandle() == 0)
-			TheAudioClientUpdate->startAudio(1, 1, 0);
-		else
-			TheAudioClientUpdate->removeAudioEvent(m_playState);
-
-		m_playState = 1;
-	}
+	stop();
 }
