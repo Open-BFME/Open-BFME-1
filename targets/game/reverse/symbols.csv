@@ -92416,6 +92416,7 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+?Add@Coord3D@@QAEAAU1@ABUCoord3DBase@@@Z,0x000EC6F0,abi-view=?Add@Coord3D@@QAEAAV1@ABUCoord3DBase@@@Z;struct-key ABI view of the matched Coord3D helper; same pointer layout and thiscall ret4; caller Path::bfmeBuildTurnArc 0x003FFB50
 ?bfmeScaledCount@Path@@QAEHMM@Z,0x00014015,ILT jmp to 0x003FE1E0: member spelling; bfmeFinishTurnArc loads the path into ECX before the call at 0x003FF103
 ?computePathRva00274E30@AIUpdateInterface@@QAE_NPAVPathfindServicesInterface@@PAUCoord3D@@@Z,0x00023209,ILT jmp to 0x00274E30: AIUpdateInterface::computePath called by computeAttackPath at 0x00276131 with the services and a copied destination
 ?findClosestEnemy@AI@@QAEPAVObject@@PBV2@MIPBVAttackPriorityInfo@@PAVPartitionFilter@@@Z,0x0003F990,ILT to 0x0014D120; called by AIUpdateInterface::getNextMoodTarget 0x00279A50 with object range qualifiers attack info and optional filter; ilt_oracle confirmed
