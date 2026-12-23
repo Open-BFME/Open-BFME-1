@@ -13117,7 +13117,6 @@ name,address,notes
 ?Combo_Update@HTreeClass@@QAEXABVMatrix3D@@PAVHAnimComboClass@@@Z,0x00954D90
 ?CommandRequiresAck@@YA_NPAVNetCommandMsg@@@Z,0x00682DB0,same body as the Int-returning ledger row; callers declare it Bool and test al, the definition widens to the whole register
 ?CommandRequiresDirectSend@@YA_NPAVNetCommandMsg@@@Z,0x0001F154,caller-typed Bool declaration through the ILT thunk for the Int body at 0x00682E80
-?Compute_Caps@DX8Caps@@AAEXW4WW3DFormat@@ABU_D3DADAPTER_IDENTIFIER8@@@Z,0x0091C230
 ?Compute_Current_Frame@Animatable3DObjClass@@IBEMPAM@Z,0x00982540,called by Simple_Evaluate_Bone
 ?Compute_Ram_Size@AABTreeClass@@QAEHXZ,0x0096A630,callee of byte-verified MeshGeometryClass::Compute_Ram_Size
 ?Compute_Ram_Size@MeshMatDescClass@@QAEHXZ,0x00929BE0,called by MeshModelClass::Compute_Ram_Size at 0x0096C9B0; identity follows MeshMatDesc fields and direct calls
@@ -92416,6 +92415,7 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+?Compute_Caps@DX8Caps@@QAEXW4WW3DFormat@@ABU_D3DADAPTER_IDENTIFIER8@@@Z,0x0091C230,public as in the Zero Hour header; replaces the private spelling nothing used
 ?checkDestinationRva003DF580@Pathfinder@@QAE_NPAVObject@@HHW4PathfindLayerEnum@@H_NPAPAHH@Z,0x00049F3F,address-qualified descriptive spelling of the 8-argument destination check at 0x003DF580; the CheckDestination trace in Pathfinder::findPath names it
 ?clientSafeQuickDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1H@Z,0x0004A327,struct Coord3D spelling of the address-qualified quick path test at 0x003EDF90; called by Pathfinder::findPath
 ?internalFindHierarchicalPathRva003EEB90@Pathfinder@@QAEPAVPath@@_NHPAVObject@@PBUCoord3D@@200@Z,0x0001FA14,ILT to the hierarchical path search at 0x003EEB90; called by Pathfinder::findPath at 0x003F2F60
