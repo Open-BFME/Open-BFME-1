@@ -22690,5 +22690,15 @@
   "after_sha256": "e7949f94b3d99272607a6600b8e701b295169fa7978fe21419c65297059a7cb0",
   "evidence": "targets/game/reverse/identity_evidence/00161dc0-buildlistinfo-gettemplatename.md",
   "reason": "False pairing during removal of the duplicate accessor. SidesList.cpp is unchanged and includes GameLogic/SidesList.h, which defines BuildListInfo::getTemplateName. The original decorated name and the +8 string copy at 0x00161DC0 both remain. Rva00194150Table was already present as the lookup table whose getIndexedRecord takes a BuildListInfo reference."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x005fb530.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionModuleRva005FB530.cpp",
+  "old_name": "getPosition",
+  "new_name": "rva005FB530",
+  "before_sha256": "e0304ccdac4cd66a1006cd523aa6947e6ce7f4ae1d1853a06732664cedef5849",
+  "after_sha256": "9fcaebfa40208b105564d683c60edb20f653387ba0106376e2d3977cd49f2659",
+  "evidence": "targets/game/reverse/identity_evidence/005fb530-lightning-emission-position-name.md",
+  "reason": "The thunk table contradicts getPosition for this owner at 0x005FB530 in every parameter spelling tried. The owner class is kept and the method name becomes address-derived."
  }
 ]
