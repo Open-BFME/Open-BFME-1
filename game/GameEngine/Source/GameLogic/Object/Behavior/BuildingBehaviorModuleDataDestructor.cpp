@@ -13,13 +13,15 @@
 
 #include "ascii_string.h"
 
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-	virtual ~Snapshot() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 };
 
-class __declspec(novtable) BuildingBehaviorModuleData : public Snapshot
+class __declspec(novtable) BuildingBehaviorModuleData : public SnapshotView
 {
 public:
 	virtual ~BuildingBehaviorModuleData();
