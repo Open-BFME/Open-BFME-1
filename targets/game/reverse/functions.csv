@@ -37064,7 +37064,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0035ee70@@YAXXZ,,0x0035EE70,164,game/gen_asm/d_0035aa50.asm,matched,gen-dump;ghidra=FUN_0075ee70
 ?d_00360790@@YAXXZ,,0x00360790,7,game/GameEngine/Source/Common/Rva360790OffsetA0GetterThunk.cpp,matched,object-symbol=?getValue@Rva360790OffsetA0GetterThunk@@QBEIXZ;Open-BFME5 clean C++ offset A0 getter
 ?d_003664a0@@YAXXZ,,0x003664A0,222,game/gen_asm/d_002e22f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_007664a0
-?d_00367010@@YAXXZ,,0x00367010,613,game/gen_asm/d_00363b80.asm,matched,gen-dump;ghidra=FUN_00767010
 ?d_0036c770@@YAXXZ,,0x0036C770,5,game/GameEngine/Source/Common/EmptyCopyAssignThunk.cpp,matched,object-symbol=?assign@EmptyCopyAssignThunk@@QAEAAU1@ABU1@@Z;Open-BFME5 clean C++ empty copy assignment helper
 ?d_0036c780@@YAXXZ,,0x0036C780,5,game/GameEngine/Source/Common/EmptyCopyAssignThunk.cpp,matched,object-symbol=?assignAlternate@EmptyCopyAssignThunk@@QAEAAU1@ABU1@@Z;Open-BFME5 clean C++ empty copy assignment helper
 ?d_0036c790@@YAXXZ,,0x0036C790,8,game/GameEngine/Source/Common/PointerOffset8Thunk.cpp,matched,object-symbol=?pointerOffset8@@YAPAXPAX@Z;Open-BFME5 clean C++ pointer offset helper
@@ -173474,3 +173473,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva006A56A0@Rva006A56A0@@QAEXHHH@Z,,0x006A56A0,237,game/GameEngineDevice/Source/MilesAudioDevice/Rva006A56A0PromoteQueued.cpp,matched,MilesAudioManager.cpp queue promotion; address-derived names; caller 0x006A57D0;model=claude-opus-5-6;host=vm
 ?rva008D1CA0@@YAXPAVRva8D0D80State@@PAURva8D0D80Context@@@Z,,0x008D1CA0,419,game/Libraries/Source/EA/Apt/Rva008D1CA0LinkHolders.cpp,matched,Apt opcode 0x69 handler; address-derived name; allocates holders with a class operator new;model=claude-opus-5-6;host=vm
 ?UpdatePings@AptOnlineCustomMatch@@AAEXXZ,,0x00538530,279,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineCustomMatchUpdatePings.cpp,matched,private name confirmed by ILT oracle slot; BFME 2 twin AptOnlineCustomMatch::UpdatePings; isHuman result held in a named Bool;model=claude-opus-5-6;host=vm
+?finish@Rva003677B0Entry@@QAEXPBVBfmePointNC@@_N@Z,,0x00367010,613,game/GameEngine/Source/GameLogic/LivingWorld/Rva003677B0EntryFinish.cpp,matched,two-pass army spawn on the entry; second pass divides remaining points when pass is nonzero; count read before cost;model=claude-opus-5-6;host=vm
