@@ -78,8 +78,9 @@ class ModuleDataTreeStandIn
 	unsigned int m_count;
 	unsigned int m_reserved;
 public:
-	ModuleDataTreeStandIn()
+	ModuleDataTreeStandIn(void **vptrSlot, void *vptr)
 	{
+		*(volatile void **)vptrSlot = vptr;
 		m_header = 0;
 		m_header = (Node *)_STL::_Node_alloc::allocate(sizeof(Node));
 		m_count = 0;
@@ -91,11 +92,16 @@ public:
 	~ModuleDataTreeStandIn();
 };
 
+extern "C" const int __identifier("??_7ModuleData@@6B@")[];
+extern "C" const int __identifier("??_7DamageModuleModuleData@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
 class ModuleData
 {
 public:
-	virtual ~ModuleData() {}
+	void *m_vptr;
+	inline ModuleData() {}
+	inline ~ModuleData() { m_vptr = const_cast<int *>(__identifier("??_7ModuleData@@6B@")); }
 	unsigned int m_moduleTagNameKey;
 };
 
@@ -103,7 +109,7 @@ class DamageModuleModuleData : public ModuleData
 {
 public:
 	DamageModuleModuleData();
-	virtual ~DamageModuleModuleData();
+	~DamageModuleModuleData();
 
 private:
 	ModuleDataTreeStandIn m_tree;
@@ -132,6 +138,7 @@ private:
 
 // ??0DamageModuleModuleData@@QAE@XZ
 DamageModuleModuleData::DamageModuleModuleData()
+	: m_tree(&m_vptr, const_cast<int *>(__identifier("??_7DamageModuleModuleData@@6B@")))
 {
 	for (int i = 0; i < 2; ++i)
 		m_owned[i] = 0;
