@@ -871,10 +871,10 @@ static inline int Bfme_Char_Spacing( FontCharsClass *font, WCHAR ch )
 	return 0;
 }
 
-// The Thai sentence builder BFME hands the whole string to (0x00941C60, still
-// the generated dump ?d_00941c60): a thiscall on the sentence returning a
+// The Thai sentence builder BFME hands the whole string to (0x00941C60, see
+// Render2DSentenceBuildThai.cpp): a thiscall on the sentence returning a
 // Vector2, called through its ledger name.
-extern "C" void __identifier("?d_00941c60@@YAXXZ")();
+extern "C" void __identifier("?Rva00941C60_Method@Render2DSentenceClass@@AAE?AVVector2@@PBGPAH1_N@Z")();
 class Rva00941C60Sentence {};
 typedef Vector2 (Rva00941C60Sentence::*Rva00941C60Build)( const WCHAR *text, int *hkX, int *hkY, bool justCalcExtents );
 
@@ -923,7 +923,7 @@ Vector2	Render2DSentenceClass::Build_Sentence_Not_Centered (const WCHAR *text, i
 	//
 	for (const WCHAR *scan = text; *scan != 0; scan++) {
 		if (Bfme_Is_Thai_Char (*scan)) {
-			union { void (*raw)(); Rva00941C60Build member; } build = { __identifier("?d_00941c60@@YAXXZ") };
+			union { void (*raw)(); Rva00941C60Build member; } build = { __identifier("?Rva00941C60_Method@Render2DSentenceClass@@AAE?AVVector2@@PBGPAH1_N@Z") };
 			extent = (((Rva00941C60Sentence *)this)->*build.member) (text, hkX, hkY, justCalcExtents);
 			goto done;
 		}
