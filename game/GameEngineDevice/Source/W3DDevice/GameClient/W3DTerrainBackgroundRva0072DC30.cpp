@@ -34,12 +34,9 @@ public:
 
 
 
-struct Rva0072E150Region
+struct IRegion2D
 {
-	int lo_x;
-	int lo_y;
-	int hi_x;
-	int hi_y;
+	struct { int x, y; } lo, hi;
 };
 
 class WorldHeightMap
@@ -79,7 +76,7 @@ protected:
 	void setFlipRecursive(int, int, int);
 
 public:
-	void rva0072D210(const Rva0072E150Region &, WorldHeightMap *, Bool, Bool);
+	void doPartialUpdate(const IRegion2D &, WorldHeightMap *, Bool, Bool);
 	void rva0072DC30(RenderInfoClass &, Bool, Bool);
 };
 
@@ -95,14 +92,14 @@ void W3DTerrainBackground::rva0072DC30(RenderInfoClass &, Bool disable_textures,
 	{
 		const int width = m_width;
 		m_dirty_52 = 0;
-		Rva0072E150Region region = {
+		IRegion2D region = {
 			0,
 			0,
 			m_xOrigin + width,
 			m_yOrigin + width
 		};
 		setFlipRecursive(0, 0, width);
-		rva0072D210(region, 0, false, m_option_51);
+		doPartialUpdate(region, 0, false, m_option_51);
 	}
 
 	if (m_curNumTerrainIndices == 0)

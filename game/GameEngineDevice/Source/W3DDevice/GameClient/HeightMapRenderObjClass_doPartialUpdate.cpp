@@ -17,7 +17,7 @@ extern "C" __declspec(dllimport) double __cdecl ceil(double value);
 // Former COFF reference ?g_rva006D1D80Scale@@3MB: retail 0x0109DF58 is
 // __real@3d800000 (0.0625f), checked through the literal operands below.
 
-extern "C" void __cdecl __identifier("?d_0072d210@@YAXXZ")();
+extern "C" void __cdecl __identifier("?doPartialUpdate@W3DTerrainBackground@@QAEXABUIRegion2D@@PAVWorldHeightMap@@_N2@Z")();
 class WorldHeightMap
 {
 public:
@@ -33,7 +33,7 @@ class W3DTerrainBackground
 {
 public:
 	void setFlip(WorldHeightMap *map);
-	// retail body is still the gen-dump row ?d_0072d210@@YAXXZ (no C++ row yet); call it by that defined name
+	// call the W3DTerrainBackground::doPartialUpdate row by its defined name
 
 	char m_body[0xC4];
 };
@@ -43,7 +43,7 @@ public:
 // 1920-byte body). The static forwarder inlines to a direct call instead.
 static __forceinline void Rva0072D210Forward(W3DTerrainBackground *tile, const Rva0072E150Region &a0, WorldHeightMap *a1, Bool a2, Bool a3) {
 	 union { void (__cdecl *symbol)(); void (W3DTerrainBackground::*member)(const Rva0072E150Region &,WorldHeightMap *,Bool,Bool); } c;
-	 c.symbol = &__identifier("?d_0072d210@@YAXXZ");
+	 c.symbol = &__identifier("?doPartialUpdate@W3DTerrainBackground@@QAEXABUIRegion2D@@PAVWorldHeightMap@@_N2@Z");
 	 (tile->*c.member)(a0,a1,a2,a3);
 }
 
