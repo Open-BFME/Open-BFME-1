@@ -1,7 +1,14 @@
-// ?method@Rva00228050OpenContain@@QAE_NPAVObject@@@Z
-// partial score=0.9299 date=2026-11-01
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
+//
+// OpenContain primary vtable slot +0x48 at retail RVA 0x00228050: sends every
+// contained object of kind 33 whose controlling player differs from the given
+// object's out of the container, after giving its StealthUpdate a one-frame
+// grant. The method name is not recovered.
+
+#include <bitset>
+#include <list>
+
 typedef bool Bool;
 typedef unsigned int UnsignedInt;
 
@@ -30,15 +37,35 @@ public:
 class ThingTemplate : public Overridable
 {
 public:
+	// The real bitset test matters: a plain mask test makes VC7.1 share the
+	// constant 1 of the static-local guard below.
+	Bool isKindOf(int kind) const { return m_kindOf.test(kind); }
+
 	unsigned char m_unreconstructed_008[0xC8 - 8];
-	unsigned char m_kindOfAtC8[4];
-	unsigned char m_kindOfAtCC;
+	mutable _STL::bitset<192> m_kindOf;			// +0xC8
+};
+
+// An override-following template reference.
+class ThingTemplateRef
+{
+public:
+	operator const ThingTemplate *() const
+	{
+		if (!m_thingTemplate)
+			return 0;
+		if (!m_thingTemplate->m_nextOverride)
+			return m_thingTemplate;
+		return (const ThingTemplate *)m_thingTemplate->m_nextOverride->getFinalOverride();
+	}
+
+private:
+	const ThingTemplate *m_thingTemplate;
 };
 
 class StealthUpdate
 {
 public:
-	void markAsDetected(UnsignedInt numFrames, Bool flag);
+	void receiveGrant(Bool active, UnsignedInt frames);
 };
 
 class Module;
@@ -61,29 +88,21 @@ class Object
 {
 public:
 	void *m_vtable;
-	ThingTemplate *m_template;
+	ThingTemplateRef m_template;
 	unsigned char m_unreconstructed_008[0x204 - 8];
 	AIUpdateInterface *m_ai;					// +0x204
 
 	Player *getControllingPlayer() const;
-	AIUpdateInterface *getAI() { return m_ai; }
+	AIUpdateInterface *getAI() const { return m_ai; }
+	const ThingTemplate *getTemplate() const { return m_template; }
+	Bool isKindOf(int kind) const { return getTemplate()->isKindOf(kind); }
 
 protected:
 	Module *findModule(NameKeyType key) const;
 	friend class Rva00228050OpenContain;
 };
 
-struct ContainedItemNode
-{
-	ContainedItemNode *m_next;
-	ContainedItemNode *m_prev;
-	Object *m_item;
-};
-
-struct ContainedItemsList
-{
-	ContainedItemNode *m_node;
-};
+typedef _STL::list<Object *> ContainedItemsList;
 
 class ContainInterface00228050
 {
@@ -112,36 +131,28 @@ private:
 	ContainedItemsList m_containList;			// +0x38
 };
 
+// ?method@Rva00228050OpenContain@@QAE_NPAVObject@@@Z
 Bool Rva00228050OpenContain::method(Object *other)
 {
-	ContainedItemNode *volatile next;
-	for (ContainedItemNode *cur = m_containList.m_node->m_next; cur != m_containList.m_node; cur = next)
+	for (ContainedItemsList::iterator it = m_containList.begin(); it != m_containList.end(); )
 	{
-		Object *rider = cur->m_item;
-		next = cur->m_next;
-		Player *riderPlayer = rider->getControllingPlayer();
-		if (riderPlayer == other->getControllingPlayer())
-			continue;
-		ThingTemplate *thing = rider->m_template;
-		if (thing != 0 && thing->m_nextOverride != 0)
-			thing = (ThingTemplate *)thing->m_nextOverride->getFinalOverride();
-		if ((thing->m_kindOfAtCC & 2) == 0)
-			continue;
-
-		if (rider->getAI())
+		Object *rider = *it;
+		++it;
+		if (rider->getControllingPlayer() != other->getControllingPlayer() && rider->isKindOf(33))
 		{
-			static const NameKeyType key_StealthUpdate = NAMEKEY("StealthUpdate");
-			StealthUpdate *stealth = (StealthUpdate *)rider->findModule(key_StealthUpdate);
-			if (stealth != 0)
-				stealth->markAsDetected(0, true);
-			rider->getAI()->getCommandInterface()->aiExit(getObject(), CMD_FROM_AI);
-		}
-		else
-		{
-			m_containInterface.removeFromContain(rider, true);
+			if (rider->getAI())
+			{
+				static const NameKeyType key_StealthUpdate = NAMEKEY("StealthUpdate");
+				StealthUpdate *stealth = (StealthUpdate *)rider->findModule(key_StealthUpdate);
+				if (stealth)
+					stealth->receiveGrant(false, 1);
+				rider->getAI()->getCommandInterface()->aiExit(getObject(), CMD_FROM_AI);
+			}
+			else
+			{
+				m_containInterface.removeFromContain(rider, true);
+			}
 		}
 	}
 	return true;
 }
-
-#undef NAMEKEY

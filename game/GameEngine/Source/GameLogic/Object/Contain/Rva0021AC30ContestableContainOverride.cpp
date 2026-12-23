@@ -16,7 +16,6 @@
 #include <list>
 #include "../../../../Include/Common/ScalarTypes.h"
 
-extern "C" void __cdecl __identifier("?d_00228050@@YAXXZ")();
 class Player;
 
 #include "../../../../Include/Common/Enums/Relationship.h"
@@ -48,17 +47,13 @@ public:
 #undef S
 };
 
-// OpenContain's primary-vtable slot +0x48 body (retail 0x00228050, still a
-// dump), reached through ILT 0x00005943; address-derived until it is named.
+// OpenContain's primary-vtable slot +0x48 body (retail 0x00228050,
+// Rva00228050OpenContain.cpp), reached through ILT 0x00005943; address-derived
+// until it is named.
 class Rva00228050OpenContain
 {
 public:
-	Bool method(Object * a0) {
-	 // retail body is still the gen-dump row ?d_00228050@@YAXXZ (no C++ row yet); call it by that defined name
-	 union { void (__cdecl *symbol)(); Bool (Rva00228050OpenContain::*member)(Object *); } c;
-	 c.symbol = &__identifier("?d_00228050@@YAXXZ");
-	 return (this->*c.member)(a0);
-	}
+	Bool method(Object *other);
 };
 
 class Rva0021AC30ContestableContain : public Rva00228050OpenContain
