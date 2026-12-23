@@ -132,12 +132,12 @@ inline const Image *GadgetButtonGetLeftEnabledImage(GameWindow *window)
 	return window->winGetEnabledImage(0);
 }
 
-inline const Image *GadgetButtonGetMiddleEnabledImage(GameWindow *window)
+static inline const Image *GadgetButtonGetMiddleEnabledImageLocal(GameWindow *window)
 {
 	return window->winGetEnabledImage(5);
 }
 
-inline const Image *GadgetButtonGetRightEnabledImage(GameWindow *window)
+static inline const Image *GadgetButtonGetRightEnabledImageLocal(GameWindow *window)
 {
 	return window->winGetEnabledImage(6);
 }
@@ -166,8 +166,8 @@ namespace Rva0059ABC0
 		yOffset = instData->m_imageOffset.y;
 
 		leftImage = GadgetButtonGetLeftEnabledImage(window);
-		rightImage = GadgetButtonGetRightEnabledImage(window);
-		centerImage = GadgetButtonGetMiddleEnabledImage(window);
+		rightImage = GadgetButtonGetRightEnabledImageLocal(window);
+		centerImage = GadgetButtonGetMiddleEnabledImageLocal(window);
 
 		if (leftImage == NULL || rightImage == NULL || centerImage == NULL)
 			return;
