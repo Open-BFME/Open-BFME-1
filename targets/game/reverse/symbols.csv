@@ -92574,8 +92574,12 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ??1?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ,0x00007EDC,retail call from the object creation nugget 0x001D88C0; ILT to the storage release 0x000D0210
 ?erase@?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAEPAPAVObject@@PAPAV3@0@Z,0x000404AD,retail call from the object creation nugget 0x001D88C0; ILT to the range erase 0x0018B670
 ?rva002A5FB0@SpecialAbilityUpdate@@QAE_NPAUCoord3D@@M@Z,0x00046E34,retail call from SpecialAbilityUpdate::approachTarget 0x002A9000; ILT to 0x002A5FB0; original name unknown
+??4Rva006A1790EventRef@@QAEAAV0@PAVRva006A1790Event@@@Z,0x0003355F,call target of the exact 0x006AEF20
 ?copyStringAt240@Rva00235D20Host@@QAE?AVAsciiString@@XZ,0x0001D0CF,ILT thunk to the +0x240 string copy 0x00235D20; called by 0x0023CEC0
+?findHandle@RequestTable006A6B40@@QAE?AU?$_Ht_iterator@PAUAudioRequest006A6B40@@U?$_Const_traits@PAUAudioRequest006A6B40@@@_STL@@PAU1@URequestHash006A6B40@@U?$_Identity@PAUAudioRequest006A6B40@@@3@U?$equal_to@PAUAudioRequest006A6B40@@@3@V?$allocator@PAUAudioRequest006A6B40@@@3@@_STL@@I@Z,0x0001EE7A,call target of the exact 0x006AEF20
 ?rva00064140@Rva00064140Iterator@@QAEAAU1@XZ,0x0001F25D,real tree iterator step; retail 0x00064BF0 calls it out of line
 ?rva00064160@Rva00064140Iterator@@QAEAAU1@XZ,0x0001A465,real tree iterator step; retail 0x00064BF0 calls it out of line
+?rva000B2B50@AudioEventRTS@@QAEXPAVXfer@@@Z,0x0003925C,call target of the exact 0x006AEF20
 ?rva0061E9C0@GameInfo@@QAEXH@Z,0x0001C78D,ILT thunk to the +0x48 setter 0x0061E9C0; called by 0x0068EF70
+?assign00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called by 0x006AEF20
 ?setSeed@GameInfo@@QAEXI@Z,0x0001F4A6,ILT thunk to the +0x4C setter 0x0061E9D0; called by 0x0068EF70; tools/ilt_oracle.py confirms the name
