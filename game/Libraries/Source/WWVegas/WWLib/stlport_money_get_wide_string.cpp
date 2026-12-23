@@ -140,7 +140,7 @@ _STLP_BEGIN_NAMESPACE
 class _Locale_impl
 {
 public:
-	virtual void _bfme_slot0(void) = 0;
+	virtual void slot00(void) = 0;
 	virtual void _bfme_incr(void) = 0;
 	virtual void _bfme_decr(void) = 0;
 };
