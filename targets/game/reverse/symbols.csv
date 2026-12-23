@@ -92694,3 +92694,4 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ??0MetaMap@@QAE@XZ,0x005B6A80,built and registered as TheMetaMap;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
 __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?rva0038D100@GameLogic@@QAE_NXZ,0x00040791,ILT -> 0x0038D100; address-derived; called on TheGameLogic by GameEngine::_bfme_updateClientSubsystems and 0x004329D0;evidence=targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md
+?getNthAsciiString@Dict@@QBE?AVAsciiString@@H@Z,0x00024F23,ILT thunk to 0x00068680; string case of DataChunkOutput::writeDict;evidence=targets/game/reverse/identity_evidence/20261223-00068680-dict-getnthasciistring.md

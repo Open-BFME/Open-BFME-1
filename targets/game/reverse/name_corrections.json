@@ -24190,5 +24190,15 @@
   "after_sha256": "3b7804561ee7d34e182a7a447b29183e8975316d561765b51605ba771b982e62",
   "evidence": "targets/game/reverse/identity_evidence/003ec120-pathfinder-patch-path.md",
   "reason": "The attempt used Zero Hour's method name. Retail's thunk table contradicts that decorated name (tools/ilt_oracle.py) and the commit guard refuses it, so the symbol is address-derived. The source comment and the evidence still state that this is Zero Hour's patchPath, by vtable slot and body."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001043b0.cpp",
+  "new_path": "game/GameEngine/Source/Common/GameEngineInit.cpp",
+  "old_name": "absoluteSeek",
+  "new_name": "_bfme_createNewGameResultsInterface",
+  "before_sha256": "9d26ce06873453d7f85c895a4d59bfba6844b19be0921b6643acd061e35a8eff",
+  "after_sha256": "b613c14b330afa40f8cc83ae17a0989e8a5b5b577fa5bc8a78ce99d901158e99",
+  "evidence": "targets/game/reverse/identity_evidence/00079060-gameengine-init.md",
+  "reason": "No name changed: git pairs the cleared DataChunk draft with the unrelated new GameEngineInit.cpp at its 1% similarity floor. The matched body of 0x001043B0 is in DataChunk_writeDict.cpp."
  }
 ]
