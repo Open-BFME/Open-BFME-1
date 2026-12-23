@@ -22690,5 +22690,25 @@
   "after_sha256": "e7949f94b3d99272607a6600b8e701b295169fa7978fe21419c65297059a7cb0",
   "evidence": "targets/game/reverse/identity_evidence/00161dc0-buildlistinfo-gettemplatename.md",
   "reason": "False pairing during removal of the duplicate accessor. SidesList.cpp is unchanged and includes GameLogic/SidesList.h, which defines BuildListInfo::getTemplateName. The original decorated name and the +8 string copy at 0x00161DC0 both remain. Rva00194150Table was already present as the lookup table whose getIndexedRecord takes a BuildListInfo reference."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Map/SidesListAddSideThunk.cpp",
+  "new_path": "game/GameEngine/Source/Common/RTS/PlayerListRva000E0640.cpp",
+  "old_name": "addSide",
+  "new_name": "Rva000E0640",
+  "before_sha256": "99807f4620dc3425220387ed53f2e7210722b7aa7b01dced4f68ecfef2690311",
+  "after_sha256": "f9a97b1ad1abc801f42cc6258152c363fd23e9f74c4a5638eb698c974c6dd590",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-000e0640-playerlist-team-for-owner.md",
+  "reason": "The byte lift carried SidesList::addSide. The body returns a pointer, takes a by-value string and a MapObject, and its only caller passes ThePlayerList. Retail's thunk table contradicts Zero Hour's validateTeam with these arguments (tools/ilt_oracle.py), so the name is address-derived."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "addSide",
+  "new_name": "Rva000E0640",
+  "before_sha256": "a3e2f8e41942165fc1e2b19e31a24405d767c2b226bf28d5db6afa65eb1506b9",
+  "after_sha256": "ef903028eed50d0fd2e2678407cd5d77de3505361b7286bf10c63c3865295c69",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-000e0640-playerlist-team-for-owner.md",
+  "reason": "The byte lift carried SidesList::addSide. The body returns a pointer, takes a by-value string and a MapObject, and its only caller passes ThePlayerList. Retail's thunk table contradicts Zero Hour's validateTeam with these arguments (tools/ilt_oracle.py), so the name is address-derived."
  }
 ]
