@@ -73,7 +73,7 @@ public:
 };
 
 // Retail 0x0035E8B0 (631 bytes): reached by a tail jump through ILT
-// 0x00047C7B from XmlNameSlotList::finish (0x0035EE70) when the cursor is on
+// 0x00047C7B from XmlNameSlotList::rva0035EE70 when the cursor is on
 // a '<' that does not open a comment. Scans "<name attr='v' ...>" or
 // "</name>", returning 1 for an opening tag and 2 for a closing one.
 int Rva0035E8B0Tail::scan()
