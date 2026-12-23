@@ -8,13 +8,16 @@
 struct Rva00766AA0Buffer;
 template <> inline bool StringBase<char>::isEmpty() const { return !m_data || m_data->length == 0; }
 
-// The owner identity is not established by the available evidence.  Keep its
-// address in the type name until an independently supported identity is known.
-class Rva00766AA0Owner
+class BridgeInfo;
+class PolygonTrigger;
+class RenderObjClass;
+
+// Defined in W3DScriptedModelDrawGetRamp.cpp (retail 0x00766AA0).
+class W3DScriptedModelDraw
 {
 public:
-	bool forward00769C30(Rva00766AA0Buffer *argument1, AsciiString value,
-		void **argument2, void **argument3);
+	bool getRampRva00766AA0(BridgeInfo *info, AsciiString boneName,
+		PolygonTrigger **polygon, RenderObjClass **mesh);
 };
 
 class Rva00769B60Interface
@@ -47,7 +50,9 @@ bool Rva00769B60Interface::forwardString(
 			static_cast<char *>(relatedObject) + 0xE8));
 	}
 
-	return reinterpret_cast<Rva00766AA0Owner *>(
-		static_cast<char *>(interfaceThis) - 0x0C)->forward00769C30(
-			argument1, local, argument2, argument3);
+	return reinterpret_cast<W3DScriptedModelDraw *>(
+		static_cast<char *>(interfaceThis) - 0x0C)->getRampRva00766AA0(
+			reinterpret_cast<BridgeInfo *>(argument1), local,
+			reinterpret_cast<PolygonTrigger **>(argument2),
+			reinterpret_cast<RenderObjClass **>(argument3));
 }

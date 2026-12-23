@@ -82449,7 +82449,7 @@ name,address,notes
 ?formatReal@@YAPAVStreamWriter@@PAV1@N@Z,0x0000F376,default alpha writer floating formatter ILT
 ?format_va@AsciiString@@QAEXPBDPAD@Z,0x00888060,pinharvest x1 (body)
 ?format_va@UnicodeString@@QAEXPBGPAD@Z,0x00888060,pinharvest x1 (body)
-?forward00769C30@Rva00766AA0Owner@@QAE_NPAURva00766AA0Buffer@@VAsciiString@@PAPAX2@Z,0x00766AA0,full3386B receiver body via ILT12C92: nullable output buffer at arg1 with writes through+48; byvalue narrow string arg2 cleaned887940; two pointer outputs arg3/4; boolAL and ret16; proof00769c30-string-forwarder.md
+?getRampRva00766AA0@W3DScriptedModelDraw@@QAE_NPAVBridgeInfo@@VAsciiString@@PAPAVPolygonTrigger@@PAPAVRenderObjClass@@@Z,0x00766AA0,full3386B receiver body via ILT12C92: nullable output buffer at arg1 with writes through+48; byvalue narrow string arg2 cleaned887940; two pointer outputs arg3/4; boolAL and ret16; proof00769c30-string-forwarder.md
 ?forward4125F0@Drawable@@QAEXH_N@Z,0x00039BAD,Reviewed18B 4125F0 forwards Drawable3BC to34B 409850 signed slot1..5 and bool action passed to74B409790
 ?forward@Rva003BCA50@@QAEXABVAsciiString@@ABVRva0076F980Mid@@IIIEEE@Z,0x000094C6,body 0x003BCA50 (ILT jmp); called at 0x003AE650+0xA5 thiscall with 8 dword args; body ret 0x20 and tail-jumps via ILT 0x0001A901 to matched LivingWorldRegionManager::rva003C8C60 with the same typed ABI
 ?forward@Rva006C8890Target@@QAEXPBUCoord3D@@MPAX@Z,0x006C8890,point radius context ABI from complete callee and independent consumers; evidence=targets/game/reverse/identity_evidence/00730d30-terrain-forwarders.md
@@ -92419,3 +92419,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0?$map@UGen_p12pod@@HU?$less@UGen_p12pod@@@_STL@@V?$allocator@U?$pair@$$CBUGen_p12pod@@H@_STL@@@3@@_STL@@QAE@XZ,0x009281A0,ICF: shared 28-byte-node tree constructor body; getEdges 0x00928820 welded map
 ??1?$_Rb_tree@UGen_p12pod@@U?$pair@$$CBUGen_p12pod@@H@_STL@@U?$_Select1st@U?$pair@$$CBUGen_p12pod@@H@_STL@@@3@U?$less@UGen_p12pod@@@3@V?$allocator@U?$pair@$$CBUGen_p12pod@@H@_STL@@@3@@_STL@@QAE@XZ,0x00927AC0,ICF: shared 28-byte-node tree destructor body; getEdges 0x00928820 welded map
 ??1?$hashtable@U?$pair@$$CBU?$pair@HH@_STL@@H@_STL@@U?$pair@HH@2@URva00928590Hash@@U?$_Select1st@U?$pair@$$CBU?$pair@HH@_STL@@H@_STL@@@2@URva00928590Eq@@V?$allocator@U?$pair@$$CBU?$pair@HH@_STL@@H@_STL@@@2@@_STL@@QAE@XZ,0x00928220,ICF: shared hashtable destructor body; getEdges 0x00928820 edge table
+?getPolygonRva00763AC0@W3DScriptedModelDraw@@QAEPAVPolygonTrigger@@PAVRenderObjClass@@PAM@Z,0x0002E7B7,ILT route to the mesh perimeter body at 0x00763AC0; called by getRamp 0x00766AA0 with the mesh and a height output
