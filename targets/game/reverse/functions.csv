@@ -37789,7 +37789,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_006f2cc0@@YAXXZ,,0x006F2CC0,3881,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00af2cc0
 ?d_006f83f0@@YAXXZ,,0x006F83F0,618,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00af83f0
 ?d_006f9a30@@YAXXZ,,0x006F9A30,76,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00af9a30
-?d_006fb0b0@@YAXXZ,,0x006FB0B0,835,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00afb0b0
 ?d_006fd700@@YAXXZ,,0x006FD700,524,game/gen_asm/d_006fb8e0.asm,matched,gen-dump;ghidra=FUN_00afd700
 ?d_006ff160@@YAXXZ,,0x006FF160,3023,game/gen_asm/d_006fb8e0.asm,matched,gen-dump;ghidra=FUN_00aff160
 ?d_00702920@@YAXXZ,,0x00702920,1057,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00b02920
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?updateInternal@AIAttackMeleeSquishState@@AAE?AW4StateReturnType@@XZ,,0x00177720,622,game/GameEngine/Source/GameLogic/AI/AIAttackMeleeSquishState_updateInternal.cpp,matched,Written from the BFME 2 body at 0x0034D98B; name confirmed by the ILT oracle;model=claude-opus-5-6;host=vm
 ?rva006DA2D0@W3DBridgeBuffer@@QAEXPAVCameraClass@@_NABVTextureHandle@@@Z,,0x006DA2D0,1191,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DBridgeBufferRva006DA2D0Draw.cpp,matched,Zero Hour drawBridges shape with BFME counted texture handles; name kept by address because the ILT oracle contradicts drawBridges;model=claude-opus-5-6;host=vm
 ?rva00064BF0@Rva00064BF0Tree@@QAE_NIPAVRva000643C0Value@@@Z,,0x00064BF0,483,game/GameEngine/Source/Common/Rva00064BF0Tree.cpp,matched,keyed Catmull-Rom curve lookup in a sorted tree;model=claude-opus-5-6;host=vm
+?render006FB0B0@W3DParticleSystemManager@@UAEXAAVRenderInfoClass@@@Z,,0x006FB0B0,835,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DFXParticleSystemRva006FB0B0.cpp,matched,second particle pass draws the kind 6 systems; slot 12 of the table at VA 0x0112039C;model=claude-opus-5-6;host=vm
