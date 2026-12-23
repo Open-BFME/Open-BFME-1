@@ -157,16 +157,19 @@ const ThingTemplate *ProductionPrerequisite::getExistingBuildFacilityTemplate( c
 	* a new 'block' and is required in ADDDITION to other entries. 
 	* Return FALSE if no space left to add unit */
 //-------------------------------------------------------------------------------------------------
-// ?addUnitPrereq@ProductionPrerequisite@@ present-unmatched
-void ProductionPrerequisite::addUnitPrereq( AsciiString unit, Bool orUnitWithPrevious )
+// addUnitPrereq's Zero Hour body was the only emitter of the matched PrereqUnitRec
+// constructor and vector<PrereqUnitRec>::push_back rows; keep them emitted. The record type
+// is private, so an explicit instantiation names it.
+// ??$forceProductionPrerequisitePushBack@UPrereqUnitRec@ProductionPrerequisite@@@@YAXAAV?$vector@UPrereqUnitRec@ProductionPrerequisite@@V?$allocator@UPrereqUnitRec@ProductionPrerequisite@@@_STL@@@_STL@@@Z absent-from-retail
+template <class T> void forceProductionPrerequisitePushBack(std::vector<T> &units)
 {
-	PrereqUnitRec info;
-	info.name = unit;
-	info.flags = orUnitWithPrevious ? UNIT_OR_WITH_PREV : 0;
+	T info;
 	info.unit = NULL;
-	m_prereqUnits.push_back(info);
+	units.push_back(info);
+}
+template void forceProductionPrerequisitePushBack<ProductionPrerequisite::PrereqUnitRec>(std::vector<ProductionPrerequisite::PrereqUnitRec> &);
 
-}  // end addUnitPrereq
+// ?addUnitPrereq@ProductionPrerequisite@@QAEXVAsciiString@@_N@Z: retail body 0x000E5850 lives in game/GameEngine/Source/Common/RTS/ProductionPrerequisiteAddUnitPrereq.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Add a unit prerequisite, if 'orWithPrevious' is set then this unit is said

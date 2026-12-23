@@ -843,41 +843,16 @@ void *forceIniStlCeilf() { float (*f)(float) = &ceilf; return *(void **)&f; }
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/INI/ini.cpp
-// ?parseDamageTypeFlags@INI@@ present-unmatched
-void INI::parseDamageTypeFlags(INI* ini, void* /*instance*/, void* store, const void* /*userData*/)
+// parseDamageTypeFlags' Zero Hour body was the only emitter of the matched bitset rows of
+// this TU; keep them emitted.
+// ?forceIniStlDamageTypeFlags@@YAXAAV?$BitFlags@$0CG@@@W4DamageType@@@Z absent-from-retail
+void forceIniStlDamageTypeFlags(DamageTypeFlags &flags, DamageType type)
 {
-	DamageTypeFlags flags = DAMAGE_TYPE_FLAGS_NONE;
-	flags.flip();
-
-	for (const char* token = ini->getNextToken(); token; token = ini->getNextTokenOrNull())
-	{
-		if (stricmp(token, "ALL") == 0)
-		{
-			flags = DAMAGE_TYPE_FLAGS_NONE;
-			flags.flip();
-			continue;
-		}
-		if (stricmp(token, "NONE") == 0)
-		{
-			flags = DAMAGE_TYPE_FLAGS_NONE;
-			continue;
-		}
-		if (token[0] == '+')
-		{
-			DamageType dt = (DamageType)DamageTypeFlags::getSingleBitFromName(token+1);
-			flags = setDamageTypeFlag(flags, dt);
-			continue;
-		}
-		if (token[0] == '-')
-		{
-			DamageType dt = (DamageType)DamageTypeFlags::getSingleBitFromName(token+1);
-			flags = clearDamageTypeFlag(flags, dt);
-			continue;
-		}
-		throw INI_UNKNOWN_TOKEN;
-	}
-	*(DamageTypeFlags*)store = flags;
+	flags = setDamageTypeFlag(flags, type);
+	flags = clearDamageTypeFlag(flags, type);
 }
+
+// ?parseDamageTypeFlags@INI@@SAXPAV1@PAX1PBX@Z: retail body 0x000B8FF0 lives in game/GameEngine/Source/Common/INI/ini.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

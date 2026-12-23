@@ -692,25 +692,10 @@ static void parsePrerequisiteScience( INI* ini, void *instance, void * /*store*/
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/ThingTemplate_parsePrerequisites_Thunk.cpp
-// ?parsePrerequisites@ThingTemplate@@ present-unmatched
-void ThingTemplate::parsePrerequisites( INI* ini, void *instance, void *store, const void* userData )
-{
-	ThingTemplate* self = (ThingTemplate*)instance;
-
-	static const FieldParse myFieldParse[] = 
-	{
-		{ "Object", parsePrerequisiteUnit, 0, 0 },
-		{ "Science", parsePrerequisiteScience,	0, 0 },
-		{ 0, 0, 0, 0 }
-	};
-
-	if (ini->getLoadType() == INI_LOAD_CREATE_OVERRIDES)
-	{
-		self->m_prereqInfo.clear();
-	}
-
-	ini->initFromINI(&self->m_prereqInfo, myFieldParse);
-}
+// ?parsePrerequisites@ThingTemplate@@KAXPAVINI@@PAX1PBX@Z: retail body 0x001485B0 lives in game/GameEngine/Source/Common/Thing/ThingTemplate_parsePrerequisites_Thunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the ProductionPrerequisite rows; keep them emitted.
+// ?forceThingTemplatePrerequisites@@YAXAAV?$vector@VProductionPrerequisite@@V?$allocator@VProductionPrerequisite@@@_STL@@@_STL@@PAPAX@Z absent-from-retail
+void forceThingTemplatePrerequisites(std::vector<ProductionPrerequisite> &v, void **out) { v.clear(); out[0] = (void *)parsePrerequisiteUnit; out[1] = (void *)parsePrerequisiteScience; }
 
 //-------------------------------------------------------------------------------------------Static
 static void parseArbitraryFXIntoMap( INI* ini, void *instance, void* /* store */, const void* userData )

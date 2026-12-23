@@ -4546,45 +4546,7 @@ void InGameUI::popupMessage( const AsciiString& message, Int x, Int y, Int width
 /** initialize, and popup a message box to the user */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/InGameUI_popupMessage_Thunk.cpp
-// ?popupMessage@InGameUI@@ present-unmatched
-void InGameUI::popupMessage( const AsciiString& identifier, Int x, Int y, Int width, Color textColor, Bool pause, Bool pauseMusic)
-{
-	if(m_popupMessageData)
-		clearPopupMessageData();
-
-	UpdateDiplomacyBriefingText(identifier, FALSE);
-
-	UnicodeString message = TheGameText->fetch(identifier);
-
-	m_popupMessageData = newInstance( PopupMessageData );	
-	m_popupMessageData->message = message;
-	// x and why are passed in as a percentage of the screen, convert to screen coords
-	if( x > 100 )
-		x = 100;
-	if( x < 0 )
-		x = 0;
-	
-	if( y > 100 )
-		y = 100;
-	if( y < 0 )
-		y = 0;
-
-	m_popupMessageData->x = TheDisplay->getWidth() * (INT_TO_REAL(x) / 100);
-	m_popupMessageData->y = TheDisplay->getHeight() * (INT_TO_REAL(y) / 100);
-	// cap the lower limit of the width
-	if(width < 50)
-		width = 50;
-	m_popupMessageData->width = width;
-	m_popupMessageData->textColor = textColor;
-	m_popupMessageData->pause = pause;
-	m_popupMessageData->pauseMusic = pauseMusic;
-
-	if( pause )
-		TheGameLogic->setGamePaused(TRUE, pauseMusic);
-
-	m_popupMessageData->layout = TheWindowManager->winCreateLayout(AsciiString("InGamePopupMessage.wnd"));
-	m_popupMessageData->layout->runInit();
-}
+// ?popupMessage@InGameUI@@UAEXABVAsciiString@@HHHH_N1@Z: retail body 0x00442040 lives in game/GameEngine/Source/GameClient/InGameUI_popupMessage_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** take care of the logic of clearing the popupMessageData */
@@ -5147,3 +5109,6 @@ WindowMsgHandledType IdleWorkerSystem( GameWindow *window, UnsignedInt msg,
 	return MSG_HANDLED;
 
 }
+// The removed Zero Hour popupMessage body was the only emitter of the placement delete row forced here.
+// ?forceInGameUIPopupMessageDataPlacementDelete@@YAPAXXZ absent-from-retail
+void *forceInGameUIPopupMessageDataPlacementDelete() { void (*f)(void *, PopupMessageData::PopupMessageDataMagicEnum) = &PopupMessageData::operator delete; return (void *)f; }

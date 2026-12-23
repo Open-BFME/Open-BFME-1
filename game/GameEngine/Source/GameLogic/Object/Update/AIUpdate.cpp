@@ -2368,69 +2368,10 @@ void AIUpdateInterface::setLocomotorUpgrade(Bool set)
 //=============================================================================
 // this should only be called by load/save, or by chooseLocomotorSet.
 // it does no sanity checking; it just jams it in.
-// ?chooseLocomotorSetExplicit@AIUpdateInterface@@ present-unmatched
-Bool AIUpdateInterface::chooseLocomotorSetExplicit(LocomotorSetType wst)
-{
-	const LocomotorTemplateVector* set = getAIUpdateModuleData()->findLocomotorTemplateVector(wst);
-	if (set)
-	{
-		m_locomotorSet.clear();
-		m_curLocomotor = NULL;
-		for (Int i = 0; i < set->size(); ++i)
-		{
-			const LocomotorTemplate* lt = set->at(i);
-			if (lt)
-				m_locomotorSet.addLocomotor(lt);
-		}
-		m_curLocomotorSet = wst;
-		return TRUE;
-	}
-	return FALSE;
-}
+// ?chooseLocomotorSetExplicit@AIUpdateInterface@@AAE_NW4LocomotorSetType@@@Z: retail body 0x00272C10 lives in game/GameEngine/Source/GameLogic/Object/Update/AIUpdate_chooseLocomotorSetExplicit.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
-// ?chooseGoodLocomotorFromCurrentSet@AIUpdateInterface@@ present-unmatched
-void AIUpdateInterface::chooseGoodLocomotorFromCurrentSet( void )
-{
-	Locomotor* prevLoco = m_curLocomotor;
-
-	Locomotor* newLoco = TheAI->pathfinder()->chooseBestLocomotorForPosition(getObject()->getLayer(), &m_locomotorSet, getObject()->getPosition());
-
-	if (newLoco == NULL)
-	{
-		if (prevLoco != NULL)
-		{
-		/* due to physics, we might slight into a cell for which we have no loco
-			(eg, cliff) and get stuck. this is bad. as a solution, we do this.
-			this may look a little funny, but as a practical matter, it works well, 
-			since the pathfinder will prevent us from doing any significant "wrong" terrain. */
-			newLoco = prevLoco;
-		}
-		else
-		{
-			/* this can happen for a newly-created object, which might come into being in 
-				the middle of an obstacle. for now, we just fake it and choose a ground locomotor. */
-			newLoco = m_locomotorSet.findLocomotor(LOCOMOTORSURFACE_GROUND);
-		}
-	}
-
-	m_curLocomotor = newLoco;
-
-	if (prevLoco != m_curLocomotor)
-	{
-		// make sure the group's speed will be recalculated
-		if (getGroup())
-			getGroup()->recomputeGroupSpeed();
-
-		// turn off precision-z-pos anytime the loco changes, just in case,
-		// since it should only be enabled in very special cases
-		m_curLocomotor->setUsePreciseZPos(FALSE);
-		// ditto for no-slow-down.
-		m_curLocomotor->setNoSlowDownAsApproachingDest(FALSE);
-		// ditto for ultra-accuracy.
-		m_curLocomotor->setUltraAccurate(FALSE);
-	}
-}
+// ?chooseGoodLocomotorFromCurrentSet@AIUpdateInterface@@IAEXXZ: retail body 0x00270D40 lives in game/GameEngine/Source/GameLogic/Object/Update/AIUpdate_chooseGoodLocomotorFromCurrentSet.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/S3BitSetAndFind.cpp
@@ -6239,3 +6180,8 @@ Bool AIUpdateInterface::hasLocomotorForSurface(LocomotorSurfaceType surfaceType)
 }
 
 // ------------------------------------------------------------------------------------------------
+// The removed Zero Hour locomotor-choice bodies were the only emitters of the inline rows forced here.
+// ?forceAIUpdateGroupRecomputeSpeed@@YAPAXXZ absent-from-retail
+void *forceAIUpdateGroupRecomputeSpeed() { void (AIGroup::*f)(void) = &AIGroup::recomputeGroupSpeed; return *(void **)&f; }
+// ?forceAIUpdateLocomotorTemplateVectorBegin@@YAPAXXZ absent-from-retail
+void *forceAIUpdateLocomotorTemplateVectorBegin() { LocomotorTemplateVector::const_iterator (LocomotorTemplateVector::*f)(void) const = &LocomotorTemplateVector::begin; return *(void **)&f; }
