@@ -22,11 +22,16 @@ typedef BitFlags<192> KindOfMaskType;
 
 class SpecialPowerTemplate;
 
+extern "C" const int __identifier("??_7ModuleData@@6B@")[];
+extern "C" const int __identifier("??_7BattlePlanUpdateModuleData@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
 class ModuleData
 {
 public:
-	virtual ~ModuleData() {}
+	void *m_vptr;
+	inline ModuleData(void *vptr) { m_vptr = vptr; }
+	inline ~ModuleData() { m_vptr = const_cast<int *>(__identifier("??_7ModuleData@@6B@")); }
 
 private:
 	unsigned int m_moduleTagNameKey;
@@ -79,11 +84,12 @@ public:
 	AsciiString m_visionObjectName;					// +0x9C
 
 	BattlePlanUpdateModuleData();
-	virtual ~BattlePlanUpdateModuleData();
+	~BattlePlanUpdateModuleData();
 };
 
 // ??0BattlePlanUpdateModuleData@@QAE@XZ
 BattlePlanUpdateModuleData::BattlePlanUpdateModuleData() :
+	ModuleData(const_cast<int *>(__identifier("??_7BattlePlanUpdateModuleData@@6B@"))),
 	m_specialPowerTemplate(0),
 	m_bombardmentPlanAnimationFrames(0),
 	m_holdTheLinePlanAnimationFrames(0),

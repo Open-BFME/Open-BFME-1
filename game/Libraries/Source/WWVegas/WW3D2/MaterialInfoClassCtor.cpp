@@ -84,14 +84,15 @@ private:
 	unsigned char m_data[8];
 };
 
+extern "C" const int __identifier("??_7RefCountClass@@6B@")[];
+extern "C" const int __identifier("??_7MaterialInfoClass@@6B@")[];
+
 class RefCountClass
 {
 public:
-	RefCountClass() : Count(1) {}
-	virtual void Delete_This() { delete this; }
-
-protected:
-	virtual ~RefCountClass() {}
+	void *m_vptr;
+	RefCountClass(void *vptr) : Count(1) { m_vptr = vptr; }
+	inline ~RefCountClass() { m_vptr = const_cast<int *>(__identifier("??_7RefCountClass@@6B@")); }
 
 private:
 	int Count;
@@ -101,7 +102,7 @@ class MaterialInfoClass : public RefCountClass
 {
 public:
 	MaterialInfoClass();
-	virtual ~MaterialInfoClass();
+	~MaterialInfoClass();
 
 private:
 	MaterialVector VertexMaterials;
@@ -109,5 +110,6 @@ private:
 };
 
 MaterialInfoClass::MaterialInfoClass()
+	: RefCountClass(const_cast<int *>(__identifier("??_7MaterialInfoClass@@6B@")))
 {
 }
