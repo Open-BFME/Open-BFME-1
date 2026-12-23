@@ -1,30 +1,24 @@
-// ?writeLANGameInfo@@YAXPBVLANGameInfo@@PADI@Z
-// partial score=0.2488 date=2026-10-30
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 //
-// BFME's binary LAN game-info serializer:
+// BFME's binary LAN game-info serializer, 0x0068E090 (1037 bytes).
 //
-//   ?writeLANGameInfo@@YAXPBVLANGameInfo@@PADI@Z  0x0068E090  1037 B
-//
-// Identity: reloc_names.csv names it from the byte-true calls in
-// LANAPISendPath.cpp (RequestGameAnnounce 0x00685FC0) and the matched
-// handleRequestGameInfo 0x0068B380 / fillCurrentLANGameInfo 0x0068E630, which
-// reach it through ILT 0x00041579. Retail returns at +0x40C and +0x40D is
-// int3 padding.
+// The name comes from Open BFME 2's GameInfoToByteBuffer (0x00447CA9 at
+// e2e99959), which guided the body, and retail's thunk table confirms the full
+// decorated name. The byte-true callers RequestGameAnnounce (0x00685FC0) and
+// handleRequestGameInfo (0x0068B380) reach it through ILT 0x00041579.
 //
 // Zero Hour builds the same announcement as text (GameInfoToAsciiString in
-// GameNetwork/GameInfo.cpp); BFME writes it into a bounded byte buffer
-// instead: the portable map path, four network-order header words, then one
-// record per slot -- 'P' + name + address + flags + settings for a human,
-// 'E'/'M'/'H' + settings for an AI, 'O' open, 'C' closed and 'X' otherwise,
-// in Zero Hour's slot-kind order. Every field goes through one bounded write:
-// with a limit the field is written only when it fits whole, and the cursor
-// stays put when it does not. Out-of-line copies of these writers are matched
-// at 0x0068D6A0 (byte), 0x0068D5A0 (ntohs word), 0x0068D5E0 (htonl dword) and
-// 0x0068D550 (block); retail inlines all of them here.
+// GameNetwork/GameInfo.cpp). BFME writes it into a bounded byte buffer: the
+// portable map path, four network-order header fields, then one record per
+// slot.
 //
-// The GameInfo and GameSlot views below carry only the offsets this body reads;
-// fields whose meaning no matched caller proves keep address-derived names.
+// Every field goes through one bounded block write: with a limit it is written
+// only when it fits whole, and the cursor stays put when it does not. Retail
+// has out-of-line copies of these writers at 0x0068D550 to 0x0068D6A0 and
+// inlines all of them here.
+//
+// The GameInfo and GameSlot views carry only the offsets this body reads.
+// Fields whose meaning no matched caller proves keep address-derived names.
 
 #include "string_base.h"
 #include "ascii_string.h"
@@ -77,6 +71,16 @@ public:
 	Bool isAI( void ) const;							///< 0x0061E5C0
 	UnicodeString getName( void ) const;					///< 0x003879C0
 
+	SlotState getState( void ) const { return m_state; }
+	Bool isAccepted( void ) const { return m_isAccepted; }
+	Bool hasMap( void ) const { return m_hasMap; }
+	Int getColor( void ) const { return m_color; }
+	Int getPlayerTemplate( void ) const { return m_playerTemplate; }
+	Int getStartPos( void ) const { return m_startPos; }
+	Int getTeamNumber( void ) const { return m_teamNumber; }
+	Int getBfme38( void ) const { return m_bfme38; }
+
+private:
 	void *m_vptr;
 	SlotState m_state;									///< +0x04
 	Bool m_isAccepted;									///< +0x08
@@ -87,8 +91,12 @@ public:
 	Int m_playerTemplate;								///< +0x14
 	Int m_teamNumber;									///< +0x18
 	unsigned char m_gap1C[0x30 - 0x1C];
+
+public:
 	UnsignedInt m_ip;									///< +0x30
 	unsigned short m_port;								///< +0x34
+
+private:
 	Int m_bfme38;										///< +0x38
 };
 
@@ -105,76 +113,44 @@ public:
 	UnsignedInt m_bfme4C;								///< +0x4C
 };
 
-class LANGameInfo : public GameInfo
-{
-};
-
 AsciiString _Rva00621170MapPathHelperConcat( const AsciiString &input, Bool option );
 char *rva68d730( char *cursor, char *text, char *limit );
 
-union BoundedWordConverted
-{
-	volatile unsigned int storage;
-	unsigned short narrow;
-};
-
-static inline char *writeByte( char *cursor, char value, char *limit )
+static inline char *writeBlock( char *cursor, const void *data, unsigned int n, char *limit )
 {
 	if( limit != 0 )
 	{
 		if( cursor > limit )
 			return cursor;
 
-		if( cursor + 1 > limit )
+		if( cursor + n > limit )
 			return cursor;
 	}
-
-	*cursor = value;
-	return cursor + 1;
-}
-
-template <typename T>
-static inline char *writeNetWord( char *cursor, T value, char *limit )
-{
-	BoundedWordConverted converted;
-	converted.storage = (unsigned int)ntohs( value );
-
-	if( limit != 0 )
-	{
-		if( cursor > limit )
-			return cursor;
-
-		if( cursor + 2 > limit )
-			return cursor;
-	}
-
-	*(unsigned short *)cursor = converted.narrow;
-	return cursor + 2;
-}
-
-static inline char *writeNetLong( char *cursor, unsigned long value, char *limit )
-{
-	unsigned long raw = htonl( value );
-
-	if( limit == 0 || ( cursor <= limit && cursor + 4 <= limit ) )
-	{
-		*(unsigned long *)cursor = raw;
-		cursor += 4;
-	}
-
-	return cursor;
-}
-
-static inline char *writeBlock( char *cursor, const void *data, unsigned n, char *limit )
-{
-	if( limit != 0 && ( cursor > limit || cursor + n > limit ) )
-		return cursor;
 
 	memcpy( cursor, data, n );
 	return cursor + n;
 }
 
-void writeLANGameInfo( const LANGameInfo *game, char *buffer, UnsignedInt size )
+static inline char *writeByte( char *cursor, char value, char *limit )
+{
+	return writeBlock( cursor, &value, sizeof( value ), limit );
+}
+
+// A template so that a 16-bit field is loaded as one and an Int field as an Int.
+template <typename T>
+static inline char *writeNetWord( char *cursor, T value, char *limit )
+{
+	unsigned short raw = ntohs( value );
+	return writeBlock( cursor, &raw, sizeof( raw ), limit );
+}
+
+static inline char *writeNetLong( char *cursor, unsigned long value, char *limit )
+{
+	unsigned long raw = htonl( value );
+	return writeBlock( cursor, &raw, sizeof( raw ), limit );
+}
+
+void GameInfoToByteBuffer( const GameInfo *game, unsigned char *buffer, UnsignedInt size )
 {
 	if( !buffer )
 		return;
@@ -183,11 +159,12 @@ void writeLANGameInfo( const LANGameInfo *game, char *buffer, UnsignedInt size )
 	if( !game )
 		return;
 
-	char *end = buffer + size;
+	char *start = (char *)buffer;
+	char *end = start + size;
 
 	AsciiString mapName;
 	mapName = _Rva00621170MapPathHelperConcat( game->getMap(), true );
-	char *cursor = rva68d730( buffer, (char *)mapName.str(), end );
+	char *cursor = rva68d730( start, (char *)mapName.str(), end );
 
 	cursor = writeNetWord( cursor, game->m_bfme48, end );
 	cursor = writeNetLong( cursor, game->m_bfme40, end );
@@ -206,39 +183,36 @@ void writeLANGameInfo( const LANGameInfo *game, char *buffer, UnsignedInt size )
 			}
 			cursor = writeNetLong( cursor, slot->m_ip, end );
 			cursor = writeNetWord( cursor, slot->m_port, end );
-			cursor = writeByte( cursor, (char)( ( slot->m_isAccepted != 0 ) | ( ( slot->m_hasMap != 0 ) << 1 ) ), end );
-			cursor = writeByte( cursor, (char)slot->m_color, end );
-			cursor = writeByte( cursor, (char)slot->m_playerTemplate, end );
-			cursor = writeByte( cursor, (char)slot->m_startPos, end );
-			cursor = writeByte( cursor, (char)slot->m_teamNumber, end );
-			cursor = writeByte( cursor, (char)slot->m_bfme38, end );
+			char flags = 0;
+			flags |= slot->isAccepted() ? 1 : 0;
+			flags |= ( slot->hasMap() ? 1 : 0 ) << 1;
+			cursor = writeByte( cursor, flags, end );
+			cursor = writeByte( cursor, slot->getColor(), end );
+			cursor = writeByte( cursor, slot->getPlayerTemplate(), end );
+			cursor = writeByte( cursor, slot->getStartPos(), end );
+			cursor = writeByte( cursor, slot->getTeamNumber(), end );
+			cursor = writeByte( cursor, slot->getBfme38(), end );
 		}
 		else if( slot && slot->isAI() )
 		{
 			char c;
-			switch( slot->m_state )
-			{
-				case SLOT_EASY_AI:
-					c = 'E';
-					break;
-				case SLOT_MED_AI:
-					c = 'M';
-					break;
-				default:
-					c = 'H';
-					break;
-			}
+			if( slot->getState() == SLOT_EASY_AI )
+				c = 'E';
+			else if( slot->getState() == SLOT_MED_AI )
+				c = 'M';
+			else
+				c = 'H';
 			cursor = writeByte( cursor, c, end );
-			cursor = writeByte( cursor, (char)slot->m_color, end );
-			cursor = writeByte( cursor, (char)slot->m_playerTemplate, end );
-			cursor = writeByte( cursor, (char)slot->m_startPos, end );
-			cursor = writeByte( cursor, (char)slot->m_teamNumber, end );
+			cursor = writeByte( cursor, slot->getColor(), end );
+			cursor = writeByte( cursor, slot->getPlayerTemplate(), end );
+			cursor = writeByte( cursor, slot->getStartPos(), end );
+			cursor = writeByte( cursor, slot->getTeamNumber(), end );
 		}
-		else if( slot && slot->m_state == SLOT_OPEN )
+		else if( slot && slot->getState() == SLOT_OPEN )
 		{
 			cursor = writeByte( cursor, 'O', end );
 		}
-		else if( slot && slot->m_state == SLOT_CLOSED )
+		else if( slot && slot->getState() == SLOT_CLOSED )
 		{
 			cursor = writeByte( cursor, 'C', end );
 		}

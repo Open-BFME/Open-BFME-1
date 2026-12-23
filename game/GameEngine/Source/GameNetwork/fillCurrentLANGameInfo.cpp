@@ -75,8 +75,8 @@ public:
 extern LANAPI *TheLAN;
 // The serializer call goes through ILT 0x00041579, the ledger's 5-byte row
 // ?j_00041579@@YAXXZ (game/gen_small/thunks_031.cpp), as tools/callees.py
-// 0x68e630 112 prints.  Nothing defines the pinned
-// ?writeLANGameInfo@@YAXPBVLANGameInfo@@PADI@Z, so the call names the thunk
+// 0x68e630 112 prints.  The serializer is
+// ?GameInfoToByteBuffer@@YAXPBVGameInfo@@PAEI@Z; the call here names the thunk
 // through a function pointer cast that keeps the three-argument cdecl shape.
 void j_00041579();
 typedef void (*WriteLANGameInfoFn)(const LANGameInfo *game, char *buffer, unsigned int size);
