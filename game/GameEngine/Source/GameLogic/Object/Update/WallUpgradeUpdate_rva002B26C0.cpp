@@ -32,15 +32,22 @@ typedef char Rva00260180StatusMaskSizeCheck[
 // Retail sets bit 5 of the second 32-bit word: BitFlags' absolute index 37.
 
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterAcceptByKindOf@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterRejectByObjectStatus@@6B@")[];
+extern "C" const int __identifier("??_7Rva00260180SelfFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50ObjectFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50RootFilter@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 	PartitionFilter *link(PartitionFilter *next);
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -50,9 +57,9 @@ public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(
 		const Rva00260180KindOfMask &mustSet,
 		const Rva00260180KindOfMask &mustClear)
-		: m_mustSet(mustSet), m_mustClear(mustClear) {}
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterAcceptByKindOf@@6B@"))),
+		  m_mustSet(mustSet), m_mustClear(mustClear) {}
+	~PartitionFilterAcceptByKindOf() {}
 
 	Rva00260180KindOfMask m_mustSet;
 	Rva00260180KindOfMask m_mustClear;
@@ -64,9 +71,9 @@ public:
 	PartitionFilterRejectByObjectStatus(
 		const Rva00260180ObjectStatusMask &mustSet,
 		const Rva00260180ObjectStatusMask &mustClear)
-		: m_mustSet(mustSet), m_mustClear(mustClear) {}
-	virtual ~PartitionFilterRejectByObjectStatus() {}
-	virtual Bool allow(Object *);
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterRejectByObjectStatus@@6B@"))),
+		  m_mustSet(mustSet), m_mustClear(mustClear) {}
+	~PartitionFilterRejectByObjectStatus() {}
 
 	Rva00260180ObjectStatusMask m_mustSet;
 	Rva00260180ObjectStatusMask m_mustClear;
@@ -75,9 +82,10 @@ public:
 class Rva00260180SelfFilter : public PartitionFilter
 {
 public:
-	Rva00260180SelfFilter(Object *object) : m_object(object) {}
-	virtual ~Rva00260180SelfFilter() {}
-	virtual Bool allow(Object *);
+	Rva00260180SelfFilter(Object *object)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva00260180SelfFilter@@6B@"))),
+		  m_object(object) {}
+	~Rva00260180SelfFilter() {}
 
 	Object *m_object;
 };
@@ -85,9 +93,10 @@ public:
 class Rva0025ED50ObjectFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
-	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	Rva0025ED50ObjectFilter(Object *object)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50ObjectFilter@@6B@"))),
+		  m_object(object) {}
+	~Rva0025ED50ObjectFilter() {}
 
 	Object *m_object;
 };
@@ -95,9 +104,9 @@ public:
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	Rva0025ED50RootFilter()
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50RootFilter@@6B@"))) {}
+	~Rva0025ED50RootFilter() {}
 };
 
 
@@ -107,11 +116,10 @@ public:
 // move together.
 // retired debt: ??_7Rva000FBDC0Filter@@6B@ replaced with ?g_target_000FBDC0@@3HA
 extern "C" int __identifier("?g_target_000FBDC0@@3HA");
-class __declspec(novtable) Rva000FBDC0Filter : public PartitionFilter {
+class Rva000FBDC0Filter : public PartitionFilter {
 public:
-    Rva000FBDC0Filter() { *(volatile void **)this = (void *)&__identifier("?g_target_000FBDC0@@3HA"); }
-    virtual ~Rva000FBDC0Filter() {}
-    virtual Bool allow(Object *);
+    Rva000FBDC0Filter() { *(volatile void **)&m_vptr = (void *)&__identifier("?g_target_000FBDC0@@3HA"); }
+    ~Rva000FBDC0Filter() {}
 };
 struct Rva002B26C0Entry { Object *object; int value; };
 struct Rva002B26C0Data {
