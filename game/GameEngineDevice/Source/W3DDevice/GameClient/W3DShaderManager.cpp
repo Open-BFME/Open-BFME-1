@@ -996,30 +996,7 @@ W3DFilterInterface *ScreenCrossFadeFilterList[]=
 };
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/ScreenCrossFadeFilter_initMethodThunk.cpp
-// ?init@ScreenCrossFadeFilter@@UAEHXZ present-unmatched
-Int ScreenCrossFadeFilter::init(void)
-{
-	if (!TheDisplay)
-		return FALSE;	//effect is useless without a view so no point initializing for the WB, etc.
-
-	m_curFadeFrame = 0;
-
-	if (!W3DShaderManager::canRenderToTexture())
-		// Have to be able to render to texture.
-		return FALSE;
-
-	//Load an alpha mask texture that will mix foreground/background views.
-	m_fadePatternTexture=WW3DAssetManager::Get_Instance()->Get_Texture("exmask_g.tga");
-	if (!m_fadePatternTexture)
-		return FALSE;
-	m_fadePatternTexture->Get_Filter().Set_U_Addr_Mode(TextureFilterClass::TEXTURE_ADDRESS_CLAMP);
-	m_fadePatternTexture->Get_Filter().Set_V_Addr_Mode(TextureFilterClass::TEXTURE_ADDRESS_CLAMP);
-	m_fadePatternTexture->Get_Filter().Set_Mip_Mapping(TextureFilterClass::FILTER_TYPE_NONE);
-
-	W3DFilters[FT_VIEW_CROSSFADE]=&screenCrossFadeFilter;
-
-	return TRUE;
-}
+// ?init@ScreenCrossFadeFilter@@UAEHXZ: retail body 0x007D3760 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/ScreenCrossFadeFilter_initMethodThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // The byte-verified updateFadeLevel definition belongs to
 // ScreenCrossFadeFilterUpdateFadeLevelThunk.cpp.
@@ -2733,41 +2710,7 @@ Int RoadShaderPixelShader::shutdown(void)
 }
 
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/RoadShaderPixelShader_init.cpp
-// ?init@RoadShaderPixelShader@@EAEHXZ present-unmatched
-Int RoadShaderPixelShader::init( void )
-{	
-	Int res;
-
-	//this shader will also use the 2Stage shader for some of the passes so initialize it too.
-	if (roadShader2Stage.init() && (res=W3DShaderManager::getChipset()) >= DC_GENERIC_PIXEL_SHADER_1_1)
-	{
-		if (res >= DC_GENERIC_PIXEL_SHADER_1_1)
-		{
-			//this shader needs some assets that need to be loaded
-			//shader decleration
-			DWORD Declaration[]=
-			{
-				(D3DVSD_STREAM(0)),
-				(D3DVSD_REG(0, D3DVSDT_FLOAT3)), // Position
-				(D3DVSD_REG(1, D3DVSDT_D3DCOLOR)), // Diffuse
-				(D3DVSD_REG(2, D3DVSDT_FLOAT2)), //  Texture Coordinates
-				(D3DVSD_END())
-			};
-
-			//version which blends 2 noise textures.
-			HRESULT hr = W3DShaderManager::LoadAndCreateD3DShader("shaders\\roadnoise2.pso", &Declaration[0], 0, false, &m_dwBaseNoise2PixelShader);
-			if (FAILED(hr))
-				return FALSE;
-
-			//Only set this shader for use in dual noise mode.  The 2Stage shader will take care of
-			//all the other modes.
-			W3DShaders[W3DShaderManager::ST_ROAD_BASE_NOISE12]=&roadShaderPixelShader;
-			W3DShadersPassCount[W3DShaderManager::ST_ROAD_BASE_NOISE12]=1;
-			return TRUE;
-		}
-	}
-	return FALSE;
-}
+// ?init@RoadShaderPixelShader@@EAEHXZ: retail body 0x007CCE70 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/RoadShaderPixelShader_init.cpp; the Zero Hour body here was a second strong definition.
 
 // ?set@RoadShaderPixelShader@@EAEHH@Z present-unmatched
 Int RoadShaderPixelShader::set(Int pass)

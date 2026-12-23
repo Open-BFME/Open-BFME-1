@@ -129,42 +129,10 @@ void W3DScene_force_setAllowUninstall(W3DMaskMaterialPassClass *p, Bool state)
 /** */
 //=============================================================================
 // byte-exact reconstruction: game/GameEngine/Source/Common/RTS3DSceneDestructorThunk.cpp
-// ??1RTS3DScene@@UAE@XZ present-unmatched
-RTS3DScene::~RTS3DScene()
-{
-	for (Int i=0; i<LightEnvironmentClass::MAX_LIGHTS; i++)
-	{
-		REF_PTR_RELEASE(m_globalLight[i]);
-		REF_PTR_RELEASE(m_infantryLight[i]);
-	}
-
-	REF_PTR_RELEASE(m_scratchLight);
-
-	REF_PTR_RELEASE(m_shroudMaterialPass);
-
-	REF_PTR_RELEASE(m_maskMaterialPass);
-
-	REF_PTR_RELEASE(m_heatVisionMaterialPass);
-
-	REF_PTR_RELEASE(m_heatVisionOnlyPass);
-
-	if (m_translucentObjectsBuffer)
-		delete [] m_translucentObjectsBuffer;
-
-	if (m_nonOccludersOrOccludees)
-		delete [] m_nonOccludersOrOccludees;
-
-	if (m_potentialOccludees)
-		delete [] m_potentialOccludees;
-
-	if (m_potentialOccluders)
-		delete [] m_potentialOccluders;
-
-	for (i=0; i<MAX_PLAYER_COUNT; i++)
-	{	REF_PTR_RELEASE(m_occludedMaterialPass[i]);
-	}
-
-}  // end ~RTS3DScene
+// ??1RTS3DScene@@UAE@XZ: retail body 0x00713510 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/RTS3DSceneDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceW3DSceneRefRenderObjListClassDtor@@YAXPAV?$RefMultiListClass@VRenderObjClass@@@@@Z absent-from-retail
+void forceW3DSceneRefRenderObjListClassDtor(RefRenderObjListClass *list) { list->RefRenderObjListClass::~RefRenderObjListClass(); }
 
 
 // ?setGlobalLight@RTS3DScene@@QAEXPAVLightClass@@H@Z present-unmatched

@@ -140,58 +140,10 @@ VertexMaterialClass * MaterialRemapperClass::Remap_Vertex_Material(VertexMateria
 	return NULL;
 }
 
-// ?Remap_Mesh@MaterialRemapperClass@@QAEXPBVMeshMatDescClass@@PAV2@@Z present-unmatched
-void MaterialRemapperClass::Remap_Mesh(const MeshMatDescClass * srcmeshmatdesc, MeshMatDescClass * destmeshmatdesc)
-{
-	/*
-	** Remap the vertex materials if there is at least one of them
-	*/
-	if (SrcMatInfo->Vertex_Material_Count() >= 1) {
-	
-		for (int pass = 0;pass < srcmeshmatdesc->Get_Pass_Count(); pass++) {
-
-			if (srcmeshmatdesc->Has_Material_Array(pass)) {
-				
-				for (int vert_index = 0; vert_index < srcmeshmatdesc->Get_Vertex_Count(); vert_index++) {
-					VertexMaterialClass * src = srcmeshmatdesc->Peek_Material(vert_index, pass);
-					destmeshmatdesc->Set_Material(vert_index, Remap_Vertex_Material(src),pass);
-				}
-
-			} else {
-			
-				VertexMaterialClass * src = srcmeshmatdesc->Peek_Single_Material(pass);
-				destmeshmatdesc->Set_Single_Material(Remap_Vertex_Material(src), pass);
-				
-			}
-		}
-	}
-	
-	/*
-	** Remap the textures if there is at least one of them
-	*/
-	if (SrcMatInfo->Texture_Count() >= 1) {
-	
-		for (int pass = 0;pass < srcmeshmatdesc->Get_Pass_Count(); pass++) {
-
-			for (int stage = 0; stage < MeshMatDescClass::MAX_TEX_STAGES; stage++) {
-			
-				if (srcmeshmatdesc->Has_Texture_Array(pass, stage)) {
-					
-					for (int poly_index = 0; poly_index < srcmeshmatdesc->Get_Polygon_Count(); poly_index++) {
-						TextureClass * src = srcmeshmatdesc->Peek_Texture(poly_index, pass, stage);
-						destmeshmatdesc->Set_Texture(poly_index, Remap_Texture(src), pass, stage);
-					}
-
-				} else {
-				
-					TextureClass * src = srcmeshmatdesc->Peek_Single_Texture(pass, stage);
-					destmeshmatdesc->Set_Single_Texture(Remap_Texture(src), pass, stage);
-
-				}
-			}
-		}
-	}
-}
+// ?Remap_Mesh@MaterialRemapperClass@@QAEXPBVMeshMatDescClass@@PAV2@@Z: retail body 0x0092F2C0 lives in game/Libraries/Source/WWVegas/WW3D2/MaterialRemapMesh.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceMatinfoPeekSingleMaterial@@YAPAXXZ absent-from-retail
+void *forceMatinfoPeekSingleMaterial() { VertexMaterialClass *(MeshMatDescClass::*f)(int) const = &MeshMatDescClass::Peek_Single_Material; return *(void **)&f; }
 
 // byte-exact reconstruction: game/Libraries/Source/WWVegas/WW3D2/MaterialCollectorClass_ctor_Thunk.cpp
 // ??0MaterialCollectorClass@@QAE@XZ present-unmatched

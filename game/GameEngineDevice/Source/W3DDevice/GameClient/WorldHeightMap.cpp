@@ -175,30 +175,10 @@ MapObject::MapObject(Coord3D loc, AsciiString name, Real angle, Int flags, const
 }	
 
 
-// Zero Hour donor reconstruction, kept because the inline setShadowObj body it
-// is the only user of (matched at 0x00087470) is emitted here. Retail's
-// byte-matched body for this symbol -- the one with m_nextMapObject at +0x04 --
-// is MapObjectDestructor.cpp; like the constructor, both TUs define the symbol
-// and the linker folds the pair.
-// ??1MapObject@@MAE@XZ present-unmatched
-MapObject::~MapObject(void)
-{
-	setRenderObj(NULL);
-	setShadowObj(NULL);
-	if (m_nextMapObject) {
-		MapObject *cur = m_nextMapObject;
-		MapObject *next;
-		while (cur) {
-			next = cur->getNext();
-			cur->setNextMap(NULL); // prevents recursion. 
-			cur->deleteInstance();
-			cur = next;
-		}
-	}
-	for( Int i = 0; i < BRIDGE_MAX_TOWERS; ++i )	
-		setBridgeRenderObject( (BridgeTowerType)i, NULL );
-
-}
+// ??1MapObject@@MAE@XZ: retail body 0x00088350 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/MapObjectDestructor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceMapObjectSetShadowObj@@YAPAXXZ absent-from-retail
+void *forceMapObjectSetShadowObj() { void (MapObject::*f)(Shadow *) = &MapObject::setShadowObj; return *(void **)&f; }
 
 MapObject *MapObject::duplicate(void)
 {
