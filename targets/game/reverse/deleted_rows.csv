@@ -39178,3 +39178,4 @@ tg_003880e0,0x003880E0,claim superseded by the gate-required claim for ?begin@?$
 ?queueLocalCommand@BFMEConnectionManager@@QAEXPAX@Z,0x00662E80,legacy label with a one-argument signature; the 484-byte body is ackCommand(NetCommandRef* NetPacketAddress*) as its two runRelayPass calls and ret 8 show
 ?getBattlePlansActiveSpecific@Player@@QBEHW4BattlePlanStatus@@@Z,0x001C4310,not a Player getter; the body returns an AsciiString built from the Object %d format strings and its thunk is already pinned as DescribeObject
 ??1ShareExperienceBehavior@@UAE@XZ,0x00205AC0,not a destructor; the body takes one float with ret 4 and is slot 0 of the interface table 0x010A5FC0 installed at +0x20 by the constructor
+?updateBonesForClientParticleSystems@W3DModelDraw@@UAE_NXZ,0x00762F40,Zero Hour name contradicted by the ILT; real C++ is recorded as ?rva00762F40@W3DModelDraw@@UAE_N_N@Z

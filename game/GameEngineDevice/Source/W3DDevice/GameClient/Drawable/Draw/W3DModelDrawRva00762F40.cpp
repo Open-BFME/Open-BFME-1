@@ -1,5 +1,3 @@
-// ?updateBonesForClientParticleSystems@W3DModelDraw@@UAE_NXZ
-// partial score=0.1051 date=2026-11-03
 // cl: /DNDEBUG /MD /EHsc /O2 /D_STLP_USE_STATIC_LIB
 // stlport
 // Retail RVA 0x00762F40, 590 bytes (ret 4): slot 0 of the W3DModelDraw
@@ -26,8 +24,26 @@ enum ParticleSystemID { INVALID_PARTICLE_SYSTEM_ID = 0 };
 class Matrix3D
 {
 public:
-	float Row[3][4];
+	Matrix3D() {}
+	__forceinline Matrix3D(const Matrix3D &o)
+	{
+		m[0] = o.m[0];
+		m[1] = o.m[1];
+		m[2] = o.m[2];
+		m[3] = o.m[3];
+		m[4] = o.m[4];
+		m[5] = o.m[5];
+		m[6] = o.m[6];
+		m[7] = o.m[7];
+		m[8] = o.m[8];
+		m[9] = o.m[9];
+		m[10] = o.m[10];
+		m[11] = o.m[11];
+	}
+	float m[12];
 };
+
+extern char Rva006A16B0Empty[];
 
 class BFMERetailAsciiString
 {
@@ -43,11 +59,7 @@ private:
 	void releaseBuffer();
 
 	void *m_data;
-	static char Rva006A16B0Empty[];
 };
-#define Rva006A16B0Empty __identifier("?Rva006A16B0Empty@@3PADA")
-extern "C" char Rva006A16B0Empty[];
-#undef Rva006A16B0Empty
 
 // The list element (copy constructor at 0x00762E80): system id, bone index,
 // bone name and two scalars.
@@ -76,6 +88,7 @@ public:
 	void stop(void);
 	void setLocalTransform(const Matrix3D *transform);
 	void setSkipParentXfrm(Bool enable);
+	Bool isActive() const { return m_1ab; }
 
 	unsigned char m_pad[0x1AB];
 	Bool m_1ab;
@@ -87,7 +100,9 @@ ParticleSystemZA *bfmeNullSystemZA(void);
 class GenNode_006fa270
 {
 public:
-	void unlink(void);
+	// Declared as not throwing: retail leaves out the unwind-state store before
+	// the last destructor call.
+	void unlink(void) throw();
 };
 
 class BfmeParticleSystemHandle
@@ -97,7 +112,9 @@ public:
 
 	ParticleSystem *operator->() const
 	{
-		return m_system ? m_system : (ParticleSystem *)bfmeNullSystemZA();
+		if (!m_system)
+			return (ParticleSystem *)bfmeNullSystemZA();
+		return m_system;
 	}
 
 	ParticleSystem *m_system;
@@ -164,6 +181,8 @@ public:
 	virtual Bool rva00762F40(Bool stopAtInactive);
 
 private:
+	const W3DModelDrawModuleData *getW3DModelDrawModuleData() const { return m_moduleData; }
+
 	void *m_curState;									// interface +0x04
 	unsigned char m_pad08[0x28 - 0x08];
 	RenderObjClass *m_renderObject;					// interface +0x28
@@ -174,39 +193,42 @@ private:
 // ?rva00762F40@W3DModelDraw@@UAE_N_N@Z
 Bool W3DModelDraw::rva00762F40(Bool stopAtInactive)
 {
-	if (m_curState == 0 || m_renderObject == 0 || m_drawable == 0)
+	if (m_curState == 0)
 		return true;
+	if (m_renderObject == 0)
+		return true;
+	if (m_drawable == 0)
+		return true;
+	for (_STL::list<Rva00762E80>::iterator it = m_particleSystemIDs.begin();
+		it != m_particleSystemIDs.end(); ++it)
 	{
-		for (_STL::list<Rva00762E80>::iterator it = m_particleSystemIDs.begin();
-			it != m_particleSystemIDs.end(); ++it)
-		{
-			BfmeParticleSystemHandle sys = TheParticleSystemManager->findParticleSystemByID((*it).m_id);
-			if (sys.m_system == 0)
-				continue;
-			if (!sys.m_system->m_1ab && stopAtInactive)
-				return true;
+		BfmeParticleSystemHandle sys = TheParticleSystemManager->findParticleSystemByID((*it).m_id);
+		if (sys.m_system == 0)
+			continue;
+		if (!sys->isActive() && stopAtInactive)
+			return true;
 
-			int boneIndex = (*it).m_boneIndex;
-			if (m_moduleData->m_useNamedBones)
+		int boneIndex = (*it).m_boneIndex;
+		if (getW3DModelDrawModuleData()->m_useNamedBones)
+		{
+			Rva00762E80 tracker(*it);
+			Matrix3D transform;
+			if (m_drawable->getCurrentWorldspaceClientBonePositions(tracker.m_boneName.str(), transform))
 			{
-				Rva00762E80 tracker(*it);
-				Matrix3D transform;
-				if (m_drawable->getCurrentWorldspaceClientBonePositions(tracker.m_boneName.str(), transform))
-				{
-					sys->setLocalTransform(&transform);
-					sys->setSkipParentXfrm(true);
-				}
-			}
-			else if (boneIndex != 0)
-			{
-				if (m_renderObject->slot52(boneIndex))
-					sys->start();
-				else
-					sys->stop();
-				Matrix3D originalTransform = m_renderObject->Get_Bone_Transform(boneIndex);
-				sys->setLocalTransform(&originalTransform);
+				sys->setLocalTransform(&transform);
 				sys->setSkipParentXfrm(true);
+				continue;
 			}
+		}
+		else if (boneIndex != 0)
+		{
+			if (m_renderObject->slot52(boneIndex))
+				sys->start();
+			else
+				sys->stop();
+			Matrix3D originalTransform = m_renderObject->Get_Bone_Transform(boneIndex);
+			sys->setLocalTransform(&originalTransform);
+			sys->setSkipParentXfrm(true);
 		}
 	}
 	return true;
