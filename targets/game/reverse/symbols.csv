@@ -92558,3 +92558,4 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva009F2660@PartitionManager@@QAEXPAX@Z,0x009F2660,Object::rva001CA2E0 0x001CA2E0 calls it on ThePartitionManager with Object+0x6C; 8-byte forwarding body
 ??0WeaponRecoilInfoVectorRva00769710@@QAE@XZ,0x0003E94B,vector constructor callback of the model draw constructor 0x00773360; ILT to 0x00769710
 ??1WeaponRecoilInfoVectorRva00769710@@QAE@XZ,0x00035972,vector destructor callback of the model draw constructor 0x00773360; ILT to 0x0076A8E0
+?rva00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called at 0x006A56A0 +0x65 on PlayingAudio references
