@@ -350,7 +350,7 @@ GameWindow *Rva0047FCF0GameWindowManager::gogoGadgetTextEntry(
 
 	// assign text from label
 	UnicodeString text = winTextLabelToText(input->instanceData->textLabel);
-	if (text.getLength())
+	if (((StringBase<unsigned short> *)&text)->getLength())
 		GadgetTextEntrySetText(entry, text);
 	return entry;
 }  // end gogoGadgetTextEntry
