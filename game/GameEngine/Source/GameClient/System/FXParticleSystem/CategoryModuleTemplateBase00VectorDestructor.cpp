@@ -10,6 +10,7 @@ namespace FXParticleSystem
 	template<> class CategoryModuleTemplateBase<1>
 	{
 	public:
+		CategoryModuleTemplateBase();
 		virtual ~CategoryModuleTemplateBase();
 
 	private:
