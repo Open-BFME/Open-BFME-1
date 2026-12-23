@@ -37674,7 +37674,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0058c7f0@@YAXXZ,,0x0058C7F0,216,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_0098c7f0
 ?d_0058c920@@YAXXZ,,0x0058C920,216,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_0098c920
 ?d_0058e390@@YAXXZ,,0x0058E390,1810,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_0098e390
-?d_00593440@@YAXXZ,,0x00593440,482,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_00993440
 ?d_005936a0@@YAXXZ,,0x005936A0,584,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_009936a0
 ?d_00595e60@@YAXXZ,,0x00595E60,1350,game/gen_asm/d_00593a30.asm,matched,gen-dump;ghidra=FUN_00995e60
 ?d_00597130@@YAXXZ,,0x00597130,1085,game/gen_asm/d_00499050.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00997130
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?buildCastleStructure@CastleBehavior@@QAEPAVObject@@AAVBuildListInfo@@_N@Z,,0x00371650,950,game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorBuildCastleStructure.cpp,matched,castle build-list structure builder; BFME 2 twin is CastleBehavior::buildCastleStructure;model=claude-opus-5-6;host=vm
 ?rva004175F0AmbientInfo@Drawable@@QAE?AVAudioEventInfoRef@@W4BodyDamageType@@@Z,,0x004175F0,231,game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp,matched,second ambient sound getter of Drawable::startAmbientSound; address-derived name; fallback order is Zero Hour's; per-unit slots 0x5B..0x5E;model=claude-opus-5-6;host=vm
 ?rva00417430AmbientInfo@Drawable@@QAE?AVAudioEventInfoRef@@W4BodyDamageType@@@Z,,0x00417430,351,game/GameEngine/Source/GameClient/GUI/Rva0041ABE0ReplaceResource.cpp,matched,first ambient sound getter of Drawable::startAmbientSound; address-derived name; custom info at +0x10C unless rubble; per-unit slots 0x57..0x5A;model=claude-opus-5-6;host=vm
+?rva00593440@@YA?AURva00593440Record@@PAVObject@@@Z,,0x00593440,482,game/GameEngine/Source/Common/Rva0058D770Rank.cpp,matched,countdown or experience-rank record of an object for the Palantir reader 0x00594740; address-derived name; real caller of the private helper 0x0058B610;model=claude-opus-5-6;host=vm

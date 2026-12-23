@@ -11,6 +11,7 @@
 #include <list>
 #define BFME_GAMELOGIC_LOOKUP_VISIBLE
 #include "Thing/GameLogicObjectLookup.h"
+#include "../../Include/Common/NameKeyType.h"
 
 class Overridable
 {
@@ -31,7 +32,9 @@ class ThingTemplateRankView : public Overridable
 public:
 	char m_pad08[0xd0 - 0x08];
 	unsigned int m_kindOfD0;			//retail +0xd0
-	char m_padD4[0x4d0 - 0xd4];
+	char m_padD4[0x487 - 0xd4];
+	bool m_isTrainable;					//retail +0x487
+	char m_pad488[0x4d0 - 0x488];
 	int m_order4D0;						//retail +0x4d0
 };
 
@@ -50,16 +53,21 @@ public:
 	const T *m_overridable;
 };
 
+class Module;
+
 class Object
 {
 public:
+	Module *findModule(NameKeyType key) const;
 	const ThingTemplateRankView *getTemplate() const { return m_template; }
 
 	void *m_vtbl;
 	OVERRIDE<ThingTemplateRankView> m_template;	//retail +0x04
 	char m_pad08[0x74 - 0x08];
 	int m_id;							//retail +0x74
-	char m_pad78[0x210 - 0x78];
+	char m_pad78[0x94 - 0x78];
+	unsigned int m_status94;			//retail +0x94
+	char m_pad98[0x210 - 0x98];
 	class Gen_001b2030 *m_210;			//retail +0x210
 };
 
@@ -121,7 +129,7 @@ static __declspec(noinline) int rank0058D770(Object *object)
 
 // Retail 0x0058B610, 415 bytes: a static helper with a private register
 // convention (object in ESI, rank out-pointer in EDI, fraction out-pointer in
-// EBX), called directly by the 0x00593440 and 0x00595E60 dumps. It stores the
+// EBX), called directly by 0x00593440 below and the 0x00595E60 dump. It stores the
 // object's experience rank, then the fraction of the way from this level's
 // threshold (ILT 0x0000BC21) to the next level's, clamped to [0,1], or -1
 // when there is no reachable next level. Identity stays address-derived.
@@ -203,16 +211,137 @@ done:
 	return *rank > 1 || *fraction >= 0.0f;
 }
 
-// This caller exists only to make the compiler emit the helper's private
-// convention, as retail's 0x00593440 and 0x00595E60 callers do.
-// ?rva0058B610Caller@@YAMPAVObject@@@Z absent-from-retail
-float rva0058B610Caller(Object *object)
+class NameKeyGenerator
 {
-	int rank;
-	float fraction;
-	if (!rva0058B610(object, &rank, &fraction))
-		return 0.0f;
-	return fraction + rank;
+public:
+	NameKeyType nameToKey(const char *name);
+};
+
+extern NameKeyGenerator *TheNameKeyGenerator;
+
+// Retail 0x001CAF20 through ILT 0x0002BF85: the template an object poses as
+// (SpecialDisguiseUpdate), or null.
+struct Rva004A5E30OverrideView;
+class Rva001CAF20
+{
+public:
+	Rva004A5E30OverrideView *call();
+};
+
+// The two timed updates 0x00593440 asks for keep the end frame at +0x20
+// (LifetimeUpdate::m_dieFrame) and the frame the countdown runs from at +0x24.
+struct Rva00593440UpdateData
+{
+	char m_pad00[0x10];
+	bool m_byte10;						//retail +0x10
+};
+
+struct Rva00593440TimedUpdate
+{
+	void *m_vtbl;
+	const Rva00593440UpdateData *m_moduleData;	//retail +0x04
+	char m_pad08[0x20 - 0x08];
+	unsigned int m_dieFrame;			//retail +0x20
+	unsigned int m_frame24;				//retail +0x24
+};
+
+struct GameLogicFrameView
+{
+	char m_pad00[0x3c];
+	unsigned int m_frame;				//retail +0x3c
+};
+
+extern GameLogic *TheGameLogic;
+
+// The 12-byte record the Palantir reader 0x00594740 shows: 1 is a countdown
+// with its remaining fraction, 0 a rank with its progress, 2 neither.
+struct Rva00593440Record
+{
+	int dword_0;
+	int dword_4;
+	float float_8;
+};
+
+// Retail 0x00593440, 482 bytes: the countdown of a summoned or temporarily
+// defected object, else its experience rank and progress. It is a real caller
+// of 0x0058B610 and makes the compiler emit that helper's private convention.
+// Identity stays address-derived.
+// ?rva00593440@@YA?AURva00593440Record@@PAVObject@@@Z
+Rva00593440Record rva00593440(Object *object)
+{
+	Rva00593440Record result;
+	result.dword_4 = 0;
+	result.float_8 = 0;
+	result.dword_0 = 0;
+
+	unsigned int startFrame;
+	unsigned int endFrame;
+
+	static NameKeyType key_LifetimeUpdate = TheNameKeyGenerator->nameToKey("LifetimeUpdate");
+	Rva00593440TimedUpdate *lifetime = (Rva00593440TimedUpdate *)object->findModule(key_LifetimeUpdate);
+	if (lifetime)
+	{
+		const Rva00593440UpdateData *data = lifetime->m_moduleData;
+		if (!data->m_byte10)
+		{
+			result.dword_0 = 1;
+			startFrame = lifetime->m_frame24;
+			endFrame = lifetime->m_dieFrame;
+			goto countdown;
+		}
+	}
+
+	if (object->m_status94 & 0x20000000)
+	{
+		static NameKeyType key_TemporarilyDefectUpdate = TheNameKeyGenerator->nameToKey("TemporarilyDefectUpdate");
+		Rva00593440TimedUpdate *defect = (Rva00593440TimedUpdate *)object->findModule(key_TemporarilyDefectUpdate);
+		if (defect)
+		{
+			unsigned int dieFrame = defect->m_dieFrame;
+			if (dieFrame > 0)
+			{
+				result.dword_0 = 1;
+				startFrame = defect->m_frame24;
+				endFrame = dieFrame;
+				goto countdown;
+			}
+		}
+	}
+	goto rank;
+
+countdown:
+	if (endFrame > startFrame)
+	{
+		result.float_8 = (float)(endFrame - ((GameLogicFrameView *)TheGameLogic)->m_frame) / (float)(endFrame - startFrame);
+		if (result.float_8 < 0.0f)
+			result.float_8 = 0.0f;
+		else if (result.float_8 > 1.0f)
+			result.float_8 = 1.0f;
+	}
+	else
+		result.dword_0 = 2;
+	goto done;
+
+rank:
+	{
+		bool disguised = false;
+		const ThingTemplateRankView *type = (const ThingTemplateRankView *)((Rva001CAF20 *)object)->call();
+		if (type)
+			disguised = true;
+		else
+			type = object->getTemplate();
+
+		if (type->m_isTrainable && rva0058B610(object, &result.dword_4, &result.float_8))
+		{
+			if (disguised)
+				result.dword_4 = 1;
+			goto done;
+		}
+	}
+	result.dword_0 = 2;
+
+done:
+	return result;
 }
 
 // Retail 0x00594FD0, 308 bytes (ret 4 at +0x131, int3 after): the helper's
@@ -240,14 +369,6 @@ public:
 };
 
 
-
-struct GameLogicRankView
-{
-	char m_pad00[0x3c];
-	unsigned int m_3c;					//retail +0x3c
-};
-
-extern GameLogic *TheGameLogic;
 
 class ThingTemplatePortraitShim;
 class Image;
@@ -277,7 +398,7 @@ void BfmeSubBU::bfmeUnlinkBU(BfmeHostBU *host)
 	entry.rank = rank0058D770(object);
 	entry.zero = 0;
 
-	if (((GameLogicRankView *)TheGameLogic)->m_3c < 6)
+	if (((GameLogicFrameView *)TheGameLogic)->m_frame < 6)
 	{
 		int order = object->getTemplate()->m_order4D0;
 		_STL::list<BfmeRankEntry>::iterator end = m_list.end();
