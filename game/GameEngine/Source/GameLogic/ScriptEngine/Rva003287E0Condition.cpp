@@ -39,22 +39,17 @@ class BfmeScriptEngine_getPlayerMaskFromAsciiString {
 public: unsigned short getPlayerMaskFromAsciiString(const AsciiString &, bool *);
 };
 template<> BitFlags<192>::BitFlags(BitFlags<192>::BogusInitType, Int);
-extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
-extern "C" const int __identifier("??_7PartitionFilterPlayer@@6B@")[];
 class PartitionFilter { public:
- PartitionFilter():m_next(0){ m_vptr=const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
- PartitionFilter(void *vptr):m_next(0){ m_vptr=vptr; }
- ~PartitionFilter(){ m_vptr=const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
- PartitionFilter *link(PartitionFilter*); void *m_vptr; PartitionFilter *m_next;
+ PartitionFilter():m_next(0){} virtual ~PartitionFilter(){} virtual bool allow(Object*)=0;
+ PartitionFilter *link(PartitionFilter*); PartitionFilter *m_next;
 };
 extern const BitFlags<192> KINDOFMASK_NONE;
 class PartitionFilterPlayer:public PartitionFilter {
-public: PartitionFilterPlayer(const Player*p,bool match)
- : PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterPlayer@@6B@"))), m_player(p), m_match(match){}
+public: PartitionFilterPlayer(const Player*p,bool match):m_player(p),m_match(match){} virtual bool allow(Object*);
 private: const Player*m_player; bool m_match;
 };
 class PartitionFilterAcceptByKindOf:public PartitionFilter {
-public: PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&);
+public: PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&); virtual bool allow(Object*);
 private: BitFlags<192> setBits,clearBits;
 };
 class PartitionManager { public: Object *getClosestObject(const Coord3D*,float,int,PartitionFilter*); };

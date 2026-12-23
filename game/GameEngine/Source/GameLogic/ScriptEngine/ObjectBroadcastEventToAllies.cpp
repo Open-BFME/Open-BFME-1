@@ -104,18 +104,15 @@ struct BfmeObjectEventDispatch
 
 void j_000034db();	// ILT onto ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
 
-extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
-extern "C" const int __identifier("??_7PartitionFilterRelationship@@6B@")[];
-
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
-	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
-	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter() : m_next(0) {}
+	virtual ~PartitionFilter() {}
+	virtual bool allow(Object *) { return false; }
+	virtual int getPlayerMask();
 
 	PartitionFilter *link(PartitionFilter *next);
-	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -123,9 +120,19 @@ class PartitionFilterRelationship : public PartitionFilter
 {
 public:
 	PartitionFilterRelationship(Object *object, int flags, bool match)
-		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterRelationship@@6B@"))),
-		  m_object(object), m_flags(flags), m_match(match) {}
-	~PartitionFilterRelationship() {}
+		: m_object(object), m_flags(flags), m_match(match) {}
+	virtual ~PartitionFilterRelationship() {}
+	virtual bool allow(Object *);
+	  // vtable ??_7PartitionFilterRelationship@@6B@ slot [2] = 0x004034DB =
+	  // ?j_000034db, the thunk onto the rowed non-virtual
+	  // ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910). The virtual
+	  // spelling has no ledger row, so an /alternatename is unjudgeable here;
+	  // forward into the pinned thunk instead of inventing a body.
+	  virtual Int getPlayerMask()
+	  {
+	    typedef Int (__fastcall *Call)(void *);
+	    return ((Call)j_000034db)(this);
+	  }
 
 	Object *m_object;
 	int m_flags;

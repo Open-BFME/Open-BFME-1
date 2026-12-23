@@ -32,16 +32,12 @@ class Object;
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
-extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
-extern "C" const int __identifier("??_7PartitionFilterAcceptByKindOf@@6B@")[];
-
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
-	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
-	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
-	void *m_vptr;
+	PartitionFilter() : m_next(0) {}
+	virtual ~PartitionFilter() {}
+	virtual Bool allow(Object *) = 0;
 	PartitionFilter *m_next;
 };
 
@@ -49,8 +45,8 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 {
 public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet, const KindOfMaskType &mustBeClear)
-		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterAcceptByKindOf@@6B@"))),
-		  m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
+		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
+	virtual Bool allow(Object *);
 private:
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
