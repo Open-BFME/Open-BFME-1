@@ -138,9 +138,10 @@ static void doMoveTo( Object *obj, const Coord3D *pos )
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// doSetRallyPoint exact retail body is emitted by
-// GameLogicDispatchDoSetRallyPointThunk.cpp.
-void doSetRallyPoint(Object *, const Coord3D &);
+// doSetRallyPoint: retail takes two more arguments; the matched body is in
+// GameLogicDispatchDoSetRallyPoint.cpp.
+Bool doSetRallyPoint(Object *object, const Coord3D &position,
+	Bool showFeedback, const Object *positionSource);
 
 // ------------------------------------------------------------------------------------------------
 // Lifting doSetRallyPoint out of this file took this static helper with it, but
@@ -390,7 +391,7 @@ void GameLogic::logicMessageDispatcher( GameMessage *msg, void *userData )
 			Coord3D dest = msg->getArgument( 1 )->location;
 			if (obj)
 			{
-				doSetRallyPoint( obj, dest );
+				doSetRallyPoint( obj, dest, TRUE, NULL );
 			}
 
 			break;
