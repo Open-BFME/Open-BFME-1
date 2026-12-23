@@ -99,6 +99,7 @@ public:
 	struct LocalContextT;
 	static void _FunctionAptActionEnd(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionToggleQuality(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
+	static void _FunctionAptActionGotoLabel(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionStopSounds(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionRva008C6E20(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionRva008C6EE0(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
@@ -193,7 +194,7 @@ void aptPopAfter008D1A50(Rva008D19C0Stack *, int);
 void bfmeGo1212(int *, void *);
 void Rva008C5830(void);
 void Greater008CA6A0(Stack008CA6A0 *);
-void d_008d1ca0(void);
+void rva008D1CA0(Rva8D0D80State *, Rva8D0D80Context *);
 void rva8CE890PushNamedString(Rva008AE770Stack *, Rva8CE890Context *);
 void bfmeAppendGlobal8CB020(BfmeStack8CB020 *);
 void rva8CE8D0PushZeroDispatch(Rva8CD130State *, Rva8CD130Context *);
@@ -204,7 +205,6 @@ void bfmeAppendFallback8CAFF0(BfmeStack8CAFF0 *);
 void DispatchLiteral008C5840(void *, const char **);
 void bfmeReadAlignedPair8C5A20(BfmeReadPair8C5A20 *, BfmeReadCursor8C5A20 *);
 void resolveOperand008CE430(void *, Rva008CE430Context *);
-void d_008c5a60(void);
 void rva008CE740(Rva8CE5C0State *, Rva8CE5C0Cursor *);
 void rva8CF1B0ProcessRecord(Rva8CF1B0State *, Rva8CF1B0Cursor *);
 void rva8CE530PopResolve(Rva8CE530State *, Rva8CE530Context *);
@@ -340,7 +340,7 @@ Op g_Va012D5A68[186] =
 	(Op)&AptActionInterpreter::_FunctionRva008CA3A0,	// 0x66
 	(Op)&Greater008CA6A0,	// 0x67
 	0,	// 0x68
-	(Op)&d_008d1ca0,	// 0x69
+	(Op)&rva008D1CA0,	// 0x69
 	0,	// 0x6A
 	0,	// 0x6B
 	0,	// 0x6C
@@ -375,7 +375,7 @@ Op g_Va012D5A68[186] =
 	0,	// 0x89
 	(Op)&AptActionInterpreter::_FunctionAptActionWaitForFrame,	// 0x8A
 	(Op)&resolveOperand008CE430,	// 0x8B
-	(Op)&d_008c5a60,	// 0x8C
+	(Op)&AptActionInterpreter::_FunctionAptActionGotoLabel,	// 0x8C
 	0,	// 0x8D
 	(Op)&rva008CE740,	// 0x8E
 	(Op)&rva8CF1B0ProcessRecord,	// 0x8F

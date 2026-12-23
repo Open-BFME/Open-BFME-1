@@ -1,11 +1,11 @@
-// ?d_008d1ca0@@YAXXZ
-// partial score=0.6062 date=2026-10-09
-#include <new>
+// cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
 // Apt's dispatch table at VA 0x012D5A68 points to this body from slot 105.
-// Its action identity is unproven, so the source name remains address-derived.
-//
-// cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
+// Opcode 0x69 is ActionExtends in the SWF bytecode, which fits what the body does;
+// no retail string names the function, so the source name remains address-derived.
+// It creates an object, gives each of the top two stack values a 0x1C-byte
+// holder if it has none, stores the object in the lower value and the upper
+// value's holder in the object, and pops both values.
 
 class Rva8D0D80String;
 class Rva8D0D80Value
@@ -58,9 +58,18 @@ public:
 	virtual char bfmeKind();
 };
 
+class Rva89ACB0Holder;
+
 class Gen_00899320
 {
 public:
+	// The low bit of the stored pointer is a flag.
+	__forceinline Rva89ACB0Holder *getHeld() const
+	{
+		unsigned int held = m_bfmeTagged;
+		held &= ~1U;
+		return (Rva89ACB0Holder *)held;
+	}
 	void bfmeSet(BfmeTaggedItem *value);
 	int m_bfmeFields[3];
 	unsigned int m_bfmeTagged;
@@ -129,7 +138,6 @@ public:
 class BfmeBase99CB0
 {
 public:
-	// ??0BfmeBase99CB0@@QAE@XZ absent-from-retail
 	__forceinline BfmeBase99CB0()
 	{
 		unsigned int flags = m_flags;
@@ -142,9 +150,12 @@ protected:
 	unsigned int m_flags;
 };
 
+extern void *Rva00897560(unsigned int bytes);
+
 class Rva89ACB0Holder : public BfmeBase99CB0
 {
 public:
+	static void *operator new(unsigned int bytes) { return Rva00897560(bytes); }
 	Rva89ACB0Holder(BfmeHeld99CB0 *held);
 	virtual ~Rva89ACB0Holder();
 private:
@@ -155,10 +166,8 @@ private:
 typedef char CheckHolderSize[sizeof(Rva89ACB0Holder) == 0x1c ? 1 : -1];
 
 extern char g_rva8D0D80CreateTag;
-extern void *Rva00897560(unsigned int bytes);
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned int bytes);
 
-// ?rva008D1CA0@@YAXPAVRva8D0D80State@@PAURva8D0D80Context@@@Z present-unmatched
 void rva008D1CA0(Rva8D0D80State *state, Rva8D0D80Context *context)
 {
 	Rva8D0D80Value *top = state->m_stack[state->m_count - 1];
@@ -171,25 +180,19 @@ void rva008D1CA0(Rva8D0D80State *state, Rva8D0D80Context *context)
 	if (created != 0 && ((Gen_008C5E80 *)top)->bfmeIsKind() &&
 		((Gen_008C5E80 *)under)->bfmeIsKind())
 	{
-		unsigned int topHeld = topView->slot18()->m_bfmeTagged & ~1U;
-		unsigned int underHeld = underView->slot18()->m_bfmeTagged & ~1U;
+		Rva89ACB0Holder *topHeld;
+		Rva89ACB0Holder *underHeld;
+		topHeld = topView->slot18()->getHeld();
+		underHeld = underView->slot18()->getHeld();
 		if (topHeld == 0)
 		{
-			Rva89ACB0Holder *holder =
-				(Rva89ACB0Holder *)Rva00897560(0x1c);
-			if (holder != 0)
-				holder = new (holder) Rva89ACB0Holder((BfmeHeld99CB0 *)top);
-			topHeld = (unsigned int)holder;
-			topView->slot18()->bfmeSet((BfmeTaggedItem *)holder);
+			topHeld = new Rva89ACB0Holder((BfmeHeld99CB0 *)top);
+			topView->slot18()->bfmeSet((BfmeTaggedItem *)topHeld);
 		}
-
 		if (underHeld == 0)
 		{
-			Rva89ACB0Holder *holder =
-				(Rva89ACB0Holder *)Rva00897560(0x1c);
-			if (holder != 0)
-				holder = new (holder) Rva89ACB0Holder((BfmeHeld99CB0 *)under);
-			underView->slot18()->bfmeSet((BfmeTaggedItem *)holder);
+			underHeld = new Rva89ACB0Holder((BfmeHeld99CB0 *)under);
+			underView->slot18()->bfmeSet((BfmeTaggedItem *)underHeld);
 		}
 
 		topView->slot20(1);
@@ -197,7 +200,7 @@ void rva008D1CA0(Rva8D0D80State *state, Rva8D0D80Context *context)
 		underView->slot18()->bfmeSet((BfmeTaggedItem *)created);
 		((Rva008D1CA0ResultView *)created)->slot18()->bfmeSet((BfmeTaggedItem *)topHeld);
 		unsigned int *holderSlot = (unsigned int *)Rva008C5D70Alloc(4);
-		*holderSlot = topHeld;
+		*holderSlot = (unsigned int)topHeld;
 		underView->slot40(holderSlot, 1);
 	}
 
