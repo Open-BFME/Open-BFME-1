@@ -22690,5 +22690,25 @@
   "after_sha256": "e7949f94b3d99272607a6600b8e701b295169fa7978fe21419c65297059a7cb0",
   "evidence": "targets/game/reverse/identity_evidence/00161dc0-buildlistinfo-gettemplatename.md",
   "reason": "False pairing during removal of the duplicate accessor. SidesList.cpp is unchanged and includes GameLogic/SidesList.h, which defines BuildListInfo::getTemplateName. The original decorated name and the +8 string copy at 0x00161DC0 both remain. Rva00194150Table was already present as the lookup table whose getIndexedRecord takes a BuildListInfo reference."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+  "old_name": "AsciiString",
+  "new_name": "BfmeEvaluatePlayerTemplateView",
+  "before_sha256": "0ea8cfe390317caa08bc80e272033327ab69bdbb7d4446bde0fca6e8bdcc210d",
+  "after_sha256": "84b879f2bde135646a50fac50aebd9aa94a266a0b73f32e2bbcf748efa4d4ce4",
+  "evidence": "targets/game/reverse/identity_evidence/004a2500-beacon-template-local.md",
+  "reason": "Not a rename. One local changed from a reference to the beacon name to a pointer to the player template that holds it because retail keeps that pointer in EDI across the call. AsciiString is still the type of beaconTemplate and of the compared name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004a2500.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+  "old_name": "AsciiString",
+  "new_name": "BfmeEvaluatePlayerTemplateView",
+  "before_sha256": "866786846f79a226d5d17ca36eaf34926df66d3da707acb1f783e774d10f07f5",
+  "after_sha256": "84b879f2bde135646a50fac50aebd9aa94a266a0b73f32e2bbcf748efa4d4ce4",
+  "evidence": "targets/game/reverse/identity_evidence/004a2500-beacon-template-local.md",
+  "reason": "Not a rename. One local changed from a reference to the beacon name to a pointer to the player template that holds it because retail keeps that pointer in EDI across the call. AsciiString is still the type of beaconTemplate and of the compared name."
  }
 ]

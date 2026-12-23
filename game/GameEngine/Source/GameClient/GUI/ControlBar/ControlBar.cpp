@@ -3853,7 +3853,8 @@ void ControlBar::showSpecialPowerShortcut( void )
 // exit switches to it instead; a non-controllable selection falls through to
 // the normal evaluation; and the under-construction test became three checks.
 // switchToContext above is expanded in place by the compiler for the
-// multi-select and OCL-timer arms, as retail has it.
+// multi-select and OCL-timer arms, as retail has it.  BFME 2 twin:
+// ControlBarRva0031D230.cpp, which gave the playersKnown test.
 
 // ControlBar+0x24 holds the UI dirty flag in BFME.
 struct BfmeEvaluateContextControlBarView
@@ -4028,8 +4029,17 @@ public:
 // template name; retail reads the player template before the thing template.
 static __forceinline Int bfmeCompareBeaconTemplate(Object *obj)
 {
-	const AsciiString &beacon = ((BfmeEvaluatePlayerView *)obj->getControllingPlayer())->playerTemplate->beaconTemplate;
-	return beacon.compare(((const BfmeEvaluateThingTemplateView *)obj->getTemplate())->name);
+	const BfmeEvaluatePlayerTemplateView *pt = ((BfmeEvaluatePlayerView *)obj->getControllingPlayer())->playerTemplate;
+	const AsciiString &tt = ((const BfmeEvaluateThingTemplateView *)obj->getTemplate())->name;
+	return pt->beaconTemplate.compare(tt);
+}
+
+// The same comparison as the last test spells it: retail keeps the player there.
+static __forceinline Int bfmeCompareBeaconTemplateOfPlayer(Object *obj)
+{
+	const BfmeEvaluatePlayerView *player = (const BfmeEvaluatePlayerView *)obj->getControllingPlayer();
+	const AsciiString &name = ((const BfmeEvaluateThingTemplateView *)obj->getTemplate())->name;
+	return player->playerTemplate->beaconTemplate.compare(name);
 }
 
 void ControlBar::evaluateContextUI( void )
@@ -4066,7 +4076,7 @@ void ControlBar::evaluateContextUI( void )
 			return;
 		}
 		Object *obj = (Object *)((BfmeContextSwitchDrawableView *)draw)->object;
-		if( !obj )
+		if( obj == NULL )
 		{
 			switchToContext( CB_CONTEXT_NONE, NULL );
 			return;
@@ -4086,7 +4096,7 @@ void ControlBar::evaluateContextUI( void )
 				switchToContext( (ControlBarContext)4, draw );
 
 				Player *localPlayer = (Player *)((BfmeShortcutPlayerList *)ThePlayerList)->getLocalPlayer();
-				if( contain->slot49() && contain->slot51() == localPlayer )
+				if( contain && contain->slot49() && contain->slot51() == localPlayer )
 				{
 					switchToContext( (ControlBarContext)3, draw );
 					return;
@@ -4095,7 +4105,9 @@ void ControlBar::evaluateContextUI( void )
 				const Player *otherPlayer = contain->getApparentControllingPlayer( localPlayer );
 				if( !otherPlayer )
 					otherPlayer = obj->getControllingPlayer();
-				if( !((BfmeShortcutPlayerList *)ThePlayerList)->getLocalPlayer() || !otherPlayer )
+				Player *player = (Player *)((BfmeShortcutPlayerList *)ThePlayerList)->getLocalPlayer();
+				Bool playersKnown = player && otherPlayer;
+				if( !playersKnown )
 				{
 					switchToContext( CB_CONTEXT_NONE, NULL );
 					return;
@@ -4128,36 +4140,33 @@ void ControlBar::evaluateContextUI( void )
 	}
 
 	Object *obj = (Object *)((BfmeContextSwitchDrawableView *)drawToEvaluateFor)->object;
-	if( obj == NULL || ((BFMEActionObject *)obj)->testStatus( 0x13 ) )
+	if( !obj || ((BFMEActionObject *)obj)->testStatus( 0x13 ) )
 	{
 		switchToContext( CB_CONTEXT_NONE, NULL );
 		return;
 	}
 
 	static const NameKeyType key_OCLUpdate = NAMEKEY( "OCLUpdate" );
-	OCLUpdate *update = (OCLUpdate*)obj->findUpdateModule( key_OCLUpdate );
+	UpdateModule *update = (UpdateModule *)obj->findUpdateModule( key_OCLUpdate );
 
 	if( obj->isKindOf( (KindOfType)0x95 ) )
 	{
 		Real multiplier = 0.0f;
 		if( ((BfmeEvaluateContextCalls *)obj)->getAttributeModifierMultiplier( 3, &multiplier ) && multiplier == 0.0f )
 		{
-			switchToContext( (ControlBarContext)6, drawToEvaluateFor );
-			return;
+			goto underConstruction;
 		}
 	}
 	if( ((BFMESelectionStatusBits *)obj)->test( 0xd0 ) )
 	{
-		switchToContext( (ControlBarContext)6, drawToEvaluateFor );
-		return;
+		goto underConstruction;
 	}
 	if( ((BFMEActionObject *)obj)->testStatus( 2 ) )
 	{
 		BfmeEvaluateCompletionInterface *completion = ((BfmeEvaluateContextCalls *)obj)->getCompletionInterface();
 		if( completion && ( completion->slot13() || completion->slot10() ) )
 		{
-			switchToContext( (ControlBarContext)6, drawToEvaluateFor );
-			return;
+			goto underConstruction;
 		}
 	}
 	else
@@ -4165,15 +4174,22 @@ void ControlBar::evaluateContextUI( void )
 		BfmeEvaluateCompletionInterface *completion = ((BfmeEvaluateContextCalls *)obj)->getCompletionInterface();
 		if( completion && completion->slot10() )
 		{
-			switchToContext( (ControlBarContext)6, drawToEvaluateFor );
-			return;
+			goto underConstruction;
 		}
 	}
+
+	goto evaluateContain;
+underConstruction:
+	switchToContext( (ControlBarContext)6, drawToEvaluateFor );
+	return;
+evaluateContain:
 
 	BfmeEvaluateContain *cmi = ((BfmeEvaluateObjectView *)obj)->contain;
 	if( cmi && cmi->isGarrisonable() && obj->getCommandSetString().isEmpty() )
 	{
-		Relationship relationship = ((Player *)((BfmeShortcutPlayerList *)ThePlayerList)->getLocalPlayer())->getRelationship( ((BfmeEvaluateObjectView *)obj)->team );
+		Player *localPlayer = (Player *)((BfmeShortcutPlayerList *)ThePlayerList)->getLocalPlayer();
+		const Team *team = ((BfmeEvaluateObjectView *)obj)->team;
+		Relationship relationship = localPlayer->getRelationship( team );
 		if( obj->isLocallyControlled() == TRUE || relationship == NEUTRAL )
 			switchToContext( (ControlBarContext)2, drawToEvaluateFor );
 	}
@@ -4187,11 +4203,14 @@ void ControlBar::evaluateContextUI( void )
 	}
 	else if( obj->getControllingPlayer()
 			&& ((BfmeEvaluatePlayerView *)obj->getControllingPlayer())->playerTemplate
-			&& bfmeCompareBeaconTemplate( obj ) == 0 )
+			&& bfmeCompareBeaconTemplateOfPlayer( obj ) == 0 )
 	{
 		switchToContext( (ControlBarContext)5, drawToEvaluateFor );
 	}
 	else
+	{
 		switchToContext( CB_CONTEXT_NONE, drawToEvaluateFor );
+		return;
+	}
 
 }  // end evaluateContextUI
