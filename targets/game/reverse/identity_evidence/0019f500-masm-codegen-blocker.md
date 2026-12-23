@@ -36,3 +36,7 @@ relocation slots).
 
 Reopen as C++ only with a reconstruction compiled byte-identical, or a
 detected caller resolving the ABI.
+
+## Reopened and closed as C++, 2026-12-23
+
+`game/GameEngine/Source/GameLogic/Map/Rva0019F500LoadCastleTemplates.cpp` compiles byte-identical, so the MASM dump is gone. The two bytes at +0xDC/+0xE0 were not decided by the call before them. VC7.1 hands out scratch registers for `lea`/`push` pairs in rotation, and one more named reference earlier in the loop (`const AsciiString &mapName = *it;`) shifts that rotation. All earlier experiments changed the statements next to the two bytes.
