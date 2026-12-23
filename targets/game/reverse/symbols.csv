@@ -87931,7 +87931,6 @@ name,address,notes
 ?rva001B3E50@GhostObject@@UBEHXZ,0x001B3E50,GhostObject override of virtual-base slot 4 of vtable 0x00D1CF8C; W3DGhostObject's vtordisp{-4,0x98} thunk 0x006BCB10 and GhostObject's own thunk 0x001B3E40 jump here through ILT 0x000302DD; method name address-derived
 ?rva001B9D00@Rva001B9D00Mover@@QAEXPAVObject@@PBUCoord3D@@MM@Z,0x001B9D00,abi-view=?d_001b9d00@@YAXXZ;RVA-qualified typed call view; dispatcher 0x001BC820 and parent raw callee ABI verified; direct body 0x001B9D00
 ?rva001BA1C0@Rva001BA1C0Handler@@QAEXPAVObject@@PBUCoord3D@@@Z,0x001BA1C0,abi-view=?behavior@Rva001BA1C0Handler@@QAE_NPAXPBUCoord3D@@@Z;RVA-qualified typed call view; dispatcher 0x001BC820 and parent raw callee ABI verified; direct body 0x001BA1C0
-?rva001BB530@Rva001BB530Mover@@QAEXPAVObject@@PBUCoord3D@@MM@Z,0x001BB530,abi-view=?d_001bb530@@YAXXZ;RVA-qualified typed call view; dispatcher 0x001BC820 and parent raw callee ABI verified; direct body 0x001BB530; ret16 at +0x536
 ?rva001BD790@BfmeSub1CC_EC3@@QAEXM@Z,0x00032A24,ILT jumping to the unclaimed 24-byte locomotor body that lowers the float at +0x3C to its argument (thiscall ret 4); called by Object::rva001CC250 (0x001CC250) on AI+0x1CC right before cache1B4980; address-derived name
 ?rva001BE310@Object@@QBEHHPBV1@PBVCoord3D@@H@Z,0x001BE310,CommandXlat witnessed call 0x5a8981; callee ABI inspected; build/gap_005ade0d/PIN_EVIDENCE.md
 ?rva001BF830@BfmeVisionBonusHolder@@QBEPAVBfmeVisionBonusSource@@XZ,0x000202ED,abi-view=?findAttributeModifierPoolUpdate@Object@@ABEPAVAttributeModifierPoolUpdate@@XZ;TU-local Object.cpp ABI view of Object::findAttributeModifierPoolUpdate
@@ -92413,7 +92412,9 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??C?$_Rb_tree_iterator@U?$pair@$$CBKK@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKK@_STL@@@2@@_STL@@QBEPAU?$pair@$$CBKK@1@XZ,0x0002FBF8,ILT 0x0002FBF8 -> 0x0006E3A0; iterator operator-> in Rva00077E90ReceiverMethod
 ??0UpgradeMux@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; FireWeaponWhenDamagedBehavior ctor calls it on +0x20 subobject
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
+??1?$vector@UGen_t_004019b0_m4pod@@V?$allocator@UGen_t_004019b0_m4pod@@@_STL@@@_STL@@QAE@XZ,0x0002AB7B,ILT thunk to 0x001B77D0; the vector destructor called at 0x001BB7AC on the portal list that 0x00401B10 fills
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+?rva001B8400@Rva001B8400Locomotor@@QAEXPAVObject@@PBUCoord3D@@MPAM@Z,0x001B8400,abi-view=?d_001b8400@@YAXXZ;RVA-qualified typed call view; the four words match the bits passed by copyMatrixAndGo 0x001B9C50; ret16
 ?rva001E9380@WeaponTemplate@@QAEXPBVObject@@PBUCoord3D@@W4WeaponSlotType@@HPAV2@H1ABVWeaponBonus@@_NPAVWeapon@@PAH@Z,0x000425C3,ILT thunk to 0x001E9380; called by 0x001E9FD0 with these eleven arguments
 ?rva001E9FD0@Weapon@@QAE_NPBVObject@@PBUCoord3D@@PAV2@H1_N3IPAH@Z,0x00030A8A,ILT thunk to 0x001E9FD0; called by WeaponStore::createAndFireTempWeapon at 0x001EAAD0
