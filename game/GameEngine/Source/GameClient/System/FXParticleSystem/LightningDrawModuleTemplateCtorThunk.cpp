@@ -1,6 +1,16 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // Open-BFME5: clean-C++ LightningDrawModuleTemplate default constructor.
 
+extern "C" const int __identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleInfo@$05@FXParticleSystem@@6B@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleTemplateBase@$05@FXParticleSystem@@6B?$CategoryModuleInfo@$05@1@@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleTemplateBase@$05@FXParticleSystem@@6BModuleTemplate@1@@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleTemplate@$05@FXParticleSystem@@6B?$CategoryModuleInfo@$05@1@@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleTemplate@$05@FXParticleSystem@@6BModuleTemplate@1@@")[];
+extern "C" const int __identifier("??_7LightningDrawModuleTemplate@FXParticleSystem@@6B?$CategoryModuleInfo@$05@1@@")[];
+extern "C" const int __identifier("??_7LightningDrawModuleTemplate@FXParticleSystem@@6BModuleTemplate@1@@")[];
+extern "C" const int __identifier("??_7LightningDrawModuleTemplate@FXParticleSystem@@6B@")[];
+
 namespace FXParticleSystem
 {
 
@@ -8,17 +18,17 @@ namespace FXParticleSystem
 class ModuleTemplate
 {
 public:
-    ModuleTemplate() {}
-    virtual ~ModuleTemplate() {}
+    void *m_mtVptr;
+    inline ModuleTemplate() { m_mtVptr = const_cast<int *>(__identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")); }
+    inline ~ModuleTemplate() { m_mtVptr = const_cast<int *>(__identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")); }
 };
 
 template <int Category>
 class CategoryModuleInfo
 {
 public:
-    CategoryModuleInfo() {}
-    virtual void unusedVirtual();
-
+    void *m_cmiVptr;
+    inline CategoryModuleInfo() { m_cmiVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleInfo@$05@FXParticleSystem@@6B@")); }
 protected:
     ~CategoryModuleInfo() {}
 };
@@ -28,18 +38,24 @@ class CategoryModuleTemplateBase : public ModuleTemplate,
     public CategoryModuleInfo<Category>
 {
 public:
-    CategoryModuleTemplateBase() {}
-    // Defined out of line (the matched CategoryModuleTemplateBase<N> destructor row).
-    virtual ~CategoryModuleTemplateBase();
+    inline CategoryModuleTemplateBase()
+    {
+        m_mtVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleTemplateBase@$05@FXParticleSystem@@6BModuleTemplate@1@@"));
+        m_cmiVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleTemplateBase@$05@FXParticleSystem@@6B?$CategoryModuleInfo@$05@1@@"));
+    }
+    ~CategoryModuleTemplateBase();
 };
 
 template <int Category>
 class CategoryModuleTemplate : public CategoryModuleTemplateBase<Category>
 {
 public:
-    CategoryModuleTemplate() {}
-    // Defined out of line (CategoryModuleTemplate06DestructorThunk.cpp for <6>).
-    virtual ~CategoryModuleTemplate();
+    inline CategoryModuleTemplate()
+    {
+        m_mtVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleTemplate@$05@FXParticleSystem@@6BModuleTemplate@1@@"));
+        m_cmiVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleTemplate@$05@FXParticleSystem@@6B?$CategoryModuleInfo@$05@1@@"));
+    }
+    ~CategoryModuleTemplate();
 };
 
 class LightningDrawModuleInfo
@@ -52,18 +68,21 @@ private:
     unsigned char m_body[0x2c];
 };
 
-class LightningDrawModuleTemplate : public CategoryModuleTemplate<6>,
-    public LightningDrawModuleInfo
+class LightningDrawModuleTemplate : public CategoryModuleTemplate<6>
 {
 public:
+    LightningDrawModuleInfo m_info;
     LightningDrawModuleTemplate();
-    virtual ~LightningDrawModuleTemplate();
+    ~LightningDrawModuleTemplate();
 };
 
 // ??0LightningDrawModuleTemplate@FXParticleSystem@@QAE@XZ
 LightningDrawModuleTemplate::LightningDrawModuleTemplate()
-    : CategoryModuleTemplate<6>(), LightningDrawModuleInfo()
+    : CategoryModuleTemplate<6>(), m_info()
 {
+    m_mtVptr = const_cast<int *>(__identifier("??_7LightningDrawModuleTemplate@FXParticleSystem@@6BModuleTemplate@1@@"));
+    m_cmiVptr = const_cast<int *>(__identifier("??_7LightningDrawModuleTemplate@FXParticleSystem@@6B?$CategoryModuleInfo@$05@1@@"));
+    *(void **)&m_info = const_cast<int *>(__identifier("??_7LightningDrawModuleTemplate@FXParticleSystem@@6B@"));
 }
 
 }

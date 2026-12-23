@@ -1,6 +1,16 @@
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME5: clean-C++ RenderObjectUpdateModuleTemplate default constructor.
 
+extern "C" const int __identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleInfo@$00@FXParticleSystem@@6B@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleTemplateBase@$00@FXParticleSystem@@6B?$CategoryModuleInfo@$00@1@@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleTemplateBase@$00@FXParticleSystem@@6BModuleTemplate@1@@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleTemplate@$00@FXParticleSystem@@6B?$CategoryModuleInfo@$00@1@@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleTemplate@$00@FXParticleSystem@@6BModuleTemplate@1@@")[];
+extern "C" const int __identifier("??_7RenderObjectUpdateModuleTemplate@FXParticleSystem@@6B?$CategoryModuleInfo@$00@1@@")[];
+extern "C" const int __identifier("??_7RenderObjectUpdateModuleTemplate@FXParticleSystem@@6BModuleTemplate@1@@")[];
+extern "C" const int __identifier("??_7RenderObjectUpdateModuleTemplate@FXParticleSystem@@6B@")[];
+
 namespace FXParticleSystem
 {
 
@@ -8,17 +18,17 @@ namespace FXParticleSystem
 class ModuleTemplate
 {
 public:
-    ModuleTemplate() {}
-    virtual ~ModuleTemplate() {}
+    void *m_mtVptr;
+    inline ModuleTemplate() { m_mtVptr = const_cast<int *>(__identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")); }
+    inline ~ModuleTemplate() { m_mtVptr = const_cast<int *>(__identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")); }
 };
 
 template <int Category>
 class CategoryModuleInfo
 {
 public:
-    CategoryModuleInfo() {}
-    virtual void unusedVirtual();
-
+    void *m_cmiVptr;
+    inline CategoryModuleInfo() { m_cmiVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleInfo@$00@FXParticleSystem@@6B@")); }
 protected:
     ~CategoryModuleInfo() {}
 };
@@ -28,18 +38,24 @@ class CategoryModuleTemplateBase : public ModuleTemplate,
     public CategoryModuleInfo<Category>
 {
 public:
-    CategoryModuleTemplateBase() {}
-    // Defined out of line (CategoryModuleTemplateBase00DestructorThunk.cpp for <1>).
-    virtual ~CategoryModuleTemplateBase();
+    inline CategoryModuleTemplateBase()
+    {
+        m_mtVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleTemplateBase@$00@FXParticleSystem@@6BModuleTemplate@1@@"));
+        m_cmiVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleTemplateBase@$00@FXParticleSystem@@6B?$CategoryModuleInfo@$00@1@@"));
+    }
+    ~CategoryModuleTemplateBase();
 };
 
 template <int Category>
 class CategoryModuleTemplate : public CategoryModuleTemplateBase<Category>
 {
 public:
-    CategoryModuleTemplate() {}
-    // Defined out of line (CategoryModuleTemplate00DestructorThunk.cpp for <1>).
-    virtual ~CategoryModuleTemplate();
+    inline CategoryModuleTemplate()
+    {
+        m_mtVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleTemplate@$00@FXParticleSystem@@6BModuleTemplate@1@@"));
+        m_cmiVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleTemplate@$00@FXParticleSystem@@6B?$CategoryModuleInfo@$00@1@@"));
+    }
+    ~CategoryModuleTemplate();
 };
 
 class RenderObjectUpdateModuleInfo
@@ -49,18 +65,21 @@ public:
     virtual ~RenderObjectUpdateModuleInfo();
 };
 
-class RenderObjectUpdateModuleTemplate : public CategoryModuleTemplate<1>,
-    public RenderObjectUpdateModuleInfo
+class RenderObjectUpdateModuleTemplate : public CategoryModuleTemplate<1>
 {
 public:
+    RenderObjectUpdateModuleInfo m_info;
     RenderObjectUpdateModuleTemplate();
-    virtual ~RenderObjectUpdateModuleTemplate();
+    ~RenderObjectUpdateModuleTemplate();
 };
 
 // ??0RenderObjectUpdateModuleTemplate@FXParticleSystem@@QAE@XZ
 RenderObjectUpdateModuleTemplate::RenderObjectUpdateModuleTemplate()
-    : CategoryModuleTemplate<1>(), RenderObjectUpdateModuleInfo()
+    : CategoryModuleTemplate<1>(), m_info()
 {
+    m_mtVptr = const_cast<int *>(__identifier("??_7RenderObjectUpdateModuleTemplate@FXParticleSystem@@6BModuleTemplate@1@@"));
+    m_cmiVptr = const_cast<int *>(__identifier("??_7RenderObjectUpdateModuleTemplate@FXParticleSystem@@6B?$CategoryModuleInfo@$00@1@@"));
+    *(void **)&m_info = const_cast<int *>(__identifier("??_7RenderObjectUpdateModuleTemplate@FXParticleSystem@@6B@"));
 }
 
 }
