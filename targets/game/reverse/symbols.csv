@@ -92422,3 +92422,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
 ??1WeaponRecoilInfoVectorRva00769710@@QAE@XZ,0x00035972,vector destructor callback of the model draw constructor 0x00773360; ILT to 0x0076A8E0
+?rva00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called at 0x006A56A0 +0x65 on PlayingAudio references

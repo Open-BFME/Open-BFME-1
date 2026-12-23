@@ -34,8 +34,8 @@ private:
 };
 
 extern void b_006a56a0();
-// Retail 0x006A56A0 is the matched dump row ?d_006a56a0@@YAXXZ.
-#pragma comment(linker, "/alternatename:?b_006a56a0@@YAXXZ=?d_006a56a0@@YAXXZ")
+// Retail 0x006A56A0 is Rva006A56A0PromoteQueued.cpp.
+#pragma comment(linker, "/alternatename:?b_006a56a0@@YAXXZ=?rva006A56A0@Rva006A56A0@@QAEXHHH@Z")
 typedef void (Rva006A57D0Owner::*Rva006A57D0Notify)(int, int, int);
 
 void Rva006A57D0Owner::process(int index, int threshold, int level, int extra)

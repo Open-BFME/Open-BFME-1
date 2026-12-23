@@ -37759,7 +37759,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0069f5d0@@YAXXZ,,0x0069F5D0,295,game/gen_asm/d_00693e20.asm,matched,gen-dump;ghidra=FUN_00a9f5d0
 ?d_006a20d0@@YAXXZ,,0x006A20D0,1323,game/gen_asm/d_00610140.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00aa20d0
 ?d_006a28d0@@YAXXZ,,0x006A28D0,502,game/gen_small/dumps_000.cpp,matched,gen-dump;ghidra=FUN_00aa28d0
-?d_006a56a0@@YAXXZ,,0x006A56A0,237,game/gen_asm/d_006a0bb0.asm,matched,gen-dump;ghidra=FUN_00aa56a0
 ?d_006a59f0@@YAXXZ,,0x006A59F0,904,game/gen_asm/d_00685910.asm,matched,gen-dump;switch-carved start=int3-aligned end=switch-table+int3 refs=0
 ?d_006a8540@@YAXXZ,,0x006A8540,852,game/gen_asm/d_006a0bb0.asm,matched,gen-dump;ghidra=FUN_00aa8540
 ?d_006a8970@@YAXXZ,,0x006A8970,875,game/gen_asm/d_006a0bb0.asm,matched,gen-dump;ghidra=FUN_00aa8970
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?create@Rva0060ACB0@@QAEPAVRva0060ACB0Object@@ABVAsciiString@@MMPAVRva0060ACB0Record@@H_N@Z,,0x0060ACB0,648,game/GameEngine/Source/GameClient/LivingWorldArmyVisualRva0060ACB0.cpp,matched,Living World map object factory from a description record; address-derived class name; file evidence LivingWorldArmyVisual.cpp;model=claude-opus-5-6;host=vm
 ?getModelVertices@W3DFloor@@IAEHPAUVertexFormatXYZNDUV1@@HABVMatrix3D@@PAVMeshClass@@@Z,,0x006F83F0,618,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DFloorGetModelVertices.cpp,matched,W3DFloor vertex builder; name confirmed by the ILT oracle; same job as Zero Hour W3DBridge::getModelVertices;model=claude-opus-5-6;host=vm
 ?doLighting@W3DFloor@@IAEIPBUTerrainLighting@GlobalData@@PBVVector3@@IMI@Z,,0x006F7DA0,610,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeLighting_006F7DA0.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/006F7DA0.md;W3DFloor per-vertex lighting; name confirmed by the ILT oracle; callee=?Inv_Sqrt@WWMath@SIMM@Z;callee=__ftol2;model=claude-opus-5-6;host=vm
+?rva006A56A0@Rva006A56A0@@QAEXHHH@Z,,0x006A56A0,237,game/GameEngineDevice/Source/MilesAudioDevice/Rva006A56A0PromoteQueued.cpp,matched,MilesAudioManager.cpp queue promotion; address-derived names; caller 0x006A57D0;model=claude-opus-5-6;host=vm
