@@ -11757,6 +11757,7 @@ name,address,notes
 ??_C@_0BD@DBNDJOLH@Render?4UseCloudMap?$AA@,0x0107FC08,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00092D70 calls; autopin
 ??_C@_0BD@DGPNODDD@StructuresPoorRate?$AA@,0x00C95620,Retail AI FieldParse table VA 0x01094B00 slot 7; complete compiler literal StructuresPoorRate including NUL equals retail at VA 0x01095620; evidence build/rlink/ai-fieldparse-1791427446/retail-initializer-and-abi-fixed.log; model=gpt-6.1-sol
 ??_C@_0BD@DHJNDKKC@DefaultMovieVolume?$AA@,0x00C823E0,Retail AudioSettings field-parse table VA 0x01081D60 entry; compiler string literal DefaultMovieVolume equals retail at VA 0x010823E0
+??_C@_0BD@DJFCOJHN@objectSoundAmbient?$AA@,0x0107D0C8,"string literal ""objectSoundAmbient"" (19 bytes with NUL, verified in retail .rdata); the name pointer of TheKey_objectSoundAmbient at VA 0x012A78C8; evidence=identity_evidence/012a78c8-012a7908-sound-ambient-keys.md"
 ??_C@_0BD@DJIKDCPG@SPECIAL_WEAPON_TWO?$AA@,0x00C74058,Retail model-condition name table RVA 0x00EA6918 slot 234 points to VA 0x01074058; full compiler literal SPECIAL_WEAPON_TWO including NUL equals retail
 ??_C@_0BD@FHIKJCBN@SPECIAL_WEAPON_ONE?$AA@,0x00C74070,Retail model-condition name table RVA 0x00EA6918 slot 233 points to VA 0x01074070; full compiler literal SPECIAL_WEAPON_ONE including NUL equals retail
 ??_C@_0BD@FLICGECO@DefaultMusicVolume?$AA@,0x00C823F8,Retail AudioSettings field-parse table VA 0x01081D60 entry; compiler string literal DefaultMusicVolume equals retail at VA 0x010823F8
@@ -11993,6 +11994,7 @@ name,address,notes
 ??_C@_0BI@PGJBFKDA@PropagandaTowerBehavior?$AA@,0x00C909C8,pool-glue cascade static (back-solved)
 ??_C@_0BJ@CGIOOCJB@TowerObjectNameFromRight?$AA@,0x00D14E40,Retail TerrainRoadType::m_terrainBridgeFieldParseTable table VA 0x01114BF0 entry; compiler string literal TowerObjectNameFromRight equals retail at VA 0x01114E40
 ??_C@_0BJ@DBFBKFPL@InfantryPathfindDiameter?$AA@,0x00C95354,Retail AI FieldParse table VA 0x01094B00 slot 35; complete compiler literal InfantryPathfindDiameter including NUL equals retail at VA 0x01095354; evidence build/rlink/ai-fieldparse-1791427446/retail-initializer-and-abi-fixed.log; model=gpt-6.1-sol
+??_C@_0BJ@DJMHMOPG@objectSoundAmbientVolume?$AA@,0x0107D168,"string literal ""objectSoundAmbientVolume"" (25 bytes with NUL, verified in retail .rdata); the name pointer of TheKey_objectSoundAmbientVolume at VA 0x012A78F0; evidence=identity_evidence/012a78c8-012a7908-sound-ambient-keys.md"
 ??_C@_0BJ@DMGODKN@AssaultTransportAIUpdate?$AA@,0x00C90720,pool-glue cascade static (back-solved)
 ??_C@_0BJ@ENACCFGI@BattleMarkerCreatedSound?$AA@,0x00D1691C,Retail LivingWorldMapInfo field table VA 0x01116000 entry; compiler string literal BattleMarkerCreatedSound equals retail at VA 0x0111691C
 ??_C@_0BJ@GEDHODBG@WEAPONSET_PLAYER_UPGRADE?$AA@,0x00C74F34,Retail model-condition name table RVA 0x00EA6918 slot 17 points to VA 0x01074F34; full compiler literal WEAPONSET_PLAYER_UPGRADE including NUL equals retail
@@ -12009,6 +12011,7 @@ name,address,notes
 ??_C@_0BJ@PHCJKADJ@InactiveDurationSameType?$AA@,0x00CEA61C,Field-parse table VA 0x010EA6A8 (_bfmeInfoDCE) entry; compiler string literal InactiveDurationSameType equals retail at VA 0x010EA61C
 ??_C@_0BK@DHHGCDHJ@Emotion?5AI?5type?5expected?4?$AA@,0x010EA3E4,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0037AD60 calls; autopin
 ??_C@_0BK@FGCODCJ@WEAPONSET_SPECIAL_UPGRADE?$AA@,0x00C73FD0,Retail model-condition name table RVA 0x00EA6918 slot 240 points to VA 0x01073FD0; full compiler literal WEAPONSET_SPECIAL_UPGRADE including NUL equals retail
+??_C@_0BK@FOGDMFAM@objectSoundAmbientLooping?$AA@,0x0107D124,"string literal ""objectSoundAmbientLooping"" (26 bytes with NUL, verified in retail .rdata); the name pointer of TheKey_objectSoundAmbientLooping at VA 0x012A78E0; evidence=identity_evidence/012a78c8-012a7908-sound-ambient-keys.md"
 ??_C@_0BK@GDIHPEOG@SupplyWarehouseDockUpdate?$AA@,0x00C83BDC,pool-glue cascade static (back-solved)
 ??_C@_0BK@GDLKIEIB@ARMORSET_PLAYER_UPGRADE_3?$AA@,0x00C73BC8,Retail model-condition name table RVA 0x00EA6918 slot 291 points to VA 0x01073BC8; full compiler literal ARMORSET_PLAYER_UPGRADE_3 including NUL equals retail
 ??_C@_0BK@GEOLEEDH@EmergencyResetTimeSeconds?$AA@,0x00C82510,Retail AudioSettings field-parse table VA 0x01081D60 entry; compiler string literal EmergencyResetTimeSeconds equals retail at VA 0x01082510
@@ -12016,18 +12019,22 @@ name,address,notes
 ??_C@_0BK@HLBABBNP@RailedTransportDockUpdate?$AA@,0x00CCADB0,pool-glue cascade static (back-solved)
 ??_C@_0BK@IMMIJKDD@QueueProductionExitUpdate?$AA@,0x00C90470,pool-glue cascade static (back-solved)
 ??_C@_0BK@MNODBILL@UPGRADE_NUMENOR_STONEWORK?$AA@,0x00C73E94,Retail model-condition name table RVA 0x00EA6918 slot 255 points to VA 0x01073E94; full compiler literal UPGRADE_NUMENOR_STONEWORK including NUL equals retail
+??_C@_0BK@NHNHDMBB@objectSoundAmbientEnabled?$AA@,0x0107D104,"string literal ""objectSoundAmbientEnabled"" (26 bytes with NUL, verified in retail .rdata); the name pointer of TheKey_objectSoundAmbientEnabled at VA 0x012A78D8; evidence=identity_evidence/012a78c8-012a7908-sound-ambient-keys.md"
 ??_C@_0BK@OHJGJGDF@WindPingPongStartAngleMin?$AA@,0x00D146CC,DefaultModuleTemplate06FieldParse entry; compiler string literal WindPingPongStartAngleMin equals retail at VA 0x011146CC
 ??_C@_0BK@OHNCGFLD@ScaffoldSupportObjectName?$AA@,0x00D14F68,Retail TerrainRoadType::m_terrainBridgeFieldParseTable table VA 0x01114BF0 entry; compiler string literal ScaffoldSupportObjectName equals retail at VA 0x01114F68
 ??_C@_0BK@PFBNHCFK@WindPingPongStartAngleMax?$AA@,0x00D146AC,DefaultModuleTemplate06FieldParse entry; compiler string literal WindPingPongStartAngleMax equals retail at VA 0x011146AC
 ??_C@_0BK@PHJPNGJF@SpecialPowerCompletionDie?$AA@,0x00C90848,pool-glue cascade static (back-solved)
+??_C@_0BL@BMBFEJIA@objectSoundAmbientMinRange?$AA@,0x0107D188,"string literal ""objectSoundAmbientMinRange"" (27 bytes with NUL, verified in retail .rdata); the name pointer of TheKey_objectSoundAmbientMinRange at VA 0x012A78F8; evidence=identity_evidence/012a78c8-012a7908-sound-ambient-keys.md"
 ??_C@_0BL@CMMGANOM@RESTART_ANIM_WHEN_COMPLETE?$AA@,0x00D23780,retail complete NUL-terminated initializer payload; evidence=identity_evidence/00ebb650-fieldparse-storage.md
 ??_C@_0BL@FOCAKHOO@LivingWorldZoomMaxDistance?$AA@,0x00C821D8,Retail AudioSettings field-parse table VA 0x01081D60 entry; compiler string literal LivingWorldZoomMaxDistance equals retail at VA 0x010821D8
+??_C@_0BL@FPIIHOLJ@objectSoundAmbientPriority?$AA@,0x0107D1C8,"string literal ""objectSoundAmbientPriority"" (27 bytes with NUL, verified in retail .rdata); the name pointer of TheKey_objectSoundAmbientPriority at VA 0x012A7908; evidence=identity_evidence/012a78c8-012a7908-sound-ambient-keys.md"
 ??_C@_0BL@GEKDNACG@ModelConditionsClearOnExit?$AA@,0x00CEA474,Field-parse table VA 0x010EA6A8 (_bfmeInfoDCE) entry; compiler string literal ModelConditionsClearOnExit equals retail at VA 0x010EA474
 ??_C@_0BL@GIBCILHO@ACTIVELY_BEING_CONSTRUCTED?$AA@,0x00C74B00,Retail model-condition name table RVA 0x00EA6918 slot 68 points to VA 0x01074B00; full compiler literal ACTIVELY_BEING_CONSTRUCTED including NUL equals retail
 ??_C@_0BL@IAJJNEIE@FireWeaponWhenDeadBehavior?$AA@,0x00C90984,pool-glue cascade static (back-solved)
 ??_C@_0BL@IOPFMDAM@AutomaticSubtitleTextColor?$AA@,0x00C8254C,Retail AudioSettings field-parse table VA 0x01081D60 entry; compiler string literal AutomaticSubtitleTextColor equals retail at VA 0x0108254C
 ??_C@_0BL@JHEHHMHM@SplatterVehiclePilotsBrain?$AA@,0x00C8368C,Retail MiscAudio field table VA 0x01083310 entry; compiler string literal SplatterVehiclePilotsBrain equals retail at VA 0x0108368C
 ??_C@_0BL@KBGDLOKI@SkirmishGroupFudgeDistance?$AA@,0x00C95510,Retail AI FieldParse table VA 0x01094B00 slot 17; complete compiler literal SkirmishGroupFudgeDistance including NUL equals retail at VA 0x01095510; evidence build/rlink/ai-fieldparse-1791427446/retail-initializer-and-abi-fixed.log; model=gpt-6.1-sol
+??_C@_0BL@MLPOPLMB@objectSoundAmbientMaxRange?$AA@,0x0107D1A8,"string literal ""objectSoundAmbientMaxRange"" (27 bytes with NUL, verified in retail .rdata); the name pointer of TheKey_objectSoundAmbientMaxRange at VA 0x012A7900; evidence=identity_evidence/012a78c8-012a7908-sound-ambient-keys.md"
 ??_C@_0BL@MOFDLHAE@LivingWorldZoomMinDistance?$AA@,0x00C821F8,Retail AudioSettings field-parse table VA 0x01081D60 entry; compiler string literal LivingWorldZoomMinDistance equals retail at VA 0x010821F8
 ??_C@_0BL@NAGABLBN@AIDozerBoredRadiusModifier?$AA@,0x00C952E0,Retail AI FieldParse table VA 0x01094B00 slot 39; complete compiler literal AIDozerBoredRadiusModifier including NUL equals retail at VA 0x010952E0; evidence build/rlink/ai-fieldparse-1791427446/retail-initializer-and-abi-fixed.log; model=gpt-6.1-sol
 ??_C@_0BL@NKPHCDJJ@UnpauseSpecialPowerUpgrade?$AA@,0x00C8FEFC,pool-glue cascade static (back-solved)
@@ -12038,8 +12045,10 @@ name,address,notes
 ??_C@_0BM@HKFDHOO@RiverTransparencyMultiplier?$AA@,0x00CF6D94,Retail Water field-parse table entry; compiler string literal RiverTransparencyMultiplier equals retail at VA 0x010F6D94
 ??_C@_0BM@KENFLEAI@Data?2INI?2OptionRegistry?4ini?$AA@,0x0107FC20,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00092D70 calls; autopin
 ??_C@_0BM@LBBLFPBL@MixaheadLatencyDuringMovies?$AA@,0x00C82634,Retail AudioSettings field-parse table VA 0x01081D60 entry; compiler string literal MixaheadLatencyDuringMovies equals retail at VA 0x01082634
+??_C@_0BM@LFKINBCE@objectSoundAmbientMinVolume?$AA@,0x0107D144,"string literal ""objectSoundAmbientMinVolume"" (28 bytes with NUL, verified in retail .rdata); the name pointer of TheKey_objectSoundAmbientMinVolume at VA 0x012A78E8; evidence=identity_evidence/012a78c8-012a7908-sound-ambient-keys.md"
 ??_C@_0BM@NLDFIAFE@AutomaticSubtitleDurationMS?$AA@,0x00C825D0,Retail AudioSettings field-parse table VA 0x01081D60 entry; compiler string literal AutomaticSubtitleDurationMS equals retail at VA 0x010825D0
 ??_C@_0BM@NMJJOOBP@DefaultProductionExitUpdate?$AA@,0x00C902E0,pool-glue cascade static (back-solved)
+??_C@_0BN@BHJNKOMO@objectSoundAmbientCustomized?$AA@,0x0107D0E0,"string literal ""objectSoundAmbientCustomized"" (29 bytes with NUL, verified in retail .rdata); the name pointer of TheKey_objectSoundAmbientCustomized at VA 0x012A78D0; evidence=identity_evidence/012a78c8-012a7908-sound-ambient-keys.md"
 ??_C@_0BN@BLBABIPK@BridgeModelNameReallyDamaged?$AA@,0x00D14EC4,Retail TerrainRoadType::m_terrainBridgeFieldParseTable table VA 0x01114BF0 entry; compiler string literal BridgeModelNameReallyDamaged equals retail at VA 0x01114EC4
 ??_C@_0BN@CEHMBFFM@CastleSiegeStandBackDistance?$AA@,0x00C950B4,Retail AI FieldParse table VA 0x01094B00 slot 61; complete compiler literal CastleSiegeStandBackDistance including NUL equals retail at VA 0x010950B4; evidence build/rlink/ai-fieldparse-1791427446/retail-initializer-and-abi-fixed.log; model=gpt-6.1-sol
 ??_C@_0BN@CGNAKKKE@RadarNotifyInfiltrationSound?$AA@,0x00C8380C,Retail MiscAudio field table VA 0x01083310 entry; compiler string literal RadarNotifyInfiltrationSound equals retail at VA 0x0108380C
@@ -84652,6 +84661,7 @@ name,address,notes
 ?getSlotList@Rva0000BAD7Owner@@QAE?AVAsciiString@@XZ,0x0009DD30,opaque thiscall receiver with hidden AsciiString result; retail ctor passes this to ILT 0x0000BAD7; matched shared getSlotList body
 ?getSnapshotName@Script@@UBEPBDXZ,0x00044017,"Script vtable10E858C: slots1/2/3 target352C00 no-arg return,352C10 const Script name,350EF0 Xfer pointer; independently decoded full bodies"
 ?getSoleHealingBenefactor@Object@@QBE?AW4ObjectID@@XZ,0x000029D7,Open-BFME5 ILT fronts unclaimed 26-byte body 0x001BE770; called by ?privateRepair@DozerAIUpdate@@MAEXPAVObject@@W4CommandSourceType@@@Z at 0x002B6B80
+?getSound@Rva00416FA0Receiver@@QBEPBVRva000B6030Event@@H@Z,0x00416FA0,abi-view=?getSound@ThingTemplate@@QBEPBVAudioEventRTS@@H@Z;called by 0x000B6030 through ILT 0x0001BFD1; receiver is the drawable argument
 ?getSound@ThingTemplate@@QBEPBVAudioEventRTS@@H@Z,0x0001BFD1,Open-BFME5 ILT thunk to body 0x00416FA0 - an indexed sound getter that falls back to the no-sound event at 0x012F1318; ?onContaining@OpenContain@@UAEXPAVObject@@_N@Z at 0x00221720 asks it for index 101 where the reference calls getSoundEnter
 ?getSourcePortAllocationDelta@FirewallHelperClass@@QAEFXZ,0x00034743,route=0x0066E850; AptOptions::RefreshNat at 0x00560030 reaches the FirewallHelperClass source port delta accessor through this thunk
 ?getSpawnBehaviorInterface@Object@@QBEPAVSpawnBehaviorInterface@@XZ,0x00044201,ActionManager::getCanAttackObject ILT call to the exact BFME behavior-interface lookup body at 0x001BF5F0
@@ -86968,7 +86978,6 @@ name,address,notes
 ?parse@TransitionDamageFXModuleDataParseFXListShim@@SAXPAVINI@@PAX1PBX@Z,0x00251ED0,TransitionDamageFXModuleData parseFXList incremental-link thunk target through a TU-local forwarding shim
 ?parse@TransitionDamageFXModuleDataParseObjectCreationListShim@@SAXPAVINI@@PAX1PBX@Z,0x00251F70,TransitionDamageFXModuleData parseObjectCreationList incremental-link thunk target through a TU-local forwarding shim
 ?parse@WorldHeightMap@@IAEXAAVDataChunkInput@@_N@Z,0x0074ACB0,stream-ctor load helper; body is the matched ?d_0074acb0 gen-dump; ABI from call site ecx=this then DataChunkInput& and bool result unused
-?parseAmbientAudioProperties_000B6030@@YAXXZ,0x000B6030,"address-qualified identity: called by Object::updateObjValuesFromMapProperties and MapObject::validate; reads the SoundAmbient dictionary keys and returns a refcounted DynamicAudioEventInfo plus modified/enabled flags"
 ?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z,0x00851EE0,additive: retail call target of the red row ?parseCastleToUnpackForFaction@CastleBehaviorModuleData@@SAXPAVINI@@PAX1PBX@Z
 ?parseBitString32@INI@@SAXPAV1@PAX1PBX@Z,0x00850E70
 ?parseBlock@BfmePlayerAITypeSet@@QAEXPAVINI@@@Z,0x000DEEC0,the PlayerAITypeSet member the block parser hands its INI to; unnamed in the image
@@ -87886,6 +87895,7 @@ name,address,notes
 ?rva000652A0@GameLogic@@QBE_NXZ,0x000652A0,CommandXlat witnessed call 0x5b033e; callee ABI inspected; build/gap_005ade0d/PIN_EVIDENCE.md
 ?rva0007C1D0@GameLODManager@@QAEXXZ,0x00023DAD,ILT jmp to body 0x0007C1D0; applyStaticLODLevel 0x0007E9B0+0x55 calls it with ecx=this and no pushed args only for level 5; body uses ecx and ends plain ret so void thiscall no params; copies TheWritableGlobalData into this+0xF0 (m_staticGameLODInfo[5])
 ?rva0007C350@GameLODManager@@QAEXH@Z,0x0003852D,W3DDisplay init calls the retail ILT for GameLODManager body 0x0007C350 with the texture reduction integer
+?rva000874E0@Rva0041D290AudioInfo@@ABE_NXZ,0x000874E0,abi-view=?bfmeReady@Gen_000874E0@@QBEHXZ;called by 0x000B6030; the ILT order also fits AudioEventInfo::isPermanentSound for this body
 ?rva00087A80@Rva00087A80View@@QBEPBV1@XZ,0x000022BB,additive: retail call target of the red row ?rva001CCFC0@Rva001CCFC0Owner@@QAEXABVRva001CCFC0Mask@@@Z
 ?rva00087A80@Rva001D0610Override@@QAEPAXXZ,0x000022BB,additive: retail call target of the red row ?updateObjValuesFromMapProperties@Object@@QAEXPAVDict@@@Z
 ?rva0008ac10@GameMessage@@QAEPAUBfmeSubENE@@PAX@Z,0x0008AC10,direct body pin: neutral opaque type-6 argument ABI with existing BfmeSubENE pointer return; retail ILT 0x00015C1C is E9 to this body; campaign=luna36h-20260907;lane=mesh
