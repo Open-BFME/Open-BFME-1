@@ -159,7 +159,7 @@ GameWindow *GameWindowManager::gogoGadgetRadioButton(Rva0047DEC0Desc *desc,
 	radioButton->winSetOwner(desc->m_owner00);
 	assignDefaultGadgetLook(radioButton, defaultFont, defaultVisual);
 	UnicodeString text = winTextLabelToText(desc->m_instData30->m_textLabelString);
-	if (text.getLength())
+	if (((StringBase<unsigned short> *)&text)->getLength())
 		((void (__cdecl *)(GameWindow *, UnicodeString))j_0003a52b)(radioButton, text);
 	return radioButton;
 }
