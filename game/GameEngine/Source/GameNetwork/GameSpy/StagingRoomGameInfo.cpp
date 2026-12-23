@@ -497,15 +497,7 @@ void GameSpyStagingRoom::init( void )
 // ?setPingString@GameSpyStagingRoom@@QAEXVAsciiString@@@Z: retail body 0x006382C0 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/promoted__amIHost_GameSpyStagingRoom_UBE_NXZ_00638350.cpp
-// ?amIHost@GameSpyStagingRoom@@ present-unmatched
-Bool GameSpyStagingRoom::amIHost( void ) const
-{
-	DEBUG_ASSERTCRASH(m_inGame, ("Looking for game slot while not in game"));
-	if (!m_inGame)
-		return false;
-
-	return getConstSlot(0)->isPlayer(m_localName);
-}
+// ?amIHost@GameSpyStagingRoom@@UBE_NXZ: retail body 0x00638350 lives in game/GameEngine/Source/GameNetwork/GameSpy/promoted__amIHost_GameSpyStagingRoom_UBE_NXZ_00638350.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp
 // ?resetAccepted@GameSpyStagingRoom@@UAEXXZ: retail body 0x00637D50 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp; the Zero Hour body here was a second strong definition.

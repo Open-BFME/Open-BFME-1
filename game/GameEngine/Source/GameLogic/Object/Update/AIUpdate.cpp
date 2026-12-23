@@ -2363,24 +2363,7 @@ void AIUpdateInterface::setLocomotorUpgrade(Bool set)
 }
 
 //=============================================================================
-// ?chooseLocomotorSet@AIUpdateInterface@@ present-unmatched
-Bool AIUpdateInterface::chooseLocomotorSet(LocomotorSetType wst)
-{
-	DEBUG_ASSERTCRASH(wst != LOCOMOTORSET_NORMAL_UPGRADED, ("never pass LOCOMOTORSET_NORMAL_UPGRADED here"));
-	if (wst == LOCOMOTORSET_NORMAL && m_upgradedLocomotors)
-		wst = LOCOMOTORSET_NORMAL_UPGRADED;
-
-	if (wst == m_curLocomotorSet)
-		return TRUE;
-
-	if (chooseLocomotorSetExplicit(wst))
-	{
-		chooseGoodLocomotorFromCurrentSet();
-		return TRUE;
-	}
-
-	return FALSE;
-}
+// ?chooseLocomotorSet@AIUpdateInterface@@UAE_NW4LocomotorSetType@@@Z: retail body 0x00272ED0 lives in game/GameEngine/Source/GameLogic/Object/Update/AIUpdate_chooseLocomotorSet.cpp; the Zero Hour body here was a second strong definition.
 
 //=============================================================================
 // this should only be called by load/save, or by chooseLocomotorSet.
@@ -2451,30 +2434,7 @@ void AIUpdateInterface::chooseGoodLocomotorFromCurrentSet( void )
 
 //----------------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/S3BitSetAndFind.cpp
-// ?checkForCrateToPickup@AIUpdateInterface@@ present-unmatched
-Object* AIUpdateInterface::checkForCrateToPickup()
-{
-	if (m_crateCreated != INVALID_ID) 
-	{
-		m_crateCreated = INVALID_ID; // we have processed it, so clear it.
-		Object* crate = TheGameLogic->findObjectByID(m_crateCreated);
-		if (crate) 
-		{
-			for (BehaviorModule** m = crate->getBehaviorModules(); *m; ++m)
-			{
-				CollideModuleInterface* collide = (*m)->getCollide();
-				if (!collide)
-					continue;
-
-				if( collide->wouldLikeToCollideWith(getObject()))
-				{
-					return crate;
-				}
-			}
-		}
-	}
-	return NULL;
-}
+// ?checkForCrateToPickup@AIUpdateInterface@@QAEPAVObject@@XZ: retail body 0x00272F70 lives in game/GameEngine/Source/Common/S3BitSetAndFind.cpp; the Zero Hour body here was a second strong definition.
 
 #ifdef ALLOW_SURRENDER
 //-------------------------------------------------------------------------------------------------
@@ -2551,154 +2511,7 @@ void AIUpdateInterface::friend_notifyStateMachineChanged()
  * The "main loop" of the AI subsystem
  */
 DECLARE_PERF_TIMER(AIUpdateInterface_update)
-// ?update@AIUpdateInterface@@ present-unmatched
-UpdateSleepTime AIUpdateInterface::update( void )	 
-{
-	//DEBUG_LOG(("AIUpdateInterface frame %d: %08lx\n",TheGameLogic->getFrame(),getObject()));
-
-	USE_PERF_TIMER(AIUpdateInterface_update)
-	
-	m_isInUpdate = TRUE;
-
-	m_completedWaypoint = NULL; // Reset so state machine update can set it if we just completed the path.
-
-	// assume we can sleep forever, unless the state machine (or turret, etc) demand otherwise
-	UpdateSleepTime subMachineSleep = UPDATE_SLEEP_FOREVER;
-
-	StateReturnType stRet = getStateMachine()->updateStateMachine();
-
-	if (IS_STATE_SLEEP(stRet))
-	{
-		Int frames = GET_STATE_SLEEP_FRAMES(stRet);
-		if (frames < subMachineSleep)
-			subMachineSleep = UPDATE_SLEEP(frames);
-	}
-	else
-	{
-		// it's STATE_CONTINUE, STATE_SUCCESS, or STATE_FAILURE, 
-		// any of which will probably require next frame
-		subMachineSleep = UPDATE_SLEEP_NONE;
-	}
-
-	// note that this is all OK with sleepiness, since m_movementComplete can
-	// only be set via our statemachine (via friend_startingMove or friend_endMove),
-	// which we just called. thus we should
-	// never have worry about waking ourselves up when this changes, since
-	// if it changes the code will always flow thru here anyway. (srj)
-	if (m_movementComplete) 
-	{
-		setQueueForPathTime(0);
-
-		// destroy path
-		destroyPath();
-		setLocomotorGoalNone();
-
-		getObject()->clearModelConditionState(MODELCONDITION_MOVING);
-
-		Coord3D goalPos;
-		if (TheAI->pathfinder()->goalPosition(getObject(), &goalPos)) 
-		{
-			// Pop to goal - This shouldn't happen (often), but make sure we got to where we're going.
-			Real dx = goalPos.x-getObject()->getPosition()->x;
-			Real dy = goalPos.y-getObject()->getPosition()->y;
-			if (dx*dx+dy*dy>=PATHFIND_CELL_SIZE_F*PATHFIND_CELL_SIZE_F) 
-			{
-				// Too far, so just grid current pos.
-				goalPos = *getObject()->getPosition();
-				TheAI->pathfinder()->snapPosition(getObject(), &goalPos);
-			}
-			setFinalPosition(&goalPos);
-			TheAI->pathfinder()->updateGoal(getObject(), &goalPos, getObject()->getLayer());
-		}
-		m_movementComplete = FALSE;
-		ignoreObstacle(NULL);
-	}
-
-	UnsignedInt now = TheGameLogic->getFrame();
-	if (m_queueForPathFrame != 0)
-	{
-		if (now >= m_queueForPathFrame) 
-		{
-			TheAI->pathfinder()->queueForPath(getObject()->getID());
-			setQueueForPathTime(0);
-		}
-		else
-		{
-			UnsignedInt sleepForPathDelta = m_queueForPathFrame - now;
-			if (sleepForPathDelta < subMachineSleep)
-				subMachineSleep = UPDATE_SLEEP(sleepForPathDelta);
-		}
-	}
-
-	Object *obj = getObject();
-
-	if (! obj->isEffectivelyDead() &&
-			! obj->isDisabledByType( DISABLED_PARALYZED ) &&
-			! obj->isDisabledByType( DISABLED_UNMANNED ) &&
-			! obj->isDisabledByType( DISABLED_EMP ) &&
-			! obj->isDisabledByType( DISABLED_SUBDUED ) &&
-			! obj->isDisabledByType( DISABLED_HACKED ) )
-	{
-		// If we are dead, don't let the turrets do anything anymore, or else they will keep attacking
-		for (int i = 0; i < MAX_TURRETS; ++i) 
-		{
-			if (m_turretAI[i]) 
-			{
-				UpdateSleepTime tmp = m_turretAI[i]->updateTurretAI();
-				if (tmp < subMachineSleep)
-					subMachineSleep = tmp;
-			}
-		}
-	}
-
-	// must do death check outside of the state machine update, to avoid corruption
-	if (isAiInDeadState() && !(getStateMachine()->getCurrentStateID() == AI_DEAD) )
-	{
-		/// @todo Yikes! If we are not interruptable, and we die, what do we do? (MSB)
-		getStateMachine()->clear();
-		getStateMachine()->setState( AI_DEAD );
-		lockBfmeMachine(getStateMachine());
-		// strangely, dead things need to NOT sleep at all. (but they don't stay dead for long,
-		// so this is not too bad.)
-		subMachineSleep = UPDATE_SLEEP_NONE;
-	}
-
-	// do this objects movement
-	UpdateSleepTime tmp = doLocomotor();
-	if (tmp < subMachineSleep)
-		subMachineSleep = tmp;
-
-#ifdef ALLOW_DEMORALIZE
-	RELEASE_CRASH(("If ALLOW_DEMORALIZE is ever defined, this code must be redone to do proper SLEEPY updates. (srj)"));
-	// update the demoralized frames if present
-	if( m_demoralizedFramesLeft > 0 )
-	{
-		setDemoralized( m_demoralizedFramesLeft - 1 );
-	}
-#endif
-
-#ifdef ALLOW_SURRENDER
-	RELEASE_CRASH(("If ALLOW_SURRENDER is ever defined, this code must be redone to do proper SLEEPY updates. (srj)"));
-	doSurrenderUpdateStuff();
-#endif
-
-	m_isInUpdate = FALSE;
-
-	if (m_completedWaypoint != NULL)
-	{
-		// sleep NONE here so that it will get reset next frame.
-		// this happen infrequently, so it shouldn't be an issue.
-		return UPDATE_SLEEP_NONE;
-	}
-	else
-	{
-#ifdef SLEEPY_AI
-		return subMachineSleep;
-#else
-		return UPDATE_SLEEP_NONE;
-#endif
-	}
-} 
+// ?update@AIUpdateInterface@@UAE?AW4UpdateSleepTime@@XZ: retail body 0x0027E5A0 lives in game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterfaceUpdate.cpp; the Zero Hour body here was a second strong definition.
 
 
 
@@ -6407,40 +6220,7 @@ void AIUpdateInterface::xfer( Xfer *xfer )
 // ------------------------------------------------------------------------------------------------
 /** Load post process */
 // ------------------------------------------------------------------------------------------------
-// ?loadPostProcess@AIUpdateInterface@@ present-unmatched
-void AIUpdateInterface::loadPostProcess( void )
-{
-	UpdateModule::loadPostProcess();
-
-	if (m_fixLocoInPostProcess && m_curLocomotorSet!=LOCOMOTORSET_INVALID) 
-	{
-		m_fixLocoInPostProcess = FALSE;
-
-		LocomotorSetType lst = m_curLocomotorSet;
-		// Set the current to invalid, because chooseLocomotorSet aborts if it is already set to the desired value.
-		m_curLocomotorSet = LOCOMOTORSET_INVALID;
-		chooseLocomotorSet(lst);
-	}
-
-	if (!isMoving()) {
-		m_pathfindGoalCell.x = -1;
-		m_pathfindGoalCell.y = -1;
-		TheAI->pathfinder()->updateGoal(getObject(), getObject()->getPosition(), getObject()->getLayer());
-		m_pathfindCurCell.x = -1;
-		m_pathfindCurCell.y = -1;
-		TheAI->pathfinder()->updatePos(getObject(), getObject()->getPosition());
-	}	else {
-		if (m_pathfindGoalCell.x >= 0 && m_pathfindGoalCell.y >= 0) {
-			Coord3D goalPos;
-			goalPos.x = m_pathfindGoalCell.x * PATHFIND_CELL_SIZE_F + PATHFIND_CELL_SIZE_F*0.5f;
-			goalPos.y = m_pathfindGoalCell.y * PATHFIND_CELL_SIZE_F + PATHFIND_CELL_SIZE_F*0.5f;
-			m_pathfindGoalCell.x = -1;
-			m_pathfindGoalCell.y = -1;
-			TheAI->pathfinder()->updateGoal(getObject(), &goalPos, getObject()->getLayer());
-		}
-	}
-
-}  // end loadPostProcess
+// ?loadPostProcess@AIUpdateInterface@@MAEXXZ: retail body 0x0027A5E0 lives in game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterfaceLoadPostProcess.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

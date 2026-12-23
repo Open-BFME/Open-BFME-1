@@ -67,10 +67,7 @@ Bool LANGameSlot::isUser( LANPlayer *user )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANGameInfoSlotLookup.cpp
-Bool LANGameSlot::isUser( UnicodeString userName )
-{
-	return (m_state == SLOT_PLAYER && !userName.compareNoCase(getName()));
-}
+// ?isUser@LANGameSlot@@QAE_NVUnicodeString@@@Z: retail body 0x0068E8D0 lives in game/GameEngine/Source/GameNetwork/LANGameInfoSlotLookup.cpp; the Zero Hour body here was a second strong definition.
 
 // The retail body is owned by game/GameEngine/Source/GameNetwork/LANGameInfoBodies.cpp.
 // Single-identity split; the merged TU reproduces retail (0x0068D340).
