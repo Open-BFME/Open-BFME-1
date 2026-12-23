@@ -23850,5 +23850,15 @@
   "after_sha256": "a7beea90b7ef00917a18efafcf5a75e12d73cfe42cc749870d2675bb54b5b5d4",
   "evidence": "targets/game/reverse/identity_evidence/0060f3c0-living-world-sound.md",
   "reason": "The class still derives from AudioEventRTS. The local object uses a caller-local class because the called thin constructor shares its C++ spelling with 0x000B4690."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006a20d0.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006A20D0.cpp",
+  "old_name": "resolve",
+  "new_name": "rva006A20D0",
+  "before_sha256": "835cb7796b8e2c0a8be3b965ad3209e731e24d15baabfc0c9cf9b438137f479c",
+  "after_sha256": "e472d4e19c7b1ec08d418b92bf8c45ac5baa53e86ea562439a98f92fd7c185e7",
+  "evidence": "targets/game/reverse/identity_evidence/006a20d0-audio-handle-lookup.md",
+  "reason": "The draft label resolve on Rva006A20D0Owner was never recorded. symbols.csv already pins the body as rva006A20D0 on MilesAudioManager and the ILT order contradicts resolve on that class."
  }
 ]
