@@ -5,13 +5,15 @@
 // 0x0004A615 routes ??1ProneUpdateModuleData@@UAE@XZ here, and tools/ilt_oracle.py confirms the
 // decoration; the scalar deleting destructor lives in ProneUpdateModuleDataDeletingDestructor.cpp.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-	virtual ~Snapshot() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 };
 
-class ModuleData : public Snapshot
+class ModuleData : public SnapshotView
 {
 public:
 	virtual void moduleDataAnchor();

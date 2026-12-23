@@ -33,10 +33,12 @@ private:
 
 class Xfer;
 
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-	virtual ~Snapshot() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 	virtual void crc(Xfer *) = 0;
 	virtual void xfer(Xfer *) = 0;
 	virtual void loadPostProcess() = 0;
@@ -57,7 +59,7 @@ private:
 	unsigned char m_data[0x2C];
 };
 
-class W3DOverlordTankDrawModuleData : public Snapshot
+class W3DOverlordTankDrawModuleData : public SnapshotView
 {
 public:
 	virtual ~W3DOverlordTankDrawModuleData();
