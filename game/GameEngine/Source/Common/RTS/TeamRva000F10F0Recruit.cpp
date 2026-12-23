@@ -1,4 +1,4 @@
-// Retail 000F1030 (150B) and 000F10F0 (356B).
+// Retail 000F1030 (150B), 000F10F0 (356B), 000F12B0 (297B) and 000F2D50 (475B).
 // The static helper is the released Team.cpp isInBuildVariations: it compares
 // ThingTemplate::m_buildVariations (+2D0) with the candidate name (+20).
 // Compiling it with the real caller lets MSVC select the witnessed private ABI
@@ -105,6 +105,8 @@ public:
 	Bool m_isAIRecruitable;
 	unsigned char m_unknown_1bd[0x1c8 - 0x1bd];
 	int m_productionPriority;
+	unsigned char m_unknown_1cc[0x274 - 0x1cc];
+	Team *m_teamInstanceListHead;
 };
 
 class Player
@@ -114,6 +116,8 @@ public:
 	Team *m_defaultTeam;
 };
 
+class Object;
+
 class AIUpdateInterface
 {
 public:
@@ -121,15 +125,50 @@ public:
 	Bool m_recruitable;
 };
 
-class Object
+// Object's vbptr sits at +68, inherited from a base that introduces the virtual
+// base, and the team-list link is read through a non-virtual base at +04. That
+// arrangement gives retail's member-list pointer-to-member {ILT 00001140, -100,
+// 0}; inputs/reference/shims/objectdlink/ObjectDlinkPmf.h records the encoding.
+class ObjectVirtualTail { public: unsigned char m_unknown_000[4]; };
+
+class ObjectVbptrCarrier : public virtual ObjectVirtualTail
 {
 public:
-	unsigned char m_unknown_000[4];
+	unsigned char m_unknown_06c[4];
+};
+
+class ObjectVtable
+{
+public:
+	virtual void slot00(); virtual void slot01(); virtual void slot02(); virtual void slot03();
+	virtual void slot04(); virtual void slot05(); virtual void slot06(); virtual void slot07();
+	virtual void slot08(); virtual void slot09(); virtual void slot10(); virtual void slot11();
+	virtual void slot12(); virtual void slot13(); virtual void slot14(); virtual void slot15();
+	virtual void slot16(); virtual void slot17(); virtual void slot18(); virtual void slot19();
+	virtual void setTeam(Team *team);
+};
+
+class BfmeObjectDlinkBase
+{
+public:
+	Object *dlink_next_TeamMemberList() const;
+};
+
+class ObjectHead
+{
+public:
 	OVERRIDE<ThingTemplate> m_template;
 	unsigned char m_unknown_008[0x38 - 0x08];
 	float m_x;
 	float m_y;
-	unsigned char m_unknown_040[0x88 - 0x40];
+	unsigned char m_unknown_040[0x68 - 0x40];
+};
+
+class Object : public ObjectVtable, public BfmeObjectDlinkBase, public ObjectHead,
+	public ObjectVbptrCarrier
+{
+public:
+	unsigned char m_unknown_070[0x88 - 0x70];
 	Object *m_next;
 	unsigned char m_unknown_08c[0x1a4 - 0x8c];
 	unsigned char m_disabledBits;
@@ -146,6 +185,45 @@ public:
 	Player *getControllingPlayer() const;
 };
 
+#define callMemberFunction(object,ptrToMember)  ((object).*(ptrToMember))
+
+template<class OBJCLASS>
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/GameCommon.h
+class DLINK_ITERATOR
+{
+public:
+	typedef OBJCLASS* (OBJCLASS::*GetNextFunc)() const;
+private:
+	OBJCLASS* m_cur;
+	GetNextFunc m_getNextFunc;
+public:
+	DLINK_ITERATOR(OBJCLASS* cur, GetNextFunc getNextFunc) : m_cur(cur), m_getNextFunc(getNextFunc)
+	{
+	}
+
+	void advance()
+	{
+		if (m_cur)
+			m_cur = callMemberFunction(*m_cur, m_getNextFunc)();
+	}
+
+	Bool done() const
+	{
+		return m_cur == 0;
+	}
+
+	OBJCLASS* cur() const
+	{
+		return m_cur;
+	}
+};
+
+class ObjectTypes
+{
+public:
+	Bool isInSet(const ThingTemplate *tmpl) const;
+};
+
 class GameLogic { public: Object *getFirstObject(); };
 extern GameLogic *TheGameLogic;
 
@@ -154,7 +232,9 @@ class Team
 public:
 	unsigned char m_unknown_000[4];
 	TeamPrototype *m_prototype;
-	unsigned char m_unknown_008[0x31 - 0x08];
+	unsigned char m_unknown_008[0x0c - 0x08];
+	Object *m_teamMemberListHead;
+	unsigned char m_unknown_010[0x31 - 0x10];
 	Bool m_active;
 	unsigned char m_unknown_032[0xe4 - 0x32];
 	Bool m_isRecruitabilitySet;
@@ -165,6 +245,36 @@ public:
 	Bool Rva000F10F0(Object **recruit, float *distanceSquared,
 		Object *candidate, ThingTemplate *desired, Coord3D *teamHome);
 
+	int Rva000F2D50(const ThingTemplate *type, const ObjectTypes *types,
+		int maxCount, Team *source);
+
+	Coord3D *getEstimateTeamPosition(Coord3D *out) const;
+	Team *_bfme_nextInInstanceList() const;
+
+	DLINK_ITERATOR<Object> iterate_TeamMemberList() const
+	{
+		return DLINK_ITERATOR<Object>(m_teamMemberListHead, Object::dlink_next_TeamMemberList);
+	}
+};
+
+// DLINK_ITERATOR<Team> written out, as AIPlayerGetPlayerSuperweaponValue.cpp does.
+// The second member is needed: it keeps the current team in its frame slot, as
+// retail does.
+class BfmeTeamInstanceIterator
+{
+public:
+	BfmeTeamInstanceIterator(Team *head) : m_cur(head), m_getNextFunc(0) {}
+	Bool done() const { return m_cur == 0; }
+	Team *cur() const { return m_cur; }
+	void advance()
+	{
+		if (m_cur)
+			m_cur = m_cur->_bfme_nextInInstanceList();
+	}
+
+private:
+	Team *m_cur;
+	int m_getNextFunc;
 };
 
 static __forceinline Player *recruitmentTeamOwner(const Team *team)
@@ -278,4 +388,74 @@ Bool Team::Rva000F12B0(const ThingTemplate *desired, int minimum)
 
 	}
 	return count >= minimum;
+}
+
+// Retail 000F2D50 (475B: ret 10h at +1D8; the dump row stopped at 468). Its
+// caller 002F5CA0 (through ILT 000043F9) passes the destination team as this,
+// then a template, an object list, a count and the source team. The body moves
+// up to maxCount matching members of the source prototype's teams to this team,
+// nearest to this team's estimated position first, and returns how many moved.
+// Object vtable slot 20 (+50) receives the destination team, so it is named
+// setTeam here from use. The method name is not established.
+int Team::Rva000F2D50(const ThingTemplate *type, const ObjectTypes *types,
+	int maxCount, Team *source)
+{
+	Coord3D center;
+	int recruited = 0;
+	getEstimateTeamPosition(&center);
+
+	while (recruited < maxCount)
+	{
+		Object *best = 0;
+		float bestDistanceSquared = 0.0f;
+
+		for (BfmeTeamInstanceIterator team(source->m_prototype->m_teamInstanceListHead);
+			!team.done(); team.advance())
+		{
+			Team *current = team.cur();
+			if (!current)
+				continue;
+			if (recruited >= maxCount)
+				break;
+
+			for (DLINK_ITERATOR<Object> iter = current->iterate_TeamMemberList();
+				!iter.done(); iter.advance())
+			{
+				Object *candidate = iter.cur();
+				if (candidate == 0)
+					continue;
+				Bool matches = false;
+				if (type != 0)
+				{
+					if (candidate->getTemplate()->isEquivalentTo(type))
+						matches = true;
+					if (isInBuildVariations(type, candidate->getTemplate()))
+						matches = true;
+				}
+				if (types != 0 && types->isInSet(candidate->getTemplate()))
+					matches = true;
+				if (!matches)
+					continue;
+
+				if (candidate->m_aiUpdateInterface != 0 &&
+					!candidate->m_aiUpdateInterface->m_recruitable)
+					continue;
+				if ((candidate->m_disabledBits & 8) != 0)
+					continue;
+
+				float dx = center.x - candidate->m_x;
+				float dy = center.y - candidate->m_y;
+				if (best != 0 && dx * dx + dy * dy > bestDistanceSquared)
+					continue;
+				best = candidate;
+				bestDistanceSquared = dx * dx + dy * dy;
+			}
+		}
+
+		if (best == 0)
+			break;
+		++recruited;
+		best->setTeam(this);
+	}
+	return recruited;
 }

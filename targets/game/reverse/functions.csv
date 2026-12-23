@@ -36506,7 +36506,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_000ee9a0@@YAXXZ,,0x000EE9A0,14,game/GameEngine/Source/Common/VtableSlot2StoreThunk.cpp,matched,object-symbol=?getFortieth@VtableSlot2StoreThunk@@QBE?AUVtableSlot2Result@@XZ;Open-BFME5 clean C++ vtable slot 2 value return
 ?d_000eea20@@YAXXZ,,0x000EEA20,14,game/GameEngine/Source/Common/VtableSlot2StoreThunk.cpp,matched,object-symbol=?getFortyFirst@VtableSlot2StoreThunk@@QBE?AUVtableSlot2Result@@XZ;Open-BFME5 clean C++ vtable slot 2 value return
 ?d_000f2a00@@YAXXZ,,0x000F2A00,674,game/gen_asm/d_00096570.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_004f2a00
-?d_000f2d50@@YAXXZ,,0x000F2D50,468,game/gen_asm/d_000e5b30.asm,matched,gen-dump;ghidra=FUN_004f2d50
 ?d_000f2fb0@@YAXXZ,,0x000F2FB0,528,game/gen_asm/d_000f2fb0.asm,matched,gen-dump;ghidra=FUN_004f2fb0
 ?d_000f5e40@@YAXXZ,,0x000F5E40,1293,game/gen_asm/d_00096570.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_004f5e40
 ?d_000f9410@@YAXXZ,,0x000F9410,5,game/GameEngine/Source/Common/RvaF9410IdentityWithArgumentThunk.cpp,matched,object-symbol=?identity@RvaF9410IdentityWithArgumentThunk@@QAEPAU1@H@Z;Open-BFME5 clean C++ RVA F9410 identity with one argument
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?dup_00032FD3@@YAXXZ,,0x00032FD3,5,game/gen_small/thunks_024.cpp,matched,gen-thunk;object-symbol=??1?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@XZ;C++ alias;ILT thunk to the 124B set<int> tree destructor at 0x006360C0
 ?winSetOwner@GameWindow@@QAEHPAV1@@Z,,0x00478D80,22,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,object-symbol=?winSetOwner@GameWindow@@QAEHPAV1@@Z;C++ alias;retail owner setter reached through ILT 0x00047230; BFME_WIN_AT +0x44 spelling matches winGetOwner
 ?rva003E4DA0@Pathfinder@@QAE_NPBVObject@@PBUCoord3D@@@Z,,0x003E4DA0,488,game/GameEngine/Source/GameLogic/AI/PathfinderRva003E4DA0.cpp,matched,Pathfinder impassable-ring test; signature from matched caller 0x003EA570; address-derived name;model=claude-opus-5-6;host=vm
+?Rva000F2D50@Team@@QAEHPBVThingTemplate@@PBVObjectTypes@@HPAV1@@Z,,0x000F2D50,475,game/GameEngine/Source/Common/RTS/TeamRva000F10F0Recruit.cpp,matched,Team member recruit by template or object list; ret 10h at +0x1D8 completes the 468-byte dump row; address-derived name;model=claude-opus-5-6;host=vm
