@@ -82256,6 +82256,7 @@ name,address,notes
 ?findClientUpdateModule@Drawable@@QAEPAVClientUpdateModule@@W4NameKeyType@@@Z,0x00031D2C,LaserFXNugget positional dispatch call target
 ?findClosestByKindOf@RegroupingPlayerView@@QAEPAVObject@@PAV2@V?$BitFlags@$0MA@@@1@Z,0x00003909,RegroupingState onEnter retail calls ILT 0x00003909 three times with Player receiver and two 24-byte BFME kind-of masks; body 0x000CFC30 is matched Player::findClosestByKindOf
 ?findClosestByKindOf@Rva002C6DD0PlayerView@@QAEPAVObject@@PAV2@V?$BitFlags@$0MA@@@1@Z,0x000CFC30,TU-local ABI view proven by 3 target call sites and the canonical 192-bit Player body
+?findClosestEnemy@AI@@QAEPAVObject@@PBV2@MIPBVAttackPriorityInfo@@PAVPartitionFilter@@@Z,0x0003F990,ILT thunk to 0x0014D120; ZH name confirmed by the ILT order; called by the body at 0x001F8080
 ?findClosestFreeGarrisonPointIndex@BfmeGarrisonFindClosestCall@@QAEHHPBUCoord3D@@@Z,0x0002130F,TU-local ABI adapter for the verified GarrisonContain closest-point ILT; not a body identity
 ?findClosestFreeGarrisonPointIndex@GarrisonContain@@IAEHHPBUCoord3D@@@Z,0x0002130F,GarrisonContain closest free point ILT
 ?findClosestRepulsor@AI@@QAEPAVObject@@PBV2@M@Z,0x0002BDB4,AIMoveAwayFromRepulsorsState::onEnter direct-call ILT thunk
@@ -82269,7 +82270,6 @@ name,address,notes
 ?findCrateTemplate@CrateSystem@@QBEPBVCrateTemplate@@VAsciiString@@@Z,0x0001B8CE,Open-BFME5 ILT; CrateSystem::newCrateTemplate calls the BFME find-by-name implementation through this retail thunk
 ?findDefinition@AttributeModifierDefinitionStore@@QAEPAUAttributeModifierDefinition@@I@Z,0x0001DBBA,AttributeModifierPoolUpdate active-entry test resolves each modifier key through the definition store
 ?findDozer@AIPlayer@@MAEPAVObject@@PBVCoord3D@@@Z,0x0002CA57,ILT to AIPlayer::findDozer body 0x00165A50 (ledger row spells Coord3D PBU); ilt_oracle CONFIRMED the class-keyed PBV name here; AISkirmishPlayer::findDozer 0x00168900 tail-jumps to it
-?findEnemyNear@AI@@QAEPAVObject@@PAV2@MHHH@Z,0x0003F990,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0016DF90 calls; autopin
 ?findExperienceScalarTable@ExperienceLevelSystem@@QAEPAUBfmeVec@@ABVAsciiString@@@Z,0x00021797,BfmeThingEFE constructor calls this ILT to resolve its configured scalar table
 ?findFXList@FXListStore@@QBEPBVFXList@@PBD@Z,0x0001669E,0x006E2540 witnessed caller ABI;route=0x0042B660
 ?findFlag@BFMEScriptEngineFlagLookup@@QAEPA_NVAsciiString@@@Z,0x0004278F,TU-scoped ABI name for the ScriptEngine flag lookup ILT; target body 0x00344E10 is semantically proven but its canonical retail spelling is unknown
