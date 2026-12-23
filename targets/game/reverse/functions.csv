@@ -37025,7 +37025,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_002A1870@@YAXXZ,,0x002A1870,1,game/GameEngine/Source/Common/Rva002A1870.cpp,matched,opaque address-derived body with proven ret boundary
 ?d_002a19a0@@YAXXZ,,0x002A19A0,14,game/GameEngine/Source/Common/VtableSlot2StoreThunk.cpp,matched,object-symbol=?getEightieth@VtableSlot2StoreThunk@@QBE?AUVtableSlot2Result@@XZ;Open-BFME5 clean C++ vtable slot 2 value return
 ?d_002a5a30@@YAXXZ,,0x002A5A30,10,game/GameEngine/Source/Common/VirtualSlot5CallThunk.cpp,matched,object-symbol=?invokeZeroOne@VirtualSlot11CallThunk@@QAEXXZ;Open-BFME5 clean C++ virtual slot 11 call
-?d_002a5fb0@@YAXXZ,,0x002A5FB0,367,game/gen_asm/d_0029c7b0.asm,matched,gen-dump;ghidra=FUN_006a5fb0
 ?d_002a9000@@YAXXZ,,0x002A9000,833,game/gen_asm/d_002a7010.asm,matched,gen-dump;ghidra=FUN_006a9000
 ?d_002ad670@@YAXXZ,,0x002AD670,1885,game/gen_asm/d_002a7010.asm,matched,gen-dump;ghidra=FUN_006ad670
 ?d_002b32a0@@YAXXZ,,0x002B32A0,3352,game/gen_asm/d_002afb20.asm,matched,gen-dump;ghidra=FUN_006b32a0
@@ -173473,3 +173472,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva004175F0AmbientInfo@Drawable@@QAE?AVAudioEventInfoRef@@W4BodyDamageType@@@Z,,0x004175F0,231,game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp,matched,second ambient sound getter of Drawable::startAmbientSound; address-derived name; fallback order is Zero Hour's; per-unit slots 0x5B..0x5E;model=claude-opus-5-6;host=vm
 ?rva00417430AmbientInfo@Drawable@@QAE?AVAudioEventInfoRef@@W4BodyDamageType@@@Z,,0x00417430,351,game/GameEngine/Source/GameClient/GUI/Rva0041ABE0ReplaceResource.cpp,matched,first ambient sound getter of Drawable::startAmbientSound; address-derived name; custom info at +0x10C unless rubble; per-unit slots 0x57..0x5A;model=claude-opus-5-6;host=vm
 ?rva00593440@@YA?AURva00593440Record@@PAVObject@@@Z,,0x00593440,482,game/GameEngine/Source/Common/Rva0058D770Rank.cpp,matched,countdown or experience-rank record of an object for the Palantir reader 0x00594740; address-derived name; real caller of the private helper 0x0058B610;model=claude-opus-5-6;host=vm
+?adjust002A5FB0@SpecialAbilityUpdate@@QAE_NPAUCoord3D@@M@Z,,0x002A5FB0,367,game/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdateRva002A5FB0.cpp,matched,BFME 2 donor SpecialAbilityUpdate::rva0044E85E; owner from sole caller 0x002A927E inside vtable slot 12 body 0x002A9000; method name unproven;model=claude-opus-5-6;host=vm
