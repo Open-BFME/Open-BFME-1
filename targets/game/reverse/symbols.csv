@@ -92670,3 +92670,12 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva00290B90@EmotionTrackerUpdate@@QAEPAVRva0037C310Owner@@XZ,0x000283D0,address-derived name for the ILT thunk that jumps to the 536-byte body at 0x00290B90; EmotionTrackerUpdate::update at 0x00290E50 calls it to choose the emotion
 ?rva003E5010@Pathfinder@@QAEXPAVObject@@PAUCoord3D@@0_N@Z,0x000392CA,address-derived name; HordeContain 0x00247FD0 adjusts the new horde position through TheAI pathfinder; ILT to 0x003E5010
 ?setWeaponSetFlag@Object@@QAEXW4WeaponSetType@@@Z,0x000348EC,weapon set flag setter ILT to 0x001C9A10; name confirmed by the ILT oracle
+?grouping@?$moneypunct@D$00@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x00838460,STLport 4.5.3 moneypunct char true grouping(); called by money_get do_get(string&) 0083CB60
+?curr_symbol@?$moneypunct@D$00@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x00838480,STLport 4.5.3 moneypunct char true curr_symbol(); called by money_get do_get(string&) 0083CB60
+?positive_sign@?$moneypunct@D$00@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x008384A0,STLport 4.5.3 moneypunct char true positive_sign(); called by money_get do_get(string&) 0083CB60
+?negative_sign@?$moneypunct@D$00@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x008384C0,STLport 4.5.3 moneypunct char true negative_sign(); called by money_get do_get(string&) 0083CB60
+?grouping@?$moneypunct@D$0A@@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x008384E0,STLport 4.5.3 moneypunct char false grouping(); called by money_get do_get(string&) 0083CB60
+?curr_symbol@?$moneypunct@D$0A@@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x00838500,STLport 4.5.3 moneypunct char false curr_symbol(); called by money_get do_get(string&) 0083CB60
+?positive_sign@?$moneypunct@D$0A@@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x00838520,STLport 4.5.3 moneypunct char false positive_sign(); called by money_get do_get(string&) 0083CB60
+?negative_sign@?$moneypunct@D$0A@@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x00838540,STLport 4.5.3 moneypunct char false negative_sign(); called by money_get do_get(string&) 0083CB60
+?_M_insert_aux@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEPADPADD@Z,0x0082FE50,STLport 4.5.3 narrow basic_string insert helper; called by money_get do_get(string&) 0083CB60
