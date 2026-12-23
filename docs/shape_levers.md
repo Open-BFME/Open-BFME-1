@@ -1,5 +1,16 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## A call result held in a bool local decides which value is spilled for the whole function (2026-12-23)
+
+`Rva006B66A0AudioOwner::rva006B66A0` (0x006B66A0, 495 B, `/O2 /Ob1 /EHsc`) starts with
+`if (!canPlayNow(event)) { ... }`. Written that way VC7.1 spills the owner into a new slot and
+keeps the record in EBX (494 B, slot-form EH prologue). `bool available = canPlayNow(event);
+if (!available) { ... }` emits the same call and test, but keeps the owner in EBX, spills the
+record into the first parameter's slot and gives retail's prologue: EXACT. About 60 earlier
+spellings of the statement that showed the last two differing bytes had not moved it.
+Measured with the matched source
+`game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006B66A0.cpp`.
+
 ## Base of a two-arm record window computed after the x87 test: index from the member in each arm, middle record by reference (2026-12-10)
 
 `W3DView::moveAlongWaypointPath` (0x0073CB10, 1540 B, `/DNDEBUG /MD`)
