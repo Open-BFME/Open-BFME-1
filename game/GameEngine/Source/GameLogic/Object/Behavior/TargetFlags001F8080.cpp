@@ -35,7 +35,8 @@ __forceinline const BFMEWeaponSetFlags &weaponFlags() const { return ((const BFM
 };
 static __forceinline void setFlag(Object *o) { if(!o->flags.test(150)) {o->flags.set(150);o->notifyModelConditionChanged();} }
 static __forceinline void clearFlag(Object *o) { if(o->flags.test(150)) {o->flags.reset(150);o->notifyModelConditionChanged();} }
-class AI { public: Object *findEnemyNear(Object *,float,int,int,int); }; extern AI *TheAI;
+class AttackPriorityInfo; class PartitionFilter;
+class AI { public: Object *findClosestEnemy(const Object *,float,unsigned int,const AttackPriorityInfo *,PartitionFilter *); }; extern AI *TheAI;
 class GameLogic { public: char pad00[0x3c]; unsigned int m_frame; }; extern GameLogic *TheGameLogic;
 struct Data001F8080 { char pad00[8]; float field08; bool field0c; char pad0d[3]; unsigned int field10; bool field14,field15; };
 class TargetFlags001F8080 { public:
@@ -81,7 +82,7 @@ int TargetFlags001F8080::update()
   *(Coord3D *)&delta -= target->position;
   if(((Coord3D *)&delta)->lengthSqr()>range*range) target=0;
  } else {
-  target=TheAI->findEnemyNear(object,range,0x62,0,0);
+  target=TheAI->findClosestEnemy(object,range,0x62,0,0);
  }
  if(target && (float)fabs(target->position.z-object->position.z)>range*0.5f) target=0;
  if(data->field0c && ((BFMESelectionStatusBits *)object)->test(0xcb)) {

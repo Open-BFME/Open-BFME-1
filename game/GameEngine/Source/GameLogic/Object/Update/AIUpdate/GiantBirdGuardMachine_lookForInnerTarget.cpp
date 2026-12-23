@@ -15,7 +15,7 @@
 //  * the filters are linked (PartitionFilter::link) rather than put in an
 //    array: enemies, the guard area, flying-only, the 0x01083B80 root filter
 //    and a kind filter rejecting UNATTACKABLE;
-//  * a non-computer owner first asks AI::findEnemyNear (flags 0x4A), and the
+//  * a non-computer owner first asks AI::findClosestEnemy (flags 0x4A), and the
 //    partition query only runs when that finds nothing or the result lies
 //    outside the guard area; the scan waits until the trigger-area frame
 //    plus the guard scan rate has passed;
@@ -154,11 +154,14 @@ struct TAiData
 	UnsignedInt m_guardEnemyScanRate;					///< +0x40
 };
 
+class AttackPriorityInfo;
+class PartitionFilter;
 class AI
 {
 public:
 	static Real getAdjustedVisionRangeForObject(const Object *obj, Int factorsToConsider);
-	Object *findEnemyNear(Object *obj, Real range, Int flags, Int a, Int b);
+	Object *findClosestEnemy(const Object *obj, Real range, UnsignedInt flags,
+		const AttackPriorityInfo *info, PartitionFilter *filter);
 	const TAiData *getAiData() const { return m_aiData; }
 
 private:
@@ -405,11 +408,11 @@ Bool GiantBirdGuardMachine::lookForInnerTarget(void)
 		{
 			if (!owner->bfmeIsComputerControlled())
 			{
-				target = TheAI->findEnemyNear(owner, visionRange, 0x4a,
-					owner->getAI()->getInt70(), 0);
+				target = TheAI->findClosestEnemy(owner, visionRange, 0x4a,
+					(const AttackPriorityInfo *)owner->getAI()->getInt70(), 0);
 				if (!target && owner->getControllingPlayer()
 					&& owner->getControllingPlayer()->getFlag29D())
-					target = TheAI->findEnemyNear(owner, visionRange, 0x4a, 0, 0);
+					target = TheAI->findClosestEnemy(owner, visionRange, 0x4a, 0, 0);
 			}
 			if (!target || (area && !f3.allow(target)))
 				target = ThePartitionManager->getClosestObject(&pos, visionRange,
