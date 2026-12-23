@@ -3721,6 +3721,7 @@ name,address,notes
 ??0Rva0077CDE0ArrElem@@QAE@XZ,0x0002FB80,element constructor the EH vector constructor iterator runs over the 0x0077CDE0 array at +0x134
 ??0Rva00784560StringBase@@IAE@ABV0@@Z,0x00888400,retail Unicode string copy-constructor thunk for the assigned 0x00784560 viewport setup
 ??0Rva00789220Base@@QAE@PAX@Z,0x00887B60,AsciiString-like leading member copy constructor
+??0Rva00789220Holder@@QAE@ABVAsciiString@@@Z,0x0003AB7F,abi-view=??0Rva00789220Holder@@QAE@PAX@Z;typed view of the constructor argument: caller 0x007892F0 passes the address of an AsciiString temporary
 ??0Rva0078FA30Base@@QAE@H@Z,0x00048F09,retail ILT constructor call decoded from the exact 0x0078FA30 factory body
 ??0Rva007A12C0CachedVolume@@QAE@PAX0@Z,0x0002687D,address-derived cached-volume constructor ILT forwarding to assigned body 0x007A0DF0
 ??0Rva007B12F0Base@@QAE@XZ,0x0000AF38,Open-BFME5 fresh thiscall ctor at ILT of derived ctor 0x007B12F0
