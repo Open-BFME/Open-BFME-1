@@ -4,7 +4,7 @@ extern "C" void __cdecl __identifier("?Rva005337E0@BfmeAptScreenOnlineChat@@QAEX
 // ILT12E90 reaches the one-argument cdecl body533EA0. These existing literal
 // identities preserve the independently measured receiver/stack contracts.
 extern "C" void __cdecl __identifier("?d_005337e0@@YAXXZ")();
-extern "C" void __cdecl __identifier("?d_00534380@@YAXXZ")();
+extern "C" void __cdecl __identifier("?Rva00534380@BfmeAptScreenOnlineChat@@QAEXXZ")();
 extern "C" void __cdecl __identifier("?Rva00533EA0@@YAXPAVGameWindow@@@Z")(void *);
 
 
@@ -32,6 +32,6 @@ void BfmeThingBOF::bfmeGoBOF()
 		void (__cdecl *symbol)();
 		void (BfmeThingBOF::*member)();
 	} secondStep;
-	secondStep.symbol = &__identifier("?d_00534380@@YAXXZ");
+	secondStep.symbol = &__identifier("?Rva00534380@BfmeAptScreenOnlineChat@@QAEXXZ");
 	(this->*secondStep.member)();
 }
