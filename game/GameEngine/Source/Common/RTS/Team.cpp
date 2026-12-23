@@ -421,61 +421,10 @@ void TeamRelationMap::crc( Xfer *xfer )
 	* Version Info;
 	* 1: Initial version */
 // ------------------------------------------------------------------------------------------------
-// ?xfer@TeamRelationMap@@MAEXPAVXfer@@@Z present-unmatched
-void TeamRelationMap::xfer( Xfer *xfer )
-{
-
-	// version
-	XferVersion currentVersion = 1;
-	XferVersion version = currentVersion;
-	xfer->xferVersion( &version, currentVersion );
-
-	// team relation count
-	TeamRelationMapType::iterator teamRelationIt;
-	UnsignedShort teamRelationCount = m_map.size();
-	xfer->xferUnsignedShort( &teamRelationCount );
-
-	// team relations
-	TeamID teamID;
-	Relationship r;
-	if( xfer->getXferMode() == XFER_SAVE )
-	{
-
-		// go through all team relations
-		for( teamRelationIt = m_map.begin(); teamRelationIt != m_map.end(); ++teamRelationIt )
-		{
-
-			// write team ID
-			teamID = (*teamRelationIt).first;
-			xfer->xferUser( &teamID, sizeof( TeamID ) );
-			
-			// write relationship
-			r = (*teamRelationIt).second;
-			xfer->xferUser( &r, sizeof( Relationship ) );
-
-		}  // end for
-
-	}  // end if, save
-	else
-	{
-
-		for( UnsignedShort i = 0; i < teamRelationCount; ++i )
-		{
-
-			// read team ID
-			xfer->xferUser( &teamID, sizeof( TeamID ) );
-
-			// read relationship
-			xfer->xferUser( &r, sizeof( Relationship ) );
-
-			// assign relationship
-			m_map[teamID] = r;
-			
-		}  // end for, i
-
-	}  // end else load
-
-}  // end xfer
+// ?xfer@TeamRelationMap@@MAEXPAVXfer@@@Z: retail body 0x000F3C50 lives in game/GameEngine/Source/Common/RTS/TeamRelationMap_xfer.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceTeamRelationMapIteratorNext@@YAXPAX@Z absent-from-retail
+void forceTeamRelationMapIteratorNext(void *it) { ++*(TeamRelationMapType::iterator *)it; }
 
 // ------------------------------------------------------------------------------------------------
 /** Load post process */
@@ -595,8 +544,7 @@ void TeamFactory::initFromSides(SidesList *sides)
 }
 
 // ------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp
-// ?initTeam@TeamFactory@@QAEXABVAsciiString@@0_NPAVDict@@@Z present-unmatched
+// ?initTeam@TeamFactory@@QAEXABVAsciiString@@0_NPAVDict@@@Z: retail body 0x000F8170 lives in game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp; the Zero Hour body here was a second strong definition.
 // TeamFactoryCtorThunk.cpp cannot come home, and the blocker is initTeam's
 // allocator rather than any of the four bodies. Recording it so the next agent
 // does not re-derive the layout.
@@ -635,34 +583,19 @@ void TeamFactory::initFromSides(SidesList *sides)
 //
 // Unblocking it means emitting the pool allocation with the seven-argument
 // constructor, which needs the magic-enum spelling rather than the macro.
-void TeamFactory::initTeam(const AsciiString& name, const AsciiString& owner, Bool isSingleton, Dict *d)
-{
-	DEBUG_ASSERTCRASH(findTeamPrototype(name)==NULL,("team already exists"));
-	Player *pOwner = ThePlayerList->findPlayerWithNameKey(NAMEKEY(owner));
-	DEBUG_ASSERTCRASH(pOwner, ("no owner found for team %s (%s)\n",name.str(),owner.str()));
-	if (!pOwner)
-		pOwner = ThePlayerList->getNeutralPlayer(); 
-	/*TeamPrototype *tp =*/ newInstance(TeamPrototype)(this, name, pOwner, isSingleton, d, ++m_uniqueTeamPrototypeID);
-	if (isSingleton) {
-		// Create the singleton team.
-		createInactiveTeam(name);
-	}
-}
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceTeamPrototypePoolDelete@@YAPAXXZ absent-from-retail
+void *forceTeamPrototypePoolDelete() { void (*f)(void *, TeamPrototype::TeamPrototypeMagicEnum) = &TeamPrototype::operator delete; return *(void **)&f; }
 
 //=============================================================================
-// byte-exact reconstruction: game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp
-// ?addTeamPrototypeToList@TeamFactory@@QAEXPAVTeamPrototype@@@Z present-unmatched
-void TeamFactory::addTeamPrototypeToList(TeamPrototype* team)
+// ?addTeamPrototypeToList@TeamFactory@@QAEXPAVTeamPrototype@@@Z: retail body 0x000F3DA0 lives in game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceTeamFactoryPrototypeMapIndex@@YAPAXXZ absent-from-retail
+void *forceTeamFactoryPrototypeMapIndex()
 {
-	NameKeyType nk = NAMEKEY(team->getName());
-	TeamPrototypeMap::iterator it = m_prototypes.find(nk);
-	if (it != m_prototypes.end())
-	{
-		DEBUG_ASSERTCRASH((*it).second==team, ("TeamFactory::addTeamPrototypeToList: Team %s already exists... skipping.", team->getName().str()));
-		return;	// already present
-	}
-
-	m_prototypes[nk] = team;
+	typedef std::map< NameKeyType, TeamPrototype*, std::less<NameKeyType> > PrototypeMap;
+	TeamPrototype *&(PrototypeMap::*f)(const NameKeyType &) = &PrototypeMap::operator[];
+	return *(void **)&f;
 }
 
 //=============================================================================

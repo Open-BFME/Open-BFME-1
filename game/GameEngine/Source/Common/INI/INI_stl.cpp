@@ -337,72 +337,7 @@ static INIFieldParseProc findFieldParse(const FieldParse* parseTable, const char
 /** Load and parse an INI file */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/INI/ini.cpp
-// ?load@INI@@ present-unmatched
-void INI::load( AsciiString filename, INILoadType loadType, Xfer *pXfer )
-{
-	setFPMode(); // so we have consistent Real values for GameLogic -MDC
-
-	s_xfer = pXfer;
-	prepFile(filename, loadType);
-
-	try
-	{
-
-		// read all lines in the file
-		DEBUG_ASSERTCRASH( m_endOfFile == FALSE, ("INI::load, EOF at the beginning!\n") );
-		while( m_endOfFile == FALSE )
-		{
-			// read this line
-			readLine();
-
-			AsciiString currentLine = m_buffer;
-
-			// the first word is the type of data we're processing
-			const char *token = strtok( m_buffer, m_seps );
-			if( token )
-			{
-				INIBlockParse parse = findBlockParse(token);
-				if (parse)
-				{
-					#if defined(_DEBUG) || defined(_INTERNAL)
-					strcpy(m_curBlockStart, m_buffer);
-					#endif
-					try {
-						(*parse)( this );
-
-					} catch (...) {
-						DEBUG_CRASH(("Error parsing block '%s' in INI file '%s'\n", token, m_filename.str()) );
-						char buff[1024];
-						sprintf(buff, "Error parsing INI file '%s' (Line: '%s')\n", m_filename.str(), currentLine.str());
-
-						throw INIException(buff);
-					}
-					#if defined(_DEBUG) || defined(_INTERNAL)
-						strcpy(m_curBlockStart, "NO_BLOCK");
-					#endif
-				}
-				else
-				{
-					DEBUG_ASSERTCRASH( 0, ("[LINE: %d - FILE: '%s'] Unknown block '%s'\n",
-														 getLineNum(), getFilename().str(), token ) );
-					throw INI_UNKNOWN_TOKEN;
-				}
-				
-			}  // end if 
-				
-		}  // end while
-	}
-	catch (...)
-	{
-		unPrepFile();
-
-		// propagate the exception.
-		throw;
-	}
-
-	unPrepFile();
-
-}  // end load
+// ?load@INI@@QAEXVAsciiString@@W4INILoadType@@PAVXfer@@@Z: retail body 0x00853A20 lives in game/GameEngine/Source/Common/INI/ini.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Read a line from the already open file.  Any comments will be remved and
@@ -553,45 +488,14 @@ maintain existing code.
 	* into a *UNICODE* string. */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/INI/ini.cpp
-// ?parseAndTranslateLabel@INI@@ present-unmatched
-void INI::parseAndTranslateLabel( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-
-	// translate
-	UnicodeString translated = TheGameText->fetch( token );
-	if( translated.isEmpty() )
-		throw INI_INVALID_DATA;
-
-	// save the translated text
-	UnicodeString *theString = (UnicodeString *)store;
-	theString->set( translated.str() );
-
-}  // end parseAndTranslateLabel
+// ?parseAndTranslateLabel@INI@@SAXPAV1@PAX1PBX@Z: retail body 0x000BA9B0 lives in game/GameEngine/Source/Common/INI/ini.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Parse a string label assumed as an image as part of the image collection.  Translate
 	* to an image pointer for storage */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/INI/ini.cpp
-// ?parseMappedImage@INI@@ present-unmatched
-void INI::parseMappedImage( INI *ini, void * /*instance*/, void *store, const void *userData )
-{
-	const char *token = ini->getNextToken();
-
-	if( TheMappedImageCollection )
-	{
-		typedef const Image* ConstImagePtr;
-		*(ConstImagePtr*)store = TheMappedImageCollection->findImageByName( AsciiString( token ) );
-	}
-	
-	//KM: If we are in the worldbuilder, we want to parse commandbuttons for informational purposes,
-	//but we don't care about the images -- because we never access them. In RTS/GUIEdit, they always
-	//exist -- and in those cases, it will never call this code anyways because it'll throw long before.
-	//else
-	//	throw INI_UNKNOWN_ERROR;
-
-}  // end parseMappedImage
+// ?parseMappedImage@INI@@SAXPAV1@PAX1PBX@Z: retail body 0x000BAAA0 lives in game/GameEngine/Source/Common/INI/ini.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Parse a string label assumed as a Anim2D template name.  Translate that name to an 
@@ -832,88 +736,21 @@ void INI::parseMappedImage( INI *ini, void * /*instance*/, void *store, const vo
 // The retail definition is owned by ini_parsers.cpp.
 
 //-------------------------------------------------------------------------------------------------
-// ?initFromINIMulti@INI@@ present-unmatched
-void INI::initFromINIMulti( void *what, const MultiIniFieldParse& parseTableList )
+// ?initFromINIMulti@INI@@QAEXPAXABVMultiIniFieldParse@@@Z: retail body 0x00851910 lives in game/GameEngine/Source/Common/INI/INI_initFromINIMulti.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only user of these two rows; keep them emitted.
+// ?forceIniStlMultiFieldParseGetCount@@YAPAXXZ absent-from-retail
+void *forceIniStlMultiFieldParseGetCount() { Int (MultiIniFieldParse::*f)(void) const = &MultiIniFieldParse::getCount; return *(void **)&f; }
+// findFieldParse is file static, so the compiler picks its register convention from real calls.
+// ?forceIniStlFindFieldParse@@YAP6AXPAVINI@@PAX1PBX@ZABVMultiIniFieldParse@@PBDAAHAAPBX@Z absent-from-retail
+INIFieldParseProc forceIniStlFindFieldParse(const MultiIniFieldParse &parseTableList, const char *field, int &offset, const void *&userData)
 {
-	Bool done = FALSE;
-
-	if( what == NULL )
+	for (int ptIdx = 0; ptIdx < parseTableList.getCount(); ++ptIdx)
 	{
-		DEBUG_ASSERTCRASH( 0, ("INI::initFromINI - Invalid parameters supplied!\n") );
-		throw INI_INVALID_PARAMS;
+		INIFieldParseProc parse = findFieldParse(parseTableList.getNthFieldParse(ptIdx), field, offset, userData);
+		if (parse)
+			return parse;
 	}
-
-	// read each of the data fields
-	while( !done )
-	{
-
-		// read next line
-		readLine();
-
-		// check for end token
-		const char* field = strtok( m_buffer, INI::getSeps() );
-		if( field )
-		{
-
-			if( stricmp( field, m_blockEndToken ) == 0 )
-			{
-				done = TRUE;
-			}
-			else
-			{
-				Bool found = false;
-				for (int ptIdx = 0; ptIdx < parseTableList.getCount(); ++ptIdx)
-				{
-					int offset = 0;
-					void* userData = 0;
-					INIFieldParseProc parse = findFieldParse(parseTableList.getNthFieldParse(ptIdx), field, offset, userData);
-					if (parse)
-					{
-						// parse this block and check for parse errors
-						try {
-
-						(*parse)( this, what, (char *)what + offset + parseTableList.getNthExtraOffset(ptIdx), userData );
-
-						} catch (...) {
-							DEBUG_CRASH( ("[LINE: %d - FILE: '%s'] Error reading field '%s' of block '%s'\n",
-																 INI::getLineNum(), INI::getFilename().str(), field, m_curBlockStart) );
-
-
-							char buff[1024];
-							sprintf(buff, "[LINE: %d - FILE: '%s'] Error reading field '%s'\n", INI::getLineNum(), INI::getFilename().str(), field);
-							throw INIException(buff);
-						}
-						
-						found = true;
-						break;
-						
-					}
-				}
-
-				if (!found)
-				{
-					DEBUG_ASSERTCRASH( 0, ("[LINE: %d - FILE: '%s'] Unknown field '%s' in block '%s'\n",
-														 INI::getLineNum(), INI::getFilename().str(), field, m_curBlockStart) );
-					throw INI_UNKNOWN_TOKEN;
-				}
-
-			}  // end else
-
-		}  // end if
-
-		// sanity check for reaching end of file with no closing end token
-		if( done == FALSE && INI::isEOF() == TRUE )
-		{
-
-			done = TRUE;
-			DEBUG_ASSERTCRASH( 0, ("Error parsing block '%s', in INI file '%s'.  Missing '%s' token\n",
-												 m_curBlockStart, getFilename().str(), m_blockEndToken) );
-			throw INI_MISSING_END_TOKEN;
-
-		}  // end if
-
-	}  // end while
-
+	return NULL;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -981,13 +818,10 @@ void INI::initFromINIMulti( void *what, const MultiIniFieldParse& parseTableList
 
 // ------------------------------------------------------------------------------------------------
 // parse a duration in msec and convert to duration in integral number of frames, (unsignedshort) rounding UP
-// byte-exact reconstruction: game/GameEngine/Source/Common/INI/ini.cpp
-// ?parseDurationUnsignedShort@INI@@ present-unmatched
-void INI::parseDurationUnsignedShort( INI *ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	UnsignedInt val = scanUnsignedInt(ini->getNextToken());
-	*(UnsignedShort *)store = (UnsignedShort)ceilf(ConvertDurationFromMsecsToFrames((Real)val));
-}
+// ?parseDurationUnsignedShort@INI@@SAXPAV1@PAX1PBX@Z: retail body 0x000B9CC0 lives in game/GameEngine/Source/Common/INI/ini.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the CRT's inline ceilf row; keep it emitted.
+// ?forceIniStlCeilf@@YAPAXXZ absent-from-retail
+void *forceIniStlCeilf() { float (*f)(float) = &ceilf; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 // parse acceleration in (dist/sec) and convert to (dist/frame)
@@ -1047,39 +881,12 @@ void INI::parseDamageTypeFlags(INI* ini, void* /*instance*/, void* store, const 
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/INI/ini.cpp
-// ?parseDeathTypeFlags@INI@@ present-unmatched
-void INI::parseDeathTypeFlags(INI* ini, void* /*instance*/, void* store, const void* /*userData*/)
-{
-	DeathTypeFlags flags = DEATH_TYPE_FLAGS_ALL;
-	for (const char* token = ini->getNextToken(); token; token = ini->getNextTokenOrNull())
-	{
-		if (stricmp(token, "ALL") == 0)
-		{
-			flags = DEATH_TYPE_FLAGS_ALL;
-			continue;
-		}
-		if (stricmp(token, "NONE") == 0)
-		{
-			flags = DEATH_TYPE_FLAGS_NONE;
-			continue;
-		}
-		if (token[0] == '+')
-		{
-			DeathType dt = (DeathType)INI::scanIndexList(token+1, TheDeathNames);
-			flags = setDeathTypeFlag(flags, dt);
-			continue;
-		}
-		if (token[0] == '-')
-		{
-			DeathType dt = (DeathType)INI::scanIndexList(token+1, TheDeathNames);
-			flags = clearDeathTypeFlag(flags, dt);
-			continue;
-		}
-		throw INI_UNKNOWN_TOKEN;
-	}
-	*(DeathTypeFlags*)store = flags;
-}
+// ?parseDeathTypeFlags@INI@@SAXPAV1@PAX1PBX@Z: retail body 0x000B9100 lives in game/GameEngine/Source/Common/INI/ini.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceIniStlSetDeathTypeFlag@@YAPAXXZ absent-from-retail
+void *forceIniStlSetDeathTypeFlag() { DeathTypeFlags (*f)(DeathTypeFlags, DeathType) = &setDeathTypeFlag; return *(void **)&f; }
+// ?forceIniStlClearDeathTypeFlag@@YAPAXXZ absent-from-retail
+void *forceIniStlClearDeathTypeFlag() { DeathTypeFlags (*f)(DeathTypeFlags, DeathType) = &clearDeathTypeFlag; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 // parse the line and return whether the given line is a Block declaration of the form

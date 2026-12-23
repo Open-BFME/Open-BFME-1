@@ -240,19 +240,7 @@ void PlayerList::newGame()
 
 //-----------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/RTS/PlayerListSetLocalPlayer.cpp
-// ?init@PlayerList@@ present-unmatched
-void PlayerList::init()
-{
-	m_playerCount = 1;
-	m_players[0]->init(NULL);
-
-	for (int i = 1; i < MAX_PLAYER_COUNT; i++)
-		m_players[i]->init(NULL);
-
-	// call setLocalPlayer so that becomingLocalPlayer() gets called appropriately
-	setLocalPlayer(m_players[0]);
-
-}
+// ?init@PlayerList@@UAEXXZ: retail body 0x000DFA80 lives in game/GameEngine/Source/Common/RTS/PlayerListSetLocalPlayer.cpp; the Zero Hour body here was a second strong definition.
 
 //-----------------------------------------------------------------------------
 // NOTE ?update@PlayerList@@UAEXXZ — exact retail body in PlayerListUpdate.cpp.
