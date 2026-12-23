@@ -15,17 +15,16 @@
 
 class Xfer;
 
+extern "C" const int __identifier("??_7Snapshot@@6B@")[];
+extern "C" const int __identifier("??_7Script@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Snapshot
 {
 public:
-	Snapshot() {}
-	virtual ~Snapshot();
-
-protected:
-	virtual void crc( Xfer *xfer ) = 0;
-	virtual void xfer( Xfer *xfer ) = 0;
-	virtual void loadPostProcess() = 0;
+	void *m_vptr;
+	inline Snapshot(void *vptr) { m_vptr = vptr; }
+	~Snapshot();
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Scripts.h
@@ -33,10 +32,7 @@ class Script : public Snapshot
 {
 public:
 	Script();
-	virtual ~Script();
-	virtual void crc( Xfer *xfer );
-	virtual void xfer( Xfer *xfer );
-	virtual void loadPostProcess();
+	~Script();
 
 private:
 	AsciiString m_scriptName;
@@ -62,6 +58,7 @@ private:
 };
 
 inline Script::Script() :
+	Snapshot( const_cast<int *>(__identifier("??_7Script@@6B@")) ),
 	m_delayEvaluationSeconds( 0 ),
 	m_isActive( true ),
 	m_isOneShot( true ),
