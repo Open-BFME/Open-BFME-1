@@ -81697,7 +81697,8 @@ name,address,notes
 ?dlink_removeFrom_TeamMemberList@Object@@QAEXPAPAV1@@Z,0x001BD490,MAKE_DLINK unlink body; unlinks Object +0x25C/+0x260 and writes *pListHead
 ?doCall@BfmeSub204_2C0@@QAEXH@Z,0x00016DF1,pin
 ?doCommandButton@BfmeObjectDoCommandButton@@QAEXPBVCommandButton@@HH@Z,0x000063CF,alias of the three-argument Object spelling pinned at the same ILT; ScriptActions.cpp reaches it through a view because the reference header declares the two-argument form
-?doCommandButton@Object@@QAEXPBVCommandButton@@HH@Z,0x000063CF,Object::doCommandButton via ILT thunk
+?doCommandButton@Object@@QAEXPBVCommandButton@@HH@Z,0x000063CF,abi-view=?doCommandButton@Object@@QAEXPBVCommandButton@@W4CommandSourceType@@_N@Z;Object::doCommandButton via ILT thunk
+?doCommandButton@Object@@QAEXPBVCommandButton@@W4CommandSourceType@@_N@Z,0x000063CF,ILT thunk to body 0x001D1020; ilt_oracle CONFIRMED; EA evidence names the body Object::doCommandButton and its siblings AtObject and AtPosition carry the same CommandSourceType and bool tail
 ?doCommandButtonAtObject@Object@@QAEXPBVCommandButton@@PAV1@W4CommandSourceType@@_N@Z,0x00033AA0,Open-BFME5 ILT thunk to body 0x001D1D10; the four-argument BFME form ?groupDoCommandButtonAtObject@AIGroup@@QAEXPBVCommandButton@@PAVObject@@W4CommandSourceType@@@Z at 0x00150F90 calls with a false fourth
 ?doCommandButtonAtPosition@Object@@QAEXPBVCommandButton@@PBUCoord3D@@W4CommandSourceType@@_N@Z,0x00026EF4,Open-BFME5 ILT thunk to body 0x001D1FA0; the four-argument BFME form ?groupDoCommandButtonAtPosition@AIGroup@@QAEXPBVCommandButton@@PBUCoord3D@@W4CommandSourceType@@@Z at 0x00150F40 calls with a false fourth - the body pops 0x10
 ?doDamageFX@Rva00066780DamageFX@@QBE_NW4DamageType@@MPBVObject@@1@Z,0x0001F65E,ILT jmp to 0x00066780 (ledger DamageFX::doDamageFX whose decoration ilt_oracle contradicts); Rva0020F240Body::doDamageFX 0x0020F240+0x4E calls it with type amount source and owner as Zero Hour ActiveBody::doDamageFX does
