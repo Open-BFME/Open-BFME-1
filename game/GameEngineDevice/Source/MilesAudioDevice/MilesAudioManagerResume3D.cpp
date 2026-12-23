@@ -345,3 +345,91 @@ void MilesAudioManager::rva006A8540(AudioAffect which, int affectMask, int keepS
 		}
 	}
 }
+
+void MilesAudioManager::rva006A8970(AudioAffect which, int affectMask, int keepStates)
+{
+	MilesAudioScopedMutex guard(m_mutex);
+	PlayingAudioList::iterator it;
+	PlayingAudioRef playing;
+
+	if (which & AudioAffect_Sound)
+	{
+		for (it = m_playingSounds.begin(); it != m_playingSounds.end(); ++it)
+		{
+			playing = *it;
+			if (playing.m_ptr)
+			{
+				const AudioEventRTS &event = *playing->m_audioEventRTS;
+				if (affectMask & (1 << event.getAffectIndex()))
+				{
+					if (which & AudioAffect_Bit20)
+						playing->m_systemRequestStop = false;
+					else
+						playing->m_requestStop = false;
+					if (playing->isPaused())
+						AIL_stop_sample(playing->m_milesHandle);
+					else
+						AIL_resume_sample(playing->m_milesHandle);
+				}
+			}
+		}
+	}
+
+	if (which & AudioAffect_Sound3D)
+	{
+		for (it = m_playing3DSounds.begin(); it != m_playing3DSounds.end(); ++it)
+		{
+			playing = *it;
+			if (playing.m_ptr)
+			{
+				const AudioEventRTS &event = *playing->m_audioEventRTS;
+				if (affectMask & (1 << event.getAffectIndex()))
+				{
+					if (which & AudioAffect_Bit20)
+						playing->m_systemRequestStop = false;
+					else
+						playing->m_requestStop = false;
+					resume3D(&playing);
+				}
+			}
+		}
+	}
+
+	for (it = m_playingStreams.begin(); it != m_playingStreams.end(); ++it)
+	{
+		playing = *it;
+		if (playing.m_ptr && (affectMask & (1 << playing->m_audioEventRTS->getAffectIndex()))
+			&& (which & playing->m_audioEventRTS->getSoundClass()))
+		{
+			if (which & AudioAffect_Bit20)
+				playing->m_systemRequestStop = false;
+			else
+				playing->m_requestStop = false;
+			AIL_pause_stream(playing->m_milesHandle, playing->isPaused());
+		}
+	}
+
+	if (which & AudioAffect_Bit10)
+	{
+		if (which & AudioAffect_Bit20)
+			m_systemAffects &= ~affectMask;
+		else
+			m_audioAffects &= ~affectMask;
+	}
+
+	((RequestFlags006A6B40 *)this)->apply(which, affectMask, false);
+
+	if (!keepStates)
+	{
+		for (int i = 0; i < 3; ++i)
+		{
+			if (affectMask & (1 << i))
+			{
+				if (which & AudioAffect_Bit20)
+					m_systemStates[i] &= ~(which & ~AudioAffect_Bit20);
+				else
+					m_audioStates[i] &= ~which;
+			}
+		}
+	}
+}
