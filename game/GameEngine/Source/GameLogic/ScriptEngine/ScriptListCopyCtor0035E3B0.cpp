@@ -11,11 +11,15 @@
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 
+extern "C" const int __identifier("??_7Snapshot@@6B@")[];
+extern "C" const int __identifier("??_7ScriptList@@6B@")[];
+
 class Snapshot
 {
 public:
-	__forceinline Snapshot() { _ReadWriteBarrier(); }
-	virtual ~Snapshot();
+	void *m_vptr;
+	__forceinline Snapshot() { _ReadWriteBarrier(); m_vptr = const_cast<int *>(__identifier("??_7Snapshot@@6B@")); }
+	~Snapshot();
 };
 
 class Rva003525E0Pair
@@ -55,15 +59,16 @@ class ScriptList : public Snapshot, public Rva003525E0Pair
 {
 public:
 	ScriptList(const ScriptList &other);
-	virtual ~ScriptList();
+	~ScriptList();
 
 private:
 	NestedAt0C m_at0C;
 	NestedAt2C m_at2C;
 };
 
-static NestedAt0C &hostAt0C(const void *other)
+static NestedAt0C &hostAt0C(const void *other, void **slot, void *vptr)
 {
+	*(volatile void **)slot = vptr;
 	return *(NestedAt0C *)((const char *)other + 0xC);
 }
 
@@ -74,7 +79,7 @@ static NestedAt2C &hostAt2C(const void *other)
 
 ScriptList::ScriptList(const ScriptList &other)
 	: Rva003525E0Pair(rva0035E3B0Link(&other)),
-	  m_at0C(hostAt0C(&other)),
+	  m_at0C(hostAt0C(&other, &m_vptr, const_cast<int *>(__identifier("??_7ScriptList@@6B@")))),
 	  m_at2C(hostAt2C(&other))
 {
 }
