@@ -96,19 +96,29 @@ class __declspec(novtable) AIUpdateBehaviorInterface : public BehaviorModuleInte
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
-class BehaviorModule : public Module, public AIUpdateBehaviorInterface
+extern "C" const void *__identifier("??_7BehaviorModule@@6BModule@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+class __declspec(novtable) BehaviorModuleView : public Module, public AIUpdateBehaviorInterface
 {
 public:
-	BehaviorModule(Thing *thing, const ModuleData *data) : Module(thing, data) {}
-	virtual ~BehaviorModule() {}
+	BehaviorModuleView(Thing *thing, const ModuleData *data) : Module(thing, data)
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BModule@@@");
+		*(const void ***)((unsigned char *)this + sizeof(Module)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
+	virtual ~BehaviorModuleView()
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BModule@@@");
+		*(const void ***)((unsigned char *)this + sizeof(Module)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
-class UpdateModule : public BehaviorModule, public UpdateModuleInterface
+class UpdateModule : public BehaviorModuleView, public UpdateModuleInterface
 {
 public:
 	UpdateModule(Thing *thing, const ModuleData *data) :
-		BehaviorModule(thing, data),
+		BehaviorModuleView(thing, data),
 		m_nextCallFrameAndPhase(0),
 		m_indexInLogic(-1),
 		m_updateState(-1)

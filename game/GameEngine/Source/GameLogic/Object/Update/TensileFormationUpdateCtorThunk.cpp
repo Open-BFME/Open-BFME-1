@@ -41,25 +41,33 @@ private:
 	void *m_object;
 };
 
-class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
+extern "C" const void *__identifier("??_7BehaviorModule@@6BObjectModule@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+class __declspec(novtable) BehaviorModuleView : public ObjectModule, public BehaviorModuleInterface
 {
 protected:
-	BehaviorModule(Thing *thing, const ModuleData *moduleData)
+	BehaviorModuleView(Thing *thing, const ModuleData *moduleData)
 		: ObjectModule(thing, moduleData)
 	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BObjectModule@@@");
+		*(const void ***)((unsigned char *)this + sizeof(ObjectModule)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
 	}
 
 public:
-	virtual ~BehaviorModule() {}
+	virtual ~BehaviorModuleView()
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BObjectModule@@@");
+		*(const void ***)((unsigned char *)this + sizeof(ObjectModule)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
 };
 
 // Retail teardown restores a distinct +0x10 vtable instead of the one shared by
 // the other UpdateModule-derived classes, so this intermediate stays unnamed.
-class TensileFormationUpdateBase : public BehaviorModule, public UpdateModuleInterface
+class TensileFormationUpdateBase : public BehaviorModuleView, public UpdateModuleInterface
 {
 protected:
 	TensileFormationUpdateBase(Thing *thing, const ModuleData *moduleData)
-		: BehaviorModule(thing, moduleData)
+		: BehaviorModuleView(thing, moduleData)
 	{
 	}
 
