@@ -5,9 +5,8 @@
 // Identity retained from stash: GameLogic::startNewGame invokes this store.
 #include <bitset>
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
-template<> inline bool StringBase<char>::isEmpty() const {
-    return (m_data ? m_data->length : 0)==0;
-}
+struct Rva00367810AsciiView { struct Header { int ref; unsigned short length; unsigned short cap; } *m_data; };
+static inline bool rva00367810IsEmpty(const AsciiString &s) { const Rva00367810AsciiView &v = (const Rva00367810AsciiView &)s; return (v.m_data ? v.m_data->length : 0) == 0; }
 typedef unsigned char ByteBool;
 class GameLogic {
     public: bool _bfme_isInLivingWorldCampaign();
@@ -159,7 +158,7 @@ void Rva00367810Entries::startNewGame() {
             bits._Unchecked_reset(upgrade->field20);
         }
     }
-    if(field04.isEmpty()) {
+    if(rva00367810IsEmpty(field04)) {
         for(unsigned i=0;i<(unsigned)(m_last-m_first);++i) m_first[i].resetState(0);
         return;
     }

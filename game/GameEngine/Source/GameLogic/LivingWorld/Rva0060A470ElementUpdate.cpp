@@ -118,8 +118,8 @@ bool Rva0060A470Element::update()
             reinterpret_cast<Rva0060A470GlobalView *>(g_rva012F7048LivingWorld)->slot28(ptr4->ptr8);
             if (byte10) {
                 AsciiString name(stringC);
-                name.concat(".");
-                name.concat(stringC);
+                ((StringBase<char> *)&name)->concat(".");
+                ((StringBase<char> *)&name)->concat(*(const StringBase<char> *)&stringC);
                 HAnimClass *animation = Get_HAnim(name.str());
                 if (animation) {
                     int frames = animation->Get_Num_Frames();

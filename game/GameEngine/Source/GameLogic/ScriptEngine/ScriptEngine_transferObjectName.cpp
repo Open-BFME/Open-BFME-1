@@ -30,12 +30,12 @@ private:
 class AsciiString
 {
 public:
-    Int getLength(void) const
+    Int getLengthLocal(void) const
     {
         return m_data ? m_data->m_length : 0;
     }
 
-    Bool isNotEmpty(void) const
+    Bool isNotEmptyLocal(void) const
     {
         return m_data && m_data->m_length != 0;
     }
@@ -133,10 +133,10 @@ private:
 // ?transferObjectName@ScriptEngine@@QAEXABVAsciiString@@PAVObject@@@Z
 void ScriptEngine::transferObjectName(const AsciiString &unitName, Object *newObject)
 {
-        if (!newObject || !unitName.getLength())
+        if (!newObject || !unitName.getLengthLocal())
             return;
 
-    if (newObject->getName().isNotEmpty())
+    if (newObject->getName().isNotEmptyLocal())
         removeObjectFromCache(newObject);
 
     newObject->getName() = unitName;
