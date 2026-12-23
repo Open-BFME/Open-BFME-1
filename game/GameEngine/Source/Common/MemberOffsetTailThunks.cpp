@@ -59,7 +59,7 @@
 #pragma comment(linker, "/alternatename:?handle@Gen00363360@@QAEXXZ=?findByField10@Rva00363360LivingWorldEntryStore@@QAEPAVRva00361960@@ABVBfmeSharedString@@@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen003634F0@@QAEXXZ=?findByField10@Rva003634F0LivingWorldEntryStore@@QAEHABVBfmeSharedString@@@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen00363690@@QAEXXZ=?bfmeGo1038E@@YGHH@Z")
-#pragma comment(linker, "/alternatename:?handle@Gen003664A0@@QAEXXZ=?d_003664a0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen003664A0@@QAEXXZ=?rva003664A0@Rva003664A0Collection@@QAEXAAV?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen00366970@@QAEXXZ=?append@Rva00366970Store@@QAEXPBURva00366890Element@@ABVAsciiString@@1@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen00366C80@@QAEXXZ=?forward@Rva00366C80@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?handle@Gen003677B0@@QAEXXZ=?finish@Rva003677B0IndexedEntries@@QAEXH@Z")
