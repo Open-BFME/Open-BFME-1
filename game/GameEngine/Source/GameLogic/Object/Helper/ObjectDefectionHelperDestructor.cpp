@@ -17,10 +17,18 @@ public:
 	virtual void behaviorModuleInterfaceAnchor();
 };
 
-class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
+extern "C" const void *__identifier("??_7BehaviorModule@@6BObjectModule@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+extern "C" const void *__identifier("??_7UpdateModule@@6B@")[];
+
+class __declspec(novtable) BehaviorModuleView : public ObjectModule, public BehaviorModuleInterface
 {
 public:
-	virtual ~BehaviorModule() {}
+	virtual ~BehaviorModuleView()
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BObjectModule@@@");
+		*(const void ***)((unsigned char *)this + sizeof(ObjectModule)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -30,16 +38,19 @@ public:
 	virtual void updateModuleInterfaceAnchor();
 };
 
-class UpdateModule : public BehaviorModule, public UpdateModuleInterface
+class __declspec(novtable) UpdateModuleView : public BehaviorModuleView, public UpdateModuleInterface
 {
 public:
-	virtual ~UpdateModule() {}
+	virtual ~UpdateModuleView()
+	{
+		*(const void ***)((unsigned char *)this + sizeof(BehaviorModuleView)) = __identifier("??_7UpdateModule@@6B@");
+	}
 
 private:
 	unsigned int m_storage[3];
 };
 
-class ObjectHelper : public UpdateModule
+class ObjectHelper : public UpdateModuleView
 {
 public:
 	virtual ~ObjectHelper();

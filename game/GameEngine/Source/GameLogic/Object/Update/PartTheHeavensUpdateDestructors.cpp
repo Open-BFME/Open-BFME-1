@@ -37,15 +37,23 @@ private:
 	void *m_object;
 };
 
+extern "C" const void *__identifier("??_7BehaviorModule@@6BObjectModule@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+extern "C" const void *__identifier("??_7UpdateModule@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
-class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
+class __declspec(novtable) BehaviorModuleView : public ObjectModule, public BehaviorModuleInterface
 {
 public:
-	virtual ~BehaviorModule() {}
+	virtual ~BehaviorModuleView()
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BObjectModule@@@");
+		*(const void ***)((unsigned char *)this + sizeof(ObjectModule)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
-class UpdateModule : public BehaviorModule, public UpdateModuleInterface
+class __declspec(novtable) UpdateModuleView : public BehaviorModuleView, public UpdateModuleInterface
 {
 private:
 	unsigned int m_nextCallFrameAndPhase;
@@ -54,7 +62,10 @@ private:
 	unsigned int m_nextUpdateFrame;
 
 public:
-	virtual ~UpdateModule() {}
+	virtual ~UpdateModuleView()
+	{
+		*(const void ***)((unsigned char *)this + sizeof(BehaviorModuleView)) = __identifier("??_7UpdateModule@@6B@");
+	}
 };
 
 class PartTheHeavensUpdatePointee
@@ -65,7 +76,7 @@ public:
 	virtual void releasePointee();
 };
 
-class PartTheHeavensUpdate : public UpdateModule
+class PartTheHeavensUpdate : public UpdateModuleView
 {
 protected:
 	virtual ~PartTheHeavensUpdate();
