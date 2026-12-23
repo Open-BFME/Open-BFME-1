@@ -261,16 +261,22 @@ typedef BitFlags<192> KindOfMaskType;
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
 // BFME filters: virtual destructor, allow, getPlayerMask, then the next link
 // at +4 (vtable 0x01083B5C).
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva000FC2E0Filter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterWouldCollide@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterAcceptByKindOf@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50RootFilter@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 
 	PartitionFilter *link(PartitionFilter *next);		///< 0x009F2AE0
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -280,10 +286,10 @@ class Rva000FC2E0Filter : public PartitionFilter
 {
 public:
 	Rva000FC2E0Filter(const Coord3D *pos, Real radius)
-		: m_pos(pos), m_radius(radius)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva000FC2E0Filter@@6B@"))),
+		  m_pos(pos), m_radius(radius)
 	{
 	}
-	virtual Bool allow(Object *obj);
 
 	const Coord3D *m_pos;
 	Real m_radius;
@@ -295,10 +301,10 @@ class PartitionFilterWouldCollide : public PartitionFilter
 public:
 	PartitionFilterWouldCollide(const Coord3D &pos, const GeometryInfo &geom,
 		Real angle, Bool desired)
-		: m_position(pos), m_geom(geom), m_angle(angle), m_desired(desired)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterWouldCollide@@6B@"))),
+		  m_position(pos), m_geom(geom), m_angle(angle), m_desired(desired)
 	{
 	}
-	virtual Bool allow(Object *obj);
 
 	Coord3D m_position;
 	const GeometryInfo &m_geom;
@@ -313,8 +319,8 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(
 		const KindOfMaskType &mustBeSet, const KindOfMaskType &mustBeClear)
-		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-	virtual Bool allow(Object *obj);
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterAcceptByKindOf@@6B@"))),
+		  m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -328,19 +334,18 @@ public:
 // address.
 // retired debt: ??_7Rva000FBDC0Filter@@6B@ replaced with ?g_target_000FBDC0@@3HA
 extern "C" int __identifier("?g_target_000FBDC0@@3HA");
-class __declspec(novtable) Rva000FBDC0Filter : public PartitionFilter
+class Rva000FBDC0Filter : public PartitionFilter
 {
 public:
-	Rva000FBDC0Filter() { *(volatile void **)this = (void *)&__identifier("?g_target_000FBDC0@@3HA"); }
-	virtual Bool allow(Object *obj);
+	Rva000FBDC0Filter() { *(volatile void **)&m_vptr = (void *)&__identifier("?g_target_000FBDC0@@3HA"); }
 };
 
 // Member-less filter, vtable 0x01083B80 (Rva0025ED50ChargeTargets.cpp).
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *obj);
+	Rva0025ED50RootFilter()
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50RootFilter@@6B@"))) {}
 };
 
 // The owning query result: a pointer to the refcounted iterator payload.

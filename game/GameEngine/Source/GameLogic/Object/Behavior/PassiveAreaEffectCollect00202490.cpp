@@ -30,16 +30,22 @@ class Player;
 void j_0001289b();	// ILT 0x0001289B onto 0x001DD260
 void j_00005afb();	// ILT 0x00005AFB onto 0x00264B80
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50ObjectFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50RootFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva00265150RJFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterRelationship@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 
 	PartitionFilter *link(PartitionFilter *next);
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -48,9 +54,10 @@ public:
 class Rva0025ED50ObjectFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
-	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	Rva0025ED50ObjectFilter(Object *object)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50ObjectFilter@@6B@"))),
+		  m_object(object) {}
+	~Rva0025ED50ObjectFilter() {}
 
 	Object *m_object;
 };
@@ -61,9 +68,9 @@ public:
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	Rva0025ED50RootFilter()
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50RootFilter@@6B@"))) {}
+	~Rva0025ED50RootFilter() {}
 };
 
 // Retail vtable 0x010A5158.  The matched slot-1 body is
@@ -72,15 +79,9 @@ class Rva00265150RJFilter : public PartitionFilter
 {
 public:
 	Rva00265150RJFilter(void *subobject, void *extra, Bool match)
-		: m_subobject(subobject), m_extra(extra), m_match(match) {}
-	virtual ~Rva00265150RJFilter() {}
-		// vtable ??_7Rva00265150RJFilter@@6B@ (0x010A5158) slot [1] is 0x0041289B =
-	// ?j_0001289b, the thunk onto 0x001DD260; forward into it rather than invent a body.
-	virtual Bool allow(Object *obj)
-	{
-		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)j_0001289b)(obj);
-	}
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva00265150RJFilter@@6B@"))),
+		  m_subobject(subobject), m_extra(extra), m_match(match) {}
+	~Rva00265150RJFilter() {}
 
 	void *m_subobject;
 	void *m_extra;
@@ -93,10 +94,9 @@ class PartitionFilterRelationship : public PartitionFilter
 {
 public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
-		: m_obj(object), m_flags(flags), m_match(match) {}
-	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterRelationship@@6B@"))),
+		  m_obj(object), m_flags(flags), m_match(match) {}
+	~PartitionFilterRelationship() {}
 
 	Object *m_obj;
 	Int m_flags;
