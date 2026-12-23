@@ -92687,3 +92687,10 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?curr_symbol@?$moneypunct@G$0A@@_STL@@QBE?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@XZ,0x0083A3E0,STLport 4.5.3 moneypunct wide false curr_symbol(); called by money_get do_get(wstring&) 0083D930
 ?positive_sign@?$moneypunct@G$0A@@_STL@@QBE?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@XZ,0x0083A400,STLport 4.5.3 moneypunct wide false positive_sign(); called by money_get do_get(wstring&) 0083D930
 ?negative_sign@?$moneypunct@G$0A@@_STL@@QBE?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@XZ,0x0083A420,STLport 4.5.3 moneypunct wide false negative_sign(); called by money_get do_get(wstring&) 0083D930
+??0Rva009A1E10List@@QAE@XZ,0x009A1E10,GameEngine::init builds TheSubsystemList with it;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
+?init@FileSystem@@QAEXXZ,0x009C87A0,called on TheFileSystem right after createFileSystem;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
+??0Rva003785E0Cave@@QAE@XZ,0x003785E0,built and registered as TheCaveSystem;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
+??0LightPointSystem@@QAE@XZ,0x0039C160,built and registered as TheLightPointSystem;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
+??0LivingWorldManager@@QAE@XZ,0x006171D0,built and registered as TheLivingWorldManager;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
+??0MetaMap@@QAE@XZ,0x005B6A80,built and registered as TheMetaMap;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
+__imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
