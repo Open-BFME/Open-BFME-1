@@ -37,7 +37,7 @@
 // inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source/
 // GameNetwork/LANGameInfo.cpp:253 is the readable body of this one; the BFME
 // departures from it are the two extra arguments, the packet branch with
-// the packet decoder at 0x0068EF70 (identity unproven, named by address), BFME's names for lanUpdateSlotList and
+// the packet decoder at 0x0068EF70, BFME's names for lanUpdateSlotList and
 // updateGameOptions, and the two restore helpers.
 
 #include "ascii_string.h"
@@ -218,11 +218,9 @@ public:
 
 extern LANAPI *TheLAN;
 extern Bool ParseAsciiStringToGameInfo(GameInfo *, AsciiString, Bool);
-// The serialized packet decoder: the BFME-only body at 0x0068EF70 (1881 B,
-// cdecl (game, buffer, length) -> bool). Its real name is unproven, so it is
-// called by a descriptive name and pinned at its address; the Zero Hour source
-// only has the AsciiString overload.
-extern Bool Rva0068EF70ParseBuffer(GameInfo *game, char *buffer, UnsignedInt length);
+// The serialized packet decoder at 0x0068EF70 (ByteBufferToGameInfo.cpp). The
+// Zero Hour source only has the AsciiString overload.
+extern Bool ByteBufferToGameInfo(GameInfo *game, const unsigned char *data, UnsignedInt size);
 extern void processInactiveLanMessages();
 extern void resetLanGameState();
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
@@ -268,7 +266,7 @@ Bool ParseGameOptionsString(LANGameInfo *game, AsciiString options,
 
     Bool parsed;
     if (buffer && length)
-        parsed = Rva0068EF70ParseBuffer(game, buffer, length);
+        parsed = ByteBufferToGameInfo(game, (const unsigned char *)buffer, length);
     else
         parsed = ParseAsciiStringToGameInfo(game, options, true);
 
