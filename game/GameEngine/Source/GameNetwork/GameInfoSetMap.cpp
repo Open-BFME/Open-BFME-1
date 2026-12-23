@@ -72,7 +72,7 @@ void GameInfo::setMap(AsciiString mapName) {
       path.StringBase<char>::removeLastChar();
       path.StringBase<char>::removeLastChar();
       path.StringBase<char>::removeLastChar();
-      path.concat("tga");
+      ((StringBase<char> *)&path)->concat("tga");
       File *fp = TheFileSystem->openFile(path.str());
       if (fp) {
         m_mapMask |= 2;
@@ -81,7 +81,7 @@ void GameInfo::setMap(AsciiString mapName) {
       }
 
       AsciiString newMapName;
-      if (mapName.getLength() > 0) {
+      if (((const StringBase<char> &)mapName).getLength() > 0) {
         AsciiString token;
         mapName.StringBase<char>::nextToken(&token, "\\/");
         // add all the tokens except the last one.
@@ -90,14 +90,14 @@ void GameInfo::setMap(AsciiString mapName) {
         // is just the directory name with the file extention
         // added onto it.
         while (mapName.find('\\') != NULL) {
-          if (newMapName.getLength() > 0) {
-            newMapName.concat('/');
+          if (((const StringBase<char> &)newMapName).getLength() > 0) {
+            ((StringBase<char> *)&newMapName)->concat('/');
           }
-          newMapName.concat(token);
+          ((StringBase<char> *)&newMapName)->concat(*(const StringBase<char> *)&token);
           mapName.StringBase<char>::nextToken(&token, "\\/");
         }
       }
-      newMapName.concat("/map.ini");
+      ((StringBase<char> *)&newMapName)->concat("/map.ini");
       fp = TheFileSystem->openFile(newMapName.str());
       if (fp) {
         m_mapMask |= 4;

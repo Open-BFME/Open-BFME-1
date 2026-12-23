@@ -19,17 +19,17 @@ public:
 		: StringBase<WideChar>( other ) {}
 	~UnicodeString() throw() {}
 
-	Int getLength() const
+	Int getLengthLocal() const
 	{
 		return m_data ? m_data->length : 0;
 	}
 
-	WideChar getCharAt( Int index ) const
+	WideChar getCharAtLocal( Int index ) const
 	{
 		return m_data ? m_data->data[index] : 0;
 	}
 
-	void concat( WideChar c )
+	void concatLocal( WideChar c )
 	{
 		StringBase<WideChar>::concat( &c, 1 );
 	}
@@ -51,47 +51,47 @@ WideChar ignoredChars[] = L"-_*'\"";
 // ?unHaxor@LanguageFilter@@IAEXAAVUnicodeString@@@Z
 void LanguageFilter::unHaxor( UnicodeString &word )
 {
-	Int len = word.getLength();
+	Int len = word.getLengthLocal();
 	UnicodeString newWord( L"" );
 	for( Int i = 0; i < len; ++i )
 	{
-		WideChar c = word.getCharAt( i );
+		WideChar c = word.getCharAtLocal( i );
 		if( ( c == L'p' ) || ( c == L'P' ) )
 		{
 			if( ( ( i + 1 ) < len ) &&
-				( ( word.getCharAt( i + 1 ) == L'h' ) ||
-				  ( word.getCharAt( i + 1 ) == L'H' ) ) )
+				( ( word.getCharAtLocal( i + 1 ) == L'h' ) ||
+				  ( word.getCharAtLocal( i + 1 ) == L'H' ) ) )
 			{
-				newWord.concat( L'f' );
+				newWord.concatLocal( L'f' );
 				++i;
 			}
 			else
 			{
-				newWord.concat( c );
+				newWord.concatLocal( c );
 			}
 		}
 		else if( c == L'1' )
-			newWord.concat( L'l' );
+			newWord.concatLocal( L'l' );
 		else if( c == L'3' )
-			newWord.concat( L'e' );
+			newWord.concatLocal( L'e' );
 		else if( c == L'4' )
-			newWord.concat( L'a' );
+			newWord.concatLocal( L'a' );
 		else if( c == L'5' )
-			newWord.concat( L's' );
+			newWord.concatLocal( L's' );
 		else if( c == L'6' )
-			newWord.concat( L'b' );
+			newWord.concatLocal( L'b' );
 		else if( c == L'7' )
-			newWord.concat( L't' );
+			newWord.concatLocal( L't' );
 		else if( c == L'0' )
-			newWord.concat( L'o' );
+			newWord.concatLocal( L'o' );
 		else if( c == L'@' )
-			newWord.concat( L'a' );
+			newWord.concatLocal( L'a' );
 		else if( c == L'$' )
-			newWord.concat( L's' );
+			newWord.concatLocal( L's' );
 		else if( c == L'+' )
-			newWord.concat( L't' );
+			newWord.concatLocal( L't' );
 		else if( wcsrchr( ignoredChars, c ) == 0 )
-			newWord.concat( c );
+			newWord.concatLocal( c );
 	}
 	word.set( newWord );
 }

@@ -55,12 +55,12 @@ public:
 
 	Bool isEmpty() const { return m_data == 0 || m_data->length == 0; }
 	const char *str() const { return m_data ? m_data->text : ""; }
-	int getLength() const { return m_data ? m_data->length : 0; }
+	int getLengthLocal() const { return m_data ? m_data->length : 0; }
 
-	const char *reverseFind(char needle) const
+	const char *reverseFindLocal(char needle) const
 	{
 		const char *begin = str();
-		const char *cursor = begin + getLength();
+		const char *cursor = begin + getLengthLocal();
 		while (cursor != begin)
 		{
 			--cursor;
@@ -84,7 +84,7 @@ public:
 
 	Bool isEmpty() const { return m_data == 0 || m_data->length == 0; }
 	const WideChar *str() const { return m_data ? m_data->text : &BFMEEmptyUnicodeString; }
-	int getLength() const { return m_data ? m_data->length : 0; }
+	int getLengthLocal() const { return m_data ? m_data->length : 0; }
 	Bool startsWithDollar() const { return m_data != 0 && m_data->text[0] == '$'; }
 
 	void set(const UnicodeString &other)
@@ -134,9 +134,9 @@ private:
 
 UnicodeString MapMetaData::bfme_getBaseDisplayName()
 {
-	if (m_cachedBaseDisplayName.getLength() == 0)
+	if (m_cachedBaseDisplayName.getLengthLocal() == 0)
 	{
-		const char *slash = m_fileName.reverseFind('\\');
+		const char *slash = m_fileName.reverseFindLocal('\\');
 		if (slash)
 		{
 			StringBase<char> stringFileName(
@@ -182,7 +182,7 @@ UnicodeString MapMetaData::bfme_getBaseDisplayName()
 UnicodeString MapMetaData::getFileName() const
 {
 	UnicodeString result;
-	const char *slash = m_fileName.reverseFind('\\');
+	const char *slash = m_fileName.reverseFindLocal('\\');
 	if (slash)
 	{
 		AsciiString leaf(slash + 1);
@@ -197,9 +197,9 @@ UnicodeString MapMetaData::getFileName() const
 
 UnicodeString MapMetaData::getDescription()
 {
-	if (m_cachedDescription.getLength() == 0)
+	if (m_cachedDescription.getLengthLocal() == 0)
 	{
-		const char *slash = m_fileName.reverseFind('\\');
+		const char *slash = m_fileName.reverseFindLocal('\\');
 		if (slash)
 		{
 			StringBase<char> stringFileName(
