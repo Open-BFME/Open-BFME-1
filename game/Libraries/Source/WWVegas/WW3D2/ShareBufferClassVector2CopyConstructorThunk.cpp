@@ -23,15 +23,20 @@ private:
 	float Y;
 };
 
+extern "C" const int __identifier("??_7RefCountClass@@6B@")[];
+extern "C" const int __identifier("??_7?$ShareBufferClass@VVector2@@@@6B@")[];
+
 class RefCountClass
 {
 public:
 	RefCountClass() : NumRefs( 1 ) {}
 	RefCountClass( const RefCountClass & ) : NumRefs( 1 ) {}
-	virtual void Delete_This();
+	inline ~RefCountClass()
+	{
+		m_vptr = const_cast<int *>(__identifier("??_7RefCountClass@@6B@"));
+	}
 
-protected:
-	virtual ~RefCountClass() {}
+	void *m_vptr;
 
 private:
 	int NumRefs;
@@ -51,10 +56,12 @@ protected:
 };
 
 template <class Type>
-ShareBufferClass<Type>::ShareBufferClass( const ShareBufferClass<Type> &that ) :
-	Count( that.Count )
+ShareBufferClass<Type>::ShareBufferClass( const ShareBufferClass<Type> &that )
 {
-	Alignment = that.Alignment;
+	const ShareBufferClass<Type> &src = that;
+	*(volatile void **)&m_vptr = const_cast<int *>(__identifier("??_7?$ShareBufferClass@VVector2@@@@6B@"));
+	Count = src.Count;
+	Alignment = src.Alignment;
 	if( Alignment == 0 )
 	{
 		RawBuffer = new Type[ Count ];

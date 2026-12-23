@@ -8,24 +8,41 @@ void *operator new[](unsigned int size);
 // constructor allocates a fresh buffer and preserves the aligned view used by
 // the retail UInt and VertexMaterial pointer instantiations.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib/refcount.h
+extern "C" const int __identifier("??_7RefCountClass@@6B@")[];
+extern "C" const int __identifier("??_7?$ShareBufferClass@I@@6B@")[];
+extern "C" const int __identifier("??_7?$ShareBufferClass@PAVVertexMaterialClass@@@@6B@")[];
+
+class VertexMaterialClass;
+
+template <class Type> static inline void *shareBufferVptr();
+template <> inline void *shareBufferVptr<unsigned int>()
+{
+    return const_cast<int *>(__identifier("??_7?$ShareBufferClass@I@@6B@"));
+}
+template <> inline void *shareBufferVptr<VertexMaterialClass *>()
+{
+    return const_cast<int *>(__identifier("??_7?$ShareBufferClass@PAVVertexMaterialClass@@@@6B@"));
+}
+
 class RefCountClass
 {
 public:
     RefCountClass(void) : NumRefs(1) {}
+    RefCountClass(void *vptr) { NumRefs = 1; m_vptr = vptr; }
     RefCountClass(const RefCountClass &) : NumRefs(1) {}
     void Add_Ref(void) { NumRefs++; }
     void Release_Ref(void);
     int Num_Refs(void) { return NumRefs; }
-    virtual void Delete_This(void);
+    inline ~RefCountClass(void)
+    {
+        m_vptr = const_cast<int *>(__identifier("??_7RefCountClass@@6B@"));
+    }
 
-protected:
-    virtual ~RefCountClass(void) {}
+    void *m_vptr;
 
 private:
     int NumRefs;
 };
-
-class VertexMaterialClass;
 
 template <class Type>
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib/sharebuf.h
@@ -42,10 +59,12 @@ protected:
 };
 
 template <class Type>
-ShareBufferClass<Type>::ShareBufferClass(const ShareBufferClass<Type> &that) :
-    Count(that.Count)
+ShareBufferClass<Type>::ShareBufferClass(const ShareBufferClass<Type> &that)
 {
-    Alignment = that.Alignment;
+    const ShareBufferClass<Type> &src = that;
+    *(volatile void **)&m_vptr = shareBufferVptr<Type>();
+    Count = src.Count;
+    Alignment = src.Alignment;
     void *raw;
     if (Alignment == 0) {
         raw = ::operator new[](Count * sizeof(Type));
