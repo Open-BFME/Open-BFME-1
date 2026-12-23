@@ -92422,3 +92422,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??1?$_Vector_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ,0x00049E3B,retail call from the object creation nugget 0x001D88C0; ILT to the storage release 0x000CC930
 ??1?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ,0x00007EDC,retail call from the object creation nugget 0x001D88C0; ILT to the storage release 0x000D0210
 ?erase@?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAEPAPAVObject@@PAPAV3@0@Z,0x000404AD,retail call from the object creation nugget 0x001D88C0; ILT to the range erase 0x0018B670
+?rva002A5FB0@SpecialAbilityUpdate@@QAE_NPAUCoord3D@@M@Z,0x00046E34,retail call from SpecialAbilityUpdate::approachTarget 0x002A9000; ILT to 0x002A5FB0; original name unknown
