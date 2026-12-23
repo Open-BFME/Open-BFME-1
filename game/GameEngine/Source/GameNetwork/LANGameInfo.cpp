@@ -90,21 +90,7 @@ LANGameInfo::LANGameInfo()
 	setLocalIP(TheLAN->GetLocalIP());
 }
 
-// ?setSlot@LANGameInfo@@QAEXHVLANGameSlot@@@Z present-unmatched
-void LANGameInfo::setSlot( Int slotNum, LANGameSlot slotInfo )
-{
-	DEBUG_ASSERTCRASH( slotNum >= 0 && slotNum < MAX_SLOTS, ("LANGameInfo::setSlot - Invalid slot number"));
-	if (slotNum < 0 || slotNum >= MAX_SLOTS)
-		return;
-
-	m_LANSlot[slotNum] = slotInfo;
-	
-	if (slotNum == 0)
-	{
-		m_LANSlot[slotNum].setAccept();
-		m_LANSlot[slotNum].setMapAvailability(true);
-	}
-}
+// ?setSlot@LANGameInfo@@QAEXHVLANGameSlot@@@Z: retail body 0x0068EA70 lives in game/GameEngine/Source/GameNetwork/LANGameInfoBodies.cpp; the Zero Hour body here was a second strong definition.
 
 // ?getLANSlot@LANGameInfo@@QAEPAVLANGameSlot@@H@Z present-unmatched
 LANGameSlot* LANGameInfo::getLANSlot( Int slotNum )

@@ -2712,25 +2712,12 @@ flushVertexBuffer1:
 called after flush. */
 //=============================================================================
 // byte-exact reconstruction: game/Libraries/Source/WWVegas/WWLib/PhysicsRenderThunks.cpp
-// ?renderTrees@BaseHeightMapRenderObjClass@@QAEXPAVCameraClass@@@Z present-unmatched
-void BaseHeightMapRenderObjClass::renderTrees(CameraClass * camera)
-{
-#ifdef EXTENDED_STATS
-	if (DX8Wrapper::stats.m_disableObjects) {
-		return;
-	}
-#endif
-	if (m_map==NULL) return;
-	if (Scene==NULL) return;
-	if (m_treeBuffer) {
-		Matrix3D tm(Transform);
-		DX8Wrapper::Set_Transform(D3DTS_WORLD,tm);
-		DX8Wrapper::Set_Material(m_vertexMaterialClass);
-		RTS3DScene *pMyScene = (RTS3DScene *)Scene;
-		RefRenderObjListIterator pDynamicLightsIterator(pMyScene->getDynamicLights());
-		m_treeBuffer->drawTrees(camera, &pDynamicLightsIterator);
-	}
-}
+// ?renderTrees@BaseHeightMapRenderObjClass@@QAEXPAVCameraClass@@@Z: retail body 0x0003FE36 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/PhysicsRenderThunks.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceBaseHeightMapGetDynamicLights@@YAPAXXZ absent-from-retail
+void *forceBaseHeightMapGetDynamicLights(void) { RefRenderObjListClass *(RTS3DScene::*f)(void) = &RTS3DScene::getDynamicLights; return *(void **)&f; }
+// ?forceBaseHeightMapRefRenderObjListIterator@@YAPAVRenderObjClass@@PAV?$RefMultiListClass@VRenderObjClass@@@@@Z absent-from-retail
+RenderObjClass *forceBaseHeightMapRefRenderObjListIterator(RefRenderObjListClass *list) { RefRenderObjListIterator it(list); return it.Peek_Obj(); }
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */
