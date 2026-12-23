@@ -28,6 +28,8 @@
 #include "matrix4.h"
 #include "dx8wrapper.h"
 #include "vp.h"
+#include "rinfo.h"
+#include "camera.h"
 
 class RenderInfoClass;
 
@@ -55,6 +57,7 @@ public:
 	int GetFlagLocal(FlagsType flag) { return (Flags >> flag) & 0x1; }
 
 	void Render(RenderInfoClass &rinfo, int unknown);
+	void RenderVolumeParticle(RenderInfoClass &rinfo, unsigned int depth, int unknown);
 
 	void prepare_shader(void);
 	void rva00917920(Vector3 **point_loc, Vector4 **point_diffuse, float **point_size,
@@ -95,6 +98,7 @@ private:
 	unsigned int Flags;
 
 	static VectorClass<Vector3> compressed_loc;
+	static VectorClass<Vector3> transformed_loc;
 	static VectorClass<Vector4> compressed_diffuse;
 	static VectorClass<float> compressed_size;
 	static VectorClass<unsigned char> compressed_orient;
@@ -181,4 +185,73 @@ void PointGroupClass::Render(RenderInfoClass &rinfo, int unknown)
 	rva00916CD0(current_frame, count, unknown);
 	rva00912880(current_diffuse, count);
 	rva00913AF0(vnum, current_diffuse == NULL);
+}
+
+// Retail 0x00917E10 (952 bytes): Zero Hour's RenderVolumeParticle, the group
+// drawn depth times, each copy moved a little further towards the camera.  BFME
+// adds the argument that Render also takes and passes to the frame fill.
+void PointGroupClass::RenderVolumeParticle(RenderInfoClass &rinfo, unsigned int depth, int unknown)
+{
+	if (depth <= 1 || !GetFlagLocal(TRANSFORM) || !GetFlagLocal(BILLBOARD)) {
+		Render(rinfo, unknown);
+		return;
+	}
+
+	if (depth > 16) depth = 16;
+
+	if (PointCount == 0) return;
+
+	prepare_shader();
+
+	Vector3 *current_loc = NULL;
+	Vector4 *current_diffuse = NULL;
+	float *current_size = NULL;
+	unsigned char *current_orient = NULL;
+	unsigned char *current_frame = NULL;
+	rva00917920(&current_loc, &current_diffuse, &current_size, &current_orient, &current_frame);
+
+	Vector3 *original_loc = current_loc;
+	int vnum;
+	rva00914860(PointCount, PointLoc->Get_Count(), &vnum);
+	rva00912880(current_diffuse, PointCount);
+	rva00916CD0(current_frame, PointCount, unknown);
+
+	Matrix4x4 view;
+	DX8Wrapper::Get_Transform(D3DTS_VIEW, view);
+
+	if (transformed_loc.Length() < PointCount) {
+		transformed_loc.Resize(PointCount * 2);
+	}
+
+	for (int t = 0; t < (int)depth; t++) {
+		float shift = (t * 0.1f) / (float)depth;
+		Vector3 camera_position = rinfo.Camera.Get_Position();
+
+		for (int i = 0; i < PointCount; i++) {
+			Vector3 delta;
+			Vector3::Subtract(camera_position, original_loc[i], &delta);
+			float distance = delta.Length();
+			float offset = (shift * current_size[i]) / distance;
+			delta.X *= offset;
+			delta.Y *= offset;
+			delta.Z *= offset;
+
+			// This reference and the named distance give the products below
+			// retail's order.
+			const Vector3 &source = original_loc[i];
+			Vector3 shifted;
+			shifted.X = source.X + delta.X;
+			shifted.Y = source.Y + delta.Y;
+			shifted.Z = source.Z + delta.Z;
+
+			Vector4 result = view * shifted;
+			transformed_loc[i].X = result.X;
+			transformed_loc[i].Y = result.Y;
+			transformed_loc[i].Z = result.Z;
+		}
+
+		current_loc = &transformed_loc[0];
+		rva009148C0(current_loc, current_size, current_orient, PointCount);
+		rva00913AF0(vnum, current_diffuse == NULL);
+	}
 }
