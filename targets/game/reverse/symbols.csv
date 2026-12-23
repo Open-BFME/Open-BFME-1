@@ -92418,3 +92418,5 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+?randomFrame0075CE50@Draw00765FB0@@QAEHH@Z,0x000494F9,ILT thunk to the matched 0x0075CE50; the caller at 0x00765FB0 passes its owner in ecx and uses the result
+?play00760660@Draw00765FB0@@QAEXPAVHAnimClass@@EHMMMHM@Z,0x00017364,ILT thunk to the matched 0x00760660; the caller at 0x00765FB0 pushes a byte flag and a float end frame

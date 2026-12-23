@@ -37825,7 +37825,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0075f210@@YAXXZ,,0x0075F210,349,game/gen_asm/d_00753460.asm,matched,gen-dump;ghidra=FUN_00b5f210
 ?d_00763ac0@@YAXXZ,,0x00763AC0,1500,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00b63ac0
 ?d_00765b70@@YAXXZ,,0x00765B70,473,game/gen_asm/d_0075fb90.asm,matched,gen-dump;ghidra=FUN_00b65b70
-?d_00765fb0@@YAXXZ,,0x00765FB0,2190,game/gen_asm/d_0075fb90.asm,matched,gen-dump;ghidra=FUN_00b65fb0
 ?d_00767fb0@@YAXXZ,,0x00767FB0,639,game/gen_asm/d_0075fb90.asm,matched,gen-dump;ghidra=FUN_00b67fb0
 ?d_0076b980@@YAXXZ,,0x0076B980,953,game/gen_asm/d_00752a20.asm,matched,gen-dump;bounds=high
 ?d_0076dcc0@@YAXXZ,,0x0076DCC0,1666,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00b6dcc0
@@ -127418,7 +127417,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?ready@Rva00203DB0Owner@@QBEEXZ,,0x00203DB0,44,game/GameEngine/Source/Common/Rva00203DB0AiCompare.cpp,matched,TheAI compare against record limit
 ?ready@Rva0021F4E0@@QAEDPAX0@Z,,0x0021F4E0,97,game/GameEngine/Source/Common/Rva0021F4E0Ready.cpp,matched,identity=caller-only readiness predicate; opaque owner retains RVA; explicit result blocks reproduce retail branch order; callee aliases use pinned ILTs 0x000237B8 and 0x0003251F
 ?ready@Rva003BF540@@QAE_NH@Z,,0x003BEB50,52,game/GameEngine/Source/Common/V4MirroredFlagUpdate.cpp,matched,lookup plus predicate plus a byte flag
-?ready@Rva00765AC0@@QBEEXZ,,0x00765AC0,38,game/GameEngine/Source/Common/Rva00765AC0Ready.cpp,matched,ten slot availability scan exact clean C++
+?ready@Rva00765AC0@@QBEEXZ,,0x00765AC0,38,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva0076C080AdvanceAnimation.cpp,matched,ten slot availability scan exact clean C++
 ?ready@Rva007E3160@@QAEHXZ,,0x007E3160,29,game/GameEngine/Source/Common/Rva007E3160Ready.cpp,matched,Open-BFME5 clean C++ ready check on slot 04 and tag 08
 ?ready@Rva009EB940Receiver@@QAE_NXZ,,0x0090D1E0,48,game/GameEngine/Source/Common/Bfme/Rva0090D1E0Ready.cpp,matched,Open-BFME5 convert 48B ready check after bump
 ?realAsStr@@YA?AVAsciiString@@M@Z,,0x000A9170,145,game/GameEngine/Source/Common/UserPreferences.cpp,matched,EA ZH static helper; setReal direct call proves BFME identity
@@ -130090,7 +130089,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?rva0075BE60@Rva0075BE60@@UAEXIH@Z,,0x0075BE60,143,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDraw.cpp,matched,clean C++ replacing gen dump; RET 8 at +0x8C and INT3 at +0x8F bound 143B; owner and method identity unproven so address names; callees via ILT 0x000421AE (aggregate-return position view of 0x001C86B0) and ILT 0x0000D3E6 (by-value position view of 0x004588D0) pinned under address names; donor shape from attempts/0x0075be60.cpp;model=claude-opus-5.5;host=GreatFaram
 ?rva0075b1a0@@YAHHH@Z,,0x0075B1A0,20,game/GameEngine/Source/Common/Rva0075B1A0Bit.cpp,matched,cpp-reconstruction;byte-exact cdecl mask 0x1D0 test
 ?rva0075b450@@YAMM@Z,,0x0075B450,11,game/GameEngine/Source/Common/Rva0075B450Mul.cpp,matched,Open-BFME5: /O2 return float arg * 0.001f
-?rva0075b520@@YAHPAVObj0075B520@@H@Z,,0x0075B520,27,game/GameEngine/Source/Common/Rva0075B520Pick.cpp,matched,cpp-reconstruction;byte-exact cdecl flag 0x20 pick-or-alt
+?rva0075b520@@YAHPAVObj0075B520@@H@Z,,0x0075B520,27,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva0076C080AdvanceAnimation.cpp,matched,cpp-reconstruction;byte-exact cdecl flag 0x20 pick-or-alt
 ?rva0075e7d0@@YAXXZ,,0x0075E7D0,1,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawRva0075E7D0.cpp,matched,carved boundary is a one byte ret and identity remains address derived
 ?rva00761390CopyWalk@@YAPAUElem60@@PAU1@00@Z,,0x00761390,45,game/GameEngine/Source/Common/ElementStrideWalks.cpp,matched,masked-REL32 family; stride-60 copy walk; axes are the stride and the call target
 ?rva007613D0FillWalk@@YAPAUElem60@@PAU1@IPBU1@@Z,,0x007613D0,41,game/GameEngine/Source/Common/ElementStrideWalks.cpp,matched,masked-REL32 family; stride-60 fill walk; axes are the stride and the call target
@@ -173465,6 +173464,7 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?DoDebugIcons@Pathfinder@@AAEXXZ,,0x003DCE70,1880,game/GameEngine/Source/GameLogic/AI/PathfinderDoDebugIcons.cpp,matched,ILT 0x0003D6C7 confirms the name; structure from Zero Hour doDebugIcons and Open-BFME-2 rva002EFB3A;model=claude-opus-5-6;host=vm
 ?vector003C3480@Transfer003C3D90@@QAEXPAVXfer@@PAX@Z,,0x003C3480,512,game/GameEngine/Source/GameLogic/LivingWorld/Transfer003C3480EventVector.cpp,matched,established caller ABI name; structure from Open-BFME-2 e2e9995 LivingWorldLogicDelayedEventXfer.cpp;model=claude-opus-5-6;host=vm
 ?dump@Rva0013C720Owner@@QAE_NPBD@Z,,0x0013C720,1344,game/GameEngine/Source/Common/Rva0013C720StatisticsDump.cpp,matched,Writes the model statistics file; structure from the BFME 2 counterpart 0x0050CBA2 in Open-BFME-2 e2e9995; early continue on a failed record gives retail's register and frame layout;model=claude-opus-5-6;host=vm
+?rva00765FB0@Rva0076C080@@QAEXPAUState00765FB0@@M_N11@Z,,0x00765FB0,2190,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva0076C080AdvanceAnimation.cpp,matched,animation selection of the scripted model draw: Lua script result; sequential or random pick; motion resolve; start frame and rate. BFME 2 donor structure;model=claude-opus-5-6;host=vm
 ?Resize@?$DynamicVectorClass@PAVVertexMaterialClass@@@@UAE_NHPBQAVVertexMaterialClass@@@Z,,0x00930290,47,game/Libraries/Source/WWVegas/WW3D2/assetmgr.cpp,matched,object-symbol=?Resize@?$DynamicVectorClass@PAVPrototypeLoaderClass@@@@UAE_NHPBQAVPrototypeLoaderClass@@@Z;C++ alias;ICF representative for the shared DynamicVectorClass vtable at 0x0113C614
 ?Clear@?$DynamicVectorClass@PAVVertexMaterialClass@@@@UAEXXZ,,0x00930240,42,game/Libraries/Source/WWVegas/WW3D2/assetmgr.cpp,matched,object-symbol=?Clear@?$DynamicVectorClass@PAVPrototypeClass@@@@UAEXXZ;C++ alias;ICF representative for the shared DynamicVectorClass vtable at 0x0113C614
 ?ID@?$DynamicVectorClass@PAVVertexMaterialClass@@@@UAEHABQAVVertexMaterialClass@@@Z,,0x00930210,38,game/Libraries/Source/WWVegas/WW3D2/assetmgr.cpp,matched,object-symbol=?ID@?$DynamicVectorClass@PAVPrototypeLoaderClass@@@@UAEHABQAVPrototypeLoaderClass@@@Z;C++ alias;ICF representative for the shared DynamicVectorClass vtable at 0x0113C614
