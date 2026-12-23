@@ -53,3 +53,19 @@ unresolved REL32 names.
 
 Reopen as C++ only with a reconstruction compiled byte-identical, or a
 detected caller resolving the ABI.
+
+## Reopened and closed as C++
+
+The one-byte residue was not a wall, and no layout padding is needed. The
+matching body in open-bfme-2 (`VictoryConditions::rva00420254`) has the form
+`switch (1) { case 1: if (...) break; ... }`. With that early-exit form and the
+canonical four-byte strings the fetched text gets its own stack slot instead of
+titleKey's dead argument slot, and all 295 bytes match. The source is
+`game/GameEngine/Source/GameLogic/ScriptEngine/VictoryConditionsShowEndGame.cpp`;
+the MASM dump is removed.
+
+The owner (VictoryConditions vtable 0x010E8D90, slot 18) stands as described
+above. The ILT oracle refutes `_bfme_showEndGameScreen` and `showEndGame`, so
+the method is `?rva0035F600@VictoryConditions@@UAEXABVAsciiString@@_N00@Z`,
+named by its address. It replaces the placeholder `?Rva0035F600@@YAXXZ` and the
+refuted, unused pin `?_bfme_showEndGameScreen@VictoryConditions@@UAEXABVAsciiString@@_N00@Z`.
