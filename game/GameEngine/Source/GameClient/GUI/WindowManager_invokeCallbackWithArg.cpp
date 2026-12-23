@@ -58,6 +58,7 @@ class WindowManager
 {
 public:
 	void invokeCallbackWithArg_0046CE60( const char *name, void *context );
+	char *method_0046CF80( const char *name );
 
 private:
 	unsigned char m_pad[0x1C];
@@ -77,4 +78,35 @@ void WindowManager::invokeCallbackWithArg_0046CE60( const char *name, void *cont
 			throw FunctorNotSet();
 		callback->invoke( argument, context, 1 );
 	}
+}
+
+// The same lookup as above, but the callback writes text into a fresh 255-byte
+// buffer (flag 0), which is returned whether or not a callback was found.  The
+// wrapper at 0x007832D0 reaches it through ILT 0x0001DF43.
+char *WindowManager::method_0046CF80( const char *name )
+{
+	char *result = new char[255];
+	result[0] = 0;
+	CallbackWithArgumentMap::const_iterator it;
+	const CallbackWithArgumentMap *map;
+	{
+		AsciiString key( name );
+		map = &m_callbacks;
+		it._M_cur = map->find( key )._M_cur;
+	}
+	if( it._M_cur == 0 )
+	{
+		AsciiString key( bfmeSkipLevelPrefix( name ) );
+		it = map->find( key );
+	}
+	if( it._M_cur != 0 )
+	{
+		void *argument = it->second.m_value;
+		FunctorWrapperHead *callback = it->second.m_callback;
+		if( callback == 0 )
+			throw FunctorNotSet();
+		callback->invoke( argument, result, 0 );
+		return result;
+	}
+	return result;
 }
