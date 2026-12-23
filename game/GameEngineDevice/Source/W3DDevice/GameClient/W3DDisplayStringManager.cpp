@@ -141,40 +141,10 @@ void W3DDisplayStringManager::postProcessLoad( void )
 /** Allocate a new display string and tie it to the master list so we
 	* can keep track of it */
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayStringManagerNewDisplayString.cpp
-// ?newDisplayString@W3DDisplayStringManager@@UAEPAVDisplayString@@XZ present-unmatched
-DisplayString *W3DDisplayStringManager::newDisplayString( void )
-{
-	DisplayString *newString = newInstance(W3DDisplayString);
-
-	// sanity
-	if( newString == NULL )
-	{
-
-		DEBUG_LOG(( "newDisplayString: Could not allcoate new W3D display string\n" ));
-		assert( 0 );
-		return NULL;
-
-	}  // end if
-
-	// assign a default font
-	if (TheGlobalLanguageData && TheGlobalLanguageData->m_defaultDisplayStringFont.name.isNotEmpty())
-	{
-		newString->setFont(TheFontLibrary->getFont(
-			TheGlobalLanguageData->m_defaultDisplayStringFont.name,
-			TheGlobalLanguageData->m_defaultDisplayStringFont.size,
-			TheGlobalLanguageData->m_defaultDisplayStringFont.bold) );
-	}
-	else
-		newString->setFont( TheFontLibrary->getFont( AsciiString("Times New Roman"), 12, FALSE ) );
-
-	// link string to list
-	link( newString );
-
-	// return our new string
-	return newString;
-
-}  // end newDisplayString
+// ?newDisplayString@W3DDisplayStringManager@@UAEPAVDisplayString@@XZ: retail body 0x006F5A90 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayStringManagerNewDisplayString.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of this inline row; keep it emitted.
+// ?forceW3DDisplayStringPoolDelete@@YAPAXXZ absent-from-retail
+void *forceW3DDisplayStringPoolDelete() { void (*f)(void *, W3DDisplayString::W3DDisplayStringMagicEnum) = &W3DDisplayString::operator delete; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 /** Remove a display string from the master list and delete the data */

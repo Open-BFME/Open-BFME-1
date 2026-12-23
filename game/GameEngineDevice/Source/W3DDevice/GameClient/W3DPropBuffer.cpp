@@ -130,16 +130,10 @@ void W3DPropBuffer::cull(CameraClass * camera)
 for the props. */
 //=============================================================================
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DPropBufferDestructor.cpp
-// ??0W3DPropBuffer@@QAE@XZ present-unmatched
-W3DPropBuffer::W3DPropBuffer(void)
-{
-	memset(this, sizeof(W3DPropBuffer), 0);
-	m_initialized = false;
-	clearAllProps();
-	m_light = NEW_REF( LightClass, (LightClass::DIRECTIONAL) );
-	m_propShroudMaterialPass = NEW_REF(W3DShroudMaterialPassClass,());
-	m_initialized = true;
-}
+// ??0W3DPropBuffer@@QAE@XZ: retail body 0x00702FF0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DPropBufferDestructor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the implicit TPropType constructor row; keep it emitted.
+// ?forceW3DPropBufferTPropTypeCtor@@YAXXZ absent-from-retail
+void forceW3DPropBufferTPropTypeCtor() { TPropType types[2]; }
 
 
 

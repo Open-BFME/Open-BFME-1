@@ -3817,17 +3817,7 @@ void W3DVolumetricShadowManager::invalidateCachedLightPositions(void)
 // W3DVolumetricShadowManager =============================================================
 // ============================================================================
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DVolumetricShadowManager_ctor_Thunk.cpp
-// ??0W3DVolumetricShadowManager@@QAE@XZ present-unmatched
-W3DVolumetricShadowManager::W3DVolumetricShadowManager( void )
-{
-
-	m_shadowList = NULL;
-
-	m_W3DShadowGeometryManager = NEW W3DShadowGeometryManager;
-
-	TheW3DBufferManager = NEW W3DBufferManager;
-
-}  // end ShadowManager
+// ??0W3DVolumetricShadowManager@@QAE@XZ: retail body 0x007BB520 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadowManager_ctor_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ~W3DVolumetricShadowManager ============================================================
 // ============================================================================

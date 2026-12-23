@@ -412,20 +412,9 @@ void ModelConditionInfo::preloadAssets( TimeOfDay timeOfDay, Real scale )
 }
 
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/ModelConditionInfo_addPublicBone.cpp
-// ?addPublicBone@ModelConditionInfo@@QBEXABVAsciiString@@@Z present-unmatched
-void ModelConditionInfo::addPublicBone(const AsciiString& boneName) const
-{
-	if (boneName.isEmpty() || boneName.isNone())
-		return;
-
-	AsciiString tmp = boneName;
-	tmp.toLower();
-	if (std::find(m_publicBones.begin(), m_publicBones.end(), tmp) == m_publicBones.end())
-	{
-		m_publicBones.push_back(tmp);
-	}
-}
+// ?addPublicBone@ModelConditionInfo@@QBEXABVAsciiString@@@Z: retail body 0x00772BF0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/ModelConditionInfo_addPublicBone.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+template void _STL::vector<AsciiString, _STL::allocator<AsciiString> >::_M_set(AsciiString *, AsciiString *, AsciiString *);
 
 //-------------------------------------------------------------------------------------------------
 // ?matchesMode@ModelConditionInfo@@QBE_N_N0@Z present-unmatched
@@ -1002,42 +991,13 @@ void ModelConditionInfo::loadAnimations() const
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?clear@ModelConditionInfo@@QAEXXZ present-unmatched
-void ModelConditionInfo::clear()
-{ 
-	int i;
-#if defined(_DEBUG) || defined(_INTERNAL)
-	m_description.clear();
-#endif
-	m_conditionsYesVec.clear();
-	m_modelName.clear();
-	for (i = 0; i < MAX_TURRETS; ++i)
-	{
-		m_turrets[i].clear();
-	}
-	m_hideShowVec.clear();
-	for (i = 0; i < WEAPONSLOT_COUNT; ++i)
-	{
-		m_weaponFireFXBoneName[i].clear();
-		m_weaponRecoilBoneName[i].clear();
-		m_weaponMuzzleFlashName[i].clear();
-		m_weaponProjectileLaunchBoneName[i].clear();
-		m_weaponBarrelInfoVec[i].clear();
-		m_hasRecoilBonesOrMuzzleFlashes[i] = false;
-	}
-	m_particleSysBones.clear();
-	m_animations.clear();
-	m_flags = 0;
-	m_transitionKey = NAMEKEY_INVALID;
-	m_allowToFinishKey = NAMEKEY_INVALID;
-	m_iniReadFlags = 0;
-	m_mode = RenderObjClass::ANIM_MODE_ONCE;
-	m_transitionSig = NO_TRANSITION;
-	m_animMinSpeedFactor = 1.0f;
-	m_animMaxSpeedFactor = 1.0f;
-	m_pristineBones.clear();
-	m_validStuff = 0;
-}
+// ?clear@ModelConditionInfo@@QAEXXZ: retail body 0x00774B60 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/ModelConditionInfoDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+template void _STL::vector<ParticleSysBoneInfo, _STL::allocator<ParticleSysBoneInfo> >::clear();
+template ParticleSysBoneInfo *_STL::vector<ParticleSysBoneInfo, _STL::allocator<ParticleSysBoneInfo> >::begin();
+template ParticleSysBoneInfo *_STL::vector<ParticleSysBoneInfo, _STL::allocator<ParticleSysBoneInfo> >::erase(ParticleSysBoneInfo *, ParticleSysBoneInfo *);
+// ?forceModelConditionTurretInfoClear@@YAPAXXZ absent-from-retail
+void *forceModelConditionTurretInfoClear() { void (ModelConditionInfo::TurretInfo::*f)(void) = &ModelConditionInfo::TurretInfo::clear; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/INI/ini_parsers.cpp
