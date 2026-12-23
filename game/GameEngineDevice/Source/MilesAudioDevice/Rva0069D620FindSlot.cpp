@@ -1,14 +1,12 @@
-// ?getSlot@Rva0069F740Owner@@QAE?AURva0069F740Ref@@HH@Z
-// partial score=0.95 date=2026-09-25
 // cl: /O2 /EHsc /DNDEBUG /DWIN32 /D_WINDOWS /MD
-// ?getSlot@Rva0069F740Owner@@QAE?AURva0069F740Ref@@HH@Z
+// ?rva0069D620@Rva0069F740Owner@@QAE?AURva0069F740Ref@@HH@Z
 // Walks the circular list whose sentinel sits at +0x9d0, holding a counted
 // reference to each node's value; returns the first node whose value is not
 // flagged at +0x34, whose binding (value->+0x14) has a clear +0x84 word behind
 // its +0x8 holder, and whose binding carries the requested group (+0x28) and
 // inner (+0x64). The sentinel means none.
-// Called through ILT 0x0001815B by the matched Rva0069F740Owner::check and
-// bfmeGetYM; owner identity is not otherwise recovered.
+// Called through ILT 0x0001815B by the matched Rva0069F740Owner::check, which
+// pins it as getSlot, and by bfmeGetYM; owner identity is not otherwise recovered.
 
 extern "C" void _ReadWriteBarrier(void);
 extern "C" void _WriteBarrier(void);
@@ -96,13 +94,13 @@ struct Rva0069F740Ref
 class Rva0069F740Owner
 {
 public:
-	Rva0069F740Ref getSlot(int group, int inner);
+	Rva0069F740Ref rva0069D620(int group, int inner);
 
 	char m_pad0[0x9d0];
 	Rva0069F740Node *m_sentinel;
 };
 
-Rva0069F740Ref Rva0069F740Owner::getSlot(int group, int inner)
+Rva0069F740Ref Rva0069F740Owner::rva0069D620(int group, int inner)
 {
 	for (Rva0069F740Node *node = m_sentinel->m_next; node != m_sentinel;
 		node = node->m_next)
@@ -112,15 +110,19 @@ Rva0069F740Ref Rva0069F740Owner::getSlot(int group, int inner)
 			continue;
 		if (value->m_skip)
 			continue;
+		// The holder has its own local: without it the compiler merges the two
+		// release paths the other way round.
 		Rva0069F740Binding *binding = value->m_binding;
-		if (binding->m_holder->m_busy != 0)
+		Rva0069F740Holder *holder = binding->m_holder;
+		if (holder->m_busy)
 			continue;
-		if (binding->m_group == group && binding->m_inner == inner)
-		{
-			Rva0069F740Ref result;
-			result.m_value = node;
-			return result;
-		}
+		if (binding->m_group != group)
+			continue;
+		if (binding->m_inner != inner)
+			continue;
+		Rva0069F740Ref result;
+		result.m_value = node;
+		return result;
 	}
 	Rva0069F740Ref result;
 	result.m_value = m_sentinel;
