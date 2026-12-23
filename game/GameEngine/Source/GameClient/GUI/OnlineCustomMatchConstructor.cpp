@@ -1,12 +1,14 @@
 // ??0BfmeAptScreenOnlineCustomMatch@@QAE@H@Z
-// partial score=0.32 date=2026-09-17
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 //
-// ??0BfmeAptScreenOnlineCustomMatch@@QAE@H@Z
-// BfmeAptScreenOnlineCustomMatch constructor, retail 0x00545310, 1935 bytes.
-// The constructor uses the recovered online custom-match callback bindings.
+// Constructor of the online custom match screen, retail 0x00545310, 1935 bytes.
+// It follows Open BFME 2's AptOnlineCustomMatch constructor (0x005A5BC7): set
+// up the game setup state and the preferences, bind sixteen screen callbacks
+// and read the two sort orders. All of that runs only for the first instance.
+// Each callback is bound through its ILT thunk, like in the matched LAN lobby
+// constructor; the member pointer has to be a local of its own block.
 
-#include "../../../../inputs/reference/shims/stringinline/StringInline.h"
+#include "../../../../../inputs/reference/shims/stringinline/StringInline.h"
 
 class BfmeAptWindowContext
 {
@@ -154,12 +156,13 @@ public:
 	void *m_ptr;
 };
 
-struct GameSpyStagingRoomFields
+class GameSpyStagingRoom
 {
+public:
 	unsigned char m_unmodelled[ 0x43C ];
 	bool m_flag43C;
 };
-extern GameSpyStagingRoomFields *TheGameSpyGame;
+extern GameSpyStagingRoom *TheGameSpyGame;
 
 class MpGameSetup
 {
@@ -312,147 +315,123 @@ BfmeAptScreenOnlineCustomMatch::BfmeAptScreenOnlineCustomMatch( int a )
 	if( TheBfmeOnlineCustomMatch == 0 )
 	{
 		TheBfmeOnlineCustomMatch = this;
-		CustomMatchCallbackRegistry *registry =
-			( CustomMatchCallbackRegistry * )this;
-		CustomMatchMethodBits callback;
-
-		callback.words[0] = (unsigned int)j_00025671;
-		callback.words[ 1 ] = 0;
+		CustomMatchCallbackRegistry *registry = ( CustomMatchCallbackRegistry * )this;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_00025671;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::CancelPopUpJoin" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_0003923e;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_0003923e;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::CreateGame" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_0000feb6;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_0000feb6;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::JoinGame" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_0002efbe;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_0002efbe;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::AcceptJoinGame" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_0002edb6;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_0002edb6;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::ChatEnter" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_0000e011;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_0000e011;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::PlayGame" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_000469ca;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_000469ca;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::Cancel" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_00040d9a;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_00040d9a;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::Refresh" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_00049cd3;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_00049cd3;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::OnOpenCreateDialog" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_000431f3;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_000431f3;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::CancelPopUpCreate" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_00034e23;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_00034e23;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::CancelPopUpHost" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_000095e8;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_000095e8;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::SortName" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_00044f9e;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_00044f9e;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::SortGameType" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_0001aaeb;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_0001aaeb;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::SortNumPlayers" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_0000d3d2;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_0000d3d2;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnline::CustomMatch::SortPing" );
-			( registry->*CustomMatchCallbackRegistry::registrar() )( name,
-				Rva00539A60FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( registry->*CustomMatchCallbackRegistry::registrar() )( name, Rva00539A60FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-		callback.words[0] = (unsigned int)j_0001f9c9;
-		callback.words[ 1 ] = 0;
 		{
+			CustomMatchMethodBits callback;
+			callback.words[ 0 ] = (unsigned int)j_0001f9c9;
+			callback.words[ 1 ] = 0;
 			AsciiString name( "AptOnlineCustomMatch::InitGadgets" );
-			( ( CustomMatchInitRegistrar )j_0003df14 )( name,
-				Rva00539AD0FunctorHolder( FunctorBinding(
-					callback.member, ( FunctorTarget * )this ) ) );
+			( ( CustomMatchInitRegistrar )j_0003df14 )( name, Rva00539AD0FunctorHolder( FunctorBinding( callback.member, ( FunctorTarget * )this ) ) );
 		}
-
 		( ( MpGameSetup * )( ( char * )this + 0x40 ) )->GadgetInit();
+		m_primarySort = m_prefs.getInt( AsciiString( "PrimarySort" ), m_primarySort );
+		m_secondarySort = m_prefs.getInt( AsciiString( "SecondarySort" ), m_secondarySort );
+		if( TheGameSpyGame )
+			TheGameSpyGame->m_flag43C = false;
 	}
-
-	m_primarySort = m_prefs.getInt( AsciiString( "PrimarySort" ), m_primarySort );
-	m_secondarySort = m_prefs.getInt( AsciiString( "SecondarySort" ), m_secondarySort );
-
-	if( TheGameSpyGame )
-		TheGameSpyGame->m_flag43C = false;
 }
-
-
