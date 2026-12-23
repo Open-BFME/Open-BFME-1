@@ -37788,7 +37788,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_006e1be0@@YAXXZ,,0x006E1BE0,88,game/gen_asm/d_006e0580.asm,matched,gen-dump;ghidra=FUN_00ae1be0
 ?d_006e2ac0@@YAXXZ,,0x006E2AC0,13048,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00ae2ac0
 ?d_006ebd20@@YAXXZ,,0x006EBD20,405,game/gen_asm/d_006e0580.asm,matched,gen-dump;ghidra=FUN_00aebd20
-?d_006ee800@@YAXXZ,,0x006EE800,2784,game/gen_asm/d_006ebf20.asm,matched,gen-dump;ghidra=FUN_00aee800
 ?d_006f21b0@@YAXXZ,,0x006F21B0,1285,game/gen_asm/d_006ebf20.asm,matched,gen-dump;ghidra=FUN_00af21b0
 ?d_006f2cc0@@YAXXZ,,0x006F2CC0,3881,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00af2cc0
 ?d_006f83f0@@YAXXZ,,0x006F83F0,618,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00af83f0
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?winSetOwner@GameWindow@@QAEHPAV1@@Z,,0x00478D80,22,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,object-symbol=?winSetOwner@GameWindow@@QAEHPAV1@@Z;C++ alias;retail owner setter reached through ILT 0x00047230; BFME_WIN_AT +0x44 spelling matches winGetOwner
 ?doCommandButton@Object@@QAEXPBVCommandButton@@W4CommandSourceType@@_N@Z,,0x001D1020,2501,game/GameEngine/Source/GameLogic/Object/ObjectDoCommandButton.cpp,matched,EA evidence names Object::doCommandButton; ilt_oracle CONFIRMED this decoration at ILT 0x000063CF; BFME 2 Object::doCommandButton is the statement guide;model=claude-opus-5-6;host=vm
 ?rva005409A0@BfmeAptScreenOnlineCustomMatch@@QAEXXZ,,0x005409A0,2224,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/OnlineCustomMatchRva005409A0.cpp,matched,address-derived method name; sibling 0x005406E0 on the same screen is its callee; BFME 2 AptOnlineCustomMatch 0x005A20A7 is the statement guide;model=claude-opus-5-6;host=vm
+?gatherNetworkStats@W3DDisplay@@IAEXXZ,,0x006EE800,2784,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayGatherNetworkStats.cpp,matched,ilt_oracle CONFIRMED this protected decoration at ILT 0x0000A03D; BFME 2 W3DDisplay::gatherNetworkStats is the statement guide;model=claude-opus-5-6;host=vm
