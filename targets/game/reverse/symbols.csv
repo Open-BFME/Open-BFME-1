@@ -92539,3 +92539,4 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ??8@YAAAVXfer@@AAV0@AAW4DrawableID@@@Z,0x00008CA1,ILT name oracle; see 00113280-game-state-map-do-xfer.md
 ?init@GameInfo@@QAEXXZ,0x00049D14,ILT name oracle; see 00113280-game-state-map-do-xfer.md
 ?startPowerRecharge@SpecialPowerUpdateModule@@UAEXXZ,0x00014F6F,SpecialPowerUpdateModule constructor call at 0x0026AF43; ILT to 0x0026AE00; thunk table CONFIRMS the name there
+?_M_insert_overflow@?$vector@PAURva00533EA0Buddy@@V?$allocator@PAURva00533EA0Buddy@@@_STL@@@_STL@@IAEXPAPAURva00533EA0Buddy@@ABQAU3@ABU__true_type@2@I_N@Z,0x00038EFB,retail 0x00533EA0 calls ILT 0x00038EFB; five-argument STLport true_type overflow; body 0x005132C0
