@@ -24,7 +24,7 @@ enum PlayingAudioType
 
 
 
-class RefCountClass
+class __declspec(novtable) RefCountClass
 {
 public:
 	RefCountClass() : m_refCount(0) {}

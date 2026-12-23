@@ -6,7 +6,7 @@
 
 // Retail base vftable 0x01073744 is ??_7BfmeBaseVUQ@@6B@ (dtor-only); the
 // derived vftable 0x01121DF8 holds just the scalar deleting destructor.
-class BfmeBaseVUQ
+class __declspec(novtable) BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ() {}
