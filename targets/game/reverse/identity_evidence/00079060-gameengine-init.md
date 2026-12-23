@@ -63,3 +63,10 @@ for 0x009A1E10. 0x0061E9D0 keeps the ledger's setter name and gets the seed
 through a union, as RecorderClassConstructor.cpp does.
 The CaveSystem constructor 0x003785E0 is reached only through its thunk, so it
 also keeps an address-derived class name.
+
+Not a rename: when the draft `attempts/0x001043b0.cpp` (a copy of
+DataChunk.cpp) is cleared in the same push that adds `GameEngineInit.cpp`, git
+pairs the two unrelated files at its 1% similarity floor, and the name check
+reads `absoluteSeek`, a stream method in the draft, as renamed to
+`_bfme_createNewGameResultsInterface`, a GameEngine method here. No name
+changed. The entry in `name_corrections.json` records that pairing.
