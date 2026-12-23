@@ -1,21 +1,36 @@
 // ?rva006F21B0@W3DDisplay@@UAEXPBVImage@@MMMMHH@Z
-// partial score=0.862540192926045 date=2026-09-26
-// Full native helper371B is exact modulo21 independently audited relocations.
-// D4 renderer1312/1312B,171 differing positional bytes; no game-source claim.
-// ABI recovered by static-helper visibility; native Add_Tri visibility restores frame58.
-// See identity_evidence/006f21b0-private-helper-and-frame.md.
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWDebug
+//
+// W3DDisplay virtual at retail 0x006F21B0, 1285 bytes plus alignment and a
+// six-entry switch table. It draws an image into a rectangle, clipped to the
+// display's clip region: Zero Hour W3DDisplay::drawImage with float coordinates
+// and a render mode that is set before the draw and put back to 2 after it. The
+// historical name is not proved, so the method keeps its RVA token.
+//
+// The clipping code and the two rotated triangles are Zero Hour's; the mode
+// switch follows the Open BFME 2 twin W3DDisplay::Rva0004776F
+// (Render2DClassAddTri.cpp). Layouts and callees are BFME 1's own.
+//
+// Two things the bytes depend on:
+//  - Render2DClass::Add_Tri needs a visible body, or the compiler cannot reuse
+//    the six Vector2 temporaries of the first call for the second. The copy here
+//    is the row at 0x006EB070 (Render2DClassAddTri.cpp).
+//  - The texture handle is assigned with its own operator=, and the flag word is
+//    then computed from the stored member, as in W3DDisplayRva006ECFE0.cpp.
+//
+// The private helper 0x006F18F0 is TU-local, as in RadialImage006F1AC0Draw.cpp:
+// it has a compiler-private register and cleanup convention that a separate
+// declaration cannot reproduce.
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWDebug
 
 // stlport
 #define __PLACEMENT_VEC_NEW_INLINE
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #include <set>
 #include "ascii_string.h"
-template <> inline const char *StringBase<char>::str() const { return m_data ? m_data->data : ""; }
 #include <stdlib.h>
-typedef int Int;
+
 typedef unsigned long UnsignedInt;
-typedef float Real;
+
 
 #include "rect.h"
 #include "texture.h"
@@ -28,6 +43,13 @@ class BFMEWaterTrackTextureHandle
 public:
  TextureClass *texture;
  BFMEWaterTrackTextureHandle(const BFMEWaterTrackTextureHandle &o):texture(o.texture){if(texture)texture->Add_Ref();}
+ BFMEWaterTrackTextureHandle &operator=(const BFMEWaterTrackTextureHandle &o)
+ {
+  if(o.texture)o.texture->Add_Ref();
+  if(texture)texture->Release_Ref();
+  texture=o.texture;
+  return *this;
+ }
  ~BFMEWaterTrackTextureHandle(){if(texture)texture->Release_Ref();}
  ShroudFilter *getFilter(){return ((ShroudTexture*)this)->getFilter();}
  void setFlag(unsigned char value){((Gen_0090E810*)this)->bfmeSetFlag(value);}
@@ -41,18 +63,16 @@ class AssetList
  bool changed;
 public:
  AssetList();
- AssetList &operator<<(const AsciiString&);
+ AssetList &operator<<(const AsciiString &);
 };
-// AssetList ctor at143B20: same20B layout as operator141D00 and dtor140950.
-// A future landing needs the independently supported ctor pin; no pin is banked.
 extern void Rva009EBAC0(int);
-struct Rva006F18F0Region { struct Coord { float x,y; }; Coord lo,hi; };
+struct Rect006F21B0 { struct Coord { float x,y; }; Coord lo,hi; };
 class Image
 {
  unsigned char pad00[0x14];
 public:
- Rva006F18F0Region m_UVCoords;
- const Rva006F18F0Region *getUV()const{return &m_UVCoords;}
+ Rect006F21B0 m_UVCoords;
+ const Rect006F21B0 *getUV()const{return &m_UVCoords;}
  unsigned char pad24[8];
  BFMEWaterTrackTextureHandle *m_rawTextureData;
  UnsignedInt m_status;
@@ -61,7 +81,7 @@ public:
 };
 class Rva009EB960;
 extern Rva009EB960 *Rva0134FAA0;
-static BFMEWaterTrackTextureHandle rva006F18F0(const Image *image)
+static BFMEWaterTrackTextureHandle texture006F18F0(const Image *image)
 {
  if(image->getStatus() & 2)
  {
@@ -86,39 +106,57 @@ static BFMEWaterTrackTextureHandle rva006F18F0(const Image *image)
  }
 }
 
-typedef unsigned long BfmeUInt32;
-
 struct BfmeRenderVertex
 {
 	float x;
 	float y;
 	float z;
 	unsigned char m_unmodelled_0C[0x0C];
-	BfmeUInt32 color;
+	UnsignedInt color;
 	float u;
 	float v;
 	unsigned char m_unmodelled_24[0x08];
 };
 
-typedef BfmeUInt32(__cdecl *BfmeColorConverter)(BfmeUInt32 color);
+typedef UnsignedInt(__cdecl *BfmeColorConverter)(UnsignedInt color);
 
-extern "C" float g_BfmeRender2DZ;
-extern "C" BfmeColorConverter g_BfmeColorConverter;
+extern float g_bfmeStencilDepthRef;
+#define g_BfmeRender2DZ g_bfmeStencilDepthRef
+
+// retail 0x012D7198: the one definition of this storage is the static member
+// `Rva00782E10::s_value`, whose address `Rva00782E10::store` writes
+// (game/GameEngine/Source/Common/TinyGlobalStores.cpp).  That file has no
+// header, so its class definition is repeated here verbatim.  Retail keeps a
+// function pointer in the slot the setter writes as an int, so the call is made
+// through the address of the member rather than through a pointer variable.
+class Rva00782E10
+{
+public:
+	static void store( int value );
+	static int s_value;
+};
+
+// Retail calls the pointer stored in the slot, so the call goes through the
+// memory at the member's address rather than through a register copy of it.
 
 class Render2DClass
 {
 private:
-	Int m_mode;
-	float m_coordinateScaleX,m_coordinateScaleY,m_biasedCoordinateOffsetX,m_biasedCoordinateOffsetY;
- unsigned char m_unmodelled_14[0x38];
-	struct Pair { TextureClass *texture; int flags; };
- Pair m_pair;
+	int m_mode;
+	float m_coordinateScaleX;
+	float m_coordinateScaleY;
+	float m_biasedCoordinateOffsetX;
+	float m_biasedCoordinateOffsetY;
+	unsigned char m_unmodelled_14[0x38];
+	BFMEWaterTrackTextureHandle m_texture;
+	int m_textureFlags;
 	unsigned char m_texturingEnabled;
+
 	BfmeRenderVertex *allocateGeometry006e(
 		unsigned int vertexCount,
 		unsigned int indexCount,
-		BfmeUInt32 **indices,
-		BfmeUInt32 *baseVertexPair);
+		UnsignedInt **indices,
+		UnsignedInt *baseVertexPair);
 
 	void convertPosition006e(BfmeRenderVertex &vertex, const Vector2 &v)
 	{
@@ -127,41 +165,33 @@ private:
 	}
 
 public:
-	
- void Add_Tri(const Vector2&,const Vector2&,const Vector2&,const Vector2&,const Vector2&,const Vector2&,UnsignedInt);
+	void setMode(int mode) { m_mode = mode; }
+	void enableTexturing() { m_texturingEnabled = 1; }
 
- void Add_Quad(const RectClass &screen, const RectClass &uv,
-		UnsignedInt color0, UnsignedInt color1, UnsignedInt color2,
-		UnsignedInt color3);
-
-	void setMode(Int mode)
+	void setTexture(const BFMEWaterTrackTextureHandle &handle)
 	{
-		m_mode = mode;
+		if (handle.texture == m_texture.texture)
+			return;
+		m_texture = handle;
+		m_textureFlags = m_texture.texture ? -1 : 0;
 	}
 
-	void enableTexturing()
-	{
-		m_texturingEnabled = 1;
-	}
+	void Add_Tri(const Vector2 &v0, const Vector2 &v1, const Vector2 &v2,
+		const Vector2 &uv0, const Vector2 &uv1, const Vector2 &uv2,
+		UnsignedInt color);
 
- void setTexture(const BFMEWaterTrackTextureHandle &handle)
- {
-  if(handle.texture == m_pair.texture)return;
-  if(handle.texture)handle.texture->Add_Ref();
-  if(m_pair.texture)m_pair.texture->Release_Ref();
-  Pair updated={handle.texture,handle.texture ? -1:0};
-  m_pair=updated;
- }
-
+	void Add_Quad(const RectClass &screen, const RectClass &uv,
+		UnsignedInt color0, UnsignedInt color1,
+		UnsignedInt color2, UnsignedInt color3);
 };
 
-// ?Add_Tri@Render2DClass@@QAEXABVVector2@@00000K@Z
-void Render2DClass::Add_Tri(const Vector2 &v0, const Vector2 &v1, const Vector2 &v2,
+// Render2DClass::Add_Tri, retail 0x006EB070; see the note at the top.
+__declspec(noinline) inline void Render2DClass::Add_Tri(const Vector2 &v0, const Vector2 &v1, const Vector2 &v2,
 	const Vector2 &uv0, const Vector2 &uv1, const Vector2 &uv2,
-	BfmeUInt32 color)
+	UnsignedInt color)
 {
-	BfmeUInt32 baseVertexPair;
-	BfmeUInt32 *indices;
+	UnsignedInt baseVertexPair;
+	UnsignedInt *indices;
 	BfmeRenderVertex *vertices = allocateGeometry006e(
 		3, 3, &indices, &baseVertexPair);
 
@@ -179,7 +209,7 @@ void Render2DClass::Add_Tri(const Vector2 &v0, const Vector2 &v1, const Vector2 
 	vertices[2].u = uv2.X;
 	vertices[2].v = uv2.Y;
 
-	BfmeUInt32 convertedColor = g_BfmeColorConverter(color);
+	UnsignedInt convertedColor = (*(BfmeColorConverter *)&Rva00782E10::s_value)(color);
 	vertices[2].color = convertedColor;
 	vertices[1].color = convertedColor;
 	vertices[0].color = convertedColor;
@@ -194,58 +224,43 @@ class W3DDisplay
 private:
 	unsigned char m_unmodelled_04[0x160];
 	Render2DClass *m_render2D;
-	Int m_clipLeft;
-	Int m_clipTop;
-	Int m_clipRight;
-	Int m_clipBottom;
+	int m_clipLeft;
+	int m_clipTop;
+	int m_clipRight;
+	int m_clipBottom;
 	unsigned char m_isClippedEnabled;
 
 public:
-	virtual void rva006F21B0(const Image *image, Real startX, Real startY,
-		Real endX, Real endY, Int color, Int mode);
+	virtual void rva006F21B0(const Image *image, float startX, float startY,
+		float endX, float endY, int color, int mode);
 };
 
-// ?rva006F21B0@W3DDisplay@@UAEXPBVImage@@MMMMHH@Z
-void W3DDisplay::rva006F21B0(const Image *image, Real startX, Real startY,
-	Real endX, Real endY, Int color, Int mode)
+void W3DDisplay::rva006F21B0(const Image *image, float startX, float startY,
+	float endX, float endY, int color, int mode)
 {
 	if (image == 0)
 		return;
 
-	const Rva006F18F0Region *imageUV=image->getUV();
+	const Rect006F21B0 *imageUV=image->getUV();
 	m_render2D->enableTexturing();
-	switch (mode) {
-	case 1:
-		m_render2D->setMode(3);
-		break;
-	case 3:
-		m_render2D->setMode(1);
-		break;
-	case 0:
-		m_render2D->setMode(0);
-		break;
-	case 4:
-		m_render2D->setMode(4);
-		break;
-	case 5:
-		m_render2D->setMode(6);
-		break;
-	case 2:
-		goto afterMode;
-	default:
-		goto afterMode;
+	switch (mode)
+	{
+		case 1: m_render2D->setMode(3); break;
+		case 3: m_render2D->setMode(1); break;
+		case 0: m_render2D->setMode(0); break;
+		case 4: m_render2D->setMode(4); break;
+		case 5: m_render2D->setMode(6); break;
+		default: break;
 	}
 
-afterMode:
-	m_render2D->setTexture(
-		rva006F18F0(image));
+	m_render2D->setTexture(texture006F18F0(image));
 
 	RectClass screen(startX, startY, endX, endY);
 	RectClass uv(imageUV->lo.x, imageUV->lo.y,
 		imageUV->hi.x, imageUV->hi.y);
 
 	if (m_isClippedEnabled)
-	{	//need to clip this quad to clip rectangle
+	{	// need to clip this quad to clip rectangle
 
 		//
 		//	Check for completely clipped
@@ -260,12 +275,10 @@ afterMode:
 
 			if( (image->getStatus() & 1) )
 			{
-
-	
 				//
 				//	Clip the polygons to the specified area
 				//
-				
+
 				clipped_rect.Left		= __max (screen.Left, m_clipLeft);
 				clipped_rect.Right	= __min (screen.Right, m_clipRight);
 				clipped_rect.Top		= __max (screen.Top, m_clipTop);
@@ -274,7 +287,7 @@ afterMode:
 				//
 				//	Clip the texture to the specified area
 				//
-				
+
 				float percent				= ((clipped_rect.Left - screen.Left) / screen.Width ());
 				clipped_uv.Top		= uv.Top + (uv.Height () * percent);
 
@@ -288,13 +301,11 @@ afterMode:
 				clipped_uv.Left		= uv.Right - (uv.Width () * percent);
 			}
 			else
-
 			{
-			
 				//
 				//	Clip the polygons to the specified area
 				//
-				
+
 				clipped_rect.Left		= __max (screen.Left, m_clipLeft);
 				clipped_rect.Right	= __min (screen.Right, m_clipRight);
 				clipped_rect.Top		= __max (screen.Top, m_clipTop);
@@ -303,7 +314,7 @@ afterMode:
 				//
 				//	Clip the texture to the specified area
 				//
-				
+
 				float percent				= ((clipped_rect.Left - screen.Left) / screen.Width ());
 				clipped_uv.Left		= uv.Left + (uv.Width () * percent);
 
