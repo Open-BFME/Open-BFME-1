@@ -1,15 +1,21 @@
-// ?bfmeFinish1282@BfmeA1282@@QAEXPAVBfmeQ1282@@PBUCoord3D@@MM@Z
+// ?rva001BB530@Rva001BB530Mover@@QAEXPAVObject@@PBUCoord3D@@MM@Z
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib
+// stlport
 //
-// The speed and position step that every ground mover of the locomotor ends
-// with, retail 0x001B8D30 (1676 bytes). It follows Open BFME 2's 0x001E6007.
+// Two steps of the locomotor, retail 0x001BB530 (1337 bytes, the horde's move
+// toward a position) and 0x001B8D30 (1676 bytes, the speed and position step
+// that every ground mover ends with). They follow Open BFME 2's
+// Locomotor::moveTowardsPositionHorde (0x001E756D) and its 0x001E6007.
 //
-// The compiler looks at the callees. The locals get retail's stack slots and
-// registers only when it can see what Path::computePointOnPath and
-// Coord3D::normalize do, so their bodies are in this file and claim no row.
-// The computePointOnPath body is a reconstruction that is not byte-exact yet.
+// The compiler looks at the callees. The PathPoint in the horde step and its
+// goal copies get retail's stack slots, load order and registers only when no
+// callee can keep their addresses, so the bodies of the callees that take them
+// are in this file. Those matched elsewhere claim no row here. Two are
+// reconstructions that are not byte-exact yet: the turn step 0x001B8400 and
+// Path::computePointOnPath 0x003FD7D0.
 
 #include <math.h>
+#include <vector>
 #define _OPERATOR_NEW_DEFINED_
 #include "matrix3d.h"
 #pragma intrinsic(atan2, fabs, sqrt, cos, sin)
@@ -43,8 +49,16 @@ struct Coord3D
 	Real z;
 };
 
+struct Mat12;
 class BfmeQ1282;
 class Object;
+
+// A vector of waypoint ids, under the element name the ledger gives it.
+struct Gen_t_004019b0_m4pod
+{
+	Int m_id;
+};
+typedef _STL::vector< Gen_t_004019b0_m4pod > PortalVector;
 
 enum
 {
@@ -80,6 +94,51 @@ public:
 };
 
 extern TerrainLogic *TheTerrainLogic;
+
+class HordeContainInterface
+{
+public:
+	virtual void slot000(); virtual void slot001(); virtual void slot002(); virtual void slot003(); virtual void slot004();
+	virtual void slot005(); virtual void slot006(); virtual void slot007(); virtual void slot008(); virtual void slot009();
+	virtual void slot010(); virtual void slot011(); virtual void slot012(); virtual void slot013(); virtual void slot014();
+	virtual void slot015();
+	virtual void slot016();
+	virtual void slot017(); virtual void slot018(); virtual void slot019(); virtual void slot020(); virtual void slot021();
+	virtual void slot022(); virtual void slot023(); virtual void slot024(); virtual void slot025(); virtual void slot026();
+	virtual void slot027(); virtual void slot028(); virtual void slot029(); virtual void slot030(); virtual void slot031();
+	virtual void slot032(); virtual void slot033(); virtual void slot034(); virtual void slot035(); virtual void slot036();
+	virtual void slot037(); virtual void slot038(); virtual void slot039(); virtual void slot040(); virtual void slot041();
+	virtual void slot042(); virtual void slot043(); virtual void slot044(); virtual void slot045(); virtual void slot046();
+	virtual void slot047(); virtual void slot048(); virtual void slot049(); virtual void slot050(); virtual void slot051();
+	virtual void slot052(); virtual void slot053(); virtual void slot054(); virtual void slot055(); virtual void slot056();
+	virtual void slot057(); virtual void slot058(); virtual void slot059(); virtual void slot060(); virtual void slot061();
+	virtual void slot062(); virtual void slot063(); virtual void slot064(); virtual void slot065(); virtual void slot066();
+	virtual void slot067(); virtual void slot068(); virtual void slot069(); virtual void slot070(); virtual void slot071();
+	virtual void slot072(); virtual void slot073(); virtual void slot074(); virtual void slot075(); virtual void slot076();
+	virtual void slot077(); virtual void slot078(); virtual void slot079(); virtual void slot080(); virtual void slot081();
+	virtual void slot082(); virtual void slot083(); virtual void slot084(); virtual void slot085(); virtual void slot086();
+	virtual void slot087(); virtual void slot088(); virtual void slot089(); virtual void slot090(); virtual void slot091();
+	virtual void slot092(); virtual void slot093(); virtual void slot094(); virtual void slot095();
+	virtual void slot096( Int value );
+	virtual void slot097(); virtual void slot098(); virtual void slot099(); virtual void slot100(); virtual void slot101();
+	virtual Bool slot102( Real angle );
+	virtual void slot103(); virtual void slot104();
+	virtual Bool haveMembersReachedEndOfPath();
+	virtual void slot106();
+	virtual void slot107( const Coord3D *position, Int waypointID );
+};
+
+class ContainModuleInterface
+{
+public:
+	virtual void slot000(); virtual void slot001(); virtual void slot002(); virtual void slot003(); virtual void slot004();
+	virtual void slot005(); virtual void slot006(); virtual void slot007(); virtual void slot008(); virtual void slot009();
+	virtual void slot010(); virtual void slot011(); virtual void slot012(); virtual void slot013(); virtual void slot014();
+	virtual void slot015(); virtual void slot016(); virtual void slot017(); virtual void slot018(); virtual void slot019();
+	virtual void slot020(); virtual void slot021(); virtual void slot022(); virtual void slot023(); virtual void slot024();
+	virtual void slot025();
+	virtual HordeContainInterface *getHordeContainInterface();
+};
 
 struct Rva001B7200PathPoint
 {
@@ -145,6 +204,12 @@ public:
 	const PathNode *m_cachedNode;
 	Coord3D m_cachedPosition;
 	Real m_cachedDistance;
+};
+
+class Rva00401B10Owner
+{
+public:
+	void update( UnsignedInt waypointID, PortalVector *portals );
 };
 
 class AIUpdateInterface
@@ -229,6 +294,8 @@ public:
 class Thing
 {
 public:
+	void setTransformMatrix( const Matrix3D *m );
+	const Coord3D *getUnitDirectionVector2D() const;
 	const ThingTemplate *getTemplate() const
 	{
 		const ThingTemplate *tmpl = m_template;
@@ -268,10 +335,20 @@ public:
 	UnsignedInt m_bits[ N / 32 ];
 };
 
+// The constructor of a flag set with two bits, under its ledger name.
+class BfmeI1166
+{
+public:
+	BfmeI1166( int tag, unsigned int bitIndex1, unsigned int bitIndex2 );
+
+	unsigned int m_bitWords[ 10 ];
+};
+
 class Object : public Thing
 {
 public:
 	void notifyModelConditionChanged();
+	void bfmeClearYG( const BitFlags< 320 > &flags );
 
 	__forceinline void clearModelConditionState( Int condition )
 	{
@@ -295,6 +372,7 @@ public:
 		m_hasNextPosition = true;
 		m_nextPosition = *position;
 	}
+	ContainModuleInterface *getContain() const { return m_contain; }
 	AIUpdateInterface *getAI() const { return m_ai; }
 	Path *getPath() const { return m_ai ? m_ai->getPath() : 0; }
 
@@ -306,9 +384,15 @@ public:
 	Coord3D m_nextPosition;
 	char m_pad184[ 0x186 - 0x184 ];
 	Bool m_hasNextPosition;
-	char m_pad187[ 0x204 - 0x187 ];
+	char m_pad187[ 0x1fc - 0x187 ];
+	ContainModuleInterface *m_contain;
+	char m_pad200[ 4 ];
 	AIUpdateInterface *m_ai;
 };
+
+Real normalizeAngle( Real angle );
+Real Cos( Real angle );
+void *Rva001B4750Get( void *object );
 
 // The locomotor's fields, with the methods that the ledger names on this class.
 class BfmeSub1CC_EC3
@@ -317,6 +401,8 @@ public:
 	float effectiveMaxSpeed( void *object );
 	float queryDivMin40( void *object );
 	float queryDivMin4C( void *object );
+	void queryClamp( float speed, void *object );
+	void copyMatrixAndGo( Mat12 *object, int goalPosition, int relAngle );
 
 	const LocomotorTemplate *getTemplate() const
 	{
@@ -360,11 +446,64 @@ public:
 	void bfmeFinish1282( BfmeQ1282 *object, const Coord3D *goal, Real distance, Real desiredSpeed );
 };
 
+class Rva001B8400Locomotor : public BfmeSub1CC_EC3
+{
+public:
+	void rva001B8400( Object *obj, const Coord3D *goal, Real maxTurnRate, Real *relAngle );
+};
+
+class Rva001BB530Mover : public BfmeSub1CC_EC3
+{
+public:
+	void rva001BB530( Object *obj, const Coord3D *goalPos, Real onPathDistToGoal, Real desiredSpeed );
+};
+
 class Locomotor
 {
 public:
 	Real getMaxTurnRate( Object *object ) const;
 	Real getPreferredHeight() const;
+};
+
+class Rva001B7200IdRecord;
+
+class Rva001B7200Locomotor
+{
+public:
+	Bool rva001B7200( Object *obj, Rva001B7200IdRecord *waypoint );
+};
+
+class BfmeHelpD820
+{
+public:
+	void bfmeGoD820( Object *object, const Coord3D *goal, Int value );
+};
+
+class Rva001B4A50
+{
+public:
+	void method( float angle );
+};
+
+class Rva001B49E0Owner
+{
+public:
+	void setPosition( const Coord3D *position );
+
+	char m_pad00[ 0x70 ];
+	Real m_x;
+	char m_pad74[ 0x0c ];
+	Real m_y;
+	char m_pad84[ 0x0c ];
+	Real m_z;
+};
+
+class BfmeBlockQB;
+
+class Gen_001B51C0
+{
+public:
+	void bfmeSetBlock( const BfmeBlockQB *block );
 };
 
 // The callees below are matched in other files, except where noted.
@@ -406,6 +545,27 @@ inline __declspec(noinline) void Rva003D5C60BlockAssign::set( const BlockRva003D
 	m_block.m_dword[ 0 ] = from.m_dword[ 0 ];
 	m_block.m_dword[ 1 ] = from.m_dword[ 1 ];
 	m_block.m_dword[ 2 ] = from.m_dword[ 2 ];
+}
+
+// Row 0x001B4750. It stays ahead of its callers and is not inline: only then does
+// the compiler know, while it builds the horde step, that no address is kept.
+void *Rva001B4750Get( void *object )
+{
+	AIUpdateInterface *ai = ( (Object *)object )->m_ai;
+	if( ai != 0 )
+		return ai->m_path;
+	return 0;
+}
+
+inline __declspec(noinline) void Rva001B49E0Owner::setPosition( const Coord3D *position )
+{
+	Coord3D local;
+	local.x = position->x;
+	local.y = position->y;
+	local.z = position->z;
+	m_x = local.x;
+	m_y = local.y;
+	m_z = local.z;
 }
 
 // ?computePointOnPath@Path@@QAEXPAVObject@@PAVRva001B7200Locomotor@@PAURva001B7200PathPoint@@_N@Z present-unmatched
@@ -516,6 +676,134 @@ finished:
 		}
 	}
 }
+
+// ?rva001B8400@Rva001B8400Locomotor@@QAEXPAVObject@@PBUCoord3D@@MPAM@Z present-unmatched
+__declspec(noinline) void Rva001B8400Locomotor::rva001B8400( Object *obj, const Coord3D *goal, Real maxTurnRate, Real *relAngle )
+{
+	Real angle = obj->getOrientation();
+	Real offset = getTemplate()->m_turnPivotOffset;
+	Real turnRate = getTemplate()->m_turnRateThreshold;
+	if( m_flag95 )
+		turnRate *= 0.0625f;
+	AIUpdateInterface *ai = obj->getAI();
+	Bool slow = ai && ai->isTurnSlow();
+	m_turnDirection = 0;
+	if( getTemplate()->m_appearance == 5 )
+	{
+		Real turnPointOffset = offset * obj->m_boundingCircleRadius;
+		Coord3D turnPos;
+		turnPos.x = obj->getPosition()->x;
+		turnPos.y = obj->getPosition()->y;
+		const Coord3D *dir = obj->getUnitDirectionVector2D();
+		turnPos.x += dir->x * turnPointOffset;
+		turnPos.y += dir->y * turnPointOffset;
+		Real dx = goal->x - turnPos.x;
+		Real dy = goal->y - turnPos.y;
+		if( fabs( dx ) < 0.1f && fabs( dy ) < 0.1f )
+			return;
+		Real amount = normalizeAngle( (Real)atan2( dy, dx ) - angle );
+		if( relAngle )
+			*relAngle = amount;
+		if( amount > 0.0f )
+		{
+			if( amount > getTemplate()->m_turnRateThreshold )
+				m_turnDirection = 1;
+			if( amount > maxTurnRate )
+				amount = maxTurnRate;
+		}
+		else
+		{
+			if( amount < -getTemplate()->m_turnRateThreshold )
+				m_turnDirection = -1;
+			if( amount < -maxTurnRate )
+				amount = -maxTurnRate;
+		}
+		Matrix3D mtx;
+		Matrix3D tmp( true );
+		tmp.Translate( turnPos.x, turnPos.y, 0.0f );
+		tmp.In_Place_Pre_Rotate_Z( amount );
+		tmp.Translate( -turnPos.x, -turnPos.y, 0.0f );
+		mtx.mul( tmp, obj->m_transform );
+		( (Gen_001B51C0 *)this )->bfmeSetBlock( (const BfmeBlockQB *)&mtx );
+	}
+	else
+	{
+		Real turnPointOffset = offset * obj->m_boundingCircleRadius;
+		Coord3D turnPos;
+		turnPos.x = obj->getPosition()->x;
+		turnPos.y = obj->getPosition()->y;
+		const Coord3D *dir = obj->getUnitDirectionVector2D();
+		turnPos.x += dir->x * turnPointOffset;
+		turnPos.y += dir->y * turnPointOffset;
+		Real dx = goal->x - turnPos.x;
+		Real dy = goal->y - turnPos.y;
+		if( fabs( dx ) < 0.1f && fabs( dy ) < 0.1f )
+			return;
+		Real amount = normalizeAngle( (Real)atan2( dy, dx ) - angle );
+		if( relAngle )
+			*relAngle = amount;
+		if( amount > 0.0f )
+		{
+			if( amount > turnRate )
+				m_turnDirection = 1;
+			if( amount > maxTurnRate )
+				amount = maxTurnRate;
+		}
+		else
+		{
+			if( amount < -turnRate )
+				m_turnDirection = -1;
+			if( amount < -maxTurnRate )
+				amount = -maxTurnRate;
+		}
+		if( slow )
+			amount *= 0.5f;
+		m_transform.In_Place_Pre_Rotate_Z( amount );
+	}
+	Real speed = m_currentSpeed;
+	Real half = effectiveMaxSpeed( obj ) * 0.5f;
+	Bool animate = true;
+	if( speed > half && !getTemplate()->m_highSpeedTurnConditions )
+		animate = false;
+	if( slow )
+		animate = false;
+	if( !m_flag95 )
+	{
+		obj->clearModelConditionState( MODELCONDITION_TURN_LEFT );
+		obj->clearModelConditionState( MODELCONDITION_TURN_RIGHT );
+		obj->clearModelConditionState( MODELCONDITION_TURN_LEFT_HIGH_SPEED );
+		obj->clearModelConditionState( MODELCONDITION_TURN_RIGHT_HIGH_SPEED );
+	}
+	if( animate )
+	{
+		if( m_turnDirection == -1 )
+		{
+			if( speed > half )
+				obj->bfmeClearYG( (const BitFlags< 320 > &)BfmeI1166( 0, MODELCONDITION_TURN_RIGHT_HIGH_SPEED,
+					MODELCONDITION_TURN_RIGHT ) );
+			else
+				obj->setModelConditionState( MODELCONDITION_TURN_RIGHT );
+		}
+		else if( m_turnDirection == 1 )
+		{
+			if( speed > half )
+				obj->bfmeClearYG( (const BitFlags< 320 > &)BfmeI1166( 0, MODELCONDITION_TURN_LEFT_HIGH_SPEED,
+					MODELCONDITION_TURN_LEFT ) );
+			else
+				obj->setModelConditionState( MODELCONDITION_TURN_LEFT );
+		}
+	}
+}
+
+inline __declspec(noinline) void BfmeSub1CC_EC3::copyMatrixAndGo( Mat12 *object, int goalPosition, int relAngle )
+{
+	Object *obj = (Object *)object;
+	m_transform = obj->m_transform;
+	Real maxTurnRate = ( (Locomotor *)this )->getMaxTurnRate( obj );
+	( (Rva001B8400Locomotor *)this )->rva001B8400( obj, (const Coord3D *)goalPosition, maxTurnRate, (Real *)relAngle );
+}
+
+// ---- 0x001B8D30 ----
 
 static __forceinline Real slowDownDistance( Real speed, Real minSpeed, Real braking )
 {
@@ -647,4 +935,136 @@ void BfmeA1282::bfmeFinish1282( BfmeQ1282 *object, const Coord3D *goal, Real dis
 				m_flag94 = true;
 		}
 	}
+}
+
+// ---- 0x001BB530 ----
+
+void Rva001BB530Mover::rva001BB530( Object *obj, const Coord3D *goalPos, Real onPathDistToGoal, Real desiredSpeed )
+{
+	ContainModuleInterface *contain = obj->getContain();
+	HordeContainInterface *horde = contain ? contain->getHordeContainInterface() : 0;
+	Bool onPortal = false;
+	Path *aPath = obj->getPath();
+	if( aPath )
+	{
+		Rva001B7200PathPoint result;
+		aPath->computePointOnPath( obj, (Rva001B7200Locomotor *)this, &result, false );
+		if( m_flag96 )
+		{
+			if( horde && !horde->haveMembersReachedEndOfPath() )
+			{
+				( (BfmeHelpD820 *)this )->bfmeGoD820( obj, goalPos, 0 );
+				return;
+			}
+			m_flag96 = false;
+		}
+		if( result.getWaypointID() != INVALID_WAYPOINT_ID )
+		{
+			Waypoint *way = TheTerrainLogic->getWaypointByID( result.getWaypointID() );
+			if( way )
+			{
+				onPortal = true;
+				Int type = way->getType();
+				if( type == 3 )
+				{
+					if( ( (Rva001B7200Locomotor *)this )->rva001B7200( obj, (Rva001B7200IdRecord *)way ) )
+						return;
+				}
+				else if( type == 4 )
+				{
+				}
+				else if( type == 2 )
+				{
+					if( horde )
+					{
+						if( !horde->haveMembersReachedEndOfPath() )
+							return;
+						Path *path = (Path *)Rva001B4750Get( obj );
+						if( !path )
+							return;
+						PortalVector portals;
+						( (Rva00401B10Owner *)path )->update( way->getID(), &portals );
+						Int lastID = INVALID_WAYPOINT_ID;
+						for( PortalVector::iterator it = portals.begin(); it != portals.end(); ++it )
+						{
+							Waypoint *portal = TheTerrainLogic->getWaypointByID( it->m_id );
+							if( portal )
+							{
+								horde->slot107( portal->getLocation(), portal->getID() );
+								lastID = portal->getID();
+							}
+						}
+						Path *p2 = (Path *)Rva001B4750Get( obj );
+						if( !p2 )
+							return;
+						p2->computePointOnPath( obj, (Rva001B7200Locomotor *)this, &result, false );
+						copyMatrixAndGo( (Mat12 *)obj, (int)&result.m_position, 0 );
+						Coord3D goal = result.m_position;
+						path = (Path *)Rva001B4750Get( obj );
+						if( !path )
+							return;
+						for( Int i = 0; i < 3; ++i )
+						{
+							queryClamp( effectiveMaxSpeed( obj ), obj );
+							path->computePointOnPath( obj, (Rva001B7200Locomotor *)this, &result, true );
+						}
+						( (Rva001B49E0Owner *)this )->setPosition( &result.m_position );
+						m_flag96 = true;
+						horde->slot107( &goal, lastID );
+						return;
+					}
+				}
+			}
+		}
+		else if( horde )
+			horde->slot096( 0 );
+	}
+	else if( horde )
+		horde->slot096( 0 );
+
+	Real maxSpeed = effectiveMaxSpeed( obj );
+	Real maxTurnRate = ( (Locomotor *)this )->getMaxTurnRate( obj );
+	if( desiredSpeed > maxSpeed )
+		desiredSpeed = maxSpeed;
+	Real angle = obj->getOrientation();
+	const Coord3D *pos = obj->getPosition();
+	Real desiredAngle = (Real)atan2( goalPos->y - pos->y, goalPos->x - pos->x );
+	Real relAngle = normalizeAngle( desiredAngle - angle );
+	Coord3D goal = *goalPos;
+	Bool reverse = false;
+	if( getTemplate()->m_canMoveBackward && ( obj->m_modelConditionFlags.m_bits[ 2 ] & 1 ) )
+		reverse = true;
+	if( m_currentSpeed == 0.0f )
+	{
+		setFlag( 7, reverse );
+		m_flag94 = false;
+	}
+	if( getFlag( 7 ) )
+	{
+		if( !reverse )
+			setFlag( 7, false );
+		else
+		{
+			desiredAngle = normalizeAngle( desiredAngle - 3.14159265359f );
+			relAngle = normalizeAngle( desiredAngle - angle );
+			goal = *obj->getPosition();
+			goal.scale( 2.0f );
+			goal.sub( goalPos );
+		}
+	}
+	Real limit = getTemplate()->m_maxTurnWithoutReform;
+	if( Cos( relAngle ) < Cos( limit ) && !onPortal && horde )
+	{
+		horde->slot015();
+		( (Rva001B4A50 *)this )->method( desiredAngle );
+		obj->setTransformMatrix( &m_transform );
+		horde->slot016();
+	}
+	if( onPortal )
+		goal.z = obj->getPosition()->z;
+	( (Rva001B8400Locomotor *)this )->rva001B8400( obj, &goal, maxTurnRate, &relAngle );
+	Real speed = m_currentSpeed;
+	if( !( effectiveMaxSpeed( obj ) * 0.25f < speed ) && obj->getTemplate()->isKindOf9() && horde && !horde->slot102( desiredAngle ) )
+		desiredSpeed *= 0.1f;
+	( (BfmeA1282 *)this )->bfmeFinish1282( (BfmeQ1282 *)obj, &goal, onPathDistToGoal, desiredSpeed );
 }

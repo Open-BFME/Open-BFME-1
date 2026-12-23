@@ -87967,7 +87967,6 @@ name,address,notes
 ?rva001B3E50@GhostObject@@UBEHXZ,0x001B3E50,GhostObject override of virtual-base slot 4 of vtable 0x00D1CF8C; W3DGhostObject's vtordisp{-4,0x98} thunk 0x006BCB10 and GhostObject's own thunk 0x001B3E40 jump here through ILT 0x000302DD; method name address-derived
 ?rva001B9D00@Rva001B9D00Mover@@QAEXPAVObject@@PBUCoord3D@@MM@Z,0x001B9D00,abi-view=?d_001b9d00@@YAXXZ;RVA-qualified typed call view; dispatcher 0x001BC820 and parent raw callee ABI verified; direct body 0x001B9D00
 ?rva001BA1C0@Rva001BA1C0Handler@@QAEXPAVObject@@PBUCoord3D@@@Z,0x001BA1C0,abi-view=?behavior@Rva001BA1C0Handler@@QAE_NPAXPBUCoord3D@@@Z;RVA-qualified typed call view; dispatcher 0x001BC820 and parent raw callee ABI verified; direct body 0x001BA1C0
-?rva001BB530@Rva001BB530Mover@@QAEXPAVObject@@PBUCoord3D@@MM@Z,0x001BB530,abi-view=?d_001bb530@@YAXXZ;RVA-qualified typed call view; dispatcher 0x001BC820 and parent raw callee ABI verified; direct body 0x001BB530; ret16 at +0x536
 ?rva001BD790@BfmeSub1CC_EC3@@QAEXM@Z,0x00032A24,ILT jumping to the unclaimed 24-byte locomotor body that lowers the float at +0x3C to its argument (thiscall ret 4); called by Object::rva001CC250 (0x001CC250) on AI+0x1CC right before cache1B4980; address-derived name
 ?rva001BE310@Object@@QBEHHPBV1@PBVCoord3D@@H@Z,0x001BE310,CommandXlat witnessed call 0x5a8981; callee ABI inspected; build/gap_005ade0d/PIN_EVIDENCE.md
 ?rva001BF830@BfmeVisionBonusHolder@@QBEPAVBfmeVisionBonusSource@@XZ,0x000202ED,abi-view=?findAttributeModifierPoolUpdate@Object@@ABEPAVAttributeModifierPoolUpdate@@XZ;TU-local Object.cpp ABI view of Object::findAttributeModifierPoolUpdate
@@ -92466,6 +92465,7 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0Rva007DB9B0Vertex@@QAE@XZ,0x007DB9B0,empty constructor of the filter's quad vertex; 0x007DBD40 +0x19B passes its ILT 0x00007AC2 to the array constructor helper with size 0x2C and count 4
 ??1?$_Rb_tree@IU?$pair@$$CBIURva0094CA90Value@@@_STL@@U?$_Select1st@U?$pair@$$CBIURva0094CA90Value@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIURva0094CA90Value@@@_STL@@@2@@_STL@@QAE@XZ,0x0094CC70,destructor of the texture atlas area map; same tree as _M_insert 0x0094CA90; called by 0x0094D450 +0x425
 ??1?$vector@PBVThingTemplate@@V?$allocator@PBVThingTemplate@@@_STL@@@_STL@@QAE@XZ,0x000289BB,STLport vector destructor called by evaluateBuiltByPlayer 0x00327A00; ILT name window confirms this decoration; body 0x002F8A10
+??1?$vector@UGen_t_004019b0_m4pod@@V?$allocator@UGen_t_004019b0_m4pod@@@_STL@@@_STL@@QAE@XZ,0x0002AB7B,ILT thunk to 0x001B77D0; the vector destructor called at 0x001BB7AC on the portal list that 0x00401B10 fills
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1Rva0076A8E0Vector@@QAE@XZ,0x0076A8E0,element destructor the W3DModelDraw destructor passes for its four 12-byte vectors at +0xAC; address-derived name
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
@@ -92654,5 +92654,6 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?gatherAnimationDebuggingInfo@W3DDisplay@@IAEXXZ,0x00048216,ILT thunk to 0x006F2CC0; the thunk table confirms this spelling; BFME 2 donor 0x0004B31C
 ?getActiveBattlePlan@Rva002855E0PlanUpdate@@QBE?AW4BattlePlanStatus@@XZ,0x0002CE21,ILT to 0x002855E0; BattlePlanUpdate module getter called by 0x004A4240 after the BattlePlanUpdate module lookup
 ?push_back@?$vector@URva006F2C70Element@@V?$allocator@URva006F2C70Element@@@_STL@@@_STL@@QAEXABURva006F2C70Element@@@Z,0x00020FEA,abi-view=?push_back@?$vector@URva006F2C70Element@@V?$allocator@URva006F2C70Element@@@_STL@@@_STL@@QAEXPBURva006F2C70Element@@@Z;STLport reference spelling of the same body; called by 0x006F2CC0
+?rva001B8400@Rva001B8400Locomotor@@QAEXPAVObject@@PBUCoord3D@@MPAM@Z,0x001B8400,abi-view=?d_001b8400@@YAXXZ;RVA-qualified typed call view; the four words match the bits passed by copyMatrixAndGo 0x001B9C50; ret16
 ?rva001E9380@WeaponTemplate@@QAEXPBVObject@@PBUCoord3D@@W4WeaponSlotType@@HPAV2@H1ABVWeaponBonus@@_NPAVWeapon@@PAH@Z,0x000425C3,ILT thunk to 0x001E9380; called by 0x001E9FD0 with these eleven arguments
 ?rva001E9FD0@Weapon@@QAE_NPBVObject@@PBUCoord3D@@PAV2@H1_N3IPAH@Z,0x00030A8A,ILT thunk to 0x001E9FD0; called by WeaponStore::createAndFireTempWeapon at 0x001EAAD0
