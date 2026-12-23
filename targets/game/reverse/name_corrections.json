@@ -23800,5 +23800,15 @@
   "after_sha256": "6db59a6d44c31eeb5d527f9a99f8625e2149aa173e0644bd5e961c0d5986779c",
   "evidence": "targets/game/reverse/identity_evidence/prs-336-346-range-pairs.md",
   "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0069ae40.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/Rva0069AE40RequestReady.cpp",
+  "old_name": "validate",
+  "new_name": "rva0069AE40",
+  "before_sha256": "1d0a8279975aafdf1c77e0647ffa096feaaa9b0e9212445145811f677e7872fe",
+  "after_sha256": "6b5b304e44f7b8a6fb07e4e1c71e85acad21d6a8f56616f80ff5e32b0890174b",
+  "evidence": "targets/game/reverse/identity_evidence/0069ae40-audio-request-ready.md",
+  "reason": "Retail's incremental link table order contradicts the draft's name validate; no other source names the member."
  }
 ]
