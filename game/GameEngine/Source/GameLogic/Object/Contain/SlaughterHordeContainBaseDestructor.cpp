@@ -11,9 +11,8 @@
 // 0x010B10E8, 0x010B0F40, 0x010B0F20, 0x010B0F1C, 0x010B0F0C, 0x010B0ED0,
 // 0x010B0EC0 (SlaughterHordeContain interface vtables; see
 // targets/game/reverse/symbols.csv _SlaughterHordeContain_vtbl* pins).
-// landed neighbours: ??1SlaughterHordeContain@@UAE@XZ 0x0024EB00 (329B,
-// SlaughterHordeContainDestructorThunk.cpp, a naked lift of the DERIVED
-// class's larger destructor); ?getModuleNameKey@SlaughterHordeContain@@
+// landed neighbours: ?onDie@SlaughterHordeContain@@ 0x0024EB00 (329B,
+// SlaughterHordeContainOnDie.cpp); ?getModuleNameKey@SlaughterHordeContain@@
 // 0x0024E850 (ModuleNameKeys_04.cpp) confirms the class name from the
 // vtable-carrying-function evidence (tools/vtable_lookup.py).
 

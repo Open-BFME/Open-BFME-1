@@ -58,3 +58,16 @@ second identity claim. Correcting the lifted signature line would add a new
 `__declspec(naked)` line under `conversion_gate.py` Rule A; this repair leaves
 all byte-emission lines untouched. It claims zero new native C++ bytes and
 adds no semantic pin.
+
+## Declaring class, and the C++ body (2026-12-23)
+
+`tools/ilt_oracle.py check` confirms
+`?onDie@SlaughterHordeContain@@UAEXPBVDamageInfo@@@Z` at 0x0024EB00, and the
+constructor that installs table 0x010B0F1C at `+0x28` is the
+SlaughterHordeContain one (0x0024E7A0). The declaring class is therefore
+SlaughterHordeContain, and the address-derived owner is retired.
+
+The byte lift is replaced by `SlaughterHordeContainOnDie.cpp`. Its structure
+follows `CitadelSlaughterHordeContain::onDie` in the BFME 2 reconstruction
+(`Code/GameEngine/Source/GameLogic/Object/Contain/CitadelSlaughterHordeContain.cpp`);
+all offsets and slots come from the BFME 1 body.

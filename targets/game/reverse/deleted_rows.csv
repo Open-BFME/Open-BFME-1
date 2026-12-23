@@ -39430,3 +39430,4 @@ Gen_listmd_008c3e50,0x008C3E50,"gen-shim scaffold placeholder superseded by the 
 ?update@AIFollowWaypointPathState@@UAE?AW4StateReturnType@@XZ,0x001888D9,__emit tail of AIFollowWaypointPathState::update 0x001888B0 which now has a matched C++ row
 ?d_003ec141@@YAXXZ,0x003EC141,"started 0x21 bytes inside Pathfinder::patchPath (0x003EC120), now matched as one body"
 ??1GameEngine@@UAE@XZ,0x0007AC33,Not a function: 0x0007AC33 is the catch-all handler inside GameEngine::init (0x00079060); see identity_evidence/00079060-gameengine-init.md
+?onDie@Rva0024EB00@@UAEXPBVDamageInfo@@@Z,0x0024EB00,claim superseded by the gate-required claim for ?onDie@SlaughterHordeContain@@UAEXPBVDamageInfo@@@Z at 0x0024EB00/329B from game/GameEngine/Source/GameLogic/Object/Contain/SlaughterHordeContainOnDie.cpp. The prior claim at 0x0024EB00/329B from game/GameEngine/Source/GameLogic/Object/Contain/SlaughterHordeContainDestructorThunk.cpp was retired.
