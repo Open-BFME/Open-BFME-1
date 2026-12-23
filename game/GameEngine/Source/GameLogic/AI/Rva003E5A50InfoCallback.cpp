@@ -11,9 +11,9 @@ extern "C" void _ReadWriteBarrier(void);
 
 #include "GameLogic/AIPathfind.h"
 
-// Retail calls ILT0x24299 -> 0x003E0930 and ILT0x4A980 -> 0x003E05B0; both
-// bodies are ledger rows d_003e0930/d_003e05b0 (thiscall, RET12/RET8, AL).
-extern void d_003e0930();
+// Retail calls ILT0x24299 -> 0x003E0930 and ILT0x4A980 -> 0x003E05B0
+// (thiscall, RET12/RET8, AL). The first is Pathfinder::bfmeStepE0930.
+extern "C" void __identifier("?bfmeStepE0930@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@1@Z")();
 extern void d_003e05b0();
 
 enum
@@ -66,7 +66,8 @@ Int Rva003E5A50Info::rva003e5b80( PathfindCell *from,
 	if (from) {
 		typedef Bool (Pathfinder::*Step2)( Object *, ICoord2D *, ICoord2D * );
 		union { void (*freeFunction)(); Step2 memberFunction; } step2;
-		step2.freeFunction = ::d_003e0930;
+		step2.freeFunction =
+			__identifier("?bfmeStepE0930@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@1@Z");
 		if (!(m_at00->*step2.memberFunction)( m_at04, &m_at08.cell, &m_at3c.cell )) {
 			_WriteBarrier();
 			return 1;
