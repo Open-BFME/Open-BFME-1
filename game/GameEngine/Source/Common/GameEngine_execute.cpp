@@ -1,10 +1,7 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/iniexception /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include
 
 #include <string.h>
 #include "Common/INIException.h"
-
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 
 typedef unsigned char Bool;
 #include "../../Include/Common/ScalarTypes/UnsignedInt.h"
@@ -35,15 +32,15 @@ public:
 	void cleanUpReplayFile(void);
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/StatsCollector.h
-class StatsCollector
+// Retail 0x012EF18C is the watchdog: update 0x0010B6F0, stop 0x0010BBB0.
+class Watchdog
 {
 public:
 	void update(void);
-	void writeFileEnd(void);
+	void stop(void);
 };
 
-extern StatsCollector *RetailStatsCollector;
+extern Watchdog *Watchdog0040F780;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/ScriptEngine.h
 class ScriptEngine
@@ -204,30 +201,32 @@ extern void *g_Rva00F36E5C;
 
 extern int *g_Va012A7244;
 int BfmeSavedClientFrame = 0;
-extern UnsignedInt g_012ED510;
-extern UnsignedInt g_012ED514;
-extern UnsignedInt g_012ED518;
-extern UnsignedInt g_012ED51C;
+extern UnsignedInt g_Va012ED510;
+extern UnsignedInt g_Va012ED514;
+extern UnsignedInt g_Va012ED518;
+extern UnsignedInt g_Va012ED51C;
 extern bool g_deepCRC;
 extern bool g_liteCRC;
 
 #define TheGlobalData ((GlobalDataLayout *)TheWritableGlobalData)
 #define TheDebugManager ((DebugManager *)reinterpret_cast<BfmeDebugManager *>(g_Rva00F36E5C))
 
-// These five stay literal: a named extern (Watchdog0040F780, TheGlobalLanguageData, g_012A72A4,
-// g_012ED50C, g_012ED520) changes this body's generated code, so the object would no longer match.
-#define TheStatsCollector (*(StatsCollector **)0x012EF18C)
-#define TheGlobalLanguageData (*(GlobalLanguage **)0x012F1484)
-#define LogicTimeScale (*(float *)0x012A72A4)
-#define SleepTimeTotal (*(UnsignedInt *)0x012ED50C)
+extern GlobalLanguage *TheGlobalLanguageData;
+extern float g_Va012A72A4;
+extern UnsignedInt g_Va012ED50C;
+
+#define TheWatchdog Watchdog0040F780
+#define LogicTimeScale g_Va012A72A4
+#define SleepTimeTotal g_Va012ED50C
+// This one stays literal: a named extern changes this body's generated code.
 #define LimitFrameRate (*(bool *)0x012ED520)
 
 #define LogicFrameAdjustment (*g_Va012A7244)
 #define SavedClientFrame BfmeSavedClientFrame
-#define SleepTimeRemaining g_012ED510
-#define FrameElapsedTime g_012ED514
-#define PreviousFrameTime g_012ED518
-#define InitialFrameTime g_012ED51C
+#define SleepTimeRemaining g_Va012ED510
+#define FrameElapsedTime g_Va012ED514
+#define PreviousFrameTime g_Va012ED518
+#define InitialFrameTime g_Va012ED51C
 #define DisablePacingA g_deepCRC
 #define DisablePacingB g_liteCRC
 
@@ -240,37 +239,25 @@ extern bool g_liteCRC;
 	message->setText(reason)->show(true); \
 } while (0)
 
-// ?execute@GameEngine@@UAEXXZ present-unmatched
-// TWO BODIES DEFINE THIS SYMBOL AND NEITHER IS MATCHED.  This is the
-// BFME-shaped reconstruction of retail 0x0006BBE0 (959 bytes); Common/
-// GameEngine.cpp still carries Zero Hour's.  Byte-proven here: only the two
-// EH funclets uw_0006BC3E and uw_0006BCB9, so the exception structure is
-// right and the body is not.  targets/game/reverse/re_attempts.log banks a FURTHER
-// ALONG version at targets/game/reverse/attempts/0x0006bbe0.cpp (score 0.9969, four stack
-// displacements short) which also re-identifies the 0x012EF18C subsystem
-// below from StatsCollector to Watchdog -- take that file, not this one, as
-// the starting point, and treat the StatsCollector naming here as contested.
+// ?execute@GameEngine@@UAEXXZ
+// Retail 0x0006BBE0, 959 bytes. The parent row covers the 94 bytes up to the
+// INIException handler; the handlers and the 611 bytes that resume at
+// 0x0006BD3C after them bind through their object labels.
 void GameEngine::execute(void)
 {
+	GameEngine *self = this;
 	if (InitialFrameTime == 0)
 		InitialFrameTime = bfme_timeGetTime();
-	// Retail retains this otherwise-unused profiler singleton load before the loop.
-	__asm
-	{
-		mov ecx, RetailStatsCollector
-		nop
-	}
-
-	float oldScale;
-	while (!m_quitting)
+	float oldScale = LogicTimeScale;
+	while (!self->m_quitting)
 	{
 		try
 		{
-			update();
+			self->update();
 		}
-		catch (INIException *e)
+		catch (INIException &e)
 		{
-			char *failure = e->mFailureMessage;
+			char *failure = e.mFailureMessage;
 			if (failure)
 			{
 				_bfme_debugRecordCallsite(1);
@@ -278,7 +265,7 @@ void GameEngine::execute(void)
 				manager->beginReport();
 				manager = TheDebugManager;
 				CrashMessage *message = manager->getCrashMessage(0, 0);
-				message->setText("\n\n")->setText(e->mFailureMessage)->show(true);
+				message->setText("\n\n")->setText(e.mFailureMessage)->show(true);
 			}
 			else
 				REPORT_CRASH("\n\nUncaught INI exception in GameEngine::update");
@@ -306,66 +293,76 @@ void GameEngine::execute(void)
 
 		oldScale = LogicTimeScale;
 		NetworkInterface *network = TheNetwork;
-		if (!network || DisablePacingA || DisablePacingB)
-		{
-			LogicTimeScale = 1.0f;
-		}
-		else if (m_clientFramePeriod == 1)
-		{
-			LogicTimeScale = 1.0f;
-			if (network->getNumPlayers() == 1)
-			{
-				LogicTimeScale = 1.0f;
-			}
-			else
-			{
-				float desired;
-				if (TheNetwork->isPacketRouter())
-				{
-					LimitFrameRate = true;
-					int headroom = TheNetwork->getFrameHeadroom();
-					if (headroom > 10)
-						headroom = 10;
-					if (headroom <= 5)
-						goto pacing_done;
-					desired = (10.0f - (float)headroom) * 0.1f + 0.5f;
-				}
-				else
-				{
-					desired = (float)TheNetwork->PeekFrameReady() * 0.1f + 0.7f;
-					if (!(desired < 1.0f))
-						desired = 1.0f;
-				}
+		if (!network)
+			goto force_normal_speed;
+		if (DisablePacingA)
+			goto force_normal_speed;
+		if (DisablePacingB)
+			goto force_normal_speed;
+		if (self->m_clientFramePeriod != 1)
+			goto pacing_done;
 
-				_ReadWriteBarrier();
-				LogicTimeScale = (desired + oldScale) * 0.5f;
-			}
+		LogicTimeScale = 1.0f;
+		if (network->getNumPlayers() == 1)
+		{
+	force_normal_speed:
+			LogicTimeScale = 1.0f;
+			goto frame_pacing_ready;
+		}
+
+		float desired;
+		if (TheNetwork->isPacketRouter())
+		{
+			network = TheNetwork;
+			LimitFrameRate = true;
+			int headroom = network->getFrameHeadroom();
+			if (headroom > 10)
+				headroom = 10;
+			if (headroom <= 5)
+				goto pacing_done;
+			desired = (10.0f - (float)headroom) * 0.1f + 0.5f;
+			LogicTimeScale = (desired + oldScale) * 0.5f;
+		}
+		else
+		{
+			network = TheNetwork;
+			desired = (float)network->PeekFrameReady() * 0.1f + 0.7f;
+			if (!(desired < 1.0f))
+				desired = 1.0f;
+			LogicTimeScale = (desired + oldScale) * 0.5f;
 		}
 
 	pacing_done:
-		if (*(volatile float *)&LogicTimeScale != 1.0f)
+		if (LogicTimeScale != 1.0f)
 			LimitFrameRate = true;
 
+	frame_pacing_ready:
 		if ((UnsignedInt)SavedClientFrame + 6 > TheGameClient->getFrame())
 			LimitFrameRate = false;
-
-		if (LimitFrameRate)
+		else if (LimitFrameRate)
 		{
 			UnsignedInt now = bfme_timeGetTime();
-			int limit = (int)(1000.0f / ((float)m_maxFPS * LogicTimeScale) + (float)LogicFrameAdjustment);
+			int limit = (int)(1000.0f / ((float)self->m_maxFPS * LogicTimeScale) + (float)LogicFrameAdjustment);
 			UnsignedInt elapsed = now - PreviousFrameTime;
 			FrameElapsedTime = elapsed;
-			UnsignedInt remaining = elapsed < (UnsignedInt)limit ? (UnsignedInt)limit - elapsed : 0;
+			UnsignedInt remaining;
+			if (elapsed >= (UnsignedInt)limit)
+				remaining = 0;
+			else
+				remaining = (UnsignedInt)limit - elapsed;
+			UnsignedInt total = SleepTimeTotal + remaining;
 			SleepTimeRemaining = remaining;
-			SleepTimeTotal += remaining;
-			while (now - PreviousFrameTime < (UnsignedInt)limit)
+			SleepTimeTotal = total;
+			while (elapsed < (UnsignedInt)limit)
 			{
 				Sleep(0);
 				now = bfme_timeGetTime();
+				elapsed = now - PreviousFrameTime;
 			}
 			PreviousFrameTime = now;
+			goto frame_complete;
 		}
-		else
+
 		{
 			UnsignedInt now = bfme_timeGetTime();
 			FrameElapsedTime = now - PreviousFrameTime;
@@ -373,12 +370,14 @@ void GameEngine::execute(void)
 			PreviousFrameTime = now;
 		}
 
-		if (TheStatsCollector)
-			TheStatsCollector->update();
+	frame_complete:
+		if (TheWatchdog)
+			TheWatchdog->update();
 	}
 
-	if (TheStatsCollector)
-		TheStatsCollector->writeFileEnd();
-	if (TheGlobalLanguageData)
-		TheGlobalLanguageData->onGameEngineExit();
+	if (TheWatchdog)
+		TheWatchdog->stop();
+	GlobalLanguage *language = TheGlobalLanguageData;
+	if (language)
+		language->onGameEngineExit();
 }
