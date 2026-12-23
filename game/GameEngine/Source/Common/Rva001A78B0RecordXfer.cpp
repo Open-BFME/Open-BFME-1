@@ -17,7 +17,8 @@
 
 #include "ascii_string.h"
 #include "xfer.h"
-template<> inline bool StringBase<char>::isNotEmpty() const { return m_data != 0 && m_data->length != 0; }
+struct Rva001A78B0AsciiView { struct Header { int ref; unsigned short length; unsigned short cap; } *m_data; };
+static inline bool rva001A78B0IsNotEmpty(const AsciiString &s) { const Rva001A78B0AsciiView &v = (const Rva001A78B0AsciiView &)s; return v.m_data != 0 && v.m_data->length != 0; }
 #include "../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
 
 class ThingTemplate;
@@ -72,7 +73,7 @@ void Rva001A78B0Record::xfer(Xfer *xfer)
 		templateName = ((const Rva001A78B0TemplateView *)m_template)->m_name;
 	*xfer == templateName;
 	if (xfer->IsLoading()) {
-		if (templateName.isNotEmpty())
+		if (rva001A78B0IsNotEmpty(templateName))
 			m_template = TheThingFactory->findTemplate(templateName);
 		else
 			m_template = 0;
