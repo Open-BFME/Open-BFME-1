@@ -23610,5 +23610,15 @@
   "after_sha256": "ef903028eed50d0fd2e2678407cd5d77de3505361b7286bf10c63c3865295c69",
   "evidence": "targets/game/reverse/identity_evidence/20261223-000e0640-playerlist-team-for-owner.md",
   "reason": "The byte lift carried SidesList::addSide. The body returns a pointer, takes a by-value string and a MapObject, and its only caller passes ThePlayerList. Retail's thunk table contradicts Zero Hour's validateTeam with these arguments (tools/ilt_oracle.py), so the name is address-derived."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x000dfcd0.cpp",
+  "new_path": "game/GameEngine/Source/Common/RTS/PlayerListObserveNextPlayer.cpp",
+  "old_name": "m",
+  "new_name": "m_00880E10",
+  "before_sha256": "c60203c8f2bec64e051017523e040fc91e69150119eeed358dee2c4141da14f6",
+  "after_sha256": "acc7af431afddb01bb02bab9bfeef28a5740edf22da546dbee29a58b634b40ed",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-000dfcd0-playerlist-observe-next-player.md",
+  "reason": "The draft's stand-in name m for the forwarder at 0x00880E10 gives way to the ledger's pinned name for that address, m_00880E10."
  }
 ]

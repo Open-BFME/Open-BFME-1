@@ -10,7 +10,6 @@
 // Retail compiles all three with a tail jump, so each one ends in a jmp rather
 // than a call and a ret.
 
-extern "C" void __cdecl __identifier("?d_000dfcd0@@YAXXZ")();
 class GameMessage;
 
 // ?TheMessageStream@@3PAVMessageStream@@A, the same thirteen empty slots and
@@ -58,17 +57,6 @@ struct Rva00579160Manager
 	void bfmeRunEAH();
 };
 
-class BfmeGlob938A
-{
-public:
-	void bfmeTail938A(int a0) {
-	 // retail body is still the gen-dump row ?d_000dfcd0@@YAXXZ (no C++ row yet); call it by that defined name
-	 union { void (__cdecl *symbol)(); void (BfmeGlob938A::*member)(int); } c;
-	 c.symbol = &__identifier("?d_000dfcd0@@YAXXZ");
-	 (this->*c.member)(a0);
-	}
-};
-
 extern MessageStream *TheMessageStream;
 extern Shell *TheShell;
 class BfmeAptScreenSaveLoad;
@@ -80,7 +68,11 @@ extern WindowManager *g_rva012F19E8WindowManager;
 #define Rva00579160TheManager ( *(Rva00579160Manager **)&g_rva012F19E8WindowManager )
 // ?ThePlayerList@@3PAVPlayerList@@A -- retail 0x012ED748, defined once in
 // Common/RTS/PlayerList.cpp. The view above is this TU's own layout of it.
-class PlayerList;
+class PlayerList
+{
+public:
+	void observeNextPlayer( bool forward ); // PlayerListObserveNextPlayer.cpp
+};
 extern PlayerList *ThePlayerList;
 
 extern GameLogic *TheGameLogic;
@@ -132,5 +124,5 @@ void BfmeAptScreenSaveLoad::_bfme_onClosed( const char *name )
 void BfmeAptScreenPalantir::_bfme_onBttnObserveNextPlayer( const char *name )
 {
 	(void)name;
-	( (BfmeGlob938A *)ThePlayerList )->bfmeTail938A( 1 );
+	ThePlayerList->observeNextPlayer( true );
 }
