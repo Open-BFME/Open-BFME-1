@@ -13,10 +13,12 @@
 // 17-slot virtual interface purely to reach slot 0 (Delete_This) and slot
 // 0x40 (an address-derived "notify" method) at the right vtable offsets.
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-	virtual ~BfmeBaseVUQ() { }
+	virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
 class Rva006BCE40Member
@@ -42,7 +44,7 @@ public:
 	}
 };
 
-class W3DRenderObjectSnapshot : public BfmeBaseVUQ
+class W3DRenderObjectSnapshot : public BfmeBaseVUQView
 {
 private:
 	~W3DRenderObjectSnapshot();

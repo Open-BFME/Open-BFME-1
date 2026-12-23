@@ -9,14 +9,16 @@ public:
 	virtual void bfmeSlot0VUQ(int flags);
 };
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-	~BfmeBaseVUQ() { }
+	~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 	virtual void bfmeSlot0VUQ();
 };
 
-class Script : public BfmeBaseVUQ
+class Script : public BfmeBaseVUQView
 {
 public:
 	virtual ~Script();

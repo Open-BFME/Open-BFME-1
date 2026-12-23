@@ -7,13 +7,15 @@
 #include "ascii_string.h"
 
 // The restored base vptr is retail 0x01073744, ??_7BfmeBaseVUQ@@6B@ (symbols.csv).
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-	virtual ~BfmeBaseVUQ() {}
+	virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
-class W3DBuffDrawModuleData : public BfmeBaseVUQ
+class W3DBuffDrawModuleData : public BfmeBaseVUQView
 {
 public:
 	virtual ~W3DBuffDrawModuleData();

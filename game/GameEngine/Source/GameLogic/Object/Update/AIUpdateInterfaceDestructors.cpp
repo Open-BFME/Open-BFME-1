@@ -139,13 +139,15 @@ public:
 	virtual ~BfmeBaseW() {}
 	};
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-	virtual ~BfmeBaseVUQ() {}
+	virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
-class BfmeEmbedded : public BfmeBaseVUQ
+class BfmeEmbedded : public BfmeBaseVUQView
 {
 private:
 	Mem0027E9C0 m_vector;
