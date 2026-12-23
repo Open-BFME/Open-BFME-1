@@ -79220,8 +79220,6 @@ name,address,notes
 ?bfmeNotifyEVH@BfmeSinkEVH@@QAEX_N@Z,0x0004326B,pin notify thunk for BfmeConv1998
 ?bfmeNotifyEVI@BfmeSinkEVI@@QAEX_N@Z,0x0004326B,pin notify thunk for BfmeConv1999
 ?bfmeNotifyGG@BfmeThingGG@@QAEXXZ,0x0002191D,pin notify for BfmeConv2064
-?bfmeNotifyPlain@BFMEPathfindLayerFields@@QAEXXZ,0x0003A03F,alias of the private PathfindLayer spelling pinned below; AIPathfind.cpp reaches the notification setDestroyed makes when the bridge at +0x38 is null through a view struct
-?bfmeNotifyPlain@PathfindLayer@@AAEXXZ,0x0003A03F,Open-BFME5 the notification PathfindLayer::setDestroyed at 0x003FCEC0 makes when the bridge at +0x38 is null
 ?bfmeNotifyVIM@BfmeThingVIM@@QAEXXZ,0x0083E8F0,pin
 ?bfmeNotifyVKP@BfmeNotifyVKP@@QAEXPAVBfmeBlockVKP@@HH@Z,0x0001343F,pin
 ?bfmeNotifyVLL@BfmeCtlVLL@@QAEXXZ,0x0083E8F0,pin

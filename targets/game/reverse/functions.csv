@@ -37294,7 +37294,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_003f4190@@YAXXZ,,0x003F4190,2830,game/gen_asm/d_003f4190.asm,matched,gen-dump;carved start=rel32-call/jmp end=ret+int3 refs=1
 ?d_003f9310@@YAXXZ,,0x003F9310,3812,game/gen_asm/d_003f4190.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 refs=1;ghidra=FUN_007f9310
 ?d_003fa5b0@@YAXXZ,,0x003FA5B0,3964,game/gen_asm/d_003fa5b0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_007fa5b0
-?d_003fc380@@YAXXZ,,0x003FC380,430,game/gen_asm/d_003fbbc0.asm,matched,gen-dump;ghidra=FUN_007fc380
 ?d_003fd560@@YAXXZ,,0x003FD560,14,game/GameEngine/Source/Common/VtableSlot2StoreThunk.cpp,matched,object-symbol=?getHundredFirst@VtableSlot2StoreThunk@@QBE?AUVtableSlot2Result@@XZ;Open-BFME5 clean C++ vtable slot 2 value return
 ?d_003fd590@@YAXXZ,,0x003FD590,14,game/GameEngine/Source/Common/VtableSlot2StoreThunk.cpp,matched,object-symbol=?getHundredSecond@VtableSlot2StoreThunk@@QBE?AUVtableSlot2Result@@XZ;Open-BFME5 clean C++ vtable slot 2 value return
 ?d_003fd7d0@@YAXXZ,,0x003FD7D0,940,game/gen_asm/d_003fbbc0.asm,matched,gen-dump;ghidra=FUN_007fd7d0
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?testOne@Rva002DF100@@QAEEPAX@Z,,0x002DEFE0,229,game/GameEngine/Source/Common/Rva002DF100TestOne.cpp,matched,worker of matched Rva002DF100::test 0x002DF100 via ILT 0x0000BAEB; object bits +0x224 joined with controlling player bits +0x8C against masks +0x04 and +0x1C; testSetAndClear defined in the unit; 192-bit form of Open-BFME-2 0x00507558;model=claude-opus-5-6;host=vm
 ?consider@Rva001A31D0Candidate@@QAEXPAURva001A31D0Point@@0@Z,,0x001A31D0,103,game/GameEngine/Source/GameLogic/Map/Rva001A4630TerrainRecordQuery.cpp,matched,position candidate x87 score and snapshot; beside its caller 0x001A4630;model=claude-opus-5-6;host=vm
 ?invoke@Rva001AA5B0Receiver@@QAEPAVObject@@PBUCoord3D@@@Z,,0x001AA5B0,367,game/GameEngine/Source/GameLogic/Map/Rva001A4630TerrainRecordQuery.cpp,matched,fire spread lookup: nearest terrain record within 10 units becomes a real object; else the closest object of kind 85; Open-BFME-2 donor 0x00283D70;model=claude-opus-5-6;host=vm
+?ClassifyWallCells@PathfindLayer@@QAEXXZ,,0x003FC380,430,game/GameEngine/Source/GameLogic/AI/PathfindLayer_bfmeContainsPoint.cpp,matched,reclassifies a wall layer's cells by corners on its triggers; ILT oracle confirms the name; Open-BFME-2 donor 0x00366B77;model=claude-opus-5-6;host=vm

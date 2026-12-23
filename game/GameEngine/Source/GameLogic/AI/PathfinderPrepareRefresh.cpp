@@ -17,6 +17,7 @@ class PathfindLayer
 {
 public:
 	bool isUsed();
+	void ClassifyWallCells();
 
 	char m_unreconstructed_00[0x3c];
 	void *m_bfmeOther;
@@ -24,7 +25,6 @@ public:
 
 private:
 	friend class Pathfinder;
-	void bfmeNotifyPlain();
 	void bfmeNotifyBridge();
 };
 
@@ -52,7 +52,7 @@ void Pathfinder::bfmePrepareRefresh(void)
 		if (currentLayer->isUsed())
 		{
 			if (currentLayer->m_bfmeOther != 0)
-				currentLayer->bfmeNotifyPlain();
+				currentLayer->ClassifyWallCells();
 			else
 				currentLayer->bfmeNotifyBridge();
 		}
