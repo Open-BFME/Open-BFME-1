@@ -37763,7 +37763,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_006adee0@@YAXXZ,,0x006ADEE0,305,game/gen_asm/d_00610140.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00aadee0
 ?d_006aef20@@YAXXZ,,0x006AEF20,978,game/gen_asm/d_006a9200.asm,matched,gen-dump;ghidra=FUN_00aaef20
 ?d_006b15a0@@YAXXZ,,0x006B15A0,184,game/gen_asm/d_006b0a60.asm,matched,gen-dump;ghidra=FUN_00ab15a0
-?d_006b1690@@YAXXZ,,0x006B1690,695,game/gen_asm/d_006b0a60.asm,matched,gen-dump;ghidra=FUN_00ab1690
 ?d_006b2fc0@@YAXXZ,,0x006B2FC0,2571,game/gen_asm/d_00610140.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=jmp+int3 callers=1;ghidra=FUN_00ab2fc0
 ?d_006b4590@@YAXXZ,,0x006B4590,481,game/gen_asm/d_006b0a60.asm,matched,gen-dump;ghidra=FUN_00ab4590
 ?d_006b4d30@@YAXXZ,,0x006B4D30,2326,game/gen_asm/d_00610140.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00ab4d30
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?Rva00C5A850Cleanup@@YAXXZ,,0x00C5A850,15,game/Libraries/Source/EA/Apt/Rva008D60C0Constructor.cpp,matched,gen-funclet;object-symbol=$L601;parent=??0Rva01137770Value@@QAE@IIPAVRvaD60Virtual@@@Z;model=claude-opus-5-6;host=vm
 ??0LivingWorldManager@@QAE@XZ,,0x006171D0,576,game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldManagerConstructor.cpp,matched,LivingWorldManager constructor; installs the vftables of the matched destructor 0x00617FB0; name fits the ILT hash window;model=claude-opus-5-6;host=vm
 ?Rva00006F4BUpdateButtons@AptInGameChat@@QAEXXZ,,0x005147F0,473,game/GameEngine/Source/GameClient/GUI/BfmeAptScreenInGameChatSelectedFriends.cpp,matched,in-game chat button refresh; ILT 0x00006F4B routes here; button names from retail literals; helper 0x00513BF0 body stays visible;model=claude-opus-5-6;host=vm
+?start@MusicStreamStarter006B1690@@QAEXPAURequest006B1690@@@Z,,0x006B1690,695,game/GameEngineDevice/Source/MilesAudioDevice/MusicStreamStarter006B1690.cpp,matched,Miles audio manager member that starts a pushed music track; string literals and callees read from retail; follows the BFME 2 member;model=claude-opus-5-6;host=vm
