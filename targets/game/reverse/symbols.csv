@@ -81588,7 +81588,6 @@ name,address,notes
 ?deleteInstance@ScriptGroupPoolObject@@QAEXH@Z,0x00002338,Open-BFME5 retail pooled ScriptGroup deletion thunk
 ?deleteInstance@ScriptPoolObject@@QAEXH@Z,0x00022039,Open-BFME5 retail pooled Script deletion thunk
 ?deleteListResources@Radar@@IAEXXZ,0x0002C976
-?deleteLoadScreen@GameLogicClientUpdate@@QAEXXZ,0x00040791,ILT used by GameEngine::_bfme_updateClientSubsystems for GameLogic::deleteLoadScreen body 0x0038D100
 ?deleteNotificationBox@@YAXXZ,0x000271DD
 ?deleteOverrides@BfmeCrateOverrideView@@QAEPAV1@XZ,0x00032D1C,Same ICF override-chain cleanup thunk as Overridable::deleteOverrides; CrateSystem::reset at 0x00379250 calls it recursively
 ?deleteOverrides@BfmeRankOverrideView@@QAEPAV1@XZ,0x00032D1C,Same ICF override-chain cleanup thunk as Overridable::deleteOverrides; RankInfoStore::reset at 0x003A06B0 calls it recursively
@@ -92423,3 +92422,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0LivingWorldManager@@QAE@XZ,0x006171D0,built and registered as TheLivingWorldManager;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
 ??0MetaMap@@QAE@XZ,0x005B6A80,built and registered as TheMetaMap;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
 __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
+?rva0038D100@GameLogic@@QAE_NXZ,0x00040791,ILT -> 0x0038D100; address-derived; called on TheGameLogic by GameEngine::_bfme_updateClientSubsystems and 0x004329D0;evidence=targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md
