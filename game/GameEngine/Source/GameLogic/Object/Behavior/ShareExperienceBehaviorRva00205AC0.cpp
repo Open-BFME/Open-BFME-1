@@ -1,28 +1,25 @@
-// ?rva00205AC0@ShareExperienceBehavior@@UAEXM@Z
-// partial score=0.9365 date=2026-10-15
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
-// Retail 0x00205AC0 (630 B, ret 4 at +0x273).  The ledger calls this
-// ??1ShareExperienceBehavior, but it is not a destructor: the constructor at
-// 0x00205740 stamps the one-slot interface table VA 0x010A5FC0 at +0x20, its
-// slot zero routes through ILT 0x000477E9 here, and the body reads module data
-// and object through this-0x1C/-0x18, takes one float (ret 4, reused as an x87
-// slot), iterates objects in data->radius through five linked temporary
-// filters and hands each accepting ExperienceTracker a scaled share.  The
-// method's own spelling is unproved, so the name keeps the address.
-// Residue (48 B): retail loads pos.x/pos.z before the five filter vtable resets
-// and keeps other in EDI / tracker in ESI; this build copies pos interleaved
-// with the resets and swaps the two registers.
+// ShareExperienceBehavior's one interface method, retail 0x00205AC0, 630 bytes.
+// It hands a scaled share of the experience it is given to every object in range
+// that passes the filters and accepts experience points.
+//
+// The repository had this body as the class's destructor. It is slot 0 of the
+// interface table 0x010A5FC0 that the constructor at 0x00205740 installs at +0x20
+// (through ILT 0x000477E9), it takes one float, and it reads the module data and
+// the object at this-0x1C and this-0x18. Its real name is not known: giveExperience
+// fits the retail thunk table, but it was found by guessing. The BFME 2
+// reference has the same method in ShareExperienceBehavior.cpp (rva00480093).
 #define _STLP_NO_EXCEPTIONS 1
 #include <vector>
+
+#include "../../../../../Libraries/Include/Lib/Coord3D.h"
 
 typedef bool Bool;
 typedef float Real;
 typedef int Int;
 typedef unsigned int UnsignedInt;
 #define NULL 0
-
-struct Coord3D { Real x, y, z; };
 
 class Overridable
 {
@@ -248,6 +245,7 @@ public:
 	virtual void rva00205AC0(Real experience);
 };
 
+// ?rva00205AC0@ShareExperienceBehavior@@UAEXM@Z
 void ShareExperienceBehavior::rva00205AC0(Real experience)
 {
 	const ShareExperienceBehaviorModuleData *data = getData();
@@ -263,20 +261,22 @@ void ShareExperienceBehavior::rva00205AC0(Real experience)
 			->link(&PartitionFilterSameMapStatus(object))
 			->link(&Rva00265150RJFilter((const Rva002DC6D0Filter *)&data->m_filter14, object->getControllingPlayer(), true)),
 		false);
-	Coord3D pos = *object->getPosition();
-
-	Object *other;
-	while ((other = iter.next()) != NULL)
+	// The block keeps the position copy after the filters are gone, as in retail.
 	{
-		if (isKind && !TheGameLogic->getFlag96()
-			&& (other->getTemplate()->getKindOfWord2() & KINDOF_WORD2_BIT25_MASK) != 0)
-			continue;
-		ExperienceTracker *tracker = other->getExperienceTracker();
-		if (tracker == NULL || !tracker->isAcceptingExperiencePoints())
-			continue;
-		experience = reinterpret_cast<const Rva00205A20Owner *>(this)->method(
-				(const Rva00205A20Pos *)&pos, (const Rva00205A20Thing *)other) * (experience * data->m_scale);
-		if (experience > 0.0f)
-			tracker->addExperiencePoints(experience, true, true, true, false);
+		Coord3D pos = *object->getPosition();
+		Object *other;
+		while ((other = iter.next()) != NULL)
+		{
+			if (isKind && !TheGameLogic->getFlag96()
+				&& (other->getTemplate()->getKindOfWord2() & KINDOF_WORD2_BIT25_MASK) != 0)
+				continue;
+			ExperienceTracker *tracker = other->getExperienceTracker();
+			if (tracker == NULL || !tracker->isAcceptingExperiencePoints())
+				continue;
+			experience = reinterpret_cast<const Rva00205A20Owner *>(this)->method(
+					(const Rva00205A20Pos *)&pos, (const Rva00205A20Thing *)other) * (experience * data->m_scale);
+			if (experience > 0.0f)
+				tracker->addExperiencePoints(experience, true, true, true, false);
+		}
 	}
 }
