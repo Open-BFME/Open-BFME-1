@@ -6,10 +6,13 @@
 // decoration; the scalar deleting destructor lives in
 // GhostObjectManagerDeletingDestructor.cpp.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/GhostObject.h
+extern "C" void * const __identifier("??_7Snapshot@@6B@");
+
+#define Snapshot Rva001B3AF0SnapshotBase
 class Snapshot
 {
 public:
-	virtual ~Snapshot() {}
+	virtual void snapshotAnchor();
 };
 
 class GhostObjectManager : public Snapshot
@@ -20,4 +23,5 @@ public:
 
 GhostObjectManager::~GhostObjectManager()
 {
+	*(void * const **)this = &__identifier("??_7Snapshot@@6B@");
 }
