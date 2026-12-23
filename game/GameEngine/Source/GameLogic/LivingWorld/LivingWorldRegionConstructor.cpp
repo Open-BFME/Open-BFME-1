@@ -5,7 +5,8 @@
 #include "ascii_string.h"
 #include <vector>
 #include <new>
-class BfmeBaseVUQ { public: virtual ~BfmeBaseVUQ() {} };
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+class __declspec(novtable) BfmeBaseVUQView { public: virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); } };
 class Rva0061A5F0 { public: Rva0061A5F0(const AsciiString&); ~Rva0061A5F0(); char body[0x98]; };
 struct Gen0061A200 { virtual ~Gen0061A200(); char body[0x20]; };
 class Rva0076F980Mid { public:
@@ -19,7 +20,7 @@ class Gen_0061A3D0 { public:
 };
 int Rva003C9220(int,int);
 struct Rva0061AF80Pair { int a,b; Rva0061AF80Pair():a(0),b(0) {} };
-class LivingWorldRegion : public BfmeBaseVUQ { public:
+class LivingWorldRegion : public BfmeBaseVUQView { public:
  LivingWorldRegion(const AsciiString&);
  ~LivingWorldRegion(); // Retail body is in LivingWorldRegion_dtor.cpp.
  Rva0061A5F0 m_04;

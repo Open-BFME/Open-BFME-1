@@ -40,10 +40,12 @@ public:
     virtual ~Deletable000DD440();
 };
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-    virtual ~BfmeBaseVUQ() {}
+    virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
 void __cdecl operator delete(void *block);
@@ -73,7 +75,7 @@ private:
 // emits neither a dtor nor a vftable COMDAT of its own.
 extern "C" const void *__identifier("??_7Gen_000D1730@@6B@")[];
 
-class __declspec(novtable) Gen_000D1730PlayerView : public BfmeBaseVUQ
+class __declspec(novtable) Gen_000D1730PlayerView : public BfmeBaseVUQView
 {
 public:
     virtual ~Gen_000D1730PlayerView()
@@ -109,7 +111,7 @@ private:
     Gen_uw_0002a081 m_records;
 };
 
-class Player : public BfmeBaseVUQ
+class Player : public BfmeBaseVUQView
 {
 protected:
     virtual ~Player();
@@ -123,15 +125,15 @@ private:
     char pad020[8];                          // +0x020
     AsciiString m_side;                      // +0x028
     char pad02c[4];                          // +0x02c
-    BfmeBaseVUQ m_member30;                  // +0x030
+    BfmeBaseVUQView m_member30;                  // +0x030
     char pad034[0x14];                       // +0x034
-    BfmeBaseVUQ m_member48;                  // +0x048
+    BfmeBaseVUQView m_member48;                  // +0x048
     char pad04c[0x24];                       // +0x04c
     void *m_battlePlanBonuses;               // +0x070
     char pad074[0x30];                       // +0x074
-    BfmeBaseVUQ m_memberA4;                  // +0x0a4
+    BfmeBaseVUQView m_memberA4;                  // +0x0a4
     char pad0a8[0xc];                        // +0x0a8
-    BfmeBaseVUQ m_memberB4;                  // +0x0b4
+    BfmeBaseVUQView m_memberB4;                  // +0x0b4
     char pad0b8[0x114];                      // +0x0b8
     Rva000D0310IntFourByteTree m_tree1;    // +0x1cc
     Rva000D8250AsciiStringFourByteHash m_hash1; // +0x1d8

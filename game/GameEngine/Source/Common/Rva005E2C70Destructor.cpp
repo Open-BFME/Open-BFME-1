@@ -38,13 +38,15 @@ public:
 	virtual ~V3Vt107375C() { }
 };
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-	virtual ~BfmeBaseVUQ() {}
+	virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
-class Rva005E2C70StringView : public BfmeBaseVUQ
+class Rva005E2C70StringView : public BfmeBaseVUQView
 {
 	public:
 	AsciiString m_str;

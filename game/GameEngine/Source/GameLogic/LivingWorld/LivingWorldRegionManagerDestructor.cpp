@@ -11,13 +11,15 @@ public:
     virtual ~Gen_dtor_003c9b30();
 };
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-    virtual ~BfmeBaseVUQ() {}
+    virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
-class LivingWorldRegionManager : public BfmeBaseVUQ
+class LivingWorldRegionManager : public BfmeBaseVUQView
 {
 public:
     virtual ~LivingWorldRegionManager();

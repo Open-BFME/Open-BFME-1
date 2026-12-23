@@ -19,13 +19,15 @@ public:
     ParticleSystemHandle *m_next;
 };
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-    virtual ~BfmeBaseVUQ() { }
+    virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
-class LivingWorldEyeTower : public BfmeBaseVUQ
+class LivingWorldEyeTower : public BfmeBaseVUQView
 {
 public:
     virtual ~LivingWorldEyeTower();

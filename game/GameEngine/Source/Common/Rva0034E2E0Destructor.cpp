@@ -9,10 +9,12 @@
 // (retail 0x00881EB0) are already pinned/landed callees; the class's real
 // name is not recovered, so it keeps an address-derived name.
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-	virtual ~BfmeBaseVUQ() { }
+	virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
 #include "ascii_string.h"
@@ -58,7 +60,7 @@ typedef _STL::_Rb_tree<ThingTemplate const *,
 
 void __cdecl operator delete(void *block);
 
-class Rva0034C5E0 : public BfmeBaseVUQ
+class Rva0034C5E0 : public BfmeBaseVUQView
 {
 public:
 	~Rva0034C5E0();

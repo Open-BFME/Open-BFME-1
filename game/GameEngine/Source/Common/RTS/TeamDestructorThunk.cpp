@@ -249,13 +249,15 @@ public:
 
 // Public, as in fx_particle_system.h, whose ??_7BfmeBaseVUQ@@6B@ copy the
 // link keeps first; a protected destructor made this unit's copy differ.
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-	virtual ~BfmeBaseVUQ() {}
+	virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
-class Team : public BfmeBaseVUQ
+class Team : public BfmeBaseVUQView
 {
 protected:
 	virtual ~Team();

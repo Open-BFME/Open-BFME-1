@@ -33,10 +33,12 @@
 // exact matching ZH header carries a UnicodeString alongside the three ZH
 // ScoreKeeper maps, so this stays address-derived.
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-	virtual ~BfmeBaseVUQ(void) { }
+	virtual ~BfmeBaseVUQView(void) { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
 class BfmeMapTree000E9A40
@@ -66,7 +68,7 @@ private:
 	void *m_data;
 };
 
-class Rva000E9A40 : public BfmeBaseVUQ
+class Rva000E9A40 : public BfmeBaseVUQView
 {
 public:
 	virtual ~Rva000E9A40(void);

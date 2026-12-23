@@ -13,10 +13,12 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-    virtual ~BfmeBaseVUQ() {}
+    virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
 class Object
@@ -41,7 +43,7 @@ public:
 
 void __cdecl operator delete(void *block);
 
-class AIGroup : public BfmeBaseVUQ
+class AIGroup : public BfmeBaseVUQView
 {
 public:
 	virtual ~AIGroup();

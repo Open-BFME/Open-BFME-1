@@ -14,10 +14,12 @@ public:
 	long m_field4;
 };
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-	virtual ~BfmeBaseVUQ(void) { }
+	virtual ~BfmeBaseVUQView(void) { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
 struct Rva003BBC20Ref
@@ -37,7 +39,7 @@ struct Rva003BBC20Ref
     }
 };
 
-class Rva003BD6D0 : public BfmeBaseVUQ
+class Rva003BD6D0 : public BfmeBaseVUQView
 {
 public:
     virtual ~Rva003BD6D0();

@@ -9,10 +9,12 @@
 // BFMERetailAsciiString at +0xb8, and two more opaque shells at +0x9c and
 // +4 (Gen_uwm_00023a7e / Gen_uwm_0004178b).
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-	virtual ~BfmeBaseVUQ() { }
+	virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
 class Gen_dtor_0061a440
@@ -62,7 +64,7 @@ public:
 
 void __cdecl operator delete( void *block );
 
-class LivingWorldRegion : public BfmeBaseVUQ
+class LivingWorldRegion : public BfmeBaseVUQView
 {
 public:
 	~LivingWorldRegion();

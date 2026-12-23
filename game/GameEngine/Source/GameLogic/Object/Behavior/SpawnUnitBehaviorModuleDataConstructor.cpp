@@ -21,13 +21,15 @@
 // constructor call of its own.
 // The base is retail's ??_7BfmeBaseVUQ@@6B@ (0x01073744) class, the vptr the
 // complete destructor 0x00126F00 restores.
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-	virtual ~BfmeBaseVUQ() {}
+	virtual ~BfmeBaseVUQView() { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
-class SpawnUnitBehaviorModuleData : public BfmeBaseVUQ
+class SpawnUnitBehaviorModuleData : public BfmeBaseVUQView
 {
 public:
 	SpawnUnitBehaviorModuleData();

@@ -105,15 +105,17 @@ struct BfmeQuad1189
 	int m_bfme0c;
 };
 
-class BfmeBaseVUQ
+extern "C" const void *__identifier("??_7BfmeBaseVUQ@@6B@")[];
+
+class __declspec(novtable) BfmeBaseVUQView
 {
 public:
-	virtual ~BfmeBaseVUQ(void) { }
+	virtual ~BfmeBaseVUQView(void) { *(const void ***)this = __identifier("??_7BfmeBaseVUQ@@6B@"); }
 };
 
 // The matched 133-byte BfmeA1189 body is also defined here.
 // VC7.1 uses it to emit the base-constructor call with retail's ECX setup.
-class BfmeA1189 : public BfmeBaseVUQ
+class BfmeA1189 : public BfmeBaseVUQView
 {
 public:
 	BfmeA1189(void);
