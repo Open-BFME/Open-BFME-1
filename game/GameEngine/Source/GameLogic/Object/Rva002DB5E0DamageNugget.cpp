@@ -1,5 +1,3 @@
-// ?rva002DB5E0@Made001E5940@@UAEXPAURva002DB5E0Info@@PBUCoord3D@@@Z
-// partial score=0.596 date=2026-10-17
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 //
@@ -11,15 +9,6 @@
 // list (source ID, frames left, the nugget's +0x58 value) with the nugget's
 // +0x5C value clamped to at least 1. The method and the argument record keep
 // address-derived names: nothing names them.
-//
-// BANK (shape 0.993, 493/495 B): instruction shape matches except retail's
-// `mov edi,eax` after the frame subtraction (+0x117). Registers: retail keeps
-// the template/new object/frames in EDI and the source in ESI; this body
-// swaps them (196 masked byte diffs, all from the swap). Tried: declaration
-// orders, source/obj/team/player/ID locals, a static controllingPlayerOf
-// helper, a shared GameLogic local, single-variable frame spellings, flag
-// order, int/Real frames (worse). The `m_5C > one ? m_5C : one` spelling fixed
-// the compare direction that STLport max() got wrong.
 
 #define _STLP_NO_EXCEPTIONS 1
 #include <bitset>
@@ -194,7 +183,8 @@ void Made001E5940::rva002DB5E0(Rva002DB5E0Info *info, const Coord3D *pos)
 		return;
 	}
 
-	UnsignedInt frames = info->m_frame - TheGameLogic->getFrame();
+	UnsignedInt fireFrame = info->m_frame;
+	UnsignedInt frames = fireFrame - TheGameLogic->getFrame();
 	UnsignedInt flags = info->m_template->m_flags4D8;
 	Bool b1 = (Bool)((flags >> 1) & 1);
 	Bool b2 = (Bool)((flags >> 2) & 1);
