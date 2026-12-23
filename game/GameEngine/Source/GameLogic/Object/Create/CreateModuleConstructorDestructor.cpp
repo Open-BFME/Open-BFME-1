@@ -18,14 +18,24 @@ private:
 	Thing *m_object;
 };
 class BehaviorModuleInterface { public: virtual void anchor(); };
-class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
+extern "C" const void *__identifier("??_7BehaviorModule@@6BObjectModule@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+class __declspec(novtable) BehaviorModuleView : public ObjectModule, public BehaviorModuleInterface
 {
 public:
-	BehaviorModule(Thing *thing, const ModuleData *data) : ObjectModule(thing, data) {}
-	virtual ~BehaviorModule() {}
+	BehaviorModuleView(Thing *thing, const ModuleData *data) : ObjectModule(thing, data)
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BObjectModule@@@");
+		*(const void ***)((unsigned char *)this + sizeof(ObjectModule)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
+	virtual ~BehaviorModuleView()
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BObjectModule@@@");
+		*(const void ***)((unsigned char *)this + sizeof(ObjectModule)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
 };
 class CreateModuleInterface { public: virtual void onCreate() = 0; };
-class CreateModule : public BehaviorModule, public CreateModuleInterface
+class CreateModule : public BehaviorModuleView, public CreateModuleInterface
 {
 public:
 	CreateModule(Thing *, const ModuleData *);
@@ -36,7 +46,7 @@ private:
 };
 
 CreateModule::CreateModule(Thing *thing, const ModuleData *data)
-	: BehaviorModule(thing, data), m_needToRunOnBuildComplete(true)
+	: BehaviorModuleView(thing, data), m_needToRunOnBuildComplete(true)
 {
 }
 
