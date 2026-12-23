@@ -10,7 +10,7 @@
 // State::~State (ILT 0x00016725, ilt_oracle CONFIRMED exact) with no vptr
 // reset, which a user-declared destructor would emit.
 
-class State
+class __declspec(novtable) State
 {
 public:
 	virtual ~State();

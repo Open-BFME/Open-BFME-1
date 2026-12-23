@@ -16,7 +16,7 @@ private:
 // State::~State (ILT 0x00016725) with no vptr reset, the shape VC7.1 gives an
 // implicit virtual destructor; every ILT here is ilt_oracle CONFIRMED exact.
 
-class State
+class __declspec(novtable) State
 {
 public:
 	virtual ~State();

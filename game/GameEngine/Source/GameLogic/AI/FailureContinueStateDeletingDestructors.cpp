@@ -9,7 +9,7 @@
 // The base declaration preserves the State subclass relationship and lets the
 // compiler emit each empty derived destructor as the retail tail call to the
 // already matched State destructor.
-class State
+class __declspec(novtable) State
 {
 public:
 	virtual ~State();

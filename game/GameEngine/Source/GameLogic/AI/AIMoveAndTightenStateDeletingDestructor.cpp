@@ -12,13 +12,13 @@
 // base/derived alias: the derived AIMoveAwayFromRepulsorsState constructor at
 // 0x0017F450 installs its distinct vtable 0x0109A368.
 
-class State
+class __declspec(novtable) State
 {
 public:
 	virtual ~State();
 };
 
-class AIInternalMoveToState : public State
+class __declspec(novtable) AIInternalMoveToState : public State
 {
 public:
 	virtual ~AIInternalMoveToState();

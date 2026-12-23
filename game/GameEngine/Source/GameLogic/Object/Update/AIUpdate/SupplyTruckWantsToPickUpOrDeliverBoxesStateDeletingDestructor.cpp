@@ -12,7 +12,7 @@
 // empty virtual destructor (Zero Hour: EMPTY_DTOR), and it frees with the global
 // operator delete. See identity_evidence/002c6100-supplytruck-wants-to-pickup-state.md.
 
-class State
+class __declspec(novtable) State
 {
 public:
 	virtual ~State();
