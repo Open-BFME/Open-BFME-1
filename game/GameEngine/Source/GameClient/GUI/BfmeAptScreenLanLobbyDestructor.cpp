@@ -14,11 +14,19 @@ class BFMERetailAsciiString
 {
 public:
 	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString() { releaseBuffer(); }
 	void releaseBuffer();
 
 private:
 	void *m_data;
+};
+
+// Destroys through a differently named helper so this TU emits no colliding
+// ??1BFMERetailAsciiString@@QAE@XZ COMDAT (retail keeps the 0x0000D828 carve).
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString(const char *text) : BFMERetailAsciiString(text) {}
+	~BfmeRetString() { releaseBuffer(); }
 };
 
 template <typename T> class StringBase
@@ -221,7 +229,7 @@ BfmeAptScreenLanLobby::~BfmeAptScreenLanLobby()
 
 		m_tail.m_state = 0;
 		{
-			BFMERetailAsciiString name("AptLanLobby::InitGadgets");
+			BfmeRetString name("AptLanLobby::InitGadgets");
 			_bfme_closeAptScreen(reinterpret_cast<const AsciiString &>(name));
 		}
 		((void (__fastcall *)(BfmeAptScreenLanLobby *))j_0001d9cb)(this);
