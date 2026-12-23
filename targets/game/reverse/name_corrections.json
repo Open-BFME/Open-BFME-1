@@ -22710,5 +22710,25 @@
   "after_sha256": "356b8b194beda6b834fccb43c43a9b26e7098d92e2a7d924a5eae94c74f87d90",
   "evidence": "targets/game/reverse/identity_evidence/0051e700-main-menu-message-slot.md",
   "reason": "The ILT order contradicts input at 0x0051E700 and nothing in retail names the member."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002995e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/OneRingPenaltyUpdateUpdate.cpp",
+  "old_name": "j0001085c",
+  "new_name": "bfmeGo987C",
+  "before_sha256": "5b5487ee39c7b17884917cbddf5e7f2d347a63e04d27f0d459cb31e3c22dc505",
+  "after_sha256": "9c3c4050865631df383705f9eac18f142e8281787da00550ce7b72db7f258381",
+  "evidence": "targets/game/reverse/identity_evidence/002995e0-one-ring-update.md",
+  "reason": "False pairing of two callees: the draft's thunk name j000055a6 is the ledgered row bfmeGo987C, and j0001085c is rva00299080."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002995e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/OneRingPenaltyUpdateUpdate.cpp",
+  "old_name": "update",
+  "new_name": "rva00299080",
+  "before_sha256": "5b5487ee39c7b17884917cbddf5e7f2d347a63e04d27f0d459cb31e3c22dc505",
+  "after_sha256": "9c3c4050865631df383705f9eac18f142e8281787da00550ce7b72db7f258381",
+  "evidence": "targets/game/reverse/identity_evidence/002995e0-one-ring-update.md",
+  "reason": "False pairing: the body keeps the name update, now confirmed on OneRingPenaltyUpdate; rva00299080 is a callee's ledgered row."
  }
 ]
