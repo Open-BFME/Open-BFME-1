@@ -1,25 +1,12 @@
 // ?createMouseoverHint@InGameUI@@UAEXPBVGameMessage@@@Z
-// partial score=0.9175 date=2026-12-10
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/stringbaseunicode /Iinputs/reference/shims/stringbaseascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
-// InGameUI::createMouseoverHint, RVA 0x004445C0, retail extent 2194 bytes.
-// Bank refreshed 2026-12-10 by claude-opus-5-5 (wave 54 lifts-grands). NOT byte-matched.
-// probe: ours=2194 retail=2194, 181 non-reloc bytes, shape 0.998, 2 structural diffs (was 2192, 1516, 0.946, 17).
-// Lever: read view fields through inline accessors where Zero Hour calls one
-// (msg->getType(), draw->getObject(), getContain(), getPosition(), getLocalPlayer(),
-// getDefaultTeam(), getPlayerIndex(), getBoxesStored(), play->getPlayerColor()).
-// That alone fixed the underWindow return-block placement, the message-type load,
-// the this/draw/label frame-slot permutation and the zero-register lifetime, and
-// made both volatile forced reads of the old bank unnecessary (removed).
-// The disguised branch keeps the direct ->color read: getPlayerColor() there lets
-// MSVC cross-jump it into the garrison branch's load (2195 B, 427 diffs).
-// Residue (registers only): garrison branch +0x56D..+0x593 (retail mov eax,[esi]
-// for isGarrisonable, ThePlayers via ECX; ours EDX and the 1-byte shorter A1 load);
-// ControlBar record block +0x63F..+0x667 (retail self->ECX, field74->EAX first,
-// TheControlBar->ECX before lea edx,record); GlobalData+0xA88 and &rgb registers.
-// Native string headers expose forwarding copy/character constructors; the
-// nothrow isEmpty/compare specializations of the earlier bank are kept.
-// Three original external view bindings remain unlanded; no pins were added.
+// InGameUI::createMouseoverHint, retail 0x004445C0, 2194 bytes, InGameUI vtable
+// slot 30. It is Zero Hour's function at BFME's offsets, read through views.
+// View fields go through inline getters where Zero Hour calls one: that decides
+// the frame slots and the eax/ecx/edx order. The ILT thunks for
+// Mouse::setCursorTooltip and the ControlBar record call are used directly,
+// because their argument types belong to this file's views.
 
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
@@ -110,7 +97,9 @@ public:
 #include "Common/GameType.h"
 #include "Common/MessageStream.h"
 #include "Common/PerfTimer.h"
+#define getPlayerDisplayName() getPlayerDisplayName(); UnicodeString zhInlineGetPlayerDisplayName()
 #include "Common/Player.h"
+#undef getPlayerDisplayName
 #include "Common/PlayerList.h"
 #include "Common/Radar.h"
 #include "Common/Team.h"
@@ -250,6 +239,29 @@ public:
 // tooltip on shroud at either the object or the terrain under the mouse, and
 // tells the control bar about locally owned structures.  Everything below is
 // spelled at BFME's offsets through views.
+// The record handed to the control bar: vtable 0x010F5738 over a base
+// whose table 0x010EDAA0 has a destructor and three pure slots.
+class Inner010EDAA0
+{
+public:
+	virtual ~Inner010EDAA0() {}
+	virtual void bfmeSlot1( void ) = 0;
+	virtual void bfmeSlot2( void ) = 0;
+	virtual void bfmeSlot3( void ) = 0;
+};
+
+struct BfmeMsgDN : public Inner010EDAA0
+{
+public:
+	BfmeMsgDN( Int a, Int b ) { m_field4 = a; m_field8 = b; }
+	virtual ~BfmeMsgDN() {}
+	virtual void bfmeSlot1( void );
+	virtual void bfmeSlot2( void );
+	virtual void bfmeSlot3( void );
+	Int m_field4;
+	Int m_field8;
+};
+
 namespace {
 
 #define BFME_MOH_SLOT(n) virtual void bfmeSlot##n() = 0;
@@ -266,11 +278,11 @@ struct BfmeHintWindowView
 struct BfmeHintContainView
 {
 	BFME_MOH_SLOT(0) BFME_MOH_SLOT(1)
-	virtual Bool bfmeSlot2( void ) = 0;						///< +0x08
+	virtual UnsignedByte bfmeSlot2( void ) = 0;						///< +0x08
 	BFME_MOH_SLOT(3) BFME_MOH_SLOT(4) BFME_MOH_SLOT(5) BFME_MOH_SLOT(6)
 	BFME_MOH_SLOT(7) BFME_MOH_SLOT(8) BFME_MOH_SLOT(9) BFME_MOH_SLOT(10)
 	BFME_MOH_SLOT(11) BFME_MOH_SLOT(12) BFME_MOH_SLOT(13) BFME_MOH_SLOT(14)
-	virtual const Player *bfmeSlot15( const Player *viewer ) = 0;	///< +0x3C
+	virtual const Player *bfmeSlot15( const Player *viewer ) const = 0;	///< +0x3C
 };
 
 // TheInGameUI slot 60 (+0xF0).
@@ -346,6 +358,7 @@ struct BfmeHintObject
 	Coord3D position;								///< +0x38
 	UnsignedByte pad1[0x74 - 0x44];
 	Int field74;									///< +0x74
+	Int getID( void ) const { return field74; }
 	UnsignedByte pad2[0x1fc - 0x78];
 	BfmeHintContainView *contain;					///< +0x1FC
 	BfmeHintContainView *getContain( void ) const { return contain; }
@@ -370,6 +383,7 @@ struct BfmeHintPlayerList
 	UnsignedByte pad0[0xc];
 	Player *local;									///< +0x0C
 	Player *getLocalPlayer( void ) { return local; }
+	const Player *getLocalPlayerC( void ) const { return local; }
 };
 
 struct BfmeHintThingTemplate
@@ -414,29 +428,6 @@ struct BfmeHintUI
 	Int field13A8;									///< +0x13A8
 };
 
-// The record handed to the control bar: vtable 0x010F5738 over a base
-// whose table 0x010EDAA0 has a destructor and three pure slots.
-class BfmeHintRecordBase010EDAA0
-{
-public:
-	virtual ~BfmeHintRecordBase010EDAA0() {}
-	virtual void bfmeSlot1( void ) = 0;
-	virtual void bfmeSlot2( void ) = 0;
-	virtual void bfmeSlot3( void ) = 0;
-};
-
-class BfmeHintRecord010F5738 : public BfmeHintRecordBase010EDAA0
-{
-public:
-	BfmeHintRecord010F5738( Int a, Int b ) : m_field4( a ), m_field8( b ) {}
-	virtual ~BfmeHintRecord010F5738() {}
-	virtual void bfmeSlot1( void );
-	virtual void bfmeSlot2( void );
-	virtual void bfmeSlot3( void );
-	Int m_field4;
-	Int m_field8;
-};
-
 static __forceinline void bfmeHintSetMouseCursor( BfmeHintUI *self, Mouse::MouseCursor c )
 {
 	if (!TheMouse)
@@ -467,30 +458,38 @@ struct BfmeThing78F
 	void *reg25C( void );							///< 0x002678F0, on the disguise module
 };
 
+extern LookAtTranslator *g_bfmeSingletonVVD;		///< retail 0x012F4C84
 struct Gen_005B53D0
 {
-	UnsignedByte bfmeExpired( void );				///< 0x005B53D0, on TheLookAtTranslator
+	UnsignedByte bfmeExpired( void );				///< 0x005B53D0, on g_bfmeSingletonVVD
 };
 
 // 0x004C15D0, thiscall on TheControlBar with the record, ret 4.
+extern void j_00043702( void );
+extern void j_000346e9( void );
 struct Rva004C15D0ControlBar
 {
-	void rva004C15D0( BfmeHintRecordBase010EDAA0 *record );
+	__forceinline void rva004C15D0( Inner010EDAA0 *record )
+	{
+		union { void (*thunk)( void ); void (Rva004C15D0ControlBar::*method)( Inner010EDAA0 * ); } call;
+		call.thunk = j_00043702;
+		(this->*call.method)( record );
+	}
 };
 
 // Mouse::setCursorTooltip with its by-value text through the TU's
 // BfmeUnicodeStringArg view (retail 0x005A56F0 via ILT 0x004346E9).
 struct BfmeHintMouseTooltipView
 {
-	void setCursorTooltip( BfmeUnicodeStringArg tooltip, Int tooltipDelay = -1, const RGBColor *color = NULL, Real width = 1.0f );
+	typedef void (BfmeHintMouseTooltipView::*SetCursorTooltip)( BfmeUnicodeStringArg, Int, const RGBColor *, Real );
+	static __forceinline SetCursorTooltip setCursorTooltip( void )
+	{
+		union { void (*thunk)( void ); SetCursorTooltip method; } call;
+		call.thunk = j_000346e9;
+		return call.method;
+	}
 };
 
-// Player::getPlayerDisplayName is out of line in BFME (0x00098FD0); the
-// vendored header inlines it, so the call goes through this view.
-struct BfmePlayerDisplayNameView
-{
-	UnicodeString getPlayerDisplayName( void );
-};
 
 extern Rva002EE330PlayerList *Rva002EE330ThePlayers;
 extern PartitionManager *TheShroudManager;				///< retail 0x012ED5BC
@@ -535,7 +534,7 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 
 	if (reinterpret_cast<const BfmeHintMessage *>( msg )->getType() == 0x94)	// BFME MSG_MOUSEOVER_DRAWABLE_HINT
 	{
-		reinterpret_cast<BfmeHintMouseTooltipView *>( TheMouse )->setCursorTooltip( UnicodeString::TheEmptyString );
+		(reinterpret_cast<BfmeHintMouseTooltipView *>( TheMouse )->*BfmeHintMouseTooltipView::setCursorTooltip())( UnicodeString::TheEmptyString, -1, NULL, 1.0f );
 		self->mousedOverDrawableID = INVALID_DRAWABLE_ID;
 		Drawable *draw = ((BfmeGameClientGarrisonView *)TheGameClient)->findDrawableByID(msg->getArgument(0)->drawableID);
 		Object *obj = draw ? reinterpret_cast<BfmeHintDrawable *>( draw )->getObject() : NULL;
@@ -602,16 +601,14 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 			{
 				UnicodeString tooltip;
 				if (TheRecorder->isMultiplayer() && reinterpret_cast<BfmeHintGameLogic *>( TheGameLogic )->field10C != 6 && player->isPlayableSide())
-					tooltip.format(UnicodeString(L"%s\n%s"), bfmeMessageText( str ), bfmeMessageText( reinterpret_cast<BfmePlayerDisplayNameView *>( (Player *)player )->getPlayerDisplayName() ));
+					tooltip.format(UnicodeString(L"%s\n%s"), bfmeMessageText( str ), bfmeMessageText( ((Player *)player)->getPlayerDisplayName() ));
 				else
 					tooltip = str;
 
 				Int localPlayerIndex = Rva002EE330ThePlayers ? reinterpret_cast<BfmeHintPlayer *>( reinterpret_cast<BfmeHintPlayerList *>( Rva002EE330ThePlayers )->getLocalPlayer() )->getPlayerIndex() : 0;
 
 				Coord3D pos;
-				pos.x = 0.0f;
-				pos.y = 0.0f;
-				pos.z = 0.0f;
+				pos.set( 0.0f, 0.0f, 0.0f );
 				if( io )
 					reinterpret_cast<BfmeHintTacticalView *>( TheTacticalView )->bfmeSlot89( &io->pos, &pos, 0 );
 				if( TheShroudManager->getShroudStatusForPlayer(localPlayerIndex, reinterpret_cast<BfmeHintObject *>( obj )->getPosition()) == CELLSHROUD_CLEAR ||
@@ -620,23 +617,23 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 					RGBColor rgb;
 					if( disguised )
 					{
-						rgb.setFromInt( reinterpret_cast<const BfmeHintPlayer *>( player )->color );
+						rgb.setFromInt( reinterpret_cast<const BfmeHintPlayer *>( player )->getPlayerColor() );
 					}
 					else
 					{
-						rgb.setFromInt(reinterpret_cast<BfmeHintDrawable *>( draw )->getObject()->getIndicatorColor());
+						rgb.setFromInt(reinterpret_cast<BfmeHintDrawable *>( draw )->object->getIndicatorColor());
 
 						// Unless this is a stealth garrisoned building,
 						// Let's not use the contained's housecolor
-						const Object *obj = reinterpret_cast<BfmeHintDrawable *>( draw )->getObject();
-						if ( obj )
+						const Object * drawObj = reinterpret_cast<const BfmeHintDrawable *>( draw )->getObject();
+						if ( drawObj )
 						{
-							BfmeHintContainView *contain = reinterpret_cast<const BfmeHintObject *>( obj )->getContain();
+							BfmeHintContainView * const contain = reinterpret_cast<const BfmeHintObject *>( drawObj )->contain;
 							if ( contain && contain->bfmeSlot2() )
 							{
-								const Player *play = contain->bfmeSlot15( reinterpret_cast<BfmeHintPlayerList *>( Rva002EE330ThePlayers )->getLocalPlayer() );
+								const Player *play = contain->bfmeSlot15( reinterpret_cast<const BfmeHintPlayerList *>( Rva002EE330ThePlayers )->getLocalPlayerC() );
 								if ( play )
-									rgb.setFromInt( reinterpret_cast<const BfmeHintPlayer *>( play )->getPlayerColor() );
+									{ Color c = reinterpret_cast<const BfmeHintPlayer *>( play )->color; rgb.setFromInt( c ); }
 							}
 						}
 
@@ -653,14 +650,14 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 									obj->isKindOf( (KindOfType)0xa ) || obj->isKindOf( (KindOfType)7 ) ) )
 						{
 							{
-								BfmeHintRecord010F5738 record( reinterpret_cast<BfmeHintObject *>( obj )->field74, self->field13A8 );
+								BfmeMsgDN record( reinterpret_cast<BfmeHintObject *>( obj )->getID(), self->field13A8 );
 								reinterpret_cast<Rva004C15D0ControlBar *>( TheControlBar )->rva004C15D0( &record );
 							}
 							if( !reinterpret_cast<const BfmeHintGlobalData *>( TheGlobalData )->fieldA88 && warehouseModule == NULL )
 								showTooltip = FALSE;
 						}
 						if( showTooltip )
-							reinterpret_cast<BfmeHintMouseTooltipView *>( TheMouse )->setCursorTooltip( tooltip, -1, &rgb );
+							(reinterpret_cast<BfmeHintMouseTooltipView *>( TheMouse )->*BfmeHintMouseTooltipView::setCursorTooltip())( tooltip, -1, &rgb, 1.0f );
 					}
 				}
 			}
@@ -678,7 +675,7 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 		TheMouse->resetTooltipDelay();
 	}
 
-	if (self->mouseMode == MOUSEMODE_DEFAULT && !self->isScrolling && !self->isSelecting && !reinterpret_cast<BfmeHintInGameUIView *>( TheInGameUI )->bfmeSlot60() && (TheRecorder->getMode() != RECORDERMODETYPE_PLAYBACK || reinterpret_cast<Gen_005B53D0 *>( TheLookAtTranslator )->bfmeExpired()))
+	if (self->mouseMode == MOUSEMODE_DEFAULT && !self->isScrolling && !self->isSelecting && !reinterpret_cast<BfmeHintInGameUIView *>( TheInGameUI )->bfmeSlot60() && (TheRecorder->getMode() != RECORDERMODETYPE_PLAYBACK || reinterpret_cast<Gen_005B53D0 *>( g_bfmeSingletonVVD )->bfmeExpired()))
 	{
 		if( self->mousedOverDrawableID != INVALID_DRAWABLE_ID )
 		{
