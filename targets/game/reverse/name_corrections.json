@@ -23590,5 +23590,25 @@
   "after_sha256": "78d111aebb5c5817a0784caed0f7810fdb409c26afa9dac0679150a4ebf7265f",
   "evidence": "targets/game/reverse/identity_evidence/00078640-game-engine-vtable-spelling.md",
   "reason": "The class is GameEngine and the source says so. dir32_addresses.csv records its vtable 0x01075BC8 as ??_7Rva0006B690TailDtor@@6B@ and dir32_record_guard refuses a second name for it; the matched destructor 0x0006B690 uses the same spelling. The constructor has to keep that class name until the vtable record is renamed."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Map/SidesListAddSideThunk.cpp",
+  "new_path": "game/GameEngine/Source/Common/RTS/PlayerListRva000E0640.cpp",
+  "old_name": "addSide",
+  "new_name": "Rva000E0640",
+  "before_sha256": "99807f4620dc3425220387ed53f2e7210722b7aa7b01dced4f68ecfef2690311",
+  "after_sha256": "f9a97b1ad1abc801f42cc6258152c363fd23e9f74c4a5638eb698c974c6dd590",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-000e0640-playerlist-team-for-owner.md",
+  "reason": "The byte lift carried SidesList::addSide. The body returns a pointer, takes a by-value string and a MapObject, and its only caller passes ThePlayerList. Retail's thunk table contradicts Zero Hour's validateTeam with these arguments (tools/ilt_oracle.py), so the name is address-derived."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "addSide",
+  "new_name": "Rva000E0640",
+  "before_sha256": "a3e2f8e41942165fc1e2b19e31a24405d767c2b226bf28d5db6afa65eb1506b9",
+  "after_sha256": "ef903028eed50d0fd2e2678407cd5d77de3505361b7286bf10c63c3865295c69",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-000e0640-playerlist-team-for-owner.md",
+  "reason": "The byte lift carried SidesList::addSide. The body returns a pointer, takes a by-value string and a MapObject, and its only caller passes ThePlayerList. Retail's thunk table contradicts Zero Hour's validateTeam with these arguments (tools/ilt_oracle.py), so the name is address-derived."
  }
 ]
