@@ -4,7 +4,7 @@ class Rva007B12F0Base
 {
 public:
 	Rva007B12F0Base();
-	virtual void handle();
+	virtual void handle() = 0;
 
 private:
 	char m_pad[0x54];
