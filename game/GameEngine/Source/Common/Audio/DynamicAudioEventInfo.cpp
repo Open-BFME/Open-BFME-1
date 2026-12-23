@@ -71,6 +71,17 @@ __declspec(noinline) void Rva000B5710Owner::Rva000AF9E0(AudioPriority value)
     at34 = value;
 }
 
+// ?overrideLoopFlag@DynamicAudioEventInfo@@QAEX_N@Z
+void DynamicAudioEventInfo::overrideLoopFlag(Bool newLoopFlag)
+{
+    reinterpret_cast<Rva000B5710Owner *>(this)->flags |= 2;
+
+    if (newLoopFlag)
+        reinterpret_cast<Rva000AF960Object *>(this)->addFlags(1);
+    else
+        reinterpret_cast<Rva000AF960Object *>(this)->removeFlags(1);
+}
+
 void DynamicAudioEventInfo::xferNoName(Xfer *x)
 {
     Rva000B5710Owner &info = *reinterpret_cast<Rva000B5710Owner *>(this);
