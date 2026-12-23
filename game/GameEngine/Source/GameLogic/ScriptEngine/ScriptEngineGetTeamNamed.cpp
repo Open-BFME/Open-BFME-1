@@ -1,6 +1,4 @@
-// ?getTeamNamed@ScriptEngine@@UAEPAVTeam@@VAsciiString@@_N@Z
-// partial score=0.4355 date=2026-10-09
-// cl: /G7 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 
 // stlport
 #include "ascii_string.h"
@@ -159,13 +157,10 @@ Team *ScriptEngine::getTeamNamed(AsciiString name, bool exact)
 		((BfmeScriptEngineSlashName *)this)->bfmeName(name);
 
 	Team *callingTeam = m_callingTeam;
-	if (callingTeam)
+	if (callingTeam && (bfmeCompareAscii(callingTeam->getName(), canonical) == 0))
 	{
-		if (bfmeCompareAscii(callingTeam->getName(), canonical) == 0)
-		{
-			if (bfmeCompareAscii(callingTeam->getOwnerName(), name) == 0)
-				return callingTeam;
-		}
+		if (bfmeCompareAscii(callingTeam->getOwnerName(), name) == 0)
+			return callingTeam;
 	}
 
 	Team *conditionTeam = m_conditionTeam;
@@ -218,11 +213,16 @@ Team *ScriptEngine::getTeamNamed(AsciiString name, bool exact)
 
 	Team *theTeam = prototype->getFirstItemIn_TeamInstanceList();
 	if (theTeam)
-		return theTeam;
-	if (exact)
 	{
-		theTeam = TheTeamFactory->createTeam(canonical, name);
 		return theTeam;
 	}
-	return 0;
+	else
+	{
+		if (exact)
+		{
+			theTeam = TheTeamFactory->createTeam(canonical, name);
+			return theTeam;
+		}
+		return 0;
+	}
 }
