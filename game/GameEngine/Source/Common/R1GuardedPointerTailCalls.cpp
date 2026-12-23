@@ -140,7 +140,6 @@ BFME_GUARDED_MEMBER_CALL( Rva006C8BE0, Gen006DEB70, 0x30b4 )
 			GLOBAL->handle();                                             \
 	}
 
-BFME_GUARDED_CALLEE( 005847F0 )
 BFME_GUARDED_CALLEE( 0072F080 )
 BFME_GUARDED_CALLEE( 00754850 )
 
@@ -157,7 +156,9 @@ public:
 extern class GameWindowTransitionsHandler *TheTransitionHandler;
 void Rva00382980() { if( reinterpret_cast<Glo00EF3330 *>(TheTransitionHandler) ) reinterpret_cast<Glo00EF3330 *>(TheTransitionHandler)->h00489410(); }
 
-BFME_GUARDED_GLOBAL_CALL( Rva0050D3B0, Gen005847F0, g_Glo00EF4B70 )
+class BannerUI { public: void rva005847F0(); };
+extern BannerUI *TheBannerUI;
+void Rva0050D3B0() { if( TheBannerUI ) TheBannerUI->rva005847F0(); }
 class TerrainTracksRenderObjClassSystem;
 extern TerrainTracksRenderObjClassSystem *TheTerrainTracksRenderObjClassSystem;
 void Rva00730FE0() { if (TheTerrainTracksRenderObjClassSystem) reinterpret_cast<Gen0072F080 *>(TheTerrainTracksRenderObjClassSystem)->handle(); }

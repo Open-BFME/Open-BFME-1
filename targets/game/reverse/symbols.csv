@@ -85300,7 +85300,6 @@ name,address,notes
 ?handle@Gen00581F30@@QAEXXZ,0x00581F30,address-derived callee of the mov-ecx-from-stack tail-jump family; target read from the REL32 at its call site
 ?handle@Gen00582020@@QAEXXZ,0x00582020,address-derived callee of the mov-ecx-from-stack tail-jump family; target read from the REL32 at its call site
 ?handle@Gen00582840@@QAEXPAXH@Z,0x00582840,address-derived callee of the 25-byte span-count forwarder family; target read from the REL32 at its call sites
-?handle@Gen005847F0@@QAEXXZ,0x005847F0,address-derived __thiscall callee of the guarded pointer tail-jump family; target read from the REL32 at its call site
 ?handle@Gen005871C0@@QAEXXZ,0x005871C0,address-derived callee of the mov-ecx-from-stack tail-jump family; target read from the REL32 at its call site
 ?handle@Gen00588AD0@@QAEXXZ,0x00588AD0,address-derived callee of the add-ecx offset tail-jump family; target read from the REL32 at its call sites
 ?handle@Gen0058B840@@QAEXXZ,0x0058B840,address-derived callee of the add-ecx offset tail-jump family; target read from the REL32 at its call sites
