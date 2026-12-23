@@ -39291,3 +39291,4 @@ tg_003880e0,0x003880E0,claim superseded by the gate-required claim for ?begin@?$
 ?d_0040f260@@YAXXZ,0x0040F260,"gen-dump scaffold placeholder superseded by the real identity of these bytes: ??0BfmeObjEE@@QAE@XZ, a gate-required claim from game/GameEngine/Source/GameClient/DisplayConstructor.cpp over the same 508-byte range. The game/gen_small/dumps_000.cpp scaffold reproduces those bytes but carries no identity."
 ?Compute_Caps@DX8Caps@@QAEXW4WW3DFormat@@ABU_D3DADAPTER_IDENTIFIER9@@PAUIDirect3D9@@@Z,0x0091C230,byte dump replaced by the C++ body in dx8caps.cpp
 ?moveAllies@Pathfinder@@QAE_NPAVObject@@PAVPath@@@Z,0x003EBA30,Replaced by the three-argument C++ body in PathfinderMoveAllies.cpp
+?CrashDone@Debug@@QAE_N_N@Z,0x0088BB60,Byte dump replaced by C++ in DebugCrashDone0088BB60.cpp: the function is virtual (vtable 0x01133058 slot 19) and its argument is a dword mode with the values 0 1 and 2
