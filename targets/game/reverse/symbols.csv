@@ -92419,3 +92419,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?copyReplayFlag@@YAXXZ,0x00042A69,ReplayMenuSystem 0x004E0A70 passes this ILT thunk as the message box callback
 ?deleteReplayFlag@@YAXXZ,0x00009381,ReplayMenuSystem 0x004E0A70 passes this ILT thunk as the message box callback
 ?reallyLoadReplay@@YAXXZ,0x000145CE,ReplayMenuSystem 0x004E0A70 passes this ILT thunk as the message box callback
+?rva00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called at 0x006A56A0 +0x65 on PlayingAudio references
