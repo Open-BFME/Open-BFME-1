@@ -92415,6 +92415,7 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??C?$_Rb_tree_iterator@U?$pair@$$CBKK@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKK@_STL@@@2@@_STL@@QBEPAU?$pair@$$CBKK@1@XZ,0x0002FBF8,ILT 0x0002FBF8 -> 0x0006E3A0; iterator operator-> in Rva00077E90ReceiverMethod
 ??0UpgradeMux@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; FireWeaponWhenDamagedBehavior ctor calls it on +0x20 subobject
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
+??0Rva007DB9B0Vertex@@QAE@XZ,0x007DB9B0,empty constructor of the filter's quad vertex; 0x007DBD40 +0x19B passes its ILT 0x00007AC2 to the array constructor helper with size 0x2C and count 4
 ??1?$_Rb_tree@IU?$pair@$$CBIURva0094CA90Value@@@_STL@@U?$_Select1st@U?$pair@$$CBIURva0094CA90Value@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIURva0094CA90Value@@@_STL@@@2@@_STL@@QAE@XZ,0x0094CC70,destructor of the texture atlas area map; same tree as _M_insert 0x0094CA90; called by 0x0094D450 +0x425
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
