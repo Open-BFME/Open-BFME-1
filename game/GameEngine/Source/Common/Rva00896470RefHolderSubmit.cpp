@@ -62,8 +62,6 @@ public:
 	BfmeDropObjectA *m_obj;
 };
 
-extern "C" void __cdecl __identifier("?d_008961e0@@YAXXZ")();
-
 // The handle vector at tracker+4: count +0, capacity +4, data +8 (layout from
 // the matched Gen_00896320::append / rva00896100 in Gen00896320Append.cpp).
 class Gen_00896320
@@ -81,13 +79,12 @@ public:
 	BfmeRefHolder *begin() { return range().begin(); }
 	BfmeRefHolder *end() { return range().end(); }
 
-	// retail 0x008961E0 (still the gen-dump row ?d_008961e0@@YAXXZ): range
-	// insert taking its three iterators by reference.
+	// Range insert taking its three iterators by reference: retail 0x008961E0,
+	// defined in Gen00896320Append.cpp.
+	void helper(void *first, void *last, void *result);
 	void insert(const BfmeRefHolder *const &first, const BfmeRefHolder *const &last, BfmeRefHolder *const &position)
 	{
-		union { void (__cdecl *symbol)(); void (Gen_00896320::*member)(void *, void *, void *); } c;
-		c.symbol = &__identifier("?d_008961e0@@YAXXZ");
-		(this->*c.member)((void *)&first, (void *)&last, (void *)&position);
+		helper((void *)&first, (void *)&last, (void *)&position);
 	}
 	void push_back(const BfmeRefHolder &value) { insert(&value, &value + 1, end()); }
 
