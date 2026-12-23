@@ -1,0 +1,200 @@
+// cl: /DNDEBUG /MD /EHsc
+//
+// The GameEngine constructor, retail RVA 0x00078640, 502 bytes.
+//
+// Identity: it installs GameEngine's vtable 0x01075BC8, calls timeBeginPeriod( 1 )
+// like the Zero Hour constructor and clears the same first members; ilt_oracle
+// confirms ??0GameEngine@@QAE@XZ exactly.  dir32_addresses.csv records the vtable
+// as ??_7Rva0006B690TailDtor@@6B@, the spelling of the matched destructor
+// 0x0006B690, so the class keeps that name here until the record is renamed.
+// BFME 2 twin: GameEngineInit.cpp, the constructor at 0x0022DA66.
+//
+// The seven child process handles are cleared through an index that is only kept in
+// encoded form.  Its operators are the wrappers of BigObfHookWrappers.cpp, here
+// inlined.  The hook is tested first and read again on the hot path, and the
+// slot's key pair is one 64-bit value: both decide the registers.  The state
+// constructors have their bodies here, as in BigObfHookWrappers.cpp, because the
+// compiler has to see that they keep neither argument address.
+
+extern "C" __declspec(dllimport) unsigned int __stdcall timeBeginPeriod( unsigned int period );
+
+typedef int (__cdecl *BigObfHook)( __int64, __int64 );
+
+struct BigObfSlot
+{
+	BigObfHook  m_hook;
+	BigObfHook  m_alt;
+	char        m_pad[ 0x80 ];
+	__int64     m_key;
+};
+extern BigObfSlot g_Slot012BC544;
+
+struct BigObfSelectorRecord
+{
+	unsigned int m_key[ 5 ];
+	unsigned int m_seed[ 5 ];
+};
+
+// VC7.1 can't read esp or ebp as a C++ value, hence the one-instruction selector.
+extern BigObfSelectorRecord g_ObfRecord012A72DC;
+extern BigObfSelectorRecord g_ObfRecord012A732C;
+extern BigObfSelectorRecord g_ObfRecord012A7354;
+
+#define OBF_STATE( ADDR, RECORD, SELECTOR, C1, C2, C3 )                    \
+	class Obf##ADDR                                                       \
+	{                                                                     \
+	public:                                                               \
+		__declspec(noinline) Obf##ADDR( int *a, int *b );                  \
+		unsigned int m_bits[ 8 ];                                         \
+	};                                                                    \
+	inline Obf##ADDR::Obf##ADDR( int *a, int *b )                         \
+	{                                                                     \
+		unsigned int selector = 0;                                         \
+		__asm { mov selector, SELECTOR }                                   \
+		unsigned int index = selector & 3;                                 \
+		unsigned int key = RECORD.m_key[ index ];                          \
+		m_bits[ 0 ] = RECORD.m_seed[ index ];                              \
+		m_bits[ 1 ] = C1;                                                  \
+		m_bits[ 2 ] = C2;                                                  \
+		m_bits[ 3 ] = C3;                                                  \
+		m_bits[ 4 ] = *a;                                                  \
+		m_bits[ 5 ] = *b;                                                  \
+		m_bits[ 1 ] ^= key * key;                                          \
+		m_bits[ 2 ] ^= m_bits[ 1 ] * key;                                 \
+		m_bits[ 3 ] ^= m_bits[ 2 ] * key;                                 \
+		m_bits[ 4 ] ^= m_bits[ 3 ] * key;                                 \
+		m_bits[ 5 ] ^= m_bits[ 4 ] * key;                                 \
+		m_bits[ 6 ] ^= m_bits[ 5 ] * key;                                 \
+		m_bits[ 7 ] ^= m_bits[ 6 ] * key;                                 \
+	}
+
+OBF_STATE( 00076550, g_ObfRecord012A72DC, ebp, 0x008C0A84, 0x008C0A80, 0x1C0C404F )
+OBF_STATE( 00076710, g_ObfRecord012A732C, ebp, 0x008C0A84, 0x008C0A80, 0x0C844203 )
+OBF_STATE( 000767F0, g_ObfRecord012A7354, esp, 0x008C0A84, 0x008C0A80, 0x502808C8 )
+
+int __cdecl Gen0006EF90( int a, int b );
+int __cdecl Gen0006F200( int a, int b );
+int __cdecl Gen0006F330( int a, int b );
+int __cdecl Rva000771C0( int a, int b );
+
+#define OBF_WRAPPER( NAME, STATE, FALLBACK )                              \
+	__forceinline int NAME( int a, int b )                                \
+	{                                                                     \
+		if ( g_Slot012BC544.m_hook )                                      \
+			goto hot;                                                     \
+		if ( g_Slot012BC544.m_alt )                                       \
+		{                                                                 \
+	hot:                                                                  \
+			BigObfHook hook = g_Slot012BC544.m_hook;                      \
+			__int64 key = g_Slot012BC544.m_key;                           \
+			STATE o( &a, &b );                                            \
+			return hook( key, (__int64)(int)&o );                         \
+		}                                                                 \
+		return FALLBACK( a, b );                                          \
+	}
+OBF_WRAPPER( slotCompare, Obf00076550, Gen0006EF90 )
+OBF_WRAPPER( slotDecode, Obf000767F0, Gen0006F330 )
+OBF_WRAPPER( slotNext, Obf00076710, Gen0006F200 )
+
+/// A table index that is only ever held in encoded form.
+class EncodedIndex
+{
+public:
+	EncodedIndex() {}
+	EncodedIndex( const EncodedIndex &that ) { m_code = that.m_code; }
+
+	__forceinline void setFirst() { m_code = Rva000771C0( 0, 0 ); }
+	__forceinline void setEnd() { m_code = 0xE0092DC0; }
+	__forceinline void next() { m_code = slotNext( m_code, 0x0790A442 ); }
+	__forceinline int get() const { return slotDecode( m_code, m_code ); }
+	__forceinline bool operator!=( const EncodedIndex &that ) const
+	{
+		return slotCompare( m_code, that.m_code ) != (int)0xA590217B;
+	}
+
+	int m_unused;
+	int m_code;
+};
+
+// The protection marker's helper, called on an empty temporary.
+struct InputArg
+{
+	void *m_first;
+	void *m_second;
+};
+class Rva00077a90
+{
+public:
+	void grow( InputArg *arg );
+};
+extern unsigned int g_Va012A7244;
+extern unsigned int g_Va012A7248;
+
+class SubsystemInterface
+{
+public:
+	SubsystemInterface();
+	virtual ~SubsystemInterface();
+
+	void *m_name;
+};
+
+class Rva0006B690TailDtor : public SubsystemInterface	// GameEngine
+{
+public:
+	Rva0006B690TailDtor();
+	virtual ~Rva0006B690TailDtor();
+
+	int m_maxFPS;			///< +0x08
+	bool m_quitting;		///< +0x0C
+	bool m_isActive;
+	int m_childProcessCount;
+	void *m_childProcesses[ 7 ];
+	int m_clientFramePeriod;
+	int m_clientFrameCounter;
+	float m_clientFrameRatio;
+	bool m_clientFrameRatioPending;
+	float m_clientFrameLimit;
+	float m_metric44;
+	int m_metric48;
+	int m_metric4C;
+	int m_metric50;
+	float m_metric54;
+	int m_metric58;
+};
+
+Rva0006B690TailDtor::Rva0006B690TailDtor()
+{
+	m_maxFPS = 0;
+	m_quitting = false;
+	m_isActive = false;
+	m_childProcessCount = 0;
+	m_clientFramePeriod = 0;
+	m_clientFrameCounter = 1;
+	m_clientFrameRatio = 0.0f;
+	m_clientFrameRatioPending = false;
+	m_clientFrameLimit = 1.0f;
+	m_metric44 = 0.0f;
+	m_metric48 = 0;
+	m_metric4C = 0;
+	m_metric54 = 0.0f;
+	m_metric58 = 0;
+
+	// Set the time slice size to 1 ms.
+	timeBeginPeriod( 1 );
+
+	EncodedIndex slot;
+	slot.setFirst();
+	EncodedIndex end;
+	end.setEnd();
+	while ( slot != end )
+	{
+		m_childProcesses[ slot.get() ] = 0;
+		slot.next();
+	}
+
+	InputArg arg;
+	arg.m_first = &g_Va012A7248;
+	arg.m_second = &g_Va012A7244;
+	Rva00077a90().grow( &arg );
+}

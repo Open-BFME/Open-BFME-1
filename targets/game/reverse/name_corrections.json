@@ -23580,5 +23580,15 @@
   "after_sha256": "c78f7f249f17bca9e07e8b92b59432c9177706d0d152a075ea08e3be21621f79",
   "evidence": "targets/game/reverse/identity_evidence/0040f260-member-lifetime-dependencies.md",
   "reason": "The class is Display and the source says so. dir32_addresses.csv records its vtable 0x010F0DC0 as ??_7BfmeObjEE@@6B@ and dir32_record_guard refuses a second name for it; the matched destructor 0x0040F6D0 and the ILT pin 0x0003198F use the same spelling. The constructor has to keep that class name until the vtable record is renamed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00078640.cpp",
+  "new_path": "game/GameEngine/Source/Common/GameEngineConstructor.cpp",
+  "old_name": "GameEngine",
+  "new_name": "Rva0006B690TailDtor",
+  "before_sha256": "5b4f038a5d48f2de2fab38344269ecf7319bd0d8be852586de9730fc769bf020",
+  "after_sha256": "78d111aebb5c5817a0784caed0f7810fdb409c26afa9dac0679150a4ebf7265f",
+  "evidence": "targets/game/reverse/identity_evidence/00078640-game-engine-vtable-spelling.md",
+  "reason": "The class is GameEngine and the source says so. dir32_addresses.csv records its vtable 0x01075BC8 as ??_7Rva0006B690TailDtor@@6B@ and dir32_record_guard refuses a second name for it; the matched destructor 0x0006B690 uses the same spelling. The constructor has to keep that class name until the vtable record is renamed."
  }
 ]
