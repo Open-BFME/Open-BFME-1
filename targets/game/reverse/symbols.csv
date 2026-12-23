@@ -92414,5 +92414,7 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
 ?copyStringAt240@Rva00235D20Host@@QAE?AVAsciiString@@XZ,0x0001D0CF,ILT thunk to the +0x240 string copy 0x00235D20; called by 0x0023CEC0
+?rva00064140@Rva00064140Iterator@@QAEAAU1@XZ,0x0001F25D,real tree iterator step; retail 0x00064BF0 calls it out of line
+?rva00064160@Rva00064140Iterator@@QAEAAU1@XZ,0x0001A465,real tree iterator step; retail 0x00064BF0 calls it out of line
 ?rva0061E9C0@GameInfo@@QAEXH@Z,0x0001C78D,ILT thunk to the +0x48 setter 0x0061E9C0; called by 0x0068EF70
 ?setSeed@GameInfo@@QAEXI@Z,0x0001F4A6,ILT thunk to the +0x4C setter 0x0061E9D0; called by 0x0068EF70; tools/ilt_oracle.py confirms the name
