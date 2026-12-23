@@ -88178,7 +88178,7 @@ name,address,notes
 ?rva006DC970@Rva006DED60RoadBuffer@@QAEXPAX0@Z,0x0003C93E,caller 0x006CDD70 passes two stack pointers with ECX=+0x30B4 to this ILT; checked callee reaches 0x006DC970 and returns ret 8
 ?rva006DEB70@Rva006DED60RoadBuffer@@QAEXXZ,0x0003697B,ILT to 0x006DEB70; terrain reset (+0x30B4) and the road-buffer constructor call it
 ?rva006E6E50@@YAXPBUCoord3D@@MHURva006E6E50Triple@@@Z,0x000243AC,ILT jmp to the 1-byte ret body 0x006E6E50; matched-now BfmeCell::rva001DE2A0 0x001DE2A0 calls it twice at +0x7D and +0xAC caller-cleaned with (Coord3D ptr, float, 6, 12-byte triple by value) then add esp 0xc/0x18; address-derived name
-?rva006F83F0@Rva006F8700Owner@@QAEHPAXH00@Z,0x006F83F0,abi-view=?d_006f83f0@@YAXXZ;typed thiscall view of dump 0x006F83F0 reached from 0x006F8700 via ILT 0x0000F9BB
+?rva006F83F0@Rva006F8700Owner@@QAEHPAXH00@Z,0x006F83F0,abi-view=?getModelVertices@W3DFloor@@IAEHPAUVertexFormatXYZNDUV1@@HABVMatrix3D@@PAVMeshClass@@@Z;untyped thiscall view of W3DFloor::getModelVertices reached from 0x006F8700 via ILT 0x0000F9BB
 ?rva006F9050@W3DFloorBuffer@@QAEXXZ,0x0003A5E4,ILT to 0x006F9050; terrain reset clears the +0x30A4 floor buffer through it
 ?rva006a0810@@YGXPAX@Z,0x00023A38,Open-BFME5 ILT stdcall callee of lea-esp wrapper
 ?rva006ca4f0@@YAXXZ,0x0003B309,Open-BFME5 ILT thunk b_006ca4f0
