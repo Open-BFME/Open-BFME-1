@@ -66,11 +66,13 @@ public:
 };
 
 // PE exports identify the Snapshot base; only its used lifetime interface is declared here.
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
 class Xfer;
-class Snapshot
+class __declspec(novtable) SnapshotView
 {
 public:
-    virtual ~Snapshot() {}
+    virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 
 protected:
 	virtual void crc(Xfer *xfer) = 0;
@@ -78,7 +80,7 @@ protected:
 	virtual void loadPostProcess(void) = 0;
 };
 
-class Rva0040AD80ReferenceState : public Snapshot
+class Rva0040AD80ReferenceState : public SnapshotView
 {
 public:
 	virtual ~Rva0040AD80ReferenceState();
