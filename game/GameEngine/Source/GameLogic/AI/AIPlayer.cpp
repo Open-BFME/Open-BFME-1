@@ -216,38 +216,7 @@ void bfmeKeepAIPlayerVftable(Player *p)
 /** See if the building is a supply center, and see how many supply trucks we want. */
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIPlayer_checkForSupplyCenter_Thunk.cpp
-// ?checkForSupplyCenter@AIPlayer@@IAEXPAVBuildListInfo@@PAVObject@@@Z present-unmatched
-void AIPlayer::checkForSupplyCenter( BuildListInfo *info, Object *bldg )
-{
-	class SupplyCenterDockUpdate;
-	// if it is a supply center, I must have boxes
-	static const NameKeyType key_centerUpdate = NAMEKEY("SupplyCenterDockUpdate");
-	SupplyCenterDockUpdate *centerModule = (SupplyCenterDockUpdate*)bldg->findUpdateModule( key_centerUpdate );
-	if( centerModule  )
-	{
-		info->setSupplyBuilding(true);
-		Int desiredGatherers = 0;
-		const AISideInfo *resInfo = TheAI->getAiData()->m_sideInfo;
-		while (resInfo) {
-			if (resInfo->m_side == m_player->getSide()) {
-				GameDifficulty difficulty = m_difficulty;
-				if (difficulty == DIFFICULTY_EASY) {
-					desiredGatherers = resInfo->m_easy;
-				}
-				if (difficulty == DIFFICULTY_NORMAL) {
-					desiredGatherers = resInfo->m_normal;
-				}
-				if (difficulty == DIFFICULTY_HARD) {
-					desiredGatherers = resInfo->m_hard;	 
-				}
-			}
-			resInfo = resInfo->m_next;
-		}
-		info->setSupplyBuilding(true);
-		info->setCurrentGatherers(-1);
-		info->setDesiredGatherers(desiredGatherers+1); // get a freebie with the supply depots.
-	}
-}
+// ?checkForSupplyCenter@AIPlayer@@IAEXPAVBuildListInfo@@PAVObject@@@Z: retail body 0x00162410 lives in game/GameEngine/Source/GameLogic/AI/AIPlayerSupply.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Queue up a supply truck to be built. */
@@ -2130,6 +2099,10 @@ void AIPlayer::checkReadyTeams( void )
  */
 // ?checkQueuedTeams@AIPlayer@@MAEXXZ: retail body 0x00161E20 lives in game/GameEngine/Source/GameLogic/AI/AIPlayerCheckQueuedTeams.cpp; the Zero Hour body here was a second strong definition.
 // The removed body was the only emitter of the inline rows forced here.
+// checkForSupplyCenter's removed body was the only emitter of this inline setter; keep it emitted.
+// ?forceAIPlayerSetDesiredGatherers@@YAPAXXZ absent-from-retail
+void *forceAIPlayerSetDesiredGatherers() { void (BuildListInfo::*f)(Int) = &BuildListInfo::setDesiredGatherers; return *(void **)&f; }
+
 // ?forceAIPlayerPrependTeamReadyQueue@@YAPAXXZ absent-from-retail
 void *forceAIPlayerPrependTeamReadyQueue() { void (TeamInQueue::*f)(TeamInQueue **) = &TeamInQueue::dlink_prependTo_TeamReadyQueue; return *(void **)&f; }
 

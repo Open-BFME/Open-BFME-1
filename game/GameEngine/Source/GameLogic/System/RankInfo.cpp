@@ -107,6 +107,10 @@ class RankInfo : public Overridable
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE( RankInfo, "RankInfo" );
 public:
 	RankInfo() throw();
+	// Serves only forceRankInfoDeletingDestructor below; retail's constructor is RankInfoConstructorThunk.cpp.
+	// ??0RankInfo@@QAE@W4ForceVtableTag@0@@Z absent-from-retail
+	enum ForceVtableTag { FORCE_VTABLE };
+	__forceinline explicit RankInfo(ForceVtableTag) throw() {}
 	RankInfo &operator=(const RankInfo &);
 
 	UnicodeString m_rankName;
@@ -154,11 +158,11 @@ RankInfoPlacementDelete g_rankInfoPlacementDelete = &RankInfo::operator delete;
 #endif
 
 //-----------------------------------------------------------------------------
+// The Zero Hour destructor was the only emitter of ??_GRankInfo (it stamps the vtable); this keeps it emitted.
+// ?forceRankInfoDeletingDestructor@@YAXPAX@Z absent-from-retail
+void forceRankInfoDeletingDestructor(void *memory) { if (memory) memory = new(RankInfo::RankInfo_GLUE_NOT_IMPLEMENTED) RankInfo(RankInfo::FORCE_VTABLE); }
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/System/RankInfoDestructors.cpp
-// ??1RankInfo@@MAE@XZ present-unmatched
-RankInfo::~RankInfo()
-{
-}
+// ??1RankInfo@@MAE@XZ: retail body 0x003A0AE0 lives in game/GameEngine/Source/GameLogic/System/RankInfoDestructors.cpp; the Zero Hour body here was a second strong definition.
 
 
 //-----------------------------------------------------------------------------

@@ -54,10 +54,7 @@
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/W3DTreeDrawModuleDataDestructorThunk.cpp
-// ??1W3DTreeDrawModuleData@@UAE@XZ present-unmatched
-W3DTreeDrawModuleData::~W3DTreeDrawModuleData()
-{
-}
+// ??1W3DTreeDrawModuleData@@UAE@XZ: retail body 0x0077F460 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDrawModuleData.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ?buildFieldParse@W3DTreeDrawModuleData@@ present-unmatched

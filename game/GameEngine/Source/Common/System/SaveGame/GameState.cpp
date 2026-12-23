@@ -193,14 +193,7 @@ UnicodeString getUnicodeTimeBuffer(SYSTEMTIME timeVal);
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/SaveGame/GameState_ctor_Thunk.cpp
-// ??0GameState@@QAE@XZ present-unmatched
-GameState::GameState( void )
-{
-
-	m_availableGames = NULL;
-	m_isInLoadGame = FALSE;
-
-}  // end GameState
+// ??0GameState@@QAE@XZ: retail body 0x001111C0 lives in game/GameEngine/Source/Common/System/SaveGame/GameState_ctor_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

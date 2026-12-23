@@ -841,33 +841,10 @@ void *forceThingTemplateArmorTemplateSetVectorClear() { void (ArmorTemplateSetVe
 void forceThingTemplateArmorTemplateSetCtor(ArmorTemplateSetVector &v) { ArmorTemplateSet s; v.push_back(s); }
 
 //-------------------------------------------------------------------------------------------------
-// ?parseWeaponTemplateSet@ThingTemplate@@KAXPAVINI@@PAX1PBX@Z present-unmatched
-void ThingTemplate::parseWeaponTemplateSet( INI* ini, void *instance, void * /*store*/, const void* /*userData*/ )
-{
-	ThingTemplate* self = (ThingTemplate*)instance;
-	if (self->m_weaponsCopiedFromDefault == TRUE)
-	{
-		self->m_weaponsCopiedFromDefault = FALSE;
-		self->m_weaponTemplateSets.clear();
-	}
-
-	WeaponTemplateSet ws;
-	ws.parseWeaponTemplateSet(ini, self);
-#if defined(_DEBUG) || defined(_INTERNAL)
-	if (ini->getLoadType() != INI_LOAD_CREATE_OVERRIDES)
-	{
-		for (WeaponTemplateSetVector::const_iterator it = self->m_weaponTemplateSets.begin(); it != self->m_weaponTemplateSets.end(); ++it)
-		{
-			if (it->getNthConditionsYes(0) == ws.getNthConditionsYes(0))
-			{
-				DEBUG_CRASH(("dup weaponset condition in %s\n",self->getName().str()));
-			}
-		}
-	}
-#endif
-	self->m_weaponTemplateSets.push_back(ws);
-	self->m_weaponTemplateSetFinder.clear();
-}
+// The removed body was the only emitter of the WeaponTemplateSet vector rows; keep them emitted.
+// ?forceThingTemplateWeaponTemplateSetVector@@YAXAAV?$vector@VWeaponTemplateSet@@V?$allocator@VWeaponTemplateSet@@@_STL@@@_STL@@@Z absent-from-retail
+void forceThingTemplateWeaponTemplateSetVector(WeaponTemplateSetVector &v) { WeaponTemplateSet s; v.clear(); v.push_back(s); }
+// ?parseWeaponTemplateSet@ThingTemplate@@KAXPAVINI@@PAX1PBX@Z: retail body 0x00146130 lives in game/GameEngine/Source/Common/Thing/ThingTemplate_parseWeaponTemplateSet_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // Parse the "maxSimultaneousOfType" keyword
@@ -1228,51 +1205,12 @@ template ProductionPrerequisite &
     _STL::vector<ProductionPrerequisite>::operator[](unsigned int);
 
 //=============================================================================
+// The Zero Hour initForLTA body was the only emitter of the ModuleInfo::Nugget vector erase row; keep it emitted.
+// ?forceThingTemplateModuleInfoClear@@YAXAAVModuleInfo@@@Z absent-from-retail
+void forceThingTemplateModuleInfoClear(ModuleInfo &info) { info.clear(); }
 #ifdef LOAD_TEST_ASSETS
 // byte-exact reconstruction: game/GameEngine/Source/Common/Thing/ThingTemplateInitForLTA.cpp
-// ?initForLTA@ThingTemplate@@QAEXABVAsciiString@@@Z present-unmatched
-void ThingTemplate::initForLTA(const AsciiString& name)
-{
-	m_nameString = name;
-
-	char buffer[1024];
-	strncpy(buffer, name.str(), sizeof(buffer));
-	for (int i=0; buffer[i]; i++) {
-		if (buffer[i] == '/') {
-			i++;
-			break;
-		}
-	}
-	m_LTAName = AsciiString(buffer+i);
-
-	m_behaviorModuleInfo.clear();
-	m_drawModuleInfo.clear();
-	m_clientUpdateModuleInfo.clear();
-
-	AsciiString moduleTag;
-
-	moduleTag.format( "LTA_%sDestroyDie", m_LTAName.str() );
-	m_behaviorModuleInfo.addModuleInfo(this, "DestroyDie", moduleTag, TheModuleFactory->newModuleDataFromINI(NULL, "DestroyDie", MODULETYPE_BEHAVIOR, moduleTag), (MODULEINTERFACE_DIE), false);
-
-	moduleTag.format( "LTA_%sInactiveBody", m_LTAName.str() );
-	m_behaviorModuleInfo.addModuleInfo(this, "InactiveBody", moduleTag, TheModuleFactory->newModuleDataFromINI(NULL, "InactiveBody", MODULETYPE_BEHAVIOR, moduleTag), (MODULEINTERFACE_BODY), false);
-
-	moduleTag.format( "LTA_%sW3DDefaultDraw", m_LTAName.str() );
-	m_drawModuleInfo.addModuleInfo(this, "W3DDefaultDraw", moduleTag, TheModuleFactory->newModuleDataFromINI(NULL, "W3DDefaultDraw", MODULETYPE_DRAW, moduleTag), (MODULEINTERFACE_DRAW), false);
-
-	m_armorCopiedFromDefault = false;
-	m_weaponsCopiedFromDefault = false;
-
-	m_kindof = KINDOFMASK_NONE;
-	m_assetScale = 1.0f;
-	m_instanceScaleFuzziness = 0.0f;	///< tolerance to randomly vary scale per instance
-	m_structureRubbleHeight = 0.0f;		// zero means "use global default"
-	m_displayName.translate( name );
-	m_shadowType = SHADOW_VOLUME;
-
-	m_geometryInfo.set(GEOMETRY_SPHERE, false, 10.0, 10.0, 10.0);
-	
-}
+// ?initForLTA@ThingTemplate@@QAEXABVAsciiString@@@Z: retail body 0x00147F10 lives in game/GameEngine/Source/Common/Thing/ThingTemplateInitForLTA.cpp; the Zero Hour body here was a second strong definition.
 #endif
 
 

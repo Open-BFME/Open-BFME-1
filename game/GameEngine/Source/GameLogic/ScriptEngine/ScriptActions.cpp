@@ -3030,25 +3030,11 @@ void ScriptActions::doTeamIncreasePriority(const AsciiString& teamName)
 /** doTeamDecreasePriority */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/ScriptActions_doTeamDecreasePriorityThunk.cpp
-// ?doTeamDecreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z present-unmatched
-void ScriptActions::doTeamDecreasePriority(const AsciiString& teamName)
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
+// The removed body was the only emitter of the inline row forced here; keep it emitted.
+// ?forceScriptActionsTeamGetPrototype@@YAPAXXZ absent-from-retail
+void *forceScriptActionsTeamGetPrototype() { const TeamPrototype *(Team::*f)(void) = &Team::getPrototype; return *(void **)&f; }
 
-	if (!team) {
-		return;
-	}
-	const TeamPrototype *theTeamProto = team->getPrototype();
-
-	if (!theTeamProto) {
-		return;
-	}
-	theTeamProto->decreaseAIPriorityForFailure();
-	AsciiString msg;
-	msg.format("Team '%s' priority decreased to %d for failure.", teamName.str(), theTeamProto->getTemplateInfo()->m_productionPriority);
-	TheScriptEngine->AppendDebugMessage(msg, false);
-
-}
+// ?doTeamDecreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z: retail body 0x002F3A60 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doTeamDecreasePriorityThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** doTeamWanderInPlace */

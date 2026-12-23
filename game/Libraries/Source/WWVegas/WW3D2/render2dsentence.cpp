@@ -106,31 +106,20 @@ FontCharsClassGdiState::FontCharsClassGdiState() :
 //	Render2DSentenceClass
 //
 ////////////////////////////////////////////////////////////////////////////////////
-// ??0Render2DSentenceClass@@QAE@XZ present-unmatched
-Render2DSentenceClass::Render2DSentenceClass (void) :
-	Font (NULL),
-	Location (0.0F,0.0F),
-	Cursor (0.0F,0.0F),
-	TextureOffset (0, 0),
-	TextureStartX (0),
-	CurSurface (NULL),
-	CurrTextureSize (0),
-	MonoSpaced (false),
-	IsClippedEnabled (false),
-	ClipRect (0, 0, 0, 0),
-	BaseLocation (0, 0),
-	LockedPtr (NULL),
-	LockedStride (0),
-	TextureSizeHint (0),
-	WrapWidth (0),
-	Centered (false),
-	DrawExtents (0, 0, 0, 0),
-	ParseHotKey( false ),
-	useHardWordWrap( false)
-{
-	Shader = Render2DClass::Get_Default_Shader ();
-	return ;
-}
+// The removed body was the only emitter of the vector constructors (and, through
+// their vtables, the virtual members) and of Vector2i(int, int); keep them emitted.
+// The element structs are private: only an explicit instantiation may name them.
+template DynamicVectorClass<Render2DClass *>::DynamicVectorClass(unsigned, Render2DClass *const *);
+// ??$forceRender2DSentenceVector@V?$DynamicVectorClass@USentenceDataStruct@Render2DSentenceClass@@@@@@YAPAXXZ absent-from-retail
+// ??$forceRender2DSentenceVector@V?$DynamicVectorClass@UPendingSurfaceStruct@Render2DSentenceClass@@@@@@YAPAXXZ absent-from-retail
+// ??$forceRender2DSentenceVector@V?$DynamicVectorClass@URendererDataStruct@Render2DSentenceClass@@@@@@YAPAXXZ absent-from-retail
+template <class V> void *forceRender2DSentenceVector() { return new V; }
+template void *forceRender2DSentenceVector<DynamicVectorClass<Render2DSentenceClass::SentenceDataStruct> >();
+template void *forceRender2DSentenceVector<DynamicVectorClass<Render2DSentenceClass::PendingSurfaceStruct> >();
+template void *forceRender2DSentenceVector<DynamicVectorClass<Render2DSentenceClass::RendererDataStruct> >();
+// ?forceRender2DSentenceVector2iCtor@@YA?AVVector2i@@HH@Z absent-from-retail
+Vector2i forceRender2DSentenceVector2iCtor(int x, int y) { return Vector2i(x, y); }
+// ??0Render2DSentenceClass@@QAE@XZ: retail body 0x00940BF0 lives in game/Libraries/Source/WWVegas/WW3D2/Render2DSentenceClass_ctor.cpp; the Zero Hour body here was a second strong definition.
 
 
 ////////////////////////////////////////////////////////////////////////////////////

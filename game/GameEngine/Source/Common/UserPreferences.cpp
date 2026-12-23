@@ -204,11 +204,7 @@ static AsciiString realAsStr(Real val)
 // UserPreferences Class 
 //-----------------------------------------------------------------------------
 
-// byte-exact reconstruction: game/GameEngine/Source/Common/UserPreferencesDestructorThunk.cpp
-// ??1UserPreferences@@UAE@XZ present-unmatched
-UserPreferences::~UserPreferences( void )
-{
-}
+// ??1UserPreferences@@UAE@XZ: retail body 0x0003F25B lives in game/GameEngine/Source/Common/UserPreferencesDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 Bool UserPreferences::load(AsciiString fname)
 {

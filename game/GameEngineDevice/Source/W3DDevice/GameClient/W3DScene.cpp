@@ -1220,13 +1220,7 @@ void RTS3DScene::draw( )
 /** */
 //=============================================================================
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/RTS2DScene_Ctor_Thunk.cpp
-// ??0RTS2DScene@@QAE@XZ present-unmatched
-RTS2DScene::RTS2DScene()
-{
-	setName("RTS2DScene");
-	m_status = NEW_REF( W3DStatusCircle, () );
-	Add_Render_Object( m_status );
-}  // end RTS2DScene
+// ??0RTS2DScene@@QAE@XZ: retail body 0x00712590 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/RTS2DScene_Ctor_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 //=============================================================================
 // RTS2DScene::~RTS2DScene

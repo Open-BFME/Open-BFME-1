@@ -431,148 +431,16 @@ template MapCacheSeenTree::iterator MapCacheSeenTree::insert_unique(
 
 //Bool MapCache::addMap( AsciiString dirName, AsciiString fname, WinTimeStamp timestamp, UnsignedInt filesize, Bool isOfficial )
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/MapCacheAddMapThunk.cpp
-// ?addMap@MapCache@@AAE_NVAsciiString@@0PAUFileInfo@@_N@Z present-unmatched
-Bool MapCache::addMap( AsciiString dirName, AsciiString fname, FileInfo *fileInfo, Bool isOfficial)
+// ?addMap@MapCache@@AAE_NVAsciiString@@0PAUFileInfo@@_N@Z: retail body 0x004570F0 lives in game/GameEngine/Source/GameClient/MapCacheAddMap.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only caller of this unit's static map-loading helpers and
+// their container instantiations; keep those rows emitted.
+// ?forceMapUtilLoadMapHelpers@@YAXVAsciiString@@AAVMapMetaData@@ABV2@@Z absent-from-retail
+void forceMapUtilLoadMapHelpers( AsciiString filename, MapMetaData &md, const MapMetaData &source )
 {
-	if (fileInfo == NULL) {
-		return FALSE;
-	}
-
-	AsciiString lowerFname;
-	lowerFname = fname;
-	lowerFname.toLower();
-	MapCache::iterator it = find(lowerFname);
-
-	MapMetaData md;
-	UnsignedInt filesize = fileInfo->sizeLow;
-
-	if (it != end())
-	{
-		// Found the map in our cache.  Check to see if it has changed.
-		assignMapMetaData(md, it->second);
-
-		if ((md.m_filesize == filesize) &&
-				(md.m_CRC != 0))
-		{
-			// Force a lookup so that we don't display the English localization in all builds.
-			if (((md.m_nameLookupTag).str()[0] == 0))
-			{
-				// unofficial maps or maps without names
-				AsciiString tempdisplayname;
-				tempdisplayname.set(fname.reverseFind('\\') + 1);
-				(*this)[lowerFname].m_displayName.translate(tempdisplayname);
-				if (md.m_numPlayers >= 2)
-				{
-					UnicodeString extension;
-					extension.format(L" (%d)", md.m_numPlayers);
-					(*this)[lowerFname].m_displayName.concat(extension);
-				}
-			}
-			else
-			{
-				// official maps with name tags
-				(*this)[lowerFname].m_displayName = TheGameText->fetch(md.m_nameLookupTag);
-				if (md.m_numPlayers >= 2)
-				{
-					UnicodeString extension;
-					extension.format(L" (%d)", md.m_numPlayers);
-					(*this)[lowerFname].m_displayName.concat(extension);
-				}
-			}
-//			DEBUG_LOG(("MapCache::addMap - found match for map %s\n", lowerFname.str()));
-			return FALSE;	// OK, it checks out.
-		}
-		DEBUG_LOG(("%s didn't match file in MapCache\n", fname.str()));
-		DEBUG_LOG(("size: %d / %d\n", filesize, md.m_filesize));
-		DEBUG_LOG(("time1: %d / %d\n", fileInfo->timestampHigh, md.m_timestamp.m_highTimeStamp));
-		DEBUG_LOG(("time2: %d / %d\n", fileInfo->timestampLow, md.m_timestamp.m_lowTimeStamp));
-//		DEBUG_LOG(("size: %d / %d\n", filesize, md.m_filesize));
-//		DEBUG_LOG(("time1: %d / %d\n", timestamp.m_highTimeStamp, md.m_timestamp.m_highTimeStamp));
-//		DEBUG_LOG(("time2: %d / %d\n", timestamp.m_lowTimeStamp, md.m_timestamp.m_lowTimeStamp));
-	}
-
-	DEBUG_LOG(("MapCache::addMap(): caching '%s' because '%s' was not found\n", fname.str(), lowerFname.str()));
-
-	loadMap(fname); // Just load for querying the data, since we aren't playing this map.
-
-	// The map is now loaded.  Pick out what we need.
-	md.m_fileName = lowerFname;
-	md.m_filesize = filesize;
-	md.m_isOfficial = isOfficial;
-	md.m_waypoints.update();
-	md.m_numPlayers = md.m_waypoints.m_numStartSpots;
-	md.m_isMultiplayer = (md.m_numPlayers >= 2);
-	md.m_timestamp.m_highTimeStamp = fileInfo->timestampHigh;
-	md.m_timestamp.m_lowTimeStamp = fileInfo->timestampLow;
-	md.m_supplyPositions = m_supplyPositions;
-	md.m_techPositions = m_techPositions;
-	md.m_CRC = calcCRC(dirName, fname);
-
-	Bool exists = false;
-	AsciiString munkee = worldDict.getAsciiString(TheKey_mapName, &exists);
-	md.m_nameLookupTag = munkee;
-	if (!exists || ((munkee).str()[0] == 0))
-	{
-		DEBUG_LOG(("Missing TheKey_mapName!\n"));
-		AsciiString tempdisplayname;
-		tempdisplayname.set(fname.reverseFind('\\') + 1);
-		md.m_displayName.translate(tempdisplayname);
-		if (md.m_numPlayers >= 2)
-		{
-			UnicodeString extension;
-			extension.format(L" (%d)", md.m_numPlayers);
-			md.m_displayName.concat(extension);
-		}
-		TheGameText->reset();
-	}
-	else
-	{
-		AsciiString stringFileName;
-		stringFileName.format("%s\\%s", dirName.str(), fname.str());
-		for (Int i=0; i<4; ++i)
-			stringFileName.removeLastChar();
-		stringFileName.concat("\\map.str");
-		TheGameText->initMapStringFile(stringFileName);
-		md.m_displayName = TheGameText->fetch(munkee);
-		if (md.m_numPlayers >= 2)
-		{
-			UnicodeString extension;
-			extension.format(L" (%d)", md.m_numPlayers);
-			md.m_displayName.concat(extension);
-		}
-		DEBUG_LOG(("Map name is now '%ls'\n", md.m_displayName.str()));
-		TheGameText->reset();
-	}
-
+	loadMap(filename);
 	getExtent(&(md.m_extent));
-
-	assignMapMetaData((*this)[lowerFname], md);
-
-	DEBUG_LOG(("  filesize = %d bytes\n", md.m_filesize));
-	DEBUG_LOG(("  displayName = %ls\n", md.m_displayName.str()));
-	DEBUG_LOG(("  CRC = %X\n", md.m_CRC));
-	DEBUG_LOG(("  timestamp = %d\n", md.m_timestamp));
-	DEBUG_LOG(("  isOfficial = %s\n", (md.m_isOfficial)?"yes":"no"));
-
-	DEBUG_LOG(("  isMultiplayer = %s\n", (md.m_isMultiplayer)?"yes":"no"));
-	DEBUG_LOG(("  numPlayers = %d\n", md.m_numPlayers));
-
-	DEBUG_LOG(("  extent = (%2.2f,%2.2f) -> (%2.2f,%2.2f)\n",
-		md.m_extent.lo.x, md.m_extent.lo.y,
-		md.m_extent.hi.x, md.m_extent.hi.y));
-
-	Coord3D pos;
-	WaypointMap::iterator itw = md.m_waypoints.begin();
-	while (itw != md.m_waypoints.end())
-	{
-		pos = itw->second;
-		DEBUG_LOG(("    waypoint %s: (%2.2f,%2.2f)\n", itw->first.str(), pos.x, pos.y));
-		++itw;
-	}
-
+	assignMapMetaData(md, source);
 	resetMap();
-
-	return TRUE;
 }
 
 MapCache *TheMapCache = NULL;

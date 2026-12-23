@@ -198,73 +198,7 @@ BuddyInfoMap::iterator PeerDefs_force_BuddyInfoMapFind(BuddyInfoMap *map, Int id
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GameSpyInfoAddGroupRoomThunk.cpp
-// ?addGroupRoom@GameSpyInfo@@UAEXVGameSpyGroupRoom@@@Z present-unmatched
-void GameSpyInfo::addGroupRoom( GameSpyGroupRoom room )
-{
-	if (room.m_groupID == 0)
-	{
-		m_gotGroupRoomList = TRUE;
-
-		GroupRoomMap::iterator iter;
-
-		// figure out how many good strings we've got
-		std::vector<UnicodeString> names;
-		Int numRooms = 0;
-		for (iter = getGroupRoomList()->begin(); iter != getGroupRoomList()->end(); ++iter)
-		{
-			GameSpyGroupRoom room = iter->second;
-			if (room.m_groupID != TheGameSpyConfig->getQMChannel())
-			{
-				++numRooms;
-
-				AsciiString groupLabel;
-				groupLabel.format("GUI:%s", room.m_name.str());
-
-				Bool exists = FALSE;
-				UnicodeString groupName = TheGameText->fetch(groupLabel, &exists);
-				if (exists)
-				{
-					names.push_back(groupName);
-				}
-			}
-		}
-
-		if (!names.empty() && names.size() != numRooms)
-		{
-			// didn't get all names.  fix up
-			Int nameIndex = 0;
-			Int timesThrough = 1; // start with USA Lobby 1
-			for (iter = TheGameSpyInfo->getGroupRoomList()->begin(); iter != TheGameSpyInfo->getGroupRoomList()->end(); ++iter)
-			{
-				GameSpyGroupRoom room = iter->second;
-				if (room.m_groupID != TheGameSpyConfig->getQMChannel())
-				{
-					room.m_translatedName.format(L"%ls %d", names[nameIndex].str(), timesThrough);
-					nameIndex = (nameIndex+1)%names.size();
-					m_groupRooms[room.m_groupID] = room;
-					if (!nameIndex)
-					{
-						// we've looped through the name list already.  increment the timesThrough counter
-						++timesThrough;
-					}
-				}
-			}
-		}
-	}
-	else
-	{
-		DEBUG_LOG(("Adding group room %d (%s)\n", room.m_groupID, room.m_name.str()));
-		AsciiString groupLabel;
-		groupLabel.format("GUI:%s", room.m_name.str());
-		room.m_translatedName = TheGameText->fetch(groupLabel);
-		m_groupRooms[room.m_groupID] = room;
-		if ( !_strcmpi("quickmatch", room.m_name.str()) )
-		{
-			DEBUG_LOG(("Group room %d (%s) is the QuickMatch room\n", room.m_groupID, room.m_name.str()));
-			TheGameSpyConfig->setQMChannel(room.m_groupID);
-		}
-	}
-}
+// ?addGroupRoom@GameSpyInfo@@UAEXVGameSpyGroupRoom@@@Z: retail body 0x00636650 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyInfoAddGroupRoomThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ?joinGroupRoom@GameSpyInfo@@UAEXH@Z: retail body 0x00634BF0 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyInfo_joinGroupRoom.cpp; the Zero Hour body here was a second strong definition.
 
@@ -517,35 +451,12 @@ void GameSpyInfo::addToSavedIgnoreList( Int profileID, AsciiString nick)
 	pref.write();
 }
 
-// ?removeFromSavedIgnoreList@GameSpyInfo@@UAEXH@Z
-// Retail body is claimed from PeerDefs_removeFromSavedIgnoreList.asm; retain this
-// definition so this translation unit emits its matched map template helpers.
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GameSpyInfoRemoveFromSavedIgnoreListThunk.cpp
-// ?removeFromSavedIgnoreList@GameSpyInfo@@UAEXH@Z present-unmatched
-// This one is NOT unblocked by the re-anchoring above, and the reason is worth
-// separating from it. The layout half is settled: retail's m_savedIgnoreMap has a
-// TWELVE-byte value type where the vendored header says AsciiString, so this
-// erase resolves to the generic 12-byte _Rb_tree instantiation at 0x006342A0
-// that game/gen_small/tgrid_119.cpp already owns rather than the AsciiString one
-// at 0x00224870 -- the same 91-byte body under a different template. A local
-// map<Int, 12-byte> view reaches it and the call site then compiles correctly.
-//
-// What stops it is that this erase is the ONLY expression in this TU that
-// instantiates the AsciiString-valued tree's _M_upper_bound, and that COMDAT is
-// a matched 38-byte row claimed from this file at 0x00222150. Switching the call
-// to the 12-byte instantiation stops it being emitted and the row dies with
-// "symbol not found in object". operator[] at addToSavedIgnoreList and find() at
-// isSavedIgnored do not instantiate it; only erase does.
-//
-// So landing this body trades one matched row for another and needs the 38-byte
-// row retired or rehomed first. That is a ledger decision, not a Tier 1 one.
-void GameSpyInfo::removeFromSavedIgnoreList( Int profileID )
-{
-	m_savedIgnoreMap.erase(profileID);
-	IgnorePreferences pref;
-	pref.setIgnore(AsciiString::TheEmptyString, profileID, false);
-	pref.write();
-}
+// The removed body was the only emitter of the inline rows forced here.
+// ?PeerDefs_force_SavedIgnoreMapErase@@YAIPAV?$map@HVAsciiString@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVAsciiString@@@_STL@@@3@@_STL@@ABH@Z absent-from-retail
+UnsignedInt PeerDefs_force_SavedIgnoreMapErase( SavedIgnoreMap *map, const Int &id ) { return map->erase( id ); }
+
+// ?removeFromSavedIgnoreList@GameSpyInfo@@UAEXH@Z: retail body 0x00635730 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyInfoRemoveFromSavedIgnoreListThunk.cpp; the Zero Hour body here was a second strong definition.
 
 Bool GameSpyInfo::isSavedIgnored( Int profileID )
 {

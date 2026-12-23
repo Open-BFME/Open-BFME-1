@@ -2299,47 +2299,16 @@ void ScriptAction::WriteActionDataChunk(DataChunkOutput &chunkWriter, ScriptActi
 *	Input: DataChunkInput 
 *		
 */
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptsParseActionDataChunkThunk.cpp
-// ?ParseActionDataChunk@ScriptAction@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z present-unmatched
-//
-// Blocked by row dependency, and doubly: this body is the ONLY caller of both
-// Script::getAction and Script::setAction in this TU, and the COMDAT copies MSVC
-// emits for those two inlines are themselves matched rows -- 0x00112980 (4
-// bytes) and 0x00112970 (10 bytes), both claimed from this file. The merged form
-// cannot keep the calls, because they read a DIFFERENT field: the reference
-// inlines read m_action at +0x28 and byte-match retail's standalone bodies
-// there, while retail inlines a read of +0x20 here. Same shape as
-// Object::areModulesReady in Player.cpp -- both offsets are right, they are just
-// not the same member.
-//
-// Only the difference between m_action and its m_actionFalse twin is proven
-// anyway (0x00358fe0 reads this+0x20, the twin at 0x00359030 reads this+0x24,
-// and the reference declares m_action first), so where BFME's Script loses the
-// eight bytes ahead of them is not established. The action's own link is at
-// ScriptAction+0x3c.
-Bool ScriptAction::ParseActionDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData)
+// ?forceScriptsScriptActionAccessors@@YAPAXH@Z absent-from-retail
+void *forceScriptsScriptActionAccessors(Int which)
 {
-	Script *pScript = (Script *)userData;
-
-	ScriptAction	*pScriptAction = ParseAction(file, info, userData);
-
-	ScriptAction *pLast = pScript->getAction();
-	while (pLast && pLast->getNext()) 
-	{
-		pLast = pLast->getNext();
-	}
-
-	if (pLast) 
-	{
-		pLast->setNextAction(pScriptAction);
-	} 
-	else 
-	{
-		pScript->setAction(pScriptAction);
-	}
-	DEBUG_ASSERTCRASH(file.atEndOfChunk(), ("Unexpected data left over."));	
-	return true;
+	ScriptAction *(Script::*get)(void) const = &Script::getAction;
+	void (Script::*set)(ScriptAction *) = &Script::setAction;
+	return which ? *(void **)&get : *(void **)&set;
 }
+
+// byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptsParseActionDataChunkThunk.cpp
+// ?ParseActionDataChunk@ScriptAction@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z: retail body 0x00358FE0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptsParseActionDataChunkThunk.cpp; the Zero Hour body here was a second strong definition.
 
 
 /**

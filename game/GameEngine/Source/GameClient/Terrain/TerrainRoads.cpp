@@ -248,11 +248,7 @@ const FieldParse TerrainRoadType::m_terrainBridgeFieldParseTable[] =
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/TerrainRoadTypeDestructorThunk.cpp
-// ??1TerrainRoadType@@MAE@XZ present-unmatched
-TerrainRoadType::~TerrainRoadType( void )
-{
-
-}  // end ~TerrainRoadType
+// ??1TerrainRoadType@@MAE@XZ: retail body 0x00602190 lives in game/GameEngine/Source/GameClient/Terrain/TerrainRoadTypeDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////

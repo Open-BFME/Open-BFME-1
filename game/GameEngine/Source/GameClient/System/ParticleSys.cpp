@@ -2254,32 +2254,10 @@ ParticleSystem *ParticleSystemTemplate::createSlaveSystem( Bool createSlaves ) c
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// ??0ParticleSystemManager@@QAE@XZ present-unmatched
-ParticleSystemManager::ParticleSystemManager( void )
-{
-
-	m_uniqueSystemID = INVALID_PARTICLE_SYSTEM_ID;
-
-	m_onScreenParticleCount = 0;
-	m_localPlayerIndex = 0;
-	
-	//Added By Sadullah Nader
-	//Initializations inserted
-	m_lastLogicFrameUpdate = 0;
-	m_particleCount = 0;
-	m_fieldParticleCount = 0;
-	m_particleSystemCount = 0;
-	//
-
-	for( Int i = 0; i < NUM_PARTICLE_PRIORITIES; ++i )
-	{
-		
-		m_allParticlesHead[ i ] = NULL;
-		m_allParticlesTail[ i ] = NULL;
-
-	}  // end for, i
-
-}
+// The Zero Hour body removed below was the only emitter of these inline rows; keep them emitted.
+// ?forceParticleSystemListCtor@@YAXXZ absent-from-retail
+void forceParticleSystemListCtor() { ParticleSystemManager::ParticleSystemList list; }
+// ??0ParticleSystemManager@@QAE@XZ: retail body 0x005CBF60 lives in game/GameEngine/Source/GameClient/System/ParticleSystemManagerCtor.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
@@ -2427,21 +2405,12 @@ ParticleSystemTemplate *ParticleSystemManager::findTemplate( const AsciiString &
 // ------------------------------------------------------------------------------------------------
 /** Create a new ParticleSystemTemplate */
 // ------------------------------------------------------------------------------------------------
-// ?newTemplate@ParticleSystemManager@@QAEPAVParticleSystemTemplate@@ABVAsciiString@@@Z present-unmatched
-ParticleSystemTemplate *ParticleSystemManager::newTemplate( const AsciiString &name )
-{
-	ParticleSystemTemplate *sysTemplate = findTemplate(name);
-	if (sysTemplate == NULL) {
-		sysTemplate = newInstance(ParticleSystemTemplate)( name );
-
-		if (! m_templateMap.insert(std::make_pair(name, sysTemplate)).second) {
-			sysTemplate->deleteInstance();
-			sysTemplate = NULL;
-		}
-	}
-
-	return sysTemplate;
-}
+// The Zero Hour body removed below was the only emitter of these inline rows; keep them emitted.
+// ?forceParticleSystemTemplateMapInsert@@YAXPAXPBX@Z absent-from-retail
+void forceParticleSystemTemplateMapInsert(void *map, const void *value) { ((ParticleSystemManager::TemplateMap *)map)->insert(*(const ParticleSystemManager::TemplateMap::value_type *)value); }
+// ?forceParticleSystemTemplatePoolDelete@@YAPAXXZ absent-from-retail
+void *forceParticleSystemTemplatePoolDelete() { void (*f)(void *, ParticleSystemTemplate::ParticleSystemTemplateMagicEnum) = &ParticleSystemTemplate::operator delete; return *(void **)&f; }
+// ?newTemplate@ParticleSystemManager@@QAEPAVParticleSystemTemplate@@ABVAsciiString@@@Z: retail body 0x005CECB0 lives in game/GameEngine/Source/GameClient/System/ParticleSystemManager_newTemplate.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Find a particle system's parent. Should really only be called by TheScriptEngine */

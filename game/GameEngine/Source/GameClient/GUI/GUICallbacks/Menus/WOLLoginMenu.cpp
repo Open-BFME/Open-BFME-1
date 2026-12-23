@@ -173,53 +173,23 @@ static AsciiString obfuscate( AsciiString in )
 	return out;
 }
 
-// byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferencesLoadThunk.cpp
-// ?load@GameSpyLoginPreferences@@UAE_NVAsciiString@@@Z present-unmatched
-Bool GameSpyLoginPreferences::load( AsciiString fname )
+// load's Zero Hour body was the only emitter of the matched NickMap hinted
+// insert and its insert_unique; keep them emitted.
+// ?forceWOLLoginMenuNickMapInsert@@YAPAXXZ absent-from-retail
+void *forceWOLLoginMenuNickMapInsert(void)
 {
-	if (!UserPreferences::load(fname))
-		return false;
-
-	UserPreferences::iterator upIt = begin();
-	while (upIt != end())
-	{
-		AsciiString key = upIt->first;
-		if (key.startsWith("pass_"))
-		{
-			AsciiString email, pass;
-			email = key.str() + 5;
-			pass = upIt->second;
-
-			AsciiString quoPass = QuotedPrintableToAsciiString(pass);
-			pass = obfuscate(quoPass);
-
-			m_emailPasswordMap[email] = pass;
-		}
-		if (key.startsWith("date_"))
-		{
-			AsciiString email, date;
-			email = key.str() + 5;
-			date = upIt->second;
-
-			date = QuotedPrintableToAsciiString(date);
-
-			m_emailDateMap[email] = date;
-		}
-		else if (key.startsWith("nick_"))
-		{
-			AsciiString email, nick, nicks;
-			email = key.str() + 5;
-			nicks = upIt->second;
-			while (nicks.nextToken(&nick, ","))
-			{
-				m_emailNickMap[email].push_back(nick);
-			}
-		}
-		++upIt;
-	}
-
-	return true;
+	typedef std::map<AsciiString, AsciiStringList> NickMap;
+	NickMap::iterator (NickMap::*f)(NickMap::iterator, const NickMap::value_type &) = &NickMap::insert;
+	return *(void **)&f;
 }
+
+// load was also the last caller of the file-static obfuscate, whose cleanup
+// funclet uw_00bf4630 is a matched row of this TU; keep it emitted.
+// ?forceWOLLoginMenuObfuscate@@YAPAXXZ absent-from-retail
+void *forceWOLLoginMenuObfuscate(void) { AsciiString (*f)(AsciiString) = &obfuscate; return *(void **)&f; }
+
+// byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferencesLoadThunk.cpp
+// ?load@GameSpyLoginPreferences@@UAE_NVAsciiString@@@Z: retail body 0x00082190 lives in game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferencesLoadThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferencesWriteThunk.cpp
 // ?write@GameSpyLoginPreferences@@UAE_NXZ present-unmatched

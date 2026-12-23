@@ -146,13 +146,12 @@ VertexMaterialClass * MaterialRemapperClass::Remap_Vertex_Material(VertexMateria
 void *forceMatinfoPeekSingleMaterial() { VertexMaterialClass *(MeshMatDescClass::*f)(int) const = &MeshMatDescClass::Peek_Single_Material; return *(void **)&f; }
 
 // byte-exact reconstruction: game/Libraries/Source/WWVegas/WW3D2/MaterialCollectorClass_ctor_Thunk.cpp
-// ??0MaterialCollectorClass@@QAE@XZ present-unmatched
-MaterialCollectorClass::MaterialCollectorClass(void)
-{
-	LastShader = ShaderClass(0xFFFFFFFF);
-	LastMaterial = NULL;
-	LastTexture = NULL;
-}
+// The removed body was the only emitter of these vector constructors and, through
+// their vtables, of the virtual members; keep them emitted.
+template DynamicVectorClass<ShaderClass>::DynamicVectorClass(unsigned, ShaderClass const *);
+template DynamicVectorClass<VertexMaterialClass *>::DynamicVectorClass(unsigned, VertexMaterialClass *const *);
+template DynamicVectorClass<TextureClass *>::DynamicVectorClass(unsigned, TextureClass *const *);
+// ??0MaterialCollectorClass@@QAE@XZ: retail body 0x00931070 lives in game/Libraries/Source/WWVegas/WW3D2/MaterialCollectorClass_ctor_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 
 // BFME collector: owning texture handles. Layout witnesses and exact probe:
