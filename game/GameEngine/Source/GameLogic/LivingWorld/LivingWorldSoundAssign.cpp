@@ -48,16 +48,18 @@ struct Region2DBase
 	float yMax;
 };
 
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-	virtual ~Snapshot() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 	virtual void LoadPostProcess() = 0;
 	virtual const char *GetSnapshotName() = 0;
 	virtual void DoXfer( Xfer &xfer ) = 0;
 };
 
-class LivingWorldSound : public Snapshot
+class LivingWorldSound : public SnapshotView
 {
 public:
 	LivingWorldSound &operator=( const LivingWorldSound &that );

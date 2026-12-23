@@ -52,18 +52,20 @@ typedef void (*INIFieldParseProc)( INI *ini, void *instance, void *store, const 
 
 #include "../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
 
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
-class Snapshot
+class __declspec(novtable) SnapshotView
 {
 public:
-	Snapshot() {}
-	virtual ~Snapshot() {}
+	SnapshotView() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 	virtual void LoadPostProcess() = 0;
 	virtual const char *GetSnapshotName() = 0;
 	virtual void DoXfer( Xfer &xfer ) = 0;
 };
 
-class LivingWorldAnimObject : public Snapshot
+class LivingWorldAnimObject : public SnapshotView
 {
 public:
 	LivingWorldAnimObject( const AsciiString &name );

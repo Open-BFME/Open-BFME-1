@@ -15,10 +15,12 @@ private:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;
 
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-	virtual ~Snapshot() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 	virtual void crc(Xfer *) = 0;
 	virtual void xfer(Xfer *) = 0;
 	virtual void loadPostProcess() = 0;
@@ -40,7 +42,7 @@ class GameClient;
 extern GameClient *TheGameClient;
 static inline BuffManagerRegistry *theGameClientView() { return (BuffManagerRegistry *)TheGameClient; }
 
-class BuffManager : public Snapshot
+class BuffManager : public SnapshotView
 {
 public:
 	BuffManager(int mode);

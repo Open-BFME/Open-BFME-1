@@ -39,18 +39,20 @@ struct LivingWorldSoundEvent
 	int value;
 };
 
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
-class Snapshot
+class __declspec(novtable) SnapshotView
 {
 public:
-	Snapshot() {}
-	virtual ~Snapshot() {}
+	SnapshotView() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 	virtual void LoadPostProcess() = 0;
 	virtual const char *GetSnapshotName() = 0;
 	virtual void DoXfer( Xfer &xfer ) = 0;
 };
 
-class LivingWorldSound : public Snapshot
+class LivingWorldSound : public SnapshotView
 {
 public:
 	LivingWorldSound( const AsciiString &name );
