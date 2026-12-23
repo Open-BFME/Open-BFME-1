@@ -34,11 +34,20 @@ public:
 	virtual void behaviorModuleInterfaceAnchor() = 0;
 };
 
+extern "C" const void *__identifier("??_7BehaviorModule@@6BObjectModule@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+extern "C" const void *__identifier("??_7Rva002D44E0DeepDtorL1@@6BRva002D44E0DeepDtorL1M0@@@")[];
+extern "C" const void *__identifier("??_7Rva002D44E0DeepDtorL1@@6BRva002D44E0DeepDtorL1M1@@@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
-class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
+class __declspec(novtable) BehaviorModuleView : public ObjectModule, public BehaviorModuleInterface
 {
 public:
-	virtual ~BehaviorModule() {}
+	virtual ~BehaviorModuleView()
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BObjectModule@@@");
+		*(const void ***)((unsigned char *)this + sizeof(ObjectModule)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
 };
 
 // UpgradeModule and its two non-primary bases (upstream UpgradeModule.h; BFME
@@ -60,13 +69,17 @@ public:
 	virtual void moduleInterfaceAnchor() = 0;
 };
 
-class Rva002D44E0DeepDtorL1 : public BehaviorModule, public Rva002D44E0DeepDtorL1M0, public Rva002D44E0DeepDtorL1M1
+class __declspec(novtable) Rva002D44E0DeepDtorL1View : public BehaviorModuleView, public Rva002D44E0DeepDtorL1M0, public Rva002D44E0DeepDtorL1M1
 {
 public:
-	virtual ~Rva002D44E0DeepDtorL1() {}
+	virtual ~Rva002D44E0DeepDtorL1View()
+	{
+		*(const void ***)((unsigned char *)this + sizeof(BehaviorModuleView)) = __identifier("??_7Rva002D44E0DeepDtorL1@@6BRva002D44E0DeepDtorL1M0@@@");
+		*(const void ***)((unsigned char *)this + sizeof(BehaviorModuleView) + sizeof(Rva002D44E0DeepDtorL1M0)) = __identifier("??_7Rva002D44E0DeepDtorL1@@6BRva002D44E0DeepDtorL1M1@@@");
+	}
 };
 
-class __declspec(novtable) StatusBitsUpgrade : public Rva002D44E0DeepDtorL1
+class __declspec(novtable) StatusBitsUpgrade : public Rva002D44E0DeepDtorL1View
 {
 protected:
 	virtual ~StatusBitsUpgrade();
