@@ -1,19 +1,19 @@
 // ?d_00198f00@@YAXXZ
-// partial score=0.5796545105566219 date=2026-09-28
-// Conditional temporary restores retail slot EH form; key 012A7770 is teamLibraryMapName.
-// Relink after reloading nodes across bfmePrepareRelease.
+// partial score=0.9921 date=2026-12-23
 // ?removeOwnedTeams@SideTeams00198F00@@QAEXH@Z
-// partial score=0.21 date=2026-09-17
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-
-#include <string.h>
-
-#pragma intrinsic(memcmp)
+// 4 bytes left at +0x135: retail has mov eax,edx / test eax,eax after the length
+// subtraction, this keeps the difference in the stack home of the other length.
+// What fixed the rest: AsciiString::compare split into two nested inline helpers
+// (string form calls pointer-and-length form) with "if (n >= l) n = l".
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// stlport
 
 typedef int Int;
 typedef bool Bool;
 
 #include "ascii_string.h"
+#include <vector>
+
 enum NameKeyType { NAMEKEY_INVALID = 0 };
 class StaticNameKey { public: NameKeyType key() const; };
 class Dict {
@@ -53,10 +53,23 @@ class BfmeIndexedNodesFM
 {
 public:
 	void bfmePrepareRelease(int index);
+	// Retail keeps an out-of-line copy at 0x001977F0 and inlines it here.
+	void bfmeRelease(int index)
+	{
+		bfmePrepareRelease(index);
+		BfmeTeamInfoSlot *nodes = m_nodes.begin();
+		nodes[index].m_dict.clear();
+		m_nodes[nodes[index].m_next].m_previous = nodes[index].m_previous;
+		m_nodes[nodes[index].m_previous].m_next = nodes[index].m_next;
+		short oldFreeHead = m_freeHead;
+		--m_count;
+		nodes[index].m_next = oldFreeHead;
+		m_freeHead = static_cast<short>(index);
+	}
 
 	char m_tree[0x0c];
-	BfmeTeamInfoSlot *m_nodes;
-	char m_gap[8];
+	// Vector of 16-byte records, as in Rva0019B850TeamRecUpdate.cpp.
+	_STL::vector<BfmeTeamInfoSlot> m_nodes;
 	short m_count;
 	short m_freeHead;
 };
@@ -79,6 +92,12 @@ class SideTeams00198F00
 {
 public:
 	void removeOwnedTeams(int index);
+	BfmeSidesInfo *getSideInfo(int side)
+	{
+		if (side >= 0 && side < m_numSides)
+			return &m_sides[side];
+		return 0;
+	}
 
 private:
 	char m_prefix[0x28];
@@ -90,47 +109,37 @@ private:
 };
 
 extern StaticNameKey TheKey_teamLibraryMapName;
-class GenKey { public: NameKeyType fetch(); };
+class GenKey { public: int fetch(); };
 extern GenKey GenKey0012A7918;
 extern StaticNameKey TheKey_teamOwner;
 
 // ?removeOwnedTeams@SideTeams00198F00@@QAEXH@Z
+
+inline const int&mn(const int&a,const int&b){return a<b?a:b;}
+struct SD { short a,b; unsigned short length; char pad[2]; char data[1]; };
+#define MD(x) (*(const SD*const*)&(x))
+__forceinline int len(const AsciiString &s){ return MD(s) ? MD(s)->length : 0; }
+__forceinline const char *dat(const AsciiString &s){ return MD(s) ? &MD(s)->data[0] : (const char *)""; }
+__forceinline int cmp2(const AsciiString &t,const char *p,int l){ int thisLen=len(t); const char *d=dat(t);  int n=thisLen; if(n>=l) n=l; int c=memcmp(d,p,n); if(c==0) c=thisLen-l; return c; }
+__forceinline int cmp1(const AsciiString &t,const AsciiString &s){ return cmp2(t,dat(s),len(s)); }
+__forceinline bool eq(const AsciiString &t,const AsciiString &s){ return cmp1(t,s)==0; }
 void SideTeams00198F00::removeOwnedTeams(int index)
 {
-	SideTeams00198F00 *self = this;
-	int zero = 0;
-	int teamIndex;
-	BfmeSidesInfo *side;
-	if (index < zero || index >= self->m_numSides)
-		side = 0;
-	else
-		side = &self->m_sides[index];
+	BfmeSidesInfo *side = getSideInfo(index);
 
 	if (side->m_scripts != 0)
 		side->m_scripts->cleanup();
 
 	AsciiString sideName =
-		side->m_dict.getAsciiString(GenKey0012A7918.fetch(), 0);
+		side->m_dict.getAsciiString(static_cast<NameKeyType>(GenKey0012A7918.fetch()), 0);
 
-	teamIndex = self->m_teamrec.m_nodes[0].m_next;
-	for (; teamIndex != zero; )
+	for (int teamIndex = m_teamrec.m_nodes[0].m_next; teamIndex != 0; )
 	{
-		BfmeTeamInfoSlot *nodes = self->m_teamrec.m_nodes;
-		int nextTeam = nodes[teamIndex].m_next;
-        Bool matches = nodes[teamIndex].m_dict.getType(TheKey_teamLibraryMapName.key()) == Dict::DICT_ASCIISTRING &&
-            nodes[teamIndex].m_dict.getAsciiString(TheKey_teamOwner.key(), 0).compare(sideName) == 0;
-		if (matches)
-		{
-			self->m_teamrec.bfmePrepareRelease(teamIndex);
-			nodes = self->m_teamrec.m_nodes;
-            nodes[teamIndex].m_dict.clear();
-			self->m_teamrec.m_nodes[nodes[teamIndex].m_next].m_previous = nodes[teamIndex].m_previous;
-            self->m_teamrec.m_nodes[nodes[teamIndex].m_previous].m_next = nodes[teamIndex].m_next;
-			short oldFreeHead = self->m_teamrec.m_freeHead;
-			--self->m_teamrec.m_count;
-			nodes[teamIndex].m_next = oldFreeHead;
-			self->m_teamrec.m_freeHead = static_cast<short>(teamIndex);
-		}
+		int nextTeam = m_teamrec.m_nodes[teamIndex].m_next;
+		Dict *dict = &m_teamrec.m_nodes[teamIndex].m_dict;
+		if (dict->getType(TheKey_teamLibraryMapName.key()) == Dict::DICT_ASCIISTRING &&
+			eq(dict->getAsciiString(TheKey_teamOwner.key(), 0),sideName))
+			m_teamrec.bfmeRelease(teamIndex);
 		teamIndex = nextTeam;
 	}
 }
