@@ -87718,7 +87718,6 @@ name,address,notes
 ?run@BfmeSub58_ACF@@QAE_NPAX0@Z,0x00004633,pin
 ?run@BitFlagsCountInverseIntersectionShim@@QBEHABV1@@Z,0x00786BD0,BitFlags countInverseIntersection incremental-link thunk target through a TU-local forwarding shim
 ?run@BitFlagsHFCountInverseIntersectionShim@@QBEHABV1@@Z,0x00421830,BitFlags@117 countInverseIntersection incremental-link thunk target through a TU-local forwarding shim
-?run@BuddyThreadClassConnectCallbackShim@@QAEXPAVGPConnection@@PAUGPConnectResponseArg@@@Z,0x0063E490,BuddyThreadClass connectCallback incremental-link thunk target through a TU-local forwarding shim
 ?run@BuddyThreadClassErrorCallbackShim@@QAEXPAVGPConnection@@PAUGPErrorArg@@@Z,0x0063D210,BuddyThreadClassErrorCallbackShim incremental-link thunk target through a TU-local forwarding shim
 ?run@BuddyThreadClassMessageCallbackShim@@QAEXPAVGPConnection@@PAUGPRecvBuddyMessageArg@@@Z,0x0063C910,BuddyThreadClass messageCallback incremental-link thunk target through a TU-local forwarding shim
 ?run@BuddyThreadClassRequestCallbackShim@@QAEXPAVGPConnection@@PAUGPRecvBuddyRequestArg@@@Z,0x0063CA60,BuddyThreadClass requestCallback incremental-link thunk target through a TU-local forwarding shim

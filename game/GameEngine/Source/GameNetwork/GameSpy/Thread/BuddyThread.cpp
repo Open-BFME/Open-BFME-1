@@ -416,7 +416,7 @@ void BuddyThreadClass::messageCallback( GPConnection *con, GPRecvBuddyMessageArg
 	TheGameSpyBuddyMessageQueue->addResponse( messageResponse );
 }
 
-// byte-exact reconstruction: game/GameEngine/Source/Common/RTS/BuddyThreadClassConnectCallbackThunk.cpp
+// byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/Thread/BuddyThreadConnectCallback.cpp
 // ?connectCallback@BuddyThreadClass@@QAEXPAVGPConnection@@PAUGPConnectResponseArg@@@Z present-unmatched
 void BuddyThreadClass::connectCallback( GPConnection *con, GPConnectResponseArg *arg )
 {

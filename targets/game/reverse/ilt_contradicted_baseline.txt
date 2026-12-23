@@ -8580,7 +8580,6 @@ pins	0x0063A9F0	?run@BuddyThreadClassStatusCallbackShim@@QAEXPAVGPConnection@@PA
 pins	0x0063C910	?run@BuddyThreadClassMessageCallbackShim@@QAEXPAVGPConnection@@PAUGPRecvBuddyMessageArg@@@Z
 pins	0x0063CA60	?run@BuddyThreadClassRequestCallbackShim@@QAEXPAVGPConnection@@PAUGPRecvBuddyRequestArg@@@Z
 pins	0x0063D210	?run@BuddyThreadClassErrorCallbackShim@@QAEXPAVGPConnection@@PAUGPErrorArg@@@Z
-pins	0x0063E490	?run@BuddyThreadClassConnectCallbackShim@@QAEXPAVGPConnection@@PAUGPConnectResponseArg@@@Z
 pins	0x006420E0	?push_back_aux@DequePushBackAuxValueThunksShim@_STL@@QAEXPBX@Z
 pins	0x006421D0	?push_back_aux@DequeGameResultsResponseThunkShim@_STL@@QAEXPBX@Z
 pins	0x00644BB0	?erase@?$_Rb_tree@GU?$pair@$$CBGH@_STL@@U?$_Select1st@U?$pair@$$CBGH@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGH@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBGH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBGH@_STL@@@2@@2@0@Z
