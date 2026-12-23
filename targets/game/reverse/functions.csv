@@ -37592,7 +37592,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00524000@@YAXXZ,,0x00524000,8,game/gen_asm/d_0051b7e0.asm,matched,gen-dump;ghidra=FUN_00924000
 ?d_005241f0@@YAXXZ,,0x005241F0,8,game/gen_asm/d_0051b7e0.asm,matched,gen-dump;ghidra=FUN_009241f0
 ?d_005243d0@@YAXXZ,,0x005243D0,8,game/gen_asm/d_0051b7e0.asm,matched,gen-dump;ghidra=FUN_009243d0
-?d_00524b40@@YAXXZ,,0x00524B40,190,game/gen_asm/d_00499050.asm,matched,gen-dump;carved start=rel32-call/jmp end=ret+int3 callers=1
 ?d_00525450@@YAXXZ,,0x00525450,219,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_00925450
 ?d_00525590@@YAXXZ,,0x00525590,220,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_00925590
 ?d_005256d0@@YAXXZ,,0x005256D0,219,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_009256d0
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?doFXObj@BuffNugget@@UBEXPBVObject@@0@Z,,0x0042D460,435,game/GameEngine/Source/GameClient/BuffNuggetDoFXObj.cpp,matched,BuffNugget object effect; name confirmed by the ILT oracle;model=claude-opus-5-6;host=vm
 ?rva001c7200@Object@@QAEXXZ,,0x001C7200,289,game/GameEngine/Source/GameLogic/Object/ObjectRva001C7200.cpp,matched,resets the object's pathfinding goal and clears the goals of the objects around it;model=claude-opus-5-6;host=vm
 ?findBuildIndex@Rva000FA8B0@@QAEHPBVThingTemplate@@H@Z,,0x000FA8B0,188,game/GameEngine/Source/Common/RTS/UnitRevivalTrackerFind000FA8B0.cpp,matched,hero revival list lookup by template name and key;model=claude-opus-5-6;host=vm
+?Rva00524B40Tooltip@@YAXPAVGameWindow@@PAVWinInstanceData@@I@Z,,0x00524B40,190,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/SkirmishScreenStateTooltip00524B40.cpp,matched,tooltip callback of the player slot combo boxes;model=claude-opus-5-6;host=vm
