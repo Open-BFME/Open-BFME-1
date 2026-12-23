@@ -37795,7 +37795,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008cc690@@YAXXZ,,0x008CC690,687,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccc690
 ?d_008cc940@@YAXXZ,,0x008CC940,917,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccc940
 ?d_008cf5a0@@YAXXZ,,0x008CF5A0,408,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccf5a0
-?d_008d1ca0@@YAXXZ,,0x008D1CA0,419,game/gen_asm/d_008d1540.asm,matched,gen-dump;ghidra=FUN_00cd1ca0
 ?d_008d22c0@@YAXXZ,,0x008D22C0,1357,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00cd22c0
 ?d_008d60c0@@YAXXZ,,0x008D60C0,414,game/gen_asm/d_008d1540.asm,matched,gen-dump;ghidra=FUN_00cd60c0
 ?d_009016a0@@YAXXZ,,0x009016A0,1107,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00d016a0
@@ -173474,3 +173473,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?getModelVertices@W3DFloor@@IAEHPAUVertexFormatXYZNDUV1@@HABVMatrix3D@@PAVMeshClass@@@Z,,0x006F83F0,618,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DFloorGetModelVertices.cpp,matched,W3DFloor vertex builder; name confirmed by the ILT oracle; same job as Zero Hour W3DBridge::getModelVertices;model=claude-opus-5-6;host=vm
 ?doLighting@W3DFloor@@IAEIPBUTerrainLighting@GlobalData@@PBVVector3@@IMI@Z,,0x006F7DA0,610,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeLighting_006F7DA0.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/006F7DA0.md;W3DFloor per-vertex lighting; name confirmed by the ILT oracle; callee=?Inv_Sqrt@WWMath@SIMM@Z;callee=__ftol2;model=claude-opus-5-6;host=vm
 ?rva006A56A0@Rva006A56A0@@QAEXHHH@Z,,0x006A56A0,237,game/GameEngineDevice/Source/MilesAudioDevice/Rva006A56A0PromoteQueued.cpp,matched,MilesAudioManager.cpp queue promotion; address-derived names; caller 0x006A57D0;model=claude-opus-5-6;host=vm
+?rva008D1CA0@@YAXPAVRva8D0D80State@@PAURva8D0D80Context@@@Z,,0x008D1CA0,419,game/Libraries/Source/EA/Apt/Rva008D1CA0LinkHolders.cpp,matched,Apt opcode 0x69 handler; address-derived name; allocates holders with a class operator new;model=claude-opus-5-6;host=vm
