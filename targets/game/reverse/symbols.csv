@@ -92417,3 +92417,6 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
 ?_M_insert_overflow@?$vector@PAURva00533EA0Buddy@@V?$allocator@PAURva00533EA0Buddy@@@_STL@@@_STL@@IAEXPAPAURva00533EA0Buddy@@ABQAU3@ABU__true_type@2@I_N@Z,0x00038EFB,retail 0x00533EA0 calls ILT 0x00038EFB; five-argument STLport true_type overflow; body 0x005132C0
+?_M_insert_overflow@?$vector@US4SortElem12_00532740@@V?$allocator@US4SortElem12_00532740@@@_STL@@@_STL@@IAEXPAUS4SortElem12_00532740@@ABU3@ABU__false_type@2@I_N@Z,0x0004B54C,retail 0x00534380 calls ILT 0x0004B54C; five-argument STLport false_type overflow of the 12-byte ignore list entry; body 0x00532B50
+??1?$vector@US4SortElem12_00532740@@V?$allocator@US4SortElem12_00532740@@@_STL@@@_STL@@QAE@XZ,0x0003C051,retail 0x00534380 calls ILT 0x0003C051; destructor of the vector of 12-byte ignore list entries; body 0x00532580
+??$__find@PAHH@_STL@@YAPAHPAH0ABHABUrandom_access_iterator_tag@0@@Z,0x0003D5AA,retail 0x00534380 calls ILT 0x0003D5AA; STLport int range find; body 0x0052D210
