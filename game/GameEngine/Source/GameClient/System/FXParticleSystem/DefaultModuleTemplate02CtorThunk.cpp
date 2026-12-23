@@ -4,35 +4,57 @@
 // The retail body constructs the CategoryModuleTemplate<3> base followed by
 // its DefaultPhysicsModuleInfo subobject.
 
+extern "C" const int __identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleInfo@$02@FXParticleSystem@@6B@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleTemplateBase@$02@FXParticleSystem@@6B?$CategoryModuleInfo@$02@1@@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleTemplateBase@$02@FXParticleSystem@@6BModuleTemplate@1@@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleTemplate@$02@FXParticleSystem@@6B?$CategoryModuleInfo@$02@1@@")[];
+extern "C" const int __identifier("??_7?$CategoryModuleTemplate@$02@FXParticleSystem@@6BModuleTemplate@1@@")[];
+extern "C" const int __identifier("??_7?$DefaultModuleTemplate@$02@FXParticleSystem@@6B?$CategoryModuleInfo@$02@1@@")[];
+extern "C" const int __identifier("??_7?$DefaultModuleTemplate@$02@FXParticleSystem@@6BModuleTemplate@1@@")[];
+extern "C" const int __identifier("??_7?$DefaultModuleTemplate@$02@FXParticleSystem@@6B@")[];
+
 namespace FXParticleSystem
 {
 
 class ModuleTemplate
 {
 public:
-	virtual ~ModuleTemplate();
+	void *m_mtVptr;
+	inline ModuleTemplate() { m_mtVptr = const_cast<int *>(__identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")); }
+	inline ~ModuleTemplate() { m_mtVptr = const_cast<int *>(__identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")); }
 };
 
 template <int Category>
 class CategoryModuleInfo
 {
 public:
-	virtual void unusedVirtual();
+	void *m_cmiVptr;
+	inline CategoryModuleInfo() { m_cmiVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleInfo@$02@FXParticleSystem@@6B@")); }
 };
 
 template <int Category>
 class CategoryModuleTemplateBase : public ModuleTemplate, public CategoryModuleInfo<Category>
 {
 public:
-	// Defined out of line (the matched CategoryModuleTemplateBase<N> destructor row).
-	virtual ~CategoryModuleTemplateBase();
+	inline CategoryModuleTemplateBase()
+	{
+		m_mtVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleTemplateBase@$02@FXParticleSystem@@6BModuleTemplate@1@@"));
+		m_cmiVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleTemplateBase@$02@FXParticleSystem@@6B?$CategoryModuleInfo@$02@1@@"));
+	}
+	~CategoryModuleTemplateBase();
 };
 
 template <int Category>
 class CategoryModuleTemplate : public CategoryModuleTemplateBase<Category>
 {
 public:
-	virtual ~CategoryModuleTemplate();	// defined in CategoryModuleTemplate02DestructorThunk.cpp
+	inline CategoryModuleTemplate()
+	{
+		m_mtVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleTemplate@$02@FXParticleSystem@@6BModuleTemplate@1@@"));
+		m_cmiVptr = const_cast<int *>(__identifier("??_7?$CategoryModuleTemplate@$02@FXParticleSystem@@6B?$CategoryModuleInfo@$02@1@@"));
+	}
+	~CategoryModuleTemplate();
 };
 
 class DefaultPhysicsModuleInfo
@@ -43,16 +65,20 @@ public:
 };
 
 template <int Category>
-class DefaultModuleTemplate : public CategoryModuleTemplate<Category>, public DefaultPhysicsModuleInfo
+class DefaultModuleTemplate : public CategoryModuleTemplate<Category>
 {
 public:
+	DefaultPhysicsModuleInfo m_dpmi;
 	DefaultModuleTemplate();
-	virtual ~DefaultModuleTemplate();
+	~DefaultModuleTemplate();
 };
 
 template <int Category>
 DefaultModuleTemplate<Category>::DefaultModuleTemplate()
 {
+	m_mtVptr = const_cast<int *>(__identifier("??_7?$DefaultModuleTemplate@$02@FXParticleSystem@@6BModuleTemplate@1@@"));
+	m_cmiVptr = const_cast<int *>(__identifier("??_7?$DefaultModuleTemplate@$02@FXParticleSystem@@6B?$CategoryModuleInfo@$02@1@@"));
+	*(void **)&m_dpmi = const_cast<int *>(__identifier("??_7?$DefaultModuleTemplate@$02@FXParticleSystem@@6B@"));
 }
 
 template DefaultModuleTemplate<3>::DefaultModuleTemplate();
