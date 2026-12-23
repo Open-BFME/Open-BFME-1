@@ -6,7 +6,7 @@ class ModuleData;
 // Five vptrs land at 0x00, 0x0c, 0x10, 0x20 and 0x24 -- the UpdateModule chain
 // plus two further interfaces. The base constructor is declared only, so the
 // call resolves to the existing pin for
-// ??0WeaponModeSpecialPowerUpdateBase@@QAE@PAVThing@@PBVModuleData@@@Z
+// ??0SpecialPowerUpdateModule@@QAE@PAVThing@@PBVModuleData@@@Z
 // at 0x0001DD40.
 
 class ObjectModuleBase
@@ -64,11 +64,11 @@ public:
 	virtual void upgradeAnchor() = 0;
 };
 
-class WeaponModeSpecialPowerUpdateBase
+class SpecialPowerUpdateModule
 	: public UpdateModule, public SpecialPowerInterface, public UpgradeInterface
 {
 public:
-	WeaponModeSpecialPowerUpdateBase(Thing *, const ModuleData *);
+	SpecialPowerUpdateModule(Thing *, const ModuleData *);
 
 	unsigned char m_gap28[0x38 - 0x28];
 };
@@ -87,7 +87,7 @@ struct QuadZero
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DynamicGeometryInfoUpdate.h
-class DynamicGeometryInfoUpdate : public WeaponModeSpecialPowerUpdateBase
+class DynamicGeometryInfoUpdate : public SpecialPowerUpdateModule
 {
 public:
 	DynamicGeometryInfoUpdate(Thing *, const ModuleData *);
@@ -104,11 +104,11 @@ public:
 
 // ??0DynamicGeometryInfoUpdate@@QAE@PAVThing@@PBVModuleData@@@Z
 DynamicGeometryInfoUpdate::DynamicGeometryInfoUpdate( Thing *thing, const ModuleData *moduleData )
-	: WeaponModeSpecialPowerUpdateBase( thing, moduleData ), m_value38( 0 )
+	: SpecialPowerUpdateModule( thing, moduleData ), m_value38( 0 )
 {
 }
 
-class SiegeDeployHordeSpecialPower : public WeaponModeSpecialPowerUpdateBase
+class SiegeDeployHordeSpecialPower : public SpecialPowerUpdateModule
 {
 public:
 	SiegeDeployHordeSpecialPower(Thing *, const ModuleData *);
@@ -125,6 +125,6 @@ public:
 
 // ??0SiegeDeployHordeSpecialPower@@QAE@PAVThing@@PBVModuleData@@@Z
 SiegeDeployHordeSpecialPower::SiegeDeployHordeSpecialPower( Thing *thing, const ModuleData *moduleData )
-	: WeaponModeSpecialPowerUpdateBase( thing, moduleData ), m_value38( 0 )
+	: SpecialPowerUpdateModule( thing, moduleData ), m_value38( 0 )
 {
 }
