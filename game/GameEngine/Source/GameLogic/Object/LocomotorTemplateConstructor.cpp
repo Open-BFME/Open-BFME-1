@@ -19,7 +19,7 @@
 // docs/naming_evidence.md). Matched getMaxTurnRate at 0x001B5860 reads
 // +0x28/+0x2c as normal/damaged turn periods.
 
-class Overridable
+class __declspec(novtable) Overridable
 {
 public:
 	Overridable() : m_nextOverride(0), m_isAllocatedOverride(0) {}

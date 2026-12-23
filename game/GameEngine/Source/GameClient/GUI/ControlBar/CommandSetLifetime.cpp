@@ -64,7 +64,7 @@ private:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Overridable.h
-class Overridable
+class __declspec(novtable) Overridable
 {
 public:
 	Overridable() : m_nextOverride(0), m_isOverride(false) {}

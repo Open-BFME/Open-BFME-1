@@ -41,7 +41,7 @@ private:
 };
 
 // Overridable: vptr, next override, override flag (the witnessed 0x0C base).
-class Overridable
+class __declspec(novtable) Overridable
 {
 public:
 	Overridable() : m_nextOverride(0), m_isOverride(false) {}

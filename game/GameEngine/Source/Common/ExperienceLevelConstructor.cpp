@@ -36,7 +36,7 @@ extern const char g_Rva0107301CEmptyString[];
 // upstream layout: Common/Overridable.h.  The derived record's vtable is the
 // one-slot table at 0x010EA944; the adjacent 0x010EA948 table belongs to
 // ExperienceLevelSystem and is not this object.
-class Overridable
+class __declspec(novtable) Overridable
 {
 protected:
 	Overridable() : m_nextOverride(0), m_isOverride(false) {}

@@ -49,7 +49,7 @@ void vector<AsciiString, allocator<AsciiString> >::_M_insert_overflow(
 
 
 
-class Overridable
+class __declspec(novtable) Overridable
 {
 protected:
 	Overridable() : m_nextOverride(0), m_isOverride(false) {}
