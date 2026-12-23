@@ -92415,3 +92415,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0SpecialPowerUpdateModule@@QAE@PAVThing@@PBVModuleData@@@Z,0x0001DD40,base constructor called by DeflectSpecialPower SiegeDeploySpecialPower SiegeDeployHordeSpecialPower and WeaponModeSpecialPowerUpdate; the retail thunk table CONFIRMS the name
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+?startPowerRecharge@SpecialPowerUpdateModule@@UAEXXZ,0x00014F6F,SpecialPowerUpdateModule constructor call at 0x0026AF43; ILT to 0x0026AE00; thunk table CONFIRMS the name there
