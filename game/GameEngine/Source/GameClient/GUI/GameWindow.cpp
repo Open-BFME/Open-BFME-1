@@ -1185,14 +1185,16 @@ GameWindow *GameWindow::winGetChild( void )
 // GameWindow::winSetOwner ====================================================
 /** Sets the window's owner */
 //=============================================================================
-// ?winSetOwner@GameWindow@@QAEHPAV1@@Z present-unmatched
+// ?winSetOwner@GameWindow@@QAEHPAV1@@Z matched at 0x00478D80 (alias of ?set@Rva00478D80)
 Int GameWindow::winSetOwner( GameWindow *owner )
 {
 
+	// Retail writes m_instData.m_owner at this+0x44 (winGetOwner's offset);
+	// this TU's class view lands m_instData at +0x2c, so spell it directly.
 	if( owner == NULL )
-		m_instData.m_owner = this;
+		BFME_WIN_AT(this, 0x44, GameWindow *) = this;
 	else
-		m_instData.m_owner = owner;
+		BFME_WIN_AT(this, 0x44, GameWindow *) = owner;
 
 	return WIN_ERR_OK;
 
