@@ -11,10 +11,10 @@ class GameWindow;
 template <typename T>
 class StringBase
 {
-public:
+	friend class AsciiString;
+private:
 	StringBase(const StringBase &other);
 
-private:
 	void *m_data;
 };
 
