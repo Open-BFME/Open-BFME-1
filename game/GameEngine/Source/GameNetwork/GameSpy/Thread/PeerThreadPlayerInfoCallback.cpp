@@ -6,6 +6,17 @@
 // callback contract but a smaller response layout.
 
 #include <string>
+#include <string.h>
+#pragma intrinsic(strlen)
+
+extern "C" void __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z")();
+
+static __forceinline void assignStdString(std::string &dst, const char *src)
+{
+	typedef std::string &(std::string::*AssignFn)(const char *, const char *);
+	union { void (*fn)(); AssignFn call; } u = { __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z") };
+	(dst.*u.call)(src, src + strlen(src));
+}
 
 template <typename T> struct StringInlineData
 {
@@ -136,7 +147,7 @@ __declspec(noinline) static void getPlayerInfo(PeerThreadClass *thread,
 	Int localeIndex = thread->lookupStatForPlayer(roomType, nick, "b_locale");
 	AsciiString tmp;
 	tmp.format("%d", localeIndex);
-	locale = tmp.str();
+	assignStdString(locale, tmp.str());
 	wins = thread->lookupStatForPlayer(roomType, nick, "b_wins");
 	losses = thread->lookupStatForPlayer(roomType, nick, "b_losses");
 	rankPoints = thread->lookupStatForPlayer(roomType, nick, "b_points");
@@ -188,7 +199,7 @@ void playerInfoCallback(PEER peer, RoomType roomType, const char *nick,
 	PeerResponseBuffer storage;
 	PeerResponse &resp = *(PeerResponse *)storage.raw;
 	resp.peerResponseType = 13;
-	resp.nick = nick;
+	assignStdString(resp.nick, nick);
 	resp.player.roomType = roomType;
 
 	PeerThreadClass *t = (PeerThreadClass *)param;
