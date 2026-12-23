@@ -92583,4 +92583,6 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva0061E9C0@GameInfo@@QAEXH@Z,0x0001C78D,ILT thunk to the +0x48 setter 0x0061E9C0; called by 0x0068EF70
 ?assign00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called by 0x006AEF20
 ?setSeed@GameInfo@@QAEXI@Z,0x0001F4A6,ILT thunk to the +0x4C setter 0x0061E9D0; called by 0x0068EF70; tools/ilt_oracle.py confirms the name
+?computePathRva00274E30@AIUpdateInterface@@QAE_NPAVPathfindServicesInterface@@PAUCoord3D@@@Z,0x00023209,ILT jmp to 0x00274E30: AIUpdateInterface::computePath called by computeAttackPath at 0x00276131 with the services and a copied destination
 ?findClosestEnemy@AI@@QAEPAVObject@@PBV2@MIPBVAttackPriorityInfo@@PAVPartitionFilter@@@Z,0x0003F990,ILT to 0x0014D120; called by AIUpdateInterface::getNextMoodTarget 0x00279A50 with object range qualifiers attack info and optional filter; ilt_oracle confirmed
+?moveAlliesRva003EBA30@Pathfinder@@QAE_NPAVObject@@PAVPath@@_N@Z,0x000082BA,address-derived three-argument spelling of Pathfinder::moveAllies; evidence=identity_evidence/003eba30-moveallies-arity.md
