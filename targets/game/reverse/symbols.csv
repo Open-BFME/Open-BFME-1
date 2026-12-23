@@ -84341,7 +84341,7 @@ name,address,notes
 ?getDrawModules@Drawable@@QBEPAPBVDrawModule@@XZ,0x00411590,ILT 0x00040A8E reaches this body; confirmed const DrawModule pointer-array getter at Drawable+0x150; 0x006059F0 complete-call evidence in identity_evidence/0x006059f0-x87-close.md
 ?getDynamicGameLODIndex@GameLODManager@@QAEHVAsciiString@@@Z,0x0001703F,harvested from parseDynamicGameLODDefinition (thunk)
 ?getEachPlayerFromMask@PlayerList@@QAEPAVPlayer@@AAG@Z,0x0002EE60,ILT getEachPlayerFromMask (body 0xDF4A0)
-?getEdges@BfmeShadowEdgeSource@@QAEPAUBfmeShadowEdge@@PAH@Z,0x00928820,BFME volumetric shadow edge source recovered from exact caller
+?GetEdges@MeshGeometryClass@@QAEPAUBfmeShadowEdge@@PAH@Z,0x00928820,BFME volumetric shadow edge source recovered from exact caller; EA label MeshGeometryClass::GetEdges
 ?getEffectiveZone@ZoneBlock@@QBEGABUPathfindMovementProfile@@G@Z,0x0002732C,Open-BFME5 ILT thunk to body 0x00402AF0; BFME zone-block effective-zone helper
 ?getEndFrame@VictoryConditions@@UAEIXZ,0x0035F4B0,vtable 0x010E8D90 slot 17 (+0x44) via ILT 0x0001BC3E; returns m_endFrame +0x98 (written by update at 0x0035FA07 from TheGameLogic frame); ledger ?m@Gen_0035f4b0 is a generic getter shape
 ?getEnergySupplyRatio@Energy@@QBEMXZ,0x000C7DE0,ThingTemplate calcTimeToBuild calls actual Player Energy subobject at+0xA4; body returns float supply+4 over demand+8 or1 for zero demand; matches Energy ratio semantics
@@ -92532,3 +92532,7 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?erase@?$map@HURva00587A60Value@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHURva00587A60Value@@@_STL@@@3@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHURva00587A60Value@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHURva00587A60Value@@@_STL@@@2@@2@@Z,0x00028B50,record-map erase in the catch block 0x0058801D; ILT to the matched tree removal 0x00587750
 ??0Rva00587A60Value@@QAE@ABU0@@Z,0x00587050,record copy constructor called by BfmeW1106::rva00587E40 0x00587E40; same body as ??0Gen_00587050
 ?rva00375650@CastleBehavior@@QAEXPAVObject@@@Z,0x000279F8,ILT to body 0x00375650; 0x00377060 +0x317 passes the CastleBehavior in ECX and one Object; body ends ret 4
+??0?$hash_map@U?$pair@HH@_STL@@HURva00928590Hash@@URva00928590Eq@@V?$allocator@U?$pair@$$CBU?$pair@HH@_STL@@H@_STL@@@2@@_STL@@QAE@XZ,0x009287D0,ICF: shared int-keyed hash_map default constructor body; getEdges 0x00928820 edge table
+??0?$map@UGen_p12pod@@HU?$less@UGen_p12pod@@@_STL@@V?$allocator@U?$pair@$$CBUGen_p12pod@@H@_STL@@@3@@_STL@@QAE@XZ,0x009281A0,ICF: shared 28-byte-node tree constructor body; getEdges 0x00928820 welded map
+??1?$_Rb_tree@UGen_p12pod@@U?$pair@$$CBUGen_p12pod@@H@_STL@@U?$_Select1st@U?$pair@$$CBUGen_p12pod@@H@_STL@@@3@U?$less@UGen_p12pod@@@3@V?$allocator@U?$pair@$$CBUGen_p12pod@@H@_STL@@@3@@_STL@@QAE@XZ,0x00927AC0,ICF: shared 28-byte-node tree destructor body; getEdges 0x00928820 welded map
+??1?$hashtable@U?$pair@$$CBU?$pair@HH@_STL@@H@_STL@@U?$pair@HH@2@URva00928590Hash@@U?$_Select1st@U?$pair@$$CBU?$pair@HH@_STL@@H@_STL@@@2@URva00928590Eq@@V?$allocator@U?$pair@$$CBU?$pair@HH@_STL@@H@_STL@@@2@@_STL@@QAE@XZ,0x00928220,ICF: shared hashtable destructor body; getEdges 0x00928820 edge table
