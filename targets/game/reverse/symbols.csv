@@ -16554,6 +16554,7 @@ name,address,notes
 ?actionB@BfmeObjE10@@QAEXH@Z,0x000122AB,pin
 ?activate@BfmeRva491F0Object@@QAEXXZ,0x0002AE5F,assigned-body helper for Rva002491F0
 ?active@Rva000DF7F0Player@@QBE_NXZ,0x000179BD,Open-BFME5 fresh thiscall bool at ILT of !query 0x000DF7F0
+?add006B15A0@Rva006B15A0Owner@@QAEXABVAsciiString@@@Z,0x00021FF3,MusicStreamStarter006B1690::start 0x006B1690 calls this ILT to 0x006B15A0 at +0x1EA
 ?add@AIGroup@@QAEXPAVObject@@@Z,0x0002B7E2,Team::getTeamAsAIGroup matched caller; ILT to 0x001526C0
 ?add@BuffManagerRegistry@@QAEXPAVBuffManager@@@Z,0x00033956,BuffManager registry insertion ILT
 ?add@DynamicVectorAddPtrPairShim@@QAE_NABUPtrPairStruct@PointerRemapClass@@@Z,0x000D0AE0,DynamicVectorClass Add PtrPair incremental-link thunk target through a TU-local forwarding shim
