@@ -135,3 +135,81 @@ void AttachmentTransform007629F0::adjust(Matrix3D &mtx)
         }
     }
 }
+
+class Object;
+
+struct TargetRecord0075F210 {
+    char unknown00[0x24];
+    float x;
+    float y;
+};
+
+class AIUpdateInterface {
+public:
+    Object *getCurrentVictim() const;
+    char unknown00[0x30];
+    TargetRecord0075F210 *m_target;
+};
+
+class AssistedTargetingObjectShim {
+public:
+    void *find(int slot);
+};
+
+class Weapon {
+public:
+    bool isWithinAttackRange(const Object *first, const Object *second, int flags) const;
+};
+
+static __forceinline Vector3 planarVector0075F210(float x, float y)
+{
+    Vector3 result;
+    result.X = x;
+    result.Y = y;
+    result.Z = 0.0f;
+    return result;
+}
+
+bool AttachmentTransform007629F0::angle0075F210(float *result)
+{
+    Drawable *drawable = m_drawable;
+    if (!drawable)
+        return false;
+
+    Object *const &object = reinterpret_cast<Object *>(drawable->m_object);
+    if (!object)
+        return false;
+
+    AIUpdateInterface *ai = *reinterpret_cast<AIUpdateInterface **>(
+        reinterpret_cast<char *>(object) + 0x204);
+    if (!ai)
+        return false;
+
+    Object *victim = ai->getCurrentVictim();
+    if (!victim)
+        goto fail;
+
+    Weapon *weapon = reinterpret_cast<Weapon *>(
+        reinterpret_cast<AssistedTargetingObjectShim *>(object)->find(0));
+    if (!weapon)
+        goto fail;
+
+    if (weapon->isWithinAttackRange(reinterpret_cast<Object *>(object), victim, 0)) {
+        TargetRecord0075F210 *targetRecord = ai->m_target;
+        float *targetX = reinterpret_cast<float *>(targetRecord) + 9;
+        Vector3 target = planarVector0075F210(targetX[0], targetX[1]);
+        const Matrix3D *transform = reinterpret_cast<const Matrix3D *>(
+            reinterpret_cast<char *>(object) + 8);
+        Vector3 position(transform->Get_Translation().X, transform->Get_Translation().Y, 0.0f);
+
+        Matrix3D matrix(true);
+        matrix.Obj_Look_At(position, target, 0.0f);
+        float targetAngle = matrix.Get_Z_Rotation();
+        stepAngleToward(&angle70, targetAngle);
+        *result = angle70 - *result;
+        return true;
+    }
+
+fail:
+    return false;
+}
