@@ -794,6 +794,7 @@ address_global	game/GameEngine/Source/GameClient/GUI/OnlineShellDestructor.cpp	g
 address_global	game/GameEngine/Source/GameClient/GUI/OnlineShellHandleKey.cpp	g_Rva005127A0InGameChat	3
 address_global	game/GameEngine/Source/GameClient/GUI/Rva00462E80RegisterNode.cpp	g_Rva00462DE0_table	2
 address_global	game/GameEngine/Source/GameClient/GUI/Rva00472000Data.cpp	g_Rva00CF7608	1
+address_global	game/GameEngine/Source/GameClient/GUI/Rva0048FC90ShowText.cpp	g_Va010F9AA8	3	allow=97a11c525b39a8a3c5763291b9cd73d93dea74b1
 address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Rva00F06914Transform	2
 address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Rva00F0692CTransform	13
 address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va012BB860	3	allow=83f982a4999f73632be2d37f9613656a29758e46
