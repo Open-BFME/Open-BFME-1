@@ -2,6 +2,7 @@
 // stlport
 //
 // ?rva0035C400@Rva00359330StringRecordTable@@QAEHPAVAsciiString@@@Z @ 0x0035C400
+// ?rva0035C620@Rva00359530StringRecordTable@@QAEHPAVAsciiString@@@Z @ 0x0035C620
 //
 // Hands out the record of a name and counts one more use of it. A name that is
 // still held answers -1; a released one is revived; an unknown one takes the
@@ -44,10 +45,10 @@ struct Gen_t_00356ed0_p4pod
 	int m_value;
 };
 
-// The element name is the one the ledger holds for the insert overflow
-// helper (0x0035AFC0).
-// The element's own copy construction (0x00355050) is held under the opaque
-// Open2 name, so _Construct forwards to that.
+// The element names are the ones the ledger holds for the two insert overflow
+// helpers (0x0035AFC0 and 0x0035B130).
+// The element's own copy construction (0x00355050 and 0x003550F0) is held under
+// the opaque Open2 names, so _Construct forwards to those.
 #define BFME_STRING_RECORD( NAME, OPAQUE, CONSTRUCT )                     \
 	class OPAQUE;                                                         \
 	void CONSTRUCT( OPAQUE *destination, const OPAQUE &value );            \
@@ -143,6 +144,9 @@ struct Gen_t_00356ed0_p4pod
 	}
 
 BFME_STRING_RECORD( Rva0035AFC0Element, Open2Rec355050, Open2Construct355050 )
+BFME_STRING_RECORD( Rva0035B130Element, Open2Rec3550F0, Open2Construct3550F0 )
 
 BFME_STRING_RECORD_TABLE( Rva00359330StringRecordTable,
 	_STL::Rva0035AFC0Element, rva0035C400 )
+BFME_STRING_RECORD_TABLE( Rva00359530StringRecordTable,
+	_STL::Rva0035B130Element, rva0035C620 )
