@@ -2609,21 +2609,7 @@ Bool TeamInQueue::areBuildsComplete()
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/TeamInQueue_disbandMethodThunk.cpp
-// ?disband@TeamInQueue@@QAEXXZ present-unmatched
-void TeamInQueue::disband()
-{
-	Team *newTeam = m_team->getPrototype()->getControllingPlayer()->getDefaultTeam();
-	AsciiString teamName = m_team->getPrototype()->getName();
-	teamName.concat(" - team disbanded, build time expired.");
-	TheScriptEngine->AppendDebugMessage(teamName, false);
-	if (m_team != newTeam) {
-		m_team->transferUnitsTo(newTeam);
-		if (!m_team->getPrototype()->getIsSingleton()) {
-			m_team->deleteInstance();
-		}
-		m_team = NULL;
-	}
-}
+// ?disband@TeamInQueue@@QAEXXZ: retail body 0x00161A60 lives in game/GameEngine/Source/GameLogic/AI/TeamInQueue_disbandMethodThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */

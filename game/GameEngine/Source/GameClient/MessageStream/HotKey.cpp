@@ -90,48 +90,7 @@ namespace _STL
 
 //-----------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/HotKeyTranslator_translateGameMessage_Thunk.cpp
-// ?translateGameMessage@HotKeyTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z present-unmatched
-GameMessageDisposition HotKeyTranslator::translateGameMessage(const GameMessage *msg)
-{
-	GameMessageDisposition disp = KEEP_MESSAGE;
-	GameMessage::Type t = msg->getType();
-
-	if ( t == GameMessage::MSG_RAW_KEY_UP)
-	{
-		
-		//char key = msg->getArgument(0)->integer;
-		Int keyState = msg->getArgument(1)->integer;
-
-		// for our purposes here, we don't care to distinguish between right and left keys,
-		// so just fudge a little to simplify things.
-		Int newModState = 0;
-
-		if( keyState & KEY_STATE_CONTROL )
-		{
-			newModState |= CTRL;
-		}
-
-		if( keyState & KEY_STATE_SHIFT )
-		{
-			newModState |= SHIFT;
-		}
-
-		if( keyState & KEY_STATE_ALT )
-		{
-			newModState |= ALT;
-		}
-		if(newModState != 0)
-			return disp;
-		WideChar key = TheKeyboard->getPrintableKey(msg->getArgument(0)->integer, 0);
-		UnicodeString uKey;
-		uKey.set(&key);
-		AsciiString aKey;
-		aKey.translate(uKey);
-		if(TheHotKeyManager && TheHotKeyManager->executeHotKey(aKey))
-			disp = DESTROY_MESSAGE;
-	}
-	return disp;
-}
+// ?translateGameMessage@HotKeyTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z: retail body 0x005B3F50 lives in game/GameEngine/Source/GameClient/MessageStream/HotKeyTranslator_translateGameMessage_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-----------------------------------------------------------------------------
 // The exact retail constructor is emitted by HotKeyManagerCtorThunk.cpp.

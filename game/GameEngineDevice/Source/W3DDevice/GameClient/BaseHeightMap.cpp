@@ -258,51 +258,7 @@ void BaseHeightMapRenderObjClass::drawScorches(void)
 /** Destructor. Releases w3d assets. */
 //=============================================================================
 // byte-exact reconstruction: game/GameEngine/Source/Common/BaseHeightMapRenderObjClassDestructorThunk.cpp
-// ??1BaseHeightMapRenderObjClass@@UAE@XZ present-unmatched
-BaseHeightMapRenderObjClass::~BaseHeightMapRenderObjClass(void)
-{
-	freeMapResources();
-	if (m_treeBuffer) {
-		delete m_treeBuffer;
- 		m_treeBuffer = NULL;
-	}
-	if (m_propBuffer) {
-		delete m_propBuffer;
- 		m_propBuffer = NULL;
-	}
-	if (m_bibBuffer) {
-		delete m_bibBuffer;
- 		m_bibBuffer = NULL;
-	}
-#ifdef DO_ROADS
-	if (m_roadBuffer) {
-		delete m_roadBuffer;
- 		m_roadBuffer = NULL;
-	}
-#endif
-	if (m_bridgeBuffer) {
-		delete m_bridgeBuffer;
-	}
-
-	if( m_waypointBuffer )
-	{
-		delete m_waypointBuffer;
-		m_waypointBuffer = NULL;
-	}
-	if (m_shroud) {
-		delete m_shroud;
-		m_shroud = NULL;
-	}
-	if (m_shoreLineTilePositions)	{
-		delete [] m_shoreLineTilePositions;
-		m_shoreLineTilePositions = NULL;
-	}
-	if (m_shoreLineSortInfos)
-	{
-		delete [] m_shoreLineSortInfos;
-		m_shoreLineSortInfos = NULL;
-	}
-}
+// ??1BaseHeightMapRenderObjClass@@UAE@XZ: retail body 0x006CEE90 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMapRenderObjClassDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //=============================================================================
 // BaseHeightMapRenderObjClass::BaseHeightMapRenderObjClass

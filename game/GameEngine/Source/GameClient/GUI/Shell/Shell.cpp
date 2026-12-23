@@ -60,33 +60,7 @@ Shell *TheShell = NULL;  ///< the shell singleton definition
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/Shell_ctor_Thunk.cpp
-// ??0Shell@@QAE@XZ present-unmatched
-Shell::Shell( void )
-{
-	Int i;
-
-	m_screenCount = 0;
-	for( i = 0; i < MAX_SHELL_STACK; i++ )
-		m_screenStack[ i ] = NULL;
-
-	m_pendingPush = FALSE;
-	m_pendingPop = FALSE;
-	m_pendingPushName.set( "" );
-	m_isShellActive = TRUE;
-	m_shellMapOn = FALSE;
-	m_background = NULL;
-	m_clearBackground = FALSE;
-	m_animateWindowManager = NEW AnimateWindowManager;
-	m_schemeManager = NEW ShellMenuSchemeManager;
-	m_saveLoadMenuLayout = NULL;
-	m_popupReplayLayout = NULL;
-	//Added By Sadullah Nader
-	//Initializations
-	m_optionsLayout = NULL;
-	m_screenCount = 0;
-	//
-
-}  // end Shell
+// ??0Shell@@QAE@XZ: retail body 0x0057F650 lives in game/GameEngine/Source/GameClient/GUI/Shell/Shell_ctor_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

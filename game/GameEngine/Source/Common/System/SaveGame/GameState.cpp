@@ -205,21 +205,7 @@ GameState::GameState( void )
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/SaveGame/GameStateDtorThunk.cpp
-// ??1GameState@@UAE@XZ present-unmatched
-GameState::~GameState( void )
-{
-
-	// clear our snapshot block list
-	for (Int i=0; i<SNAPSHOT_MAX; ++i)
-	m_snapshotBlockList[i].clear();
-
-	// make certain that the post process list is clean
-	m_snapshotPostProcessList.clear();
-
-	// clear any available game 
-	clearAvailableGames();
-
-}  // end ~GameState
+// ??1GameState@@UAE@XZ: retail body 0x00110DF0 lives in game/GameEngine/Source/Common/System/SaveGame/GameStateDtorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Init the game state subsystem */

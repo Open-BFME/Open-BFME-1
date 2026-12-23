@@ -150813,9 +150813,9 @@ uw_00bf47d8,,0x00BF47D8,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;obje
 uw_00bf47e0,,0x00BF47E0,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;object-symbol=$L315
 uw_00bf47e8,,0x00BF47E8,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;object-symbol=$L300
 uw_00bf47f0,,0x00BF47F0,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L379
-uw_00bf4820,,0x00BF4820,8,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLoginMenu.cpp,matched,gen-funclet;parent=?getDateForEmail@GameSpyLoginPreferences@@QAE?AVAsciiString@@V2@AAV2@11@Z;object-symbol=$L62875
+uw_00bf4820,,0x00BF4820,8,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_getDateForEmail_Thunk.cpp,matched,gen-funclet;parent=?getDateForEmail@GameSpyLoginPreferences@@QAE?AVAsciiString@@V2@AAV2@11@Z;object-symbol=$L482;moved with its parent from WOLLoginMenu.cpp; retail unwind map binds this address to $L482
 uw_00bf4841,,0x00BF4841,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;object-symbol=$L315
-uw_00bf4860,,0x00BF4860,8,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLoginMenu.cpp,matched,gen-funclet;parent=?getPasswordForEmail@GameSpyLoginPreferences@@QAE?AVAsciiString@@V2@@Z;object-symbol=$L63402
+uw_00bf4860,,0x00BF4860,8,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_getPasswordForEmail_Thunk.cpp,matched,gen-funclet;parent=?getPasswordForEmail@GameSpyLoginPreferences@@QAE?AVAsciiString@@V2@@Z;object-symbol=$L395;moved with its parent from WOLLoginMenu.cpp; retail unwind map binds this address to $L395
 uw_00bf48a0,,0x00BF48A0,8,game/gen_small/uw_gen_013.cpp,matched,gen-funclet;object-symbol=$L9472
 uw_00bf48c0,,0x00BF48C0,8,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLoginMenu.cpp,matched,gen-funclet;parent=??1GameSpyLoginPreferences@@UAE@XZ;object-symbol=$L62831;eh-state-pin $L66731->$L66668: retail unwind map (??1GameSpyLoginPreferences@@UAE@XZ states [0]) binds this address to $L66668;repin-model=claude-opus-5.5;eh-state-pin $L66668->$L66664: retail unwind map (??1GameSpyLoginPreferences@@UAE@XZ states [0]) binds this address to $L66664;repin-model=claude-sonnet;eh-state-pin $L66636->$L62831: retail unwind map (??1GameSpyLoginPreferences@@UAE@XZ states [0]) binds this address to $L62831;repin-model=claude-sonnet-5-5
 uw_00bf48c8,,0x00BF48C8,11,game/gen_small/uw_gen_014.cpp,matched,gen-funclet;object-symbol=$L15626
@@ -152489,8 +152489,8 @@ uw_00bfdc28,,0x00BFDC28,8,game/GameEngine/Source/Common/System/SaveGame/GameStat
 uw_00bfdc30,,0x00BFDC30,8,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2418
 uw_00bfdc38,,0x00BFDC38,8,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2409
 uw_00bfdc40,,0x00BFDC40,8,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L14628
-uw_00bfdc70,,0x00BFDC70,8,game/GameEngine/Source/Common/System/SaveGame/GameState.cpp,matched,gen-funclet;parent=??1GameState@@UAE@XZ;object-symbol=$L80114
-uw_00bfdc9f,,0x00BFDC9F,22,game/GameEngine/Source/Common/System/SaveGame/GameState.cpp,matched,gen-funclet;parent=??1GameState@@UAE@XZ;object-symbol=$L80118
+uw_00bfdc70,,0x00BFDC70,8,game/GameEngine/Source/Common/System/SaveGame/GameStateDtorThunk.cpp,matched,gen-funclet;parent=??1GameState@@UAE@XZ;object-symbol=$L5369;moved with its parent from GameState.cpp; retail unwind map binds this address to $L5369
+uw_00bfdc9f,,0x00BFDC9F,22,game/GameEngine/Source/Common/System/SaveGame/GameStateDtorThunk.cpp,matched,gen-funclet;parent=??1GameState@@UAE@XZ;object-symbol=$L5373;moved with its parent from GameState.cpp; retail unwind map binds this address to $L5373
 uw_00bfdcb5,,0x00BFDCB5,11,game/gen_small/uw_gen_011.cpp,matched,gen-funclet;object-symbol=$L7279
 uw_00bfdcc0,,0x00BFDCC0,11,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L16487
 uw_00bfdccb,,0x00BFDCCB,11,game/gen_small/uw_gen_013.cpp,matched,gen-funclet;object-symbol=$L9109
@@ -153754,7 +153754,7 @@ uw_00c05370,,0x00C05370,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;obj
 uw_00c05390,,0x00C05390,8,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L12782
 uw_00c053d0,,0x00C053D0,8,game/gen_small/uw_gen_011.cpp,matched,gen-funclet;object-symbol=$L5778
 uw_00c053f0,,0x00C053F0,8,game/gen_small/uw_gen_011.cpp,matched,gen-funclet;object-symbol=$L5778
-uw_00c05410,,0x00C05410,8,game/GameEngine/Source/GameLogic/AI/AIPlayer.cpp,matched,gen-funclet;parent=?disband@TeamInQueue@@QAEXXZ;object-symbol=$L88585
+uw_00c05410,,0x00C05410,8,game/GameEngine/Source/GameLogic/AI/TeamInQueue_disbandMethodThunk.cpp,matched,gen-funclet;parent=?disband@TeamInQueue@@QAEXXZ;object-symbol=$L447;moved with its parent from AIPlayer.cpp; retail unwind map binds this address to $L447
 uw_00c05430,,0x00C05430,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L439
 uw_00c05450,,0x00C05450,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L394
 uw_00c05458,,0x00C05458,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L379
@@ -154473,7 +154473,7 @@ uw_00c09d2f,,0x00C09D2F,11,game/gen_small/uw_gen_004.cpp,matched,gen-funclet;obj
 uw_00c09d80,,0x00C09D80,11,game/gen_small/uw_gen_000.cpp,matched,gen-funclet;object-symbol=$L3698
 uw_00c09d8b,,0x00C09D8B,11,game/gen_small/uw_gen_004.cpp,matched,gen-funclet;object-symbol=$L4402
 uw_00c09db0,,0x00C09DB0,14,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1631
-uw_00c09dd0,,0x00C09DD0,8,game/GameEngine/Source/GameLogic/Object/ObjectCreationList.cpp,matched,gen-funclet;parent=??1ObjectCreationListStore@@UAE@XZ;object-symbol=$L98199
+uw_00c09dd0,,0x00C09DD0,8,game/GameEngine/Source/GameLogic/Object/ObjectCreationListStoreDestructorThunk.cpp,matched,gen-funclet;parent=??1ObjectCreationListStore@@UAE@XZ;object-symbol=$L4275;moved with its parent from ObjectCreationList.cpp; retail unwind map binds this address to $L4275
 uw_00c09dd8,,0x00C09DD8,11,game/gen_small/uw_gen_014.cpp,matched,gen-funclet;object-symbol=$L13316
 uw_00c09de3,,0x00C09DE3,11,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L7480
 uw_00c09e10,,0x00C09E10,8,game/gen_small/uw_gen_004.cpp,matched,gen-funclet;object-symbol=$L4853
@@ -154611,8 +154611,8 @@ uw_00c0aa30,,0x00C0AA30,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;obje
 uw_00c0aa38,,0x00C0AA38,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;object-symbol=$L315
 uw_00c0aa60,,0x00C0AA60,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L421
 uw_00c0aa68,,0x00C0AA68,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L412
-uw_00c0aa70,,0x00C0AA70,19,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehavior.cpp,matched,gen-funclet;parent=?onBodyDamageStateChange@BridgeBehavior@@UAEXPBVDamageInfo@@W4BodyDamageType@@1@Z;object-symbol=$L68897
-uw_00c0aa83,,0x00C0AA83,19,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehavior.cpp,matched,gen-funclet;parent=?onBodyDamageStateChange@BridgeBehavior@@UAEXPBVDamageInfo@@W4BodyDamageType@@1@Z;object-symbol=$L68898
+uw_00c0aa70,,0x00C0AA70,19,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorBodyState.cpp,matched,gen-funclet;parent=?onBodyDamageStateChange@BridgeBehavior@@UAEXPBVDamageInfo@@W4BodyDamageType@@1@Z;object-symbol=$L1115;moved with its parent from BridgeBehavior.cpp; retail unwind map binds this address to $L1115
+uw_00c0aa83,,0x00C0AA83,19,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorBodyState.cpp,matched,gen-funclet;parent=?onBodyDamageStateChange@BridgeBehavior@@UAEXPBVDamageInfo@@W4BodyDamageType@@1@Z;object-symbol=$L1116;moved with its parent from BridgeBehavior.cpp; retail unwind map binds this address to $L1116
 uw_00c0aab0,,0x00C0AAB0,17,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L9711
 uw_00c0aae0,,0x00C0AAE0,17,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L9711
 uw_00c0ab10,,0x00C0AB10,8,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L7733
@@ -155357,7 +155357,7 @@ uw_00c0fe50,,0x00C0FE50,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;obje
 uw_00c0fe58,,0x00C0FE58,14,game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule.cpp,matched,gen-funclet;parent=?createViewObject@SpecialPowerModule@@IAEXPBUCoord3D@@@Z;object-symbol=$L69828
 uw_00c0fe80,,0x00C0FE80,8,game/gen_small/uw_gen_013.cpp,matched,gen-funclet;object-symbol=$L8969
 uw_00c0fe88,,0x00C0FE88,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1316
-uw_00c0fea0,,0x00C0FEA0,8,game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule.cpp,matched,gen-funclet;parent=?onSpecialPowerCreation@SpecialPowerModule@@UAEXXZ;object-symbol=$L69471
+uw_00c0fea0,,0x00C0FEA0,8,game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule_onSpecialPowerCreationMethodThunk.cpp,matched,gen-funclet;parent=?onSpecialPowerCreation@SpecialPowerModule@@UAEXXZ;object-symbol=$L1291;moved with its parent from SpecialPowerModule.cpp; retail unwind map binds this address to $L1291
 uw_00c0fece,,0x00C0FECE,8,game/gen_small/uw_gen_000.cpp,matched,gen-funclet;object-symbol=$L4794
 uw_00c0fef0,,0x00C0FEF0,8,game/gen_small/uw_gen_007.cpp,matched,gen-funclet;object-symbol=$L9757
 uw_00c0fef8,,0x00C0FEF8,8,game/gen_small/uw_gen_000.cpp,matched,gen-funclet;object-symbol=$L3154
@@ -155365,7 +155365,7 @@ uw_00c0ff00,,0x00C0FF00,8,game/gen_small/uw_gen_007.cpp,matched,gen-funclet;obje
 uw_00c0ff08,,0x00C0FF08,8,game/gen_small/uw_gen_004.cpp,matched,gen-funclet;object-symbol=$L4168
 uw_00c0ff10,,0x00C0FF10,8,game/gen_small/uw_gen_009.cpp,matched,gen-funclet;object-symbol=$L1618
 uw_00c0ff18,,0x00C0FF18,8,game/gen_small/uw_gen_004.cpp,matched,gen-funclet;object-symbol=$L4664
-uw_00c0ff40,,0x00C0FF40,8,game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule.cpp,matched,gen-funclet;parent=?loadPostProcess@SpecialPowerModule@@MAEXXZ;object-symbol=$L70255
+uw_00c0ff40,,0x00C0FF40,8,game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule_loadPostProcessMethodThunk.cpp,matched,gen-funclet;parent=?loadPostProcess@SpecialPowerModule@@MAEXXZ;object-symbol=$L56816;moved with its parent from SpecialPowerModule.cpp; retail unwind map binds this address to $L56816
 uw_00c0ff60,,0x00C0FF60,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1314
 uw_00c0ff80,,0x00C0FF80,8,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L13718
 uw_00c0ff88,,0x00C0FF88,11,game/gen_small/uw_gen_014.cpp,matched,gen-funclet;object-symbol=$L13870
@@ -156255,8 +156255,8 @@ uw_00c15f70,,0x00C15F70,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;obje
 uw_00c15f90,,0x00C15F90,8,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions.cpp,matched,gen-funclet;parent=?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z;object-symbol=$L109356;eh-state-pin $L108641->$L108648: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L108648;repin-model=claude-opus-5.5;eh-state-pin $L108648->$L108925: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L108925;repin-model=claude-sonnet;eh-state-pin $L108925->$L108930: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L108930;repin-model=sonnet-5.5;eh-state-pin $L108930->$L108935: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L108935;repin-model=claude-sonnet;eh-state-pin $L108526->$L111143: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L111143;repin-model=gpt-6.1-sol;eh-state-pin $L111143->$L111144: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L111144;repin-model=claude-opus-5-5;eh-state-pin $L111144->$L111075: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L111075;repin-model=claude-opus-5-5;eh-state-pin $L111075->$L110958: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110958;repin-model=claude-opus-5-5;eh-state-pin $L110958->$L110951: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110951;repin-model=claude-opus-5-5;eh-state-pin $L110951->$L110914: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110914;repin-model=claude-opus-5-5;eh-state-pin $L110914->$L110904: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110904;repin-model=claude-opus-5-5;eh-state-pin $L110904->$L110788: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110788;repin-model=claude-opus-5-5;eh-state-pin $L110652->$L110598: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110598;repin-model=claude-opus-5-5;eh-state-pin $L110598->$L110694: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110694;repin-model=claude-opus-5-5;eh-state-pin $L110694->$L110204: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110204;repin-model=claude-sonnet-5-5;eh-state-pin $L110204->$L110190: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110190;repin-model=claude-sonnet-5-5;eh-state-pin $L110190->$L110180: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110180;repin-model=claude-sonnet-5-5;eh-state-pin $L110180->$L110168: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110168;repin-model=claude-sonnet-5-5;eh-state-pin $L110168->$L110150: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110150;repin-model=claude-sonnet-5-5;eh-state-pin $L110150->$L110131: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110131;repin-model=claude-sonnet-5-5;eh-state-pin $L110131->$L110100: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110100;repin-model=claude-sonnet-5-5;eh-state-pin $L110100->$L110089: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110089;repin-model=claude-sonnet-5-5;eh-state-pin $L110089->$L110079: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110079;repin-model=claude-sonnet-5-5;eh-state-pin $L110079->$L110072: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110072;repin-model=claude-sonnet-5-5;eh-state-pin $L110072->$L110012: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L110012;repin-model=claude-sonnet-5-5;eh-state-pin $L110012->$L109949: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L109949;repin-model=claude-sonnet-5-5;eh-state-pin $L109949->$L109935: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L109935;repin-model=claude-sonnet-5-5;eh-state-pin $L109935->$L109908: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L109908;repin-model=claude-sonnet-5-5;eh-state-pin $L109908->$L109896: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L109896;repin-model=claude-sonnet-5-5;eh-state-pin $L109896->$L109834: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L109834;repin-model=claude-opus-5-5;eh-state-pin $L109834->$L109627: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L109627;repin-model=claude-sonnet-5-5;eh-state-pin $L109627->$L109585: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L109585;repin-model=deepseek-v4-1-flash;eh-state-pin $L109585->$L109356: retail unwind map (?doTeamIncreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z states [0]) binds this address to $L109356;repin-model=deepseek-v4-1-flash
 uw_00c15fb0,,0x00C15FB0,8,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions.cpp,matched,gen-funclet;parent=?doTeamDecreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z;object-symbol=$L110638
 uw_00c15fd0,,0x00C15FD0,11,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2814
-uw_00c15fdb,,0x00C15FDB,11,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions.cpp,matched,gen-funclet;parent=?doDisplayCinematicText@ScriptActions@@IAEXABVAsciiString@@0H@Z;object-symbol=$L110738
-uw_00c15fe6,,0x00C15FE6,11,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions.cpp,matched,gen-funclet;parent=?doDisplayCinematicText@ScriptActions@@IAEXABVAsciiString@@0H@Z;object-symbol=$L110740
+uw_00c15fdb,,0x00C15FDB,11,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doDisplayCinematicText.cpp,matched,gen-funclet;parent=?doDisplayCinematicText@ScriptActions@@IAEXABVAsciiString@@0H@Z;object-symbol=$L2382;moved with its parent from ScriptActions.cpp; retail unwind map binds this address to $L2382
+uw_00c15fe6,,0x00C15FE6,11,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doDisplayCinematicText.cpp,matched,gen-funclet;parent=?doDisplayCinematicText@ScriptActions@@IAEXABVAsciiString@@0H@Z;object-symbol=$L2384;moved with its parent from ScriptActions.cpp; retail unwind map binds this address to $L2384
 uw_00c15ff1,,0x00C15FF1,11,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L3156
 uw_00c16020,,0x00C16020,8,game/gen_small/uw_gen_005.cpp,matched,gen-funclet;object-symbol=$L7080
 uw_00c16028,,0x00C16028,8,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L2877
@@ -156492,7 +156492,7 @@ uw_00c17260,,0x00C17260,8,game/gen_small/uw_gen_004.cpp,matched,gen-funclet;obje
 uw_00c17268,,0x00C17268,8,game/gen_small/uw_gen_005.cpp,matched,gen-funclet;object-symbol=$L8491
 uw_00c17280,,0x00C17280,8,game/gen_small/uw_gen_007.cpp,matched,gen-funclet;object-symbol=$L8436
 uw_00c172a0,,0x00C172A0,8,game/gen_small/uw_gen_007.cpp,matched,gen-funclet;object-symbol=$L8454
-uw_00c172c0,,0x00C172C0,8,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions.cpp,matched,gen-funclet;parent=?evaluateHasUnits@ScriptConditions@@IAE_NPAVParameter@@@Z;object-symbol=$L88564
+uw_00c172c0,,0x00C172C0,8,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions_evaluateHasUnits_Thunk.cpp,matched,gen-funclet;parent=?evaluateHasUnits@ScriptConditions@@IAE_NPAVParameter@@@Z;object-symbol=$L636;moved with its parent from ScriptConditions.cpp; retail unwind map binds this address to $L636
 uw_00c172e0,,0x00C172E0,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L430
 uw_00c172f3,,0x00C172F3,8,game/gen_small/uw_gen_005.cpp,matched,gen-funclet;object-symbol=$L6483
 uw_00c17310,,0x00C17310,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L403
@@ -156886,7 +156886,7 @@ uw_00c1942b,,0x00C1942B,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;obje
 uw_00c19470,,0x00C19470,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
 uw_00c1947b,,0x00C1947B,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
 uw_00c194a0,,0x00C194A0,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L493
-uw_00c194a8,,0x00C194A8,19,game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp,matched,gen-funclet;parent=?getUiText@ScriptAction@@QAE?AVAsciiString@@XZ;object-symbol=$L65494
+uw_00c194a8,,0x00C194A8,19,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptAction_getUiText_Thunk.cpp,matched,gen-funclet;parent=?getUiText@ScriptAction@@QAE?AVAsciiString@@XZ;object-symbol=$L33319;moved with its parent from Scripts.cpp; retail unwind map binds this address to $L33319
 uw_00c194bb,,0x00C194BB,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L475
 uw_00c19500,,0x00C19500,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;object-symbol=$L315
 uw_00c19508,,0x00C19508,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;object-symbol=$L300
@@ -157484,7 +157484,7 @@ uw_00c1cdab,,0x00C1CDAB,11,game/gen_small/uw_gen_007.cpp,matched,gen-funclet;obj
 uw_00c1cdd0,,0x00C1CDD0,11,game/gen_small/uw_gen_007.cpp,matched,gen-funclet;object-symbol=$L8282
 uw_00c1cdf0,,0x00C1CDF0,8,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L15581
 uw_00c1cdf8,,0x00C1CDF8,11,game/GameEngine/Source/GameLogic/System/RankInfo.cpp,matched,gen-funclet;parent=??1RankInfo@@MAE@XZ;object-symbol=$L43546
-uw_00c1ce20,,0x00C1CE20,8,game/GameEngine/Source/GameLogic/System/RankInfo.cpp,matched,gen-funclet;parent=??1RankInfoStore@@UAE@XZ;object-symbol=$L43626
+uw_00c1ce20,,0x00C1CE20,8,game/GameEngine/Source/GameLogic/System/RankInfoDestructors.cpp,matched,gen-funclet;parent=??1RankInfoStore@@UAE@XZ;object-symbol=$L5922;moved with its parent from RankInfo.cpp; retail unwind map binds this address to $L5922
 uw_00c1ce28,,0x00C1CE28,11,game/gen_small/uw_gen_011.cpp,matched,gen-funclet;object-symbol=$L7585
 uw_00c1ce66,,0x00C1CE66,14,game/gen_small/uw_gen_012.cpp,matched,gen-funclet;object-symbol=$L568
 uw_00c1ce90,,0x00C1CE90,17,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L9711
@@ -162916,8 +162916,8 @@ uw_00c36778,,0x00C36778,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;obje
 uw_00c36780,,0x00C36780,8,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2400
 uw_00c367a0,,0x00C367A0,8,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L15773
 uw_00c367c0,,0x00C367C0,8,game/gen_small/uw_gen_005.cpp,matched,gen-funclet;object-symbol=$L7080
-uw_00c367e0,,0x00C367E0,8,game/GameEngine/Source/GameClient/GUI/Shell/Shell.cpp,matched,gen-funclet;parent=??0Shell@@QAE@XZ;object-symbol=$L51774
-uw_00c367e8,,0x00C367E8,11,game/GameEngine/Source/GameClient/GUI/Shell/Shell.cpp,matched,gen-funclet;parent=??0Shell@@QAE@XZ;object-symbol=$L51775
+uw_00c367e0,,0x00C367E0,8,game/GameEngine/Source/GameClient/GUI/Shell/Shell_ctor_Thunk.cpp,matched,gen-funclet;parent=??0Shell@@QAE@XZ;object-symbol=$L432;moved with its parent from Shell.cpp; retail unwind map binds this address to $L432
+uw_00c367e8,,0x00C367E8,11,game/GameEngine/Source/GameClient/GUI/Shell/Shell_ctor_Thunk.cpp,matched,gen-funclet;parent=??0Shell@@QAE@XZ;object-symbol=$L433;moved with its parent from Shell.cpp; retail unwind map binds this address to $L433
 uw_00c367f3,,0x00C367F3,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
 uw_00c367fe,,0x00C367FE,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
 uw_00c36820,,0x00C36820,8,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L8997
@@ -163408,7 +163408,7 @@ uw_00c390c0,,0x00C390C0,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;obje
 uw_00c390c8,,0x00C390C8,8,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L6410
 uw_00c390d0,,0x00C390D0,8,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L6328
 uw_00c390d8,,0x00C390D8,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;object-symbol=$L315
-uw_00c39100,,0x00C39100,8,game/GameEngine/Source/GameClient/MessageStream/HotKey.cpp,matched,gen-funclet;parent=?translateGameMessage@HotKeyTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z;object-symbol=$L42536
+uw_00c39100,,0x00C39100,8,game/GameEngine/Source/GameClient/MessageStream/HotKeyTranslator_translateGameMessage_Thunk.cpp,matched,gen-funclet;parent=?translateGameMessage@HotKeyTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z;object-symbol=$L6443;moved with its parent from HotKey.cpp; retail unwind map binds this address to $L6443
 uw_00c39108,,0x00C39108,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;object-symbol=$L315
 uw_00c39120,,0x00C39120,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1315
 uw_00c39128,,0x00C39128,8,game/gen_small/uw_gen_000.cpp,matched,gen-funclet;object-symbol=$L4794
@@ -165504,11 +165504,11 @@ uw_00c44dd0,,0x00C44DD0,11,game/gen_small/uw_gen_004.cpp,matched,gen-funclet;obj
 uw_00c44ddb,,0x00C44DDB,11,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L3507
 uw_00c44de6,,0x00C44DE6,11,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L3498
 uw_00c44df1,,0x00C44DF1,11,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2895
-uw_00c44e20,,0x00C44E20,11,game/GameEngine/Source/GameNetwork/nat.cpp,matched,gen-funclet;parent=?notifyUsersOfConnectionDone@NAT@@IAEXH@Z;object-symbol=$L45235
-uw_00c44e2b,,0x00C44E2B,11,game/GameEngine/Source/GameNetwork/nat.cpp,matched,gen-funclet;parent=?notifyUsersOfConnectionDone@NAT@@IAEXH@Z;object-symbol=$L45236
-uw_00c44e36,,0x00C44E36,11,game/GameEngine/Source/GameNetwork/nat.cpp,matched,gen-funclet;parent=?notifyUsersOfConnectionDone@NAT@@IAEXH@Z;object-symbol=$L45237
-uw_00c44e41,,0x00C44E41,11,game/GameEngine/Source/GameNetwork/nat.cpp,matched,gen-funclet;parent=?notifyUsersOfConnectionDone@NAT@@IAEXH@Z;object-symbol=$L45238
-uw_00c44e4c,,0x00C44E4C,11,game/GameEngine/Source/GameNetwork/nat.cpp,matched,gen-funclet;parent=?notifyUsersOfConnectionDone@NAT@@IAEXH@Z;object-symbol=$L45239
+uw_00c44e20,,0x00C44E20,11,game/GameEngine/Source/GameNetwork/NAT_notifyUsersOfConnectionDone.cpp,matched,gen-funclet;parent=?notifyUsersOfConnectionDone@NAT@@IAEXH@Z;object-symbol=$L617;moved with its parent from nat.cpp; retail unwind map binds this address to $L617
+uw_00c44e2b,,0x00C44E2B,11,game/GameEngine/Source/GameNetwork/NAT_notifyUsersOfConnectionDone.cpp,matched,gen-funclet;parent=?notifyUsersOfConnectionDone@NAT@@IAEXH@Z;object-symbol=$L618;moved with its parent from nat.cpp; retail unwind map binds this address to $L618
+uw_00c44e36,,0x00C44E36,11,game/GameEngine/Source/GameNetwork/NAT_notifyUsersOfConnectionDone.cpp,matched,gen-funclet;parent=?notifyUsersOfConnectionDone@NAT@@IAEXH@Z;object-symbol=$L620;moved with its parent from nat.cpp; retail unwind map binds this address to $L620
+uw_00c44e41,,0x00C44E41,11,game/GameEngine/Source/GameNetwork/NAT_notifyUsersOfConnectionDone.cpp,matched,gen-funclet;parent=?notifyUsersOfConnectionDone@NAT@@IAEXH@Z;object-symbol=$L621;moved with its parent from nat.cpp; retail unwind map binds this address to $L621
+uw_00c44e4c,,0x00C44E4C,11,game/GameEngine/Source/GameNetwork/NAT_notifyUsersOfConnectionDone.cpp,matched,gen-funclet;parent=?notifyUsersOfConnectionDone@NAT@@IAEXH@Z;object-symbol=$L622;moved with its parent from nat.cpp; retail unwind map binds this address to $L622
 uw_00c44e80,,0x00C44E80,11,game/gen_small/uw_gen_004.cpp,matched,gen-funclet;object-symbol=$L3691
 uw_00c44e8b,,0x00C44E8B,11,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L3498
 uw_00c44e96,,0x00C44E96,11,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L3516
@@ -165679,8 +165679,8 @@ uw_00c46381,,0x00C46381,11,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;obj
 uw_00c4638c,,0x00C4638C,11,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L3660
 uw_00c46397,,0x00C46397,11,game/gen_small/uw_gen_003.cpp,matched,gen-funclet;object-symbol=$L3642
 uw_00c463a2,,0x00C463A2,11,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L14769
-uw_00c463d0,,0x00C463D0,8,game/GameEngine/Source/GameNetwork/lanapi.cpp,matched,gen-funclet;parent=?RequestChat@LANAPI@@UAEXVUnicodeString@@W4ChatType@LANAPIInterface@@@Z;object-symbol=$L50654
-uw_00c463d8,,0x00C463D8,11,game/GameEngine/Source/GameNetwork/lanapi.cpp,matched,gen-funclet;parent=?RequestChat@LANAPI@@UAEXVUnicodeString@@W4ChatType@LANAPIInterface@@@Z;object-symbol=$L50659
+uw_00c463d0,,0x00C463D0,8,game/GameEngine/Source/GameNetwork/LANAPI_RequestChat_Thunk.cpp,matched,gen-funclet;parent=?RequestChat@LANAPI@@UAEXVUnicodeString@@W4ChatType@LANAPIInterface@@@Z;object-symbol=$L649;moved with its parent from lanapi.cpp; retail unwind map binds this address to $L649
+uw_00c463d8,,0x00C463D8,11,game/GameEngine/Source/GameNetwork/LANAPI_RequestChat_Thunk.cpp,matched,gen-funclet;parent=?RequestChat@LANAPI@@UAEXVUnicodeString@@W4ChatType@LANAPIInterface@@@Z;object-symbol=$L654;moved with its parent from lanapi.cpp; retail unwind map binds this address to $L654
 uw_00c46400,,0x00C46400,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1317
 uw_00c46408,,0x00C46408,11,game/gen_small/uw_gen_013.cpp,matched,gen-funclet;object-symbol=$L8307
 uw_00c46430,,0x00C46430,8,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L14538
@@ -165806,7 +165806,7 @@ uw_00c46d50,,0x00C46D50,8,game/GameEngine/Source/GameNetwork/LANGameInfo.cpp,mat
 uw_00c46d70,,0x00C46D70,8,game/gen_small/uw_gen_014.cpp,matched,gen-funclet;object-symbol=$L11986
 uw_00c46d8e,,0x00C46D8E,14,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L14554
 uw_00c46dc0,,0x00C46DC0,8,game/gen_small/uw_gen_009.cpp,matched,gen-funclet;object-symbol=$L1583
-uw_00c46de0,,0x00C46DE0,8,game/GameEngine/Source/GameNetwork/LANGameInfo.cpp,matched,gen-funclet;parent=?getSlotNum@LANGameInfo@@QAEHVUnicodeString@@@Z;object-symbol=$L47369
+uw_00c46de0,,0x00C46DE0,8,game/GameEngine/Source/GameNetwork/LANGameInfoSlotLookup.cpp,matched,gen-funclet;parent=?getSlotNum@LANGameInfo@@QAEHVUnicodeString@@@Z;object-symbol=$L492;moved with its parent from LANGameInfo.cpp; retail unwind map binds this address to $L492
 uw_00c46e00,,0x00C46E00,8,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2481
 uw_00c46e08,,0x00C46E08,8,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2418
 uw_00c46e10,,0x00C46E10,8,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2472
@@ -166360,7 +166360,7 @@ uw_00c4a216,,0x00C4A216,8,game/gen_small/uw_gen_007.cpp,matched,gen-funclet;obje
 uw_00c4a21e,,0x00C4A21E,8,game/gen_small/uw_gen_007.cpp,matched,gen-funclet;object-symbol=$L12252
 uw_00c4a226,,0x00C4A226,11,game/gen_small/uw_gen_004.cpp,matched,gen-funclet;object-symbol=$L4981
 uw_00c4a231,,0x00C4A231,11,game/gen_small/uw_gen_004.cpp,matched,gen-funclet;object-symbol=$L4981
-uw_00c4a260,,0x00C4A260,8,game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap.cpp,matched,gen-funclet;parent=??1BaseHeightMapRenderObjClass@@UAE@XZ;object-symbol=$L77369
+uw_00c4a260,,0x00C4A260,8,game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMapRenderObjClassDestructorThunk.cpp,matched,gen-funclet;parent=??1BaseHeightMapRenderObjClass@@UAE@XZ;object-symbol=$L1392;moved with its parent from BaseHeightMap.cpp; retail unwind map binds this address to $L1392
 uw_00c4a291,,0x00C4A291,14,game/gen_small/uw_gen_014.cpp,matched,gen-funclet;object-symbol=$L15666
 uw_00c4a29f,,0x00C4A29F,14,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L7318
 uw_00c4a2ad,,0x00C4A2AD,14,game/gen_small/uw_gen_016.cpp,matched,gen-funclet;object-symbol=$L7319
@@ -166427,7 +166427,7 @@ uw_00c4a6d0,,0x00C4A6D0,8,game/GameEngineDevice/Source/W3DDevice/GameClient/came
 uw_00c4a6f0,,0x00C4A6F0,8,game/GameEngineDevice/Source/W3DDevice/GameClient/camerashakesystem.cpp,matched,gen-funclet;parent=??1CameraShakeSystemClass@@QAE@XZ;object-symbol=$L65328;eh-state-pin $L65412->$L65417: retail unwind map (??1CameraShakeSystemClass@@QAE@XZ states [0]) binds this address to $L65417;repin-model=claude-opus-5.5;eh-state-pin $L65417->$L65336: retail unwind map (??1CameraShakeSystemClass@@QAE@XZ states [0]) binds this address to $L65336;repin-model=sonnet-5.5;eh-state-pin $L65336->$L65338: retail unwind map (??1CameraShakeSystemClass@@QAE@XZ states [0]) binds this address to $L65338;repin-model=claude-sonnet;eh-state-pin $L65338->$L65328: retail unwind map (??1CameraShakeSystemClass@@QAE@XZ states [0]) binds this address to $L65328;repin-model=claude-sonnet
 uw_00c4a710,,0x00C4A710,11,game/GameEngineDevice/Source/W3DDevice/GameClient/camerashakesystem.cpp,matched,gen-funclet;parent=?Add_Camera_Shake@CameraShakeSystemClass@@QAEXABVVector3@@MMM@Z;object-symbol=$L65351;eh-state-pin $L65435->$L65440: retail unwind map (?Add_Camera_Shake@CameraShakeSystemClass@@QAEXABVVector3@@MMM@Z states [0]) binds this address to $L65440;repin-model=claude-opus-5.5;eh-state-pin $L65440->$L65359: retail unwind map (?Add_Camera_Shake@CameraShakeSystemClass@@QAEXABVVector3@@MMM@Z states [0]) binds this address to $L65359;repin-model=sonnet-5.5;eh-state-pin $L65359->$L65361: retail unwind map (?Add_Camera_Shake@CameraShakeSystemClass@@QAEXABVVector3@@MMM@Z states [0]) binds this address to $L65361;repin-model=claude-sonnet;eh-state-pin $L65361->$L65351: retail unwind map (?Add_Camera_Shake@CameraShakeSystemClass@@QAEXABVVector3@@MMM@Z states [0]) binds this address to $L65351;repin-model=claude-sonnet
 uw_00c4a730,,0x00C4A730,8,game/GameEngineDevice/Source/W3DDevice/GameClient/camerashakesystem.cpp,matched,gen-funclet;parent=?Timestep@CameraShakeSystemClass@@QAEXM@Z;object-symbol=$L65411;eh-state-pin $L65495->$L65500: retail unwind map (?Timestep@CameraShakeSystemClass@@QAEXM@Z states [0]) binds this address to $L65500;repin-model=claude-opus-5.5;eh-state-pin $L65500->$L65419: retail unwind map (?Timestep@CameraShakeSystemClass@@QAEXM@Z states [0]) binds this address to $L65419;repin-model=sonnet-5.5;eh-state-pin $L65419->$L65421: retail unwind map (?Timestep@CameraShakeSystemClass@@QAEXM@Z states [0]) binds this address to $L65421;repin-model=claude-sonnet;eh-state-pin $L65421->$L65411: retail unwind map (?Timestep@CameraShakeSystemClass@@QAEXM@Z states [0]) binds this address to $L65411;repin-model=claude-sonnet
-uw_00c4a770,,0x00C4A770,8,game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMap.cpp,matched,gen-funclet;parent=??1HeightMapRenderObjClass@@UAE@XZ;object-symbol=$L67439
+uw_00c4a770,,0x00C4A770,8,game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRenderObjClassDestructorThunk.cpp,matched,gen-funclet;parent=??1HeightMapRenderObjClass@@UAE@XZ;object-symbol=$L397;moved with its parent from HeightMap.cpp; retail unwind map binds this address to $L397
 uw_00c4a790,,0x00C4A790,8,game/gen_small/uw_gen_005.cpp,matched,gen-funclet;object-symbol=$L8780
 uw_00c4a798,,0x00C4A798,8,game/gen_small/uw_gen_005.cpp,matched,gen-funclet;object-symbol=$L8780
 uw_00c4a7a0,,0x00C4A7A0,8,game/gen_small/uw_gen_009.cpp,matched,gen-funclet;object-symbol=$L1661
@@ -166686,8 +166686,8 @@ uw_00c4ba90,,0x00C4BA90,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;obje
 uw_00c4ba98,,0x00C4BA98,8,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2381
 uw_00c4bac0,,0x00C4BAC0,8,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayString.cpp,matched,gen-funclet;parent=?computeExtents@W3DDisplayString@@IAEXXZ;object-symbol=$L46662;eh-state-pin $L45910->$L45915: retail unwind map (?computeExtents@W3DDisplayString@@IAEXXZ states [0]) binds this address to $L45915;repin-model=claude-opus-5.5;eh-state-pin $L45915->$L46662: retail unwind map (?computeExtents@W3DDisplayString@@IAEXXZ states [0]) binds this address to $L46662;repin-model=gpt-6.1-sol
 uw_00c4bae0,,0x00C4BAE0,8,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L17137
-uw_00c4bb00,,0x00C4BB00,8,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayStringManager.cpp,matched,gen-funclet;parent=?postProcessLoad@W3DDisplayStringManager@@UAEXXZ;object-symbol=$L45022
-uw_00c4bb08,,0x00C4BB08,8,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayStringManager.cpp,matched,gen-funclet;parent=?postProcessLoad@W3DDisplayStringManager@@UAEXXZ;object-symbol=$L45025
+uw_00c4bb00,,0x00C4BB00,8,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayStringManager_postProcessLoadMethodThunk.cpp,matched,gen-funclet;parent=?postProcessLoad@W3DDisplayStringManager@@UAEXXZ;object-symbol=$L1373;moved with its parent from W3DDisplayStringManager.cpp; retail unwind map binds this address to $L1373
+uw_00c4bb08,,0x00C4BB08,8,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayStringManager_postProcessLoadMethodThunk.cpp,matched,gen-funclet;parent=?postProcessLoad@W3DDisplayStringManager@@UAEXXZ;object-symbol=$L1377;moved with its parent from W3DDisplayStringManager.cpp; retail unwind map binds this address to $L1377
 uw_00c4bb20,,0x00C4BB20,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
 uw_00c4bb2b,,0x00C4BB2B,8,game/gen_small/uw_gen_000.cpp,matched,gen-funclet;object-symbol=$L4794
 uw_00c4bb50,,0x00C4BB50,8,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L13584
@@ -167514,9 +167514,9 @@ uw_00c50958,,0x00C50958,14,game/gen_small/uw_gen_013.cpp,matched,gen-funclet;obj
 uw_00c50966,,0x00C50966,14,game/gen_small/uw_gen_013.cpp,matched,gen-funclet;object-symbol=$L9531
 uw_00c50990,,0x00C50990,14,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDraw.cpp,matched,gen-funclet;parent=?getClassMemoryPool@W3DTreeDraw@@CAPAVMemoryPool@@XZ;object-symbol=$L62951
 uw_00c509b0,,0x00C509B0,8,game/gen_small/uw_gen_011.cpp,matched,gen-funclet;object-symbol=$L7044
-uw_00c509b8,,0x00C509B8,11,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDraw.cpp,matched,gen-funclet;parent=??0W3DTreeDrawModuleData@@QAE@XZ;object-symbol=$L62663
-uw_00c509c3,,0x00C509C3,11,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDraw.cpp,matched,gen-funclet;parent=??0W3DTreeDrawModuleData@@QAE@XZ;object-symbol=$L62664
-uw_00c509ce,,0x00C509CE,11,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDraw.cpp,matched,gen-funclet;parent=??0W3DTreeDrawModuleData@@QAE@XZ;object-symbol=$L62665
+uw_00c509b8,,0x00C509B8,11,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDrawModuleData.cpp,matched,gen-funclet;parent=??0W3DTreeDrawModuleData@@QAE@XZ;object-symbol=$L945;moved with its parent from W3DTreeDraw.cpp; retail unwind map binds this address to $L945
+uw_00c509c3,,0x00C509C3,11,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDrawModuleData.cpp,matched,gen-funclet;parent=??0W3DTreeDrawModuleData@@QAE@XZ;object-symbol=$L946;moved with its parent from W3DTreeDraw.cpp; retail unwind map binds this address to $L946
+uw_00c509ce,,0x00C509CE,11,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDrawModuleData.cpp,matched,gen-funclet;parent=??0W3DTreeDrawModuleData@@QAE@XZ;object-symbol=$L947;moved with its parent from W3DTreeDraw.cpp; retail unwind map binds this address to $L947
 uw_00c509d9,,0x00C509D9,11,game/gen_small/uw_gen_012.cpp,matched,gen-funclet;object-symbol=$L544
 uw_00c50a00,,0x00C50A00,8,game/gen_small/uw_gen_011.cpp,matched,gen-funclet;object-symbol=$L7044
 uw_00c50a08,,0x00C50A08,11,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDraw.cpp,matched,gen-funclet;parent=??1W3DTreeDrawModuleData@@UAE@XZ;object-symbol=$L62749
@@ -167897,7 +167897,7 @@ uw_00c52bf3,,0x00C52BF3,11,game/gen_small/uw_gen_012.cpp,matched,gen-funclet;obj
 uw_00c52c20,,0x00C52C20,8,game/gen_small/uw_gen_011.cpp,matched,gen-funclet;object-symbol=$L5859
 uw_00c52c4f,,0x00C52C4F,11,game/gen_small/uw_gen_012.cpp,matched,gen-funclet;object-symbol=$L530
 uw_00c52c80,,0x00C52C80,8,game/gen_small/uw_gen_015.cpp,matched,gen-funclet;object-symbol=$L15803
-uw_00c52ca0,,0x00C52CA0,11,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp,matched,gen-funclet;parent=?Load_Geom@W3DShadowGeometryManager@@QAEHPAVRenderObjClass@@PBD@Z;object-symbol=$L69971;model=openai-codex/gpt-6-sol
+uw_00c52ca0,,0x00C52CA0,11,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DShadowGeometryManager_Load_Geom_Thunk.cpp,matched,gen-funclet;parent=?Load_Geom@W3DShadowGeometryManager@@QAEHPAVRenderObjClass@@PBD@Z;model=openai-codex/gpt-6-sol;object-symbol=$L590;moved with its parent from W3DVolumetricShadow.cpp; retail unwind map binds this address to $L590
 uw_00c52cc0,,0x00C52CC0,11,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DShadowGeometryMesh_buildPolygonNormalsMethodThunk.cpp,matched,gen-funclet;parent=?buildPolygonNormals@W3DShadowGeometryMesh@@QAEXXZ;object-symbol=$L1915;model=openai-codex/gpt-6-sol;retail-EH=0x007BD322->0x00C52CCB->FuncInfo0x00E42434->UnwindMap0x00E4242C->0x00C52CC0;funclet-rehome-model=gpt-6.1-sol;eh-state-pin $L370->$L1915: retail unwind map (?buildPolygonNormals@W3DShadowGeometryMesh@@QAEXXZ states [0]) binds this address to $L1915;repin-model=codex
 uw_00c52ce0,,0x00C52CE0,8,game/gen_small/uw_gen_000.cpp,matched,gen-funclet;object-symbol=$L4413
 uw_00c52d00,,0x00C52D00,8,game/gen_small/uw_gen_009.cpp,matched,gen-funclet;object-symbol=$L1661

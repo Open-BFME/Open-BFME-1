@@ -3124,62 +3124,7 @@ void ScriptActions::doInGamePopupMessage( const AsciiString& message, Int x, Int
 /** doDisplayCinematicText */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doDisplayCinematicText_Thunk.cpp
-// ?doDisplayCinematicText@ScriptActions@@IAEXABVAsciiString@@0H@Z present-unmatched
-void ScriptActions::doDisplayCinematicText(const AsciiString& displayText, const AsciiString& fontType, Int timeInSeconds)
-{
-	// set the text
-	UnicodeString uStr = TheGameText->fetch( displayText );
-	AsciiString aStr;
-	aStr.translate( uStr );
-	TheDisplay->setCinematicText( aStr );
-
-	// Gets the font info from parsing through fontType
-
-	// get the font name
-	AsciiString fontName = AsciiString::TheEmptyString;
-	char buf[256];
-	char *c;
-	strcpy(buf, fontType.str());
-	for( c = buf; c != '\0'; *c++ )
-	{
-		if( *c != ' ' && *c++ != '-' ) 
-			fontName.concat(c);
-		else
-			break;
-	}
-	while( *c != ':' )
-		*c++;
-	*c++;  // eat through " - Size:"
-
-	// get font size
-	AsciiString fontSize = AsciiString::TheEmptyString;
-	for( ; *c != '\0'; *c++ )
-	{
-		if( *c != '\0' && *c != ' ' )
-		{
-			fontSize.concat( *c );
-		}
-		else
-		{
-			break;
-		}
-	}
-	Int size = atoi( fontSize.str() );
-
-	// get font fold
-	Bool bold = FALSE;
-	if( fontType.endsWith( "[Bold]" ) )
-		bold = TRUE;
-
-	// phew, now set as new font
-	GameFont *font = TheFontLibrary->getFont( fontName, 
-		TheGlobalLanguageData->adjustFontSize(size), bold );
-	TheDisplay->setCinematicFont( font );
-
-	// set time
-	Int frames = LOGICFRAMES_PER_SECOND * timeInSeconds;
-	TheDisplay->setCinematicTextFrames( frames );
-}
+// ?doDisplayCinematicText@ScriptActions@@IAEXABVAsciiString@@0H@Z: retail body 0x002F3BD0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doDisplayCinematicText.cpp; the Zero Hour body here was a second strong definition.
 //-------------------------------------------------------------------------------------------------
 /** doCameoFlash */
 //-------------------------------------------------------------------------------------------------

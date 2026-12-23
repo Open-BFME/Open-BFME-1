@@ -2252,29 +2252,7 @@ Int ScriptAction::getUiStrings(AsciiString strings[MAX_PARMS])
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptAction_getUiText_Thunk.cpp
-// ?getUiText@ScriptAction@@QAE?AVAsciiString@@XZ present-unmatched
-AsciiString ScriptAction::getUiText(void)
-{
-	AsciiString uiText;
-	AsciiString strings[MAX_PARMS];
-	Int numStrings = getUiStrings(strings);
-	Int i;
-
-	if (m_hasWarnings) {
-		uiText = "[???]";
-	}
-
-	for (i=0; i<MAX_PARMS; i++) {
-		if (i<numStrings) {
-			uiText.concat(strings[i]);
-		}
-		if (i<m_numParms) {
-			uiText.concat(m_parms[i]->getUiText());
-		}
-	}
-
-	return uiText;
-}
+// ?getUiText@ScriptAction@@QAE?AVAsciiString@@XZ: retail body 0x00356340 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptAction_getUiText_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 /**
 * ScriptAction::WriteActionDataChunk - Writes an Action chunk.

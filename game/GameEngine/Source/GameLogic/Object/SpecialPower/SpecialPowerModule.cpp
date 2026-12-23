@@ -149,43 +149,7 @@ void SpecialPowerModule::resolveSpecialPower( void )
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/SpecialPowerModule_onSpecialPowerCreationMethodThunk.cpp
-// ?onSpecialPowerCreation@SpecialPowerModule@@UAEXXZ present-unmatched
-void SpecialPowerModule::onSpecialPowerCreation( void )
-{
-	// THIS gets called by addScience(), that is, when the General has purchased a new special power, 
-	// and this module is thus activated.
-
-	// start a power recharge going
-	startPowerRecharge();
-
-	// Dustin wants these special powers to start ready to fire, 
-	// so here (and only here) we will expressly set them to ready-now.
-	if ( getSpecialPowerTemplate()->isSharedNSync())
-	{
-		Player *player = getObject()->getControllingPlayer();
-		if ( player )
-		{
-			player->expressSpecialPowerReadyFrame( getSpecialPowerTemplate(), TheGameLogic->getFrame() );
-			m_availableOnFrame = player->getOrStartSpecialPowerReadyFrame( getSpecialPowerTemplate() );
-		}
-	}
-
-	// Some Special powers need to be activated by an Upgrade, so prevent the timer from going until then
-	const SpecialPowerModuleData *md = getSpecialPowerModuleData();
-	if( md->m_startsPaused )
-		pauseCountdown( TRUE );
-
-	// add this weapon to the UI if it has a public timer for all to see
-	if( getSpecialPowerModuleData()->m_specialPowerTemplate->hasPublicTimer() == TRUE &&
-			getObject()->getControllingPlayer() &&
-			getObject()->isKindOf( KINDOF_STRUCTURE ) )
-	{
-		TheInGameUI->addSuperweapon( getObject()->getControllingPlayer()->getPlayerIndex(), 
-																 getPowerName(), 
-																 getObject()->getID(), 
-																 getSpecialPowerModuleData()->m_specialPowerTemplate );
-	}
-}
+// ?onSpecialPowerCreation@SpecialPowerModule@@UAEXXZ: retail body 0x00269600 lives in game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule_onSpecialPowerCreationMethodThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -636,34 +600,4 @@ void SpecialPowerModule::xfer( Xfer *xfer )
 /** Load post process */
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/SpecialPowerModule_loadPostProcessMethodThunk.cpp
-// ?loadPostProcess@SpecialPowerModule@@MAEXXZ present-unmatched
-void SpecialPowerModule::loadPostProcess( void )
-{
-
-	// extend base class
-	BehaviorModule::loadPostProcess();
-
-
-
-	// Now, if we find that we have just come into being, 
-	// but there is already a science granted for our shared superweapon,
-	// lets make sure TheIngameUI knows about our public timer
-	// add this weapon to the UI if it has a public timer for all to see
-	if( m_pausedCount == 0 &&
-			getSpecialPowerTemplate()->isSharedNSync() == TRUE &&
-			getSpecialPowerTemplate()->hasPublicTimer() == TRUE &&
-			getObject()->getControllingPlayer() &&
-			getObject()->isKindOf( KINDOF_STRUCTURE ) )
-	{
-		TheInGameUI->addSuperweapon( getObject()->getControllingPlayer()->getPlayerIndex(), 
-																 getPowerName(), 
-																 getObject()->getID(), 
-																 getSpecialPowerModuleData()->m_specialPowerTemplate );
-	}
-
-
-
-
-
-
-}  // end loadPostProcess
+// ?loadPostProcess@SpecialPowerModule@@MAEXXZ: retail body 0x0026A1A0 lives in game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule_loadPostProcessMethodThunk.cpp; the Zero Hour body here was a second strong definition.

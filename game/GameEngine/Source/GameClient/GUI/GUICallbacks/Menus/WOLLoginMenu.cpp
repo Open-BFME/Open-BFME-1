@@ -276,28 +276,10 @@ Bool GameSpyLoginPreferences::write( void )
 }
 #endif
 // byte-exact reconstruction: game/GameEngine/Source/Common/GameSpyLoginPreferences_getDateForEmail_Thunk.cpp
-// ?getDateForEmail@GameSpyLoginPreferences@@QAE?AVAsciiString@@V2@AAV2@11@Z present-unmatched
-AsciiString GameSpyLoginPreferences::getDateForEmail( AsciiString email, AsciiString &month, AsciiString &date, AsciiString &year )
-{
-	if ( m_emailDateMap.find(email) == m_emailDateMap.end() )
-		return AsciiString::TheEmptyString;
-	AsciiString fullDate = m_emailDateMap[email];
-	if(fullDate.getLength() != 8)
-		return AsciiString::TheEmptyString;
-	month.format("%c%c", fullDate.getCharAt(0), fullDate.getCharAt(1));
-	date.format("%c%c", fullDate.getCharAt(2), fullDate.getCharAt(3));
-	year.format("%c%c%c%c", fullDate.getCharAt(4), fullDate.getCharAt(5), fullDate.getCharAt(6), fullDate.getCharAt(7));
-	return m_emailDateMap[email];
-}
+// ?getDateForEmail@GameSpyLoginPreferences@@QAE?AVAsciiString@@V2@AAV2@11@Z: retail body 0x000813D0 lives in game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_getDateForEmail_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/GameSpyLoginPreferences_getPasswordForEmail_Thunk.cpp
-// ?getPasswordForEmail@GameSpyLoginPreferences@@QAE?AVAsciiString@@V2@@Z present-unmatched
-AsciiString GameSpyLoginPreferences::getPasswordForEmail( AsciiString email )
-{
-	if ( m_emailPasswordMap.find(email) == m_emailPasswordMap.end() )
-		return AsciiString::TheEmptyString;
-	return m_emailPasswordMap[email];
-}
+// ?getPasswordForEmail@GameSpyLoginPreferences@@QAE?AVAsciiString@@V2@@Z: retail body 0x000815F0 lives in game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_getPasswordForEmail_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ?getNicksForEmail@GameSpyLoginPreferences@@QAE?AV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@VAsciiString@@@Z: retail body 0x00082660 lives in game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_getNicksForEmail_Thunk.cpp; the Zero Hour body here was a second strong definition.
 

@@ -163,20 +163,7 @@ RankInfo::~RankInfo()
 
 //-----------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/System/RankInfoDestructors.cpp
-// ??1RankInfoStore@@UAE@XZ present-unmatched
-RankInfoStore::~RankInfoStore()
-{
-	Int level;
-	for (level =0; level < getRankLevelCount(); level++)
-	{
-		RankInfo* ri = m_rankInfos[level];
-		if (ri)
-		{
-			ri->deleteInstance();
-		}
-	}
-	m_rankInfos.clear();
-}
+// ??1RankInfoStore@@UAE@XZ: retail body 0x003A0BA0 lives in game/GameEngine/Source/GameLogic/System/RankInfoDestructors.cpp; the Zero Hour body here was a second strong definition.
 
 
 //-----------------------------------------------------------------------------
