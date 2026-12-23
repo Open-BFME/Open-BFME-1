@@ -37728,7 +37728,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008790b0@@YAHH@Z,,0x008790B0,72,game/GameEngine/Source/Common/D008790B0RandomSeed.cpp,matched,Open-BFME5 random state step with reset seed
 ?d_008794c0@@YAXHPAH@Z,,0x008794C0,58,game/GameEngine/Source/Common/D008794C0RegistryStatus.cpp,matched,Open-BFME5 registry status wrapper
 ?d_00880020@@YAXXZ,,0x00880020,168,game/gen_asm/d_0087af30.asm,matched,gen-dump;ghidra=FUN_00c80020
-?d_00880780@@YAXXZ,,0x00880780,468,game/gen_asm/d_0087af30.asm,matched,gen-dump;ghidra=FUN_00c80780
 ?d_00881ca0@@YAPAXII@Z,,0x00881CA0,52,game/GameEngine/Source/Common/System/Rva00881CA0.cpp,matched,
 ?d_00881ce0@@YAPAXII@Z,,0x00881CE0,52,game/GameEngine/Source/Common/System/Rva00881CA0.cpp,matched,
 ?d_00881d20@@YAXPAX@Z,,0x00881D20,29,game/GameEngine/Source/Common/System/Rva00881D70CrtShims.cpp,matched,guarded free forwarder; skips null and CRT onexitbegin sentinel 0x01357214; stack twin 0x00881CE0/0x00881D90 family;model=muse-spark-1.3-contributor
@@ -173474,3 +173473,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?DescribeObject@@YA?AVAsciiString@@PBVObject@@@Z,,0x001C4310,575,game/GameEngine/Source/GameLogic/Object/DescribeObject.cpp,matched,Real C++ replaces a byte dump with a wrong Player getter name; Zero Hour Object.cpp DescribeObject with BFME's player index and display name; format strings and ILT 0x0000D08A pin prove the identity; BFME 2 donor Object.cpp;model=claude-opus-5-6;host=vm
 ?rva00205AC0@ShareExperienceBehavior@@UAEXM@Z,,0x00205AC0,630,game/GameEngine/Source/GameLogic/Object/Behavior/ShareExperienceBehaviorRva00205AC0.cpp,matched,Real C++ replaces a byte dump with a wrong destructor name; interface slot 0 of vtable 0x010A5FC0 through ILT 0x000477E9; shares scaled experience with objects in range; BFME 2 donor ShareExperienceBehavior.cpp rva00480093;model=claude-opus-5-6;host=vm
 ?rva00762F40@W3DModelDraw@@UAE_N_N@Z,,0x00762F40,590,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawRva00762F40.cpp,matched,Particle bone update; replaces the byte dump; ILT 0x0003D974 contradicts the Zero Hour name;model=claude-opus-5-6;host=vm
+?parseGeometryOther@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z,,0x00880780,468,game/GameEngine/Source/Common/System/GeometryParseOther.cpp,matched,GeometryInfo::parseGeometryOther; FieldParse rows 0x010913E0 and 0x01091A30 name GeometryOther; Open BFME 2 twin GeometryParseOther.cpp at 0x006C01B0; all GeometryInfo callees visible in the unit;model=claude-opus-5-6;host=vm
