@@ -1,5 +1,6 @@
-// ?deleteLoadScreen@GameLogic@@QAEXXZ
-// partial score=0.55 date=2026-09-26
+// ?rva0038D100@GameLogic@@QAE_NXZ
+// partial score=0.998 date=2026-12-23
+// ?rva0038D100@GameLogic@@QAE_NXZ
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 //
 // GameLogic method at retail 0x0038D100 (1516 B including its 8-entry mode
@@ -166,7 +167,7 @@ public:
 	char m_pad004[0x111 - 0x004];
 	Bool m_field111;                                                      // +0x111
 	char m_pad112[0x138 - 0x112];
-	Int m_field138;                                                       // +0x138
+	Int m_field138; Int pct() const { return m_field138; }                                                       // +0x138
 };
 
 class GameWindowTransitionsHandler
@@ -185,6 +186,7 @@ public:
 	void rva004893C0(void);                                               // sets +0x55
 	void rva004893D0(void);                                               // clears +0x55
 	void rva00489410(void);
+	void rva004893E0(void);
 };
 
 extern GameWindowTransitionsHandler *TheTransitionHandler;
@@ -194,13 +196,19 @@ extern GameWindowTransitionsHandler *TheTransitionHandler;
 class Rva00382960
 {
 public:
-	Rva00382960(void);
+	__declspec(noinline) Rva00382960(void);
 	~Rva00382960(void)
 	{
 		if (TheTransitionHandler)
 			TheTransitionHandler->rva00489410();
 	}
 };
+
+inline __declspec(noinline) Rva00382960::Rva00382960(void)
+{
+	if (TheTransitionHandler)
+		TheTransitionHandler->rva004893E0();
+}
 
 class WindowManager
 {
@@ -342,7 +350,7 @@ Bool GameLogic::rva0038D100(void)
 				TheTransitionHandler->rva004893C0();
 				TheTransitionHandler->vslot14();
 			}
-			while (TheDisplay->vslotF0() && TheDisplay->m_field138 < 100 && !TheTransitionHandler->isFinished())
+			while (TheDisplay->vslotF0() && TheDisplay->pct() < 100 && !TheTransitionHandler->isFinished())
 			{
 				TheGameEngine->vslot40();
 				Sleep(1);
@@ -365,7 +373,7 @@ Bool GameLogic::rva0038D100(void)
 					{
 						TheTransitionHandler->setGroup("FadeWholeScreen", false);
 						TheTransitionHandler->rva004893C0();
-						while (TheDisplay->vslotF0() && TheDisplay->m_field138 < 100 && !TheTransitionHandler->isFinished())
+						while (TheDisplay->vslotF0() && TheDisplay->pct() < 100 && !TheTransitionHandler->isFinished())
 						{
 							TheGameEngine->vslot40();
 							Sleep(5);
@@ -400,7 +408,7 @@ Bool GameLogic::rva0038D100(void)
 					TheTransitionHandler->setGroup("FadeWholeScreen", false);
 					TheTransitionHandler->rva004893C0();
 					TheTransitionHandler->vslot14();
-					while (TheDisplay->vslotF0() && TheDisplay->m_field138 < 100 && !TheTransitionHandler->isFinished())
+					while (TheDisplay->vslotF0() && TheDisplay->pct() < 100 && !TheTransitionHandler->isFinished())
 					{
 						TheGameEngine->vslot40();
 						Sleep(5);
@@ -418,7 +426,7 @@ Bool GameLogic::rva0038D100(void)
 					{
 						TheTransitionHandler->setGroup("FadeWholeScreen", false);
 						TheTransitionHandler->vslot14();
-						while (TheDisplay->vslotF0() && TheDisplay->m_field138 < 100 && !TheTransitionHandler->isFinished())
+						while (TheDisplay->vslotF0() && TheDisplay->pct() < 100 && !TheTransitionHandler->isFinished())
 						{
 							TheGameEngine->vslot40();
 							Sleep(1);
