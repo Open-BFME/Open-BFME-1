@@ -22710,5 +22710,15 @@
   "after_sha256": "8eb73c36c06c703f5d94478893a524a65eef59f0cf80c5ebe3a3a22ad6b3d438",
   "evidence": "targets/game/reverse/identity_evidence/001d9630-method-name.md",
   "reason": "retail's thunk table contradicts ?doStuffToObj@GenericObjectCreationNugget@@ with this ABI in every plausible spelling, so the method keeps its address; the source comment records the Zero Hour and BFME 2 name"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001d88c0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Rva001D88C0NuggetReallyCreate.cpp",
+  "old_name": "doStuffToObj",
+  "new_name": "rva001D9630",
+  "before_sha256": "8b817091cb0ffdddf98f69cf9487eb9dcf14236599882e510a1160e29ed20185",
+  "after_sha256": "41a297d1b046a1487f092f4c5c8e1bdcb5421cb084b358aa6acc35a2e4b69ba6",
+  "evidence": "targets/game/reverse/identity_evidence/001d9630-method-name.md",
+  "reason": "the callee landed at 0x001D9630 under its address name because retail's thunk table contradicts the doStuffToObj spelling; this caller uses the landed name"
  }
 ]
