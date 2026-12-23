@@ -81566,6 +81566,7 @@ name,address,notes
 ?d_009d8c30@@YAXXZ,0x009D8C30,Legacy address-only compatibility for retired dump referenced by d_009cf9a0.asm; no type identity claim
 ?d_009d9110@@YAXXZ,0x009D9110,Address-only compatibility for withdrawn dump; native rva009D9110 static (game/GameEngine/Source/Common/Gen009D9360.cpp); game/gen_asm/d_009d9a30.asm still calls this name
 ?d_009d9160@@YAXXZ,0x009D9160,Address-only compatibility for withdrawn dump; native rva009D9160 body (game/Libraries/Source/xfer/xfer_debug.cpp); game/gen_asm/d_009d9a30.asm still calls this name
+?d_009d9d90@@YAXXZ,0x009D9D90,Address-only compatibility for withdrawn dump; native _bfme_dumpXferStream body (game/Libraries/Source/xfer/XferDumpStream.cpp); game/gen_asm/d_00384fd0.asm still calls this name
 ?d_009f2ae0@@YAXXZ,0x009F2AE0,legacy address-only alias of ?link@PartitionFilter@@QAEPAV1@PAV1@@Z; AIPlayerFindSupplyCenter.cpp and 18 game/gen_asm files still names this symbol after the dump conversion
 ?d_009f4900@@YAXXZ,0x009F4900,Address-only compatibility for the retired dump name; game/Libraries/Source/partitionmanager/Gen009F5040Handle.cpp still calls it; body is Gen009F5040::calculate_009F4900
 ?d_009f4ed0@@YAXXZ,0x009F4ED0,legacy address-only alias of ?RemoveAllObjects@PartitionManagerImpl@@QAEXXZ; game/GameEngine/Source/Common/Bfme/T_009F4FB0.cpp still names this symbol after the dump conversion
@@ -87211,6 +87212,7 @@ name,address,notes
 ?push_back@?$vector@UGenNode_006fa270@@V?$allocator@UGenNode_006fa270@@@_STL@@@_STL@@QAEXABUGenNode_006fa270@@@Z,0x006FA960,Address-derived intrusive handle binding; complete helper and call ABI verified in targets/game/reverse/identity_evidence/006fa9b0-render-count-recovery.md
 ?push_back@?$vector@URva0013E5D0Nugget@@V?$allocator@URva0013E5D0Nugget@@@_STL@@@_STL@@QAEXABURva0013E5D0Nugget@@@Z,0x000311FB,retail call target decoded from addModuleInfo object relocation
 ?push_back@?$vector@URva00746420Record@@V?$allocator@URva00746420Record@@@_STL@@@_STL@@QAEXABURva00746420Record@@@Z,0x00044495,retail ILT 0x00044495 routes to vector push_back body 0x007463A0; 24-byte record payload proven by 0x007416E0
+?push_back@?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z,0x00755F10,ILT-confirmed 12-byte vector push_back shared with AnimSet; called through thunk 0x00008F17 from 0x009D9D90
 ?push_back@?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAEXABVAsciiString@@@Z,0x00032317,Open-BFME5 ILT thunk to body 0x000638C0 - a second per-TU copy of the same template the ledger already matches at 0x00757E20; ?addPublicBone@ModelConditionInfo@@QBEXABVAsciiString@@@Z at 0x00772BF0 appends through it
 ?push_back@BFMECRCStreamList@@QAEXABQAVBfmeByteStream@@@Z,0x00387F20,processLogicCRC 0x0038B4D7 passes address of CRCRecord+0x10 stream into GameLogic+0x4C list via 0x0001DEBC; 45B existing STLport pointer-list body has same 12B node and copied four-byte pointer
 ?push_back@PathVector@@QAEXABUCoord3D@@@Z,0x00035F8F,local vector view alias to the retail Coord3D push_back ILT
@@ -88843,6 +88845,8 @@ name,address,notes
 ?swapWith@SidesInfoAssignmentTemp@@QAEXPAVSidesInfo@@@Z,0x00196130,temporary swap helper used by SidesInfo assignment wrapper at 0x0019AFF0
 ?switchToContext@ControlBar@@IAEXW4ControlBarContext@@PAVDrawable@@@Z,0x000329D4,Open-BFME7: incremental-link thunk for the real body at 0x0049E780 (int3-bounded start; reads m_currContext at +0x60 and m_currentSelectedDrawable at +0x5C); the ledger row for this name sits at 0x0049E901 which is inside that body
 ?tagAt@XmlNameSlotList@@QAEPBDH@Z,0x0035EF60,pin for Rva002E2970 applyNameFlags
+?taggedIndent@@YAXPAVFile@@H@Z,0x009D9160,file-static tab indent of the save stream text dump 0x009D9D90; same body as rva009D9160 in xfer_debug.cpp
+?taggedPrint@@YAXPAVFile@@PBDZZ,0x009D9110,file-static formatted write of the save stream text dump 0x009D9D90; same body as rva009D9110 in Gen009D9360.cpp
 ?tail003C12A0@Transfer003C3D90@@QAEXPAVXfer@@@Z,0x003C12A0,Address-derived body ABI; Aligned call 003C3ED7 passes xfer with ecx owner; ret 4 and callee_protos confirm thiscall
 ?tail@Gen_00417cb0@@QAEXPAX@Z,0x00417A70,Open-BFME5 address-derived name; tail-jmp target of 0x00417CB0 via ILT 0x000294B5; identity not asserted
 ?tail@Rva0024CD10@@QAEXXZ,0x000133EF,assigned-body helper for Rva0024CD10
