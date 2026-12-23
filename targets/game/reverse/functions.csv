@@ -37580,7 +37580,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_005847f0@@YAXXZ,,0x005847F0,205,game/gen_asm/d_00572210.asm,matched,gen-dump;bounds=high
 ?d_005850b0@@YAXXZ,,0x005850B0,1,game/GameEngine/Source/Common/Rva005850B0.cpp,matched,carved one-byte ret body; ret plus int3 boundary; address-derived identity
 ?d_00585750@@YAXXZ,,0x00585750,1,game/GameEngine/Source/Common/Rva00585750Empty.cpp,matched,carved boundary contains only ret; no semantic identity evidence
-?d_00587e40@@YAXXZ,,0x00587E40,477,game/gen_asm/d_0057da50.asm,matched,gen-dump;ghidra=FUN_00987e40
 ?d_0058801d@@YAXXZ,,0x0058801D,31,game/gen_asm/d_0057da50.asm,matched,gen-dump;ghidra=Catch@0098801d
 ?d_005880c0@@YAXXZ,,0x005880C0,1167,game/gen_asm/d_00499050.asm,matched,gen-dump;carved start=rel32-call/jmp end=ret+int3 callers=1
 ?d_0058a080@@YAXXZ,,0x0058A080,8,game/gen_asm/d_0057da50.asm,matched,gen-dump;ghidra=FUN_0098a080
@@ -173473,3 +173472,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?isLocationLegalToBuild@BuildAssistant@@UAE?AW4LegalBuildCode@@PBVCoord3D@@PBVThingTemplate@@MIPAVObject@@PAVPlayer@@@Z,,0x000FFE30,974,game/GameEngine/Source/Common/System/BuildAssistant_isLocationLegalToBuild.cpp,matched,Zero Hour BuildAssistant::isLocationLegalToBuild; slot 10 of table 0x010860D8 through ILT 0x00001267; buildTiledLocations 0x000FC010 calls it with this name; ILT oracle confirms the decoration;model=claude-opus-5-6;host=vm
 ?parseLargeGroupAudioMapDefinition@LargeGroupAudio@@SAXPAVINI@@@Z,,0x003D2490,800,game/GameEngine/Source/GameLogic/LargeGroupAudio/LargeGroupAudioParseMapDefinition.cpp,matched,LargeGroupAudio map INI block handler; BFME2 donor body; the ILT oracle confirms this name and the AudioMap constructor it calls;model=claude-opus-5-6;host=vm
 ?dup_00765b70@@YAXXZ,,0x00765B70,473,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawModuleDataRva00765B70.cpp,matched,first condition-state lookup; owner from the matched caller 0x00775760 through ILT 0x00005024;object-symbol=?rva00765B70@W3DModelDrawModuleData@@QBEPBURva00765B70State@@ABV?$BitFlags@$0HF@@@@Z;model=claude-opus-5-6;host=vm
+?rva00587E40@BfmeW1106@@QAEXPAURva00587E40Key@@HH@Z,,0x00587E40,477,game/GameEngine/Source/Common/BfmeW1106Rva00587E40.cpp,matched,record insert with rollback; owner from the matched receiver call to bfmeGo1106B 0x00586360; FuncInfo catch-all at 0x0058801D is a separate row;model=claude-opus-5-6;host=vm
