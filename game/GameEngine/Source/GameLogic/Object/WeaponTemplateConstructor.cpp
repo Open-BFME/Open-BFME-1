@@ -133,7 +133,7 @@ class KindOfMask { public: KindOfMask() {} private: std::bitset<181> m_bits; };
 template<int N> class BitFlags;
 extern const BitFlags<192> KINDOFMASK_NONE;
 static inline const KindOfMask *kindOfMaskNoneView() { return (const KindOfMask *)&KINDOFMASK_NONE; }
-class EmotionTrackerUpdateName { public: void setPolicies(KindOfMask, KindOfMask); };
+class EmotionTrackerUpdateName { public: void setPoliciesRva0039FBA0(KindOfMask, KindOfMask); };
 
 class WeaponTemplate
 {
@@ -292,7 +292,7 @@ WeaponTemplate::WeaponTemplate() : m_nextTemplate(0)
 		m_projectileDetonateFXs[i] = 0;
 	}
 	m_damageDealtAtSelfPosition = 0;
-	((EmotionTrackerUpdateName*)&m_attributeHandle)->setPolicies(*kindOfMaskNoneView(), *kindOfMaskNoneView());
+	((EmotionTrackerUpdateName*)&m_attributeHandle)->setPoliciesRva0039FBA0(*kindOfMaskNoneView(), *kindOfMaskNoneView());
 	m_continuousFireOneShotsNeeded = 0x7fffffff;
 	m_continuousFireTwoShotsNeeded = 0x7fffffff;
 	m_shotsPerBarrel = 1;

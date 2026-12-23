@@ -30,7 +30,7 @@ class EmotionTrackerUpdateName
 public:
 	EmotionTrackerUpdateName();
 	~EmotionTrackerUpdateName();
-	void setPolicies(KindOfMask required, KindOfMask excluded);
+	void setPoliciesRva0039FBA0(KindOfMask required, KindOfMask excluded);
 private:
 	int m_handle;
 };
@@ -72,8 +72,8 @@ EmotionTrackerUpdateModuleData::EmotionTrackerUpdateModuleData()
 	  m_value28(0),
 	  m_flag2C(0)
 {
-	m_name0.setPolicies(*kindOfMaskNoneView(), *kindOfMaskNoneView());
-	m_name1.setPolicies(*kindOfMaskNoneView(), *kindOfMaskNoneView());
-	m_name2.setPolicies(*kindOfMaskNoneView(), *kindOfMaskNoneView());
-	m_name3.setPolicies(*kindOfMaskNoneView(), *kindOfMaskNoneView());
+	m_name0.setPoliciesRva0039FBA0(*kindOfMaskNoneView(), *kindOfMaskNoneView());
+	m_name1.setPoliciesRva0039FBA0(*kindOfMaskNoneView(), *kindOfMaskNoneView());
+	m_name2.setPoliciesRva0039FBA0(*kindOfMaskNoneView(), *kindOfMaskNoneView());
+	m_name3.setPoliciesRva0039FBA0(*kindOfMaskNoneView(), *kindOfMaskNoneView());
 }

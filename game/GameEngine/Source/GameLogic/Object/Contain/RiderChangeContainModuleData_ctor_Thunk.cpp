@@ -74,7 +74,7 @@ private:
 class EmotionTrackerUpdateName : public RS_Member
 {
 public:
-	void setPolicies(KindOfMask, KindOfMask);
+	void setPoliciesRva0039FBA0(KindOfMask, KindOfMask);
 };
 
 class RiderChangeContainModuleData : public RiderChangeContainModuleDataBase
@@ -128,7 +128,7 @@ RiderChangeContainModuleData::RiderChangeContainModuleData()
 	m_exitBone.set(g_Rva0107301CEmptyString, 0);
 	m_word1d4 = 0;
 	m_byte1d8 = 0;
-	m_filter.setPolicies(*(const KindOfMask *)&KINDOFMASK_NONE,
+	m_filter.setPoliciesRva0039FBA0(*(const KindOfMask *)&KINDOFMASK_NONE,
 	                     *(const KindOfMask *)&KINDOFMASK_NONE);
 	m_word1e0 = 0;
 	m_byte1e4 = 0;
