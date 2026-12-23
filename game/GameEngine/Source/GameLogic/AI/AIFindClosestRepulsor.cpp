@@ -31,26 +31,26 @@ public:
     TAiData *getAiData() { return *(TAiData **)((char *)this + 0x14); }
     Object *findClosestRepulsor(const Object *, Real);
 };
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterRepulsor@@6B@")[];
 class PartitionFilter {
 public:
-    PartitionFilter() : m_next(0) {}
-    virtual ~PartitionFilter() {}
-    virtual Bool allow(Object *) = 0;
-    virtual Int getPlayerMask();
+    PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+    PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+    ~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
     PartitionFilter *link(PartitionFilter *next);
+    void *m_vptr;
     PartitionFilter *m_next;
 };
 class Rva001DCBB0Filter : public PartitionFilter {
 public:
     Rva001DCBB0Filter(Object *, unsigned char);
-    virtual Bool allow(Object *);
     unsigned char m_storage[8];
 };
 class PartitionFilterRepulsor : public PartitionFilter {
 public:
-    PartitionFilterRepulsor(const Object *object) : m_self(object) {}
-protected:
-    virtual Bool allow(Object *);
+    PartitionFilterRepulsor(const Object *object)
+        : PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterRepulsor@@6B@"))), m_self(object) {}
 private:
     const Object *m_self;
 };
