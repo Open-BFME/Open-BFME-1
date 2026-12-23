@@ -34,15 +34,19 @@ public:
 class BFMERetailAsciiString
 {
 public:
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
 	void releaseBuffer( void );
 
 private:
 	char *m_data;
+};
+
+// Destroys through a differently named helper so this TU emits no colliding
+// ??1BFMERetailAsciiString@@QAE@XZ COMDAT (retail keeps the 0x0000D828 carve).
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString() {}
+	~BfmeRetString() { releaseBuffer(); }
 };
 
 class AttributeModifierAuraUpdateModuleDataMemberB
@@ -82,26 +86,26 @@ public:
 	~Rva0061A5F0();
 
 private:
-	BFMERetailAsciiString m_str00;
-	BFMERetailAsciiString m_str04;
-	BFMERetailAsciiString m_str08;
-	BFMERetailAsciiString m_str0C;
-	BFMERetailAsciiString m_str10;
-	BFMERetailAsciiString m_str14;
-	BFMERetailAsciiString m_str18;
-	BFMERetailAsciiString m_str1C;
-	BFMERetailAsciiString m_str20;
-	BFMERetailAsciiString m_str24;
+	BfmeRetString m_str00;
+	BfmeRetString m_str04;
+	BfmeRetString m_str08;
+	BfmeRetString m_str0C;
+	BfmeRetString m_str10;
+	BfmeRetString m_str14;
+	BfmeRetString m_str18;
+	BfmeRetString m_str1C;
+	BfmeRetString m_str20;
+	BfmeRetString m_str24;
 	unsigned char m_unreconstructed28[ 0x2C - 0x28 ];
 	AttributeModifierAuraUpdateModuleDataMemberB m_member2C;
-	BFMERetailAsciiString m_str38;
-	BFMERetailAsciiString m_str3C;
+	BfmeRetString m_str38;
+	BfmeRetString m_str3C;
 	Rva0061A5F0VectorHolder m_vector40;
 	unsigned char m_unreconstructed4C[ 0x50 - 0x4C ];
 	AttributeModifierAuraUpdateModuleDataMemberB m_member50;
 	AttributeModifierAuraUpdateModuleDataMemberB m_member5C;
 	unsigned char m_unreconstructed68[ 0x94 - 0x68 ];
-	BFMERetailAsciiString m_str94;
+	BfmeRetString m_str94;
 };
 
 // ??1Rva0061A5F0@@QAE@XZ
