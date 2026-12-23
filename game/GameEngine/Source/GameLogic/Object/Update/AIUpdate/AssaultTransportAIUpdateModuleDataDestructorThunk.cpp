@@ -22,16 +22,18 @@ public:
 
 #include <vector>
 
+extern "C" const void *__identifier("??_7ModuleData@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class ModuleData
+class __declspec(novtable) ModuleDataView
 {
 public:
-	virtual ~ModuleData() {}
+	virtual ~ModuleDataView() { *(const void ***)this = __identifier("??_7ModuleData@@6B@"); }
 	unsigned int m_moduleTagNameKey;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AssaultTransportAIUpdate.h
-class AssaultTransportAIUpdateModuleData : public ModuleData
+class AssaultTransportAIUpdateModuleData : public ModuleDataView
 {
 public:
 	virtual ~AssaultTransportAIUpdateModuleData();
