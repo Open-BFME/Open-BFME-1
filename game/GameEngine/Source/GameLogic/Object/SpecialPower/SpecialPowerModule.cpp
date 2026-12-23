@@ -239,31 +239,7 @@ Bool SpecialPowerModule::isModuleForPower( const SpecialPowerTemplate *specialPo
 /** Is this special power ready to use */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule_isReady_Thunk.cpp
-// ?isReady@SpecialPowerModule@@UBE_NXZ present-unmatched
-Bool SpecialPowerModule::isReady() const
-{
-#if defined(_DEBUG) || defined(_INTERNAL) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
-	// this is a cheat ... remove this for release!
-	if( TheGlobalData->m_specialPowerUsesDelay == FALSE )
-		return TRUE;
-#endif
-
-	const Object* obj = getObject();
-	const SpecialPowerModuleData *modData = getSpecialPowerModuleData();
-
-	if ( obj && modData )
-	{
-		Player *player = getObject()->getControllingPlayer();
-		if ( player )
-		{
-			if ( modData->m_specialPowerTemplate->isSharedNSync())
-				return (TheGameLogic->getFrame() >= player->getOrStartSpecialPowerReadyFrame( modData->m_specialPowerTemplate ) );
-		}
-	}
-	
-	return (m_pausedCount == 0) && (TheGameLogic->getFrame() >= m_availableOnFrame);
-
-}  // end isReady
+// ?isReady@SpecialPowerModule@@UBE_NXZ: retail body 0x0026AA20 lives in game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule_isReady_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // A special power module that is only supposed to be fired via scripts. An example of this
@@ -611,30 +587,7 @@ void SpecialPowerModule::pauseCountdown( Bool pause )
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/SpecialPowerModule_getReadyFrame_Thunk.cpp
-// ?getReadyFrame@SpecialPowerModule@@UBEIXZ present-unmatched
-UnsignedInt SpecialPowerModule::getReadyFrame( void ) const
-{
-	if ( getSpecialPowerTemplate()->isSharedNSync() )
-	{
-		const Object* obj = getObject();
-		if ( obj )
-		{
-			Player *player = getObject()->getControllingPlayer();
-			if ( player )
-				return player->getOrStartSpecialPowerReadyFrame( getSpecialPowerTemplate() );
-		}
-	}
-
-	if (m_pausedCount > 0 || getObject()->isDisabled())
-	{
-		Int pausedFrames = TheGameLogic->getFrame() - m_pausedOnFrame;
-		return m_availableOnFrame + pausedFrames;
-	}
-	else
-	{
-		return m_availableOnFrame;
-	}
-}
+// ?getReadyFrame@SpecialPowerModule@@UBEIXZ: retail body 0x0026ABC0 lives in game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule_getReadyFrame_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */
