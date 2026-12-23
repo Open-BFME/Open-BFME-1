@@ -23810,5 +23810,15 @@
   "after_sha256": "6b5b304e44f7b8a6fb07e4e1c71e85acad21d6a8f56616f80ff5e32b0890174b",
   "evidence": "targets/game/reverse/identity_evidence/0069ae40-audio-request-ready.md",
   "reason": "Retail's incremental link table order contradicts the draft's name validate; no other source names the member."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x005847f0.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/Palantir/BannerUIRva005847F0.cpp",
+  "old_name": "handle",
+  "new_name": "rva005847F0",
+  "before_sha256": "57a62d9c89a5f65eb8aa5838d9c15246d5f1cbbbbae60597e98a3f77def3a573",
+  "after_sha256": "a673d7c2176b9de7f58883685b74be2612266d46d3aa6a479fdd94769ffc5201",
+  "evidence": "targets/game/reverse/identity_evidence/005847f0-banner-ui-placement.md",
+  "reason": "The draft's handle was the placeholder of the guarded-call family; the receiver is TheBannerUI and no source names the member."
  }
 ]
