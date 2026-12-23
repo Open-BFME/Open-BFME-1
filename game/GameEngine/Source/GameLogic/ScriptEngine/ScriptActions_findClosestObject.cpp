@@ -84,13 +84,18 @@ public:
 	const Coord3D *getPosition(void) const { return &m_position; }
 };
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterThing@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterPlayer@@6B@")[];
+
 class PartitionFilter
 {
 public:
-    PartitionFilter(void) : m_next(0) {}
-    virtual ~PartitionFilter(void) {}
-    virtual Bool allow(Object *object) = 0;
+    PartitionFilter(void) : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+    PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+    ~PartitionFilter(void) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
     PartitionFilter *link(PartitionFilter *next);
+    void *m_vptr;
     PartitionFilter *m_next;
 };
 
@@ -98,9 +103,8 @@ class PartitionFilterThing : public PartitionFilter
 {
 public:
 	PartitionFilterThing(const ThingTemplate *thingTemplate, Bool match)
-		: m_thingTemplate(thingTemplate), m_match(match) {}
-
-	virtual Bool allow(Object *object);
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterThing@@6B@"))),
+		  m_thingTemplate(thingTemplate), m_match(match) {}
 
 private:
 	const ThingTemplate *m_thingTemplate;
@@ -111,9 +115,8 @@ class PartitionFilterPlayer : public PartitionFilter
 {
 public:
 	PartitionFilterPlayer(const Player *player, Bool match)
-		: m_player(player), m_match(match) {}
-
-	virtual Bool allow(Object *object);
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterPlayer@@6B@"))),
+		  m_player(player), m_match(match) {}
 
 private:
 	const Player *m_player;

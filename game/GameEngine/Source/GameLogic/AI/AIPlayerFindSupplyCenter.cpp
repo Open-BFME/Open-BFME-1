@@ -178,13 +178,20 @@ template <int NUMBITS>
 class BitFlags;
 extern const BitFlags<192> KINDOFMASK_NONE;
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterAcceptByKindOf@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterPlayer@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterOnMap@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 	// Matched out-of-line body 0x009F2AE0 (PartitionFilterLink.cpp).
 	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -193,7 +200,8 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear)
-		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterAcceptByKindOf@@6B@"))),
+		  m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear)
 	{
 	}
 
@@ -205,7 +213,8 @@ class PartitionFilterPlayer : public PartitionFilter
 {
 public:
 	PartitionFilterPlayer(Player *player, Bool match)
-		: m_player(player), m_match(match)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterPlayer@@6B@"))),
+		  m_player(player), m_match(match)
 	{
 	}
 
@@ -217,6 +226,7 @@ class PartitionFilterOnMap : public PartitionFilter
 {
 public:
 	PartitionFilterOnMap()
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterOnMap@@6B@")))
 	{
 	}
 };
