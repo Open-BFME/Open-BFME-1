@@ -23,9 +23,13 @@ extern LivingWorldLogic *TheLivingWorldLogic;
 
 // Retail ILT00020509 ->003A44A0 reads one byte-valued stack argument and
 // returns RET4 (matched as Gen003BDE80Element::rva003A44A0(bool), called by
-// that name); ILT00049355 ->003A50F0 uses the receiver and RET0 and is still
-// a dump, reached through its dump name.
-extern "C" void __cdecl __identifier("?d_003a50f0@@YAXXZ")();
+// that name); ILT00049355 ->003A50F0 uses the receiver and RET0 (matched as
+// Rva003A50F0Element::rva003A50F0).
+class Rva003A50F0Element
+{
+public:
+	void rva003A50F0();
+};
 
 class Gen003BDE80Element
 {
@@ -47,15 +51,7 @@ void Gen003BDE80Element::process()
 	int was = m_byte1C;
 
 	if (m_byte1C)
-	{
-		union
-		{
-			void (__cdecl *symbol)();
-			void (Gen003BDE80Element::*member)();
-		} step;
-		step.symbol = &__identifier("?d_003a50f0@@YAXXZ");
-		(this->*step.member)();
-	}
+		reinterpret_cast<Rva003A50F0Element *>(this)->rva003A50F0();
 
 	if (was && !m_byte1C && m_byte1F)
 	{
