@@ -1,29 +1,22 @@
-// ?d_008a25c0@@YAXXZ
-// partial score=0.6733 date=2026-09-28
+// ?run@Rva008A25C0Object@@QAEXPAX@Z
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-// ?run@Rva008A25C0Object@@QAEXPAX@Z -- retail 0x008A25C0, 1454 bytes.
 //
-// IDENTITY. Address-derived. The pinned name is the one both matched callers
-// already use: BfmeDropObjectA::~BfmeDropObjectA (BfmeDtorVBW.cpp) and
-// Rva00893030Manager::invoke (Rva00893030ManagerInvoke.cpp) call it on the
-// object at +8 of the deferred-run record with the base the forward pass used.
-// The forward pass is the pinned BfmeFixup2580::helper at 0x008A2130 (reached
-// through BfmeFixup2580::apply, 0x008A2580, which clears the same +0x30 word):
-// it turns stored offsets and indices into pointers; this body undoes it.
+// Reverse relocation of a loaded Apt animation, retail 0x008A25C0 (1496 B with
+// its ten-entry jump table at +0x5B0). BFME 2 donor: AptAnimation.cpp
+// rva006E5940. The forward pass is BfmeFixup2580::helper (0x008A2130), which
+// turns stored offsets and indices into pointers; this body undoes it.
 //
-// WHAT THE BYTES SHOW.
-//   * +0x0C/+0x10 are a counted table of entry pointers; 0x008A0690
-//     (Gen_008A0690::bfmeIndexOf, matched) searches exactly that table, so
-//     this class reaches it through that declaration.
-//   * +0x20/+0x24 are a counted table of 16-byte records: two relocatable
-//     words, the index of the entry they own, and a reference-counted handle
-//     whose destructor is 0x00784A70 (the one EH state's cleanup).
-//   * +0x28/+0x2C are a counted table of 8-byte records, +0x30 a word cleared
-//     before and after the pass and handed by address to the nested passes.
-//   * Each entry starts with a kind 1..10; the kinds' layouts below are only
-//     the offsets this body touches.
-//   * 0x09876543 is stored into every live entry's second word before the
-//     entry pointer itself becomes an offset.
+// The names are address-derived. The pinned one is what both matched callers
+// use: BfmeDropObjectA::~BfmeDropObjectA and Rva00893030Manager::invoke.
+//
+//   * +0x0C/+0x10: counted table of entry pointers.
+//   * +0x20/+0x24: counted 16-byte import records: two relocatable words, the
+//     index of the entry they own, and a reference-counted handle.
+//   * +0x28/+0x2C: counted 8-byte export records.
+//   * +0x30: word cleared before and after the pass and handed by address to
+//     the nested passes.
+//   * 0x09876543 marks every live entry's second word before the entry pointer
+//     itself becomes an offset again.
 
 class Rva00894D90Accessor
 {
@@ -41,17 +34,19 @@ __declspec(noinline) void bfmeDropA(void *value);
 
 void rva008CC540ZeroThirdForwarder(void *a, void *b, void *c);
 
-extern void (__cdecl *g_rva01337880)(void *value);
-extern void (__cdecl *g_rva01337890)(void *value);
-extern void (__cdecl *g_rva0133789C)(void *value);
+// Canonical callback cells; the call-site contract is applied by cast.
+extern void (*g_bfmeSlot18VB)();
+extern void (*g_bfmeSlot22VB)();
+extern void (*g_bfmeSlot25VB)();
+typedef void (__cdecl *AptFreeIdFn)(void *value);
 
 // Reference-counted handle held by the +0x24 records.
-class Rva008A25C0Handle
+class RefHandle008958D0
 {
 public:
-	Rva008A25C0Handle() : m_item(0) {}
+	RefHandle008958D0() : m_item(0) {}
 
-	~Rva008A25C0Handle()
+	~RefHandle008958D0()
 	{
 		if (m_item)
 		{
@@ -60,7 +55,7 @@ public:
 		}
 	}
 
-	Rva008A25C0Handle &operator=(const Rva008A25C0Handle &other)
+	RefHandle008958D0 &operator=(const RefHandle008958D0 &other)
 	{
 		if (&other != this)
 		{
@@ -81,7 +76,7 @@ struct Rva008A25C0Import
 	int m_first;				// +0x00
 	int m_second;				// +0x04
 	int m_index;				// +0x08
-	Rva008A25C0Handle m_handle;	// +0x0C
+	RefHandle008958D0 m_handle;	// +0x0C
 };
 
 struct Rva008A25C0Pair
@@ -96,11 +91,11 @@ struct Rva008A25C0Entry
 	int m_mark;					// +0x04
 };
 
-// Nested object at +8 of kinds 5 and 9: retail 0x008D3610, thiscall, ret 8.
-class Rva008D3610Object
+// Nested object at +8 of kinds 5 and 9.
+class Rva008D3610Owner
 {
 public:
-	void run(void *value, int *flag);
+	void update(int base, void *flag);
 };
 
 struct Rva008A25C0Kind1 : Rva008A25C0Entry
@@ -159,7 +154,7 @@ struct Rva008A25C0Kind4 : Rva008A25C0Entry
 
 struct Rva008A25C0Kind5 : Rva008A25C0Entry
 {
-	Rva008D3610Object m_object;	// +0x08
+	Rva008D3610Owner m_object;	// +0x08
 };
 
 struct Rva008A25C0Kind6 : Rva008A25C0Entry
@@ -218,6 +213,9 @@ public:
 	int m_flag;						// +0x30
 };
 
+// Turn a pointer back into an offset from the block base. The do/while is
+// load-bearing: it decides where retail keeps the base in a register.
+#define SLIDE(p) do { if (p) (int &)(p) -= base; } while (0)
 #define KIND(T, i) ((Rva008A25C0##T *)m_entries[i])
 
 void Rva008A25C0Object::run(void *value)
@@ -230,12 +228,7 @@ void Rva008A25C0Object::run(void *value)
 
 	for (i = 0; i < m_count; ++i)
 	{
-		if (m_entries[i] == 0)
-			continue;
-
-		if (findImport(i) != -1)
-			continue;
-
+		if (m_entries[i] && findImport(i) == -1)
 		switch (m_entries[i]->m_kind)
 		{
 		case 8:
@@ -257,8 +250,7 @@ void Rva008A25C0Object::run(void *value)
 					if (link->m_c)
 						link->m_c = (void *)bfmeIndexOf(link->m_c);
 				}
-				if (KIND(Kind4, i)->m_link)
-					KIND(Kind4, i)->m_link -= base;
+				SLIDE(KIND(Kind4, i)->m_link);
 			}
 			break;
 		}
@@ -267,74 +259,60 @@ void Rva008A25C0Object::run(void *value)
 	{
 	for (int i = 0; i < m_count; ++i)
 	{
-		if (m_entries[i] == 0)
-			continue;
-
-		if (findImport(i) != -1)
-			continue;
-
+		if (m_entries[i] && findImport(i) == -1)
 		switch (m_entries[i]->m_kind)
 		{
 		case 5:
 		case 9:
-			KIND(Kind5, i)->m_object.run(value, flag);
+			KIND(Kind5, i)->m_object.update(base, flag);
 			break;
 
 		case 1:
-			g_rva0133789C(KIND(Kind1, i)->m_resource);
+			((AptFreeIdFn)g_bfmeSlot25VB)(KIND(Kind1, i)->m_resource);
 			KIND(Kind1, i)->m_resource = (void *)i;
 			break;
 
 		case 4:
 			{
-				if (KIND(Kind4, i)->m_offset24)
-					KIND(Kind4, i)->m_offset24 -= base;
-				if (KIND(Kind4, i)->m_offset28)
-					KIND(Kind4, i)->m_offset28 -= base;
+				SLIDE(KIND(Kind4, i)->m_offset24);
+				SLIDE(KIND(Kind4, i)->m_offset28);
 				{
 					for (int k = 0; k < KIND(Kind4, i)->m_frameCount; ++k)
 						KIND(Kind4, i)->m_frames[k].m_entry = findEntry(KIND(Kind4, i)->m_frames[k].m_entry);
 				}
-				if (KIND(Kind4, i)->m_frames)
-					KIND(Kind4, i)->m_frames = (Rva008A25C0Kind4Frame *)((int)KIND(Kind4, i)->m_frames - base);
+				SLIDE(KIND(Kind4, i)->m_frames);
 				{
 					for (int k = 0; k < KIND(Kind4, i)->m_pairCount; ++k)
 					{
 						rva008CC540ZeroThirdForwarder((void *)KIND(Kind4, i)->m_pairs[k].m_value, value, flag);
-						if (KIND(Kind4, i)->m_pairs[k].m_value)
-							KIND(Kind4, i)->m_pairs[k].m_value -= base;
+						SLIDE(KIND(Kind4, i)->m_pairs[k].m_value);
 					}
 				}
-				if (KIND(Kind4, i)->m_pairs)
-					KIND(Kind4, i)->m_pairs = (Rva008A25C0Pair *)((int)KIND(Kind4, i)->m_pairs - base);
+				SLIDE(KIND(Kind4, i)->m_pairs);
 			}
 			break;
 
 		case 3:
 			{
-				if (KIND(Kind3, i)->m_offset08)
-					KIND(Kind3, i)->m_offset08 -= base;
+				SLIDE(KIND(Kind3, i)->m_offset08);
 				for (int k = 0; k < KIND(Kind3, i)->m_count; ++k)
 					KIND(Kind3, i)->m_entries[k] = findEntry(KIND(Kind3, i)->m_entries[k]);
-				if (KIND(Kind3, i)->m_entries)
-					KIND(Kind3, i)->m_entries = (int *)((int)KIND(Kind3, i)->m_entries - base);
+				SLIDE(KIND(Kind3, i)->m_entries);
 			}
 			break;
 
 		case 6:
-			g_rva01337880(KIND(Kind6, i)->m_resource);
+			((AptFreeIdFn)g_bfmeSlot18VB)(KIND(Kind6, i)->m_resource);
 			KIND(Kind6, i)->m_resource = (void *)i;
 			break;
 
 		case 2:
-			if (KIND(Kind2, i)->m_offset34)
-				KIND(Kind2, i)->m_offset34 -= base;
-			if (KIND(Kind2, i)->m_offset38)
-				KIND(Kind2, i)->m_offset38 -= base;
+			SLIDE(KIND(Kind2, i)->m_offset34);
+			SLIDE(KIND(Kind2, i)->m_offset38);
 			break;
 
 		case 7:
-			g_rva01337890(KIND(Kind6, i)->m_resource);
+			((AptFreeIdFn)g_bfmeSlot22VB)(KIND(Kind6, i)->m_resource);
 			KIND(Kind6, i)->m_resource = (void *)i;
 			break;
 
@@ -342,11 +320,9 @@ void Rva008A25C0Object::run(void *value)
 			{
 				for (int k = 0; k < KIND(Kind10, i)->m_count; ++k)
 				{
-					if (KIND(Kind10, i)->m_items[k].m_offset)
-						KIND(Kind10, i)->m_items[k].m_offset -= base;
+					SLIDE(KIND(Kind10, i)->m_items[k].m_offset);
 				}
-				if (KIND(Kind10, i)->m_items)
-					KIND(Kind10, i)->m_items = (Rva008A25C0Kind10Item *)((int)KIND(Kind10, i)->m_items - base);
+				SLIDE(KIND(Kind10, i)->m_items);
 			}
 			break;
 		}
@@ -355,7 +331,7 @@ void Rva008A25C0Object::run(void *value)
 
 	for (i = 0; i < m_importCount; ++i)
 	{
-		m_imports[i].m_handle = Rva008A25C0Handle();
+		m_imports[i].m_handle = RefHandle008958D0();
 		m_entries[m_imports[i].m_index] = 0;
 	}
 
@@ -364,32 +340,25 @@ void Rva008A25C0Object::run(void *value)
 		if (m_entries[i])
 		{
 			m_entries[i]->m_mark = 0x09876543;
-			if (m_entries[i])
-				m_entries[i] = (Rva008A25C0Entry *)((int)m_entries[i] - base);
+			SLIDE(m_entries[i]);
 		}
 	}
 
-	if (m_entries)
-		m_entries = (Rva008A25C0Entry **)((int)m_entries - base);
+	SLIDE(m_entries);
 
 	for (i = 0; i < m_importCount; ++i)
 	{
-		if (m_imports[i].m_first)
-			m_imports[i].m_first -= base;
-		if (m_imports[i].m_second)
-			m_imports[i].m_second -= base;
+		SLIDE(m_imports[i].m_first);
+		SLIDE(m_imports[i].m_second);
 	}
 
 	for (i = 0; i < m_pairCount; ++i)
 	{
-		if (m_pairs[i].m_offset)
-			m_pairs[i].m_offset -= base;
+		SLIDE(m_pairs[i].m_offset);
 	}
 
-	if (m_imports)
-		m_imports = (Rva008A25C0Import *)((int)m_imports - base);
-	if (m_pairs)
-		m_pairs = (Rva008A25C0Pair *)((int)m_pairs - base);
+	SLIDE(m_imports);
+	SLIDE(m_pairs);
 
 	*flag = 0;
 }
