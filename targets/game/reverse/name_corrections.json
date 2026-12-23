@@ -24120,5 +24120,15 @@
   "after_sha256": "99398625501d891e52d2ddc033fa35493a9a6b15bbeea644b79e54bc32773218",
   "evidence": "targets/game/reverse/identity_evidence/004a4240-command-availability.md",
   "reason": "The pushed pointer is ILT 0x0002C11F to the matched row bfmeGoLB at 0x004A3B70."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x005fb530.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionModuleRva005FB530.cpp",
+  "old_name": "getPosition",
+  "new_name": "rva005FB530",
+  "before_sha256": "e0304ccdac4cd66a1006cd523aa6947e6ce7f4ae1d1853a06732664cedef5849",
+  "after_sha256": "9fcaebfa40208b105564d683c60edb20f653387ba0106376e2d3977cd49f2659",
+  "evidence": "targets/game/reverse/identity_evidence/005fb530-lightning-emission-position-name.md",
+  "reason": "The thunk table contradicts getPosition for this owner at 0x005FB530 in every parameter spelling tried. The owner class is kept and the method name becomes address-derived."
  }
 ]
