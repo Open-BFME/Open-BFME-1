@@ -82103,7 +82103,6 @@ name,address,notes
 ?evaluateTeamInsideAreaEntirely@ScriptConditions@@IAE_NPAVParameter@@00@Z,0x00013219
 ?evaluateTeamInsideAreaPartially@ScriptConditions@@IAE_NPAVParameter@@00@Z,0x0004A8E0
 ?evaluateTypeSighted@ScriptConditions@@IAE_NPAVParameter@@00@Z,0x0032CFC0,ScriptConditions type-sighted dispatcher case 77
-?examineNeighboringCells@Pathfinder@@IAEHPAVPathfindCell@@0ABVLocomotorSet@@_N2HABUICoord2D@@PBVObject@@H@Z,0x003E6EE0,Pathfinder identity from BFME definition and object-backed Zero Hour symbol
 ?execute@BfmeSub58_E80@@QAE_NPAXH@Z,0x0001DA34,pin
 ?execute@Rva0058C100CommandManager@@QAEXHPAX@Z,0x0003BCCD,address-derived command execution thunk used by the observer command callbacks
 ?exitObjectInAHurry@OpenContain@@UAEXPAVObject@@@Z,0x002289f0,vtable-slot ??_7GarrisonContain@@6BExitInterface@@@ slot 5 anchors=2
