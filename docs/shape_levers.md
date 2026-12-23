@@ -5573,3 +5573,18 @@ Effect: 523 differing bytes to 0 at `0x0005CC20` (`game/GameEngineDevice/Source/
 first-in-source to last-in-source. Not tested on other functions. When only
 return-block targets differ, look at the function's last return before
 permuting its cases.
+
+## Callee visibility decides tag stores and which value gets the register (2026-12-23)
+
+`money_get<char>::do_get(string&)` 0x0083CB60 (2784 B) and `money_get<wchar_t>::do_get(wstring&)` 0x0083D930
+(2792 B), VC7.1 `/O2 /MD /EHsc /D_STLP_USE_STATIC_LIB`, both the unedited vendored `_monetary.c` template:
+
+- `string = string` ends in `_M_assign_dispatch(f, l, __false_type())`. When VC7.1 can see that the callee ignores
+  the tag it drops `mov byte [tag],0`, and retail keeps it. Declaring the member as a body-less explicit
+  specialization is an internal compiler error (C1001). Calling the member through a local member pointer compiles
+  to the same direct call and keeps the store.
+- In the wide body, `equal` and `_M_getc` with `noinline` bodies left the frame 4 bytes short, held the loop index in
+  EDI and reloaded the `iostate &` at each use (332 differing lines). Declaring either one without a body gave retail
+  exactly: `iostate &` in EBP, loop index in memory, frame 0xA0. The narrow twin needs the visible bodies.
+- When a library body has the right calls but the wrong registers, toggle each `noinline` callee between
+  "defined" and "declared only" before trying source changes.
