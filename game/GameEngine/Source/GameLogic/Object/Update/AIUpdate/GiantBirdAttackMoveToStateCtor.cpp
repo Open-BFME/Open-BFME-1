@@ -57,18 +57,21 @@ public:
 // constructor inlines here: it hands the State base its own name.  The unwind
 // funclet 0x00C13860 destroys that base through its pinned destructor ILT
 // 0x00022CE6.
-class GiantBirdNormalFlightState : public Rva000A19E0StateBase
+extern "C" const void *__identifier("??_7GiantBirdNormalFlightState@@6B@")[];
+
+class __declspec(novtable) GiantBirdNormalFlightStateView : public Rva000A19E0StateBase
 {
 public:
-	__forceinline GiantBirdNormalFlightState( void *machine )
+	__forceinline GiantBirdNormalFlightStateView( void *machine )
 		: Rva000A19E0StateBase( machine, AsciiString( "GiantBirdNormalFlightState" ) )
 	{
+		*(const void ***)this = __identifier("??_7GiantBirdNormalFlightState@@6B@");
 	}
 
-	virtual ~GiantBirdNormalFlightState();
+	virtual ~GiantBirdNormalFlightStateView();
 };
 
-class GiantBirdAttackMoveToState : public GiantBirdNormalFlightState
+class GiantBirdAttackMoveToState : public GiantBirdNormalFlightStateView
 {
 public:
 	GiantBirdAttackMoveToState( void *machine );
@@ -88,7 +91,7 @@ private:
 };
 
 GiantBirdAttackMoveToState::GiantBirdAttackMoveToState( void *machine )
-	: GiantBirdNormalFlightState( machine ),
+	: GiantBirdNormalFlightStateView( machine ),
 	m_byte24( 0 ),
 	m_retryCount( 5 )
 {

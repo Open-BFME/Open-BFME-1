@@ -17,11 +17,14 @@ private:
 	void *m_bfmeData[3];
 };
 
-class LargeGroupAudioUnusedKnownKeysBase
+extern "C" const void *__identifier("??_7LargeGroupAudioUnusedKnownKeysBase@@6B@")[];
+
+class __declspec(novtable) LargeGroupAudioUnusedKnownKeysBaseView
 {
 public:
-	virtual ~LargeGroupAudioUnusedKnownKeysBase(void)
+	virtual ~LargeGroupAudioUnusedKnownKeysBaseView(void)
 	{
+		*(const void ***)this = __identifier("??_7LargeGroupAudioUnusedKnownKeysBase@@6B@");
 		if (m_nextOverride)
 			delete m_nextOverride;
 
@@ -29,12 +32,12 @@ public:
 	}
 
 private:
-	LargeGroupAudioUnusedKnownKeysBase *m_nextOverride;
+	LargeGroupAudioUnusedKnownKeysBaseView *m_nextOverride;
 	bool m_isOverride;
 };
 
 class __declspec(novtable) LargeGroupAudioUnusedKnownKeys :
-	public LargeGroupAudioUnusedKnownKeysBase
+	public LargeGroupAudioUnusedKnownKeysBaseView
 {
 public:
 	virtual ~LargeGroupAudioUnusedKnownKeys(void);

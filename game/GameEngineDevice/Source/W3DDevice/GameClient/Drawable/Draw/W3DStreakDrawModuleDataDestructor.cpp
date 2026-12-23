@@ -6,16 +6,18 @@
 
 #include "ascii_string.h"
 
-class W3DStreakDrawModuleDataBase
+extern "C" const void *__identifier("??_7W3DStreakDrawModuleDataBase@@6B@")[];
+
+class __declspec(novtable) W3DStreakDrawModuleDataBaseView
 {
 public:
-	virtual ~W3DStreakDrawModuleDataBase() {}
+	virtual ~W3DStreakDrawModuleDataBaseView() { *(const void ***)this = __identifier("??_7W3DStreakDrawModuleDataBase@@6B@"); }
 
 private:
 	unsigned int m_word;
 };
 
-class W3DStreakDrawModuleData : public W3DStreakDrawModuleDataBase
+class W3DStreakDrawModuleData : public W3DStreakDrawModuleDataBaseView
 {
 public:
 	virtual ~W3DStreakDrawModuleData();
