@@ -24180,5 +24180,15 @@
   "after_sha256": "2baabe5f270adbd0358e265a18afc34674e024826f2a89eefde67fab3e596d94",
   "evidence": "targets/game/reverse/identity_evidence/0047f6e0-gogo-gadget-combo-box.md",
   "reason": "The attempt modelled Zero Hour's ten-argument signature whose first parameter is a GameWindow. Retail returns with ret 0x10 and its first argument is the creation record the matched text entry and slider factories read. GameWindow itself keeps its name in the landed source."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ec120.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderPatchPath.cpp",
+  "old_name": "patchPath",
+  "new_name": "rva003EC120",
+  "before_sha256": "bbf94161702c475e7aca46865901008397b54258c3c43c9a0aac74fa57a290d3",
+  "after_sha256": "3b7804561ee7d34e182a7a447b29183e8975316d561765b51605ba771b982e62",
+  "evidence": "targets/game/reverse/identity_evidence/003ec120-pathfinder-patch-path.md",
+  "reason": "The attempt used Zero Hour's method name. Retail's thunk table contradicts that decorated name (tools/ilt_oracle.py) and the commit guard refuses it, so the symbol is address-derived. The source comment and the evidence still state that this is Zero Hour's patchPath, by vtable slot and body."
  }
 ]
