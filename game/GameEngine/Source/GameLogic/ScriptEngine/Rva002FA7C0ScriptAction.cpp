@@ -102,24 +102,29 @@ private:
 	Coord3D m_position;
 };
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterSameMapStatus@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterValidCommandButtonTarget@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterPlayerAffiliation@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *object) = 0;
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 	PartitionFilter *link(PartitionFilter *next);
 
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
 class PartitionFilterSameMapStatus : public PartitionFilter
 {
 public:
-	PartitionFilterSameMapStatus(const Object *object) : m_object(object) {}
-
-protected:
-	virtual Bool allow(Object *object);
+	PartitionFilterSameMapStatus(const Object *object)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterSameMapStatus@@6B@"))),
+		  m_object(object) {}
 
 private:
 	const Object *m_object;
@@ -130,11 +135,9 @@ class PartitionFilterValidCommandButtonTarget : public PartitionFilter
 public:
 	PartitionFilterValidCommandButtonTarget(Object *source,
 		const CommandButton *button, Bool match, CommandSourceType sourceType)
-		: m_source(source), m_button(button), m_match(match),
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterValidCommandButtonTarget@@6B@"))),
+		  m_source(source), m_button(button), m_match(match),
 		  m_sourceType(sourceType) {}
-
-protected:
-	virtual Bool allow(Object *object);
 
 private:
 	Object *m_source;
@@ -148,10 +151,8 @@ class PartitionFilterPlayerAffiliation : public PartitionFilter
 public:
 	PartitionFilterPlayerAffiliation(const Player *player, unsigned int affiliation,
 		Bool match)
-		: m_player(player), m_match(match), m_affiliation(affiliation) {}
-
-protected:
-	virtual Bool allow(Object *object);
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterPlayerAffiliation@@6B@"))),
+		  m_player(player), m_match(match), m_affiliation(affiliation) {}
 
 private:
 	const Player *m_player;
@@ -174,7 +175,6 @@ class Rva000C3DD0VptrZeroBlockObject : public PartitionFilter
 public:
 	__declspec(nothrow) Rva000C3DD0VptrZeroBlockObject(
 		const VptrZeroBlock24 &first, const VptrZeroBlock24 &second);
-	virtual Bool allow(Object *object);
 
 	VptrZeroBlock24 m_first;
 	VptrZeroBlock24 m_second;

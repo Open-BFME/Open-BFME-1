@@ -138,13 +138,18 @@ public:
 };
 typedef BitFlags<192> KindOfMaskType;
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterAcceptByKindOf@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterPlayerAffiliation@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterOnMap@@6B@")[];
+
 class PartitionFilter {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *object) = 0;
- virtual Int getPlayerMask();
- PartitionFilter *link(PartitionFilter *next);
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -154,8 +159,8 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter {
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear)
-		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-	virtual Bool allow(Object *object);
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterAcceptByKindOf@@6B@"))),
+		  m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
 
 private:
 	KindOfMaskType m_mustBeSet;
@@ -166,8 +171,8 @@ class PartitionFilterPlayerAffiliation : public PartitionFilter {
 public:
 	PartitionFilterPlayerAffiliation(const Player *player,
 		UnsignedInt affiliation, Bool match)
-		: m_player(player), m_match(match), m_affiliation(affiliation) {}
-	virtual Bool allow(Object *object);
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterPlayerAffiliation@@6B@"))),
+		  m_player(player), m_match(match), m_affiliation(affiliation) {}
 
 private:
 	const Player *m_player;
@@ -177,8 +182,8 @@ private:
 
 class PartitionFilterOnMap : public PartitionFilter {
 public:
-	PartitionFilterOnMap() {}
-	protected: virtual Bool allow(Object *object);
+	PartitionFilterOnMap()
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterOnMap@@6B@"))) {}
 };
 
 // Native BFME result ABI: witnessed by 009F2960 and landed range callers.
