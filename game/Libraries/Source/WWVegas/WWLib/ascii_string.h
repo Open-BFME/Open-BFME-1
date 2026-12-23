@@ -98,9 +98,7 @@ public:
         const char *thisData = m_data ? &m_data->data[0] : (const char *)"";
         int n = thisLen < thatLen ? thisLen : thatLen;
         int c = memcmp(thisData, thatData, n);
-        if (c != 0)
-            return c;
-        return thisLen - thatLen;
+        return c != 0 ? c : thisLen - thatLen;
     }
     int compareNoCase(const AsciiString &s) const { return StringBase<char>::compareNoCase(s); }
 

@@ -30,10 +30,8 @@ public:
         const int myLen = m_data.m_data ? m_data.m_data->length : 0;
         const char *myData = m_data.m_data ?
             &m_data.m_data->data[0] : "";
-        const int result = memcmp(myData, data, myLen < len ? myLen : len);
-        if (result != 0)
-            return result;
-        return myLen - len;
+        int result = memcmp(myData, data, myLen < len ? myLen : len);
+        return result != 0 ? result : myLen - len;
     }
 
     StringBase<char> m_data;
