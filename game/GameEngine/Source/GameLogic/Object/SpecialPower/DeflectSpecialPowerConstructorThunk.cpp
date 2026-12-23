@@ -43,14 +43,14 @@ private:
 	unsigned char m_pad[0x10];
 };
 
-class WeaponModeSpecialPowerUpdateBase : public BehaviorModule,
+class SpecialPowerUpdateModule : public BehaviorModule,
 	public DeflectSpecialPowerIface1,
 	public DeflectSpecialPowerIface2,
 	public DeflectSpecialPowerIface3,
 	public DeflectSpecialPowerIface4
 {
 public:
-	WeaponModeSpecialPowerUpdateBase(Thing *, const ModuleData *);
+	SpecialPowerUpdateModule(Thing *, const ModuleData *);
 };
 
 class DeflectSpecialPowerIface5
@@ -59,7 +59,7 @@ public:
 	virtual void deflectSpecialPowerIface5Anchor();
 };
 
-class DeflectSpecialPower : public WeaponModeSpecialPowerUpdateBase,
+class DeflectSpecialPower : public SpecialPowerUpdateModule,
 	public DeflectSpecialPowerIface5
 {
 public:
@@ -72,7 +72,7 @@ private:
 
 // ??0DeflectSpecialPower@@QAE@PAVThing@@PBVModuleData@@@Z
 DeflectSpecialPower::DeflectSpecialPower(Thing *thing, const ModuleData *moduleData)
-	: WeaponModeSpecialPowerUpdateBase(thing, moduleData)
+	: SpecialPowerUpdateModule(thing, moduleData)
 {
 	m_byte3C = 0;
 	m_byte3D = 0;

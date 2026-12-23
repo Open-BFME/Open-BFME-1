@@ -31,20 +31,20 @@ private:
 class SiegeDeploySpecialPowerIface3 { public: virtual void slot(); };
 class SiegeDeploySpecialPowerIface4 { public: virtual void slot(); };
 
-class SiegeDeploySpecialPowerBase : public BehaviorModule,
+class SpecialPowerUpdateModule : public BehaviorModule,
 	public SiegeDeploySpecialPowerIface1,
 	public SiegeDeploySpecialPowerIface2,
 	public SiegeDeploySpecialPowerIface3,
 	public SiegeDeploySpecialPowerIface4
 {
 public:
-	SiegeDeploySpecialPowerBase(Thing *, const ModuleData *);
-	virtual ~SiegeDeploySpecialPowerBase();
+	SpecialPowerUpdateModule(Thing *, const ModuleData *);
+	virtual ~SpecialPowerUpdateModule();
 private:
 	unsigned char m_data[0x10];
 };
 
-class __declspec(novtable) SiegeDeploySpecialPower : public SiegeDeploySpecialPowerBase
+class __declspec(novtable) SiegeDeploySpecialPower : public SpecialPowerUpdateModule
 {
 public:
 	SiegeDeploySpecialPower(Thing *, const ModuleData *);
@@ -69,7 +69,7 @@ private:
 
 // ??0SiegeDeploySpecialPower@@QAE@PAVThing@@PBVModuleData@@@Z
 SiegeDeploySpecialPower::SiegeDeploySpecialPower(Thing *thing, const ModuleData *moduleData)
-	: SiegeDeploySpecialPowerBase(thing, moduleData)
+	: SpecialPowerUpdateModule(thing, moduleData)
 {
 	m_f38 = 0;
 	m_f3c = 0;

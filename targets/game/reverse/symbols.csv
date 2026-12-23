@@ -3819,7 +3819,6 @@ name,address,notes
 ??0SiegeAIUpdateBase@@QAE@PAVThing@@PBVModuleData@@@Z,0x000292A3,SiegeAIUpdate ctor base
 ??0SiegeAIUpdateModuleData@@QAE@XZ,0x00010C80,SiegeAIUpdate friend_newModuleData ModuleData ctor ILT
 ??0SiegeAIUpdateModuleDataBase@@QAE@XZ,0x00048A3B,Open-BFME5 the incremental-link thunk that constructor encodes
-??0SiegeDeploySpecialPowerBase@@QAE@PAVThing@@PBVModuleData@@@Z,0x0001DD40,Open-BFME5 SiegeDeploySpecialPower base constructor pin
 ??0SiegeDeploySpecialPowerModuleDataBase@@QAE@XZ,0x00023FE7,SiegeDeploySpecialPowerModuleData base ctor from retail call site
 ??0SiegeEngineContainModuleData@@QAE@XZ,0x0003D055,SiegeEngineContain ModuleData ctor
 ??0SimpleObjectIterator@@QAE@XZ,0x000197DB,SimpleObjectIterator ctor ILT from groupTightenToPosition 0x00155720
@@ -4128,7 +4127,6 @@ name,address,notes
 ??0WeaponBonusUpdateModuleData@@QAE@XZ,0x0003CA01,pinharvest x1 (thunk)
 ??0WeaponBonusUpgrade@@QAE@PAVThing@@PBVModuleData@@@Z,0x000375B5,module ctor (friend_newModuleInstance retail call target)
 ??0WeaponFireSpecialAbilityUpdateModuleDataBase@@QAE@XZ,0x0003F503,WeaponFireSpecialAbilityUpdateModuleData ctor base
-??0WeaponModeSpecialPowerUpdateBase@@QAE@PAVThing@@PBVModuleData@@@Z,0x0001DD40,WeaponModeSpecialPowerUpdate ctor base call
 ??0WeaponModeSpecialPowerUpdateModuleDataBase@@QAE@XZ,0x00023FE7,WeaponModeSpecialPowerUpdateModuleData ctor base
 ??0WeaponSetUpgrade@@QAE@PAVThing@@PBVModuleData@@@Z,0x0003406D,module ctor (friend_newModuleInstance retail call target)
 ??0WeaponTemplate@@QAE@XZ,0x0004456C,newWeaponTemplate call target (incremental-link thunk)
@@ -92414,5 +92412,6 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??C?$_Rb_tree_iterator@U?$pair@$$CBKK@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKK@_STL@@@2@@_STL@@QBEPAU?$pair@$$CBKK@1@XZ,0x0002FBF8,ILT 0x0002FBF8 -> 0x0006E3A0; iterator operator-> in Rva00077E90ReceiverMethod
 ??0UpgradeMux@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; FireWeaponWhenDamagedBehavior ctor calls it on +0x20 subobject
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
+??0SpecialPowerUpdateModule@@QAE@PAVThing@@PBVModuleData@@@Z,0x0001DD40,base constructor called by DeflectSpecialPower SiegeDeploySpecialPower SiegeDeployHordeSpecialPower and WeaponModeSpecialPowerUpdate; the retail thunk table CONFIRMS the name
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0

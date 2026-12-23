@@ -58,10 +58,19 @@ public:
 	virtual void weaponModeIface4Anchor();
 };
 
-class WeaponModeSpecialPowerUpdateBase : public BehaviorModule
+// The constructor this one calls is SpecialPowerUpdateModule's (0x0026AE90).
+class SpecialPowerUpdateModule : public BehaviorModule
 {
 public:
-	WeaponModeSpecialPowerUpdateBase(Thing *thing, const ModuleData *moduleData);
+	SpecialPowerUpdateModule(Thing *thing, const ModuleData *moduleData);
+};
+
+// Keeps the name that the recorded vtable symbol is spelled with.
+class __declspec(novtable) WeaponModeSpecialPowerUpdateBase : public SpecialPowerUpdateModule
+{
+public:
+	WeaponModeSpecialPowerUpdateBase(Thing *thing, const ModuleData *moduleData)
+		: SpecialPowerUpdateModule(thing, moduleData) {}
 
 protected:
 	void setWakeFrame(Object *obj, UpdateSleepTime when);
