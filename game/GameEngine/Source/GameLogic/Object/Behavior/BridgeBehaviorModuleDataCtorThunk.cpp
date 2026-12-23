@@ -33,11 +33,21 @@ struct BridgeOCLInfo
 	TimeAndLocationInfo timeAndLocationInfo;
 };
 
+extern "C" const int __identifier("??_7BehaviorModuleData@@6B@")[];
+extern "C" const int __identifier("??_7BridgeBehaviorModuleData@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleData
 {
 public:
-	virtual ~BehaviorModuleData() {}
+	BehaviorModuleData() {}
+	BehaviorModuleData(void *vptr) { m_vptr = vptr; }
+	inline ~BehaviorModuleData()
+	{
+		m_vptr = const_cast<int *>(__identifier("??_7BehaviorModuleData@@6B@"));
+	}
+
+	void *m_vptr;
 
 private:
 	int m_data;
@@ -48,7 +58,7 @@ class BridgeBehaviorModuleData : public BehaviorModuleData
 {
 public:
 	BridgeBehaviorModuleData();
-	virtual ~BridgeBehaviorModuleData();
+	~BridgeBehaviorModuleData();
 
 private:
 	float m_lateralScaffoldSpeed;
@@ -58,6 +68,7 @@ private:
 };
 
 BridgeBehaviorModuleData::BridgeBehaviorModuleData()
+	: BehaviorModuleData(const_cast<int *>(__identifier("??_7BridgeBehaviorModuleData@@6B@")))
 {
 	m_lateralScaffoldSpeed = 1.0f;
 	m_verticalScaffoldSpeed = 1.0f;
