@@ -5555,3 +5555,14 @@ Verified sources: game/Libraries/Source/COM/ComInvokeError.cpp (7f066038212c) an
 ### Inline without a real emission root can emit nothing (2026-11-21)
 
 The three small ComUtil functions demonstrate the limit of the preceding inline technique. Under VS2003 /O2 /G6 /Ob2 /EHsc /DNDEBUG /MD, normal out-of-line definitions reproduce all144 bytes and the used original VARIANT API but change original ANY2 to NODUPLICATES. With the original whole member still needed, both object orders failLNK2005/LNK1169. Adding ordinary inline produces no runtime sections or function symbols. A real source emission context is required; neither a raw byte match nor a forced emitter fixes this. No candidate source/header is installed. Evidence: targets/game/reverse/attempt_support/20261121-comutil-natural-emission/BLOCKER_HANDOFF.md.
+
+### Widen an extracted byte before testing its low bit
+
+In `game/GameEngine/Source/Common/Rva003D59C0Test.cpp`, MSVC 7.1
+(`/DNDEBUG /MD /EHsc /O2 /Ob2`) folded the unsigned byte local and
+`return flag & 1;` to a shift and mask, giving 36 bytes with EAX and
+ECX reversed. Assigning the same byte to `unsigned __int64` and returning
+`(flag & 1) != 0` gave the retail 39 bytes, including `shr ecx,18`
+(decimal), `movzx eax,cl` and `and eax,1`. This was measured in a
+standalone four-slot stdcall leaf. The wider temporary is a compiler
+choice and provides no evidence of a 64-bit field in the object.
