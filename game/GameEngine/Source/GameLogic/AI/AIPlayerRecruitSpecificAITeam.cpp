@@ -266,11 +266,11 @@ public:
 	}
 	virtual ~TeamInQueue();
 
-	Bool dlink_isInList_TeamReadyQueue(TeamInQueue *const *pListHead) const
+	Bool dlink_isInList_TeamReadyQueueLocal(TeamInQueue *const *pListHead) const
 	{
 		return *pListHead == this || m_dlink_TeamReadyQueue_prev || m_dlink_TeamReadyQueue_next;
 	}
-	void dlink_prependTo_TeamReadyQueue(TeamInQueue **pListHead)
+	void dlink_prependTo_TeamReadyQueueLocal(TeamInQueue **pListHead)
 	{
 		m_dlink_TeamReadyQueue_next = *pListHead;
 		if (*pListHead)
@@ -307,8 +307,8 @@ public:
 protected:
 	void prependTo_TeamReadyQueue(TeamInQueue *o)
 	{
-		if (!o->dlink_isInList_TeamReadyQueue(&m_dlinkhead_TeamReadyQueue))
-			o->dlink_prependTo_TeamReadyQueue(&m_dlinkhead_TeamReadyQueue);
+		if (!o->dlink_isInList_TeamReadyQueueLocal(&m_dlinkhead_TeamReadyQueue))
+			o->dlink_prependTo_TeamReadyQueueLocal(&m_dlinkhead_TeamReadyQueue);
 	}
 
 private:
@@ -335,7 +335,7 @@ void AIPlayer::recruitSpecificAITeam(TeamPrototype *teamProto, Real recruitRadiu
 			Team *singletonTeam = TheTeamFactory->findTeam( teamProto->m_name, teamProto->getName() );
 			if (singletonTeam && singletonTeam->hasAnyObjects()) {
 				AsciiString teamStr = "Unable to recruit singleton team '";
-				teamStr.concat("' because team already exists.");
+				((StringBase<char> *)&teamStr)->concat("' because team already exists.");
 				TheScriptEngine->AppendDebugMessage(teamStr, false);
 				return;
 			}
