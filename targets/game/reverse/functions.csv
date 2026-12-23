@@ -122691,7 +122691,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_001346a0@@QAEHH@Z,,0x001346A0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_005346a0
 ?m@Gen_001346b0@@QAEHH@Z,,0x001346B0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_005346b0
 ?m@Gen_001346d0@@QAEHH@Z,,0x001346D0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_005346d0
-?m@Gen_0013a420@@QAEPAXHH@Z,,0x0013A420,11,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_0053a420
 ?m@Gen_0013a9d0@@QAEHH@Z,,0x0013A9D0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_0053a9d0
 ?m@Gen_0013a9e0@@QAEHH@Z,,0x0013A9E0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_0053a9e0
 ?m@Gen_00149e50@@QAEXXZ,,0x00149E50,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_00549e50
@@ -173476,3 +173475,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?doDrawModule@W3DTankDraw@@UAEXPBVMatrix3D@@@Z,,0x0077E690,788,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTankDrawDoDrawModule.cpp,matched,C++ body replaces the MASM dump; identity by vtable 0x01125AB0 slot 9 and ILT 0x00010A9B;model=claude-opus-5-6;host=vm
 ?intersectRayAt001900A0@PolygonTrigger@@QBE_NPBVVector3@@0PAV2@@Z,,0x001900A0,268,game/GameEngine/Source/GameLogic/Map/Rva001900A0PolygonTriggerRay.cpp,matched,address-derived method; receiver passed unchanged to PolygonTrigger::pointInTrigger through ILT 0x0004AB6F;model=claude-opus-5-6;host=vm
 ??0BfmeAllocProxy_0013B110@@QAE@PAXPAUBfmeElem_0013B110@@@Z,,0x0013A400,11,game/GameEngine/Source/Common/Bfme5WideVectorCtors.cpp,matched,Sized vector 0x0013B110 constructs end pointer at +8 through ILT 0x00002FF4; stores second argument and returns this; ret 8 then int3;model=GPT-6;host=Regiurn
+??0BfmeAllocProxy_0013B200@@QAE@PAXPAUBfmeElem_0013B200@@@Z,,0x0013A420,11,game/GameEngine/Source/Common/Bfme5WideVectorCtors.cpp,matched,Sized vector 0x0013B200 constructs end pointer at +8 through ILT 0x0000675D; stores second argument and returns this; ret 8 then int3;model=GPT-6;host=Regiurn
