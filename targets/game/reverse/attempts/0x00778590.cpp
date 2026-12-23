@@ -1,5 +1,5 @@
 // ?rva00778590@W3DModelDraw@@QAE_NPBURva00778590State@@_NPAURva00778590Template@@@Z
-// partial score=0.5115 date=2026-12-05
+// partial score=0.5433 date=2026-12-22
 // cl: /Ibuild/wf/0x00778590/incS0b /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 //
@@ -54,6 +54,7 @@
 #include "ascii_string.h"
 #include <string>
 #include <vector>
+#include <bitset>
 #include <string.h>
 #pragma intrinsic(strcpy)
 
@@ -304,6 +305,10 @@ struct Rva00778590Template
 	bool m_shadowHasColor;                              // +0x48E
 	bool m_shadowFlag48F;
 	void bfmeFetch(int *opacity, int *fadeIn, int *a, int *fadeOut, int *b) const;
+	bool isKindOf(int bit) const
+	{
+		return ((const _STL::bitset<192> *)((char *)this + 0xC8))->test(bit);
+	}
 };
 
 struct Rva00778590ThingTemplate { char m_pad[0x20]; AsciiString m_name; };
@@ -741,7 +746,7 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 		rebuildWeaponRecoilInfo(tmplRec);
 
 		const Rva00778590Template *thingTmpl = draw->getTemplateRec();
-		if (thingTmpl != 0 && m_renderObject != 0 && ((thingTmpl->m_kindBits & 0x100) || (thingTmpl->m_kindBits & 0x400)))
+		if (thingTmpl != 0 && m_renderObject != 0 && (thingTmpl->isKindOf(8) || thingTmpl->isKindOf(10)))
 			m_renderObject->slot1C0(1);
 
 		if (m_renderObject != 0 && TheWritableGlobalData->m_220 && m_trackRenderObject == 0 && g_Rva012F9D98 != 0
