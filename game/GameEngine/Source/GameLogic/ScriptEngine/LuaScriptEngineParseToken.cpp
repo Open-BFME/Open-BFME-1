@@ -5,11 +5,11 @@
 // ?j_0000ed95@@YAXXZ alternate name. `parser` is the same BfmeLexEAN the
 // caller constructs; m_bfmeTailEAN (+0x1C) holds the tag name the lexer just
 // consumed. The root element must read "SageLuaScriptSection" and
-// XmlNameSlotList::finish() (already pinned to 0x0035EE70) must report 1;
+// XmlNameSlotList::rva0035EE70() must report 1;
 // then the tag is re-read and dispatched to one of two sibling handlers --
 // "Events" through the still-carved body at 0x002EA5D0 (thunk 0x0000668B)
 // and "EventList" through the still-carved body at 0x002EC0A0 (thunk
-// 0x0003ED33) -- before a final finish() == 1 check.
+// 0x0003ED33) -- before a final rva0035EE70() == 1 check.
 
 #include "../../../Include/Common/ScalarTypes.h"
 
@@ -19,7 +19,7 @@ extern "C" int strcmp(const char *, const char *);
 class XmlNameSlotList
 {
 public:
-	Int finish();
+	Int rva0035EE70();
 };
 
 class BfmeLexEAN

@@ -82383,8 +82383,7 @@ name,address,notes
 ?finish@Rva21ABF0RingDispatch@@QAEXXZ,0x0000ACA9,address-derived ring dispatch completion ILT thunk
 ?finish@S4Sink004135C0@@QAEXXZ,0x0001A64F,ILT to 0x00413580 LargeGroupBonusUpdate notify sink closer
 ?finish@SidesInfoSegmentShim@@QAEXPAX0@Z,0x00024C17,SidesInfo clear tail helper shim
-?finish@XmlNameSlotList@@QAEHXZ,0x0035EE70,return statuses 0 2 and parser tail states prove int ABI for the recovered finish body
-?finish@XmlNameSlotList@@QAEXXZ,0x0035EE70,pin for Rva002E2970 applyNameFlags
+?rva0035EE70@XmlNameSlotList@@QAEHXZ,0x00049AE4,ILT thunk to the XML reader token step at 0x0035EE70; int because callers compare it with 1 2 and 3; address name because the ILT order contradicts finish
 ?finishConstruct@BFMENetworkQueue1@@QAEXPAX@Z,0x0002E91F,native BFME queue-1 constructor helper ILT
 ?finishConstruct@BFMENetworkQueue@@QAEXPAX@Z,0x000109D3,native BFME queue-0 constructor helper ILT
 ?finishInitialize@Rva007B44E0ShadowPair@@QAEXXZ,0x0037D3B0,callee recovered from retail REL32 at 0x007B456F

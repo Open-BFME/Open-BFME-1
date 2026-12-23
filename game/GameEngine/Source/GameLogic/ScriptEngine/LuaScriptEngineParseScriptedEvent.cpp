@@ -9,7 +9,7 @@
 #include <string.h>
 #pragma intrinsic(memcmp)
 class BfmeLexEAN;
-class XmlNameSlotList { public: int count(); int finish(); };
+class XmlNameSlotList { public: int count(); int rva0035EE70(); };
 class Rva0035EF60 { public: void *get(int); };
 class Rva0035EF90 { public: void *get(int); };
 class Gen_002df780 { public: void *m(); };
@@ -43,5 +43,5 @@ void LuaScriptEngine::rva002E9590ParseScriptedEvent(BfmeLexEAN *parser)
    ++i;
   } while (i < ((XmlNameSlotList *)xml)->count());
  }
- ((XmlNameSlotList *)xml)->finish();
+ ((XmlNameSlotList *)xml)->rva0035EE70();
 }
