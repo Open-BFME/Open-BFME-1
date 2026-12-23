@@ -1,12 +1,8 @@
-// ?bfmeSelectSplitResult@BfmeHordeContainOwner@@QAEHPAVBfmeSplitResultInput@@PAUBfmeSelectedTemplate@@@Z
-// partial score=0.92 date=2026-09-04
-// ?bfmeSelectSplitResult@BfmeHordeContainOwner@@QAEHPAVBfmeSplitResultInput@@PAUBfmeSelectedTemplate@@@Z
-// partial score=0.92 date=2026-09-03
-// ?bfmeSelectSplitResult@BfmeHordeContainOwner@@QAEHPAVBfmeSplitResultInput@@PAUBfmeSelectedTemplate@@@Z
-// partial score=0.92 date=2026-09-03
 // cl: /DNDEBUG /MD /EHsc
 // stlport
-// Open-BFME5: select a HordeContain split result, retail 0x0023CDD0.
+// RVA 0x0023CDD0: picks the split result whose template matches the input's
+// final override, or the first one, writes its template to the caller and
+// returns its rank. -1 when the horde has no split results.
 
 typedef unsigned int UnsignedInt;
 
@@ -74,31 +70,34 @@ int BfmeHordeContainOwner::bfmeSelectSplitResult(
 	if ( check != 0 )
 		check = check->getFinalOverride();
 
-	if ( ( check->m_kindFlags & 0x1000 ) == 0 )
+	if ( ( check->m_kindFlags & 0x1000 ) != 0 )
+		goto useFirst;
 	{
 		UnsignedInt count = last - first;
 		UnsignedInt i = 0;
-		if ( count > 0 )
+		if ( count <= 0 )
+			goto useFirst;
+
+		BfmeOverridable *wantedValue = wanted;
+		BfmeSplitResult **current = first;
+		do
 		{
-			BfmeSplitResult *result;
-			BfmeOverridable *wantedValue = wanted;
-			BfmeSplitResult **current = first;
-				do
-				{
-				BfmeSplitResult *candidate = *current;
-				if ( candidate->m_value == wantedValue )
-				{
-					selectedTemplate->m_value = first[ i ]->m_value;
-					int rank = m_splitResultsBegin[ i ]->m_rank;
-					return rank;
-					}
-				++i;
-				++current;
+			BfmeSplitResult *candidate = *current;
+			if ( candidate->m_value != wantedValue )
+				goto next;
+			{
+				selectedTemplate->m_value = first[ i ]->m_value;
+				int rank = m_splitResultsBegin[ i ]->m_rank;
+				return rank;
 			}
-			while ( i < count );
+next:
+			++i;
+			++current;
 		}
+		while ( i < count );
 	}
 
+useFirst:
 	selectedTemplate->m_value = first[ 0 ]->m_value;
 	int rank = m_splitResultsBegin[ 0 ]->m_rank;
 	return rank;
