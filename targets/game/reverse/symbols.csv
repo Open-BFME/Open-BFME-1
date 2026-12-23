@@ -89301,7 +89301,7 @@ name,address,notes
 ?writeINI_part1@FXParticleSystem@@YAXPBXPAVFile@@PAI@Z,0x000460C9,DefaultModuleTemplate writeINI helper 1
 ?writeINI_part2@FXParticleSystem@@YAXPAVFile@@PAI@Z,0x0004618C,DefaultModuleTemplate writeINI helper 2
 ?writeInt@DataChunkOutput@@QAEXH@Z,0x000092B4,ObjectsList writer ILT to the matched DataChunkOutput integer writer
-?writeLANGameInfo@@YAXPBVLANGameInfo@@PADI@Z,0x00041579,LAN request game-info serializer thunk
+?GameInfoToByteBuffer@@YAXPBVGameInfo@@PAEI@Z,0x00041579,LAN request game-info serializer thunk
 ?writePhysicsPair@FXParticleSystem@@YAXPAX0PBXPAURandomVariableWriteView@1@@Z,0x00033384,DefaultModuleTemplate VelocityDamping writer ILT
 ?writePhysicsScalar@FXParticleSystem@@YAXPAVINI@@PAXPBXPBM@Z,0x0001FC8A,DefaultModuleTemplate Gravity writer ILT
 ?writePhysicsVector@FXParticleSystem@@YAXPAVINI@@PAXPBXPBM@Z,0x000382E4,DefaultModuleTemplate DriftVelocity writer ILT

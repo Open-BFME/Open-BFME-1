@@ -1,5 +1,18 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## Route small typed writes through the one block writer: `writeBlock(cursor, &value, sizeof(value), limit)` (2026-12-23)
+
+`GameInfoToByteBuffer` (0x0068E090, 1037 B) inlines 18 bounded writes. With a separate body per width
+(`*cursor = value`) VC7.1 kept the cursor in one register, stored literals as immediates and shared
+one failure exit. Retail gives each write its own `jbe; mov out,in; jmp` exits, a new cursor
+register per write, `mov al,0x50` before the limit test, and a stack round trip for the 16-bit
+field. All of that is the byte, word and dword writers calling the block writer, whose `memcpy` has
+a constant size once inlined. The block writer needs two separate early returns; one combined
+condition merges the exits. Earlier drafts forced the round trip with a volatile union and stayed
+at 1008 bytes. The matched out-of-line copies (0x0068D5A0 to 0x0068D6A0) cannot tell the two forms
+apart, so they are not evidence for the open-coded one.
+Measured in `game/GameEngine/Source/GameNetwork/GameInfoToByteBuffer.cpp`.
+
 ## A call result held in a bool local decides which value is spilled for the whole function (2026-12-23)
 
 `Rva006B66A0AudioOwner::rva006B66A0` (0x006B66A0, 495 B, `/O2 /Ob1 /EHsc`) starts with

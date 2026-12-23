@@ -222,7 +222,8 @@ struct LANMessage
 	};
 };
 
-void __cdecl writeLANGameInfo(const LANGameInfo *game, char *buffer, UnsignedInt size);
+class GameInfo;
+void __cdecl GameInfoToByteBuffer(const GameInfo *game, unsigned char *buffer, UnsignedInt size);
 void __cdecl fillCurrentLANGameInfo(char *buffer, unsigned int size);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetworkInterface.h
@@ -478,7 +479,7 @@ void LANAPI::RequestGameAnnounce( void )
 			fillInLANMessage(&reply);
 			reply.LANMessageType = LANMessage::MSG_GAME_ANNOUNCE;
 
-			writeLANGameInfo(m_currentGame, reply.GameAnnounce.options, g_lanMaxOptionsLength);
+			GameInfoToByteBuffer((const GameInfo *)m_currentGame, (unsigned char *)reply.GameAnnounce.options, g_lanMaxOptionsLength);
 			wcsncpy(reply.GameAnnounce.gameName, m_currentGame->getName().str(), g_lanGameNameLength);
 			reply.GameAnnounce.gameName[g_lanGameNameLength] = 0;
 			reply.GameAnnounce.inProgress = m_currentGame->m_inProgress;
@@ -522,7 +523,7 @@ void LANAPI::handleRequestGameInfo( LANMessage *, UnsignedInt senderIP )
 			LANMessage reply;
 			fillInLANMessage(&reply);
 			reply.LANMessageType = LANMessage::MSG_GAME_ANNOUNCE;
-			writeLANGameInfo(m_currentGame, reply.GameAnnounce.options, g_lanMaxOptionsLength);
+			GameInfoToByteBuffer((const GameInfo *)m_currentGame, (unsigned char *)reply.GameAnnounce.options, g_lanMaxOptionsLength);
 			wcsncpy(reply.GameAnnounce.gameName, m_currentGame->getName().str(), g_lanGameNameLength);
 			reply.GameAnnounce.gameName[g_lanGameNameLength] = 0;
 			reply.GameAnnounce.inProgress = m_currentGame->m_inProgress;
