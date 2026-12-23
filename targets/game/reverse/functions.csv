@@ -37712,7 +37712,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0083d930@@YAXXZ,,0x0083D930,122,game/gen_asm/d_00838560.asm,matched,gen-dump;ghidra=FUN_00c3d930
 ?d_008790b0@@YAHH@Z,,0x008790B0,72,game/GameEngine/Source/Common/D008790B0RandomSeed.cpp,matched,Open-BFME5 random state step with reset seed
 ?d_008794c0@@YAXHPAH@Z,,0x008794C0,58,game/GameEngine/Source/Common/D008794C0RegistryStatus.cpp,matched,Open-BFME5 registry status wrapper
-?d_00880020@@YAXXZ,,0x00880020,168,game/gen_asm/d_0087af30.asm,matched,gen-dump;ghidra=FUN_00c80020
 ?d_00881ca0@@YAPAXII@Z,,0x00881CA0,52,game/GameEngine/Source/Common/System/Rva00881CA0.cpp,matched,
 ?d_00881ce0@@YAPAXII@Z,,0x00881CE0,52,game/GameEngine/Source/Common/System/Rva00881CA0.cpp,matched,
 ?d_00881d20@@YAXPAX@Z,,0x00881D20,29,game/GameEngine/Source/Common/System/Rva00881D70CrtShims.cpp,matched,guarded free forwarder; skips null and CRT onexitbegin sentinel 0x01357214; stack twin 0x00881CE0/0x00881D90 family;model=muse-spark-1.3-contributor
@@ -173474,3 +173473,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?UpdatePings@AptOnlineCustomMatch@@AAEXXZ,,0x00538530,279,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineCustomMatchUpdatePings.cpp,matched,private name confirmed by ILT oracle slot; BFME 2 twin AptOnlineCustomMatch::UpdatePings; isHuman result held in a named Bool;model=claude-opus-5-6;host=vm
 ?finish@Rva003677B0Entry@@QAEXPBVBfmePointNC@@_N@Z,,0x00367010,613,game/GameEngine/Source/GameLogic/LivingWorld/Rva003677B0EntryFinish.cpp,matched,two-pass army spawn on the entry; second pass divides remaining points when pass is nonzero; count read before cost;model=claude-opus-5-6;host=vm
 ?updateTexture@W3DTerrainBackground@@QAE_NXZ,,0x00729180,287,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackgroundUpdateTexture.cpp,matched,ZH W3DTerrainBackground::updateTexture; name and bool return CONFIRMED by ILT slot; keeps one 2x texture at +0x30;model=claude-opus-5-6;host=vm
+?parseAdditionalGeometry@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z,,0x00880020,168,game/GameEngine/Source/Common/System/GeometryParseAdditional.cpp,matched,AdditionalGeometry field parser; shape built by the type-selecting constructor GeometryInfo::set uses with all dimensions 1.0;model=claude-opus-5-6;host=vm
