@@ -92569,3 +92569,4 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ??0WeaponRecoilInfoVectorRva00769710@@QAE@XZ,0x0003E94B,vector constructor callback of the model draw constructor 0x00773360; ILT to 0x00769710
 ??1WeaponRecoilInfoVectorRva00769710@@QAE@XZ,0x00035972,vector destructor callback of the model draw constructor 0x00773360; ILT to 0x0076A8E0
 ?rva00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called at 0x006A56A0 +0x65 on PlayingAudio references
+??1?$_List_base@PAVMapObject@@V?$allocator@PAVMapObject@@@_STL@@@_STL@@QAE@XZ,0x0000E480,ILT thunk to the 66-byte list base destructor 0x00194DA0; called at 0x001996A3 on the member list; ilt_oracle CONFIRMED exact; evidence=identity_evidence/00199280-map-object-list-dtor.md

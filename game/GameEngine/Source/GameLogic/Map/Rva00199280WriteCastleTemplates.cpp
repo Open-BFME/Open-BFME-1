@@ -1,7 +1,19 @@
-// ?writeCastleTemplates@Rva00199280Owner@@QAEXAAVDataChunkOutput@@PAVMapObject@@ABVAsciiString@@PAVPolygonTrigger@@@Z
-// partial score=0.87 date=2026-09-28
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Include
 // stlport
+//
+// Retail 0x00199280 (1351 bytes, ret 0x10): writes a base map's
+// "CastleTemplates" chunk.  A file name not ending in "bse" writes the key
+// UNKNOWN and a zero.  Otherwise it writes the name up to its '.', the
+// centre-relative base members and the centre-relative points of every
+// polygon trigger that is not a water area.
+//
+// The body follows SidesList::writeCastleTemplateDataChunk in open-bfme-2
+// (0x0032B88C there).  The class name here is address-derived: no caller of
+// the BFME 1 body is named.
+//
+// The name loop and the member loop are while loops.  As for loops they make
+// the compiler inline the list destructor at the early return, where retail
+// calls it.
 #define _STLP_NO_EXCEPTIONS 1
 #include <list>
 #include <string.h>
@@ -12,12 +24,7 @@ typedef int Int;
 typedef float Real;
 typedef bool Bool;
 
-template <typename T> inline StringBase<T>::~StringBase() { releaseBuffer(); }
-template <typename T> inline const T *StringBase<T>::str() const {
-    static const T TheNullChr = 0;
-    return m_data ? m_data->data : &TheNullChr;
-}
-template <typename T> inline T StringBase<T>::getCharAt(int index) const { return m_data ? m_data->data[index] : 0; }
+template <typename T> inline T StringBase<T>::getCharAt(int index) const { return m_data ? m_data->data[index] : '\0'; }
 template <typename T> inline bool StringBase<T>::isEmpty() const { return m_data ? m_data->length == 0 : true; }
 template <typename T> inline bool StringBase<T>::isNotEmpty() const { return m_data != 0 && m_data->length != 0; }
 template <typename T> inline void StringBase<T>::concat(T c) { concat(&c, 1); }
@@ -26,7 +33,10 @@ template <typename T> inline bool StringBase<T>::endsWithNoCase(const T *s) cons
 // AsciiString::TheEmptyString under its pinned address-token name.
 extern const AsciiString Rva01336E50EmptyString;
 
-struct Coord3D { Real x, y, z; };
+#include "Lib/Coord3D.h"
+inline void zeroCoord(Coord3D &c) { c.x=0.0f; c.y=0.0f; c.z=0.0f; }
+__forceinline void addCoord(Coord3D &c, const Coord3D *a) { c.x+=a->x; c.y+=a->y; c.z+=a->z; }
+inline void setCoord(Coord3D &c, const Coord3D *a) { c.x=a->x; c.y=a->y; c.z=a->z; }
 struct ICoord3D { Int x, y, z; };
 
 enum NameKeyType { NAMEKEY_INVALID = 0 };
@@ -50,8 +60,8 @@ private:
 	const char *m_name;
 };
 extern const StaticNameKey TheKey_objectName;
-extern const StaticNameKey TheKey_objectIsABase;
-extern const StaticNameKey TheKey_objectBaseName;
+extern const StaticNameKey g_Va012A7830;	// objectIsABase
+extern const StaticNameKey g_Va012A7838;	// objectBaseName
 
 class Dict
 {
@@ -131,6 +141,7 @@ private:
 	Bool m_isWaterArea;
 };
 
+__forceinline void appendChar(AsciiString &a, char c) { ((StringBase<char> *)&a)->concat(&c, 1); }
 class Rva00199280Owner
 {
 public:
@@ -151,25 +162,21 @@ void Rva00199280Owner::writeCastleTemplates(DataChunkOutput &chunkWriter, MapObj
 	}
 
 	AsciiString templateName;
-	for (Int i = 0; ; ++i)
+	Int i = 0;
+	while (fileName.getCharAt(i) != '.')
 	{
-		char c = fileName.getCharAt(i);
-		if (c == '.')
-			break;
-		templateName.concat(c);
+		appendChar(templateName, fileName.getCharAt(i));
+		i++;
 	}
 	chunkWriter.writeNameKey(NAMEKEY(templateName));
 
 	Bool exists = false;
 	Int numObjects = 0;
+	Coord3D center;
 	Coord3D centerSum;
-	centerSum.x = 0;
-	centerSum.y = 0;
-	centerSum.z = 0;
+	zeroCoord(centerSum);
 	Coord3D objectSum;
-	objectSum.x = 0;
-	objectSum.y = 0;
-	objectSum.z = 0;
+	zeroCoord(objectSum);
 	Int numCenters = 0;
 	AsciiString objectName("");
 	std::list<MapObject *> objects;
@@ -179,64 +186,61 @@ void Rva00199280Owner::writeCastleTemplates(DataChunkOutput &chunkWriter, MapObj
 		const ThingTemplate *tmpl = obj->getThingTemplate();
 		if (tmpl && (tmpl->getKindOfWord() & 0x40000))
 		{
-			const Coord3D *pos = obj->getLocation();
-			centerSum.x += pos->x;
-			centerSum.y += pos->y;
-			centerSum.z += pos->z;
-			++numCenters;
+			addCoord(centerSum, obj->getLocation());
+			numCenters++;
 			continue;
 		}
-		Bool isBase = obj->getProperties()->getBool(TheKey_objectIsABase, &exists);
+		Dict *d = obj->getProperties();
+		Bool isBase = d->getBool(g_Va012A7830, &exists);
 		if (exists && isBase)
 			continue;
-		AsciiString baseName = obj->getProperties()->getAsciiString(TheKey_objectBaseName, &exists);
+		AsciiString baseName = obj->getProperties()->getAsciiString(g_Va012A7838, &exists);
 		if (exists && baseName.isNotEmpty())
 		{
 			objects.push_back(obj);
-			++numObjects;
+			numObjects++;
 			const Coord3D *pos = obj->getLocation();
-			objectSum.x += pos->x;
-			objectSum.y += pos->y;
-			objectSum.z += pos->z;
+			addCoord(objectSum, pos);
 		}
 	}
 
-	Coord3D center;
 	if (numCenters == 0)
 	{
-		Real scale = 1.0f / numObjects;
-		center.x = objectSum.x * scale;
-		center.y = objectSum.y * scale;
-		center.z = objectSum.z * scale;
+		center.x = objectSum.x / numObjects;
+		center.y = objectSum.y / numObjects;
+		center.z = objectSum.z / numObjects;
 	}
 	else
 	{
-		Real scale = 1.0f / numCenters;
-		center.x = centerSum.x * scale;
-		center.y = centerSum.y * scale;
-		center.z = centerSum.z * scale;
+		center.x = centerSum.x / numCenters;
+		center.y = centerSum.y / numCenters;
+		center.z = centerSum.z / numCenters;
 	}
 
 	chunkWriter.writeInt(numObjects);
 	if (numObjects > 0)
 	{
-		for (std::list<MapObject *>::iterator it = objects.begin(); it != objects.end(); ++it)
+		std::list<MapObject *>::iterator it = objects.begin();
+		while (it != objects.end())
 		{
-			MapObject *obj = *it;
-			if (!obj)
+			MapObject *building = *it;
+			if (!building)
 				return;
-			objectName = obj->getProperties()->getAsciiString(TheKey_objectName, &exists);
+			Dict *props = building->getProperties();
+			objectName = props->getAsciiString(TheKey_objectName, &exists);
 			chunkWriter.writeAsciiString(exists ? objectName : Rva01336E50EmptyString);
-			const ThingTemplate *tmpl = obj->getThingTemplate();
+			const ThingTemplate *tmpl = building->getThingTemplate();
 			chunkWriter.writeAsciiString(tmpl ? tmpl->getName() : Rva01336E50EmptyString);
-			Coord3D pos = *obj->getLocation();
+			Coord3D pos;
+			setCoord(pos, building->getLocation());
 			pos.x -= center.x;
 			pos.y -= center.y;
 			pos.z -= center.z;
 			chunkWriter.writeReal(pos.x);
 			chunkWriter.writeReal(pos.y);
 			chunkWriter.writeReal(pos.z);
-			chunkWriter.writeReal(obj->getAngle());
+			chunkWriter.writeReal(building->getAngle());
+			++it;
 		}
 	}
 
