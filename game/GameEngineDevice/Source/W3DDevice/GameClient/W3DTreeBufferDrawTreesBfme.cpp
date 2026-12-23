@@ -347,20 +347,22 @@ public:
   bool field2a990c, useSmallBuffers;
 };
 class Object;
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva00265150RJFilter@@6B@")[];
 class PartitionFilter {
 public:
-  PartitionFilter() : m_next(0) {}
-  virtual ~PartitionFilter() {}
-  virtual bool allow(Object *) = 0;
-  virtual int getPlayerMask();
+  PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+  PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+  ~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+  void *m_vptr;
   PartitionFilter *m_next;
 };
 class Rva00265150RJFilter : public PartitionFilter {
 public:
   Rva00265150RJFilter(void *p, void *e, bool m)
-      : m_subobject(p), m_extra(e), m_match(m) {}
-  virtual ~Rva00265150RJFilter() {}
-  virtual bool allow(Object *);
+      : PartitionFilter(const_cast<int *>(__identifier("??_7Rva00265150RJFilter@@6B@"))),
+        m_subobject(p), m_extra(e), m_match(m) {}
+  ~Rva00265150RJFilter() {}
   void *m_subobject, *m_extra;
   bool m_match;
 };

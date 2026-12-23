@@ -9,15 +9,18 @@
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterAcceptByKindOf@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual int allow(void *) = 0;
-	virtual int getPlayerMask();
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 
 	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -27,13 +30,13 @@ public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(
 		const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear)
-		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterAcceptByKindOf@@6B@"))),
+		  m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear)
 	{}
 	~PartitionFilterAcceptByKindOf()
 	{
-		*(volatile unsigned int *)this = 0x01083B5C;
+		*(volatile unsigned int *)&m_vptr = 0x01083B5C;
 	}
-	virtual int allow(void *);
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -45,14 +48,13 @@ public:
 	explicit Rva00260180SelfFilter(void *object)
 	{
 		m_next = 0;
-		*(volatile unsigned int *)this = 0x01095724;
+		*(volatile unsigned int *)&m_vptr = 0x01095724;
 		m_object = object;
 	}
 	~Rva00260180SelfFilter()
 	{
-		*(volatile unsigned int *)this = 0x01083B5C;
+		*(volatile unsigned int *)&m_vptr = 0x01083B5C;
 	}
-	virtual int allow(void *);
 
 	void *m_object;
 };

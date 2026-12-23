@@ -172,23 +172,26 @@ public:
 	AIUpdateInterface *m_ai;				// +0x204
 };
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50ObjectFilter@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
 class Rva0025ED50ObjectFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
-	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	Rva0025ED50ObjectFilter(Object *object)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50ObjectFilter@@6B@"))), m_object(object) {}
+	~Rva0025ED50ObjectFilter() {}
 	Object *m_object;
 };
 
@@ -196,8 +199,7 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 {
 public:
 	PartitionFilterAcceptByKindOf(const BitFlags<192> &, const BitFlags<192> &);
-	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
+	~PartitionFilterAcceptByKindOf() {}
 	BitFlags<192> m_yes;
 	BitFlags<192> m_no;
 };

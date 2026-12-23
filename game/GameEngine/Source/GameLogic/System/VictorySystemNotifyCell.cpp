@@ -19,23 +19,25 @@ public:
 
 extern PlayerList *ThePlayerList;
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
 class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
 {
 public:
-	Rva0016A9F0FunctorValueWrapper(Player *player) : m_08(player) {}
-	virtual ~Rva0016A9F0FunctorValueWrapper() {}
-	virtual bool allow(Object *);
-	virtual Int getPlayerMask();
+	Rva0016A9F0FunctorValueWrapper(Player *player)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva0016A9F0FunctorValueWrapper@@6B@"))), m_08(player) {}
+	~Rva0016A9F0FunctorValueWrapper() {}
 
 	Player *m_08;
 };
