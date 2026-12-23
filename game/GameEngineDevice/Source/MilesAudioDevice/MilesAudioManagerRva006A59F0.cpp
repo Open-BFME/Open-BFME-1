@@ -1,9 +1,8 @@
 // ?rva006A59F0@MilesAudioManager@@QAEXPAVPlayingAudio@@@Z
-// partial score=0.26 date=2026-09-28
-// cl: /O2 /Ob1 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/stringinline
+// cl: /O2 /Ob2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/stringinline
 // stlport
 //
-// Retail 0x006A59F0 (885 B, ret 4; jump table to +0x388): the non-virtual
+// Retail 0x006A59F0 (904 bytes with its jump table, ret 4): the non-virtual
 // MilesAudioManager member the ledger pins as rva006A59F0 (ILT 0x0002669D).
 // The matched callers MilesAudioManager::rva006A8DC0 (vtable 0x0111C0C0 slot
 // 20) and rva006A5E60 hand it one PlayingAudio.  It is Zero Hour's
@@ -12,7 +11,7 @@
 // +0x6c string, then per PlayingAudio type the Miles callback/stop, the
 // handle map lookup under the Miles mutex (maps at +0xb08/+0xb1c/+0xb30 of
 // the matched constructor's layout) and the free-handle lists at +0x9c0 and
-// +0x9c4; type 3 clears a +0xb44 slot under the manager mutex.  No caller
+// +0x9c4; type 2 clears a +0xb44 slot under the manager mutex.  No caller
 // proves a semantic name, so the address token stays.
 #define _STLP_NO_EXCEPTIONS 1
 #include "StringInline.h"
@@ -43,8 +42,8 @@ enum PlayingAudioType
 {
 	PAT_Sample,
 	PAT_3DSample,
-	PAT_Stream,
 	PAT_Slot,
+	PAT_Stream,
 	PAT_INVALID
 };
 
@@ -63,6 +62,7 @@ class AudioEventRTS
 {
 public:
 	const AudioEventInfo *getAudioEventInfo(void) const { return m_eventInfo; }
+	Int getPlayingHandle(void) const { return m_channel28; }
 
 	char m_pad000[8];
 	const AudioEventInfo *m_eventInfo;
@@ -117,18 +117,20 @@ public:
 };
 class Rva006A9800This { public: void rvaElemClose(Rva006A9800Elem *elem); };
 
-// Map payloads keep the address-derived names of the matched erase bodies.
-struct Gen_t_006a3b20_p12cd { PlayingAudio *m_playing; Int m_4; Int m_8; };
-struct Gen_t_006a3bf0_p12cd { PlayingAudio *m_playing; Int m_4; Int m_8; };
-struct Gen_t_006a3cc0_p12cd { PlayingAudio *m_playing; Int m_4; Int m_8; };
-
 // Miles global mutex held for a scope, as in QueueAudioReference006A2B50.
 class Rva006A59F0MilesLock
 {
 public:
 	Rva006A59F0MilesLock() { AIL_lock_mutex(); m_locked = true; }
 	~Rva006A59F0MilesLock() { if (m_locked) AIL_unlock_mutex(); }
-	void unlock() { AIL_unlock_mutex(); m_locked = false; }
+	// The flag is stored through a volatile pointer: retail keeps it in memory
+	// only and tests it again at the end of the scope.
+	void unlock()
+	{
+		Bool volatile *locked = &m_locked;
+		AIL_unlock_mutex();
+		*locked = false;
+	}
 
 private:
 	Bool m_locked;
@@ -159,9 +161,21 @@ private:
 	Bool m_held;
 };
 
+// Retail has a separate find and erase body for each of the three handle maps,
+// so their types differ.  The real types are not known (names built from the
+// Miles handle types do not fit retail's thunk table), so the mapped type is
+// named after each erase body; all three hold the PlayingAudio itself.
+struct Rva006A3B20PlayingAudio;
+struct Rva006A5080PlayingAudio;
+struct Rva006A3CC0PlayingAudio;
+
 class MilesAudioManager
 {
 public:
+	typedef _STL::hash_map<Int, Rva006A3B20PlayingAudio *> PlayingSampleMap;
+	typedef _STL::hash_map<Int, Rva006A5080PlayingAudio *> Playing3DSampleMap;
+	typedef _STL::hash_map<Int, Rva006A3CC0PlayingAudio *> PlayingStreamMap;
+
 	void rva006A59F0(PlayingAudio *release);
 
 private:
@@ -173,9 +187,9 @@ private:
 	_STL::list<HSAMPLE> m_availableSamples;
 	_STL::list<H3DSAMPLE> m_available3DSamples;
 	char m_pad9c8[0xb08 - 0x9c8];
-	_STL::hash_map<Int, Gen_t_006a3b20_p12cd> m_hashb08;
-	_STL::hash_map<Int, Gen_t_006a3bf0_p12cd> m_hashb1c;
-	_STL::hash_map<Int, Gen_t_006a3cc0_p12cd> m_hashb30;
+	PlayingSampleMap m_hashb08;
+	Playing3DSampleMap m_hashb1c;
+	PlayingStreamMap m_hashb30;
 	Rva006A9800Elem *m_slotsB44;
 };
 
@@ -198,7 +212,7 @@ void MilesAudioManager::rva006A59F0(PlayingAudio *release)
 			}
 			break;
 		case 1:
-			m_channelMask624 &= ~(1 << release->m_audioEventRTS->m_channel28);
+			m_channelMask624 &= ~(1 << release->m_audioEventRTS->getPlayingHandle());
 			break;
 		}
 		if (release->m_setsFlag3d)
@@ -213,24 +227,18 @@ void MilesAudioManager::rva006A59F0(PlayingAudio *release)
 		{
 			AIL_register_EOS_callback(release->m_sample, 0);
 			AIL_stop_sample(release->m_sample);
-			Rva006A59F0MilesLock lock;
-			_STL::hash_map<Int, Gen_t_006a3b20_p12cd>::iterator it = m_hashb08.find(release->m_handleKey);
-			if (it == m_hashb08.end())
 			{
-				lock.unlock();
+				Rva006A59F0MilesLock lock;
+				PlayingSampleMap::iterator it = m_hashb08.find(release->m_handleKey);
+				if (it == m_hashb08.end())
+					lock.unlock();
+				else if ((PlayingAudio *)it->second != release)
+					lock.unlock();
+				else
+					m_hashb08.erase(it);
 				m_availableSamples.push_back(release->m_sample);
+				released = true;
 			}
-			else if (it->second.m_playing != release)
-			{
-				lock.unlock();
-				m_availableSamples.push_back(release->m_sample);
-			}
-			else
-			{
-				m_hashb08.erase(it);
-				m_availableSamples.push_back(release->m_sample);
-			}
-			released = true;
 		}
 		break;
 	case PAT_3DSample:
@@ -238,16 +246,18 @@ void MilesAudioManager::rva006A59F0(PlayingAudio *release)
 		{
 			AIL_register_3D_EOS_callback(release->m_3DSample, 0);
 			AIL_stop_3D_sample(release->m_3DSample);
-			Rva006A59F0MilesLock lock;
-			_STL::hash_map<Int, Gen_t_006a3bf0_p12cd>::iterator it = m_hashb1c.find(release->m_handleKey);
-			if (it == m_hashb1c.end())
-				lock.unlock();
-			else if (it->second.m_playing != release)
-				lock.unlock();
-			else
-				m_hashb1c.erase(it);
-			m_available3DSamples.push_back(release->m_3DSample);
-			released = true;
+			{
+				Rva006A59F0MilesLock lock;
+				Playing3DSampleMap::iterator it = m_hashb1c.find(release->m_handleKey);
+				if (it == m_hashb1c.end())
+					lock.unlock();
+				else if ((PlayingAudio *)it->second != release)
+					lock.unlock();
+				else
+					m_hashb1c.erase(it);
+				m_available3DSamples.push_back(release->m_3DSample);
+				released = true;
+			}
 		}
 		break;
 	case PAT_Stream:
@@ -255,15 +265,17 @@ void MilesAudioManager::rva006A59F0(PlayingAudio *release)
 		{
 			AIL_register_stream_callback(release->m_stream, 0);
 			AIL_close_stream(release->m_stream);
-			Rva006A59F0MilesLock lock;
-			_STL::hash_map<Int, Gen_t_006a3cc0_p12cd>::iterator it = m_hashb30.find(release->m_handleKey);
-			if (it == m_hashb30.end())
-				lock.unlock();
-			else if (it->second.m_playing != release)
-				lock.unlock();
-			else
-				m_hashb30.erase(it);
-			released = true;
+			{
+				Rva006A59F0MilesLock lock;
+				PlayingStreamMap::iterator it = m_hashb30.find(release->m_handleKey);
+				if (it == m_hashb30.end())
+					lock.unlock();
+				else if ((PlayingAudio *)it->second != release)
+					lock.unlock();
+				else
+					m_hashb30.erase(it);
+				released = true;
+			}
 		}
 		break;
 	case PAT_Slot:
