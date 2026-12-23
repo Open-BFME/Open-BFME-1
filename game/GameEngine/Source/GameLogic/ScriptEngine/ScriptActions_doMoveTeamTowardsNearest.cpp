@@ -135,20 +135,15 @@ public:
 
 class ThingFactory;
 
-extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
-extern "C" const int __identifier("??_7PartitionFilterThing@@6B@")[];
-extern "C" const int __identifier("??_7PartitionFilterPolygonTrigger@@6B@")[];
-extern "C" const int __identifier("??_7PartitionFilterSameMapStatus@@6B@")[];
-
 class PartitionFilter
 {
 public:
-	__forceinline PartitionFilter(void) { m_next = 0; m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
-	__forceinline PartitionFilter(void *vptr) { m_next = 0; m_vptr = vptr; }
-	~PartitionFilter(void) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	__forceinline PartitionFilter(void) { m_next = 0; }
+	virtual ~PartitionFilter(void) {}
+	virtual Bool allow(Object *object) = 0;
+	virtual Int getPlayerMask(void);
 	PartitionFilter *link(PartitionFilter *next);
 
-	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
@@ -156,13 +151,15 @@ class PartitionFilterThing : public PartitionFilter
 {
 public:
 	__forceinline PartitionFilterThing(const ThingTemplate *thingTemplate, Bool match)
-		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterThing@@6B@")))
+		: PartitionFilter()
 	{
 		m_thingTemplate = thingTemplate;
 		m_match = match;
 	}
 
 protected:
+	virtual Bool allow(Object *object);
+
 	const ThingTemplate *m_thingTemplate;
 	Bool m_match;
 };
@@ -171,12 +168,14 @@ class PartitionFilterPolygonTrigger : public PartitionFilter
 {
 public:
 	__forceinline PartitionFilterPolygonTrigger(const PolygonTrigger *trigger)
-		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterPolygonTrigger@@6B@")))
+		: PartitionFilter()
 	{
 		m_trigger = trigger;
 	}
 
 protected:
+	virtual Bool allow(Object *object);
+
 	const PolygonTrigger *m_trigger;
 };
 
@@ -184,12 +183,14 @@ class PartitionFilterSameMapStatus : public PartitionFilter
 {
 public:
 	__forceinline PartitionFilterSameMapStatus(const Object *object)
-		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterSameMapStatus@@6B@")))
+		: PartitionFilter()
 	{
 		m_object = object;
 	}
 
 protected:
+	virtual Bool allow(Object *object);
+
 	const Object *m_object;
 };
 

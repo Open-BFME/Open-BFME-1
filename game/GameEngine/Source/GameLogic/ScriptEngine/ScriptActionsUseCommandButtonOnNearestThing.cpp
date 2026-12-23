@@ -105,29 +105,24 @@ public:
 		Bool playVoiceResponse);
 };
 
-extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
-extern "C" const int __identifier("??_7PartitionFilterSameMapStatus@@6B@")[];
-extern "C" const int __identifier("??_7PartitionFilterThing@@6B@")[];
-extern "C" const int __identifier("??_7PartitionFilterValidCommandButtonTarget@@6B@")[];
-
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
-	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
-	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter() : m_next(0) {}
+	virtual ~PartitionFilter() {}
+	virtual Bool allow(Object *object) = 0;
 	PartitionFilter *link(PartitionFilter *next);
 
-	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
 class PartitionFilterSameMapStatus : public PartitionFilter
 {
 public:
-	PartitionFilterSameMapStatus(const Object *object)
-		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterSameMapStatus@@6B@"))),
-		  m_object(object) {}
+	PartitionFilterSameMapStatus(const Object *object) : m_object(object) {}
+
+protected:
+	virtual Bool allow(Object *object);
 
 private:
 	const Object *m_object;
@@ -137,8 +132,9 @@ class PartitionFilterThing : public PartitionFilter
 {
 public:
 	PartitionFilterThing(const ThingTemplate *thingTemplate, Bool match)
-		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterThing@@6B@"))),
-		  m_tThing(thingTemplate), m_match(match) {}
+		: m_tThing(thingTemplate), m_match(match) {}
+
+	virtual Bool allow(Object *object);
 
 private:
 	const ThingTemplate *m_tThing;
@@ -150,9 +146,11 @@ class PartitionFilterValidCommandButtonTarget : public PartitionFilter
 public:
 	PartitionFilterValidCommandButtonTarget(Object *source,
 		const CommandButton *button, Bool match, CommandSourceType sourceType)
-		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterValidCommandButtonTarget@@6B@"))),
-		  m_source(source), m_button(button), m_match(match),
+		: m_source(source), m_button(button), m_match(match),
 		  m_sourceType(sourceType) {}
+
+protected:
+	virtual Bool allow(Object *object);
 
 private:
 	Object *m_source;
