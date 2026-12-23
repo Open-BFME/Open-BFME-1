@@ -37292,7 +37292,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_003ec141@@YAXXZ,,0x003EC141,1520,game/gen_asm/d_003e5ca0.asm,matched,gen-dump;ghidra=FUN_007ec141
 ?d_003ecc70@@YAXXZ,,0x003ECC70,640,game/gen_asm/d_003e5ca0.asm,matched,gen-dump;ghidra=FUN_007ecc70
 ?d_003ed070@@YAXXZ,,0x003ED070,1708,game/gen_asm/d_002e22f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_007ed070
-?d_003edc50@@YAXXZ,,0x003EDC50,657,game/gen_asm/d_003e5ca0.asm,matched,gen-dump;ghidra=FUN_007edc50
+?getAircraftPathRva003EDC50@Pathfinder@@QAEPAVPath@@PBVObject@@PBUCoord3D@@@Z,,0x003EDC50,657,game/GameEngine/Source/GameLogic/AI/PathfinderAircraftPath003EDC50.cpp,matched,Pathfinder aircraft path with tall building detours; ILT 0x000328A3; twin of Zero Hour getAircraftPath with the BFME locomotor test for wings; the detour finder 0x003ECC70 has a visible body;model=claude-opus-5-6;host=vm
 ?d_003eeb90@@YAXXZ,,0x003EEB90,4836,game/gen_asm/d_003eeb90.asm,matched,gen-dump;ghidra=FUN_007eeb90
 ?d_003f0f40@@YAXXZ,,0x003F0F40,1496,game/gen_asm/d_003eeb90.asm,matched,gen-dump;ghidra=FUN_007f0f40
 ?d_003f4190@@YAXXZ,,0x003F4190,2830,game/gen_asm/d_003f4190.asm,matched,gen-dump;carved start=rel32-call/jmp end=ret+int3 refs=1
