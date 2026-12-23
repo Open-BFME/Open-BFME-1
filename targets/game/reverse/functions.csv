@@ -14002,7 +14002,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Count@CD3DXBitField256@@QAEKXZ,,0x00A04E44,36,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Count@GenericMultiListClass@@QAEHXZ,,0x009DBF10,25,game/Libraries/Source/WWVegas/WWLib/multilist.cpp,matched,
 ?CrashBegin@Debug@@QAEAAV1@PBDH@Z,,0x0088BA10,332,game/Libraries/Source/debug/Debug_CrashBegin_0088BA10.cpp,matched,BFME Debug crash begin with error stream and frame type 2
-?CrashDone@Debug@@QAE_N_N@Z,,0x0088BB60,1216,game/Libraries/Source/debug/debug_debug.cpp,matched,extent 1216: Debug vtable 0x01133058 slot 19 starts here and slot 14 (operator<<(const char*)) starts at 0x0088C020
 ?Create@AptBoolean@@SAPAV1@_N@Z,,0x008996B0,184,game/Libraries/Source/EA/Apt/AptBooleanCreate.cpp,matched,EA Apt boolean factory; boolean callers at 0x008C7140 0x008C7210 0x008C72D0 and 0x008C73B0 plus pooled Apt constructors prove identity; free list registry allocator and vtable stores match retail
 ?Create@AptInteger@@SAPAV1@H@Z,,0x008A11E0,184,game/Libraries/Source/EA/Apt/AptIntegerCreate.cpp,matched,identity: named AptInteger callers and integer vtable 0x01136400; adjacent pooled Apt factory family
 ?Create@CBuffer@D3DXCore@@SGJKPAPAV12@@Z,,0x00A57169,94,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj
@@ -173478,3 +173477,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?method@Rva0090E470Thing@@UAEXXZ,,0x0090D280,1392,game/Libraries/Source/WWVegas/WW3D2/Rva0090D280RecolorTexture.cpp,matched,virtual slot 3 of vtable 0x0113A668; whole body with its switch tables;model=claude-opus-5-6;host=vm
 ?Compute_Caps@DX8Caps@@QAEXW4WW3DFormat@@ABU_D3DADAPTER_IDENTIFIER8@@@Z,,0x0091C230,2252,game/Libraries/Source/WWVegas/WW3D2/dx8caps.cpp,matched,BFME 2 donor dx8caps.cpp; 2220 code bytes plus the 32 byte jump table; replaces a byte dump;model=claude-opus-5-6;host=vm
 ?moveAlliesRva003EBA30@Pathfinder@@QAE_NPAVObject@@PAVPath@@_N@Z,,0x003EBA30,1268,game/GameEngine/Source/GameLogic/Pathfinder/PathfinderMoveAllies.cpp,matched,BFME 2 donor MoveAllies with the Zero Hour body; third argument from ret 12 and the callers;model=claude-opus-5-6;host=vm
+?CrashDone@Debug@@UAE_NH@Z,,0x0088BB60,1216,game/Libraries/Source/debug/DebugCrashDone0088BB60.cpp,matched,Debug vtable 0x01133058 slot 19; runs while the output type is Crash (2) and titles its dialog Error hit; twin of 0x0088B530; three-way dword mode;model=claude-opus-5-6;host=vm
