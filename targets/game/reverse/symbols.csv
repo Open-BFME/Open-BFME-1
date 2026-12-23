@@ -13919,7 +13919,7 @@ name,address,notes
 ?Rva0062FA20@@YAXHVAsciiString@@@Z,0x0062FA20,compiler-private ABI helper visible beside 0062FE40; full 843-byte decoded body and source probe; identity_evidence/0062fe40-patch-donor.md
 ?Rva00643BC0@PeerThreadClass@@AAEXPAX@Z,0x00045372,REL32 pin from Thread_Function 0x0064FB90 (ILT call site)
 ?Rva00643C10@PeerThreadClass@@AAEXPAX@Z,0x00009359,REL32 pin from Thread_Function 0x0064FB90 (ILT call site)
-?Rva0068EF70ParseBuffer@@YA_NPAVGameInfo@@PADI@Z,0x00048702,ILT thunk the byte-matched 0x00690490 body calls at +0x1B1 on the packet path; thunk target is the 1881B cdecl (game buffer length) -> bool LAN game-info decoder at 0x0068EF70 still filed as the address-keyed ?d_0068ef70 gen dump so this name describes the call site only and the real identity stays unproven
+?ByteBufferToGameInfo@@YA_NPAVGameInfo@@PBEI@Z,0x00048702,ILT thunk to 0x0068EF70; tools/ilt_oracle.py confirms the name
 ?Rva006A16B0Empty@@3PADA,0x0107388B,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x006A16B0 calls; autopin
 ?Rva006A16B0Table@@3PAURva006A16B0Entry@@A,0x0111BAC8,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x006A16B0 calls; autopin
 ?Rva006D4690Apply@@YAXPAX@Z,0x00038389,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x006D4FF0 calls; autopin
@@ -92413,3 +92413,5 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+?rva0061E9C0@GameInfo@@QAEXH@Z,0x0001C78D,ILT thunk to the +0x48 setter 0x0061E9C0; called by 0x0068EF70
+?setSeed@GameInfo@@QAEXI@Z,0x0001F4A6,ILT thunk to the +0x4C setter 0x0061E9D0; called by 0x0068EF70; tools/ilt_oracle.py confirms the name
