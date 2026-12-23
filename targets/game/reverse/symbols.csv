@@ -92538,3 +92538,4 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?getPolygonRva00763AC0@W3DScriptedModelDraw@@QAEPAVPolygonTrigger@@PAVRenderObjClass@@PAM@Z,0x0002E7B7,ILT route to the mesh perimeter body at 0x00763AC0; called by getRamp 0x00766AA0 with the mesh and a height output
 ??8@YAAAVXfer@@AAV0@AAW4DrawableID@@@Z,0x00008CA1,ILT name oracle; see 00113280-game-state-map-do-xfer.md
 ?init@GameInfo@@QAEXXZ,0x00049D14,ILT name oracle; see 00113280-game-state-map-do-xfer.md
+?startPowerRecharge@SpecialPowerUpdateModule@@UAEXXZ,0x00014F6F,SpecialPowerUpdateModule constructor call at 0x0026AF43; ILT to 0x0026AE00; thunk table CONFIRMS the name there
