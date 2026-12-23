@@ -299,25 +299,12 @@ AsciiString GameSpyLoginPreferences::getPasswordForEmail( AsciiString email )
 	return m_emailPasswordMap[email];
 }
 
-// ?getNicksForEmail@GameSpyLoginPreferences@@QAE?AV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@VAsciiString@@@Z present-unmatched
-AsciiStringList GameSpyLoginPreferences::getNicksForEmail( AsciiString email )
-{
-	if ( m_emailNickMap.find(email) == m_emailNickMap.end() )
-	{
-		AsciiStringList empty;
-		return empty;
-	}
-	return m_emailNickMap[email];
-}
+// ?getNicksForEmail@GameSpyLoginPreferences@@QAE?AV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@VAsciiString@@@Z: retail body 0x00082660 lives in game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_getNicksForEmail_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
-// ?addLogin@GameSpyLoginPreferences@@QAEXVAsciiString@@000@Z present-unmatched
-void GameSpyLoginPreferences::addLogin( AsciiString email, AsciiString nick, AsciiString password, AsciiString date  )
-{
-	if ( std::find(m_emailNickMap[email].begin(), m_emailNickMap[email].end(), nick) == m_emailNickMap[email].end() )
-		m_emailNickMap[email].push_back(nick);
-	m_emailPasswordMap[email] = password;
-	m_emailDateMap[email] = date;
-}
+// ?addLogin@GameSpyLoginPreferences@@QAEXVAsciiString@@000@Z: retail body 0x00082790 lives in game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferences_addLogin.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceWOLLoginMenuListIteratorBaseEqual@@YAPAXXZ absent-from-retail
+void *forceWOLLoginMenuListIteratorBaseEqual(void) { bool (_STL::_List_iterator_base::*f)(const _STL::_List_iterator_base &) const = &_STL::_List_iterator_base::operator==; return *(void **)&f; }
 
 #pragma inline_depth(0)
 void GameSpyLoginPreferences::forgetLogin( AsciiString email )

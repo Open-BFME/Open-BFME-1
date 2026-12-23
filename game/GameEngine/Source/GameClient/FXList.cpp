@@ -854,10 +854,7 @@ void FXList::doFXObj(const Object* primary, const Object* secondary) const
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/FXListStoreLifecycle.cpp
-// ??0FXListStore@@QAE@XZ present-unmatched
-FXListStore::FXListStore()
-{
-}
+// ??0FXListStore@@QAE@XZ: retail body 0x0042E020 lives in game/GameEngine/Source/GameClient/FXListStoreLifecycle.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ??1FXListStore@@UAE@XZ body: FXListStoreLifecycle.cpp (exact retail @ 0x0042DE50)

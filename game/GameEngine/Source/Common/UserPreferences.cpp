@@ -985,23 +985,11 @@ void IgnorePreferences::setIgnore(const AsciiString& userName, Int profileID, Bo
 	}
 }
 
-// ?getIgnores@IgnorePreferences@@QAE?AV?$map@HVAsciiString@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVAsciiString@@@_STL@@@3@@_STL@@XZ present-unmatched
-IgnorePrefMap IgnorePreferences::getIgnores(void)
-{
-	IgnorePrefMap ignores;
-	
-	IgnorePreferences::iterator it;
-	for (it = begin(); it != end(); ++it)
-	{
-		AsciiString profileStr = it->first;
-		AsciiString lastLoginStr = it->second;
-		Int profileID = atoi(profileStr.str());
-
-		ignores[profileID] = lastLoginStr;
-	}
-
-	return ignores;
-}
+// ?getIgnores@IgnorePreferences@@QAE?AV?$map@HVAsciiString@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVAsciiString@@@_STL@@@3@@_STL@@XZ: retail body 0x000AC9D0 lives in game/GameEngine/Source/Common/IgnorePreferences_getIgnores.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of three STLport rows (map<Int, AsciiString>::insert and the two pair
+// constructors); keep them emitted.
+// ?forceIgnorePrefMapIndex@@YAAAVAsciiString@@AAV?$map@HVAsciiString@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVAsciiString@@@_STL@@@3@@_STL@@H@Z absent-from-retail
+AsciiString &forceIgnorePrefMapIndex( IgnorePrefMap &ignores, Int profileID ) { return ignores[profileID]; }
 
 //-----------------------------------------------------------------------------
 // LadderPreferences base class 
@@ -1011,26 +999,10 @@ LadderPreferences::~LadderPreferences()
 {
 }
 
-// ?write@LadderPreferences@@UAE_NXZ present-unmatched
-bool LadderPreferences::write( void )
-{
-	clear();
-	LadderPrefMap::iterator lpIt;
-
-	static const Int MAX_LADDERS = 5;
-	Int count;
-	for (lpIt = m_ladders.begin(), count=0; lpIt != m_ladders.end() && count<MAX_LADDERS; ++lpIt, ++count)
-	{
-		LadderPref p = lpIt->second;
-		AsciiString ladName;
-		AsciiString ladData;
-		ladName.format("%s:%d", AsciiStringToQuotedPrintable(p.address).str(), p.port);
-		ladData.format("%s:%d", UnicodeStringToQuotedPrintable(p.name).str(), p.lastPlayDate);
-		(*this)[ladName] = ladData;
-	}
-
-	return UserPreferences::write();
-}
+// ?write@LadderPreferences@@UAE_NXZ: retail body 0x000AE520 lives in game/GameEngine/Source/Common/LadderPreferences_write_Bfme.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of map<AsciiString, AsciiString>::clear, which five rows share; keep it emitted.
+// ?forceUserPreferencesMapClear@@YAPAXXZ absent-from-retail
+void *forceUserPreferencesMapClear() { void (PreferenceMap::*f)(void) = &PreferenceMap::clear; return *(void **)&f; }
 
 // ?getRecentLadders@LadderPreferences@@QAEABV?$map@JVLadderPref@@U?$less@J@_STL@@V?$allocator@U?$pair@$$CBJVLadderPref@@@_STL@@@3@@_STL@@XZ present-unmatched
 const LadderPrefMap& LadderPreferences::getRecentLadders( void )
