@@ -1,39 +1,24 @@
-// ?buildCastleStructure@CastleBehavior@@QAEPAVObject@@PAVBuildListInfo@@_N@Z
-// partial score=0.4168 date=2026-10-24
-// ?buildCastleStructure@CastleBehavior@@QAEPAVObject@@PAVBuildListInfo@@_N@Z
-// cl: /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/GameEngine/Source/GameLogic/Object
 // stlport
 //
-// CastleBehavior::buildCastleStructure, retail 0x00371650, 950 bytes.
-// Identity: the pinned signature
-// ?rva00371650@CastleBehavior@@QAEPAVObject@@PAVBuildListInfo@@_N@Z follows the
-// caller chain CastleBehavior::initiateUnpack -> 0x00376590 ->
-// Rva00374F20Receiver::instantiateBuildListObjects (landed,
-// game/GameEngine/Source/Common/Rva00374F20InstantiateBuildListObjects.cpp),
-// which passes a local BuildListInfo and a bool through the CastleBehavior
-// receiver and hands the returned Object* to registerOwnedObject. The BFME2
-// twin is the byte-matched CastleBehavior::buildCastleStructure
-// (Code/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorBuildCastleStructure.cpp,
-// native 0x00396311, named by WorldBuilder 0xEBC8C0), same mangled signature;
-// wb1 names the source file GameEngine/Source/GameLogic/System/CastleSystem.cpp.
+// Retail 0x00371650, 950 bytes: builds one structure of a castle's build list.
+// Its caller 0x00374F20 passes a local BuildListInfo and a bool through the
+// CastleBehavior receiver and registers the returned Object. The name is the one
+// of its BFME 2 twin, the matched CastleBehavior::buildCastleStructure; retail's
+// thunk order confirms it here with the BuildListInfo taken by reference
+// (tools/ilt_oracle.py: exact).
 //
-// BFME1 layout differences against that twin: the KindOf flag words start at
-// template+0xC8 (bits 99 and 59 where BFME2 tests 100 and 60), the behavior
-// flag lands at this+0xAC (BFME2: +0x44), the module data filter sits at
-// +0x3C (BFME2: +0x30) with the fade time at +0x28, the local-player slot is
-// ThePlayerList+0x14 (BFME2: +0x18), the frame counter is TheGameLogic+0x3C,
-// and the debug gate is TheWritableGlobalData+0xA88. BFME1's retail also
-// predates the BFME2 damage-transfer block and the placement query: the body
-// creates straight after the filter fallback and has no KINDOF_17 arm. The
-// 30.0 frames-per-second datum at 0x0108615C is the one defined as
-// BfmeReportWeightScaleHolder::value in
-// game/GameEngine/Source/Common/V4GuardedLookupFieldReads.cpp.
+// BFME 1 differs from that twin in layout (KindOf words at template +0xC8, flag
+// at +0xAC, module filter at +0x3C, fade time at +0x28) and has neither the
+// damage transfer nor the placement query.
 
 #include "ascii_string.h"
 #include <math.h>
 
 #define _STLP_NO_EXCEPTIONS 1
 #include <bitset>
+#define _OPERATOR_NEW_DEFINED_
+#include "matrix3d.h"
 
 typedef bool Bool;
 typedef int Int;
@@ -41,55 +26,8 @@ typedef unsigned int UnsignedInt;
 typedef unsigned short UnsignedInt16;
 typedef float Real;
 
-#define NULL 0
 
-struct Coord3D
-{
-	Real x;
-	Real y;
-	Real z;
-};
-
-// Upstream WWMath shapes (game/Libraries/Source/WWVegas/WWMath), declared
-// locally because that header pulls in WWLib always.h, which conflicts with
-// the STLport placement-new declarations this TU needs for BitFlags.
-class Vector3
-{
-public:
-	Vector3(void) {}
-	__forceinline Vector3(Real x, Real y, Real z) { X = x; Y = y; Z = z; }
-	__forceinline void Set(Real x, Real y, Real z) { X = x; Y = y; Z = z; }
-
-	Real X;
-	Real Y;
-	Real Z;
-};
-
-class Vector4
-{
-public:
-	Real X;
-	Real Y;
-	Real Z;
-	Real W;
-};
-
-class Matrix3D
-{
-public:
-	__forceinline const Vector4 &operator [](int i) const { return Row[i]; }
-
-	__forceinline void mulVector3(const Vector3 &in, Vector3 &out) const
-	{
-		float x = (Row[0].X * in.X + Row[0].Y * in.Y + Row[0].Z * in.Z + Row[0].W);
-		float y = (Row[1].X * in.X + Row[1].Y * in.Y + Row[1].Z * in.Z + Row[1].W);
-		float z = (Row[2].X * in.X + Row[2].Y * in.Y + Row[2].Z * in.Z + Row[2].W);
-		out.Set(x, y, z);
-	}
-
-private:
-	Vector4 Row[3];
-};
+#include "../../../../../Libraries/Include/Lib/Coord3D.h"
 
 // WWLib's StringBase buffer header: an AsciiString holds one pointer to it.
 struct AsciiStringBuffer
@@ -105,16 +43,6 @@ static inline bool isStringEmpty(const AsciiString &s)
 	return buffer == 0 || buffer->length == 0;
 }
 
-template <class T>
-inline T &field(void *p, int n) { return *(T *)((char *)p + n); }
-
-// The 30.0 datum at 0x0108615C (dir32: __real@41f00000).
-class BfmeReportWeightScaleHolder
-{
-public:
-	static const float value;
-};
-
 class Player;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/PlayerList.h
@@ -122,7 +50,7 @@ class PlayerList
 {
 public:
 	char m_pad00[0x14];
-	Player *m_localPlayer;
+	Player *m_players[32];						// +0x14, [0] is the neutral player
 };
 
 extern PlayerList *ThePlayerList;
@@ -130,6 +58,7 @@ extern PlayerList *ThePlayerList;
 class GameLogic
 {
 public:
+	Int getFrame() const { return m_frame; }
 	char m_pad00[0x3c];
 	Int m_frame;
 };
@@ -154,31 +83,24 @@ public:
 
 // Body 0x001BE220 reached through ILT 0x0002852E: signed condition word and
 // unsigned duration on the created object.
-class BfmeItemRY
+class Rva001BE220Receiver
 {
 public:
-	void bfmeDoRY(void *condition, void *duration);
-};
-
-// Body 0x000D3EB0 reached through ILT 0x00032DEE.
-class BfmeRva9140Member
-{
-public:
-	void setMode(Int mode, Int value);
+	void dispatch(Int condition, UnsignedInt duration);
 };
 
 // Drawable body 0x00410D80 reached through ILT 0x00046A1F.
-class Drawable
+class BfmeA1057
 {
 public:
-	void bfmeDelayB(Int frames);
+	void bfmeGo1057A(Int frames);
 };
 
-// Body 0x0041AA90 reached through ILT 0x0002D439.
-class DrawableApplyPendingThunk
+class Drawable
 {
-public:
-	void apply(Bool immediate);
+	friend class CastleBehavior;
+private:
+	void applyPendingModelConditionFlags(Bool apply);
 };
 
 enum KindOfType
@@ -230,6 +152,15 @@ class BuildListInfo
 {
 public:
 	AsciiString getTemplateName() const;
+	// Written through the offset: the body stores the new object's id at +0x48
+	// (m_objectID, as in AIPlayerOnStructureProduced.cpp) and a frame at +0x4C,
+	// the order of Zero Hour's m_objectID and m_objectTimestamp, while the
+	// layout witness names +0x4C m_objectID.
+	void setObjectTimestamp(UnsignedInt frame)
+	{
+		*(UnsignedInt *)((char *)this + 0x4c) = frame;
+	}
+
 
 	void *m_vtable;
 	char m_pad04[0x0c - 0x04];
@@ -238,8 +169,7 @@ public:
 	Real m_rallyOffsetY;
 	Real m_angle;
 	char m_pad24[0x48 - 0x24];
-	Int m_objectID;
-	Int m_completionFrame;
+	Int m_objectID;							// +0x48
 };
 
 class ExitInterface
@@ -280,46 +210,15 @@ public:
 	ExitInterfaceSub m_sub;
 };
 
-class Drawable;
-
-class Thing
-{
-public:
-	virtual void vslot00();
-	virtual void vslot04();
-	virtual void vslot08();
-	virtual void vslot0c();
-	virtual void vslot10();
-	virtual void vslot14();
-	virtual void vslot18();
-	virtual void vslot1c();
-	virtual void vslot20();
-	virtual void vslot24();
-	virtual Drawable *getDrawable() const;
-
-	const Matrix3D *getTransformMatrix() const { return &m_transform; }
-	Real getOrientation() const { return m_cachedAngle; }
-
-private:
-	char m_pad04[0x08 - 0x04];
-	Matrix3D m_transform;
-	char m_pad38[0x44 - 0x38];
-	Real m_cachedAngle;
-};
-
-class Object : public Thing
-{
-public:
-	Player *getControllingPlayer() const;
-	Int getID() const { return m_id; }
-	ExitInterface *getObjectExitInterface() const;
-
-private:
-	char m_pad48[0x74 - 0x48];
-	Int m_id;
-	char m_pad78[0x1f0 - 0x78];
-	ExitInterfaceEntry **m_exitEntries;
-};
+#define THING_TU_MEMBERS \
+	const Matrix3D *getTransformMatrix() const { return &m_transform; } \
+	const Real &getOrientation() const { return m_cachedAngle; }
+#define OBJECT_TU_MEMBERS \
+	Player *getControllingPlayer() const; \
+	Int getID() const { return m_id; } \
+	ExitInterface *getObjectExitInterface() const; \
+	void setStatusBit(Int bit, Bool set);
+#include "object.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/ScriptEngine.h
 class ScriptEngine
@@ -385,7 +284,7 @@ public:
 class CastleBehavior
 {
 public:
-	Object *buildCastleStructure(BuildListInfo *record, Bool instant);
+	Object *buildCastleStructure(BuildListInfo &record, Bool instant);
 
 	Object *getOwner() const { return m_object; }
 	void *getData() const { return m_moduleData; }
@@ -401,12 +300,18 @@ private:
 };
 
 Real normalizeAngle(Real angle);
+static inline void setCoord3D(Coord3D &out, Real x, Real y, Real z)
+{
+	out.x = x;
+	out.y = y;
+	out.z = z;
+}
 
-Object *CastleBehavior::buildCastleStructure(BuildListInfo *record, Bool instant)
+Object *CastleBehavior::buildCastleStructure(BuildListInfo &record, Bool instant)
 {
 	CastleBehaviorModuleData *data = (CastleBehaviorModuleData *)getData();
-	Object *created = NULL;
-	AsciiString name = record->getTemplateName();
+	Object *created = 0;
+	AsciiString name = record.getTemplateName();
 	if (isStringEmpty(name))
 		return created;
 	const ThingTemplate *type = TheThingFactory->findTemplate(name);
@@ -417,60 +322,65 @@ Object *CastleBehavior::buildCastleStructure(BuildListInfo *record, Bool instant
 	if (type->isKindOf(KINDOF_59))
 		m_flagAC = true;
 	Player *player = getOwner()->getControllingPlayer();
-	if (!data->m_filter.accepts(type, NULL, NULL))
-		player = ThePlayerList->m_localPlayer;
+	if (!data->m_filter.accepts(type, 0, 0))
+		player = ThePlayerList->m_players[0];
 	if (!player)
 		return created;
+	Vector3 point(record.m_location.x, record.m_location.y, record.m_location.z);
+	Matrix3D::Transform_Vector(*getOwner()->getTransformMatrix(), point, &point);
 	Coord3D pos;
-	getOwner()->getTransformMatrix()->mulVector3(
-		Vector3(record->m_location.x, record->m_location.y, record->m_location.z),
-		*(Vector3 *)&pos);
-	Real angle = normalizeAngle(record->m_angle + getOwner()->getOrientation());
+	setCoord3D(pos, point.X, point.Y, point.Z);
+	const Real &ownerAngle = getOwner()->getOrientation();
+	Real angle = record.m_angle;
+	angle += ownerAngle;
+	angle = normalizeAngle(angle);
 	created = m_ownedObjectFactory.create(getOwner(), type, &pos, angle, player, instant);
 	if (created)
 	{
-		record->m_objectID = created->getID();
-		record->m_completionFrame = TheGameLogic->m_frame + 1;
+		record.m_objectID = created->getID();
+		record.setObjectTimestamp(TheGameLogic->getFrame() + 1);
 		if (TheWritableGlobalData->m_debugAI)
 		{
 			AsciiString message;
 			message.concat(name);
 			message.concat(" - Building completed.");
-			TheScriptEngine->AppendDebugMessage(name, false);
+			ScriptEngine *engine = TheScriptEngine;
+			engine->AppendDebugMessage(name, false);
 		}
 		TheScriptEngine->rva00349730(created, AsciiString(""));
 		if (!instant)
 		{
-			Int frames = (Int)(field<Real>(getData(), 0x28) * BfmeReportWeightScaleHolder::value);
-			created->getDrawable()->bfmeDelayB(frames);
-			reinterpret_cast<BfmeItemRY *>(created)->bfmeDoRY((void *)0xcf, (void *)frames);
-			reinterpret_cast<BfmeRva9140Member *>(created)->setMode(5, 1);
-			reinterpret_cast<DrawableApplyPendingThunk *>(created->getDrawable())->apply(false);
+			Int frames = (Int)(((CastleBehaviorModuleData *)getData())->m_fadeInTime * 30.0f);
+			((BfmeA1057 *)created->getDrawable())->bfmeGo1057A(frames);
+			((Rva001BE220Receiver *)created)->dispatch(0xcf, frames);
+			created->setStatusBit(5, true);
+			created->getDrawable()->applyPendingModelConditionFlags(false);
 		}
 		ExitInterface *exit = created->getObjectExitInterface();
 		if (exit)
 		{
 			Bool hasOffset = false;
-			if (fabs(record->m_rallyOffsetX) > 1.0f || fabs(record->m_rallyOffsetY) > 1.0f)
+			if (fabs(record.m_rallyOffsetX) > 1.0f || fabs(record.m_rallyOffsetY) > 1.0f)
 				hasOffset = true;
 			Coord3D rally;
 			if (!exit->slot09(&rally, true))
-				rally = record->m_location;
+				rally = record.m_location;
 			if (hasOffset)
 			{
-				rally.x += record->m_rallyOffsetX;
-				rally.y += record->m_rallyOffsetY;
+				rally.x += record.m_rallyOffsetX;
+				rally.y += record.m_rallyOffsetY;
 				exit->slot07(&rally);
 			}
 		}
 		if (instant)
 		{
-			ExitInterfaceEntry **list = field<ExitInterfaceEntry **>(created, 0x1f0);
-			for (ExitInterfaceEntry **entry = list; *entry; ++entry)
+			ExitInterfaceEntry **entry = (ExitInterfaceEntry **)created->m_behaviors;
+			while (*entry)
 			{
 				ExitInterfaceResult *result = (ExitInterfaceResult *)(*entry)->m_sub.slot03();
 				if (result)
 					result->slot00b();
+				++entry;
 			}
 		}
 	}
