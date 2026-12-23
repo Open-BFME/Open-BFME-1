@@ -1,7 +1,6 @@
-// ?queueSupplyTruck@AIPlayer@@IAEXXZ
-// partial score=0.9957 date=2026-09-26
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/objectdlink /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include
 // stlport
+// ?queueSupplyTruck@AIPlayer@@IAEXXZ
 // AIPlayer::queueSupplyTruck, retail RVA 0x00165D50, complete extent 2333B.
 // Original algorithm: Zero Hour AIPlayer.cpp; BFME-specific layouts and calls
 // are established by AIPlayerIsSupplySourceAttacked.cpp, AIPlayerFindSupplyCenter.cpp,
@@ -11,11 +10,8 @@
 // constructors are necessary for TeamInQueue's table-store scheduling.
 // Native STLport bitset/list/hash_map and the existing ObjectDlinkPmf.h express
 // the actual container and virtual-base member-pointer operations.
-// Current near match: 2333/2333B, ten masked-byte differences in the availableCash
-// multiplication (+0x376..+0x389). Retail loads GlobalData's box value first;
-// MSVC loads warehouse boxes first. The corresponding DIR32 global load moves
-// by six bytes, so this is not a valid strict byte match. All 26 direct call
-// relocations resolve to the expected 17 targets with no unresolved symbols.
+// The warehouse module pointer is declared and cleared at the top of the
+// function: that decides the operand order of the availableCash product.
 
 #define _STLP_USE_NEWALLOC 1
 #define _STLP_NO_EXCEPTIONS 1
@@ -561,6 +557,8 @@ extern PartitionManager *ThePartitionManager;
 
 class Xfer;
 
+// WorkOrder's vtable, under the name the ledger records for 0x01096964.
+extern int Gen01096964;
 class WorkOrder
 {
   public:
@@ -573,19 +571,13 @@ class WorkOrder
         return ::operator new(n);
     }
 
-  protected:
-    virtual ~WorkOrder();
-    virtual void loadPostProcess();
-    virtual void crc(Xfer *);
-    virtual void xfer(Xfer *);
-
-  public:
+    void *m_vptr;
     const ThingTemplate *m_thing;
     ObjectID m_factoryID;
     WorkOrder *m_next;
     int m_numCompleted, m_numRequired;
     bool m_required, m_isResourceGatherer;
-    WorkOrder() : m_thing(0), m_factoryID(0), m_next(0), m_numCompleted(0), m_numRequired(1)
+    WorkOrder() : m_vptr((void *)&Gen01096964), m_thing(0), m_factoryID(0), m_next(0), m_numCompleted(0), m_numRequired(1)
     {
         m_isResourceGatherer = false;
     }
@@ -723,6 +715,7 @@ class AIPlayer
 };
 void AIPlayer::queueSupplyTruck(void)
 {
+    SupplyWarehouseDockUpdate *warehouseModule = 0;
     Bool truckInQueue = false;
     for (TeamInQueue *queued = m_buildQueue; queued; queued = queued->next())
     {
@@ -823,7 +816,7 @@ void AIPlayer::queueSupplyTruck(void)
                 }
                 static const NameKeyType key_warehouseUpdate =
                     TheNameKeyGenerator->nameToKey("SupplyWarehouseDockUpdate");
-                SupplyWarehouseDockUpdate *warehouseModule =
+                warehouseModule =
                     (SupplyWarehouseDockUpdate *)view(supplySource)
                         ->findUpdateModule(key_warehouseUpdate);
                 if (warehouseModule)
