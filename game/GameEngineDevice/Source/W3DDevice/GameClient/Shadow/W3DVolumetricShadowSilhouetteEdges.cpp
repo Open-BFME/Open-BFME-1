@@ -8,19 +8,17 @@ struct BfmeShadowEdge
 	unsigned int face1;
 };
 
-class BfmeShadowEdgeSource
+// Defined in WW3D2/MeshGeometryGetEdges.cpp (retail 0x00928820).
+class MeshGeometryClass
 {
+public:
+	BfmeShadowEdge *GetEdges(int *count);
 };
-// The edge accessor at 0x00928820 is linked as the gen-dump ?d_00928820@@YAXXZ,
-// so the thiscall is reached through a member-pointer call (the pattern the
-// Apt callers of ?d_008cc940 use).
-extern void d_00928820();
-typedef BfmeShadowEdge *(BfmeShadowEdgeSource::*BfmeShadowGetEdges)(int *count);
 
 struct BfmeShadowMesh
 {
 	unsigned char unreconstructed000[ 0xC8 ];
-	BfmeShadowEdgeSource *edgeSource;
+	MeshGeometryClass *edgeSource;
 };
 
 struct BfmeSilhouetteEdge
@@ -49,9 +47,8 @@ void BfmeVolumetricShadowSilhouette::buildEdges()
 	int *sourceCountPtr = &sourceCount;
 	m_edgeCount = 0;
 
-	BfmeShadowEdgeSource *edgeSource = mesh->edgeSource;
-	union { void (*fn)(); BfmeShadowGetEdges call; } getEdges = { d_00928820 };
-	BfmeShadowEdge *source = (edgeSource->*getEdges.call)(sourceCountPtr);
+	MeshGeometryClass *edgeSource = mesh->edgeSource;
+	BfmeShadowEdge *source = edgeSource->GetEdges(sourceCountPtr);
 	while (sourceCount != 0)
 	{
 		unsigned char state0 = m_faceStates[source->face0];

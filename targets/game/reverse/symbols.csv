@@ -84324,7 +84324,7 @@ name,address,notes
 ?getDrawModules@Drawable@@QBEPAPBVDrawModule@@XZ,0x00411590,ILT 0x00040A8E reaches this body; confirmed const DrawModule pointer-array getter at Drawable+0x150; 0x006059F0 complete-call evidence in identity_evidence/0x006059f0-x87-close.md
 ?getDynamicGameLODIndex@GameLODManager@@QAEHVAsciiString@@@Z,0x0001703F,harvested from parseDynamicGameLODDefinition (thunk)
 ?getEachPlayerFromMask@PlayerList@@QAEPAVPlayer@@AAG@Z,0x0002EE60,ILT getEachPlayerFromMask (body 0xDF4A0)
-?getEdges@BfmeShadowEdgeSource@@QAEPAUBfmeShadowEdge@@PAH@Z,0x00928820,BFME volumetric shadow edge source recovered from exact caller
+?GetEdges@MeshGeometryClass@@QAEPAUBfmeShadowEdge@@PAH@Z,0x00928820,BFME volumetric shadow edge source recovered from exact caller; EA label MeshGeometryClass::GetEdges
 ?getEffectiveZone@ZoneBlock@@QBEGABUPathfindMovementProfile@@G@Z,0x0002732C,Open-BFME5 ILT thunk to body 0x00402AF0; BFME zone-block effective-zone helper
 ?getEndFrame@VictoryConditions@@UAEIXZ,0x0035F4B0,vtable 0x010E8D90 slot 17 (+0x44) via ILT 0x0001BC3E; returns m_endFrame +0x98 (written by update at 0x0035FA07 from TheGameLogic frame); ledger ?m@Gen_0035f4b0 is a generic getter shape
 ?getEnergySupplyRatio@Energy@@QBEMXZ,0x000C7DE0,ThingTemplate calcTimeToBuild calls actual Player Energy subobject at+0xA4; body returns float supply+4 over demand+8 or1 for zero demand; matches Energy ratio semantics
@@ -92415,3 +92415,7 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+??0?$hash_map@U?$pair@HH@_STL@@HURva00928590Hash@@URva00928590Eq@@V?$allocator@U?$pair@$$CBU?$pair@HH@_STL@@H@_STL@@@2@@_STL@@QAE@XZ,0x009287D0,ICF: shared int-keyed hash_map default constructor body; getEdges 0x00928820 edge table
+??0?$map@UGen_p12pod@@HU?$less@UGen_p12pod@@@_STL@@V?$allocator@U?$pair@$$CBUGen_p12pod@@H@_STL@@@3@@_STL@@QAE@XZ,0x009281A0,ICF: shared 28-byte-node tree constructor body; getEdges 0x00928820 welded map
+??1?$_Rb_tree@UGen_p12pod@@U?$pair@$$CBUGen_p12pod@@H@_STL@@U?$_Select1st@U?$pair@$$CBUGen_p12pod@@H@_STL@@@3@U?$less@UGen_p12pod@@@3@V?$allocator@U?$pair@$$CBUGen_p12pod@@H@_STL@@@3@@_STL@@QAE@XZ,0x00927AC0,ICF: shared 28-byte-node tree destructor body; getEdges 0x00928820 welded map
+??1?$hashtable@U?$pair@$$CBU?$pair@HH@_STL@@H@_STL@@U?$pair@HH@2@URva00928590Hash@@U?$_Select1st@U?$pair@$$CBU?$pair@HH@_STL@@H@_STL@@@2@URva00928590Eq@@V?$allocator@U?$pair@$$CBU?$pair@HH@_STL@@H@_STL@@@2@@_STL@@QAE@XZ,0x00928220,ICF: shared hashtable destructor body; getEdges 0x00928820 edge table
