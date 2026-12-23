@@ -23620,5 +23620,15 @@
   "after_sha256": "acc7af431afddb01bb02bab9bfeef28a5740edf22da546dbee29a58b634b40ed",
   "evidence": "targets/game/reverse/identity_evidence/20261223-000dfcd0-playerlist-observe-next-player.md",
   "reason": "The draft's stand-in name m for the forwarder at 0x00880E10 gives way to the ledger's pinned name for that address, m_00880E10."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002666a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/SpecialPower/SiegeDeploySpecialPowerRva002666A0.cpp",
+  "old_name": "method",
+  "new_name": "rva002666A0",
+  "before_sha256": "9d73476e02f905e995558bcd24fb4d958cc46a17952eefb25a161d0757cfc3eb",
+  "after_sha256": "84e0693fb2509e8011d9276362897d8840cd89dafa1035f294c0c92b8544b8b1",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-002666a0-siege-approach-point.md",
+  "reason": "The draft's stand-in word method was never a name. The thunk table contradicts BFME 2's computeApproachPoint, so the member is address-derived."
  }
 ]
