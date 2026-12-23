@@ -1,7 +1,8 @@
-// ?provideBattleStat@BfmeAptScreenScoreScreen@@QAEXHPAD_N@Z
-// partial score=0.4397 date=2026-10-23
-// ?provideBattleStat@BfmeAptScreenScoreScreen@@QAEXHPAD_N@Z
 // cl: /DNDEBUG /MD /EHsc
+// RVA 0x00570300. Formats one cell of the 7x3 battle statistics table at +0x294
+// of the score screen; the middle column prints as a multiplier ("x %d"). The
+// score screen constructor 0x00578160 registers it as a provider through ILT
+// 0x000289B6.
 
 extern "C" int __declspec(dllimport) __cdecl sprintf(
 	char *buffer, const char *format, ... );
@@ -21,9 +22,9 @@ void BfmeAptScreenScoreScreen::provideBattleStat(
 	if (setting)
 		return;
 
-	int row = index / 3;
-	int column = index % 3;
 	*(short *)text = '0';
+	int column = index % 3;
+	int row = index / 3;
 	if (row < 0 || row >= 7 || column < 0 || column >= 3)
 		return;
 
