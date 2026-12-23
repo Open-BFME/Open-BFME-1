@@ -23550,5 +23550,25 @@
   "after_sha256": "9c3c4050865631df383705f9eac18f142e8281787da00550ce7b72db7f258381",
   "evidence": "targets/game/reverse/identity_evidence/002995e0-one-ring-update.md",
   "reason": "False pairing: the body keeps the name update, now confirmed on OneRingPenaltyUpdate; rva00299080 is a callee's ledgered row."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003fc380.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/Rva0074CDD0TriangleFlip.cpp",
+  "old_name": "PathfindCell",
+  "new_name": "Rva0074CDD0",
+  "before_sha256": "cac5dc12b7cd1cba692b4cb6ddab51fc23adfe170cc732d36e2e94dc23c7267d",
+  "after_sha256": "ef628d158f623a13ddc4166d88c01cda340a1b6743157e032800f58e80c00064",
+  "evidence": "targets/game/reverse/identity_evidence/003fc380-classify-wall-cells.md",
+  "reason": "False pairing of an unrelated new file: the draft landed in PathfindLayer_bfmeContainsPoint.cpp with this name kept."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003fc380.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/Rva0074CDD0TriangleFlip.cpp",
+  "old_name": "setType",
+  "new_name": "rva0074BD10",
+  "before_sha256": "cac5dc12b7cd1cba692b4cb6ddab51fc23adfe170cc732d36e2e94dc23c7267d",
+  "after_sha256": "ef628d158f623a13ddc4166d88c01cda340a1b6743157e032800f58e80c00064",
+  "evidence": "targets/game/reverse/identity_evidence/003fc380-classify-wall-cells.md",
+  "reason": "False pairing of an unrelated new file: the draft landed in PathfindLayer_bfmeContainsPoint.cpp with this name kept."
  }
 ]
