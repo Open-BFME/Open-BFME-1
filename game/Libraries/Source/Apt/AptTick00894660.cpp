@@ -32,18 +32,16 @@ extern Rva00899560Pool *g_rva01337810GcRoots;
 extern void d_00894380();
 extern void d_00891fa0();
 extern void d_00896710();
-extern void d_008a15f0();
 extern void d_008a30c0();
 extern void j_00897470();
 class Gen_008C6BC0 { public: void bfmeReset(); };
 class Rva008A1940Queue { public: void flush(); };
 class BfmeSlotDispatcher1281 { public: void bfmeFlushSlots1289(); };
 class BfmeFilterWalk1236 { public: void bfmeFilterWalk1236(); };
-class Rva008A15F0Call { public: void method(int); };
+class Rva008A15F0Owner { public: void tickIntervalTimers(int elapsed); };
 class Rva00896710Call { public: void method(); };
 class Rva008A30C0Call { public: void method(); };
 typedef void (Rva00896710Call::*TrackerCall)();
-typedef void (Rva008A15F0Call::*TimerCall)(int);
 typedef void (Rva008A30C0Call::*IdleCall)();
 template<class T> T memberCall(void (*p)()) { union {void (*plain)(); T member;} call; call.plain = p; return call.member; }
 struct Rva00892A70Interval { char pad[0x24]; unsigned interval; };
@@ -71,7 +69,7 @@ static int Rva00892A70(unsigned elapsed)
     unsigned interval = state->movie->interval;
     while (elapsed >= interval)
     {
-        (((Rva008A15F0Call *)reinterpret_cast<char *>(g_bfmeHolderBU))->*memberCall<TimerCall>(d_008a15f0))(interval);
+        ((Rva008A15F0Owner *)reinterpret_cast<char *>(g_bfmeHolderBU))->tickIntervalTimers(interval);
         ((BfmeFilterWalk1236 *)&((Rva00894660Root *)reinterpret_cast<char *>(g_bfmeHolderBU))->nodes)->bfmeFilterWalk1236();
         ((Rva008A1940Queue *)reinterpret_cast<char *>(g_bfmeHolderBU))->flush();
         ((BfmeSlotDispatcher1281 *)reinterpret_cast<char *>(g_bfmeHolderBU))->bfmeFlushSlots1289();
