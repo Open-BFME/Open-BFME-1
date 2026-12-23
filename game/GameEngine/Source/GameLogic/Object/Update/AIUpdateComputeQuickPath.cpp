@@ -235,7 +235,9 @@ class Pathfinder
 public:
 	void setDebugPath( Path *debugpath );	// ILT 0x0002EA3C
 
-	Path *getAircraftPath( const Object *obj, const Coord3D *to )
+	// dllimport __forceinline: inline the ILT jump into computeQuickPath
+	// without emitting a stray COMDAT that duplicates AIPathfind.cpp's body.
+	__declspec(dllimport) __forceinline Path *getAircraftPath( const Object *obj, const Coord3D *to )
 	{
 		typedef Path *(Pathfinder::*Call)( const Object *, const Coord3D * );
 		union { void (*address)(); Call member; } route = { j_000328a3 };
