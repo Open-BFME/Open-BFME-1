@@ -120,7 +120,7 @@ template<class T> __forceinline T &at(void *p, unsigned int offset) { return *(T
 enum ObjectShroudStatus { ObjectShroudStatusUnknown004329D0 = 0 };
 class Object { public: ObjectShroudStatus getShroudedStatus(int) const; };
 class Drawable { public: void setDrawableHidden(bool); };
-class GameLogicClientUpdate { public: void deleteLoadScreen(); };
+class GameLogic { public: bool rva0038D100(); };
 class BfmeGameLogicPause { public: bool isGamePaused(); };
 class Rva00336EF0ByteField { public: unsigned char get() const; };
 class ScriptEngine {
@@ -365,7 +365,7 @@ void ClientUpdate004329D0::update() {
         else
             ((Rva0042F190Host *)this)->rva0042F190(((Logic004329D0 *)TheGameLogic)->getFrame(),false);
     }
-    ((GameLogicClientUpdate *)TheGameLogic)->deleteLoadScreen();
+    TheGameLogic->rva0038D100();
     if (!at<bool>(TheGameLogic,0x11d)) {
         ((Dispatch004329D0 *)((char *)TheTerrainVisual+4))->v14();
         ((Dispatch004329D0 *)TheDisplay)->v14();

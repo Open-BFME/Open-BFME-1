@@ -152,7 +152,6 @@ _WinMain@16,0x000600F0,1319,inputs/toolchains/vs2003/Program Files/Microsoft Vis
 ?_M_bkt_num_key@?$hashtable@URva0038ED80Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva0038ED80ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva0038ED80Value@@@7@@_STL@@ABEIABVAsciiString@@I@Z,0x00388520,41,game/Libraries/Source/WWVegas/WWLib/RvaHashInsertAsciiString.cpp,reloc-derived;call-sites=1;identity=generated
 ?_M_bkt_num_key@?$hashtable@URva0038EE10Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva0038EE10ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva0038EE10Value@@@7@@_STL@@ABEIABVAsciiString@@I@Z,0x00388560,41,game/Libraries/Source/WWVegas/WWLib/RvaHashInsertAsciiString.cpp,reloc-derived;call-sites=1;identity=generated
 ?bfme_reportDesync@GameLogic@@QAEXPAVBfmeByteStream@@IH@Z,0x00388C10,1744,game/GameEngine/Source/GameLogic/System/GameLogicPeerCRC.cpp,reloc-derived;call-sites=2;identity=real
-?deleteLoadScreen@GameLogicClientUpdate@@QAEXXZ,0x0038D100,1473,game/GameEngine/Source/Common/GameEngineFramePacing.cpp,reloc-derived;call-sites=2;identity=real
 ?gen0038EEA0@@YAPAXXZ,0x0038EEA0,65,game/GameEngine/Source/Common/CachedPointerFills.cpp,reloc-derived;call-sites=1;identity=generated
 ?gen0038EF00@@YAPAXXZ,0x0038EF00,65,game/GameEngine/Source/Common/CachedPointerFills.cpp,reloc-derived;call-sites=1;identity=generated
 ?j_0001fd39@@YAXXZ,0x0038F7B0,2335,game/gen_asm/d_00390400.asm,reloc-derived;call-sites=1;identity=real

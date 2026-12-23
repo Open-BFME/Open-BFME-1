@@ -191,10 +191,10 @@ public:
 	ClientSubsystem m_update;
 };
 
-class GameLogicClientUpdate
+class GameLogic
 {
 public:
-	void deleteLoadScreen(void);
+	bool rva0038D100(void);
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/MessageStream.h
@@ -226,7 +226,6 @@ public:
 
 unsigned int updateTimedOperations(void);
 
-#define GameLogicClient ((GameLogicClientUpdate *)TheGameLogic)
 #define GameClientSubsystem reinterpret_cast<ClientFrameSubsystem *>(TheGameClient)
 class WindowManager;
 // Retail 0x012F19E8 is ?g_rva012F19E8WindowManager@@3PAVWindowManager@@A
@@ -334,7 +333,7 @@ void GameEngine::_bfme_updateNetworkAndLogic(int phase)
 
 void GameEngine::_bfme_updateClientSubsystems(void)
 {
-	GameLogicClient->deleteLoadScreen();
+	TheGameLogic->rva0038D100();
 
 	if (GameClientSubsystem->m_advanceFrame)
 	{
