@@ -123145,7 +123145,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_001346a0@@QAEHH@Z,,0x001346A0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_005346a0
 ?m@Gen_001346b0@@QAEHH@Z,,0x001346B0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_005346b0
 ?m@Gen_001346d0@@QAEHH@Z,,0x001346D0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_005346d0
-?m@Gen_0013a400@@QAEPAXHH@Z,,0x0013A400,11,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_0053a400
 ?m@Gen_0013a420@@QAEPAXHH@Z,,0x0013A420,11,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_0053a420
 ?m@Gen_0013a9d0@@QAEHH@Z,,0x0013A9D0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_0053a9d0
 ?m@Gen_0013a9e0@@QAEHH@Z,,0x0013A9E0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_0053a9e0
@@ -173471,3 +173470,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?dup_00032FD3@@YAXXZ,,0x00032FD3,5,game/gen_small/thunks_024.cpp,matched,gen-thunk;object-symbol=??1?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@XZ;C++ alias;ILT thunk to the 124B set<int> tree destructor at 0x006360C0
 ?winSetOwner@GameWindow@@QAEHPAV1@@Z,,0x00478D80,22,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,object-symbol=?winSetOwner@GameWindow@@QAEHPAV1@@Z;C++ alias;retail owner setter reached through ILT 0x00047230; BFME_WIN_AT +0x44 spelling matches winGetOwner
 ?rva003D59C0@@YGIHPBURva003D59C0Obj@@HH@Z,,0x003D59C0,39,game/GameEngine/Source/Common/Rva003D59C0Test.cpp,matched,ILT 0x00044B6B targets entry; ret 16 at +0x24 then int3; opaque four-slot predicate over arg2+0xC;model=GPT-6;host=Regiurn
+??0BfmeAllocProxy_0013B110@@QAE@PAXPAUBfmeElem_0013B110@@@Z,,0x0013A400,11,game/GameEngine/Source/Common/Bfme5WideVectorCtors.cpp,matched,Sized vector 0x0013B110 constructs end pointer at +8 through ILT 0x00002FF4; stores second argument and returns this; ret 8 then int3;model=GPT-6;host=Regiurn
