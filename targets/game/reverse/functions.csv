@@ -37763,7 +37763,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_006a8970@@YAXXZ,,0x006A8970,875,game/gen_asm/d_006a0bb0.asm,matched,gen-dump;ghidra=FUN_00aa8970
 ?d_006a9200@@YAXXZ,,0x006A9200,1168,game/gen_asm/d_006a9200.asm,matched,gen-dump;ghidra=FUN_00aa9200
 ?d_006a9ce0@@YAXXZ,,0x006A9CE0,2393,game/gen_asm/d_00610140.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00aa9ce0
-?d_006adee0@@YAXXZ,,0x006ADEE0,305,game/gen_asm/d_00610140.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00aadee0
 ?d_006aef20@@YAXXZ,,0x006AEF20,978,game/gen_asm/d_006a9200.asm,matched,gen-dump;ghidra=FUN_00aaef20
 ?d_006b15a0@@YAXXZ,,0x006B15A0,184,game/gen_asm/d_006b0a60.asm,matched,gen-dump;ghidra=FUN_00ab15a0
 ?d_006b1690@@YAXXZ,,0x006B1690,695,game/gen_asm/d_006b0a60.asm,matched,gen-dump;ghidra=FUN_00ab1690
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?rva003A50F0@Rva003A50F0Element@@QAEXXZ,,0x003A50F0,179,game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003A50F0ViewStep.cpp,matched,one step of the living world view towards its target; address-derived name kept from the draft;model=claude-opus-5-6;host=vm
 ?bfmeBuildString1284@BfmeStringWriter1284@@QAEXPAVBfmeString1284@@H@Z,,0x008B8E70,267,game/GameEngine/Source/Common/BfmeStringWriter1284.cpp,matched,joins element names into one EA string; EA Apt library code without a thunk so the ILT oracle cannot test the name;model=claude-opus-5-6;host=vm
 ?rva005847F0@BannerUI@@QAEXXZ,,0x005847F0,205,game/GameEngine/Source/GameClient/GUI/Palantir/BannerUIRva005847F0.cpp,matched,BannerUI method run on TheBannerUI by the guarded call at 0x0050D3B0; address-derived member name;model=claude-opus-5-6;host=vm
+?rva006ADEE0@MilesAudioManager@@QAEXXZ,,0x006ADEE0,305,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerStopChain.cpp,matched,drains the finished-audio list at +0xB04; address-derived name because the thunk order contradicts processRequestList;model=claude-opus-5-6;host=vm
