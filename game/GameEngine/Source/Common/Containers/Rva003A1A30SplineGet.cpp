@@ -1,26 +1,27 @@
-// ?bfmeCheckGK@BfmeMgrGK@@QAEDPAVBfmeObjGK@@HH@Z
-// partial score=0.9452 date=2026-10-01
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // stlport
-// BFME 1.03 RVA 0x003A1A30, 566 bytes.
 //
-// Matched caller bfmeTryGK reaches this body through ILT 0x000481FD and names
-// BfmeMgrGK::bfmeCheckGK. The pinned name uses char, BfmeObjGK *, and two int
-// arguments. Retail reads the low byte of arg2 and uses arg3 as an optional
-// float output address. The caller passes zero for both integers. The body does
-// not read `this`.
+// ?rva003A1A30@BfmeMgrGK@@QAE_NPAVBfmeObjGK@@_NPAM@Z @ 0x003A1A30
+//
+// Advances a path of spline records to the current time and stores the point
+// there. Each record has ten sub-lengths and eleven points; the result is the
+// linear blend between the two points around the current time. A record change
+// can notify the tactical view. The third argument, when set, is the address
+// of a float that receives a distance.
+// Donor: BFME 2's rva00311974 (open-bfme-2, Rva00311974SplineGet.cpp).
 
 #include <math.h>
 #include <vector>
 
 class View;
 extern View *TheTacticalView;
-extern const float BfmeZeroRange;
+extern const float BfmeBoundaryZero3D;
 extern float g_bfmeDefaultBU;
 
 class BfmeVec3GK
 {
 public:
+	BfmeVec3GK() {}
 	float m_bfmeXGK;
 	float m_bfmeYGK;
 	float m_bfmeZGK;
@@ -71,10 +72,10 @@ public:
 class BfmeMgrGK
 {
 public:
-	char bfmeCheckGK(BfmeObjGK *obj, int notify, int outDelta);
+	bool rva003A1A30(BfmeObjGK *obj, bool notify, float *outDelta);
 };
 
-char BfmeMgrGK::bfmeCheckGK(BfmeObjGK *obj, int notify, int outDelta)
+bool BfmeMgrGK::rva003A1A30(BfmeObjGK *obj, bool notify, float *outDelta)
 {
 	if (!obj->m_bfmeFlagGK)
 		return false;
@@ -83,7 +84,7 @@ char BfmeMgrGK::bfmeCheckGK(BfmeObjGK *obj, int notify, int outDelta)
 
 	while (obj->m_bfmeRangeGK - obj->m_float1C >= obj->m_records2C[obj->m_int20].m_float00)
 	{
-		if ((unsigned char)notify)
+		if (notify)
 			reinterpret_cast<Rva003A1A30ViewVtable *>(TheTacticalView)->slot6C(obj->m_records2C[obj->m_int20 + 2].m_dwordB4);
 		obj->m_float1C += obj->m_records2C[obj->m_int20].m_float00;
 		obj->m_int20++;
@@ -104,7 +105,7 @@ char BfmeMgrGK::bfmeCheckGK(BfmeObjGK *obj, int notify, int outDelta)
 	}
 
 	float t;
-	if (len > BfmeZeroRange)
+	if (len > BfmeBoundaryZero3D)
 		t = rem / len;
 	else
 		t = g_bfmeDefaultBU;
@@ -115,16 +116,17 @@ char BfmeMgrGK::bfmeCheckGK(BfmeObjGK *obj, int notify, int outDelta)
 	else
 		from = obj->m_records2C[obj->m_int20 + 1].m_point2C[10];
 	BfmeVec3GK to = obj->m_records2C[obj->m_int20].m_point2C[obj->m_int40];
+	// The casts matter: without them each result is copied one slot earlier.
 	BfmeVec3GK r;
-	r.m_bfmeXGK = (to.m_bfmeXGK - from.m_bfmeXGK) * t + from.m_bfmeXGK;
-	r.m_bfmeYGK = (to.m_bfmeYGK - from.m_bfmeYGK) * t + from.m_bfmeYGK;
-	r.m_bfmeZGK = (to.m_bfmeZGK - from.m_bfmeZGK) * t + from.m_bfmeZGK;
+	r.m_bfmeXGK = (float)((to.m_bfmeXGK - from.m_bfmeXGK) * t + from.m_bfmeXGK);
+	r.m_bfmeYGK = (float)((to.m_bfmeYGK - from.m_bfmeYGK) * t + from.m_bfmeYGK);
+	r.m_bfmeZGK = (float)((to.m_bfmeZGK - from.m_bfmeZGK) * t + from.m_bfmeZGK);
 	obj->m_bfmeResultGK = r;
 
 	if (outDelta)
 	{
 		float range = obj->m_bfmeRangeGK;
-		*(float *)outDelta = fabs(fabs(obj->m_records2C[obj->m_int20].m_float04[0] - range)
+		*outDelta = fabs(fabs(obj->m_records2C[obj->m_int20].m_float04[0] - range)
 			- fabs(obj->m_records2C[obj->m_int20].m_float04[9] - range));
 	}
 	return true;
