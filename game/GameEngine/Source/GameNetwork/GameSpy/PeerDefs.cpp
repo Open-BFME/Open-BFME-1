@@ -283,57 +283,8 @@ void GameSpyInfo::joinGroupRoom( Int groupID )
 // Body in PeerDefs_leaveGroupRoom.asm (exact 188B retail @ 0x00634CE0).
 
 
-// byte-exact reconstruction: game/GameEngine/Source/Common/GameSpyInfo_joinBestGroupRoomMethodThunk.cpp
-// ?joinBestGroupRoom@GameSpyInfo@@UAEXXZ present-unmatched
-#if 0 // non-retail Zero Hour copy; retail 0x00634EF2 is GameSpyInfo_joinBestGroupRoomMethodThunk.cpp
-void GameSpyInfo::joinBestGroupRoom( void )
-{
-	if (m_currentGroupRoomID)
-	{
-		DEBUG_LOG(("Bailing from GameSpyInfo::joinBestGroupRoom() - we were already in a room\n"));
-		m_currentGroupRoomID = 0;
-		return;
-	}
-
-	if (m_groupRooms.size())
-	{
-		int minID = -1;
-		int minPlayers = 1000;
-		GroupRoomMap::iterator iter = m_groupRooms.begin();
-		while (iter != m_groupRooms.end())
-		{
-			GameSpyGroupRoom room = iter->second;
-			DEBUG_LOG(("Group room %d: %s (%d, %d, %d, %d)\n", room.m_groupID, room.m_name.str(), room.m_numWaiting, room.m_maxWaiting,
-				room.m_numGames, room.m_numPlaying));
-
-			if (TheGameSpyConfig->getQMChannel() != room.m_groupID && minPlayers > 25 && room.m_numWaiting < minPlayers)
-			{
-				minID = room.m_groupID;
-				minPlayers = room.m_numWaiting;
-			}
-
-			++iter;
-		}
-
-		if (minID > 0)
-		{
-			PeerRequest req;
-			req.peerRequestType = PeerRequest::PEERREQUEST_JOINGROUPROOM;
-			req.groupRoom.id = minID;
-			TheGameSpyPeerMessageQueue->addRequest(req);
-			m_playerInfoMap.clear();
-		}
-		else
-		{
-			GSMessageBoxOk(TheGameText->fetch("GUI:Error"), TheGameText->fetch("GUI:GSGroupRoomJoinFail"), NULL);
-		}
-	}
-	else
-	{
-		GSMessageBoxOk(TheGameText->fetch("GUI:Error"), TheGameText->fetch("GUI:GSGroupRoomJoinFail"), NULL);
-	}
-}
-#endif
+// ?joinBestGroupRoom@GameSpyInfo@@UAEXW4GameSpyRoomType@@@Z
+// Matched in GameSpyInfoJoinBestGroupRoom.cpp (retail 0x00634EC0).
 
 // ?updatePlayerInfo@GameSpyInfo@@UAEXVPlayerInfo@@VAsciiString@@@Z present-unmatched
 void GameSpyInfo::updatePlayerInfo( PlayerInfo pi, AsciiString oldNick )
