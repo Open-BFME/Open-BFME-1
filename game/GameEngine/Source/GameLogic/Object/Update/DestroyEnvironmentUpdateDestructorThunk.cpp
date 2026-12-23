@@ -89,16 +89,27 @@ public:
 	virtual void updateModuleInterfaceAnchor() = 0;
 };
 
-class BehaviorModule : public BFU_DeepBase, public BehaviorModuleInterface
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBFU_DeepBase@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+extern "C" const void *__identifier("??_7UpdateModule@@6B@")[];
+
+class __declspec(novtable) BehaviorModuleView : public BFU_DeepBase, public BehaviorModuleInterface
 {
 public:
-	virtual ~BehaviorModule() {}
+	virtual ~BehaviorModuleView()
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BBFU_DeepBase@@@");
+		*(const void ***)((unsigned char *)this + sizeof(BFU_DeepBase)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
 };
 
-class UpdateModule : public BehaviorModule, public UpdateModuleInterface
+class __declspec(novtable) UpdateModuleView : public BehaviorModuleView, public UpdateModuleInterface
 {
 public:
-	virtual ~UpdateModule() {}
+	virtual ~UpdateModuleView()
+	{
+		*(const void ***)((unsigned char *)this + sizeof(BehaviorModuleView)) = __identifier("??_7UpdateModule@@6B@");
+	}
 
 private:
 	unsigned int m_f14;
@@ -106,7 +117,7 @@ private:
 	int m_f1c;
 };
 
-class DestroyEnvironmentUpdate : public UpdateModule
+class DestroyEnvironmentUpdate : public UpdateModuleView
 {
 public:
 	virtual ~DestroyEnvironmentUpdate();

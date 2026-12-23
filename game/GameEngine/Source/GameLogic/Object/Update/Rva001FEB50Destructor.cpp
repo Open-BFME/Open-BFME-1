@@ -60,13 +60,20 @@ public:
 	virtual void updateModuleInterface() = 0;
 };
 
-class BehaviorModule : public Gen_dtor_0110A4F4, public BehaviorModuleInterface
+extern "C" const void *__identifier("??_7BehaviorModule@@6BGen_dtor_0110A4F4@@@")[];
+extern "C" const void *__identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@")[];
+
+class __declspec(novtable) BehaviorModuleView : public Gen_dtor_0110A4F4, public BehaviorModuleInterface
 {
 public:
-	virtual ~BehaviorModule() {}
+	virtual ~BehaviorModuleView()
+	{
+		*(const void ***)this = __identifier("??_7BehaviorModule@@6BGen_dtor_0110A4F4@@@");
+		*(const void ***)((unsigned char *)this + sizeof(Gen_dtor_0110A4F4)) = __identifier("??_7BehaviorModule@@6BBehaviorModuleInterface@@@");
+	}
 };
 
-class UpdateModule : public BehaviorModule, public UpdateModuleInterface
+class UpdateModule : public BehaviorModuleView, public UpdateModuleInterface
 {
 public:
 	virtual ~UpdateModule() {}
