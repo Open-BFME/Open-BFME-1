@@ -92621,3 +92621,6 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva003DF580@Pathfinder@@QAE_NPAVObject@@HHW4PathfindLayerEnum@@H_NPAPAXH@Z,0x00049F3F,abi-view=?rva003DF580@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_NPAH2@Z;typed ABI view of the ILT to the 8-arg query; adjustToPossibleDestination 0x003EAC80 pushes object cellX cellY layer radius Bool center (full dword load) &blocker 0
 ?rva003ECC70@Pathfinder@@QAE_NPBVPathNode@@PAV2@HPAUCoord3D@@22@Z,0x00033717,retail 0x003EDC50 calls ILT 0x00033717; detour around a tall building between two path nodes; body 0x003ECC70
 ??0Rva000B4780AudioEvent@@QAE@ABVAsciiString@@W4LivingWorldID@@@Z,0x00009250,ILT thunk to 0x000B4780; address-derived name for the thin LivingWorldID constructor of AudioEventRTS;evidence=targets/game/reverse/identity_evidence/0060f3c0-living-world-sound.md
+?copyReplayFlag@@YAXXZ,0x00042A69,ReplayMenuSystem 0x004E0A70 passes this ILT thunk as the message box callback
+?deleteReplayFlag@@YAXXZ,0x00009381,ReplayMenuSystem 0x004E0A70 passes this ILT thunk as the message box callback
+?reallyLoadReplay@@YAXXZ,0x000145CE,ReplayMenuSystem 0x004E0A70 passes this ILT thunk as the message box callback
