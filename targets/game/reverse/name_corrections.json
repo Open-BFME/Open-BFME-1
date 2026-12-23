@@ -24170,5 +24170,15 @@
   "after_sha256": "8a435a23eb0f01c3ea169130a019cc26beed6d370c92eb73e8c6f1dfbb35cebe",
   "evidence": "targets/game/reverse/identity_evidence/001bb530-draft-name-pairings.md",
   "reason": "False pairing across unrelated files. Overridable is still declared in LocomotorMovementSteps.cpp."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0047f6e0.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/GameWindowManagerGogoGadgetComboBox.cpp",
+  "old_name": "GameWindow",
+  "new_name": "Rva0047F6E0FactoryInput",
+  "before_sha256": "20b43d12bbd3ea4a7ad24b4368774fc26477fd7041dd8595938227db6f51bf43",
+  "after_sha256": "2baabe5f270adbd0358e265a18afc34674e024826f2a89eefde67fab3e596d94",
+  "evidence": "targets/game/reverse/identity_evidence/0047f6e0-gogo-gadget-combo-box.md",
+  "reason": "The attempt modelled Zero Hour's ten-argument signature whose first parameter is a GameWindow. Retail returns with ret 0x10 and its first argument is the creation record the matched text entry and slider factories read. GameWindow itself keeps its name in the landed source."
  }
 ]
