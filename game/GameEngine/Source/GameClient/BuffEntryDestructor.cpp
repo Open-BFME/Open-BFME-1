@@ -3,11 +3,13 @@
 // The base table these destructors restore last is 0x01073744, Snapshot's
 // (??0Snapshot at 0x0006B180 installs it); SubsystemInterface's is 0x01141640.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
 class Xfer;
-class Snapshot
+class __declspec(novtable) SnapshotView
 {
 public:
-	virtual ~Snapshot() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 	virtual void crc(Xfer *) = 0;
 	virtual void xfer(Xfer *) = 0;
 	virtual void loadPostProcess() = 0;
@@ -25,7 +27,7 @@ public:
 	void releaseReferences();
 };
 
-class BuffEntryTail : public Snapshot
+class BuffEntryTail : public SnapshotView
 {
 public:
 	virtual ~BuffEntryTail() { cleanup(); }
@@ -36,7 +38,7 @@ public:
 	char m_retailTail[0x10];
 };
 
-class BuffEntry : public Snapshot
+class BuffEntry : public SnapshotView
 {
 public:
 	virtual ~BuffEntry();
