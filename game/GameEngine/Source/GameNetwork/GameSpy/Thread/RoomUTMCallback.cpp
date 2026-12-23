@@ -5,6 +5,8 @@
 // are the retail peer-room values: TitleRoom=0, GroupRoom=1, StagingRoom=2.
 
 #include <string>
+#include <string.h>
+#pragma intrinsic(strlen)
 
 // Retail constructs and destroys the response through the incremental-link
 // thunks at RVA 0x00042069 and 0x00044733, so this TU calls those two bodies
@@ -109,6 +111,15 @@ public:
 
 extern GameSpyPeerMessageQueueInterface *TheGameSpyPeerMessageQueue;
 
+extern "C" void __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z")();
+
+static __forceinline void assignStdString(std::string &dst, const char *src)
+{
+	typedef std::string &(std::string::*AssignFn)(const char *, const char *);
+	union { void (*fn)(); AssignFn call; } u = { __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z") };
+	(dst.*u.call)(src, src + strlen(src));
+}
+
 #pragma optimize("y", on)
 void roomUTMCallback(PEER peer, RoomType roomType, const char *nick,
 	const char *command, const char *parameters, PEERBool authenticated,
@@ -121,9 +132,9 @@ void roomUTMCallback(PEER peer, RoomType roomType, const char *nick,
 	resp.peerResponseType = 15;
 	if (nick)
 	{
-		resp.nick = nick;
-		resp.command = command;
-		resp.commandOptions = parameters;
+		assignStdString(resp.nick, nick);
+		assignStdString(resp.command, command);
+		assignStdString(resp.commandOptions, parameters);
 		TheGameSpyPeerMessageQueue->addResponse(resp);
 	}
 }

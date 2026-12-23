@@ -2,6 +2,17 @@
 // stlport
 
 #include <string>
+#include <string.h>
+#pragma intrinsic(strlen)
+
+extern "C" void __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z")();
+
+static __forceinline void assignStdString(std::string &dst, const char *src)
+{
+	typedef std::string &(std::string::*AssignFn)(const char *, const char *);
+	union { void (*fn)(); AssignFn call; } u = { __identifier("?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z") };
+	(dst.*u.call)(src, src + strlen(src));
+}
 
 typedef void *PEER;
 #include "../../../../Include/Common/ScalarTypes/Source/PEERBool.h"
@@ -67,20 +78,41 @@ public:
 
 extern GameSpyPeerMessageQueueInterface *TheGameSpyPeerMessageQueue;
 
-#pragma comment(linker, "/alternatename:??0PeerResponse@@QAE@XZ=?j_00042069@@YAXXZ")
-#pragma comment(linker, "/alternatename:??1PeerResponse@@QAE@XZ=?j_00044733@@YAXXZ")
+extern void j_00042069();
+extern void j_00044733();
+
+class RespThunkRoute {};
+
+class RespThunkedPeerResponse
+{
+public:
+	inline RespThunkedPeerResponse()
+	{
+		typedef void (RespThunkRoute::*Route)();
+		union { void (*fn)(); Route call; } u = { j_00042069 };
+		(reinterpret_cast<RespThunkRoute *>(this)->*u.call)();
+	}
+	inline ~RespThunkedPeerResponse()
+	{
+		typedef void (RespThunkRoute::*Route)();
+		union { void (*fn)(); Route call; } u = { j_00044733 };
+		(reinterpret_cast<RespThunkRoute *>(this)->*u.call)();
+	}
+	char raw[sizeof(PeerResponse)];
+};
 
 #pragma optimize("y", on)
 void playerUTMCallback(PEER peer, const char *nick, const char *command,
 	const char *parameters, PEERBool authenticated, void *param)
 {
-	PeerResponse resp;
+	RespThunkedPeerResponse storage;
+	PeerResponse &resp = *reinterpret_cast<PeerResponse *>(storage.raw);
 	resp.peerResponseType = 16;
 	if (nick)
 	{
-		resp.nick = nick;
-		resp.command = command;
-		resp.commandOptions = parameters;
+		assignStdString(resp.nick, nick);
+		assignStdString(resp.command, command);
+		assignStdString(resp.commandOptions, parameters);
 		TheGameSpyPeerMessageQueue->addResponse(resp);
 	}
 }
