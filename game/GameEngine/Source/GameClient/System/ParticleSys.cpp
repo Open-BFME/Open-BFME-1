@@ -242,11 +242,7 @@ void ParticleInfo::xfer( Xfer *xfer )
 // ------------------------------------------------------------------------------------------------
 /** Load post process */
 // ------------------------------------------------------------------------------------------------
-// ?loadPostProcess@ParticleInfo@@MAEXXZ present-unmatched
-void ParticleInfo::loadPostProcess( void )
-{
-
-}  // end loadPostProcess
+// ?loadPostProcess@ParticleInfo@@MAEXXZ: retail body 0x005BD3F0 lives in game/GameEngine/Source/GameClient/System/ParticleInfoLoadPostProcess.cpp; the Zero Hour body here was a second strong definition.
 
 /** Load post process */
 // ------------------------------------------------------------------------------------------------
@@ -1573,62 +1569,12 @@ const Coord3D *ParticleSystem::computeParticlePosition( void )
 // ------------------------------------------------------------------------------------------------
 /** Factory method for particles. */
 // ------------------------------------------------------------------------------------------------
-// ?createParticle@ParticleSystem@@MAEPAVParticle@@PBVParticleInfo@@W4ParticlePriorityType@@_N@Z present-unmatched
-Particle *ParticleSystem::createParticle( const ParticleInfo *info, 
-																					ParticlePriorityType priority,
-																					Bool forceCreate )
-{
-
-	//
-	// if we aren't absolutely forcing this particle to be created (which is needed when
-	// loading and creating particle systems from the save games) we need to check a few
-	// restrictions before this particle can really be created
-	//
-	if( forceCreate == FALSE )
-	{
-
-		if (TheGlobalData->m_useFX == FALSE)
-			return NULL;
-
-		//
-		// Enforce particle limit.
-		// If we are at the limit, destroy the oldest particle in order
-		// to make room for this one.
-		//
-
-		//
-		// Check if particle is below priorities we allow for this FPS or if it being skipped because 
-		// all particesl are being skipped (excluding special fps independent particles at 
-		// getMinDynamicParticleSkipPriority()) 
-		//
-		if( priority < TheGameLODManager->getMinDynamicParticlePriority() ||
-				(priority < TheGameLODManager->getMinDynamicParticleSkipPriority() && 
-				 TheGameLODManager->isParticleSkipped()) )
-			return NULL;
-
-		if ( getParticleCount() > 0 && priority == AREA_EFFECT && m_isGroundAligned && TheParticleSystemManager->getFieldParticleCount() > (UnsignedInt)TheGlobalData->m_maxFieldParticleCount )
-			return NULL;
-		
-		// ALWAYS_RENDER particles are exempt from all count limits, and are always created, regardless of LOD issues.
-		if (priority != ALWAYS_RENDER)
-		{
-			int numInExcess = TheParticleSystemManager->getParticleCount() - (UnsignedInt)TheGlobalData->m_maxParticleCount;
-			if ( numInExcess > 0)
-			{
-				if( TheParticleSystemManager->removeOldestParticles((UnsignedInt) numInExcess, priority) != numInExcess )
-					return NULL;  // could not remove enough particles, don't create new stuff
-			}
-
-			if (TheGlobalData->m_maxParticleCount == 0)
-				return NULL;
-		}
-
-	}  // end if
-
-	Particle *p = newInstance(Particle)( this, info );
-	return p;
-
-}
+// ?createParticle@ParticleSystem@@MAEPAVParticle@@PBVParticleInfo@@W4ParticlePriorityType@@_N@Z: retail body 0x005D0040 lives in game/GameEngine/Source/GameClient/System/ParticleSystem_createParticle_Bfme.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceParticleSysParticlePoolDelete@@YAPAXXZ absent-from-retail
+void *forceParticleSysParticlePoolDelete() { void (*f)(void *, Particle::ParticleMagicEnum) = &Particle::operator delete; return *(void **)&f; }
+// ?forceParticleSysManagerGetParticleCount@@YAPAXXZ absent-from-retail
+void *forceParticleSysManagerGetParticleCount() { UnsignedInt (ParticleSystemManager::*f)(void) const = &ParticleSystemManager::getParticleCount; return *(void **)&f; }
 
 // ------------------------------------------------------------------------------------------------
 /** Generate a new, random set of ParticleInfo

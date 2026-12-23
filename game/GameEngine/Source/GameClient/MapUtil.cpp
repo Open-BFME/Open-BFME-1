@@ -411,27 +411,10 @@ void MapCache::updateCache( void )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/MapCacheClearUnseenMaps.cpp
-// ?clearUnseenMaps@MapCache@@AAE_NVAsciiString@@@Z present-unmatched
-Bool MapCache::clearUnseenMaps( AsciiString dirName )
-{
-	dirName.toLower();
-	Bool erasedSomething = FALSE;
-
-	std::map<AsciiString, Bool>::iterator it = m_seen.begin();
-
-	while (it != m_seen.end())
-	{
-		AsciiString mapName = it->first;
-		if (it->second == FALSE && mapName.startsWithNoCase(dirName.str()))
-		{
-			// not seen in the dir - clear it out.
-			erase(mapName);
-			erasedSomething = TRUE;
-		}
-		++it;
-	}
-	return erasedSomething;
-}
+// ?clearUnseenMaps@MapCache@@AAE_NVAsciiString@@@Z: retail body 0x00456920 lives in game/GameEngine/Source/GameClient/MapCacheClearUnseenMaps.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the STLport row _Rb_tree<..MapMetaData..>::equal_range; keep it emitted.
+// ?forceMapCacheEraseByName@@YAIAAV?$map@VAsciiString@@VMapMetaData@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@@4@@_STL@@ABVAsciiString@@@Z absent-from-retail
+size_t forceMapCacheEraseByName( std::map<AsciiString, MapMetaData> &maps, const AsciiString &name ) { return maps.erase(name); }
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/RTS/MapCacheLoadStandardMapsThunk.cpp
 

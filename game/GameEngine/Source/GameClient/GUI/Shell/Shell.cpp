@@ -91,59 +91,7 @@ Shell::Shell( void )
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/Shell/ShellDestructor.cpp
-// ??1Shell@@UAE@XZ present-unmatched
-Shell::~Shell( void )
-{
-	WindowLayout *newTop = top();
-	while(newTop)
-	{
-		popImmediate();
-		newTop = top();
-	}
-
-	if(m_background)
-	{
-		m_background->destroyWindows();
-		m_background->deleteInstance();
-		m_background = NULL;
-	}
-
-	if(m_animateWindowManager)
-		delete m_animateWindowManager;
-	m_animateWindowManager = NULL;
-
-	if(m_schemeManager)
-		delete m_schemeManager;
-	m_schemeManager = NULL;
-
-	// delete the save/load menu if present
-	if( m_saveLoadMenuLayout )
-	{
-
-		m_saveLoadMenuLayout->destroyWindows();
-		m_saveLoadMenuLayout->deleteInstance();
-		m_saveLoadMenuLayout = NULL;
-
-	}  //end if
-
-	// delete the replay save menu if present
-	if( m_popupReplayLayout )
-	{
-
-		m_popupReplayLayout->destroyWindows();
-		m_popupReplayLayout->deleteInstance();
-		m_popupReplayLayout = NULL;
-
-	}  //end if
-
-	// delete the options menu if present.
-	if (m_optionsLayout != NULL) {
-		m_optionsLayout->destroyWindows();
-		m_optionsLayout->deleteInstance();
-		m_optionsLayout = NULL;
-	}
-
-}  // end ~Shell
+// ??1Shell@@UAE@XZ: retail body 0x0057F7A0 lives in game/GameEngine/Source/GameClient/GUI/Shell/ShellDestructor.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Initialize the shell system */
