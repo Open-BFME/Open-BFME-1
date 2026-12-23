@@ -92416,3 +92416,10 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+??0Rva009A1E10List@@QAE@XZ,0x009A1E10,GameEngine::init builds TheSubsystemList with it;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
+?init@FileSystem@@QAEXXZ,0x009C87A0,called on TheFileSystem right after createFileSystem;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
+??0Rva003785E0Cave@@QAE@XZ,0x003785E0,built and registered as TheCaveSystem;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
+??0LightPointSystem@@QAE@XZ,0x0039C160,built and registered as TheLightPointSystem;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
+??0LivingWorldManager@@QAE@XZ,0x006171D0,built and registered as TheLivingWorldManager;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
+??0MetaMap@@QAE@XZ,0x005B6A80,built and registered as TheMetaMap;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
+__imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init

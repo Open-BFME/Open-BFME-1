@@ -251,9 +251,7 @@ GameEngine::GameEngine( void )
 }
 
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/GameEngineDestructorThunk.cpp
 // ??1GameEngine@@UAE@XZ present-unmatched
-// ??1GameEngine@@UAE@XZ is emitted by GameEngineDestructorThunk.cpp.
 
 static __declspec(noinline) void gameEngineMapCacheDestructorAnchor(MapCache *cache)
 {
@@ -275,6 +273,7 @@ void GameEngine::setFramesPerSecondLimit( Int fps )
  */
 // ?init@GameEngine@@ present-unmatched
 void GameEngine::init( void ) {} /// @todo: I changed this to take argc & argv so we can parse those after the GDF is loaded.  We need to rethink this immediately as it is a nasty hack
+// byte-exact reconstruction: game/GameEngine/Source/Common/GameEngineInit.cpp
 // ?init@GameEngine@@ present-unmatched
 void GameEngine::init( int argc, char *argv[] )
 {
