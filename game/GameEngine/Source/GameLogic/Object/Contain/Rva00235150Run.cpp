@@ -1,5 +1,3 @@
-// ?run@Rva00235150@@QAEXPBUCoord3D@@0HW4PathfindLayerEnum@@@Z
-// partial score=0.9331 date=2026-11-01
 // cl: /DNDEBUG /MD /O2 /Ob2 /GX- /D_STLP_USE_STATIC_LIB /Igame/Libraries/Include
 // stlport
 //
@@ -68,6 +66,8 @@ extern void j_000392ca();
 class Rva00235150Module
 {
 public:
+	Object *getObject() { return m_object; }
+
 	void *m_vptr;
 	void *m_moduleData;
 	Object *m_object;
@@ -93,11 +93,10 @@ public:
 	Rva00235150Module *module() { return (Rva00235150Module *)((char *)this - 0xe4); }
 };
 
-// ?run@Rva00235150@@QAEXPBUCoord3D@@0HW4PathfindLayerEnum@@@Z
 void Rva00235150::run(const Coord3D *from, const Coord3D *to, Int cost,
 	PathfindLayerEnum layer)
 {
-	Object *volatile owner = module()->m_object;
+	Object *volatile owner = module()->getObject();
 	for (_STL::list<Object *>::iterator it = module()->m_members.begin();
 		it != module()->m_members.end(); ++it)
 	{
@@ -109,7 +108,7 @@ void Rva00235150::run(const Coord3D *from, const Coord3D *to, Int cost,
 		Real angle = 0.0f;
 		Coord3D goal;
 		goal = memberPosition(member, &angle);
-		Coord3D via = *owner->getPosition();
+		Coord3D via = *(*owner).getPosition();
 		if (layer != LAYER_GROUND)
 		{
 			via.x += to->x;
