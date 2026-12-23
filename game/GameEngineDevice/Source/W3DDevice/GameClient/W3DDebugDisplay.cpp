@@ -55,15 +55,17 @@ public:
 
 extern DisplayStringManager *TheDisplayStringManager;				///< retail 0x012F12CC
 
+extern "C" const void *__identifier("??_7DebugDisplayInterface@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/DebugDisplay.h
-class DebugDisplayInterface
+class __declspec(novtable) DebugDisplayInterfaceView
 {
 public:
-	virtual ~DebugDisplayInterface() {}
+	virtual ~DebugDisplayInterfaceView() { *(const void ***)this = __identifier("??_7DebugDisplayInterface@@6B@"); }
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/DebugDisplay.h
-class DebugDisplay : public DebugDisplayInterface
+class DebugDisplay : public DebugDisplayInterfaceView
 {
 public:
 	virtual ~DebugDisplay() {}
