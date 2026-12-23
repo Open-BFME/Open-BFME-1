@@ -36195,7 +36195,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00072500@@YAXXZ,,0x00072500,11,game/GameEngine/Source/Common/Rva72500ValueCopy.cpp,matched,object-symbol=?copy@Rva72500ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
 ?d_00072510@@YAXXZ,,0x00072510,11,game/GameEngine/Source/Common/Rva72510ValueCopy.cpp,matched,object-symbol=?copy@Rva72510ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
 ?d_00072830@@YAXXZ,,0x00072830,11,game/GameEngine/Source/Common/Rva72830ValueCopy.cpp,matched,object-symbol=?copy@Rva72830ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
-?d_00078640@@YAXXZ,,0x00078640,502,game/gen_small/dumps_000.cpp,matched,gen-dump;ghidra=FUN_00478640
 ?d_0007cc10@@YAXXZ,,0x0007CC10,11,game/GameEngine/Source/Common/Rva7CC10ValueCopy.cpp,matched,object-symbol=?copy@Rva7CC10ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
 ?d_0007cc20@@YAXXZ,,0x0007CC20,14,game/GameEngine/Source/Common/VtableSlot2StoreThunk.cpp,matched,object-symbol=?getFifteenth@VtableSlot2StoreThunk@@QBE?AUVtableSlot2Result@@XZ;Open-BFME5 clean C++ vtable slot 2 value return
 ?d_0007cd30@@YAXXZ,,0x0007CD30,11,game/GameEngine/Source/Common/Rva7CD30ValueCopy.cpp,matched,object-symbol=?copy@Rva7CD30ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
@@ -173478,3 +173477,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?moveAlliesRva003EBA30@Pathfinder@@QAE_NPAVObject@@PAVPath@@_N@Z,,0x003EBA30,1268,game/GameEngine/Source/GameLogic/Pathfinder/PathfinderMoveAllies.cpp,matched,BFME 2 donor MoveAllies with the Zero Hour body; third argument from ret 12 and the callers;model=claude-opus-5-6;host=vm
 ?CrashDone@Debug@@UAE_NH@Z,,0x0088BB60,1216,game/Libraries/Source/debug/DebugCrashDone0088BB60.cpp,matched,Debug vtable 0x01133058 slot 19; runs while the output type is Crash (2) and titles its dialog Error hit; twin of 0x0088B530; three-way dword mode;model=claude-opus-5-6;host=vm
 ??1W3DModelDraw@@MAE@XZ,,0x0077B090,682,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawDestructor.cpp,matched,W3DModelDraw destructor; frees particles bone followers tracks shadows and render object then 17 destructible members in reverse order;model=claude-opus-5-6;host=vm
+??0Rva0006B690TailDtor@@QAE@XZ,,0x00078640,502,game/GameEngine/Source/Common/GameEngineConstructor.cpp,matched,GameEngine constructor; vtable 0x01075BC8 recorded under this class name; BFME 2 twin GameEngineInit.cpp;model=claude-opus-5-6;host=vm
