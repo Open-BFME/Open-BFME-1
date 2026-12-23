@@ -111,13 +111,15 @@ static __forceinline void teamPrototypeRemoveAllInstanceList(TeamPrototype *prot
 // TeamPrototype is a memory-pool object in the shipped Team.h.  Its protected
 // virtual base destructor is also what makes the retail body restore the
 // MemoryPoolObject vtable at the end of this destructor.
-class MemoryPoolObject
+extern "C" const void *__identifier("??_7MemoryPoolObject@@6B@")[];
+
+class __declspec(novtable) MemoryPoolObjectView
 {
 protected:
-	virtual ~MemoryPoolObject() { }
+	virtual ~MemoryPoolObjectView() { *(const void ***)this = __identifier("??_7MemoryPoolObject@@6B@"); }
 };
 
-class TeamPrototype : public MemoryPoolObject
+class TeamPrototype : public MemoryPoolObjectView
 {
 	// MEMORY_POOL_GLUE makes the virtual destructor protected in the retail
 	// declaration; the out-of-class definition below remains well-formed.

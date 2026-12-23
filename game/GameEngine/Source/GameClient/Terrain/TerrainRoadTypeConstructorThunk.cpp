@@ -20,7 +20,7 @@ enum { BRIDGE_MAX_TOWERS = 4, MAX_BRIDGE_BODY_FX = 3, BODYDAMAGETYPE_COUNT = 4 }
 #include "../../../../Libraries/Source/WWVegas/WWMath/color.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/GameMemory.h
-class MemoryPoolObject
+class __declspec(novtable) MemoryPoolObject
 {
 public:
 	// A vptr but no destructor: giving this base a virtual destructor makes it a
