@@ -92575,5 +92575,7 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?erase@?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAEPAPAVObject@@PAPAV3@0@Z,0x000404AD,retail call from the object creation nugget 0x001D88C0; ILT to the range erase 0x0018B670
 ?rva002A5FB0@SpecialAbilityUpdate@@QAE_NPAUCoord3D@@M@Z,0x00046E34,retail call from SpecialAbilityUpdate::approachTarget 0x002A9000; ILT to 0x002A5FB0; original name unknown
 ?copyStringAt240@Rva00235D20Host@@QAE?AVAsciiString@@XZ,0x0001D0CF,ILT thunk to the +0x240 string copy 0x00235D20; called by 0x0023CEC0
+?rva00064140@Rva00064140Iterator@@QAEAAU1@XZ,0x0001F25D,real tree iterator step; retail 0x00064BF0 calls it out of line
+?rva00064160@Rva00064140Iterator@@QAEAAU1@XZ,0x0001A465,real tree iterator step; retail 0x00064BF0 calls it out of line
 ?rva0061E9C0@GameInfo@@QAEXH@Z,0x0001C78D,ILT thunk to the +0x48 setter 0x0061E9C0; called by 0x0068EF70
 ?setSeed@GameInfo@@QAEXI@Z,0x0001F4A6,ILT thunk to the +0x4C setter 0x0061E9D0; called by 0x0068EF70; tools/ilt_oracle.py confirms the name
