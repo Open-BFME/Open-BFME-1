@@ -235,7 +235,8 @@ void d_008bf100();
 void Rva0089BBF0InitGlobals();
 struct Rva008A1DF0State;
 void *Rva008A1DF0(Rva008A1DF0State *, int);
-void d_008a1e80();
+struct Rva008A1E80State;
+void *Rva008A1E80(Rva008A1E80State *, int);
 
 class Gen_008A3070
 {
@@ -339,7 +340,7 @@ void Rva00894800(Gen_004659D0 *parameters)
 	g_rva013377F0 = new Gen_uw_00893e70;
 	BfmeThingUEW *thing = new BfmeThingUEW((BfmeThingUEWConfig *)config);
 	g_bfmeHolderBU = (BfmePickWorld1284 *)thing;
-	bfmeAppend((int)thing, (int)Rva008A1DF0, (int)d_008a1e80);
+	bfmeAppend((int)thing, (int)Rva008A1DF0, (int)Rva008A1E80);
 	bfmeArenaInit(0x800);
 	g_bfme1017H = 1;
 }
