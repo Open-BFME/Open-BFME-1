@@ -37405,7 +37405,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00525590@@YAXXZ,,0x00525590,220,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_00925590
 ?d_005256d0@@YAXXZ,,0x005256D0,219,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_009256d0
 ?d_00525800@@YAXXZ,,0x00525800,220,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_00925800
-?d_0052a2e0@@YAXXZ,,0x0052A2E0,1306,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_0092a2e0
 ?Rva00533EA0@@YAXPAVGameWindow@@@Z,,0x00533EA0,999,game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOnlineChatRefreshFriends.cpp,matched,OnlineChat friends list refill; called by the OnlineChat init and peer response and accept bodies; name from the existing pin;model=claude-opus-5-6;host=vm
 ?Rva00534380@BfmeAptScreenOnlineChat@@QAEXXZ,,0x00534380,1358,game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOnlineChatRefreshIgnores.cpp,matched,OnlineChat ignore list refill; name and thiscall receiver from the InitGadgets caller at 0x00534A60; sibling of 0x00533EA0;model=claude-opus-5-6;host=vm
 ?d_00537570@@YAXXZ,,0x00537570,1,game/GameEngine/Source/Common/CarvedRva00537570.cpp,matched,one-byte ret carved body with address-derived identity
@@ -173476,3 +173475,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva0060F3C0@BfmeLivingWorldManager@@QAEXXZ,,0x0060F3C0,184,game/GameEngine/Source/GameLogic/LivingWorld/Rva0060F3C0PlaySound.cpp,matched,plays the queued living world audio event then clears the queued name and the pending flag;model=claude-opus-5-6;host=vm
 ?build@Rva006FD700CameraTransform@@QAEXPAVMatrix3D@@MM@Z,,0x006FD700,524,game/GameEngineDevice/Source/W3DDevice/GameClient/Rva006FD700CameraTransform.cpp,matched,builds the camera transform from distance and pitch around a blended target point;model=claude-opus-5-6;host=vm
 ?bfmeHighlightApply@@YAXIPAXIPAUTexture@@PAUIDirect3DSurface8@@12@Z,,0x00719090,1936,game/GameEngineDevice/Source/W3DDevice/GameClient/Rva00719090HighlightApply.cpp,matched,applies the glow filter in two passes over the sample vectors with the glow pixel and vertex shaders;model=claude-opus-5-6;host=vm
+?rva0052A2E0@SkirmishScreenState@@QAEXH@Z,,0x0052A2E0,1306,game/GameEngine/Source/GameClient/GUI/SkirmishScreenStateFillMapList.cpp,matched,skirmish screen map list fill with conquest stars; sibling of 0x00456A90; called from bfmeFlush11 0x0052A940; pinned address-derived name;model=claude-opus-5-6;host=vm
