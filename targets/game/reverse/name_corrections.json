@@ -23820,5 +23820,15 @@
   "after_sha256": "a673d7c2176b9de7f58883685b74be2612266d46d3aa6a479fdd94769ffc5201",
   "evidence": "targets/game/reverse/identity_evidence/005847f0-banner-ui-placement.md",
   "reason": "The draft's handle was the placeholder of the guarded-call family; the receiver is TheBannerUI and no source names the member."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00373ed0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00373ED0.cpp",
+  "old_name": "method",
+  "new_name": "rva00373ED0",
+  "before_sha256": "903d0802accebf3f915b08113b6db7928c0487d2fdcbfa8702320f589ee6db5d",
+  "after_sha256": "ecab84ad6bb0d61d947c5cd032ec6a0e3b8518ca3505fd330b17b247dd10e57a",
+  "evidence": "targets/game/reverse/identity_evidence/00373ed0-castle-capture-method.md",
+  "reason": "The attempt's method was a stand-in word; no original name is known"
  }
 ]
