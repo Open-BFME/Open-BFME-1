@@ -37029,7 +37029,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_002a9000@@YAXXZ,,0x002A9000,833,game/gen_asm/d_002a7010.asm,matched,gen-dump;ghidra=FUN_006a9000
 ?d_002ad670@@YAXXZ,,0x002AD670,1885,game/gen_asm/d_002a7010.asm,matched,gen-dump;ghidra=FUN_006ad670
 ?d_002b32a0@@YAXXZ,,0x002B32A0,3352,game/gen_asm/d_002afb20.asm,matched,gen-dump;ghidra=FUN_006b32a0
-?d_002ba390@@YAXXZ,,0x002BA390,1159,game/gen_asm/d_002afb20.asm,matched,gen-dump;ghidra=FUN_006ba390
 ?d_002be4a0@@YAXXZ,,0x002BE4A0,1160,game/gen_asm/d_002baa40.asm,matched,gen-dump;ghidra=FUN_006be4a0
 ?d_002c11d0@@YAXXZ,,0x002C11D0,5,game/GameEngine/Source/Common/Rva002C11D0Thunk.cpp,matched,unconditional tail thunk to shared destructor body
 ?d_002defe0@@YAXXZ,,0x002DEFE0,229,game/gen_asm/d_002db880.asm,matched,gen-dump;ghidra=FUN_006defe0
@@ -173473,3 +173472,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva0024D610@Rva0024D610Owner@@UAEXXZ,,0x0024D610,902,game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva0024D610FormationSwap.cpp,matched,horde formation slot swap over member list; reached only through ILT 0x00022EE4; secondary base +0xE4 this-adjustment; address-derived owner and name;model=claude-opus-5-6;host=vm
 ?updateMilitarySubtitle@Rva0043E700InGameUI@@QAEXXZ,,0x0043E700,1002,game/GameEngine/Source/GameClient/InGameUISubtitleRva00441D30.cpp,matched,mission briefing subtitle typing and fade; same TU as its static helper 0x0043E5C0; name from the existing caller pin;model=claude-opus-5-6;host=vm
 ?revive000FAB10@Rva000FAB10Tracker@@QAEPAVObject@@HPBUCoord3D@@@Z,,0x000FAB10,921,game/GameEngine/Source/Common/RTS/UnitRevivalTrackerRevive000FAB10.cpp,matched,hero revival from the 96-byte record vector at Player+0x684; owner and method names stay address-derived; string literals and callees witness each step;model=claude-opus-5-6;host=vm
+?rva002BA390@FoundationAIUpdate@@UAEPAVObject@@PBVThingTemplate@@PBVCoord3D@@MPAVPlayer@@_N3@Z,,0x002BA390,1159,game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/FoundationAIUpdateConstruct002BA390.cpp,matched,slot 7 of the FoundationAIUpdate interface vtable 0x010C7254; BFME counterpart of Zero Hour DozerAIUpdate::construct; method name stays address-derived;model=claude-opus-5-6;host=vm
