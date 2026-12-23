@@ -1,8 +1,9 @@
 // cl: /O2 /DNDEBUG /MD
 //
-// EA Apt string printf helper: 0x0089ECD0 appends formatted text to the string.
-// It guesses the size from the format's length and doubles the guess until
-// _vsnprintf reports that the text fits.  Its inlined buffer change is the body matched out of line at 0x0089E570.
+// EA Apt string printf helpers: 0x0089ECD0 appends formatted text to the string
+// and 0x0089EDF0 replaces the string with it.  Both guess the size from the
+// format's length and double the guess until _vsnprintf reports that it fits.
+// Their inlined buffer change is the body matched out of line at 0x0089E570.
 
 // Retail calls _vsnprintf through its import thunk, not through the IAT slot.
 #define _CRTIMP
@@ -114,5 +115,30 @@ void EAStringC::rva0089ECD0(const char *format, ...)
 	buffer[oldSize + written] = 0;
 	m_data->m_size = (unsigned short)(oldSize + written);
 	m_data->m_hash = 0;
+	va_end(args);
+}
+
+class BfmeStrVKI;
+
+void rva0089EDF0(BfmeStrVKI *self, const char *format, ...)
+{
+	EAStringView *string = (EAStringView *)self;
+	unsigned int extra = strlen(format) * 4;
+	va_list args;
+	va_start(args, format);
+	char *buffer;
+	int written;
+	for (;;)
+	{
+		string->ChangeBuffer(extra, 0, 0, EAStringView::CB_NO_PUSH_ZERO, 0);
+		buffer = (char *)(string->m_data + 1);
+		written = _vsnprintf(buffer, string->m_data->m_maxSize, format, args);
+		if (written >= 0)
+			break;
+		extra *= 2;
+	}
+	buffer[written] = 0;
+	string->m_data->m_size = (unsigned short)written;
+	string->m_data->m_hash = 0;
 	va_end(args);
 }
