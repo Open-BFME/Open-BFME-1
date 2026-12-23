@@ -1,19 +1,17 @@
 // Open-BFME5 conversions.
 
-class BfmeGlob938A
-{
-public:
-	void bfmeTail938A(int f);
-};
-
 // ?ThePlayerList@@3PAVPlayerList@@A -- retail 0x012ED748, defined once in
 // Common/RTS/PlayerList.cpp. The call below is this TU's own view of it.
-class PlayerList;
+class PlayerList
+{
+public:
+	void observeNextPlayer(bool forward); // PlayerListObserveNextPlayer.cpp
+};
 extern PlayerList *ThePlayerList;
 
 void __stdcall bfmeGo938A(void *a)
 {
-	((BfmeGlob938A *)ThePlayerList)->bfmeTail938A(0);
+	ThePlayerList->observeNextPlayer(false);
 }
 
 void bfmeCall938C(int a, int b, int c);
