@@ -85771,7 +85771,7 @@ name,address,notes
 ?handleColorSelection@@YAXH@Z,0x004F3F20,SetupSystem dependent helper independently decoded560B cdecl slot-index stack arg; color-combo selection availability scan Color=%d UTM request and ZH twin prove identity; evidence=identity_evidence/004f5d10-setup-system-native.md
 ?handleDefaultState@BfmeMessageStateHandler@@QAEXH@Z,0x000394F5,message handler default-state transition call
 ?handleGameLobbyReply@Rva007F65E0Owner@@QAEXPAVRva007E8810Message@@H@Z,0x007F65E0,address-derived FESL browser handler at independently decoded retail 0x007F65E0 ret8; caller 0x007F6870 passes message and zero with receiver in ecx
-?handleGameStart@LANAPI@@IAEXPAULANMessage@@I@Z,0x0068BFA0,LANAPIhandlers.cpp exact definition; matched LANAPI::update MSG_GAME_START caller at 0x006870F0; ILT 0x0001529E targets this body
+?handleGameStart@LANAPI@@IAEXPAULANMessage@@ABUIPAddr@@@Z,0x0068BFA0,ILT oracle CONFIRMED; replaces the contradicted integer-sender signature; LANAPI::update reaches it through ILT 0x0001529E
 ?handleLadderRankResponse@Rva0065B350@@QAEHPAXHPBDHH@Z,0x0065B100,rank HTTP callback 0x0065BCC0 calls +0x27 via ILT 0x0003EA59 with five args; map owner this in ECX
 ?handleMatch@BfmeBaseA97@@QAEXPAX0@Z,0x0000E719,pin
 ?handleMatch@BfmeBaseDF9@@QAEXPAX0@Z,0x000240EB,pin

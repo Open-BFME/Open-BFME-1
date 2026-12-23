@@ -26,3 +26,12 @@ constructor also leaves the caller unchanged; that constructor independently
 probes exact for the19-byte body at000682C0. The existing extra local/frame
 slot remains a code-generation problem, not evidence of overlapping live
 retail objects. No production source or pin is changed.
+
+## Resolution
+
+The body is exact since 2026-12-23. The options string is a temporary bound to
+a const reference and the accepting branch returns early; both are needed for
+the slots above. The signature takes `const IPAddr &`, not an integer:
+`tools/ilt_oracle.py check` answers CONFIRMED (exact, p_false=1.96e-04) for
+`?handleGameStart@LANAPI@@IAEXPAULANMessage@@ABUIPAddr@@@Z` at 0x0068BFA0 and
+CONTRADICTED for the earlier `@@I@Z` pin, which is retired.
