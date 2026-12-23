@@ -5,11 +5,18 @@
 // 0x00049B4D routes ??1DelayedLuaEventUpdateModuleData@@UAE@XZ here, and tools/ilt_oracle.py confirms the
 // decoration; the scalar deleting destructor lives in DelayedLuaEventUpdateModuleDataDeletingDestructor.cpp.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
+extern "C" void * const __identifier("??_7Snapshot@@6B@");
+
+#define Snapshot Rva0028BCA0SnapshotBase
 class Snapshot
 {
 public:
-	virtual ~Snapshot() {}
+	virtual void snapshotAnchor();
 };
+
+// Keep a TU-local base name so this TU does not emit a colliding COMDAT copy
+// of ??1ModuleData@@UAE@XZ.
+#define ModuleData Rva0028BCA0ModuleDataBase
 
 class ModuleData : public Snapshot
 {
@@ -25,4 +32,5 @@ public:
 
 DelayedLuaEventUpdateModuleData::~DelayedLuaEventUpdateModuleData()
 {
+	*(void * const **)this = &__identifier("??_7Snapshot@@6B@");
 }
