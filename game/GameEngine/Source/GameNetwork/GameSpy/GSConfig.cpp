@@ -125,11 +125,7 @@ protected:
 ///////////////////////////////////////////////////////////////////////////////////////
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GameSpyConfigCreateThunk.cpp
-// ?create@GameSpyConfigInterface@@SAPAV1@VAsciiString@@@Z present-unmatched
-GameSpyConfigInterface* GameSpyConfigInterface::create(AsciiString config)
-{
-	return NEW GameSpyConfig(config);
-}
+// ?create@GameSpyConfigInterface@@SAPAV1@VAsciiString@@@Z: retail body 0x0062A0A0 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyConfigCreate.cpp; the Zero Hour body here was a second strong definition.
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
