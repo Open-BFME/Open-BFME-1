@@ -5555,3 +5555,21 @@ Verified sources: game/Libraries/Source/COM/ComInvokeError.cpp (7f066038212c) an
 ### Inline without a real emission root can emit nothing (2026-11-21)
 
 The three small ComUtil functions demonstrate the limit of the preceding inline technique. Under VS2003 /O2 /G6 /Ob2 /EHsc /DNDEBUG /MD, normal out-of-line definitions reproduce all144 bytes and the used original VARIANT API but change original ANY2 to NODUPLICATES. With the original whole member still needed, both object orders failLNK2005/LNK1169. Adding ordinary inline produces no runtime sections or function symbols. A real source emission context is required; neither a raw byte match nor a forced emitter fixes this. No candidate source/header is installed. Evidence: targets/game/reverse/attempt_support/20261121-comutil-natural-emission/BLOCKER_HANDOFF.md.
+
+## Which duplicate `return` block survives: tail `if/else` returns versus a ternary (2026-12-23)
+
+Mismatch: every instruction matched, but `if (x) return 0;` jumps went to the
+first `return 0` block of the function where retail used the last one, and one
+case shared a different block. Reordering the cases moved the targets without
+ever reaching retail.
+
+Change: end the function with one return statement,
+`return IsWindowUnicode(h) ? DefWindowProcW(...) : DefWindowProcA(...);`, in
+place of `if (IsWindowUnicode(h)) return DefWindowProcW(...); else return
+DefWindowProcA(...);`. An inline helper called in a single return does the same.
+
+Effect: 523 differing bytes to 0 at `0x0005CC20` (`game/GameEngineDevice/Source/Win32Device/Common/WndProc.cpp`, MSVC
+7.1, `/O2 /EHsc`, switch inside a `try`). The shared return blocks flip from
+first-in-source to last-in-source. Not tested on other functions. When only
+return-block targets differ, look at the function's last return before
+permuting its cases.
