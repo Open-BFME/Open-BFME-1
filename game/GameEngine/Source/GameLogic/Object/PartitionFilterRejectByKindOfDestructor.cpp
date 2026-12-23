@@ -7,11 +7,16 @@
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
 class Object;
 
+// Declaration order follows retail's ??_7PartitionFilter@@6B@ (0x00C83B5C):
+// deleting destructor, purecall allow, getPlayerMask. The old local order
+// (allow first, no getPlayerMask) emitted an 8-byte slot-swapped copy that
+// lost the COMDAT battle against the retail-proven 12-byte tables.
 class PartitionFilter
 {
 public:
-	virtual bool allow(Object *other) = 0;
 	virtual ~PartitionFilter() {}
+	virtual bool allow(Object *other) = 0;
+	virtual int getPlayerMask();
 };
 
 class PartitionFilterRejectByKindOf : public PartitionFilter
