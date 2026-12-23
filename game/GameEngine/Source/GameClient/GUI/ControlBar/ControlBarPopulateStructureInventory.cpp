@@ -1,23 +1,15 @@
 // ?populateStructureInventory@ControlBar@@IAEXPAVObject@@_N@Z
-// partial score=0.2382 date=2026-11-02
-// ?populateStructureInventory@ControlBar@@IAEXPAVObject@@_N@Z
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 // ControlBar::populateStructureInventory(Object *building, bool contested),
-// retail 0x004AEE00, 1188 B. Its ledger row is the misnamed __emit lift
-// ControlBarUpdateSlotExitImageThunk.cpp (?updateSlotExitImage, which
-// tools/ilt_oracle.py CONTRADICTS at ILT 0x0001DF4D); symbols.csv pins this
-// name at that ILT and ilt_oracle CONFIRMS it. Semantics follow the BFME 2
-// donor Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarUpdateConstruction.cpp
-// (45afcff3/59e3f8f8, BFME2 0x0053E783) with BFME 1 offsets: 20 command
-// windows at +0x100, evacuate at +0x12C, sink at +0x2F0, mode at
-// TheControlBar+0x2EC, count stored at +0x70; images 0 = portrait, 5/6 = NULL;
-// populateButtonProc is pushed through ILT 0x00049549 (body 0x004AEC90).
-// Callee pins used: reserve via ?call@Rva004A4090 (ILT 0x46F4C), the vector
-// insert_overflow pin (ILT 0x56CD), ?call@Rva000DF810 (isLocalAlliedWith,
-// ILT 0x3A85), ?isSet@Rva004A8F10Gate (ILT 0x330DC). Landing still needs
-// route pins for GadgetButtonDrawOverlayImage (ILT 0xBC49), resetContainData
-// (ILT 0x1A73F) and populateButtonProc (ILT 0x49549 + dir32 record).
+// retail 0x004AEE00, 1188 bytes: fills the exit buttons for the units inside a
+// building. The ILT slot 0x0001DF4D confirms the name. The body follows the
+// BFME 2 donor Code/GameEngine/Source/GameClient/GUI/ControlBar/
+// ControlBarUpdateConstruction.cpp with BFME 1 offsets: 20 command windows at
+// +0x100, evacuate at +0x12C, the window list sink at +0x2F0, the inventory mode
+// at +0x2EC and the recorded count at +0x70.
+// The GameWindow setters are declared as not throwing: retail keeps `this`,
+// the portrait and the button cursor in registers as if they cannot unwind.
 #include <vector>
 #include "string_base.h"
 #include "ascii_string.h"
@@ -28,12 +20,12 @@ class CommandButton;
 class GameWindow
 {
 public:
-	int winHide(bool hide);
+	int winHide(bool hide) throw();
 	int winEnable(bool enable);
-	void winSetStatus(unsigned int status);
-	unsigned int winClearStatus(unsigned int status);
-	unsigned int winGetStatus();
-	int winSetEnabledImage(int index, const Image *image);
+	void winSetStatus(unsigned int status) throw();
+	unsigned int winClearStatus(unsigned int status) throw();
+	unsigned int winGetStatus() throw();
+	int winSetEnabledImage(int index, const Image *image) throw();
 };
 
 void GadgetButtonDrawOverlayImage(GameWindow *g, const Image *image);
@@ -136,9 +128,12 @@ public:
 	void call(unsigned int count);
 };
 
-class PlayerList;
+class PlayerList
+{
+public:
+	unsigned char isLocalAlliedWith(Object *obj);
+};
 extern PlayerList *ThePlayerList;
-class Rva000DF810 { public: unsigned char call(Object *obj); };
 class Rva004A8F10Gate { public: bool isSet(); };
 
 class ControlBar;
@@ -157,6 +152,7 @@ enum { MAX_STRUCTURE_INVENTORY_BUTTONS = 20, EVACUATE_ID = 11 };
 class ControlBar
 {
 public:
+	int getInventoryMode() const { return m_inventoryMode; }
 	const CommandButton *findCommandButton(const AsciiString &name);
 protected:
 	void resetContainData();
@@ -199,29 +195,18 @@ void ControlBar::populateStructureInventory(Object *building, bool contested)
 
 	const CommandButton *exitCommand = findCommandButton("Command_StructureExit");
 
-	int containMax;
-	int containCount;
-	if (contested)
-	{
-		containMax = contain->getContestedContainMax();
-		containCount = contain->getContestedContainCount();
-	}
-	else
-	{
-		containMax = contain->getContainMax();
-		containCount = contain->getContainCount(false);
-	}
-
-	bool overlay = TheControlBar->m_inventoryMode == 1;
+	int containMax = contested ? contain->getContestedContainMax() : contain->getContainMax();
+	int containCount = contested ? contain->getContestedContainCount() : contain->getContainCount(false);
+	bool overlay = TheControlBar->getInventoryMode() == 1;
 	const Image *buttonImage = building->getTemplate()->getSelectedPortraitImage();
 	std::vector<GameWindow *> windows;
 	((Rva004A4090 *)&windows)->call(MAX_STRUCTURE_INVENTORY_BUTTONS);
-	unsigned char ally = ((Rva000DF810 *)ThePlayerList)->call(building);
+	unsigned char ally = ThePlayerList->isLocalAlliedWith(building);
 	bool disableUnavailable = !((Rva004A8F10Gate *)ThePlayerList)->isSet();
 
-	AsciiString windowName;
 	int i;
-	for (i = 0; i < containMax; i++)
+	AsciiString windowName;
+	for (i = 0; i < containMax; ++i)
 	{
 		m_commandWindows[i]->winHide(false);
 		if (overlay && ally)
@@ -245,7 +230,7 @@ void ControlBar::populateStructureInventory(Object *building, bool contested)
 			m_commandWindows[i]->winSetStatus(0x40000000);
 		}
 	}
-	for (i = containMax; i < MAX_STRUCTURE_INVENTORY_BUTTONS; i++)
+	for (i = containMax; i < MAX_STRUCTURE_INVENTORY_BUTTONS; ++i)
 	{
 		if (m_commandWindows[i])
 			m_commandWindows[i]->winHide(true);
