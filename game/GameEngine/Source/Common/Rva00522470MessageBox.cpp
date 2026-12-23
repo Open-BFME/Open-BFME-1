@@ -13,7 +13,9 @@
 class FunctorNotSet : public std::exception
 {
 public:
-	FunctorNotSet() : std::exception() {}
+	FunctorNotSet();
+	FunctorNotSet(const FunctorNotSet &);
+	virtual ~FunctorNotSet();
 };
 
 

@@ -13,7 +13,9 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 class FunctorNotSet : public std::exception
 {
 public:
-	FunctorNotSet() : std::exception() {}
+	FunctorNotSet();
+	FunctorNotSet(const FunctorNotSet &);
+	virtual ~FunctorNotSet();
 };
 
 // Retail VA 0x010766EC stores IEEE-754 0x3A83126F (0.001f).
