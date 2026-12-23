@@ -16578,7 +16578,6 @@ name,address,notes
 ?addArgType@GameMessageParser@@IAEXHH@Z,0x0000B569,GameMessageParser::addArgType via ILT thunk
 ?addArgType@GameMessageParser@@QAEXW4GameMessageArgumentDataType@@H@Z,0x0000B569,GameMessageParser::addArgType thunk
 ?addAudioEvent@Rva003B7780Owner@@QAEXPAVRva003B7740@@@Z,0x00015DD4,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x003B7780 calls; autopin
-?addAudioEventEx@AudioManager@@QAEIPBVAudioEventRTS@@HHH@Z,0x00020B08,AudioManager::addAudioEvent thiscall impl
 ?addBool@Rva007E8810Message@@QAEXPBD_N@Z,0x007E8980,V2 lane: FESL message append key/value bool field
 ?addBridge@Pathfinder@@QAE?AW4PathfindLayerEnum@@PAVBridge@@@Z,0x0003C966,ILT fronting the 87-byte body at 0x003D5850; from TerrainLogic::addLandmarkBridgeToLogic
 ?addBridgeToLogic@TerrainLogic@@UAEXPAVBridgeInfo@@PAVDict@@VAsciiString@@@Z,0x001aa780,vtable-slot ??_7TerrainLogic@@6BSnapshot@@@ slot 43 anchors=20
@@ -16949,7 +16948,6 @@ name,address,notes
 ?attackTargetNow@HordeContain@@UAEXPAVObject@@@Z,0x0000483B,ILT to the matched HordeContain::attackTargetNow body 0x00241F10; ilt_oracle CONFIRMED exact; HorseHordeContain extend-base override 0x0024D340 tail-jumps here
 ?attemptDamage@ActiveBody@@UAEXPAVDamageInfo@@@Z,0x0003B372,route=0x00211D40; ILT thunk of ActiveBody::attemptDamage (ilt_oracle CONFIRMED); the base call of PorcupineFormationBodyModule and DetachableRiderBody::attemptDamage
 ?attemptToPurchaseScience@Player@@QAE_NW4ScienceType@@@Z,0x00004BC4,ILT thunk to Player::attemptToPurchaseScience; identity from Zero Hour ScriptActions.cpp doPlayerPurchaseScience
-?audioManagerAddEventHelper@@YGIPBVAudioEventRTS@@HHH@Z,0x00020B08,AudioManager addAudioEvent helper YGI stdcall
 ?awardInitialCaptureBonus@AutoDepositUpdate@@QAEXPAVPlayer@@@Z,0x00038A87,Player::becomingTeamMember direct-call ILT thunk
 ?b_0000130c@@YAXXZ,0x0000130C,gen-thunk body
 ?b_000015a5@@YAXXZ,0x000015A5,gen-thunk body
@@ -90049,7 +90047,6 @@ _accept@12,0x0081BE6E,decode_calls pin for _gpiProcessPeers callee (accept)
 _assignment,0x0099CB80,vendored=lua-4.0.1
 _atexit,0x009F6E26,CRT atexit (registers static destructors)
 _atoi,0x009F6DEE,Y2 lane: atoi import thunk (gen-import ?ji_009f6dee@@YAXXZ names the same address)
-_audioManagerAddEventHelper@16,0x00020B08,AudioManager::addAudioEvent stdcall helper pin
 _bfmeAllocDB,0x0082E540
 _bfmeAppend,0x009D9180,address-derived varargs formatting helper target from the direct REL32 calls at retail 0x009D936D and 0x009D9386
 _bfmeArrayNew,0x00881F70,address-derived array allocator target from the direct REL32 call at retail 0x009D6259
