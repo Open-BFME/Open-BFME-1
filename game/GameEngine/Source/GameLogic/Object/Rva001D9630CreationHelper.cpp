@@ -1,11 +1,25 @@
-// ?doStuffToObj@GenericObjectCreationNugget@@QBEXPAVObject@@ABVAsciiString@@PBUCoord3D@@PBVMatrix3D@@MPBV2@IH@Z
-// partial score=0.8044 date=2026-10-09
-// Creation helper with the saved nugget layout and retail branch structure.
-
-// stlport
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Include /Igame/GameEngine/Source/Common /Igame/Libraries/Include/Lib /Igame/GameEngine/Source/GameLogic
+// stlport
+//
+// ?rva001D9630@GenericObjectCreationNugget@@QBEXPAVObject@@ABVAsciiString@@PBUCoord3D@@PBVMatrix3D@@MPBV2@IH@Z
+//
+// Retail 0x001D9630 (2725 bytes, ret 0x20). This is the body of Zero Hour's
+// GenericObjectCreationNugget::doStuffToObj; BFME adds the animation sets, the busy
+// command, the radial and shadow-velocity dispositions and the containment tail.
+// The retail thunk table contradicts that decorated name for this ABI, so the
+// method keeps its address until the exact signature is known.
+//
+// The force vectors go through Coord3D's inline zero, add and scale members,
+// as in the original source. VC7.1 orders a commutative x87 add by the first
+// direct access to each field, so plain field writes load the operands the other
+// way round. The same change also restores the animation-set address order.
+//
+// calcRandomForce stays visible because the caller's stack layout depends on the
+// compiler knowing that it does not keep the pointer; its own matched body is in
+// ObjectCreationList.cpp.
 
 #define _STLP_NO_EXCEPTIONS 1
+#include "../../../Include/Common/NameKeyType.h"
 #include <vector>
 #include <math.h>
 #include <memory.h>
@@ -14,7 +28,6 @@ typedef bool Bool;
 typedef float Real;
 typedef int Int;
 typedef unsigned int UnsignedInt;
-typedef int NameKeyType;
 typedef int ShadowType;
 typedef int StaticGameLODLevel;
 
@@ -38,12 +51,24 @@ template <typename T> inline bool StringBase<T>::isEmpty() const
     return m_data == 0 || m_data->length == 0;
 }
 
-#include "Lib/Coord3D.h"
-extern "C" void __fastcall __identifier("?normalize@Coord3D@@QAEXXZ")(Coord3D *);
+// class-gate: allow Coord3D the inline zero/add/scale members set the x87 operand order
+#define BFME_HAVE_COORD3D
+struct Coord3D
+{
+	Real x;
+	Real y;
+	Real z;
+
+	Real lengthSqr() const { return x*x + y*y + z*z; }
+	void zero() { x = 0; y = 0; z = 0; }
+	void add(const Coord3D *a) { x += a->x; y += a->y; z += a->z; }
+	void scale(Real s) { x *= s; y *= s; z *= s; }
+	void normalize();
+};
 
 #define _OPERATOR_NEW_DEFINED_
 #include "matrix3d.h"
-void adjustVector(Coord3D *, const Matrix3D *);
+void rva001DA380AdjustVector(Coord3D *, const Matrix3D *);
 
 #include "Rva001701A0Record.h"
 
@@ -83,9 +108,16 @@ struct Rva001D9630ConditionMask
     unsigned int test(Int bit) const { return m_words[bit >> 5] & (1u << (bit & 31)); }
     void set(Int bit) { m_words[bit >> 5] |= (1u << (bit & 31)); }
 };
+#define THING_TU_MEMBERS \
+    void rva00132200(const Matrix3D *); \
+    void setTransformMatrix(const Matrix3D *mtx) { rva00132200(mtx); } \
+    void setOrientation(Real); \
+    void getUnitDirectionVector3D(Coord3D &) const;
+class Module;
+enum PathfindLayerEnum { LAYER_GROUND = 1 };
 #define OBJECT_TU_MEMBERS \
     void clearAndSetModelConditionFlags(const ModelConditionFlags &, const ModelConditionFlags &); \
-    void *findUpdateModule(NameKeyType); \
+    Module *findModule(NameKeyType) const; \
     unsigned int getIndicatorColor() const; \
     PhysicsBehavior *getPhysics() { return m_physics; } \
     const PhysicsBehavior *getPhysics() const { return m_physics; } \
@@ -93,12 +125,9 @@ struct Rva001D9630ConditionMask
     BehaviorModule **getBehaviorModules() { return m_behaviors; } \
     AIUpdateInterface *getAIUpdateInterface() { return m_ai; } \
     void goInvulnerable(UnsignedInt); \
-    void setTransformMatrix(const Matrix3D *); \
-    void setOrientation(Real); \
     void setPosition(const Coord3D *); \
-    void setLayer(int); \
+    void setLayer(PathfindLayerEnum); \
     ContainModuleInterface *getContain() const { return m_contain; } \
-    void getUnitDirectionVector3D(Coord3D &) const; \
     Real bfmeGetNonnegativePreferredLocomotorHeight() const; \
     void notifyModelConditionChanged(); \
     void setRva001BE220(int, bool); \
@@ -168,9 +197,9 @@ public:
 class Drawable
 {
 public:
-    DrawModule **getDrawModules();
-    bool rva001D9630IsHidden() const;
-    void rva001D9630SetHidden(bool);
+    void **getDrawModules();
+    bool isDrawableEffectivelyHidden() const;
+    void rva00411DD0(bool);
 };
 class BodyModuleInterface
 {
@@ -252,17 +281,17 @@ class PhysicsBehavior
 public:
     void setIgnoreCollisionsWith(const Object *);
     const Coord3D *getVelocity() const;
-    void applyForce(const Coord3D *);
+    void applyMotiveForce(const Coord3D *);
     void setAngles(Real, Real, Real);
     void setAllowBouncing(bool value) { *((bool *)this + 0x5d) = value; }
 };
 class ParticleSystemTemplate;
 class ParticleSystem { public: void attachToObject(const Object *); };
-extern "C" void __fastcall __identifier("?j_0002129c@@YAXXZ")(void *);
+class U1Sub { public: void _bfme_detach(); };
 class ParticleSystemHandle
 {
 public:
-    ~ParticleSystemHandle() { if (m_system) __identifier("?j_0002129c@@YAXXZ")(this); }
+    ~ParticleSystemHandle() { if (m_system) ((U1Sub *)this)->_bfme_detach(); }
     ParticleSystem *get() const;
     ParticleSystem *m_system;
     void *m_next;
@@ -275,7 +304,7 @@ inline ParticleSystem *ParticleSystemHandle::get() const {
 class ParticleSystemManager
 {
 public:
-    const ParticleSystemTemplate *findTemplate(const AsciiString &) const;
+    ParticleSystemTemplate *findTemplate(const AsciiString &) const;
     ParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *, Bool);
 };
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -318,7 +347,6 @@ public:
     virtual Bool isValidContainerFor(Object *, Bool) = 0;
     virtual void addToContain(Object *) = 0;
 };
-enum PathfindLayerEnum { LAYER_GROUND = 1 };
 class TerrainLogic
 {
 public:
@@ -337,6 +365,7 @@ class GameLogic { public: void destroyObject(Object *); };
 extern GameLogic *TheGameLogic;
 extern Int GetGameLogicRandomValue(Int, Int, char *, Int);
 extern Real GetGameLogicRandomValueReal(Real, Real, char *, Int);
+// ?calcRandomForce@@YAXMMMMPAUCoord3D@@@Z matched in ObjectCreationList.cpp
 inline __declspec(noinline) void calcRandomForce(Real minMag, Real maxMag, Real minPitch, Real maxPitch, Coord3D* force)
 {
 	Real angle = GetGameLogicRandomValueReal(0, 2*PI, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\ObjectCreationList.cpp", 568);
@@ -354,30 +383,31 @@ inline __declspec(noinline) void calcRandomForce(Real minMag, Real maxMag, Real 
 	force->y = v.Y;
 	force->z = v.Z;
 }
+// The setter at 0x002921F0 stores the target's ID. It carries HijackerUpdate's name in the
+// ledger because Zero Hour's setter has the same body; the module found here is
+// FadeAndDieOrnamentUpdate.
 class HijackerUpdate { public: void setTargetObject(const Object *); };
-template <class T> struct RetailVector
+class PathVector
 {
-	T *m_begin;
-	T *m_end;
-	T *m_capacity;
-	unsigned int size() const { return (unsigned int)(m_end - m_begin); }
-	T &operator[](unsigned int index) const { return m_begin[index]; }
+public:
+	~PathVector();
+	Coord3D *m_begin;
+	Coord3D *m_end;
+	Coord3D *m_capacity;
 };
 
 enum AICommandType { AICMD_RVA001D9630 = 0x31 };
 enum CommandSourceType { CMD_RVA001D9630 = 2 };
-extern "C" void __fastcall __identifier("?j_0000de68@@YAXXZ")(void *);
 struct AICommandParms
 {
     AICommandParms(AICommandType, CommandSourceType);
-    ~AICommandParms() { __identifier("?j_0000de68@@YAXXZ")(&m_coords); }
     AICommandType m_cmd;
     CommandSourceType m_cmdSource;
     Coord3D m_pos;
     Object *m_obj;
     Object *m_otherObj;
     void *m_team;
-    RetailVector<Coord3D> m_coords;
+    PathVector m_coords;
     void *m_waypoint;
     void *m_polygon;
     int m_intValue;
@@ -409,7 +439,7 @@ struct GenericObjectCreationNuggetAnimSet
 class GenericObjectCreationNugget : public ObjectCreationNugget
 {
 public:
-	void doStuffToObj(Object *, const AsciiString &, const Coord3D *, const Matrix3D *, Real,
+	void rva001D9630(Object *, const AsciiString &, const Coord3D *, const Matrix3D *, Real,
 		const Object *, UnsignedInt, Int) const;
 
 private:
@@ -486,8 +516,7 @@ static __forceinline void rva001D9630Rotate(Coord3D &pos, Real angle)
     rva001D9630Rotate(pos, s, c);
 }
 
-// ?doStuffToObj@GenericObjectCreationNugget@@QBEXPAVObject@@ABVAsciiString@@PBUCoord3D@@PBVMatrix3D@@MPBV2@IH@Z
-void GenericObjectCreationNugget::doStuffToObj(Object *obj, const AsciiString &modelName,
+void GenericObjectCreationNugget::rva001D9630(Object *obj, const AsciiString &modelName,
     const Coord3D *pos, const Matrix3D *mtx, Real orientation, const Object *sourceObj,
     UnsignedInt lifetimeFrames, Int formationIndex) const
 {
@@ -495,13 +524,13 @@ void GenericObjectCreationNugget::doStuffToObj(Object *obj, const AsciiString &m
     ModelConditionFlags clearFlags;
     obj->clearAndSetModelConditionFlags(clearFlags, *(const ModelConditionFlags *)m_startingConditions);
     static NameKeyType key_LifetimeUpdate = TheNameKeyGenerator->nameToKey("LifetimeUpdate");
-    LifetimeUpdate *lifetime = (LifetimeUpdate *)obj->findUpdateModule(key_LifetimeUpdate);
+    LifetimeUpdate *lifetime = (LifetimeUpdate *)obj->findModule(key_LifetimeUpdate);
     if (lifetime) {
         if (lifetimeFrames) lifetime->setLifetimeRange(lifetimeFrames, lifetimeFrames);
         else if (m_maxFrames > 0) lifetime->setLifetimeRange(m_minFrames, m_maxFrames);
     }
     if (!m_nameAreObjects) {
-        for (DrawModule **draw = obj->getDrawable()->getDrawModules(); *draw; ++draw) {
+        for (DrawModule **draw = (DrawModule **)obj->getDrawable()->getDrawModules(); *draw; ++draw) {
             DebrisDrawInterface *debris = (*draw)->getDebrisDrawInterface();
             if (debris) {
                 debris->setModelName(modelName, m_okToChangeModelColor ? obj->getIndicatorColor() : 0, m_shadowType);
@@ -525,7 +554,7 @@ void GenericObjectCreationNugget::doStuffToObj(Object *obj, const AsciiString &m
     }
     Coord3D offset;
     offset.x = m_offset.x; offset.y = m_offset.y; offset.z = m_offset.z;
-    if (mtx) adjustVector(&offset, mtx);
+    if (mtx) rva001DA380AdjustVector(&offset, mtx);
     Coord3D chunkPos;
     chunkPos.x = pos->x + offset.x;
     chunkPos.y = pos->y + offset.y;
@@ -545,7 +574,7 @@ void GenericObjectCreationNugget::doStuffToObj(Object *obj, const AsciiString &m
     }
     if (m_invulnerableTime > 0) obj->goInvulnerable(m_invulnerableTime);
     PhysicsBehavior *objectPhysics = obj->getPhysics();
-    Coord3D accumulatedForce = {0, 0, 0};
+    Coord3D accumulatedForce; accumulatedForce.zero();
     if (m_disposition & GEN_LIKE_EXISTING) {
         if (mtx) obj->setTransformMatrix(mtx);
         else obj->setOrientation(orientation);
@@ -570,35 +599,35 @@ void GenericObjectCreationNugget::doStuffToObj(Object *obj, const AsciiString &m
         Coord3D force;
         sourceObj->getUnitDirectionVector3D(force);
         Real height = sourceObj->bfmeGetNonnegativePreferredLocomotorHeight();
-        force.x *= height; force.y *= height; force.z *= height;
-        accumulatedForce.x += force.x; accumulatedForce.y += force.y; accumulatedForce.z += force.z;
+        force.scale(height);
+        accumulatedForce.add(&force);
     }
     if ((m_disposition & GEN_INHERIT_VELOCITY) && sourceObj && sourceObj->getPhysics() && objectPhysics) {
         Coord3D force;
         sourceObj->getUnitDirectionVector3D(force);
         Real height = sourceObj->bfmeGetNonnegativePreferredLocomotorHeight() * m_velocityScale;
-        force.x *= height; force.y *= height; force.z *= height;
-        objectPhysics->applyForce(&force);
+        force.scale(height);
+        objectPhysics->applyMotiveForce(&force);
     }
     if ((m_disposition & GEN_INHERIT_SHADOW_VELOCITY) && sourceObj && sourceObj->getPhysics() && objectPhysics) {
         Coord3D force;
         sourceObj->getUnitDirectionVector3D(force);
         Real height = sourceObj->bfmeGetNonnegativePreferredLocomotorHeight() * m_velocityScale * -1.0f;
-        force.x *= height; force.y *= height; force.z *= height;
-        objectPhysics->applyForce(&force);
+        force.scale(height);
+        objectPhysics->applyMotiveForce(&force);
     }
     if ((m_disposition & GEN_INHERIT_NORMAL_VELOCITY) && objectPhysics) {
         Coord3D force;
         force.x = offset.x; force.y = offset.y; force.z = 0;
-        __identifier("?normalize@Coord3D@@QAEXXZ")(&force);
+        force.normalize();
         Real intensity = m_velocityScale * m_dispositionIntensity;
-        force.x *= intensity; force.y *= intensity; force.z *= intensity;
-        objectPhysics->applyForce(&force);
+        force.scale(intensity);
+        objectPhysics->applyMotiveForce(&force);
     }
     if (m_disposition & 0x800) {
-        static NameKeyType key_HijackerUpdate = TheNameKeyGenerator->nameToKey("HijackerUpdate");
-        HijackerUpdate *hijacker = (HijackerUpdate *)obj->findUpdateModule(key_HijackerUpdate);
-        if (hijacker) hijacker->setTargetObject(sourceObj);
+        static NameKeyType key_FadeAndDieOrnamentUpdate = TheNameKeyGenerator->nameToKey("FadeAndDieOrnamentUpdate");
+        HijackerUpdate *ornament = (HijackerUpdate *)obj->findModule(key_FadeAndDieOrnamentUpdate);
+        if (ornament) ornament->setTargetObject(sourceObj);
     }
     if (m_disposition & GEN_ON_GROUND_ALIGNED) {
         chunkPos.z = 99999.0f;
@@ -618,7 +647,7 @@ void GenericObjectCreationNugget::doStuffToObj(Object *obj, const AsciiString &m
             force.x = GetGameLogicRandomValueReal(-horizontal, horizontal, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\ObjectCreationList.cpp", 1214);
             force.y = GetGameLogicRandomValueReal(-horizontal, horizontal, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\ObjectCreationList.cpp", 1215);
             force.z = 0;
-            accumulatedForce.x += force.x; accumulatedForce.y += force.y; accumulatedForce.z += force.z;
+            accumulatedForce.add(&force);
         }
     }
     if (m_disposition & (GEN_SEND_IT_FLYING|GEN_SEND_IT_UP|GEN_RANDOM_FORCE)) {
@@ -640,21 +669,21 @@ void GenericObjectCreationNugget::doStuffToObj(Object *obj, const AsciiString &m
                 force.y = GetGameLogicRandomValueReal(-horizontal,horizontal,"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\ObjectCreationList.cpp",1255);
                 force.z = GetGameLogicRandomValueReal(vertical*0.75f,vertical,"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\ObjectCreationList.cpp",1256);
             } else calcRandomForce(m_minMag,m_maxMag,m_minPitch,m_maxPitch,&force);
-            accumulatedForce.x += force.x; accumulatedForce.y += force.y; accumulatedForce.z += force.z;
+            accumulatedForce.add(&force);
         }
     }
     if (m_disposition & GEN_FLOATING) {
         static NameKeyType key_FloatUpdate = TheNameKeyGenerator->nameToKey("FloatUpdate");
-        FloatUpdate *floatUpdate = (FloatUpdate *)obj->findUpdateModule(key_FloatUpdate);
+        FloatUpdate *floatUpdate = (FloatUpdate *)obj->findModule(key_FloatUpdate);
         if (floatUpdate) floatUpdate->setEnabled(TRUE);
     }
-    if (accumulatedForce.x*accumulatedForce.x + accumulatedForce.y*accumulatedForce.y + accumulatedForce.z*accumulatedForce.z > 0 && objectPhysics)
-        objectPhysics->applyForce(&accumulatedForce);
+    if (accumulatedForce.lengthSqr() > 0 && objectPhysics)
+        objectPhysics->applyMotiveForce(&accumulatedForce);
     if (m_containInsideSourceObject) {
         if (sourceObj->getContain() && sourceObj->getContain()->isValidContainerFor(obj, TRUE)) {
             sourceObj->getContain()->addToContain(obj);
-            if (sourceObj->getDrawable() && obj->getDrawable() && sourceObj->getDrawable()->rva001D9630IsHidden())
-                obj->getDrawable()->rva001D9630SetHidden(true);
+            if (sourceObj->getDrawable() && obj->getDrawable() && sourceObj->getDrawable()->isDrawableEffectivelyHidden())
+                obj->getDrawable()->rva00411DD0(true);
         } else TheGameLogic->destroyObject(obj);
     }
 }

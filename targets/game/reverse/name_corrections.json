@@ -23440,5 +23440,25 @@
   "after_sha256": "2af28a9e03ac51fbd6d4b2eaa69486a461f0fb298ef58858a526083dacc40bbf",
   "evidence": "targets/game/reverse/identity_evidence/00729180-flat-texture-callee.md",
   "reason": "The bank's getFlatTexture was an unpinned local declaration; the ILT order contradicts that name at 0x0074C4F0, so the landed call uses the ledger's own name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001d9630.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Rva001D9630CreationHelper.cpp",
+  "old_name": "adjustVector",
+  "new_name": "rva001DA380AdjustVector",
+  "before_sha256": "e20d27fbd74b0490edabdcd282a9f99d92638fb2737267cebda3429a6f587da4",
+  "after_sha256": "8eb73c36c06c703f5d94478893a524a65eef59f0cf80c5ebe3a3a22ad6b3d438",
+  "evidence": "targets/game/reverse/identity_evidence/001d9630-method-name.md",
+  "reason": "retail calls the file-static copy at 0x001DA380; the plain name belongs to the copy at 0x00429350, so this callee carries its address"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001d9630.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Rva001D9630CreationHelper.cpp",
+  "old_name": "doStuffToObj",
+  "new_name": "rva001D9630",
+  "before_sha256": "e20d27fbd74b0490edabdcd282a9f99d92638fb2737267cebda3429a6f587da4",
+  "after_sha256": "8eb73c36c06c703f5d94478893a524a65eef59f0cf80c5ebe3a3a22ad6b3d438",
+  "evidence": "targets/game/reverse/identity_evidence/001d9630-method-name.md",
+  "reason": "retail's thunk table contradicts ?doStuffToObj@GenericObjectCreationNugget@@ with this ABI in every plausible spelling, so the method keeps its address; the source comment records the Zero Hour and BFME 2 name"
  }
 ]
