@@ -161,10 +161,16 @@ template <int WORDS> struct BfmeCommandButtonBitFlags
 typedef BfmeCommandButtonBitFlags<6> BfmeCommandButtonAffectsKindOf;
 typedef BfmeCommandButtonBitFlags<10> BfmeCommandButtonModelConditions;
 
+extern "C" const int __identifier("??_7MemoryPoolObject@@6B@")[];
+extern "C" const int __identifier("??_7BfmeOverridable@@6B@")[];
+extern "C" const int __identifier("??_7CommandButton@@6B@")[];
+
 class MemoryPoolObject
 {
 protected:
- 	virtual ~MemoryPoolObject() {}
+	void *m_vptr;
+	MemoryPoolObject() {}
+	~MemoryPoolObject() {}
 
 public:
 };
@@ -172,7 +178,14 @@ public:
 class BfmeOverridable : public MemoryPoolObject
 {
 public:
-	BfmeOverridable() : m_nextOverride(0), m_isOverride(false) {}
+	BfmeOverridable(void *vptr) : m_nextOverride(0), m_isOverride(false)
+	{
+		*(volatile void **)&m_vptr = vptr;
+	}
+	~BfmeOverridable()
+	{
+		m_vptr = const_cast<int *>(__identifier("??_7BfmeOverridable@@6B@"));
+	}
 
 private:
 	BfmeOverridable *m_nextOverride;
@@ -251,6 +264,7 @@ private:
 };
 
 CommandButton::CommandButton() :
+	BfmeOverridable(const_cast<int *>(__identifier("??_7CommandButton@@6B@"))),
 	m_command(0),
 	m_next(0),
 	m_options(0),

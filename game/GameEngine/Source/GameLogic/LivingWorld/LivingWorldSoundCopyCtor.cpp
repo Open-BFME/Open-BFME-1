@@ -114,23 +114,25 @@ static inline const BfmeSwitchDR *livingWorldCampaignManagerSwitchView()
 	return (const BfmeSwitchDR *)TheLivingWorldCampaignManager;
 }
 
+extern "C" const int __identifier("??_7Snapshot@@6B@")[];
+extern "C" const int __identifier("??_7LivingWorldSound@@6B@")[];
+
 class Snapshot
 {
 public:
-	virtual ~Snapshot() {}
-	virtual void LoadPostProcess() = 0;
-	virtual const char *GetSnapshotName() = 0;
-	virtual void DoXfer( Xfer &xfer ) = 0;
+	void *m_vptr;
+	Snapshot() {}
+	~Snapshot() { m_vptr = const_cast<int *>(__identifier("??_7Snapshot@@6B@")); }
 };
 
 class LivingWorldSound : public Snapshot
 {
 public:
 	LivingWorldSound( const LivingWorldSound &that );
-	virtual ~LivingWorldSound();
-	virtual void LoadPostProcess();
-	virtual const char *GetSnapshotName();
-	virtual void DoXfer( Xfer &xfer );
+	~LivingWorldSound();
+	void LoadPostProcess();
+	const char *GetSnapshotName();
+	void DoXfer( Xfer &xfer );
 	void Rva0061C060();
 
 private:
@@ -224,8 +226,14 @@ void LivingWorldSound::Rva0061C060()
 
 // ??0LivingWorldSound@@QAE@ABV0@@Z
 // Field-by-field copy preserves the retail snapshot layout.
+static inline const AsciiString &lwsBindVptr(const AsciiString &s, void **slot, void *vptr)
+{
+	*(volatile void **)slot = vptr;
+	return s;
+}
+
 LivingWorldSound::LivingWorldSound( const LivingWorldSound &that ) :
-	m_name( that.m_name ),
+	m_name( lwsBindVptr( that.m_name, &m_vptr, const_cast<int *>(__identifier("??_7LivingWorldSound@@6B@")) ) ),
 	m_position( that.m_position ),
 	m_sound( that.m_sound )
 {
