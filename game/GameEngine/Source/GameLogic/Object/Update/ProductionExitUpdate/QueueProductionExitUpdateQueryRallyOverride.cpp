@@ -51,17 +51,26 @@ public:
 };
 
 class Object;
-class PartitionFilter
+class PartitionFilter;
+extern "C" const void *__identifier("??_7PartitionFilter@@6B@")[];
+
+class __declspec(novtable) PartitionFilterView
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
+	PartitionFilterView() : m_next(0)
+	{
+		*(const void ***)this = __identifier("??_7PartitionFilter@@6B@");
+	}
+	virtual ~PartitionFilterView()
+	{
+		*(const void ***)this = __identifier("??_7PartitionFilter@@6B@");
+	}
 	virtual Bool allow(Object *) = 0;
 	virtual Int getPlayerMask();
-	PartitionFilter *m_next;
+	PartitionFilterView *m_next;
 };
 
-class Rva00265150RJFilter : public PartitionFilter
+class Rva00265150RJFilter : public PartitionFilterView
 {
 public:
 	Rva00265150RJFilter(void *subobject, void *extra, Bool match)
@@ -139,7 +148,7 @@ Object *bfmeQueryRallyOverride(Object *object, const Coord3D *position)
 		*(const Rva0021FC80Mask *)&KINDOFMASK_NONE);
 	Rva00265150RJFilter filter(&handle, 0, true);
 	Object *found = ThePartitionManager->getClosestObject(
-		position, 1.0f, 1, &filter);
+		position, 1.0f, 1, reinterpret_cast<PartitionFilter *>(&filter));
 	if (found)
 	{
 		Rva002D0A80ContainView *contain =

@@ -7,10 +7,15 @@
 
 class Xfer;
 
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-    virtual ~Snapshot() {}
+    virtual ~SnapshotView()
+    {
+        *(const void ***)this = __identifier("??_7Snapshot@@6B@");
+    }
     virtual void crc(Xfer *) = 0;
     virtual void xfer(Xfer *) = 0;
     virtual void loadPostProcess() = 0;
@@ -40,7 +45,7 @@ public:
     AISideBuildList *m_next; // +0x0C
 };
 
-class TAiData : public Snapshot
+class TAiData : public SnapshotView
 {
 public:
     virtual ~TAiData();

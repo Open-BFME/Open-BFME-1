@@ -17,6 +17,7 @@
 class Matrix3D;
 class ModuleData;
 class ObjectCreationList;
+class PartitionFilter;
 
 typedef Int ObjectID;
 
@@ -78,19 +79,27 @@ struct Rva002539F0KindOfMask
 	UnsignedInt m_words[6];
 };
 
-class PartitionFilter
+extern "C" const void *__identifier("??_7PartitionFilter@@6B@")[];
+
+class __declspec(novtable) PartitionFilterView
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
+	PartitionFilterView() : m_next(0)
+	{
+		*(const void ***)this = __identifier("??_7PartitionFilter@@6B@");
+	}
+	virtual ~PartitionFilterView()
+	{
+		*(const void ***)this = __identifier("??_7PartitionFilter@@6B@");
+	}
 	virtual Bool allow(Object *) = 0;
 	virtual Int getPlayerMask();
 
-	PartitionFilter *m_next;
+	PartitionFilterView *m_next;
 };
 
 // Retail table 0x010B243C.
-class Rva0025F2D0KindOfAnyFilter : public PartitionFilter
+class Rva0025F2D0KindOfAnyFilter : public PartitionFilterView
 {
 public:
 	Rva0025F2D0KindOfAnyFilter(const Rva002539F0KindOfMask &mask)
@@ -223,7 +232,7 @@ void TransitionDamageFX::rva002539F0(Int)
 
 		Object *other = ThePartitionManager->getClosestObject(&pos, 30000.0f,
 			FROM_CENTER_2D,
-			&Rva0025F2D0KindOfAnyFilter(mask));
+			reinterpret_cast<PartitionFilter *>(&Rva0025F2D0KindOfAnyFilter(mask)));
 		if (other != NULL && other != m_object)
 		{
 			Gen00252A50 neighbor(*it);

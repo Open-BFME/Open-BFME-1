@@ -11,15 +11,20 @@ class Object;
 // deleting destructor, purecall allow, getPlayerMask. The old local order
 // (allow first, no getPlayerMask) emitted an 8-byte slot-swapped copy that
 // lost the COMDAT battle against the retail-proven 12-byte tables.
-class PartitionFilter
+extern "C" const void *__identifier("??_7PartitionFilter@@6B@")[];
+
+class __declspec(novtable) PartitionFilterView
 {
 public:
-	virtual ~PartitionFilter() {}
+	virtual ~PartitionFilterView()
+	{
+		*(const void ***)this = __identifier("??_7PartitionFilter@@6B@");
+	}
 	virtual bool allow(Object *other) = 0;
 	virtual int getPlayerMask();
 };
 
-class PartitionFilterRejectByKindOf : public PartitionFilter
+class PartitionFilterRejectByKindOf : public PartitionFilterView
 {
 public:
 	virtual ~PartitionFilterRejectByKindOf();
