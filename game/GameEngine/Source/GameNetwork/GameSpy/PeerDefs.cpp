@@ -266,18 +266,7 @@ void GameSpyInfo::addGroupRoom( GameSpyGroupRoom room )
 	}
 }
 
-// ?joinGroupRoom@GameSpyInfo@@UAEXH@Z present-unmatched
-void GameSpyInfo::joinGroupRoom( Int groupID )
-{
-	if (groupID > 0)
-	{
-		PeerRequest req;
-		req.peerRequestType = PeerRequest::PEERREQUEST_JOINGROUPROOM;
-		req.groupRoom.id = groupID;
-		TheGameSpyPeerMessageQueue->addRequest(req);
-		m_playerInfoMap.clear();
-	}
-}
+// ?joinGroupRoom@GameSpyInfo@@UAEXH@Z: retail body 0x00634BF0 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyInfo_joinGroupRoom.cpp; the Zero Hour body here was a second strong definition.
 
 // ?leaveGroupRoom@GameSpyInfo@@UAEXXZ
 // Body in PeerDefs_leaveGroupRoom.asm (exact 188B retail @ 0x00634CE0).
@@ -335,27 +324,12 @@ void GameSpyInfo::joinBestGroupRoom( void )
 }
 #endif
 
-// ?updatePlayerInfo@GameSpyInfo@@UAEXVPlayerInfo@@VAsciiString@@@Z present-unmatched
-void GameSpyInfo::updatePlayerInfo( PlayerInfo pi, AsciiString oldNick )
-{
-	if (!oldNick.isEmpty())
-		playerLeftGroupRoom(oldNick);
+// ?updatePlayerInfo@GameSpyInfo@@UAEXVPlayerInfo@@VAsciiString@@@Z: retail body 0x00636C60 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyInfoUpdatePlayerInfo.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?PeerDefs_force_PlayerInfoMapSubscript@@YAAAVPlayerInfo@@PAV?$map@VAsciiString@@VPlayerInfo@@UAsciiComparator@@V?$allocator@U?$pair@$$CBVAsciiString@@VPlayerInfo@@@_STL@@@_STL@@@_STL@@ABVAsciiString@@@Z absent-from-retail
+PlayerInfo &PeerDefs_force_PlayerInfoMapSubscript( PlayerInfoMap *map, const AsciiString &name ) { return (*map)[name]; }
 
-	m_playerInfoMap[pi.m_name] = pi;
-
-	if (pi.m_preorder != 0)
-		markPlayerAsPreorder(pi.m_profileID);
-}
-
-// ?playerLeftGroupRoom@GameSpyInfo@@UAEXVAsciiString@@@Z present-unmatched
-void GameSpyInfo::playerLeftGroupRoom( AsciiString nick )
-{
-	PlayerInfoMap::iterator it = m_playerInfoMap.find(nick);
-	if (it != m_playerInfoMap.end())
-	{
-		m_playerInfoMap.erase(it);
-	}
-}
+// ?playerLeftGroupRoom@GameSpyInfo@@UAEXVAsciiString@@@Z: retail body 0x00633F80 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyInfo_playerLeftGroupRoom.cpp; the Zero Hour body here was a second strong definition.
 
 void GameSpyInfo::clearStagingRoomList( void )
 {

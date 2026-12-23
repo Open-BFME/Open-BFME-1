@@ -247,21 +247,7 @@ CrateTemplate *CrateSystem::newCrateTemplate( AsciiString name )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/System/CrateSystem_newCrateTemplateOverride.cpp
-// ?newCrateTemplateOverride@CrateSystem@@QAEPAVCrateTemplate@@PAV2@@Z present-unmatched
-CrateTemplate *CrateSystem::newCrateTemplateOverride( CrateTemplate *crateToOverride )
-{
-	if (!crateToOverride) {
-		return NULL;
-	}
-
-	CrateTemplate *newOverride = newInstance(CrateTemplate);
-	*newOverride = *crateToOverride;
-
-	newOverride->markAsOverride();
-
-	crateToOverride->setNextOverride(newOverride);
-	return newOverride;
-}
+// ?newCrateTemplateOverride@CrateSystem@@QAEPAVCrateTemplate@@PAV2@@Z: retail body 0x0037A230 lives in game/GameEngine/Source/GameLogic/System/CrateSystem_newCrateTemplateOverride.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/System/CrateSystem_friend_findCrateTemplate.cpp
 // ?findCrateTemplate@CrateSystem@@QBEPBVCrateTemplate@@VAsciiString@@@Z present-unmatched
@@ -324,8 +310,4 @@ CrateTemplate::CrateTemplate()
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/CrateTemplateDtor.cpp
-// ??1CrateTemplate@@MAE@XZ present-unmatched
-CrateTemplate::~CrateTemplate()
-{
-	m_possibleCrates.clear();
-}
+// ??1CrateTemplate@@MAE@XZ: retail body 0x00379EC0 lives in game/GameEngine/Source/GameLogic/System/CrateTemplateDtor.cpp; the Zero Hour body here was a second strong definition.

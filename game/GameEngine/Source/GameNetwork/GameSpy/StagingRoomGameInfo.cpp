@@ -513,72 +513,12 @@ Bool GameSpyStagingRoom::amIHost( void ) const
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp
 // ?getLocalSlotNum@GameSpyStagingRoom@@UBEHXZ: retail body 0x006383E0 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp; the Zero Hour body here was a second strong definition.
 
-// ?startGame@GameSpyStagingRoom@@ present-unmatched
-void GameSpyStagingRoom::startGame(Int gameID)
-{
-	DEBUG_ASSERTCRASH(m_inGame, ("Starting a game while not in game"));
-	DEBUG_LOG(("GameSpyStagingRoom::startGame - game id = %d\n", gameID));
-	DEBUG_ASSERTCRASH(m_transport == NULL, ("m_transport is not NULL when it should be"));
-	DEBUG_ASSERTCRASH(TheNAT == NULL, ("TheNAT is not NULL when it should be"));
-
-	UnsignedInt localIP = TheGameSpyInfo->getInternalIP();
-	setLocalIP(localIP);
-
-	if (TheNAT != NULL) {
-		delete TheNAT;
-		TheNAT = NULL;
-	}
-
-	// fill in GS-specific info
-	Int numHumans = 0;
-	for (Int i=0; i<MAX_SLOTS; ++i)
-	{
-		if (m_GameSpySlot[i].isHuman())
-		{
-			++numHumans;
-			AsciiString gsName;
-			gsName.translate( m_GameSpySlot[i].getName() );
-			m_GameSpySlot[i].setLoginName( gsName );
-
-			if (m_isQM)
-			{
-				if (getLocalSlotNum() == i)
-					m_GameSpySlot[i].setProfileID(TheGameSpyInfo->getLocalProfileID());  // hehe - we know our own.  the rest, they'll tell us.
-			}
-			else
-			{
-				PlayerInfoMap *pInfoMap = TheGameSpyInfo->getPlayerInfoMap();
-				PlayerInfoMap::iterator it = pInfoMap->find(gsName);
-				if (it != pInfoMap->end())
-				{
-					m_GameSpySlot[i].setProfileID(it->second.m_profileID);
-					m_GameSpySlot[i].setLocale(it->second.m_locale);
-					m_GameSpySlot[i].setSlotRankPoints(it->second.m_rankPoints);
-					m_GameSpySlot[i].setFavoriteSide(it->second.m_side);
-				}
-				else
-				{
-					DEBUG_CRASH(("No player info for %s", gsName.str()));
-				}
-			}
-		}
-	}
-
-//#if defined(_DEBUG) || defined(_INTERNAL)
-	if (numHumans < 2)
-	{
-		launchGame();
-		if (TheGameSpyInfo)
-			TheGameSpyInfo->leaveStagingRoom();
-	}
-	else
-//#endif defined(_DEBUG) || defined(_INTERNAL)
-	{
-		TheNAT = NEW NAT();
-		TheNAT->attachSlotList(m_slot, getLocalSlotNum(), m_localIP);
-		TheNAT->establishConnectionPaths();
-	}
-}
+// ?startGame@GameSpyStagingRoom@@UAEXH@Z: retail body 0x0063A3B0 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyStagingRoomStartGame.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceGameSpyGameSlotSetFavoriteSide@@YAPAXXZ absent-from-retail
+void *forceGameSpyGameSlotSetFavoriteSide() { void (GameSpyGameSlot::*f)(Int) = &GameSpyGameSlot::setFavoriteSide; return *(void **)&f; }
+// ?forceGameSpyGameSlotSetSlotRankPoints@@YAPAXXZ absent-from-retail
+void *forceGameSpyGameSlotSetSlotRankPoints() { void (GameSpyGameSlot::*f)(Int) = &GameSpyGameSlot::setSlotRankPoints; return *(void **)&f; }
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/GameSpyStagingRoomGenerateGameResultsPacketThunk.cpp
 // ?generateGameSpyGameResultsPacket@GameSpyStagingRoom@@ present-unmatched
@@ -679,105 +619,10 @@ AsciiString GameSpyStagingRoom::generateGameSpyGameResultsPacket( void )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GenerateLadderGameResultsPacketThunk.cpp
-// ?generateLadderGameResultsPacket@GameSpyStagingRoom@@ present-unmatched
-AsciiString GameSpyStagingRoom::generateLadderGameResultsPacket( void )
-{
-	Int i;
-	Int endFrame = TheVictoryConditions->getEndFrame();
-	Int localSlotNum = getLocalSlotNum();
-	Bool sawGameEnd = (endFrame > 0);
-	Int winningTeam = -1;
-	Int numPlayers = 0;
-	Int numTeamsAtGameEnd = 0;
-	Int lastTeamAtGameEnd = -1;
-	Player* p[MAX_SLOTS];
-	for (i=0; i<MAX_SLOTS; ++i)
-	{
-		AsciiString playerName;
-		playerName.format("player%d", i);
-		p[i] = ThePlayerList->findPlayerWithNameKey(NAMEKEY(playerName));
-		if (p[i])
-		{
-			++numPlayers;
-			if (TheVictoryConditions->hasAchievedVictory(p[i]))
-			{
-				winningTeam = getSlot(i)->getTeamNumber();
-			}
-
-			// check if he lasted
-			GameSlot *slot = getSlot(i);
-			if (!(slot->isHuman() && *reinterpret_cast<const Bool *>(
-				reinterpret_cast<const char *>(slot) + 0x40)))
-			{
-				if (slot->getTeamNumber() != lastTeamAtGameEnd || numTeamsAtGameEnd == 0)
-				{
-					lastTeamAtGameEnd = slot->getTeamNumber();
-					++numTeamsAtGameEnd;
-				}
-			}
-		}
-	}
-
-	AsciiString results;
-	results.format("seed=%d,slotNum=%d,sawDesync=%d,sawGameEnd=%d,winningTeam=%d,disconEnd=%d,duration=%d,numPlayers=%d,isQM=%d,map=%s",
-		getSeed(), localSlotNum, TheNetwork->sawCRCMismatch(), sawGameEnd, winningTeam, (numTeamsAtGameEnd < 2),
-		endFrame, numPlayers, m_isQM, TheGameState->realMapPathToPortableMapPath(getMap()).str());
-
-	AsciiString tempStr;
-	tempStr.format("ladderIP=%s,ladderPort=%d", getLadderIP().str(), getLadderPort());
-	results.concat(tempStr);
-
-	Int playerID = 0;
-	for (i=0; i<MAX_SLOTS; ++i)
-	{
-		AsciiString playerName;
-		playerName.format("player%d", i);
-		if (p[i])
-		{
-			GameSpyGameSlot *slot = &(m_GameSpySlot[i]);
-			ScoreKeeper *keeper = p[i]->getScoreKeeper();
-			AsciiString playerName = slot->getLoginName();
-			Int gsPlayerID = slot->getProfileID();
-			PSPlayerStats stats = TheGameSpyPSMessageQueue->findPlayerStatsByID(gsPlayerID);
-			Int fps = TheNetwork->getAverageFPS();
-			Int unitsKilled = keeper->getTotalUnitsDestroyed();
-			Int unitsLost = keeper->getTotalUnitsLost();
-			Int unitsBuilt = keeper->getTotalUnitsBuilt();
-			Int buildingsKilled = keeper->getTotalBuildingsDestroyed();
-			Int buildingsLost = keeper->getTotalBuildingsLost();
-			Int buildingsBuilt = keeper->getTotalBuildingsBuilt();
-			Int earnings = keeper->getTotalMoneyEarned();
-			Int techCaptured = keeper->getTotalTechBuildingsCaptured();
-			Bool disconnected = slot->isHuman() && *reinterpret_cast<const Bool *>(
-				reinterpret_cast<const char *>(slot) + 0x40);
-
-			AsciiString playerStr;
-			playerStr.format(",player%d=%s,playerID%d=%d,locale%d=%d",
-				playerID, playerName.str(), playerID, gsPlayerID, playerID, stats.locale);
-			results.concat(playerStr);
-			playerStr.format(",unitsKilled%d=%d,unitsLost%d=%d,unitsBuilt%d=%d",
-				playerID, unitsKilled, playerID, unitsLost, playerID, unitsBuilt);
-			results.concat(playerStr);
-			playerStr.format(",buildingsKilled%d=%d,buildingsLost%d=%d,buildingsBuilt%d=%d",
-				playerID, buildingsKilled, playerID, buildingsLost, playerID, buildingsBuilt);
-			results.concat(playerStr);
-			playerStr.format(",fps%d=%d,cash%d=%d,capturedTech%d=%d,discon%d=%d,side%d=%s",
-				playerID, fps, playerID, earnings, playerID, techCaptured, playerID, disconnected, playerID, p[i]->getPlayerTemplate()->getSide().str());
-			results.concat(playerStr);
-
-			++playerID;
-		}
-	}
-
-	// Add a trailing size value (so the server can ensure it got the entire packet)
-	results.concat(",size=");
-	int resultsLen = results.getLength()+10;
-	AsciiString tail;
-	tail.format("%10.10d", resultsLen);
-	results.concat(tail);
-
-	return results;
-}
+// ?generateLadderGameResultsPacket@GameSpyStagingRoom@@QAE?AVAsciiString@@XZ: retail body 0x00639190 lives in game/GameEngine/Source/GameNetwork/GameSpy/GenerateLadderGameResultsPacket.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceStagingRoomScoreKeeperMoneyEarned@@YAPAXXZ absent-from-retail
+void *forceStagingRoomScoreKeeperMoneyEarned() { Int (ScoreKeeper::*f)(void) = &ScoreKeeper::getTotalMoneyEarned; return *(void **)&f; }
 
 // ?launchGame@GameSpyStagingRoom@@QAEXXZ: retail body 0x00639950 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyStagingRoomLaunchGame.cpp; the Zero Hour body here was a second strong definition.
 

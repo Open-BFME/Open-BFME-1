@@ -132,76 +132,7 @@ Color GameSpyColor[GSCOLOR_MAX] =
 	GameMakeColor(255,255,  0,255),	// GSCOLOR_MOTD_HEADING,
 };
 
-// ?sendChat@GameSpyInfo@@ present-unmatched
-Bool GameSpyInfo::sendChat( UnicodeString message, Bool isAction, GameWindow *playerListbox )
-{
-	getCurrentGroupRoom();
-
-	PeerRequest req;
-	req.text = message.str();
-
-	message.trim();
-	// Echo the user's input to the chat window
-	if (!message.isEmpty())
-	{
-		if (!playerListbox)
-		{	// Public message
-			req.message.isAction = isAction;
-			req.peerRequestType = PeerRequest::PEERREQUEST_MESSAGEROOM;
-			TheGameSpyPeerMessageQueue->addRequest(req);
-			return false;
-		}
-
-		// Get the selections (is this a private message?)
-		Int maxSel = GadgetListBoxGetListLength(playerListbox);
-		Int *selections;
-		GadgetListBoxGetSelected(playerListbox, (Int *)&selections);
-
-		if (selections[0] == -1)
-		{	// Public message
-			req.message.isAction = isAction;
-			req.peerRequestType = PeerRequest::PEERREQUEST_MESSAGEROOM;
-			TheGameSpyPeerMessageQueue->addRequest(req);
-			return false;
-		}
-		else
-		{
-			// Private message
-
-			// Construct a list
-			AsciiString names = AsciiString::TheEmptyString;
-			AsciiString tmp = AsciiString::TheEmptyString;
-			AsciiString aStr; // AsciiString buf for translating Unicode entries
-			names.format("%s", TheGameSpyInfo->getLocalName().str());
-			for (int i=0; i<maxSel; i++)
-			{
-				if (selections[i] != -1)
-				{
-					aStr.translate(GadgetListBoxGetText(playerListbox, selections[i], GadgetListBoxGetNumColumns(playerListbox)-1));
-					if (aStr.compareNoCase(TheGameSpyInfo->getLocalName()))
-					{
-						tmp.format(",%s", aStr.str());
-						names.concat(tmp);
-					}
-				}
-				else
-				{
-					break;
-				}
-			}
-
-			if (!names.isEmpty())
-			{
-				req.nick = names.str();
-				req.message.isAction = isAction;
-				req.peerRequestType = PeerRequest::PEERREQUEST_MESSAGEPLAYER;
-				TheGameSpyPeerMessageQueue->addRequest(req);
-			}
-			return true;
-		}
-	}
-	return false;
-}
+// ?sendChat@GameSpyInfo@@UAE_NVUnicodeString@@_NPAVGameWindow@@@Z: retail body 0x00626230 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyInfoSendChat.cpp; the Zero Hour body here was a second strong definition.
 
 
 // ?addChat@GameSpyInfo@@ present-unmatched
@@ -305,11 +236,10 @@ void GameSpyInfo::addChat( PlayerInfo p, UnicodeString msg, Bool isPublic, Bool 
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/PeerDefsRegisterTextWindow.cpp
-// ?registerTextWindow@GameSpyInfo@@ present-unmatched
-void GameSpyInfo::registerTextWindow( GameWindow *win )
-{
-	m_textWindows.insert(win);
-}
+// ?registerTextWindow@GameSpyInfo@@UAEXPAVGameWindow@@@Z: retail body 0x00626060 lives in game/GameEngine/Source/GameNetwork/GameSpy/PeerDefsRegisterTextWindow.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceChatGameWindowSetInsert@@YAPAXXZ absent-from-retail
+void *forceChatGameWindowSetInsert() { typedef std::set<GameWindow *> WindowSet; std::pair<WindowSet::iterator, bool> (WindowSet::*f)(GameWindow *const &) = &WindowSet::insert; return *(void **)&f; }
 
 // ?unregisterTextWindow@GameSpyInfo@@ present-unmatched
 void GameSpyInfo::unregisterTextWindow( GameWindow *win )
