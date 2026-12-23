@@ -1,29 +1,25 @@
-// ?doSpecialPower@ManTheWallsSpecialPower@@EAEXI@Z
-// partial score=0.2949 date=2026-11-12
 // cl: /DNDEBUG /MD /EHsc
 // stlport
-// ManTheWallsSpecialPower::doSpecialPower(UnsignedInt), retail 0x00262570,
-// full extent 630 B (RET 4 at +0x273; the 624 B dump row cuts ADD ESP).
-// Identity: matched ctor 0x00260600 installs table 0x010B5D30 at primary+0x10;
-// slot 11 -> ILT 0x000197EA -> this body; ilt_oracle Oracle.check CONFIRMS
-// ?doSpecialPower@ManTheWallsSpecialPower@@EAEXI@Z (private virtual) and
-// contradicts UAE/MAE/QAE/AAE/IAE and the int-argument spelling.
-// Shape: Open BFME 2 donor ManTheWallsSpecialPower.cpp doSpecialPower (76f0baefa6).
-// State 2026-11-12: 618/630 B, 428 nonreloc diffs, shape 0.973, frame 0x88 vs 0x8C.
-// Levers that worked: real class, override in the secondary interface;
-// `extern template` for the _Vector_base<Rva002622D0Subject*> ctor
-// (get_allocator-then-size order); a visible __declspec(noinline)
-// PartitionFilterAcceptByKindOf ctor so VC7.1 reuses the mask temporary's
-// slot for the relationship filter (shape_levers.md, filter construction).
-// Residue: retail keeps the primary pointer in EDI with a home at
-// [esp+0x38] (the missing 4 frame bytes), reloads it for apply(), pushes EBP
-// only at the loop for the iterator, and keeps the copied vector's start in
-// EDI across memmove; ours keeps primary in EBP and the iterator in EDI.
-// Retail also aligns the loop head (jmp + lea ebx,[ebx]).
-// Inert: named primary local before/after entries, members on the class,
-// iterator scope/form, loop spellings, visible _Vector_base/get_allocator,
-// mask helpers, compiler switches. The novtable mask-wrapper also gives the
-// 0x8C frame but loses the ctor's EAX return (393 diffs, shape 0.934).
+//
+// Two members of the "man the walls" special power.
+//
+// Retail 0x00262570 (630 bytes, RET 4 at +0x273): doSpecialPower.  It collects
+// the wall groups, hands every matching object to a group, and orders each
+// group that got any.  The matched constructor 0x00260600 installs the table
+// 0x010B5D30 at +0x10, whose slot 11 reaches this body through ILT 0x000197EA;
+// the thunk table confirms this decorated name.  Control flow follows
+// ManTheWallsSpecialPower::doSpecialPower in open-bfme-2.
+//
+// Retail 0x00260E80 (123 bytes): apply, the order for one group.  It makes a
+// temporary AIGroup, adds the group's objects, applies a zero-command packet at
+// object+0x38 and destroys the group.  Its owner keeps a neutral name.  The
+// four thunks are called through typed member pointers, so that no alias or
+// pin is needed.
+//
+// They share a file because retail keeps the entry's vector start in EDI up to
+// the apply call and reads it again after it: the compiler has to see apply's
+// body.  For the same reason _Vector_base's constructor must not be declared
+// here without its body.
 #define _STLP_USE_STATIC_LIB 1
 #define _STLP_NO_EXCEPTIONS 1
 #include <vector>
@@ -35,11 +31,6 @@ typedef unsigned int UnsignedInt;
 class Object;
 class Rva002622D0Subject;
 
-namespace _STL
-{
-	extern template _Vector_base<Rva002622D0Subject *, allocator<Rva002622D0Subject *> >::_Vector_base(
-		unsigned int, const allocator<Rva002622D0Subject *> &);
-}
 
 template <int N> class BitFlags
 {
@@ -168,12 +159,94 @@ public:
 	void distribute(void *groups, Rva00261F40Iterator *iterator);
 };
 
-struct Rva00260E80Input;
+class AIGroup
+{
+};
+
+class AI
+{
+};
+
+struct Rva00260E80Packet
+{
+	void *first;
+	unsigned char flag;
+	void *objectA;
+	void *objectB;
+};
+
+struct Rva00260E80Input
+{
+	void *object;
+	void **begin;
+	void **end;
+};
+
+extern AI *TheAI;
+extern void j_0003b570( void );
+extern void j_0002b7e2( void );
+extern void j_00048c43( void );
+extern void j_00015f69( void );
+
+typedef AIGroup *(AI::*Rva00260E80CreateCall)( void );
+typedef void (AIGroup::*Rva00260E80AddCall)( void * );
+typedef void (AIGroup::*Rva00260E80ApplyCall)(
+	Rva00260E80Packet *, Int );
+typedef void (AI::*Rva00260E80DestroyCall)( AIGroup * );
+
 class Rva00260E80Owner
 {
 public:
-	void apply(Rva00260E80Input &entry);
+	void apply( Rva00260E80Input &input );
 };
+
+void Rva00260E80Owner::apply( Rva00260E80Input &input )
+{
+	union
+	{
+		void *asVoid;
+		Rva00260E80CreateCall asMember;
+	} createCast;
+	createCast.asVoid = (void *)j_0003b570;
+	AIGroup *group = (TheAI->*createCast.asMember)();
+	if ( group == 0 )
+		return;
+
+	Rva00260E80Input *group_entry = &input;
+	void **current = group_entry->begin;
+	union
+	{
+		void *asVoid;
+		Rva00260E80AddCall asMember;
+	} addCast;
+	addCast.asVoid = (void *)j_0002b7e2;
+	while ( current != input.end )
+	{
+		(group->*addCast.asMember)( *current );
+		++current;
+	}
+
+	Rva00260E80Packet packet;
+	packet.first = (char *)input.object + 0x38;
+	packet.flag = 0;
+	packet.objectA = 0;
+	packet.objectB = 0;
+	union
+	{
+		void *asVoid;
+		Rva00260E80ApplyCall asMember;
+	} applyCast;
+	applyCast.asVoid = (void *)j_00048c43;
+	(group->*applyCast.asMember)( &packet, 0 );
+
+	union
+	{
+		void *asVoid;
+		Rva00260E80DestroyCall asMember;
+	} destroyCast;
+	destroyCast.asVoid = (void *)j_00015f69;
+	(TheAI->*destroyCast.asMember)( group );
+}
 
 template <int N> class ManTheWallsSlots : public ManTheWallsSlots<N - 1>
 {
