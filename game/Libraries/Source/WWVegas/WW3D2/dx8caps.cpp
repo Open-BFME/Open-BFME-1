@@ -541,85 +541,156 @@ void DX8Caps::Init_Caps(IDirect3DDevice8* D3DDevice)
 // Compute the caps bits
 //
 // ----------------------------------------------------------------------------
-// ?Compute_Caps@DX8Caps@@QAEXW4WW3DFormat@@ABU_D3DADAPTER_IDENTIFIER8@@@Z present-unmatched
-void DX8Caps::Compute_Caps(WW3DFormat display_format, const D3DADAPTER_IDENTIFIER8& adapter_id)
+// BFME fills the caps through D3D9, so the caps record is the D3D9 struct, the
+// adapter record has D3D9's 32 byte DeviceName, and the class layout differs from
+// Zero Hour's.  Same overlay trick as the other bodies in this file.
+// Two bits have other values in the build's d3d8 shim than in the Direct3D 9
+// header retail used (there the first is called D3DPRASTERCAPS_DEPTHBIAS).
+#undef D3DPRASTERCAPS_ZBIAS
+#define D3DPRASTERCAPS_ZBIAS 0x04000000L
+#undef D3DPTEXTURECAPS_CUBEMAP
+#define D3DPTEXTURECAPS_CUBEMAP 0x00000800L
+enum {
+	BFME_D3DCAPS2_DYNAMICTEXTURES=0x20000000L
+};
+
+struct BFME_DX8Caps_ComputeFields
 {
+	int maxDisplayWidth;					// 0x000
+	int maxDisplayHeight;					// 0x004
+	D3DCAPS8 caps;							// 0x008
+	char padToFlags[0x138 - 0x008 - sizeof(D3DCAPS8)];
+	bool supportTnL;						// 0x138
+	bool supportDXTC;						// 0x139
+	bool supportGamma;						// 0x13a
+	bool supportNPatches;					// 0x13b
+	char padToZBias[0x26f - 0x13c];
+	bool supportZBias;						// 0x26f
+	bool supportAnisotropicFiltering;		// 0x270
+	bool supportModAlphaAddClr;				// 0x271
+	bool supportDot3;						// 0x272
+	bool supportPointSprites;				// 0x273
+	bool supportCubemaps;					// 0x274
+	bool canDoMultiPass;					// 0x275
+	bool isFogAllowed;						// 0x276
+	bool supportDynamicTextures;			// 0x277
+	int maxTexturesPerPass;					// 0x278
+	int vertexShaderVersion;				// 0x27c
+	int pixelShaderVersion;					// 0x280
+	int maxSimultaneousTextures;			// 0x284
+	unsigned mappedDevice;					// 0x288
+	unsigned rawDevice;						// 0x28c
+	unsigned driverBuildVersion;			// 0x290
+	int driverVersionStatus;				// 0x294
+	int vendorId;							// 0x298
+	StringClass driverDLL;					// 0x29c
+	IDirect3D8 *direct3D;					// 0x2a0
+	StringClass capsLog;					// 0x2a4
+	StringClass compactLog;					// 0x2a8
+};
+
+struct BFME_D3DADAPTER_IDENTIFIER9
+{
+	char Driver[512];
+	char Description[512];
+	char DeviceName[32];
+	LARGE_INTEGER DriverVersion;
+	DWORD VendorId;
+	DWORD DeviceId;
+	DWORD SubSysId;
+	DWORD Revision;
+	GUID DeviceIdentifier;
+	DWORD WHQLLevel;
+};
+
+#undef DXLOG
+#undef COMPACTLOG
+#define DXLOG(n) CapsWorkString.Format n ; retail->capsLog+=CapsWorkString;
+#define COMPACTLOG(n) CapsWorkString.Format n ; retail->compactLog+=CapsWorkString;
+
+// ?Compute_Caps@DX8Caps@@QAEXW4WW3DFormat@@ABU_D3DADAPTER_IDENTIFIER8@@@Z
+// Ported from Open BFME 2 Code/Libraries/Source/WWVegas/WW3D2/dx8caps.cpp.
+void DX8Caps::Compute_Caps(WW3DFormat display_format, const D3DADAPTER_IDENTIFIER8& original_adapter_id)
+{
+	BFME_DX8Caps_ComputeFields *retail=(BFME_DX8Caps_ComputeFields *)this;
+	const BFME_D3DADAPTER_IDENTIFIER9 &adapter_id=(const BFME_D3DADAPTER_IDENTIFIER9 &)original_adapter_id;
 //	Init_Caps(D3DDevice);
 
-	CanDoMultiPass=true;
-	IsFogAllowed=true;
+	retail->canDoMultiPass=true;
+	retail->isFogAllowed=true;
 
-	CapsLog="";
-	CompactLog="";
+	retail->capsLog="";
+	retail->compactLog="";
 	DXLOG(("Video Card: %s\r\n",adapter_id.Description));
 	DXLOG(("Driver: %s\r\n",adapter_id.Driver));
 
-	DriverDLL=adapter_id.Driver;
+	retail->driverDLL=adapter_id.Driver;
 	int Product = HIWORD(adapter_id.DriverVersion.HighPart);
 	int Version = LOWORD(adapter_id.DriverVersion.HighPart);
 	int SubVersion = HIWORD(adapter_id.DriverVersion.LowPart);
-	DriverBuildVersion = LOWORD(adapter_id.DriverVersion.LowPart);
+	retail->driverBuildVersion = LOWORD(adapter_id.DriverVersion.LowPart);
 
-	DXLOG(("Product=%d, Version=%d, SubVersion=%d, Build=%d\r\n",Product, Version, SubVersion, DriverBuildVersion));
+	DXLOG(("Product=%d, Version=%d, SubVersion=%d, Build=%d\r\n",Product, Version, SubVersion, retail->driverBuildVersion));
 
-	VendorId=Define_Vendor(adapter_id.VendorId);
+	retail->vendorId=Define_Vendor(adapter_id.VendorId);
 	// Make a guess - if driver doesn't intruduce itself and the name starts with 3, what could it possibly be?
-	if (VendorId==VENDOR_UNKNOWN) {
-		if (DriverDLL[0]=='3') VendorId=VENDOR_3DFX;
+	if (retail->vendorId==VENDOR_UNKNOWN) {
+		if (retail->driverDLL[0]=='3') retail->vendorId=VENDOR_3DFX;
 	}
-	COMPACTLOG(("%s\t",VendorNames[VendorId]));
-	DXLOG(("Video Card Chip Vendor: %s\r\n",VendorNames[VendorId]));
+	COMPACTLOG(("%s\t",VendorNames[retail->vendorId]));
+	DXLOG(("Video Card Chip Vendor: %s\r\n",VendorNames[retail->vendorId]));
+	retail->rawDevice=adapter_id.DeviceId;
 	DXLOG(("Type of chip: "));
-	switch (VendorId) {
+	switch (retail->vendorId) {
 	default:
 	case VENDOR_UNKNOWN:
-		DeviceId=0;
+		retail->mappedDevice=0;
 		DXLOG(("Unknown"));
 		COMPACTLOG(("Unknown"));
 		break;
 	case VENDOR_NVIDIA:
-		DeviceId=(unsigned)Get_NVidia_Device(adapter_id.DeviceId);
-		DXLOG((DeviceNamesNVidia[DeviceId]));
-		COMPACTLOG((DeviceNamesNVidia[DeviceId]));
+		retail->mappedDevice=(unsigned)Get_NVidia_Device(adapter_id.DeviceId);
+		DXLOG((DeviceNamesNVidia[retail->mappedDevice]));
+		COMPACTLOG((DeviceNamesNVidia[retail->mappedDevice]));
 		break;
 	case VENDOR_ATI:
-		DeviceId=(unsigned)Get_ATI_Device(adapter_id.DeviceId);
-		DXLOG((DeviceNamesATI[DeviceId]));
-		COMPACTLOG((DeviceNamesATI[DeviceId]));
+		retail->mappedDevice=(unsigned)Get_ATI_Device(adapter_id.DeviceId);
+		DXLOG((DeviceNamesATI[retail->mappedDevice]));
+		COMPACTLOG((DeviceNamesATI[retail->mappedDevice]));
 		break;
 	case VENDOR_INTEL:
-		DeviceId=(unsigned)Get_Intel_Device(adapter_id.DeviceId);
-		DXLOG((DeviceNamesIntel[DeviceId]));
-		COMPACTLOG((DeviceNamesIntel[DeviceId]));
+		retail->mappedDevice=(unsigned)Get_Intel_Device(adapter_id.DeviceId);
+		DXLOG((DeviceNamesIntel[retail->mappedDevice]));
+		COMPACTLOG((DeviceNamesIntel[retail->mappedDevice]));
 		break;
 	case VENDOR_S3:
-		DeviceId=(unsigned)Get_S3_Device(adapter_id.DeviceId);
-		DXLOG((DeviceNamesS3[DeviceId]));
-		COMPACTLOG((DeviceNamesS3[DeviceId]));
+		retail->mappedDevice=(unsigned)Get_S3_Device(adapter_id.DeviceId);
+		DXLOG((DeviceNamesS3[retail->mappedDevice]));
+		COMPACTLOG((DeviceNamesS3[retail->mappedDevice]));
 		break;
 	case VENDOR_POWERVR:
-		DeviceId=(unsigned)Get_PowerVR_Device(adapter_id.DeviceId);
-		DXLOG((DeviceNamesPowerVR[DeviceId]));
-		COMPACTLOG((DeviceNamesPowerVR[DeviceId]));
+		retail->mappedDevice=(unsigned)Get_PowerVR_Device(adapter_id.DeviceId);
+		DXLOG((DeviceNamesPowerVR[retail->mappedDevice]));
+		COMPACTLOG((DeviceNamesPowerVR[retail->mappedDevice]));
 		break;
 	case VENDOR_MATROX:
-		DeviceId=(unsigned)Get_Matrox_Device(adapter_id.DeviceId);
-		DXLOG((DeviceNamesMatrox[DeviceId]));
-		COMPACTLOG((DeviceNamesMatrox[DeviceId]));
+		retail->mappedDevice=(unsigned)Get_Matrox_Device(adapter_id.DeviceId);
+		DXLOG((DeviceNamesMatrox[retail->mappedDevice]));
+		COMPACTLOG((DeviceNamesMatrox[retail->mappedDevice]));
 		break;
 	case VENDOR_3DFX:
-		DeviceId=(unsigned)Get_3Dfx_Device(adapter_id.DeviceId);
-		DXLOG((DeviceNames3Dfx[DeviceId]));
-		COMPACTLOG((DeviceNames3Dfx[DeviceId]));
+		retail->mappedDevice=(unsigned)Get_3Dfx_Device(adapter_id.DeviceId);
+		DXLOG((DeviceNames3Dfx[retail->mappedDevice]));
+		COMPACTLOG((DeviceNames3Dfx[retail->mappedDevice]));
 		break;
 	case VENDOR_3DLABS:
-		DeviceId=(unsigned)Get_3DLabs_Device(adapter_id.DeviceId);
-		DXLOG((DeviceNames3DLabs[DeviceId]));
-		COMPACTLOG((DeviceNames3DLabs[DeviceId]));
+		retail->mappedDevice=(unsigned)Get_3DLabs_Device(adapter_id.DeviceId);
+		DXLOG((DeviceNames3DLabs[retail->mappedDevice]));
+		COMPACTLOG((DeviceNames3DLabs[retail->mappedDevice]));
 		break;
 	}
 
-	COMPACTLOG(("\t%d\t",DriverBuildVersion));
+	COMPACTLOG(("\t%d\t",retail->driverBuildVersion));
 
 	DXLOG(("\r\n"));
 
@@ -642,40 +713,50 @@ void DX8Caps::Compute_Caps(WW3DFormat display_format, const D3DADAPTER_IDENTIFIE
 		adapter_id.DeviceIdentifier.Data4[7]));
 
 
-	SupportPointSprites = (Caps.MaxPointSize > 1.0f);
-	SupportNPatches = ((Caps.DevCaps&D3DDEVCAPS_NPATCHES)==D3DDEVCAPS_NPATCHES);
-	SupportZBias = ((Caps.RasterCaps&D3DPRASTERCAPS_ZBIAS)==D3DPRASTERCAPS_ZBIAS);
-	supportGamma=((Caps.Caps2&D3DCAPS2_FULLSCREENGAMMA)==D3DCAPS2_FULLSCREENGAMMA);
-	SupportModAlphaAddClr = (Caps.TextureOpCaps & D3DTEXOPCAPS_MODULATEALPHA_ADDCOLOR) == D3DTEXOPCAPS_MODULATEALPHA_ADDCOLOR;
-	SupportDot3=(Caps.TextureOpCaps & D3DTEXOPCAPS_DOTPRODUCT3) == D3DTEXOPCAPS_DOTPRODUCT3;
-	SupportCubemaps=(Caps.TextureCaps & D3DPTEXTURECAPS_CUBEMAP) == D3DPTEXTURECAPS_CUBEMAP;
-	SupportAnisotropicFiltering=
-		(Caps.TextureFilterCaps&D3DPTFILTERCAPS_MAGFANISOTROPIC) && (Caps.TextureFilterCaps&D3DPTFILTERCAPS_MINFANISOTROPIC);
+	retail->supportPointSprites = (retail->caps.MaxPointSize > 1.0f);
+	retail->supportNPatches = ((retail->caps.DevCaps&D3DDEVCAPS_NPATCHES)==D3DDEVCAPS_NPATCHES);
+	retail->supportZBias = ((retail->caps.RasterCaps&D3DPRASTERCAPS_ZBIAS)==D3DPRASTERCAPS_ZBIAS);
+	retail->supportGamma=((retail->caps.Caps2&D3DCAPS2_FULLSCREENGAMMA)==D3DCAPS2_FULLSCREENGAMMA);
+	retail->supportModAlphaAddClr = (retail->caps.TextureOpCaps & D3DTEXOPCAPS_MODULATEALPHA_ADDCOLOR) == D3DTEXOPCAPS_MODULATEALPHA_ADDCOLOR;
+	retail->supportDot3=(retail->caps.TextureOpCaps & D3DTEXOPCAPS_DOTPRODUCT3) == D3DTEXOPCAPS_DOTPRODUCT3;
+	retail->supportCubemaps=(retail->caps.TextureCaps & D3DPTEXTURECAPS_CUBEMAP) == D3DPTEXTURECAPS_CUBEMAP;
+	retail->supportAnisotropicFiltering=
+		(retail->caps.TextureFilterCaps&D3DPTFILTERCAPS_MAGFANISOTROPIC) && (retail->caps.TextureFilterCaps&D3DPTFILTERCAPS_MINFANISOTROPIC);
 
-	DXLOG(("Hardware T&L support: %s\r\n",SupportTnL ? "Yes" : "No"));
-	DXLOG(("NPatch support: %s\r\n",SupportNPatches ? "Yes" : "No"));
-	DXLOG(("ZBias support: %s\r\n",SupportZBias ? "Yes" : "No"));
-	DXLOG(("Gamma support: %s\r\n",supportGamma ? "Yes" : "No"));
-	DXLOG(("ModAlphaAddClr support: %s\r\n",SupportModAlphaAddClr ? "Yes" : "No"));
-	DXLOG(("Dot3 support: %s\r\n",SupportDot3 ? "Yes" : "No"));
-	DXLOG(("Anisotropic filtering support: %s\r\n",SupportAnisotropicFiltering ? "Yes" : "No"));
+	// Older NVIDIA drivers falsely advertise support for dynamic textures.
+	retail->supportDynamicTextures=(retail->caps.Caps2 & BFME_D3DCAPS2_DYNAMICTEXTURES)==BFME_D3DCAPS2_DYNAMICTEXTURES;
+ if(retail->vendorId==VENDOR_NVIDIA && retail->driverBuildVersion<6176)	// Older NVIDIA drivers falsely advertise support for dynamic textures.
+	retail->supportDynamicTextures=false;
 
-	Check_Texture_Format_Support(display_format,Caps);
-	Check_Render_To_Texture_Support(display_format,Caps);
-	Check_Depth_Stencil_Support(display_format,Caps);
-	Check_Texture_Compression_Support(Caps);
-	Check_Bumpmap_Support(Caps);
-	Check_Shader_Support(Caps);
+	DXLOG(("Hardware T&L support: %s\r\n",retail->supportTnL ? "Yes" : "No"));
+	DXLOG(("NPatch support: %s\r\n",retail->supportNPatches ? "Yes" : "No"));
+	DXLOG(("ZBias support: %s\r\n",retail->supportZBias ? "Yes" : "No"));
+	DXLOG(("Gamma support: %s\r\n",retail->supportGamma ? "Yes" : "No"));
+	DXLOG(("ModAlphaAddClr support: %s\r\n",retail->supportModAlphaAddClr ? "Yes" : "No"));
+	DXLOG(("Dot3 support: %s\r\n",retail->supportDot3 ? "Yes" : "No"));
+	DXLOG(("Anisotropic filtering support: %s\r\n",retail->supportAnisotropicFiltering ? "Yes" : "No"));
+
+	Check_Texture_Format_Support(display_format,retail->caps);
+	Check_Render_To_Texture_Support(display_format,retail->caps);
+	Check_Depth_Stencil_Support(display_format,retail->caps);
+	Check_Texture_Compression_Support(retail->caps);
+	Check_Bumpmap_Support(retail->caps);
+	Check_Shader_Support(retail->caps);
 	Check_Driver_Version_Status();
-	Check_Maximum_Texture_Support(Caps);
+	Check_Maximum_Texture_Support(retail->caps);
 
-	MaxTexturesPerPass=Caps.MaxSimultaneousTextures;
+	retail->maxTexturesPerPass=retail->maxSimultaneousTextures;
 
-	DXLOG(("Max textures per pass: %d\r\n",MaxTexturesPerPass));
+	DXLOG(("Max textures per pass: %d\r\n",retail->maxTexturesPerPass));
 
-	Vendor_Specific_Hacks(adapter_id);
+	Vendor_Specific_Hacks(original_adapter_id);
 	CapsWorkString="";
 }
+
+#undef DXLOG
+#undef COMPACTLOG
+#define DXLOG(n) CapsWorkString.Format n ; CapsLog+=CapsWorkString;
+#define COMPACTLOG(n) CapsWorkString.Format n ; CompactLog+=CapsWorkString;
 
 // ----------------------------------------------------------------------------
 //
