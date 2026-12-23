@@ -3,7 +3,7 @@
 // identities preserve the independently measured receiver/stack contracts.
 extern "C" void __cdecl __identifier("?d_005337e0@@YAXXZ")();
 extern "C" void __cdecl __identifier("?d_00534380@@YAXXZ")();
-extern "C" void __cdecl __identifier("?d_00533ea0@@YAXXZ")(void *);
+extern "C" void __cdecl __identifier("?Rva00533EA0@@YAXPAVGameWindow@@@Z")(void *);
 
 
 
@@ -24,7 +24,7 @@ void BfmeThingBOF::bfmeGoBOF()
 	} firstStep;
 	firstStep.symbol = &__identifier("?d_005337e0@@YAXXZ");
 	(this->*firstStep.member)();
-	__identifier("?d_00533ea0@@YAXXZ")(m_bfmeWhat);
+	__identifier("?Rva00533EA0@@YAXPAVGameWindow@@@Z")(m_bfmeWhat);
 	union
 	{
 		void (__cdecl *symbol)();

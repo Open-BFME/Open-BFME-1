@@ -3,7 +3,7 @@
 // identities preserve the independently measured receiver/stack contracts.
 extern "C" void __cdecl __identifier("?d_005337e0@@YAXXZ")();
 extern "C" void __cdecl __identifier("?d_00534380@@YAXXZ")();
-extern "C" void __cdecl __identifier("?d_00533ea0@@YAXXZ")(void *);
+extern "C" void __cdecl __identifier("?Rva00533EA0@@YAXPAVGameWindow@@@Z")(void *);
 
 // Open-BFME5 conversion of the BFME timed update at retail 0x00535150.
 
@@ -44,7 +44,7 @@ void BfmeA1049::bfmeGo1049B(Bool force)
 	} firstStep;
 	firstStep.symbol = &__identifier("?d_005337e0@@YAXXZ");
 	(this->*firstStep.member)();
-	__identifier("?d_00533ea0@@YAXXZ")(m_bfmeP);
+	__identifier("?Rva00533EA0@@YAXPAVGameWindow@@@Z")(m_bfmeP);
 	union
 	{
 		void (__cdecl *symbol)();
