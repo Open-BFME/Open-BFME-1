@@ -92609,3 +92609,4 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?internalFindHierarchicalPathRva003EEB90@Pathfinder@@QAEPAVPath@@_NHPAVObject@@PBUCoord3D@@200@Z,0x0001FA14,ILT to the hierarchical path search at 0x003EEB90; called by Pathfinder::findPath at 0x003F2F60
 ?randomFrame0075CE50@Draw00765FB0@@QAEHH@Z,0x000494F9,ILT thunk to the matched 0x0075CE50; the caller at 0x00765FB0 passes its owner in ecx and uses the result
 ?play00760660@Draw00765FB0@@QAEXPAVHAnimClass@@EHMMMHM@Z,0x00017364,ILT thunk to the matched 0x00760660; the caller at 0x00765FB0 pushes a byte flag and a float end frame
+?d_00896710@@YAXXZ,0x00896710,legacy address-only alias of ?rva00896710@BfmeTracker4310@@QAEXXZ; game/gen_asm/d_0084de40.asm (0x00894380) and game/gen_asm/d_0088a430.asm still call this name
