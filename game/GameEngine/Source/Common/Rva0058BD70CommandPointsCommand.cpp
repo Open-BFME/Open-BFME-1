@@ -56,14 +56,19 @@ class BFMERetailAsciiString
 {
 public:
 	BFMERetailAsciiString(const char *text);
-	__forceinline ~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
+	void releaseBuffer();
 
 private:
-	void releaseBuffer();
 	char *m_data;
+};
+
+// Destroys through a differently named helper so this TU emits no colliding
+// ??1BFMERetailAsciiString@@QAE@XZ COMDAT (retail keeps the 0x0000D828 carve).
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString(const char *text) : BFMERetailAsciiString(text) {}
+	__forceinline ~BfmeRetString() { releaseBuffer(); }
 };
 
 class Gen0058BD70
@@ -87,7 +92,7 @@ void Gen0058BD70::handle(int unused)
 
 	void *command;
 	{
-		BFMERetailAsciiString label(name);
+		BfmeRetString label(name);
 		command = ((BfmeMgr977 *)TheControlBar)->bfmeFind977B((BfmeB977 *)&label);
 	}
 

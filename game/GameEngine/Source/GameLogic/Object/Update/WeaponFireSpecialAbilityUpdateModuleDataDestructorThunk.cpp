@@ -15,11 +15,19 @@
 class BFMERetailAsciiString
 {
 public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
+	void releaseBuffer();
 
 private:
-	void releaseBuffer();
 	unsigned char m_pad[4];
+};
+
+// Destroys through a differently named helper so this TU emits no colliding
+// ??1BFMERetailAsciiString@@QAE@XZ COMDAT (retail keeps the 0x0000D828 carve).
+class BfmeRetString : public BFMERetailAsciiString
+{
+public:
+	BfmeRetString() {}
+	~BfmeRetString() { releaseBuffer(); }
 };
 
 class WeaponFireSpecialAbilityUpdateModuleDataBase
@@ -35,7 +43,7 @@ class __declspec(novtable) WeaponFireSpecialAbilityUpdateModuleData : public Wea
 public:
 	virtual ~WeaponFireSpecialAbilityUpdateModuleData();
 private:
-	BFMERetailAsciiString m_buffer;
+	BfmeRetString m_buffer;
 };
 
 // ??1WeaponFireSpecialAbilityUpdateModuleData@@UAE@XZ
