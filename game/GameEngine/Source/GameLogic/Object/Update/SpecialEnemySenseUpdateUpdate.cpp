@@ -38,23 +38,28 @@ class Player;
 typedef _STL::list<Object *> ObjectList;
 
 // The filter family as AutoPickUpUpdateUpdate.cpp declares it.
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50RootFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva00265150RJFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterRelationship@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	Rva0025ED50RootFilter()
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50RootFilter@@6B@"))) {}
+	~Rva0025ED50RootFilter() {}
 };
 
 class Rva002DC6D0Filter
@@ -71,9 +76,9 @@ class Rva00265150RJFilter : public PartitionFilter
 {
 public:
 	__forceinline Rva00265150RJFilter(const Rva002DC6D0Filter &filter, Player *p, Bool match)
-		: m_subobject(&filter), m_player(p), m_match(match) {}
-	virtual ~Rva00265150RJFilter() {}
-	virtual Bool allow(Object *);
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva00265150RJFilter@@6B@"))),
+		  m_subobject(&filter), m_player(p), m_match(match) {}
+	~Rva00265150RJFilter() {}
 	const Rva002DC6D0Filter *m_subobject;
 	Player *m_player;
 	Bool m_match;
@@ -86,10 +91,9 @@ public:
 	enum { ALLOW_ENEMIES = 1 };
 
 	PartitionFilterRelationship(Object *p, Int flags, Bool match)
-		: m_object(p), m_flags(flags), m_match(match) {}
-	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterRelationship@@6B@"))),
+		  m_object(p), m_flags(flags), m_match(match) {}
+	~PartitionFilterRelationship() {}
 	Object *m_object;
 	Int m_flags;
 	Bool m_match;

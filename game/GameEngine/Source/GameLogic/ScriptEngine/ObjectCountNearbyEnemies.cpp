@@ -38,44 +38,40 @@ extern GameLogic *TheGameLogic;
 
 void j_000034db();		// ILT onto the rowed ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50ObjectFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50RootFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterRelationship@@6B@")[];
+
 class PartitionFilter {
 public:
-  PartitionFilter() : m_next(0) {}
-  virtual ~PartitionFilter() {}
-  virtual Bool allow(Object *);
-  virtual Int getPlayerMask();
+  PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+  PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+  ~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
   PartitionFilter *link(PartitionFilter *next);
+  void *m_vptr;
   PartitionFilter *m_next;
 };
 class Rva0025ED50ObjectFilter : public PartitionFilter {
 public:
-  explicit Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
-  virtual ~Rva0025ED50ObjectFilter() {}
-  virtual Bool allow(Object *);
+  explicit Rva0025ED50ObjectFilter(Object *object)
+      : PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50ObjectFilter@@6B@"))),
+        m_object(object) {}
+  ~Rva0025ED50ObjectFilter() {}
   Object *m_object;
 };
 class Rva0025ED50RootFilter : public PartitionFilter {
 public:
-  Rva0025ED50RootFilter() {}
-  virtual ~Rva0025ED50RootFilter() {}
-  virtual Bool allow(Object *);
+  Rva0025ED50RootFilter()
+      : PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50RootFilter@@6B@"))) {}
+  ~Rva0025ED50RootFilter() {}
 };
 class PartitionFilterRelationship : public PartitionFilter {
 public:
   PartitionFilterRelationship(Object *object, Int flags, Bool match)
-      : m_object(object), m_flags(flags), m_match(match) {}
-  virtual ~PartitionFilterRelationship() {}
-  virtual Bool allow(Object *);
-  // vtable ??_7PartitionFilterRelationship@@6B@ (0x01085DC0) slot [2] is
-  // 0x004034DB = ?j_000034db, the thunk onto the rowed non-virtual
-  // ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (78 B, 0x001DC910).
-  // The virtual spelling has no ledger row, so an /alternatename here is
-  // unjudgeable; forward into the pinned thunk instead.
-  virtual Int getPlayerMask()
-  {
-    typedef Int (__fastcall *Call)(void *);
-    return ((Call)j_000034db)(this);
-  }
+      : PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterRelationship@@6B@"))),
+        m_object(object), m_flags(flags), m_match(match) {}
+  ~PartitionFilterRelationship() {}
   Object *m_object;
   Int m_flags;
   Bool m_match;

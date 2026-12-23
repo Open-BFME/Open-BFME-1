@@ -213,31 +213,37 @@ public:
 };
 extern GameLogic *TheGameLogic;
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50RootFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50ObjectFilter@@6B@")[];
+extern "C" const int __identifier("??_7Rva00265150RJFilter@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 	PartitionFilter *link(PartitionFilter *next);
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	Rva0025ED50RootFilter()
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50RootFilter@@6B@"))) {}
+	~Rva0025ED50RootFilter() {}
 };
 
 class Rva0025ED50ObjectFilter : public PartitionFilter
 {
 public:
-	explicit Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
-	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	explicit Rva0025ED50ObjectFilter(Object *object)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50ObjectFilter@@6B@"))),
+		  m_object(object) {}
+	~Rva0025ED50ObjectFilter() {}
 	Object *m_object;
 };
 
@@ -245,9 +251,9 @@ class Rva00265150RJFilter : public PartitionFilter
 {
 public:
 	Rva00265150RJFilter(const void *subobject, Player *player, Bool match)
-		: m_subobject(subobject), m_player(player), m_match(match) {}
-	virtual ~Rva00265150RJFilter() {}
-	virtual Bool allow(Object *);
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva00265150RJFilter@@6B@"))),
+		  m_subobject(subobject), m_player(player), m_match(match) {}
+	~Rva00265150RJFilter() {}
 	const void *m_subobject;
 	Player *m_player;
 	Bool m_match;

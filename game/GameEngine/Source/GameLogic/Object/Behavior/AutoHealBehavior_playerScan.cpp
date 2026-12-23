@@ -297,24 +297,31 @@ public:
 extern GlobalData *TheWritableGlobalData;
 #define TheGlobalData TheWritableGlobalData
 
+extern "C" const int __identifier("??_7PartitionFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterSameMapStatus@@6B@")[];
+extern "C" const int __identifier("??_7Rva0025ED50RootFilter@@6B@")[];
+extern "C" const int __identifier("??_7PartitionFilterRelationship@@6B@")[];
+
 class PartitionFilter
 {
 public:
-	PartitionFilter() : m_next(0) {}
-	virtual Bool allow(Object *objOther);
-	virtual ~PartitionFilter() {}
+	PartitionFilter() : m_next(0) { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
+	PartitionFilter(void *vptr) : m_next(0) { m_vptr = vptr; }
+	~PartitionFilter() { m_vptr = const_cast<int *>(__identifier("??_7PartitionFilter@@6B@")); }
 	PartitionFilter *link(PartitionFilter *next);
 
 protected:
+	void *m_vptr;
 	PartitionFilter *m_next;
 };
 
 class PartitionFilterSameMapStatus : public PartitionFilter
 {
 public:
-	PartitionFilterSameMapStatus(const Object *obj) : m_obj(obj) {}
-	virtual Bool allow(Object *objOther);
-	virtual ~PartitionFilterSameMapStatus() {}
+	PartitionFilterSameMapStatus(const Object *obj)
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterSameMapStatus@@6B@"))),
+		  m_obj(obj) {}
+	~PartitionFilterSameMapStatus() {}
 
 private:
 	const Object *m_obj;
@@ -323,9 +330,9 @@ private:
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
-	Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *objOther);
-	virtual ~Rva0025ED50RootFilter() {}
+	Rva0025ED50RootFilter()
+		: PartitionFilter(const_cast<int *>(__identifier("??_7Rva0025ED50RootFilter@@6B@"))) {}
+	~Rva0025ED50RootFilter() {}
 };
 
 class PartitionFilterRelationship : public PartitionFilter
@@ -339,9 +346,9 @@ public:
 	};
 
 	PartitionFilterRelationship(const Object *obj, Int flags, Bool bfmeFlag = false)
-		: m_obj(obj), m_flags(flags), m_bfmeFlag10(bfmeFlag) {}
-	virtual Bool allow(Object *objOther);
-	virtual ~PartitionFilterRelationship() {}
+		: PartitionFilter(const_cast<int *>(__identifier("??_7PartitionFilterRelationship@@6B@"))),
+		  m_obj(obj), m_flags(flags), m_bfmeFlag10(bfmeFlag) {}
+	~PartitionFilterRelationship() {}
 
 private:
 	const Object *m_obj;
