@@ -36949,7 +36949,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_001bb530@@YAXXZ,,0x001BB530,1337,game/gen_asm/d_00096570.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_005bb530
 ?d_001bbc50@@YAXXZ,,0x001BBC50,1791,game/gen_asm/d_001b5b40.asm,matched,gen-dump;ghidra=FUN_005bbc50
 ?d_001c2380@@YAXXZ,,0x001C2380,727,game/gen_asm/d_001bd560.asm,matched,gen-dump;ghidra=FUN_005c2380
-?d_001c7200@@YAXXZ,,0x001C7200,289,game/gen_asm/d_00096570.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_005c7200
 ?d_001c9490@@YAXXZ,,0x001C9490,426,game/gen_asm/d_001c7e60.asm,matched,gen-dump;ghidra=FUN_005c9490
 ?d_001ca2e0@@YAXXZ,,0x001CA2E0,367,game/gen_asm/d_001c7e60.asm,matched,gen-dump;ghidra=FUN_005ca2e0
 ?d_001cbdc0@@YAXXZ,,0x001CBDC0,924,game/gen_asm/d_001cbdc0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 refs=1;ghidra=FUN_005cbdc0
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?rva0089ECD0@EAStringC@@QAAXPBDZZ,,0x0089ECD0,275,game/Libraries/Source/EA/Apt/AptString/EAStringCFormat.cpp,matched,formatted append to the EA Apt string; Open-BFME-2 donor rva006D5300;model=claude-opus-5-6;host=vm
 ?rva0089EDF0@@YAXPAVBfmeStrVKI@@PBDZZ,,0x0089EDF0,256,game/Libraries/Source/EA/Apt/AptString/EAStringCFormat.cpp,matched,formatted assign of the EA Apt string; replacing twin of 0x0089ECD0;model=claude-opus-5-6;host=vm
 ?doFXObj@BuffNugget@@UBEXPBVObject@@0@Z,,0x0042D460,435,game/GameEngine/Source/GameClient/BuffNuggetDoFXObj.cpp,matched,BuffNugget object effect; name confirmed by the ILT oracle;model=claude-opus-5-6;host=vm
+?rva001c7200@Object@@QAEXXZ,,0x001C7200,289,game/GameEngine/Source/GameLogic/Object/ObjectRva001C7200.cpp,matched,resets the object's pathfinding goal and clears the goals of the objects around it;model=claude-opus-5-6;host=vm

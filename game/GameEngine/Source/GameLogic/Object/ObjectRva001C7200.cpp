@@ -1,25 +1,19 @@
-// ?rva001c7200@Object@@QAEXXZ
-// partial score=0.69 date=2026-09-23
 // cl: /DNDEBUG /DWIN32 /MD /EHsc- /D_STLP_USE_STATIC_LIB
 // stlport
-// 
-// Open-BFME: opaque Object body at retail 0x001C7200, 289 bytes.
-// The matched 0x001CFF30 caller proves the Object receiver and no-argument ABI.
-// GameLogicFindObjectByID.cpp proves the ObjectID hash_map at GameLogic+0xB0.
+//
+// Object member 0x001C7200: re-registers the object's pathfinding goal, clears
+// the goals of the objects the pathfinder reports around it, and stops its own
+// locomotor.  Its caller 0x001CFF30 proves the receiver and the empty argument
+// list.  No evidence names it.
 
 #define _STLP_USE_NEWALLOC 1
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 
-typedef unsigned char Bool;
-typedef int ObjectID;
+#include "../../../../Libraries/Include/Lib/Coord3D.h"
 
-struct Coord3D
-{
-	float x;
-	float y;
-	float z;
-};
+typedef unsigned char Bool;
+typedef unsigned int ObjectID;
 
 class Object;
 
@@ -63,7 +57,6 @@ public:
 class Pathfinder
 {
 public:
-	typedef int (Pathfinder::*CollectCall)(Object *, const Coord3D *, ObjectID *);
 	void removeGoal(Object *object);
 };
 
@@ -72,6 +65,13 @@ class BfmeIdlePathfinder : public Pathfinder
 public:
 	void updateGoal(Object *object, const Coord3D *position, int layer,
 		const char *reason, int flags);
+};
+
+// Fills the list with up to 16 object ids and returns how many it found.
+class Rva003E4680Pathfinder
+{
+public:
+	int rva003E4680(Object *object, const Coord3D *position, ObjectID *found);
 };
 
 class AI
@@ -87,7 +87,7 @@ private:
 	BfmeIdlePathfinder *m_pathfinder;
 };
 
-#define TheAI (*(AI **)0x012EF214)
+extern AI *TheAI;
 
 typedef _STL::hash_map<ObjectID, Object *, _STL::hash<ObjectID>,
 	_STL::equal_to<ObjectID> > ObjectPtrHash;
@@ -95,11 +95,23 @@ typedef _STL::hash_map<ObjectID, Object *, _STL::hash<ObjectID>,
 class Rva00367E30Logic
 {
 public:
+	Object *findObjectByID(ObjectID id)
+	{
+		if (id == 0)
+			return 0;
+		ObjectPtrHash::iterator it = m_objHash.find(id);
+		if (it == m_objHash.end())
+			return 0;
+		return (*it).second;
+	}
+
 	unsigned char m_unreconstructed_000[0xb0];
 	ObjectPtrHash m_objHash;
 };
 
-#define TheBfmeGameLogic (*(Rva00367E30Logic **)0x012F0898)
+class GameLogic;
+extern GameLogic *TheGameLogic;
+#define g_gameLogicObjects ( (Rva00367E30Logic *)TheGameLogic )
 
 class Object : public Rva001C7200ObjectSlots<24>
 {
@@ -124,59 +136,30 @@ private:
 	Bool m_forceGroundLayer;
 };
 
-extern void j_00027ab6(void);
-
-static __forceinline int rva001c7200Collect(Pathfinder *pathfinder, Object *object,
-	const Coord3D *position, ObjectID *objects)
-{
-	union { void (*address)(void); Pathfinder::CollectCall member; } route;
-	route.address = j_00027ab6;
-	return (pathfinder->*route.member)(object, position, objects);
-}
-
 void Object::rva001c7200(void)
 {
-	register Object &self = *this;
 	ObjectID objects[16];
-	volatile int objectCount = rva001c7200Collect(TheAI->pathfinder(), &self,
-		&self.m_position, objects);
+	int count = ((Rva003E4680Pathfinder *)TheAI->pathfinder())->rva003E4680(this, &m_position, objects);
+	int layer = m_forceGroundLayer ? 1 : m_layer;
+	TheAI->pathfinder()->updateGoal(this, &m_position, layer, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Object.cpp", 1700);
 
-	int layer = 1;
-	if (!self.m_forceGroundLayer)
+	for (int i = 0; i < count; ++i)
 	{
-		layer = self.m_layer;
-		TheAI->pathfinder()->updateGoal(&self, &self.m_position, layer,
-			(const char *)0x0109ec20, 0x6a4);
-	}
-
-	if (objectCount <= 0)
-		goto afterObjects;
-
-	Rva00367E30Logic *logic = TheBfmeGameLogic;
-	for (register int i = 0; i < objectCount; ++i)
-	{
-		ObjectID key = objects[i];
-		if (key == 0)
+		Object *candidate = g_gameLogicObjects->findObjectByID(objects[i]);
+		if (candidate == 0)
 			continue;
-
-		ObjectPtrHash::iterator node = logic->m_objHash.find(key);
-		if (node == logic->m_objHash.end())
+		if (candidate->m_status & 0x10000000)
 			continue;
-		Object *candidate = (*node).second;
-		if (candidate == 0 || (candidate->m_status & 0x10000000) != 0
-			|| (candidate->m_privateStatus & 1) != 0)
+		if (candidate->m_privateStatus & 1)
 			continue;
 		PhysicsBehavior *physics = candidate->m_physics;
-		if (physics != 0 && physics->m_byte5C == 0)
-		{
-			TheAI->pathfinder()->removeGoal(candidate);
-			candidate->slot24();
-			logic = TheBfmeGameLogic;
-		}
+		if (physics != 0 && physics->m_byte5C != 0)
+			continue;
+		TheAI->pathfinder()->removeGoal(candidate);
+		candidate->slot24();
 	}
 
-afterObjects:
-	AIUpdateInterface *ai = self.m_ai;
-	if (ai != 0)
+	AIUpdateInterface *ai = m_ai;
+	if (ai)
 		ai->setLocomotorGoalNone();
 }
