@@ -37665,7 +37665,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008941a0@@YAXXZ,,0x008941A0,429,game/gen_asm/d_0088a430.asm,matched,gen-dump;ghidra=FUN_00c941a0
 ?d_00894380@@YAXXZ,,0x00894380,728,game/gen_asm/d_0084de40.asm,matched,gen-dump;switch-carved start=int3-aligned end=switch-table+int3 refs=0
 ?d_0089a110@@YAXXZ,,0x0089A110,33,game/GameEngine/Source/Common/Rva89A110DeletingDestructorThunk.cpp,matched,object-symbol=?destroyAndMaybeDelete@Rva89A110DeletingDestructorThunk@@QAEPAXI@Z;Open-BFME5 clean C++ scalar deleting destructor
-?d_0089fda0@@YAXXZ,,0x0089FDA0,466,game/gen_asm/d_0089a830.asm,matched,gen-dump;ghidra=FUN_00c9fda0
 ?d_008acac0@@YAXXZ,,0x008ACAC0,551,game/GameEngine/Source/Common/Rva008ACAC0GlobalReleases.cpp,matched,no commas
 ?d_008b06c0@@YAXXZ,,0x008B06C0,730,game/gen_asm/d_008af650.asm,matched,gen-dump;ghidra=FUN_00cb06c0
 ?d_008b0b00@@YAXXZ,,0x008B0B00,50,game/gen_asm/d_008af650.asm,matched,gen-dump;ghidra=FUN_00cb0b00
@@ -173475,3 +173474,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?bfmeBuildString1284@BfmeStringWriter1284@@QAEXPAVBfmeString1284@@H@Z,,0x008B8E70,267,game/GameEngine/Source/Common/BfmeStringWriter1284.cpp,matched,joins element names into one EA string; EA Apt library code without a thunk so the ILT oracle cannot test the name;model=claude-opus-5-6;host=vm
 ?rva005847F0@BannerUI@@QAEXXZ,,0x005847F0,205,game/GameEngine/Source/GameClient/GUI/Palantir/BannerUIRva005847F0.cpp,matched,BannerUI method run on TheBannerUI by the guarded call at 0x0050D3B0; address-derived member name;model=claude-opus-5-6;host=vm
 ?rva006ADEE0@MilesAudioManager@@QAEXXZ,,0x006ADEE0,305,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerStopChain.cpp,matched,drains the finished-audio list at +0xB04; address-derived name because the thunk order contradicts processRequestList;model=claude-opus-5-6;host=vm
+?rva0089FDA0@EAStringC@@QAEAAV1@PBDH@Z,,0x0089FDA0,466,game/Libraries/Source/EA/Apt/AptString/EAStringCUtf8Append.cpp,matched,appends at most limit UTF-8 characters; address-derived name from the existing pin;model=claude-opus-5-6;host=vm
