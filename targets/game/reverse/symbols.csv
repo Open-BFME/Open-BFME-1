@@ -92416,6 +92416,8 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+??A?$map@W4ObjectID@@HU?$less@W4ObjectID@@@_STL@@V?$allocator@U?$pair@$$CBW4ObjectID@@H@_STL@@@3@@_STL@@QAEAAHABW4ObjectID@@@Z,0x0001F91F,ILT jmp to 0x00226FA0: map<ObjectID int> subscript called by OpenContain::privateRedeployOccupants; ilt_oracle CONFIRMED
+??A?$map@W4ObjectID@@VAsciiString@@U?$less@W4ObjectID@@@_STL@@V?$allocator@U?$pair@$$CBW4ObjectID@@VAsciiString@@@_STL@@@4@@_STL@@QAEAAVAsciiString@@ABW4ObjectID@@@Z,0x0004352C,ILT jmp to 0x00228310: map<ObjectID AsciiString> subscript called by OpenContain::privateRedeployOccupants; ilt_oracle CONFIRMED
 ?Add@Coord3D@@QAEAAU1@ABUCoord3DBase@@@Z,0x000EC6F0,abi-view=?Add@Coord3D@@QAEAAV1@ABUCoord3DBase@@@Z;struct-key ABI view of the matched Coord3D helper; same pointer layout and thiscall ret4; caller Path::bfmeBuildTurnArc 0x003FFB50
 ?bfmeScaledCount@Path@@QAEHMM@Z,0x00014015,ILT jmp to 0x003FE1E0: member spelling; bfmeFinishTurnArc loads the path into ECX before the call at 0x003FF103
 ?computePathRva00274E30@AIUpdateInterface@@QAE_NPAVPathfindServicesInterface@@PAUCoord3D@@@Z,0x00023209,ILT jmp to 0x00274E30: AIUpdateInterface::computePath called by computeAttackPath at 0x00276131 with the services and a copied destination
