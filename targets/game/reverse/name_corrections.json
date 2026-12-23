@@ -22690,5 +22690,15 @@
   "after_sha256": "e7949f94b3d99272607a6600b8e701b295169fa7978fe21419c65297059a7cb0",
   "evidence": "targets/game/reverse/identity_evidence/00161dc0-buildlistinfo-gettemplatename.md",
   "reason": "False pairing during removal of the duplicate accessor. SidesList.cpp is unchanged and includes GameLogic/SidesList.h, which defines BuildListInfo::getTemplateName. The original decorated name and the +8 string copy at 0x00161DC0 both remain. Rva00194150Table was already present as the lookup table whose getIndexedRecord takes a BuildListInfo reference."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00373ed0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00373ED0.cpp",
+  "old_name": "method",
+  "new_name": "rva00373ED0",
+  "before_sha256": "903d0802accebf3f915b08113b6db7928c0487d2fdcbfa8702320f589ee6db5d",
+  "after_sha256": "ecab84ad6bb0d61d947c5cd032ec6a0e3b8518ca3505fd330b17b247dd10e57a",
+  "evidence": "targets/game/reverse/identity_evidence/00373ed0-castle-capture-method.md",
+  "reason": "The attempt's method was a stand-in word; no original name is known"
  }
 ]
