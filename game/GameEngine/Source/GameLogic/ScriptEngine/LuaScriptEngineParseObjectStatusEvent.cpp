@@ -1,7 +1,5 @@
-// ?d_002e9aa0@@YAXXZ
-// partial score=0.5714 date=2026-09-28
 // stlport
-// cl: /O2 /Ob2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /O2 /Ob2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // Retail 0x002E9AA0 (686 bytes, ret 4): the ObjectStatusEvent entry of the
 // Lua script engine's Events XML reader.  The matched dispatcher 0x002EA5D0
 // (LuaScriptEngineParseTokenEvents.cpp) calls it for the "ObjectStatusEvent"
@@ -12,7 +10,8 @@
 // DeathStatusFlags::parse (required, and an excluded set built as flip /
 // parse / flip), and appends a 0x1C-byte {name key, required, excluded}
 // record to the vector at +0xA4 unless an identical record is already there.
-// The try / catch shape and the INIException log are the sibling's.
+// The try / catch shape is the
+// sibling's, without its INIException log.
 //
 // The record is the element of the vector instantiation whose reallocating
 // insert is matched at 0x002E7C50 (reached here through ILT 0x00032272), so
@@ -24,86 +23,29 @@
 #pragma intrinsic(strcmp, strlen, memcpy, memset)
 
 typedef int Int;
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char *left, const char *right);
 typedef bool Bool;
 
-struct StringBaseCharHeader
-{
-	int references;
-	unsigned short length;
-	unsigned short capacity;
-	char data[1];
-};
-
-extern const char Rva006A16B0Empty[];
-
-class LuaScriptEngine;
-class DeathStatusFlags;
-
-template <typename T> class StringBase;
-template <> class StringBase<char>
-{
-public:
-	void set(const char *text, int length);
-	const char *str() const { return m_data != 0 ? m_data->data : Rva006A16B0Empty; }
-
-private:
-	friend class LuaScriptEngine;
-	friend class DeathStatusFlags;
-	friend class AsciiString;
-	StringBase() : m_data(0) {}
-	StringBase(const char *text);
-	StringBase(const StringBase &other);
-	~StringBase() { releaseBuffer(); }
-	void releaseBuffer();
-
-	StringBaseCharHeader *m_data;
-};
-
-class AsciiString : public StringBase<char>
-{
-public:
-	AsciiString() {}
-	AsciiString(const char *text) : StringBase<char>(text) {}
-	AsciiString(const AsciiString &other) : StringBase<char>(other) {}
-	~AsciiString() {}
-};
+#include "ascii_string.h"
 
 // Zero Hour INI.h: the exception carries its failure message first.
 class INIException
 {
 public:
-	char *mFailureMessage;
+	INIException(Int code, const char *message, ...);
+	INIException(const INIException &other);
+	~INIException();
+
+private:
+	Int m_code;
+	const char *m_message;
 };
 
-class BfmeAwakenLog
+class INI
 {
 public:
-	virtual void slot00(); virtual void slot04(); virtual void slot08(); virtual void slot0c();
-	virtual void slot10(); virtual void slot14(); virtual void slot18(); virtual void slot1c();
-	virtual void slot20(); virtual void slot24(); virtual void slot28(); virtual void slot2c();
-	virtual void slot30(); virtual void slot34();
-	virtual BfmeAwakenLog *slot38( const char *text );
-	virtual void slot3c(); virtual void slot40(); virtual void slot44(); virtual void slot48();
-	virtual BfmeAwakenLog *slot4c( Int value );
+	static Int scanIndexList(const char *token, const char *const *names);
 };
-
-class BfmeAwakenDebug
-{
-public:
-	virtual void slot00(); virtual void slot04(); virtual void slot08(); virtual void slot0c();
-	virtual void slot10(); virtual void slot14(); virtual void slot18(); virtual void slot1c();
-	virtual void slot20(); virtual void slot24(); virtual void slot28(); virtual void slot2c();
-	virtual void slot30(); virtual void slot34(); virtual void slot38(); virtual void slot3c();
-	virtual void slot40(); virtual void slot44(); virtual void slot48(); virtual void slot4c();
-	virtual void slot50(); virtual void slot54(); virtual void slot58(); virtual void slot5c();
-	virtual void slot60();
-	virtual void slot64(); virtual void slot68();
-	virtual BfmeAwakenLog *slot6c( Int first, Int second );
-};
-
-extern BfmeAwakenDebug *TheBfmeAwakenDebug;
-extern bool _bfme_debugReportingEnabled();
-extern void _bfme_debugRecordCallsite( Int kind );
 
 // The XML reader the dispatcher already drives (count/finish at 0x0035EF50 /
 // 0x0035EE70; attribute name/value getters 0x0035EF60 / 0x0035EF90).
@@ -176,11 +118,11 @@ class Rva002E7C50Element
 {
 public:
 	Int m_nameKey;
-	unsigned int m_required[3];
-	unsigned int m_excluded[3];
+	unsigned long m_required[3];
+	unsigned long m_excluded[3];
 };
 
-static inline Bool sameStatus002E9AA0(const unsigned int *left, const unsigned int *right)
+static inline Bool sameStatus002E9AA0(const unsigned long *left, const unsigned long *right)
 {
 	for (unsigned int i = 0; i < 3; ++i)
 	{
@@ -188,6 +130,85 @@ static inline Bool sameStatus002E9AA0(const unsigned int *left, const unsigned i
 			return false;
 	}
 	return true;
+}
+
+// The two real parse bodies stand here, as matched at 0x00209310
+// (DeathStatusFlags_parse.cpp) and 0x00204770 (BitFlagsParseToken.cpp). Retail
+// keeps the flipped top word of the excluded set in a register across the later
+// calls, which the compiler only does when it can see that neither body keeps
+// the address of the set.
+template <int NUMBITS> class BitFlags
+{
+public:
+	static const char **getBitNames() { return s_bitNameList; }
+
+private:
+	static const char *s_bitNameList[];
+};
+
+class Rva00204770BitFlagsParser
+{
+public:
+	Bool parseToken(const char *token, Bool *foundNormal, Bool *foundAddOrSub);
+
+private:
+	void clear() { memset(m_words, 0, sizeof(m_words)); }
+	void setBit(unsigned int bit) { m_words[bit / 32] |= 1UL << (bit % 32); }
+	void resetBit(unsigned int bit) { m_words[bit / 32] &= ~(1UL << (bit % 32)); }
+
+	unsigned long m_words[3];
+};
+
+#define MIX_MESSAGE "you may not mix normal and +- ops in bitstring lists"
+
+inline __declspec(noinline) Bool Rva00204770BitFlagsParser::parseToken(const char *token,
+	Bool *foundNormal, Bool *foundAddOrSub)
+{
+	if (_strcmpi(token, "NONE") == 0)
+	{
+		if (*foundNormal || *foundAddOrSub)
+			throw INIException(2, MIX_MESSAGE);
+		clear();
+		return false;
+	}
+	if (token[0] == '+')
+	{
+		if (*foundNormal)
+			throw INIException(2, MIX_MESSAGE);
+		setBit(INI::scanIndexList(token + 1, BitFlags<86>::getBitNames()));
+		*foundAddOrSub = true;
+	}
+	else if (token[0] == '-')
+	{
+		if (*foundNormal)
+			throw INIException(2, MIX_MESSAGE);
+		resetBit(INI::scanIndexList(token + 1, BitFlags<86>::getBitNames()));
+		*foundAddOrSub = true;
+	}
+	else
+	{
+		if (*foundAddOrSub)
+			throw INIException(2, MIX_MESSAGE);
+		if (!*foundNormal)
+			clear();
+		setBit(INI::scanIndexList(token, BitFlags<86>::getBitNames()));
+		*foundNormal = true;
+	}
+	return true;
+}
+
+inline __declspec(noinline) void DeathStatusFlags::parse(AsciiString description)
+{
+	Bool foundNormal = false;
+	Bool foundAddOrSub = false;
+	AsciiString token;
+
+	while (description.StringBase<char>::nextToken(&token, 0))
+	{
+		if (!reinterpret_cast<Rva00204770BitFlagsParser *>(this)->parseToken(
+			token.str(), &foundNormal, &foundAddOrSub))
+			break;
+	}
 }
 
 class SubsystemInterface
@@ -227,7 +248,7 @@ void LuaScriptEngine::rva002E9AA0ParseObjectStatusEvent(BfmeLexEAN *parser)
 		if (nameCompare == 0)
 		{
 			const char *value = (const char *)((Rva0035EF90 *)parser)->get(i);
-			name.set(value, value != 0 ? (Int)strlen(value) : 0);
+			name.StringBase<char>::set(value, value != 0 ? (Int)strlen(value) : 0);
 		}
 	}
 
