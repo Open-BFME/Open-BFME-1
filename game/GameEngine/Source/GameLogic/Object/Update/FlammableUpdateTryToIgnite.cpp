@@ -1,14 +1,3 @@
-// ?tryToIgnite@FlammableUpdate@@QAEXXZ
-// partial score=0.871 date=2026-12-14
-// ?tryToIgnite@FlammableUpdate@@QAEXXZ
-// Candidate: 962 bytes versus 961; 122 non-reloc diffs, shape 0.993 (3 structural): doFXPos wrapper WITHOUT a named self local, doFXObj WITH one.
-// FXList static wrappers now carry the landed FXListDoFXObjStatic.cpp shape
-// (named `self` const_cast local): that alone fixed the whole prologue and
-// callee-saved assignment (me->ebp, 1->edi, data->edi reuse), 391->128 diffs.
-// Remaining: retail rotates the loop with a cursor home at [esp+0x10] and a
-// head reload (+01d4 jmp / +01d6 mov eax,[esp+0x10] / align pad, the 12
-// missing bytes); ours keeps the cursor in ebx. Retail slots: cursor 0x10,
-// self 0x14, elem 0x18; ours: elem 0x10, cursor 0x18.
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/GameLogic/Object
 // stlport
 //
@@ -68,12 +57,7 @@ class Object;
 class Rva001BE220Receiver { public: void dispatch(int, unsigned int); };
 class Matrix3D;
 
-struct Coord3D
-{
-	Real x;
-	Real y;
-	Real z;
-};
+#include "../../../../../Libraries/Include/Lib/Coord3D.h"
 
 enum NameKeyType { KEY_NONE = 0 };
 enum UpdateSleepTime { UPDATE_SLEEP_FOREVER = 0x3FFFFFFF };
@@ -108,7 +92,6 @@ public:
 	void doFXObj( const Object *primary, const Object *secondary ) const;
 	Bool bfmeIsBlocked() const;
  static __forceinline void doFXPos(const FXList *, const Coord3D *, const Matrix3D *, float, const Coord3D *);
- static __forceinline void doFXObj(const FXList *, const Object *, const Object *);
 };
 
 #define OBJECT_TU_MEMBERS \
@@ -124,7 +107,10 @@ public:
 class Drawable
 {
 public:
+	friend class FlammableUpdate;
+private:
 	void applyPendingModelConditionFlags( Bool apply );
+public:
 	Bool getCurrentWorldspaceClientBonePositions( const char *boneName,
 		Matrix3D &transform ) const;
 };
@@ -233,7 +219,8 @@ public:
 	void bfmeGo939B( Int script, Object *object, DelayedLuaEventList *events );
 };
 
-extern BfmeOwnerBR *g_bfmeOwnerBR;
+class LuaScriptEngine;
+extern LuaScriptEngine *TheLuaScriptEngine;
 
 class FireSpreadUpdate
 {
@@ -259,9 +246,8 @@ class FlammableUpdate : public UpdateModule
 public:
 	void tryToIgnite();
 
-	UpdateSleepTime bfmeCalcSleepTimeGate();
-
 protected:
+	UpdateSleepTime calcSleepTime();
 	void startBurningSound();
 
 private:
@@ -277,15 +263,6 @@ private:
 __forceinline void FXList::doFXPos(const FXList *fxList, const Coord3D *pos, const Matrix3D *matrix, float speed, const Coord3D *secondary)
 {
     if (fxList) { if (!fxList->bfmeIsBlocked()) fxList->doFXPos(pos,matrix,speed,secondary); }
-}
-__forceinline void FXList::doFXObj(const FXList *fxList, const Object *object, const Object *secondary)
-{
-    if (fxList)
-    {
-        FXList *self = const_cast<FXList *>(fxList);
-        if (!self->bfmeIsBlocked())
-            self->doFXObj(object,secondary);
-    }
 }
 
 void FlammableUpdate::tryToIgnite()
@@ -314,7 +291,7 @@ void FlammableUpdate::tryToIgnite()
 	m_status = 1;
 
 	DelayedLuaEventList events;
-	g_bfmeOwnerBR->bfmeGo939B( 10, me, &events );
+	reinterpret_cast<BfmeOwnerBR *>( TheLuaScriptEngine )->bfmeGo939B( 10, me, &events );
 
 	const FlammableUpdateModuleData *data = (const FlammableUpdateModuleData *)m_moduleData;
 	UnsignedInt now = TheBfmeGameLogic->m_frame;
@@ -328,7 +305,7 @@ void FlammableUpdate::tryToIgnite()
 	}
 	m_burnedEndFrame = data->m_burnedDelay ? now + data->m_burnedDelay : 0;
 	m_damageEndFrame = data->m_aflameDamageDelay ? now + data->m_aflameDamageDelay : 0;
-	setWakeFrame( getObject(), bfmeCalcSleepTimeGate() );
+	setWakeFrame( getObject(), calcSleepTime() );
 
 	if( data->m_enabled )
 	{
@@ -365,7 +342,12 @@ void FlammableUpdate::tryToIgnite()
 		}
 		else
 		{
-			FXList::doFXObj(elem.fx, getObject(), 0);
+			// The static wrapper written out: the object is read before the list
+			// pointer, which is what makes retail spill the list ahead of its test.
+			const Object *object = getObject();
+			const FXList *fx = elem.fx;
+			if( fx && !fx->bfmeIsBlocked() )
+				fx->doFXObj( object, 0 );
 		}
 		++e;
 	}
@@ -375,13 +357,17 @@ void FlammableUpdate::tryToIgnite()
 		// The +0x1DC member is a two-argument pointer tail thunk: the call
 		// hands it this, and the thunk loads its stored receiver itself.
 		reinterpret_cast<Rva001BE220Receiver *>(me)->dispatch( data->m_damageType, data->m_extra0 );
-		me->setDisabledUntil( (DisabledType)4, TheBfmeGameLogic->m_frame + data->m_extra0 - 1 );
-		m_field44 = TheBfmeGameLogic->m_frame + data->m_extra0;
+		UnsignedInt disableFrame = TheBfmeGameLogic->m_frame;
+		me->setDisabledUntil( (DisabledType)4, disableFrame + data->m_extra0 - 1 );
+		const UnsignedInt &duration = data->m_extra0;
+		UnsignedInt frame = TheBfmeGameLogic->m_frame;
+		m_field44 = duration + frame;
 		me->setStatusBit( 0x51, true );
 	}
 	else
 	{
-		m_field44 = TheBfmeGameLogic->m_frame;
+		UnsignedInt frame = TheBfmeGameLogic->m_frame;
+		m_field44 = frame;
 	}
 
 	setWakeFrame( getObject(), (UpdateSleepTime)1 );

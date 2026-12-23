@@ -25,9 +25,8 @@
 // That id at +0x74 is the same offset AIGroup::getAllIDs and AIPlayer::findDozer
 // reach in the other lanes, so the vptr the sound body left out is not in doubt.
 //
-// The third method in this family, tryToIgnite at 0x00293990, is still a naked
-// machine-byte dump and is deliberately left where it is: merging a dump buys
-// nothing and would only hide a real body's worth of work still to do.
+// The third method in this family, tryToIgnite at 0x00293990, is in
+// FlammableUpdateTryToIgnite.cpp.
 
 #include "../../../../Include/Common/ScalarTypes.h"
 

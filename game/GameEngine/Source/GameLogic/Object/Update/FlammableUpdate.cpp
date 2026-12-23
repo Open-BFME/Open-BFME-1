@@ -32,7 +32,7 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 // Retail's FlammableUpdate::tryToIgnite (0x00293990, 961 B) is owned by
-// FlammableUpdateTryToIgniteThunk.cpp. This unit's Zero Hour body is not retail's,
+// FlammableUpdateTryToIgnite.cpp. This unit's Zero Hour body is not retail's,
 // but it still anchors the rowed unwind funclet uw_00c11ba0, so rename it here
 // instead of keeping a second definition of the retail name.
 #define tryToIgnite tryToIgnite_LocalView
