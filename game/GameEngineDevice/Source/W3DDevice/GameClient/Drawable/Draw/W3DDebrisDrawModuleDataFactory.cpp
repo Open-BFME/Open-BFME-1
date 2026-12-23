@@ -10,11 +10,15 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class ModuleData
+extern "C" void * const __identifier("??_7ModuleData@@6B@");
+
+class ModuleData;
+
+class RvaW3DDebrisDrawModuleDataBase
 {
 public:
-	ModuleData() {}
-	virtual ~ModuleData();
+	RvaW3DDebrisDrawModuleDataBase() { *(void * const **)this = &__identifier("??_7ModuleData@@6B@"); }
+	virtual void moduleDataAnchor();
 
 private:
 	int m_moduleTagNameKey;
@@ -29,7 +33,7 @@ public:
 
 ModuleData *W3DDebrisDraw::friend_newModuleData(INI *ini)
 {
-	ModuleData *data = ::new ModuleData;
+	ModuleData *data = (ModuleData *)(::new RvaW3DDebrisDrawModuleDataBase);
 	if (ini)
 		ini->initFromINI(data, 0);
 	return data;
