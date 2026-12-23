@@ -20,12 +20,14 @@ private:
 	unsigned int m_index;
 };
 
+extern "C" const void *__identifier("??_7ModuleData@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class ModuleData
+class __declspec(novtable) ModuleDataView
 {
 public:
 	virtual void moduleDataAnchor();
-	virtual ~ModuleData() {}
+	virtual ~ModuleDataView() { *(const void ***)this = __identifier("??_7ModuleData@@6B@"); }
 
 	int m_moduleTagNameKey;
 };
@@ -40,7 +42,7 @@ private:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AutoDepositUpdate.h
-class AutoDepositUpdateModuleData : public ModuleData
+class AutoDepositUpdateModuleData : public ModuleDataView
 {
 public:
 	AutoDepositUpdateModuleData();

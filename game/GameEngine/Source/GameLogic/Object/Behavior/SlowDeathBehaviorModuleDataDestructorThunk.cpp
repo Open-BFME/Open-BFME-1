@@ -64,10 +64,12 @@ private:
 	unsigned char m_body[0xc];
 };
 
-class ModuleData
+extern "C" const void *__identifier("??_7ModuleData@@6B@")[];
+
+class __declspec(novtable) ModuleDataView
 {
 public:
-	virtual ~ModuleData() {}
+	virtual ~ModuleDataView() { *(const void ***)this = __identifier("??_7ModuleData@@6B@"); }
 
 private:
 	unsigned int m_moduleTagNameKey;
@@ -79,7 +81,7 @@ private:
 	unsigned char m_body[0x2c];
 };
 
-class SlowDeathBehaviorModuleData : public ModuleData
+class SlowDeathBehaviorModuleData : public ModuleDataView
 {
 public:
 	virtual ~SlowDeathBehaviorModuleData();

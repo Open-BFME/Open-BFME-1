@@ -8,13 +8,15 @@
 
 #include "../../../../Include/GameLogic/Rva0039D550.h"
 
+extern "C" const void *__identifier("??_7ModuleData@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class ModuleData
+class __declspec(novtable) ModuleDataView
 {
 public:
 	virtual void moduleDataAnchor();		///< vptr at 0x00
 
-	virtual ~ModuleData() {}
+	virtual ~ModuleDataView() { *(const void ***)this = __identifier("??_7ModuleData@@6B@"); }
 
 	int m_moduleTagNameKey;
 };
@@ -28,7 +30,7 @@ private:
 	void *m_handle;
 };
 
-class CivilianSpawnCollideModuleData : public ModuleData
+class CivilianSpawnCollideModuleData : public ModuleDataView
 {
 public:
 	CivilianSpawnCollideModuleData();

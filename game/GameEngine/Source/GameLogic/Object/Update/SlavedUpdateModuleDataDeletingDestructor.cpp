@@ -6,14 +6,16 @@
 
 #include "ascii_string.h"
 
-class UpdateModuleData
+extern "C" const void *__identifier("??_7UpdateModuleData@@6B@")[];
+
+class __declspec(novtable) UpdateModuleDataView
 {
 public:
-	virtual ~UpdateModuleData() {}
+	virtual ~UpdateModuleDataView() { *(const void ***)this = __identifier("??_7UpdateModuleData@@6B@"); }
 	unsigned int m_04;
 };
 
-class SlavedUpdateModuleData : public UpdateModuleData
+class SlavedUpdateModuleData : public UpdateModuleDataView
 {
 public:
 	virtual ~SlavedUpdateModuleData();

@@ -8,15 +8,17 @@
 
 #include "ascii_string.h"
 
+extern "C" const void *__identifier("??_7UpdateModuleData@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
-class UpdateModuleData
+class __declspec(novtable) UpdateModuleDataView
 {
 public:
-	virtual ~UpdateModuleData() {}
+	virtual ~UpdateModuleDataView() { *(const void ***)this = __identifier("??_7UpdateModuleData@@6B@"); }
 	unsigned int m_04;
 };
 
-class __declspec(novtable) SlavedUpdateModuleData : public UpdateModuleData
+class __declspec(novtable) SlavedUpdateModuleData : public UpdateModuleDataView
 {
 public:
 	virtual ~SlavedUpdateModuleData();

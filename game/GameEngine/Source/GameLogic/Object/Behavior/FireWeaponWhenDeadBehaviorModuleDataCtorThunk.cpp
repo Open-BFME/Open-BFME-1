@@ -41,18 +41,20 @@ private:
     unsigned char m_storage[0x2c];
 };
 
+extern "C" const void *__identifier("??_7ModuleData@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class ModuleData
+class __declspec(novtable) ModuleDataView
 {
 public:
-    virtual ~ModuleData() {}
+    virtual ~ModuleDataView() { *(const void ***)this = __identifier("??_7ModuleData@@6B@"); }
 
 private:
     unsigned int m_moduleTagNameKey;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/FireWeaponWhenDeadBehavior.h
-class FireWeaponWhenDeadBehaviorModuleData : public ModuleData
+class FireWeaponWhenDeadBehaviorModuleData : public ModuleDataView
 {
 public:
     FireWeaponWhenDeadBehaviorModuleData();

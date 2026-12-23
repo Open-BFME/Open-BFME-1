@@ -24,18 +24,20 @@ public:
 
 typedef BitFlags<192> KindOfMaskType;
 
+extern "C" const void *__identifier("??_7UpdateModuleData@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
-class UpdateModuleData
+class __declspec(novtable) UpdateModuleDataView
 {
 public:
-	virtual ~UpdateModuleData() {}
+	virtual ~UpdateModuleDataView() { *(const void ***)this = __identifier("??_7UpdateModuleData@@6B@"); }
 
 private:
 	unsigned int m_moduleTagNameKey;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/StealthDetectorUpdate.h
-class StealthDetectorUpdateModuleData : public UpdateModuleData
+class StealthDetectorUpdateModuleData : public UpdateModuleDataView
 {
 public:
 	StealthDetectorUpdateModuleData();
