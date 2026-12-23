@@ -23,12 +23,14 @@ Int GetGameLogicRandomValue(Int lo, Int hi, char *file, Int line);
 
 class Xfer;
 
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
-class Snapshot
+class __declspec(novtable) SnapshotView
 {
 public:
-	Snapshot() {}
-	virtual ~Snapshot() {}
+	SnapshotView() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 protected:
 	virtual void crc(Xfer *xfer) = 0;
 	virtual void xfer(Xfer *xfer) = 0;
@@ -87,7 +89,7 @@ enum LocoFlag
 	OFFSET_INCREASING = 11
 };
 
-class Locomotor : public Snapshot
+class Locomotor : public SnapshotView
 {
 public:
 	virtual ~Locomotor();	// public: ILT oracle confirms ??1Locomotor@@UAE@XZ

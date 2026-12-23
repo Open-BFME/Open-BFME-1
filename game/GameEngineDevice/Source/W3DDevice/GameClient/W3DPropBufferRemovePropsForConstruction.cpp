@@ -79,14 +79,16 @@ struct GeometryRecord
 	~GeometryRecord();
 };
 
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-	virtual ~Snapshot() {}
+	virtual ~SnapshotView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 	virtual void unknown();
 };
 
-class GeometryInfo : public Snapshot
+class GeometryInfo : public SnapshotView
 {
 public:
 	GeometryInfo(GeometryType type, Bool is_small, Real height,

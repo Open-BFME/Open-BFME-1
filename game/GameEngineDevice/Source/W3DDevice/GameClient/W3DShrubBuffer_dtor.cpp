@@ -57,10 +57,12 @@ private:
 // `??_7Snapshot@@6B@`, byte-identical to
 // game/GameEngine/Source/Common/SubsystemSnapshotStateOwnerConstructor.cpp,
 // which stays their ledger source.
-class Snapshot
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
+
+class __declspec(novtable) SnapshotView
 {
 public:
-	virtual ~Snapshot(void) {}
+	virtual ~SnapshotView(void) { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 
 	virtual void crc(void) = 0;
 	virtual void xfer(void) = 0;
@@ -68,7 +70,7 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/W3DTreeBuffer.h
-class W3DShrubBuffer : public Snapshot
+class W3DShrubBuffer : public SnapshotView
 {
 public:
 	virtual ~W3DShrubBuffer(void);
