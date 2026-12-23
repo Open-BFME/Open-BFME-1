@@ -1,7 +1,4 @@
 // ?rva00329FB0@ScriptConditions@@IAE_NPAVParameter@@_N@Z
-// partial score=0.3055 date=2026-11-01
-// ?rva00329FB0@ScriptConditions@@IAE_NPAVParameter@@_N@Z
-// Retail: 491 bytes at 0x00329FB0, RET 8 at +0x1E8.
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /Iinputs/reference/shims/objectdlink /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Include
 
 // FILE: ScriptConditionsRva00329FB0.cpp //////////////////////////////////////
@@ -241,6 +238,9 @@ Bool ScriptConditions::rva00329FB0( Parameter *pTeamParm, Bool failingMemberWins
 		for( DLINK_ITERATOR<Object> iter = team->iterate_TeamMemberList(); !iter.done(); iter.advance() )
 		{
 			Object *member = iter.cur();
+			// Always false after done(); the check keeps retail's unpadded loop head.
+			if( !member )
+				continue;
 			if( !failingMemberWins && matched )
 				return false;
 			AIUpdateInterface *ai = rva329FB0_getAI( member );

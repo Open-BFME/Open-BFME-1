@@ -27,6 +27,8 @@ protected:
     bool evaluateNamedInsideArea(class Parameter *,class Parameter *);
     // 003245A0: ScriptConditionsTeamState.cpp
     bool evaluateIsDestroyed(class Parameter *);
+    // 00329FB0: ScriptConditionsRva00329FB0.cpp
+    bool rva00329FB0(class Parameter *,bool);
     // 00324600: ScriptConditionsTeamCompare.cpp
     bool evaluateTeamCountCompare(class Parameter *,class Parameter *,class Parameter *);
     // 00327560: ScriptConditionsNamedUnit.cpp
@@ -397,8 +399,6 @@ extern void j_00047ab4(void);
 extern void j_000287bd(void);
 // ILT 00047C1C -> body 00329E00; existing game/gen_asm/d_00322a60.asm.
 extern void d_00329e00(void);
-// ILT 000228C2 -> body 00329FB0; existing game/gen_asm/d_00322a60.asm.
-extern void d_00329fb0(void);
 // ILT 0004463E -> body 0032CDB0; existing game/gen_small/thunks_032.cpp.
 extern void j_0004463e(void);
 // ILT 00006537 -> body 0032C680; existing game/gen_asm/d_0032b730.asm.
@@ -810,13 +810,6 @@ private:
         fn.raw = d_00329e00;
         return (this->*fn.member)(a0);
     }
-    __forceinline bool rva00329FB0(Parameter* a0, int a1)
-    {
-        typedef bool (Rva0032D720::*Function)(Parameter*, int);
-        union { void (*raw)(void); Function member; } fn;
-        fn.raw = d_00329fb0;
-        return (this->*fn.member)(a0, a1);
-    }
     __forceinline bool rva00324360()
     {
         typedef bool (Rva0032D720::*Function)();
@@ -1190,9 +1183,9 @@ bool Rva0032D720::evaluate(Condition* c)
     case 163:
         return rva00329E00(c->getParameter(0));
     case 164:
-        return rva00329FB0(c->getParameter(0), 1);
+        return rva00329FB0(c->getParameter(0), true);
     case 165:
-        return rva00329FB0(c->getParameter(0), 0);
+        return rva00329FB0(c->getParameter(0), false);
     case 166: {
         typedef bool (Rva0032D720::*Function)(bool);
         union { int (__stdcall *raw)(char); Function member; } fn;
