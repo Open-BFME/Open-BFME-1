@@ -1,6 +1,11 @@
 // Structural recovery of the two-output iterator body at 0x0094D8D0.
 
-void d_0094d450(void);
+// The matched atlas rebuild at 0x0094D450, called on the whole object.
+class BfmeHostEY
+{
+public:
+	void bfmeRefreshEY();
+};
 
 class TextureBaseClass
 {
@@ -44,7 +49,7 @@ private:
 bool Rva0094D8D0::advance(Rva0094D8D0Handle *handle, Rva0094D8D0Record *record)
 {
 	if (m_refresh != 0)
-		d_0094d450();
+		((BfmeHostEY *)this)->bfmeRefreshEY();
 	register Rva0094D8D0Node *current = m_current;
 	if (current == m_end)
 		return false;

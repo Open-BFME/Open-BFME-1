@@ -30,3 +30,13 @@ workspace scope, and visible native map subscript do not improve the caller.
 Keep the index specialization declaration-only in the bank; no helper or
 pin is promoted. Remaining frame/member-address scheduling and unresolved
 strict callee bindings still block production.
+
+## Outcome, 2026-12-23
+
+The body is exact in game/Libraries/Source/WWVegas/WW3D2/texturepackerUpdateResultTexture.cpp, with the layout above unchanged. The remaining frame differences were callee visibility: with STLport's own make_pair and multimap insert compiled in the unit, the pair temporaries do not escape and take retail's slots. The structure follows Open BFME 2 WW3D2/texturepacker.cpp.
+
+Three callees get a second spelling. The caller builds a multimap with an unsigned key and a counted texture handle: the matched insert at 0x0094CA90 names that tree, the call at +0xB5 passes references to the area and to the map key and returns the pair in caller memory, and the call at +0x425 destroys the same local tree that +0x50 to +0x7F constructed. The surface clear at 0x008FC830 reads only the low byte of its argument, and the caller at +0x33B loads its byte flag with xor ecx,ecx and mov cl, which this compiler emits for a bool argument and not for a byte widened to unsigned int (movzx).
+
+pin-identity-override: ??$make_pair@IV?$RefCountPtr@VTextureClass@@@@@_STL@@YA?AU?$pair@IV?$RefCountPtr@VTextureClass@@@@@0@ABIABV?$RefCountPtr@VTextureClass@@@@@Z 0x0094C550 caller=0x0094D450 STLport make_pair named by the exact caller; the matched body copies the key and add-refs the handle
+pin-identity-override: ??1?$_Rb_tree@IU?$pair@$$CBIURva0094CA90Value@@@_STL@@U?$_Select1st@U?$pair@$$CBIURva0094CA90Value@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIURva0094CA90Value@@@_STL@@@2@@_STL@@QAE@XZ 0x0094CC70 caller=0x0094D450 destructor of the same local multimap whose insert is matched at 0x0094CA90
+pin-identity-override: ?clear@W3DRadarResetSurface@@QAEX_N@Z 0x008FC830 caller=0x0094D450 same method with its flag argument spelled bool; the caller's argument load needs bool

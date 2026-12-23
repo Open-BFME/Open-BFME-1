@@ -3,7 +3,12 @@
 // Retail reads the dirty byte from this+0x1c.
 // The resource stores its reference count at offset 0x4.
 
-void d_0094d450(void);
+// The matched atlas rebuild at 0x0094D450, called on the whole object.
+class BfmeHostEY
+{
+public:
+	void bfmeRefreshEY();
+};
 
 #pragma optimize("y", on)
 
@@ -41,7 +46,7 @@ Rva0094D9F0Handle *Rva0094D9F0::assign(Rva0094D9F0Handle *destination)
 {
 	volatile unsigned state = 0;
 	if (m_refresh != 0)
-		d_0094d450();
+		((BfmeHostEY *)this)->bfmeRefreshEY();
 	copy_ref(m_handle.value, destination);
 	return destination;
 }

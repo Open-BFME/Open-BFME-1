@@ -1,7 +1,12 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // Structural recovery for the reset/delegate body at retail 0x0094D8B0.
 
-void d_0094d450(void);
+// The matched atlas rebuild at 0x0094D450, called on the whole object.
+class BfmeHostEY
+{
+public:
+	void bfmeRefreshEY();
+};
 
 class Rva0094D8B0Delegate
 {
@@ -33,7 +38,7 @@ private:
 bool Rva0094D8B0::reset(void)
 {
 	if (m_reset != 0)
-		d_0094d450();
+		((BfmeHostEY *)this)->bfmeRefreshEY();
 	Rva0094D8B0Delegate *delegate = m_delegate;
 	if (delegate != 0)
 		return delegate->tail();
