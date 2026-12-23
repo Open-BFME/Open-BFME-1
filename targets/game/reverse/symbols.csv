@@ -92607,3 +92607,5 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?checkDestinationRva003DF580@Pathfinder@@QAE_NPAVObject@@HHW4PathfindLayerEnum@@H_NPAPAHH@Z,0x00049F3F,address-qualified descriptive spelling of the 8-argument destination check at 0x003DF580; the CheckDestination trace in Pathfinder::findPath names it
 ?clientSafeQuickDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1H@Z,0x0004A327,struct Coord3D spelling of the address-qualified quick path test at 0x003EDF90; called by Pathfinder::findPath
 ?internalFindHierarchicalPathRva003EEB90@Pathfinder@@QAEPAVPath@@_NHPAVObject@@PBUCoord3D@@200@Z,0x0001FA14,ILT to the hierarchical path search at 0x003EEB90; called by Pathfinder::findPath at 0x003F2F60
+?randomFrame0075CE50@Draw00765FB0@@QAEHH@Z,0x000494F9,ILT thunk to the matched 0x0075CE50; the caller at 0x00765FB0 passes its owner in ecx and uses the result
+?play00760660@Draw00765FB0@@QAEXPAVHAnimClass@@EHMMMHM@Z,0x00017364,ILT thunk to the matched 0x00760660; the caller at 0x00765FB0 pushes a byte flag and a float end frame
