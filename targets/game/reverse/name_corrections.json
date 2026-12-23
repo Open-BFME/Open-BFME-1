@@ -23900,5 +23900,25 @@
   "after_sha256": "445b578b03c0c8c621359473083b9ec6a36a4dcb17631b5f0929f74b93ecd53e",
   "evidence": "targets/game/reverse/identity_evidence/006d3480-height-map-draw.md",
   "reason": "The draft used apply as a placeholder method on address-named classes. 0x006D2480 has a recorded address name and the other bodies have no known name."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+  "old_name": "AsciiString",
+  "new_name": "BfmeEvaluatePlayerTemplateView",
+  "before_sha256": "de0bb65dcad4a398c339209c4daea81869cc993b1cd6062252af95d6723f23b2",
+  "after_sha256": "d3edb518bf0eb7a6d0501e2b872a90a4382b1b513848b6eb3217e36faea652d7",
+  "evidence": "targets/game/reverse/identity_evidence/004a2500-beacon-template-local.md",
+  "reason": "Not a rename. One local changed from a reference to the beacon name to a pointer to the player template that holds it because retail keeps that pointer in EDI across the call. AsciiString is still the type of beaconTemplate and of the compared name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004a2500.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+  "old_name": "AsciiString",
+  "new_name": "BfmeEvaluatePlayerTemplateView",
+  "before_sha256": "866786846f79a226d5d17ca36eaf34926df66d3da707acb1f783e774d10f07f5",
+  "after_sha256": "d3edb518bf0eb7a6d0501e2b872a90a4382b1b513848b6eb3217e36faea652d7",
+  "evidence": "targets/game/reverse/identity_evidence/004a2500-beacon-template-local.md",
+  "reason": "Not a rename. One local changed from a reference to the beacon name to a pointer to the player template that holds it because retail keeps that pointer in EDI across the call. AsciiString is still the type of beaconTemplate and of the compared name."
  }
 ]
