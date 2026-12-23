@@ -1,8 +1,11 @@
-// ?rva001c2380Distance@Object@@QBEMPBUCoord3D@@PBV1@0@Z
-// partial score=0.9821 date=2026-10-11
 // cl: /O2 /Ob2 /G6 /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWDebug
+//
+// ?rva001c2380Distance@Object@@QBEMPBUCoord3D@@PBV1@0@Z @ 0x001C2380
+//
+// Squared distance from this object's active geometry pieces, placed at a given
+// position, to another object's bounding circle. Zero when they overlap.
 
-#include "../../../../game/Libraries/Source/WWVegas/WWMath/matrix3d.h"
+#include "../../../../Libraries/Source/WWVegas/WWMath/matrix3d.h"
 
 typedef int Int;
 typedef float Real;
@@ -12,9 +15,9 @@ extern "C" double __cdecl fabs(double value);
 #pragma intrinsic(sqrt)
 #pragma intrinsic(fabs)
 
-extern const Real BfmeZeroRange;
+extern const Real BfmeBoundaryZero3D;
 
-#include "../../../../game/Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Include/Lib/Coord3D.h"
 
 struct Direction2
 {
@@ -66,7 +69,6 @@ private:
 	BfmeGeometryInfo m_geometry;
 };
 
-// ?rva001c2380Distance@Object@@QBEMPBUCoord3D@@PBV1@0@Z present-unmatched
 Real Object::rva001c2380Distance(const Coord3D *position,
 	const Object *other, const Coord3D *otherPosition) const
 {
@@ -90,7 +92,8 @@ Real Object::rva001c2380Distance(const Coord3D *position,
 
 		Vector3 delta;
 		delta.X = otherPosition->x - center.x;
-		delta.Y = otherPosition->y - center.y;
+		// The cast matters: without it the copy below is scheduled one slot earlier.
+		delta.Y = (Real)(otherPosition->y - center.y);
 		delta.Z = 0.0f;
 		Vector3 direction(delta);
 		Real projectedX = (Real)fabs(Vector3::Dot_Product(
@@ -103,7 +106,7 @@ Real Object::rva001c2380Distance(const Coord3D *position,
 		if (projectedX < piece->m_majorRadius &&
 			projectedY < piece->m_minorRadius)
 		{
-			return BfmeZeroRange;
+			return BfmeBoundaryZero3D;
 		}
 		else if (projectedX < piece->m_majorRadius)
 		{
@@ -118,7 +121,7 @@ Real Object::rva001c2380Distance(const Coord3D *position,
 		else
 		{
 			Real directionLengthSquared = delta.Length2();
-			if (directionLengthSquared != BfmeZeroRange)
+			if (directionLengthSquared != BfmeBoundaryZero3D)
 			{
 				Real inverseDistance = WWMath::Inv_Sqrt(directionLengthSquared);
 				direction *= inverseDistance;
