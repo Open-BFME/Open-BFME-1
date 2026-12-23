@@ -50,7 +50,7 @@ public:
     virtual ~LivingWorldRegion(void);
 };
 
-struct Gen_p4pod
+struct RegionObjectPtrEntry
 {
     int m_value;
 };
@@ -76,7 +76,7 @@ private:
     int m_mediumArmyCommandPoints;
     std::vector<Gen_p8pod> m_armyPlacementPos;
     AsciiString m_string2C;
-    std::vector<Gen_p4pod *> m_vector30;
+    std::vector<RegionObjectPtrEntry *> m_vector30;
     Gen_003C55F0 *m_effectMap;
     Gen_003BA740 m_regionObjects;
     int m_regionPopupDefaultColor;
