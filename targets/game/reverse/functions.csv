@@ -37007,7 +37007,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00234e60@@YAXXZ,,0x00234E60,482,game/gen_asm/d_002310f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00634e60
 ?d_00235150@@YAXXZ,,0x00235150,299,game/gen_asm/d_0022f960.asm,matched,gen-dump;ghidra=FUN_00635150
 ?d_002372c0@@YAXXZ,,0x002372C0,994,game/gen_asm/d_0022f960.asm,matched,gen-dump;ghidra=FUN_006372c0
-?d_00237fb0@@YAXXZ,,0x00237FB0,413,game/gen_asm/d_002310f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00637fb0
 ?d_00238d10@@YAXXZ,,0x00238D10,1726,game/gen_asm/d_002310f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00638d10
 ?d_0023caa0@@YAXXZ,,0x0023CAA0,570,game/gen_asm/d_0023c310.asm,matched,gen-dump;ghidra=FUN_0063caa0
 ?d_0023cdd0@@YAXXZ,,0x0023CDD0,184,game/gen_asm/d_0023c310.asm,matched,gen-dump;ghidra=FUN_0063cdd0
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?winSetOwner@GameWindow@@QAEHPAV1@@Z,,0x00478D80,22,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,object-symbol=?winSetOwner@GameWindow@@QAEHPAV1@@Z;C++ alias;retail owner setter reached through ILT 0x00047230; BFME_WIN_AT +0x44 spelling matches winGetOwner
 ?method@Rva00188E80@@YG_NPAVObject@@0@Z,,0x00188E80,757,game/GameEngine/Source/GameLogic/AI/Rva00188E80AttackMoveTarget.cpp,matched,nearest object between source and target becomes the AI command target; stdcall two objects from ret 8; address-derived name;model=claude-opus-5-6;host=vm
 ?update@SlavedUpdate@@UAE?AW4UpdateSleepTime@@XZ,,0x002A5500,858,game/GameEngine/Source/GameLogic/Object/Update/SlavedUpdate_doGuardLogic.cpp,matched,Zero Hour SlavedUpdate::update; doGuardLogic and the distance helper visible so the pinned position stays unaliased; replaces the MASM dump;model=claude-opus-5-6;host=vm
+?copyMembersToList@Rva00237FB0Owner@@QAEXPAV?$list@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@Z,,0x00237FB0,413,game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva00237FB0MemberList.cpp,matched,horde member list copy; real list and set containers with the visible list base destructor; address-derived owner;model=claude-opus-5-6;host=vm
