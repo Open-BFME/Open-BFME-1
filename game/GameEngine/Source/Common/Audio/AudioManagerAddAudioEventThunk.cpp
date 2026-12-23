@@ -11,11 +11,15 @@ class AudioManager
 {
 public:
 	virtual unsigned int addAudioEvent(const AudioEventRTS *event);
-	unsigned int addAudioEventEx(const AudioEventRTS *event, int a, int b, int c);
 };
+
+// ILT thunk to the shared implementation at 0x006B9500.
+extern "C" void __cdecl __identifier("?j_00020b08@@YAXXZ")();
 
 // ?addAudioEvent@AudioManager@@UAEIPBVAudioEventRTS@@@Z
 unsigned int AudioManager::addAudioEvent(const AudioEventRTS *event)
 {
-	return addAudioEventEx(event, 0, 1, 1);
+	union { void (*raw)(); unsigned int (AudioManager::*member)(const AudioEventRTS *, int, int, int); }
+		dispatch = { __identifier("?j_00020b08@@YAXXZ") };
+	return (this->*dispatch.member)(event, 0, 1, 1);
 }
