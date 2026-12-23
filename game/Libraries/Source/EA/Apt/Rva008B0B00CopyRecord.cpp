@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-// RVA 0x008B0B00. Retail offsets; no semantic class identity asserted.
+// RVA 0x008B0B00 and 0x008B0CF0. Retail offsets; no semantic class identity asserted.
 //
-// The getter that goes with aptApplyRecord008B09A0 (0x008B09A0): it hands out a
+// The getters that go with aptApplyRecord008B09A0 (0x008B09A0): each hands out a
 // new Apt value holding a copy of the owner's text record, and first creates the
 // record with default settings when the owner has none.
 
@@ -162,6 +162,39 @@ struct Owner008B09A0
 void *aptCopyRecord008B0B00(Owner008B09A0 *self, int argc)
 {
 	if (argc > 0)
+		return g_bfmeFallbackDB;
+	if (!self->state()->m_f68)
+		self->state()->m_f68 = new Rva8CB820Payload((int)g_bfmeFallbackDB,
+			0xbf800000, -1, -1, -1, -1, 0, 0, (int)g_bfmeFallbackDB,
+			-1, -1, -1, -1);
+
+	Rva008B0170 *result = new Rva008B0170(*(Rva008AD2C0 *)self->state()->m_f68);
+	if (-1 == result->m_record.m_f8)
+		result->m_record.m_f8 = self->state()->m_f24;
+
+	Range008B0B32 &names = self->state()->m_f0C->range();
+	Range008B0B32 *range = &names;
+	if (self->m_f50->cursorBelow(range->m_count) &&
+		self->m_f50->m_f0C->isSet() &&
+		range->at(self->state()->m_f0C->m_index)->m_type == 3)
+	{
+		EAStringC name(range->m_entries[self->state()->m_f0C->m_index]->m_name);
+		result->m_record.m_str = name;
+	}
+	else
+	{
+		EAStringC name("");
+		result->m_record.m_str = name;
+	}
+	result->m_record.m_fC = self->m_f50->m_f3C;
+	result->m_record.m_f4 = self->m_f50->m_f60;
+	return result;
+}
+
+// RVA 0x008B0CF0. The same with up to two script arguments, which are ignored.
+void *aptCopyRecord008B0CF0(Owner008B09A0 *self, int argc)
+{
+	if (argc > 2)
 		return g_bfmeFallbackDB;
 	if (!self->state()->m_f68)
 		self->state()->m_f68 = new Rva8CB820Payload((int)g_bfmeFallbackDB,

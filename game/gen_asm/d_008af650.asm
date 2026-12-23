@@ -341,68 +341,6 @@ _TEXT$d00cb06c0 ENDS
 _TEXT SEGMENT
 
 
-; ghidra: FUN_00cb0cf0  retail @ 0x008B0CF0 size 49
-public ?d_008b0cf0@@YAXXZ
-?d_008b0cf0@@YAXXZ PROC
-    db 6Ah, 0FFh, 68h, 3Ah, 88h, 05h, 01h, 64h, 0A1h, 00h, 00h, 00h, 00h, 50h, 64h, 89h
-    db 25h, 00h, 00h, 00h, 00h, 51h, 83h, 7Ch, 24h, 18h, 02h, 7Eh, 14h, 0A1h, 0BCh, 79h
-    db 33h, 01h, 8Bh, 4Ch, 24h, 04h, 64h, 89h, 0Dh, 00h, 00h, 00h, 00h, 83h, 0C4h, 10h
-    db 0C3h
-?d_008b0cf0@@YAXXZ ENDP
-
-; ghidra: FUN_00cb0d21  retail @ 0x008B0D21 size 433
-_TEXT ENDS
-_TEXT$d00cb0d21 SEGMENT BYTE PUBLIC FLAT 'CODE'
-; retail VA 0x00CB0D21 size 433
-public ?d_008b0d21@@YAXXZ
-?d_008b0d21@@YAXXZ PROC
-    db 053h, 056h, 057h, 08Bh, 07Ch, 024h, 020h, 08Bh, 047h, 050h, 08Bh, 048h, 068h, 083h, 0CBh, 0FFh
-    db 085h, 0C9h, 075h, 048h, 06Ah, 020h
-    call ??2@YAPAXI@Z
-    db 083h, 0C4h, 004h, 089h, 044h, 024h, 024h, 085h, 0C0h, 0C7h, 044h, 024h, 018h, 000h, 000h, 000h
-    db 000h, 074h, 022h, 08Bh, 015h
-    dd ?bfmeTheCBC@@3HA
-    db 053h, 053h, 053h, 053h, 052h, 06Ah, 000h, 06Ah, 000h, 053h, 053h, 053h, 053h, 068h, 000h, 000h
-    db 080h, 0BFh, 052h, 08Bh, 0C8h
-    call ??0Rva8CB820Payload@@QAE@HHHHHHHHHHHHH@Z
-    db 0EBh, 002h, 033h, 0C0h, 08Bh, 04Fh, 050h, 089h, 05Ch, 024h, 018h, 089h, 041h, 068h, 06Ah, 048h
-    db 0FFh, 015h
-    dd ?Rva008C5D70Alloc@@3P6APAXI@ZA
-    db 08Dh, 070h, 008h, 056h
-    call ?bfmePush@@YAXPAVBfmeItemDX@@@Z
-    db 083h, 0C4h, 008h, 089h, 074h, 024h, 024h, 085h, 0F6h, 0C7h, 044h, 024h, 018h, 001h, 000h, 000h
-    db 000h, 074h, 012h, 08Bh, 047h, 050h, 08Bh, 040h, 068h, 050h, 08Bh, 0CEh
-    call ??0Rva008B0170@@QAE@ABVRva008AD2C0@@@Z
-    db 08Bh, 0F0h, 0EBh, 002h, 033h, 0F6h, 039h, 05Eh, 028h, 089h, 05Ch, 024h, 018h, 075h, 009h, 08Bh
-    db 047h, 050h, 08Bh, 048h, 024h, 089h, 04Eh, 028h, 08Bh, 047h, 050h, 08Bh, 050h, 00Ch, 08Bh, 04Ah
-    db 004h, 08Bh, 0C2h, 08Bh, 050h, 018h, 08Bh, 041h, 014h, 083h, 0C1h, 008h, 03Bh, 0D0h, 07Dh, 077h
-    db 08Bh, 047h, 050h, 08Bh, 050h, 00Ch, 039h, 05Ah, 018h, 074h, 06Ch, 08Bh, 049h, 010h, 08Bh, 052h
-    db 018h, 08Bh, 014h, 091h, 083h, 03Ah, 003h, 075h, 05Eh, 08Bh, 040h, 00Ch, 08Bh, 050h, 018h, 08Bh
-    db 004h, 091h, 08Bh, 040h, 008h, 050h, 08Dh, 04Ch, 024h, 028h
-    call ?bfmeSetVKI@BfmeStrVKI@@QAEXPBD@Z
-    db 08Bh, 044h, 024h, 024h, 066h, 0FFh, 000h, 08Bh, 046h, 020h, 066h, 0FFh, 008h, 066h, 083h, 038h
-    db 000h, 0C7h, 044h, 024h, 018h, 002h, 000h, 000h, 000h, 075h, 00Dh, 08Bh, 00Dh
-    dd ?Rva00892ED0ReleaseTable@@3PAP6AXPAX@ZA
-    db 050h, 0FFh, 051h, 004h, 083h, 0C4h, 004h, 08Bh, 044h, 024h, 024h, 089h, 046h, 020h, 066h, 0FFh
-    db 008h, 066h, 083h, 038h, 000h, 089h, 05Ch, 024h, 018h, 075h, 062h, 08Bh, 015h
-    dd ?Rva00892ED0ReleaseTable@@3PAP6AXPAX@ZA
-    db 050h, 0FFh, 052h, 004h, 0EBh, 053h, 068h
-    dd ??_7Rva007F01B0@@6B@
-    db 08Dh, 04Ch, 024h, 010h
-    call ?bfmeSetVKI@BfmeStrVKI@@QAEXPBD@Z
-    db 08Bh, 044h, 024h, 00Ch, 066h, 0FFh, 000h, 08Bh, 046h, 020h, 066h, 0FFh, 008h, 066h, 083h, 038h
-    db 000h, 0C7h, 044h, 024h, 018h, 003h, 000h, 000h, 000h, 075h, 00Ch, 050h, 0A1h
-    dd ?Rva00892ED0ReleaseTable@@3PAP6AXPAX@ZA
-    db 0FFh, 050h, 004h, 083h, 0C4h, 004h, 08Bh, 044h, 024h, 00Ch, 089h, 046h, 020h, 066h, 0FFh, 008h
-    db 066h, 083h, 038h, 000h, 089h, 05Ch, 024h, 018h, 075h, 00Dh, 08Bh, 00Dh
-    dd ?Rva00892ED0ReleaseTable@@3PAP6AXPAX@ZA
-    db 050h, 0FFh, 051h, 004h, 083h, 0C4h, 004h, 08Bh, 057h, 050h, 08Bh, 042h, 03Ch, 089h, 046h, 02Ch
-    db 08Bh, 04Fh, 050h, 08Bh, 051h, 060h, 08Bh, 04Ch, 024h, 010h, 05Fh, 089h, 056h, 024h, 08Bh, 0C6h
-    db 05Eh, 05Bh, 064h, 089h, 00Dh, 000h, 000h, 000h, 000h, 083h, 0C4h, 010h, 0C3h
-?d_008b0d21@@YAXXZ ENDP
-_TEXT$d00cb0d21 ENDS
-_TEXT SEGMENT
-
 ; ghidra: FUN_00cb2ae0  retail @ 0x008B2AE0 size 33
 public ?d_008b2ae0@@YAXXZ
 ?d_008b2ae0@@YAXXZ PROC
