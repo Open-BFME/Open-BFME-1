@@ -37511,7 +37511,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0060a7f0@@YAXXZ,,0x0060A7F0,29,game/Libraries/Source/WWVegas/WWLib/Rva60A7F0FillWordsThunk.cpp,matched,object-symbol=_rva60A7F0FillWords;Open-BFME5 clean C++ word fill
 ?d_0060d8a0@@YAXXZ,,0x0060D8A0,1,game/GameEngine/Source/Common/Rva0060D8A0Empty.cpp,matched,carved boundary contains only ret; no semantic identity evidence
 ?d_0060d930@@YAXXZ,,0x0060D930,1,game/GameEngine/Source/Common/Rva0008TinyBodies.cpp,matched,Carved one-byte ret; address-derived identity preserves the boundary
-?d_0060f3c0@@YAXXZ,,0x0060F3C0,184,game/gen_asm/d_0060bd30.asm,matched,gen-dump;ghidra=FUN_00a0f3c0
 ?d_0060f790@@YAXXZ,,0x0060F790,1,game/GameEngine/Source/Common/Audio/Rva0060F790Noop.cpp,matched,carved one-byte ret body with no proven owner
 ?rva00610140@Rva00610140Owner@@QAEXUICoord2D@@@Z,,0x00610140,924,game/GameEngine/Source/GameClient/Rva00610140RingBurst.cpp,matched,ring burst of flashes around a screen point; owner unnamed so the name is address-derived; BFME 2 twin 0x0021193B;model=claude-opus-5-6;host=vm
 ?d_006164e0@@YAXXZ,,0x006164E0,1010,game/gen_asm/d_00610140.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00a164e0
@@ -173476,3 +173475,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva001c2380Distance@Object@@QBEMPBUCoord3D@@PBV1@0@Z,,0x001C2380,727,game/GameEngine/Source/GameLogic/Object/Rva001C2380Distance.cpp,matched,squared distance from active geometry pieces to a bounding circle;model=claude-opus-5-6;host=vm
 ?queueSupplyTruck@AIPlayer@@IAEXXZ,,0x00165D50,2333,game/GameEngine/Source/GameLogic/AI/AIPlayerQueueSupplyTruck.cpp,matched,computer player supply truck queue; donor Zero Hour AIPlayer.cpp;model=claude-opus-5-6;host=vm
 ?rva0069D620@Rva0069F740Owner@@QAE?AURva0069F740Ref@@HH@Z,,0x0069D620,285,game/GameEngineDevice/Source/MilesAudioDevice/Rva0069D620FindSlot.cpp,matched,finds a playing sound by group and inner id;model=claude-opus-5-6;host=vm
+?rva0060F3C0@BfmeLivingWorldManager@@QAEXXZ,,0x0060F3C0,184,game/GameEngine/Source/GameLogic/LivingWorld/Rva0060F3C0PlaySound.cpp,matched,plays the queued living world audio event then clears the queued name and the pending flag;model=claude-opus-5-6;host=vm
