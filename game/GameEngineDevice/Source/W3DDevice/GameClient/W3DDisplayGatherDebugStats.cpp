@@ -1,22 +1,8 @@
-// ?gatherDebugStats@W3DDisplay@@IAEXXZ
-// partial score=0.7837416481069043 date=2026-09-26
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/stringbaseascii /Iinputs/reference/shims/stringbaseunicode /Iinputs/reference/shims/displaystring /Iinputs/reference/shims/displaystringmanager /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Igame/Libraries/Source/WWVegas/WWLib
-// Native bank for W3DDisplay::gatherDebugStats, RVA 006F0300, 4490 bytes.
-// Complete BFME diagnostic sections recovered from retail and the original twin.
-// Probe: native 4490 bytes, 322 relocations, 971 differing masked positions;
-// normalized instruction shape .988. Strict resolver: zero unresolved symbols.
-// Remaining drift: AsciiString temporary homes; draw kept in EBX instead of
-// retail's EBP + stack home; selected Object is spilled instead of retained in
-// EBX; status-any loop induction; several inline accessor register cycles.
-// Nested selected-object guards and moving the body getter after the position
-// copy improve normalized shape to .990, but produce 4474B (not this best-score
-// bank). Native STLport _Unchecked_test recovers the exact flag-test operations.
-// Outer-object reuse, declaration order, direct receiver ABI view, accessor
-// forwarding, and separate hovered/selected pointers did not remove residue.
-// Caller: 006F3FC0+45 -> ILT 00022BEC -> 006F0300, guarded by callback pointer
-// 0002F9F0. This caller follows the reference draw's StatDebugDisplay guard.
-// The old incomplete name/byte lift is left intact; this file is evidence only.
-// t=25 model=GPT-6; no new pins or production-source edits.
+// W3DDisplay::gatherDebugStats, retail 0x006F0300: fills the 15 debug display
+// strings (frame rate, polygons, camera, mouse, particles, selection) every
+// two seconds. Kept apart from W3DDisplay.cpp, whose objects still provide the
+// other symbols and funclets of that translation unit.
 // stlport
 #define Matrix4x4 Matrix4  // BFME renamed it
 #define __PLACEMENT_VEC_NEW_INLINE  // always.h/GameMemory.h define array placement-new themselves
@@ -43,17 +29,6 @@
 //  (c) 2001-2003 Electronic Arts Inc.																				//
 //																																						//
 ////////////////////////////////////////////////////////////////////////////////
-
-// FILE: W3DDisplay.cpp ///////////////////////////////////////////////////////
-//
-// W3D Implementation for the Game Display which is responsible for creating
-// and maintaning the entire visual display
-//
-// Author: Colin Day, April 2001
-//
-///////////////////////////////////////////////////////////////////////////////
-
-static void drawFramerateBar(void);
 
 // SYSTEM INCLUDES ////////////////////////////////////////////////////////////
 #include <stdlib.h>
@@ -664,13 +639,11 @@ virtual float getHealth() = 0;
 
 inline const ThingTemplate *Rva006F0300Template(void *thing) {
     const ThingTemplate *t=rva006F0300Field<const ThingTemplate *,4>(thing);
-    if (t) t = (const ThingTemplate *)t->getFinalOverride();
-    return t;
+    if (!t) return 0;
+    return (const ThingTemplate *)t->getFinalOverride();
 }
 inline int Rva006F0300OwnedCount(void *player) {
-    int count=0;
-    if (player) count=rva006F0300Field<int,0x3d4>(player)-rva006F0300Field<int,0x3d8>(player);
-    return count;
+    return rva006F0300Field<int,0x3d4>(player)-rva006F0300Field<int,0x3d8>(player);
 }
 class BFMERopeDrawable { public: const Coord3D *getPosition() const; };
 extern const char g_bfmeTokA450[];
@@ -688,7 +661,12 @@ struct Rva006F0300Object {
     const AIUpdateInterface *m_ai;
     int getID() const { return m_id; }
     const AsciiString &getName() const { return m_name; }
-    const std::bitset<86> &getStatus() const { return m_status; }
+    bool anyStatus() const {
+        const unsigned long *words = (const unsigned long *)&m_status;
+        for (unsigned i = 0; i < 3; ++i)
+            if (words[i]) return true;
+        return false;
+    }
     Rva006F0300Body *getBody() const { return m_body; }
     const AIUpdateInterface *getAI() const { return m_ai; }
 };
@@ -925,14 +903,14 @@ void W3DDisplay::gatherDebugStats( void )
 
 		Object *object = NULL;
 		Drawable *draw = ((Rva006F0300Client *)TheGameClient)->findDrawableByID( ((Rva006F0300UI *)TheInGameUI)->getMousedOverDrawableID() );
-		if( draw  )
+		if( draw )
 			object = ((Rva006F0300Drawable *)draw)->getObject();
 		if( object )
 		{
 			unibuffer2.format( UnicodeString(L"Moused over object: %S (%d) "), rva006F0300Field<AsciiString,0x20>((void *)Rva006F0300Template(object)).str(), ((Rva006F0300Object *)object)->getID() );
             unibuffer.concat(unibuffer2);
             if (rva006F0300Field<bool,0x487>((void *)Rva006F0300Template(object))) {
-                unibuffer2.format(UnicodeString(L"Level %d. "),rva006F0300Field<int,0x28>(rva006F0300Field<void *,0x210>(object)));
+                unibuffer2.format(UnicodeString(L"Level %d. "),rva006F0300Value<int,0x28>(rva006F0300Value<void *,0x210>(object)));
                 unibuffer.concat(unibuffer2);
             }
         }
@@ -961,7 +939,11 @@ void W3DDisplay::gatherDebugStats( void )
 		UnsignedInt objCount = ((Gen_003837A0 *)TheGameLogic)->bfmeDepth();
 		UnsignedInt objScreenCount = rva006F0300Field<unsigned,0xc0>(TheGameClient);
 
-		unibuffer.format( UnicodeString(L"Objects: %d in world, %d being displayed, %d owned by local player"), objCount, objScreenCount, Rva006F0300OwnedCount(rva006F0300Field<void *,0xc>(ThePlayerList)) );
+		Int objOwnedCount = 0;
+		if( rva006F0300Field<void *,0xc>(ThePlayerList) )
+			objOwnedCount = Rva006F0300OwnedCount(rva006F0300Field<void *,0xc>(ThePlayerList));
+
+		unibuffer.format( UnicodeString(L"Objects: %d in world, %d being displayed, %d owned by local player"), objCount, objScreenCount, objOwnedCount );
 		bfme->m_displayStrings[Objects]->setText( unibuffer );
 
         if (TheNetwork) {
@@ -980,17 +962,15 @@ void W3DDisplay::gatherDebugStats( void )
 		//Sorry, guys. I need a special kluge here to get constantdebug results for angry mob.
 		//Do no be cross with me.
 		//if there is not exactly one drawable selected it will report on the moused-over drawable
-		if (((Rva006F0300UI *)TheInGameUI)->getSelectCount() == 1)
-			draw = ((Rva006F0300UI *)TheInGameUI)->getFirstSelectedDrawable();
+		draw = ((Rva006F0300UI *)TheInGameUI)->getSelectCount() == 1 ? ((Rva006F0300UI *)TheInGameUI)->getFirstSelectedDrawable() : draw;
 
-
-        if (draw && ((Rva006F0300Drawable *)draw)->getObject()) {
-            Object *obj = ((Rva006F0300Drawable *)draw)->getObject();
+        Object *obj;
+        if (draw && (obj = ((Rva006F0300Drawable *)draw)->getObject()) != 0) {
             AsciiString objectName;
             objectName.set("No-Name");
             if (!((Rva006F0300Object *)obj)->getName().isEmpty()) objectName = ((Rva006F0300Object *)obj)->getName();
-            Rva006F0300Body *body = ((Rva006F0300Object *)obj)->getBody();
             Coord3D pos = *((BFMERopeDrawable *)draw)->getPosition();
+            Rva006F0300Body *body = ((Rva006F0300Object *)obj)->getBody();
             PathfindLayerEnum layer = TheTerrainLogic->getHighestLayerForDestination(&pos,false);
             float groundZ = ((Rva006F0300TerrainLogic *)TheTerrainLogic)->getLayerHeight(pos.x,pos.y,layer,0,true);
             unibuffer.format(UnicodeString(L"Select Info: '%S'(%S)[%d][%d] at (%.3f,%.3f,%.3f) groundZ@pos: %.3f Health: %.3f"),
@@ -1000,18 +980,19 @@ void W3DDisplay::gatherDebugStats( void )
                 groundZ,body->getHealth());
             unibuffer.concat(L"\nModelFlags: ");
             int lineCount=0;
+            const std::bitset<304> &modelFlags = ((Rva006F0300Drawable *)draw)->getModelFlags();
             for (int i=0; i<304; ++i) {
-                if (((Rva006F0300Drawable *)draw)->getModelFlags()._Unchecked_test(i)) {
+                if (modelFlags._Unchecked_test(i)) {
                     unibuffer2.format(UnicodeString(L"%S "),((const char *const *)g_bfmeTokA450)[i]);
                     unibuffer.concat(unibuffer2);
                     if (++lineCount==6) { lineCount=0; unibuffer.concat(L"\n"); }
                 }
             }
             unibuffer.concat(L"\nStatus: ");
-            if (((Rva006F0300Object *)obj)->getStatus().any()) {
+            if (((Rva006F0300Object *)obj)->anyStatus()) {
                 int lineCount=0;
                 for (int i=0;i<86;++i) {
-                    if (((Rva006F0300Object *)obj)->getStatus()._Unchecked_test(i)) {
+                    if (((Rva006F0300Object *)obj)->m_status._Unchecked_test(i)) {
                         unibuffer2.format(UnicodeString(L"%S "),Rva00209130StatusNames[i]);
                         unibuffer.concat(unibuffer2);
                         if (++lineCount==6) { lineCount=0; unibuffer.concat(L"\n"); }
