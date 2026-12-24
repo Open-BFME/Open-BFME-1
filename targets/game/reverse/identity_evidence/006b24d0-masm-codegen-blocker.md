@@ -62,3 +62,12 @@ the class is proven, the member name is not). Source:
   --replace-rva 0x006B24D0` verified OK (the tool byte-checks and would have
   restored the scaffold row on failure).
 - The dump body is byte-identical to retail outside its relocation slots.
+
+## Resolved 2026-12-24
+
+The body is C++ now
+(game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006B24D0.cpp).
+The register swap in the stream loop came from the type test before it: read
+the event info through an inline getter there, bind the settings pointer by
+const reference, and pass the stream handle straight to the Miles call. The
+row keeps its name.
