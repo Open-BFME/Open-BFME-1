@@ -1,17 +1,20 @@
-// ?doDeploySiegeOnWaypoint@ScriptActions@@IAEXPAVParameter@@00@Z
-// partial score=0.7855 date=2026-09-23
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 //
-// ScriptActions::doDeploySiegeOnWaypoint, retail 0x002FF0C0, 704 bytes (ret 0Ch
-// at +0x2BD, int3 padding from +0x2C0). executeAction's jump-table entry 466
-// passes its three Parameters here through ILT 0x00012085, and
-// m_actionTemplates[466] is DEPLOY_SIEGE_ON_WAYPOINT.
+// The two DEPLOY_SIEGE script actions. m_actionTemplates[466] is
+// DEPLOY_SIEGE_ON_WAYPOINT and [467] is DEPLOY_SIEGE_NEAR_TEAM; executeAction's
+// jump-table arms pass their three Parameters here through ILT 0x00012085 and
+// ILT 0x0003F576. Retail's thunk table confirms both decorated names.
 //
-// For every object near the waypoint that owns a SiegeDockingBehavior, walk the
-// team (one shared member iterator, as the retail loop never restarts it) and
-// fire each ready siege member's special power 46 at that object while the dock
-// accepts the member's ID.
+// For every object near the target point that owns a SiegeDockingBehavior, walk
+// the team (one shared member iterator, since the retail loop never restarts
+// it) and fire each ready siege member's special power 46 at that object while
+// the dock accepts the member's ID.
+//
+// The template read goes through Zero Hour's OVERRIDE<ThingTemplate> with the
+// reference's inline recursive getFinalOverride. With a plain pointer member
+// MSVC treats the read as proof that the member is not null and drops the null
+// test inside DLINK_ITERATOR::advance, which retail keeps.
 
 #define _STLP_NO_EXCEPTIONS 1
 #define BFME_STLP_NODE_ALLOC 1
@@ -20,21 +23,14 @@
 
 #include "ascii_string.h"
 
+#include "../../../../Libraries/Include/Lib/Coord3D.h"
+
 typedef bool Bool;
 typedef int Int;
 typedef unsigned int UnsignedInt;
 typedef float Real;
 
 class Object;
-
-struct Coord3D
-{
-	Real x;
-	Real y;
-	Real z;
-
-	void set(const Coord3D *p) { x = p->x; y = p->y; z = p->z; }
-};
 
 enum NameKeyType { NAMEKEY_INVALID = 0 };
 enum ObjectID { INVALID_ID = 0 };
@@ -45,12 +41,12 @@ enum ObjectStatusTypes { OBJECT_STATUS_NONE = 0 };
 
 // Retail tests KindOf word 2 bit 28 on the template and asks for power 46;
 // neither enum value is named here.
-const KindOfType Rva002FF0C0SiegeKindOf = (KindOfType)(64 + 28);
-const SpecialPowerType Rva002FF0C0SiegePower = (SpecialPowerType)46;
+const KindOfType SiegeMemberKindOf = (KindOfType)(64 + 28);
+const SpecialPowerType SiegeDeployPower = (SpecialPowerType)46;
 // A member whose status bit 63 (word 1 bit 31 of m_status) is set is skipped.
-const ObjectStatusTypes Rva002FF0C0SkipStatus = (ObjectStatusTypes)63;
+const ObjectStatusTypes SiegeSkipStatus = (ObjectStatusTypes)63;
 // The partition filter's must-be-set KindOf bit (word 1 bit 27).
-const Int Rva002FF0C0FilterKindOf = 32 + 27;
+const Int SiegeTargetKindOf = 32 + 27;
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Scripts.h
 class Parameter
@@ -76,9 +72,30 @@ extern NameKeyGenerator *TheNameKeyGenerator;
 class Overridable
 {
 public:
-	virtual ~Overridable();
-	const Overridable *getFinalOverride() const;
+	const Overridable *getFinalOverride() const
+	{
+		if (m_nextOverride)
+			return m_nextOverride->getFinalOverride();
+		return this;
+	}
+
+	void *m_vtable;
 	Overridable *m_nextOverride;
+};
+
+// upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Override.h
+template <class T> class OVERRIDE
+{
+public:
+	const T *operator*() const
+	{
+		if (!m_overridable)
+			return 0;
+		return (const T *)m_overridable->getFinalOverride();
+	}
+	operator const T *() const { return operator*(); }
+
+	const T *m_overridable;
 };
 
 class ThingTemplate : public Overridable
@@ -98,22 +115,11 @@ private:
 class Thing
 {
 public:
-	Bool isKindOf(KindOfType kind) const
-	{
-		const ThingTemplate *thingTemplate = m_template;
-		if (thingTemplate == 0)
-		{
-			thingTemplate = 0;
-		}
-		else if (thingTemplate->m_nextOverride != 0)
-			thingTemplate = reinterpret_cast<const ThingTemplate *>(
-				thingTemplate->m_nextOverride->getFinalOverride());
-		return thingTemplate->isKindOf(kind);
-	}
+	const ThingTemplate *getTemplate() const { return m_template; }
 
 protected:
-	virtual ~Thing();
-	const ThingTemplate *m_template;
+	void *m_vtable;
+	OVERRIDE<ThingTemplate> m_template;
 };
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/BitFlags.h
@@ -171,7 +177,7 @@ public:
 	virtual Bool slot03(ObjectID id) = 0;
 };
 
-class Rva002FF0C0SiegeDocking : public Module, public Rva002FF0C0DockInterface
+class SiegeDeployModuleView : public Module, public Rva002FF0C0DockInterface
 {
 };
 
@@ -243,9 +249,10 @@ public:
 class Team
 {
 public:
+	Coord3D *getEstimateTeamPosition(Coord3D *out) const;
 	void *m_vptr;
-	void *m_unmodelled0;
-	void *m_unmodelled1;
+	void *m_proto;
+	void *m_id;
 	Object *m_head;
 
 	DLINK_ITERATOR<Object> iterate_TeamMemberList() const
@@ -321,6 +328,7 @@ public:
 		const KindOfMaskType &mustBeClear);
 	virtual ~PartitionFilterAcceptByKindOf() {}
 	virtual Bool allow(Object *);
+	PartitionFilter *asFilter() { return this; }
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -379,13 +387,14 @@ extern BfmeWideForwardC *ThePartitionManager;
 class ScriptActions
 {
 protected:
-	void doDeploySiegeOnWaypoint(Parameter *pTeamParm, Parameter *pWaypointParm, Parameter *pRadiusParm);
+	void doDeploySiegeOnWaypoint(const Parameter &teamParm, const Parameter &waypointParm, const Parameter &radiusParm);
+	void doDeploySiegeOnTeam(const Parameter &teamParm, const Parameter &targetTeamParm, const Parameter &radiusParm);
 };
 
-// ?doDeploySiegeOnWaypoint@ScriptActions@@IAEXPAVParameter@@00@Z
-void ScriptActions::doDeploySiegeOnWaypoint(Parameter *pTeamParm, Parameter *pWaypointParm, Parameter *pRadiusParm)
+// ?doDeploySiegeOnWaypoint@ScriptActions@@IAEXABVParameter@@00@Z
+void ScriptActions::doDeploySiegeOnWaypoint(const Parameter &teamParm, const Parameter &waypointParm, const Parameter &radiusParm)
 {
-	Team *team = TheScriptEngine->getTeamNamed(pTeamParm->getString(), false);
+	Team *team = TheScriptEngine->getTeamNamed(teamParm.getString(), false);
 	if (!team)
 		return;
 
@@ -393,18 +402,20 @@ void ScriptActions::doDeploySiegeOnWaypoint(Parameter *pTeamParm, Parameter *pWa
 	if (iter.done())
 		return;
 
-	Waypoint *way = TheTerrainLogic->getWaypointByName(pWaypointParm->getString());
+	Waypoint *way = TheTerrainLogic->getWaypointByName(waypointParm.getString());
 	if (!way)
 		return;
 
 	Coord3D pos;
-	pos.set(way->getLocation());
-	Real radius = pRadiusParm->getReal();
+	pos.x = way->getLocation()->x;
+	pos.y = way->getLocation()->y;
+	pos.z = way->getLocation()->z;
+	Real radius = radiusParm.getReal();
 
 	BfmeWideResult result = ThePartitionManager->bfmeForwardWideC(
 		(int)&pos, *(int *)&radius, 0,
 		(int)PartitionFilterAcceptByKindOf(
-			KindOfMaskType(KindOfMaskType::kInit, Rva002FF0C0FilterKindOf),
+			KindOfMaskType(KindOfMaskType::kInit, SiegeTargetKindOf),
 			KINDOFMASK_NONE)
 			.link(&Rva0025ED50RootFilter()),
 		1);
@@ -413,7 +424,7 @@ void ScriptActions::doDeploySiegeOnWaypoint(Parameter *pTeamParm, Parameter *pWa
 	while (result.next(other))
 	{
 		static NameKeyType siegeDockKey = TheNameKeyGenerator->nameToKey("SiegeDockingBehavior");
-		Rva002FF0C0SiegeDocking *dock = (Rva002FF0C0SiegeDocking *)
+		SiegeDeployModuleView *dock = (SiegeDeployModuleView *)
 			other->findModule(siegeDockKey);
 		if (!dock)
 			continue;
@@ -421,18 +432,74 @@ void ScriptActions::doDeploySiegeOnWaypoint(Parameter *pTeamParm, Parameter *pWa
 		for (; !iter.done(); iter.advance())
 		{
 			Object *member = iter.cur();
-			if (!member)
-				continue;
-			if (!((Thing *)member)->isKindOf(Rva002FF0C0SiegeKindOf))
+			if (!((Thing *)member)->getTemplate()->isKindOf(SiegeMemberKindOf))
 				continue;
 
 			SpecialPowerModuleInterface *power =
-				member->findSpecialPowerModuleInterface(Rva002FF0C0SiegePower);
+				member->findSpecialPowerModuleInterface(SiegeDeployPower);
 			if (!power)
 				continue;
 			if (!power->isReady())
 				continue;
-			if (member->testStatus(Rva002FF0C0SkipStatus))
+			if (member->testStatus(SiegeSkipStatus))
+				continue;
+			if (!dock->slot03(member->getID()))
+				break;
+
+			power->doSpecialPowerAtObject(other, CMD_FROM_SCRIPT);
+		}
+	}
+}
+
+// ?doDeploySiegeOnTeam@ScriptActions@@IAEXABVParameter@@00@Z
+void ScriptActions::doDeploySiegeOnTeam(const Parameter &teamParm, const Parameter &targetTeamParm, const Parameter &radiusParm)
+{
+	Team *team = TheScriptEngine->getTeamNamed(teamParm.getString(), false);
+	if (!team)
+		return;
+
+	DLINK_ITERATOR<Object> iter = team->iterate_TeamMemberList();
+	if (iter.done())
+		return;
+
+	Team *targetTeam = TheScriptEngine->getTeamNamed(targetTeamParm.getString(), false);
+	if (!targetTeam)
+		return;
+
+	Coord3D pos;
+	targetTeam->getEstimateTeamPosition(&pos);
+	Real radius = radiusParm.getReal();
+
+	BfmeWideResult result = ThePartitionManager->bfmeForwardWideC(
+		(int)&pos, *(int *)&radius, 0,
+		(int)PartitionFilterAcceptByKindOf(
+			KindOfMaskType(KindOfMaskType::kInit, SiegeTargetKindOf),
+			KINDOFMASK_NONE)
+			.asFilter(),
+		1);
+
+	Object *other;
+	while (result.next(other))
+	{
+		static NameKeyType siegeDockKey = TheNameKeyGenerator->nameToKey("SiegeDockingBehavior");
+		SiegeDeployModuleView *dock = (SiegeDeployModuleView *)
+			other->findModule(siegeDockKey);
+		if (!dock)
+			continue;
+
+		for (; !iter.done(); iter.advance())
+		{
+			Object *member = iter.cur();
+			if (!((Thing *)member)->getTemplate()->isKindOf(SiegeMemberKindOf))
+				continue;
+
+			SpecialPowerModuleInterface *power =
+				member->findSpecialPowerModuleInterface(SiegeDeployPower);
+			if (!power)
+				continue;
+			if (!power->isReady())
+				continue;
+			if (member->testStatus(SiegeSkipStatus))
 				continue;
 			if (!dock->slot03(member->getID()))
 				break;

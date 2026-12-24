@@ -23430,5 +23430,35 @@
   "after_sha256": "b1c522d7c725277e1611ab5c873fd6713ed735e8c4f8e12f6a1e325d8a5541a6",
   "evidence": "targets/game/reverse/identity_evidence/00762f40-model-draw-particle-bones.md",
   "reason": "The old decoration has no argument but the body reads a byte argument and returns with ret 4, and the ILT order of slot 0x0003D974 contradicts the Zero Hour name with or without that argument. The owner stays; the method takes its address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001d9630.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Rva001D9630CreationHelper.cpp",
+  "old_name": "adjustVector",
+  "new_name": "rva001DA380AdjustVector",
+  "before_sha256": "e20d27fbd74b0490edabdcd282a9f99d92638fb2737267cebda3429a6f587da4",
+  "after_sha256": "8eb73c36c06c703f5d94478893a524a65eef59f0cf80c5ebe3a3a22ad6b3d438",
+  "evidence": "targets/game/reverse/identity_evidence/001d9630-method-name.md",
+  "reason": "retail calls the file-static copy at 0x001DA380; the plain name belongs to the copy at 0x00429350, so this callee carries its address"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001d9630.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Rva001D9630CreationHelper.cpp",
+  "old_name": "doStuffToObj",
+  "new_name": "rva001D9630",
+  "before_sha256": "e20d27fbd74b0490edabdcd282a9f99d92638fb2737267cebda3429a6f587da4",
+  "after_sha256": "8eb73c36c06c703f5d94478893a524a65eef59f0cf80c5ebe3a3a22ad6b3d438",
+  "evidence": "targets/game/reverse/identity_evidence/001d9630-method-name.md",
+  "reason": "retail's thunk table contradicts ?doStuffToObj@GenericObjectCreationNugget@@ with this ABI in every plausible spelling, so the method keeps its address; the source comment records the Zero Hour and BFME 2 name"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001d88c0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Rva001D88C0NuggetReallyCreate.cpp",
+  "old_name": "doStuffToObj",
+  "new_name": "rva001D9630",
+  "before_sha256": "8b817091cb0ffdddf98f69cf9487eb9dcf14236599882e510a1160e29ed20185",
+  "after_sha256": "41a297d1b046a1487f092f4c5c8e1bdcb5421cb084b358aa6acc35a2e4b69ba6",
+  "evidence": "targets/game/reverse/identity_evidence/001d9630-method-name.md",
+  "reason": "the callee landed at 0x001D9630 under its address name because retail's thunk table contradicts the doStuffToObj spelling; this caller uses the landed name"
  }
 ]
