@@ -284,7 +284,7 @@ public:
   virtual bool allow(Object *);
   KindOfMask192 m_yes, m_no;
 };
-__declspec(noinline)
+inline __declspec(noinline)
 PartitionFilterAcceptByKindOf::PartitionFilterAcceptByKindOf(
     const KindOfMask192 &a, const KindOfMask192 &b)
     : m_yes(a), m_no(b) {}

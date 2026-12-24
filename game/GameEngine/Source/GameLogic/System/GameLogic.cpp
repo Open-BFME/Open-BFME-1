@@ -2594,7 +2594,6 @@ __declspec(naked) static void populateRandomStartPosition(GameInfo *)
 // ------------------------------------------------------------------------------------------------
 /** Update the load screen progress */
 // ------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/System/GameLogicUpdateLoadProgressThunk.cpp
 // ?updateLoadProgress@GameLogic@@QAEXH@Z present-unmatched
 void GameLogic::updateLoadProgress( Int progress )
 {

@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include
 // Retail RVA 0x0015A2D0, 150 bytes; address-derived identity.
-// AIGroup::prepFollow calls this TU-private helper with start=ECX, end=EAX,
+// AIGroup::prepFollowRva0015AB50 calls this TU-private helper with start=ECX, end=EAX,
 // point=EDX. The explicitly absent-from-retail caller below retains the same
 // MSVC 7.1 private register convention; only this helper is claimed.
 // Genuine EA coordinate types follow AIGroup.cpp's Lib/BaseType.h contract.
@@ -46,7 +46,7 @@ static void Rva0015A2D0Rotate(const Coord2D *start, const Coord2D *end, Coord2D 
 }
 
 // absent-from-retail: TU-local caller that keeps the static alive and gives
-// it the private register convention the prepFollow call sites use.
+// it the private register convention the prepFollowRva0015AB50 call sites use.
 void Rva0015A2D0Caller(const Coord2D *a, const Coord2D *b, Coord2D *p, Coord2D *q)
 {
 	Rva0015A2D0Rotate(a, b, p);

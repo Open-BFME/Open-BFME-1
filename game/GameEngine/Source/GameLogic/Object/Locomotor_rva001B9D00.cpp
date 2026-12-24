@@ -113,14 +113,13 @@ public:
 	void copyMatrixAndGo(Mat12 *obj, int goal, int mode);		// 0x001B9C50
 };
 
-// 0x001B8D30, see Locomotor_rva001BC560.cpp for the name and the alias.
+// 0x001B8D30, matched C++ in LocomotorMovementSteps.cpp.
 class BfmeQ1282;
 class BfmeA1282
 {
 public:
 	void bfmeFinish1282(BfmeQ1282 *item, const Coord3D *goal, Real onPathDistToGoal, Real desiredSpeed);
 };
-#pragma comment(linker, "/alternatename:?bfmeFinish1282@BfmeA1282@@QAEXPAVBfmeQ1282@@PBUCoord3D@@MM@Z=?d_001b8d30@@YAXXZ")
 
 Real normalizeAngle(Real angle);
 
