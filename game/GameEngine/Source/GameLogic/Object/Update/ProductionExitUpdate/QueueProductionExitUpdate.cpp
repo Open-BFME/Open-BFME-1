@@ -98,11 +98,7 @@ ExitDoorType QueueProductionExitUpdate::reserveDoorForExit( const ThingTemplate*
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?unreserveDoorForExit@QueueProductionExitUpdate@@UAEXW4ExitDoorType@@@Z present-unmatched
-void QueueProductionExitUpdate::unreserveDoorForExit( ExitDoorType exitDoor )
-{
-	/* nothing */
-}
+// ?unreserveDoorForExit@QueueProductionExitUpdate@@UAEXW4ExitDoorType@@@Z: retail body 0x002D04E0 lives in game/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/QueueProductionExitInterface.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 Bool QueueProductionExitUpdate::isFreeToExit() const

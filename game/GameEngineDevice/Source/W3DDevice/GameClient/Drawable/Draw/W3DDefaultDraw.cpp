@@ -55,43 +55,12 @@
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/SabotageCommandCenterCrateCollide.cpp
-// ??0W3DDefaultDraw@@QAE@PAVThing@@PBVModuleData@@@Z present-unmatched
-W3DDefaultDraw::W3DDefaultDraw(Thing *thing, const ModuleData* moduleData) : DrawModule(thing, moduleData)
-{
-#ifdef LOAD_TEST_ASSETS
-	m_renderObject = NULL;
-	m_shadow = NULL;
-	if (!getDrawable()->getTemplate()->getLTAName().StringBase<char>::isEmpty())
-	{
-		m_renderObject = W3DDisplay::m_assetManager->Create_Render_Obj(getDrawable()->getTemplate()->getLTAName().str(), getDrawable()->getScale(), 0);
-
-		Shadow::ShadowTypeInfo shadowInfo;
-		shadowInfo.m_type=(ShadowType)SHADOW_VOLUME;
-		shadowInfo.m_sizeX=0;	//use defaults
-		shadowInfo.m_sizeY=0;
-		shadowInfo.m_offsetX=0;
-		shadowInfo.m_offsetY=0;
-  		m_shadow = TheW3DShadowManager->addShadow(m_renderObject, &shadowInfo);
-
-
-		DEBUG_ASSERTCRASH(m_renderObject, ("Test asset %s not found", getDrawable()->getTemplate()->getLTAName().str()));
-		if (m_renderObject)
-		{
-
-			W3DDisplay::m_3DScene->Add_Render_Object(m_renderObject);
-
-			m_renderObject->Set_User_Data(getDrawable()->getDrawableInfo());
-
-			Matrix3D transform;
-			///@todo: Change back to identity once we figure out why objects show up at 0,0,0
-			/// OBJECT_PILE
-//			transform.Set(Vector3(0,0,9999));
-			transform.Set(Vector3(0,0,0));
-			m_renderObject->Set_Transform(transform);
-		}
-	}
-#endif
-}
+// ??0W3DDefaultDraw@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x007513C0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DDefaultDrawConstructor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceW3DDefaultDrawMatrixSet@@YAPAXXZ absent-from-retail
+void *forceW3DDefaultDrawMatrixSet() { void (Matrix3D::*f)(const Vector3 &) = &Matrix3D::Set; return *(void **)&f; }
+// ?forceW3DDefaultDrawVtable@@YAPAXPAXABVW3DDefaultDraw@@@Z absent-from-retail
+void *forceW3DDefaultDrawVtable(void *memory, const W3DDefaultDraw &source) { return ::new (memory) W3DDefaultDraw(source); }
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

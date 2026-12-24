@@ -90,43 +90,12 @@ FireWeaponWhenDeadBehavior::~FireWeaponWhenDeadBehavior( void )
 /** The die callback. */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Behavior/FireWeaponWhenDeadBehaviorOnDie.cpp
-// ?onDie@FireWeaponWhenDeadBehavior@@ present-unmatched
-void FireWeaponWhenDeadBehavior::onDie( const DamageInfo *damageInfo )
-{
-	const FireWeaponWhenDeadBehaviorModuleData* d = getFireWeaponWhenDeadBehaviorModuleData();
-	Object *obj = getObject();
-
-	if (!isUpgradeActive())
-		return;
-
-	// right type?
-	if (!d->m_dieMuxData.isDieApplicable(getObject(), damageInfo))
-		return;
-	
-	// This will never apply until built.  Otherwise canceling construction sets it off, and killing
-	// a one hitpoint one percent building will too.
-	if( obj->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
-		return;
-
-	
-	UpgradeMaskType activation, conflicting;
-	getUpgradeActivationMasks( activation, conflicting );
-	
-	if( obj->getObjectCompletedUpgradeMask().testForAny( conflicting ) )
-	{
-		return;
-	}
-	if( obj->getControllingPlayer() && obj->getControllingPlayer()->getCompletedUpgradeMask().testForAny( conflicting ) )
-	{
-		return;
-	}
-	
-	if (d->m_deathWeapon)
-	{
-		// fire the default weapon
-	  TheWeaponStore->createAndFireTempWeapon(d->m_deathWeapon, obj, obj->getPosition());
-	}
-}
+// ?onDie@FireWeaponWhenDeadBehavior@@UAEXPBVDamageInfo@@@Z: retail body 0x001FC0B0 lives in game/GameEngine/Source/GameLogic/Object/Behavior/FireWeaponWhenDeadBehaviorOnDie.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceFireWeaponWhenDeadUpgradeMaskCtor@@YAPAXXZ absent-from-retail
+void *forceFireWeaponWhenDeadUpgradeMaskCtor(void) { UpgradeMaskType *m = new UpgradeMaskType[2]; return m; }
+// ?forceFireWeaponWhenDeadUpgradeBitsetCtor@@YAPAXXZ absent-from-retail
+void *forceFireWeaponWhenDeadUpgradeBitsetCtor(void) { std::bitset<UPGRADE_MAX_COUNT> *m = new std::bitset<UPGRADE_MAX_COUNT>[2]; return m; }
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */

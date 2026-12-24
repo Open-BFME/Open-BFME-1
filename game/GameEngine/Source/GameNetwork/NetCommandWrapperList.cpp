@@ -238,33 +238,7 @@ void NetCommandWrapperList::processWrapper(NetCommandRef *ref) {
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/NetCommandWrapperList_getReadyCommands.cpp
-// ?getReadyCommands@NetCommandWrapperList@@QAEPAVNetCommandList@@XZ present-unmatched
-NetCommandList * NetCommandWrapperList::getReadyCommands() 
-{
-	NetCommandList *retlist = newInstance(NetCommandList);
-	retlist->init();
-
-	NetCommandWrapperListNode *temp = m_list;
-	NetCommandWrapperListNode *next = NULL;
-
-	while (temp != NULL) {
-		next = temp->m_next;
-		if (temp->isComplete()) {
-			NetCommandRef *msg = NetPacket::ConstructNetCommandMsgFromRawData(temp->getRawData(), temp->getRawDataLength());
-			NetCommandRef *ret = retlist->addMessage(msg->getCommand());
-			ret->setRelay(msg->getRelay());
-
-			msg->deleteInstance();
-			msg = NULL;
-
-			removeFromList(temp);
-			temp = NULL;
-		}
-		temp = next;
-	}
-
-	return retlist;
-}
+// ?getReadyCommands@NetCommandWrapperList@@QAEPAVNetCommandList@@XZ: retail body 0x00676890 lives in game/GameEngine/Source/GameNetwork/NetCommandWrapperList_getReadyCommands.cpp; the Zero Hour body here was a second strong definition.
 
 void NetCommandWrapperList::removeFromList(NetCommandWrapperListNode *node) {
 	if (node == NULL) {
