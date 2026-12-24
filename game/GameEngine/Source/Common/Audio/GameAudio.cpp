@@ -451,94 +451,12 @@ void AudioManager::update()
 // at RVA 0x00699FD0. Retail locks the manager and binds a counted info reference.
 
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/Libraries/Source/WWVegas/WWAudio/AudioManagerAddAudioEventThunk.cpp
-// ?addAudioEvent@AudioManager@@ present-unmatched
-AudioHandle AudioManager::addAudioEvent(const AudioEventRTS *eventToAdd)
-{
-	if (((eventToAdd->getEventName()).str()[0] == 0) || eventToAdd->getEventName() == AsciiString("NoSound")) {
-		return AHSV_NoSound;
-	}
-
-#ifdef INTENSIVE_AUDIO_DEBUG
-	DEBUG_LOG(("AUDIO (%d): Received addAudioEvent('%s')", TheGameLogic->getFrame(), eventToAdd->getEventName().str()));
-#endif
-	if (!eventToAdd->getAudioEventInfo()) {
-		getInfoForAudioEvent(eventToAdd);
-		if (!eventToAdd->getAudioEventInfo()) {
-			DEBUG_CRASH(("No info for requested audio event '%s'\n", eventToAdd->getEventName().str()));
-			return AHSV_Error;
-		}
-	}
-
-	switch (eventToAdd->getAudioEventInfo()->m_soundType)
-	{
-		case AT_Music:
-			if (!isOn(AudioAffect_Music)) 
-				return AHSV_NoSound;
-			break;
-		case AT_SoundEffect:
-			if (!isOn(AudioAffect_Sound) || !isOn(AudioAffect_Sound3D)) 
-				return AHSV_NoSound;
-			break;
-		case AT_Streaming:
-			if (!isOn(AudioAffect_Speech)) 
-				return AHSV_NoSound;
-			break;
-	}
-
-	// if we're currently playing uninterruptable speech, then disallow the addition of this sample
-	if (getDisallowSpeech() && eventToAdd->getAudioEventInfo()->m_soundType == AT_Streaming) {
-		return AHSV_NoSound;
-	}
-
-
-	AudioEventRTS *audioEvent = MSGNEW("AudioEventRTS") AudioEventRTS(*eventToAdd);		// poolify
-	audioEvent->setPlayingHandle( allocateNewHandle() );
-	audioEvent->generateFilename();	// which file are we actually going to play?
-	((AudioEventRTS*)eventToAdd)->setPlayingAudioIndex( audioEvent->getPlayingAudioIndex() );
-	audioEvent->generatePlayInfo();	// generate pitch shift and volume shift now as well
-
-	std::list<std::pair<AsciiString, Real> >::iterator it;
-	for (it = m_adjustedVolumes.begin(); it != m_adjustedVolumes.end(); ++it) {
-		if (it->first == audioEvent->getEventName()) {
-			audioEvent->setVolume(it->second);
-			break;
-		}
-	}
-	
-	if (!audioEvent->getUninterruptable()) {
-		if (!shouldPlayLocally(audioEvent)) {
-			releaseAudioEventRTS(audioEvent);
-			return AHSV_NotForLocal;
-		}
-	}
-
-	// cull muted audio
-	if (audioEvent->getVolume() < TheAudio->getAudioSettings()->m_minVolume) {
-#ifdef INTENSIVE_AUDIO_DEBUG
-		DEBUG_LOG((" - culled due to muting (%d).\n", audioEvent->getVolume()));
-#endif
-		releaseAudioEventRTS(audioEvent);
-		return AHSV_Muted;
-	}
-
-	AudioType type = eventToAdd->getAudioEventInfo()->m_soundType;
-	if (type == AT_Music) 
-	{
-		m_music->addAudioEvent(audioEvent);
-	} 
-	else 
-	{
-		//Possible to nuke audioEvent inside.
-		m_sound->addAudioEvent(audioEvent);
-	}
-
-	if( audioEvent )
-	{
-		return audioEvent->getPlayingHandle();
-	}
-	return AHSV_NoSound;
-}
+// ?addAudioEvent@AudioManager@@UAEIPBVAudioEventRTS@@@Z: retail body 0x006B9A40 lives in game/GameEngine/Source/Common/Audio/AudioManagerAddAudioEventThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceAudioEventGetUninterruptable@@YAPAXXZ absent-from-retail
+void *forceAudioEventGetUninterruptable() { Bool (AudioEventRTS::*f)(void) const = &AudioEventRTS::getUninterruptable; return *(void **)&f; }
+// ?forceAudioEventSetPlayingAudioIndex@@YAPAXXZ absent-from-retail
+void *forceAudioEventSetPlayingAudioIndex() { void (AudioEventRTS::*f)(Int) = &AudioEventRTS::setPlayingAudioIndex; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 // BFME const-event isValidAudioEvent is owned by AudioManagerIsValidAudioEvent.cpp
