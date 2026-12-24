@@ -3766,6 +3766,46 @@ def vbtable_problem(sym, base):
     return None
 
 
+GUARD_RE = re.compile(r"^\?\?_B\?\d\?(\?.+Z)@51$")
+
+
+def guard_problem(sym, base, others):
+    """None when the retail image proves the initialization guard ??_B?1?<F>@51 of a
+    function-local static at BASE, else why not. The compiler makes the word and its
+    name, so it can have neither a data row nor an address in the name, but only two
+    pieces of code can touch it: F itself, and the 14-byte unwind helper that clears
+    bit 0 when the initializer throws. So F must be one matched, non-generated row,
+    and every occurrence of BASE in the image must be an operand inside F's extent or
+    of the one such helper. OTHERS, the names already recorded at BASE, may only be
+    stand-ins that spell BASE itself (`g_Va012EF538`); a real name there wins."""
+    import dir32_record_guard
+    function = GUARD_RE.match(sym).group(1)
+    rows = [row for row in load_all_function_rows() if row["name"] == function]
+    if len(rows) != 1 or not dir32_record_guard.authored_row(
+            rows[0].get("source") or "", rows[0].get("status") or "", function, rows[0].get("notes") or ""):
+        return f"{function} is not one matched, non-generated row, so it proves no guard"
+    for other in others:
+        encoded = ENCODED_ADDRESS_RE.search(other.split("@", 1)[0])
+        if not encoded or int(encoded.group(1), 16) != base:
+            return f"retail 0x{base:08X} is already recorded as {other}, a name that is no address stand-in"
+    image, image_sections = exe_image()
+    word = struct.pack("<I", base)
+    helper = b"\xa1" + word + b"\x83\xe0\xfe\xa3" + word + b"\xc3"
+    start = rva_to_file_offset(image_sections, int(rows[0]["target_rva"], 16))
+    end = start + int(rows[0]["target_size"])
+    cleanup = image.find(helper)
+    if cleanup < 0 or image.find(helper, cleanup + 1) >= 0:
+        return f"retail has no single unwind helper that clears bit 0 of 0x{base:08X}, so it is no guard"
+    inside, at = 0, image.find(word)
+    while at >= 0:
+        if start <= at and at + 4 <= end:
+            inside += 1
+        elif at not in (cleanup + 1, cleanup + 9):
+            return f"retail also holds 0x{base:08X} outside {function} and its unwind helper"
+        at = image.find(word, at + 1)
+    return None if inside else f"{function} does not reference 0x{base:08X}"
+
+
 def unrecorded_dir32_problem(sym, base, identities, symbol_map=None):
     """None when an address-resolved identity backs a DIR32 to a name the record
     does not hold yet, else why not. A fresh decorated name is otherwise a free
@@ -3777,6 +3817,8 @@ def unrecorded_dir32_problem(sym, base, identities, symbol_map=None):
         return (f"the data ledger places {sym} at 0x{data[sym]:08X}, "
                 f"not at 0x{base:08X}")
     others = sorted(at.get(base, set()) - {sym})
+    if GUARD_RE.match(sym):
+        return guard_problem(sym, base, others)
     # A matched data row is already an owned identity, not a proposed alias.
     # Historical DIR32 names at the same address must not hide that ownership.
     # Keep the encoded-address check below, even for ledger-owned data.

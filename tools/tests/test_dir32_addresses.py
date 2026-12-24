@@ -272,3 +272,57 @@ def test_a_vbtable_with_relocations_or_a_recorded_owner_fails(monkeypatch, tmp_p
     assert "not a plain table" in _vbtable(monkeypatch, tmp_path, VBTABLE_VA, relocs=1)
     assert "already recorded" in _vbtable(monkeypatch, tmp_path, VBTABLE_VA,
                                           recorded={VBTABLE_VA: {"??_8GhostObject@@7B@"}})
+
+
+GUARDED = "?getModuleNameKey@ObjectSMCHelper@@UBE?AW4NameKeyType@@XZ"
+GUARD = f"??_B?1?{GUARDED}@51"
+GUARD_VA, KEY_VA = 0x012EF570, 0x012EF56C
+
+
+def _guard(monkeypatch, base=GUARD_VA, sym=GUARD, recorded=("?g_Va012EF570@@3IA",),
+           helper=True, extra=b"", rows=1, source="game/Object.cpp"):
+    """Judge SYM at BASE. Retail's F (0x40 B at 0x10) tests and sets the guard, then writes
+    and reads the key beside it; the unwind helper is at 0x60, EXTRA at 0x80."""
+    word, key = GUARD_VA.to_bytes(4, "little"), KEY_VA.to_bytes(4, "little")
+    image = bytearray(0x100)
+    image[0x10:0x10 + 22] = b"\x8a\x0d" + word + b"\x09\x05" + word + b"\xa3" + key + b"\xa1" + key
+    if helper:
+        image[0x60:0x6E] = b"\xa1" + word + b"\x83\xe0\xfe\xa3" + word + b"\xc3"
+    image[0x80:0x80 + len(extra)] = extra
+    row = {"name": GUARDED, "target_rva": "0x10", "target_size": "64", "source": source,
+           "status": "matched", "notes": ""}
+    monkeypatch.setattr(build, "load_all_function_rows", lambda: [row] * rows)
+    monkeypatch.setattr(build, "exe_image", lambda: (bytes(image), None))
+    monkeypatch.setattr(build, "rva_to_file_offset", lambda _sections, rva: rva)
+    return build.unrecorded_dir32_problem(sym, base, ({base: set(recorded)}, {}))
+
+
+def test_a_guard_only_its_function_and_unwind_helper_touch_passes(monkeypatch):
+    assert _guard(monkeypatch) is None
+    assert _guard(monkeypatch, recorded=()) is None
+
+
+@pytest.mark.parametrize("base", [KEY_VA, GUARD_VA + 4, 0x012EF538])
+def test_a_guard_at_a_wrong_address_fails(monkeypatch, base):
+    # KEY_VA is the static the guard protects: only F touches it, but no helper clears it.
+    assert "no single unwind helper" in _guard(monkeypatch, base=base, recorded=())
+
+
+def test_the_guard_of_another_function_fails(monkeypatch):
+    other = GUARD.replace("ObjectSMCHelper", "ObjectDefectionHelper")
+    assert "not one matched" in _guard(monkeypatch, sym=other)
+
+
+def test_a_word_other_code_reads_is_no_guard(monkeypatch):
+    assert "outside" in _guard(monkeypatch, extra=b"\xa1" + GUARD_VA.to_bytes(4, "little"))
+
+
+def test_a_guard_needs_one_authored_row_and_an_unwind_helper(monkeypatch):
+    assert "not one matched" in _guard(monkeypatch, rows=2)
+    assert "not one matched" in _guard(monkeypatch, source="game/gen_asm/Object.asm")
+    assert "no single unwind helper" in _guard(monkeypatch, helper=False)
+
+
+def test_a_guard_cannot_displace_a_real_name(monkeypatch):
+    assert "already recorded" in _guard(monkeypatch, recorded=("?TheKey@@3IA",))
+    assert "already recorded" in _guard(monkeypatch, recorded=("?g_Va012EF538@@3IA",))
