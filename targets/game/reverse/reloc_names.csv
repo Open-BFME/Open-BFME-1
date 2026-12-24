@@ -223,7 +223,7 @@ _WinMain@16,0x000600F0,1319,inputs/toolchains/vs2003/Program Files/Microsoft Vis
 ?phase004085F0@PathfindZoneManager@@AAEXPAPAVPathfindCell@@ABUIRegion2D@@@Z,0x004085F0,979,game/GameEngine/Source/GameLogic/AI/PathfindZoneManagerDispatch00408CD0.cpp,reloc-derived;call-sites=1;identity=real
 ??0Rva006E1700Base@@QAE@XZ,0x0040B190,25,game/GameEngine/Source/Common/Rva006E1700Ctor.cpp,reloc-derived;call-sites=1;identity=generated
 ??0BfmeObjEE@@QAE@XZ,0x0040F260,508,game/GameEngineDevice/Source/W3DDevice/GameClient/Gen006EF850Constructor.cpp,reloc-derived;call-sites=1;identity=real
-?calcPhysicsXformHoverOrWings@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z,0x00410E10,195,game/GameEngine/Source/GameClient/Drawable.cpp,reloc-derived;call-sites=1;identity=real
+?rva00410E10@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z,0x00410E10,195,game/GameEngine/Source/GameClient/Drawable.cpp,reloc-derived;call-sites=1;identity=real
 ?j_00039301@@YAXXZ,0x00417AE0,366,game/GameEngine/Source/GameLogic/Object/ObjectRva001CD6B0DamageStateConditions.cpp,reloc-derived;call-sites=1;identity=real
 ?d_004237e0@@YAXXZ,0x004237E0,716,game/GameEngine/Source/GameClient/EvaUpdate.cpp,reloc-derived;call-sites=1;identity=real
 ?_M_bkt_num_key@?$hashtable@U?$pair@$$CBVAsciiString@@PAURva00424D30Value@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAURva00424D30Value@@@_STL@@@2@U?$equal_to@VAsciiString@@@5@V?$allocator@U?$pair@$$CBVAsciiString@@PAURva00424D30Value@@@_STL@@@2@@_STL@@ABEIABVAsciiString@@I@Z,0x00423DB0,41,game/GameEngine/Source/Common/STLAsciiStringPtrHashtableInsertUniqueNoresize00424D30.cpp,reloc-derived;call-sites=1;identity=generated

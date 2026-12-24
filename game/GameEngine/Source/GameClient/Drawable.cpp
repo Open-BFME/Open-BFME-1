@@ -40,6 +40,12 @@
 // offsets (0x145/0x146); declare it out of line instead, so this unit emits no COMDAT
 // copy unlike retail's 0x00410BA0 (BFME reads 0x3AD/0x3AE).
 #define isDrawableEffectivelyHidden() isDrawableEffectivelyHidden() const; Bool zhInlineIsDrawableEffectivelyHidden()
+// The LOCO_WINGS case calls 0x00410E10, a BFME-only body: it is not Zero Hour's
+// hover-or-wings transform, and the ILT order contradicts that name there. Declare
+// the address-named method beside Zero Hour's.
+#define calcPhysicsXformHoverOrWings(locomotor, info) \
+	rva00410E10(locomotor, info); \
+	void calcPhysicsXformHoverOrWings(locomotor, info)
 // Retail imports msvcr71!_strcmpi, not _stricmp: route the local and
 // BitFlags.h stricmp uses to retail's spelling before any header sees them.
 // (No windows.h reorder here: PreRTS.h owns the platform include sequence.
@@ -96,6 +102,7 @@ private: \
 public:
 #include "Common/DynamicAudioEventInfo.h"
 #include "GameClient/Drawable.h"
+#undef calcPhysicsXformHoverOrWings
 #pragma pop_macro("MEMORY_POOL_GLUE_WITHOUT_GCMP")
 
 #include "Common/AudioEventInfo.h"
@@ -1338,7 +1345,7 @@ Bool Drawable::calcPhysicsXform(PhysicsXformInfo& info)
 					hasPhysicsXform = true;
 					break;
 				case LOCO_WINGS:
-					calcPhysicsXformHoverOrWings((const Locomotor *)locomotor, info);
+					rva00410E10((const Locomotor *)locomotor, info);
 					hasPhysicsXform = true;
 					break;
 				case LOCO_THRUST:	

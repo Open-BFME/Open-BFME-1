@@ -1,33 +1,35 @@
-// ?rva00538530@BfmeAptScreenOnlineCustomMatch@@QAEXXZ
-// partial score=0.93 date=2026-09-20
+// ?UpdatePings@AptOnlineCustomMatch@@AAEXXZ
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/stringinline
 // stlport
 //
-// BfmeAptScreenOnlineCustomMatch ping labels, retail 0x00538530, 279 bytes.
-// The caller and the two format strings identify this as the Host and Join
-// gadget ping update. The slot layout places the integer ping at +0x54.
-// Retail passes the loop index as the third sprintf argument and caches its
-// IAT target in EBX. This body preserves that semantic argument and explicit
-// import-pointer call; the remaining mismatch is a four-byte pointer spill.
+// AptOnlineCustomMatch::UpdatePings, retail 0x00538530, 279 bytes: gives each of
+// the staging room's eight slots its connection image in the host or join screen
+// (no image for a slot without a human).
+//
+// Name: open-bfme-2's matched AptOnlineCustomMatch::UpdatePings (its 0x0059ED8B)
+// walks the same eight slots and picks the image from the same slot ping. As a
+// private member the decorated name fits thunk 0x00014709 exactly
+// (tools/ilt_oracle.py: CONFIRMED); public and protected do not fit.
 
 #include "StringInline.h"
 
 typedef bool Bool;
 
-extern "C" void _ReadWriteBarrier( void );
-#pragma intrinsic( _ReadWriteBarrier )
+extern "C" __declspec( dllimport ) int __cdecl sprintf( char *destination, const char *format, ... );
 
-extern "C" int (__cdecl *_imp__sprintf)(
-	char *destination, const char *format, ... );
+class GameSpyGameSlot;
 
 class GameSlot
 {
 public:
 	virtual void slot0() = 0;
 	virtual void slot1() = 0;
-	virtual void *slot2() = 0;
+	virtual GameSpyGameSlot *getGameSpySlot() = 0;
 
 	Bool isHuman() const;
+
+private:
+	unsigned char m_unmodelled04[ 0x40 ];
 };
 
 class GameSpyGameSlot : public GameSlot
@@ -37,6 +39,9 @@ private:
 	AsciiString m_login;
 	AsciiString m_locale;
 	AsciiString m_pingString;
+public:
+	int getPingAsInt() const { return m_ping; }
+private:
 	int m_ping;
 };
 
@@ -69,13 +74,14 @@ public:
 
 extern GameSpyInfo *TheGameSpyInfo;
 
+struct Rva00579160Manager;
+extern Rva00579160Manager *Rva00579160TheManager;
+
 class BfmeThingBIF
 {
 public:
-	void bfmeGoBIF( void *what, void *out );
+	void bfmeGoBIF( void *name, void *image );
 };
-
-extern BfmeThingBIF *Rva00579160TheManager;
 
 class BfmeAptScreenPickByThreshold
 {
@@ -112,43 +118,47 @@ public:
 	virtual void slot9() = 0;
 	virtual void slot10() = 0;
 	virtual void slot11() = 0;
-	virtual Bool selectHostFormat() = 0;
+	virtual Bool isHost() = 0;
 };
 
-class BfmeAptScreenOnlineCustomMatch : public BfmeAptGameWindow,
+class AptOnlineCustomMatch : public BfmeAptGameWindow,
 	public BfmeAptScreenSecondary
 {
-public:
-	void rva00538530();
+private:
+	void UpdatePings();
 };
 
-void BfmeAptScreenOnlineCustomMatch::rva00538530()
+void AptOnlineCustomMatch::UpdatePings()
 {
-	GameSpyStagingRoom *room = 0;
-	if ( TheGameSpyInfo )
-		room = TheGameSpyInfo->getCurrentStagingRoom();
+	if ( !TheGameSpyInfo )
+		return;
+	GameSpyStagingRoom *room = TheGameSpyInfo->getCurrentStagingRoom();
 	if ( !room )
 		return;
 
-	const char *format;
-	Bool hostFormat = selectHostFormat();
-	_ReadWriteBarrier();
-	format = (const char *)0x01107308;
-	if ( !hostFormat )
-		format = (const char *)0x01107334;
-	int (__cdecl *formatter)( char *, const char *, ... ) = _imp__sprintf;
+	const char *format = isHost() ? "OnlineCustomMatch/Host_Gadget/Host/Pings/%d"
+		: "OnlineCustomMatch/Join_Gadget/Join/Pings/%d";
 	for ( int i = 0; i < 8; ++i )
 	{
 		GameSlot *slot = room->getSlot( i );
 		if ( !slot )
 			continue;
-		GameSpyGameSlot *gameSlot = (GameSpyGameSlot *)slot->slot2();
-		char buffer[ 0x58 ];
-		formatter( buffer, format, i );
-		void *image = 0;
-		if ( slot->isHuman() )
-			image = picker()->pick( *(int *)((char *)gameSlot + 0x54) );
-		AsciiString label( buffer );
-		Rva00579160TheManager->bfmeGoBIF( &label, image );
+
+		GameSpyGameSlot *gameSpySlot = slot->getGameSpySlot();
+		char buffer[ 88 ];
+		sprintf( buffer, format, i );
+
+		Bool human = slot->isHuman();
+		void *image;
+		if ( human )
+		{
+			int ping = gameSpySlot->getPingAsInt();
+			image = picker()->pick( ping );
+		}
+		else
+			image = 0;
+
+		AsciiString name( buffer );
+		((BfmeThingBIF *)Rva00579160TheManager)->bfmeGoBIF( &name, image );
 	}
 }

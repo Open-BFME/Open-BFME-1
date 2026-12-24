@@ -4,7 +4,7 @@ class BfmeE1037;
 
 // Matched callee rows (callees.py, via ILT): operator new,
 // T1Derived_005E9540 ctor, rva002323B0FindBannerCarrierUpdate,
-// BannerCarrierUpdate::rva00284810, Rva000AF960Object::addFlags/removeFlags.
+// BannerCarrierUpdate::rva00284810.
 class Object;
 class Module;
 class BannerCarrierObjectName;
@@ -71,30 +71,4 @@ void BfmeH1037::bfmeGo1037H(void)
 {
 	if (WaitForSingleObject(m_bfmeHandle, -1) != 0)
 		Rva007EB810Get()->report("Error entering critical section\n");
-}
-
-class Rva000AF960Object
-{
-public:
-	void addFlags(unsigned int n);
-	void removeFlags(unsigned int n);
-};
-
-class BfmeI1037
-{
-public:
-	void bfmeGo1037I(char f);
-
-	char m_bfmePad[0x98];
-	int m_bfmeFlags;
-};
-
-void BfmeI1037::bfmeGo1037I(char f)
-{
-	m_bfmeFlags |= 2;
-
-	if (f != 0)
-		((Rva000AF960Object *)this)->addFlags(1);
-	else
-		((Rva000AF960Object *)this)->removeFlags(1);
 }
