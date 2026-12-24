@@ -84,13 +84,12 @@ static const char *TheLocomotorSetNames[] =
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Contain/RiderChangeContainModuleData_ctor_Thunk.cpp
-// ??0RiderChangeContainModuleData@@QAE@XZ present-unmatched
-RiderChangeContainModuleData::RiderChangeContainModuleData()
-{
-	m_scuttleFrames = 0;
-	m_scuttleState = MODELCONDITION_TOPPLED;
-}
+// ??0RiderChangeContainModuleData@@QAE@XZ: retail body 0x00268120 lives in game/GameEngine/Source/GameLogic/Object/Contain/RiderChangeContainModuleData_ctor_Thunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceRiderChangeContainRiderInfoCtor@@YAXPAURiderInfo@@@Z absent-from-retail
+void forceRiderChangeContainRiderInfoCtor(RiderInfo *p) { RiderInfo r[2]; *p = r[1]; }
+// ?forceRiderChangeContainModuleDataVtable@@YAXPAXABVRiderChangeContainModuleData@@@Z absent-from-retail
+void forceRiderChangeContainModuleDataVtable( void *place, const RiderChangeContainModuleData &other ) { ::new (place) RiderChangeContainModuleData( other ); }
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

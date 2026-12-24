@@ -221,22 +221,10 @@ public:
 /******************** Start of W3DProjectedShadowManager implementation ***********************/
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DProjectedShadowManagerConstructor.cpp
 
-// ??1W3DProjectedShadowManager@@UAE@XZ present-unmatched
-W3DProjectedShadowManager::~W3DProjectedShadowManager(void)
-{
-
-	ReleaseResources();
-	m_dynamicRenderTarget = NULL;
-	m_renderTargetHasAlpha = FALSE;
-	delete m_shadowContext;
-	REF_PTR_RELEASE(m_shadowCamera);
-	delete m_W3DShadowTextureManager;
-	m_W3DShadowTextureManager = NULL;
-
-	//all shadows should be freed up at this point but check anyway
-	DEBUG_ASSERTCRASH(m_shadowList == NULL, ("Destroy of non-empty projected shadow list"));
-	DEBUG_ASSERTCRASH(m_decalList == NULL, ("Destroy of non-empty projected decal list"));
-}
+// ??1W3DProjectedShadowManager@@UAE@XZ: retail body 0x007B4E40 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DProjectedShadowManagerDestructor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceW3DProjectedShadowTextureManagerDelete@@YAXPAVW3DShadowTextureManager@@@Z absent-from-retail
+void forceW3DProjectedShadowTextureManagerDelete(W3DShadowTextureManager *manager) { delete manager; }
 
 // ?reset@W3DProjectedShadowManager@@QAEXXZ present-unmatched
 void W3DProjectedShadowManager::reset( void )

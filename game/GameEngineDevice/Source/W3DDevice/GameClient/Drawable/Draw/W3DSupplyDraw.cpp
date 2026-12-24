@@ -37,10 +37,7 @@
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DSupplyDrawConstructors.cpp
-// ??0W3DSupplyDrawModuleData@@QAE@XZ present-unmatched
-W3DSupplyDrawModuleData::W3DSupplyDrawModuleData() 
-{
-}
+// ??0W3DSupplyDrawModuleData@@QAE@XZ: retail body 0x0077DD50 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DSupplyDrawConstructors.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ??1W3DSupplyDrawModuleData@@UAE@XZ present-unmatched
@@ -49,28 +46,21 @@ W3DSupplyDrawModuleData::~W3DSupplyDrawModuleData()
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?buildFieldParse@W3DSupplyDrawModuleData@@ present-unmatched
-void W3DSupplyDrawModuleData::buildFieldParse(MultiIniFieldParse& p) 
+// ?buildFieldParse@W3DSupplyDrawModuleData@@SAXAAVMultiIniFieldParse@@@Z: retail body 0x0077DB40 lives in game/GameEngine/Source/Common/WideBuildFieldParse.cpp; the Zero Hour body here was a second strong definition.
+
+//-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------
+// ??0W3DSupplyDraw@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x0077DB70 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DSupplyDrawConstructors.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only user of the class vftable here; a derived probe's
+// vftable keeps the inline virtual rows emitted without copying the module.
+struct W3DSupplyDrawEmissionProbe : public W3DSupplyDraw
 {
-  W3DModelDrawModuleData::buildFieldParse(p);
-
-	static const FieldParse dataFieldParse[] = 
-	{
-		{ "SupplyBonePrefix", INI::parseAsciiString, NULL, offsetof(W3DSupplyDrawModuleData, m_supplyBonePrefix) },
-
-		{ 0, 0, 0, 0 }
-	};
-  p.add(dataFieldParse);
-}
-
-//-------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DSupplyDrawConstructors.cpp
-// ??0W3DSupplyDraw@@QAE@PAVThing@@PBVModuleData@@@Z present-unmatched
-W3DSupplyDraw::W3DSupplyDraw( Thing *thing, const ModuleData* moduleData ) : W3DModelDraw( thing, moduleData )
-{	 
-	m_totalBones = -1;
-	m_lastNumberShown = 0;
+	W3DSupplyDrawEmissionProbe( Thing *thing, const ModuleData *moduleData ) : W3DSupplyDraw( thing, moduleData ) { }
+};
+// ?forceW3DSupplyDrawVirtuals@@YAXPAXPAVThing@@PBVModuleData@@@Z absent-from-retail
+void forceW3DSupplyDrawVirtuals( void *place, Thing *thing, const ModuleData *moduleData )
+{
+	::new (place) W3DSupplyDrawEmissionProbe( thing, moduleData );
 }
 
 //-------------------------------------------------------------------------------------------------
