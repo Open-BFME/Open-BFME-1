@@ -22770,5 +22770,25 @@
   "after_sha256": "1dd16742fc9779965e9418acaa19b5fa4ff8e2f47b67475a224937fd21a8a25c",
   "evidence": "targets/game/reverse/identity_evidence/003fd7d0-computepointonpath-locomotor-parameter.md",
   "reason": "The parameter type follows the pinned name on the thunk 0x00008A9E that the matched callers link against. The spelling with Locomotor is refused by the thunk table. The body still calls Locomotor::getPreferredHeight."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00894380.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/SkirmishScreenUpdateProfileDisplay.cpp",
+  "old_name": "g_bfmeHolderBU",
+  "new_name": "Rva012B8054Image",
+  "before_sha256": "5758308cde480bfd58cc14fd6d1326e0e40941356629e4171bb93b1c5afc09be",
+  "after_sha256": "d01f14724c1834ab61c324acc46df82957524378b9bf010d1016549c19fc34f7",
+  "evidence": "targets/game/reverse/identity_evidence/00894380-end-materialization.md",
+  "reason": "The draft of 0x00894380 (saved input playback; now in AptTick00894660.cpp) and the new source of 0x0057A470 (skirmish profile display) are unrelated functions. Git pairs the deleted draft with the added file; no name was changed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00894380.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/SkirmishScreenUpdateProfileDisplay.cpp",
+  "old_name": "method",
+  "new_name": "_bfme_updateProfileDisplay",
+  "before_sha256": "5758308cde480bfd58cc14fd6d1326e0e40941356629e4171bb93b1c5afc09be",
+  "after_sha256": "d01f14724c1834ab61c324acc46df82957524378b9bf010d1016549c19fc34f7",
+  "evidence": "targets/game/reverse/identity_evidence/00894380-end-materialization.md",
+  "reason": "The draft of 0x00894380 (saved input playback; now in AptTick00894660.cpp) and the new source of 0x0057A470 (skirmish profile display) are unrelated functions. Git pairs the deleted draft with the added file; no name was changed."
  }
 ]

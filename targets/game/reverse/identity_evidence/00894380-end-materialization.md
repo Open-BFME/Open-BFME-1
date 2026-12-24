@@ -50,3 +50,10 @@ The BFME 2 donor was read directly from local Git history at commit `2678ee53b7`
 Reopening the remaining residue needs a measured source or compiler-context explanation for both initial end materializations and their different live-register contexts. Neither exact assembly nor exhaustion of all possible C++ forms is claimed. The required target byte gate remains a failure, so there is no ledger conversion or recovered-byte claim.
 
 The repository tool banked the final body and wrote exactly one partial verdict. Reprobing the actual bank path still reports 728 bytes with 124 differences. Its immutable attempt archive is byte-identical to the bank. Post-banking raw checks are build/apt00894380/final-bank-probe.log, build/apt00894380/final-bank-target-gate.log, build/apt00894380/final-bank-helper-gate.log, build/apt00894380/final-bank-name-regression.log, build/apt00894380/final-bank-class-gate.log and build/apt00894380/final-check-csv.log. The target gate fails; the existing helper gate, name preservation, class gate and CSV check pass. build/apt00894380/final-artifact-check.log verifies the immutable archive and the single added verdict. The ordinary whitespace check flags the tool-appended CRLF log terminator; the read-only check with `core.whitespace=cr-at-eol` passes, and the tool-owned log was not rewritten. All trial evidence remains available for collection, and no background task remains running.
+
+**Draft and rename check.** The finished draft of 0x00894380 is deleted, because its body now lives in
+`game/Libraries/Source/Apt/AptTick00894660.cpp`. Over a range that also adds
+`game/GameEngine/Source/GameClient/GUI/SkirmishScreenUpdateProfileDisplay.cpp` (0x0057A470), git reports the two
+files as a rename. They are different functions at different addresses: `g_bfmeHolderBU` and `method` belong to the
+draft, `Rva012B8054Image` and `_bfme_updateProfileDisplay` to the new file. The two entries in
+`name_corrections.json` record that no name was replaced.
