@@ -22820,5 +22820,15 @@
   "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
   "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
   "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008d0080.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp",
+  "old_name": "Pool",
+  "new_name": "Rva00899560Pool",
+  "before_sha256": "ec78a06d517eaf199c400f420d873e692d2451bfee91f8c5979f19566ee0b4bd",
+  "after_sha256": "5c48afba92374b79ef6e13953d81f942cc695f31bf55421fafd26f0aa4a8e0fc",
+  "evidence": "targets/game/reverse/identity_evidence/008d0080-idle-pool-name.md",
+  "reason": "the type is part of the mangled name of g_rva8CD130IdleHook and the ledger pins that variable with Rva00899560Pool"
  }
 ]
