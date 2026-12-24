@@ -22,8 +22,6 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-
-
 typedef Int ObjectID;
 
 #define NULL 0
@@ -35,7 +33,13 @@ struct Coord3D
 	Real y;
 	Real z;
 
+	Coord3D() {}
+	Coord3D(const Coord3D &that) : x(that.x), y(that.y), z(that.z) {}
 	void normalize();
+	void scale(Real factor) { x *= factor; y *= factor; z *= factor; }
+	void add(const Coord3D *that) { x += that->x; y += that->y; z += that->z; }
+	void set(const Coord3D *that) { x = that->x; y = that->y; z = that->z; }
+	Real length() const { return (Real)sqrt(x * x + y * y + z * z); }
 };
 
 // The opaque position-delta helper at 0x00148990 returns this view.
@@ -100,6 +104,8 @@ public:
 	unsigned char m_pad[0x44];
 	Real m_unknown44;
 };
+
+class LocomotorSet;
 
 class AIUpdateInterface
 {
@@ -189,7 +195,13 @@ public:
 	virtual void slot82();
 	virtual Rva00148C70AIPartner *slot83();
 
-	unsigned char m_pad004[0x1cc - 4];
+	const LocomotorSet &getLocomotorSet() const
+	{
+		return *reinterpret_cast<const LocomotorSet *>(m_locomotorSet);
+	}
+
+	unsigned char m_pad004[0x1a8 - 4];
+	unsigned char m_locomotorSet[0x1cc - 0x1a8];
 	Locomotor *m_curLocomotor;
 };
 
@@ -209,17 +221,22 @@ public:
 		return m_template;
 	}
 
+	void getUnitDirectionVector3D(Coord3D &direction) const;
+	Bool isSignificantlyAboveTerrain() const;
+
 	const Coord3D *getPosition() const
 	{
 		return &m_cachedPos;
 	}
+
+	const Coord3D &getPositionRef() const { return m_cachedPos; }
 
 	Real getOrientation() const
 	{
 		return m_cachedAngle;
 	}
 
-private:
+public:
 	void *_vptr;
 	const ThingTemplate *m_template;
 	unsigned char m_transform[0x30];
@@ -235,6 +252,8 @@ public:
 	{
 		return getTemplateLocal()->getKindOfWord(word);
 	}
+
+	Coord3D bfmeDelta(const Coord3D *point) const;
 
 	ObjectID getID() const
 	{
@@ -354,12 +373,6 @@ private:
 
 #include "../../../Include/Common/Enums/DistanceCalculationType.h"
 
-
-
-
-
-
-
 class PartitionManager
 {
 };
@@ -387,6 +400,9 @@ public:
 	Real getNoFlyZoneHeight(Real x, Real y);
 	Int rva00149130SampleAirspace(Object *object, const Coord3D *position,
 		Coord3D *result);
+	Bool rva00149470ComputePath(Object *object, const Coord3D *destination,
+		class Rva00149470Route *route, const UnsignedInt *flags,
+		const Coord3D *firstPoint, Bool adjust);
 };
 
 // ?rva00148C70SeparationPush@AerialPathfinder@@QAE_NPAVObject@@PBUCoord3D@@PAMPAU3@@Z
@@ -601,4 +617,319 @@ Int AerialPathfinder::rva00149130SampleAirspace(Object *object,
 	result->z += best;
 	rva00148C70SeparationPush(object, position, &best, result);
 	return best > 0.0f;
+}
+
+class Pathfinder
+{
+public:
+	Bool adjustDestination(Object *object, const LocomotorSet &locomotors,
+		Coord3D *destination, const Coord3D *group);
+	void removeGoal(Object *object);
+	void updateGoal(Object *object, const Coord3D *goal, Int layer,
+		const char *file, Int line);
+};
+
+class AI
+{
+public:
+	Pathfinder *pathfinder() const { return m_pathfinder; }
+
+private:
+	unsigned char m_pad00[0xc];
+	Pathfinder *m_pathfinder;
+};
+extern AI *TheAI;
+
+class GameLogic
+{
+public:
+	Object *bfmeFind1011(Int id);
+};
+extern GameLogic *TheGameLogic;
+
+// The spline that the caller hands in; Rva002BC260GoalOwner embeds one.
+class Rva00149470Route
+{
+public:
+	virtual void slot00();
+	virtual void slot04();
+	virtual void configure(Int a, Int b, Real c, Real d, Int e, Int f);
+	virtual void clear();
+	virtual void insert(const Coord3D *point);
+	virtual void slot14();
+	virtual void append(const Coord3D *point);
+
+	unsigned char m_pad04[0x18 - 4];
+	Real m_distance;
+	unsigned char m_pad1c[0x48 - 0x1c];
+	Coord3D m_result;
+};
+
+class Rva002BC260Goal
+{
+public:
+	void finalize();
+};
+
+class Rva003A2270Owner
+{
+public:
+	Bool find(const Coord3D &point, Real range);
+};
+
+class Rva003A1D00Owner
+{
+public:
+	void extrapolate();
+};
+
+class BfmeMgrGK
+{
+public:
+	char bfmeCheckGK(BfmeObjGK *query, Int unknown, Int closest);
+};
+extern BfmeMgrGK *g_bfmeMgrGK;
+
+Real normalizeAngle(Real angle);
+
+class Rva00149470Id
+{
+public:
+	Rva00149470Id() : m_data(0) {}
+	Rva00149470Id(const Rva00149470Id &that) : m_data(that.m_data) {}
+	Rva00149470Id &operator=(const Rva00149470Id &that) { m_data = that.m_data; return *this; }
+	const char *name() const { return 0; }
+	void *m_data;
+};
+inline Bool Rva00149470EnumV(Int index, Rva00149470Id id) { return false; }
+inline Rva00149470Id Rva00149470First() { return Rva00149470Id(); }
+struct Rva00149470Scope
+{
+	Rva00149470Scope() {}
+	~Rva00149470Scope() {}
+};
+
+inline Real Rva00149470Cap(Real extension)
+{
+	return 1500.0f < extension ? 1500.0f : extension;
+}
+
+// A string handed over by value. The call below is compiled out, but its
+// argument decides the shape of the early exits: they restore fs before the pops.
+class Rva00149470Text
+{
+public:
+	Rva00149470Text(const char *text);
+	Rva00149470Text(const Rva00149470Text &that);
+	~Rva00149470Text();
+	Int m_data;
+};
+void rva00149470Report(Rva00149470Text text, ...);
+
+// Writes a statement in two arms that the compiler merges again. Its uses count
+// twice in the stack layout, which puts target below delta as in retail.
+#define RVA00149470_BOTH(bound, statement) \
+	if ((Int)object < bound) { statement } else { statement }
+
+// ?rva00149470ComputePath@AerialPathfinder@@QAE_NPAVObject@@PBUCoord3D@@PAVRva00149470Route@@PBI1_N@Z
+// Plans the flight path to a destination: approach point behind the unit, the
+// target, and detour points where rva00149130SampleAirspace reports a collision.
+Bool AerialPathfinder::rva00149470ComputePath(Object *object,
+	const Coord3D *destination, Rva00149470Route *route,
+	const UnsignedInt *flags, const Coord3D *firstPoint, Bool adjust)
+{
+	{
+	Rva00149470Scope whole;
+	if (0)
+		rva00149470Report(Rva00149470Text("x"), 1);
+	AIUpdateInterface *ai = object->getAILocal();
+	if (!ai)
+		return false;
+
+	Coord3D target = *destination;
+	if (adjust)
+	{
+		Object *obj = TheGameLogic->bfmeFind1011(*(const ObjectID *)((const char *)object + 0x74));
+		if (!obj)
+			return false;
+		Pathfinder *pathfinder = TheAI->pathfinder();
+		Real z = target.z;
+		pathfinder->adjustDestination(obj, ai->getLocomotorSet(), &target, 0);
+		target.z = z;
+		TheAI->pathfinder()->removeGoal(obj);
+		TheAI->pathfinder()->updateGoal(obj, &target, 1,
+			"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AerialPathfind.cpp", 0x66);
+	}
+
+	Coord3D center = object->getPositionRef();
+	Coord3D delta = object->bfmeDelta(&target);
+	Real distance = delta.length();
+	Real extension;
+	Coord3D push;
+
+	{
+		Rva00149470Scope setup;
+		Coord3D p;
+		object->getUnitDirectionVector3D(p);
+		extension = distance * 3.0f;
+		p.scale(-Rva00149470Cap(extension));
+		p.add(&center);
+		Bool above = object->isSignificantlyAboveTerrain();
+		if ((*flags & 4) != 0 && above)
+			p.z -= Rva00149470Cap(extension);
+		else if ((*flags & 0x80) != 0)
+		{
+			p.z = 1000.0f;
+			p.x = center.x;
+			p.y = center.y;
+		}
+		route->clear();
+		route->append(&p);
+		route->append(&center);
+		if (firstPoint)
+		{
+			route->append(&target);
+			RVA00149470_BOTH(5, RVA00149470_BOTH(9, target = *firstPoint;))
+		}
+	}
+	if ((*flags & 1) != 0)
+	{
+		route->append(&center);
+		RVA00149470_BOTH(5, route->append(&target);)
+	}
+	else
+	{
+		Rva00149470Scope terminal;
+		Int radius = (Int)(50.0 > (150.0 < distance * 0.25 ? 150.0 : distance * 0.25) ? 50.0 : (150.0 < distance * 0.25 ? 150.0 : distance * 0.25));
+		Coord3D probe;
+		probe.set(&delta);
+		probe.normalize();
+		probe.scale((Real)radius);
+		probe.add(&target);
+		if (rva00149130SampleAirspace(object, &probe, &push))
+		{
+			Real baseAngle = atan2f(delta.x, delta.y);
+			Coord3D second;
+			Bool tryPlus = true;
+			Bool tryMinus = true;
+			Bool havePoint = false;
+			Bool haveSecond = false;
+			Real step = 0.2f;
+			for (Real angle = 0.0f; angle < 3.1415927f; angle += step)
+			{
+				if (tryPlus)
+				{
+					Real a = normalizeAngle(baseAngle + angle);
+					delta.x = sinf(a) * (Real)radius + target.x;
+					delta.y = cosf(a) * (Real)radius + target.y;
+					delta.z = target.z;
+					if (!rva00149130SampleAirspace(object, &delta, &push))
+					{
+						delta.x = sinf(a + 2 * step) * (Real)radius + target.x;
+						delta.y = cosf(a + 2 * step) * (Real)radius + target.y;
+						tryPlus = false;
+						if (havePoint)
+						{
+							haveSecond = true;
+							second.set(&delta);
+							break;
+						}
+						havePoint = true;
+						probe = delta;
+					}
+				}
+				if (tryMinus)
+				{
+					Real a = normalizeAngle(baseAngle - angle);
+					delta.x = sinf(a) * (Real)radius + target.x;
+					delta.y = cosf(a) * (Real)radius + target.y;
+					delta.z = target.z;
+					if (!rva00149130SampleAirspace(object, &delta, &push))
+					{
+						delta.x = sinf(a - 2 * step) * (Real)radius + target.x;
+						delta.y = cosf(a - 2 * step) * (Real)radius + target.y;
+						tryMinus = false;
+						if (havePoint)
+						{
+							haveSecond = true;
+							second = delta;
+							break;
+						}
+						havePoint = true;
+						probe = delta;
+					}
+				}
+			}
+			if (haveSecond)
+				route->append(&second);
+		}
+		if ((*flags & 2) != 0)
+			probe.z -= Rva00149470Cap(extension);
+		route->append(&target);
+		route->append(&probe);
+	}
+	{
+		Rva00149470Scope collision;
+		route->configure(1, 4000, 1000.0f, 1000.0f, 0, 0);
+		((Rva002BC260Goal *)route)->finalize();
+		Int repairs = 0;
+		route->m_distance = 0.0f;
+		Int inside = 0;
+		Real start = 0.0f;
+		push.x = push.y = push.z = 0.0f;
+		Int steps = 0;
+		while (repairs < 5)
+		{
+			Real closest = 999999.0f;
+			route->m_distance += object->getGeometryInfoLocal().getBoundingSphereRadius() * 0.5f;
+			if (!g_bfmeMgrGK->bfmeCheckGK((BfmeObjGK *)route, 0, 0))
+				break;
+			if (++steps > 200)
+				break;
+			Coord3D *result = &route->m_result;
+			Bool hit = rva00149130SampleAirspace(object, result, &push) != 0;
+			if (hit && inside == 0)
+			{
+				inside = 1;
+				start = route->m_distance;
+			}
+			if (inside && !hit)
+			{
+				inside = 0;
+				Real finish = route->m_distance;
+				Real middle = (finish + start) * 0.5f;
+				route->m_distance = middle;
+				if (g_bfmeMgrGK->bfmeCheckGK((BfmeObjGK *)route, 0, (Int)&closest))
+				{
+					Coord3D p;
+					p.set(result);
+					if (rva00149130SampleAirspace(object, &p, &push))
+					{
+						p.add(&push);
+						if (!((Rva003A2270Owner *)route)->find(p, object->getGeometryInfoLocal().getBoundingSphereRadius()))
+							route->insert(&p);
+						((Rva003A1D00Owner *)route)->extrapolate();
+						route->configure(1, 4000, 1000.0f, 1000.0f, 0, 0);
+						((Rva002BC260Goal *)route)->finalize();
+						++repairs;
+						Real spacing = object->getGeometryInfoLocal().getBoundingSphereRadius();
+						route->m_distance = spacing + middle;
+					}
+				}
+			}
+		}
+	}
+	}
+	{
+		Rva00149470Id id = Rva00149470First();
+		do
+		{
+			if (0)
+			{
+				Rva00149470Text text(id.name());
+				rva00149470Report(text);
+			}
+		} while (Rva00149470EnumV(0, id));
+	}
+	return true;
 }
