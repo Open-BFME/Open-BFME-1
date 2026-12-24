@@ -223,10 +223,6 @@ public:
 	// against, so bind it there.
 	#pragma comment(linker, "/alternatename:?j_0001eb9b@Glo012F1024Item@@QAEXXZ=?j_0001eb9b@@YAXXZ")
 	void j_0000df76(void);
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0000df76@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?j_0000df76@Glo012F1024Item@@QAEXXZ=?j_0000df76@@YAXXZ")
 	void j_00008053(void);
 	void j_0000d1d4(void);
 	void j_00010712(void);
