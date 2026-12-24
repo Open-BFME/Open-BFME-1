@@ -1,5 +1,4 @@
 // ?_bfme_sendStartQuickMatchRequest@BfmeAptScreenOnlineQuickMatch@@QAEXXZ
-// partial score=0.8241 date=2026-10-01
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/gamewindow /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/sweep /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
 // BfmeAptScreenOnlineQuickMatch::_bfme_sendStartQuickMatchRequest, retail
@@ -8,6 +7,7 @@
 // GUICallbacks\Apt\AptOnlineQuickMatch.cpp. The body is the APT port of the
 // matched QuickMatch menu request at 0x00509B30 (WOLQuickMatchMenuRequest.cpp):
 // a type-0x10 PeerRequest filled from the gadgets, then ladder-rank point bands.
+// Statement order follows the Open BFME 2 body of the same method (0x005BBF15).
 #define _STLP_NO_EXCEPTIONS 1
 #define __PLACEMENT_VEC_NEW_INLINE
 #define ASCIISTRING_H
@@ -265,9 +265,25 @@ class Rva000E1410Store {
 public:
   char prefix[8];
   Rva000E1410PlayerTemplate *begin, *end, *capacity;
-  const Rva000E1410PlayerTemplate *getNthPlayerTemplate(int) const;
 };
-extern Rva000E1410Store *ThePlayerTemplateStore;
+class PlayerTemplateStore;
+extern PlayerTemplateStore *ThePlayerTemplateStore;
+extern void j_00037bd2();
+typedef const Rva000E1410PlayerTemplate *(Rva000E1410Store::*TemplateMethod)(int) const;
+__forceinline TemplateMethod templateMethod() {
+  union {
+    void (*raw)();
+    TemplateMethod method;
+  } f;
+  f.raw = j_00037bd2;
+  return f.method;
+}
+// The matched map mask body at 0x0055AE10 keeps its own address-derived class.
+struct Rva0055AE10Request;
+class Rva0055AE10QuickMatch {
+public:
+  void fillMapMask(Rva0055AE10Request *request);
+};
 int Rva0009B4B0(int a, int b);
 struct Rva0055B200GlobalData {
   char prefix[0xbc8];
@@ -275,8 +291,8 @@ struct Rva0055B200GlobalData {
 };
 #define BFME_QM_GLOBAL_DATA ((const Rva0055B200GlobalData *)TheWritableGlobalData)
 extern int g_bfmePeerReqE4, g_bfmePeerReqE8;
-extern unsigned int g_bfme012F73D0, g_bfme012F73D4;
-static int s_bfmeMaxPingEntries = 0;
+extern int g_Rva012F73D0, g_Rva012F73D4;
+extern int g_Va012F4AB8; // highest ping entry count, set by the ping list at 0x00558A30
 
 class BfmeC1040 {
 public:
@@ -290,7 +306,6 @@ public:
 class BfmeAptScreenOnlineQuickMatch {
 public:
   void _bfme_sendStartQuickMatchRequest();
-  void rva0055AE10PopulateRequest(PeerRequest *request);
 
 private:
   unsigned char m_beforePreferences[0x40];
@@ -305,12 +320,10 @@ private:
   int m_slot78;
 };
 
-
-
 void BfmeAptScreenOnlineQuickMatch::_bfme_sendStartQuickMatchRequest() {
   PeerRequest req;
   req.peerRequestType = 16;
-  rva0055AE10PopulateRequest(&req);
+  ((Rva0055AE10QuickMatch *)this)->fillMapMask((Rva0055AE10Request *)&req);
   UnicodeString u;
   AsciiString a;
   req.QM.maxPointPercentage = 100;
@@ -321,7 +334,7 @@ void BfmeAptScreenOnlineQuickMatch::_bfme_sendStartQuickMatchRequest() {
   GadgetComboBoxGetSelectedPos(m_connectionSpeed, &val);
   if (val < 0)
     val = 0;
-  if (val >= s_bfmeMaxPingEntries - 1)
+  if (val >= g_Va012F4AB8 - 1)
     req.QM.maxPing = TheGameSpyConfig->getPingTimeoutInMs();
   else
     req.QM.maxPing = (val + 1) * 100;
@@ -361,11 +374,11 @@ void BfmeAptScreenOnlineQuickMatch::_bfme_sendStartQuickMatchRequest() {
     }
     if (cit != ladderInfo->validFactions.end()) {
       int numPlayerTemplates =
-          ThePlayerTemplateStore->end - ThePlayerTemplateStore->begin;
+          ((Rva000E1410Store *)ThePlayerTemplateStore)->end - ((Rva000E1410Store *)ThePlayerTemplateStore)->begin;
       AsciiString sideStr = *cit;
       for (int c = 0; c < numPlayerTemplates; ++c) {
         const Rva000E1410PlayerTemplate *fac =
-            ThePlayerTemplateStore->getNthPlayerTemplate(c);
+            (((Rva000E1410Store *)ThePlayerTemplateStore)->*templateMethod())(c);
         if (fac && fac->side.compare(sideStr) == 0) {
           req.QM.side = c;
           break;
@@ -385,10 +398,10 @@ void BfmeAptScreenOnlineQuickMatch::_bfme_sendStartQuickMatchRequest() {
       val = 0;
     req.QM.numPlayers = (val + 1) * 2;
   }
-  struct QuickMatchOne { int value; } one = { 1 };
+  
   switch (req.QM.numPlayers) {
   case 2:
-    m_slot78 = one.value;
+    m_slot78 = 1;
     break;
   case 4:
     m_slot78 = 2;
@@ -407,19 +420,26 @@ void BfmeAptScreenOnlineQuickMatch::_bfme_sendStartQuickMatchRequest() {
   req.QM.rva138 = BFME_QM_GLOBAL_DATA->rvaBC8;
   req.QM.rva13C = BFME_QM_GLOBAL_DATA->rvaBD4;
   unsigned int rankCount;
-  if (m_slot78 == one.value) {
+  
+  if (m_slot78 == 1) {
     req.QM.points = g_bfmePeerReqE4;
-    rankCount = g_bfme012F73D0;
+    rankCount = g_Rva012F73D0;
   } else if (m_slot78 == 2) {
     req.QM.points = g_bfmePeerReqE8;
-    rankCount = g_bfme012F73D4;
+    rankCount = g_Rva012F73D4;
   } else {
     req.QM.points = -1;
     rankCount = 0;
   }
-  if (req.QM.points <= 0)
+if (req.QM.points <= 0)
     req.QM.points = -1;
-  req.QM.minPointPercentage = one.value;
+  // Both arms store the same floor. Retail keeps the literal 1 in ebx from the
+  // numPlayers switch on, which needs this second use; VC 7.1 merges the arms.
+  if (req.QM.points > 0) {
+    req.QM.minPointPercentage = 1;
+  } else {
+    req.QM.minPointPercentage = 1;
+  }
   int center = 0x7fffffff;
   if (rankCount)
     center = rankCount;
@@ -428,7 +448,7 @@ void BfmeAptScreenOnlineQuickMatch::_bfme_sendStartQuickMatchRequest() {
     center = req.QM.points;
   double spread = rankCount * 0.125;
   int lo = center - (int)ceil(spread);
-  req.QM.minPointPercentage = std::max(lo, one.value);
+  req.QM.minPointPercentage = std::max(lo, 1);
   req.QM.maxPointPercentage =
       std::min(center + (int)floor(spread), req.QM.maxPointPercentage);
   TheGameSpyPeerMessageQueue->addRequest(req);
