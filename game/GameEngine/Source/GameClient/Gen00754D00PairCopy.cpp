@@ -1,4 +1,4 @@
-// cl: /EHsc
+// cl: /DNDEBUG /DWIN32 /MD /D_STLP_USE_STATIC_LIB
 // stlport
 // STLport tree payload copy at retail 0x00754D00.
 

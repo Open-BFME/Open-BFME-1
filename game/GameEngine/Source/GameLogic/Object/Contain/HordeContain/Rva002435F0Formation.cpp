@@ -1,7 +1,7 @@
 // ?run@Rva002435F0View@@QAEXXZ
 // Native map visibility preserves retail key-address/store scheduling.
 // Evidence: targets/game/reverse/identity_evidence/002435f0-native-map.md
-// cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Source/GameLogic/Object
+// cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/GameEngine/Source/GameLogic/Object
 // stlport
 
 #include <math.h>

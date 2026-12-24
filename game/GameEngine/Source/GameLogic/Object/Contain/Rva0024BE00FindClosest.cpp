@@ -1,7 +1,7 @@
 // Open-BFME5: RVA-qualified containment findClosest body at 0x0024BE00.
 // ?findClosest@Rva0024BE00Owner@@QAEPAVObject@@PBURva0024BE00Coord@@@Z
 // Exact clean C++ reconstruction; owner remains address-qualified because no named caller or vtable proof is available.
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 
 
