@@ -360,35 +360,7 @@ Bridge::~Bridge()
 /** isPointOnBridge - see if point is on bridge. */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/RTS/BridgeIsPointOnBridgeThunk.cpp
-// ?isPointOnBridge@Bridge@@QAE_NPBUCoord3D@@@Z present-unmatched
-// DECLINED under the anti-lift rule, not merely unattempted. The donor is a
-// 5-byte ILT whose whole content is a cast-and-call into an unnamed shim, and
-// its jump lands at 0x001a5f40 -- still an unconverted dump (game/gen_asm/d_001a38b0.asm).
-// This body is therefore the only readable statement of what the function does,
-// and folding would replace it with a three-line stub forwarding into a dump.
-Bool Bridge::isPointOnBridge(const Coord3D *pLoc)
-{
-	if (pLoc->x < m_bounds.lo.x) return(false);
-	if (pLoc->x > m_bounds.hi.x) return(false);
-	if (pLoc->y < m_bounds.lo.y) return(false);
-	if (pLoc->y > m_bounds.hi.y) return(false);
-
-	Vector3 testPt(pLoc->x, pLoc->y, pLoc->z);
-	Vector3 left1(m_bridgeInfo.fromLeft.x, m_bridgeInfo.fromLeft.y, m_bridgeInfo.fromLeft.z);
-	Vector3 right1(m_bridgeInfo.fromRight.x, m_bridgeInfo.fromRight.y, m_bridgeInfo.fromRight.z);
-	Vector3 left2(m_bridgeInfo.toLeft.x, m_bridgeInfo.toLeft.y, m_bridgeInfo.toLeft.z);
-	Vector3 right2(m_bridgeInfo.toRight.x, m_bridgeInfo.toRight.y, m_bridgeInfo.toRight.z);
-
-	unsigned char flags;
-
-	if (Point_In_Triangle_2D(left1, right1, left2, testPt, 0, 1, flags)) {
-		return true;
-	}
-	if (Point_In_Triangle_2D(right1, left2, right2, testPt, 0, 1, flags)) {
-		return true;
-	}
-	return(false);
-}
+// ?isPointOnBridge@Bridge@@QAE_NPBUCoord3D@@@Z: the thunk 0x00014637 lives in BridgeMemberThunks.cpp and the retail body 0x001A5F40 in BridgeIsPointOnBridge.cpp; the Zero Hour body here was a second strong definition.
 
 /*-------------------------------------------------------------------------------------------------
 /** Clip a floating point line to the region provided.  The source line runs from p1 to p2, and is clipped
@@ -736,17 +708,20 @@ Bool Bridge::pickBridge(const Vector3 &from, const Vector3 &to, Vector3 *pos)
 	Vector3 intersectPos;
 	intersectPos = from + (to-from) * t;
 
-	Coord3D loc;
-	loc.x = intersectPos.X;
-	loc.y = intersectPos.Y;
-	loc.z = intersectPos.Z;
+	{
+		// The scope matters: it lets loc take the dead slot of left1, as in retail.
+		Coord3D loc;
+		loc.x = intersectPos.X;
+		loc.y = intersectPos.Y;
+		loc.z = intersectPos.Z;
 
-	if (isPointOnBridge(&loc)) {
-		*pos = intersectPos;
-		//DEBUG_LOG(("Picked bridge %.2f, %.2f, %.2f\n", intersectPos.X, intersectPos.Y, intersectPos.Z));
-		return TRUE;
+		if (isPointOnBridge(&loc)) {
+			*pos = intersectPos;
+			//DEBUG_LOG(("Picked bridge %.2f, %.2f, %.2f\n", intersectPos.X, intersectPos.Y, intersectPos.Z));
+			return TRUE;
+		}
+		return FALSE;
 	}
-	return FALSE;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2538,3 +2513,18 @@ void TerrainLogic::loadPostProcess( void )
 	}
 
 }  // end loadPostProcess
+
+// Zero Hour's isPointOnBridge was the only user here of these header functions; taking
+// their address keeps the out-of-line copies this file has rows for.
+// ?forceVector2Index@@YAPAXXZ absent-from-retail
+void *forceVector2Index()
+{
+	const float &(Vector2::*f)(int) const = &Vector2::operator[];
+	return *(void **)&f;
+}
+// ?forceVector2Set@@YAPAXXZ absent-from-retail
+void *forceVector2Set()
+{
+	void (Vector2::*f)(float, float) = &Vector2::Set;
+	return *(void **)&f;
+}
