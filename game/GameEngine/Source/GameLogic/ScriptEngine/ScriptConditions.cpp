@@ -838,48 +838,7 @@ Bool ScriptConditions::evaluateNamedAttackedByPlayer(Parameter *pUnitParm, Param
 //-------------------------------------------------------------------------------------------------
 /** evaluateBuiltByPlayer */
 //-------------------------------------------------------------------------------------------------
-// ?evaluateBuiltByPlayer@ScriptConditions@@IAE_NPAVCondition@@PAVParameter@@1@Z present-unmatched
-Bool ScriptConditions::evaluateBuiltByPlayer(Condition *pCondition, Parameter* pTypeParm, Parameter* pPlayerParm)
-{
-	if (pCondition->getCustomData()!=0) {
-		// We have a cached value.
-		if (TheScriptEngine->getFrameObjectCountChanged() == pCondition->getCustomFrame()) {
-			// object count hasn't changed.  Use cached value.
-			if (pCondition->getCustomData()==1) return true;
-			if (pCondition->getCustomData()==-1) return false;
-		}
-	}
-	Player* pPlayer = playerFromParam(pPlayerParm);
-	if (!pPlayer) {
-		return false;
-	}
-
-	const ThingTemplate* pTemplate = TheThingFactory->findTemplate(pTypeParm->getString());
-	if (!pTemplate) {
-		return false;
-	}
-
-	ScriptConditionsObjectTypesTemp types;
-	objectTypesFromParam(pTypeParm, types.m_types);
-
-	std::vector<Int> counts;
-	std::vector<const ThingTemplate *> templates;
-
-	Int numTemplates = types.m_types->prepForPlayerCounting(templates, counts);
-	if (numTemplates > 0) {
-		pPlayer->countObjectsByThingTemplate(numTemplates, &(*templates.begin()), false, &(*counts.begin()));
-	} else {
-		return 0;
-	}
-
-	Int sumOfObjs = rts::sum(counts);
-	pCondition->setCustomData(-1); // false.
-	if (sumOfObjs != 0) {
-		pCondition->setCustomData(1); // true.
-	}
-	pCondition->setCustomFrame(TheScriptEngine->getFrameObjectCountChanged());
-	return (sumOfObjs != 0);
-}
+// ?evaluateBuiltByPlayer@ScriptConditions@@IAE_NPAVCondition@@PAVParameter@@1@Z: retail body 0x00327A00 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditionsEvaluateBuiltByPlayer.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** evaluateNamedCreated */
@@ -1173,49 +1132,7 @@ Bool ScriptConditions::evaluateEnemySighted(Parameter *pItemParm, Parameter *pAl
 //-------------------------------------------------------------------------------------------------
 /** evaluateTypeSighted */
 //-------------------------------------------------------------------------------------------------
-// ?evaluateTypeSighted@ScriptConditions@@IAE_NPAVParameter@@00@Z present-unmatched
-Bool ScriptConditions::evaluateTypeSighted(Parameter *pItemParm, Parameter *pTypeParm, Parameter* pPlayerParm)
-{
-
-	Object *theObj = TheScriptEngine->getUnitNamed( pItemParm->getString() );
-	if (!theObj) {
-		return false;
-	}
-
-	Player *pPlayer = playerFromParam(pPlayerParm);
-	if (!pPlayer) {
-		return false;
-	}
-
-	ScriptConditionsObjectTypesTemp types;
-	objectTypesFromParam(pTypeParm, types.m_types);
-
-	// and only stuff that is not dead
-	PartitionFilterAlive filterAlive;
-
-	// and only nonstealthed items.
-	PartitionFilterRejectByObjectStatus filterStealth( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_STEALTHED ), 
-																										 MAKE_OBJECT_STATUS_MASK2( OBJECT_STATUS_DETECTED, OBJECT_STATUS_DISGUISED ) );
-
-	// and only on-map (or not)
-	PartitionFilterSameMapStatus filterMapStatus(theObj);
-
-	PartitionFilter *filters[] = { &filterAlive, &filterStealth, &filterMapStatus, NULL };
-
-	Real visionRange = theObj->getVisionRange();
-
-	SimpleObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(
-								theObj, visionRange, FROM_CENTER_2D, filters); 
-	MemoryPoolObjectHolder hold(iter);
-	for (Object *them = iter->first(); them; them = iter->next())
-	{
-		if (them->getControllingPlayer() == pPlayer) {
-			if (types.m_types->isInSet(them->getTemplate()->getName()))
-				return true;
-		}
-	}
-	return false;
-}
+// ?evaluateTypeSighted@ScriptConditions@@IAE_NPAVParameter@@00@Z: retail body 0x0032CFC0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditionsTypeSighted.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** evaluateNamedDiscovered */

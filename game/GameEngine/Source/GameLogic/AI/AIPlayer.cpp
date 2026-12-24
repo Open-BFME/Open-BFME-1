@@ -946,52 +946,7 @@ Bool AIPlayer::isSupplySourceSafe( Int minSupplies )
 /** Is this location safe for building this thing? */
 #if 0 // non-retail copy; retail 0x00163030 is AIPlayerIsLocationSafe.cpp
 //-------------------------------------------------------------------------------------------------
-// ?isLocationSafe@AIPlayer@@QAE_NPBUCoord3D@@PBVThingTemplate@@@Z present-unmatched
-Bool AIPlayer::isLocationSafe(const Coord3D *pos, const ThingTemplate *tthing )
-{
-	if (tthing == NULL) return 0;
-
-	// See if we have enemies.
-	Real radius = TheAI->getAiData()->m_supplyCenterSafeRadius;
-	radius += tthing->getTemplateGeometryInfo().getBoundingCircleRadius();
-
-	// only consider enemies.
-	PartitionFilterPlayerAffiliation	filterTeam(m_player, (ALLOW_ALLIES|ALLOW_NEUTRAL), false);
-
-	// and only stuff that is not dead
-	PartitionFilterAlive filterAlive;
-
-	// and only stuff that isn't stealthed (and not detected)
-	// (note that stealthed allies aren't hidden from us, but we're only looking for enemies here)
-	PartitionFilterRejectByObjectStatus filterStealth( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_STEALTHED ), 
-																										 MAKE_OBJECT_STATUS_MASK2( OBJECT_STATUS_DETECTED, OBJECT_STATUS_DISGUISED ) );
-
-	// (optional) only stuff that is significant
-	PartitionFilterInsignificantBuildings filterInsignificant(true, false);
-
-	PartitionFilterRejectByKindOf	filterHarvesters(MAKE_KINDOF_MASK(KINDOF_HARVESTER), KINDOFMASK_NONE);
-
-	PartitionFilterRejectByKindOf	filterDozer(MAKE_KINDOF_MASK(KINDOF_DOZER), KINDOFMASK_NONE);
-
-	PartitionFilter *filters[16];
-	Int numFilters = 0;
-
-	filters[numFilters++] = &filterTeam;
-	filters[numFilters++] = &filterAlive;
-	filters[numFilters++] = &filterStealth;
-
-	filters[numFilters++] = &filterInsignificant;
-	filters[numFilters++] = &filterHarvesters;
-	filters[numFilters++] = &filterDozer;
-	filters[numFilters] = NULL;
-
-	Object *enemy = ThePartitionManager->getClosestObject(  pos, radius, FROM_BOUNDINGSPHERE_2D, filters );
-	if (enemy!=NULL) {
-		return false;
-	}
-	return true;
-
-}  // isSupplySourceSafe
+// ?isLocationSafe@AIPlayer@@QAE_NPBUCoord3D@@PBVThingTemplate@@@Z: retail body 0x00163030 lives in game/GameEngine/Source/GameLogic/AI/AIPlayerIsLocationSafe.cpp; the Zero Hour body here was a second strong definition.
 #endif
 
 
