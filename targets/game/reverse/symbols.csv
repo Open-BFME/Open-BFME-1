@@ -92587,3 +92587,6 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?assign00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called by 0x006AEF20
 ?setSeed@GameInfo@@QAEXI@Z,0x0001F4A6,ILT thunk to the +0x4C setter 0x0061E9D0; called by 0x0068EF70; tools/ilt_oracle.py confirms the name
 ?insert@?$multimap@HPAVWaypoint@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVWaypoint@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHPAVWaypoint@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAVWaypoint@@@_STL@@@2@@2@ABU?$pair@$$CBHPAVWaypoint@@@2@@Z,0x00034397,ILT thunk to the body at 0x003E2580; called by the pathfinder zone test 0x003ED070
+?GetLengthEstimate2D@Rva000C3D10Coord@@QBEMXZ,0x00043464,abi-view=?GetLengthEstimate2D@Coord3D@@QBEMXZ;same three floats; called by canDoSpecialPowerAtLocation 0x000C6930
+?length@Rva000B6CA0Coord@@QBEMXZ,0x0002FE0F,abi-view=?length@Coord3D@@QBEMXZ;same three floats; called by canDoSpecialPowerAtLocation 0x000C6930
+?isCellTypeFiveOrOutsideRva003D95A0@Pathfinder@@QAE_NPBUCoord3D@@W4PathfindLayerEnum@@@Z,0x0002E0C8,bool caller view of the cell predicate at 0x003D95A0; canDoSpecialPowerAtLocation tests al
