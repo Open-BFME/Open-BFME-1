@@ -1241,13 +1241,82 @@ WindowMsgHandledType GadgetListBoxInput( GameWindow *window, UnsignedInt msg,
 // GadgetListBoxMultiInput.cpp.
 WindowMsgHandledType GadgetListBoxMultiInput(GameWindow *, UnsignedInt, UnsignedInt, UnsignedInt);
 
+// Retail listbox data as GadgetListBoxSystem (0x004B9F10) reads it.
+struct RetailListEntryRow
+{
+    int listHeight;
+    int height;
+    ListEntryCell *cell;
+};
+struct RetailListboxData
+{
+    short listLength, columns;
+    int *columnWidthPercentage;
+    bool autoScroll, autoPurge, scrollBar, multiSelect;
+    bool forceSelect, scrollIfAtEnd, audioFeedback, m_byte0f;
+    bool m_byte10, m_byte11, m_byte12, m_byte13;
+    int *columnWidth;
+    RetailListEntryRow *listData;
+    GameWindow *upButton, *downButton, *slider;
+    int totalHeight;
+    short endPos, insertPos;
+    int m_at30;
+    int selectPos;
+    int *selections;
+    short displayHeight;
+    unsigned int doubleClickTime;
+    short displayPos;
+    int m_at48;
+};
+
+// Scrolls the list so that a row is at the top (mode 1) or in the middle. The
+// row 0x004B7DC0 belongs to GadgetListBoxInput.cpp; this static copy lets the
+// compiler choose retail's private convention, with the index in EAX.
+__declspec(noinline) static void Rva004B7DC0(GameWindow *window, int index, int mode)
+{
+    if (index < 0)
+        return;
+    RetailListboxData *list = (RetailListboxData *)window->winGetUserData();
+    if (index >= list->endPos)
+        return;
+    RetailListEntryRow *rows = list->listData;
+    RetailListEntryRow *row = &rows[index];
+    int y;
+    switch (mode)
+    {
+    case 1:
+        y = row->listHeight - row->height;
+        break;
+    default:
+        y = (2 * row->listHeight - list->displayHeight - row->height) / 2;
+        break;
+    }
+    list->displayPos = 0;
+    int entry = 0;
+    while (list->listData[entry].listHeight - list->listData[entry].height < y)
+        ++entry;
+    while (entry > 0 && list->totalHeight < rows[entry - 1].listHeight - rows[entry - 1].height +
+                                                list->displayHeight)
+        --entry;
+    list->displayPos = rows[entry].listHeight - rows[entry].height;
+    if (rows[list->endPos - 1].listHeight < list->displayPos + list->displayHeight)
+        list->totalHeight = list->displayPos + list->displayHeight;
+    adjustDisplay(window, true);
+}
+struct RetailInstanceFont
+{
+    char m_prefix[0x184];
+    GameFont *font;
+    GameFont *getFont() { return font; }
+};
+
 // GadgetListBoxSystem ========================================================
 /** Handle system messages for list box */
 //=============================================================================
 WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 													WindowMsgData mData1, WindowMsgData mData2 )
 {
-	ListboxData *list = (ListboxData *)window->winGetUserData();
+	RetailListboxData *list = (RetailListboxData *)window->winGetUserData();
 	WinInstanceData *instData = window->winGetInstanceData();
 	ICoord2D *pos;
 		
@@ -1260,9 +1329,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			break;
 
 		}  // end set lavel
-
-		// ------------------------------------------------------------------------
-		case GLM_GET_TEXT:
+		case 0x401a:
 		{
 			pos = (ICoord2D *)mData1;
 			TextAndColor *tAndC = (TextAndColor *)mData2;
@@ -1270,7 +1337,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			if(pos->x >= list->columns || pos->y >= list->listLength || 
 					list->listData[pos->y].cell[pos->x].cellType != LISTBOX_TEXT)
 			{
-				tAndC->string = UnicodeString.TheEmptyString;
+				((StringBase<WideChar> *)&tAndC->string)->set(*(const StringBase<WideChar> *)&UnicodeString::TheEmptyString);
 				tAndC->color = 0;				
 			}
 			else
@@ -1284,6 +1351,17 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 		// ------------------------------------------------------------------------
 		case GBM_SELECTED:
 		{
+            if (list->m_byte10)
+            {
+                Int amount = 20;
+                if (window->winGetFont())
+                    amount = window->winGetFont()->height;
+                if ((GameWindow *)mData1 == list->upButton)
+                    adjustDisplayByDelta(window, -amount, TRUE);
+                else if ((GameWindow *)mData1 == list->downButton)
+                    adjustDisplayByDelta(window, amount, TRUE);
+                break;
+            }
 
 			// See if the up button was selected
 			if( (GameWindow *)mData1 == list->upButton )
@@ -1293,35 +1371,14 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			}
 			else if( (GameWindow *)mData1 == list->downButton )
 			{
-				if( list->displayPos + list->displayHeight <= list->totalHeight )
+				if( list->displayPos + list->displayHeight < list->totalHeight )
 					adjustDisplay( window, 1, TRUE );
 			}
 
 			break;
 
 		}  // end selected
-
-		// ------------------------------------------------------------------------
-		case GGM_LEFT_DRAG:
-		{
-
-			if( (GameWindow *)mData1 == list->upButton )
-			{
-				if( list->displayPos > 0 )
-					adjustDisplay( window, -1, TRUE );
-			}
-			else if( (GameWindow *)mData1 == list->downButton )
-			{
-				if( list->displayPos + list->displayHeight <= list->totalHeight )
-					adjustDisplay( window, 1, TRUE );
-			}
-
-			break;
-
-		}  // end left drag
-
-		// ------------------------------------------------------------------------
-		case GLM_DEL_ALL:
+		case 0x4013:
 		{
 
 			//
@@ -1341,18 +1398,17 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 					{
 						if ( cells[j].data )
 						{
-							TheDisplayStringManager->freeDisplayString((DisplayString *) cells[j].data );	
+							((BFMEAddImageEntryDisplayStringManager *)TheDisplayStringManager)->freeDisplayString((DisplayString *) cells[j].data );
 						}
 					}
 					
 					cells[j].userData = NULL;
 					cells[j].data = NULL;
 				}
-				delete(list->listData[i].cell);
+				delete[](list->listData[i].cell);
 				list->listData[i].cell = NULL;
 			}
-			//zero out the header structure
-			memset(list->listData,0,list->listLength * sizeof(ListEntryRow));
+			memset(list->listData,0,list->listLength * sizeof(RetailListEntryRow));
 
 			if( mData1 != GP_DONT_UPDATE )
 			{
@@ -1373,9 +1429,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			break;
 
 		}  // end delete all
-
-		// ------------------------------------------------------------------------
-		case GLM_DEL_ENTRY:
+		case 0x4012:
 		{
 			Int i;
 
@@ -1387,15 +1441,16 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 				for( i = 0; i <= list->columns; i ++ )
 				{
 					if( cells[i].cellType == LISTBOX_TEXT && cells[i].data )
-						TheDisplayStringManager->freeDisplayString((DisplayString *) cells[i].data );	
+						((BFMEAddImageEntryDisplayStringManager *)TheDisplayStringManager)->freeDisplayString((DisplayString *) cells[i].data );
 					cells[i].data = NULL;		
 					cells[i].userData = NULL;
 				}
 			
 			delete [](list->listData[mData1].cell);
+            list->listData[mData1].cell = NULL;
 
 			memcpy( &list->listData[mData1], &list->listData[(mData1+1)],
-							(list->endPos - mData1 - 1) * sizeof(ListEntryRow) );
+							(list->endPos - mData1 - 1) * sizeof(RetailListEntryRow) );
 
 			list->endPos--;
 			list->insertPos = list->endPos;
@@ -1410,7 +1465,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 						list->selections[i]--;
 					else if ( (Int)mData1 == list->selections[i] )
 					{
-						removeSelection( list, i );
+						removeSelection( (ListboxData *)list, i );
 						i--;									// compensate for lost entry
 					}
 
@@ -1429,9 +1484,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			break;
 
 		}  // end delete entry
-
-		// ------------------------------------------------------------------------
-		case GLM_ADD_ENTRY:
+		case 0x4011:
 		{
 			Bool success = TRUE;
 			Int addedIndex = -1;			
@@ -1448,7 +1501,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 				if( list->insertPos == list->listLength )
 				{
 					if( list->autoPurge )
-						TheWindowManager->winSendSystemMsg( window, GLM_SCROLL_BUFFER, 1, 0 );
+						TheWindowManager->winSendSystemMsg( window, 0x401e, 1, 0 );
 					else
 						success = FALSE;
 				}
@@ -1457,7 +1510,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			{
 				// We're inserting into the middle with no space - see if we can scroll the window
 				if( list->autoPurge )
-					TheWindowManager->winSendSystemMsg( window, GLM_SCROLL_BUFFER, 1, 0 );
+					TheWindowManager->winSendSystemMsg( window, 0x401e, 1, 0 );
 				else
 					success = FALSE;
 			}
@@ -1525,6 +1578,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 				{
 					if( row == list->selectPos )
 						list->selectPos = -1;
+                    adjustDisplay(window, TRUE);
 				}
 
 			}  // end success
@@ -1532,9 +1586,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			return((WindowMsgHandledType) addedIndex );
 			
 		}  // end add entry
-
-		// ------------------------------------------------------------------------
-		case GLM_TOGGLE_MULTI_SELECTION:
+		case 0x4019:
 		{
 
 			if( (Int)mData1 < 0 )
@@ -1563,7 +1615,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 				{
 					if( list->selections[i] == (Int)mData1 )
 					{
-						removeSelection( list, i );
+						removeSelection( (ListboxData *)list, i );
 						removed = TRUE;
 						break;
 					}
@@ -1585,11 +1637,10 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			break;
 
 		}  // end toggle multi-select
-
-		// ------------------------------------------------------------------------
-		case GLM_SET_SELECTION:
+		case 0x4017:
 		{
 			const Int *selectList = (const Int *)mData1;
+            list->m_at48 = -1;
 			Int selectCount = (Int)mData2;
 			DEBUG_ASSERTCRASH( list->multiSelect || selectCount == 1, ("Bad selection size"));
 
@@ -1602,7 +1653,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 					list->selectPos = -1;
 
 				TheWindowManager->winSendSystemMsg( window->winGetOwner(), 
-																						GLM_SELECTED,
+																						0x4014,
 																						(WindowMsgData)window, 
 																						list->selectPos );
 
@@ -1643,44 +1694,16 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 				GameWindow *parent = window->winGetParent();
 				if( parent && BitTest( parent->winGetStyle(), GWS_COMBO_BOX ) )
 				{
-					TheWindowManager->winSendSystemMsg( window->winGetOwner(), 
-																						GLM_SELECTED,
-																						(WindowMsgData)window, 
-																						list->selectPos );				
+                    TheWindowManager->winSendSystemMsg(window->winGetOwner(), 0x4014,
+                        (WindowMsgData)window, list->selectPos);
 					break;
 				}
-				if( list->listData[list->selectPos].listHeight < list->displayPos )
-				{
-				
-					TheWindowManager->winSendSystemMsg( window, GLM_UPDATE_DISPLAY, 
-																							list->selectPos, 0 );
+                Rva004B7DC0(window, list->selectPos, 0);
 				}
-				else if( list->listData[list->selectPos].listHeight > 
-								 (list->displayPos + list->displayHeight) )
-				{
-
-					if( list->selectPos > 0 )
-						list->displayPos = 
-							list->listData[list->selectPos].listHeight - list->displayHeight;
-					else
-						list->displayPos = 0;
-
-					adjustDisplay( window, 0, TRUE );
-
-				}  // end else if
-
-			}  // end else
-
-			TheWindowManager->winSendSystemMsg( window->winGetOwner(), 
-																					GLM_SELECTED,
-																					(WindowMsgData)window, 
-																					list->selectPos );
 			break;
 
 		}  // end set selection
-
-		// ------------------------------------------------------------------------
-		case GLM_SCROLL_BUFFER:
+		case 0x401e:
 		{
 
 			if( list->endPos < (Int)mData1 )
@@ -1704,7 +1727,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 					for( Int j = 0; j < list->columns; j++ )
 					{
 						if( cells[j].cellType == LISTBOX_TEXT && cells[j].data )
-							TheDisplayStringManager->freeDisplayString((DisplayString *) cells[j].data );	
+							((BFMEAddImageEntryDisplayStringManager *)TheDisplayStringManager)->freeDisplayString((DisplayString *) cells[j].data );
 //						if (cells[i].userData)
 //							free(cells[i].userData);
 						cells[j].data = NULL;		
@@ -1712,8 +1735,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 						cells[j].color = 0;
 						cells[j].cellType = 0;
 					}
-				
-				delete(list->listData[i].cell);
+				delete[](list->listData[i].cell);
 				list->listData[i].cell = NULL;
 			}
 
@@ -1722,7 +1744,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			// copy the cells up 
 			//
 			memcpy(list->listData, &list->listData[mData1],
-						(list->endPos - mData1) * sizeof(ListEntryRow) );
+						(list->endPos - mData1) * sizeof(RetailListEntryRow) );
 
 			list->endPos -= mData1;
 			list->insertPos = list->endPos;
@@ -1746,7 +1768,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 						list->selections[i] -= (Int)mData1;
 					else
 					{
-						removeSelection( list, i );
+						removeSelection( (ListboxData *)list, i );
 						i--;									// compensate for lost entry
 					}
 
@@ -1767,9 +1789,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			break;
 
 		}  // end scroll buffer
-
-		// ------------------------------------------------------------------------
-		case GLM_GET_SELECTION:
+		case 0x4018:
 		{
 			
 			if( list->multiSelect )
@@ -1780,19 +1800,13 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			break;
 
 		}  // end get selection
-
-		// ------------------------------------------------------------------------
-		case GLM_SET_UP_BUTTON:
+		case 0x401b:
 			list->upButton = (GameWindow *)mData1;
 			break;
-
-		// ------------------------------------------------------------------------
-		case GLM_SET_DOWN_BUTTON:
+		case 0x401c:
 			list->downButton = (GameWindow *)mData1;
 			break;
-
-		// ------------------------------------------------------------------------
-		case GLM_SET_SLIDER:
+		case 0x401d:
 			list->slider = (GameWindow *)mData1;
 			break;
 
@@ -1851,7 +1865,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			// store display height
 			if( instData->getTextLength() )
 			{
-				list->displayHeight -= TheWindowManager->winFontHeight( instData->getFont() );
+				list->displayHeight -= TheWindowManager->winFontHeight( ((RetailInstanceFont *)instData)->getFont() );
 			}
 
 			//
@@ -1871,10 +1885,8 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			}// if
 			else
 			{
-				if( !list->columnWidthPercentage )
-					break;
-				if(!list->columnWidth)
-					break;
+				if (list->columnWidthPercentage && list->columnWidth)
+                {
 
 				Int totalWidth = width;
 				if( list->slider )
@@ -1890,14 +1902,37 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 					list->columnWidth[i] = list->columnWidthPercentage[i] * totalWidth / 100;
 				}// for
 			}// else
+			}
+            if (!(window->winGetStatus() & 0x4000))
+            {
+for (Int rowIndex = 0; rowIndex < list->endPos; ++rowIndex)
+                {
+                    RetailListEntryRow *row = &list->listData[rowIndex];
+                    for (Int column = 0; column < list->columns; ++column)
+                    {
+                        if (row->cell[column].cellType == LISTBOX_TEXT)
+                        {
+                            if (row->cell[column].data)
+                            {
+                                DisplayString *text = (DisplayString *)row->cell[column].data;
+                                text->setWordWrap(list->columnWidth[column] - 7);
+                            }
+                        }
+                    }
+                }
+            }
 				//reset the total height
 				computeTotalHeight(window);
+            if (list->multiSelect)
+                adjustDisplay(window, 0, TRUE);
+            else if (list->selectPos >= 0)
+                Rva004B7DC0(window, list->selectPos, 0);
+            else
+                adjustDisplay(window, TRUE);
 			break;
 
 		}  // end resized
-
-		// ------------------------------------------------------------------------
-		case GLM_UPDATE_DISPLAY:
+		case 0x401f:
 		{
 
 			if( mData1 > 0 )
@@ -1906,10 +1941,10 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 				list->displayPos = list->listData[(mData1 - 1)].listHeight + 1;
 			else
 				list->displayPos = 0;
-
-			if( list->displayPos + list->displayHeight >= list->totalHeight )
+			Short displayHeight = list->displayHeight;
+			if( list->displayPos + displayHeight >= list->totalHeight )
 			{
-				list->displayPos = list->totalHeight - list->displayHeight;
+				list->displayPos = list->totalHeight - displayHeight;
 			}
 			adjustDisplay( window, 0, TRUE );
 			break;
@@ -1935,7 +1970,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 						// If we can delete the stuff that won't be showing up in the new listData struture
 						if ( cells[j].data )
 						{
-							TheDisplayStringManager->freeDisplayString((DisplayString *) cells[j].data );	
+							((BFMEAddImageEntryDisplayStringManager *)TheDisplayStringManager)->freeDisplayString((DisplayString *) cells[j].data );
 						}
 					}
 //					if ( cells[j].userData ) 
@@ -1984,41 +2019,30 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			break;
 
 		}  // end input focus
-		// ------------------------------------------------------------------------
-		case GSM_SLIDER_TRACK:
+        case 0x400c:
 		{
 			SliderData *sData = (SliderData *)list->slider->winGetUserData();
 			list->displayPos = sData->maxVal - mData2; 
-
-			if( list->displayPos > (list->totalHeight - list->displayHeight + 1) )
-				list->displayPos = (list->totalHeight - list->displayHeight + 1);
-			
-			if( list->displayPos < 0)
-				list->displayPos = 0;
-
-			adjustDisplay( window, 0, FALSE );
+            adjustDisplayByDelta(window, 0, FALSE);
 			break;
 
 		}  // end slider track
-		// ------------------------------------------------------------------------
-		case GLM_SET_ITEM_DATA:
+		case 0x4021:
 		{
 			void *data = (void *)mData2;
 			pos = (ICoord2D *)mData1;
-			
-			if (pos->y >= 0 && pos->y < list->endPos && list->listData[pos->y].cell)
+			if (pos->y >= 0 && pos->y < list->endPos && list->listData[pos->y].cell && pos->x >= 0 && pos->x < list->columns)
 				list->listData[pos->y].cell[pos->x].userData = data;
 
 			break;
 		}//case GLM_SET_ITEM_DATA:
-		// ------------------------------------------------------------------------
-		case GLM_GET_ITEM_DATA:
+		case 0x4020:
 		{
 			pos = (ICoord2D *)mData1;
 			void **data = (void **)mData2;
 
 			*data = NULL;  // initialize to NULL			
-			if (pos->y >= 0 && pos->y < list->endPos && list->listData[pos->y].cell)
+			if (pos->y >= 0 && pos->y < list->endPos && list->listData[pos->y].cell && pos->x >= 0 && pos->x < list->columns)
 				*data = list->listData[pos->y].cell[pos->x].userData;
 
 			break;
@@ -2655,18 +2679,12 @@ Int GadgetListBoxGetTopVisibleEntry( GameWindow *window )
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// Retail's adjust-top helper at 0x004B7DC0 takes its top row in EAX and
-// (window, updateSlider) on the stack. The single register move supplies that
-// compiler-private argument; the rest of this wrapper is ordinary C++.
-void Rva004B7DC0(GameWindow *, Int, Int);   // landed 2026-09-23 (GadgetListBoxInput.cpp), was the dump d_004b7dc0
-
 void GadgetListBoxSetTopVisibleEntry( GameWindow *window, Int newPos )
 {
 	if( !window || !window->winGetUserData() )
 		return;
 
-	__asm mov eax, newPos
-	((void (__cdecl *)(GameWindow *, Int))Rva004B7DC0)( window, 1 );
+	Rva004B7DC0( window, newPos, 1 );
 }
 
 //-------------------------------------------------------------------------------------------------

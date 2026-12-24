@@ -23430,5 +23430,155 @@
   "after_sha256": "b1c522d7c725277e1611ab5c873fd6713ed735e8c4f8e12f6a1e325d8a5541a6",
   "evidence": "targets/game/reverse/identity_evidence/00762f40-model-draw-particle-bones.md",
   "reason": "The old decoration has no argument but the body reads a byte argument and returns with ret 4, and the ILT order of slot 0x0003D974 contradicts the Zero Hour name with or without that argument. The owner stays; the method takes its address."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+  "old_name": "AsciiString",
+  "new_name": "BfmeEvaluatePlayerTemplateView",
+  "before_sha256": "0ea8cfe390317caa08bc80e272033327ab69bdbb7d4446bde0fca6e8bdcc210d",
+  "after_sha256": "84b879f2bde135646a50fac50aebd9aa94a266a0b73f32e2bbcf748efa4d4ce4",
+  "evidence": "targets/game/reverse/identity_evidence/004a2500-beacon-template-local.md",
+  "reason": "Not a rename. One local changed from a reference to the beacon name to a pointer to the player template that holds it because retail keeps that pointer in EDI across the call. AsciiString is still the type of beaconTemplate and of the compared name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004a2500.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+  "old_name": "AsciiString",
+  "new_name": "BfmeEvaluatePlayerTemplateView",
+  "before_sha256": "866786846f79a226d5d17ca36eaf34926df66d3da707acb1f783e774d10f07f5",
+  "after_sha256": "84b879f2bde135646a50fac50aebd9aa94a266a0b73f32e2bbcf748efa4d4ce4",
+  "evidence": "targets/game/reverse/identity_evidence/004a2500-beacon-template-local.md",
+  "reason": "Not a rename. One local changed from a reference to the beacon name to a pointer to the player template that holds it because retail keeps that pointer in EDI across the call. AsciiString is still the type of beaconTemplate and of the compared name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008bc710.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeFallback1281.cpp",
+  "old_name": "method",
+  "new_name": "bfmeFallback1281",
+  "before_sha256": "3368f52050007e5f6b360826ec031646309e0e38091ff1e17ee2f67972bde157",
+  "after_sha256": "3c316b70022c993238feaa88bfe90ecee9d2b4021ce313e593bfa27556abd4f7",
+  "evidence": "targets/game/reverse/identity_evidence/008bc710-slot-dispatcher-fallback.md",
+  "reason": "The attempt's filler word for an unnamed body gives way to the pinned name of the same address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004b9f10.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DFlatTerrainShaderPixelShaderSet.cpp",
+  "old_name": "DisplayString",
+  "new_name": "Rva007DCF00Matrix",
+  "before_sha256": "6f8a839c00d59413ae4241ebb2b4404939fd73a986c3552d478aefa70a049d8c",
+  "after_sha256": "4a81ebc18a4f507efa13326633c54822d3cb912d4b14ca949ec0f0107ba7b58d",
+  "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b0cf0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp",
+  "old_name": "field04",
+  "new_name": "m_f4",
+  "before_sha256": "789240945d539f3161b913614a98554601b0027e2667ffd168e8c9e4ac27f176",
+  "after_sha256": "cd70953a66999bef5415c627e43bd175c9d0763294e2c43d1e952745b90ed50a",
+  "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b0cf0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp",
+  "old_name": "field08",
+  "new_name": "m_f8",
+  "before_sha256": "789240945d539f3161b913614a98554601b0027e2667ffd168e8c9e4ac27f176",
+  "after_sha256": "cd70953a66999bef5415c627e43bd175c9d0763294e2c43d1e952745b90ed50a",
+  "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b0cf0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp",
+  "old_name": "field0c",
+  "new_name": "m_f0C",
+  "before_sha256": "789240945d539f3161b913614a98554601b0027e2667ffd168e8c9e4ac27f176",
+  "after_sha256": "cd70953a66999bef5415c627e43bd175c9d0763294e2c43d1e952745b90ed50a",
+  "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b0cf0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp",
+  "old_name": "field24",
+  "new_name": "m_f24",
+  "before_sha256": "789240945d539f3161b913614a98554601b0027e2667ffd168e8c9e4ac27f176",
+  "after_sha256": "cd70953a66999bef5415c627e43bd175c9d0763294e2c43d1e952745b90ed50a",
+  "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b0cf0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp",
+  "old_name": "field3c",
+  "new_name": "m_f3C",
+  "before_sha256": "789240945d539f3161b913614a98554601b0027e2667ffd168e8c9e4ac27f176",
+  "after_sha256": "cd70953a66999bef5415c627e43bd175c9d0763294e2c43d1e952745b90ed50a",
+  "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b0cf0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp",
+  "old_name": "field50",
+  "new_name": "m_f50",
+  "before_sha256": "789240945d539f3161b913614a98554601b0027e2667ffd168e8c9e4ac27f176",
+  "after_sha256": "cd70953a66999bef5415c627e43bd175c9d0763294e2c43d1e952745b90ed50a",
+  "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b0cf0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp",
+  "old_name": "field60",
+  "new_name": "m_f60",
+  "before_sha256": "789240945d539f3161b913614a98554601b0027e2667ffd168e8c9e4ac27f176",
+  "after_sha256": "cd70953a66999bef5415c627e43bd175c9d0763294e2c43d1e952745b90ed50a",
+  "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b0cf0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp",
+  "old_name": "field68",
+  "new_name": "m_f68",
+  "before_sha256": "789240945d539f3161b913614a98554601b0027e2667ffd168e8c9e4ac27f176",
+  "after_sha256": "cd70953a66999bef5415c627e43bd175c9d0763294e2c43d1e952745b90ed50a",
+  "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b0cf0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp",
+  "old_name": "m_block",
+  "new_name": "m_str",
+  "before_sha256": "789240945d539f3161b913614a98554601b0027e2667ffd168e8c9e4ac27f176",
+  "after_sha256": "cd70953a66999bef5415c627e43bd175c9d0763294e2c43d1e952745b90ed50a",
+  "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b0cf0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp",
+  "old_name": "padding00",
+  "new_name": "m_pad00",
+  "before_sha256": "789240945d539f3161b913614a98554601b0027e2667ffd168e8c9e4ac27f176",
+  "after_sha256": "cd70953a66999bef5415c627e43bd175c9d0763294e2c43d1e952745b90ed50a",
+  "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b0cf0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp",
+  "old_name": "padding08",
+  "new_name": "m_pad08",
+  "before_sha256": "789240945d539f3161b913614a98554601b0027e2667ffd168e8c9e4ac27f176",
+  "after_sha256": "cd70953a66999bef5415c627e43bd175c9d0763294e2c43d1e952745b90ed50a",
+  "evidence": "targets/game/reverse/identity_evidence/008b0cf0-004b9f10-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file lists both cases."
  }
 ]

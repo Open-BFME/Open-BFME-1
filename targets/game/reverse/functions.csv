@@ -14991,7 +14991,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GadgetListBoxSetSelected@@YAXPAVGameWindow@@H@Z,,0x004B7810,38,game/GameEngine/Source/GameClient/GUI/Gadget/GadgetListBox.cpp,matched,BFME list-box selection message id
 ?GadgetListBoxSetSelected@@YAXPAVGameWindow@@PBHH@Z,,0x004B7840,41,game/GameEngine/Source/GameClient/GUI/Gadget/GadgetListBox.cpp,matched,BFME list-box selection message id
 ?GadgetListBoxSetTopVisibleEntry@@YAXPAVGameWindow@@H@Z,,0x004B85C0,37,game/GameEngine/Source/GameClient/GUI/Gadget/GadgetListBox.cpp,matched,Open-BFME5 exact C++ gadget wrapper; null-check and set-top helper dispatch preserved
-?GadgetListBoxSystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004B9F10,4328,game/GameEngine/Source/GameClient/GUI/Gadget/GadgetListBoxSystemThunk.cpp,matched,object-symbol=_bfme_GadgetListBoxSystem_4B9F10;Exact 4328B C++ thunk at true FunctionLexicon entry before jump table; Open-BFME5
 ?GadgetListboxCreateScrollbar@@YAXPAVGameWindow@@@Z,,0x004B7350,879,game/GameEngine/Source/GameClient/GUI/Gadget/GadgetListboxCreateScrollbar.cpp,matched,ZH GadgetListboxCreateScrollbar on BFME creation-record gadget API; caller 0x0047D150 calls ILT 0x000194A7 when the listbox scrollbar flag is set;model=opus-5.5
 ?GadgetProgressBarGetDisabledBarBorderColor@@YAHPAVGameWindow@@@Z,,0x00793080,11,game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Gadget/W3DProgressBar.cpp,matched,
 ?GadgetProgressBarGetDisabledBarColor@@YAHPAVGameWindow@@@Z,,0x00791EA0,11,game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Gadget/W3DProgressBar.cpp,matched,
@@ -37244,7 +37243,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0042d460@@YAXXZ,,0x0042D460,435,game/gen_asm/d_004171c0.asm,matched,gen-dump;bounds=high
 ?d_0042ec50@@YAXXZ,,0x0042EC50,1,game/GameEngine/Source/Common/Rva0042TinyBodies.cpp,matched,opaque address-derived body with proven ret boundary
 ?d_00435a40@@YAXXZ,,0x00435A40,747,game/gen_asm/d_00435170.asm,matched,gen-dump;ghidra=FUN_00835a40
-?d_00437f60@@YAXXZ,,0x00437F60,622,game/gen_asm/d_00435170.asm,matched,gen-dump;ghidra=FUN_00837f60
 ?d_0043d2c0@@YAXXZ,,0x0043D2C0,1,game/GameEngine/Source/Common/Rva0043D2C0NoOp.cpp,matched,carved one-byte ret; identity remains address-derived
 ?d_0043ded0@@YAXXZ,,0x0043DED0,9,game/GameEngine/Source/Common/Rva0043DED0AsciiReleaseThunk.cpp,matched,object-symbol=?rva0043ded0@@YAXPAXVBFMERetailAsciiString@@ZZ;identity=removed-InGameUI-message-AsciiString-layer;callee=releaseBuffer@BFMERetailAsciiString
 ?d_00442de0@@YAXXZ,,0x00442DE0,397,game/gen_asm/d_00435170.asm,matched,gen-dump;ghidra=FUN_00842de0
@@ -37715,7 +37713,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_007b77e0@@YAXXZ,,0x007B77E0,12,game/GameEngine/Source/Common/VirtualSlot5CallThunk.cpp,matched,object-symbol=?invokeArgument@VirtualSlot2ArgumentCallOwner@@QAEXPAUVirtualSlot2ArgumentThunk@@@Z;Open-BFME5 clean C++ virtual slot 2 argument call
 ?d_007bf3c0@@YAXXZ,,0x007BF3C0,824,game/gen_asm/d_007be000.asm,matched,gen-dump;ghidra=FUN_00bbf3c0
 ?d_007c1f30@@YAXXZ,,0x007C1F30,1089,game/gen_asm/d_007be000.asm,matched,gen-dump;ghidra=FUN_00bc1f30
-?d_007c7fd0@@YAXXZ,,0x007C7FD0,12130,game/gen_asm/d_007c7fd0.asm,matched,gen-dump;ghidra=FUN_00bc7fd0
 ?d_007d24a0@@YAXXZ,,0x007D24A0,1749,game/gen_asm/d_00776ac0.asm,matched,gen-dump;carved start=rel32-call/jmp end=ret+int3 callers=1
 ?d_007d9aa0@@YAXXZ,,0x007D9AA0,4005,game/gen_asm/d_007d9aa0.asm,matched,gen-dump;bounds=high
 ?d_007dbd40@@YAXXZ,,0x007DBD40,1911,game/gen_asm/d_007d9aa0.asm,matched,gen-dump;bounds=high
@@ -37794,10 +37791,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008a25c0@@YAXXZ,,0x008A25C0,1454,game/gen_asm/d_008a0830.asm,matched,gen-dump;ghidra=FUN_00ca25c0
 ?d_008acac0@@YAXXZ,,0x008ACAC0,551,game/GameEngine/Source/Common/Rva008ACAC0GlobalReleases.cpp,matched,no commas
 ?d_008b06c0@@YAXXZ,,0x008B06C0,730,game/gen_asm/d_008af650.asm,matched,gen-dump;ghidra=FUN_00cb06c0
-?d_008b0b00@@YAXXZ,,0x008B0B00,50,game/gen_asm/d_008af650.asm,matched,gen-dump;ghidra=FUN_00cb0b00
-?d_008b0b32@@YAXXZ,,0x008B0B32,433,game/gen_asm/d_008af650.asm,matched,gen-dump;ghidra=FUN_00cb0b32
-?d_008b0cf0@@YAXXZ,,0x008B0CF0,49,game/gen_asm/d_008af650.asm,matched,gen-dump;ghidra=FUN_00cb0cf0
-?d_008b0d21@@YAXXZ,,0x008B0D21,433,game/gen_asm/d_008af650.asm,matched,gen-dump;ghidra=FUN_00cb0d21
 ?d_008b0ee0@@YAXXZ,,0x008B0EE0,7162,game/gen_asm/d_0083c710.asm,matched,gen-dump;switch-carved start=int3-aligned end=switch-table+int3 refs=0
 ?d_008b2f50@@YAXXZ,,0x008B2F50,2396,game/gen_asm/d_0084de40.asm,matched,gen-dump;switch-carved start=int3-aligned end=switch-table+int3 refs=0
 ?d_008b64e0@@YAXXZ,,0x008B64E0,65,game/GameEngine/Source/Common/LeapYearPredicateThunk.cpp,matched,object-symbol=?isLeapYear@@YG_NH@Z;Open-BFME5 clean C++ Gregorian leap-year predicate
@@ -37822,7 +37815,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00919ac0@@YAXXZ,,0x00919AC0,129,game/Libraries/Source/WWVegas/WW3D2/StreakLineRender.cpp,matched,object-symbol=?Render_Streak_Line@StreakLineClass@@IAEXAAVRenderInfoClass@@@Z;Open-BFME5 clean C++ streak rendering
 ?d_0091dfd0@@YAXXZ,,0x0091DFD0,102,game/Libraries/Source/WWVegas/WW3D2/dx8vertexbuffer.cpp,matched,object-symbol=??0SortingVertexBufferClass@@QAE@G@Z;hand-reconciled C++
 ?d_00924c40@@YAXXZ,,0x00924C40,178,game/Libraries/Source/WWVegas/WW3D2/meshgeometry.cpp,matched,object-symbol=?Set_User_Text@MeshGeometryClass@@QAEXPAD@Z;ghidra=FUN_00d24c40;Open-BFME5 clean C++ mesh user text setter
-?d_00934940@@YAXXZ,,0x00934940,8277,game/gen_asm/d_00930e00.asm,matched,gen-dump;ghidra=FUN_00d34940
 ?d_00943e10@@YAXXZ,,0x00943E10,39,game/Libraries/Source/WWVegas/WW3D2/Rva943E10CompressedAnimFree.cpp,matched,object-symbol=?free@Rva943E10CompressedAnim@@QAEXXZ;hand-reconciled C++
 ?d_00946740@@YAXXZ,,0x00946740,109,game/Libraries/Source/WWVegas/WW3D2/DX8RigidDelayedMaterialPass.cpp,matched,object-symbol=?Add_Delayed_Visible_Material_Pass@DX8RigidFVFCategoryContainer@@UAEXPAVMaterialPassClass@@PAVMeshClass@@@Z;Open-BFME5 clean C++ delayed material pass
 ?d_00949f30@@YAXXZ,,0x00949F30,1008,game/gen_asm/d_00945e00.asm,matched,gen-dump;ghidra=FUN_00d49f30
@@ -50648,7 +50640,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?evaluateCondition@ScriptConditions@@UAE_NPAVCondition@@@Z,,0x003307E0,19131,game/GameEngine/Source/GameLogic/ScriptEngine/script_conditions.cpp,matched,object-symbol=?initConditionTemplates@ScriptEngine@@QAEXXZ;C++ 1:1 Open-BFME9 -- retail name is provably wrong (plain ret / in no vtable); body is the condition template table
 ?evaluateCondition@ScriptEngine@@IAE_NPAVCondition@@@Z,,0x00346300,92,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineEvaluateCondition.cpp,matched,upstream evaluateCondition switch and witnessed Condition m_conditionType; three live receiver member tail calls; default ScriptConditions slot24; includes five-entry jump table at00346348
 ?evaluateConditions@ScriptEngine@@UAE_NPAVScript@@PAVTeam@@PAVPlayer@@@Z,,0x00346380,372,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineEvaluateConditions.cpp,matched,BFME ScriptEngine evaluateConditions; vtable 0x010E7A30 slot 23; Zero Hour twin; exact 372B; latch and helper ABIs decoded; model=gpt-5.6-luna
-?evaluateContextUI@ControlBar@@IAEXXZ,,0x004A2500,1571,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarEvaluateContextUIThunk.cpp,matched,Open-BFME5 exact C++ emits;object-symbol=_bfme_ControlBar_evaluateContextUI_4A2500
 ?evaluateCounter@ScriptEngine@@IAE_NPAVCondition@@@Z,,0x003457F0,220,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineEvaluateCounter.cpp,matched,condition dispatcher COUNTER arm viaILT00046B96 and upstream six signed comparisons prove identity; BFME named counter lookup;193B instructions plus3B alignment and24B jump table; canonical AsciiString
 ?evaluateCounterCounter@ScriptConditions@@IAE_NPAVCondition@@@Z,,0x00325BC0,244,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditionsCounterCompareRva00325BC0.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;model=claude-opus-5-5;host=ymo-workstation
 ?evaluateCounterSeconds@ScriptConditions@@IAE_NPAVCondition@@@Z,,0x00325D00,268,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions_evaluateCounterSeconds.cpp,matched,target_size corrected from 243 to 268: compiled symbol 268 B byte-equals retail over the whole extent with relocation slots masked (build/tail_check.py 2026-09-23); walk ends at ret plus int3 padding; start unchanged
@@ -52363,7 +52354,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?gameStatePostProcessLoad@GameState@@AAEXXZ,,0x0010E040,168,game/GameEngine/Source/Common/System/SaveGame/GameState_gameStatePostProcessLoad.cpp,matched,GameState post-load snapshot walker with the retail FP guard
 ?gameWinDrawFunc@FunctionLexicon@@QAEP6AXPAVGameWindow@@PAVWinInstanceData@@@ZW4NameKeyType@@W4TableIndex@1@@Z,,0x00105420,76,game/GameEngine/Source/Common/System/FunctionLexicon.cpp,matched,
 ?garrisonAllUnits@Player@@QAEXW4CommandSourceType@@@Z,,0x000D8E30,565,game/GameEngine/Source/Common/RTS/PlayerGarrisonAllUnits.cpp,matched,Player script callback and matched ungarrison twin;model=GPT-6
-?gatherDebugStats@W3DDisplay@@,,0x006F0300,4490,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayGatherDebugStatsThunk.cpp,matched,object-symbol=_bfme_W3DDisplay_gatherDebugStats_6F0300;Exact 4490B C++ thunk converted from MASM; Open-BFME5
 ?ge@Rva0007C510@@QBEHXZ,,0x0007C510,24,game/GameEngine/Source/Common/Rva0007C510Ge.cpp,matched,Open-BFME5: thiscall signed greater-or-equal of [ecx+0x171C] vs [ecx+0x1738]
 ?gen00087C30@Gen00087C30_00088480@@QAEXXZ,,0x00087C30,105,game/GameEngine/Source/Common/Audio/Gen00087C30AudioRelease.cpp,matched,audio handle release and refcount drop
 ?gen002616d0@@YAXPAX00@Z,,0x002616D0,92,game/GameEngine/Source/Common/Rva002616D0SortHeap.cpp,matched,caller pin and GenAdjust00260D80 prove the eight-byte sort-heap loop ABI
@@ -173320,6 +173310,16 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?dup_000BBE70@@YAXXZ,,0x000BBE70,265,game/GameEngine/Source/Common/Rva0039C8C0UniqueInteger.cpp,matched,object-symbol=?_M_insert_overflow@?$vector@HV?$allocator@H@_STL@@@_STL@@IAEXPAHABHABU__true_type@2@I_N@Z;C++ alias;ICF twin of the vector<int> overflow body reached through ILT 0x0003B075
 ?dup_00032FD3@@YAXXZ,,0x00032FD3,5,game/gen_small/thunks_024.cpp,matched,gen-thunk;object-symbol=??1?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@XZ;C++ alias;ILT thunk to the 124B set<int> tree destructor at 0x006360C0
 ?winSetOwner@GameWindow@@QAEHPAV1@@Z,,0x00478D80,22,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,object-symbol=?winSetOwner@GameWindow@@QAEHPAV1@@Z;C++ alias;retail owner setter reached through ILT 0x00047230; BFME_WIN_AT +0x44 spelling matches winGetOwner
+?evaluateContextUI@ControlBar@@IAEXXZ,,0x004A2500,1571,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp,matched,BFME 2 twin ControlBarRva0031D230.cpp; inlines switchToContext twice;model=claude-opus-5-6;host=vm
+?aptCopyRecord008B0B00@@YAPAXPAUOwner008B09A0@@H@Z,,0x008B0B00,483,game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp,matched,Apt getter that returns a copy of the text record; replaces two dump rows;model=claude-opus-5-6;host=vm
+?aptCopyRecord008B0CF0@@YAPAXPAUOwner008B09A0@@H@Z,,0x008B0CF0,482,game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp,matched,Apt getter that returns a copy of the text record; replaces two dump rows;model=claude-opus-5-6;host=vm
+?fetch@GameTextManager@@UAE?AVUnicodeString@@PBDPA_N@Z,,0x00437F60,622,game/GameEngine/Source/GameClient/GameTextFetchLabel.cpp,matched,clean C++ replaces the byte dump; STLport equal_range over the string tables;model=claude-opus-5-6;host=vm
+?GadgetListBoxSystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004B9F10,4328,game/GameEngine/Source/GameClient/GUI/Gadget/GadgetListBox.cpp,matched,clean C++ replaces the byte dump; Zero Hour body with the BFME message set;model=claude-opus-5-6;host=vm
+?gatherDebugStats@W3DDisplay@@IAEXXZ,,0x006F0300,4490,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayGatherDebugStats.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/006f0300-gather-debug-stats.md;C++ body replaces the emitted byte dump; ilt_oracle CONFIRMED;model=claude-opus-5-6;host=vm
+?render@Rva00934940Renderer@@QAEXXZ,,0x00934940,8277,game/Libraries/Source/WWVegas/WW3D2/Render2DBatchedRender.cpp,matched,C++ body replaces the gen-dump; same owner as Render2DClass::Reset 0x00934820;model=claude-opus-5-6;host=vm
+?evaluateContextCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PAVDrawable@@PBVCoord3D@@W4CommandEvaluateType@1@@Z,,0x005ADE90,6784,game/GameEngine/Source/GameClient/MessageStream/CommandTranslatorEvaluateContextCommand.cpp,matched,Zero Hour control structure with the BFME extra branches; byte exact including both jump tables;model=claude-opus-5-6;host=vm
+?set@W3DFlatTerrainShaderPixelShader@@UAEHH@Z,,0x007C7FD0,12130,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DFlatTerrainShaderPixelShaderSet.cpp,matched,BFME form of ZH FlatTerrainShaderPixelShader::set; slot 0 via ILT 0x00023B37; class name from retail's thunk table; evidence=targets/game/reverse/identity_evidence/007c7fd0-w3d-flat-terrain-pixel-shader.md;model=claude-opus-5-6;host=vm
+?bfmeFallback1281@BfmeSlotDispatcher1281@@QAEXPAXHH@Z,,0x008BC710,1444,game/Libraries/Source/Apt/BfmeFallback1281.cpp,matched,existing pin name; only caller bfmeRouteEncoded1281 0x008BCCC0; keyboard and pad focus navigation; broadcast body 0x008BAAB0 expanded in line; extent includes both switch tables;model=claude-opus-5-6;host=vm
 ?rva0089E2B0@EAStringC@@QAEHPBD0@Z,,0x0089E2B0,503,game/Libraries/Source/EA/Apt/AptString/EAStringCReplaceAll.cpp,matched,EA Apt string replace-all; returns the count;model=claude-opus-5-6;host=vm
 ?handleRequestGameLeave@LANAPI@@IAEXPAULANMessage@@ABUIPAddr@@_N@Z,,0x0068BAC0,999,game/GameEngine/Source/GameNetwork/LANAPIHandleRequestGameLeave.cpp,matched,LAN game leave request; Zero Hour body on the BFME layout;model=claude-opus-5-6;host=vm
 ?rva003CB640@LivingWorldRegionManager@@QAEXXZ,,0x003CB640,248,game/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldRegionManagerRva003CB640.cpp,matched,region totals; owner proven by the vtable; method name unknown;model=claude-opus-5-6;host=vm

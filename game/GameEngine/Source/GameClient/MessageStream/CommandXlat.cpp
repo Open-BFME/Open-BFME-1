@@ -640,8 +640,11 @@ private:
  int opaque04; bool m_teamExists; char pad09[3];
  ICoord2D m_mouseRightDragAnchor, m_mouseRightDragLift;
  unsigned m_mouseRightDown, m_mouseRightUp, field24, field28; bool field2c;
- CommandEvaluateType evaluateContextCommand(Drawable*,const Coord3D*,CommandEvaluateType);
- int evaluateForceAttack(Drawable*,const Coord3D*,CommandEvaluateType);
+public:
+ enum CommandEvaluateType { DO_COMMAND, DO_HINT, DO_EVALUATE };
+ GameMessage::Type evaluateContextCommand(Drawable*,const Coord3D*,CommandEvaluateType);
+private:
+ int evaluateForceAttack(Drawable*,const Coord3D*,::CommandEvaluateType);
  void rva005A9C90(const GameMessage*);
 };
 
@@ -686,7 +689,7 @@ static __declspec(noinline) int canAnyForceAttack(const DrawableList* allSelecte
  return 0;
 }
 
-int CommandTranslator::evaluateForceAttack(Drawable* draw,const Coord3D* pos,CommandEvaluateType type)
+int CommandTranslator::evaluateForceAttack(Drawable* draw,const Coord3D* pos,::CommandEvaluateType type)
 {
  int retVal=0;
  if(!draw && !pos) return retVal;
@@ -991,7 +994,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
   if(selected) {
   Drawable* draw=TheGameClient->findDrawableByID(msg->getArgument(0)->drawableID);
   if(draw) {
-   if(TheInGameUI->isInForceAttackMode()) evaluateForceAttack(draw,draw->getPosition(),DO_HINT);
+   if(TheInGameUI->isInForceAttackMode()) evaluateForceAttack(draw,draw->getPosition(),::DO_HINT);
    else evaluateContextCommand(draw,draw->getPosition(),DO_HINT);
   }
   }
@@ -1037,7 +1040,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
    if(controllable) {
     int pickType=Rva00459060(TheInGameUI->isInForceAttackMode());
     Drawable* draw=TheTacticalView->pickDrawable(&msg->getArgument(0)->pixelRegion.lo,TheInGameUI->isInForceAttackMode(),pickType);
-    if(TheInGameUI->isInForceAttackMode()) evaluateForceAttack(draw,&pos,DO_COMMAND);
+    if(TheInGameUI->isInForceAttackMode()) evaluateForceAttack(draw,&pos,::DO_COMMAND);
     else {
      int result=evaluateContextCommand(draw,&pos,DO_COMMAND);
      if(commandType==0x17 && result==0x97) TheInGameUI->setGUICommand(0);
@@ -1064,7 +1067,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
   if(isPoint && controllable) {
    int pickType=Rva00459060(TheInGameUI->isInForceAttackMode());
    Drawable* draw=TheTacticalView->pickDrawable(&msg->getArgument(0)->pixelRegion.lo,TheInGameUI->isInForceAttackMode(),pickType);
-   if(TheInGameUI->isInForceAttackMode()) evaluateForceAttack(draw,&pos,DO_COMMAND);
+   if(TheInGameUI->isInForceAttackMode()) evaluateForceAttack(draw,&pos,::DO_COMMAND);
    else {
     int result=evaluateContextCommand(draw,&pos,DO_COMMAND);
     if(commandType==0x17 && result==0x97) TheInGameUI->setGUICommand(0);
