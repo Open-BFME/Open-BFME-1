@@ -823,19 +823,7 @@ void DisconnectManager::sendKeepAlive(ConnectionManager *conMgr) {
 // logPlayerDisconnect would each need an additive alias, plus two for the
 // delegating base. Seven aliases for two bodies, not a header change.
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/DisconnectManager_populateDisconnectScreen_Thunk.cpp
-// ?populateDisconnectScreen@DisconnectManager@@IAEXPAVConnectionManager@@@Z present-unmatched
-void DisconnectManager::populateDisconnectScreen(ConnectionManager *conMgr) {
-	for (Int i = 0; i < MAX_SLOTS; ++i) {
-		UnicodeString name = conMgr->getPlayerName(i);
-		Int slot = translatedSlotPosition(i, conMgr->getLocalPlayerID());
-		if (slot != -1) {
-			TheDisconnectMenu->setPlayerName(slot, name);
-
-			Int numVotes = countVotesForPlayer(i);
-			TheDisconnectMenu->updateVotes(slot, numVotes);
-		}
-	}
-}
+// ?populateDisconnectScreen@DisconnectManager@@IAEXPAVConnectionManager@@@Z: retail body 0x0066BEF0 lives in game/GameEngine/Source/GameNetwork/DisconnectManager_populateDisconnectScreen_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ?translatedSlotPosition@DisconnectManager@@IAEHHH@Z present-unmatched
 Int DisconnectManager::translatedSlotPosition(Int slot, Int localSlot) {
@@ -950,43 +938,7 @@ void DisconnectManager::turnOnScreen(ConnectionManager *conMgr) {
 // and a view DOES reach it -- an earlier note here said it needed a header
 // change, which was wrong.
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/DisconnectManager_disconnectPlayer_Thunk.cpp
-// ?disconnectPlayer@DisconnectManager@@IAEXHPAVConnectionManager@@@Z present-unmatched
-void DisconnectManager::disconnectPlayer(Int slot, ConnectionManager *conMgr) {
-	DEBUG_LOG(("DisconnectManager::disconnectPlayer - Disconnecting slot number %d on frame %d\n", slot, TheGameLogic->getFrame()));
-	DEBUG_ASSERTCRASH((slot >= 0) && (slot < MAX_SLOTS), ("Attempting to disconnect an invalid slot number"));
-	if ((slot < 0) || (slot >= (MAX_SLOTS))) {
-		return;
-	}
-
-	if (TheGameInfo)
-	{
-		GameSlot *gSlot = TheGameInfo->getSlot( slot );
-		if (gSlot)
-		{
-			gSlot->markAsDisconnected();
-		}
-	}
-
-	Int transSlot = translatedSlotPosition(slot, conMgr->getLocalPlayerID());
-
-	if (transSlot != -1) {
-		// Ignore any disconnect commands that tell us to disconnect ourselves.
-
-		// Get the disconnecting player off the disconnect window.
-		UnicodeString uname = conMgr->getPlayerName(slot);
-		TheRecorder->logPlayerDisconnect(uname, slot);
-		TheDisconnectMenu->removePlayer(transSlot, uname);
-
-		PlayerLeaveCode retcode = conMgr->disconnectPlayer(slot);
-		DEBUG_ASSERTCRASH((retcode != PLAYERLEAVECODE_UNKNOWN), ("Invalid player leave code"));
-
-		if (retcode == PLAYERLEAVECODE_PACKETROUTER) {
-			DEBUG_LOG(("DisconnectManager::disconnectPlayer - disconnecting player was packet router.\n"));
-
-			conMgr->resendPendingCommands();
-		}
-	}
-}
+// ?disconnectPlayer@DisconnectManager@@IAEXHPAVConnectionManager@@@Z: retail body 0x0066C040 lives in game/GameEngine/Source/GameNetwork/DisconnectManager_disconnectPlayer_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 void DisconnectManager::sendDisconnectCommand(Int slot, ConnectionManager *conMgr) {
 	DEBUG_LOG(("DisconnectManager::sendDisconnectCommand - Sending disconnect command for slot number %d\n", slot));
@@ -1212,22 +1164,7 @@ void DisconnectManager::playerHasAdvancedAFrame(Int slot, UnsignedInt frame) {
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/DisconnectManagerCountVotesForPlayerThunk.cpp
-// ?countVotesForPlayer@DisconnectManager@@IAEHH@Z present-unmatched
-Int DisconnectManager::countVotesForPlayer(Int slot) {
-	if ((slot < 0) || (slot >= MAX_SLOTS)) {
-		return 0;
-	}
-
-	Int retval = 0;
-	for (Int i = 0; i < MAX_SLOTS; ++i) {
-		// using TheGameLogic->getFrame() cause we might not have sent our disconnect frame yet.
-		if ((m_playerVotes[slot][i].vote == TRUE) && (m_playerVotes[slot][i].frame == TheGameLogic->getFrame())) {
-			++retval;
-		}
-	}
-
-	return retval;
-}
+// ?countVotesForPlayer@DisconnectManager@@IAEHH@Z: retail body 0x00003751 lives in game/GameEngine/Source/GameNetwork/DisconnectManagerCountVotesForPlayerThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ?resetPlayersVotes@DisconnectManager@@IAEXHIPAVConnectionManager@@@Z
 void DisconnectManager::resetPlayersVotes(Int playerID, UnsignedInt frame, ConnectionManager *conMgr) {

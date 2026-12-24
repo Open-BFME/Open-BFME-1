@@ -41,24 +41,24 @@ public:
 
 class DummyPtrType;
 
-class AssetReference
+class Rva009EBCE0AssetReference
 {
 public:
-	AssetReference() : m_object(0) {}
+	Rva009EBCE0AssetReference() : m_object(0) {}
 
-	AssetReference(const AssetReference &that) : m_object(that.m_object)
+	Rva009EBCE0AssetReference(const Rva009EBCE0AssetReference &that) : m_object(that.m_object)
 	{
 		if (m_object)
 			m_object->Add_Ref();
 	}
 
-	~AssetReference()
+	~Rva009EBCE0AssetReference()
 	{
 		if (m_object)
 			((TextureBaseClass *)m_object)->Release_Ref();
 	}
 
-	AssetReference &operator=(const AssetReference &that)
+	Rva009EBCE0AssetReference &operator=(const Rva009EBCE0AssetReference &that)
 	{
 		if (that.m_object)
 			that.m_object->Add_Ref();
@@ -80,6 +80,7 @@ public:
 
 	TextureClass *m_object;
 };
+typedef Rva009EBCE0AssetReference AssetReference;
 
 void Rva009EBBC0(int asset_type);
 AssetReference Rva009EBDC0();
