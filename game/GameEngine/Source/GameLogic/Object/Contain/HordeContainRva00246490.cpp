@@ -1,18 +1,20 @@
-// ?rva00246490@Rva00246490HordeContainInterface@@QAEXPAVObject@@@Z
-// partial score=0.8693 date=2026-10-13
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWMath
 // stlport
-// Retail 0x00246490: HordeContain +0xE4 interface vtable 0x010AED58 slot 91
+// Retail 0x00246490, 551 bytes: HordeContain +0xE4 interface vtable 0x010AED58 slot 91
 // (ILT 0x00033B81; the AODHordeContain table 0x010AE230 and 0x010B07E0 inherit
 // it). The receiver is the +0xE4 subobject, so the UpdateModule base sits at
 // this-0xE4. The module-data reads at 0x274..0x288 are the BackUp*/Cower*
 // FieldParse entries of table 0x00CAF710; the random draws cite
 // HordeContain.cpp lines 6845, 6850 and 6851. Method name unproven.
+// Gives each member it applies to a position to back up to: away from the given
+// object, at a random distance and with a random delay. The body of the map lookup (0x002449E0, landed in Rva002449E0.cpp) is
+// visible here because it takes the address of a local.
 #define _STLP_USE_NEWALLOC 1
 #define _STLP_NO_EXCEPTIONS 1
 #define _STLP_USE_STATIC_LIB 1
 #include <list>
 #include <map>
+#include <math.h>
 #include "coord.h"
 
 Real GetGameLogicRandomValueReal(Real lo, Real hi, char *file, int line);
@@ -69,14 +71,35 @@ struct BfmeRva449E0Value
 {
 	Coord3D m_backUpPosition;
 	int m_backUpDelay;
+	BfmeRva449E0Value();
+	__declspec(noinline) BfmeRva449E0Value(const BfmeRva449E0Value &other)
+		: m_backUpPosition(other.m_backUpPosition), m_backUpDelay(other.m_backUpDelay) {}
+	void set(const Coord3D &p, int d) { m_backUpPosition = p; m_backUpDelay = d; }
 };
+inline void normalize(Coord3D &v)
+{
+	Real length = v.length();
+	if (length != 0)
+	{
+		Real inverse = 1.0f / length;
+		v.x *= inverse;
+		v.y *= inverse;
+		v.z *= inverse;
+	}
+}
 
+inline bool operator<(const BfmeRva449E0Key &left, const BfmeRva449E0Key &right) { return left.m_key < right.m_key; }
 namespace _STL
 {
 template <>
-BfmeRva449E0Value &map<BfmeRva449E0Key, BfmeRva449E0Value>::operator[](
-	const BfmeRva449E0Key &key );
+inline __declspec(noinline) pair<const BfmeRva449E0Key, BfmeRva449E0Value>::pair(
+	const BfmeRva449E0Key &firstValue, const BfmeRva449E0Value &secondValue)
+	: first(firstValue), second(secondValue)
+{
 }
+}
+
+template BfmeRva449E0Value &_STL::map<BfmeRva449E0Key, BfmeRva449E0Value>::operator[](const BfmeRva449E0Key &key);
 
 class Rva00246490HordeContainInterface
 {
@@ -115,24 +138,19 @@ void Rva00246490HordeContainInterface::rva00246490( Object *obj )
 		{
 			Real distance = GetGameLogicRandomValueReal( data->m_backUpMinDistance, data->m_backUpMaxDistance, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\HordeContain\\HordeContain.cpp", 0x1ac2 );
 			int delay = GetGameLogicRandomValue( data->m_backUpMinDelayTime, data->m_backUpMaxDelayTime, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\HordeContain\\HordeContain.cpp", 0x1ac3 );
-			union KeyScale00246490 { BfmeRva449E0Key key; Real factor; } temporary;
-			temporary.key.m_key = member->getID();
-			BfmeRva449E0Value &entry = m_backUp[temporary.key];
+			BfmeRva449E0Key key;
+			key.m_key = member->getID();
+			BfmeRva449E0Value &backUp = m_backUp[key];
 
 			Coord3D dir;
 			dir.set( member->getPosition() );
-			dir.x -= center.x;
-			dir.y -= center.y;
-			dir.z -= center.z;
-			dir.normalize();
-			temporary.factor = distance * 10.0f;
-			dir.scale(temporary.factor);
-
+			dir.sub( &center );
+			normalize(dir);
+			dir.scale(distance * 10.0f);
 			Coord3D pos;
 			pos.set( member->getPosition() );
 			pos.add( &dir );
-			entry.m_backUpDelay = delay;
-			entry.m_backUpPosition = pos;
+			backUp.set(pos, delay);
 		}
 	}
 
