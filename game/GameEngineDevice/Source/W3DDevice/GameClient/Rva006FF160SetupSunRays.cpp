@@ -1,5 +1,4 @@
-// ?d_006ff160@@YAXXZ
-// partial score=0.53 date=2026-09-28
+// ?rva006ff160@Rva00700030@@QAEXXZ
 // cl: /DNDEBUG /MD /EHsc /O2 /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWDebug /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Include
 // Retail 0x006FF160 (3,023 bytes): the last step Rva00700030::initialize runs
 // through ILT 0x0003D01E on its own receiver, so the owner is Rva00700030
@@ -20,10 +19,14 @@
 extern "C" void __cdecl _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
+// class-gate: allow Coord3D the by-value argument of 0x006FE600 needs the
+// member-wise copy constructor; with the canonical bare header, or a derived
+// point type, the frame is 4 bytes larger and over 240 lines differ.
 struct Coord3D
 {
+	Coord3D() {}
 	Coord3D(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	Coord3D(const Coord3D &other) : x(other.x), y(other.y), z(other.z) {}
+	Coord3D(const Coord3D &other) { x = other.x; y = other.y; z = other.z; }
 	float x;
 	float y;
 	float z;
@@ -39,6 +42,12 @@ private:
 	char *m_data;
 };
 
+struct Rva006FF160Color
+{
+	float X;
+	float Y;
+	float Z;
+};
 struct Rva006FF160LightDesc
 {
 	float m_polar;					// degrees
@@ -161,9 +170,9 @@ extern float g_Va012F8254[2];
 extern float g_Va012F824C[2];
 extern float g_Va012F8244[2];
 extern float g_Va012F823C[2];
-extern float g_Va012F8238;
+extern float g_006fd030;
 extern float g_bfmeDefaultRateCX;
-extern float g_bfmeDeltaAAW;
+extern float g_Va012F8230;
 extern float g_Va012F8274;
 extern float g_Va012BAC4C;
 extern float g_Va012BAC50;
@@ -172,8 +181,6 @@ extern float g_Va012BAC54;
 extern void j_0001f744();
 
 #define HALF_PI (WWMATH_PI * 0.5f)
-static inline float Sin(float x) { return (float)sin(x); }
-static inline float Cos(float x) { return (float)cos(x); }
 
 class Rva00700030
 {
@@ -228,19 +235,17 @@ void Rva00700030::rva006ff160()
 		callRva006FE730(this);
 
 		Vector3 low = m_center - m_extent;
-		Vector3 span;
-		span = (m_center + m_extent) - low;
-		float spanY = span.Y;
-		float spanX = span.X;
+		Vector3 high; high = m_center + m_extent;
 
 		for (int i = 0; i < 50; ++i)
 		{
 			float fx = i * 0.02f;
+			Coord3D pos; pos.x = (high.X - low.X) * fx + low.X;
 			for (int j = 0; j < 50; ++j)
 			{
 				float fy = j * 0.02f;
-				m_heights[i * 50 + j] = reinterpret_cast<BfmeLivingWorldManager *>(this)->rva006fe600(
-					Coord3D(spanX * fx + low.X, fy * spanY + low.Y, 0.0f));
+				Coord3D pos((high.X - low.X) * fx + low.X, fy * (high.Y - low.Y) + low.Y, 0.0f);
+				m_heights[i * 50 + j] = reinterpret_cast<BfmeLivingWorldManager *>(this)->rva006fe600(Coord3D(pos.x, pos.y, pos.z));
 				_ReadWriteBarrier();
 			}
 		}
@@ -293,16 +298,17 @@ void Rva00700030::rva006ff160()
 
 	color = settings->m_ambient;
 	m_ambient = color;
-
 	if (m_lights[0])
 	{
-		float azimuth = DEG_TO_RADF(settings->m_lights[0].m_azimuth);
-		color = settings->m_lights[0].m_color;
+		(Rva006FF160Color &)color = (const Rva006FF160Color &)settings->m_lights[0].m_color;
 		direction.X = settings->m_lights[0].m_polar;
-		float polar = DEG_TO_RADF(direction.X) + HALF_PI;
-		direction.X = Cos(azimuth) * Sin(polar);
-		direction.Y = Sin(azimuth) * Sin(polar);
-		direction.Z = Cos(polar);
+		direction.Y = settings->m_lights[0].m_azimuth;
+		double azimuth = DEG_TO_RADF(direction.Y);
+		double polar = DEG_TO_RADF(direction.X) + HALF_PI;
+		double ring = (float)sin(polar);
+		direction.X = (float)cos(azimuth) * ring;
+		direction.Y = (float)sin(azimuth) * ring;
+		direction.Z = ((float)cos(polar));
 
 		m_lightDirection = -direction;
 		m_lightDirection.Normalize();
@@ -318,16 +324,21 @@ void Rva00700030::rva006ff160()
 
 	if (m_lights[1])
 	{
-		float azimuth = DEG_TO_RADF(settings->m_lights[1].m_azimuth);
-		color = settings->m_lights[1].m_color;
+		(Rva006FF160Color &)color = (const Rva006FF160Color &)settings->m_lights[1].m_color;
 		direction.X = settings->m_lights[1].m_polar;
-		float polar = DEG_TO_RADF(direction.X) + HALF_PI;
+		direction.Y = settings->m_lights[1].m_azimuth;
+		double azimuth = (double)((float)(direction.Y * WWMATH_PI / 180.0f));
+		double polar = (HALF_PI + direction.X * 0.017453293f);
+		double ring = (float)sin(polar);
+
 		m_lights[1]->Set_Ambient(Vector3(0.0f, 0.0f, 0.0f));
 		m_lights[1]->Set_Specular(Vector3(0.0f, 0.0f, 0.0f));
 		m_lights[1]->Set_Diffuse(color);
-		direction.X = Cos(azimuth) * Sin(polar);
-		direction.Y = Sin(azimuth) * Sin(polar);
-		direction.Z = Cos(polar);
+
+		direction.X = ring * (float)cos((float)azimuth);
+		direction.Y = ring * (float)sin(azimuth);
+		direction.Z = (float)cos(polar);
+
 		Matrix3D transform(Vector3(1.0f, 0.0f, 0.0f), Vector3(0.0f, 1.0f, 0.0f), direction, Vector3(0.0f, 0.0f, 0.0f));
 		m_lights[1]->Set_Transform(transform);
 		m_scene->Add_Render_Object(m_lights[1]);
@@ -335,16 +346,21 @@ void Rva00700030::rva006ff160()
 
 	if (m_lights[2])
 	{
-		float azimuth = DEG_TO_RADF(settings->m_lights[2].m_azimuth);
-		color = settings->m_lights[2].m_color;
+		(Rva006FF160Color &)color = (const Rva006FF160Color &)settings->m_lights[2].m_color;
 		direction.X = settings->m_lights[2].m_polar;
-		float polar = DEG_TO_RADF(direction.X) + HALF_PI;
+		direction.Y = settings->m_lights[2].m_azimuth;
+		double azimuth = (double)((float)(direction.Y * WWMATH_PI / 180.0f));
+		double polar = (HALF_PI + direction.X * 0.017453293f);
+		double ring = (float)sin(polar);
+
 		m_lights[2]->Set_Ambient(Vector3(0.0f, 0.0f, 0.0f));
 		m_lights[2]->Set_Specular(Vector3(0.0f, 0.0f, 0.0f));
 		m_lights[2]->Set_Diffuse(color);
-		direction.X = Cos(azimuth) * Sin(polar);
-		direction.Y = Sin(azimuth) * Sin(polar);
-		direction.Z = Cos(polar);
+
+		direction.X = ring * (float)cos((float)azimuth);
+		direction.Y = ring * (float)sin(azimuth);
+		direction.Z = (float)cos(polar);
+
 		Matrix3D transform(Vector3(1.0f, 0.0f, 0.0f), Vector3(0.0f, 1.0f, 0.0f), direction, Vector3(0.0f, 0.0f, 0.0f));
 		m_lights[2]->Set_Transform(transform);
 		m_scene->Add_Render_Object(m_lights[2]);
@@ -368,8 +384,8 @@ void Rva00700030::rva006ff160()
 		color = (color << 8) | (int)(settings->m_shadowColor.Y * 255.0);
 		color = (color << 8) | (int)(settings->m_shadowColor.Z * 255.0);
 		TheW3DShadowManager->setShadowColor(color);
-		TheW3DShadowManager->setLightPosition(0, m_lightDirection.X, m_lightDirection.Y, m_lightDirection.Z);
 	}
+	TheW3DShadowManager->setLightPosition(0, m_lightDirection.X, m_lightDirection.Y, m_lightDirection.Z);
 
 	FILE *file = fopen("livingworld.txt", "rt");
 	if (file)
@@ -378,9 +394,9 @@ void Rva00700030::rva006ff160()
 		for (int i = 0; i < 3; ++i)
 		{
 			fgets(line, 100, file);
-			g_Va012F8268[i] = (float)DEG_TO_RAD(atof(line));
+			g_Va012F8268[i] = atof(line) * 0.017453293005625408;
 			fgets(line, 100, file);
-			g_Va012F825C[i] = (float)(atof(line) * m_x8c);
+			g_Va012F825C[i] = atof(line) * m_x8c;
 			if (i == 2)
 				break;
 			fgets(line, 100, file);
@@ -393,11 +409,11 @@ void Rva00700030::rva006ff160()
 			g_Va012F823C[i] = (float)atof(line);
 		}
 		fgets(line, 100, file);
-		g_Va012F8238 = (float)atof(line);
+		g_006fd030 = (float)atof(line);
 		fgets(line, 100, file);
 		g_bfmeDefaultRateCX = (float)atof(line);
 		fgets(line, 100, file);
-		g_bfmeDeltaAAW = (float)atof(line);
+		g_Va012F8230 = (float)atof(line);
 		fclose(file);
 	}
 
