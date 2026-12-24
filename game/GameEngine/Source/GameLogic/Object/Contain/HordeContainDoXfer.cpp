@@ -1,14 +1,11 @@
 // ?DoXfer@HordeContain@@MAEXAAVXfer@@@Z
-// partial score=0.4405 date=2026-11-02
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame /Igame/GameEngine/Source/GameLogic/Object /Igame/GameEngine/Source/Common/System
 // stlport
-// HordeContain::DoXfer, retail 0x002475A0 (1814 bytes, ret 4 at +0x713).
-// The matched AODHordeContain transfer reaches it as its base transfer through
-// ILT 0x00024BDB; ilt_oracle CONFIRMS ?DoXfer@HordeContain@@MAEXAAVXfer@@@Z.
-// [BFME 2 donor] Open-BFME-2 45afcff3 HordeContainXfer.cpp (version 13) gave
-// the opening order; BFME 1 is version 3 and every field, width and helper
-// below is read from the retail body. Container offsets match
-// HordeContainDestructors.cpp. Member names are offset labels.
+// HordeContain::DoXfer, retail 0x002475A0 (1814 bytes): saves and loads a
+// horde (member list, rank map, model flags, member records). BFME 1 writes
+// version 3. The opening order follows the BFME 2 version of this function;
+// every field, width and helper is read from the retail body. Container
+// offsets match HordeContainDestructors.cpp. Member names are offset labels.
 #define _STLP_NO_EXCEPTIONS 1
 #include "object.h"
 #include "xfer.h"
@@ -17,6 +14,13 @@
 #include <map>
 #include <set>
 #include <vector>
+
+struct HordeRecordPosition
+{
+	float x;
+	float y;
+	float z;
+};
 
 struct Rva00226FA0Less : std::less<int> {};
 struct Gen_t_000ef440_k4 { int a[1]; };
@@ -30,8 +34,12 @@ struct Rva00244A80Element
 		m_position.y = 0;
 		m_position.z = 0;
 	}
+	Rva00244A80Element(const Rva00244A80Element &other)
+		: m_id(other.m_id), m_position(other.m_position), m_flag(other.m_flag), m_18(other.m_18), m_1C(other.m_1C)
+	{
+	}
 	int m_id;
-	Coord3DBase m_position;
+	HordeRecordPosition m_position;
 	bool m_flag;
 	int m_18;
 	int m_1C;
@@ -41,7 +49,20 @@ namespace _STL {
 template <> pair<_Rb_tree_iterator<Gen_t_000ef440_k4, _Nonconst_traits<Gen_t_000ef440_k4> >, bool>
 _Rb_tree<Gen_t_000ef440_k4, Gen_t_000ef440_k4, _Identity<Gen_t_000ef440_k4>, less<Gen_t_000ef440_k4>, allocator<Gen_t_000ef440_k4> >::insert_unique(const Gen_t_000ef440_k4 &);
 template <> void vector<Rva00244A80Element, allocator<Rva00244A80Element> >::_M_fill_insert(Rva00244A80Element *, unsigned int, const Rva00244A80Element &);
-template <> void vector<Gen_t_0023db70_m4pod, allocator<Gen_t_0023db70_m4pod> >::_M_insert_overflow(Gen_t_0023db70_m4pod *, const Gen_t_0023db70_m4pod &, const __false_type &, unsigned int, bool);
+// ?_M_insert_overflow@?$vector@UGen_t_0023db70_m4pod@@V?$allocator@UGen_t_0023db70_m4pod@@@_STL@@@_STL@@IAEXPAUGen_t_0023db70_m4pod@@ABU3@ABU__false_type@2@I_N@Z present-unmatched
+template <> inline __declspec(noinline) void vector<Gen_t_0023db70_m4pod, allocator<Gen_t_0023db70_m4pod> >::_M_insert_overflow(
+	Gen_t_0023db70_m4pod *position, const Gen_t_0023db70_m4pod &value, const __false_type &, unsigned int count, bool atEnd)
+{
+	const unsigned int oldSize = size();
+	const unsigned int length = oldSize + (max)(oldSize, count);
+	Gen_t_0023db70_m4pod *newStart = _M_end_of_storage.allocate(length);
+	Gen_t_0023db70_m4pod *newFinish = (Gen_t_0023db70_m4pod *)__copy_trivial(_M_start, position, newStart);
+	newFinish = fill_n(newFinish, count, value);
+	if (!atEnd)
+		newFinish = (Gen_t_0023db70_m4pod *)__copy_trivial(position, _M_finish, newFinish);
+	_M_clear();
+	_M_set(newStart, newFinish, newStart + length);
+}
 }
 bool operator<(const Gen_t_000ef440_k4 &, const Gen_t_000ef440_k4 &);
 
@@ -107,15 +128,28 @@ private:
 	bool m_221;
 };
 
+// The version of a member record takes a whole stack slot in retail.
+struct Rva002475A0RecordVersion : Xfer::Version
+{
+	char m_unused[2];
+};
+
+struct Rva002475A0Version : Xfer::Version
+{
+	Rva002475A0Version(int minimum, int current)
+	{
+		data[0] = minimum;
+		data[1] = current;
+	}
+};
+
 void HordeContain::DoXfer(Xfer &xfer)
 {
 	((Gen_0022CD40 *)this)->xfer(&xfer);
 	if (xfer.IsLightCRC())
 		return;
 
-	Xfer::Version version;
-	version.data[0] = 1;
-	version.data[1] = 3;
+	Rva002475A0Version version(1, 3);
 	xfer == version;
 
 	xfer == m_E8;
@@ -160,8 +194,10 @@ void HordeContain::DoXfer(Xfer &xfer)
 	{
 		for (std::map<int, int, Rva00226FA0Less>::iterator it = m_map.begin(); it != m_map.end(); ++it)
 		{
-			int key = it->first;
-			int value = it->second;
+			// The key is stored before the value is read.
+			int key;
+			*(volatile int *)&key = it->first;
+			int value = *(volatile int *)&it->second;
 			Rva0010C3C0((MidVirtualSlot90Receiver *)&xfer, &key);
 			xfer == value;
 		}
@@ -198,14 +234,14 @@ void HordeContain::DoXfer(Xfer &xfer)
 			for (int i = 0; i < count; ++i)
 			{
 				Rva002475A0Record *record = new Rva002475A0Record;
-				Xfer::Version recordVersion;
+				Gen_t_0023db70_m4pod entry;
+				entry.p = record;
+				Rva002475A0RecordVersion recordVersion;
 				recordVersion.data[0] = 1;
 				recordVersion.data[1] = 1;
 				xfer == recordVersion;
 				bfmeHandOver_000353C8((BfmeSeedTarget *)&xfer, record);
 				xfer == record->m_value;
-				Gen_t_0023db70_m4pod entry;
-				entry.p = record;
 				m_1C0.push_back(entry);
 			}
 		}
@@ -214,7 +250,7 @@ void HordeContain::DoXfer(Xfer &xfer)
 			for (int i = 0; i < count; ++i)
 			{
 				Rva002475A0Record *record = (Rva002475A0Record *)m_1C0[i].p;
-				Xfer::Version recordVersion;
+				Rva002475A0RecordVersion recordVersion;
 				recordVersion.data[0] = 1;
 				recordVersion.data[1] = 1;
 				xfer == recordVersion;
@@ -238,7 +274,7 @@ void HordeContain::DoXfer(Xfer &xfer)
 		Rva00244A80Element record;
 		if (!xfer.IsLoading())
 			record = m_1D8[i];
-		xfer == record.m_position;
+		xfer == (Coord3DBase &)record.m_position;
 		xfer == record.m_flag;
 		if (xfer.IsLoading())
 			m_1D8[i] = record;
@@ -265,4 +301,3 @@ void HordeContain::DoXfer(Xfer &xfer)
 	if (version.data[1] > 1)
 		xfer == m_221;
 }
-// bank s532: 1795/1814 B shape 0.914; frame 0x60 vs 0x40 (see attempt_support/20261102-002475a0-hordecontain-doxfer.md)
