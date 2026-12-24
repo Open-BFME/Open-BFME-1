@@ -78,17 +78,11 @@ void parseFactionObjectCreationList( INI *ini, void *instance, void *store, cons
 }  // end parseFactionObjectCreationList
 
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Update/OCLUpdateModuleData.cpp
-// ??0OCLUpdateModuleData@@QAE@XZ present-unmatched
-OCLUpdateModuleData::OCLUpdateModuleData()
-{
-	m_minDelay = 0;
-	m_maxDelay = 0;
-	m_ocl = NULL;
-	m_factionOCL.clear();
-	m_isCreateAtEdge = FALSE;
-	m_isFactionTriggered = FALSE;
-}
+// ??0OCLUpdateModuleData@@QAE@XZ: retail body 0x00298920 lives in game/GameEngine/Source/GameLogic/Object/Update/OCLUpdateConstruction.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// Copy-constructing makes the compiler emit the vtable and with it the deleting destructor.
+// ?forceOCLUpdateModuleDataVtable@@YAXPAXABVOCLUpdateModuleData@@@Z absent-from-retail
+void forceOCLUpdateModuleDataVtable(void *where, const OCLUpdateModuleData &from) { ::new (where) OCLUpdateModuleData(from); }
 
 //-------------------------------------------------------------------------------------------------
 /*static*/ void OCLUpdateModuleData::buildFieldParse(MultiIniFieldParse& p) 
@@ -110,15 +104,12 @@ OCLUpdateModuleData::OCLUpdateModuleData()
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Update/OCLUpdateConstructor.cpp
-// ??0OCLUpdate@@QAE@PAVThing@@PBVModuleData@@@Z present-unmatched
-OCLUpdate::OCLUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
-{
-	m_nextCreationFrame = 0;
-	m_timerStartedFrame = 0;
-	m_isFactionNeutral = TRUE;
-	m_currentPlayerColor = 0;
-}
+// ??0OCLUpdate@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x00298960 lives in game/GameEngine/Source/GameLogic/Object/Update/OCLUpdateConstruction.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// A derived class' vtable names the inherited inline virtuals without re-emitting any base vtable.
+struct OCLUpdateEmissionProbe : public OCLUpdate { OCLUpdateEmissionProbe(Thing *thing, const ModuleData *data) : OCLUpdate(thing, data) {} };
+// ?forceOCLUpdateVtable@@YAXPAVThing@@PBVModuleData@@@Z absent-from-retail
+void forceOCLUpdateVtable(Thing *thing, const ModuleData *data) { OCLUpdateEmissionProbe probe(thing, data); }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

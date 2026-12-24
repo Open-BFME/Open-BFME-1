@@ -108,30 +108,13 @@ ShellMenuScheme::ShellMenuScheme( void )
 	
 }
 
+// ??1ShellMenuScheme's Zero Hour body was the only emitter of ShellMenuSchemeLine's
+// deleting destructor, whose 25-byte body the rows here use; keep it emitted.
+// ?forceShellMenuSchemeLineDelete@@YAXPAVShellMenuSchemeLine@@@Z absent-from-retail
+void forceShellMenuSchemeLineDelete( ShellMenuSchemeLine *line ) { delete line; }
+
 // byte-exact reconstruction: game/GameEngine/Source/Common/ShellMenuSchemeDestructor.cpp
-// ??1ShellMenuScheme@@QAE@XZ present-unmatched
-ShellMenuScheme::~ShellMenuScheme( void )
-{
-	ShellMenuSchemeImageListIt it = m_imageList.begin();
-	while(it != m_imageList.end())
-	{
-		ShellMenuSchemeImage *image = *it;
-		it = m_imageList.erase( it );
-		if(image)
-			delete image;
-	}
-
-	ShellMenuSchemeLineListIt lineIt = m_lineList.begin();
-	while(lineIt != m_lineList.end())
-	{
-		ShellMenuSchemeLine *line = *lineIt;
-		lineIt = m_lineList.erase( lineIt );
-		if(line)
-			delete line;
-	}
-
-	
-}
+// ??1ShellMenuScheme@@QAE@XZ: retail body 0x00580FB0 lives in game/GameEngine/Source/GameClient/GUI/Shell/ShellMenuSchemeDestructor.cpp; the Zero Hour body here was a second strong definition.
 
 // ?addLine@ShellMenuScheme@@QAEXPAVShellMenuSchemeLine@@@Z present-unmatched
 void ShellMenuScheme::addLine( ShellMenuSchemeLine* schemeLine )
