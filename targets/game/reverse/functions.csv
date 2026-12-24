@@ -37602,7 +37602,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_005256d0@@YAXXZ,,0x005256D0,219,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_009256d0
 ?d_00525800@@YAXXZ,,0x00525800,220,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_00925800
 ?d_0052a2e0@@YAXXZ,,0x0052A2E0,1306,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_0092a2e0
-?d_005337e0@@YAXXZ,,0x005337E0,1382,game/gen_asm/d_00499050.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_009337e0
 ?d_00533ea0@@YAXXZ,,0x00533EA0,999,game/gen_asm/d_00499050.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00933ea0
 ?d_00534380@@YAXXZ,,0x00534380,1358,game/gen_asm/d_00499050.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00934380
 ?d_00537570@@YAXXZ,,0x00537570,1,game/GameEngine/Source/Common/CarvedRva00537570.cpp,matched,one-byte ret carved body with address-derived identity
@@ -173470,3 +173469,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?rva0076B980@Rva0076B980ScriptedModelDraw@@QAEXABV?$BitFlags@$0BDA@@@_NH@Z,,0x0076B980,953,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva0076B980ScriptedModelDraw.cpp,matched,W3DScriptedModelDraw slot 19 of the ObjectDrawInterface table; address-derived name; ret12;model=claude-opus-5-6;host=vm
 ?add006B15A0@Rva006B15A0Owner@@QAEXABVAsciiString@@@Z,,0x006B15A0,184,game/GameEngine/Source/Common/Rva006B15A0QueueNamedText.cpp,matched,Mutex-guarded lookup in a name to Unicode text hash map; address-derived names;model=claude-opus-5-6;host=vm
 ?rva00290B90@EmotionTrackerUpdate@@QAEPAVEmotion@@XZ,,0x00290B90,536,game/GameEngine/Source/GameLogic/Object/Update/EmotionTrackerUpdatePickEmotion.cpp,matched,Walk over the tracker's emotions; address-derived method name; members from the constructor at 0x00290740;model=claude-opus-5-6;host=vm
+?Rva005337E0@BfmeAptScreenOnlineChat@@QAEXXZ,,0x005337E0,1382,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/OnlineChatRefreshPlayerList.cpp,matched,Refresh of the online chat player list; address-derived method name; owner proven by the InitGadgets call;model=claude-opus-5-6;host=vm
