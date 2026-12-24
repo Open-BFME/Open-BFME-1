@@ -37837,10 +37837,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00bf4181@@YAXXZ,,0x00BF4181,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4181
 ?d_00bf41b4@@YAXXZ,,0x00BF41B4,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff41b4
 ?d_00bf41c7@@YAXXZ,,0x00BF41C7,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff41c7
-?d_00bf9cf0@@YAXXZ,,0x00BF9CF0,25,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff9cf0
-?d_00bfc306@@YAXXZ,,0x00BFC306,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ffc306
 ?d_00c04810@@YAXXZ,,0x00C04810,34,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@01004810
-?d_00c06b13@@YAXXZ,,0x00C06B13,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01006b13
 ?d_00c06ca0@@YAXXZ,,0x00C06CA0,19,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01006ca0
 ?d_00c09615@@YAXXZ,,0x00C09615,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009615
 ?d_00c09620@@YAXXZ,,0x00C09620,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@01009620
@@ -37853,7 +37850,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c096b1@@YAXXZ,,0x00C096B1,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@010096b1
 ?d_00c096c9@@YAXXZ,,0x00C096C9,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@010096c9
 ?d_00c09714@@YAXXZ,,0x00C09714,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009714
-?d_00c09c79@@YAXXZ,,0x00C09C79,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009c79
 ?d_00c0bbe0@@YAXXZ,,0x00C0BBE0,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bbe0
 ?d_00c0bbff@@YAXXZ,,0x00C0BBFF,34,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bbff
 ?d_00c0bc21@@YAXXZ,,0x00C0BC21,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bc21
@@ -37874,7 +37870,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c4a800@@YAXXZ,,0x00C4A800,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104a800
 ?d_00c4a819@@YAXXZ,,0x00C4A819,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104a819
 ?d_00c4b9b8@@YAXXZ,,0x00C4B9B8,17,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104b9b8
-?d_00c4d2b0@@YAXXZ,,0x00C4D2B0,11,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104d2b0
 ?d_00c4e8a0@@YAXXZ,,0x00C4E8A0,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8a0
 ?d_00c4e8c2@@YAXXZ,,0x00C4E8C2,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8c2
 ?d_00c4e8e4@@YAXXZ,,0x00C4E8E4,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8e4
@@ -37899,13 +37894,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c55644@@YAXXZ,,0x00C55644,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01055644
 ?d_00c5566b@@YAXXZ,,0x00C5566B,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105566b
 ?d_00c5568a@@YAXXZ,,0x00C5568A,33,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105568a
-?d_00c56f60@@YAXXZ,,0x00C56F60,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f60
-?d_00c56f6f@@YAXXZ,,0x00C56F6F,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f6f
-?d_00c56f7e@@YAXXZ,,0x00C56F7E,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f7e
-?d_00c56f8d@@YAXXZ,,0x00C56F8D,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f8d
-?d_00c56f9c@@YAXXZ,,0x00C56F9C,18,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f9c
-?d_00c57317@@YAXXZ,,0x00C57317,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01057317
-?d_00c5732e@@YAXXZ,,0x00C5732E,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105732e
 ?d_00c58780@@YAXXZ,,0x00C58780,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058780
 ?d_00c587d0@@YAXXZ,,0x00C587D0,11,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010587d0
 ?d_00c587db@@YAXXZ,,0x00C587DB,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010587db
@@ -37961,28 +37949,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c58b89@@YAXXZ,,0x00C58B89,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b89
 ?d_00c58b98@@YAXXZ,,0x00C58B98,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b98
 ?d_00c5a158@@YAXXZ,,0x00C5A158,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a158
-?d_00c5a270@@YAXXZ,,0x00C5A270,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a270
-?d_00c5a520@@YAXXZ,,0x00C5A520,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a520
-?d_00c5a52f@@YAXXZ,,0x00C5A52F,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a52f
-?d_00c5a555@@YAXXZ,,0x00C5A555,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a555
-?d_00c5a564@@YAXXZ,,0x00C5A564,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a564
-?d_00c5a582@@YAXXZ,,0x00C5A582,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a582
-?d_00c5a591@@YAXXZ,,0x00C5A591,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a591
-?d_00c5a5a0@@YAXXZ,,0x00C5A5A0,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a5a0
-?d_00c5a5af@@YAXXZ,,0x00C5A5AF,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a5af
-?d_00c5a5be@@YAXXZ,,0x00C5A5BE,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a5be
-?d_00c5a5d5@@YAXXZ,,0x00C5A5D5,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a5d5
-?d_00c5a5e4@@YAXXZ,,0x00C5A5E4,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a5e4
-?d_00c5a5f3@@YAXXZ,,0x00C5A5F3,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a5f3
-?d_00c5a70f@@YAXXZ,,0x00C5A70F,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a70f
 ?d_00c5a777@@YAXXZ,,0x00C5A777,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a777
 ?d_00c5a786@@YAXXZ,,0x00C5A786,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a786
 ?d_00c5a850@@YAXXZ,,0x00C5A850,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a850
-?d_00c5fdfe@@YAXXZ,,0x00C5FDFE,8,game/gen_asm/d_00bf2738.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail callers=0
-?d_00c5fe11@@YAXXZ,,0x00C5FE11,8,game/gen_asm/d_00bf2738.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail callers=0
-?d_00c5fe2f@@YAXXZ,,0x00C5FE2F,8,game/gen_asm/d_00bf4ec3.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail refs=0
-?d_00c5fe55@@YAXXZ,,0x00C5FE55,8,game/gen_asm/d_00bf4ec3.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail refs=0
-?d_00c61f28@@YAXXZ,,0x00C61F28,25,game/gen_asm/d_00c5dc18.asm,matched,gen-dump;ghidra=Unwind@01061f28
 ?d_00c6b050@@YAXXZ,,0x00C6B050,131,game/GameEngine/Source/GameLogic/Object/ObjectModelConditions.cpp,matched,object-symbol=_$E1;dynamic initializer of s_allWeaponFireFlags (three BfmeD1166 7-index masks at 0x012EF648/670/698 plus zeroed fourth slot 0x012EF6C0..E7); table read by setFiringConditionForCurrentWeapon 0x001CC820;model=claude-opus-5-5;host=app
 ?d_00c6ba40@@YAXXZ,,0x00C6BA40,30,game/GameEngine/Source/GameClient/GUI/GUICallbacks/UpdateDiplomacyBriefingUnicodeText.cpp,matched,object-symbol=_$E1;compiler initializer of the Rva00EF3884BriefingList list<UnicodeString> global (VA 0x012F3884): list ctor via ILT 0x00008DCD with a default allocator temp then atexit cleanup 0x00C70120; ret +0x1D then INT3;model=claude-opus-5-5;host=app
 ?d_00c6bc20@@YAXXZ,,0x00C6BC20,27,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptLivingWorldUIRegisterCallbacks.cpp,matched,object-symbol=_$E1;LivingWorldUI.apt AsciiString static initializer;retail literal VA 0x01105F90;datum VA 0x012F49A0;exact ILT route 0x00012C42 to 0x0005EE70;identity evidence targets/game/reverse/identity_evidence/012f49a0-datum.md;model=gpt-6.1-sol;host=fleet
@@ -173431,7 +173400,7 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva00064BF0@Rva00064BF0Tree@@QAE_NIPAVRva000643C0Value@@@Z,,0x00064BF0,483,game/GameEngine/Source/Common/Rva00064BF0Tree.cpp,matched,keyed Catmull-Rom curve lookup in a sorted tree;model=claude-opus-5-6;host=vm
 ?render006FB0B0@W3DParticleSystemManager@@UAEXAAVRenderInfoClass@@@Z,,0x006FB0B0,835,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DFXParticleSystemRva006FB0B0.cpp,matched,second particle pass draws the kind 6 systems; slot 12 of the table at VA 0x0112039C;model=claude-opus-5-6;host=vm
 ?rva006AEF20@MilesAudioManager@@QAEXPAVXfer@@PAVPlayingAudioRef@@PAUXferVersion@@@Z,,0x006AEF20,978,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006AEF20.cpp,matched,saves or loads one playing stream for MilesAudioManager::xfer;model=claude-opus-5-6;host=vm
-?Rva00BFC2FECleanup@@YAXXZ,,0x00BFC2FE,8,game/GameEngine/Source/Common/RTS/UnitRevivalTrackerRevive000FAB10.cpp,matched,gen-funclet;object-symbol=$L16515;parent=?revive000FAB10@Rva000FAB10Tracker@@QAEPAVObject@@HPBUCoord3D@@@Z;model=claude-opus-5-6;host=vm
+?Rva00BFC2FECleanup@@YAXXZ,,0x00BFC2FE,8,game/GameEngine/Source/Common/RTS/UnitRevivalTrackerRevive000FAB10.cpp,matched,gen-funclet;object-symbol=$L16507;parent=?revive000FAB10@Rva000FAB10Tracker@@QAEPAVObject@@HPBUCoord3D@@@Z;model=claude-opus-5-6;host=vm;eh-state-pin $L16515->$L16507: retail unwind map (?revive000FAB10@Rva000FAB10Tracker@@QAEPAVObject@@HPBUCoord3D@@@Z states [5]) binds this address to $L16507;repin-model=claude-opus-5-6
 ?Rva00BFE008Cleanup@@YAXXZ,,0x00BFE008,11,game/GameEngine/Source/Common/System/SaveGame/GameStateMapDoXfer.cpp,matched,gen-funclet;object-symbol=$L1809;parent=?DoXfer@GameStateMap@@UAEXAAVXfer@@@Z;model=claude-opus-5-6;host=vm
 ?Rva00C20B7BCleanup@@YAXXZ,,0x00C20B7B,22,game/GameEngine/Source/GameClient/Drawable_createEmbeddedPortals.cpp,matched,gen-funclet;object-symbol=$L6000;parent=?createEmbeddedPortals@Drawable@@QAEXXZ;model=claude-opus-5-6;host=vm
 ?Rva00C30E80Cleanup@@YAXXZ,,0x00C30E80,17,game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOnlineChatRefreshIgnores.cpp,matched,gen-funclet;object-symbol=$L13748;parent=?Rva00534380@BfmeAptScreenOnlineChat@@QAEXXZ;model=claude-opus-5-6;host=vm
@@ -173474,3 +173443,34 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?Rva00BF274ECleanup@@YAXXZ,,0x00BF274E,11,game/Main/WinMain.cpp,matched,gen-funclet;object-symbol=$L91678;parent=_WinMain@16;model=claude-opus-5-6;host=vm
 ?Rva00BF2759Cleanup@@YAXXZ,,0x00BF2759,11,game/Main/WinMain.cpp,matched,gen-funclet;object-symbol=$L91531;parent=_WinMain@16;model=claude-opus-5-6;host=vm
 ?Rva00BF276CCleanup@@YAXXZ,,0x00BF276C,8,game/Main/WinMain.cpp,matched,gen-funclet;object-symbol=$L91533;parent=_WinMain@16;model=claude-opus-5-6;host=vm
+?Rva00BFC306Cleanup@@YAXXZ,,0x00BFC306,11,game/GameEngine/Source/Common/RTS/UnitRevivalTrackerRevive000FAB10.cpp,matched,gen-funclet;object-symbol=$L16510;parent=?revive000FAB10@Rva000FAB10Tracker@@QAEPAVObject@@HPBUCoord3D@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C06B13Cleanup@@YAXXZ,,0x00C06B13,11,game/GameEngine/Source/GameLogic/AI/TurretAI_ctor_Thunk.cpp,matched,gen-funclet;object-symbol=$L64472;parent=??0TurretAI@@QAE@PAVObject@@PBVTurretAIData@@W4WhichTurretType@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C09C79Cleanup@@YAXXZ,,0x00C09C79,11,game/GameEngine/Source/GameLogic/Object/Rva001D88C0NuggetReallyCreate.cpp,matched,gen-funclet;object-symbol=$L20262;parent=?rva001D88C0@GenericObjectCreationNugget@@QBE?AV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@PBUCoord3D@@PBVMatrix3D@@MPBVObject@@I@Z;model=claude-opus-5-6;host=vm
+?Rva00C4D2B0Cleanup@@YAXXZ,,0x00C4D2B0,11,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackgroundDoPartialUpdate.cpp,matched,gen-funclet;object-symbol=$L7981;parent=?doPartialUpdate@W3DTerrainBackground@@QAEXABUIRegion2D@@PAVWorldHeightMap@@_N2@Z;model=claude-opus-5-6;host=vm
+?Rva00C56F60Cleanup@@YAXXZ,,0x00C56F60,15,game/Libraries/Source/Apt/Apt.cpp,matched,gen-funclet;object-symbol=$L703;parent=?Rva00894800@@YAXPAVGen_004659D0@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C56F6FCleanup@@YAXXZ,,0x00C56F6F,15,game/Libraries/Source/Apt/Apt.cpp,matched,gen-funclet;object-symbol=$L704;parent=?Rva00894800@@YAXPAVGen_004659D0@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C56F7ECleanup@@YAXXZ,,0x00C56F7E,15,game/Libraries/Source/Apt/Apt.cpp,matched,gen-funclet;object-symbol=$L706;parent=?Rva00894800@@YAXPAVGen_004659D0@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C56F8DCleanup@@YAXXZ,,0x00C56F8D,15,game/Libraries/Source/Apt/Apt.cpp,matched,gen-funclet;object-symbol=$L707;parent=?Rva00894800@@YAXPAVGen_004659D0@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C56F9CCleanup@@YAXXZ,,0x00C56F9C,18,game/Libraries/Source/Apt/Apt.cpp,matched,gen-funclet;object-symbol=$L708;parent=?Rva00894800@@YAXPAVGen_004659D0@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C57317Cleanup@@YAXXZ,,0x00C57317,15,game/Libraries/Source/Apt/AptLinkerLoad00896AF0.cpp,matched,gen-funclet;object-symbol=$L1781;parent=?rva00896AF0@Rva00896AF0Tracker@@QAEXPAVRva8CD130String@@V2@@Z;model=claude-opus-5-6;host=vm
+?Rva00C5732ECleanup@@YAXXZ,,0x00C5732E,15,game/Libraries/Source/Apt/AptLinkerLoad00896AF0.cpp,matched,gen-funclet;object-symbol=$L1824;parent=?rva00896AF0@Rva00896AF0Tracker@@QAEXPAVRva8CD130String@@V2@@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A520Cleanup@@YAXXZ,,0x00C5A520,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2162;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A52FCleanup@@YAXXZ,,0x00C5A52F,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2163;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A555Cleanup@@YAXXZ,,0x00C5A555,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2166;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A564Cleanup@@YAXXZ,,0x00C5A564,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2167;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A582Cleanup@@YAXXZ,,0x00C5A582,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2169;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A591Cleanup@@YAXXZ,,0x00C5A591,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2170;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A5A0Cleanup@@YAXXZ,,0x00C5A5A0,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2171;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A5AFCleanup@@YAXXZ,,0x00C5A5AF,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2172;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A5BECleanup@@YAXXZ,,0x00C5A5BE,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2173;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A5D5Cleanup@@YAXXZ,,0x00C5A5D5,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2175;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A5E4Cleanup@@YAXXZ,,0x00C5A5E4,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2177;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A5F3Cleanup@@YAXXZ,,0x00C5A5F3,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2178;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C5FDFECleanup@@YAXXZ,,0x00C5FDFE,8,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,gen-funclet;object-symbol=$L27732;parent=??0ParticleBufferClass@@QAE@ABV0@@Z;model=claude-opus-5-6;host=vm
+?Rva00C5FE11Cleanup@@YAXXZ,,0x00C5FE11,8,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,gen-funclet;object-symbol=$L27734;parent=??0ParticleBufferClass@@QAE@ABV0@@Z;model=claude-opus-5-6;host=vm
+?Rva00C5FE2FCleanup@@YAXXZ,,0x00C5FE2F,8,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,gen-funclet;object-symbol=$L27737;parent=??0ParticleBufferClass@@QAE@ABV0@@Z;model=claude-opus-5-6;host=vm
+?Rva00C5FE55Cleanup@@YAXXZ,,0x00C5FE55,8,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,gen-funclet;object-symbol=$L27740;parent=??0ParticleBufferClass@@QAE@ABV0@@Z;model=claude-opus-5-6;host=vm
+?Rva00BF9CF0Cleanup@@YAXXZ,,0x00BF9CF0,25,game/Libraries/Source/WWVegas/WWLib/AsciiStringFloatMapSubscript.cpp,matched,gen-funclet;object-symbol=$L4881;parent=??A?$map@VAsciiString@@MU?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@M@_STL@@@3@@_STL@@QAEAAMABVAsciiString@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C61F28Cleanup@@YAXXZ,,0x00C61F28,25,game/Libraries/Source/partitionmanager/BfmeResultSourceA.cpp,matched,gen-funclet;object-symbol=$L4599;parent=?GetAllObjects@PartitionManagerImpl@@QAE?AUBfmeResultA@@H@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A270Cleanup@@YAXXZ,,0x00C5A270,15,game/Libraries/Source/Apt/Rva008CDE50MemberLookup.cpp,matched,gen-funclet;object-symbol=$L693;parent=?rva8CDE50Continue@@YAXPAVRva8CEE00State@@PAURva8CEE00Cursor@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A70FCleanup@@YAXXZ,,0x00C5A70F,15,game/Libraries/Source/EA/Apt/Rva008D1CA0LinkHolders.cpp,matched,gen-funclet;object-symbol=$L570;parent=?rva008D1CA0@@YAXPAVRva8D0D80State@@PAURva8D0D80Context@@@Z;model=claude-opus-5-6;host=vm

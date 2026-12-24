@@ -128,8 +128,19 @@ struct Rva000F9C60Naming
 	Int m_08;
 	Int m_0C;
 	Bool m_10;
-	Rva000F9C60WideText m_14;
+	UnicodeString m_14;
 	AsciiString m_18;
+	Rva000F9C60Naming &operator=( const Rva000F9C60Naming &that )
+	{
+		m_00 = that.m_00;
+		m_04 = that.m_04;
+		m_08 = that.m_08;
+		m_0C = that.m_0C;
+		m_10 = that.m_10;
+		(Rva000F9C60WideText &)m_14 = (const Rva000F9C60WideText &)that.m_14;
+		m_18 = that.m_18;
+		return *this;
+	}
 };
 
 struct BfmeVecElem_000FAFF0

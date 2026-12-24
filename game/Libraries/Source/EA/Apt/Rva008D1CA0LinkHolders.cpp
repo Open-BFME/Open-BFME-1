@@ -156,6 +156,7 @@ class Rva89ACB0Holder : public BfmeBase99CB0
 {
 public:
 	static void *operator new(unsigned int bytes) { return Rva00897560(bytes); }
+	static void operator delete(void *block, unsigned int bytes);
 	Rva89ACB0Holder(BfmeHeld99CB0 *held);
 	virtual ~Rva89ACB0Holder();
 private:
