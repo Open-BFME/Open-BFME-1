@@ -1,43 +1,21 @@
 // ?rva009148C0@PointGroupClass@@QAEXPAVVector3@@PAMPAEH@Z
-// partial score=0.9994 date=2026-12-15
-// Banked 2026-12-15: 32 -> 6 non-reloc diffs (was 0.9965). Two levers, both in
-// case QUADS_SIZE_ORIENT only:
-//   1. `Vector3 &v0 = vertex_loc[0];` alias used ONLY for the first view
-//      transform (the handoff rejected all four aliases together, which is
-//      what broke the ground cursor bias; a single alias on v0 keeps the
-//      retail +0x10 bias and fixes the v0 row sums: 32 -> 12).
-//   2. result modes IAAA (v0 initialises its own result; v1..v3 assign the
-//      shared one) with orientedVecX/Y both initialised: 12 -> 6.
-// Residual (6 B): v1 view row 1 operand order is YZX in ours, XYZ in retail
-// (+1a13/+1a17/+1a1a/+1a1e/+1a23/+1a27). An 81-way sweep over per-vertex
-// result modes (I=initialise / A=assign shared / D=declare-then-assign)
-// never goes below 6; IAAA/AIAA/AAIA/AAAI all tie. See
-// targets/game/reverse/attempt_support/20261215-009148c0-v0-alias-6-diffs.md.
-// ?rva009148C0@PointGroupClass@@QAEXPAVVector3@@PAMPAEH@Z
 // cl: /O2 /DNDEBUG /MD /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/Wwutil /Igame/Libraries/Source/WWVegas/WWDownload /Igame/Libraries/Source/Compression /Igame/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/shims/sweep
 // Ported from Open-BFME-2 Code/Libraries/Source/WWVegas/WW3D2/PointGroupClassRva0017A890.cpp
 // (commit d1720ae604, matched there for the BFME2 binary) with BFME1 include paths and
 // without /arch:SSE /G7, and BFME1's full DX8Wrapper::Get_Transform body (D3DMATRIX
-// local, device default branch). 9232/9232 bytes; every case exact except case 7,
-// where the view-transform row sums differ in operand order (42 bytes).
-// PointGroupClass vertex-location fill, retail RVA 0x0017A890 (VA 0x009148C0),
-// PointGroupClass vertex-location fill, retail RVA 0x0017A890 (VA 0x009148C0),
-// 12000 bytes including its 12-entry dispatch table. Called by the matched
-// array-update helper 0x0017F3A0 (PointGroupClassUpdateArrays00917B10.cpp),
-// which proves the receiver and the (point_loc, point_size, point_orientation,
-// active_points) ABI; the existing neutral pin keeps the address-named method.
+// local, device default branch).
+// PointGroupClass vertex-location fill, retail RVA 0x009148C0. Called by the matched
+// array-update helper 0x00917B10 (PointGroupClassUpdateArrays00917B10.cpp), which
+// proves the receiver and the (point_loc, point_size, point_orientation,
+// active_points) ABI; the address-named method is kept.
 // Semantic lead (donor source, not a target fact): the location subsection of
-// ZH/BFME1 pointgr.cpp PointGroupClass::Update_Arrays (the WorldBuilder twin
-// names it Update_Location_Array), split out of Update_Arrays in BFME 2.
-// Target findings: view matrix read transposed from the DX8 render state
-// (offset 0x22C) into a 48-byte Matrix3D, billboard flag bit 1, scaled_offset[3]
-// built by the vector constructor iterator, per-case loops in the ZH shape.
-// Retail codegen only reproduces with VertexLoc at internal linkage: an extern
-// or non-static definition changes the prologue load and the induction
-// variables of the varying-size and ground cases. BFME 2's pointgr.cpp
-// therefore keeps VertexLoc file-static (ZH/BFME1 define it globally); this TU
-// carries its own static copy until the remaining VertexLoc users rejoin one
-// unit. History: reverse/attempt_support/rva17a890-2026-10-20.md.
+// ZH pointgr.cpp PointGroupClass::Update_Arrays, split out in BFME.
+// Codegen notes:
+//   - VertexLoc must have internal linkage: an extern definition changes the
+//     prologue load and the induction variables of the varying-size cases.
+//   - In case QUADS_SIZE_ORIENT the first corner's transform is held by a const
+//     reference; the other three assign the shared result. Other spellings change
+//     the operand order of the view-row sums.
 #include "sharebuf.h"
 #include "vector.h"
 #include "vector2.h"
@@ -45,7 +23,7 @@
 #include "vector4.h"
 #include "matrix4.h"
 #include "matrix3d.h"
-struct RenderStateStruct { unsigned char opaque[0x1EC]; Matrix4 world; Matrix4 view; };
+struct RenderStateStruct { unsigned char opaque[0x1CC]; Matrix4 world; Matrix4 view; };
 class DX8Wrapper { public:
  struct Rva009148C0Device { virtual long GetTransform(int transform, void *matrix); };
  static Rva009148C0Device *_Get_D3D_Device8();
@@ -92,7 +70,8 @@ static Vector3 GroundMultiplierX(1,0,0),GroundMultiplierY(0,1,0);
 template <> VectorClass<Vector3>::VectorClass(int, Vector3 const *);
 template <> bool VectorClass<Vector3>::Resize(int, Vector3 const *);
 static VectorClass<Vector3> VertexLoc;
-extern VectorClass<Vector2> VertexUV;
+// ZH names this table _ScreenspaceVertexLocationSizeTable.
+extern Vector3 g_Va012D6EE8[2][3];
 
 class PointGroupClass {
 public:
@@ -119,9 +98,9 @@ private:
   float DefaultPointAlpha;
   unsigned char DefaultPointOrientation, DefaultPointFrame;
   float VPXMin, VPYMin, VPXMax, VPYMax;
+public:
   static Vector3 _TriVertexLocationOrientationTable[256][3];
   static Vector3 _QuadVertexLocationOrientationTable[256][4];
-  static Vector3 _ScreenspaceVertexLocationSizeTable[2][3];
   static Vector2 *_TriVertexUVFrameTable[5];
   static Vector2 *_QuadVertexUVFrameTable[5];
 };
@@ -326,9 +305,9 @@ void PointGroupClass::rva009148C0(Vector3 *point_loc, float *point_size, unsigne
 						vertex_loc[3].X = point_loc->X - dx1;
 						vertex_loc[3].Y = point_loc->Y - dy1;
 						vertex_loc[3].Z = point_loc->Z;
-						Vector3 &v0 = vertex_loc[0];
 						Vector4 result;
-						Vector4 result0 = view * v0;
+						Vector3 &v0 = vertex_loc[0];
+						const Vector4 &result0 = view * v0;
 						vertex_loc[0].X = result0.X;
 						vertex_loc[0].Y = result0.Y;
 						vertex_loc[0].Z = result0.Z;
@@ -383,15 +362,15 @@ void PointGroupClass::rva009148C0(Vector3 *point_loc, float *point_size, unsigne
 				float y_scale = (VPYMax - VPYMin) / yres;
 				int size_idx = (DefaultPointSize <= 1.0f) ? 0 : 1;
 				Vector3 scaled_locs[3];
-				scaled_locs[0].X = x_scale * _ScreenspaceVertexLocationSizeTable[size_idx][0].X;
-				scaled_locs[0].Y = y_scale * _ScreenspaceVertexLocationSizeTable[size_idx][0].Y;
-				scaled_locs[0].Z = _ScreenspaceVertexLocationSizeTable[size_idx][0].Z;
-				scaled_locs[1].X = x_scale * _ScreenspaceVertexLocationSizeTable[size_idx][1].X;
-				scaled_locs[1].Y = y_scale * _ScreenspaceVertexLocationSizeTable[size_idx][1].Y;
-				scaled_locs[1].Z = _ScreenspaceVertexLocationSizeTable[size_idx][1].Z;
-				scaled_locs[2].X = x_scale * _ScreenspaceVertexLocationSizeTable[size_idx][2].X;
-				scaled_locs[2].Y = y_scale * _ScreenspaceVertexLocationSizeTable[size_idx][2].Y;
-				scaled_locs[2].Z = _ScreenspaceVertexLocationSizeTable[size_idx][2].Z;
+				scaled_locs[0].X = x_scale * g_Va012D6EE8[size_idx][0].X;
+				scaled_locs[0].Y = y_scale * g_Va012D6EE8[size_idx][0].Y;
+				scaled_locs[0].Z = g_Va012D6EE8[size_idx][0].Z;
+				scaled_locs[1].X = x_scale * g_Va012D6EE8[size_idx][1].X;
+				scaled_locs[1].Y = y_scale * g_Va012D6EE8[size_idx][1].Y;
+				scaled_locs[1].Z = g_Va012D6EE8[size_idx][1].Z;
+				scaled_locs[2].X = x_scale * g_Va012D6EE8[size_idx][2].X;
+				scaled_locs[2].Y = y_scale * g_Va012D6EE8[size_idx][2].Y;
+				scaled_locs[2].Z = g_Va012D6EE8[size_idx][2].Z;
 				for (int i = 0; i < active_points; i++) {
 					vertex_loc[0].X = scaled_locs[0].X + point_loc->X;
 					vertex_loc[0].Y = scaled_locs[0].Y + point_loc->Y;
@@ -418,15 +397,15 @@ void PointGroupClass::rva009148C0(Vector3 *point_loc, float *point_size, unsigne
 				float y_scale = (VPYMax - VPYMin) / yres;
 				Vector3 scaled_locs[2][3];
 				for (int i = 0; i < 2; i++) {
-					scaled_locs[i][0].X = x_scale * _ScreenspaceVertexLocationSizeTable[i][0].X;
-					scaled_locs[i][0].Y = y_scale * _ScreenspaceVertexLocationSizeTable[i][0].Y;
-					scaled_locs[i][0].Z = _ScreenspaceVertexLocationSizeTable[i][0].Z;
-					scaled_locs[i][1].X = x_scale * _ScreenspaceVertexLocationSizeTable[i][1].X;
-					scaled_locs[i][1].Y = y_scale * _ScreenspaceVertexLocationSizeTable[i][1].Y;
-					scaled_locs[i][1].Z = _ScreenspaceVertexLocationSizeTable[i][1].Z;
-					scaled_locs[i][2].X = x_scale * _ScreenspaceVertexLocationSizeTable[i][2].X;
-					scaled_locs[i][2].Y = y_scale * _ScreenspaceVertexLocationSizeTable[i][2].Y;
-					scaled_locs[i][2].Z = _ScreenspaceVertexLocationSizeTable[i][2].Z;
+					scaled_locs[i][0].X = x_scale * g_Va012D6EE8[i][0].X;
+					scaled_locs[i][0].Y = y_scale * g_Va012D6EE8[i][0].Y;
+					scaled_locs[i][0].Z = g_Va012D6EE8[i][0].Z;
+					scaled_locs[i][1].X = x_scale * g_Va012D6EE8[i][1].X;
+					scaled_locs[i][1].Y = y_scale * g_Va012D6EE8[i][1].Y;
+					scaled_locs[i][1].Z = g_Va012D6EE8[i][1].Z;
+					scaled_locs[i][2].X = x_scale * g_Va012D6EE8[i][2].X;
+					scaled_locs[i][2].Y = y_scale * g_Va012D6EE8[i][2].Y;
+					scaled_locs[i][2].Z = g_Va012D6EE8[i][2].Z;
 				}
 				for (i = 0; i < active_points; i++) {
 					int size_idx = (point_size[0] <= 1.0f) ? 0 : 1;
