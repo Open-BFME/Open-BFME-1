@@ -295,3 +295,6 @@ void AptNativeHash::SetAt(int index, BfmeHeldC680 *obj)
 	else
 		m_bfmeSlots[index].m_bfmeHeld = obj;
 }
+
+// An older caller still uses the retired dump name.
+#pragma comment(linker, "/alternatename:?d_0089c290@@YAXXZ=?bfmeTest1220@BfmeNode1220@@QAEHPAHH@Z")

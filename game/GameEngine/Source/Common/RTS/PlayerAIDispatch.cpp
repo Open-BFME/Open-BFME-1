@@ -201,7 +201,8 @@ __declspec(noinline) void ScriptEngine::notifyOfObjectCreationOrDestruction()
 }
 
 // ?setPlayerType@Player@@QAEXW4PlayerType@@_N@Z
-void Player::setPlayerType(PlayerType type, bool skirmish)
+// Pick-any like the copy that PlayerInitFromDict.cpp compiles for its own use.
+inline __declspec(noinline) void Player::setPlayerType(PlayerType type, bool skirmish)
 {
 	m_playerType = type;
 
@@ -254,3 +255,7 @@ void Player::recruitSpecificTeam(
 		m_ai->recruitSpecificAITeam(teamPrototype, recruitRadius, position);
 	}
 }
+
+// ?forcePlayerSetPlayerType@@YAPAXXZ absent-from-retail
+// Emits the pick-any body above for the link.
+void *forcePlayerSetPlayerType() { void (Player::*f)(PlayerType, bool) = &Player::setPlayerType; return *(void **)&f; }
