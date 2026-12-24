@@ -1,8 +1,16 @@
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /Igame/Libraries/Include /EHsc /Igame/Libraries/Source/WWVegas /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWDebug /Igame/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/shims/sweep
 // ?rva0072A3D0@Rva0072A3D0Owner@@QAEXPAGPAMHHHH0AAH@Z
-// partial score=0.9628 date=2026-10-09
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWDebug /Igame/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/shims/sweep
-// ?rva0072A3D0@Rva0072A3D0Owner@@QAEXPAGPAMHHHH0AAH@Z
-// Retail terrain edge fan with independently decoded map and helper layouts.
+//
+// W3DTerrainBackground member at retail 0x0072A3D0 (2850 bytes, ret 0x20), called
+// by the edge split at 0x0072B1C0.  It walks the flipped cells along the left and
+// the right edge of a tile and emits a triangle fan between them: indices when an
+// index buffer is given, height records when a record buffer is given, or only the
+// index count.  advanceLeft and advanceRight are visible because retail keeps
+// their points in registers across the calls.
+//
+// Retail takes the last fan's second point from m_xOrigin + right.y and squares the
+// third with xWidth; both are kept.  The (float) cast around each p2.Z product sets
+// the order of its store.
 #define Matrix4x4 Matrix4
 #define __PLACEMENT_VEC_NEW_INLINE
 #include <vector3.h>
@@ -12,7 +20,7 @@ typedef bool Bool;
 typedef int Int;
 typedef unsigned short UnsignedShort;
 
-struct ICoord2D { Int x; Int y; };
+#include "Lib/ICoord2D.h"
 struct Rva00729300Bytes
 {
 	Byte *m_begin;
@@ -222,7 +230,7 @@ void Rva0072A3D0Owner::rva0072A3D0(UnsignedShort *ib, float *records, Int xOffse
             Vector3 p2;
             p2.X = (float)(m_xOrigin + left.x) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
             p2.Y = (float)(m_yOrigin + left.y) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
-            p2.Z = (float)m_map->getHeight(m_xOrigin + left.x, m_yOrigin + left.y) * 0.0390625f;
+            p2.Z = (float)( (float)m_map->getHeight(m_xOrigin + left.x, m_yOrigin + left.y) * 0.0390625f );
             helper->rva00729F60(records, xOffset, yOffset, xWidth, yWidth, &p0, &p1, &p2);
         }
     } else {
@@ -255,35 +263,42 @@ void Rva0072A3D0Owner::rva0072A3D0(UnsignedShort *ib, float *records, Int xOffse
                 Vector3 p2;
                 p2.X = (float)(m_xOrigin + left.x) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
                 p2.Y = (float)(m_yOrigin + left.y) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
-                p2.Z = (float)m_map->getHeight(m_xOrigin + left.x, m_yOrigin + left.y) * 0.0390625f;
+                p2.Z = (float)( (float)m_map->getHeight(m_xOrigin + left.x, m_yOrigin + left.y) * 0.0390625f );
                 helper->rva00729F60(records, xOffset, yOffset, xWidth, yWidth, &p0, &p1, &p2);
             }
         }
         ICoord2D previousRight = right;
-        didRight = terrain->advanceRight(right, xOffset, yOffset, xWidth, yWidth);
-        if (didRight) {
-            if (ib) ib[curIndex] = leftNdx;
-            ++curIndex;
-            if (ib) ib[curIndex] = rightNdx;
-            ++curIndex;
-            rightNdx = ndx[right.x + right.y * (m_width + 1)];
-            if (ib) ib[curIndex] = rightNdx;
-            ++curIndex;
-            if (records) {
-                Vector3 p0;
-                p0.X = (float)(m_xOrigin + left.x) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
-                p0.Y = (float)(m_yOrigin + left.y) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
-                p0.Z = (float)m_map->getHeight(m_xOrigin + left.x, m_yOrigin + left.y) * 0.0390625f;
-                Vector3 p1;
-                p1.X = (float)(m_xOrigin + previousRight.x) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
-                p1.Y = (float)(m_yOrigin + previousRight.y) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
-                p1.Z = (float)m_map->getHeight(m_xOrigin + previousRight.x, m_yOrigin + previousRight.y) * 0.0390625f;
-                Vector3 p2;
-                p2.X = (float)(m_xOrigin + right.x) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
-                p2.Y = (float)(m_yOrigin + right.y) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
-                p2.Z = (float)m_map->getHeight(m_xOrigin + right.x, m_yOrigin + right.y) * 0.0390625f;
-                helper->rva00729F60(records, xOffset, yOffset, xWidth, yWidth, &p0, &p1, &p2);
-            }
+        // The result is stored on both paths.  The compiler merges the two stores
+        // into one, and the short path back to the loop head stays its own block
+        // until registers are assigned; retail's jump target depends on it.
+        Bool moved = terrain->advanceRight(right, xOffset, yOffset, xWidth, yWidth);
+        switch (moved != false) {
+        case false:
+            didRight = moved;
+            continue;
+        }
+        didRight = moved;
+        if (ib) ib[curIndex] = leftNdx;
+        ++curIndex;
+        if (ib) ib[curIndex] = rightNdx;
+        ++curIndex;
+        rightNdx = ndx[right.x + right.y * (m_width + 1)];
+        if (ib) ib[curIndex] = rightNdx;
+        ++curIndex;
+        if (records) {
+            Vector3 p0;
+            p0.X = (float)(m_xOrigin + left.x) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
+            p0.Y = (float)(m_yOrigin + left.y) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
+            p0.Z = (float)m_map->getHeight(m_xOrigin + left.x, m_yOrigin + left.y) * 0.0390625f;
+            Vector3 p1;
+            p1.X = (float)(m_xOrigin + previousRight.x) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
+            p1.Y = (float)(m_yOrigin + previousRight.y) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
+            p1.Z = (float)m_map->getHeight(m_xOrigin + previousRight.x, m_yOrigin + previousRight.y) * 0.0390625f;
+            Vector3 p2;
+            p2.X = (float)(m_xOrigin + right.x) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
+            p2.Y = (float)(m_yOrigin + right.y) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
+            p2.Z = (float)( (float)m_map->getHeight(m_xOrigin + right.x, m_yOrigin + right.y) * 0.0390625f );
+            helper->rva00729F60(records, xOffset, yOffset, xWidth, yWidth, &p0, &p1, &p2);
         }
     }
     if (topRightFlip) {
@@ -305,7 +320,7 @@ void Rva0072A3D0Owner::rva0072A3D0(UnsignedShort *ib, float *records, Int xOffse
             Vector3 p2;
             p2.X = (float)(minX + xWidth) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
             p2.Y = (float)(minY + xWidth) * 10.0f - (float)m_map->getBorderSizeInline() * 10.0f;
-            p2.Z = (float)m_map->getHeight(minX + xWidth, minY + xWidth) * 0.0390625f;
+            p2.Z = (float)( (float)m_map->getHeight(minX + xWidth, minY + xWidth) * 0.0390625f );
             helper->rva00729F60(records, xOffset, yOffset, xWidth, yWidth, &p0, &p1, &p2);
         }
     }
