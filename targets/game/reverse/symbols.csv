@@ -86489,6 +86489,14 @@ name,address,notes
 ?j_0001eb9b@Glo012F1024Item@@QAEXXZ,0x0001EB9B,direct retail thunk called by ?bfmeEnter@Glo012F1024Item@@QAEXXZ
 ?j_00021e27@@YAXXZ,0x00021E27,AIInternalMoveToState onEnter body called through its retail ILT
 ?j_00021f26@Glo012F1024Item@@QAEXXZ,0x00021F26,direct retail thunk called by ?bfmeEnter@Glo012F1024Item@@QAEXXZ
+?getAt18@Rec003AD560@@QAE?AVAsciiString@@XZ,0x0001C792,retail call from the living world record walk 0x003AD560; ILT to the +0x18 string copy 0x003AD230
+?getAt08@Rec003AD560@@QAE?AVAsciiString@@XZ,0x0002B3E6,retail call from the living world record walk 0x003AD560; ILT to the +0x08 string copy 0x003AD1D0
+?getAt04@Rec003AD560@@QAE?AVAsciiString@@XZ,0x000279B7,retail call from the living world record walk 0x003AD560; ILT to the +0x04 string copy 0x003AD1A0
+?getAt0C@Rec003AD560@@QAE?AVAsciiString@@XZ,0x0004959E,retail call from the living world record walk 0x003AD560; ILT to the +0x0C string copy 0x003AD200
+?runInt@Glo012F1028Type@@QAEXABVAsciiString@@@Z,0x0003E531,retail call from the living world record walk 0x003AD560; ILT to 0x003C0E40
+?addPair@Glo012F1028Type@@QAEXUICoord2D@@ABVAsciiString@@_N1@Z,0x00033186,retail call from the living world record walk 0x003AD560; ILT to 0x003C1DD0
+?call36264@Glo012F1028Type@@QAEXABVAsciiString@@0ABURva003BDA10Pair@@@Z,0x00036264,retail call from the living world record walk 0x003AD560; ILT to 0x003BD9C0
+?call1713E@Glo012F1028Type@@QAEXABUICoord2D@@ABVAsciiString@@ABURva003BDA10Pair@@@Z,0x0001713E,retail call from the living world record walk 0x003AD560; ILT to 0x003BDA10
 ?j_000250d6@Glo012F1024Item@@QAEXXZ,0x000250D6,direct retail thunk called by ?bfmeEnter@Glo012F1024Item@@QAEXXZ
 ?j_0002a969@Glo012F1024Item@@QAEXXZ,0x0002A969,direct retail thunk called by ?bfmeEnter@Glo012F1024Item@@QAEXXZ
 ?j_0002d3e4@Glo012F1024Item@@QAEXXZ,0x0002D3E4,direct retail thunk called by ?bfmeEnter@Glo012F1024Item@@QAEXXZ
