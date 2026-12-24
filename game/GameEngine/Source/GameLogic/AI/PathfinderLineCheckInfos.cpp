@@ -6,6 +6,7 @@
 //
 //   0x003DB640, 226 bytes   lineBlocked
 //   0x003E5640, 379 bytes   both isLinePassable
+//   0x003E5A50, 232 bytes   lineClear
 //
 // Each record starts with the pathfinder and the object, carries a default
 // initialised cell state, fills its own move check from the object's template
@@ -206,4 +207,32 @@ Rva003E5640Info::Rva003E5640Info(Pathfinder *pathfinder, Object *obj, Int validS
 	}
 	else
 		m_pathfinder->getRadiusAndCenter(checkedObj, m_state.m_radius, m_state.m_centerInCell);
+}
+
+class Rva003E5A50Info
+{
+public:
+	Rva003E5A50Info(Pathfinder *pathfinder, Object *obj, Int validSurfaces);
+
+	Pathfinder *m_pathfinder;
+	Object *m_obj;
+	LineCellState m_state;					// +0x08
+	Int m_unknown3C[2];
+	PathfindMoveCheck m_moveCheck;			// +0x44
+	Int m_unknown50;
+};
+
+// ??0Rva003E5A50Info@@QAE@PAVPathfinder@@PAVObject@@H@Z
+Rva003E5A50Info::Rva003E5A50Info(Pathfinder *pathfinder, Object *obj, Int validSurfaces)
+	: m_pathfinder(pathfinder), m_obj(obj)
+{
+	Int slopeLimit = obj->getTemplate()->m_slopeLimitIndex;
+	bool canPathThroughGates = obj->getTemplate()->m_canPathThroughGates;
+	m_moveCheck.set(validSurfaces, !canPathThroughGates, obj->bfmeIsComputerControlled(), slopeLimit - 1);
+	m_state.m_moveCheck = m_moveCheck;
+
+	m_unknown50 = 0;
+	m_state.m_unknown11 = false;
+	m_state.m_mode = 12;
+	m_pathfinder->getRadiusAndCenter(m_obj, m_state.m_radius, m_state.m_centerInCell);
 }
