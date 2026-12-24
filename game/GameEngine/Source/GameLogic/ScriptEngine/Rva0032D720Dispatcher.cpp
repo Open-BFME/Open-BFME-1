@@ -377,8 +377,8 @@ extern void d_00323550(void);
 extern void j_0000b31b(void);
 // ILT 00024CDA -> body 003254B0; existing game/gen_small/thunks_017.cpp.
 extern void j_00024cda(void);
-// ILT 0000C586 -> body 0032C090; existing game/gen_asm/d_0032b730.asm.
-extern void d_0032c090(void);
+// ILT 0000C586 -> body 0032C090; ScriptConditions_evaluateSkirmishPlayerHasUnitsInArea.cpp.
+extern "C" void __cdecl __identifier("?evaluateSkirmishPlayerHasUnitsInArea@ScriptConditions@@IAE_NPAVCondition@@PAVParameter@@1@Z")(void);
 // ILT 0000867A -> body 00325700; existing game/gen_small/thunks_003.cpp.
 extern void j_0000867a(void);
 // ILT 00023F29 -> body 00329400; existing game/gen_asm/d_00322a60.asm.
@@ -673,7 +673,7 @@ private:
     {
         typedef bool (Rva0032D720::*Function)(Condition*, Parameter*, Parameter*);
         union { void (*raw)(void); Function member; } fn;
-        fn.raw = d_0032c090;
+        fn.raw = __identifier("?evaluateSkirmishPlayerHasUnitsInArea@ScriptConditions@@IAE_NPAVCondition@@PAVParameter@@1@Z");
         return (this->*fn.member)(a0, a1, a2);
     }
     __forceinline bool rva003238C0(Parameter* a0, Parameter* a1)
