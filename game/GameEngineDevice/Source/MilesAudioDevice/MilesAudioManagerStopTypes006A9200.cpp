@@ -1,23 +1,11 @@
-// ?rva006A9200@MilesAudioManager@@QAEXI@Z
-// partial score=0.94 date=2026-09-28
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
-// ?rva006A9200@MilesAudioManager@@QAEXI@Z
-// Retail 0x006A9200, 1179 bytes (ret 4 at +0x498; the 1168 B gen row is short).
-// MilesAudioManager: callers setHardwareAccelerated (0x006A9910) and
-// rva006B86D0 are matched MilesAudioManager methods.  Shape of Zero Hour
-// stopAllAudioImmediately with a which-mask: release+erase matching entries
-// of the three PlayingAudioRef lists (+0x9C8/+0x9CC/+0x9D0) through
-// rva006A59F0 (ILT 0x0002669D), per set bit i<3 clear the 0x78-byte event
-// vector at +0x94+12i and drain two PlayingAudioRef deques at +0x9D4+0x50i,
-// and for bit 2 AIL_quick_unload every m_audioForcePlayed (+0x9BC) handle
-// then clear it.  Built with /O2 default inlining (/Ob2): retail inlines
-// deque::_M_pop_back_aux and _List_base::clear, which /Ob1 leaves out of line.
-// Remaining residue: ours keeps this in ebx for the whole body; retail spills
-// this to [esp+0x14] and caches InterlockedIncrement in ebx during the list
-// loops, so the frame is 0x24 vs 0x28 and every later slot shifts by 4; and
-// retail routes the mask shift count through eax (mov eax,[eax+0x28];
-// mov ecx,eax).
+// MilesAudioManager 0x006A9200, 1179 bytes (ret 4 at +0x498).
+// Callers setHardwareAccelerated (0x006A9910) and rva006B86D0 are matched
+// MilesAudioManager methods. Shape of Zero Hour's stopAllAudioImmediately with a
+// mask of audio types: it closes the playing audio of those types in the three
+// lists, drops the queued events and closes the deques of each type, and for bit
+// 2 unloads the force played handles.
 
 #include <list>
 #include <vector>
@@ -72,12 +60,22 @@ public:
 
 	void Release_Ref(void)
 	{
-		if (InterlockedDecrement(&m_refCount) <= 0)
+		long count = InterlockedDecrement(&m_refCount);
+		if (count <= 0)
 			delete this;
 	}
 
 private:
 	long m_refCount;
+};
+
+class AudioEventRef
+{
+public:
+	AudioEventRTS *operator->(void) const { return m_ptr; }
+
+private:
+	AudioEventRTS *m_ptr;
 };
 
 class PlayingAudio : public RefCountedPlayingAudio
@@ -86,7 +84,7 @@ public:
 	void *m_milesHandle;
 	int m_type;
 	volatile int m_status;
-	AudioEventRTS *m_audioEventRTS;
+	AudioEventRef m_audioEventRTS;
 };
 
 class PlayingAudioRef
