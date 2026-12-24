@@ -1,5 +1,3 @@
-// ?friend_forcePlayAudioEventRTS@MilesAudioManager@@UAEXPBVAudioEventRTS@@@Z
-// partial score=0.2536 date=2026-10-29
 // cl: /O2 /Ob1 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 //
@@ -66,10 +64,10 @@ public:
 	{
 		m_held = 0;
 		m_mutex = mutex;
-		if (WaitForSingleObject(m_mutex, 0xFFFFFFFFu) != 0x102u)
+		unsigned long status = WaitForSingleObject(m_mutex, 0xFFFFFFFFu);
+		if (status != 0x102u)
 			m_held = 1;
 	}
-
 	__forceinline ~MilesAudioScopedMutex(void)
 	{
 		if (m_held)
@@ -78,7 +76,6 @@ public:
 			m_held = 0;
 		}
 	}
-
 private:
 	void *m_mutex;
 	unsigned char m_held;
@@ -117,6 +114,10 @@ struct MilesAudioSlot
 	AdjustedValueTree m_adjustedValues;		// +0x1B8
 };
 
+// The ledger holds 0x006B15A0 only as a byte dump, so the call goes through
+// its incremental-link thunk.
+extern void j_00021ff3(void);
+
 #define MILES_SLOT(n) virtual void slot##n(void);
 
 class MilesAudioManager
@@ -140,8 +141,20 @@ public:
 	MILES_SLOT(62) MILES_SLOT(63) MILES_SLOT(64) MILES_SLOT(65)
 	virtual void friend_forcePlayAudioEventRTS(const AudioEventRTS *eventToPlay);
 
-	void rva006B15A0(const AsciiString *filename);
+	// ?rva006B15A0@MilesAudioManager@@QAEXPBVAsciiString@@@Z absent-from-retail
+	__forceinline void rva006B15A0(const AsciiString *filename)
+	{
+		union
+		{
+			void (*function)(void);
+			void (MilesAudioManager::*member)(const AsciiString *);
+		} target;
+		target.function = j_00021ff3;
+		(this->*target.member)(filename);
+	}
 	void rva006AF840();
+	// ?getVolume@MilesAudioManager@@QBEMH@Z absent-from-retail
+	Real getVolume(Int i) const { return m_slots[i].m_volume; }
 
 private:
 	char m_unmodelled004[0xb8 - 0x4];
@@ -170,13 +183,12 @@ void MilesAudioManager::friend_forcePlayAudioEventRTS(const AudioEventRTS *event
 		return;
 
 	AudioEventRTS event = *eventToPlay;
-
 	event.bfmeGenerateFilename();
 	event.generatePlayInfo();
 
-	AdjustedValueTree &values = m_slots[event.m_slot].m_adjustedValues;
-	AdjustedValueTree::iterator it = values.find(event.m_eventName);
-	if (it != values.end())
+	MilesAudioSlot *slot = &m_slots[event.m_slot];
+	AdjustedValueTree::iterator it = slot->m_adjustedValues.find(event.m_eventName);
+	if (it != slot->m_adjustedValues.end())
 	{
 		AudioPriority *value = &it->m_value;
 		if (value)
@@ -189,7 +201,7 @@ void MilesAudioManager::friend_forcePlayAudioEventRTS(const AudioEventRTS *event
 	{
 		rva006B15A0(&fileToPlay);
 		rva006AF840();
-		AIL_quick_set_volume(haud, m_slots[event.m_slot].m_volume * event.getPitchShift(), 0.5f);
+		AIL_quick_set_volume(haud, getVolume(event.m_slot) * event.getPitchShift(), 0.5f);
 		m_audioForcePlayed.push_back(haud);
 	}
 }
