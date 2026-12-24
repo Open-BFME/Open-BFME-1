@@ -92422,7 +92422,10 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0BfmeThingTB@@QAE@XZ,0x008CBA80,constructor spelling of the matched ?bfmeInitTB@BfmeThingTB@@QAEPAV1@XZ; it stores the vtable and returns this; called at new from 0x008D0080
 ??0BfmeThingTG@@QAE@XZ,0x008CBB30,constructor spelling of the matched ?bfmeInitTG@BfmeThingTG@@QAEPAV1@XZ; it stores the vtable and returns this; called at new from 0x008D0080
 ??0BfmeOwnerCGF@@QAE@I@Z,0x0039CED0,constructor spelling of the matched ??0Rva0039CED0SingleStore@@QAE@PAX@Z; it stores one dword; called at new from 0x000DC270
+?ClassifyWall@Pathfinder@@AAEXPAVObject@@_N@Z,0x0003B962,confirmed exact by tools/ilt_oracle.py for 0x003F9310; called by 0x003FA5B0
 ?findTeamPrototypeByID@TeamFactory@@QAEPAVTeamPrototype@@I@Z,0x000EF010,confirmed by the retail link table; Zero Hour TeamFactory::findTeamPrototypeByID; called by 0x000DC270
+?rva004141F0@Rva004141F0@@QAE_NXZ,0x004141F0,address-derived bool view of ?bfmeItemAskAll1158@BfmeOwner1158@@QAEDXZ; 0x003FA5B0 stores the result as a bool
+?method0041BAC0@Rva0041BAC0@@QAEXXZ,0x0041BAC0,address-derived; called on the drawable when 0x003FA5B0 inserts an object
 ?xferFloatMap_000DA060@Rva000DC270Player@@QAEXPAVXfer@@PAX@Z,0x000DA060,address-derived; the call at 0x000DC270 also loads this which the body never reads
 ?xferMappedMap_000DA250@Rva000DC270Player@@QAEXPAVXfer@@PAX@Z,0x000DA250,address-derived; the call at 0x000DC270 also loads this which the body never reads
 ??8@YAAAVXfer@@AAV0@AAW4ObjectID@@@Z,0x0000C9B4,ILT name oracle; see 00113280-game-state-map-do-xfer.md

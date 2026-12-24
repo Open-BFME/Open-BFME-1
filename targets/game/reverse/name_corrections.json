@@ -22850,5 +22850,15 @@
   "after_sha256": "d567373e1dc93a961117d1ff3e6188fa7cdb6d77aee4bc932098dc5eaf768054",
   "evidence": "targets/game/reverse/identity_evidence/007d5020-postrender-name.md",
   "reason": "the vftable at 0x01128B24 is installed by the matched Rva007D6B70 constructor and the retail link table contradicts ScreenZoomFilter"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003fa5b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderClassifyObjectFootprint.cpp",
+  "old_name": "classifyFence003F7D10",
+  "new_name": "bfmeSetMode",
+  "before_sha256": "b60e77780d12013da5ada124442e20be3fd0b6c79c2535d7602fd138105911af",
+  "after_sha256": "4eaeac197862be0b9bbbe3de28ccd376f45102a2f863eb6450d14db21eb4708c",
+  "evidence": "targets/game/reverse/identity_evidence/003fa5b0-callee-names.md",
+  "reason": "two different callees that the check pairs by position; classifyFence keeps its matched name and bfmeSetMode is the matched name of 0x003F68B0"
  }
 ]
