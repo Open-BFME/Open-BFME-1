@@ -1,26 +1,11 @@
-// ?finish@BfmeSub1CC_EC3@@QAEXPAUMat12@@HHH@Z
-// partial score=0.6 date=2026-09-28
 // cl: /DNDEBUG /MD /Igame/GameEngine/Source/GameLogic/Object /Igame/Libraries/Source/WWVegas/WWMath /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // stlport
-// partial: retail 0x001B8400, 1878 B, thiscall ret 0x10. Banked 2026-09-28 (opus-5.5).
-// Caller: Locomotor rotate-toward at 0x001B9C50 (?copyMatrixAndGo@BfmeSub1CC_EC3)
-// through ILT 0x00033861; prep there is the matched Locomotor::getMaxTurnRate,
-// so this is the BFME form of ZH Locomotor::rotateObjAroundLocoPivot (void, the
-// turn goes to Locomotor+0xA4). Model-condition bits 125/126/129/130 are
-// TURN_LEFT/TURN_RIGHT/TURN_LEFT_HIGH_SPEED/TURN_RIGHT_HIGH_SPEED (name table
-// VA 0x012A6918). bfmeClearYG (0x001B6EB0) is clearAndSet(empty, set), i.e. a set.
-// 0x01075350/0x01075C70/0x0107533C/0x0109DF58 are the float literals 0, 0.1, 0.5, 0.0625.
-// Compiled 1885 B, 1260 differing non-reloc bytes, shape 0.932. Remaining:
-//  * retail saves ebx AND ebp: ebp = 1 for the two m_turn0A4 = 1 stores and
-//    later 0x40000000 (TURN_RIGHT mask); ours only saves ebx.
-//  * offset/threshold stack slots swapped (retail 0x1C/0x18, ours 0x18/0x1C
-//    in retail terms); position x/y load order.
-//  * B-path In_Place_Pre_Rotate_Z row-1 multiply order (retail c*tmp2 first).
-//  * mtx.mul row-1 submul order (retail Z,Y,X; ours X,Z,Y).
-//  * tail merge of the two setModelConditionFlags calls (retail keeps the -1 copy).
-// SHAPING HACKS (not original source): `volatile` on showTurn keeps it on the
-// stack so the AI flag gets bl as in retail; `Real &amount = angle` reuses the
-// angle slot for amount as retail does (plain `angle = ...` gives 1267/0.929).
+//
+// 0x001B8400, 1,878 bytes, thiscall, ret 0x10: turns a unit around its turn
+// pivot towards a goal (Locomotor::rotateObjAroundLocoPivot in Zero Hour). It
+// limits the angle to the turn rate, rotates the locomotor's matrix, stores the
+// turn direction at +0xA4 and sets the left/right turn model conditions.
+// Called from 0x001B9C50 through the ILT entry at 0x00033861.
 #define _STLP_NO_EXCEPTIONS 1
 #define _STLP_USE_STATIC_LIB 1
 #include <bitset>
@@ -31,12 +16,7 @@
 typedef bool Bool;
 typedef int Int;
 
-struct Coord3D
-{
-	float x;
-	float y;
-	float z;
-};
+#include "../../../../Libraries/Include/Lib/Coord3D.h"
 
 enum BogusInitType { kInit = 0 };
 
@@ -44,7 +24,6 @@ template <int NUMBITS>
 class BitFlags
 {
 public:
-	BitFlags(BogusInitType k, Int idx1, Int idx2);
 	// The masked word, not a bool: retail keeps each mask in a register for
 	// the test and the update that follows.
 	unsigned int test(Int i) const { return m_bits[i >> 5] & (1u << (i & 31)); }
@@ -65,8 +44,7 @@ typedef BitFlags<320> ModelConditionFlags;
 	Real getOrientation() const { return m_cachedAngle; }
 #define OBJECT_TU_MEMBERS \
 	void notifyModelConditionChanged(); \
-	void bfmeClearYG(const BitFlags<320> &set); \
-	Real getBoundingCircleRadius() const { return *(const Real *)&m_geometryInfo[4]; }
+	void bfmeClearYG(const BitFlags<320> &set);
 #include "object.h"
 
 class AIUpdateInterface
@@ -128,19 +106,16 @@ public:
 	Bool m_flag0FD;
 };
 
-class Gen_001B51C0;
 class BfmeBlockQB;
+class Gen_001B51C0
+{
+public:
+	void bfmeSetBlock(const BfmeBlockQB *block);
+};
 
 extern Real normalizeAngle(Real angle);
 
-#pragma comment(linker, "/alternatename:??0?$BitFlags@$0BEA@@@QAE@W4BogusInitType@@HH@Z=?j_00004048@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeClearYG@Object@@QAEXABV?$BitFlags@$0BEA@@@@Z=?j_0001a9dd@@YAXXZ")
-#pragma comment(linker, "/alternatename:?setTransform001B51C0@BfmeSub1CC_EC3@@QAEXPBVMatrix3D@@@Z=?j_00033bae@@YAXXZ")
-
 struct Mat12;
-
-#define ROT2EXPR (float)(c*tmp2 + s*tmp1)
-
 
 enum
 {
@@ -171,15 +146,16 @@ static __forceinline void setModelCondition(Object *object, Int bit)
 class BfmeSub1CC_EC3
 {
 public:
-	void finish(Mat12 *object, int goalBits, int maxTurnRateBits, int relAngleBits);
 	Real effectiveMaxSpeed(void *object);
-	void setTransform001B51C0(const Matrix3D *mtx);
 
 	const LocomotorTemplate *getTemplate() const
 	{
-		if (m_template != 0 && m_template->m_nextOverride != 0)
-			return (const LocomotorTemplate *)m_template->m_nextOverride->getFinalOverride();
-		return m_template;
+		const LocomotorTemplate *p = m_template;
+		if (!p)
+			return p;
+		if (p->m_nextOverride)
+			return (const LocomotorTemplate *)p->m_nextOverride->getFinalOverride();
+		return p;
 	}
 
 	unsigned char m_unmodelled000[4];
@@ -194,145 +170,166 @@ public:
 	Int m_turn0A4;
 };
 
-void BfmeSub1CC_EC3::finish(Mat12 *objectBits, int goalBits, int maxTurnRateBits, int relAngleBits)
+class Rva001B8400Locomotor : public BfmeSub1CC_EC3
 {
-	Object *obj = (Object *)objectBits;
-	const Coord3D &goalPos = *(const Coord3D *)goalBits;
-	Real maxTurnRate = *(Real *)&maxTurnRateBits;
-	Real *relAngle = (Real *)relAngleBits;
+public:
+	void rva001B8400(Object *obj, const Coord3D *goal, Real maxTurnRate, Real *relAngle);
+};
 
+// The 320-bit flag set with two bits on, built by the matched 0x001B7700.
+class BfmeI1166
+{
+public:
+	BfmeI1166(int tag, unsigned int first, unsigned int second);
+	unsigned int m_bits[10];
+};
+
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
+void Rva001B8400Locomotor::rva001B8400( Object *obj, const Coord3D *goal, Real maxTurnRate, Real *relAngle )
+{
 	Real angle = obj->getOrientation();
 	Real offset = getTemplate()->m_turnPivotOffset;
-	Real threshold = getTemplate()->m_turnThreshold038;
-	if (m_flag095)
-		threshold *= 0.0625f;
-
-	Bool aiFlag = (obj->m_ai != 0 && obj->m_ai->slot124_1F0()) ? true : false;
-
-	m_turn0A4 = 0;
-
-	Int appearance = getTemplate()->m_appearance;
-	offset *= obj->getBoundingCircleRadius();
-	Coord3D turnPos;
-	turnPos.x = obj->getPosition()->x;
-	turnPos.y = obj->getPosition()->y;
-
-	if (appearance == 5)
+	Real turnRate = getTemplate()->m_turnThreshold038;
+	if( m_flag095 )
+		turnRate *= 0.0625f;
+	AIUpdateInterface *ai = obj->m_ai;
+	Bool slow = ai && ai->slot124_1F0();
+	// No code: comparing the flag with an int 1 makes the compiler keep the
+	// constant 1 in ebp for the whole function, as retail does.
 	{
+		Int one = 1;
+		if( slow == one )
+			_ReadWriteBarrier();
+		else
+			_ReadWriteBarrier();
+	}
+	m_turn0A4 = 0;
+	// No code either: this keeps the store above ahead of the template test.
+	if( slow )
+		_ReadWriteBarrier();
+	else
+		_ReadWriteBarrier();
+	if( getTemplate()->m_appearance == 5 )
+	{
+		Real turnPointOffset = offset * *(const Real *)&obj->m_geometryInfo[4];
+		Coord3D turnPos;
+		turnPos.x = obj->getPosition()->x;
+		turnPos.y = obj->getPosition()->y;
 		const Coord3D *dir = obj->getUnitDirectionVector2D();
-		turnPos.x += offset * dir->x;
-		turnPos.y += offset * dir->y;
-		Real dx = goalPos.x - turnPos.x;
-		Real dy = goalPos.y - turnPos.y;
-		if (fabs(dx) < 0.1f && fabs(dy) < 0.1f)
+		turnPos.x += dir->x * turnPointOffset;
+		turnPos.y += dir->y * turnPointOffset;
+		Real dx = goal->x - turnPos.x;
+		Real dy = goal->y - turnPos.y;
+		if( fabs( dx ) < 0.1f && fabs( dy ) < 0.1f )
 			return;
-		Real desiredAngle = atan2(dy, dx);
-		Real &amount = angle; amount = normalizeAngle(desiredAngle - angle);
-		if (relAngle)
+		Real amount = normalizeAngle( (Real)atan2( dy, dx ) - angle );
+		if( relAngle )
 			*relAngle = amount;
-		if (amount > 0.0f)
+		if( amount > 0.0f )
 		{
-			if (amount > getTemplate()->m_turnThreshold038)
+			if( amount > getTemplate()->m_turnThreshold038 )
 				m_turn0A4 = 1;
-			if (amount > maxTurnRate)
+			if( amount > maxTurnRate )
 				amount = maxTurnRate;
 		}
 		else
 		{
-			if (amount < -getTemplate()->m_turnThreshold038)
+			if( amount < -getTemplate()->m_turnThreshold038 )
 				m_turn0A4 = -1;
-			if (amount < -maxTurnRate)
+			if( amount < -maxTurnRate )
 				amount = -maxTurnRate;
 		}
-
 		Matrix3D mtx;
-		Matrix3D tmp(1);
-		tmp.Translate(turnPos.x, turnPos.y, 0);
-		tmp.In_Place_Pre_Rotate_Z(amount);
-		tmp.Translate(-turnPos.x, -turnPos.y, 0);
-		mtx.mul(tmp, obj->m_transform);
-		setTransform001B51C0(&mtx);
+		Matrix3D tmp( true );
+		tmp.Translate( turnPos.x, turnPos.y, 0.0f );
+		tmp.In_Place_Pre_Rotate_Z( amount );
+		tmp.Translate( -turnPos.x, -turnPos.y, 0.0f );
+		mtx.mul( tmp, obj->m_transform );
+		( (Gen_001B51C0 *)this )->bfmeSetBlock( (const BfmeBlockQB *)&mtx );
 	}
 	else
 	{
+		Real turnPointOffset = offset * *(const Real *)&obj->m_geometryInfo[4];
+		Coord3D turnPos;
+		turnPos.x = obj->getPosition()->x;
+		turnPos.y = obj->getPosition()->y;
 		const Coord3D *dir = obj->getUnitDirectionVector2D();
-		turnPos.x += offset * dir->x;
-		turnPos.y += offset * dir->y;
-		Real dx = goalPos.x - turnPos.x;
-		Real dy = goalPos.y - turnPos.y;
-		if (fabs(dx) < 0.1f && fabs(dy) < 0.1f)
+		turnPos.x += dir->x * turnPointOffset;
+		turnPos.y += dir->y * turnPointOffset;
+		Real dx = goal->x - turnPos.x;
+		Real dy = goal->y - turnPos.y;
+		if( fabs( dx ) < 0.1f && fabs( dy ) < 0.1f )
 			return;
-		Real desiredAngle = atan2(dy, dx);
-		Real amount = normalizeAngle(desiredAngle - angle);
-		if (relAngle)
+		Real amount = normalizeAngle( (Real)atan2( dy, dx ) - angle );
+		if( relAngle )
 			*relAngle = amount;
-		if (amount > 0.0f)
+		if( amount > 0.0f )
 		{
-			if (amount > threshold)
+			if( amount > turnRate )
 				m_turn0A4 = 1;
-			if (amount > maxTurnRate)
+			if( amount > maxTurnRate )
 				amount = maxTurnRate;
 		}
 		else
 		{
-			if (amount < -threshold)
+			if( amount < -turnRate )
 				m_turn0A4 = -1;
-			if (amount < -maxTurnRate)
+			if( amount < -maxTurnRate )
 				amount = -maxTurnRate;
 		}
-		if (aiFlag)
+		if( slow )
 			amount *= 0.5f;
+		Real c = (Real)cos( amount );
+		Real s = (Real)sin( amount );
 		{
-			float tmp1, tmp2, c, s;
-			c = cosf(amount);
-			s = sinf(amount);
-			tmp1 = m_transform064[0][0]; tmp2 = m_transform064[1][0];
-			m_transform064[0][0] = (float)(c*tmp1 - s*tmp2);
-			m_transform064[1][0] = ROT2EXPR;
-			tmp1 = m_transform064[0][1]; tmp2 = m_transform064[1][1];
-			m_transform064[0][1] = (float)(c*tmp1 - s*tmp2);
-			m_transform064[1][1] = ROT2EXPR;
-			tmp1 = m_transform064[0][2]; tmp2 = m_transform064[1][2];
-			m_transform064[0][2] = (float)(c*tmp1 - s*tmp2);
-			m_transform064[1][2] = ROT2EXPR;
+			Matrix3D &m = m_transform064;
+			float t1, t2;
+			t1 = m[0][0];
+			t2 = m[1][0];
+			m[0][0] = (float)( c * t1 - s * t2 );
+			m[1][0] = (float)( s * t1 + (c * t2) );
+			t1 = m[0][1];
+			t2 = m[1][1];
+			m[0][1] = (float)( c * t1 - s * t2 );
+			m[1][1] = (float)( s * t1 + (c * t2) );
+			t1 = m[0][2];
+			t2 = m[1][2];
+			m[0][2] = (float)( c * t1 - s * t2 );
+			m[1][2] = (float)( s * t1 + (c * t2) );
 		}
 	}
-
 	Real speed = m_preferredHeight;
-	Real halfMaxSpeed = effectiveMaxSpeed(obj) * 0.5f;
-	volatile Bool showTurn = true;
-	if (speed > halfMaxSpeed && !getTemplate()->m_flag0FD)
-		showTurn = false;
-	if (aiFlag)
-		showTurn = false;
-
-	if (!m_flag095)
+	Real half = effectiveMaxSpeed( obj ) * 0.5f;
+	Bool animate = true;
+	if( speed > half && !getTemplate()->m_flag0FD )
+		animate = false;
+	if( slow )
+		animate = false;
+	if( !m_flag095 )
 	{
-		clearModelCondition(obj, MODELCONDITION_TURN_LEFT);
-		clearModelCondition(obj, MODELCONDITION_TURN_RIGHT);
-		clearModelCondition(obj, MODELCONDITION_TURN_LEFT_HIGH_SPEED);
-		clearModelCondition(obj, MODELCONDITION_TURN_RIGHT_HIGH_SPEED);
+		clearModelCondition( obj, MODELCONDITION_TURN_LEFT );
+		clearModelCondition( obj, MODELCONDITION_TURN_RIGHT );
+		clearModelCondition( obj, MODELCONDITION_TURN_LEFT_HIGH_SPEED );
+		clearModelCondition( obj, MODELCONDITION_TURN_RIGHT_HIGH_SPEED );
 	}
-
-	if (showTurn)
+	if( animate )
 	{
-		if (m_turn0A4 == -1)
+		Int turn = m_turn0A4;
+		if( turn == -1 )
 		{
-			if (speed > halfMaxSpeed)
-			{
-				obj->bfmeClearYG(ModelConditionFlags(kInit, MODELCONDITION_TURN_RIGHT_HIGH_SPEED, MODELCONDITION_TURN_RIGHT));
-				return;
-			}
-			setModelCondition(obj, MODELCONDITION_TURN_RIGHT);
+			if( speed > half )
+				obj->bfmeClearYG( (const BitFlags<320> &)BfmeI1166( 0, MODELCONDITION_TURN_RIGHT_HIGH_SPEED, MODELCONDITION_TURN_RIGHT ) );
+			else
+				setModelCondition( obj, MODELCONDITION_TURN_RIGHT );
 		}
-		else if (m_turn0A4 == 1)
+		else if( turn == 1 )
 		{
-			if (speed > halfMaxSpeed)
-			{
-				obj->bfmeClearYG(ModelConditionFlags(kInit, MODELCONDITION_TURN_LEFT_HIGH_SPEED, MODELCONDITION_TURN_LEFT));
-				return;
-			}
-			setModelCondition(obj, MODELCONDITION_TURN_LEFT);
+			if( speed > half )
+				obj->bfmeClearYG( (const BitFlags<320> &)BfmeI1166( 0, MODELCONDITION_TURN_LEFT_HIGH_SPEED, MODELCONDITION_TURN_LEFT ) );
+			else
+				setModelCondition( obj, MODELCONDITION_TURN_LEFT );
 		}
 	}
 }
