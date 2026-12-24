@@ -1536,288 +1536,7 @@ void DX8SkinFVFCategoryContainer::Add_Mesh(MeshModelClass* mmc)
 
 // ----------------------------------------------------------------------------
 
-// ?Render@DX8TextureCategoryClass@@QAEXXZ present-unmatched
-void DX8TextureCategoryClass::Render(void)
-{
-	#ifdef WWDEBUG
-	if (!WW3D::Expose_Prelit()) {
-	#endif
-
-		for (unsigned i=0;i<MeshMatDescClass::MAX_TEX_STAGES;++i) 
-		{
-			SNAPSHOT_SAY(("Set_Texture(%d,%s)\n",i,Peek_Texture(i) ? Peek_Texture(i)->Get_Texture_Name() : "NULL"));
-			DX8Wrapper::Set_Texture(i,Peek_Texture(i));
-		}
-
-	#ifdef WWDEBUG
-	}
-	#endif
-
-	SNAPSHOT_SAY(("Set_Material(%s)\n",Peek_Material() ? Peek_Material()->Get_Name() : "NULL"));
-	VertexMaterialClass *vmaterial=(VertexMaterialClass *)Peek_Material();	//ugly cast from const but we'll restore it after changes so okay. -MW
-	DX8Wrapper::Set_Material(vmaterial);
-
-	SNAPSHOT_SAY(("Set_Shader(%x)\n",Get_Shader()));
-	ShaderClass theShader = Get_Shader();
-
-	//Setup an alpha blend version of this shader just in case it's needed. -MW
-	ShaderClass theAlphaShader = theShader;
-	theAlphaShader.Set_Src_Blend_Func(ShaderClass::SRCBLEND_SRC_ALPHA);
-	theAlphaShader.Set_Dst_Blend_Func(ShaderClass::DSTBLEND_ONE_MINUS_SRC_ALPHA);
-	//if we want to allow other translucent polygons behind this mesh, we need to disable z-write but
-	//this will cause sorting errors on this mesh.
-	//theAlphaShader.Set_Depth_Mask(ShaderClass::DEPTH_WRITE_DISABLE);
-
-	DX8Wrapper::Set_Shader(theShader);
-
-	if (m_gForceMultiply && theShader.Get_Dst_Blend_Func() == ShaderClass::DSTBLEND_ZERO) {
-		theShader.Set_Dst_Blend_Func(ShaderClass::DSTBLEND_SRC_COLOR);
-		theShader.Set_Src_Blend_Func(ShaderClass::SRCBLEND_ZERO);
-		DX8Wrapper::Set_Shader(theShader);
-		//VertexMaterialClass *material = VertexMaterialClass::Get_Preset(VertexMaterialClass::PRELIT_DIFFUSE);
-		//DX8Wrapper::Set_Material(material);
-		//REF_PTR_RELEASE(material);
-		DX8Wrapper::Apply_Render_State_Changes();
-		DX8Wrapper::Set_DX8_Render_State(D3DRS_SRCBLEND,D3DBLEND_DESTCOLOR);
-	}
-
-
-	bool renderTasksRemaining=false;
-
-	PolyRenderTaskClass * prt = render_task_head;
-	PolyRenderTaskClass * last_prt = NULL;
-
-	while (prt) {
-
-		/*
-		** Dig out the parameters for this render task
-		*/
-		DX8PolygonRendererClass * renderer = prt->Peek_Polygon_Renderer();
-		MeshClass * mesh = prt->Peek_Mesh();
-		
-		if (mesh->Get_Base_Vertex_Offset() == VERTEX_BUFFER_OVERFLOW)	//check if this mesh is valid
-		{	//skip this mesh so it gets rendered later after vertices are filled in.
-			last_prt = prt;
-			prt = prt->Get_Next_Visible();
-			renderTasksRemaining = true;
-			continue;
-		}
-
-		SNAPSHOT_SAY(("mesh = %s\n",mesh->Get_Name()));
-
-		#ifdef WWDEBUG	
-		// Debug rendering: if it exists, expose prelighting on this mesh by disabling all base textures.
-		if (WW3D::Expose_Prelit()) {
-			switch (mesh->Peek_Model()->Get_Flag (MeshGeometryClass::PRELIT_MASK)) {
-
-				unsigned i;
-
-				case MeshGeometryClass::PRELIT_VERTEX:
-					
-					// Disable texturing on all stages and passes.
-					for (i = 0; i < MeshMatDescClass::MAX_TEX_STAGES; i++) 
-					{
-						DX8Wrapper::Set_Texture (i, NULL);
-					}
-					break;
-
-				case MeshGeometryClass::PRELIT_LIGHTMAP_MULTI_PASS:
-					
-					// Disable texturing on all but the last pass.
-					if (pass == mesh->Peek_Model()->Get_Pass_Count() - 1) {
-						for (i = 0; i < MeshMatDescClass::MAX_TEX_STAGES; i++) 
-						{
-							DX8Wrapper::Set_Texture (i, Peek_Texture (i));
-						}
-					} else {
-						for (i = 0; i < MAX_TEXTURE_STAGES; i++) {
-							DX8Wrapper::Set_Texture (i, NULL);
-						}
-					}
-					break;
-
-				case MeshGeometryClass::PRELIT_LIGHTMAP_MULTI_TEXTURE:
-					
-					// Disable texturing on all but the zeroth stage of each pass.
-					DX8Wrapper::Set_Texture (0, Peek_Texture (0));
-					for (i = 1; i < MeshMatDescClass::MAX_TEX_STAGES; i++) 
-					{
-						DX8Wrapper::Set_Texture (i, NULL);
-					}
-					break;
-
-				default:
-					for (i = 0; i < MeshMatDescClass::MAX_TEX_STAGES; i++) 
-					{
-						DX8Wrapper::Set_Texture (i, Peek_Texture (i));
-					}
-					break;
-			}
-		}
-		#endif
-
-		/*
-		** If the user is not installing LightEnvironmentClasses, we leave the lighting render
-		** states untouched.  This way they can set a couple global lights that affect the entire scene.
-		*/
-		LightEnvironmentClass * lenv = mesh->Get_Lighting_Environment();
-		if (lenv != NULL) {
-			SNAPSHOT_SAY(("LightEnvironment, lights: %d\n",lenv->Get_Light_Count()));
-			DX8Wrapper::Set_Light_Environment(lenv);
-		}
-		else {
-			SNAPSHOT_SAY(("No light environment\n"));
-		}
-
-		/*
-		** Support for ALIGNED and ORIENTED camera modes
-		*/
-		const Matrix3D* world_transform = &mesh->Get_Transform();
-		bool identity=mesh->Is_Transform_Identity();
-		Matrix3D tmp_world;
-
-		if (mesh->Peek_Model()->Get_Flag(MeshModelClass::ALIGNED)) {
-			SNAPSHOT_SAY(("Camera mode ALIGNED\n"));
-
-			Vector3 mesh_position;
-			Vector3 camera_z_vector;
-			
-			TheDX8MeshRenderer.Peek_Camera()->Get_Transform().Get_Z_Vector(&camera_z_vector);
-			mesh->Get_Transform().Get_Translation(&mesh_position);
-
-			tmp_world.Obj_Look_At(mesh_position,mesh_position + camera_z_vector,0.0f);
-			world_transform = &tmp_world;
-
-		} else if (mesh->Peek_Model()->Get_Flag(MeshModelClass::ORIENTED)) {
-			SNAPSHOT_SAY(("Camera mode ORIENTED\n"));
-		
-			Vector3 mesh_position;
-			Vector3 camera_position;
-
-			TheDX8MeshRenderer.Peek_Camera()->Get_Transform().Get_Translation(&camera_position);
-			mesh->Get_Transform().Get_Translation(&mesh_position);
-
-			tmp_world.Obj_Look_At(mesh_position,camera_position,0.0f);
-			world_transform = &tmp_world;
-		
-		} else if (mesh->Peek_Model()->Get_Flag(MeshModelClass::SKIN)) {
-			SNAPSHOT_SAY(("Set world identity (for skin)\n"));
-			
-			tmp_world.Make_Identity();
-			world_transform = &tmp_world;
-			identity=true;
-		}
-
-
-		if (identity) {
-			SNAPSHOT_SAY(("Set_World_Identity\n"));
-			DX8Wrapper::Set_World_Identity();
-		}
-		else {
-			SNAPSHOT_SAY(("Set_World_Transform\n"));
-			DX8Wrapper::Set_Transform(D3DTS_WORLD,*world_transform);
-		}
-
-		
-//--------------------------------------------------------------------
-		if (mesh->Get_ObjectScale() != 1.0f)
-			DX8Wrapper::Set_DX8_Render_State(D3DRS_NORMALIZENORMALS, TRUE);
-//--------------------------------------------------------------------
-		/*
-		** Render mesh using either sorting or immediate pipeline
-		*/
-		//(gth) this if statement's contents are not tabbed to avoid perforce merge problems...
-		if (!DX8RendererDebugger::Is_Enabled() || !mesh->Is_Disabled_By_Debugger()) {
-
-		if ((!!mesh->Peek_Model()->Get_Flag(MeshGeometryClass::SORT)) && WW3D::Is_Sorting_Enabled()) {
-			renderer->Render_Sorted(mesh->Get_Base_Vertex_Offset(),mesh->Get_Bounding_Sphere());
-		} else {
-			//non-transparent mesh that will be rendered immediately.  Okay to adjust the shader/material
-			//if necessary
-			if (mesh->Get_Alpha_Override() != 1.0 || (mesh->Get_User_Data() && *(int *)mesh->Get_User_Data() == RenderObjClass::USER_DATA_MATERIAL_OVERRIDE))
-			{	//mesh has material override of some kind
-				//adjust the opacity of this model
-				float oldOpacity=vmaterial->Get_Opacity();
-				Vector3 oldDiffuse;
-				Vector2 oldUVOffset;
-				unsigned int oldUVOffsetSyncTime;
-				vmaterial->Get_Diffuse(&oldDiffuse);
-				LinearOffsetTextureMapperClass *oldMapper=(LinearOffsetTextureMapperClass *)vmaterial->Peek_Mapper();
-				if ( mesh->Get_User_Data() && *(int *)mesh->Get_User_Data() == RenderObjClass::USER_DATA_MATERIAL_OVERRIDE && oldMapper && oldMapper->Mapper_ID() == TextureMapperClass::MAPPER_ID_LINEAR_OFFSET)
-				{	RenderObjClass::Material_Override *matOverride=(RenderObjClass::Material_Override *)mesh->Get_User_Data();
-					oldUVOffsetSyncTime = oldMapper->Get_LastUsedSyncTime();
-					oldMapper->Set_LastUsedSyncTime(WW3D::Get_Sync_Time());	//make sure zero time passes for the mapper.
-					oldMapper->Get_Current_UV_Offset(oldUVOffset);
-					oldMapper->Set_Current_UV_Offset(matOverride->customUVOffset);
-				}
-				else
-					oldMapper=NULL;
-				if (mesh->Get_Alpha_Override() != 1.0)
-				{
-					if (mesh->Is_Additive())
-					{	//additvie blended mesh can't switch to alpha or we will get a black outline.
-						//so adjust diffuse color instead.
-						vmaterial->Set_Diffuse(mesh->Get_Alpha_Override(),mesh->Get_Alpha_Override(),mesh->Get_Alpha_Override());
-						theAlphaShader = theShader;	//keep using additive blending.
-					}
-					vmaterial->Set_Opacity(mesh->Get_Alpha_Override());
-					DX8Wrapper::Set_Shader(theAlphaShader);
-					DX8Wrapper::Apply_Render_State_Changes();
-					DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHAREF,(int)((float)0x60*mesh->Get_Alpha_Override()));
-					renderer->Render(mesh->Get_Base_Vertex_Offset());
-					DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHAREF,0x60);
-					vmaterial->Set_Opacity(oldOpacity);	//restore previous value
-					vmaterial->Set_Diffuse(oldDiffuse.X,oldDiffuse.Y,oldDiffuse.Z);
-					DX8Wrapper::Set_Shader(theShader);	//restore previous value
-				}
-				else
-					renderer->Render(mesh->Get_Base_Vertex_Offset());
-
-				if (oldMapper)	//did we override the uv offset?
-				{	oldMapper->Set_LastUsedSyncTime(oldUVOffsetSyncTime);
-					oldMapper->Set_Current_UV_Offset(oldUVOffset);
-				}
-// (folded home from dynamesh.cpp, which no longer points here)
-// (?Set_Material@DX8Wrapper is claimed from this file now)
-				DX8Wrapper::Set_Material(NULL);	//force a reset of vertex material since we secretly changed opacity
-// (folded home from dynamesh.cpp, which no longer points here)
-// (?Set_Material@DX8Wrapper is claimed from this file now)
-				DX8Wrapper::Set_Material(vmaterial);	//restore previous material.
-			} 
-			else
-				renderer->Render(mesh->Get_Base_Vertex_Offset());
-		}
-//--------------------------------------------------------------------
-		if (mesh->Get_ObjectScale() != 1.0f)
-			DX8Wrapper::Set_DX8_Render_State(D3DRS_NORMALIZENORMALS, FALSE);
-//--------------------------------------------------------------------
-
-
-
-
-        } // (gth) non-tabbed to aviod per-force merge problems...
-
-		/*
-		** Move to the next render task.  Note that the delete should be fast because prt's are pooled
-		*/
-		PolyRenderTaskClass * next_prt = prt->Get_Next_Visible();
-
-		// remove from list, then delete
-		if (last_prt == NULL) {
-		   render_task_head = next_prt;
-		} else {
-		  last_prt->Set_Next_Visible(next_prt);
-		}
-
-		delete prt;
-		prt = next_prt;
-	}
-
-	if (!renderTasksRemaining)
-	{	WWASSERT(!render_task_head);
-		Clear_Render_List();
-	}
-}
+// ?Render@DX8TextureCategoryClass@@QAEXXZ: retail body 0x00948BD0 lives in game/Libraries/Source/WWVegas/WW3D2/DX8TextureCategoryRender.cpp; the Zero Hour body here was a second strong definition.
 
 
 // ??0DX8MeshRendererClass@@QAE@XZ
@@ -1980,3 +1699,87 @@ void DX8MeshRendererClass::Log_Statistics_String(bool only_visible)
 // Zero Hour Invalidate used; instantiate them explicitly.
 template void SimpleDynVecClass<FVFCategoryList *>::Delete_All(bool);
 template void MultiListClass<MeshModelClass>::Reset_List();
+
+// This file has rows for the inlines below; only the removed Zero Hour Render() used them here.
+// ?forcePolyRenderTaskDelete@@YAXPAVPolyRenderTaskClass@@@Z absent-from-retail
+void forcePolyRenderTaskDelete(PolyRenderTaskClass *task)
+{
+	delete task;
+}
+
+// ?forceClearRenderList@@YAPAXXZ absent-from-retail
+void *forceClearRenderList()
+{
+	void (DX8TextureCategoryClass::*f)() = &DX8TextureCategoryClass::Clear_Render_List;
+	return *(void **)&f;
+}
+
+// ?forceGetUVOffset@@YAPAXXZ absent-from-retail
+void *forceGetUVOffset()
+{
+	void (LinearOffsetTextureMapperClass::*f)(Vector2 &) = &LinearOffsetTextureMapperClass::Get_Current_UV_Offset;
+	return *(void **)&f;
+}
+
+// ?forceSetUVOffset@@YAPAXXZ absent-from-retail
+void *forceSetUVOffset()
+{
+	void (LinearOffsetTextureMapperClass::*f)(const Vector2 &) = &LinearOffsetTextureMapperClass::Set_Current_UV_Offset;
+	return *(void **)&f;
+}
+
+// ?forceIsTransformIdentity@@YAPAXXZ absent-from-retail
+void *forceIsTransformIdentity()
+{
+	bool (RenderObjClass::*f)() const = &RenderObjClass::Is_Transform_Identity;
+	return *(void **)&f;
+}
+
+// ?forcePeekPolygonRenderer@@YAPAXXZ absent-from-retail
+void *forcePeekPolygonRenderer()
+{
+	DX8PolygonRendererClass *(PolyRenderTaskClass::*f)() = &PolyRenderTaskClass::Peek_Polygon_Renderer;
+	return *(void **)&f;
+}
+
+// ?forcePolygonRender@@YAPAXXZ absent-from-retail
+void *forcePolygonRender()
+{
+	void (DX8PolygonRendererClass::*f)(int) = &DX8PolygonRendererClass::Render;
+	return *(void **)&f;
+}
+
+// ?forcePolygonRenderSorted@@YAPAXXZ absent-from-retail
+void *forcePolygonRenderSorted()
+{
+	void (DX8PolygonRendererClass::*f)(int, const SphereClass &) = &DX8PolygonRendererClass::Render_Sorted;
+	return *(void **)&f;
+}
+
+// ?forceIndexBufferOffset@@YAPAXXZ absent-from-retail
+void *forceIndexBufferOffset()
+{
+	void (*f)(unsigned) = &DX8Wrapper::Set_Index_Buffer_Index_Offset;
+	return *(void **)&f;
+}
+
+// ?forceSetMaterial@@YAPAXXZ absent-from-retail
+void *forceSetMaterial()
+{
+	void (*f)(const VertexMaterialClass *) = &DX8Wrapper::Set_Material;
+	return *(void **)&f;
+}
+
+// ?forceSetShader@@YAPAXXZ absent-from-retail
+void *forceSetShader()
+{
+	void (*f)(const ShaderClass &) = &DX8Wrapper::Set_Shader;
+	return *(void **)&f;
+}
+
+// ?forceWorldIdentity@@YAPAXXZ absent-from-retail
+void *forceWorldIdentity()
+{
+	void (*f)() = &DX8Wrapper::Set_World_Identity;
+	return *(void **)&f;
+}
