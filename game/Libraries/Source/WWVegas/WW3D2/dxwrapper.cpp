@@ -527,30 +527,7 @@ void DX8Wrapper::Shutdown(void)
 	IsInitted = false;
 }
 
-// ?Do_Onetime_Device_Dependent_Inits@DX8Wrapper@@ present-unmatched
-void DX8Wrapper::Do_Onetime_Device_Dependent_Inits(void)
-{
-	/*
-	** Set Global render states (some of which depend on caps)
-	*/
-	Compute_Caps(D3DFormat_To_WW3DFormat(DisplayFormat));
-
-   /*
-	** Initalize any other subsystems inside of WW3D
-	*/
-	MissingTexture::_Init();
-	TextureFilterClass::_Init_Filters((TextureFilterClass::TextureFilterMode)WW3D::Get_Texture_Filter());
-	TheDX8MeshRenderer.Init();
-	SHD_INIT;
-	BoxRenderObjClass::Init();
-	VertexMaterialClass::Init();
-// ?_Init@PointGroupClass@@ present-unmatched
-	PointGroupClass::_Init(); // This needs the VertexMaterialClass to be initted
-	ShatterSystem::Init();
-	TextureLoader::Init();
-
-	Set_Default_Global_Render_States();
-}
+// ?Do_Onetime_Device_Dependent_Inits@DX8Wrapper@@SAXXZ: retail body 0x0090ADC0 lives in game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_Do_Onetime_Device_Dependent_Inits.cpp; the Zero Hour body here was a second strong definition.
 
 inline DWORD F2DW(float f) { return *((unsigned*)&f); }
 // BFME's float-ABI helper is defined in the uniquely named companion TU so
@@ -1083,98 +1060,7 @@ bool DX8Wrapper::Reset_Device(bool reload_assets)
 	return false;
 }
 
-// ?Enumerate_Devices@DX8Wrapper@@ present-unmatched
-void DX8Wrapper::Enumerate_Devices()
-{
-	DX8_Assert();
-
-	int adapter_count = D3DInterface->GetAdapterCount();
-	for (int adapter_index=0; adapter_index<adapter_count; adapter_index++) {
-
-		D3DADAPTER_IDENTIFIER8 id;
-		::ZeroMemory(&id, sizeof(D3DADAPTER_IDENTIFIER8));
-		HRESULT res = D3DInterface->GetAdapterIdentifier(adapter_index,D3DENUM_NO_WHQL_LEVEL,&id);
-
-		if (res == D3D_OK) {
-
-			/*
-			** Set up the render device description
-			** TODO: Fill in more fields of the render device description?  (need some lookup tables)
-			*/
-			RenderDeviceDescClass desc;
-			desc.set_device_name(id.Description);
-			desc.set_driver_name(id.Driver);
-
-			char buf[64];
-			sprintf(buf,"%d.%d.%d.%d", //"%04x.%04x.%04x.%04x",
-				HIWORD(id.DriverVersion.HighPart),
-				LOWORD(id.DriverVersion.HighPart),
-				HIWORD(id.DriverVersion.LowPart),
-				LOWORD(id.DriverVersion.LowPart));
-
-			desc.set_driver_version(buf);
-
-			D3DInterface->GetDeviceCaps(adapter_index,WW3D_DEVTYPE,&desc.Caps);
-			D3DInterface->GetAdapterIdentifier(adapter_index,D3DENUM_NO_WHQL_LEVEL,&desc.AdapterIdentifier);
-
-			DX8Caps dx8caps(D3DInterface,desc.Caps,WW3D_FORMAT_UNKNOWN,desc.AdapterIdentifier);
-
-			/*
-			** Enumerate the resolutions
-			*/
-			desc.reset_resolution_list();
-			int mode_count = D3DInterface->GetAdapterModeCount(adapter_index);
-			for (int mode_index=0; mode_index<mode_count; mode_index++) {
-				D3DDISPLAYMODE d3dmode;
-				::ZeroMemory(&d3dmode, sizeof(D3DDISPLAYMODE));
-				HRESULT res = D3DInterface->EnumAdapterModes(adapter_index,mode_index,&d3dmode);
-
-				if (res == D3D_OK) {
-					int bits = 0;
-					switch (d3dmode.Format)
-					{
-						case D3DFMT_R8G8B8:
-						case D3DFMT_A8R8G8B8:
-						case D3DFMT_X8R8G8B8:		bits = 32; break;
-
-						case D3DFMT_R5G6B5:
-						case D3DFMT_X1R5G5B5:		bits = 16; break;
-					}
-
-					// Some cards fail in certain modes, DX8Caps keeps list of those.
-					if (!dx8caps.Is_Valid_Display_Format(d3dmode.Width,d3dmode.Height,D3DFormat_To_WW3DFormat(d3dmode.Format))) {
-						bits=0;
-					}
-
-					/*
-					** If we recognize the format, add it to the list
-					** TODO: should we handle more formats?  will any cards report more than 24 or 16 bit?
-					*/
-					if (bits != 0) {
-						desc.add_resolution(d3dmode.Width,d3dmode.Height,bits);
-					}
-				}
-			}
-
-			// IML: If the device has one or more valid resolutions add it to the device list.
-			// NOTE: Testing has shown that there are drivers with zero resolutions.
-			if (desc.Enumerate_Resolutions().Count() > 0) {
-
-				/*
-				** Set up the device name
-				*/
-				StringClass device_name(id.Description,true);
-				_RenderDeviceNameTable.Add(device_name);
-				_RenderDeviceShortNameTable.Add(device_name);	// for now, just add the same name to the "pretty name table"
-
-				/*
-				** Add the render device to our table
-				*/
-				_RenderDeviceDescriptionTable.Add(desc);
-			}
-		}
-	}
-}
+// ?Enumerate_Devices@DX8Wrapper@@KAXXZ: retail body 0x00908680 lives in game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_Enumerate_Devices.cpp; the Zero Hour body here was a second strong definition.
 
 bool DX8Wrapper::Set_Any_Render_Device(void)
 {
@@ -1811,7 +1697,7 @@ bool DX8Wrapper::Find_Color_And_Z_Mode(int resx,int resy,int bitdepth,D3DFORMAT 
 	** now search for a valid format
 	*/
 	bool found = false;
-	unsigned int mode = 0;
+	unsigned int mode;	// retail stores no initial value
 
 	for (int format_index=0; format_index < format_count; format_index++) {
 		found |= Find_Color_Mode(format_table[format_index],resx,resy,&mode);
@@ -1839,58 +1725,7 @@ bool DX8Wrapper::Find_Color_And_Z_Mode(int resx,int resy,int bitdepth,D3DFORMAT 
 // find the resolution mode with at least resx,resy with the highest supported
 // refresh rate
 // byte-exact reconstruction: game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_Find_Color_Mode_Thunk.cpp
-// ?Find_Color_Mode@DX8Wrapper@@ present-unmatched
-bool DX8Wrapper::Find_Color_Mode(D3DFORMAT colorbuffer, int resx, int resy, UINT *mode)
-{
-	UINT i,j,modemax;
-	UINT rx,ry;
-	D3DDISPLAYMODE dmode;
-	::ZeroMemory(&dmode, sizeof(D3DDISPLAYMODE));
-
-	rx=(unsigned int) resx;
-	ry=(unsigned int) resy;
-
-	bool found=false;
-
-	modemax=D3DInterface->GetAdapterModeCount(D3DADAPTER_DEFAULT);
-
-	i=0;
-
-	while (i<modemax && !found)
-	{
-		D3DInterface->EnumAdapterModes(D3DADAPTER_DEFAULT, i, &dmode);
-		if (dmode.Width==rx && dmode.Height==ry && dmode.Format==colorbuffer) {
-			WWDEBUG_SAY(("Found valid color mode.  Width = %d Height = %d Format = %d\r\n",dmode.Width,dmode.Height,dmode.Format));
-			found=true;
-		}
-		i++;
-	}
-
-	i--; // this is the first valid mode
-
-	// no match
-	if (!found) {
-		WWDEBUG_SAY(("Failed to find a valid color mode\r\n"));
-		return false;
-	}
-
-	// go to the highest refresh rate in this mode
-	bool stillok=true;
-
-	j=i;
-	while (j<modemax && stillok)
-	{
-		D3DInterface->EnumAdapterModes(D3DADAPTER_DEFAULT, j, &dmode);
-		if (dmode.Width==rx && dmode.Height==ry && dmode.Format==colorbuffer)
-			stillok=true; else stillok=false;
-		j++;
-	}
-
-	if (stillok==false) *mode=j-2;
-	else *mode=i;
-
-	return true;
-}
+// ?Find_Color_Mode@DX8Wrapper@@KA_NW4_D3DFORMAT@@HHPAI@Z: retail body 0x009021C0 lives in game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_D3DCalls.cpp; the Zero Hour body here was a second strong definition.
 
 // Helper function to find a Z buffer mode for the colorbuffer
 // Will look for greatest Z precision
@@ -2288,89 +2123,7 @@ void DX8Wrapper::Set_Index_Buffer(const DynamicIBAccessClass& iba_,unsigned shor
 //
 // ----------------------------------------------------------------------------
 
-// ?Draw_Sorting_IB_VB@DX8Wrapper@@ present-unmatched
-void DX8Wrapper::Draw_Sorting_IB_VB(
-	unsigned primitive_type,
-	unsigned short start_index,
-	unsigned short polygon_count,
-	unsigned short min_vertex_index,
-	unsigned short vertex_count)
-{
-	WWASSERT(render_state.vertex_buffer_types[0]==BUFFER_TYPE_SORTING || render_state.vertex_buffer_types[0]==BUFFER_TYPE_DYNAMIC_SORTING);
-	WWASSERT(render_state.index_buffer_type==BUFFER_TYPE_SORTING || render_state.index_buffer_type==BUFFER_TYPE_DYNAMIC_SORTING);
-
-	// Fill dynamic vertex buffer with sorting vertex buffer vertices
-	DynamicVBAccessClass dyn_vb_access(BUFFER_TYPE_DYNAMIC_DX8,dynamic_fvf_type,vertex_count);
-	{
-		DynamicVBAccessClass::WriteLockClass lock(&dyn_vb_access);
-		VertexFormatXYZNDUV2* src = static_cast<SortingVertexBufferClass*>(render_state.vertex_buffers[0])->VertexBuffer;
-		VertexFormatXYZNDUV2* dest= lock.Get_Formatted_Vertex_Array();
-		src += render_state.vba_offset + render_state.index_base_offset + min_vertex_index;
-		unsigned  size = dyn_vb_access.FVF_Info().Get_FVF_Size()*vertex_count/sizeof(unsigned);
-		unsigned *dest_u =(unsigned*) dest;
-		unsigned *src_u = (unsigned*) src;
-
-		for (unsigned i=0;i<size;++i) {
-			*dest_u++=*src_u++;
-		}
-	}
-
-	DX8CALL(SetStreamSource(
-		0,
-		static_cast<DX8VertexBufferClass*>(dyn_vb_access.VertexBuffer)->Get_DX8_Vertex_Buffer(),
-		dyn_vb_access.FVF_Info().Get_FVF_Size()));
-	// If using FVF format VB, set the FVF as vertex shader (may not be needed here KM)
-	unsigned fvf=dyn_vb_access.FVF_Info().Get_FVF();
-	if (fvf!=0) {
-		DX8CALL(SetVertexShader(fvf));
-	}
-	DX8_RECORD_VERTEX_BUFFER_CHANGE();
-
-	unsigned index_count=0;
-	switch (primitive_type) {
-	case D3DPT_TRIANGLELIST: index_count=polygon_count*3; break;
-	case D3DPT_TRIANGLESTRIP: index_count=polygon_count+2; break;
-	case D3DPT_TRIANGLEFAN: index_count=polygon_count+2; break;
-	default: WWASSERT(0); break; // Unsupported primitive type
-	}
-
-	// Fill dynamic index buffer with sorting index buffer vertices
-	DynamicIBAccessClass dyn_ib_access(BUFFER_TYPE_DYNAMIC_DX8,index_count);
-	{
-		DynamicIBAccessClass::WriteLockClass lock(&dyn_ib_access);
-		unsigned short* dest=lock.Get_Index_Array();
-		unsigned short* src=NULL;
-		src=static_cast<SortingIndexBufferClass*>(render_state.index_buffer)->index_buffer;
-		src+=render_state.iba_offset+start_index;
-
-		try {
-		for (unsigned short i=0;i<index_count;++i) {
-			unsigned short index=*src++;
-			index-=min_vertex_index;
-			WWASSERT(index<vertex_count);
-			*dest++=index;
-		}
-		IndexBufferExceptionFunc();
-		} catch(...) {
-			IndexBufferExceptionFunc();
-		}
-	}
-
-	DX8CALL(SetIndices(
-		static_cast<DX8IndexBufferClass*>(dyn_ib_access.IndexBuffer)->Get_DX8_Index_Buffer(),
-		dyn_vb_access.VertexBufferOffset));
-	DX8_RECORD_INDEX_BUFFER_CHANGE();
-
-	DX8_RECORD_DRAW_CALLS();
-	DX8CALL(DrawIndexedPrimitive(
-		D3DPT_TRIANGLELIST,
-		0,		// start vertex
-		vertex_count,
-		dyn_ib_access.IndexBufferOffset,
-		polygon_count));
-
-	DX8_RECORD_RENDER(polygon_count,vertex_count,render_state.shader);
-}
+// ?Draw_Sorting_IB_VB@DX8Wrapper@@CAXIGGGG@Z: retail body 0x00904660 lives in game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_DrawPrimitives.cpp; the Zero Hour body here was a second strong definition.
 
 // ----------------------------------------------------------------------------
 //
@@ -3535,36 +3288,7 @@ void DX8Wrapper::Create_Render_Target
 // Set_Render_Target_With_Z is owned by the retail-matched implementation in
 // DX8Wrapper_Set_Render_Target_With_Z.cpp (RVA 0x00906F10).
 
-void
-// ?Set_Render_Target@DX8Wrapper@@ present-unmatched
-DX8Wrapper::Set_Render_Target(IDirect3DSwapChain8 *swap_chain)
-{
-	DX8_THREAD_ASSERT();
-	WWASSERT (swap_chain != NULL);
-
-	//
-	//	Get the back buffer for the swap chain
-	//
-	LPDIRECT3DSURFACE8 render_target = NULL;
-	swap_chain->GetBackBuffer (0, D3DBACKBUFFER_TYPE_MONO, &render_target);
-
-	//
-	//	Set this back buffer as the render targer
-	//
-	Set_Render_Target (render_target, true);
-
-	//
-	//	Release our hold on the back buffer
-	//
-	if (render_target != NULL) {
-		render_target->Release ();
-		render_target = NULL;
-	}
-
-	IsRenderToTexture = false;
-
-	return ;
-}
+// ?Set_Render_Target@DX8Wrapper@@SAXPAUIDirect3DSwapChain8@@@Z: retail body 0x00906FA0 lives in game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_Set_Render_Target_SwapChain_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 // DX8Wrapper::Set_Render_Target(IDirect3DSurface8 *, bool) is defined once, by its retail
 // body (0x009052B0) in DX8Wrapper_Set_Render_Target_Surface.cpp.
@@ -3574,146 +3298,10 @@ DX8Wrapper::Set_Render_Target(IDirect3DSwapChain8 *swap_chain)
 //! Set render target with depth stencil buffer
 /*! KJM
 */
-void DX8Wrapper::Set_Render_Target
-(
-	IDirect3DSurface8* render_target, 
-	IDirect3DSurface8* depth_buffer 
-)
-{
-//#ifndef _XBOX
-	DX8_THREAD_ASSERT();
-	DX8_Assert();
-
-	//
-	//	Should we restore the default render target set a new one?
-	//
-	if (render_target == NULL || render_target == DefaultRenderTarget) 
-	{
-		// If there is currently a custom render target, default must NOT be NULL.
-		if (CurrentRenderTarget) 
-		{
-			WWASSERT(DefaultRenderTarget!=NULL);
-		}
-
-		//
-		//	Restore the default render target
-		//
-		if (DefaultRenderTarget != NULL) 
-		{
-			DX8CALL(SetRenderTarget (DefaultRenderTarget, DefaultDepthBuffer));
-			DefaultRenderTarget->Release ();
-			DefaultRenderTarget = NULL;
-			if (DefaultDepthBuffer) 
-			{
-				DefaultDepthBuffer->Release ();
-				DefaultDepthBuffer = NULL;
-			}
-		}
-
-		//
-		//	Release our hold on the "current" render target
-		//
-		if (CurrentRenderTarget != NULL) 
-		{
-			CurrentRenderTarget->Release ();
-			CurrentRenderTarget = NULL;
-		}
-
-		if (CurrentDepthBuffer!=NULL)
-		{
-			CurrentDepthBuffer->Release();
-			CurrentDepthBuffer=NULL;
-		}
-	}
-	else if (render_target != CurrentRenderTarget) 
-	{
-		WWASSERT(DefaultRenderTarget==NULL);
-
-		//
-		//	We'll need the depth buffer later...
-		//
-		if (DefaultDepthBuffer == NULL) 
-		{
-//		IDirect3DSurface8 *depth_buffer = NULL;
-			DX8CALL(GetDepthStencilSurface (&DefaultDepthBuffer));
-		}
-
-		//
-		//	Get a pointer to the default render target (if necessary)
-		//
-		if (DefaultRenderTarget == NULL) 
-		{
-			DX8CALL(GetRenderTarget (&DefaultRenderTarget));
-		}
-
-		//
-		//	Release our hold on the old "current" render target
-		//
-		if (CurrentRenderTarget != NULL) 
-		{
-			CurrentRenderTarget->Release ();
-			CurrentRenderTarget = NULL;
-		}
-
-		if (CurrentDepthBuffer!=NULL)
-		{
-			CurrentDepthBuffer->Release();
-			CurrentDepthBuffer=NULL;
-		}
-
-		//
-		//	Keep a copy of the current render target (for housekeeping)
-		//
-		CurrentRenderTarget = render_target;
-		CurrentDepthBuffer = depth_buffer;
-		WWASSERT (CurrentRenderTarget != NULL);
-		if (CurrentRenderTarget != NULL) 
-		{
-			CurrentRenderTarget->AddRef ();
-			CurrentDepthBuffer->AddRef();
-
-			//
-			//	Switch render targets
-			//
-			DX8CALL(SetRenderTarget (CurrentRenderTarget, CurrentDepthBuffer));
-		}
-	}
-
-	IsRenderToTexture=true;
-//#endif // XBOX
-}
+// ?Set_Render_Target@DX8Wrapper@@SAXPAUIDirect3DSurface8@@0@Z: retail body 0x00905470 lives in game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_Set_Render_Target_Depth.cpp; the Zero Hour body here was a second strong definition.
 
 
-IDirect3DSwapChain8 *
-// byte-exact reconstruction: game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_Create_Additional_Swap_Chain.cpp
-// ?Create_Additional_Swap_Chain@DX8Wrapper@@ present-unmatched
-DX8Wrapper::Create_Additional_Swap_Chain (HWND render_window)
-{
-	DX8_Assert();
-
-	//
-	//	Configure the presentation parameters for a windowed render target
-	//
-	D3DPRESENT_PARAMETERS params				= { 0 };
-	params.BackBufferFormat						= _PresentParameters.BackBufferFormat;
-	params.BackBufferCount						= 1;
-	params.MultiSampleType						= D3DMULTISAMPLE_NONE;
-	params.SwapEffect								= D3DSWAPEFFECT_COPY_VSYNC;
-	params.hDeviceWindow							= render_window;
-	params.Windowed								= TRUE;
-	params.EnableAutoDepthStencil				= TRUE;
-	params.AutoDepthStencilFormat				= _PresentParameters.AutoDepthStencilFormat;
-	params.Flags									= 0;
-	params.FullScreen_RefreshRateInHz		= D3DPRESENT_RATE_DEFAULT;
-	params.FullScreen_PresentationInterval	= D3DPRESENT_INTERVAL_DEFAULT;
-
-	//
-	//	Create the swap chain
-	//
-	IDirect3DSwapChain8 *swap_chain = NULL;
-	DX8CALL(CreateAdditionalSwapChain(&params, &swap_chain));
-	return swap_chain;
-}
+// ?Create_Additional_Swap_Chain@DX8Wrapper@@SAPAUIDirect3DSwapChain8@@PAX@Z: retail body 0x00905620 lives in game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_D3DCalls.cpp; the Zero Hour body here was a second strong definition.
 
 // ?Flush_DX8_Resource_Manager@DX8Wrapper@@ present-unmatched
 void DX8Wrapper::Flush_DX8_Resource_Manager(unsigned int bytes)
@@ -4343,3 +3931,60 @@ WW3DFormat	DX8Wrapper::getBackBufferFormat( void )
 {
 	return D3DFormat_To_WW3DFormat( _PresentParameters.BackBufferFormat );
 }
+
+// Retail inlines these header functions into bodies that live in other files now;
+// taking their address keeps the out-of-line copies this file has rows for.
+// ?forceGet_Texture_Filter@@YAPAXXZ absent-from-retail
+void *forceGet_Texture_Filter()
+{
+	int (*f)(void) = &WW3D::Get_Texture_Filter;
+	return *(void **)&f;
+}
+// ?forceFVF_Info@@YAPAXXZ absent-from-retail
+void *forceFVF_Info()
+{
+	const FVFInfoClass &(DynamicVBAccessClass::*f)(void) const = &DynamicVBAccessClass::FVF_Info;
+	return *(void **)&f;
+}
+// ?forceResolutionIndex@@YAPAXXZ absent-from-retail
+void *forceResolutionIndex()
+{
+	ResolutionDescClass &(VectorClass<ResolutionDescClass>::*f)(int) = &VectorClass<ResolutionDescClass>::operator[];
+	return *(void **)&f;
+}
+// ?forceDeviceAdd@@YAPAXXZ absent-from-retail
+void *forceDeviceAdd()
+{
+	bool (DynamicVectorClass<RenderDeviceDescClass>::*f)(RenderDeviceDescClass const &) = &DynamicVectorClass<RenderDeviceDescClass>::Add;
+	return *(void **)&f;
+}
+// ?forceResolutionAdd@@YAPAXXZ absent-from-retail
+void *forceResolutionAdd()
+{
+	bool (DynamicVectorClass<ResolutionDescClass>::*f)(ResolutionDescClass const &) = &DynamicVectorClass<ResolutionDescClass>::Add;
+	return *(void **)&f;
+}
+// ?forceResolutionDeleteAll@@YAPAXXZ absent-from-retail
+void *forceResolutionDeleteAll()
+{
+	void (DynamicVectorClass<ResolutionDescClass>::*f)(void) = &DynamicVectorClass<ResolutionDescClass>::Delete_All;
+	return *(void **)&f;
+}
+// ?forceEnumerateResolutions@@YAPAXXZ absent-from-retail
+void *forceEnumerateResolutions()
+{
+	const DynamicVectorClass<ResolutionDescClass> &(RenderDeviceDescClass::*f)(void) const = &RenderDeviceDescClass::Enumerate_Resolutions;
+	return *(void **)&f;
+}
+// The two resolution helpers are private; an explicit instantiation may name them.
+template <void (RenderDeviceDescClass::*ADD)(int, int, int), void (RenderDeviceDescClass::*RESET)(void)>
+struct ResolutionForce
+{
+	static void *force()
+	{
+		void (RenderDeviceDescClass::*add)(int, int, int) = ADD;
+		void (RenderDeviceDescClass::*reset)(void) = RESET;
+		return *(void **)&add ? *(void **)&reset : 0;
+	}
+};
+template struct ResolutionForce<&RenderDeviceDescClass::add_resolution, &RenderDeviceDescClass::reset_resolution_list>;

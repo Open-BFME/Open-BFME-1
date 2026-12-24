@@ -66,7 +66,7 @@ public:
 	void sendGameCommand(void *msg);
 	void sendPlayerLeaveCommands(void);
 	bool hasLeaveRequestTimedOut(void);
-	void beginPlayerLeave(void *playerId);
+	int beginPlayerLeave(void *playerId);
 };
 
 class NetCommandMsg
