@@ -28,7 +28,7 @@ __declspec(noinline) void bfmeDropA(void *value);
 
 // Defined here as well as in its own row: seeing that it never writes its
 // argument lets the compiler drop the empty items' destructors in helper.
-__declspec(noinline) BfmeRefVGO &BfmeRefVGO::bfmeAssignVGO(const BfmeRefVGO &o)
+inline __declspec(noinline) BfmeRefVGO &BfmeRefVGO::bfmeAssignVGO(const BfmeRefVGO &o)
 {
 	if (&o != this)
 	{

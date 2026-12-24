@@ -149,8 +149,8 @@ extern "C" void __identifier("?Rva000BDAF0IndexVectorParse@@YAXPAVINI@@PAX1PBX@Z
 extern "C" void __identifier("?bfmeMakeCF@@YAXPAX0@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?bfmeParseYW@@YAXPAX0PAUBfmeVecYW@@@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?bfmeParseZH@@YAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
-extern "C" void __identifier("?d_00880020@@YAXXZ")(INI *, void *, void *, const void *);
-extern "C" void __identifier("?d_00880780@@YAXXZ")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseAdditionalGeometry@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseGeometryOther@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parse@EvaParseMessageFromIniShim@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parseAddModule@ThingTemplate@@KAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parseAndTranslateLabel@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
@@ -297,7 +297,7 @@ const FieldParse ThingTemplate::s_objectFieldParseTable[] =
 	{ "UnitSpecificFX", __identifier("?parsePerUnitFX@ThingTemplate@@KAXPAVINI@@PAX1PBX@Z"), 0, 0x334 },
 	{ "Scale", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x3C0 },
 	{ "Geometry", __identifier("?parseGeometryType@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
-	{ "AdditionalGeometry", __identifier("?d_00880020@@YAXXZ"), 0, 0x60 },
+	{ "AdditionalGeometry", __identifier("?parseAdditionalGeometry@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "GeometryMajorRadius", __identifier("?parseGeometryMajorRadius@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "GeometryMinorRadius", __identifier("?parseGeometryMinorRadius@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "GeometryRotationAnchorOffset", __identifier("?parseGeometryRotationAnchorOffset@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
@@ -305,7 +305,7 @@ const FieldParse ThingTemplate::s_objectFieldParseTable[] =
 	{ "HealthBoxHeightOffset", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x414 },
 	{ "GeometryOffset", __identifier("?parseGeometryOffset@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "GeometryIsSmall", __identifier("?parseGeometryIsSmall@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
-	{ "GeometryOther", __identifier("?d_00880780@@YAXXZ"), 0, 0xBC },
+	{ "GeometryOther", __identifier("?parseGeometryOther@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0xBC },
 	{ "GeometryHeight", __identifier("?parseGeometryHeight@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "GeometryContactPoint", __identifier("?bfmeParseZH@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "GeometryName", __identifier("?bfmeParseYW@@YAXPAX0PAUBfmeVecYW@@@Z"), 0, 0x60 },

@@ -23470,5 +23470,45 @@
   "after_sha256": "41a297d1b046a1487f092f4c5c8e1bdcb5421cb084b358aa6acc35a2e4b69ba6",
   "evidence": "targets/game/reverse/identity_evidence/001d9630-method-name.md",
   "reason": "the callee landed at 0x001D9630 under its address name because retail's thunk table contradicts the doStuffToObj spelling; this caller uses the landed name"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00273f90.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WWLib/MoneyPutWideString.cpp",
+  "old_name": "TickCall00273F90",
+  "new_name": "Rva0083A3E0SlotForward",
+  "before_sha256": "9f2d50d571f5de7f948405dfc4ead7556ee706f8482f607c27e1de0796e6f1dc",
+  "after_sha256": "d373b76c5cfd9243cdc2e271827aad24657f2a8555aef4ea7124e6f9162898ac",
+  "evidence": "targets/game/reverse/identity_evidence/00273f90-002ff430-008961e0-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002ff430.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/RTS3DSceneFlushOccludedObjects.cpp",
+  "old_name": "m_beforeKind",
+  "new_name": "m_pad008",
+  "before_sha256": "cbfdadf7e543de8d1561d479879cf9bfa4b6be7470257ab6d29a0295fab96d3b",
+  "after_sha256": "ed3bcc405d84efd449eb39e1163e589a50a531fca17fb43c48bb869abda3a48f",
+  "evidence": "targets/game/reverse/identity_evidence/00273f90-002ff430-008961e0-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002ff430.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/RTS3DSceneFlushOccludedObjects.cpp",
+  "old_name": "slot08",
+  "new_name": "rva00713780",
+  "before_sha256": "cbfdadf7e543de8d1561d479879cf9bfa4b6be7470257ab6d29a0295fab96d3b",
+  "after_sha256": "ed3bcc405d84efd449eb39e1163e589a50a531fca17fb43c48bb869abda3a48f",
+  "evidence": "targets/game/reverse/identity_evidence/00273f90-002ff430-008961e0-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008961e0.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Rva007892F0LoadAnimation.cpp",
+  "old_name": "this",
+  "new_name": "m_value",
+  "before_sha256": "4ac6eb91844f6ec385261664820d22cbb00e4b8c95d054c7a8294b767a7a1454",
+  "after_sha256": "64ceb3ff747c71eac81c2f387543c272e4d603ce2ebb17f60e422dbef288b611",
+  "evidence": "targets/game/reverse/identity_evidence/00273f90-002ff430-008961e0-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
  }
 ]
