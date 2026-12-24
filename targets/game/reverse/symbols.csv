@@ -82064,7 +82064,7 @@ name,address,notes
 ?evaluate@U4Curve006095D0@@QBEMH@Z,0x00038EBF,ILT to 0x0006A520 used by 2D blend at 0x006096A0
 ?evaluateAsVisibleCliff@BaseHeightMapRenderObjClass@@QAE_NHHM@Z,0x00004AFC,BaseHeightMap visible-cliff evaluator ILT thunk
 ?evaluateBezSegmentAtT@BezierSegment@@QBEXMPAUCoord3D@@@Z,0x000059ED
-?evaluateContextCommand@CommandTranslator@@AAE?AW4CommandEvaluateType@@PAVDrawable@@PBVCoord3D@@W42@@Z,0x005ADE90,CommandXlat witnessed call 0x5b08ea; callee ABI inspected; build/gap_005ade0d/PIN_EVIDENCE.md
+?evaluateContextCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PAVDrawable@@PBVCoord3D@@W4CommandEvaluateType@1@@Z,0x0002282C,ILT thunk to 0x005ADE90; name confirmed by the retail thunk order; called by translateGameMessage at 0x005B08EA; see identity_evidence/005ade90-evaluate-context-command.md
 ?evaluateCounter@ScriptEngine@@IAE_NPAVCondition@@@Z,0x003457F0,condition dispatcher00346300 COUNTER arm via ILT00046B96; ECX saved EDI and named counter lookup00019ADD then six comparisons match upstream evaluateCounter
 ?evaluateForceAttack@CommandTranslator@@AAEHPAVDrawable@@PBVCoord3D@@W4CommandEvaluateType@@@Z,0x005ADC10,CommandXlat witnessed call 0x5b077b; callee ABI inspected; build/gap_005ade0d/PIN_EVIDENCE.md
 ?evaluateNamedInsideArea@ScriptConditions@@IAE_NPAVParameter@@0@Z,0x0000696F
