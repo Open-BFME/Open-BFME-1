@@ -44,13 +44,13 @@
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/SpecialPower/CashHackSpecialPowerModuleDataConstructor.cpp
-// ??0CashHackSpecialPowerModuleData@@QAE@XZ present-unmatched
-CashHackSpecialPowerModuleData::CashHackSpecialPowerModuleData( void )
-{
-	m_upgrades.clear();
-	m_defaultAmountToSteal = 0;
-}
+// ??0CashHackSpecialPowerModuleData@@QAE@XZ: retail body 0x00258D70 lives in game/GameEngine/Source/GameLogic/Object/SpecialPower/CashHackSpecialPowerModuleDataConstructor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+template void _STL::vector<CashHackSpecialPowerModuleData::Upgrades, _STL::allocator<CashHackSpecialPowerModuleData::Upgrades> >::clear();
+template CashHackSpecialPowerModuleData::Upgrades *_STL::vector<CashHackSpecialPowerModuleData::Upgrades, _STL::allocator<CashHackSpecialPowerModuleData::Upgrades> >::erase(CashHackSpecialPowerModuleData::Upgrades *, CashHackSpecialPowerModuleData::Upgrades *);
+// Copy-constructing makes the compiler emit the vtable and with it the deleting destructor.
+// ?forceCashHackModuleDataVtable@@YAXPAXABVCashHackSpecialPowerModuleData@@@Z absent-from-retail
+void forceCashHackModuleDataVtable(void *where, const CashHackSpecialPowerModuleData &from) { ::new (where) CashHackSpecialPowerModuleData(from); }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

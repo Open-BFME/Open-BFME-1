@@ -805,32 +805,7 @@ void W3DTerrainVisual::getTerrainColorAt( Real x, Real y, RGBColor *pColor )
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ?getTerrainTile@W3DTerrainVisual@@ present-unmatched
-TerrainType *W3DTerrainVisual::getTerrainTile( Real x, Real y )
-{
-	TerrainType *tile = NULL;
-
-
-#ifdef DO_SEISMIC_SIMULATIONS
-	if( m_clientHeightMap )
-	{
-		AsciiString tileName = m_clientHeightMap->getTerrainNameAt( x, y );
-		tile = TheTerrainTypes->findTerrain( tileName );
-	}  // end if
-#else
-  if( m_logicHeightMap )
-	{
-		AsciiString tileName = m_logicHeightMap->getTerrainNameAt( x, y );
-		tile = TheTerrainTypes->findTerrain( tileName );
-	}  // end if
-#endif
-
-
-
-
-	return tile;
-
-}  // end getTerrainTile
+// ?getTerrainTile@W3DTerrainVisual@@UAEPAVTerrainType@@MM@Z: retail body 0x00731760 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainVisual_getTerrainTile.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** set min/max height values allowed in water grid pointed to by waterTable */
@@ -938,54 +913,17 @@ void W3DTerrainVisual::addWaterVelocity( Real worldX, Real worldY,
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainVisualGetWaterGridHeight.cpp
-// ?getWaterGridHeight@W3DTerrainVisual@@ present-unmatched
-Bool W3DTerrainVisual::getWaterGridHeight( Real worldX, Real worldY, Real *height)
-{
-	Real gridX, gridY;
-
-	if (m_isWaterGridRenderingEnabled && m_waterRenderObject &&
-		m_waterRenderObject->worldToGridSpace(worldX, worldY, gridX, gridY))
-	{	//point falls within grid, return correct height
-		m_waterRenderObject->getGridVertexHeight(REAL_TO_INT(gridX),REAL_TO_INT(gridY),height);
-		return TRUE;
-	}
-	return FALSE;
-}
+// ?getWaterGridHeight@W3DTerrainVisual@@UAE_NMMPAM@Z: retail body 0x00730B60 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainVisualBfme.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceW3DTerrainVisualWorldToGridSpace@@YAPAXXZ absent-from-retail
+void *forceW3DTerrainVisualWorldToGridSpace() { Bool (WaterRenderObjClass::*f)(Real, Real, Real &, Real &) = &WaterRenderObjClass::worldToGridSpace; return *(void **)&f; }
+// ?forceW3DTerrainVisualGridVertexHeight@@YAPAXXZ absent-from-retail
+void *forceW3DTerrainVisualGridVertexHeight() { void (WaterRenderObjClass::*f)(Int, Int, Real *) = &WaterRenderObjClass::getGridVertexHeight; return *(void **)&f; }
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainVisualSetRawMapHeight.cpp
-// ?setRawMapHeight@W3DTerrainVisual@@ present-unmatched
-void W3DTerrainVisual::setRawMapHeight(const ICoord2D *gridPos, Int height)
-{
-  // This method writes to the m_logicHeightMap member, 
-  // since m_logicHeightMap is the true, golden standard to which m_clientHeightMap
-  // interpolates during or after its Seismic simulation displaces it..
-  // THIS IS TRUE ONLY WHEN DO_SEISMIC_SIMULATIONS is defined M Lorenzen, 8/23/03
-
-	if (m_logicHeightMap) 
-  {
-		Int x = gridPos->x+m_logicHeightMap->getBorderSizeInline();
-		Int y = gridPos->y+m_logicHeightMap->getBorderSizeInline();
- 		//if (m_logicHeightMap->getHeight(x,y) != height) //ML changed to prevent scissoring with roads
- 		if (m_logicHeightMap->getHeight(x,y) > height) 
-		{
-			m_logicHeightMap->setRawHeight(x, y, height);
-			m_terrainRenderObject->staticLightingChanged(); // OOH! this could benefit from the new Seismic update code
-
-
-#ifdef DO_SEISMIC_SIMULATIONS 
-      if ( m_clientHeightMap )
-      {
-        if ( height < m_clientHeightMap->getHeight( x,y ) )
-          m_clientHeightMap->setRawHeight( x, y, height ); // if the client map is heigher than this height, it will fall down to it anyway!
-      }
-#endif
-
-		}
-	}
-}
+// ?setRawMapHeight@W3DTerrainVisual@@UAEXPBUICoord2D@@H@Z: retail body 0x00730BD0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainVisualBfme.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
@@ -1005,46 +943,7 @@ Int W3DTerrainVisual::getRawMapHeight(const ICoord2D *gridPos)
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// ?addFactionBibDrawable@W3DTerrainVisual@@ present-unmatched
-void W3DTerrainVisual::addFactionBibDrawable(Drawable *factionBuilding, Bool highlight, Real extra)
-{
-#ifdef DO_SEISMIC_SIMULATIONS 
-	if (m_clientHeightMap)
-#else
-	if (m_logicHeightMap)
-#endif
-  {
-		const Matrix3D * mtx = factionBuilding->getTransformMatrix();
-		Vector3 corners[4];
-		Coord3D pos;
-		pos.set(0,0,0);
-		Real exitWidth = factionBuilding->getTemplate()->getFactoryExitWidth();
-		Real extraWidth = factionBuilding->getTemplate()->getFactoryExtraBibWidth() + extra;
-		const GeometryInfo info = factionBuilding->getTemplate()->getTemplateGeometryInfo();
-		Real sizeX = info.getMajorRadius();
-		Real sizeY = info.getMinorRadius();
-		if (info.getGeomType() != GEOMETRY_BOX) {
-			sizeY = sizeX;
-		}
-		corners[0].Set(pos.x, pos.y, pos.z);
-		corners[0].X -= sizeX+extraWidth;
-		corners[0].Y -= sizeY+extraWidth;
-		corners[1].Set(pos.x, pos.y, pos.z);
-		corners[1].X += sizeX+exitWidth+extraWidth;
-		corners[1].Y -= sizeY+extraWidth;
-		corners[2].Set(pos.x, pos.y, pos.z);
-		corners[2].X += sizeX+exitWidth+extraWidth;
-		corners[2].Y += sizeY+extraWidth;
-		corners[3].Set(pos.x, pos.y, pos.z);
-		corners[3].X -= sizeX+extraWidth;
-		corners[3].Y += sizeY+extraWidth;
-		mtx->Transform_Vector(*mtx, corners[0], &corners[0]);
-		mtx->Transform_Vector(*mtx, corners[1], &corners[1]);
-		mtx->Transform_Vector(*mtx, corners[2], &corners[2]);
-		mtx->Transform_Vector(*mtx, corners[3], &corners[3]);
-		m_terrainRenderObject->addTerrainBibDrawable(corners, factionBuilding->getID(), highlight);
-	}
-}
+// ?addFactionBibDrawable@W3DTerrainVisual@@UAEXPAVDrawable@@_NM@Z: retail body 0x00731D60 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainVisualAddFactionBibDrawable.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
@@ -1245,12 +1144,5 @@ void W3DTerrainVisual::crc( Xfer *xfer )
 // ------------------------------------------------------------------------------------------------
 /** Load post process */
 // ------------------------------------------------------------------------------------------------
-// ?loadPostProcess@W3DTerrainVisual@@ present-unmatched
-void W3DTerrainVisual::loadPostProcess( void )
-{
-
-	// extend base class
-	TerrainVisual::loadPostProcess();
-
-}  // end loadPostProcess
+// ?loadPostProcess@W3DTerrainVisual@@MAEXXZ: retail body 0x00731010 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainVisual_loadPostProcess.cpp; the Zero Hour body here was a second strong definition.
 

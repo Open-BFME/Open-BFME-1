@@ -984,11 +984,7 @@ ScriptActions::ScriptActions()
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ??1ScriptActions@@UAE@XZ present-unmatched
-ScriptActions::~ScriptActions()
-{
-	reset(); // just in case.
-}  // end ~ScriptActions
+// ??1ScriptActions@@UAE@XZ: retail body 0x002F1B80 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsDestructor.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Init */
@@ -3034,25 +3030,11 @@ void ScriptActions::doTeamIncreasePriority(const AsciiString& teamName)
 /** doTeamDecreasePriority */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/ScriptActions_doTeamDecreasePriorityThunk.cpp
-// ?doTeamDecreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z present-unmatched
-void ScriptActions::doTeamDecreasePriority(const AsciiString& teamName)
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
+// The removed body was the only emitter of the inline row forced here; keep it emitted.
+// ?forceScriptActionsTeamGetPrototype@@YAPAXXZ absent-from-retail
+void *forceScriptActionsTeamGetPrototype() { const TeamPrototype *(Team::*f)(void) = &Team::getPrototype; return *(void **)&f; }
 
-	if (!team) {
-		return;
-	}
-	const TeamPrototype *theTeamProto = team->getPrototype();
-
-	if (!theTeamProto) {
-		return;
-	}
-	theTeamProto->decreaseAIPriorityForFailure();
-	AsciiString msg;
-	msg.format("Team '%s' priority decreased to %d for failure.", teamName.str(), theTeamProto->getTemplateInfo()->m_productionPriority);
-	TheScriptEngine->AppendDebugMessage(msg, false);
-
-}
+// ?doTeamDecreasePriority@ScriptActions@@IAEXABVAsciiString@@@Z: retail body 0x002F3A60 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doTeamDecreasePriorityThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** doTeamWanderInPlace */
@@ -3128,62 +3110,7 @@ void ScriptActions::doInGamePopupMessage( const AsciiString& message, Int x, Int
 /** doDisplayCinematicText */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doDisplayCinematicText_Thunk.cpp
-// ?doDisplayCinematicText@ScriptActions@@IAEXABVAsciiString@@0H@Z present-unmatched
-void ScriptActions::doDisplayCinematicText(const AsciiString& displayText, const AsciiString& fontType, Int timeInSeconds)
-{
-	// set the text
-	UnicodeString uStr = TheGameText->fetch( displayText );
-	AsciiString aStr;
-	aStr.translate( uStr );
-	TheDisplay->setCinematicText( aStr );
-
-	// Gets the font info from parsing through fontType
-
-	// get the font name
-	AsciiString fontName = AsciiString::TheEmptyString;
-	char buf[256];
-	char *c;
-	strcpy(buf, fontType.str());
-	for( c = buf; c != '\0'; *c++ )
-	{
-		if( *c != ' ' && *c++ != '-' ) 
-			fontName.concat(c);
-		else
-			break;
-	}
-	while( *c != ':' )
-		*c++;
-	*c++;  // eat through " - Size:"
-
-	// get font size
-	AsciiString fontSize = AsciiString::TheEmptyString;
-	for( ; *c != '\0'; *c++ )
-	{
-		if( *c != '\0' && *c != ' ' )
-		{
-			fontSize.concat( *c );
-		}
-		else
-		{
-			break;
-		}
-	}
-	Int size = atoi( fontSize.str() );
-
-	// get font fold
-	Bool bold = FALSE;
-	if( fontType.endsWith( "[Bold]" ) )
-		bold = TRUE;
-
-	// phew, now set as new font
-	GameFont *font = TheFontLibrary->getFont( fontName, 
-		TheGlobalLanguageData->adjustFontSize(size), bold );
-	TheDisplay->setCinematicFont( font );
-
-	// set time
-	Int frames = LOGICFRAMES_PER_SECOND * timeInSeconds;
-	TheDisplay->setCinematicTextFrames( frames );
-}
+// ?doDisplayCinematicText@ScriptActions@@IAEXABVAsciiString@@0H@Z: retail body 0x002F3BD0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doDisplayCinematicText.cpp; the Zero Hour body here was a second strong definition.
 //-------------------------------------------------------------------------------------------------
 /** doCameoFlash */
 //-------------------------------------------------------------------------------------------------
@@ -3308,31 +3235,10 @@ enum
 {
 	SUBTITLE_DURATION = 8000
 };
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doSpeechPlay.cpp
-// ?doSpeechPlay@ScriptActions@@IAEXABVAsciiString@@_N@Z present-unmatched
-void ScriptActions::doSpeechPlay(const AsciiString& speechName, Bool allowOverlap)
-{	
-	AudioEventRTS speech(speechName);
-	speech.setIsLogicalAudio(true);
-	speech.setPlayerIndex(ThePlayerList->getLocalPlayer()->getPlayerIndex());
-	speech.setUninterruptable(!allowOverlap);
-	TheAudio->addAudioEvent(&speech);
-	
-	
-	AsciiString subtitleLabel("DIALOGEVENT:");
-	subtitleLabel.concat(speechName);
-	subtitleLabel.concat("Subtitle");
-	
-	// Found is important, because a failure will return a valid "Missing: 'Label'" string.
-	Bool found = FALSE;
-	UnicodeString subtitle = TheGameText->fetch(subtitleLabel, &found);
-	if( found && !subtitle.isEmpty() && subtitle.getCharAt(0) != '*')
-	{
-		// Foreign versions can specify region specifc subtitle strings if they want.
-		// English will have strings with / for easy translation, but they don't want to display.
-		TheInGameUI->militarySubtitle( subtitleLabel, SUBTITLE_DURATION );
-	}
-}
+// ?doSpeechPlay@ScriptActions@@IAEXABVAsciiString@@_N@Z: retail body 0x002EE950 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsAudio.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceScriptActionsSetUninterruptable@@YAPAXXZ absent-from-retail
+void *forceScriptActionsSetUninterruptable() { void (AudioEventRTS::*f)(Bool) = &AudioEventRTS::setUninterruptable; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 /** doPlayerTransferAssetsToPlayer */
@@ -5883,42 +5789,10 @@ void ScriptActions::doTeamUseCommandButtonOnNearestBuildingClass( const AsciiStr
 //-------------------------------------------------------------------------------------------------
 /** doTeamPartialUseCommandButton */
 //-------------------------------------------------------------------------------------------------
-// ?doTeamPartialUseCommandButton@ScriptActions@@IAEXMABVAsciiString@@0@Z present-unmatched
-void ScriptActions::doTeamPartialUseCommandButton( Real percentage, const AsciiString& teamName, const AsciiString& commandAbility )
-{
-	Team *team = TheScriptEngine->getTeamNamed(teamName);
-	if (!team) {
-		return;
-	}
-
-	const CommandButton *commandButton = TheControlBar->findCommandButton(commandAbility);
-	if (!commandButton) {
-		return;
-	}
-
-	std::vector<Object *> objList;
-	DLINK_ITERATOR<Object> iter = team->iterate_TeamMemberList();
-
-	for (iter = team->iterate_TeamMemberList(); !iter.done(); iter.advance()) {
-		Object *obj = iter.cur();
-		if (commandButton->isValidToUseOn(obj, NULL, NULL, CMD_FROM_SCRIPT)) {	
-			objList.push_back(obj);
-		}
-	}
-	
-	Int numObjs = /*REAL_TO_INT_CEIL*/(percentage / 100.0f * objList.size());
-	Int count = 0;
-	for (std::vector<Object*>::const_iterator it = objList.begin(); it != objList.end(); ++it)
-	{
-		Object *obj = (*it);
-
-		if (count >= numObjs) 
-			return;
-
-		obj->doCommandButton(commandButton, CMD_FROM_SCRIPT);
-		++count;
-	}
-}
+// ?doTeamPartialUseCommandButton@ScriptActions@@IAEXMABVAsciiString@@0@Z: retail body 0x002FFB60 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doTeamPartialUseCommandButton.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceScriptActionsObjectVectorPushBack@@YAPAXXZ absent-from-retail
+void *forceScriptActionsObjectVectorPushBack() { void (std::vector<Object *>::*f)(Object *const &) = &std::vector<Object *>::push_back; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 /** doTeamCaptureNearestUnownedFactionUnit */
