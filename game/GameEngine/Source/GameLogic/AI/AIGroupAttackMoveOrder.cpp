@@ -172,7 +172,7 @@ public:
 	// against, so bind it there.
 	#pragma comment(linker, "/alternatename:?prepSpecial@AIGroup@@QAEXXZ=?j_00006258@@YAXXZ")
 	bool checkSpecial(const Coord3D *position, int commandSource);
-	void prepFollow(CommandSourceType commandSource, int flag);
+	void prepFollowRva0015AB50(CommandSourceType commandSource, int flag);
 	void sendSpecial(const Coord3D *position, int commandSource, int b, int d, int zero);
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001a6b3@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
@@ -221,7 +221,7 @@ bool AIGroup::tryGroupSpecial(const Coord3D *position, int commandSource, int b,
 		if (!checkSpecial(position, commandSource))
 			return false;
 
-		prepFollow((CommandSourceType)commandSource, b);
+		prepFollowRva0015AB50((CommandSourceType)commandSource, b);
 		sendSpecial(position, commandSource, b, d, 0);
 		return true;
 	}

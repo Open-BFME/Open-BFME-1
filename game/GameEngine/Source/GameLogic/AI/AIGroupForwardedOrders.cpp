@@ -295,7 +295,7 @@ public:
 	void groupStealthIdle();
 
 	char isReady();								// ILT 0x000104B0
-	void prepFollow(::CommandSourceType commandSource, int unused);	// ILT 0x0002E636
+	void prepFollowRva0015AB50(::CommandSourceType commandSource, int unused);	// ILT 0x0002E636
 
 private:
 	char m_bfmeHead[0x04];
@@ -352,7 +352,7 @@ void AIGroup::groupFollowWaypointPathAsTeam(const Waypoint *waypoint, ::CommandS
 	if (!isReady())
 		return;
 
-	prepFollow(commandSource, 0);
+	prepFollowRva0015AB50(commandSource, 0);
 
 	for (BfmeListNodeBase *memberNode = m_memberList->m_bfmeNext;
 			memberNode != m_memberList;

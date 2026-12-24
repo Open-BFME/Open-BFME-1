@@ -385,7 +385,7 @@ private:
 public:
 
 	char isReady();								// ILT 0x000104B0
-	void prepFollow(::CommandSourceType cmdSource, int unused);	// ILT 0x0002E636
+	void prepFollowRva0015AB50(::CommandSourceType cmdSource, int unused);	// ILT 0x0002E636
 
 private:
 	char m_bfmeHead[0x04];
