@@ -9,14 +9,10 @@
 // and a name on a padding array would be a claim about a layout it does not
 // make.
 
-class UpgradeStringMember
-{
-public:
-    ~UpgradeStringMember();
-
-private:
-    char *m_text;
-};
+// The canonical string: its inlined destructor calls releaseBuffer (0x00887940) in the
+// body, while the unwind funclets go through the out-of-line destructor (0x0005EE90).
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+typedef AsciiString UpgradeStringMember;
 
 // Both 0x6C-padded members are released through the ILT at 0x00026F35, which
 // jumps to the AudioEventRTS destructor at 0x000B31F0, so both carry that
