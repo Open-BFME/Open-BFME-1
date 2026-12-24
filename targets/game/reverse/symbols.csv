@@ -10161,6 +10161,7 @@ name,address,notes
 ??3Gen_uws960_008979b0@@SAXPAXI@Z,0x008979B0,gen-uw-pin dtor target read from the retail funclet bytes
 ??3Rva00803080Request@@SAXPAXI@Z,0x007F0190,FESL Rva00803080Request sized delete alias of Gen007F0190
 ??3Rva008A9B00@@SAXPAXI@Z,0x00891A80,opaque sized deallocation of Rva008A9B00; retail 008C7950 unwind state1 at 00C59E08 and 008C9B70 states0/2 at 00C59F10/00C59F27 push16 then allocation pointer and caller pop8; 00891A80 tail-forwards through callback VA01337830
+??3Rva008B0170@@SAXPAXI@Z,0x008AB870,cleanup target of 0x00C587DB and 0x00C5881B in the unwind maps of the matched parents 0x008B0B00 and 0x008B0CF0 in retail and in our object
 ??3ServiceHubImpl@@SAXPAXI@Z,0x007F0170,Open-BFME5 the sized member operator delete the ServiceHubImpl scalar deleting destructor calls
 ??4?$PrimitiveAnimationChannelClass@M@@QAEABV0@ABV0@@Z,0x000026AD,pinharvest x2 (thunk)
 ??4?$PrimitiveAnimationChannelClass@UAlphaVectorStruct@@@@QAEABV0@ABV0@@Z,0x00021468,"exact retail rel32 target of the byte-verified caller; replaces a harvested pin at 0x0001F90B, which is an unclaimed neighbouring body"
