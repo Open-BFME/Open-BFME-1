@@ -22690,5 +22690,125 @@
   "after_sha256": "e7949f94b3d99272607a6600b8e701b295169fa7978fe21419c65297059a7cb0",
   "evidence": "targets/game/reverse/identity_evidence/00161dc0-buildlistinfo-gettemplatename.md",
   "reason": "False pairing during removal of the duplicate accessor. SidesList.cpp is unchanged and includes GameLogic/SidesList.h, which defines BuildListInfo::getTemplateName. The original decorated name and the +8 string copy at 0x00161DC0 both remain. Rva00194150Table was already present as the lookup table whose getIndexedRecord takes a BuildListInfo reference."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b4d30.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerXfer.cpp",
+  "old_name": "invoke",
+  "new_name": "rva006AEF20",
+  "before_sha256": "b42dda3d732b341ea82e08fe9b25f18ddf59d79cf6d79b274e83c5f09f65d752",
+  "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
+  "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
+  "reason": "Draft label; the called body 0x006AEF20 has no known name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b4d30.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerXfer.cpp",
+  "old_name": "m_aec",
+  "new_name": "m_padb00",
+  "before_sha256": "b42dda3d732b341ea82e08fe9b25f18ddf59d79cf6d79b274e83c5f09f65d752",
+  "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
+  "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
+  "reason": "Unknown bytes; the new source numbers them from the complete object."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b4d30.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerXfer.cpp",
+  "old_name": "m_b50",
+  "new_name": "m_padb58",
+  "before_sha256": "b42dda3d732b341ea82e08fe9b25f18ddf59d79cf6d79b274e83c5f09f65d752",
+  "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
+  "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
+  "reason": "Unknown bytes; the new source numbers them from the complete object."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b4d30.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerXfer.cpp",
+  "old_name": "pad00",
+  "new_name": "m_pad00",
+  "before_sha256": "b42dda3d732b341ea82e08fe9b25f18ddf59d79cf6d79b274e83c5f09f65d752",
+  "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
+  "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
+  "reason": "Unknown bytes; the new source numbers them from the complete object."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b4d30.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerXfer.cpp",
+  "old_name": "pad00",
+  "new_name": "m_pad04",
+  "before_sha256": "b42dda3d732b341ea82e08fe9b25f18ddf59d79cf6d79b274e83c5f09f65d752",
+  "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
+  "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
+  "reason": "Unknown bytes; the new source numbers them from the complete object."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b4d30.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerXfer.cpp",
+  "old_name": "pad08",
+  "new_name": "m_pad18",
+  "before_sha256": "b42dda3d732b341ea82e08fe9b25f18ddf59d79cf6d79b274e83c5f09f65d752",
+  "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
+  "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
+  "reason": "Unknown bytes; the new source numbers them from the complete object."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b4d30.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerXfer.cpp",
+  "old_name": "pad0c",
+  "new_name": "m_pad10",
+  "before_sha256": "b42dda3d732b341ea82e08fe9b25f18ddf59d79cf6d79b274e83c5f09f65d752",
+  "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
+  "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
+  "reason": "Unknown bytes; the new source numbers them from the complete object."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b4d30.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerXfer.cpp",
+  "old_name": "pad18",
+  "new_name": "m_pad35",
+  "before_sha256": "b42dda3d732b341ea82e08fe9b25f18ddf59d79cf6d79b274e83c5f09f65d752",
+  "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
+  "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
+  "reason": "Unknown bytes; the new source numbers them from the complete object."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b4d30.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerXfer.cpp",
+  "old_name": "pad2c",
+  "new_name": "m_pad2c",
+  "before_sha256": "b42dda3d732b341ea82e08fe9b25f18ddf59d79cf6d79b274e83c5f09f65d752",
+  "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
+  "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
+  "reason": "Unknown bytes; the new source numbers them from the complete object."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b4d30.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerXfer.cpp",
+  "old_name": "second",
+  "new_name": "Rva006A4630Value",
+  "before_sha256": "b42dda3d732b341ea82e08fe9b25f18ddf59d79cf6d79b274e83c5f09f65d752",
+  "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
+  "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
+  "reason": "Draft label of a private struct or local that the new source does not have."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b4d30.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerXfer.cpp",
+  "old_name": "value",
+  "new_name": "m_ptr",
+  "before_sha256": "b42dda3d732b341ea82e08fe9b25f18ddf59d79cf6d79b274e83c5f09f65d752",
+  "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
+  "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
+  "reason": "Draft label of a private struct or local that the new source does not have."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b4d30.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerXfer.cpp",
+  "old_name": "wide",
+  "new_name": "m_98c",
+  "before_sha256": "b42dda3d732b341ea82e08fe9b25f18ddf59d79cf6d79b274e83c5f09f65d752",
+  "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
+  "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
+  "reason": "Draft label of a private struct or local that the new source does not have."
  }
 ]
