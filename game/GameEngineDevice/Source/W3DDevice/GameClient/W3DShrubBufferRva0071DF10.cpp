@@ -1,5 +1,4 @@
 // ?rva0071DF10@W3DShrubBuffer@@QAEXPAX@Z
-// partial score=0.6503 date=2026-10-15
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWDebug /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/shims/sweep
 #include "dx8indexbuffer.h"
 #include "dx8vertexbuffer.h"
@@ -126,11 +125,19 @@ struct Rva0071DF10ShrubRecord {
   Int m_stateA0;
 };
 
+struct Rva0071DF10ShrubData {
+  char m_pad00[0x18];
+  Real m_maxOutwardMovement;
+  Real m_darkening;
+  char m_pad20[0x54 - 0x20];
+  bool m_noSway;
+};
+
 struct Rva0071DF10TreeType {
   MeshClass *m_mesh;
   Vector3 m_offset;
   SphereClass m_bounds;
-  const void *m_data;
+  const Rva0071DF10ShrubData *m_data;
   Real m_uScale;
   Real m_vScale;
   unsigned char m_pad002c[8];
@@ -160,8 +167,13 @@ public:
   virtual void *slot34(void *value);
 };
 
-class BfmeGlobCC0;
-extern BfmeGlobCC0 *g_bfmeGlobCC0;
+class CloudEffectSystem;
+extern CloudEffectSystem *TheCloudEffectSystem;
+
+// A release assert emits no code, but its temporary keeps one action-less unwind
+// state. Retail's FuncInfo has three of them (states 2 to 4).
+struct ShrubAssertSink { ShrubAssertSink(); ~ShrubAssertSink(); void Crash(); };
+#define SHRUB_ASSERT(c) do { if (0) { ShrubAssertSink().Crash(); } } while (0)
 
 class W3DShrubBuffer {
 public:
@@ -196,10 +208,41 @@ private:
   Int m_globalBufferCount;
 };
 
+// Matrix3D::Transform_Vector with the sums grouped as retail evaluates them.
+static __forceinline void TransformVertex(const Matrix3D &a, const Vector3 &in, Vector3 *out) {
+  Vector3 tmp;
+  Vector3 *v;
+  if (out == &in) {
+    tmp = in;
+    v = &tmp;
+  } else {
+    v = (Vector3 *)&in;
+  }
+  out->X = ((a[0][0] * v->X + a[0][1] * v->Y) + a[0][2] * v->Z) + a[0][3];
+  out->Y = ((a[1][0] * v->X + a[1][2] * v->Z) + a[1][1] * v->Y) + a[1][3];
+  out->Z = ((a[2][0] * v->X + a[2][1] * v->Y) + a[2][2] * v->Z) + a[2][3];
+}
+
+// The same for normals. The matrix is the record's own; retail reads some terms
+// through the record and the others through the matrix pointer.
+static __forceinline void TransformNormal(const Matrix3D &a, const Rva0071DF10ShrubRecord &tree, const Vector3 &in, Vector3 *out) {
+  Vector3 tmp;
+  Vector3 *v;
+  if (out == &in) {
+    tmp = in;
+    v = &tmp;
+  } else {
+    v = (Vector3 *)&in;
+  }
+  out->X = ((Real)(tree.m_matrix[0][0] * v->X) + a[0][1] * v->Y + a[0][2] * v->Z + a[0][3]);
+  out->Y = (Real)(tree.m_matrix[1][0] * v->X) + tree.m_matrix[1][1] * v->Y + tree.m_matrix[1][2] * v->Z + a[1][3];
+  out->Z = (a[2][0] * v->X + a[2][1] * v->Y + a[2][2] * v->Z) + a[2][3];
+}
+
 //=============================================================================
-// W3DTreeBuffer::loadTreesInVertexAndIndexBuffers
+// W3DShrubBuffer's version of W3DTreeBuffer::loadTreesInVertexAndIndexBuffers
 //=============================================================================
-/** Loads the trees into the vertex buffer for drawing. */
+/** Loads the shrubs into the vertex and index buffers for drawing. */
 //=============================================================================
 // ?rva0071DF10@W3DShrubBuffer@@QAEXPAX@Z
 void W3DShrubBuffer::rva0071DF10(void *pDynamicLightsIterator) {
@@ -216,10 +259,10 @@ void W3DShrubBuffer::rva0071DF10(void *pDynamicLightsIterator) {
     lightingScale *= globalData->field1220;
   }
 
-  Rva0071DF10GlobCC0 *globCC0 = reinterpret_cast<Rva0071DF10GlobCC0 *>(g_bfmeGlobCC0);
+  Rva0071DF10GlobCC0 *globCC0 = reinterpret_cast<Rva0071DF10GlobCC0 *>(TheCloudEffectSystem);
   if (globCC0 != 0 && globCC0->slot28()) {
     Vector3 value;
-    reinterpret_cast<Rva0071DF10GlobCC0 *>(g_bfmeGlobCC0)->slot34(&value);
+    reinterpret_cast<Rva0071DF10GlobCC0 *>(TheCloudEffectSystem)->slot34(&value);
     lightingScale *= 1.0f - value.X;
   }
 
@@ -242,14 +285,17 @@ void W3DShrubBuffer::rva0071DF10(void *pDynamicLightsIterator) {
     ib = lockIdxBuffer.Get_Index_Array();
 
     // Add to the index buffer & vertex buffer.
+
     Vector2 lookAtVector(m_cameraLookAtVector.X, m_cameraLookAtVector.Y);
     lookAtVector.Normalize();
     // We draw from back to front, so we put the indexes in the buffer 
     // from back to front.
-    UnsignedShort *curIb = ib;
     VertexFormatXYZNDUV1 *curVb = vb;
+    UnsignedShort *curIb = ib;
 
+    SHRUB_ASSERT(1);
     for (; curTree < m_numTrees; curTree += m_globalBufferCount) {
+
       Int type = m_trees[curTree].m_type;
       // Deleted tree. [6/9/2003]
       if (type < 0 || !m_trees[curTree].m_visible ||
@@ -259,6 +305,8 @@ void W3DShrubBuffer::rva0071DF10(void *pDynamicLightsIterator) {
 
       Real scale = m_trees[curTree].m_scale;
       Vector3 loc = m_trees[curTree].m_location;
+      const Matrix3D *mtx = &m_trees[curTree].m_matrix;
+
       if (m_treeTypes[type].m_mesh == 0)
         continue;
 
@@ -299,7 +347,7 @@ void W3DShrubBuffer::rva0071DF10(void *pDynamicLightsIterator) {
       Vector3 *pVert =
           m_treeTypes[type].m_mesh->Peek_Model()->Get_Vertex_Array();
       // If we happen to have too many trees, stop.
-      if (numVertex + m_curNumTreeVertices[bNdx] + 2 >= 0x7530)
+      if (m_curNumTreeVertices[bNdx] + numVertex + 2 >= 0x7530)
         break;
 
       Int numIndex =
@@ -315,6 +363,7 @@ void W3DShrubBuffer::rva0071DF10(void *pDynamicLightsIterator) {
           m_treeTypes[type].m_mesh->Peek_Model()->rva009272e0(0);
       const unsigned *vecDiffuse =
           m_treeTypes[type].m_mesh->Peek_Model()->Get_Color_Array(0, false);
+
       UnsignedInt diffuse = 0;
       if (normals == 0) {
         doVertexLighting = false;
@@ -392,6 +441,8 @@ void W3DShrubBuffer::rva0071DF10(void *pDynamicLightsIterator) {
 			} else {
 	 */
       Int i;
+      SHRUB_ASSERT(1);
+
       Real Uscale = m_treeTypes[type].m_uScale;
       Real Vscale = m_treeTypes[type].m_vScale;
       Real UOffset = m_treeTypes[type].m_uOffset;
@@ -419,17 +470,13 @@ void W3DShrubBuffer::rva0071DF10(void *pDynamicLightsIterator) {
         Vector3 offsetVertex = pVert[i];
         offsetVertex += m_treeTypes[type].m_offset;
         Vector3 vLoc;
-        Matrix3D::Transform_Vector(m_trees[curTree].m_matrix, offsetVertex,
-                                   &vLoc);
+        TransformVertex(*mtx, offsetVertex, &vLoc);
         vLoc *= scale;
+
         if (m_trees[curTree].m_pushAside > 0.0f) {
 
-          vLoc.X += pVert[i].Z * m_trees[curTree].m_pushAside *
-                    m_trees[curTree].m_pushAsideCos *
-                    *(Real *)((char *)m_treeTypes[type].m_data + 0x18);
-          vLoc.Y += pVert[i].Z * m_trees[curTree].m_pushAside *
-                    m_trees[curTree].m_pushAsideSin *
-                    *(Real *)((char *)m_treeTypes[type].m_data + 0x18);
+          vLoc.X += (Real)(m_trees[curTree].m_pushAside * m_trees[curTree].m_pushAsideCos * pVert[i].Z) * m_treeTypes[type].m_data->m_maxOutwardMovement;
+          vLoc.Y += (Real)((m_trees[curTree].m_pushAsideSin * m_trees[curTree].m_pushAside) * pVert[i].Z) * m_treeTypes[type].m_data->m_maxOutwardMovement;
         }
         vLoc.X += loc.X;
         vLoc.Y += loc.Y;
@@ -438,20 +485,15 @@ void W3DShrubBuffer::rva0071DF10(void *pDynamicLightsIterator) {
         curVb->x = vLoc.X;
         curVb->y = vLoc.Y;
         curVb->z = vLoc.Z;
-        curVb->nx = *(const bool *)((char *)m_treeTypes[m_trees[curTree].m_type]
-                                        .m_data +
-                                    0x54)
+        curVb->nx = m_treeTypes[m_trees[curTree].m_type].m_data->m_noSway
                         ? 0
                         : m_trees[curTree].m_swayType;
-        curVb->ny = *(Real *)((char *)m_treeTypes[type].m_data + 0x1c) *
-                    m_trees[curTree].m_pushAside;
+        curVb->ny = 1.0f - m_treeTypes[type].m_data->m_darkening * m_trees[curTree].m_pushAside;
         curVb->nz = loc.Z;
-        curVb->ny = 1.0f - curVb->ny;
 
         if (doVertexLighting) {
           Vector3 normal;
-          Matrix3D::Transform_Vector(m_trees[curTree].m_matrix, normals[i],
-                                     &normal);
+          TransformNormal(*mtx, m_trees[curTree], normals[i], &normal);
           UnsignedInt vertexDiffuse = vecDiffuse ? vecDiffuse[i] : 0xffffffff;
 
           curVb->diffuse = doLighting(&normal, objectLighting, &emissive,
@@ -459,12 +501,13 @@ void W3DShrubBuffer::rva0071DF10(void *pDynamicLightsIterator) {
         } else {
           curVb->diffuse = diffuse;
         }
-        ++curVb;
+        curVb++;
         ++m_curNumTreeVertices[bNdx];
       }
 
       {
         for (i = 0; i < numIndex; i++) {
+          SHRUB_ASSERT(m_curNumTreeIndices[bNdx] < 0xea60);
           if (m_curNumTreeIndices[bNdx] + 4 > 0xea60)
             break;
           *curIb++ = startVertex + pPoly[i].I;

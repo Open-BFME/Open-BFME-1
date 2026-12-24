@@ -92451,3 +92451,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?rva003AD320@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD320,abi-view=?dup_003ad320@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
 ?rva003AD350@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD350,abi-view=?dup_003ad350@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
 ?rva003AD380@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD380,abi-view=?rva28@Rva003AD380@@QBE?AVAsciiString@@XZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva009272e0@Rva009272E0Mesh@@QAEPBVVector3@@H@Z,0x009272E0,address-derived view of the matched body; the body returns the vertex normal array of get_vert_normals in EAX
