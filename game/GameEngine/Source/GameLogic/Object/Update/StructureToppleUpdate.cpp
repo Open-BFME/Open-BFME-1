@@ -83,30 +83,11 @@ const Int MAX_IDX = 32;
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Update/StructureToppleUpdateConstructor.cpp
-// ??0StructureToppleUpdate@@QAE@PAVThing@@PBVModuleData@@@Z present-unmatched
-StructureToppleUpdate::StructureToppleUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
-{
-	
-	//Added By Sadullah Nader
-	//Initialization(s) inserted
-	m_delayBurstLocation.zero();
-	m_structuralIntegrity = 0.0f;
-	m_toppleDirection.x = m_toppleDirection.y = 0;
-	//
-	m_toppleFrame = 0;
-	m_toppleState = TOPPLESTATE_STANDING;
-	m_toppleVelocity = 0.0f;
-	m_accumulatedAngle = 0.001f; // Need to give it a little nudge in the right direction
-	m_lastCrushedLocation = 0.0f;
-	m_nextBurstFrame = -1;
-	setWakeFrame(getObject(), UPDATE_SLEEP_FOREVER);
+// ??0StructureToppleUpdate@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x002AF1E0 lives in game/GameEngine/Source/GameLogic/Object/Update/StructureToppleUpdateConstructor.cpp; the Zero Hour body here was a second strong definition.
 
-	//Get the extent height here, rather than after it dies -- when it switches to dead state
-	//the rubble state has a tiny height.
-	Object *building = getObject();
-	m_buildingHeight = building->getGeometryInfo().getMaxHeightAbovePosition();
-}
+// The removed body was the only emitter of the inline virtuals forced here; keep them emitted.
+// ?forceStructureToppleUpdateInlineVirtuals@@YAHPAVStructureToppleUpdate@@@Z absent-from-retail
+Int forceStructureToppleUpdateInlineVirtuals( StructureToppleUpdate *u ) { return u->StructureToppleUpdate::getModuleNameKey() + (u->StructureToppleUpdate::getDie() != NULL); }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -652,43 +633,10 @@ void BfmeStructureToppleUpdateCall::doToppleStartFX(Object *building, const Dama
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ?doToppleDelayBurstFX@StructureToppleUpdate@@IAEXXZ present-unmatched
-void StructureToppleUpdate::doToppleDelayBurstFX() 
-{
-	const StructureToppleUpdateModuleData *d = getStructureToppleUpdateModuleData();
-	const DamageInfo *lastDamageInfo = getObject()->getBodyModule()->getLastDamageInfo();
-
-	DEBUG_LOG(("Doing topple delay burst on frame %d\n", TheGameLogic->getFrame()));
-	if( lastDamageInfo == NULL || getDamageTypeFlag( d->m_damageFXTypes, lastDamageInfo->in.m_damageType ) )
-		FXList::doFXPos(d->m_toppleDelayFXList, &m_delayBurstLocation);
-
-	Object *building = getObject();
-	Drawable *drawable = building->getDrawable();
-
-	if( lastDamageInfo == NULL || getDamageTypeFlag( d->m_damageFXTypes, lastDamageInfo->in.m_damageType ) )
-	{
-
-		for (std::vector<FXBoneInfo>::const_iterator it = d->fxbones.begin(); it != d->fxbones.end(); ++it)
-		{
-			ParticleSystem *sys = TheParticleSystemManager->createParticleSystem(it->particleSystemTemplate);
-			if (sys != NULL) 
-			{
-				Coord3D pos;
-				if (drawable->getPristineBonePositions(it->boneName.str(), 0, &pos, NULL, 1) == 1) 
-				{
-					// got the bone position...
-					sys->setPosition(&pos);
-
-					// Attatch it to the object...
-					sys->attachToDrawable(drawable);
-				}
-			}
-		}
-	}
-
-	doPhaseStuff(STPHASE_DELAY, &m_delayBurstLocation);
-
-}
+// ?doToppleDelayBurstFX@StructureToppleUpdate@@IAEXXZ: retail body 0x002AFB20 lives in game/GameEngine/Source/GameLogic/Object/Update/StructureToppleUpdate_doToppleDelayBurstFX.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceStructureToppleFXBoneBegin@@YAPAXXZ absent-from-retail
+void *forceStructureToppleFXBoneBegin() { FXBoneInfoVector::const_iterator (FXBoneInfoVector::*f)(void) const = &FXBoneInfoVector::begin; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
