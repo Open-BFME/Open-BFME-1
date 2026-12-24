@@ -180,33 +180,7 @@ Bool SaveDate::isNewerThan( SaveDate *other )
 // ------------------------------------------------------------------------------------------------
 /** Find a snapshot block info that matches the token passed in */
 // ------------------------------------------------------------------------------------------------
-// ?findBlockInfoByToken@GameState@@AAEPAUSnapshotBlock@1@VAsciiString@@W4SnapshotType@@@Z present-unmatched
-GameState::SnapshotBlock *GameState::findBlockInfoByToken( AsciiString token, SnapshotType which )
-{
-
-	// sanity
-	if( token.isEmpty() )
-		return NULL;
-
-	// search for match our list
-	SnapshotBlock *blockInfo;
-	SnapshotBlockListIterator it;
-	for( it = m_snapshotBlockList[which].begin(); it != m_snapshotBlockList[which].end(); ++it )
-	{
-
-		// get info
-		blockInfo = &(*it);
-
-		// check for match
-		if( blockInfo->blockName == token )
-			return blockInfo;
-
-	}  // end for
-
-	// not found
-	return NULL;
-
-}  // end findLexiconEntryByToken
+// ?findBlockInfoByToken@GameState@@AAEPAUSnapshotBlock@1@VAsciiString@@W4SnapshotType@@@Z: retail body 0x0010ED80 lives in game/GameEngine/Source/Common/System/SaveGame/GameStateFindBlockInfoByToken.cpp; the Zero Hour body here was a second strong definition.
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -219,33 +193,12 @@ UnicodeString getUnicodeTimeBuffer(SYSTEMTIME timeVal);
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/SaveGame/GameState_ctor_Thunk.cpp
-// ??0GameState@@QAE@XZ present-unmatched
-GameState::GameState( void )
-{
-
-	m_availableGames = NULL;
-	m_isInLoadGame = FALSE;
-
-}  // end GameState
+// ??0GameState@@QAE@XZ: retail body 0x001111C0 lives in game/GameEngine/Source/Common/System/SaveGame/GameState_ctor_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/SaveGame/GameStateDtorThunk.cpp
-// ??1GameState@@UAE@XZ present-unmatched
-GameState::~GameState( void )
-{
-
-	// clear our snapshot block list
-	for (Int i=0; i<SNAPSHOT_MAX; ++i)
-	m_snapshotBlockList[i].clear();
-
-	// make certain that the post process list is clean
-	m_snapshotPostProcessList.clear();
-
-	// clear any available game 
-	clearAvailableGames();
-
-}  // end ~GameState
+// ??1GameState@@UAE@XZ: retail body 0x00110DF0 lives in game/GameEngine/Source/Common/System/SaveGame/GameStateDtorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Init the game state subsystem */
@@ -323,104 +276,7 @@ static void findHighFileNumber( AsciiString filename, void *userData )
 /** Given the save files on disk, find the "next" filename to use when saving a game */
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/SaveGame/GameState_findNextSaveFilename_Thunk.cpp
-// ?findNextSaveFilename@GameState@@AAE?AVAsciiString@@VUnicodeString@@@Z present-unmatched
-AsciiString GameState::findNextSaveFilename( UnicodeString desc )
-{
-// works, but needs approval from mgmt (srj)
-	// GS activating for patch
-#define COCKBEER_DONT_USE_NORMAL_FILE_NAMES_THANKS
-#ifdef USE_NORMAL_FILE_NAMES_THANKS
-
-	Int i;
-	AsciiString adesc;
-	for (i = 0; i < desc.getLength(); ++i)
-	{
-		char c = (char)desc.getCharAt(i);
-		if (isalnum(c))
-			adesc.concat(c);
-		else
-			adesc.concat('_');
-	}
-
-	for (i = 1; i <= 9999; ++i)
-	{
-		AsciiString leaf;
-		leaf.format("%s_%04d%s", adesc.str(), i, SAVE_GAME_EXTENSION);
-
-		AsciiString path = getFilePathInSaveDirectory(leaf);
-		if( _access( path.str(), 0 ) == -1 )
-			return leaf;	// note that this returns the leaf, not the full path
-	}
-#else
-	//
-	// This method has code to support two modes of finding the next filename, one of
-	// them starts with a filename of 00000000.sav and counts up the number looking for
-	// a file that doesn't exist and therefore a filename we can use (LOWEST_NUMBER).  
-	// The other method iterates all save files and returns a filename that is one larger 
-	// than the largest filename number encountered (HIGHEST_NUMBER)
-	//
-	enum FindNextFileType { LOWEST_NUMBER = 0, HIGHEST_NUMBER = 1 };
-	FindNextFileType searchType = LOWEST_NUMBER;
-
-	if( searchType == HIGHEST_NUMBER )
-	{
-
-		// iterate all the save files in the directory and find the highest file number
-		Int highFileNumber = -1;
-		iterateSaveFiles( findHighFileNumber, &highFileNumber );
-
-		// check for a filename that is too big (this is unlikely but theoretically possible)
-		if( highFileNumber + 1 > MAX_SAVE_FILE_NUMBER )
-			return AsciiString::TheEmptyString;
-
-		// construct filename with a number higher than the highest one we found
-		AsciiString filename;
-		filename.format( "%08d%s", highFileNumber + 1, SAVE_GAME_EXTENSION );
-		return filename;
-				
-	}  // end if
-	else if( searchType == LOWEST_NUMBER )
-	{
-		AsciiString filename;
-		AsciiString fullPath;
-		Int i = 0;
-
-		while( TRUE )
-		{
-
-			// construct filename (########.sav)
-			filename.format( "%08d%s", i, SAVE_GAME_EXTENSION );
-
-			// construct full path to file given the filename
-			fullPath = getFilePathInSaveDirectory(filename);
-
-			// if file does not exist we're all good
-			if( _access( fullPath.str(), 0 ) == -1 )
-				return filename;
-
-			// test the text filename
-			i++;
-
-			// check for at the max limit (this is highly unlikely but possible)
-			if( i > MAX_SAVE_FILE_NUMBER )
-				return AsciiString::TheEmptyString;
-
-		}  // end while
-
-	}  // end else if
-	else
-	{
-
-		DEBUG_CRASH(( "GameState::findNextSaveFilename - Unknown file search type '%d'\n", searchType ));
-		return AsciiString::TheEmptyString;
-
-	}  // end else
-#endif
-
-	// no appropriate filename could be found, return the empty string
-	return AsciiString::TheEmptyString;
-
-}  // end findNextSaveFilename
+// ?findNextSaveFilename@GameState@@AAE?AVAsciiString@@VUnicodeString@@@Z: retail body 0x00110010 lives in game/GameEngine/Source/Common/System/SaveGame/GameState_findNextSaveFilename.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Save the current state of the engine in a save file
@@ -707,39 +563,10 @@ const char* PORTABLE_MAPS				= "Maps\\";
 const char* PORTABLE_USER_MAPS	= "UserData\\Maps\\";
 
 // ------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/System/SaveGame/GameStateRealMapPathToPortableMapPathThunk.cpp
-// ?realMapPathToPortableMapPath@GameState@@QBE?AVAsciiString@@ABV2@@Z present-unmatched
-AsciiString GameState::realMapPathToPortableMapPath(const AsciiString& in) const
-{
-	AsciiString prefix;
-	if (in.startsWithNoCase(getSaveDirectory()))
-	{
-	// Retail's copy-assignment from a C string is 59 bytes (0x00062040); these
-	// set() spellings keep the code and stop the unit emitting the non-retail
-	// 19-byte operator=(const char*) COMDAT.
-		prefix.set(PORTABLE_SAVE);
-		prefix.concat(getMapLeafName(in));
-	}
-	else if (in.startsWithNoCase(TheMapCache->getMapDir()))
-	{
-		prefix.set(PORTABLE_MAPS);
-		prefix.concat(getMapLeafAndDirName(in));
-	}
-	else if (in.startsWithNoCase(TheMapCache->getUserMapDir()))
-	{
-		prefix.set(PORTABLE_USER_MAPS);
-		prefix.concat(getMapLeafAndDirName(in));
-	}
-	else
-	{
-		DEBUG_CRASH(("Map file was not found in any of the expected directories; this is impossible"));
-		//throw INI_INVALID_DATA;
-		// uncaught exceptions crash us. better to just use a bad path.
-		prefix = in;
-	}
-	prefix.toLower();
-	return prefix;
-}
+// ?realMapPathToPortableMapPath@GameState@@QBE?AVAsciiString@@ABV2@@Z: retail body 0x0010F280 lives in game/GameEngine/Source/Common/System/SaveGame/GameStateRealMapPathToPortableMapPathThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceGameStateMapLeafAndDirName@@YAXAAVAsciiString@@ABV1@@Z absent-from-retail
+void forceGameStateMapLeafAndDirName(AsciiString &out, const AsciiString &in) { out.concat(getMapLeafAndDirName(in)); }
 
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/SaveGame/GameStatePortableMapPathToRealMapPathThunk.cpp
@@ -935,76 +762,7 @@ static void addGameToAvailableList( AsciiString filename, void *userData )
 // ------------------------------------------------------------------------------------------------
 /** Iterate the save game files */
 // ------------------------------------------------------------------------------------------------
-// ?iterateSaveFiles@GameState@@AAEXP6AXVAsciiString@@PAX@Z1@Z present-unmatched
-void GameState::iterateSaveFiles( IterateSaveFileCallback callback, void *userData )
-{
-
-	// sanity
-	if( callback == NULL )
-		return;
-
-	// save the current directory
-	char currentDirectory[ _MAX_PATH ];
-	GetCurrentDirectory( _MAX_PATH, currentDirectory );
-
-	// switch into the save directory
-	SetCurrentDirectory( getSaveDirectory().str() );
-
-	// iterate all items in the directory
-	WIN32_FIND_DATA item;  // search item
-	HANDLE hFile = INVALID_HANDLE_VALUE;  // handle for search resources
-	Bool done = FALSE;
-	Bool first = TRUE;
-	while( done == FALSE )
-	{
-
-		// if our first time through we need to start the search
-		if( first )
-		{
-
-			// start search
-			hFile = FindFirstFile( "*", &item );
-			if( hFile == INVALID_HANDLE_VALUE )
-				return;
-
-			// we are no longer on our first item
-			first = FALSE;
-
-		}  // end if, first
-
-		// see if this is a file, and therefore a possible save file
-		if( !(item.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) )
-		{
-
-			// see if there is a ".sav" at end of this filename
-			Char *c = strrchr( item.cFileName, '.' );
-			if( c && stricmp( c, ".sav" ) == 0 )
-			{
-
-				// construction asciistring filename
-				AsciiString filename;
-				filename.set( item.cFileName );
-
-				// call the callback
-				callback( filename, userData );
-
-			}  // end if, a save file
-
-		}  // end if
-
-		// on to the next file
-		if( FindNextFile( hFile, &item ) == 0 )
-			done = TRUE;
-
-	}  // end while
-
-	// close search resources
-	FindClose( hFile );
-
-	// restore the current directory
-	SetCurrentDirectory( currentDirectory );
-
-}  // end iterateSaveFiles
+// ?iterateSaveFiles@GameState@@AAEXP6AXVAsciiString@@PAX@Z1@Z: retail body 0x0010E8B0 lives in game/GameEngine/Source/Common/System/SaveGame/GameStateIterateSaveFiles.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Save game to xfer or load game using xfer */
@@ -1034,153 +792,7 @@ void GameState::friend_xferSaveDataForCRC( Xfer *xfer, SnapshotType which )
 // ------------------------------------------------------------------------------------------------
 /** Save game to xfer or load game using xfer */
 // ------------------------------------------------------------------------------------------------
-// ?xferSaveData@GameState@@AAEXPAVXfer@@W4SnapshotType@@@Z present-unmatched
-void GameState::xferSaveData( Xfer *xfer, SnapshotType which )
-{
-
-	// sanity
-	if( xfer == NULL )
-		throw SC_INVALID_XFER;
-
-	// save or load all blocks
-	if( xfer->getXferMode() == XFER_SAVE )
-	{
-		DEBUG_LOG(("GameState::xferSaveData() - XFER_SAVE\n"));
-
-		// save all blocks
-		AsciiString blockName;
-		SnapshotBlock *blockInfo;
-		SnapshotBlockListIterator it;
-		for( it = m_snapshotBlockList[which].begin(); it != m_snapshotBlockList[which].end(); ++it )
-		{
-		
-			// get list data
-			blockInfo = &(*it);
-
-			// get block name
-			blockName = blockInfo->blockName;
-
-			DEBUG_LOG(("Looking at block '%s'\n", blockName.str()));
-
-			//
-			// for mission save files, we only save the game state block and campaign manager
-			// because anything else is not needed.
-			//
-			if( getSaveGameInfo()->saveFileType != SAVE_FILE_TYPE_MISSION || 
-					(blockName.compareNoCase( GAME_STATE_BLOCK_STRING ) == 0 ||
-					 blockName.compareNoCase( CAMPAIGN_BLOCK_STRING ) == 0) )
-			{
-
-				// xfer block name
-				xfer->xferAsciiString( &blockName );
-
-				// xfer this block
-				try
-				{
-
-					// begin new data block
-					xfer->beginBlock();
-
-					// xfer block data
-					xfer->xferSnapshot( blockInfo->snapshot );
-
-					// end this block
-					xfer->endBlock();
-
-				}  // end try
-				catch( ... )
-				{
-
-					DEBUG_CRASH(( "Error saving block '%s' in file '%s'\n",
-												blockName.str(), xfer->getIdentifier() ));
-					throw;
-
-				}  // end catch
-
-			}  // end if
-
-		}  // end for, all snapshots
-
-		// write an end of file token
-		AsciiString eofToken = SAVE_FILE_EOF;
-		xfer->xferAsciiString( &eofToken );
-				
-	}  // end if, save
-	else
-	{
-		DEBUG_LOG(("GameState::xferSaveData() - not XFER_SAVE\n"));
-		AsciiString token;
-		Int blockSize;
-		Bool done = FALSE;
-		SnapshotBlock *blockInfo;
-
-		// read all data blocks in the file
-		while( done == FALSE )
-		{
-
-			// read next token
-			xfer->xferAsciiString( &token );
-
-			// check for end of file token
-			if( token.compareNoCase( SAVE_FILE_EOF ) == 0 )
-			{
-
-				// all done
-				done = TRUE;
-
-			}  // end if
-			else
-			{
-
-				// find matching token in the save file lexicon
-				blockInfo = findBlockInfoByToken( token, which );
-				if( blockInfo == NULL )
-				{
-
-					// log the block not found
-					DEBUG_LOG(( "GameState::xferSaveData - Skipping unknown block '%s'\n", token ));
-
-					//
-					// block was not found, this could have been a block from an older file
-					// format where the block was removed, skip the block data and try to continue
-					//
-					Int dataSize = xfer->beginBlock();
-					xfer->skip( dataSize );
-
-					// continue with while loop reading block tokens
-					continue;
-
-				}  // end if
-
-				try
-				{
-
-					// read block start
-					blockSize = xfer->beginBlock();
-				
-					// parse this data
-					xfer->xferSnapshot( blockInfo->snapshot );
-
-					// read block end
-					xfer->endBlock();
-
-				}  // end try
-				catch( ... )
-				{
-
-					DEBUG_CRASH(( "Error loading block '%s' in file '%s'\n",
-												blockInfo->blockName.str(), xfer->getIdentifier() ));
-					throw;
-
-				}  // end catch
-
-			}  // end else, valid data block token
-
-		}  // end while, not done
-
-	}  // end else, load
-
-}  // end xferSaveData
+// ?xferSaveData@GameState@@AAEXPAVXfer@@W4SnapshotType@@@Z: retail body 0x0010FBD0 lives in game/GameEngine/Source/Common/System/SaveGame/GameStateXferSaveData.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Add a snapshot to the post process list for later */

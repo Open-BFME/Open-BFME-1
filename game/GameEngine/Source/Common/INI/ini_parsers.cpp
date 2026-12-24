@@ -376,31 +376,6 @@ void INI::initFromINI( void *what, const FieldParse* parseTable )
 }
 
 //-------------------------------------------------------------------------------------------------
-static INIFieldParseProc findFieldParse(const FieldParse* parseTable, const char* token, int& offset, const void*& userData)
-{
-	for (const FieldParse* parse = parseTable; parse->token; ++parse)
-	{
-		if (strcmp( parse->token, token ) == 0)
-		{
-			offset = parse->offset;
-			userData = parse->userData;
-			return parse->parse;
-		}
-	}
-
-	if (!parse->token && parse->parse) 
-	{
-		offset = parse->offset;
-		userData = token;
-		return parse->parse;
-	}
-	else
-	{
-		return NULL;
-	}
-}
-
-//-------------------------------------------------------------------------------------------------
 void INI::initFromINIMultiProc( void *what, BuildMultiIniFieldProc proc )
 {
 	MultiIniFieldParse p;
@@ -569,86 +544,11 @@ void INI::parseAsciiStringVectorAppend( INI* ini, void * /*instance*/, void *sto
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?initFromINIMulti@INI@@QAEXPAXABVMultiIniFieldParse@@@Z present-unmatched
-void INI::initFromINIMulti( void *what, const MultiIniFieldParse& parseTableList )
-{
-	Bool done = FALSE;
-
-	if( what == NULL )
-	{
-		DEBUG_ASSERTCRASH( 0, ("INI::initFromINI - Invalid parameters supplied!\n") );
-		throw INI_INVALID_PARAMS;
-	}
-
-	// read each of the data fields
-	while( !done )
-	{
-
-		// read next line
-		readLine();
-
-		// check for end token
-		const char* field = strtok( m_buffer, INI::getSeps() );
-		if( field )
-		{
-
-			if( stricmp( field, m_blockEndToken ) == 0 )
-			{
-				done = TRUE;
-			}
-			else
-			{
-				Bool found = false;
-				for (int ptIdx = 0; ptIdx < parseTableList.getCount(); ++ptIdx)
-				{
-					int offset = 0;
-					void* userData = 0;
-					INIFieldParseProc parse = findFieldParse(parseTableList.getNthFieldParse(ptIdx), field, offset, userData);
-					if (parse)
-					{
-						// parse this block and check for parse errors
-						try {
-
-						(*parse)( this, what, (char *)what + offset + parseTableList.getNthExtraOffset(ptIdx), userData );
-
-						} catch (...) {
-							DEBUG_CRASH( ("[LINE: %d - FILE: '%s'] Error reading field '%s' of block '%s'\n",
-																 INI::getLineNum(), INI::getFilename().str(), field, m_curBlockStart) );
-
-
-							char buff[1024];
-							sprintf(buff, "[LINE: %d - FILE: '%s'] Error reading field '%s'\n", INI::getLineNum(), INI::getFilename().str(), field);
-							throw INIException(buff);
-						}
-						
-						found = true;
-						break;
-						
-					}
-				}
-
-				if (!found)
-				{
-					DEBUG_ASSERTCRASH( 0, ("[LINE: %d - FILE: '%s'] Unknown field '%s' in block '%s'\n",
-														 INI::getLineNum(), INI::getFilename().str(), field, m_curBlockStart) );
-					throw INI_UNKNOWN_TOKEN;
-				}
-
-			}  // end else
-
-		}  // end if
-
-		// sanity check for reaching end of file with no closing end token
-		if( done == FALSE && INI::isEOF() == TRUE )
-		{
-
-			done = TRUE;
-			DEBUG_ASSERTCRASH( 0, ("Error parsing block '%s', in INI file '%s'.  Missing '%s' token\n",
-												 m_curBlockStart, getFilename().str(), m_blockEndToken) );
-			throw INI_MISSING_END_TOKEN;
-
-		}  // end if
-
-	}  // end while
-
-}
+// ?initFromINIMulti@INI@@QAEXPAXABVMultiIniFieldParse@@@Z: retail body 0x00851910 lives in game/GameEngine/Source/Common/INI/INI_initFromINIMulti.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceIniParsersGetNthFieldParse@@YAPAXXZ absent-from-retail
+void *forceIniParsersGetNthFieldParse() { const FieldParse *(MultiIniFieldParse::*f)(Int) const = &MultiIniFieldParse::getNthFieldParse; return *(void **)&f; }
+// ?forceIniParsersGetNthExtraOffset@@YAPAXXZ absent-from-retail
+void *forceIniParsersGetNthExtraOffset() { UnsignedInt (MultiIniFieldParse::*f)(Int) const = &MultiIniFieldParse::getNthExtraOffset; return *(void **)&f; }
+// ?forceIniParsersGetSeps@@YAPAXXZ absent-from-retail
+void *forceIniParsersGetSeps() { const char *(INI::*f)(void) const = &INI::getSeps; return *(void **)&f; }
