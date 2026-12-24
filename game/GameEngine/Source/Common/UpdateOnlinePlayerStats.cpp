@@ -1,11 +1,4 @@
 // ?_bfme_updateOnlinePlayerStats@@YAXPAVPlayer@@@Z
-// partial score=0.331 date=2026-10-14
-// re-measured 2026-10-14 (wave 18, agent a6): ours=3976 retail=4133 diffs=2660 first+48 quality=0.2797,
-// normalized shape 0.897 (42 structural diffs). Preamble fixed: the old StringBase<char> explicit
-// specializations now collide with string_base.h (C2908) - str/isEmpty are inlined there already.
-// Extent: entry 0xA5D40 (ILT 0x19F56), last ret at 0xA6D64 -> 4133B; catalog 4125 stops inside the
-// epilogue at pop ebx 0xA6D5D. First structural diff +0x229: retail inlines the slot flag test as
-// cmp word ptr [eax+4],0 where this source calls an out-of-line GameSlot::isOccupied.
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/gamewindow /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/sweep /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
@@ -20,6 +13,13 @@
 #include <algorithm>
 #include "PreRTS.h"
 #include "Common/GameSpyMiscPreferences.h"
+template<> inline bool StringBase<char>::isEmpty()const{return !m_data||m_data->length==0;}
+template<> inline int StringBase<char>::compareNoCase(const char*s)const {
+ int len=s?strlen(s):0;
+ int myLen=m_data?m_data->length:0;
+ const char*data=m_data?m_data->data:"";
+ int r=_memicmp(data,s,myLen<len?myLen:len);return r?r:myLen-len;
+}
 typedef std::map<int, unsigned int> PerGeneralMap;
 class PSPlayerStats {
 public:
@@ -149,6 +149,7 @@ class GameInfo {public:
  bool haveWeSurrendered()const{return surrendered;}
 };
 class GameSpyStagingRoom:public GameInfo {public:
+ GameSpyGameSlot*getGameSpySlot(int);
  AsciiString generateGameSpyGameResultsPacket(bool);
  char gapF[0x43c-sizeof(GameInfo)];bool isQM;char padding[3];int qmType;
  bool isQMGame()const{return isQM;}
@@ -200,7 +201,8 @@ virtual void slot18();
 virtual void slot19();
 virtual bool isPlayerDefeated(int);
 };extern VictoryConditionsInterface*TheVictoryConditions;
-struct GameLogic {char prefix[0x3c];unsigned frame;char gap40[0x2c];bool sawCRCMismatch;char gap6D[0x290-0x6d];int rva290;};
+static const unsigned LOGIC_FRAMES_PER_SECOND = 5;
+struct GameLogic {unsigned getFrame()const{return frame;}char prefix[0x3c];unsigned frame;char gap40[0x2c];bool sawCRCMismatch;char gap6D[0x290-0x6d];int rva290;};
 extern GameLogic*TheGameLogic;
 class Display {public:
 virtual void slot0();
@@ -286,102 +288,276 @@ virtual void slot79();
 virtual void slot80();
 virtual void slot81();
 virtual float getAverageFPS();};extern Display*TheDisplay;
-class GameLODManager {public:int rva0007E0F0();};extern GameLODManager*TheGameLODManager;
-extern int best1v1LadderRank,best2v2LadderRank;
-extern void j_000061d6();
-typedef GameSpyGameSlot*(GameSpyStagingRoom::*GameSlotMethod)(int);
-inline GameSlotMethod slotMethod(){union{void(*raw)();GameSlotMethod method;}f;f.raw=j_000061d6;return f.method;}
-template<class T>inline const T&bfmeMax(const T&a,const T&b){return a>b?a:b;}
-void _bfme_updateOnlinePlayerStats(Player *player) {
- int localID=TheGameSpyInfo->getLocalProfileID();
- if(!localID)return;
- int localSlotNum=TheGameSpyGame->getLocalSlotNum();
- GameSpyGameSlot*localSlot=(TheGameSpyGame->*slotMethod())(localSlotNum);
- if(!localSlot)return;
- if(TheVictoryConditions->amIObserver())return;
- PSPlayerStats stats=TheGameSpyPSMessageQueue->findPlayerStatsByID(localID);
- unsigned latestHumanInGame=0,lastFrameOfGame=0;
- bool gameEndedInDisconnect=false,anyNonAI=false;
- int i;
- for(i=0;i<8;++i){const GameSlot*slot=TheGameInfo->getConstSlot(i);
- if(slot->isOccupied()&&i!=localSlotNum){if(!slot->isAI())anyNonAI=true;}
- if(slot->isOccupied())lastFrameOfGame=bfmeMax(lastFrameOfGame,slot->lastFrameInGame());
- if(slot->isHuman()&&i!=localSlotNum)latestHumanInGame=bfmeMax(latestHumanInGame,slot->lastFrameInGame());
- }
- for(i=0;i<8;++i){const GameSlot*slot=TheGameInfo->getConstSlot(i);
- if(slot->isOccupied()&&slot->disconnected()&&TheGameLogic->rva290==0){gameEndedInDisconnect=true;break;}}
- if(!anyNonAI)return;
- bool sawEndOfGame=false;
- if(TheVictoryConditions->isLocalAlliedDefeat()||TheVictoryConditions->isLocalAlliedVictory())sawEndOfGame=true;
- if(TheVictoryConditions->isLocalDefeat())sawEndOfGame=true;
- if(TheGameLogic->sawCRCMismatch||gameEndedInDisconnect)sawEndOfGame=true;
- if(!TheVictoryConditions->isPlayerDefeated(localSlotNum)&&!sawEndOfGame)return;
- bool sendResults=false;
- if(TheVictoryConditions->isLocalAlliedVictory()){
- for(i=0;i<8;++i){AsciiString playerName;playerName=TheGameInfo->getSlot(i)->internalName;
- if(playerName.isEmpty())continue;
- Player*p=ThePlayerList->findPlayerWithNameKey(TheNameKeyGenerator->nameToKey(playerName.str()));
- if(p){GameSlot*slot=TheGameSpyGame->getSlot(i);
- if(TheVictoryConditions->hasAchievedVictory(p)&&!slot->disconnected()){
- if(TheGameSpyGame->getLocalSlotNum()==i)sendResults=true;
- break;}}
- }}
- if(sendResults){AsciiString result=TheGameSpyGame->generateGameSpyGameResultsPacket(gameEndedInDisconnect);
- PSRequest req;req.requestType=6;req.results=result.str();TheGameSpyPSMessageQueue->addRequest(req);}
- else{PSRequest req;req.requestType=7;TheGameSpyPSMessageQueue->addRequest(req);}
- if(gameEndedInDisconnect)return;
- const PlayerTemplate*myTemplate=player->getPlayerTemplate();
- int ptIdx;for(ptIdx=0;ptIdx<ThePlayerTemplateStore->getPlayerTemplateCount();++ptIdx)
- if(ThePlayerTemplateStore->getNthPlayerTemplate(ptIdx)==myTemplate)break;
- if(!stats.id){if(TheGameLogic->sawCRCMismatch){PSRequest req;req.requestType=1;
- req.email=TheGameSpyInfo->getLocalEmail().str();req.nick=TheGameSpyInfo->getLocalBaseName().str();req.password="";
- req.player=stats;req.addDesync=TheGameLogic->sawCRCMismatch;req.addDiscon=false;req.lastHouse=ptIdx;
- TheGameSpyPSMessageQueue->addRequest(req);}return;}
- int side=0;AsciiString sideStr=myTemplate->side;
- if(sideStr.compareNoCase("gondor")==0)side=1;
- else if(sideStr.compareNoCase("rohan")==0)side=0;
- else if(sideStr.compareNoCase("isengard")==0)side=3;
- else if(sideStr.compareNoCase("mordor")==0)side=2;
- if(TheGameLogic->sawCRCMismatch)++stats.desyncs[side];
- else if(TheVictoryConditions->isLocalAlliedDefeat()||!TheVictoryConditions->getEndFrame()||TheVictoryConditions->isPlayerDefeated(localSlotNum))++stats.losses[side];
- else ++stats.wins[side];
- ScoreKeeper*s=player->getScoreKeeper();
- stats.buildingsBuilt[ptIdx]+=s->getTotalBuildingsBuilt();
- stats.buildingsKilled[ptIdx]+=s->getTotalBuildingsDestroyed();
- stats.buildingsLost[ptIdx]+=s->getTotalBuildingsLost();
- if(TheGameSpyGame->isQMGame())stats.QMGames[side]++;else stats.customGames[side]++;
- if(TheGameLogic->sawCRCMismatch){++stats.desyncsInARow;stats.maxDesyncsInARow=bfmeMax(stats.desyncsInARow,stats.maxDesyncsInARow);}
- else if(TheVictoryConditions->isLocalAlliedVictory()&&!TheVictoryConditions->isPlayerDefeated(localSlotNum)){
- stats.lossesInARow=0;stats.currentLossStreaks[side]=0;stats.winsInARow++;
- stats.desyncsInARow=0;stats.disconsInARow=0;stats.currentWinStreaks[side]++;
- stats.maxWinsInARow=bfmeMax(stats.winsInARow,stats.maxWinsInARow);
- stats.bestWinStreaks[side]=bfmeMax(stats.currentWinStreaks[side],stats.bestWinStreaks[side]);
- }else{stats.lossesInARow++;stats.currentLossStreaks[side]++;stats.desyncsInARow=0;stats.disconsInARow=0;
- stats.winsInARow=0;stats.currentWinStreaks[side]=0;
- stats.maxLossesInARow=bfmeMax(stats.lossesInARow,stats.maxLossesInARow);
- stats.worstLossStreaks[side]=bfmeMax(stats.currentLossStreaks[side],stats.worstLossStreaks[side]);}
- if(TheGameSpyGame){if(TheGameSpyGame->getQuickMatchType()==1){stats.gamesOn1_1_Ladder++;stats.lastLadderPlayed="1v1";
- if(best1v1LadderRank>0){if(stats.best1v1LadderRank>0)stats.best1v1LadderRank=std::min(stats.best1v1LadderRank,best1v1LadderRank);else stats.best1v1LadderRank=best1v1LadderRank;}}
- else if(TheGameSpyGame->getQuickMatchType()==2){stats.gamesOn2_2_Ladder++;stats.lastLadderPlayed="2v2";
- if(best2v2LadderRank>0){if(stats.best2v2LadderRank>0)stats.best2v2LadderRank=std::min(stats.best2v2LadderRank,best2v2LadderRank);else stats.best2v2LadderRank=best2v2LadderRank;}}}
- stats.earnings[ptIdx]+=s->getTotalMoneyEarned();
- stats.duration[ptIdx]+=TheGameLogic->frame/5/60;
- stats.games[side]++;
- stats.gamesAsRandom+=(localSlot->getOriginalPlayerTemplate()==-1);
- if(stats.lastSide!=side)stats.gamesInRowWithLastSide=0;
- ++stats.gamesInRowWithLastSide;stats.lastSide=side;
- int gameSize=0;for(i=0;i<8;++i)if(TheGameSpyGame->getConstSlot(i)->isOccupied()&&TheGameSpyGame->getConstSlot(i)->getPlayerTemplate()!=-2)++gameSize;
- switch(gameSize){case 2:++stats.gamesOf2p[ptIdx];break;case 3:++stats.gamesOf3p[ptIdx];break;case 4:++stats.gamesOf4p[ptIdx];break;
- case 5:++stats.gamesOf5p[ptIdx];break;case 6:++stats.gamesOf6p[ptIdx];break;case 7:++stats.gamesOf7p[ptIdx];break;case 8:++stats.gamesOf8p[ptIdx];break;default:return;}
- stats.lastFPS=TheDisplay->getAverageFPS();
- stats.surrenders[ptIdx]+=TheGameInfo->haveWeSurrendered()||!TheVictoryConditions->getEndFrame();
- AsciiString systemSpec;systemSpec.format("LOD%d",TheGameLODManager->rva0007E0F0());stats.systemSpec=systemSpec.str();
- stats.unitsBuilt[ptIdx]+=s->getTotalUnitsBuilt();stats.unitsKilled[ptIdx]+=s->getTotalUnitsDestroyed();stats.unitsLost[ptIdx]+=s->getTotalUnitsLost();
- if(!TheGameLogic->sawCRCMismatch&&!TheVictoryConditions->isLocalAlliedDefeat())TheVictoryConditions->getEndFrame();
- PSRequest req;req.requestType=1;req.email=TheGameSpyInfo->getLocalEmail().str();req.nick=TheGameSpyInfo->getLocalBaseName().str();
- req.password=TheGameSpyInfo->getLocalPassword().str();req.player=stats;req.addDesync=TheGameLogic->sawCRCMismatch;req.addDiscon=false;req.lastHouse=ptIdx;
- TheGameSpyPSMessageQueue->addRequest(req);TheGameSpyPSMessageQueue->trackPlayerStats(stats);
- PSResponse newResp;newResp.responseType=0;newResp.player=stats;TheGameSpyPSMessageQueue->addResponse(newResp);
- GameSpyMiscPreferences mPref;mPref.setCachedStats(GameSpyPSMessageQueueInterface::formatPlayerKVPairs(stats).c_str());mPref.write();
- TheGameSpyInfo->setCachedLocalPlayerStats(stats);
+enum StaticGameLODLevel;
+class GameLODManager {public:StaticGameLODLevel findStaticLODLevel();};extern GameLODManager*TheGameLODManager;
+// Best ladder ranks of this session: 1v1 at 0x012B9660 and 2v2 at 0x012B9664.
+extern int g_bfmeBMG, g_bfmeAMG;
+template <class T> inline const T &bfmeMax(const T &a, const T &b) { return a > b ? a : b; }
+
+enum { PSREQUEST_UPDATEPLAYERSTATS = 1, PSREQUEST_SENDGAMERESULTS = 6, PSREQUEST_NOGAMERESULTS = 7 };
+// Zero Hour lineage: the PSPlayerStats update of ScoreScreen.cpp
+// populatePlayerInfo(). Open BFME 2 relative: StatsReporter::ProcessOnlineGameResults.
+// Called by the score screen for an online game. It works out whether the game
+// really ended, reports the result packet, adds this game to the local player's
+// persistent statistics and sends them to the statistics thread.
+void _bfme_updateOnlinePlayerStats(Player *player)
+{
+	int localID = TheGameSpyInfo->getLocalProfileID();
+	if (!localID)
+		return;
+	int localSlotNum = TheGameSpyGame->getLocalSlotNum();
+	GameSpyGameSlot *localSlot = TheGameSpyGame->getGameSpySlot(localSlotNum);
+	if (!localSlot)
+		return;
+	if (TheVictoryConditions->amIObserver())
+		return;
+
+	PSPlayerStats stats = TheGameSpyPSMessageQueue->findPlayerStatsByID(localID);
+	unsigned latestHumanInGame = 0, lastFrameOfGame = 0;
+	bool gameEndedInDisconnect = false, anyNonAI = false;
+	int i;
+	for (i = 0; i < 8; ++i)
+	{
+		const GameSlot *slot = TheGameInfo->getConstSlot(i);
+		if (slot->isOccupied() && i != localSlotNum)
+		{
+			if (!slot->isAI())
+				anyNonAI = true;
+		}
+		if (slot->isOccupied())
+			lastFrameOfGame = bfmeMax(lastFrameOfGame, slot->lastFrameInGame());
+		if (slot->isHuman() && i != localSlotNum)
+			latestHumanInGame = bfmeMax(latestHumanInGame, slot->lastFrameInGame());
+	}
+	for (i = 0; i < 8; ++i)
+	{
+		const GameSlot *slot = TheGameInfo->getConstSlot(i);
+		if (slot->isOccupied() && slot->disconnected() && TheGameLogic->rva290 == 0)
+		{
+			gameEndedInDisconnect = true;
+			break;
+		}
+	}
+	if (!anyNonAI)
+		return;
+
+	bool sawEndOfGame = false;
+	if (TheVictoryConditions->isLocalAlliedDefeat() || TheVictoryConditions->isLocalAlliedVictory())
+		sawEndOfGame = true;
+	if (TheVictoryConditions->isLocalDefeat())
+		sawEndOfGame = true;
+	if (TheGameLogic->sawCRCMismatch || gameEndedInDisconnect)
+		sawEndOfGame = true;
+	if (!TheVictoryConditions->isPlayerDefeated(localSlotNum) && !sawEndOfGame)
+		return;
+
+	// Only the first winning player who is still connected sends the results.
+	bool sendResults = false;
+	if (TheVictoryConditions->isLocalAlliedVictory())
+	{
+		for (int i = 0; i < 8; ++i)
+		{
+			AsciiString playerName;
+			playerName = TheGameInfo->getSlot(i)->internalName;
+			if (!playerName.isEmpty())
+			{
+				Player *p = ThePlayerList->findPlayerWithNameKey(TheNameKeyGenerator->nameToKey(playerName.str()));
+				if (p)
+				{
+					const GameSlot *slot = TheGameSpyGame->getSlot(i);
+					if (TheVictoryConditions->hasAchievedVictory(p) && !slot->disconnected())
+					{
+						if (TheGameSpyGame->getLocalSlotNum() == i)
+							sendResults = true;
+						break;
+					}
+				}
+			}
+		}
+	}
+	if (sendResults)
+	{
+		AsciiString result = TheGameSpyGame->generateGameSpyGameResultsPacket(gameEndedInDisconnect);
+		PSRequest req;
+		req.requestType = PSREQUEST_SENDGAMERESULTS;
+		req.results = result.str();
+		TheGameSpyPSMessageQueue->addRequest(req);
+	}
+	else
+	{
+		PSRequest req;
+		req.requestType = PSREQUEST_NOGAMERESULTS;
+		TheGameSpyPSMessageQueue->addRequest(req);
+	}
+	if (gameEndedInDisconnect)
+		return;
+
+	const PlayerTemplate *myTemplate = player->getPlayerTemplate();
+	int ptIdx;
+	for (ptIdx = 0; ptIdx < ThePlayerTemplateStore->getPlayerTemplateCount(); ++ptIdx)
+		if (ThePlayerTemplateStore->getNthPlayerTemplate(ptIdx) == myTemplate)
+			break;
+
+	if (!stats.id)
+	{
+		// The statistics never arrived; only a desync is worth reporting.
+		if (TheGameLogic->sawCRCMismatch)
+		{
+			PSRequest req;
+			req.requestType = PSREQUEST_UPDATEPLAYERSTATS;
+			req.email = TheGameSpyInfo->getLocalEmail().str();
+			req.nick = TheGameSpyInfo->getLocalBaseName().str();
+			req.password = "";
+			req.player = stats;
+			req.addDesync = TheGameLogic->sawCRCMismatch;
+			req.addDiscon = false;
+			req.lastHouse = ptIdx;
+			TheGameSpyPSMessageQueue->addRequest(req);
+		}
+		return;
+	}
+
+	int side = 0;
+	AsciiString sideStr = myTemplate->side;
+	if (sideStr.compareNoCase("gondor") == 0)
+		side = 1;
+	else if (sideStr.compareNoCase("rohan") == 0)
+		side = 0;
+	else if (sideStr.compareNoCase("isengard") == 0)
+		side = 3;
+	else if (sideStr.compareNoCase("mordor") == 0)
+		side = 2;
+
+	if (TheGameLogic->sawCRCMismatch)
+		++stats.desyncs[side];
+	else if (TheVictoryConditions->isLocalAlliedDefeat() || !TheVictoryConditions->getEndFrame()
+		|| TheVictoryConditions->isPlayerDefeated(localSlotNum))
+		++stats.losses[side];
+	else
+		++stats.wins[side];
+
+	ScoreKeeper *s = player->getScoreKeeper();
+	stats.buildingsBuilt[ptIdx] += s->getTotalBuildingsBuilt();
+	stats.buildingsKilled[ptIdx] += s->getTotalBuildingsDestroyed();
+	stats.buildingsLost[ptIdx] += s->getTotalBuildingsLost();
+	if (TheGameSpyGame->isQMGame())
+		stats.QMGames[side]++;
+	else
+		stats.customGames[side]++;
+
+	if (TheGameLogic->sawCRCMismatch)
+	{
+		++stats.desyncsInARow;
+		stats.maxDesyncsInARow = bfmeMax(stats.desyncsInARow, stats.maxDesyncsInARow);
+	}
+	else if (TheVictoryConditions->isLocalAlliedVictory() && !TheVictoryConditions->isPlayerDefeated(localSlotNum))
+	{
+		stats.lossesInARow = 0;
+		stats.currentLossStreaks[side] = 0;
+		stats.desyncsInARow = 0;
+		stats.disconsInARow = 0;
+		stats.winsInARow++;
+		stats.currentWinStreaks[side]++;
+		stats.maxWinsInARow = bfmeMax(stats.winsInARow, stats.maxWinsInARow);
+		stats.bestWinStreaks[side] = bfmeMax(stats.bestWinStreaks[side], stats.currentWinStreaks[side]);
+	}
+	else
+	{
+		stats.lossesInARow++;
+		stats.currentLossStreaks[side]++;
+		stats.desyncsInARow = 0;
+		stats.disconsInARow = 0;
+		stats.winsInARow = 0;
+		stats.currentWinStreaks[side] = 0;
+		stats.maxLossesInARow = bfmeMax(stats.lossesInARow, stats.maxLossesInARow);
+		stats.worstLossStreaks[side] = bfmeMax(stats.worstLossStreaks[side], stats.currentLossStreaks[side]);
+	}
+
+	if (TheGameSpyGame)
+	{
+		if (TheGameSpyGame->getQuickMatchType() == 1)
+		{
+			stats.gamesOn1_1_Ladder++;
+			stats.lastLadderPlayed = "1v1";
+			if (g_bfmeBMG > 0)
+			{
+				if (stats.best1v1LadderRank > 0)
+					stats.best1v1LadderRank = std::min(stats.best1v1LadderRank, g_bfmeBMG);
+				else
+					stats.best1v1LadderRank = g_bfmeBMG;
+			}
+		}
+		else if (TheGameSpyGame->getQuickMatchType() == 2)
+		{
+			stats.gamesOn2_2_Ladder++;
+			stats.lastLadderPlayed = "2v2";
+			if (g_bfmeAMG > 0)
+			{
+				if (stats.best2v2LadderRank > 0)
+					stats.best2v2LadderRank = std::min(stats.best2v2LadderRank, g_bfmeAMG);
+				else
+					stats.best2v2LadderRank = g_bfmeAMG;
+			}
+		}
+	}
+
+	stats.earnings[ptIdx] += s->getTotalMoneyEarned();
+	stats.duration[ptIdx] += TheGameLogic->getFrame() / LOGIC_FRAMES_PER_SECOND / 60;	// in minutes
+	stats.games[side]++;
+	stats.gamesAsRandom += (localSlot->getOriginalPlayerTemplate() == -1) ? 1 : 0;
+	if (stats.lastSide != side)
+		stats.gamesInRowWithLastSide = 0;
+	++stats.gamesInRowWithLastSide;
+	stats.lastSide = side;
+
+	int gameSize = 0;
+	for (i = 0; i < 8; ++i)
+		if (TheGameSpyGame->getConstSlot(i)->isOccupied() && TheGameSpyGame->getConstSlot(i)->getPlayerTemplate() != -2)
+			++gameSize;
+	switch (gameSize)
+	{
+	case 2: ++stats.gamesOf2p[ptIdx]; break;
+	case 3: ++stats.gamesOf3p[ptIdx]; break;
+	case 4: ++stats.gamesOf4p[ptIdx]; break;
+	case 5: ++stats.gamesOf5p[ptIdx]; break;
+	case 6: ++stats.gamesOf6p[ptIdx]; break;
+	case 7: ++stats.gamesOf7p[ptIdx]; break;
+	case 8: ++stats.gamesOf8p[ptIdx]; break;
+	default: return;
+	}
+
+	stats.lastFPS = TheDisplay->getAverageFPS();
+	stats.surrenders[ptIdx] += TheGameInfo->haveWeSurrendered() || !TheVictoryConditions->getEndFrame();
+	AsciiString systemSpec;
+	systemSpec.format("LOD%d", TheGameLODManager->findStaticLODLevel());
+	stats.systemSpec = systemSpec.str();
+	stats.unitsBuilt[ptIdx] += s->getTotalUnitsBuilt();
+	stats.unitsKilled[ptIdx] += s->getTotalUnitsDestroyed();
+	stats.unitsLost[ptIdx] += s->getTotalUnitsLost();
+
+	// Retail still asks for the end frame here and drops the answer.
+	if (!TheGameLogic->sawCRCMismatch && !TheVictoryConditions->isLocalAlliedDefeat())
+		TheVictoryConditions->getEndFrame();
+
+	PSRequest req;
+	req.requestType = PSREQUEST_UPDATEPLAYERSTATS;
+	req.email = TheGameSpyInfo->getLocalEmail().str();
+	req.nick = TheGameSpyInfo->getLocalBaseName().str();
+	req.password = TheGameSpyInfo->getLocalPassword().str();
+	req.player = stats;
+	req.addDesync = TheGameLogic->sawCRCMismatch;
+	req.addDiscon = false;
+	req.lastHouse = ptIdx;
+	TheGameSpyPSMessageQueue->addRequest(req);
+	TheGameSpyPSMessageQueue->trackPlayerStats(stats);
+
+	PSResponse newResp;
+	newResp.responseType = 0;
+	newResp.player = stats;
+	TheGameSpyPSMessageQueue->addResponse(newResp);
+
+	GameSpyMiscPreferences mPref;
+	mPref.setCachedStats(GameSpyPSMessageQueueInterface::formatPlayerKVPairs(stats).c_str());
+	mPref.write();
+	TheGameSpyInfo->setCachedLocalPlayerStats(stats);
 }
