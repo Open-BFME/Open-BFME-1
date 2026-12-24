@@ -482,7 +482,7 @@ void GameLogic::DoXfer(Xfer &xfer)
         SkirmishPreferences prefs;
         UnicodeString name = prefs.getUserName();
         xfer == name;
-        if (xfer.IsLoading() && prefs.getUserName().compare(name) != 0)
+        if (xfer.IsLoading() && ((const StringBase<wchar_t> *)&prefs.getUserName())->compare(*(const StringBase<wchar_t> *)&name) != 0)
         {
             typedef void (SkirmishPreferences::*P)(UnicodeString);
             union
