@@ -92417,3 +92417,11 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
 ?rva002230A0@Rva002230A0Map@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@_STL@@ABH@Z,0x002230A0,abi-view=?find@BfmeMemberIndexMap@@QAE?AUBfmeMemberIndexIterator@@ABH@Z;address-qualified view returning the STLport iterator; retail CALL at 0x0024CFDD targets ILT 0x0001F000
+?rva003AC9F0@Rec003AD8B0@@QBE?AURva003C1C50Coord@@XZ,0x003AC9F0,abi-view=?dup_003ac9f0@@YAXXZ;by-value two-int getter (+0x10) called from 0x003AD8B0 through its ILT
+?rva003AD260@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD260,abi-view=?dup_003ad260@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD290@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD290,by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD2C0@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD2C0,abi-view=?dup_003ad2c0@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD2F0@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD2F0,abi-view=?dup_003ad2f0@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD320@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD320,abi-view=?dup_003ad320@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD350@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD350,abi-view=?dup_003ad350@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD380@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD380,abi-view=?rva28@Rva003AD380@@QBE?AVAsciiString@@XZ;by-value string getter called from 0x003AD8B0 through its ILT
