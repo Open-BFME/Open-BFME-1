@@ -1,5 +1,7 @@
 # 0x004F52C0 WOLGameSetupMenuInit -- MASM landing with a measured EH/codegen blocker
 
+**Resolved.** The body is byte-exact C++ in its owner file `game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLGameSetupMenu.cpp`, so the MASM dump is gone. The host branch comes first, as in Zero Hour, which gives retail's EH state numbers. The registers of `hostSlot` and the loop index then depended on priorities of 100 and 99; one more use of `game` before the branch, which leaves no code, turns them around. The sections below record the state before that.
+
 Target: RVA 0x004F52C0..0x004F5AF4, 2,101 bytes, name
 `?WOLGameSetupMenuInit@@YAXPAVWindowLayout@@PAX@Z` (identity proven).
 Source: `game/masm_dumps/Rva004F52C0WOLGameSetupMenuInit.asm`.
