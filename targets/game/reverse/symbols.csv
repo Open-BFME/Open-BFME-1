@@ -3416,7 +3416,7 @@ name,address,notes
 ??0Obf00590B50@@QAE@PAH0@Z,0x00590B50,per-member callee of the 100-byte obfuscated hook wrappers in BigObfHookWrappers.cpp
 ??0Obf00590C30@@QAE@PAH0@Z,0x00590C30,per-member callee of the 100-byte obfuscated hook wrappers in BigObfHookWrappers.cpp
 ??0Obf00619E50@@QAE@PAH0@Z,0x00619E50,per-member callee of the 100-byte obfuscated hook wrappers in BigObfHookWrappers.cpp
-??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@@@PAVTeam@@IH@Z,0x00047F5A,BFME Object constructor called by GameLogic::friend_createObject at 0x003830C0. The five-argument ABI and 0x3C4 allocation match retail 0x001D29A0.
+??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z,0x00047F5A,BFME Object constructor called by GameLogic::friend_createObject at 0x003830C0; the fifth stack argument is the virtual base flag
 ??0ObjectCreationUpgrade@@QAE@PAVThing@@PBVModuleData@@@Z,0x000246B8,ObjectCreationUpgrade ctor for friend_new
 ??0ObjectHelper@@QAE@PAVThing@@PBVModuleData@@@Z,0x00021BE8,packet 001c0ea0 callee pin
 ??0ObjectModule@@QAE@PAVThing@@PBVModuleData@@@Z,0x000170E4,shared ObjectModule constructor ILT to 0x00113C60; called by named object-module constructors
@@ -92694,3 +92694,4 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?getNthAsciiString@Dict@@QBE?AVAsciiString@@H@Z,0x00024F23,ILT thunk to 0x00068680; string case of DataChunkOutput::writeDict;evidence=targets/game/reverse/identity_evidence/20261223-00068680-dict-getnthasciistring.md
 ??1LocomotorSet@@UAE@XZ,0x00012EB3,ILT thunk; destroys the local set in 0x00396D40;evidence=targets/game/reverse/identity_evidence/20261223-00396d40-set-rally-point.md
 ?setPosition@AudioEventRTS@@QAEXPBVCoord3D@@@Z,0x00001E88,ILT thunk to 0x000B2210 with the class spelling of Coord3D that the thunk order confirms;evidence=targets/game/reverse/identity_evidence/20261223-00396d40-set-rally-point.md
+?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@@@PAVTeam@@I@Z,0x000168DD,abi-view=?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;one-argument mask spelling still used by ThingFactory::newObject 0x00138520
