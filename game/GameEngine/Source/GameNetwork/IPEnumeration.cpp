@@ -91,35 +91,6 @@ IPEnumeration::~IPEnumeration( void )
 // Retail getAddresses is owned by IPEnumerationGetAddresses.cpp.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/IPEnumerationRuntime.cpp
-// ?getMachineName@IPEnumeration@@ present-unmatched
-AsciiString IPEnumeration::getMachineName( void )
-{
-	if (!m_isWinsockInitialized)
-	{
-		WORD verReq = MAKEWORD(2, 2);
-		WSADATA wsadata;
-
-		int err = WSAStartup(verReq, &wsadata);
-		if (err != 0) {
-			return AsciiString();
-		}
-
-		if ((LOBYTE(wsadata.wVersion) != 2) || (HIBYTE(wsadata.wVersion) !=2)) {
-			WSACleanup();
-			return AsciiString();
-		}
-		m_isWinsockInitialized = true;
-	}
-
-	// get the local machine's host name
-	char hostname[256];
-	if (gethostname(hostname, sizeof(hostname)))
-	{
-		DEBUG_LOG(("Failed call to gethostname; WSAGetLastError returned %d\n", WSAGetLastError()));
-		return AsciiString();
-	}
-
-	return AsciiString(hostname);
-}
+// ?getMachineName@IPEnumeration@@QAE?AVAsciiString@@XZ: retail body 0x00624F30 lives in game/GameEngine/Source/GameNetwork/IPEnumerationRuntime.cpp; the Zero Hour body here was a second strong definition.
 
 

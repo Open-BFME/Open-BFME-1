@@ -1487,23 +1487,10 @@ void WeaponStore::setDelayedDamage(const WeaponTemplate *weapon, const Coord3D* 
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/WeaponStorePostProcessLoadThunk.cpp
-// ?postProcessLoad@WeaponStore@@UAEXXZ present-unmatched
-void WeaponStore::postProcessLoad()
-{
-	if (!TheThingFactory)
-	{
-		DEBUG_CRASH(("you must call this after TheThingFactory is inited"));
-		return;
-	}
-
-	for (Int i = 0; i < m_weaponTemplateVector.size(); i++)
-	{
-		WeaponTemplate* wt = m_weaponTemplateVector[i];
-		if (wt)
-			wt->postProcessLoad();
-	}
-
-}  // end postProcessLoad
+// ?postProcessLoad@WeaponStore@@UAEXXZ: retail body 0x0023E5F0 lives in game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/WeaponStorePostProcessLoadThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the STLport row vector<WeaponTemplate *>::begin; keep it emitted.
+// ?forceWeaponStoreTemplateVectorBegin@@YAPAXXZ absent-from-retail
+void *forceWeaponStoreTemplateVectorBegin() { typedef std::vector<WeaponTemplate *> V; V::iterator (V::*f)(void) = &V::begin; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: WeaponStore::parseWeaponTemplateDefinition
@@ -1831,134 +1818,10 @@ void Weapon::onWeaponBonusChange(const Object *source)
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Weapon_computeApproachTarget.cpp
-// ?computeApproachTarget@Weapon@@QBE_NPBVObject@@0PBUCoord3D@@MAAU3@@Z present-unmatched
-Bool Weapon::computeApproachTarget(const Object *source, const Object *target, const Coord3D *pos, Real angleOffset, Coord3D& approachTargetPos) const
-{
-	// compute unit direction vector from us to our victim
-	const Coord3D *targetPos;
-	Coord3D dir;
-	if (target) 
-	{
-		targetPos = target->getPosition();
-		ThePartitionManager->getVectorTo( target, source, ATTACK_RANGE_CALC_TYPE, dir );
-	}	
-	else if (pos) 
-	{
-		targetPos = pos;
-		ThePartitionManager->getVectorTo( source, pos, ATTACK_RANGE_CALC_TYPE, dir );
-		// Flip the vector to get from source to pos.
-		dir.x = -dir.x;
-		dir.y = -dir.y;
-		dir.z = -dir.z;
-	}
-	else
-	{
-		DEBUG_CRASH(("error"));
-		approachTargetPos.zero();
-		return false;
-	}
-
-	Real dist = dir.length();
-	Real minAttackRange = m_template->getMinimumAttackRange();
-	if (minAttackRange > PATHFIND_CELL_SIZE_F && dist < minAttackRange) 
-	{
-		// We aret too close, so move away from the target.
-		DEBUG_ASSERTCRASH((minAttackRange<0.9f*getAttackRange(source)), ("Min attack range is too near attack range.\n"));
-		// Recompute dir, cause if the bounding spheres touch, it will be 0.
-		Coord3D srcPos = *source->getPosition();
-		dir.x = srcPos.x-targetPos->x;
-		dir.y = srcPos.y-targetPos->y;
-#ifdef ATTACK_RANGE_IS_2D
-		dir.z = 0.0f;
-#else
-		dir.z = srcPos.z-targetPos->z;
-#endif
-		dir.normalize();
-
-		// if we're airborne and too close, just head for the opposite side.
-		if (source->isAboveTerrain())
-		{
-			// Don't do a 180 degree turn.
-			Real angle = atan2(-dir.y, -dir.x);
-			Real relAngle = source->getOrientation()- angle;
-			if (relAngle>2*PI) relAngle -= 2*PI;
-			if (relAngle<-2*PI) relAngle += 2*PI;
-			if (fabs(relAngle)<PI/2) {
-				dir.x = -dir.x;
-				dir.y = -dir.y;
-				dir.z = -dir.z;
-			}
-		}
-
-		if (angleOffset != 0.0f)
-		{
-			Real angle = atan2(dir.y, dir.x);
-			dir.x = (Real)Cos(angle + angleOffset);
-			dir.y = (Real)Sin(angle + angleOffset);
-		}
-
-		// select a spot along the line between us, halfway between the min & max range.
-		Real attackRange = (getAttackRange(source) + minAttackRange)/2.0f;
-#ifdef ATTACK_RANGE_IS_2D
-		if (target) 
-			attackRange += target->getGeometryInfo().getBoundingCircleRadius();
-		attackRange += source->getGeometryInfo().getBoundingCircleRadius();
-#else
-		if (target) 
-			attackRange += target->getGeometryInfo().getBoundingSphereRadius();
-		attackRange += source->getGeometryInfo().getBoundingSphereRadius();
-#endif
-		approachTargetPos.x = attackRange * dir.x + targetPos->x;
-		approachTargetPos.y = attackRange * dir.y + targetPos->y;
-		approachTargetPos.z = attackRange * dir.z + targetPos->z;
-		///@todo - make sure we can get to the approach position.
-		clipToTerrainExtent(approachTargetPos);
-		return false;
-	}
-
-	const Real FUDGE = 0.001f;
-	if (dist < FUDGE)
-	{
-		// we're close enough! 
-		approachTargetPos = *source->getPosition();
-		return true;
-	}
-	else
-	{
-		if (isContactWeapon()) 
-		{
-			// Weapon is basically a contact weapon, like a car bomb.  The approach target logic
-			// has been modified to let it approach the object, so just return the target position.	jba.
-			approachTargetPos = *targetPos;
-			return false;
-		}
-
-		dir.x /= dist;
-		dir.y /= dist;
-		dir.z /= dist;
-
-		if (angleOffset != 0.0f)
-		{
-			Real angle = atan2(dir.y, dir.x);
-			dir.x = (Real)Cos(angle + angleOffset);
-			dir.y = (Real)Sin(angle + angleOffset);
-		}
-
-		// select a spot along the line between us, in range of our weapon
-		const Real ATTACK_RANGE_APPROACH_FUDGE = 0.9f;
-		Real attackRange = getAttackRange(source) * ATTACK_RANGE_APPROACH_FUDGE;
-		approachTargetPos.x = attackRange * dir.x + targetPos->x;
-		approachTargetPos.y = attackRange * dir.y + targetPos->y;
-		approachTargetPos.z = attackRange * dir.z + targetPos->z;
-
-		if (source->getAI() && source->getAI()->isAircraftThatAdjustsDestination()) {
-			// Adjust the target so that we are not stacked atop another aircraft.
-			TheAI->pathfinder()->adjustTargetDestination(source, target, pos, this, &approachTargetPos);
-		}
-
-		return false;
-	}
-}
+// ?computeApproachTarget@Weapon@@QBE_NPBVObject@@0PBUCoord3D@@MAAU3@@Z: retail body 0x001E43D0 lives in game/GameEngine/Source/GameLogic/Object/Weapon_computeApproachTarget.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only user of the matched file static clipToTerrainExtent; keep it emitted.
+// ?forceWeaponClipToTerrainExtent@@YAXAAUCoord3D@@0@Z absent-from-retail
+void forceWeaponClipToTerrainExtent( Coord3D &first, Coord3D &second ) { clipToTerrainExtent(first); clipToTerrainExtent(second); }
 
 //-------------------------------------------------------------------------------------------------
 //Special case attack range calculate that fakes moving the object (to a garrisoned point) without
@@ -3354,18 +3217,7 @@ void Weapon::xfer( Xfer *xfer )
 // ------------------------------------------------------------------------------------------------
 /** Load post process */
 // ------------------------------------------------------------------------------------------------
-// ?loadPostProcess@Weapon@@MAEXXZ present-unmatched
-void Weapon::loadPostProcess( void )
-{
-	if( m_projectileStreamID != INVALID_ID )
-	{
-		Object* projectileStream = TheGameLogic->findObjectByID( m_projectileStreamID );
-		if( projectileStream == NULL )
-		{
-			m_projectileStreamID = INVALID_ID;
-		}
-	}
-}
+// ?loadPostProcess@Weapon@@MAEXXZ: retail body 0x001E53A0 lives in game/GameEngine/Source/GameLogic/Object/Weapon_loadPostProcess.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

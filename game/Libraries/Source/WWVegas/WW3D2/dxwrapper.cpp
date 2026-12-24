@@ -832,7 +832,7 @@ bool DX8Wrapper::Create_Device(void)
 // ??4Gen_0090DB10@@QAEAAV0@ABV0@@Z) and the counted release, BfmeA973 owns the
 // release step (0x0090E260) and BfmeOwnBR the re-acquire step (0x0090E2A0).
 // AssetReference is the registry's return type, so
-// ?Rva009EBDC0@@YA?AVAssetReference@@XZ still encodes. No vtable anywhere, so
+// ?Rva009EBDC0@@YA?AVRva009EBCE0AssetReference@@XZ still encodes. No vtable anywhere, so
 // every base subobject sits at offset 0 and the object stays four bytes wide --
 // the shape retail's hidden return pointer and stack slots require.
 // ---------------------------------------------------------------------------
@@ -860,11 +860,12 @@ public:
 	void bfmeRunBR(void);									// 0x0090E2A0
 };
 
-class AssetReference : public BfmeOwnBR
+class Rva009EBCE0AssetReference : public BfmeOwnBR
 {
 public:
-	AssetReference() {}
+	Rva009EBCE0AssetReference() {}
 };
+typedef Rva009EBCE0AssetReference AssetReference;
 
 void Rva009EBBC0(int asset_type);							// 0x009EBBC0
 AssetReference Rva009EBDC0();									// 0x009EBDC0
@@ -2049,59 +2050,7 @@ void DX8Wrapper::Begin_Scene(void)
 	DX8WebBrowser::Update();
 }
 
-// ?End_Scene@DX8Wrapper@@ present-unmatched
-void DX8Wrapper::End_Scene(bool flip_frames)
-{
-	DX8_THREAD_ASSERT();
-	DX8CALL(EndScene());
-
-	DX8WebBrowser::Render(0);
-
-	if (flip_frames) {
-		DX8_Assert();
-		HRESULT hr;
-		{
-			WWPROFILE("DX8Device::Present()");
-			hr=_Get_D3D_Device8()->Present(NULL, NULL, NULL, NULL);
-		}
-
-		number_of_DX8_calls++;
-
-		if (SUCCEEDED(hr)) {
-#ifdef EXTENDED_STATS
-			if (stats.m_sleepTime) {
-				::Sleep(stats.m_sleepTime);
-			}
-#endif
-			IsDeviceLost=false;
-			FrameCount++;
-		}
-		else {
-			IsDeviceLost=true;
-		}
-
-		// If the device was lost we need to check for cooperative level and possibly reset the device
-		if (hr==D3DERR_DEVICELOST) {
-			hr=_Get_D3D_Device8()->TestCooperativeLevel();
-			if (hr==D3DERR_DEVICENOTRESET) {
-				Reset_Device();
-			}
-			else {
-				// Sleep it not active
-				ThreadClass::Sleep_Ms(200);
-			}
-		}
-		else {
-			DX8_ErrorCode(hr);
-		}
-	}
-
-	// Each frame, release all of the buffers and textures.
-	Set_Vertex_Buffer(NULL);
-	Set_Index_Buffer(NULL,0);
-	for (int i=0;i<CurrentCaps->Get_Max_Textures_Per_Pass();++i) Set_Texture(i,NULL);
-	Set_Material(NULL);
-}
+// ?End_Scene@DX8Wrapper@@SAX_N@Z: retail body 0x00908FE0 lives in game/Libraries/Source/WWVegas/WW3D2/DX8WrapperEndScene.cpp; the Zero Hour body here was a second strong definition.
 
 
 void DX8Wrapper::Flip_To_Primary(void)

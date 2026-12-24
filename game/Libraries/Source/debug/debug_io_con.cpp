@@ -37,14 +37,11 @@
 
 // byte-exact reconstruction: game/Libraries/Source/debug/DebugIOConConstructor.cpp
 
-// byte-exact reconstruction: game/Libraries/Source/debug/DebugCmdInterfaceDebugDestructorThunk.cpp
-// ??1DebugIOCon@@UAE@XZ present-unmatched
-DebugIOCon::~DebugIOCon()
-{
-  // close console if we allocated it
-  if (m_allocatedConsole)
-    FreeConsole();
-}
+// ??1DebugIOCon@@UAE@XZ: retail body 0x00890F10 lives in game/Libraries/Source/debug/DebugCmdInterfaceDebugDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// Copy-constructing makes the compiler emit the vtable and with it the deleting destructor.
+// ?forceDebugIOConVtable@@YAXPAXABVDebugIOCon@@@Z absent-from-retail
+void forceDebugIOConVtable(void *where, const DebugIOCon &from) { ::new (where) DebugIOCon(from); }
 
 int DebugIOCon::Read(char *buf, int maxchar)
 {
