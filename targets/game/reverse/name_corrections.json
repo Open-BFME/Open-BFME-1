@@ -23430,5 +23430,15 @@
   "after_sha256": "b1c522d7c725277e1611ab5c873fd6713ed735e8c4f8e12f6a1e325d8a5541a6",
   "evidence": "targets/game/reverse/identity_evidence/00762f40-model-draw-particle-bones.md",
   "reason": "The old decoration has no argument but the body reads a byte argument and returns with ret 4, and the ILT order of slot 0x0003D974 contradicts the Zero Hour name with or without that argument. The owner stays; the method takes its address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e8e10.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderRva003E8E10.cpp",
+  "old_name": "RVA_CALL",
+  "new_name": "rva003E5E40",
+  "before_sha256": "899c13ec9c08e5ddc450104e041d847dd96e2c3f0043943830aab7081d03b18d",
+  "after_sha256": "cdd065146242813bf016e28d30b8ec0f735ffa340a6ca83d4247d36e0cf5cffb",
+  "evidence": "targets/game/reverse/identity_evidence/003e8e10-rva-call-macro.md",
+  "reason": "RVA_CALL is a file-local call macro of the attempt; the landed file calls the matched ?rva003E5E40@Pathfinder@@QAE_NPAVObject@@@Z directly"
  }
 ]

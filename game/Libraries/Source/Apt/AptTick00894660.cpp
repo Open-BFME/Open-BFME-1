@@ -22,7 +22,7 @@ extern int g_rva00891FA0Ready;
 extern int g_rva00891FA0Value;
 extern unsigned char g_rva0133780C;
 extern int g_stack01338748;
-class BfmeTracker4310;
+class BfmeTracker4310 { public: void rva00896710(); };
 extern BfmeTracker4310 *g_bfmeTracker4310;
 struct Rva00899560Pool;
 // Retail 0x01337810 is ?g_rva01337810GcRoots@@3PAURva00899560Pool@@A (data_rows.csv,
@@ -75,7 +75,7 @@ static int Rva00892A70(unsigned elapsed)
         ((BfmeFilterWalk1236 *)&((Rva00894660Root *)reinterpret_cast<char *>(g_bfmeHolderBU))->nodes)->bfmeFilterWalk1236();
         ((Rva008A1940Queue *)reinterpret_cast<char *>(g_bfmeHolderBU))->flush();
         ((BfmeSlotDispatcher1281 *)reinterpret_cast<char *>(g_bfmeHolderBU))->bfmeFlushSlots1289();
-        (((Rva00896710Call *)g_bfmeTracker4310)->*memberCall<TrackerCall>(d_00896710))();
+        g_bfmeTracker4310->rva00896710();
         elapsed -= interval;
         g_rva00891FA0Value += interval;
         advanced = 1;
@@ -102,7 +102,7 @@ void bfmeRva00894660(unsigned elapsed)
         }
         else
         {
-            (((Rva00896710Call *)g_bfmeTracker4310)->*memberCall<TrackerCall>(d_00896710))();
+            g_bfmeTracker4310->rva00896710();
             ((Rva00894660Root *)reinterpret_cast<char *>(g_bfmeHolderBU))->count = 0;
         }
     }

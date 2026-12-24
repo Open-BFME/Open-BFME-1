@@ -18,7 +18,6 @@ extern LivingWorldLogic *TheLivingWorldLogic;
 // Existing dump symbols; the call sites and callee ret 4/8 instructions
 // establish the member-call signatures used below.
 void d_003a44a0();
-void d_003c3480();
 class Gen_003BEA30;
 // The singleton at 0x012F706C is retail's ?g_bfmeGameCW@@3PAVBfmeGameCW@@A
 // (dir32_addresses.csv); only the member registerItem is named under the
@@ -83,6 +82,7 @@ class Transfer003C3D90 {
 public:
     void transfer(Xfer *);
     int load003C4160(Xfer *);
+    void vector003C3480(Xfer *, void *);
     void tail003C12A0(Xfer *);
     virtual void slot0(); virtual void reset();
     void records003C3BA0(Xfer *);
@@ -120,10 +120,8 @@ int Transfer003C3D90::load003C4160(Xfer *xfer) {
         m_38.push_back(record);
         reinterpret_cast<BfmeSinkAM *>(g_bfmeGameCW)->registerItem(record->m_08,(Gen_003BEA30*)record,1);
     }
-    union { void (*address)(); void (Transfer003C3D90::*method)(Xfer *, void *); } vector;
-    vector.address = d_003c3480;
-    (this->*vector.method)(xfer,m_50);
-    (this->*vector.method)(xfer,m_5C);
+    vector003C3480(xfer,m_50);
+    vector003C3480(xfer,m_5C);
     records003C3BA0(xfer);
     if(xfer->IsLoading()) m_84.clear();
     Rva003C2830XferMissionObjectiveStateVector(xfer,&m_84);
