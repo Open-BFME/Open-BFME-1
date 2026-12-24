@@ -1,10 +1,8 @@
-// ?_bfme_multiplayerButtonPressed@BfmeAptScreenMainMenu@@QAEXPBD@Z
-// partial score=0.96 date=2026-09-16
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // MainMenu.apt multiplayer button callback, retail 0x0051DB30. The main menu
 // constructor pushes the selector string "AptMainMenu::MultiplayerButtonPressed"
-// at retail 0x0051FB59 and loads this body's ILT thunk right after, so the name
-// is read off the binary rather than guessed.
+// at retail 0x0051FB59 and loads this body's ILT thunk right after. The thunk
+// order rules out that exact method name, so this one carries the address.
 
 template <typename T> class StringBase
 {
@@ -90,7 +88,7 @@ private:
 	char m_unmodelled[ 8 ];
 };
 
-class Rva00579160Manager
+struct Rva00579160Manager
 {
 public:
 	void bfme_setAptText( const BFMERetailAsciiString &name, const UnicodeString &text );
@@ -102,7 +100,7 @@ extern Rva00579160Manager *Rva00579160TheManager;
 class BfmeAptScreenMainMenu
 {
 public:
-	void _bfme_multiplayerButtonPressed( const char *name );
+	void rva0051DB30MultiplayerButtonPressed( const char *name );
 
 private:
 	char m_unmodelled[ 0x250 ];
@@ -112,27 +110,37 @@ private:
 	bool m_enabled;
 };
 
-void BfmeAptScreenMainMenu::_bfme_multiplayerButtonPressed( const char *name )
+void BfmeAptScreenMainMenu::rva0051DB30MultiplayerButtonPressed( const char *name )
 {
 	(void)name;
-	if( !m_enabled || m_state.isReady() )
+	// The two direct starts each call fire() on their own. The compiler merges them,
+	// but both count when it hands out scratch registers for the texts below.
+	if( m_enabled )
 	{
-		Rva00579160TheManager->fire(
-			m_target, "StartMultiplayerNav", 0, 0, 0, 0, 0, 0 );
+		if( m_state.isReady() )
+		{
+			Rva00579160TheManager->fire(
+				m_target, "StartMultiplayerNav", 0, 0, 0, 0, 0, 0 );
+		}
+		else
+		{
+			{
+				BFMERetailAsciiString name( "APT:FirewallPopUpMessage" );
+				Rva00579160TheManager->bfme_setAptText(
+					name, TheGameText->fetch( "GUI:FirewallPopUpMessage" ) );
+			}
+			{
+				BFMERetailAsciiString name( "APT:FirewallPopUpTitle" );
+				Rva00579160TheManager->bfme_setAptText(
+					name, TheGameText->fetch( "GUI:FirewallPopUpTitle" ) );
+			}
+			Rva00579160TheManager->fire(
+				m_target, "FirewallMessageOpen", 0, 0, 0, 0, 0, 0 );
+		}
 	}
 	else
 	{
-		{
-			BFMERetailAsciiString name( "APT:FirewallPopUpMessage" );
-			Rva00579160TheManager->bfme_setAptText(
-				name, TheGameText->fetch( "GUI:FirewallPopUpMessage" ) );
-		}
-		{
-			BFMERetailAsciiString name( "APT:FirewallPopUpTitle" );
-			Rva00579160TheManager->bfme_setAptText(
-				name, TheGameText->fetch( "GUI:FirewallPopUpTitle" ) );
-		}
 		Rva00579160TheManager->fire(
-			m_target, "FirewallMessageOpen", 0, 0, 0, 0, 0, 0 );
+			m_target, "StartMultiplayerNav", 0, 0, 0, 0, 0, 0 );
 	}
 }

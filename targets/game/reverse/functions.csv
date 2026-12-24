@@ -37551,7 +37551,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_005114f0@@YAXXZ,,0x005114F0,1,game/GameEngine/Source/Common/Rva005114F0Noop.cpp,matched,carved one-byte ret at 0x005114F0; one caller; identity remains address-derived
 ?d_005147f0@@YAXXZ,,0x005147F0,473,game/gen_asm/d_00512e40.asm,matched,gen-dump;ghidra=FUN_009147f0
 ?d_00514a40@@YAXXZ,,0x00514A40,628,game/gen_asm/d_0050fec0.asm,matched,gen-dump;bounds=high
-?d_0051db30@@YAXXZ,,0x0051DB30,335,game/gen_asm/d_0051b7e0.asm,matched,gen-dump;ghidra=FUN_0091db30
 ?d_0051e700@@YAXXZ,,0x0051E700,405,game/gen_asm/d_0051b7e0.asm,matched,gen-dump;ghidra=FUN_0091e700
 ?d_00523650@@YAXXZ,,0x00523650,8,game/gen_asm/d_0051b7e0.asm,matched,gen-dump;ghidra=FUN_00923650
 ?d_00523830@@YAXXZ,,0x00523830,8,game/gen_asm/d_0051b7e0.asm,matched,gen-dump;ghidra=FUN_00923830
@@ -173471,3 +173470,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?newTemplate@ThingFactory@@QAEPAVThingTemplate@@ABVAsciiString@@@Z,,0x00139B40,350,game/GameEngine/Source/Common/Thing/ThingFactoryNewTemplate.cpp,matched,Zero Hour newTemplate with the BFME testing predicate and override copy flag; name confirmed by the thunk table;model=claude-opus-5-6;host=vm
 ?computePointOnPath@Path@@QAEXPAVObject@@PAVRva001B7200Locomotor@@PAURva001B7200PathPoint@@_N@Z,,0x003FD7D0,940,game/GameEngine/Source/GameLogic/AI/PathComputePointOnPath.cpp,matched,BFME counterpart of Zero Hour computePointOnPath walking a cached cursor; name as pinned on the thunk 0x00008A9E;model=claude-opus-5-6;host=vm
 ?rva00778590@W3DModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z,,0x00778590,3986,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawRva00778590.cpp,matched,W3DModelDraw slot 61 model-state change (place of ZH setModelState); BFME 2 setModelState as flow guide; body complete to ret 0Ch at 0x0077951F;model=claude-opus-5-6;host=vm
+?rva0051DB30MultiplayerButtonPressed@BfmeAptScreenMainMenu@@QAEXPBD@Z,,0x0051DB30,335,game/GameEngine/Source/GameClient/GUI/AptMainMenuMultiplayerButton.cpp,matched,main menu multiplayer button callback; selector string AptMainMenu::MultiplayerButtonPressed registered by the constructor at 0x0051F3A0;model=claude-opus-5-6;host=vm
