@@ -24580,5 +24580,15 @@
   "after_sha256": "8b09a3028fc652ff2152ac0e471d4e51c2d0043e0ceefad40ef932de72649b53",
   "evidence": "targets/game/reverse/identity_evidence/002a9850-specialabilityupdate-triggerabilityeffect.md",
   "reason": "false pair: the attempt called this callee through an address-named function pointer and the new file declares its owner class; no name was replaced"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x007282a0.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackgroundRva007282A0.cpp",
+  "old_name": "setFlipRecursive",
+  "new_name": "rva007282A0",
+  "before_sha256": "92c25f4249ceaa0a0a804ada57f342c8dfd34b28b4316f0864cb2d2ddcabc5e4",
+  "after_sha256": "15ce404e709f2524243fa9b7d2663973b537aa09c78ea578756303ecd10016fc",
+  "evidence": "targets/game/reverse/identity_evidence/007282a0-terrain-flip.md",
+  "reason": "the thunk table contradicts setFlipRecursive on this class for 0x007282A0; the member keeps its address"
  }
 ]

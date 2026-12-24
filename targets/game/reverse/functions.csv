@@ -37464,7 +37464,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?flushOccludedObjectsIntoStencil@RTS3DScene@@IAEXAAVRenderInfoClass@@@Z,,0x00714810,2290,game/GameEngineDevice/Source/W3DDevice/GameClient/RTS3DSceneFlushOccludedObjects.cpp,matched,RTS3DScene::Flush calls it; Zero Hour W3DScene.cpp method with BFME changes; BFME 2 twin 0x00070841; scene offsets from the constructor 0x00712F60;model=claude-opus-5-6;host=vm
 ?d_00718e80@@YAXXZ,,0x00718E80,1,game/GameEngine/Source/Common/Rva0008TinyBodies.cpp,matched,carved one byte ret with no semantic evidence; address-derived identity preserves the boundary
 ?d_00719a20@@YAXXZ,,0x00719A20,1,game/GameEngine/Source/GameNetwork/Rva00719A20Noop.cpp,matched,carved one-byte ret at 0x00719A20; one caller; identity remains address-derived
-?d_007282a0@@YAXXZ,,0x007282A0,821,game/gen_asm/d_00725710.asm,matched,gen-dump;ghidra=FUN_00b282a0
 ?d_00729700@@YAXXZ,,0x00729700,792,game/gen_asm/d_00725710.asm,matched,gen-dump;ghidra=FUN_00b29700
 ?d_0072a3d0@@YAXXZ,,0x0072A3D0,2850,game/gen_asm/d_00725710.asm,matched,gen-dump;ghidra=FUN_00b2a3d0
 ?doPartialUpdate@W3DTerrainBackground@@QAEXABUIRegion2D@@PAVWorldHeightMap@@_N2@Z,,0x0072D210,1920,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackgroundDoPartialUpdate.cpp,matched,BFME rewrite of the Zero Hour partial update; builds the textured cliff cell mesh after the tesselated update; name agrees with the retail thunk table; BFME 2 W3DTerrainBackgroundDoPartialUpdate.cpp twin;model=claude-opus-5-6;host=vm
@@ -173478,3 +173477,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?populateBuddyGames@@YAXXZ,,0x0062CCE0,551,game/GameEngine/Source/GameNetwork/GameSpy/LobbyUtils_populateBuddyGames.cpp,matched,Zero Hour body; replaces a byte dump;model=claude-opus-5-6;host=vm
 ?isMusicAlreadyLoaded@AudioManager@@UBE_NXZ,,0x006AC1A0,456,game/GameEngine/Source/Common/Audio/AudioManager_isMusicAlreadyLoaded.cpp,matched,Zero Hour body with counted event infos; replaces a byte dump;model=claude-opus-5-6;host=vm
 ?update@WaypointMap@@QAEXXZ,,0x00454EF0,366,game/GameEngine/Source/GameClient/WaypointMapUpdate.cpp,matched,Byte-exact C++ from the Zero Hour source; replaces the __emit dump;model=claude-opus-5-6;host=vm
+?rva007282A0@W3DTerrainBackground@@IAEXHHHM@Z,,0x007282A0,821,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackgroundRva007282A0.cpp,matched,setFlipRecursive overload with a height tolerance; name contradicted by the thunk table;model=claude-opus-5-6;host=vm
