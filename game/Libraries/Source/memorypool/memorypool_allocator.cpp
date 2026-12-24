@@ -218,10 +218,10 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern "C" void * __cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-// Retail 0x008833C0 (still a dump): __cdecl, owner first, five stack
-// arguments, records an allocation with the heap tracker. Use the retail
-// symbol verbatim so the five-argument ABI does not need an alias.
-extern "C" void __cdecl __identifier("?d_008833c0@@YAXXZ")(
+// Retail 0x008833C0 (memorypool_tracker_allocate.cpp): __cdecl, owner first, five stack
+// arguments, records an allocation with the heap tracker. The method is
+// variadic, so its symbol is spelled out to keep the five-argument call.
+extern "C" void __cdecl __identifier("?rva008833C0@Rva008838F0Owner@@QAAXHPAXIPBDZZ")(
 	Rva008838F0Owner *owner, int type, void *block, unsigned int size, const char *info);
 extern unsigned int g_Va0130E9F4;
 extern unsigned int g_Va0130E9C0;
@@ -249,7 +249,7 @@ void *MemoryPool::_Allocate(unsigned int size, MemoryPool::AllocType type)
         *large = size;
         LeaveCriticalSection(g_Va0130E9D8);
         if (g_rva0130E9F9)
-            __identifier("?d_008833c0@@YAXXZ")(&g_bfmeRva0130EA10Owner, type, large + 1, size, 0);
+            __identifier("?rva008833C0@Rva008838F0Owner@@QAAXHPAXIPBDZZ")(&g_bfmeRva0130EA10Owner, type, large + 1, size, 0);
         return large + 1;
     }
 
@@ -276,7 +276,7 @@ void *MemoryPool::_Allocate(unsigned int size, MemoryPool::AllocType type)
         memset(block + 1, 0, size);
     LeaveCriticalSection(g_Va0130E9D8);
     if (g_rva0130E9F9)
-        __identifier("?d_008833c0@@YAXXZ")(&g_bfmeRva0130EA10Owner, type, block + 1, size, 0);
+        __identifier("?rva008833C0@Rva008838F0Owner@@QAAXHPAXIPBDZZ")(&g_bfmeRva0130EA10Owner, type, block + 1, size, 0);
     return block + 1;
 }
 #pragma optimize("", on)

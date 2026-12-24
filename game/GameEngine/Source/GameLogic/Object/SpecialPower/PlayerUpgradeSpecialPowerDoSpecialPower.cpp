@@ -13,7 +13,7 @@
 // The loop body is upstream's grant-upgrade shape
 // (inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source/GameLogic/
 // Object/Create/GrantUpgradeCreate.cpp:125): a missing template returns early
-// (retail's je skips finishSpecialPower and lands on the vector destructor),
+// (retail's je skips triggerSpecialPower and lands on the vector destructor),
 // and a player upgrade is granted complete.  The real
 // Module/ObjectModule/BehaviorModule/SpecialPowerModule hierarchy, rather than
 // a flattened `this - 0x10` view, is what puts the startPowerRecharge vtable
@@ -136,8 +136,8 @@ public:
 
 class SpecialPowerModule : public BehaviorModule, public SpecialPowerModuleInterface
 {
-public:
-	void finishSpecialPower(UnsignedInt arg);
+protected:
+	void triggerSpecialPower(const class Coord3D *location);
 };
 
 class PlayerUpgradeSpecialPower : public SpecialPowerModule
@@ -172,5 +172,5 @@ void PlayerUpgradeSpecialPower::doSpecialPower(UnsignedInt)
 		}
 	}
 
-	finishSpecialPower(0);
+	triggerSpecialPower(0);
 }
