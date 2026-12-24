@@ -92418,3 +92418,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
 ?_M_initialize_map@?$_Deque_base@PAPAURva0035D9B0Node@@V?$allocator@PAPAURva0035D9B0Node@@@_STL@@@_STL@@IAEXI@Z,0x000115C7,STLport deque map setup for 4-byte elements; called by 0x0035D9B0 through this thunk to 0x00354890
 ?_M_reallocate_map@?$deque@PAPAURva0035D9B0Node@@V?$allocator@PAPAURva0035D9B0Node@@@_STL@@@_STL@@IAEXI_N@Z,0x0002049B,STLport deque map growth for 4-byte elements; called by 0x0035D9B0 through this thunk to 0x00357170
+?copyStringAt60@Rva0068AEC0Host@@QBE?AVAsciiString@@XZ,0x0068AEC0,abi-view=?copyStringAt60@Rva0068AEC0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ;by-value string getter called from 0x0068C400 through its ILT
