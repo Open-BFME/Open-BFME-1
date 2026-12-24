@@ -23620,5 +23620,15 @@
   "after_sha256": "94480d64185410706d87cc8a738206bb6a8d006cd30487185c86fb14fb7c58a4",
   "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
   "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x005f5570.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/System/FXParticleSystem/QuadDrawModuleDraw_005F5570.cpp",
+  "old_name": "slot4",
+  "new_name": "Rva005F5570Draw",
+  "before_sha256": "1cfa8a770ed81d7609a1ddc1757dd9fc39f0a23130826bf9798e86a11331fb04",
+  "after_sha256": "d60870941ca545950c504fdf31f10b9b4f2fc0cbc5f4cc4265b5c062dab2d4cd",
+  "evidence": "targets/game/reverse/identity_evidence/005f5570-slot-name.md",
+  "reason": "vtable position used as a method name in the draft, replaced by the namespace's address-derived form"
  }
 ]
