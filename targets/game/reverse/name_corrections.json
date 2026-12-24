@@ -23630,5 +23630,25 @@
   "after_sha256": "d60870941ca545950c504fdf31f10b9b4f2fc0cbc5f4cc4265b5c062dab2d4cd",
   "evidence": "targets/game/reverse/identity_evidence/005f5570-slot-name.md",
   "reason": "vtable position used as a method name in the draft, replaced by the namespace's address-derived form"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b5a80.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/BufferedStreamFill006B5A80.cpp",
+  "old_name": "openForEvent",
+  "new_name": "rva00694130",
+  "before_sha256": "1bdf7a04517a046114ffa13f73b04d1fc6a92c17a73348a99fdaa3591f674b05",
+  "after_sha256": "f213bfe2d408351eba951436e1cffc66dd6a75ece5f01553b9aa512c5be7ee7b",
+  "evidence": "targets/game/reverse/identity_evidence/006b5a80-worker-calls.md",
+  "reason": "invented draft name replaced by the name the ledger records for the matched body at the same retail address"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b5a80.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/BufferedStreamFill006B5A80.cpp",
+  "old_name": "openForName",
+  "new_name": "rva00693B90",
+  "before_sha256": "1bdf7a04517a046114ffa13f73b04d1fc6a92c17a73348a99fdaa3591f674b05",
+  "after_sha256": "f213bfe2d408351eba951436e1cffc66dd6a75ece5f01553b9aa512c5be7ee7b",
+  "evidence": "targets/game/reverse/identity_evidence/006b5a80-worker-calls.md",
+  "reason": "invented draft name replaced by the name the ledger records for the matched body at the same retail address"
  }
 ]
