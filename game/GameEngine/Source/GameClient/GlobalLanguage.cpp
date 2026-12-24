@@ -165,13 +165,7 @@ void GlobalLanguage::init( void )
 void GlobalLanguage::reset( void ) {}
 
 
-// ?parseFontFileName@GlobalLanguage@@ present-unmatched
-void GlobalLanguage::parseFontFileName( INI *ini, void * instance, void *store, const void* userData )
-{
-	GlobalLanguage *monkey = (GlobalLanguage *)instance;
-	AsciiString asciiString = ini->getNextAsciiString();
-	monkey->m_localFonts.push_front(asciiString);
-}	 
+// ?parseFontFileName@GlobalLanguage@@SAXPAVINI@@PAX1PBX@Z: retail body 0x0043A3B0 lives in game/masm_dumps/Rva0043A3B0LocalFontFileParser.asm; the Zero Hour body here was a second strong definition.
 
 // ?adjustFontSize@GlobalLanguage@@ present-unmatched
 Int GlobalLanguage::adjustFontSize(Int theFontSize) 

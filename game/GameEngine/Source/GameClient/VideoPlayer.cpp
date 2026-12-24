@@ -320,16 +320,10 @@ void VideoPlayer::remove( VideoStream *stream_to_remove )
 //============================================================================
 // VideoPlayer::removeVideo
 //============================================================================
-// ?removeVideo@VideoPlayer@@UAEXPAUVideo@@@Z present-unmatched
-void VideoPlayer::removeVideo( Video* videoToRemove )
-{
-	for (VecVideoIt it = mVideosAvailableForPlay.begin(); it != mVideosAvailableForPlay.end(); ++it) {
-		if (it->m_internalName == videoToRemove->m_internalName) {
-			mVideosAvailableForPlay.erase(it);
-			return;
-		}
-	}
-}
+// ?removeVideo@VideoPlayer@@UAEXPAUVideo@@@Z: retail body 0x0081CF40 lives in game/GameEngine/Source/GameClient/VideoPlayerRemoveVideo.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the STLport row __copy_ptrs<Video *>; keep it emitted.
+// ?forceVideoPlayerVecVideoErase@@YAXAAV?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@PAUVideo@@@Z absent-from-retail
+void forceVideoPlayerVecVideoErase( VecVideo &videos, VecVideoIt it ) { videos.erase(it); }
 
 //============================================================================
 // VideoPlayer::getNumVideos

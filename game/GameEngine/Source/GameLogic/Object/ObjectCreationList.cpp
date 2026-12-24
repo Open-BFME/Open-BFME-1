@@ -1647,16 +1647,7 @@ ObjectCreationListStore::ObjectCreationListStore()
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/ObjectCreationListStoreDestructorThunk.cpp
-// ??1ObjectCreationListStore@@UAE@XZ present-unmatched
-ObjectCreationListStore::~ObjectCreationListStore()
-{
-	for (ObjectCreationNuggetVector::iterator i = m_nuggets.begin(); i != m_nuggets.end(); ++i)
-	{
-		if (*i)
-			(*i)->deleteInstance();
-	}
-	m_nuggets.clear();
-}
+// ??1ObjectCreationListStore@@UAE@XZ: retail body 0x001DA720 lives in game/GameEngine/Source/GameLogic/Object/ObjectCreationListStoreDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 const ObjectCreationList *ObjectCreationListStore::findObjectCreationList(const char* name) const

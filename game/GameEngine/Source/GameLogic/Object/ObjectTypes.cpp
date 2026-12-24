@@ -166,65 +166,7 @@ void ObjectTypes::crc(Xfer *xfer)
 	* 1: Initial version
 	*/
 // ------------------------------------------------------------------------------------------------
-// ?xfer@ObjectTypes@@ present-unmatched
-void ObjectTypes::xfer(Xfer *xfer)
-{
-
-	// version
-	XferVersion currentVersion = 1;
-	XferVersion version = currentVersion;
-	xfer->xferVersion( &version, currentVersion );
-
-	// list name
-	xfer->xferAsciiString( &m_listName );
-
-	// size of object types vector
-	UnsignedShort objectTypesCount = m_objectTypes.size();
-	xfer->xferUnsignedShort( &objectTypesCount );
-
-	// object types data
-	if( xfer->getXferMode() == XFER_SAVE )
-	{
-
-		// iterate vector
-		AsciiStringVecIt it;
-		for( it = m_objectTypes.begin(); it != m_objectTypes.end(); ++it )
-		{
-
-			// write type name
-			xfer->xferAsciiString( &(*it) );
-
-		}  // end for, it
-
-	}  // end if, save
-	else
-	{
-
-		// sanity, the vector should be empty when loading
-		if( m_objectTypes.empty() == FALSE )
-		{
-
-			DEBUG_CRASH(( "ObjectTypes::xfer - m_objectTypes vector should be emtpy but is not!\n" ));
-			throw SC_INVALID_DATA;
-
-		}  // end if
-
-		// read all data
-		AsciiString typeName;
-		for( UnsignedShort i = 0; i < objectTypesCount; ++i )
-		{
-
-			// read name
-			xfer->xferAsciiString( &typeName );
-
-			// put on vector
-			m_objectTypes.push_back( typeName );
-
-		}  // end for, i
-
-	}  // end else, load
-
-}
+// ?xfer@ObjectTypes@@MAEXPAVXfer@@@Z: retail body 0x001DC690 lives in game/GameEngine/Source/GameLogic/Object/ObjectTypesXfer.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 void ObjectTypes::loadPostProcess()
