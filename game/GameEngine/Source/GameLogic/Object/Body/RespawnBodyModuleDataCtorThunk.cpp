@@ -20,7 +20,7 @@ class RespawnPolicyMember
 public:
     RespawnPolicyMember();
     ~RespawnPolicyMember();
-    void setPolicies(RespawnPolicy first, RespawnPolicy second);
+    void setPoliciesRva0039FBA0(RespawnPolicy first, RespawnPolicy second);
 
 private:
     unsigned int m_value;
@@ -54,7 +54,7 @@ private:
 RespawnBodyModuleData::RespawnBodyModuleData()
     : RespawnBodyModuleDataBase(), m_policy()
 {
-    m_policy.setPolicies(*(const RespawnPolicy *)&KINDOFMASK_NONE,
+    m_policy.setPoliciesRva0039FBA0(*(const RespawnPolicy *)&KINDOFMASK_NONE,
                          *(const RespawnPolicy *)&KINDOFMASK_NONE);
     m_enabled = true;
 }
