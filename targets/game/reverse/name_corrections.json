@@ -24560,5 +24560,25 @@
   "after_sha256": "d7a178dd8eca2de7c572b808869e40d851c4cc685ad3c088fd2f511378e3faf5",
   "evidence": "targets/game/reverse/identity_evidence/008cc690-apt-variable-store.md",
   "reason": "Object parameter type of the matched helper row at 0x008C6460."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002a9850.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdate_triggerAbilityEffect.cpp",
+  "old_name": "Player",
+  "new_name": "Rva000C98C0",
+  "before_sha256": "330191644719230fbadfb0385e703e9fc04181d3c0c87058b2fb94014e82ff30",
+  "after_sha256": "8b09a3028fc652ff2152ac0e471d4e51c2d0043e0ceefad40ef932de72649b53",
+  "evidence": "targets/game/reverse/identity_evidence/002a9850-specialabilityupdate-triggerabilityeffect.md",
+  "reason": "false pair: the attempt called this callee through an address-named function pointer and the new file declares its owner class; no name was replaced"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002a9850.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdate_triggerAbilityEffect.cpp",
+  "old_name": "rvaSlot00",
+  "new_name": "bfmeGo939B",
+  "before_sha256": "330191644719230fbadfb0385e703e9fc04181d3c0c87058b2fb94014e82ff30",
+  "after_sha256": "8b09a3028fc652ff2152ac0e471d4e51c2d0043e0ceefad40ef932de72649b53",
+  "evidence": "targets/game/reverse/identity_evidence/002a9850-specialabilityupdate-triggerabilityeffect.md",
+  "reason": "false pair: the attempt called this callee through an address-named function pointer and the new file declares its owner class; no name was replaced"
  }
 ]

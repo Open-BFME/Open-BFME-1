@@ -173,12 +173,13 @@ public:
 	Bool m_cancelDisguise;
 };
 
-// 0x002A9850 is defined only under ??1WeaponSetSpecialAbilityUpdate@@UAE@XZ
-// (2403-byte row); call it by that defined name. The qualified explicit
-// destructor call keeps static thiscall dispatch (receiver in ECX).
-// Identity is disputed (pin says address-derived method, ilt_oracle said
-// triggerAbilityEffect); this binds the defined name without adjudicating.
-class WeaponSetSpecialAbilityUpdate { public: virtual ~WeaponSetSpecialAbilityUpdate(); };
+// The base method at 0x002A9850; the qualified call keeps the dispatch static.
+class SpecialAbilityUpdate
+{
+protected:
+	virtual void triggerAbilityEffect();
+	friend class ToggleMountedSpecialAbilityUpdate;
+};
 
 class ToggleMountedSpecialAbilityUpdate
 {
@@ -197,7 +198,7 @@ private:
 
 void ToggleMountedSpecialAbilityUpdate::triggerAbilityEffect()
 {
-	((WeaponSetSpecialAbilityUpdate *)this)->WeaponSetSpecialAbilityUpdate::~WeaponSetSpecialAbilityUpdate();
+	((SpecialAbilityUpdate *)this)->SpecialAbilityUpdate::triggerAbilityEffect();
 
 	Object *obj = getObject();
 	if( !obj->getAI()->isIdle() )

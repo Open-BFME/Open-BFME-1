@@ -186,10 +186,13 @@ public:
 
 extern AudioManager *TheAudio;
 
-// 0x002A9850 is defined only under ??1WeaponSetSpecialAbilityUpdate@@UAE@XZ
-// (2403-byte row); call it by that defined name. The qualified explicit
-// destructor call keeps static thiscall dispatch (receiver in ECX).
-class WeaponSetSpecialAbilityUpdate { public: virtual ~WeaponSetSpecialAbilityUpdate(); };
+// The base method at 0x002A9850; the qualified call keeps the dispatch static.
+class SpecialAbilityUpdate
+{
+protected:
+	virtual void triggerAbilityEffect();
+	friend class SpecialDisguiseUpdate;
+};
 
 class SpecialDisguiseUpdate
 {
@@ -212,7 +215,7 @@ private:
 
 void SpecialDisguiseUpdate::triggerAbilityEffect()
 {
-	((WeaponSetSpecialAbilityUpdate *)this)->WeaponSetSpecialAbilityUpdate::~WeaponSetSpecialAbilityUpdate();
+	((SpecialAbilityUpdate *)this)->SpecialAbilityUpdate::triggerAbilityEffect();
 
 	Object *obj = getObject();
 	if( !obj->getAI()->isIdle() || m_state != 1 )

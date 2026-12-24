@@ -95,18 +95,15 @@ public:
 
 extern GameLogic *TheGameLogic;
 
-// 0x002A9850 is defined only under ??1WeaponSetSpecialAbilityUpdate@@UAE@XZ
-// (2403-byte row); call it by that defined name. The qualified explicit
-// destructor call keeps static thiscall dispatch (receiver in ECX).
-// Identity is disputed (pin says address-derived method); this binds the
-// defined name without adjudicating.
-class WeaponSetSpecialAbilityUpdate { public: virtual ~WeaponSetSpecialAbilityUpdate(); };
-
 // Existing matched target-check ABI/name, reached through ILT 0x00008995.
 class SpecialAbilityUpdate
 {
 public:
 	Bool checkTarget(Object *target);
+
+protected:
+	virtual void triggerAbilityEffect(); // 0x002A9850
+	friend class Rva0025E610Owner;
 };
 
 class UpgradeSink
@@ -190,7 +187,7 @@ void Rva0025E610Owner::runAt0025E610()
 	if (m_created)
 		return;
 
-	reinterpret_cast<WeaponSetSpecialAbilityUpdate *>(this)->WeaponSetSpecialAbilityUpdate::~WeaponSetSpecialAbilityUpdate();
+	reinterpret_cast<SpecialAbilityUpdate *>(this)->SpecialAbilityUpdate::triggerAbilityEffect();
 
 	Object *object = m_object;
 	Object *target = TheGameLogic->findObjectByID(m_objectID);

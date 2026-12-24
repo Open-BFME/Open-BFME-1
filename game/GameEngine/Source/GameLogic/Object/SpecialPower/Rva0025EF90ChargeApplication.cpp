@@ -57,15 +57,16 @@ public:
     _STL::list<ObjectID> ids;
 };
 typedef char ListSizeCheck[(sizeof(_STL::list<ObjectID>) == 4) ? 1 : -1];
-// 0x002A9850 is defined only under ??1WeaponSetSpecialAbilityUpdate@@UAE@XZ
-// (2403-byte row); call it by that defined name. The qualified explicit
-// destructor call keeps static thiscall dispatch (receiver in ECX).
-// Identity is disputed (pin says address-derived method); this binds the
-// defined name without adjudicating.
-class WeaponSetSpecialAbilityUpdate { public: virtual ~WeaponSetSpecialAbilityUpdate(); };
+// The base method at 0x002A9850; the qualified call keeps the dispatch static.
+class SpecialAbilityUpdate
+{
+protected:
+	virtual void triggerAbilityEffect();
+	friend class Rva0025EF90Owner;
+};
 void Rva0025EF90Owner::applyCharge()
 {
-    ((WeaponSetSpecialAbilityUpdate *)this)->WeaponSetSpecialAbilityUpdate::~WeaponSetSpecialAbilityUpdate();
+    ((SpecialAbilityUpdate *)this)->SpecialAbilityUpdate::triggerAbilityEffect();
     callAt0025ED50();
     if (!ids.empty()) {
         for (_STL::list<ObjectID>::iterator i=ids.begin(); i!=ids.end(); ++i) {
