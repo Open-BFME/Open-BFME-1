@@ -182,9 +182,9 @@ class Pathfinder
 {
 public:
 	void addObjectToPathfindMap(Object *object);
-	void removePos(Object *object);
+	void rva003E3F70(Object *object);
 	void removeGoal(Object *object);
-	void updatePos(Object *object, const Coord3D *position);
+	Bool rva003E9D80(Object *object, const Coord3D *position);
 	void updateGoal003E9720(Object *object, const Coord3D *position,
 		PathfindLayerEnum layer, const char *file, Int line);
 	Real getLayerHeight(PathfindLayerEnum layer, const Coord3D *position, Coord3D *normal);

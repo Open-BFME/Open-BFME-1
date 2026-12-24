@@ -22,8 +22,8 @@
 // 001BEC40: ECX=Object, one int, writes Object+314, ret 4.
 // 002E4030: ECX=owner singleton at VA 012F060C, Object argument, ret 4.
 // Object::getLayer (ILT 0003A391 -> 001BEC20) returns int EAX, plain ret.
-// Pathfinder methods use ECX=TheAI+0C pointee: removeGoal/removePos ret 4;
-// updatePos ret 8; updateGoal ret 14h. The hub reads only Coord3D.x/y.
+// Pathfinder methods use ECX=TheAI+0C pointee: removeGoal/rva003E3F70 ret 4;
+// rva003E9D80 ret 8; updateGoal ret 14h. The hub reads only Coord3D.x/y.
 // Keep the final owner call OUTSIDE the if/else: VC7.1 then restores EBX
 // before that call in the stationary arm, exactly as retail does at +00C4.
 
@@ -65,8 +65,8 @@ class Pathfinder
 public:
 	void removeGoal(Object *obj);
 	void updateGoal003E9720(Object *obj, const Coord3D *pos, int layer, const char *file, int line);
-	void removePos(Object *obj);
-	void updatePos(Object *obj, const Coord3D *pos);
+	void rva003E3F70(Object *obj);
+	bool rva003E9D80(Object *obj, const Coord3D *pos);
 };
 
 extern void j_0000cb3f();
@@ -184,8 +184,8 @@ void AIUpdateInterface::loadPostProcess()
 			reinterpret_cast<Pathfinder *>(TheAI->m_pathfinderRaw)->updateGoal003E9720(
 				object, posPtr, layer,
 				"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate.cpp", 0x20eb);
-			reinterpret_cast<Pathfinder *>(TheAI->m_pathfinderRaw)->removePos(object);
-			reinterpret_cast<Pathfinder *>(TheAI->m_pathfinderRaw)->updatePos(object, posPtr);
+			reinterpret_cast<Pathfinder *>(TheAI->m_pathfinderRaw)->rva003E3F70(object);
+			reinterpret_cast<Pathfinder *>(TheAI->m_pathfinderRaw)->rva003E9D80(object, posPtr);
 		}
 
 		{

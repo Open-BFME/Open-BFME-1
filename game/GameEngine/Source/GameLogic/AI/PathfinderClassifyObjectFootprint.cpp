@@ -292,7 +292,7 @@ class Pathfinder
 {
 public:
 	void classifyFence(Object *object, Bool insert);
-	void removePos(Object *object);
+	void rva003E3F70(Object *object);
 	void removeGoal(Object *object);
 
 private:
@@ -346,7 +346,7 @@ void Pathfinder::ClassifyObjectFootprint(Object *obj, Bool insert, Bool keepGate
 	}
 	if (!insert)
 	{
-		removePos(obj);
+		rva003E3F70(obj);
 		removeGoal(obj);
 	}
 	if (!((BFMEActionThing *)obj)->isKindOf(7))
