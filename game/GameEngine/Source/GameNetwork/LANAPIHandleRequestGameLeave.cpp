@@ -1,21 +1,11 @@
-// ?handleRequestGameLeave@LANAPI@@IAEXPAULANMessage@@ABUIPAddr@@_N@Z
-// partial score=0.3764 date=2026-12-10
-// ?handleRequestGameLeave@LANAPI@@IAEXPAULANMessage@@ABUIPAddr@@_N@Z
-// partial date=2026-11-04 model=claude-opus-5-5
-// 2026-12-10 (w53 rebuild-corps, claude-opus-5-5): body restructured on the BFME 2
-// rebuild donor (2d1a75fbbfef LANAPIhandlers.cpp:366 handleRequestGameLeave).
-// Retail calls OnGameList (+0x6C) whether or not the Bool removes the game
-// (je at +0x397 lands on the call at +0x3C1); the 11-04 body skipped it, now fixed.
-// GameSlotConnectInfo is a POD zeroed field by field (dword+word) as retail does.
-// Residue unchanged: the entry zero register (xor ebp,ebp) and the lobby-loop
-// rotation. Under /GX instead of /EHsc the entry matches through +0x68 (no zero
-// hoist) but EH states appear in the lobby: 1018 B / 245 diffs, a lead only.
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 //
-// Fresh rewrite from the retail stream (ZH LANAPIhandlers.cpp twin on the BFME
-// ABI; the name is the matched LANAPI::update caller's pin at 0x0068BAC0).
-// 999/999 bytes, shape 0.974, 10 structural differences; see
-// targets/game/reverse/attempt_support/0068bac0-handlerequestgameleave-20261104.md
+// LANAPI::handleRequestGameLeave, 0x0068BAC0. Follows Zero Hour's
+// LANAPIhandlers.cpp. BFME adds the port to the address, the game's own
+// in-progress byte, and a last argument that says whether a listed game is
+// removed. OnGameList is called either way.
+
+#include "ascii_string.h"
 
 typedef int Int;
 typedef unsigned int UnsignedInt;
@@ -27,45 +17,8 @@ typedef bool Bool;
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const WideChar *text);
 
-extern const char g_bfmeEmptyAscii[];
-extern const WideChar BFMEEmptyUnicodeString;
-
-template <typename T> class StringBase
-{
-	friend class AsciiString;
-	friend class UnicodeString;
-
-public:
-	void set(const StringBase<T> &other);
-
-private:
-	struct Header
-	{
-		int m_refCount;
-		unsigned short m_length;
-		unsigned short m_capacity;
-		T m_text[1];
-	};
-
-	StringBase() : m_data(0) {}
-	StringBase(const T *text);
-	StringBase(const StringBase<T> &other);
-	void releaseBuffer();
-
-	Header *m_data;
-};
-
-class AsciiString : private StringBase<char>
-{
-public:
-	AsciiString() : StringBase<char>() {}
-	AsciiString(const char *text) : StringBase<char>(text) {}
-	~AsciiString() { releaseBuffer(); }
-
-	const char *str() const { return m_data ? m_data->m_text : g_bfmeEmptyAscii; }
-};
-
-class UnicodeString : private StringBase<WideChar>
+// The part of UnicodeString used here, with the base class retail has.
+class UnicodeString : public StringBase<WideChar>
 {
 public:
 	static UnicodeString TheEmptyString;
@@ -73,7 +26,7 @@ public:
 	UnicodeString() : StringBase<WideChar>() {}
 	UnicodeString(const WideChar *text) : StringBase<WideChar>(text) {}
 	UnicodeString(const UnicodeString &other) : StringBase<WideChar>(other) {}
-	~UnicodeString() { releaseBuffer(); }
+	~UnicodeString() {}
 
 	UnicodeString &operator=(const UnicodeString &other)
 	{
@@ -81,31 +34,36 @@ public:
 		return *this;
 	}
 
-	const WideChar *str() const { return m_data ? m_data->m_text : &BFMEEmptyUnicodeString; }
-	Int getLength() const { return m_data ? m_data->m_length : 0; }
-
 	void translate(const AsciiString &text);
+
+	static __forceinline Int shorter(Int a, Int b) { return a < b ? a : b; }
+
+	static __forceinline Int compareChars(const WideChar *a, const WideChar *b, Int count)
+	{
+		do
+		{
+			if (count <= 0)
+				return 0;
+			if (*a != *b)
+				return *a - *b;
+			++a;
+			++b;
+			--count;
+		} while (true);
+	}
+
+	static __forceinline Int compareLengths(const WideChar *a, Int aLength, const WideChar *b, Int bLength)
+	{
+		Int count = shorter(aLength, bLength);
+		Int diff = compareChars(a, b, count);
+		if (diff)
+			return diff;
+		return aLength - bLength;
+	}
 
 	__forceinline Int compare(const WideChar *text) const
 	{
-		Int otherLength = text ? wcslen(text) : 0;
-		Int myLength = getLength();
-		const WideChar *mine = str();
-		Int count = myLength < otherLength ? myLength : otherLength;
-		while (count > 0)
-		{
-			if (*mine != *text)
-			{
-				Int diff = *mine - *text;
-				if (diff)
-					return diff;
-				break;
-			}
-			++mine;
-			++text;
-			--count;
-		}
-		return myLength - otherLength;
+		return compareLengths(str(), getLength(), text, text ? wcslen(text) : 0);
 	}
 };
 
@@ -210,7 +168,7 @@ public:
 
 	~LANGameInfo();
 
-	Bool isGameInProgress(void) const { return m_inProgress != 0; }
+	Bool isGameInProgress(void) const { return !!m_inProgress; }
 	IPAddr *getIP(Int player) { return &m_LANSlot[player].m_address; }
 	LANGameSlot *getLANSlot(Int player)
 	{
@@ -304,15 +262,12 @@ protected:
 	LANGameInfo *m_currentGame;				// +0x40
 };
 
-// ?handleRequestGameLeave@LANAPI@@IAEXPAULANMessage@@ABUIPAddr@@_N@Z
 void LANAPI::handleRequestGameLeave(LANMessage *msg, const IPAddr &senderIP, bool removeLobbyGame)
 {
 	LANPlayer *lanPlayer;
-	LANGameInfo *game;
 	if (!m_inLobby && m_currentGame && !m_currentGame->isGameInProgress())
 	{
-		int player;
-		for (player = 0; player < 8; ++player)
+		for (int player = 0; player < 8; ++player)
 		{
 			IPAddr *slotIP = m_currentGame->getIP(player);
 			if (slotIP->m_ip == senderIP.m_ip && slotIP->m_port == senderIP.m_port)
@@ -364,7 +319,7 @@ void LANAPI::handleRequestGameLeave(LANMessage *msg, const IPAddr &senderIP, boo
 	}
 	else if (m_inLobby)
 	{
-		game = m_games;
+		LANGameInfo *game = m_games;
 		while (game != 0)
 		{
 			if (game->getName().compare(msg->GameToLeave.gameName) == 0)
