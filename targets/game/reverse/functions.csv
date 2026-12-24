@@ -37789,7 +37789,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_006f83f0@@YAXXZ,,0x006F83F0,618,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00af83f0
 ?d_006f9a30@@YAXXZ,,0x006F9A30,76,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00af9a30
 ?d_006fb0b0@@YAXXZ,,0x006FB0B0,835,game/gen_asm/d_006f2cc0.asm,matched,gen-dump;ghidra=FUN_00afb0b0
-?d_006fd700@@YAXXZ,,0x006FD700,524,game/gen_asm/d_006fb8e0.asm,matched,gen-dump;ghidra=FUN_00afd700
 ?d_006ff160@@YAXXZ,,0x006FF160,3023,game/gen_asm/d_006fb8e0.asm,matched,gen-dump;ghidra=FUN_00aff160
 ?d_00702920@@YAXXZ,,0x00702920,1057,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00b02920
 ?d_00714810@@YAXXZ,,0x00714810,2290,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00b14810
@@ -173478,3 +173477,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?queueSupplyTruck@AIPlayer@@IAEXXZ,,0x00165D50,2333,game/GameEngine/Source/GameLogic/AI/AIPlayerQueueSupplyTruck.cpp,matched,computer player supply truck queue; donor Zero Hour AIPlayer.cpp;model=claude-opus-5-6;host=vm
 ?rva0069D620@Rva0069F740Owner@@QAE?AURva0069F740Ref@@HH@Z,,0x0069D620,285,game/GameEngineDevice/Source/MilesAudioDevice/Rva0069D620FindSlot.cpp,matched,finds a playing sound by group and inner id;model=claude-opus-5-6;host=vm
 ?rva0060F3C0@BfmeLivingWorldManager@@QAEXXZ,,0x0060F3C0,184,game/GameEngine/Source/GameLogic/LivingWorld/Rva0060F3C0PlaySound.cpp,matched,plays the queued living world audio event then clears the queued name and the pending flag;model=claude-opus-5-6;host=vm
+?build@Rva006FD700CameraTransform@@QAEXPAVMatrix3D@@MM@Z,,0x006FD700,524,game/GameEngineDevice/Source/W3DDevice/GameClient/Rva006FD700CameraTransform.cpp,matched,builds the camera transform from distance and pitch around a blended target point;model=claude-opus-5-6;host=vm
