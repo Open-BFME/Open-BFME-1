@@ -157,14 +157,9 @@ public:
 // Retail 0x012ED700: use the existing data owner; retain the local pointee view.
 extern class ActionManager *TheActionManager;
 
-// ?finishSpecialPower@SpecialPowerModule@@QAEXI@Z is pinned at ILT 0x000251AD,
-// the 5-byte jmp row ?j_000251ad@@YAXXZ (game/gen_small/thunks_017.cpp) whose
-// target is the 1073-byte matched dump ?d_00269c50 (@0x00269C50;
-// pin_consistency re-derives the chain and calls this pin consistent). Retail's
-// call at 0x0025F6C0+0x0173 goes to 0x4251AD, the stub, so binding the name to
-// the stub row is what reproduces that call site until the body itself is
-// reconstructed in clean C++.
-#pragma comment(linker, "/alternatename:?finishSpecialPower@SpecialPowerModule@@QAEXI@Z=?j_000251ad@@YAXXZ")
+// The definition (SpecialPowerModuleTriggerSpecialPower.cpp, 0x00269C50) keys
+// Coord3D as a class, as retail does; this file's shared header keys it as a struct.
+#pragma comment(linker, "/alternatename:?triggerSpecialPower@SpecialPowerModule@@IAEXPBUCoord3D@@@Z=?triggerSpecialPower@SpecialPowerModule@@IAEXPBVCoord3D@@@Z")
 
 class SpecialPowerModule
 {
@@ -172,8 +167,7 @@ class SpecialPowerModule
 protected:
 	void initiateIntentToDoSpecialPower(const Object *targetObj,
 		const Coord3D *targetPos, UnsignedInt commandOptions, UnsignedInt arg4);
-public:
-	void finishSpecialPower(UnsignedInt arg);
+	void triggerSpecialPower(const Coord3D *location);
 };
 
 class GrabPassengerSpecialPower : public SpecialPowerModuleInterface
@@ -234,5 +228,5 @@ void GrabPassengerSpecialPower::doSpecialPowerAtObject(const Object *target, Uns
 	base->initiateIntentToDoSpecialPower(candidate, 0, commandOptions, 0);
 	unsigned char *data = *reinterpret_cast<unsigned char **>(reinterpret_cast<char *>(this) - 0xc);
 	if (data[0xc] == 0)
-		base->finishSpecialPower((UnsignedInt)candidate + 0x38);
+		base->triggerSpecialPower((const Coord3D *)((UnsignedInt)candidate + 0x38));
 }

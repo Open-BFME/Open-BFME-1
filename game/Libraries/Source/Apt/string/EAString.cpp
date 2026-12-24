@@ -70,6 +70,7 @@ public:
 	EAStringC Left(int count) const;
 	char *buffer() const { return reinterpret_cast<char *>(data) + 8; }
 	Bool rva0089F730(const char *suffix);
+	int rva0089E2B0(const char *find, const char *replacement);
 };
 
 Bool EAStringC::rva0089F730(const char *suffix)
@@ -92,14 +93,11 @@ class Rva0089EFE0
 {
 public:
     int method(char value);
-    // Native 503-byte body at RVA0089E2B0: ECX receiver, two C strings,
-    // RET8, and an explicit integral count in EAX on all normal exits.
-    int rva0089E2B0(const char *first, const char *second);
 };
 
 int Rva0089EFE0::method(char value)
 {
     char text[2] = "*";
     text[0] = value;
-    return rva0089E2B0(text, "");
+    return reinterpret_cast<EAStringC *>(this)->rva0089E2B0(text, "");
 }
