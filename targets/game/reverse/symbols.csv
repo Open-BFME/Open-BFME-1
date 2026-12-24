@@ -92492,8 +92492,14 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??1Path@@QAE@XZ,0x0000CA68,abi-view=??1Path@@MAE@XZ;non-virtual view: the movement goal update 0x0027C250 deletes a path with a direct destructor call through this ILT
 ?rva003E17A0@Pathfinder@@QAEPAVPath@@PAVObject@@PBUCoord3D@@@Z,0x0001E6FA,ILT of the undrafted body 0x003E17A0; called by the movement goal update 0x0027C250 which stores the returned path
 ?rva006AEF20@MilesAudioManager@@QAEXPAVXfer@@PAVThingRef@@PAUXferVersion@@@Z,0x0001B009,call target of the exact 0x006B4D30
+_D3DXPlaneFromPointNormal@12,0x009FD37A,d3dx9.lib d3dxmath.obj public dispatch stub in front of c_D3DXPlaneFromPointNormal 0x009FD380; retail slot 0x012DBE28
+_D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; retail slot 0x012DBDFC
 ?_M_insert_overflow@?$vector@URva006A7400VolumePair@@V?$allocator@URva006A7400VolumePair@@@_STL@@@_STL@@IAEXPAURva006A7400VolumePair@@ABU3@ABU__false_type@2@I_N@Z,0x00025987,call target of the exact 0x006B4D30
 ?clear@?$_List_base@VRva0069E7A0AudioRef@@V?$allocator@VRva0069E7A0AudioRef@@@_STL@@@_STL@@QAEXXZ,0x0000E665,call target of the exact 0x006B4D30
+?copyString@Rva006E2220@@QAE?AVAsciiString@@XZ,0x00020388,ILT to 0x006E2220; returns the texture name for the +0x58 holder in 0x006E2AC0
+?copyString@Rva006E2250@@QAE?AVAsciiString@@XZ,0x0004803B,ILT to 0x006E2250; returns the texture name for the +0x5C holder in 0x006E2AC0
+?copyString@Rva006E2280@@QAE?AVAsciiString@@XZ,0x0003B81D,ILT to 0x006E2280; returns the texture name for the +0x60 holder in 0x006E2AC0
+?copyString@Rva006E22B0@@QAE?AVAsciiString@@XZ,0x0000D2D8,ILT to 0x006E22B0; returns the texture name for the +0x64 holder in 0x006E2AC0
 ?doRender@RTS2DScene@@QAEXPAVCameraClass@@@Z,0x0000870B,ILT to 0x00711A80; W3DView::draw renders the 2D scene through it; thunk order CONFIRMED
 ?doRender@RTS3DScene@@QAEXPAVCameraClass@@@Z,0x0003CB23,ILT to 0x007118F0; W3DView::draw renders the 3D scene through it; thunk order CONFIRMED
 ?drawLine@Display@@QAEXMMMMMI@Z,0x0004A35E,ILT to 0x00479E00; shared copy of the inline line drawer (slots +0xB0 +0xB8 +0xDC); thunk order CONFIRMED

@@ -23340,5 +23340,15 @@
   "after_sha256": "6e3d2546d63efef7e1ccb03e459454789cadcc5bae981dd8628ee69400ebb9ee",
   "evidence": "targets/game/reverse/identity_evidence/004c1c30-help-box-names.md",
   "reason": "line pairing only: isEmpty remains in use and the callee at 0x00046C18 is a different function"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006e2ac0.cpp",
+  "new_path": "game/GameEngine/Source/Common/BfmeConv1137Install.cpp",
+  "old_name": "g_va012BA938",
+  "new_name": "Rva006E1BD0",
+  "before_sha256": "a33b5e5056ec253e01b4310a92b86d74352ff44c0e6ba1f3106d4da2c70c0d02",
+  "after_sha256": "b928d6f81c32fbdbc14c1da29d22ccd20e337fa581cec5bc5adfaff1d161cfb0",
+  "evidence": "targets/game/reverse/identity_evidence/006e2ac0-cloud-material-pass.md",
+  "reason": "the dword at 0x012BA938 is the recorded static Rva006E1BD0::s_value; the attempt used a local address label"
  }
 ]
