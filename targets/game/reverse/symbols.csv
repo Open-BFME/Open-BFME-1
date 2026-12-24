@@ -82317,6 +82317,7 @@ name,address,notes
 ?findTemplate@Rva0088B70ThingRegistry@@QAEPBVThingTemplate@@ABVAsciiString@@@Z,0x00028560,ParseObjectDataChunk 0x00088B70 TU-local view of findTemplate thunk
 ?findTemplate@ThingFactory@@QAEPAVThingTemplate@@ABVAsciiString@@@Z,0x00028560,SpawnBehavior retail findTemplate ILT
 ?findTemplate@ThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z,0x00137E80,canonical ThingFactory findTemplate body; const ThingTemplate return proven by ThingFactory.cpp and typed callers
+??0Rva001DB0F0List@@QAE@XZ,0x00048135,retail call from SpawnTownsmenBehavior::update 0x0020CE30; ILT to the two-word clear at 0x001DB0F0 shared by identical bodies
 ?findTemplateInternal@ThingFactory@@QAEPAVThingTemplate@@ABVAsciiString@@@Z,0x00028560,body 0x00137E80; call at 0x000D96DE ecx=TheThingFactory one ref arg; body RET 4 thiscall with ZH findTemplateInternal ***TESTING path and self-recursion at +0xEC; ZH ThingFactory.h:79 findTemplate is inline forwarder
 ?findTerrain@TerrainTypeCollection@@QAEPAVTerrainType@@VAsciiString@@@Z,0x0000DBD9,first of the find-then-create pair in the Terrain block parser; the second call on the same receiver is the already-matched newTerrain and ZH declares findTerrain immediately above it with the same signature
 ?findUpdateModule@Object@@QAEPAVOCLUpdate@@W4NameKeyType@@@Z,0x0002AE23,Open-BFME5 ILT; ?updateContextOCLTimer@ControlBar@@AAEXXZ at 0x004AA980 looks the OCLUpdate module up through it
