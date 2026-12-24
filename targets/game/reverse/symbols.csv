@@ -92696,3 +92696,4 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?setPosition@AudioEventRTS@@QAEXPBVCoord3D@@@Z,0x00001E88,ILT thunk to 0x000B2210 with the class spelling of Coord3D that the thunk order confirms;evidence=targets/game/reverse/identity_evidence/20261223-00396d40-set-rally-point.md
 ?_M_initialize_map@?$_Deque_base@PAPAURva0035D9B0Node@@V?$allocator@PAPAURva0035D9B0Node@@@_STL@@@_STL@@IAEXI@Z,0x000115C7,STLport deque map setup for 4-byte elements; called by 0x0035D9B0 through this thunk to 0x00354890
 ?_M_reallocate_map@?$deque@PAPAURva0035D9B0Node@@V?$allocator@PAPAURva0035D9B0Node@@@_STL@@@_STL@@IAEXI_N@Z,0x0002049B,STLport deque map growth for 4-byte elements; called by 0x0035D9B0 through this thunk to 0x00357170
+?copyStringAt60@Rva0068AEC0Host@@QBE?AVAsciiString@@XZ,0x0068AEC0,abi-view=?copyStringAt60@Rva0068AEC0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ;by-value string getter called from 0x0068C400 through its ILT
