@@ -187,10 +187,10 @@ static GameWindow *curWindow = NULL;  /**< so we can keep track of the input
 // PUBLIC DATA ////////////////////////////////////////////////////////////////
 
 // PRIVATE PROTOTYPES /////////////////////////////////////////////////////////
-extern void GadgetTextEntrySetCursorPosition( GameWindow *window, UnsignedInt pos );
+extern void GadgetTextEntrySetCursorPositionRva004BE210( GameWindow *window, UnsignedInt pos );
 // Nothing defines this name; its pin is the five-byte ILT ?j_000148a8@@YAXXZ
 // (game/gen_small/thunks_009.cpp, matched gen-thunk, target 0x008be210), so bind it there.
-#pragma comment(linker, "/alternatename:?GadgetTextEntrySetCursorPosition@@YAXPAVGameWindow@@I@Z=?j_000148a8@@YAXXZ")
+#pragma comment(linker, "/alternatename:?GadgetTextEntrySetCursorPositionRva004BE210@@YAXPAVGameWindow@@I@Z=?j_000148a8@@YAXXZ")
 
 
 // PRIVATE FUNCTIONS //////////////////////////////////////////////////////////
@@ -458,9 +458,9 @@ WindowMsgHandledType GadgetTextEntrySystem( GameWindow *window, UnsignedInt msg,
 			const UnicodeString* ustr = (const UnicodeString*)mData1;
 			((BfmeTextEntryDisplayString *)e->text)->setText( *ustr );
 			if( TheWindowManager->winGetFocus() == window )
-				GadgetTextEntrySetCursorPosition( window, ((BfmeUnicodeStringData *)ustr)->data ? ((BfmeUnicodeStringData *)ustr)->data[2] : 0 );
+				GadgetTextEntrySetCursorPositionRva004BE210( window, ((BfmeUnicodeStringData *)ustr)->data ? ((BfmeUnicodeStringData *)ustr)->data[2] : 0 );
 			else
-				GadgetTextEntrySetCursorPosition( window, 0 );
+				GadgetTextEntrySetCursorPositionRva004BE210( window, 0 );
 			((BfmeTextEntryDisplayString *)e->constructText)->setText( UnicodeString::TheEmptyString );
 			e->conCharPos = e->charPos;
 			e->unknown20 = 0;
@@ -512,7 +512,7 @@ WindowMsgHandledType GadgetTextEntrySystem( GameWindow *window, UnsignedInt msg,
 																			GEM_EDIT_DONE,
 																			(WindowMsgData)window, 1 );
 				}
-				GadgetTextEntrySetCursorPosition( window, ((BfmeTextEntryDisplayString *)e->text)->getTextLength() );
+				GadgetTextEntrySetCursorPositionRva004BE210( window, ((BfmeTextEntryDisplayString *)e->text)->getTextLength() );
 				e->conCharPos = e->charPos;
 				BitClear( instData->m_state, WIN_STATE_SELECTED );
 				BitClear( instData->m_state, WIN_STATE_HILITED );
@@ -528,7 +528,7 @@ WindowMsgHandledType GadgetTextEntrySystem( GameWindow *window, UnsignedInt msg,
 			}
 			else
 			{
-				GadgetTextEntrySetCursorPosition( window, ((BfmeTextEntryDisplayString *)e->text)->getTextLength() );
+				GadgetTextEntrySetCursorPositionRva004BE210( window, ((BfmeTextEntryDisplayString *)e->text)->getTextLength() );
 				e->conCharPos = 0;
 				curWindow = window;
 				/// @todo need to enable this for IME support

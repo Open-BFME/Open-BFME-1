@@ -13289,7 +13289,7 @@ name,address,notes
 ?GadgetStaticTextSetText@@YAXPAVGameWindow@@VUnicodeString@@@Z,0x0002C16F
 ?GadgetTabControlShowSubPane@@YAXPAVGameWindow@@H@Z,0x00008936
 ?GadgetTextEntryGetText@@YA?AVUnicodeString@@PAVGameWindow@@@Z,0x000220B1,HostDirectConnectGame calls the incremental-link thunk
-?GadgetTextEntrySetCursorPosition@@YAXPAVGameWindow@@I@Z,0x000148A8,BFME text-entry cursor helper thunk called by 0x004BE9C0
+?GadgetTextEntrySetCursorPositionRva004BE210@@YAXPAVGameWindow@@I@Z,0x000148A8,ILT thunk to 0x004BE210; address-qualified because the ILT order contradicts the plain name
 ?GadgetTextEntrySetFont@@YAXPAVGameWindow@@PAVGameFont@@@Z,0x0003CBCD,Open-BFME5 ILT thunk to the body already matched at 0x004BE0A0; ?winSetFont@GameWindow@@UAEXPAVGameFont@@@Z at 0x00478550 dispatches to it on the matching style bit
 ?GadgetTextEntrySetText@@YAXPAVGameWindow@@VScoreScreenRvaUnicodeString@@@Z,0x0000C874,ILT thunk to 0x0047E5B0; ScoreScreenSystem 0x004E5420 +0x1FB and +0x406 pass the retail-layout UnicodeString view by value to GadgetTextEntrySetText through this ILT thunk
 ?GadgetTextEntrySetText@@YAXPAVGameWindow@@VUnicodeString@@@Z,0x0000C874,retail Skirmish onInitGadget call uses the 0x0047E5B0 ILT
