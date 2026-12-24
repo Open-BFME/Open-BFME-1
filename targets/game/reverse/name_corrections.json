@@ -22790,5 +22790,35 @@
   "after_sha256": "8841810d445a01d0348615039b5bbf37796d6cd51b25f733af5d9352658f6084",
   "evidence": "targets/game/reverse/identity_evidence/00778590-model-state-names.md",
   "reason": "ledger spelling of the awaken debug global class and of the C helper symbol"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00925860.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WW3D2/MeshGeometryDeformedVertices.cpp",
+  "old_name": "pad_00",
+  "new_name": "m_pad0",
+  "before_sha256": "82a89240bb981c1bc86954fb0b004d5f4cccc8844e5a02ec9aff5966c8b9ded3",
+  "after_sha256": "299b454eb5e6b151dd2671a6d9567824915e7ce0cf8b5f4f09718336cb1ae4bd",
+  "evidence": "targets/game/reverse/identity_evidence/00925d10-00925860-mesh-deform-pairing.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with the source of its near twin. The evidence file explains it."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00925860.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WW3D2/MeshGeometryDeformedVertices.cpp",
+  "old_name": "pad_2c",
+  "new_name": "m_pad1",
+  "before_sha256": "82a89240bb981c1bc86954fb0b004d5f4cccc8844e5a02ec9aff5966c8b9ded3",
+  "after_sha256": "299b454eb5e6b151dd2671a6d9567824915e7ce0cf8b5f4f09718336cb1ae4bd",
+  "evidence": "targets/game/reverse/identity_evidence/00925d10-00925860-mesh-deform-pairing.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with the source of its near twin. The evidence file explains it."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00925860.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WW3D2/MeshGeometryDeformedVertices.cpp",
+  "old_name": "pad_38",
+  "new_name": "m_pad2",
+  "before_sha256": "82a89240bb981c1bc86954fb0b004d5f4cccc8844e5a02ec9aff5966c8b9ded3",
+  "after_sha256": "299b454eb5e6b151dd2671a6d9567824915e7ce0cf8b5f4f09718336cb1ae4bd",
+  "evidence": "targets/game/reverse/identity_evidence/00925d10-00925860-mesh-deform-pairing.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with the source of its near twin. The evidence file explains it."
  }
 ]
