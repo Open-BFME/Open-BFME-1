@@ -92583,3 +92583,5 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva0061E9C0@GameInfo@@QAEXH@Z,0x0001C78D,ILT thunk to the +0x48 setter 0x0061E9C0; called by 0x0068EF70
 ?assign00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called by 0x006AEF20
 ?setSeed@GameInfo@@QAEXI@Z,0x0001F4A6,ILT thunk to the +0x4C setter 0x0061E9D0; called by 0x0068EF70; tools/ilt_oracle.py confirms the name
+??0Rva006910F0Handle@@QAE@ABV0@@Z,0x0003834D,ILT thunk to the file reference copy constructor 0x00691110; called by 0x006B9500
+?erase@?$list@PAURva006B9320Request@@V?$allocator@PAURva006B9320Request@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAURva006B9320Request@@U?$_Nonconst_traits@PAURva006B9320Request@@@_STL@@@2@U32@@Z,0x00007CE3,ILT thunk to the pointer-list erase 0x0069B5D0; called by 0x006B9500
