@@ -37957,7 +37957,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008b64e0@@YAXXZ,,0x008B64E0,65,game/GameEngine/Source/Common/LeapYearPredicateThunk.cpp,matched,object-symbol=?isLeapYear@@YG_NH@Z;Open-BFME5 clean C++ Gregorian leap-year predicate
 ?d_008b65e0@@YAXXZ,,0x008B65E0,207,game/gen_asm/d_008af650.asm,matched,gen-dump;ghidra=FUN_00cb65e0
 ?d_008b8e70@@YAXXZ,,0x008B8E70,267,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00cb8e70
-?d_008b9080@@YAXXZ,,0x008B9080,107,game/gen_asm/d_008a5160.asm,matched,gen-dump;int3-carved start=int3-aligned end=ret+int3 refs=0
 ?d_008bb1a0@@YAXXZ,,0x008BB1A0,96,game/GameEngine/Source/Common/Rva8BB1A0BoundsCheckThunk.cpp,matched,object-symbol=?contains@Rva8BB1A0BoundsCheckThunk@@QAE_NPAURva8BB1A0BoundsSource@@PAX@Z;Open-BFME5 clean C++ bounds check
 ?d_008bc120@@YAXXZ,,0x008BC120,544,game/gen_asm/d_008b9460.asm,matched,gen-dump;ghidra=FUN_00cbc120
 ?d_008bde60@@YAXXZ,,0x008BDE60,1117,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=jmp+int3 callers=0;ghidra=FUN_00cbde60
@@ -173471,3 +173470,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?get_deformed_vertices@MeshGeometryClass@@IAEXPAVVector3@@0PBVHTreeClass@@@Z,,0x00925D10,1634,game/Libraries/Source/WWVegas/WW3D2/MeshGeometryDeformedVertices.cpp,matched,MeshGeometryClass::get_deformed_vertices with positions and normals; runs over bone links and percent weights;model=claude-opus-5-6;host=vm
 ?get_deformed_vertices@MeshGeometryClass@@IAEXPAVVector3@@PBVHTreeClass@@@Z,,0x00925860,1199,game/Libraries/Source/WWVegas/WW3D2/MeshGeometryDeformedPositions.cpp,matched,MeshGeometryClass::get_deformed_vertices with positions only; runs over bone links and percent weights; body ends in ret 8 at 0x00925D0C;model=claude-opus-5-6;host=vm
 ?unlinkAfterQuery@BfmeQuery1279@@QAEXPAUBfmeQueryNode1279@@@Z,,0x008BD760,71,game/Libraries/Source/Apt/Rva008BD760UnlinkAfterQuery.cpp,matched,Apt display list: query a node by key then unlink it from its prev and next links;model=claude-opus-5-6;host=vm
+?sMethod_shift@AptArray@@SAPAVAptValue@@PAV2@H@Z,,0x008B9080,107,game/Libraries/Source/Apt/AptArrayShift.cpp,matched,Apt script array shift: takes the first element off and moves the rest down; BFME 2 matched function of the same name;model=claude-opus-5-6;host=vm
