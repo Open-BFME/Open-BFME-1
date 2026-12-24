@@ -148,7 +148,7 @@ public:
 	BfmeThingCGF(BfmeOwnerCGF *owner) : m_owner(owner) {}
 	void bfmeTwoCGF(void *xfer);
 	BfmeOwnerCGF *m_owner;
-	_STL::vector<Int> m_values;
+	_STL::vector<Real> m_values;
 	ObjectID m_id;
 };
 struct Timer

@@ -1,4 +1,4 @@
-// ?render@Rva0090FEE0Renderer@@QAEXI@Z
+// ?render@Gen0090F680@@QAEXI@Z
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/Wwutil /Igame/Libraries/Source/WWVegas/WWDownload /Igame/Libraries/Source/Compression /Igame/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/shims/sweep
 // Retail 0x0090FEE0, 3619 bytes. Submits up to 512 quads at a time from four
 // shared vertex buffers (positions +0, colours +4, normals +8, texture
@@ -22,7 +22,7 @@
 extern bool Rva012D6D75;
 extern DX8IndexBufferClass *Rva01341214IndexBuffer;
 extern SortingIndexBufferClass *Rva01341218SortingIndexBuffer;
-class Rva0090FEE0Renderer {
+class Gen0090F680 {
 public:
  void render(unsigned);
  ShareBufferClass<Vector3> *Positions;
@@ -173,7 +173,7 @@ static __forceinline void CopyPointUVs(void *dst,int stride,const PointUVPair *s
 {
  for(;count;--count){((PointUVPair*)dst)->a=src->a;((PointUVPair*)dst)->b=src->b;++src;dst=(char*)dst+stride;}
 }
-void Rva0090FEE0Renderer::render(unsigned)
+void Gen0090F680::render(unsigned)
 {
  if(Count==0)return;
  Shader.Set_Primary_Gradient(static_cast<ShaderClass::PriGradientType>(6));

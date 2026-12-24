@@ -79,13 +79,20 @@ public:
 
 extern GameTextInterface *TheGameText;
 
-class BfmeMainMenuState
+// The firewall helper; layout as in BfmeThingTTDAppIsEnabled.cpp (0x00690B70).
+class BfmeThingTTD
 {
 public:
-	bool isReady();
+	bool applicationIsEnabled();
 
-private:
-	char m_unmodelled[ 8 ];
+	const unsigned short *m_name;
+	const unsigned short *m_imageFileName;
+	bool m_initialized;
+	bool m_applicationEnabled;
+	bool m_firewallEnabled;
+	char m_pad0b;
+	long m_comResult;
+	void *m_profile;
 };
 
 struct Rva00579160Manager
@@ -106,8 +113,7 @@ private:
 	char m_unmodelled[ 0x250 ];
 	void *m_target;
 	char m_padding[ 0x14 ];
-	BfmeMainMenuState m_state;
-	bool m_enabled;
+	BfmeThingTTD m_firewall;
 };
 
 void BfmeAptScreenMainMenu::rva0051DB30MultiplayerButtonPressed( const char *name )
@@ -115,9 +121,9 @@ void BfmeAptScreenMainMenu::rva0051DB30MultiplayerButtonPressed( const char *nam
 	(void)name;
 	// The two direct starts each call fire() on their own. The compiler merges them,
 	// but both count when it hands out scratch registers for the texts below.
-	if( m_enabled )
+	if( m_firewall.m_initialized )
 	{
-		if( m_state.isReady() )
+		if( m_firewall.applicationIsEnabled() )
 		{
 			Rva00579160TheManager->fire(
 				m_target, "StartMultiplayerNav", 0, 0, 0, 0, 0, 0 );
