@@ -1,8 +1,13 @@
-// ?rva006164e0@BfmeLivingWorldManager@@QAEXXZ
-// partial score=0.46 date=2026-09-24
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/sweep /Iinputs/reference/shims/stringinline /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
-// Retail RVA 0x006164E0, 1010 bytes.  Manager fields and both spawned object layouts are address-derived.
 // stlport
+//
+// Doom rays and doom clouds of the living world map, retail 0x006164E0, 1010 bytes.
+//
+// Loads one ray model per level (1, 2, 4, ...) and hides it, then places the cloud
+// models at random positions between two corners, each with random fade times.
+//
+// Reference: the BFME 2 body in Open-BFME-2 LivingWorldManagerDoomSetup.cpp. Manager
+// fields and both visual layouts are address-derived.
 
 #define _STLP_NO_EXCEPTIONS 1
 #include <vector>
@@ -17,23 +22,32 @@ public:
 	static float Random_Float();
 };
 
-class StringBaseNarrowBG_Rva0060BBD0
-{
-protected:
-	StringBaseNarrowBG_Rva0060BBD0(const char *text);
-	StringBaseNarrowBG_Rva0060BBD0(const StringBaseNarrowBG_Rva0060BBD0 &other);
-	~StringBaseNarrowBG_Rva0060BBD0();
-	char *m_data;
-};
-
-class AsciiStringBG_Rva0060BBD0 : public StringBaseNarrowBG_Rva0060BBD0
+// The matched constructor at 0x0060BBD0 is recorded with this name for its argument.
+class AsciiStringBG_Rva0060BBD0
 {
 public:
-	AsciiStringBG_Rva0060BBD0(const char *text)
-		: StringBaseNarrowBG_Rva0060BBD0(text) {}
-	AsciiStringBG_Rva0060BBD0(const AsciiStringBG_Rva0060BBD0 &other)
-		: StringBaseNarrowBG_Rva0060BBD0(other) {}
+	AsciiStringBG_Rva0060BBD0(const char *text) : m_text(text) {}
+	AsciiStringBG_Rva0060BBD0(const AsciiStringBG_Rva0060BBD0 &other) : m_text(other.m_text) {}
 	~AsciiStringBG_Rva0060BBD0() {}
+
+private:
+	AsciiString m_text;
+};
+
+// Passed by value through a user-written copy constructor.
+struct DoomPosition
+{
+	DoomPosition() {}
+	DoomPosition(const DoomPosition &other) : x(other.x), y(other.y), z(other.z) {}
+	float x, y, z;
+};
+
+// Copied one coordinate at a time, so the unused z of both corners is never read.
+struct DoomBound
+{
+	__forceinline DoomBound() {}
+	__forceinline DoomBound(const DoomBound &other) { x = other.x; y = other.y; z = other.z; }
+	float x, y, z;
 };
 
 class RenderObjClass
@@ -70,7 +84,7 @@ public:
 };
 
 void Rva00739B30(RenderObjClass *object, bool geometry);
-void __cdecl bfmeReportGN(void *object, void *red, void *green, void *blue);
+bool Rva007397E0(void *object, float red, float green, float blue);
 
 class Rva0060BEB0Object
 {
@@ -83,12 +97,10 @@ public:
 	char m_pad0c[0x1c];
 	int m_field28;
 	char m_pad2c[0x60];
-	int m_field8c;
-	Coord3D m_field94;
-	char m_padA0[4];
-	int m_fieldA0;
-	int m_fieldA4;
-	int m_fieldA8;
+	float m_opacity;
+	char m_pad90[4];
+	Coord3D m_scale;
+	char m_padA0[12];
 };
 
 class Rva0060BBD0
@@ -101,7 +113,7 @@ public:
 	virtual void slot10();
 	virtual void slot14();
 	virtual void slot18();
-	virtual void slot1c(Coord3D position);
+	virtual void slot1c(DoomPosition position);
 	Rva0060BBD0(AsciiStringBG_Rva0060BBD0 name);
 
 	char m_pad04[4];
@@ -154,6 +166,9 @@ public:
 	virtual void slot28(RenderObjClass *object);
 };
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+
 extern Gen_00609320 *g_bfmeStateDF;
 
 class BfmeItemAM;
@@ -166,94 +181,100 @@ public:
 
 private:
 	char m_pad00[0x28];
-	float m_field28;
+	float m_cloudZ;
 	char m_pad2c[0x94];
-	AsciiString m_nameC0;
+	AsciiString m_rayModel;
 	char m_padC4[0x10];
-	Coord3D m_coordD4;
-	int m_fieldE0;
-	int m_fieldE4;
+	Coord3D m_rayScale;
+	float m_rayOpacity;
+	int m_rayLevels;
 	char m_padE8[0x14];
-	AsciiString m_nameFC;
+	AsciiString m_cloudModel;
 	int m_field100;
-	int m_field104;
-	float m_field108;
-	float m_field10c;
-	int m_field110;
-	float m_field114;
-	float m_field118;
-	int m_field11c;
-	int m_field120;
+	int m_cloudCount;
+	DoomBound m_cloudMin;
+	DoomBound m_cloudMax;
+	int m_cloudSpread;
 	char m_pad124[0x1c];
-	float m_field140;
+	float m_cloudScale;
 	char m_pad144[0xfc];
-	_STL::vector<Rva0060BBD0 *> m_primary;
-	_STL::vector<Rva0060BEB0Object *> m_secondary;
+	_STL::vector<Rva0060BBD0 *> m_clouds;
+	_STL::vector<Rva0060BEB0Object *> m_rays;
 };
 
-static float retailFloat(unsigned int address)
+// Common head of the two visual classes.
+struct DoomVisualHead
 {
-	return *reinterpret_cast<const float *>(address);
-}
+	virtual void slot00();
+	int m_4;
+	RenderObjClass *m_renderObject;
+
+	RenderObjClass *getRenderObject() const { return m_renderObject; }
+};
 
 void BfmeLivingWorldManager::rva006164e0()
 {
-	int batchSize = 1;
-	int remaining;
-	if (m_fieldE4 > 0)
+	Rva0060BEB0Object *visual;
+	int count = 1;
+	int level;
+	for (level = m_rayLevels; level > 0; --level)
 	{
-		remaining = m_fieldE4;
-		do
+		for (int index = 0; index < count; ++index)
 		{
-			int index = 0;
-			while (index < batchSize)
+			char name[64];
+			sprintf(name, "doomRays%02d", index);
+			visual = new Rva0060BEB0Object(AsciiString(name));
+			Rva0060BEB0Object *entry = visual;
+			// Read through the common head: retail keeps these reads behind the stores.
+			DoomVisualHead *head = reinterpret_cast<DoomVisualHead *>(entry);
+			if (visual->createRenderObject(m_rayModel))
 			{
-				char buffer[60];
-				sprintf(buffer, "doomRays%02d", index);
-				Rva0060BEB0Object *object = new Rva0060BEB0Object(AsciiString(buffer));
-				if (object->createRenderObject(m_nameC0) != 0)
-				{
-					Rva00739B30(object->m_renderObject, false);
-					bfmeReportGN(object->m_renderObject, (object->m_field28 = 1, 0), 0, 0);
-						object->m_renderObject->renderSlot100(true);
-					object->m_field94 = m_coordD4;
-					object->m_field8c = m_fieldE0;
-					g_bfmeStateDF->slot28(object->m_renderObject);
-					m_secondary.push_back(object);
-				}
-				++index;
+				Rva00739B30(head->getRenderObject(), false);
+				entry->m_field28 = 1;
+				Rva007397E0(head->getRenderObject(), 0.0f, 0.0f, 0.0f);
+				head->getRenderObject()->renderSlot100(true);
+				entry->m_scale = m_rayScale;
+				visual->m_opacity = m_rayOpacity;
+				g_bfmeStateDF->slot28(head->getRenderObject());
+				m_rays.push_back(entry);
 			}
-			batchSize += batchSize;
 		}
-		while (--remaining != 0);
+		count *= 2;
 	}
 
-	remaining = 0;
-	while (remaining < m_field104)
+	DoomBound lo = m_cloudMin;
+	DoomBound hi = m_cloudMax;
+	int spread = m_cloudSpread;
+	for (int j = 0; j < m_cloudCount; ++j)
 	{
-		char buffer[64];
-		sprintf(buffer, "doomCloud%02d", remaining);
-		Rva0060BBD0 *object = new Rva0060BBD0(AsciiStringBG_Rva0060BBD0(buffer));
-		if (object->createRenderObject(m_nameFC) != 0)
+		char name[64];
+		sprintf(name, "doomCloud%02d", j);
+		Rva0060BBD0 *visual = new Rva0060BBD0(AsciiStringBG_Rva0060BBD0(name));
+		Rva0060BBD0 *entry = visual;
+		DoomVisualHead *head = reinterpret_cast<DoomVisualHead *>(entry);
+		if (visual->createRenderObject(m_cloudModel))
 		{
-			Rva00739B30(object->m_renderObject, false);
-			Coord3D position;
-			position.x = WWMath::Random_Float() * (m_field10c - m_field108) + m_field108;
-			position.y = WWMath::Random_Float() * (m_field118 - m_field114) + m_field114;
-			position.z = m_field28;
-			int offset = (int)(WWMath::Random_Float() * (float)m_field120 * retailFloat(0x01095f98));
-			object->slot1c(position);
-			object->m_field7c = 1;
-			object->m_renderObject->renderSlot100(false);
-			int left = offset + (int)((WWMath::Random_Float() * retailFloat(0x01116b88) + retailFloat(0x01080bbc)) * batchSize);
-			int right = offset + (int)((WWMath::Random_Float() * retailFloat(0x01116b84) + retailFloat(0x01094a60)) * batchSize);
-			int bottom = offset + (int)((WWMath::Random_Float() * retailFloat(0x01116b80) + retailFloat(0x0109f748)) * batchSize);
-			reinterpret_cast<BfmeThingDY *>(object)->bfmeSetRectDY(offset, left, right, bottom, 1);
-			reinterpret_cast<BfmeAnimationHolder *>(object)->applyScalePayload(m_field140);
-			g_bfmeStateDF->slot28(object->m_renderObject);
-			m_primary.push_back(object);
-			rva00616240(reinterpret_cast<BfmeItemAM *>(object), 3, 0);
+			Rva00739B30(head->getRenderObject(), false);
+			DoomPosition position;
+			position.x = WWMath::Random_Float() * (hi.x - lo.x) + lo.x;
+			position.y = WWMath::Random_Float() * (hi.y - lo.y) + lo.y;
+			position.z = m_cloudZ;
+			float range = (float)spread;
+			int base = (int)(WWMath::Random_Float() * range * 0.3f);
+			visual->slot1c(position);
+			entry->m_field7c = 1;
+			visual->m_renderObject->renderSlot100(false);
+			int a = (int)((WWMath::Random_Float() * (0.35f - 0.2f) + 0.2f) * range) + base;
+			int b = (int)((WWMath::Random_Float() * (0.6f - 0.4f) + 0.4f) * range) + base;
+			int c = (int)((WWMath::Random_Float() * (0.9f - 0.75f) + 0.75f) * range) + base;
+			reinterpret_cast<BfmeThingDY *>(visual)->bfmeSetRectDY(base, a, b, c, 1);
+			reinterpret_cast<BfmeAnimationHolder *>(visual)->applyScalePayload(m_cloudScale);
+			Gen_00609320 *scene = g_bfmeStateDF;
+			_ReadWriteBarrier();
+			RenderObjClass *renderObject = visual->m_renderObject;
+			scene->slot28(renderObject);
+			m_clouds.push_back(entry);
+			rva00616240(reinterpret_cast<BfmeItemAM *>(visual), 3, 0);
 		}
-		++remaining;
 	}
 }
