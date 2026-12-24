@@ -1,0 +1,7 @@
+# 0x004A4240: command availability check and the names around it
+
+- Callers reach the body through ILT 0x000414D4 with five stack arguments (`ret 14h`): command button, window, object, `Real *` and a force flag. It returns one of eight availability values and calls itself with the flag set, as `ControlBar::getCommandAvailability` does in Zero Hour and in BFME 2.
+- `tools/ilt_oracle.py check` contradicts `?getCommandAvailability@ControlBar@@IBE?AW4CommandAvailability@@PBVCommandButton@@PAVGameWindow@@PAVObject@@PAM_N@Z` at 0x000414D4. The row therefore keeps the spelling pinned in `symbols.csv` and already used by `ControlBarUpdateContextCommand.cpp`: `?call@BfmeRva004A4240CommandAvailabilityView@@QBEHPBVCommandButton@@PAVGameWindow@@PAVObject@@PAM_N@Z`. The attempt's `ControlBar` was the Zero Hour owner for the role.
+- The call at 0x004A4505 reaches ILT 0x00021CC9 and body 0x004A3AB0, whose matched row is `?getSomething@BfmeThing4A3AB0@@QBE?AUBfmeSix4A3AB0@@XZ`. The attempt's `CastleQueryKey004A3AB0` was its own label for that return type.
+- The function pointer pushed at 0x004A4534 is ILT 0x0002C11F to body 0x004A3B70, whose matched row is `?bfmeGoLB@@YAHPAVBfmeOwnerLB@@PAUBfmeThingLB@@@Z`. The attempt's `castleQueryCallback0002C11F` was a label.
+- The calls at 0x004A4F55 and 0x004A4F81 reach ILT 0x00015E51 and body 0x004A3C00, whose matched row returns `BFMERetailStringBase<char>` by value: `?copyStringAt184@Rva004A3C00Host@@QAE?AV?$BFMERetailStringBase@D@@XZ`. The attempt had `AsciiString` there.

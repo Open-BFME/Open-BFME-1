@@ -10306,7 +10306,6 @@ name,address,notes
 ??8@YAHABVMatrix4@@0@Z,0x00B01950,retail operator!= 0x00B01A50 calls 0x00B01950 (REL32); that body is matched as game matrix4.cpp object-symbol ??8@YAHABVMatrix4@@0@Z (BFME Matrix4 spelling)
 ??8@YAHABVMatrix4x4@@0@Z,0x00B01950,zh-sweep callee pin derived from retail REL32 displacement
 ??8@YA_NABUGen_t_00642f90_m12cd@@0@Z,0x008574E0,family-emit payload member
-??8@YA_NABUGen_t_008c3e50_m12cd@@0@Z,0x008B0EE0,family-emit payload member
 ??8BfmeAttributePlainBlock@@QBE_NABU0@@Z,0x00010604,Open-BFME5 attribute plain block equality ILT
 ??8Gen_t_0039e9d0_p128pod@@QBE_NABV0@@Z,0x000063F7,Gen00043699 attribute equality call in the attribute interner
 ??9?$BitFlags@$0FG@@@QBE_NABV0@@Z,0x00022C5A,Object::setStatus BitFlags<86> inequality ILT
@@ -77527,7 +77526,6 @@ name,address,notes
 ?bfmeClearWVUY@BfmeStrWVUY@@AAEXXZ,0x008881D0,pin
 ?bfmeClearYK@BfmeStringYK@@QAEXXZ,0x00887940
 ?bfmeClearZJ@BfmeBaseZJ@@QAEXXZ,0x00041970
-?bfmeClipSegment6DF730@BfmePolygon6DF1F0@@QBEDPBUBfmeCoord6DF1F0@@0PAU2@H@Z,0x0000C9AA,"address-derived four-argument clip called by the 0x006DF730 retail body on the +0x1C pointer; the thunk targets 0x0018FBF0, in the same block as the two pinned predicates (0x0018F8A0, 0x0018FA20) and the pinned centre-point getter (0x0018F790) reached through the same field"
 ?bfmeClose1086@BfmeD1086@@QAEXXZ,0x008F7B30,pin
 ?bfmeClose1222@BfmeSub1222@@QAEXXZ,0x0089C880,pin
 ?bfmeClose1280@BfmeE1280@@QAEXXZ,0x00042A32,pin
@@ -81713,7 +81711,8 @@ name,address,notes
 ?dlink_removeFrom_TeamMemberList@Object@@QAEXPAPAV1@@Z,0x001BD490,MAKE_DLINK unlink body; unlinks Object +0x25C/+0x260 and writes *pListHead
 ?doCall@BfmeSub204_2C0@@QAEXH@Z,0x00016DF1,pin
 ?doCommandButton@BfmeObjectDoCommandButton@@QAEXPBVCommandButton@@HH@Z,0x000063CF,alias of the three-argument Object spelling pinned at the same ILT; ScriptActions.cpp reaches it through a view because the reference header declares the two-argument form
-?doCommandButton@Object@@QAEXPBVCommandButton@@HH@Z,0x000063CF,Object::doCommandButton via ILT thunk
+?doCommandButton@Object@@QAEXPBVCommandButton@@HH@Z,0x000063CF,abi-view=?doCommandButton@Object@@QAEXPBVCommandButton@@W4CommandSourceType@@_N@Z;Object::doCommandButton via ILT thunk
+?doCommandButton@Object@@QAEXPBVCommandButton@@W4CommandSourceType@@_N@Z,0x000063CF,ILT thunk to body 0x001D1020; ilt_oracle CONFIRMED; EA evidence names the body Object::doCommandButton and its siblings AtObject and AtPosition carry the same CommandSourceType and bool tail
 ?doCommandButtonAtObject@Object@@QAEXPBVCommandButton@@PAV1@W4CommandSourceType@@_N@Z,0x00033AA0,Open-BFME5 ILT thunk to body 0x001D1D10; the four-argument BFME form ?groupDoCommandButtonAtObject@AIGroup@@QAEXPBVCommandButton@@PAVObject@@W4CommandSourceType@@@Z at 0x00150F90 calls with a false fourth
 ?doCommandButtonAtPosition@Object@@QAEXPBVCommandButton@@PBUCoord3D@@W4CommandSourceType@@_N@Z,0x00026EF4,Open-BFME5 ILT thunk to body 0x001D1FA0; the four-argument BFME form ?groupDoCommandButtonAtPosition@AIGroup@@QAEXPBVCommandButton@@PBUCoord3D@@W4CommandSourceType@@@Z at 0x00150F40 calls with a false fourth - the body pops 0x10
 ?doDamageFX@Rva00066780DamageFX@@QBE_NW4DamageType@@MPBVObject@@1@Z,0x0001F65E,ILT jmp to 0x00066780 (ledger DamageFX::doDamageFX whose decoration ilt_oracle contradicts); Rva0020F240Body::doDamageFX 0x0020F240+0x4E calls it with type amount source and owner as Zero Hour ActiveBody::doDamageFX does
@@ -88368,7 +88367,7 @@ name,address,notes
 ?sendNetCommandMsg@Connection@@QAEXPAVNetCommandMsg@@E@Z,0x00026D3C,ILT thunk for body 0x006624A0
 ?sendPlayerDestruct@DisconnectManager@@IAEXHPAVConnectionManager@@@Z,0x000201F3,route=0x0066B550; ilt_oracle CONFIRMED exact; updateDisconnectStatus (first call) reaches the matched row through it
 ?sendSignal@BfmeObjE65@@QAEXHH@Z,0x00014506,pin
-?sendSpecial@AIGroup@@QAEXPBUCoord3D@@HHHH@Z,0x0001A6B3,ILT to 0x00157BE0 from tryGroupSpecial 0x001599A0
+?rva00157BE0@AIGroup@@QAEXPBUCoord3D@@HHHH@Z,0x0001A6B3,ILT to 0x00157BE0 from tryGroupSpecial 0x001599A0
 ?sendToManglerFromPort@FirewallHelperClass@@QAE_NIGG_N@Z,0x00022C00
 ?sendToManglerFromPort@FirewallHelperClassSendToManglerFromPortShim@@QAE_NIGG_N@Z,0x0066EC50,FirewallHelperClass incremental-link thunk target through a TU-local forwarding shim
 ?sendVoteCommand@BfmeDisconnectVoteSender@@QAEXHPAVConnectionManager@@@Z,0x0002EE79,alias of the DisconnectManager spelling pinned below; voteForPlayerDisconnect reaches sendVoteCommand through a view class because both callees are defined earlier in the same TU and MSVC inlines them where retail calls
@@ -91352,7 +91351,7 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ??_C@_0M@BBBBBHPN@OnMoveSound?$AA@,0x00D15DA4,BfmeArmyIcon field-parse table VA 0x01115DC8 entry 2 token; compiler string literal OnMoveSound equals retail at VA 0x01115DA4
 ?gatherDebugStats@W3DDisplay@@IAEXXZ,0x006F0300,W3DDisplay::draw's debug-stats callback; ilt_oracle check CONFIRMED (p_false 2.61e-04); the same body's ledger row carries the truncated spelling ?gatherDebugStats@W3DDisplay@@
 ?rva006EE800@W3DDisplay@@QAEXXZ,0x006EE800,W3DDisplay::draw callee reached through ILT 0x0000A03D; address-derived method name; the body's only ledger row is the gen-dump ?d_006ee800@@YAXXZ
-?rva006F2CC0@W3DDisplay@@QAEXXZ,0x006F2CC0,W3DDisplay::draw callee reached through ILT 0x00048216; address-derived method name; the body's only ledger row is the gen-dump ?d_006f2cc0@@YAXXZ
+?rva006F2CC0@W3DDisplay@@QAEXXZ,0x006F2CC0,abi-view=?gatherAnimationDebuggingInfo@W3DDisplay@@IAEXXZ;W3DDisplay::draw callee reached through ILT 0x00048216; address-derived method name; the body's only ledger row is the gen-dump ?d_006f2cc0@@YAXXZ
 ??_C@_0BE@KKGBHAFC@AllowMultipleModels?$AA@,0x00D22678,TheLodOptionsFieldParse VA 0x011226B8 entry 0 token; compiler string literal AllowMultipleModels equals retail at VA 0x01122678
 ??_C@_0BC@MEMGCDBB@MaxRandomTextures?$AA@,0x00D22660,TheLodOptionsFieldParse VA 0x011226B8 entry 1 token; compiler string literal MaxRandomTextures equals retail at VA 0x01122660
 ??_C@_0BE@NCBMOLBB@MaxRandomAnimations?$AA@,0x00D22648,TheLodOptionsFieldParse VA 0x011226B8 entry 2 token; compiler string literal MaxRandomAnimations equals retail at VA 0x01122648
@@ -92439,8 +92438,14 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0UpgradeMux@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; FireWeaponWhenDamagedBehavior ctor calls it on +0x20 subobject
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
 ??0SpecialPowerUpdateModule@@QAE@PAVThing@@PBVModuleData@@@Z,0x0001DD40,base constructor called by DeflectSpecialPower SiegeDeploySpecialPower SiegeDeployHordeSpecialPower and WeaponModeSpecialPowerUpdate; the retail thunk table CONFIRMS the name
+??1?$vector@PBVThingTemplate@@V?$allocator@PBVThingTemplate@@@_STL@@@_STL@@QAE@XZ,0x000289BB,STLport vector destructor called by evaluateBuiltByPlayer 0x00327A00; ILT name window confirms this decoration; body 0x002F8A10
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+?check@Rva004A3D50MaskCheck@@QBEHPBVCommandButton@@PAVObject@@@Z,0x00041CDB,ILT to 0x004A3D50; thiscall with command and object; called three times by 0x004A4240
+?erase@?$vector@URva006F2C70Element@@V?$allocator@URva006F2C70Element@@@_STL@@@_STL@@QAEPAURva006F2C70Element@@PAU3@0@Z,0x0001C986,range erase of the animation history vector 0x012F820C; called by 0x006F2CC0
+?gatherAnimationDebuggingInfo@W3DDisplay@@IAEXXZ,0x00048216,ILT thunk to 0x006F2CC0; the thunk table confirms this spelling; BFME 2 donor 0x0004B31C
+?getActiveBattlePlan@Rva002855E0PlanUpdate@@QBE?AW4BattlePlanStatus@@XZ,0x0002CE21,ILT to 0x002855E0; BattlePlanUpdate module getter called by 0x004A4240 after the BattlePlanUpdate module lookup
+?push_back@?$vector@URva006F2C70Element@@V?$allocator@URva006F2C70Element@@@_STL@@@_STL@@QAEXABURva006F2C70Element@@@Z,0x00020FEA,abi-view=?push_back@?$vector@URva006F2C70Element@@V?$allocator@URva006F2C70Element@@@_STL@@@_STL@@QAEXPBURva006F2C70Element@@@Z;STLport reference spelling of the same body; called by 0x006F2CC0
 ?_M_insert_overflow@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@IAEXPAURva002E1520Record@@ABU3@ABU__false_type@2@I_N@Z,0x0001B8AB,ILT to the vector insert-overflow body at 0x002E1DA0; full-vector arm of push_back at 0x002E22F0 +0x1ed
 ?reserve@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@QAEXI@Z,0x000430F4,ILT to the vector reserve body at 0x002E1A90; 0x002E22F0 +0x6e passes the record count
 ?rva003AD410@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x0002BA62,abi-view=?dup_003ad410@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD410; called by the loop at 0x003AE490 on each 32-byte entry

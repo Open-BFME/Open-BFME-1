@@ -23430,5 +23430,75 @@
   "after_sha256": "b1c522d7c725277e1611ab5c873fd6713ed735e8c4f8e12f6a1e325d8a5541a6",
   "evidence": "targets/game/reverse/identity_evidence/00762f40-model-draw-particle-bones.md",
   "reason": "The old decoration has no argument but the body reads a byte argument and returns with ret 4, and the ILT order of slot 0x0003D974 contradicts the Zero Hour name with or without that argument. The owner stays; the method takes its address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x005409a0.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/OnlineCustomMatchRva005409A0.cpp",
+  "old_name": "run",
+  "new_name": "rva005409A0",
+  "before_sha256": "cdf4e6b10c2e56ff6e76d3446feddcdf2d7abe55ff3f3da89e4213d7befd7bb4",
+  "after_sha256": "ac4ef060939919e655f244444b0547075dbc79052ae628ecf50fc0f478fd53ec",
+  "evidence": "targets/game/reverse/identity_evidence/005409a0-online-custom-match-entry.md",
+  "reason": "The draft's filler name for the body itself; nothing in retail names it, so the address-derived name stays."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x005409a0.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/OnlineCustomMatchRva005409A0.cpp",
+  "old_name": "routeBackToLobby",
+  "new_name": "Rva005406E0",
+  "before_sha256": "cdf4e6b10c2e56ff6e76d3446feddcdf2d7abe55ff3f3da89e4213d7befd7bb4",
+  "after_sha256": "ac4ef060939919e655f244444b0547075dbc79052ae628ecf50fc0f478fd53ec",
+  "evidence": "targets/game/reverse/identity_evidence/005409a0-online-custom-match-entry.md",
+  "reason": "The call at 0x00540B5A reaches ILT 0x000080AD and the matched row Rva005406E0; the draft's name had no evidence."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0072b580.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackgroundRva0072B580.cpp",
+  "old_name": "fillVBRecursive",
+  "new_name": "rva0072B580",
+  "before_sha256": "348a42b9cc37448c15d8661ebc32afe0384c86cece2358624d6b78f430659a84",
+  "after_sha256": "59265c6a830ffc0f53c0945e8f64bbdb29b5e7fa05d2d41140e1d832a0165121",
+  "evidence": "targets/game/reverse/identity_evidence/0072b580-terrain-quadtree-fill.md",
+  "reason": "The thunk table contradicts the Zero Hour name at ILT 0x0000FA29; the address-derived name is the recorded pin."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004a4240.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandAvailabilityRva004A4240.cpp",
+  "old_name": "AsciiString",
+  "new_name": "BFMERetailStringBase",
+  "before_sha256": "22ebe62c1567d1fa38a26f04eca9621f248a66d02f27890940b5469972e2e90c",
+  "after_sha256": "99398625501d891e52d2ddc033fa35493a9a6b15bbeea644b79e54bc32773218",
+  "evidence": "targets/game/reverse/identity_evidence/004a4240-command-availability.md",
+  "reason": "The matched row of 0x004A3C00 returns BFMERetailStringBase<char> by value."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004a4240.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandAvailabilityRva004A4240.cpp",
+  "old_name": "CastleQueryKey004A3AB0",
+  "new_name": "BfmeSix4A3AB0",
+  "before_sha256": "22ebe62c1567d1fa38a26f04eca9621f248a66d02f27890940b5469972e2e90c",
+  "after_sha256": "99398625501d891e52d2ddc033fa35493a9a6b15bbeea644b79e54bc32773218",
+  "evidence": "targets/game/reverse/identity_evidence/004a4240-command-availability.md",
+  "reason": "Return type of the matched row at 0x004A3AB0; the draft used its own label."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004a4240.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandAvailabilityRva004A4240.cpp",
+  "old_name": "ControlBar",
+  "new_name": "BfmeRva004A4240CommandAvailabilityView",
+  "before_sha256": "22ebe62c1567d1fa38a26f04eca9621f248a66d02f27890940b5469972e2e90c",
+  "after_sha256": "99398625501d891e52d2ddc033fa35493a9a6b15bbeea644b79e54bc32773218",
+  "evidence": "targets/game/reverse/identity_evidence/004a4240-command-availability.md",
+  "reason": "The thunk table contradicts the Zero Hour name at ILT 0x000414D4; the address-derived name is the recorded pin."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004a4240.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandAvailabilityRva004A4240.cpp",
+  "old_name": "castleQueryCallback0002C11F",
+  "new_name": "bfmeGoLB",
+  "before_sha256": "22ebe62c1567d1fa38a26f04eca9621f248a66d02f27890940b5469972e2e90c",
+  "after_sha256": "99398625501d891e52d2ddc033fa35493a9a6b15bbeea644b79e54bc32773218",
+  "evidence": "targets/game/reverse/identity_evidence/004a4240-command-availability.md",
+  "reason": "The pushed pointer is ILT 0x0002C11F to the matched row bfmeGoLB at 0x004A3B70."
  }
 ]

@@ -8,10 +8,10 @@
 // member of the same class rather than a free function.  The shroud query,
 // the two globals reuse identities other landed bodies already emit.
 // ILT 0x0000A7DB reaches PolygonTrigger's matched float-coordinate predicate
-// at 0x0018FA20; ILT 0x0000C9AA reaches the opaque matched body at 0x0018FBF0.
+// at 0x0018FA20; ILT 0x0000C9AA reaches its matched clip method at 0x0018FBF0.
 // The latter takes four stack arguments, returns in AL and pops 16 bytes.
 // One-word member-pointer views retain those thiscall ABIs while referencing
-// the existing ledger symbols, without giving the opaque body a new name.
+// the existing ledger symbols.
 //
 // SHAPE.  Only when the target is FARTHER than 100 from the centre does the
 // ring search run, walking the step from zero to 500 in increments of 30.
@@ -53,7 +53,7 @@ class BfmePolygon6DF1F0
 };
 
 extern "C" void __cdecl __identifier("?bfmeContainsPointAt0018FA20@PolygonTrigger@@QBE_NAAUCoord3D@@@Z")();
-extern "C" void __cdecl __identifier("?d_0018fbf0@@YAXXZ")();
+extern "C" void __cdecl __identifier("?bfmeClipSegmentAt0018FBF0@PolygonTrigger@@QBE_NPAUCoord3D@@00_N@Z")();
 
 #include "../../Include/Common/Enums/CellShroudStatus.h"
 
@@ -167,7 +167,7 @@ void Rva006DF550::bfmeClampToArea(Coord3D *position)
 		char (BfmePolygon6DF1F0::*member)(const BfmeCoord6DF1F0 *,
 			const BfmeCoord6DF1F0 *, BfmeCoord6DF1F0 *, int) const;
 	} clip;
-	clip.symbol = &__identifier("?d_0018fbf0@@YAXXZ");
+	clip.symbol = &__identifier("?bfmeClipSegmentAt0018FBF0@PolygonTrigger@@QBE_NPAUCoord3D@@00_N@Z");
 	if ((m_polygon1c->*clip.member)((const BfmeCoord6DF1F0 *)center,
 			(const BfmeCoord6DF1F0 *)position, (BfmeCoord6DF1F0 *)&clipped, 1))
 	{
