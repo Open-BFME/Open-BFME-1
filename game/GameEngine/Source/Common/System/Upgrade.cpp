@@ -137,11 +137,7 @@ const FieldParse UpgradeTemplate::m_upgradeFieldParseTable[] =
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/UpgradeTemplateDestructorThunk.cpp
-// ??1UpgradeTemplate@@MAE@XZ present-unmatched
-UpgradeTemplate::~UpgradeTemplate( void )
-{
-
-}  // end ~UpgradeTemplate
+// ??1UpgradeTemplate@@MAE@XZ: retail body 0x0010ACB0 lives in game/GameEngine/Source/Common/System/UpgradeTemplateDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Calculate the time it takes (in logic frames) for a player to build this UpgradeTemplate */
