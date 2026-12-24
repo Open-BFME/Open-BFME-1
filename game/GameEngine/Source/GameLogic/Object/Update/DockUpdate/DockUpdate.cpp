@@ -79,48 +79,24 @@ DockUpdateModuleData::DockUpdateModuleData( void )
 
 }  // end buildFieldParse
 
-// ??0DockUpdate@@QAE@PAVThing@@PBVModuleData@@@Z present-unmatched
-DockUpdate::DockUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
+// The Zero Hour constructor was the only emitter of the matched vector rows of
+// this TU (ObjectID, Coord3D and bool storage); keep them emitted.
+// ?forceDockUpdateApproachVectors@@YAXAAV?$vector@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@AAV?$vector@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@2@H@Z absent-from-retail
+void forceDockUpdateApproachVectors( std::vector<Coord3D> &positions, std::vector<ObjectID> &owners, Int count )
 {
-
-	m_dockOpen = TRUE;
-
-	m_positionsLoaded = FALSE;
-	m_numberApproachPositionBones = -1;
-	m_activeDocker = INVALID_ID;
-	m_dockerInside = FALSE;
-	m_dockCrippled = FALSE;
-
-	const DockUpdateModuleData *md = (const DockUpdateModuleData *)moduleData;
-
-	m_exitPosition.zero();
-	m_dockPosition.zero();
-	m_enterPosition.zero();
-
-	m_numberApproachPositions = md->m_numberApproachPositionsData;
-	if( m_numberApproachPositions != DYNAMIC_APPROACH_VECTOR_FLAG )
-	{
-		// Not dynamic, so make this the size
-		m_approachPositions.resize(m_numberApproachPositions);
-		m_approachPositionOwners.resize(m_numberApproachPositions);
-		m_approachPositionReached.resize(m_numberApproachPositions);
-	}
-	else
-	{
-		//Otherwise, make a default size, and plan on growing it later
-		m_approachPositions.resize(DEFAULT_APPROACH_VECTOR_SIZE);
-		m_approachPositionOwners.resize(DEFAULT_APPROACH_VECTOR_SIZE);
-		m_approachPositionReached.resize(DEFAULT_APPROACH_VECTOR_SIZE);
-	}
-
-	for( Int vectorIndex = 0; vectorIndex < m_approachPositions.size(); ++vectorIndex )
-	{
-		// Whatever size we are, init everything.
-		m_approachPositions[vectorIndex].zero();
-		m_approachPositionOwners[vectorIndex] = INVALID_ID;
-		m_approachPositionReached[vectorIndex] = FALSE;
-	}
+	positions.resize( count );
+	owners.resize( count );
 }
+
+// ?forceDockUpdateReachedVector@@YAXH@Z absent-from-retail
+void forceDockUpdateReachedVector( Int count )
+{
+	std::vector<Bool> reached;
+	reached.resize( count );
+	reached[0] = FALSE;
+}
+
+// ??0DockUpdate@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x002CD4B0 lives in game/GameEngine/Source/GameLogic/Object/Update/DockUpdate/DockUpdateConstructorBfme.cpp; the Zero Hour body here was a second strong definition.
 
 
 Bool DockUpdate::isClearToApproach( Object const* docker ) const

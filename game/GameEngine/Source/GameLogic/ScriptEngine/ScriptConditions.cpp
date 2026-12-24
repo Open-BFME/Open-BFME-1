@@ -564,41 +564,7 @@ Bool ScriptConditions::evaluateNamedUnitTotallyDead(Parameter *pUnitParm)
 /** evaluateHasUnits */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions_evaluateHasUnits_Thunk.cpp
-// ?evaluateHasUnits@ScriptConditions@@IAE_NPAVParameter@@@Z present-unmatched
-Bool ScriptConditions::evaluateHasUnits(Parameter *pTeamParm)
-{
-	AsciiString desiredTeamName = pTeamParm->getString();
-	// If they are calling a <this team> condition, do it.
-	if (desiredTeamName == THIS_TEAM) {
-		Team *theTeam = TheScriptEngine->getTeamNamed( desiredTeamName );
-		// The team is the team based on the name, and the calling team (if any) and the team that
-		// is being considered for the condition.  jba. :)
-		if (theTeam) {
-			return (theTeam->hasAnyUnits());
-		}
-		return false; // Non existent team has no units. 
-	}
-	Team *thisTeam = TheScriptEngine->getTeamNamed(THIS_TEAM);
-	if (thisTeam && thisTeam->getName()==desiredTeamName)	{
-		return thisTeam->hasAnyUnits();
-	}
-
-	// It isn't THIS_TEAM, and doesn't match the THIS_TEAM, so check if any team with this name
-	// has units.
-	TeamPrototype *pProto = NULL;
-	pProto = TheTeamFactory->findTeamPrototype(desiredTeamName);
-
-	if (pProto) {
-		// We have a team referred to in the conditions.  Iterate over the instances of the team, 
-		// applying the script conditions (and possibly actions) to each instance of the team.
-		for (DLINK_ITERATOR<Team> iter = pProto->iterate_TeamInstanceList(); !iter.done(); iter.advance()) {
-			if (iter.cur()->hasAnyUnits()) {
-				return true;
-			}
-		}
-	}
-	return false; // Non existent team has no units. 
-}  
+// ?evaluateHasUnits@ScriptConditions@@IAE_NPAVParameter@@@Z: retail body 0x0032A2E0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions_evaluateHasUnits_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** evaluateUnitsEntered */
@@ -1677,50 +1643,7 @@ Bool ScriptConditions::evaluateUnitHasObjectStatus(Parameter *pUnitParm, Paramet
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions_evaluateSkirmishSuppliesWithinDistancePerimeter_Thunk.cpp
-// ?evaluateSkirmishSuppliesWithinDistancePerimeter@ScriptConditions@@ present-unmatched
-Bool ScriptConditions::evaluateSkirmishSuppliesWithinDistancePerimeter(Parameter *pSkirmishPlayerParm, Parameter *pDistanceParm, Parameter *pLocationParm, Parameter *pValueParm)
-{
-	Player *player = playerFromParam(pSkirmishPlayerParm);
-	if (!player) {
-		return false;
-	}
-
-	PolygonTrigger *trigger = TheScriptEngine->getQualifiedTriggerAreaByName(pLocationParm->getString());
-	if (!trigger) {
-		return false;
-	}
-
-	Coord3D center;
-	trigger->getCenterPoint(&center);
-	Real distance = trigger->getRadius() + pDistanceParm->getReal();
-	
-	Real compareToValue = pValueParm->getReal();
-
-	PartitionFilterAcceptByKindOf f1(MAKE_KINDOF_MASK(KINDOF_STRUCTURE), KINDOFMASK_NONE);
-	PartitionFilterPlayerAffiliation f2(player, ALLOW_NEUTRAL, true);
-	PartitionFilterOnMap filterMapStatus;
-
-	PartitionFilter *filters[] = { &f1, &f2, &filterMapStatus, 0 };
-
-	SimpleObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(&center, distance, FROM_CENTER_2D, filters, ITER_FASTEST);
-	MemoryPoolObjectHolder hold(iter);
-
-	Real maxValue = 0;
-	for (Object *them = iter->first(); them; them = iter->next()) {
-		static const NameKeyType key_warehouseUpdate = NAMEKEY("SupplyWarehouseDockUpdate");
-		SupplyWarehouseDockUpdate *warehouseModule = (SupplyWarehouseDockUpdate*) them->findUpdateModule( key_warehouseUpdate );
-		if (!warehouseModule) {
-			continue;
-		}
-
-		Real value = player->getSupplyBoxValue() * warehouseModule->getBoxesStored();
-		if (value > maxValue) {
-			maxValue = value;
-		}
-	}
-
-	return maxValue > compareToValue;
-}
+// ?evaluateSkirmishSuppliesWithinDistancePerimeter@ScriptConditions@@IAE_NPAVParameter@@000@Z: retail body 0x0032D300 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditionsSkirmishSupplies.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // @todo: PERF_EVALUATE PERF_WARNING

@@ -70,20 +70,12 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/SpawnPointProductionExitUpdateCtorModuleFactoryBody.cpp
-// ??0SpawnPointProductionExitUpdate@@QAE@PAVThing@@PBVModuleData@@@Z present-unmatched
-SpawnPointProductionExitUpdate::SpawnPointProductionExitUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
-{
-	m_bonesInitialized = FALSE;
-	m_spawnPointCount = 0;
-	for( Int positionIndex = 0; positionIndex < MAX_SPAWN_POINTS; positionIndex++ )
-	{
-		m_worldCoordSpawnPoints[positionIndex].zero();
-		m_worldAngleSpawnPoints[positionIndex] = 0.0f;
-		m_spawnPointOccupier[positionIndex] = INVALID_ID;
-	}
-	setWakeFrame(getObject(), UPDATE_SLEEP_FOREVER);
-}
+// ??0SpawnPointProductionExitUpdate@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x002D1480 lives in game/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/SpawnPointProductionExitUpdateCtorModuleFactoryBody.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// A derived class' vtable names the inherited inline virtuals without re-emitting any base vtable.
+struct SpawnPointProductionExitUpdateEmissionProbe : public SpawnPointProductionExitUpdate { SpawnPointProductionExitUpdateEmissionProbe(Thing *thing, const ModuleData *data) : SpawnPointProductionExitUpdate(thing, data) {} };
+// ?forceSpawnPointProductionExitVtable@@YAXPAVThing@@PBVModuleData@@@Z absent-from-retail
+void forceSpawnPointProductionExitVtable(Thing *thing, const ModuleData *data) { SpawnPointProductionExitUpdateEmissionProbe probe(thing, data); }
 
 //-------------------------------------------------------------------------------------------------
 // ??1SpawnPointProductionExitUpdate@@MAE@XZ present-unmatched
