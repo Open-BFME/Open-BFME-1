@@ -2,6 +2,7 @@
 // stlport
 
 #include "ascii_string.h"
+#include "../../../Libraries/Include/Lib/ICoord2D.h"
 #include <vector>
 
 // One 29-byte __stdcall free function: look one object up by its first argument
@@ -129,12 +130,25 @@ void __stdcall Rva003C0220( void * key, int value )
 // hoisted ABOVE that branch, so the true result is shared by both paths: the
 // function answers true whenever the lookup found anything.
 
-bool __stdcall Rva003C0250( void * key, int a, bool flag, int b, int c, int d )
+// The caller at 0x003AE490 loads the global at 0x012F1028 into ECX for this call
+// and pushes two strings by reference, a point by reference, a flag, a third
+// string and a float.  So it is a method of that object that never reads `this`,
+// which leaves the same bytes as a __stdcall function.
+
+class Glo012F1028Type
 {
-	Gen003C0110Result *found = Gen003C0110Lookup( key );
+public:
+	bool rva003C0250( const AsciiString &key, const ICoord2D &position, bool flag,
+		const AsciiString &second, const AsciiString &third, float value );
+};
+
+bool Glo012F1028Type::rva003C0250( const AsciiString &key, const ICoord2D &position, bool flag,
+	const AsciiString &second, const AsciiString &third, float value )
+{
+	Gen003C0110Result *found = Gen003C0110Lookup( (void *)&key );
 	if( !found )
 		return false;
-	found->apply( a, b, c, 0, d );
+	found->apply( (int)&position, (int)&second, (int)&third, 0, *(int *)&value );
 	if( flag )
 		found->m_at1F = true;
 	return true;

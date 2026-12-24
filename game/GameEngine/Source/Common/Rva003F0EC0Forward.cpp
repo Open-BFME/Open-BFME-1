@@ -18,15 +18,15 @@ public:
  int bfmeFwdEQC(bool a, BfmeSrcEQC *src, void *b, const void *c, const void *d, unsigned int e);
 };
 
-// Use the dump's emitted symbol with its observed member-call ABI. The extra
+// Use the helper's emitted symbol with its observed member-call ABI. The extra
 // fastcall register slot repeats b, which is already in EDX at the call site.
-void d_003eeb90(void);
+extern "C" void __cdecl __identifier("?rva003EEB90@Pathfinder@@QAEPAVPath@@_NHPAVObject@@PBUCoord3D@@200@Z")();
 
 int Rva003F0EC0Owner::bfmeFwdEQC(bool a, BfmeSrcEQC *src, void *b, const void *c, const void *d, unsigned int e)
 {
  unsigned int kind = src->m_bfmeKindEQC;
 	typedef int (__fastcall *DumpHelper)(Rva003F0EC0Owner *, void *, bool,
 		unsigned int, void *, const void *, const void *, unsigned int, bool);
-	return reinterpret_cast<DumpHelper>(&d_003eeb90)(this, b, a, kind, b,
+	return reinterpret_cast<DumpHelper>(&__identifier("?rva003EEB90@Pathfinder@@QAEPAVPath@@_NHPAVObject@@PBUCoord3D@@200@Z"))(this, b, a, kind, b,
 		c, d, e, 0);
 }

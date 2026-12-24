@@ -1367,175 +1367,15 @@ void INI::parseInGameUIDefinition( INI* ini )
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/InGameUIConstructor.cpp
-// ??0InGameUI@@QAE@XZ present-unmatched
-InGameUI::InGameUI()
-{
-	Int i;
-
-	
-  m_inputEnabled = true;
-	m_isDragSelecting = false;
-	m_nextMoveHint = 0;
-	m_selectCount = 0;
-	m_frameSelectionChanged = 0;
-  m_duringDoubleClickAttackMoveGuardHintTimer = 0;
-  m_duringDoubleClickAttackMoveGuardHintStashedPosition.zero();
-	m_maxSelectCount = -1;
-	m_isScrolling = FALSE;
-	m_isSelecting = FALSE;
-	m_mouseMode = MOUSEMODE_DEFAULT;
-	m_mouseModeCursor = Mouse::ARROW;
-	m_mousedOverDrawableID = INVALID_DRAWABLE_ID;
-	
-	//Added By Sadullah Nader
-	//Initializations missing and needed
-	m_currentlyPlayingMovie.clear();
-	m_militarySubtitle = NULL;
-	m_popupMessageData = NULL;
-	m_waypointMode = FALSE;
-	m_clientQuiet = FALSE;
-	
-	m_messageColor1 = GameMakeColor( 255, 255, 255, 255 );
-	m_messageColor2 = GameMakeColor( 180, 180, 180, 255 );
-	m_messagePosition.x = 10;
-	m_messagePosition.y = 10;
-	m_messageFont = "Arial";
-	m_messagePointSize = 10;
-	m_messageBold = FALSE;
-	m_messageDelayMS = 5000;
-
-	m_militaryCaptionColor.red   = 200;
-	m_militaryCaptionColor.green = 200;
-	m_militaryCaptionColor.blue  = 30;
-	m_militaryCaptionColor.alpha = 255;
-	m_militaryCaptionPosition.x = 10;
-	m_militaryCaptionPosition.y = 380;
-
-	m_militaryCaptionTitleFont = "Courier";
-	m_militaryCaptionTitlePointSize = 12;
-	m_militaryCaptionTitleBold = TRUE;
-
-	m_militaryCaptionFont = "Courier";
-	m_militaryCaptionPointSize = 12;
-	m_militaryCaptionBold = FALSE;
-
-	m_militaryCaptionRandomizeTyping = FALSE;
-	m_militaryCaptionSpeed = 1;
-	m_popupMessageColor = GameMakeColor(255,255,255,255);
-
-	m_tooltipsDisabledUntil = 0;
-
-	// init hint lists
-	for( i = 0; i < MAX_MOVE_HINTS; i++ )
-	{
-
-		m_moveHint[ i ].pos.zero();
-		m_moveHint[ i ].sourceID = 0;
-		m_moveHint[ i ].frame = 0;
-
-	}  //  end for i
-
-	for( i = 0; i < MAX_BUILD_PROGRESS; i++ )
-	{
-
-		m_buildProgress[ i ].m_thingTemplate = NULL;
-		m_buildProgress[ i ].m_percentComplete = 0.0f;
-		m_buildProgress[ i ].m_control = NULL;
-
-	}  // end for i
-
-	m_pendingGUICommand = NULL;
-
-	// allocate an array for the placement icons
-	m_placeIcon = NEW Drawable* [ TheGlobalData->m_maxLineBuildObjects ];
-	for( i = 0; i < TheGlobalData->m_maxLineBuildObjects; i++ )
-		m_placeIcon[ i ] = NULL;
-	m_pendingPlaceType = NULL;
-	m_pendingPlaceSourceObjectID = INVALID_ID;
-	m_preventLeftClickDeselectionInAlternateMouseModeForOneClick = FALSE;
-	m_placeAnchorStart.x = m_placeAnchorStart.y = 0;
-	m_placeAnchorEnd.x = m_placeAnchorEnd.y = 0;
-	m_placeAnchorInProgress = FALSE;
-
-	m_videoStream = NULL;
-	m_videoBuffer = NULL;
-	m_cameoVideoStream = NULL;
-	m_cameoVideoBuffer = NULL;
-
-	// message info
-	for( i = 0; i < MAX_UI_MESSAGES; i++ )
-	{
-
-		m_uiMessages[ i ].fullText.clear();
-		m_uiMessages[ i ].displayString = NULL;
-		m_uiMessages[ i ].timestamp = 0;
-		m_uiMessages[ i ].color = 0;
-
-	}  // end for i
-
-	m_replayWindow = NULL;
-	m_messagesOn = TRUE;
-
-	m_superweaponPosition.x = 0.7f;
-	m_superweaponPosition.y = 0.7f;
-	m_superweaponFlashDuration = 1.0f;
-	m_superweaponNormalFont = "Arial";
-	m_superweaponNormalPointSize = 10;
-	m_superweaponNormalBold = FALSE;
-	m_superweaponReadyFont = "Arial";
-	m_superweaponReadyPointSize = 10;
-	m_superweaponReadyBold = FALSE;
-
-	m_superweaponFlashColor = GameMakeColor(255, 255, 255, 255);
-	m_superweaponLastFlashFrame = 0;
-	m_superweaponUsedFlashColor = TRUE; // so next one is false
-	m_superweaponHiddenByScript = FALSE;
-
-	m_namedTimerPosition.x = 0.05f;
-	m_namedTimerPosition.y = 0.7f;
-	m_namedTimerFlashDuration = 1.0f;
-	m_namedTimerNormalFont = "Arial";
-	m_namedTimerNormalPointSize = 10;
-	m_namedTimerNormalBold = FALSE;
-	m_namedTimerReadyFont = "Arial";
-	m_namedTimerReadyPointSize = 10;
-	m_namedTimerReadyBold = FALSE;
-
-
-	m_namedTimerNormalColor	= GameMakeColor(255, 255,   0, 255);
-	m_namedTimerReadyColor	= GameMakeColor(255,   0, 255, 255);
-	m_namedTimerFlashColor	= GameMakeColor(  0, 255, 255, 255);
-	m_namedTimerLastFlashFrame = 0;
-	m_namedTimerUsedFlashColor = TRUE; // so next one is false
-	m_showNamedTimers = TRUE;
-
-	m_floatingTextTimeOut = DEFAULT_FLOATING_TEXT_TIMEOUT;
-	m_floatingTextMoveUpSpeed = 1.0f;
-	m_floatingTextMoveVanishRate = 0.1f;
-
-	m_drawableCaptionFont = "Arial";
-	m_drawableCaptionPointSize = 10;
-	m_drawableCaptionBold = FALSE;
-	m_drawableCaptionColor = GameMakeColor(255, 255, 255, 255);
-
-	m_drawRMBScrollAnchor = FALSE;
-	m_moveRMBScrollAnchor = FALSE;
-	m_displayedMaxWarning = FALSE; 
-
-	m_idleWorkerWin = NULL;
-	m_currentIdleWorkerDisplay = -1;
-
-	m_waypointMode			= false;
-	m_forceAttackMode		= false;
-	m_forceMoveToMode		= false;
-	m_attackMoveToMode	= false;
-	m_preferSelection		= false;
-
-	m_curRcType = RADIUSCURSOR_NONE;
-	
-	m_soloNexusSelectedDrawableID = INVALID_DRAWABLE_ID;
-
-}  // end InGameUI
+// The Zero Hour body removed below was the only emitter of these inline rows; keep them emitted.
+struct InGameUIMessageAccess : public InGameUI { typedef InGameUI::UIMessage Message; };
+// ?forceInGameUIMessageCtor@@YAXXZ absent-from-retail
+void forceInGameUIMessageCtor() { InGameUIMessageAccess::Message message; }
+// ?forceInGameUIDisplayedMaxWarning@@YA_NPAVInGameUI@@@Z absent-from-retail
+Bool forceInGameUIDisplayedMaxWarning(InGameUI *ui) { Bool warning = ui->InGameUI::getDisplayedMaxWarning(); ui->InGameUI::setDisplayedMaxWarning(warning); return warning; }
+// ?forceInGameUITimerAndSuperweaponMaps@@YAXXZ absent-from-retail
+void forceInGameUITimerAndSuperweaponMaps() { NamedTimerMap timers; SuperweaponMap superweapons; }
+// ??0InGameUI@@QAE@XZ: retail body 0x0044B800 lives in game/GameEngine/Source/GameClient/InGameUIConstructor.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -4379,89 +4219,10 @@ Int InGameUI::selectAllUnitsByTypeAcrossRegion( IRegion2D *region, KindOfMaskTyp
 // ------------------------------------------------------------------------------------------------
 /** Selects maching units on the screen */
 // ------------------------------------------------------------------------------------------------
-// ?selectMatchingAcrossRegion@InGameUI@@UAEHPAUIRegion2D@@@Z present-unmatched
-Int InGameUI::selectMatchingAcrossRegion( IRegion2D *region )
-{
-	const DrawableList *selected = getAllSelectedDrawables();
-
-	/* loop through all the selected drawables and create a set of all the objects,
-	   so that you only iterate once through each type of object
-	*/
-
-	const Drawable *draw;
-
-	//std::set<AsciiString> drawableList;
-	std::set<const ThingTemplate*> drawableList;
-	Bool carBomb = FALSE;
-	
-	for( DrawableListCIt it = selected->begin(); it != selected->end(); ++it )
-	{
-		// get this drawable
-		draw = *it;
-		if( draw && draw->getObject() && draw->getObject()->isLocallyControlled() )
-		{
-			// Use the Object's thing template, doing so will prevent wierdness for disguised vehicles.
-			drawableList.insert( draw->getObject()->getTemplate() );
-			if( draw->getObject()->testStatus( OBJECT_STATUS_IS_CARBOMB ) )
-			{
-				carBomb = TRUE;
-			}
-		}
-	}
-
-	if (drawableList.size() == 0)
-		return -1; // nothing useful selected to begin with - don't bother iterating
-
-	std::set<const ThingTemplate*>::iterator iter;
-	const ThingTemplate *templateName;
-
-	// now use the list to select across screen
-	MatchingUnitSelectionData data;
-	Int newSelectionCount = 0;
-
-	for( iter = drawableList.begin(); iter != drawableList.end(); ++iter )
-	{
-		// get this drawable
-		templateName = *iter;
-
-		data.templateToSelect = templateName;
-		data.isCarBomb        = carBomb;
-		if (region)
-			newSelectionCount +=TheTacticalView->iterateDrawablesInRegion(region, similarUnitSelection, (void *)&data);
-		else
-		{
-			// loop over the map
-			Drawable *temp = TheGameClient->firstDrawable();
-			while( temp )
-			{
-				newSelectionCount += similarUnitSelection( temp, (void *)&data);
-				temp = temp->getNextDrawable();
-			}
-		}
-		setDisplayedMaxWarning( FALSE );
-	}
-
-	if (newSelectionCount > 0)
-	{
-		// create selected message
-		GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP_NO_SOUND );
-		// not creating a new team so pass in false
-		teamMsg->appendBooleanArgument( FALSE );
-
-		//Loop through each drawable add append it's objectID to the event.
-		for( DrawableListCIt it = data.newlySelectedDrawables.begin(); it != data.newlySelectedDrawables.end(); ++it )
-		{
-			draw = *it;
-			if( draw && draw->getObject() )
-			{
-				teamMsg->appendObjectIDArgument( draw->getObject()->getID() );
-			}
-		}
-	}
-
-	return newSelectionCount;
-
-}
+// The Zero Hour body removed below was the only emitter of these inline rows; keep them emitted.
+// ?forceInGameUIThingTemplateSet@@YAXPBVThingTemplate@@@Z absent-from-retail
+void forceInGameUIThingTemplateSet(const ThingTemplate *tmplate) { std::set<const ThingTemplate*> templates; std::set<const ThingTemplate*>::iterator it; it = templates.insert(tmplate).first; }
+// ?selectMatchingAcrossRegion@InGameUI@@UAEHPAUIRegion2D@@@Z: retail body 0x004481C0 lives in game/GameEngine/Source/GameClient/InGameUI_SelectMatchingAcrossRegion.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // ?selectAllUnitsByTypeAcrossScreen@InGameUI@@UAEHV?$BitFlags@$0HE@@@0@Z present-unmatched
@@ -4785,45 +4546,7 @@ void InGameUI::popupMessage( const AsciiString& message, Int x, Int y, Int width
 /** initialize, and popup a message box to the user */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/InGameUI_popupMessage_Thunk.cpp
-// ?popupMessage@InGameUI@@ present-unmatched
-void InGameUI::popupMessage( const AsciiString& identifier, Int x, Int y, Int width, Color textColor, Bool pause, Bool pauseMusic)
-{
-	if(m_popupMessageData)
-		clearPopupMessageData();
-
-	UpdateDiplomacyBriefingText(identifier, FALSE);
-
-	UnicodeString message = TheGameText->fetch(identifier);
-
-	m_popupMessageData = newInstance( PopupMessageData );	
-	m_popupMessageData->message = message;
-	// x and why are passed in as a percentage of the screen, convert to screen coords
-	if( x > 100 )
-		x = 100;
-	if( x < 0 )
-		x = 0;
-	
-	if( y > 100 )
-		y = 100;
-	if( y < 0 )
-		y = 0;
-
-	m_popupMessageData->x = TheDisplay->getWidth() * (INT_TO_REAL(x) / 100);
-	m_popupMessageData->y = TheDisplay->getHeight() * (INT_TO_REAL(y) / 100);
-	// cap the lower limit of the width
-	if(width < 50)
-		width = 50;
-	m_popupMessageData->width = width;
-	m_popupMessageData->textColor = textColor;
-	m_popupMessageData->pause = pause;
-	m_popupMessageData->pauseMusic = pauseMusic;
-
-	if( pause )
-		TheGameLogic->setGamePaused(TRUE, pauseMusic);
-
-	m_popupMessageData->layout = TheWindowManager->winCreateLayout(AsciiString("InGamePopupMessage.wnd"));
-	m_popupMessageData->layout->runInit();
-}
+// ?popupMessage@InGameUI@@UAEXABVAsciiString@@HHHH_N1@Z: retail body 0x00442040 lives in game/GameEngine/Source/GameClient/InGameUI_popupMessage_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** take care of the logic of clearing the popupMessageData */
@@ -5386,3 +5109,6 @@ WindowMsgHandledType IdleWorkerSystem( GameWindow *window, UnsignedInt msg,
 	return MSG_HANDLED;
 
 }
+// The removed Zero Hour popupMessage body was the only emitter of the placement delete row forced here.
+// ?forceInGameUIPopupMessageDataPlacementDelete@@YAPAXXZ absent-from-retail
+void *forceInGameUIPopupMessageDataPlacementDelete() { void (*f)(void *, PopupMessageData::PopupMessageDataMagicEnum) = &PopupMessageData::operator delete; return (void *)f; }
