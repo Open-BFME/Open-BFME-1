@@ -45,17 +45,14 @@ public:
 	AsciiString(const AsciiString &other) : StringBase<char>(other) {}
 	~AsciiString() {}
 
-	int getLength() const { return StringBase<char>::getLength(); }
-	const char *str() const { return StringBase<char>::str(); }
-	bool isNotEmpty() const { return StringBase<char>::isNotEmpty(); }
-	void concat(char source) { StringBase<char>::concat(&source, 1); }
-	void concat(const AsciiString &source)
+	// Keep local inline helpers so this TU does not emit colliding AsciiString/StringBase COMDATs.
+	int getLengthLocal() const { return m_data ? m_data->length : 0; }
+	const char *strLocal() const { return m_data ? &m_data->data[0] : ""; }
+	bool isNotEmptyLocal() const { return m_data != 0 && m_data->length != 0; }
+	void concatLocal(char source) { StringBase<char>::concat(&source, 1); }
+	void concatLocal(const AsciiString &source)
 	{
-		StringBase<char>::concat(source.str(), source.getLength());
-	}
-	void concat(const char *source, int length)
-	{
-		StringBase<char>::concat(source, length);
+		StringBase<char>::concat(source.strLocal(), source.getLengthLocal());
 	}
 };
 
@@ -119,9 +116,9 @@ AsciiString LargeGroupAudioKeyMap::bfmeBuildKeyString()
 		if (m_wordsEnd - m_wordsBegin > word &&
 			(m_wordsBegin[word] & mask) != 0)
 		{
-			if (result.isNotEmpty())
-				result.concat(' ');
-			result.concat(record->m_name);
+			if (result.isNotEmptyLocal())
+				result.concatLocal(' ');
+			result.concatLocal(record->m_name);
 		}
 
 		record = (LargeGroupAudioKeyRecord *)

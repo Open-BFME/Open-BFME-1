@@ -28,7 +28,7 @@ public:
 		((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(
 			*(const StringBase<unsigned short> *)&other);
 	}
-	~UnicodeString(void) {}
+	~UnicodeString(void);
 
 private:
 	void *m_data;
@@ -98,11 +98,12 @@ public:
 	UnsignedByte m_bfmeHeadB[0x88 - 0x0e];
 	BfmeLANSlot m_slot[LAN_MAX_SLOTS];			// +0x88
 
-	void setLastHeard(UnsignedInt time)
-	{
-		*(UnsignedInt *)((UnsignedByte *)this + 0x39c) = time;
-	}
 };
+
+static inline void setLastHeardLocal(LANGameInfo *game, UnsignedInt time)
+{
+	*(UnsignedInt *)((UnsignedByte *)game + 0x39c) = time;
+}
 
 class GameInfo;
 
@@ -256,7 +257,7 @@ Bool LANAPI::_bfme_onSerializedGameInfo_00689170(
 		->*guardCheck.asMember)())
 		return false;
 
-	m_currentGame->setLastHeard(timeGetTime());
+	setLastHeardLocal(m_currentGame, timeGetTime());
 	char *bufferCopy = buffer;
 	UnsignedInt sizeCopy = size;
 	const AsciiString oldOptions(GameInfoToAsciiString(
