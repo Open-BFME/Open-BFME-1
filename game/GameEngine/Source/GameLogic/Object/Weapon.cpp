@@ -1487,7 +1487,7 @@ void WeaponStore::setDelayedDamage(const WeaponTemplate *weapon, const Coord3D* 
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/WeaponStorePostProcessLoadThunk.cpp
-// ?postProcessLoad@WeaponStore@@UAEXXZ: retail body 0x0023E5F0 lives in game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/WeaponStorePostProcessLoadThunk.cpp; the Zero Hour body here was a second strong definition.
+// WeaponStore::postProcessLoad has no known retail body: 0x0023E5F0, once listed under that name, is HordeContainModuleData::parseComboInfo.
 // The removed body was the only emitter of the STLport row vector<WeaponTemplate *>::begin; keep it emitted.
 // ?forceWeaponStoreTemplateVectorBegin@@YAPAXXZ absent-from-retail
 void *forceWeaponStoreTemplateVectorBegin() { typedef std::vector<WeaponTemplate *> V; V::iterator (V::*f)(void) = &V::begin; return *(void **)&f; }
