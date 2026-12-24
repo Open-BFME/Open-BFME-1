@@ -1,18 +1,31 @@
-// ?update@Rva0025E0B0Module@@QAEXPAVObject@@@Z
-// partial score=0.8125 date=2026-09-15
-// Clean scratch reconstruction for retail RVA 0x0025E0B0, exact extent 128B.
-// This is intentionally address-labelled; the original module owner is not
-// asserted from dump adjacency.
-// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 
-#include "Lib/BaseType.h"
-#include "Common/BitFlags.h"
+// RVA 0x0025E0B0: finishes the module's GiveUpgradeUpdate-like step, plays the
+// module data's effect at the object, sets object status 3 and resets the
+// progress value. The module's own class name is unproven.
 
-// BFME's object status storage is BitFlags<86> (three words).  Do not use the
-// smaller ZH ObjectStatusTypes.h typedef in this ABI slice.
+#define _STLP_NO_EXCEPTIONS 1
+#include <bitset>
+
+struct Coord3D;
+
+template <int NUMBITS>
+class BitFlags
+{
+public:
+	enum _dummy_kInit { kInit };
+
+	BitFlags(_dummy_kInit, int bitIndex)
+	{
+		m_bits.set(bitIndex);
+	}
+
+private:
+	_STL::bitset<NUMBITS> m_bits;
+};
+
 typedef BitFlags<86> ObjectStatusMaskType;
-typedef char RvaNativeBitFlags86SizeCheck[(sizeof(ObjectStatusMaskType) == 12) ? 1 : -1];
 
 class Object;
 class Matrix3D;
@@ -28,7 +41,8 @@ public:
 class Object
 {
 public:
-	void setStatus(const ObjectStatusMaskType &status, Bool set);
+	const Coord3D *getPosition() const { return (const Coord3D *)((const char *)this + 0x38); }
+	void setStatus(const ObjectStatusMaskType &status, bool set);
 };
 
 // Existing matched address-labelled member at RVA 0x0025DF30.  Its retail
@@ -52,6 +66,8 @@ public:
 	void update(Object *position);
 
 private:
+	const Rva0025E0B0ModuleData *getModuleData() const { return m_moduleData; }
+
 	unsigned char m_unmodelled00[4];
 	Rva0025E0B0ModuleData *m_moduleData;
 	unsigned char m_unmodelled08[0xe0];
@@ -69,11 +85,14 @@ void Rva0025E0B0Module::update(Object *position)
 	reinterpret_cast<Rva0025DF30GiveUpgradeUpdate *>(this)->update();
 	m_flagE9 = 0;
 
-	FXList *fxList = m_moduleData->m_fxList;
+	// Bound by reference: the getter's result is a compiler temporary, and
+	// that decides which scratch registers the rest of the body uses.
+	const Rva0025E0B0ModuleData *const &data = getModuleData();
+	FXList *fxList = data->m_fxList;
 	if (fxList != 0 && !fxList->bfmeIsBlocked())
-		fxList->doFXPos((const Coord3D *)((const char *)position + 0x38), 0, 0, 0);
+		fxList->doFXPos(position->getPosition(), 0, 0, 0);
 
-	ObjectStatusMaskType status(ObjectStatusMaskType::kInit, 3);
+	const ObjectStatusMaskType status(ObjectStatusMaskType::kInit, 3);
 	position->setStatus(status, true);
 	m_flagE8 = 1;
 	m_valueEC = 1.0f;
