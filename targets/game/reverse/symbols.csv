@@ -86746,6 +86746,7 @@ name,address,notes
 ?method@Rva00410F90@@QAEXXZ,0x00022782,route=0x00410F90; drawIconUI icon group 3; no drawIconUI member name is CONFIRMED here
 ?method@Rva00418200Owner@@QAEXI@Z,0x00418200,native126B thiscall RET4; SubObjectsUpgrade passes ExcludeSubobjects vector address; identity_evidence/00418200-exclusion-argument.md
 ?method@Rva0049B2A0@@QBEPBVThingTemplate@@XZ,0x0049B2A0,evidence=targets/game/reverse/identity_evidence/000fdbf0-buildassistant-ispossibletomakeunit.md;opaque body identity;independently decoded target and ABI
+?method@Rva006140C0@@QAEXPAURva00615D50Object@@H@Z,0x0003A91D,manager member view of 0x006140C0 used by 0x005B4380 which loads 0x012F706C into ecx; the body ignores ecx
 ?method@Rva0073AD70@@QAEXXZ,0x0073AD70,address-only ABI from complete 277-byte receiver body and caller 0x0073AED0; identity_evidence/0073aed0-bfme2-donor.md
 ?method@Rva007710F0Owner@@QAEXPAX0@Z,0x0003A8D7,ILT to the 0x007710F0 body (gen-dump d_007710f0); the 0x00774060 forwarder calls ILT 0x0003A8D7 with this in ECX and two stack words; the target 0x007710F0 keeps this in EBP and returns with ret 8
 ?method@Rva00925860@@QAEXPAX0@Z,0x00925860,opaque target called by 0x0092C390 with thiscall ret 8
