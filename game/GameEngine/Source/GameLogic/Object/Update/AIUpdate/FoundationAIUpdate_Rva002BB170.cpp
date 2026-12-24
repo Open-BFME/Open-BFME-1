@@ -1,5 +1,4 @@
 // ?rva002BB170@FoundationAIUpdate@@QAE_NPBVThingTemplate@@PBUCoord3D@@MPAVPlayer@@@Z
-// partial score=0.9619 date=2026-12-13
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Source /Igame/GameEngine/Include /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug
 // stlport
 //
@@ -35,6 +34,9 @@
 
 #define NULL 0
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/GameCommon.h
 struct Coord3DBase
 {
@@ -43,13 +45,28 @@ struct Coord3DBase
 	Real z;
 };
 
+// class-gate: allow Coord3D the retail copies here are the member-wise ones of a user copy constructor; the canonical plain struct compiles to different bytes
 // A struct, as the matched Thing::getUnitDirectionVector3D (0x00132970) requires.
 struct Coord3D : public Coord3DBase
 {
 	Coord3D() {}
 	Coord3D(const Coord3D &v) { x = v.x; y = v.y; z = v.z; }
-	Coord3D &Sub(const Coord3DBase &that);				///< 0x000C3D40, ILT 0x000179EF
+	Coord3D &Sub(const Coord3DBase &that);
 };
+
+// The member at 0x000C3D40 is ledgered with a class-keyed Coord3D, while
+// getUnitDirectionVector3D needs the struct key, so it is called by its thunk.
+extern void j_000179ef(void);
+inline Coord3D &Coord3D::Sub(const Coord3DBase &that)
+{
+	union
+	{
+		void (*raw)(void);
+		Coord3D &(Coord3D::*member)(const Coord3DBase &);
+	} call;
+	call.raw = j_000179ef;
+	return (this->*call.member)(that);
+}
 #define BFME_HAVE_COORD3D
 
 #include "Common/Enums/KindOfType.h"
@@ -268,7 +285,7 @@ class FoundationAIUpdate
 public:
 	Object *getObject() const { return m_object; }
 
-	Bool isRemovableForConstruction(Object *obj);		///< 0x002BA9C0, ILT 0x0000BB9F
+	Bool isRemovableForConstruction(Object *obj);
 	Bool rva002BB170(const ThingTemplate *whatToBuild, const Coord3D *pos,
 		Real angle, Player *playerToBuild);
 
@@ -278,6 +295,20 @@ private:
 	Object *m_object;									///< +0x08
 };
 
+// ?isRemovableForConstruction@FoundationAIUpdate@@QAE_NPAVObject@@@Z absent-from-retail
+// Always inlined: the call to 0x002BA9C0 through its ILT thunk.
+extern void j_0000bb9f(void);
+inline Bool FoundationAIUpdate::isRemovableForConstruction(Object *obj)
+{
+	union
+	{
+		void (*raw)(void);
+		Bool (FoundationAIUpdate::*member)(Object *);
+	} call;
+	call.raw = j_0000bb9f;
+	return (this->*call.member)(obj);
+}
+
 #define PI 3.14159265359f
 #define FOUNDATION_AI_UPDATE_FILE \
 	"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate\\FoundationAIUpdate.cpp"
@@ -286,7 +317,6 @@ private:
 Bool FoundationAIUpdate::rva002BB170(const ThingTemplate *whatToBuild,
 	const Coord3D *pos, Real angle, Player *playerToBuild)
 {
-	FoundationAIUpdate * volatile self = this;
 	const BfmeGeometryInfo &box = whatToBuild->getBoxGeometry();
 	GeometryInfo gi(GEOMETRY_BOX, false, 50.0f,
 		box.boxMajorRadius() * 1.5f, box.boxMinorRadius() * 1.5f);
@@ -319,7 +349,7 @@ Bool FoundationAIUpdate::rva002BB170(const ThingTemplate *whatToBuild,
 			continue;
 		if (them->isKindOf(KINDOF_ALWAYS_SELECTABLE))
 			continue;
-		if (self->isRemovableForConstruction(them))
+		if (isRemovableForConstruction(them))
 			continue;
 
 		Relationship rel = playerToBuild->getRelationship(them->getTeam());
@@ -355,10 +385,13 @@ Bool FoundationAIUpdate::rva002BB170(const ThingTemplate *whatToBuild,
 				else
 				{
 					Coord3D offset;
-					Object *me = self->getObject();
+					Object *me = getObject();
 					if (me->isKindOf((KindOfType)119))
 					{
-						offset = *me->getPosition();
+						// Retail steps the object register to its position before the copy.
+						me = (Object *)me->getPosition();
+						_ReadWriteBarrier();
+						offset = *(const Coord3D *)me;
 						offset.Sub(*pos);
 						offset.x *= 0.5f;
 						offset.y *= 0.5f;
@@ -383,8 +416,9 @@ Bool FoundationAIUpdate::rva002BB170(const ThingTemplate *whatToBuild,
 				}
 
 				Coord3D destPos;
-				if (((Rva000CBA20 *)them)->distSq((const Rva000CBA20Point *)&destA) <
-					((Rva000CBA20 *)them)->distSq((const Rva000CBA20Point *)&destB))
+				Real distA = (Real)(((Rva000CBA20 *)them)->distSq((const Rva000CBA20Point *)&destA));
+				Real distB = (Real)(((Rva000CBA20 *)them)->distSq((const Rva000CBA20Point *)&destB));
+				if (distA < distB)
 					destPos = destA;
 				else
 					destPos = destB;
