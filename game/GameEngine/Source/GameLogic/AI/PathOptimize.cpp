@@ -138,7 +138,7 @@ public:
 	PathNode *getFirstNode(void) const { return m_path; }
 	PathNode *getLastNode(void) const { return m_pathTail; }
 	void optimize( const Object *obj, LocomotorSurfaceTypeMask acceptableSurfaces, Bool blocked );
-	void bfmeOptimizeDir( const Object *obj, const Coord3D *dir,
+	void bfmeOptimizeDirRva00401070( const Object *obj, const Coord3D *dir,
 		LocomotorSurfaceTypeMask acceptableSurfaces, Bool blocked );
 
 private:

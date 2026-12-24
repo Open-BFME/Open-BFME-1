@@ -47,7 +47,7 @@ public:
 	Path();
 	void appendNode(const Coord3D *position, PathfindLayerEnum layer);
 	void optimize(const Object *object, Int surfaces, Bool blocked);
-	void bfmeOptimizeDir(const Object *object, const Coord3D *direction,
+	void bfmeOptimizeDirRva00401070(const Object *object, const Coord3D *direction,
 		Int surfaces, Bool blocked);
 
 private:
@@ -394,7 +394,7 @@ void Rva00270DF0AIUpdate::rebuildPathFromStatePoints()
 	locomotor = currentLocomotor->m_template;
 	if (locomotor && locomotor->m_nextOverride)
 		locomotor = locomotor->m_nextOverride->friend_getFinalOverride();
-	m_path->bfmeOptimizeDir(object, &direction, locomotor->m_legalSurfaces, false);
+	m_path->bfmeOptimizeDirRva00401070(object, &direction, locomotor->m_legalSurfaces, false);
 
 	m_pathTimestamp = TheGameLogic->m_frame;
 	slot117();
