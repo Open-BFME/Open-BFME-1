@@ -1,5 +1,3 @@
-// ?OnGameOptions@LANAPI@@UAEXPAUBfmeNetAddress@@IVAsciiString@@@Z
-// partial score=0.5889 date=2026-10-01
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 #include "ascii_string.h"
 
@@ -63,6 +61,7 @@ public:
 	LANGameSlot m_LANSlot[8];
 
 	void setPlayerLastHeard(Int slot, UnsignedInt time);
+	Bool isGameInProgress() const { return m_inProgress; }
 };
 
 struct Rva0068D3E0Slot;
@@ -72,17 +71,14 @@ public:
 	Rva0068D3E0Slot *at(Int index);
 };
 
-static __forceinline LANGameSlot *slotAt(Int index, LANGameInfo *game)
-{
-	return (LANGameSlot *)((Rva0068D3E0Arr *)game)->at(index);
-}
-
 class BfmeThing935B
 {
 public:
 	char bfmeGo935B(void);
 };
 
+// The matched address and port comparator at 0x00684B60. This caller tests one
+// byte of its result.
 class BfmeKeyXW
 {
 public:
@@ -172,162 +168,156 @@ public:
 	LANGameInfo *m_currentGame;
 };
 
-static __forceinline Bool isRemotePeer(LANAPI *api, BfmeNetAddress *peer)
-{
-	return api->AmIHost() &&
-		((BfmeKeyXW *)api->_bfme_localAddress())->bfmeDiffersXW(
-			(const BfmeKeyXW *)peer);
-}
+#define SLOT(i) (LANGameSlot *)((Rva0068D3E0Arr *)m_currentGame)->at(i)
 
+// Applies the options one player sent about their own slot. "User" and "Host"
+// are taken from anyone; the rest only when this machine hosts the game and the
+// message came from another address. The host then sends the result to all.
 void LANAPI::OnGameOptions(BfmeNetAddress *sender, UnsignedInt playerSlot,
 	AsciiString options)
 {
-	register BfmeNetAddress *peer = sender;
-	register LANAPI *api = this;
-	if (!api->m_currentGame)
+	if (!m_currentGame)
 		return;
 
-	BfmeNetAddress *slotAddress =
-		&api->m_currentGame->m_LANSlot[playerSlot].m_address;
-	if (slotAddress->m_ip != peer->m_ip ||
-		slotAddress->m_port != peer->m_port)
+	BfmeNetAddress *slotAddress = &m_currentGame->m_LANSlot[playerSlot].m_address;
+	if (slotAddress->m_ip != sender->m_ip || slotAddress->m_port != sender->m_port)
+		return;
+	if (m_currentGame->isGameInProgress())
+		return;
+	if (playerSlot == 0 && !((BfmeThing935B *)m_currentGame)->bfmeGo935B())
 		return;
 
-	if (api->m_currentGame->m_inProgress)
-		return;
-
-	if (playerSlot == 0 &&
-		!((BfmeThing935B *)api->m_currentGame)->bfmeGo935B())
-		return;
-
+	Bool slotMissing = true;
+	do
 	{
 		AsciiString key;
 		AsciiString munkee = options;
 		munkee.nextToken(&key, "=");
 
-		LANGameSlot *slot = slotAt(playerSlot, api->m_currentGame);
+		LANGameSlot *slot = SLOT(playerSlot);
 		if (!slot)
-			return;
+			break;
 
 		if (key.compare("User") == 0)
 		{
 			slot->setLogin(munkee.str() + 1);
 			return;
 		}
-		else if (key.compare("Host") == 0)
+		if (key.compare("Host") == 0)
 		{
 			slot->setHost(munkee.str() + 1);
 			return;
 		}
-	}
+		slotMissing = false;
+	} while (0);
+	if (slotMissing)
+		return;
 
-	if (isRemotePeer(api, peer))
+	if (AmIHost() && (char)((BfmeKeyXW *)_bfme_localAddress())->bfmeDiffersXW((const BfmeKeyXW *)sender))
 	{
-		if (options.compare("HELLO") == 0)
+		if (!options.compare("HELLO"))
 		{
-			api->m_currentGame->setPlayerLastHeard(playerSlot, timeGetTime());
+			m_currentGame->setPlayerLastHeard(playerSlot, timeGetTime());
 		}
 		else
 		{
-			api->m_currentGame->setPlayerLastHeard(playerSlot, timeGetTime());
+			m_currentGame->setPlayerLastHeard(playerSlot, timeGetTime());
 			Bool change = false;
 			Bool shouldUnaccept = false;
 			AsciiString key;
 			options.nextToken(&key, "=");
 			Int val = atoi(options.str() + 1);
-			LANGameSlot *slot = slotAt(playerSlot, api->m_currentGame);
+			LANGameSlot *slot = SLOT(playerSlot);
 			if (!slot)
 				return;
 
 			if (key.compare("Color") == 0)
-		{
-			if (val >= -1 && val < TheMultiplayerSettings->getNumColors() &&
-				val != slot->m_color && slot->m_playerTemplate != -2)
 			{
-				Bool colorAvailable = true;
-				if (val != -1)
+				if (val >= -1 && val < TheMultiplayerSettings->getNumColors() &&
+					val != slot->m_color && slot->m_playerTemplate != -2)
 				{
-					for (Int i = 0; i < 8; i++)
+					Bool colorAvailable = true;
+					if (val != -1)
 					{
-						LANGameSlot *checkSlot =
-							slotAt(i, api->m_currentGame);
-						if (val == checkSlot->m_color && slot != checkSlot)
+						for (Int i = 0; i < 8; i++)
 						{
-							colorAvailable = false;
-							break;
+							LANGameSlot *checkSlot = SLOT(i);
+							if (val == checkSlot->m_color && slot != checkSlot)
+							{
+								colorAvailable = false;
+								break;
+							}
 						}
 					}
+					if (colorAvailable)
+						slot->m_color = val;
+					change = true;
 				}
-				if (colorAvailable)
-					slot->m_color = val;
-				change = true;
 			}
-		}
-		else if (key.compare("PlayerTemplate") == 0)
-		{
-			if (val >= -2 &&
-				val < ThePlayerTemplateStore->getPlayerTemplateCount() &&
-				val != slot->m_playerTemplate)
+			else if (key.compare("PlayerTemplate") == 0)
 			{
-				slot->setPlayerTemplate(val);
-				if (val == -2)
+				if (val >= -2 &&
+					val < ThePlayerTemplateStore->getPlayerTemplateCount() &&
+					val != slot->m_playerTemplate)
 				{
-					slot->m_color = -1;
-					slot->m_startPos = -1;
-					slot->m_team = -1;
-				}
-				change = true;
-				shouldUnaccept = true;
-			}
-		}
-		else if (key.compare("StartPos") == 0 &&
-			slot->m_playerTemplate != -2)
-		{
-			if (val >= -1 && val < 8 && val != slot->m_startPos)
-			{
-				Bool startPosAvailable = true;
-				if (val != -1)
-				{
-					for (Int i = 0; i < 8; i++)
+					slot->setPlayerTemplate(val);
+					if (val == -2)
 					{
-						LANGameSlot *checkSlot =
-							slotAt(i, api->m_currentGame);
-						if (val == checkSlot->m_startPos && slot != checkSlot)
-						{
-							startPosAvailable = false;
-							break;
-						}
+						slot->m_color = -1;
+						slot->m_startPos = -1;
+						slot->m_team = -1;
 					}
+					change = true;
+					shouldUnaccept = true;
 				}
-				if (startPosAvailable)
-					slot->m_startPos = val;
-				change = true;
-				shouldUnaccept = true;
 			}
-		}
-		else if (key.compare("Team") == 0)
-		{
-			if (val >= -1 && val < 4 && val != slot->m_team &&
+			else if (key.compare("StartPos") == 0 &&
 				slot->m_playerTemplate != -2)
 			{
-				slot->m_team = val;
-				change = true;
-				shouldUnaccept = true;
+				if (val >= -1 && val < 8 && val != slot->m_startPos)
+				{
+					Bool startPosAvailable = true;
+					if (val != -1)
+					{
+						for (Int i = 0; i < 8; ++i)
+						{
+							LANGameSlot *checkSlot = SLOT(i);
+							if (val == checkSlot->m_startPos && slot != checkSlot)
+							{
+								startPosAvailable = false;
+								break;
+							}
+						}
+					}
+					if (startPosAvailable)
+						slot->m_startPos = val;
+					change = true;
+					shouldUnaccept = true;
+				}
 			}
-		}
-		else if (key.compare("NAT") == 0)
-		{
-			if (val >= 1 && val <= 64)
+			else if (key.compare("Team") == 0)
 			{
-				*(Int *)((char *)slot + 0x38) = val;
-				change = true;
+				if (val >= -1 && val < 4 && val != slot->m_team &&
+					slot->m_playerTemplate != -2)
+				{
+					slot->m_team = val;
+					change = true;
+					shouldUnaccept = true;
+				}
 			}
-		}
+			else if (key.compare("NAT") == 0)
+			{
+				if (val >= 1 && val <= 64)
+				{
+					*(Int *)((char *)slot + 0x38) = val;
+					change = true;
+				}
+			}
 
 			if (change)
 			{
 				if (shouldUnaccept)
-					api->m_currentGame->resetAccepted();
+					m_currentGame->resetAccepted();
 				BfmeNetAddress noAddress;
 				noAddress.m_ip = 0;
 				noAddress.m_port = 0;
