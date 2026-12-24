@@ -92575,6 +92575,136 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?erase@?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAEPAPAVObject@@PAPAV3@0@Z,0x000404AD,retail call from the object creation nugget 0x001D88C0; ILT to the range erase 0x0018B670
 ?rva002A5FB0@SpecialAbilityUpdate@@QAE_NPAUCoord3D@@M@Z,0x00046E34,retail call from SpecialAbilityUpdate::approachTarget 0x002A9000; ILT to 0x002A5FB0; original name unknown
 ??4Rva006A1790EventRef@@QAEAAV0@PAVRva006A1790Event@@@Z,0x0003355F,call target of the exact 0x006AEF20
+?Rva002ED8C0@ScriptActions@@IAEXXZ,0x002ED8C0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002ED960@ScriptActions@@IAEXABVAsciiString@@@Z,0x002ED960,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EDA10@ScriptActions@@IAEXPAVParameter@@H@Z,0x002EDA10,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EDA50@ScriptActions@@IAEXMMMMM@Z,0x002EDA50,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EDA90@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EDA90,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EDAC0@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EDAC0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EDAF0@ScriptActions@@IAEXXZ,0x002EDAF0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EDD40@ScriptActions@@IAEXMMMM@Z,0x002EDD40,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EDDB0@ScriptActions@@IAEXH@Z,0x002EDDB0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EDF10@ScriptActions@@IAEXMMMM@Z,0x002EDF10,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EDF70@ScriptActions@@IAEXMMMM@Z,0x002EDF70,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE000@ScriptActions@@IAEXMMMM@Z,0x002EE000,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE060@ScriptActions@@IAEXPAVParameter@@MMMMM@Z,0x002EE060,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE100@ScriptActions@@IAEXABVAsciiString@@0@Z,0x002EE100,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE160@ScriptActions@@IAEXABVAsciiString@@0@Z,0x002EE160,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE230@ScriptActions@@IAEXABVAsciiString@@H@Z,0x002EE230,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE290@ScriptActions@@IAEXPAVParameter@@H@Z,0x002EE290,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE2D0@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EE2D0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE330@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EE330,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE390@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EE390,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE3F0@ScriptActions@@IAEXABVAsciiString@@0@Z,0x002EE3F0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE450@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EE450,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE4B0@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EE4B0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE510@ScriptActions@@IAEXABVAsciiString@@0@Z,0x002EE510,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE570@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EE570,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE5E0@ScriptActions@@IAEXPAVParameter@@@Z,0x002EE5E0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE610@ScriptActions@@IAEXPAVParameter@@MMMABVAsciiString@@@Z,0x002EE610,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE650@ScriptActions@@IAEXPAVParameter@@@Z,0x002EE650,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE720@ScriptActions@@IAEXABVAsciiString@@H@Z,0x002EE720,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EE860@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EE860,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EEA10@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EEA10,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EEA30@ScriptActions@@IAEXXZ,0x002EEA30,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EEA50@ScriptActions@@IAEXXZ,0x002EEA50,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EEA70@ScriptActions@@IAEXABVAsciiString@@0@Z,0x002EEA70,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EEAF0@ScriptActions@@IAEXPAVParameter@@ABVAsciiString@@@Z,0x002EEAF0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EEB60@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EEB60,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EEBE0@ScriptActions@@IAEXABVAsciiString@@H0@Z,0x002EEBE0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EECE0@ScriptActions@@IAEXXZ,0x002EECE0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EED00@ScriptActions@@IAEXXZ,0x002EED00,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EED20@ScriptActions@@IAEX_N0@Z,0x002EED20,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EEDA0@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EEDA0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF110@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EF110,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF2A0@ScriptActions@@IAEX_N0H@Z,0x002EF2A0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF310@ScriptActions@@IAEX_N0@Z,0x002EF310,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF350@ScriptActions@@IAEXPAVParameter@@_N@Z,0x002EF350,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF3A0@ScriptActions@@IAEXPAVParameter@@_N@Z,0x002EF3A0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF3E0@ScriptActions@@IAEXPAVParameter@@_N@Z,0x002EF3E0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF410@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EF410,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF470@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EF470,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF550@ScriptActions@@IAEX_NH@Z,0x002EF550,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF5D0@ScriptActions@@IAEXHH@Z,0x002EF5D0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF6C0@ScriptActions@@IAEXPAVParameter@@_N@Z,0x002EF6C0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF7B0@ScriptActions@@IAEXPAVParameter@@@Z,0x002EF7B0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EF7F0@ScriptActions@@IAEXPAVParameter@@@Z,0x002EF7F0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EFA10@ScriptActions@@IAEXPAVParameter@@_NM@Z,0x002EFA10,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EFAD0@ScriptActions@@IAEXMMM@Z,0x002EFAD0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EFBE0@ScriptActions@@IAEXPAVParameter@@_N@Z,0x002EFBE0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EFC30@ScriptActions@@IAEX_N@Z,0x002EFC30,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EFCF0@ScriptActions@@IAEXPAVParameter@@H@Z,0x002EFCF0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EFD70@ScriptActions@@IAEXH@Z,0x002EFD70,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EFE20@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EFE20,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EFE40@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EFE40,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EFEE0@ScriptActions@@IAEXABVAsciiString@@@Z,0x002EFEE0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EFF00@ScriptActions@@IAEXXZ,0x002EFF00,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002EFFA0@ScriptActions@@IAEXABVAsciiString@@H@Z,0x002EFFA0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0020@ScriptActions@@IAEXABVAsciiString@@H@Z,0x002F0020,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0260@ScriptActions@@IAEXABVAsciiString@@H@Z,0x002F0260,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F02C0@ScriptActions@@IAEXABVAsciiString@@@Z,0x002F02C0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0320@ScriptActions@@IAEXABVAsciiString@@0@Z,0x002F0320,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0380@ScriptActions@@IAEXABVAsciiString@@0@Z,0x002F0380,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0400@ScriptActions@@IAEXPAVParameter@@ABVAsciiString@@@Z,0x002F0400,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F04B0@ScriptActions@@IAEXPAVParameter@@H@Z,0x002F04B0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F05D0@ScriptActions@@IAEX_N@Z,0x002F05D0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F06C0@ScriptActions@@IAEXXZ,0x002F06C0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F06E0@ScriptActions@@IAEXABVAsciiString@@H@Z,0x002F06E0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F07A0@ScriptActions@@IAEXABVAsciiString@@M@Z,0x002F07A0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F08C0@ScriptActions@@IAEXH@Z,0x002F08C0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0930@ScriptActions@@IAEXXZ,0x002F0930,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0950@ScriptActions@@IAEXXZ,0x002F0950,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0970@ScriptActions@@IAEXPAVParameter@@0@Z,0x002F0970,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F09E0@ScriptActions@@IAEXPAVParameter@@@Z,0x002F09E0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0CB0@ScriptActions@@IAEXPAVParameter@@@Z,0x002F0CB0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0DC0@ScriptActions@@IAEX_N@Z,0x002F0DC0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0DD0@ScriptActions@@IAEX_N@Z,0x002F0DD0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0DF0@ScriptActions@@IAEX_N@Z,0x002F0DF0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0E10@ScriptActions@@IAEXPAVParameter@@0@Z,0x002F0E10,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0E50@ScriptActions@@IAEXPAVParameter@@ABVAsciiString@@_N@Z,0x002F0E50,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0EF0@ScriptActions@@IAEXABVAsciiString@@_N@Z,0x002F0EF0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0F50@ScriptActions@@IAEXXZ,0x002F0F50,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F0F60@ScriptActions@@IAEXPAVParameter@@0@Z,0x002F0F60,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F10F0@ScriptActions@@IAEXXZ,0x002F10F0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F1120@ScriptActions@@IAEXABVAsciiString@@H@Z,0x002F1120,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F1150@ScriptActions@@IAEX_N@Z,0x002F1150,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F1210@ScriptActions@@IAEXH@Z,0x002F1210,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F1230@ScriptActions@@IAEXH@Z,0x002F1230,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F1250@ScriptActions@@IAEXH@Z,0x002F1250,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F1270@ScriptActions@@IAEXH@Z,0x002F1270,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F1290@ScriptActions@@IAEXABVAsciiString@@@Z,0x002F1290,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F12B0@ScriptActions@@IAEXPAVParameter@@@Z,0x002F12B0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F1520@ScriptActions@@IAEXXZ,0x002F1520,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F2440@ScriptActions@@IAEXABVAsciiString@@0_N@Z,0x002F2440,abi-view=?doTeamCall2440@ScriptActions@@IAEXABVAsciiString@@PAX1@Z; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F4080@ScriptActions@@IAEXABVAsciiString@@M@Z,0x002F4080,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F40E0@ScriptActions@@IAEXABVAsciiString@@@Z,0x002F40E0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F4310@ScriptActions@@IAEXABVAsciiString@@_N@Z,0x002F4310,abi-view=?doTeamSetFlagPair@ScriptActions@@IAEXABVAsciiString@@D@Z; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F44E0@ScriptActions@@IAEXABVAsciiString@@_N1H0H@Z,0x002F44E0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F5100@ScriptActions@@IAEXABVAsciiString@@_N@Z,0x002F5100,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F51D0@ScriptActions@@IAEXABVAsciiString@@MMM@Z,0x002F51D0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F5230@ScriptActions@@IAEXABVAsciiString@@H@Z,0x002F5230,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F5CA0@ScriptActions@@IAEXABVAsciiString@@H00@Z,0x002F5CA0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F7340@ScriptActions@@IAEXABVAsciiString@@_NH@Z,0x002F7340,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F8FD0@ScriptActions@@QAEXABVAsciiString@@00PAUCoord3D@@M@Z,0x002F8FD0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002F9FF0@ScriptActions@@IAEXPAVParameter@@ABVAsciiString@@@Z,0x002F9FF0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002FA7C0@ScriptActions@@IAEXPAVParameter@@ABVAsciiString@@@Z,0x002FA7C0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002FB4F0@ScriptActions@@IAEXABVAsciiString@@0@Z,0x002FB4F0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002FB8D0@ScriptActions@@IAEXABVAsciiString@@0H@Z,0x002FB8D0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002FBC90@ScriptActions@@IAEXABVAsciiString@@0@Z,0x002FBC90,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002FC050@ScriptActions@@IAEXABVAsciiString@@0H@Z,0x002FC050,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002FE590@ScriptActions@@IAEXABVAsciiString@@PAVParameter@@010@Z,0x002FE590,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002FE7D0@ScriptActions@@IAEXPAVParameter@@_N@Z,0x002FE7D0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002FEE90@ScriptActions@@IAEXPAVParameter@@00@Z,0x002FEE90,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva002FFDB0@ScriptActions@@IAEXPAVParameter@@0000@Z,0x002FFDB0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva003006B0@ScriptActions@@IAEXABVAsciiString@@0H@Z,0x003006B0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva00301A10@ScriptActions@@IAEXPAVParameter@@@Z,0x00301A10,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva00301D70@ScriptActions@@IAEXPAVParameter@@0@Z,0x00301D70,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva00301E90@ScriptActions@@IAEXPAVParameter@@@Z,0x00301E90,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva00302870@ScriptActions@@IAEXPAVParameter@@@Z,0x00302870,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva00302A30@ScriptActions@@IAEXPAVParameter@@@Z,0x00302A30,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva00302BF0@ScriptActions@@IAEXPAVParameter@@HH@Z,0x00302BF0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva0034FEE0@Parameter@@QBEXPAUCoord3D@@@Z,0x0034FEE0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
+?Rva004304A0@GameClient@@QAEXVAsciiString@@@Z,0x004304A0,address-derived view of the body; called by ScriptActions::executeAction 0x00303BF0 with ecx = this
 ?copyStringAt240@Rva00235D20Host@@QAE?AVAsciiString@@XZ,0x0001D0CF,ILT thunk to the +0x240 string copy 0x00235D20; called by 0x0023CEC0
 ?findHandle@RequestTable006A6B40@@QAE?AU?$_Ht_iterator@PAUAudioRequest006A6B40@@U?$_Const_traits@PAUAudioRequest006A6B40@@@_STL@@PAU1@URequestHash006A6B40@@U?$_Identity@PAUAudioRequest006A6B40@@@3@U?$equal_to@PAUAudioRequest006A6B40@@@3@V?$allocator@PAUAudioRequest006A6B40@@@3@@_STL@@I@Z,0x0001EE7A,call target of the exact 0x006AEF20
 ?rva00064140@Rva00064140Iterator@@QAEAAU1@XZ,0x0001F25D,real tree iterator step; retail 0x00064BF0 calls it out of line
@@ -92582,6 +92712,8 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva000B2B50@AudioEventRTS@@QAEXPAVXfer@@@Z,0x0003925C,call target of the exact 0x006AEF20
 ?rva0061E9C0@GameInfo@@QAEXH@Z,0x0001C78D,ILT thunk to the +0x48 setter 0x0061E9C0; called by 0x0068EF70
 ?assign00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called by 0x006AEF20
+?doC3CameraEnableSlaveMode@ScriptActions@@IAEXABVAsciiString@@0@Z,0x002F06A0,called by ScriptActions::executeAction 0x00303BF0 case 335 with two strings; case 336 calls the disable twin 0x002F06C0 without arguments
+?doModifyBuildableStatus@ScriptActions@@IAEXABVAsciiString@@H@Z,0x002EFDB0,called by ScriptActions::executeAction 0x00303BF0 case 215 with ecx = this and a string and an int; the old stdcall row lost the class
 ?setSeed@GameInfo@@QAEXI@Z,0x0001F4A6,ILT thunk to the +0x4C setter 0x0061E9D0; called by 0x0068EF70; tools/ilt_oracle.py confirms the name
 ??0Rva006910F0Handle@@QAE@ABV0@@Z,0x0003834D,ILT thunk to the file reference copy constructor 0x00691110; called by 0x006B9500
 ?erase@?$list@PAURva006B9320Request@@V?$allocator@PAURva006B9320Request@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAURva006B9320Request@@U?$_Nonconst_traits@PAURva006B9320Request@@@_STL@@@2@U32@@Z,0x00007CE3,ILT thunk to the pointer-list erase 0x0069B5D0; called by 0x006B9500
