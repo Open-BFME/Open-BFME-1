@@ -257,7 +257,7 @@ void INI::loadDirectory( AsciiString dirName, Bool subdirs, INILoadType loadType
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/INI/INIPrepFileThunk.cpp
+// byte-exact reconstruction: game/GameEngine/Source/Common/INI/INIPrepFile.cpp
 // ?prepFile@INI@@ present-unmatched
 void INI::prepFile( AsciiString filename, INILoadType loadType )
 {

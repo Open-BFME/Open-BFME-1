@@ -30,11 +30,14 @@ public:
 	BfmeE1231 **m_bfme08;
 };
 
-// The emitter at 0x008CF5A0 is linked as the gen-dump ?d_008cf5a0@@YAXXZ, so
-// the thiscall is reached through a member-pointer call (the pattern the Apt
-// callers of ?d_008cc940 use).
-extern void d_008cf5a0();
-typedef void (BfmeA1231::*BfmeEmit1231Fn)(void *a1, void *a2, BfmeE1231 *a3, BfmeE1231 *a4, void *a5, int a6);
+// The emitter at 0x008CF5A0 (Rva008CF5A0ResolveSubmit.cpp).
+class Rva8CCCE0Value;
+class Rva8CD130Value;
+class Rva008CF5A0Dispatch
+{
+public:
+	void resolveSubmit(void *first, void *second, Rva8CCCE0Value *input, Rva8CD130Value *nameValue, void *key, int last);
+};
 
 void bfmeGo1231(BfmeA1231 *a, BfmeB1231 *b)
 {
@@ -49,8 +52,7 @@ void bfmeGo1231(BfmeA1231 *a, BfmeB1231 *b)
 	e2 = a->m_bfme08[a->m_bfme00 - 2];
 	e3 = a->m_bfme08[a->m_bfme00 - 3];
 	v = (void *)((AptValue *)e1)->toInteger();
-	union { void (*fn)(); BfmeEmit1231Fn call; } emit = { d_008cf5a0 };
-	(a->*emit.call)(b->m_bfme04, b->m_bfme08, e3, e2, v, 0);
+	((Rva008CF5A0Dispatch *)a)->resolveSubmit(b->m_bfme04, b->m_bfme08, (Rva8CCCE0Value *)e3, (Rva8CD130Value *)e2, v, 0);
 	for (i = 1; i <= 3; ++i) {
 		e = a->m_bfme08[a->m_bfme00 - i];
 		if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
