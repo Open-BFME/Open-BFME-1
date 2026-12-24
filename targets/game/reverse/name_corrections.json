@@ -23430,5 +23430,55 @@
   "after_sha256": "b1c522d7c725277e1611ab5c873fd6713ed735e8c4f8e12f6a1e325d8a5541a6",
   "evidence": "targets/game/reverse/identity_evidence/00762f40-model-draw-particle-bones.md",
   "reason": "The old decoration has no argument but the body reads a byte argument and returns with ret 4, and the ILT order of slot 0x0003D974 contradicts the Zero Hour name with or without that argument. The owner stays; the method takes its address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008cc690.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptSetVariable008CC690.cpp",
+  "old_name": "Pool008CC690",
+  "new_name": "BfmeStringPool3AF0",
+  "before_sha256": "242c3c66f29fa054d6b12fe32e084cb84ec771d6a2898ee62270f4f21ba7b1ae",
+  "after_sha256": "d7a178dd8eca2de7c572b808869e40d851c4cc685ad3c088fd2f511378e3faf5",
+  "evidence": "targets/game/reverse/identity_evidence/008cc690-apt-variable-store.md",
+  "reason": "The object at VA 0x01337A30 is already declared with this type in the lookup twin 0x008CC940."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008cc690.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptSetVariable008CC690.cpp",
+  "old_name": "String008CC690",
+  "new_name": "BfmeStrVKI",
+  "before_sha256": "242c3c66f29fa054d6b12fe32e084cb84ec771d6a2898ee62270f4f21ba7b1ae",
+  "after_sha256": "d7a178dd8eca2de7c572b808869e40d851c4cc685ad3c088fd2f511378e3faf5",
+  "evidence": "targets/game/reverse/identity_evidence/008cc690-apt-variable-store.md",
+  "reason": "Parameter type of the matched path parser row at 0x008C6320."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008cc690.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptSetVariable008CC690.cpp",
+  "old_name": "String008CC690",
+  "new_name": "BfmeString008AD350",
+  "before_sha256": "242c3c66f29fa054d6b12fe32e084cb84ec771d6a2898ee62270f4f21ba7b1ae",
+  "after_sha256": "d7a178dd8eca2de7c572b808869e40d851c4cc685ad3c088fd2f511378e3faf5",
+  "evidence": "targets/game/reverse/identity_evidence/008cc690-apt-variable-store.md",
+  "reason": "Name parameter type of the matched helper row at 0x008C6460."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008cc690.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptSetVariable008CC690.cpp",
+  "old_name": "StringBlock008CC690",
+  "new_name": "BfmeStringData3AF0",
+  "before_sha256": "242c3c66f29fa054d6b12fe32e084cb84ec771d6a2898ee62270f4f21ba7b1ae",
+  "after_sha256": "d7a178dd8eca2de7c572b808869e40d851c4cc685ad3c088fd2f511378e3faf5",
+  "evidence": "targets/game/reverse/identity_evidence/008cc690-apt-variable-store.md",
+  "reason": "Data block type of BfmeStrVKI in the matched path parser file."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008cc690.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptSetVariable008CC690.cpp",
+  "old_name": "Value008CC690",
+  "new_name": "Rva008C6460Object",
+  "before_sha256": "242c3c66f29fa054d6b12fe32e084cb84ec771d6a2898ee62270f4f21ba7b1ae",
+  "after_sha256": "d7a178dd8eca2de7c572b808869e40d851c4cc685ad3c088fd2f511378e3faf5",
+  "evidence": "targets/game/reverse/identity_evidence/008cc690-apt-variable-store.md",
+  "reason": "Object parameter type of the matched helper row at 0x008C6460."
  }
 ]
