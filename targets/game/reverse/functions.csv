@@ -37588,7 +37588,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00618f90@@YAXXZ,,0x00618F90,8,game/gen_asm/d_006176a0.asm,matched,gen-dump;ghidra=FUN_00a18f90
 ?d_00619170@@YAXXZ,,0x00619170,8,game/gen_asm/d_006176a0.asm,matched,gen-dump;ghidra=FUN_00a19170
 ?d_00619540@@YAXXZ,,0x00619540,215,game/gen_asm/d_006176a0.asm,matched,gen-dump;ghidra=FUN_00a19540
-?d_0061b500@@YAXXZ,,0x0061B500,894,game/gen_asm/d_006176a0.asm,matched,gen-dump;ghidra=FUN_00a1b500
 ?d_0061bd90@@YAXXZ,,0x0061BD90,179,game/gen_asm/d_006176a0.asm,matched,gen-dump;ghidra=FUN_00a1bd90
 ?d_00628330@@YAXXZ,,0x00628330,1,game/GameEngine/Source/GameClient/Rva00628330Noop.cpp,matched,carved one-byte ret body with no proven owner
 ?d_0062a210@@YAXXZ,,0x0062A210,1,game/GameEngine/Source/Common/Audio/Rva0062A210Noop.cpp,matched,carved one-byte ret body with no proven owner
@@ -173474,3 +173473,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva006AEF20@MilesAudioManager@@QAEXPAVXfer@@PAVPlayingAudioRef@@PAUXferVersion@@@Z,,0x006AEF20,978,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006AEF20.cpp,matched,saves or loads one playing stream for MilesAudioManager::xfer;model=claude-opus-5-6;host=vm
 ?rva007282A0@W3DTerrainBackground@@IAEXHHHM@Z,,0x007282A0,821,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackgroundRva007282A0.cpp,matched,setFlipRecursive overload with a height tolerance; name contradicted by the thunk table;model=claude-opus-5-6;host=vm
 ?isLocationClearOfObjects00100690@BuildAssistant@@UAE_NPBUCoord3D@@PBVThingTemplate@@MPAVObject@@IPAVPlayer@@@Z,,0x00100690,2483,game/GameEngine/Source/Common/System/BuildAssistant_isLocationClearOfObjects.cpp,matched,BuildAssistant location-clear check; vtable slot 0x01086104 proves the owner; name keeps the address (identity_evidence/00100690);model=claude-opus-5-6;host=vm
+?rva0061B500@Rva0061A0F0Owner@@QAEXABVAsciiString@@@Z,,0x0061B500,894,game/GameEngine/Source/GameClient/Rva0061B500StartSkirmish.cpp,matched,Living World skirmish game start over the owner's 0x24-byte entries; owner and callees use their recorded address names;model=claude-opus-5-6;host=vm
