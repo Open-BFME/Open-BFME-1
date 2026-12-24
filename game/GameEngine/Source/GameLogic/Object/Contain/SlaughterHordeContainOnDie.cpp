@@ -1,7 +1,3 @@
-// ?onDie@SlaughterHordeContain@@UAEXPBVDamageInfo@@@Z
-// partial score=0.231 date=2026-11-03
-// ?onDie@SlaughterHordeContain@@UAEXPBVDamageInfo@@@Z
-// Retail: 329 bytes at 0x0024EB00, through RET 4 at +0x146.
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 
@@ -49,19 +45,26 @@ template <> list<Gen_t_001cb160_p4cd, allocator<Gen_t_001cb160_p4cd> >::list(
 	const list<Gen_t_001cb160_p4cd, allocator<Gen_t_001cb160_p4cd> > &other );
 }
 
-// The members list a contained horde returns: built inline, destroyed through
-// the pinned out-of-line ??1Rva000CEBD0IntListState@@QAE@XZ (0x000CEBD0).
-class Rva000CEBD0IntListState : public _STL::list<int>
-{
-public:
-	~Rva000CEBD0IntListState();
-};
+// The members list a contained horde returns.  Declaration-only: retail calls
+// the base's out-of-line destructor (0x000CEBD0).
+typedef _STL::list<Object *> ObjectList;
+namespace _STL {
+template <> _List_base<Object *, allocator<Object *> >::~_List_base();
+}
 
 // Retail ?getFinalOverride@Overridable@@QBEPBV1@XZ (ILT 0x000022BB).
 class Overridable
 {
 public:
-	const Overridable *getFinalOverride() const;
+	// The body has to be visible here: the compiler then knows the call leaves
+	// the copied list's head alone and keeps it in a register across it.
+	__declspec(noinline) const Overridable *getFinalOverride() const
+	{
+		if( m_nextOverride )
+			return m_nextOverride->getFinalOverride();
+		return this;
+	}
+
 	const Overridable *friend_getFinalOverride() const
 	{
 		if( m_nextOverride )
@@ -95,7 +98,7 @@ public:
 	BFME_SLOT( 42 ) BFME_SLOT( 43 ) BFME_SLOT( 44 ) BFME_SLOT( 45 ) BFME_SLOT( 46 ) BFME_SLOT( 47 )
 	BFME_SLOT( 48 ) BFME_SLOT( 49 ) BFME_SLOT( 50 ) BFME_SLOT( 51 ) BFME_SLOT( 52 ) BFME_SLOT( 53 )
 	BFME_SLOT( 54 ) BFME_SLOT( 55 ) BFME_SLOT( 56 ) BFME_SLOT( 57 ) BFME_SLOT( 58 ) BFME_SLOT( 59 )
-	virtual void getContainedMembers( Rva000CEBD0IntListState &members );						// slot 60
+	virtual void getContainedMembers( ObjectList &members );						// slot 60
 };
 
 class Object
@@ -129,7 +132,7 @@ public:
 	BFME_SLOT( 18 ) BFME_SLOT( 19 ) BFME_SLOT( 20 ) BFME_SLOT( 21 ) BFME_SLOT( 22 ) BFME_SLOT( 23 )
 	BFME_SLOT( 24 ) BFME_SLOT( 25 ) BFME_SLOT( 26 ) BFME_SLOT( 27 ) BFME_SLOT( 28 ) BFME_SLOT( 29 )
 	BFME_SLOT( 30 ) BFME_SLOT( 31 ) BFME_SLOT( 32 ) BFME_SLOT( 33 )
-	virtual void slot34( Int member );															// slot 34
+	virtual void slot34( Object *member );															// slot 34
 
 private:
 	unsigned char m_unmodelled_04[ 4 ];
@@ -165,9 +168,9 @@ void SlaughterHordeContain::onDie( const DamageInfo * )
 			SlaughterContainedInterface *contain = (SlaughterContainedInterface *)obj->unidentified_001BFE20();
 			if( contain )
 			{
-				Rva000CEBD0IntListState members;
+				ObjectList members;
 				contain->getContainedMembers( members );
-				for( _STL::list<int>::iterator m = members.begin(); m != members.end(); ++m )
+				for( ObjectList::iterator m = members.begin(); m != members.end(); ++m )
 				{
 					if( *m )
 						slot34( *m );

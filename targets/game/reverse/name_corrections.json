@@ -23430,5 +23430,15 @@
   "after_sha256": "b1c522d7c725277e1611ab5c873fd6713ed735e8c4f8e12f6a1e325d8a5541a6",
   "evidence": "targets/game/reverse/identity_evidence/00762f40-model-draw-particle-bones.md",
   "reason": "The old decoration has no argument but the body reads a byte argument and returns with ret 4, and the ILT order of slot 0x0003D974 contradicts the Zero Hour name with or without that argument. The owner stays; the method takes its address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001043b0.cpp",
+  "new_path": "game/GameEngine/Source/Common/GameEngineInit.cpp",
+  "old_name": "absoluteSeek",
+  "new_name": "_bfme_createNewGameResultsInterface",
+  "before_sha256": "9d26ce06873453d7f85c895a4d59bfba6844b19be0921b6643acd061e35a8eff",
+  "after_sha256": "b613c14b330afa40f8cc83ae17a0989e8a5b5b577fa5bc8a78ce99d901158e99",
+  "evidence": "targets/game/reverse/identity_evidence/00079060-gameengine-init.md",
+  "reason": "No name changed: git pairs the cleared DataChunk draft with the unrelated new GameEngineInit.cpp at its 1% similarity floor. The matched body of 0x001043B0 is in DataChunk_writeDict.cpp."
  }
 ]

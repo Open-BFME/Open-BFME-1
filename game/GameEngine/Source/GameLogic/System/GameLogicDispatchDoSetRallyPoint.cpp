@@ -1,5 +1,3 @@
-// ?Rva00396D40DoSetRallyPoint@@YA_NPAVObject@@ABUCoord3D@@_N0@Z
-// partial score=0.975 date=2026-10-01
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 //
 // Retail 0x00396D40, the rally-point setter the game reaches through the ILT
@@ -8,7 +6,7 @@
 // that function's ("HumanLocomotor", "GUI:RallyPointNoPath",
 // "UnableToSetRallyPoint", "GUI:RallyPointSet", "RallyPointSet"), so the
 // identity is the twin's.  The four-argument shape and the Bool result are not
-// the twin's, so the ledger name keeps the address token.
+// the twin's, so the ledger row carries the corrected signature.
 //
 // Both retail callers fix the extra arguments.  GameLogic's message dispatcher
 // (0x00397540 +0x05EB) pushes (object, &coord, 1, 0) and the resolve callback
@@ -19,13 +17,8 @@
 // position replaces the requested one.  Both callers pass zero for the fourth,
 // so its class is unproven; only its +0x38 Coord3D is read.
 //
-// STATE 2026-10-01: named extern globals replace numeric image-address macros.
-// This restores retail's interleaved three-word position copy and reduces the
-// residue from 37 to 22 non-relocation bytes, with the same 880-byte extent.
-// Score = 1 - 22 / 880 = 0.975. Remaining residue is the ESI/EDI role mirror
-// and the placement of the initial object load between register saves.
-// Function-local audio statics and their guards are ordinary DIR32 relocations.
-// No alternate-name directives or new symbol pins are needed for probing.
+// Shape: the named locomotor template and the plain str() chain are what give
+// retail's register roles (object in EDI).
 
 typedef int Int;
 typedef bool Bool;
@@ -34,19 +27,22 @@ typedef unsigned short WideChar;
 
 // The pathfinder predicates are pinned with Vector3 spelled as their own first
 // argument type; Coord3D derives from it so the conversions cost no code.
-struct Vector3
+class Vector3
 {
+public:
 	Real x;
 	Real y;
 	Real z;
 };
 
-struct Coord3D : public Vector3
+// class-gate: allow Coord3D the thunk order confirms the class key and the pathfinder call takes it as a Vector3; the shared header is a bare struct
+class Coord3D : public Vector3
 {
 };
 
 #include "ascii_string.h"
 
+// class-gate: allow UnicodeString the shared header keeps the default constructor and destructor out of line
 // unicode_string.h declares the default constructor out of line; retail
 // inlines it, and the two bodies below need the inlined shape.
 class UnicodeString
@@ -64,10 +60,11 @@ public:
 	}
 	void __cdecl format(UnicodeString format, ...);
 
-	// Retail hands the substitution operand the StringBase header pointer, not
-	// the +0x08 text its own format() walks (0x00396D16 is a bare
-	// `mov eax,[name]`), so this returns the header.
-	void *getRawBuffer() const { return m_data; }
+	const WideChar *str() const
+	{
+		static const WideChar nullChar = 0;
+		return m_data ? (const WideChar *)((const char *)m_data + 8) : &nullChar;
+	}
 
 private:
 	void *m_data;
@@ -91,6 +88,43 @@ enum ObjectID
 	INVALID_ID = 0
 };
 
+class BfmeOverridable
+{
+public:
+	BfmeOverridable *friend_getFinalOverride();
+};
+
+// The +0x0C string is the object's display name when its drawable has none.
+class ThingTemplate
+{
+public:
+	const UnicodeString &getDisplayName() const { return m_displayName; }
+
+	void *m_vtable;
+	const ThingTemplate *m_nextOverride;
+	unsigned char m_pad08[4];
+	UnicodeString m_displayName;
+};
+
+// An override-following template reference, the walk BfmeTryResolveReference.cpp
+// proves at 0x003972F0.
+class ThingTemplateRef
+{
+public:
+	const ThingTemplate *get() const
+	{
+		if (!m_template)
+			return 0;
+		if (!m_template->m_nextOverride)
+			return m_template;
+		return (const ThingTemplate *)((BfmeOverridable *)m_template->m_nextOverride)
+			->friend_getFinalOverride();
+	}
+
+private:
+	const ThingTemplate *m_template;
+};
+
 class Object
 {
 public:
@@ -107,9 +141,9 @@ public:
 	virtual Drawable *getDrawable();
 #undef OBJECT_SLOT
 
-	// +0x04 is the reference owner the display-name fallback walks; the chain
-	// inside it is the one BfmeTryResolveReference.cpp proves at 0x003972F0.
-	void *m_referenceOwner;
+	const UnicodeString &getDisplayName() const { return m_template.get()->getDisplayName(); }
+
+	ThingTemplateRef m_template;
 	unsigned char m_unmodelled[0x30];
 	Coord3D m_position;
 };
@@ -129,7 +163,7 @@ class Drawable
 public:
 	// 0x00416D20, reached through the ILT 0x00043A77; see
 	// game/GameEngine/Source/GameClient/DrawableGetDisplayName.cpp.
-	Bool getDisplayName(UnicodeString &name) const;
+	char getDisplayName(UnicodeString &name) const;
 
 	Bool isSelected() const { return m_selected; }
 
@@ -151,7 +185,7 @@ private:
 class LocomotorStore
 {
 public:
-	const LocomotorTemplate *findLocomotorTemplate(NameKeyType key);
+	const LocomotorTemplate *findLocomotorTemplate(NameKeyType key) const;
 };
 
 class NameKeyGenerator
@@ -174,8 +208,9 @@ public:
 class Pathfinder
 {
 public:
-	Bool clientSafeQuickDoesPathExist(Object *object, const Coord3D *from,
-		const Coord3D *to, const LocomotorSet *set);
+	// 0x003EDF90 takes the locomotor set here; its pin types the slot as an int.
+	Bool clientSafeQuickDoesPathExistRva003EDF90(Object *object, const Coord3D *from,
+		const Coord3D *to, Int locomotorSet);
 	Bool bfmePickBridge(const Vector3 &from, const Vector3 &to, Vector3 *pos);
 };
 
@@ -187,20 +222,6 @@ public:
 private:
 	unsigned char m_unmodelled[0x0C];
 	Pathfinder *m_pathfinder;
-};
-
-// The override walk the display-name fallback shares with
-// BfmeTryResolveReference.cpp.  The +0x0C member it then reads is not named by
-// any evidence, so the field keeps the offset in its name.
-class BfmeOverridable
-{
-public:
-	BfmeOverridable *friend_getFinalOverride();
-
-	unsigned char m_pad00[4];
-	BfmeOverridable *m_next;
-	unsigned char m_pad08[4];
-	void *m_field0C;
 };
 
 class GameTextInterface
@@ -266,13 +287,9 @@ extern GameTextInterface *TheGameText;
 extern InGameUI *TheInGameUI;
 extern ControlBar *TheControlBar;
 
-// Retail materialises the fallback as the symbol's own address in a
-// `mov eax, imm32`, so it is an array here and not a pointer variable.
-extern const WideChar g_bfmeEmptyUnicode[];
-
-
-Bool Rva00396D40DoSetRallyPoint(Object *object, const Coord3D &position,
-	Bool showFeedback, Object *positionSource)
+// ?doSetRallyPoint@@YA_NPAVObject@@ABVCoord3D@@_NPBV1@@Z
+Bool doSetRallyPoint(Object *object, const Coord3D &position,
+	Bool showFeedback, const Object *positionSource)
 {
 	Bool isLocal = object->isLocallyControlled();
 	Coord3D rallyPosition = position;
@@ -282,15 +299,16 @@ Bool Rva00396D40DoSetRallyPoint(Object *object, const Coord3D &position,
 	// nested call would put the set's constructor first.
 	NameKeyType key = TheNameKeyGenerator->nameToKey("HumanLocomotor");
 	LocomotorSet locomotorSet;
-	locomotorSet.addLocomotor(TheLocomotorStore->findLocomotorTemplate(key));
+	const LocomotorTemplate *locomotorTemplate = TheLocomotorStore->findLocomotorTemplate(key);
+	locomotorSet.addLocomotor(locomotorTemplate);
 
 	// Retail tests the optional position source first and jumps PAST the path
 	// test into the copy at 0x00396E22, so the source polarity runs the other
 	// way round: the path test is the fall-through and the copy is the else.
 	if (!positionSource)
 	{
-		if (!TheAI->pathfinder()->clientSafeQuickDoesPathExist(object,
-					 &object->getPosition(), &rallyPosition, &locomotorSet) &&
+		if (!TheAI->pathfinder()->clientSafeQuickDoesPathExistRva003EDF90(object,
+					 &object->getPosition(), &rallyPosition, (Int)&locomotorSet) &&
 			 !TheAI->pathfinder()->bfmePickBridge(object->getPosition(),
 				rallyPosition, &rallyPosition))
 		{
@@ -320,36 +338,13 @@ Bool Rva00396D40DoSetRallyPoint(Object *object, const Coord3D &position,
 		UnicodeString message;
 		UnicodeString name;
 		Drawable *drawable = object->getDrawable();
-		const void *text;
+		const WideChar *displayName;
 		if (drawable && drawable->getDisplayName(name))
-		{
-			text = name.getRawBuffer();
-		}
+			displayName = name.str();
 		else
-		{
-			// 0x00396F1C walks the same override chain
-			// BfmeTryResolveReference.cpp proves at 0x003972F0 and then reads
-			// +0x0C of what the walk returned.  The join point is that read
-			// itself: both null tests branch straight to it, so the chain's own
-			// result is never tested and the owner doubles as the fallback.
-			BfmeOverridable *value = (BfmeOverridable *)object->m_referenceOwner;
-			if (value)
-			{
-				BfmeOverridable *reference = *(BfmeOverridable **)
-					((char *)value + 4);
-				if (reference)
-					value = reference->friend_getFinalOverride();
-			}
-			text = value->m_field0C;
-		}
+			displayName = object->getDisplayName().str();
 
-		// Both arms reach the null test and the +0x08 skip: retail jumps from
-		// the display-name arm straight into it, so the text pointer is a
-		// StringBase header in either case and the characters start past it.
-		const void *substitute = text ? (const char *)text + 8
-			: (const void *)g_bfmeEmptyUnicode;
-
-		message.format(TheGameText->fetch("GUI:RallyPointSet"), substitute);
+		message.format(TheGameText->fetch("GUI:RallyPointSet"), displayName);
 		TheInGameUI->message(message);
 
 		static AudioEventRTS rallyPointSet("RallyPointSet");

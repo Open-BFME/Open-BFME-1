@@ -4446,7 +4446,6 @@ object_symbol	targets/game/reverse/functions.csv	0x0010EC70	1
 object_symbol	targets/game/reverse/functions.csv	0x001103D2	1
 object_symbol	targets/game/reverse/functions.csv	0x00110499	1	allow=cf25b4e8d64329c5a06f792d5ca3e8b4e489c9ec
 object_symbol	targets/game/reverse/functions.csv	0x001104E4	1	allow=71913adf50f10ada1598c6afe74597cff659d86b
-object_symbol	targets/game/reverse/functions.csv	0x001109CF	1
 object_symbol	targets/game/reverse/functions.csv	0x00110D40	1
 object_symbol	targets/game/reverse/functions.csv	0x00112930	1
 object_symbol	targets/game/reverse/functions.csv	0x00112960	1
@@ -5228,7 +5227,6 @@ object_symbol	targets/game/reverse/functions.csv	0x0017D050	1
 object_symbol	targets/game/reverse/functions.csv	0x00180EE0	1
 object_symbol	targets/game/reverse/functions.csv	0x00184C00	1
 object_symbol	targets/game/reverse/functions.csv	0x00184C80	1
-object_symbol	targets/game/reverse/functions.csv	0x001888D9	1
 object_symbol	targets/game/reverse/functions.csv	0x00189A40	1
 object_symbol	targets/game/reverse/functions.csv	0x00189B50	1
 object_symbol	targets/game/reverse/functions.csv	0x00189BA0	1
@@ -6804,7 +6802,6 @@ object_symbol	targets/game/reverse/functions.csv	0x0024A2A0	1
 object_symbol	targets/game/reverse/functions.csv	0x0024A710	1
 object_symbol	targets/game/reverse/functions.csv	0x0024CEE0	1
 object_symbol	targets/game/reverse/functions.csv	0x0024D2C0	1
-object_symbol	targets/game/reverse/functions.csv	0x0024EB00	1
 object_symbol	targets/game/reverse/functions.csv	0x00250250	1
 object_symbol	targets/game/reverse/functions.csv	0x00250640	1
 object_symbol	targets/game/reverse/functions.csv	0x00250660	1

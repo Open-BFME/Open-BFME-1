@@ -27,10 +27,11 @@ struct BfmeReferenceResolveState
 };
 
 class Object;
-struct Coord3D;
-void doSetRallyPoint(Object *object, const Coord3D &location);
-// The retail ILT resolves to the matched doSetRallyPoint object symbol, while
-// this call site uses four cdecl slots and consumes EAX.
+class Coord3D;
+bool doSetRallyPoint(Object *object, const Coord3D &position,
+	bool showFeedback, const Object *positionSource);
+// The retail ILT resolves to the matched rally point setter; this
+// file views its object and position through the reference types.
 typedef BfmeBool (__cdecl *BfmeTryResolveReferenceCall)(BfmeReferenceOwner *owner,
 	BfmeReferenceResolveState *state, int firstOption, int secondOption);
 
