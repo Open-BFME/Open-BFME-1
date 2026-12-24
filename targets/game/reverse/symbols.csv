@@ -4577,6 +4577,7 @@ name,address,notes
 ??1?$set@PAVGameSpyStagingRoom@@U?$less@PAVGameSpyStagingRoom@@@_STL@@V?$allocator@PAVGameSpyStagingRoom@@@3@@_STL@@QAE@XZ,0x0001F514
 ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ,0x000D0190,Address-scoped native STLport helper for Rva0035E030; complete ABI and field evidence targets/game/reverse/identity_evidence/0035e030-scoped-base.md
 ??1?$vector@PAVRva003C2280Item@@V?$allocator@PAVRva003C2280Item@@@_STL@@@_STL@@QAE@XZ,0x003BFD80,called-via=0x0002C223; q2 independently decoded 45B pointer-vector cleanup and byte-exact native helper; EH state 0 at caller 0x003C22E0; evidence=identity_evidence/rva003c22e0.md
+??1?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ,0x00007EDC,retail call from the object creation nugget 0x001D88C0; ILT to the storage release 0x000D0210
 ??1?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@XZ,0x0001570D,ilt_oracle CONFIRMED at ILT 0x0001570D and body 0x00066FE0 (_Vector_base<int> CONTRADICTED); retail unwind funclet 0x00BFBF43 of matched ??0Team@@QAE@PAVTeamPrototype@@I@Z (FuncInfo 0x00DE9494) destroys [ebp+4]+4 through this ILT
 ??1?$vector@U?$pair@HVAsciiString@@@_STL@@V?$allocator@U?$pair@HVAsciiString@@@_STL@@@2@@_STL@@QAE@XZ,0x00574BC0,destructor of the 8-byte {Int colour AsciiString side} row vector at BfmeAptScreenScoreScreen+0x264: releases the AsciiString at +4 of every element then frees the buffer (node alloc under 0x80 else operator delete); the element type is pinned by its readers ScoreScreen:PlayerColor:%d 0x00571DF0 (prints [i*8]) ScoreScreen:PlayerFaction:%d 0x00571E50 (copies [i*8+4].str()) NumOfPlayers 0x005731E0 (count = (end-begin)/8) and its writer the row adder 0x00576C20 (push_back 0x005758B0 of {MultiplayerColor rgb of getApparentColor player->+0x28 side}); ILT 0x00045E8F; caller the screen dtor 0x0057514E plus EH funclets uw_00c35968 uw_00c35c08
 ??1?$vector@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@QAE@XZ,0x0000DE68,route=0x000D6230; QueueProductionExitUpdate1083 calls this full64B STLport node allocator Coord3D vector destructor; emitted helper independently exact
@@ -80762,7 +80763,7 @@ name,address,notes
 ?calcPercent@@YA?AVUnicodeString@@ABUOverallStats@@HV1@@Z,0x0050B200,Generals WOLWelcomeMenu twin; updateOverallStats calls this helper six times at retail 0x0050B440
 ?calcPhysicsXformHoverOrWings@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z,0x00020865,ILT thunk to the hover-or-wings physics transform helper
 ?calcPhysicsXformHoverOrWings@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z,0x00410E10,body identity from Drawable.cpp:1708; matched calcPhysicsXform caller at 0x004213F0; ILT 0x00020865 resolves here
-?calcPhysicsXformThrust@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z,0x00027651,ILT thunk to the thrust physics transform helper
+?calcPhysicsXformThrustRva00420B60@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z,0x00027651,ILT thunk to the thrust physics transform helper
 ?calcPhysicsXformTreads@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z,0x00034ABD,ILT thunk to the treads physics transform helper
 ?calcPitches@GeometryInfo@@QBEXABUCoord3D@@ABV1@0AAM2@Z,0x0087EC20,GeometryInfo pitch calculation body decoded from Weapon::isWithinTargetPitch retail callsite
 ?calcSleepDelay@LifetimeUpdate@@AAEIII@Z,0x0003596D,LifetimeUpdate constructor calls its out-of-line helper through this ILT
@@ -82332,6 +82333,7 @@ name,address,notes
 ?findTemplate@Rva0088B70ThingRegistry@@QAEPBVThingTemplate@@ABVAsciiString@@@Z,0x00028560,ParseObjectDataChunk 0x00088B70 TU-local view of findTemplate thunk
 ?findTemplate@ThingFactory@@QAEPAVThingTemplate@@ABVAsciiString@@@Z,0x00028560,SpawnBehavior retail findTemplate ILT
 ?findTemplate@ThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z,0x00137E80,canonical ThingFactory findTemplate body; const ThingTemplate return proven by ThingFactory.cpp and typed callers
+??0Rva001DB0F0List@@QAE@XZ,0x00048135,retail call from SpawnTownsmenBehavior::update 0x0020CE30; ILT to the two-word clear at 0x001DB0F0 shared by identical bodies
 ?findTemplateInternal@ThingFactory@@QAEPAVThingTemplate@@ABVAsciiString@@@Z,0x00028560,body 0x00137E80; call at 0x000D96DE ecx=TheThingFactory one ref arg; body RET 4 thiscall with ZH findTemplateInternal ***TESTING path and self-recursion at +0xEC; ZH ThingFactory.h:79 findTemplate is inline forwarder
 ?findTerrain@TerrainTypeCollection@@QAEPAVTerrainType@@VAsciiString@@@Z,0x0000DBD9,first of the find-then-create pair in the Terrain block parser; the second call on the same receiver is the already-matched newTerrain and ZH declares findTerrain immediately above it with the same signature
 ?findUpdateModule@Object@@QAEPAVOCLUpdate@@W4NameKeyType@@@Z,0x0002AE23,Open-BFME5 ILT; ?updateContextOCLTimer@ControlBar@@AAEXXZ at 0x004AA980 looks the OCLUpdate module up through it
@@ -86502,6 +86504,14 @@ name,address,notes
 ?j_0001eb9b@Glo012F1024Item@@QAEXXZ,0x0001EB9B,direct retail thunk called by ?bfmeEnter@Glo012F1024Item@@QAEXXZ
 ?j_00021e27@@YAXXZ,0x00021E27,AIInternalMoveToState onEnter body called through its retail ILT
 ?j_00021f26@Glo012F1024Item@@QAEXXZ,0x00021F26,direct retail thunk called by ?bfmeEnter@Glo012F1024Item@@QAEXXZ
+?getAt18@Rec003AD560@@QAE?AVAsciiString@@XZ,0x0001C792,retail call from the living world record walk 0x003AD560; ILT to the +0x18 string copy 0x003AD230
+?getAt08@Rec003AD560@@QAE?AVAsciiString@@XZ,0x0002B3E6,retail call from the living world record walk 0x003AD560; ILT to the +0x08 string copy 0x003AD1D0
+?getAt04@Rec003AD560@@QAE?AVAsciiString@@XZ,0x000279B7,retail call from the living world record walk 0x003AD560; ILT to the +0x04 string copy 0x003AD1A0
+?getAt0C@Rec003AD560@@QAE?AVAsciiString@@XZ,0x0004959E,retail call from the living world record walk 0x003AD560; ILT to the +0x0C string copy 0x003AD200
+?runInt@Glo012F1028Type@@QAEXABVAsciiString@@@Z,0x0003E531,retail call from the living world record walk 0x003AD560; ILT to 0x003C0E40
+?addPair@Glo012F1028Type@@QAEXUICoord2D@@ABVAsciiString@@_N1@Z,0x00033186,retail call from the living world record walk 0x003AD560; ILT to 0x003C1DD0
+?call36264@Glo012F1028Type@@QAEXABVAsciiString@@0ABURva003BDA10Pair@@@Z,0x00036264,retail call from the living world record walk 0x003AD560; ILT to 0x003BD9C0
+?call1713E@Glo012F1028Type@@QAEXABUICoord2D@@ABVAsciiString@@ABURva003BDA10Pair@@@Z,0x0001713E,retail call from the living world record walk 0x003AD560; ILT to 0x003BDA10
 ?j_000250d6@Glo012F1024Item@@QAEXXZ,0x000250D6,direct retail thunk called by ?bfmeEnter@Glo012F1024Item@@QAEXXZ
 ?j_0002a969@Glo012F1024Item@@QAEXXZ,0x0002A969,direct retail thunk called by ?bfmeEnter@Glo012F1024Item@@QAEXXZ
 ?j_0002d3e4@Glo012F1024Item@@QAEXXZ,0x0002D3E4,direct retail thunk called by ?bfmeEnter@Glo012F1024Item@@QAEXXZ
