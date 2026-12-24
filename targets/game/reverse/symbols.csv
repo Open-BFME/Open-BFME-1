@@ -92417,3 +92417,8 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
 ?bfmeGoRD@BfmeThingRD@@QAE?AVRva00785300TextureRef@@XZ,0x0003B90D,by-value view of the texture getter 0x00785230 as called from 0x00785300
+??_C@_0BB@OJNGBDIP@lightOuterRadius?$AA@,0x0107CD7C,retail literal: 0x0107CD7C holds "lightOuterRadius" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
+??_C@_0BB@LLLAOEMB@lightInnerRadius?$AA@,0x0107CD90,retail literal: 0x0107CD90 holds "lightInnerRadius" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
+??_C@_0BC@EOILHCKO@lightAmbientColor?$AA@,0x0107CDA4,retail literal: 0x0107CDA4 holds "lightAmbientColor" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
+??_C@_0BC@JLKHCDDM@lightDiffuseColor?$AA@,0x0107CDBC,retail literal: 0x0107CDBC holds "lightDiffuseColor" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
+??_C@_0N@NOHGKKOJ@objectRadius?$AA@,0x0107D058,retail literal: 0x0107D058 holds "objectRadius" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY

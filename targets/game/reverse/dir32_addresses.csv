@@ -15858,6 +15858,11 @@ _g_012F7014,0x012F7014
 ??_C@_0O@COHDPN@playerEnemies?$AA@,0x0107D258
 ??_C@_0N@MJAIOBAL@playerAllies?$AA@,0x0107D268
 ?TheKey_playerAIType@@3VStaticNameKey@@B,0x012A7988
+?TheKey_lightOuterRadius@@3VStaticNameKey@@B,0x012A7788
+?TheKey_lightInnerRadius@@3VStaticNameKey@@B,0x012A7790
+?TheKey_lightAmbientColor@@3VStaticNameKey@@B,0x012A7798
+?TheKey_lightDiffuseColor@@3VStaticNameKey@@B,0x012A77A0
+?TheKey_objectRadius@@3VStaticNameKey@@B,0x012A7898
 ??_C@_0N@FJFEAFBK@playerAIType?$AA@,0x0107D310
 ??_C@_0P@PNDHFDMN@cameraYawAngle?$AA@,0x0107D3B0
 ??_C@_07BPKDNDFB@MORNING?$AA@,0x01087BAC
