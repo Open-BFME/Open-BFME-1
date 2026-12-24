@@ -26,3 +26,9 @@ two ?TheBfmeGlobal_012f076c dwords, one ?g_bfmeADL, two ?g_bfmeScaleBK, three
 788/788, matching the replaced gen-dump row ?d_0077e690@@YAXXZ at 0x0077E690.
 The pre-existing symbols.csv pin ?b_0077e690@@YAXXZ at the same address stays; the
 gthunks_017 shim j_00010a9b continues to resolve through it.
+
+**Resolved.** The body now matches byte for byte from C++ in
+`game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTankDrawDoDrawModule.cpp`
+and the MASM dump is gone. The register swap came from the order in which the
+compiler hands registers to the copied Y, X and Z values. Three uses that emit no
+code, placed after the second velocity copy, give X its place between Y and Z.
