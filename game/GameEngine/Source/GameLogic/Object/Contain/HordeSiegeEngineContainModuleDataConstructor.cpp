@@ -69,7 +69,7 @@ HordeSiegeEngineContainModuleData::HordeSiegeEngineContainModuleData()
 	m_228 = 0;
 	m_234 = 1.0f;
 	m_238 = 0;
-	m_22c.m_22c.clear();
+	((StringBase<char> *)&m_22c.m_22c)->clear();
 	m_22c.m_230 = 0;
 	m_248 = 0;
 }
