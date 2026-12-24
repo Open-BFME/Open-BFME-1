@@ -22770,5 +22770,15 @@
   "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
   "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
   "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0089d180.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva0089D180Expand.cpp",
+  "old_name": "rebuild",
+  "new_name": "rva0089D180",
+  "before_sha256": "f86138ac94c75b53874f2f20e2da466f1ec9fbe61c506686bd6b8254b06957db",
+  "after_sha256": "4316ed83ca1767494713ecb5372c2908d9423dc251751f34bb5ab31a72285c66",
+  "evidence": "targets/game/reverse/identity_evidence/0089d180-table-resize-name.md",
+  "reason": "symbols.csv pins this address as Rva8D0D80Table::rva0089D180; the matched callers 0x0089D5B0 and 0x0089D890 pass their own table"
  }
 ]
