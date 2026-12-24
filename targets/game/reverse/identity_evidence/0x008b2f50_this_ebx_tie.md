@@ -45,3 +45,18 @@ blocker=regalloc/this-ebx-vs-edi. This is a register-allocation tie-break in MSV
 survives every source-level receiver spelling, callee-EH shape, constructor hierarchy and the
 matched donor port. Bank preserved: `targets/game/reverse/attempts/0x008b2f50.cpp` (2396B,
 0.9858). Reopen only with a new allocator model explaining the EBX/EDI role choice.
+
+## Resolved, 2026-12-24
+
+The tie is a reference-weight tie. One extra use of the child index inside the case 3 loop
+(`KEEP_USE(index)`, which emits no instructions) moves the constructed object, the index and the
+case 13 result to EDI and `this` to EBX, and every byte outside relocations then agrees. The
+landed source is game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp. Neutral at the same
+time: receiver getters, a receiver alias, one result variable shared by the cases, inline
+accessors per native slot. Reading the native object through one spelling in the null test and
+another in the call also moves the registers, but drops the retail `mov ecx,eax` copy.
+
+Names changed from the banked attempt: its ArrayValue008B9C60 was a local label; the ledger's
+constructor at 0x008B9C60 is `??0Rva008B9C90HeaderedDeleting@@QAE@XZ` (0x008B9C60.md). Its
+Va00CB2DB0, Va00CB2DC0, Va00CB2DD0 and Va00CB2DE0 were address labels for the matched functions
+Rva008B2DB0Get, Rva008B2DC0Get, Rva008B2DD0Get and Rva008B2DE0Get.
