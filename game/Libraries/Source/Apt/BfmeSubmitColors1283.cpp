@@ -5,7 +5,6 @@ void bfmeUnpackTwoColors1280(float *output, const unsigned int *colors);
 // Retail reached these bodies through incremental-link thunks; call the
 // thunks directly instead of aliasing a misspelled member name onto them.
 extern void d_008be760();
-extern void d_008b06c0();
 extern void d_008cc690();
 
 struct BfmeIterator1285 { void *m_data; unsigned m_extra; };
@@ -81,8 +80,6 @@ void BfmeSubmitter1283::bfmeSubmit1283(int nodeArg, int a2, int a3, int a4, int 
 {
 	typedef void (BfmeSubmitter1283::*CreateFn)(int, void *, int, int, int, int, BfmeNodeDX **, int *);
 	union { void (*fn)(); CreateFn call; } create = { d_008be760 };
-	typedef void (BfmeNodeDX::*FinishFn)();
-	union { void (*fn)(); FinishFn call; } finish = { d_008b06c0 };
 	typedef void (Rva008CF3C0State::*AppendFn)(void *, void *, Rva008CF3C0String *, Rva008A9B00 *, int, int, int);
 	union { void (*fn)(); AppendFn call; } append = { d_008cc690 };
 	BfmeNodeDX *a1 = (BfmeNodeDX *)nodeArg;
@@ -119,7 +116,7 @@ void BfmeSubmitter1283::bfmeSubmit1283(int nodeArg, int a2, int a3, int a4, int 
 						(Rva008CF3C0String *)it, (Rva008A9B00 *)(it->m_extra & ~1), 1, 1, 0);
 			}
 		}
-		(node->*finish.call)();
+		node->finish008B06C0();
 	}
 }
 

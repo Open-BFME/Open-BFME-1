@@ -23520,5 +23520,105 @@
   "after_sha256": "86d65081e4aece11c75370ebe4649af68ad04c46fc35714d192e3235a456dd39",
   "evidence": "targets/game/reverse/identity_evidence/0042a270-particle-nugget-name.md",
   "reason": "the thunk table contradicts reallyDoFX with a struct Coord3D; the row and the pin have an address-derived name"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "AssociateInstance008B06C0",
+  "new_name": "BfmeNodeDX",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "94480d64185410706d87cc8a738206bb6a8d006cd30487185c86fb14fb7c58a4",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "KeyRecord008B06C0",
+  "new_name": "BfmeSlot1220",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "94480d64185410706d87cc8a738206bb6a8d006cd30487185c86fb14fb7c58a4",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "Registry008B06C0",
+  "new_name": "BfmeManager1282",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "94480d64185410706d87cc8a738206bb6a8d006cd30487185c86fb14fb7c58a4",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "Stack008B06C0",
+  "new_name": "Rva008AE770Stack",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "94480d64185410706d87cc8a738206bb6a8d006cd30487185c86fb14fb7c58a4",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "Table0089CEF0",
+  "new_name": "BfmeLookup1279",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "94480d64185410706d87cc8a738206bb6a8d006cd30487185c86fb14fb7c58a4",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "Value008B06C0",
+  "new_name": "BfmeNode1279",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "94480d64185410706d87cc8a738206bb6a8d006cd30487185c86fb14fb7c58a4",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "Value008B06C0",
+  "new_name": "Rva00899C20Registry",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "94480d64185410706d87cc8a738206bb6a8d006cd30487185c86fb14fb7c58a4",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "Value008B06C0",
+  "new_name": "Rva008CF740Value",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "94480d64185410706d87cc8a738206bb6a8d006cd30487185c86fb14fb7c58a4",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "find",
+  "new_name": "bfmeLookup1279",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "94480d64185410706d87cc8a738206bb6a8d006cd30487185c86fb14fb7c58a4",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "stack01338748",
+  "new_name": "Rva008AE770TheStack",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "94480d64185410706d87cc8a738206bb6a8d006cd30487185c86fb14fb7c58a4",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
  }
 ]
