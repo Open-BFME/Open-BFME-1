@@ -334,9 +334,9 @@ Bool INI::isValidINIFilename( const char *filename )
 // Body in game/masm_dumps/loadDirectory_INI_QAEXVAsciiString_NW4INILoadType_PAVXfer_Z_853F10.asm (exact 700B retail @ 0x00853F10).
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/INI/INIPrepFileThunk.cpp
+// byte-exact reconstruction: game/GameEngine/Source/Common/INI/INIPrepFile.cpp
 // ?prepFile@INI@@IAEXVAsciiString@@W4INILoadType@@@Z present-unmatched
-#if 0 // non-retail Zero Hour copy; retail 0x00853610 is INIPrepFileThunk.cpp
+#if 0 // non-retail Zero Hour copy; retail 0x00853610 is INIPrepFile.cpp
 void INI::prepFile( AsciiString filename, INILoadType loadType )
 {
 	// if we have a file open already -- we can't do another one
