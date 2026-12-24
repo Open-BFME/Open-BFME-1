@@ -1,6 +1,6 @@
 // ?rva0072E150@W3DTerrainBackground@@QAEXH@Z
 // Complete retail 0x0072E150..0x0072E1C3, 115 bytes and RET 4.
-// Owner witnessed by setFlipRecursive/freeTerrainBuffers calls and matched
+// Owner witnessed by setInMeshRecursive/freeTerrainBuffers calls and matched
 // neighbouring terrain-background layouts. Method name remains address-derived.
 // Updates +78/+7C, clears map bits, rebuilds flips, frees buffers and sends
 // the full integer region to doPartialUpdate at 0x0072D210.
@@ -15,7 +15,7 @@ public:
     void rva0072E150(int value);
     void doPartialUpdate(const IRegion2D &, WorldHeightMap *, bool, bool);
 protected:
-    void setFlipRecursive(int,int,int);
+    void setInMeshRecursive(int,int,int);
     void freeTerrainBuffers();
 private:
     char pad00[0x40];
@@ -30,7 +30,7 @@ void W3DTerrainBackground::rva0072E150(int value) {
     previous=current;
     current=value;
     m_map->bfmeClearBits();
-    setFlipRecursive(0,0,m_width);
+    setInMeshRecursive(0,0,m_width);
     freeTerrainBuffers();
     IRegion2D region;
     region.lo.x=0;

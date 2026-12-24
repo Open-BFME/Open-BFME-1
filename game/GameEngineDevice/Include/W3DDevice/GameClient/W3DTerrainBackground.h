@@ -127,7 +127,7 @@ protected:
 	typedef enum {HORIZONTAL, VERTICAL} TDirection;
 	void freeTerrainBuffers(void);									 ///< Frees the index and vertex buffers.
 	void fillVBRecursive(UnsignedShort *ib, Int xOffset, Int yOffset, Int width, UnsignedShort *ndx, Int &curIndex);
-	void setFlipRecursive(Int xOffset, Int yOffset, Int width);
+	void setInMeshRecursive(Int xOffset, Int yOffset, Int width);
 	Bool advanceLeft(ICoord2D &left, Int xOffset, Int yOffset, Int width);
 	Bool advanceRight(ICoord2D &left, Int xOffset, Int yOffset, Int width);
 };

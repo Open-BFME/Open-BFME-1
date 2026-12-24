@@ -73,7 +73,7 @@ class W3DTerrainBackground
 	int m_indices_6C;
 
 protected:
-	void setFlipRecursive(int, int, int);
+	void setInMeshRecursive(int, int, int);
 
 public:
 	void doPartialUpdate(const IRegion2D &, WorldHeightMap *, Bool, Bool);
@@ -98,7 +98,7 @@ void W3DTerrainBackground::rva0072DC30(RenderInfoClass &, Bool disable_textures,
 			m_xOrigin + width,
 			m_yOrigin + width
 		};
-		setFlipRecursive(0, 0, width);
+		setInMeshRecursive(0, 0, width);
 		doPartialUpdate(region, 0, false, m_option_51);
 	}
 
