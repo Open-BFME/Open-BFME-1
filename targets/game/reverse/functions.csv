@@ -37790,11 +37790,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m009F0FA0@Q1Receiver0134FAAC@@QAEXPAVRva009EF0D0Element@@@Z,,0x009F0FA0,1228,game/Libraries/Source/assetmanager/Q1Receiver0134FAAC_m009F0FA0.cpp,matched,asset load phases: records the key and waits for the worker then unlinks the asset from its queue and runs the missing phases; Open BFME 2 twin AssetManagerImpl::LoadAsset 0x00623600; seven-entry phase table;model=claude-opus-5-6;host=vm
 ?d_009f74f4@@YAXXZ,,0x009F74F4,14,game/gen_asm/d_009a4740.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail callers=0
 ?d_00b028a4@@YAXXZ,,0x00B028A4,31,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=FUN_00f028a4
-?d_00bf2738@@YAXXZ,,0x00BF2738,11,game/gen_asm/d_00bf2738.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail callers=0
-?d_00bf2743@@YAXXZ,,0x00BF2743,11,game/gen_asm/d_00bf2620.asm,matched,gen-dump;ghidra=Unwind@00ff2743
-?d_00bf274e@@YAXXZ,,0x00BF274E,11,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@00ff274e
-?d_00bf2759@@YAXXZ,,0x00BF2759,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff2759
-?d_00bf276c@@YAXXZ,,0x00BF276C,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@00ff276c
 ?d_00bf3f8d@@YAXXZ,,0x00BF3F8D,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3f8d
 ?d_00bf3f98@@YAXXZ,,0x00BF3F98,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3f98
 ?d_00bf3fa3@@YAXXZ,,0x00BF3FA3,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3fa3
@@ -37843,14 +37838,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00bf41b4@@YAXXZ,,0x00BF41B4,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff41b4
 ?d_00bf41c7@@YAXXZ,,0x00BF41C7,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff41c7
 ?d_00bf9cf0@@YAXXZ,,0x00BF9CF0,25,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff9cf0
-?d_00bfc2fe@@YAXXZ,,0x00BFC2FE,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@00ffc2fe
 ?d_00bfc306@@YAXXZ,,0x00BFC306,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ffc306
-?d_00bfe008@@YAXXZ,,0x00BFE008,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ffe008
 ?d_00c04810@@YAXXZ,,0x00C04810,34,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@01004810
 ?d_00c06b13@@YAXXZ,,0x00C06B13,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01006b13
 ?d_00c06ca0@@YAXXZ,,0x00C06CA0,19,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01006ca0
-?d_00c08eb1@@YAXXZ,,0x00C08EB1,25,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01008eb1
-?d_00c08eca@@YAXXZ,,0x00C08ECA,25,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01008eca
 ?d_00c09615@@YAXXZ,,0x00C09615,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009615
 ?d_00c09620@@YAXXZ,,0x00C09620,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@01009620
 ?d_00c09636@@YAXXZ,,0x00C09636,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009636
@@ -37863,49 +37854,20 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c096c9@@YAXXZ,,0x00C096C9,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@010096c9
 ?d_00c09714@@YAXXZ,,0x00C09714,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009714
 ?d_00c09c79@@YAXXZ,,0x00C09C79,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009c79
-?d_00c09c8f@@YAXXZ,,0x00C09C8F,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009c8f
 ?d_00c0bbe0@@YAXXZ,,0x00C0BBE0,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bbe0
 ?d_00c0bbff@@YAXXZ,,0x00C0BBFF,34,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bbff
 ?d_00c0bc21@@YAXXZ,,0x00C0BC21,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bc21
 ?d_00c0bc40@@YAXXZ,,0x00C0BC40,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bc40
 ?d_00c0c07e@@YAXXZ,,0x00C0C07E,24,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100c07e
-?d_00c0d830@@YAXXZ,,0x00C0D830,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0100d830
-?d_00c0d838@@YAXXZ,,0x00C0D838,8,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100d838
 ?d_00c0e091@@YAXXZ,,0x00C0E091,20,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100e091
 ?d_00c10480@@YAXXZ,,0x00C10480,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01010480
-?d_00c1879a@@YAXXZ,,0x00C1879A,25,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@0101879a
-?d_00c187b3@@YAXXZ,,0x00C187B3,27,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@010187b3
-?d_00c18814@@YAXXZ,,0x00C18814,27,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018814
-?d_00c1884b@@YAXXZ,,0x00C1884B,24,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@0101884b
-?d_00c188a9@@YAXXZ,,0x00C188A9,24,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@010188a9
-?d_00c188c1@@YAXXZ,,0x00C188C1,24,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@010188c1
-?d_00c188d9@@YAXXZ,,0x00C188D9,24,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@010188d9
-?d_00c188f1@@YAXXZ,,0x00C188F1,24,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@010188f1
-?d_00c18909@@YAXXZ,,0x00C18909,24,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018909
-?d_00c18adf@@YAXXZ,,0x00C18ADF,17,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018adf
-?d_00c18af0@@YAXXZ,,0x00C18AF0,17,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018af0
-?d_00c18b01@@YAXXZ,,0x00C18B01,20,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018b01
-?d_00c18b1d@@YAXXZ,,0x00C18B1D,17,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018b1d
 ?d_00c1c939@@YAXXZ,,0x00C1C939,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c939
 ?d_00c1c958@@YAXXZ,,0x00C1C958,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c958
-?d_00c1f8b9@@YAXXZ,,0x00C1F8B9,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101f8b9
-?d_00c1fd60@@YAXXZ,,0x00C1FD60,11,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101fd60
-?d_00c20b7b@@YAXXZ,,0x00C20B7B,22,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@01020b7b
-?d_00c22158@@YAXXZ,,0x00C22158,17,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@01022158
 ?d_00c25300@@YAXXZ,,0x00C25300,25,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@01025300
 ?d_00c30733@@YAXXZ,,0x00C30733,17,game/gen_asm/d_00c25c80.asm,matched,gen-dump;ghidra=Unwind@01030733
-?d_00c30dbc@@YAXXZ,,0x00C30DBC,23,game/gen_asm/d_00c25c80.asm,matched,gen-dump;ghidra=Unwind@01030dbc
-?d_00c30e80@@YAXXZ,,0x00C30E80,17,game/gen_asm/d_00c25c80.asm,matched,gen-dump;ghidra=Unwind@01030e80
-?d_00c355e9@@YAXXZ,,0x00C355E9,23,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@010355e9
-?d_00c35663@@YAXXZ,,0x00C35663,34,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01035663
 ?d_00c37efb@@YAXXZ,,0x00C37EFB,24,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01037efb
-?d_00c3dc08@@YAXXZ,,0x00C3DC08,11,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@0103dc08
 ?d_00c3e7d7@@YAXXZ,,0x00C3E7D7,24,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@0103e7d7
-?d_00c43f90@@YAXXZ,,0x00C43F90,11,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01043f90
-?d_00c43f9b@@YAXXZ,,0x00C43F9B,11,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01043f9b
-?d_00c46e56@@YAXXZ,,0x00C46E56,22,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01046e56
 ?d_00c486c8@@YAXXZ,,0x00C486C8,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@010486c8
-?d_00c48778@@YAXXZ,,0x00C48778,11,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01048778
 ?d_00c49088@@YAXXZ,,0x00C49088,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01049088
 ?d_00c490a1@@YAXXZ,,0x00C490A1,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@010490a1
 ?d_00c49296@@YAXXZ,,0x00C49296,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01049296
@@ -37919,7 +37881,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c4f37b@@YAXXZ,,0x00C4F37B,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104f37b
 ?d_00c4f39d@@YAXXZ,,0x00C4F39D,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104f39d
 ?d_00c4f3bf@@YAXXZ,,0x00C4F3BF,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104f3bf
-?d_00c5002b@@YAXXZ,,0x00C5002B,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0105002b
 ?d_00c5028b@@YAXXZ,,0x00C5028B,24,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0105028b
 ?d_00c50305@@YAXXZ,,0x00C50305,24,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01050305
 ?d_00c5544b@@YAXXZ,,0x00C5544B,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105544b
@@ -37943,7 +37904,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c56f7e@@YAXXZ,,0x00C56F7E,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f7e
 ?d_00c56f8d@@YAXXZ,,0x00C56F8D,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f8d
 ?d_00c56f9c@@YAXXZ,,0x00C56F9C,18,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f9c
-?d_00c57308@@YAXXZ,,0x00C57308,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01057308
 ?d_00c57317@@YAXXZ,,0x00C57317,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01057317
 ?d_00c5732e@@YAXXZ,,0x00C5732E,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105732e
 ?d_00c58780@@YAXXZ,,0x00C58780,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058780
@@ -38004,7 +37964,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c5a270@@YAXXZ,,0x00C5A270,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a270
 ?d_00c5a520@@YAXXZ,,0x00C5A520,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a520
 ?d_00c5a52f@@YAXXZ,,0x00C5A52F,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a52f
-?d_00c5a546@@YAXXZ,,0x00C5A546,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a546
 ?d_00c5a555@@YAXXZ,,0x00C5A555,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a555
 ?d_00c5a564@@YAXXZ,,0x00C5A564,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a564
 ?d_00c5a582@@YAXXZ,,0x00C5A582,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a582
@@ -38019,8 +37978,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c5a777@@YAXXZ,,0x00C5A777,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a777
 ?d_00c5a786@@YAXXZ,,0x00C5A786,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a786
 ?d_00c5a850@@YAXXZ,,0x00C5A850,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a850
-?d_00c5a960@@YAXXZ,,0x00C5A960,25,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a960
-?d_00c5a979@@YAXXZ,,0x00C5A979,25,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a979
 ?d_00c5fdfe@@YAXXZ,,0x00C5FDFE,8,game/gen_asm/d_00bf2738.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail callers=0
 ?d_00c5fe11@@YAXXZ,,0x00C5FE11,8,game/gen_asm/d_00bf2738.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail callers=0
 ?d_00c5fe2f@@YAXXZ,,0x00C5FE2F,8,game/gen_asm/d_00bf4ec3.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail refs=0
@@ -173474,3 +173431,46 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva00064BF0@Rva00064BF0Tree@@QAE_NIPAVRva000643C0Value@@@Z,,0x00064BF0,483,game/GameEngine/Source/Common/Rva00064BF0Tree.cpp,matched,keyed Catmull-Rom curve lookup in a sorted tree;model=claude-opus-5-6;host=vm
 ?render006FB0B0@W3DParticleSystemManager@@UAEXAAVRenderInfoClass@@@Z,,0x006FB0B0,835,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DFXParticleSystemRva006FB0B0.cpp,matched,second particle pass draws the kind 6 systems; slot 12 of the table at VA 0x0112039C;model=claude-opus-5-6;host=vm
 ?rva006AEF20@MilesAudioManager@@QAEXPAVXfer@@PAVPlayingAudioRef@@PAUXferVersion@@@Z,,0x006AEF20,978,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006AEF20.cpp,matched,saves or loads one playing stream for MilesAudioManager::xfer;model=claude-opus-5-6;host=vm
+?Rva00BFC2FECleanup@@YAXXZ,,0x00BFC2FE,8,game/GameEngine/Source/Common/RTS/UnitRevivalTrackerRevive000FAB10.cpp,matched,gen-funclet;object-symbol=$L16515;parent=?revive000FAB10@Rva000FAB10Tracker@@QAEPAVObject@@HPBUCoord3D@@@Z;model=claude-opus-5-6;host=vm
+?Rva00BFE008Cleanup@@YAXXZ,,0x00BFE008,11,game/GameEngine/Source/Common/System/SaveGame/GameStateMapDoXfer.cpp,matched,gen-funclet;object-symbol=$L1809;parent=?DoXfer@GameStateMap@@UAEXAAVXfer@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C20B7BCleanup@@YAXXZ,,0x00C20B7B,22,game/GameEngine/Source/GameClient/Drawable_createEmbeddedPortals.cpp,matched,gen-funclet;object-symbol=$L6000;parent=?createEmbeddedPortals@Drawable@@QAEXXZ;model=claude-opus-5-6;host=vm
+?Rva00C30E80Cleanup@@YAXXZ,,0x00C30E80,17,game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOnlineChatRefreshIgnores.cpp,matched,gen-funclet;object-symbol=$L13748;parent=?Rva00534380@BfmeAptScreenOnlineChat@@QAEXXZ;model=claude-opus-5-6;host=vm
+?Rva00C30DBCCleanup@@YAXXZ,,0x00C30DBC,23,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/OnlineChatRefreshPlayerList.cpp,matched,gen-funclet;object-symbol=$L11808;parent=?Rva005337E0@BfmeAptScreenOnlineChat@@QAEXXZ;model=claude-opus-5-6;host=vm
+?Rva00C22158Cleanup@@YAXXZ,,0x00C22158,17,game/GameEngine/Source/GameClient/GUI/Rva00435A40SubtitleWordWrap.cpp,matched,gen-funclet;object-symbol=$L5896;parent=?publish@Rva00435A40Sink@@QAEXABV?$StringBase@G@@I@Z;model=claude-opus-5-6;host=vm
+?Rva00C355E9Cleanup@@YAXXZ,,0x00C355E9,23,game/GameEngine/Source/GameClient/GUI/Rva56E070PrepareFinish.cpp,matched,gen-funclet;object-symbol=$L8746;parent=?prepareFinish@Rva56E070StateOwner@@QAEXXZ;model=claude-opus-5-6;host=vm
+?Rva00C35663Cleanup@@YAXXZ,,0x00C35663,34,game/GameEngine/Source/GameClient/GUI/Rva56E070PrepareFinish.cpp,matched,gen-funclet;object-symbol=$L8182;parent=?prepareFinish@Rva56E070StateOwner@@QAEXXZ;model=claude-opus-5-6;host=vm
+?Rva00C3DC08Cleanup@@YAXXZ,,0x00C3DC08,11,game/GameEngine/Source/GameClient/LivingWorldArmyVisualRva0060ACB0.cpp,matched,gen-funclet;object-symbol=$L2702;parent=?create@Rva0060ACB0@@QAEPAVRva0060ACB0Object@@ABVAsciiString@@MMPAVRva0060ACB0Record@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C1F8B9Cleanup@@YAXXZ,,0x00C1F8B9,31,game/GameEngine/Source/GameLogic/LargeGroupAudio/Rva003D1A60SoundUpdate.cpp,matched,gen-funclet;object-symbol=$L8435;parent=?processRva003D1A60@Rva003D2E00ElementCall@@QAEXXZ;model=claude-opus-5-6;host=vm
+?Rva00C0D830Cleanup@@YAXXZ,,0x00C0D830,8,game/GameEngine/Source/GameLogic/Object/Contain/BfmeRvaB7E0OwnerFinish.cpp,matched,gen-funclet;object-symbol=$L6499;parent=?finish@BfmeRvaB7E0Owner@@QAEXPAVBfmeRvaB7E0Object@@_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C0D838Cleanup@@YAXXZ,,0x00C0D838,8,game/GameEngine/Source/GameLogic/Object/Contain/BfmeRvaB7E0OwnerFinish.cpp,matched,gen-funclet;object-symbol=$L6500;parent=?finish@BfmeRvaB7E0Owner@@QAEXPAVBfmeRvaB7E0Object@@_N@Z;model=claude-opus-5-6;host=vm
+?Rva00C08EB1Cleanup@@YAXXZ,,0x00C08EB1,25,game/GameEngine/Source/GameLogic/Object/DescribeObject.cpp,matched,gen-funclet;object-symbol=$L2294;parent=?DescribeObject@@YA?AVAsciiString@@PBVObject@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C08ECACleanup@@YAXXZ,,0x00C08ECA,25,game/GameEngine/Source/GameLogic/Object/DescribeObject.cpp,matched,gen-funclet;object-symbol=$L2298;parent=?DescribeObject@@YA?AVAsciiString@@PBVObject@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A960Cleanup@@YAXXZ,,0x00C5A960,25,game/GameEngine/Source/GameLogic/Object/PartitionDataDoSmallFill008F8520.cpp,matched,gen-funclet;object-symbol=$L1144;parent=?DoSmallFill@PartitionData@@AAE_NMMM@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A979Cleanup@@YAXXZ,,0x00C5A979,25,game/GameEngine/Source/GameLogic/Object/PartitionDataDoSmallFill008F8520.cpp,matched,gen-funclet;object-symbol=$L1146;parent=?DoSmallFill@PartitionData@@AAE_NMMM@Z;model=claude-opus-5-6;host=vm
+?Rva00C09C8FCleanup@@YAXXZ,,0x00C09C8F,31,game/GameEngine/Source/GameLogic/Object/Rva001D88C0NuggetReallyCreate.cpp,matched,gen-funclet;object-symbol=$L20264;parent=?rva001D88C0@GenericObjectCreationNugget@@QBE?AV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@PBUCoord3D@@PBVMatrix3D@@MPBVObject@@I@Z;model=claude-opus-5-6;host=vm
+?Rva00C1FD60Cleanup@@YAXXZ,,0x00C1FD60,11,game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp,matched,gen-funclet;object-symbol=$L1313;parent=?rva003E17A0@Pathfinder@@QAEPAVPath@@PAVObject@@PBUCoord3D@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C18ADFCleanup@@YAXXZ,,0x00C18ADF,17,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDoXfer.cpp,matched,gen-funclet;object-symbol=$L21840;parent=?DoXfer@ScriptEngine@@MAEXAAVXfer@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C18AF0Cleanup@@YAXXZ,,0x00C18AF0,17,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDoXfer.cpp,matched,gen-funclet;object-symbol=$L21915;parent=?DoXfer@ScriptEngine@@MAEXAAVXfer@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C18B01Cleanup@@YAXXZ,,0x00C18B01,20,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDoXfer.cpp,matched,gen-funclet;object-symbol=$L21965;parent=?DoXfer@ScriptEngine@@MAEXAAVXfer@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C18B1DCleanup@@YAXXZ,,0x00C18B1D,17,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDoXfer.cpp,matched,gen-funclet;object-symbol=$L22651;parent=?DoXfer@ScriptEngine@@MAEXAAVXfer@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C1879ACleanup@@YAXXZ,,0x00C1879A,25,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;object-symbol=$L10683;parent=??1ScriptEngine@@UAE@XZ;model=claude-opus-5-6;host=vm
+?Rva00C187B3Cleanup@@YAXXZ,,0x00C187B3,27,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;object-symbol=$L10684;parent=??1ScriptEngine@@UAE@XZ;model=claude-opus-5-6;host=vm
+?Rva00C18814Cleanup@@YAXXZ,,0x00C18814,27,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;object-symbol=$L10690;parent=??1ScriptEngine@@UAE@XZ;model=claude-opus-5-6;host=vm
+?Rva00C1884BCleanup@@YAXXZ,,0x00C1884B,24,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;object-symbol=$L10693;parent=??1ScriptEngine@@UAE@XZ;model=claude-opus-5-6;host=vm
+?Rva00C188A9Cleanup@@YAXXZ,,0x00C188A9,24,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;object-symbol=$L10699;parent=??1ScriptEngine@@UAE@XZ;model=claude-opus-5-6;host=vm
+?Rva00C188C1Cleanup@@YAXXZ,,0x00C188C1,24,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;object-symbol=$L10700;parent=??1ScriptEngine@@UAE@XZ;model=claude-opus-5-6;host=vm
+?Rva00C188D9Cleanup@@YAXXZ,,0x00C188D9,24,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;object-symbol=$L10701;parent=??1ScriptEngine@@UAE@XZ;model=claude-opus-5-6;host=vm
+?Rva00C188F1Cleanup@@YAXXZ,,0x00C188F1,24,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;object-symbol=$L10702;parent=??1ScriptEngine@@UAE@XZ;model=claude-opus-5-6;host=vm
+?Rva00C18909Cleanup@@YAXXZ,,0x00C18909,24,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;object-symbol=$L10703;parent=??1ScriptEngine@@UAE@XZ;model=claude-opus-5-6;host=vm
+?Rva00C46E56Cleanup@@YAXXZ,,0x00C46E56,22,game/GameEngine/Source/GameNetwork/ByteBufferToGameInfo.cpp,matched,gen-funclet;object-symbol=$L1536;parent=?ByteBufferToGameInfo@@YA_NPAVGameInfo@@PBEI@Z;model=claude-opus-5-6;host=vm
+?Rva00C43F90Cleanup@@YAXXZ,,0x00C43F90,11,game/GameEngine/Source/GameNetwork/native_connection_timing.cpp,matched,gen-funclet;object-symbol=$L8381;parent=?ackCommand@BFMEConnectionManager@@QAEXPAVNetCommandRef@@PAUNetPacketAddress@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C43F9BCleanup@@YAXXZ,,0x00C43F9B,11,game/GameEngine/Source/GameNetwork/native_connection_timing.cpp,matched,gen-funclet;object-symbol=$L8382;parent=?ackCommand@BFMEConnectionManager@@QAEXPAVNetCommandRef@@PAUNetPacketAddress@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C48778Cleanup@@YAXXZ,,0x00C48778,11,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006AEF20.cpp,matched,gen-funclet;object-symbol=$L9776;parent=?rva006AEF20@MilesAudioManager@@QAEXPAVXfer@@PAVPlayingAudioRef@@PAUXferVersion@@@Z;model=claude-opus-5-6;host=vm
+?Rva00C5002BCleanup@@YAXXZ,,0x00C5002B,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawRva00778590.cpp,matched,gen-funclet;object-symbol=$L20751;parent=?rva00778590@W3DModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z;model=claude-opus-5-6;host=vm
+?Rva00C57308Cleanup@@YAXXZ,,0x00C57308,15,game/Libraries/Source/Apt/AptLinkerLoad00896AF0.cpp,matched,gen-funclet;object-symbol=$L1525;parent=?rva00896AF0@Rva00896AF0Tracker@@QAEXPAVRva8CD130String@@V2@@Z;model=claude-opus-5-6;host=vm
+?Rva00C5A546Cleanup@@YAXXZ,,0x00C5A546,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;object-symbol=$L2165;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;model=claude-opus-5-6;host=vm
+?Rva00BF2738Cleanup@@YAXXZ,,0x00BF2738,11,game/Main/WinMain.cpp,matched,gen-funclet;object-symbol=$L91676;parent=_WinMain@16;model=claude-opus-5-6;host=vm
+?Rva00BF2743Cleanup@@YAXXZ,,0x00BF2743,11,game/Main/WinMain.cpp,matched,gen-funclet;object-symbol=$L91677;parent=_WinMain@16;model=claude-opus-5-6;host=vm
+?Rva00BF274ECleanup@@YAXXZ,,0x00BF274E,11,game/Main/WinMain.cpp,matched,gen-funclet;object-symbol=$L91678;parent=_WinMain@16;model=claude-opus-5-6;host=vm
+?Rva00BF2759Cleanup@@YAXXZ,,0x00BF2759,11,game/Main/WinMain.cpp,matched,gen-funclet;object-symbol=$L91531;parent=_WinMain@16;model=claude-opus-5-6;host=vm
+?Rva00BF276CCleanup@@YAXXZ,,0x00BF276C,8,game/Main/WinMain.cpp,matched,gen-funclet;object-symbol=$L91533;parent=_WinMain@16;model=claude-opus-5-6;host=vm
