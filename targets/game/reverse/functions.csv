@@ -37017,7 +37017,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0023cec0@@YAXXZ,,0x0023CEC0,492,game/gen_asm/d_0023c310.asm,matched,gen-dump;ghidra=FUN_0063cec0
 ?d_0023d430@@YAXXZ,,0x0023D430,598,game/gen_asm/d_002310f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_0063d430
 ?d_0023f1a0@@YAXXZ,,0x0023F1A0,507,game/gen_small/dumps_000.cpp,matched,gen-dump;ghidra=FUN_0063f1a0
-?d_0023f670@@YAXXZ,,0x0023F670,606,game/gen_asm/d_0023c310.asm,matched,gen-dump;ghidra=FUN_0063f670
 ?d_0023fed0@@YAXXZ,,0x0023FED0,316,game/gen_asm/d_0023c310.asm,matched,gen-dump;ghidra=FUN_0063fed0
 ?d_00240b10@@YAXXZ,,0x00240B10,247,game/gen_asm/d_00234360.asm,matched,gen-dump;bounds=high
 ?d_00240c50@@YAXXZ,,0x00240C50,562,game/gen_asm/d_002310f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00640c50
@@ -173470,3 +173469,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?resize@?$vector@URva00244A80Element@@V?$allocator@URva00244A80Element@@@_STL@@@_STL@@QAEXIURva00244A80Element@@@Z,,0x00246850,95,game/Libraries/Source/WWVegas/WWLib/Rva00246850VectorResize.cpp,matched,STLport vector resize with a by-value 28-byte element; empty inline destructor;model=claude-opus-5-6;host=vm
 ?update@Rva0025E0B0Module@@QAEXPAVObject@@@Z,,0x0025E0B0,128,game/GameEngine/Source/GameLogic/Object/Update/Rva0025E0B0ModuleUpdate.cpp,matched,Native C++ module update: plays the module effect at the object and sets status 3; address-labelled owner;model=claude-opus-5-6;host=vm
 ?checkMember@Rva0023CAA0Horde@@UAE_NPAVObject@@@Z,,0x0023CAA0,570,game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva0023CAA0MemberCheck.cpp,matched,horde member check through the secondary interface; owner class unproven;model=claude-opus-5-6;host=vm
+?method@Rva0023F670@@QAE_NXZ,,0x0023F670,606,game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva0023F670MemberUpdate.cpp,matched,horde member update; owner class and method unproven;model=claude-opus-5-6;host=vm
