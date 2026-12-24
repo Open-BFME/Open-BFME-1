@@ -175,7 +175,7 @@ void d_008c8ac0(void);
 void d_008c9650(void);
 void stackString008C9B70(Stack008C9B70 *);
 void bfmeDuplicateStackTop8C9DE0(BfmeStack8C9DE0 *);
-void d_008cde50(void);
+void rva8CDE50Continue(Rva8CEE00State *, Rva8CEE00Cursor *);
 void rva008CE1E0StoreMember(Rva008CE1E0State *, Rva008CE1E0Context *);
 void bfmeGo1239(BfmeA1239 *);
 void bfmeGo1240(BfmeA1240 *);
@@ -315,7 +315,7 @@ Op g_Va012D5A68[186] =
 	(Op)&stackString008C9B70,	// 0x4B
 	(Op)&bfmeDuplicateStackTop8C9DE0,	// 0x4C
 	(Op)&AptActionInterpreter::_FunctionAptActionSwap,	// 0x4D
-	(Op)&d_008cde50,	// 0x4E
+	(Op)&rva8CDE50Continue,	// 0x4E
 	(Op)&rva008CE1E0StoreMember,	// 0x4F
 	(Op)&bfmeGo1239,	// 0x50
 	(Op)&bfmeGo1240,	// 0x51
