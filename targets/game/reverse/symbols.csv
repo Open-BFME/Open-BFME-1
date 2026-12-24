@@ -82374,7 +82374,6 @@ name,address,notes
 ?finishReset@Rva003F7380State@@QAEXXZ,0x0004B3B7,Open-BFME5 retail call target; ILT thunk to body 0x003F6F10
 ?finishShowPurchaseScience@@YAXXZ,0x00028A92,ILT to 0x00599490 window-show tail of showPurchaseScience
 ?finishSinglePlayerInit@@YAXXZ,0x0001F78F,route=0x004E4790; ScoreScreen.cpp TU-local; ILT thunk to body 0x004E4790
-?finishSpecialPower@SpecialPowerModule@@QAEXI@Z,0x000251AD,Open-BFME6 ILT of 0x0026A550 finish follow
 ?finishState14@Rva56E070StateOwner@@QAEXXZ,0x000335F0,call target in the 0x0056E070 late-state dispatcher
 ?finishState15@Rva56E070StateOwner@@QAEXXZ,0x0000C4EB,incremental-link call target in the 0x0056E070 late-state dispatcher
 ?deleteSelectedFile@Rva56E070StateOwner@@QAEXXZ,0x00018A2A,incremental-link call target in the 0x0056E070 late-state dispatcher
@@ -88913,6 +88912,7 @@ name,address,notes
 ?translateGameMessage@LookAtTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z,0x005a67e0,vtable-slot ??_7LookAtTranslator@@6B@ slot 0 anchors=1
 ?trigger@BfmeObjEB2@@QAEXHH@Z,0x00014506,pin
 ?trigger@BfmeObjF62@@QAEXHH@Z,0x00014506,pin
+?triggerSpecialPower@SpecialPowerModule@@IAEXPBUCoord3D@@@Z,0x00269C50,abi-view=?triggerSpecialPower@SpecialPowerModule@@IAEXPBVCoord3D@@@Z;Coord3D struct-key ABI view of the matched body; same pointer layout and thiscall ret4; callers include the shared Coord3D header
 ?triggerSpecialPower@SpecialPowerModule@@IAEXPBVCoord3D@@@Z,0x000251AD,ILT to 0x00269C50; name confirmed by the ILT order; evidence=identity_evidence/00269c50-triggerspecialpower.md
 ?trim@?$StringBase@G@@AAEXXZ,0x00888ED0,callee of SkirmishPreferences::getUserName 0x0009FA60
 ?trim@AsciiString@@QAEXXZ,0x00888CA0,callee of SkirmishPreferences::getPreferredMap 0x0009E470
@@ -92262,6 +92262,7 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ?validateSpecialObjects@SpecialAbilityUpdate@@IAEXXZ,0x002A68F0,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::validateSpecialObjects body at 0x002A68F0
 ?initLaser@SpecialAbilityUpdate@@IAE_NPAVObject@@0@Z,0x002A7010,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::initLaser body at 0x002A7010
 ?createSpecialObject@SpecialAbilityUpdate@@IAEPAVObject@@XZ,0x002A7540,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::createSpecialObject body at 0x002A7540
+?createViewObject@SpecialPowerModule@@IAEXPBVCoord3D@@@Z,0x00269130,abi-view=?createViewObject@SpecialPowerModule@@IAEXPBUCoord3D@@@Z;Coord3D class-key ABI view of matched helper; the ILT order confirms the class key; caller 0x00269C50
 ?startFacing@SpecialAbilityUpdate@@IAEXXZ,0x002AA850,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::startFacing body at 0x002AA850
 ?endPreparation@SpecialAbilityUpdate@@IAEXXZ,0x002A7670,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::endPreparation body at 0x002A7670
 ??_C@_0M@MPNFEDON@Antialiased?$AA@,0x00CF769C,"retail g_010F76AC table VA 0x010F76AC slot 0 pointer target; the literal Antialiased occurs exactly once in the retail image (VA 0x010F769C), so the compiler literal the table TU emits is byte-equal to that address"
