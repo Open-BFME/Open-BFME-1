@@ -395,6 +395,8 @@ extern void j_0001be37(void);
 extern void d_00326490(void);
 // ILT 00047AB4 -> body 003248E0; existing game/gen_small/thunks_034.cpp.
 extern void j_00047ab4(void);
+// Body 00329E00 behind ILT 00047C1C; Rva00329E00Condition.cpp.
+extern "C" void __cdecl __identifier("?evaluateRva00329E00@ScriptConditions@@IAE_NPAVParameter@@@Z")(void);
 // ILT 000287BD -> body 00326F40; existing game/gen_small/thunks_019.cpp.
 extern void j_000287bd(void);
 // ILT 00047C1C -> body 00329E00; existing game/gen_asm/d_00322a60.asm.
@@ -807,7 +809,7 @@ private:
     {
         typedef bool (Rva0032D720::*Function)(Parameter*);
         union { void (*raw)(void); Function member; } fn;
-        fn.raw = d_00329e00;
+        fn.raw = __identifier("?evaluateRva00329E00@ScriptConditions@@IAE_NPAVParameter@@@Z");
         return (this->*fn.member)(a0);
     }
     __forceinline bool rva00324360()
