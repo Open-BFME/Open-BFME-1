@@ -25300,5 +25300,15 @@
   "after_sha256": "73437f4171df30881d9e740756952bcd74fb94a151eada773e044f9156ac003e",
   "evidence": "targets/game/reverse/identity_evidence/prs-370-379-range-pairs.md",
   "reason": "Not a rename. The new name belongs to another class or to the pick-any copy of 0x006B9320, which the draft did not contain. The evidence file has the details."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003f3460.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindClosestPath.cpp",
+  "old_name": "examineNeighboringCells",
+  "new_name": "rva003E6EE0",
+  "before_sha256": "2cdd8413cdf5424f765b663aa0c88625e0aad5dfea3881e42fc67e6043d2f9e4",
+  "after_sha256": "0ee866c0cceda61c6845a2322d3a92311b35e9665f5c32e68f3aaf19e5bcddd7",
+  "evidence": "targets/game/reverse/identity_evidence/0x003ec8c0-findsafepath-helpers.md",
+  "reason": "Same helper as in findSafePath: ilt_oracle contradicts examineNeighboringCells for 0x003E6EE0, and the pin at ILT 0x000127A6 already has the address-derived name."
  }
 ]
