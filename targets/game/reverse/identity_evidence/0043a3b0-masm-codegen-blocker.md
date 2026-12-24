@@ -77,3 +77,14 @@ sites). All resolve through existing functions.csv rows (0x8516E0, 0x887C90,
 0x82E540, 0x00020BAD, 0x887940). No gen_asm file calls the withdrawn
 `?d_0043a3b0@@YAXXZ` name, so no symbols.csv compatibility pin is added; the
 `?b_0043a3b0@@YAXXZ` gen-thunk pin at 0x0043A3B0 stays as it is.
+
+## Resolved 2026-12-24: exact C++
+
+The two bytes were not a compiler limit. The list is embedded at +0x134, not
+pointed to, and the parser calls `push_front`, as Zero Hour's
+`GlobalLanguage::parseFontFileName` does. `[self+0x134]` is then the list head
+and `[head]` is `begin()`, which reads the same as a list pointer followed by its
+head, so the earlier `m_localFonts->push_back` spelling had the right shape and a
+rotated scratch register. All 203 bytes match. The source is
+`game/GameEngine/Source/GameClient/GlobalLanguage_parseFontFileName.cpp`; the
+MASM dump is removed.

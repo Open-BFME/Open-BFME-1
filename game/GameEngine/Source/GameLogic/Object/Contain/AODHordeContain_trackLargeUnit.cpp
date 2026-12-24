@@ -4,7 +4,7 @@ typedef unsigned int ObjectID;
 #include "../../../../Include/Common/ScalarTypes.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-extern "C" void __cdecl __identifier("?d_002475a0@@YAXXZ")();
+extern "C" void __cdecl __identifier("?DoXfer@HordeContain@@MAEXAAVXfer@@@Z")();
 #include "../../../../../Libraries/Include/Lib/Coord3D.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Geometry.h
@@ -121,9 +121,9 @@ public:
 	int bfmeGetMemberIndex(int memberID);
 	void xfer(BfmeXfer *xfer);
 	void bfmeBaseXfer(BfmeXfer * a0) {
-	 // retail body is still the gen-dump row ?d_002475a0@@YAXXZ (no C++ row yet); call it by that defined name
+	 // the base transfer is HordeContain::DoXfer (HordeContainDoXfer.cpp); call it by that defined name
 	 union { void (__cdecl *symbol)(); void (BfmeAODHordeContainOwner::*member)(BfmeXfer *); } c;
-	 c.symbol = &__identifier("?d_002475a0@@YAXXZ");
+	 c.symbol = &__identifier("?DoXfer@HordeContain@@MAEXAAVXfer@@@Z");
 	 (this->*c.member)(a0);
 	}
 
