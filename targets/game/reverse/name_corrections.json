@@ -22730,5 +22730,15 @@
   "after_sha256": "a18b83fe95f05f5bf945b33e006a5c6089342247e9fada626e396b3795b361b9",
   "evidence": "targets/game/reverse/identity_evidence/00352e80-parameter-getuitext-false-pairing.md",
   "reason": "False pairing during removal of the duplicate Zero Hour Parameter::getUiText. ParameterGetUiText.cpp is unchanged and declares both RELATION (19) and Rva00352E80Type57 (57) with separate switch cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0089e2b0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptString/EAStringCReplaceAll.cpp",
+  "old_name": "Replace",
+  "new_name": "rva0089E2B0",
+  "before_sha256": "a76938500f3e3584bc48f77081ca5ea6fa9bf89a3ccf3be8a2f4fde5a290e2d3",
+  "after_sha256": "65b7c8a363fc2c19c7e3e523d0924e16198c166a5b794df5db848d4cbb840bce",
+  "evidence": "targets/game/reverse/identity_evidence/0089e2b0-apt-string-replace-all.md",
+  "reason": "Replace describes the behaviour and has no evidence; the existing pin at 0x0089E2B0 already uses the address"
  }
 ]
