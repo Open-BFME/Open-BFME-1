@@ -9,11 +9,13 @@ public:
 
 class Rva0025D7E0Subject;
 class Rva0025D7E0Context;
+struct Coord3D;
+struct Coord3D_259CD0;
 
-class Rva0025D7E0Primary
+class Rva00259CD0Dispatch
 {
 public:
-	void finish( Rva0025D7E0Subject *subject );
+	void apply( Coord3D_259CD0 *pos );
 };
 
 class Rva0025D7E0FreezingRainDispatch
@@ -21,6 +23,7 @@ class Rva0025D7E0FreezingRainDispatch
 public:
 	void run( Rva0025D7E0Subject *subject, Rva0025D7E0Context *context );
 	void apply( Rva0025D7E0Subject *subject, Rva0025D7E0Context *context );
+	void apply( Coord3D *pos );
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000170da@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
@@ -36,14 +39,8 @@ void Rva0025D7E0FreezingRainDispatch::run(
 	if ( subject == 0 )
 		return;
 	apply( subject, context );
-	( (Rva0025D7E0Primary *)( (char *)this - 0x10 ) )->finish( subject );
+	( (Rva0025D7E0FreezingRainDispatch *)( (char *)this - 0x10 ) )->apply( (Coord3D *)subject );
 }
-
-class Rva00259DD0Primary
-{
-public:
-	void finish( Rva0025D7E0Subject *subject );
-};
 
 class Rva00259DD0Dispatch : public Rva0025D7E0FreezingRainDispatch
 {
@@ -60,5 +57,5 @@ void Rva00259DD0Dispatch::run(
 	if ( subject == 0 )
 		return;
 	apply( subject, context );
-	( (Rva00259DD0Primary *)( (char *)this - 0x10 ) )->finish( subject );
+	( (Rva00259CD0Dispatch *)( (char *)this - 0x10 ) )->apply( (Coord3D_259CD0 *)subject );
 }
