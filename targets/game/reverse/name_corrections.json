@@ -24200,5 +24200,185 @@
   "after_sha256": "b613c14b330afa40f8cc83ae17a0989e8a5b5b577fa5bc8a78ce99d901158e99",
   "evidence": "targets/game/reverse/identity_evidence/00079060-gameengine-init.md",
   "reason": "No name changed: git pairs the cleared DataChunk draft with the unrelated new GameEngineInit.cpp at its 1% similarity floor. The matched body of 0x001043B0 is in DataChunk_writeDict.cpp."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0013c720.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptCIHQueueClipEvents.cpp",
+  "old_name": "slot11",
+  "new_name": "bfmeFind1034F",
+  "before_sha256": "fe7b6a1aa66237b8fbc5e302fad6acc5af8e9b6fb547056bbfd5746a6907d994",
+  "after_sha256": "1e5dc44fa1c131c67e878514563264a3a362d3e5625bb53bd6808cd53ada0cf8",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0014d120.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DFlatTerrainShaderPixelShaderSet.cpp",
+  "old_name": "AssistedTargetingObjectShim",
+  "new_name": "BFMETextureRelease",
+  "before_sha256": "70c356940d00fed6d0a9df6451d4b507b5d2e9773ccb244bfefb81cfd4f7d387",
+  "after_sha256": "4a81ebc18a4f507efa13326633c54822d3cb912d4b14ca949ec0f0107ba7b58d",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001bbc50.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/AIAttackMeleeHordeApproachTargetState_computePath.cpp",
+  "old_name": "getGroundHeight",
+  "new_name": "bfmeGapB951",
+  "before_sha256": "508890ba598993a988c741de607f4281ad38e31c041f16b5a8d2aa821da21592",
+  "after_sha256": "e565cb21164ee05bedd518dbe5b1771f24e7524c70bb55945f7328c8dcdfb862",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0022ac00.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContainRva00245BF0.cpp",
+  "old_name": "RiderChangeContainModuleData",
+  "new_name": "Rva00238740Lookup",
+  "before_sha256": "fcd815e62a47434dad3a188597df46b403886eddcc06835281f2412bdbbaa690",
+  "after_sha256": "3ebeb063f0e6cec880391ac77f02dc5f9caf1aeddf7112aa88d00feae6283899",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0022ac00.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContainRva00245BF0.cpp",
+  "old_name": "RiderInfo",
+  "new_name": "Rva00238740Entry",
+  "before_sha256": "fcd815e62a47434dad3a188597df46b403886eddcc06835281f2412bdbbaa690",
+  "after_sha256": "3ebeb063f0e6cec880391ac77f02dc5f9caf1aeddf7112aa88d00feae6283899",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0022ac00.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContainRva00245BF0.cpp",
+  "old_name": "apply",
+  "new_name": "rva002459d0",
+  "before_sha256": "fcd815e62a47434dad3a188597df46b403886eddcc06835281f2412bdbbaa690",
+  "after_sha256": "3ebeb063f0e6cec880391ac77f02dc5f9caf1aeddf7112aa88d00feae6283899",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00373530.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Map/PolygonTriggerParse00190700.cpp",
+  "old_name": "pad00",
+  "new_name": "m_pad00",
+  "before_sha256": "52dc7404717f57edc5b144c404bb9b7b109eca77af2a74537bed57cd4ce36c4b",
+  "after_sha256": "3cb5e37d29ac0ff19a1b739adef760b2758940ea6f8d197d323da98a4f557fa6",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0069f5d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/LocomotorMovementSteps.cpp",
+  "old_name": "InlineEvent006AFD00",
+  "new_name": "Rva001B7200PathPoint",
+  "before_sha256": "746aa526c5dadf8f4ec5254aae4909fd3ba8204f3093f7c88314181291774cb7",
+  "after_sha256": "0c1eefd3cdd23f63d2c9f0d96b915f661a0d80ad7988e16a53b6d6e778b85ace",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0069f5d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/LocomotorMovementSteps.cpp",
+  "old_name": "MilesAudioManager",
+  "new_name": "BfmeA1282",
+  "before_sha256": "746aa526c5dadf8f4ec5254aae4909fd3ba8204f3093f7c88314181291774cb7",
+  "after_sha256": "0c1eefd3cdd23f63d2c9f0d96b915f661a0d80ad7988e16a53b6d6e778b85ace",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0069f5d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/LocomotorMovementSteps.cpp",
+  "old_name": "MilesAudioManager",
+  "new_name": "Rva001B49E0Owner",
+  "before_sha256": "746aa526c5dadf8f4ec5254aae4909fd3ba8204f3093f7c88314181291774cb7",
+  "after_sha256": "0c1eefd3cdd23f63d2c9f0d96b915f661a0d80ad7988e16a53b6d6e778b85ace",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0069f5d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/LocomotorMovementSteps.cpp",
+  "old_name": "Node006AFD00",
+  "new_name": "Rva003D5C60BlockAssign",
+  "before_sha256": "746aa526c5dadf8f4ec5254aae4909fd3ba8204f3093f7c88314181291774cb7",
+  "after_sha256": "0c1eefd3cdd23f63d2c9f0d96b915f661a0d80ad7988e16a53b6d6e778b85ace",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0069f5d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/LocomotorMovementSteps.cpp",
+  "old_name": "StringBase",
+  "new_name": "Gen_t_004019b0_m4pod",
+  "before_sha256": "746aa526c5dadf8f4ec5254aae4909fd3ba8204f3093f7c88314181291774cb7",
+  "after_sha256": "0c1eefd3cdd23f63d2c9f0d96b915f661a0d80ad7988e16a53b6d6e778b85ace",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0069f5d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/LocomotorMovementSteps.cpp",
+  "old_name": "pad0",
+  "new_name": "m_pad008",
+  "before_sha256": "746aa526c5dadf8f4ec5254aae4909fd3ba8204f3093f7c88314181291774cb7",
+  "after_sha256": "0c1eefd3cdd23f63d2c9f0d96b915f661a0d80ad7988e16a53b6d6e778b85ace",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006a20d0.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackgroundRva0072B580.cpp",
+  "old_name": "SelfPair006A1650",
+  "new_name": "Rva00729300Bytes",
+  "before_sha256": "835cb7796b8e2c0a8be3b965ad3209e731e24d15baabfc0c9cf9b438137f479c",
+  "after_sha256": "59265c6a830ffc0f53c0945e8f64bbdb29b5e7fa05d2d41140e1d832a0165121",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006a8970.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006A20D0.cpp",
+  "old_name": "MilesAudioScopedMutex",
+  "new_name": "BfmeHostESG",
+  "before_sha256": "11677228eff3bef00ccce8ba19e8ca8433a1bc3d918e53aa334f856fde824eb1",
+  "after_sha256": "e472d4e19c7b1ec08d418b92bf8c45ac5baa53e86ea562439a98f92fd7c185e7",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00765fb0.cpp",
+  "new_path": "game/Libraries/Source/debug/DebugCrashDone0088BB60.cpp",
+  "old_name": "Coord0076C080",
+  "new_name": "BfmeThingQO",
+  "before_sha256": "2f7b19c4327d5188115993e1d0084bb59f3b96663f682573ef271f5cf6d9fac9",
+  "after_sha256": "6db59a6d44c31eeb5d527f9a99f8625e2149aa173e0644bd5e961c0d5986779c",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00765fb0.cpp",
+  "new_path": "game/Libraries/Source/debug/DebugCrashDone0088BB60.cpp",
+  "old_name": "DrawVirtuals00765FB0",
+  "new_name": "BfmeThingQO",
+  "before_sha256": "2f7b19c4327d5188115993e1d0084bb59f3b96663f682573ef271f5cf6d9fac9",
+  "after_sha256": "6db59a6d44c31eeb5d527f9a99f8625e2149aa173e0644bd5e961c0d5986779c",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00765fb0.cpp",
+  "new_path": "game/Libraries/Source/debug/DebugCrashDone0088BB60.cpp",
+  "old_name": "vfc",
+  "new_name": "bfmeFlushQO",
+  "before_sha256": "2f7b19c4327d5188115993e1d0084bb59f3b96663f682573ef271f5cf6d9fac9",
+  "after_sha256": "6db59a6d44c31eeb5d527f9a99f8625e2149aa173e0644bd5e961c0d5986779c",
+  "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
  }
 ]
