@@ -93030,3 +93030,7 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?length@Rva000B6CA0Coord@@QBEMXZ,0x0002FE0F,abi-view=?length@Coord3D@@QBEMXZ;same three floats; called by canDoSpecialPowerAtLocation 0x000C6930
 ?isCellTypeFiveOrOutsideRva003D95A0@Pathfinder@@QAE_NPBUCoord3D@@W4PathfindLayerEnum@@@Z,0x0002E0C8,bool caller view of the cell predicate at 0x003D95A0; canDoSpecialPowerAtLocation tests al
 ?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@@@PAVTeam@@I@Z,0x000168DD,abi-view=?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;one-argument mask spelling still used by ThingFactory::newObject 0x00138520
+??0ObjectGuardingHelper@@QAE@PAVThing@@PBVModuleData@@@Z,0x00038726,ILT to 0x00256710; constructor of the helper that the matched Object constructor 0x001D29A0 creates with ModuleTag_GuardingHelper
+?allocateObjectID@GameLogic@@QAE?AW4ObjectID@@XZ,0x00035378,ILT to 0x003830A0; post-increments GameLogic+0x108; called by the matched Object constructor 0x001D29A0 for a new object id
+?canPossiblyHaveAnyWeapon@ThingTemplate@@QBE_NXZ,0x0002440B,ILT to 0x0013E340; scans the weapon sets at +0x2F8; guards the weapon helpers in the matched Object constructor 0x001D29A0
+?getNthName@ModuleInfo@@QBE?AVAsciiString@@H@Z,0x0000EB56,ILT to 0x0013B2F0; module name of row N by value; called on ThingTemplate+0x294 by the matched Object constructor 0x001D29A0
