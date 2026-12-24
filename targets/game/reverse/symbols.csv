@@ -91348,9 +91348,28 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ??_ERTS2DScene@@UAEPAXI@Z,0x000299B0,weak alias of the scalar deleting dtor ??_GRTS2DScene reached through this ILT entry; target of the WBAI adjustor thunk at 0x00711ED0
 ??0Rva0069CEE0@@QAE@XZ,0x0000EB65,pin
 ??0MoveHint0043AAD0@@QAE@XZ,0x0000602D,pin
+??1?$allocator@PAVObject@@@_STL@@QAE@XZ,0x000C9DA0,cleanup target of 0x00C09C79: state 3 in the unwind map of the matched parent 0x001D88C0 in retail and in our object
 ??_F?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@QAEXXZ,0x0000F4ED,pin
 ??_F?$vector@PAVUpdateModule@@V?$allocator@PAVUpdateModule@@@_STL@@@_STL@@QAEXXZ,0x0001421D,pin
 ??1?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@QAE@XZ,0x00005277,pin
+??1BfmeDX8ScopedLock@@QAE@XZ,0x0007BCE0,cleanup target of 0x00C4D2B0: state 0 in the unwind map of the matched parent 0x0072D210 in retail and in our object
+??1BfmeResultA@@QAE@XZ,0x000C5FC0,cleanup target of 0x00C61F28: state 0 in the unwind map of the matched parent 0x009F6600 in retail and in our object
+??1Rva000D97B0Pair@@QAE@XZ,0x000CEB20,cleanup target of 0x00BF9CF0: state 0 in the unwind map of the matched parent 0x000D97B0 in retail and in our object
+??3BfmeThingTB@@SAXPAXI@Z,0x008C4740,cleanup target of 0x00C5A591: state 8 in the unwind map of the matched parent 0x008D0080 in retail and in our object
+??3BfmeThingTG@@SAXPAXI@Z,0x008C4800,cleanup target of 0x00C5A5BE: state 11 in the unwind map of the matched parent 0x008D0080 in retail and in our object
+??3BfmeThingUEW@@SAXPAXI@Z,0x00891690,cleanup target of 0x00C56F9C: state 4 in the unwind map of the matched parent 0x00894800 in retail and in our object
+??3Gen_00895670@@SAXPAXI@Z,0x00894D50,cleanup target of 0x00C57317: state 6 in the unwind map of the matched parent 0x00896AF0 in retail and in our object
+??3Gen_008A3070@@SAXPAXI@Z,0x008917F0,cleanup target of 0x00C56F60: state 0 in the unwind map of the matched parent 0x00894800 in retail and in our object
+??3Gen_uw_00893e70@@SAXPAXI@Z,0x00891750,cleanup target of 0x00C56F8D: state 3 in the unwind map of the matched parent 0x00894800 in retail and in our object
+??3Rva008947A0Owner@@SAXPAXI@Z,0x00891700,cleanup target of 0x00C56F7E: state 2 in the unwind map of the matched parent 0x00894800 in retail and in our object
+??3Rva00899F00Base@@SAXPAXI@Z,0x008A3160,cleanup target of 0x00C5A5F3: state 15 in the unwind map of the matched parent 0x008D0080 in retail and in our object
+??3Rva008B38D0@@SAXPAXI@Z,0x008C47A0,cleanup target of 0x00C5A5A0: state 9 in the unwind map of the matched parent 0x008D0080 in retail and in our object
+??3Rva008B4630@@SAXPAXI@Z,0x008C46E0,cleanup target of 0x00C5A582: state 7 in the unwind map of the matched parent 0x008D0080 in retail and in our object
+??3Rva008B5880@@SAXPAXI@Z,0x008C4680,cleanup target of 0x00C5A520: state 0 in the unwind map of the matched parent 0x008D0080 in retail and in our object
+??3Rva008B9C90HeaderedDeleting@@SAXPAXI@Z,0x008A9120,cleanup target of 0x00C5A52F: state 1 in the unwind map of the matched parent 0x008D0080 in retail and in our object
+??3Rva8CB6D0Derived@@SAXPAXI@Z,0x008A3160,cleanup target of 0x00C5A555: state 4 in the unwind map of the matched parent 0x008D0080 in retail and in our object
+??3Rva8CB8C0Bounds@@SAXPAXI@Z,0x008C4620,cleanup target of 0x00C5A564: state 5 in the unwind map of the matched parent 0x008D0080 in retail and in our object
+??3Rva8CBB80Derived@@SAXPAXI@Z,0x008C4860,cleanup target of 0x00C5A5D5: state 13 in the unwind map of the matched parent 0x008D0080 in retail and in our object
 ?d_0058b610@@YAXXZ,0x0058B610,Address-only compatibility for withdrawn dump; native rva0058B610 body (game/GameEngine/Source/Common/Rva0058D770Rank.cpp); game/gen_asm/d_0058b1f0.asm and d_00593a30.asm still call this name
 ??_C@_0L@ICECBAIB@FrameDelay?$AA@,0x010F97A4,WindowTransition field-table token read from retail .rdata (referenced by the field table at 0x010F97D0)
 ??_C@_0L@CACIDCOI@Transition?$AA@,0x010F97B4,WindowTransition field-table token read from retail .rdata (referenced by the field table at 0x010F97D0)
@@ -91976,6 +91995,8 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ??_C@_03KCHOJKKI@set?$AA@,0x00D32604,retail wordcatarray VA 0x01132604 slot 42 pointer target; the compiler literal set the table TU emits is byte-equal to that address
 ??_C@_05NPAPGJEJ@basic?$AA@,0x00D325FC,retail wordcatarray VA 0x011325FC slot 43 pointer target; the compiler literal basic the table TU emits is byte-equal to that address
 ??_C@_07GPPDKDDC@Entered?$AA@,0x00D325F4,retail wordcatarray VA 0x011325F4 slot 44 pointer target; the compiler literal Entered the table TU emits is byte-equal to that address
+?getHandle@Rva0098ECE0Owner@@QBE?AVBfmeHandleCX@@XZ,0x0098ECE0,abi-view=?getHandle@Rva0098ECE0Owner@@QBE?AVRefCountedHandle@@XZ; part_buf.cpp returns the texture handle under the class name of its matched destructor 0x0005CC00
+?getHandle@Rva00912850Owner@@QBE?AVBfmeHandleCX@@XZ,0x00912850,abi-view=?getHandle@Rva00912850Owner@@QBE?AVRefCountedHandle@@XZ; part_buf.cpp returns the texture handle under the class name of its matched destructor 0x0005CC00
 ??_C@_04MKNNKNJH@with?$AA@,0x00D325EC,retail wordcatarray VA 0x011325EC slot 45 pointer target; the compiler literal with the table TU emits is byte-equal to that address
 ??_C@_04DOOIMPEH@used?$AA@,0x00D325E4,retail wordcatarray VA 0x011325E4 slot 46 pointer target; the compiler literal used the table TU emits is byte-equal to that address
 ??_C@_05KDEMMCBG@shown?$AA@,0x00D325DC,retail wordcatarray VA 0x011325DC slot 47 pointer target; the compiler literal shown the table TU emits is byte-equal to that address
@@ -92583,3 +92604,4 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva0061E9C0@GameInfo@@QAEXH@Z,0x0001C78D,ILT thunk to the +0x48 setter 0x0061E9C0; called by 0x0068EF70
 ?assign00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called by 0x006AEF20
 ?setSeed@GameInfo@@QAEXI@Z,0x0001F4A6,ILT thunk to the +0x4C setter 0x0061E9D0; called by 0x0068EF70; tools/ilt_oracle.py confirms the name
+??3Rva89ACB0Holder@@SAXPAXI@Z,0x00897590,cleanup target of 0x00C5A70F: state 1 in the unwind map of the matched parent 0x008D1CA0 in retail and in our object

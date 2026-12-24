@@ -98,7 +98,7 @@ class Rva008A9B00 {
 public:
     Rva008A9B00();
     static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
-    static void operator delete(void *p) { g_bfmeFreeDWF(p); }
+    static void operator delete(void *p, unsigned n);
     void *m_vptr;
     unsigned m_flags;
     BfmeStringData3AF0 *m_block;

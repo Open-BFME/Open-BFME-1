@@ -23510,5 +23510,15 @@
   "after_sha256": "64ceb3ff747c71eac81c2f387543c272e4d603ce2ebb17f60e422dbef288b611",
   "evidence": "targets/game/reverse/identity_evidence/00273f90-002ff430-008961e0-range-pairs.md",
   "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp",
+  "old_name": "RefCountedHandle",
+  "new_name": "BfmeHandleCX",
+  "before_sha256": "1e67e04b5823c8c61249497f13d3c921b539f93f84a051f98602248245bacd15",
+  "after_sha256": "3c0c73c8665d92ca1b455206872a0085dbd2d79f13dce0cf9e1a8ae95a1e2100",
+  "evidence": "targets/game/reverse/identity_evidence/00989a20-part-buf-texture-handle.md",
+  "reason": "The four handle cleanups of 0x00989A20 call 0x00030652 and so the matched destructor of BfmeHandleCX; RefCountedHandle was a file-local name."
  }
 ]

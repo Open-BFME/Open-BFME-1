@@ -67,15 +67,15 @@
 // Four handle temporaries account for the retail 0x1c frame (the ZH raw-pointer
 // calls produce 0x0c). Set_Texture's legacy TextureClass* is a handle address,
 // as its matched implementation in pointgr.cpp/linegrp.cpp demonstrates.
-class RefCountedHandle {
+class BfmeHandleCX {
 public:
  TextureClass *Pointer;
- ~RefCountedHandle() { if (Pointer) Pointer->Release_Ref(); }
+ ~BfmeHandleCX() { if (Pointer) Pointer->Release_Ref(); }
  // The existing setter declaration takes an opaque pointer to the handle.
  operator TextureClass *() { return reinterpret_cast<TextureClass *>(this); }
 };
-class Rva00912850Owner { public: RefCountedHandle getHandle() const; };
-class Rva0098ECE0Owner { public: RefCountedHandle getHandle() const; };
+class Rva00912850Owner { public: BfmeHandleCX getHandle() const; };
+class Rva0098ECE0Owner { public: BfmeHandleCX getHandle() const; };
 
 // BFME's emitter omits the Zero Hour slot immediately before Emit.
 #define BFME_PARTICLE_EMITTER_EIGHT_SLOTS(a, b, c, d, e, f, g, h) \

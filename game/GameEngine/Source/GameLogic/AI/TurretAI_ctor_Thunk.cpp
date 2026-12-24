@@ -142,11 +142,22 @@ public: \
 	inline void operator delete(void *p, ARGCLASS##MagicEnum e DECLARE_LITERALSTRING_ARG2) \
 	{ BfmePoolGlue::free(p); } \
 public: \
-	inline void *operator new(size_t) { return ::operator new(0x48); } \
-	inline void operator delete(void *p) { ::operator delete(p); } \
 private: \
 	virtual MemoryPool *getObjectMemoryPool() { return ARGCLASS::getClassMemoryPool(); } \
 public:
+
+// BFME's StateMachine is 12 bytes larger than the surviving ZH declaration;
+// the constructor allocates 0x48 bytes for the TurretStateMachine built on it.
+#undef MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE
+#define MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(ARGCLASS, ARGPOOLNAME) \
+	MEMORY_POOL_GLUE_WITHOUT_GCMP(ARGCLASS) \
+	GCMP_FIND(ARGCLASS, ARGPOOLNAME) \
+	Int m_bfmeAdded[3];
+#include "Common/StateMachine.h"
+#undef MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE
+#define MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(ARGCLASS, ARGPOOLNAME) \
+	MEMORY_POOL_GLUE_WITHOUT_GCMP(ARGCLASS) \
+	GCMP_FIND(ARGCLASS, ARGPOOLNAME)
 
 #include "Common/INIException.h"
 #include "Common/PerfTimer.h"
@@ -215,6 +226,6 @@ TurretAI::TurretAI(Object* owner, const TurretAIData* data, WhichTurretType tur)
 	m_angle = getNaturalTurretAngle();
 	m_pitch = getNaturalTurretPitch();
 
-	m_turretStateMachine = new TurretStateMachine(this, m_owner, "TurretStateMachine");
+	m_turretStateMachine = ::new TurretStateMachine(this, m_owner, "TurretStateMachine");
 	reinterpret_cast<BfmeTurretStateMachineInitDispatch *>(m_turretStateMachine)->initDefaultState();
 }
