@@ -229,6 +229,7 @@ name,address,notes
 ??1?$_List_base@PAVWorldAnimationData@@V?$allocator@PAVWorldAnimationData@@@_STL@@@_STL@@QAE@XZ,0x004401E0,InGameUI destructor 0x0044AE70 call for the +0x12C0 member list; ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
 ??1?$_List_base@URva00440510Element@@V?$allocator@URva00440510Element@@@_STL@@@_STL@@QAE@XZ,0x00440510,InGameUI destructor 0x0044AE70 call at +0x1AF through ILT 0x000445B2 for the +0x1304 member list of 8-byte POD elements; address-named element because the ICoord2D instantiation name is already pinned elsewhere; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
 ??1?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@3@@_STL@@QAE@XZ,0x004491D0,InGameUI destructor 0x0044AE70 call for the +0x77C member map (ZH NamedTimerMap); ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
+??1AttackPriorityInfo@@UAE@XZ,0x000268F5,ILT of 0x0034E2E0 (ledger ??1Rva0034C5E0); ScriptEngine::~ScriptEngine pushes it for the 0x100-element array at +0x1607C
 ?clearFloatingText@InGameUI@@IAEXXZ,0x0043F400,InGameUI destructor 0x0044AE70 call for the ZH destructor order call after delete[] m_placeIcon; ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
 ?clearWorldAnimations@InGameUI@@IAEXXZ,0x0043F5D0,InGameUI destructor 0x0044AE70 call for the ZH destructor order call after clearFloatingText; ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
 ?j_00007ed7@@YAXPAXPBX@Z,0x00007ED7,self-addressed caller view of the ILT to 0x00235CD0 (value copy the 0x0023B4D0 _M_insert reaches); replaces the ilt_oracle-contradicted _Construct<pair<const int Rva0023B5B0Value>> pin;model=claude-opus-5-5
@@ -15730,6 +15731,7 @@ name,address,notes
 ?_M_insert_overflow@?$vector@PAVUpdateModule@@V?$allocator@PAVUpdateModule@@@_STL@@@_STL@@IAEXPAPAVUpdateModule@@ABQAV3@ABU__true_type@2@I_N@Z,0x00036B79,GameLogic loadPostProcess growth call at 0x0038E894 and 0x0038E88E reaches the existing vector overflow thunk
 ?_M_insert_overflow@?$vector@PAVUpgradeTemplate@@V?$allocator@PAVUpgradeTemplate@@@_STL@@@_STL@@IAEXPAPAVUpgradeTemplate@@ABQAV3@ABU__true_type@2@I_N@Z,0x000BBFC0,Native mutable upgrade pointer vector; decoded 265-byte overflow and ret20 ABI; ILT 00030AB7 targets 000BBFC0; evidence=identity_evidence/000bcfa0-native-upgrade-vector.md
 ?_M_insert_overflow@?$vector@PAVWeaponTemplate@@V?$allocator@PAVWeaponTemplate@@@_STL@@@_STL@@IAEXPAPAVWeaponTemplate@@ABQAV3@ABU__true_type@2@I_N@Z,0x00012067,newWeaponTemplate STL growth call target (incremental-link thunk)
+?_M_insert_overflow@?$vector@PAVWaypoint@@V?$allocator@PAVWaypoint@@@_STL@@@_STL@@IAEXPAPAVWaypoint@@ABQAV3@ABU__true_type@2@I_N@Z,0x00418C50,vector<Waypoint *> growth helper reached through ILT 0x00004AED from Drawable::createEmbeddedPortals 0x0041BAC0
 ?_M_insert_overflow@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@IAEXPAPAXABQAXABU__true_type@2@I_N@Z,0x0001F4FB,ILT jmp 0x000670F0; called by vector<void*>::_M_fill_insert 0x00067740 (was 0x0001CBFC)
 ?_M_insert_overflow@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@IAEXPAPAXABQAXABU__true_type@2@I_N@Z,0x0003B075,retail 0x001DB430 calls ILT 0x0003B075; ABI matches five-argument STLport true_type overflow and body 0x000BBE70
 ?_M_insert_overflow@?$vector@PBDV?$allocator@PBD@_STL@@@_STL@@IAEXPAPBDABQBDABU__true_type@2@I_N@Z,0x0000321F,006A83F0 callsite plus independent retail callee inspection: 006A4160 grows by max(size n) and memmoves pointer ranges with repeated 4 byte insertion; 0111BAC8 room-name table proves const char pointer elements
@@ -48054,6 +48056,8 @@ name,address,notes
 ?b_003cfe10@@YAXXZ,0x003CFE10,gen-thunk body
 ?b_003cfef0@@YAXXZ,0x003CFEF0,gen-thunk body
 ?b_003cff30@@YAXXZ,0x003CFF30,gen-thunk body
+?_M_insert_overflow@?$vector@URva003CFF30Released@@V?$allocator@URva003CFF30Released@@@_STL@@@_STL@@IAEXPAURva003CFF30Released@@ABU3@ABU__false_type@2@I_N@Z,0x00028E2A,retail 0x003D1A60 calls ILT 0x00028E2A; five-argument STLport false_type overflow of the released sounds; body 0x003CFF30
+?reserve@?$vector@URva003CFF30Released@@V?$allocator@URva003CFF30Released@@@_STL@@@_STL@@QAEXI@Z,0x0000AF10,retail 0x003D1A60 calls ILT 0x0000AF10; reserve of the vector of released sounds (8-byte entries); body 0x003CF930
 ?b_003d00b0@@YAXXZ,0x003D00B0,gen-thunk body
 ?b_003d00e0@@YAXXZ,0x003D00E0,gen-thunk body
 ?b_003d0190@@YAXXZ,0x003D0190,gen-thunk body
@@ -78894,6 +78898,7 @@ name,address,notes
 ?bfmeInsertOverflow@BfmeVecAE@@QAEXPAHPBHPA_NHH@Z,0x0000A240,Open-BFME5 the ICF thunk (to 0x0040A240) the append at 0x0049C4B0 takes when the vector is full
 ?bfmeInsertQI@BfmeThingQI@@QAEPADPADE@Z,0x0082FE50,pin
 ?bfmeInsertRQ@BfmeVecRQ@@QAEXPAPAX0@Z,0x00034D7E,pin
+?insert@?$vector@PAVRva003CF370Cell@@V?$allocator@PAVRva003CF370Cell@@@_STL@@@_STL@@QAEPAPAVRva003CF370Cell@@PAPAV3@ABQAV3@@Z,0x00034D7E,retail 0x003D1A60 calls ILT 0x00034D7E; insert into the vector of cell pointers; body 0x003CFE10
 ?bfmeInsertV14@BfmeStrV14@@QAEXPADID@Z,0x0082FBB0,Open-BFME5 insert n chars thunk for 0x00830030
 ?bfmeInsertV17@BfmeVecV17@@QAEXPAHI0@Z,0x0002A059,Open-BFME5 insert n copies thunk for 0x0082FA70
 ?bfmeInsertV51@BfmeStrV51@@QAEXPAD0000@Z,0x008314E0,Open-BFME5 insert-range callee of 0x00831EA0
@@ -79029,6 +79034,7 @@ name,address,notes
 ?bfmeLookup_001c63d0@@YAHPAX@Z,0x0004B218,Open-BFME5 ILT the bit setter at 0x001C63D0 calls
 ?bfmeLowAR@BfmeHostAR@@QAEXPAVBfmeAgentAR@@@Z,0x000160B3
 ?bfmeLowerRQ@@YAPAPAXPAPAX00UBfmeCmpRQ@@H@Z,0x00016B21,pin
+?lowerBound@Rva003CE2A0Search@@SAPAPAVRva003CF370Cell@@PAPAV2@0ABQAV2@URva003CE2A0Less@@PAH@Z,0x00016B21,retail 0x003D1A60 calls ILT 0x00016B21; STLport lower_bound over cell pointers; body 0x003CE2A0
 ?bfmeMake1010@BfmeMake1010@@QAEPAVBfmeHeld1010@@PAXH@Z,0x000122BF,pin
 ?bfmeMake1054@@YAHH@Z,0x0000971E,pin
 ?bfmeMake1096@BfmeM1096@@QAEPAVBfmeS1096@@H@Z,0x00028560,pin
@@ -82372,7 +82378,6 @@ name,address,notes
 ?finishReset@Rva003F7380State@@QAEXXZ,0x0004B3B7,Open-BFME5 retail call target; ILT thunk to body 0x003F6F10
 ?finishShowPurchaseScience@@YAXXZ,0x00028A92,ILT to 0x00599490 window-show tail of showPurchaseScience
 ?finishSinglePlayerInit@@YAXXZ,0x0001F78F,route=0x004E4790; ScoreScreen.cpp TU-local; ILT thunk to body 0x004E4790
-?finishSpecialPower@SpecialPowerModule@@QAEXI@Z,0x000251AD,Open-BFME6 ILT of 0x0026A550 finish follow
 ?finishState14@Rva56E070StateOwner@@QAEXXZ,0x000335F0,call target in the 0x0056E070 late-state dispatcher
 ?finishState15@Rva56E070StateOwner@@QAEXXZ,0x0000C4EB,incremental-link call target in the 0x0056E070 late-state dispatcher
 ?deleteSelectedFile@Rva56E070StateOwner@@QAEXXZ,0x00018A2A,incremental-link call target in the 0x0056E070 late-state dispatcher
@@ -87911,6 +87916,7 @@ name,address,notes
 ?rva00108520@Radar@@QAE_NHPAUCoord3D@@@Z,0x0001B6D0,"Root disassembled full query36FF70/524 and callback36CFD0/145: callback returns full EAX0/1, caller tests EAX after two cdecl arguments. Corrected callback from bool to int, added typed address-derived symbol instead of casting a generated no-arg thunk, and corrected query pin signature. Root inspected Radar108520/152: two stack args, explicit AL0/1, ret8; corrected void to bool return. Replaced hardcoded CastleBehavior string address with real literal. Full286B target, all22 relocation sites, literal and secondary-object offsets independently verified; no emitted vtable."
 ?rva0010ea60@Rva0010F100Receiver@@QAEXPAX0@Z,0x00036917,wrapper 0x0010F100 passes ECX and two stack arguments and target returns ret8
 ?addPostProcessSnapshot@GameState@@QAEXPAVSnapshot@@I@Z,0x0001F546,wrapper 0x00110790 passes ECX and two stack arguments and target returns ret8
+?adjust003DAD60@Rva003DAD60@@QAE_NPAVCoord3D@@@Z,0x003DAD60,class Coord3D spelling of the matched body; called by OCLSpecialPower 0x002632F0 through ILT 0x0000E4E4
 ?rva00132200@Rva00132200Target@@QAEXPBVMatrix3D@@@Z,0x00132200,abi-view=?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z;The retail call at 0x002B058A reaches ILT 0x000361CE. That thunk reaches the matched Thing::rva00132200 body at 0x00132200 in targets/game/reverse/functions.csv. The local call view preserves the Matrix3D thiscall signature.
 ?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z,0x000361CE,route=0x00132200;retail CALL 001E38AA targets ILT 000361CE -> witnessed Thing matrix-copy body 00132200;existing typed target retains Matrix3D thiscall ABI
 ?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z,0x00132200,Thing owner proven by setPosition setPositionZ and Drawable loadPostProcess callers; body copies Matrix3D to Thing+0x08 refreshes +0x38/+0x3C/+0x40/+0x44 clears +0x5C and calls virtual +0x14; lexical identity debt distinct from published setTransformMatrix body 0x00132350 via ILT 0x00023D49; campaign=luna36h-20260907;lane=expand27;model=gpt-5.6-sol-ultra
@@ -88217,7 +88223,7 @@ name,address,notes
 ?rva008836F0@Rva008838F0Owner@@QAEXPAXPADI@Z,0x008836F0,caller0x882580 via direct call; independently decoded tracker lookup by block pointer then diagnostic output and unsigned capacity; thiscall three stack args ret12 at+0x28; address-derived owner shared with matched constructor
 ?rva00896AF0@Rva00896AF0Tracker@@QAEXPAVRva8CD130String@@V2@@Z,0x00896AF0,neutral Apt tracker member; direct retail call008AE70E; pointer and by-value4Bstring ret8; boundary1272B
 ?rva0089D180@Rva8D0D80Table@@QAEXXZ,0x0089D180,Address-derived table method; decoded 825-byte body through ret at +0x338; caller 0x0089DBC0 reaches 0x0089D890 whose +0x2A0 calls this body with unchanged receiver and no arguments; target 0x0089D5B0 +0x1A9 agrees; evidence=targets/game/reverse/identity_evidence/0089d5b0.md
-?rva0089E2B0@Rva0089EFE0@@QAEHPBD0@Z,0x0089E2B0,address-derived actual503B native callee of35B wrapper0089EFE0; entryECX receiver; two bytewise-read C strings; all3exits RET8; explicit EAX0 or EAX=ESI integer count; original identity unknown
+?rva0089E2B0@EAStringC@@QAEHPBD0@Z,0x0089E2B0,address-derived actual503B native callee of35B wrapper0089EFE0; entryECX receiver; two bytewise-read C strings; all3exits RET8; explicit EAX0 or EAX=ESI integer count; original identity unknown
 ?rva0089EA60Append@Rva8CD130String@@QAEAAV1@PBD@Z,0x0089EA60,opaque string append dependency of 008B6880; caller+123..12A one text pointer and ECX output; callee+17 receiver +76 text scan +99 ChangeBuffer +AC copy +BC EAX=receiver +C9 ret4
 ?rva0089EB30@@YA?AVBfmeStrVKI@@PBDABV1@@Z,0x0089EB30,address-derived cdecl prefix-plus-string helper called by bfmeApplyEVF 0x008C4FA0+117; full 285B decode: args hidden return +4 prefix +8 string ref +C; EAX=hidden return on rets +52 +86 +11C; plain ret
 ?rva0089EDF0@@YAXPAVBfmeStrVKI@@PBDZZ,0x0089EDF0,address-derived cdecl variadic string format helper called by bfmeApplyEVF 0x008C4FA0+199; full 256B decode: string object +4 format +8 va_list from +C passed to 0x009F6EC0; single plain ret +FF
@@ -88498,7 +88504,6 @@ name,address,notes
 ?setFilename@Image@@QAEXVAsciiString@@@Z,0x00008C15,Image filename setter; ILT resolves to 0x00450270 and writes the string at Image+8
 ?setFlag@Rva003A5450@@QAEXD@Z,0x0003688B,Open-BFME5 ILT called by the exact 0x003C1C50 item builder; target stores its byte argument at +0x1E
 ?setFlipRecursive@W3DTerrainBackground@@IAEXHHH@Z,0x0001B5F9
-?setFlipRecursive@W3DTerrainBackground@@IAEXHHHH@Z,0x0002E735,link thunk; four-arg BFME setFlipRecursive from setFlip 0x00728BC0
 ?setFrameFade@W3DDynamicLightPulseShim@@QAEXII@Z,0x000049E9,ILT call target used by W3DDisplay light pulse
 ?setFrameToResend@NetFrameResendRequestCommandMsg@@QAEXI@Z,0x0000930E,pinharvest x1 (thunk)
 ?setFromLua@BfmeDelayedLuaEvent@@QAEXPAUlua_State@@H@Z,0x000436D5,local thiscall adapter to Lua event value setter thunk
@@ -88911,6 +88916,8 @@ name,address,notes
 ?translateGameMessage@LookAtTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z,0x005a67e0,vtable-slot ??_7LookAtTranslator@@6B@ slot 0 anchors=1
 ?trigger@BfmeObjEB2@@QAEXHH@Z,0x00014506,pin
 ?trigger@BfmeObjF62@@QAEXHH@Z,0x00014506,pin
+?triggerSpecialPower@SpecialPowerModule@@IAEXPBUCoord3D@@@Z,0x00269C50,abi-view=?triggerSpecialPower@SpecialPowerModule@@IAEXPBVCoord3D@@@Z;Coord3D struct-key ABI view of the matched body; same pointer layout and thiscall ret4; callers include the shared Coord3D header
+?triggerSpecialPower@SpecialPowerModule@@IAEXPBVCoord3D@@@Z,0x000251AD,ILT to 0x00269C50; name confirmed by the ILT order; evidence=identity_evidence/00269c50-triggerspecialpower.md
 ?trim@?$StringBase@G@@AAEXXZ,0x00888ED0,callee of SkirmishPreferences::getUserName 0x0009FA60
 ?trim@AsciiString@@QAEXXZ,0x00888CA0,callee of SkirmishPreferences::getPreferredMap 0x0009E470
 ?trim@UnicodeString@@QAEXXZ,0x00888ED0,alias of matched StringBase<unsigned short>::trim (PopupJoinGameSystem callee)
@@ -91226,7 +91233,6 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ?get@BFMERopeDrawableGetPositionShim@@QBEPBVCoord3D@@XZ,0x0004B12D,abi-view=?get@BFMERopeDrawableGetPositionShim@@QBEPBUCoord3D@@XZ;Coord3D class-tag ABI view of the matched drawable position getter 0x0041D090 for the 0x0075CC80 render-kind update (WWMath coord3d.h declares Coord3D with the class key); thiscall, no stack arguments
 ??1Gen_t_00776080_p32cd@@QAE@XZ,0x00769D90,gen-tgrid payload member; scope-exit destructor of the 32B record in Rva00777B50Owner::rva00777B50 (retail call via ILT 0x0004429C); body destroys the STLport string at +4 like the sibling Gen_t_*_p32cd pins
 ??$_Construct@URva00477050Element@@U1@@_STL@@YAXPAURva00477050Element@@ABU1@@Z,0x00474090,gen-tgrid payload member; copy-construct of the 16B Rva00477050Element (three ints then the string at +0xC) called by the inlined push_back in Rva004776E0Parse via ILT 0x000410E2; same body as the Gen_t_00477580_p16cd construct pin
-?rva008833C0@@YAXPAVRva008838F0Owner@@HPAXIPBD@Z,0x008833C0,address-derived __cdecl heap-tracker record call; MemoryPool::_Allocate 0x00882960 calls it twice with five stack slots (owner g_bfmeRva0130EA10Owner type block size 0) and never reads EAX; body still a dump
 ?b_005dc1e0@@YAXXZ,0x005DC1E0,ConcreteModuleTemplate BoxEmissionVolumeModule destructor body; route target of ILT 0x00001F96 (E9 rel32 -> 0x005DC1E0)
 ?b_006f63b0@@YAXXZ,0x006F63B0,GameFileClass::Set_Name body; route target of ILT 0x00006F05 (E9 rel32 -> 0x006F63B0)
 ?b_00483310@@YAXXZ,0x00483310,list<GameWindow*>::erase body; route target of ILT 0x00024131 (E9 rel32 -> 0x00483310)
@@ -92259,6 +92265,7 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ?validateSpecialObjects@SpecialAbilityUpdate@@IAEXXZ,0x002A68F0,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::validateSpecialObjects body at 0x002A68F0
 ?initLaser@SpecialAbilityUpdate@@IAE_NPAVObject@@0@Z,0x002A7010,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::initLaser body at 0x002A7010
 ?createSpecialObject@SpecialAbilityUpdate@@IAEPAVObject@@XZ,0x002A7540,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::createSpecialObject body at 0x002A7540
+?createViewObject@SpecialPowerModule@@IAEXPBVCoord3D@@@Z,0x00269130,abi-view=?createViewObject@SpecialPowerModule@@IAEXPBUCoord3D@@@Z;Coord3D class-key ABI view of matched helper; the ILT order confirms the class key; caller 0x00269C50
 ?startFacing@SpecialAbilityUpdate@@IAEXXZ,0x002AA850,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::startFacing body at 0x002AA850
 ?endPreparation@SpecialAbilityUpdate@@IAEXXZ,0x002A7670,ilt-verified=T1-access; callee pin for SpecialAbilityUpdate::endPreparation body at 0x002A7670
 ??_C@_0M@MPNFEDON@Antialiased?$AA@,0x00CF769C,"retail g_010F76AC table VA 0x010F76AC slot 0 pointer target; the literal Antialiased occurs exactly once in the retail image (VA 0x010F769C), so the compiler literal the table TU emits is byte-equal to that address"
@@ -92425,3 +92432,18 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?rva008F73A0@ShroudManager@@QAEXPAX@Z,0x008F73A0,Object::rva001CA2E0 0x001CA2E0 calls it on TheShroudManager with Object+0x64; 8-byte body forwards this+0xC
 ?rva009A2590@CollisionManager@@QAEXPAX@Z,0x009A2590,Object::rva001CA2E0 0x001CA2E0 calls it on TheCollisionManager with Object+0x70; 8-byte body forwards this+0xC
 ?rva009F2660@PartitionManager@@QAEXPAX@Z,0x009F2660,Object::rva001CA2E0 0x001CA2E0 calls it on ThePartitionManager with Object+0x6C; 8-byte forwarding body
+?_M_insert_overflow@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@IAEXPAURva002E1520Record@@ABU3@ABU__false_type@2@I_N@Z,0x0001B8AB,ILT to the vector insert-overflow body at 0x002E1DA0; full-vector arm of push_back at 0x002E22F0 +0x1ed
+?reserve@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@QAEXI@Z,0x000430F4,ILT to the vector reserve body at 0x002E1A90; 0x002E22F0 +0x6e passes the record count
+?rva003AD410@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x0002BA62,abi-view=?dup_003ad410@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD410; called by the loop at 0x003AE490 on each 32-byte entry
+?rva003AD3E0@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x00020A54,abi-view=?dup_003ad3e0@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD3E0; called by the loop at 0x003AE490 on each 32-byte entry
+?rva003AD3B0@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x0000CE3C,abi-view=?dup_003ad3b0@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD3B0; called by the loop at 0x003AE490 on each 32-byte entry
+?rva003ACA10@Glo012F1024Item32@@QBE?AUICoord2D@@XZ,0x00007950,abi-view=?getStartPos@AnimateWindow@@QAE?AUICoord2D@@XZ;ILT to the 18-byte two-int getter at 0x003ACA10; called by the loop at 0x003AE490 on each 32-byte entry
+?rva003C0250@Glo012F1028Type@@QAE_NABVAsciiString@@ABUICoord2D@@_N00M@Z,0x00024D4D,ILT to 0x003C0250 (ret 0x18); 0x003AE490 +0xb4 calls it with the global 0x012F1028 in ECX and six arguments
+?rva003CC780@Rva003CC780CopyView@@QAEXPBX@Z,0x003CC780,abi-view=??0Rva003CC780Record@@QAE@ABU0@@Z;void view of the record copy constructor; called through ILT 0x00042316 by the grid constructor 0x003D28D0
+?findPosition00238D10@MeleePosition00238D10@@QAE_NPAVObject@@PAUCoord3D@@0PBU3@_NPAH3@Z,0x00238D10,HordeContain 0x002440E0 calls it with its seven arguments; ret 0x1C and the visible copy of the body in HordeMeleeTarget002440E0.cpp compiles to the retail bytes
+?bfmeGoRD@BfmeThingRD@@QAE?AVRva00785300TextureRef@@XZ,0x0003B90D,by-value view of the texture getter 0x00785230 as called from 0x00785300
+??_C@_0BB@OJNGBDIP@lightOuterRadius?$AA@,0x0107CD7C,retail literal: 0x0107CD7C holds "lightOuterRadius" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
+??_C@_0BB@LLLAOEMB@lightInnerRadius?$AA@,0x0107CD90,retail literal: 0x0107CD90 holds "lightInnerRadius" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
+??_C@_0BC@EOILHCKO@lightAmbientColor?$AA@,0x0107CDA4,retail literal: 0x0107CDA4 holds "lightAmbientColor" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
+??_C@_0BC@JLKHCDDM@lightDiffuseColor?$AA@,0x0107CDBC,retail literal: 0x0107CDBC holds "lightDiffuseColor" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
+??_C@_0N@NOHGKKOJ@objectRadius?$AA@,0x0107D058,retail literal: 0x0107D058 holds "objectRadius" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
