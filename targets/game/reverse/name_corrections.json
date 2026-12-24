@@ -22860,5 +22860,45 @@
   "after_sha256": "a18b83fe95f05f5bf945b33e006a5c6089342247e9fada626e396b3795b361b9",
   "evidence": "targets/game/reverse/identity_evidence/00352e80-parameter-getuitext-false-pairing.md",
   "reason": "False pairing during removal of the duplicate Zero Hour Parameter::getUiText. ParameterGetUiText.cpp is unchanged and declares both RELATION (19) and Rva00352E80Type57 (57) with separate switch cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0089e2b0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptString/EAStringCReplaceAll.cpp",
+  "old_name": "Replace",
+  "new_name": "rva0089E2B0",
+  "before_sha256": "a76938500f3e3584bc48f77081ca5ea6fa9bf89a3ccf3be8a2f4fde5a290e2d3",
+  "after_sha256": "65b7c8a363fc2c19c7e3e523d0924e16198c166a5b794df5db848d4cbb840bce",
+  "evidence": "targets/game/reverse/identity_evidence/0089e2b0-apt-string-replace-all.md",
+  "reason": "Replace describes the behaviour and has no evidence; the existing pin at 0x0089E2B0 already uses the address"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002e22f0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaSpyData_xfer.cpp",
+  "old_name": "xfer",
+  "new_name": "rva002E22F0",
+  "before_sha256": "34ee0589eb290135416198634e702f8b564549ae5b9312cb6e5204203d3f6a06",
+  "after_sha256": "18f5da1469f576b50fa410c3b34f618626322df4dded1372d928a8931e0d571b",
+  "evidence": "targets/game/reverse/identity_evidence/002e22f0-lua-spy-data-xfer.md",
+  "reason": "Retail's incremental link table order contradicts the draft's name xfer on LuaSpyData; no other source names the member."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002e22f0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaSpyData_xfer.cpp",
+  "old_name": "LuaSpyRecord",
+  "new_name": "Rva002E1520Record",
+  "before_sha256": "34ee0589eb290135416198634e702f8b564549ae5b9312cb6e5204203d3f6a06",
+  "after_sha256": "18f5da1469f576b50fa410c3b34f618626322df4dded1372d928a8931e0d571b",
+  "evidence": "targets/game/reverse/identity_evidence/002e22f0-lua-spy-data-xfer.md",
+  "reason": "Retail's incremental link table order contradicts the draft's element name LuaSpyRecord in three vector instantiations."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003fd7d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathComputePointOnPath.cpp",
+  "old_name": "Locomotor",
+  "new_name": "Rva001B7200Locomotor",
+  "before_sha256": "e697b7fa25197f92923579a81a52e136432772a6b6883073b71b99e7a7725720",
+  "after_sha256": "1dd16742fc9779965e9418acaa19b5fa4ff8e2f47b67475a224937fd21a8a25c",
+  "evidence": "targets/game/reverse/identity_evidence/003fd7d0-computepointonpath-locomotor-parameter.md",
+  "reason": "The parameter type follows the pinned name on the thunk 0x00008A9E that the matched callers link against. The spelling with Locomotor is refused by the thunk table. The body still calls Locomotor::getPreferredHeight."
  }
 ]
