@@ -715,47 +715,7 @@ void TurretAI::removeSelfAsTargeter()
 
 //----------------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/TurretAI_setTurretTargetObject_Thunk.cpp
-// ?setTurretTargetObject@TurretAI@@QAEXPAVObject@@_N@Z present-unmatched
-void TurretAI::setTurretTargetObject( Object *victim, Bool forceAttacking )
-{
-	if( !victim || victim->isEffectivelyDead() ||	!isOwnersCurWeaponOnTurret() )
-	{
-		if( !getOwner()->getAI()->areTurretsLinked() )
-		{
-			victim = NULL;
-		}
-	}
-
-	if (victim == NULL)
-	{
-		// if nuking the victim, remove self as targeter before doing anything else.
-		// (note that we never ADD self as targeter here; that is done in the aim state)
-		removeSelfAsTargeter();
-	}
-
-	m_turretStateMachine->setGoalObject( victim );	// could be null! this is OK!
-	m_target = victim ? TARGET_OBJECT : TARGET_NONE;
-	m_targetWasSetByIdleMood = false;
-	m_isForceAttacking = forceAttacking;
-
-	StateID sid = m_turretStateMachine->getCurrentStateID();
-	if (victim != NULL)
-	{
-		// if we're already in the aim state, don't call setState, since
-		// it would go thru the exit/enter stuff, which we don't really want
-		// to do... 
-		if (sid != TURRETAI_AIM && sid != TURRETAI_FIRE)
-			m_turretStateMachine->setState( TURRETAI_AIM );
-		m_victimInitialTeam = victim->getTeam();
-	}
-	else
-	{
-		// only change states if we are aiming.
-		if (sid == TURRETAI_AIM || sid == TURRETAI_FIRE)
-			m_turretStateMachine->setState(TURRETAI_HOLD);
-		m_victimInitialTeam = NULL;
-	}
-}
+// ?setTurretTargetObject@TurretAI@@QAEXPAVObject@@_N@Z: retail body 0x0018D120 lives in game/GameEngine/Source/GameLogic/AI/TurretAIOwnerAndMachine.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 
@@ -812,15 +772,7 @@ void TurretAI::setTurretEnabled( Bool enabled )
  * Start turret rotation sound
  */
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/TurretAIStartRotOrPitchSoundThunk.cpp
-// ?startRotOrPitchSound@TurretAI@@AAEXXZ present-unmatched
-void TurretAI::startRotOrPitchSound()
-{
-	if (!m_turretRotOrPitchSound.isCurrentlyPlaying()) 
-	{
-		m_turretRotOrPitchSound.setObjectID(m_owner->getID());
-		m_turretRotOrPitchSound.setPlayingHandle(TheAudio->addAudioEvent(&m_turretRotOrPitchSound));
-	}
-}
+// ?startRotOrPitchSound@TurretAI@@AAEXXZ: retail body 0x0018D390 lives in game/GameEngine/Source/GameLogic/AI/TurretAIOwnerAndMachine.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /**
@@ -1383,23 +1335,12 @@ void TurretAIIdleState::resetIdleScan()
 }
 
 //----------------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/TurretAIIdleState_onEnter_Thunk.cpp
-// ?onEnter@TurretAIIdleState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType TurretAIIdleState::onEnter()
-{
-	AIUpdateInterface *ai = getMachineOwner()->getAIUpdateInterface();
-	if (ai) 
-	{
-		ai->resetNextMoodCheckTime();
-		if (ai->friend_getTurretSync() == getTurretAI()->friend_getWhichTurret())
-			ai->friend_setTurretSync(TURRET_INVALID);
-	} // ai doesn't exist if the object was just created this frame.
-	
-	resetIdleScan();
+// The Zero Hour TurretAIIdleState::onEnter was the only emitter of this inline row.
+// ?forceTurretAIFriendGetWhichTurret@@YAPAXXZ absent-from-retail
+void *forceTurretAIFriendGetWhichTurret() { WhichTurretType (TurretAI::*f)(void) const = &TurretAI::friend_getWhichTurret; return *(void **)&f; }
 
-	TurretAI* turret = getTurretAI();
-	return frameToSleepTime(turret->friend_getNextIdleMoodTargetFrame(), m_nextIdleScan);
-}
+// byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/TurretAIIdleState_onEnter_Thunk.cpp
+// ?onEnter@TurretAIIdleState@@UAE?AW4StateReturnType@@XZ: retail body 0x0018CB40 lives in game/GameEngine/Source/GameLogic/AI/TurretAIOwnerAndMachine.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 StateReturnType TurretAIIdleState::update()

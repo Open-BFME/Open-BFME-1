@@ -73,14 +73,14 @@ static const char* TheOCLCreateLocTypeNames[] =
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/OCLSpecialPowerModuleDataCtorThunk.cpp
-// ??0OCLSpecialPowerModuleData@@QAE@XZ present-unmatched
-OCLSpecialPowerModuleData::OCLSpecialPowerModuleData( void )
-{
-	m_defaultOCL = NULL;
-	m_upgradeOCL.clear();
-	m_createLoc = CREATE_AT_EDGE_NEAR_SOURCE;
-	m_isOCLAdjustPositionToPassable = FALSE;
-}
+// ??0OCLSpecialPowerModuleData@@QAE@XZ: retail body 0x002631B0 lives in game/GameEngine/Source/GameLogic/Object/SpecialPower/OCLSpecialPowerModuleDataCtorThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceOCLSpecialPowerModuleDataVtable@@YAPAXPAXABVOCLSpecialPowerModuleData@@@Z absent-from-retail
+void *forceOCLSpecialPowerModuleDataVtable(void *memory, const OCLSpecialPowerModuleData &source) { return new (memory) OCLSpecialPowerModuleData(source); }
+// ?forceOCLSpecialPowerUpgradesBegin@@YAPAXXZ absent-from-retail
+void *forceOCLSpecialPowerUpgradesBegin() { typedef std::vector<OCLSpecialPowerModuleData::Upgrades> UpgradeVector; UpgradeVector::iterator (UpgradeVector::*f)(void) = &UpgradeVector::begin; return *(void **)&f; }
+// ?forceOCLSpecialPowerUpgradesClear@@YAPAXXZ absent-from-retail
+void *forceOCLSpecialPowerUpgradesClear() { typedef std::vector<OCLSpecialPowerModuleData::Upgrades> UpgradeVector; void (UpgradeVector::*f)(void) = &UpgradeVector::clear; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

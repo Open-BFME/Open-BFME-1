@@ -1185,7 +1185,7 @@ GameWindow *GameWindow::winGetChild( void )
 // GameWindow::winSetOwner ====================================================
 /** Sets the window's owner */
 //=============================================================================
-// ?winSetOwner@GameWindow@@QAEHPAV1@@Z matched at 0x00478D80 (alias of ?set@Rva00478D80)
+// ?winSetOwner@GameWindow@@QAEHPAV1@@Z matched at 0x00478D80
 Int GameWindow::winSetOwner( GameWindow *owner )
 {
 
