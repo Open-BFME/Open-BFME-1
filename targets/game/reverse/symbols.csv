@@ -92498,6 +92498,17 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?rva004141F0@Rva004141F0@@QAE_NXZ,0x004141F0,address-derived bool view of ?bfmeItemAskAll1158@BfmeOwner1158@@QAEDXZ; 0x003FA5B0 stores the result as a bool
 ?rva003D49E0@PathfindCell@@QAE_NXZ,0x0000F7BD,byte-return alias of the matched guarded bitfield getter body at 0x003D49E0 (route=0x003D49E0); 0x003EEB90 calls it with the cell in ecx and tests only al
 ?rva003D4A00@PathfindCell@@QAE_NXZ,0x00038E92,byte-return alias of the matched guarded bitfield getter body at 0x003D4A00 (route=0x003D4A00); 0x003EEB90 calls it with the cell in ecx and tests only al
+?rva00589870@Rva00597FC0Client@@QAEXXZ,0x00023BE1,address-named callback the Rva00597FC0Client constructor 0x00597FC0 binds; ILT jump to 0x00589870
+?rva005898C0@Rva00597FC0Client@@QAEXXZ,0x00042398,address-named callback the Rva00597FC0Client constructor 0x00597FC0 binds; ILT jump to 0x005898C0
+?rva005898E0@Rva00597FC0Client@@QAEXXZ,0x0000FEAC,address-named callback the Rva00597FC0Client constructor 0x00597FC0 binds; ILT jump to 0x005898E0
+?rva00589900@Rva00597FC0Client@@QAEXXZ,0x0000F33F,address-named callback the Rva00597FC0Client constructor 0x00597FC0 binds; ILT jump to 0x00589900
+?rva00589920@Rva00597FC0Client@@QAEXXZ,0x00040CD2,address-named callback the Rva00597FC0Client constructor 0x00597FC0 binds; ILT jump to 0x00589920
+?rva0058C050@Rva00597FC0Client@@QAEXXZ,0x00016739,address-named callback the Rva00597FC0Client constructor 0x00597FC0 binds; ILT jump to 0x0058C050
+?rva0058C100@Rva00597FC0Client@@QAEXXZ,0x00034879,address-named callback the Rva00597FC0Client constructor 0x00597FC0 binds; ILT jump to 0x0058C100
+?rva0058C1A0@Rva00597FC0Client@@QAEXXZ,0x0003C452,address-named callback the Rva00597FC0Client constructor 0x00597FC0 binds; ILT jump to 0x0058C1A0
+?rva0058ECA0@Rva00597FC0Client@@QAEXXZ,0x00012B48,address-named callback the Rva00597FC0Client constructor 0x00597FC0 binds; ILT jump to 0x0058ECA0
+?rva0058EDB0@Rva00597FC0Client@@QAEXXZ,0x00012A3A,address-named callback the Rva00597FC0Client constructor 0x00597FC0 binds; ILT jump to 0x0058EDB0
+?rva0058EED0@Rva00597FC0Client@@QAEXXZ,0x0000DCB5,address-named callback the Rva00597FC0Client constructor 0x00597FC0 binds; ILT jump to 0x0058EED0
 ?xferFloatMap_000DA060@Rva000DC270Player@@QAEXPAVXfer@@PAX@Z,0x000DA060,address-derived; the call at 0x000DC270 also loads this which the body never reads
 ?xferMappedMap_000DA250@Rva000DC270Player@@QAEXPAVXfer@@PAX@Z,0x000DA250,address-derived; the call at 0x000DC270 also loads this which the body never reads
 ??8@YAAAVXfer@@AAV0@AAW4ObjectID@@@Z,0x0000C9B4,ILT name oracle; see 00113280-game-state-map-do-xfer.md
