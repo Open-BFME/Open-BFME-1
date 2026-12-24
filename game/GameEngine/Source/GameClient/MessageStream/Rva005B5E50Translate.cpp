@@ -1,16 +1,177 @@
+// cl: /DNDEBUG /MD /EHs /Iinputs/reference/shims/stringbaseunicode /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath
 // ?translate@Rva005B5E50@@UAEHPBVRva005B5E50Message@@@Z
-// partial score=0.9987868985038415 date=2026-09-23
-// cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/stringbaseunicode /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath
-// Candidate for 005B5E50. Address-qualified owner because the existing
-// LookAtTranslator semantic pin refers to an incompatible event-buffer body.
-// This body's 0110DE48 slot zero, ctor005B5470, bookmark literal and complete
-// camera dispatch are recorded in IDENTITY.md. Retail governs every enum value.
+// Look-at message translator, slot zero of vtable 0x0110DE48 (constructor
+// 0x005B5470): scroll keys, mouse camera rotation and the camera bookmarks.
+// The owner is address-qualified because the existing LookAtTranslator pin
+// refers to an incompatible event-buffer body.
+#define _DLL
 #include <stddef.h>
+#include <stdlib.h>
+#include <stdio.h>
 #include <string.h>
 #pragma intrinsic(memcpy)
 #include "Common/UnicodeString.h"
-inline UnicodeString::~UnicodeString() { ((StringBase<wchar_t>*)this)->releaseBuffer(); }
 
+// KEEP_USE(v) reads v without leaving code: both arms are the same compiler
+// barrier, so the test is dropped after the stack slots have been assigned.
+// Retail's slots need msg and width to stay alive past the camera angles.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(v) { if (v) _ReadWriteBarrier(); else _ReadWriteBarrier(); }
+
+// The string bodies below are the matched ones from
+// game/Libraries/Source/string/StringBase.cpp, StringBaseFormatVa.cpp and
+// WWLib/unicode_string.cpp. They must be visible here: otherwise the bookmark
+// text counts as escaped and gets a stack slot of its own.
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void *section);
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void *section);
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *section);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *section);
+
+class Rva008877A0Type
+{
+public:
+	char m_pad0[0x18];
+	bool m_flag18;
+
+	Rva008877A0Type()
+	{
+		m_flag18 = true;
+		InitializeCriticalSection(this);
+	}
+	~Rva008877A0Type()
+	{
+		DeleteCriticalSection(this);
+		m_flag18 = false;
+	}
+};
+
+inline void *getRva008877A0Singleton()
+{
+	static Rva008877A0Type obj;
+	return &obj;
+}
+
+template <typename L>
+class StringBaseScopedLock
+{
+public:
+	StringBaseScopedLock(L *lock) : m_lock(lock)
+	{
+		if (m_lock->m_flag18)
+			EnterCriticalSection(m_lock);
+	}
+	~StringBaseScopedLock()
+	{
+		if (m_lock->m_flag18)
+			LeaveCriticalSection(m_lock);
+	}
+
+private:
+	L *m_lock;
+};
+
+template<> inline __declspec(noinline) void StringBase<wchar_t>::releaseBuffer()
+{
+	StringBaseScopedLock<Rva008877A0Type> lock((Rva008877A0Type *)getRva008877A0Singleton());
+	if (m_data)
+	{
+		if (--m_data->ref_count == 0)
+			free(m_data);
+		m_data = 0;
+	}
+}
+
+template<> inline __declspec(noinline) StringBase<wchar_t>::StringBase(const StringBase<wchar_t> &src)
+{
+	StringBaseScopedLock<Rva008877A0Type> lock((Rva008877A0Type *)getRva008877A0Singleton());
+	m_data = src.m_data;
+	if (m_data)
+		++m_data->ref_count;
+}
+
+template<> inline __declspec(noinline) void StringBase<wchar_t>::ensureUniqueBufferOfSize(int newLen, bool keepData, const wchar_t *src1, int src1Len, const wchar_t *src2, int src2Len)
+{
+	if (m_data)
+	{
+		if (m_data->capacity > newLen)
+		{
+			if (m_data->ref_count == 1)
+			{
+				if (src1)
+				{
+					memcpy(m_data->data, src1, src1Len * sizeof(wchar_t));
+					m_data->length = src1Len;
+				}
+				if (src2)
+				{
+					memcpy(m_data->data + m_data->length, src2, src2Len * sizeof(wchar_t));
+					m_data->length += src2Len;
+				}
+				m_data->data[m_data->length] = 0;
+				return;
+			}
+		}
+		else if (src2)
+		{
+			unsigned grown = m_data->capacity + m_data->capacity / 2;
+			if ((int)grown - 1 > newLen)
+				newLen = (int)grown - 1;
+		}
+	}
+
+	int bytes = sizeof(int) + 2 * sizeof(unsigned short) + (newLen + 1) * sizeof(wchar_t);
+	if (bytes > 0x7fff)
+		throw 1;
+	bytes = (bytes + 3) / 4 * 4;
+
+	Header *newData = (Header *)malloc(bytes);
+	newData->ref_count = 1;
+	newData->capacity = (unsigned short)((bytes - 8) / sizeof(wchar_t));
+	if (m_data && keepData)
+	{
+		memcpy(newData->data, m_data->data, m_data->length * sizeof(wchar_t));
+		newData->length = m_data->length;
+	}
+	else
+	{
+		newData->length = 0;
+	}
+	if (src1)
+	{
+		memcpy(newData->data, src1, src1Len * sizeof(wchar_t));
+		newData->length = src1Len;
+	}
+	if (src2)
+	{
+		memcpy(newData->data + newData->length, src2, src2Len * sizeof(wchar_t));
+		newData->length += src2Len;
+	}
+	newData->data[newData->length] = 0;
+
+	releaseBuffer();
+	m_data = newData;
+}
+
+template<> inline __declspec(noinline) void StringBase<wchar_t>::format_va(const wchar_t *fmt, char *args)
+{
+    wchar_t buffer[8192];
+    int len = vswprintf(buffer, 8192, fmt, args);
+    if (m_data && buffer == &m_data->data[0])
+        return;
+    if (len)
+        ensureUniqueBufferOfSize(len, false, buffer, len, 0, 0);
+    else
+        releaseBuffer();
+}
+
+inline __declspec(noinline) void __cdecl UnicodeString::format(UnicodeString fmt, ...)
+{
+    const StringBase<wchar_t> *f = (const StringBase<wchar_t> *)&fmt;
+    ((StringBase<wchar_t> *)this)->format_va(f->m_data ? &f->m_data->data[0] : (const wchar_t *)L"",
+                                             (char *)(&fmt + 1));
+}
+inline UnicodeString::~UnicodeString() { ((StringBase<wchar_t>*)this)->releaseBuffer(); }
 #include "icoord.h"
 #include "coord2d.h"
 #include "region.h"
@@ -45,7 +206,6 @@ public:
         return (this->*route.method)(n);
     }
 };
-
 // Generated declarations below contain only witnessed virtual-slot signatures.
 class Rva005B5E50View { public:
     virtual void slot000()=0;
@@ -280,8 +440,6 @@ class Rva005B5E50Display { public:
     virtual unsigned slot02c()=0;
     virtual unsigned slot030()=0;
 };
-
-
 struct Rva005B5E50Logic { char pad000[0x3c]; unsigned at03c; };
 struct Rva005B5E50Global { char pad000[0x29]; bool at029; };
 struct Rva005B5E50Shell { char pad000[0x58]; bool at058; };
@@ -299,17 +457,25 @@ struct Rva005B5E50Mouse {
         (this->*route.method)(out);
     }
 };
-extern Rva005B5E50View *g_Rva005B5E50View;
-extern Rva005B5E50UI *g_Rva005B5E50UI;
-extern Rva005B5E50Client *g_Rva005B5E50Client;
-extern Rva005B5E50Text *g_Rva005B5E50Text;
-extern Rva005B5E50Display *g_Rva005B5E50Display;
-extern Rva005B5E50Logic *g_Rva005B5E50Logic;
-extern Rva005B5E50Global *g_Rva005B5E50Global;
-extern Rva005B5E50Shell *g_Rva005B5E50Shell;
-extern Rva005B5E50Mouse *g_Rva005B5E50Mouse;
-extern bool g_Rva005B5E50Scroll[4];
-
+extern class View *TheTacticalView;
+#define g_Rva005B5E50View ((Rva005B5E50View *)TheTacticalView)
+extern class InGameUI *TheInGameUI;
+#define g_Rva005B5E50UI ((Rva005B5E50UI *)TheInGameUI)
+extern class GameClient *TheGameClient;
+#define g_Rva005B5E50Client ((Rva005B5E50Client *)TheGameClient)
+extern class GameTextInterface *TheGameText;
+#define g_Rva005B5E50Text ((Rva005B5E50Text *)TheGameText)
+extern class Display *TheDisplay;
+#define g_Rva005B5E50Display ((Rva005B5E50Display *)TheDisplay)
+extern class GameLogic *TheGameLogic;
+#define g_Rva005B5E50Logic ((Rva005B5E50Logic *)TheGameLogic)
+extern class GlobalData *TheGlobalData;
+#define g_Rva005B5E50Global ((Rva005B5E50Global *)TheGlobalData)
+extern class Shell *TheShell;
+#define g_Rva005B5E50Shell ((Rva005B5E50Shell *)TheShell)
+extern class Mouse *TheMouse;
+#define g_Rva005B5E50Mouse ((Rva005B5E50Mouse *)TheMouse)
+extern bool g_Va012F4C88[4];
 class Rva005B5E50 {
 public:
     virtual int translate(const Rva005B5E50Message *msg);
@@ -332,7 +498,6 @@ public:
         (this->*route.method)();
     }
 };
-
 int Rva005B5E50::translate(const Rva005B5E50Message *msg) {
     int disposition=0;
     int type=msg->at010;
@@ -343,10 +508,10 @@ int Rva005B5E50::translate(const Rva005B5E50Message *msg) {
         bool down=!(state&1);
         if(g_Rva005B5E50Shell && g_Rva005B5E50Shell->at058) break;
         switch(key) {
-        case 0xc8:g_Rva005B5E50Scroll[0]=down;break;
-        case 0xd0:g_Rva005B5E50Scroll[1]=down;break;
-        case 0xcb:g_Rva005B5E50Scroll[2]=down;break;
-        case 0xcd:g_Rva005B5E50Scroll[3]=down;break;
+        case 0xc8:g_Va012F4C88[0]=down;break;
+        case 0xd0:g_Va012F4C88[1]=down;break;
+        case 0xcb:g_Va012F4C88[2]=down;break;
+        case 0xcd:g_Va012F4C88[3]=down;break;
         case 0x4b:at154=down;break;
         case 0x4d:at155=down;break;
         case 0x48:at156=down;break;
@@ -354,7 +519,7 @@ int Rva005B5E50::translate(const Rva005B5E50Message *msg) {
         }
         if(g_Rva005B5E50UI->slot0ac() || (at038 && at148!=2)) break;
         int count=0;
-        for(int i=0;i<4;++i) if(g_Rva005B5E50Scroll[i]) ++count;
+        for(int i=0;i<4;++i) if(g_Va012F4C88[i]) ++count;
         if(count && !at038) start(2);
         else if(!count && at038) stop();
         break;
@@ -415,6 +580,7 @@ int Rva005B5E50::translate(const Rva005B5E50Message *msg) {
                 break;
             }
             bool selecting=ui->slot0ac();
+            KEEP_USE(height)
             if(selecting) {
                 const Rva005B5E50MouseState *mouseState=&g_Rva005B5E50Mouse->at4d10;
                 if(mouseState && mouseState->at018!=1) selecting=false;
@@ -427,6 +593,7 @@ int Rva005B5E50::translate(const Rva005B5E50Message *msg) {
             if(at039) {
                 float angle=(at030.x-at020.x)*0.005f;
                 g_Rva005B5E50View->slot0f8(g_Rva005B5E50View->slot0fc()+angle);
+                KEEP_USE(*(short*)&width==7)
                 at020=msg->argument(0)->pixel();
             }
         } else {
@@ -458,6 +625,7 @@ cameraRotated:
             if(at03b) {
                 float angle=(at014.y-at004.y)*0.01f;
                 g_Rva005B5E50View->slot100(g_Rva005B5E50View->slot104()+angle);
+                KEEP_USE(*((short*)&msg+1)==7)
                 at004=msg->argument(0)->pixel();
             }
         }
