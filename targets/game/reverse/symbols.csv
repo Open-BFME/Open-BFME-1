@@ -236,6 +236,8 @@ name,address,notes
 ??1?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@3@@_STL@@QAE@XZ,0x004491D0,InGameUI destructor 0x0044AE70 call for the +0x77C member map (ZH NamedTimerMap); ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
 ??1AttackPriorityInfo@@UAE@XZ,0x000268F5,ILT of 0x0034E2E0 (ledger ??1Rva0034C5E0); ScriptEngine::~ScriptEngine pushes it for the 0x100-element array at +0x1607C
 ?_M_deallocate_block@?$_String_base@GV?$allocator@G@_STL@@@_STL@@QAEXXZ,0x004D4B90,ILT confirmed exact; complete 43-byte body releases the wide block through delete above 128 bytes else node deallocate
+?Rva001752A0@@YA_NPAVCoord3D@@PAVObject@@1@Z,0x001752A0,abi-view=?Rva001752A0@@YA_NPAUCoord3D@@PAVObject@@1@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
+?adjustToPossibleDestination@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@PAVCoord3D@@@Z,0x003EAC80,abi-view=?adjustToPossibleDestination@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@PAUCoord3D@@@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
 ?clearFloatingText@InGameUI@@IAEXXZ,0x0043F400,InGameUI destructor 0x0044AE70 call for the ZH destructor order call after delete[] m_placeIcon; ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
 ?clearWorldAnimations@InGameUI@@IAEXXZ,0x0043F5D0,InGameUI destructor 0x0044AE70 call for the ZH destructor order call after clearFloatingText; ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
 ?j_00007ed7@@YAXPAXPBX@Z,0x00007ED7,self-addressed caller view of the ILT to 0x00235CD0 (value copy the 0x0023B4D0 _M_insert reaches); replaces the ilt_oracle-contradicted _Construct<pair<const int Rva0023B5B0Value>> pin;model=claude-opus-5-5
@@ -83604,6 +83606,10 @@ name,address,notes
 ?g_bfmeVftTQD@@3PAPAXA,0x00D29D30,pin
 ?g_bfmeVftTUA@@3PAPAXA,0x00D296B0,pin
 ?rva004005D0@Path@@QAEXPAVObject@@PAVPathNode@@1PBUCoord3D@@M@Z,0x0001F27B,Path reverse-turn helper ILT; called from 0x00401070
+?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBVCoord3D@@1W4ObjectID@@@Z,0x003EDF90,address-named callee of CommandTranslator::evaluateContextCommand 0x005ADE90
+?lineBlocked@Pathfinder@@QAEHPAVObject@@HW4PathfindLayerEnum@@PBVCoord3D@@2@Z,0x003EE850,abi-view=?lineBlocked@Pathfinder@@QAEHPAVObject@@HW4PathfindLayerEnum@@PBUCoord3D@@2@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
+?method@Rva0016F150@@QAE_NPAVCoord3D@@PAVObject@@PAX@Z,0x0016F150,abi-view=?method@Rva0016F150@@QAE_NPAUCoord3D@@PAVObject@@PAX@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
+?rva003f5c70@Pathfinder@@QAE_NPAVObject@@PAXPAVCoord3D@@@Z,0x003F5C70,abi-view=?rva003f5c70@Pathfinder@@QAE_NPAVObject@@PAXPAUCoord3D@@@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
 ?vftable_011296B0@@3HA,0x00D296B0,pin
 ?g_bfmeVftTVA@@3PAPAXA,0x00D29A9C,pin
 ?g_bfmeVftTXA@@3PAPAXA,0x00D3DEE4,pin
@@ -92651,7 +92657,6 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva001A40C0@@YA_NPAVCoord3D@@@Z,0x001A40C0,address-named callee of CommandTranslator::evaluateContextCommand 0x005ADE90
 ?rva0043B790@InGameUI@@QBE_NPBVCommandButton@@PBVObject@@PBVCoord3D@@HIPAV3@@Z,0x0043B790,address-named callee of CommandTranslator::evaluateContextCommand 0x005ADE90
 ?rva005AD4C0@CommandTranslator@@QAEHPBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBVCoord3D@@@Z,0x005AD4C0,abi-view=?issueCombatDropCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBUCoord3D@@@Z;address-named view with Coord3D compiled as a class; called by CommandTranslator::evaluateContextCommand 0x005ADE90
-?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBVCoord3D@@1W4ObjectID@@@Z,0x003EDF90,address-named callee of CommandTranslator::evaluateContextCommand 0x005ADE90
 ?check@Rva004A3D50MaskCheck@@QBEHPBVCommandButton@@PAVObject@@@Z,0x00041CDB,ILT to 0x004A3D50; thiscall with command and object; called three times by 0x004A4240
 ?erase@?$vector@URva006F2C70Element@@V?$allocator@URva006F2C70Element@@@_STL@@@_STL@@QAEPAURva006F2C70Element@@PAU3@0@Z,0x0001C986,range erase of the animation history vector 0x012F820C; called by 0x006F2CC0
 ?gatherAnimationDebuggingInfo@W3DDisplay@@IAEXXZ,0x00048216,ILT thunk to 0x006F2CC0; the thunk table confirms this spelling; BFME 2 donor 0x0004B31C
