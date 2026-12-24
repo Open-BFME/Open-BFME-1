@@ -23430,5 +23430,55 @@
   "after_sha256": "b1c522d7c725277e1611ab5c873fd6713ed735e8c4f8e12f6a1e325d8a5541a6",
   "evidence": "targets/game/reverse/identity_evidence/00762f40-model-draw-particle-bones.md",
   "reason": "The old decoration has no argument but the body reads a byte argument and returns with ret 4, and the ILT order of slot 0x0003D974 contradicts the Zero Hour name with or without that argument. The owner stays; the method takes its address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x005fb530.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/System/FXParticleSystem/LightningEmissionModuleRva005FB530.cpp",
+  "old_name": "getPosition",
+  "new_name": "rva005FB530",
+  "before_sha256": "e0304ccdac4cd66a1006cd523aa6947e6ce7f4ae1d1853a06732664cedef5849",
+  "after_sha256": "9fcaebfa40208b105564d683c60edb20f653387ba0106376e2d3977cd49f2659",
+  "evidence": "targets/game/reverse/identity_evidence/005fb530-lightning-emission-position-name.md",
+  "reason": "The thunk table contradicts getPosition for this owner at 0x005FB530 in every parameter spelling tried. The owner class is kept and the method name becomes address-derived."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x007d9aa0.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/ScreenFilterRva007DB820PostRender.cpp",
+  "old_name": "ScreenMotionBlurFilter",
+  "new_name": "Rva007DB820",
+  "before_sha256": "fb3a9f4784d23ef3ab87edf81f29fdcd1f04efcafea57c7a3237cd9876182976",
+  "after_sha256": "8de31bdc0ce8f3d5ee6e3ea35b057bfd9d77a0a23afcc95b4c4f0644ff9e0276",
+  "evidence": "targets/game/reverse/identity_evidence/007d9aa0-postrender.md",
+  "reason": "The constructor at 0x007DB820 installs the vtable at VA 0x01128C0C whose slot 3 reaches 0x007D9AA0. The motion blur filter has its own vtable at VA 0x01128BD0 and its own post-render body at 0x007D88B0."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001bb530.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/LocomotorMovementSteps.cpp",
+  "old_name": "move",
+  "new_name": "rva001B7200",
+  "before_sha256": "9a75cf4c59c29a18781e379adb6c05e2f79d9aaec23f26a8553e8c3ea1ccd505",
+  "after_sha256": "0c1eefd3cdd23f63d2c9f0d96b915f661a0d80ad7988e16a53b6d6e778b85ace",
+  "evidence": "targets/game/reverse/identity_evidence/001bb530-draft-name-pairings.md",
+  "reason": "The callee at 0x001B7200 is matched under its address-derived row name, which the new source uses."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001bb530.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/LocomotorMovementSteps.cpp",
+  "old_name": "getFormationMovementSpeed",
+  "new_name": "bfmeSetBlock",
+  "before_sha256": "9a75cf4c59c29a18781e379adb6c05e2f79d9aaec23f26a8553e8c3ea1ccd505",
+  "after_sha256": "0c1eefd3cdd23f63d2c9f0d96b915f661a0d80ad7988e16a53b6d6e778b85ace",
+  "evidence": "targets/game/reverse/identity_evidence/001bb530-draft-name-pairings.md",
+  "reason": "False pairing. The thunk 0x000230AB is now called by its pinned name effectiveMaxSpeed; bfmeSetBlock is the matched function at 0x001B51C0."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001bb530.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/EmotionTrackerUpdate_update.cpp",
+  "old_name": "Overridable",
+  "new_name": "Rva0037C310Owner",
+  "before_sha256": "9a75cf4c59c29a18781e379adb6c05e2f79d9aaec23f26a8553e8c3ea1ccd505",
+  "after_sha256": "8a435a23eb0f01c3ea169130a019cc26beed6d370c92eb73e8c6f1dfbb35cebe",
+  "evidence": "targets/game/reverse/identity_evidence/001bb530-draft-name-pairings.md",
+  "reason": "False pairing across unrelated files. Overridable is still declared in LocomotorMovementSteps.cpp."
  }
 ]

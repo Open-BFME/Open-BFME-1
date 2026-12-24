@@ -92,3 +92,7 @@ The preferred body's first structural discrepancy is retail +0x39B versus candid
 The scoped byte gate used an in-memory copy of the assigned row and the candidate object symbol without changing `functions.csv`. It fails one of one functions in `scoped-gate-final.log`. This is the candidate's own byte mismatch, not an unrelated gate failure. No source or shared header under `game/` changed, so no full gate is required for this bank and evidence change. There is no landed recovery and no recovered byte progress.
 
 The historical bank and every trial are preserved. All tool processes launched for this task have completed. The bank and evidence are left uncommitted because the checkout's Git metadata is read-only. The coordinator must retain the untracked raw evidence under `build/007d9aa0-retry/` when collecting this attempt.
+
+## Recovery
+
+The body is now exact in `game/GameEngineDevice/Source/W3DDevice/GameClient/ScreenFilterRva007DB820PostRender.cpp`. The missing pieces came from the matched BFME 2 twin at `0x000F88E8`: render state 27 and texture stage state 11 are set to 0, each corner starts from `amplitude` or `0.0f` before the scroll offsets are added, and the two colour constants are named locals. The byte at VA 0x012BC294 is a flag of this filter that selects the grid or the plain quad, not `WW3D::Is_Sorting_Enabled`. The class name follows the constructor and vtable evidence above.
