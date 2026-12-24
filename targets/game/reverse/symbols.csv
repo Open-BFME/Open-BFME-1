@@ -92470,3 +92470,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?xferFloatMap_000DA060@Rva000DC270Player@@QAEXPAVXfer@@PAX@Z,0x000DA060,address-derived; the call at 0x000DC270 also loads this which the body never reads
 ?xferMappedMap_000DA250@Rva000DC270Player@@QAEXPAVXfer@@PAX@Z,0x000DA250,address-derived; the call at 0x000DC270 also loads this which the body never reads
 ??8@YAAAVXfer@@AAV0@AAW4ObjectID@@@Z,0x0000C9B4,ILT name oracle; see 00113280-game-state-map-do-xfer.md
+?Rva000F10F0@Team@@QAE_NPAPAVObject@@PAMPAV2@PAVThingTemplate@@PAVCoord3D@@@Z,0x000F10F0,abi-view=?Rva000F10F0@Team@@QAE_NPAPAVObject@@PAMPAV2@PAVThingTemplate@@PAUCoord3D@@@Z;Coord3D class-tag spelling of the matched Team helper; called three times by Team::tryToRecruit 0x000F2A00

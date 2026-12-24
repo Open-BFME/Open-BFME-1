@@ -23130,5 +23130,15 @@
   "after_sha256": "4eaeac197862be0b9bbbe3de28ccd376f45102a2f863eb6450d14db21eb4708c",
   "evidence": "targets/game/reverse/identity_evidence/003fa5b0-callee-names.md",
   "reason": "two different callees that the check pairs by position; classifyFence keeps its matched name and bfmeSetMode is the matched name of 0x003F68B0"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x000f2a00.cpp",
+  "new_path": "game/GameEngine/Source/Common/RTS/TeamRva000F2A00TryToRecruit.cpp",
+  "old_name": "candidatePasses",
+  "new_name": "Rva000F10F0",
+  "before_sha256": "2214a7b3d8cf1a39994bae7f8e5585c7dda3eb21d19a3e4218630639519e8b75",
+  "after_sha256": "4f4257f82b5ed14527581c18e4663739c284dd7ba68315a811fb191e823639b8",
+  "evidence": "targets/game/reverse/identity_evidence/000f2a00-team-try-to-recruit.md",
+  "reason": "attempt-local wrapper around thunk 0x0000103C; the landed file calls the matched Team member by the name the ledger already has"
  }
 ]
