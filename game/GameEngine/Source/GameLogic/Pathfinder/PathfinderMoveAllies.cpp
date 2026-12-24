@@ -109,12 +109,6 @@ private:
 	void *m_vtable;
 };
 
-class BfmeHordeMember
-{
-public:
-	bool bfmeBlocksFormationRefresh();				///< true while the unit moves
-};
-
 class AIUpdateInterface
 {
 public:
@@ -129,7 +123,7 @@ public:
 #undef PAD8
 #undef PAD
 
-	bool isMoving() { return ((BfmeHordeMember *)this)->bfmeBlocksFormationRefresh(); }
+	bool isMoving() const;
 	AICommandInterface *getCommands() { return (AICommandInterface *)((char *)this + 0x20); }
 };
 

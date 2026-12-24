@@ -32,14 +32,14 @@ struct Rva00892640Item
 	void *m_extra;
 };
 
-Rva00892640Item::Rva00892640Item()
+inline Rva00892640Item::Rva00892640Item()
 {
 	m_handle = sharedEmptyString012D5298();
 	++m_handle->m_refs;
 	m_extra = 0;
 }
 
-Rva00892640Item::~Rva00892640Item()
+inline Rva00892640Item::~Rva00892640Item()
 {
 	BfmeStringData3AF0 *old = m_handle;
 	--old->m_refs;

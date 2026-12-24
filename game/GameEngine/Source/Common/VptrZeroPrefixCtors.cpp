@@ -42,6 +42,19 @@ public:
 	NAME::NAME( void *pointer, unsigned char flag )                           \
 		: m_pointer( pointer ), m_flag( flag ) {}
 
+// The same body as a pick-any COMDAT, for a class whose user compiles its own copy.
+#define BFME_VPTR_ZERO_PTR_BYTE_CTOR_PICK_ANY( NAME )                                  \
+	class NAME : public VptrZeroHead                                          \
+	{                                                                         \
+	public:                                                                   \
+		NAME( void *pointer, unsigned char flag );                            \
+                                                                              \
+		void          *m_pointer;                                             \
+		unsigned char  m_flag;                                                \
+	};                                                                        \
+	inline __declspec(noinline) NAME::NAME( void *pointer, unsigned char flag )                           \
+		: m_pointer( pointer ), m_flag( flag ) {}
+
 // mov edx,[esp+8] / mov eax,ecx / mov ecx,[esp+4] / <head> /
 // mov [eax+8],ecx / mov [eax+0xC],edx / ret 8
 #define BFME_VPTR_ZERO_PTR_PTR_CTOR( NAME )                                   \
@@ -126,7 +139,15 @@ BFME_VPTR_ZERO_PTR_BYTE_CTOR( Rva00160BB0VptrZeroObject )
 BFME_VPTR_ZERO_PTR_BYTE_CTOR( Rva00160CA0VptrZeroObject )
 BFME_VPTR_ZERO_PTR_BYTE_CTOR( Rva0016AA20VptrZeroObject )
 BFME_VPTR_ZERO_PTR_BYTE_CTOR( Rva001F6FC0VptrZeroObject )
-BFME_VPTR_ZERO_PTR_BYTE_CTOR( Rva00204360VptrZeroObject )
+BFME_VPTR_ZERO_PTR_BYTE_CTOR_PICK_ANY( Rva00204360VptrZeroObject )
+// The class is abstract here, so a derived constructor emits the body.
+class ForceRva00204360VptrZeroObject : public Rva00204360VptrZeroObject
+{
+public:
+	ForceRva00204360VptrZeroObject( void *pointer );
+};
+// ??0ForceRva00204360VptrZeroObject@@QAE@PAX@Z absent-from-retail
+ForceRva00204360VptrZeroObject::ForceRva00204360VptrZeroObject( void *pointer ) : Rva00204360VptrZeroObject( pointer, 0 ) {}
 BFME_VPTR_ZERO_PTR_BYTE_CTOR( Rva00297440VptrZeroObject )
 
 BFME_VPTR_ZERO_PTR_PTR_CTOR( Rva0015B940VptrZeroObject )

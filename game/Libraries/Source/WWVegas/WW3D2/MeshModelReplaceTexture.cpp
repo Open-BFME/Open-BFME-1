@@ -117,7 +117,8 @@ public:
     void Replace_Texture(const BfmeHandleCX &,const BfmeHandleCX &);
     void Replace_VertexMaterial(VertexMaterialClass *,VertexMaterialClass *);
 };
-void MeshModelClass::Replace_Texture(const BfmeHandleCX &texture,const BfmeHandleCX &new_texture)
+// Pick-any like the copy that Rva008FF060WaterMaterialTextureSwap.cpp compiles for its own use.
+inline __declspec(noinline) void MeshModelClass::Replace_Texture(const BfmeHandleCX &texture,const BfmeHandleCX &new_texture)
 {
 
 
@@ -193,3 +194,7 @@ void MeshClass::Replace_VertexMaterial(VertexMaterialClass *vmat,VertexMaterialC
 {
     Model->Replace_VertexMaterial(vmat,new_vmat);
 }
+
+// ?forceMeshModelReplaceTexture@@YAPAXXZ absent-from-retail
+// Emits the pick-any body above for the link.
+void *forceMeshModelReplaceTexture() { void (MeshModelClass::*f)(const BfmeHandleCX &, const BfmeHandleCX &) = &MeshModelClass::Replace_Texture; return *(void **)&f; }

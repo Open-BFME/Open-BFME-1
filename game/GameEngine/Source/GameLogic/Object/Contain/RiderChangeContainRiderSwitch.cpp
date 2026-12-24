@@ -172,7 +172,7 @@ extern ControlBar *TheControlBar;
 class AIUpdateInterface : public Rva0022A860Slots<127>
 {
 public:
-	Bool bfmeBlocksFormationRefresh();
+	Bool isMoving() const;
 	virtual void chooseLocomotorSet(Int set);	// +0x1FC
 };
 
@@ -496,7 +496,7 @@ void RiderChangeContain::onRemovingRva0022AC00(Object *rider)
 			m_scuttledOnFrame = TheGameLogic->getFrame();
 			bike->setStatusBit(OBJECT_STATUS_UNSELECTABLE, true);
 			bike->setModelConditionState(data->m_scuttleState);
-			if (!bike->getAI()->bfmeBlocksFormationRefresh())
+			if (!bike->getAI()->isMoving())
 				bike->setStatusBit(OBJECT_STATUS_IMMOBILE, true);
 		}
 	}

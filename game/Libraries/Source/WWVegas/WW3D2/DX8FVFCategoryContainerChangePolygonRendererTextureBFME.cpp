@@ -156,7 +156,8 @@ inline void DX8TextureCategoryClass::Add_Polygon_Renderer(
     p_renderer->Set_Texture_Category(this);
 }
 
-void DX8FVFCategoryContainer::Change_Polygon_Renderer_Texture(
+// Pick-any like the copy that Rva008FF060WaterMaterialTextureSwap.cpp compiles for its own use.
+inline __declspec(noinline) void DX8FVFCategoryContainer::Change_Polygon_Renderer_Texture(
     DX8PolygonRendererList &polygon_renderer_list,
     const BfmeHandleCX &texture,
     const BfmeHandleCX &new_texture,
@@ -217,3 +218,7 @@ void DX8FVFCategoryContainer::Change_Polygon_Renderer_Texture(
         delete rem;
     }
 }
+
+// ?forceChangePolygonRendererTexture@@YAPAXXZ absent-from-retail
+// Emits the pick-any body above for the link.
+void *forceChangePolygonRendererTexture() { void (DX8FVFCategoryContainer::*f)(DX8PolygonRendererList &, const BfmeHandleCX &, const BfmeHandleCX &, unsigned, unsigned) = &DX8FVFCategoryContainer::Change_Polygon_Renderer_Texture; return *(void **)&f; }

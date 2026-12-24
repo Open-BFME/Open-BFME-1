@@ -34,7 +34,7 @@ public:
 	SLOTS( 0 ) SLOTS( 1 ) SLOTS( 2 ) SLOTS( 3 ) SLOTS( 4 ) SLOTS( 5 ) SLOTS( 6 ) SLOTS( 7 ) SLOTS( 8 )
 	SLOT( 90 ) SLOT( 91 ) SLOT( 92 ) SLOT( 93 ) SLOT( 94 ) SLOT( 95 ) SLOT( 96 )
 	virtual Bool slot97();
-	Bool bfmeBlocksFormationRefresh();
+	Bool isMoving() const;
 	const LocomotorSet &getLocomotorSet() const { return *(const LocomotorSet *)( (const char *)this + 0x1A8 ); }
 };
 
@@ -140,7 +140,7 @@ void HordeContain::rva00234E60()
 		return;
 	m_byte1F0 = false;
 	m_byteE9 = true;
-	if( ai->bfmeBlocksFormationRefresh() )
+	if( ai->isMoving() )
 		return;
 	m_byteE8 = true;
 

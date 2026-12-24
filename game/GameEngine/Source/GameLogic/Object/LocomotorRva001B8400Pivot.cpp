@@ -187,7 +187,8 @@ public:
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-void Rva001B8400Locomotor::rva001B8400( Object *obj, const Coord3D *goal, Real maxTurnRate, Real *relAngle )
+// Pick-any like the copy that LocomotorMovementSteps.cpp compiles for its own use.
+inline __declspec(noinline) void Rva001B8400Locomotor::rva001B8400( Object *obj, const Coord3D *goal, Real maxTurnRate, Real *relAngle )
 {
 	Real angle = obj->getOrientation();
 	Real offset = getTemplate()->m_turnPivotOffset;
@@ -333,3 +334,7 @@ void Rva001B8400Locomotor::rva001B8400( Object *obj, const Coord3D *goal, Real m
 		}
 	}
 }
+
+// ?forceLocomotorPivot001B8400@@YAPAXXZ absent-from-retail
+// Emits the pick-any body above for the link.
+void *forceLocomotorPivot001B8400() { void (Rva001B8400Locomotor::*f)(Object *, const Coord3D *, Real, Real *) = &Rva001B8400Locomotor::rva001B8400; return *(void **)&f; }

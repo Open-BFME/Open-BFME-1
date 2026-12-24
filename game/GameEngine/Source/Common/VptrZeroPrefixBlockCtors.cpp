@@ -75,6 +75,19 @@ public:
 	NAME::NAME( const VptrZeroBlock12 &first, const VptrZeroBlock12 &second )  \
 		: m_first( first ), m_second( second ) {}
 
+// The same body as a pick-any COMDAT, for a class whose user compiles its own copy.
+#define BFME_VPTR_ZERO_BLOCK12_PAIR_CTOR_PICK_ANY( NAME )                              \
+	class NAME : public VptrZeroBlockHead                                     \
+	{                                                                         \
+	public:                                                                   \
+		NAME( const VptrZeroBlock12 &first, const VptrZeroBlock12 &second );  \
+                                                                              \
+		VptrZeroBlock12 m_first;                                              \
+		VptrZeroBlock12 m_second;                                             \
+	};                                                                        \
+	inline __declspec(noinline) NAME::NAME( const VptrZeroBlock12 &first, const VptrZeroBlock12 &second )  \
+		: m_first( first ), m_second( second ) {}
+
 // twenty-four bytes to +0x08 and twenty-four more to +0x20, ret 8
 #define BFME_VPTR_ZERO_BLOCK24_PAIR_CTOR( NAME )                              \
 	class NAME : public VptrZeroBlockHead                                     \
@@ -92,7 +105,9 @@ BFME_VPTR_ZERO_BLOCK24_CTOR( Rva00251980VptrZeroBlockObject )
 BFME_VPTR_ZERO_BLOCK24_CTOR( Rva00410750VptrZeroBlockObject )
 
 BFME_VPTR_ZERO_BLOCK12_PAIR_CTOR( Rva00149EA0VptrZeroBlockObject )
-BFME_VPTR_ZERO_BLOCK12_PAIR_CTOR( Rva001FC280VptrZeroBlockObject )
+BFME_VPTR_ZERO_BLOCK12_PAIR_CTOR_PICK_ANY( Rva001FC280VptrZeroBlockObject )
+// ?forceRva001FC280VptrZeroBlockObject@@YAXABUVptrZeroBlock12@@@Z absent-from-retail
+void forceRva001FC280VptrZeroBlockObject( const VptrZeroBlock12 &block ) { Rva001FC280VptrZeroBlockObject value( block, block ); }
 
 BFME_VPTR_ZERO_BLOCK24_PAIR_CTOR( Rva000C3DD0VptrZeroBlockObject )
 BFME_VPTR_ZERO_BLOCK24_PAIR_CTOR( Rva00160BE0VptrZeroBlockObject )

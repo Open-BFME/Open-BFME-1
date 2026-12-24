@@ -678,7 +678,7 @@ finished:
 }
 
 // ?rva001B8400@Rva001B8400Locomotor@@QAEXPAVObject@@PBUCoord3D@@MPAM@Z present-unmatched
-__declspec(noinline) void Rva001B8400Locomotor::rva001B8400( Object *obj, const Coord3D *goal, Real maxTurnRate, Real *relAngle )
+inline __declspec(noinline) void Rva001B8400Locomotor::rva001B8400( Object *obj, const Coord3D *goal, Real maxTurnRate, Real *relAngle )
 {
 	Real angle = obj->getOrientation();
 	Real offset = getTemplate()->m_turnPivotOffset;

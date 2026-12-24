@@ -52,7 +52,8 @@ private:
 };
 
 // ?bfmeGet@Gen_007A0340@@QBE?AVBfmeHandleCX@@H@Z
-BfmeHandleCX Gen_007A0340::bfmeGet(int index) const
+// Pick-any like the copy that Rva008FF060WaterMaterialTextureSwap.cpp compiles for its own use.
+inline __declspec(noinline) BfmeHandleCX Gen_007A0340::bfmeGet(int index) const
 {
 	return m_bfmeSlots[index];
 }
@@ -95,3 +96,7 @@ void __cdecl bfmeResetAll(void)
 		g_bfmeEntriesDU[index].m_bfmeSecond = 0;
 	}
 }
+
+// ?forceGen007A0340Get@@YAPAXXZ absent-from-retail
+// Emits the pick-any body above for the link.
+void *forceGen007A0340Get() { BfmeHandleCX (Gen_007A0340::*f)(int) const = &Gen_007A0340::bfmeGet; return *(void **)&f; }
