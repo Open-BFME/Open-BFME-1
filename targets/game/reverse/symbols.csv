@@ -92425,3 +92425,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?find@Rva00223160Map@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@_STL@@ABH@Z,0x00223160,integer-key tree find reached by Gen_002281B0::bfmeUpdate 0x002281B0 through ILT 0x000346DA; the map type is not known
 ??5?$basic_istream@DV?$char_traits@D@_STL@@@_STL@@QAEAAV01@AAH@Z,0x0053DF90,integer extraction called by AptOnlineCustomMatch::ProcessGameSpyResponses 0x00541480 at 0x00543312 through ILT 0x00002F2C; ilt_oracle confirms the name
 ??1?$basic_istringstream@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UAE@XZ,0x0053ADC0,istringstream destructor called by AptOnlineCustomMatch::ProcessGameSpyResponses 0x00541480 at 0x005433EE through ILT 0x0003418F; ilt_oracle confirms the name
+?d_008bf100@@YAXXZ,0x008BF100,Apt.cpp 0x00894800 still calls the body by its dump name

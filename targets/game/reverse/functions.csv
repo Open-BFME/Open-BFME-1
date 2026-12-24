@@ -37964,7 +37964,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008bc120@@YAXXZ,,0x008BC120,544,game/gen_asm/d_008b9460.asm,matched,gen-dump;ghidra=FUN_00cbc120
 ?d_008bd760@@YAXXZ,,0x008BD760,71,game/gen_asm/d_008a5160.asm,matched,gen-dump;int3-carved start=int3-aligned end=ret+int3 refs=0
 ?d_008bde60@@YAXXZ,,0x008BDE60,1117,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=jmp+int3 callers=0;ghidra=FUN_00cbde60
-?d_008bf100@@YAXXZ,,0x008BF100,18655,game/gen_asm/d_008bf100.asm,matched,gen-dump;ghidra=FUN_00cbf100
 ?d_008c5a60@@YAXXZ,,0x008C5A60,189,game/gen_asm/d_008c4940.asm,matched,gen-dump;int3-carved start=int3-aligned;abs-ref end=ret+int3 refs=1
 ?d_008c8ac0@@YAXXZ,,0x008C8AC0,2954,game/gen_asm/d_008c39e0.asm,matched,gen-dump;ghidra=FUN_00cc8ac0
 ?d_008c9650@@YAXXZ,,0x008C9650,1304,game/gen_asm/d_008c39e0.asm,matched,gen-dump;ghidra=FUN_00cc9650
@@ -173471,3 +173470,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?processCommandUI@ControlBar@@QAE?AW4CBCommandStatus@@PBVCommandButton@@_N1@Z,,0x004A6E20,6559,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarProcessCommandUI.cpp,matched,BFME 2 donor ControlBarCommandProcessing.cpp processCommandUI; name from ea_evidence.csv 0x004A6E20 and the ILT oracle; extent from identity_evidence/rva004a747f_interior.md;model=claude-opus-5-6;host=vm
 ?FillPlayerInfo@AptOnlineCustomMatch@@AAEXPBVPeerResponse@@PAVPlayerInfo@@@Z,,0x00538290,277,game/GameEngine/Source/GameClient/GUI/OnlineCustomMatchCopyListRow.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00538290-fill-player-info.md;fills PlayerInfo from a PeerResponse; EA file and thunk table name; see identity_evidence/00538290-fill-player-info.md;model=claude-opus-5-6;host=vm
 ?ProcessGameSpyResponses@AptOnlineCustomMatch@@UAEXXZ,,0x00541480,11736,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineCustomMatchProcessGameSpyResponses.cpp,matched,GameSpy response pump of the online custom match screen with its three switch tables; name from ea_evidence and ilt_oracle; statement lead from the BFME 2 function;model=claude-opus-5-6;host=vm
+?Rva008BF100Initialize@@YAXH@Z,,0x008BF100,18655,game/Libraries/Source/Apt/StringPoolInitialize.cpp,matched,Apt constant string pool set-up: 178 names into bfmeObjDAE then the hash buckets; own name unknown; statements from the BFME 2 body;model=claude-opus-5-6;host=vm
