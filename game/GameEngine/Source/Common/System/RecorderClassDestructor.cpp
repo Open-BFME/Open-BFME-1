@@ -4,7 +4,7 @@
 // The body frees the file handle at +0xC through the global bfmeFreeUXB import
 // if it is set, then the members unwind in reverse declaration order: the
 // embedded 0x278-byte ReplayGameInfo store at +0x20 (its destructor is the
-// already-landed empty BfmeOwnerBU::~BfmeOwnerBU at 0x00099000), the
+// already-landed empty ReplayGameInfo::~ReplayGameInfo at 0x00099000), the
 // AsciiString at +0x1C, the AsciiString at +0x10, then the SubsystemInterface
 // base.
 
@@ -12,13 +12,13 @@ extern "C" __declspec(dllimport) void __cdecl fclose(void *p) throw();
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-// Out-of-line: retail already landed this body at 0x00099000 as
-// BfmeOwnerBU::~BfmeOwnerBU (BfmeOwnerDtorBU.cpp); declare only, so the call
+// Out-of-line: this body is matched at 0x00099000 as
+// ReplayGameInfo::~ReplayGameInfo (BfmeOwnerDtorBU.cpp); declare only, so the call
 // resolves to that existing definition rather than redefining the layout.
-class BfmeOwnerBU
+class ReplayGameInfo
 {
 public:
-    ~BfmeOwnerBU();
+    ~ReplayGameInfo();
 };
 
 class SubsystemInterface
@@ -39,7 +39,7 @@ private:
     int m_bfmeCurrentFilePosition;			// +0x14
     int m_bfmeMode;					// +0x18
     AsciiString m_bfmeCurrentReplayFilename;	// +0x1C
-    BfmeOwnerBU m_bfmeGameInfo;				// +0x20
+    ReplayGameInfo m_bfmeGameInfo;				// +0x20
 };
 
 // ??1RecorderClass@@UAE@XZ

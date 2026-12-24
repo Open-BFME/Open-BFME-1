@@ -4966,7 +4966,7 @@ name,address,notes
 ??1BfmeOtherX@@QAE@XZ,0x00024D8E,Open-BFME5 the last member destructor the multi-member vector destructor at 0x000A83D0 runs first
 ??1BfmeOwnVUG@@QAE@XZ,0x0002F487,route=0x0013B8F0; retail ILT 0x0002F487 is an E9 jump stub to the matched BfmeOwnVUG dtor body
 ??1BfmeOwnedMember@@QAE@XZ,0x00887940,Open-BFME5 provisional destructor for the owned member the zeroing constructors unwind
-??1BfmeOwnerBU@@QAE@XZ,0x00036345,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00099070 calls; autopin
+??1ReplayGameInfo@@QAE@XZ,0x00036345,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00099070 calls; autopin
 ??1BfmeParticleSystemHandle@@QAE@XZ,0x00013994,Open-BFME5 ILT; the value ?destroyParticleSystemByID@ParticleSystemManager@@QAEXW4ParticleSystemID@@@Z at 0x005C3C10 gets back from its lookup is released through it
 ??1BfmePartitionSnapshotBase@@QAE@XZ,0x009A1A40,"PartitionManager.cpp's TU-local view of the base ~SightingInfo destroys out of line. Retail's real Snapshot::~Snapshot is ??1Snapshot@@UAE@XZ at 0x0005C520 (7 bytes, vptr store only, named by the PE export table); the body this call site encodes is the 14-byte vptr-plus-release at 0x009A1A40, so the two are not the same function and the view gets its own name instead of a second address on ??1Snapshot@@QAE@XZ"
 ??1BfmePathfindZoneManager@@QAE@XZ,0x00012328,destructor target called by Pathfinder::~Pathfinder at 0x003DC040
