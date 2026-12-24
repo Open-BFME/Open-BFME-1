@@ -37817,7 +37817,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_007d5020@@YAXXZ,,0x007D5020,3851,game/gen_asm/d_007d1f00.asm,matched,gen-dump;bounds=high
 ?d_007d9aa0@@YAXXZ,,0x007D9AA0,4005,game/gen_asm/d_007d9aa0.asm,matched,gen-dump;bounds=high
 ?d_007dbd40@@YAXXZ,,0x007DBD40,1911,game/gen_asm/d_007d9aa0.asm,matched,gen-dump;bounds=high
-?d_007e3e60@@YAXXZ,,0x007E3E60,1804,game/gen_asm/d_007d9aa0.asm,matched,gen-dump;bounds=high
 ?d_007e4730@@YAXXZ,,0x007E4730,11,game/GameEngine/Source/Common/VirtualSlot5CallThunk.cpp,matched,object-symbol=?invokeNext@VirtualSlot10IncrementedMemberCallThunk@@QAEXXZ;Open-BFME5 clean C++ virtual slot 10 incremented member call
 ?d_007f4cc0@@YAXXZ,,0x007F4CC0,52,game/GameEngine/Source/Common/Rva7F4CC0ConstructorThunk.cpp,matched,object-symbol=??0Rva7F4CC0ConstructorThunk@@QAE@XZ;Open-BFME5 clean C++ constructor
 ?d_00839850@@YAXXZ,,0x00839850,2687,game/gen_asm/d_00826920.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00c39850
@@ -173470,3 +173469,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?run@Rva000FEF90Task@@QAE_NPBUCoord3D@@PBVThingTemplate@@MPBVObject@@H@Z,,0x000FEF90,613,game/GameEngine/Source/Common/System/Rva000FEF90NearFriendlyObject.cpp,matched,finds an allied object of kind 103 in the way of a structure being placed; owner unknown since the thunk table rules out BuildAssistant;model=claude-opus-5-6;host=vm
 ?newTemplate@ThingFactory@@QAEPAVThingTemplate@@ABVAsciiString@@@Z,,0x00139B40,350,game/GameEngine/Source/Common/Thing/ThingFactoryNewTemplate.cpp,matched,Zero Hour newTemplate with the BFME testing predicate and override copy flag; name confirmed by the thunk table;model=claude-opus-5-6;host=vm
 ?computePointOnPath@Path@@QAEXPAVObject@@PAVRva001B7200Locomotor@@PAURva001B7200PathPoint@@_N@Z,,0x003FD7D0,940,game/GameEngine/Source/GameLogic/AI/PathComputePointOnPath.cpp,matched,BFME counterpart of Zero Hour computePointOnPath walking a cached cursor; name as pinned on the thunk 0x00008A9E;model=claude-opus-5-6;host=vm
+?upload@YuvUpload007E3E60@@QAEXXZ,,0x007E3E60,1804,game/GameEngine/Source/Common/YuvUpload007E3E60.cpp,matched,VP6 frame upload to the video buffer with and without alpha; both conversion loops are written in the method; slot 3 of vtable 0x01128DA8; address-derived owner view;model=claude-opus-5-6;host=vm

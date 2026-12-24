@@ -1,5 +1,7 @@
 # Upload at 0x007E3E60: scheduling and lifetime experiments
 
+**Resolved.** The body is byte-exact in `game/GameEngine/Source/Common/YuvUpload007E3E60.cpp`. The opaque exit reload order came from the two conversion loops being inlined helpers; written in the method itself they reload the receiver last, as retail does. The sections below record the state before that.
+
 The preferred bank remains unchanged at targets/game/reverse/attempts/0x007e3e60.cpp. It emits 1804 bytes with 61 non-relocation differences against the independently decoded 1804-byte retail body. The scoped strict byte verifier also rejects the equivalent candidate with the canonical decoder declaration. This is evidence for a compiler-shape blocker, not a recovered C++ source or a proof that assembly is necessary.
 
 ## Boundary, owner and ABI
