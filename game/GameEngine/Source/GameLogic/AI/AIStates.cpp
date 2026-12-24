@@ -223,23 +223,10 @@ public:
 //----------------------------------------------------------------------------------------------------------
 //----------------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AICommandParmsStorage_reconstitute.cpp
-// ?reconstitute@AICommandParmsStorage@@QBEXAAUAICommandParms@@@Z present-unmatched
-void AICommandParmsStorage::reconstitute(AICommandParms& parms) const
-{
-	parms.m_cmd = m_cmd;
-  parms.m_cmdSource = m_cmdSource;
-  parms.m_pos = m_pos;
-  parms.m_obj = TheGameLogic->findObjectByID(m_obj);
-  parms.m_otherObj = TheGameLogic->findObjectByID(m_otherObj);
-  parms.m_team = TheTeamFactory->findTeam(m_teamName);
-	parms.m_coords = m_coords;
-  parms.m_waypoint = m_waypoint;
-  parms.m_polygon = m_polygon;
-  parms.m_intValue = m_intValue;
-  parms.m_damage = m_damage;
-	parms.m_commandButton = m_commandButton;
-	parms.m_path = m_path;	/// @todo srj -- probably need a better way to safely save/restore this
-}
+// ?reconstitute@AICommandParmsStorage@@QBEXAAUAICommandParms@@@Z: retail body 0x00180710 lives in game/GameEngine/Source/GameLogic/AI/AICommandParmsStorage.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceAIStatesDamageInfoOutputAssign@@YAPAXXZ absent-from-retail
+void *forceAIStatesDamageInfoOutputAssign(void) { DamageInfoOutput &(DamageInfoOutput::*f)(const DamageInfoOutput &) = &DamageInfoOutput::operator=; return *(void **)&f; }
 
 //----------------------------------------------------------------------------------------------------------
 // The Zero Hour storage lacks BFME's version/team-owner fields; use the
@@ -677,69 +664,10 @@ void AIStateMachine::crc( Xfer *xfer )
 // ------------------------------------------------------------------------------------------------
 /** Xfer Method */
 // ------------------------------------------------------------------------------------------------
-// ?xfer@AIStateMachine@@MAEXPAVXfer@@@Z present-unmatched
-void AIStateMachine::xfer( Xfer *xfer )
-{
-  // version
-  XferVersion currentVersion = 1;
-  XferVersion version = currentVersion;
-  xfer->xferVersion( &version, currentVersion );
-
- // extend base class
-	StateMachine::xfer(xfer);
-
-	Int i;
-	Int count = m_goalPath.size();
-	xfer->xferInt(&count);
-	for (i=0; i<count; i++) {
-		Coord3D pos;
-		if (xfer->getXferMode() != XFER_LOAD)
-		{
-			pos = m_goalPath[i];
-		} 
-		xfer->xferCoord3D(&pos);
-		if (xfer->getXferMode() == XFER_LOAD)
-		{
-			m_goalPath.push_back(pos);
-		}
-	}
-
-	AsciiString waypointName;
-	if (m_goalWaypoint) waypointName = m_goalWaypoint->getName();
-	xfer->xferAsciiString(&waypointName);
-	if (xfer->getXferMode() == XFER_LOAD)
-	{
-		if (waypointName.isNotEmpty()) {
-			m_goalWaypoint = TheTerrainLogic->getWaypointByName(waypointName);
-		}
-	} 
-	Bool hasSquad = (m_goalSquad!=NULL);
-	xfer->xferBool(&hasSquad);
-	if (xfer->getXferMode() == XFER_LOAD)
-	{
-		if (hasSquad && m_goalSquad==NULL) {
-			m_goalSquad = newInstance( Squad );
-		}
-	} 
-	if (hasSquad) {
-		xfer->xferSnapshot(m_goalSquad);
-	}
-
-	StateID id = INVALID_STATE_ID;
-	if (m_temporaryState) {
-		id = m_temporaryState->getID();
-		DEBUG_ASSERTCRASH(id!=INVALID_STATE_ID, ("State has invalid state id, no really. jba."));
-	}
-	xfer->xferUnsignedInt(&id);
-	if (xfer->getXferMode() == XFER_LOAD && id != INVALID_STATE_ID) {
-		m_temporaryState = internalGetState( id );
-	}
-	if (m_temporaryState!=NULL) {
-		xfer->xferSnapshot(m_temporaryState);
-	}
-
-	xfer->xferUnsignedInt(&m_temporaryStateFramEnd);
-}  // end xfer
+// ?xfer@AIStateMachine@@MAEXPAVXfer@@@Z: retail body 0x00187C50 lives in game/GameEngine/Source/GameLogic/AI/AIStateMachine_xfer.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceAIStatesAsciiStringPeek@@YAPBDABVAsciiString@@@Z absent-from-retail
+const char *forceAIStatesAsciiStringPeek(const AsciiString &s) { return s.str(); }
 
 // ------------------------------------------------------------------------------------------------
 /** Load post process */
@@ -3491,91 +3419,10 @@ void AIFollowWaypointPathState::loadPostProcess( void )
 
 //----------------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/AIFollowWaypointPathState_onEnterMethodThunk.cpp
-// ?onEnter@AIFollowWaypointPathState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AIFollowWaypointPathState::onEnter()
-{
-	m_appendGoalPosition = false; // not moving off the map at this point.
-	m_priorWaypoint = NULL;
-	m_currentWaypoint = ((AIStateMachine *)getMachine())->getGoalWaypoint();
-	AIUpdateInterface *ai = getMachineOwner()->getAI();
-
-	if (m_currentWaypoint == NULL && !m_moveAsGroup)		return STATE_FAILURE;
-
-	getMachine()->setGoalPosition(m_currentWaypoint->getLocation());
-
-	m_framesSleeping = 0;
-	m_groupOffset.x = m_groupOffset.y = 0;
-
-	Object *obj = getMachineOwner();
-/*	Interesting thought experiment.  Didn't work well. jba
-	Real distSqrLimit = 9*obj->getGeometryInfo().getMajorRadius()*obj->getGeometryInfo().getMajorRadius();
-	const Waypoint *way = m_currentWaypoint;
-	Bool doPrecise = false;
-	while (way) {
-		if (way->getNext()) {
-			Real dx = way->getLocation()->x - way->getNext()->getLocation()->x;
-			Real dy = way->getLocation()->y - way->getNext()->getLocation()->y;
-			Real distSqr = dx*dx + dy*dy;
-			if (distSqr < distSqrLimit) {
-				doPrecise = true;
-			}
-		}
-		way = way->getNext();
-	}
-	if (doPrecise && ai->getCurLocomotor()) {
-		//ai->getCurLocomotor()->setUltraAccurate(true);
-	}
-*/
-
-
-	Real speed = FAST_AS_POSSIBLE;
-	if (m_moveAsGroup && m_currentWaypoint) {
-		obj->getTeam()->setCurrentWaypoint(m_currentWaypoint);
-		AIGroup *group = ai->getGroup();
-		if (group) {
-			speed = group->getSpeed();
-			Coord3D center;
-			
-			group->getCenter( &center );
-			m_groupOffset.x = obj->getPosition()->x - center.x;
-			m_groupOffset.y = obj->getPosition()->y - center.y;
-		}
-	}
-	if (m_currentWaypoint==NULL && m_moveAsGroup) {
-		m_currentWaypoint = obj->getTeam()->getCurrentWaypoint();
-	}
-	// set initial movement goal
-	computeGoal(m_moveAsGroup);
-	StateReturnType ret = AIInternalMoveToState::onEnter();
-
-	ai->setDesiredSpeed(speed);
-
-	// Update the extra path distance.   AIInternalMoveToState::onEnter resets it.
-	ai->setPathExtraDistance(calcExtraPathDistance());
-	if (hasNextWaypoint()) {
-		// We are in the middle of a path, so don't set the final goal location yet.
-		setAdjustsDestination(false);
-	} else {
-		setAdjustsDestination(ai->isDoingGroundMovement());
-		if (getAdjustsDestination()) {
-			if (!TheAI->pathfinder()->adjustDestination(getMachineOwner(), ai->getLocomotorSet(), &m_goalPosition)) {
-				DEBUG_LOG(("Breaking out of follow waypoint path\n"));
-				return STATE_FAILURE;
-			}
-			TheAI->pathfinder()->updateGoal(getMachineOwner(), &m_goalPosition, m_goalLayer);
-		}
-		// urg. hacky. if we are a projectile on the last segment, turn on precise z-pos.
-		if (obj->isKindOf(KINDOF_PROJECTILE))
-		{
-			if (ai && ai->getCurLocomotor())
-				ai->getCurLocomotor()->setUsePreciseZPos(true);
-		}
-	}
-	if (ret != STATE_CONTINUE) {
-		DEBUG_LOG(("Breaking out of follow waypoint path\n"));
-	}
-	return ret;
-}
+// ?onEnter@AIFollowWaypointPathState@@UAE?AW4StateReturnType@@XZ: retail body 0x0017A8E0 lives in game/GameEngine/Source/GameLogic/AI/AIFollowWaypointPathState_onEnter.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceAIStatesTeamSetCurrentWaypoint@@YAPAXXZ absent-from-retail
+void *forceAIStatesTeamSetCurrentWaypoint(void) { void (Team::*f)(const Waypoint *) = &Team::setCurrentWaypoint; return *(void **)&f; }
 
 //----------------------------------------------------------------------------------------------------------
 // ?onExit@AIFollowWaypointPathState@@UAEXW4StateExitType@@@Z present-unmatched
@@ -4740,85 +4587,12 @@ void AIAttackState::notifyNewVictimChosen(Object* victim)
  */
 DECLARE_PERF_TIMER(AIAttackState)
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIAttackStateOnEnterThunk.cpp
-// ?onEnter@AIAttackState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AIAttackState::onEnter()
-{
-	USE_PERF_TIMER(AIAttackState)
-	//CRCDEBUG_LOG(("AIAttackState::onEnter() - start for object %d\n", getMachineOwner()->getID()));
-	Object* source = getMachineOwner();
-	AIUpdateInterface *ai = source->getAI();
-	// if we are in sleep mode, we will not attack
-	if ((ai->getMoodMatrixActionAdjustment(MM_Action_Attack) & MAA_Action_Ok) == 0)
-		return STATE_SUCCESS;
-
-	// if we've met the conditions specified by m_attackParameters, we consider ourselves "successful."
-	if (m_attackParameters && m_attackParameters->shouldExit(getMachine())) 
-		return STATE_SUCCESS;
-
-	//Kris: Jan 12, 2005
-	//Don't allow units under construction to attack! The selection/action manager system was responsible for preventing this
-	//from ever happening, but failed in two cases which I fixed. This is an extra check to mitigate cheats.
-	if( source->testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
-	{
-		return STATE_FAILURE;
-	}
-
-	// if all of our weapons are out of ammo, can't attack.
-	// (this can happen for units which never auto-reload, like the Raptor)
-	if (source->isOutOfAmmo() && !source->isKindOf(KINDOF_PROJECTILE))
-		return STATE_FAILURE;
-
-	// create new state machine for attack behavior
-	//CRCDEBUG_LOG(("AIAttackState::onEnter() - constructing state machine for object %d\n", getMachineOwner()->getID()));
-	m_attackMachine = newInstance(AttackStateMachine)(source, this, "AIAttackMachine", m_follow, m_isAttackingObject, m_isForceAttacking  );
-
-#ifdef STATE_MACHINE_DEBUG
-	m_attackMachine->setDebugOutput(getMachine()->getWantsDebugOutput());
-#endif
-	// tell the attack machine who the victim of the attack is
-	if (m_isAttackingObject)
-	{
-		Object* victim = getMachineGoalObject();
-		if (victim == NULL || victim->isEffectivelyDead())	
-		{
-			ai->notifyVictimIsDead();
-			return STATE_FAILURE;	// we have nothing to attack!
-		}
-		m_victimTeam = victim->getTeam();
-		m_attackMachine->setGoalObject( victim );
-		m_originalVictimPos = *victim->getPosition();
-	}
-	else
-	{
-		m_attackMachine->setGoalPosition(getMachineGoalPosition());		
-		m_originalVictimPos = *getMachineGoalPosition();
-	}
-
-	// Something can happen to make none of our weapons work.  Return failure, or we will start shooting
-	// our Primary (default pick) regardless of legality.
-	Bool weaponPicked = chooseWeapon();
-	if( !weaponPicked )
-		return STATE_FAILURE;
-
-	Weapon* curWeapon = source->getCurrentWeapon();
-	if (curWeapon)
-	{
-		curWeapon->setMaxShotCount(NO_MAX_SHOTS_LIMIT);
-		// icky special case for ignoring stealth units we might be targeting, that are currently stealthed. (srj)
-		if (curWeapon->getContinueAttackRange() > 0.0f)
-			source->setStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_IGNORING_STEALTH ) );
-	}
-
-	m_lockedWeaponOnEnter = source->isCurWeaponLocked() ? curWeapon : NULL;
-
-	StateReturnType retType = m_attackMachine->initDefaultState();
-	if( retType == STATE_CONTINUE )
-	{
-		source->setStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_IS_ATTACKING ) );
-		source->setModelConditionState( MODELCONDITION_ATTACKING );
-	}
-	return retType;
-}
+// ?onEnter@AIAttackState@@UAE?AW4StateReturnType@@XZ: retail body 0x00184580 lives in game/GameEngine/Source/GameLogic/AI/AIAttackState_onEnter.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceAIStatesAttackStateMachinePoolDelete@@YAPAXXZ absent-from-retail
+void *forceAIStatesAttackStateMachinePoolDelete(void) { void (*f)(void *, AttackStateMachine::AttackStateMachineMagicEnum) = &AttackStateMachine::operator delete; return *(void **)&f; }
+// ?forceAIStatesWeaponSetMaxShotCount@@YAPAXXZ absent-from-retail
+void *forceAIStatesWeaponSetMaxShotCount(void) { void (Weapon::*f)(Int) = &Weapon::setMaxShotCount; return *(void **)&f; }
 
 //----------------------------------------------------------------------------------------------------------
 /**
@@ -5231,41 +5005,10 @@ AsciiString AIDockState::getName(  ) const
  * When we enter the AI_DOCK state, create a docking state machine
  * that implements the details of the docking behavior.
  */
-// ?onEnter@AIDockState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AIDockState::onEnter()
-{
-	// who are we docking with?
-	Object *dockWithMe = getMachineGoalObject();
-	if (dockWithMe == NULL)
-	{
-		// we have nothing to dock with!
-		DEBUG_LOG(("No goal in AIDockState::onEnter - exiting.\n"));
-		return STATE_FAILURE;
-	}
-  DockUpdateInterface *dock = NULL;
-	dock = dockWithMe->getDockUpdateInterface();
-
-	// if we have nothing to dock with, fail
-	if (dock == NULL)	{
-		DEBUG_LOG(("Goal is not a dock in AIDockState::onEnter - exiting.\n"));
-		return STATE_FAILURE;
-	}
-
-	// tell the pathfinder to ignore the object we are docking with, so it doesn't block us
-	AIUpdateInterface *ai = getMachineOwner()->getAI();
-	if( ai ) 
-	{
-		ai->ignoreObstacle( dockWithMe );
-	}
-
-	// create new state machine for attack behavior
-	m_dockMachine = newInstance(AIDockMachine)( getMachineOwner());
-
-	// tell the docking machine what it is docking with
-	m_dockMachine->setGoalObject( dockWithMe );
-	// now that essential parameters are set, set the machine's initial state
-	return m_dockMachine->initDefaultState( );
-}
+// ?onEnter@AIDockState@@UAE?AW4StateReturnType@@XZ: retail body 0x0016CDB0 lives in game/GameEngine/Source/GameLogic/AI/AIDockState.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceAIStatesAIDockMachinePoolDelete@@YAPAXXZ absent-from-retail
+void *forceAIStatesAIDockMachinePoolDelete(void) { void (*f)(void *, AIDockMachine::AIDockMachineMagicEnum) = &AIDockMachine::operator delete; return *(void **)&f; }
 
 /**
  * For whatever reason, we are leaving the AI_DOCK state.
@@ -6089,29 +5832,12 @@ Bool AIGuardRetaliateState::isAttack() const
  * Guard location.
  */
 
-// ?onEnter@AIGuardRetaliateState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AIGuardRetaliateState::onEnter()
-{
-
-	Object *obj = getMachineOwner();
-	AIUpdateInterface *ai = obj->getAI();
-
-	m_guardRetaliateMachine = newInstance(AIGuardRetaliateMachine)( getMachineOwner());
-#ifdef STATE_MACHINE_DEBUG
-	m_guardRetaliateMachine->setDebugOutput(getMachine()->getWantsDebugOutput());
-#endif
-	// tell the guarding machine what it is guarding with
-	m_guardRetaliateMachine->setTargetPositionToGuard( ai->getGoalPosition() );
-
-	Object *goalObject = ai->getGoalObject();
-	if( goalObject )
-	{
-		m_guardRetaliateMachine->setNemesisID( goalObject->getID() );
-	}
-
-	// now that essential parameters are set, set the machine's initial state
-	return m_guardRetaliateMachine->initDefaultState();
-}
+// ?onEnter@AIGuardRetaliateState@@UAE?AW4StateReturnType@@XZ: retail body 0x0017E1F0 lives in game/GameEngine/Source/GameLogic/AI/AIStateOnEnterBodies.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceAIStatesAIGuardRetaliateMachinePoolDelete@@YAPAXXZ absent-from-retail
+void *forceAIStatesAIGuardRetaliateMachinePoolDelete(void) { void (*f)(void *, AIGuardRetaliateMachine::AIGuardRetaliateMachineMagicEnum) = &AIGuardRetaliateMachine::operator delete; return *(void **)&f; }
+// ?forceAIStatesAIGuardRetaliateMachineSetNemesisID@@YAPAXXZ absent-from-retail
+void *forceAIStatesAIGuardRetaliateMachineSetNemesisID(void) { void (AIGuardRetaliateMachine::*f)(ObjectID) = &AIGuardRetaliateMachine::setNemesisID; return *(void **)&f; }
 
 //----------------------------------------------------------------------------------------------------------
 // ?onExit@AIGuardRetaliateState@@UAEXW4StateExitType@@@Z present-unmatched
@@ -6234,24 +5960,10 @@ Bool AITunnelNetworkGuardState::isAttack() const
  * Guard location.
  */
 
-// ?onEnter@AITunnelNetworkGuardState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType AITunnelNetworkGuardState::onEnter()
-{
-
-	Object *obj = getMachineOwner();
-	AIUpdateInterface *ai = obj->getAI();
-
-	m_guardMachine = newInstance(AITNGuardMachine)( getMachineOwner());
-
-	// tell the guarding machine what it is guarding with
-	m_guardMachine->setTargetPositionToGuard( ai->getGuardLocation() ); 
-	m_guardMachine->setGuardMode(ai->getGuardMode());
-
-	// now that essential parameters are set, set the machine's initial state
-	if (m_guardMachine->initDefaultState() == STATE_FAILURE) 
-		return STATE_FAILURE;
-	return m_guardMachine->setState(AI_GUARD_RETURN);
-}
+// ?onEnter@AITunnelNetworkGuardState@@UAE?AW4StateReturnType@@XZ: retail body 0x0016DAC0 lives in game/GameEngine/Source/GameLogic/AI/AIStateOnEnterBodies.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceAIStatesAITNGuardMachineSetGuardMode@@YAPAXXZ absent-from-retail
+void *forceAIStatesAITNGuardMachineSetGuardMode(void) { void (AITNGuardMachine::*f)(GuardMode) = &AITNGuardMachine::setGuardMode; return *(void **)&f; }
 
 //----------------------------------------------------------------------------------------------------------
 // ?onExit@AITunnelNetworkGuardState@@UAEXW4StateExitType@@@Z present-unmatched

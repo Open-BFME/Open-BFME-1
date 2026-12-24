@@ -149,19 +149,7 @@ void LANAPI::handleLobbyAnnounce( LANMessage *msg, UnsignedInt senderIP )
 // UpdateRemoteIPList (0x004D2D80) lives in the direct-connect menu TU.
 
 
-// ?handleJoinDeny@LANAPI@@IAEXPAULANMessage@@I@Z present-unmatched
-void LANAPI::handleJoinDeny( LANMessage *msg, UnsignedInt senderIP )
-{
-	if (msg->GameJoined.playerIP == m_localIP) // Is it for us?
-	{
-		if (m_pendingAction == ACT_JOIN) // Are we trying to join?
-		{
-			OnGameJoin(msg->GameNotJoined.reason, LookupGame(UnicodeString(msg->GameNotJoined.gameName)));
-			m_pendingAction = ACT_NONE;
-			m_expiration = 0;
-		}
-	}
-}
+// ?handleJoinDeny@LANAPI@@IAEXPAULANMessage@@I@Z: retail body 0x0068B4C0 lives in game/GameEngine/Source/GameNetwork/LANAPIMessageHandlers.cpp; the Zero Hour body here was a second strong definition.
 
 // ?handleRequestGameLeave@LANAPI@@IAEXPAULANMessage@@I@Z present-unmatched
 void LANAPI::handleRequestGameLeave( LANMessage *msg, UnsignedInt senderIP )
@@ -272,31 +260,7 @@ void LANAPI::handleSetAccept( LANMessage *msg, UnsignedInt senderIP )
 	}
 }
 
-// ?handleHasMap@LANAPI@@IAEXPAULANMessage@@I@Z present-unmatched
-void LANAPI::handleHasMap( LANMessage *msg, UnsignedInt senderIP )
-{
-	if (!m_inLobby && m_currentGame)
-	{
-		CRC mapNameCRC;
-//	mapNameCRC.computeCRC(m_currentGame->getMap().str(), m_currentGame->getMap().getLength());
-		AsciiString portableMapName = TheGameState->realMapPathToPortableMapPath(m_currentGame->getMap());
-		mapNameCRC.computeCRC(portableMapName.str(), portableMapName.getLength());
-		if (mapNameCRC.get() != msg->MapStatus.mapCRC)
-		{
-			return;
-		}
-
-		int player;
-		for (player = 0; player < MAX_SLOTS; ++player)
-		{
-			if (m_currentGame->getIP(player) == senderIP)
-			{
-				OnHasMap(senderIP, msg->MapStatus.hasMap);
-				break;
-			}
-		}
-	}
-}
+// ?handleHasMap@LANAPI@@IAEXPAULANMessage@@I@Z: retail body 0x0068B540 lives in game/GameEngine/Source/GameNetwork/LANAPIGames.cpp; the Zero Hour body here was a second strong definition.
 
 // ?handleChat@LANAPI@@IAEXPAULANMessage@@I@Z present-unmatched
 #if 0 // non-retail copy; retail 0x0068B6A0 is LANAPIMessageHandlers.cpp
@@ -354,62 +318,7 @@ void LANAPI::handleGameStartTimer( LANMessage *msg, UnsignedInt senderIP )
 	}
 }
 
-// ?handleGameOptions@LANAPI@@IAEXPAULANMessage@@I@Z present-unmatched
-void LANAPI::handleGameOptions( LANMessage *msg, UnsignedInt senderIP )
-{
-	if (!m_inLobby && m_currentGame && !m_currentGame->isGameInProgress())
-	{
-		int player;
-		for (player = 0; player < MAX_SLOTS; ++player)
-		{
-			if (m_currentGame->getIP(player) == senderIP)
-			{
-				OnGameOptions(senderIP, player, AsciiString(msg->GameOptions.options));
-				break;
-			}
-		}
-	}
-}
+// ?handleGameOptions@LANAPI@@IAEXPAULANMessage@@I@Z: retail body 0x0068B890 lives in game/GameEngine/Source/GameNetwork/LANAPIMessageHandlers.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANAPI_handleInActive_Thunk.cpp
-// ?handleInActive@LANAPI@@IAEXPAULANMessage@@I@Z present-unmatched
-void LANAPI::handleInActive(LANMessage *msg, UnsignedInt senderIP) {
-	if (m_inLobby || (m_currentGame == NULL) || (m_currentGame->isGameInProgress())) {
-		return;
-	}
-
-	// check to see if we are the host of this game.
-	if (m_currentGame->amIHost() == FALSE) {
-		return;
-	}
-
-	UnicodeString playerName;
-	playerName = msg->name;
-
-	Int slotNum = m_currentGame->getSlotNum(playerName);
-	if (slotNum < 0)
-		return;
-	GameSlot *slot = m_currentGame->getSlot(slotNum);
-	if (slot == NULL) {
-		return;
-	}
-
-	if (senderIP != slot->getIP()) {
-		return;
-	}
-
-	// don't want to unaccept the host, that's silly.  They can't hit start alt-tabbed anyways.
-	if (senderIP == TheLAN->GetLocalIP()) {
-		return;
-	}
-
-	// only unaccept if the timer hasn't started yet.
-	if (m_gameStartTime != 0) {
-		return;
-	}
-
-	slot->unAccept();
-	AsciiString options = GenerateGameOptionsString();
-	RequestGameOptions(options, FALSE);
-	lanUpdateSlotList();
-}
+// ?handleInActive@LANAPI@@IAEXPAULANMessage@@I@Z: retail body 0x0068B920 lives in game/GameEngine/Source/GameNetwork/LANAPI_handleInActive.cpp; the Zero Hour body here was a second strong definition.
