@@ -1,5 +1,4 @@
 // ?reset@ScriptEngine@@UAEXXZ
-// partial score=0.6200623700623701 date=2026-09-23
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 //
@@ -12,6 +11,7 @@
 
 #include <algorithm>
 #include <list>
+#include <map>
 #include <vector>
 
 typedef int Int;
@@ -24,69 +24,75 @@ extern "C" float __cdecl sinf(float);
 extern "C" float __cdecl cosf(float);
 
 #include "ascii_string.h"
-inline AsciiString::~AsciiString() { ((StringBase<char>*)this)->releaseBuffer(); }
 #include "unicode_string.h"
 
-// The five map headers at +0x16040, +0x1604C, +0x16058, +0x16064 and
-// +0x16070 all have the STLport tree header shape.  Their erase helpers are
-// the exact ILT contracts printed by tools/callees.py.
-struct BfmeTreeNode
+struct NamedReveal
 {
-	void *m_color;
-	BfmeTreeNode *m_parent;
-	BfmeTreeNode *m_left;
-	BfmeTreeNode *m_right;
+	AsciiString m_name;
+	AsciiString m_waypoint;
+	Int m_word;
+	AsciiString m_player;
+
+	__forceinline ~NamedReveal() {}
 };
 
-struct BfmeTree
+// The five maps from +0x16040 to +0x16070 are cleared
+// through the ledger's names for their tree erase.
+struct Gen_t_00077690_p12cd { void *m_payload[3]; };
+struct Gen_t_0033d150_p12cd { void *m_payload[3]; };
+struct Gen_t_0033d1a0_p8cd { void *m_payload[2]; };
+struct Gen_t_0033d1f0_p8cd { void *m_payload[2]; };
+struct Gen_t_0033d240_p8cd { void *m_payload[2]; };
+// Object type name to count.
+struct Gen_t_0033d290_k4 { AsciiString m_name; };
+struct Gen_t_0033d290_p4pod { Int m_count; };
+typedef std::map<int, Gen_t_0033d150_p12cd> CounterMap;
+typedef std::map<int, Gen_t_0033d1a0_p8cd> FlagMap;
+typedef std::map<int, Gen_t_0033d1f0_p8cd> UnitReferenceMap;
+typedef std::map<int, Gen_t_0033d240_p8cd> TeamReferenceMap;
+typedef std::map<int, Gen_t_00077690_p12cd> HumanImpassableMap;
+typedef std::map<Gen_t_0033d290_k4, Gen_t_0033d290_p4pod> ObjectTypeCount;
+
+bool operator<(const AsciiString &, const AsciiString &);
+
+namespace _STL {
+#define DECLARE_TREE_ERASE(KEY, VALUE) \
+	template <> void _Rb_tree<KEY, pair<const KEY, VALUE>, _Select1st<pair<const KEY, VALUE> >, less<KEY>, \
+		allocator<pair<const KEY, VALUE> > >::_M_erase(_Rb_tree_node<pair<const KEY, VALUE> > *);
+DECLARE_TREE_ERASE(int, Gen_t_0033d150_p12cd)
+DECLARE_TREE_ERASE(int, Gen_t_0033d1a0_p8cd)
+DECLARE_TREE_ERASE(int, Gen_t_0033d1f0_p8cd)
+DECLARE_TREE_ERASE(int, Gen_t_0033d240_p8cd)
+DECLARE_TREE_ERASE(int, Gen_t_00077690_p12cd)
+}
+
+// A cleanup object that holds nothing. Retail inlines NamedReveal's destructor
+// into reset; the compiler only does that in a function that has a cleanup
+// object of its own.
+struct ScopedStringRelease
 {
-	BfmeTreeNode *m_header;
-	Int m_count;
-	void *m_compare;
+	AsciiString *m_releasedName;
+
+	__forceinline ScopedStringRelease(AsciiString *name) : m_releasedName(name) {}
+	__forceinline ~ScopedStringRelease()
+	{
+		if (m_releasedName)
+			m_releasedName->~AsciiString();
+	}
 };
 
-extern void j_00042294(void);
-extern void j_0002e361(void);
-extern void j_00027a75(void);
-extern void j_000366ab(void);
-extern void j_0000db2a(void);
-
-typedef void (BfmeTree::*BfmeTreeErase)(BfmeTreeNode *);
-
-#define BFME_CLEAR_TREE(TREE, THUNK) \
-	do { \
-		BfmeTree *tree = &(TREE); \
-		if (tree->m_count != 0) { \
-			union { void (*raw)(void); BfmeTreeErase member; } erase; \
-			erase.raw = (THUNK); \
-			(tree->*erase.member)(tree->m_header->m_parent); \
-			tree->m_header->m_left = tree->m_header; \
-			tree->m_header->m_parent = 0; \
-			tree->m_header->m_right = tree->m_header; \
-			tree->m_count = 0; \
-		} \
-	} while (0)
-
-// AttackPriorityInfo is the 0x10-byte BFME record at +0x1607C.  Its reset
-// helper is the j_00049b57 ILT (retail body 0x0034DDC0).
-struct BfmeAttackPriorityInfo
+// The 0x10-byte attack priority record at +0x1607C.
+class BfmeOwnedStringState
 {
-	void *m_unknown;
+public:
+	void resetOwnedObject();
+
+private:
+	void *m_infoTable;
 	AsciiString m_name;
 	Int m_defaultPriority;
 	void *m_priorityMap;
 };
-
-extern void j_00049b57(void);
-
-typedef void (BfmeAttackPriorityInfo::*BfmeAttackPriorityReset)(void);
-
-static __forceinline void resetAttackPriorityInfo(BfmeAttackPriorityInfo *info)
-{
-	union { void (*raw)(void); BfmeAttackPriorityReset member; } reset;
-	reset.raw = j_00049b57;
-	(info->*reset.member)();
-}
 
 // SequentialScript's first virtual slot is its scalar-deleting destructor;
 // the next link is witnessed at +0x28 by the reset loop.
@@ -112,7 +118,17 @@ public:
 
 // The reset dispatches use the fourth vtable slot after the two subsystem
 // base slots, i.e. vtable +0x10.  Only that ABI is needed here.
-class BfmeResetSubsystem
+class ScriptActionsInterface
+{
+public:
+	virtual void slot00(void) = 0;
+	virtual void slot04(void) = 0;
+	virtual void slot08(void) = 0;
+	virtual void slot0c(void) = 0;
+	virtual void reset(void) = 0;
+};
+
+class ScriptConditionsInterface
 {
 public:
 	virtual void slot00(void) = 0;
@@ -163,66 +179,18 @@ public:
 // already-landed BFME shims.
 extern GameEngine *TheGameEngine;
 extern GlobalData *TheWritableGlobalData;
-extern BfmeInGameUI_setInputEnabled *TheInGameUI;
-extern BfmeMouse_setVisibility *TheMouse;
-extern BfmeResetSubsystem *TheScriptActions;
-extern BfmeResetSubsystem *TheScriptConditions;
-
-struct NamedReveal
-{
-
-
-	AsciiString m_name;
-	AsciiString m_waypoint;
-	Int m_word;
-	AsciiString m_player;
-};
+class InGameUI;
+class Mouse;
+extern InGameUI *TheInGameUI;
+extern Mouse *TheMouse;
+extern ScriptActionsInterface *TheScriptActions;
+extern ScriptConditionsInterface *TheScriptConditions;
 
 struct NamedObject
 {
 	AsciiString m_name;
 	void *m_object;
 };
-
-struct BfmeNamedRevealVectorLayout
-{
-	NamedReveal *m_start;
-	NamedReveal *m_finish;
-	NamedReveal *m_endOfStorage;
-};
-
-// A destruction guard preserves the remaining member lifetime if a later
-// member's destructor throws, as witnessed by retail unwind states 0 and 1.
-struct Rva00348430MemberCleanup {
-    AsciiString *record;
- __forceinline Rva00348430MemberCleanup(AsciiString *p):record(p) {}
-    __forceinline ~Rva00348430MemberCleanup() {
-        record->~AsciiString();
-    }
-};
-
-
-struct BfmeNamedObjectVectorLayout
-{
-	NamedObject *m_start;
-	NamedObject *m_finish;
-	NamedObject *m_endOfStorage;
-};
-
-static __forceinline void clearNamedObjectVector(
-	std::vector<NamedObject> &values)
-{
-	BfmeNamedObjectVectorLayout *raw =
-		(BfmeNamedObjectVectorLayout *)&values;
-	NamedObject *first = raw->m_start;
-	NamedObject *last = raw->m_finish;
-	NamedObject *newEnd = _STL::__copy_ptrs(
-		last, raw->m_finish, first, _STL::__false_type());
-
-	for (NamedObject *it = newEnd; it != last; ++it)
-		it->m_name.~AsciiString();
-	raw->m_finish = newEnd;
-}
 
 struct AsciiStringObjectIDPair
 {
@@ -231,33 +199,6 @@ struct AsciiStringObjectIDPair
 };
 typedef std::list<AsciiString> ListAsciiString;
 typedef std::list<AsciiStringObjectIDPair> ListAsciiStringObjectID;
-
-struct BfmeListHeaderLayout
-{
-	BfmeListHeaderLayout *m_next;
-	BfmeListHeaderLayout *m_previous;
-};
-
-struct BfmeListLayout
-{
-	BfmeListHeaderLayout *m_header;
-};
-
-static __forceinline void clearAsciiStringObjectIDList(
-	std::list<AsciiStringObjectIDPair> &values)
-{
-	BfmeListHeaderLayout *header =
-		((BfmeListLayout *)&values)->m_header;
-	BfmeListHeaderLayout *node = header->m_next;
-	while (node != header) {
-		BfmeListHeaderLayout *next = node->m_next;
-		((AsciiStringObjectIDPair *)((char *)node + 8))->m_name.~AsciiString();
-		_STL::__node_alloc<true, 0>::deallocate(node, 0x10);
-		node = next;
-	}
-	header->m_next = header;
-	header->m_previous = header;
-}
 
 struct AsciiStringCoord3DPair
 {
@@ -281,49 +222,6 @@ struct BreezeInfo
 	UnsignedShort m_breezeVersion;
 };
 
-// The object-count tree's node is 0x18 bytes: STLport's four-pointer tree
-// base followed by {AsciiString, Int}.
-struct ObjectTypeCountNode
-{
-	void *m_links[4];
-	AsciiString m_name;
-	Int m_countValue;
-};
-
-struct ObjectTypeCount
-{
-	ObjectTypeCountNode *m_header;
-	Int m_count;
-	void *m_compare;
-};
-
-extern void j_0000d0d0(void);
-
-typedef void (ObjectTypeCount::*ObjectTypeCountErase)(ObjectTypeCountNode *);
-
-static __forceinline void clearObjectTypeCount(ObjectTypeCount *tree)
-{
-	if (tree->m_count != 0) {
-		ObjectTypeCountNode *node = tree->m_header->m_links[1]
-			? (ObjectTypeCountNode *)tree->m_header->m_links[1] : 0;
-		while (node != 0) {
-			union { void (*raw)(void); ObjectTypeCountErase member; } erase;
-			erase.raw = j_0000d0d0;
-			(tree->*erase.member)(
-				(ObjectTypeCountNode *)node->m_links[3]);
-			ObjectTypeCountNode *left =
-				(ObjectTypeCountNode *)node->m_links[2];
-			node->m_name.~AsciiString();
-			_STL::__node_alloc<true, 0>::deallocate(node, 0x18);
-			node = left;
-		}
-		tree->m_header->m_links[2] = tree->m_header;
-		tree->m_header->m_links[1] = 0;
-		tree->m_header->m_links[3] = tree->m_header;
-		tree->m_count = 0;
-	}
-}
-
 enum RvaScriptScience { RvaScriptScienceZero = 0 };
 
 class ScriptEngine
@@ -339,12 +237,12 @@ private:
 	char m_beforeSequentialScripts[8];
 	std::vector<SequentialScript *> m_sequentialScripts;
 	char m_beforeTrees[0x16040 - 0x18];
-	BfmeTree m_counterTree;
-	BfmeTree m_flagTree;
-	BfmeTree m_unitReferenceTree;
-	BfmeTree m_teamReferenceTree;
-	BfmeTree m_humanImpassableTree;
-	BfmeAttackPriorityInfo m_attackPriorityInfo[256];
+	CounterMap m_counterTree;
+	FlagMap m_flagTree;
+	UnitReferenceMap m_unitReferenceTree;
+	TeamReferenceMap m_teamReferenceTree;
+	HumanImpassableMap m_humanImpassableTree;
+	BfmeOwnedStringState m_attackPriorityInfo[256];
 	Int m_numAttackInfo;
 	Int m_endGameTimer;
 	Int m_closeWindowTimer;
@@ -390,7 +288,7 @@ private:
 	Bool m_ChooseVictimAlwaysUsesNormal;
 	Bool m_shownMPLocalDefeatWindow;
 
-	std::vector<SequentialScript *>::iterator cleanupSequentialScript(
+	__forceinline std::vector<SequentialScript *>::iterator cleanupSequentialScript(
 		std::vector<SequentialScript *>::iterator it,
 		Bool cleanDanglers)
 	{
@@ -429,7 +327,7 @@ private:
 	}
 };
 
-extern void j_0001c5df(void);
+void rva0034f950ReleaseBfmeTable();
 
 // ?reset@ScriptEngine@@UAEXXZ
 void ScriptEngine::reset(void)
@@ -439,9 +337,9 @@ void ScriptEngine::reset(void)
 			TheWritableGlobalData->m_framesPerSecondLimit);
 
 	if (TheInGameUI)
-		TheInGameUI->setInputEnabled(true);
+		((BfmeInGameUI_setInputEnabled *)TheInGameUI)->setInputEnabled(true);
 	if (TheMouse)
-		TheMouse->setVisibility(true);
+		((BfmeMouse_setVisibility *)TheMouse)->setVisibility(true);
 	if (TheScriptActions)
 		TheScriptActions->reset();
 	if (TheScriptConditions)
@@ -470,11 +368,11 @@ void ScriptEngine::reset(void)
 	m_fadeActive = false;
 	m_shownMPLocalDefeatWindow = false;
 
-	BFME_CLEAR_TREE(m_counterTree, j_00042294);
-	BFME_CLEAR_TREE(m_flagTree, j_0002e361);
-	BFME_CLEAR_TREE(m_unitReferenceTree, j_00027a75);
-	BFME_CLEAR_TREE(m_teamReferenceTree, j_000366ab);
-	BFME_CLEAR_TREE(m_humanImpassableTree, j_0000db2a);
+	m_counterTree.clear();
+	m_flagTree.clear();
+	m_unitReferenceTree.clear();
+	m_teamReferenceTree.clear();
+	m_humanImpassableTree.clear();
 
 	const Real pi = 3.14159265358979323846f;
 	m_breezeInfo.m_direction = pi / 3.0f;
@@ -491,9 +389,8 @@ void ScriptEngine::reset(void)
 	m_objectsShouldReceiveDifficultyBonus = true;
 	m_ChooseVictimAlwaysUsesNormal = false;
 
-	for (std::vector<SequentialScript *>::iterator it =
-		m_sequentialScripts.begin(); it != m_sequentialScripts.end(); )
-		it = cleanupSequentialScript(it, true);
+	while (!m_sequentialScripts.empty())
+		cleanupSequentialScript(m_sequentialScripts.begin(), true);
 
 	for (std::vector<ObjectTypes *>::iterator it =
 		m_allObjectTypeLists.begin(); it != m_allObjectTypeLists.end();
@@ -505,22 +402,10 @@ void ScriptEngine::reset(void)
 	}
 
 	{
-	BfmeNamedRevealVectorLayout *raw =
-		(BfmeNamedRevealVectorLayout *)&m_namedReveals;
-	NamedReveal *first = raw->m_start;
-	NamedReveal *last = raw->m_finish;
-	NamedReveal *newEnd = _STL::__copy_ptrs(
-		last, last, first, _STL::__false_type());
-
-	for (NamedReveal *it = newEnd; it != last; ++it) {
-		Rva00348430MemberCleanup name(&it->m_name);
-		Rva00348430MemberCleanup waypoint(&it->m_waypoint);
-		it->m_player.~AsciiString();
+		ScopedStringRelease none(0);
 	}
-	raw->m_finish = newEnd;
-}
-
-	clearNamedObjectVector(m_namedObjects);
+	m_namedReveals.clear();
+	m_namedObjects.clear();
 
 	m_completedVideo.clear();
 	m_uiInteractions.clear();
@@ -536,13 +421,13 @@ void ScriptEngine::reset(void)
 		m_completedUpgrades[i].clear();
 	}
 
-	j_0001c5df();
+	rva0034f950ReleaseBfmeTable();
 
 	for (Int i = 0; i < 256; ++i)
-		resetAttackPriorityInfo(&m_attackPriorityInfo[i]);
+		m_attackPriorityInfo[i].resetOwnedObject();
 
 	for (Int i = 0; i < 32; ++i)
-		clearObjectTypeCount(&m_objectCounts[i]);
+		m_objectCounts[i].clear();
 
 	m_toppleDirections.clear();
 }
