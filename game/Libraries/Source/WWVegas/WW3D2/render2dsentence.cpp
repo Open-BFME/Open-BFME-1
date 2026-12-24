@@ -106,31 +106,20 @@ FontCharsClassGdiState::FontCharsClassGdiState() :
 //	Render2DSentenceClass
 //
 ////////////////////////////////////////////////////////////////////////////////////
-// ??0Render2DSentenceClass@@QAE@XZ present-unmatched
-Render2DSentenceClass::Render2DSentenceClass (void) :
-	Font (NULL),
-	Location (0.0F,0.0F),
-	Cursor (0.0F,0.0F),
-	TextureOffset (0, 0),
-	TextureStartX (0),
-	CurSurface (NULL),
-	CurrTextureSize (0),
-	MonoSpaced (false),
-	IsClippedEnabled (false),
-	ClipRect (0, 0, 0, 0),
-	BaseLocation (0, 0),
-	LockedPtr (NULL),
-	LockedStride (0),
-	TextureSizeHint (0),
-	WrapWidth (0),
-	Centered (false),
-	DrawExtents (0, 0, 0, 0),
-	ParseHotKey( false ),
-	useHardWordWrap( false)
-{
-	Shader = Render2DClass::Get_Default_Shader ();
-	return ;
-}
+// The removed body was the only emitter of the vector constructors (and, through
+// their vtables, the virtual members) and of Vector2i(int, int); keep them emitted.
+// The element structs are private: only an explicit instantiation may name them.
+template DynamicVectorClass<Render2DClass *>::DynamicVectorClass(unsigned, Render2DClass *const *);
+// ??$forceRender2DSentenceVector@V?$DynamicVectorClass@USentenceDataStruct@Render2DSentenceClass@@@@@@YAPAXXZ absent-from-retail
+// ??$forceRender2DSentenceVector@V?$DynamicVectorClass@UPendingSurfaceStruct@Render2DSentenceClass@@@@@@YAPAXXZ absent-from-retail
+// ??$forceRender2DSentenceVector@V?$DynamicVectorClass@URendererDataStruct@Render2DSentenceClass@@@@@@YAPAXXZ absent-from-retail
+template <class V> void *forceRender2DSentenceVector() { return new V; }
+template void *forceRender2DSentenceVector<DynamicVectorClass<Render2DSentenceClass::SentenceDataStruct> >();
+template void *forceRender2DSentenceVector<DynamicVectorClass<Render2DSentenceClass::PendingSurfaceStruct> >();
+template void *forceRender2DSentenceVector<DynamicVectorClass<Render2DSentenceClass::RendererDataStruct> >();
+// ?forceRender2DSentenceVector2iCtor@@YA?AVVector2i@@HH@Z absent-from-retail
+Vector2i forceRender2DSentenceVector2iCtor(int x, int y) { return Vector2i(x, y); }
+// ??0Render2DSentenceClass@@QAE@XZ: retail body 0x00940BF0 lives in game/Libraries/Source/WWVegas/WW3D2/Render2DSentenceClass_ctor.cpp; the Zero Hour body here was a second strong definition.
 
 
 ////////////////////////////////////////////////////////////////////////////////////
@@ -569,99 +558,11 @@ Render2DSentenceClass::Record_Sentence_Chunk (void)
 //	Allocate_New_Surface
 //
 ////////////////////////////////////////////////////////////////////////////////////
-void
-// ?Allocate_New_Surface@Render2DSentenceClass@@AAEXPBG_N@Z present-unmatched
-Render2DSentenceClass::Allocate_New_Surface (const WCHAR *text, bool justCalcExtents)
-{
-	if (!justCalcExtents)
-	{
-		//
-		//	Unlock the last surface (if necessary)
-		//
-		if (LockedPtr != NULL) {
-			CurSurface->Unlock ();
-			LockedPtr = NULL;
-		}
-	}
-
-	//
-	// Calculate the width of the text
-	//	
-	int text_width = 0;
-	for (int index = 0; text[index] != 0; index ++) {
-		text_width += Font->Get_Char_Spacing (text[index]);
-	}
-	
-	int char_height = Font->Get_Char_Height ();
-
-	//
-	//	Find the best texture size for the remaining text
-	//
-	CurrTextureSize = 256;
-	int best_tex_mem_usage = 999999999;
-	for (int pow2 = 6; pow2 <= 8; pow2 ++) {		
-		
-		int size					= 1 << pow2;
-		int row_count			= (text_width / size) + 1;
-		int rows_per_texture	= size / (char_height + 1);
-		
-		//
-		//	Can we even fit one character on this texture?
-		//
-		if (rows_per_texture > 0) {			
-
-			//
-			//	How many textures (at this size) would it take to render
-			// the remaining text?
-			//
-			int texture_count	= row_count / rows_per_texture;
-			texture_count		= max (texture_count, 1);
-
-			//
-			//	Is this the best usage of texture memory we've found yet?
-			//
-			int texture_mem_usage = (texture_count * size * size);
-			if (texture_mem_usage < best_tex_mem_usage) {
-				CurrTextureSize		= size;
-				best_tex_mem_usage	= texture_mem_usage;
-			}
-		}
-	}
-
-	//
-	//	Use whichever is larger, the hint or the calculated size
-	//
-	CurrTextureSize = max (TextureSizeHint, CurrTextureSize);
-
-	if (!justCalcExtents)
-	{
-		//
-		//	Release our extra hold on the old surface
-		//
-		REF_PTR_RELEASE (CurSurface);
-
-		//
-		//	Create the new surface
-		//	
-		CurSurface = NEW_REF (SurfaceClass, (CurrTextureSize, CurrTextureSize, WW3D_FORMAT_A4R4G4B4));
-		WWASSERT (CurSurface != NULL);
-		CurSurface->Add_Ref ();
-
-		//
-		//	Add this surface to our list
-		//
-		PendingSurfaceStruct surface_info;
-		surface_info.Surface = CurSurface;
-		PendingSurfaces.Add (surface_info);
-	}
-
-	//
-	//	Reset to the upper left corner
-	//
-	TextureOffset.Set (0, 0);
-	TextureStartX = 0;	
-	return ;
-}
+// ?Allocate_New_Surface@Render2DSentenceClass@@AAEXPBG_N@Z: retail body 0x00941A00 lives in game/Libraries/Source/WWVegas/WW3D2/Render2DSentenceClass_Allocate_New_Surface.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+typedef DynamicVectorClass<Render2DClass *> ForceRender2DClassVector;
+// ?forceAssignRender2DClassVector@@YAPAXXZ absent-from-retail
+void *forceAssignRender2DClassVector() { ForceRender2DClassVector &(ForceRender2DClassVector::*f)(const ForceRender2DClassVector &) = &ForceRender2DClassVector::operator=; return *(void **)&f; }
 
 float FindStartingXPos( const WCHAR *text )
 {

@@ -103,78 +103,16 @@ W3DDisplayStringManager::~W3DDisplayStringManager( void )
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/W3DDisplayStringManager_postProcessLoadMethodThunk.cpp
-// ?postProcessLoad@W3DDisplayStringManager@@UAEXXZ present-unmatched
-void W3DDisplayStringManager::postProcessLoad( void )
-{
-	// Get the font.
-	GameFont *font = TheFontLibrary->getFont(
-		TheDrawGroupInfo->m_fontName,
-		TheDrawGroupInfo->m_fontSize,
-		TheDrawGroupInfo->m_fontIsBold );
-	
-	for (Int i = 0; i < MAX_GROUPS; ++i) 
-	{
-		m_groupNumeralStrings[i] = newDisplayString();
-		m_groupNumeralStrings[i]->setFont(font);
-
-#ifdef KRIS_BRUTAL_HACK_FOR_AIRCRAFT_CARRIER_DEBUGGING
-		UnicodeString displayNumber;
-		displayNumber.format( L"%d", i);
-		m_groupNumeralStrings[i]->setText( displayNumber );
-#else
- 		AsciiString displayNumber;
- 		displayNumber.format("NUMBER:%d", i);
- 		m_groupNumeralStrings[i]->setText(TheGameText->fetch(displayNumber));
-#endif
-	}
-
-	m_formationLetterDisplayString = newDisplayString();
-	m_formationLetterDisplayString->setFont(font);
-	AsciiString displayLetter;
-	displayLetter.format("LABEL:FORMATION");
-	m_formationLetterDisplayString->setText(TheGameText->fetch(displayLetter));
-
-
-}
+// ?postProcessLoad@W3DDisplayStringManager@@UAEXXZ: retail body 0x006F5890 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayStringManager_postProcessLoadMethodThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Allocate a new display string and tie it to the master list so we
 	* can keep track of it */
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayStringManagerNewDisplayString.cpp
-// ?newDisplayString@W3DDisplayStringManager@@UAEPAVDisplayString@@XZ present-unmatched
-DisplayString *W3DDisplayStringManager::newDisplayString( void )
-{
-	DisplayString *newString = newInstance(W3DDisplayString);
-
-	// sanity
-	if( newString == NULL )
-	{
-
-		DEBUG_LOG(( "newDisplayString: Could not allcoate new W3D display string\n" ));
-		assert( 0 );
-		return NULL;
-
-	}  // end if
-
-	// assign a default font
-	if (TheGlobalLanguageData && TheGlobalLanguageData->m_defaultDisplayStringFont.name.isNotEmpty())
-	{
-		newString->setFont(TheFontLibrary->getFont(
-			TheGlobalLanguageData->m_defaultDisplayStringFont.name,
-			TheGlobalLanguageData->m_defaultDisplayStringFont.size,
-			TheGlobalLanguageData->m_defaultDisplayStringFont.bold) );
-	}
-	else
-		newString->setFont( TheFontLibrary->getFont( AsciiString("Times New Roman"), 12, FALSE ) );
-
-	// link string to list
-	link( newString );
-
-	// return our new string
-	return newString;
-
-}  // end newDisplayString
+// ?newDisplayString@W3DDisplayStringManager@@UAEPAVDisplayString@@XZ: retail body 0x006F5A90 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayStringManagerNewDisplayString.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of this inline row; keep it emitted.
+// ?forceW3DDisplayStringPoolDelete@@YAPAXXZ absent-from-retail
+void *forceW3DDisplayStringPoolDelete() { void (*f)(void *, W3DDisplayString::W3DDisplayStringMagicEnum) = &W3DDisplayString::operator delete; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 /** Remove a display string from the master list and delete the data */
