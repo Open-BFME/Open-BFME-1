@@ -29,7 +29,7 @@ struct Rva00899560Pool;
 // Apt/Apt.cpp); g_rva8CD130IdleHook was only a pin.
 extern Rva00899560Pool *g_rva01337810GcRoots;
 #define g_rva8CD130IdleHook g_rva01337810GcRoots
-extern void d_00894380();
+void Rva00894380();
 extern void d_00891fa0();
 extern void d_00896710();
 extern void d_008a15f0();
@@ -92,7 +92,7 @@ void bfmeRva00894660(unsigned elapsed)
 {
     Rva008947A0Elem entries[96];
     g_rva00893030Manager->rva00892F00(entries, 96);
-    if (g_bfme1017I) d_00894380();
+    if (g_bfme1017I) Rva00894380();
     else
     {
         Rva00894660Value *value = currentRva00894660Value();
@@ -112,5 +112,212 @@ void bfmeRva00894660(unsigned elapsed)
     {
         ((void (__cdecl *)(bool))j_00897470)(false);
         g_rva0133780C = 0;
+    }
+}
+
+// Playback of a saved input file, frame by frame.  From here on only
+// Rva00894380 uses these views.
+#include <string.h>
+
+extern "C" int __cdecl sprintf(char *, const char *, ...);
+
+struct StringBlock00894380 { unsigned short refs, length, capacity, flags; char text[1]; };
+struct StringPool00894380 { void *unused; void (__cdecl *free)(void *); };
+struct BfmeStringPool3AF0;
+extern BfmeStringPool3AF0 *g_bfmeStringPool1284;
+
+class BfmeStrVKI
+{
+public:
+    BfmeStrVKI(const char *text) { bfmeSetVKI(text); }
+    void bfmeSetVKI(const char *);
+    ~BfmeStrVKI()
+    {
+        StringBlock00894380 *block = m_block;
+        if (--block->refs == 0)
+            ((StringPool00894380 *)g_bfmeStringPool1284)->free(block);
+    }
+    StringBlock00894380 *m_block;
+};
+
+// One checkpoint: a name and its state.  States 4 and 2 are settled.
+struct Item00894380
+{
+    StringBlock00894380 *m_name;
+    int m_state;
+};
+
+// Open BFME 2's checked iterators; retail compiles the checks out.
+class PlaybackIterator
+{
+public:
+    Item00894380 *m_cur, *m_first, *m_last;
+
+    PlaybackIterator(Item00894380 *cur, Item00894380 *first, Item00894380 *last)
+        : m_cur(cur), m_first(first), m_last(last) {}
+    PlaybackIterator &operator++() { ++m_cur; return *this; }
+    Item00894380 &operator*() { return *m_cur; }
+    bool operator!=(const PlaybackIterator &other) { return m_cur != other.m_cur; }
+};
+
+class PlaybackRange
+{
+    Item00894380 *m_first, *m_last;
+
+public:
+    PlaybackRange(Item00894380 *first, Item00894380 *last) : m_first(first), m_last(last) {}
+    PlaybackIterator begin() { return PlaybackIterator(m_first, m_first, m_last); }
+    PlaybackIterator end() { return PlaybackIterator(m_last, m_first, m_last); }
+};
+
+class List00894380
+{
+public:
+    int m_count;
+    int m_capacity;
+    Item00894380 *m_items;
+
+    void rva008941A0(const BfmeStrVKI &name);
+    PlaybackIterator begin() { return PlaybackRange(m_items, m_items + m_count).begin(); }
+    PlaybackIterator end() { return PlaybackRange(m_items, m_items + m_count).end(); }
+
+    bool allSettled()
+    {
+        for (PlaybackIterator it = begin(); it != end(); ++it)
+            if ((*it).m_state != 4 && (*it).m_state != 2)
+                return false;
+        return true;
+    }
+
+    // The same test over plain pointers.  Retail colours the two copies
+    // differently: here the end is a fresh value of each round.
+    Item00894380 *endPointer() const
+    {
+        Item00894380 *first = m_items, *last = m_items + m_count;
+        return last;
+    }
+    bool allSettledByPointer()
+    {
+        Item00894380 *item = begin().m_cur;
+        for (Item00894380 *last; last = endPointer(), item != last; ++item)
+            if (item->m_state != 4 && item->m_state != 2)
+                return false;
+        return true;
+    }
+};
+
+extern void d_008941a0();
+typedef void (List00894380::*ListCall00894380)(const BfmeStrVKI &);
+inline void List00894380::rva008941A0(const BfmeStrVKI &name)
+{
+    (this->*memberCall<ListCall00894380>(d_008941a0))(name);
+}
+
+class BfmeJ1017 { public: void bfmeInsert(unsigned word); };
+
+struct Record00894380 { int value; int kind; };
+
+extern void (__cdecl *g_bfmeSlot06VB)(void);
+extern void (__cdecl *g_bfmeSlot05VB)(void);
+static __forceinline void Rva00891FA0SendText(const char *text)
+{
+    ((void (__cdecl *)(const char *))g_bfmeSlot06VB)(text);
+}
+static __forceinline void Rva00891FA0SendRecord(Record00894380 *record, int size)
+{
+    ((void (__cdecl *)(Record00894380 *, int))g_bfmeSlot05VB)(record, size);
+}
+
+// The playback state at 0x013377DC.
+struct SavedInputPlayback
+{
+    char *m_inputs;
+    char *m_cursor;
+    int m_size;
+    int m_unknown0C;
+    unsigned m_tick;
+    List00894380 *m_checkpoints;
+};
+#define thePlayback (*(SavedInputPlayback *)&g_bfme1017I)
+
+// ?Rva00894380@@YAXXZ
+// Open BFME 2: Code/Libraries/Source/Apt/Apt.cpp, Rva006CEC90Tick.
+void Rva00894380()
+{
+    unsigned target = thePlayback.m_tick + 1;
+    while (thePlayback.m_inputs)
+    {
+        if (thePlayback.m_tick == target)
+            break;
+
+        if (thePlayback.m_checkpoints->allSettled())
+        {
+            while (true)
+            {
+                unsigned tick = *(unsigned *)thePlayback.m_cursor;
+                if (tick > thePlayback.m_tick)
+                    break;
+                thePlayback.m_cursor += 4;
+                switch (*(unsigned char *)thePlayback.m_cursor & 3)
+                {
+                case 0:
+                case 1:
+                {
+                    unsigned word = *(unsigned *)thePlayback.m_cursor;
+                    thePlayback.m_cursor += 4;
+                    ((BfmeJ1017 *)g_bfmeHolderBU)->bfmeInsert(word);
+                    break;
+                }
+                case 2:
+                {
+                    ++thePlayback.m_cursor;
+                    const char *name = thePlayback.m_cursor;
+                    thePlayback.m_cursor += strlen(name) + 1;
+                    thePlayback.m_checkpoints->rva008941A0(BfmeStrVKI(name));
+                    break;
+                }
+                case 3:
+                    ++thePlayback.m_cursor;
+                    if (!g_rva00891FA0Ready)
+                    {
+                        char buffer[16];
+                        sprintf(buffer, "%06d", thePlayback.m_tick);
+                        Rva00891FA0SendText(buffer);
+                    }
+                    break;
+                }
+            }
+        }
+
+        if (thePlayback.m_cursor - thePlayback.m_inputs >= thePlayback.m_size)
+        {
+            thePlayback.m_inputs = 0;
+            thePlayback.m_cursor = 0;
+            if (g_rva00891FA0Ready)
+                g_rva00891FA0Ready = 0;
+            return;
+        }
+
+        Rva00894660Value *value;
+        if (thePlayback.m_checkpoints->allSettledByPointer()
+            && (value = currentRva00894660Value()) != 0 && isTickAnimation(value))
+        {
+            if (Rva00892A70(1) && g_rva00891FA0Ready)
+            {
+                char buffer[16];
+                Record00894380 record;
+                sprintf(buffer, "%06d", g_rva00891FA0Value);
+                Rva00891FA0SendText(buffer);
+                record.value = g_rva00891FA0Value;
+                record.kind = 3;
+                Rva00891FA0SendRecord(&record, 5);
+            }
+            ++thePlayback.m_tick;
+        }
+        else
+        {
+            (((Rva00896710Call *)g_bfmeTracker4310)->*memberCall<TrackerCall>(d_00896710))();
+            break;
+        }
     }
 }
