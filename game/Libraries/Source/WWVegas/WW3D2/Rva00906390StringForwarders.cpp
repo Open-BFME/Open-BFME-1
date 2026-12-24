@@ -1,5 +1,12 @@
 // cl: /O2 /Ob0
-#include "../WWLib/wwstring.h"
+class StringClass
+{
+public:
+	const StringClass &operator=(const char *text);
+
+private:
+	char *m_Buffer;
+};
 
 // Eight independent int3-bounded tail calls. Retail adjusts ecx by the
 // offset below and jumps to ILT RVA 000202E3 -> 007AF330, the witnessed

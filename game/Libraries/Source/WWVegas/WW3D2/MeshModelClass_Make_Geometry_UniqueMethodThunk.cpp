@@ -1,9 +1,26 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWDebug /Igame/Libraries/Source/WWVegas/WWSaveLoad
 // Open-BFME5: clean C++ restoration of BFME geometry-buffer uniqueness.
 
-#include "sharebuf.h"
+#include "refcount.h"
 #include "vector3.h"
 #include "vector4.h"
+
+// Declare only the copy constructor so this TU calls the canonical
+// ShareBufferClass<Vector3>/<Vector4> copy-constructor objects instead of
+// emitting colliding copies from sharebuf.h.
+template <class T>
+class ShareBufferClass : public RefCountClass
+{
+public:
+	ShareBufferClass(const ShareBufferClass &that);
+	~ShareBufferClass(void);
+
+protected:
+	T *RawBuffer;
+	T *Array;
+	int Count;
+	int Alignment;
+};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/meshmdl.h
 class MeshModelClass
