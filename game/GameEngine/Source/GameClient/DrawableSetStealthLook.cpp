@@ -34,7 +34,6 @@ extern Real GetGameClientRandomValueReal(Real low, Real high, char *file,
 // Drawable's BFME module list calls an unlabelled module vtable entry at
 // +0xE0.  Keeping all preceding entries explicit makes the call ABI honest
 // without assigning a semantic name that the retail image does not provide.
-extern "C" void __cdecl __identifier("?d_00411cd0@@YAXXZ")();
 class BfmeDrawableStealthModule
 {
 public:
@@ -97,23 +96,6 @@ public:
 	virtual void slotE0(Bool value) = 0;
 };
 
-// The call at retail +0x15B loads this Drawable as ECX and reaches the
-// existing 0x000200D1 ILT.  The private declaration reproduces the proven
-// Gen_00411DD0 member symbol without adding a new pin or inventing a name for
-// the target body.
-class Drawable;
-class Gen_00411DD0
-{
-private:
-	void bfmeChanged() {
-	 // retail body is still the gen-dump row ?d_00411cd0@@YAXXZ (no C++ row yet); call it by that defined name
-	 union { void (__cdecl *symbol)(); void (Gen_00411DD0::*member)(); } c;
-	 c.symbol = &__identifier("?d_00411cd0@@YAXXZ");
-	 (this->*c.member)();
-	}
-	friend class Drawable;
-};
-
 class Drawable
 {
 private:
@@ -141,6 +123,9 @@ private:
 public:
 	void setStealthLook(StealthLookType look, Real first, Real second,
 		Real third);
+
+protected:
+	void updateHiddenStatus(); // 0x00411CD0
 };
 
 void Drawable::setStealthLook(StealthLookType look, Real first, Real second,
@@ -195,7 +180,7 @@ void Drawable::setStealthLook(StealthLookType look, Real first, Real second,
 
 		for (BfmeDrawableStealthModule **module = m_modules; *module; ++module)
 			(*module)->slotE0(true);
-		(reinterpret_cast<Gen_00411DD0 *>(this))->bfmeChanged();
+		updateHiddenStatus();
 		BfmeDrawableStealthModule **m2 = m_modules;
 		while (*m2)
 		{
