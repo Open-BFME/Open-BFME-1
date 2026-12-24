@@ -289,7 +289,7 @@ static void getNickForMessage( GPConnection *con, GPGetInfoResponseArg *arg, voi
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/Thread/BuddyThreadCallbacks.cpp
 // ?messageCallback@BuddyThreadClass@@QAEXPAVGPConnection@@PAUGPRecvBuddyMessageArg@@@Z: retail body 0x0063C910 lives in game/GameEngine/Source/GameNetwork/GameSpy/Thread/BuddyThreadCallbacks.cpp; the Zero Hour body here was a second strong definition.
 
-// byte-exact reconstruction: game/GameEngine/Source/Common/RTS/BuddyThreadClassConnectCallbackThunk.cpp
+// byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/Thread/BuddyThreadConnectCallback.cpp
 // ?connectCallback@BuddyThreadClass@@QAEXPAVGPConnection@@PAUGPConnectResponseArg@@@Z: retail body 0x000314AD lives in game/GameEngine/Source/GameNetwork/GameSpy/Thread/BuddyThreadClassConnectCallbackThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // -----------------------

@@ -8,15 +8,12 @@ class BuddyThreadClass
 {
 public:
     void connectCallback(GPConnection *, GPConnectResponseArg *);
-};
-
-class BuddyThreadClassConnectCallbackShim
-{
-public:
-    void run(GPConnection *conn, GPConnectResponseArg *arg);
+    // The body at 0x0063E490. gp.h's GPConnection is void *; the class spelling
+    // above is only this thunk's ledger name.
+    void connectCallback(void **, GPConnectResponseArg *);
 };
 
 void BuddyThreadClass::connectCallback(GPConnection *conn, GPConnectResponseArg *arg)
 {
-    ((BuddyThreadClassConnectCallbackShim *)this)->run(conn, arg);
+    connectCallback((void **)conn, arg);
 }

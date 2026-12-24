@@ -87734,7 +87734,6 @@ name,address,notes
 ?run@BfmeSub58_ACF@@QAE_NPAX0@Z,0x00004633,pin
 ?run@BitFlagsCountInverseIntersectionShim@@QBEHABV1@@Z,0x00786BD0,BitFlags countInverseIntersection incremental-link thunk target through a TU-local forwarding shim
 ?run@BitFlagsHFCountInverseIntersectionShim@@QBEHABV1@@Z,0x00421830,BitFlags@117 countInverseIntersection incremental-link thunk target through a TU-local forwarding shim
-?run@BuddyThreadClassConnectCallbackShim@@QAEXPAVGPConnection@@PAUGPConnectResponseArg@@@Z,0x0063E490,BuddyThreadClass connectCallback incremental-link thunk target through a TU-local forwarding shim
 ?run@BuddyThreadClassErrorCallbackShim@@QAEXPAVGPConnection@@PAUGPErrorArg@@@Z,0x0063D210,BuddyThreadClassErrorCallbackShim incremental-link thunk target through a TU-local forwarding shim
 ?run@BuddyThreadClassMessageCallbackShim@@QAEXPAVGPConnection@@PAUGPRecvBuddyMessageArg@@@Z,0x0063C910,BuddyThreadClass messageCallback incremental-link thunk target through a TU-local forwarding shim
 ?run@BuddyThreadClassRequestCallbackShim@@QAEXPAVGPConnection@@PAUGPRecvBuddyRequestArg@@@Z,0x0063CA60,BuddyThreadClass requestCallback incremental-link thunk target through a TU-local forwarding shim
@@ -92441,6 +92440,23 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0SpecialPowerUpdateModule@@QAE@PAVThing@@PBVModuleData@@@Z,0x0001DD40,base constructor called by DeflectSpecialPower SiegeDeploySpecialPower SiegeDeployHordeSpecialPower and WeaponModeSpecialPowerUpdate; the retail thunk table CONFIRMS the name
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+?grouping@?$moneypunct@D$00@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x00838460,STLport 4.5.3 moneypunct char true grouping(); called by money_get do_get(string&) 0083CB60
+?curr_symbol@?$moneypunct@D$00@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x00838480,STLport 4.5.3 moneypunct char true curr_symbol(); called by money_get do_get(string&) 0083CB60
+?positive_sign@?$moneypunct@D$00@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x008384A0,STLport 4.5.3 moneypunct char true positive_sign(); called by money_get do_get(string&) 0083CB60
+?negative_sign@?$moneypunct@D$00@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x008384C0,STLport 4.5.3 moneypunct char true negative_sign(); called by money_get do_get(string&) 0083CB60
+?grouping@?$moneypunct@D$0A@@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x008384E0,STLport 4.5.3 moneypunct char false grouping(); called by money_get do_get(string&) 0083CB60
+?curr_symbol@?$moneypunct@D$0A@@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x00838500,STLport 4.5.3 moneypunct char false curr_symbol(); called by money_get do_get(string&) 0083CB60
+?positive_sign@?$moneypunct@D$0A@@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x00838520,STLport 4.5.3 moneypunct char false positive_sign(); called by money_get do_get(string&) 0083CB60
+?negative_sign@?$moneypunct@D$0A@@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x00838540,STLport 4.5.3 moneypunct char false negative_sign(); called by money_get do_get(string&) 0083CB60
+?_M_insert_aux@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEPADPADD@Z,0x0082FE50,STLport 4.5.3 narrow basic_string insert helper; called by money_get do_get(string&) 0083CB60
+?grouping@?$moneypunct@G$00@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x0083A340,STLport 4.5.3 moneypunct wide true grouping(); called by money_get do_get(wstring&) 0083D930
+?curr_symbol@?$moneypunct@G$00@_STL@@QBE?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@XZ,0x0083A360,STLport 4.5.3 moneypunct wide true curr_symbol(); called by money_get do_get(wstring&) 0083D930
+?positive_sign@?$moneypunct@G$00@_STL@@QBE?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@XZ,0x0083A380,STLport 4.5.3 moneypunct wide true positive_sign(); called by money_get do_get(wstring&) 0083D930
+?negative_sign@?$moneypunct@G$00@_STL@@QBE?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@XZ,0x0083A3A0,STLport 4.5.3 moneypunct wide true negative_sign(); called by money_get do_get(wstring&) 0083D930
+?grouping@?$moneypunct@G$0A@@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ,0x0083A3C0,STLport 4.5.3 moneypunct wide false grouping(); called by money_get do_get(wstring&) 0083D930
+?curr_symbol@?$moneypunct@G$0A@@_STL@@QBE?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@XZ,0x0083A3E0,STLport 4.5.3 moneypunct wide false curr_symbol(); called by money_get do_get(wstring&) 0083D930
+?positive_sign@?$moneypunct@G$0A@@_STL@@QBE?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@XZ,0x0083A400,STLport 4.5.3 moneypunct wide false positive_sign(); called by money_get do_get(wstring&) 0083D930
+?negative_sign@?$moneypunct@G$0A@@_STL@@QBE?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@XZ,0x0083A420,STLport 4.5.3 moneypunct wide false negative_sign(); called by money_get do_get(wstring&) 0083D930
 ?_M_insert_overflow@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@IAEXPAURva002E1520Record@@ABU3@ABU__false_type@2@I_N@Z,0x0001B8AB,ILT to the vector insert-overflow body at 0x002E1DA0; full-vector arm of push_back at 0x002E22F0 +0x1ed
 ?reserve@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@QAEXI@Z,0x000430F4,ILT to the vector reserve body at 0x002E1A90; 0x002E22F0 +0x6e passes the record count
 ?rva003AD410@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x0002BA62,abi-view=?dup_003ad410@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD410; called by the loop at 0x003AE490 on each 32-byte entry

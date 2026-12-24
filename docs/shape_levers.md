@@ -5555,3 +5555,62 @@ Verified sources: game/Libraries/Source/COM/ComInvokeError.cpp (7f066038212c) an
 ### Inline without a real emission root can emit nothing (2026-11-21)
 
 The three small ComUtil functions demonstrate the limit of the preceding inline technique. Under VS2003 /O2 /G6 /Ob2 /EHsc /DNDEBUG /MD, normal out-of-line definitions reproduce all144 bytes and the used original VARIANT API but change original ANY2 to NODUPLICATES. With the original whole member still needed, both object orders failLNK2005/LNK1169. Adding ordinary inline produces no runtime sections or function symbols. A real source emission context is required; neither a raw byte match nor a forced emitter fixes this. No candidate source/header is installed. Evidence: targets/game/reverse/attempt_support/20261121-comutil-natural-emission/BLOCKER_HANDOFF.md.
+
+## Which duplicate `return` block survives: tail `if/else` returns versus a ternary (2026-12-23)
+
+Mismatch: every instruction matched, but `if (x) return 0;` jumps went to the
+first `return 0` block of the function where retail used the last one, and one
+case shared a different block. Reordering the cases moved the targets without
+ever reaching retail.
+
+Change: end the function with one return statement,
+`return IsWindowUnicode(h) ? DefWindowProcW(...) : DefWindowProcA(...);`, in
+place of `if (IsWindowUnicode(h)) return DefWindowProcW(...); else return
+DefWindowProcA(...);`. An inline helper called in a single return does the same.
+
+Effect: 523 differing bytes to 0 at `0x0005CC20` (`game/GameEngineDevice/Source/Win32Device/Common/WndProc.cpp`, MSVC
+7.1, `/O2 /EHsc`, switch inside a `try`). The shared return blocks flip from
+first-in-source to last-in-source. Not tested on other functions. When only
+return-block targets differ, look at the function's last return before
+permuting its cases.
+
+## Callee visibility decides tag stores and which value gets the register (2026-12-23)
+
+`money_get<char>::do_get(string&)` 0x0083CB60 (2784 B) and `money_get<wchar_t>::do_get(wstring&)` 0x0083D930
+(2792 B), VC7.1 `/O2 /MD /EHsc /D_STLP_USE_STATIC_LIB`, both the unedited vendored `_monetary.c` template:
+
+- `string = string` ends in `_M_assign_dispatch(f, l, __false_type())`. When VC7.1 can see that the callee ignores
+  the tag it drops `mov byte [tag],0`, and retail keeps it. Declaring the member as a body-less explicit
+  specialization is an internal compiler error (C1001). Calling the member through a local member pointer compiles
+  to the same direct call and keeps the store.
+- In the wide body, `equal` and `_M_getc` with `noinline` bodies left the frame 4 bytes short, held the loop index in
+  EDI and reloaded the `iostate &` at each use (332 differing lines). Declaring either one without a body gave retail
+  exactly: `iostate &` in EBP, loop index in memory, frame 0xA0. The narrow twin needs the visible bodies.
+- When a library body has the right calls but the wrong registers, toggle each `noinline` callee between
+  "defined" and "declared only" before trying source changes.
+
+## Frame a few bytes too big, spills not sharing slots with address-taken locals: make the callee bodies visible (2026-12-23)
+
+Pathfinder::patchPath (0x003EC120, 1553 B) had every instruction right but an
+0x80 frame against 0x78, and about 1,400 scope variants never gave 0x78. Two
+callees take the address of a short-lived ICoord2D: `worldToCell` (0x003D7EC0)
+and `bfmeAcquirePathfindCellInfo` (0x003D7DB0). While either is opaque, VC7.1
+keeps the temporary alive to the end and gives later spills their own slots.
+With both authentic bodies in the unit as `inline __declspec(noinline)`, the
+spills reuse the temporaries and the frame is exact. Measured: neither visible
+0x88, one visible 0x7C to 0x90, both 0x78 (0 bytes differing). Try this before a
+scope sweep whenever retail overlays a local whose address went to a function of
+the same original file.
+
+The same lever fixed GiantBirdAIUpdate::update (0x002C1D80): the address-taken
+`goal` shares its slot only with `Thing::bfmeRelativeAngleTo` visible.
+
+## `mov eax,[eax+4]; jmp; mov eax,0F423Fh; cmp ...` that ours threads past the switch: read the ID through a second inline (2026-12-23)
+
+`getCurrentStateID()` is `m_currentState ? m_currentState->getID() : 999999`.
+With the field read written in place of `getID()`, VC7.1 threads the constant
+arm straight to the comparison it fails, so the 999999 arm never rejoins. With
+`getID()` as its own inline the arms rejoin before the first compare, as retail.
+0x002C1D80 went from 1019 to 1015 bytes on that change alone; 0x002BC870 was
+matched with the same spelling. The order of the arms and head spellings tried
+(8 heads by 12 arm orders) did not matter to it.
