@@ -2679,6 +2679,10 @@ public:
 	virtual void slot_154() = 0;
 	virtual Bool isDisconnectedAfterGameStart( Int *reason ) const = 0;
 };
+// A use of v that leaves no code behind: the test and both arms disappear.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(v) { if (v) _ReadWriteBarrier(); else _ReadWriteBarrier(); }
 //-------------------------------------------------------------------------------------------------
 /** Initialize the Lan Game Options Menu */
 //-------------------------------------------------------------------------------------------------
@@ -2739,6 +2743,7 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 	GameSpyStagingRoom *game = ((BfmeWolInitInfo *)TheGameSpyInfo)->getCurrentStagingRoom();
 	GameSpyGameSlot *hostSlot = game->getGameSpySlot(0);
 	hostSlot->setAccept();
+	KEEP_USE(game);	// one more use of game gives retail's edi for hostSlot and esi for the loop index
 	if (((BfmeWolInitInfo *)TheGameSpyInfo)->amIHost())
 	{
 		OptionPreferences natPref;
@@ -2815,14 +2820,14 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 			buttonMapStartPosition[i]->winEnable(FALSE);
 
 		}
-		buttonStart->winSetText(TheGameText->fetch("GUI:Accept"));
+		buttonStart->GameWindow::winSetText(TheGameText->fetch("GUI:Accept"));
 		buttonStart->winEnable( FALSE );
 		buttonSelectMap->winEnable( FALSE );
 		initialAcceptEnable = FALSE;
 	}
 
 	// Show the Menu
-	layout->hide( FALSE );
+	((BfmeVirtualHideLayout *)layout)->hide( FALSE );
 
 	// Make sure the text fields are clear
 	GadgetListBoxReset( listboxGameSetupChat );
