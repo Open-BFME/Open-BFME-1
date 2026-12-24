@@ -1,5 +1,7 @@
 # Playback end-pointer materialization at 0x00894380
 
+**Resolved.** The body is byte-exact C++ in `game/Libraries/Source/Apt/AptTick00894660.cpp`, beside its caller. The first traversal is the checked iterator loop of Open BFME 2. The second runs over plain pointers and computes its end into a variable of the `for` header; that gives retail's mov/add and its eax cursor. The sections below record the state before that.
+
 This is a partial reconstruction, not a source recovery. The tested base is `1b92bf95c6137171818e686b5b9354fe6284c7f4`, using `gpt-6.1-sol` and the repository's MSVC 7.1 toolchain. The retained bank initially emitted 728 bytes with 205 relocation-masked differences. Its complete raw probe is build/apt00894380/000-bank-probe.log. Trial sources, objects, measurements and unedited probe outputs are preserved under build/apt00894380/ and the referenced build/shape_search/ directories. No synchronization, Git write, new pin or shared declaration change was made.
 
 ## New hypothesis and measured improvement
