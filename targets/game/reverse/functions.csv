@@ -37026,7 +37026,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_002440e0@@YAXXZ,,0x002440E0,1147,game/gen_asm/d_002439f0.asm,matched,gen-dump;ghidra=FUN_006440e0
 ?d_00245bf0@@YAXXZ,,0x00245BF0,1762,game/gen_asm/d_002310f0.asm,matched,gen-dump;carved start=rel32-call/jmp end=ret+int3 callers=1
 ?d_00246490@@YAXXZ,,0x00246490,551,game/gen_asm/d_002310f0.asm,matched,gen-dump;carved start=rel32-call/jmp end=ret+int3 callers=1
-?d_00246850@@YAXXZ,,0x00246850,95,game/gen_asm/d_002439f0.asm,matched,gen-dump;ghidra=FUN_00646850
 ?d_002475a0@@YAXXZ,,0x002475A0,1814,game/gen_asm/d_002310f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_006475a0
 ?d_00247fd0@@YAXXZ,,0x00247FD0,2045,game/gen_asm/d_002310f0.asm,matched,gen-dump;carved start=rel32-call/jmp end=jmp+int3 callers=1
 ?d_0024c010@@YAXXZ,,0x0024C010,508,game/gen_small/dumps_000.cpp,matched,gen-dump;ghidra=FUN_0064c010
@@ -173470,3 +173469,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?dup_00032FD3@@YAXXZ,,0x00032FD3,5,game/gen_small/thunks_024.cpp,matched,gen-thunk;object-symbol=??1?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@XZ;C++ alias;ILT thunk to the 124B set<int> tree destructor at 0x006360C0
 ?winSetOwner@GameWindow@@QAEHPAV1@@Z,,0x00478D80,22,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,object-symbol=?winSetOwner@GameWindow@@QAEHPAV1@@Z;C++ alias;retail owner setter reached through ILT 0x00047230; BFME_WIN_AT +0x44 spelling matches winGetOwner
 ?evaluateRva00329E00@ScriptConditions@@IAE_NPAVParameter@@@Z,,0x00329E00,338,game/GameEngine/Source/GameLogic/ScriptEngine/Rva00329E00Condition.cpp,matched,Native C++ condition on one named unit: idle and damaged within 25 frames and unable to answer the attacker; name unproven;model=claude-opus-5-6;host=vm
+?resize@?$vector@URva00244A80Element@@V?$allocator@URva00244A80Element@@@_STL@@@_STL@@QAEXIURva00244A80Element@@@Z,,0x00246850,95,game/Libraries/Source/WWVegas/WWLib/Rva00246850VectorResize.cpp,matched,STLport vector resize with a by-value 28-byte element; empty inline destructor;model=claude-opus-5-6;host=vm
