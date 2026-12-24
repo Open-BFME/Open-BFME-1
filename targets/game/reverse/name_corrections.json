@@ -23510,5 +23510,15 @@
   "after_sha256": "64ceb3ff747c71eac81c2f387543c272e4d603ce2ebb17f60e422dbef288b611",
   "evidence": "targets/game/reverse/identity_evidence/00273f90-002ff430-008961e0-range-pairs.md",
   "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0042a270.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/ParticleSystemFXNuggetReallyDoFX.cpp",
+  "old_name": "reallyDoFX",
+  "new_name": "rva0042A270",
+  "before_sha256": "50c10a7059ce2a4a2435fa682ee9363aca71408d1db0abc1d5a0da7e0200e1f3",
+  "after_sha256": "86d65081e4aece11c75370ebe4649af68ad04c46fc35714d192e3235a456dd39",
+  "evidence": "targets/game/reverse/identity_evidence/0042a270-particle-nugget-name.md",
+  "reason": "the thunk table contradicts reallyDoFX with a struct Coord3D; the row and the pin have an address-derived name"
  }
 ]
