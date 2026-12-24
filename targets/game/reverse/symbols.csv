@@ -92422,5 +92422,9 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?rva00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called at 0x006A56A0 +0x65 on PlayingAudio references
 ?insert@Rva003C0E60Owner@@QAEXURva000E95A0Value@@@Z,0x0000e21e,list insert of the score record called by 0x00575B70 at this ILT
 ?number@Rva00573580Lookup@@QAE?AVAsciiString@@H@Z,0x0000fd3a,numbered label lookup called by the score screen body 0x00575B70 at this ILT
+?rva006C9270@BaseHeightMapRenderObjClass@@QAEXXZ,0x00040AA2,ILT to 0x006C9270; HeightMap draw 0x006D3480 loads this into ecx before each call
+?rva006D2660@Rva006D2660Owner@@QBE?AVTextureHandle@@XZ,0x00011B9E,abi-view=?bfmeGet@Gen_006D2660@@QBE?AVBfmeHandleCX@@XZ;TextureHandle spelling of the owning handle return
+?rva006DA2D0@Rva006DA2D0Buffer@@QAEXPAVCameraClass@@_NABVTextureHandle@@@Z,0x0002D295,ILT to 0x006DA2D0; called by 0x006D3480 on the object at +0x30B0; ret 0xC
+?rva00702920@Rva00702920Buffer@@QAEXAAVRenderInfoClass@@@Z,0x00021B9D,ILT to 0x00702920; called by 0x006D3480 on the object at +0x309C with the render info; ret 4
 ?rva009272e0@Rva009272E0Mesh@@QAEPBVVector3@@H@Z,0x009272E0,vertex normal array getter called by 0x00734CB0; returns the array in EAX; ret 4
 ?value@Rva000E95A0Owner@@QAE?AURva000E95A0Value@@XZ,0x0004055c,score record copy returned by value; called by 0x00575B70 at this ILT
