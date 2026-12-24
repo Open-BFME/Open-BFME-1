@@ -5,6 +5,7 @@
 // PathfinderLineQueries.cpp.
 //
 //   0x003DB640, 226 bytes   lineBlocked
+//   0x003E5640, 379 bytes   both isLinePassable
 //
 // Each record starts with the pathfinder and the object, carries a default
 // initialised cell state, fills its own move check from the object's template
@@ -161,4 +162,48 @@ Rva003DB640Info::Rva003DB640Info(Pathfinder *pathfinder, Object *obj, Int validS
 	m_state.m_radius = 0;
 	m_state.m_mode = 12;
 	m_state.m_centerInCell = true;
+}
+
+class Rva003E5640Info
+{
+public:
+	Rva003E5640Info(Pathfinder *pathfinder, Object *obj, Int validSurfaces,
+		bool considerTransient, bool isCrusher, bool restrictSurfaces, bool allowPinched);
+
+	Pathfinder *m_pathfinder;
+	Object *m_obj;
+	bool m_isCrusher;
+	LineCellState m_state;					// +0x0C
+	Int m_unknown40[2];
+	PathfindMoveCheck m_moveCheck;			// +0x48
+	bool m_allowPinched;
+	bool m_unknown55;
+};
+
+// ??0Rva003E5640Info@@QAE@PAVPathfinder@@PAVObject@@H_N222@Z
+Rva003E5640Info::Rva003E5640Info(Pathfinder *pathfinder, Object *obj, Int validSurfaces,
+	bool considerTransient, bool isCrusher, bool restrictSurfaces, bool allowPinched)
+	: m_pathfinder(pathfinder), m_obj(obj), m_isCrusher(isCrusher)
+{
+	Int slopeLimit = obj->getTemplate()->m_slopeLimitIndex;
+	bool canPathThroughGates = obj->getTemplate()->m_canPathThroughGates;
+	m_moveCheck.set(validSurfaces, !canPathThroughGates, obj->bfmeIsComputerControlled(), slopeLimit - 1);
+	m_allowPinched = allowPinched;
+	m_unknown55 = false;
+	m_state.m_moveCheck = m_moveCheck;
+
+	m_state.m_unknown11 = considerTransient;
+	m_state.m_mode = 13;
+	if (!(restrictSurfaces && (obj->getTemplate()->m_flagsC8 & 0x800) != 0))
+		m_state.m_mode = 15;
+	m_state.m_ignoredObstacle = m_obj->getAI() ? m_obj->getAI()->getIgnoredObstacleID() : 0;
+
+	Object *checkedObj = m_obj;
+	if (checkedObj->getTemplate()->m_flagsD4 & 0x1000)
+	{
+		m_state.m_radius = 1;
+		m_state.m_centerInCell = true;
+	}
+	else
+		m_pathfinder->getRadiusAndCenter(checkedObj, m_state.m_radius, m_state.m_centerInCell);
 }
