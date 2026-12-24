@@ -136,3 +136,12 @@ scratch and EDX as destination while keeping shape 1.000 would close the two
 clusters; twenty measured forms, including five `_ReadWriteBarrier`
 placements, do not. If a future session finds such a form, it can supersede
 this dump with a real C++ conversion.
+
+## Closed: C++ conversion (2026-12-24)
+
+The dump is superseded by
+`game/GameEngine/Source/GameClient/GUI/Palantir/Rva00597FC0ClientConstructor.cpp`.
+The six bytes at +0x18 are three 16-bit values cleared by a loop, not a dword
+and a word. The compiler turns that loop into the same two stores, but takes ECX
+for the zero and does not move them past the next call, which settles both
+clusters.
