@@ -92491,3 +92491,6 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??$make_pair@VAsciiString@@_N@_STL@@YA?AU?$pair@VAsciiString@@_N@0@ABVAsciiString@@AB_N@Z,0x0033B8C0,pair builder for human impassable map; ILT 0x00023A33 called by ScriptEngine::DoXfer 0x00349B80; ilt_oracle CONFIRMED
 ??1Path@@QAE@XZ,0x0000CA68,abi-view=??1Path@@MAE@XZ;non-virtual view: the movement goal update 0x0027C250 deletes a path with a direct destructor call through this ILT
 ?rva003E17A0@Pathfinder@@QAEPAVPath@@PAVObject@@PBUCoord3D@@@Z,0x0001E6FA,ILT of the undrafted body 0x003E17A0; called by the movement goal update 0x0027C250 which stores the returned path
+?rva006AEF20@MilesAudioManager@@QAEXPAVXfer@@PAVThingRef@@PAUXferVersion@@@Z,0x0001B009,call target of the exact 0x006B4D30
+?_M_insert_overflow@?$vector@URva006A7400VolumePair@@V?$allocator@URva006A7400VolumePair@@@_STL@@@_STL@@IAEXPAURva006A7400VolumePair@@ABU3@ABU__false_type@2@I_N@Z,0x00025987,call target of the exact 0x006B4D30
+?clear@?$_List_base@VRva0069E7A0AudioRef@@V?$allocator@VRva0069E7A0AudioRef@@@_STL@@@_STL@@QAEXXZ,0x0000E665,call target of the exact 0x006B4D30
