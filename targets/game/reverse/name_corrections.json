@@ -1,5 +1,15 @@
 [
  {
+  "old_path": "targets/game/reverse/attempts/0x003fd7d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathComputePointOnPath.cpp",
+  "old_name": "Locomotor",
+  "new_name": "Rva001B7200Locomotor",
+  "before_sha256": "e697b7fa25197f92923579a81a52e136432772a6b6883073b71b99e7a7725720",
+  "after_sha256": "1dd16742fc9779965e9418acaa19b5fa4ff8e2f47b67475a224937fd21a8a25c",
+  "evidence": "targets/game/reverse/identity_evidence/003fd7d0-computepointonpath-locomotor-parameter.md",
+  "reason": "The parameter type follows the pinned name on the thunk 0x00008A9E that the matched callers link against. The spelling with Locomotor is refused by the thunk table. The body still calls Locomotor::getPreferredHeight."
+ },
+ {
   "old_path": "targets/game/reverse/attempts/0x0043e260.cpp",
   "new_path": "targets/game/reverse/attempts/0x0043e260.cpp",
   "old_name": "testPoint",
