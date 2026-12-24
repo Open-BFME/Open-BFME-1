@@ -23110,5 +23110,15 @@
   "after_sha256": "7e7d5d014ee41973708901a38e088844300916d8eb9d234fb162615260d7fabd",
   "evidence": "targets/game/reverse/identity_evidence/000dc270-player-xfer-name.md",
   "reason": "the retail link table contradicts ?xfer@Player@@ at every access level; the row uses an address-derived class"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x007d5020.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/ScreenFilterRva007D6B70PostRender.cpp",
+  "old_name": "ScreenZoomFilter",
+  "new_name": "Rva007D6B70",
+  "before_sha256": "37020889c2dbf6930ca069dd966b220215fc05ea5d2b956321cfd60e7eaa9bd8",
+  "after_sha256": "d567373e1dc93a961117d1ff3e6188fa7cdb6d77aee4bc932098dc5eaf768054",
+  "evidence": "targets/game/reverse/identity_evidence/007d5020-postrender-name.md",
+  "reason": "the vftable at 0x01128B24 is installed by the matched Rva007D6B70 constructor and the retail link table contradicts ScreenZoomFilter"
  }
 ]
