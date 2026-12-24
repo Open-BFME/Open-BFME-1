@@ -12,7 +12,6 @@
 #pragma comment(linker, "/alternatename:?bfmeFlush1285@BfmeBroadcast1285@@QAEXXZ=?flush@Rva008A1940Queue@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?bfmeGetLookup1282@BfmeEntrySource1282@@QAEPAVBfmeTab1034@@XZ=?bfmeValue@Gen_008C41D0@@QBEHXZ")
 #pragma comment(linker, "/alternatename:?bfmeGetLookup1285@BfmeEntrySource1285@@QAEPAVBfmeLookup1285@@XZ=?bfmeValue@Gen_008C41D0@@QBEHXZ")
-#pragma comment(linker, "/alternatename:?bfmeMirror1281@BfmeSlotDispatcher1281@@QAEXHHI@Z=?d_008bc120@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeSubmit1285@BfmeRouteManager1285@@QAEXPAXPAUBfmeNode1285@@HH@Z=?bfmeSubmit1282@BfmeRouteManager1282@@QAEXPAXPAVBfmeN1034@@HH@Z")
 
 extern "C" int __cdecl isdigit(int value);
