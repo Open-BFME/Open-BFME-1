@@ -64,11 +64,10 @@ public:
 };
 
 // The drawable is only passed on to these helpers.
-class Drawable;
-class Rva0041BAC0
+class Drawable
 {
 public:
-	void method0041BAC0();
+	void createEmbeddedPortals();
 };
 class Gen_00419DC0
 {
@@ -327,7 +326,7 @@ void Pathfinder::ClassifyObjectFootprint(Object *obj, Bool insert, Bool keepGate
 	if (drawable)
 	{
 		if (insert)
-			((Rva0041BAC0 *)drawable)->method0041BAC0();
+			drawable->createEmbeddedPortals();
 		else
 			((Gen_00419DC0 *)drawable)->bfmeClear();
 	}
