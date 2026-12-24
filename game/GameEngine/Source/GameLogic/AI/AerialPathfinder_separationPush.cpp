@@ -625,7 +625,7 @@ public:
 	Bool adjustDestination(Object *object, const LocomotorSet &locomotors,
 		Coord3D *destination, const Coord3D *group);
 	void removeGoal(Object *object);
-	void updateGoal(Object *object, const Coord3D *goal, Int layer,
+	void updateGoal003E9720(Object *object, const Coord3D *goal, Int layer,
 		const char *file, Int line);
 };
 
@@ -757,7 +757,7 @@ Bool AerialPathfinder::rva00149470ComputePath(Object *object,
 		pathfinder->adjustDestination(obj, ai->getLocomotorSet(), &target, 0);
 		target.z = z;
 		TheAI->pathfinder()->removeGoal(obj);
-		TheAI->pathfinder()->updateGoal(obj, &target, 1,
+		TheAI->pathfinder()->updateGoal003E9720(obj, &target, 1,
 			"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AerialPathfind.cpp", 0x66);
 	}
 

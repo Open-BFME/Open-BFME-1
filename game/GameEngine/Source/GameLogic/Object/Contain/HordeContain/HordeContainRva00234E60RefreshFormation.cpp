@@ -3,7 +3,7 @@
 // Refreshes the horde's formation once it has stood still for 15 frames: snaps
 // its object to a free position nearby and reports the goal of every member to
 // the pathfinder. Reached through ILT 0x00025F77 from FormationRefresh0023FA80.
-// The two updateGoal calls pass the HordeContain.cpp path with lines 2249 and
+// The two updateGoal003E9720 calls pass the HordeContain.cpp path with lines 2249 and
 // 2257; the method name is not known, so it keeps the address.
 #include <math.h>
 #pragma intrinsic( sqrt )
@@ -56,7 +56,7 @@ class Pathfinder
 public:
 	void removeGoal( Object *obj );
 	Bool adjustDestination( Object *obj, const LocomotorSet &locomotorSet, Coord3D *dest, const Coord3D *groupDest );
-	void updateGoal( Object *obj, const Coord3D *goal, Int layer, const char *file, Int line );
+	void updateGoal003E9720( Object *obj, const Coord3D *goal, Int layer, const char *file, Int line );
 };
 
 class AI
@@ -169,12 +169,12 @@ void HordeContain::rva00234E60()
 		if( delta.length() > 10.0f && delta.length() < 150.0f )
 			owner->setPosition( &dest );
 	}
-	TheAI->pathfinder()->updateGoal( owner, pos, owner->getLayer(), HORDE_CONTAIN_FILE, 2249 );
+	TheAI->pathfinder()->updateGoal003E9720( owner, pos, owner->getLayer(), HORDE_CONTAIN_FILE, 2249 );
 	for( Rva00234E60Node *it2 = m_members.begin(); it2 != m_members.end(); it2 = it2->next )
 	{
 		Object *member = it2->object;
 		Real angle = 0.0f;
 		Coord3D position = getMemberPosition( member, &angle );
-		TheAI->pathfinder()->updateGoal( member, &position, owner->getLayer(), HORDE_CONTAIN_FILE, 2257 );
+		TheAI->pathfinder()->updateGoal003E9720( member, &position, owner->getLayer(), HORDE_CONTAIN_FILE, 2257 );
 	}
 }
