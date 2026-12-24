@@ -22710,5 +22710,15 @@
   "after_sha256": "84b879f2bde135646a50fac50aebd9aa94a266a0b73f32e2bbcf748efa4d4ce4",
   "evidence": "targets/game/reverse/identity_evidence/004a2500-beacon-template-local.md",
   "reason": "Not a rename. One local changed from a reference to the beacon name to a pointer to the player template that holds it because retail keeps that pointer in EDI across the call. AsciiString is still the type of beaconTemplate and of the compared name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008bc710.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeFallback1281.cpp",
+  "old_name": "method",
+  "new_name": "bfmeFallback1281",
+  "before_sha256": "3368f52050007e5f6b360826ec031646309e0e38091ff1e17ee2f67972bde157",
+  "after_sha256": "3c316b70022c993238feaa88bfe90ecee9d2b4021ce313e593bfa27556abd4f7",
+  "evidence": "targets/game/reverse/identity_evidence/008bc710-slot-dispatcher-fallback.md",
+  "reason": "The attempt's filler word for an unnamed body gives way to the pinned name of the same address."
  }
 ]
