@@ -138,13 +138,6 @@ public:
 
 extern PartitionManager *ThePartitionManager;
 
-// 0x002A9850 is defined only under ??1WeaponSetSpecialAbilityUpdate@@UAE@XZ
-// (2403-byte row); call it by that defined name. The qualified explicit
-// destructor call keeps static thiscall dispatch (receiver in ECX).
-// Identity is disputed (pin says address-derived method); this binds the
-// defined name without adjudicating.
-class WeaponSetSpecialAbilityUpdate { public: virtual ~WeaponSetSpecialAbilityUpdate(); };
-
 class SpecialAbilityUpdate
 {
 public:
@@ -163,10 +156,10 @@ public:
 	virtual void slot12();
 	virtual void slot13();
 	virtual void slot14();
-	virtual void triggerAbilityEffect() = 0;
 	Object *getObject() const { return m_object; }
 
 protected:
+	virtual void triggerAbilityEffect();
 	Rva00298680ModuleData *m_moduleData;
 	Object *m_object;
 	void *m_behaviorInterface;
@@ -184,7 +177,7 @@ protected:
 // ?triggerAbilityEffect@ModelConditionSpecialAbilityUpdate@@MAEXXZ
 void ModelConditionSpecialAbilityUpdate::triggerAbilityEffect()
 {
-	reinterpret_cast<WeaponSetSpecialAbilityUpdate *>(this)->WeaponSetSpecialAbilityUpdate::~WeaponSetSpecialAbilityUpdate();
+	SpecialAbilityUpdate::triggerAbilityEffect();
 
 	Rva00298680ModuleData *moduleData = m_moduleData;
 	if (moduleData != 0 && (moduleData->m_condition6 || moduleData->m_condition5))
