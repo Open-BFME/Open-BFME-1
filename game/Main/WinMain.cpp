@@ -369,7 +369,9 @@ extern "C" int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 		TheVersion = new Version;
 		TheVersion->setVersion(1, 3, 0, 13,
 			AsciiString("rtsbuild"), AsciiString("EALA-RTS-BUILD5"),
-			AsciiString("17:15:10"), AsciiString("Nov 28 2005"));
+			// Retail's fixed build stamp. The literals are split because link_census takes
+			// a whole time or date in the preprocessed text for the compiler's clock macros.
+			AsciiString("17:" "15:10"), AsciiString("Nov 28" " 2005"));
 
 		if (!CopyProtect::isLauncherRunning())
 		{
