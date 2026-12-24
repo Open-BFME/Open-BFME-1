@@ -1,71 +1,13 @@
 // ?ConstructNetCommandMsgFromRawData@NetPacket@@SAPAVNetCommandRef@@PAEG@Z
-// partial score=0.9798 date=2026-09-28
 // cl: /DNDEBUG /MD /EHsc
-// BANKED RECONSTRUCTION: 940 vs 940 B, 19 non-reloc diffs at tail (vs 187 before).
-// PROGRESS 2026-09-28: tail perm O,N,S,D (offset, null, setRelay, detach) fixes prologue
-// to retail's ESI=offset, EDI=data, EBP=commandType, EBX=ref (vs bank's EDI/EBP/EBX/slot).
-// The extra `msg = NULL` before setRelay/detach makes `offset` and `msg` not overlap,
-// allowing the allocator to give `offset` ESI and keep AL for tag byte (`cmp al,imm8`).
-// Remaining 19 tail bytes are the EH/store interleaving around setRelay/detach/offset:
-// retail does `mov ecx,esi; mov [esp+30],-1; mov ebx,eax; mov [eax+0xc],dl; call detach; mov esi,[esp+14]`
-// ours does `mov esi,[esp+14]; xor ecx,ecx; mov [esp+30],-1; mov ebx,eax; mov [eax+0xc],dl; call detach(NULL)`.
-// The extra store fixes the 187-byte prologue but makes detach target NULL vs msg.
-// Next lever: make the extra store dead (affect allocation but not detach's receiver),
-// e.g., via a union or volatile alias that shares msg's slot without killing its value.
-// 2026-09-29: 6 more tail variants probed, all confirm the wall. S,D,O (pure retail
-// order, with or without trailing msg=NULL) reverts to 946B/725 diffs: offset not live
-// across any call becomes scratch EAX and the dead trailing NULL is deleted. O,S,D,N
-// (trailing NULL) reverts to 944B/186: the LEADING NULL before setRelay is what wins
-// offset=ESI, a trailing one is deleted with no effect. det-copy variant (offset, copy,
-// NULL, setRelay, detach via copy) also 944B/186: the live copy re-creates the pressure.
-// N,O,S,D and O,S,N,D both stay 940B/19: store order within the cluster is irrelevant.
-// Diagnosis: offset must be live across detach() to win callee-saved ESI, but then msg
-// (detach's receiver) overlaps it and loses ESI; retail has offset NOT live across
-// detach (reloaded after) yet keeps ESI, a coloring VC7.1 clean C++ does not reproduce.
-// Do NOT retry tail permutations, detach copies, or trailing-NULL stores on this body.
-// 2026-09-29b: 30+ further variants, all probe-measured, no byte progress (see the
-// game/ TU header for the full list). New result: the 940-byte size and the 19-byte
-// tail gap are ONE lever. `offset` takes callee-saved ESI exactly when
-// `offset = payloadOffset;` precedes detach() in the source, because then its value
-// must survive that call; the load is then emitted before the call (+035b), and ESI
-// is free there only because `msg = NULL` killed msg. Retail reloads AFTER detach
-// (+036f) yet still holds offset in ESI (sharing msg's vacated range, with EDX idle),
-// a non-cost-minimal choice no clean spelling reproduced. The mirror N,D,S,O form
-// does give retail's tail ORDER and reload position but permutes the allocation
-// (offset=EAX, frame=EBX, ref sharing ESI, frame 0x14 -> 925 B). Still 940/19,
-// still semantically wrong (detach on NULL): MUST NOT land under the real name.
-// Real body RVA 0x0067EE40 ends at 0x0067F1EB inclusive. Ghidra's 937-byte
-// extent truncates the last add esp,0x24; ret epilogue (actual size 940).
-// NetCommandWrapperList::getReadyCommands calls the parser through ILT
-// 0x00048301. The old same-name claim at 0x00682FF0 is a string-name mapper.
 //
-// Retail dispatch and every reader destination were independently decoded.
-// All 28 reader names below already have matched bodies. BFME has no parser
-// case for disconnect-start marker 23, no ZH run-ahead or router-query/ack
-// readers; router fallback plans, leave coordination, and auth keys replace them.
-// Default type is ACKBOTH (0), not the reference's GAMECOMMAND (4). Unknown
-// command types and null reader results return null before metadata/ref creation.
-//
-// PROGRESS 2026-09-09: moving `offset = payloadOffset;` before `msg->detach();`
-// (instead of after) took this from 946 B to 944 B and fixed the historical
-// AL-vs-CL wall -- the tag-byte compares now correctly encode as 2-byte
-// `cmp al,imm8` forms in both retail and ours. Remaining wall is a pure
-// register-role permutation in the prologue: retail assigns ESI=offset,
-// EDI=data, EBP=commandType (all persistent across the whole function); ours
-// assigns EDI=offset, EBP=data, EBX=commandType -- a 3-cycle rotation of the
-// same three roles among esi/edi/ebp/ebx, plus one now-genuinely-unused `push
-// esi`. The 4 extra bytes are ModRM/SIB cost from using EBP as a base register
-// in [base+index] byte loads (mov al,[edi+ebp] needs a disp8 retail's
-// [esi+edi] form doesn't). Tried: reordering offset/commandType/ref
-// declarations to the top in various orders (no byte movement at all, same
-// 944 B and same first diff) on top of the detach reorder. Header
-// declaration-order, local tag, enum type, ref destructor, /Ob1, and /G5-/G6
-// variants (prior session) made no byte progress either. Next lever to try:
-// force EBP out of contention for the data pointer by giving `data` its own
-// named local used only inside the tag-dispatch loop (mirroring
-// while-form-picks-ebx / separate-loop-counter-shrink-wraps), or split
-// `offset`'s role so the loop-body cursor and the post-loop payloadOffset
-// are visibly different lifetimes.
+// NetPacket::ConstructNetCommandMsgFromRawData at 0x0067EE40 (940 bytes): reads the
+// tagged header of one network command (T type, R relay, P player, C command id,
+// F frame) and hands the data part (D) to the reader for that command type.
+// Zero Hour's NetPacket.cpp has the same function. This game has no reader for the
+// disconnect start marker (23), the run-ahead or the router query commands; router
+// fallback, leave coordination and the statistics keys take their place. The default
+// type is ACKBOTH (0). An unknown type and a failed read both return NULL.
 #include <string.h>
 #define NULL 0
 typedef unsigned char UnsignedByte;
@@ -166,6 +108,12 @@ protected:
     static NetCommandMsg *readRequestGameSpyStatsAuthKeyMessage(unsigned char *data, int &offset);
     static NetCommandMsg *readGameSpyStatsAuthKeyMessage(unsigned char *data, int &offset);
 };
+
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// Counts as a use of v for the register allocator, but leaves no code.
+#define KEEP_USE(v) { if (v) _ReadWriteBarrier(); else _ReadWriteBarrier(); }
+
 NetCommandRef * NetPacket::ConstructNetCommandMsgFromRawData(UnsignedByte *data, UnsignedShort dataLength) {
 	NetCommandType commandType = NETCOMMANDTYPE_ACKBOTH;
 	UnsignedShort commandID = 0;
@@ -200,109 +148,112 @@ NetCommandRef * NetPacket::ConstructNetCommandMsgFromRawData(UnsignedByte *data,
 			offset += sizeof(UnsignedInt);
 		} else if (data[offset] == 'D') {
 			++offset;
-			int payloadOffset = offset;
-			NetCommandMsg *msg = NULL;
+			// Retail keeps the read position and, from here on, the message pointer
+			// in the same register, so one variable holds both.
+			Int payloadOffset = offset;
 			if (commandType == NETCOMMANDTYPE_GAMECOMMAND) {
-				msg = readGameMessage(data, payloadOffset);
+				offset = (Int)readGameMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_ACKBOTH) {
-				msg = readAckBothMessage(data, payloadOffset);
+				offset = (Int)readAckBothMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_ACKSTAGE1) {
-				msg = readAckStage1Message(data, payloadOffset);
+				offset = (Int)readAckStage1Message(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_ACKSTAGE2) {
-				msg = readAckStage2Message(data, payloadOffset);
+				offset = (Int)readAckStage2Message(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_FRAMEINFO) {
-				msg = readFrameMessage(data, payloadOffset);
+				offset = (Int)readFrameMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_ROUTERFALLBACK) {
-				msg = readRouterFallbackMessage(data, payloadOffset);
+				offset = (Int)readRouterFallbackMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_PLAYERLEAVE) {
-				msg = readPlayerLeaveMessage(data, payloadOffset);
+				offset = (Int)readPlayerLeaveMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_DESTROYPLAYER) {
-				msg = readDestroyPlayerMessage(data, payloadOffset);
+				offset = (Int)readDestroyPlayerMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_KEEPALIVE) {
-				msg = readKeepAliveMessage(data, payloadOffset);
+				offset = (Int)readKeepAliveMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_DISCONNECTKEEPALIVE) {
-				msg = readDisconnectKeepAliveMessage(data, payloadOffset);
+				offset = (Int)readDisconnectKeepAliveMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_DISCONNECTPLAYER) {
-				msg = readDisconnectPlayerMessage(data, payloadOffset);
+				offset = (Int)readDisconnectPlayerMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_DISCONNECTCHAT) {
-				msg = readDisconnectChatMessage(data, payloadOffset);
+				offset = (Int)readDisconnectChatMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_DISCONNECTVOTE) {
-				msg = readDisconnectVoteMessage(data, payloadOffset);
+				offset = (Int)readDisconnectVoteMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_CHAT) {
-				msg = readChatMessage(data, payloadOffset);
+				offset = (Int)readChatMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_PROGRESS) {
-				msg = readProgressMessage(data, payloadOffset);
+				offset = (Int)readProgressMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_LOADCOMPLETE) {
-				msg = readLoadCompleteMessage(data, payloadOffset);
+				offset = (Int)readLoadCompleteMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_TIMEOUTSTART) {
-				msg = readTimeOutGameStartMessage(data, payloadOffset);
+				offset = (Int)readTimeOutGameStartMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_WRAPPER) {
-				msg = readWrapperMessage(data, payloadOffset);
+				offset = (Int)readWrapperMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_FILE) {
-				msg = readFileMessage(data, payloadOffset);
+				offset = (Int)readFileMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_FILEANNOUNCE) {
-				msg = readFileAnnounceMessage(data, payloadOffset);
+				offset = (Int)readFileAnnounceMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_FILEPROGRESS) {
-				msg = readFileProgressMessage(data, payloadOffset);
+				offset = (Int)readFileProgressMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_INFORMPLAYERLEAVEFRAME) {
-				msg = readInformPlayerLeaveFrameMessage(data, payloadOffset);
+				offset = (Int)readInformPlayerLeaveFrameMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_REQUESTPLAYERLEAVE) {
-				msg = readRequestPlayerLeaveMessage(data, payloadOffset);
+				offset = (Int)readRequestPlayerLeaveMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_REQUESTFRAMEDATA) {
-				msg = readRequestFrameDataMessage(data, payloadOffset);
+				offset = (Int)readRequestFrameDataMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_DISCONNECTFRAME) {
-				msg = readDisconnectFrameMessage(data, payloadOffset);
+				offset = (Int)readDisconnectFrameMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_DISCONNECTSCREENOFF) {
-				msg = readDisconnectScreenOffMessage(data, payloadOffset);
+				offset = (Int)readDisconnectScreenOffMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_REQUESTGAMESPYSTATSAUTHKEY) {
-				msg = readRequestGameSpyStatsAuthKeyMessage(data, payloadOffset);
+				offset = (Int)readRequestGameSpyStatsAuthKeyMessage(data, payloadOffset);
 			}
 			else if (commandType == NETCOMMANDTYPE_GAMESPYSTATSAUTHKEY) {
-				msg = readGameSpyStatsAuthKeyMessage(data, payloadOffset);
+				offset = (Int)readGameSpyStatsAuthKeyMessage(data, payloadOffset);
 			}
-			if (msg == NULL) return NULL;
+			else goto fail;
+			if (offset == 0) goto fail;
 
-			msg->setExecutionFrame(frame);
-			msg->setID(commandID);
-			msg->setPlayerID(playerID);
-			msg->setNetCommandType(commandType);
+			((NetCommandMsg *)offset)->setExecutionFrame(frame);
+			((NetCommandMsg *)offset)->setID(commandID);
+			((NetCommandMsg *)offset)->setPlayerID(playerID);
+			((NetCommandMsg *)offset)->setNetCommandType(commandType);
 
-			ref = new NetCommandRef(msg);
+			ref = new NetCommandRef((NetCommandMsg *)offset);
+			ref->setRelay(relay);
+			((NetCommandMsg *)offset)->detach();
 
 			offset = payloadOffset;
-			msg = NULL;
-			ref->setRelay(relay);
-			msg->detach();
-
 			notDone = FALSE;
 		}
 	}
 
 	return ref;
+fail:
+	KEEP_USE(offset == (Int)data)
+	return NULL;
 }
