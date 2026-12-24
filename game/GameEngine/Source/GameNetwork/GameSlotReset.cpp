@@ -76,5 +76,5 @@ void GameSlot::reset()
 	m_origPlayerTemplate = emptyValue;
 	m_origStartPos = emptyValue;
 	m_origColor = emptyValue;
-	m_slotNameKeyText.clear();
+	((StringBase<char> *)&m_slotNameKeyText)->clear();
 }

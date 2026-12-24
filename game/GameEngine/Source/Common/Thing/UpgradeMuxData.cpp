@@ -90,7 +90,7 @@ void UpgradeMuxData::muxDataProcessUpgradeRemoval(Object *object) const
 			it != m_removalUpgradeNames.end(); ++it)
 		{
 			const UpgradeTemplate *upgrade = TheUpgradeCenter->findUpgrade(*it);
-			if (!upgrade && !it->isEmpty() && !it->isNone())
+			if (!upgrade && !it->isEmpty() && !((const StringBase<char> *)it)->isNone())
 			{
 				throw INIException(3,
 					"An upgrade module references %s, which is not an Upgrade", it->str());

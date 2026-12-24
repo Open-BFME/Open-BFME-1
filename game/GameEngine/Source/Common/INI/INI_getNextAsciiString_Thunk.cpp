@@ -62,7 +62,7 @@ AsciiString INI::getNextAsciiString()
 					strcat(buff, " ");
 				}
 				strcat(buff, token);
-				result.set(buff);
+				((StringBase<char> *)&result)->set(buff);
 			}
 			else
 			{
@@ -71,7 +71,7 @@ AsciiString INI::getNextAsciiString()
 				{
 					buff[len-1] = 0;
 				}
-				result.set(buff);
+				((StringBase<char> *)&result)->set(buff);
 			}
 		}
 	}

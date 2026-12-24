@@ -48,7 +48,7 @@ public:
 		return *this;
 	}
 
-	void trim() { StringBase<unsigned short>::trim(); }
+	void trimLocal() { StringBase<unsigned short>::trim(); }
 	bool isEmpty() const { return m_data == 0 || m_data->m_length == 0; }
 
 	static UnicodeString TheEmptyString;
@@ -106,7 +106,7 @@ void BfmeAptScreenOnlineCustomMatch::chatEnter( const char *name )
 	UnicodeString text;
 	text = GadgetTextEntryGetText( m_chatEntry );
 	GadgetTextEntrySetText( m_chatEntry, UnicodeString::TheEmptyString );
-	text.trim();
+	text.trimLocal();
 	if( !text.isEmpty() )
 	{
 		if( !handleSlashCommands( text ) )
