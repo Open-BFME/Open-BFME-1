@@ -89452,6 +89452,7 @@ _CanSendOnSocket,0x00854700,vendored=gamespy-2004
 _CreateToolhelp32Snapshot@8,0x00AFE3F6,kernel32.dll import stub (direct REL32 call site; see Rva00882140PatchAllModules.cpp)
 _D3DXMatrixInverse@12,0x009FB321
 _D3DXMatrixMultiply@12,0x009FACAD,d3dx9.lib d3dxmath.obj public dispatch stub; FastTable+0x0C retail slot0x012DBE04
+_D3DXMatrixRotationZ@8,0x009FB93B,d3dx9.lib d3dxmath.obj public dispatch stub; FastTable+0x80 retail slot0x012DBE78; init at0x009FB91F; evidence=targets/game/reverse/identity_evidence/d3dx9-d3dxmath-dispatch-thunks.md
 _D3DXMatrixScaling@16,0x009FB6F4,d3dx9.lib d3dxmath.obj public dispatch stub; FastTable+0x84 retail slot0x012DBE7C; init at0x009FB6C6
 _D3DXMatrixTranslation@16,0x009FB784,d3dx9.lib d3dxmath.obj public dispatch stub; FastTable+0x68 retail slot0x012DBE60; init at0x009FB756
 _D3DXMatrixTranspose@8,0x009FAFBA,d3dx9.lib d3dxmath.obj exact public dispatch symbol; FF25 FastTable+0x94; independent matched initializer009FAF81 and scalar009FAFC0; evidence=targets/game/reverse/identity_evidence/0071eec0.md
@@ -92417,8 +92418,14 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
 ?rva006AEF20@MilesAudioManager@@QAEXPAVXfer@@PAVThingRef@@PAUXferVersion@@@Z,0x0001B009,call target of the exact 0x006B4D30
+_D3DXPlaneFromPointNormal@12,0x009FD37A,d3dx9.lib d3dxmath.obj public dispatch stub in front of c_D3DXPlaneFromPointNormal 0x009FD380; retail slot 0x012DBE28
+_D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; retail slot 0x012DBDFC
 ?_M_insert_overflow@?$vector@URva006A7400VolumePair@@V?$allocator@URva006A7400VolumePair@@@_STL@@@_STL@@IAEXPAURva006A7400VolumePair@@ABU3@ABU__false_type@2@I_N@Z,0x00025987,call target of the exact 0x006B4D30
 ?clear@?$_List_base@VRva0069E7A0AudioRef@@V?$allocator@VRva0069E7A0AudioRef@@@_STL@@@_STL@@QAEXXZ,0x0000E665,call target of the exact 0x006B4D30
+?copyString@Rva006E2220@@QAE?AVAsciiString@@XZ,0x00020388,ILT to 0x006E2220; returns the texture name for the +0x58 holder in 0x006E2AC0
+?copyString@Rva006E2250@@QAE?AVAsciiString@@XZ,0x0004803B,ILT to 0x006E2250; returns the texture name for the +0x5C holder in 0x006E2AC0
+?copyString@Rva006E2280@@QAE?AVAsciiString@@XZ,0x0003B81D,ILT to 0x006E2280; returns the texture name for the +0x60 holder in 0x006E2AC0
+?copyString@Rva006E22B0@@QAE?AVAsciiString@@XZ,0x0000D2D8,ILT to 0x006E22B0; returns the texture name for the +0x64 holder in 0x006E2AC0
 ?doRender@RTS2DScene@@QAEXPAVCameraClass@@@Z,0x0000870B,ILT to 0x00711A80; W3DView::draw renders the 2D scene through it; thunk order CONFIRMED
 ?doRender@RTS3DScene@@QAEXPAVCameraClass@@@Z,0x0003CB23,ILT to 0x007118F0; W3DView::draw renders the 3D scene through it; thunk order CONFIRMED
 ?drawLine@Display@@QAEXMMMMMI@Z,0x0004A35E,ILT to 0x00479E00; shared copy of the inline line drawer (slots +0xB0 +0xB8 +0xDC); thunk order CONFIRMED
