@@ -1,44 +1,17 @@
-// ?d_0024da80@@YAXXZ
-// partial score=0.88 date=2026-09-28
 // cl: /DNDEBUG /MD /EHsc
-// Retail 0x0024DA80, 1742 bytes, thiscall ret 12: (Object *member,
-// const Coord3D *goal, Real orientation).  Reached through ILT 0x0000E200 from
-// the matched MemberTurnAndGoal0024E310::apply.  The two updateGoal calls pass
-// the HorseHordeContain.cpp source path with lines 499 and 503, which places
-// the body in that module; the method name is not known, so the class and the
+// Retail 0x0024DA80, 1742 bytes, thiscall ret 12: moves one member of a horse
+// horde to its place.  Reached through ILT 0x0000E200 from the matched
+// MemberTurnAndGoal0024E310::apply.  The two updateGoal calls pass the
+// HorseHordeContain.cpp source path with lines 499 and 503, which places the
+// body in that module; the method name is not known, so the class and the
 // method keep the address.
-//
-// BANKED DRAFT (not matching). State 2026-09-28 (second opus-5.5 pass):
-// 1737/1742 bytes, frame table now IDENTICAL to retail (/FAsc listing):
-// minDist+locomotor -100, owner -96, speed -92, fastSpeed+maxSpeed+
-// ownerLocomotor -88, goal -84, dest -72, myPos -60, target+delta -48,
-// point -36, ownerAI/dist/preferredHeight in the dead parameter slots.
-// 451 of 503 retail instructions align exactly (was 408).  Levers that
-// fixed the frame (docs/shape_levers.md "one more object"):
-//  - maxSpeed*0.66 is a NEW local (fastSpeed), not an in-place *=; that
-//    extra object re-pairs the scalar slots.
-//  - the tail copy is its own object (target), not delta reused; VC7.1
-//    orders slots by reference count and delta+target outweighed myPos.
-//  - target packs onto delta (not myPos) only when delta lives in an
-//    ENDED block and target's block opens before myPos's last use
-//    (dest.z = myPos.z); a block-scoped target at the tail packs onto
-//    myPos instead.
-//  - surfaces via an inline LocomotorSet accessor and the owner via an
-//    inline object08() accessor fix the validMovementPosition registers.
-// Remaining (52 instructions): entry schedule (retail keeps this in ECX
-// over the goal copy and loads goal.x before push ebx; we move this to EBP
-// first and copy the position pointer to ECX), the owner store placement,
-// the surfaces load placement, record->m_state compared in memory (retail
-// cmp [eax],1), the tail call setup hoisted above the m_byte204 branch in
-// ours (retail keeps one copy per arm), and an eax/ecx/edx rotation in
-// the pathfinder calls.
-// Earlier levers kept: force-inlined model-condition helpers (60/127/128);
-// copy member+0xA4 before the cell compare; one shared aiIdle block reached
-// from the m_1fc path (goto into the then-branch); member+0x44 read
-// directly for the angle; no Path* local.
+// class-gate: allow Coord3D the member copies and set() decide the load order of the opening
 
 #include <math.h>
+#include "../../../../../../Libraries/Include/Lib/ICoord2D.h"
 #pragma intrinsic(fabs)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 typedef float Real;
 typedef int Int;
@@ -54,23 +27,19 @@ struct Coord3D
 	Real x;
 	Real y;
 	Real z;
+	void set(const Coord3D *a) { x = a->x; y = a->y; z = a->z; }
 
 	Real length() const;
-};
-
-struct ICoord2D
-{
-	Int x;
-	Int y;
+	Coord3D() {}
+	Coord3D(const Coord3D &a) { x = a.x; y = a.y; z = a.z; }
 };
 
 class Object;
-
-extern const Real BfmeZeroRange;
+enum PathfindLayerEnum { LAYER_INVALID = 0 };
 
 Real normalizeAngle(Real angle);
 
-struct Obj001B49C0;
+class Obj001B49C0;
 UnsignedByte __stdcall rva001b49c0(Obj001B49C0 *obj);
 
 // Nine-dword output of Path::computePointOnPath; the body reads the first.
@@ -144,6 +113,7 @@ struct Rva0024DA80State
 struct Rva0024DA80StateHolder
 {
 	UnsignedByte m_unmodelled_00[0x1c];
+	Int stateId() const { return m_state ? m_state->m_id : 0; }
 	Rva0024DA80State *m_state;
 };
 
@@ -184,6 +154,8 @@ public:
 
 	Locomotor *getCurLocomotor() const { return m_curLocomotor1cc; }
 	Path *getPath() const { return m_path140; }
+	const Rva0024DA80StateHolder *holder() const { return m_stateHolder30; }
+	UnsignedInt surfaces() const { return m_locomotorSet1a8.surfaceMask10(); }
 	AICommandInterface *getCommand() { return &m_command20; }
 
 	UnsignedByte m_unmodelled_004[0x20 - 4];
@@ -247,6 +219,7 @@ public:
 	Int getLayer() const;
 	void setPosition(const Coord3D *pos);
 
+	ICoord2D cellA4() const { return m_cellA4; }
 	const Coord3D *getPosition() const { return &m_position38; }
 	Real getOrientation() const { return m_orientation44; }
 	AIUpdateInterface *getAI() const { return m_ai204; }
@@ -285,7 +258,7 @@ public:
 class Pathfinder
 {
 public:
-	Bool validMovementPosition(const Coord3D *pos, Int layer, UnsignedInt surfaces, Object *obj);
+	Bool validMovementPosition(const Coord3D *pos, PathfindLayerEnum layer, UnsignedInt surfaces, Object *obj);
 	Bool adjustDestination(Object *obj, const LocomotorSet &locomotorSet, Coord3D *dest, const Coord3D *groupDest);
 	void updateGoal(Object *obj, const Coord3D *goal, Int layer, const char *file, Int line);
 	void removeGoal(Object *obj);
@@ -349,17 +322,15 @@ public:
 // ?rva0024DA80@HorseHordeContain0024DA80@@QAEXPAVObject@@PBUCoord3D@@M@Z
 void HorseHordeContain0024DA80::rva0024DA80(Object *member, const Coord3D *pos, Real orientation)
 {
-	Coord3D goal = *pos;
-	Coord3D myPos = *member->getPosition();
 	Object *owner = m_object08;
+	Coord3D goal = *pos; Coord3D myPos = *member->getPosition();
 	{
-	AIUpdateInterface *ownerAI = owner->getAI();
-	AIUpdateInterface *ai = member->getAI();
-	if (!ownerAI || !ai)
+	AIUpdateInterface *ownerAI = owner->m_ai204;
+	AIUpdateInterface *ai = member->m_ai204;
+	if (!(ownerAI && ai))
 		return;
 
-	Rva0024DA80State *state = ownerAI->m_stateHolder30->m_state;
-	if (state && state->m_id == 7)
+	if (ownerAI->holder()->stateId() == 7)
 	{
 		((Gen_0024D1E0 *)member)->bfmePush(0);
 		((Gen_0024D1E0 *)member)->bfmePush(0);
@@ -367,8 +338,8 @@ void HorseHordeContain0024DA80::rva0024DA80(Object *member, const Coord3D *pos, 
 	}
 
 	Locomotor *locomotor = ai->getCurLocomotor();
-	Locomotor *ownerLocomotor = ownerAI->getCurLocomotor();
-	if (!locomotor || !ownerLocomotor)
+	Locomotor *ownerLocomotor = ownerAI->m_curLocomotor1cc;
+	if (!(locomotor && ownerLocomotor))
 		return;
 
 	if (rva001b49c0((Obj001B49C0 *)member))
@@ -379,9 +350,9 @@ void HorseHordeContain0024DA80::rva0024DA80(Object *member, const Coord3D *pos, 
 
 	if (!ownerAI->bfmeBlocksFormationRefresh())
 	{
-		ICoord2D cell = member->m_cellA4;
+		ICoord2D cell = member->cellA4();
 		if (member->m_cell9c.x >= 0 && member->m_cell9c.x == cell.x && member->m_cell9c.y == cell.y)
-			goal = *member->getPosition();
+			{ const Coord3D *p2 = member->getPosition(); goal = *p2; }
 	}
 
 	Coord3D dest;
@@ -428,11 +399,15 @@ doIdle:
 
 	if (dist < minDist)
 	{
-		dest = goal;
+		dest.set(&goal);
 		if (locomotor->rva00233D20() != 8)
 		{
-			dest.z = myPos.z;
-			if (TheAI->pathfinder()->validMovementPosition(&dest, member->getLayer(), ai->m_locomotorSet1a8.surfaceMask10(), object08()))
+			// Retail reads the height and the surface mask before it stores dest.z.
+			Int height = *(volatile Int *)&myPos.z;
+			UnsignedInt surfaces = ai->surfaces();
+			_ReadWriteBarrier();
+			*(Int *)&dest.z = height;
+			if (TheAI->pathfinder()->validMovementPosition(&dest, (PathfindLayerEnum)member->getLayer(), surfaces, object08()))
 				dest.z = TheTerrainLogic->getLayerHeight(dest.x, dest.y, member->getLayer(), 0, true);
 		}
 		member->setPosition(&dest);
@@ -451,9 +426,9 @@ doIdle:
 		ai->slot1e8();
 		if (m_byte1fc)
 		{
-			Rva0024DA80MemberRecord *record = &m_records1d8[((BfmeAODHordeContainOwner *)this)->bfmeGetMemberIndex(member->m_int74)];
-			if (record->m_state == 1)
-				record->m_state = 3;
+			Int index = ((BfmeAODHordeContainOwner *)this)->bfmeGetMemberIndex(member->m_int74);
+			if (m_records1d8[index].m_state == 1)
+				m_records1d8[index].m_state = 3;
 		}
 
 		if (ownerAI->bfmeBlocksFormationRefresh())
@@ -473,21 +448,21 @@ doIdle:
 			return;
 		}
 
-		TheAI->pathfinder()->updateGoal(member, member->getPosition(), member->getLayer(),
+		TheAI->pathfinder()->updateGoal(member, &member->m_position38, member->getLayer(),
 			"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\HordeContain\\HorseHordeContain.cpp", 503);
 		return;
 	}
 
 	Real preferredHeight = locomotor->getPreferredHeight();
 	Real stopDist = locomotor->rva001B8010(member);
-	if (preferredHeight == BfmeZeroRange && dist < stopDist)
+	if (preferredHeight == 0.0f && dist < stopDist)
 		return;
 
 	m_byteE8 = TRUE;
 	if (!m_byte1fc)
-		TheAI->pathfinder()->removeGoal(member);
+		TheAI->m_pathfinder0c->removeGoal(member);
 
-	target = goal;
+	target.set(&goal);
 	if (m_byte204)
 		ai->slot1d8(&target);
 	else
@@ -524,7 +499,7 @@ doIdle:
 		member->clearCondition(128);
 	}
 
-	if (raise && preferredHeight > BfmeZeroRange)
+	if (raise && preferredHeight > 0.0f)
 		member->setCondition(128);
 	}
 }
