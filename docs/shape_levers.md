@@ -12,6 +12,16 @@ condition merges the exits. Earlier drafts forced the round trip with a volatile
 at 1008 bytes. The matched out-of-line copies (0x0068D5A0 to 0x0068D6A0) cannot tell the two forms
 apart, so they are not evidence for the open-coded one.
 Measured in `game/GameEngine/Source/GameNetwork/GameInfoToByteBuffer.cpp`.
+## A callee that takes the address of a local must be defined in the file, even when its body is large (2026-12-23)
+
+`AudioManager::rva006B9500` (0x006B9500, 1071 B) stores `remove = 1`, then loads and tests a
+record field, and passes `&remove` to `process006B9320` (380 B) only in the other branch. With the
+callee merely declared, the store came three instructions too early and the frame reused a different
+parameter slot for the next temporary. With 0x006B9320's matched body in the same file both closed.
+Restructuring the source (inner scopes, `goto`, a named record) fixed one of the two and broke the
+other. The same function needed `char ready = (char)info->bfmeReady(); if (!ready)` in place of
+testing the call directly: that swaps EBX and EBP for the owner over the whole body.
+Measured in `game/GameEngineDevice/Source/MilesAudioDevice/Rva006B9320RequestDispatch.cpp`.
 
 ## A call result held in a bool local decides which value is spilled for the whole function (2026-12-23)
 
