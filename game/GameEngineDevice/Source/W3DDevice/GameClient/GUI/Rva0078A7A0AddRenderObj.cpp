@@ -1,6 +1,3 @@
-// ?renderSetup@Rva00789900Init@@UAEXABVAsciiString@@00@Z
-// partial score=0.4473 date=2026-10-09
-// ?renderSetup@Rva00789900Init@@UAEXABVAsciiString@@00@Z
 // cl: /Igame/Libraries/Source/WWVegas /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WW3D2 /Ob1 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWAudio /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WW3D2
 // stlport
 
@@ -16,10 +13,10 @@
 
 #include "ascii_string.h"
 
-struct Gen_t_00140950_k4 { unsigned int m_value; };
-typedef _STL::_Rb_tree<Gen_t_00140950_k4, Gen_t_00140950_k4,
-	_STL::_Identity<Gen_t_00140950_k4>, _STL::less<Gen_t_00140950_k4>,
-	_STL::allocator<Gen_t_00140950_k4> > ImageAssetTree;
+struct Rva001408C0Target;
+typedef _STL::_Rb_tree<Rva001408C0Target *, Rva001408C0Target *,
+	_STL::_Identity<Rva001408C0Target *>, _STL::less<Rva001408C0Target *>,
+	_STL::allocator<Rva001408C0Target *> > ImageAssetTree;
 
 class BfmeList950B
 {
@@ -58,7 +55,7 @@ public:
 	virtual ~Rva00789900Init();
 	virtual void rva00789980();
 	virtual void renderViewport00789BF0(int x, int y, int width, int height);
-	virtual void renderSetup(const AsciiString &name, const AsciiString &unused, const AsciiString &registrationName);
+	virtual void renderSetup(const AsciiString &unused, const AsciiString &name, const AsciiString &mode);
 	unsigned char m_gap0000[0x08];
 	SceneClass *m_ownerView;
 	unsigned char m_gap0010[8];
@@ -69,18 +66,23 @@ public:
 
 extern int __cdecl bfmeComputeQW(void *item);
 extern void Rva009EBAC0(int value);
-extern const float g_bfmeDefaultBR;
-#define Rva0078A7A0DebugCounter (*(int *)0x013069cc)
-#define Rva0078A7A0Scale (*(const double *)0x010aebd0)
-#define FirstUpdateSubsystem (*(void **)0x0134faa0)
+// Retail VA 0x013069CC: call counter, never read here. A file static with an
+// initialiser is what gives retail's load order at the top of the function.
+static int g_Va013069CC = 0;
+class Rva009EB960;
+extern Rva009EB960 *Rva0134FAA0;
+#define FirstUpdateSubsystem Rva0134FAA0
+extern float g_bfmeDefaultBR; // 0.0f at VA 0x01075350
 extern RenderObjClass *__cdecl Create_Render_Obj(const char *name);
 void *operator new(unsigned int size);
 
-void Rva00789900Init::renderSetup(const AsciiString &name, const AsciiString &, const AsciiString &registrationName)
+// Whole native 0x0078A7A0..0x0078AAD0 RET12, 816B. Ported from the BFME 2
+// donor W3DAptComponentView3D::AddRenderObj (0x00740BCD); the first argument
+// is unused there too.
+void Rva00789900Init::renderSetup(const AsciiString &, const AsciiString &name, const AsciiString &mode)
 {
-	SceneClass *ownerView = m_ownerView;
-	++Rva0078A7A0DebugCounter;
-	if (ownerView == 0)
+	++g_Va013069CC;
+	if (!m_ownerView)
 		return;
 
 	if (FirstUpdateSubsystem)
@@ -97,13 +99,11 @@ void Rva00789900Init::renderSetup(const AsciiString &name, const AsciiString &, 
 
 	RenderObjClass *view = renderObject;
 	int childCount = view->Get_Num_Bones();
-	if (childCount <= 0)
-		goto no_children;
 
 	for (int i = 0; i < childCount; ++i)
 	{
 		const char *childName = view->Get_Bone_Name(i);
-		if (childName == 0 || *childName == 0)
+		if (!childName || !childName[0])
 			continue;
 
 		if (m_renderObject == 0 && _strcmpi(childName, "CAMERA") == 0)
@@ -120,8 +120,8 @@ void Rva00789900Init::renderSetup(const AsciiString &name, const AsciiString &, 
 		char *separator = strchr((char *)childName, '_');
 		if (separator == 0 || separator[0] == 0)
 			continue;
-		int number = atoi(separator + 1);
-		if (!((double)number * Rva0078A7A0Scale > g_bfmeDefaultBR))
+		float factor = (float)(atoi(separator + 1) * 0.01);
+		if (!(factor > g_bfmeDefaultBR))
 			continue;
 
 		LightClass *light = new LightClass(LightClass::POINT);
@@ -136,12 +136,11 @@ void Rva00789900Init::renderSetup(const AsciiString &name, const AsciiString &, 
 		light->Release_Ref();
 	}
 
-no_children:
 	Matrix3D matrix(true);
 	view->Set_Transform(matrix);
 	view->Set_LOD_Level(0);
 	m_ownerView->Add_Render_Object(renderObject);
-	int value = bfmeComputeQW((void *)&registrationName);
-	m_hAnimHolder.bindHAnim(registrationName, (Rva0078A5D0Owner *)renderObject, value);
+	int value = bfmeComputeQW((void *)&mode);
+	m_hAnimHolder.bindHAnim(name, (Rva0078A5D0Owner *)renderObject, value);
 	renderObject->Release_Ref();
 }
