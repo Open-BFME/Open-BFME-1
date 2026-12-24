@@ -37957,7 +37957,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008b8e70@@YAXXZ,,0x008B8E70,267,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00cb8e70
 ?d_008b9080@@YAXXZ,,0x008B9080,107,game/gen_asm/d_008a5160.asm,matched,gen-dump;int3-carved start=int3-aligned end=ret+int3 refs=0
 ?d_008bb1a0@@YAXXZ,,0x008BB1A0,96,game/GameEngine/Source/Common/Rva8BB1A0BoundsCheckThunk.cpp,matched,object-symbol=?contains@Rva8BB1A0BoundsCheckThunk@@QAE_NPAURva8BB1A0BoundsSource@@PAX@Z;Open-BFME5 clean C++ bounds check
-?d_008bc120@@YAXXZ,,0x008BC120,544,game/gen_asm/d_008b9460.asm,matched,gen-dump;ghidra=FUN_00cbc120
 ?d_008bd760@@YAXXZ,,0x008BD760,71,game/gen_asm/d_008a5160.asm,matched,gen-dump;int3-carved start=int3-aligned end=ret+int3 refs=0
 ?d_008bde60@@YAXXZ,,0x008BDE60,1117,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=jmp+int3 callers=0;ghidra=FUN_00cbde60
 ?d_008bf100@@YAXXZ,,0x008BF100,18655,game/gen_asm/d_008bf100.asm,matched,gen-dump;ghidra=FUN_00cbf100
@@ -173470,3 +173469,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?rva006EBD20@W3DDisplay@@UAEXMMMMK@Z,,0x006EBD20,405,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayRva006EBD20.cpp,matched,filled ellipse as a triangle fan; body follows Open-BFME-2 W3DDisplay rva00045990; name address-derived;model=claude-opus-5-6;host=vm
 ?cleanup@Rva00785FD0Item@@QAEXXZ,,0x00785300,1264,game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Rva00785300AptItemDraw.cpp,matched,APT queued item draw called by flush 0x00785FD0 through ILT 0x00049062; BFME2 W3DAptAux.cpp counterpart; ledger name kept;model=claude-opus-5-6;host=vm
 ?loadRva00731190@W3DTerrainVisual@@UAE_NVAsciiString@@PAVChunkInputStream@@@Z,,0x00731190,1186,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainVisualRva00731190.cpp,matched,Zero Hour W3DTerrainVisual::load with an already open stream plus sky box settings; BFME2 W3DTerrainVisualLoad.cpp counterpart; thunk order contradicts the plain name so the address stays;model=claude-opus-5-6;host=vm
+?bfmeMirror1281@BfmeSlotDispatcher1281@@QAEXHHI@Z,,0x008BC120,552,game/Libraries/Source/Apt/Rva008BC120SlotMirror.cpp,matched,extent corrected 544->552: the old row stopped before the epilogue; Apt mouse and wheel routing with the pooled AptInteger constructor inlined;model=claude-opus-5-6;host=vm
