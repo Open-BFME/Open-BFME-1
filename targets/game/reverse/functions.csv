@@ -37014,7 +37014,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0023cdd0@@YAXXZ,,0x0023CDD0,184,game/gen_asm/d_0023c310.asm,matched,gen-dump;ghidra=FUN_0063cdd0
 ?d_0023cec0@@YAXXZ,,0x0023CEC0,492,game/gen_asm/d_0023c310.asm,matched,gen-dump;ghidra=FUN_0063cec0
 ?d_0023d430@@YAXXZ,,0x0023D430,598,game/gen_asm/d_002310f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_0063d430
-?d_0023f1a0@@YAXXZ,,0x0023F1A0,507,game/gen_small/dumps_000.cpp,matched,gen-dump;ghidra=FUN_0063f1a0
 ?d_0023f670@@YAXXZ,,0x0023F670,606,game/gen_asm/d_0023c310.asm,matched,gen-dump;ghidra=FUN_0063f670
 ?d_0023fed0@@YAXXZ,,0x0023FED0,316,game/gen_asm/d_0023c310.asm,matched,gen-dump;ghidra=FUN_0063fed0
 ?d_00240b10@@YAXXZ,,0x00240B10,247,game/gen_asm/d_00234360.asm,matched,gen-dump;bounds=high
@@ -173470,3 +173469,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?openArchiveFile@Win32BIGFileSystem@@UAEPAVArchiveFile@@PBD@Z,,0x009CC710,832,game/GameEngineDevice/Source/Win32Device/Common/Win32BIGFileSystem_openArchiveFile.cpp,matched,opens a BIG archive; tags BIGF and BIG4;model=claude-opus-5-6;host=vm
 ?rva002E22F0@LuaSpyData@@UAEXPAVXfer@@@Z,,0x002E22F0,657,game/GameEngine/Source/GameLogic/ScriptEngine/LuaSpyData_xfer.cpp,matched,Lua spy data records save and load; class name from vtable slot 2;model=claude-opus-5-6;host=vm
 ?populateMultiSelect@ControlBar@@IAEXXZ,,0x004A9300,634,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarPopulateMultiSelect.cpp,matched,Zero Hour populateMultiSelect with BFME's hero pick; ILT order confirms the name;model=claude-opus-5-6;host=vm
+?onContaining@HordeContain@@UAEXPAVObject@@_N@Z,,0x0023F1A0,507,game/GameEngine/Source/GameLogic/Object/Contain/HordeContainOnContaining.cpp,matched,thunk table confirms the name; step order follows the BFME 2 version;model=claude-opus-5-6;host=vm
