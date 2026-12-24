@@ -83613,6 +83613,8 @@ name,address,notes
 ?lineBlocked@Pathfinder@@QAEHPAVObject@@HW4PathfindLayerEnum@@PBVCoord3D@@2@Z,0x003EE850,abi-view=?lineBlocked@Pathfinder@@QAEHPAVObject@@HW4PathfindLayerEnum@@PBUCoord3D@@2@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
 ?method@Rva0016F150@@QAE_NPAVCoord3D@@PAVObject@@PAX@Z,0x0016F150,abi-view=?method@Rva0016F150@@QAE_NPAUCoord3D@@PAVObject@@PAX@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
 ?rva003f5c70@Pathfinder@@QAE_NPAVObject@@PAXPAVCoord3D@@@Z,0x003F5C70,abi-view=?rva003f5c70@Pathfinder@@QAE_NPAVObject@@PAXPAUCoord3D@@@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
+?setMajorRadius@GeometryInfo@@QAEXM@Z,0x000FD030,GeometryInfo major radius setter; ILT 0x000424B5 oracle CONFIRMED exact; BuildAssistant 0x00100690 calls it with one float
+?setMinorRadius@GeometryInfo@@QAEXM@Z,0x000FD070,GeometryInfo minor radius setter; ILT 0x0002CA2F oracle CONFIRMED exact; BuildAssistant 0x00100690 calls it with one float
 ?vftable_011296B0@@3HA,0x00D296B0,pin
 ?g_bfmeVftTVA@@3PAPAXA,0x00D29A9C,pin
 ?g_bfmeVftTXA@@3PAPAXA,0x00D3DEE4,pin
