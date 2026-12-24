@@ -10284,6 +10284,7 @@ name,address,notes
 ??4Rva00698DD0Base@@QAEAAV0@ABV0@@Z,0x0001F753,Open-BFME5 fresh thiscall assign at ILT of derived assign 0x00698DD0
 ??4Rva0076F980Mid@@QAEAAV0@ABV0@@Z,0x00007A63,Open-BFME5 assign of the 12-byte mid member used by 0x0034F780
 ??4Rva00776240Field7C@@QAEAAU0@ABU0@@Z,0x0001C288,Gen_t_00776240 array assignment callee at +0x7C
+??4Rva00892640Item@@QAEAAU0@ABU0@@Z,0x008924B0,copy assignment of the 8-byte refcounted item; body matched under the address-derived name ?bfmeGo1045G@BfmeG1045@@; call target of 0x00893F10 which passes a default-constructed item
 ??4Rva0093CEA0VectorBase@@QAEAAU0@ABU0@@Z,0x0093CEA0,BODY; full120B callee independently decoded: thiscall const source reference ret4; virtual Clear slot0C; allocation count*4 and DWORD copying; caller93DA50 copies16B base tail10/14; element identity opaque
 ??4S4Elem007746E0@@QAEAAV0@ABV0@@Z,0x00046CC2,"Root removed all three generated-thunk alternatename fallbacks and replaced address-pinned empty string with real literals;253B remains exact. Independently disassembled complete constructor754590117B (two empty string ctors at0/C, default string at18, zero integers24/28, this return) and assignment755610104B (three owning string range assignments, copy integers24/28, this return ret4). Destructor753E80200B has three matching12B owning blocks, already real source. Identity remains address-derived. Typed constructor/assignment pins proven by those complete callees; no emitted vtable."
 ??4ScienceInfoBase@@QAEAAV0@ABV0@@Z,0x00048725,Open-BFME5 ScienceInfo overridable-base assignment
