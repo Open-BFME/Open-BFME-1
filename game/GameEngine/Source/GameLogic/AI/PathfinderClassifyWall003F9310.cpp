@@ -247,8 +247,10 @@ extern "C" void _WriteBarrier();
 
 class Pathfinder
 {
+private:
+	void ClassifyWall(Object *obj, bool insert);
+
 public:
-	void rva003F9310(Object *obj, bool insert);
 	bool rva003F8070(int cellX, int cellY, PathfindCell *cell, PolygonTrigger *area, int layer, bool insert);
 	void rva003F8820(Bridge *bridge, bool keep);
 
@@ -271,7 +273,7 @@ public:
 	WallIDSet m_wallIDs;
 };
 
-void Pathfinder::rva003F9310(Object *obj, bool insert)
+void Pathfinder::ClassifyWall(Object *obj, bool insert)
 {
 	Int i, j;
 	Drawable *drawable = obj->getDrawable();
@@ -559,7 +561,7 @@ merged:
 			if (otherCells.lo.x <= cellBounds.hi.x && otherCells.hi.x >= cellBounds.lo.x &&
 				otherCells.lo.y <= cellBounds.hi.y && otherCells.hi.y >= cellBounds.lo.y)
 			{
-				rva003F9310(other, true);
+				ClassifyWall(other, true);
 				otherArea->destroy(1);
 			}
 		}
