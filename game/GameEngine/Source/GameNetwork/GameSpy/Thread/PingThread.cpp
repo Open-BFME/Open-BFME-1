@@ -218,18 +218,13 @@ Bool Pinger::arePingsInProgress( void )
 	return (m_requestCount != m_responseCount);
 }
 
-// ?getPing@Pinger@@ present-unmatched
-Int Pinger::getPing( AsciiString hostname )
+// ?getPing@Pinger@@UAEHVAsciiString@@@Z: retail body 0x0065FD70 lives in game/GameEngine/Source/GameNetwork/GameSpy/Thread/Pinger_getPing.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forcePingThreadPingMapFind@@YAHAAV?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HU?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@PBD@Z absent-from-retail
+Int forcePingThreadPingMapFind( std::map<std::string, Int> &pings, const char *host )
 {
-	MutexClass::LockClass m(m_pingMapMutex, 0);
-	if (m.Failed())
-		return false;
-
-	std::map<std::string, Int>::const_iterator it = m_pingMap.find(hostname.str());
-	if (it != m_pingMap.end())
-		return it->second;
-
-	return -1;
+	std::map<std::string, Int>::const_iterator it = pings.find(host);
+	return it != pings.end() ? it->second : -1;
 }
 
 void Pinger::clearPingMap( void )
@@ -238,24 +233,7 @@ void Pinger::clearPingMap( void )
 	m_pingMap.clear();
 }
 
-// ?getPingString@Pinger@@ present-unmatched
-AsciiString Pinger::getPingString( Int timeout )
-{
-	MutexClass::LockClass m(m_pingMapMutex);
-
-	AsciiString pingString;
-	AsciiString tmp;
-	for (std::map<std::string, Int>::const_iterator it = m_pingMap.begin(); it != m_pingMap.end(); ++it)
-	{
-		Int ping = it->second;
-		if (ping < 0 || ping > timeout)
-			ping = timeout;
-		ping = ping * 255 / timeout;
-		tmp.format("%2.2X", ping);
-		pingString.concat(tmp);
-	}
-	return pingString;
-}
+// ?getPingString@Pinger@@UAE?AVAsciiString@@H@Z: retail body 0x0065F590 lives in game/GameEngine/Source/GameNetwork/GameSpy/Thread/Pinger_getPing.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------
 
