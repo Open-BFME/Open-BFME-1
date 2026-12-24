@@ -24140,5 +24140,35 @@
   "after_sha256": "8de31bdc0ce8f3d5ee6e3ea35b057bfd9d77a0a23afcc95b4c4f0644ff9e0276",
   "evidence": "targets/game/reverse/identity_evidence/007d9aa0-postrender.md",
   "reason": "The constructor at 0x007DB820 installs the vtable at VA 0x01128C0C whose slot 3 reaches 0x007D9AA0. The motion blur filter has its own vtable at VA 0x01128BD0 and its own post-render body at 0x007D88B0."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001bb530.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/LocomotorMovementSteps.cpp",
+  "old_name": "move",
+  "new_name": "rva001B7200",
+  "before_sha256": "9a75cf4c59c29a18781e379adb6c05e2f79d9aaec23f26a8553e8c3ea1ccd505",
+  "after_sha256": "0c1eefd3cdd23f63d2c9f0d96b915f661a0d80ad7988e16a53b6d6e778b85ace",
+  "evidence": "targets/game/reverse/identity_evidence/001bb530-draft-name-pairings.md",
+  "reason": "The callee at 0x001B7200 is matched under its address-derived row name, which the new source uses."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001bb530.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/LocomotorMovementSteps.cpp",
+  "old_name": "getFormationMovementSpeed",
+  "new_name": "bfmeSetBlock",
+  "before_sha256": "9a75cf4c59c29a18781e379adb6c05e2f79d9aaec23f26a8553e8c3ea1ccd505",
+  "after_sha256": "0c1eefd3cdd23f63d2c9f0d96b915f661a0d80ad7988e16a53b6d6e778b85ace",
+  "evidence": "targets/game/reverse/identity_evidence/001bb530-draft-name-pairings.md",
+  "reason": "False pairing. The thunk 0x000230AB is now called by its pinned name effectiveMaxSpeed; bfmeSetBlock is the matched function at 0x001B51C0."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001bb530.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/EmotionTrackerUpdate_update.cpp",
+  "old_name": "Overridable",
+  "new_name": "Rva0037C310Owner",
+  "before_sha256": "9a75cf4c59c29a18781e379adb6c05e2f79d9aaec23f26a8553e8c3ea1ccd505",
+  "after_sha256": "8a435a23eb0f01c3ea169130a019cc26beed6d370c92eb73e8c6f1dfbb35cebe",
+  "evidence": "targets/game/reverse/identity_evidence/001bb530-draft-name-pairings.md",
+  "reason": "False pairing across unrelated files. Overridable is still declared in LocomotorMovementSteps.cpp."
  }
 ]
