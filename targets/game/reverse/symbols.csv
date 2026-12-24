@@ -92712,3 +92712,4 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?_M_initialize_map@?$_Deque_base@PAPAURva0035D9B0Node@@V?$allocator@PAPAURva0035D9B0Node@@@_STL@@@_STL@@IAEXI@Z,0x000115C7,STLport deque map setup for 4-byte elements; called by 0x0035D9B0 through this thunk to 0x00354890
 ?_M_reallocate_map@?$deque@PAPAURva0035D9B0Node@@V?$allocator@PAPAURva0035D9B0Node@@@_STL@@@_STL@@IAEXI_N@Z,0x0002049B,STLport deque map growth for 4-byte elements; called by 0x0035D9B0 through this thunk to 0x00357170
 ?copyStringAt60@Rva0068AEC0Host@@QBE?AVAsciiString@@XZ,0x0068AEC0,abi-view=?copyStringAt60@Rva0068AEC0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ;by-value string getter called from 0x0068C400 through its ILT
+?invoke@Rva0092C3E0Trampoline@@QAEXPAVBfmeHandleCX@@PAPAVTextureClass@@@Z,0x0092C3E0,forwards both handle references to the mesh model at +0xC8; ret 8 is in the callee 0x0094F300; address-derived name
