@@ -22910,5 +22910,55 @@
   "after_sha256": "4316ed83ca1767494713ecb5372c2908d9423dc251751f34bb5ab31a72285c66",
   "evidence": "targets/game/reverse/identity_evidence/0089d180-table-resize-name.md",
   "reason": "symbols.csv pins this address as Rva8D0D80Table::rva0089D180; the matched callers 0x0089D5B0 and 0x0089D890 pass their own table"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0029e330.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/ProductionUpdateRva0029E330.cpp",
+  "old_name": "drawable",
+  "new_name": "rva00410D20",
+  "before_sha256": "ec7211c000bbfb2862a73390a3710c7344a9ac2946bfd0b75b63f5bd4b047bd2",
+  "after_sha256": "6eba3c559a8a682e10b7f5582f54bc500395a165fcb5e87ce00adcfe8e9a417c",
+  "evidence": "targets/game/reverse/identity_evidence/0029e330-production-update-callees.md",
+  "reason": "alignment of a draft's local names with the port's callees; value is the ledger name of 0x0029C440"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0029e330.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/ProductionUpdateRva0029E330.cpp",
+  "old_name": "drawable",
+  "new_name": "rva00411DD0",
+  "before_sha256": "ec7211c000bbfb2862a73390a3710c7344a9ac2946bfd0b75b63f5bd4b047bd2",
+  "after_sha256": "6eba3c559a8a682e10b7f5582f54bc500395a165fcb5e87ce00adcfe8e9a417c",
+  "evidence": "targets/game/reverse/identity_evidence/0029e330-production-update-callees.md",
+  "reason": "alignment of a draft's local names with the port's callees; value is the ledger name of 0x0029C440"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0029e330.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/ProductionUpdateRva0029E330.cpp",
+  "old_name": "frames",
+  "new_name": "bfmeDelayB",
+  "before_sha256": "ec7211c000bbfb2862a73390a3710c7344a9ac2946bfd0b75b63f5bd4b047bd2",
+  "after_sha256": "6eba3c559a8a682e10b7f5582f54bc500395a165fcb5e87ce00adcfe8e9a417c",
+  "evidence": "targets/game/reverse/identity_evidence/0029e330-production-update-callees.md",
+  "reason": "alignment of a draft's local names with the port's callees; value is the ledger name of 0x0029C440"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0029e330.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/ProductionUpdateRva0029E330.cpp",
+  "old_name": "position",
+  "new_name": "rva00411DD0",
+  "before_sha256": "ec7211c000bbfb2862a73390a3710c7344a9ac2946bfd0b75b63f5bd4b047bd2",
+  "after_sha256": "6eba3c559a8a682e10b7f5582f54bc500395a165fcb5e87ce00adcfe8e9a417c",
+  "evidence": "targets/game/reverse/identity_evidence/0029e330-production-update-callees.md",
+  "reason": "alignment of a draft's local names with the port's callees; value is the ledger name of 0x0029C440"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0029e330.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/ProductionUpdateRva0029E330.cpp",
+  "old_name": "value",
+  "new_name": "rva0029C440",
+  "before_sha256": "ec7211c000bbfb2862a73390a3710c7344a9ac2946bfd0b75b63f5bd4b047bd2",
+  "after_sha256": "6eba3c559a8a682e10b7f5582f54bc500395a165fcb5e87ce00adcfe8e9a417c",
+  "evidence": "targets/game/reverse/identity_evidence/0029e330-production-update-callees.md",
+  "reason": "alignment of a draft's local names with the port's callees; value is the ledger name of 0x0029C440"
  }
 ]

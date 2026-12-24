@@ -92442,7 +92442,10 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?bfme_setAptText@Rva00579160Manager@@QAEXABVBFMERetailAsciiString@@ABVUnicodeString@@@Z,0x0000BDCA,ILT to 0x0046CBF0 WindowManager::bfme_setAptText; called at 0x0051DB30
 ?isReady@BfmeMainMenuState@@QAE_NXZ,0x00011388,ILT to 0x00690B70; main menu state test at 0x0051DB30
 ?push_back@?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z,0x00008F17,ILT 0x00008F17 to body 0x00755F10; thunk-order oracle confirms this name; W3DModelDraw 0x00778590 pushes 12-byte STLport strings built by 0x002D89D0 and destroyed by 0x000A5120
+?rva000FA8B0@Rva000F95C0@@QAEHPBVThingTemplate@@H@Z,0x000FA8B0,member call from ProductionUpdate::update 0x0029E330 through thunk 0x0000A7A9; receiver is the revival tracker of lookup 0x000F95C0
+?rva000FAB10@Rva000F95C0@@QAEPAVObject@@HPBUCoord3D@@@Z,0x000FAB10,member call from ProductionUpdate::update 0x0029E330 through thunk 0x000076FD; receiver is the revival tracker of lookup 0x000F95C0
 ?rva002230A0@Rva002230A0Map@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@_STL@@ABH@Z,0x002230A0,abi-view=?find@BfmeMemberIndexMap@@QAE?AUBfmeMemberIndexIterator@@ABH@Z;address-qualified view returning the STLport iterator; retail CALL at 0x0024CFDD targets ILT 0x0001F000
+?rva0029C410@Rva0029C410@@QAE?AVAsciiString@@XZ,0x0029C410,AsciiString getter at +0x24 shared by identical code folding; called by ProductionUpdate::update 0x0029E330
 ?rva003AC9F0@Rec003AD8B0@@QBE?AURva003C1C50Coord@@XZ,0x003AC9F0,abi-view=?dup_003ac9f0@@YAXXZ;by-value two-int getter (+0x10) called from 0x003AD8B0 through its ILT
 ?rva003AD260@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD260,abi-view=?dup_003ad260@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
 ?rva003AD290@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD290,by-value string getter called from 0x003AD8B0 through its ILT
