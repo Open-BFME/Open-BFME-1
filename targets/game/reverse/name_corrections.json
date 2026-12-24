@@ -24070,5 +24070,15 @@
   "after_sha256": "ac4ef060939919e655f244444b0547075dbc79052ae628ecf50fc0f478fd53ec",
   "evidence": "targets/game/reverse/identity_evidence/005409a0-online-custom-match-entry.md",
   "reason": "The call at 0x00540B5A reaches ILT 0x000080AD and the matched row Rva005406E0; the draft's name had no evidence."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0072b580.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackgroundRva0072B580.cpp",
+  "old_name": "fillVBRecursive",
+  "new_name": "rva0072B580",
+  "before_sha256": "348a42b9cc37448c15d8661ebc32afe0384c86cece2358624d6b78f430659a84",
+  "after_sha256": "59265c6a830ffc0f53c0945e8f64bbdb29b5e7fa05d2d41140e1d832a0165121",
+  "evidence": "targets/game/reverse/identity_evidence/0072b580-terrain-quadtree-fill.md",
+  "reason": "The thunk table contradicts the Zero Hour name at ILT 0x0000FA29; the address-derived name is the recorded pin."
  }
 ]
