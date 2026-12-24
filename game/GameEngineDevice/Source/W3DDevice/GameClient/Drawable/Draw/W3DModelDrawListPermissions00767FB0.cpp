@@ -1,5 +1,4 @@
 // ?rva00767FB0@W3DModelDraw@@UAEXPAVAsciiString@@H@Z
-// partial score=0.2019 date=2026-10-20
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 // Open-BFME: retail 0x00767FB0 (639 bytes, ret 8), a W3DModelDraw virtual:
@@ -7,7 +6,8 @@
 // 0x0003116A). It writes the two 24-byte permission lists at +0x58 and +0x4C
 // into `out` as "+Perm:%s"/"-Perm:%s" and then "+%s"/"-%s" entries, separated
 // by ", " with a newline every `perLine` entries. The method keeps the
-// address.
+// address. Structure from BFME 2's body at 0x000BB4CE; each branch formats and
+// appends on its own, as there.
 
 #define _STLP_NO_EXCEPTIONS 1
 #include <vector>
@@ -34,10 +34,8 @@ static inline void inlineConcat(AsciiString *s, const char *text, int len)
 static inline void inlineConcat(AsciiString *s, const AsciiString &t)
 {
 	const char *data = *reinterpret_cast<const char *const *>(&t);
-	if (data != 0)
-		static_cast<StringBase<char> *>(s)->concat(data + 8, *reinterpret_cast<const unsigned short *>(data + 4));
-	else
-		static_cast<StringBase<char> *>(s)->concat(t.str(), 0);
+	static_cast<StringBase<char> *>(s)->concat(data ? data + 8 : "",
+		data ? *reinterpret_cast<const unsigned short *>(data + 4) : 0);
 }
 
 class W3DModelDraw
@@ -53,48 +51,64 @@ private:
 
 void W3DModelDraw::rva00767FB0(AsciiString *out, Int perLine)
 {
+	Int i;
+	Bool first;
 	AsciiString entry;
-	if (out)
+	Int n;
+	Int count;
+	if (!out)
+		return;
+
+	out->clear();
+	count = 0;
+	first = true;
+	n = m_list58.size();
+	for (i = 0; i < n; i++)
 	{
-		out->clear();
-		Bool first = true;
-		Int count = 0;
-		Int i;
-		Int n = m_list58.size();
-		for (i = 0; i < n; ++i)
+		const Rva00767FB0Entry &e = m_list58[i];
+		if (!first)
+			inlineConcat(out, ", ", 2);
+		if (count >= perLine)
 		{
-			if (!first)
-				inlineConcat(out, ", ", 2);
-			if (count >= perLine)
-			{
-				inlineConcat(out, "\n", 1);
-				count = 0;
-			}
-			if (m_list58[i].m_removed)
-				entry.format("-Perm:%s", m_list58[i].m_name.str());
-			else
-				entry.format("+Perm:%s", m_list58[i].m_name.str());
-			inlineConcat(out, entry);
-			first = false;
-			++count;
+			count = 0;
+			inlineConcat(out, "\n", 1);
 		}
-		n = m_list4C.size();
-		for (i = 0; i < n; ++i)
+		if (e.m_removed)
 		{
-			if (!first)
-				inlineConcat(out, ", ", 2);
-			if (count >= perLine)
-			{
-				inlineConcat(out, "\n", 1);
-				count = 0;
-			}
-			if (m_list4C[i].m_removed)
-				entry.format("-%s", m_list4C[i].m_name.str());
-			else
-				entry.format("+%s", m_list4C[i].m_name.str());
+			entry.format("-Perm:%s", e.m_name.str());
 			inlineConcat(out, entry);
-			first = false;
-			++count;
 		}
+		else
+		{
+			entry.format("+Perm:%s", e.m_name.str());
+			inlineConcat(out, entry);
+		}
+		first = false;
+		count++;
+	}
+
+	n = m_list4C.size();
+	for (i = 0; i < n; i++)
+	{
+		const Rva00767FB0Entry &e = m_list4C[i];
+		if (!first)
+			inlineConcat(out, ", ", 2);
+		if (count >= perLine)
+		{
+			count = 0;
+			inlineConcat(out, "\n", 1);
+		}
+		if (e.m_removed)
+		{
+			entry.format("-%s", e.m_name.str());
+			inlineConcat(out, entry);
+		}
+		else
+		{
+			entry.format("+%s", e.m_name.str());
+			inlineConcat(out, entry);
+		}
+		first = false;
+		count++;
 	}
 }
