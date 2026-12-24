@@ -126,7 +126,7 @@ protected:
 	friend class AIStateTargetDispatch;
 	Bool needToRotate();
 public:
-	Bool bfmeBlocksFormationRefresh();
+	Bool isMoving() const;
 	Bool blockedBy(Object *object);
 	Bool hasHigherPathPriority(AIUpdateInterface *other) const;
 	unsigned int getCurrentStateID() const;
@@ -330,8 +330,8 @@ void AIStateTargetDispatch::attackOrdinaryTarget(Thing *target)
 	if (self->getRelationship(reinterpret_cast<Object *>(target)) != ALLIES)
 		return;
 
-	Bool selfBlocks = bfmeBlocksFormationRefresh();
-	Bool otherBlocks = otherAI->bfmeBlocksFormationRefresh() != 0;
+	Bool selfBlocks = isMoving();
+	Bool otherBlocks = otherAI->isMoving() != 0;
 	if (self->isKindOf((KindOfType)0x5c) &&
 		(*reinterpret_cast<const unsigned int *>(reinterpret_cast<const char *>(self) + 0x94) & 0x04000000) != 0)
 		return;

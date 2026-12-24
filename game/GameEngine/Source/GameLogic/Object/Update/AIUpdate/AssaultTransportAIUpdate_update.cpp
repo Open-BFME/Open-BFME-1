@@ -77,7 +77,7 @@ class AIUpdateInterface : public UpdateModule, public AICommandInterface {
 public:
     virtual UpdateSleepTime update();
     AIStateType getAIStateType() const;
-    Bool bfmeBlocksFormationRefresh();
+    Bool isMoving() const;
     void setAllowedToChase(Bool value) { m_allowedToChase=value; }
     Object *getGoalObject() const { return m_stateMachine->getGoalObject(); }
 private:
@@ -128,7 +128,7 @@ private:
 };
 extern GameLogic *TheGameLogic;
 // The decoded moving-state query at 0x00278830 already has the pinned
-// AIUpdateInterface::bfmeBlocksFormationRefresh contract. Its ILT is 0x00044774;
+// AIUpdateInterface::isMoving contract. Its ILT is 0x00044774;
 // the callee reads Object+0x214, nested AI+0x204, and primary isIdle slot+0x180.
 
 class AssaultTransportAIUpdate : public AIUpdateInterface {
@@ -312,7 +312,7 @@ UpdateSleepTime AssaultTransportAIUpdate::update( void )
 						fighterCentroidPos.add( member->getPosition() );
 						fightingMembers++;
 
-						if( !ai->bfmeBlocksFormationRefresh() )
+						if( !ai->isMoving() )
 						{
 							if( ai->getGoalObject() != designatedTarget )
 							{

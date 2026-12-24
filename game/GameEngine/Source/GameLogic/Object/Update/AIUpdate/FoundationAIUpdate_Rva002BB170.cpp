@@ -188,7 +188,7 @@ private:
 class AIUpdateInterface : public UpdateModule, public AICommandInterface
 {
 public:
-	Bool bfmeBlocksFormationRefresh();					///< 0x00278830
+	Bool isMoving() const;					///< 0x00278830
 };
 
 // 2D distance squared from an object's position (Rva000CBA20DistSq.cpp).
@@ -423,7 +423,7 @@ Bool FoundationAIUpdate::rva002BB170(const ThingTemplate *whatToBuild,
 				else
 					destPos = destB;
 
-				if (ai->bfmeBlocksFormationRefresh())
+				if (ai->isMoving())
 					continue;
 				ai->aiBfmeCommand54(&destPos, CMD_FROM_AI);
 			}

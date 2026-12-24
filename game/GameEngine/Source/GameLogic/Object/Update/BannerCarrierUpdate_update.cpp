@@ -52,7 +52,7 @@ public:
 class AIUpdateInterface
 {
 public:
-	Bool bfmeBlocksFormationRefresh();			// body 0x00278830, ILT 0x00044774
+	Bool isMoving() const;			// body 0x00278830, ILT 0x00044774
 
 	unsigned char m_unmodelled_000[0x31E];
 	Bool m_flag31E;						// +0x31E
@@ -182,7 +182,7 @@ UpdateSleepTime BannerCarrierUpdate::update()
 		return (UpdateSleepTime)moduleData->m_field8;
 
 	AIUpdateInterface *ai = object->m_ai;
-	if (ai && (ai->bfmeBlocksFormationRefresh() || ai->m_flag31E))
+	if (ai && (ai->isMoving() || ai->m_flag31E))
 		return (UpdateSleepTime)moduleData->m_field8;
 
 	Object *resolved = object->bfmeResolveMeleeTarget(0);

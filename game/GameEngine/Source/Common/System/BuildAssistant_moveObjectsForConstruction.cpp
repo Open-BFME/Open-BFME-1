@@ -29,7 +29,7 @@
 //    effectively dead). Thing::isKindOf is out of line in BFME (0x000A2CF0)
 //    and only CLEARED_BY_BUILD calls it; the others test the template's bits;
 //  * an object whose 0x001CF980 query answers slot 104 true, or whose AI
-//    reports bfmeBlocksFormationRefresh, is left in place.
+//    reports isMoving, is left in place.
 // Kind names come from retail's KindOf name table at VA 0x012AA068.
 //
 // Shape notes, each measured against the retail bytes: the mask constructor
@@ -197,7 +197,7 @@ private:
 class AIUpdateInterface : public UpdateModule, public AICommandInterface
 {
 public:
-	Bool bfmeBlocksFormationRefresh();					///< 0x00278830
+	Bool isMoving() const;					///< 0x00278830
 };
 
 // The object Object::queryAt001CF980 selects; only slot 104 is used here.
@@ -506,7 +506,7 @@ Bool BuildAssistant::moveObjectsForConstruction(const ThingTemplate *whatToBuild
 				destPos.y = pos->y + vec.Y;
 				destPos.z = pos->z;
 
-				if (ai->bfmeBlocksFormationRefresh())
+				if (ai->isMoving())
 					continue;
 				ai->aiBfmeCommand54(&destPos, CMD_FROM_AI);
 			}

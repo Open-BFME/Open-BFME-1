@@ -479,7 +479,7 @@ public:
 	virtual void rvaSlot210();
 	virtual UpdateSleepTime doLocomotor();
 	void rva00273000(Object *, UpdateSleepTime *);
-	Bool bfmeBlocksFormationRefresh();
+	Bool isMoving() const;
 	UpdateSleepTime rva0027C250();
 	Object *getObject() const { return m_object; }
 	int getValidSurfaces() const { return m_validSurfaces; }
@@ -580,7 +580,7 @@ UpdateSleepTime AIUpdateInterface::rva0027C250()
 			delta.z = 0.0f;
 			Real dist = delta.len();
 			if (dist > 4.0f * maxSpeed && container && container->getAI()
-				&& container->getAI()->rvaSlot184() && container->getAI()->bfmeBlocksFormationRefresh())
+				&& container->getAI()->rvaSlot184() && container->getAI()->isMoving())
 			{
 				maxSpeed *= 1.5f;
 			}

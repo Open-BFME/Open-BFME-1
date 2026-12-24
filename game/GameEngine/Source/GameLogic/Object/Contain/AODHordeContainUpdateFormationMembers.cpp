@@ -30,7 +30,7 @@ class BfmeSubDSU { public: void **bfmeTwoDSU(void **what); };
 
 class AIUpdateInterface {
 public:
-	bool bfmeBlocksFormationRefresh();
+	bool isMoving() const;
 };
 template<int N> class BitFlags { public: UnsignedInt m_bits[(N + 31) / 32]; };
 
@@ -126,7 +126,7 @@ void BfmeAODHordeContainOwner::updateFormationMembers()
 	AIUpdateInterface *ai = owner->m_ai;
 	if (!ai)
 		return;
-	if (!ai->bfmeBlocksFormationRefresh())
+	if (!ai->isMoving())
 		TheAI->m_pathfinder->removeGoal003E3D20(owner);
 	ModuleData00241050 *data = m_moduleData;
 	if (!data)
@@ -226,7 +226,7 @@ void BfmeAODHordeContainOwner::updateFormationMembers()
 			} else if (m_flag220) {
 				angle = (member->*angleCall.member)(&m_pos214) + member->m_cachedAngle;
 			}
-			primary()->placeMember(member, &pos, angle, !ai->bfmeBlocksFormationRefresh());
+			primary()->placeMember(member, &pos, angle, !ai->isMoving());
 		}
 	}
 }
