@@ -22820,5 +22820,85 @@
   "after_sha256": "299b454eb5e6b151dd2671a6d9567824915e7ce0cf8b5f4f09718336cb1ae4bd",
   "evidence": "targets/game/reverse/identity_evidence/00925d10-00925860-mesh-deform-pairing.md",
   "reason": "Not a rename. Over the whole range the attempt file is paired with the source of its near twin. The evidence file explains it."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "get0C",
+  "new_name": "rva003AD2C0",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "get1C",
+  "new_name": "rva003AD2F0",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "getAscii",
+  "new_name": "rva003AD350",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "getCoord",
+  "new_name": "rva003AC9F0",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "getDesc",
+  "new_name": "rva003AD380",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "getLabel",
+  "new_name": "rva003AD320",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "getName",
+  "new_name": "rva003AD260",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "getSecond",
+  "new_name": "rva003AD290",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
  }
 ]
