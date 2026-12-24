@@ -62,3 +62,11 @@ and the two IAT `__imp__floor` calls). It is byte-identical to retail outside
 the relocation slots; the landing verification
 (`./build.sh game/masm_dumps/Rva007A4B40WaterHeight.asm`) reports
 Functions: OK. No literal image address is authored in the source.
+
+## Resolved 2026-12-24
+
+The body is C++ again (`WaterRenderObjGetWaterHeight.cpp`), without volatile
+reads. Two code-free uses of the coordinates end the scheduling block after the
+`y` and `x` loads. The `x` value then lives in a named register instead of a
+scratch one, which moves the three stores past the list-head load and gives
+the later scratch registers their retail order.
