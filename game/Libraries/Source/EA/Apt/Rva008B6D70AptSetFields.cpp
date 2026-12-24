@@ -15,25 +15,21 @@ struct Rva008B6D70Obj {
 	char m_pad0[0x20];
 	char m_rect[0x20];
 	char m_extra[0x20];
-	void* m_context;
+	int m_context;
 };
-// Each setter's refresh call reaches retail 0x008B65E0, whose ledger row is the
-// matched gen dump ?d_008b65e0@@YAXXZ (game/gen_asm/d_008af650.asm), as
-// tools/callees.py 0x8b6d70 68 prints for the callee (inferred __thiscall,
-// three stack slots).  Nothing defines the pinned
-// ?refresh@Rva008B6D70Obj@@QAEXPAX00@Z, so the call names the dump through a
-// raw pointer bridge that keeps the thiscall shape; the bridge has internal
-// linkage, so no body is emitted under the pinned name.
-void d_008b65e0();
+// Each setter then calls 0x008B65E0, which converts one calendar block of the
+// date into the other with the offset at +0x60 (Rva008B65E0SetDates.cpp).
+struct Rva8CB8C0BoundsBlock;
+class Rva8CB8C0Bounds
+{
+public:
+	void apply(Rva8CB8C0BoundsBlock *first, Rva8CB8C0BoundsBlock *second, int offset);
+};
 static __forceinline void refreshFields(Rva008B6D70Obj* self)
 {
-	union
-	{
-		void (*raw)(void);
-		void (Rva008B6D70Obj::*typed)(void* rect, void* extra, void* context);
-	} refresh;
-	refresh.raw = &d_008b65e0;
-	(self->*refresh.typed)(self->m_rect, self->m_extra, self->m_context);
+	reinterpret_cast<Rva8CB8C0Bounds *>(self)->apply(
+		reinterpret_cast<Rva8CB8C0BoundsBlock *>(self->m_rect),
+		reinterpret_cast<Rva8CB8C0BoundsBlock *>(self->m_extra), self->m_context);
 }
 // Each retail tail calls the existing cdecl integer factory at RVA 0x008A11E0.
 class AptInteger { public: static AptInteger *Create(int value); };

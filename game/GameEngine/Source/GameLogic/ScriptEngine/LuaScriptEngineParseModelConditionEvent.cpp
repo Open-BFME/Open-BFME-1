@@ -105,12 +105,12 @@ extern void *g_Rva00F36E5C; // VA 01336E5C debug manager cell (data_rows.csv own
 extern bool _bfme_debugReportingEnabled();
 extern void _bfme_debugRecordCallsite( Int kind );
 
-// The XML reader the dispatcher already drives (count/finish at 0x0035EF50 /
+// The XML reader the dispatcher already drives (count/rva0035EE70 at 0x0035EF50 /
 // 0x0035EE70; attribute name/value getters 0x0035EF60 / 0x0035EF90).
 class XmlNameSlotList
 {
 public:
-	Int finish();
+	Int rva0035EE70();
 };
 
 // The element count getter at 0x0035EF50, under its ledger name
@@ -248,13 +248,13 @@ void LuaScriptEngine::rva002E9680ParseModelConditionEvent(BfmeLexEAN *parser)
 		}
 	}
 
-	if (((XmlNameSlotList *)parser)->finish() != 1)
+	if (((XmlNameSlotList *)parser)->rva0035EE70() != 1)
 		return;
 	Int conditionsCompare = strcmp(parser->getTailEAN(), "Conditions");
 	Bool isConditions = conditionsCompare == 0;
 	if (!isConditions)
 		return;
-	if (((XmlNameSlotList *)parser)->finish() != 3)
+	if (((XmlNameSlotList *)parser)->rva0035EE70() != 3)
 		return;
 
 	const char *text = parser->getTailEAN();
@@ -307,6 +307,6 @@ void LuaScriptEngine::rva002E9680ParseModelConditionEvent(BfmeLexEAN *parser)
 	{
 	}
 
-	if (((XmlNameSlotList *)parser)->finish() == 2)
-		((XmlNameSlotList *)parser)->finish();
+	if (((XmlNameSlotList *)parser)->rva0035EE70() == 2)
+		((XmlNameSlotList *)parser)->rva0035EE70();
 }

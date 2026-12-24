@@ -23430,5 +23430,65 @@
   "after_sha256": "b1c522d7c725277e1611ab5c873fd6713ed735e8c4f8e12f6a1e325d8a5541a6",
   "evidence": "targets/game/reverse/identity_evidence/00762f40-model-draw-particle-bones.md",
   "reason": "The old decoration has no argument but the body reads a byte argument and returns with ret 4, and the ILT order of slot 0x0003D974 contradicts the Zero Hour name with or without that argument. The owner stays; the method takes its address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0051e700.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/AptMainMenuMessage.cpp",
+  "old_name": "AptMainMenu",
+  "new_name": "BfmeAptScreenMainMenu",
+  "before_sha256": "24105c4c87faf1e9172bf887513c352cf31d9e68b6093db08c506cd2df0e38f5",
+  "after_sha256": "356b8b194beda6b834fccb43c43a9b26e7098d92e2a7d924a5eae94c74f87d90",
+  "evidence": "targets/game/reverse/identity_evidence/0051e700-main-menu-message-slot.md",
+  "reason": "The matched constructor at 0x0051F3A0 installs vtable 0x011061C4, whose slot 1 is this body, under the ledger's class BfmeAptScreenMainMenu; AptMainMenu stays as the receiver of the ledgered BattleSchool."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0051e700.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/AptMainMenuMessage.cpp",
+  "old_name": "input",
+  "new_name": "rva0051E700",
+  "before_sha256": "24105c4c87faf1e9172bf887513c352cf31d9e68b6093db08c506cd2df0e38f5",
+  "after_sha256": "356b8b194beda6b834fccb43c43a9b26e7098d92e2a7d924a5eae94c74f87d90",
+  "evidence": "targets/game/reverse/identity_evidence/0051e700-main-menu-message-slot.md",
+  "reason": "The ILT order contradicts input at 0x0051E700 and nothing in retail names the member."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002995e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/OneRingPenaltyUpdateUpdate.cpp",
+  "old_name": "j0001085c",
+  "new_name": "bfmeGo987C",
+  "before_sha256": "5b5487ee39c7b17884917cbddf5e7f2d347a63e04d27f0d459cb31e3c22dc505",
+  "after_sha256": "9c3c4050865631df383705f9eac18f142e8281787da00550ce7b72db7f258381",
+  "evidence": "targets/game/reverse/identity_evidence/002995e0-one-ring-update.md",
+  "reason": "False pairing of two callees: the draft's thunk name j000055a6 is the ledgered row bfmeGo987C, and j0001085c is rva00299080."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002995e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/OneRingPenaltyUpdateUpdate.cpp",
+  "old_name": "update",
+  "new_name": "rva00299080",
+  "before_sha256": "5b5487ee39c7b17884917cbddf5e7f2d347a63e04d27f0d459cb31e3c22dc505",
+  "after_sha256": "9c3c4050865631df383705f9eac18f142e8281787da00550ce7b72db7f258381",
+  "evidence": "targets/game/reverse/identity_evidence/002995e0-one-ring-update.md",
+  "reason": "False pairing: the body keeps the name update, now confirmed on OneRingPenaltyUpdate; rva00299080 is a callee's ledgered row."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003fc380.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/Rva0074CDD0TriangleFlip.cpp",
+  "old_name": "PathfindCell",
+  "new_name": "Rva0074CDD0",
+  "before_sha256": "cac5dc12b7cd1cba692b4cb6ddab51fc23adfe170cc732d36e2e94dc23c7267d",
+  "after_sha256": "ef628d158f623a13ddc4166d88c01cda340a1b6743157e032800f58e80c00064",
+  "evidence": "targets/game/reverse/identity_evidence/003fc380-classify-wall-cells.md",
+  "reason": "False pairing of an unrelated new file: the draft landed in PathfindLayer_bfmeContainsPoint.cpp with this name kept."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003fc380.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/Rva0074CDD0TriangleFlip.cpp",
+  "old_name": "setType",
+  "new_name": "rva0074BD10",
+  "before_sha256": "cac5dc12b7cd1cba692b4cb6ddab51fc23adfe170cc732d36e2e94dc23c7267d",
+  "after_sha256": "ef628d158f623a13ddc4166d88c01cda340a1b6743157e032800f58e80c00064",
+  "evidence": "targets/game/reverse/identity_evidence/003fc380-classify-wall-cells.md",
+  "reason": "False pairing of an unrelated new file: the draft landed in PathfindLayer_bfmeContainsPoint.cpp with this name kept."
  }
 ]

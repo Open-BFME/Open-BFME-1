@@ -11,7 +11,7 @@ extern "C" int strcmp(const char *, const char *);
 class XmlNameSlotList
 {
 public:
-	Int finish();
+	Int rva0035EE70();
 };
 
 class BfmeLexEAN
@@ -45,7 +45,7 @@ void LuaScriptEngine::ProcessEventsElement(BfmeLexEAN *parser)
 	if (cmpEvents != 0)
 		return;
 
-	Int status = ((XmlNameSlotList *)parser)->finish();
+	Int status = ((XmlNameSlotList *)parser)->rva0035EE70();
 	while (status != 0)
 	{
 		if (--status != 0)
@@ -82,6 +82,6 @@ void LuaScriptEngine::ProcessEventsElement(BfmeLexEAN *parser)
 		rva002E9AA0ParseObjectStatusEvent(parser);
 
 	checkFinish:
-		status = ((XmlNameSlotList *)parser)->finish();
+		status = ((XmlNameSlotList *)parser)->rva0035EE70();
 	}
 }

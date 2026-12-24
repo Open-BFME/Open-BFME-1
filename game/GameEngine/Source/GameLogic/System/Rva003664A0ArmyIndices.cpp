@@ -1,5 +1,3 @@
-// ?handle@Rva003664A0Collection@@QAEXAAV?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@@Z
-// partial score=0.9685 date=2026-09-20
 // cl: /EHsc /MD /O2 /GR- /EHsc- /D_STLP_USE_STATIC_LIB
 // stlport
 
@@ -66,32 +64,33 @@ template <> struct __type_traits<Rva00366060> : __type_traits_aux<1> {};
 class Rva003664A0Collection
 {
 public:
-	void handle( _STL::vector< void * > &output );
+	void rva003664A0( _STL::vector< void * > &output );
 
 private:
 	char m_pad00[ 0x18 ];
 	_STL::vector< Rva00366060 > m_playerArmies;
 };
 
-void Rva003664A0Collection::handle( _STL::vector< void * > &output )
+// In the living world campaign, lists the index of every player army whose
+// +0x20 value is neither 1 nor 4 and whose +0x4C flag is clear.
+void Rva003664A0Collection::rva003664A0( _STL::vector< void * > &output )
 {
-	Rva003664A0Collection *self = this;
 	output.clear();
 	if( !TheGameLogic->_bfme_isInLivingWorldCampaign() )
 		return;
 
-	for( unsigned int i = 0; i < self->m_playerArmies.size(); ++i )
+	for( unsigned int i = 0; i < m_playerArmies.size(); ++i )
 	{
-		self->m_playerArmies[ i ] = self->m_playerArmies[ i ];
-		Rva00366060 *army = self->m_playerArmies.begin() + i;
-		if( army->m_startingCommandPoints == 1 )
+		// Retail assigns the element to itself here.
+		Rva00366060 &slot = m_playerArmies[ i ];
+		slot = slot;
+
+		if( m_playerArmies[ i ].m_startingCommandPoints == 1 || m_playerArmies[ i ].m_startingCommandPoints == 4 )
 			continue;
-		if( army->m_startingCommandPoints == 4 )
+
+		Rva00366060 &army = m_playerArmies[ i ];
+		if( army.m_unmodelled4C )
 			continue;
-		if( army->m_unmodelled4C )
-			continue;
-		output.push_back( (void *)(long)army->m_index );
+		output.push_back( (void *)(long)army.m_index );
 	}
 }
-
-// ?handle@Rva003664A0Collection@@QAEXAAV?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@@Z

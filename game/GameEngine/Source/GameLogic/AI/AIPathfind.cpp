@@ -43,9 +43,13 @@
 // rename it so only retail-equal copies carry the name. Inlined calls are
 // unchanged.
 #define getLegalSurfaces getLegalSurfaces_LocalView
+// BFME's PathfindLayer::ClassifyWallCells (0x003FC380) takes no arguments; the Zero
+// Hour header only has classifyWallCells(wallPieces, numPieces). Declare both.
+#define classifyWallCells ClassifyWallCells(void); void classifyWallCells
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "GameLogic/AIPathfind.h"
+#undef classifyWallCells
 
 #include "Common/PerfTimer.h"
 #include "Common/Player.h"
@@ -2604,11 +2608,10 @@ void PathfindLayer::doDebugIcons(void) {
 // both of them refuse an init. The layer enum sits at +0x28 and the destroyed
 // flag at +0x34. setDestroyed picks its notification by whether the bridge at
 // +0x38 is set, where the reference copy classifies cells unconditionally;
-// neither notification is declared by the reference header.
+// the bridge notification is not declared by the reference header.
 struct BFMEPathfindLayerFields
 {
 	void bfmeNotifyBridge();				///< retail 0x0003b250
-	void bfmeNotifyPlain();					///< retail 0x0003a03f
 
 	char m_unreconstructed_00[0x28];
 	PathfindLayerEnum m_layer;				///< retail this+0x28
@@ -2821,7 +2824,7 @@ Bool PathfindLayer::setDestroyed(Bool destroyed)
 	if (self->m_bridge != NULL)
 		self->bfmeNotifyBridge();
 	else
-		self->bfmeNotifyPlain();
+		ClassifyWallCells();
 
 	return true;
 }

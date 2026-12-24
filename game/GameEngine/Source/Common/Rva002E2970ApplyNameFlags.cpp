@@ -16,7 +16,7 @@ public:
 	int count();
 	const char *tagAt(int index);
 	const char *nameAt(int index);
-	void finish();
+	int rva0035EE70();
 };
 
 struct EventFlagEntry
@@ -87,5 +87,5 @@ void Rva002E2970Host::applyNameFlags(XmlNameSlotList *xml)
 			++i;
 		} while (i < xml->count());
 	}
-	xml->finish();
+	xml->rva0035EE70();
 }
