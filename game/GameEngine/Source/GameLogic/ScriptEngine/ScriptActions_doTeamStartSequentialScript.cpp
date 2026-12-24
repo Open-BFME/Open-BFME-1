@@ -164,9 +164,9 @@ void ScriptActions::doTeamStartSequentialScript(const AsciiString &teamName,
 		new(Bfme5CtorA0::GLUE_NOT_IMPLEMENTED, "") Bfme5CtorA0;
 	sequentialScript->m_base = team;
 	AsciiString *nameA = &sequentialScript->m_nameA;
-	nameA->set(scriptNameOut);
+	((StringBase<char> *)nameA)->set(scriptNameOut);
 	AsciiString *nameB = &sequentialScript->m_nameB;
-	nameB->set(scriptName);
+	((StringBase<char> *)nameB)->set(scriptName);
 	sequentialScript->m_scriptToExecuteSequentially = script;
 	sequentialScript->m_timesToLoop = loopVal;
 	TheScriptEngine->appendSequentialScript(sequentialScript);

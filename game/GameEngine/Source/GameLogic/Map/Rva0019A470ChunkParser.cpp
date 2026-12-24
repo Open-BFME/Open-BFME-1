@@ -59,13 +59,13 @@ public:
 	Bool m_repairable;
 	unsigned char m_padding3b[0x51];
 
-	void setBuildingName(AsciiString name) { m_buildingName.set(name); }
-	void setTemplateName(AsciiString name) { m_templateName.set(name); }
+	void setBuildingName(AsciiString name) { ((StringBase<char> *)&m_buildingName)->set(name); }
+	void setTemplateName(AsciiString name) { ((StringBase<char> *)&m_templateName)->set(name); }
 	void setLocation(Coord3D location) { m_location = location; }
 	void setAngle(float angle) { m_angle = angle; }
 	void setInitiallyBuilt(Bool built) { m_isInitiallyBuilt = built; }
 	void setNumRebuilds(Int rebuilds) { m_numRebuilds = rebuilds; }
-	void setScript(AsciiString script) { m_script.set(script); }
+	void setScript(AsciiString script) { ((StringBase<char> *)&m_script)->set(script); }
 	void setHealth(Int health) { m_health = health; }
 	void setWhiner(Bool whiner) { m_whiner = whiner; }
 	void setUnsellable(Bool unsellable) { m_unsellable = unsellable; }
