@@ -160,9 +160,9 @@ class Pathfinder
 {
 public:
 	void addObjectToPathfindMap(Object *object);
-	void removePos(Object *object);
+	void rva003E3F70(Object *object);
 	void removeGoal(Object *object);
-	void updatePos(Object *object, const Coord3D *position);
+	Bool rva003E9D80(Object *object, const Coord3D *position);
 	void updateGoal(Object *object, const Coord3D *position,
 		PathfindLayerEnum layer, const char *file, Int line);
 	Bool adjustToPossibleDestination(Object *object,
@@ -307,9 +307,9 @@ void OpenContain::exitObjectInAHurry(Object *exitObject)
 		{
 			if (myAi && myAi->isIdle() && me->isKindOf(KINDOF_VEHICLE))
 			{
-				TheAI->pathfinder()->removePos(me);
+				TheAI->pathfinder()->rva003E3F70(me);
 				TheAI->pathfinder()->removeGoal(me);
-				TheAI->pathfinder()->updatePos(me, me->getPosition());
+				TheAI->pathfinder()->rva003E9D80(me, me->getPosition());
 				TheAI->pathfinder()->updateGoal(me, me->getPosition(),
 					TheTerrainLogic->getLayerForDestination(me,
 						me->getPosition()), "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\OpenContain.cpp", 0x605);
