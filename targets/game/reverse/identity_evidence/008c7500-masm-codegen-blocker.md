@@ -78,3 +78,19 @@ Rva012D5298Empty; +0x170 and +0x17C call getName; +0x1B2 dd Rva008D2A30Head;
 Rva00892ED0ReleaseTable; +0x289 dd Rva00892ED0ReleaseTable. The dump body is
 byte-identical to retail outside these 26 sites; verified by masking 5 bytes
 per call and 4 bytes per dd (0 mismatching bytes over the 752).
+
+## Resolved 2026-12-24
+
+The body is C++ now
+(game/Libraries/Source/EA/Apt/AptActionInterpreterStringEquals.cpp). The length
+of the left string is an `int` in the inlined equality, which gives retail's
+EAX/EDX/ECX/ESI; a write barrier after each of the two switch assignments keeps
+the second operand from being reloaded in every branch.
+
+Identity: `?Rva008C7500@@YAXXZ` was a placeholder. The Apt opcode table at
+0x012D5A68 holds this body in slot 0x13, next to the matched
+`AptActionInterpreter::_FunctionRva008C73B0` (0x11) and
+`_FunctionRva008C72D0` (0x10), and it takes the interpreter as its first cdecl
+argument like they do. The row now carries
+`?_FunctionRva008C7500@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z`;
+the function part stays address-derived.
