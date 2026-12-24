@@ -24880,5 +24880,135 @@
   "after_sha256": "ef3e9f037897c0f04c87b6131fe01f997821631fe0027aaf971b00b7707dcc9c",
   "evidence": "targets/game/reverse/identity_evidence/006b61c0-worker-calls.md",
   "reason": "Retail's thunk table contradicts the invented plain name; the address-qualified form keeps the description."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "AudioTimeMap",
+  "new_name": "Rva003E6EE0Point",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "AudioVolumeList",
+  "new_name": "Rva003E6EE0Point",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "PendingMapIterator",
+  "new_name": "Rva003E6EE0Point",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "PendingRequestIterator",
+  "new_name": "Rva003E6EE0Point",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "PendingRequestNode",
+  "new_name": "Rva003E6EE0Points",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "isOn",
+  "new_name": "j_00024c99",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "m_end",
+  "new_name": "m_unknown00",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "m_head",
+  "new_name": "m_unknown00",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "m_key",
+  "new_name": "m_unknown00",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "m_next",
+  "new_name": "m_unknown00",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "m_node",
+  "new_name": "m_unknown00",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "slot44",
+  "new_name": "j_00010ea1",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindAttackPath.cpp",
+  "old_name": "slot45",
+  "new_name": "j_0001a36b",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
+  "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
  }
 ]
