@@ -53,3 +53,9 @@ derived from the gen-dump row `?d_00177320@@YAXXZ` in
   `Vc7/bin/ml.exe` assembles the file clean (verified this session) and the
   add_match `./build.sh` gate compares it against retail with all 20
   relocation sites resolved or masked.
+
+## Outcome, 2026-12-23: identity proven, C++ exact
+
+- Identity: AIAttackMeleeApproachState's vtable 0x0109A6C0 holds ILT 0x0000209A in slot 6 (update). It routes to the 5-byte body 0x00177580, whose only instruction jumps to ILT 0x00042794, and that thunk jumps to this body. `tools/ilt_oracle.py check` CONFIRMS `?updateInternal@AIAttackMeleeApproachState@@AAE?AW4StateReturnType@@XZ` (p_false 7.83e-04) and contradicts the public and protected spellings. The class's matched onEnter (0x00176F70, slot 4) and computePath (0x00176A50, slot 17) use the same members.
+- The three-register residue: the source position is copied to a 2D local, y first, before TheAI's data pointer is loaded, and the goal is subtracted afterwards. The owner pointer is dead at that load, so the data pointer takes ESI. onEnter needs the same order.
+- Source: `game/GameEngine/Source/GameLogic/AI/AIAttackMeleeApproachState_updateInternal.cpp`. The MASM dump is retired.
