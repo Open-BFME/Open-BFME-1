@@ -92416,4 +92416,6 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+?bfme_setAptText@Rva00579160Manager@@QAEXABVBFMERetailAsciiString@@ABVUnicodeString@@@Z,0x0000BDCA,ILT to 0x0046CBF0 WindowManager::bfme_setAptText; called at 0x0051DB30
+?isReady@BfmeMainMenuState@@QAE_NXZ,0x00011388,ILT to 0x00690B70; main menu state test at 0x0051DB30
 ?push_back@?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z,0x00008F17,ILT 0x00008F17 to body 0x00755F10; thunk-order oracle confirms this name; W3DModelDraw 0x00778590 pushes 12-byte STLport strings built by 0x002D89D0 and destroyed by 0x000A5120
