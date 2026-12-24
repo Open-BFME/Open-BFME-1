@@ -23510,5 +23510,15 @@
   "after_sha256": "64ceb3ff747c71eac81c2f387543c272e4d603ce2ebb17f60e422dbef288b611",
   "evidence": "targets/game/reverse/identity_evidence/00273f90-002ff430-008961e0-range-pairs.md",
   "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x007282a0.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackgroundRva007282A0.cpp",
+  "old_name": "setFlipRecursive",
+  "new_name": "rva007282A0",
+  "before_sha256": "92c25f4249ceaa0a0a804ada57f342c8dfd34b28b4316f0864cb2d2ddcabc5e4",
+  "after_sha256": "15ce404e709f2524243fa9b7d2663973b537aa09c78ea578756303ecd10016fc",
+  "evidence": "targets/game/reverse/identity_evidence/007282a0-terrain-flip.md",
+  "reason": "the thunk table contradicts setFlipRecursive on this class for 0x007282A0; the member keeps its address"
  }
 ]
