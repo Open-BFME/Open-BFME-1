@@ -6616,7 +6616,6 @@ game/GameEngine/Source/Common/Rva00478180Set.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva004781A0Get.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva004784F0Get.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00478C90StoreZero.cpp,yes,0,0,0,0,0,0,0
-game/GameEngine/Source/Common/Rva00478D80Set.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00478E50Set.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00478E90Set.cpp,yes,0,0,0,0,0,0,0
 game/GameEngine/Source/Common/Rva00478F40Apply.cpp,yes,0,0,0,0,0,0,0
@@ -20726,11 +20725,11 @@ game/Libraries/Source/WWVegas/WW3D2/Load_Animation_W3D.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/Load_Texture.cpp,no,2,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/MatBufferDestructor0092A220.cpp,no,0,0,0,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/MatInfoVectorScalarOpsInstances.cpp,no,0,0,4,0,3,0,0
-game/Libraries/Source/WWVegas/WW3D2/MaterialCollectorClass_ctor_Thunk.cpp,no,2,1,0,0,1,0,0
+game/Libraries/Source/WWVegas/WW3D2/MaterialCollectorClass_ctor_Thunk.cpp,no,2,1,0,0,2,0,0
 game/Libraries/Source/WWVegas/WW3D2/MaterialCollectorCounts.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/WWVegas/WW3D2/MaterialCollectorDestructor.cpp,no,0,0,6,0,4,0,0
-game/Libraries/Source/WWVegas/WW3D2/MaterialInfoClassCtor.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/WWVegas/WW3D2/MaterialInfoCopyCtor.cpp,yes,0,0,0,0,0,0,0
+game/Libraries/Source/WWVegas/WW3D2/MaterialCollectorDestructor.cpp,no,0,0,6,0,5,0,0
+game/Libraries/Source/WWVegas/WW3D2/MaterialInfoClassCtor.cpp,no,0,0,0,0,1,0,0
+game/Libraries/Source/WWVegas/WW3D2/MaterialInfoCopyCtor.cpp,no,0,0,0,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/MaterialInfoDtor.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/MaterialInfoFree.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/MaterialInfoGetTextureIndex.cpp,yes,0,0,0,0,0,0,0
@@ -20774,8 +20773,8 @@ game/Libraries/Source/WWVegas/WW3D2/MeshGeometryShareBufferInstantiations.cpp,ye
 game/Libraries/Source/WWVegas/WW3D2/MeshGeometrySlot64ShareBuffer.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/MeshLoadContextAddLegacyMaterial.cpp,no,1,5,3,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/MeshLoadContextClass_DeletingDestructor.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/WWVegas/WW3D2/MeshLoadContextDestructor.cpp,no,0,0,7,0,4,0,0
-game/Libraries/Source/WWVegas/WW3D2/MeshLoadContextLifecycle.cpp,no,0,0,11,0,9,0,0
+game/Libraries/Source/WWVegas/WW3D2/MeshLoadContextDestructor.cpp,no,0,0,7,0,5,0,0
+game/Libraries/Source/WWVegas/WW3D2/MeshLoadContextLifecycle.cpp,no,0,0,12,0,11,0,0
 game/Libraries/Source/WWVegas/WW3D2/MeshMatDescAssignment.cpp,no,1,1,0,0,2,0,0
 game/Libraries/Source/WWVegas/WW3D2/MeshMatDescClassCopyCtor.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/MeshMatDescClass_ComputeRamSize.cpp,yes,0,0,0,0,0,0,0
@@ -21077,7 +21076,7 @@ game/Libraries/Source/WWVegas/WW3D2/VectorClassProxyResizeThunk.cpp,no,0,0,4,0,8
 game/Libraries/Source/WWVegas/WW3D2/VectorClassProxyScalarDeletingDestructor.cpp,no,0,0,3,0,6,0,0
 game/Libraries/Source/WWVegas/WW3D2/VectorClass_Clear_ID_Thunk.cpp,no,0,0,0,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/VectorClass_ID_ptr_Thunk.cpp,yes,0,0,0,0,0,0,0
-game/Libraries/Source/WWVegas/WW3D2/VectorShaderDeletingDestructor.cpp,no,0,0,1,0,2,0,0
+game/Libraries/Source/WWVegas/WW3D2/VectorShaderDeletingDestructor.cpp,no,0,0,1,0,3,0,0
 game/Libraries/Source/WWVegas/WW3D2/VertexBufferClass_WriteLockClass_DeletingDestructor.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/VertexBufferClass_WriteLockClass_QAEDestructorThunk.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/VertexMaterialClass_Init_Thunk.cpp,yes,0,0,0,0,0,0,0
@@ -21151,7 +21150,7 @@ game/Libraries/Source/WWVegas/WW3D2/lightenvironment.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/line3d.cpp,no,0,1,1,0,1,0,0
 game/Libraries/Source/WWVegas/WW3D2/linegrp.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,no,11,56,1,0,0,0,0
-game/Libraries/Source/WWVegas/WW3D2/matinfo.cpp,no,0,3,16,0,14,0,0
+game/Libraries/Source/WWVegas/WW3D2/matinfo.cpp,no,0,3,17,0,16,0,0
 game/Libraries/Source/WWVegas/WW3D2/matpass.cpp,yes,0,0,0,0,0,0,0
 game/Libraries/Source/WWVegas/WW3D2/mesh.cpp,no,1,3,12,0,14,0,0
 game/Libraries/Source/WWVegas/WW3D2/meshbuild.cpp,yes,0,0,0,0,0,0,0
