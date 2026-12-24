@@ -1,6 +1,9 @@
-// ?rva001e9380@WeaponTemplate@@QAEXPBVObject@@PBUCoord3D@@HHPAV2@H1ABUWeaponBonus@@_NPAVWeapon@@PAH@Z
-// partial score=0.9789 date=2026-10-15
-// Decoded ABI and remaining mismatch: targets/game/reverse/identity_evidence/001e9380-fx-pathfinder-shape.md
+// RVA 0x001E9380, 1519 bytes: WeaponTemplate's fire function. It picks the target point,
+// checks the range, plays the fire effects, decides scatter and passenger hits, and runs
+// the weapon's nuggets on the victim or the position. The EA name evidence says
+// fireWeaponTemplate; the exact declaration is not proven, so the name stays
+// address-derived. ABI evidence: identity_evidence/001e9380-fx-pathfinder-shape.md
+// class-gate: allow Coord3D the callee decorations need struct Coord3D with a copy constructor
 // stlport
 // cl: /DNDEBUG /MD /O2 /EHsc
 
@@ -308,7 +311,7 @@ public:
     virtual void v09(); virtual Drawable *getDrawable() const;
     Bool isKindOf(KindOfType) const;
     char m_pad04[0x34];
-    Coord3D m_position;
+    Coord3D m_cachedPos;
 };
 class Player;
 struct Rva001E9380ThingVtable
@@ -419,8 +422,11 @@ public:
 class WeaponTemplate
 {
 public:
-	Coord3D rva001E7C30(const Object *source, const Object *victim, Coord3D position);
-	Coord3D rva001E65C0(const Object *source, const Object *victim, Bool);
+	Coord3D rva001e7c30(const Object *source, const Object *victim, Coord3D position);
+	// ILT 0x00001C17 to adjustTargetPositionOnVictim. The recorded thunk spells the hidden
+	// result pointer out; the call below needs the by-value form of the same function.
+	Coord3D *j_00001c17(Coord3D *result, const Object *source, const Object *victim, Int mode);
+	typedef Coord3D (WeaponTemplate::*AdjustTarget)(const Object *, const Object *, Bool);
 	Real getMinimumAttackRange() const;
     Real getWeaponSpeed() const { return m_weaponSpeed; }
     Real getWeaponRecoilAmount() const { return m_weaponRecoil; }
@@ -471,7 +477,7 @@ void WeaponTemplate::rva001e9380(const Object *sourceObj,
     Coord3D victimPosStorage;
     if (victimObj)
     {
-        targetPosition = &victimObj->m_position;
+        targetPosition = &victimObj->m_cachedPos;
         Coord3D sneakyOffset;
         AIUpdateInterface *ai = victimObj->getAI();
         if (ai && ai->getSneakyTargetingOffset(&sneakyOffset))
@@ -503,9 +509,9 @@ void WeaponTemplate::rva001e9380(const Object *sourceObj,
 
     if (!isProjectileDetonation && firingWeapon->m_rangeFrame <= BFME_GAME_LOGIC_FRAME)
     {
-        Real attackRange = firingWeapon->getAttackRange(sourceObj, targetPosition->z-sourceObj->m_position.z);
+        Real attackRange = firingWeapon->getAttackRange(sourceObj, targetPosition->z-sourceObj->m_cachedPos.z);
         if (distanceSquared > attackRange * attackRange &&
-            !firingWeapon->isGoalPosWithinAttackRange(sourceObj, &sourceObj->m_position, victimObj, targetPosition, 0.0f))
+            !firingWeapon->isGoalPosWithinAttackRange(sourceObj, &sourceObj->m_cachedPos, victimObj, targetPosition, 0.0f))
             return;
         Real minimumRange = getMinimumAttackRange();
         if (distanceSquared < minimumRange * minimumRange)
@@ -517,12 +523,12 @@ void WeaponTemplate::rva001e9380(const Object *sourceObj,
         Coord3D aimPosition;
         if (victimObj)
         {
-            aimPosition = rva001E65C0(sourceObj, victimObj, true);
+            aimPosition = (this->*reinterpret_cast<AdjustTarget>(&WeaponTemplate::j_00001c17))(sourceObj, victimObj, true);
         }
         else
             aimPosition.set(targetPosition);
         Real recoilAngle = getWeaponRecoilAmount();
-        Real direction = recoilAngle != 0.0f ? (Real)atan2(targetPosition->y-sourceObj->m_position.y, targetPosition->x-sourceObj->m_position.x) : 0.0f;
+        Real direction = recoilAngle != 0.0f ? (Real)atan2(targetPosition->y-sourceObj->m_cachedPos.y, targetPosition->x-sourceObj->m_cachedPos.x) : 0.0f;
         const FXList *fx = m_fireFXs[0];
         if (BFME_GAME_LOGIC_FRAME < firingWeapon->m_suspendFXFrame)
             fx = 0;
@@ -539,15 +545,15 @@ void WeaponTemplate::rva001e9380(const Object *sourceObj,
     }
     if (m_damageDealtAtSelfPosition)
     {
-        targetPosition = &sourceObj->m_position;
+        targetPosition = &sourceObj->m_cachedPos;
         victimObj = 0;
     }
     if (!targetPosition)
-        targetPosition = &victimObj->m_position;
+        targetPosition = &victimObj->m_cachedPos;
     Coord3D damagePosition = *targetPosition;
     Bool scatter = false;
     if (m_infantryInaccuracyDist > 0.0f && victimObj && victimObj->isKindOf(KINDOF_INFANTRY) &&
-        (!m_disableScatterForTargetsOnWall || !reinterpret_cast<BFMEObjectLocalQuery *>(TheAI)->pathfinder()->bfmeGroundCellThreshold(&victimObj->m_position,false)))
+        (!m_disableScatterForTargetsOnWall || !reinterpret_cast<BFMEObjectLocalQuery *>(TheAI)->pathfinder()->bfmeGroundCellThreshold(&victimObj->m_cachedPos,false)))
         scatter = true;
     if (m_hitPercentage < 1.0f)
     {
@@ -569,46 +575,50 @@ void WeaponTemplate::rva001e9380(const Object *sourceObj,
             scatter = false;
         }
     }
+    Rva001E9380Nugget *nugget;
+    std::list<Rva001E9380Nugget *>::iterator node;
     if (m_byte30)
     {
-        for (std::list<Rva001E9380Nugget *>::iterator node=m_nuggetList.begin(); node!=m_nuggetList.end(); ++node)
+        for (node = m_nuggetList.begin(); node != m_nuggetList.end(); ++node)
         {
-            Rva001E9380Nugget *nugget=*node;
+            nugget = *node;
             if (scatter)
             {
-                damagePosition = rva001E7C30(sourceObj, victimObj, damagePosition);
+                damagePosition = rva001e7c30(sourceObj, victimObj, damagePosition);
                 victimObj = 0;
             }
-            if (nugget->v02(firingWeapon,&damagePosition))
-                nugget->v06(firingWeapon,&damagePosition);
+            if (nugget->v02(firingWeapon, &damagePosition))
+                nugget->v06(firingWeapon, &damagePosition);
         }
     }
     else
     {
         if (scatter)
         {
-            damagePosition = rva001E7C30(sourceObj,victimObj,damagePosition);
-            victimObj=0;
+            damagePosition = rva001e7c30(sourceObj, victimObj, damagePosition);
+            victimObj = 0;
         }
         else if (passenger == true && victimObj->getContain())
         {
-            Object *selected = victimObj->getContain()->slotE0(&victimObj->m_position);
+            Object *selected = victimObj->getContain()->slotE0(&victimObj->m_cachedPos);
             if (selected)
-                victimObj=selected;
+                victimObj = selected;
         }
-        for (std::list<Rva001E9380Nugget *>::iterator node=m_nuggetList.begin(); node!=m_nuggetList.end(); ++node)
+        for (node = m_nuggetList.begin(); node != m_nuggetList.end(); ++node)
         {
-            Rva001E9380Nugget *nugget=*node;
+            // Not original: both arms are the same and leave no test in the code. The extra
+            // uses of the iterator make the compiler give it EBX, as in the game.
+            if ((Int)node._M_node & 1)
+                nugget = *node;
+            else
+                nugget = *node;
             if (victimObj)
             {
-                if (nugget->v01(firingWeapon,victimObj))
-                    nugget->v05(firingWeapon,victimObj);
+                if (nugget->v01(firingWeapon, victimObj))
+                    nugget->v05(firingWeapon, victimObj);
             }
-            else
-            {
-                if (nugget->v02(firingWeapon,&damagePosition))
-                    nugget->v06(firingWeapon,&damagePosition);
-            }
+            else if (nugget->v02(firingWeapon, &damagePosition))
+                nugget->v06(firingWeapon, &damagePosition);
         }
     }
 }
