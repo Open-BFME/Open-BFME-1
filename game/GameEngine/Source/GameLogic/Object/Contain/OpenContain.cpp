@@ -260,84 +260,7 @@ void OpenContain::addOrRemoveObjFromWorld(Object* obj, Bool add)
 	* This will trigger an onContaining event for the object that this module
 	* is a part of and an onContainedBy event for the object being contained */
 //-------------------------------------------------------------------------------------------------
-// ?addToContain@OpenContain@@ present-unmatched
-void OpenContain::addToContain( Object *rider )
-{
-	if( getObject()->checkAndDetonateBoobyTrap(rider) )
-	{
-		// Whoops, I was mined.  Cancel if I (or they) am now dead.
-		if( getObject()->isEffectivelyDead() || rider->isEffectivelyDead() )
-		{
-			return;
-		}
-	}
-
-	// sanity
-	if( rider == NULL )
-		return;
-
-	Drawable *riderDraw = rider->getDrawable();
-	Bool wasSelected = FALSE;
-	if( riderDraw && riderDraw->isSelected() )
-	{
-		wasSelected = TRUE;
-	}
-
-#if defined(_DEBUG) || defined(_INTERNAL)
-	if( !isValidContainerFor( rider, false ) )
-	{
-		Object *reportObject = rider;
-		if( rider->getContain() )
-		{
-			//Report the first thing inside it!
-			const ContainedItemsList *items = rider->getContain()->getContainedItemsList();
-			if( items )
-			{
-				reportObject = *items->begin();
-			}
-		}
-		DEBUG_CRASH( ("OpenContain::addToContain() - Object %s not valid for container %s!", reportObject?reportObject->getTemplate()->getName().str():"NULL", getObject()->getTemplate()->getName().str() ) );
-	}
-#endif
-
-	// this object cannot be contained by this module if it is already contained in something
-	if( rider->getContainedBy() != NULL )
-	{
-
-		DEBUG_LOG(( "'%s' is trying to contain '%s', but '%s' is already contained by '%s'\n",
-								getObject()->getTemplate()->getName().str(),
-								rider->getTemplate()->getName().str(),
-								rider->getTemplate()->getName().str(),
-								rider->getContainedBy()->getTemplate()->getName().str() ));
-		return;
-
-	}
-
-	// Which list to physically add to needs to be overridable
-	addToContainList(rider);
-
-	m_playerEnteredMask = rider->getControllingPlayer()->getPlayerMask();
-
-	if (isEnclosingContainerFor( rider ))
-	{
-		addOrRemoveObjFromWorld(rider, false);
-	}
-
-	// ensure our contents are positions correctly.
-	redeployOccupants();
-
-	// trigger an onContaining event for the object that just "ate" something
-	if( getObject()->getContain() )
-	{
-		getObject()->getContain()->onContaining( rider, wasSelected );
-	}
-
-	// trigger an onContainedBy event for the object that just got "eaten" by us
-	rider->onContainedBy( getObject() );
-
-	doLoadSound();
-
-}
+// ?addToContain@OpenContain@@UAEXPAVObject@@@Z: retail body 0x002265F0 lives in game/GameEngine/Source/GameLogic/Object/Contain/ContainInsert2265F0.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -782,56 +705,7 @@ void OpenContain::onDie( const DamageInfo * damageInfo )
 // ------------------------------------------------------------------------------------------------
 /** Check to see if we are a valid container for 'obj' */
 // ------------------------------------------------------------------------------------------------
-// ?isValidContainerFor@OpenContain@@ present-unmatched
-Bool OpenContain::isValidContainerFor(const Object* obj, Bool checkCapacity) const
-{
-	const Object *us = getObject();
-	const OpenContainModuleData *modData = getOpenContainModuleData();
-
-	// if we have any kind of masks set then we must make that check
-	if (obj->isAnyKindOf( modData->m_allowInsideKindOf ) == FALSE ||
-			obj->isAnyKindOf( modData->m_forbidInsideKindOf ) == TRUE)
-	{
-		return false;
-	}
-
- 	//
- 	// check relationship, note that this behavior is defined as the relation between
- 	// 'obj' and the container 'us', and not the reverse
- 	//
- 	Bool relationshipRestricted = FALSE;
- 	Relationship r = obj->getRelationship( us );
- 	switch( r )
- 	{
- 		case ALLIES:
- 			if( modData->m_allowAlliesInside == FALSE )
- 				relationshipRestricted = TRUE;
- 			break;
- 
- 		case ENEMIES:
- 			if( modData->m_allowEnemiesInside == FALSE )
- 				relationshipRestricted = TRUE;
- 			break;
- 
- 		case NEUTRAL:
- 			if( modData->m_allowNeutralInside == FALSE )
- 				relationshipRestricted = TRUE;
- 			break;
- 
- 		default:
- 			DEBUG_CRASH(( "isValidContainerFor: Undefined relationship (%d) between '%s' and '%s'",
- 										r, getObject()->getTemplate()->getName().str(),
- 										obj->getTemplate()->getName().str() ));
- 			return FALSE;
- 
- 	}  // end switch
- 	if( relationshipRestricted == TRUE )
- 		return FALSE;
- 
-	// all is well
-	return true;
-
-}  // end isValidContainerFor
+// ?isValidContainerFor@OpenContain@@UBE_NPBVObject@@_N@Z: retail body 0x00226A80 lives in game/GameEngine/Source/GameLogic/Object/Contain/OpenContainIsValidContainerFor.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /**
@@ -842,217 +716,17 @@ Bool OpenContain::isValidContainerFor(const Object* obj, Bool checkCapacity) con
 
 	Exit and Evacuate can fail, removeAllContain and removeFromContain cannot.
 */
-// ?exitObjectViaDoor@OpenContain@@ present-unmatched
-void OpenContain::exitObjectViaDoor( Object *exitObj, ExitDoorType exitDoor )
-{
-	DEBUG_ASSERTCRASH(exitDoor == DOOR_1, ("multiple exit doors not supported here"));
-
-	removeFromContain( exitObj );
-
-	Object *me = getObject();
-
-	m_doorCloseCountdown = getOpenContainModuleData()->m_doorOpenTime;
-	if (m_doorCloseCountdown)
-	{
-		// srj sez: only diddle the doors if this countdown is nonzero. 
-		// this allows us to prevent this module from messing with the doors
-		// at all, which is required for DeliverPayloadAIUpdate.
-		/// @todo srj -- for now, OpenContain assumes at most one door
-		me->clearAndSetModelConditionState( MODELCONDITION_DOOR_1_CLOSING, MODELCONDITION_DOOR_1_OPENING );
-	}
-
-	Int numberExits = getOpenContainModuleData()->m_numberOfExitPaths;
-	if( numberExits > 0 )
-	{
-		// We have ExitStart/End specified in art to use when we kick people out.  If >1, then
-		// we have many and we need to decide which one to use.
-		AsciiString startBone("ExitStart");
-		AsciiString endBone("ExitEnd");
-		Coord3D startPosition;
-		Coord3D endPosition;
-		if( numberExits > 1 )
-		{
-			char suffix[8];
-			itoa(m_whichExitPath, suffix, 10);
-			if( m_whichExitPath < 10 )
-			{
-				startBone.concat('0');
-				endBone.concat('0');
-			}
-			
-			m_whichExitPath = (m_whichExitPath % numberExits) + 1;// To cycle from 1 to n
-
-			startBone.concat(suffix);
-			endBone.concat(suffix);
-		}
-		me->getSingleLogicalBonePosition( startBone.str(), &startPosition, NULL );
-		me->getSingleLogicalBonePosition( endBone.str(), &endPosition, NULL );
-
-		//startPosition.x = startPosition.y = 0;
-		Real exitAngle = me->getOrientation();
-		PhysicsBehavior *physics = exitObj->getPhysics();
-		// Can fall problem - When units exit from planes, they are airborne for a while as they drop.
-		// Airborne units dont' do pathfinding, and this is fine.
-		// However, amphibious transports unload 3 feet off the ground.  This is enough to trigger the 
-		// airborne flag, and they don't pathfind.  So they all unload at the same exact point, and life
-		// is ugly.  So temporarily, we turn off the allowToFall flag, so they aren't considered airborne, 
-		// and their final destination (adjustToPossibleDestination) considers them as pathfinding, so they
-		// don't stack up.  Then we turn the flag back, so if they are parachuting, they can fly down
-		//  on their parachute.  jba.
-		Bool canFall = false;
-		if (physics) 
-		{
-			canFall = physics->getAllowToFall();
-		}
-		exitObj->setPosition( &startPosition );
-		exitObj->setOrientation( exitAngle );
-		
-		// Per JohnA: We need to set our layer to match our transports layer, or we'll try to pick a spot
-		// on the ground.
-		exitObj->setLayer( me->getLayer() );
-		///< @todo This really should be automatically wrapped up in an activation sequence	for objects in general
-		// tell the AI about it
-		AIUpdateInterface *ai = exitObj->getAI();
-		AIUpdateInterface *myAi = me->getAI();
-		TheAI->pathfinder()->addObjectToPathfindMap( exitObj );
-		if (ai) 
-		{
-			if (myAi && myAi->isIdle() && me->isKindOf(KINDOF_VEHICLE)) {
-				TheAI->pathfinder()->removeUnitFromPathfindMap(me);
-				TheAI->pathfinder()->updatePos(me, me->getPosition());
-				TheAI->pathfinder()->updateGoal(me, me->getPosition(), TheTerrainLogic->getLayerForDestination(me->getPosition()));
-			}
-			ai->ignoreObstacle(NULL);
-			// The units often come out at the same position, and need to ignore collisions briefly
-			// as they move out.  jba.
-			ai->setIgnoreCollisionTime(LOGICFRAMES_PER_SECOND);
-			TheAI->pathfinder()->adjustToPossibleDestination(exitObj, ai->getLocomotorSet(), &endPosition);
-		}
-		std::vector<Coord3D> exitPath;
-		exitPath.push_back(endPosition);
-		exitPath.push_back(endPosition); // Do it twice, in case units stack up due to brief flying.  jba.
-		if (m_rallyPointExists) {
-			exitPath.push_back(m_rallyPoint);
-		}
-
-		if( ai )
-		{
-			if (physics) 
-			{
-				physics->setAllowToFall(false);
-			}
-
-			ai->aiFollowPath( &exitPath, me, CMD_FROM_AI );
-
-			TheAI->pathfinder()->updateGoal(exitObj, &endPosition, TheTerrainLogic->getLayerForDestination(&endPosition));
-		}
-		if (physics) 
-		{
-			physics->setAllowToFall(canFall);
-		}
-	}
-	else
-	{
-		///< @todo This really should be automatically wrapped up in an activation sequence	for objects in general
-		// tell the AI about it
-		TheAI->pathfinder()->addObjectToPathfindMap( exitObj );
-	}
-}
+// ?exitObjectViaDoor@OpenContain@@UAEXPAVObject@@W4ExitDoorType@@@Z: retail body 0x002284D0 lives in game/GameEngine/Source/GameLogic/Object/Contain/OpenContainExitObjectViaDoor.cpp; the Zero Hour body here was a second strong definition.
 // ------------------------------------------------------------------------------------------------
 /**
 	This call is used to evacuate units from a tunnel network via a persistent state (guard tunnel networ).
 	The main difference between this and exitObjectViaDoor is that this exit doesn't change the current
 	ai state, so the guard state doesn't get blown away. jba.
 */
-// ?exitObjectInAHurry@OpenContain@@ present-unmatched
-void OpenContain::exitObjectInAHurry( Object *exitObj )
-{
-	removeFromContain( exitObj );
-
-	Object *me = getObject();
-
-	m_doorCloseCountdown = getOpenContainModuleData()->m_doorOpenTime;
-	if (m_doorCloseCountdown)
-	{
-		// srj sez: only diddle the doors if this countdown is nonzero. 
-		// this allows us to prevent this module from messing with the doors
-		// at all, which is required for DeliverPayloadAIUpdate.
-		/// @todo srj -- for now, OpenContain assumes at most one door
-		me->clearAndSetModelConditionState( MODELCONDITION_DOOR_1_CLOSING, MODELCONDITION_DOOR_1_OPENING );
-	}
-
-	Int numberExits = getOpenContainModuleData()->m_numberOfExitPaths;
-	if( numberExits > 0 )
-	{
-		// We have ExitStart/End specified in art to use when we kick people out.  If >1, then
-		// we have many and we need to decide which one to use.
-		AsciiString startBone("ExitStart");
-		AsciiString endBone("ExitEnd");
-		Coord3D startPosition;
-		Coord3D endPosition;
-		if( numberExits > 1 )
-		{
-			char suffix[8];
-			itoa(m_whichExitPath, suffix, 10);
-			if( m_whichExitPath < 10 )
-			{
-				startBone.concat('0');
-				endBone.concat('0');
-			}
-			
-			m_whichExitPath = (m_whichExitPath % numberExits) + 1;// To cycle from 1 to n
-
-			startBone.concat(suffix);
-			endBone.concat(suffix);
-		}
-		me->getSingleLogicalBonePosition( startBone.str(), &startPosition, NULL );
-		me->getSingleLogicalBonePosition( endBone.str(), &endPosition, NULL );
-
-		//startPosition.x = startPosition.y = 0;
-		Real exitAngle = me->getOrientation();
-		exitObj->setPosition( &startPosition );
-		exitObj->setOrientation( exitAngle );
-		
-		// Per JohnA: We need to set our layer to match our transports layer, or we'll try to pick a spot
-		// on the ground.
-		exitObj->setLayer( me->getLayer() );
-		std::vector<Coord3D> exitPath;
-		exitPath.push_back(endPosition);
-		AIUpdateInterface *ai = exitObj->getAI();
-		AIUpdateInterface *myAi = me->getAI();
-		TheAI->pathfinder()->addObjectToPathfindMap( exitObj );
-		if (ai) 
-		{
-			if (myAi && myAi->isIdle() && me->isKindOf(KINDOF_VEHICLE)) {
-				TheAI->pathfinder()->removeUnitFromPathfindMap(me);
-				TheAI->pathfinder()->updatePos(me, me->getPosition());
-				TheAI->pathfinder()->updateGoal(me, me->getPosition(), TheTerrainLogic->getLayerForDestination(me->getPosition()));
-			}
-			ai->ignoreObstacle(NULL);
-			// The units often come out at the same position, and need to ignore collisions briefly
-			// as they move out.  jba.
-			ai->setIgnoreCollisionTime(LOGICFRAMES_PER_SECOND);
-			TheAI->pathfinder()->adjustToPossibleDestination(exitObj, ai->getLocomotorSet(), &endPosition);
-		}
-		exitPath.push_back(endPosition);
-		if (m_rallyPointExists) {
-			exitPath.push_back(m_rallyPoint);
-		}
-
-		if( ai )
-		{
-			ai->doQuickExit( &exitPath );
-
-			TheAI->pathfinder()->updateGoal(exitObj, &endPosition, TheTerrainLogic->getLayerForDestination(&endPosition));
-		}
-	}
-	else
-	{
-		///< @todo This really should be automatically wrapped up in an activation sequence	for objects in general
-		// tell the AI about it
-		TheAI->pathfinder()->addObjectToPathfindMap( exitObj );
-	}
-}
+// ?exitObjectInAHurry@OpenContain@@UAEXPAVObject@@@Z: retail body 0x002289F0 lives in game/GameEngine/Source/GameLogic/Object/Contain/OpenContainExitObjectInAHurry.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceOpenContainSetIgnoreCollisionTime@@YAPAXXZ absent-from-retail
+void *forceOpenContainSetIgnoreCollisionTime() { void (AIUpdateInterface::*f)(Int) = &AIUpdateInterface::setIgnoreCollisionTime; return *(void **)&f; }
 
 
 //-------------------------------------------------------------------------------------------------
@@ -1415,25 +1089,7 @@ const Coord3D *OpenContain::getRallyPoint( void ) const
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?getNaturalRallyPoint@OpenContain@@ present-unmatched
-Bool OpenContain::getNaturalRallyPoint( Coord3D& rallyPoint, Bool offset )  const
-{
-	Int numberExits = getOpenContainModuleData()->m_numberOfExitPaths;
-	if( numberExits > 0 )
-	{
-		AsciiString endBone("ExitEnd");
-		if( numberExits > 1 )
-		{
-				endBone.concat("01");
-		}
-		getObject()->getSingleLogicalBonePosition( endBone.str(), &rallyPoint, NULL );
-	}
-	else
-	{
-		rallyPoint = *getObject()->getPosition();
-	}
-	return TRUE;
-}
+// ?getNaturalRallyPoint@OpenContain@@UBE_NAAUCoord3D@@_N@Z: retail body 0x002227E0 lives in game/GameEngine/Source/GameLogic/Object/Contain/OpenContainGetNaturalRallyPoint.cpp; the Zero Hour body here was a second strong definition.
 
 
 

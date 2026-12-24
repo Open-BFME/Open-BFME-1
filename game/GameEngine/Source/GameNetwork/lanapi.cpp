@@ -776,21 +776,7 @@ void LANAPI::RequestHasMap( void )
 #endif
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/LANAPI_RequestChat_Thunk.cpp
-// ?RequestChat@LANAPI@@UAEXVUnicodeString@@W4ChatType@LANAPIInterface@@@Z present-unmatched
-void LANAPI::RequestChat( UnicodeString message, ChatType format )
-{
-	LANMessage msg;
-	fillInLANMessage( &msg );
-	wcsncpy(msg.Chat.gameName, (m_currentGame)?m_currentGame->getName().str():L"", g_lanGameNameLength);
-	msg.Chat.gameName[g_lanGameNameLength] = 0;
-	msg.LANMessageType = LANMessage::MSG_CHAT;
-	msg.Chat.chatType = format;
-	wcsncpy(msg.Chat.message, message.str(), g_lanMaxChatLength);
-	msg.Chat.message[g_lanMaxChatLength] = 0;
-	sendMessage(&msg);
-
-	OnChat(m_name, m_localIP, message, format);
-}
+// ?RequestChat@LANAPI@@UAEXVUnicodeString@@W4ChatType@LANAPIInterface@@@Z: retail body 0x006865C0 lives in game/GameEngine/Source/GameNetwork/LANAPI_RequestChat_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANAPI_RequestGameStart.cpp
 // ?RequestGameStart@LANAPI@@UAEXXZ: retail body 0x00684E70 lives in game/GameEngine/Source/GameNetwork/LANAPISendPath.cpp; the Zero Hour body here was a second strong definition.
@@ -1259,37 +1245,12 @@ void LANAPI::removePlayer( LANPlayer *player )
 	}
 }
 
+// addGame's Zero Hour body was the only emitter of the matched setNext row; keep it emitted.
+// ?forceLanapiLANGameInfoSetNext@@YAPAXXZ absent-from-retail
+void *forceLanapiLANGameInfoSetNext(void) { void (LANGameInfo::*f)(LANGameInfo *) = &LANGameInfo::setNext; return *(void **)&f; }
+
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANAPI_addGame.cpp
-// ?addGame@LANAPI@@IAEXPAVLANGameInfo@@@Z present-unmatched
-void LANAPI::addGame( LANGameInfo *game )
-{
-	if (!m_games)
-	{
-		m_games = game;
-		game->setNext(NULL);
-		return;
-	}
-	else
-	{
-		if (game->getName().compareNoCase(m_games->getName()) < 0)
-		{
-			game->setNext(m_games);
-			m_games = game;
-			return;
-		}
-		else
-		{
-			LANGameInfo *g = m_games;
-			while (g->getNext() && g->getNext()->getName().compareNoCase(game->getName()) > 0)
-			{
-				g = g->getNext();
-			}
-			game->setNext(g->getNext());
-			g->setNext(game);
-			return;
-		}
-	}
-}
+// ?addGame@LANAPI@@IAEXPAVLANGameInfo@@@Z: retail body 0x00686DF0 lives in game/GameEngine/Source/GameNetwork/LANAPIGames.cpp; the Zero Hour body here was a second strong definition.
 
 // ?addPlayer@LANAPI@@IAEXPAVLANPlayer@@@Z lives in LANAPIAddPlayer.cpp (retail 0x00686FD0).
 

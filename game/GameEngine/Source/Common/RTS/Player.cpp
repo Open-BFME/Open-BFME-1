@@ -425,242 +425,22 @@ void Rva000E6120Noop(void)
 }
 
 //=============================================================================
-// ??0Player@@QAE@H@Z present-unmatched
-Player::Player( Int playerIndex )
-{
-	m_isPreorder = FALSE;
-	m_isPlayerDead = FALSE;
-
-	m_playerIndex = playerIndex;
-
-	// allocate new relation map pools
-	m_playerRelations = newInstance(PlayerRelationMap);
-	m_teamRelations = newInstance(TeamRelationMap);
-
-	m_upgradeList = NULL;
-	m_pBuildList = NULL;
-	m_ai = NULL;
-	m_resourceGatheringManager = NULL;
-	m_defaultTeam = NULL;
-	m_radarCount = 0;
-	m_disableProofRadarCount = 0;
-	m_radarDisabled = FALSE;
-	m_bombardBattlePlans = 0;
-	m_holdTheLineBattlePlans = 0;
-	m_searchAndDestroyBattlePlans = 0;
-	m_tunnelSystem = NULL;
-	m_playerTemplate = NULL;
-	m_battlePlanBonuses = NULL;
-	m_skillPointsModifier = 1.0f;
-	//Added By Sadullah 
-	//Initializations inserted
-	m_canBuildUnits = TRUE;
-	m_canBuildBase  = TRUE;
-	m_cashBountyPercent = 0.0f;
-	m_color = 0;
-	m_currentSelection = NULL;
-	m_rankLevel = 0;
-	m_sciencePurchasePoints = 0;
-	// Retail's copy-assignment from a C string is 59 bytes (0x00062040); these
-	// set() spellings keep the code and stop the unit emitting the non-retail
-	// 19-byte operator=(const char*) COMDAT.
-	m_side.set((const char *)0);
-	m_baseSide.set((const char *)0);
-	m_skillPoints = 0;
-	Int i;
-	m_upgradeList = NULL;
-	for(i = 0; i < NUM_HOTKEY_SQUADS; i++)
-	{
-		m_squads[i] = NULL;
-	}
-	//
-	for (i = 0; i < MAX_PLAYER_COUNT; ++i) 
-	{
-		m_attackedBy[i] = false;
-	}
-	m_attackedFrame = 0;
-
-	m_unitsShouldHunt = FALSE;
-	init( NULL );
-
-}
+// ??0Player@@QAE@H@Z: retail body 0x000DD980 lives in game/GameEngine/Source/Common/RTS/PlayerConstructor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forcePlayerTuEmptyProductionVeterancyMap@@YA?AV?$map@W4NameKeyType@@W4VeterancyLevel@@U?$less@W4NameKeyType@@@_STL@@V?$allocator@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@4@@_STL@@XZ absent-from-retail
+ProductionVeterancyMap forcePlayerTuEmptyProductionVeterancyMap() { return ProductionVeterancyMap(); }
 
 //=============================================================================
-// ?init@Player@@QAEXPBVPlayerTemplate@@@Z present-unmatched
-void Player::init(const PlayerTemplate* pt)
+// ?init@Player@@QAEXPBVPlayerTemplate@@@Z: retail body 0x000DA610 lives in game/GameEngine/Source/Common/RTS/PlayerInit.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forcePlayerTuMoneyInit@@YAPAXXZ absent-from-retail
+void *forcePlayerTuMoneyInit() { void (Money::*f)() = &Money::init; return *(void **)&f; }
+// ?forcePlayerTuAssignProductionMaps@@YAXAAV?$map@W4NameKeyType@@MU?$less@W4NameKeyType@@@_STL@@V?$allocator@U?$pair@$$CBW4NameKeyType@@M@_STL@@@3@@_STL@@ABV12@AAV?$map@W4NameKeyType@@W4VeterancyLevel@@U?$less@W4NameKeyType@@@_STL@@V?$allocator@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@4@@2@ABV32@@Z absent-from-retail
+void forcePlayerTuAssignProductionMaps( ProductionChangeMap &changes, const ProductionChangeMap &changesFrom,
+	ProductionVeterancyMap &levels, const ProductionVeterancyMap &levelsFrom )
 {
-
-	DEBUG_ASSERTCRASH(m_playerTeamPrototypes.size() == 0, ("Player::m_playerTeamPrototypes is not empty at game start!\n"));
-	m_skillPointsModifier = 1.0f;
-	m_attackedFrame = 0;
-
-	m_isPreorder = FALSE;
-	m_isPlayerDead = FALSE;
-
-	m_radarCount = 0;
-	m_disableProofRadarCount = 0;
-	m_radarDisabled = FALSE;
-
-	m_bombardBattlePlans = 0;
-	m_holdTheLineBattlePlans = 0;
-	m_searchAndDestroyBattlePlans = 0;
-	if( m_battlePlanBonuses )
-	{
-		m_battlePlanBonuses->deleteInstance();
-		m_battlePlanBonuses = NULL;
-	}
-
-	deleteUpgradeList();
-
-	m_energy.init(this);
-	m_stats.init();
-	if (m_pBuildList != NULL) 
-	{
-		m_pBuildList->deleteInstance();
-		m_pBuildList = NULL;
-	}
-	m_defaultTeam = NULL;
-
-	if (m_ai)
-	{
-		m_ai->deleteInstance();
-	}
-	m_ai = NULL;
-
-	if( m_resourceGatheringManager )
-	{
-		m_resourceGatheringManager->deleteInstance();
-		m_resourceGatheringManager = NULL;
-	}
-
-	for (Int i = 0; i < NUM_HOTKEY_SQUADS; ++i) {
-		if (m_squads[i] != NULL) {
-			m_squads[i]->deleteInstance();
-			m_squads[i] = NULL;
-		}
-		m_squads[i] = newInstance(Squad);	
-	}
-
-	if (m_currentSelection != NULL) {
-		m_currentSelection->deleteInstance() ;
-		m_currentSelection = NULL;
-	}
-	m_currentSelection = newInstance(Squad);
-	
-	if( m_tunnelSystem )
-	{
-		m_tunnelSystem->deleteInstance();
-		m_tunnelSystem = NULL;
-	}
-	
-	m_canBuildBase = true;
-	m_canBuildUnits = true;
-	m_observer = false;
-	m_cashBountyPercent = 0.0f;
-	m_listInScoreScreen = TRUE;
-
-	m_unitsShouldHunt = FALSE;
-
-#if defined(_DEBUG) || defined(_INTERNAL)
-	m_DEMO_ignorePrereqs = FALSE;
-	m_DEMO_freeBuild = FALSE;
-#endif
-
-#if defined(_DEBUG) || defined(_INTERNAL) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
-	m_DEMO_instantBuild = FALSE;
-#endif
-
-	if (pt)
-	{
-		m_side = pt->getSide();
-		m_baseSide = pt->getBaseSide();
-		m_productionCostChanges = pt->getProductionCostChanges();
-		m_productionTimeChanges = pt->getProductionTimeChanges();
-		m_productionVeterancyLevels = pt->getProductionVeterancyLevels();
-		m_color = pt->getPreferredColor()->getAsInt() | 0xff000000;
-		m_nightColor = m_color;
-
-		m_money = *pt->getMoney();
-		m_money.setPlayerIndex(getPlayerIndex());
-
-		m_handicap = *pt->getHandicap();
-
-		if( m_money.countMoney() == 0 )
-		{
-      if ( TheGameInfo )
-      {
-        m_money = TheGameInfo->getStartingCash();
-      }
-      else
-      {
-  			m_money = TheGlobalData->m_defaultStartingCash;
-      }
-		}
-
-		m_playerDisplayName.clear();
-		m_playerName.clear();
-		m_playerNameKey = NAMEKEY_INVALID;
-		m_playerType = PLAYER_COMPUTER;
-		m_observer = pt->isObserver();
-		m_isPlayerDead = m_observer; // observers are dead
-
-	}
-	else
-	{
-		// no player template? must be the neutral player!
-		m_side.set("");
-		m_baseSide.set("");
-		m_productionCostChanges.clear();
-		m_productionTimeChanges.clear();
-		m_productionVeterancyLevels.clear();
-		m_color = NEUTRAL_PLAYER_COLOR;
-		m_nightColor = NEUTRAL_PLAYER_COLOR;
-		m_money.init();
-		m_handicap.init();
-
-		m_playerDisplayName = UnicodeString::TheEmptyString;
-		m_playerName = AsciiString::TheEmptyString;
-		m_playerNameKey = NAMEKEY(AsciiString::TheEmptyString.str());
-		m_playerType = PLAYER_COMPUTER;
-
-		// neutral is always "allied" with self -- this is the only thing ever allied with neutral!
-		setPlayerRelationship(this, ALLIES);
-
-	}
-	// reset each player
-	m_scoreKeeper.reset(m_playerIndex);
-	m_playerTemplate = pt;
-
-	// reset rank info
-	resetRank();
-	m_sciencesDisabled.clear();
-	m_sciencesHidden.clear();
-
-	{
-		SpecialPowerReadyTimerListIterator it = m_specialPowerReadyTimerList.begin();
-		while(it != m_specialPowerReadyTimerList.end())
-		{
-			SpecialPowerReadyTimerType *sprt = &(*it);
-			it = m_specialPowerReadyTimerList.erase( it );
-			if(sprt)
-				sprt->clear();
-		}
-	}
-
-	KindOfPercentProductionChangeListIt it = m_kindOfPercentProductionChangeList.begin();
-	while(it != m_kindOfPercentProductionChangeList.end())
-	{
-		KindOfPercentProductionChange *tof = *it;
-		it = m_kindOfPercentProductionChangeList.erase( it );
-		if(tof)
-			tof->deleteInstance();
-	}
-
-	getAcademyStats()->init( this );
-
-	//Always off at the beginning of a game! Only GameLogic::update has
-	//the power to turn it on. Don't want to cause desyncs!
-	m_logicalRetaliationModeEnabled = FALSE;
+	changes = changesFrom;
+	levels = levelsFrom;
 }
 
 //=============================================================================
@@ -776,48 +556,20 @@ void Player::setPlayerRelationship(const Player *that, Relationship r)
 }
 
 // ------------------------------------------------------------------------
-// ?removePlayerRelationship@Player@@QAE_NPBV1@@Z present-unmatched
-Bool Player::removePlayerRelationship(const Player *that)
-{
-	if (!m_playerRelations->m_map.empty())
-	{
-		if (that == NULL)
-		{
-			m_playerRelations->m_map.clear();
-			return true;
-		}
-		else
-		{
-			PlayerRelationMapType::iterator it = m_playerRelations->m_map.find(that->getPlayerIndex());
-			if (it != m_playerRelations->m_map.end())
-			{
-				m_playerRelations->m_map.erase(it);
-				return true;
-			}
-		}
-	}
-	return false;
-}
+// ?removePlayerRelationship@Player@@QAE_NPBV1@@Z: retail body 0x000D4160 lives in game/GameEngine/Source/Common/RTS/PlayerRelationships.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forcePlayerRelationMapErase@@YAXPAV?$hash_map@HW4Relationship@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHW4Relationship@@@_STL@@@3@@_STL@@ABU?$_Ht_iterator@U?$pair@$$CBHW4Relationship@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHW4Relationship@@@_STL@@@2@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHW4Relationship@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHW4Relationship@@@_STL@@@2@@2@@Z absent-from-retail
+void forcePlayerRelationMapErase( PlayerRelationMapType *relations, const PlayerRelationMapType::iterator &it ) { relations->erase( it ); }
 
 //=============================================================================
 // byte-exact reconstruction: game/GameEngine/Source/Common/RTS/Player_setTeamRelationship.cpp
-// ?setTeamRelationship@Player@@QAEXPBVTeam@@W4Relationship@@@Z present-unmatched
-// Cannot come home yet, and not for a layout reason: with teamRelationsOf and
-// getRetailTeamID (the same two offsets removeTeamRelationship reads) and the
-// map bound to a reference so it is loaded before the key, the body reaches
-// retail's exact call and differs only in register assignment -- retail keeps
-// `that' in eax and drops m_teamRelations into ecx, this TU uses edx and eax.
-// The callee needs ??A?$hash_map@IW4Relationship@@... (the TeamID-keyed
-// spelling this tree compiles) pinned at 0x000d6280, which retail reaches via
-// ILT 0x0002a1da; that half is proven, the register half is not steerable from
-// the source shapes tried.
-void Player::setTeamRelationship(const Team *that, Relationship r)
+// ?setTeamRelationship@Player@@QAEXPBVTeam@@W4Relationship@@@Z: retail body 0x000D7640 lives in game/GameEngine/Source/Common/RTS/PlayerRelationships.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forcePlayerTuCopyTeamRelationPair@@YA?AU?$pair@$$CBIW4Relationship@@@_STL@@ABIABW4Relationship@@@Z absent-from-retail
+std::pair<const TeamID, Relationship> forcePlayerTuCopyTeamRelationPair( const TeamID &id, const Relationship &r )
 {
-	if (that != NULL)
-	{
-		// note that this creates the entry if it doesn't exist.
-		m_teamRelations->m_map[that->getID()] = r;
-	}
+	std::pair<const TeamID, Relationship> entry( id, r );
+	return entry;
 }
 
 // ------------------------------------------------------------------------
@@ -989,28 +741,10 @@ void Player::newMap()
 
 //=============================================================================
 // byte-exact reconstruction: game/GameEngine/Source/Common/PlayerSetPlayerType.cpp
-// ?setPlayerType@Player@@QAEXW4PlayerType@@_N@Z present-unmatched
-void Player::setPlayerType(PlayerType t, Bool skirmish)
-{
-	m_playerType = t;
-
-	if (m_ai)
-	{
-		m_ai->deleteInstance();
-	}
-	m_ai = NULL;
-
-	if (t == PLAYER_COMPUTER)
-	{
-		if (skirmish || TheAI->getAiData()->m_forceSkirmishAI) {
-			// create AIPlayer and attach to this Player
-			m_ai = newInstance(AISkirmishPlayer)( this );
-		} else {
-			// create AIPlayer and attach to this Player
-			m_ai = newInstance(AIPlayer)( this );
-		}
-	}
-}
+// ?setPlayerType@Player@@QAEXW4PlayerType@@_N@Z: retail body 0x000C9240 lives in game/GameEngine/Source/Common/RTS/PlayerAIDispatch.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forcePlayerTuNewAIPlayer@@YAPAVAIPlayer@@PAVPlayer@@@Z absent-from-retail
+AIPlayer *forcePlayerTuNewAIPlayer( Player *p ) { return newInstance(AIPlayer)( p ); }
 
 //=============================================================================
 // This is called from PlayerList->newGame()
@@ -1808,92 +1542,10 @@ void Player::onStructureCreated( Object *builder, Object *structure )
 /// a structure that was under construction has become completed
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/Player_onStructureConstructionComplete_Thunk.cpp
-// ?onStructureConstructionComplete@Player@@QAEXPAVObject@@0_N@Z present-unmatched
-void Player::onStructureConstructionComplete( Object *builder, Object *structure, Bool isRebuild )
-{
-	// When a a structure is completed, it becomes "real" as far as scripting is 
-	// concerned. jba.
-	TheScriptEngine->notifyOfObjectCreationOrDestruction();
-
-	// Update the pathfind footprint.  Sometimes when rubble has to be removed
-	// to build, the initial footprint while building is goofy.  jba.
-	TheAI->pathfinder()->removeObjectFromPathfindMap(structure);
-	TheAI->pathfinder()->addObjectToPathfindMap(structure);
-
-	// increment our scorekeeper
-	if (isRebuild == FALSE) {
-		m_scoreKeeper.addObjectBuilt(structure);
-		m_scoreKeeper.addMoneySpent(structure->getTemplate()->calcCostToBuild(this));
-	}
-
-	structure->friend_adjustPowerForPlayer(TRUE);
-
-	// ai notification callback
-	if( m_ai )
-		m_ai->onStructureProduced( builder, structure );
-
-	// the GUI needs to re-evaluate the information being displayed to the user now
-	if( TheControlBar )
-		TheControlBar->markUIDirty();
-	
-	// This object may require us to play some EVA sounds.
-	Player *localPlayer = ThePlayerList->getLocalPlayer();
-
-	if( structure->hasSpecialPower( SPECIAL_PARTICLE_UPLINK_CANNON ) || 
-			structure->hasSpecialPower( SUPW_SPECIAL_PARTICLE_UPLINK_CANNON ) ||
-			structure->hasSpecialPower( LAZR_SPECIAL_PARTICLE_UPLINK_CANNON ) )
-  {
-    if ( localPlayer == structure->getControllingPlayer() )
-    {
-		  TheEva->setShouldPlay(EVA_SuperweaponDetected_Own_ParticleCannon);
-    }
-    else if ( localPlayer->getRelationship(structure->getTeam()) != ENEMIES )
-    {
-      // Note: treating NEUTRAL as ally. Is this correct?
-      TheEva->setShouldPlay(EVA_SuperweaponDetected_Ally_ParticleCannon);
-    }
-    else
-    {
-      TheEva->setShouldPlay(EVA_SuperweaponDetected_Enemy_ParticleCannon);
-    }
-  }
-
-	if( structure->hasSpecialPower( SPECIAL_NEUTRON_MISSILE ) || 
-			structure->hasSpecialPower( NUKE_SPECIAL_NEUTRON_MISSILE ) || 
-			structure->hasSpecialPower( SUPW_SPECIAL_NEUTRON_MISSILE ) )
-  {
-    if ( localPlayer == structure->getControllingPlayer() )
-    {
-      TheEva->setShouldPlay(EVA_SuperweaponDetected_Own_Nuke);
-    }
-    else if ( localPlayer->getRelationship(structure->getTeam()) != ENEMIES )
-    {
-      // Note: treating NEUTRAL as ally. Is this correct?
-      TheEva->setShouldPlay(EVA_SuperweaponDetected_Ally_Nuke);
-    }
-    else
-    {
-      TheEva->setShouldPlay(EVA_SuperweaponDetected_Enemy_Nuke);
-    }
-  }
-  
-	if (structure->hasSpecialPower(SPECIAL_SCUD_STORM))
-  {
-    if ( localPlayer == structure->getControllingPlayer() )
-    {
-      TheEva->setShouldPlay(EVA_SuperweaponDetected_Own_ScudStorm);
-    }
-    else if ( localPlayer->getRelationship(structure->getTeam()) != ENEMIES )
-    {
-      // Note: treating NEUTRAL as ally. Is this correct?
-      TheEva->setShouldPlay(EVA_SuperweaponDetected_Ally_ScudStorm);
-    }
-    else
-    {
-      TheEva->setShouldPlay(EVA_SuperweaponDetected_Enemy_ScudStorm);
-    }
-  }
-}  // end onStructureConstructionComplete
+// ?onStructureConstructionComplete@Player@@QAEXPAVObject@@0_N@Z: retail body 0x000C9600 lives in game/GameEngine/Source/Common/RTS/PlayerAIDispatch.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forcePlayerTuScoreKeeperAddMoneySpent@@YAPAXXZ absent-from-retail
+void *forcePlayerTuScoreKeeperAddMoneySpent() { void (ScoreKeeper::*f)(Int) = &ScoreKeeper::addMoneySpent; return *(void **)&f; }
 
 //=============================================================================
 void Player::onStructureUndone(Object *structure)
@@ -2964,40 +2616,12 @@ Bool Player::calcClosestConstructionZoneLocation( const ThingTemplate *construct
 
 //=============================================================================
 // byte-exact BFME reconstruction: game/GameEngine/Source/Common/RTS/PlayerDoBountyForKill.cpp
-// ?doBountyForKill@Player@@QAEXPBVObject@@0@Z present-unmatched
-// BFME's OBJECT_STATUS_UNDER_CONSTRUCTION is BIT 2, not bit 3, and retail tests
-// it as a single byte at Object+0x90 rather than through the vendored pair of
-// status dwords at +0x90 and +0x94.
-#define BFME_UNDER_CONSTRUCTION(o) ((*((const UnsignedByte *)(o) + 0x90) & 0x4) != 0)
-
-void Player::doBountyForKill(const Object* killer, const Object* victim)
-{
-	if (!killer || !victim)
-		return;
-
-	// srj sez: per dustin, no experience (et al) for killing things under construction.
-	if (BFME_UNDER_CONSTRUCTION(victim))
-		return;
-
-	Int costToBuild = victim->getTemplate()->calcCostToBuild(victim->getControllingPlayer());
-	Int bounty = REAL_TO_INT_CEIL(costToBuild * m_cashBountyPercent);
-	
-	if( bounty )
-	{
-
-		getMoney()->deposit( bounty );
-		m_scoreKeeper.addMoneyEarned( bounty );
-
-		//Display cash income floating over the recipient.
-		UnicodeString moneyString;
-		moneyString.format( TheGameText->fetch( "GUI:AddCash" ), bounty );
-		Coord3D pos;
-		pos.zero();
-		pos.add( killer->getPosition() );
-		pos.z += 10.0f; //add a little z to make it show up above the unit.
-		TheInGameUI->addFloatingText( moneyString, &pos, GameMakeColor( 255, 255, 0, 255 ) );
-	}
-}
+// ?doBountyForKill@Player@@QAEXPBVObject@@0@Z: retail body 0x000D5160 lives in game/GameEngine/Source/Common/RTS/PlayerDoBountyForKill.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forcePlayerTuScoreKeeperAddMoneyEarned@@YAPAXXZ absent-from-retail
+void *forcePlayerTuScoreKeeperAddMoneyEarned() { void (ScoreKeeper::*f)(Int) = &ScoreKeeper::addMoneyEarned; return *(void **)&f; }
+// ?forcePlayerTuGameMakeColor@@YAPAXXZ absent-from-retail
+void *forcePlayerTuGameMakeColor() { Color (*f)(UnsignedByte, UnsignedByte, UnsignedByte, UnsignedByte) = &GameMakeColor; return (void *)f; }
 
 //=============================================================================
 Bool Player::hasPrereqsForScience(ScienceType t) const
@@ -3990,38 +3614,10 @@ void Player::applyBattlePlanBonusesForObject( Object *obj ) const
 //Battle plan bonuses changing, so apply to all of our objects!
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Player_applyBattlePlanBonusesForPlayerObjects_Thunk.cpp
-// ?applyBattlePlanBonusesForPlayerObjects@Player@@QAEXPBVBattlePlanBonuses@@@Z present-unmatched
-void Player::applyBattlePlanBonusesForPlayerObjects( const BattlePlanBonuses *bonus )
-{
-	DUMPBATTLEPLANBONUSES(bonus, this, NULL);
-
-	//Only allocate the battle plan bonuses if we actually use it!
-	if( !m_battlePlanBonuses )
-	{
-		DEBUG_LOG(("Allocating new m_battlePlanBonuses\n"));
-		m_battlePlanBonuses = newInstance( BattlePlanBonuses );	
-		*m_battlePlanBonuses = *bonus;
-	}
-	else
-	{
-		DEBUG_LOG(("Adding bonus into existing m_battlePlanBonuses\n"));
-		DUMPBATTLEPLANBONUSES(m_battlePlanBonuses, this, NULL);
-		//Just apply the differences by multiplying the scalars together (kindofs won't change)
-		//These bonuses are used for new objects that are created or objects that are transferred
-		//to our team.
-		m_battlePlanBonuses->m_armorScalar					*= bonus->m_armorScalar;
-		m_battlePlanBonuses->m_sightRangeScalar			*= bonus->m_sightRangeScalar;
-		m_battlePlanBonuses->m_bombardment					+= bonus->m_bombardment;
-		m_battlePlanBonuses->m_bombardment					=	 MAX( 0, m_battlePlanBonuses->m_bombardment );
-		m_battlePlanBonuses->m_holdTheLine					+= bonus->m_holdTheLine;
-		m_battlePlanBonuses->m_holdTheLine					=	 MAX( 0, m_battlePlanBonuses->m_holdTheLine );
-		m_battlePlanBonuses->m_searchAndDestroy			+= bonus->m_searchAndDestroy;
-		m_battlePlanBonuses->m_searchAndDestroy			=	 MAX( 0, m_battlePlanBonuses->m_searchAndDestroy );
-	}
-
-	DUMPBATTLEPLANBONUSES(m_battlePlanBonuses, this, NULL);
-	iterateObjects( localApplyBattlePlanBonusesToObject, (void*)bonus );
-}
+// ?applyBattlePlanBonusesForPlayerObjects@Player@@QAEXPBVBattlePlanBonuses@@@Z: retail body 0x000D5D20 lives in game/GameEngine/Source/Common/RTS/Player_applyBattlePlanBonusesForPlayerObjects_Thunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceLocalApplyBattlePlanBonusesToObject@@YAPAXXZ absent-from-retail
+void *forceLocalApplyBattlePlanBonusesToObject() { return (void *)&localApplyBattlePlanBonusesToObject; }
 
 
 //-------------------------------------------------------------------------------------------------
@@ -4039,28 +3635,12 @@ void Player::applyBattlePlanBonusesForPlayerObjects( const BattlePlanBonuses *bo
 //-------------------------------------------------------------------------------------------------
 /** Select a hotkey team based on this GameMessage */
 //-------------------------------------------------------------------------------------------------
-// ?processAddTeamGameMessage@Player@@QAEXHPAVGameMessage@@@Z present-unmatched
-void Player::processAddTeamGameMessage(Int hotkeyNum, GameMessage *msg) {
-	if ((hotkeyNum < 0) || (hotkeyNum >= NUM_HOTKEY_SQUADS)) {
-		DEBUG_CRASH(("processAddTeamGameMessage got an invalid hotkey number"));
-		return;
-	}
-
-	if (m_squads[hotkeyNum] == NULL) {
-		return;
-	}
-
-	if (m_currentSelection == NULL) {
-		m_currentSelection = newInstance( Squad );
-	}
-
-	VecObjectPtr objectList = m_squads[hotkeyNum]->getLiveObjects();
-	Int numObjs = objectList.size();
-
-	for (Int i = 0; i < numObjs; ++i) {
-		m_currentSelection->addObject(objectList[i]);
-	}
-}
+// ?processAddTeamGameMessage@Player@@QAEXHPAVGameMessage@@@Z: retail body 0x000D2A60 lives in game/GameEngine/Source/Common/RTS/Player_processSelectTeamGameMessage.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forcePlayerTuCopyVecObjectPtr@@YA?AV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@ABV12@@Z absent-from-retail
+VecObjectPtr forcePlayerTuCopyVecObjectPtr( const VecObjectPtr &v ) { return v; }
+// ?forcePlayerTuVecObjectPtrGetAllocator@@YAPAXXZ absent-from-retail
+void *forcePlayerTuVecObjectPtrGetAllocator() { VecObjectPtr::allocator_type (VecObjectPtr::*f)(void) const = &VecObjectPtr::get_allocator; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 /** Select a hotkey team based on this GameMessage */
@@ -4147,22 +3727,12 @@ void Player::removeObjectFromHotkeySquad(Object *objToRemove)
 //-------------------------------------------------------------------------------------------------
 /** Select a hotkey team based on this GameMessage */
 //-------------------------------------------------------------------------------------------------
-// ?addAIGroupToCurrentSelection@Player@@QAEXPAVAIGroup@@@Z present-unmatched
-void Player::addAIGroupToCurrentSelection(AIGroup *group) {
-	if (group == NULL) {
-		return;
-	}
-
-	if (m_currentSelection == NULL) {
-		m_currentSelection = newInstance( Squad );
-	}
-	
-	VecObjectID objectIDVec = group->getAllIDs();
-	Int numObjs = objectIDVec.size();
-	for (Int i = 0; i < numObjs; ++i) {
-		m_currentSelection->addObjectID(objectIDVec[i]);
-	}
-}
+// ?addAIGroupToCurrentSelection@Player@@QAEXPAVAIGroup@@@Z: retail body 0x000D2CE0 lives in game/GameEngine/Source/Common/RTS/PlayerSetCurrentlySelectedAIGroup.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forcePlayerTuCopyVecObjectID@@YA?AV?$vector@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@ABV12@@Z absent-from-retail
+VecObjectID forcePlayerTuCopyVecObjectID( const VecObjectID &v ) { return v; }
+// ?forcePlayerTuVecObjectIDBegin@@YAPAXXZ absent-from-retail
+void *forcePlayerTuVecObjectIDBegin() { VecObjectID::iterator (VecObjectID::*f)(void) = &VecObjectID::begin; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 /** addTypeOfProductionCostChange adds a production change to the typeof list */

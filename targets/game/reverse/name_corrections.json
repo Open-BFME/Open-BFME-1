@@ -22860,5 +22860,45 @@
   "after_sha256": "b928d6f81c32fbdbc14c1da29d22ccd20e337fa581cec5bc5adfaff1d161cfb0",
   "evidence": "targets/game/reverse/identity_evidence/006e2ac0-cloud-material-pass.md",
   "reason": "the dword at 0x012BA938 is the recorded static Rva006E1BD0::s_value; the attempt used a local address label"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/ParameterGetUiText.cpp",
+  "old_name": "RELATION",
+  "new_name": "Rva00352E80Type57",
+  "before_sha256": "89f4f99551ecb9c54931b8d4a10748b080e286021186fe36594edd02d30eee2e",
+  "after_sha256": "a18b83fe95f05f5bf945b33e006a5c6089342247e9fada626e396b3795b361b9",
+  "evidence": "targets/game/reverse/identity_evidence/00352e80-parameter-getuitext-false-pairing.md",
+  "reason": "False pairing during removal of the duplicate Zero Hour Parameter::getUiText. ParameterGetUiText.cpp is unchanged and declares both RELATION (19) and Rva00352E80Type57 (57) with separate switch cases."
+ },
+ {
+  "old_path": "game/Libraries/Source/WWVegas/WW3D2/WW3D__Invalidate_TexturesMethodThunk.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WW3D2/WW3D__Invalidate_TexturesMethodThunk.cpp",
+  "old_name": "AssetReference",
+  "new_name": "Rva009EBCE0AssetReference",
+  "before_sha256": "99120184fd27542969e610ad737fe69e14fb1b08a337591b8a1c2ea2aa57109f",
+  "after_sha256": "1307c21edbc6460f5ff67323b5ec420b05be7f57e287f237a11ef4c144328700",
+  "evidence": "targets/game/reverse/identity_evidence/00c61859-return-view-unification.md",
+  "reason": "The matched row at 0x009EBDC0 is ?Rva009EBDC0@@YA?AVRva009EBCE0AssetReference@@XZ since 5a5a21c1de, so this caller must return that class to link. AssetReference stays as a typedef and in all uses."
+ },
+ {
+  "old_path": "game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp",
+  "old_name": "AssetReference",
+  "new_name": "Rva009EBCE0AssetReference",
+  "before_sha256": "43de67b433547d7a657390b1bfcac9d7631969f2ddc79f59e9b8daed35988ce0",
+  "after_sha256": "c1dde374cf92fe49bd5b6dd2219b532a5336e7ab5a036294a2ca09c8445d5c99",
+  "evidence": "targets/game/reverse/identity_evidence/00c61859-return-view-unification.md",
+  "reason": "The matched row at 0x009EBDC0 is ?Rva009EBDC0@@YA?AVRva009EBCE0AssetReference@@XZ since 5a5a21c1de, so this caller must return that class to link. AssetReference stays as a typedef and in all uses."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/ParameterGetUiText.cpp",
+  "old_name": "RELATION",
+  "new_name": "Rva00352E80Type57",
+  "before_sha256": "6249749ede1508be31533c1b167eaa85a13fc46a22c4f4e889499708311d0eec",
+  "after_sha256": "a18b83fe95f05f5bf945b33e006a5c6089342247e9fada626e396b3795b361b9",
+  "evidence": "targets/game/reverse/identity_evidence/00352e80-parameter-getuitext-false-pairing.md",
+  "reason": "False pairing during removal of the duplicate Zero Hour Parameter::getUiText. ParameterGetUiText.cpp is unchanged and declares both RELATION (19) and Rva00352E80Type57 (57) with separate switch cases."
  }
 ]
