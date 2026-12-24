@@ -92432,3 +92432,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?rva003C0250@Glo012F1028Type@@QAE_NABVAsciiString@@ABUICoord2D@@_N00M@Z,0x00024D4D,ILT to 0x003C0250 (ret 0x18); 0x003AE490 +0xb4 calls it with the global 0x012F1028 in ECX and six arguments
 ?rva003CC780@Rva003CC780CopyView@@QAEXPBX@Z,0x003CC780,abi-view=??0Rva003CC780Record@@QAE@ABU0@@Z;void view of the record copy constructor; called through ILT 0x00042316 by the grid constructor 0x003D28D0
 ?findPosition00238D10@MeleePosition00238D10@@QAE_NPAVObject@@PAUCoord3D@@0PBU3@_NPAH3@Z,0x00238D10,HordeContain 0x002440E0 calls it with its seven arguments; ret 0x1C and the visible copy of the body in HordeMeleeTarget002440E0.cpp compiles to the retail bytes
+?bfmeGoRD@BfmeThingRD@@QAE?AVRva00785300TextureRef@@XZ,0x0003B90D,by-value view of the texture getter 0x00785230 as called from 0x00785300
