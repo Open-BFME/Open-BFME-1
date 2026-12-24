@@ -37,3 +37,11 @@ The dump body is byte-identical to retail outside its 14 relocation slots
 
 Reopen as C++ only with a reconstruction compiled byte-identical, or with new
 identity evidence fixing the class context that schedules the two webs.
+
+## Resolved 2026-12-24
+
+The body is C++ now (game/Libraries/Source/Apt/Rva00893F10ContainerInsert.cpp).
+Two things together removed the register swap: the storage pointer after the
+resize is bound by const reference inside its own scope, and the element
+assignment is the item's `operator=` itself instead of a wrapper around it.
+The row carries the pinned member name; both callers call it directly.

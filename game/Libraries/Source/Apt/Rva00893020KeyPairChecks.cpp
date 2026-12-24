@@ -99,9 +99,12 @@ struct Rva00892FD0Entry
 	int m_04;
 };
 
-// retail 0x00893F10 (MASM row ?Rva00893F10@@YAXXZ): range insert taking its
-// three iterators by reference.
-extern "C" void __cdecl __identifier("?Rva00893F10@@YAXXZ")();
+// retail 0x00893F10: range insert taking its three iterators by reference.
+class Rva00894120Vector
+{
+public:
+	void helper( void *, void *, void * );
+};
 
 struct Rva00892FD0Range
 {
@@ -126,9 +129,7 @@ private:
 	Rva00892FD0Entry *end() { return range().end(); }
 	void insert( const Rva00892FD0Entry *const &first, const Rva00892FD0Entry *const &last, Rva00892FD0Entry *const &position )
 	{
-		union { void (__cdecl *symbol)(); void (Gen_uw_00893e70::*member)( void *, void *, void * ); } c;
-		c.symbol = &__identifier("?Rva00893F10@@YAXXZ");
-		( this->*c.member )( (void *)&first, (void *)&last, (void *)&position );
+		reinterpret_cast<Rva00894120Vector *>( this )->helper( (void *)&first, (void *)&last, (void *)&position );
 	}
 	void push_back( const Rva00892FD0Entry &value ) { insert( &value, &value + 1, end() ); }
 
