@@ -1,5 +1,7 @@
 # 0x0057A470 — BfmeAptScreenSkirmish::_bfme_updateProfileDisplay — MASM dump (codegen wall)
 
+**Resolved.** `game/GameEngine/Source/GameClient/GUI/SkirmishScreenUpdateProfileDisplay.cpp` compiles to the exact 5296 bytes, so the MASM dump is gone. The name `?_bfme_updateProfileDisplay@BfmeAptScreenSkirmish@@QAEXXZ` at 0x0057A470 is unchanged. The stack slots came from the control flow: the first two cases return early instead of being `else` branches. `side` and `created` are then scoped to the whole function, conflict with the temporaries of the other cases and get slots of their own. The sections below record the state before that.
+
 Landed: `game/masm_dumps/Rva0057A470UpdateProfileDisplay.asm` (5296 B, byte-verified by
 `tools/add_match.py --replace-rva 0x0057A470`; row `?_bfme_updateProfileDisplay@BfmeAptScreenSkirmish@@QAEXXZ`).
 Replaces the generated scaffold row `?d_0057a470@@YAXXZ` (dump `game/gen_asm/d_00576c20.asm`).

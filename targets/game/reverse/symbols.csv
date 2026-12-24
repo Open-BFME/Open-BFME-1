@@ -87942,6 +87942,7 @@ name,address,notes
 ?rva00087A80@Rva001D0610Override@@QAEPAXXZ,0x000022BB,additive: retail call target of the red row ?updateObjValuesFromMapProperties@Object@@QAEXPAVDict@@@Z
 ?rva0008ac10@GameMessage@@QAEPAUBfmeSubENE@@PAX@Z,0x0008AC10,direct body pin: neutral opaque type-6 argument ABI with existing BfmeSubENE pointer return; retail ILT 0x00015C1C is E9 to this body; campaign=luna36h-20260907;lane=mesh
 ?rva00093f70@@YAXABVAsciiString@@@Z,0x00030508,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00092D70 calls; autopin
+?rva0009c4b0@SkirmishBattleHonors@@QAE?AVUnicodeString@@M@Z,0x00022C23,ILT entry of 0x0009C4B0 called with ECX set by the skirmish profile display; address-derived name
 ?rva000A2CF0@Rva000A2CF0View@@QBE_NW4Rva001CCFC0KindOrdinal@@@Z,0x0003251F,additive: retail call target of the red row ?rva001CCFC0@Rva001CCFC0Owner@@QAEXABVRva001CCFC0Mask@@@Z
 ?rva000B6030@@YAXPAVDict@@PAVRva001D0610Drawable@@PAXPA_NPAV?$Rva001D0610Ref@VRva001D0610AudioInfo@@@@3@Z,0x0002940B,additive: retail call target of the red row ?updateObjValuesFromMapProperties@Object@@QAEXPAVDict@@@Z
 ?rva000C4080@BFMEActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@@Z,0x00012B57,REL32 pin from 0x00271630+0x19: ILT to body 0x000C4080; retail 0x00271630 privateMoveToObject calls this ILT with TheActionManager in ECX and three stack arguments (ret 0xC body)
