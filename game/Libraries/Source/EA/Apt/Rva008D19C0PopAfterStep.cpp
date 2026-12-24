@@ -14,7 +14,9 @@ extern Rva00899560Pool *g_rva01337810GcRoots;
 class Rva8D0B00State;
 struct Rva8D0B00Context;
 void rva8D0B00RouteAction(Rva8D0B00State *state, Rva8D0B00Context *context);	// Apt opcode 0x3D, 0x008D0B00
-extern void d_008d0f10();
+class Rva008AE770Stack;
+struct Rva008D0F10Context;
+extern void rva008D0F10InvokeNamedMember(Rva008AE770Stack *, Rva008D0F10Context *);
 extern void d_008a30c0();
 typedef void (__cdecl *Rva008D19C0Step)(Rva008D19C0Stack*, int);
 typedef void (__fastcall *Rva008D19C0Idle)(Rva8CD130IdleHook*);
@@ -32,7 +34,7 @@ void aptPopAfter008D19C0(Rva008D19C0Stack* stack, int arg)
 
 void aptPopAfter008D1A50(Rva008D19C0Stack* stack, int arg)
 {
-	(reinterpret_cast<Rva008D19C0Step>(d_008d0f10))(stack, arg);
+	(reinterpret_cast<Rva008D19C0Step>(rva008D0F10InvokeNamedMember))(stack, arg);
 	Rva008D19C0Value* top = stack->m_values[stack->m_count - 1];
 	unsigned char flags = (unsigned char)(top->m_bits >> 30);
 	if (!(flags & 1))

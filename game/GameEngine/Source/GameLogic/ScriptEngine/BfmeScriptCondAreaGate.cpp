@@ -6,7 +6,7 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-extern "C" void __cdecl __identifier("?d_0032c090@@YAXXZ")();
+extern "C" void __cdecl __identifier("?evaluateSkirmishPlayerHasUnitsInArea@ScriptConditions@@IAE_NPAVCondition@@PAVParameter@@1@Z")();
 class PolygonTrigger;
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
@@ -56,9 +56,9 @@ class ScriptConditions
 {
 protected:
 	Bool bfmeAreaBody(Parameter * a0,Parameter * a1,Parameter * a2) {
-	 // retail body is still the gen-dump row ?d_0032c090@@YAXXZ (no C++ row yet); call it by that defined name
+	 // retail body is the member ?evaluateSkirmishPlayerHasUnitsInArea@ScriptConditions@@IAE_NPAVCondition@@PAVParameter@@1@Z; call it by that name
 	 union { void (__cdecl *symbol)(); Bool (ScriptConditions::*member)(Parameter *,Parameter *,Parameter *); } c;
-	 c.symbol = &__identifier("?d_0032c090@@YAXXZ");
+	 c.symbol = &__identifier("?evaluateSkirmishPlayerHasUnitsInArea@ScriptConditions@@IAE_NPAVCondition@@PAVParameter@@1@Z");
 	 return (this->*c.member)(a0,a1,a2);
 	}
 	Bool bfmeAreaGate(Parameter *a, Parameter *b, Parameter *c);
