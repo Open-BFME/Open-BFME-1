@@ -185,86 +185,10 @@ NetCommandRef * NetPacket::ConstructNetCommandMsgFromRawData(UnsignedByte *data,
 	return ref;
 }
 
-// ?ConstructBigCommandPacketList@NetPacket@@SA?AV?$list@PAVNetPacket@@V?$allocator@PAVNetPacket@@@_STL@@@_STL@@PAVNetCommandRef@@@Z present-unmatched
-NetPacketList NetPacket::ConstructBigCommandPacketList(NetCommandRef *ref) {
-	// if we don't have a unique command ID, then the wrapped command cannot
-	// be identified.  Therefore don't allow commands without a unique ID to
-	// be wrapped.
-	NetCommandMsg *msg = ref->getCommand();
-
-	if (!(unsigned char)DoesCommandRequireACommandID(msg->getNetCommandType())) {
-		DEBUG_CRASH(("Trying to wrap a command that doesn't have a unique command ID"));
-		return NetPacketList();
-	}
-
-	UnsignedInt bufferSize = GetBufferSizeNeededForCommand(msg);  // need to implement.  I have a drinking problem.
-	UnsignedByte *bigPacketData = NULL;
-
-	NetPacketList packetList;
-
-	// create the buffer for the huge message and fill the buffer with that message.
-	UnsignedInt bigPacketCurrentOffset = 0;
-	bigPacketData = NEW UnsignedByte[bufferSize];
-	FillBufferWithCommand(bigPacketData, ref);
-
-	// create the wrapper command message we'll be using.
-	NetWrapperCommandMsg *wrapperMsg = newInstance(NetWrapperCommandMsg);
-	// get the amount of space needed for the wrapper message, not including the wrapped command data.
-	UnsignedInt wrapperSize = GetBufferSizeNeededForCommand(wrapperMsg);
-	UnsignedInt commandSizePerPacket = MAX_PACKET_SIZE - wrapperSize;
-
-	UnsignedInt numChunks = bufferSize / commandSizePerPacket;
-	if ((bufferSize % commandSizePerPacket) > 0) {
-		++numChunks;
-	}
-	UnsignedInt currentChunk = 0;
-
-	// create the packets and the wrapper messages.
-	while (currentChunk < numChunks) {
-		NetPacket *packet = newInstance(NetPacket);
-
-		UnsignedShort dataSizeThisPacket = commandSizePerPacket;
-		if ((bufferSize - bigPacketCurrentOffset) < dataSizeThisPacket) {
-			dataSizeThisPacket = bufferSize - bigPacketCurrentOffset;
-		}
-
-		if ((unsigned char)DoesCommandRequireACommandID(wrapperMsg->getNetCommandType())) {
-			wrapperMsg->setID(GenerateNextCommandID());
-		}
-		wrapperMsg->setPlayerID(msg->getPlayerID());
-		wrapperMsg->setExecutionFrame(msg->getExecutionFrame());
-
-		wrapperMsg->setChunkNumber(currentChunk);
-		wrapperMsg->setNumChunks(numChunks);
-		wrapperMsg->setDataOffset(bigPacketCurrentOffset);
-		wrapperMsg->setData(bigPacketData + bigPacketCurrentOffset, dataSizeThisPacket);
-		wrapperMsg->setTotalDataLength(bufferSize);
-		wrapperMsg->setWrappedCommandID(msg->getID());
-
-		bigPacketCurrentOffset += dataSizeThisPacket;
-
-		NetCommandRef * ref = NEW_NETCOMMANDREF(wrapperMsg);
-		ref->setRelay(ref->getRelay());
-
-		if (packet->addCommand(ref) == FALSE) {
-			DEBUG_LOG(("NetPacket::BeginBigCommandPacketList - failed to add a wrapper command to the packet\n")); // I still have a drinking problem.
-		}
-
-		packetList.push_back(packet);
-
-		ref->deleteInstance();
-		ref = NULL;
-
-		++currentChunk;
-	}
-	wrapperMsg->detach();
-	wrapperMsg = NULL;
-
-	delete bigPacketData;
-	bigPacketData = NULL;
-
-	return packetList;
-}
+// ?ConstructBigCommandPacketList@NetPacket@@SA?AV?$list@PAVNetPacket@@V?$allocator@PAVNetPacket@@@_STL@@@_STL@@PAVNetCommandRef@@@Z: retail body 0x006814B0 lives in game/GameEngine/Source/GameNetwork/NetPacket_ConstructBigCommandPacketList.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceNetPacketNetPacketPoolDelete@@YAPAXXZ absent-from-retail
+void *forceNetPacketNetPacketPoolDelete() { void (*f)(void *, NetPacket::NetPacketMagicEnum) = &NetPacket::operator delete; return *(void **)&f; }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/NetPacket_GetBufferSizeNeededForCommand.cpp
 // GetBufferSizeNeededForCommand is defined in NetPacket_GetBufferSizeNeededForCommand.cpp.
@@ -2942,71 +2866,12 @@ NetCommandList * NetPacket::getCommandList() {
  * Reads the data portion of a game message from the given position in the packet.
  */
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/NetPacket_readGameMessage.cpp
-// ?readGameMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z present-unmatched
-NetCommandMsg * NetPacket::readGameMessage(UnsignedByte *data, Int &i) 
-{
-	NetGameCommandMsg *msg = newInstance(NetGameCommandMsg);
-
-//	DEBUG_LOG(("NetPacket::readGameMessage\n"));
-
-	// Get the GameMessage command type.
-	GameMessage::Type newType;
-	memcpy(&newType, data + i, sizeof(GameMessage::Type));
-	i += sizeof(GameMessage::Type);
-	msg->setGameMessageType(newType);
-
-	// Get the number of argument types
-	UnsignedByte numArgTypes = 0;
-	memcpy(&numArgTypes, data + i, sizeof(numArgTypes));
-	i += sizeof(numArgTypes);
-
-	// Get the types and the number of arguments of those types.
-	Int totalArgCount = 0;
-	GameMessageParser *parser = newInstance(GameMessageParser)();
-	for (Int j = 0; j < numArgTypes; ++j) {
-		UnsignedByte type = (UnsignedByte)ARGUMENTDATATYPE_UNKNOWN;
-		memcpy(&type, data + i, sizeof(type));
-		i += sizeof(type);
-
-		UnsignedByte argCount = 0;
-		memcpy(&argCount, data + i, sizeof(argCount));
-		i += sizeof(argCount);
-
-		parser->addArgType((GameMessageArgumentDataType)type, argCount);
-		totalArgCount += argCount;
-	}
-
-	GameMessageParserArgumentType *parserArgType = parser->getFirstArgumentType();
-	GameMessageArgumentDataType lasttype = ARGUMENTDATATYPE_UNKNOWN;
-	Int argsLeftForType = 0;
-	if (parserArgType != NULL) {
-		lasttype = parserArgType->getType();
-		argsLeftForType = parserArgType->getArgCount();
-	}
-	for (j = 0; j < totalArgCount; ++j) {
-		readGameMessageArgumentFromPacket(lasttype, msg, data, i);
-
-		--argsLeftForType;
-		if (argsLeftForType == 0) {
-			DEBUG_ASSERTCRASH(parserArgType != NULL, ("parserArgType was NULL when it shouldn't have been."));
-			if (parserArgType == NULL) {
-				return NULL;
-			}
-
-			parserArgType = parserArgType->getNext();
-			// parserArgType is allowed to be NULL here
-			if (parserArgType != NULL) {
-				argsLeftForType = parserArgType->getArgCount();
-				lasttype = parserArgType->getType();
-			}
-		}
-	}
-
-	parser->deleteInstance();
-	parser = NULL;
-
-	return (NetCommandMsg *)msg;
-}
+// ?readGameMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z: retail body 0x0067E3F0 lives in game/GameEngine/Source/GameNetwork/NetPacket_readGameMessage.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceNetPacketGameMessageParserPoolDelete@@YAPAXXZ absent-from-retail
+void *forceNetPacketGameMessageParserPoolDelete() { void (*f)(void *, GameMessageParser::GameMessageParserMagicEnum) = &GameMessageParser::operator delete; return *(void **)&f; }
+// ?forceNetPacketNetGameCommandMsgPoolDelete@@YAPAXXZ absent-from-retail
+void *forceNetPacketNetGameCommandMsgPoolDelete() { void (*f)(void *, NetGameCommandMsg::NetGameCommandMsgMagicEnum) = &NetGameCommandMsg::operator delete; return *(void **)&f; }
 
 void NetPacket::readGameMessageArgumentFromPacket(GameMessageArgumentDataType type, NetGameCommandMsg *msg, UnsignedByte *data, Int &i) {
 	if (type == ARGUMENTDATATYPE_INTEGER) {
@@ -3244,56 +3109,19 @@ NetCommandMsg * NetPacket::readPacketRouterAckMessage(UnsignedByte *data, Int &i
  * Reads the disconnect chat data, which is just the string.
  */
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/NetPacketChatReaders.cpp
-// ?readDisconnectChatMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z present-unmatched
-NetCommandMsg * NetPacket::readDisconnectChatMessage(UnsignedByte *data, Int &i) {
-	NetDisconnectChatCommandMsg *msg = newInstance(NetDisconnectChatCommandMsg);
-
-	UnsignedShort text[256];
-	UnsignedByte length;
-	memcpy(&length, data + i, sizeof(UnsignedByte));
-	++i;
-	memcpy(text, data + i, length * sizeof(UnsignedShort));
-	i += length * sizeof(UnsignedShort);
-	text[length] = 0;
-
-	UnicodeString unitext;
-	unitext.set(text);
-
-	//DEBUG_LOG(("NetPacket::readDisconnectChatMessage - read message, message is %ls\n", unitext.str()));
-
-	msg->setText(unitext);
-	return msg;
-}
+// ?readDisconnectChatMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z: retail body 0x0067E620 lives in game/GameEngine/Source/GameNetwork/NetPacketChatReaders.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceNetPacketNetDisconnectChatCommandMsgPoolDelete@@YAPAXXZ absent-from-retail
+void *forceNetPacketNetDisconnectChatCommandMsgPoolDelete() { void (*f)(void *, NetDisconnectChatCommandMsg::NetDisconnectChatCommandMsgMagicEnum) = &NetDisconnectChatCommandMsg::operator delete; return *(void **)&f; }
 
 /**
  * Reads the chat data, which is just the string.
  */
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/NetPacketChatReaders.cpp
-// ?readChatMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z present-unmatched
-NetCommandMsg * NetPacket::readChatMessage(UnsignedByte *data, Int &i) {
-	NetChatCommandMsg *msg = newInstance(NetChatCommandMsg);
-
-	UnsignedShort text[256];
-	UnsignedByte length;
-	Int playerMask;
-	memcpy(&length, data + i, sizeof(UnsignedByte));
-	++i;
-	memcpy(text, data + i, length * sizeof(UnsignedShort));
-	i += length * sizeof(UnsignedShort);
-	text[length] = 0;
-	memcpy(&playerMask, data + i, sizeof(Int));
-	i += sizeof(Int);
-
-
-	UnicodeString unitext;
-	unitext.set(text);
-
-	//DEBUG_LOG(("NetPacket::readChatMessage - read message, message is %ls\n", unitext.str()));
-
-	msg->setText(unitext);
-	msg->setPlayerMask(playerMask);
-	return msg;
-}
+// ?readChatMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z: retail body 0x0067E760 lives in game/GameEngine/Source/GameNetwork/NetPacketChatReaders.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceNetPacketNetChatCommandMsgPoolDelete@@YAPAXXZ absent-from-retail
+void *forceNetPacketNetChatCommandMsgPoolDelete() { void (*f)(void *, NetChatCommandMsg::NetChatCommandMsgMagicEnum) = &NetChatCommandMsg::operator delete; return *(void **)&f; }
 
 /**
  * Reads the disconnect vote data.  Which is the slot number of the player being disconnected.
@@ -3388,62 +3216,16 @@ NetCommandMsg * NetPacket::readWrapperMessage(UnsignedByte *data, Int &i) {
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/NetPacket_read.cpp
-// ?readFileMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z present-unmatched
-NetCommandMsg * NetPacket::readFileMessage(UnsignedByte *data, Int &i) {
-	NetFileCommandMsg *msg = newInstance(NetFileCommandMsg);
-	char filename[_MAX_PATH];
-	char *c = filename;
-
-	while (data[i] != 0) {
-		*c = data[i];
-		++c;
-		++i;
-	}
-	*c = 0;
-	++i;
-	msg->setPortableFilename(AsciiString(filename));	// it's transferred as a portable filename
-
-	UnsignedInt dataLength = 0;
-	memcpy(&dataLength, data + i, sizeof(dataLength));
-	i += sizeof(dataLength);
-
-	UnsignedByte *buf = NEW UnsignedByte[dataLength];
-	memcpy(buf, data + i, dataLength);
-	i += dataLength;
-
-	msg->setFileData(buf, dataLength);
-
-	return msg;
-}
+// ?readFileMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z: retail body 0x0067E8C0 lives in game/GameEngine/Source/GameNetwork/NetPacket_read.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceNetPacketNetFileCommandMsgPoolDelete@@YAPAXXZ absent-from-retail
+void *forceNetPacketNetFileCommandMsgPoolDelete() { void (*f)(void *, NetFileCommandMsg::NetFileCommandMsgMagicEnum) = &NetFileCommandMsg::operator delete; return *(void **)&f; }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/NetPacket_read.cpp
-// ?readFileAnnounceMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z present-unmatched
-NetCommandMsg * NetPacket::readFileAnnounceMessage(UnsignedByte *data, Int &i) {
-	NetFileAnnounceCommandMsg *msg = newInstance(NetFileAnnounceCommandMsg);
-	char filename[_MAX_PATH];
-	char *c = filename;
-
-	while (data[i] != 0) {
-		*c = data[i];
-		++c;
-		++i;
-	}
-	*c = 0;
-	++i;
-	msg->setPortableFilename(AsciiString(filename));	// it's transferred as a portable filename
-
-	UnsignedShort fileID = 0;
-	memcpy(&fileID, data + i, sizeof(fileID));
-	i += sizeof(fileID);
-	msg->setFileID(fileID);
-
-	UnsignedByte playerMask = 0;
-	memcpy(&playerMask, data + i, sizeof(playerMask));
-	i += sizeof(playerMask);
-	msg->setPlayerMask(playerMask);
-
-	return msg;
-}
+// ?readFileAnnounceMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z: retail body 0x0067EA30 lives in game/GameEngine/Source/GameNetwork/NetPacket_read.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceNetPacketNetFileAnnounceCommandMsgPoolDelete@@YAPAXXZ absent-from-retail
+void *forceNetPacketNetFileAnnounceCommandMsgPoolDelete() { void (*f)(void *, NetFileAnnounceCommandMsg::NetFileAnnounceCommandMsgMagicEnum) = &NetFileAnnounceCommandMsg::operator delete; return *(void **)&f; }
 
 NetCommandMsg * NetPacket::readFileProgressMessage(UnsignedByte *data, Int &i) {
 	NetFileProgressCommandMsg *msg = newInstance(NetFileProgressCommandMsg);
