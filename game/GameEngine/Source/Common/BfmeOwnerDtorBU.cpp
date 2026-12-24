@@ -25,10 +25,10 @@ public:
 	}
 };
 
-class BfmeOwnerBU
+class ReplayGameInfo
 {
 public:
-	~BfmeOwnerBU(void);
+	~ReplayGameInfo(void);
 
 	char m_bfmePadABU[0x3c];
 	AsciiStringBU m_bfmeNameBU;
@@ -36,6 +36,6 @@ public:
 	GameSlot m_bfmeElemsBU[8];
 };
 
-BfmeOwnerBU::~BfmeOwnerBU(void)
+ReplayGameInfo::~ReplayGameInfo(void)
 {
 }
