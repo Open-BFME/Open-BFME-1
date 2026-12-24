@@ -37988,7 +37988,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0091dfd0@@YAXXZ,,0x0091DFD0,102,game/Libraries/Source/WWVegas/WW3D2/dx8vertexbuffer.cpp,matched,object-symbol=??0SortingVertexBufferClass@@QAE@G@Z;hand-reconciled C++
 ?d_00924c40@@YAXXZ,,0x00924C40,178,game/Libraries/Source/WWVegas/WW3D2/meshgeometry.cpp,matched,object-symbol=?Set_User_Text@MeshGeometryClass@@QAEXPAD@Z;ghidra=FUN_00d24c40;Open-BFME5 clean C++ mesh user text setter
 ?d_00925860@@YAXXZ,,0x00925860,1190,game/gen_asm/d_0091cbf0.asm,matched,gen-dump;ghidra=FUN_00d25860
-?d_00925d10@@YAXXZ,,0x00925D10,1634,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00d25d10
 ?d_00928820@@YAXXZ,,0x00928820,1727,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00d28820
 ?d_00934940@@YAXXZ,,0x00934940,8277,game/gen_asm/d_00930e00.asm,matched,gen-dump;ghidra=FUN_00d34940
 ?d_00941c60@@YAXXZ,,0x00941C60,1999,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00d41c60
@@ -173471,3 +173470,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?rva0051DB30MultiplayerButtonPressed@BfmeAptScreenMainMenu@@QAEXPBD@Z,,0x0051DB30,335,game/GameEngine/Source/GameClient/GUI/AptMainMenuMultiplayerButton.cpp,matched,main menu multiplayer button callback; selector string AptMainMenu::MultiplayerButtonPressed registered by the constructor at 0x0051F3A0;model=claude-opus-5-6;host=vm
 ?rva00514A40@AptInGameChat@@QAEHHPAX0@Z,,0x00514A40,628,game/GameEngine/Source/GameClient/GUI/AptInGameChatHandler.cpp,matched,AptInGameChat window message handler; vtable 0x01105384 slot 2 via ILT 0x00023BE6; friend status tooltips and chat entry send;model=claude-opus-5-6;host=vm
 ?writeCacheINI@MapCache@@AAEX_N@Z,,0x004550C0,1814,game/GameEngine/Source/GameClient/MapCacheWriteCacheINI.cpp,matched,MapCache::writeCacheINI; ZH writer plus BFME scenario flag and PlayerPosition blocks; reached through ILT 0x0000E2B4;model=claude-opus-5-6;host=vm
+?get_deformed_vertices@MeshGeometryClass@@IAEXPAVVector3@@0PBVHTreeClass@@@Z,,0x00925D10,1634,game/Libraries/Source/WWVegas/WW3D2/MeshGeometryDeformedVertices.cpp,matched,MeshGeometryClass::get_deformed_vertices with positions and normals; runs over bone links and percent weights;model=claude-opus-5-6;host=vm
