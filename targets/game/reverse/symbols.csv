@@ -92662,6 +92662,7 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva001B8400@Rva001B8400Locomotor@@QAEXPAVObject@@PBUCoord3D@@MPAM@Z,0x001B8400,abi-view=?d_001b8400@@YAXXZ;RVA-qualified typed call view; the four words match the bits passed by copyMatrixAndGo 0x001B9C50; ret16
 ?rva001E9380@WeaponTemplate@@QAEXPBVObject@@PBUCoord3D@@W4WeaponSlotType@@HPAV2@H1ABVWeaponBonus@@_NPAVWeapon@@PAH@Z,0x000425C3,ILT thunk to 0x001E9380; called by 0x001E9FD0 with these eleven arguments
 ?rva001E9FD0@Weapon@@QAE_NPBVObject@@PBUCoord3D@@PAV2@H1_N3IPAH@Z,0x00030A8A,ILT thunk to 0x001E9FD0; called by WeaponStore::createAndFireTempWeapon at 0x001EAAD0
+?rva00245B20@Rva00245B20Owner@@QAEXPAVObject@@H_N1@Z,0x00032FF1,ILT thunk to 0x00245B20; the caller at 0x00245BF0 pushes the fourth argument as a bool
 ?rva00290B90@EmotionTrackerUpdate@@QAEPAVRva0037C310Owner@@XZ,0x000283D0,address-derived name for the ILT thunk that jumps to the 536-byte body at 0x00290B90; EmotionTrackerUpdate::update at 0x00290E50 calls it to choose the emotion
 ?rva003E5010@Pathfinder@@QAEXPAVObject@@PAUCoord3D@@0_N@Z,0x000392CA,address-derived name; HordeContain 0x00247FD0 adjusts the new horde position through TheAI pathfinder; ILT to 0x003E5010
 ?setWeaponSetFlag@Object@@QAEXW4WeaponSetType@@@Z,0x000348EC,weapon set flag setter ILT to 0x001C9A10; name confirmed by the ILT oracle
