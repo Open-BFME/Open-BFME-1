@@ -216,38 +216,7 @@ void bfmeKeepAIPlayerVftable(Player *p)
 /** See if the building is a supply center, and see how many supply trucks we want. */
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/AIPlayer_checkForSupplyCenter_Thunk.cpp
-// ?checkForSupplyCenter@AIPlayer@@IAEXPAVBuildListInfo@@PAVObject@@@Z present-unmatched
-void AIPlayer::checkForSupplyCenter( BuildListInfo *info, Object *bldg )
-{
-	class SupplyCenterDockUpdate;
-	// if it is a supply center, I must have boxes
-	static const NameKeyType key_centerUpdate = NAMEKEY("SupplyCenterDockUpdate");
-	SupplyCenterDockUpdate *centerModule = (SupplyCenterDockUpdate*)bldg->findUpdateModule( key_centerUpdate );
-	if( centerModule  )
-	{
-		info->setSupplyBuilding(true);
-		Int desiredGatherers = 0;
-		const AISideInfo *resInfo = TheAI->getAiData()->m_sideInfo;
-		while (resInfo) {
-			if (resInfo->m_side == m_player->getSide()) {
-				GameDifficulty difficulty = m_difficulty;
-				if (difficulty == DIFFICULTY_EASY) {
-					desiredGatherers = resInfo->m_easy;
-				}
-				if (difficulty == DIFFICULTY_NORMAL) {
-					desiredGatherers = resInfo->m_normal;
-				}
-				if (difficulty == DIFFICULTY_HARD) {
-					desiredGatherers = resInfo->m_hard;	 
-				}
-			}
-			resInfo = resInfo->m_next;
-		}
-		info->setSupplyBuilding(true);
-		info->setCurrentGatherers(-1);
-		info->setDesiredGatherers(desiredGatherers+1); // get a freebie with the supply depots.
-	}
-}
+// ?checkForSupplyCenter@AIPlayer@@IAEXPAVBuildListInfo@@PAVObject@@@Z: retail body 0x00162410 lives in game/GameEngine/Source/GameLogic/AI/AIPlayerSupply.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Queue up a supply truck to be built. */
@@ -1029,98 +998,10 @@ Bool AIPlayer::isLocationSafe(const Coord3D *pos, const ThingTemplate *tthing )
 // ------------------------------------------------------------------------------------------------
 /** Invoked when a unit I am training comes into existence */
 // ------------------------------------------------------------------------------------------------
-// ?onUnitProduced@AIPlayer@@UAEXPAVObject@@0@Z present-unmatched
-void AIPlayer::onUnitProduced( Object *factory, Object *unit )
-{
-	Bool found = false;
-	Bool supplyTruck;
-
-	// factory could be NULL at the start of the game.
-	if (factory == NULL) {
-		return;
-	}
-
-	for (DLINK_ITERATOR<TeamInQueue> iter = iterate_TeamBuildQueue(); !iter.done(); iter.advance())
-	{
-		TeamInQueue *team = iter.cur();
-		// find work order entry and delete it
-		WorkOrder *order;
-		if (found) break;
-		for( order = team->m_workOrders; order; order = order->m_next )
-		{
-			if (order->m_factoryID == factory->getID() && order->m_numCompleted < order->m_numRequired && unit->getTemplate()->isEquivalentTo(order->m_thing))
-			{
-				// found associated order, mark it complete.
-				order->m_numCompleted++;
-				// put new unit into the team under construction
-				if (team->m_team)
-					unit->setTeam( team->m_team );
-				if (team->m_reinforcement) {
-					team->m_reinforcementID = unit->getID();
-				}
-				AIUpdateInterface *ai = unit->getAIUpdateInterface();
-				if (team->m_team->getPrototype()->getTemplateInfo()->m_hasHomeLocation) {
-					if (ai) {
-						std::vector<Coord3D> path;
-						path.push_back( *ai->getGoalPosition() );
-						path.push_back(team->m_team->getPrototype()->getTemplateInfo()->m_homeLocation);
-						ai->aiFollowExitProductionPath(&path, NULL, CMD_FROM_AI);
-					}
-				}
-
-				order->m_factoryID = INVALID_ID; // no longer using this factory.
-				if (ai) {
-					// tell it to start gathering resources.
-					// Here is the special bit for this exit style, force wanting on SupplyTruck types
-					SupplyTruckAIInterface* supplyTruckAI = ai->getSupplyTruckAIInterface();
-					if( supplyTruckAI )	{
-						if (order->m_isResourceGatherer) {
-							supplyTruck = true;
-						} else {
-							supplyTruck = false;
-						}
-						supplyTruckAI->setForceWantingState(supplyTruck);
-						if (supplyTruck) {
-							// assign to a supply depot.
-							for( BuildListInfo *info = m_player->getBuildList(); info; info = bfmeBuildListNext(info) )
-							{
-								if (info->isSupplyBuilding() && info->getDesiredGatherers()>0 &&
-									info->getDesiredGatherers()>info->getCurrentGatherers()) {
-										Object *obj = TheGameLogic->findObjectByID(info->getObjectID());
-										if (obj) {
-											info->setCurrentGatherers(info->getCurrentGatherers()+1);
-											// Note - although this is the ai, we are sending in CMD_FROM_PLAYER.
-											// This causes the dock object to stick in the docking interface.
-											// The supply truck ai issues dock commands, and they become confused.
-											// Thus, player.  jba.  ;(
-											ai->aiDock(obj, CMD_FROM_PLAYER);
-										}
-									}
-							}
-
-						}
-					}
-				}
-				found = true;
-				break;
-			}
-		}
-	}
-	if (!supplyTruck && unit->isKindOf(KINDOF_DOZER)) {
-		if (m_dozerQueuedForRepair) {
-			m_repairDozer = unit->getID();
-			m_dozerQueuedForRepair =false;
-		} else {
-			m_buildDelay = 0;
-			m_structureTimer = 1;
-		}
-	}
-	if (!found) {
-		DEBUG_LOG(("***AI PLAYER-Unit not found in production queue.\n"));
-	}
-
-	m_teamDelay = 0; // Cause the update queues & selection to happen immediately.
-}
+// ?onUnitProduced@AIPlayer@@UAEXPAVObject@@0@Z: retail body 0x00168320 lives in game/GameEngine/Source/GameLogic/AI/AIPlayerOnUnitProduced.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceAIPlayerCoord3DCopyPtrs@@YAPAXXZ absent-from-retail
+void *forceAIPlayerCoord3DCopyPtrs() { Coord3D *(*f)(const Coord3D *, const Coord3D *, Coord3D *, const std::__false_type &) = &std::__copy_ptrs<const Coord3D *, Coord3D *>; return *(void **)&f; }
 
 // computeSuperweaponTarget's retail-proven strong definition lives in
 // AIPlayerComputeSuperweaponTarget.cpp (0x00166A80); the Generals copy that
@@ -2216,69 +2097,14 @@ void AIPlayer::checkReadyTeams( void )
 /**
  * See if any queued teams have finished building, or have run out of time.
  */
-// ?checkQueuedTeams@AIPlayer@@MAEXXZ present-unmatched
-void AIPlayer::checkQueuedTeams( void )
-{
-	// See if any teams are expired.
-	{	// needed to scope iter.  silly ms c++.
-		for ( DLINK_ITERATOR<TeamInQueue> iter = iterate_TeamBuildQueue(); !iter.done(); iter.advance())
-		{
-			TeamInQueue *team = iter.cur();
-			if (team && team->isBuildTimeExpired())	{
-				if (team->isMinimumBuilt()) 
-				{
-					if (team->areBuildsComplete()) {
-						// Move to ready queue
-						removeFrom_TeamBuildQueue(team);
-						prependTo_TeamReadyQueue(team);
-					}	else {
-						continue;
-					}
-				}	else {
-					// Disband.
-					removeFrom_TeamBuildQueue(team);
-					team->disband();
-					team->deleteInstance();
-					if (isSkirmishAI()) {
-						TheScriptEngine->clearTeamFlags();
-					}
-				}	 
-				iter = iterate_TeamBuildQueue();
-			}
-		}
-	}
+// ?checkQueuedTeams@AIPlayer@@MAEXXZ: retail body 0x00161E20 lives in game/GameEngine/Source/GameLogic/AI/AIPlayerCheckQueuedTeams.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// checkForSupplyCenter's removed body was the only emitter of this inline setter; keep it emitted.
+// ?forceAIPlayerSetDesiredGatherers@@YAPAXXZ absent-from-retail
+void *forceAIPlayerSetDesiredGatherers() { void (BuildListInfo::*f)(Int) = &BuildListInfo::setDesiredGatherers; return *(void **)&f; }
 
-	// See if any teams are ready.
-	{	// needed to scope iter.  silly ms c++.
-		for ( DLINK_ITERATOR<TeamInQueue> iter = iterate_TeamBuildQueue(); !iter.done(); iter.advance())
-		{
-			TeamInQueue *team = iter.cur();
-			if (team && team->isAllBuilt())
-			{
-				// Move to ready queue
-				removeFrom_TeamBuildQueue(team);
-				prependTo_TeamReadyQueue(team);
-				iter = iterate_TeamBuildQueue();
-				continue;
-			}
-			Bool anyIdle = false;
-			for (DLINK_ITERATOR<Object> iter = team->m_team->iterate_TeamMemberList(); !iter.done(); iter.advance()) {
-				Object *obj = iter.cur();	
-				if (obj && obj->getAI() && obj->getAI()->isIdle()) {
-					anyIdle = true;
-				}
-			}
-			if (anyIdle) {
-				if (team->m_team->getPrototype()->getTemplateInfo()->m_executeActions) {
-					const Script *script = TheScriptEngine->findScriptByName(team->m_team->getPrototype()->getTemplateInfo()->m_productionCondition);
-					if (script) {
-						TheScriptEngine->friend_executeAction(script->getAction(), team->m_team);
-					}
-				}
-			}	
-		}
-	}
-}
+// ?forceAIPlayerPrependTeamReadyQueue@@YAPAXXZ absent-from-retail
+void *forceAIPlayerPrependTeamReadyQueue() { void (TeamInQueue::*f)(TeamInQueue **) = &TeamInQueue::dlink_prependTo_TeamReadyQueue; return *(void **)&f; }
 
 //----------------------------------------------------------------------------------------------------------
 /**
@@ -2756,21 +2582,7 @@ Bool TeamInQueue::areBuildsComplete()
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/TeamInQueue_disbandMethodThunk.cpp
-// ?disband@TeamInQueue@@QAEXXZ present-unmatched
-void TeamInQueue::disband()
-{
-	Team *newTeam = m_team->getPrototype()->getControllingPlayer()->getDefaultTeam();
-	AsciiString teamName = m_team->getPrototype()->getName();
-	teamName.concat(" - team disbanded, build time expired.");
-	TheScriptEngine->AppendDebugMessage(teamName, false);
-	if (m_team != newTeam) {
-		m_team->transferUnitsTo(newTeam);
-		if (!m_team->getPrototype()->getIsSingleton()) {
-			m_team->deleteInstance();
-		}
-		m_team = NULL;
-	}
-}
+// ?disband@TeamInQueue@@QAEXXZ: retail body 0x00161A60 lives in game/GameEngine/Source/GameLogic/AI/TeamInQueue_disbandMethodThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */

@@ -339,24 +339,10 @@ enum { MUZZLE_FLASH_LIFETIME = LOGICFRAMES_PER_SECOND / 7 };
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/GarrisonContainModuleDataCtorThunk.cpp
-// ??0GarrisonContainModuleData@@QAE@XZ present-unmatched
-GarrisonContainModuleData::GarrisonContainModuleData( void )
-{
-
-	//
-	// by default we say that transports can have infantry inside them, this will be totally
-	// overwritten by any data provided from the INI entry tho
-	//
-	m_allowInsideKindOf = MAKE_KINDOF_MASK( KINDOF_INFANTRY );
-
-	m_mobileGarrison = FALSE;
-	m_doIHealObjects = false;			///< if T, then I heal objects that are inside of me
-	m_framesForFullHeal = 1.0f;		///< the number of frames something inside of me takes to heal
-	m_immuneToClearBuildingAttacks = false;
-  m_isEnclosingContainer = TRUE; ///< a sensible default for a garrison container... few exceptions, firebase is one
-
-	m_initialRoster.count = 0;
-}  // end if
+// ??0GarrisonContainModuleData@@QAE@XZ: retail body 0x0022F7E0 lives in game/GameEngine/Source/GameLogic/Object/Contain/GarrisonContainModuleDataCtorThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceGarrisonContainKindOfUncheckedSet@@YAPAXXZ absent-from-retail
+void *forceGarrisonContainKindOfUncheckedSet() { std::bitset<KINDOF_COUNT> &(std::bitset<KINDOF_COUNT>::*f)(size_t) = &std::bitset<KINDOF_COUNT>::_Unchecked_set; return *(void **)&f; }
 
 //-----------------------------------------------------------------------------
 // No longer inline: the retail trackTargets lives in GarrisonContainTrackTargets.cpp,

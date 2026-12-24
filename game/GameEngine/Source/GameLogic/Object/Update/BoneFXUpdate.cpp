@@ -89,11 +89,7 @@ BoneFXUpdate::BoneFXUpdate( Thing *thing, const ModuleData* moduleData ) : Updat
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Update/BoneFXUpdateCtorModuleFactoryBody.cpp
-// ??1BoneFXUpdate@@MAE@XZ present-unmatched
-BoneFXUpdate::~BoneFXUpdate( void )
-{
-	killRunningParticleSystems();
-}
+// ??1BoneFXUpdate@@MAE@XZ: retail body 0x00289030 lives in game/GameEngine/Source/GameLogic/Object/Update/BoneFXUpdateCtorModuleFactoryBody.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Parse fx location info ... that is a named bone */
@@ -177,44 +173,10 @@ static void (*volatile s_keepParseObjectCreationListLocal)(
 	* <BodyDamageState>ParticleSystem<index> = <Bone:BoneName> OnlyOnce:<Yes|No> <Min delay> <Max delay> PSys:<PSysName> */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/RTS/FXModuleDataParseParticleSystemThunks.cpp
-// ?parseParticleSystem@BoneFXUpdateModuleData@@SAXPAVINI@@PAX1PBX@Z present-unmatched
-void BoneFXUpdateModuleData::parseParticleSystem( INI *ini, void *instance, 
-																												void *store, const void *userData )
-{
-	const char *token;
-	BoneParticleSystemInfo *info = (BoneParticleSystemInfo *)store;
-
-	// parse the location bone or location
-	parseFXLocInfo( ini, instance, &info->locInfo );
-
-	// make sure we have an "OnlyOnce:" token
-	token = ini->getNextToken( ini->getSepsColon() );
-	if (stricmp( token, "onlyonce" ) != 0)
-	{
-
-		// error
-		throw INI_INVALID_DATA;
-
-	} // end if
-
-	ini->parseBool( ini, instance, &info->onlyOnce, NULL );
-
-	parseGameClientRandomDelay(ini, instance, &info->gameClientDelay);
-
-	// make sure we have an "PSys:" token
-	token = ini->getNextToken( ini->getSepsColon() );
-	if( stricmp( token, "psys" ) != 0 )
-	{
-
-		// error
-		throw INI_INVALID_DATA;
-
-	}  // end if
-
-	// parse the particle system name
-	ini->parseParticleSystemTemplate( ini, instance, &info->particleSysTemplate, NULL );
-
-}  // end parseParticleSystem
+// ?parseParticleSystem@BoneFXUpdateModuleData@@SAXPAVINI@@PAX1PBX@Z: retail body 0x00016A04 lives in game/GameEngine/Source/GameLogic/Object/Update/FXModuleDataParseParticleSystemThunks.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceBoneFXUpdateParseGameClientRandomDelay@@YAXPAVINI@@PAXPAVGameClientRandomVariable@@@Z absent-from-retail
+void forceBoneFXUpdateParseGameClientRandomDelay(INI *ini, void *instance, GameClientRandomVariable *delay) { parseGameClientRandomDelay(ini, instance, delay); }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
