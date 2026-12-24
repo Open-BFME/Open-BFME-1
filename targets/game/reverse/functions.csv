@@ -37805,7 +37805,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00729180@@YAXXZ,,0x00729180,287,game/gen_asm/d_00725710.asm,matched,gen-dump;ghidra=FUN_00b29180
 ?d_00729700@@YAXXZ,,0x00729700,792,game/gen_asm/d_00725710.asm,matched,gen-dump;ghidra=FUN_00b29700
 ?d_0072a3d0@@YAXXZ,,0x0072A3D0,2850,game/gen_asm/d_00725710.asm,matched,gen-dump;ghidra=FUN_00b2a3d0
-?d_0072b580@@YAXXZ,,0x0072B580,3775,game/gen_asm/d_0072b580.asm,matched,gen-dump;ghidra=FUN_00b2b580
 ?d_0072d210@@YAXXZ,,0x0072D210,1920,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00b2d210
 ?d_0072e1e0@@YAXXZ,,0x0072E1E0,1740,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00b2e1e0
 ?d_00731190@@YAXXZ,,0x00731190,1186,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00b31190
@@ -173477,3 +173476,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?gatherNetworkStats@W3DDisplay@@IAEXXZ,,0x006EE800,2784,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayGatherNetworkStats.cpp,matched,ilt_oracle CONFIRMED this protected decoration at ILT 0x0000A03D; BFME 2 W3DDisplay::gatherNetworkStats is the statement guide;model=claude-opus-5-6;host=vm
 ?rva006C96B0@BaseHeightMapRenderObjClass@@IAEXXZ,,0x006C96B0,1587,game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMapRva006C96B0.cpp,matched,tree ground projection mesh; BFME 2 twin rva000687EF; ZH updateScorches loop shape;model=claude-opus-5-6;host=vm
 ?evaluateBuiltByPlayer@ScriptConditions@@IAE_NPAVCondition@@PAVParameter@@1@Z,,0x00327A00,653,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditionsEvaluateBuiltByPlayer.cpp,matched,BFME 2 twin 0x003E977E and Zero Hour statements; ILT 0x00012855 confirms the protected decoration;model=claude-opus-5-6;host=vm
+?rva0072B580@W3DTerrainBackground@@IAEXPAGHHHH0AAH@Z,,0x0072B580,3775,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackgroundRva0072B580.cpp,matched,BFME 2 donor W3DTerrainBackground.cpp 0x00113DE0; Zero Hour twin fillVBRecursive; called twice by doTesselatedUpdate 0x0072C7F0 through ILT 0x0000FA29;model=claude-opus-5-6;host=vm
