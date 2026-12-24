@@ -23350,5 +23350,25 @@
   "after_sha256": "b928d6f81c32fbdbc14c1da29d22ccd20e337fa581cec5bc5adfaff1d161cfb0",
   "evidence": "targets/game/reverse/identity_evidence/006e2ac0-cloud-material-pass.md",
   "reason": "the dword at 0x012BA938 is the recorded static Rva006E1BD0::s_value; the attempt used a local address label"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0076b980.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva0076B980ScriptedModelDraw.cpp",
+  "old_name": "replaceModelConditionState",
+  "new_name": "rva0076B980",
+  "before_sha256": "39f4d1dc4040c02a137105f019ef4ab73a8600b183a69564804835b0cc552244",
+  "after_sha256": "b58a4075a91febb20defb121fa474f4b14fd5a120d671d96884affcdf304575d",
+  "evidence": "targets/game/reverse/identity_evidence/0076b980-scriptedmodel-condition.md",
+  "reason": "The thunk table link order contradicts the descriptive name; the body gets an address-derived name"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0076b980.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva0076B980ScriptedModelDraw.cpp",
+  "old_name": "andFlags",
+  "new_name": "bfmeAndWith",
+  "before_sha256": "39f4d1dc4040c02a137105f019ef4ab73a8600b183a69564804835b0cc552244",
+  "after_sha256": "b58a4075a91febb20defb121fa474f4b14fd5a120d671d96884affcdf304575d",
+  "evidence": "targets/game/reverse/identity_evidence/0076b980-scriptedmodel-condition.md",
+  "reason": "The draft called this target through a cast helper; the ledger row of the callee at 0x00208350 has the name bfmeAndWith"
  }
 ]
