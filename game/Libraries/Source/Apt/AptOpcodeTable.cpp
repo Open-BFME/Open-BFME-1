@@ -179,7 +179,9 @@ void d_008cde50(void);
 void rva008CE1E0StoreMember(Rva008CE1E0State *, Rva008CE1E0Context *);
 void bfmeGo1239(BfmeA1239 *);
 void bfmeGo1240(BfmeA1240 *);
-void d_008d0f10(void);
+class Rva008AE770Stack;
+struct Rva008D0F10Context;
+void rva008D0F10InvokeNamedMember(Rva008AE770Stack *, Rva008D0F10Context *);
 void rva008D1540ConvertPairDispatch(Rva8D0D80State *, Rva008D1540Context *);
 void rva008CEE40(Rva008AE770Stack *, Rva008CEE40Context *);
 void bfmeExpandPrototype8CE410(Rva8CCD60State *, const BfmePrototypeCall8CDE30 *);
@@ -317,7 +319,7 @@ Op g_Va012D5A68[186] =
 	(Op)&rva008CE1E0StoreMember,	// 0x4F
 	(Op)&bfmeGo1239,	// 0x50
 	(Op)&bfmeGo1240,	// 0x51
-	(Op)&d_008d0f10,	// 0x52
+	(Op)&rva008D0F10InvokeNamedMember,	// 0x52
 	(Op)&rva008D1540ConvertPairDispatch,	// 0x53
 	(Op)&rva008CEE40,	// 0x54
 	(Op)&bfmeExpandPrototype8CE410,	// 0x55
