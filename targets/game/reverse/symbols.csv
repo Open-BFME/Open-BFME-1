@@ -10304,7 +10304,6 @@ name,address,notes
 ??8@YAHABVMatrix4@@0@Z,0x00B01950,retail operator!= 0x00B01A50 calls 0x00B01950 (REL32); that body is matched as game matrix4.cpp object-symbol ??8@YAHABVMatrix4@@0@Z (BFME Matrix4 spelling)
 ??8@YAHABVMatrix4x4@@0@Z,0x00B01950,zh-sweep callee pin derived from retail REL32 displacement
 ??8@YA_NABUGen_t_00642f90_m12cd@@0@Z,0x008574E0,family-emit payload member
-??8@YA_NABUGen_t_008c3e50_m12cd@@0@Z,0x008B0EE0,family-emit payload member
 ??8BfmeAttributePlainBlock@@QBE_NABU0@@Z,0x00010604,Open-BFME5 attribute plain block equality ILT
 ??8Gen_t_0039e9d0_p128pod@@QBE_NABV0@@Z,0x000063F7,Gen00043699 attribute equality call in the attribute interner
 ??9?$BitFlags@$0FG@@@QBE_NABV0@@Z,0x00022C5A,Object::setStatus BitFlags<86> inequality ILT
