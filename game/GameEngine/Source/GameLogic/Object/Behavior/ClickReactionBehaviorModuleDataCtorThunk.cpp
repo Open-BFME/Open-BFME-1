@@ -5,11 +5,14 @@
 // retail alternates between them, which is what a single loop body produces.
 // 0x7f7fffff is FLT_MAX.
 
+extern "C" const int __identifier("??_7ModuleData@@6B@")[];
+extern "C" const int __identifier("??_7ClickReactionBehaviorModuleData@@6B@")[];
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
 class ModuleData
 {
 public:
-	virtual void moduleDataAnchor();		///< vptr at 0x00
+	void *m_vptr;
 
 	int m_moduleTagNameKey;
 };
@@ -18,8 +21,6 @@ class ClickReactionBehaviorModuleData : public ModuleData
 {
 public:
 	ClickReactionBehaviorModuleData();
-
-	virtual void moduleDataAnchor();
 
 	float m_min[3];							///< 0x08
 	float m_max[3];							///< 0x14
@@ -30,6 +31,7 @@ public:
 // ??0ClickReactionBehaviorModuleData@@QAE@XZ
 ClickReactionBehaviorModuleData::ClickReactionBehaviorModuleData()
 {
+	m_vptr = const_cast<int *>(__identifier("??_7ClickReactionBehaviorModuleData@@6B@"));
 	m_flag20 = false;
 	m_flag21 = false;
 
