@@ -129,3 +129,22 @@ first store while keeping the switch schedule and the call order would move
 the slots; every measured form that touched scope or order either kept the
 swap or broke the switch (v5/v6). If a future session finds such a form, it
 can supersede this dump with a real C++ conversion.
+
+## Resolved 2026-12-24: C++ body, dump removed
+
+The slots are source-spellable. The exit in the upgrade loop is
+`if (!upgrade) return;`, not `break;`. The compiler emits a second destructor
+call for the return and later merges the two tails, so the bytes of that loop
+do not change, but the extra use of the vector is counted when stack slots are
+ordered and the vector then takes the slot below the waypoint delta. The BFME 2
+version has the same `return`. The body is
+`game/GameEngine/Source/GameLogic/Object/SpecialPower/OCLSpecialPower_doSpecialPowerAtLocation.cpp`
+(988 bytes, exact outside relocations).
+
+Identity correction: `?Rva002632F0@@YAXXZ` was only the address name the dump
+carried. The replacement name
+`?doSpecialPowerAtLocation@OCLSpecialPower@@UAEXPBVCoord3D@@I@Z` rests on the
+Identity section above: vtable 0x010B6010 slot 13, stored by the constructor
+0x002628E0, reaches 0x002632F0 through ILT 0x0002780E.
+`tools/ilt_oracle.py check` confirms the `class Coord3D` spelling (PBV, exact)
+and contradicts the `struct` one used earlier in this note.
