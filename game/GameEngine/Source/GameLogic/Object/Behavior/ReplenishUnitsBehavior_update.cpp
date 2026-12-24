@@ -1,11 +1,17 @@
-// ?update@ReplenishUnitsBehavior@@UAE?AW4UpdateSleepTime@@XZ
-// partial score=0.4124 date=2026-11-03
-// cl: /DNDEBUG /MD /EHsc
-// ?update@ReplenishUnitsBehavior@@UAE?AW4UpdateSleepTime@@XZ  s547 bank: 631/628 B, shape 1.000; residue is frame-slot allocation only
-// (frame 0x9C vs retail 0x90: retail packs the kind-of mask temp into the dead group-1
-// Rva0025ED50ObjectFilter slot at frame 0; see attempt_support/0x00204b50-replenish-update-s547.md).
+// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Include
+//
+// ReplenishUnitsBehavior::update, retail 0x00204B50, 628 bytes.
+//
+// Sleeps for good unless the behavior's upgrade is active and the object is alive.
+// When no living enemy stands within the block radius, the closest unit of the same
+// player that has the wanted status, but not status 49, is replenished.
+//
+// Reference: the BFME 2 body in Open-BFME-2 ReplenishUnitsBehavior.cpp. The bodies of
+// link and of the two-mask filter constructor stay visible, because retail reuses the
+// stack slots of the temporaries whose addresses go to them.
 
 #include <string.h>
+#include "Lib/Coord3D.h"
 
 typedef bool Bool;
 typedef int Int;
@@ -14,13 +20,6 @@ typedef float Real;
 enum UpdateSleepTime
 {
 	UPDATE_SLEEP_FOREVER = 0x3fffffff
-};
-
-struct Coord3D
-{
-	Real x;
-	Real y;
-	Real z;
 };
 
 class Player;
@@ -48,6 +47,8 @@ public:
 	unsigned char m_pad044[0x1FC - 0x44];
 	ContainModuleInterface *m_contain;							// +0x1FC
 	unsigned char m_pad200[0x344 - 0x200];
+	Bool isDead() const { return (m_privateStatus & 1) != 0; }
+	const Coord3D *getPosition() const { return &m_position; }
 	unsigned char m_privateStatus;								// +0x344
 };
 
@@ -128,10 +129,15 @@ public:
 struct VptrZeroBlock12
 {
 	VptrZeroBlock12() {}
-	explicit VptrZeroBlock12(int bit)
+	VptrZeroBlock12 &set(int bit)
+	{
+		m_bits[bit >> 5] |= 1u << (bit & 31);
+		return *this;
+	}
+	VptrZeroBlock12 &reset()
 	{
 		memset(m_bits, 0, sizeof(m_bits));
-		m_bits[bit >> 5] |= 1u << (bit & 31);
+		return *this;
 	}
 	unsigned int m_bits[3];
 };
@@ -146,13 +152,27 @@ public:
 	VptrZeroBlock12 m_second;
 };
 
-class BfmeC1050
+inline __declspec(noinline) Rva001FC280VptrZeroBlockObject::Rva001FC280VptrZeroBlockObject(
+	const VptrZeroBlock12 &first, const VptrZeroBlock12 &second) throw()
+	: m_first(first), m_second(second)
+{
+}
+
+inline __declspec(noinline) PartitionFilter *PartitionFilter::link(PartitionFilter *next)
+{
+	PartitionFilter *cur;
+	for (cur = this; cur->m_next; cur = cur->m_next)
+		;
+	cur->m_next = next;
+	return this;
+}
+class PartitionManager
 {
 public:
-	void *bfmeGo1050D(Int position, Int range, Int distance, Int filters);
+	Object *getClosestObject(const Coord3D *position, Real range, Int distanceType, PartitionFilter *filter);
 };
 
-extern BfmeC1050 *ThePartitionManager;
+extern PartitionManager *ThePartitionManager;
 extern Real g_bfmeDefaultBR;
 
 class BfmeThingEQW;
@@ -213,7 +233,7 @@ UpdateSleepTime ReplenishUnitsBehavior::update()
 	const ReplenishUnitsBehaviorModuleData *data = m_moduleData;
 	Object *object = m_object;
 
-	if (!static_cast<ReplenishUnitsBehavior *>(self)->isActive() || (object->m_privateStatus & 1))
+	if (!static_cast<ReplenishUnitsBehavior *>(self)->isActive() || object->isDead())
 		return UPDATE_SLEEP_FOREVER;
 
 	void *contain = 0;
@@ -225,23 +245,23 @@ UpdateSleepTime ReplenishUnitsBehavior::update()
 	}
 
 	Bool clear = data->m_blockRadius == g_bfmeDefaultBR ||
-		ThePartitionManager->bfmeGo1050D((Int)&object->m_position,
-			*(const Int *)&data->m_blockRadius, 0,
-			(Int)PartitionFilterRelationship(object, 1, false).link(
+		ThePartitionManager->getClosestObject(object->getPosition(),
+			data->m_blockRadius, 0,
+			PartitionFilterRelationship(object, 1, false).link(
 				Rva0025ED50RootFilter().link(
 					Rva0025ED50ObjectFilter(object).link(
 						&Rva001DCBB0Filter(object, false))))) == 0;
-	if (!clear)
-		return (UpdateSleepTime)data->m_sleep88;
-
-	void *found = ThePartitionManager->bfmeGo1050D((Int)&object->m_position,
-		*(const Int *)&data->m_replenishRadius, 0,
-		(Int)Rva0016A9F0FunctorValueWrapper(object->getControllingPlayer()).link(
-			Rva001FC280VptrZeroBlockObject(data->m_kindOf, VptrZeroBlock12(49)).link(
-				Rva0025ED50RootFilter().link(
-					Rva0025ED50ObjectFilter(object).link(
-						&Rva00204360VptrZeroObject(contain, true))))));
-	if (found)
-		((BfmeHostEQW *)self)->bfmeGoEQW((BfmeThingEQW *)found);
+	if (clear)
+	{
+		Object *found = ThePartitionManager->getClosestObject(object->getPosition(),
+			data->m_replenishRadius, 0,
+			Rva0016A9F0FunctorValueWrapper(object->getControllingPlayer()).link(
+				Rva001FC280VptrZeroBlockObject(data->m_kindOf, VptrZeroBlock12().reset().set(49)).link(
+					Rva0025ED50RootFilter().link(
+						Rva0025ED50ObjectFilter(object).link(
+							&Rva00204360VptrZeroObject(contain, true))))));
+		if (found)
+			((BfmeHostEQW *)self)->bfmeGoEQW((BfmeThingEQW *)found);
+	}
 	return (UpdateSleepTime)data->m_sleep88;
 }
