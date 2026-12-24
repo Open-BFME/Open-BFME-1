@@ -37570,7 +37570,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_004e0a70@@YAXXZ,,0x004E0A70,1248,game/gen_asm/d_004ce980.asm,matched,gen-dump;bounds=high
 ?d_004e8320@@YAXXZ,,0x004E8320,1036,game/gen_asm/d_004e8320.asm,matched,gen-dump;switch-carved start=int3-aligned end=switch-table+int3 refs=0
 ?d_004f39b0@@YAXPAVQueuedDownload@@@Z,,0x004F39B0,9,game/GameEngine/Source/GameNetwork/Rva004F39B0QueuedDownloadDestructorThunk.cpp,matched,carved thunk loads the stack object and tail-jumps through the pinned QueuedDownload destructor ILT
-?d_00504600@@YAXXZ,,0x00504600,1372,game/gen_asm/d_004e1090.asm,matched,gen-dump;bounds=high
 ?d_00505c80@@YAXXZ,,0x00505C80,79,game/GameEngine/Source/Common/Rva505C80WindowVisibilityThunk.cpp,matched,object-symbol=?updateVisibility@Rva505C80WindowVisibilityThunk@@QAEXXZ;Open-BFME5 clean C++ window visibility
 ?d_00508660@@YAXXZ,,0x00508660,1254,game/gen_asm/d_004e1090.asm,matched,gen-dump;bounds=high
 ?d_005114f0@@YAXXZ,,0x005114F0,1,game/GameEngine/Source/Common/Rva005114F0Noop.cpp,matched,carved one-byte ret at 0x005114F0; one caller; identity remains address-derived
@@ -173470,3 +173469,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?onContaining@HordeContain@@UAEXPAVObject@@_N@Z,,0x0023F1A0,507,game/GameEngine/Source/GameLogic/Object/Contain/HordeContainOnContaining.cpp,matched,thunk table confirms the name; step order follows the BFME 2 version;model=claude-opus-5-6;host=vm
 ?j_0000df76@Glo012F1024Item@@QAEXXZ,,0x003AE490,288,game/GameEngine/Source/Common/Glo012F1024ItemRva003AE490.cpp,matched,address-derived names; strings are temporaries passed by reference to an inline helper;model=claude-opus-5-6;host=vm
 ?rva00246490@Rva00246490HordeContainInterface@@QAEXPAVObject@@@Z,,0x00246490,551,game/GameEngine/Source/GameLogic/Object/Contain/HordeContainRva00246490.cpp,matched,HordeContain +0xE4 interface slot 91; stores back-up positions for members; address-derived name;model=claude-opus-5-6;host=vm
+?WOLMapSelectMenuSystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x00504600,1372,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLMapSelectMenu.cpp,matched,ZH body with BFME message numbers and vtable slots; ILT CONFIRMED;model=claude-opus-5-6;host=vm
