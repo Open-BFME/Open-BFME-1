@@ -37965,7 +37965,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008c5a60@@YAXXZ,,0x008C5A60,189,game/gen_asm/d_008c4940.asm,matched,gen-dump;int3-carved start=int3-aligned;abs-ref end=ret+int3 refs=1
 ?d_008c8ac0@@YAXXZ,,0x008C8AC0,2954,game/gen_asm/d_008c39e0.asm,matched,gen-dump;ghidra=FUN_00cc8ac0
 ?d_008c9650@@YAXXZ,,0x008C9650,1304,game/gen_asm/d_008c39e0.asm,matched,gen-dump;ghidra=FUN_00cc9650
-?d_008cbdf0@@YAXXZ,,0x008CBDF0,1757,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccbdf0
 ?d_008cc690@@YAXXZ,,0x008CC690,687,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccc690
 ?d_008cc940@@YAXXZ,,0x008CC940,917,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccc940
 ?d_008cde50@@YAXXZ,,0x008CDE50,907,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccde50
@@ -173467,6 +173466,7 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?j_0001eb9b@Glo012F1024Item@@QAEXXZ,,0x003AD8B0,524,game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp,matched,address-derived name; adds every 0x30-byte record to the object at VA 0x012F1028 and to the campaign manager;model=claude-opus-5-6;host=vm
 ?rva0071DF10@W3DShrubBuffer@@QAEXPAX@Z,,0x0071DF10,2239,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShrubBufferRva0071DF10.cpp,matched,shrub loader; BFME 2 donor loadShrubsInVertexAndIndexBuffers; release asserts keep three unwind states;model=claude-opus-5-6;host=vm
 ?rva008D0F10InvokeNamedMember@@YAXPAVRva008AE770Stack@@PAURva008D0F10Context@@@Z,,0x008D0F10,1579,game/Libraries/Source/EA/Apt/Rva008D0F10InvokeNamedMember.cpp,matched,Apt call-method action; BFME 2 donor _FunctionAptActionCallMethod;model=claude-opus-5-6;host=vm
+?gen008CBDF0@@YAXPAX0H0@Z,,0x008CBDF0,1757,game/Libraries/Source/EA/Apt/Rva008CBDF0ParseStream.cpp,matched,Apt action stream relocate; BFME 2 donor _parseStream;model=claude-opus-5-6;host=vm
 ?dup_000BBE70@@YAXXZ,,0x000BBE70,265,game/GameEngine/Source/Common/Rva0039C8C0UniqueInteger.cpp,matched,object-symbol=?_M_insert_overflow@?$vector@HV?$allocator@H@_STL@@@_STL@@IAEXPAHABHABU__true_type@2@I_N@Z;C++ alias;ICF twin of the vector<int> overflow body reached through ILT 0x0003B075
 ?dup_00032FD3@@YAXXZ,,0x00032FD3,5,game/gen_small/thunks_024.cpp,matched,gen-thunk;object-symbol=??1?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@XZ;C++ alias;ILT thunk to the 124B set<int> tree destructor at 0x006360C0
 ?winSetOwner@GameWindow@@QAEHPAV1@@Z,,0x00478D80,22,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,object-symbol=?winSetOwner@GameWindow@@QAEHPAV1@@Z;C++ alias;retail owner setter reached through ILT 0x00047230; BFME_WIN_AT +0x44 spelling matches winGetOwner
