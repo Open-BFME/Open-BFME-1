@@ -92439,3 +92439,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??_C@_0BC@EOILHCKO@lightAmbientColor?$AA@,0x0107CDA4,retail literal: 0x0107CDA4 holds "lightAmbientColor" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
 ??_C@_0BC@JLKHCDDM@lightDiffuseColor?$AA@,0x0107CDBC,retail literal: 0x0107CDBC holds "lightDiffuseColor" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
 ??_C@_0N@NOHGKKOJ@objectRadius?$AA@,0x0107D058,retail literal: 0x0107D058 holds "objectRadius" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
+?invoke@Rva0092C3E0Trampoline@@QAEXPAVBfmeHandleCX@@PAPAVTextureClass@@@Z,0x0092C3E0,forwards both handle references to the mesh model at +0xC8; ret 8 is in the callee 0x0094F300; address-derived name

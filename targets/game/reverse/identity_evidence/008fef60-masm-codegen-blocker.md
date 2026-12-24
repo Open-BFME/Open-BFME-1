@@ -301,3 +301,17 @@ extern "C" bool __fastcall Rva008FEF60Caller(RenderObjClass *self, TextureClass 
 	return Rva008FEF60Method(self, src, index);
 }
 ```
+
+## Resolved 2026-12-24
+
+**Resolved.** The C++ in
+`game/Libraries/Source/WWVegas/WW3D2/Rva008FF060WaterMaterialTextureSwap.cpp`
+compiles byte-identical and the MASM dump is removed. The kept-live ECX is an
+alias question, not a block merge: the store of the decremented reference
+count may write the handle as long as the handle's address can have been kept
+by a callee. With the bodies of the texture getter (0x007A0340) and of the
+chain the handle is passed to (0x0092C3E0, 0x0094F300, 0x00947E50) visible in
+the same unit, the compiler knows that none of them keeps the address, and
+the handle stays in ECX on the path without the delete call. One body missing
+in that chain, or `throw()` alone, brings the reload back. Each repeated body
+is byte-exact against its own retail address.
