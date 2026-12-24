@@ -24,13 +24,10 @@ class SphereClass
 
 class SegLineRendererClass
 {
+public:
+    void Render(RenderInfoClass &rinfo, const Matrix3D &transform, unsigned int num_points,
+        Vector3 *points, const SphereClass &obj_sphere, Vector4 *rgbas);
 };
-// SegLineRendererClass::Render at 0x00960A30 is linked as the gen-dump
-// ?d_00960a30@@YAXXZ, so the thiscall is reached through a member-pointer call
-// (the pattern the Apt callers of ?d_008cc940 use).
-extern void d_00960a30();
-typedef void (SegLineRendererClass::*SegLineRender)(RenderInfoClass &, const Matrix3D &, unsigned int,
-    Vector3 *, const SphereClass &, Vector4 *);
 
 template <class Type>
 class SimpleDynVecClass
@@ -134,8 +131,7 @@ void SegmentedLineClass::Render_Seg_Line(RenderInfoClass &rinfo)
     SphereClass boundingSphere;
     Get_Obj_Space_Bounding_Sphere(boundingSphere);
 
-    union { void (*fn)(); SegLineRender call; } render = { d_00960a30 };
-    (LineRenderer.*render.call)(
+    LineRenderer.Render(
         rinfo,
         Transform,
         PointLocations.ActiveCount,
