@@ -1,5 +1,3 @@
-// ?exitObjectViaDoor@GarrisonContain@@UAEXPAVObject@@W4ExitDoorType@@@Z
-// partial score=0.9 date=2026-09-26
 // cl: /Igame/Libraries/Source/WWVegas/WWLib /DNDEBUG /DWIN32 /D_WINDOWS /D_STLP_USE_STATIC_LIB /MD /EHsc /O2 /Ob2 /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath
 // stlport
 // ?exitObjectViaDoor@GarrisonContain@@UAEXPAVObject@@W4ExitDoorType@@@Z
@@ -35,6 +33,26 @@ template <> inline void vector<Coord3D>::push_back(const Coord3D &value) {
 		_M_finish = finish + 1;
 	} else {
 		_M_insert_overflow(finish, value, __false_type(), 1, true);
+	}
+}
+}
+
+extern "C" void __cdecl _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
+// The path vector's clean-up is written out because retail loads the end of the
+// storage into eax and copies the difference to edx before the division.  The
+// comparison of both ends emits no code; it only keeps last a variable of its own.
+namespace _STL {
+template <> inline _Vector_base<Coord3D, allocator<Coord3D> >::~_Vector_base() {
+	Coord3D *first = _M_start;
+	if (first != 0) {
+		Coord3D *last = _M_end_of_storage._M_data;
+		if (last == first)
+			_ReadWriteBarrier();
+		else
+			_ReadWriteBarrier();
+		_M_end_of_storage.deallocate(first, last - first);
 	}
 }
 }
