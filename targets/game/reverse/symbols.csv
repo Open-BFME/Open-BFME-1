@@ -92494,12 +92494,17 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?rva006AEF20@MilesAudioManager@@QAEXPAVXfer@@PAVThingRef@@PAUXferVersion@@@Z,0x0001B009,call target of the exact 0x006B4D30
 ?_M_insert_overflow@?$vector@URva006A7400VolumePair@@V?$allocator@URva006A7400VolumePair@@@_STL@@@_STL@@IAEXPAURva006A7400VolumePair@@ABU3@ABU__false_type@2@I_N@Z,0x00025987,call target of the exact 0x006B4D30
 ?clear@?$_List_base@VRva0069E7A0AudioRef@@V?$allocator@VRva0069E7A0AudioRef@@@_STL@@@_STL@@QAEXXZ,0x0000E665,call target of the exact 0x006B4D30
+?doRender@RTS2DScene@@QAEXPAVCameraClass@@@Z,0x0000870B,ILT to 0x00711A80; W3DView::draw renders the 2D scene through it; thunk order CONFIRMED
+?doRender@RTS3DScene@@QAEXPAVCameraClass@@@Z,0x0003CB23,ILT to 0x007118F0; W3DView::draw renders the 3D scene through it; thunk order CONFIRMED
+?drawLine@Display@@QAEXMMMMMI@Z,0x0004A35E,ILT to 0x00479E00; shared copy of the inline line drawer (slots +0xB0 +0xB8 +0xDC); thunk order CONFIRMED
 ?rva000DF860@PlayerList@@QAEPAVPlayer@@XZ,0x0000762B,callee of the help box text body 0x004C1C30
 ?rva000F9450@Rva000F9450Value@@QAEPAXH@Z,0x000055E7,callee of the help box text body 0x004C1C30
 ?rva000F9570@Rva000F9450Value@@QAEHH@Z,0x000237D1,callee of the help box text body 0x004C1C30
 ?rva0013E470@ThingTemplate@@QBE_NAAVUnicodeString@@@Z,0x00006F7D,callee of the help box text body 0x004C1C30
 ?rva0013E4A0@ThingTemplate@@QBE_NAAVUnicodeString@@@Z,0x00023A1A,callee of the help box text body 0x004C1C30
 ?rva0013E4D0@ThingTemplate@@QBE_NAAVAsciiString@@@Z,0x00046C18,callee of the help box text body 0x004C1C30
+?rva003D5C50@Pathfinder@@QAEPBUCoord3D@@XZ,0x00031967,ILT to 0x003D5C50; debug path position getter called by W3DView::draw
+?rva003D5C90@Pathfinder@@QAEPAVPath@@XZ,0x00002D42,ILT to 0x003D5C90; debug path getter called by W3DView::draw
 ?isScienceDisabled@Player@@QBE_NW4ScienceType@@@Z,0x000412BD,thunk order confirms the name; callee of 0x004C1C30
 ?isScienceHidden@Player@@QBE_NW4ScienceType@@@Z,0x0001BD06,thunk order confirms the name; callee of 0x004C1C30
 ?getDescriptionLabel@CommandButton@@QBEABVAsciiString@@XZ,0x00021D0F,thunk order confirms the name; callee of 0x004C1C30
