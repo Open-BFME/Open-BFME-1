@@ -543,47 +543,12 @@ void ControlBar::updateContextPurchaseScience( void )
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ??0CommandButton@@QAE@XZ present-unmatched
-CommandButton::CommandButton( void )
-{
-
-	m_command = GUI_COMMAND_NONE;
-	m_thingTemplate = NULL;
-	m_upgradeTemplate = NULL;
-	m_weaponSlot = PRIMARY_WEAPON;
-	m_maxShotsToFire = 0x7fffffff;	// huge number
-	m_science.clear();
-	m_specialPower = NULL;
-	m_buttonImage = NULL;
-
-	//Code renderer handles these states now.
-	//m_disabledImage = NULL;
-	//m_hiliteImage = NULL;
-	//m_pushedImage = NULL;
-
-	m_flashCount = 0;
-
-	// Added by Sadullah Nader
-	// The purpose is to initialize these variable to values that are zero or empty
-
-	m_conflictingLabel.clear();
-	m_cursorName.clear();
-	m_descriptionLabel.clear();
-	m_invalidCursorName.clear();
-	m_name.clear();
-	m_options = 0;
-	m_purchasedLabel.clear();
-	m_textLabel.clear();
-
-	// End Add
-	
-	m_window = NULL;
-	m_commandButtonBorder = COMMAND_BUTTON_BORDER_NONE;
-	//m_prev = NULL;
-	m_next = NULL;			
-	m_radiusCursor = RADIUSCURSOR_NONE;													
-	
-}
+// ??0CommandButton@@QAE@XZ: retail body 0x0049BBF0 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/CommandButtonConstructor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+template void _STL::vector<ScienceType, _STL::allocator<ScienceType> >::clear();
+template ScienceType *_STL::vector<ScienceType, _STL::allocator<ScienceType> >::erase(ScienceType *, ScienceType *);
+// ?forceControlBarOverridableCtor@@YAPAVOverridable@@PAX@Z absent-from-retail
+Overridable *forceControlBarOverridableCtor(void *where) { return ::new (where) Overridable; }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -1282,230 +1247,16 @@ void ControlBar::init( void )
 /** Update phase, we can track if our selected object is destroyed, update button
 	* percentages, status, enabled status etc */
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar_setControlBarSchemeByPlayerTemplate_Thunk.cpp
-// ?update@ControlBar@@ present-unmatched
-void ControlBar::update( void )
-{
-	getStarImage();
-	updateRadarAttackGlow();
-	if(m_controlBarSchemeManager)
-		m_controlBarSchemeManager->update();
-
-	// Update our video manager
-	if( m_videoManager )
-		m_videoManager->update();
-
-	if (m_animateWindowManager)
-		m_animateWindowManager->update();
-
-	if (m_animateWindowManager)
-		{
-			if (m_animateWindowManager->isFinished() && m_animateWindowManager->isReversed())
-			{
-				Int id = (Int)TheNameKeyGenerator->nameToKey(AsciiString("ControlBar.wnd:ControlBarParent"));
-				GameWindow *window = TheWindowManager->winGetWindowFromId(NULL, id);
-				if (window && !window->winIsHidden())
-					window->winHide(TRUE);
-			}
-		}
-
-	if(m_animateWindowManagerForGenShortcuts)
-		m_animateWindowManagerForGenShortcuts->update();
-	if (m_animateWindowManagerForGenShortcuts && m_specialPowerShortcutParent)
-		{
-			if (m_animateWindowManagerForGenShortcuts->isFinished() && m_animateWindowManagerForGenShortcuts->isReversed())
-			{
-				if (m_specialPowerShortcutParent && !m_specialPowerShortcutParent->winIsHidden())
-					m_specialPowerShortcutParent->winHide(TRUE);
-			}
-		}
-
-
-
-	if( !m_buildToolTipLayout->isHidden())
-	{
-		m_buildToolTipLayout->runUpdate();
-		m_showBuildToolTipLayout = FALSE;
-	}
-/*
-	else if( m_buildToolTipLayout )
-	{
-		hideBuildTooltipLayout();
-	}*/
-
-	updateSpecialPowerShortcut();
-	// if we're an observer, don't do the complete update
-	if( m_isObserverCommandBar)
-	{
-		if((TheGameLogic->getFrame() % (LOGICFRAMES_PER_SECOND/2)) == 0)
-			populateObserverInfoWindow();
-
-		Drawable *drawToEvaluateFor = NULL;
-		Bool multiSelect = FALSE;
-		if( TheInGameUI->getSelectCount() > 1 )
-		{
-			// Attempt to isolate a Drawable here to evaluate
-			// The need arises when selected is an AngryMob,
-			// whose selection actually consists of varied units
-			// but is represented in the UI as a single unit,
-			// so we must isolate and evaluate only the Nexus 
-			drawToEvaluateFor = TheGameClient->findDrawableByID( TheInGameUI->getSoloNexusSelectedDrawableID() ) ;
-			multiSelect = ( drawToEvaluateFor == NULL );
-
-		}  
-		else // get the first and only drawble in the selection list
-			drawToEvaluateFor = TheInGameUI->getAllSelectedDrawables()->front();
-		Object *obj = drawToEvaluateFor ? drawToEvaluateFor->getObject() : NULL;
-		setPortraitByObject( obj );
-		
-		return;
-	}
-		
-
-	// check flashing
-	if( m_flash )
-	{
-		// go through all the command buttons to see which one needs to flash
-		for( Int i = 0; i < MAX_COMMANDS_PER_SET; ++i )
-		{
-			GameWindow *button = m_commandWindows[ i ];
-			if( button != NULL)
-			{
-				const CommandButton *commandButton = (const CommandButton *)GadgetButtonGetData(button);
-				if( commandButton != NULL )
-				{
-					if( commandButton->getFlashCount() > 0 && TheGameClient->getFrame() % 10 == 0 )
-					{
-						if( commandButton->getFlashCount() % 2 == 0 )
-						{
-							commandButton->setFlashCount(commandButton->getFlashCount() - 1);
-							button->winSetStatus( WIN_STATUS_FLASHING );
-						}
-						else
-						{
-							commandButton->setFlashCount(commandButton->getFlashCount() - 1);
-							button->winClearStatus( WIN_STATUS_FLASHING );
-							if( commandButton->getFlashCount() == 0 )
-							{
-								setFlash( FALSE );
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-	
-	if(!m_contextParent[ CP_PURCHASE_SCIENCE ]->winIsHidden())
-		updateContextPurchaseScience();
-
-	//
-	// first, if the UI is dirty repopulate the UI with what the user should see for all the
-	// selected drawables
-	//
-	if( m_UIDirty )
-	{
-		evaluateContextUI();
-		populateSpecialPowerShortcut(ThePlayerList->getLocalPlayer());
-		// if we have a build tooltip layout, update it with the new data.
-		repopulateBuildTooltipLayout(); 
-	}
-
-	// enable/disable the beacon button depending on if the max has been reached
-	if (ThePlayerList && ThePlayerList->getLocalPlayer() && ThePlayerList->getLocalPlayer()->getPlayerTemplate())
-	{
-		Int count;
-		const ThingTemplate *thing = TheThingFactory->findTemplate( ThePlayerList->getLocalPlayer()->getPlayerTemplate()->getBeaconTemplate() );
-		ThePlayerList->getLocalPlayer()->countObjectsByThingTemplate( 1, &thing, false, &count );
-		static NameKeyType beaconPlacementButtonID = NAMEKEY("ControlBar.wnd:ButtonPlaceBeacon");
-		GameWindow *win = TheWindowManager->winGetWindowFromId(NULL, beaconPlacementButtonID);
-		if (win)
-		{
-			if (count < TheMultiplayerSettings->getMaxBeaconsPerPlayer())
-			{
-				win->winEnable(TRUE);
-			}
-			else
-			{
-				win->winEnable(FALSE);
-			}
-		}
-	}
-
-	//
-	// most control bar contexts have one selected thing that we switch on and update
-	// based on if that thing changed in some way ... the exception is when multi selected
-	//
-	if( m_currContext == CB_CONTEXT_MULTI_SELECT )
-	{
-
-		updateContextMultiSelect();
-		return;
-
-	}  // end if
-
-	// if nothing is selected get out of here except if we're in the Purchase science context... that requires
-	// us to not have anything selected
-	if( m_currentSelectedDrawable == NULL )
-	{
-
-		// we better be in the default none context
-		DEBUG_ASSERTCRASH( m_currContext == CB_CONTEXT_NONE, ("ControlBar::update no selection, but not we're not showing the default NONE context\n") );
-		return;
-
-	}  // end if
-	
-	
-
-	// if our selected drawable has no object get out of here
-	Object *obj = NULL;
-	if(m_currentSelectedDrawable)
-		obj = m_currentSelectedDrawable->getObject();
-	if( obj == NULL )
-	{
-
-		switchToContext( CB_CONTEXT_NONE, NULL );
-		return;
-
-	}  // end if
-
-	switch( m_currContext )
-	{
-
-		//---------------------------------------------------------------------------------------------
-		case CB_CONTEXT_NONE:  
-			break;
-
-		//---------------------------------------------------------------------------------------------
-		case CB_CONTEXT_COMMAND:
-			updateContextCommand();
-			break;
-
-		//---------------------------------------------------------------------------------------------
-		case CB_CONTEXT_STRUCTURE_INVENTORY:
-			updateContextStructureInventory();
-			break;
-
-		//---------------------------------------------------------------------------------------------
-		case CB_CONTEXT_BEACON:
-			updateContextBeacon();
-			break;
-
-		//---------------------------------------------------------------------------------------------
-		case CB_CONTEXT_UNDER_CONSTRUCTION:
-			updateContextUnderConstruction();
-			break;
-
-		//---------------------------------------------------------------------------------------------
-		case CB_CONTEXT_OCL_TIMER:
-			updateContextOCLTimer();
-			break;
-
-	}  // end switch
-
-
-
-}  // end update
+// ?update@ControlBar@@UAEXXZ: retail body 0x004A2F80 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarUpdateVirtual.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceControlBarAnimateIsFinished@@YAPAXXZ absent-from-retail
+void *forceControlBarAnimateIsFinished() { Bool (AnimateWindowManager::*f)(void) = &AnimateWindowManager::isFinished; return *(void **)&f; }
+// ?forceControlBarAnimateIsReversed@@YAPAXXZ absent-from-retail
+void *forceControlBarAnimateIsReversed() { Bool (AnimateWindowManager::*f)(void) = &AnimateWindowManager::isReversed; return *(void **)&f; }
+// ?forceControlBarLayoutIsHidden@@YAPAXXZ absent-from-retail
+void *forceControlBarLayoutIsHidden() { Bool (WindowLayout::*f)(void) = &WindowLayout::isHidden; return *(void **)&f; }
+// ?forceControlBarLayoutRunUpdate@@YAPAXXZ absent-from-retail
+void *forceControlBarLayoutRunUpdate() { void (WindowLayout::*f)(void *) = &WindowLayout::runUpdate; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -2075,8 +1826,7 @@ CommandButton *ControlBar::findNonConstCommandButton( const AsciiString& name )
 //-------------------------------------------------------------------------------------------------
 /** Allocate a new command button, assign name, and tie to list */
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarNewCommandSet.cpp
-// ?newCommandButton@ControlBar@@IAEPAVCommandButton@@ABVAsciiString@@@Z present-unmatched
+// ?newCommandButton@ControlBar@@IAEPAVCommandButton@@ABVAsciiString@@@Z: retail body 0x0049DDB0 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/CommandSetLifetime.cpp; the Zero Hour body here was a second strong definition.
 // The newCommandButton / newCommandSet / newCommandSetOverride family cannot come
 // home: class shape. Retail allocates 472 bytes for a CommandButton and 100 for a
 // CommandSet; the vendored declarations give 224 and 92, and the allocation size
@@ -2087,45 +1837,21 @@ CommandButton *ControlBar::findNonConstCommandButton( const AsciiString& name )
 // findNonConstCommandSet above, where a BFME command set holds twenty command
 // slots against Zero Hour's eighteen; there it is only a displacement and a view
 // reaches it.
-CommandButton *ControlBar::newCommandButton( const AsciiString& name )
-{
-	CommandButton *newButton;
-
-	// allocate new button
-	newButton = newInstance(CommandButton);
-
-	// assign name
-	newButton->setName(name);
-
-	// link to list
-	newButton->friend_addToList(&m_commandButtons);
-
-	// return the new button
-	return newButton;
-
-}  // end newCommandButton
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceControlBarCommandButtonPoolDelete@@YAPAXXZ absent-from-retail
+void *forceControlBarCommandButtonPoolDelete() { void (*f)(void *, CommandButton::CommandButtonMagicEnum) = &CommandButton::operator delete; return *(void **)&f; }
+// ?forceControlBarCommandButtonAddToList@@YAPAXXZ absent-from-retail
+void *forceControlBarCommandButtonAddToList() { void (CommandButton::*f)(CommandButton **) = &CommandButton::friend_addToList; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ?newCommandButtonOverride@ControlBar@@IAEPAVCommandButton@@PAV2@@Z present-unmatched
-CommandButton *ControlBar::newCommandButtonOverride( CommandButton *buttonToOverride )
-{
-	if (!buttonToOverride) {
-		return NULL;
-	}
-
-	CommandButton *newOverride;
-
-	// allocate new button
-	newOverride = newInstance(CommandButton);
-
-	*newOverride = *buttonToOverride;
-
-	newOverride->markAsOverride();
-	buttonToOverride->setNextOverride(newOverride);
-
-	return newOverride;
-}
+// ?newCommandButtonOverride@ControlBar@@IAEPAVCommandButton@@PAV2@@Z: retail body 0x004A3710 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/CommandButtonOverride.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceControlBarScienceVecAssign@@YAXAAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@ABV12@@Z absent-from-retail
+void forceControlBarScienceVecAssign(_STL::vector<ScienceType, _STL::allocator<ScienceType> > &to, const _STL::vector<ScienceType, _STL::allocator<ScienceType> > &from) { to = from; }
+typedef _STL::vector<const UpgradeTemplate *, _STL::allocator<const UpgradeTemplate *> > ControlBarForceUpgradeVec;
+// ?forceControlBarUpgradeVecAssign@@YAXAAV?$vector@PBVUpgradeTemplate@@V?$allocator@PBVUpgradeTemplate@@@_STL@@@_STL@@ABV12@@Z absent-from-retail
+void forceControlBarUpgradeVecAssign(ControlBarForceUpgradeVec &to, const ControlBarForceUpgradeVec &from) { to = from; }
 
 //-------------------------------------------------------------------------------------------------
 /** Parse a command set */
@@ -2237,18 +1963,10 @@ const CommandSet *ControlBar::findCommandSet( const AsciiString& name )
 //-------------------------------------------------------------------------------------------------
 /** Allocate a new command set, link to list, initialize to default, and return it */
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarNewCommandSet.cpp
-// ?newCommandSet@ControlBar@@IAEPAVCommandSet@@ABVAsciiString@@@Z present-unmatched
-CommandSet *ControlBar::newCommandSet( const AsciiString& name )
-{
-	// allocate a new set
-	CommandSet* set = newInstance(CommandSet)(name);
-	// add it to the list.
-	set->friend_addToList(&m_commandSets);
-	// return the newly created set
-	return set;
-
-}  // end newCommandSet
+// ?newCommandSet@ControlBar@@IAEPAVCommandSet@@ABVAsciiString@@@Z: retail body 0x0049CD10 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/CommandSetLifetime.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceControlBarCommandSetPoolDelete@@YAPAXXZ absent-from-retail
+void *forceControlBarCommandSetPoolDelete() { void (*f)(void *, CommandSet::CommandSetMagicEnum) = &CommandSet::operator delete; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 /** Create an overridden command set. */
@@ -3404,235 +3122,11 @@ void ControlBar::updateRadarAttackGlow ( void )
 }
 // ?initSpecialPowershortcutBar@ControlBar@@QAEXPAVPlayer@@@Z
 // Body in game/masm_dumps/_str3__initSpecialPowershortcutBar_ControlBar_QAEXPAVPlayer_Z_49F1C0.asm (exact 766B retail @ 0x0049F1C0).
-// byte-exact reconstruction: game/GameEngine/Source/Common/ControlBar_populateSpecialPowerShortcutMethodThunk.cpp
-// ?populateSpecialPowerShortcut@ControlBar@@IAEXPAVPlayer@@@Z present-unmatched
-void ControlBar::populateSpecialPowerShortcut( Player *player)
-{
-	const CommandSet *commandSet;
-	Int i;
-	if(!player || !player->getPlayerTemplate() 
-			|| !player->isLocalPlayer() || m_currentlyUsedSpecialPowersButtons == 0
-			|| m_specialPowerShortcutButtons == NULL || m_specialPowerShortcutButtonParents == NULL)
-		return;
-	for( i = 0; i < MAX_SPECIAL_POWER_SHORTCUTS; ++i )
-	{
-		if (m_specialPowerShortcutButtons[i])
-			m_specialPowerShortcutButtons[i]->winHide(TRUE);
-		if (m_specialPowerShortcutButtonParents[i])
-			m_specialPowerShortcutButtonParents[i]->winHide(TRUE);
-		
-	}
-	
-	// get command set
-	if(player->getPlayerTemplate()->getSpecialPowerShortcutCommandSet().isEmpty() )
-		return;
-	commandSet = TheControlBar->findCommandSet(player->getPlayerTemplate()->getSpecialPowerShortcutCommandSet()); // TEMP WILL CHANGE TO PROPER WAY ONCE WORKING
-	if(!commandSet)
-		return;
-	// populate the button with commands defined
-	Int currentButton = 0;
-	const CommandButton *commandButton;
-	for( i = 0; i < m_currentlyUsedSpecialPowersButtons; i++ )
-	{
-
-		// get command button
-		commandButton = commandSet->getCommandButton(i);
-
-		// if button is not present, just hide the window
-		if( commandButton == NULL )
-		{
-			continue;
-			// hide window on interface
-			//m_specialPowerShortcutButtons[ i ]->winHide( TRUE );
-
-		}  // end if
-		else
-		{
-
-			if( BitTest( commandButton->getOptions(), NEED_UPGRADE ) )
-			{
-				const UpgradeTemplate *upgrade = commandButton->getUpgradeTemplate();
-				if( upgrade && !ThePlayerList->getLocalPlayer()->hasUpgradeComplete( upgrade->getUpgradeMask() ) )
-				{
-					//Kris: 8/13/03 - Don't show shortcut buttons that require upgrades we don't have. As far as 
-					//I know, only the radar van scan has this. The MOAB is handled differently (sciences).
-					continue;
-				}
-			}
-
-			//
-			// commands that require sciences we don't have are hidden so they never show up
-			// cause we can never pick "another" general technology throughout the game
-			//
-			if( BitTest( commandButton->getOptions(), NEED_SPECIAL_POWER_SCIENCE ) )
-			{
-				const SpecialPowerTemplate *power = commandButton->getSpecialPowerTemplate();
-
-				if( !power )
-				{
-					//Should have the power.. button is probably missing the SpecialPower = xxx entry.
-					DEBUG_CRASH( ("CommandButton %s needs a SpecialPower entry, but it's either incorrect or missing.", commandButton->getName().str()) );
-					continue;
-				}
-
-				//We just need to find something that has the power.
-				Object *obj = ThePlayerList->getLocalPlayer()->findMostReadyShortcutSpecialPowerOfType( commandButton->getSpecialPowerTemplate()->getSpecialPowerType() );
-				if( !obj )
-				{
-					continue;
-				}
-
-				if( power->getRequiredScience() != SCIENCE_INVALID )
-				{
-					if( player->hasScience( power->getRequiredScience() ) == FALSE )
-					{
-						//Hide the power
-						//m_specialPowerShortcutButtons[ i ]->winHide( TRUE );
-						continue;
-					}
-					else
-					{
-						//The player does have the special power! Now determine if the images require
-						//enhancement based on upgraded versions. This is determined by the command
-						//button specifying a vector of sciences in the command button.
-						Int bestIndex = -1;
-						ScienceType science;
-						for( Int scienceIndex = 0; scienceIndex < commandButton->getScienceVec().size(); ++scienceIndex )
-						{
-							science = commandButton->getScienceVec()[ scienceIndex ];
-							
-							//Keep going until we reach the end or don't have the required science!
-							if( player->hasScience( science ) )
-							{
-								bestIndex = scienceIndex;
-							}
-							else
-							{
-								break;
-							}
-						}
-
-						if( bestIndex != -1 )
-						{
-							//Now get the best sciencetype.
-							science = commandButton->getScienceVec()[ bestIndex ];
-
-							const CommandSet *commandSet1;
-							const CommandSet *commandSet3;
-							const CommandSet *commandSet8;
-							Int i;
-
-							// get command set
-							if( !player || !player->getPlayerTemplate() 
-									|| player->getPlayerTemplate()->getPurchaseScienceCommandSetRank1().isEmpty()
-									|| player->getPlayerTemplate()->getPurchaseScienceCommandSetRank3().isEmpty()
-									|| player->getPlayerTemplate()->getPurchaseScienceCommandSetRank8().isEmpty() )
-							{
-								continue;
-							}
-							commandSet1 = TheControlBar->findCommandSet( player->getPlayerTemplate()->getPurchaseScienceCommandSetRank1() ); 
-							commandSet3 = TheControlBar->findCommandSet( player->getPlayerTemplate()->getPurchaseScienceCommandSetRank3() ); 
-							commandSet8 = TheControlBar->findCommandSet( player->getPlayerTemplate()->getPurchaseScienceCommandSetRank8() ); 
-
-							if( !commandSet1 || !commandSet3 || !commandSet8 )
-							{
-								continue;
-							}
-
-							Bool found = FALSE;
-							for( i = 0; !found && i < MAX_PURCHASE_SCIENCE_RANK_1; i++ )
-							{
-								const CommandButton *command = commandSet1->getCommandButton( i );
-								if( command && command->getCommandType() == GUI_COMMAND_PURCHASE_SCIENCE )
-								{
-									//All purchase sciences specify a single science.
-									if( command->getScienceVec().empty() )
-									{
-										DEBUG_CRASH( ("Commandbutton %s is a purchase science button without any science! Please add it.", command->getName().str() ) );
-									}
-									else if( command->getScienceVec()[0] == science )
-									{
-										commandButton->copyImagesFrom( command, TRUE );
-										commandButton->copyButtonTextFrom( command, TRUE, TRUE );
-										found = TRUE;
-										break;
-									}
-								}
-							}
-							for( i = 0; !found && i < MAX_PURCHASE_SCIENCE_RANK_3; i++ )
-							{
-								const CommandButton *command = commandSet3->getCommandButton( i );
-								if( command && command->getCommandType() == GUI_COMMAND_PURCHASE_SCIENCE )
-								{
-									//All purchase sciences specify a single science.
-									if( command->getScienceVec().empty() )
-									{
-										DEBUG_CRASH( ("Commandbutton %s is a purchase science button without any science! Please add it.", command->getName().str() ) );
-									}
-									else if( command->getScienceVec()[0] == science )
-									{
-										commandButton->copyImagesFrom( command, TRUE );
-										commandButton->copyButtonTextFrom( command, TRUE, TRUE );
-										found = TRUE;
-										break;
-									}
-								}
-							}
-							for( i = 0; !found && i < MAX_PURCHASE_SCIENCE_RANK_8; i++ )
-							{
-								const CommandButton *command = commandSet8->getCommandButton( i );
-								if( command && command->getCommandType() == GUI_COMMAND_PURCHASE_SCIENCE )
-								{
-									//All purchase sciences specify a single science.
-									if( command->getScienceVec().empty() )
-									{
-										DEBUG_CRASH( ("Commandbutton %s is a purchase science button without any science! Please add it.", command->getName().str() ) );
-									}
-									else if( command->getScienceVec()[0] == science )
-									{
-										commandButton->copyImagesFrom( command, TRUE );
-										commandButton->copyButtonTextFrom( command, TRUE, TRUE );
-										found = TRUE;
-										break;
-									}
-								}
-							}
-						}
-					}
-				}
-			}  // end if			
-			else if( commandButton->getCommandType() == GUI_COMMAND_SELECT_ALL_UNITS_OF_TYPE )
-			{
-				//Make sure we actually have an object of type that we want to be able to select.
-				Object *obj = ThePlayerList->getLocalPlayer()->findAnyExistingObjectWithThingTemplate( commandButton->getThingTemplate() );
-				if( !obj )
-				{
-					continue;
-				}
-			}
-
-			// make sure the window is not hidden
-			m_specialPowerShortcutButtons[ currentButton ]->winHide( FALSE );
-			m_specialPowerShortcutButtonParents[ currentButton ]->winHide( FALSE );
-			// enable by default
-			m_specialPowerShortcutButtons[ currentButton ]->winEnable( TRUE );
-			m_specialPowerShortcutButtonParents[ currentButton ]->winEnable( TRUE );
-
-			// populate the visible button with data from the command button
-			setControlCommand( m_specialPowerShortcutButtons[ currentButton ], commandButton );
-			GadgetButtonSetAltSound(m_specialPowerShortcutButtons[ currentButton ], "GUIGenShortcutClick");
-			currentButton++;
-					
-		}  // end else
-
-	}  // end for i
-	if(m_contextParent[ CP_MASTER ] && !m_contextParent[ CP_MASTER ]->winIsHidden() && m_specialPowerShortcutParent->winIsHidden())
-	{
-		showSpecialPowerShortcut();
-		animateSpecialPowerShortcut(TRUE);
-	}
-	updateSpecialPowerShortcut();
-}
+// ?populateSpecialPowerShortcut@ControlBar@@IAEXPAVPlayer@@@Z: retail body 0x004A04C0 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar_populateSpecialPowerShortcut.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceControlBarThingOverrideConvert@@YAPAXXZ absent-from-retail
+void *forceControlBarThingOverrideConvert() { const ThingTemplate *(OVERRIDE<ThingTemplate>::*f)(void) const = &OVERRIDE<ThingTemplate>::operator const ThingTemplate *; return *(void **)&f; }
+template const ThingTemplate *OVERRIDE<ThingTemplate>::operator*() const;
 
 //-------------------------------------------------------------------------------------------------
 // ?hasAnyShortcutSelection@ControlBar@@QBE_NXZ present-unmatched
