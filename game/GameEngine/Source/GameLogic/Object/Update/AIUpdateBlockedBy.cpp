@@ -248,8 +248,9 @@ extern const float g_rva01075350;
 #define BFME_MINUS_ONE -1.0
 #define BFME_ONE 1.0
 
+// Inline and out of line, because GiantBirdAIUpdate_update.cpp needs the body visible too.
 // ?bfmeRelativeAngleTo@Thing@@QBEMPBUCoord3D@@@Z
-float Thing::bfmeRelativeAngleTo(const Coord3D *point) const
+inline __declspec(noinline) float Thing::bfmeRelativeAngleTo(const Coord3D *point) const
 {
 	// This arithmetic temporary is trivial; no owning coordinate is copied.
 	struct {float x,y,z;} delta;
