@@ -77512,7 +77512,6 @@ name,address,notes
 ?bfmeClearWVUY@BfmeStrWVUY@@AAEXXZ,0x008881D0,pin
 ?bfmeClearYK@BfmeStringYK@@QAEXXZ,0x00887940
 ?bfmeClearZJ@BfmeBaseZJ@@QAEXXZ,0x00041970
-?bfmeClipSegment6DF730@BfmePolygon6DF1F0@@QBEDPBUBfmeCoord6DF1F0@@0PAU2@H@Z,0x0000C9AA,"address-derived four-argument clip called by the 0x006DF730 retail body on the +0x1C pointer; the thunk targets 0x0018FBF0, in the same block as the two pinned predicates (0x0018F8A0, 0x0018FA20) and the pinned centre-point getter (0x0018F790) reached through the same field"
 ?bfmeClose1086@BfmeD1086@@QAEXXZ,0x008F7B30,pin
 ?bfmeClose1222@BfmeSub1222@@QAEXXZ,0x0089C880,pin
 ?bfmeClose1280@BfmeE1280@@QAEXXZ,0x00042A32,pin
