@@ -218,6 +218,7 @@ public:
 };
 
 static void rva004CB810StartPosition( Int player, Int startPos );
+static void rva004CB5E0Update( Int player );
 
 
 #ifdef _INTERNAL
@@ -989,100 +990,15 @@ static void handlePlayerTemplateSelection004CD820(register int index)
 	}
 }
 
-static void handleStartPositionSelection(Int player, int startPos)
+// Retail 0x004CB810 and 0x004CB5E0 under the names the Zero Hour source uses.
+static __forceinline void handleStartPositionSelection(Int player, int startPos)
 {
-	LANGameInfo *myGame = TheLAN->GetMyGame();
-	
-	if (myGame)
-	{
-		LANGameSlot * slot = myGame->getLANSlot(player);
-		if (startPos == slot->getStartPos())
-			return;
-		Bool skip = FALSE;
-		if (startPos < 0)
-		{
-			skip = TRUE;
-		}
-
-		if(!skip)
-		{	
-			Bool isAvailable = TRUE;
-			for(Int i = 0; i < MAX_SLOTS; ++i)
-			{
-				if(i != player && myGame->getSlot(i)->getStartPos() == startPos)
-				{
-					isAvailable = FALSE;
-					break;
-				}
-			}
-			if( !isAvailable )
-				return;
-		}
-		slot->setStartPos(startPos);
-
-		if (myGame->amIHost())
-		{
-			if (!s_isIniting)
-			{
-				// send around a new slotlist
-				myGame->resetAccepted();
-				TheLAN->RequestGameOptions(GenerateGameOptionsString(), true);
-				lanUpdateSlotList();
-			}
-		}
-		else
-		{
-			// request the color from the host
-			if (AreSlotListUpdatesEnabled())
-			{
-				AsciiString options;
-				options.format("StartPos=%d", slot->getStartPos());
-				TheLAN->RequestGameOptions(options, true);
-			}
-		}
-	}
+	rva004CB810StartPosition(player, startPos);
 }
 
-
-
-static void handleTeamSelection(int index)
+static __forceinline void handleTeamSelection(int index)
 {
-	GameWindow *combo = comboBoxTeam[index];
-	Int team, selIndex;
-	GadgetComboBoxGetSelectedPos(combo, &selIndex);
-	team = (Int)GadgetComboBoxGetItemData(combo, selIndex);
-	LANGameInfo *myGame = TheLAN->GetMyGame();
-
-	if (myGame)
-	{
-		LANGameSlot * slot = myGame->getLANSlot(index);
-		if (team == slot->getTeamNumber())
-			return;
-
-		slot->setTeamNumber(team);
-		myGame->resetAccepted();
-
-		if (myGame->amIHost())
-		{
-			if (!s_isIniting)
-			{
-				// send around a new slotlist
-				myGame->resetAccepted();
-				TheLAN->RequestGameOptions(GenerateGameOptionsString(), true);
-				lanUpdateSlotList();
-			}
-		}
-		else
-		{
-			// request the team from the host
-			if (AreSlotListUpdatesEnabled())
-			{
-				AsciiString options;
-				options.format("Team=%d", team);
-				TheLAN->RequestGameOptions(options, true);
-			}
-		}
-	}
+	rva004CB5E0Update(index);
 }
 
 static void handleStartingCashSelection()
@@ -1780,6 +1696,139 @@ WindowMsgHandledType LanGameOptionsMenuInput( GameWindow *window, UnsignedInt ms
 //-------------------------------------------------------------------------------------------------
 /** Lan Game Options menu window system callback */
 //-------------------------------------------------------------------------------------------------
+// The interfaces LanGameOptionsMenuSystem reaches, at their BFME vtable slots.
+class BfmeSystemLANAPI
+{
+public:
+	virtual void slot000() = 0;
+	virtual void slot004() = 0;
+	virtual void slot008() = 0;
+	virtual void slot00C() = 0;
+	virtual void slot010() = 0;
+	virtual void slot014() = 0;
+	virtual void slot018() = 0;
+	virtual void slot01C() = 0;
+	virtual void slot020() = 0;
+	virtual void slot024() = 0;
+	virtual void slot028() = 0;
+	virtual void slot02C() = 0;
+	virtual void slot030() = 0;
+	virtual void RequestGameLeave() = 0;
+	virtual void RequestAccept() = 0;
+	virtual void slot03C() = 0;
+	virtual void RequestChat( UnicodeString message, LANAPIInterface::ChatType format ) = 0;
+	virtual void slot044() = 0;
+	virtual void slot048() = 0;
+	virtual void slot04C() = 0;
+	virtual void slot050() = 0;
+	virtual void requestSerializedGameInfo( Bool unused, BfmePlayerTemplateAddress *destination ) = 0;
+	virtual void slot058() = 0;
+	virtual void slot05C() = 0;
+	virtual void slot060() = 0;
+	virtual void slot064() = 0;
+	virtual void slot068() = 0;
+	virtual void slot06C() = 0;
+	virtual void slot070() = 0;
+	virtual void slot074() = 0;
+	virtual void slot078() = 0;
+	virtual void slot07C() = 0;
+	virtual void OnPlayerLeave( UnicodeString player ) = 0;
+	virtual void slot084() = 0;
+	virtual void slot088() = 0;
+	virtual void slot08C() = 0;
+	virtual void slot090() = 0;
+	virtual void slot094() = 0;
+	virtual void slot098() = 0;
+	virtual void slot09C() = 0;
+	virtual void slot0A0() = 0;
+	virtual void slot0A4() = 0;
+	virtual void slot0A8() = 0;
+	virtual void slot0AC() = 0;
+	virtual void slot0B0() = 0;
+	virtual void slot0B4() = 0;
+	virtual Bool AmIHost() = 0;
+	virtual void slot0BC() = 0;
+	virtual LANGameInfo *GetMyGame() = 0;
+};
+
+class BfmeSystemWindowManager
+{
+public:
+	virtual void slot000() = 0;
+	virtual void slot004() = 0;
+	virtual void slot008() = 0;
+	virtual void slot00C() = 0;
+	virtual void slot010() = 0;
+	virtual void slot014() = 0;
+	virtual void slot018() = 0;
+	virtual void slot01C() = 0;
+	virtual void slot020() = 0;
+	virtual void slot024() = 0;
+	virtual void slot028() = 0;
+	virtual void slot02C() = 0;
+	virtual void slot030() = 0;
+	virtual void slot034() = 0;
+	virtual void slot038() = 0;
+	virtual void slot03C() = 0;
+	virtual void slot040() = 0;
+	virtual void slot044() = 0;
+	virtual void slot048() = 0;
+	virtual void slot04C() = 0;
+	virtual void slot050() = 0;
+	virtual void slot054() = 0;
+	virtual void slot058() = 0;
+	virtual void slot05C() = 0;
+	virtual void slot060() = 0;
+	virtual void slot064() = 0;
+	virtual void slot068() = 0;
+	virtual WindowLayout *winCreateLayout( AsciiString filename ) = 0;
+};
+
+class BfmeSystemLayout
+{
+public:
+	virtual void runInit( void *userData = NULL ) = 0;
+	virtual ~BfmeSystemLayout();
+	virtual void slot08() = 0;
+	virtual void slot0C() = 0;
+	virtual void hide( Bool hide ) = 0;
+	virtual void bringForward() = 0;
+	virtual void slot18() = 0;
+	virtual void slot1C() = 0;
+	virtual void destroyWindows() = 0;
+};
+
+struct BfmeSystemConnectInfo : GameSlotConnectInfo
+{
+	BfmeSystemConnectInfo()
+	{
+		m_nat = (FirewallHelperClass::FirewallBehaviorType)0;
+		m_port = 0;
+	}
+};
+
+// Retail tests the string inline here and through StringBase::isEmpty below.
+static __forceinline Bool bfmeIsEmptyText( const UnicodeString &text )
+{
+	const void *data = *(const void *const *)&text;
+	return data == NULL || ((const unsigned short *)data)[ 2 ] == 0;
+}
+
+// Pinned name of GameEngine::_bfme_terminateChildProcesses, which is private.
+class BfmeT1061
+{
+public:
+	void bfmeTail1061( void );
+};
+
+// The LAN game's host test is a direct call to 0x0068D4A0 in this function.
+class BfmeSystemGameInfo
+{
+public:
+	__forceinline char amIHost() { return ((BfmeThing935B *)this)->bfmeGo935B(); }
+};
+
+// Retail 0x004CDF20, 1,718 bytes.
 WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt msg, 
 														 WindowMsgData mData1, WindowMsgData mData2 )
 {
@@ -1812,14 +1861,8 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 					break;
 				GameWindow *control = (GameWindow *)mData1;
 				Int controlID = control->winGetWindowId();
-				LANGameInfo *myGame = TheLAN->GetMyGame();
+				LANGameInfo *myGame = ((BfmeSystemLANAPI *)TheLAN)->GetMyGame();
 
-        if ( controlID == comboBoxStartingCashID )
-        {
-          handleStartingCashSelection();
-        }
-        else
-        {
 				  for (Int i = 0; i < MAX_SLOTS; i++)
 				  {
 					  if (controlID == comboBoxColorID[i])
@@ -1834,45 +1877,48 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 					  {
 						  handleTeamSelection(i);
 					  }
-					  else if( controlID == comboBoxPlayerID[i] && myGame->amIHost() )
+					  else if( controlID == comboBoxPlayerID[i] && ((BfmeSystemGameInfo *)myGame)->amIHost() )
 					  {
 						  // We don't have anything that'll happen if we click on ourselves
-						  if(i == myGame->getLocalSlotNum())
+						  if(i == ((BfmeVirtualLanGameInfo *)myGame)->getLocalSlotNum())
 						   break;
 						  // Get
 						  Int pos = -1;
 						  GadgetComboBoxGetSelectedPos(comboBoxPlayer[i], &pos);
 						  if( pos != SLOT_PLAYER && pos >= 0)
 						  {
-							  if( myGame->getLANSlot(i)->getState() == SLOT_PLAYER )
+							  GameSlot *slot = myGame->getSlot(i);
+							  if( slot->getState() == SLOT_PLAYER )
 							  {
 								  UnicodeString name = myGame->getPlayerName(i);
-								  myGame->getLANSlot(i)->setState(SlotState(pos));
-								  myGame->resetAccepted();
-								  TheLAN->OnPlayerLeave(name);
+								  slot->setState(SlotState(pos), UnicodeString::TheEmptyString, &BfmeSystemConnectInfo());
+								  ((BfmePlayerTemplateGameInfo *)myGame)->resetAccepted();
+								  ((BfmeSystemLANAPI *)TheLAN)->OnPlayerLeave(name);
 							  }
-							  else if( myGame->getLANSlot(i)->getState() != pos )
+							  else if( slot->getState() != pos )
 							  {
-								  Bool wasAI = (myGame->getLANSlot(i)->isAI());
-								  myGame->getLANSlot(i)->setState(SlotState(pos));
-								  Bool isAI = (myGame->getLANSlot(i)->isAI());
+								  Bool wasAI = slot->isAI();
+								  slot->setState(SlotState(pos), UnicodeString::TheEmptyString, &BfmeSystemConnectInfo());
+								  Bool isAI = slot->isAI();
 								  if (wasAI || isAI)
-									  myGame->resetAccepted();
-								  if (wasAI ^ isAI)
+									  ((BfmePlayerTemplateGameInfo *)myGame)->resetAccepted();
+								  if (wasAI != isAI)
 									  PopulatePlayerTemplateComboBox(i, comboBoxPlayerTemplate, myGame, wasAI);
 								  if (!s_isIniting)
 								  {
-									  TheLAN->RequestGameOptions(GenerateGameOptionsString(), true);
-									  lanUpdateSlotList();
+									  ((BfmeSystemLANAPI *)TheLAN)->requestSerializedGameInfo(TRUE, &BfmePlayerTemplateAddress());
+									  lanUpdateSlotList004CAF70();
 								  }
 							  }
+							  if( slot->getStartPos() >= 0 && !rva004CD5F0SlotFitsStartPosition(myGame, slot->getStartPos(), i) )
+								  handleStartPositionSelection(i, -1);
 						  }
               break;
             }
           }
-				}
-        break;
 			}// case GCM_SELECTED:
+			// Retail has no break here: a selection message also runs the button
+			// handling below, as in WOLGameSetupMenuSystem.
 		//-------------------------------------------------------------------------------------------------
 		case GBM_SELECTED:
 			{
@@ -1885,11 +1931,12 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 				{
 					if( mapSelectLayout )
 						{
-							mapSelectLayout->destroyWindows();
-							mapSelectLayout->deleteInstance();
+							((BfmeSystemLayout *)mapSelectLayout)->destroyWindows();
+							delete ((BfmeSystemLayout *)mapSelectLayout);
 							mapSelectLayout = NULL;
 						}
-					TheLAN->RequestGameLeave();
+					((BfmeSystemLANAPI *)TheLAN)->RequestGameLeave();
+					((BfmeT1061 *)TheGameEngine)->bfmeTail1061();
 					//TheShell->pop();
 
 				} //if ( controlID == buttonBack )				
@@ -1902,52 +1949,48 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 					// Clean up the text (remove leading/trailing chars, etc)
 					txtInput.trim();
 					// Echo the user's input to the chat window
-					if (!txtInput.isEmpty())
-						TheLAN->RequestChat(txtInput, LANAPIInterface::LANCHAT_EMOTE);
+					if (!bfmeIsEmptyText(txtInput))
+						((BfmeSystemLANAPI *)TheLAN)->RequestChat(txtInput, LANAPIInterface::LANCHAT_EMOTE);
 				} //if ( controlID == buttonEmote )
 				else if ( controlID == buttonSelectMapID )
 				{
 					//buttonBack->winEnable( false );
 				
-					mapSelectLayout = TheWindowManager->winCreateLayout( AsciiString( "Menus/LanMapSelectMenu.wnd" ) );
-					mapSelectLayout->runInit();
-					((BfmeVirtualHideLayout *)mapSelectLayout)->hide( FALSE );
-					mapSelectLayout->bringForward();
+					mapSelectLayout = ((BfmeSystemWindowManager *)TheWindowManager)->winCreateLayout( AsciiString( "Menus/LanMapSelectMenu.wnd" ) );
+					((BfmeSystemLayout *)mapSelectLayout)->runInit();
+					((BfmeSystemLayout *)mapSelectLayout)->hide( FALSE );
+					((BfmeSystemLayout *)mapSelectLayout)->bringForward();
 
 				}
 				else if ( controlID == buttonStartID )
 				{
-					if (TheLAN->AmIHost())
+					if (((BfmeSystemLANAPI *)TheLAN)->AmIHost())
 					{
-						StartPressed();
+						StartPressed(TRUE);
 						//TheLAN->RequestGameStart();
 					}
 					else
 					{
 						//I'm the Client... send an accept message to the host.
-						TheLAN->RequestAccept();
+						((BfmeSystemLANAPI *)TheLAN)->RequestAccept();
 
 						// Disable the accept button
-						EnableAcceptControls(TRUE, TheLAN->GetMyGame(), comboBoxPlayer, comboBoxColor, comboBoxPlayerTemplate,
+						EnableAcceptControls(TRUE, ((BfmeSystemLANAPI *)TheLAN)->GetMyGame(), comboBoxPlayer, comboBoxColor, comboBoxPlayerTemplate,
 							comboBoxTeam, buttonAccept, buttonStart, buttonMapStartPosition);
 						
 					}
 				}
-        else if ( controlID == checkboxLimitSuperweaponsID )
-        {
-          handleLimitSuperweaponsClick();
-        }
 				else
 				{
 					for (Int i = 0; i < MAX_SLOTS; i++)
 					{
 						if (controlID == buttonMapStartPositionID[i])
 						{
-							LANGameInfo *game = TheLAN->GetMyGame();
+							LANGameInfo *game = ((BfmeSystemLANAPI *)TheLAN)->GetMyGame();
 							Int playerIdxInPos = -1;
 							for (Int j=0; j<MAX_SLOTS; ++j)
 							{
-								LANGameSlot *slot = game->getLANSlot(j);
+								LANGameSlot *slot = (LANGameSlot *)((BfmeLANGameSlots *)game)->getLANSlot(j);
 								if (slot && slot->getStartPos() == i)
 								{
 									playerIdxInPos = j;
@@ -1956,8 +1999,8 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 							}
 							if (playerIdxInPos >= 0)
 							{
-								LANGameSlot *slot = game->getLANSlot(playerIdxInPos);
-								if (playerIdxInPos == game->getLocalSlotNum() || (game->amIHost() && slot && slot->isAI()))
+								LANGameSlot *slot = (LANGameSlot *)((BfmeLANGameSlots *)game)->getLANSlot(playerIdxInPos);
+								if (playerIdxInPos == ((BfmeVirtualLanGameInfo *)game)->getLocalSlotNum() || (((BfmeSystemGameInfo *)game)->amIHost() && slot && slot->isAI()))
 								{
 									// it's one of my type.  Try to change it.
 									Int nextPlayer = getNextSelectablePlayer(playerIdxInPos+1, i);
@@ -1974,6 +2017,7 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 								Int nextPlayer = getNextSelectablePlayer(0, i);
 								if (nextPlayer < 0)
 									nextPlayer = getFirstSelectablePlayer(game, i);
+								if (nextPlayer >= 0)
 								handleStartPositionSelection(nextPlayer, i);
 							}
 						}
@@ -1994,11 +2038,11 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 			{
 				if (controlID == buttonMapStartPositionID[i])
 				{
-					LANGameInfo *game = TheLAN->GetMyGame();
+					LANGameInfo *game = ((BfmeSystemLANAPI *)TheLAN)->GetMyGame();
 					Int playerIdxInPos = -1;
 					for (Int j=0; j<MAX_SLOTS; ++j)
 					{
-						LANGameSlot *slot = game->getLANSlot(j);
+						LANGameSlot *slot = (LANGameSlot *)((BfmeLANGameSlots *)game)->getLANSlot(j);
 						if (slot && slot->getStartPos() == i)
 						{
 							playerIdxInPos = j;
@@ -2007,8 +2051,8 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 					}
 					if (playerIdxInPos >= 0)
 					{
-						LANGameSlot *slot = game->getLANSlot(playerIdxInPos);
-						if (playerIdxInPos == game->getLocalSlotNum() || (game->amIHost() && slot && slot->isAI()))
+						LANGameSlot *slot = (LANGameSlot *)((BfmeLANGameSlots *)game)->getLANSlot(playerIdxInPos);
+						if (playerIdxInPos == ((BfmeVirtualLanGameInfo *)game)->getLocalSlotNum() || (((BfmeSystemGameInfo *)game)->amIHost() && slot && slot->isAI()))
 						{
 							// it's one of my type.  Remove it.
 							handleStartPositionSelection(playerIdxInPos, -1);
@@ -2039,7 +2083,7 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 					txtInput.trim();
 					// Echo the user's input to the chat window
 					if (!txtInput.isEmpty())
-						TheLAN->RequestChat(txtInput, LANAPIInterface::LANCHAT_NORMAL);
+						((BfmeSystemLANAPI *)TheLAN)->RequestChat(txtInput, LANAPIInterface::LANCHAT_NORMAL);
 
 				}// if ( controlID == textEntryChatID )
 				break;
@@ -2158,8 +2202,6 @@ __forceinline LANGameInfo *bfmeStartPositionGetMyGame( BfmeStartPositionLANAPI *
 {
 	return lan->GetMyGame();
 }
-
-static void rva004CB5E0Update( Int player );
 
 static void rva004CB5E0Update( Int player )
 {

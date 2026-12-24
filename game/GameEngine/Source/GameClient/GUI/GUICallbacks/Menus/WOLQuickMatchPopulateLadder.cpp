@@ -192,6 +192,104 @@ void BfmeQuickMatchLadderPanel::populateLadderList()
 	(((Rva005082D0Owner*)this)->*rva005082D0Method())(pref.getSide(),rva00508C80LadderInfo());
 }
 
+// ZH PopulateQMLadderListBox as a method of the quick match menu screen, retail
+// 0x00508660 (1254 bytes). It fills the list box passed in, not m_ladder.
+class BfmeAptScreenQuickMatchMenu
+{
+public:
+	void PopulateQMLadderListBox( GameWindow *win );
+
+private:
+	char m_unmodelled[ 0x244 ];
+	GameWindow *m_ladder;
+};
+
+void BfmeAptScreenQuickMatchMenu::PopulateQMLadderListBox( GameWindow *win )
+{
+	if (!m_ladder)
+		return;
+
+	isPopulatingLadderBox = true;
+
+	QuickMatchPreferences pref;
+	AsciiString userPrefFilename;
+	Int localProfile = reinterpret_cast<GameSpyInfo *>(TheGameSpyInfo)->getLocalProfileID();
+
+	Color specialColor = GameSpyColor[GSCOLOR_MAP_SELECTED];
+	Color normalColor = GameSpyColor[GSCOLOR_MAP_UNSELECTED];
+	Color favoriteColor = GameSpyColor[GSCOLOR_MAP_UNSELECTED];
+	Int index;
+	GadgetListBoxReset( win );
+
+	std::set<const LadderInfo *> usedLadders;
+
+	// start with "No Ladder"
+	index = GadgetListBoxAddEntryText( win, TheGameText->fetch("GUI:NoLadder"), normalColor, -1 );
+	GadgetListBoxSetItemData( win, 0, index );
+
+	// add the last ladder
+	Int selectedPos = 0;
+	AsciiString lastLadderAddr = pref.getLastLadderAddr();
+	UnsignedShort lastLadderPort = pref.getLastLadderPort();
+	const LadderInfo *info = TheLadderList->findLadder( lastLadderAddr, lastLadderPort );
+	if (info && rva0062A7D0Valid(info))
+	{
+		usedLadders.insert(info);
+		index = GadgetListBoxAddEntryText( win, info->name, favoriteColor, -1 );
+		GadgetListBoxSetItemData( win, (void *)(info->index), index );
+		selectedPos = index;
+	}
+
+	// our recent ladders
+	LadderPreferences ladPref;
+	ladPref.loadProfile( localProfile );
+	const LadderPrefMap recentLadders = ladPref.getRecentLadders();
+	for (LadderPrefMap::const_iterator cit = recentLadders.begin(); cit != recentLadders.end(); ++cit)
+	{
+		AsciiString addr = cit->second.address;
+		UnsignedShort port = cit->second.port;
+		if (addr.compare(lastLadderAddr) == 0 && port == lastLadderPort)
+			continue;
+		const LadderInfo *info = TheLadderList->findLadder( addr, port );
+		if (info && rva0062A7D0Valid(info) && usedLadders.find(info) == usedLadders.end())
+		{
+			usedLadders.insert(info);
+			index = GadgetListBoxAddEntryText( win, info->name, favoriteColor, -1 );
+			GadgetListBoxSetItemData( win, (void *)(info->index), index );
+		}
+	}
+
+	// special ladders
+	const LadderInfoList *lil = TheLadderList->getSpecialLadders();
+	LadderInfoList::const_iterator lit;
+	for (lit = lil->begin(); lit != lil->end(); ++lit)
+	{
+		const LadderInfo *info = *lit;
+		if (info && rva0062A7D0Valid(info) && usedLadders.find(info) == usedLadders.end())
+		{
+			usedLadders.insert(info);
+			index = GadgetListBoxAddEntryText( win, info->name, specialColor, -1 );
+			GadgetListBoxSetItemData( win, (void *)(info->index), index );
+		}
+	}
+
+	// standard ladders
+	lil = TheLadderList->getStandardLadders();
+	for (lit = lil->begin(); lit != lil->end(); ++lit)
+	{
+		const LadderInfo *info = *lit;
+		if (info && rva0062A7D0Valid(info) && usedLadders.find(info) == usedLadders.end())
+		{
+			usedLadders.insert(info);
+			index = GadgetListBoxAddEntryText( win, info->name, normalColor, -1 );
+			GadgetListBoxSetItemData( win, (void *)(info->index), index );
+		}
+	}
+
+	GadgetListBoxSetSelected( win, selectedPos );
+	isPopulatingLadderBox = false;
+}
+
 typedef std::map<int, unsigned int> Rva0062A7D0Wins;
 class PSPlayerStats
 {

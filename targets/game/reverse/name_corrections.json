@@ -23430,5 +23430,55 @@
   "after_sha256": "b1c522d7c725277e1611ab5c873fd6713ed735e8c4f8e12f6a1e325d8a5541a6",
   "evidence": "targets/game/reverse/identity_evidence/00762f40-model-draw-particle-bones.md",
   "reason": "The old decoration has no argument but the body reads a byte argument and returns with ret 4, and the ILT order of slot 0x0003D974 contradicts the Zero Hour name with or without that argument. The owner stays; the method takes its address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006a20d0.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006A20D0.cpp",
+  "old_name": "resolve",
+  "new_name": "rva006A20D0",
+  "before_sha256": "835cb7796b8e2c0a8be3b965ad3209e731e24d15baabfc0c9cf9b438137f479c",
+  "after_sha256": "e472d4e19c7b1ec08d418b92bf8c45ac5baa53e86ea562439a98f92fd7c185e7",
+  "evidence": "targets/game/reverse/identity_evidence/006a20d0-audio-handle-lookup.md",
+  "reason": "The draft label resolve on Rva006A20D0Owner was never recorded. symbols.csv already pins the body as rva006A20D0 on MilesAudioManager and the ILT order contradicts resolve on that class."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006d3480.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRender.cpp",
+  "old_name": "Render",
+  "new_name": "rva006D3480",
+  "before_sha256": "d2dc5618aa17ac202ad94b7a03cb30163afdd617d5554ce89d77763ba3b25f87",
+  "after_sha256": "445b578b03c0c8c621359473083b9ec6a36a4dcb17631b5f0929f74b93ecd53e",
+  "evidence": "targets/game/reverse/identity_evidence/006d3480-height-map-draw.md",
+  "reason": "The draft label Render was never recorded and the ILT order contradicts it on HeightMapRenderObjClass."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006d3480.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRender.cpp",
+  "old_name": "apply",
+  "new_name": "rva006D2480",
+  "before_sha256": "d2dc5618aa17ac202ad94b7a03cb30163afdd617d5554ce89d77763ba3b25f87",
+  "after_sha256": "445b578b03c0c8c621359473083b9ec6a36a4dcb17631b5f0929f74b93ecd53e",
+  "evidence": "targets/game/reverse/identity_evidence/006d3480-height-map-draw.md",
+  "reason": "The draft used apply as a placeholder method on address-named classes. 0x006D2480 has a recorded address name and the other bodies have no known name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006d3480.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRender.cpp",
+  "old_name": "apply",
+  "new_name": "rva006DA2D0",
+  "before_sha256": "d2dc5618aa17ac202ad94b7a03cb30163afdd617d5554ce89d77763ba3b25f87",
+  "after_sha256": "445b578b03c0c8c621359473083b9ec6a36a4dcb17631b5f0929f74b93ecd53e",
+  "evidence": "targets/game/reverse/identity_evidence/006d3480-height-map-draw.md",
+  "reason": "The draft used apply as a placeholder method on address-named classes. 0x006D2480 has a recorded address name and the other bodies have no known name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006d3480.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRender.cpp",
+  "old_name": "apply",
+  "new_name": "rva00702920",
+  "before_sha256": "d2dc5618aa17ac202ad94b7a03cb30163afdd617d5554ce89d77763ba3b25f87",
+  "after_sha256": "445b578b03c0c8c621359473083b9ec6a36a4dcb17631b5f0929f74b93ecd53e",
+  "evidence": "targets/game/reverse/identity_evidence/006d3480-height-map-draw.md",
+  "reason": "The draft used apply as a placeholder method on address-named classes. 0x006D2480 has a recorded address name and the other bodies have no known name."
  }
 ]

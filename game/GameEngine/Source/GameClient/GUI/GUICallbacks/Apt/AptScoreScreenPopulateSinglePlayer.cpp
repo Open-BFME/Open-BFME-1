@@ -1,19 +1,11 @@
-// ?_bfme_populateSinglePlayer@BfmeAptScreenScoreScreen@@QAEXXZ
-// partial score=0.555 date=2026-09-28
+// The Battle for Middle-earth score screen: fills the single player page.
 // cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/stringbaseunicode /Igame/Libraries/Source/WWVegas/WWLib /D_STLP_USE_STATIC_LIB
 // stlport
-// NOT byte matched: 3413/3413 B, 1518 masked differing bytes (0.555 positional).
-// Retail 0x00575B70..0x005768C5; the matched _bfme_showScoreScreen caller
-// reaches it through ILT 0x0003D08C.
-// 2026-09-28 opus-5.5 levers that moved bytes over the 0.5186 bank:
-//   inline opaque ScoreKeeper accessors for the +0x8c/+0x114/+0x124/+0x4 reads
-//   (they take EAX without stepping the scratch rotation; 1643 -> 1585);
-//   seven {a,b,a*b} records at +0x294 with an indexed do-while (1585 -> 1520);
-//   block-scoped value groups for the three region rows (1520 -> 1518).
-// Remaining: objective/army loop temps and regionName sit one slot off
-// (retail fetch temp ebp-0x48, regionName ebp-0x40); introsort comparator
-// slot and __lg register at +0x458; __copy iterator args +0x4f1..0x530.
-// Extern global 012F1028 is TheLivingWorldLogic (see identity_evidence).
+
+// Retail 0x00575B70..0x005768C5. The matched _bfme_showScoreScreen caller
+// reaches it through ILT 0x0003D08C. Field names keep their offsets where the
+// role is unproven. WorldBuilder calls this AptScoreScreen::CollectGameData,
+// a name that the retail thunk order does not support for this address.
 #define _STLP_NO_EXCEPTIONS 1
 #include "ascii_string.h"
 #include <wchar.h>
@@ -35,10 +27,11 @@ inline const unsigned short *StringBase<unsigned short>::str() const {
 #include <vector>
 namespace _STL {
 template <> __forceinline void vector<bool>::clear() {
+  iterator e = end();
   iterator last = end();
-  iterator result = __copy(last, end(), begin(), random_access_iterator_tag(),
-                           (ptrdiff_t *)0);
-  this->_M_finish = result;
+  iterator r =
+      __copy(last, e, begin(), random_access_iterator_tag(), (ptrdiff_t *)0);
+  this->_M_finish = r;
 }
 } // namespace _STL
 inline UnicodeString::~UnicodeString() {
@@ -49,7 +42,6 @@ extern void j_00047e38();
 extern void j_0002bf0d();
 extern void j_0001681a();
 extern void j_000045d4();
-extern void j_0003cb37();
 extern void j_0000a2db();
 template <class M> __forceinline M retailMethod(void (*raw)()) {
   union {
@@ -76,6 +68,11 @@ struct LivingWorldArmy {
 
   AsciiString getName() const;
 };
+struct ArmyRecords {
+  LivingWorldArmy *m_first;
+  ArmyRecords(LivingWorldArmy *first) : m_first(first) {}
+  LivingWorldArmy &operator[](int index) const { return m_first[index]; }
+};
 struct LivingWorldPlayerArmy {
   char field00[0x30];
   _STL::vector<LivingWorldArmy> field30;
@@ -91,11 +88,10 @@ public:
 };
 class GameLogic {
 public:
-  __declspec(noinline) ArmyVector rva00388BE0();
+  __declspec(noinline) ArmyVector rva00388BE0() { return field170.collect(); }
   char pad[0x170];
   Rva00364E70Owner field170;
 };
-ArmyVector GameLogic::rva00388BE0() { return field170.collect(); }
 class BfmeThingFactory {};
 class Image;
 struct Rva00575B70Template {
@@ -116,6 +112,10 @@ struct S4SortElem12 {
   };
   const Image *m_bfmeSecond;
 };
+// Same 12 bytes under the element name the matched growth helper uses.
+struct Rva00573DB0Element {
+  int m_words[3];
+};
 struct S4Cmp00574DF0 {
   void *m_bfmeState;
   bool operator()(const S4SortElem12 &a, const S4SortElem12 &b) const {
@@ -134,6 +134,9 @@ public:
   int countMissionObjectives(int *);
   int calculateScore();
   int getVictoryType();
+  int field(int offset) const {
+    return *(const int *)((const char *)this + offset);
+  }
   int rva004() const { return *(const int *)((const char *)this + 4); }
   int rva08c() const { return *(const int *)((const char *)this + 0x8c); }
   int rva114() const { return *(const int *)((const char *)this + 0x114); }
@@ -141,24 +144,22 @@ public:
 };
 class Rva000E95A0Owner {
 public:
-  __declspec(noinline) Rva000E95A0Value value();
+  __declspec(noinline) Rva000E95A0Value value() { return field2e8; }
   char field00[0x2e8];
   Rva000E95A0Value field2e8;
 };
-Rva000E95A0Value Rva000E95A0Owner::value() { return field2e8; }
 class Rva000E92B0Owner {
 public:
   void setWideString(UnicodeString);
 };
 class Rva003C0E60Owner {
 public:
-  __declspec(noinline) void insert(Rva000E95A0Value);
+  __declspec(noinline) void insert(Rva000E95A0Value value) {
+  fieldc0.push_back(value);
+}
   char field00[0xc0];
   _STL::list<Rva000E95A0Value> fieldc0;
 };
-void Rva003C0E60Owner::insert(Rva000E95A0Value value) {
-  fieldc0.push_back(value);
-}
 class LivingWorldRegionManager {};
 class CampaignManager {
 public:
@@ -178,34 +179,43 @@ public:
 extern void j_00047992();
 class Rva00573580Lookup {
 public:
-  __declspec(noinline) AsciiString number(int);
+  __declspec(noinline) AsciiString number(int n) {
+  AsciiString key;
+  key.format(AsciiString("%d"), n);
+  return lookup(key);
+}
   AsciiString lookup(AsciiString key) {
     typedef AsciiString (Rva00573580Lookup::*M)(AsciiString);
     return (this->*retailMethod<M>(j_00047992))(key);
   }
 };
-AsciiString Rva00573580Lookup::number(int n) {
-  AsciiString key;
-  key.format(AsciiString("%d"), n);
-  return lookup(key);
-}
 struct Rva00575B70Region {
   char field00[0x10];
   AsciiString field10;
   char field14[0x64];
   int field78, field7c, field80;
+  int get78() const { return field78; }
+  int get7c() const { return field7c; }
+  int get80() const { return field80; }
   const Image *image() const {
     typedef const Image *(Rva00575B70Region::*M)() const;
     return (this->*retailMethod<M>(j_0000a2db))();
   }
 };
+class BfmeThingBIF {
+public:
+  void bfmeGoBIF(void *name, void *image);
+};
 class WindowManager {
 public:
-  void bfme_setAptText(const AsciiString &, const UnicodeString &);
   __forceinline void image(const AsciiString &key, const Image *image) {
-    typedef void (WindowManager::*M)(const AsciiString &, const Image *);
-    (this->*retailMethod<M>(j_0001681a))(key, image);
+    ((BfmeThingBIF *)this)->bfmeGoBIF((void *)&key, (void *)image);
   }
+  void bfme_setAptText(const AsciiString &, const UnicodeString &);
+};
+class BfmeTableAI {
+public:
+  void rva00573C20(int, int, int);
 };
 class GameTextInterface {
 public:
@@ -220,18 +230,19 @@ public:
   virtual void slot20() = 0;
   virtual UnicodeString fetch(AsciiString, bool *) = 0;
 };
-struct PlayerListView {
+class PlayerList {
+public:
   char field00[0xc];
   char *field0c;
 };
-struct GlobalDataView {
+struct GlobalData {
   char field00[0x1224];
   int field1224, field1228, field122c, field1230, field1234, field1238,
       field123c;
   int field1240, field1244, field1248, field124c, field1250;
 };
-extern PlayerListView *ThePlayers;
-extern GlobalDataView *TheWritableGlobalData;
+extern PlayerList *ThePlayers;
+extern GlobalData *TheWritableGlobalData;
 extern CampaignManager *TheLivingWorldLogic;
 extern GameLogic *TheGameLogic;
 extern BfmeThingFactory *TheThingFactory;
@@ -241,14 +252,15 @@ extern GameTextInterface *TheGameText;
 struct Rva00575B70Line {
   int field0, field4, field8;
 };
+// Shown mission objectives at +0x304.
+struct MissionObjectiveResults {
+  int m_count;
+  unsigned char m_complete[8];
+};
 class BfmeAptScreenScoreScreen {
 public:
   void _bfme_populateSinglePlayer();
   void _bfme_setScoreRegionBonus(int *, const AsciiString &, int);
-  __forceinline void rva00573C20(int group, int kind, int value) {
-    typedef void (BfmeAptScreenScoreScreen::*M)(int, int, int);
-    (this->*retailMethod<M>(j_0003cb37))(group, kind, value);
-  }
   char field00[0x25c];
   int field25c;
   char field260[0x18];
@@ -257,10 +269,22 @@ public:
   _STL::vector<bool> field2e8;
   int field2fc;
   AsciiString field300;
-  int field304;
-  unsigned char field308[8];
+  MissionObjectiveResults m_objectives;
 };
 #define SCORE(N) (*(int *)(score + (N)))
+// Clears one region bonus line. The filled branch is unreachable: retail keeps
+// the unwind state number of a string whose code was removed (state 0x14 has
+// no action), and this dead branch reproduces that number.
+inline void setRegionBonusText(const AsciiString &key, bool filled) {
+  if (filled) {
+    UnicodeString text(L"x ");
+    g_theWindowManager->bfme_setAptText(key, text);
+  } else
+    g_theWindowManager->bfme_setAptText(key, UnicodeString(L" "));
+}
+inline LivingWorldRegionManager *livingWorldRegions() {
+  return TheLivingWorldLogic->field28;
+}
 void BfmeAptScreenScoreScreen::_bfme_populateSinglePlayer() {
   field25c = 0;
   char *player = 0;
@@ -294,7 +318,7 @@ void BfmeAptScreenScoreScreen::_bfme_populateSinglePlayer() {
   } while (++i < 7);
   if (!TheLivingWorldLogic)
     return;
-  field304 = 0;
+  m_objectives.m_count = 0;
   for (int objective = 0;
        objective <
        ((Rva003BDF70Owner *)TheLivingWorldLogic)->combinedSpanCount();
@@ -303,14 +327,17 @@ void BfmeAptScreenScoreScreen::_bfme_populateSinglePlayer() {
       continue;
     if (!TheLivingWorldLogic->isMissionObjectiveIndexed(objective))
       continue;
-    field308[field304] =
-        TheLivingWorldLogic->isMissionObjectiveComplete(objective);
+    {
+      MissionObjectiveResults &results = m_objectives;
+      results.m_complete[results.m_count] =
+          TheLivingWorldLogic->isMissionObjectiveComplete(objective);
+    }
     AsciiString key;
-    key.format(AsciiString("APT:objective%d"), field304 + 1);
+    key.format(AsciiString("APT:objective%d"), m_objectives.m_count + 1);
     g_theWindowManager->bfme_setAptText(
         key,
         TheGameText->fetch(TheLivingWorldLogic->rva003BF580(objective), 0));
-    ++field304;
+    ++m_objectives.m_count;
   }
   field27c =
       keeper->countMissionObjectives(0) * TheWritableGlobalData->field123c;
@@ -327,25 +354,27 @@ void BfmeAptScreenScoreScreen::_bfme_populateSinglePlayer() {
       typedef const Rva00575B70Template *(BfmeThingFactory::*M)(
           const AsciiString &);
       const Rva00575B70Template *object =
-          (TheThingFactory->*retailMethod<M>(j_00028560))(records[j].getName());
+          (TheThingFactory->*retailMethod<M>(j_00028560))(
+              ArmyRecords(records.begin())[(int)j].getName());
       if (object && (object->fieldd0 & 0x02000000)) {
         S4SortElem12 hero;
         hero.m_bfmeKey = object->field4d0;
         hero.flag = records[j].field39;
         hero.m_bfmeSecond = object->portrait();
-        heroes.push_back(hero);
+        ((_STL::vector<Rva00573DB0Element> &)heroes)
+            .push_back((const Rva00573DB0Element &)hero);
       }
     }
   }
-  S4Cmp00574DF0 cmp;
+  S4Cmp00574DF0 cmp, cmp2;
   if (heroes.begin() != heroes.end()) {
     _STL::__introsort_loop(heroes.begin(), heroes.end(), (S4SortElem12 *)0,
-                           _STL::__lg(heroes.end() - heroes.begin()) * 2, cmp);
+                           _STL::__lg(heroes.end() - heroes.begin()) * 2, cmp2);
     if (heroes.end() - heroes.begin() > 16) {
       _STL::__insertion_sort(heroes.begin(), heroes.begin() + 16, cmp);
       _STL::__unguarded_insertion_sort(heroes.begin() + 16, heroes.end(), cmp);
     } else
-      _STL::__insertion_sort(heroes.begin(), heroes.end(), cmp);
+      _STL::__insertion_sort(heroes.begin(), heroes.end(), S4Cmp00574DF0(cmp));
   }
   field2e8.clear();
   unsigned upgrades = 0;
@@ -356,7 +385,11 @@ void BfmeAptScreenScoreScreen::_bfme_populateSinglePlayer() {
         AsciiString(
             "SubMenus/HeroVeterancy/HeroSelection/HeroSelection%d/icon/Image"),
         field2e8.size() + 1);
-    g_theWindowManager->image(key, hero->m_bfmeSecond);
+    {
+      typedef void (WindowManager::*ImageM)(const AsciiString &, const Image *);
+      (g_theWindowManager->*retailMethod<ImageM>(j_0001681a))(
+          key, hero->m_bfmeSecond);
+    }
     if (hero->flag)
       ++upgrades;
     field2e8.push_back(hero->flag);
@@ -383,43 +416,47 @@ void BfmeAptScreenScoreScreen::_bfme_populateSinglePlayer() {
                                       combined);
   field300 = *(AsciiString *)(player + 0x28);
   field288 = 0;
-  CampaignManager *campaign = TheLivingWorldLogic;
-  if (!campaign)
+  if (!TheLivingWorldLogic)
     return;
-  AsciiString regionName = campaign->field30;
+  AsciiString regionName = TheLivingWorldLogic->field30;
   typedef Rva00575B70Region *(LivingWorldRegionManager::*RegionM)(
       const AsciiString &);
   Rva00575B70Region *region =
-      (TheLivingWorldLogic->field28->*retailMethod<RegionM>(j_0002bf0d))(
-          regionName);
+      (livingWorldRegions()->*retailMethod<RegionM>(j_0002bf0d))(regionName);
   if (!region)
     return;
   typedef void (ScoreKeeper::*SetM)(int, int, int);
-  (keeper->*retailMethod<SetM>(j_000045d4))(region->field78, region->field7c,
-                                            region->field80);
+  (keeper->*retailMethod<SetM>(j_000045d4))(region->get78(), region->get7c(),
+                                            region->get80());
   {
-    int value = SCORE(0x12c);
-    rva00573C20(0, 0, value);
-    rva00573C20(0, 1, TheWritableGlobalData->field1248);
-    int product = TheWritableGlobalData->field1248 * value;
-    rva00573C20(0, 2, product);
-    field288 += product;
-  }
-  {
-    int value = SCORE(0x134);
-    rva00573C20(1, 0, value);
-    rva00573C20(1, 1, TheWritableGlobalData->field1250);
-    int product = TheWritableGlobalData->field1250 * value;
-    rva00573C20(1, 2, product);
-    field288 += product;
-  }
-  {
-    int value = SCORE(0x130);
-    rva00573C20(2, 0, value);
-    rva00573C20(2, 1, TheWritableGlobalData->field124c);
-    int product = TheWritableGlobalData->field124c * value;
-    rva00573C20(2, 2, product);
-    field288 += product;
+    int value, product;
+    {
+      value = SCORE(0x12c);
+      ((BfmeTableAI *)this)->rva00573C20(0, 0, value);
+      ((BfmeTableAI *)this)
+          ->rva00573C20(0, 1, TheWritableGlobalData->field1248);
+      product = TheWritableGlobalData->field1248 * value;
+      ((BfmeTableAI *)this)->rva00573C20(0, 2, product);
+      field288 += product;
+    }
+    {
+      value = SCORE(0x134);
+      ((BfmeTableAI *)this)->rva00573C20(1, 0, value);
+      ((BfmeTableAI *)this)
+          ->rva00573C20(1, 1, TheWritableGlobalData->field1250);
+      product = TheWritableGlobalData->field1250 * value;
+      ((BfmeTableAI *)this)->rva00573C20(1, 2, product);
+      field288 += product;
+    }
+    {
+      value = SCORE(0x130);
+      ((BfmeTableAI *)this)->rva00573C20(2, 0, value);
+      ((BfmeTableAI *)this)
+          ->rva00573C20(2, 1, TheWritableGlobalData->field124c);
+      product = TheWritableGlobalData->field124c * value;
+      ((BfmeTableAI *)this)->rva00573C20(2, 2, product);
+      field288 += product;
+    }
   }
   field28c = keeper->calculateScore();
   field290 = keeper->getVictoryType();
@@ -432,24 +469,27 @@ void BfmeAptScreenScoreScreen::_bfme_populateSinglePlayer() {
       ->setWideString(TheGameText->fetch(region->field10, 0));
   ((Rva003C0E60Owner *)TheLivingWorldLogic)
       ->insert(((Rva000E95A0Owner *)score)->value());
-  int regionIndex = 1;
   {
-    AsciiString key("LW:RegionBonusArmy");
-    _bfme_setScoreRegionBonus(&regionIndex, key, SCORE(0x12c));
-  }
-  {
-    AsciiString key("LW:RegionLegendaryBonus");
-    _bfme_setScoreRegionBonus(&regionIndex, key, SCORE(0x134));
-  }
-  {
-    AsciiString key("LW:RegionBonusResource");
-    _bfme_setScoreRegionBonus(&regionIndex, key, SCORE(0x130));
-  }
-  for (int i = regionIndex; i <= 3; ++i) {
-    AsciiString empty("");
-    AsciiString key;
-    key.format(AsciiString("APT:ScoreRegionBonus%d"), i);
-    g_theWindowManager->bfme_setAptText(key, UnicodeString(L""));
+    int regionIndex = 1;
+    {
+      AsciiString key("LW:RegionBonusArmy");
+      _bfme_setScoreRegionBonus(&regionIndex, key, keeper->field(0x12c));
+    }
+    {
+      AsciiString key("LW:RegionLegendaryBonus");
+      _bfme_setScoreRegionBonus(&regionIndex, key, keeper->field(0x134));
+    }
+    {
+      AsciiString key("LW:RegionBonusResource");
+      _bfme_setScoreRegionBonus(&regionIndex, key, keeper->field(0x130));
+    }
+    for (int i = regionIndex; i <= 3;) {
+      AsciiString empty("");
+      AsciiString key;
+      key.format(AsciiString("APT:ScoreRegionBonus%d"), i);
+      setRegionBonusText(key, false);
+      ++i;
+    }
   }
   {
     AsciiString key("Result/Infos/ScoreMap/Picture/Image");
