@@ -258,129 +258,14 @@ void BaseHeightMapRenderObjClass::drawScorches(void)
 /** Destructor. Releases w3d assets. */
 //=============================================================================
 // byte-exact reconstruction: game/GameEngine/Source/Common/BaseHeightMapRenderObjClassDestructorThunk.cpp
-// ??1BaseHeightMapRenderObjClass@@UAE@XZ present-unmatched
-BaseHeightMapRenderObjClass::~BaseHeightMapRenderObjClass(void)
-{
-	freeMapResources();
-	if (m_treeBuffer) {
-		delete m_treeBuffer;
- 		m_treeBuffer = NULL;
-	}
-	if (m_propBuffer) {
-		delete m_propBuffer;
- 		m_propBuffer = NULL;
-	}
-	if (m_bibBuffer) {
-		delete m_bibBuffer;
- 		m_bibBuffer = NULL;
-	}
-#ifdef DO_ROADS
-	if (m_roadBuffer) {
-		delete m_roadBuffer;
- 		m_roadBuffer = NULL;
-	}
-#endif
-	if (m_bridgeBuffer) {
-		delete m_bridgeBuffer;
-	}
-
-	if( m_waypointBuffer )
-	{
-		delete m_waypointBuffer;
-		m_waypointBuffer = NULL;
-	}
-	if (m_shroud) {
-		delete m_shroud;
-		m_shroud = NULL;
-	}
-	if (m_shoreLineTilePositions)	{
-		delete [] m_shoreLineTilePositions;
-		m_shoreLineTilePositions = NULL;
-	}
-	if (m_shoreLineSortInfos)
-	{
-		delete [] m_shoreLineSortInfos;
-		m_shoreLineSortInfos = NULL;
-	}
-}
+// ??1BaseHeightMapRenderObjClass@@UAE@XZ: retail body 0x006CEE90 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMapRenderObjClassDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //=============================================================================
 // BaseHeightMapRenderObjClass::BaseHeightMapRenderObjClass
 //=============================================================================
 /** Constructor. Mostly nulls out the member variables. */
 //=============================================================================
-// byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMapConstructorThunk.cpp
-// ??0BaseHeightMapRenderObjClass@@QAE@XZ present-unmatched
-BaseHeightMapRenderObjClass::BaseHeightMapRenderObjClass(void)
-{
-	m_x=0;
-	m_y=0;
-	m_needFullUpdate = false;
-	m_showImpassableAreas = false;
-	m_updating = false;
-	//Set height to the maximum value that can be stored.
-	//We should refine this with actual value.
-	m_maxHeight=(pow(256.0, sizeof(HeightSampleType))-1.0)*MAP_HEIGHT_SCALE;
-	m_minHeight=0;
-	m_shoreLineTilePositions=NULL;
-	m_numShoreLineTiles=0;
-	m_shoreLineSortInfos=NULL;
-	m_shoreLineSortInfosSize=0;
-	m_shoreLineSortInfosXMajor=TRUE;
-	m_shoreLineTileSortMaxCoordinate=0;
-	m_shoreLineTileSortMinCoordinate=0;
-	m_numVisibleShoreLineTiles=0;
-	m_shoreLineTilePositionsSize=0;
-	m_currentMinWaterOpacity = -1.0f;
-
-	m_vertexMaterialClass=NULL;
-	m_stageZeroTexture=NULL;
-	m_stageOneTexture=NULL;
-	m_stageTwoTexture=NULL;
-	m_stageThreeTexture=NULL;
-	m_destAlphaTexture=NULL;
-	m_map=NULL;
-	m_depthFade.X = 0.0f;
-	m_depthFade.Y = 0.0f;
-	m_depthFade.Z = 0.0f;
-	m_useDepthFade = false;
-	m_disableTextures = false;
-	TheTerrainRenderObject = this;
-	m_treeBuffer = NULL; 
-
-	m_treeBuffer = NEW W3DTreeBuffer;
-
-	m_propBuffer = NULL; 
-
-	m_propBuffer = NEW W3DPropBuffer;
-
-
-	m_bibBuffer = NULL;
-	m_bibBuffer = NEW W3DBibBuffer;
-	m_curImpassableSlope = 45.0f;	// default to 45 degrees.
-	m_bridgeBuffer = NULL;
-	m_bridgeBuffer = NEW W3DBridgeBuffer;
-	m_waypointBuffer = NEW W3DWaypointBuffer;
-#ifdef DO_ROADS
-	m_roadBuffer = NULL;
-	m_roadBuffer = NEW W3DRoadBuffer;
-#endif
-#ifdef DO_SCORCH
-	m_vertexScorch = NULL;
-	m_indexScorch = NULL;
-	m_scorchTexture = NULL;
-	clearAllScorches();
-#endif
-#if defined(_DEBUG) || defined(_INTERNAL)
-	if (TheGlobalData->m_shroudOn)
-		m_shroud = NEW W3DShroud;
-	else
-		m_shroud = NULL;
-#else
-	m_shroud = NEW W3DShroud;
-#endif
-	DX8Wrapper::SetCleanupHook(this);
-}
+// ??0BaseHeightMapRenderObjClass@@QAE@XZ: retail body 0x006CFAE0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMapConstructor.cpp; the Zero Hour body here was a second strong definition.
 
 // ?setTextureLOD@BaseHeightMapRenderObjClass@@QAEXH@Z present-unmatched
 void BaseHeightMapRenderObjClass::setTextureLOD(Int lod)
@@ -1980,13 +1865,7 @@ void BaseHeightMapRenderObjClass::removeAllProps()
 //=============================================================================
 /** Notifies that the local shroud changed.*/
 //=============================================================================
-// ?notifyShroudChanged@BaseHeightMapRenderObjClass@@QAEXXZ present-unmatched
-void BaseHeightMapRenderObjClass::notifyShroudChanged(void)
-{
-	if (m_propBuffer) {
-		m_propBuffer->notifyShroudChanged();
-	}
-};
+// ?notifyShroudChanged@BaseHeightMapRenderObjClass@@QAEXXZ: retail body 0x006C8D10 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplaySetBorderShroudLevel.cpp; the Zero Hour body here was a second strong definition.
 
 //=============================================================================
 // BaseHeightMapRenderObjClass::addTerrainBib
@@ -2188,177 +2067,7 @@ void BaseHeightMapRenderObjClass::Render(RenderInfoClass & rinfo)
 /**Render parts of terrain that are along the coast line and have vertices directly under the
 water plane.  Applying a custom render to these polygons allows for a smoother land->water
 transition*/
-// byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap_renderShoreLines.asm
-// ?renderShoreLines@BaseHeightMapRenderObjClass@@IAEXPAVCameraClass@@@Z present-unmatched
-void BaseHeightMapRenderObjClass::renderShoreLines(CameraClass *pCamera)
-{
-	if (!TheGlobalData->m_isWorldBuilder)	//use faster version optimized for game and not world builder?
-	{	renderShoreLinesSorted(pCamera);
-		return;
-	}
-
-	m_numVisibleShoreLineTiles=0;
-
-	if (!TheGlobalData->m_showSoftWaterEdge || TheWaterTransparency->m_transparentWaterDepth==0 || m_numShoreLineTiles == 0)
-		return;
-
-	//Check if video card is capable of using this effect
-	if (DX8Wrapper::getBackBufferFormat() != WW3D_FORMAT_A8R8G8B8)
-		return;	//can't apply effect on cards without destination alpha
-
-	Int vertexCount = 0;
-	Int indexCount = 0;
-	Int drawEdgeY=m_map->getDrawOrgY()+m_map->getDrawHeight()-1;
-	Int drawEdgeX=m_map->getDrawOrgX()+m_map->getDrawWidth()-1;
-	if (drawEdgeX > (m_map->getXExtent()-1))
-		drawEdgeX = m_map->getXExtent()-1;
-	if (drawEdgeY > (m_map->getYExtent()-1))
-		drawEdgeY = m_map->getYExtent()-1;
-	Int drawStartX=m_map->getDrawOrgX();
-	Int drawStartY=m_map->getDrawOrgY();
-	Int j=0;
-
-	ShaderClass unlitShader=ShaderClass::_PresetOpaque2DShader;
-	unlitShader.Set_Depth_Compare(ShaderClass::PASS_LEQUAL);
-	DX8Wrapper::Set_Shader(unlitShader);
-	VertexMaterialClass *vmat=VertexMaterialClass::Get_Preset(VertexMaterialClass::PRELIT_DIFFUSE);
-	DX8Wrapper::Set_Material(vmat);
-	REF_PTR_RELEASE(vmat);
-	DX8Wrapper::Set_Texture(0,m_destAlphaTexture);
-	DX8Wrapper::Set_Transform(D3DTS_WORLD,Matrix3D(1));
-	//Enabled writes to destination alpha only
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_COLORWRITEENABLE,D3DCOLORWRITEENABLE_ALPHA);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0,  D3DTSS_TEXCOORDINDEX, 0);
-	
-
-	while (j != m_numShoreLineTiles)
-	{
-		DynamicVBAccessClass vb_access(BUFFER_TYPE_DYNAMIC_DX8,dynamic_fvf_type,DEFAULT_MAX_BATCH_SHORELINE_TILES*4);
-		DynamicIBAccessClass ib_access(BUFFER_TYPE_DYNAMIC_DX8,DEFAULT_MAX_BATCH_SHORELINE_TILES*6);
-
-		{	//Need to put this in another code block so vb/ib gets automatically locked/unlocked by destructors
-			DynamicVBAccessClass::WriteLockClass lock(&vb_access);
-			VertexFormatXYZNDUV2 *vb= lock.Get_Formatted_Vertex_Array();
-			DynamicIBAccessClass::WriteLockClass lockib(&ib_access);
-			UnsignedShort *ib=lockib.Get_Index_Array();
-			if (!ib || !vb)
-			{	DX8Wrapper::Set_DX8_Render_State(D3DRS_COLORWRITEENABLE,D3DCOLORWRITEENABLE_BLUE|D3DCOLORWRITEENABLE_GREEN|D3DCOLORWRITEENABLE_RED);
-				return;
-			}
-
-			try {
-			//Loop over visible terrain and extract all the tiles that need shoreline blend
-			for (; j<m_numShoreLineTiles; j++)
-			{
-				if (vertexCount >= (DEFAULT_MAX_BATCH_SHORELINE_TILES*4))
-					break;	//no room in vertex buffer
-
-				shoreLineTileInfo *shoreInfo=&m_shoreLineTilePositions[j];
-
-				Int x = shoreInfo->m_xy & 0xffff;
-				Int y = shoreInfo->m_xy >> 16;
-
-				if (x >= drawStartX && x < drawEdgeX &&	y >= drawStartY && y < drawEdgeY)
-				{	//this tile is inside visible region
-
-					vb->x = shoreInfo->verts[0];
-					vb->y = shoreInfo->verts[1];
-					vb->z = shoreInfo->verts[2];
-					vb->nx=0;	//filling these to keep AGP write buffer happy.
-					vb->ny=0;
-					vb->nz=0;
-					vb->diffuse=0;
-					vb->u1=shoreInfo->t0;
-					vb->v1=0;
-					vb->u2=0;
-					vb->v2=0;
-					vb++;
-
-					vb->x = shoreInfo->verts[3];
-					vb->y = shoreInfo->verts[4];
-					vb->z = shoreInfo->verts[5];
-					vb->nx=0;	//filling these to keep AGP write buffer happy.
-					vb->ny=0;
-					vb->nz=0;
-					vb->diffuse=0;
-					vb->u1=shoreInfo->t1;
-					vb->v1=0;
-					vb->u2=0;
-					vb->v2=0;
-					vb++;
-
-					vb->x = shoreInfo->verts[6];
-					vb->y = shoreInfo->verts[7];
-					vb->z = shoreInfo->verts[8];
-					vb->nx=0;	//filling these to keep AGP write buffer happy.
-					vb->ny=0;
-					vb->nz=0;
-					vb->diffuse=0;
-					vb->u1=shoreInfo->t2;
-					vb->v1=0;
-					vb->u2=0;
-					vb->v2=0;
-					vb++;
-
-					vb->x = shoreInfo->verts[9];
-					vb->y = shoreInfo->verts[10];
-					vb->z = shoreInfo->verts[11];
-					vb->nx=0;	//filling these to keep AGP write buffer happy.
-					vb->ny=0;
-					vb->nz=0;
-					vb->diffuse=0;
-					vb->u1=shoreInfo->t3;
-					vb->v1=0;
-					vb->u2=0;
-					vb->v2=0;
-					vb++;
-					
-					if (m_map->getQuickFlipState(x,y))
-					{
-						ib[0]=1+vertexCount;
-						ib[1]=3+vertexCount;
-						ib[2]=0+vertexCount;
-						ib[3]=1+vertexCount;
-						ib[4]=2+vertexCount;
-						ib[5]=3+vertexCount;
-					}
-					else
-					{
-						ib[0]=0+vertexCount;
-						ib[1]=2+vertexCount;
-						ib[2]=3+vertexCount;
-						ib[3]=0+vertexCount;
-						ib[4]=1+vertexCount;
-						ib[5]=2+vertexCount;
-					}
-					ib += 6;
-					vertexCount +=4;
-					indexCount +=6;
-				}
-			}
-			IndexBufferExceptionFunc();
-			} catch(...) {
-				IndexBufferExceptionFunc();
-			}
-		}//lock and fill ib/vb
-
-		if (indexCount > 0 && vertexCount > 0)
-		{
-			DX8Wrapper::Set_Index_Buffer(ib_access,0);
-			DX8Wrapper::Set_Vertex_Buffer(vb_access);
-// ?Draw_Triangles@DX8Wrapper@@ present-unmatched
-			DX8Wrapper::Draw_Triangles(	0,indexCount/3, 0,	vertexCount);	//draw a quad, 2 triangles, 4 verts
-			m_numVisibleShoreLineTiles += indexCount/6;
-		}
-
-		vertexCount=0;
-		indexCount=0;
-	}//for all shore tiles
-
-	//Disable writes to destination alpha
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_COLORWRITEENABLE,D3DCOLORWRITEENABLE_BLUE|D3DCOLORWRITEENABLE_GREEN|D3DCOLORWRITEENABLE_RED);
-	ShaderClass::Invalidate();
-}
+// ?renderShoreLines@BaseHeightMapRenderObjClass@@IAEXPAVCameraClass@@@Z: retail body 0x006CCE70 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap_renderShoreLines.asm; the Zero Hour body here was a second strong definition.
 
 /**Render parts of terrain that are along the coast line and have vertices directly under the
 water plane.  Applying a custom render to these polygons allows for a smoother land->water
@@ -2712,25 +2421,16 @@ flushVertexBuffer1:
 called after flush. */
 //=============================================================================
 // byte-exact reconstruction: game/Libraries/Source/WWVegas/WWLib/PhysicsRenderThunks.cpp
-// ?renderTrees@BaseHeightMapRenderObjClass@@QAEXPAVCameraClass@@@Z present-unmatched
-void BaseHeightMapRenderObjClass::renderTrees(CameraClass * camera)
-{
-#ifdef EXTENDED_STATS
-	if (DX8Wrapper::stats.m_disableObjects) {
-		return;
-	}
-#endif
-	if (m_map==NULL) return;
-	if (Scene==NULL) return;
-	if (m_treeBuffer) {
-		Matrix3D tm(Transform);
-		DX8Wrapper::Set_Transform(D3DTS_WORLD,tm);
-		DX8Wrapper::Set_Material(m_vertexMaterialClass);
-		RTS3DScene *pMyScene = (RTS3DScene *)Scene;
-		RefRenderObjListIterator pDynamicLightsIterator(pMyScene->getDynamicLights());
-		m_treeBuffer->drawTrees(camera, &pDynamicLightsIterator);
-	}
-}
+// ?renderTrees@BaseHeightMapRenderObjClass@@QAEXPAVCameraClass@@@Z: retail body 0x0003FE36 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/PhysicsRenderThunks.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceBaseHeightMapShaderClassReset@@YAPAXXZ absent-from-retail
+void *forceBaseHeightMapShaderClassReset() { void (ShaderClass::*f)(void) = &ShaderClass::Reset; return *(void **)&f; }
+// ?forceBaseHeightMapRenderObjDestructor@@YAXPAVRenderObjClass@@@Z absent-from-retail
+void forceBaseHeightMapRenderObjDestructor(RenderObjClass *obj) { obj->RenderObjClass::~RenderObjClass(); }
+// ?forceBaseHeightMapGetDynamicLights@@YAPAXXZ absent-from-retail
+void *forceBaseHeightMapGetDynamicLights(void) { RefRenderObjListClass *(RTS3DScene::*f)(void) = &RTS3DScene::getDynamicLights; return *(void **)&f; }
+// ?forceBaseHeightMapRefRenderObjListIterator@@YAPAVRenderObjClass@@PAV?$RefMultiListClass@VRenderObjClass@@@@@Z absent-from-retail
+RenderObjClass *forceBaseHeightMapRefRenderObjListIterator(RefRenderObjListClass *list) { RefRenderObjListIterator it(list); return it.Peek_Obj(); }
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */

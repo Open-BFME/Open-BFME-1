@@ -175,30 +175,10 @@ MapObject::MapObject(Coord3D loc, AsciiString name, Real angle, Int flags, const
 }	
 
 
-// Zero Hour donor reconstruction, kept because the inline setShadowObj body it
-// is the only user of (matched at 0x00087470) is emitted here. Retail's
-// byte-matched body for this symbol -- the one with m_nextMapObject at +0x04 --
-// is MapObjectDestructor.cpp; like the constructor, both TUs define the symbol
-// and the linker folds the pair.
-// ??1MapObject@@MAE@XZ present-unmatched
-MapObject::~MapObject(void)
-{
-	setRenderObj(NULL);
-	setShadowObj(NULL);
-	if (m_nextMapObject) {
-		MapObject *cur = m_nextMapObject;
-		MapObject *next;
-		while (cur) {
-			next = cur->getNext();
-			cur->setNextMap(NULL); // prevents recursion. 
-			cur->deleteInstance();
-			cur = next;
-		}
-	}
-	for( Int i = 0; i < BRIDGE_MAX_TOWERS; ++i )	
-		setBridgeRenderObject( (BridgeTowerType)i, NULL );
-
-}
+// ??1MapObject@@MAE@XZ: retail body 0x00088350 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/MapObjectDestructor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceMapObjectSetShadowObj@@YAPAXXZ absent-from-retail
+void *forceMapObjectSetShadowObj() { void (MapObject::*f)(Shadow *) = &MapObject::setShadowObj; return *(void **)&f; }
 
 MapObject *MapObject::duplicate(void)
 {
@@ -245,58 +225,16 @@ RenderObjClass* MapObject::getBridgeRenderObject( BridgeTowerType type )
 // The BFME verifyValidUniqueID body is byte-verified in
 // MapObject_verifyValidUniqueIDMethodThunk.cpp. Keep that retail-owned copy.
 
-// ?fastAssignAllUniqueIDs@MapObject@@SAXXZ present-unmatched
-void MapObject::fastAssignAllUniqueIDs(void)
+// ?fastAssignAllUniqueIDs@MapObject@@SAXXZ: retail body 0x00089DC0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/MapObjectFastAssignUniqueIDs.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only user of std::stack<MapObject*>; keep its matched inline rows.
+// ?forceWorldHeightMapMapObjectStack@@YAPAXPAVMapObject@@@Z absent-from-retail
+void *forceWorldHeightMapMapObjectStack(MapObject *object)
 {
-	// here's what we do. Take all of them, push them onto a stack. Then, pop each one, setting its id.
-	// should be much faster than what we currently do.
-
-	MapObject *pMapObj = getFirstMapObject();
-
 	std::stack<MapObject*> objStack;
-	Int actualNumObjects = 0;
-	
-	while (pMapObj) {
-		++actualNumObjects;
-		objStack.push(pMapObj);
-		pMapObj = pMapObj->getNext();
-	}
-
-	Int indexOfThisObject = 0;
-	while (actualNumObjects) {
-		MapObject *obj = objStack.top();
-		
-
-		const char* thingName;
-		if (obj->getThingTemplate()) {
-			thingName = obj->getThingTemplate()->getName().str();
-		} else if (obj->isWaypoint()) {
-			thingName = obj->getWaypointName().str();
-		} else {
-			thingName = obj->getName().str();
-		}
-		const char* pName = thingName;
-
-		while (*thingName) {
-			if ((*thingName) == '/') {
-				pName = thingName + 1;
-			}
-			++thingName;
-		}
-
-		AsciiString newID;
-		if (obj->isWaypoint()) {
-			newID.format("%s", pName);
-		} else {
-			newID.format("%s %d", pName, indexOfThisObject);
-		}
-
-		obj->getProperties()->setAsciiString(TheKey_uniqueID, newID);
-		objStack.pop();
-	
-		++indexOfThisObject;
-		--actualNumObjects;
-	}
+	objStack.push(object);
+	object = objStack.top();
+	objStack.pop();
+	return object;
 }
 
 
