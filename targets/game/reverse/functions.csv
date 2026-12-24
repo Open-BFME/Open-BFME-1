@@ -15258,7 +15258,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Gen00261AE0@@YAXPAUQ3SortElem8@@00HUQ3SortCompare@@@Z,,0x00261AE0,229,game/GameEngine/Source/Common/Rva00261AE0Introsort.cpp,matched,STLport introsort loop over an eight byte element with the pinned partial sort and partition helpers
 ?Gen002DFFD0@@YAPAUGen002DFFD0Elem@@PAU1@0ABHUGen002DFFD0Less@@PAH@Z,,0x002DFFD0,80,game/GameEngine/Source/Common/Gen002DFFD0LowerBound.cpp,matched,STLport __lower_bound over 12-byte records comparing the first dword
 ?Gen00344970@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z,,0x00344970,112,game/Libraries/Source/WWVegas/WWLib/stlport_insertion_sort_q3sortelem4_00344970.cpp,matched,caller Q3IntrosortFamilies.cpp and pinned Q4Sort0034BFC0 and bfmeLinearInsert_00340860 callees prove the STLport insertion-sort identity; retail comparator uses the dead last-argument slot and the source models that address
-?Gen003859B0@@YAHHH@Z,,0x003859B0,216,game/masm_dumps/Rva003859B0ObfFallback.asm,matched,converted from the 0x003859B0 gen-dump row to a MASM dump: post-link SecuROM marker streams (mov eax 007859BDh = body VA+0xD at +0x0E and +0xBC) plus GCC-style 55 89 E5 / 89 EC frame and 31 C0 encodings that no legal C++ form can emit (14 prior verdicts) so the body lands under the codegen-blocker lane; six REL32 call sites symbolic (five thunk names); byte-identical to retail outside those slots; identity address-derived callee pin of the Rva003897C0 hook wrapper; evidence targets/game/reverse/identity_evidence/003859b0-obf-masm-dump.md;model=openai-codex;host=chalco.vps
 ?Gen003BB8F0Free@@YAXPAVGenXferInterface@@PAX@Z,,0x0010CAC0,305,game/GameEngine/Source/Common/Gen003BB8F0Free.cpp,matched,address-derived reconstruction name; matched caller 0x003BB8F0 proves cdecl Xfer and ref-field ABI; exact AudioManager and ref-assignment donors
 ?Gen003CDC60@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z,,0x003CDC60,79,game/GameEngine/Source/Common/Q3IntrosortFamilies.cpp,matched,
 ?Gen003CEC30@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z,,0x003CEC30,126,game/GameEngine/Source/Common/Q3IntrosortFamilies.cpp,matched,address-derived Q3 ranked linear insertion; retail comparator and bfmeUnguardedInsertAT call match the Q3 family body
@@ -36085,15 +36084,12 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00061620@@YAXXZ,,0x00061620,8,game/GameEngine/Source/Common/AdvanceHeaderPointerThunk.cpp,matched,object-symbol=?advanceHeaderPointer@@YAPAEPAE@Z;Open-BFME5 clean C++ header pointer advance
 ?d_00061680@@YAXXZ,,0x00061680,9,game/GameEngine/Source/Common/LongPointerRangeThunk.cpp,matched,object-symbol=?size@LongPointerRangeThunk@@QBEJXZ;Open-BFME5 clean C++ long pointer range size
 ?d_00061690@@YAXXZ,,0x00061690,23,game/GameEngine/Source/Common/ThreeWordAssignmentThunk.cpp,matched,object-symbol=?assign@ThreeWordAssignmentThunk@@QAEXKKK@Z;Open-BFME5 clean C++ three word assignment
-?d_00061720@@YAXXZ,,0x00061720,381,game/gen_asm/d_0001466e.asm,matched,gen-dump;ghidra=FUN_00461720
-?d_00061900@@YAXXZ,,0x00061900,381,game/gen_asm/d_0001466e.asm,matched,gen-dump;ghidra=FUN_00461900
 ?d_00061b80@@YAXXZ,,0x00061B80,5,game/GameEngine/Source/Common/OpenBFME5CleanLeaves.cpp,matched,object-symbol=?OpenBFME5_ReturnFifthPointer@@YAPAXPAX0000@Z;C++ clean leaf;ghidra=FUN_00461b80
 ?d_00061b90@@YAXXZ,,0x00061B90,6,game/GameEngine/Source/Common/StoredEightByteHeaderPointerThunk.cpp,matched,object-symbol=?payload@StoredEightByteHeaderPointerThunk@@QBEPAEXZ;Open-BFME5 clean C++ stored eight byte header payload pointer
 ?d_00061ba0@@YAXXZ,,0x00061BA0,8,game/GameEngine/Source/Common/AdvanceWordPointerThunk.cpp,matched,object-symbol=?advanceWordPointer@@YAPAEPAE@Z;Open-BFME5 clean C++ word pointer advance
 ?d_00061c90@@YAXXZ,,0x00061C90,13,game/GameEngine/Source/Common/OneWordCopyThunk.cpp,matched,object-symbol=?copyFrom@OneWordCopyThunk@@QAEPAU1@PBU1@@Z;Open-BFME5 clean C++ one word object copy
 ?d_00061cd0@@YAXXZ,,0x00061CD0,11,game/GameEngine/Source/Common/FirstWordSetterThunk.cpp,matched,object-symbol=?setAlternate@FirstWordSetterThunk@@QAEPAU1@K@Z;Open-BFME5 clean C++ alternate first word setter
 ?d_00061d40@@YAXXZ,,0x00061D40,6,game/GameEngine/Source/Common/StoredFourByteHeaderPointerThunk.cpp,matched,object-symbol=?payload@StoredFourByteHeaderPointerThunk@@QBEPAEXZ;Open-BFME5 clean C++ stored four byte header payload pointer
-?d_00061f00@@YAXXZ,,0x00061F00,216,game/gen_asm/d_0001466e.asm,matched,gen-dump;ghidra=FUN_00461f00
 ?d_00062190@@YAXXZ,,0x00062190,14,game/GameEngine/Source/Common/VtableSlot2StoreThunk.cpp,matched,object-symbol=?getEighth@VtableSlot2StoreThunk@@QBE?AUVtableSlot2Result@@XZ;Open-BFME5 clean C++ vtable slot 2 value return
 ?d_00062310@@YAXXZ,,0x00062310,11,game/GameEngine/Source/Common/Rva62310ValueCopy.cpp,matched,object-symbol=?copy@Rva62310ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
 ?d_000624b0@@YAXXZ,,0x000624B0,41,game/GameEngine/Source/Common/CommandLine.cpp,matched,object-symbol=?parseShellMap@@YAHQAPADH@Z;hand-reconciled C++
@@ -36174,10 +36170,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0006ef60@@YAXXZ,,0x0006EF60,11,game/GameEngine/Source/Common/Rva6EF60SecondArgumentStore.cpp,matched,object-symbol=?store@Rva6EF60SecondArgumentStore@@QAEPAV1@II@Z;hand-reconciled C++
 ?d_0006ef70@@YAXXZ,,0x0006EF70,11,game/GameEngine/Source/Common/Rva6EF70SecondArgumentStore.cpp,matched,object-symbol=?store@Rva6EF70SecondArgumentStore@@QAEPAV1@II@Z;hand-reconciled C++
 ?d_0006ef80@@YAXXZ,,0x0006EF80,11,game/GameEngine/Source/Common/Rva6EF80SecondArgumentStore.cpp,matched,object-symbol=?store@Rva6EF80SecondArgumentStore@@QAEPAV1@II@Z;hand-reconciled C++
-?d_0006ef90@@YAXXZ,,0x0006EF90,215,game/gen_asm/d_0006bc3e.asm,matched,gen-dump;ghidra=FUN_0046ef90
-?d_0006f0d0@@YAXXZ,,0x0006F0D0,216,game/gen_asm/d_0006bc3e.asm,matched,gen-dump;ghidra=FUN_0046f0d0
-?d_0006f200@@YAXXZ,,0x0006F200,215,game/gen_asm/d_0006bc3e.asm,matched,gen-dump;ghidra=FUN_0046f200
-?d_0006f330@@YAXXZ,,0x0006F330,216,game/gen_asm/d_0006bc3e.asm,matched,gen-dump;ghidra=FUN_0046f330
 ?d_000724f0@@YAXXZ,,0x000724F0,11,game/GameEngine/Source/Common/Rva724F0ValueCopy.cpp,matched,object-symbol=?copy@Rva724F0ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
 ?d_00072500@@YAXXZ,,0x00072500,11,game/GameEngine/Source/Common/Rva72500ValueCopy.cpp,matched,object-symbol=?copy@Rva72500ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
 ?d_00072510@@YAXXZ,,0x00072510,11,game/GameEngine/Source/Common/Rva72510ValueCopy.cpp,matched,object-symbol=?copy@Rva72510ValueCopy@@QAEPAIPAI@Z;hand-reconciled C++
@@ -36269,7 +36261,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00097e10@@YAXXZ,,0x00097E10,5,game/GameEngine/Source/Common/Rva97E10IdentityWithArgumentThunk.cpp,matched,object-symbol=?identity@Rva97E10IdentityWithArgumentThunk@@QAEPAU1@H@Z;Open-BFME5 clean C++ RVA 97E10 identity with one argument
 ?d_00097e40@@YAXXZ,,0x00097E40,7,game/GameEngine/Source/Common/Rva97E40StdcallPointerIdentityThunk.cpp,matched,object-symbol=?rva_97e40_pointer_identity@@YGPAXPAX@Z;Open-BFME5 clean C++ RVA 97E40 stdcall pointer identity
 ?d_00098bd0@@YAXXZ,,0x00098BD0,11,game/GameEngine/Source/Common/Rva98BD0SecondArgumentStore.cpp,matched,object-symbol=?store@Rva98BD0SecondArgumentStore@@QAEPAV1@II@Z;hand-reconciled C++
-?d_00098c80@@YAXXZ,,0x00098C80,216,game/gen_asm/d_0006bbe0.asm,matched,gen-dump;ghidra=FUN_00498c80
 ?d_0009c1c0@@YAXXZ,,0x0009C1C0,4,game/GameEngine/Source/Common/Rva0009C1C0DwordGetter.cpp,matched,object-symbol=?get@Rva0009C1C0DwordGetter@@QBEIXZ;identity=address-derived-dword-getter;field-offset=0x0C
 ?d_0009ec40@@YAXXZ,,0x0009EC40,1,game/GameEngine/Source/Common/Rva0009EC40Empty.cpp,matched,carved boundary contains only ret; no semantic identity evidence
 ?d_0009ec60@@YAXXZ,,0x0009EC60,5,game/GameEngine/Source/Common/Rva9EC60IdentityWithArgumentThunk.cpp,matched,object-symbol=?identity@Rva9EC60IdentityWithArgumentThunk@@QAEPAU1@H@Z;Open-BFME5 clean C++ RVA 9EC60 identity with one argument
@@ -37134,7 +37125,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00384520@@YAXXZ,,0x00384520,8,game/gen_asm/d_00377550.asm,matched,gen-dump;ghidra=FUN_00784520
 ?d_00384720@@YAXXZ,,0x00384720,8,game/gen_asm/d_00377550.asm,matched,gen-dump;ghidra=FUN_00784720
 ?d_00384900@@YAXXZ,,0x00384900,8,game/gen_asm/d_00377550.asm,matched,gen-dump;ghidra=FUN_00784900
-?d_00385ae0@@YAXXZ,,0x00385AE0,216,game/gen_asm/d_00384fd0.asm,matched,gen-dump;ghidra=FUN_00785ae0
 ?d_003884a0@@YAXXZ,,0x003884A0,1,game/GameEngine/Source/Common/Rva003884A0Noop.cpp,matched,carved one-byte ret boundary with one caller and no semantic identity evidence
 ?d_00388c10@@YAXXZ,,0x00388C10,1744,game/gen_asm/d_00384fd0.asm,matched,gen-dump;ghidra=FUN_00788c10
 ?d_0039f0a0@@YAXXZ,,0x0039F0A0,781,game/gen_asm/d_002e22f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_0079f0a0
@@ -37162,8 +37152,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_003c6760@@YAXXZ,,0x003C6760,8,game/gen_asm/d_003c2100.asm,matched,gen-dump;ghidra=FUN_007c6760
 ?d_003c6950@@YAXXZ,,0x003C6950,8,game/gen_asm/d_003c2100.asm,matched,gen-dump;ghidra=FUN_007c6950
 ?d_003c6b30@@YAXXZ,,0x003C6B30,8,game/gen_asm/d_003c2100.asm,matched,gen-dump;ghidra=FUN_007c6b30
-?d_003c7780@@YAXXZ,,0x003C7780,216,game/gen_asm/d_003c2100.asm,matched,gen-dump;ghidra=FUN_007c7780
-?d_003c78b0@@YAXXZ,,0x003C78B0,216,game/gen_asm/d_003c2100.asm,matched,gen-dump;ghidra=FUN_007c78b0
 ?d_003ca0e0@@YAXXZ,,0x003CA0E0,685,game/gen_asm/d_003c2100.asm,matched,gen-dump;ghidra=FUN_007ca0e0
 ?d_003cc460@@YAXXZ,,0x003CC460,1,game/GameEngine/Source/Common/Rva003BTinyBodies.cpp,matched,opaque address-derived body with proven ret boundary
 ?d_003cdb10@@YAXXZ,,0x003CDB10,1,game/GameEngine/Source/Common/Rva003CDB10Noop.cpp,matched,opaque address identity retained; carved boundary and one-byte ret are exact
@@ -37470,10 +37458,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_005241f0@@YAXXZ,,0x005241F0,8,game/gen_asm/d_0051b7e0.asm,matched,gen-dump;ghidra=FUN_009241f0
 ?d_005243d0@@YAXXZ,,0x005243D0,8,game/gen_asm/d_0051b7e0.asm,matched,gen-dump;ghidra=FUN_009243d0
 ?d_00524b40@@YAXXZ,,0x00524B40,190,game/gen_asm/d_00499050.asm,matched,gen-dump;carved start=rel32-call/jmp end=ret+int3 callers=1
-?d_00525450@@YAXXZ,,0x00525450,219,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_00925450
-?d_00525590@@YAXXZ,,0x00525590,220,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_00925590
-?d_005256d0@@YAXXZ,,0x005256D0,219,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_009256d0
-?d_00525800@@YAXXZ,,0x00525800,220,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_00925800
 ?d_0052a2e0@@YAXXZ,,0x0052A2E0,1306,game/gen_asm/d_00525450.asm,matched,gen-dump;ghidra=FUN_0092a2e0
 ?Rva00533EA0@@YAXPAVGameWindow@@@Z,,0x00533EA0,999,game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOnlineChatRefreshFriends.cpp,matched,OnlineChat friends list refill; called by the OnlineChat init and peer response and accept bodies; name from the existing pin;model=claude-opus-5-6;host=vm
 ?Rva00534380@BfmeAptScreenOnlineChat@@QAEXXZ,,0x00534380,1358,game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOnlineChatRefreshIgnores.cpp,matched,OnlineChat ignore list refill; name and thiscall receiver from the InitGadgets caller at 0x00534A60; sibling of 0x00533EA0;model=claude-opus-5-6;host=vm
@@ -37504,16 +37488,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0054b110@@YAXXZ,,0x0054B110,8,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094b110
 ?d_0054b320@@YAXXZ,,0x0054B320,8,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094b320
 ?d_0054b500@@YAXXZ,,0x0054B500,8,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094b500
-?d_0054bca0@@YAXXZ,,0x0054BCA0,219,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094bca0
-?d_0054bdd0@@YAXXZ,,0x0054BDD0,215,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094bdd0
-?d_0054bf00@@YAXXZ,,0x0054BF00,215,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094bf00
-?d_0054c030@@YAXXZ,,0x0054C030,219,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094c030
-?d_0054c170@@YAXXZ,,0x0054C170,220,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094c170
-?d_0054c2b0@@YAXXZ,,0x0054C2B0,215,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094c2b0
-?d_0054c3e0@@YAXXZ,,0x0054C3E0,216,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094c3e0
-?d_0054c510@@YAXXZ,,0x0054C510,216,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094c510
-?d_0054c640@@YAXXZ,,0x0054C640,220,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094c640
-?d_0054c780@@YAXXZ,,0x0054C780,216,game/gen_asm/d_00545310.asm,matched,gen-dump;ghidra=FUN_0094c780
 ?d_00565f30@@YAXXZ,,0x00565F30,1801,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptPalantirRegisterCallbacks.cpp,matched,clean C++ AptPalantir callback registration
 ?d_0056ae50@@YAXXZ,,0x0056AE50,8,game/gen_asm/d_0056a2f0.asm,matched,gen-dump;ghidra=FUN_0096ae50
 ?d_0056b030@@YAXXZ,,0x0056B030,8,game/gen_asm/d_0056a2f0.asm,matched,gen-dump;ghidra=FUN_0096b030
@@ -37523,10 +37497,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0056b800@@YAXXZ,,0x0056B800,8,game/gen_asm/d_0056a2f0.asm,matched,gen-dump;ghidra=FUN_0096b800
 ?d_0056b9f0@@YAXXZ,,0x0056B9F0,8,game/gen_asm/d_0056a2f0.asm,matched,gen-dump;ghidra=FUN_0096b9f0
 ?d_0056bbd0@@YAXXZ,,0x0056BBD0,8,game/gen_asm/d_0056a2f0.asm,matched,gen-dump;ghidra=FUN_0096bbd0
-?d_0056c3f0@@YAXXZ,,0x0056C3F0,219,game/gen_asm/d_0056a2f0.asm,matched,gen-dump;ghidra=FUN_0096c3f0
-?d_0056c530@@YAXXZ,,0x0056C530,220,game/gen_asm/d_0056a2f0.asm,matched,gen-dump;ghidra=FUN_0096c530
-?d_0056c670@@YAXXZ,,0x0056C670,219,game/gen_asm/d_0056a2f0.asm,matched,gen-dump;ghidra=FUN_0096c670
-?d_0056c7a0@@YAXXZ,,0x0056C7A0,220,game/gen_asm/d_0056a2f0.asm,matched,gen-dump;ghidra=FUN_0096c7a0
 ?d_00572400@@YAXXZ,,0x00572400,1,game/GameEngine/Source/Common/Rva00572400Noop.cpp,matched,opaque address-derived body with proven ret boundary
 ?d_00575b70@@YAXXZ,,0x00575B70,3413,game/gen_asm/d_00499050.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00975b70
 ?d_005805a0@@YAXXZ,,0x005805A0,1,game/GameEngine/Source/Common/Rva005805A0Noop.cpp,matched,carved one-byte ret body with no proven owner so address-derived name preserves identity
@@ -37542,9 +37512,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0058a630@@YAXXZ,,0x0058A630,8,game/gen_asm/d_0057da50.asm,matched,gen-dump;ghidra=FUN_0098a630
 ?d_0058a840@@YAXXZ,,0x0058A840,8,game/gen_asm/d_0057da50.asm,matched,gen-dump;ghidra=FUN_0098a840
 ?d_0058aa20@@YAXXZ,,0x0058AA20,8,game/gen_asm/d_0057da50.asm,matched,gen-dump;ghidra=FUN_0098aa20
-?d_0058c6c0@@YAXXZ,,0x0058C6C0,215,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_0098c6c0
-?d_0058c7f0@@YAXXZ,,0x0058C7F0,216,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_0098c7f0
-?d_0058c920@@YAXXZ,,0x0058C920,216,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_0098c920
 ?d_0058e390@@YAXXZ,,0x0058E390,1810,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_0098e390
 ?d_005936a0@@YAXXZ,,0x005936A0,584,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_009936a0
 ?d_00595e60@@YAXXZ,,0x00595E60,1350,game/gen_asm/d_00593a30.asm,matched,gen-dump;ghidra=FUN_00995e60
@@ -37588,7 +37555,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00618f20@@YAXXZ,,0x00618F20,1,game/GameEngine/Source/Common/Rva00618F20Noop.cpp,matched,Carved one-byte ret body; address-derived identity is the only proven name.
 ?d_00618f90@@YAXXZ,,0x00618F90,8,game/gen_asm/d_006176a0.asm,matched,gen-dump;ghidra=FUN_00a18f90
 ?d_00619170@@YAXXZ,,0x00619170,8,game/gen_asm/d_006176a0.asm,matched,gen-dump;ghidra=FUN_00a19170
-?d_00619540@@YAXXZ,,0x00619540,215,game/gen_asm/d_006176a0.asm,matched,gen-dump;ghidra=FUN_00a19540
 ?d_0061b500@@YAXXZ,,0x0061B500,894,game/gen_asm/d_006176a0.asm,matched,gen-dump;ghidra=FUN_00a1b500
 ?d_0061bd90@@YAXXZ,,0x0061BD90,179,game/gen_asm/d_006176a0.asm,matched,gen-dump;ghidra=FUN_00a1bd90
 ?d_00628330@@YAXXZ,,0x00628330,1,game/GameEngine/Source/GameClient/Rva00628330Noop.cpp,matched,carved one-byte ret body with no proven owner
@@ -173474,3 +173440,37 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva00064BF0@Rva00064BF0Tree@@QAE_NIPAVRva000643C0Value@@@Z,,0x00064BF0,483,game/GameEngine/Source/Common/Rva00064BF0Tree.cpp,matched,keyed Catmull-Rom curve lookup in a sorted tree;model=claude-opus-5-6;host=vm
 ?render006FB0B0@W3DParticleSystemManager@@UAEXAAVRenderInfoClass@@@Z,,0x006FB0B0,835,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DFXParticleSystemRva006FB0B0.cpp,matched,second particle pass draws the kind 6 systems; slot 12 of the table at VA 0x0112039C;model=claude-opus-5-6;host=vm
 ?rva006AEF20@MilesAudioManager@@QAEXPAVXfer@@PAVPlayingAudioRef@@PAUXferVersion@@@Z,,0x006AEF20,978,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006AEF20.cpp,matched,saves or loads one playing stream for MilesAudioManager::xfer;model=claude-opus-5-6;host=vm
+?Gen00061720@@YAIHI@Z,,0x00061720,381,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen00061900@@YAIHI@Z,,0x00061900,381,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen00061F00@@YAHHH@Z,,0x00061F00,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0006EF90@@YAHHH@Z,,0x0006EF90,215,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0006F0D0@@YAHHH@Z,,0x0006F0D0,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0006F200@@YAHHH@Z,,0x0006F200,215,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0006F330@@YAHHH@Z,,0x0006F330,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen00098C80@@YAHHH@Z,,0x00098C80,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen003859B0@@YAHHH@Z,,0x003859B0,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen00385AE0@@YAHHH@Z,,0x00385AE0,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen003C7780@@YAHHH@Z,,0x003C7780,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen003C78B0@@YAHHH@Z,,0x003C78B0,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen00525450@@YAHHH@Z,,0x00525450,219,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen00525590@@YAHHH@Z,,0x00525590,220,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen005256D0@@YAHHH@Z,,0x005256D0,219,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen00525800@@YAHHH@Z,,0x00525800,220,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0054BCA0@@YAHHH@Z,,0x0054BCA0,219,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0054BDD0@@YAHHH@Z,,0x0054BDD0,215,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0054BF00@@YAHHH@Z,,0x0054BF00,215,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0054C030@@YAHHH@Z,,0x0054C030,219,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0054C170@@YAHHH@Z,,0x0054C170,220,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0054C2B0@@YAHHH@Z,,0x0054C2B0,215,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0054C3E0@@YAHHH@Z,,0x0054C3E0,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0054C510@@YAHHH@Z,,0x0054C510,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0054C640@@YAHHH@Z,,0x0054C640,220,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0054C780@@YAHHH@Z,,0x0054C780,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0056C3F0@@YAHHH@Z,,0x0056C3F0,219,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0056C530@@YAHHH@Z,,0x0056C530,220,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0056C670@@YAHHH@Z,,0x0056C670,219,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0056C7A0@@YAHHH@Z,,0x0056C7A0,220,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0058C6C0@@YAHHH@Z,,0x0058C6C0,215,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0058C7F0@@YAHHH@Z,,0x0058C7F0,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen0058C920@@YAHHH@Z,,0x0058C920,216,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm
+?Gen00619540@@YAHHH@Z,,0x00619540,215,game/GameEngine/Source/Common/BigObfFallbacks.cpp,matched,post-compile re-encoding (tools/marker_reencode.py);model=claude-opus-5-6;host=vm

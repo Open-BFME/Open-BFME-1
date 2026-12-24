@@ -92583,3 +92583,14 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva0061E9C0@GameInfo@@QAEXH@Z,0x0001C78D,ILT thunk to the +0x48 setter 0x0061E9C0; called by 0x0068EF70
 ?assign00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called by 0x006AEF20
 ?setSeed@GameInfo@@QAEXI@Z,0x0001F4A6,ILT thunk to the +0x4C setter 0x0061E9D0; called by 0x0068EF70; tools/ilt_oracle.py confirms the name
+?rva00061710@Rva00061710Functor@@QAEHHH@Z,0x00008D69,empty functor called by the obfuscated hook fallbacks through its ILT thunk
+?rva0006CDD0@Rva0006CDD0Functor@@QAEHHH@Z,0x0002C92B,empty functor called by the obfuscated hook fallbacks through its ILT thunk
+?rva0006D5B0@Rva0006D5B0Functor@@QAEHHH@Z,0x0002EE1F,empty functor called by the obfuscated hook fallbacks through its ILT thunk
+?rva0006D980@Rva0006D980Functor@@QAEHHH@Z,0x0002DBA0,empty functor called by the obfuscated hook fallbacks through its ILT thunk
+?rva00523630@Rva00523630Functor@@QAEFFF@Z,0x00037952,empty functor called by the obfuscated hook fallbacks through its ILT thunk
+?rva0054AF20@Rva0054AF20Functor@@QAEFFF@Z,0x0002618E,empty functor called by the obfuscated hook fallbacks through its ILT thunk
+?rva00523E10@Rva00523E10Functor@@QAEFFF@Z,0x0002E9FB,empty functor called by the obfuscated hook fallbacks through its ILT thunk
+?rva00549BA0@Rva00549BA0Functor@@QAEFFF@Z,0x0003A6AC,empty functor called by the obfuscated hook fallbacks through its ILT thunk
+?rva005497C0@Rva005497C0Functor@@QAEHHH@Z,0x0004B1C3,empty functor called by the obfuscated hook fallbacks through its ILT thunk
+?rva0056B9E0@Rva0056B9E0Functor@@QAEFFF@Z,0x00019795,empty functor called by the obfuscated hook fallbacks through its ILT thunk
+?rva0058A060@Rva0058A060Functor@@QAEHHH@Z,0x0003CD99,empty functor called by the obfuscated hook fallbacks through its ILT thunk
