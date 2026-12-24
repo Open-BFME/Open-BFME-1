@@ -21887,7 +21887,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva0075B2E0@@YAIXZ,,0x0075B2E0,6,game/GameEngine/Source/Common/Rva0075B2E0GlobalDword.cpp,matched,Open-BFME5 exact clean C++ global dword load; identity remains address-derived
 ?Rva0075B8E0NoOp@@YAXXZ,,0x0075B8E0,1,game/GameEngine/Source/Common/Rva0075B8E0NoOp.cpp,matched,carved one-byte ret; address-derived identity
 ?Rva0075B8F0Noop@@YAXXZ,,0x0075B8F0,1,game/GameEngine/Source/Common/Rva0075B8F0Noop.cpp,matched,carved one-byte ret; address-derived identity
-?Rva0075C690CountSharedEdges@@YAHHPBURva0075C690PackedEntry@@PBHHH@Z,,0x0075C690,125,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva0075C690CountSharedEdges.cpp,matched,carved complete boundary; three calls in 0x00763AC0 prove count packed-entry remap and vertex-pair contract; address retained because helper has internal linkage
 ?Rva0075CF10Return@@YAXXZ,,0x0075CF10,1,game/GameEngine/Source/Common/Rva0075CF10Return.cpp,matched,Carved boundary proves an empty cdecl return body; address-derived name preserves the unknown owner
 ?Rva0075D130Noop@@YAXXZ,,0x0075D130,1,game/GameEngine/Source/Common/Rva0075D130Noop.cpp,matched,carved ret boundary; REL32 caller; Common neighbours Rva0075D120GetSelf and dup_0075d140 landed both sides
 ?Rva0075D180Noop@@YAXXZ,,0x0075D180,1,game/GameEngine/Source/Common/Rva0075D180Noop.cpp,matched,address-derived no-op; one-byte ret and sole thunk caller prove only the body shape
@@ -37803,7 +37802,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00755f70@@YAXXZ,,0x00755F70,2572,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00b55f70
 ?d_0075d0c0@@YAXXZ,,0x0075D0C0,1,game/GameEngine/Source/Common/Rva0075D0C0Noop.cpp,matched,carved ret boundary; address-derived identity
 ?d_0075f210@@YAXXZ,,0x0075F210,349,game/gen_asm/d_00753460.asm,matched,gen-dump;ghidra=FUN_00b5f210
-?d_00763ac0@@YAXXZ,,0x00763AC0,1500,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00b63ac0
 ?d_00765b70@@YAXXZ,,0x00765B70,473,game/gen_asm/d_0075fb90.asm,matched,gen-dump;ghidra=FUN_00b65b70
 ?d_00765fb0@@YAXXZ,,0x00765FB0,2190,game/gen_asm/d_0075fb90.asm,matched,gen-dump;ghidra=FUN_00b65fb0
 ?d_0076b980@@YAXXZ,,0x0076B980,953,game/gen_asm/d_00752a20.asm,matched,gen-dump;bounds=high
@@ -173470,3 +173468,5 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?rva008833C0@Rva008838F0Owner@@QAAXHPAXIPBDZZ,,0x008833C0,502,game/Libraries/Source/memorypool/memorypool_tracker_allocate.cpp,matched,Heap tracker record call; variadic cdecl owner method called by MemoryPool::_Allocate; siblings matched in memorypool_tracker_free.cpp;model=claude-opus-5-6;host=vm
 ?rva0078BD40@Rva00785FD0Renderer@@QAEXXZ,,0x0078BD40,641,game/Libraries/Source/WWVegas/WW3D2/Rva00785FD0RendererFlush.cpp,matched,Apt renderer batch flush: draws queued triangles then applies pending mode and texture changes; owner from the ILT 0x0001569F callers; donor BFME 2 0x00110CFE;model=claude-opus-5-6;host=vm
 ?rva00767FB0@W3DModelDraw@@UAEXPAVAsciiString@@H@Z,,0x00767FB0,639,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawListPermissions00767FB0.cpp,matched,W3DModelDraw virtual at slot 53: lists the two permission vectors as plus or minus names; address-derived method name; donor BFME 2 0x000BB4CE;model=claude-opus-5-6;host=vm
+?Rva0075C690CountSharedEdges@@YAHHHPBURva0075C690PackedEntry@@HPBH@Z,,0x0075C690,125,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva00763AC0MeshOutline.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00763ac0-mesh-outline.md;counts packed entries that contain both vertices; argument order proven by the three calls in 0x00763AC0; internal linkage;model=claude-opus-5-6;host=vm
+?rva00763AC0@Rva00763AC0@@QAEPAVGen00375590EntryStorage@@PAVRenderObjClass@@PAM@Z,,0x00763AC0,1500,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva00763AC0MeshOutline.cpp,matched,BFME 2 donor getPolygon; joins mesh edges used by one triangle into an outline;model=claude-opus-5-6;host=vm
