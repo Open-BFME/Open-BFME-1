@@ -44,12 +44,12 @@
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Upgrade/MaxHealthUpgradeModule.cpp
-// ??0MaxHealthUpgradeModuleData@@QAE@XZ present-unmatched
-MaxHealthUpgradeModuleData::MaxHealthUpgradeModuleData( void )
-{
-	m_addMaxHealth = 0.0f;
-	m_maxHealthChangeType = SAME_CURRENTHEALTH;
-}
+// ??0MaxHealthUpgradeModuleData@@QAE@XZ: retail body 0x002D6590 lives in game/GameEngine/Source/GameLogic/Object/Upgrade/MaxHealthUpgradeModule.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceMaxHealthUpgradeModuleDataVtable@@YAPAXPBVMaxHealthUpgradeModuleData@@@Z absent-from-retail
+void *forceMaxHealthUpgradeModuleDataVtable(const MaxHealthUpgradeModuleData *data) { return new MaxHealthUpgradeModuleData(*data); }
+// ?forceMaxHealthUpgradeAsciiStringVectorEnd@@YAPAXXZ absent-from-retail
+void *forceMaxHealthUpgradeAsciiStringVectorEnd(void) { std::vector<AsciiString>::iterator (std::vector<AsciiString>::*f)(void) = &std::vector<AsciiString>::end; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

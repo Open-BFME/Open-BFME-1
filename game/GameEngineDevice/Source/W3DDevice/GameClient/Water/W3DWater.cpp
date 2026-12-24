@@ -330,51 +330,10 @@ void WaterRenderObjClass::setupJbaWaterShader(void)
 //-------------------------------------------------------------------------------------------------
 /** Destructor. Releases w3d assets. */
 //-------------------------------------------------------------------------------------------------
-// ??1WaterRenderObjClass@@UAE@XZ present-unmatched
-WaterRenderObjClass::~WaterRenderObjClass(void)
-{
-	REF_PTR_RELEASE(m_meshVertexMaterialClass);
-	REF_PTR_RELEASE(m_vertexMaterialClass);
-	REF_PTR_RELEASE(m_meshLight);
-	REF_PTR_RELEASE(m_alphaClippingTexture);
-	REF_PTR_RELEASE (m_skyBox);
-
-	REF_PTR_RELEASE (m_riverTexture);
-	REF_PTR_RELEASE (m_whiteTexture);
-	REF_PTR_RELEASE (m_waterNoiseTexture);
-	REF_PTR_RELEASE (m_riverAlphaEdge);
-	REF_PTR_RELEASE (m_waterSparklesTexture);
-
-	Int i;
-
-	for(i=0; i<TIME_OF_DAY_COUNT; i++)
-	{	REF_PTR_RELEASE(m_settings[i].skyTexture);
-		REF_PTR_RELEASE(m_settings[i].waterTexture);
-	}
-
-	i=NUM_BUMP_FRAMES;
-	while (i--)
-	{	SAFE_RELEASE( m_pBumpTexture[i]);
-		SAFE_RELEASE( m_pBumpTexture2[i]);
-	}
-
-	if (m_meshData)
-		delete [] m_meshData;
-	m_meshData = NULL;
-	m_meshDataSize = 0;
-
-	//Release strings allocated inside global water settings.
-	for  (i=0; i<TIME_OF_DAY_COUNT; i++)
-	{	WaterSettings[i].m_skyTextureFile.clear();
-		WaterSettings[i].m_waterTextureFile.clear();
-	}
-	((WaterTransparencySetting*)TheWaterTransparency.getNonOverloadedPointer())->deleteInstance();
-	TheWaterTransparency = NULL;
-	ReleaseResources();
-
-	if (m_waterTrackSystem)
-		delete m_waterTrackSystem;
-}
+// ??1WaterRenderObjClass@@UAE@XZ: retail body 0x007A5D10 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Water/WaterRenderObjVirtualDestructor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceDeleteWaterTracksRenderSystem@@YAXPAVWaterTracksRenderSystem@@@Z absent-from-retail
+void forceDeleteWaterTracksRenderSystem( WaterTracksRenderSystem *p ) { delete p; }
 
 //-------------------------------------------------------------------------------------------------
 /** Constructor. Just nulls out some variables. */
@@ -2095,43 +2054,7 @@ static Real wobble(Real baseV, Real offset, Bool wobble)
 }
 
 /**Utility function used to query water heights in a manner that works in both RTS and WB.*/
-// ?getWaterHeight@WaterRenderObjClass@@QAEMMM@Z present-unmatched
-Real WaterRenderObjClass::getWaterHeight(Real x, Real y)
-{
-	const WaterHandle *waterHandle = NULL;
-	Real waterZ = 0.0f;
-	ICoord3D iLoc;
-
-	iLoc.x = REAL_TO_INT_FLOOR( x + 0.5f );
-	iLoc.y = REAL_TO_INT_FLOOR( y + 0.5f );
-	iLoc.z = 0;
-
-	for( PolygonTrigger *pTrig = PolygonTrigger::getFirstPolygonTrigger(); pTrig; pTrig = pTrig->getNext() ) 
-	{
-
-		if( !pTrig->isWaterArea() ) 
-			continue;
-
-		// See if point is in a water area
-		if( pTrig->pointInTrigger( iLoc ) ) 
-		{
-
-			if( pTrig->getPoint( 0 )->z >= waterZ )
-			{
-
-				waterZ = pTrig->getPoint( 0 )->z;
-				waterHandle = pTrig->getWaterHandle();
-
-			}  // end if
-
-		}  // end if
-
-	}  // end for
-
-	if (waterHandle)
-		return waterHandle->m_polygon->getPoint( 0 )->z;
-	return INVALID_WATER_HEIGHT;	//point not underwater
-}
+// ?getWaterHeight@WaterRenderObjClass@@QAEMMM@Z: retail body 0x007A4B40 lives in game/masm_dumps/Rva007A4B40WaterHeight.asm; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //Draw a many sided river polygon.

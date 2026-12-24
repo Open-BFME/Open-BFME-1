@@ -2042,20 +2042,7 @@ void MapTransferLoadScreen::update( Int percent )
 
 // ?processProgress@MapTransferLoadScreen@@QAEXHHVAsciiString@@@Z: retail body 0x004912F0 lives in game/GameEngine/Source/GameClient/GUI/MapTransferLoadScreenProcessProgress.cpp; the Zero Hour body here was a second strong definition.
 
-// ?processTimeout@MapTransferLoadScreen@@ present-unmatched
-void MapTransferLoadScreen::processTimeout(Int secondsLeft)
-{
-	if (m_oldTimeout == secondsLeft)
-		return;
-	m_oldTimeout = secondsLeft;
-
-	if (m_timeoutText)
-	{
-		UnicodeString txt;
-		txt.format(TheGameText->fetch("MapTransfer:Timeout"), (secondsLeft/60), (secondsLeft%60));
-		GadgetStaticTextSetText(m_timeoutText, txt);
-	}
-}
+// ?processTimeout@MapTransferLoadScreen@@QAEXH@Z: retail body 0x004913D0 lives in game/GameEngine/Source/GameClient/GUI/MapTransferLoadScreen_processTimeoutMethodThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/MapTransferLoadScreenSetCurrentFilenameThunk.cpp
 // ?setCurrentFilename@MapTransferLoadScreen@@QAEXVAsciiString@@@Z: retail body 0x00491FA0 lives in game/GameEngine/Source/GameClient/GUI/MapTransferLoadScreenSetCurrentFilenameThunk.cpp; the Zero Hour body here was a second strong definition.
