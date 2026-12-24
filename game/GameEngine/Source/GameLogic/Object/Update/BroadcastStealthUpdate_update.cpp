@@ -1,13 +1,10 @@
 // ?update@BroadcastStealthUpdate@@UAE?AW4UpdateSleepTime@@XZ
-// partial score=0.9926 date=2026-10-15
-// ?update@BroadcastStealthUpdate@@UAE?AW4UpdateSleepTime@@XZ
-// partial score=0.9926 date=2026-10-15 (6 bytes: ESI/EDI swap in the final iterator release)
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // stlport
 //
 // Retail RVA 0x00289E50, 806 bytes (0x326): the complete object ends at the
 // `ret` at +0x325 and 0x0028A176 is int3 padding before the 16-aligned start
-// of the next body -- the ledger's 803 stops three bytes short, mid-`add esp`.
+// of the next body.
 //
 // IDENTITY: retail table 0x010BCB3C, installed by the named constructor
 // 0x00289880 at owner+0x10, slot 0.  Slot 1 of the same table is the matched
@@ -28,10 +25,6 @@
 // StealthDetectorUpdate::update (0x002AB690); retail destroys them right after
 // bfmeForwardWideC (EH state 5).  The find runs before the self test, and the
 // null/remove branches step the iterator back (`--it`) as retail does.
-// Residue: retail keeps the return value in ESI and the released payload in
-// EDI; this source swaps them (+0x2B6, +0x2D7, +0x302, +0x312).  Return,
-// destructor, accessor, declaration-order and rotation_sweep spellings did
-// not move it.
 
 #define _STLP_USE_STATIC_LIB 1
 #define _STLP_NO_EXCEPTIONS 1
@@ -47,12 +40,7 @@ typedef int Int;
 typedef unsigned int UnsignedInt;
 typedef float Real;
 
-struct Coord3D
-{
-	Real x;
-	Real y;
-	Real z;
-};
+#include "../../../../../Libraries/Include/Lib/Coord3D.h"
 
 enum UpdateSleepTime
 {
@@ -204,7 +192,10 @@ struct BfmeWideResult
 
 	Object *next()
 	{
-		if (value->current == value->entries.end())
+		// Named end and current pointers keep retail's register order.
+		Rva0025ED50Entry *last = value->entries.end();
+		Rva0025ED50Entry *here = value->current;
+		if (here == last)
 			return 0;
 		return (value->current++)->object;
 	}
@@ -263,7 +254,6 @@ private:
 	Int m_broadcastObjectCount;				// +0x2C
 };
 
-// ?update@BroadcastStealthUpdate@@UAE?AW4UpdateSleepTime@@XZ
 UpdateSleepTime BroadcastStealthUpdate::update()
 {
 	const ModuleData *data = m_moduleData;
@@ -324,5 +314,9 @@ UpdateSleepTime BroadcastStealthUpdate::update()
 		OBJECT_FLAG_190(target) = 0;
 	}
 
-	return (UpdateSleepTime)m_moduleData->m_sleepTime;
+	const ModuleData *sleepData = m_moduleData;
+	Int sleepTime = sleepData->m_sleepTime;
+	if (!sleepData)
+		return UPDATE_SLEEP_NONE;
+	return (UpdateSleepTime)sleepTime;
 }

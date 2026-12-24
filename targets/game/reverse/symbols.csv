@@ -87448,6 +87448,7 @@ name,address,notes
 ?reloadAmmo@Weapon@@QAEXPBVObject@@@Z,0x00033C03,Open-BFME5 ILT thunk fronting body 0x001E9DE0 (pushes 0 to reloadWithBonus)
 ?remove003C4FF0@DistanceUpdate003C5990@@QAEXPAUPointerVector003C5990@@PAUDistanceNode003C5990@@@Z,0x003C4FF0,Address-derived ABI spelling; actual body address; 003C5A40 and 003C5A49 load ecx=edi and push node then vector; independently decoded callee ignores ecx and ret 8; matched remove body proves semantics
 ?remove008A1C20@Manager008C3F10@@QAEXPAVRva008C3F10Value@@@Z,0x008A1C20,opaque manager helper; 008C3F10+0114 REL32 decodes to 008A1C20 with ECX retained from global manager and this pushed; target entry saves ECX and reads +1234; terminal +00C1 ret4; independent full-body bank targets/game/reverse/attempts/0x008a1c20.cpp
+?remove@?$list@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAEXABQAVObject@@@Z,0x00031525,ILT thunk to the matched list remove body 0x0022B6D0; BroadcastStealthUpdate::update 0x00289E50 calls it on the Object pointer list at owner+0x28; name order confirmed by ilt_oracle
 ?remove@?$list@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@QAEXABW4ObjectID@@@Z,0x0003B5AC,ILT thunk to already-matched body 0x000F8910; TunnelTracker::onTunnelDestroyed m_tunnelIDs.remove call
 ?remove@AIGroup@@QAE_NPAVObject@@@Z,0x00151800,callee pin from Object.cpp leaveGroup REL32 site
 ?remove@BfmeRvaBA00View@@QAEXPAVBfmeRvaBA00Object@@@Z,0x00041E34,assigned-body helper for Rva0024BA00
