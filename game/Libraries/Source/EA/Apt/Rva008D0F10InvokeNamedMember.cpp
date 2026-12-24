@@ -151,7 +151,8 @@ struct Rva008D0F10Context {
     Rva8CD130Value *m_global;
 };
 extern Rva8CD130Value *g_bfmeFallbackDB;
-extern Rva8CD130Value *g_rva013379C0Value;
+class Rva89ACB0Holder;
+extern Rva89ACB0Holder *g_Va013379C0;
 int bfmeCompareVSC(const char *, const char *);
 __forceinline bool Rva8CD130String::is(const char *other) const { return bfmeCompareVSC(text(), other) == 0; }
 
@@ -250,7 +251,7 @@ void rva008D0F10InvokeNamedMember(Rva008AE770Stack *state, Rva008D0F10Context *c
             stayAlive = true;
         }
         if (object->rva00899C20()) {
-            if (object == g_rva013379C0Value) object = state->m_frames[state->m_frameCount - 2];
+            if (object == reinterpret_cast<Rva8CD130Value *>(g_Va013379C0)) object = state->m_frames[state->m_frameCount - 2];
             if (object == context->m_global) {
                 if (fn->is(0x0a)) {
                     if (fn->slot4c() == 1) {
