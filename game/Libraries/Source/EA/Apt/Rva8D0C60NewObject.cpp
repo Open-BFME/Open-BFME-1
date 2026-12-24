@@ -4,7 +4,7 @@
 // of the opcode table based at 0x00ED5A68 (see
 // AptActionInterpreterStoreRegister.cpp), at 0x00ED5B68.  The class name on
 // top of the value stack and the argument count below it are popped, the
-// object is built through the same Rva8D0D80State::create helper the landed
+// object is built through the same AptActionInterpreter::_createObject the landed
 // InitObject handler (Rva8D0D80BuildObject.cpp, 0x008D0D80) uses, and the
 // result -- or the fallback value when creation fails -- is pushed.  Layout
 // below is that file's.
@@ -81,10 +81,18 @@ public:
 	Rva8D0D80Table m_table;
 };
 
+class AptValue;
+class AptObject;
+// Retail 0x008D0080, Apt/Rva008D0080CreateObject.cpp.
+class AptActionInterpreter
+{
+public:
+	AptObject *_createObject(AptValue *, AptValue *, const EAStringC *, int, bool);
+};
+
 class Rva8D0D80State
 {
 public:
-	Rva8D0D80Result *create(void *, void *, void *, int, int);
 	void popValues(int count);
 	int m_count;
 	int m_unused;
@@ -114,8 +122,9 @@ void rva8D0C60NewObject(Rva8D0D80State *state, Rva8D0D80Context *context)
 	}
 	state->m_count -= 2;
 
-	Rva8D0D80Result *result = state->create(context->m_owner, context->m_scope,
-		&name, count, 1);
+	Rva8D0D80Result *result = reinterpret_cast<Rva8D0D80Result *>(
+		reinterpret_cast<AptActionInterpreter *>(state)->_createObject((AptValue *)context->m_owner,
+			(AptValue *)context->m_scope, (const EAStringC *)&name, count, true));
 	if (result != 0)
 	{
 		state->m_stack[state->m_count++] = result;
