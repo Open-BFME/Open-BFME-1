@@ -37816,7 +37816,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00732130@@YAXXZ,,0x00732130,672,game/gen_asm/d_0072b580.asm,matched,gen-dump;ghidra=FUN_00b32130
 ?d_00734cb0@@YAXXZ,,0x00734CB0,3285,game/gen_asm/d_006e2ac0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00b34cb0
 ?d_00739d90@@YAXXZ,,0x00739D90,14,game/GameEngine/Source/Common/VirtualSlot5CallThunk.cpp,matched,object-symbol=?invokeAndSet@VirtualSlot3FlagThunk@@QAEXXZ;Open-BFME5 clean C++ virtual slot three invoke and flag
-?d_0073e050@@YAXXZ,,0x0073E050,5126,game/gen_asm/d_0073e050.asm,matched,gen-dump;ghidra=FUN_00b3e050
 ?d_00747940@@YAXXZ,,0x00747940,180,game/gen_asm/d_00745b10.asm,matched,gen-dump;ghidra=FUN_00b47940
 ?d_0074cdd0@@YAXXZ,,0x0074CDD0,271,game/gen_asm/d_00745b10.asm,matched,gen-dump;ghidra=FUN_00b4cdd0
 ?d_0074d6d0@@YAXXZ,,0x0074D6D0,1,game/GameEngine/Source/Common/Rva0074D6D0TinyBody.cpp,matched,one-byte carved return at a proven ret boundary
@@ -173467,6 +173466,7 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?Render@DX8TextureCategoryClass@@QAEXXZ,,0x00948BD0,4397,game/Libraries/Source/WWVegas/WW3D2/DX8TextureCategoryRender.cpp,matched,Zero Hour dx8renderer.cpp body reconciled to retail; called by Render at 0x00949EA0;model=claude-opus-5-6;host=vm
 ?render@Rva0090FEE0Renderer@@QAEXI@Z,,0x0090FEE0,3619,game/Libraries/Source/WWVegas/WW3D2/Rva0090FEE0Render.cpp,matched,quad renderer over four shared buffers; port of the Open BFME 2 body at 0x00177860; class name address-derived;model=claude-opus-5-6;host=vm
 ?rva004C1C30@Rva004C1B60Adapter@@UAEXAAVUnicodeString@@000@Z,,0x004C1C30,4289,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarRva004C1C30.cpp,matched,help box text; slot 3 of adapter vtable 0x010FD964 through ILT 0x0000AC9F; four output strings from caller 0x004C1320; ea-name-disputed=the body receives a Rva004C1B60Adapter and returns through four references; no source object is created;model=claude-opus-5-6;host=vm
+?draw@W3DView@@UAEXXZ,,0x0073E050,5129,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewDrawBfme.cpp,matched,BFME 2 donor W3DViewDraw.cpp plus Zero Hour W3DView::draw; vtable 0x01121764 slot 12 via ILT 0x0002BD5A; thunk order CONFIRMED;model=claude-opus-5-6;host=vm
 ?dup_000BBE70@@YAXXZ,,0x000BBE70,265,game/GameEngine/Source/Common/Rva0039C8C0UniqueInteger.cpp,matched,object-symbol=?_M_insert_overflow@?$vector@HV?$allocator@H@_STL@@@_STL@@IAEXPAHABHABU__true_type@2@I_N@Z;C++ alias;ICF twin of the vector<int> overflow body reached through ILT 0x0003B075
 ?dup_00032FD3@@YAXXZ,,0x00032FD3,5,game/gen_small/thunks_024.cpp,matched,gen-thunk;object-symbol=??1?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@XZ;C++ alias;ILT thunk to the 124B set<int> tree destructor at 0x006360C0
 ?winSetOwner@GameWindow@@QAEHPAV1@@Z,,0x00478D80,22,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,object-symbol=?winSetOwner@GameWindow@@QAEHPAV1@@Z;C++ alias;retail owner setter reached through ILT 0x00047230; BFME_WIN_AT +0x44 spelling matches winGetOwner
