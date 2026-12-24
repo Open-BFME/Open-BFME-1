@@ -3018,13 +3018,10 @@ void PathfindLayer::classifyWallMapCell( Int i, Int j , PathfindCell *cell, Obje
 
 //----------------------- Pathfinder ---------------------------------------
 
-// ??0Pathfinder@@QAE@XZ present-unmatched
-Pathfinder::Pathfinder( void ) :m_map(NULL)
-{
-	debugPath = NULL;
-	PathfindCellInfo::allocateCellInfos();
-	reset();
-}
+// The Zero Hour body removed below was the only emitter of these inline rows; keep them emitted.
+// ?forcePathfindServicesInterfaceCtor@@YAXPAX@Z absent-from-retail
+void forcePathfindServicesInterfaceCtor(void *p) { ((PathfindServicesInterface *)p)->PathfindServicesInterface::PathfindServicesInterface(); }
+// ??0Pathfinder@@QAE@XZ: retail body 0x003DE6E0 lives in game/GameEngine/Source/GameLogic/AI/PathfinderConstructor.cpp; the Zero Hour body here was a second strong definition.
 
 // ??1Pathfinder@@QAE@XZ present-unmatched
 Pathfinder::~Pathfinder( void )

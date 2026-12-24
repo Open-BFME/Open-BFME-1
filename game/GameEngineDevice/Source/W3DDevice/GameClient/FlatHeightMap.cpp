@@ -401,45 +401,7 @@ rendered portion of the terrain.  Only a 96x96 section is rendered at any time,
 even though maps can be up to 1024x1024.  This function determines which subset
 is rendered. */
 //=============================================================================
-// ?updateCenter@FlatHeightMapRenderObjClass@@ present-unmatched
-void FlatHeightMapRenderObjClass::updateCenter(CameraClass *camera , RefRenderObjListIterator *pLightsIterator)
-{
-#ifdef DO_UNIT_TIMINGS
-#pragma MESSAGE("*** WARNING *** DOING DO_UNIT_TIMINGS!!!!")
-	return;
-#endif
-	BaseHeightMapRenderObjClass::updateCenter(camera, pLightsIterator);
-	m_needFullUpdate = false;
-	Int i, j;
-	Int culled = 0;
-	static Int prevCulled = 0;
-	Int t2X = 0;
-	static Int prevT2X = 0;
-	Int t4X = 0;
-	static Int prevT4X = 0;
-	for	(i=0; i<m_tilesWidth; i++) {
-		for (j=0; j<m_tilesHeight; j++) {
-			W3DTerrainBackground *tile = m_tiles+j*m_tilesWidth+i;
-			tile->updateCenter(camera);
-			if (tile->isCulled()) {
-				culled++;
-			}
-			Int tx = tile->getTexMultiplier();
-			if (tx==4) {
-				t4X++;
-			} else if (tx==2) {
-				t2X++;
-			}
-		}
-	}
-	if (culled!=prevCulled || t4X!=prevT4X || t2X!=prevT2X) {
-		DEBUG_LOG(("%d of %d culled, %d 4X, %d 2X.\n", culled, m_numTiles, t4X, t2X));
-		prevCulled = culled;
-		prevT2X = t2X;
-		prevT4X = t4X;
-	}
-	m_updateState = STATE_MOVING;
-}
+// ?updateCenter@FlatHeightMapRenderObjClass@@UAEXPAVCameraClass@@PAV?$RefMultiListIterator@VRenderObjClass@@@@@Z: retail body 0x006D2A00 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/FlatHeightMapUpdateCenter.cpp; the Zero Hour body here was a second strong definition.
 
 //=============================================================================
 // FlatHeightMapRenderObjClass::Render

@@ -111,25 +111,7 @@ void W3DRopeDraw::buildSegments()
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/W3DRopeDrawDestructorThunk.cpp
-// ?tossSegments@W3DRopeDraw@@AAEXXZ present-unmatched
-void W3DRopeDraw::tossSegments()
-{
-	// remove tracer from the scene and delete
-	for (std::vector<SegInfo>::iterator it = m_segments.begin(); it != m_segments.end(); ++it)
-	{
-		if (it->line)
-		{
-			W3DDisplay::m_3DScene->Remove_Render_Object(it->line);
-			REF_PTR_RELEASE((it->line));
-		}
-		if (it->softLine)
-		{
-			W3DDisplay::m_3DScene->Remove_Render_Object(it->softLine);
-			REF_PTR_RELEASE((it->softLine));
-		}
-	}
-	m_segments.clear();
-}
+// ?tossSegments@W3DRopeDraw@@AAEXXZ: retail body 0x0075A660 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DRopeDrawDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 
 //-------------------------------------------------------------------------------------------------
@@ -241,61 +223,7 @@ void W3DRopeDraw::crc( Xfer *xfer )
 	* 1: Initial version */
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/W3DRopeDrawDestructorThunk.cpp
-// ?xfer@W3DRopeDraw@@MAEXPAVXfer@@@Z present-unmatched
-void W3DRopeDraw::xfer( Xfer *xfer )
-{
-
-	// version
-	const XferVersion currentVersion = 1;
-	XferVersion version = currentVersion;
-	xfer->xferVersion( &version, currentVersion );
-
-	// extend base class
-	DrawModule::xfer( xfer );
-
-	// m_segments is not saved
-
-	// cur len
-	xfer->xferReal( &m_curLen );
-
-	// max len
-	xfer->xferReal( &m_maxLen );
-
-	// width
-	xfer->xferReal( &m_width );
-
-	// color
-	xfer->xferRGBColor( &m_color );
-
-	// cur speed
-	xfer->xferReal( &m_curSpeed );
-
-	// max speed
-	xfer->xferReal( &m_maxSpeed );
-
-	// acceleration
-	xfer->xferReal( &m_accel );
-
-	// wobble len
-	xfer->xferReal( &m_wobbleLen );
-
-	// wobble amp
-	xfer->xferReal( &m_wobbleAmp );
-
-	// wobble rate
-	xfer->xferReal( &m_wobbleRate );
-
-	// current wobble phase
-	xfer->xferReal( &m_curWobblePhase );
-
-	// cur Z offset
-	xfer->xferReal( &m_curZOffset );
-
-	if (xfer->getXferMode() == XFER_LOAD)
-		tossSegments();
-
-
-}  // end xfer
+// ?xfer@W3DRopeDraw@@MAEXPAVXfer@@@Z: retail body 0x0075A7F0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DRopeDrawDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Load post process */

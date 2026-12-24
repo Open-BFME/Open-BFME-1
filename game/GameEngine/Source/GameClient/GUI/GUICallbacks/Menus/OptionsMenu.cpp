@@ -288,13 +288,7 @@ void OptionPreferences::setOnlineIPAddress( AsciiString IP )
 	slot = IP;
 }
 
-// ?setOnlineIPAddress@OptionPreferences@@QAEXI@Z present-unmatched
-void OptionPreferences::setOnlineIPAddress( UnsignedInt IP )
-{
-	AsciiString tmp;
-	tmp.format("%d.%d.%d.%d", ((IP & 0xff000000) >> 24), ((IP & 0xff0000) >> 16), ((IP & 0xff00) >> 8), (IP & 0xff));
-	(*this)["GameSpyIPAddress"] = tmp;
-}
+// ?setOnlineIPAddress@OptionPreferences@@QAEXI@Z: retail body 0x00092710 lives in game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/OptionPreferences_setLANIPAddress_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ?getAlternateMouseModeEnabled@OptionPreferences@@QAE_NXZ present-unmatched
 Bool OptionPreferences::getAlternateMouseModeEnabled(void)
