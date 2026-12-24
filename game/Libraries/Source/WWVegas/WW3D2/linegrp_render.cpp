@@ -1,5 +1,3 @@
-// ?Render@LineGroupClass@@QAEXAAVRenderInfoClass@@@Z
-// partial score=0.9924 date=2026-12-13
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/Wwutil /Igame/Libraries/Source/WWVegas/WWDownload /Igame/Libraries/Source/Compression /Igame/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/shims/sweep
 // BFME renamed GeneralsMD Matrix4x4 -> Matrix4; neutralize the old name in this TU.
 #define Matrix4x4 Matrix4
@@ -53,9 +51,7 @@ class CameraClass;
 #include "camera.h"
 #include "dx8indexbuffer.h"
 #include "dx8vertexbuffer.h"
-// The retail five-argument sorting callee receives a 12-byte center,
-// independently witnessed by the 0x009037D0 wrapper and its accesses at
-// 0x0093B340. This local ABI view avoids the legacy SphereClass declaration.
+#include "sortingrenderer.h"
 
 // Line groups are a rendering primitive similar to point groups
 // They are tetrahedra which are aligned with the view plane with their centers
@@ -94,37 +90,33 @@ public:
 
 extern void BoxSetTexture(unsigned stage,TextureBaseClass *& texture);
 
-struct Rva0093B340Center
+// The five-argument Insert_Triangles (0x0093B340) reads only a 12-byte centre,
+// as its wrapper 0x009037D0 also shows; SphereClass here is the older, larger one.
+struct SortCenter
 {
- float X, Y, Z;
- Rva0093B340Center() : X(0.0f), Y(0.0f), Z(0.0f) {}
+	float X, Y, Z;
+	SortCenter() : X(0.0f), Y(0.0f), Z(0.0f) {}
 };
-extern void rva0093B340(const Rva0093B340Center &, unsigned short, unsigned short, unsigned short, unsigned short);
 static __forceinline void InsertLineGroupTriangles(unsigned short a, unsigned short b, unsigned short c, unsigned short d)
 {
- Rva0093B340Center center;
- rva0093B340(center,a,b,c,d);
+	SortCenter center;
+	SortingRendererClass::Insert_Triangles(reinterpret_cast<const SphereClass &>(center),a,b,c,d);
 }
 
-static __forceinline void TransformLineOffset(const Matrix3D & A,const Vector3 & in,Vector3 * out)
+// Emits nothing. MSVC orders the terms of the float sums in the offset loop of
+// Render by a number each symbol gets at first use, in steps that wrap; the
+// 28 symbols these locals take put the third row of the transform on the
+// other side of a wrap, which is where retail has it. What retail's own source
+// has at that place is unknown.
+static __forceinline void AdvanceSymbolNumbers()
 {
-	Vector3 tmp;
-	Vector3 * v;
-
-	// check for aliased parameters
-	if (out == &in) {
-		tmp = in;
-		v = &tmp;
-	} else {
-		v = (Vector3 *)&in;		// whats the right way to do this...
-	}
-
-	out->X = (A[0][0] * v->X + A[0][1] * v->Y + A[0][2] * v->Z + A[0][3]);
-	out->Y = (A[1][0] * v->X + A[1][1] * v->Y + A[1][2] * v->Z + A[1][3]);
-	float s1 = A[2][2] * v->Z + A[2][3]; out->Z = s1 + A[2][0] * v->X + A[2][1] * v->Y;
+	int z0 = 0; int z1 = 0; int z2 = 0; int z3 = 0; int z4 = 0; int z5 = 0; int z6 = 0;
+	int z7 = 0; int z8 = 0; int z9 = 0; int z10 = 0; int z11 = 0; int z12 = 0; int z13 = 0;
+	int z14 = 0; int z15 = 0; int z16 = 0; int z17 = 0; int z18 = 0; int z19 = 0; int z20 = 0;
+	int z21 = 0; int z22 = 0; int z23 = 0; int z24 = 0; int z25 = 0; int z26 = 0; int z27 = 0;
 }
 
-
+// ZH linegrp.cpp LineGroupClass::Render, retail 0x0098ED30 (4100 bytes).
 void	LineGroupClass::Render(RenderInfoClass &rinfo)
 {
 	int i;
@@ -192,12 +184,13 @@ void	LineGroupClass::Render(RenderInfoClass &rinfo)
 		xform_mat.Set_Translation(Vector3(0, 0, 0));
 		xform_mat.Get_Orthogonal_Inverse(xform_mat);
 		for (i = 0; i < 3; i++) {
-			TransformLineOffset(xform_mat, offset[i], &offset[i]);
+			Matrix3D::Transform_Vector(xform_mat, offset[i], &offset[i]);
 		}
 	} else {
 		DX8Wrapper::Set_Transform(D3DTS_VIEW, identity);
 	}
 	
+	AdvanceSymbolNumbers();
 	int num_tris=0;
 	int num_indices=0;
 	int num_vertices=0;
