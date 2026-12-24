@@ -6654,7 +6654,7 @@ void ScriptActions::doNamedSetTrainHeld( const AsciiString &locoName, const Bool
 //-------------------------------------------------------------------------------------------------
 /** Execute an action */
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsExecuteActionThunk.cpp
+// byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_executeAction.cpp
 // ?executeAction@ScriptActions@@UAEXPAVScriptAction@@@Z present-unmatched
 void ScriptActions::executeAction( ScriptAction *pAction )
 {
