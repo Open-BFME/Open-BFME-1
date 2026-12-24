@@ -22740,5 +22740,25 @@
   "after_sha256": "65b7c8a363fc2c19c7e3e523d0924e16198c166a5b794df5db848d4cbb840bce",
   "evidence": "targets/game/reverse/identity_evidence/0089e2b0-apt-string-replace-all.md",
   "reason": "Replace describes the behaviour and has no evidence; the existing pin at 0x0089E2B0 already uses the address"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002e22f0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaSpyData_xfer.cpp",
+  "old_name": "xfer",
+  "new_name": "rva002E22F0",
+  "before_sha256": "34ee0589eb290135416198634e702f8b564549ae5b9312cb6e5204203d3f6a06",
+  "after_sha256": "18f5da1469f576b50fa410c3b34f618626322df4dded1372d928a8931e0d571b",
+  "evidence": "targets/game/reverse/identity_evidence/002e22f0-lua-spy-data-xfer.md",
+  "reason": "Retail's incremental link table order contradicts the draft's name xfer on LuaSpyData; no other source names the member."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002e22f0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaSpyData_xfer.cpp",
+  "old_name": "LuaSpyRecord",
+  "new_name": "Rva002E1520Record",
+  "before_sha256": "34ee0589eb290135416198634e702f8b564549ae5b9312cb6e5204203d3f6a06",
+  "after_sha256": "18f5da1469f576b50fa410c3b34f618626322df4dded1372d928a8931e0d571b",
+  "evidence": "targets/game/reverse/identity_evidence/002e22f0-lua-spy-data-xfer.md",
+  "reason": "Retail's incremental link table order contradicts the draft's element name LuaSpyRecord in three vector instantiations."
  }
 ]
