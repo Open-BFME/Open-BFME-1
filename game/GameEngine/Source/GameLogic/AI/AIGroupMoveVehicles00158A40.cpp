@@ -1,12 +1,46 @@
-// ?friend_moveVehicleToPos@AIGroup@@AAE_NPBUCoord3D@@W4CommandSourceType@@@Z
-// partial score=0.5843949044585988 date=2026-09-23
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include
 // stlport
-// AIGroup 0x00158A40: Zero Hour algorithm with BFME instruction witnesses.
+//
+// Retail 0x00158A40, 3140 bytes: AIGroup moves its vehicles along the ground path
+// in two or three columns. Zero Hour's AIGroup::friend_moveVehicleToPos with the
+// BFME 1 layouts. The link order of its incremental-link thunk contradicts that
+// name, so the method keeps its address. Differences from Zero Hour: five column
+// counters, a wider column spacing, no clamp to the map, and a file and line
+// argument on updateGoal.
+//
+// dx and dy are the function's own variables in every loop, and Coord3D is
+// constructed member by member: both decide the registers.
+/*
+**	Command & Conquer Generals Zero Hour(tm)
+**	Copyright 2025 Electronic Arts Inc.
+**
+**	This program is free software: you can redistribute it and/or modify
+**	it under the terms of the GNU General Public License as published by
+**	the Free Software Foundation, either version 3 of the License, or
+**	(at your option) any later version.
+**
+**	This program is distributed in the hope that it will be useful,
+**	but WITHOUT ANY WARRANTY; without even the implied warranty of
+**	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**	GNU General Public License for more details.
+**
+**	You should have received a copy of the GNU General Public License
+**	along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
 #define _STLP_NO_EXCEPTIONS 1
 #include "Lib/BaseType.h"
 #include <list>
 #include <vector>
+
+// Coord3D is copied field by field here, not as a block.
+namespace _STL {
+template <> __forceinline void _Construct(Coord3D *p, const Coord3D &r)
+{
+	if (p) { p->x = r.x; p->y = r.y; p->z = r.z; }
+}
+}
+
 enum CommandSourceType { CMD_FROM_PLAYER = 0 };
 enum PathfindLayerEnum { LAYER_GROUND = 1 };
 enum IterOrderType { ITER_FASTEST, ITER_SORTED_NEAR_TO_FAR, ITER_SORTED_FAR_TO_NEAR };
@@ -29,8 +63,6 @@ enum AICommandType
 	AICMD_FOLLOW_WAYPOINT_PATH_EXACT	= 0x32,
 	AICMD_BFME_33						= 0x33
 };
-
-
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Damage.h
 struct DamageInfo
@@ -57,7 +89,6 @@ struct AICommandParms
 
 	AICommandParms(AICommandType cmd, CommandSourceType cmdSource);	// ILT 0x00030EA4
 };
-
 
 class AICommandInterface {
 public:
@@ -167,13 +198,11 @@ public:
  char rva008[0x18-8];
  Path *m_groundPath;
 private:
- Bool friend_moveVehicleToPos(const Coord3D *,CommandSourceType);
+ Bool moveVehiclesInColumns00158A40(const Coord3D *,CommandSourceType);
 };
 
-Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmdSource )
-
+Bool AIGroup::moveVehiclesInColumns00158A40( const Coord3D *pos, CommandSourceType cmdSource )
 {
-
 	if (m_groundPath==NULL) return false;
 
 	Real dx, dy;
@@ -186,25 +215,24 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 
 	Int numColumns = 2;
 
-
 	// Get the start & end vectors for the path.
 	Coord3D startPoint; startPoint.set(m_groundPath->getFirstNode()->getPosition());
 	Real farEnoughSqr = sqr(PATH_DIAMETER_IN_CELLS*PATHFIND_CELL_SIZE_F);
 	PathNode *startNode = NULL;
 	PathNode *node;
 	for (node = m_groundPath->getFirstNode(); node; node=node->getNextOptimized()) {
-		Real dx = node->getPosition()->x - startPoint.x;	
-		Real dy = node->getPosition()->y - startPoint.y;
+		dx = node->getPosition()->x - startPoint.x;
+		dy = node->getPosition()->y - startPoint.y;
 		if (dx*dx+dy*dy>farEnoughSqr) {
 			startNode = node;
 			break;
 		}
 	}
 	Coord3D endPoint; endPoint.set(m_groundPath->getLastNode()->getPosition());
-	PathNode *endNode = NULL;		
+	PathNode *endNode = NULL;
 	for (node = m_groundPath->getFirstNode(); node; node=node->getNextOptimized()) {
-		Real dx = node->getPosition()->x - endPoint.x;	
-		Real dy = node->getPosition()->y - endPoint.y;
+		dx = node->getPosition()->x - endPoint.x;
+		dy = node->getPosition()->y - endPoint.y;
 		if (dx*dx+dy*dy>farEnoughSqr) {
 			endNode = node;
 		}
@@ -217,7 +245,7 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 		m_groundPath = NULL;
 		return false;
 	}
-	
+
 	Coord2D startVector;
 	startVector.x = startNode->getPosition()->x - startPoint.x;
 	startVector.y = startNode->getPosition()->y - startPoint.y;
@@ -244,27 +272,27 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 	SimpleObjectIterator *iter = new SimpleObjectIterator;
 	SimpleObjectIterator *iter2 = new SimpleObjectIterator;
 	std::list<Object *>::iterator i;
-	for( i = m_memberList.begin(); i != m_memberList.end(); ++i )	
+	for( i = m_memberList.begin(); i != m_memberList.end(); ++i )
 	{
-		if ((*i)->isDisabledByType( DISABLED_HELD ) ) 
+		if ((*i)->isDisabledByType( DISABLED_HELD ) )
 		{
 			continue; // don't bother telling the occupants to move.
 		}
 		if( !(*i)->isKindOf( KINDOF_VEHICLE ) )
-		{	
+		{
 			continue;
 		}
 		if( (*i)->getAI()==NULL )
-		{	
+		{
 			continue;
 		}
 		if( !(*i)->getAI()->isDoingGroundMovement() )
-		{	
+		{
 			continue;
-		}	 
+		}
 		Coord3D unitPos; unitPos.set((*i)->getPosition());
 		TheAI->pathfinder()->removeGoal003E3D20(*i);
-		Real dx, dy;
+
 		dx = unitPos.x - center.x;
 		dy = unitPos.y - center.y;
 		// Sort by the dot product of normal.
@@ -284,7 +312,6 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 			useEndVector = true;
 		}
 	}
-
 
 	Object *theUnit;
 	if (useEndVector) {
@@ -324,19 +351,17 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 
 		ai->setTmpValue( (threeColumnDelta<<16)|(columnDelta&0x00ffff));
 		// Sort next pass by the dot product of start vector.
-		Real dx, dy;
 		dx = theUnit->getPosition()->x - center.x;
 		dy = theUnit->getPosition()->y - center.y;
-		Int adjust = 0;
-		iter2->insert(theUnit, adjust + dx*startVector.x + dy*startVector.y);
+		iter2->insert(theUnit, dx*startVector.x+dy*startVector.y);
 		curIndex++;
 
 	}
 
 	iter2->sort(ITER_SORTED_FAR_TO_NEAR);
 	// Even out columns by priority.
-	Int column2[3] = {0,0,0};	
-	Int column3[3] = {0,0,0};	
+	Int column2[3] = {0,0,0};
+	Int column3[3] = {0,0,0};
 	{
 		for (theUnit = iter2->first(); theUnit; theUnit = iter2->next())
 		{
@@ -391,9 +416,6 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 		}
 	}
 
-
-
-
 	curIndex = 0;
 	Int columnFactor[5] = {0,0,0,0,0};
 	PathfindLayerEnum layer = TheTerrainLogic->getLayerForDestination(0,pos);
@@ -403,8 +425,8 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 		Int tmp = ai->getTmpValue();
 		Int threeColumnDelta = tmp>>16;
 		Int columnDelta = (Short)(tmp & 0xFFFF);
- 		Int factor[2]; factor[0] = columnFactor[threeColumnDelta+2];
-		columnFactor[threeColumnDelta+2] = factor[0]+1;
+		Int factor = columnFactor[threeColumnDelta+2];
+		columnFactor[threeColumnDelta+2] = factor+1;
 
 		std::vector<Coord3D> path;
 		PathNode *node = startNode;
@@ -415,8 +437,8 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 			PathNode *tmpNode;
 			PathNode *nextNode=NULL;
 			for (tmpNode = node->getNextOptimized(); tmpNode; tmpNode=tmpNode->getNextOptimized()) {
-				Real dx = tmpNode->getPosition()->x - dest.x;	
-				Real dy = tmpNode->getPosition()->y - dest.y;
+				dx = tmpNode->getPosition()->x - dest.x;
+				dy = tmpNode->getPosition()->y - dest.y;
 				if (dx*dx+dy*dy>farEnoughSqr) {
 					nextNode = tmpNode;
 					break;
@@ -433,9 +455,10 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 			cornerVector.y = nextNode->getPosition()->y - previousNode->getPosition()->y;
 
 			Real offset = PATHFIND_CELL_SIZE_F*1.5f;
-			dest.x += offset * columnDelta * cornerVectorNormal.x;
-			dest.y += offset * columnDelta * cornerVectorNormal.y;
- 			if (factor[0]&1) {
+			dx = offset * columnDelta;
+			dest.x += dx*cornerVectorNormal.x;
+			dest.y += dx*cornerVectorNormal.y;
+ 			if (factor&1) {
 				dest.x += 0.5f*PATHFIND_CELL_SIZE_F * cornerVectorNormal.x;
 				dest.y += 0.5f*PATHFIND_CELL_SIZE_F * cornerVectorNormal.y;
 			} else {
@@ -455,8 +478,8 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 			node=node->getNextOptimized();
 
 			for (tmpNode = previousNode->getNextOptimized(); tmpNode && tmpNode!=node; tmpNode=tmpNode->getNextOptimized()) {
-				Real dx = tmpNode->getPosition()->x - node->getPosition()->x;	
-				Real dy = tmpNode->getPosition()->y - node->getPosition()->y;
+				dx = tmpNode->getPosition()->x - node->getPosition()->x;
+				dy = tmpNode->getPosition()->y - node->getPosition()->y;
 				if (dx*dx+dy*dy>farEnoughSqr) {
 					previousNode = tmpNode;
 				}
@@ -472,12 +495,12 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 		}
 		dest.x += offset * threeColumnDelta * endVectorNormal.x;
 		dest.y += offset * threeColumnDelta * endVectorNormal.y;
-		if (factor[0]&1) {
+		if (factor&1) {
 			dest.x += PATHFIND_CELL_SIZE_F * endVectorNormal.x;
 			dest.y += PATHFIND_CELL_SIZE_F * endVectorNormal.y;
 		}
-		dest.x -= factor[0]*offset*endVector.x;
-		dest.y -= factor[0]*offset*endVector.y;
+		dest.x -= factor*offset*endVector.x;
+		dest.y -= factor*offset*endVector.y;
 		dest.z = TheTerrainLogic->getLayerHeight( dest.x, dest.y, layer, 0, true );
 
 		while (path.size()>0) {
@@ -494,7 +517,7 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 			}
 		}
 		TheAI->pathfinder()->adjustDestination(theUnit, *ai->getLocomotorSet(), &dest, NULL);
-		TheAI->pathfinder()->updateGoal(theUnit, &dest, LAYER_GROUND, (const char *)0x01095f44, 0x6b4);
+		TheAI->pathfinder()->updateGoal(theUnit, &dest, LAYER_GROUND, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIGroup.cpp", 1716);
 		path.push_back(dest);
 		ai->aiFollowPath( &path, NULL, cmdSource );
 	}
@@ -503,7 +526,9 @@ Bool AIGroup::friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmd
 	return true;
 }
 
-
+// Both bodies are matched elsewhere. The compiler has to see that they do not keep
+// the addresses they are given.
+// ?getCenter@AIGroup@@QAE_NPAUCoord3D@@@Z present-unmatched
 bool AIGroup::getCenter( Coord3D *center )
 {
 	int count = 0;
@@ -513,8 +538,8 @@ bool AIGroup::getCenter( Coord3D *center )
 
 	std::list<Object *>::iterator i;
 	for( i = m_memberList.begin(); i != m_memberList.end(); ++i )
-	{													 
-		if( (*i)->isDisabledByType( 3) ) 
+	{
+		if( (*i)->isDisabledByType( 3) )
 		{
 			continue; // don't bother counting riders in the center calculation.
 		}
@@ -535,13 +560,13 @@ bool AIGroup::getCenter( Coord3D *center )
 		/*
 			if there are no AIs (eg, the team consists of a faction bldg), we can get here.
 
-			This was originally used to offset the centers of objects moving (still used for that) and non-ais can't move.  
+			This was originally used to offset the centers of objects moving (still used for that) and non-ais can't move.
 			So if you have a mix of ai's & not ai's, you want just the ais.
 			But it seems reasonable that if there are no ai's, it returns the center of the other stuff.  Cause they won't be moving anyway.
 		*/
 		for( i = m_memberList.begin(); i != m_memberList.end(); ++i )
 		{
-			if( (*i)->isDisabledByType( 3) ) 
+			if( (*i)->isDisabledByType( 3) )
 			{
 				continue; // don't bother counting riders in the center calculation.
 			}
@@ -560,7 +585,7 @@ bool AIGroup::getCenter( Coord3D *center )
 	return count > 0;
 }
 
-
+// ?aiBfmeCommand9FollowPath@AICommandInterface@@QAEXPBV?$vector@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@PAVObject@@W4CommandSourceType@@@Z present-unmatched
 void AICommandInterface::aiBfmeCommand9FollowPath( const _STL::vector<Coord3D> *path, Object *ignoreObject, CommandSourceType cmdSource )
 {
 	AICommandParms parms(AICMD_BFME_9, cmdSource);
@@ -568,4 +593,3 @@ void AICommandInterface::aiBfmeCommand9FollowPath( const _STL::vector<Coord3D> *
 	parms.m_obj = ignoreObject;
 	aiDoCommand(&parms);
 }
-
