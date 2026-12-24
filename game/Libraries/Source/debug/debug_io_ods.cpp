@@ -46,11 +46,10 @@ void DebugIOOds::Write(StringType type, const char *src, const char *str)
     OutputDebugString(str);
 }
 
-// ?Create@DebugIOOds@@SAPAVDebugIOInterface@@XZ present-unmatched
-DebugIOInterface *DebugIOOds::Create(void)
-{
-  return new (DebugAllocMemory(sizeof(DebugIOOds))) DebugIOOds();
-}
+// ?Create@DebugIOOds@@SAPAVDebugIOInterface@@XZ: retail body 0x0088FA10 lives in game/Libraries/Source/debug/DebugIOOds_Create.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// ?forceDebugIOOdsVtable@@YAPAVDebugIOInterface@@PAX@Z absent-from-retail
+DebugIOInterface *forceDebugIOOdsVtable(void *memory) { return new (memory) DebugIOOds(); }
 
 void DebugIOOds::Delete(void)
 {

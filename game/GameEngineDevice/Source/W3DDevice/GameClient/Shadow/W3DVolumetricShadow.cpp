@@ -3817,17 +3817,7 @@ void W3DVolumetricShadowManager::invalidateCachedLightPositions(void)
 // W3DVolumetricShadowManager =============================================================
 // ============================================================================
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DVolumetricShadowManager_ctor_Thunk.cpp
-// ??0W3DVolumetricShadowManager@@QAE@XZ present-unmatched
-W3DVolumetricShadowManager::W3DVolumetricShadowManager( void )
-{
-
-	m_shadowList = NULL;
-
-	m_W3DShadowGeometryManager = NEW W3DShadowGeometryManager;
-
-	TheW3DBufferManager = NEW W3DBufferManager;
-
-}  // end ShadowManager
+// ??0W3DVolumetricShadowManager@@QAE@XZ: retail body 0x007BB520 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadowManager_ctor_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ~W3DVolumetricShadowManager ============================================================
 // ============================================================================
@@ -4129,52 +4119,7 @@ Bool	W3DShadowGeometryManager::Is_Missing( const char * name )
 
 /** Create shadow geometry from a reference W3D RenderObject*/
 // byte-exact reconstruction: game/GameEngine/Source/Common/W3DShadowGeometryManager_Load_Geom_Thunk.cpp
-// ?Load_Geom@W3DShadowGeometryManager@@QAEHPAVRenderObjClass@@PBD@Z present-unmatched
-int W3DShadowGeometryManager::Load_Geom(RenderObjClass *robj, const char *name)
-{
-	Bool res=FALSE;
-
-	W3DShadowGeometry * newgeom = NEW W3DShadowGeometry;
-
-	if (newgeom == NULL) {
-		goto Error;
-	}
-
-	SET_REF_OWNER( newgeom );
-
-	newgeom->Set_Name(name);
-
-	switch (robj->Class_ID())
-	{
-		case RenderObjClass::CLASSID_HLOD:
-			res=newgeom->initFromHLOD(robj);
-			break;
-		case RenderObjClass::CLASSID_MESH:
-			res=newgeom->initFromMesh(robj);
-			break;
-		default:
-			break;	//unknown render object type
-	};
-
-	if (res != TRUE)
-	{	// load failed!
-		newgeom->Release_Ref();
-		//DEBUG_LOG(("****Shadow Volume Creation Failed on %s\n",name));
-		goto Error;
-	} else if (Peek_Geom(newgeom->Get_Name()) != NULL)
-	{	// duplicate exists!
-		newgeom->Release_Ref();	// Release the one we just loaded
-		goto Error;
-	} else
-	{	Add_Geom( newgeom );
-		newgeom->Release_Ref();
-	}
-
-	return 0;
-
-Error:
-	return 1;
-}
+// ?Load_Geom@W3DShadowGeometryManager@@QAEHPAVRenderObjClass@@PBD@Z: retail body 0x007BD140 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DShadowGeometryManager_Load_Geom_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 /*
 ** Iterator converter from HashableClass to GrannyAnimClass
