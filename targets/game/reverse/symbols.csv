@@ -81369,6 +81369,7 @@ name,address,notes
 ?create@RadarCreateEventShim@@QAEXPBUCoord3D@@W4RadarEventType@@M@Z,0x00108140,Radar createEvent incremental-link thunk target through a TU-local forwarding shim
 ?create@Rva004588D0DecalTemplate@@QAEXURva0075BE60Position@@IHAAVRadiusDecal@@M@Z,0x0000D3E6,ILT to 0x004588D0; by-value position view for 0x0075BE60: body RET 28 reads a twelve-byte position then count color RadiusDecal reference and scale
 ?create@Rva005D0490@@QAEPAXXZ,0x00001B18,Open2 0x005D0490 tail callee (ILT -> 0x005CFF50)
+?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z,0x008D0080,EA's name from ea_evidence.csv; replaces the address-derived pin create@Rva8D0D80State; called by 0x008D0C60 and 0x008D0D80 and 0x008D1540
 ?create@Rva8D0D80State@@QAEPAVRva8D0D80Result@@PAX00HH@Z,0x008D0080,address-derived Apt object creation helper called by 0x008D0D80
 ?create@ScriptEngineCreateNamedMapRevealShim@@QAEXABVAsciiString@@0M0@Z,0x0034EF80,ScriptEngine createNamedMapReveal incremental-link thunk target through a TU-local forwarding shim
 ?create@StructureCollapseOCLShim@@QBEPAVObject@@PBV2@PBUCoord3D@@1I@Z,0x00002A59,StructureCollapse doPhaseStuff BFME OCL creation call thunk
@@ -92456,3 +92457,6 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?rva003AD380@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD380,abi-view=?rva28@Rva003AD380@@QBE?AVAsciiString@@XZ;by-value string getter called from 0x003AD8B0 through its ILT
 ?rva009272e0@Rva009272E0Mesh@@QAEPBVVector3@@H@Z,0x009272E0,address-derived view of the matched body; the body returns the vertex normal array of get_vert_normals in EAX
 ?d_003e86a0@@YAXXZ,0x003E86A0,legacy address-only alias of ?rva003E86A0@Pathfinder@@QAEPAVPath@@PAVObject@@0PAV2@01@Z; game/gen_asm/d_002e22f0.asm still calls this name
+?d_008d0080@@YAXXZ,0x008D0080,legacy address-only alias of ?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z; game/gen_asm/d_008d1540.asm still calls this name
+??0BfmeThingTB@@QAE@XZ,0x008CBA80,constructor spelling of the matched ?bfmeInitTB@BfmeThingTB@@QAEPAV1@XZ; it stores the vtable and returns this; called at new from 0x008D0080
+??0BfmeThingTG@@QAE@XZ,0x008CBB30,constructor spelling of the matched ?bfmeInitTG@BfmeThingTG@@QAEPAV1@XZ; it stores the vtable and returns this; called at new from 0x008D0080
