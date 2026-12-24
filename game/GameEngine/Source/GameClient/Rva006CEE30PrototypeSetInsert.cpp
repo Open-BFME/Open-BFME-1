@@ -1,9 +1,9 @@
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
 // BFME retail 0x006CEE30: optional prototype lookup followed by insertion
 // into the same pointer set used by AssetList.
 // stlport
 
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
-#define _STLP_NO_EXCEPTIONS 1
 #include <set>
 
 struct Rva001408C0Target;
