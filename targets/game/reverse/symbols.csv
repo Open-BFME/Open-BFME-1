@@ -92415,3 +92415,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+?findPosition00238D10@MeleePosition00238D10@@QAE_NPAVObject@@PAUCoord3D@@0PBU3@_NPAH3@Z,0x00238D10,HordeContain 0x002440E0 calls it with its seven arguments; ret 0x1C and the visible copy of the body in HordeMeleeTarget002440E0.cpp compiles to the retail bytes
