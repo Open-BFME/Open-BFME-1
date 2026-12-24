@@ -92418,3 +92418,8 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
 ?_M_insert_overflow@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@IAEXPAURva002E1520Record@@ABU3@ABU__false_type@2@I_N@Z,0x0001B8AB,ILT to the vector insert-overflow body at 0x002E1DA0; full-vector arm of push_back at 0x002E22F0 +0x1ed
 ?reserve@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@QAEXI@Z,0x000430F4,ILT to the vector reserve body at 0x002E1A90; 0x002E22F0 +0x6e passes the record count
+?rva003AD410@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x0002BA62,abi-view=?dup_003ad410@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD410; called by the loop at 0x003AE490 on each 32-byte entry
+?rva003AD3E0@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x00020A54,abi-view=?dup_003ad3e0@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD3E0; called by the loop at 0x003AE490 on each 32-byte entry
+?rva003AD3B0@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x0000CE3C,abi-view=?dup_003ad3b0@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD3B0; called by the loop at 0x003AE490 on each 32-byte entry
+?rva003ACA10@Glo012F1024Item32@@QBE?AUICoord2D@@XZ,0x00007950,abi-view=?getStartPos@AnimateWindow@@QAE?AUICoord2D@@XZ;ILT to the 18-byte two-int getter at 0x003ACA10; called by the loop at 0x003AE490 on each 32-byte entry
+?rva003C0250@Glo012F1028Type@@QAE_NABVAsciiString@@ABUICoord2D@@_N00M@Z,0x00024D4D,ILT to 0x003C0250 (ret 0x18); 0x003AE490 +0xb4 calls it with the global 0x012F1028 in ECX and six arguments
