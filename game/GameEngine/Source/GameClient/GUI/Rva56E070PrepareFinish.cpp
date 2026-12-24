@@ -1,28 +1,10 @@
 // ?prepareFinish@Rva56E070StateOwner@@QAEXXZ
-// partial score=0.63 date=2026-09-28
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWLib /D_STLP_USE_STATIC_LIB
-//
-// BFME anonymous body 0x0056F1F0, 2286 bytes.  The finishCurrent caller and
-// the 0x00006B3B ILT prove the prepareFinish identity.  The constructor at
-// 0x0056A2F0 proves the list<AvailableGameInfo> header at this+0x284.
-// NOT byte matched: 2282/2286 B, 845 masked differing bytes, shape 0.976.
-// Listbox picked by default-then-override if (not a ternary): 1171 -> 845.
-// 2026-09-28 opus-5.5 rewrite from the retail decode and the matched sibling
-// GameState::populateSaveGameListbox (0x001121A0, same column order):
-//   RecorderClass is 0x2B4 bytes (EH extent ebp-0x2C0..EH record; witness
-//   m_doingAnalysis +0x2A8) -> frame 0x634 and every EH slot aligned;
-//   columns are map/name/time/date, SetItemData(listbox,&back(),index);
-//   availableGameInfo.filename = asciistr (not the description);
-//   ReplayGameInfo has a real destructor (0x00099000, EH state 8);
-//   the version temp lives inside the && (flag at ebp-0x62C);
-//   set(const char*) is set(s, s ? strlen(s) : 0); concat(AsciiString) inline;
-//   static STLport so the tree helpers are direct calls.
-// Remaining: `this` in EDI (retail ESI, spilled to ebp-0x61C) and the
-// isLastReplay/versionMatches BL-vs-[esp+0x13] swap, which turns the color
-// select branchless; locals therefore sit on permuted slots.
+// BFME's replay list: fills the two list boxes of the state owner with the replay
+// files, the last replay in the second one. Follows Zero Hour's
+// PopulateReplayFileListbox. The class is the one of Rva56E070StateDispatch.cpp.
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWLib /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC=1
 // stlport
 
-#define _STLP_USE_NEWALLOC 1
 #define _STLP_NO_EXCEPTIONS 1
 #define __PLACEMENT_VEC_NEW_INLINE
 
@@ -30,14 +12,12 @@
 #include <new>
 #include <set>
 
-#include "string_base.h"
 #include <string.h>
 #pragma intrinsic(strlen)
 
-typedef int Int;
-typedef unsigned int UnsignedInt;
-typedef unsigned short UnsignedShort;
-typedef bool Bool;
+#include "ascii_string.h"
+#include "unicode_string.h"
+#include "../../../Include/Common/ScalarTypes.h"
 
 enum
 {
@@ -45,184 +25,40 @@ enum
 	FALSE = 0
 };
 
-class BFMERetailAsciiString
+inline UnicodeString::UnicodeString() { m_text = 0; }
+inline UnicodeString::UnicodeString(const UnicodeString &that)
 {
-public:
-	void releaseBuffer();
-};
-
-class AsciiString
+	((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(*(const StringBase<unsigned short> *)&that);
+}
+inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
+inline UnicodeString &UnicodeString::operator=(const UnicodeString &that)
 {
-public:
-	AsciiString() : m_data(0) {}
-	AsciiString(const AsciiString &other)
-	{
-		((StringBase<char> *)this)->StringBase<char>::StringBase(
-			*(const StringBase<char> *)&other);
-	}
-	~AsciiString()
-	{
-		((BFMERetailAsciiString *)this)->releaseBuffer();
-	}
+	((StringBase<unsigned short> *)this)->set(*(const StringBase<unsigned short> *)&that);
+	return *this;
+}
 
-	AsciiString &operator=(const AsciiString &other)
-	{
-		((StringBase<char> *)this)->set(
-			*(const StringBase<char> *)&other);
-		return *this;
-	}
-
-	void set(const char *text, Int length)
-	{
-		((StringBase<char> *)this)->set(text, length);
-	}
-
-	void set(const char *text)
-	{
-		set(text, text ? (Int)strlen(text) : 0);
-	}
-
-	const char *str() const
-	{
-		return m_data ? (const char *)((char *)m_data + 8)
-			: (const char *)0x0107388B;
-	}
-
-	Int getLength() const
-	{
-		return m_data ? *(const UnsignedShort *)((const char *)m_data + 4) : 0;
-	}
-
-	const char *reverseFind(char c) const
-	{
-		const char *first = str();
-		const char *last = first + getLength();
-		while (last != first)
-		{
-			--last;
-			if (*last == c)
-				return last;
-		}
-		return 0;
-	}
-
-	void concat(const char *text, Int length)
-	{
-		((StringBase<char> *)this)->concat(text, length);
-	}
-
-	void concat(const AsciiString &other)
-	{
-		concat(other.str(), other.getLength());
-	}
-
-	Int compareNoCase(const AsciiString &other) const
-	{
-		return ((const StringBase<char> *)this)->compareNoCase(
-			*(const StringBase<char> *)&other);
-	}
-
-private:
-	void *m_data;
-};
-
-class RetailLayoutString
+// Retail expands these three calls in place.
+template<> inline void StringBase<char>::set(const char *text)
 {
-public:
-	RetailLayoutString() : m_data(0) {}
-	~RetailLayoutString()
-	{
-		((BFMERetailAsciiString *)this)->releaseBuffer();
-	}
-
-	void set(const char *text, Int length);
-
-	void set(const char *text)
-	{
-		set(text, text ? (Int)strlen(text) : 0);
-	}
-
-	RetailLayoutString &operator=(const RetailLayoutString &other)
-	{
-		((StringBase<char> *)this)->set(
-			*(const StringBase<char> *)&other);
-		return *this;
-	}
-
-	const char *str() const
-	{
-		return m_data ? (const char *)((char *)m_data + 8)
-			: (const char *)0x0107388B;
-	}
-
-	Int getLength() const
-	{
-		return m_data ? *(const UnsignedShort *)((const char *)m_data + 4) : 0;
-	}
-
-	void concat(const char *text, Int length)
-	{
-		((StringBase<char> *)this)->concat(text, length);
-	}
-
-	void concat(const AsciiString &other)
-	{
-		concat(other.str(), other.getLength());
-	}
-
-	Int compareNoCase(const RetailLayoutString &other) const
-	{
-		return ((const StringBase<char> *)this)->compareNoCase(
-			*(const StringBase<char> *)&other);
-	}
-
-	operator const AsciiString &() const
-	{
-		return *(const AsciiString *)this;
-	}
-
-private:
-	void *m_data;
-};
-
-class UnicodeString
+	set(text, text ? strlen(text) : 0);
+}
+template<> inline void StringBase<char>::concat(const StringBase<char> &that)
 {
-public:
-	UnicodeString() : m_data(0) {}
-	UnicodeString(const UnicodeString &other)
-	{
-		((StringBase<UnsignedShort> *)this)->StringBase<UnsignedShort>::StringBase(
-			*(const StringBase<UnsignedShort> *)&other);
-	}
-	~UnicodeString()
-	{
-		((StringBase<UnsignedShort> *)this)->releaseBuffer();
-	}
+	concat(that.str(), that.getLength());
+}
 
-	UnicodeString &operator=(const UnicodeString &other)
+template<> inline const char *StringBase<char>::reverseFind(char c) const
+{
+	const char *first = str();
+	const char *last = first + getLength();
+	while (last != first)
 	{
-		((StringBase<UnsignedShort> *)this)->set(
-			*(const StringBase<UnsignedShort> *)&other);
-		return *this;
+		--last;
+		if (*last == c)
+			return last;
 	}
-
-	void set(const UnicodeString &other)
-	{
-		((StringBase<UnsignedShort> *)this)->set(
-			*(const StringBase<UnsignedShort> *)&other);
-	}
-
-	void translate(const AsciiString &other);
-
-	Int compare(const UnicodeString &other) const
-	{
-		return ((const StringBase<UnsignedShort> *)this)->compare(
-			*(const StringBase<UnsignedShort> *)&other);
-	}
-
-private:
-	void *m_data;
-};
+	return 0;
+}
 
 namespace rts
 {
@@ -322,11 +158,6 @@ struct AvailableGameInfo
 	AvailableGameInfo *prev;
 };
 
-struct AvailableGameInfoStorage
-{
-	char bytes[0x3c];
-};
-
 struct RvaReplayIP
 {
 	UnsignedInt address;
@@ -376,7 +207,7 @@ class SubsystemInterface
 {
 public:
 	virtual void subsystemSlot0();
-	Int m_state;
+	void *m_name;
 };
 
 class RecorderClass : public SubsystemInterface
@@ -394,7 +225,7 @@ public:
 		char m_bfmeGap[3];
 		AsciiString gameOptions;
 		Int localPlayerIndex;
-		RetailLayoutString filename;
+		AsciiString filename;
 		Bool forPlayback;
 		UnicodeString replayName;
 		_SYSTEMTIME timeVal;
@@ -429,55 +260,6 @@ private:
 	char m_rva2a9[0xb];
 };
 
-static AsciiString &replayHeaderGameOptions(RecorderClass::ReplayHeader &header)
-{
-	return *(AsciiString *)((char *)&header + 0x20);
-}
-
-static AsciiString &replayHeaderFilename(RecorderClass::ReplayHeader &header)
-{
-	return *(AsciiString *)((char *)&header + 0x28);
-}
-
-static Bool &replayHeaderForPlayback(RecorderClass::ReplayHeader &header)
-{
-	return *(Bool *)((char *)&header + 0x2c);
-}
-
-static UnicodeString &replayHeaderName(RecorderClass::ReplayHeader &header)
-{
-	return *(UnicodeString *)((char *)&header + 0x30);
-}
-
-static _SYSTEMTIME &replayHeaderTime(RecorderClass::ReplayHeader &header)
-{
-	return *(_SYSTEMTIME *)((char *)&header + 0x34);
-}
-
-static UnicodeString &replayHeaderVersion(RecorderClass::ReplayHeader &header)
-{
-	return *(UnicodeString *)((char *)&header + 0x44);
-}
-
-static UnsignedInt &replayHeaderVersionNumber(RecorderClass::ReplayHeader &header)
-{
-	return *(UnsignedInt *)((char *)&header + 0x4c);
-}
-
-static UnsignedInt &replayHeaderExeCRC(RecorderClass::ReplayHeader &header)
-{
-	return *(UnsignedInt *)((char *)&header + 0x50);
-}
-
-static UnsignedInt &replayHeaderIniCRC(RecorderClass::ReplayHeader &header)
-{
-	return *(UnsignedInt *)((char *)&header + 0x54);
-}
-
-// The landed reader is object-symboled under the precise BFME storage view;
-// route this canonical call to that existing implementation.
-#pragma comment(linker, "/alternatename:??1ReplayGameInfo@@QAE@XZ=??1BfmeOwnerBU@@QAE@XZ")
-
 extern RecorderClass *TheRecorder;
 
 class FileSystem
@@ -488,8 +270,6 @@ public:
 };
 
 extern FileSystem *TheFileSystem;
-
-#pragma comment(linker, "/alternatename:?getFileListInDirectory@FileSystem@@QBEXABVAsciiString@@0AAV?$set@VAsciiString@@U?$less_than_nocase@VAsciiString@@@rts@@V?$allocator@VAsciiString@@@_STL@@@_STL@@_N@Z=?bfmeListAllEBC@@YGXABVBfmeStrEBC@@0PAXH@Z")
 
 class MapMetaData
 {
@@ -523,12 +303,12 @@ public:
 class BfmeVersionAL
 {
 public:
-	UnicodeStringAL bfmeVersionTextAL();
+	UnicodeStringAL getUnicodeVersion();
 };
 
 extern Version *TheVersion;
 
-class GlobalDataView
+class GlobalData
 {
 public:
 	char m_pad0[0xbc8];
@@ -537,7 +317,7 @@ public:
 	UnsignedInt m_exeCRC;
 };
 
-extern GlobalDataView *TheWritableGlobalData;
+extern GlobalData *TheWritableGlobalData;
 
 extern int Rva0009B4B0(int left, int right);
 extern Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options,
@@ -603,13 +383,12 @@ void Rva56E070StateOwner::prepareFinish()
 	if (m_arg268 && GadgetListBoxGetNumColumns(m_arg268) < 4)
 		GadgetListBoxSetColumnWidths(m_arg268, 4, widths);
 
-	RetailLayoutString asciistr;
-	RetailLayoutString asciisearch;
+	AsciiString asciistr;
+	AsciiString asciisearch;
 	asciisearch.set("*");
 	asciisearch.concat(RecorderClass::getReplayExtention());
 
 	FilenameList replayFilenames;
-	FilenameList::iterator it;
 
 	TheFileSystem->getFileListInDirectory(RecorderClass::getReplayDir(), asciisearch,
 		replayFilenames, TRUE);
@@ -627,7 +406,7 @@ void Rva56E070StateOwner::prepareFinish()
 		++normalCount;
 	}
 
-	for (it = replayFilenames.begin(); it != replayFilenames.end(); ++it)
+	for (FilenameList::iterator it = replayFilenames.begin(); it != replayFilenames.end(); ++it)
 	{
 		asciistr.set((*it).reverseFind('\\') + 1);
 
@@ -667,13 +446,27 @@ void Rva56E070StateOwner::prepareFinish()
 				else
 					mapStr = const_cast<MapMetaData *>(md)->bfme_getBaseDisplayName();
 
-				Bool versionMatches =
-					header.versionString.compare(((BfmeVersionAL *)TheVersion)->bfmeVersionTextAL()) == 0 &&
+				Int color;
+				if (header.versionString.compare(((BfmeVersionAL *)TheVersion)->getUnicodeVersion()) == 0 &&
 					header.versionNumber == TheVersion->getVersionNumber() &&
 					header.exeCRC == (UnsignedInt)Rva0009B4B0(TheWritableGlobalData->m_exeCRC, TheWritableGlobalData->m_exeCRC) &&
-					header.iniCRC == TheWritableGlobalData->m_iniCRC;
+					header.iniCRC == TheWritableGlobalData->m_iniCRC)
+				{
+					// good version: multiplayer and single player have the same colour here
+					if (header.localPlayerIndex >= 0)
+						color = GameMakeColor(255, 255, 255, 255);
+					else
+						color = GameMakeColor(255, 255, 255, 255);
+				}
+				else
+				{
+					// bad version
+					if (header.localPlayerIndex >= 0)
+						color = GameMakeColor(128, 128, 128, 255);
+					else
+						color = GameMakeColor(128, 128, 128, 255);
+				}
 
-				Int color = versionMatches ? -1 : (Int)0xff808080;
 				GameWindow *listbox = m_arg264;
 				if (isLastReplay)
 					listbox = m_arg268;
