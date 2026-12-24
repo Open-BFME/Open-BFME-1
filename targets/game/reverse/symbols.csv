@@ -88558,7 +88558,7 @@ name,address,notes
 ?setFileID@NetFileProgressCommandMsg@@QAEXG@Z,0x000247EE,ILT thunk; real body 0xA74090
 ?setFilename@Image@@QAEXVAsciiString@@@Z,0x00008C15,Image filename setter; ILT resolves to 0x00450270 and writes the string at Image+8
 ?setFlag@Rva003A5450@@QAEXD@Z,0x0003688B,Open-BFME5 ILT called by the exact 0x003C1C50 item builder; target stores its byte argument at +0x1E
-?setFlipRecursive@W3DTerrainBackground@@IAEXHHH@Z,0x0001B5F9
+?setInMeshRecursive@W3DTerrainBackground@@IAEXHHH@Z,0x0001B5F9
 ?setFrameFade@W3DDynamicLightPulseShim@@QAEXII@Z,0x000049E9,ILT call target used by W3DDisplay light pulse
 ?setFrameToResend@NetFrameResendRequestCommandMsg@@QAEXI@Z,0x0000930E,pinharvest x1 (thunk)
 ?setFromLua@BfmeDelayedLuaEvent@@QAEXPAUlua_State@@H@Z,0x000436D5,local thiscall adapter to Lua event value setter thunk

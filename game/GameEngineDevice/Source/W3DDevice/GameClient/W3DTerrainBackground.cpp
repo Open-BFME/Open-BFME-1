@@ -103,12 +103,10 @@ struct BFMETerrainBgSetFlipLayout {
 	Bool initialized;                       // 0x50
 };
 
-// Retail 0x00729F00 calls the three-argument setFlipRecursive through the
-// five-byte incremental-link thunk at 0x0001B5F9 (?j_0001b5f9), whose target
-// body is the gen_asm dump ?d_00729700 at 0x00729700 and has no C++ source
-// yet. Reference that thunk by name (the WeaponSet.cpp recipe) instead of the
-// header's member declaration, which no object defines: the member-pointer
-// union reproduces the thiscall push/ecx shape retail emits while the
+// Retail 0x00729F00 calls the three-argument setInMeshRecursive (0x00729700,
+// W3DTerrainBackgroundSetInMeshRecursive.cpp) through the five-byte
+// incremental-link thunk at 0x0001B5F9 (?j_0001b5f9). Reference that thunk by
+// name (the WeaponSet.cpp recipe): the member-pointer union reproduces the thiscall push/ecx shape retail emits while the
 // relocation names ?j_0001b5f9@@YAXXZ, which thunks_012.cpp defines.
 extern void j_0001b5f9();
 
@@ -444,10 +442,9 @@ void W3DTerrainBackground::fillVBRecursive(UnsignedShort *ib, Int xOffset, Int y
 	
 }
 
-// No W3DTerrainBackground::setFlipRecursive(Int, Int, Int) body here: the
-// TU-local 405-byte version was not retail's. Retail's 792-byte body sits at
-// the ?j_0001b5f9 stub target 0x00729700 (gen_asm ?d_00729700, pending real
-// recovery); calls resolve to it through the pin at 0x0001B5F9.
+// Zero Hour's W3DTerrainBackground::setFlipRecursive(Int, Int, Int) is
+// setInMeshRecursive in retail (0x00729700, 792 bytes, reached through the stub
+// ?j_0001b5f9); its body is in W3DTerrainBackgroundSetInMeshRecursive.cpp.
 
 //=============================================================================
 // W3DTerrainBackground::doTesselatedUpdate: retail body (0x0072C7F0) in

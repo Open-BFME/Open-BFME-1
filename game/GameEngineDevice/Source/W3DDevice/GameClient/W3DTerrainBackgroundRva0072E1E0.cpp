@@ -78,7 +78,7 @@ public:
 	void rva0072E150( int value );
 
 protected:
-	void setFlipRecursive( Int xOffset, Int yOffset, Int width );
+	void setInMeshRecursive( Int xOffset, Int yOffset, Int width );
 	void rva0072B580( UnsignedShort *ib, Int a, Int b, Int c, Int width, UnsignedShort *ndx, Int &count );
 
 private:
@@ -133,7 +133,7 @@ void W3DTerrainBackground::rva0072E1E0( Real param, Int mode, Real *maxDelta )
 			m_step = m_nextStep;
 		}
 		m_map->clearFlipStates();
-		setFlipRecursive(0, 0, m_width);
+		setInMeshRecursive(0, 0, m_width);
 
 		Int numVertices = 0;
 		UnsignedShort *ndx = new UnsignedShort[count];
@@ -159,7 +159,7 @@ void W3DTerrainBackground::rva0072E1E0( Real param, Int mode, Real *maxDelta )
 	}
 
 	m_map->clearFlipStates();
-	setFlipRecursive(0, 0, m_width);
+	setInMeshRecursive(0, 0, m_width);
 
 	Real largest = 0.0f;
 	for (j=minY; j<=maxY; j+=m_step) {
