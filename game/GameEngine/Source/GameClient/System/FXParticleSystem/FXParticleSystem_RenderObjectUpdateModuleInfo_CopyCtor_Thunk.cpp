@@ -16,16 +16,15 @@ struct VariableBlock {
     unsigned int value2;
 };
 
+extern "C" const int __identifier("??_7RenderObjectUpdateModuleInfo@FXParticleSystem@@6B@")[];
+
 class RenderObjectUpdateModuleInfo {
 public:
     RenderObjectUpdateModuleInfo(const RenderObjectUpdateModuleInfo &that);
-    virtual ~RenderObjectUpdateModuleInfo();
-    virtual const char *GetSnapshotName();
-    virtual void LoadPostProcess();
-    virtual void DoXfer(Xfer &xfer);
     RenderObjectUpdateModuleInfo &operator=(const RenderObjectUpdateModuleInfo &that);
 
 private:
+    void *m_vptr;
     VariableBlock m_blocks[12];
     unsigned int m_94;
 };
@@ -33,6 +32,7 @@ private:
 // ??0RenderObjectUpdateModuleInfo@FXParticleSystem@@QAE@ABV01@@Z
 RenderObjectUpdateModuleInfo::RenderObjectUpdateModuleInfo(const RenderObjectUpdateModuleInfo &that)
 {
+    m_vptr = const_cast<int *>(__identifier("??_7RenderObjectUpdateModuleInfo@FXParticleSystem@@6B@"));
     m_blocks[0] = that.m_blocks[0];
     m_blocks[1] = that.m_blocks[1];
     m_blocks[2] = that.m_blocks[2];
