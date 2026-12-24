@@ -1590,50 +1590,7 @@ static void listGroupRoomsCallback(PEER peer, PEERBool success,
 	}
 }
 
-// ?connectCallback@PeerThreadClass@@ present-unmatched
-void PeerThreadClass::connectCallback( PEER peer, PEERBool success )
-{
-	PeerResponse resp;
-	if(!success)
-	{
-		//updateBuddyStatus( BUDDY_OFFLINE );
-		resp.peerResponseType = PeerResponse::PEERRESPONSE_DISCONNECT;
-		resp.discon.reason = DISCONNECT_COULDNOTCONNECT;
-		TheGameSpyPeerMessageQueue->addResponse(resp);
-		return;
-	}
-
-	updateBuddyStatus( BUDDY_ONLINE );
-
-	m_isConnected = true;
-	DEBUG_LOG(("Connected as profile %d (%s)\n", m_profileID, m_loginName.c_str()));
-	resp.peerResponseType = PeerResponse::PEERRESPONSE_LOGIN;
-	resp.player.profileID = m_profileID;
-	resp.nick = m_loginName;
-	GetLocalChatConnectionAddress("peerchat.gamespy.com", 6667, localIP);
-	chatSetLocalIP(localIP);
-	resp.player.internalIP = ntohl(localIP);
-	resp.player.externalIP = ntohl(peerGetLocalIP(peer));
-	TheGameSpyPeerMessageQueue->addResponse(resp);
-
-	PSRequest psReq;
-	psReq.requestType = PSRequest::PSREQUEST_READPLAYERSTATS;
-	psReq.player.id = m_profileID;
-	psReq.nick = m_originalName;
-	psReq.email = m_email;
-	psReq.password = m_password;
-	TheGameSpyPSMessageQueue->addRequest(psReq);
-
-#ifdef SERVER_DEBUGGING
-	DEBUG_LOG(("Before peerListGroupRooms()\n"));
-	CheckServers(peer);
-#endif // SERVER_DEBUGGING
-	peerListGroupRooms( peer, NULL, listGroupRoomsCallback, this, PEERTrue );
-#ifdef SERVER_DEBUGGING
-	DEBUG_LOG(("After peerListGroupRooms()\n"));
-	CheckServers(peer);
-#endif // SERVER_DEBUGGING
-}
+// ?connectCallback@PeerThreadClass@@QAEXPAXW4PEERBool@@@Z: retail body is in PeerThreadConnectCallback.cpp
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadNickErrorCallbackThunk.cpp
 // ?nickErrorCallback@PeerThreadClass@@ present-unmatched
