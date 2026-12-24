@@ -112,6 +112,7 @@ public:
 	static void _FunctionRva008C7BF0(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionRva008CB3C0(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionRandom(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
+	static void _FunctionAptActionImplementsOp(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionRva008C8160(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void rva008C8350StackBuiltin(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionRva008CDC00(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
@@ -151,7 +152,6 @@ void rva8CD520ConfigureState(Rva8CD520State *, Rva8CD520Context *);
 void bfmeResetGlobalSlot8C5780(void);
 void Rva008C57C0(void);
 void bfmePopKeep(BfmeStackB4 *);
-void d_008cf030(void);
 void Rva008C57D0(void);
 void Rva008C57E0(void);
 void IntegerString008C7F70(Stack008C7950 *);
@@ -179,7 +179,9 @@ void d_008cde50(void);
 void rva008CE1E0StoreMember(Rva008CE1E0State *, Rva008CE1E0Context *);
 void bfmeGo1239(BfmeA1239 *);
 void bfmeGo1240(BfmeA1240 *);
-void d_008d0f10(void);
+class Rva008AE770Stack;
+struct Rva008D0F10Context;
+void rva008D0F10InvokeNamedMember(Rva008AE770Stack *, Rva008D0F10Context *);
 void rva008D1540ConvertPairDispatch(Rva8D0D80State *, Rva008D1540Context *);
 void rva008CEE40(Rva008AE770Stack *, Rva008CEE40Context *);
 void bfmeExpandPrototype8CE410(Rva8CCD60State *, const BfmePrototypeCall8CDE30 *);
@@ -279,7 +281,7 @@ Op g_Va012D5A68[186] =
 	(Op)&Rva008C57C0,	// 0x29
 	(Op)&bfmePopKeep,	// 0x2A
 	(Op)&AptActionInterpreter::_FunctionRva008CB3C0,	// 0x2B
-	(Op)&d_008cf030,	// 0x2C
+	(Op)&AptActionInterpreter::_FunctionAptActionImplementsOp,	// 0x2C
 	0,	// 0x2D
 	0,	// 0x2E
 	0,	// 0x2F
@@ -317,7 +319,7 @@ Op g_Va012D5A68[186] =
 	(Op)&rva008CE1E0StoreMember,	// 0x4F
 	(Op)&bfmeGo1239,	// 0x50
 	(Op)&bfmeGo1240,	// 0x51
-	(Op)&d_008d0f10,	// 0x52
+	(Op)&rva008D0F10InvokeNamedMember,	// 0x52
 	(Op)&rva008D1540ConvertPairDispatch,	// 0x53
 	(Op)&rva008CEE40,	// 0x54
 	(Op)&bfmeExpandPrototype8CE410,	// 0x55

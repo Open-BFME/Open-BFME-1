@@ -127,29 +127,10 @@ const FieldParse CampaignManager::m_campaignFieldParseTable[] =
 // Drift 0x005EE360 was a 7B vtable-store stub, not this function.
 
 //-----------------------------------------------------------------------------
-// ??0Campaign@@QAE@XZ present-unmatched
-Campaign::Campaign( void ):
-	m_isChallengeCampaign(FALSE)
-{
-	m_missions.clear();
-	m_firstMission.clear();
-	m_name.clear();
-	m_finalMovieName.clear();
-}
+// ??0Campaign@@QAE@XZ: retail body 0x005BBF40 lives in game/GameEngine/Source/GameClient/System/CampaignConstructor.cpp; the Zero Hour body here was a second strong definition.
 
 //-----------------------------------------------------------------------------
-// ??1Campaign@@MAE@XZ present-unmatched
-Campaign::~Campaign( void )
-{
-	MissionListIt it = m_missions.begin();
-	while(it != m_missions.end())
-	{
-		Mission *mission = *it;
-		it = m_missions.erase( it );
-		if(mission)
-			mission->deleteInstance();
-	}
-}
+// ??1Campaign@@MAE@XZ: retail body 0x005BC020 lives in game/GameEngine/Source/GameClient/System/CampaignDestructor.cpp; the Zero Hour body here was a second strong definition.
 
 // ?getFinalVictoryMovie@Campaign@@QAE?AVAsciiString@@XZ present-unmatched
 AsciiString Campaign::getFinalVictoryMovie( void )
@@ -158,46 +139,17 @@ AsciiString Campaign::getFinalVictoryMovie( void )
 }
 
 //-----------------------------------------------------------------------------
-// ?newMission@Campaign@@QAEPAVMission@@VAsciiString@@@Z present-unmatched
-Mission *Campaign::newMission( AsciiString name )
-{
-	MissionListIt it;
-	it = m_missions.begin();
-	name.StringBase<char>::toLower();
-	while(it != m_missions.end())
-	{
-		Mission *mission = *it;
-		if(mission->m_name.compare(name) == 0)
-		{
-			m_missions.erase( it );
-			mission->deleteInstance();
-			break;
-		}
-		else
-			++it;
-	}
-	Mission *newMission = newInstance(Mission);	
-	newMission->m_name.set(name);
-	m_missions.push_back(newMission);
-	return newMission;
-}
+// ?newMission@Campaign@@QAEPAVMission@@VAsciiString@@@Z: retail body 0x005BC7C0 lives in game/GameEngine/Source/GameClient/System/Campaign_newMission.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceMissionPoolDelete@@YAPAXXZ absent-from-retail
+void *forceMissionPoolDelete() { void (*f)(void *, Mission::MissionMagicEnum) = &Mission::operator delete; return *(void **)&f; }
 
 //-----------------------------------------------------------------------------
 // Retail Campaign::getMission and getNextMission are emitted by
 // Campaign_getNextMission.cpp.
 
 //-----------------------------------------------------------------------------
-// ??0CampaignManager@@QAE@XZ present-unmatched
-CampaignManager::CampaignManager( void )
-{
-	m_campaignList.clear();
-	m_currentCampaign = NULL;
-	m_currentMission = NULL;
-	m_victorious = FALSE;
-	m_currentRankPoints = 0;
-	m_difficulty = DIFFICULTY_NORMAL;
-	m_xferChallengeGeneralsPlayerTemplateNum = 0;
-}
+// ??0CampaignManager@@QAE@XZ: retail body 0x005BC400 lives in game/GameEngine/Source/GameClient/System/CampaignManagerConstructorAndVtable.cpp; the Zero Hour body here was a second strong definition.
 
 //-----------------------------------------------------------------------------
 // CampaignManager::init: retail body in CampaignManager_init.cpp.
@@ -352,80 +304,10 @@ Campaign *CampaignManager::newCampaign(AsciiString name)
 	* 4: Need to have Challenge info in Mission saves as well as normal saves
 */
 // ------------------------------------------------------------------------------------------------
-// ?xfer@CampaignManager@@UAEXPAVXfer@@@Z present-unmatched
-void CampaignManager::xfer( Xfer *xfer )
-{
-
-	// version
-	const XferVersion currentVersion = 5;
-	XferVersion version = currentVersion;
-	xfer->xferVersion( &version, currentVersion );
-
-	// current campaign
-	AsciiString currentCampaign;
-	if( m_currentCampaign )
-		currentCampaign = m_currentCampaign->m_name;
-	xfer->xferAsciiString( &currentCampaign );
-	
-	// current mission
-	AsciiString currentMission;
-	if( m_currentMission )
-		currentMission = m_currentMission->m_name;
-	xfer->xferAsciiString( &currentMission );
-
-	// version 2 and above has rank points!
-	if(version >= 2)
-		xfer->xferInt( &m_currentRankPoints );
-
-	if(version >= 3)
-		xfer->xferUser( &m_difficulty, sizeof(m_difficulty) );
-
-	// when loading, need to set the current campaign and mission
-	if( xfer->getXferMode() == XFER_LOAD )
-		setCampaignAndMission( currentCampaign, currentMission );
-
-	if( version >= 4 )
-	{
-		// The saving of SkirmishInfo in GameStateMap is in the "wrong" place, but I can't move it.
-		// We need to ensure this is saved in a mission save as well as a normal save.
-		// Singletons are bad.  THis is here because a) it is one of two blocks in a Mission Save
-		// b) It is not the block that is loaded for every save to get desc's in populating the saveload window.
-		// So it is here.  <sob> I've got nowhere else to go!
-		Bool isChallengeCampaign = m_currentCampaign ? m_currentCampaign->m_isChallengeCampaign : FALSE;
-		xfer->xferBool(&isChallengeCampaign);
-
-		if( isChallengeCampaign ) 
-		{
-			if( TheChallengeGameInfo==NULL ) 
-			{
-				TheChallengeGameInfo = NEW SkirmishGameInfo;
-				TheChallengeGameInfo->init();  
-				TheChallengeGameInfo->clearSlotList();
-				TheChallengeGameInfo->reset();
-			}
-			xfer->xferSnapshot(TheChallengeGameInfo);
-		} 
-		else 
-		{
-			if( TheChallengeGameInfo ) 
-			{
-				delete TheChallengeGameInfo;
-				TheChallengeGameInfo = NULL;
-			}
-		}
-	}
-
-	if( version >= 5 )
-	{
-		// Even more singleton goodness. TheChallengeGenerals is not a subsystem, nor even a snapshot.
-		// I need to know what side I am for use by The Continue and Play Again buttons.  I can only just
-		// reach in and save it here.
-		Int playerTemplateNum = TheChallengeGenerals->getCurrentPlayerTemplateNum();
-		xfer->xferInt(&playerTemplateNum);
-		m_xferChallengeGeneralsPlayerTemplateNum = playerTemplateNum;
-	}
-
-}  // end xfer
+// ?xfer@CampaignManager@@UAEXPAVXfer@@@Z: retail body 0x005BCDA0 lives in game/GameEngine/Source/GameClient/System/CampaignManager_xfer_Bfme.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceCampaignManagerChallengeTemplateNum@@YAPAXXZ absent-from-retail
+void *forceCampaignManagerChallengeTemplateNum() { Int (ChallengeGenerals::*f)( void ) = &ChallengeGenerals::getCurrentPlayerTemplateNum; return *(void **)&f; }
 
 // ?loadPostProcess@CampaignManager@@UAEXXZ present-unmatched
 void CampaignManager::loadPostProcess( void )

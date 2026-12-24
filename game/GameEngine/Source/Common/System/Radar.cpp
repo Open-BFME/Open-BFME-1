@@ -316,14 +316,20 @@ void RadarObject::loadPostProcess( void )
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/RadarDestructorThunk.cpp
-// ??1Radar@@UAE@XZ present-unmatched
-Radar::~Radar( void )
+// ??1Radar@@UAE@XZ: retail body 0x00107620 lives in game/GameEngine/Source/Common/System/RadarDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// Radar is abstract, so a novtable stand-in constructs the base subobject.
+class __declspec(novtable) RadarVtableForceView : public Radar
 {
-
-	// delete list resources
-	deleteListResources();
-
-}  // end ~Radar
+public:
+	// ??0RadarVtableForceView@@QAE@ABVRadar@@@Z absent-from-retail
+	RadarVtableForceView( const Radar &source ) : Radar( source ) { }
+	virtual void draw( Int pixelX, Int pixelY, Int width, Int height );
+	virtual void clearShroud();
+	virtual void setShroudLevel( Int x, Int y, CellShroudStatus setting );
+};
+// ?forceRadarVtable@@YAPAXPAXABVRadar@@@Z absent-from-retail
+void *forceRadarVtable(void *memory, const Radar &source) { return new (memory) RadarVtableForceView(source); }
 
 //-------------------------------------------------------------------------------------------------
 /** Clear all radar events */
