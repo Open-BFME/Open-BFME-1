@@ -23,13 +23,14 @@ struct Rva008A1DF0State;
 struct BfmePickWorld1284;
 extern BfmePickWorld1284 *g_bfmeHolderBU;
 extern void *Rva008A1DF0(Rva008A1DF0State *state, int unused);
-extern void d_008a1e80();
+struct Rva008A1E80State;
+extern void *Rva008A1E80(Rva008A1E80State *state, int offset);
 
 void rva00891DE0RegisterChain()
 {
 	bfmeAppend(reinterpret_cast<int>(g_bfmeHolderBU),
 		reinterpret_cast<int>(&Rva008A1DF0),
-		reinterpret_cast<int>(&d_008a1e80));
+		reinterpret_cast<int>(&Rva008A1E80));
 }
 
 void rva00891E00ReleaseChain()

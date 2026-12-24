@@ -46644,6 +46644,7 @@ object_symbol	targets/game/reverse/functions.csv	0x00C5A828	1
 object_symbol	targets/game/reverse/functions.csv	0x00C5A833	1
 object_symbol	targets/game/reverse/functions.csv	0x00C5A840	1
 object_symbol	targets/game/reverse/functions.csv	0x00C5A848	1
+object_symbol	targets/game/reverse/functions.csv	0x00C5A850	1	allow=6f894e62b3c7c57ea36acd9a3e154c87ff5fe9f1
 object_symbol	targets/game/reverse/functions.csv	0x00C5A85F	1
 object_symbol	targets/game/reverse/functions.csv	0x00C5A870	1
 object_symbol	targets/game/reverse/functions.csv	0x00C5A878	1

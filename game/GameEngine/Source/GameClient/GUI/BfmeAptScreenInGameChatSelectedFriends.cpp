@@ -81,8 +81,29 @@ class _bfme_AptGameWindow : public BfmeAptScreenBase, public S4Owner
 public:
 	_bfme_AptGameWindow(void *context);
 	virtual ~_bfme_AptGameWindow();
-private:
-	unsigned char m_tail[0xc];
+protected:
+	unsigned char m_tail24c[4];
+	int m_movie;	// +0x250
+	unsigned char m_tail254[4];
+};
+
+class WindowManager
+{
+public:
+	void add( void *movie, const char *function, int argumentCount,
+		const char *argument1, int argument2, int unused1, int unused2,
+		int unused3 );
+};
+extern WindowManager *g_rva012F19E8WindowManager;
+
+// The manager is called through a thin wrapper, as in
+// Common/SmallGaps/Rva00511260SetAddButton.cpp.
+struct Rva00579160Manager
+{
+	__forceinline void fire( void *target, const char *name, int a, int b, int c, int d, int e, int f )
+	{
+		((WindowManager *)this)->add( target, name, a, (const char *)b, c, d, e, f );
+	}
 };
 
 class __multiple_inheritance AptInGameChat
@@ -94,6 +115,27 @@ public:
 	Int rva00513BF0( GameWindow *list, void *selected, Int buddyMask, Bool skipStatusFilter );
 	Int _bfme_getInternetPlayerStatus( const UnicodeString &name );
 	Int rva00512890( Int profileID, UnicodeString &result );
+	void Rva00006F4BUpdateButtons();
+	__forceinline void setAddButtonEnabled( bool enable )
+	{
+		if ( m_addDirty || enable != m_addEnabled )
+		{
+			m_addDirty = false;
+			m_addEnabled = enable;
+			((Rva00579160Manager *)g_rva012F19E8WindowManager)->fire( (void *)m_movie, enable ? "EnableAddButton" : "DisableAddButton", 0, 0, 0, 0, 0, 0 );
+		}
+	}
+	__forceinline void setRemoveButtonEnabled( bool enable )
+	{
+		if ( m_removeDirty || enable != m_removeEnabled )
+		{
+			m_removeDirty = false;
+			m_removeEnabled = enable;
+			((Rva00579160Manager *)g_rva012F19E8WindowManager)->fire( (void *)m_movie, enable ? "EnableRemoveButton" : "DisableRemoveButton", 0, 0, 0, 0, 0, 0 );
+		}
+	}
+	void _bfme_enableChat( bool enable );
+
 
 private:
 	int m_field258;
@@ -102,7 +144,12 @@ private:
 	GameWindow *m_friendsList;
 	int m_field268;
 	unsigned char m_padding26c[ 4 ];
-	unsigned char m_tail[ 0x34 ];
+	unsigned char m_tail[ 0x22 ];
+	bool m_addDirty;	// +0x292
+	bool m_addEnabled;
+	bool m_removeDirty;
+	bool m_removeEnabled;
+	unsigned char m_tail296[ 0xe ];
 };
 
 Int GadgetListBoxGetNumEntries( GameWindow *listbox );
@@ -179,6 +226,43 @@ Int AptInGameChat::rva00513BF0( GameWindow *list, void *selected, Int buddyMask,
 	}
 
 	return (Int)profileIDs->size();
+}
+
+// Retail 0x005147F0, reached through ILT 0x00006F4B: refreshes the add, remove
+// and chat buttons from the selected friends-list rows. Adding needs every
+// selected profile to have lookup status 4; chat needs one with status 1.
+void AptInGameChat::Rva00006F4BUpdateButtons()
+{
+	std::vector<Int> profileIDs;
+	bool canAdd = false;
+	bool canChat = false;
+
+	if ( rva00513BF0( m_friendsList, &profileIDs, 7, false ) > 0 )
+	{
+		canAdd = true;
+		std::vector<Int>::iterator end = profileIDs.end(), it = profileIDs.begin();
+		do
+		{
+			if ( it == end )
+				break;
+			{
+				UnicodeString buddyName;
+				if ( rva00512890( *it, buddyName ) != 4 )
+					canAdd = false;
+				if ( rva00512890( *it, buddyName ) == 1 )
+					canChat = true;
+			}
+			++it;
+		} while ( canAdd );
+	}
+
+	Int *selectedRows = 0;
+	GadgetListBoxGetSelected( m_friendsList, (Int *)&selectedRows );
+	bool canRemove = selectedRows && *selectedRows >= 0;
+
+	setAddButtonEnabled( canAdd );
+	setRemoveButtonEnabled( canRemove );
+	_bfme_enableChat( canChat );
 }
 
 // The ledger spells the global pointer's type Rva005127A0InGameChat, so the
