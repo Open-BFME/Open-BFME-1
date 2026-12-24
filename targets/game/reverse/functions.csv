@@ -37554,7 +37554,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_006ff160@@YAXXZ,,0x006FF160,3023,game/gen_asm/d_006fb8e0.asm,matched,gen-dump;ghidra=FUN_00aff160
 ?flushOccludedObjectsIntoStencil@RTS3DScene@@IAEXAAVRenderInfoClass@@@Z,,0x00714810,2290,game/GameEngineDevice/Source/W3DDevice/GameClient/RTS3DSceneFlushOccludedObjects.cpp,matched,RTS3DScene::Flush calls it; Zero Hour W3DScene.cpp method with BFME changes; BFME 2 twin 0x00070841; scene offsets from the constructor 0x00712F60;model=claude-opus-5-6;host=vm
 ?d_00718e80@@YAXXZ,,0x00718E80,1,game/GameEngine/Source/Common/Rva0008TinyBodies.cpp,matched,carved one byte ret with no semantic evidence; address-derived identity preserves the boundary
-?d_00719090@@YAXXZ,,0x00719090,1936,game/gen_asm/d_00717e90.asm,matched,gen-dump;ghidra=FUN_00b19090
 ?d_00719a20@@YAXXZ,,0x00719A20,1,game/GameEngine/Source/GameNetwork/Rva00719A20Noop.cpp,matched,carved one-byte ret at 0x00719A20; one caller; identity remains address-derived
 ?d_007282a0@@YAXXZ,,0x007282A0,821,game/gen_asm/d_00725710.asm,matched,gen-dump;ghidra=FUN_00b282a0
 ?d_00729700@@YAXXZ,,0x00729700,792,game/gen_asm/d_00725710.asm,matched,gen-dump;ghidra=FUN_00b29700
@@ -173476,3 +173475,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?rva0069D620@Rva0069F740Owner@@QAE?AURva0069F740Ref@@HH@Z,,0x0069D620,285,game/GameEngineDevice/Source/MilesAudioDevice/Rva0069D620FindSlot.cpp,matched,finds a playing sound by group and inner id;model=claude-opus-5-6;host=vm
 ?rva0060F3C0@BfmeLivingWorldManager@@QAEXXZ,,0x0060F3C0,184,game/GameEngine/Source/GameLogic/LivingWorld/Rva0060F3C0PlaySound.cpp,matched,plays the queued living world audio event then clears the queued name and the pending flag;model=claude-opus-5-6;host=vm
 ?build@Rva006FD700CameraTransform@@QAEXPAVMatrix3D@@MM@Z,,0x006FD700,524,game/GameEngineDevice/Source/W3DDevice/GameClient/Rva006FD700CameraTransform.cpp,matched,builds the camera transform from distance and pitch around a blended target point;model=claude-opus-5-6;host=vm
+?bfmeHighlightApply@@YAXIPAXIPAUTexture@@PAUIDirect3DSurface8@@12@Z,,0x00719090,1936,game/GameEngineDevice/Source/W3DDevice/GameClient/Rva00719090HighlightApply.cpp,matched,applies the glow filter in two passes over the sample vectors with the glow pixel and vertex shaders;model=claude-opus-5-6;host=vm
