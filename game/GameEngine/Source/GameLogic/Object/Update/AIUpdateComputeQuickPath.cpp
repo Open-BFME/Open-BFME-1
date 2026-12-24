@@ -9,7 +9,7 @@
 // which jumps here. The body is the Zero Hour computeQuickPath
 // (AIUpdate.cpp) with destroyPathLocal inlined, plus a BFME tail: the new path
 // gets a second optimize pass along the unit's facing
-// (Path::bfmeOptimizeDir, the same pass Pathfinder::buildActualPath runs),
+// (Path::bfmeOptimizeDirRva00401070, the same pass Pathfinder::buildActualPath runs),
 // and one more AI virtual (slot 117) runs after the timestamp.
 //
 // Path::prependNode is defined here, visible and noinline (the lever that
@@ -185,7 +185,7 @@ class Path
 public:
 	Path();									// ILT 0x000335B4
 	__declspec(noinline) void prependNode( const Coord3D *pos, PathfindLayerEnum layer );	// 0x0026E4D0
-	void bfmeOptimizeDir( const Object *obj, const Coord3D *dir,
+	void bfmeOptimizeDirRva00401070( const Object *obj, const Coord3D *dir,
 		LocomotorSurfaceTypeMask acceptableSurfaces, Bool blocked );	// ILT 0x00049DEB
 	PathNode *getFirstNode( void ) { return m_path; }
 	PathNode *getLastNode( void ) { return m_pathTail; }
@@ -375,7 +375,7 @@ Bool AIUpdateInterface::computeQuickPath( const Coord3D *destination )
 
 	Coord3D dir;
 	obj->getUnitDirectionVector2D(dir);
-	m_path->bfmeOptimizeDir(obj, &dir, loco->getLegalSurfacesLocal(), false);
+	m_path->bfmeOptimizeDirRva00401070(obj, &dir, loco->getLegalSurfacesLocal(), false);
 
 	// timestamp when the path was created
 	m_pathTimestamp = TheGameLogic->getFrame();

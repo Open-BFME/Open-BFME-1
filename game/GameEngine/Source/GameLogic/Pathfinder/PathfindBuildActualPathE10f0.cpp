@@ -18,11 +18,11 @@ class Path
 public:
 	Path();
 	void optimize( const Object *object, LocomotorSurfaceTypeMask acceptableSurfaces, Bool blocked );
-	void bfmeOptimizeDir( const Object *object, const Coord3D *unitDirection,
+	void bfmeOptimizeDirRva00401070( const Object *object, const Coord3D *unitDirection,
 		LocomotorSurfaceTypeMask acceptableSurfaces, Bool blocked );
 // Nothing defines this name; its pin is the five-byte ILT ?j_00049deb@@YAXXZ
 // (game/gen_small/thunks_035.cpp, matched gen-thunk, target 0x00801070), so bind it there.
-#pragma comment(linker, "/alternatename:?bfmeOptimizeDir@Path@@QAEXPBVObject@@PBUCoord3D@@H_N@Z=?j_00049deb@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeOptimizeDirRva00401070@Path@@QAEXPBVObject@@PBUCoord3D@@H_N@Z=?j_00049deb@@YAXXZ")
 
 
 	Int m_pad[9];
@@ -55,7 +55,7 @@ Path *Pathfinder::buildActualPath( const Object *object, LocomotorSurfaceTypeMas
 
 	Coord3D dir = *((const Thing *)object)->getUnitDirectionVector2D();
 
-	path->bfmeOptimizeDir( object, &dir, acceptableSurfaces, blocked );
+	path->bfmeOptimizeDirRva00401070( object, &dir, acceptableSurfaces, blocked );
 
 	return path;
 }

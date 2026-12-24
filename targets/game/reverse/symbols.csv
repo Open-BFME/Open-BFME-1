@@ -79332,7 +79332,7 @@ name,address,notes
 ?bfmeOpenEAH@@YAXPAX@Z,0x00047780,route=0x00569150; BfmeAptScreenSaveLoad destructor 0x0056E230 calls the matched cdecl body through this ILT (push arg then add esp 4)
 ?bfmeOpenHV@ClientRoot4120@@QAEXXZ,0x0000D350,pin
 ?bfmeOpenZO@BfmeChunkZO@@QAEXPADG@Z,0x0003A256
-?bfmeOptimizeDir@Path@@QAEXPBVObject@@PBUCoord3D@@H_N@Z,0x00049DEB,ILT to the BFME-only second optimize pass over the unit direction vector; called by Pathfinder::buildActualPath at 0x003E10F0; no ZH twin
+?bfmeOptimizeDirRva00401070@Path@@QAEXPBVObject@@PBUCoord3D@@H_N@Z,0x00049DEB,ILT to the BFME-only second optimize pass over the unit direction vector; called by Pathfinder::buildActualPath at 0x003E10F0; no ZH twin
 ?bfmeOtherANA@BfmeThingANA@@QAEHHH@Z,0x00025CD4,pin
 ?bfmeOtherANA@BfmeThingANA@@QAEHPAXH@Z,0x00025CD4,pin
 ?bfmeOtherESB@BfmeHostESB@@QAEXPAVBfmeThingESB@@@Z,0x00034955,pin
