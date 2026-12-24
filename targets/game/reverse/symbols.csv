@@ -88913,6 +88913,7 @@ name,address,notes
 ?translateGameMessage@LookAtTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z,0x005a67e0,vtable-slot ??_7LookAtTranslator@@6B@ slot 0 anchors=1
 ?trigger@BfmeObjEB2@@QAEXHH@Z,0x00014506,pin
 ?trigger@BfmeObjF62@@QAEXHH@Z,0x00014506,pin
+?triggerSpecialPower@SpecialPowerModule@@IAEXPBVCoord3D@@@Z,0x000251AD,ILT to 0x00269C50; name confirmed by the ILT order; evidence=identity_evidence/00269c50-triggerspecialpower.md
 ?trim@?$StringBase@G@@AAEXXZ,0x00888ED0,callee of SkirmishPreferences::getUserName 0x0009FA60
 ?trim@AsciiString@@QAEXXZ,0x00888CA0,callee of SkirmishPreferences::getPreferredMap 0x0009E470
 ?trim@UnicodeString@@QAEXXZ,0x00888ED0,alias of matched StringBase<unsigned short>::trim (PopupJoinGameSystem callee)
