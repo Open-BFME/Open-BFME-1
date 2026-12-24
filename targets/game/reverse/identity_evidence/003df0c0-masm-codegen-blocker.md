@@ -66,3 +66,16 @@ bytes expose here over ~10 prior sessions.
 Reopen as C++ only with a reconstruction compiled byte-identical without
 inline asm, or with independent identity evidence (a real ILT slot, string
 or caller naming) that resolves the overload name.
+
+## Resolved 2026-12-24: C++ in PathfinderObjectCellRva003DF0C0.cpp
+
+The ten bytes were aliasing, not a codegen wall. With the matched body of
+`Pathfinder::getRadiusAndCenter` (0x003DEE30) visible in the file, VC7.1 knows
+that `radius` and `centerInCell` do not escape, and the Zero Hour rounding code
+compiles to all 221 bytes.
+
+The placeholder `?Rva003DF0C0@@YAXXZ` is retired for
+`?rva003DF0C0@Pathfinder@@QAEPAVPathfindCell@@PAVObject@@PAUICoord2D@@@Z`. The
+owner and signature follow from the points under Identity: the receiver goes to
+two Pathfinder methods, the caller tests eax and the body pops two arguments.
+The method name is still not proven, so it stays address-derived.
