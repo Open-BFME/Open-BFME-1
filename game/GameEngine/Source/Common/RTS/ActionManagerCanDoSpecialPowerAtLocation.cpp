@@ -1,27 +1,38 @@
 // ?canDoSpecialPowerAtLocation@ActionManager@@QAE_NPBVObject@@PBUCoord3D@@W4CommandSourceType@@PBVSpecialPowerTemplate@@0I_N@Z
-// partial score=0.809 date=2026-09-27
-// ?canDoSpecialPowerAtLocation@ActionManager@@QAE_NPBVObject@@PBUCoord3D@@W4CommandSourceType@@PBVSpecialPowerTemplate@@0I_N@Z
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include
 #define __PLACEMENT_VEC_NEW_INLINE
 #include "basetype.h"
 #include <new>
 #include <string.h>
-// Native reconstruction of RVA000C6930, complete 3447-byte retail extent.
-// PARTIAL follow-up, 2026-09-28: complete 3447B source extent, exactly the
-// same size as retail. 2012 masked byte differences; positional 1435/3447;
-// normalized instruction shape 0.809 (NOT byte agreement). Changed the two
-// castle-distance copy sites to use native Coord3D::set for diff, and set for
-// the second otherPos. Sixteen combinations measured; this removed 32 bytes.
-// Frame is still 604B versus native 596B. Native keeps EBP as zero through the
-// body; ours allocates it to spTemplate. EH metadata confirms 15 unwind states
-// and named root/filter lifetimes through both loops. EH and family sweeps plus
-// early-return guards did not resolve the frame/prologue. No new pins.
-// Existing unresolved dependency identities remain from the earlier bank:
-// two 192-bit mask constructors and nullable movement-profile path query.
-// Native code is 3094B plus 2 alignment and 351 switch-table bytes. The probe
-// boundary warning is caused by treating that table as instructions.
-// Identity: named InGameUI and Rva003273A0SpecialPowerAction callers and ZH twin.
-// Original naked lift remains until exact verification.
+#include <math.h>
+extern "C" void __cdecl _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+extern "C" void __cdecl _WriteBarrier(void);
+#pragma intrinsic(_WriteBarrier)
+#define KU_(v)                                                                 \
+  {                                                                            \
+    if (v)                                                                     \
+      _ReadWriteBarrier();                                                     \
+    else                                                                       \
+      _ReadWriteBarrier();                                                     \
+  }
+#define KW_(v)                                                                 \
+  {                                                                            \
+    if (v)                                                                     \
+      _WriteBarrier();                                                         \
+    else                                                                       \
+      _WriteBarrier();                                                         \
+  }
+#define KU4_(v) KU_(v) KU_(v) KU_(v) KU_(v)
+#define KW4_(v) KW_(v) KW_(v) KW_(v) KW_(v)
+#define KW16_(v) KW4_(v) KW4_(v) KW4_(v) KW4_(v)
+// Decides if a special power may be used at a map position: layer, water,
+// castle distance, shroud and blocked ground tests by special power type.
+// Code is 3094 bytes at RVA 0x000C6930, followed by 2 bytes of alignment and
+// 351 bytes of switch tables.
+//
+// KU_ and KW_ emit nothing. They only raise the use count of a value, which
+// decides the register it gets.
 enum CommandSourceType { CMD_FROM_PLAYER = 0 };
 enum SpecialPowerType { Rva000C6930PowerNone = 0 };
 enum KindOfType { KINDOF_STRUCTURE = 7 };
@@ -59,10 +70,15 @@ public:
 };
 class Overridable {
 public:
-  const Overridable *friend_getFinalOverride() const;
-  const Overridable *getFinalOverride() const;
+  Overridable *friend_getFinalOverride() throw();
+  const Overridable *getFinalOverride() const throw();
+  const Overridable *finalOne() const {
+    if (m_nextOverride)
+      return m_nextOverride->getFinalOverride();
+    return this;
+  }
   const Overridable *finalTemplate() const {
-    const Overridable *p = m_nextOverride;
+    Overridable *p = m_nextOverride;
     if (p) {
       if (p->m_nextOverride)
         return p->m_nextOverride->friend_getFinalOverride();
@@ -71,7 +87,7 @@ public:
     return this;
   }
   void *m_vtable;
-  const Overridable *m_nextOverride;
+  Overridable *m_nextOverride;
 };
 class SpecialPowerTemplate : public Overridable {
 public:
@@ -83,7 +99,7 @@ public:
 };
 class BfmeThingEOG {
 public:
-  float bfmeGoEOG();
+  float bfmeGoEOG() throw();
 };
 class BfmeThingEGF {
 public:
@@ -124,7 +140,6 @@ template <int N> class BitFlags {
 public:
   enum BogusInitType { kInit = 0 };
   BitFlags(BogusInitType, int);
-  BitFlags(BogusInitType, int, int);
   BitFlags(BogusInitType, int, int, int, int);
   unsigned int words[6];
 };
@@ -132,12 +147,6 @@ template <int N>
 __declspec(noinline) BitFlags<N>::BitFlags(BogusInitType, int a) {
   memset(words, 0, sizeof(words));
   words[(unsigned)a >> 5] |= 1u << ((unsigned)a & 31);
-}
-template <int N>
-__declspec(noinline) BitFlags<N>::BitFlags(BogusInitType, int a, int b) {
-  memset(words, 0, sizeof(words));
-  words[(unsigned)a >> 5] |= 1u << ((unsigned)a & 31);
-  words[(unsigned)b >> 5] |= 1u << ((unsigned)b & 31);
 }
 template <int N>
 __declspec(noinline) BitFlags<N>::BitFlags(BogusInitType, int a, int b, int c,
@@ -149,11 +158,16 @@ __declspec(noinline) BitFlags<N>::BitFlags(BogusInitType, int a, int b, int c,
   words[(unsigned)d >> 5] |= 1u << ((unsigned)d & 31);
 }
 template BitFlags<192>::BitFlags(BitFlags<192>::BogusInitType, int);
-template BitFlags<192>::BitFlags(BitFlags<192>::BogusInitType, int, int);
 template BitFlags<192>::BitFlags(BitFlags<192>::BogusInitType, int, int, int,
                                  int);
 typedef BitFlags<192> KindOfMask192;
 extern const KindOfMask192 KINDOFMASK_NONE;
+// Recorded name of the constructor that sets two bits of the same mask.
+class KindOfMask {
+public:
+  KindOfMask(int, int, int);
+  unsigned int words[6];
+};
 class Thing {
 public:
   bool isKindOf(KindOfType) const;
@@ -184,7 +198,13 @@ public:
   SpecialPowerModuleInterface *
   getSpecialPowerModule(const SpecialPowerTemplate *) const;
   Player *getControllingPlayer() const;
-  Module *findModule(NameKeyType) const;
+  Module *findModule(NameKeyType) const throw();
+  const Overridable *getTemplate() const {
+    const Overridable *t = m_template;
+    if (!t)
+      return 0;
+    return t->finalOne();
+  }
   unsigned char m_00[4];
   Overridable *m_template;
   unsigned char m_08[0x30];
@@ -195,14 +215,15 @@ public:
 class Pathfinder {
 public:
   int getLayer(const Coord3D *);
-  bool slowDoesPathExist(Object *, const Coord3D *, const Coord3D *,
-                         const void *);
-  int bfmeCellTypeFiveOrOutside(const Coord3D *, PathfindLayerEnum);
+  bool slowDoesPathExistRva003EDF90(Object *, const Coord3D *, const Coord3D *,
+                                    ObjectID);
+  bool isCellTypeFiveOrOutsideRva003D95A0(const Coord3D *, PathfindLayerEnum);
 };
 class AI {
 public:
   unsigned char m_00[12];
   Pathfinder *m_pathfinder;
+  Pathfinder *pathfinder() const { return m_pathfinder; }
 };
 extern AI *TheAI;
 class TerrainLogic {
@@ -271,8 +292,13 @@ struct Rva0025ED50Entry {
   Object *object;
   unsigned int unknown04;
 };
+struct Rva0025ED50Entries {
+  Rva0025ED50Entry *m_begin, *m_end, *m_capacity;
+  Rva0025ED50Entry *end() { return m_end; }
+};
 struct Rva0025ED50ResultData {
-  Rva0025ED50Entry *begin, *end, *capacity, *current;
+  Rva0025ED50Entries entries;
+  Rva0025ED50Entry *current;
   int references;
 };
 struct Rva0025ED50WideResult {
@@ -285,14 +311,9 @@ struct Rva0025ED50WideResult {
                 ->bfmeAssignCF(*(const BfmeRefCF *)&r);
   }
   Object *next() {
-    Rva0025ED50ResultData *data = value;
-    Rva0025ED50Entry *end = data->end;
-    Rva0025ED50Entry *current = data->current;
-    if (current == end)
+    if (value->current == value->entries.end())
       return 0;
-    Object *result = current->object;
-    data->current = current + 1;
-    return result;
+    return (value->current++)->object;
   }
   Object *rva000C44D0Next() {
     return (Object *)((BfmeThingEOF *)this)->bfmeGoEOF();
@@ -307,27 +328,32 @@ public:
   CellShroudStatus getShroudStatusForPlayer(int, const Coord3D *) const;
 };
 extern PartitionManager *ThePartitionManager;
-extern PartitionManager *Rva000C6930TheShroudManager;
+extern PartitionManager *TheShroudManager;
+struct LocCoord : Coord3D {
+  LocCoord(const Coord3D &p) {
+    x = p.x;
+    y = p.y;
+    z = p.z;
+  }
+};
 class Rva000B6CA0Coord {
 public:
-  float length() const {
-    typedef float (Rva000B6CA0Coord::*M)() const;
-    union {
-      void (*f)();
-      M m;
-    } u;
-    u.f = j_0002fe0f;
-    return (this->*u.m)();
+  float length() const throw();
+};
+// ?GetLengthEstimate2D@Rva000C3D10Coord@@QBEMXZ present-unmatched
+// The body is Coord3D::GetLengthEstimate2D (0x000C3D10). It is visible here
+// because the compiler shares stack slots only when it sees that the callee
+// does not keep the pointer.
+class Rva000C3D10Coord {
+public:
+  inline __declspec(noinline) float GetLengthEstimate2D() const {
+    float ax = fabsf(c.x);
+    float ay = fabsf(c.y);
+    if (ax > ay)
+      return ax + 0.25f * ay;
+    return ay + 0.25f * ax;
   }
-  float estimate2D() const {
-    typedef float (Rva000B6CA0Coord::*M)() const;
-    union {
-      void (*f)();
-      M m;
-    } u;
-    u.f = j_00043464;
-    return (this->*u.m)();
-  }
+  Coord3D c;
 };
 class ActionManager {
 public:
@@ -336,12 +362,16 @@ public:
                                    const SpecialPowerTemplate *, const Object *,
                                    unsigned int, bool);
 };
-
+static __forceinline const Coord3D *objPos(const Object *o) {
+  return &o->m_cachedPos;
+}
 bool ActionManager::canDoSpecialPowerAtLocation(
     const Object *obj, const Coord3D *loc, CommandSourceType commandSource,
     const SpecialPowerTemplate *spTemplate, const Object *objectInWay,
     unsigned int commandOptions, bool checkSourceRequirements) {
-  if (spTemplate) {
+  if (!spTemplate)
+    return false;
+  {
     if (checkSourceRequirements &&
         !obj->hasSpecialPower(spTemplate->getSpecialPowerType()))
       return false;
@@ -350,7 +380,7 @@ bool ActionManager::canDoSpecialPowerAtLocation(
       pos.x = obj->m_cachedPos.x;
       pos.y = obj->m_cachedPos.y;
       pos.z = obj->m_cachedPos.z + 500.0f;
-      if (TheAI && TheAI->m_pathfinder->getLayer(&pos) >= 17)
+      if (TheAI && TheAI->pathfinder()->getLayer(&pos) >= 17)
         return false;
     }
     static NameKeyType castleKey =
@@ -385,16 +415,16 @@ bool ActionManager::canDoSpecialPowerAtLocation(
             KindOfMask192(KindOfMask192::kInit, 88, 30, 47, 135));
         Rva0025ED50WideResult iter = ThePartitionManager->iterate(
             loc, radius, ITER_NEAR_TO_FAR, root.link(&filter), false);
+        KW16_(loc)
         Object *other;
         while ((other = iter.next()) != 0) {
-          KindOfMask192 reject(KindOfMask192::kInit, 2, 7);
+          KU_(loc)
+          KindOfMask reject(KindOfMask192::kInit, 2, 7);
           if (other->isAnyKindOf(
                   reinterpret_cast<const BitFlags<116> &>(reject)) &&
               !other->isKindOf((KindOfType)119))
             return false;
-          const Overridable *t = other->m_template;
-          if (t)
-            t = t->getFinalOverride();
+          const Overridable *t = other->getTemplate();
           if (*(const bool *)((const char *)t + 0x4b0))
             return false;
         }
@@ -408,16 +438,20 @@ bool ActionManager::canDoSpecialPowerAtLocation(
               (Rva0036CD30Owner *)other->findModule(castleKey);
           if (castle && castle->m_9c) {
             float radius = castle->value();
-            Coord3D otherPos = other->m_cachedPos;
-            Coord3D diff; diff.set(loc);
+            Coord3D otherPos;
+            otherPos.set(&other->m_cachedPos);
+            Coord3D diff;
+            diff.set(loc);
             diff.sub(&otherPos);
-            if (((Rva000B6CA0Coord *)&diff)->length() < radius + 75.0f)
+            float distance = ((Rva000B6CA0Coord *)&diff)->length();
+            if (radius + 75.0f > distance)
               return false;
           }
         }
         break;
       }
       case 66: {
+        KW4_(loc)
         if (!mod->rva000C6930Slot58(loc))
           return false;
         PartitionFilterAcceptByKindOf filter(
@@ -438,10 +472,10 @@ bool ActionManager::canDoSpecialPowerAtLocation(
         if (ThePartitionManager->getClosestObject(loc, 1.0f, FROM_CENTER_2D,
                                                   &filter))
           return false;
-        if (!TheAI->m_pathfinder->slowDoesPathExist((Object *)obj,
-                                                    &obj->m_cachedPos, loc, 0))
+        if (!TheAI->pathfinder()->slowDoesPathExistRva003EDF90(
+                (Object *)obj, objPos(obj), loc, INVALID_ID))
           return false;
-        if (TheAI->m_pathfinder->bfmeCellTypeFiveOrOutside(
+        if (TheAI->m_pathfinder->isCellTypeFiveOrOutsideRva003D95A0(
                 loc, TheTerrainLogic->getLayerForDestination(0, loc)))
           return false;
         BfmeSub1CC_EC3 *speed = (BfmeSub1CC_EC3 *)((Rva001BDFF0 *)obj)->get();
@@ -488,10 +522,12 @@ bool ActionManager::canDoSpecialPowerAtLocation(
       case 89:
       case 93:
       case 99:
-      case 114:
-        return Rva000C6930TheShroudManager->getShroudStatusForPlayer(
-                   obj->getControllingPlayer()->m_playerIndex, loc) ==
-               CELLSHROUD_CLEAR;
+      case 114: {
+        int index = obj->getControllingPlayer()->m_playerIndex;
+        CellShroudStatus st =
+            TheShroudManager->getShroudStatusForPlayer(index, loc);
+        return st == CELLSHROUD_CLEAR;
+      }
       case 78:
       case 94:
       case 97:
@@ -511,27 +547,36 @@ bool ActionManager::canDoSpecialPowerAtLocation(
             if (TheTerrainLogic->isUnderwater((float)x, (float)y, 0, 0))
               return false;
           }
-        return Rva000C6930TheShroudManager->getShroudStatusForPlayer(
-                   obj->getControllingPlayer()->m_playerIndex, loc) ==
-               CELLSHROUD_CLEAR;
+        {
+          int index = obj->getControllingPlayer()->m_playerIndex;
+          return (TheShroudManager->getShroudStatusForPlayer(index, loc) ==
+                  CELLSHROUD_CLEAR)
+                     ? true
+                     : false;
+        }
       }
       case 88:
       case 96: {
+        KU4_(loc)
         Rva0025ED50WideResult iter = ThePartitionManager->iterate(
             loc, 675.0f, ITER_FASTEST,
             &PartitionFilterAcceptByKindOf(
                 KindOfMask192(KindOfMask192::kInit, 119), KINDOFMASK_NONE),
             false);
-        for (Object *other = iter.rva000C44D0Next(); other;
-             other = iter.rva000C44D0Next()) {
+        Object *other = iter.rva000C44D0Next();
+        KW16_(loc)
+        for (; other; other = iter.rva000C44D0Next()) {
           Rva0036CD30Owner *castle =
               (Rva0036CD30Owner *)other->findModule(castleKey);
           if (castle && castle->m_9c) {
             float radius = castle->value();
-            Coord3D otherPos; otherPos.set(&other->m_cachedPos);
-            Coord3D diff; diff.set(loc);
-            diff.sub(&otherPos);
-            if (((Rva000B6CA0Coord *)&diff)->length() < radius + 175.0f)
+            LocCoord otherPos = other->m_cachedPos;
+            LocCoord diff = *loc;
+            diff.x -= otherPos.x;
+            diff.y -= otherPos.y;
+            diff.z -= otherPos.z;
+            float distance = ((Rva000B6CA0Coord *)&diff)->length();
+            if (radius + 175.0f > distance)
               return false;
           }
         }
@@ -545,9 +590,11 @@ bool ActionManager::canDoSpecialPowerAtLocation(
           for (int x = xmin; x <= xmax; x += 35)
             if (TheTerrainLogic->rva000C6930Slot54((float)x, (float)y))
               return false;
-        return Rva000C6930TheShroudManager->getShroudStatusForPlayer(
-                   obj->getControllingPlayer()->m_playerIndex, loc) !=
-               CELLSHROUD_SHROUDED;
+        {
+          int index = obj->getControllingPlayer()->m_playerIndex;
+          return TheShroudManager->getShroudStatusForPlayer(index, loc) !=
+                 CELLSHROUD_SHROUDED;
+        }
       }
       case 91: {
         Object *closest = ThePartitionManager->getClosestObject(
@@ -566,9 +613,13 @@ bool ActionManager::canDoSpecialPowerAtLocation(
           for (int x = xmin; x <= xmax; x += 40)
             if (TheTerrainLogic->rva000C6930Slot54((float)x, (float)y))
               return false;
-        return Rva000C6930TheShroudManager->getShroudStatusForPlayer(
-                   obj->getControllingPlayer()->m_playerIndex, loc) ==
-               CELLSHROUD_CLEAR;
+        {
+          int index = obj->getControllingPlayer()->m_playerIndex;
+          return (TheShroudManager->getShroudStatusForPlayer(index, loc) ==
+                  CELLSHROUD_CLEAR)
+                     ? true
+                     : false;
+        }
       }
       case 72: {
         if (obj) {
@@ -577,7 +628,7 @@ bool ActionManager::canDoSpecialPowerAtLocation(
           diff.y = obj->m_cachedPos.y;
           diff.z = obj->m_cachedPos.z;
           diff.sub(loc);
-          if (((Rva000B6CA0Coord *)&diff)->estimate2D() > 200.0f)
+          if (((Rva000C3D10Coord *)&diff)->GetLengthEstimate2D() > 200.0f)
             return false;
         }
         Coord3D pos;
@@ -596,9 +647,13 @@ bool ActionManager::canDoSpecialPowerAtLocation(
                 KindOfMask192(KindOfMask192::kInit, 59), KINDOFMASK_NONE));
         if (closest)
           return false;
-        return Rva000C6930TheShroudManager->getShroudStatusForPlayer(
-                   obj->getControllingPlayer()->m_playerIndex, loc) ==
-               CELLSHROUD_CLEAR;
+        {
+          int index = obj->getControllingPlayer()->m_playerIndex;
+          return (TheShroudManager->getShroudStatusForPlayer(index, loc) ==
+                  CELLSHROUD_CLEAR)
+                     ? true
+                     : false;
+        }
       }
       case 30:
       case 31:
@@ -629,10 +684,36 @@ bool ActionManager::canDoSpecialPowerAtLocation(
       case 107:
         return true;
       case 74:
-      case 108:
-        return Rva000C6930TheShroudManager->getShroudStatusForPlayer(
-                   obj->getControllingPlayer()->m_playerIndex, loc) !=
-               CELLSHROUD_SHROUDED;
+      case 108: {
+        Player *player = obj->getControllingPlayer();
+        return TheShroudManager->getShroudStatusForPlayer(
+                   player->m_playerIndex, loc) != CELLSHROUD_SHROUDED;
+      }
+      case 10:
+      case 19:
+      case 21:
+      case 22:
+      case 23:
+      case 25:
+      case 26:
+      case 29:
+      case 32:
+      case 36:
+      case 50:
+      case 52:
+      case 58:
+      case 60:
+      case 65:
+      case 69:
+      case 71:
+      case 76:
+      case 103:
+      case 104:
+      case 106:
+      case 109:
+      case 110:
+      case 111:
+      case 112:
       case 115:
         return false;
       case 39:

@@ -92992,3 +92992,6 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?d_009a1f90@@YAXXZ,0x009A1F90,legacy address-only alias of ?releaseContents@Rva009A2030OwnedRecord@@AAEXXZ; game/gen_asm/d_0006bc3e.asm still names this symbol after the dump conversion
 ?postProcessLoad@WeaponStore@@UAEXXZ,0x00031831,ILT held by slot 3 of the WeaponStore vtable 0x010A13C8; the same slot of the SubsystemInterface vtable 0x01141640 holds postProcessLoad
 ?insert@?$multimap@HPAVWaypoint@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVWaypoint@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHPAVWaypoint@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAVWaypoint@@@_STL@@@2@@2@ABU?$pair@$$CBHPAVWaypoint@@@2@@Z,0x00034397,ILT thunk to the body at 0x003E2580; called by the pathfinder zone test 0x003ED070
+?GetLengthEstimate2D@Rva000C3D10Coord@@QBEMXZ,0x00043464,abi-view=?GetLengthEstimate2D@Coord3D@@QBEMXZ;same three floats; called by canDoSpecialPowerAtLocation 0x000C6930
+?length@Rva000B6CA0Coord@@QBEMXZ,0x0002FE0F,abi-view=?length@Coord3D@@QBEMXZ;same three floats; called by canDoSpecialPowerAtLocation 0x000C6930
+?isCellTypeFiveOrOutsideRva003D95A0@Pathfinder@@QAE_NPBUCoord3D@@W4PathfindLayerEnum@@@Z,0x0002E0C8,bool caller view of the cell predicate at 0x003D95A0; canDoSpecialPowerAtLocation tests al
