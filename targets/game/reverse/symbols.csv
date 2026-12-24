@@ -91375,7 +91375,7 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ??_C@_0M@BBBBBHPN@OnMoveSound?$AA@,0x00D15DA4,BfmeArmyIcon field-parse table VA 0x01115DC8 entry 2 token; compiler string literal OnMoveSound equals retail at VA 0x01115DA4
 ?gatherDebugStats@W3DDisplay@@IAEXXZ,0x006F0300,W3DDisplay::draw's debug-stats callback; ilt_oracle check CONFIRMED (p_false 2.61e-04); the same body's ledger row carries the truncated spelling ?gatherDebugStats@W3DDisplay@@
 ?rva006EE800@W3DDisplay@@QAEXXZ,0x006EE800,W3DDisplay::draw callee reached through ILT 0x0000A03D; address-derived method name; the body's only ledger row is the gen-dump ?d_006ee800@@YAXXZ
-?rva006F2CC0@W3DDisplay@@QAEXXZ,0x006F2CC0,W3DDisplay::draw callee reached through ILT 0x00048216; address-derived method name; the body's only ledger row is the gen-dump ?d_006f2cc0@@YAXXZ
+?rva006F2CC0@W3DDisplay@@QAEXXZ,0x006F2CC0,abi-view=?gatherAnimationDebuggingInfo@W3DDisplay@@IAEXXZ;W3DDisplay::draw callee reached through ILT 0x00048216; address-derived method name; the body's only ledger row is the gen-dump ?d_006f2cc0@@YAXXZ
 ??_C@_0BE@KKGBHAFC@AllowMultipleModels?$AA@,0x00D22678,TheLodOptionsFieldParse VA 0x011226B8 entry 0 token; compiler string literal AllowMultipleModels equals retail at VA 0x01122678
 ??_C@_0BC@MEMGCDBB@MaxRandomTextures?$AA@,0x00D22660,TheLodOptionsFieldParse VA 0x011226B8 entry 1 token; compiler string literal MaxRandomTextures equals retail at VA 0x01122660
 ??_C@_0BE@NCBMOLBB@MaxRandomAnimations?$AA@,0x00D22648,TheLodOptionsFieldParse VA 0x011226B8 entry 2 token; compiler string literal MaxRandomAnimations equals retail at VA 0x01122648
@@ -92652,3 +92652,6 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva0043B790@InGameUI@@QBE_NPBVCommandButton@@PBVObject@@PBVCoord3D@@HIPAV3@@Z,0x0043B790,address-named callee of CommandTranslator::evaluateContextCommand 0x005ADE90
 ?rva005AD4C0@CommandTranslator@@QAEHPBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBVCoord3D@@@Z,0x005AD4C0,abi-view=?issueCombatDropCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBUCoord3D@@@Z;address-named view with Coord3D compiled as a class; called by CommandTranslator::evaluateContextCommand 0x005ADE90
 ?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBVCoord3D@@1W4ObjectID@@@Z,0x003EDF90,address-named callee of CommandTranslator::evaluateContextCommand 0x005ADE90
+?erase@?$vector@URva006F2C70Element@@V?$allocator@URva006F2C70Element@@@_STL@@@_STL@@QAEPAURva006F2C70Element@@PAU3@0@Z,0x0001C986,range erase of the animation history vector 0x012F820C; called by 0x006F2CC0
+?gatherAnimationDebuggingInfo@W3DDisplay@@IAEXXZ,0x00048216,ILT thunk to 0x006F2CC0; the thunk table confirms this spelling; BFME 2 donor 0x0004B31C
+?push_back@?$vector@URva006F2C70Element@@V?$allocator@URva006F2C70Element@@@_STL@@@_STL@@QAEXABURva006F2C70Element@@@Z,0x00020FEA,abi-view=?push_back@?$vector@URva006F2C70Element@@V?$allocator@URva006F2C70Element@@@_STL@@@_STL@@QAEXPBURva006F2C70Element@@@Z;STLport reference spelling of the same body; called by 0x006F2CC0
