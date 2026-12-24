@@ -1,6 +1,11 @@
 // ?render@Rva0090FEE0Renderer@@QAEXI@Z
-// partial score=0.8348 date=2026-10-16
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/Wwutil /Igame/Libraries/Source/WWVegas/WWDownload /Igame/Libraries/Source/Compression /Igame/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/shims/sweep
+// Retail 0x0090FEE0, 3619 bytes. Submits up to 512 quads at a time from four
+// shared vertex buffers (positions +0, colours +4, normals +8, texture
+// coordinates +0xC) with one shader and texture; missing buffers fall back to the
+// default colour, the +Z normal and an alternating unit square. Ported from the
+// Open BFME 2 body of the same renderer (0x00177860); the class name is
+// address-derived.
 #define Matrix4x4 Matrix4
 #include "sharebuf.h"
 #include "vector.h"
@@ -127,24 +132,51 @@ static __forceinline void ClampPointColor(Vector4 &color)
 	}
 }
 
-static __forceinline unsigned ConvertPointColor(Vector4 color){
- ClampPointColor(color);
- return DX8Wrapper::Convert_Color(reinterpret_cast<const Vector3&>(color),color[3]);
-}
-
-static __forceinline void Rva0090FEE0NextUV(Vector2 *destination,Vector2 &value)
+static __forceinline unsigned ConvertPointColor(Vector4 clamped_color)
 {
- *destination=value;
- if(value.X!=0){value.X=0;value.Y=1-value.Y;}else value.X=1;
+	ClampPointColor(clamped_color);
+	return DX8Wrapper::Convert_Color(
+		reinterpret_cast<const Vector3 &>(clamped_color), clamped_color[3]);
 }
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
+static __forceinline unsigned ConvertDefaultPointColor(Vector4 color)
+{
+	ClampPointColor(color);
+	return DX8Wrapper::Convert_Color(reinterpret_cast<const Vector3 &>(color), color.W);
+}
 
+static __forceinline void CopyPointVectors(Vector3 *dst,int stride,const Vector3 *src,int count)
+{
+ for(;count;--count){dst->X=src->X;dst->Y=src->Y;dst->Z=src->Z;++src;dst=(Vector3*)((char*)dst+stride);}
+}
+static __forceinline void ConvertPointColors(unsigned *out,int stride,const Vector4 *colors,int count)
+{
+ for(;count;--count){const Vector4 *vector4;*out=ConvertPointColor(*(vector4=colors));++colors;out=(unsigned*)((char*)out+stride);}
+}
+static __forceinline void FillPointDiffuse(char *dest,int stride,int value,int count)
+{
+ while(count--){*(int*)dest=value;dest+=stride;}
+}
+static __forceinline void FillPointNormals(float *dst,int stride,float normalX,float normalY,float normalZ,int count)
+{
+ if(count==0)return;
+ int n=count;
+ do{dst[0]=normalX;dst[1]=normalY;dst[2]=normalZ;dst=(float*)((char*)dst+stride);--n;}while(n!=0);
+}
+static __forceinline void AlternateUVs(void *dst,int stride,const Vector2 &w,int count)
+{
+ Vector2 v=w;
+ for(;count;--count){*(Vector2*)dst=v;if(v.X!=0.0f){v.X=0.0f;v.Y=1.0f-v.Y;}else{v.X=1.0f;}dst=(char*)dst+stride;}
+}
+struct PointUVPair{int a;int b;};
+static __forceinline void CopyPointUVs(void *dst,int stride,const PointUVPair *src,int count)
+{
+ for(;count;--count){((PointUVPair*)dst)->a=src->a;((PointUVPair*)dst)->b=src->b;++src;dst=(char*)dst+stride;}
+}
 void Rva0090FEE0Renderer::render(unsigned)
 {
- if(!Count)return;
- Shader.Set_Primary_Gradient((ShaderClass::PriGradientType)6);
+ if(Count==0)return;
+ Shader.Set_Primary_Gradient(static_cast<ShaderClass::PriGradientType>(6));
  Shader.Set_Cull_Mode(ShaderClass::CULL_MODE_DISABLE);
  Matrix4 world,view;
  DX8Wrapper::Get_Transform(D3DTS_WORLD,world);
@@ -153,51 +185,30 @@ void Rva0090FEE0Renderer::render(unsigned)
  DX8Wrapper::Set_Transform(D3DTS_WORLD,identity);
  DX8Wrapper::Set_Transform(D3DTS_VIEW,identity);
  VertexMaterialClass *material=VertexMaterialClass::Get_Preset(VertexMaterialClass::PRELIT_DIFFUSE);
- DX8Wrapper::Set_Material(material);
- material->Release_Ref();
+ DX8Wrapper::Set_Material(material);material->Release_Ref();
  DX8Wrapper::Set_Shader(Shader);
  BoxSetTexture(0,Texture);
- const bool sort=(Shader.Get_Dst_Blend_Func()!=ShaderClass::DSTBLEND_ZERO) && (Shader.Get_Alpha_Test()==ShaderClass::ALPHATEST_DISABLE) && WW3D::Is_Sorting_Enabled() && Rva012D6D75;
+ bool sort=(Shader.Get_Dst_Blend_Func()!=ShaderClass::DSTBLEND_ZERO)
+  && Shader.Get_Alpha_Test()==ShaderClass::ALPHATEST_DISABLE
+  && WW3D::Is_Sorting_Enabled() && Rva012D6D75;
  DX8Wrapper::Set_Index_Buffer(sort?static_cast<IndexBufferClass*>(Rva01341218SortingIndexBuffer):static_cast<IndexBufferClass*>(Rva01341214IndexBuffer),0);
- unsigned defaultColor=ConvertPointColor(Vector4(DefaultColor.X,DefaultColor.Y,DefaultColor.Z,DefaultColor.W));
+ unsigned defaultDiffuse=ConvertDefaultPointColor(Vector4(DefaultColor.X,DefaultColor.Y,DefaultColor.Z,DefaultColor.W));
  int current=0;
- while(current<Count){
+ while(current<Count) {
   int delta=MIN(Count-current,512);
   BoxDynamicVBAccessClass vertices(sort?BUFFER_TYPE_DYNAMIC_SORTING:BUFFER_TYPE_DYNAMIC_DX8,5,delta*4,0);
   {
    BoxDynamicVBAccessClass::WriteLockClass lock(&vertices);
-   const FVFInfoClass &fvf=vertices.FVF_Info();
-   volatile unsigned stride=fvf.Get_FVF_Size();
-   unsigned locationOffset=fvf.Get_Location_Offset();
    unsigned char *vb=(unsigned char*)lock.Get_Formatted_Vertex_Array();
-   int count=delta*4;
-   Vector3 *source=Positions->Get_Array()+current*4;
-   unsigned char *position=vb+locationOffset;
-   for(int i=count;i;--i){*(Vector3*)position=*source++;position+=stride;}
-   if(Colors){
-    Vector4 *source=Colors->Get_Array()+current*4;
-    unsigned char *color=vb+fvf.Get_Diffuse_Offset();
-    for(int i=count;i;--i){*(unsigned*)color=ConvertPointColor(*source);++source;color+=stride;}
-   }else{
-    unsigned char *color=vb+fvf.Get_Diffuse_Offset();
-    for(int i=count;i;--i){*(unsigned*)color=defaultColor;color+=stride;}
-   }
-   if(Normals){
-    Vector3 *source=Normals->Get_Array()+current*4;
-    unsigned char *normal=vb+fvf.Get_Normal_Offset();
-    for(int i=count;i;--i){*(Vector3*)normal=*source++;normal+=stride;}
-   }else{
-    unsigned char *normal=vb+fvf.Get_Normal_Offset();
-    for(int i=count;i;--i){unsigned step=stride;*(Vector3*)normal=Vector3(0,0,1);normal+=step;}
-   }
-   unsigned char *uv=vb+fvf.Get_Tex_Offset(0);
-   if(UVs){
-    Vector2 *source=UVs->Get_Array()+current*4;
-    for(int i=count;i;--i){unsigned x=((unsigned*)source)[0];unsigned step=stride;((unsigned*)uv)[0]=x;((unsigned*)uv)[1]=((unsigned*)source)[1];++source;uv+=step;}
-   }else{
-    Vector2 value(0,0);
-    for(int i=count;i;--i){Rva0090FEE0NextUV((Vector2*)uv,value);uv+=stride;}
-   }
+   unsigned stride=vertices.FVF_Info().Get_FVF_Size();
+   const FVFInfoClass &fvf=vertices.FVF_Info();
+   CopyPointVectors((Vector3*)(vb+fvf.Get_Location_Offset()),stride,Positions->Get_Array()+current*4,delta*4);
+   if(Colors) ConvertPointColors((unsigned*)(vb+fvf.Get_Diffuse_Offset()),stride,Colors->Get_Array()+current*4,delta*4);
+   else FillPointDiffuse((char*)(vb+fvf.Get_Diffuse_Offset()),stride,defaultDiffuse,delta*4);
+   if(Normals) CopyPointVectors((Vector3*)(vb+fvf.Get_Normal_Offset()),stride,Normals->Get_Array()+current*4,delta*4);
+   else FillPointNormals((float*)(vb+fvf.Get_Normal_Offset()),stride,0.0f,0.0f,1.0f,delta*4);
+   if(UVs) CopyPointUVs(vb+fvf.Get_Tex_Offset(0),stride,(const PointUVPair*)(UVs->Get_Array()+current*4),delta*4);
+   else AlternateUVs(vb+fvf.Get_Tex_Offset(0),stride,Vector2(0,0),delta*4);
   }
   DX8Wrapper::Set_Vertex_Buffer(*reinterpret_cast<DynamicVBAccessClass*>(&vertices));
   if(sort)InsertPointTriangles(0,delta*2,0,delta*6);
@@ -206,6 +217,6 @@ void Rva0090FEE0Renderer::render(unsigned)
  }
  DX8Wrapper::Set_Transform(D3DTS_VIEW,view);
  DX8Wrapper::Set_Transform(D3DTS_WORLD,world);
- // Keep the transform-state stores ahead of the function exit.
- _ReadWriteBarrier();
 }
+
+
