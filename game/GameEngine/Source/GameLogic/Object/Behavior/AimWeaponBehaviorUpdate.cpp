@@ -20,11 +20,11 @@
 
 #include "../../../../../Libraries/Include/Lib/Coord3D.h"
 
-// ?bfmeBlocksFormationRefresh: retail body 0x00278830 (99 B, still the gen dump
+// ?isMoving: retail body 0x00278830 (99 B, still the gen dump
 // ?d_00278830@@YAXXZ) reached from every caller through the 5-byte ILT row
 // ?j_00044774@@YAXXZ -- the two calls here (0x001ED29D, 0x001ED401) are that
-// thunk, as tools/dis_retail.py shows. Nothing defines either pinned spelling,
-// so bind them to the thunk row: alias_guard follows the stub to the body the
+// thunk, as tools/dis_retail.py shows. Nothing defines the pinned name yet,
+// so bind it to the thunk row: alias_guard follows the stub to the body the
 // name is pinned at (0x00278830) and judges the pair ok, and the call then
 // lands where retail's does. The directive is link-global, so this one
 // declaration also clears the same name for the other fourteen units that
@@ -33,10 +33,8 @@
 // AIStateTargetDispatch_attackOrdinaryTarget, Rva00241F10MemberAttackTarget,
 // AIPlayerOnUnitProduced, AIAttackFireWeaponState_onEnter, BannerCarrierUpdate_update,
 // AIMoveToStateSA_computePath_rva00173680, AIMoveToStateSA_onEnter_rva001737C0,
-// ObjectCanCrushOrSquish and PathfindMoveAlliesCellCallbackEc070 -- the last two
-// and AIAttackFireWeaponState_onEnter through the BfmeHordeMember spelling).
-#pragma comment(linker, "/alternatename:?bfmeBlocksFormationRefresh@AIUpdateInterface@@QAE_NXZ=?j_00044774@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeBlocksFormationRefresh@BfmeHordeMember@@QAE_NXZ=?j_00044774@@YAXXZ")
+// ObjectCanCrushOrSquish and PathfindMoveAlliesCellCallbackEc070).
+#pragma comment(linker, "/alternatename:?isMoving@AIUpdateInterface@@QBE_NXZ=?j_00044774@@YAXXZ")
 
 class Drawable
 {
@@ -92,7 +90,7 @@ public:
 #undef BFME_SLOT
 	virtual Bool isIdle() const = 0;
 	virtual Bool isAttacking() const = 0;
-	Bool bfmeBlocksFormationRefresh();
+	Bool isMoving() const;
 };
 
 class Rva00170C70BitSet
@@ -198,7 +196,7 @@ UpdateSleepTime AimWeaponBehavior::update()
 	{
 		Weapon *weapon = obj->getCurrentWeapon(0);
 		if (weapon && weapon->m_template->m_useAimConditions
-			&& ai->isAttacking() && !ai->bfmeBlocksFormationRefresh() && !ai->isIdle())
+			&& ai->isAttacking() && !ai->isMoving() && !ai->isIdle())
 		{
 			Coord3D m_aimPos;
 			m_aimPos.x = reinterpret_cast<const Coord3D *>(obj->m_unmodelled2A4 + 4)->x;
@@ -243,7 +241,7 @@ UpdateSleepTime AimWeaponBehavior::update()
 
 		if (m_aiming)
 		{
-			if (!ai->isAttacking() || ai->bfmeBlocksFormationRefresh() || ai->isIdle())
+			if (!ai->isAttacking() || ai->isMoving() || ai->isIdle())
 			{
 				m_aiming = 0;
 				obj->clearModelConditionFlags(reinterpret_cast<const BitFlags<304> &>(BfmeE1166(0, 0xAB, 0xAC, 0xAA, 0xA9, 0xA8)));

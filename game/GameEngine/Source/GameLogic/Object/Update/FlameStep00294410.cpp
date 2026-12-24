@@ -150,10 +150,10 @@ class AiSlots00294410 { public: virtual void slot000();
     virtual void slot125();
     virtual void slot126();
     virtual void set(int); char pad04[0x333]; bool at337; };
-class AIUpdateInterface : public AiSlots00294410 { public: bool bfmeBlocksFormationRefresh(); void setFlag00294410(bool value) { at337=value; } };
+class AIUpdateInterface : public AiSlots00294410 { public: bool isMoving() const; void setFlag00294410(bool value) { at337=value; } };
 // Nothing defines this name; its pin is the 99-byte retail guard body at 0x00278830,
 // dumped as ?d_00278830@@YAXXZ (game/gen_asm/d_00272800.asm, matched gen-dump), so bind it there.
-#pragma comment(linker, "/alternatename:?bfmeBlocksFormationRefresh@AIUpdateInterface@@QAE_NXZ=?d_00278830@@YAXXZ")
+#pragma comment(linker, "/alternatename:?isMoving@AIUpdateInterface@@QBE_NXZ=?j_00044774@@YAXXZ")
 class Terrain00294410 { public: virtual void slot00();
     virtual void slot01();
     virtual void slot02();
@@ -285,7 +285,7 @@ int FlameStep00294410::update() {
   }
   return 1;
  }
- if(obj->m_ai && !obj->m_ai->bfmeBlocksFormationRefresh() && reinterpret_cast<Terrain00294410 *>(TheTerrainLogic)->water(obj->m_cachedPos.x,obj->m_cachedPos.y,0,0)) {
+ if(obj->m_ai && !obj->m_ai->isMoving() && reinterpret_cast<Terrain00294410 *>(TheTerrainLogic)->water(obj->m_cachedPos.x,obj->m_cachedPos.y,0,0)) {
   unsigned end=TheGameLogic->frame+15;
   m_aflameEndFrame=minimum00294410(m_aflameEndFrame,end);
   at30=false;

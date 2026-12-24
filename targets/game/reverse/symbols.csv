@@ -77223,8 +77223,6 @@ name,address,notes
 ?bfmeBlendTileTouch@@YAXXZ,0x0000A88F,Open-BFME5 ILT the blendTileData at 0x0074A240 calls with no arguments
 ?bfmeBlocked985C@BfmeArg985@@QAEDH@Z,0x0000BA37,pin
 ?bfmeBlockedHN@BfmeAiHelperHN@@QAE_NPAVBfmeObjHN@@PAVBfmeVec3HN@@@Z,0x00033E06,pin blocked for BfmeConv2072
-?bfmeBlocksFormationRefresh@AIUpdateInterface@@QAE_NXZ,0x00278830,retail body at 0x00278830 is the AIUpdateInterface receiver's Object+0x08 formation-refresh guard; retail calls it through ILT 0x00044774, and the body reads object+0x214 then nested AI+0x204. This neutral AIUpdateInterface BODY pin is distinct from the older BfmeHordeMember ILT candidate.
-?bfmeBlocksFormationRefresh@BfmeHordeMember@@QAE_NXZ,0x00044774,Open-BFME5 retail ILT called by HordeContain refresh guard
 ?bfmeBlocksFormationRefresh@BfmeHordeOwnerInterface@@QAE_NXZ,0x00024357,Open-BFME5 retail ILT called by HordeContain owner-interface guard
 ?bfmeBonusBW@BfmeSubBW@@QAEXPAX@Z,0x0002431B
 ?bfmeBringToTopERC@BfmeWindowERC@@QAEHXZ,0x0000FE66,pin
@@ -86390,6 +86388,7 @@ name,address,notes
 ?isMissionObjectiveIndexed@CampaignManager@@QAEEH@Z,0x00013084,ILT to 0x003BDFB0 for ScoreKeeper::countMissionObjectives
 ?isMobile@Object@@QBE_NXZ,0x00017607,Open-BFME5 the thunk AIUpdateInterface privateDock tests before docking; Zero Hour names the same call
 ?isModifierActive@AttributeModifierPoolUpdate@@ABE_NIPBUAttributeModifierEntry@@@Z,0x00037B32,ILT to body 0x00368B80; AttributeModifierPoolUpdate accumulator passes current frame and each 16-byte modifier entry
+?isMoving@AIUpdateInterface@@QBE_NXZ,0x00044774,ILT to 0x00278830; Zero Hour name confirmed by the thunk table; retires the contradicted bfmeBlocksFormationRefresh pins
 ?isMultiplayer@RecorderClass@@QAE_NXZ,0x0004A7A5,retail target of getSciencePurchaseCost REPLAY-mode check; thunk-table entry (real body FUN_00497800); Bool RecorderClass::isMultiplayer(void) per reference Recorder.h
 ?isNone@AsciiString@@QBE_NXZ,0x008881A0,same body the ledger claims as StringBase<char>::isNone; pinned from findSingleSubObj @0x761F40
 ?isNotEmpty@AsciiString@@QBE_NXZ,0x0002D5C4,ThingTemplate audio selector event-name check uses the StringBase<char> implementation through the AsciiString layout

@@ -77,7 +77,7 @@ public:
 class AIUpdateInterface
 {
 public:
-	Bool bfmeBlocksFormationRefresh();			///< ILT 0x00044774 -> 0x00278830
+	Bool isMoving() const;			///< ILT 0x00044774 -> 0x00278830
 	unsigned char m_unmodelled00[0x140];
 	Rva001B3FE0 *m_path;						///< retail this+0x140 (layout witness names m_path)
 };
@@ -139,7 +139,7 @@ Bool Object::canCrushOrSquish(Object *otherObj, CrushSquishTestType testType) co
 	if (ai)
 	{
 		Rva001B3FE0 *path = ai->m_path;
-		if (ai->bfmeBlocksFormationRefresh() && path)
+		if (ai->isMoving() && path)
 			pathOk = path->test();
 	}
 	if (!pathOk)

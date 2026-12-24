@@ -21,7 +21,7 @@ __forceinline float operator *(const Coord2D &left,const Coord2D &right){return 
 // Both formation-refresh guards go through ILT 0x00044774, the ledger's 5-byte
 // row ?j_00044774@@YAXXZ (game/gen_small/thunks_033.cpp), as tools/callees.py
 // 0x27e070 194 prints (inferred __thiscall, no stack slots, bool result).
-// Nothing defines the pinned ?bfmeBlocksFormationRefresh@BfmeHordeMember@@QAE_NXZ,
+// Nothing defines the pinned ?isMoving@AIUpdateInterface@@QBE_NXZ yet,
 // so the calls name the thunk through a raw pointer bridge.
 void j_00044774();
 class BfmeHordeMember

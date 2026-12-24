@@ -149,7 +149,7 @@ public:
 	SLOT(1ec) SLOT(1f0)
 	virtual void slot1f4(const Coord3D *pos);
 
-	Bool bfmeBlocksFormationRefresh();
+	Bool isMoving() const;
 	void setDesiredSpeed(Real speed);
 
 	Locomotor *getCurLocomotor() const { return m_curLocomotor1cc; }
@@ -348,7 +348,7 @@ void HorseHordeContain0024DA80::rva0024DA80(Object *member, const Coord3D *pos, 
 		return;
 	}
 
-	if (!ownerAI->bfmeBlocksFormationRefresh())
+	if (!ownerAI->isMoving())
 	{
 		ICoord2D cell = member->cellA4();
 		if (member->m_cell9c.x >= 0 && member->m_cell9c.x == cell.x && member->m_cell9c.y == cell.y)
@@ -380,7 +380,7 @@ void HorseHordeContain0024DA80::rva0024DA80(Object *member, const Coord3D *pos, 
 	if (ai->slot184() && ownerAI->slot184())
 	{
 	}
-	else if (ownerAI->bfmeBlocksFormationRefresh() || ai->slot180())
+	else if (ownerAI->isMoving() || ai->slot180())
 	{
 		if (ownerAI->slot184())
 		{
@@ -431,7 +431,7 @@ doIdle:
 				m_records1d8[index].m_state = 3;
 		}
 
-		if (ownerAI->bfmeBlocksFormationRefresh())
+		if (ownerAI->isMoving())
 		{
 			m_byteE8 = TRUE;
 			return;
@@ -476,7 +476,7 @@ doIdle:
 	Bool raise = FALSE;
 	if (((BFMESelectionStatusBits *)member)->test(0x80))
 	{
-		if (((WordBitTest000D2F40 *)&owner->m_conditions110)->test(0x80) || !ownerAI->bfmeBlocksFormationRefresh())
+		if (((WordBitTest000D2F40 *)&owner->m_conditions110)->test(0x80) || !ownerAI->isMoving())
 			raise = TRUE;
 	}
 
@@ -488,7 +488,7 @@ doIdle:
 	else if (dist < preferredHeight && preferredHeight < fastSpeed)
 	{
 		member->clearCondition(127);
-		if (((WordBitTest000D2F40 *)&owner->m_conditions110)->test(0x80) || !ownerAI->bfmeBlocksFormationRefresh())
+		if (((WordBitTest000D2F40 *)&owner->m_conditions110)->test(0x80) || !ownerAI->isMoving())
 			member->setCondition(128);
 		else
 			member->clearCondition(128);

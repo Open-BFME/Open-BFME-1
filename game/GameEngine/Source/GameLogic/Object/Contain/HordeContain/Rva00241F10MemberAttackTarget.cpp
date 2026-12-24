@@ -33,12 +33,12 @@ public:
 class AIUpdateInterface : public AIUpdateSlots<98> {
 public:
     virtual bool blocksFormationRefresh() = 0;
-    bool bfmeBlocksFormationRefresh();
+    bool isMoving() const;
 };
 
 // Nothing defines this name; its pin is the 99-byte retail guard body at 0x00278830,
 // dumped as ?d_00278830@@YAXXZ (game/gen_asm/d_00272800.asm, matched gen-dump), so bind it there.
-#pragma comment(linker, "/alternatename:?bfmeBlocksFormationRefresh@AIUpdateInterface@@QAE_NXZ=?d_00278830@@YAXXZ")
+#pragma comment(linker, "/alternatename:?isMoving@AIUpdateInterface@@QBE_NXZ=?j_00044774@@YAXXZ")
 
 class Overridable {
 public:
@@ -213,7 +213,7 @@ void HordeContain::attackTargetNow(Object *target) {
   Object *member=*it;
   { int id=member->m_id; if(memberIndices.find(id)==memberIndices.end()) continue; }
   AIUpdateInterface *ai=member->m_ai;
-  if(!ai || ai->bfmeBlocksFormationRefresh()) continue;
+  if(!ai || ai->isMoving()) continue;
   Weapon *weapon=member->getCurrentWeapon();
   if(weapon && member->getCurrentWeapon()->m_field->get()) {
    if(ai->blocksFormationRefresh()) ((AICommandInterface*)((char*)ai+0x20))->aiIdle(CMD_FROM_AI);

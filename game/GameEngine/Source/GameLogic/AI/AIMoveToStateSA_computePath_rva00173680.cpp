@@ -47,7 +47,7 @@ class AIUpdateVTable<0>
 class AIUpdateInterface : public AIUpdateVTable<122>
 {
 public:
-	bool bfmeBlocksFormationRefresh();
+	bool isMoving() const;
 	void requestPath(Coord3D *, bool);
 	void reset();
 	virtual void slot1e8();
@@ -180,7 +180,7 @@ bool Rva00173620State::computePath()
 	AIUpdateInterface *ai = owner->m_ai;
 	if (!ai)
 		return true;
-	if (!ai->bfmeBlocksFormationRefresh())
+	if (!ai->isMoving())
 		return true;
 	ai->slot1e8();
 	return true;

@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 // AIPlayer::onUnitProduced, retail 0x00168320 (595 bytes), AIPlayer vtable slot 7.
-// Zero Hour body plus BFME's bfmeBlocksFormationRefresh test before the goal-position push.
+// Zero Hour body plus BFME's isMoving test before the goal-position push.
 // Build-list, team-queue and template views keep only the offsets this body reads.
 
 #include <vector>
@@ -186,7 +186,7 @@ public:
 class AIUpdateInterface : public AIUpdatePrimary, public AICommandInterface
 {
 public:
-	Bool bfmeBlocksFormationRefresh();
+	Bool isMoving() const;
 	virtual SupplyTruckAIInterface *getSupplyTruckAIInterface() = 0;
 
 	StateMachine *getStateMachine() const
@@ -381,7 +381,7 @@ void AIPlayer::onUnitProduced(Object *factory, Object *unit)
 					if (ai)
 					{
 						std::vector<Coord3D> path;
-						if (ai->bfmeBlocksFormationRefresh())
+						if (ai->isMoving())
 							path.push_back(*ai->getGoalPosition());
 						path.push_back(team->m_team->getPrototype()->m_homeLocation);
 						ai->aiFollowExitProductionPath(&path, 0, CMD_FROM_AI);

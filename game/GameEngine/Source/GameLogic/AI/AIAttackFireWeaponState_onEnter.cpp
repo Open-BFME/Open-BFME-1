@@ -94,12 +94,6 @@ public:
 	Int8 bfmeBusyNW();
 };
 
-class BfmeHordeMember
-{
-public:
-	Bool bfmeBlocksFormationRefresh();
-};
-
 class TeamPrototype
 {
 };
@@ -128,6 +122,7 @@ extern GameLogic *TheGameLogic;
 class AIUpdateInterface
 {
 public:
+	Bool isMoving() const;
 	UnsignedInt getMoodMatrixActionAdjustment(MoodMatrixAction action) const;
 	void friend_setGoalObject(Object *object);
 };
@@ -331,7 +326,7 @@ StateReturnType AIAttackFireWeaponState::onEnter()
 		union { void (*fn)(); RvaFn_get call; } rva_get_28f74 = { j_00028f74 };
 		if (!(templateA->*gen_m_19349.call)() &&
 			!(((Rva001E1770ByteField *)weapon->m_template)->*rva_get_28f74.call)() &&
-			((BfmeHordeMember *)ai)->bfmeBlocksFormationRefresh())
+			ai->isMoving())
 			return STATE_FAILURE;
 	}
 

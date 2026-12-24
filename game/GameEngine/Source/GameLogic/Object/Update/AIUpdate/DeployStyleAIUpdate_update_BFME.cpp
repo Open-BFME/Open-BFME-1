@@ -216,11 +216,10 @@ public:
 	void recenterTurret( WhichTurretType tur );
 	Bool isTurretInNaturalPosition(WhichTurretType tur) const;
 	Object *getNextMoodTarget(Bool force, Bool hunt);
-	Bool bfmeBlocksFormationRefresh();
+	Bool isMoving() const;
 	virtual UpdateSleepTime update();
 	Object *getTurretTargetObject(WhichTurretType tur) { return reinterpret_cast<Object *>(reinterpret_cast<BfmeThing960 *>(this)->getResult(tur)); }
 	Object *getGoalObject() { return m_stateMachine->getGoalObject(); }
-	Bool isMoving() { return bfmeBlocksFormationRefresh(); }
 	Bool isWaitingForPath() const { return m_waitingForPath; }
 	void *getPath() const { return m_path; }
 	char m_unmodelled_024[0x30 - 0x24];

@@ -52,7 +52,7 @@ public:
 	// body reached through retail ILT 0x00044774 reads this interface's
 	// UpdateModule object at +0x08, so keep the helper on this view rather than
 	// overlaying a different empty class onto the receiver.
-	bool bfmeBlocksFormationRefresh();
+	bool isMoving() const;
 	virtual void slot1e8();
 
 	char m_pad04[0x160];
@@ -140,7 +140,7 @@ StateReturnType Rva00173620State::onEnter()
 		m_goalPosition = m_machine->m_goalPosition;
 	StateReturnType result = AIInternalMoveToState::onEnter();
 	if (m_checkForPath && ai &&
-		ai->bfmeBlocksFormationRefresh())
+		ai->isMoving())
 		ai->slot1e8();
 	return result;
 }

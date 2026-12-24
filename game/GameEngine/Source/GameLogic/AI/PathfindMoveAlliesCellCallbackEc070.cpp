@@ -26,10 +26,10 @@ public:
 	unsigned int m_status[1];
 };
 
-class BfmeHordeMember
+class AIUpdateInterface
 {
 public:
-	Bool bfmeBlocksFormationRefresh( void );
+	Bool isMoving( void ) const;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AI.h
@@ -63,7 +63,7 @@ public:
 	char m_prefix[0x74];
 	ObjectID m_id;
 	char m_gap78[0x204 - 0x78];
-	BfmeHordeMember *m_ai;
+	AIUpdateInterface *m_ai;
 	char m_gap208[0x214 - 0x208];
 	Object *m_containedBy;
 };
@@ -111,7 +111,7 @@ Int MADStruct::cellCallback( PathfindCell *previousCell, PathfindCell *currentCe
 					if (other != 0)
 					{
 						if (other->m_ai != 0 &&
-							!other->m_ai->bfmeBlocksFormationRefresh())
+							!other->m_ai->isMoving())
 						{
 							AICommandInterface *commands =
 								(AICommandInterface *)((unsigned char *)other->m_ai + 0x20);
