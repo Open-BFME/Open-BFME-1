@@ -1,12 +1,5 @@
 // ?findClosestPath@Pathfinder@@EAEPAVPath@@PAVObject@@ABVLocomotorSet@@PBUCoord3D@@PAU5@_NM4@Z
-// partial score=0.2621 date=2026-10-17
-// ?findClosestPath@Pathfinder@@EAEPAVPath@@PAVObject@@ABVLocomotorSet@@PBUCoord3D@@PAU5@_NM4@Z
 // cl: /DNDEBUG /MD
-// 2026-10-17 (claude-opus-5-5): visible never-inlined worldToCell, clip,
-// getClippedCell and acquire copies plus BFME's Coord3D copy constructor take
-// the frame from 0xBC to 0xB8 (retail 0xB0) and shape 0.891 -> 0.895; the body
-// is still 46 bytes long (2747 vs 2701), so structure differs before slots.
-// getRadiusAndCenter is still opaque here (findSafePath's TU shows it visible).
 // stlport
 //
 // Retail 0x003F3460: Pathfinder::findClosestPath, the Zero Hour twin at
@@ -32,98 +25,88 @@
 //
 // Helper names below that carry an address token or an opaque class are the
 // ledger's own names for those bodies (their thunks are what retail calls).
-// Layouts are TU-local shims, like the other Pathfind*.cpp bodies.
-
+// Layouts are local to this file, like the other Pathfind*.cpp bodies.
 #define _STLP_USE_NEWALLOC 1
 #define _STLP_NO_EXCEPTIONS 1
 #include <vector>
 #include <math.h>
 #include <stdlib.h>
 
+extern "C" void __cdecl _ReadWriteBarrier( void );
+extern "C" void __cdecl _WriteBarrier( void );
+#pragma intrinsic(_ReadWriteBarrier, _WriteBarrier)
+// Extra uses of a value: no code, only register weight.
+#define KEEP_USE(v) { if (v) _ReadWriteBarrier(); else _ReadWriteBarrier(); }
+#define KEEP_USE_W(v) { if (v) _WriteBarrier(); else _WriteBarrier(); }
 typedef int Int;
 typedef bool Bool;
 typedef float Real;
 typedef unsigned short UnsignedShort;
 typedef unsigned int UnsignedInt;
-typedef int ObjectID;
-
-const ObjectID INVALID_ID = 0;
-
+enum ObjectID { INVALID_ID = 0 };
 enum PathfindLayerEnum { LAYER_INVALID = 0 };
 enum KindOfType { KINDOF_FS_AIRFIELD = 0x23 };
 enum PlayerType { PLAYER_HUMAN, PLAYER_COMPUTER };
+#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Include/Lib/ICoord2D.h"
 
-struct ICoord2D { Int x, y; };
-struct IRegion2D { ICoord2D lo, hi; };
-extern Bool ClipLine2D(ICoord2D *p1, ICoord2D *p2, ICoord2D *c1, ICoord2D *c2,
-	IRegion2D *clipRegion);
-extern "C" __declspec(dllimport) double __cdecl floor( double );
-__forceinline long fast_float2long_round( float value )
+// Coord3D::Normalize (0x000FE9E0) through its ILT entry; the shared header
+// declares no members.
+extern void j_0001e0ba();
+class Rva003F3460Calls {};
+static __forceinline Real normalizeCoord( Coord3D &d )
 {
-	long result;
-	__asm {
-		fld [value]
-		fistp [result]
-	}
-	return result;
+	union { void (*raw)(); Real (Rva003F3460Calls::*typed)( void ); } call;
+	call.raw = j_0001e0ba;
+	return (((Rva003F3460Calls *)&d)->*call.typed)();
 }
-#define REAL_TO_INT_FLOOR(x) (fast_float2long_round((Real)floor((double)(x))))
-
-struct Coord3D
-{
-	Coord3D() {}
-	Coord3D( const Coord3D &c ) : x(c.x), y(c.y), z(c.z) {}
-	Real x, y, z;
-	Real Normalize( void );
- void set(const Coord3D *a){x=a->x;y=a->y;z=a->z;}
-};
-
+static __forceinline void setCoord( Coord3D &d, const Coord3D *a ) { d.x = a->x; d.y = a->y; d.z = a->z; }
+static __forceinline void scaleCoord( Coord3D &d, Real f ) { d.x *= f; d.y *= f; d.z *= f; }
 class Player
 {
 public:
 	PlayerType getPlayerType( void ) const { return m_playerType; }
-
 private:
 	unsigned char m_prefix[0x2c];
 	PlayerType m_playerType;				// +0x2c
 };
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Override.h
 class Overridable
 {
 public:
 	const Overridable *getFinalOverride( void ) const;
-
+	const Overridable *resolve( void ) const { return m_nextOverride ? m_nextOverride->getFinalOverride() : this; }
 	void *m_vtable;
 	Overridable *m_nextOverride;			// +0x04
 };
-
 class ThingTemplate : public Overridable
 {
 public:
-	unsigned char m_pad008[0x444 - 0x08];
+	unsigned char m_pad008[0xc8 - 0x08];
+	UnsignedInt m_flagsC8;					// +0xc8
+	unsigned char m_pad0cc[0xd4 - 0xcc];
+	UnsignedInt m_flagsD4;					// +0xd4
+	unsigned char m_pad0d8[0x408 - 0xd8];
+	Real m_level;							// +0x408
+	unsigned char m_pad40c[0x444 - 0x40c];
 	Int m_bfme444;							// +0x444
 	unsigned char m_pad448[0x4cc - 0x448];
 	Bool m_bfme4cc;							// +0x4cc
 };
-
 class AIUpdateInterface
 {
 public:
 	Int getIgnoredObstacleID( void );
 	Bool canPathThroughUnits( void ) const { return m_canPathThroughUnits; }
-
 private:
 	unsigned char m_prefix[0x328];
 	Bool m_canPathThroughUnits;				// +0x328
 };
-
 class Thing
 {
 public:
 	Bool isKindOf( KindOfType t ) const;
 };
-
 class Object : public Thing
 {
 public:
@@ -134,62 +117,56 @@ public:
 	AIUpdateInterface *getAIUpdateInterface( void ) const { return m_ai; }
 	const ThingTemplate *getTemplate( void ) const
 	{
-		if (m_template && m_template->m_nextOverride)
-			return (const ThingTemplate *)m_template->getFinalOverride();
-		return m_template;
+		const ThingTemplate *t = m_template;
+		if (t && t->m_nextOverride)
+			t = (const ThingTemplate *)t->m_nextOverride->getFinalOverride();
+		return t;
 	}
-
-private:
+	const Overridable *getRawTemplate( void ) const { return m_template; }
 	void *m_vtable;
 	const ThingTemplate *m_template;		// +0x04
 	unsigned char m_pad008[0x38 - 0x08];
 	Coord3D m_position;						// +0x38
-	unsigned char m_pad044[0x204 - 0x44];
+	unsigned char m_pad044[0xbc - 0x44];
+	Real m_boundingCircleRadius;			// +0xbc
+	unsigned char m_pad0c0[0x204 - 0xc0];
 	AIUpdateInterface *m_ai;				// +0x204
 };
-
 class LocomotorSet
 {
 public:
 	Int getValidSurfaces( void ) const { return m_validLocomotorSurfaces; }
-
 private:
 	unsigned char m_prefix[0x10];
 	Int m_validLocomotorSurfaces;			// +0x10
 };
-
 class GameLogic
 {
 public:
 	Object *findObjectByID( Int id );
 };
 extern GameLogic *TheGameLogic;
-
 class TerrainLogic
 {
 public:
 	PathfindLayerEnum getLayerForDestination( Object *obj, const Coord3D *pos );
 };
 extern TerrainLogic *TheTerrainLogic;
-
 class Path
 {
 public:
 	~Path();								// protected virtual in ZH; called directly
 };
-
 class PathfindCell;
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPathfind.h
 class PathfindCellInfo
 {
 public:
 	static void allocateCellInfos( void );
-
 	UnsignedShort m_x;						// +0x00
-	UnsignedShort m_pad02;
+	unsigned char m_pad02[0x04 - 0x02];
 	UnsignedShort m_y;						// +0x04
-	UnsignedShort m_pad06;
+	unsigned char m_pad06[0x08 - 0x06];
 	unsigned char m_pad08[0x0c - 0x08];
 	Int m_bfme0c;							// +0x0c
 	UnsignedShort m_totalCost;				// +0x10
@@ -199,65 +176,19 @@ public:
 	unsigned char m_pad24[0x28 - 0x24];
 	PathfindCell *m_cell;					// +0x28
 };
-
-extern "C" PathfindCellInfo *g_bfmePathfindFreeList;
-struct BfmeCellInfoRecord
-{
-	ICoord2D m_pos;
-	BfmeCellInfoRecord *m_nextOpen;
-	BfmeCellInfoRecord *m_prevOpen;
-	UnsignedShort m_totalCost;
-	UnsignedShort m_costSoFar;
-	UnsignedInt m_pathParent;
-	UnsignedInt m_goalUnitID;
-	UnsignedInt m_posUnitID;
-	UnsignedInt m_goalAircraftID;
-	UnsignedInt m_flags;
-	PathfindCell *m_cell;
-	BfmeCellInfoRecord *m_freeNext;
-	BfmeCellInfoRecord **m_freePrevLink;
-};
-extern int g_rva012F1098;
-// Retail 0x003D7DB0 (PathfindCellInfoAcquire.cpp), visible beside its caller.
-inline __declspec(noinline) PathfindCellInfo *bfmeAcquirePathfindCellInfo( PathfindCellInfo **freeListHead,
-	PathfindCell *pathfindCell, const ICoord2D *cellPosition )
-{
-	BfmeCellInfoRecord *cellInfoRecord = *reinterpret_cast<BfmeCellInfoRecord **>(freeListHead);
-	if (cellInfoRecord->m_freePrevLink != 0)
-	{
-		*cellInfoRecord->m_freePrevLink = cellInfoRecord->m_freeNext;
-		if (cellInfoRecord->m_freeNext != 0)
-			cellInfoRecord->m_freeNext->m_freePrevLink = cellInfoRecord->m_freePrevLink;
-		cellInfoRecord->m_freePrevLink = 0;
-		cellInfoRecord->m_freeNext = 0;
-	}
-	cellInfoRecord->m_cell = pathfindCell;
-	cellInfoRecord->m_pos = *cellPosition;
-	cellInfoRecord->m_nextOpen = 0;
-	cellInfoRecord->m_prevOpen = 0;
-	cellInfoRecord->m_totalCost = 0;
-	cellInfoRecord->m_costSoFar = 0;
-	cellInfoRecord->m_pathParent = 0;
-	cellInfoRecord->m_goalUnitID = 0;
-	cellInfoRecord->m_posUnitID = 0;
-	cellInfoRecord->m_goalAircraftID = 0;
-	cellInfoRecord->m_flags &= 0xffffffe0;
-	++g_rva012F1098;
-	return reinterpret_cast<PathfindCellInfo *>(cellInfoRecord);
-}
-
+extern PathfindCellInfo *g_bfmePathfindFreeList;
+PathfindCellInfo *bfmeAcquirePathfindCellInfo( PathfindCellInfo **freeList,
+	PathfindCell *cell, const ICoord2D *pos );
 // Ledger names of the cell-list helpers (all __thiscall on the cell).
 struct BfmeNodeNO;
 class BfmeThingBRE { public: void bfmeGoBRE( void *bucket ); };
 class BfmeThingNO { public: void bfmeMoveNO( BfmeNodeNO **list ); };
 class Gen_003F69E0 { public: void bfmeDetach( void ); };
 class Rva003F7380State { public: void finishReset( void ); };
-
 class PathfindCell
 {
 public:
 	Bool startPathfind( PathfindCell *goalCell );
-
 	UnsignedShort getXIndex( void ) const { return m_info->m_x; }
 	UnsignedShort getYIndex( void ) const { return m_info->m_y; }
 	UnsignedInt getLayer( void ) const { return (m_packed >> 6) & 0x3f; }
@@ -267,8 +198,7 @@ public:
 			return m_info->m_obstacleID;
 		return INVALID_ID;
 	}
-
-	void allocateInfo( const ICoord2D &pos )
+	__forceinline void allocateInfo( const ICoord2D &pos )
 	{
 		if (m_info == 0)
 		{
@@ -281,17 +211,14 @@ public:
 			m_info->m_bfme0c = 0;
 		}
 	}
-
 	void putInBucket( void *bucket ) { ((BfmeThingBRE *)this)->bfmeGoBRE( bucket ); }
 	void detachFromBucket( void ) { ((Gen_003F69E0 *)this)->bfmeDetach(); }
 	void putOnClosedList( BfmeNodeNO **list ) { ((BfmeThingNO *)this)->bfmeMoveNO( list ); }
 	void releaseInfo( void ) { ((Rva003F7380State *)this)->finishReset(); }
-
 	PathfindCellInfo *m_info;				// +0x00
 	unsigned char m_pad04[0x0c - 0x04];
 	UnsignedInt m_packed;					// +0x0c
 };
-
 // TCheckMovementInfo as BFME extended it: the constructor clears the fields
 // Zero Hour left to the callee.
 struct TCheckMovementInfo
@@ -312,11 +239,9 @@ struct TCheckMovementInfo
 	Bool bfme2d;							// +0x2d
 	Bool bfme2e;							// +0x2e
 	Int bfme30;								// +0x30
-
-	TCheckMovementInfo() : bfme1c(0), bfme20(false), bfme21(false), bfme24(-1), bfme28(0),
-		bfme2c(false), bfme2d(false), bfme2e(false), bfme30(0) {}
+	TCheckMovementInfo() { bfme1c = 0; bfme20 = false; bfme21 = false; bfme24 = -1; bfme28 = 0;
+		bfme2d = false; bfme2e = false; bfme2c = false; bfme30 = 0; }
 };
-
 // Argument of the BFME movement check at 0x003D4F90.
 struct BfmeMoveCheckInfo
 {
@@ -324,54 +249,73 @@ struct BfmeMoveCheckInfo
 	Bool notFlag4cc;						// +0x04
 	Bool isComputer;						// +0x05
 	Int limit444;							// +0x08
+	__forceinline BfmeMoveCheckInfo( const LocomotorSet &locos, Bool a, Int l, Bool c )
+	{
+		surfaces = locos.getValidSurfaces(); notFlag4cc = a; limit444 = l; isComputer = c;
+	}
 };
-
 class BfmeGridAL
 {
 public:
 	void bfmeClearAL( void );
 	void bfmeFillAL( void );
 };
-
-// A 12-byte element with a user assignment, so vector::clear() copies element
-// by element through the out-of-line STLport __copy retail calls.
-struct Rva003F3460Waypoint
+// The hierarchical path search at 0x003EEB90, under the name its callers use.
+class Rva003F0EC0Owner
 {
-	Int a, b, c;
-	Rva003F3460Waypoint &operator=( const Rva003F3460Waypoint &o ) { a = o.a; b = o.b; c = o.c; return *this; }
+public:
+	Int bfmeInnerEQC( Bool isHuman, UnsignedInt surfaces, void *obj, const void *from, const void *to, UnsignedInt blocked, Bool flag );
 };
-
 class PathfindCellInfoPool { public: void reset( void ); };
-
 class Pathfinder
 {
 private:
 	virtual Path *findClosestPath( Object *obj, const LocomotorSet& locomotorSet, const Coord3D *from,
 		Coord3D *rawTo, Bool blocked, Real pathCostMultiplier, Bool moveAllies );
-
 public:
-	__declspec(noinline) Bool worldToCell( const Coord3D *worldPosition, ICoord2D *cellIndex );
+	Bool worldToCell( const Coord3D *pos, ICoord2D *cell );
 	PathfindCell *getCell( PathfindLayerEnum layer, Int x, Int y );
-	__declspec(noinline) PathfindCell *getClippedCell( PathfindLayerEnum layer, const Coord3D *pos );
-	__declspec(noinline) void clip( Coord3D *startPosition, Coord3D *endPosition );
+	PathfindCell *getClippedCell( PathfindLayerEnum layer, const Coord3D *pos );
+	void clip( Coord3D *from, Coord3D *to );
+protected:
 	void getRadiusAndCenter( const Object *obj, Int &iRadius, Bool &center );
-	Bool slowDoesPathExist( Object *obj, const Coord3D *from, const Coord3D *to, const void *movementProfile );
+public:
+	Bool slowDoesPathExistRva003EDF90( Object *obj, const Coord3D *from, const Coord3D *to, ObjectID ignoreObject );
 	Bool bfmeStepD4F90( void *info, PathfindCell *cell );
 	Bool bfmeStepE05B0( Object *obj, ICoord2D *info );
-	Path *rva003EEB90HierarchicalPath( Bool isHuman, Int surfaces, Object *obj, const Coord3D *from,
-		const Coord3D *to, Bool blocked, Bool bfme );
 	Int rva003db900( PathfindCell *cell, PathfindCell *goal );
-	char bfmeInnerE6E90( void *obj, void *x, void *y, void *layer, void *radius, void *center,
-		void **blocking, Int bfme );
+	Bool rva003DF580( Object *obj, Int x, Int y, PathfindLayerEnum layer, Int radius, Bool center, void **blocking, Int unused );
+	__forceinline Bool checkDestination( Object *obj, int x, int y, PathfindLayerEnum layer, int radius, Bool center )
+	{
+		void *blocking;
+		if (!rva003DF580( obj, x, y, layer, radius, center, &blocking, 0 ))
+			return false;
+		return blocking == 0;
+	}
+	__forceinline void setReal( Real &a, Real b ) { a = b; }
+	__forceinline PathfindCell *popOpenCell( void )
+	{
+		for (; m_openBucket < 0x200; ++m_openBucket)
+		{
+			if (m_openBuckets[m_openBucket])
+			{
+				PathfindCell *cell = m_openBuckets[m_openBucket]->m_cell;
+				cell->detachFromBucket();
+				return cell;
+			}
+		}
+		return 0;
+	}
+protected:
 	void adjustCoordToCell( Int cellX, Int cellY, Bool centerInCell, Coord3D &pos, PathfindLayerEnum layer );
-	Bool rva003DF250CanReach( Object *obj, const Coord3D *pos );
-	void rva003DAE40ChangeLayers( PathfindCell *cell, Object *obj );
-	Int examineNeighboringCells( PathfindCell *parentCell, PathfindCell *goalCell,
+public:
+	Bool Rva003DF250( Object *obj, Coord3D *pos );
+	void rva003DAE40( PathfindCell *cell, Object *obj );
+	Int rva003E6EE0( PathfindCell *parentCell, PathfindCell *goalCell,
 		const LocomotorSet& locomotorSet, Bool isHumanPlayer, Bool centerInCell, Int radius,
 		const ICoord2D &startCellNdx, const Object *obj, Int attackDistance );
 	Path *buildActualPath( const Object *obj, Int surfaces, const Coord3D *fromPos,
 		PathfindCell *goalCell, Bool center, Bool blocked );
-
 	PathfindCell *getCell( PathfindLayerEnum layer, const Coord3D *pos )
 	{
 		ICoord2D cell;
@@ -379,12 +323,11 @@ public:
 		return getCell( layer, cell.x, cell.y );
 	}
 	void cleanOpenAndClosedLists( void ) { ((PathfindCellInfoPool *)this)->reset(); }
-
 private:
 	unsigned char m_pad004[0x08 - 0x04];
 	Bool m_isMapReady;						// +0x008
 	unsigned char m_pad009[0x14 - 0x09];
-	IRegion2D m_extent;						// +0x014
+	struct { ICoord2D lo; ICoord2D hi; } m_extent;
 	unsigned char m_pad024[0x34 - 0x24];
 	PathfindCellInfo *m_openBuckets[0x200];	// +0x034
 	Int m_openBucket;						// +0x834
@@ -395,10 +338,25 @@ private:
 	unsigned char m_pad848[0xc9c - 0x848];
 	BfmeGridAL m_zoneManager;				// +0xc9c
 	unsigned char m_padc9d[0x2470c - 0xc9d];
-	_STL::vector<Rva003F3460Waypoint> m_bfmeWaypoints;	// +0x2470c
+	_STL::vector<Coord3D> m_bfmeWaypoints;	// +0x2470c
 };
-
-inline Bool Pathfinder::worldToCell(const Coord3D *worldPosition, ICoord2D *cellIndex)
+extern "C" __declspec(dllimport) double __cdecl floor( double );
+__forceinline long fast_float2long_round( float value )
+{
+	long result;
+	__asm {
+		fld [value]
+		fistp [result]
+	}
+	return result;
+}
+#define REAL_TO_INT_FLOOR(x) (fast_float2long_round((float)floor((double)(x))))
+extern const float g_bfmeDirectionWeight1285;
+extern const float g_Rva010977E0;
+extern const float g_rva01075350;
+extern float g_Rva01095F98;
+extern float g_Va012B49D4;	// 0.01, weight of the squared path cost
+inline __declspec(noinline) Bool Pathfinder::worldToCell( const Coord3D *worldPosition, ICoord2D *cellIndex )
 {
 	cellIndex->x = REAL_TO_INT_FLOOR(worldPosition->x/10);
 	cellIndex->y = REAL_TO_INT_FLOOR(worldPosition->y/10);
@@ -409,98 +367,102 @@ inline Bool Pathfinder::worldToCell(const Coord3D *worldPosition, ICoord2D *cell
 	if (cellIndex->y > m_extent.hi.y) {overflow = true; cellIndex->y = m_extent.hi.y;}
 	return overflow;
 }
-
-inline void Pathfinder::clip( Coord3D *startPosition, Coord3D *endPosition )
+// Retail 0x003DEE30; logic of PathfindGetRadiusAndCenterE30.cpp.
+inline __declspec(noinline) void Pathfinder::getRadiusAndCenter( const Object *object, Int &radius, Bool &centerInCell )
 {
-	ICoord2D fromCell, toCell;
-	ICoord2D clipFromCell, clipToCell;
-	fromCell.x = REAL_TO_INT_FLOOR(startPosition->x/10);
-	fromCell.y = REAL_TO_INT_FLOOR(startPosition->y/10);
-	toCell.x = REAL_TO_INT_FLOOR(endPosition->x/10);
-	toCell.y = REAL_TO_INT_FLOOR(endPosition->y/10);
-	if (ClipLine2D(&fromCell, &toCell, &clipFromCell, &clipToCell,&m_extent)) {
-		if (fromCell.x!=clipFromCell.x || fromCell.y != clipFromCell.y) {
-			startPosition->x = clipFromCell.x*10 + 0.05f;
-			startPosition->y = clipFromCell.y*10 + 0.05f;
-		}
-		if (toCell.x!=clipToCell.x || toCell.y != clipToCell.y) {
-			endPosition->x = clipToCell.x*10 + 0.05f;
-			endPosition->y = clipToCell.y*10 + 0.05f;
+	Real diameter;
+	Int maxRadius = 2;
+	const Overridable *t1 = object->getRawTemplate();
+	if (((const ThingTemplate *)(t1 == 0 ? t1 : t1->resolve()))->m_flagsC8 & 0x400) {
+		maxRadius = 4;
+	} else {
+		const Overridable *t2 = object->getRawTemplate();
+		if (((const ThingTemplate *)(t2 == 0 ? t2 : t2->resolve()))->m_flagsD4 & 0x1000) {
+			maxRadius = 4;
 		}
 	}
-}
 
-inline PathfindCell *Pathfinder::getClippedCell(PathfindLayerEnum layer, const Coord3D *pos)
-{
-	ICoord2D cell;
-	worldToCell(pos, &cell);
-	return getCell(layer, cell.x, cell.y);
-}
+	diameter = object->m_boundingCircleRadius * 2.0f;
+	if (diameter > g_bfmeDirectionWeight1285 && diameter < g_Rva010977E0) {
+		diameter = 20.0f;
+	}
 
+	const Overridable *t3 = object->getRawTemplate();
+	if (((const ThingTemplate *)(t3 == 0 ? t3 : t3->resolve()))->m_level > g_rva01075350) {
+		const Overridable *t4 = object->getRawTemplate();
+		diameter = ((const ThingTemplate *)(t4 == 0 ? t4 : t4->resolve()))->m_level;
+	}
+
+	radius = REAL_TO_INT_FLOOR( diameter / 10.0f + g_Rva01095F98 );
+	centerInCell = false;
+	if (radius == 0) radius++;
+	if (radius & 1) {
+		centerInCell = true;
+	}
+	radius /= 2;
+	if (radius > maxRadius) {
+		radius = maxRadius;
+		centerInCell = true;
+	}
+}
+inline float len2( const Coord3D &d ) { return sqrtf( d.x*d.x + d.y*d.y ); }
 Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet, const Coord3D *from,
 	Coord3D *rawTo, Bool blocked, Real pathCostMultiplier, Bool moveAllies )
 {
 	Bool isHuman = true;
 	if (obj->getControllingPlayer() && obj->getControllingPlayer()->getPlayerType() == PLAYER_COMPUTER)
 		isHuman = false;
-
 	if (locomotorSet.getValidSurfaces() == 0)
 		return 0;
-
 	if (m_isMapReady == false)
 		return 0;
-
 	m_isTunneling = false;
-
 	Bool canPathThroughUnits = false;
 	if (obj->getAIUpdateInterface())
 		canPathThroughUnits = obj->getAIUpdateInterface()->canPathThroughUnits();
-
 	Bool centerInCell;
 	Int radius;
 	getRadiusAndCenter( obj, radius, centerInCell );
-
-	Coord3D adjustTo; adjustTo.set(rawTo);
-	if (!slowDoesPathExist( obj, from, &adjustTo, INVALID_ID ))
+	Coord3D adjustTo; setCoord( adjustTo, rawTo );
+	if (!slowDoesPathExistRva003EDF90( obj, from, &adjustTo, INVALID_ID ))
 	{
-		Coord3D delta;
+		Coord3D delta; delta.y;
 		delta.x = adjustTo.x - from->x;
 		delta.y = adjustTo.y - from->y;
 		delta.z = 0;
-		Int steps = -1 - (Int)(sqrtf( delta.x*delta.x + delta.y*delta.y ) * (-1.0f/30.0f));
+		Int i;
+		Int steps0 = -1 - (Int)(sqrtf( delta.y*delta.y + delta.x*delta.x ) * (-1.0f/30.0f));
+		Int steps = steps0;
 		if (steps > 5)
 			steps = 5;
-		delta.Normalize();
-		delta.x *= 30.0f;
-		delta.y *= 30.0f;
-		delta.z *= 30.0f;
-		for (Int i = 0; i < steps; i++)
+		normalizeCoord( delta );
+		scaleCoord( delta, 30.0f );
+		i = 0;
+		for (; i < steps; i++)
 		{
 			adjustTo.x -= delta.x;
 			adjustTo.y -= delta.y;
 			adjustTo.z -= delta.z;
-			if (slowDoesPathExist( obj, from, &adjustTo, INVALID_ID ))
+			if (slowDoesPathExistRva003EDF90( obj, from, &adjustTo, INVALID_ID ))
 				break;
+			KEEP_USE_W(i)
 		}
+		KEEP_USE_W(i > 5) KEEP_USE_W(i > 5) KEEP_USE_W(i > 5) KEEP_USE_W(i > 5)
 	}
-
-	Coord3D to = adjustTo;
+	Coord3D to; setCoord( to, &adjustTo );
 	if (!centerInCell)
 	{
 		to.x = adjustTo.x + 5.0f;
 		to.y = adjustTo.y + 5.0f;
 	}
-
-	Coord3D clipFrom = *from;
+	Coord3D clipFrom; setCoord( clipFrom, from );
 	clip( &clipFrom, &to );
-
 	PathfindLayerEnum destinationLayer = TheTerrainLogic->getLayerForDestination( 0, &to );
-	ICoord2D startCellNdx;
+{ ICoord2D startCellNdx;
 	worldToCell( &to, &startCellNdx );
 	PathfindCell *goalCell = getCell( destinationLayer, startCellNdx.x, startCellNdx.y );
 	if (goalCell == 0)
 		return 0;
-
 	Bool goalOnObstacle = false;
 	if (m_ignoreObstacleID != INVALID_ID)
 	{
@@ -510,40 +472,35 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 			PathfindCell *ignoreCell = getClippedCell( (PathfindLayerEnum)goalObj->getLayer(), goalObj->getPosition() );
 			if (goalCell->getObstacleID() == ignoreCell->getObstacleID() && goalCell->getObstacleID() != INVALID_ID)
 			{
-				Object *newObstacle = TheGameLogic->findObjectByID( goalCell->getObstacleID() );
+				ObjectID goalObstacle = goalCell->getObstacleID();
+				Object *newObstacle = TheGameLogic->findObjectByID( goalObstacle );
 				if (newObstacle != 0 && newObstacle->isKindOf( KINDOF_FS_AIRFIELD ))
 				{
-					m_ignoreObstacleID = goalCell->getObstacleID();
+					m_ignoreObstacleID = goalObstacle;
 					goalOnObstacle = true;
 				}
-				else if (m_ignoreObstacleID == goalCell->getObstacleID())
+				else if (m_ignoreObstacleID == goalObstacle)
 				{
 					goalOnObstacle = true;
 				}
 			}
 		}
 	}
-
 	worldToCell( from, &startCellNdx );
 	PathfindCell *parentCell = getCell( (PathfindLayerEnum)obj->getLayer(), &clipFrom );
 	if (parentCell == 0)
 		return 0;
-
-	BfmeMoveCheckInfo moveInfo;
 	Int limit = obj->getTemplate()->m_bfme444;
 	Bool flag = obj->getTemplate()->m_bfme4cc;
-	moveInfo.isComputer = obj->bfmeIsComputerControlled();
-	moveInfo.surfaces = locomotorSet.getValidSurfaces();
-	moveInfo.notFlag4cc = !flag;
-	moveInfo.limit444 = limit - 1;
+	KEEP_USE(flag) KEEP_USE(flag)
+	BfmeMoveCheckInfo moveInfo( locomotorSet, !flag, limit - 1, obj->bfmeIsComputerControlled() );
 	if (!bfmeStepD4F90( &moveInfo, parentCell ))
 		m_isTunneling = true;
-
 	TCheckMovementInfo info;
 	info.cell = startCellNdx;
 	info.layer = (PathfindLayerEnum)obj->getLayer();
-	info.radius = radius;
 	info.centerInCell = centerInCell;
+	info.radius = radius;
 	info.considerTransient = blocked;
 	info.bfme14 = 1;
 	if (obj->getAIUpdateInterface())
@@ -552,7 +509,6 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 		info.ignoredObstacle = 0;
 	if (!bfmeStepE05B0( obj, (ICoord2D *)&info ))
 		m_isTunneling = true;
-
 	Bool gotHierarchicalPath = false;
 	m_bfmeWaypoints.clear();
 	if (m_isTunneling)
@@ -562,10 +518,11 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 	else
 	{
 		m_zoneManager.bfmeClearAL();
-		Path *hPat = rva003EEB90HierarchicalPath( isHuman, locomotorSet.getValidSurfaces(), obj, from, &adjustTo, false, true );
+		Path *hPat = (Path *)((Rva003F0EC0Owner *)this)->bfmeInnerEQC( isHuman, locomotorSet.getValidSurfaces(), obj,
+			from, &adjustTo, 0, true );
 		if (hPat)
 		{
-			delete hPat;
+			hPat->Path::~Path(); ::operator delete( hPat );
 			gotHierarchicalPath = true;
 		}
 		else
@@ -573,9 +530,7 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 			m_zoneManager.bfmeFillAL();
 		}
 	}
-
 	const Bool startedStuck = m_isTunneling;
-
 	{
 		ICoord2D pos2d;
 		worldToCell( &to, &pos2d );
@@ -586,92 +541,77 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 			parentCell->allocateInfo( pos2d );
 		}
 	}
-
 	parentCell->startPathfind( goalCell );
 	parentCell->m_info->m_totalCost = (UnsignedShort)rva003db900( parentCell, goalCell );
+	KEEP_USE_W(goalCell == parentCell)
 	Int bucket = parentCell->m_info->m_totalCost >> 7;
-
 	PathfindCell *closestCell = 0;
 	Real closestDistanceSqr = 3.402823466e+38f;
 	Real closestDistScreenSqr = 8.507058665e+37f;
 	Real skipDistSqr = 8.507058665e+37f;
-
 	parentCell->putInBucket( &m_openBuckets[bucket] );
 	if (bucket < m_openBucket)
 		m_openBucket = bucket;
-
 	Int count = 0;
 	Bool foundGoal = false;
-
-	while (m_openBucket < 0x200)
+	PathfindCell *cell;
+	while ((cell = popOpenCell()) != 0)
 	{
-		while (m_openBuckets[m_openBucket] == 0)
+		Real dx, dy;
+		if (cell == goalCell)
 		{
-			if (++m_openBucket >= 0x200)
-				goto done;
-		}
-
-		parentCell = m_openBuckets[m_openBucket]->m_cell;
-		parentCell->detachFromBucket();
-		if (parentCell == 0)
-			break;
-
-		if (parentCell == goalCell)
-		{
-			void *blocking;
 			if (goalOnObstacle || closestCell == 0 || canPathThroughUnits ||
-				(bfmeInnerE6E90( obj, (void *)parentCell->getXIndex(), (void *)parentCell->getYIndex(),
-					(void *)parentCell->getLayer(), (void *)radius, (void *)centerInCell, &blocking, 0 ) &&
-				 blocking == 0))
+				checkDestination( obj, cell->getXIndex(), cell->getYIndex(),
+					(PathfindLayerEnum)cell->getLayer(), radius, centerInCell ))
 			{
 				m_isTunneling = false;
 				Path *path = buildActualPath( obj, locomotorSet.getValidSurfaces(), from, goalCell, centerInCell, blocked );
-				parentCell->releaseInfo();
+				cell->releaseInfo();
 				goalCell->releaseInfo();
 				cleanOpenAndClosedLists();
 				return path;
 			}
 			foundGoal = true;
-			parentCell->putOnClosedList( &m_closedList );
+			cell->putOnClosedList( &m_closedList );
 			continue;
 		}
-
-		parentCell->putOnClosedList( &m_closedList );
-
-		void *blocking;
+		cell->putOnClosedList( &m_closedList );
 		if (!m_isTunneling &&
-			bfmeInnerE6E90( obj, (void *)parentCell->getXIndex(), (void *)parentCell->getYIndex(),
-				(void *)parentCell->getLayer(), (void *)radius, (void *)centerInCell, &blocking, 0 ) &&
-			blocking == 0 &&
-			(!startedStuck || bfmeStepD4F90( &moveInfo, parentCell )))
+			checkDestination( obj, cell->getXIndex(), cell->getYIndex(),
+				(PathfindLayerEnum)cell->getLayer(), radius, centerInCell ) &&
+			(!startedStuck || bfmeStepD4F90( &moveInfo, cell )))
 		{
-			Real dx = (Real)abs( goalCell->getXIndex() - parentCell->getXIndex() );
-			Real dy = (Real)abs( goalCell->getYIndex() - parentCell->getYIndex() );
+			Real dx = (Real)abs( goalCell->getXIndex() - cell->getXIndex() );
+			Real dy = (Real)abs( goalCell->getYIndex() - cell->getYIndex() );
 			Real distSqr = dx*dx + dy*dy;
 			if (distSqr < closestDistScreenSqr)
 			{
-				closestDistScreenSqr = distSqr;
-				if (dy + dx <= 25.0f)
-					skipDistSqr = 4.0f * distSqr;
+				if (dx + dy > 25.0f)
+				{
+					Real metric = sqrtf( distSqr ) + 25.0f;
+					setReal( skipDistSqr, metric * metric );
+				}
 				else
-					skipDistSqr = (sqrtf( distSqr ) + 25.0f) * (sqrtf( distSqr ) + 25.0f);
+					skipDistSqr = 4.0f * distSqr;
+				closestDistScreenSqr = distSqr;
 			}
-			Real cost = parentCell->m_info->m_costSoFar;
-			Real score = (Real)(m_bfmeWaypoints.size() * 10000) + 0.01f * cost * cost * pathCostMultiplier + distSqr;
+			UnsignedShort cost = cell->m_info->m_costSoFar;
+			Real score = (cost * (cost * g_Va012B49D4)) * pathCostMultiplier + distSqr;
+			score += (UnsignedInt)(m_bfmeWaypoints.size() * 10000);
 			if (score < closestDistanceSqr)
 			{
-				adjustCoordToCell( parentCell->getXIndex(), parentCell->getYIndex(), centerInCell, clipFrom,
-					(PathfindLayerEnum)parentCell->getLayer() );
-				if (rva003DF250CanReach( obj, &clipFrom ))
+				adjustCoordToCell( *(volatile UnsignedShort *)&cell->m_info->m_x, *(volatile UnsignedShort *)&cell->m_info->m_y, centerInCell, clipFrom, (PathfindLayerEnum)cell->getLayer() );
+				if (Rva003DF250( obj, &clipFrom ))
 				{
-					closestCell = parentCell;
+					closestCell = cell;
 					closestDistanceSqr = score;
 				}
 			}
 		}
-
-		Real dx = (Real)abs( goalCell->getXIndex() - parentCell->getXIndex() );
-		Real dy = (Real)abs( goalCell->getYIndex() - parentCell->getYIndex() );
+		const PathfindCellInfo *goalInfo = goalCell->m_info;
+		const PathfindCellInfo *info2 = cell->m_info;
+		dx = (Real)abs( goalInfo->m_x - info2->m_x );
+		dy = (Real)abs( goalInfo->m_y - info2->m_y );
 		Real distSqr = dx*dx + dy*dy;
 		if (distSqr > skipDistSqr)
 		{
@@ -685,16 +625,13 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 			if (skip)
 				continue;
 		}
-
 		if (!foundGoal)
 		{
-			rva003DAE40ChangeLayers( parentCell, obj );
-			count += examineNeighboringCells( parentCell, goalCell, locomotorSet, isHuman, centerInCell,
+			rva003DAE40( cell, obj );
+			count += rva003E6EE0( cell, goalCell, locomotorSet, isHuman, centerInCell,
 				radius, startCellNdx, obj, 0 );
 		}
 	}
-
-done:
 	m_isTunneling = false;
 	if (closestCell)
 	{
@@ -705,8 +642,8 @@ done:
 		goalCell->releaseInfo();
 		return path;
 	}
-
 	goalCell->releaseInfo();
 	cleanOpenAndClosedLists();
 	return 0;
+}
 }
