@@ -1,5 +1,4 @@
 // ?rva00763AC0@Rva00763AC0@@QAEPAVGen00375590EntryStorage@@PAVRenderObjClass@@PAM@Z
-// partial score=0.5907 date=2026-09-28
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWMath /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WWDebug
 
 // Retail body 0x00763AC0 spans 1,500 bytes and ends at ret 8 at +0x5D9.
@@ -16,28 +15,29 @@
 
 typedef unsigned short UnsignedShort;
 
-// The helper at 0x0075C690 stays in this source because VC7.1 uses a private
-// register convention for its three calls.
+// The helper at 0x0075C690 counts entries that contain both requested vertices.
+// It has internal linkage, and VC7.1 uses a private register convention for its
+// three calls below. Only this argument order reproduces those calls.
 struct Rva0075C690PackedEntry
 {
-	UnsignedShort m_000[3];
+	UnsignedShort vertex[3];
 };
 
 static __declspec(noinline) int Rva0075C690CountSharedEdges(
-	int entryCount, const Rva0075C690PackedEntry *entries,
-	const int *vertexRemap, int firstVertex, int secondVertex)
+	int firstVertex, int secondVertex, const Rva0075C690PackedEntry *entries,
+	int entryCount, const int *vertexRemap)
 {
 	int sharedCount = 0;
 	for (int i = 0; i < entryCount; ++i)
 	{
 		bool hasFirst =
-			firstVertex == vertexRemap[entries[i].m_000[0]] ||
-			firstVertex == vertexRemap[entries[i].m_000[1]] ||
-			firstVertex == vertexRemap[entries[i].m_000[2]];
+			firstVertex == vertexRemap[entries[i].vertex[0]] ||
+			firstVertex == vertexRemap[entries[i].vertex[1]] ||
+			firstVertex == vertexRemap[entries[i].vertex[2]];
 		bool hasSecond =
-			secondVertex == vertexRemap[entries[i].m_000[0]] ||
-			secondVertex == vertexRemap[entries[i].m_000[1]] ||
-			secondVertex == vertexRemap[entries[i].m_000[2]];
+			secondVertex == vertexRemap[entries[i].vertex[0]] ||
+			secondVertex == vertexRemap[entries[i].vertex[1]] ||
+			secondVertex == vertexRemap[entries[i].vertex[2]];
 		if (hasFirst && hasSecond)
 			++sharedCount;
 	}
@@ -130,22 +130,20 @@ public:
 
 	Gen00375590EntryStorage *rva00763AC0(RenderObjClass *mesh, float *height);
 
+	Rva00763AC0Offset004View *getModuleData() const { return m_field_004; }
 	Rva00763AC0Offset004View *m_field_004;
 	Rva00763AC0Offset008View *m_field_008;
 	char m_pad00c[0x34 - 0xc];
 	RenderObjClass *m_renderObject;
 };
 
-// ?rva00763AC0@Rva00763AC0@@QAEPAVGen00375590EntryStorage@@PAVRenderObjClass@@PAM@Z
 Gen00375590EntryStorage *Rva00763AC0::rva00763AC0(RenderObjClass *mesh, float *height)
 {
 	int edgeCount = 0;
-	int verts3[3][100];
-	int zero;
-	zero = 0;
-	verts3[2][0] = zero;
-	verts3[1][0] = zero;
-
+	int edgeStart[100];
+	int edgeEnd[100];
+	edgeStart[0] = 0;
+	edgeEnd[0] = 0;
 	Rva00763AC0TransformView *obj = m_field_008->m_unwitnessed_0FC;
 	if (!obj)
 	{
@@ -153,132 +151,125 @@ Gen00375590EntryStorage *Rva00763AC0::rva00763AC0(RenderObjClass *mesh, float *h
 			mesh->Release_Ref();
 		return 0;
 	}
-
 	Matrix3D transform(true);
-	if (m_field_004->m_unwitnessed_069)
+	if (getModuleData()->m_unwitnessed_069)
 	{
-		const Matrix3D *drawTransform = ((Drawable *)m_field_008)->getTransformMatrix();
-		transform.Set_Translation(drawTransform->Get_Translation());
+		Vector3 position;
+		position = ((Drawable *)m_field_008)->getTransformMatrix()->Get_Translation();
+		transform.Set_Translation(position);
 	}
 	else
-	{
 		transform = obj->m_008;
-	}
-
 	((Rva0077B3F0 *)this)->rva007629F0(transform);
 	m_renderObject->Set_Transform(transform);
-
 	if (mesh && mesh->Class_ID() == RenderObjClass::CLASSID_MESH)
 	{
-		Rva00763AC0MeshScratch scratch;
-		Matrix3D &meshTransform = *(Matrix3D *)scratch.m_008;
-		meshTransform = mesh->Get_Transform();
+		Matrix3D tm;
+		tm = mesh->Get_Transform();
 		Rva00763AC0MeshModel *model = ((Rva00763AC0MeshView *)mesh)->m_0C8;
 		int vertexCount = model->m_028;
-		scratch.m_030 = (const Vector3 *)model->m_030->m_00C;
+		const Vector3 *verts = (const Vector3 *)model->m_030->m_00C;
 		int polyCount = model->m_024;
 		const Rva0075C690PackedEntry *polys = (const Rva0075C690PackedEntry *)model->m_02C->m_00C;
-
 		if (vertexCount >= 100 || polyCount >= 100)
 		{
 			mesh->Release_Ref();
 			return 0;
 		}
-
-		int i;
-		for (i = 0; i < vertexCount; i++)
-			verts3[0][i] = i;
-
-		for (i = 0; i < vertexCount - 1; i++)
 		{
-			for (int j = i + 1; j < vertexCount; j++)
+			int remap[100];
+			int i;
+			for (i = 0; i < vertexCount; i++)
+				remap[i] = i;
+			for (i = 0; i < vertexCount; i++)
+				for (int j = i + 1; j < vertexCount; j++)
+					if (verts[i].X == verts[j].X && verts[i].Y == verts[j].Y && verts[i].Z == verts[j].Z)
+						remap[j] = remap[i];
+			for (i = 0; i < polyCount; i++)
 			{
-				if (scratch.m_030[i].X == scratch.m_030[j].X &&
-					scratch.m_030[i].Y == scratch.m_030[j].Y &&
-					scratch.m_030[i].Z == scratch.m_030[j].Z)
-					verts3[0][j] = verts3[0][i];
-			}
-		}
-
-		for (i = 0; i < polyCount; i++)
-		{
-			int a = verts3[0][polys[i].m_000[0]];
-			int b = verts3[0][polys[i].m_000[1]];
-			if (Rva0075C690CountSharedEdges(polyCount, polys, verts3[0], a, b) == 1)
-			{
-				verts3[2][edgeCount] = a;
-				verts3[1][edgeCount] = b;
-				edgeCount++;
-			}
-			int c = verts3[0][polys[i].m_000[2]];
-			if (Rva0075C690CountSharedEdges(polyCount, polys, verts3[0], b, c) == 1)
-			{
-				verts3[2][edgeCount] = b;
-				verts3[1][edgeCount] = c;
-				edgeCount++;
-			}
-			if (Rva0075C690CountSharedEdges(polyCount, polys, verts3[0], c, a) == 1)
-			{
-				verts3[2][edgeCount] = c;
-				verts3[1][edgeCount] = a;
-				edgeCount++;
-			}
-		}
-
-		if (edgeCount > 0)
-		{
-			verts3[0][0] = verts3[2][0];
-			verts3[0][1] = verts3[1][0];
-			int current = verts3[1][0];
-			verts3[2][0] = -1;
-			verts3[1][0] = -1;
-			int count = 2;
-			while (count < 100)
-			{
-				if (current == verts3[0][0])
-					break;
-				int e;
-				for (e = 0; e < edgeCount; e++)
+				int a, b;
+				a = remap[polys[i].vertex[0]];
+				b = remap[polys[i].vertex[1]];
+				if (Rva0075C690CountSharedEdges(a, b, polys, polyCount, remap) == 1)
 				{
-					if (verts3[2][e] == current)
-					{
-						current = verts3[1][e];
-						break;
-					}
-					if (verts3[1][e] == current)
-					{
-						current = verts3[2][e];
-						break;
-					}
+					edgeStart[edgeCount] = a;
+					edgeEnd[edgeCount] = b;
+					edgeCount++;
 				}
-				if (e >= edgeCount)
-					break;
-				verts3[2][e] = -1;
-				verts3[1][e] = -1;
-				if (current != verts3[0][0])
-					verts3[0][count++] = current;
-			}
-
-			if (count > 2)
-			{
-				Gen00375590EntryStorage *outline = new Gen00375590EntryStorage(count + 1);
-				for (i = 0; i < count; i++)
+				a = remap[polys[i].vertex[1]];
+				b = remap[polys[i].vertex[2]];
+				if (Rva0075C690CountSharedEdges(a, b, polys, polyCount, remap) == 1)
 				{
-					Vector3 point;
-					Matrix3D::Transform_Vector(meshTransform, scratch.m_030[verts3[0][i]], &point);
-					BfmeVector3BG ipoint;
-					ipoint.m_000 = (int)point.X;
-					ipoint.m_004 = (int)point.Y;
-					ipoint.m_008 = (int)point.Z;
-					((Gen_0018F210 *)outline)->bfmeAppendVector3(&ipoint);
-					*height = (float)ipoint.m_008;
+					edgeStart[edgeCount] = a;
+					edgeEnd[edgeCount] = b;
+					edgeCount++;
 				}
-				mesh->Release_Ref();
-				return outline;
+				a = remap[polys[i].vertex[2]];
+				b = remap[polys[i].vertex[0]];
+				if (Rva0075C690CountSharedEdges(a, b, polys, polyCount, remap) == 1)
+				{
+					edgeStart[edgeCount] = a;
+					edgeEnd[edgeCount] = b;
+					edgeCount++;
+				}
+			}
+			if (edgeCount > 0)
+			{
+				remap[0] = edgeStart[0];
+				remap[1] = edgeEnd[0];
+				edgeStart[0] = -1;
+				edgeEnd[0] = -1;
+				int cur = remap[1];
+				int count = 2;
+				while (count < 100 && cur != remap[0])
+				{
+					bool found = false;
+					for (i = 0; i < edgeCount; i++)
+					{
+						if (edgeStart[i] == cur)
+						{
+							cur = edgeEnd[i];
+							edgeEnd[i] = -1;
+							edgeStart[i] = -1;
+							if (cur != remap[0])
+								remap[count++] = cur;
+							found = true;
+						}
+						else if (edgeEnd[i] == cur)
+						{
+							cur = edgeStart[i];
+							edgeEnd[i] = -1;
+							edgeStart[i] = -1;
+							if (cur != remap[0])
+								remap[count++] = cur;
+							found = true;
+						}
+						if (found)
+							break;
+					}
+					if (!found)
+						break;
+				}
+				if (count > 2)
+				{
+					Gen00375590EntryStorage *poly = new Gen00375590EntryStorage(count + 1);
+					for (i = 0; i < count; i++)
+					{
+						Vector3 pt;
+						Matrix3D::Transform_Vector(tm, verts[remap[i]], &pt);
+						BfmeVector3BG ip;
+						ip.m_000 = (int)pt.X;
+						ip.m_004 = (int)pt.Y;
+						ip.m_008 = (int)pt.Z;
+						((Gen_0018F210 *)poly)->bfmeAppendVector3(&ip);
+						*height = (float)ip.m_008;
+					}
+					mesh->Release_Ref();
+					return poly;
+				}
 			}
 		}
 	}
-
 	if (mesh)
 		mesh->Release_Ref();
 	return 0;
