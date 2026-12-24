@@ -261,7 +261,7 @@ extern GameWindowManager *TheWindowManager;
 extern IMEManagerInterface *TheIMEManager;
 extern LookAtTranslator *TheLookAtTranslator;
 
-extern void GadgetTextEntrySetCursorPosition(GameWindow *window, UnsignedInt position);
+extern void GadgetTextEntrySetCursorPositionRva004BE210(GameWindow *window, UnsignedInt position);
 extern Bool GadgetTextEntryInsertCharacter(GameWindow *window, UnsignedInt character);
 // The ledger row returns void; the callee and both callers here use AL.
 extern void GadgetTextEntryUpdateComposition(GameWindow *window);
@@ -328,7 +328,7 @@ WindowMsgHandledType GadgetTextEntryInput(GameWindow *window, UnsignedInt msg,
 										pos++;
 									while (pos < len && str[pos] == ' ')
 										pos++;
-									GadgetTextEntrySetCursorPosition(window, pos);
+									GadgetTextEntrySetCursorPositionRva004BE210(window, pos);
 								}
 								if (!BitTest(mData2, KEY_STATE_SHIFT))
 									entryData->conCharPos = entryData->charPos;
@@ -347,7 +347,7 @@ WindowMsgHandledType GadgetTextEntryInput(GameWindow *window, UnsignedInt msg,
 										pos--;
 									while (pos > 0 && str[pos - 1] != ' ')
 										pos--;
-									GadgetTextEntrySetCursorPosition(window, pos);
+									GadgetTextEntrySetCursorPositionRva004BE210(window, pos);
 								}
 								if (!BitTest(mData2, KEY_STATE_SHIFT))
 									entryData->conCharPos = entryData->charPos;
@@ -419,7 +419,7 @@ WindowMsgHandledType GadgetTextEntryInput(GameWindow *window, UnsignedInt msg,
 					if (BitTest(mData2, KEY_STATE_DOWN) && entryData->unknown20 == 0)
 					{
 						if (entryData->charPos > 0)
-							GadgetTextEntrySetCursorPosition(window, entryData->charPos - 1);
+							GadgetTextEntrySetCursorPositionRva004BE210(window, entryData->charPos - 1);
 						if (!BitTest(mData2, KEY_STATE_SHIFT))
 							entryData->conCharPos = entryData->charPos;
 					}
@@ -429,7 +429,7 @@ WindowMsgHandledType GadgetTextEntryInput(GameWindow *window, UnsignedInt msg,
 					if (BitTest(mData2, KEY_STATE_DOWN) && entryData->unknown20 == 0)
 					{
 						if (entryData->charPos < entryData->text->getTextLength())
-							GadgetTextEntrySetCursorPosition(window, entryData->charPos + 1);
+							GadgetTextEntrySetCursorPositionRva004BE210(window, entryData->charPos + 1);
 						if (!BitTest(mData2, KEY_STATE_SHIFT))
 							entryData->conCharPos = entryData->charPos;
 					}
@@ -439,7 +439,7 @@ WindowMsgHandledType GadgetTextEntryInput(GameWindow *window, UnsignedInt msg,
 					if (entryData->unknown20 == 0)
 					{
 						if (BitTest(mData2, KEY_STATE_DOWN))
-							GadgetTextEntrySetCursorPosition(window, 0);
+							GadgetTextEntrySetCursorPositionRva004BE210(window, 0);
 						if (!BitTest(mData2, KEY_STATE_SHIFT))
 							entryData->conCharPos = entryData->charPos;
 					}
@@ -449,7 +449,7 @@ WindowMsgHandledType GadgetTextEntryInput(GameWindow *window, UnsignedInt msg,
 					if (entryData->unknown20 == 0)
 					{
 						if (BitTest(mData2, KEY_STATE_DOWN))
-							GadgetTextEntrySetCursorPosition(window, entryData->text->getTextLength());
+							GadgetTextEntrySetCursorPositionRva004BE210(window, entryData->text->getTextLength());
 						if (!BitTest(mData2, KEY_STATE_SHIFT))
 							entryData->conCharPos = entryData->charPos;
 					}
@@ -502,7 +502,7 @@ WindowMsgHandledType GadgetTextEntryInput(GameWindow *window, UnsignedInt msg,
 			while (pos > 0 && clickX < ds->getWidth(pos))
 				pos--;
 			entryData->conCharPos = pos;
-			GadgetTextEntrySetCursorPosition(window, pos);
+			GadgetTextEntrySetCursorPositionRva004BE210(window, pos);
 			TheWindowManager->winCapture(window);
 			break;
 		}
@@ -528,7 +528,7 @@ WindowMsgHandledType GadgetTextEntryInput(GameWindow *window, UnsignedInt msg,
 			Int pos = ds->getTextLength();
 			while (pos > 0 && clickX < ds->getWidth(pos))
 				pos--;
-			GadgetTextEntrySetCursorPosition(window, pos);
+			GadgetTextEntrySetCursorPositionRva004BE210(window, pos);
 			break;
 		}
 
