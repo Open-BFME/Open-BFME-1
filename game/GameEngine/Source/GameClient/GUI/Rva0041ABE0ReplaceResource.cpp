@@ -1,6 +1,6 @@
 // cl: /O2 /Ob2 /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-// 0x0041ABE0, the ambient sound getter 0x00417430 and their private singleton
-// helper 0x00415C20.
+// 0x0041ABE0, the ambient sound getters 0x00417430 and 0x004175F0, the update
+// 0x00417AE0 that calls both, and the private singleton helper 0x00415C20.
 // The helper returns its four-byte owning reference through EDI. Keeping it
 // visible with its caller lets VC7.1 select this private ABI without assembly.
 // Retail allocates 0xA4 bytes and calls ILT 0x000430CC -> 0x000B5450:
@@ -32,7 +32,7 @@ class RefCountedThing {
 public:
  virtual ~RefCountedThing();
  void Add_Ref() { InterlockedIncrement(&m_refCount); }
- void Release_Ref() { if (InterlockedDecrement(&m_refCount) <= 0) delete this; }
+ void Release_Ref() { long n = InterlockedDecrement(&m_refCount); if (n <= 0) delete this; }
  long m_refCount;
 };
 class Rva000B5FD0Ref {
@@ -84,12 +84,32 @@ public:
 	}
 	~AudioEventInfoRef()
 	{
+		if (m_info) { m_info->Release_Ref(); }
+	}
+
+	RefCountedThing *m_info;
+};
+
+// The same pointer once more, for the sounds that are playing: their assignment
+// is 0x00087750, while AudioEventInfoRef's own is 0x000AFA60.
+class Rva00087750Ref
+{
+public:
+	Rva00087750Ref() : m_info(0) { }
+	__declspec(noinline) Rva00087750Ref &operator=(const Rva00087750Ref &other);
+	~Rva00087750Ref()
+	{
 		if (m_info)
 			m_info->Release_Ref();
 	}
 
 	RefCountedThing *m_info;
 };
+
+inline bool operator!=(const AudioEventInfoRef &a, const Rva00087750Ref &b)
+{
+	return a.m_info != b.m_info;
+}
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AudioEventRTS.h
 class AudioEventRTS
@@ -126,7 +146,7 @@ extern Rva005A00B0AudioClient *TheAudioClientUpdate;
 
 class AudioManager;
 extern AudioManager *TheAudio;
-struct Rva0041ABE0Slot { char m_beforeHandle[0x10]; void *m_handle; };
+struct Rva0041ABE0Slot { char m_beforeInfo[0x0C]; Rva00087750Ref m_eventInfo; void *m_handle; };
 class Rva0041ABE0Owner {
 public:
  void rva0041abe0();
@@ -169,6 +189,11 @@ class Drawable
 {
 public:
 	AudioEventInfoRef rva00417430AmbientInfo(BodyDamageType dt);	// ILT 0x0001B77F
+	AudioEventInfoRef rva004175F0AmbientInfo(BodyDamageType dt);	// ILT 0x000089FE
+	void rva00417AE0(BodyDamageType newState);
+
+protected:
+	void startAmbientSound(BodyDamageType dt, bool onlyIfPermanent);	// ILT 0x0002CB79
 
 private:
 	const AudioEventRTS *getPerUnitSound(int index) const
@@ -177,6 +202,21 @@ private:
 		if (sound)
 			return sound;
 		return &BfmeTheEmptyAudioEvent;
+	}
+
+	const AudioEventRTS *getAlternateSoundByDamage(BodyDamageType dt) const
+	{
+		switch (dt)
+		{
+			case BODY_DAMAGED:
+				return getPerUnitSound(0x5c);
+			case BODY_REALLYDAMAGED:
+				return getPerUnitSound(0x5d);
+			case BODY_RUBBLE:
+				return getPerUnitSound(0x5e);
+			default:
+				return getPerUnitSound(0x5b);
+		}
 	}
 
 	const AudioEventRTS *getPerUnitSoundByDamage(BodyDamageType dt) const
@@ -194,8 +234,17 @@ private:
 		}
 	}
 
+	bool isActive() const { return m_unreconstructed_140 && m_unreconstructed_141 && m_unreconstructed_143; }
+
 	unsigned char m_beforeRef[0x10c];
 	Rva000B5FD0Ref m_customSoundAmbientInfo;	// +0x10C
+	unsigned char m_unreconstructed_110[0x140 - 0x110];
+	bool m_unreconstructed_140;
+	bool m_unreconstructed_141;
+	bool m_unreconstructed_142;
+	bool m_unreconstructed_143;
+	Rva0041ABE0Slot *m_ambientSound;		// +0x144
+	Rva0041ABE0Slot *m_ambientSoundAlternate;	// +0x148
 };
 
 // ?rva00417430AmbientInfo@Drawable@@QAE?AVAudioEventInfoRef@@W4BodyDamageType@@@Z
@@ -227,4 +276,77 @@ AudioEventInfoRef Drawable::rva00417430AmbientInfo(BodyDamageType dt)
 		}
 	}
 	return AudioEventInfoRef();
+}
+
+// Drawable method at retail 0x004175F0, 231 bytes: the same for the drawable's
+// second ambient sound (slot +0x148, sounds 0x5B..0x5E), without a customized one.
+//
+// ?rva004175F0AmbientInfo@Drawable@@QAE?AVAudioEventInfoRef@@W4BodyDamageType@@@Z
+AudioEventInfoRef Drawable::rva004175F0AmbientInfo(BodyDamageType dt)
+{
+	const AudioEventRTS *sound = getAlternateSoundByDamage(dt);
+	if (!sound->m_eventName.isEmpty())
+	{
+		if (!sound->m_eventInfo.m_info)
+			TheAudioClientUpdate->slotAC(sound);
+		return sound->m_eventInfo;
+	}
+
+	if (dt != BODY_PRISTINE && dt != BODY_RUBBLE)
+	{
+		const AudioEventRTS *pristineSound = getPerUnitSound(0x5b);
+		if (pristineSound->m_eventName.isNotEmpty())
+		{
+			if (!pristineSound->m_eventInfo.m_info)
+				TheAudioClientUpdate->slotAC(pristineSound);
+			return pristineSound->m_eventInfo;
+		}
+	}
+	return AudioEventInfoRef();
+}
+
+// ??4Rva00087750Ref@@QAEAAV0@ABV0@@Z
+Rva00087750Ref &Rva00087750Ref::operator=(const Rva00087750Ref &other)
+{
+	if (this != &other)
+	{
+		if (other.m_info)
+			other.m_info->Add_Ref();
+		if (m_info)
+			m_info->Release_Ref();
+		m_info = other.m_info;
+	}
+	return *this;
+}
+
+// Drawable method at retail 0x00417AE0, 366 bytes: restarts the ambient sounds
+// when the new damage state has other sounds than the ones that are playing.
+//
+// It lives here because VC7.1 only keeps retail's registers when it sees the
+// bodies of both getters and of the assignment operator. Its caller is
+// 0x001CD6B0; the method's own name is not recovered.
+//
+// ?rva00417AE0@Drawable@@QAEXW4BodyDamageType@@@Z
+void Drawable::rva00417AE0(BodyDamageType newState)
+{
+	if (!isActive())
+		return;
+
+	bool changed = false;
+	AudioEventInfoRef info = rva00417430AmbientInfo(newState);
+	Rva00087750Ref playing;
+	if (m_ambientSound != 0)
+		playing = m_ambientSound->m_eventInfo;
+	if (info != playing)
+		changed = true;
+
+	AudioEventInfoRef alternateInfo = rva004175F0AmbientInfo(newState);
+	Rva00087750Ref playingAlternate;
+	if (m_ambientSoundAlternate != 0)
+		playingAlternate = m_ambientSoundAlternate->m_eventInfo;
+	if (alternateInfo != playingAlternate)
+		changed = true;
+
+	if (changed)
+		startAmbientSound(newState, false);
 }
