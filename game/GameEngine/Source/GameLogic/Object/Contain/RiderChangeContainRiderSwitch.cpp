@@ -1,32 +1,22 @@
-// ?onContaining@RiderChangeContain@@UAEXPAVObject@@_N@Z
-// partial score=0.5318 date=2026-11-01
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/stringbaseascii /Igame/Libraries/Source/WWVegas/WWLib
-// partial: 738/739 B, 344 non-reloc diffs, shape 0.968 (register permutation obj/rider/i); see attempt_support/0022a860-riderchangecontain-oncontaining-20261101.md
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
-
-// Open-BFME: RiderChangeContain::onContaining, retail 0x0022A860 (739 bytes,
-// ret 8 at +0x2E0).  Vtable 0x010AC870 slot 17 identifies it (earlier
-// verdicts).  The receiver is the contain interface at +0x20, so the owning
-// object is this-0x18 and the module data this-0x1C.
 //
-// Structure follows the Open BFME 2 donor (45afcff3) Code/GameEngine/Source/
-// GameLogic/Object/Contain/RiderChangeContainOnContaining.cpp (its retail
-// 0x0047E5D4): a non-allied rider goes straight to the base onContaining;
-// otherwise mark containing, move a selected rider's selection to the
-// container, find the rider among the eight RiderInfo slots (BFME 1: +0x24C,
-// 0x18 apart) and apply its model condition, weapon set flag, status,
-// command set and locomotor set, give the rider status 39, mark a stealthed
-// container as detected, hand the experience over, then chain to the base.
-// BFME 1 offsets come from the retail body; callee names are the ledger's.
+// Retail 0x0022A860 (739 B): RiderChangeContain::onContaining, slot 17 of the
+// contain interface table 0x010AC870. The receiver is that interface at +0x20, so
+// the owning object is at this-0x18 and the module data at this-0x1C.
+//
+// A rider that is no ally goes straight to the base. Otherwise the container takes
+// over a selected rider's selection, finds the rider among its eight rider slots,
+// applies that slot's model condition, weapon set, status, command set and
+// locomotor set, is marked as detected if stealthed, takes over the rider's
+// experience and then calls the base. Zero Hour has the same function; BFME 2's
+// is at 0x0047E5D4.
 
 #define _STLP_NO_EXCEPTIONS 1
 #include <bitset>
-#include "Common/AsciiString.h"
+#include "ascii_string.h"
+#include "../../../../Include/Common/ScalarTypes.h"
 
-typedef bool Bool;
-typedef int Int;
-typedef unsigned int UnsignedInt;
-typedef float Real;
 typedef UnsignedInt ObjectID;
 
 enum Relationship
@@ -34,6 +24,11 @@ enum Relationship
 	ENEMIES = 0,
 	NEUTRAL = 1,
 	ALLIES = 2
+};
+
+enum
+{
+	OBJECT_STATUS_RIDER_CONTAINED = 39
 };
 
 enum NameKeyType { NAMEKEY_INVALID = 0 };
@@ -58,7 +53,7 @@ public:
 	enum BogusInitType { kInit = 0 };
 
 	BitFlags() { }
-	BitFlags(BogusInitType, Int bit) { m_bits.set(bit); }
+	BitFlags(BogusInitType, UnsignedInt bit) { m_bits.set(bit); }
 	void set(Int bit) { m_bits.set(bit); }
 
 private:
@@ -69,17 +64,11 @@ typedef BitFlags<86> ObjectStatusMaskType;
 class ModelConditionFlags
 {
 public:
-	UnsignedInt test(UnsignedInt bit) const
-	{
-		return m_words[bit >> 5] & (1U << (bit & 0x1f));
-	}
-	void set(UnsignedInt bit)
-	{
-		m_words[bit >> 5] |= (1U << (bit & 0x1f));
-	}
+	Bool test(Int bit) const { return m_bits[bit]; }
+	void set(Int bit) { m_bits.set(bit, 1); }
 
 private:
-	UnsignedInt m_words[10];
+	_STL::bitset<320> m_bits;
 };
 
 class Overridable
@@ -220,18 +209,18 @@ public:
 	Relationship getRelationship(const Object *that) const;
 	void notifyModelConditionChanged();
 	void setStatus(const ObjectStatusMaskType &objectStatus, Bool set);
+	void setStatusBit(Int status, Bool set) { setStatus(ObjectStatusMaskType(ObjectStatusMaskType::kInit, status), set); }
 
 	const ThingTemplate *getTemplate() const
 	{
-		const Overridable *t = m_template;
-		if (t)
-			t = t->getFinalOverride();
-		return (const ThingTemplate *)t;
+		if (!m_template)
+			return 0;
+		return (const ThingTemplate *)m_template->getFinalOverride();
 	}
 	ObjectID getID() const { return m_id; }
 	AIUpdateInterface *getAI() const { return m_ai; }
 
-	__forceinline void setModelConditionState(UnsignedInt mc)
+	__forceinline void setModelConditionState(Int mc)
 	{
 		if (m_modelConditionFlags.test(mc) == 0)
 		{
@@ -239,8 +228,8 @@ public:
 			notifyModelConditionChanged();
 		}
 	}
-	void setWeaponSetFlag(Int wst) { ((Gen001C9A10 *)this)->handle(wst); }
-	void setCommandSetStringOverride(AsciiString newCommandSet)
+	void setWeaponSetFlag(const Int &wst) { ((Gen001C9A10 *)this)->handle(wst); }
+	__forceinline void setCommandSetStringOverride(AsciiString newCommandSet)
 	{
 		m_commandSetStringOverride = newCommandSet;
 	}
@@ -267,7 +256,7 @@ struct RiderInfo
 	AsciiString m_templateName;					// +0x00
 	Int m_weaponSetFlag;						// +0x04
 	Int m_modelConditionFlagType;				// +0x08
-	Int m_objectStatusType;						// +0x0C
+	UnsignedInt m_objectStatusType;				// +0x0C
 	AsciiString m_commandSet;					// +0x10
 	Int m_locomotorSetType;						// +0x14
 };
@@ -279,7 +268,7 @@ public:
 	RiderInfo m_riders[MAX_RIDERS];				// +0x24C
 };
 
-class Rva0022A860Module
+class RiderChangeContainModuleBase
 {
 public:
 	virtual void s00();
@@ -298,7 +287,7 @@ public:
 	virtual void onContaining(Object *rider, Bool wasSelected);
 };
 
-class RiderChangeContain : public Rva0022A860Module, public SiegeEngineContain
+class RiderChangeContain : public RiderChangeContainModuleBase, public SiegeEngineContain
 {
 public:
 	virtual void onContaining(Object *rider, Bool wasSelected);
@@ -311,7 +300,6 @@ private:
 	Bool m_containing;							// +0x10C
 };
 
-// ?onContaining@RiderChangeContain@@UAEXPAVObject@@_N@Z
 void RiderChangeContain::onContaining(Object *rider, Bool wasSelected)
 {
 	Object *obj = getObject();
@@ -339,10 +327,10 @@ void RiderChangeContain::onContaining(Object *rider, Bool wasSelected)
 		const ThingTemplate *thing = ((BfmeThingFactory *)TheThingFactory)->findTemplate(data->m_riders[i].m_templateName);
 		if (thing->isEquivalentTo(rider->getTemplate()))
 		{
-			getObject()->setModelConditionState(data->m_riders[i].m_modelConditionFlagType);
+			obj->setModelConditionState(data->m_riders[i].m_modelConditionFlagType);
 			obj->setWeaponSetFlag(data->m_riders[i].m_weaponSetFlag);
-			obj->setStatus(ObjectStatusMaskType(ObjectStatusMaskType::kInit, data->m_riders[i].m_objectStatusType), true);
-			rider->setStatus(ObjectStatusMaskType(ObjectStatusMaskType::kInit, 39), true);
+			obj->setStatusBit(data->m_riders[i].m_objectStatusType, true);
+			rider->setStatusBit(OBJECT_STATUS_RIDER_CONTAINED, true);
 			obj->setCommandSetStringOverride(data->m_riders[i].m_commandSet);
 			TheControlBar->markUIDirty();
 
