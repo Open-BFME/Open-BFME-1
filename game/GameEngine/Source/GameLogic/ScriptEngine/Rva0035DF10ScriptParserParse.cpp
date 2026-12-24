@@ -1,10 +1,9 @@
 // ?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
-// Probe-EXACT 227B body at 0x0035DF10. The TU also carries the compiler-private
-// static unique-name helper rvaUniqueName0035a2a0 (0x0035A2A0) declared in
-// attempt_support/0x0035a2a0-20261106-unique-name-helper.md; the call site is
-// bound by a symbols.csv alias pin at that retail address.
+// Byte-exact 227B body at 0x0035DF10. The TU also carries the byte-exact
+// compiler-private static unique-name helper rvaUniqueName0035a2a0 (0x0035A2A0),
+// which appends a number until no live record has the name.
 #include <vector>
 #include "ascii_string.h"
 
@@ -62,11 +61,56 @@ struct Rva00359530Record
 	struct Rva0035DF10ScriptNode *m_nodes;
 };
 
+// Retail reads the record table again after the comparison; the barrier before
+// memcmp keeps that second load.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
+static inline int rvaCompareData(const AsciiString &self, const char *thatData, int thatLen)
+{
+	const int thisLen = self.getLength();
+	const char *thisData = self.str();
+	_ReadWriteBarrier();
+	int result = memcmp(thisData, thatData, thisLen < thatLen ? thisLen : thatLen);
+	if (result != 0)
+		return result;
+	return thisLen - thatLen;
+}
+
+static inline int rvaCompareNames(const AsciiString &self, const AsciiString &other)
+{
+	const int thatLen = other.getLength();
+	const char *thatData = other.str();
+	return rvaCompareData(self, thatData, thatLen);
+}
+
 class Rva00359530StringRecordTable
 {
 public:
+	int findRecordIndex(AsciiString *name)
+	{
+		unsigned int nameIndex = findNameIndex(name);
+		if (nameIndex < m_nameIndexes.size())
+		{
+			int recordIndex = m_nameIndexes[nameIndex];
+			if (rvaCompareNames(m_records[recordIndex].m_name, *name) == 0)
+				return recordIndex;
+		}
+		return -1;
+	}
+
+	bool isReleased(AsciiString *name)
+	{
+		int recordIndex = findRecordIndex(name);
+		if (recordIndex != -1)
+			return m_records[recordIndex].m_released;
+		return true;
+	}
+
+private:
 	int findNameIndex(AsciiString *name);
 
+public:
 	std::vector<int> m_nameIndexes;
 	std::vector<Rva00359530Record> m_records;
 	int m_freeHead;
@@ -80,45 +124,18 @@ public:
 	Rva00359530StringRecordTable m_nameTable;
 };
 
-static inline int rvaCompareNames(const AsciiString &self, const AsciiString &other)
-{
-	int thatLen = other.getLength();
-	const char *thatData = other.str();
-	int thisLen = self.getLength();
-	const char *thisData = self.str();
-	int n = thisLen < thatLen ? thisLen : thatLen;
-	int c = memcmp(thisData, thatData, n);
-	if (c != 0)
-		return c;
-	return thisLen - thatLen;
-}
-
-static inline bool rvaLookupReleasedInline(Rva00359530StringRecordTable *table, AsciiString *name)
-{
-	unsigned int nameIndex = table->findNameIndex( name );
-	if ( nameIndex < table->m_nameIndexes.size() )
-	{
-		int recordIndex = table->m_nameIndexes[nameIndex];
-		if ( rvaCompareNames(table->m_records[recordIndex].m_name, *name) == 0 && recordIndex != -1 )
-			return table->m_records[recordIndex].m_released;
-	}
-	return true;
-}
-
 static __declspec(noinline) void rvaUniqueName0035a2a0(Rva0035A220Owner *owner, AsciiString *name)
 {
-	if (rvaLookupReleased0035a220(owner, name))
-		return;
-
-	AsciiString candidate;
-	int suffix = 0;
-	Rva00359530StringRecordTable *table = &owner->m_nameTable;
-	do
+	if (!rvaLookupReleased0035a220(owner, name))
 	{
-		++suffix;
-		candidate.format(AsciiString("%s %d"), name->str(), suffix);
-	} while (!rvaLookupReleasedInline(table, &candidate));
-	name->set(candidate);
+		AsciiString candidate;
+		int suffix = 0;
+		do
+		{
+			candidate.format("%s %d", name->str(), ++suffix);
+		} while (!owner->m_nameTable.isReleased(&candidate));
+		*name = candidate;
+	}
 }
 
 struct Rva0035DF10NodeList
