@@ -11,3 +11,13 @@ name out for every access level:
 The protected (M), public (U), private (E) and non-virtual (Q) spellings all
 give the same answer, so the row uses the address-derived class
 `Rva000DC270Player` until the real name is known.
+
+## Three false pairs in name_corrections.json
+
+When the commits that land 0x000DC270 and 0x008D0080 are compared as one range,
+`git diff -M1%` pairs the deleted attempt `0x000dc270.cpp` with
+`Rva008D0080CreateObject.cpp`, an unrelated Apt function. The name check then
+reads `version`, `xferAsciiString` and `xferInt` as renamed. They are not:
+that file never had them. In the real successor, `PlayerXfer.cpp`, `version` is
+still there, and the two transfer calls are written as `*xfer == value` with the
+operators of the shared `xfer.h` instead of slots declared in the file.

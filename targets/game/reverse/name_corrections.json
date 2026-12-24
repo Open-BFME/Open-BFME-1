@@ -23140,5 +23140,35 @@
   "after_sha256": "4f4257f82b5ed14527581c18e4663739c284dd7ba68315a811fb191e823639b8",
   "evidence": "targets/game/reverse/identity_evidence/000f2a00-team-try-to-recruit.md",
   "reason": "attempt-local wrapper around thunk 0x0000103C; the landed file calls the matched Team member by the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x000dc270.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp",
+  "old_name": "version",
+  "new_name": "BfmeStrVKI",
+  "before_sha256": "bf7612329f45c6552f09f96eb3cb93418dbcfa9de93046156535025601c7ceec",
+  "after_sha256": "5c48afba92374b79ef6e13953d81f942cc695f31bf55421fafd26f0aa4a8e0fc",
+  "evidence": "targets/game/reverse/identity_evidence/000dc270-player-xfer-name.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the Apt source; its real successor is PlayerXfer.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x000dc270.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp",
+  "old_name": "xferAsciiString",
+  "new_name": "rva008B8E10",
+  "before_sha256": "bf7612329f45c6552f09f96eb3cb93418dbcfa9de93046156535025601c7ceec",
+  "after_sha256": "5c48afba92374b79ef6e13953d81f942cc695f31bf55421fafd26f0aa4a8e0fc",
+  "evidence": "targets/game/reverse/identity_evidence/000dc270-player-xfer-name.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the Apt source; its real successor is PlayerXfer.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x000dc270.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp",
+  "old_name": "xferInt",
+  "new_name": "bfmeTruncVKK",
+  "before_sha256": "bf7612329f45c6552f09f96eb3cb93418dbcfa9de93046156535025601c7ceec",
+  "after_sha256": "5c48afba92374b79ef6e13953d81f942cc695f31bf55421fafd26f0aa4a8e0fc",
+  "evidence": "targets/game/reverse/identity_evidence/000dc270-player-xfer-name.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the Apt source; its real successor is PlayerXfer.cpp"
  }
 ]
