@@ -31,12 +31,14 @@ struct BfmeShadowMeshModel
 };
 
 // Direct helper called by BfmeShadowMesh::Get_Deformed_Vertices.
-// The helper body at 0x00925860 is still the dump ?d_00925860@@YAXXZ, so the
-// thiscall (two pointer args, ret 8) is made through that name with the
-// extern + member-pointer union pattern.
-extern void d_00925860(void);
-struct Rva00925860
+// Its body is in WW3D2/MeshGeometryDeformedPositions.cpp.
+class HTreeClass;
+class MeshGeometryClass
 {
+	friend class BfmeShadowMesh;
+
+protected:
+	void get_deformed_vertices(Vector3 *dst_vert, const HTreeClass *htree);
 };
 
 class BfmeShadowMesh
@@ -130,9 +132,7 @@ void BfmeShadowBufferEntry::update()
 // sites in the order observed in the binary.
 void BfmeShadowMesh::Get_Deformed_Vertices(Vector3 *dst)
 {
-	typedef void (Rva00925860::*Helper)(void *dst, void *tree);
-	union { void (*fn)(void); Helper call; } helper = { d_00925860 };
-	(((Rva00925860 *)m_model)->*helper.call)(
+	((MeshGeometryClass *)m_model)->get_deformed_vertices(
 		dst,
-		m_field84 ? (void *)((RenderObjClass *)m_field84)->Get_HTree() : (void *)0);
+		m_field84 ? (const HTreeClass *)((RenderObjClass *)m_field84)->Get_HTree() : (const HTreeClass *)0);
 }
