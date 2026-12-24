@@ -3450,7 +3450,7 @@ name,address,notes
 ??0Obf00590B50@@QAE@PAH0@Z,0x00590B50,per-member callee of the 100-byte obfuscated hook wrappers in BigObfHookWrappers.cpp
 ??0Obf00590C30@@QAE@PAH0@Z,0x00590C30,per-member callee of the 100-byte obfuscated hook wrappers in BigObfHookWrappers.cpp
 ??0Obf00619E50@@QAE@PAH0@Z,0x00619E50,per-member callee of the 100-byte obfuscated hook wrappers in BigObfHookWrappers.cpp
-??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@@@PAVTeam@@IH@Z,0x00047F5A,BFME Object constructor called by GameLogic::friend_createObject at 0x003830C0. The five-argument ABI and 0x3C4 allocation match retail 0x001D29A0.
+??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z,0x00047F5A,BFME Object constructor called by GameLogic::friend_createObject at 0x003830C0; the fifth stack argument is the virtual base flag
 ??0ObjectCreationUpgrade@@QAE@PAVThing@@PBVModuleData@@@Z,0x000246B8,ObjectCreationUpgrade ctor for friend_new
 ??0ObjectHelper@@QAE@PAVThing@@PBVModuleData@@@Z,0x00021BE8,packet 001c0ea0 callee pin
 ??0ObjectModule@@QAE@PAVThing@@PBVModuleData@@@Z,0x000170E4,shared ObjectModule constructor ILT to 0x00113C60; called by named object-module constructors
@@ -93029,3 +93029,4 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?GetLengthEstimate2D@Rva000C3D10Coord@@QBEMXZ,0x00043464,abi-view=?GetLengthEstimate2D@Coord3D@@QBEMXZ;same three floats; called by canDoSpecialPowerAtLocation 0x000C6930
 ?length@Rva000B6CA0Coord@@QBEMXZ,0x0002FE0F,abi-view=?length@Coord3D@@QBEMXZ;same three floats; called by canDoSpecialPowerAtLocation 0x000C6930
 ?isCellTypeFiveOrOutsideRva003D95A0@Pathfinder@@QAE_NPBUCoord3D@@W4PathfindLayerEnum@@@Z,0x0002E0C8,bool caller view of the cell predicate at 0x003D95A0; canDoSpecialPowerAtLocation tests al
+?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@@@PAVTeam@@I@Z,0x000168DD,abi-view=?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;one-argument mask spelling still used by ThingFactory::newObject 0x00138520
