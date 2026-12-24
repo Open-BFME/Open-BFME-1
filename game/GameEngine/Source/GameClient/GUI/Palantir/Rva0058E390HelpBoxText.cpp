@@ -1,5 +1,9 @@
-// ?rva0058E390@Rva00592640Owner@@QAEXPBURva0058E390Point@@0II@Z
-// partial score=0.9934 date=2026-12-05
+// 0x0058E390: draws the Palantir help box: title, cost line with up to two
+// images, description lines.  Rva00592640OwnerConstructor.cpp registers it as
+// the HelpBoxText callback through ILT 0x0003524C.
+// bfmeExtentsEV (0x005890F0, Palantir/BfmeConv2043.cpp) and Rva00589040Draw
+// (GUI/Rva00589040Draw.cpp) have visible bodies here because retail compiled
+// this caller with both in view.
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Include
 #include "unicode_string.h"
 inline UnicodeString::UnicodeString(const UnicodeString &s)
@@ -194,7 +198,7 @@ void Rva00592640Owner::rva0058E390(const Rva0058E390Point *pos, const Rva0058E39
         int ix = fast_float2long_round((float)floor(x + 0.5f));
         m_drop1->draw(ix, iy);
     }
-    y += height;
+    y += (float)((float)height);
     float rowHeight = 0.0f;
     bool center = false;
     Rva0058E390Data *data = m_memberC;
@@ -204,7 +208,7 @@ void Rva00592640Owner::rva0058E390(const Rva0058E390Point *pos, const Rva0058E39
         if (!text1.isEmpty())
         {
             m_drop2->getSize(&width, &height);
-            float h1 = (float)height;
+            float h1 = (float)((float)height);
             m_drop4->getSize(&width, &height);
             float w4 = (float)width;
             float h4 = (float)height;
