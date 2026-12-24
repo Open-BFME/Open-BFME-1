@@ -83596,6 +83596,8 @@ name,address,notes
 ?g_bfmeVftTQA@@3PAPAXA,0x00CC7450,pin
 ?g_bfmeVftTQD@@3PAPAXA,0x00D29D30,pin
 ?g_bfmeVftTUA@@3PAPAXA,0x00D296B0,pin
+?setMajorRadius@GeometryInfo@@QAEXM@Z,0x000FD030,GeometryInfo major radius setter; ILT 0x000424B5 oracle CONFIRMED exact; BuildAssistant 0x00100690 calls it with one float
+?setMinorRadius@GeometryInfo@@QAEXM@Z,0x000FD070,GeometryInfo minor radius setter; ILT 0x0002CA2F oracle CONFIRMED exact; BuildAssistant 0x00100690 calls it with one float
 ?vftable_011296B0@@3HA,0x00D296B0,pin
 ?g_bfmeVftTVA@@3PAPAXA,0x00D29A9C,pin
 ?g_bfmeVftTXA@@3PAPAXA,0x00D3DEE4,pin

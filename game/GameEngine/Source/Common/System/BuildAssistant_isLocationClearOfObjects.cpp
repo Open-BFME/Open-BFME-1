@@ -1,15 +1,11 @@
-// ?isLocationClearOfObjects00100690@BuildAssistant@@UAE_NPBUCoord3D@@PBVThingTemplate@@MPAVObject@@IPAVPlayer@@@Z
-// partial score=0.5719 date=2026-09-28
-// Probe shape 0.994, 2484 B vs retail 2483 B, frame 0x224 exact. The only residue
-// is register assignment: retail holds build in EBP and worldPos in EDI, ours the
-// reverse ([ebp] encodes one byte longer), which moves the prologue pushes and
-// the loop-1 alignment pad. Before landing: pin setMajorRadius/setMinorRadius
-// (bodies 0x000FD030/0x000FD070, ILTs 0x000424B5/0x0002CA2F) and the
-// getMajorRadius/getMinorRadius getters (0x0087DC20/0x0087DC30) or call the
-// BfmeGeometryInfo spellings directly. See
-// targets/game/reverse/identity_evidence/00100690-buildassistant-location-clear.md
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug
 // stlport
+//
+// BuildAssistant's check that a building site is clear of other objects,
+// 0x00100690. The flow is Zero Hour's isLocationClearOfObjects with BFME's kinds
+// and a Bool result. The name keeps its address, because the vtable order around
+// 0x01086104 differs from Zero Hour's; see
+// targets/game/reverse/identity_evidence/00100690-buildassistant-location-clear.md
 
 #define _STLP_NO_EXCEPTIONS 1
 #define __PLACEMENT_VEC_NEW_INLINE
@@ -23,6 +19,7 @@ typedef float Real;
 #define NULL 0
 #define TRUE 1
 
+// class-gate: allow Coord3D the member-wise user copy constructor, absent from the canonical header, is needed for retail's register order here
 struct Coord3D
 {
 	Coord3D() {}
@@ -88,8 +85,8 @@ public:
 	void set(GeometryType type, Bool isSmall, Real height,
 		Real majorRadius, Real minorRadius);				///< 0x008804E0
 	Bool rva0087E8D0() const;								///< one GEOMETRY_BOX shape
-	Real getMajorRadius() const;
-	Real getMinorRadius() const;
+	Real getMajorRadius() const;							///< boxMajorRadius in the ledger
+	Real getMinorRadius() const;							///< boxMinorRadius in the ledger
 	void setMajorRadius(Real value);							///< shape 0 major
 	void setMinorRadius(Real value);							///< shape 0 minor
 	Bool bfmeIntersects(const Coord3D &pos, Real angle, const GeometryInfo &other,
@@ -347,6 +344,7 @@ Bool BuildAssistant::isLocationClearOfObjects00100690(const Coord3D *worldPos,
 			0);
 
 	Object *them;
+scan: ;	// The unused label is needed: it gives build and worldPos retail's registers.
 	while ((them = iter.next()) != NULL)
 	{
 		// ignore any kind of class of objects that we will "remove" for building
@@ -411,15 +409,15 @@ Bool BuildAssistant::isLocationClearOfObjects00100690(const Coord3D *worldPos,
 	Bool checkMyExit = false;
 	Coord3D myExitPos;
 	GeometryInfo myBounds = build->getTemplateGeometryInfo();
-	myBounds.setMajorRadius(myBounds.getMajorRadius() + myExtraWidth);
+	myBounds.setMajorRadius(((const BfmeGeometryInfo &)myBounds).boxMajorRadius() + myExtraWidth);
 	if (!myBounds.rva0087E8D0())
-		myBounds.set(GEOMETRY_BOX, false, 40, myBounds.getMajorRadius(), myBounds.getMajorRadius());
+		myBounds.set(GEOMETRY_BOX, false, 40, ((const BfmeGeometryInfo &)myBounds).boxMajorRadius(), ((const BfmeGeometryInfo &)myBounds).boxMajorRadius());
 	else
-		myBounds.setMinorRadius(myBounds.getMinorRadius() / 2.0f + myExtraWidth);
+		myBounds.setMinorRadius(((const BfmeGeometryInfo &)myBounds).boxMinorRadius() / 2.0f + myExtraWidth);
 
 	GeometryInfo myGeom = build->getTemplateGeometryInfo();
 	if (!myGeom.rva0087E8D0())
-		myGeom.setMinorRadius(myGeom.getMinorRadius() / 2.0f);
+		myGeom.setMinorRadius(((const BfmeGeometryInfo &)myGeom).boxMinorRadius() / 2.0f);
 	myGeom.setMajorRadius(myFactoryExitWidth / 2.0f);
 	if (myFactoryExitWidth > 0)
 	{
@@ -427,7 +425,7 @@ Bool BuildAssistant::isLocationClearOfObjects00100690(const Coord3D *worldPos,
 		checkMyExit = true;
 		Real c = (Real)cos(angle);
 		Real s = (Real)sin(angle);
-		Real offset = build->getTemplateGeometryInfo().getMajorRadius() + myFactoryExitWidth / 2.0f;
+		Real offset = ((const BfmeGeometryInfo &)build->getTemplateGeometryInfo()).boxMajorRadius() + myFactoryExitWidth / 2.0f;
 		myExitPos.x += c * offset;
 		myExitPos.y += s * offset;
 	}
@@ -451,23 +449,23 @@ Bool BuildAssistant::isLocationClearOfObjects00100690(const Coord3D *worldPos,
 		Bool checkHisExit = false;
 		Coord3D hisExitPos;
 		GeometryInfo hisBounds = them->getGeometryInfo();
-		hisBounds.setMajorRadius(hisBounds.getMajorRadius() + hisExtraWidth);
+		hisBounds.setMajorRadius(((const BfmeGeometryInfo &)hisBounds).boxMajorRadius() + hisExtraWidth);
 		if (!hisBounds.rva0087E8D0())
-			hisBounds.set(GEOMETRY_BOX, false, 40, hisBounds.getMajorRadius(), hisBounds.getMajorRadius());
+			hisBounds.set(GEOMETRY_BOX, false, 40, ((const BfmeGeometryInfo &)hisBounds).boxMajorRadius(), ((const BfmeGeometryInfo &)hisBounds).boxMajorRadius());
 		else
-			hisBounds.setMinorRadius(hisBounds.getMinorRadius() / 2.0f + myExtraWidth);
+			hisBounds.setMinorRadius(((const BfmeGeometryInfo &)hisBounds).boxMinorRadius() / 2.0f + myExtraWidth);
 
 		GeometryInfo hisGeom = them->getGeometryInfo();
 		hisGeom.setMajorRadius(themFactoryExitWidth / 2.0f);
 		if (!hisGeom.rva0087E8D0())
-			hisGeom.setMinorRadius(them->getGeometryInfo().getMajorRadius());
+			hisGeom.setMinorRadius(((const BfmeGeometryInfo &)them->getGeometryInfo()).boxMajorRadius());
 		if (themFactoryExitWidth > 0)
 		{
 			hisExitPos = *them->getPosition();
 			checkHisExit = true;
 			Real c = (Real)cos(them->getOrientation());
 			Real s = (Real)sin(them->getOrientation());
-			Real offset = them->getGeometryInfo().getMajorRadius() + themFactoryExitWidth / 2.0f;
+			Real offset = ((const BfmeGeometryInfo &)them->getGeometryInfo()).boxMajorRadius() + themFactoryExitWidth / 2.0f;
 			hisExitPos.x += c * offset;
 			hisExitPos.y += s * offset;
 		}
