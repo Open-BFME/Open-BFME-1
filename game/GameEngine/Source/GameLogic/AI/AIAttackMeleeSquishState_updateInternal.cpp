@@ -13,6 +13,7 @@
 class Object;
 class Player;
 class AttackPriorityInfo;
+class PartitionFilter;
 
 enum
 {
@@ -114,7 +115,8 @@ struct TAiData
 class AI
 {
 public:
-	Object *findEnemyNear(Object *owner, Real range, Int flags, Int info, Int filter);
+	Object *findClosestEnemy(const Object *owner, Real range, UnsignedInt flags,
+		const AttackPriorityInfo *info, PartitionFilter *filter);
 	const TAiData *getAiData() const { return m_aiData; }
 
 	UnsignedByte m_pad000[0x14];
@@ -188,8 +190,8 @@ StateReturnType AIAttackMeleeSquishState::updateInternal()
 		{
 			m_mayRetarget = false;
 			const AttackPriorityInfo *info = ai->m_attackInfo;
-			Object *enemy = TheAI->findEnemyNear(obj, TheAI->getAiData()->m_meleeApproachDist, 2,
-				(Int)info, 0);
+			Object *enemy = TheAI->findClosestEnemy(obj, TheAI->getAiData()->m_meleeApproachDist, 2,
+				info, 0);
 			if (enemy && obj->crushPolicy(enemy, TEST_CRUSH_OR_SQUISH))
 			{
 				getMachine()->setGoalObject(enemy);

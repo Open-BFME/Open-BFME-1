@@ -92634,7 +92634,7 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?rva006C9270@BaseHeightMapRenderObjClass@@QAEXXZ,0x00040AA2,ILT to 0x006C9270; HeightMap draw 0x006D3480 loads this into ecx before each call
 ?rva006D2660@Rva006D2660Owner@@QBE?AVTextureHandle@@XZ,0x00011B9E,abi-view=?bfmeGet@Gen_006D2660@@QBE?AVBfmeHandleCX@@XZ;TextureHandle spelling of the owning handle return
 ?rva006DA2D0@Rva006DA2D0Buffer@@QAEXPAVCameraClass@@_NABVTextureHandle@@@Z,0x0002D295,ILT to 0x006DA2D0; called by 0x006D3480 on the object at +0x30B0; ret 0xC
-?rva00702920@Rva00702920Buffer@@QAEXAAVRenderInfoClass@@@Z,0x00021B9D,ILT to 0x00702920; called by 0x006D3480 on the object at +0x309C with the render info; ret 4
+?drawProps@W3DPropBuffer@@QAEXAAVRenderInfoClass@@@Z,0x00021B9D,ILT to 0x00702920; called by 0x006D3480 on the object at +0x309C with the render info; ret 4
 ?value@Rva000E95A0Owner@@QAE?AURva000E95A0Value@@XZ,0x0004055c,score record copy returned by value; called by 0x00575B70 at this ILT
 ?canSelectedObjectsDoSpecialPower@InGameUI@@QBE_NPBVCommandButton@@PBVObject@@PBVCoord3D@@W4SelectionRules@1@IPAV3@@Z,0x00443270,called by CommandTranslator::evaluateContextCommand 0x005ADE90; decorated name confirmed by the retail thunk order
 ?canSelectedObjectsEffectivelyUseWeapon@InGameUI@@QBE_NPBVCommandButton@@PBVObject@@PBVCoord3D@@W4SelectionRules@1@@Z,0x0043EE20,called by CommandTranslator::evaluateContextCommand 0x005ADE90; decorated name confirmed by the retail thunk order

@@ -24380,5 +24380,25 @@
   "after_sha256": "6db59a6d44c31eeb5d527f9a99f8625e2149aa173e0644bd5e961c0d5986779c",
   "evidence": "targets/game/reverse/identity_evidence/prs-336-354-range-pairs.md",
   "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngineParseObjectStatusEvent.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngineParseObjectStatusEvent.cpp",
+  "old_name": "finish",
+  "new_name": "rva0035EE70",
+  "before_sha256": "5bd9ff185833ca9425862f6af42a210cae94802adfb656985b4e667b59b62087",
+  "after_sha256": "3c953e090b81f389820641fd6f69bfffab6410ad3d7e04b104fea76daa6ff224",
+  "evidence": "targets/game/reverse/identity_evidence/0035ee70-xml-reader-token-step.md",
+  "reason": "The ILT order contradicts finish for the XML reader token step at 0x0035EE70; the other callers already use the address name."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngineParseTokenEventList.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngineParseTokenEventList.cpp",
+  "old_name": "finish",
+  "new_name": "rva0035EE70",
+  "before_sha256": "2430cc5397f926054d4b25a01b830bc865ceaf5f4636d9197c02dab4cf260e69",
+  "after_sha256": "4ada83b6ce350d1067b0c2e82410d8e1ba002394d7d65d7ea49ccba4df0f3bcd",
+  "evidence": "targets/game/reverse/identity_evidence/0035ee70-xml-reader-token-step.md",
+  "reason": "The ILT order contradicts finish for the XML reader token step at 0x0035EE70; the other callers already use the address name."
  }
 ]

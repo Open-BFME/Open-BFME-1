@@ -181,10 +181,10 @@ public:
 	void rva006DA2D0(CameraClass *camera, bool wireframe, const TextureHandle &cloud);
 };
 
-class Rva00702920Buffer
+class W3DPropBuffer
 {
 public:
-	void rva00702920(RenderInfoClass &rinfo);
+	void drawProps(RenderInfoClass &rinfo);
 };
 
 class TerrainTracksRenderObjClassSystem
@@ -335,7 +335,7 @@ public:
 	char gap306c[0x28];
 	Rva006D3480Trees *field_3094;
 	Rva006D3480Props *field_3098;
-	Rva00702920Buffer *field_309c;
+	W3DPropBuffer *field_309c;
 	W3DBibBuffer *m_bibBuffer;
 	FloorBuffer006F9380 *field_30a4;
 	W3DWaypointBuffer *m_waypointBuffer;
@@ -380,7 +380,7 @@ void HeightMapRenderObjClass::rva006D3480(RenderInfoClass &rinfo)
 		ShaderClass::Invalidate();
 		DX8Wrapper::Set_Material(0);
 		if (field_309c)
-			field_309c->rva00702920(rinfo);
+			field_309c->drawProps(rinfo);
 		setStageTexture(0, 0);
 		setStageTexture(1, 0);
 		rva006C9270();
@@ -509,7 +509,7 @@ void HeightMapRenderObjClass::rva006D3480(RenderInfoClass &rinfo)
 	}
 	m_bibBuffer->renderBibs();
 	if (field_309c)
-		field_309c->rva00702920(rinfo);
+		field_309c->drawProps(rinfo);
 	setStageTexture(0, 0);
 	setStageTexture(1, 0);
 	rva006C9270();

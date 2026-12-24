@@ -94,7 +94,7 @@ public:
 	int count();
 	const char *tagAt(int index);
 	const char *nameAt(int index);
-	int finish();
+	int rva0035EE70();
 };
 
 class BfmeLexEAN
@@ -139,7 +139,7 @@ void LuaScriptEngine::rva002EC0A0ParseTokenEventList(BfmeLexEAN *parser)
 	}
 
 	Gen002E9E10 record(name);
-	int item = xml->finish();
+	int item = xml->rva0035EE70();
 	int base = rva002EBF60(inherit);
 	if (base)
 		*(Rva002E17F0 *)&record = *(const Rva002E17F0 *)base;
@@ -198,7 +198,7 @@ void LuaScriptEngine::rva002EC0A0ParseTokenEventList(BfmeLexEAN *parser)
 					entry.m_debugSingleStep = debugSingleStep;
 					((Rva002E1CB0Records *)&record)->insert(*(const Gen_t_002e19c0_p12cd *)&entry);
 				}
-				xml->finish();
+				xml->rva0035EE70();
 			}
 			else
 				return;
@@ -211,7 +211,7 @@ void LuaScriptEngine::rva002EC0A0ParseTokenEventList(BfmeLexEAN *parser)
 			return;
 		}
 		if (!done)
-			item = xml->finish();
+			item = xml->rva0035EE70();
 	}
 
 	m_sorted = false;

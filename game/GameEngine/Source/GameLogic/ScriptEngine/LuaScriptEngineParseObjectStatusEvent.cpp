@@ -53,7 +53,7 @@ class XmlNameSlotList
 {
 public:
 	Int count();
-	Int finish();
+	Int rva0035EE70();
 };
 
 class BfmeLexEAN
@@ -252,13 +252,13 @@ void LuaScriptEngine::rva002E9AA0ParseObjectStatusEvent(BfmeLexEAN *parser)
 		}
 	}
 
-	if (((XmlNameSlotList *)parser)->finish() != 1)
+	if (((XmlNameSlotList *)parser)->rva0035EE70() != 1)
 		return;
 	Int conditionsCompare = strcmp(parser->getTailEAN(), "Conditions");
 	Bool isConditions = conditionsCompare == 0;
 	if (!isConditions)
 		return;
-	if (((XmlNameSlotList *)parser)->finish() != 3)
+	if (((XmlNameSlotList *)parser)->rva0035EE70() != 3)
 		return;
 
 	const char *text = parser->getTailEAN();
@@ -299,6 +299,6 @@ void LuaScriptEngine::rva002E9AA0ParseObjectStatusEvent(BfmeLexEAN *parser)
 	{
 	}
 
-	if (((XmlNameSlotList *)parser)->finish() == 2)
-		((XmlNameSlotList *)parser)->finish();
+	if (((XmlNameSlotList *)parser)->rva0035EE70() == 2)
+		((XmlNameSlotList *)parser)->rva0035EE70();
 }
