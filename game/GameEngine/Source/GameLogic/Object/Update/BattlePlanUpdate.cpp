@@ -89,24 +89,10 @@ template Int BitFlags<11>::getSingleBitFromName(const char *);
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/BattlePlanUpdateModuleDataCtorThunk.cpp
-// ??0BattlePlanUpdateModuleData@@QAE@XZ present-unmatched
-BattlePlanUpdateModuleData::BattlePlanUpdateModuleData()
-{
-	m_specialPowerTemplate								= NULL;
-	m_bombardmentPlanAnimationFrames			= 0;
-	m_holdTheLinePlanAnimationFrames			= 0;
-	m_searchAndDestroyPlanAnimationFrames = 0;
-	m_battlePlanParalyzeFrames						= 0;
-
-	
-	m_holdTheLineArmorDamageScalar				= 1.0f;
-	m_searchAndDestroySightRangeScalar		= 1.0f;
-	m_strategyCenterSearchAndDestroySightRangeScalar = 1.0f;
-	m_strategyCenterSearchAndDestroyDetectsStealth = true;
-	m_strategyCenterHoldTheLineMaxHealthScalar = 1.0f;
-	m_strategyCenterHoldTheLineMaxHealthChangeType = PRESERVE_RATIO;
-
-}
+// The Zero Hour body removed below was the only emitter of these inline rows; keep them emitted.
+// ?forceBattlePlanUpdateModuleDataDtor@@YAXPAX@Z absent-from-retail
+void forceBattlePlanUpdateModuleDataDtor(void *p) { ((BattlePlanUpdateModuleData *)p)->BattlePlanUpdateModuleData::~BattlePlanUpdateModuleData(); }
+// ??0BattlePlanUpdateModuleData@@QAE@XZ: retail body 0x00285F10 lives in game/GameEngine/Source/GameLogic/Object/Update/BattlePlanUpdateModuleDataConstructor.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /*static*/ void BattlePlanUpdateModuleData::buildFieldParse(MultiIniFieldParse& p)

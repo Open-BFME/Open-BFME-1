@@ -1015,15 +1015,7 @@ Int HeightMapRenderObjClass::updateBlock(Int x0, Int y0, Int x1, Int y1,  WorldH
 /** Destructor. Releases w3d assets. */
 //=============================================================================
 // byte-exact reconstruction: game/GameEngine/Source/Common/HeightMapRenderObjClassDestructorThunk.cpp
-// ??1HeightMapRenderObjClass@@UAE@XZ present-unmatched
-HeightMapRenderObjClass::~HeightMapRenderObjClass(void)
-{
-	freeMapResources();
-	if (m_extraBlendTilePositions) {
-		delete [] m_extraBlendTilePositions;
-		m_extraBlendTilePositions = NULL;
-	}
-}
+// ??1HeightMapRenderObjClass@@UAE@XZ: retail body 0x006D33B0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRenderObjClassDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //=============================================================================
 // HeightMapRenderObjClass::HeightMapRenderObjClass

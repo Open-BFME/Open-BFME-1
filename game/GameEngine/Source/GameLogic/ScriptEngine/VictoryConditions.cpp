@@ -130,101 +130,10 @@ void VictoryConditions::init( void )
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/VictoryConditionsUpdateThunk.cpp
-// ?update@VictoryConditions@@ present-unmatched
-void VictoryConditions::update( void )
-{
-	if (!TheRecorder->isMultiplayer() || (m_localSlotNum == -1 && !m_isObserver))
-		return;
-
-	// Check for a single winning alliance
-	if (!m_singleAllianceRemaining)
-	{
-		Bool multipleAlliances = false;
-		Player *alive = NULL;
-		Player *player;
-		for (Int i=0; i<MAX_PLAYER_COUNT; ++i)
-		{
-			player = m_players[i];
-			if (player && !hasSinglePlayerBeenDefeated(player))
-			{
-				if (alive)
-				{
-					// check to verify they are on the same team
-					if (!areAllies(alive, player))
-					{
-						multipleAlliances = true;
-						break;
-					}
-				}
-				else
-				{
-					alive = player; // save this pointer to check against
-				}
-			}
-		}
-
-		if (!multipleAlliances)
-		{
-			m_singleAllianceRemaining = true; // don't check again
-			m_endFrame = TheGameLogic->getFrame();
-		}
-	}
-
-	// check for player eliminations
-	for (Int i=0; i<MAX_PLAYER_COUNT; ++i)
-	{
-		Player *p = m_players[i];
-		if (p && !m_isDefeated[i] && hasSinglePlayerBeenDefeated(p))
-		{
-			m_isDefeated[i] = true;
-			if (TheGameLogic->getFrame() > 1)
-			{
-				ThePartitionManager->revealMapForPlayerPermanently( p->getPlayerIndex() );
-				TheGameClient->updateFakeDrawables();
-				
-				TheInGameUI->message("GUI:PlayerHasBeenDefeated", p->getPlayerDisplayName().str() );
-				// People are boneheads. Also play a sound
-				static AudioEventRTS leftGameSound("GUIMessageReceived");
-				TheAudio->addAudioEvent(&leftGameSound);
-			}
-
-			for (Int idx = 0; idx < MAX_SLOTS; ++idx)
-			{
-				AsciiString pName;
-				pName.format("player%d", idx);
-				if (p->getPlayerNameKey() == NAMEKEY(pName))
-				{
-					GameSlot *slot = (TheGameInfo)?TheGameInfo->getSlot(idx):NULL;
-					if (slot && slot->isAI())
-					{
-						DEBUG_LOG(("Marking AI player %s as defeated\n", pName.str()));
-						slot->setLastFrameInGame(TheGameLogic->getFrame());
-					}
-				}
-			}
-
-			// destroy any remaining units (infantry if its a short game, for example)
-			p->killPlayer();
-			PopulateInGameDiplomacyPopup();
-		}
-	}
-
-	// Check if the local player has been eliminated
-	if (!m_localPlayerDefeated && !m_isObserver)
-	{
-		Player *localPlayer = m_players[m_localSlotNum];
-		if (hasSinglePlayerBeenDefeated(localPlayer))
-		{
-			if (!m_singleAllianceRemaining)
-			{
-				//MessageBoxOk(TheGameText->fetch("GUI:Defeat"), TheGameText->fetch("GUI:LocalDefeat"), NULL);
-			}
-			m_localPlayerDefeated = true;	// don't check again
-			TheRadar->forceOn(TRUE);
-			SetInGameChatType( INGAME_CHAT_EVERYONE ); // can't chat to allies after death.  Only to other observers.
-		}
-	}
-}
+// ?update@VictoryConditions@@UAEXXZ: retail body 0x0035F920 lives in game/GameEngine/Source/GameLogic/ScriptEngine/VictoryConditionsUpdate.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here; keep them emitted.
+// ?forceVictoryConditionsSetLastFrameInGame@@YAPAXXZ absent-from-retail
+void *forceVictoryConditionsSetLastFrameInGame(void) { void (GameSlot::*f)(UnsignedInt) = &GameSlot::setLastFrameInGame; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/victory_conditions.cpp
