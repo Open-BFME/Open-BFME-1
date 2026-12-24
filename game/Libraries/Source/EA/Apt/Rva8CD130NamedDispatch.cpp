@@ -2,7 +2,6 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // readable Apt two-value named dispatch, retail 0x008CD130 (224 bytes).
 
-extern "C" void __cdecl __identifier("?d_008cc940@@YAXXZ")();
 extern "C" void __cdecl __identifier("?d_008cc690@@YAXXZ")();
 struct Rva8CD130StringBlock
 {
@@ -97,12 +96,10 @@ class BfmeStrVKI;
 class Rva00899770;
 class Rva008AE770Stack {
 public:
-    Rva00899770 * createString(void *const& a0,void *const& a1,BfmeStrVKI * a2,int a3,int a4,int a5) {
-     // retail body is still the gen-dump row ?d_008cc940@@YAXXZ (no C++ row yet); call it by that defined name
-     // const& parameters keep retail's register choice for the pushed arguments
-     union { void (__cdecl *symbol)(); Rva00899770 * (Rva008AE770Stack::*member)(void *,int,BfmeStrVKI *,int,int,int); } c;
-     c.symbol = &__identifier("?d_008cc940@@YAXXZ");
-     return (this->*c.member)(a0,(int)a1,a2,a3,a4,a5);
+    Rva00899770 *createString(void *,int,BfmeStrVKI *,int,int,int);
+    // const& parameters keep retail's register choice for the pushed arguments
+    Rva00899770 *createStringFrom(void *const& a0,void *const& a1,BfmeStrVKI * a2,int a3,int a4,int a5) {
+     return createString(a0,(int)a1,a2,a3,a4,a5);
     }
 };
 
@@ -114,7 +111,7 @@ void Rva008CD050(Rva8CD130State *state, Rva8CD130Context *context)
     if (!top->Rva008CD050Undefined()) {
         Rva8CD130String name;
         top->getName(&name);
-        Rva8CD130Value *value = (Rva8CD130Value *)((Rva008AE770Stack *)state)->createString(
+        Rva8CD130Value *value = (Rva8CD130Value *)((Rva008AE770Stack *)state)->createStringFrom(
             context->m_first, context->m_second, (BfmeStrVKI *)&name, 1, 1, 0);
         Rva8CD130Value *old = state->m_stack[state->m_count - 1];
         if (!old->maxRefCountHit()) old->release();
