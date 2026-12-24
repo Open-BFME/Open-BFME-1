@@ -1,8 +1,8 @@
-// ?rva006EBD20@W3DDisplay@@UAEXMMMMK@Z
-// partial score=0.8 date=2026-09-04
-// ?rva006EBD20@W3DDisplay@@UAEXMMMMK@Z
-
 // cl: /DNDEBUG /MD /EHsc
+// RVA 0x006EBD20, 405 bytes: a filled ellipse drawn as a triangle fan about the box centre,
+// ceil(max(half width, half height) * 4) segments; the last triangle closes on (half width, 0).
+// Body follows W3DDisplay::rva00045990 of the Open-BFME-2 reference. The previous corner is
+// copied field by field: a whole-struct copy goes through integer registers instead of x87.
 
 typedef unsigned long UnsignedInt;
 
@@ -70,18 +70,21 @@ void W3DDisplay::rva006EBD20(float x, float y, float width, float height, Unsign
  m_render2D->disableTexturing();
  float rx=width/2, ry=height/2;
  float cx=x+rx, cy=y+ry;
- BfmeVector2 previous(rx,0);
+ BfmeVector2 prev(rx,0);
  int count=floatToLong((float)ceil((rx>ry?rx:ry)*4));
  float step=6.28318530717958647692f/count;
  float angle=0;
- for(int i=0;i<count;){
-  BfmeVector2 next;
-  if(++i<count){
-   angle+=step;
-   next.X=rx*(float)cos(angle);
-   next.Y=ry*(float)sin(angle);
-  } else { next.X=rx; next.Y=0; }
-  m_render2D->bfmeDo1207(BfmeVector2(cx,cy), BfmeVector2(cx+previous.X,cy+previous.Y), BfmeVector2(cx+next.X,cy+next.Y),BfmeVector2(0,0),BfmeVector2(0,0),BfmeVector2(0,0),color);
-  previous=next;
+ int i=0;
+ if(count>0) {
+  BfmeVector2 uv2(0,0); BfmeVector2 uv1(0,0); BfmeVector2 uv0(0,0); BfmeVector2 center(cx,cy);
+  do {
+   BfmeVector2 next;
+   if(++i<count) {
+    angle+=step;
+    next.X=rx*(float)cos(angle); next.Y=ry*(float)sin(angle);
+   } else { next.X=rx; next.Y=0; }
+   m_render2D->bfmeDo1207(center, BfmeVector2(cx+prev.X,cy+prev.Y), BfmeVector2(cx+next.X,cy+next.Y), uv0,uv1,uv2,color);
+   prev.X=next.X; prev.Y=next.Y;
+  } while(i<count);
  }
 }
