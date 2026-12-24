@@ -1,12 +1,9 @@
 // ?m009F0FA0@Q1Receiver0134FAAC@@QAEXPAVRva009EF0D0Element@@@Z
-// partial score=0.8933 date=2026-10-16
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
 
 // stlport
 // Evidence: targets/game/reverse/identity_evidence/009f0fa0-declaration-audit.md
 
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 #include <deque>
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #include <set>
@@ -70,10 +67,9 @@ public:
 
 typedef _STL::deque<Rva009EF0D0Element *> Q1Queue009F0FA0;
 
-// The retail iterator subscript is out of line; queue state reloads after it.
+// Retail calls the queue subscript out of line.
 template <>
-Rva009EF0D0Element *&_STL::_Deque_iterator<Rva009EF0D0Element *,
-	_STL::_Nonconst_traits<Rva009EF0D0Element *> >::operator[](difference_type n) const;
+Rva009EF0D0Element *&_STL::deque<Rva009EF0D0Element *>::operator[](size_type n);
 
 class BFMEIndexBufferDebugStream
 {
@@ -171,7 +167,11 @@ protected:
 typedef char Q1Receiver009F0FA0SizeCheck[sizeof(Q1Receiver0134FAAC) == 0x1f4 ? 1 : -1];
 
 // ?m009F0FA0@Q1Receiver0134FAAC@@QAEXPAVRva009EF0D0Element@@@Z
-// RVA 0x009F0FA0 has 1198 code bytes and a seven-entry switch table.
+// Loads one asset: records its key, waits while the worker thread owns it,
+// takes it out of its load queue, runs the load phases that are still missing
+// and appends it to the finished queue. 1,198 code bytes, two bytes of padding
+// and a seven-entry phase table. Open BFME 2 twin: AssetManagerImpl::LoadAsset
+// at 0x00623600.
 void Q1Receiver0134FAAC::m009F0FA0(Rva009EF0D0Element *entry)
 {
 	if (entry->m_key08 == 0 || entry->m_queue == 3)
@@ -227,12 +227,7 @@ void Q1Receiver0134FAAC::m009F0FA0(Rva009EF0D0Element *entry)
 		}
 		if (i < m_deques78[queue].size())
 		{
-			unsigned int count = m_deques78[queue].size();
-			// Keep the size calculation separate from the index expression.
-			_ReadWriteBarrier();
-			int lastIndex = count - 1;
-			Rva009EF0D0Element *&last = m_deques78[queue][lastIndex];
-			m_deques78[queue][i] = last;
+			m_deques78[queue][i] = m_deques78[queue][m_deques78[queue].size() - 1];
 			m_deques78[queue].pop_back();
 		}
 	}
