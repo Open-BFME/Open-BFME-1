@@ -23520,5 +23520,25 @@
   "after_sha256": "15ce404e709f2524243fa9b7d2663973b537aa09c78ea578756303ecd10016fc",
   "evidence": "targets/game/reverse/identity_evidence/007282a0-terrain-flip.md",
   "reason": "the thunk table contradicts setFlipRecursive on this class for 0x007282A0; the member keeps its address"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0025c220.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/SpecialPower/ElvenWoodSpecialPowerRva0025C220.cpp",
+  "old_name": "ElvenWoodSpecialPower",
+  "new_name": "Rva0025CAA0Primary",
+  "before_sha256": "837bd997d6186177d0aec6a08c05cde90e0a43d4e0038eea366b21b331f3f648",
+  "after_sha256": "4f2291966b1ed56c14992e6335c0b59dd396147218b7fa4723ddea80f99b9da7",
+  "evidence": "targets/game/reverse/identity_evidence/0025c220-elven-wood-finish.md",
+  "reason": "the thunk table contradicts the draft name; the body takes the address-derived name its thunk already carries"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0025c220.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/SpecialPower/ElvenWoodSpecialPowerRva0025C220.cpp",
+  "old_name": "SpecialPowerLocation",
+  "new_name": "Rva0025CAA0Subject",
+  "before_sha256": "837bd997d6186177d0aec6a08c05cde90e0a43d4e0038eea366b21b331f3f648",
+  "after_sha256": "4f2291966b1ed56c14992e6335c0b59dd396147218b7fa4723ddea80f99b9da7",
+  "evidence": "targets/game/reverse/identity_evidence/0025c220-elven-wood-finish.md",
+  "reason": "the thunk table contradicts the draft name; the body takes the address-derived name its thunk already carries"
  }
 ]
