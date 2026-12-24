@@ -74,28 +74,10 @@ const Real BEGIN_MIDPOINT_RATIO = 0.35f;
 const Real END_MIDPOINT_RATIO = 0.65f;
 
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/SlowDeathBehaviorModuleData_ctor_Thunk.cpp
-// ??0SlowDeathBehaviorModuleData@@QAE@XZ present-unmatched
-SlowDeathBehaviorModuleData::SlowDeathBehaviorModuleData()
-{
-	m_sinkRate = 0;
-	m_probabilityModifier = 10;
-	m_modifierBonusPerOverkillPercent = 0;
-	m_sinkDelay = 0;
-	m_sinkDelayVariance = 0;
-	m_destructionDelay = 0;
-	m_destructionDelayVariance = 0;
-	m_destructionAltitude = -10;
-	m_maskOfLoadedEffects = 0; //assume no ocl, fx, or weapons.
-	m_flingForce = 0;
-	m_flingForceVariance = 0;
-	m_flingPitch = 0;
-	m_flingPitchVariance = 0;
-	// redundant.
-	//m_fx.clear();
-	//m_ocls.clear();
-	//m_weapons.clear();
-}
+// ??0SlowDeathBehaviorModuleData@@QAE@XZ: retail body 0x002093F0 lives in game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehaviorModuleData_ctor_Thunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceSlowDeathBehaviorModuleDataVtable@@YAXPAXABVSlowDeathBehaviorModuleData@@@Z absent-from-retail
+void forceSlowDeathBehaviorModuleDataVtable( void *place, const SlowDeathBehaviorModuleData &other ) { ::new (place) SlowDeathBehaviorModuleData( other ); }
 
 //-------------------------------------------------------------------------------------------------
 static void parseFX( INI* ini, void *instance, void * /*store*/, const void* /*userData*/ )
@@ -199,23 +181,13 @@ public:
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior_ctor_Thunk.cpp
-// ??0SlowDeathBehavior@@QAE@PAVThing@@PBVModuleData@@@Z present-unmatched
-SlowDeathBehavior::SlowDeathBehavior( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
+// ??0SlowDeathBehavior@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x00207B60 lives in game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior_ctor_Thunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceSlowDeathBehaviorInlineVirtuals@@YAHPBVSlowDeathBehavior@@@Z absent-from-retail
+int forceSlowDeathBehaviorInlineVirtuals(const SlowDeathBehavior *p)
 {
-	m_flags = 0;
-	m_sinkFrame = 0;
-	m_midpointFrame = 0;
-	m_destructionFrame = 0;
-	m_acceleratedTimeScale = 1.0f;
-
-	if (getSlowDeathBehaviorModuleData()->m_probabilityModifier < 1)
-	{
-		DEBUG_CRASH(("ProbabilityModifer must be >= 1.\n"));
-		throw INI_INVALID_DATA;
-	}
-
-	setWakeFrame(getObject(), UPDATE_SLEEP_FOREVER);
+	DisabledMaskType mask = p->SlowDeathBehavior::getDisabledTypesToProcess();
+	return p->SlowDeathBehavior::getModuleNameKey() + mask.test(0);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -495,57 +467,7 @@ void SlowDeathBehavior::beginSlowDeath(const DamageInfo *damageInfo)
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior_onDie_Thunk.cpp
-// ?onDie@SlowDeathBehavior@@UAEXPBVDamageInfo@@@Z present-unmatched
-void SlowDeathBehavior::onDie( const DamageInfo *damageInfo )
-{
-	Object *obj = getObject();
-
-	if (!isDieApplicable(damageInfo))
-		return;
-
-	AIUpdateInterface *ai = obj->getAIUpdateInterface();
-	if (ai)
-	{
-		// has another AI already handled us. (hopefully another SlowDeathBehavior)
-		if (ai->isAiInDeadState())
-			return;
-		ai->markAsDead();
-	}
-
-	// deselect this unit for all players.
-	TheGameLogic->deselectObject(obj, PLAYERMASK_ALL, TRUE);
-
-	Int total = 0;
-	for (BehaviorModule** update = obj->getBehaviorModules(); *update; ++update)
-	{
-		SlowDeathBehaviorInterface* sdu = (*update)->getSlowDeathBehaviorInterface();
-		if (sdu != NULL && sdu->isDieApplicable(damageInfo))
-		{
-			total += sdu->getProbabilityModifier( damageInfo );
-		}
-	}
-	DEBUG_ASSERTCRASH(total > 0, ("Hmm, this is wrong"));
-
-
-	// this returns a value from 1...total, inclusive
-	Int roll = GameLogicRandomValue(1, total);
-
-	for (/* UpdateModuleInterface** */ update = obj->getBehaviorModules(); *update; ++update)
-	{
-		SlowDeathBehaviorInterface* sdu = (*update)->getSlowDeathBehaviorInterface();
-		if (sdu != NULL && sdu->isDieApplicable(damageInfo))
-		{
-			roll -= sdu->getProbabilityModifier( damageInfo );
-			if (roll <= 0)
-			{
-				sdu->beginSlowDeath(damageInfo);
-				return;
-			}
-		}
-	}
-
-	DEBUG_CRASH(("We should never get here"));
-}
+// ?onDie@SlowDeathBehavior@@UAEXPBVDamageInfo@@@Z: retail body 0x0020A150 lives in game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehaviorOnDie.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */

@@ -306,14 +306,7 @@ W3DTankDraw::~W3DTankDraw()
 /**
  * Stop creating debris from the tank treads
  */
-// ?stopMoveDebris@W3DTankDraw@@ present-unmatched
-__declspec(noinline) void W3DTankDraw::stopMoveDebris( void )
-{
-  if (m_treadDebrisLeft)
-	  	m_treadDebrisLeft->stop();
-  if (m_treadDebrisRight)
-	  	m_treadDebrisRight->stop();
-}
+// ?stopMoveDebris@W3DTankDraw@@IAEXXZ: retail body 0x0077E260 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTankDrawEmitters.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ?setHidden@W3DTankDraw@@ present-unmatched
