@@ -1,55 +1,25 @@
-// ?rva00778590@W3DModelDraw@@QAE_NPBURva00778590State@@_NPAURva00778590Template@@@Z
-// partial score=0.5433 date=2026-12-22
-// cl: /Ibuild/wf/0x00778590/incS0b /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 //
-// Open-BFME: W3DModelDraw model-state body, retail 0x00778590, 3986 bytes.
+// Open-BFME: W3DModelDraw model-state change, retail 0x00778590, 3986 bytes.
 //
-// OWNER. W3DModelDraw vtable slot 61 (+0xF4), shared by the six W3DModelDraw
-// family tables (0x01122EA8, 0x01123390, 0x01123D38, 0x011256D0, 0x01125AB0,
-// 0x011265B0); the only family override is W3DHordeModelDraw at 0x00755F70.
-// Callers: 0x0076E8F1, 0x0076BD02 (rva00769720, through ILT 0x00009129),
-// 0x0075C36A. The body reads m_moduleData at +0x04 and m_drawable at +0x08
-// of the draw-module base, m_renderObject at +0x34 (witnessed layout).
-// No surviving name proves the method spelling; the address token stands.
+// OWNER. Slot 61 (+0xF4) of the six W3DModelDraw family tables (0x01122EA8,
+// 0x01123390, 0x01123D38, 0x011256D0, 0x01125AB0, 0x011265B0); the only family
+// override is W3DHordeModelDraw at 0x00755F70. This is the place of Zero Hour's
+// W3DModelDraw::setModelState, and W3DScriptedModelDrawOnDrawableBoundToObject.cpp
+// calls the same slot with (state, flag, state). The thunk order contradicts
+// the plain setModelState spelling, so the address token stands.
 //
-// Split TU in the W3DModelDrawAttachableSubModels.cpp pattern: the local
-// W3DModelDraw view is private to this translation unit. No virtual member is
-// DEFINED here, so no W3DModelDraw vtable COMDAT is emitted from this TU.
-// turretNamesDiffer is copied from W3DModelDraw.cpp (matched static at
-// 0x0075C240) because retail calls it with a compiler-private ABI.
+// Flow, after the BFME 2 version of the same function: leave when nothing
+// changes, stop particles and recoil effects, then either only revalidate the
+// state or build a new render object (special model with texture lists, random
+// textures, a model for the time of day, or the plain model), collect its BAT_
+// bones, attach tracks and the shadow, and hand it to the scene.
 //
-// Donor guide: BFME 2 4be77618
-// Code/Libraries/Source/WWVegas/WWLib/setModelStateRva000C4E23Farm.cpp,
-// W3DScriptedModelDraw::setModelState (3-arg, 3553 B matched, EH exact):
-// the same flow; member offsets, RenderObj slots, the FXBN bone prefix and
-// the special-model path are BFME 1's own.
-//
-// Ported from the banked draft targets/game/reverse/attempts/0x00778590.cpp
-// (probe shape 0.944, 3971 B). Banked verdicts carried forward:
-//  * Structure decoded from all 1119 retail insns; EH states 0..0x15
-//    reproduce in order: modelName(0), rebuild temps(1 + flags), resolve
-//    temps(2,3), special-model path(4..9), random-texture path(0xA..0xC),
-//    time-of-day path(0xD..0x13), bone-name temp(0x14), anim name(0x15).
-//  * md+0x78 element stride is 20 (0x66666667 sar 3), not 0x28; md+0x6C is
-//    0x2C; md+0x84 is one 0x2C record (copy ctor 0x754D00, dtor 0x753E80,
-//    default ctor 0x754590, operator= 0x755610) whose first STLport string
-//    must be non-empty for the drawable+0x264&0x200000 path.
-//  * Known residues:
-//    - Retail sets no EH state before the AsciiString compare (0x0005FEB0):
-//      declaring that compare throw() reproduces flags=3 with one state
-//      exactly, but flips the function's zero register from ebp to ebx
-//      (shape 0.767), so this keeps the throwing declaration.
-//    - Retail keeps arg3 in ebx from +0xA9 to the no-rebuild validate call
-//      at +0xF07; retail spills the drawable to the dead flags slot
-//      [esp+0x14]; the special-model path calls the out-of-line STLport
-//      string dtor (0x41642D) while the time-of-day and bone paths inline it.
-//    - Ledger callee names (Rva00774AA0Owner::method, Gen_007622C0::method,
-//      Gen_00762380::method, the AnimSet push_back pin for vector<string>)
-//      must replace the shim names before any link; their ABIs are in the
-//      decls below.
-//
-// Mangled symbol: ?rva00778590@W3DModelDraw@@QAE_NPBURva00778590State@@_NPAURva00778590Template@@@Z
+// SPELLINGS THE BYTES DECIDE. The one-line getters (getDrawable, getModuleData,
+// getModelSeed, get130) decide which of eax/ecx/edx is used after them. The
+// second test of newState before m_shadowType keeps newState in ebx.
+// No vtable is emitted from this file: the class views define no constructor.
 #include "string_base.h"
 #include "ascii_string.h"
 #include <string>
@@ -58,9 +28,14 @@
 #include <string.h>
 #pragma intrinsic(strcpy)
 
-struct Rva00778590Matrix { float m[12]; };
+class ProductionPrerequisite;
+namespace _STL {
+template <> ProductionPrerequisite *vector<ProductionPrerequisite>::erase(ProductionPrerequisite *first, ProductionPrerequisite *last);
+}
 
-class Rva00778590HAnim
+class Matrix3D { public: float m[12]; };
+
+class HAnimClass
 {
 public:
 	virtual void Delete_This();
@@ -68,7 +43,7 @@ public:
 	void Release_Ref() { if (--NumRefs == 0) Delete_This(); }
 };
 
-class Rva00778590RenderObj
+class RenderObjClass
 {
 public:
 	virtual void slot000();
@@ -92,7 +67,7 @@ public:
 	virtual void slot048();
 	virtual void slot04C();
 	virtual void slot050();
-	virtual void Set_Transform(const Rva00778590Matrix &m);
+	virtual void Set_Transform(const Matrix3D &m);
 	virtual void slot058();
 	virtual void slot05C();
 	virtual void slot060();
@@ -115,7 +90,7 @@ public:
 	virtual void slot0A4();
 	virtual void slot0A8();
 	virtual void slot0AC();
-	virtual void Set_Animation(Rva00778590HAnim *anim, float frame, int mode);
+	virtual void Set_Animation(HAnimClass *anim, float frame, int mode);
 	virtual void slot0B4();
 	virtual void slot0B8();
 	virtual int Get_Num_Bones();
@@ -188,17 +163,16 @@ public:
 	virtual void slot1C8(int v);
 	virtual void slot1CC();
 	virtual void slot1D0(int v);
-	void setReference(void *ref);
 };
 
-class Rva00778590Scene
+class RTS3DScene
 {
 public:
 	virtual void slot000();
 	virtual void slot004();
-	virtual void Add_Render_Object(Rva00778590RenderObj *obj);
+	virtual void Add_Render_Object(RenderObjClass *obj);
 };
-extern Rva00778590Scene *g_bfmeGlobPB;
+class W3DDisplay { public: static RTS3DScene *m_3DScene; };
 
 class Debug;
 Debug &operator<<(Debug &debug, const StringBase<char> &str);
@@ -213,63 +187,85 @@ public:
 	virtual void slot3C(); virtual void slot40(); virtual void slot44(); virtual void slot48();
 	virtual void flush(int kind);
 	virtual void slot50(); virtual void slot54(); virtual void slot58(); virtual void slot5C();
+};
+class BfmeAwakenDebug
+{
+public:
+	virtual void slot00(); virtual void slot04(); virtual void slot08(); virtual void slot0C();
+	virtual void slot10(); virtual void slot14(); virtual void slot18(); virtual void slot1C();
+	virtual void slot20(); virtual void slot24(); virtual void slot28(); virtual void slot2C();
+	virtual void slot30(); virtual void slot34(); virtual void slot38(); virtual void slot3C();
+	virtual void slot40(); virtual void slot44(); virtual void slot48(); virtual void slot4C();
+	virtual void slot50(); virtual void slot54(); virtual void slot58(); virtual void slot5C();
 	virtual void begin();
 	virtual void slot64(); virtual void slot68();
 	virtual Debug *stream(int a, int b);
 };
-extern Debug *TheBfmeAwakenDebug;
+extern BfmeAwakenDebug *TheBfmeAwakenDebug;
 extern bool _bfme_debugReportingEnabled();
 extern void _bfme_debugRecordCallsite(int kind);
 
-struct Rva00778590ShadowInfo
+
+// Shadow type test, known under its neutral owner name.
+class Rva0075AF00
 {
-	Rva00778590ShadowInfo() : m_sizeY2(20.0f), m_flagA0(false) {}
-	char m_name[0x80];
+public:
+	__declspec(noinline) int isEither() const { return m_type == 0x400 || m_type == 0x800; }
+	char m_pad0[0x34];
 	int m_type;
-	bool m_allowUpdates;
-	bool m_allowWorldAlign;
-	float m_sizeX;
-	float m_sizeY;
-	float m_offsetX;
-	float m_offsetY;
-	float m_sizeX2;
-	float m_sizeY2;
-	bool m_flagA0;
 };
 
 class Shadow
 {
 public:
-	void bfmeSetABK(int color);
-	__declspec(noinline) bool isEither() const { return m_state == 0x400 || m_state == 0x800; }
+	struct ShadowTypeInfo
+	{
+		ShadowTypeInfo() : m_sizeY2(20.0f), m_flagA0(false) {}
+		char m_name[0x80];
+		int m_type;
+		bool m_allowUpdates;
+		bool m_allowWorldAlign;
+		float m_sizeX;
+		float m_sizeY;
+		float m_offsetX;
+		float m_offsetY;
+		float m_sizeX2;
+		float m_sizeY2;
+		bool m_flagA0;
+	};
+
+	void setColor(int color);
 	void setOpacity(int value);
 	void setOpacityFade(int a, int b, int c, int d, int e, int f, int g, int h);
 	char m_pad0[4];
-	bool m_4;
-	bool m_5;
+	void enableShadowRender(bool b) { m_isEnabled = b; }
+	void enableShadowInvisible(bool b) { m_isInvisibleEnabled = b; }
+	void setFlag30(bool b) { m_30 = b; }
+	bool m_isEnabled;
+	bool m_isInvisibleEnabled;
 	char m_pad6[0x30 - 6];
 	bool m_30;
 	char m_pad31[3];
-	int m_state;                                        // +0x34
+	int m_type;                                         // +0x34
 };
 
 class W3DShadowManager
 {
 public:
-	Shadow *addShadow(Rva00778590RenderObj *robj, Rva00778590ShadowInfo *info, class Drawable *draw);
+	Shadow *addShadow(RenderObjClass *robj, Shadow::ShadowTypeInfo *info, class Drawable *draw);
 };
-extern W3DShadowManager *g_bfmeGlobQE;
+extern W3DShadowManager *TheW3DShadowManager;
 
-struct TerrainTracksRenderObjClass { char m_pad[0x14]; class Drawable *m_bound; };
+class TerrainTracksRenderObjClass { public: char m_pad[0x14]; class Drawable *m_bound; };
 class TerrainTracksRenderObjClassSystem
 {
 public:
-	TerrainTracksRenderObjClass *bindTrack(Rva00778590RenderObj *robj, float length, const char *a, const char *b, const char *c);
+	TerrainTracksRenderObjClass *bindTrack(RenderObjClass *robj, float length, const char *a, const char *b, const char *c);
 };
-extern TerrainTracksRenderObjClassSystem *g_Rva012F9D98;
+extern TerrainTracksRenderObjClassSystem *TheTerrainTracksRenderObjClassSystem;
 
-struct Rva00778590WritableGlobalData { char m_pad[0x218]; int m_timeOfDay; int m_21C; bool m_220; };
-extern Rva00778590WritableGlobalData *TheWritableGlobalData;
+struct BfmeGlobalData { char m_pad[0x218]; int m_timeOfDay; int m_21C; bool m_220; };
+extern BfmeGlobalData *TheWritableGlobalData;
 
 class Overridable
 {
@@ -284,12 +280,17 @@ public:
 	Overridable *m_nextOverride;
 };
 
-struct Rva00778590Template
+class ThingTemplate
 {
-	char m_pad0[0x4C];
-	AsciiString m_shadowTexture;                        // +0x4C
+public:
+	char m_pad0[0x20];
+	AsciiString m_name;                                 // +0x20
+	char m_pad24[0x4C - 0x24];
+	bool shadowHasColor() const { return m_shadowHasColor; }
+	const AsciiString &getShadowTextureName() const { return m_shadowTextureName; }
+	AsciiString m_shadowTextureName;                        // +0x4C
 	char m_pad50[0xC8 - 0x50];
-	unsigned int m_kindBits;                            // +0xC8
+	unsigned int m_kindof;                            // +0xC8
 	char m_padCC[0x3C8 - 0xCC];
 	float m_shadowSizeX;                                // +0x3C8
 	float m_shadowSizeY;
@@ -304,39 +305,39 @@ struct Rva00778590Template
 	bool m_shadowFlag48D;
 	bool m_shadowHasColor;                              // +0x48E
 	bool m_shadowFlag48F;
-	void bfmeFetch(int *opacity, int *fadeIn, int *a, int *fadeOut, int *b) const;
 	bool isKindOf(int bit) const
 	{
 		return ((const _STL::bitset<192> *)((char *)this + 0xC8))->test(bit);
 	}
 };
 
-struct Rva00778590ThingTemplate { char m_pad[0x20]; AsciiString m_name; };
+class Thing { public: const ThingTemplate *getTemplate() const; };
 
 class Drawable
 {
 public:
 	float getScale() const;
-	void setName(const AsciiString &name);
 	bool isDrawableEffectivelyHidden() const;
-	const Rva00778590ThingTemplate *getTemplate() const;
-	const struct Rva00778590Template *getTemplateRec() const
+	const ThingTemplate *getTemplateRec() const
 	{
 		if (!m_template)
 			return 0;
-		return (const struct Rva00778590Template *)m_template->getFinalOverride();
+		return (const ThingTemplate *)m_template->getFinalOverride();
 	}
 	char m_pad0[4];
 	Overridable *m_template;                            // +0x04
 	char m_pad8[0xA8 - 8];
+	bool testDrawableStatus(int m) const { return (m_status & m) != 0; }
+	int getFlagsA8() const { return m_A8; }
 	int m_A8;
 	char m_padAC[0x110 - 0xAC];
-	unsigned char m_110;
+	unsigned char m_status;
 	char m_pad111[0x240 - 0x111];
 	char m_240[0x264 - 0x240];
 	unsigned int m_264;
 	char m_pad268[0x2F0 - 0x268];
-	int m_timeOfDay;                                    // +0x2F0
+	int m_modelSeed;                                    // +0x2F0
+	int getModelSeed() const { return m_modelSeed; }
 };
 
 struct Rva007701C0Element
@@ -346,12 +347,13 @@ struct Rva007701C0Element
 	int m_word10;
 };
 
-struct Rva00778590Rec
+class S4Elem007746E0
 {
-	Rva00778590Rec();
-	Rva00778590Rec(const Rva00778590Rec &that);
-	~Rva00778590Rec();
-	Rva00778590Rec &operator=(const Rva00778590Rec &that);
+public:
+	S4Elem007746E0();
+	S4Elem007746E0(const S4Elem007746E0 &that);
+	~S4Elem007746E0();
+	S4Elem007746E0 &operator=(const S4Elem007746E0 &that);
 	_STL::string m_name;
 	_STL::string m_subName;
 	int m_18[3];
@@ -359,27 +361,27 @@ struct Rva00778590Rec
 	int m_28;
 };
 
-struct Rva00778590Bones { void **m_begin; void **m_end; };
-
 struct W3DModelDrawModuleData
 {
 	char m_pad0[0x30];
-	Rva00778590Bones m_bones;                           // +0x30
-	char m_pad38[0x3C - 0x38];
+	const _STL::vector<AsciiString> &bones() const { return m_extraPublicBones; }
+	_STL::vector<AsciiString> m_extraPublicBones;       // +0x30
 	AsciiString m_trackTexture;                         // +0x3C
 	int m_40;
 	AsciiString m_track44;
 	AsciiString m_track48;
 	char m_pad4C[0x6C - 0x4C];
-	_STL::vector<Rva00778590Rec> m_timeOfDayModels;     // +0x6C
+	_STL::vector<S4Elem007746E0> m_timeOfDayModels;     // +0x6C
 	_STL::vector<Rva007701C0Element> m_randomTextures;  // +0x78
-	Rva00778590Rec m_specialModel;                      // +0x84
+	S4Elem007746E0 m_specialModel;                      // +0x84
+	const S4Elem007746E0 &getSpecial() const { return m_specialModel; }
 	char m_padB0[0xFC - 0xB0];
 	bool m_FC;
 	bool m_FD;
 	bool m_FE;
 	bool m_FF;
 	char m_pad100[0x10C - 0x100];
+	bool getFlag130() const { return m_130; }
 	bool m_10C;
 	char m_pad10D[0x130 - 0x10D];
 	bool m_130;
@@ -387,13 +389,26 @@ struct W3DModelDrawModuleData
 	bool m_133;
 };
 
-struct Rva00778590State
+struct Rva00774AA0DrawableBones;
+
+// Callees that the ledger knows under neutral owner names.
+class Gen_007622C0 { public: AsciiString method() const; };
+class Gen_00762380 { public: AsciiString method(int seed) const; };
+class Gen_0013CE90 { public: void bfmeFetch(int *opacity, int *fadeIn, int *a, int *fadeOut, int *b) const; };
+class Rva00418B50Owner { public: void setName(const AsciiString &name); };
+class Cleanup0076B550 { public: void stopParticles(bool b); };
+class Rva007739F0Owner { public: AsciiString resolveModelVariant007739F0(const AsciiString &name); };
+class TextureSelection007781C0 { public: void collect(int count, _STL::vector<_STL::string> *originals, _STL::vector<_STL::string> *replacements, _STL::vector<int> *values); };
+class Rva0076CB10Owner { public: void run(); };
+class Rva0091FC90Reference;
+class Rva0091FC90Owner { public: void setReference(Rva0091FC90Reference *ref); };
+
+struct ModelConditionInfo
 {
-	AsciiString getModelName() const;
-	AsciiString getModelName(int timeOfDay) const;
 	char m_pad0[0x38];
 	bool m_38;
 	char m_pad39[3];
+	int d8() const { return m_shadowD8; }
 	AsciiString m_3C;
 	char m_pad40[0xB8 - 0x40];
 	unsigned short m_shadowType;                        // +0xB8
@@ -413,10 +428,10 @@ struct Rva00778590State
 	bool m_shadowFlagEC;
 	bool m_shadowHasColor;                              // +0xED
 	bool m_shadowFlagEE;
-	void validate(Rva00778590RenderObj *robj, float scale, Rva00778590Bones *bones, Rva00778590Template *rec, int timeOfDay) const;
+	void validateStuff(RenderObjClass *robj, float scale, const _STL::vector<AsciiString> &extraPublicBones, const ModelConditionInfo *recoilState, const Rva00774AA0DrawableBones &bones) const;
 };
 
-static bool turretNamesDiffer(const Rva00778590State *a, const Rva00778590State *b)
+static bool turretNamesDiffer(const ModelConditionInfo *a, const ModelConditionInfo *b)
 {
 	struct RetailModelConditionInfo
 	{
@@ -467,13 +482,16 @@ static inline bool rva00778590NamesDiffer(const AsciiString &a, const AsciiStrin
 {
 	return static_cast<const StringBase<char> &>(a).compare(static_cast<const StringBase<char> &>(b)) != 0;
 }
-extern void _Gen_0075FB90(const Rva00778590State *state, Rva00778590Template *rec, Rva00778590RenderObj *robj);
-extern Rva00778590RenderObj *Create_Render_Obj(const char *name, float scale, int color);
-extern Rva00778590RenderObj *Rva009004A0CreateRenderObject(const char *name, float scale, int color,
-	_STL::vector<_STL::string> *originals, _STL::vector<_STL::string> *replacements, _STL::vector<int> *values);
-extern Rva00778590RenderObj *Rva009016A0CreateRenderObject(const char *name, float scale, int color,
-	_STL::vector<_STL::string> *none, _STL::vector<_STL::string> *names, _STL::vector<_STL::string> *subNames, int extra);
-extern Rva00778590HAnim *Get_HAnim(const char *name);
+extern "C" void __cdecl Gen_0075FB90(void *state, void *recoilState, void *robj);
+extern RenderObjClass *Create_Render_Obj(const char *name, float scale, int color);
+class Rva009004A0Object;
+class Rva00900FF0VecOfVec;
+class Gen_ve_001f9520;
+extern Rva009004A0Object *Rva009004A0CreateRenderObject(const char *name, float scale, unsigned int color,
+	const Rva00900FF0VecOfVec &originals, const Rva00900FF0VecOfVec &replacements, const _STL::vector<Gen_ve_001f9520 *> &values);
+extern RenderObjClass *Rva009016A0(const char *name, float scale, int color,
+	_STL::vector<_STL::string> &none, _STL::vector<_STL::string> &names, _STL::vector<_STL::string> &subNames, int extra);
+extern HAnimClass *Get_HAnim(const char *name);
 
 class Rva00778590DrawInterface
 {
@@ -581,6 +599,7 @@ public:
 	virtual void slot0EC();
 	virtual void slot0F0();
 	Drawable *getDrawable() const { return m_drawable; }
+	const W3DModelDrawModuleData *getModuleData() const { return m_moduleData; }
 	W3DModelDrawModuleData *m_moduleData;
 	Drawable *m_drawable;
 };
@@ -588,17 +607,16 @@ public:
 class W3DModelDraw : public Rva00778590DrawModule, public Rva00778590DrawInterface
 {
 public:
-	bool rva00778590(const Rva00778590State *newState, bool force, Rva00778590Template *tmplRec);
-
-	void stopParticles(bool b);
-	void nukeCurrentRender(Rva00778590Matrix *xform);
-	AsciiString resolveModelVariant(const AsciiString &name);
-	void collect(int count, _STL::vector<_STL::string> *originals, _STL::vector<_STL::string> *replacements, _STL::vector<int> *values);
+	RenderObjClass *getRenderObject() const { return m_renderObject; }
 	void rva00769720();
-	void rebuildWeaponRecoilInfo(Rva00778590Template *rec);
-	void rva0076CB10();
+	virtual bool rva00778590(const ModelConditionInfo *newState, bool force, const ModelConditionInfo *recoilState);	// slot 61, +0xF4
 
-	const Rva00778590State *m_curState;                 // +0x10
+private:
+	void nukeCurrentRender(Matrix3D *xform);
+	void rebuildWeaponRecoilInfo(const ModelConditionInfo *state);
+public:
+
+	const ModelConditionInfo *m_curState;                 // +0x10
 	char m_pad14[0x24 - 0x14];
 	int m_hexColor;                                     // +0x24
 	char m_pad28[4];
@@ -607,13 +625,13 @@ public:
 	bool m_2E;
 	bool m_2F;
 	char m_pad30[4];
-	Rva00778590RenderObj *m_renderObject;               // +0x34
+	RenderObjClass *m_renderObject;               // +0x34
 	AsciiString m_38;                                   // +0x38
 	Shadow *m_shadow;                                   // +0x3C
 	char m_pad40[4];
 	TerrainTracksRenderObjClass *m_trackRenderObject;   // +0x44
 	char m_pad48[4];
-	_STL::vector<int> m_4C;                             // +0x4C
+	_STL::vector<ProductionPrerequisite> m_4C;                             // +0x4C
 	_STL::vector<int> m_58;                             // +0x58
 	char m_pad64[0xA0 - 0x64];
 	int m_A0;
@@ -623,30 +641,31 @@ public:
 	char m_pad148[0x171 - 0x148];
 	bool m_171;
 	char m_pad172[0x22C - 0x172];
-	void *m_22C;
+	Rva0091FC90Reference *m_22C;                        // +0x22C
 };
 
-bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva00778590Template *tmplRec)
+bool W3DModelDraw::rva00778590(const ModelConditionInfo *newState, bool force, const ModelConditionInfo *recoilState)
 {
-	if (m_moduleData->m_133 && m_A0 != 0)
+	const W3DModelDrawModuleData *md0 = getModuleData();
+	if (md0->m_133 && m_A0 != 0)
 		return false;
-	if (newState == 0)
+	if (!newState)
 		return false;
-
-	getDrawable()->setName(newState->m_3C);
-	bool changed = m_A0 != m_A4;
-	m_A0 = m_A4;
+	((Rva00418B50Owner *)getDrawable())->setName(newState->m_3C);
+	int a4 = m_A4;
+	bool changed = m_A0 != a4;
+	m_A0 = a4;
 	if (m_curState != 0 && m_curState == newState && !changed && !force)
 		return false;
 
-	if (!(m_drawable->m_110 & 8))
+	if (!getDrawable()->testDrawableStatus(8))
 		m_2C = true;
-	stopParticles(true);
-	_Gen_0075FB90(newState, tmplRec, m_renderObject);
+	((Cleanup0076B550 *)this)->stopParticles(true);
+	Gen_0075FB90((void *)newState, (void *)recoilState, m_renderObject);
 
 	AsciiString modelName;
 	bool rebuild = m_curState == 0
-		|| rva00778590NamesDiffer(newState->getModelName(), m_curState->getModelName())
+		|| rva00778590NamesDiffer(((const Gen_007622C0 *)newState)->method(), ((const Gen_007622C0 *)m_curState)->method())
 		|| changed
 		|| turretNamesDiffer(newState, m_curState)
 		|| force;
@@ -660,46 +679,48 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 		if (m_renderObject != 0)
 			wasHidden = m_renderObject->slot18C() != 0;
 
-		Rva00778590Matrix transform;
+		Matrix3D transform;
 		nukeCurrentRender(&transform);
 
-		Drawable *draw = m_drawable;
-		modelName = resolveModelVariant(newState->getModelName(draw->m_timeOfDay));
+		Drawable *draw = getDrawable();
+		modelName = ((Rva007739F0Owner *)this)->resolveModelVariant007739F0(((const Gen_00762380 *)newState)->method(draw->getModelSeed()));
 
-		int randomTextureCount = m_moduleData->m_randomTextures.size();
+		int randomTextureCount = getModuleData()->m_randomTextures.size();
 		int timeOfDayCount = m_moduleData->m_timeOfDayModels.size();
 		m_38 = "";
 
-		if ((newState->getModelName(draw->m_timeOfDay)).isEmpty())
+		if ((((const Gen_00762380 *)newState)->method(draw->getModelSeed())).isEmpty())
 		{
 			m_renderObject = 0;
 		}
-		else if ((m_drawable->m_264 & 0x200000) && !m_moduleData->m_specialModel.m_name.empty())
+		else if ((getDrawable()->m_264 & 0x200000) && !m_moduleData->m_specialModel.m_name.empty())
 		{
 			_STL::vector<_STL::string> names;
 			_STL::vector<_STL::string> subNames;
 			_STL::vector<_STL::string> none;
-			Rva00778590Rec rec(m_moduleData->m_specialModel);
+			S4Elem007746E0 rec(getModuleData()->getSpecial());
 			m_38 = rec.m_name.c_str();
 			names.push_back(rec.m_name.c_str());
 			subNames.push_back(rec.m_subName.c_str());
-			m_renderObject = Rva009016A0CreateRenderObject(modelName.str(), draw->getScale(), m_hexColor, &none, &names, &subNames, rec.m_28);
+			m_renderObject = Rva009016A0(modelName.str(), draw->getScale(), m_hexColor, none, names, subNames, rec.m_28);
 		}
 		else if (randomTextureCount != 0)
 		{
 			_STL::vector<_STL::string> replacements;
 			_STL::vector<_STL::string> originals;
 			_STL::vector<int> values;
-			collect(0xff, &originals, &replacements, &values);
-			m_renderObject = Rva009004A0CreateRenderObject(modelName.str(), draw->getScale(), m_hexColor, &originals, &replacements, &values);
+			((TextureSelection007781C0 *)this)->collect(0xff, &originals, &replacements, &values);
+			m_renderObject = (RenderObjClass *)Rva009004A0CreateRenderObject(modelName.str(), draw->getScale(), m_hexColor,
+				reinterpret_cast<const Rva00900FF0VecOfVec &>(originals), reinterpret_cast<const Rva00900FF0VecOfVec &>(replacements),
+				reinterpret_cast<const _STL::vector<Gen_ve_001f9520 *> &>(values));
 		}
 		else if (timeOfDayCount > 0)
 		{
 			bool found = false;
-			Rva00778590Rec rec;
-			for (const Rva00778590Rec *it = m_moduleData->m_timeOfDayModels.begin(); it != m_moduleData->m_timeOfDayModels.end(); ++it)
+			S4Elem007746E0 rec;
+			for (const S4Elem007746E0 *it = getModuleData()->m_timeOfDayModels.begin(); it != getModuleData()->m_timeOfDayModels.end(); ++it)
 			{
-				Rva00778590Rec cur(*it);
+				S4Elem007746E0 cur(*it);
 				if (TheWritableGlobalData->m_timeOfDay == cur.m_timeOfDay)
 				{
 					found = true;
@@ -714,7 +735,7 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 			names.push_back(rec.m_name.c_str());
 			subNames.push_back(rec.m_subName.c_str());
 			if (found)
-				m_renderObject = Rva009016A0CreateRenderObject(modelName.str(), draw->getScale(), m_hexColor, &none, &names, &subNames, rec.m_28);
+				m_renderObject = Rva009016A0(modelName.str(), draw->getScale(), m_hexColor, none, names, subNames, rec.m_28);
 			else
 				m_renderObject = Create_Render_Obj(modelName.str(), draw->getScale(), m_hexColor);
 		}
@@ -725,45 +746,46 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 			{
 				_bfme_debugRecordCallsite(1);
 				TheBfmeAwakenDebug->begin();
-				(*TheBfmeAwakenDebug->stream(0, 0) << "Unable to create render object " << modelName
-					<< " for " << draw->getTemplate()->m_name << "\n").flush(2);
+				(*TheBfmeAwakenDebug->stream(0, 0) << "ASSET ERROR: Model " << modelName
+					<< " not found in drawable " << ((const Thing *)draw)->getTemplate()->m_name << "!").flush(2);
 			}
 		}
 
 		if (m_renderObject != 0)
 		{
-			m_boneNames.erase(m_boneNames.begin(), m_boneNames.end());
+			m_boneNames.clear();
 			for (int i = 0; i < m_renderObject->Get_Num_Bones(); ++i)
 			{
 				const char *boneName = m_renderObject->Get_Bone_Name(i);
-				if (boneName != 0 && _strnicmp(boneName, "FXBN", 4) == 0)
+				if (boneName != 0 && _strnicmp(boneName, "BAT_", 4) == 0)
 					m_boneNames.push_back(_STL::string(boneName));
 			}
 		}
 
 		rva00769720();
-		newState->validate(m_renderObject, draw->getScale(), &m_moduleData->m_bones, tmplRec, draw->m_timeOfDay);
-		rebuildWeaponRecoilInfo(tmplRec);
+		newState->validateStuff(m_renderObject, draw->getScale(), getModuleData()->bones(), recoilState,
+			*reinterpret_cast<const Rva00774AA0DrawableBones *>(draw->getModelSeed()));
+		rebuildWeaponRecoilInfo(recoilState);
 
-		const Rva00778590Template *thingTmpl = draw->getTemplateRec();
+		const ThingTemplate *const thingTmpl = draw->getTemplateRec();
 		if (thingTmpl != 0 && m_renderObject != 0 && (thingTmpl->isKindOf(8) || thingTmpl->isKindOf(10)))
 			m_renderObject->slot1C0(1);
 
-		if (m_renderObject != 0 && TheWritableGlobalData->m_220 && m_trackRenderObject == 0 && g_Rva012F9D98 != 0
+		RenderObjClass *tr = m_renderObject;
+		if (tr != 0 && TheWritableGlobalData->m_220 && m_trackRenderObject == 0 && TheTerrainTracksRenderObjClassSystem != 0
 			&& !m_moduleData->m_trackTexture.isEmpty())
 		{
-			m_trackRenderObject = g_Rva012F9D98->bindTrack(m_renderObject, 10.0f, m_moduleData->m_trackTexture.str(),
-				m_moduleData->m_track44.str(), m_moduleData->m_track48.str());
+			m_trackRenderObject = TheTerrainTracksRenderObjClassSystem->bindTrack(tr, 10.0f, m_moduleData->m_trackTexture.str(), m_moduleData->m_track44.str(), m_moduleData->m_track48.str());
 			if (m_trackRenderObject != 0)
 				m_trackRenderObject->m_bound = draw;
 		}
 
-		if (newState->m_shadowType != 0)
+		if (newState && newState->m_shadowType != 0) 
 		{
-			if (m_renderObject != 0 && g_bfmeGlobQE != 0 && !m_moduleData->m_FF)
+			if (m_renderObject != 0 && TheW3DShadowManager != 0 && !getModuleData()->m_FF)
 			{
-				Rva00778590ShadowInfo info;
-				strcpy(info.m_name, newState->m_shadowTexture.str());
+				Shadow::ShadowTypeInfo info;
+				{ const AsciiString &tx = newState->m_shadowTexture; strcpy(info.m_name, tx.str()); }
 				info.m_type = newState->m_shadowType;
 				info.m_allowUpdates = false;
 				info.m_allowWorldAlign = true;
@@ -774,32 +796,32 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 				info.m_sizeX2 = newState->m_shadowSizeX2;
 				info.m_sizeY2 = newState->m_shadowSizeY2;
 				info.m_flagA0 = newState->m_shadowFlagEC;
-				m_shadow = g_bfmeGlobQE->addShadow(m_renderObject, &info, draw);
+				m_shadow = TheW3DShadowManager->addShadow(m_renderObject, &info, draw);
 				if (m_shadow != 0)
 				{
-					m_shadow->m_5 = m_2D;
-					m_shadow->m_4 = m_2E && !m_2F;
-					m_shadow->m_30 = newState->m_shadowFlagEE;
-					if (newState->m_shadowHasColor)
-						m_shadow->bfmeSetABK(m_hexColor);
-					if (m_shadow->isEither())
+					m_shadow->enableShadowInvisible(m_2D);
+					m_shadow->enableShadowRender(m_2E && !m_2F);
+					m_shadow->setFlag30(newState->m_shadowFlagEE);
+					if (newState->m_shadowHasColor != false)
+						m_shadow->setColor(m_hexColor);
+					if ((unsigned char)((const Rva0075AF00 *)m_shadow)->isEither())
 					{
 						m_shadow->setOpacity(newState->m_shadowOpacity);
-						m_shadow->setOpacityFade(0, -1, newState->m_shadowOpacity, (int)(newState->m_shadowFadeIn * 30.0f),
-							newState->m_shadowD8, -1, (int)(newState->m_shadowFadeOut * 30.0f), newState->m_shadowE0);
+						m_shadow->setOpacityFade(0, -1, newState->m_shadowOpacity, (int)(newState->m_shadowFadeIn * 0.03f),
+							newState->m_shadowD8, -1, (int)(newState->m_shadowFadeOut * 0.03f), newState->m_shadowE0);
 					}
 					else
-						m_shadow->setOpacity(newState->m_shadowD8);
+						m_shadow->setOpacity(newState->d8());
 				}
 			}
 		}
 		else
 		{
-			Rva00778590RenderObj *robj = m_renderObject;
-			if (robj != 0 && g_bfmeGlobQE != 0 && thingTmpl != 0 && thingTmpl->m_shadowType != 0 && !m_moduleData->m_FF)
+			RenderObjClass *robj = m_renderObject;
+			if (m_renderObject != 0 && TheW3DShadowManager != 0 && thingTmpl != 0 && thingTmpl->m_shadowType != 0 && !m_moduleData->m_FF)
 			{
-				Rva00778590ShadowInfo info;
-				strcpy(info.m_name, thingTmpl->m_shadowTexture.str());
+				Shadow::ShadowTypeInfo info;
+				{ const AsciiString &tx = thingTmpl->getShadowTextureName(); strcpy(info.m_name, tx.str()); }
 				info.m_type = thingTmpl->m_shadowType;
 				info.m_allowUpdates = false;
 				info.m_allowWorldAlign = true;
@@ -810,22 +832,22 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 				info.m_sizeX2 = thingTmpl->m_shadowSizeX2;
 				info.m_sizeY2 = thingTmpl->m_shadowSizeY2;
 				info.m_flagA0 = thingTmpl->m_shadowFlag48D;
-				m_shadow = g_bfmeGlobQE->addShadow(robj, &info, draw);
+				m_shadow = TheW3DShadowManager->addShadow(robj, &info, draw);
 				if (m_shadow != 0)
 				{
-					m_shadow->m_5 = m_2D;
-					m_shadow->m_4 = m_2E && !m_2F;
-					m_shadow->m_30 = thingTmpl->m_shadowFlag48F;
-					if (thingTmpl->m_shadowHasColor)
-						m_shadow->bfmeSetABK(m_hexColor);
+					m_shadow->enableShadowInvisible(m_2D);
+					m_shadow->enableShadowRender(m_2E && !m_2F);
+					m_shadow->setFlag30(thingTmpl->m_shadowFlag48F);
+					if (thingTmpl->shadowHasColor())
+						m_shadow->setColor(m_hexColor);
 					int opacity, d8, e0;
 					int fadeIn, fadeOut;
-					thingTmpl->bfmeFetch(&opacity, &fadeIn, &d8, &fadeOut, &e0);
-					if (m_shadow->isEither())
+					((const Gen_0013CE90 *)thingTmpl)->bfmeFetch(&opacity, &fadeIn, &d8, &fadeOut, &e0);
+					if ((unsigned char)((const Rva0075AF00 *)m_shadow)->isEither())
 					{
 						m_shadow->setOpacity(opacity);
-						m_shadow->setOpacityFade(0, -1, opacity, (int)(*(float *)&fadeIn * 30.0f),
-							d8, -1, (int)(*(float *)&fadeOut * 30.0f), e0);
+						m_shadow->setOpacityFade(0, -1, opacity, (int)(*(float *)&fadeIn * 0.03f),
+							d8, -1, (int)(*(float *)&fadeOut * 0.03f), e0);
 					}
 					else
 						m_shadow->setOpacity(d8);
@@ -833,26 +855,30 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 			}
 		}
 
-		if (m_renderObject != 0 && thingTmpl != 0)
+		if (m_renderObject && thingTmpl)
 		{
-			if (m_moduleData->m_FC)
+			if (getModuleData()->m_FC)
+			{
 				m_renderObject->slot1C8(1);
-			m_renderObject->slot1D0(m_moduleData->m_FD);
-			rva0076CB10();
-			m_renderObject->slot1A8(m_moduleData->m_130);
-			g_bfmeGlobPB->Add_Render_Object(m_renderObject);
+				m_renderObject->slot1D0(getModuleData()->m_FD);
+			}
+			((Rva0076CB10Owner *)this)->run();
+			getRenderObject()->slot1A8(getModuleData()->getFlag130());
+			W3DDisplay::m_3DScene->Add_Render_Object(m_renderObject);
 			m_renderObject->slot154(draw->m_240, 0);
-			slot044(draw->m_A8);
+			slot044(draw->getFlagsA8());
 			if (draw->isDrawableEffectivelyHidden() || wasHidden)
+			{
 				slot038(1);
-			m_2E = false;
+				m_2E = false;
+			}
 			m_renderObject->Set_Transform(transform);
 			slot0F0();
-			if (m_moduleData->m_10C)
+			if (getModuleData()->m_10C)
 			{
 				AsciiString animName;
 				animName.format(AsciiString("%s.%s"), modelName.str(), modelName.str());
-				Rva00778590HAnim *anim = Get_HAnim(animName.str());
+				HAnimClass *anim = Get_HAnim(animName.str());
 				if (anim != 0)
 				{
 					m_renderObject->Set_Animation(anim, 0.0f, 1);
@@ -863,14 +889,15 @@ bool W3DModelDraw::rva00778590(const Rva00778590State *newState, bool force, Rva
 	}
 	else
 	{
-		newState->validate(m_renderObject, m_drawable->getScale(), &m_moduleData->m_bones, tmplRec, m_drawable->m_timeOfDay);
+		newState->validateStuff(m_renderObject, m_drawable->getScale(), getModuleData()->bones(), recoilState,
+			*reinterpret_cast<const Rva00774AA0DrawableBones *>(m_drawable->getModelSeed()));
 	}
 
 	m_171 = true;
 	m_curState = newState;
-	if (m_4C.begin() != m_4C.end() && m_58.begin() != m_58.end())
+	if (!m_4C.empty() && !m_58.empty())
 		ifc070();
 	if (m_renderObject != 0 && m_22C != 0)
-		m_renderObject->setReference(m_22C);
+		((Rva0091FC90Owner *)m_renderObject)->setReference(m_22C);
 	return true;
 }

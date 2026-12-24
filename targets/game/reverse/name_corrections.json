@@ -22770,5 +22770,25 @@
   "after_sha256": "1dd16742fc9779965e9418acaa19b5fa4ff8e2f47b67475a224937fd21a8a25c",
   "evidence": "targets/game/reverse/identity_evidence/003fd7d0-computepointonpath-locomotor-parameter.md",
   "reason": "The parameter type follows the pinned name on the thunk 0x00008A9E that the matched callers link against. The spelling with Locomotor is refused by the thunk table. The body still calls Locomotor::getPreferredHeight."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00778590.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawRva00778590.cpp",
+  "old_name": "Debug",
+  "new_name": "BfmeAwakenDebug",
+  "before_sha256": "6e4d927a7eaa1c960ccb4dda7b17096d42efc30dd4516ad4c308aa32d3144a4f",
+  "after_sha256": "8841810d445a01d0348615039b5bbf37796d6cd51b25f733af5d9352658f6084",
+  "evidence": "targets/game/reverse/identity_evidence/00778590-model-state-names.md",
+  "reason": "ledger spelling of the awaken debug global class and of the C helper symbol"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00778590.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawRva00778590.cpp",
+  "old_name": "_Gen_0075FB90",
+  "new_name": "Gen_0075FB90",
+  "before_sha256": "6e4d927a7eaa1c960ccb4dda7b17096d42efc30dd4516ad4c308aa32d3144a4f",
+  "after_sha256": "8841810d445a01d0348615039b5bbf37796d6cd51b25f733af5d9352658f6084",
+  "evidence": "targets/game/reverse/identity_evidence/00778590-model-state-names.md",
+  "reason": "ledger spelling of the awaken debug global class and of the C helper symbol"
  }
 ]
