@@ -59847,7 +59847,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?isMouseLocked@View@@UAE_NXZ,,0x007460A0,7,game/GameEngine/Source/GameClient/W3DViewIsMouseLockedBfme.cpp,matched,Parent actual W3DView vtableVA11217A0 slot152 verified through ILT; full raw boundary and shipped virtual API; previously unclaimed real body
 ?isMultiPlayer@GameInfo@@QAE_NXZ,,0x0061EAE0,69,game/GameEngine/Source/GameNetwork/GameInfo.cpp,matched,byte-scan placement; unique
 ?isMultiplayer@RecorderClass@@QAE_NXZ,,0x00097800,103,game/GameEngine/Source/Common/System/Recorder_isMultiplayer.cpp,matched,
-?isMusicAlreadyLoaded@AudioManager@@UBE_NXZ,,0x006AC1A0,456,game/GameEngine/Source/Common/Audio/AudioManager_isMusicAlreadyLoadedMethodThunk.cpp,matched,Exact 456B GameEngine::init vtbl+0x138; queue RVA 0xFB32D misplaced; C++ blocked AudioManager hash @+0x70 vs ZH +0x40
 ?isMuted@GameSlot@@QBE_NXZ,,0x004C3140,4,game/GameEngine/Source/GameNetwork/SkirmishGameInfo_xfer.cpp,matched,icf-scan;model=claude-opus-5-5;host=GreatFaram
 ?isNearlyZero@@YA_NM@Z,,0x001B4140,28,game/GameEngine/Source/GameLogic/Object/Locomotor.cpp,matched,
 ?isNegative@Rva00489380@@QBECXZ,,0x00489380,9,game/GameEngine/Source/Common/Bfme/Rva00489380Negative.cpp,matched,
@@ -173478,3 +173477,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?getCommandList@NetPacket@@QAEPAVNetCommandList@@XZ,,0x00680980,1380,game/GameEngine/Source/GameNetwork/NetPacket_getCommandList.cpp,matched,NetPacket::getCommandList; parses the tagged fields of a packet into a command list; replaces the byte dump;model=claude-opus-5-6;host=vm
 ?triggerAbilityEffect@SpecialAbilityUpdate@@MAEXXZ,,0x002A9850,2403,game/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdate_triggerAbilityEffect.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/002a9850-specialabilityupdate-triggerabilityeffect.md;[BFME 2 donor] SpecialAbilityUpdate::triggerAbilityEffect; ilt_oracle CONFIRMS the name; Zero Hour frame with the Open BFME 2 grab cases;model=claude-opus-5-6;host=vm
 ?populateBuddyGames@@YAXXZ,,0x0062CCE0,551,game/GameEngine/Source/GameNetwork/GameSpy/LobbyUtils_populateBuddyGames.cpp,matched,Zero Hour body; replaces a byte dump;model=claude-opus-5-6;host=vm
+?isMusicAlreadyLoaded@AudioManager@@UBE_NXZ,,0x006AC1A0,456,game/GameEngine/Source/Common/Audio/AudioManager_isMusicAlreadyLoaded.cpp,matched,Zero Hour body with counted event infos; replaces a byte dump;model=claude-opus-5-6;host=vm
