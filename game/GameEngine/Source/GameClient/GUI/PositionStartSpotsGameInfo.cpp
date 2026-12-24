@@ -6,7 +6,7 @@
 template <typename T>
 class StringBase
 {
-protected:
+private:
 	StringBase( const StringBase<T> &that );
 
 public:
