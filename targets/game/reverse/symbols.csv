@@ -16864,7 +16864,6 @@ name,address,notes
 ?applyFirst@Rva002D9510Target@@QAEXPAVRva002D9510Value@@@Z,0x00031F75,address-derived first target updater called by retail 0x002D9510
 ?applyMemberFormationState@Rva002459D0Owner@@AAEXPAVObject@@@Z,0x0000EFA2,retail formation-state helper ILT called by 0x002459D0
 ?applyModelCondition_002FDEF0@@YAXPAVObject@@H_N@Z,0x002FDEF0,TU-local outlined helper for the exact TEAM_SET_MODELCONDITION body; reconstruction alias; not historical identity
-?applyMotiveForce@PhysicsBehavior@@QAEXPBUCoord3D@@@Z,0x0002A284,ILT thunk to PhysicsBehavior::applyMotiveForce at 0x0029AC40
 ?applyNamed@ScriptEngine@@QAEXPAX0@Z,0x00340F10,ScriptEngine named-apply callee of walkNamed
 ?applyOwner@Rva003BF540@@QAEXPAVGen003BD7D0Node@@@Z,0x00025798,Reviewed ILT to3BF190 full444B receives node from same-owner find and handles null
 ?applyPacket@Rva0015A190Owner@@QAEXPAURva0015A190Packet@@H@Z,0x00048C43,ILT to 0x00159AD0 from applyOrFallback 0x0015A190
@@ -87996,6 +87995,7 @@ name,address,notes
 ?rva0028D0C0@@YAHXZ,0x0028D0C0,DestroyEnvironmentUpdate spawn helper returns object id
 ?rva0029A150@PhysicsBehavior@@QAEEHM@Z,0x0029A150,address-derived Bezier helper; retail PhysicsBehavior caller 0x0029AB10 has ecx=this and pushes float strength then int option; callee reads floating argument at esp+8 and returns ret8 at 0x0029A4EF
 ?rva0029A6A0@PhysicsBehavior@@QAEX_N@Z,0x0000D81E,pin at the ILT (jumps to the gen_asm dump 0x0029A6A0 ?d_0029a6a0 196 B with no proven identity); address-derived thiscall(Bool) on m_physics proven by the caller 0x001C7CF0 at +0x83 (push 1; mov ecx edi; call ILT 0x0000D81E); body is the gen_asm dump ?d_0029a6a0 (196 B) with no proven identity
+?rva0029AC40@PhysicsBehavior@@QAEXPBUCoord3D@@@Z,0x0002A284,ILT thunk to the physics force body at 0x0029AC40; the thunk table contradicts applyMotiveForce so the name is its address
 ?rva0029B350@PhysicsBehavior@@QAEX_N@Z,0x0029B350,address-derived body; caller 0x0029B4E0+0x1A2 routes through ILT 0x00023C0E with same primary this and bool false; callee calls matched PhysicsBehavior rva0029B120 with unchanged this and returns ret4
 ?rva002AD670@StealthUpdate@@QAE?AW4UpdateSleepTime@@XZ,0x002AD670,complete helper and wrapper prove primary StealthUpdate receiver zero stack arguments and dword sleep return; evidence=targets/game/reverse/identity_evidence/002adfb0-stealth-wrapper.md
 ?rva002BDBF0@GiantBirdFollowPathState@@QAE_NXZ,0x002BDBF0,Address-qualified helper called by vtable-proven GiantBirdFollowPathState update; ILT24884 to312B body; state+1C owner and AL boolean return with ret at2BDD27 independently verified

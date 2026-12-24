@@ -17,7 +17,7 @@
 // OpenContain::getPassengerBoneName, Object::getMultiLogicalBonePosition /
 // getSingleLogicalBonePosition, Thing::setPosition, GetGameLogicRandomValue,
 // PhysicsBehavior::rva0029A6A0 (0x0000D81E), Object::notifyModelConditionChanged
-// (0x0002191D), PhysicsBehavior::applyMotiveForce (0x0002A284), Object::kill
+// (0x0002191D), PhysicsBehavior::rva0029AC40 (0x0002A284), Object::kill
 // (0x00014506)).  Shape of the nested walk from the matched sibling
 // Rva0024C940ProcessNestedRiders.cpp (same slots 26 and 59 on the rider's
 // contain).
@@ -85,7 +85,7 @@ class PhysicsBehavior
 {
 public:
 	void rva0029A6A0(bool);
-	void applyMotiveForce(const Coord3D *force);
+	void rva0029AC40(const Coord3D *force);
 };
 
 class Rva0024C530Result;
@@ -240,7 +240,7 @@ void Rva0024C530Owner::rva0024C530(void)
 					rider->m_modelConditionFlags.set(120);
 					rider->notifyModelConditionChanged();
 				}
-				physics->applyMotiveForce(&force);
+				physics->rva0029AC40(&force);
 			}
 			rider->kill((DamageType)8, (DeathType)0);
 			++boneIndex;

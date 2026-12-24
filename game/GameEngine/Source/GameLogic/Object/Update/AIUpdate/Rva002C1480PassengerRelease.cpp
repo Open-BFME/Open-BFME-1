@@ -17,7 +17,7 @@ enum ObjectStatusTypes { RVA002C1480_STATUS_59 = 59 };
 #include "../../../../GameClient/FXListRetail.h"
 class PhysicsBehavior {
 public:
-    void applyMotiveForce(const Coord3D *);
+    void rva0029AC40(const Coord3D *);
     void rva0029A6A0(bool);
     char m_prefix00[0x5f];
     bool m_flag5f;
@@ -133,7 +133,7 @@ void Rva002C1480Owner::method()
             force.x = direction.x;
             force.y = direction.y;
             force.z = -6.0f;
-            physics->applyMotiveForce(&force);
+            physics->rva0029AC40(&force);
             physics->rva0029A6A0(true);
             if (data->m_fx80)
                 FXList::doFXObj(data->m_fx80, passenger, object);
