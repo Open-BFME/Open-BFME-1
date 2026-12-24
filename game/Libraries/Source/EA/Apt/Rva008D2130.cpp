@@ -31,7 +31,11 @@ public:
  void *m_bfme04;
 };
 struct Rva008D2130Table { unsigned m_00,m_04; BfmeA1227 m_08; };
-struct Rva008D2130List { BfmeThingBE *m_00; int m_04; };
+struct Rva008D2130List {
+ void rva008BDE60(BfmeThingBE *value,Rva0089C860State *temporary,Rva0089C860State *previous);
+ BfmeThingBE *m_00;
+ int m_04;
+};
 struct BfmeCounter8C5700 {
  char m_reserved[0x0c];
  Rva008D2130Table *m_0c;
@@ -52,15 +56,8 @@ class BfmeNode1236List {
 public:
  void bfmeProcess1236(void *walk,void *owner,int frame);
 };
-extern void d_008bde60();
 static __forceinline void Rva008D2130Dispatch(BfmeA1227 *frames,Rva008D2130List *list,BfmeThingCBC *owner,int index) {
  ((BfmeNode1236List *)frames)->bfmeProcess1236(list,owner,index);
-}
-static __forceinline void Rva008D2130Merge(Rva008D2130List *list,BfmeThingBE *value,Rva0089C860State *temporary,Rva0089C860State *previous) {
- typedef void (Rva008D2130List::*Call)(BfmeThingBE *,Rva0089C860State *,Rva0089C860State *);
- union { void (*raw)(); Call member; } f;
- f.raw=d_008bde60;
- (list->*f.member)(value,temporary,previous);
 }
 void BfmeThingCBC::bfmeStepCBC(int count) {
  BfmeCounter8C5700 *counter=m_counter;
@@ -81,7 +78,7 @@ void BfmeThingCBC::bfmeStepCBC(int count) {
   counter->m_count=count;
   ((Gen_008bd6a0 *)&counter->m_24)->m(old);
   counter->m_10=previous;
-  Rva008D2130Merge(&counter->m_24,replacement,temporary,previous);
+  counter->m_24.rva008BDE60(replacement,temporary,previous);
  }
  counter->m_24.m_04=counter->m_count;
  counter->m_0c->m_08.bfmeDump1227(this,counter->m_count);

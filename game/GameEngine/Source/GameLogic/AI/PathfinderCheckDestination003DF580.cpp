@@ -1,64 +1,43 @@
-// ?d_003df580@@YAXXZ
-// partial score=0.5594 date=2026-09-28
-// ?d_003df580@@YAXXZ
-// partial score=0.5594 date=2026-09-28 model=opus-5.5
-// probe symbol: ?rva003DF580@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_NPAH2@Z
-// NAME: opaque on purpose.  The literal at 0x010EEA60 ("Pathfinder::CheckDestination
-// called with ...") names this body's role, but 0x003DD7A0 already holds the
-// six-argument ?checkDestination@Pathfinder@@ (ZH twin plus a matched caller in
-// PathfindAdjustDeab0.cpp), and nothing independent shows BFME kept two C++
-// overloads of that name (multi_name.py lists neither address as multiply
-// claimed; no caller or vtable spells an 8-argument checkDestination).  So the
-// method keeps the address token until an overload is proven.
 // cl: /DNDEBUG /MD
 //
-// Retail 0x003DF580, 2029 bytes, ret 0x20: the BFME Pathfinder::CheckDestination
-// (string 0x010EEA60 "Pathfinder::CheckDestination called with: obj=%s(%d),
-// cell=%d,%d, layer=%d, iRadius=%d, centerInCell=%s").  Fresh rewrite from the
-// retail instructions over the Zero Hour checkDestination twin
-// (AIPathfind.cpp:4924) with every BFME log string decoded:
-//  - horde (template+D4 bit12) / path-through-infantry (D4 bit28) prologue
-//    sets ursurpAllyGoalCells [esp+12] and canPathThroughInfantry [esp+13];
-//  - the horde ground case builds pos=(cell+0.5)*10, pos.z = TerrainLogic
-//    vslot7 getLayerHeight(x,y,LAYER_GROUND,NULL,true) and asks vslot47(&pos)
-//    ("narrow passage area");
-//  - D0 bit25 + C8 bit8 off-ground forces radius 1 / centre false;
-//  - j_00010ea1 true ("human controlled") range-checks m_logicalExtent (+24);
-//  - arg7 counts allied goal cells, arg8 skips the unit lookup.
-// The override walker body is visible in the TU (noinline, pinned name
-// ?friend_getFinalOverride@BfmeOverridable@@QAEPAV1@XZ -> ILT 0x22BB) so the
-// flag/logger stay cached in BL/EBP across it exactly as retail does; the
-// template pointer is read volatile because retail re-reads it each time.
-// OFF THE MAP is the else of if(cell), as in ZH, which puts its tail last.
-// The two IMPASSABLE tests (5, then 6) are separate ifs with the same log so
-// the merged tail lands after CELL_CLIFF as in retail (a 5||6 test put it last).
-// The logical-extent range check is an inline IRegion2D::contains(x0,x1,y0,y1)
-// with its own this, which reproduces retail's reload of this into EDX at +2CC
-// (1025 -> 874 differing).
-// Remaining (5 structural diffs, 2019 vs 2029 bytes, 874 differing): +264
-// radius/centre load order; +3A7 retail reloads TheCRCParameterCheck for the BEGIN-iteration log;
-// +44C this-copy register choice in inlined getCell; the +3E7 loop-alignment
-// jmp/pad only follows from the earlier size deficit.
-typedef int Int;
-typedef bool Bool;
-typedef float Real;
+// Retail 0x003DF580 (2029 bytes, ret 0x20): the Pathfinder destination test
+// behind the matched six-argument wrapper at 0x003E6E90. The trace string at
+// 0x010EEA60 calls it "Pathfinder::CheckDestination"; the member keeps its
+// address name because 0x003DD7A0 already holds checkDestination and nothing
+// shows BFME kept two overloads of that name.
+//
+// It is the Zero Hour checkDestination cell walk plus the BFME rules: horde
+// objects (template +D4 bit 12) use radius 1 off the ground layer and in narrow
+// passages, "path through infantry" objects (+D4 bit 28) may pass infantry,
+// human controlled objects must stay in the logical extent, argument seven
+// counts allied goal cells and argument eight skips the unit lookup.
+//
+// The override walker has a visible body, as in retail's pathfinder TU, so the
+// trace flag and sink stay in registers across it. The "BEGIN cell iteration"
+// trace reads the sink again for the call instead of reusing the tested value;
+// naming that read bfmeRetailCritterDesyncSink (the same global) reproduces it.
+#include "../../../Include/Common/ScalarTypes.h"
 typedef unsigned int ObjectID;
 
 const ObjectID INVALID_ID = 0;
 
-struct ICoord2D { Int x, y; };
+#include "../../../../Libraries/Include/Lib/ICoord2D.h"
+// isInRegion and has stay declared: register choice in the big body follows the
+// number of members declared here (either one alone differs by two loads).
 struct IRegion2D { ICoord2D lo, hi;
 	Bool isInRegion(Int x, Int y) const { return x >= lo.x && x <= hi.x && y >= lo.y && y <= hi.y; }
-	Bool contains(Int x0, Int x1, Int y0, Int y1) const { return !(x0 < lo.x || x1 > hi.x || y0 < lo.y || y1 > hi.y); }
+	__forceinline Bool has(Int x, Int y) const { return x >= lo.x && x <= hi.x && y >= lo.y && y <= hi.y; }
+	Bool contains(Int x0, Int x1, Int y0, Int y1) const { return x0 >= lo.x && x1 <= hi.x && y0 >= lo.y && y1 <= hi.y; }
 };
-struct Coord3D { Real x, y, z; };
+#include "../../../../Libraries/Include/Lib/Coord3D.h"
 
-enum PathfindLayerEnum { LAYER_INVALID = 0, LAYER_GROUND = 1, LAYER_LAST = 15 };
+#include "../../../Include/Common/Enums/PathfindLayerEnum.h"
 enum Relationship { ENEMIES = 0, NEUTRAL = 1, ALLIES = 2 };
 
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 extern bool Glo012F0239;
+extern "C" void *bfmeRetailCritterDesyncSink;
 extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *, const char *, ...);
 
 #define CHECKDEST_LOG(args) \
@@ -79,21 +58,21 @@ template<class P> __forceinline P rva003DF580Pmf(void (*f)())
 }
 #define RVA003DF580_CALL(T,obj,fn) (((Rva003DF580Call*)(obj))->*rva003DF580Pmf<T>(fn))
 
-class BfmeOverridable
+class Overridable
 {
 public:
-	__declspec(noinline) BfmeOverridable *friend_getFinalOverride();
+	__declspec(noinline) const Overridable *getFinalOverride() const;
 	Int m_unknown00;
-	BfmeOverridable *m_override;
+	Overridable *m_override;
 };
-BfmeOverridable *BfmeOverridable::friend_getFinalOverride()
+inline const Overridable *Overridable::getFinalOverride() const
 {
-	if (m_override) return m_override->friend_getFinalOverride();
+	if (m_override) return m_override->getFinalOverride();
 	return this;
 }
 
 struct Rva003DF580AsciiData { char m_pad[8]; char m_chars[1]; };
-struct Rva003DF580Template : public BfmeOverridable
+struct Rva003DF580Template : public Overridable
 {
 	char m_pad08[0x20 - 8];
 	Rva003DF580AsciiData *m_name;
@@ -114,8 +93,8 @@ public:
 
 	Rva003DF580Template *getTemplate() const
 	{
-		BfmeOverridable *t = *(BfmeOverridable * volatile *)&m_template;
-		if (t && t->m_override) t = t->m_override->friend_getFinalOverride();
+		const Overridable *t = *(Overridable * volatile *)&m_template;
+		if (t && t->m_override) t = t->m_override->getFinalOverride();
 		return (Rva003DF580Template *)t;
 	}
 	ObjectID getID() const { return m_id; }
@@ -212,7 +191,7 @@ public:
 			y >= m_extent.lo.y && y <= m_extent.hi.y)
 		{
 			PathfindCell *cell = 0;
-			if (layer > LAYER_GROUND && layer <= LAYER_LAST)
+			if (layer > LAYER_GROUND && layer <= 15)
 			{
 				cell = m_layers[layer].getCell(x, y);
 				if (cell)
@@ -285,7 +264,7 @@ Bool Pathfinder::rva003DF580(const Object *obj, Int cellX, Int cellY, PathfindLa
 	}
 
 	Int numCellsAbove = iRadius;
-	if (centerInCell) numCellsAbove++;
+	if (centerInCell) ++numCellsAbove;
 
 	if (RVA003DF580_CALL(Rva001BE410, obj, j_00010ea1)())
 	{
@@ -298,10 +277,11 @@ Bool Pathfinder::rva003DF580(const Object *obj, Int cellX, Int cellY, PathfindLa
 	}
 
 	Bool checkForAircraft = false;
-	Int i, j;
 	ObjectID ignoreId = INVALID_ID;
 	ObjectID objID = INVALID_ID;
-	if (obj->getAI())
+	Int i, j;
+	Rva003DF580AI *ai = obj->getAI();
+	if (ai)
 	{
 		CHECKDEST_LOG((TheCRCParameterCheck, "          I have an AI"));
 		ignoreId = RVA003DF580_CALL(Rva0026F940, obj->getAI(), j_0001a36b)();
@@ -310,7 +290,7 @@ Bool Pathfinder::rva003DF580(const Object *obj, Int cellX, Int cellY, PathfindLa
 	}
 	*allyGoalCount = 0;
 
-	CHECKDEST_LOG((TheCRCParameterCheck,
+	CHECKDEST_LOG(((CRCParameterCheck *)bfmeRetailCritterDesyncSink,
 		"          BEGIN cell iteration (deep innards), i from %d to %d, j from %d to %d",
 		cellX - iRadius, cellX + numCellsAbove, cellY - iRadius, cellY + numCellsAbove));
 

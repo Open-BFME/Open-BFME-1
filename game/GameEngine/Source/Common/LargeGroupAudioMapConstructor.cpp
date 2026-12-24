@@ -1,8 +1,10 @@
-// ??0LargeGroupAudioMap@@QAE@VAsciiString@@@Z
-// partial score=0.9724 date=2026-10-16
-// LargeGroupAudioMap(AsciiString) constructor, retail 0x003CED50 (290 bytes, ret 4).
-// Exact through +0xD0; only the fstp [esi+0x10] / mov eax,0x7fffffff pair is swapped.
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+
+// LargeGroupAudio::AudioMap named constructor, retail 0x003CED50 (290 bytes,
+// ret 4).  Retail's thunk table confirms that spelling.  The other files know
+// the class, and its vtable 0x010EE124, as LargeGroupAudioMap, so the body is
+// that class's inline constructor and AudioMap only names it.
+
 #include "ascii_string.h"
 #include <string.h>
 
@@ -61,7 +63,7 @@ struct SpeedCache
 class LargeGroupAudioMap : public BfmeBaseVUH
 {
 public:
-	LargeGroupAudioMap(AsciiString name);
+	LargeGroupAudioMap(const AsciiString &name);
 	virtual ~LargeGroupAudioMap();
 
 private:
@@ -80,14 +82,32 @@ private:
 	SpeedCache m_cachedSpeed;
 };
 
-LargeGroupAudioMap::LargeGroupAudioMap(AsciiString name) :
+// ??0LargeGroupAudioMap@@QAE@ABVAsciiString@@@Z present-unmatched
+__forceinline LargeGroupAudioMap::LargeGroupAudioMap(const AsciiString &name) :
 	m_soundName(name)
 {
 	m_cachedSpeed.reset();
 	m_startThreshold = 0x7fffffff;
 	m_stopThreshold = 0x7fffffff;
-	m_maximumAudioSpeed = g_largeGroupAudioSpeedScale * g_largeGroupAudioSpeedUnit;
+	// The cast makes the store wait for the integer constant, as in retail.
+	m_maximumAudioSpeed = (float)( g_largeGroupAudioSpeedScale * g_largeGroupAudioSpeedUnit );
 	m_size = 10000.0f;
 	m_handOffModeDuration = 10;
 	m_ignoreStealthedUnits = 1;
+}
+
+namespace LargeGroupAudio
+{
+
+class __declspec(novtable) AudioMap : public LargeGroupAudioMap
+{
+public:
+	AudioMap(AsciiString name);
+};
+
+AudioMap::AudioMap(AsciiString name) :
+	LargeGroupAudioMap(name)
+{
+}
+
 }

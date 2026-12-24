@@ -82088,7 +82088,6 @@ name,address,notes
 ?evaluateTeamInsideAreaEntirely@ScriptConditions@@IAE_NPAVParameter@@00@Z,0x00013219
 ?evaluateTeamInsideAreaPartially@ScriptConditions@@IAE_NPAVParameter@@00@Z,0x0004A8E0
 ?evaluateTypeSighted@ScriptConditions@@IAE_NPAVParameter@@00@Z,0x0032CFC0,ScriptConditions type-sighted dispatcher case 77
-?examineNeighboringCells@Pathfinder@@IAEHPAVPathfindCell@@0ABVLocomotorSet@@_N2HABUICoord2D@@PBVObject@@H@Z,0x003E6EE0,Pathfinder identity from BFME definition and object-backed Zero Hour symbol
 ?execute@BfmeSub58_E80@@QAE_NPAXH@Z,0x0001DA34,pin
 ?execute@Rva0058C100CommandManager@@QAEXHPAX@Z,0x0003BCCD,address-derived command execution thunk used by the observer command callbacks
 ?exitObjectInAHurry@OpenContain@@UAEXPAVObject@@@Z,0x002289f0,vtable-slot ??_7GarrisonContain@@6BExitInterface@@@ slot 5 anchors=2
@@ -88046,7 +88045,6 @@ name,address,notes
 ?rva003D6490@Pathfinder@@QAEPAVPathfindCell@@XZ,0x0003D3ED,additive: retail call target of the red row ?checkPathCost@Pathfinder@@IAEHPAVObject@@ABVLocomotorSet@@PBUCoord3D@@2@Z
 ?rva003DAE40@Pathfinder@@QAEXPAVPathfindCell@@PAVObject@@@Z,0x0001264D,additive: retail call target of the red row ?checkPathCost@Pathfinder@@IAEHPAVObject@@ABVLocomotorSet@@PBUCoord3D@@2@Z
 ?rva003DB900@Pathfinder@@QAEIPAVPathfindCell@@0@Z,0x0003A828,additive: retail call target of the red row ?checkPathCost@Pathfinder@@IAEHPAVObject@@ABVLocomotorSet@@PBUCoord3D@@2@Z
-?rva003DF580@Pathfinder@@QAE_NPAVObject@@HHW4PathfindLayerEnum@@H_NPAPAXH@Z,0x00049F3F,abi-view=?d_003df580@@YAXXZ;typed ABI view of the ILT to the 8-arg query; adjustToPossibleDestination 0x003EAC80 pushes object cellX cellY layer radius Bool center (full dword load) &blocker 0
 ?rva003E4680@Rva003E4680Pathfinder@@QAEHPAVObject@@PBUCoord3D@@PAI@Z,0x00027AB6,ILT jmp to body 0x003E4680 (carved 693B ret 0xC; thiscall saves ECX at +0x16); call site 0x0023BE60+0x4A with ECX=[TheAI+0x0C] and three pushes (Object* / &Object+0x38 / &local ObjectID[16]) and EAX int used as count; identity unproven so address-derived
 ?rva003E4DA0@Pathfinder@@QAE_NPBVObject@@PBUCoord3D@@@Z,0x00037196,address-derived Pathfinder method. The caller at 0x003EA570 passes Object and Coord3D pointers and reads EAX. route=0x003E4DA0
 ?rva003E6B80@Pathfinder@@QAEPAVPath@@PBUCoord3D@@PAVPathfindCell@@_NH@Z,0x00020DA1,address-derived Pathfinder method of Zero Hour buildGroundPath shape (ret 0x10). findGroundPath 0x003F2160+0x7DC calls this ILT with ECX=this and pushes from/goalCell/false/pathDiameter and reads EAX. route=0x003E6B80
@@ -92441,6 +92439,8 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0SpecialPowerUpdateModule@@QAE@PAVThing@@PBVModuleData@@@Z,0x0001DD40,base constructor called by DeflectSpecialPower SiegeDeploySpecialPower SiegeDeployHordeSpecialPower and WeaponModeSpecialPowerUpdate; the retail thunk table CONFIRMS the name
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+?rva003DF580@Pathfinder@@QAE_NPAVObject@@HHW4PathfindLayerEnum@@H_NPAPAXH@Z,0x00049F3F,abi-view=?rva003DF580@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_NPAH2@Z;typed ABI view of the ILT to the 8-arg query; adjustToPossibleDestination 0x003EAC80 pushes object cellX cellY layer radius Bool center (full dword load) &blocker 0
+?rva003ECC70@Pathfinder@@QAE_NPBVPathNode@@PAV2@HPAUCoord3D@@22@Z,0x00033717,retail 0x003EDC50 calls ILT 0x00033717; detour around a tall building between two path nodes; body 0x003ECC70
 ?_M_insert_overflow@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@IAEXPAURva002E1520Record@@ABU3@ABU__false_type@2@I_N@Z,0x0001B8AB,ILT to the vector insert-overflow body at 0x002E1DA0; full-vector arm of push_back at 0x002E22F0 +0x1ed
 ?reserve@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@QAEXI@Z,0x000430F4,ILT to the vector reserve body at 0x002E1A90; 0x002E22F0 +0x6e passes the record count
 ?rva003AD410@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x0002BA62,abi-view=?dup_003ad410@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD410; called by the loop at 0x003AE490 on each 32-byte entry
