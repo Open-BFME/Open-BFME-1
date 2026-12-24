@@ -23300,5 +23300,45 @@
   "after_sha256": "b143067e61bef7c6bd96ef5a4bc055a5c796b94bcf248c87273ec5782e21ce39",
   "evidence": "targets/game/reverse/identity_evidence/006b4d30-audio-state-xfer.md",
   "reason": "Draft label of a private struct or local that the new source does not have."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004c1c30.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarRva004C1C30.cpp",
+  "old_name": "ControlBar",
+  "new_name": "Rva004C1B60Adapter",
+  "before_sha256": "3b8c1396db07cd0354a39ab7f7e8ddc8b50a6f411fa1e44273dacbe94a3ab3ef",
+  "after_sha256": "6e3d2546d63efef7e1ccb03e459454789cadcc5bae981dd8628ee69400ebb9ee",
+  "evidence": "targets/game/reverse/identity_evidence/004c1c30-help-box-names.md",
+  "reason": "the receiver is the adapter of table 0x010FD964 built by 0x004C1B60"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004c1c30.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarRva004C1C30.cpp",
+  "old_name": "populateBuildTooltipLayout",
+  "new_name": "rva004C1C30",
+  "before_sha256": "3b8c1396db07cd0354a39ab7f7e8ddc8b50a6f411fa1e44273dacbe94a3ab3ef",
+  "after_sha256": "6e3d2546d63efef7e1ccb03e459454789cadcc5bae981dd8628ee69400ebb9ee",
+  "evidence": "targets/game/reverse/identity_evidence/004c1c30-help-box-names.md",
+  "reason": "the body has four string outputs and another owner; it keeps its address"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004c1c30.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarRva004C1C30.cpp",
+  "old_name": "getNameAndDescription",
+  "new_name": "rva0013E4D0",
+  "before_sha256": "3b8c1396db07cd0354a39ab7f7e8ddc8b50a6f411fa1e44273dacbe94a3ab3ef",
+  "after_sha256": "6e3d2546d63efef7e1ccb03e459454789cadcc5bae981dd8628ee69400ebb9ee",
+  "evidence": "targets/game/reverse/identity_evidence/004c1c30-help-box-names.md",
+  "reason": "the callee writes one label only"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004c1c30.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarRva004C1C30.cpp",
+  "old_name": "isEmpty",
+  "new_name": "rva0013E4D0",
+  "before_sha256": "3b8c1396db07cd0354a39ab7f7e8ddc8b50a6f411fa1e44273dacbe94a3ab3ef",
+  "after_sha256": "6e3d2546d63efef7e1ccb03e459454789cadcc5bae981dd8628ee69400ebb9ee",
+  "evidence": "targets/game/reverse/identity_evidence/004c1c30-help-box-names.md",
+  "reason": "line pairing only: isEmpty remains in use and the callee at 0x00046C18 is a different function"
  }
 ]
