@@ -296,13 +296,7 @@ AI *TheAI = NULL;
 /**
  * Constructor for the AI system
  */
-// ??0AI@@QAE@XZ present-unmatched
-AI::AI( void )
-{
-	m_aiData = NEW TAiData;
-	m_pathfinder = NEW Pathfinder;
-	m_nextFormationID = NO_FORMATION_ID;
-}
+// ??0AI@@QAE@XZ: retail body 0x0014C170 lives in game/GameEngine/Source/GameLogic/AI/AIConstructor.cpp; the Zero Hour body here was a second strong definition.
 
 /**
  * Initialize the AI system
@@ -448,48 +442,13 @@ void AI::update( void )
 /**
  * Destroy the AI system
  */
-// ??1AI@@UAE@XZ present-unmatched
-AI::~AI()
-{
-	if (m_pathfinder) {
-		delete m_pathfinder;
-	}
-	m_pathfinder = NULL;
-	while (m_aiData) 
-	{
-		TAiData *cur = m_aiData;
-		m_aiData = m_aiData->m_next;
-		delete cur;
-	}
-}
+// ??1AI@@UAE@XZ: retail body 0x0014C3B0 lives in game/GameEngine/Source/GameLogic/AI/AIDestructors.cpp; the Zero Hour body here was a second strong definition.
 
 
-// ?newOverride@AI@@IAEXXZ present-unmatched
-void AI::newOverride(void)
-{
-	TAiData *cur = m_aiData;
-	m_aiData = NEW TAiData;
-	*m_aiData = *cur;
-	m_aiData->m_sideInfo = NULL;
-	AISideInfo *info = cur->m_sideInfo;
-	while (info) {
-		AISideInfo *newInfo = newInstance(AISideInfo);
-		*newInfo = *info;
-		newInfo->m_next = NULL;
-		addSideInfo(newInfo);
-		info = info->m_next;
-	}									
-	m_aiData->m_sideBuildLists = NULL;
-	AISideBuildList *build = cur->m_sideBuildLists;
-	while (build) {
-		AISideBuildList *newbuild = newInstance(AISideBuildList)(build->m_side);
-		newbuild->m_next = NULL;
-		newbuild->m_buildList = build->m_buildList->duplicate();
-		m_aiData->addFactionBuildList(newbuild);
-		build = build->m_next;
-	}
-	m_aiData->m_next = cur;
-}
+// ?newOverride@AI@@IAEXXZ: retail body 0x0014E2B0 lives in game/GameEngine/Source/GameLogic/AI/AINewOverride.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline AISideInfo constructor and pool delete rows; keep them emitted.
+// ?forceAINewAISideInfo@@YAPAVAISideInfo@@XZ absent-from-retail
+AISideInfo *forceAINewAISideInfo() { return newInstance(AISideInfo); }
 
 // ?addSideInfo@AI@@IAEXPAVAISideInfo@@@Z present-unmatched
 void AI::addSideInfo(AISideInfo *infoToAdd)

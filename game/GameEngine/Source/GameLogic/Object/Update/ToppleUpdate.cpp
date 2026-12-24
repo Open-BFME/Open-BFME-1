@@ -91,26 +91,16 @@ void ToppleUpdateModuleData::buildFieldParse(MultiIniFieldParse& p)
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Update/ToppleUpdateCtorThunk.cpp
-// ??0ToppleUpdate@@QAE@PAVThing@@PBVModuleData@@@Z present-unmatched
-ToppleUpdate::ToppleUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
+// ??0ToppleUpdate@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x002B1060 lives in game/GameEngine/Source/GameLogic/Object/Update/ToppleUpdateConstructors.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows forced here.
+// getModuleNameKey is a protected inline virtual; a derived view may name it.
+class ForceToppleUpdateModuleNameKey : public ToppleUpdate
 {
-	//Added By Sadullah Nader
-	//Initialization(s) inserted
-	m_angleDeltaX = 0.0f;
-	m_doBounceFX = FALSE;
-	m_numAngleDeltaX = 0;
-	//
-	m_angularVelocity = 0;
-	m_angularAccumulation = 0;
-	m_angularAcceleration = 0;	
-	m_toppleDirection.x = 0;
-	m_toppleDirection.y = 0;
-	m_toppleDirection.z = 0;
-	m_toppleState = TOPPLE_UPRIGHT;
-	m_options = TOPPLE_OPTIONS_NONE;
-	m_stumpID = INVALID_ID;
-	setWakeFrame(getObject(), UPDATE_SLEEP_FOREVER);
-}
+public:
+	NameKeyType force() const;
+};
+// ?force@ForceToppleUpdateModuleNameKey@@QBE?AW4NameKeyType@@XZ absent-from-retail
+NameKeyType ForceToppleUpdateModuleNameKey::force() const { return ToppleUpdate::getModuleNameKey(); }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
