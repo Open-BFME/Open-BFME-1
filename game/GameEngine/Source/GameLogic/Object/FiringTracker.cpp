@@ -54,13 +54,16 @@
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/FiringTrackerBFMEDtor.cpp
-// ??1FiringTracker@@MAE@XZ present-unmatched
-FiringTracker::~FiringTracker()
+// ??1FiringTracker@@MAE@XZ: retail body 0x001B2C70 lives in game/GameEngine/Source/GameLogic/Object/FiringTrackerBFMEDtor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body anchored the FiringTracker vtable here, which emits the inline rows getModuleNameKey and
+// getClassMemoryPool; a derived class that inherits those slots keeps them emitted.
+class FiringTrackerVtableForce : public FiringTracker
 {
-	// no need to protect this.
-	TheAudio->removeAudioEvent( m_audioHandle );
-	m_audioHandle = AHSV_NoSound;
-}
+public:
+	FiringTrackerVtableForce(Thing *thing, const ModuleData *modData) : FiringTracker(thing, modData) { }
+};
+// ?forceFiringTrackerVtableRows@@YAXPAVThing@@PBVModuleData@@@Z absent-from-retail
+void forceFiringTrackerVtableRows(Thing *thing, const ModuleData *modData) { FiringTrackerVtableForce tracker(thing, modData); }
 
 //-------------------------------------------------------------------------------------------------
 // ?getNumConsecutiveShotsAtVictim@FiringTracker@@QBEHPBVObject@@@Z present-unmatched

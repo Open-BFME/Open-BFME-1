@@ -82,11 +82,7 @@ ExperienceTracker::~ExperienceTracker()
 // game/GameEngine/Source/GameLogic/Object/ExperienceTrackerBFMEXfer.cpp (0x001B2800).
 
 //-------------------------------------------------------------------------------------------------
-// ?setExperienceSink@ExperienceTracker@@ present-unmatched
-void ExperienceTracker::setExperienceSink( ObjectID sink )
-{
-	m_experienceSink = sink;
-}
+// ?setExperienceSink@ExperienceTracker@@QAEXW4ObjectID@@@Z: retail body 0x001B2000 lives in game/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/QueueProductionExitUpdateExitObjectViaDoor.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // Set Level to AT LEAST this... if we are already >= this level, do nothing.
