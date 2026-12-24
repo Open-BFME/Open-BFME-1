@@ -19,13 +19,22 @@
 // docs/naming_evidence.md). Matched getMaxTurnRate at 0x001B5860 reads
 // +0x28/+0x2c as normal/damaged turn periods.
 
+extern "C" const int __identifier("??_7Overridable@@6B@")[];
+extern "C" const int __identifier("??_7LocomotorTemplate@@6B@")[];
+
 class Overridable
 {
 public:
 	Overridable() : m_nextOverride(0), m_isAllocatedOverride(0) {}
+	Overridable(void *vptr) : m_nextOverride(0), m_isAllocatedOverride(0) { m_vptr = vptr; }
+
+	void *m_vptr;
 
 protected:
-	virtual ~Overridable();
+	inline ~Overridable()
+	{
+		m_vptr = const_cast<int *>(__identifier("??_7Overridable@@6B@"));
+	}
 
 private:
 	Overridable *m_nextOverride;
@@ -40,7 +49,7 @@ public:
 	LocomotorTemplate();
 
 public:
-	virtual ~LocomotorTemplate();
+	~LocomotorTemplate();
 
 private:
 	AsciiString m_name;
@@ -133,6 +142,7 @@ typedef char LocomotorTemplateSizeMustBe140[
 ];
 
 LocomotorTemplate::LocomotorTemplate()
+	: Overridable(const_cast<int *>(__identifier("??_7LocomotorTemplate@@6B@")))
 {
 	m_maxSpeedDamaged = 1.0f;
 	m_turnPeriod = 5;
