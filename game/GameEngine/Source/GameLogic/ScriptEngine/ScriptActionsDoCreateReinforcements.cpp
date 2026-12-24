@@ -356,7 +356,7 @@ class Pathfinder
 {
 public:
     Bool adjustDestination(Object *obj, const LocomotorSet &locomotorSet, Coord3D *dest, const Coord3D *groupDest = 0);
-    void updateGoal(Object *obj, const Coord3D *goalPos, int layer, const char *file, int line);
+    void updateGoal003E9720(Object *obj, const Coord3D *goalPos, int layer, const char *file, int line);
 };
 class AI
 {
@@ -476,7 +476,7 @@ void ScriptActions::doCreateReinforcements(const AsciiString &team, const AsciiS
                         if (ai)
                         {
                             TheAI->pathfinder()->adjustDestination(obj, ai->getLocomotorSet(), &pos);
-                            TheAI->pathfinder()->updateGoal(obj, &pos, TheTerrainLogic->getLayerForDestination(obj, &pos),
+                            TheAI->pathfinder()->updateGoal003E9720(obj, &pos, TheTerrainLogic->getLayerForDestination(obj, &pos),
                                 "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\ScriptEngine\\ScriptActions.cpp", 0x3b3);
                         }
                     }

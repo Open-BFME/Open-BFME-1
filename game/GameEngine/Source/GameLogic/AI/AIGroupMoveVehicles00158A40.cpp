@@ -176,7 +176,7 @@ class Pathfinder {
 public:
  void removeGoal003E3D20(Object *);
  Bool adjustDestination(Object *,const LocomotorSet &,Coord3D *,const Coord3D *);
- void updateGoal(Object *,const Coord3D *,Int,const char *,Int);
+ void updateGoal003E9720(Object *,const Coord3D *,Int,const char *,Int);
 };
 class AI {
 public:
@@ -517,7 +517,7 @@ Bool AIGroup::moveVehiclesInColumns00158A40( const Coord3D *pos, CommandSourceTy
 			}
 		}
 		TheAI->pathfinder()->adjustDestination(theUnit, *ai->getLocomotorSet(), &dest, NULL);
-		TheAI->pathfinder()->updateGoal(theUnit, &dest, LAYER_GROUND, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIGroup.cpp", 1716);
+		TheAI->pathfinder()->updateGoal003E9720(theUnit, &dest, LAYER_GROUND, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIGroup.cpp", 1716);
 		path.push_back(dest);
 		ai->aiFollowPath( &path, NULL, cmdSource );
 	}

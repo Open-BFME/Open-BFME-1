@@ -7,7 +7,7 @@
 // The body follows Zero Hour's AIStates.cpp and the matched BFME 2 function
 // (Open-BFME-2 e2e99959950e, AIStatesDerivedOnExit_ComputeGoal_ComputeGoal.cpp).
 // BFME logs before each computePath() call and passes a source location to
-// Pathfinder::updateGoal. The layout is the one the matched onEnter sibling
+// Pathfinder::updateGoal003E9720. The layout is the one the matched onEnter sibling
 // (0x0017A8E0) measured. Three callees keep their address-derived ledger names.
 //
 // Evidence: targets/game/reverse/identity_evidence/001888b0-follow-waypoint-path-update.md
@@ -177,7 +177,7 @@ class Pathfinder
 public:
 	Bool adjustDestination(Object *object, const LocomotorSet &locomotorSet,
 		Coord3D *destination, const Coord3D *groupDestination);
-	void updateGoal(Object *object, const Coord3D *destination, int layer,
+	void updateGoal003E9720(Object *object, const Coord3D *destination, int layer,
 		const char *source, int line);
 };
 
@@ -320,7 +320,7 @@ StateReturnType AIFollowWaypointPathState::update()
 		CRITTER_DESYNC_LOG("CritterDesync: ComputePath36");
 		computePath();
 		if (getAdjustsDestination())
-			TheAI->pathfinder()->updateGoal(obj, &m_goalPosition, m_goalLayer, AI_STATES_FILE, 0x2405);
+			TheAI->pathfinder()->updateGoal003E9720(obj, &m_goalPosition, m_goalLayer, AI_STATES_FILE, 0x2405);
 	}
 
 	StateReturnType status = AIInternalMoveToState::update();
@@ -375,7 +375,7 @@ StateReturnType AIFollowWaypointPathState::update()
 		CRITTER_DESYNC_LOG("CritterDesync: ComputePath37");
 		computePath();
 		if (getAdjustsDestination())
-			TheAI->pathfinder()->updateGoal(obj, &m_goalPosition, m_goalLayer, AI_STATES_FILE, 0x244d);
+			TheAI->pathfinder()->updateGoal003E9720(obj, &m_goalPosition, m_goalLayer, AI_STATES_FILE, 0x244d);
 
 		return STATE_CONTINUE;
 	}

@@ -46,7 +46,7 @@ enum ModelConditionFlagType
 #pragma comment(linker, "/alternatename:?effectiveMaxSpeed@Rva001B7E90Receiver@@QAEMPAVObject@@@Z=?j_000230ab@@YAXXZ")
 #pragma comment(linker, "/alternatename:?getPreferredHeight@Locomotor@@QBEMXZ=?j_0002ecad@@YAXXZ")
 #pragma comment(linker, "/alternatename:?notifyModelConditionChanged@Object@@QAEXXZ=?j_0002191d@@YAXXZ")
-#pragma comment(linker, "/alternatename:?updateGoal@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z=?j_000294e2@@YAXXZ")
+#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z=?j_000294e2@@YAXXZ")
 
 #include "../../../Include/Common/Enums/StateReturnType.h"
 
@@ -382,7 +382,7 @@ static __forceinline void setModelConditionState(Object *obj, ModelConditionFlag
 class Pathfinder
 {
 public:
-	void updateGoal(Object *, const Coord3D *, PathfindLayerEnum,
+	void updateGoal003E9720(Object *, const Coord3D *, PathfindLayerEnum,
 		const char *, int);
 	void removeGoal003E3D20(Object *);
 	int bfmeCellTypeTwo(const Coord3D *, PathfindLayerEnum);
@@ -488,7 +488,7 @@ StateReturnType AIInternalMoveToStateUpdateShim::update()
 		if (getAdjustsDestination())
 		{
 #line 2522 "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp"
-			TheAI->pathfinder()->updateGoal(obj,
+			TheAI->pathfinder()->updateGoal003E9720(obj,
 				&thePath->m_lastNode->m_position,
 				thePath->m_lastNode->m_layer, __FILE__, __LINE__);
 #line 452 "game/GameEngine/Source/GameLogic/AI/AIInternalMoveToState_update_Bfme.cpp"

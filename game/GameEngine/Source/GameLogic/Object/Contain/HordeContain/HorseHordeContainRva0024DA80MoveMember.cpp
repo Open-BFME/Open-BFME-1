@@ -260,7 +260,7 @@ class Pathfinder
 public:
 	Bool validMovementPosition(const Coord3D *pos, PathfindLayerEnum layer, UnsignedInt surfaces, Object *obj);
 	Bool adjustDestination(Object *obj, const LocomotorSet &locomotorSet, Coord3D *dest, const Coord3D *groupDest);
-	void updateGoal(Object *obj, const Coord3D *goal, Int layer, const char *file, Int line);
+	void updateGoal003E9720(Object *obj, const Coord3D *goal, Int layer, const char *file, Int line);
 	void removeGoal(Object *obj);
 };
 
@@ -442,13 +442,13 @@ doIdle:
 			if (!TheAI->pathfinder()->adjustDestination(member, ai->m_locomotorSet1a8, &dest, 0))
 				return;
 			ai->slot1f4(&dest);
-			TheAI->pathfinder()->updateGoal(member, &dest, member->getLayer(),
+			TheAI->pathfinder()->updateGoal003E9720(member, &dest, member->getLayer(),
 				"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\HordeContain\\HorseHordeContain.cpp", 499);
 			m_byteE8 = TRUE;
 			return;
 		}
 
-		TheAI->pathfinder()->updateGoal(member, &member->m_position38, member->getLayer(),
+		TheAI->pathfinder()->updateGoal003E9720(member, &member->m_position38, member->getLayer(),
 			"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\HordeContain\\HorseHordeContain.cpp", 503);
 		return;
 	}

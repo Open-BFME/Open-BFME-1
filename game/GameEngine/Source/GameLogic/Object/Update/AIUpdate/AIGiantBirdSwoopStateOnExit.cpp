@@ -26,7 +26,7 @@ class Pathfinder
 {
 public:
 	void removeGoal(Object *object);
-	void updateGoal(Object *object, const Coord3D *position, int layer,
+	void updateGoal003E9720(Object *object, const Coord3D *position, int layer,
 		const char *file, Int line);
 };
 
@@ -110,6 +110,6 @@ void AIGiantBirdSwoopState::onExit(StateExitType status)
 
 	TheAI->pathfinder()->removeGoal(object);
 #line 784 "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate\\GiantBirdAIUpdate.cpp"
-	TheAI->pathfinder()->updateGoal(object,
+	TheAI->pathfinder()->updateGoal003E9720(object,
 		(const Coord3D *)((const unsigned char *)object + 0x38), 1, __FILE__, __LINE__);
 }

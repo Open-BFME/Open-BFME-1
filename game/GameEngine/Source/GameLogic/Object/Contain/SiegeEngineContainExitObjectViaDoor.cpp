@@ -185,7 +185,7 @@ public:
 	void removePos(Object *object);
 	void removeGoal(Object *object);
 	void updatePos(Object *object, const Coord3D *position);
-	void updateGoal(Object *object, const Coord3D *position,
+	void updateGoal003E9720(Object *object, const Coord3D *position,
 		PathfindLayerEnum layer, const char *file, Int line);
 	Real getLayerHeight(PathfindLayerEnum layer, const Coord3D *position, Coord3D *normal);
 	Bool adjustToPossibleDestination(Object *object,
@@ -291,7 +291,7 @@ void SiegeEngineContain::exitObjectViaDoor(Object *exitObj, ExitDoorType exitDoo
 			path.push_back(pos);
 			path.push_back(pos);
 			ai->getCommands()->aiBfmeCommand9FollowPath(&path, me, CMD_FROM_AI);
-			TheAI->pathfinder()->updateGoal(exitObj, &pos, TheTerrainLogic->getLayerForDestination(exitObj, &pos), "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\SiegeEngineContain.cpp", 0xD2);
+			TheAI->pathfinder()->updateGoal003E9720(exitObj, &pos, TheTerrainLogic->getLayerForDestination(exitObj, &pos), "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\SiegeEngineContain.cpp", 0xD2);
 		}
 	}
 	else if (deploy && deploy->is())
@@ -357,7 +357,7 @@ void SiegeEngineContain::exitObjectViaDoor(Object *exitObj, ExitDoorType exitDoo
 				if (ai)
 				{
 					ai->getCommands()->aiBfmeCommand9FollowPath(&path, me, CMD_FROM_AI);
-					TheAI->pathfinder()->updateGoal(exitObj, &dest, TheTerrainLogic->getLayerForDestination(exitObj, &dest), "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\SiegeEngineContain.cpp", 0x120);
+					TheAI->pathfinder()->updateGoal003E9720(exitObj, &dest, TheTerrainLogic->getLayerForDestination(exitObj, &dest), "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\SiegeEngineContain.cpp", 0x120);
 				}
 			}
 		}

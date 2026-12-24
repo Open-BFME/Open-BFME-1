@@ -32,7 +32,7 @@
 extern void j_00015d02();
 // Retail calls updateGoal through ILT 0x000294E2 (?j_000294e2@@YAXXZ), whose
 // jmp lands on the matched gen dump ?d_003e9720@@YAXXZ; nothing defines the
-// pinned ?updateGoal@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z.
+// pinned ?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z.
 extern void j_000294e2();
 class Pathfinder
 {

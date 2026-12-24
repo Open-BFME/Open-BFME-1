@@ -171,7 +171,7 @@ public:
 	void removePos(Object *object);
 	void removeGoal(Object *object);
 	void updatePos(Object *object, const Coord3D *position);
-	void updateGoal(Object *object, const Coord3D *position,
+	void updateGoal003E9720(Object *object, const Coord3D *position,
 		PathfindLayerEnum layer, const char *file, Int line);
 	Bool adjustToPossibleDestination(Object *object,
         const LocomotorSet &locomotorSet, Coord3D *destination);
@@ -316,7 +316,7 @@ void OpenContain::exitObjectViaDoor(Object *exitObject, ExitDoorType)
 				TheAI->pathfinder()->removePos(me);
 				TheAI->pathfinder()->removeGoal(me);
 				TheAI->pathfinder()->updatePos(me, me->getPosition());
-				TheAI->pathfinder()->updateGoal(me, me->getPosition(),
+				TheAI->pathfinder()->updateGoal003E9720(me, me->getPosition(),
 					TheTerrainLogic->getLayerForDestination(me,
 						me->getPosition()), "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\OpenContain.cpp", 0x5A3);
 			}
@@ -337,7 +337,7 @@ void OpenContain::exitObjectViaDoor(Object *exitObject, ExitDoorType)
 		{
 			((AICommandInterface *)((char *)ai + 0x20))
 				->aiBfmeCommand9FollowPath(&exitPath, me, CMD_FROM_AI);
-			TheAI->pathfinder()->updateGoal(exitObj, &endPosition,
+			TheAI->pathfinder()->updateGoal003E9720(exitObj, &endPosition,
 				TheTerrainLogic->getLayerForDestination(exitObj,
 					&endPosition), "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\OpenContain.cpp", 0x5B5);
 		}

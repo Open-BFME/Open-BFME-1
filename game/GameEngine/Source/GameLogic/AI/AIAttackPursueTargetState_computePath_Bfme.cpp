@@ -117,7 +117,7 @@ class Pathfinder
 public:
 	Bool adjustDestination(Object *object, const LocomotorSet &locomotorSet,
 		Coord3D *destination, const Coord3D *groupDestination);
-	void updateGoal(Object *object, const Coord3D *newGoalPosition,
+	void updateGoal003E9720(Object *object, const Coord3D *newGoalPosition,
 		PathfindLayerEnum layer, const char *file, int line);
 };
 

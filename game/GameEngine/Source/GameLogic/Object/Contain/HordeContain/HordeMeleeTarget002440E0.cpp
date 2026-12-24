@@ -118,7 +118,7 @@ typedef Rva003E4680Pathfinder Pathfinder002440E0;
 class Pathfinder
 {
 public:
-	void updateGoal(Object *object, const Coord3D *position, int layer, const char *file, int line);
+	void updateGoal003E9720(Object *object, const Coord3D *position, int layer, const char *file, int line);
 	void snapPosition(Object *object, Coord3D *position);
 	bool Rva003DF250(Object *object, Coord3D *position);
 	int lineClear(Object *object, int surfaces, PathfindLayerEnum layer, const Coord3D *from, const Coord3D *to);
@@ -453,7 +453,7 @@ void HordeContain002440E0::updateMeleeTarget(Object *target)
 			entry.m_needsPosition = true;
 			entry.m_lastFrame = now;
 			Pathfinder *pathfinder = TheAI->m_pathfinder;
-			pathfinder->updateGoal(member, &member->m_position, member->getLayer(), HORDE_CPP, 0x197d);
+			pathfinder->updateGoal003E9720(member, &member->m_position, member->getLayer(), HORDE_CPP, 0x197d);
 			continue;
 		}
 		bool inRange = false;
@@ -472,7 +472,7 @@ void HordeContain002440E0::updateMeleeTarget(Object *target)
 		{
 			member->m_ai->getCommands()->aiAttackObject(target, 0x7fffffff, CMD_FROM_AI);
 			Pathfinder *pathfinder = TheAI->m_pathfinder;
-			pathfinder->updateGoal(member, &member->m_position, member->getLayer(), HORDE_CPP, 0x1992);
+			pathfinder->updateGoal003E9720(member, &member->m_position, member->getLayer(), HORDE_CPP, 0x1992);
 			continue;
 		}
 		if (entry.m_nextFrame > now && !m_force)
@@ -527,7 +527,7 @@ void HordeContain002440E0::updateMeleeTarget(Object *target)
 			entry.m_needsPosition = false;
 		}
 		Pathfinder *pathfinder = TheAI->m_pathfinder;
-		pathfinder->updateGoal(member, &entry.m_position, member->getLayer(), HORDE_CPP, 0x19de);
+		pathfinder->updateGoal003E9720(member, &entry.m_position, member->getLayer(), HORDE_CPP, 0x19de);
 		entry.m_needsPosition = false;
 		m_entries[index] = entry;
 		if (budget < 1)

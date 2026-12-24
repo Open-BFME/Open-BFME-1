@@ -195,7 +195,7 @@ class Pathfinder {
 public:
   Bool adjustDestination(Object *object, const LocomotorSet &locomotorSet,
                          Coord3D *destination, const Coord3D *groupDestination);
-  void updateGoal(Object *object, const Coord3D *destination, int layer,
+  void updateGoal003E9720(Object *object, const Coord3D *destination, int layer,
                   const char *source, int line);
 };
 
@@ -352,7 +352,7 @@ StateReturnType AIFollowWaypointPathState::onEnter() {
       if (!TheAI->pathfinder()->adjustDestination(
               getMachineOwner(), ai->getLocomotorSet(), &m_goalPosition, 0))
         return STATE_FAILURE;
-      TheAI->pathfinder()->updateGoal(
+      TheAI->pathfinder()->updateGoal003E9720(
           getMachineOwner(), &m_goalPosition, m_goalLayer,
           "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp",
           9142);

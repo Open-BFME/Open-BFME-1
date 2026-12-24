@@ -117,7 +117,7 @@ class Pathfinder
 public:
 	Bool adjustDestination(Object *object, const LocomotorSet &locomotorSet,
 		Coord3D *destination, const Coord3D *groupDestination);
-	void updateGoal(Object *object, const Coord3D *newGoalPosition,
+	void updateGoal003E9720(Object *object, const Coord3D *newGoalPosition,
 		PathfindLayerEnum layer, const char *file, int line);
 };
 
@@ -387,7 +387,7 @@ Bool AIAttackApproachTargetState::computePath()
 			}
 
 			Pathfinder *pathfinder = TheAI->m_pathfinder;
-			pathfinder->updateGoal(attacker, &pos,
+			pathfinder->updateGoal003E9720(attacker, &pos,
 				TheTerrainLogic->getLayerForDestination(attacker, &pos),
 				"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp", 0x1118);
 			ai->requestPath(&pos, true);

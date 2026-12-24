@@ -62,7 +62,7 @@ class Pathfinder
 {
 public:
 	int checkAttackView(Object *, Coord3D *);
-	void updateGoal(Object *, const Coord3D *, int, const char *, int);
+	void updateGoal003E9720(Object *, const Coord3D *, int, const char *, int);
 	Bool attackView(Object *, Coord3D *);
 };
 
