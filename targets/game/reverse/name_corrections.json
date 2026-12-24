@@ -25310,5 +25310,25 @@
   "after_sha256": "0ee866c0cceda61c6845a2322d3a92311b35e9665f5c32e68f3aaf19e5bcddd7",
   "evidence": "targets/game/reverse/identity_evidence/0x003ec8c0-findsafepath-helpers.md",
   "reason": "Same helper as in findSafePath: ilt_oracle contradicts examineNeighboringCells for 0x003E6EE0, and the pin at ILT 0x000127A6 already has the address-derived name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b2f50.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp",
+  "old_name": "ArrayValue008B9C60",
+  "new_name": "Rva008B9C90HeaderedDeleting",
+  "before_sha256": "327bc64386c8c030f312a37708ed75d13a064ec49411179fe1fc70f6c855cb39",
+  "after_sha256": "900161b1553b5fe71521a0671cc49c1262449e82c8a4b940047a25e66b0a0d66",
+  "evidence": "targets/game/reverse/identity_evidence/0x008b2f50_this_ebx_tie.md",
+  "reason": "the ledger constructor at 0x008B9C60 has this class name; the attempt used a local label"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b2f50.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp",
+  "old_name": "Va00CB2DD0",
+  "new_name": "Rva008B2DB0Get",
+  "before_sha256": "327bc64386c8c030f312a37708ed75d13a064ec49411179fe1fc70f6c855cb39",
+  "after_sha256": "900161b1553b5fe71521a0671cc49c1262449e82c8a4b940047a25e66b0a0d66",
+  "evidence": "targets/game/reverse/identity_evidence/0x008b2f50_this_ebx_tie.md",
+  "reason": "line pairing only: the address labels became the names of the matched callbacks 0x008B2DB0 to 0x008B2DE0"
  }
 ]
