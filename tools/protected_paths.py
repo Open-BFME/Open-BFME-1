@@ -51,6 +51,7 @@ import sys
 PROTECTED = (
     # the byte gate and its evidence cache
     "build.sh", "build.cmd", "tools/build.py", "tools/gate_baseline.py",
+    "tools/marker_reencode.py",
     "tools/verification_cache.py", "tools/delta_sources.py", "tools/header_dependents.py",
     "tools/layout_migration.py", "tools/find_declared_unmatched.py",
     # the publisher decides what reaches master and with which checker

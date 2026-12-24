@@ -1358,6 +1358,9 @@ def _cmd_fingerprint(command, env):
                 target = None
             mappings.append((drive.name, target))
         payload.append(mappings)
+    import marker_reencode
+    if marker_reencode.applies(_host_path(command[-1]) or command[-1]):
+        payload.append(marker_reencode.fingerprint())
     return hashlib.md5(json.dumps(payload).encode()).hexdigest()
 
 
@@ -1956,6 +1959,10 @@ def try_compile_source(source, output, *, input_proof=None):
                              if not l.startswith("Note: including file:"))
         code = result.returncode
         if code == 0:
+            # One file, 34 listed functions: see tools/marker_reencode.py.
+            import marker_reencode
+            if marker_reencode.applies(source):
+                marker_reencode.reencode_object(output)
             _write_deps_sidecar(source, output, fingerprint, stdout, is_cl,
                                 command, env, inventory_before, retry_dirs)
             if input_proof:
