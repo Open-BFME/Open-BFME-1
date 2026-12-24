@@ -14068,6 +14068,7 @@ name,address,notes
 ?Rva0090DDC0_Get_Surface_Level@?$RefCountPtr@VTextureClass@@@@QBE?AVSurfaceClass@@I@Z,0x0090DDC0,TU-local neutral name for the BFME texture handle accessor direct body; const four-byte handle receiver plus unsigned level and hidden SurfaceClass return pointer; ret8 returns the sret address after COM GetSurfaceLevel and balanced AddRef Release ownership; campaign=luna36h-20260907;lane=expand13;model=gpt-5.6-sol-ultra
 ?Rva0090F260Nop@@YAXXZ,0x0090F260,alias for already-matched thiscall stub Gen_0090f260::m (single ret) called here with no this-setup at 0x00907960; static/cdecl call shape at this site
 ?Rva0090F760Init@@YAXXZ,0x0090F760,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0090ADC0 calls; autopin
+?render@Gen0090F680@@QAEXI@Z,0x0090FEE0,draws the sprite buffers of the shared point renderer TheGen012F6D88; called by 0x005F1370
 ?Rva00912CF0@@YAXXZ,0x00912CF0,static call target inside DX8Wrapper::Do_Onetime_Device_Dependent_Shutdowns (0x00907960); no this setup, 358B real function per ghidra_functions.csv, not yet in ledger
 ?Rva00917280Init@@YAXXZ,0x00917280,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0090ADC0 calls; autopin
 ?Rva0091DA30Init@@YAXXZ,0x0091DA30,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0090ADC0 calls; autopin
@@ -89460,6 +89461,7 @@ _CanSendOnSocket,0x00854700,vendored=gamespy-2004
 _CreateToolhelp32Snapshot@8,0x00AFE3F6,kernel32.dll import stub (direct REL32 call site; see Rva00882140PatchAllModules.cpp)
 _D3DXMatrixInverse@12,0x009FB321
 _D3DXMatrixMultiply@12,0x009FACAD,d3dx9.lib d3dxmath.obj public dispatch stub; FastTable+0x0C retail slot0x012DBE04
+_D3DXMatrixRotationZ@8,0x009FB93B,d3dx9.lib d3dxmath.obj public dispatch stub; FastTable+0x80 retail slot0x012DBE78; init at0x009FB91F; evidence=targets/game/reverse/identity_evidence/d3dx9-d3dxmath-dispatch-thunks.md
 _D3DXMatrixScaling@16,0x009FB6F4,d3dx9.lib d3dxmath.obj public dispatch stub; FastTable+0x84 retail slot0x012DBE7C; init at0x009FB6C6
 _D3DXMatrixTranslation@16,0x009FB784,d3dx9.lib d3dxmath.obj public dispatch stub; FastTable+0x68 retail slot0x012DBE60; init at0x009FB756
 _D3DXMatrixTranspose@8,0x009FAFBA,d3dx9.lib d3dxmath.obj exact public dispatch symbol; FF25 FastTable+0x94; independent matched initializer009FAF81 and scalar009FAFC0; evidence=targets/game/reverse/identity_evidence/0071eec0.md
