@@ -45,18 +45,20 @@ static Real Rva006F7DA0Fabs(Real value)
     return converted.realValue;
 }
 
-class Rva006F7DA0TreeBuffer {
-public:
-    static UnsignedInt __stdcall doLighting(const GlobalData::TerrainLighting *objectLighting,
+// W3DFloor::doLighting: a member that never reads `this`.  The name is confirmed
+// by the retail ILT order (tools/ilt_oracle.py), and the caller at 0x006F83F0
+// keeps the receiver in ECX at the call.
+class W3DFloor {
+protected:
+    UnsignedInt doLighting(const GlobalData::TerrainLighting *objectLighting,
                                              const Vector3 *emissive,
                                              UnsignedInt vertDiffuse,
                                              Real scale,
                                              UnsignedInt alpha);
 };
 
-// ?doLighting@W3DTreeBuffer@@SGIPBUTerrainLighting@GlobalData@@PBVVector3@@IMI@Z
-// ?doLighting@Rva006F7DA0TreeBuffer@@SGIPBUTerrainLighting@GlobalData@@PBVVector3@@IMI@Z
-UnsignedInt __stdcall Rva006F7DA0TreeBuffer::doLighting(
+// ?doLighting@W3DFloor@@IAEIPBUTerrainLighting@GlobalData@@PBVVector3@@IMI@Z
+UnsignedInt W3DFloor::doLighting(
     const GlobalData::TerrainLighting *objectLighting,
     const Vector3 *emissive,
     UnsignedInt vertDiffuse,

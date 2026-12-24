@@ -48,6 +48,7 @@ public:
 	EAStringC rva0089E0C0(const EAStringC &other) const;
 	EAStringC rva0089E930(const char *other) const;
 	EAStringC(StringDataC *data) : m_pData(data) { ++m_pData->m_uRefCount; }
+	friend EAStringC rva0089EB30(const char *prefix, const EAStringC &text);
 	EAStringC(const char *text) { ((BfmeStrVKI *)this)->bfmeSetVKI(text); }
 	char *GetInternalBuffer() const { return reinterpret_cast<char *>(m_pData) + sizeof(StringDataC); }
 };
@@ -118,3 +119,23 @@ EAStringC EAStringC::rva0089E930(const char *other) const
 	return EAStringC(resultData);
 }
 
+// Retail 0x0089EB30: the C-string prefix followed by text, returned by value.
+EAStringC rva0089EB30(const char *prefix, const EAStringC &text)
+{
+	unsigned int textSize = text.m_pData->m_uSize;
+	if (textSize == 0)
+		return EAStringC(prefix);
+	unsigned int prefixSize = strlen(prefix);
+	if (prefixSize == 0)
+		return text;
+	EAStringC result(prefixSize + textSize);
+	EAStringC::StringDataC *resultData = result.m_pData;
+	char *dst = (char *)(resultData + 1);
+	memcpy(dst, prefix, prefixSize);
+	char *tail = dst + prefixSize;
+	memcpy(tail, text.GetInternalBuffer(), textSize);
+	tail[textSize] = 0;
+	resultData->m_uSize = textSize + prefixSize;
+	resultData->m_uHash = 0;
+	return result;
+}

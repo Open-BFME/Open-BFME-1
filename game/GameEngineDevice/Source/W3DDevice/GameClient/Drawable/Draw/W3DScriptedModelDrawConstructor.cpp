@@ -1,32 +1,14 @@
-// ??0W3DModelDraw@@QAE@PAVThing@@PBVModuleData@@@Z
-// partial score=0.9367 date=2026-10-28
-// Banked LOD-switch variant: the shared `m_lodResult = r` epilogue moved into
-// each case body (per-target stores): 1179/1185B, 75 non-reloc diffs (was 82).
-// Single structural residue at +0x43D (retail jump table vs our if-chain).
-// Ruled out: goto-free break-only switch (82); no-default (898, layout blowup);
-// signed switch without the (unsigned int) cast (906, early drift).
-// ??0W3DModelDraw@@QAE@PAVThing@@PBVModuleData@@@Z
 // cl: /DNDEBUG /MD /EHsc /O2 /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWDebug
 // stlport
-// Partial reconstruction of retail 0x00773360, complete extent 1185 bytes.
-// Identity: constructor and destructor install W3DModelDraw primary/secondary
-// vtables; constructor calls DrawableModule(Thing*, ModuleData*) at 00113DA0.
-// Improved from preserved alternative c8b1c49e94ecda6b after verified sibling
-// 8cbb9ab0 established the exact +130 follower and +13C string-vector layouts.
-// Native Vector3, the typed Drawable::getObject accessor, and Matrix3D copy/
-// Make_Identity produce 1183 bytes, 82 differing non-relocation bytes, 32
-// relocations (three sites drift), first byte mismatch +43A. Shape is 0.989,
-// one structural difference: final LOD branch chain instead of the retail
-// five-entry jump table. Source equality/identity of all legacy declarations
-// is NOT asserted: production landing needs canonical owning-header adoption
-// and the full dependent verification gate. No assembly or production edits.
-// Native signed/unsigned five-distinct-case and volatile pending-LOD variants
-// give 1168 bytes/896 differences; preferred grouped unsigned tail retained.
-// Receipts: build/worker2-773360-*-probe.log. model=gpt-6, 2026-10-20.
+// W3DScriptedModelDraw constructor, retail 0x00773360 (1185 bytes). The name comes
+// from the draw-module registration thunk at 0x000285EC, which jumps here; the
+// BFME 2 counterpart is W3DScriptedModelDrawCtor.cpp in Open BFME 2. The member
+// layout is the one this body and the destructor at 0x0077B090 witness.
 
 #define __PLACEMENT_VEC_NEW_INLINE
 #include "vector3.h"
 #include "matrix3d.h"
+#include "ascii_string.h"
 #include <string>
 #include <list>
 #include <set>
@@ -53,17 +35,6 @@ struct Rva00773360ParticleEntry
 class Thing;
 class ModuleData;
 class Matrix3D;
-class AsciiString
-{
-public:
-	AsciiString() : m_data(0) {}
-	~AsciiString();
-	void set(const char *, int);
-	void releaseBuffer();
-
-	char *m_data;
-};
-
 class DrawableModule
 {
 public:
@@ -75,10 +46,30 @@ private:
 	unsigned char m_data[8];
 };
 
-class W3DModelDrawInterface
+// The model-draw interface at +0x0C. Its own vftable is the one recorded for
+// Rva0075B850; the views below only give this class's two final vftables,
+// 0x01123D38 and 0x01123C68, names that spell their addresses.
+class Rva0075B850
 {
 public:
 	virtual void w3dModelDrawInterfaceAnchor();
+};
+
+class __declspec(novtable) Va01123D38PrimaryBase : public DrawableModule
+{
+public:
+	Va01123D38PrimaryBase(Thing *thing, const ModuleData *moduleData) : DrawableModule(thing, moduleData) {}
+	virtual void va01123D38Anchor();
+};
+
+class __declspec(novtable) W3DModelDrawInterface : public Rva0075B850
+{
+};
+
+class __declspec(novtable) Va01123C68InterfaceBase : public W3DModelDrawInterface
+{
+public:
+	virtual void va01123C68Anchor();
 };
 
 class BfmeParticleSystemHandle
@@ -150,15 +141,19 @@ public:
 	unsigned char m_data[0x34];
 };
 
-// The retail callbacks at ILT 0x3e94b/0x35972 construct and destroy a
-// three-dword value.  Keeping this as a POD-shaped non-trivial element lets
-// STLport's vector-constructor helper supply the same four-element EH packet.
-struct Gen_p12cd
+// The vector constructor callbacks at ILT 0x0003E94B and 0x00035972 reach the
+// 13-byte default constructor at 0x00769710 and the vector release at 0x0076A8E0.
+// Retail's thunk table confirms the second as the destructor of
+// _STL::vector<W3DScriptedModelDraw::WeaponRecoilInfo>; the first keeps its address.
+class WeaponRecoilInfoVectorRva00769710
 {
 public:
-	int m_00;
-	int m_04;
-	int m_08;
+	WeaponRecoilInfoVectorRva00769710();
+	~WeaponRecoilInfoVectorRva00769710();
+
+	void *m_start;
+	void *m_finish;
+	void *m_endOfStorage;
 };
 
 class BfmeZeroFields10
@@ -221,6 +216,7 @@ public:
 	int m_level;
 };
 
+extern unsigned int g_rva0075b2e0_value;
 extern GlobalData *TheWritableGlobalData;
 extern GameLODManager *TheGameLODManager;
 
@@ -235,14 +231,11 @@ struct Gen_t_00777e90_p32cd
 };
 typedef char verifiedFollowerSize[(sizeof(Gen_t_00777e90_p32cd)==32)?1:-1];
 
-class W3DModelDraw : public DrawableModule, public W3DModelDrawInterface
+class W3DScriptedModelDraw : public Va01123D38PrimaryBase, public Va01123C68InterfaceBase
 {
 public:
-	W3DModelDraw(Thing *, const ModuleData *);
+	W3DScriptedModelDraw(Thing *, const ModuleData *);
 
-	// This is a local ABI probe; keeping the packet public lets the compile-time
-	// checks below reject an accidental STL layout drift.
-	public:
 	void *m_state10;
 	void *m_state14;
 	BfmeParticleSystemHandle m_particleHandle;
@@ -281,7 +274,7 @@ public:
 	int m_lodResult;
 	int m_lodResult2;
 	int m_fielda8;
-	_STL::vector<Gen_p12cd> m_recoil[4];
+	WeaponRecoilInfoVectorRva00769710 m_recoil[4];
 	BfmeSlot m_slots[3];
 	std::vector<Gen_t_00777e90_p32cd> m_field130;
 	std::vector<std::string> m_field13c;
@@ -316,28 +309,28 @@ public:
 };
 
 typedef char W3DScriptedModelDraw_size_check
-	[(sizeof(W3DModelDraw) == 0x27c) ? 1 : -1];
+	[(sizeof(W3DScriptedModelDraw) == 0x27c) ? 1 : -1];
 typedef char W3DScriptedModelDraw_handle_check
-	[(offsetof(W3DModelDraw, m_particleHandle) == 0x18) ? 1 : -1];
+	[(offsetof(W3DScriptedModelDraw, m_particleHandle) == 0x18) ? 1 : -1];
 typedef char W3DScriptedModelDraw_list_check
-	[(offsetof(W3DModelDraw, m_particleSystemIDs) == 0x48) ? 1 : -1];
+	[(offsetof(W3DScriptedModelDraw, m_particleSystemIDs) == 0x48) ? 1 : -1];
 typedef char W3DScriptedModelDraw_tree_check
-	[(offsetof(W3DModelDraw, m_tree) == 0x8c) ? 1 : -1];
+	[(offsetof(W3DScriptedModelDraw, m_tree) == 0x8c) ? 1 : -1];
 typedef char W3DScriptedModelDraw_recoil_check
-	[(offsetof(W3DModelDraw, m_recoil) == 0xac) ? 1 : -1];
+	[(offsetof(W3DScriptedModelDraw, m_recoil) == 0xac) ? 1 : -1];
 typedef char W3DScriptedModelDraw_decal_check
-	[(offsetof(W3DModelDraw, m_radiusDecal) == 0x178) ? 1 : -1];
+	[(offsetof(W3DScriptedModelDraw, m_radiusDecal) == 0x178) ? 1 : -1];
 typedef char W3DScriptedModelDraw_strings_check
-	[(offsetof(W3DModelDraw, m_string200) == 0x200) ? 1 : -1];
+	[(offsetof(W3DScriptedModelDraw, m_string200) == 0x200) ? 1 : -1];
 typedef char W3DScriptedModelDraw_string_array_check
-	[(offsetof(W3DModelDraw, m_strings) == 0x204) ? 1 : -1];
+	[(offsetof(W3DScriptedModelDraw, m_strings) == 0x204) ? 1 : -1];
 typedef char W3DScriptedModelDraw_zero_packet_check
-	[(offsetof(W3DModelDraw, m_zero148) == 0x148) ? 1 : -1];
+	[(offsetof(W3DScriptedModelDraw, m_zero148) == 0x148) ? 1 : -1];
 
 // ??0W3DScriptedModelDraw@@QAE@PAVThing@@PBVModuleData@@@Z
-W3DModelDraw::W3DModelDraw(Thing *thing,
+W3DScriptedModelDraw::W3DScriptedModelDraw(Thing *thing,
 	const ModuleData *moduleData)
-	: DrawableModule(thing, moduleData)
+	: Va01123D38PrimaryBase(thing, moduleData)
 	, m_particleHandle()
 	, m_particleSystemIDs()
 	, m_member4c()
@@ -363,7 +356,7 @@ W3DModelDraw::W3DModelDraw(Thing *thing,
 	m_state10 = 0;
 	m_indicatorColor = 0;
 	m_renderObject = 0;
-	m_modelName.set("", 0);
+	m_modelName.StringBase<char>::set("", 0);
 	m_shadow = 0;
 	m_isHidden = true;
 	m_hasShadow = false;
@@ -373,8 +366,7 @@ W3DModelDraw::W3DModelDraw(Thing *thing,
 	m_modelCondition = -1;
 	m_hidden = false;
 	m_fullyObscuredByShroud = false;
-	extern int g_Va012F8064;
-	m_field9c = ~g_Va012F8064;
+	m_field9c = ~g_rva0075b2e0_value;
 	m_field84 = true;
 	m_field88 = 0;
 	m_field170 = false;
@@ -393,9 +385,9 @@ W3DModelDraw::W3DModelDraw(Thing *thing,
 	m_field231 = true;
 	m_field232 = false;
 	m_fielda8 = 5;
-	m_string200.releaseBuffer();
+	m_string200.clear();
 	for (int i = 0; i < 2; ++i)
-		m_strings[i].releaseBuffer();
+		m_strings[i].clear();
 
 	Drawable *drawable = *(Drawable **)((unsigned char *)this + 8);
 	m_field20c = 0;
@@ -437,21 +429,29 @@ W3DModelDraw::W3DModelDraw(Thing *thing,
 	m_field264 = 1.0f;
 	m_field268 = -1;
 
+	// The level is unsigned, so the lower bound never fails; dropping the check
+	// changes how the whole constructor is compiled.
+	unsigned int level = TheGameLODManager->m_level;
+	if (level >= 0)
 	{
-		switch ((unsigned int)TheGameLODManager->m_level)
+		int r;
+		switch (level)
 		{
 		case 0:
 		case 1:
-			m_lodResult = 2;
+			r = 2;
 			break;
 		case 2:
-			m_lodResult = 1;
+			r = 1;
 			break;
 		case 3:
 		case 4:
+			r = 0;
+			break;
 		default:
-			m_lodResult = 0;
+			r = 0;
 			break;
 		}
+		m_lodResult = r;
 	}
 }

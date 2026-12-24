@@ -1,5 +1,3 @@
-// ?_FunctionAptActionGotoLabel@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
-// partial score=0.873 date=2026-09-30
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
 // EA Apt ActionScript GoToLabel (opcode 0x8C), retail 0x008C5A60: slot 0x8C of
@@ -12,10 +10,6 @@
 // jumps there and clears the timeline's 0x02000000 flag.  The label string is
 // the same ref-counted Apt string DispatchLiteral008C5840.cpp models.
 
-struct BfmeStringData3AF0
-{
-	unsigned short m_refCount;
-};
 
 struct BfmeStringPool3AF0
 {
@@ -23,8 +17,11 @@ struct BfmeStringPool3AF0
 	void (__cdecl *free)(void *);
 };
 
-extern BfmeStringData3AF0 g_bfmeDefaultString1284;
-extern BfmeStringPool3AF0 *g_bfmeStringPool1284;
+extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
+struct BfmeStringData3AF0
+{
+	unsigned short m_refCount;
+};
 
 class BfmeStrVKI
 {
@@ -35,7 +32,7 @@ public:
 		BfmeStringData3AF0 *data = m_data;
 		--data->m_refCount;
 		if (data->m_refCount == 0)
-			g_bfmeStringPool1284->free(data);
+			g_rva01337A30AllocPair->free(data);
 	}
 
 	void bfmeSetVKI(const char *text);
@@ -116,7 +113,8 @@ void AptActionInterpreter::_FunctionAptActionGotoLabel(
 	if (target == 0 || !target->isSprite())
 		target = context->m_defaultTarget;
 
-	int frame = target->m_timeline->m_labelTable->m_labels.bfmeGo1034F((int)&label);
+	Rva008C5A60Timeline *timeline = target->m_timeline;
+	int frame = timeline->m_labelTable->m_labels.bfmeGo1034F((int)&label);
 	if (frame >= 0)
 	{
 		((BfmeThingCBC *)target)->bfmeStepCBC(frame);

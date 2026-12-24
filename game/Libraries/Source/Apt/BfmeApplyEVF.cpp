@@ -29,7 +29,15 @@ struct BfmeStringData3AF0
 
 struct BfmeStringPool3AF0;
 extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
-class EAStringC { public: class StringDataC; };
+class EAStringC
+{
+public:
+	class StringDataC;
+	~EAStringC();
+
+private:
+	StringDataC *m_pData;
+};
 extern EAStringC::StringDataC g_rva012D5298Empty;	// shared empty string block 0x012D5298
 static inline BfmeStringData3AF0 *sharedEmptyString012D5298()
 {
@@ -88,8 +96,15 @@ public:
 	BfmeHdrVKI *m_data;
 };
 
+inline EAStringC::~EAStringC()
+{
+	BfmeHdrVKI *data = (BfmeHdrVKI *)m_pData;
+	if (--data->m_refCount == 0)
+		(*(BfmeStringPoolVKI **)&g_rva01337A30AllocPair)->free(data);
+}
+
 // 0x0089EB30 returns prefix followed by text through hidden return storage.
-BfmeStrVKI rva0089EB30(const char *prefix, const BfmeStrVKI &text);
+EAStringC rva0089EB30(const char *prefix, const EAStringC &text);
 // 0x0089EDF0 formats its variadic arguments into out.
 void rva0089EDF0(BfmeStrVKI *out, const char *format, ...);
 
@@ -145,7 +160,7 @@ void bfmeApplyEVF(void *raw_node, BfmeStrVKI *text, int mode)
 	if (node->m_text.m_data != (BfmeHdrVKI *)sharedEmptyString012D5298())
 	{
 		((BfmeStrVKJ *)text)->bfmeAssignVKJ(
-			(const BfmeStrVKJ &)rva0089EB30(separator, node->m_text));
+			(const BfmeStrVKJ &)rva0089EB30(separator, (const EAStringC &)node->m_text));
 	}
 	else
 	{
