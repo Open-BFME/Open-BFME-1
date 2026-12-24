@@ -72,7 +72,7 @@ class Object : public Thing { public:
 };
 class Pathfinder { public:
     void addObjectToPathfindMap(Object *);
-    void updateGoal(Object *,const Coord3D *,PathfindLayerEnum,const char *,int);
+    void updateGoal003E9720(Object *,const Coord3D *,PathfindLayerEnum,const char *,int);
     float getLayerHeight(PathfindLayerEnum,const Coord3D *,Coord3D *);
     bool adjustToPossibleDestination(Object *,const LocomotorSet &,Coord3D *);
 };
@@ -131,7 +131,7 @@ void SiegeExit0024AE60::release(Object *rider,void *argument)
             path.push_back(destination);
             path.push_back(destination);
             ((AICommandInterface *)((char *)ai+0x20))->aiBfmeCommand9FollowPath(&path,me,CMD_FROM_AI);
-            TheAI->pathfinder()->updateGoal(rider,&destination,
+            TheAI->pathfinder()->updateGoal003E9720(rider,&destination,
                 TheTerrainLogic->getLayerForDestination(rider,&destination),
                 "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\HordeContain\\HordeSiegeEngineContain.cpp",0xBE);
         }

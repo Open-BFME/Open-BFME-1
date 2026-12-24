@@ -64,7 +64,7 @@ class Pathfinder
 {
 public:
 	void removeGoal(Object *obj);
-	void updateGoal(Object *obj, const Coord3D *pos, int layer, const char *file, int line);
+	void updateGoal003E9720(Object *obj, const Coord3D *pos, int layer, const char *file, int line);
 	void removePos(Object *obj);
 	void updatePos(Object *obj, const Coord3D *pos);
 };
@@ -181,7 +181,7 @@ void AIUpdateInterface::loadPostProcess()
 		reinterpret_cast<Pathfinder *>(TheAI->m_pathfinderRaw)->removeGoal(object);
 		{
 			Coord3D *posPtr = &object->m_pos38;
-			reinterpret_cast<Pathfinder *>(TheAI->m_pathfinderRaw)->updateGoal(
+			reinterpret_cast<Pathfinder *>(TheAI->m_pathfinderRaw)->updateGoal003E9720(
 				object, posPtr, layer,
 				"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate.cpp", 0x20eb);
 			reinterpret_cast<Pathfinder *>(TheAI->m_pathfinderRaw)->removePos(object);
@@ -210,7 +210,7 @@ void AIUpdateInterface::loadPostProcess()
 
 			void *pathfinderForGoal = TheAI->m_pathfinderRaw;
 
-			reinterpret_cast<Pathfinder *>(pathfinderForGoal)->updateGoal(
+			reinterpret_cast<Pathfinder *>(pathfinderForGoal)->updateGoal003E9720(
 				object, &pos, object->getLayer(),
 				"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate.cpp", 0x20f6);
 		}

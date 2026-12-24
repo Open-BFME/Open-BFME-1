@@ -200,7 +200,7 @@ public:
 	Bool isAttackViewBlockedByObstacle(const Object *obj, const Coord3D *attackerPos, const Object *victim, const Coord3D *victimPos);
 	Bool adjustDestination(Object *obj, const LocomotorSet &locomotorSet, Coord3D *dest, const Coord3D *groupDest);
 	void removeGoal(Object *obj);
-	void updateGoal(Object *obj, const Coord3D *goalPos, Int layer, const char *file, Int line);
+	void updateGoal003E9720(Object *obj, const Coord3D *goalPos, Int layer, const char *file, Int line);
 	void setDebugPath(Path *path);
 	Bool moveAlliesRva003EBA30(Object *obj, Path *path, Bool flag);
 	void setIgnoreObstacleID(Int id) { ((Rva003D5620DwordSlot *)this)->set(id); }
@@ -492,7 +492,7 @@ Bool AIUpdateInterface::computeAttackPathRva00275F30(PathfindServicesInterface *
 				}
 			}
 			goal = *m_path->getLastNode()->getPosition();
-			TheAI->pathfinder()->updateGoal(getObject(), &goal, TheTerrainLogic->getLayerForDestination(getObject(), &goal),
+			TheAI->pathfinder()->updateGoal003E9720(getObject(), &goal, TheTerrainLogic->getLayerForDestination(getObject(), &goal),
 				"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate.cpp", 3460);
 		}
 		TheAI->pathfinder()->setIgnoreObstacleID(0);

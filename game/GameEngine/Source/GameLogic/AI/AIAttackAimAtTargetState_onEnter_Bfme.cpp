@@ -230,7 +230,7 @@ public:
 class Pathfinder
 {
 public:
-	void updateGoal(Object *object, const Coord3D *position, Int layer, const char *file, Int line);
+	void updateGoal003E9720(Object *object, const Coord3D *position, Int layer, const char *file, Int line);
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AI.h
@@ -297,7 +297,7 @@ StateReturnType AIAttackAimAtTargetState::onEnter()
 	m_canTurnInPlace = curLoco ?
 		curLoco->check(reinterpret_cast<Rva00170120Object *>(source)) == g_rva01075350 : false;
 
-	TheAI->pathfinder()->updateGoal(source, source->getPosition(), source->getLayer(),
+	TheAI->pathfinder()->updateGoal003E9720(source, source->getPosition(), source->getLayer(),
 		"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp", 0x26c3);
 
 	Bool inFiringRange;

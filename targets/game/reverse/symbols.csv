@@ -89142,8 +89142,8 @@ name,address,notes
 ?updateFades@ScriptEngine@@IAEXXZ,0x0000F8DF,BFME ScriptEngine fade update body called via ILT
 ?updateFormationMembers@BfmeAODHordeContainOwner@@QAEXXZ,0x00010D6B,ILT thunk used by AOD formation update
 ?updateGoal@BfmeIdlePathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z,0x000294E2,TU-local ABI adapter for the five-argument Pathfinder updateGoal ILT called by retail AIIdleState::doInitIdleState
-?updateGoal@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z,0x003E9720,address-derived five-argument pathfinder refresh used by 0x002BDF10
-?updateGoal@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z,0x003E9720,BFME five-argument updateGoal called by GiantBirdNormalFlightState::onExit at 0x002BE180; source file and line are encoded in the retail call
+?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z,0x000294E2,address-derived five-argument pathfinder refresh used by 0x002BDF10; thunk to 0x003E9720
+?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z,0x000294E2,BFME five-argument updateGoal called by GiantBirdNormalFlightState::onExit at 0x002BE180; source file and line are encoded in the retail call
 ?updateHiddenStatus@Drawable@@AAEXXZ,0x0004A160,ILT to Drawable hidden status refresh called by setDrawableHidden
 ?updateLadderDetails@@YAXHPAVGameWindow@@0@Z,0x004D7E60,authentic ZH static signature confirmed by matched PopupLadderSelect callers and retail ECX=listbox EDX=static-text stack=id ABI
 ?updateLadderDetails@@YAXPAVGameWindow@@0H@Z,0x004D7E60,structural callee pin: retail call target decoded from e8 at 0x004D8796 inside populateLadderListBox body; TU-local fastcall static

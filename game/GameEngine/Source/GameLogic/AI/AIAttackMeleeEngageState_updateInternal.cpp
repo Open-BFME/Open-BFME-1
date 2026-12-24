@@ -147,7 +147,7 @@ class Pathfinder
 {
 public:
 	Bool rva003E5E40(Object *obj);
-	void updateGoal(Object *obj, const Coord3D *pos, Int layer, const char *file, Int line);
+	void updateGoal003E9720(Object *obj, const Coord3D *pos, Int layer, const char *file, Int line);
 	Bool goalPosition(Object *obj, Coord3D *pos);
 };
 
@@ -346,7 +346,7 @@ StateReturnType AIAttackMeleeEngageState::updateInternal()
 	{
 		Coord3D pos;
 		pos.set(source->getPosition());
-		TheAI->pathfinder()->updateGoal(source, &pos, source->getLayer(),
+		TheAI->pathfinder()->updateGoal003E9720(source, &pos, source->getLayer(),
 			"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp", 0x1d41);
 		if (TheAI->pathfinder()->goalPosition(source, &pos))
 			((Rva0016A6D0 *)ai)->set((const Rva0016A6D0Vec *)&pos);
@@ -380,7 +380,7 @@ StateReturnType AIAttackMeleeEngageState::updateInternal()
 	{
 		Coord3D pos;
 		pos.set(source->getPosition());
-		TheAI->pathfinder()->updateGoal(source, &pos, source->getLayer(),
+		TheAI->pathfinder()->updateGoal003E9720(source, &pos, source->getLayer(),
 			"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp", 0x1d63);
 		if (TheAI->pathfinder()->goalPosition(source, &pos))
 			((Rva0016A6D0 *)ai)->set((const Rva0016A6D0Vec *)&pos);

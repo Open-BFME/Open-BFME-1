@@ -110,7 +110,7 @@ public:
 class Pathfinder
 {
 public:
-	void updateGoal(Object *obj, const Coord3D *pos, PathfindLayerEnum layer, const char *file, Int line);
+	void updateGoal003E9720(Object *obj, const Coord3D *pos, PathfindLayerEnum layer, const char *file, Int line);
 	Bool goalPosition(Object *obj, Coord3D *pos);
 };
 
@@ -215,7 +215,7 @@ StateReturnType AIAttackMeleeEngageState::onEnter()
 	{
 		Coord3D pos;
 		pos.set(&source->m_cachedPos);
-		TheAI->pathfinder()->updateGoal(source, &pos, (PathfindLayerEnum)source->getLayer(),
+		TheAI->pathfinder()->updateGoal003E9720(source, &pos, (PathfindLayerEnum)source->getLayer(),
 			"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp", 0x1c9a);
 		if (TheAI->pathfinder()->goalPosition(source, &pos))
 			((Rva0016A6D0 *)ai)->set((const Rva0016A6D0Vec *)&pos);
