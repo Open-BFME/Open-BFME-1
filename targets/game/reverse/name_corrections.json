@@ -22960,5 +22960,75 @@
   "after_sha256": "6eba3c559a8a682e10b7f5582f54bc500395a165fcb5e87ce00adcfe8e9a417c",
   "evidence": "targets/game/reverse/identity_evidence/0029e330-production-update-callees.md",
   "reason": "alignment of a draft's local names with the port's callees; value is the ledger name of 0x0029C440"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "examineNeighbors",
+  "new_name": "rva003E6EE0",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "expandLayers",
+  "new_name": "rva003DAE40",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "getCell",
+  "new_name": "rva003D6490",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "alignment only: the landed file still calls getCell; rva003D6490 is the inlined body of the matched 0x003D6490"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "getMoveAwayFromPath",
+  "new_name": "rva003E86A0",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "ILT oracle CONTRADICTS the Zero Hour spelling at 0x003E86A0; it stays in the header comment"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "resetLists",
+  "new_name": "rva003D5FC0",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "setAllPassable",
+  "new_name": "bfmeFillAL",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "stepCell",
+  "new_name": "bfmeStepE05B0",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
  }
 ]
