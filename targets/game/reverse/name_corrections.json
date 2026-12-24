@@ -23540,5 +23540,95 @@
   "after_sha256": "4f2291966b1ed56c14992e6335c0b59dd396147218b7fa4723ddea80f99b9da7",
   "evidence": "targets/game/reverse/identity_evidence/0025c220-elven-wood-finish.md",
   "reason": "the thunk table contradicts the draft name; the body takes the address-derived name its thunk already carries"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008BC3E0SlotResolve.cpp",
+  "old_name": "AudioEventInfo",
+  "new_name": "BfmeLookup1285",
+  "before_sha256": "153a6e3c93ef8ae070468b9d43e5ec3fe4f96098080e5980b271d52ee02780a2",
+  "after_sha256": "b33747a053a424932784370f4c468b557bb2fa4258db71eb1b333ed2028025d6",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this moved getter with the Apt source; its body went to Rva0041ABE0ReplaceResource.cpp with all names"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008BC3E0SlotResolve.cpp",
+  "old_name": "AudioEventInfoRef",
+  "new_name": "BfmeNode1220",
+  "before_sha256": "153a6e3c93ef8ae070468b9d43e5ec3fe4f96098080e5980b271d52ee02780a2",
+  "after_sha256": "b33747a053a424932784370f4c468b557bb2fa4258db71eb1b333ed2028025d6",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this moved getter with the Apt source; its body went to Rva0041ABE0ReplaceResource.cpp with all names"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008BC3E0SlotResolve.cpp",
+  "old_name": "TheAudioClientUpdate",
+  "new_name": "Rva008A5380Holder",
+  "before_sha256": "153a6e3c93ef8ae070468b9d43e5ec3fe4f96098080e5980b271d52ee02780a2",
+  "after_sha256": "b33747a053a424932784370f4c468b557bb2fa4258db71eb1b333ed2028025d6",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this moved getter with the Apt source; its body went to Rva0041ABE0ReplaceResource.cpp with all names"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008BC3E0SlotResolve.cpp",
+  "old_name": "case",
+  "new_name": "BfmeNode1220",
+  "before_sha256": "153a6e3c93ef8ae070468b9d43e5ec3fe4f96098080e5980b271d52ee02780a2",
+  "after_sha256": "b33747a053a424932784370f4c468b557bb2fa4258db71eb1b333ed2028025d6",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this moved getter with the Apt source; its body went to Rva0041ABE0ReplaceResource.cpp with all names"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008BC3E0SlotResolve.cpp",
+  "old_name": "slot98",
+  "new_name": "bfmeLine1226",
+  "before_sha256": "153a6e3c93ef8ae070468b9d43e5ec3fe4f96098080e5980b271d52ee02780a2",
+  "after_sha256": "b33747a053a424932784370f4c468b557bb2fa4258db71eb1b333ed2028025d6",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this moved getter with the Apt source; its body went to Rva0041ABE0ReplaceResource.cpp with all names"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00417ae0.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/Rva0061B500StartSkirmish.cpp",
+  "old_name": "resolve",
+  "new_name": "Rva003B3950Room",
+  "before_sha256": "4da51e616b9edaca730d424040054928f6390077fba50dff79b8af7142629e2c",
+  "after_sha256": "c7fe1dc672607bb0ec3e80041a6a01c5ef58779095712c1aea2ff6de71f710a1",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the skirmish source; its real successor is Rva0041ABE0ReplaceResource.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00417ae0.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/Rva0061B500StartSkirmish.cpp",
+  "old_name": "run",
+  "new_name": "rva0061A0F0",
+  "before_sha256": "4da51e616b9edaca730d424040054928f6390077fba50dff79b8af7142629e2c",
+  "after_sha256": "c7fe1dc672607bb0ec3e80041a6a01c5ef58779095712c1aea2ff6de71f710a1",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the skirmish source; its real successor is Rva0041ABE0ReplaceResource.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00417ae0.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/Rva0061B500StartSkirmish.cpp",
+  "old_name": "run",
+  "new_name": "rva0061B500",
+  "before_sha256": "4da51e616b9edaca730d424040054928f6390077fba50dff79b8af7142629e2c",
+  "after_sha256": "c7fe1dc672607bb0ec3e80041a6a01c5ef58779095712c1aea2ff6de71f710a1",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the skirmish source; its real successor is Rva0041ABE0ReplaceResource.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00417ae0.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/Rva0061B500StartSkirmish.cpp",
+  "old_name": "select",
+  "new_name": "Rva005277B0",
+  "before_sha256": "4da51e616b9edaca730d424040054928f6390077fba50dff79b8af7142629e2c",
+  "after_sha256": "c7fe1dc672607bb0ec3e80041a6a01c5ef58779095712c1aea2ff6de71f710a1",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the skirmish source; its real successor is Rva0041ABE0ReplaceResource.cpp"
  }
 ]
