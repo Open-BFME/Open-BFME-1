@@ -1,39 +1,21 @@
-// ?bfmeOptimizeDir@Path@@QAEXPBVObject@@PBUCoord3D@@H_N@Z
-// partial score=0.349 date=2026-09-28
 // cl: /DNDEBUG /MD /EHsc
 //
-// Retail 0x00401070 (ILT 0x00049DEB): Path::bfmeOptimizeDir, the BFME-only
-// second pass Pathfinder::buildActualPath, AIUpdateInterface::computeQuickPath
-// and the AIUpdate path rebuild run after Path::optimize with the unit's
-// direction vector.  It rebuilds the optimized chain from the old node list
-// through the locomotor's turn helpers, then frees the old nodes.
+// Retail 0x00401070 (ILT 0x00049DEB, 851 B): the BFME-only second pass that
+// Pathfinder::buildActualPath, AIUpdateInterface::computeQuickPath and the
+// AIUpdate path rebuild run after Path::optimize with the unit's direction
+// vector. It rebuilds the optimized chain from the old node list through the
+// locomotor's turn helpers, then frees the old nodes.
+//
+// The segment length has its own local instead of reusing dist, and the final
+// free loop is a do/while; both carry retail's register choice.
+
+#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Include/Lib/Coord3D.h"
 
 typedef int Int;
 typedef float Real;
 typedef bool Bool;
 typedef int LocomotorSurfaceTypeMask;
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-struct Coord2D
-{
-	Real x;
-	Real y;
-};
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-struct Coord3D
-{
-	void scale(Real scale)
-	{
-		x *= scale;
-		y *= scale;
-		z *= scale;
-	}
-
-	Real x;
-	Real y;
-	Real z;
-};
 
 // STLport's min/max: both return a reference to the chosen operand.
 template <class T>
@@ -64,7 +46,7 @@ public:
 	const PathNode *getNextOptimized(Coord2D *dir, Real *dist) const;
 
 	PathNode *m_next;
-	PathNode *m_prev;
+	PathNode *m_previous;
 	PathNode *m_nextOpti;
 	Coord3D m_pos;
 	Int m_layer;
@@ -137,11 +119,18 @@ public:
 	float getSecondFloat(void) const;
 };
 
+class BfmeSub1CC_EC3
+{
+public:
+	int queryBelowQuarter(void *obj);
+};
+
 class Locomotor
 {
 public:
-	Bool queryBelowQuarter(const Object *obj);
-	Bool bfmeIsPositionBehind(const Thing *thing, const Coord3D *pos) const;
+	// The landed callee returns int; this caller tests only the low byte.
+	unsigned char queryBelowQuarter(const Object *obj) { return (unsigned char)((BfmeSub1CC_EC3 *)this)->queryBelowQuarter((void *)obj); }
+	Bool rva001B5B40(const Thing *thing, const Coord3D *pos) const;
 
 	Real getFirstFloat() const { return ((const Rva001B59FloatView *)this)->getFirstFloat(); }
 	Real getSecondFloat() const { return ((const Rva001B59FloatView *)this)->getSecondFloat(); }
@@ -152,13 +141,12 @@ public:
 };
 
 // The per-call options the 0x003FFB50 helper reads.
-struct Rva003FFB50Options
+struct BfmeArcFlags
 {
-
-	Bool m_flag0;
-	Bool m_flag1;
-	Real m_value;
-	Bool m_flag8;
+	Bool useChecks;
+	Bool flip;
+	Real maxRadius;
+	Bool skipNewNode;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPathfind.h
@@ -167,13 +155,13 @@ class Path
 public:
 	void appendNode(const PathNode *source);
 	void bfmeFinishTurnArc(PathNode *prev, PathNode *node, PathNode *next, Real dist);
-	Bool rva003FFB50(const Object *obj, PathNode *node, const Coord3D *dir,
-		Rva003FFB50Options *options, LocomotorSurfaceTypeMask acceptableSurfaces,
-		Real limit, Bool blocked);
-	void rva004005D0(const Object *obj, PathNode *prev, PathNode *node,
+	Bool bfmeBuildTurnArc(Object *obj, PathNode *node, const Coord3D *dir,
+		BfmeArcFlags *options, LocomotorSurfaceTypeMask acceptableSurfaces,
+		Real limit, Int blocked);
+	void rva004005D0(Object *obj, PathNode *prev, PathNode *node,
 		const Coord3D *dir, Real radius);
 
-	void bfmeOptimizeDir(const Object *obj, const Coord3D *direction,
+	void bfmeOptimizeDirRva00401070(const Object *obj, const Coord3D *direction,
 		LocomotorSurfaceTypeMask acceptableSurfaces, Bool blocked);
 
 private:
@@ -183,16 +171,17 @@ private:
 	Bool m_isOptimized;
 };
 
-void Path::bfmeOptimizeDir(const Object *obj, const Coord3D *direction,
+void Path::bfmeOptimizeDirRva00401070(const Object *obj, const Coord3D *direction,
 	LocomotorSurfaceTypeMask acceptableSurfaces, Bool blocked)
 {
-	Rva003FFB50Options options;
 	PathNode *oldHead = m_path;
 	m_isOptimized = true;
 	m_path = 0;
 	m_pathTail = 0;
-
-	Coord3D dir = *direction;
+	Coord3D dir;
+	dir.x = direction->x;
+	dir.y = direction->y;
+	dir.z = direction->z;
 	Real locoValue = 0.0f;
 	Real dist = 5.0f;
 	Locomotor *loco = (Locomotor *)((Rva001BDFF0 *)obj)->get();
@@ -201,68 +190,66 @@ void Path::bfmeOptimizeDir(const Object *obj, const Coord3D *direction,
 	Real radius = 5.0f;
 	if (loco)
 	{
-		locoValue = loco->queryBelowQuarter(obj) ? loco->getSecondFloat() : loco->getFirstFloat();
-
-		Bool behind = false;
+		if (loco->queryBelowQuarter(obj))
+			locoValue = loco->getSecondFloat();
+		else
+			locoValue = loco->getFirstFloat();
 		if (loco->m_template->m_canMoveBackward)
 		{
 			Coord2D segment;
-			const PathNode *next = oldHead->getNextOptimized(&segment, &dist);
-			if (next && loco->bfmeIsPositionBehind((const Thing *)obj, next->getPosition()))
-				behind = true;
-		}
-		if (behind)
-		{
-			dir.scale(-1.0f);
-			reversed = true;
-			Real first = loco->getFirstFloat();
-			radius = stlMax(first, loco->getSecondFloat());
-			if (radius * 3.0f < dist)
-				farEnough = true;
+			Real length;
+			const PathNode *next = oldHead->getNextOptimized(&segment, &length);
+			if (next && loco->rva001B5B40((const Thing *)obj, next->getPosition()))
+			{
+				dir.x *= -1.0f;
+				dir.y *= -1.0f;
+				dir.z *= -1.0f;
+				reversed = true;
+				Real first = loco->getFirstFloat();
+				Real second = loco->getSecondFloat();
+				radius = stlMax(first, second);
+				if (radius * 3.0f < length)
+					farEnough = true;
+			}
 		}
 		dist = loco->getSecondFloat();
 	}
 
-	PathNode *prev = oldHead;
 	PathNode *node = oldHead->m_nextOpti;
+	PathNode *prev = oldHead;
 	if (reversed && farEnough)
-	{
-		rva004005D0(obj, prev, node, direction, radius);
-	}
+		rva004005D0((Object *)obj, prev, node, direction, radius);
 	else if (locoValue > 0.0f)
 	{
-		options.m_flag0 = true;
-		options.m_flag1 = false;
-		options.m_value = locoValue;
-		options.m_flag8 = false;
-
+		BfmeArcFlags options;
+		options.useChecks = true;
+		options.flip = false;
+		options.maxRadius = locoValue;
+		options.skipNewNode = false;
 		Real limit = loco->m_template->getFloat080();
 		if (loco->queryBelowQuarter(obj))
 			limit = stlMin(loco->m_template->getFloat03c(), limit);
 
-		Bool ok = rva003FFB50(obj, oldHead, &dir, &options, acceptableSurfaces, limit, blocked);
+		Bool ok = bfmeBuildTurnArc((Object *)obj, oldHead, &dir, &options, acceptableSurfaces, limit, *(const Int *)&blocked);
 		if (loco->m_template->m_behaviorZ != 8 && !ok)
 		{
-			options.m_flag1 = true;
-			if (!rva003FFB50(obj, oldHead, &dir, &options, acceptableSurfaces, limit, blocked))
+			options.flip = true;
+			if (!bfmeBuildTurnArc((Object *)obj, oldHead, &dir, &options, acceptableSurfaces, limit, *(const Int *)&blocked))
 			{
-				options.m_flag1 = false;
-				options.m_value = 5.0f;
+				options.flip = false;
+				options.maxRadius = 5.0f;
 			}
 		}
-		options.m_flag0 = false;
-		rva003FFB50(obj, oldHead, &dir, &options, acceptableSurfaces, limit, blocked);
+		options.useChecks = false;
+		bfmeBuildTurnArc((Object *)obj, oldHead, &dir, &options, acceptableSurfaces, limit, *(const Int *)&blocked);
 	}
 	else
-	{
-		appendNode(prev);
-	}
+		appendNode(oldHead);
 
 	while (node)
 	{
 		PathNode *next = node->m_nextOpti;
-		if (next && node->m_waypointID == INVALID_WAYPOINT_ID &&
-			next->m_waypointID == INVALID_WAYPOINT_ID)
+		if (next && node->m_waypointID == INVALID_WAYPOINT_ID && next->m_waypointID == INVALID_WAYPOINT_ID)
 			bfmeFinishTurnArc(prev, node, next, dist);
 		else
 			appendNode(node);
@@ -270,10 +257,12 @@ void Path::bfmeOptimizeDir(const Object *obj, const Coord3D *direction,
 		node = next;
 	}
 
-	while (oldHead)
+	// Free the old chain; a head node always exists here.
+	PathNode *cur = oldHead;
+	do
 	{
-		PathNode *next = oldHead->m_next;
-		delete oldHead;
-		oldHead = next;
-	}
+		PathNode *next = cur->m_next;
+		delete cur;
+		cur = next;
+	} while (cur);
 }
