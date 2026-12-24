@@ -29,8 +29,9 @@ struct AttributeModifierDefinition
 	AttributeModifierDefinitionFlags m_flags;
 };
 
-struct AttributeModifierDefinitionStore
+class AttributeModifierDefinitionStore
 {
+public:
 	AttributeModifierDefinition *findDefinition( unsigned int key );
 };
 
