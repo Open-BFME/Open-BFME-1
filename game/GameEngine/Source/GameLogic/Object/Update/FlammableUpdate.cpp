@@ -50,20 +50,7 @@
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/FlammableUpdateModuleDataCtorThunk.cpp
-// ??0FlammableUpdateModuleData@@QAE@XZ present-unmatched
-FlammableUpdateModuleData::FlammableUpdateModuleData()
-{
-	m_burnedDelay = 0;
-	m_aflameDuration = 0;
-	m_aflameDamageDelay = 0;
-	m_aflameDamageAmount = 0;
-	// Enabled By Sadullah Nader
-	// Initialization needed
-	m_burningSoundName.clear();
-	//
-	m_flameDamageLimitData = 20.0f;
-	m_flameDamageExpirationDelay = LOGICFRAMES_PER_SECOND * 2;
-}
+// ??0FlammableUpdateModuleData@@QAE@XZ: retail body 0x00294B20 lives in game/GameEngine/Source/GameLogic/Object/Update/FlammableUpdateModuleDataCtorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /*static*/ void FlammableUpdateModuleData::buildFieldParse(MultiIniFieldParse& p) 

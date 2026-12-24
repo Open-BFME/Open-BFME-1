@@ -248,11 +248,7 @@ const FieldParse TerrainRoadType::m_terrainBridgeFieldParseTable[] =
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/TerrainRoadTypeDestructorThunk.cpp
-// ??1TerrainRoadType@@MAE@XZ present-unmatched
-TerrainRoadType::~TerrainRoadType( void )
-{
-
-}  // end ~TerrainRoadType
+// ??1TerrainRoadType@@MAE@XZ: retail body 0x00602190 lives in game/GameEngine/Source/GameClient/Terrain/TerrainRoadTypeDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -272,42 +268,7 @@ TerrainRoadCollection::TerrainRoadCollection( void )
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ??1TerrainRoadCollection@@UAE@XZ present-unmatched
-TerrainRoadCollection::~TerrainRoadCollection( void )
-{
-	TerrainRoadType *temp;
-
-	// delete all roads in the list
-	while( m_roadList )
-	{
-
-		// get next road
-		temp = m_roadList->friend_getNext();
-
-		// delete this road
-		m_roadList->deleteInstance();
-
-		// set the new head of the list
-		m_roadList = temp;
-
-	}  // end while
-
-	// delete all bridges in the list
-	while( m_bridgeList )
-	{
-
-		// get next bridge
-		temp = m_bridgeList->friend_getNext();
-
-		// delete this bridge
-		m_bridgeList->deleteInstance();
-
-		// set the new head of the list
-		m_bridgeList = temp;
-
-	}  // end while
-
-}  // end ~TerrainRoadCollection
+// ??1TerrainRoadCollection@@UAE@XZ: retail body 0x00601490 lives in game/GameEngine/Source/GameClient/Terrain/TerrainRoadCollectionDestructor.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Search the roads AND bridge lists for the name */

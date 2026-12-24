@@ -996,30 +996,7 @@ W3DFilterInterface *ScreenCrossFadeFilterList[]=
 };
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/ScreenCrossFadeFilter_initMethodThunk.cpp
-// ?init@ScreenCrossFadeFilter@@UAEHXZ present-unmatched
-Int ScreenCrossFadeFilter::init(void)
-{
-	if (!TheDisplay)
-		return FALSE;	//effect is useless without a view so no point initializing for the WB, etc.
-
-	m_curFadeFrame = 0;
-
-	if (!W3DShaderManager::canRenderToTexture())
-		// Have to be able to render to texture.
-		return FALSE;
-
-	//Load an alpha mask texture that will mix foreground/background views.
-	m_fadePatternTexture=WW3DAssetManager::Get_Instance()->Get_Texture("exmask_g.tga");
-	if (!m_fadePatternTexture)
-		return FALSE;
-	m_fadePatternTexture->Get_Filter().Set_U_Addr_Mode(TextureFilterClass::TEXTURE_ADDRESS_CLAMP);
-	m_fadePatternTexture->Get_Filter().Set_V_Addr_Mode(TextureFilterClass::TEXTURE_ADDRESS_CLAMP);
-	m_fadePatternTexture->Get_Filter().Set_Mip_Mapping(TextureFilterClass::FILTER_TYPE_NONE);
-
-	W3DFilters[FT_VIEW_CROSSFADE]=&screenCrossFadeFilter;
-
-	return TRUE;
-}
+// ?init@ScreenCrossFadeFilter@@UAEHXZ: retail body 0x007D3760 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/ScreenCrossFadeFilter_initMethodThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // The byte-verified updateFadeLevel definition belongs to
 // ScreenCrossFadeFilterUpdateFadeLevelThunk.cpp.
@@ -2733,41 +2710,7 @@ Int RoadShaderPixelShader::shutdown(void)
 }
 
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/RoadShaderPixelShader_init.cpp
-// ?init@RoadShaderPixelShader@@EAEHXZ present-unmatched
-Int RoadShaderPixelShader::init( void )
-{	
-	Int res;
-
-	//this shader will also use the 2Stage shader for some of the passes so initialize it too.
-	if (roadShader2Stage.init() && (res=W3DShaderManager::getChipset()) >= DC_GENERIC_PIXEL_SHADER_1_1)
-	{
-		if (res >= DC_GENERIC_PIXEL_SHADER_1_1)
-		{
-			//this shader needs some assets that need to be loaded
-			//shader decleration
-			DWORD Declaration[]=
-			{
-				(D3DVSD_STREAM(0)),
-				(D3DVSD_REG(0, D3DVSDT_FLOAT3)), // Position
-				(D3DVSD_REG(1, D3DVSDT_D3DCOLOR)), // Diffuse
-				(D3DVSD_REG(2, D3DVSDT_FLOAT2)), //  Texture Coordinates
-				(D3DVSD_END())
-			};
-
-			//version which blends 2 noise textures.
-			HRESULT hr = W3DShaderManager::LoadAndCreateD3DShader("shaders\\roadnoise2.pso", &Declaration[0], 0, false, &m_dwBaseNoise2PixelShader);
-			if (FAILED(hr))
-				return FALSE;
-
-			//Only set this shader for use in dual noise mode.  The 2Stage shader will take care of
-			//all the other modes.
-			W3DShaders[W3DShaderManager::ST_ROAD_BASE_NOISE12]=&roadShaderPixelShader;
-			W3DShadersPassCount[W3DShaderManager::ST_ROAD_BASE_NOISE12]=1;
-			return TRUE;
-		}
-	}
-	return FALSE;
-}
+// ?init@RoadShaderPixelShader@@EAEHXZ: retail body 0x007CCE70 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/RoadShaderPixelShader_init.cpp; the Zero Hour body here was a second strong definition.
 
 // ?set@RoadShaderPixelShader@@EAEHH@Z present-unmatched
 Int RoadShaderPixelShader::set(Int pass)
@@ -3340,43 +3283,7 @@ void W3DShaderManager::drawViewport(Int color)
  */
 //=============================================================================
 // byte-exact reconstruction: game/GameEngine/Source/Common/ExactStaticThunks.cpp
-// ?startRenderToTexture@W3DShaderManager@@SAXXZ present-unmatched
-void W3DShaderManager::startRenderToTexture(void)
-{	
-	DEBUG_ASSERTCRASH(!m_renderingToTexture, ("Already rendering to texture - cannot nest calls."));
-
-	if (m_renderingToTexture || m_newRenderSurface==NULL || m_oldDepthSurface==NULL) return;
-	HRESULT hr = DX8Wrapper::_Get_D3D_Device8()->SetRenderTarget(m_newRenderSurface,m_oldDepthSurface);
-	DEBUG_ASSERTCRASH(hr==S_OK, ("Set target failed unexpectedly."));
-	if (hr != S_OK)
-		return;
-	m_renderingToTexture = true;
-	if (TheGlobalData->m_showSoftWaterEdge)
-	{	//Soft water edges use frame buffer destination alpha so we must clear it to a known value.
-		if (m_currentFilter == FT_VIEW_MOTION_BLUR_FILTER || m_currentFilter == FT_VIEW_CROSSFADE)
-		{	//these filters rely on the previous frame being visible so we must be careful about clearing
-			//frame buffer.  Only clear the alpha channel
-// byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/Water/W3DWater.cpp
-// ?Set_DX8_Render_State@DX8Wrapper@@SAXKI@Z present-unmatched
-			DX8Wrapper::Set_DX8_Render_State(D3DRS_COLORWRITEENABLE,D3DCOLORWRITEENABLE_ALPHA);	//only clear alpha
-			ShaderClass shader=ShaderClass::_PresetOpaqueSolidShader;
-			shader.Set_Depth_Compare(ShaderClass::PASS_ALWAYS);
-			shader.Set_Depth_Mask(ShaderClass::DEPTH_WRITE_DISABLE);
-			DX8Wrapper::Set_Shader(shader);
-
-			VertexMaterialClass *vmat=VertexMaterialClass::Get_Preset(VertexMaterialClass::PRELIT_DIFFUSE);
-			DX8Wrapper::Set_Material(vmat);
-			REF_PTR_RELEASE(vmat);	//no need to keep a reference since it's a preset.
-		
-			drawViewport(0x00ffffff | (((Int)(TheWaterTransparency->m_minWaterOpacity*255.0f)) <<24));
-// byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/Water/W3DWater.cpp
-// ?Set_DX8_Render_State@DX8Wrapper@@SAXKI@Z present-unmatched
-			DX8Wrapper::Set_DX8_Render_State(D3DRS_COLORWRITEENABLE,D3DCOLORWRITEENABLE_RED|D3DCOLORWRITEENABLE_GREEN|D3DCOLORWRITEENABLE_BLUE);	//disable writes to alpha
-		}
-		else	//normal clear that overwrites everything.
-			DX8Wrapper::Clear(true, false, Vector3( 0.0f, 0.0f, 0.0f ), TheWaterTransparency->m_minWaterOpacity);
-	}
-}
+// ?startRenderToTexture@W3DShaderManager@@SAXXZ: retail body 0x000154E7 lives in game/GameEngine/Source/Common/ExactStaticThunks.cpp; the Zero Hour body here was a second strong definition.
 
 // W3DShaderManager::startRenderToTexture =======================================================
 /** Ends rendering to a texture.
@@ -3595,47 +3502,7 @@ Bool testMinimumRequirements(ChipsetType *videoChipType, CpuType *cpuType, Int *
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/W3DShaderManagerMinimumRequirements.cpp
-// ?testMinimumRequirements@W3DShaderManager@@SA_NPAW4ChipsetType@@PAW4CpuType@@PAH2PAM33@Z present-unmatched
-Bool W3DShaderManager::testMinimumRequirements(ChipsetType *videoChipType, CpuType *cpuType, Int *cpuFreq, Int *numRAM, Real *intBenchIndex, Real *floatBenchIndex, Real *memBenchIndex)
-{
-	if (videoChipType)
-		*videoChipType = getChipset();
-
-	if (cpuType)
-	{
-		*cpuType = XX;	//unknown
-
-		//Check if it's an Athlon
-		if (CPUDetectClass::Get_Processor_Manufacturer() == CPUDetectClass::MANUFACTURER_AMD &&
-// ?Get_AMD_Processor@CPUDetectClass@@SA?AW4AMDProcessorType@1@XZ present-unmatched
-				CPUDetectClass::Get_AMD_Processor() >= CPUDetectClass::AMD_PROCESSOR_ATHLON_025)
-				*cpuType = K7;
-
-		//Check if it's a P3
-		if (CPUDetectClass::Get_Processor_Manufacturer() == CPUDetectClass::MANUFACTURER_INTEL &&
-// ?Get_Intel_Processor@CPUDetectClass@@SA?AW4IntelProcessorType@1@XZ present-unmatched
-				CPUDetectClass::Get_Intel_Processor() >= CPUDetectClass::INTEL_PROCESSOR_PENTIUM_III_MODEL_7)
-				*cpuType = P3;
-		//Check if it's a P4
-		if (CPUDetectClass::Get_Processor_Manufacturer() == CPUDetectClass::MANUFACTURER_INTEL &&
-// ?Get_Intel_Processor@CPUDetectClass@@SA?AW4IntelProcessorType@1@XZ present-unmatched
-				CPUDetectClass::Get_Intel_Processor() >= CPUDetectClass::INTEL_PROCESSOR_PENTIUM4)
-				*cpuType = P4;
-	}
-
-	if (cpuFreq)
-		*cpuFreq=CPUDetectClass::Get_Processor_Speed();
-
-	if (numRAM)
-		*numRAM=CPUDetectClass::Get_Total_Physical_Memory();
-
-	if (intBenchIndex && floatBenchIndex && memBenchIndex)
-	{
-		RunBenchmark(0, NULL, floatBenchIndex, intBenchIndex, memBenchIndex);
-	}
-
-	return TRUE;
-}
+// ?testMinimumRequirements@W3DShaderManager@@SA_NPAW4ChipsetType@@PAW4CpuType@@PAH2PAM33@Z: retail body 0x00717880 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShaderManagerMinimumRequirements.cpp; the Zero Hour body here was a second strong definition.
 
 /**Try to guess how well the video card will handle the game assuming very fast CPU*/
 StaticGameLODLevel W3DShaderManager::getGPUPerformanceIndex(void)
