@@ -1,9 +1,8 @@
-// ?publish@Rva00435A40Sink@@QAEXABV?$StringBase@G@@I@Z
-// partial score=0.423 date=2026-09-28
 // stlport
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /O2 /Ob2 /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // Retail 0x00435A40 (747 bytes): word-wraps a subtitle's wide text into
-// (line, colour) entries.  Caller 0x006EE520 (Rva006EE520SubtitleUpdate.cpp)
+// (line, colour) entries.  BFME 2's counterpart is SubTitleWindow::rva00260BBF
+// (0x00260BBF there), which gave the shape of the wrap loop.  Caller 0x006EE520 (Rva006EE520SubtitleUpdate.cpp)
 // passes the text reference and colour through ILT 0x0001CCCE, which is where
 // the address-qualified class and method name come from.  The object is the
 // one Rva00435270Layout (0x00435270) drives: its +0x08 vector of 8-byte
@@ -13,18 +12,13 @@
 // matched Drawable_drawConstructPercent.cpp model.  The element type keeps the
 // address-derived name of its matched _M_insert_overflow (0x004358A0).
 #define _STLP_USE_STATIC_LIB 1
-#define _STLP_NO_EXCEPTIONS 1
+
 #include <vector>
 #include "unicode_string.h"
 
 typedef int Int;
 typedef float Real;
 
-template <typename T> inline const T *StringBase<T>::str() const
-{
-	static const T TheNullChr = 0;
-	return m_data ? m_data->data : &TheNullChr;
-}
 inline UnicodeString::UnicodeString() : m_text(0) {}
 inline UnicodeString::UnicodeString(const wchar_t *s, int len)
 {
@@ -71,13 +65,51 @@ namespace _STL
 struct Rva004358A0Element
 {
 	Rva004358A0Element( const UnicodeString &text, unsigned int color ) : m_text( text ), m_color( color ) {}
+	Rva004358A0Element( const Rva004358A0Element &other ) : m_text( other.m_text ), m_color( other.m_color ) {}
 
 	UnicodeString m_text;
 	unsigned int m_color;
 };
+
+// The matched _M_insert_overflow of this element (0x004358A0) reaches the
+// element construct at 0x00434E40 under this one-type spelling, so push_back
+// uses it here too.
+template <class Type>
+inline void _Construct( Type *destination, const Type &value )
+{
+	new( destination ) Type( value );
+}
 }
 
+enum
+{
+	SUBTITLE_SPACE = 0x20,
+	SUBTITLE_BULLET = 0x95,
+	SUBTITLE_NEWLINE = 0x0A
+};
+
 typedef _STL::Rva004358A0Element SubtitleLine;
+
+// The scans live in inline helpers: written out in publish they make it too
+// large for the compiler to expand the vector push_back calls retail expands.
+__forceinline const unsigned short *findLineStart( const unsigned short *text )
+{
+	while( *text && (*text == SUBTITLE_SPACE || *text == SUBTITLE_BULLET) )
+		++text;
+	return text;
+}
+
+__forceinline void skipSeparators( const unsigned short *&text )
+{
+	while( *text && (*text == SUBTITLE_SPACE || *text == SUBTITLE_BULLET) )
+		++text;
+}
+
+__forceinline void skipWord( const unsigned short *&text )
+{
+	while( *text && *text != SUBTITLE_SPACE && *text != SUBTITLE_BULLET && *text != SUBTITLE_NEWLINE )
+		++text;
+}
 
 class Rva00435A40Sink
 {
@@ -85,6 +117,15 @@ public:
 	void publish( const StringBase<unsigned short> &text, unsigned int color );
 
 private:
+	void restart()
+	{
+		if( m_state14 == 1 || m_state14 == 4 )
+			m_progress28 = 0;
+		m_timer1c = m_timerStart18;
+		if( m_state14 != 3 )
+			m_state14 = 0;
+	}
+
 	DisplayString *m_displayString;
 	char m_unreconstructed04[ 0x04 ];
 	_STL::vector<SubtitleLine> m_lines;
@@ -99,13 +140,6 @@ private:
 	Real m_textRight64;
 };
 
-enum
-{
-	SUBTITLE_SPACE = 0x20,
-	SUBTITLE_BULLET = 0x95,
-	SUBTITLE_NEWLINE = 0x0A
-};
-
 // ?publish@Rva00435A40Sink@@QAEXABV?$StringBase@G@@I@Z
 void Rva00435A40Sink::publish( const StringBase<unsigned short> &text, unsigned int color )
 {
@@ -115,20 +149,15 @@ void Rva00435A40Sink::publish( const StringBase<unsigned short> &text, unsigned 
 
 	while( *p )
 	{
-		const unsigned short *lineStart = p;
-		while( *lineStart && (*lineStart == SUBTITLE_SPACE || *lineStart == SUBTITLE_BULLET) )
-			++lineStart;
-
+		const unsigned short *lineStart = findLineStart( p );
 		p = lineStart;
 		const unsigned short *lineEnd = lineStart;
 		while( *p )
 		{
-			while( *p && (*p == SUBTITLE_SPACE || *p == SUBTITLE_BULLET) )
-				++p;
-			while( *p && *p != SUBTITLE_SPACE && *p != SUBTITLE_BULLET && *p != SUBTITLE_NEWLINE )
-				++p;
-
-			UnicodeString candidate( (const wchar_t *)lineStart, p - lineStart );
+			skipSeparators( p );
+			skipWord( p );
+			const unsigned short *wordEnd = p;
+			UnicodeString candidate( (const wchar_t *)lineStart, wordEnd - lineStart );
 			m_displayString->setText( candidate );
 			Int width;
 			Int height;
@@ -142,8 +171,11 @@ void Rva00435A40Sink::publish( const StringBase<unsigned short> &text, unsigned 
 
 			if( lineEnd == lineStart )
 				lineEnd = p;
-			UnicodeString line( source, lineStart - text.str(), lineEnd - lineStart );
-			m_lines.push_back( SubtitleLine( line, color ) );
+			{
+				UnicodeString line( source, lineStart - text.str(), lineEnd - lineStart );
+				SubtitleLine entry( line, color );
+				m_lines.push_back( entry );
+			}
 			if( *p == SUBTITLE_NEWLINE )
 				++p;
 			if( *lineEnd == SUBTITLE_SPACE || *lineEnd == SUBTITLE_BULLET )
@@ -154,9 +186,5 @@ void Rva00435A40Sink::publish( const StringBase<unsigned short> &text, unsigned 
 
 	m_lines.push_back( SubtitleLine( UnicodeString(), color ) );
 
-	if( m_state14 == 1 || m_state14 == 4 )
-		m_progress28 = 0;
-	m_timer1c = m_timerStart18;
-	if( m_state14 != 3 )
-		m_state14 = 0;
+	restart();
 }
