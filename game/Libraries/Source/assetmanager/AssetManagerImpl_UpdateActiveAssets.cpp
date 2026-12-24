@@ -1,12 +1,9 @@
-// ?refresh@Q1Receiver0134FAAC@@QAEXXZ
-// partial score=0.9962 date=2026-10-29
-// ?refresh@Q1Receiver0134FAAC@@QAEXXZ
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
+// cl: /Iinputs/reference/shims/sweep /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 //
 // Retail RVA 0x009EFF50, 3186 bytes (ret at +0xC71). Identity: the address pin
 // plus five matched callers (m009F0BD0, m009F0CC0, m009F19E0, m009F1A60 and
-// Gen009F1510::handle) call it as refresh on the g_theAssetRegistry receiver.
+// Gen009F1510::handle) call it on the g_theAssetRegistry receiver.
 // Layout from the matched siblings: lock +0x60, hash_map<int,Element*> +0x44,
 // seven deque<Element*> from +0x78, four 0x14-byte set wrappers from +0x190.
 //
@@ -30,16 +27,9 @@
 // the +0x44 lookup result is a const_iterator (as in the matched
 // Queue_Keys_009EFBF0), which is what puts it in memory at retail's slot.
 //
-// 2026-10-29: pass 1's sum now reads queues[1] + queues[0] + queues[2]
-// (14 -> 12 differing bytes). Residue is load scheduling in the two count
-// tails only: retail schedules the deque-1 size term first in both tails
-// (pass 0 at +0xB28, pass 1 at +0xB8F); ours starts deque 0 in pass 0 and
-// deque 2 second in pass 1. Refuted this round: deque-1-first or any
-// re-parenthesised pass-0 sum (breaks the hoisted node terms, 3232B+),
-// braced/temporary/assignment-chain pass-0 forms, branch-polarity swap,
-// every r0/r1/r2 declaration order, late declarations, and the BFME 2
-// donor's r1-before-r0 + per-arm addressing arrangement
-// (AssetManagerImplRefresh.cpp, 3169B/296 diffs here).
+// The order of the size terms depends on how each queue is spelled, not only on
+// the order of the sum: the two passes name them through different references,
+// and removing even an unused one changes the order of the hoisted loads.
 
 #include <deque>
 #include <hash_map>
@@ -185,10 +175,9 @@ public:
 class Q1Receiver0134FAAC
 {
 public:
-	void refresh();
 	void m009EFD40(Q1ReceiverLocalSet *set);
 
-private:
+protected:
 	unsigned int m_thread;
 	unsigned char m_unmodelled_004[0x1C];
 	int m_field20;
@@ -210,17 +199,22 @@ private:
 
 typedef char Q1ReceiverRefreshSizeCheck[sizeof(Q1Receiver0134FAAC) == 0x1f4 ? 1 : -1];
 
-void Q1Receiver0134FAAC::refresh()
+// The callers' placeholder receiver is the asset manager; EA's name for this
+// body is AssetManagerImpl::UpdateActiveAssets (ea_evidence.csv, strong).
+class AssetManagerImpl : public Q1Receiver0134FAAC
+{
+public:
+	void UpdateActiveAssets();
+};
+
+void AssetManagerImpl::UpdateActiveAssets()
 {
 	Q1ReceiverLock lock(&m_lock60);
 	m009EFD40((Q1ReceiverLocalSet *)&m_set190);
 	m009EFD40((Q1ReceiverLocalSet *)&m_set1a4);
 
 	Q1ReceiverPending pending;
-	Q1ReceiverQueue *queues = m_deques78;
 	Q1ReceiverQueue &r0 = m_deques78[0];
-	Q1ReceiverQueue &r2 = m_deques78[2];
-	Q1ReceiverQueue &r1 = m_deques78[1];
 
 	Q1ReceiverLocalSet known = { *(const Q1ReceiverSet *)&m_set190, 0, true };
 	known.m_set.get().insert(m_set1b8.m_tree.begin(), m_set1b8.m_tree.end());
@@ -277,6 +271,12 @@ void Q1Receiver0134FAAC::refresh()
 	for (Q1ReceiverPending::iterator it = pending.begin(); it != pending.end(); ++it)
 		m_deques78[3].push_back(it->second.m_entry);
 
+	Q1ReceiverQueue &queue0 = m_deques78[0];
+	Q1ReceiverQueue &queue2 = m_deques78[2];
+	Q1ReceiverQueue &queue1 = m_deques78[1];
+	Q1ReceiverQueue *queues = m_deques78;
+	Q1ReceiverQueue *second = queues + 1;
+	Q1ReceiverQueue *third = m_deques78 + 2;
 	for (int pass = 0; pass < 2; ++pass)
 	{
 		BfmeThingBVA keys;
@@ -310,8 +310,18 @@ void Q1Receiver0134FAAC::refresh()
 		}
 
 		if (pass == 0)
-			m_field1e0 = r0.size() + r1.size() + r2.size();
+		{
+			Q1ReceiverQueue &a0 = queue0;
+			Q1ReceiverQueue &a1 = queue1;
+			Q1ReceiverQueue &a2 = queues[2];
+			m_field1e0 = a1.size() + a0.size() + a2.size();
+		}
 		else
-			m_field1e4 = queues[1].size() + queues[0].size() + queues[2].size() - m_field1e0;
+		{
+			Q1ReceiverQueue &a0 = queues[0];
+			Q1ReceiverQueue &a1 = *second;
+			Q1ReceiverQueue &a2 = queues[2];
+			m_field1e4 = a2.size() + a0.size() + a1.size() - m_field1e0;
+		}
 	}
 }
