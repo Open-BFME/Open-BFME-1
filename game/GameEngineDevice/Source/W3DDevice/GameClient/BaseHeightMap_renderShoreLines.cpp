@@ -1,6 +1,14 @@
 // ?renderShoreLines@BaseHeightMapRenderObjClass@@IAEXPAVCameraClass@@@Z
-// partial score=0.9541 date=2026-10-13
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/sweep /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/shims/bfmeheightmap /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
+//
+// Retail 0x006CCE70, 2268 bytes: blends the shore line by writing the water depth of
+// each visible shore tile into destination alpha, up to 512 tiles per draw call.
+// Follows the Zero Hour body; the BFME map, tile list and buffer views are local.
+//
+// The texture slot is passed to BoxSetTexture directly. A named reference to it
+// takes its register from another pool and shifts every scratch register after it.
+// SetTextureStageState is called at vtable offset 0x10c of the newer Direct3D
+// device; the D3D8 header has it at another offset.
 // stlport
 #define Matrix4x4 Matrix4
 #define __PLACEMENT_VEC_NEW_INLINE
@@ -52,59 +60,6 @@ struct Rva006CCE70DeviceTable {
 };
 class ShorelineStateAdapter006CCE70 : public DX8Wrapper {
 public:
-    static __forceinline void setShoreWorldAndColor(unsigned value) {
-        unsigned changed = (*reinterpret_cast<volatile unsigned *>(&render_state_changed) & ~(1u << 18)) | 1u;
-        unsigned previous = *reinterpret_cast<volatile unsigned *>(&RenderStates[D3DRS_COLORWRITEENABLE]);
-        if (previous == value) {
-            float *world = reinterpret_cast<float *>(&render_state.world);
-            world[15] = 1.0f;
-            world[14] = 0.0f;
-            world[13] = 0.0f;
-            world[12] = 0.0f;
-            world[11] = 0.0f;
-            world[10] = 1.0f;
-            world[9] = 0.0f;
-            world[8] = 0.0f;
-            world[7] = 0.0f;
-            world[6] = 0.0f;
-            world[5] = 1.0f;
-            world[4] = 0.0f;
-            world[3] = 0.0f;
-            world[2] = 0.0f;
-            world[1] = 0.0f;
-            world[0] = 1.0f;
-            *reinterpret_cast<volatile unsigned *>(&render_state_changed) = changed;
-            return;
-        }
-        float *world = reinterpret_cast<float *>(&render_state.world);
-        world[15] = 1.0f;
-        world[14] = 0.0f;
-        world[13] = 0.0f;
-        world[12] = 0.0f;
-        world[11] = 0.0f;
-        world[10] = 1.0f;
-        world[9] = 0.0f;
-        world[8] = 0.0f;
-        world[7] = 0.0f;
-        world[6] = 0.0f;
-        world[5] = 1.0f;
-        world[4] = 0.0f;
-        world[3] = 0.0f;
-        world[2] = 0.0f;
-        world[1] = 0.0f;
-        world[0] = 1.0f;
-        *reinterpret_cast<volatile unsigned *>(&render_state_changed) = changed;
-#ifdef MESH_RENDER_SNAPSHOT_ENABLED
-        if (WW3D::Is_Snapshot_Activated()) {
-            StringClass value_name(0, true);
-            Get_DX8_Render_State_Value_Name(value_name, D3DRS_COLORWRITEENABLE, value);
-        }
-#endif
-        RenderStates[D3DRS_COLORWRITEENABLE] = value;
-        D3DDevice->SetRenderState(D3DRS_COLORWRITEENABLE, value);
-        number_of_DX8_calls++;
-        DX8_RECORD_RENDER_STATE_CHANGE();
-    }
     static __forceinline void setShoreStage() {
         if (TextureStageStates[0][D3DTSS_TEXCOORDINDEX] == 0) return;
 #ifdef MESH_RENDER_SNAPSHOT_ENABLED
@@ -164,11 +119,10 @@ void BaseHeightMapRenderObjClass::renderShoreLines(CameraClass *pCamera)
 	VertexMaterialClass *vmat = VertexMaterialClass::Get_Preset(VertexMaterialClass::PRELIT_DIFFUSE);
 	DX8Wrapper::Set_Material(vmat);
 	REF_PTR_RELEASE(vmat);
-	TextureBaseClass *&destAlphaTexture =
-		*reinterpret_cast<TextureBaseClass **>(heightMap + 0x3090);
-	BoxSetTexture(0, destAlphaTexture);
+	BoxSetTexture(0, *reinterpret_cast<TextureBaseClass **>(heightMap + 0x3090));
 	//Enabled writes to destination alpha only
-	ShorelineStateAdapter006CCE70::setShoreWorldAndColor(D3DCOLORWRITEENABLE_ALPHA);
+	DX8Wrapper::Set_Transform(D3DTS_WORLD, Matrix3D(1));
+	DX8Wrapper::Set_DX8_Render_State(D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_ALPHA);
 	BaseHeightMapScorchSetZBias(1);
 	ShorelineStateAdapter006CCE70::setShoreStage();
 

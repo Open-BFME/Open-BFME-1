@@ -2067,7 +2067,7 @@ void BaseHeightMapRenderObjClass::Render(RenderInfoClass & rinfo)
 /**Render parts of terrain that are along the coast line and have vertices directly under the
 water plane.  Applying a custom render to these polygons allows for a smoother land->water
 transition*/
-// ?renderShoreLines@BaseHeightMapRenderObjClass@@IAEXPAVCameraClass@@@Z: retail body 0x006CCE70 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap_renderShoreLines.asm; the Zero Hour body here was a second strong definition.
+// ?renderShoreLines@BaseHeightMapRenderObjClass@@IAEXPAVCameraClass@@@Z: retail body 0x006CCE70 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap_renderShoreLines.cpp; the Zero Hour body here was a second strong definition.
 
 /**Render parts of terrain that are along the coast line and have vertices directly under the
 water plane.  Applying a custom render to these polygons allows for a smoother land->water

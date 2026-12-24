@@ -87908,6 +87908,7 @@ name,address,notes
 ?rva00087A80@Rva001D0610Override@@QAEPAXXZ,0x000022BB,additive: retail call target of the red row ?updateObjValuesFromMapProperties@Object@@QAEXPAVDict@@@Z
 ?rva0008ac10@GameMessage@@QAEPAUBfmeSubENE@@PAX@Z,0x0008AC10,direct body pin: neutral opaque type-6 argument ABI with existing BfmeSubENE pointer return; retail ILT 0x00015C1C is E9 to this body; campaign=luna36h-20260907;lane=mesh
 ?rva00093f70@@YAXABVAsciiString@@@Z,0x00030508,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00092D70 calls; autopin
+?rva0009c4b0@SkirmishBattleHonors@@QAE?AVUnicodeString@@M@Z,0x00022C23,ILT entry of 0x0009C4B0 called with ECX set by the skirmish profile display; address-derived name
 ?rva000A2CF0@Rva000A2CF0View@@QBE_NW4Rva001CCFC0KindOrdinal@@@Z,0x0003251F,additive: retail call target of the red row ?rva001CCFC0@Rva001CCFC0Owner@@QAEXABVRva001CCFC0Mask@@@Z
 ?rva000B6030@@YAXPAVDict@@PAVRva001D0610Drawable@@PAXPA_NPAV?$Rva001D0610Ref@VRva001D0610AudioInfo@@@@3@Z,0x0002940B,additive: retail call target of the red row ?updateObjValuesFromMapProperties@Object@@QAEXPAVDict@@@Z
 ?rva000C4080@BFMEActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@@Z,0x00012B57,REL32 pin from 0x00271630+0x19: ILT to body 0x000C4080; retail 0x00271630 privateMoveToObject calls this ILT with TheActionManager in ECX and three stack arguments (ret 0xC body)
@@ -92456,6 +92457,7 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??_C@_0BC@EOILHCKO@lightAmbientColor?$AA@,0x0107CDA4,retail literal: 0x0107CDA4 holds "lightAmbientColor" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
 ??_C@_0BC@JLKHCDDM@lightDiffuseColor?$AA@,0x0107CDBC,retail literal: 0x0107CDBC holds "lightDiffuseColor" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
 ??_C@_0N@NOHGKKOJ@objectRadius?$AA@,0x0107D058,retail literal: 0x0107D058 holds "objectRadius" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
+?invoke@Rva0092C3E0Trampoline@@QAEXPAVBfmeHandleCX@@PAPAVTextureClass@@@Z,0x0092C3E0,forwards both handle references to the mesh model at +0xC8; ret 8 is in the callee 0x0094F300; address-derived name
 ?bfme_setAptText@Rva00579160Manager@@QAEXABVBFMERetailAsciiString@@ABVUnicodeString@@@Z,0x0000BDCA,ILT to 0x0046CBF0 WindowManager::bfme_setAptText; called at 0x0051DB30
 ?applicationIsEnabled@BfmeThingTTD@@QAE_NXZ,0x00011388,ILT to 0x00690B70; firewall test at 0x0051DB30
 ?push_back@?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z,0x00008F17,ILT 0x00008F17 to body 0x00755F10; thunk-order oracle confirms this name; W3DModelDraw 0x00778590 pushes 12-byte STLport strings built by 0x002D89D0 and destroyed by 0x000A5120

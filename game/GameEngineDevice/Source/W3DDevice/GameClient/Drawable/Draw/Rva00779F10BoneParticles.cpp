@@ -1,79 +1,32 @@
-// ?recalcBonesForClientParticleSystems@W3DModelDraw@@IAEXXZ
-// partial score=0.9 date=2026-09-28
+// ?rva00779F10@Rva0077B3F0@@QAEXXZ
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWDebug /Igame/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/shims
 // stlport
 //
-// Retail 0x00779F10 (2480 bytes): BFME's
-// W3DModelDraw::recalcBonesForClientParticleSystems, the Zero Hour method
-// grown into a list-driven attachment pass.  It merges the current state's
-// bone particle list (+0x50) with the second list at +0x10's +0x9C, reuses or
-// retires tracked systems by key, creates each new system through the
-// handle-returning ParticleSystemManager factory, places it by pristine bone,
-// bone transform or scaled bone translation, and records a tracker at the
-// front or back of the list at +0x48.  Flag, state and render-object offsets
-// follow the W3DModelDraw layout witness.
+// Retail 0x00779F10, 2480 bytes: BFME's version of Zero Hour's
+// W3DModelDraw::recalcBonesForClientParticleSystems, grown into a list-driven
+// pass.  It merges the bone particle list of the current state with a second
+// list, keeps or retires tracked systems by key, creates the new ones, places
+// each by pristine bone, bone transform or scaled bone translation, and records
+// a tracker at the front or back of the list at +0x48.
+//
+// The link order does not support the Zero Hour name for this address, so the
+// body keeps the address-derived name that its caller already uses.
+//
+// applyIndicatorColor() reads the colour sink into a local before testing it.
+// Testing and reading the member twice gives the handle's system one more
+// weighted use than the object pointer, and the two trade esi and edi.
 
 #define _STLP_NO_EXCEPTIONS 1
 #define __PLACEMENT_VEC_NEW_INLINE
 #include "rendobj.h"
+#include "../../../../../../Libraries/Include/Lib/Coord3D.h"
 #include <list>
+#include "ascii_string.h"
 
 typedef bool Bool;
 typedef int Int;
 typedef float Real;
 typedef unsigned int Color;
-
-template <class T> struct StringData
-{
-	int refs;
-	unsigned short length, capacity;
-	T text[1];
-};
-
-template <class T> class StringBase
-{
-	friend class AsciiString;
-
-protected:
-	StringBase() : m_data(0) {}
-	~StringBase() { releaseBuffer(); }
-	StringData<T> *m_data;
-
-private:
-	StringBase(const StringBase &s);
-	void releaseBuffer();
-
-public:
-	void set(const StringBase &s);
-};
-
-class AsciiString : private StringBase<char>
-{
-public:
-	AsciiString() {}
-	AsciiString(const AsciiString &s) : StringBase<char>(s) {}
-	~AsciiString() {}
-	AsciiString &operator=(const AsciiString &s)
-	{
-		StringBase<char>::set(s);
-		return *this;
-	}
-	const char *str() const { return m_data ? m_data->text : ""; }
-};
-
-struct Coord3D
-{
-	Real x;
-	Real y;
-	Real z;
-
-	void zero()
-	{
-		x = 0.0f;
-		y = 0.0f;
-		z = 0.0f;
-	}
-};
 
 enum ParticleSystemID
 {
@@ -114,8 +67,9 @@ public:
 	ParticleSystemID getSystemID() const { return m_systemID; }
 	void applyIndicatorColor(Color color)
 	{
-		if (m_colorSink)
-			m_colorSink->setColor(color);
+		Rva00779F10ColorSink *sink = m_colorSink;
+		if (sink)
+			sink->setColor(color);
 	}
 
 	char m_pad000[0x98];
@@ -232,6 +186,15 @@ struct Rva0076AA30Element
 	Bool retired;
 };
 
+// Both constructors are out of line in retail.
+namespace _STL
+{
+template <> void _Construct<Rva0076A930Element, Rva0076A930Element>(Rva0076A930Element *,
+	const Rva0076A930Element &);
+template <> void _Construct<Rva0076AA30Element, Rva0076AA30Element>(Rva0076AA30Element *,
+	const Rva0076AA30Element &);
+}
+
 // Zero Hour's name for the tracker record.
 typedef Rva0076AA30Element ParticleSysTrackerType;
 
@@ -282,7 +245,8 @@ protected:
 	const W3DModelDrawModuleData *getW3DModelDrawModuleData() const { return m_moduleData; }
 	Drawable *getDrawable() const { return m_drawable; }
 
-	void recalcBonesForClientParticleSystems();
+	void updateBoneParticleSystem(Rva0076A930Element info, const Drawable *drawable);
+	void createBoneParticleSystem(const Rva0076A930Element &info, const Drawable *drawable);
 
 	Rva00779F10Extra *m_extra010;
 	const ModelConditionInfo *m_curState;
@@ -295,7 +259,151 @@ protected:
 	std::list<ParticleSysTrackerType> m_particleSystemIDs;
 };
 
-void W3DModelDraw::recalcBonesForClientParticleSystems()
+// The caller at 0x0077B3F0 records this body under the address-derived name.
+class Rva0077B3F0 : public W3DModelDraw
+{
+public:
+	void rva00779F10();
+};
+
+// Creates the system of one bone entry, places it and records its tracker.
+// ?createBoneParticleSystem@W3DModelDraw@@IAEXABURva0076A930Element@@PBVDrawable@@@Z absent-from-retail
+__forceinline void W3DModelDraw::createBoneParticleSystem(const Rva0076A930Element &info,
+	const Drawable *drawable)
+{
+	BfmeParticleSystemHandle handle = TheParticleSystemManager->createParticleSystem(
+		info.particleSystemTemplate, true);
+	if (!handle)
+		return;
+
+	if (info.drawableFilter != 0)
+	{
+		Int current = drawable->m_int2ec;
+		if (current != info.drawableFilter)
+			return;
+	}
+
+	Coord3D pos;
+	pos.x = 0.0f;
+	pos.y = 0.0f;
+	pos.z = 0.0f;
+	Real rotation = 0.0f;
+	Int boneIndex = m_renderObject ? m_renderObject->Get_Bone_Index(info.boneName.str()) : 0;
+
+	if (getW3DModelDrawModuleData()->m_usePristineBones)
+	{
+		Matrix3D transform;
+		if (getDrawable()->getPristineBonePositions(info.boneName.str(), 0, 0, &transform, 1))
+			handle->setLocalTransform(&transform);
+	}
+	else if (info.localTransform)
+	{
+		if (boneIndex != 0 && m_renderObject)
+		{
+			Matrix3D transform = m_renderObject->Get_Bone_Transform(boneIndex);
+			handle->setLocalTransform(&transform);
+		}
+		else
+		{
+			handle->setPosition(&pos);
+			handle->rotateLocalTransformZ(0.0f);
+		}
+	}
+	else
+	{
+		if (boneIndex != 0 && m_renderObject)
+		{
+			// The bone is read with the object at the origin and scaled as drawn.
+			Matrix3D originalTransform = m_renderObject->Get_Transform();
+			Matrix3D tmp(true);
+			tmp.Scale(getDrawable()->getScale());
+			m_renderObject->Set_Transform(tmp);
+			const Matrix3D boneTransform = m_renderObject->Get_Bone_Transform(boneIndex);
+			Vector3 vpos = boneTransform.Get_Translation();
+			rotation = boneTransform.Get_Z_Rotation();
+			m_renderObject->Set_Transform(originalTransform);
+			pos.x = vpos.X;
+			pos.y = vpos.Y;
+			pos.z = vpos.Z;
+		}
+		handle->setPosition(&pos);
+		handle->rotateLocalTransformZ(rotation);
+	}
+
+	handle->attachToDrawable(drawable);
+	handle->setSaveable(false);
+	handle->m_localTransformMode = info.localTransform;
+
+	Object *obj = drawable->getObject();
+	if (obj && info.useIndicatorColor)
+		handle->applyIndicatorColor(obj->getIndicatorColor());
+
+	if (drawable->isDrawableEffectivelyHidden() || m_fullyObscuredByShroud)
+		handle->stop();
+
+	ParticleSysTrackerType tracker;
+	tracker.id = handle->m_systemID;
+	tracker.boneIndex = boneIndex;
+	tracker.boneName = info.boneName;
+	tracker.key = info.key;
+	tracker.retired = false;
+
+	if (info.callback)
+		info.callback(info.userData, handle->getSystemID());
+
+	if (handle->m_localTransformMode)
+		m_particleSystemIDs.push_front(tracker);
+	else
+		m_particleSystemIDs.push_back(tracker);
+}
+
+// Handles one bone entry.  A tracked system with the same key is kept, retired
+// or destroyed by the entry's mode; otherwise a new system is created.
+// ?updateBoneParticleSystem@W3DModelDraw@@IAEXURva0076A930Element@@PBVDrawable@@@Z absent-from-retail
+__forceinline void W3DModelDraw::updateBoneParticleSystem(Rva0076A930Element info,
+	const Drawable *drawable)
+{
+	if (info.key != 0)
+	{
+		std::list<ParticleSysTrackerType>::iterator t = m_particleSystemIDs.begin();
+		while (t != m_particleSystemIDs.end())
+		{
+			if (t->key != info.key)
+			{
+				++t;
+				continue;
+			}
+
+			Int mode = info.mode;
+			if (mode == 3)
+				return;
+			if (t->retired)
+				return;
+
+			if (mode == 2 || mode == 1)
+			{
+				BfmeParticleSystemHandle existing =
+					TheParticleSystemManager->findParticleSystemByID(t->id);
+				if (existing)
+					existing->destroy();
+				if (mode == 1)
+					m_particleSystemIDs.erase(t);
+				else if (mode == 2)
+					t->retired = true;
+				return;
+			}
+			++t;
+		}
+	}
+
+	if (info.particleSystemTemplate == 0)
+		return;
+
+	createBoneParticleSystem(info, drawable);
+}
+
+// W3DModelDraw::recalcBonesForClientParticleSystems in Zero Hour.
+void Rva0077B3F0::rva00779F10()
 {
 	if (m_needRecalcBoneParticleSystems)
 	{
@@ -314,113 +422,11 @@ void W3DModelDraw::recalcBonesForClientParticleSystems()
 				src != m_extra010->m_particleSysBones.end(); ++src)
 				bones.push_back(*src);
 
-			for (std::list<Rva0076A930Element>::iterator it = bones.begin(); it != bones.end(); ++it)
+			std::list<Rva0076A930Element>::iterator it = bones.begin();
+			while (it != bones.end())
 			{
-				Rva0076A930Element info = *it;
-
-				if (info.key != 0)
-				{
-					for (std::list<ParticleSysTrackerType>::iterator t = m_particleSystemIDs.begin();
-						t != m_particleSystemIDs.end(); ++t)
-					{
-						if (t->key != info.key)
-							continue;
-
-						Int mode = info.mode;
-						if (mode == 3 || t->retired)
-							goto next;
-
-						if (mode == 2 || mode == 1)
-						{
-							BfmeParticleSystemHandle existing =
-								TheParticleSystemManager->findParticleSystemByID(t->id);
-							if (existing)
-								existing->destroy();
-							if (mode == 1)
-								m_particleSystemIDs.erase(t);
-							else if (mode == 2)
-								t->retired = true;
-							goto next;
-						}
-					}
-				}
-
-				if (info.particleSystemTemplate == 0)
-					goto next;
-
-				{
-					BfmeParticleSystemHandle handle = TheParticleSystemManager->createParticleSystem(
-						info.particleSystemTemplate, true);
-					if (!handle)
-						goto next;
-
-					if (info.drawableFilter != 0 && drawable->m_int2ec != info.drawableFilter)
-						goto next;
-
-					Coord3D pos;
-					pos.zero();
-					Real rotation = 0.0f;
-					Int boneIndex = m_renderObject ? m_renderObject->Get_Bone_Index(info.boneName.str()) : 0;
-
-					if (getW3DModelDrawModuleData()->m_usePristineBones)
-					{
-						Matrix3D transform;
-						if (getDrawable()->getPristineBonePositions(info.boneName.str(), 0, 0, &transform, 1))
-							handle->setLocalTransform(&transform);
-					}
-					else if (info.localTransform && boneIndex != 0 && m_renderObject)
-					{
-						Matrix3D transform = m_renderObject->Get_Bone_Transform(boneIndex);
-						handle->setLocalTransform(&transform);
-					}
-					else
-					{
-						if (!info.localTransform && boneIndex != 0 && m_renderObject)
-						{
-							Matrix3D originalTransform = m_renderObject->Get_Transform();
-							Matrix3D tmp(true);
-							tmp.Scale(getDrawable()->getScale());
-							m_renderObject->Set_Transform(tmp);
-							const Matrix3D boneTransform = m_renderObject->Get_Bone_Transform(boneIndex);
-							Vector3 vpos = boneTransform.Get_Translation();
-							rotation = boneTransform.Get_Z_Rotation();
-							m_renderObject->Set_Transform(originalTransform);
-							pos.x = vpos.X;
-							pos.y = vpos.Y;
-							pos.z = vpos.Z;
-						}
-						handle->setPosition(&pos);
-						handle->rotateLocalTransformZ(rotation);
-					}
-
-					handle->attachToDrawable(drawable);
-					handle->setSaveable(false);
-					handle->m_localTransformMode = info.localTransform;
-
-					Object *obj = drawable->getObject();
-					if (obj && info.useIndicatorColor)
-						handle->applyIndicatorColor(obj->getIndicatorColor());
-
-					if (drawable->isDrawableEffectivelyHidden() || m_fullyObscuredByShroud)
-						handle->stop();
-
-					ParticleSysTrackerType tracker;
-					tracker.id = handle->getSystemID();
-					tracker.boneIndex = boneIndex;
-					tracker.boneName = info.boneName;
-					tracker.key = info.key;
-					tracker.retired = false;
-
-					if (info.callback)
-						info.callback(info.userData, handle->getSystemID());
-
-					if (handle->m_localTransformMode)
-						m_particleSystemIDs.push_front(tracker);
-					else
-						m_particleSystemIDs.push_back(tracker);
-				}
-			next:
-				;
+				updateBoneParticleSystem(*it, drawable);
+				++it;
 			}
 			bones.clear();
 		}

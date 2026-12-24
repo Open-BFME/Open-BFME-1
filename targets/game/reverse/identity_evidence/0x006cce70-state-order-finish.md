@@ -1,5 +1,7 @@
 # Shoreline initial-state finish attempt
 
+**Resolved.** The body is byte-exact C++ in `game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap_renderShoreLines.cpp`; the MASM file is gone. The state changes are the plain `Set_Transform(D3DTS_WORLD, Matrix3D(1))` and `Set_DX8_Render_State`. What was left was one scratch register pick: passing the destination alpha texture to `BoxSetTexture` directly, without a named reference, makes that address a scratch value, and `render_state_changed` then lands in ecx as in retail. The sections below record the state before that.
+
 The target remains a partial. The preferred reconstruction emits the complete 2268-byte body with 104 masked differences, improved from 178. The scoped byte comparison finds 115 differences, improved from 189. An additional diagnostic that binds DIR32 operands to recorded globals instead of copying the retail bytes finds 143 differences, improved from 281. The bank is evidence and adds no recovered bytes to progress.
 
 ## Revision and reproduction
