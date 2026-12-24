@@ -1,4 +1,4 @@
-// cl: /MD /D_STLP_USE_STATIC_LIB
+// cl: /MD /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 // STLport narrow string extractor at retail 0x0053C820.
 

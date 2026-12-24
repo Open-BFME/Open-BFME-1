@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 // Open-BFME7: INI field parser at 0x002D4AA0 (74 B): scans one percent-or-real
 // token through INI::parsePercentToReal into a Real local and pushes it onto
