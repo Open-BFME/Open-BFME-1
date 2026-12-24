@@ -82337,7 +82337,6 @@ name,address,notes
 ?finish@BfmeRvaB7E0Owner@@QAEXPAVBfmeRvaB7E0Object@@_N@Z,0x000035E9,assigned-body helper for Rva00247E80
 ?finish@BfmeRvaCDB0Callback@@QAEXPAVBfmeRvaCDB0Member@@H@Z,0x0004874D,assigned body helper for Rva0024CDB0
 ?finish@BfmeSub1CC_EC3@@QAEXPAUMat12@@HHH@Z,0x00033861,ILT thunk to 0x001B8400 the copyMatrixAndGo finish at 0x001B9C50
-?finish@ElvenWoodSpecialPower@@QAEXPAVSpecialPowerLocation@@@Z,0x0003E757,ILT of 0x0025C220; the class is proven by the vftable ??0ElvenWoodSpecialPower@@ stores but the method name is still a placeholder
 ?finish@Open2Hub@@QAEXXZ,0x000465A1,Open2 0x00783010 hub teardown (ILT)
 ?finish@Rva0006AB90FunctionCurve@@QAEXXZ,0x0006ACF0,typed thiscall curve accumulator finalization body; retail0006AF00 calls viaILT00024000; receiver layout proven by adjacent0006AB90 and0006ACF0; campaign=luna36h-20260907
 ?finish@Rva0019BC00Owner@@QAEXH@Z,0x000026EE,ILT thunk to 0x0019B850 finish after field writes
