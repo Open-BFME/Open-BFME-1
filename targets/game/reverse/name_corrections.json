@@ -22830,5 +22830,15 @@
   "after_sha256": "5c48afba92374b79ef6e13953d81f942cc695f31bf55421fafd26f0aa4a8e0fc",
   "evidence": "targets/game/reverse/identity_evidence/008d0080-idle-pool-name.md",
   "reason": "the type is part of the mangled name of g_rva8CD130IdleHook and the ledger pins that variable with Rva00899560Pool"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x000dc270.cpp",
+  "new_path": "game/GameEngine/Source/Common/RTS/PlayerXfer.cpp",
+  "old_name": "Player",
+  "new_name": "Rva000DC270Player",
+  "before_sha256": "bf7612329f45c6552f09f96eb3cb93418dbcfa9de93046156535025601c7ceec",
+  "after_sha256": "7e7d5d014ee41973708901a38e088844300916d8eb9d234fb162615260d7fabd",
+  "evidence": "targets/game/reverse/identity_evidence/000dc270-player-xfer-name.md",
+  "reason": "the retail link table contradicts ?xfer@Player@@ at every access level; the row uses an address-derived class"
  }
 ]
