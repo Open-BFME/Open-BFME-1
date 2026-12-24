@@ -14,8 +14,7 @@
 // Object/SpecialPower/SpecialPowerModule.cpp:664) instruction for
 // instruction: bail while m_pausedCount is positive or the object is disabled,
 // tell the update modules the intent, and trigger immediately unless the module
-// data says the update module starts the attack.  finishSpecialPower is that
-// upstream triggerSpecialPower.
+// data says the update module starts the attack.
 
 #include "../../../../Include/Common/ScalarTypes.h"
 
@@ -52,8 +51,9 @@ class SpecialPowerModule : public SpecialPowerModuleBaseView, public SpecialPowe
 protected:
 	void initiateIntentToDoSpecialPower(const Object *targetObj, const Coord3D *targetPos, UnsignedInt commandOptions, UnsignedInt arg4);
 
+	void triggerSpecialPower(const Coord3D *location);
+
 public:
-	void finishSpecialPower(UnsignedInt arg);
 	virtual void doSpecialPower(UnsignedInt commandOptions);
 
 private:
@@ -73,5 +73,5 @@ void SpecialPowerModule::doSpecialPower(UnsignedInt commandOptions)
 	}
 	initiateIntentToDoSpecialPower(0, 0, commandOptions, 0);
 	if (m_moduleData[0xc] == 0)
-		finishSpecialPower(0);
+		triggerSpecialPower(0);
 }
