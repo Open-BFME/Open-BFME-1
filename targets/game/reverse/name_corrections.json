@@ -22690,5 +22690,485 @@
   "after_sha256": "e7949f94b3d99272607a6600b8e701b295169fa7978fe21419c65297059a7cb0",
   "evidence": "targets/game/reverse/identity_evidence/00161dc0-buildlistinfo-gettemplatename.md",
   "reason": "False pairing during removal of the duplicate accessor. SidesList.cpp is unchanged and includes GameLogic/SidesList.h, which defines BuildListInfo::getTemplateName. The original decorated name and the +8 string copy at 0x00161DC0 both remain. Rva00194150Table was already present as the lookup table whose getIndexedRecord takes a BuildListInfo reference."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/ParameterGetUiText.cpp",
+  "old_name": "RELATION",
+  "new_name": "Rva00352E80Type57",
+  "before_sha256": "89f4f99551ecb9c54931b8d4a10748b080e286021186fe36594edd02d30eee2e",
+  "after_sha256": "a18b83fe95f05f5bf945b33e006a5c6089342247e9fada626e396b3795b361b9",
+  "evidence": "targets/game/reverse/identity_evidence/00352e80-parameter-getuitext-false-pairing.md",
+  "reason": "False pairing during removal of the duplicate Zero Hour Parameter::getUiText. ParameterGetUiText.cpp is unchanged and declares both RELATION (19) and Rva00352E80Type57 (57) with separate switch cases."
+ },
+ {
+  "old_path": "game/Libraries/Source/WWVegas/WW3D2/WW3D__Invalidate_TexturesMethodThunk.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WW3D2/WW3D__Invalidate_TexturesMethodThunk.cpp",
+  "old_name": "AssetReference",
+  "new_name": "Rva009EBCE0AssetReference",
+  "before_sha256": "99120184fd27542969e610ad737fe69e14fb1b08a337591b8a1c2ea2aa57109f",
+  "after_sha256": "1307c21edbc6460f5ff67323b5ec420b05be7f57e287f237a11ef4c144328700",
+  "evidence": "targets/game/reverse/identity_evidence/00c61859-return-view-unification.md",
+  "reason": "The matched row at 0x009EBDC0 is ?Rva009EBDC0@@YA?AVRva009EBCE0AssetReference@@XZ since 5a5a21c1de, so this caller must return that class to link. AssetReference stays as a typedef and in all uses."
+ },
+ {
+  "old_path": "game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp",
+  "old_name": "AssetReference",
+  "new_name": "Rva009EBCE0AssetReference",
+  "before_sha256": "43de67b433547d7a657390b1bfcac9d7631969f2ddc79f59e9b8daed35988ce0",
+  "after_sha256": "c1dde374cf92fe49bd5b6dd2219b532a5336e7ab5a036294a2ca09c8445d5c99",
+  "evidence": "targets/game/reverse/identity_evidence/00c61859-return-view-unification.md",
+  "reason": "The matched row at 0x009EBDC0 is ?Rva009EBDC0@@YA?AVRva009EBCE0AssetReference@@XZ since 5a5a21c1de, so this caller must return that class to link. AssetReference stays as a typedef and in all uses."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/ParameterGetUiText.cpp",
+  "old_name": "RELATION",
+  "new_name": "Rva00352E80Type57",
+  "before_sha256": "6249749ede1508be31533c1b167eaa85a13fc46a22c4f4e889499708311d0eec",
+  "after_sha256": "a18b83fe95f05f5bf945b33e006a5c6089342247e9fada626e396b3795b361b9",
+  "evidence": "targets/game/reverse/identity_evidence/00352e80-parameter-getuitext-false-pairing.md",
+  "reason": "False pairing during removal of the duplicate Zero Hour Parameter::getUiText. ParameterGetUiText.cpp is unchanged and declares both RELATION (19) and Rva00352E80Type57 (57) with separate switch cases."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0089e2b0.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptString/EAStringCReplaceAll.cpp",
+  "old_name": "Replace",
+  "new_name": "rva0089E2B0",
+  "before_sha256": "a76938500f3e3584bc48f77081ca5ea6fa9bf89a3ccf3be8a2f4fde5a290e2d3",
+  "after_sha256": "65b7c8a363fc2c19c7e3e523d0924e16198c166a5b794df5db848d4cbb840bce",
+  "evidence": "targets/game/reverse/identity_evidence/0089e2b0-apt-string-replace-all.md",
+  "reason": "Replace describes the behaviour and has no evidence; the existing pin at 0x0089E2B0 already uses the address"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002e22f0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaSpyData_xfer.cpp",
+  "old_name": "xfer",
+  "new_name": "rva002E22F0",
+  "before_sha256": "34ee0589eb290135416198634e702f8b564549ae5b9312cb6e5204203d3f6a06",
+  "after_sha256": "18f5da1469f576b50fa410c3b34f618626322df4dded1372d928a8931e0d571b",
+  "evidence": "targets/game/reverse/identity_evidence/002e22f0-lua-spy-data-xfer.md",
+  "reason": "Retail's incremental link table order contradicts the draft's name xfer on LuaSpyData; no other source names the member."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002e22f0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaSpyData_xfer.cpp",
+  "old_name": "LuaSpyRecord",
+  "new_name": "Rva002E1520Record",
+  "before_sha256": "34ee0589eb290135416198634e702f8b564549ae5b9312cb6e5204203d3f6a06",
+  "after_sha256": "18f5da1469f576b50fa410c3b34f618626322df4dded1372d928a8931e0d571b",
+  "evidence": "targets/game/reverse/identity_evidence/002e22f0-lua-spy-data-xfer.md",
+  "reason": "Retail's incremental link table order contradicts the draft's element name LuaSpyRecord in three vector instantiations."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003fd7d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathComputePointOnPath.cpp",
+  "old_name": "Locomotor",
+  "new_name": "Rva001B7200Locomotor",
+  "before_sha256": "e697b7fa25197f92923579a81a52e136432772a6b6883073b71b99e7a7725720",
+  "after_sha256": "1dd16742fc9779965e9418acaa19b5fa4ff8e2f47b67475a224937fd21a8a25c",
+  "evidence": "targets/game/reverse/identity_evidence/003fd7d0-computepointonpath-locomotor-parameter.md",
+  "reason": "The parameter type follows the pinned name on the thunk 0x00008A9E that the matched callers link against. The spelling with Locomotor is refused by the thunk table. The body still calls Locomotor::getPreferredHeight."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00778590.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawRva00778590.cpp",
+  "old_name": "Debug",
+  "new_name": "BfmeAwakenDebug",
+  "before_sha256": "6e4d927a7eaa1c960ccb4dda7b17096d42efc30dd4516ad4c308aa32d3144a4f",
+  "after_sha256": "8841810d445a01d0348615039b5bbf37796d6cd51b25f733af5d9352658f6084",
+  "evidence": "targets/game/reverse/identity_evidence/00778590-model-state-names.md",
+  "reason": "ledger spelling of the awaken debug global class and of the C helper symbol"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00778590.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawRva00778590.cpp",
+  "old_name": "_Gen_0075FB90",
+  "new_name": "Gen_0075FB90",
+  "before_sha256": "6e4d927a7eaa1c960ccb4dda7b17096d42efc30dd4516ad4c308aa32d3144a4f",
+  "after_sha256": "8841810d445a01d0348615039b5bbf37796d6cd51b25f733af5d9352658f6084",
+  "evidence": "targets/game/reverse/identity_evidence/00778590-model-state-names.md",
+  "reason": "ledger spelling of the awaken debug global class and of the C helper symbol"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00925860.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WW3D2/MeshGeometryDeformedVertices.cpp",
+  "old_name": "pad_00",
+  "new_name": "m_pad0",
+  "before_sha256": "82a89240bb981c1bc86954fb0b004d5f4cccc8844e5a02ec9aff5966c8b9ded3",
+  "after_sha256": "299b454eb5e6b151dd2671a6d9567824915e7ce0cf8b5f4f09718336cb1ae4bd",
+  "evidence": "targets/game/reverse/identity_evidence/00925d10-00925860-mesh-deform-pairing.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with the source of its near twin. The evidence file explains it."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00925860.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WW3D2/MeshGeometryDeformedVertices.cpp",
+  "old_name": "pad_2c",
+  "new_name": "m_pad1",
+  "before_sha256": "82a89240bb981c1bc86954fb0b004d5f4cccc8844e5a02ec9aff5966c8b9ded3",
+  "after_sha256": "299b454eb5e6b151dd2671a6d9567824915e7ce0cf8b5f4f09718336cb1ae4bd",
+  "evidence": "targets/game/reverse/identity_evidence/00925d10-00925860-mesh-deform-pairing.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with the source of its near twin. The evidence file explains it."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00925860.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WW3D2/MeshGeometryDeformedVertices.cpp",
+  "old_name": "pad_38",
+  "new_name": "m_pad2",
+  "before_sha256": "82a89240bb981c1bc86954fb0b004d5f4cccc8844e5a02ec9aff5966c8b9ded3",
+  "after_sha256": "299b454eb5e6b151dd2671a6d9567824915e7ce0cf8b5f4f09718336cb1ae4bd",
+  "evidence": "targets/game/reverse/identity_evidence/00925d10-00925860-mesh-deform-pairing.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with the source of its near twin. The evidence file explains it."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "get0C",
+  "new_name": "rva003AD2C0",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "get1C",
+  "new_name": "rva003AD2F0",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "getAscii",
+  "new_name": "rva003AD350",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "getCoord",
+  "new_name": "rva003AC9F0",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "getDesc",
+  "new_name": "rva003AD380",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "getLabel",
+  "new_name": "rva003AD320",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "getName",
+  "new_name": "rva003AD260",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ad8b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003AD8B0CampaignItems.cpp",
+  "old_name": "getSecond",
+  "new_name": "rva003AD290",
+  "before_sha256": "0e13cb285062a4db53f03cf6894095144acbb2293faa4c9bd2d28d3c18961131",
+  "after_sha256": "93771112e647185d915a3a01b858d5296bf68e9f63472bd3fda0c6dda1a7ee72",
+  "evidence": "targets/game/reverse/identity_evidence/003ad8b0-record-getter-names.md",
+  "reason": "The draft guessed this getter's name. The matched body calls the retail copy reached through the ILT; its ledger name belongs to another class, so the call is spelled by address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0089d180.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva0089D180Expand.cpp",
+  "old_name": "rebuild",
+  "new_name": "rva0089D180",
+  "before_sha256": "f86138ac94c75b53874f2f20e2da466f1ec9fbe61c506686bd6b8254b06957db",
+  "after_sha256": "4316ed83ca1767494713ecb5372c2908d9423dc251751f34bb5ab31a72285c66",
+  "evidence": "targets/game/reverse/identity_evidence/0089d180-table-resize-name.md",
+  "reason": "symbols.csv pins this address as Rva8D0D80Table::rva0089D180; the matched callers 0x0089D5B0 and 0x0089D890 pass their own table"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0029e330.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/ProductionUpdateRva0029E330.cpp",
+  "old_name": "drawable",
+  "new_name": "rva00410D20",
+  "before_sha256": "ec7211c000bbfb2862a73390a3710c7344a9ac2946bfd0b75b63f5bd4b047bd2",
+  "after_sha256": "6eba3c559a8a682e10b7f5582f54bc500395a165fcb5e87ce00adcfe8e9a417c",
+  "evidence": "targets/game/reverse/identity_evidence/0029e330-production-update-callees.md",
+  "reason": "alignment of a draft's local names with the port's callees; value is the ledger name of 0x0029C440"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0029e330.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/ProductionUpdateRva0029E330.cpp",
+  "old_name": "drawable",
+  "new_name": "rva00411DD0",
+  "before_sha256": "ec7211c000bbfb2862a73390a3710c7344a9ac2946bfd0b75b63f5bd4b047bd2",
+  "after_sha256": "6eba3c559a8a682e10b7f5582f54bc500395a165fcb5e87ce00adcfe8e9a417c",
+  "evidence": "targets/game/reverse/identity_evidence/0029e330-production-update-callees.md",
+  "reason": "alignment of a draft's local names with the port's callees; value is the ledger name of 0x0029C440"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0029e330.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/ProductionUpdateRva0029E330.cpp",
+  "old_name": "frames",
+  "new_name": "bfmeDelayB",
+  "before_sha256": "ec7211c000bbfb2862a73390a3710c7344a9ac2946bfd0b75b63f5bd4b047bd2",
+  "after_sha256": "6eba3c559a8a682e10b7f5582f54bc500395a165fcb5e87ce00adcfe8e9a417c",
+  "evidence": "targets/game/reverse/identity_evidence/0029e330-production-update-callees.md",
+  "reason": "alignment of a draft's local names with the port's callees; value is the ledger name of 0x0029C440"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0029e330.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/ProductionUpdateRva0029E330.cpp",
+  "old_name": "position",
+  "new_name": "rva00411DD0",
+  "before_sha256": "ec7211c000bbfb2862a73390a3710c7344a9ac2946bfd0b75b63f5bd4b047bd2",
+  "after_sha256": "6eba3c559a8a682e10b7f5582f54bc500395a165fcb5e87ce00adcfe8e9a417c",
+  "evidence": "targets/game/reverse/identity_evidence/0029e330-production-update-callees.md",
+  "reason": "alignment of a draft's local names with the port's callees; value is the ledger name of 0x0029C440"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0029e330.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/ProductionUpdateRva0029E330.cpp",
+  "old_name": "value",
+  "new_name": "rva0029C440",
+  "before_sha256": "ec7211c000bbfb2862a73390a3710c7344a9ac2946bfd0b75b63f5bd4b047bd2",
+  "after_sha256": "6eba3c559a8a682e10b7f5582f54bc500395a165fcb5e87ce00adcfe8e9a417c",
+  "evidence": "targets/game/reverse/identity_evidence/0029e330-production-update-callees.md",
+  "reason": "alignment of a draft's local names with the port's callees; value is the ledger name of 0x0029C440"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "examineNeighbors",
+  "new_name": "rva003E6EE0",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "expandLayers",
+  "new_name": "rva003DAE40",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "getCell",
+  "new_name": "rva003D6490",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "alignment only: the landed file still calls getCell; rva003D6490 is the inlined body of the matched 0x003D6490"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "getMoveAwayFromPath",
+  "new_name": "rva003E86A0",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "ILT oracle CONTRADICTS the Zero Hour spelling at 0x003E86A0; it stays in the header comment"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "resetLists",
+  "new_name": "rva003D5FC0",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "setAllPassable",
+  "new_name": "bfmeFillAL",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e86a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E86A0MoveAway.cpp",
+  "old_name": "stepCell",
+  "new_name": "bfmeStepE05B0",
+  "before_sha256": "fd6dc947c0d41c24e81b5ee14893ecb84897e6bff93c399085e4eb93ca8436d4",
+  "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
+  "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e17a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp",
+  "old_name": "copyIndexed",
+  "new_name": "rva003D6400",
+  "before_sha256": "2b6a466272cfcaac461dfe3757eda158d49301eebd86bc11125063225c93cfbf",
+  "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
+  "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e17a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp",
+  "old_name": "getAI",
+  "new_name": "bfmeIsComputerControlled",
+  "before_sha256": "2b6a466272cfcaac461dfe3757eda158d49301eebd86bc11125063225c93cfbf",
+  "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
+  "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
+  "reason": "alignment only: the landed file has the accessor as getAIUpdateInterface; bfmeIsComputerControlled is another call of both files"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e17a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp",
+  "old_name": "getAircraftPath",
+  "new_name": "rva003E17A0",
+  "before_sha256": "2b6a466272cfcaac461dfe3757eda158d49301eebd86bc11125063225c93cfbf",
+  "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
+  "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
+  "reason": "the thunk table contradicts getAircraftPath at this address; the row keeps an address-derived name"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e17a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp",
+  "old_name": "pathPenalty",
+  "new_name": "rva003DB900",
+  "before_sha256": "2b6a466272cfcaac461dfe3757eda158d49301eebd86bc11125063225c93cfbf",
+  "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
+  "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e17a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp",
+  "old_name": "releaseInfo",
+  "new_name": "rva003D6400",
+  "before_sha256": "2b6a466272cfcaac461dfe3757eda158d49301eebd86bc11125063225c93cfbf",
+  "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
+  "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
+  "reason": "alignment only: the attempt-local helper around ILT 0x0004B3B7 is rva003F6F10 in the landed file, the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e17a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp",
+  "old_name": "stepCell",
+  "new_name": "bfmeStepD4F90",
+  "before_sha256": "2b6a466272cfcaac461dfe3757eda158d49301eebd86bc11125063225c93cfbf",
+  "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
+  "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008d0080.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp",
+  "old_name": "Pool",
+  "new_name": "Rva00899560Pool",
+  "before_sha256": "ec78a06d517eaf199c400f420d873e692d2451bfee91f8c5979f19566ee0b4bd",
+  "after_sha256": "5c48afba92374b79ef6e13953d81f942cc695f31bf55421fafd26f0aa4a8e0fc",
+  "evidence": "targets/game/reverse/identity_evidence/008d0080-idle-pool-name.md",
+  "reason": "the type is part of the mangled name of g_rva8CD130IdleHook and the ledger pins that variable with Rva00899560Pool"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x000dc270.cpp",
+  "new_path": "game/GameEngine/Source/Common/RTS/PlayerXfer.cpp",
+  "old_name": "Player",
+  "new_name": "Rva000DC270Player",
+  "before_sha256": "bf7612329f45c6552f09f96eb3cb93418dbcfa9de93046156535025601c7ceec",
+  "after_sha256": "7e7d5d014ee41973708901a38e088844300916d8eb9d234fb162615260d7fabd",
+  "evidence": "targets/game/reverse/identity_evidence/000dc270-player-xfer-name.md",
+  "reason": "the retail link table contradicts ?xfer@Player@@ at every access level; the row uses an address-derived class"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x007d5020.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/ScreenFilterRva007D6B70PostRender.cpp",
+  "old_name": "ScreenZoomFilter",
+  "new_name": "Rva007D6B70",
+  "before_sha256": "37020889c2dbf6930ca069dd966b220215fc05ea5d2b956321cfd60e7eaa9bd8",
+  "after_sha256": "d567373e1dc93a961117d1ff3e6188fa7cdb6d77aee4bc932098dc5eaf768054",
+  "evidence": "targets/game/reverse/identity_evidence/007d5020-postrender-name.md",
+  "reason": "the vftable at 0x01128B24 is installed by the matched Rva007D6B70 constructor and the retail link table contradicts ScreenZoomFilter"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003fa5b0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderClassifyObjectFootprint.cpp",
+  "old_name": "classifyFence003F7D10",
+  "new_name": "bfmeSetMode",
+  "before_sha256": "b60e77780d12013da5ada124442e20be3fd0b6c79c2535d7602fd138105911af",
+  "after_sha256": "893cc9e4541173d29e7e4884dea6da5bf76f95ad5ac0d50bd4debfe9f1ff89a2",
+  "evidence": "targets/game/reverse/identity_evidence/003fa5b0-callee-names.md",
+  "reason": "two different callees that the check pairs by position; classifyFence keeps its matched name and bfmeSetMode is the matched name of 0x003F68B0"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x000f2a00.cpp",
+  "new_path": "game/GameEngine/Source/Common/RTS/TeamRva000F2A00TryToRecruit.cpp",
+  "old_name": "candidatePasses",
+  "new_name": "Rva000F10F0",
+  "before_sha256": "2214a7b3d8cf1a39994bae7f8e5585c7dda3eb21d19a3e4218630639519e8b75",
+  "after_sha256": "4f4257f82b5ed14527581c18e4663739c284dd7ba68315a811fb191e823639b8",
+  "evidence": "targets/game/reverse/identity_evidence/000f2a00-team-try-to-recruit.md",
+  "reason": "attempt-local wrapper around thunk 0x0000103C; the landed file calls the matched Team member by the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x000dc270.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp",
+  "old_name": "version",
+  "new_name": "BfmeStrVKI",
+  "before_sha256": "bf7612329f45c6552f09f96eb3cb93418dbcfa9de93046156535025601c7ceec",
+  "after_sha256": "5c48afba92374b79ef6e13953d81f942cc695f31bf55421fafd26f0aa4a8e0fc",
+  "evidence": "targets/game/reverse/identity_evidence/000dc270-player-xfer-name.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the Apt source; its real successor is PlayerXfer.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x000dc270.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp",
+  "old_name": "xferAsciiString",
+  "new_name": "rva008B8E10",
+  "before_sha256": "bf7612329f45c6552f09f96eb3cb93418dbcfa9de93046156535025601c7ceec",
+  "after_sha256": "5c48afba92374b79ef6e13953d81f942cc695f31bf55421fafd26f0aa4a8e0fc",
+  "evidence": "targets/game/reverse/identity_evidence/000dc270-player-xfer-name.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the Apt source; its real successor is PlayerXfer.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x000dc270.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp",
+  "old_name": "xferInt",
+  "new_name": "bfmeTruncVKK",
+  "before_sha256": "bf7612329f45c6552f09f96eb3cb93418dbcfa9de93046156535025601c7ceec",
+  "after_sha256": "5c48afba92374b79ef6e13953d81f942cc695f31bf55421fafd26f0aa4a8e0fc",
+  "evidence": "targets/game/reverse/identity_evidence/000dc270-player-xfer-name.md",
+  "reason": "false file pair: over the whole range git pairs this deleted attempt with the Apt source; its real successor is PlayerXfer.cpp"
  }
 ]

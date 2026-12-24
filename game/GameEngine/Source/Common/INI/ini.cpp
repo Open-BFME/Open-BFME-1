@@ -836,32 +836,12 @@ void INI::parseICoord2D( INI* ini, void * /*instance*/, void *store, const void*
 //-------------------------------------------------------------------------------------------------
 /** Parse an audio event and assign to the 'AudioEventRTS*' at store */
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/RTS/INIParseDynamicAudioEventRTSThunk.cpp
-// ?parseDynamicAudioEventRTS@INI@@SAXPAV1@PAX1PBX@Z present-unmatched
-void INI::parseDynamicAudioEventRTS( INI *ini, void * /*instance*/, void *store, const void* userData )
-{
-	const char *token = ini->getNextToken();
-	DynamicAudioEventRTS** theSound = (DynamicAudioEventRTS**)store;
-	
-	// translate the string into a sound
-	if (stricmp(token, "NoSound") == 0) 
-	{
-		if (*theSound)
-		{
-			(*theSound)->deleteInstance();
-			*theSound = NULL;
-		}
-	}
-	else
-	{
-		if (*theSound == NULL)
-			*theSound = newInstance(DynamicAudioEventRTS);
-		(*theSound)->m_event.setEventName(AsciiString(token));
-	}
-	
-	if (*theSound)
-		TheAudio->getInfoForAudioEvent(&(*theSound)->m_event);
-}
+// ?parseDynamicAudioEventRTS@INI@@SAXPAV1@PAX1PBX@Z: retail body 0x0002E2DA lives in game/GameEngine/Source/Common/INI/INIParseDynamicAudioEventRTSThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceIniDynamicAudioEventRTSPoolNew@@YAPAXXZ absent-from-retail
+void *forceIniDynamicAudioEventRTSPoolNew() { void *(*f)(size_t, DynamicAudioEventRTS::DynamicAudioEventRTSMagicEnum) = &DynamicAudioEventRTS::operator new; return *(void **)&f; }
+// ?forceIniDynamicAudioEventRTSPoolDelete@@YAPAXXZ absent-from-retail
+void *forceIniDynamicAudioEventRTSPoolDelete() { void (*f)(void *, DynamicAudioEventRTS::DynamicAudioEventRTSMagicEnum) = &DynamicAudioEventRTS::operator delete; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 /** Parse an audio event and assign to the 'AudioEventRTS*' at store */
@@ -1276,21 +1256,10 @@ void INI::parseVeterancyLevelFlags(INI *ini, void *, void *store, const void *)
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/RTS/INIParseSoundsListThunk.cpp
-// ?parseSoundsList@INI@@SAXPAV1@PAX1PBX@Z present-unmatched
-void INI::parseSoundsList( INI* ini, void *instance, void *store, const void* /*userData*/ )
-{
-	std::vector<AsciiString> *vec = (std::vector<AsciiString>*) store;
-	vec->clear();
-
-	const char* SEPS = " \t,=";
-	const char *c = ini->getNextTokenOrNull(SEPS);
-	while ( c )
-	{
-		vec->push_back( c );
-		c = ini->getNextTokenOrNull(SEPS);
-	}
-}
+// ?parseSoundsList@INI@@SAXPAV1@PAX1PBX@Z: retail body 0x0002E9C4 lives in game/GameEngine/Source/Common/INI/INIParseSoundsListThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceIniAsciiStringVectorClear@@YAPAXXZ absent-from-retail
+void *forceIniAsciiStringVectorClear() { void (std::vector<AsciiString>::*f)(void) = &std::vector<AsciiString>::clear; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

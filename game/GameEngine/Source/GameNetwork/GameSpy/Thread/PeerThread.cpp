@@ -382,19 +382,7 @@ const char* PeerThreadClass::s_values[8] = { s_valueBuffers[0], s_valueBuffers[1
 // The matched PeerThreadClass::lookupStatForPlayer (0x00647DD0) lives in PeerThreadLookupStatForPlayer.cpp.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadClearPlayerStats.cpp
-// ?clearPlayerStats@PeerThreadClass@@ present-unmatched
-void PeerThreadClass::clearPlayerStats(RoomType roomType)
-{
-	switch (roomType)
-	{
-		case GroupRoom:
-			m_groupRoomStats.clear();
-			break;
-		case StagingRoom:
-			m_stagingRoomStats.clear();
-			break;
-	}
-}
+// ?clearPlayerStats@PeerThreadClass@@QAEXW4RoomType@@@Z: retail body 0x0064C640 lives in game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadClearPlayerStats.cpp; the Zero Hour body here was a second strong definition.
 
 // ?pushStatsToRoom@PeerThreadClass@@ present-unmatched
 void PeerThreadClass::pushStatsToRoom(PEER peer)
@@ -1590,102 +1578,10 @@ static void listGroupRoomsCallback(PEER peer, PEERBool success,
 	}
 }
 
-// ?connectCallback@PeerThreadClass@@ present-unmatched
-void PeerThreadClass::connectCallback( PEER peer, PEERBool success )
-{
-	PeerResponse resp;
-	if(!success)
-	{
-		//updateBuddyStatus( BUDDY_OFFLINE );
-		resp.peerResponseType = PeerResponse::PEERRESPONSE_DISCONNECT;
-		resp.discon.reason = DISCONNECT_COULDNOTCONNECT;
-		TheGameSpyPeerMessageQueue->addResponse(resp);
-		return;
-	}
-
-	updateBuddyStatus( BUDDY_ONLINE );
-
-	m_isConnected = true;
-	DEBUG_LOG(("Connected as profile %d (%s)\n", m_profileID, m_loginName.c_str()));
-	resp.peerResponseType = PeerResponse::PEERRESPONSE_LOGIN;
-	resp.player.profileID = m_profileID;
-	resp.nick = m_loginName;
-	GetLocalChatConnectionAddress("peerchat.gamespy.com", 6667, localIP);
-	chatSetLocalIP(localIP);
-	resp.player.internalIP = ntohl(localIP);
-	resp.player.externalIP = ntohl(peerGetLocalIP(peer));
-	TheGameSpyPeerMessageQueue->addResponse(resp);
-
-	PSRequest psReq;
-	psReq.requestType = PSRequest::PSREQUEST_READPLAYERSTATS;
-	psReq.player.id = m_profileID;
-	psReq.nick = m_originalName;
-	psReq.email = m_email;
-	psReq.password = m_password;
-	TheGameSpyPSMessageQueue->addRequest(psReq);
-
-#ifdef SERVER_DEBUGGING
-	DEBUG_LOG(("Before peerListGroupRooms()\n"));
-	CheckServers(peer);
-#endif // SERVER_DEBUGGING
-	peerListGroupRooms( peer, NULL, listGroupRoomsCallback, this, PEERTrue );
-#ifdef SERVER_DEBUGGING
-	DEBUG_LOG(("After peerListGroupRooms()\n"));
-	CheckServers(peer);
-#endif // SERVER_DEBUGGING
-}
+// ?connectCallback@PeerThreadClass@@QAEXPAXW4PEERBool@@@Z: retail body is in PeerThreadConnectCallback.cpp
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadNickErrorCallbackThunk.cpp
-// ?nickErrorCallback@PeerThreadClass@@ present-unmatched
-void PeerThreadClass::nickErrorCallback( PEER peer, Int type, const char *nick )
-{
-	if(type == PEER_IN_USE)
-	{
-		Int len = strlen(nick);
-		std::string nickStr = nick;
-		Int newVal = 0;
-		if (nick[len-1] == '}' && nick[len-3] == '{' && isdigit(nick[len-2]))
-		{
-			newVal = nick[len-2] - '0' + 1;
-			nickStr.erase(len-3, 3);
-		}
-
-		DEBUG_LOG(("Nickname taken: was %s, new val = %d, new nick = %s\n", nick, newVal, nickStr.c_str()));
-
-		if (newVal < 10)
-		{
-			nickStr.append("{");
-			char tmp[2];
-			tmp[0] = '0'+newVal;
-			tmp[1] = '\0';
-			nickStr.append(tmp);
-			nickStr.append("}");
-			// Retry the connect with a similar nick.
-			m_loginName = nickStr;
-			peerRetryWithNick(peer, nickStr.c_str());
-		}
-		else
-		{
-			PeerResponse resp;
-			resp.peerResponseType = PeerResponse::PEERRESPONSE_DISCONNECT;
-			resp.discon.reason = DISCONNECT_NICKTAKEN;
-			TheGameSpyPeerMessageQueue->addResponse(resp);
-
-			// Cancel the connect.
-			peerRetryWithNick(peer, NULL);
-		}
-	}
-	else
-	{
-		PeerResponse resp;
-		resp.peerResponseType = PeerResponse::PEERRESPONSE_DISCONNECT;
-		resp.discon.reason = DISCONNECT_BADNICK;
-		TheGameSpyPeerMessageQueue->addResponse(resp);
-
-		// Cancel the connect.
-		peerRetryWithNick(peer, NULL);
-	}
-}
+// ?nickErrorCallback@PeerThreadClass@@QAEXPAXHPBD@Z: retail body 0x00649AE0 lives in game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThreadNickErrorCallback.cpp; the Zero Hour body here was a second strong definition.
 
 void disconnectedCallback(PEER peer, const char * reason, void * param)
 {
