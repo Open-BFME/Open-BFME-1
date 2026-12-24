@@ -213,3 +213,62 @@ def test_owned_variable_address_is_checked_before_its_type():
     sym = "?g_rva01336CE0@@3PAVRva008838F0Owner@@A"
     assert "encodes 0x01336CE0" in build.unrecorded_dir32_problem(
         sym, 0x01336CE4, ({}, {sym: 0x01336CE4}))
+
+
+VBTABLE = bytes.fromhex("FCFFFFFF58030000")  # -4, 0x358
+VBTABLE_VA = 0x0109EEE0
+
+
+def _vbtable(monkeypatch, tmp_path, base, table=VBTABLE, relocs=0, image=None,
+             sym="??_8Object@@7B@", source="game/Object.cpp", recorded=None):
+    """Judge SYM at BASE. The built constructor object defines TABLE; retail holds VBTABLE
+    at VBTABLE_VA and zeros around it, unless IMAGE says otherwise."""
+    obj = tmp_path / "Object.obj"
+    obj.write_bytes(b"")
+    if image is None:
+        image = bytearray(0x100)
+        image[0xE0:0xE8] = VBTABLE
+    row = {"name": "??0Object@@QAE@PAVTeam@@@Z", "target_rva": "0x001D29A0", "source": source,
+           "status": "matched", "notes": ""}
+    monkeypatch.setattr(build, "load_all_function_rows", lambda: [row])
+    monkeypatch.setattr(build, "row_object", lambda _row: obj)
+    monkeypatch.setattr(build, "_object_layout", lambda *_key: (
+        table, [{"raw_pointer": 0, "raw_size": len(table), "reloc_count": relocs}],
+        [{"name": "??_8Object@@7B@", "section": 1, "value": 0}]))
+    monkeypatch.setattr(build, "exe_image", lambda: (bytes(image), None))
+    monkeypatch.setattr(build, "rva_to_file_offset", lambda _sections, rva: rva - 0x00C9EE00)
+    return build.unrecorded_dir32_problem(sym, base, (recorded or {}, {}))
+
+
+def test_a_vbtable_retail_holds_once_at_that_address_passes(monkeypatch, tmp_path):
+    assert _vbtable(monkeypatch, tmp_path, VBTABLE_VA) is None
+
+
+@pytest.mark.parametrize("base", [VBTABLE_VA - 4, VBTABLE_VA + 4, VBTABLE_VA - 0x60])
+def test_a_vbtable_at_a_wrong_address_fails(monkeypatch, tmp_path, base):
+    assert "are not the compiled" in _vbtable(monkeypatch, tmp_path, base)
+
+
+def test_a_wrong_vbtable_at_the_right_address_fails(monkeypatch, tmp_path):
+    wrong = bytes.fromhex("FCFFFFFF5C030000")  # the class is 4 B too large
+    assert "are not the compiled" in _vbtable(monkeypatch, tmp_path, VBTABLE_VA, table=wrong)
+
+
+def test_a_vbtable_layout_retail_holds_twice_proves_no_address(monkeypatch, tmp_path):
+    image = bytearray(0x100)
+    image[0x40:0x48] = image[0xE0:0xE8] = VBTABLE
+    for base in (0x0109EE40, VBTABLE_VA):
+        assert "more than one place" in _vbtable(monkeypatch, tmp_path, base, image=image)
+
+
+def test_a_vbtable_needs_an_authored_constructor_of_its_own_class(monkeypatch, tmp_path):
+    assert "no matched, non-generated constructor" in _vbtable(
+        monkeypatch, tmp_path, VBTABLE_VA, sym="??_8Thing@@7B@")
+    assert "no matched, non-generated constructor" in _vbtable(
+        monkeypatch, tmp_path, VBTABLE_VA, source="game/gen_asm/Object.cpp")
+
+
+def test_a_vbtable_with_relocations_or_a_recorded_owner_fails(monkeypatch, tmp_path):
+    assert "not a plain table" in _vbtable(monkeypatch, tmp_path, VBTABLE_VA, relocs=1)
+    assert "already recorded" in _vbtable(monkeypatch, tmp_path, VBTABLE_VA,
+                                          recorded={VBTABLE_VA: {"??_8GhostObject@@7B@"}})

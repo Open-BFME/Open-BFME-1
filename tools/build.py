@@ -3718,6 +3718,54 @@ def unowned_dir32_baseline():
             | read_dir32_unowned_known())
 
 
+VBTABLE_RE = re.compile(r"^\?\?_8(.+)@@7B@$")
+
+
+def vbtable_problem(sym, base):
+    """None when retail's bytes prove the virtual base table ??_8C@@7B@ at BASE, else
+    why not. The table is offsets only: no code slot reaches it, and its compiler-made
+    name can have neither a data row nor an address in it. So its contents decide, as
+    compiled for C itself: the object of a matched, non-generated constructor of C (a
+    constructor stores the table) defines it without relocations, retail holds exactly
+    those bytes at BASE, and nowhere else in the image. A layout that several classes
+    share says nothing about the address and stays refused."""
+    import dir32_record_guard
+    cls = VBTABLE_RE.match(sym).group(1)
+    ctors = [row for row in load_all_function_rows()
+             if row["name"].startswith(f"??0{cls}@@") and dir32_record_guard.authored_row(
+                 row.get("source") or "", row.get("status") or "", row["name"], row.get("notes") or "")]
+    if not ctors:
+        return f"no matched, non-generated constructor row of {cls} proves its virtual base table"
+    tables = set()
+    for row in ctors:
+        obj = row_object(row)
+        if not obj.exists():
+            continue
+        stat = obj.stat()
+        data, sections, symbols = _object_layout(str(obj), stat.st_mtime_ns, stat.st_size)
+        for symbol in symbols:
+            if symbol["name"] != sym or symbol["section"] <= 0:
+                continue
+            section = sections[symbol["section"] - 1]
+            if symbol["value"] or section["reloc_count"]:
+                return f"{sym} is not a plain table of offsets in {obj.name}"
+            start = section["raw_pointer"]
+            tables.add(data[start : start + section["raw_size"]])
+    if len(tables) != 1:
+        return (f"the built constructor objects of {cls} define {len(tables)} different "
+                f"tables {sym}, not one")
+    table = tables.pop()
+    if len(table) < 8 or len(table) % 4:
+        return f"{sym} is {len(table)} B, not a virtual base table"
+    image, image_sections = exe_image()
+    at = rva_to_file_offset(image_sections, base - 0x400000)
+    if image[at : at + len(table)] != table:
+        return f"retail's bytes at 0x{base:08X} are not the compiled {sym}"
+    if image.find(table) != at or image.find(table, at + 1) >= 0:
+        return f"retail holds the bytes of {sym} in more than one place, so they prove no address"
+    return None
+
+
 def unrecorded_dir32_problem(sym, base, identities, symbol_map=None):
     """None when an address-resolved identity backs a DIR32 to a name the record
     does not hold yet, else why not. A fresh decorated name is otherwise a free
@@ -3797,6 +3845,8 @@ def unrecorded_dir32_problem(sym, base, identities, symbol_map=None):
         if dir32_record_guard.function_owner_problem(
                 sym, base, rows=_dir32_guard_rows(), starts=starts) is None:
             return None
+    if VBTABLE_RE.match(sym):
+        return vbtable_problem(sym, base)
     return (f"nothing in the ledger owns 0x{base:08X}. Give the datum a data row first "
             "(tools/add_data_match.py), or use an address name (g_Va<VA>)")
 
