@@ -22760,5 +22760,65 @@
   "after_sha256": "0b2dd0e7752f4cbb0e7f6508a96a9623ee83ea81ff1f6d0eb8eec42eb06aac12",
   "evidence": "targets/game/reverse/identity_evidence/003e86a0-move-away-names.md",
   "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e17a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp",
+  "old_name": "copyIndexed",
+  "new_name": "rva003D6400",
+  "before_sha256": "2b6a466272cfcaac461dfe3757eda158d49301eebd86bc11125063225c93cfbf",
+  "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
+  "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e17a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp",
+  "old_name": "getAI",
+  "new_name": "bfmeIsComputerControlled",
+  "before_sha256": "2b6a466272cfcaac461dfe3757eda158d49301eebd86bc11125063225c93cfbf",
+  "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
+  "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
+  "reason": "alignment only: the landed file has the accessor as getAIUpdateInterface; bfmeIsComputerControlled is another call of both files"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e17a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp",
+  "old_name": "getAircraftPath",
+  "new_name": "rva003E17A0",
+  "before_sha256": "2b6a466272cfcaac461dfe3757eda158d49301eebd86bc11125063225c93cfbf",
+  "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
+  "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
+  "reason": "the thunk table contradicts getAircraftPath at this address; the row keeps an address-derived name"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e17a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp",
+  "old_name": "pathPenalty",
+  "new_name": "rva003DB900",
+  "before_sha256": "2b6a466272cfcaac461dfe3757eda158d49301eebd86bc11125063225c93cfbf",
+  "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
+  "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e17a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp",
+  "old_name": "releaseInfo",
+  "new_name": "rva003D6400",
+  "before_sha256": "2b6a466272cfcaac461dfe3757eda158d49301eebd86bc11125063225c93cfbf",
+  "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
+  "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
+  "reason": "alignment only: the attempt-local helper around ILT 0x0004B3B7 is rva003F6F10 in the landed file, the name the ledger already has"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e17a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp",
+  "old_name": "stepCell",
+  "new_name": "bfmeStepD4F90",
+  "before_sha256": "2b6a466272cfcaac461dfe3757eda158d49301eebd86bc11125063225c93cfbf",
+  "after_sha256": "3456d8ba0412bd89c9f6b6a3bdcb5d567f1bed583fc329ec61f3f8a0b10f21f8",
+  "evidence": "targets/game/reverse/identity_evidence/003e17a0-destination-path-names.md",
+  "reason": "attempt-local helper around the thunk; the landed file uses the name the ledger already has"
  }
 ]
