@@ -48054,6 +48054,8 @@ name,address,notes
 ?b_003cfe10@@YAXXZ,0x003CFE10,gen-thunk body
 ?b_003cfef0@@YAXXZ,0x003CFEF0,gen-thunk body
 ?b_003cff30@@YAXXZ,0x003CFF30,gen-thunk body
+?_M_insert_overflow@?$vector@URva003CFF30Released@@V?$allocator@URva003CFF30Released@@@_STL@@@_STL@@IAEXPAURva003CFF30Released@@ABU3@ABU__false_type@2@I_N@Z,0x00028E2A,retail 0x003D1A60 calls ILT 0x00028E2A; five-argument STLport false_type overflow of the released sounds; body 0x003CFF30
+?reserve@?$vector@URva003CFF30Released@@V?$allocator@URva003CFF30Released@@@_STL@@@_STL@@QAEXI@Z,0x0000AF10,retail 0x003D1A60 calls ILT 0x0000AF10; reserve of the vector of released sounds (8-byte entries); body 0x003CF930
 ?b_003d00b0@@YAXXZ,0x003D00B0,gen-thunk body
 ?b_003d00e0@@YAXXZ,0x003D00E0,gen-thunk body
 ?b_003d0190@@YAXXZ,0x003D0190,gen-thunk body
@@ -78894,6 +78896,7 @@ name,address,notes
 ?bfmeInsertOverflow@BfmeVecAE@@QAEXPAHPBHPA_NHH@Z,0x0000A240,Open-BFME5 the ICF thunk (to 0x0040A240) the append at 0x0049C4B0 takes when the vector is full
 ?bfmeInsertQI@BfmeThingQI@@QAEPADPADE@Z,0x0082FE50,pin
 ?bfmeInsertRQ@BfmeVecRQ@@QAEXPAPAX0@Z,0x00034D7E,pin
+?insert@?$vector@PAVRva003CF370Cell@@V?$allocator@PAVRva003CF370Cell@@@_STL@@@_STL@@QAEPAPAVRva003CF370Cell@@PAPAV3@ABQAV3@@Z,0x00034D7E,retail 0x003D1A60 calls ILT 0x00034D7E; insert into the vector of cell pointers; body 0x003CFE10
 ?bfmeInsertV14@BfmeStrV14@@QAEXPADID@Z,0x0082FBB0,Open-BFME5 insert n chars thunk for 0x00830030
 ?bfmeInsertV17@BfmeVecV17@@QAEXPAHI0@Z,0x0002A059,Open-BFME5 insert n copies thunk for 0x0082FA70
 ?bfmeInsertV51@BfmeStrV51@@QAEXPAD0000@Z,0x008314E0,Open-BFME5 insert-range callee of 0x00831EA0
@@ -79029,6 +79032,7 @@ name,address,notes
 ?bfmeLookup_001c63d0@@YAHPAX@Z,0x0004B218,Open-BFME5 ILT the bit setter at 0x001C63D0 calls
 ?bfmeLowAR@BfmeHostAR@@QAEXPAVBfmeAgentAR@@@Z,0x000160B3
 ?bfmeLowerRQ@@YAPAPAXPAPAX00UBfmeCmpRQ@@H@Z,0x00016B21,pin
+?lowerBound@Rva003CE2A0Search@@SAPAPAVRva003CF370Cell@@PAPAV2@0ABQAV2@URva003CE2A0Less@@PAH@Z,0x00016B21,retail 0x003D1A60 calls ILT 0x00016B21; STLport lower_bound over cell pointers; body 0x003CE2A0
 ?bfmeMake1010@BfmeMake1010@@QAEPAVBfmeHeld1010@@PAXH@Z,0x000122BF,pin
 ?bfmeMake1054@@YAHH@Z,0x0000971E,pin
 ?bfmeMake1096@BfmeM1096@@QAEPAVBfmeS1096@@H@Z,0x00028560,pin
