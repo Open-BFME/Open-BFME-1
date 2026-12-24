@@ -17,7 +17,7 @@ class AsciiString : private StringBase<char>
 public:
 	AsciiString(const char *text) : StringBase<char>(text) {}
 	~AsciiString() {}
-	void set(const AsciiString &other)
+	void setForLua(const AsciiString &other)
 	{
 		StringBase<char>::set(static_cast<const StringBase<char> &>(other));
 	}
@@ -52,7 +52,7 @@ void Rva002DFD00Value::setFromLua(lua_State *state, int index)
 		{
 			AsciiString text(lua_tostring(state, index));
 			AsciiString *slot = &m_string;
-			slot->set(text);
+			slot->setForLua(text);
 			m_kind = 4;
 		}
 		break;
