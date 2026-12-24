@@ -4079,7 +4079,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0RunOffMapBehaviorModuleData@@QAE@XZ,,0x00126760,96,game/GameEngine/Source/GameLogic/Object/Behavior/RunOffMapBehaviorModuleDataCtor.cpp,matched,real C++ ctor de-lifted from the naked __emit copy;model=opencode/space-bunny-free
 ??0Rva0002E802QuickMatchPreferences@@QAE@XZ,,0x0002E802,5,game/GameEngine/Source/GameClient/GUI/OnlineQuickMatchPreferencesThunk0002E802.cpp,matched,object-symbol=?forward@Rva0002E802QuickMatchPreferences@@QAEXXZ;route=0x000AB6D0;constructor ILT to matched QuickMatchPreferences body;target-pin=?run@Rva000AB6D0QuickMatchCtor@@QAEXXZ
 ??0Rva0005BB20@@QAE@XZ,,0x0005BB20,9,game/GameEngine/Source/Common/TinyVfptrCtors.cpp,matched,9-byte __thiscall vfptr-installing constructor (mov eaxecx / mov [eax]DIR32 vftable / ret); address-derived name
-??0Rva0005C110Surface@@QAE@XZ,,0x0005C110,90,game/gen_small/U3GdiplusTokenHolder.cpp,matched,ctor; vftable 0x01073740 then the field block then a guarded global count increment
 ??0Rva00060850Record@@QAE@XZ,,0x00060850,25,game/gen_small/U3_leaf_ctors.cpp,matched,relocation-free ctor; six fields with 0x0C and 0x14 set to -1
 ??0Rva00062850Copy@@QAE@ABV0@@Z,,0x00062850,15,game/GameEngine/Source/Common/RvaCopyConstructors.cpp,matched,
 ??0Rva00062D70Copy@@QAE@ABV0@@Z,,0x00062D70,15,game/GameEngine/Source/Common/RvaCopyConstructors.cpp,matched,
@@ -7877,7 +7876,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??1RunOffMapBehavior@@MAE@XZ,,0x00205000,25,game/GameEngine/Source/GameLogic/Object/Behavior/RunOffMapBehaviorDestructor.cpp,matched,protected destructor; named constructor installs the same three class vtables
 ??1RunwayInfo@FlightDeckBehavior@@QAE@XZ,,0x002BC7A0,90,game/GameEngine/Source/GameLogic/Object/Behavior/FlightDeckBehaviorRunwayInfoDestructor.cpp,matched,
 ??1Rva0002B8C8TailBase@@UAE@XZ,,0x00113E60,7,game/GameEngine/Source/GameClient/Drawable/Behavior/Rva0002B8C8TailBaseDestructor.cpp,matched,model=claude-opus-5-5;host=GreatFaram
-??1Rva0005C110Surface@@UAE@XZ,,0x0005EC20,134,game/GameEngine/Source/Common/Bfme/Rva0005C110SurfaceDestructor.cpp,matched,campaign=luna36h-20260907;lane=expand20;model=gpt-5.6-luna-max;complete-virtual-destructor;vtable=0x01073740;scalar-dtor=0x0005FA60;ctor=0x0005C110;fields=bitmap+0x4 global-count-token-lifetime run=20260908T024806Z-c3e4b11504f4
 ??1Rva0005C6B0Holder@@QAE@XZ,,0x0005E1E0,15,game/GameEngine/Source/Common/Rva0005C6B0HolderDestructor.cpp,matched,Open-BFME1 conversion holder destructor tail-jumping to the out-of-line release; address-derived name
 ??1Rva0005D7B0Holder@@QAE@XZ,,0x0005D7B0,18,game/GameEngine/Source/Common/Rva0005D7B0HolderDestructor.cpp,matched,Open-BFME1 conversion holder destructor; address-derived name
 ??1Rva0005D7E0@@QAE@XZ,,0x0005D7E0,18,game/GameEngine/Source/Common/Rva0005D7E0ListDtor.cpp,matched,clean C++ list teardown; address-derived identity
@@ -12548,7 +12546,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??_GRubbleRiseUpdate@@MAEPAXI@Z,,0x002A37E0,30,game/GameEngine/Source/GameLogic/Object/Update/RubbleRiseUpdateDestructor.cpp,matched,primary class vftable slot zero points through ILT 0x00021C06 to this scalar deleting destructor
 ??_GRubbleRiseUpdateModuleData@@UAEPAXI@Z,,0x00128BA0,30,game/GameEngine/Source/GameLogic/Object/Update/RubbleRiseUpdateModuleDataCtorThunk.cpp,matched,vtableVA108EAF8 slot0 ILT36BE7 reaches wrapper128BA0; calls complete-dtor ILT2815A route=0x128BD0; separate103B complete dtor and22B funclet retained;model=gpt-6-astra;host=GreatFaram
 ??_GRunOffMapBehavior@@MAEPAXI@Z,,0x00205170,30,game/GameEngine/Source/GameLogic/Object/Behavior/RunOffMapBehaviorDestructor.cpp,matched,primary class vtable slot zero reaches this deleting destructor
-??_GRva0005C110Surface@@UAEPAXI@Z,,0x0005FA60,30,game/GameEngine/Source/Common/Bfme/Rva0005C110SurfaceDeletingDestructor.cpp,matched,Rva0005C110Surface vtable 0x01073740 slot zero reaches this wrapper through ILT 0x0002C18D; matched constructor 0x0005C110 installs the vtable and matched complete destructor lives at 0x0005EC20
 ??_GRva0006B140TailDtor@@UAEPAXI@Z,,0x0006B110,30,game/GameEngine/Source/Common/Rva0006B140TailDtorDeletingDestructor.cpp,matched,vtable 0x01075AD8 slot 0; scalar destructor at 0x0006B140; address-derived class
 ??_GRva0006B450Node@@UAEPAXI@Z,,0x0006B450,31,game/GameEngine/Source/Common/Rva0006B450Node.cpp,matched,authentic compiler-generated scalar deleting destructor; class vtable 0x01075BC0 and paired virtual destructor body 0x0006B430
 ??_GRva00076B60@@UAEPAXI@Z,,0x00076C50,30,game/GameEngine/Source/Common/Rva00076B60Constructor.cpp,matched,scalar deleting wrapper exact30B; weak??_E resolves strong??_G; complete destructor via ILT00015C62 to existing82BGen_00076C80; formergeneratedrow retired not ICFduplicated; campaign=36h-20260908-1018;lane=lane15;model=gpt-5.6-luna-max
@@ -18450,10 +18447,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva0005DF80_CharLowerW@@YGPAGPAG@Z,,0x0005DF80,71,game/GameEngine/Source/Common/T3Win9xWideApiThunks.cpp,matched,self-patching thunk for slot 0x012A6820
 ?Rva0005DFE0_CharUpperW@@YGPAGPAG@Z,,0x0005DFE0,71,game/GameEngine/Source/Common/T3Win9xWideApiThunks.cpp,matched,self-patching thunk for slot 0x012A6824
 ?Rva0005EB60_CompareStringW@@YGHKKPBGH0H@Z,,0x0005EB60,71,game/GameEngine/Source/Common/T3Win9xWideApiThunks.cpp,matched,self-patching thunk for slot 0x012A6814
-?Rva0005F2B0InitializeAppWindows@@YA_NPAXH_N@Z,,0x0005F2B0,407,game/Main/Rva0005F2B0InitializeAppWindows.cpp,matched,identity-evidence=targets/game/reverse/identity_evidence/0005f2b0-window-initializer-abi.md;opaque name;WinMain EDI HINSTANCE two stack words AL result;canonical UnicodeString;byte flag debug slot A0;model=gpt-6.1-sol;host=fleet
+?Rva0005F2B0InitializeAppWindows@@YA_NPAXH_N@Z,,0x0005F2B0,407,game/Main/WinMain.cpp,matched,identity-evidence=targets/game/reverse/identity_evidence/0005f2b0-window-initializer-abi.md;opaque name;WinMain EDI HINSTANCE two stack words AL result;canonical UnicodeString;byte flag debug slot A0;model=gpt-6.1-sol;host=fleet
 ?Rva0005F880_GetEnvironmentVariableW@@YGKPBGPAGK@Z,,0x0005F880,71,game/GameEngine/Source/Common/T3Win9xWideApiThunks.cpp,matched,self-patching thunk for slot 0x012A6828
 ?Rva0005FA00_GetStringTypeExW@@YGHKKPBGHPAG@Z,,0x0005FA00,71,game/GameEngine/Source/Common/T3Win9xWideApiThunks.cpp,matched,self-patching thunk for slot 0x012A6818
-?Rva0006063CGet@@YAPAXXZ,,0x0006063C,6,game/GameEngine/Source/Common/Bfme/Rva0006063CGet.cpp,matched,address-derived constant pointer leaf; immediate and return recovered directly
 ?Rva00060820@@YAXPBD@Z,,0x00060820,20,game/GameEngine/Source/Common/T3Gen001336E5CForwarders.cpp,matched,forwards one argument to registerCommand at vtable slot 0x8C
 ?Rva00060840StoreFlag@@YAXE@Z,,0x00060840,10,game/GameEngine/Source/Common/SmallLeafBodies.cpp,matched,global byte setter; address-derived placeholder name
 ?Rva000608C0_parse@@YAHQAPADH@Z,,0x000608C0,20,game/GameEngine/Source/Common/T3CommandLineParsers.cpp,matched,command line flag bit 1 only
@@ -36092,7 +36088,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0005d5a0@@YAXXZ,,0x0005D5A0,1,game/GameEngine/Source/Common/Rva0005D5A0Noop.cpp,matched,carved one-byte ret at 0x0005D5A0; one caller; identity remains address-derived
 ?d_0005d7e0@@YIXPAPAX@Z,,0x0005D7E0,18,game/GameEngine/Source/Common/Bfme5TinyFree18.cpp,matched,
 ?d_0005db90@@YAXXZ,,0x0005DB90,20,game/GameEngine/Source/Common/AlignUpThunk.cpp,matched,object-symbol=?alignUp@@YGKKK@Z;Open-BFME5 clean C++ stdcall alignment helper
-?d_000600f0@@YAXXZ,,0x000600F0,1356,game/gen_asm/d_0005d5b0.asm,matched,gen-dump;int3-carved start=int3-aligned end=jmp-tail refs=0
 ?d_000607e0@@YAXXZ,,0x000607E0,5,game/GameEngine/Source/Common/OpenBFME5CleanLeaves.cpp,matched,object-symbol=?OpenBFME5_ReturnSecondPointer@@YAPAXPAX0@Z;C++ clean leaf;ghidra=FUN_004607e0
 ?d_00060870@@YAXXZ,,0x00060870,6,game/GameEngine/Source/Common/Rva60870ConstantOne.cpp,matched,object-symbol=?rva_60870_constant_one@@YAIXZ;Open-BFME5 clean C++ RVA 60870 constant one return
 ?d_00060900@@YAXXZ,,0x00060900,6,game/GameEngine/Source/Common/Rva60900ConstantOne.cpp,matched,object-symbol=?rva_60900_constant_one@@YAIXZ;Open-BFME5 clean C++ RVA 60900 constant one return
@@ -125231,7 +125226,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?nextLine@StreamingArchiveFile@@UAEXPADH@Z,,0x009D20D0,3,game/GameEngine/Source/Common/System/StreamingArchiveFileNextLine.cpp,matched,previously unclaimed StreamingArchiveFile vtable slot at rdata 0x00D43CC0 after write and seek; ZH inline nextLine is only a DEBUG_CRASH so release is a lone ret 8;model=claude-opus-5-5
 ?nextNode@Rva009A2AB0Iter@@QAEPAURva009A2AB0Node@@XZ,,0x009A2AB0,68,game/GameEngine/Source/Common/SmallGaps/Rva009A2AB0HashIterNext.cpp,matched,small gap leaf: hash-bucket iterator advance (skip empty buckets then pop the chain node whose next is at +0x30)
 ?nextNode@Rva009A2BE0Iter@@QAEPAURva009A2BE0Node@@XZ,,0x009A2BE0,68,game/GameEngine/Source/Common/SmallGaps/Rva009A2BE0HashIterNext.cpp,matched,small gap leaf: hash-bucket iterator advance (skip empty buckets then pop the chain node whose next is at +0x30)
-?nextParam@@YAPADPAD0@Z,,0x0005D620,136,game/Main/NextParam.cpp,matched,reference=Zero Hour WinMain nextParam;cursor=0x012ED264;strpbrk=0x013594C4
+?nextParam@@YAPADPAD0@Z,,0x0005D620,136,game/Main/WinMain.cpp,matched,reference=Zero Hour WinMain nextParam;cursor=0x012ED264;strpbrk=0x013594C4
 ?nextRoad@TerrainRoadCollection@@QAEPAVTerrainRoadType@@PAV2@@Z,,0x00601540,10,game/GameEngine/Source/GameClient/Terrain/TerrainRoads.cpp,matched,
 ?nextSlot@BfmeRing008A0890@@QBEPAVBfmeRingSlot0890@@PAV2@@Z,,0x008A0610,30,game/GameEngine/Source/Common/BfmeRing008A0890.cpp,matched,forward step with wrap over the 20-byte-slot ring whose insert() is matched at 0x008A0890 (m_begin +0 and m_capacity +0x12B0);model=claude-opus-5-5
 ?nextToken@?$StringBase@D@@QAE_NPAV1@PBD@Z,0x008880E0,0x008880E0,186,game/Libraries/Source/WWVegas/WWLib/StringBaseSkipSeps.cpp,matched,ZH AsciiString::nextToken twin; lives beside the file-static skipSeps helpers so it gets their EAX/EDI private convention;model=claude-opus-5-5
@@ -127522,7 +127517,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?relayCommand@BFMEConnectionManager@@QAEXPAX@Z,,0x00663100,237,game/GameEngine/Source/GameNetwork/native_connection_timing.cpp,matched,clean C++; router stamps the execution frame stores synchronized commands and fans out the relay mask
 ?release@Gen0002857E@@QAEXXZ,,0x006BA220,136,game/GameEngine/Source/Common/Gen0002857ERelease.cpp,matched,RAII mutex guard decrement; AIL_ms_count stamp and owner notify when count hits 0
 ?release@Rva0005BB50@@QAEXXZ,,0x0005BB50,9,game/gen_small/W3AtlConversionSupport.cpp,matched,
-?release@Rva0005C020Token@@QAEXXZ,,0x0005C020,65,game/gen_small/U3GdiplusTokenHolder.cpp,matched,refcounted GdiplusStartup token holder; GdiplusShutdown at zero under its own critical section
 ?release@Rva0005C6B0Holder@@QAEXXZ,,0x0005C6B0,11,game/GameEngine/Source/Common/Rva0005C6B0HolderRelease.cpp,matched,Open-BFME1 out-of-line release of the conversion holder pointer; address-derived name
 ?release@Rva0007B6B0Counted@@QAEXXZ,,0x0007B6B0,20,game/gen_small/U3_leaf_ctors.cpp,matched,relocation-free refcount Release; push 1 / call [vptr] is delete this
 ?release@Rva0010B990@@QAEXXZ,,0x0010B990,35,game/GameEngine/Source/Common/S3DeleteOwnedMemberAndClear.cpp,matched,delete member at +0 then clear; non-virtual dtor REL32 + global operator delete; address-derived name
@@ -128002,7 +127996,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?reset@ResetAudioSlot006AB9F0@@QAEXXZ,,0x006AB9F0,315,game/GameEngine/Source/Common/ResetAudioSlot006AB9F0.cpp,matched,Address-derived embedded audio slot reset; caller MilesAudioManager 006B86D0; native STLport pair vector erase;model=gpt-6-astra
 ?reset@RoadShader2Stage@@EAEXXZ,,0x007CCDE0,91,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShaderManager.cpp,matched,
 ?reset@RoadShaderPixelShader@@EAEXXZ,,0x007CCCA0,187,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShaderManager.cpp,matched,
-?reset@Rva0005C110Surface@@QAEXXZ,,0x0005E160,48,game/gen_small/U3GdiplusTokenHolder.cpp,matched,tears the same field block down in a different order and calls GDI32 DeleteObject
 ?reset@Rva00082A80@@QAEXXZ,,0x00082A80,23,game/GameEngine/Source/Common/S2ConstantFieldFills.cpp,matched,S2 family conversion of a gen-dump scaffold
 ?reset@Rva000874A0Object@@QAEXXZ,,0x000874A0,11,game/GameEngine/Source/Common/Rva000874A0Reset.cpp,matched,address-derived subobject wrapper;import=InterlockedIncrement;counter=+4
 ?reset@Rva000C7A10@@QAEXXZ,,0x000C7A10,19,game/GameEngine/Source/Common/R2FieldResetters.cpp,matched,four-field resetter; identity not recovered
@@ -133048,7 +133041,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?strsift@@YAXPAKPAEKKK@Z,,0x00874390,343,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark 2.1 (pre-Dierks) string sift
 ?strtok_r@@YAPADPADPBDPAPAD@Z,,0x009DBCA0,117,game/Libraries/Source/WWVegas/WWLib/strtok_r.cpp,matched,
 ?strtrim@@YAPADPAD@Z,,0x009E7EB0,102,game/Libraries/Source/WWVegas/WWLib/trim.cpp,matched,
-?strtrim@Rva0005D5B0Twin@@YAPADPAD@Z,,0x0005D5B0,88,game/Main/NextParam.cpp,matched,ZH WinMain.cpp static strtrim twin beside matched nextParam 0x0005D620; WWLib trim.cpp owns the plain name so twin namespace; buffer in EAX (private static convention); absent-from-retail caller;model=claude-opus-5-5;host=app
+?strtrim@Rva0005D5B0Twin@@YAPADPAD@Z,,0x0005D5B0,88,game/Main/WinMain.cpp,matched,ZH WinMain.cpp static strtrim twin beside matched nextParam 0x0005D620; WWLib trim.cpp owns the plain name so twin namespace; buffer in EAX (private static convention); absent-from-retail caller;model=claude-opus-5-5;host=app
 ?structureCollapseBuildNonDupRandomIndexList@@YAXHHQAH@Z,,0x002AE160,70,game/GameEngine/Source/GameLogic/Object/Update/StructureCollapseUpdate.cpp,matched,StructureCollapse deterministic nonduplicate phase index builder
 ?sub@Coord3D@@QAEXPBU1@@Z,,0x000C3CE0,31,game/GameEngine/Source/Common/Audio/GameSounds.cpp,matched,
 ?sub@Coord3D@@QAEXPBUCoord3DBase@@@Z,0x00045084,0x000C3CE0,31,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,subtracts Coord3DBase pointer
@@ -173473,3 +173466,9 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?method@Rva005B4380@@QAEHPAVGameMessage@@@Z,,0x005B4380,1989,game/GameEngine/Source/GameClient/LivingWorld/Rva005B4380InputTranslator.cpp,matched,living world view input translator; two jump tables and two index tables included; evidence targets/game/reverse/identity_evidence/005b4380-living-world-input.md;model=claude-opus-5-6;host=vm
 ?removeOwnedTeams@SideTeams00198F00@@QAEXH@Z,,0x00198F00,505,game/GameEngine/Source/GameLogic/Map/Rva00198F00RemoveOwnedTeams.cpp,matched,map side list: clears one side and releases the teams whose teamOwner is that side; address-derived class name;model=claude-opus-5-6;host=vm
 ?update@BroadcastStealthUpdate@@UAE?AW4UpdateSleepTime@@XZ,,0x00289E50,806,game/GameEngine/Source/GameLogic/Object/Update/BroadcastStealthUpdate_update.cpp,matched,stealth broadcast update: partition query with four linked filters then list upkeep; identity evidence targets/game/reverse/identity_evidence/00289e50-best-body-and-score-artifact.md;model=claude-opus-5-6;host=vm
+??1CImage@ATL@@UAE@XZ,,0x0005EC20,134,game/Main/WinMain.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0005c110-atl-cimage.md;VS2003 atlimage.h CImage destructor emitted by the WinMain unit;model=claude-opus-5-6;host=vm
+??_GCImage@ATL@@UAEPAXI@Z,,0x0005FA60,30,game/Main/WinMain.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0005c110-atl-cimage.md;CImage scalar deleting destructor; slot 0 of vtable 0x01073740;model=claude-opus-5-6;host=vm
+??0CImage@ATL@@QAE@XZ,,0x0005C110,90,game/Main/WinMain.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0005c110-atl-cimage.md;VS2003 atlimage.h CImage constructor emitted by the WinMain unit; installs vtable 0x01073740;model=claude-opus-5-6;host=vm
+?Destroy@CImage@ATL@@QAEXXZ,,0x0005E160,48,game/Main/WinMain.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0005c110-atl-cimage.md;VS2003 atlimage.h CImage::Destroy emitted by the WinMain unit;model=claude-opus-5-6;host=vm
+_WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexew _WinMainCRTStartup calls it through ILT 0x0004AC0A; body follows the Open-BFME-2 WinMain; includes its own catch(...) block at 0x0006063C;model=claude-opus-5-6;host=vm
+?DecreaseCImageCount@CInitGDIPlus@CImage@ATL@@QAEXXZ,,0x0005C020,65,game/Main/WinMain.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0005c110-atl-cimage.md;VS2003 atlimage.h CInitGDIPlus::DecreaseCImageCount emitted by the WinMain unit;model=claude-opus-5-6;host=vm
