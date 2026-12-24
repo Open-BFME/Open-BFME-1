@@ -229,6 +229,8 @@ name,address,notes
 ??1?$_List_base@PAVWorldAnimationData@@V?$allocator@PAVWorldAnimationData@@@_STL@@@_STL@@QAE@XZ,0x004401E0,InGameUI destructor 0x0044AE70 call for the +0x12C0 member list; ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
 ??1?$_List_base@URva00440510Element@@V?$allocator@URva00440510Element@@@_STL@@@_STL@@QAE@XZ,0x00440510,InGameUI destructor 0x0044AE70 call at +0x1AF through ILT 0x000445B2 for the +0x1304 member list of 8-byte POD elements; address-named element because the ICoord2D instantiation name is already pinned elsewhere; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
 ??1?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@3@@_STL@@QAE@XZ,0x004491D0,InGameUI destructor 0x0044AE70 call for the +0x77C member map (ZH NamedTimerMap); ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
+?Rva001752A0@@YA_NPAVCoord3D@@PAVObject@@1@Z,0x001752A0,abi-view=?Rva001752A0@@YA_NPAUCoord3D@@PAVObject@@1@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
+?adjustToPossibleDestination@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@PAVCoord3D@@@Z,0x003EAC80,abi-view=?adjustToPossibleDestination@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@PAUCoord3D@@@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
 ??1AttackPriorityInfo@@UAE@XZ,0x000268F5,ILT of 0x0034E2E0 (ledger ??1Rva0034C5E0); ScriptEngine::~ScriptEngine pushes it for the 0x100-element array at +0x1607C
 ?clearFloatingText@InGameUI@@IAEXXZ,0x0043F400,InGameUI destructor 0x0044AE70 call for the ZH destructor order call after delete[] m_placeIcon; ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
 ?clearWorldAnimations@InGameUI@@IAEXXZ,0x0043F5D0,InGameUI destructor 0x0044AE70 call for the ZH destructor order call after clearFloatingText; ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
@@ -83587,6 +83589,10 @@ name,address,notes
 ?g_bfmeVftTQA@@3PAPAXA,0x00CC7450,pin
 ?g_bfmeVftTQD@@3PAPAXA,0x00D29D30,pin
 ?g_bfmeVftTUA@@3PAPAXA,0x00D296B0,pin
+?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBVCoord3D@@1W4ObjectID@@@Z,0x003EDF90,address-named callee of CommandTranslator::evaluateContextCommand 0x005ADE90
+?lineBlocked@Pathfinder@@QAEHPAVObject@@HW4PathfindLayerEnum@@PBVCoord3D@@2@Z,0x003EE850,abi-view=?lineBlocked@Pathfinder@@QAEHPAVObject@@HW4PathfindLayerEnum@@PBUCoord3D@@2@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
+?method@Rva0016F150@@QAE_NPAVCoord3D@@PAVObject@@PAX@Z,0x0016F150,abi-view=?method@Rva0016F150@@QAE_NPAUCoord3D@@PAVObject@@PAX@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
+?rva003f5c70@Pathfinder@@QAE_NPAVObject@@PAXPAVCoord3D@@@Z,0x003F5C70,abi-view=?rva003f5c70@Pathfinder@@QAE_NPAVObject@@PAXPAUCoord3D@@@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
 ?vftable_011296B0@@3HA,0x00D296B0,pin
 ?g_bfmeVftTVA@@3PAPAXA,0x00D29A9C,pin
 ?g_bfmeVftTXA@@3PAPAXA,0x00D3DEE4,pin
