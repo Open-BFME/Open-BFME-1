@@ -23170,5 +23170,15 @@
   "after_sha256": "5c48afba92374b79ef6e13953d81f942cc695f31bf55421fafd26f0aa4a8e0fc",
   "evidence": "targets/game/reverse/identity_evidence/000dc270-player-xfer-name.md",
   "reason": "false file pair: over the whole range git pairs this deleted attempt with the Apt source; its real successor is PlayerXfer.cpp"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Bfme/Rva0005C110SurfaceDeletingDestructor.cpp",
+  "new_path": "game/Main/WinMain.cpp",
+  "old_name": "forceRva0005C110SurfaceDeletingDestructorCopy",
+  "new_name": "bfmeBootBZ",
+  "before_sha256": "0b598842bd5cc320e68d9cb0b7f8947b539ef0736e7ada48dc1d56dd6c2ca7c0",
+  "after_sha256": "4dcff51478e2865aaf31e5bbb1c36daf8924194adcc1fd5052be7cfbd936683b",
+  "evidence": "targets/game/reverse/identity_evidence/0005c110-atl-cimage.md",
+  "reason": "Not a rename. The helper only forced the deleting destructor to be emitted and is gone with its file; bfmeBootBZ is the recorded name of the matched callee at 0x0007F3F0."
  }
 ]

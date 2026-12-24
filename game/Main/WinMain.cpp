@@ -1,6 +1,11 @@
 // _WinMain@16
-// partial score=0.9727 date=2026-11-12
 // cl: /DNDEBUG /MD /EHsc /I. /Iinputs/toolchains/vs2003/PROG~FBU/MICR~2RR.NET/Vc7/atlmfc/include /Iinputs/toolchains/vs2003/PROG~FBU/MICR~2RR.NET/Vc7/PlatformSDK/Include
+// The program entry, 0x000600F0, together with the three helpers retail keeps
+// in the same translation unit: strtrim (0x0005D5B0, buffer in EAX), nextParam
+// (0x0005D620, called once and inlined once) and the window initializer
+// (0x0005F2B0, hInstance in EDI).
+// Evidence: targets/game/reverse/identity_evidence/000600f0-winmain.md
+// Evidence: targets/game/reverse/identity_evidence/0005f2b0-window-initializer-abi.md
 #include <windows.h>
 #include <string.h>
 #include <stdlib.h>
@@ -38,19 +43,15 @@ class GlobalData;
 extern GlobalData *TheWritableGlobalData;
 class Rva0006B610 { public: void apply(); };
 void bfmeBootBZ(void*,void*);
-extern char g_Va012ED270CommandLine[];
-extern bool g_Va012ED23CWindowed;
-extern HBITMAP g_Va012ED24CBitmap;
+extern char g_Va012ED270[];
+extern bool g_Va012ED23C;
+extern void *g_Va012ED24C;
 typedef bool WindowedFlag;
 inline UnicodeString::~UnicodeString() { reinterpret_cast<StringBase<unsigned short> *>(this)->~StringBase(); }
 // ?nextParam@@YAPADPAD0@Z
-// The Zero Hour WinMain tokenizer names this body. Retail stores its static
-// cursor at 0x012ED264 and loads strpbrk through 0x013594C4.
-#include <string.h>
-
-typedef char *(__cdecl *StrpbrkFunction)(const char *, const char *);
-extern "C" StrpbrkFunction _imp__strpbrk;
-
+// The Zero Hour WinMain tokenizer. Retail stores its static cursor at
+// 0x012ED264 and loads strpbrk through 0x013594C4. The plain strpbrk call
+// matters: caching the import in a local moved WinMain's string temporaries.
 char *nextParam(char *newSource, char *seps)
 {
 	static char *source = NULL;
@@ -66,8 +67,7 @@ char *nextParam(char *newSource, char *seps)
 	char *first = source;
 	if (first)
 	{
-		StrpbrkFunction find = _imp__strpbrk;
-		char *firstSep = find(first, seps);
+		char *firstSep = strpbrk(first, seps);
 		char firstChar[2] = {0, 0};
 		if (firstSep == first)
 		{
@@ -77,9 +77,9 @@ char *nextParam(char *newSource, char *seps)
 
 		char *end;
 		if (firstChar[0])
-			end = find(first, firstChar);
+			end = strpbrk(first, firstChar);
 		else
-			end = find(first, seps);
+			end = strpbrk(first, seps);
 
 		if (end)
 		{
@@ -195,6 +195,25 @@ extern const wchar_t g_Va01073048[] =
 	L"E99E8455-CC9B-488a-BA22-0E8A8F74F9FA";
 const wchar_t *g_Va012A6504WindowClassName = g_Va01073048;
 
+// The window procedure retail registers. The WNDCLASSW initializer below used to
+// spell it as the raw image address (WNDPROC)j_0003206a, which link_debt charges
+// this file for. That VA is RVA 0x0003206A, which is the matched row
+// ?j_0003206a@@YAXXZ (functions.csv: gen-thunk, 5 B, defined in
+// game/gen_small/gthunks_055.cpp) -- an ILT stub jumping to ?b_0005cc20@@YAXXZ,
+// the real window procedure at 0x0005CC20. A full .text scan finds retail
+// 0x0005F2E2 as the only place this address is materialized, so this is its
+// sole use.
+//
+// Naming the stub rather than the body it jumps to is deliberate: the body is
+// ?b_0005cc20@@YAXXZ, whose only definition is a gen-thunk pin that
+// gthunks_055.cpp itself leaves unresolved (497 names in that object), so
+// calling it by name would move the blocker onto this file. The stub's own
+// definition is the matched row, so a reference to it resolves. Same shape as
+// MilesAudioCache.cpp's `extern void j_00007027(void);`. The zero-argument
+// declaration is the stub's real signature; the WNDPROC cast supplies the
+// calling convention this call site needs without a new alias or pin.
+extern void j_0003206a(void);
+
 // ?Rva0005F2B0InitializeAppWindows@@YA_NPAXH_N@Z
 static Bool Rva0005F2B0InitializeAppWindows(
 	void *hInstance, Int nCmdShow, WindowedFlag runWindowed)
@@ -205,7 +224,7 @@ static Bool Rva0005F2B0InitializeAppWindows(
 	WindowedFlag debugFlag = runWindowed;
 	TheBfmeAwakenDebug->slotA0(debugFlag);
 	WNDCLASSW wndClass = { CS_HREDRAW | CS_VREDRAW | CS_DBLCLKS,
-		(WNDPROC)0x0043206A, 0, 0, (HINSTANCE)hInstance,
+		(WNDPROC)j_0003206a, 0, 0, (HINSTANCE)hInstance,
 		(HICON)LoadImageA((HINSTANCE)hInstance, "lotrbfme.ico", IMAGE_ICON, 0, 0,
 		LR_LOADFROMFILE | LR_DEFAULTSIZE),
 		NULL, (HBRUSH)GetStockObject(BLACK_BRUSH), NULL, g_Va012A6504WindowClassName };
@@ -256,72 +275,138 @@ static Bool Rva0005F2B0InitializeAppWindows(
 }
 
 
-extern "C" int WINAPI WinMain(HINSTANCE hInstance,HINSTANCE hPrevInstance,char *lpCmdLine,int nCmdShow)
+// _WinMain@16
+// upstream: inputs/reference/open-bfme-2/Code/GameEngine/Source/Main/WinMain.cpp
+extern "C" int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
+	char *lpCmdLine, int nCmdShow)
 {
- HMODULE imm=LoadLibraryA("IMM32.dll");
- if(imm) {
-  FARPROC disable=GetProcAddress(imm,"ImmDisableTextFrameService");
-  if(disable) ((BOOL (WINAPI *)(DWORD))disable)(-1);
-  FreeLibrary(imm);
- }
- strcpy(g_Va012ED270CommandLine,lpCmdLine);
- try {
-  char buffer[260];
-  GetModuleFileNameA(0,buffer,sizeof(buffer));
-  char *pEnd=buffer+strlen(buffer);
-  while(pEnd!=buffer) {
-   if(*pEnd=='\\') { *pEnd=0; break; }
-   pEnd--;
-  }
-  SetCurrentDirectoryA(buffer);
-  int argc=1;
-  char *argv[20];
-  argv[0]=0;
-  char *token=nextParam(g_Va012ED270CommandLine,"\" ");
-  while(argc<20 && token) {
-   if((unsigned char)*token==0x96) *token='-';
-   argv[argc++]=Rva0005D5B0Twin::strtrim(token);
-   if(_strcmpi(token,"-win")==0) g_Va012ED23CWindowed=true;
-   _strcmpi(token,"-automatch");
-   token=nextParam(0,"\" ");
-  }
-  if(argc>2 && strcmp(argv[1],"-DX")==0) {
-   for(int i=2;i<argc;i++) {
-    unsigned int address=strtoul(argv[i],0,16);
-    char name[256];
-    DebugStackwalk::Signature::GetSymbol(address,name,sizeof(name));
-   }
-   return 0;
-  }
-  {
-   ATL::CImage splashImage;
-   char filePath[260];
-   sprintf(filePath,"%sSplash.jpg",GetRegistryLanguage().str());
-   if(splashImage.Load(filePath)<0) {
-    sprintf(filePath,"%sSplash.bmp",GetRegistryLanguage().str());
-    splashImage.Load(filePath);
-   }
-   g_Va012ED24CBitmap=splashImage;
-   HANDLE gameMutex=CreateMutexW(0,FALSE,g_Va012A6504WindowClassName);
-   if(GetLastError()==ERROR_ALREADY_EXISTS) {
-    HWND runningWindow=FindWindowW(g_Va012A6504WindowClassName,0);
-    if(runningWindow) { SetForegroundWindow(runningWindow);ShowWindow(runningWindow,SW_RESTORE); }
-    if(gameMutex) CloseHandle(gameMutex);
-    delete TheVersion;TheVersion=0;
-    return 0;
-   }
-   if(!Rva0005F2B0InitializeAppWindows(hInstance,nCmdShow,g_Va012ED23CWindowed)) return 0;
-  }
-  TheVersion=new Version;
-  TheVersion->setVersion(1,3,0,13,AsciiString("rtsbuild"),AsciiString("EALA-RTS-BUILD5"),AsciiString("17:15:10"),AsciiString("Nov 28 2005"));
-  if(!CopyProtect::isLauncherRunning()) { delete TheVersion;TheVersion=0;return 0; }
-  if(!CopyProtect::notifyLauncher()) { delete TheVersion;TheVersion=0;return 0; }
-  bfmeBootBZ((void*)argc,argv);
-  CopyProtect::shutdown();
-  delete TheVersion;TheVersion=0;
-  if(*((const unsigned char*)TheWritableGlobalData+0xD04)) {
-   if(TheGameEngine) { ((Rva0006B610*)TheGameEngine)->apply();TheGameEngine=0; }
-  } else WW3D::Shutdown();
- } catch(...) {}
- return 0;
+	HMODULE imm = LoadLibraryA("IMM32.dll");
+	if (imm)
+	{
+		FARPROC disable = GetProcAddress(imm, "ImmDisableTextFrameService");
+		if (disable)
+			((BOOL (WINAPI *)(DWORD))disable)(-1);
+		FreeLibrary(imm);
+	}
+
+	strcpy(g_Va012ED270, lpCmdLine);
+
+	try
+	{
+		// Force the working directory to the executable's.
+		char buffer[260];
+		GetModuleFileNameA(0, buffer, sizeof(buffer));
+		char *pEnd = buffer + strlen(buffer);
+		while (pEnd != buffer)
+		{
+			if (*pEnd == '\\')
+			{
+				*pEnd = 0;
+				break;
+			}
+			pEnd--;
+		}
+		SetCurrentDirectoryA(buffer);
+
+		int argc = 1;
+		char *argv[20];
+		argv[0] = 0;
+		char *token = nextParam(g_Va012ED270, "\" ");
+		while (argc < 20 && token)
+		{
+			// Pasted shortcuts can carry an en dash in place of the hyphen.
+			if ((unsigned char)*token == 0x96)
+				*token = '-';
+			argv[argc++] = Rva0005D5B0Twin::strtrim(token);
+			if (_strcmpi(token, "-win") == 0)
+				g_Va012ED23C = true;
+			_strcmpi(token, "-automatch");
+			token = nextParam(0, "\" ");
+		}
+
+		if (argc > 2 && strcmp(argv[1], "-DX") == 0)
+		{
+			for (int i = 2; i < argc; i++)
+			{
+				unsigned int address = strtoul(argv[i], 0, 16);
+				char name[256];
+				DebugStackwalk::Signature::GetSymbol(address, name, sizeof(name));
+			}
+			return 0;
+		}
+
+		{
+			ATL::CImage splashImage;
+			char filePath[260];
+			sprintf(filePath, "%sSplash.jpg", GetRegistryLanguage().str());
+			if (splashImage.Load(filePath) < 0)
+			{
+				sprintf(filePath, "%sSplash.bmp", GetRegistryLanguage().str());
+				splashImage.Load(filePath);
+			}
+			g_Va012ED24C = (HBITMAP)splashImage;
+
+			HANDLE gameMutex = CreateMutexW(0, FALSE, g_Va012A6504WindowClassName);
+			if (GetLastError() == ERROR_ALREADY_EXISTS)
+			{
+				HWND runningWindow = FindWindowW(g_Va012A6504WindowClassName, 0);
+				if (runningWindow)
+				{
+					SetForegroundWindow(runningWindow);
+					ShowWindow(runningWindow, SW_RESTORE);
+				}
+				if (gameMutex)
+					CloseHandle(gameMutex);
+				delete TheVersion;
+				TheVersion = 0;
+				return 0;
+			}
+
+			if (!Rva0005F2B0InitializeAppWindows(hInstance, nCmdShow, g_Va012ED23C))
+				return 0;
+		}
+
+		TheVersion = new Version;
+		TheVersion->setVersion(1, 3, 0, 13,
+			AsciiString("rtsbuild"), AsciiString("EALA-RTS-BUILD5"),
+			AsciiString("17:15:10"), AsciiString("Nov 28 2005"));
+
+		if (!CopyProtect::isLauncherRunning())
+		{
+			delete TheVersion;
+			TheVersion = 0;
+			return 0;
+		}
+		if (!CopyProtect::notifyLauncher())
+		{
+			delete TheVersion;
+			TheVersion = 0;
+			return 0;
+		}
+
+		bfmeBootBZ((void *)argc, argv);
+
+		CopyProtect::shutdown();
+
+		delete TheVersion;
+		TheVersion = 0;
+
+		// Byte +0xD04 of the global data; its member name is not proven.
+		if (*((const unsigned char *)TheWritableGlobalData + 0xD04))
+		{
+			if (TheGameEngine)
+			{
+				((Rva0006B610 *)TheGameEngine)->apply();
+				TheGameEngine = 0;
+			}
+		}
+		else
+		{
+			WW3D::Shutdown();
+		}
+	}
+	catch (...)
+	{
+	}
+	return 0;
 }

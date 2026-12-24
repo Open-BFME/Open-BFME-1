@@ -9377,6 +9377,7 @@ name,address,notes
 ??1Rva000491E3TailBase@@UAE@XZ,0x000491E3,base destructor address decoded from the retail REL32 tail jump; name is address-derived
 ??1Rva0004B227TailBase@@UAE@XZ,0x0004B227,base destructor address decoded from the retail REL32 tail jump; name is address-derived
 ??1Rva0005C110Surface@@UAE@XZ,0x00031160,ILT to the matched complete Rva0005C110Surface destructor at RVA 0x0005EC20
+??1CImage@ATL@@UAE@XZ,0x00031160,ILT to 0x0005EC20; the VS2003 atlimage.h destructor emitted by game/Main/WinMain.cpp reproduces that 134-byte body; evidence targets/game/reverse/identity_evidence/000600f0-winmain.md
 ??1Rva000658A0AsciiVector@@QAE@XZ,0x000658A0,Open-BFME5 address-qualified typed three-pointer STLport AsciiString vector destructor; complete matched 149B body releases four-byte string elements; target ILT 0x00026AB2
 ??1Rva000658A0Elem@@QAE@XZ,0x00026AB2,ILT thunk to the PlayerUpgradeSpecialPowerModuleData destructor 0x000658A0 called by 0x0049C020
 ??1Rva00076B60@@UAE@XZ,0x00015C62,scalar-helper complete-dtor route: matched ILT j_00015c62 reaches existing Gen_00076C80 82-byte body; no duplicate local body
@@ -9972,6 +9973,7 @@ name,address,notes
 ??1UserPreferences@@UAE@XZ,0x0003F25B
 ??1UserPreferencesFilename@@QAE@XZ,0x008881D0,Open-BFME5 BFME UnicodeString filename destructor body
 ??1UserPreferencesMap@@QAE@XZ,0x0000B992,Open-BFME5 UserPreferences STL map destructor ILT
+??1Version@@QAE@XZ,0x00007CB1,ILT to 0x0005F4B0; the implicit destructor of the Zero Hour Version class emitted by game/Main/WinMain.cpp reproduces that 103-byte body; evidence targets/game/reverse/identity_evidence/000600f0-winmain.md
 ??1Vector3HollowSphereRandomizer@@UAE@XZ,0x00B02680,implicit derived destructor target adjacent to scalar wrapper 0x00B02660; constructor and vtable 0x011BC4EC prove class identity
 ??1Vector3SolidBoxRandomizer@@UAE@XZ,0x0095C710,implicit derived destructor target of the scalar wrapper at 0x00B025B0; constructor and vtable 0x011BC4B4 prove class identity
 ??1Vector3SolidCylinderRandomizer@@UAE@XZ,0x00B026E0,implicit derived destructor target adjacent to scalar wrapper 0x00B026C0; constructor and vtable 0x011BC508 prove class identity
@@ -89696,7 +89698,7 @@ _WatchKeysCompare,0x008654E0,GameSpy PEER SDK peerKeys.c watch-key comparison ca
 _WatchKeysFree,0x00865500,GameSpy PEER SDK peerKeys.c watch-key free callback; exact ICF alias already source-covered
 _WatchKeysHash,0x008654A0,GameSpy PEER SDK peerKeys.c watch-key hash callback
 _WinMain@16,0x0004AC0A,ILT jmp 0x000600F0; crtexew.obj _WinMainCRTStartup REL32 at +385 encodes this ILT jump
-_WinMain@16,0x000600F0,genuine msvcrt.lib crtexew.obj calls _WinMain@16 at +385 and retail's call reaches ILT 0x0004AC0A = jmp 0x000600F0; body ends ret 10h (four stdcall args); body is still the anonymous dump row
+_WinMain@16,0x000600F0,genuine msvcrt.lib crtexew.obj calls _WinMain@16 at +385 and retail's call reaches ILT 0x0004AC0A = jmp 0x000600F0; body ends ret 10h (four stdcall args)
 _XMP_Fetch_Prime_Size,0x009E8140
 _XMP_Fetch_Prime_Table,0x009E8130
 _XMP_Is_Small_Prime,0x009E8CA0
