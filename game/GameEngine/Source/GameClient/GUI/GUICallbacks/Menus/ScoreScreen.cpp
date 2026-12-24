@@ -2075,10 +2075,7 @@ enum
 };
 /**	Grab the single player info */
 //-------------------------------------------------------------------------------------------------
-// grabSinglePlayerInfo (retail 0x004E8320, 1036 B) is not reconstructed yet: the
-// Zero Hour body that stood here is not retail's and the link kept it. Bind the
-// name to its ILT 0x000077C5 (jmp 0x004E8320) until a matching body exists.
-#pragma comment(linker, "/alternatename:?grabSinglePlayerInfo@@YAXXZ=?j_000077c5@@YAXXZ")
+// grabSinglePlayerInfo (retail 0x004E8320) is defined in populateSideInfo.cpp.
 
 // hideWindows (retail 0x004E3150) and setObserverWindows (retail 0x004E3720)
 // are defined once, byte-verified, in hideWindows.cpp and setObserverWindows.cpp.

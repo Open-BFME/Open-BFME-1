@@ -36991,7 +36991,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0024ed40@@YAXXZ,,0x0024ED40,1066,game/gen_asm/d_0024e310.asm,matched,gen-dump;ghidra=FUN_0064ed40
 ?d_00251a20@@YAXXZ,,0x00251A20,4,game/GameEngine/Source/Common/Rva00251A20DwordGetter.cpp,matched,object-symbol=?get@Rva00251A20DwordField@@QBEIXZ;address-derived dword getter reads this plus 4;carved boundary and retail bytes prove the body
 ?d_002579d0@@YAXXZ,,0x002579D0,529,game/gen_asm/d_0024e310.asm,matched,gen-dump;ghidra=FUN_006579d0
-?d_00259910@@YAXXZ,,0x00259910,440,game/gen_asm/d_00259090.asm,matched,gen-dump;bounds=high
 ?d_0025a2a0@@YAXXZ,,0x0025A2A0,8,game/GameEngine/Source/Common/VirtualSlot5CallThunk.cpp,matched,object-symbol=?invokeIgnoringArgument@VirtualSlot2CallThunk@@QAEXH@Z;Open-BFME5 clean C++ virtual slot 2 call
 ?d_0025b800@@YAXXZ,,0x0025B800,14,game/GameEngine/Source/Common/VtableSlot2StoreThunk.cpp,matched,object-symbol=?getSeventyFifth@VtableSlot2StoreThunk@@QBE?AUVtableSlot2Result@@XZ;Open-BFME5 clean C++ vtable slot 2 value return
 ?d_0025c220@@YAXXZ,,0x0025C220,1152,game/gen_asm/d_002310f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_0065c220
@@ -37167,7 +37166,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_003A5DB0@@YAXXZ,,0x003A5DB0,1,game/GameEngine/Source/Common/Rva003A5D90TinyBodies.cpp,matched,opaque address-derived body with proven ret boundary
 ?d_003a1a30@@YAXXZ,,0x003A1A30,566,game/gen_asm/d_002e22f0.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_007a1a30
 ?d_003a1d00@@YAXXZ,,0x003A1D00,702,game/gen_asm/d_003a04a0.asm,matched,gen-dump;ghidra=FUN_007a1d00
-?d_003a50f0@@YAXXZ,,0x003A50F0,179,game/gen_asm/d_003a04a0.asm,matched,gen-dump;ghidra=FUN_007a50f0
 ?d_003a60a0@@YAXXZ,,0x003A60A0,1,game/GameEngine/Source/Common/Rva003A60C0Noop.cpp,matched,carved one byte ret with no semantic evidence; address-derived identity preserves the boundary
 ?d_003a6150@@YAXXZ,,0x003A6150,1,game/GameEngine/Source/Common/Rva003A6150.cpp,matched,carved ret body; caller and ret plus int3 boundary evidence; address-derived identity
 ?d_003ad560@@YAXXZ,,0x003AD560,548,game/gen_asm/d_003ad560.asm,matched,gen-dump;ghidra=FUN_007ad560
@@ -37480,7 +37478,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_004cdf20@@YAXXZ,,0x004CDF20,1718,game/gen_asm/d_00499050.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_008cdf20
 ?d_004dd2b0@@YAXXZ,,0x004DD2B0,2116,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupPlayerInfo_responses.cpp,matched,Opaque identity retained; strong HandlePersistentStorageResponses family from PopupPlayerInfo.cpp sandwich and PopupPlayerInfo.wnd literal; native six-case dispatcher; 2089 instruction bytes plus 3 alignment plus 24 owned table bytes; all bytes and callees exact; witnesses build/unclaimed_map/astra_P/LAYOUTS.md run=20260923T130814Z-1aa656e63694
 ?d_004e0a70@@YAXXZ,,0x004E0A70,1248,game/gen_asm/d_004ce980.asm,matched,gen-dump;bounds=high
-?d_004e8320@@YAXXZ,,0x004E8320,1036,game/gen_asm/d_004e8320.asm,matched,gen-dump;switch-carved start=int3-aligned end=switch-table+int3 refs=0
 ?d_004f39b0@@YAXPAVQueuedDownload@@@Z,,0x004F39B0,9,game/GameEngine/Source/GameNetwork/Rva004F39B0QueuedDownloadDestructorThunk.cpp,matched,carved thunk loads the stack object and tail-jumps through the pinned QueuedDownload destructor ILT
 ?d_00505c80@@YAXXZ,,0x00505C80,79,game/GameEngine/Source/Common/Rva505C80WindowVisibilityThunk.cpp,matched,object-symbol=?updateVisibility@Rva505C80WindowVisibilityThunk@@QAEXXZ;Open-BFME5 clean C++ window visibility
 ?d_00508660@@YAXXZ,,0x00508660,1254,game/gen_asm/d_004e1090.asm,matched,gen-dump;bounds=high
@@ -37558,7 +37555,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00575b70@@YAXXZ,,0x00575B70,3413,game/gen_asm/d_00499050.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00975b70
 ?d_005805a0@@YAXXZ,,0x005805A0,1,game/GameEngine/Source/Common/Rva005805A0Noop.cpp,matched,carved one-byte ret body with no proven owner so address-derived name preserves identity
 ?d_005805b0@@YAXXZ,,0x005805B0,1,game/GameEngine/Source/Common/Rva005805B0Noop.cpp,matched,carved one-byte ret body with no proven owner
-?d_005847f0@@YAXXZ,,0x005847F0,205,game/gen_asm/d_00572210.asm,matched,gen-dump;bounds=high
 ?d_005850b0@@YAXXZ,,0x005850B0,1,game/GameEngine/Source/Common/Rva005850B0.cpp,matched,carved one-byte ret body; ret plus int3 boundary; address-derived identity
 ?d_00585750@@YAXXZ,,0x00585750,1,game/GameEngine/Source/Common/Rva00585750Empty.cpp,matched,carved boundary contains only ret; no semantic identity evidence
 ?d_0058801d@@YAXXZ,,0x0058801D,31,game/gen_asm/d_0057da50.asm,matched,gen-dump;ghidra=Catch@0098801d
@@ -37572,7 +37568,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0058c6c0@@YAXXZ,,0x0058C6C0,215,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_0098c6c0
 ?d_0058c7f0@@YAXXZ,,0x0058C7F0,216,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_0098c7f0
 ?d_0058c920@@YAXXZ,,0x0058C920,216,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_0098c920
-?d_0058e390@@YAXXZ,,0x0058E390,1810,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_0098e390
 ?d_005936a0@@YAXXZ,,0x005936A0,584,game/gen_asm/d_0058b1f0.asm,matched,gen-dump;ghidra=FUN_009936a0
 ?d_00595e60@@YAXXZ,,0x00595E60,1350,game/gen_asm/d_00593a30.asm,matched,gen-dump;ghidra=FUN_00995e60
 ?d_00597a30@@YAXXZ,,0x00597A30,1020,game/gen_asm/d_00597a30.asm,matched,gen-dump;switch-carved start=int3-aligned end=switch-table+int3 refs=0
@@ -37638,15 +37633,12 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00696f80@@YAXXZ,,0x00696F80,1,game/GameEngine/Source/Common/Rva00696F80Empty.cpp,matched,carved boundary contains only ret; no semantic identity evidence
 ?d_006971B0@@YAXXZ,,0x006971B0,1,game/GameEngine/Source/Common/Rva006971B0.cpp,matched,opaque address-derived body with proven ret boundary
 ?d_00698dc0@@YAXXZ,,0x00698DC0,1,game/GameEngine/Source/GameNetwork/Rva00698DC0Noop.cpp,matched,carved one-byte ret at 0x00698DC0; one caller; identity remains address-derived
-?d_0069ae40@@YAXXZ,,0x0069AE40,90,game/gen_asm/d_00693e20.asm,matched,gen-dump;ghidra=FUN_00a9ae40
 ?d_0069d620@@YAXXZ,,0x0069D620,285,game/gen_asm/d_00693e20.asm,matched,gen-dump;ghidra=FUN_00a9d620
-?d_0069f5d0@@YAXXZ,,0x0069F5D0,295,game/gen_asm/d_00693e20.asm,matched,gen-dump;ghidra=FUN_00a9f5d0
 ?d_006a20d0@@YAXXZ,,0x006A20D0,1323,game/gen_asm/d_00610140.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00aa20d0
 ?d_006a56a0@@YAXXZ,,0x006A56A0,237,game/gen_asm/d_006a0bb0.asm,matched,gen-dump;ghidra=FUN_00aa56a0
 ?d_006a59f0@@YAXXZ,,0x006A59F0,904,game/gen_asm/d_00685910.asm,matched,gen-dump;switch-carved start=int3-aligned end=switch-table+int3 refs=0
 ?d_006a8540@@YAXXZ,,0x006A8540,852,game/gen_asm/d_006a0bb0.asm,matched,gen-dump;ghidra=FUN_00aa8540
 ?d_006a8970@@YAXXZ,,0x006A8970,875,game/gen_asm/d_006a0bb0.asm,matched,gen-dump;ghidra=FUN_00aa8970
-?d_006adee0@@YAXXZ,,0x006ADEE0,305,game/gen_asm/d_00610140.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00aadee0
 ?d_006aef20@@YAXXZ,,0x006AEF20,978,game/gen_asm/d_006a9200.asm,matched,gen-dump;ghidra=FUN_00aaef20
 ?d_006b1690@@YAXXZ,,0x006B1690,695,game/gen_asm/d_006b0a60.asm,matched,gen-dump;ghidra=FUN_00ab1690
 ?d_006b5a80@@YAXXZ,,0x006B5A80,1480,game/gen_asm/d_006b0a60.asm,matched,gen-dump;ghidra=FUN_00ab5a80
@@ -37788,7 +37780,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0089eb30@@YAXXZ,,0x0089EB30,285,game/gen_asm/d_0089a830.asm,matched,gen-dump;ghidra=FUN_00c9eb30
 ?d_0089ecd0@@YAXXZ,,0x0089ECD0,275,game/gen_asm/d_00891ca0.asm,matched,gen-dump;int3-carved start=int3-aligned end=ret+int3 refs=0
 ?d_0089edf0@@YAXXZ,,0x0089EDF0,256,game/gen_asm/d_0089a830.asm,matched,gen-dump;ghidra=FUN_00c9edf0
-?d_0089fda0@@YAXXZ,,0x0089FDA0,466,game/gen_asm/d_0089a830.asm,matched,gen-dump;ghidra=FUN_00c9fda0
 ?d_008a15f0@@YAXXZ,,0x008A15F0,718,game/gen_asm/d_008a0830.asm,matched,gen-dump;ghidra=FUN_00ca15f0
 ?d_008a1e80@@YAXXZ,,0x008A1E80,483,game/gen_asm/d_008a0830.asm,matched,gen-dump;ghidra=FUN_00ca1e80
 ?d_008a25c0@@YAXXZ,,0x008A25C0,1454,game/gen_asm/d_008a0830.asm,matched,gen-dump;ghidra=FUN_00ca25c0
@@ -37802,7 +37793,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008b2f50@@YAXXZ,,0x008B2F50,2396,game/gen_asm/d_0084de40.asm,matched,gen-dump;switch-carved start=int3-aligned end=switch-table+int3 refs=0
 ?d_008b64e0@@YAXXZ,,0x008B64E0,65,game/GameEngine/Source/Common/LeapYearPredicateThunk.cpp,matched,object-symbol=?isLeapYear@@YG_NH@Z;Open-BFME5 clean C++ Gregorian leap-year predicate
 ?d_008b65e0@@YAXXZ,,0x008B65E0,207,game/gen_asm/d_008af650.asm,matched,gen-dump;ghidra=FUN_00cb65e0
-?d_008b8e70@@YAXXZ,,0x008B8E70,267,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00cb8e70
 ?d_008bb1a0@@YAXXZ,,0x008BB1A0,96,game/GameEngine/Source/Common/Rva8BB1A0BoundsCheckThunk.cpp,matched,object-symbol=?contains@Rva8BB1A0BoundsCheckThunk@@QAE_NPAURva8BB1A0BoundsSource@@PAX@Z;Open-BFME5 clean C++ bounds check
 ?d_008bde60@@YAXXZ,,0x008BDE60,1117,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=jmp+int3 callers=0;ghidra=FUN_00cbde60
 ?d_008bf100@@YAXXZ,,0x008BF100,18655,game/gen_asm/d_008bf100.asm,matched,gen-dump;ghidra=FUN_00cbf100
@@ -173320,6 +173310,16 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?dup_000BBE70@@YAXXZ,,0x000BBE70,265,game/GameEngine/Source/Common/Rva0039C8C0UniqueInteger.cpp,matched,object-symbol=?_M_insert_overflow@?$vector@HV?$allocator@H@_STL@@@_STL@@IAEXPAHABHABU__true_type@2@I_N@Z;C++ alias;ICF twin of the vector<int> overflow body reached through ILT 0x0003B075
 ?dup_00032FD3@@YAXXZ,,0x00032FD3,5,game/gen_small/thunks_024.cpp,matched,gen-thunk;object-symbol=??1?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@XZ;C++ alias;ILT thunk to the 124B set<int> tree destructor at 0x006360C0
 ?winSetOwner@GameWindow@@QAEHPAV1@@Z,,0x00478D80,22,game/GameEngine/Source/GameClient/GUI/GameWindow.cpp,matched,object-symbol=?winSetOwner@GameWindow@@QAEHPAV1@@Z;C++ alias;retail owner setter reached through ILT 0x00047230; BFME_WIN_AT +0x44 spelling matches winGetOwner
+?rva0069AE40@Rva006B9320Owner@@AAE_NPAURva006B9320Request@@@Z,,0x0069AE40,90,game/GameEngineDevice/Source/MilesAudioDevice/Rva0069AE40RequestReady.cpp,matched,first test of the audio request dispatcher at 0x006B9320; address-derived name because the thunk order contradicts validate;model=claude-opus-5-6;host=vm
+?rva003A50F0@Rva003A50F0Element@@QAEXXZ,,0x003A50F0,179,game/GameEngine/Source/GameLogic/System/LivingWorld/Rva003A50F0ViewStep.cpp,matched,one step of the living world view towards its target; address-derived name kept from the draft;model=claude-opus-5-6;host=vm
+?bfmeBuildString1284@BfmeStringWriter1284@@QAEXPAVBfmeString1284@@H@Z,,0x008B8E70,267,game/GameEngine/Source/Common/BfmeStringWriter1284.cpp,matched,joins element names into one EA string; EA Apt library code without a thunk so the ILT oracle cannot test the name;model=claude-opus-5-6;host=vm
+?rva005847F0@BannerUI@@QAEXXZ,,0x005847F0,205,game/GameEngine/Source/GameClient/GUI/Palantir/BannerUIRva005847F0.cpp,matched,BannerUI method run on TheBannerUI by the guarded call at 0x0050D3B0; address-derived member name;model=claude-opus-5-6;host=vm
+?rva006ADEE0@MilesAudioManager@@QAEXXZ,,0x006ADEE0,305,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerStopChain.cpp,matched,drains the finished-audio list at +0xB04; address-derived name because the thunk order contradicts processRequestList;model=claude-opus-5-6;host=vm
+?rva0089FDA0@EAStringC@@QAEAAV1@PBDH@Z,,0x0089FDA0,466,game/Libraries/Source/EA/Apt/AptString/EAStringCUtf8Append.cpp,matched,appends at most limit UTF-8 characters; address-derived name from the existing pin;model=claude-opus-5-6;host=vm
+?doSpecialPower@CombineHordeSpecialPower@@UAEXI@Z,,0x00259910,440,game/GameEngine/Source/GameLogic/Object/SpecialPower/CombineHordeSpecialPowerDoSpecialPower.cpp,matched,orders the owner to join the first horde in range that accepts it; ILT 0x0043EE9B slot 11;model=claude-opus-5-6;host=vm
+?rva0069F5D0@MilesAudioManager@@QAEXHH@Z,,0x0069F5D0,295,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerStopChain.cpp,matched,stops an audio slot; the matched callers reach it through ILT 0x000299A1;model=claude-opus-5-6;host=vm
+?rva0058E390@Rva00592640Owner@@QAEXPBURva0058E390Point@@0II@Z,,0x0058E390,1810,game/GameEngine/Source/GameClient/GUI/Palantir/Rva0058E390HelpBoxText.cpp,matched,draws the Palantir help box; the constructor 0x00592640 registers it through ILT 0x0003524C;model=claude-opus-5-6;host=vm
+?grabSinglePlayerInfo@@YAXXZ,,0x004E8320,1036,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/populateSideInfo.cpp,matched,ZH grabSinglePlayerInfo ScoreScreen twin byte-exact;model=claude-opus-5-6;host=vm
 ?rva0089E2B0@EAStringC@@QAEHPBD0@Z,,0x0089E2B0,503,game/Libraries/Source/EA/Apt/AptString/EAStringCReplaceAll.cpp,matched,EA Apt string replace-all; returns the count;model=claude-opus-5-6;host=vm
 ?handleRequestGameLeave@LANAPI@@IAEXPAULANMessage@@ABUIPAddr@@_N@Z,,0x0068BAC0,999,game/GameEngine/Source/GameNetwork/LANAPIHandleRequestGameLeave.cpp,matched,LAN game leave request; Zero Hour body on the BFME layout;model=claude-opus-5-6;host=vm
 ?rva003CB640@LivingWorldRegionManager@@QAEXXZ,,0x003CB640,248,game/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldRegionManagerRva003CB640.cpp,matched,region totals; owner proven by the vtable; method name unknown;model=claude-opus-5-6;host=vm

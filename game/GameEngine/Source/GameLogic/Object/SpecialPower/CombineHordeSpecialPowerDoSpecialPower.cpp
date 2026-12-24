@@ -1,12 +1,10 @@
-// ?doSpecialPower@CombineHordeSpecialPower@@UAEXI@Z
-// partial score=0.9568 date=2026-10-27
-// CombineHordeSpecialPower::doSpecialPower, retail 0x00259910..0x00259AC8 (440 B):
-// slot 11 of the SpecialPowerModuleInterface table 0x010B3D58, which the
-// matched CombineHordeSpecialPower constructor 0x002596F0 stores at +0x10.
-// The body is reached only through ILT 0x0003EE9B; Object::doSpecialPower
-// (0x001C3790) calls slot 11 as doSpecialPower.
-// Evidence: targets/game/reverse/identity_evidence/00259910-combinehorde-dospecialpower.md
-// Filter and iterator views follow GrabPassengerSpecialPowerDoSpecialPower.cpp
+// CombineHordeSpecialPower::doSpecialPower, RVA 0x00259910: slot 11 of the
+// SpecialPowerModuleInterface table 0x010B3D58, which the matched constructor
+// 0x002596F0 stores at +0x10.  Starts the recharge, looks for the nearest horde
+// of the same player in range that accepts the owner, and orders the owner to
+// join it.  Name evidence:
+// targets/game/reverse/identity_evidence/00259910-combinehorde-dospecialpower.md
+// The filter and iterator views follow GrabPassengerSpecialPowerDoSpecialPower.cpp
 // and VeterancyCrateCollideExecute.cpp (same 0x009F2960 iterate call).
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/bfmekindof /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // stlport
@@ -150,6 +148,8 @@ public:
 	unsigned char m_00_to_38[0x38];
 	Coord3D m_position;
 	unsigned char m_44_to_1A4[0x1A4 - 0x44];
+	Bool isDisabled() const { return m_disabledMask != 0; }
+	Rva00259910AI *getAI() const { return m_ai; }
 	UnsignedInt m_disabledMask;
 	unsigned char m_1A8_to_204[0x204 - 0x1A8];
 	Rva00259910AI *m_ai;
@@ -187,7 +187,7 @@ public:
 void CombineHordeSpecialPower::doSpecialPower(UnsignedInt options)
 {
 	Object *object = getObject();
-	if (object->m_disabledMask)
+	if (object->isDisabled())
 		return;
 
 	startPowerRecharge();
@@ -208,7 +208,7 @@ void CombineHordeSpecialPower::doSpecialPower(UnsignedInt options)
 			continue;
 		if (!iface->slot27(object))
 			continue;
-		object->m_ai->m_commands.aiBfmeCommand45(other, CMD_FROM_AI);
-		break;
+		object->getAI()->m_commands.aiBfmeCommand45(other, CMD_FROM_AI);
+		return;
 	}
 }

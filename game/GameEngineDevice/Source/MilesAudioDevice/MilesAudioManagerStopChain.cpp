@@ -44,6 +44,9 @@ extern void j_00002f13();
 
 extern "C" __declspec(dllimport) void __stdcall AIL_set_stream_loop_count(void *stream, int count);
 extern "C" __declspec(dllimport) void __stdcall AIL_start_stream(void *stream);
+extern "C" __declspec(dllimport) void __stdcall AIL_pause_stream(void *stream, int onoff);
+extern "C" __declspec(dllimport) void __stdcall AIL_lock_mutex(void);
+extern "C" __declspec(dllimport) void __stdcall AIL_unlock_mutex(void);
 
 // Loop count for a stream (Rva006990E0Weight.cpp): the request pointer is in EDX.
 struct Rva006990E0Request;
@@ -452,6 +455,14 @@ private:
 // list<PlayingAudioRef>::erase stays out of line: 0x0069DBE0 via ILT 0x00020D24.
 #pragma comment(linker, "/alternatename:?erase@?$list@VPlayingAudioRef@@V?$allocator@VPlayingAudioRef@@@_STL@@@_STL@@QAE?AU?$_List_iterator@VPlayingAudioRef@@U?$_Nonconst_traits@VPlayingAudioRef@@@_STL@@@2@U32@@Z=?j_00020d24@@YAXXZ")
 
+// 0x0069D620 via ILT 0x0001815B: the playing audio in group `group` with handle `inner`.
+struct Rva0069F740Ref { _STL::_List_node<PlayingAudioRef> *m_node; };
+class Rva0069F740Owner
+{
+public:
+	Rva0069F740Ref getSlot(int group, int inner);
+};
+
 class AudioSettings
 {
 public:
@@ -478,12 +489,32 @@ __forceinline Function rva006A59F0Thunk()
     return fn.member;
 }
 
+class MilesMutexLock
+{
+public:
+	MilesMutexLock(void)
+	{
+		AIL_lock_mutex();
+		m_locked = true;
+	}
+	~MilesMutexLock(void)
+	{
+		if (m_locked)
+			AIL_unlock_mutex();
+	}
+
+private:
+	bool m_locked;
+};
+
 class MilesAudioManager
 {
 public:
 	void rva006ABDA0(PlayingAudioRef *playing);
 	bool rva006ABFD0(PlayingAudioRef *playing);
 	void rva006ADD50(PlayingAudioRef *playing);
+	void rva006ADEE0(void);
+	void rva0069F5D0(int index, int flag);
 	void rva006AE250(PlayingAudioRef *playing);
 	void rva006AFD00(unsigned int handle);
 	bool rva006B2230(AudioEventRTS *event);
@@ -573,8 +604,42 @@ private:
 	PlayingAudioRef m_ad0[3];					// +0xad0
 	char m_padadc[0xb00 - 0xadc];
 	Rva00694710AudioWorker *m_worker;	// +0xb00
+	_STL::list<PlayingAudioRef> m_listb04;		// +0xb04
 };
 
+
+// 0x0069F5D0: stops slot `index`.  A reference still waiting in m_ad0 is only
+// dropped; otherwise the playing audio is marked for stopping, or paused and
+// faded out at once when `flag` is set.
+void MilesAudioManager::rva0069F5D0(int index, int flag)
+{
+	unsigned int current = m_ac4[index];
+	if (m_ad0[index])
+	{
+		m_ad0[index].clear();
+		return;
+	}
+	_STL::list<PlayingAudioRef>::iterator it;
+	{
+		Rva0069F740Ref found = reinterpret_cast<Rva0069F740Owner *>(this)->getSlot(index, current);
+		it._M_node = found.m_node;
+	}
+	if (it == m_list9d0.end())
+		return;
+	PlayingAudioRef playing = *it;
+	playing->m_35 = false;
+	if (!flag)
+	{
+		playing->m_34 = true;
+	}
+	else
+	{
+		playing->m_34 = false;
+		AIL_pause_stream(playing->m_milesHandle, 1);
+		playing->m_28 = (float)m_audioSettings->m_fadeAudioFrames;
+		m_list9d0.erase(it);
+	}
+}
 
 void MilesAudioManager::rva006ABDA0(PlayingAudioRef *playing)
 {
@@ -675,6 +740,24 @@ void MilesAudioManager::rva006ADD50(PlayingAudioRef *playing)
 	if (!event->flag45 && !event->m_6c.isEmpty())
 		audio->m_3d = true;
 	(*playing)->m_status = 1;
+}
+
+// 0x006ADEE0: handles every playing audio the Miles callbacks queued at +0xb04.
+// The queue is locked only while an entry is taken out.
+void MilesAudioManager::rva006ADEE0(void)
+{
+	for (;;)
+	{
+		PlayingAudioRef playing;
+		{
+			MilesMutexLock lock;
+			if (m_listb04.empty())
+				return;
+			playing = m_listb04.front();
+			m_listb04.pop_front();
+		}
+		rva006ADD50(&playing);
+	}
 }
 
 // 0x006AE250

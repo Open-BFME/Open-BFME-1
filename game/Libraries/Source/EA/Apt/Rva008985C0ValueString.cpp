@@ -83,10 +83,12 @@ public:
 
 class BfmeString1284;
 // Retail 0x008B8E70 takes this in ECX and two stack words (ret 8).
-// Its existing row is d_008b8e70; use the same typed call bridge as the
-// verified BfmeStringWriter1284.cpp and JoinArray008B94F0.cpp callers.
-void d_008b8e70();
-class BfmeStringWriter1284 {};
+// Defined in game/GameEngine/Source/Common/BfmeStringWriter1284.cpp.
+class BfmeStringWriter1284
+{
+public:
+	void bfmeBuildString1284(BfmeString1284 *result, int value);
+};
 
 class Rva008B6880
 {
@@ -170,13 +172,7 @@ void Rva8CD130Value::getName(Rva8CD130String *output)
     }
     case 22:
     {
-        union
-        {
-            void (*raw)(void);
-            void (BfmeStringWriter1284::*typed)(BfmeString1284 *, int);
-        } buildString;
-        buildString.raw = &d_008b8e70;
-        (reinterpret_cast<BfmeStringWriter1284 *>(this)->*buildString.typed)(
+        reinterpret_cast<BfmeStringWriter1284 *>(this)->bfmeBuildString1284(
             reinterpret_cast<BfmeString1284 *>(output), (int)",");
         break;
     }
