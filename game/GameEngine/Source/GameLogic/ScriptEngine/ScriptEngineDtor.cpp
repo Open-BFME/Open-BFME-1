@@ -63,6 +63,13 @@ public:
 	virtual void loadPostProcess() = 0;
 };
 
+// ScriptEngine's Snapshot vftable is 0x010E7A18, which no ledger row owns yet, so an
+// empty layer without a vftable of its own puts that address into the emitted name.
+class __declspec(novtable) Rva010E7A18Snapshot : public Snapshot
+{
+};
+typedef Rva010E7A18Snapshot ScriptEngineSnapshot;
+
 // Types whose destructors retail calls out of line (opaque here).
 class ActionTemplate { public: ~ActionTemplate(); char m[0x7c]; };
 class ConditionTemplate { public: ~ConditionTemplate(); char m[0x7c]; };
@@ -70,6 +77,8 @@ class Rva003492A0Member16040 { public: ~Rva003492A0Member16040(); char m[0xc]; }
 class Rva003492A0Member1604C { public: ~Rva003492A0Member1604C(); char m[0xc]; };
 class Rva003492A0Member16058 { public: ~Rva003492A0Member16058(); char m[0xc]; };
 class Rva003492A0Member16064 { public: ~Rva003492A0Member16064(); char m[0xc]; };
+// Its destructor is the body the ledger holds as ??1Rva0034C5E0 (0x0034E2E0), pinned
+// here to the ILT 0x000268F5 that retail passes to the vector destructor helper.
 class AttackPriorityInfo { public: virtual ~AttackPriorityInfo(); char m[0xc]; };
 class Rva003492A0Member1709C { public: ~Rva003492A0Member1709C(); char m[0x44]; };
 class Rva003492A0Member170E0 { public: ~Rva003492A0Member170E0(); char m[0xc]; };
@@ -161,7 +170,7 @@ extern HMODULE TheScriptDebugWindowDLL;
 class ScriptEngine;
 extern ScriptEngine *TheScriptEngine;
 
-class ScriptEngine : public SubsystemInterface, public Snapshot
+class ScriptEngine : public SubsystemInterface, public ScriptEngineSnapshot
 {
 public:
 	virtual ~ScriptEngine();
