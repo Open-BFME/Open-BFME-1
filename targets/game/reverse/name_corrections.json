@@ -23430,5 +23430,135 @@
   "after_sha256": "b1c522d7c725277e1611ab5c873fd6713ed735e8c4f8e12f6a1e325d8a5541a6",
   "evidence": "targets/game/reverse/identity_evidence/00762f40-model-draw-particle-bones.md",
   "reason": "The old decoration has no argument but the body reads a byte argument and returns with ret 4, and the ILT order of slot 0x0003D974 contradicts the Zero Hour name with or without that argument. The owner stays; the method takes its address."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Map/SidesListAddSideThunk.cpp",
+  "new_path": "game/GameEngine/Source/Common/RTS/PlayerListRva000E0640.cpp",
+  "old_name": "addSide",
+  "new_name": "Rva000E0640",
+  "before_sha256": "99807f4620dc3425220387ed53f2e7210722b7aa7b01dced4f68ecfef2690311",
+  "after_sha256": "f9a97b1ad1abc801f42cc6258152c363fd23e9f74c4a5638eb698c974c6dd590",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-000e0640-playerlist-team-for-owner.md",
+  "reason": "The byte lift carried SidesList::addSide. The body returns a pointer, takes a by-value string and a MapObject, and its only caller passes ThePlayerList. Retail's thunk table contradicts Zero Hour's validateTeam with these arguments (tools/ilt_oracle.py), so the name is address-derived."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "addSide",
+  "new_name": "Rva000E0640",
+  "before_sha256": "a3e2f8e41942165fc1e2b19e31a24405d767c2b226bf28d5db6afa65eb1506b9",
+  "after_sha256": "ef903028eed50d0fd2e2678407cd5d77de3505361b7286bf10c63c3865295c69",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-000e0640-playerlist-team-for-owner.md",
+  "reason": "The byte lift carried SidesList::addSide. The body returns a pointer, takes a by-value string and a MapObject, and its only caller passes ThePlayerList. Retail's thunk table contradicts Zero Hour's validateTeam with these arguments (tools/ilt_oracle.py), so the name is address-derived."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x000dfcd0.cpp",
+  "new_path": "game/GameEngine/Source/Common/RTS/PlayerListObserveNextPlayer.cpp",
+  "old_name": "m",
+  "new_name": "m_00880E10",
+  "before_sha256": "c60203c8f2bec64e051017523e040fc91e69150119eeed358dee2c4141da14f6",
+  "after_sha256": "acc7af431afddb01bb02bab9bfeef28a5740edf22da546dbee29a58b634b40ed",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-000dfcd0-playerlist-observe-next-player.md",
+  "reason": "The draft's stand-in name m for the forwarder at 0x00880E10 gives way to the ledger's pinned name for that address, m_00880E10."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002666a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/SpecialPower/SiegeDeploySpecialPowerRva002666A0.cpp",
+  "old_name": "method",
+  "new_name": "rva002666A0",
+  "before_sha256": "9d73476e02f905e995558bcd24fb4d958cc46a17952eefb25a161d0757cfc3eb",
+  "after_sha256": "84e0693fb2509e8011d9276362897d8840cd89dafa1035f294c0c92b8544b8b1",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-002666a0-siege-approach-point.md",
+  "reason": "The draft's stand-in word method was never a name. The thunk table contradicts BFME 2's computeApproachPoint, so the member is address-derived."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/AI/Rva003D60E0RadialOffset.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderIterateCellsAlongLineRva003E3650.cpp",
+  "old_name": "m_beforeGeometryInfo",
+  "new_name": "m_unmodelled_000",
+  "before_sha256": "2de1b60f9de87c21d7759c0b7c45bdfd9428423407d6d7e26ba184c3e22211e5",
+  "after_sha256": "7b1e876155dd865abb029d6955e3e2a8f0fba8ea96cfa88d2673411808eead3e",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-003ecc70-tall-building-detour.md",
+  "reason": "The pad m_beforeGeometryInfo belonged to a private Object view that is gone; the moved helper uses the shared object.h layout."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00370de0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00370DE0.cpp",
+  "old_name": "onTriggerEntered",
+  "new_name": "rva00370DE0",
+  "before_sha256": "54c0a2329d83f4db857a5a98c413ef20652303fb3f4db1df7748157744fdaf01",
+  "after_sha256": "9920a350e8023e697894e676d65b7b6740435819234ea66ddb8e655b856e3c93",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-00370de0-castle-trigger-entered.md",
+  "reason": "The incremental link table contradicts CastleBehavior::onTriggerEntered at 0x00370DE0, so the member keeps its address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004005d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathRva004005D0.cpp",
+  "old_name": "call",
+  "new_name": "bfmeBuildTurnArc",
+  "before_sha256": "11ef91a05062fc039ec285c6cee20c1eb0aea8f36d5b061dbf8bb3b7bd4d5f80",
+  "after_sha256": "5a6484a66378d14e33a70abae990fe0b4cd62fc924aaf9539fffd224ffb6c0b1",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-004005d0-path-corner.md",
+  "reason": "The banked attempt's bridge member named call is gone: the body calls 0x003FFB50 through its own declaration."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004005d0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathRva004005D0.cpp",
+  "old_name": "method",
+  "new_name": "rva004005D0",
+  "before_sha256": "11ef91a05062fc039ec285c6cee20c1eb0aea8f36d5b061dbf8bb3b7bd4d5f80",
+  "after_sha256": "5a6484a66378d14e33a70abae990fe0b4cd62fc924aaf9539fffd224ffb6c0b1",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-004005d0-path-corner.md",
+  "reason": "The banked attempt called the member method, which says nothing; it keeps its address until a name is proven."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0035c620.cpp",
+  "new_path": "game/GameEngine/Source/Common/Rva00359330StringRecordAllocate.cpp",
+  "old_name": "AsciiString",
+  "new_name": "Gen_t_00356ed0_p4pod",
+  "before_sha256": "8765be079fe67c9c2c4a684ba27c150440d1215831133fc8805f768bfbbc6e76",
+  "after_sha256": "b59af0d51586443e1be7f8fd0ecc172f53ac43fae84cc9b24da7b37304594fb8",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-cleared-attempts-pairing.md",
+  "reason": "The attempt's private string class gave way to the shared ascii_string.h; not a rename."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0035c620.cpp",
+  "new_path": "game/GameEngine/Source/Common/Rva00359330StringRecordAllocate.cpp",
+  "old_name": "m_data",
+  "new_name": "m_value",
+  "before_sha256": "8765be079fe67c9c2c4a684ba27c150440d1215831133fc8805f768bfbbc6e76",
+  "after_sha256": "b59af0d51586443e1be7f8fd0ecc172f53ac43fae84cc9b24da7b37304594fb8",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-cleared-attempts-pairing.md",
+  "reason": "The attempt's private string class gave way to the shared ascii_string.h; not a rename."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ecc70.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathRva004005D0.cpp",
+  "old_name": "Coord3D",
+  "new_name": "BfmeArcFlags",
+  "before_sha256": "3f2fed543d577cb062900360b5df8925e744bb3a82399e58a444edb772fcaf45",
+  "after_sha256": "5a6484a66378d14e33a70abae990fe0b4cd62fc924aaf9539fffd224ffb6c0b1",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-cleared-attempts-pairing.md",
+  "reason": "Git pairs the cleared attempt of 0x003ECC70 with an unrelated new file; the name lives on where that function landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ecc70.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathRva004005D0.cpp",
+  "old_name": "iterateCellsAlongLine",
+  "new_name": "bfmeBuildTurnArc",
+  "before_sha256": "3f2fed543d577cb062900360b5df8925e744bb3a82399e58a444edb772fcaf45",
+  "after_sha256": "5a6484a66378d14e33a70abae990fe0b4cd62fc924aaf9539fffd224ffb6c0b1",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-cleared-attempts-pairing.md",
+  "reason": "Git pairs the cleared attempt of 0x003ECC70 with an unrelated new file; the name lives on where that function landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003ecc70.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathRva004005D0.cpp",
+  "old_name": "worldToCell",
+  "new_name": "rva004005D0",
+  "before_sha256": "3f2fed543d577cb062900360b5df8925e744bb3a82399e58a444edb772fcaf45",
+  "after_sha256": "5a6484a66378d14e33a70abae990fe0b4cd62fc924aaf9539fffd224ffb6c0b1",
+  "evidence": "targets/game/reverse/identity_evidence/20261223-cleared-attempts-pairing.md",
+  "reason": "Git pairs the cleared attempt of 0x003ECC70 with an unrelated new file; the name lives on where that function landed."
  }
 ]

@@ -257,7 +257,7 @@ public:
 };
 class SiegeDeployIface24 { public: virtual void slot00(); };
 
-// 0x002666A0 (approach point toward a dock, still a gen dump) is reached
+// 0x002666A0 (SiegeDeploySpecialPowerRva002666A0.cpp, approach point) is reached
 // through its ILT 0x00020455, as SiegeDeploySpecialPowerUpdate.cpp does.
 extern void j_00020455();
 class Rva002666A0Caller
