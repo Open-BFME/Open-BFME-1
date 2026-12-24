@@ -1,9 +1,10 @@
 // ?queue007B4FE0@W3DProjectedShadowManager@@QAEXPAUShadow007B6D30@@HH@Z
-// partial score=0.2684 date=2026-09-28
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/sweep /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
 #define __PLACEMENT_VEC_NEW_INLINE
+#define BFME_STLP_NODE_ALLOC 1
+#define _STLP_USE_STATIC_LIB 1
 #include <vector>
 #include <math.h>
 // File-static helpers of BFME's W3DProjectedShadow.cpp TU (retail
@@ -86,12 +87,12 @@ static void projectRangesRva007AF940(const Vector3 &axisA, const Vector3 &axisB,
 
 
 
-// ---------------------------------------------------------------------------
 // Retail 0x007B4FE0 (4341 B, ret 0x0C): BFME's queueDecal. renderShadows
 // (0x007B6D30) calls it through ILT 0x00034FD6 with (shadow, 1, 0).
-// MILESTONE 1 (banked): full structure, 4376 B vs 4341, probe shape 0.868.
 // Zero Hour queueDecal gives the terrain half; BFME adds a partition query
 // for up to 16 nearby drawables whose meshes also receive the decal.
+// The batch counters are file statics as in Zero Hour: no store through the
+// locked buffers can change them, and the retail code relies on that.
 
 __forceinline long fastFloatToLong007B4FE0(float value)
 {
@@ -109,6 +110,7 @@ __forceinline long fastFloatToLong007B4FE0(float value)
 #define MAP_XY_FACTOR 10.0f
 #define MAP_HEIGHT_SCALE 0.0390625f
 
+// class-gate: allow Coord3D calls the out-of-line GetLengthSqrd, which the shared header does not declare
 struct Coord3D
 {
 	float x, y, z;
@@ -209,7 +211,7 @@ public:
 	virtual void v08(); virtual void v09();
 	virtual Drawable *getDrawable() const;
 };
-class GameClient007B4FE0
+class GameClient
 {
 public:
 	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -217,7 +219,7 @@ public:
 	virtual void v08(); virtual void v09(); virtual void v10();
 	virtual Drawable *findDrawableByID(DrawableID id);
 };
-extern GameClient007B4FE0 *TheGameClient;
+extern GameClient *TheGameClient;
 
 // The four render-object getters the drawable offers (ledger names).
 class RenderObjClass;
@@ -286,14 +288,14 @@ public:
 	Vector3 Get_Position() const;
 };
 
-class TerrainLogic007B4FE0
+class TerrainLogic
 {
 public:
 	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
 	virtual void v04(); virtual void v05(); virtual void v06();
 	virtual float layerHeight1C(float x, float y, int a, int b, int c);
 };
-extern TerrainLogic007B4FE0 *TheTerrainLogic;
+extern TerrainLogic *TheTerrainLogic;
 
 // BFME heights are 16-bit; the bounds helper returns 0 outside the map.
 class WorldHeightMap007B4FE0
@@ -316,22 +318,22 @@ public:
 	}
 };
 class Gen_0074B410 { public: bool bfmeBitA(int, int) const; };
-class TerrainRenderObject007B4FE0
+class BaseHeightMapRenderObjClass
 {
 public:
 	char pad0000[0x2ff4];
 	WorldHeightMap007B4FE0 *m_map;
 	WorldHeightMap007B4FE0 *getMap() { return m_map; }
 };
-extern TerrainRenderObject007B4FE0 *TheTerrainRenderObject;
+extern BaseHeightMapRenderObjClass *TheTerrainRenderObject;
 
-struct GlobalData007B4FE0
+struct GlobalData
 {
 	char pad000[0xa77];
 	bool m_bfmeA77;
 	float m_bfmeA78;
 };
-extern GlobalData007B4FE0 *TheWritableGlobalData;
+extern GlobalData *TheWritableGlobalData;
 
 struct SHADOW_DECAL_VERTEX
 {
@@ -349,15 +351,17 @@ public:
 	virtual long __stdcall Lock(unsigned int offset, unsigned int size, void **data, unsigned int flags);
 	virtual long __stdcall Unlock();
 };
-extern ShadowDecalBuffer007B4FE0 *shadowDecalVertexBufferD3D;
-extern ShadowDecalBuffer007B4FE0 *shadowDecalIndexBufferD3D;
-extern int nShadowDecalVertsInBuf;
-extern int nShadowDecalStartBatchVertex;
-extern int nShadowDecalIndicesInBuf;
-extern int nShadowDecalStartBatchIndex;
-extern int nShadowDecalPolysInBatch;
-extern int nShadowDecalVertsInBatch;
-extern int drawEdgeX, drawEdgeY, drawStartX, drawStartY;
+static ShadowDecalBuffer007B4FE0 *shadowDecalVertexBufferD3D;
+static ShadowDecalBuffer007B4FE0 *shadowDecalIndexBufferD3D;
+static int nShadowDecalVertsInBuf;
+static int nShadowDecalStartBatchVertex;
+static int nShadowDecalIndicesInBuf;
+static int nShadowDecalStartBatchIndex;
+static int nShadowDecalPolysInBatch;
+static int nShadowDecalVertsInBatch;
+static int drawEdgeX, drawEdgeY, drawStartX, drawStartY;
+
+extern const float g_Va011283A4; // 50.0f, added to the search radius
 
 #define SHADOW_DECAL_VERTEX_SIZE 32768
 #define SHADOW_DECAL_INDEX_SIZE 65536
@@ -401,15 +405,24 @@ public:
 	void queue007B4FE0(Shadow007B6D30 *shadow, int flagA, int flagB);
 };
 
+#define REF_PTR_RELEASE(x) { if (x) { x->Release_Ref(); x = 0; } }
+
+__forceinline void divideRva007B4FE0(Vector3 &v, float k)
+{
+	v.X /= k;
+	v.Y /= k;
+	v.Z /= k;
+}
+
 void W3DProjectedShadowManager::queue007B4FE0(Shadow007B6D30 *shadow, int flagA, int flagB)
 {
 	Vector3 objPos;
 	Matrix3D objXform(true);
 	RenderObjClass *robj = shadow->m_robj70;
-
+	float uOffset, vOffset;
+	int borderSize;
 	if (shadow->m_decalSizeX58 == 0.0f || shadow->m_decalSizeY5c == 0.0f)
 		return;
-
 	if (robj) {
 		objPos = robj->Get_Position();
 		if (shadow->m_flag30)
@@ -419,17 +432,15 @@ void W3DProjectedShadowManager::queue007B4FE0(Shadow007B6D30 *shadow, int flagA,
 		if (shadow->m_flag30)
 			objXform.Rotate_Z(shadow->m_localAngle20);
 	}
-
+	int j, i;
 	float layerHeight = 0.0f;
 	if (TheTerrainLogic)
 		layerHeight = TheTerrainLogic->layerHeight1C(objPos.X, objPos.Y, 1, 0, 1);
-
 	bool onLayer = false;
 	if (shadow->m_flag64) {
 		onLayer = true;
 		objPos.Z = layerHeight;
 	}
-
 	Vector3 uVector, vVector;
 	decalAxesRva007AF7E0(objXform, uVector, vVector);
 	Vector2 xRange(0.0f, 0.0f);
@@ -440,18 +451,23 @@ void W3DProjectedShadowManager::queue007B4FE0(Shadow007B6D30 *shadow, int flagA,
 	xRange.Y += objPos.X;
 	yRange.X += objPos.Y;
 	yRange.Y += objPos.Y;
-
-	if (shadow->m_decalSizeX58 == 0.0f)
-		uVector.Set(0.0f, 0.0f, 0.0f);
-	else
-		uVector /= shadow->m_decalSizeX58;
-	if (shadow->m_decalSizeY5c == 0.0f)
-		vVector.Set(0.0f, 0.0f, 0.0f);
-	else
-		vVector /= shadow->m_decalSizeY5c;
-
-	float uOffset = shadow->m_offsetU78 + 0.5f;
-	float vOffset = shadow->m_offsetV7c + 0.5f;
+	float &minX = xRange.X, &maxX = xRange.Y, &minY = yRange.X, &maxY = yRange.Y;
+	if (shadow->m_decalSizeX58 == 0.0f) {
+		uVector.Z = 0.0f;
+		uVector.Y = 0.0f;
+		uVector.X = 0.0f;
+	} else {
+		divideRva007B4FE0(uVector, shadow->m_decalSizeX58);
+	}
+	if (shadow->m_decalSizeY5c == 0.0f) {
+		vVector.Z = 0.0f;
+		vVector.Y = 0.0f;
+		vVector.X = 0.0f;
+	} else {
+		divideRva007B4FE0(vVector, shadow->m_decalSizeY5c);
+	}
+	uOffset = shadow->m_offsetU78 + 0.5f;
+	vOffset = shadow->m_offsetV7c + 0.5f;
 	unsigned int diffuse = shadow->m_diffuse28;
 	if (shadow->m_type34 == 0x1000 && TheWritableGlobalData->m_bfmeA77) {
 		int alpha = (int)(TheWritableGlobalData->m_bfmeA78 * 255.0f);
@@ -461,47 +477,50 @@ void W3DProjectedShadowManager::queue007B4FE0(Shadow007B6D30 *shadow, int flagA,
 			alpha = 255;
 		diffuse = (alpha << 24) | (diffuse & 0xffffff);
 	}
-
 	Coord3D decalPos;
 	decalPos.x = objPos.X;
 	decalPos.y = objPos.Y;
 	decalPos.z = objPos.Z;
-
 	if (!onLayer) {
 		// Project onto the meshes of nearby objects that ask for decals.
 		AABoxClass box(objPos, Vector3(shadow->m_decalSizeX58, shadow->m_decalSizeY5c, shadow->m_height60));
-		Coord3D delta;
-		delta.x = shadow->m_lastPos88.x - objPos.X;
-		delta.y = shadow->m_lastPos88.y - objPos.Y;
-		delta.z = shadow->m_lastPos88.z - objPos.Z;
-		if (!flagB && ThePartitionManager && delta.GetLengthSqrd() > 2500.0f) {
-			float radius = sqrtf(shadow->m_decalSizeX58 * shadow->m_decalSizeX58 +
-				shadow->m_decalSizeY5c * shadow->m_decalSizeY5c) + 50.0f;
-			Rva0025ED50WideResult iter = ThePartitionManager->iterate(&decalPos, radius,
-				ITER_SORTED_NEAR_TO_FAR,
-				&PartitionFilterAcceptByKindOf(BitFlags<192>(BitFlags<192>::kInit, 0x3b), KINDOFMASK_NONE),
-				false);
-			int i;
-			for (i = 0; i < 16; ++i) {
-				Object *obj = iter.next();
-				if (!obj)
-					break;
-				shadow->m_drawables94[i] = obj->getDrawable()->getID();
+		{
+			Coord3D delta;
+			delta.x = shadow->m_lastPos88.x;
+			delta.y = shadow->m_lastPos88.y;
+			delta.z = shadow->m_lastPos88.z;
+			delta.x -= objPos.X;
+			delta.y -= objPos.Y;
+			delta.z -= objPos.Z;
+			if (!flagB && ThePartitionManager && delta.GetLengthSqrd() > 2500.0f) {
+				float radius = sqrtf(shadow->m_decalSizeX58 * shadow->m_decalSizeX58 +
+					shadow->m_decalSizeY5c * shadow->m_decalSizeY5c) + g_Va011283A4;
+				Rva0025ED50WideResult iter = ThePartitionManager->iterate(&decalPos, radius,
+					ITER_SORTED_NEAR_TO_FAR,
+					&PartitionFilterAcceptByKindOf(BitFlags<192>(BitFlags<192>::kInit, 0x3b), KINDOFMASK_NONE),
+					false);
+				int i;
+				for (i = 0; i < 16; ++i) {
+					Object *obj = iter.next();
+					if (!obj)
+						break;
+					shadow->m_drawables94[i] = obj->getDrawable()->getID();
+				}
+				if (i < 16)
+					shadow->m_drawables94[i] = INVALID_DRAWABLE_ID;
+				shadow->m_lastPos88 = decalPos;
 			}
-			if (i < 16)
-				shadow->m_drawables94[i] = INVALID_DRAWABLE_ID;
-			shadow->m_lastPos88 = decalPos;
 		}
-
-		DrawableID *ids = shadow->m_drawables94;
-		for (int k = 0; k < 16; ++k, ++ids) {
+		DrawableID *ids;
+		int k;
+		for (k = 0, ids = shadow->m_drawables94; k < 16; ++k, ++ids) {
 			if (!*ids)
 				break;
 			Drawable *draw = TheGameClient->findDrawableByID(*ids);
 			if (!draw)
 				continue;
 			for (int m = 0; m < 4; ++m) {
-				RenderObjClass *ro = 0;
+				RenderObjClass *ro;
 				if (m == 0)
 					((Rva00413770 *)draw)->anyAccepts(0, 0, &ro);
 				else if (m == 1)
@@ -513,10 +532,9 @@ void W3DProjectedShadowManager::queue007B4FE0(Shadow007B6D30 *shadow, int flagA,
 				if (!ro)
 					continue;
 				if (CollisionMath::Overlap_Test(box, ro->Get_Bounding_Box()) == CollisionMath::OUTSIDE) {
-					ro->Release_Ref();
+					REF_PTR_RELEASE(ro);
 					continue;
 				}
-
 				MeshGeometry007B4FE0 *geom = ro->Model;
 				int numPolys = geom->PolyCount;
 				int numVerts = geom->VertexCount;
@@ -538,15 +556,16 @@ void W3DProjectedShadowManager::queue007B4FE0(Shadow007B6D30 *shadow, int flagA,
 				unsigned short *pvIndices;
 				if (shadowDecalVertexBufferD3D->Lock(nShadowDecalVertsInBuf * sizeof(SHADOW_DECAL_VERTEX),
 						numVerts * sizeof(SHADOW_DECAL_VERTEX), (void **)&pvVertices, lockFlags) < 0) {
-					ro->Release_Ref();
+					if (ro)
+						ro->Release_Ref();
 					return;
 				}
 				if (shadowDecalIndexBufferD3D->Lock(nShadowDecalIndicesInBuf * sizeof(short),
 						numIndex * sizeof(short), (void **)&pvIndices, lockFlags) < 0) {
-					ro->Release_Ref();
+					if (ro)
+						ro->Release_Ref();
 					return;
 				}
-
 				if (pvVertices) {
 					Vector3 *src = geom->Vertex->Get_Array();
 					const Matrix3D &tm = ro->Get_Transform();
@@ -562,15 +581,16 @@ void W3DProjectedShadowManager::queue007B4FE0(Shadow007B6D30 *shadow, int flagA,
 						pvVertices->v = Vector3::Dot_Product(vVector, d) + vOffset;
 						pvVertices->u2 = 0.0f;
 						pvVertices->v2 = 0.0f;
-						++pvVertices;
+						pvVertices++;
 					}
 				}
 				if (pvIndices) {
 					TriIndex007B4FE0 *tri = geom->Poly->Get_Array();
+					int batch = nShadowDecalVertsInBatch;
 					for (int n = 0; n < numPolys; ++n, ++tri) {
-						pvIndices[0] = tri->I + nShadowDecalVertsInBatch;
-						pvIndices[1] = tri->J + nShadowDecalVertsInBatch;
-						pvIndices[2] = tri->K + nShadowDecalVertsInBatch;
+						pvIndices[0] = tri->I + batch;
+						pvIndices[1] = tri->J + batch;
+						pvIndices[2] = tri->K + batch;
 						pvIndices += 3;
 					}
 				}
@@ -580,128 +600,122 @@ void W3DProjectedShadowManager::queue007B4FE0(Shadow007B6D30 *shadow, int flagA,
 				nShadowDecalVertsInBuf += numVerts;
 				nShadowDecalVertsInBatch += numVerts;
 				nShadowDecalIndicesInBuf += numIndex;
-				ro->Release_Ref();
+				REF_PTR_RELEASE(ro);
 			}
 		}
-
 		if (!(decalPos.z - layerHeight < shadow->m_height60))
 			return;
 	}
-
-	// Project onto the terrain cells under the decal.
-	WorldHeightMap007B4FE0 *hmap = TheTerrainRenderObject->getMap();
-	int borderSize = hmap->getBorderSize();
-	float mapScaleInv = 1.0f / MAP_XY_FACTOR;
-	int startX = REAL_TO_INT_FLOOR(xRange.X * mapScaleInv) + borderSize;
-	int endX = REAL_TO_INT_CEIL(xRange.Y * mapScaleInv) + borderSize;
-	int startY = REAL_TO_INT_FLOOR(yRange.X * mapScaleInv) + borderSize;
-	int endY = REAL_TO_INT_CEIL(yRange.Y * mapScaleInv) + borderSize;
-
-	startX = __max(startX, drawStartX);
-	startX = __min(startX, drawEdgeX);
-	startY = __max(startY, drawStartY);
-	startY = __min(startY, drawEdgeY);
-	endX = __max(endX, drawStartX);
-	endX = __min(endX, drawEdgeX);
-	endY = __max(endY, drawStartY);
-	endY = __min(endY, drawEdgeY);
-
-	int numExtraX = (endX - startX + 1) - 104;
-	if (numExtraX > 0) {
-		int numStartExtraX = REAL_TO_INT_FLOOR((float)numExtraX * 0.5f);
-		int numEdgeExtraX = numExtraX - numStartExtraX;
-		startX += numStartExtraX;
-		endX -= numEdgeExtraX;
-	}
-	int numExtraY = (endY - startY + 1) - 104;
-	if (numExtraY > 0) {
-		int numStartExtraY = REAL_TO_INT_FLOOR((float)numExtraY * 0.5f);
-		int numEdgeExtraY = numExtraY - numStartExtraY;
-		startY += numStartExtraY;
-		endY -= numEdgeExtraY;
-	}
-
-	int vertsPerRow = endX - startX + 1;
-	int vertsPerColumn = endY - startY + 1;
-	if (vertsPerRow <= 1 || vertsPerColumn <= 1)
-		return;
-
-	int numVerts = vertsPerRow * vertsPerColumn;
-	int numPolys = (endY - startY) * (endX - startX) * 2;
-	int numIndex = numPolys * 3;
-	bool discard = false;
-	if (nShadowDecalVertsInBuf + numVerts > SHADOW_DECAL_VERTEX_SIZE ||
-		nShadowDecalIndicesInBuf + numIndex > SHADOW_DECAL_INDEX_SIZE) {
-		flush007B14A0(shadow->m_type34, shadow->m_texture68, shadow->m_texture6c, flagB);
-		nShadowDecalStartBatchVertex = 0;
-		nShadowDecalStartBatchIndex = 0;
-		nShadowDecalPolysInBatch = 0;
-		nShadowDecalVertsInBatch = 0;
-		nShadowDecalVertsInBuf = 0;
-		nShadowDecalIndicesInBuf = 0;
-		discard = true;
-	}
-	unsigned int lockFlags = discard ? D3DLOCK_DISCARD : D3DLOCK_NOOVERWRITE;
-	SHADOW_DECAL_VERTEX *pvVertices;
-	unsigned short *pvIndices;
-	if (shadowDecalVertexBufferD3D->Lock(nShadowDecalVertsInBuf * sizeof(SHADOW_DECAL_VERTEX),
-			numVerts * sizeof(SHADOW_DECAL_VERTEX), (void **)&pvVertices, lockFlags) < 0)
-		return;
-	if (shadowDecalIndexBufferD3D->Lock(nShadowDecalIndicesInBuf * sizeof(short),
-			numIndex * sizeof(short), (void **)&pvIndices, lockFlags) < 0)
-		return;
-
-	int i, j;
-	Vector3 hmapVertex;
-	if (pvVertices) {
-		for (j = startY; j <= endY; j++) {
-			hmapVertex.Y = (float)(j - borderSize) * MAP_XY_FACTOR;
-			for (i = startX; i <= endX; i++) {
-				hmapVertex.X = (float)(i - borderSize) * MAP_XY_FACTOR;
-				hmapVertex.Z = (float)hmap->getHeight(i, j) * MAP_HEIGHT_SCALE;
-				pvVertices->x = hmapVertex.X;
-				pvVertices->y = hmapVertex.Y;
-				pvVertices->z = hmapVertex.Z;
-				pvVertices->diffuse = diffuse;
-				pvVertices->u = Vector3::Dot_Product(uVector, hmapVertex - objPos) + uOffset;
-				pvVertices->v = Vector3::Dot_Product(vVector, hmapVertex - objPos) + vOffset;
-				pvVertices->u2 = 0.0f;
-				pvVertices->v2 = 0.0f;
-				pvVertices++;
-			}
+	{
+		// Shadows project straight down, so the height is left out from here on.
+		objPos.Z = 0.0f;
+		// Project onto the terrain cells under the decal.
+		WorldHeightMap007B4FE0 *hmap = TheTerrainRenderObject->getMap();
+		borderSize = hmap->getBorderSize();
+		const float mapScaleInv = 1.0f / MAP_XY_FACTOR;
+		int startX, startY, endX, endY;
+		startX = REAL_TO_INT_FLOOR(minX * mapScaleInv) + borderSize;
+		endX = REAL_TO_INT_CEIL(maxX * mapScaleInv) + borderSize;
+		startY = REAL_TO_INT_FLOOR(minY * mapScaleInv) + borderSize;
+		endY = REAL_TO_INT_CEIL(maxY * mapScaleInv) + borderSize;
+		startX = __max(startX, drawStartX);
+		startX = __min(startX, drawEdgeX);
+		startY = __max(startY, drawStartY);
+		startY = __min(startY, drawEdgeY);
+		endX = __max(endX, drawStartX);
+		endX = __min(endX, drawEdgeX);
+		endY = __max(endY, drawStartY);
+		endY = __min(endY, drawEdgeY);
+		int numExtraX = (endX - startX) - 103;
+		if (numExtraX > 0) {
+			int numStartExtraX = REAL_TO_INT_FLOOR((float)numExtraX * 0.5f);
+			int numEdgeExtraX = numExtraX - numStartExtraX;
+			startX += numStartExtraX;
+			endX -= numEdgeExtraX;
 		}
-	}
-
-	if (pvIndices) {
-		int rowStart;
-		int k;
-		for (j = startY, rowStart = 0; j < endY; j++, rowStart += vertsPerRow) {
-			for (i = rowStart, k = startX; k < endX; i++, k++) {
-				if (((const Gen_0074B410 *)hmap)->bfmeBitA(k, j)) {
-					pvIndices[0] = i + 1 + nShadowDecalVertsInBatch;
-					pvIndices[1] = i + vertsPerRow + nShadowDecalVertsInBatch;
-					pvIndices[2] = i + nShadowDecalVertsInBatch;
-					pvIndices[3] = i + 1 + nShadowDecalVertsInBatch;
-					pvIndices[4] = i + 1 + vertsPerRow + nShadowDecalVertsInBatch;
-					pvIndices[5] = i + vertsPerRow + nShadowDecalVertsInBatch;
-				} else {
-					pvIndices[0] = i + nShadowDecalVertsInBatch;
-					pvIndices[1] = i + 1 + vertsPerRow + nShadowDecalVertsInBatch;
-					pvIndices[2] = i + vertsPerRow + nShadowDecalVertsInBatch;
-					pvIndices[3] = i + nShadowDecalVertsInBatch;
-					pvIndices[4] = i + 1 + nShadowDecalVertsInBatch;
-					pvIndices[5] = i + 1 + vertsPerRow + nShadowDecalVertsInBatch;
+		int numExtraY = (endY - startY) - 103;
+		if (numExtraY > 0) {
+			int numStartExtraY = REAL_TO_INT_FLOOR((float)numExtraY * 0.5f);
+			int numEdgeExtraY = numExtraY - numStartExtraY;
+			startY += numStartExtraY;
+			endY -= numEdgeExtraY;
+		}
+		int vertsPerRow = (endX - startX) + 1, vertsPerColumn = (endY - startY) + 1;
+		if (vertsPerRow <= 1 || vertsPerColumn <= 1)
+			return;
+		int numVerts = vertsPerRow * vertsPerColumn;
+		int numPolys = (endY - startY) * (endX - startX) * 2;
+		int numIndex = numPolys * 3;
+		bool discard = false;
+		if (nShadowDecalVertsInBuf + numVerts > SHADOW_DECAL_VERTEX_SIZE ||
+			nShadowDecalIndicesInBuf + numIndex > SHADOW_DECAL_INDEX_SIZE) {
+			flush007B14A0(shadow->m_type34, shadow->m_texture68, shadow->m_texture6c, flagB);
+			nShadowDecalStartBatchVertex = 0;
+			nShadowDecalStartBatchIndex = 0;
+			nShadowDecalPolysInBatch = 0;
+			nShadowDecalVertsInBatch = 0;
+			nShadowDecalVertsInBuf = 0;
+			nShadowDecalIndicesInBuf = 0;
+			discard = true;
+		}
+		unsigned int lockFlags = discard ? D3DLOCK_DISCARD : D3DLOCK_NOOVERWRITE;
+		SHADOW_DECAL_VERTEX *pvVertices;
+		unsigned short *pvIndices;
+		if (shadowDecalVertexBufferD3D->Lock(nShadowDecalVertsInBuf * sizeof(SHADOW_DECAL_VERTEX),
+				numVerts * sizeof(SHADOW_DECAL_VERTEX), (void **)&pvVertices, lockFlags) < 0)
+			return;
+		if (shadowDecalIndexBufferD3D->Lock(nShadowDecalIndicesInBuf * sizeof(short),
+				numIndex * sizeof(short), (void **)&pvIndices, lockFlags) < 0)
+			return;
+		Vector3 hmapVertex;
+		if (pvVertices) {
+			for (j = startY; j <= endY; j++) {
+				hmapVertex.Y = (float)(j - borderSize) * MAP_XY_FACTOR;
+				for (i = startX; i <= endX; i++) {
+					hmapVertex.X = (float)(i - borderSize) * MAP_XY_FACTOR;
+					hmapVertex.Z = (float)hmap->getHeight(i, j) * MAP_HEIGHT_SCALE;
+					Vector3 d = hmapVertex - objPos;
+					pvVertices->x = hmapVertex.X;
+					pvVertices->y = hmapVertex.Y;
+					pvVertices->z = hmapVertex.Z;
+					pvVertices->diffuse = diffuse;
+					pvVertices->u = Vector3::Dot_Product(uVector, d) + uOffset;
+					pvVertices->v = Vector3::Dot_Product(vVector, d) + vOffset;
+					pvVertices->u2 = 0.0f;
+					pvVertices->v2 = 0.0f;
+					pvVertices++;
 				}
-				pvIndices += 6;
 			}
 		}
+		if (pvIndices) {
+			int k, rowStart;
+			for (j = startY, rowStart = 0; j < endY; j++, rowStart += vertsPerRow) {
+				for (i = rowStart, k = startX; k < endX; i++, k++) {
+					if (((const Gen_0074B410 *)hmap)->bfmeBitA(k, j)) {
+						pvIndices[0] = i + 1 + nShadowDecalVertsInBatch;
+						pvIndices[1] = i + vertsPerRow + nShadowDecalVertsInBatch;
+						pvIndices[2] = i + nShadowDecalVertsInBatch;
+						pvIndices[3] = i + 1 + nShadowDecalVertsInBatch;
+						pvIndices[4] = i + 1 + vertsPerRow + nShadowDecalVertsInBatch;
+						pvIndices[5] = i + vertsPerRow + nShadowDecalVertsInBatch;
+					} else {
+						pvIndices[0] = i + nShadowDecalVertsInBatch;
+						pvIndices[1] = i + 1 + vertsPerRow + nShadowDecalVertsInBatch;
+						pvIndices[2] = i + vertsPerRow + nShadowDecalVertsInBatch;
+						pvIndices[3] = i + nShadowDecalVertsInBatch;
+						pvIndices[4] = i + 1 + nShadowDecalVertsInBatch;
+						pvIndices[5] = i + 1 + vertsPerRow + nShadowDecalVertsInBatch;
+					}
+					pvIndices += 6;
+				}
+			}
+		}
+		shadowDecalVertexBufferD3D->Unlock();
+		shadowDecalIndexBufferD3D->Unlock();
+		nShadowDecalPolysInBatch += numPolys;
+		nShadowDecalVertsInBuf += numVerts;
+		nShadowDecalVertsInBatch += numVerts;
+		nShadowDecalIndicesInBuf += numIndex;
 	}
-
-	shadowDecalVertexBufferD3D->Unlock();
-	shadowDecalIndexBufferD3D->Unlock();
-	nShadowDecalPolysInBatch += numPolys;
-	nShadowDecalVertsInBuf += numVerts;
-	nShadowDecalVertsInBatch += numVerts;
-	nShadowDecalIndicesInBuf += numIndex;
 	(void)flagA;
 }

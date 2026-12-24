@@ -1,5 +1,8 @@
 # 0x00454EF0 ?update@WaypointMap@@QAEXXZ: size closed, allocator tie left
 
+Update: matched. `game/GameEngine/Source/GameClient/WaypointMapUpdate.cpp` holds the
+byte-exact body and the `__emit` lift is gone. The notes below are history.
+
 The row is `matched` today only because it carries a `__declspec(naked)` `__emit`
 lift in `game/GameEngine/Source/GameClient/MapUtil_update_Thunk.cpp`
 (`object-symbol=_bfme_WaypointMapUpdate_454EF0`). This note records the measured

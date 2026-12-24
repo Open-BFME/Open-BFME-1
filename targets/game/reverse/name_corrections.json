@@ -23430,5 +23430,25 @@
   "after_sha256": "b1c522d7c725277e1611ab5c873fd6713ed735e8c4f8e12f6a1e325d8a5541a6",
   "evidence": "targets/game/reverse/identity_evidence/00762f40-model-draw-particle-bones.md",
   "reason": "The old decoration has no argument but the body reads a byte argument and returns with ret 4, and the ILT order of slot 0x0003D974 contradicts the Zero Hour name with or without that argument. The owner stays; the method takes its address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002a9850.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdate_triggerAbilityEffect.cpp",
+  "old_name": "Player",
+  "new_name": "Rva000C98C0",
+  "before_sha256": "330191644719230fbadfb0385e703e9fc04181d3c0c87058b2fb94014e82ff30",
+  "after_sha256": "8b09a3028fc652ff2152ac0e471d4e51c2d0043e0ceefad40ef932de72649b53",
+  "evidence": "targets/game/reverse/identity_evidence/002a9850-specialabilityupdate-triggerabilityeffect.md",
+  "reason": "false pair: the attempt called this callee through an address-named function pointer and the new file declares its owner class; no name was replaced"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002a9850.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdate_triggerAbilityEffect.cpp",
+  "old_name": "rvaSlot00",
+  "new_name": "bfmeGo939B",
+  "before_sha256": "330191644719230fbadfb0385e703e9fc04181d3c0c87058b2fb94014e82ff30",
+  "after_sha256": "8b09a3028fc652ff2152ac0e471d4e51c2d0043e0ceefad40ef932de72649b53",
+  "evidence": "targets/game/reverse/identity_evidence/002a9850-specialabilityupdate-triggerabilityeffect.md",
+  "reason": "false pair: the attempt called this callee through an address-named function pointer and the new file declares its owner class; no name was replaced"
  }
 ]

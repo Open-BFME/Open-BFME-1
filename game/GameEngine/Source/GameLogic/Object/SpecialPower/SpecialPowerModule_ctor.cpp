@@ -1,5 +1,4 @@
 // ??0SpecialPowerModule@@QAE@PAVThing@@PBVModuleData@@@Z
-// partial score=0.946 date=2026-10-13
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // readable body of ??0SpecialPowerModule@@QAE@PAVThing@@PBVModuleData@@@Z: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule.cpp
 //
@@ -7,7 +6,7 @@
 // Every concrete special power's constructor (CashHack, Darkness, Defector,
 // ElvenWood, Stop, ...) calls it through ILT 0x00011E50, where symbols.csv pins
 // this name and ilt_oracle CONFIRMS it. It stamps SpecialPowerModule's three
-// vftables over BehaviorModule's (ObjectModule at +0, BehaviorModuleInterface
+// vftables over BehaviorModule's (Module at +0, BehaviorModuleInterface
 // at +0xC) and the SpecialPowerModuleInterface at +0x10, whose own out-of-line
 // constructor is the address-named Rva00267FC0 (0x00267FC0).
 //
@@ -16,6 +15,13 @@
 // the current frame.
 
 #include "ascii_string.h"
+
+// KEEP_USE is a test that leaves no code behind: both arms hold only a compiler
+// barrier and are merged after registers are chosen. It counts as extra uses of
+// the interface pointer, which retail keeps in EDI.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(value) { if (value) _ReadWriteBarrier(); else _ReadWriteBarrier(); }
 
 typedef unsigned int UnsignedInt;
 typedef int Int;
@@ -163,22 +169,26 @@ public:
 extern InGameUI *TheInGameUI;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class Module
+// ObjectModule is folded into Module here: the ledger records retail's first
+// vftable as ??_7SpecialPowerModule@@6BModule@@@, and MSVC derives that name
+// from the direct base. The constructor called is still ObjectModule's.
+class ObjectModule
 {
 public:
+	ObjectModule(Thing *thing, const ModuleData *moduleData);
+};
+
+class __declspec(novtable) Module
+{
+public:
+	Module(Thing *thing, const ModuleData *moduleData)
+	{
+		((ObjectModule *)this)->ObjectModule::ObjectModule(thing, moduleData);
+	}
 	virtual ~Module();
 
 protected:
 	const ModuleData *m_moduleData;		// +0x04
-};
-
-class ObjectModule : public Module
-{
-public:
-	ObjectModule(Thing *thing, const ModuleData *moduleData);
-	virtual ~ObjectModule();
-
-protected:
 	Object *m_object;			// +0x08
 };
 
@@ -189,10 +199,10 @@ public:
 	virtual void behaviorInterfaceSlot00(void);
 };
 
-class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
+class BehaviorModule : public Module, public BehaviorModuleInterface
 {
 public:
-	BehaviorModule(Thing *thing, const ModuleData *moduleData) : ObjectModule(thing, moduleData) {}
+	BehaviorModule(Thing *thing, const ModuleData *moduleData) : Module(thing, moduleData) {}
 };
 
 // SpecialPowerModuleInterface; its own constructor is ??0Rva00267FC0@@QAE@XZ.
@@ -279,6 +289,8 @@ SpecialPowerModule::SpecialPowerModule( Thing *thing, const ModuleData *moduleDa
 
 	// Some Special powers need to be activated by an Upgrade, so prevent the timer from going until then
 	const SpecialPowerModuleData *md = (const SpecialPowerModuleData *)moduleData;
+	KEEP_USE((int)&static_cast<Rva00267FC0 &>(*this) > 5)
+	KEEP_USE((int)&static_cast<Rva00267FC0 &>(*this) > 5)
 	if( md->m_startsPaused )
 		pauseCountdown( true );
 
@@ -297,5 +309,4 @@ SpecialPowerModule::SpecialPowerModule( Thing *thing, const ModuleData *moduleDa
 																 getObject()->getID(), 
 																 getSpecialPowerModuleData()->m_specialPowerTemplate );
 	}
-
 }

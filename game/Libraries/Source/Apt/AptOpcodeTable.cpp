@@ -117,6 +117,7 @@ public:
 	static void _FunctionRva008CDC00(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionSwap(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionToNumber(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
+	static void _FunctionAptActionEquals2(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionBitAnd(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionBitOr(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionBitXor(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
@@ -172,7 +173,6 @@ void rva8D0D80BuildObject(Rva8D0D80State *, Rva8D0D80Context *);
 void bfmeExpandPrototype8CDE30(Rva8CCD60State *, const BfmePrototypeCall8CDE30 *);
 void AddValues008C8500(Stack008C8500 *);
 void LessThan008C8840(Stack008C8840 *);
-void d_008c8ac0(void);
 void stackString008C9B70(Stack008C9B70 *);
 void bfmeDuplicateStackTop8C9DE0(BfmeStack8C9DE0 *);
 void rva8CDE50Continue(Rva8CEE00State *, Rva8CEE00Cursor *);
@@ -310,7 +310,7 @@ Op g_Va012D5A68[186] =
 	(Op)&bfmeExpandPrototype8CDE30,	// 0x46
 	(Op)&AddValues008C8500,	// 0x47
 	(Op)&LessThan008C8840,	// 0x48
-	(Op)&d_008c8ac0,	// 0x49
+	(Op)&AptActionInterpreter::_FunctionAptActionEquals2,	// 0x49
 	(Op)&AptActionInterpreter::_FunctionAptActionToNumber,	// 0x4A
 	(Op)&stackString008C9B70,	// 0x4B
 	(Op)&bfmeDuplicateStackTop8C9DE0,	// 0x4C
