@@ -88300,6 +88300,7 @@ name,address,notes
 ?sbumpc@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@QAEHXZ,0x00833FF0,wide basic_streambuf::sbumpc as spelled (int return) by the hand-modelled STLport in TimeGetWideMatch00836F50.cpp; same body as the G-return pin
 ?scalarDeletingDestructor@Geometry@@QAEXI@Z,0x007BAAA0,allocateShadowVolume calls the retail Geometry scalar deleting destructor
 ?scale@Rva006AE150Argument@@QAEMXZ,0x00038C21,address-derived scaled-value factor helper used by Rva006AE150Owner::compute
+?scan@Rva003D86E0Scanner@@QAEDHH@Z,0x0000C54A,ILT thunk to the matched scanner body at 0x003D86E0; called by the 0x003E5010 destination search
 ?scan@Rva0035E8B0Tail@@QAEHXZ,0x0035E8B0,tail state reached through ILT 0x00047C7B from XmlNameSlotList::finish; address-derived parser state body
 ?scanClosestTarget@AutoFindHealingUpdate@@QAEPAVObject@@XZ,0x00036787,packet 002817b0 pin
 ?scanClosestTarget@CommandButtonHuntUpdate@@IAEPAVObject@@XZ,0x00047CBC,protected helper called by CommandButtonHuntUpdate::huntSpecialPower; retail ILT 0x00047CBC jumps to the scan body at 0x0028AE90
