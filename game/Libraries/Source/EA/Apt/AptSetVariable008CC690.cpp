@@ -378,3 +378,6 @@ bool Rva008CC690State::assignNamed(Value008CC690 *context, void *with, BfmeStrVK
 	}
 	return true;
 }
+
+// Older callers still use the retired dump name.
+#pragma comment(linker, "/alternatename:?d_008cc690@@YAXXZ=?assignNamed@Rva008CC690State@@QAE_NPAVValue008CC690@@PAXPAVBfmeStrVKI@@0HHH@Z")

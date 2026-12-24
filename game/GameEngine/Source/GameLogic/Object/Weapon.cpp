@@ -1486,7 +1486,6 @@ void WeaponStore::setDelayedDamage(const WeaponTemplate *weapon, const Coord3D* 
 }
 
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/WeaponStorePostProcessLoadThunk.cpp
 // WeaponStore::postProcessLoad has no known retail body: 0x0023E5F0, once listed under that name, is HordeContainModuleData::parseComboInfo.
 // The removed body was the only emitter of the STLport row vector<WeaponTemplate *>::begin; keep it emitted.
 // ?forceWeaponStoreTemplateVectorBegin@@YAPAXXZ absent-from-retail

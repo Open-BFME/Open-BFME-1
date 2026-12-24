@@ -680,9 +680,9 @@ public:
 	protected: void doDeploySiegeOnTeam(const Parameter &, const Parameter &, const Parameter &);
 	protected: void doSkirmishCommandButtonOnMostValuable(const AsciiString &, const AsciiString &, float, bool);
 	protected: void doTeamPartialUseCommandButton(float, const AsciiString &, const AsciiString &);
-	protected: void Rva002FFDB0(Parameter *, Parameter *, Parameter *, Parameter *, Parameter *);
+	protected: void doUpgradeNearestWallRva002FFDB0(ScriptActionParameter *, ScriptActionParameter *, ScriptActionParameter *, ScriptActionParameter *, ScriptActionParameter *);
 	protected: void doNamedMoveToWaypoint(const AsciiString &, const AsciiString &);
-	protected: void Rva003006B0(const AsciiString &, const AsciiString &, int);
+	protected: void doCreateReinforcements(const AsciiString &, const AsciiString &, bool);
 	protected: void doNamedAttack(const AsciiString &, const AsciiString &);
 	protected: void doNamedAttackArea(const AsciiString &, const AsciiString &);
 	protected: void doNamedAttackAreaForSeconds(const AsciiString &, const AsciiString &, int);
@@ -776,10 +776,10 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			doTeamMoveToSkirmishApproachPath(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString());
 			return;
 		case 34:
-			Rva003006B0(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), 0);
+			doCreateReinforcements(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), false);
 			return;
 		case 444:
-			Rva003006B0(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), 1);
+			doCreateReinforcements(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), true);
 			return;
 		case 498:
 			doNamedAssignTeam(*(const AsciiString *)pAction->getParameter(0), pAction->getParameter(1)->getString());
@@ -2144,7 +2144,7 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			Rva002F0DF0(pAction->getParameter(0)->getInt());
 			return;
 		case 489:
-			Rva002FFDB0(pAction->getParameter(0), pAction->getParameter(1), pAction->getParameter(2), pAction->getParameter(3), pAction->getParameter(4));
+			doUpgradeNearestWallRva002FFDB0((ScriptActionParameter *)pAction->getParameter(0), (ScriptActionParameter *)pAction->getParameter(1), (ScriptActionParameter *)pAction->getParameter(2), (ScriptActionParameter *)pAction->getParameter(3), (ScriptActionParameter *)pAction->getParameter(4));
 			return;
 		case 491:
 			doSetRefToNearestTeamOfTypeOwnedByPlayer((ScriptActionParameter *)pAction->getParameter(0), (ScriptActionParameter *)pAction->getParameter(1), (ScriptActionParameter *)pAction->getParameter(2), (ScriptActionParameter *)pAction->getParameter(3));
@@ -2245,3 +2245,135 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			return;
 	}
 }
+
+// These callees are matched under address-derived names in their own files. Bind the names this
+// file calls them by to those bodies.
+#pragma comment(linker, "/alternatename:?Rva002ED8C0@ScriptActions@@IAEXXZ=?Gen_002ed8c0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002ED960@ScriptActions@@IAEXABVAsciiString@@@Z=?playSpeech@Rva002ED960Owner@@QAEXABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?Rva002EDA10@ScriptActions@@IAEXPAVParameter@@H@Z=?bfmeGoGI@@YGXPAX0@Z")
+#pragma comment(linker, "/alternatename:?Rva002EDA50@ScriptActions@@IAEXMMMMM@Z=?bfmeGoFFA@@YGXPAX0000@Z")
+#pragma comment(linker, "/alternatename:?Rva002EDA90@ScriptActions@@IAEXABVAsciiString@@@Z=?bfmeDispatch_002EDA90@@YGXPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002EDAC0@ScriptActions@@IAEXABVAsciiString@@@Z=?bfmeDispatch_002EDAC0@@YGXPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002EDAF0@ScriptActions@@IAEXXZ=?bfmeGoBHD@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002EDD40@ScriptActions@@IAEXMMMM@Z=?rva002EDD40@@YGXMMMM@Z")
+#pragma comment(linker, "/alternatename:?Rva002EDDB0@ScriptActions@@IAEXH@Z=?bfmeGo1100A@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EDF10@ScriptActions@@IAEXMMMM@Z=?rva002EDF10@@YGXMMMM@Z")
+#pragma comment(linker, "/alternatename:?Rva002EDF70@ScriptActions@@IAEXMMMM@Z=?rva002EDF70@@YGXMMMM@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE000@ScriptActions@@IAEXMMMM@Z=?rva002EE000@@YGXMMMM@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE060@ScriptActions@@IAEXPAVParameter@@MMMMM@Z=?rva002EE060@ScriptActions@@IAEXABVAsciiString@@MMMMH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE100@ScriptActions@@IAEXABVAsciiString@@0@Z=?bfmeGoEUAa@@YGXHPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE160@ScriptActions@@IAEXABVAsciiString@@0@Z=?bfmeGo1095A@@YGXHH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE230@ScriptActions@@IAEXABVAsciiString@@H@Z=?bfmeGoEUAb@@YGXHPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE290@ScriptActions@@IAEXPAVParameter@@H@Z=?bfmeSendRP@@YGXPAX0@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE2D0@ScriptActions@@IAEXABVAsciiString@@@Z=?scriptPlayers002EE2D0Call11@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE330@ScriptActions@@IAEXABVAsciiString@@@Z=?scriptPlayers002EE330Call@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE390@ScriptActions@@IAEXABVAsciiString@@@Z=?scriptPlayers002EE390Clear295@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE3F0@ScriptActions@@IAEXABVAsciiString@@0@Z=?bfmeIterateAndNotify3F0@@YGXPAX0@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE450@ScriptActions@@IAEXABVAsciiString@@@Z=?scriptPlayers002EE450Clear294@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE4B0@ScriptActions@@IAEXABVAsciiString@@@Z=?scriptPlayers002EE4B0Set295@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE510@ScriptActions@@IAEXABVAsciiString@@0@Z=?bfmeIterateAndNotify510@@YGXPAX0@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE570@ScriptActions@@IAEXABVAsciiString@@@Z=?scriptPlayers002EE570Set294@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE5E0@ScriptActions@@IAEXPAVParameter@@@Z=?bfmeLookupAndForward5E0@@YGXPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE610@ScriptActions@@IAEXPAVParameter@@MMMABVAsciiString@@@Z=?bfmeLookupAndAction610@@YGXPAX0000@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE650@ScriptActions@@IAEXPAVParameter@@@Z=?bfmeLookupAndSend650@@YGXPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE720@ScriptActions@@IAEXABVAsciiString@@H@Z=?bfmeCalculateAndStore720@@YGXPAXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EE860@ScriptActions@@IAEXABVAsciiString@@@Z=?Rva002EE860VCall@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002EEA10@ScriptActions@@IAEXABVAsciiString@@@Z=?forward@Rva002EEA10GuardedVCall@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EEA30@ScriptActions@@IAEXXZ=?Rva002EEA30@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002EEA50@ScriptActions@@IAEXXZ=?Rva002EEA50@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002EEA70@ScriptActions@@IAEXABVAsciiString@@0@Z=?bfmeLinkObjectsA70@@YGXPAX0@Z")
+#pragma comment(linker, "/alternatename:?Rva002EEAF0@ScriptActions@@IAEXPAVParameter@@ABVAsciiString@@@Z=?bfmeAttachSubAF0@@YGXPAX0@Z")
+#pragma comment(linker, "/alternatename:?Rva002EEB60@ScriptActions@@IAEXABVAsciiString@@@Z=?scriptPlayers002EEB60Call0@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EEBE0@ScriptActions@@IAEXABVAsciiString@@H0@Z=?bfmeNotifyLinkedBE0@@YGXPAX00@Z")
+#pragma comment(linker, "/alternatename:?Rva002EECE0@ScriptActions@@IAEXXZ=?rva002eece0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002EED00@ScriptActions@@IAEXXZ=?rva002eed00@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002EED20@ScriptActions@@IAEX_N0@Z=?bfmeCheckBoolsD20@@YGX_N0@Z")
+#pragma comment(linker, "/alternatename:?Rva002EEDA0@ScriptActions@@IAEXABVAsciiString@@@Z=?rva002EEDA0@@YGXABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF110@ScriptActions@@IAEXABVAsciiString@@@Z=?scriptPlayers002EF110AllOrMask@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF2A0@ScriptActions@@IAEX_N0H@Z=?func002EF2A0@@YGXEEH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF310@ScriptActions@@IAEX_N0@Z=?func002EF310@@YGXDD@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF350@ScriptActions@@IAEXPAVParameter@@_N@Z=?bfmeLookupDrawF350@@YGXABVAsciiString@@PAVBfmeArg1158@@@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF3A0@ScriptActions@@IAEXPAVParameter@@_N@Z=?bfmeGo1026B@@YGXHD@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF3E0@ScriptActions@@IAEXPAVParameter@@_N@Z=?bfmeLookupAndSend3E0@@YGXPAX0@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF410@ScriptActions@@IAEXABVAsciiString@@@Z=?scriptPlayers002EF410Call1@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF470@ScriptActions@@IAEXABVAsciiString@@@Z=?scriptPlayers002EF470Call1@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF550@ScriptActions@@IAEX_NH@Z=?bfmeGo1146@@YGXDH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF5D0@ScriptActions@@IAEXHH@Z=?bfmeGo1146B@@YGXDH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF6C0@ScriptActions@@IAEXPAVParameter@@_N@Z=?bfmeSetVOJ@@YGXPAXD@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF7B0@ScriptActions@@IAEXPAVParameter@@@Z=?bfmeLookupAndSend7B0@@YGXPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002EF7F0@ScriptActions@@IAEXPAVParameter@@@Z=?bfmeLookupAndSend7F0@@YGXPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002EFA10@ScriptActions@@IAEXPAVParameter@@_NM@Z=?doCameraTether@Rva002EFA10Owner@@IAEXABVAsciiString@@_NM@Z")
+#pragma comment(linker, "/alternatename:?Rva002EFAD0@ScriptActions@@IAEXMMM@Z=?Rva002EFAD0VCall@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002EFBE0@ScriptActions@@IAEXPAVParameter@@_N@Z=?bfmeLookupAndExecFBE@@YGXPAX0@Z")
+#pragma comment(linker, "/alternatename:?Rva002EFC30@ScriptActions@@IAEX_N@Z=?bfmeSet_002EFC30@@YGX_N@Z")
+#pragma comment(linker, "/alternatename:?Rva002EFCF0@ScriptActions@@IAEXPAVParameter@@H@Z=?bfmeGoAKC@@YGXPAX0@Z")
+#pragma comment(linker, "/alternatename:?Rva002EFD70@ScriptActions@@IAEXH@Z=?bfmeUpdatePosD70@@YGXPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002EFE20@ScriptActions@@IAEXABVAsciiString@@@Z=?Rva002EFE20Call@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EFE40@ScriptActions@@IAEXABVAsciiString@@@Z=?Rva002EFE40Call@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EFEE0@ScriptActions@@IAEXABVAsciiString@@@Z=?Rva002EFEE0Call@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002EFF00@ScriptActions@@IAEXXZ=?Rva002EFF00@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002EFFA0@ScriptActions@@IAEXABVAsciiString@@H@Z=?bfmeGo1096C@@YGXHH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0020@ScriptActions@@IAEXABVAsciiString@@H@Z=?scriptPlayers002F0020Set@@YGXHH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0260@ScriptActions@@IAEXABVAsciiString@@H@Z=?bfmeGoEUAc@@YGXHPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002F02C0@ScriptActions@@IAEXABVAsciiString@@@Z=?scriptPlayers002F02C0Call@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0320@ScriptActions@@IAEXABVAsciiString@@0@Z=?bfmeGoEUAd@@YGXHPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0380@ScriptActions@@IAEXABVAsciiString@@0@Z=?bfmeGoEUAe@@YGXHPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0400@ScriptActions@@IAEXPAVParameter@@ABVAsciiString@@@Z=?bfmeGo1081A@@YGXHH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F04B0@ScriptActions@@IAEXPAVParameter@@H@Z=?bfmeApplyIntAsFloat4B0@@YGXPAXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F05D0@ScriptActions@@IAEX_N@Z=?Gen_002f05d0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002F06C0@ScriptActions@@IAEXXZ=?Rva002F06C0VCall@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002F06E0@ScriptActions@@IAEXABVAsciiString@@H@Z=?bfmeGo1096B@@YGXHH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F07A0@ScriptActions@@IAEXABVAsciiString@@M@Z=?scriptPlayers002F07A0Set298@@YGXHH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F08C0@ScriptActions@@IAEXH@Z=?set@Rva002F08C0@@QAEXE@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0930@ScriptActions@@IAEXXZ=?Rva002F0930@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002F0950@ScriptActions@@IAEXXZ=?invoke@Rva002F0950Caller@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?Rva002F0970@ScriptActions@@IAEXPAVParameter@@0@Z=?d_002f0970@@YGXABVAsciiString@@0@Z")
+#pragma comment(linker, "/alternatename:?Rva002F09E0@ScriptActions@@IAEXPAVParameter@@@Z=?bfmeLookupAndRun9E0@@YGXPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0CB0@ScriptActions@@IAEXPAVParameter@@@Z=?bfmeGo982B@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0DC0@ScriptActions@@IAEX_N@Z=?Gen_002f0dc0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002F0DD0@ScriptActions@@IAEX_N@Z=?bfmeSetFlag@@YGXE@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0DF0@ScriptActions@@IAEX_N@Z=?Rva002F0DF0Store@@YGXE@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0E10@ScriptActions@@IAEXPAVParameter@@0@Z=?bfmeLookupAndActionE10@@YGXPAXPAUBfmeInfoE10@@@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0E50@ScriptActions@@IAEXPAVParameter@@ABVAsciiString@@_N@Z=?bfmeGo1096D@@YGXHHD@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0EF0@ScriptActions@@IAEXABVAsciiString@@_N@Z=?bfmeGo1096A@@YGXHD@Z")
+#pragma comment(linker, "/alternatename:?Rva002F0F50@ScriptActions@@IAEXXZ=?Gen_002f0f50@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002F0F60@ScriptActions@@IAEXPAVParameter@@0@Z=?scriptPlayers002F0F60Apply@@YGXPAURva002F0F60Script@@H@Z")
+#pragma comment(linker, "/alternatename:?Rva002F10F0@ScriptActions@@IAEXXZ=?bfmeGoEGEa@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002F1120@ScriptActions@@IAEXABVAsciiString@@H@Z=?bfmeSend112@@YGXPAXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F1150@ScriptActions@@IAEX_N@Z=?func002F1150@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F1210@ScriptActions@@IAEXH@Z=?bfmeGoDFD@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F1230@ScriptActions@@IAEXH@Z=?bfmeGoDFE@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F1250@ScriptActions@@IAEXH@Z=?bfmeGoBMF@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F1270@ScriptActions@@IAEXH@Z=?bfmeGoDFF@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva002F1290@ScriptActions@@IAEXABVAsciiString@@@Z=?bfmeForward_002F1290@@YGXPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002F12B0@ScriptActions@@IAEXPAVParameter@@@Z=?bfmeLookupAndForward2B0@@YGXPAUBfmeArg2B0@@@Z")
+#pragma comment(linker, "/alternatename:?Rva002F1520@ScriptActions@@IAEXXZ=?resetAll@BfmeThing152@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?Rva002F2440@ScriptActions@@IAEXABVAsciiString@@0_N@Z=?doTeamCall2440@ScriptActions@@IAEXABVAsciiString@@PAX1@Z")
+#pragma comment(linker, "/alternatename:?Rva002F4080@ScriptActions@@IAEXABVAsciiString@@M@Z=?d_002f4080@@YGXABVAsciiString@@PAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002F40E0@ScriptActions@@IAEXABVAsciiString@@@Z=?d_002f40e0@@YGXABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?Rva002F4310@ScriptActions@@IAEXABVAsciiString@@_N@Z=?doTeamSetFlagPair@ScriptActions@@IAEXABVAsciiString@@D@Z")
+#pragma comment(linker, "/alternatename:?Rva002F44E0@ScriptActions@@IAEXABVAsciiString@@_N1H0H@Z=?execute@Rva002F44E0AudioPushMusicAction@@QAEXABVAsciiString@@_N1H0H@Z")
+#pragma comment(linker, "/alternatename:?Rva002F5100@ScriptActions@@IAEXABVAsciiString@@_N@Z=?d_002f5100@ScriptActions@@IAEXABVAsciiString@@_N@Z")
+#pragma comment(linker, "/alternatename:?Rva002F51D0@ScriptActions@@IAEXABVAsciiString@@MMM@Z=?d_002f51d0@@YGXABVAsciiString@@PAX11@Z")
+#pragma comment(linker, "/alternatename:?Rva002F5230@ScriptActions@@IAEXABVAsciiString@@H@Z=?d_002f5230@@YGXABVAsciiString@@PAX@Z")
+#pragma comment(linker, "/alternatename:?Rva002F5CA0@ScriptActions@@IAEXABVAsciiString@@H00@Z=?d_002f5ca0@@YGXABVAsciiString@@H00@Z")
+#pragma comment(linker, "/alternatename:?Rva002F7340@ScriptActions@@IAEXABVAsciiString@@_NH@Z=?applyAreaState@Rva002F73B0Owner@@QAEXABVAsciiString@@_N1@Z")
+#pragma comment(linker, "/alternatename:?_bfme_doVictoryAndEndGame@ScriptActions@@IAEXXZ=?bfmeGo1019F@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Rva002F8FD0@ScriptActions@@QAEXABVAsciiString@@00PAUCoord3D@@M@Z=?createObject@Rva002F8FD0ScriptActions@@QAEXABVAsciiString@@00PAUCoord3D@@M@Z")
+#pragma comment(linker, "/alternatename:?Rva002F9FF0@ScriptActions@@IAEXPAVParameter@@ABVAsciiString@@@Z=?method@Rva002F9FF0@@IAEXABVAsciiString@@0@Z")
+#pragma comment(linker, "/alternatename:?Rva002FA7C0@ScriptActions@@IAEXPAVParameter@@ABVAsciiString@@@Z=?apply@Rva002FA7C0ScriptActionOwner@@IAEXABVAsciiString@@0@Z")
+#pragma comment(linker, "/alternatename:?Rva002FB4F0@ScriptActions@@IAEXABVAsciiString@@0@Z=?apply@TeamCommandQuery002FB4F0@@QAEXABVAsciiString@@0@Z")
+#pragma comment(linker, "/alternatename:?Rva002FB8D0@ScriptActions@@IAEXABVAsciiString@@0H@Z=?apply@TeamCommandQuery002FB8D0@@QAEXABVAsciiString@@0H@Z")
+#pragma comment(linker, "/alternatename:?Rva002FBC90@ScriptActions@@IAEXABVAsciiString@@0@Z=?apply@TeamCommandQuery002FBC90@@QAEXABVAsciiString@@0@Z")
+#pragma comment(linker, "/alternatename:?Rva002FC050@ScriptActions@@IAEXABVAsciiString@@0H@Z=?apply@TeamCommandQuery002FC050@@QAEXABVAsciiString@@0H@Z")
+#pragma comment(linker, "/alternatename:?Rva002FE590@ScriptActions@@IAEXABVAsciiString@@PAVParameter@@010@Z=?apply@Rva002FE590ScriptActions@@QAEXABVAsciiString@@PAURva002FE590Parameter@@000@Z")
+#pragma comment(linker, "/alternatename:?Rva002FE7D0@ScriptActions@@IAEXPAVParameter@@_N@Z=?bfmeGo1097A@@YGXHD@Z")
+#pragma comment(linker, "/alternatename:?Rva002FEE90@ScriptActions@@IAEXPAVParameter@@00@Z=?apply@Rva002FEE90ScriptActions@@QAEXABVAsciiString@@PAURva002FEE90Parameter@@1@Z")
+#pragma comment(linker, "/alternatename:?Rva00301A10@ScriptActions@@IAEXPAVParameter@@@Z=?bfmeGo1027A@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva00301D70@ScriptActions@@IAEXPAVParameter@@0@Z=?bfmeGoAKD@@YGXPAX0@Z")
+#pragma comment(linker, "/alternatename:?Rva00301E90@ScriptActions@@IAEXPAVParameter@@@Z=?bfmeGoFFC@@YGXPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva00302870@ScriptActions@@IAEXPAVParameter@@@Z=?bfmeResetRQ@@YGXPAX@Z")
+#pragma comment(linker, "/alternatename:?Rva00302A30@ScriptActions@@IAEXPAVParameter@@@Z=?bfmeGo1027B@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva00302BF0@ScriptActions@@IAEXPAVParameter@@HH@Z=?bfmeGo1085B@@YGXHHD@Z")
+#pragma comment(linker, "/alternatename:?Rva0034FEE0@Parameter@@QBEXPAUCoord3D@@@Z=?bfmeReadYG@BfmeThingYG@@QBEXPAUBfmeVecYG@@@Z")
+#pragma comment(linker, "/alternatename:?Rva004304A0@GameClient@@QAEXVAsciiString@@@Z=?bfmeSetLabelDF@BfmeHostDF@@QAEXVUnicodeString@@@Z")

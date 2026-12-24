@@ -193,8 +193,9 @@ static __forceinline Bool checkCellUnits(Object *object, PathfindCell *cell, Rva
 	return true;
 }
 
+// Pick-any like the copy that PathfinderFindAttackPath.cpp compiles for its own use.
 // ?bfmeStepE0930@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@1@Z
-Bool Pathfinder::bfmeStepE0930(Object *object, ICoord2D *stateView, ICoord2D *otherCell)
+inline __declspec(noinline) Bool Pathfinder::bfmeStepE0930(Object *object, ICoord2D *stateView, ICoord2D *otherCell)
 {
 	Rva003E0930State *state = (Rva003E0930State *)stateView;
 	state->allyFixedCount = 0;
@@ -230,3 +231,7 @@ Bool Pathfinder::bfmeStepE0930(Object *object, ICoord2D *stateView, ICoord2D *ot
 	}
 	return true;
 }
+
+// ?forcePathfinderStepE0930@@YAPAXXZ absent-from-retail
+// Emits the pick-any body above for the link.
+void *forcePathfinderStepE0930() { Bool (Pathfinder::*f)(Object *, ICoord2D *, ICoord2D *) = &Pathfinder::bfmeStepE0930; return *(void **)&f; }

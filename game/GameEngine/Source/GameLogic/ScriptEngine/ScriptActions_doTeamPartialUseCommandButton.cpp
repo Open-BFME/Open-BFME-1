@@ -67,6 +67,29 @@ public:
     void doCommandButton(const CommandButton *button, Int source, Int extra);
 };
 
+// Retail grows the object list through ILT 0x0001F6CC, the pointer-vector overflow
+// body 0x0018B700. The ledger has that copy under another element name, and the
+// copy named after Object * at a different address, so the one call is redirected.
+class Rva00261F40Subject;
+class PointerListOverflow0018B700 : public _STL::vector<Rva00261F40Subject *>
+{
+public:
+    __forceinline void grow(Object **position, Object *const &object,
+        const _STL::__true_type &trivial, size_type count, bool atEnd)
+    {
+        _M_insert_overflow(reinterpret_cast<Rva00261F40Subject **>(position),
+            reinterpret_cast<Rva00261F40Subject *const &>(object), trivial, count, atEnd);
+    }
+};
+namespace _STL
+{
+template <> __forceinline void vector<Object *>::_M_insert_overflow(Object **position,
+    Object *const &object, const __true_type &trivial, size_type count, bool atEnd)
+{
+    reinterpret_cast<PointerListOverflow0018B700 *>(this)->grow(position, object, trivial, count, atEnd);
+}
+}
+
 class ScriptActions
 {
 protected:

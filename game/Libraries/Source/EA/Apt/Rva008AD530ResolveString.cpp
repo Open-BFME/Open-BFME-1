@@ -81,7 +81,7 @@ public:
 };
 // Nothing defines this name; its pin is the 687-byte retail body at 0x008CC690,
 // dumps as ?d_008cc690@@YAXXZ (game/gen_asm/d_008cb600.asm, matched gen-dump), so bind it there.
-#pragma comment(linker, "/alternatename:?append@Rva008CF3C0State@@QAEXPAX0PAVRva008CF3C0String@@PAVRva008A9B00@@HHH@Z=?d_008cc690@@YAXXZ")
+#pragma comment(linker, "/alternatename:?append@Rva008CF3C0State@@QAEXPAX0PAVRva008CF3C0String@@PAVRva008A9B00@@HHH@Z=?assignNamed@Rva008CC690State@@QAE_NPAVValue008CC690@@PAXPAVBfmeStrVKI@@0HHH@Z")
 struct Rva008AD530TextSource { char m_gap00[0x34]; const char *m_text34; };
 class Rva008AD530StringBinding {
 public:

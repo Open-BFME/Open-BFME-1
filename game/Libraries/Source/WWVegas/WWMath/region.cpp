@@ -105,7 +105,8 @@ int IRegion3D::depth() const
     return z_max - z_min;
 }
 
-Region2D::Region2D()
+// Pick-any like the copy that Rva005B5E50Translate.cpp compiles for its own use.
+inline __declspec(noinline) Region2D::Region2D()
 {
 }
 
@@ -125,7 +126,7 @@ Region2D::Region2D(const Coord2D &lower_left, const Coord2D &upper_right)
     y_max = upper_right.y;
 }
 
-Region2D::~Region2D()
+inline __declspec(noinline) Region2D::~Region2D()
 {
 }
 
@@ -271,3 +272,7 @@ Debug &operator<<(Debug &debug, const RealRange &range)
     debug << "[" << range.min << ", " << range.max << "]";
     return debug;
 }
+
+// ?forceRegion2DDefault@@YAXXZ absent-from-retail
+// Emits the pick-any constructor and destructor above for the link.
+void forceRegion2DDefault() { Region2D region; }

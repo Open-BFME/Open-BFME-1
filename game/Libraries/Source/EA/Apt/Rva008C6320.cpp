@@ -51,7 +51,7 @@ struct State8C4DA0 { char pad[0x122c]; Owner8C4DA0 *owner; };
 extern struct BfmePickWorld1284 *g_bfmeHolderBU;
 
 // ?ParsePath8C4DA0@@YA_NPAVBfmeNode1220@@0PBVBfmeStrVKI@@PAPAV1@PAD@Z
-bool ParsePath8C4DA0(BfmeNode1220 *inputScope,BfmeNode1220 *context,const BfmeStrVKI *path,BfmeNode1220 **out,char *name)
+inline __declspec(noinline) bool ParsePath8C4DA0(BfmeNode1220 *inputScope,BfmeNode1220 *context,const BfmeStrVKI *path,BfmeNode1220 **out,char *name)
 {
  BfmeNode1220 *scope=inputScope;
  const char *src=path->str();
@@ -104,7 +104,7 @@ bool ParsePath8C4DA0(BfmeNode1220 *inputScope,BfmeNode1220 *context,const BfmeSt
 }
 
 
-bool rva008C6320( BfmeNode1220 *context, BfmeNode1220 *scope,
+inline __declspec(noinline) bool rva008C6320( BfmeNode1220 *context, BfmeNode1220 *scope,
 	const BfmeStrVKI *path, BfmeNode1220 **targetOut,
 	BfmeStrVKI *nameOut )
 {
@@ -273,3 +273,6 @@ void rva8D0B00RouteAction(Rva8D0B00State *state,
 		(Rva008CF740Value *)function, number);
 	function->release();
 }
+
+// Older callers still use the retired dump name.
+#pragma comment(linker, "/alternatename:?d_008c6320@@YAXXZ=?rva008C6320@@YA_NPAVBfmeNode1220@@0PBVBfmeStrVKI@@PAPAV1@PAV2@@Z")

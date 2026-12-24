@@ -96,3 +96,6 @@ char *Rva008CF3C0State::parse(char *cursor, Rva008CF3C0String *name, Rva008CF3C0
     else p = 0;
     return p;
 }
+
+// Older callers still use the retired dump name.
+#pragma comment(linker, "/alternatename:?d_008c55b0@@YAXXZ=?parse@Rva008CF3C0State@@QAEPADPADPAVRva008CF3C0String@@1@Z")

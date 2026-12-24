@@ -413,3 +413,6 @@ finished:
     if (m_7C != 0 && post > saved.entryCount - argument3)
         ((BfmeA1232 *)this)->bfmePop1232(post - saved.entryCount + argument3);
 }
+
+// Older callers still use the retired dump name.
+#pragma comment(linker, "/alternatename:?d_008cf740@@YAXXZ=?run@Rva008CF740@@QAEXPAVRva008CF740Value@@0H@Z")

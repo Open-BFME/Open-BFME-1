@@ -8,7 +8,12 @@ public:
     static bool less(const AsciiString &, const AsciiString &);
 };
 
-bool operator<(const AsciiString &a, const AsciiString &b)
+// Pick-any like the inline copy that ascii_string.h gives every other file.
+inline __declspec(noinline) bool operator<(const AsciiString &a, const AsciiString &b)
 {
     return AsciiStringLessShim::less(a, b);
 }
+
+// ?forceAsciiStringLess@@YA_NABVAsciiString@@0@Z absent-from-retail
+// Emits the pick-any body above for the link.
+bool forceAsciiStringLess(const AsciiString &a, const AsciiString &b) { return a < b; }

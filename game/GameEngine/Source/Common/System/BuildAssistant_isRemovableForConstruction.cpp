@@ -86,8 +86,9 @@ protected:
 	Bool isRemovableForConstruction(Object *obj);
 };
 
+// Pick-any like the copy that BuildAssistant_isLocationClearOfObjects.cpp compiles for its own use.
 // ?isRemovableForConstruction@BuildAssistant@@IAE_NPAVObject@@@Z
-Bool BuildAssistant::isRemovableForConstruction(Object *obj)
+inline __declspec(noinline) Bool BuildAssistant::isRemovableForConstruction(Object *obj)
 {
 	if (obj == 0)
 		return false;
@@ -108,4 +109,17 @@ Bool BuildAssistant::isRemovableForConstruction(Object *obj)
 		return true;
 
 	return false;
+}
+
+// The member is protected, so the class that emits the pick-any body derives.
+class ForceBuildAssistantIsRemovable : public BuildAssistant
+{
+public:
+	static void *emit();
+};
+// ?emit@ForceBuildAssistantIsRemovable@@SAPAXXZ absent-from-retail
+void *ForceBuildAssistantIsRemovable::emit()
+{
+	Bool (BuildAssistant::*f)(Object *) = &ForceBuildAssistantIsRemovable::isRemovableForConstruction;
+	return *(void **)&f;
 }

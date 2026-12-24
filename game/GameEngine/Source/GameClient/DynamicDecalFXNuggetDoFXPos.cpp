@@ -12,22 +12,9 @@
 #include "GameClient/Color.h"
 #include "GameClient/Shadow.h"
 
-// Retail RVA 00429350 (84 bytes): this TU's own copy of FXList.cpp's static
-// adjustVector; doFXPos at 0x00429080 calls it directly (callees.py).
-void adjustVector(Coord3D *vec, const Matrix3D* mtx)
-{
-	if (mtx)
-	{
-		Vector3 rotatedVector;
-		rotatedVector.X = vec->x;
-		rotatedVector.Y = vec->y;
-		rotatedVector.Z = vec->z;
-		rotatedVector = mtx->Rotate_Vector(rotatedVector);
-		vec->x = rotatedVector.X;
-		vec->y = rotatedVector.Y;
-		vec->z = rotatedVector.Z;
-	}
-}
+// Retail RVA 00429350, FXList.cpp's adjustVector. ParticleSystemFXNuggetReallyDoFX.cpp owns the
+// body, because its caller needs it visible.
+void adjustVector(Coord3D *vec, const Matrix3D* mtx);
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/TerrainLogic.h
 class Rva00429080TerrainView

@@ -133,7 +133,8 @@ public:
 	bool m_live;
 	void release();
 };
-void Rva00691600::release()
+// Pick-any like the copy that Rva006B9320RequestDispatch.cpp compiles for its own use.
+inline __declspec(noinline) void Rva00691600::release()
 {
 	if ( m_live )
 	{
@@ -141,3 +142,7 @@ void Rva00691600::release()
 		m_live = false;
 	}
 }
+
+// ?forceRva00691600Release@@YAPAXXZ absent-from-retail
+// Emits the pick-any body above for the link.
+void *forceRva00691600Release() { void (Rva00691600::*f)() = &Rva00691600::release; return *(void **)&f; }

@@ -78,7 +78,8 @@ inline UnicodeString &UnicodeString::operator=(const UnicodeString &that)
     return *this;
 }
 
-void __cdecl UnicodeString::format(UnicodeString fmt, ...)
+// Pick-any like the copy that Rva005B5E50Translate.cpp compiles for its own use.
+inline __declspec(noinline) void __cdecl UnicodeString::format(UnicodeString fmt, ...)
 {
     const StringBase<wchar_t> *f = (const StringBase<wchar_t> *)&fmt;
     ((StringBase<wchar_t> *)this)->format_va(f->m_data ? &f->m_data->data[0] : (const wchar_t *)L"",
@@ -90,3 +91,7 @@ void UnicodeString::translate(const AsciiString &that)
     const StringBase<char> *a = (const StringBase<char> *)&that;
     format(UnicodeString(L"%hs"), a->m_data ? &a->m_data->data[0] : (const char *)"");
 }
+
+// ?forceUnicodeStringFormat@@YAXAAVUnicodeString@@0@Z absent-from-retail
+// Emits the pick-any body above for the link.
+void forceUnicodeStringFormat(UnicodeString &out, UnicodeString &fmt) { out.format(fmt); }

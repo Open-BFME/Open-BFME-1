@@ -158,7 +158,7 @@ public:
 	void addObjectToPathfindMap(Object *object);
 	Bool adjustToPossibleDestination(Object *object,
 		const LocomotorSet &locomotorSet, Coord3D *destination);
-	void updateGoal(Object *object, const Coord3D *position,
+	void updateGoal003E9720(Object *object, const Coord3D *position,
 		PathfindLayerEnum layer, const char *file, Int line);
 };
 
@@ -293,7 +293,7 @@ void GarrisonContain::exitObjectViaDoor( Object *exitObj, ExitDoorType exitDoor 
 		exitPath.push_back(endPosition);
 
 		ai->aiFollowExitProductionPath( &exitPath, getObject(), CMD_FROM_AI );
-		TheAI->pathfinder()->updateGoal(exitObj, &endPosition, TheTerrainLogic->getLayerForDestination(exitObj, &endPosition),
+		TheAI->pathfinder()->updateGoal003E9720(exitObj, &endPosition, TheTerrainLogic->getLayerForDestination(exitObj, &endPosition),
 			"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\GarrisonContain.cpp", 0x58C);
 	}
 

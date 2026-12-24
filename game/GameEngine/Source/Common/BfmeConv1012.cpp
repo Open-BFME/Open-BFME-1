@@ -12,7 +12,8 @@ public:
 	char m_bfmeOn;
 };
 
-void BfmeA1012::bfmeGo1012A(void *h, int t)
+// Pick-any like the copy that Rva006B9320RequestDispatch.cpp compiles for its own use.
+inline __declspec(noinline) void BfmeA1012::bfmeGo1012A(void *h, int t)
 {
 	if (m_bfmeOn) {
 		ReleaseMutex(m_bfmeHandle);
@@ -49,3 +50,7 @@ void BfmeB1012::bfmeGo1012B(int v)
 	if (ok)
 		ReleaseMutex(h);
 }
+
+// ?forceBfmeA1012Go@@YAPAXXZ absent-from-retail
+// Emits the pick-any body above for the link.
+void *forceBfmeA1012Go() { void (BfmeA1012::*f)(void *, int) = &BfmeA1012::bfmeGo1012A; return *(void **)&f; }

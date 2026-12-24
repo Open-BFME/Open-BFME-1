@@ -187,6 +187,16 @@ private:
 };
 
 typedef BitFlags<192> KindOfMaskType;
+
+// Retail builds this mask through ILT 0x00008D0F, the alternate thunk to the
+// one-index BitFlags<192> constructor copy 0x000C4B00, not the canonical
+// 0x001C5450. This TU-only subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public KindOfMaskType
+{
+public:
+	KindOfMaskTypeAltThunk(BogusInitType, Int bit);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 extern const KindOfMaskType KINDOFMASK_NONE;
 
 class PartitionFilter
@@ -314,7 +324,7 @@ void ScriptActions::doUpgradeNearestWallRva002FFDB0(ScriptActionParameter *baseN
 	BfmeWideResult hits = ((BfmeWideForwardC *)ThePartitionManager)->bfmeForwardWideC(
 		(Int)anchor->getPosition(), 1000.0f, FROM_CENTER_2D,
 		(Int)PartitionFilterAcceptByKindOf(
-			KindOfMaskType(KindOfMaskType::kInit, KINDOF_STRUCTURE),
+			KindOfMaskTypeAltThunk(KindOfMaskType::kInit, KINDOF_STRUCTURE),
 			KINDOFMASK_NONE).link(&Rva0025ED50RootFilter()), 1);
 	while ((them = hits.next()) != 0)
 	{

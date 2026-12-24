@@ -48,6 +48,11 @@ struct FunctorBinding
 	FunctorMethod m_method;
 };
 
+// Retail inlines the two wrapper constructors here. The out-of-line bodies
+// 0x0058D220 and 0x0058D270 belong to FunctorBindWrapperCtors.cpp; the unused tag
+// keeps the inline ones from being a second definition of the same names.
+enum InlineHere { inlineHere };
+
 class FunctorWrapperHead
 {
 public:
@@ -61,7 +66,7 @@ public:
 class Rva0058D220FunctorWrapper : public FunctorWrapperHead
 {
 public:
-	__forceinline Rva0058D220FunctorWrapper( const FunctorBinding &binding )
+	__forceinline Rva0058D220FunctorWrapper( const FunctorBinding &binding, InlineHere )
 		: m_binding( binding ) {}
 
 	FunctorBinding m_binding;
@@ -71,7 +76,7 @@ public:
 class Rva0058D270FunctorWrapper : public FunctorWrapperHead
 {
 public:
-	__forceinline Rva0058D270FunctorWrapper( const FunctorBinding &binding )
+	__forceinline Rva0058D270FunctorWrapper( const FunctorBinding &binding, InlineHere )
 		: m_binding( binding ) {}
 
 	FunctorBinding m_binding;
@@ -82,7 +87,7 @@ class Rva0050F920FunctorHolder
 public:
 	__forceinline Rva0050F920FunctorHolder( FunctorBinding binding )
 	{
-		m_ptr = new Rva0058D220FunctorWrapper( binding );
+		m_ptr = new Rva0058D220FunctorWrapper( binding, inlineHere );
 		if( m_ptr != 0 )
 			m_ptr->m_refCount++;
 	}
@@ -95,7 +100,7 @@ class Rva0050F8B0FunctorHolder
 public:
 	__forceinline Rva0050F8B0FunctorHolder( FunctorBinding binding )
 	{
-		m_ptr = new Rva0058D270FunctorWrapper( binding );
+		m_ptr = new Rva0058D270FunctorWrapper( binding, inlineHere );
 		if( m_ptr != 0 )
 			m_ptr->m_refCount++;
 	}

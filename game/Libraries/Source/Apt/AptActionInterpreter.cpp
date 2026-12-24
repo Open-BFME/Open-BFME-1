@@ -59,7 +59,7 @@ class Rva8CD130Value;
 // inventing a second definition; alias_guard compares both pins at
 // 0x008CC690 and sees one body. This links the interpreter; it is not
 // conversion progress for the helper itself.
-#pragma comment(linker, "/alternatename:?append@Rva8CD130State@@QAEXPAX0PAVRva8CD130String@@PAVRva8CD130Value@@HHH@Z=?d_008cc690@@YAXXZ")
+#pragma comment(linker, "/alternatename:?append@Rva8CD130State@@QAEXPAX0PAVRva8CD130String@@PAVRva8CD130Value@@HHH@Z=?assignNamed@Rva008CC690State@@QAE_NPAVValue008CC690@@PAXPAVBfmeStrVKI@@0HHH@Z")
 
 class Rva8CD130State
 {

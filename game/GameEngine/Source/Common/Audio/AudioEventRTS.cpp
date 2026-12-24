@@ -266,7 +266,8 @@ void AudioEventRTS::decrementDelay( Real timeToDecrement )
 }
 
 //-------------------------------------------------------------------------------------------------
-PortionToPlay AudioEventRTS::getNextPlayPortion( void ) const
+// Pick-any like the copy that BufferedStreamFill006B5A80.cpp compiles for its own use.
+inline __declspec(noinline) PortionToPlay AudioEventRTS::getNextPlayPortion( void ) const
 {
 	return m_portionToPlayNext;
 }
@@ -616,3 +617,7 @@ void AudioEventRTS::setPlayerIndex( Int playerNdx )
 template Object *&_STL::vector<Object *, _STL::allocator<Object *> >::operator[](size_t);
 template Object **_STL::vector<Object *, _STL::allocator<Object *> >::begin();
 template size_t _STL::vector<Object *, _STL::allocator<Object *> >::size() const;
+
+// ?forceAudioEventGetNextPlayPortion@@YAPAXXZ absent-from-retail
+// Emits the pick-any body above for the link.
+void *forceAudioEventGetNextPlayPortion() { PortionToPlay (AudioEventRTS::*f)(void) const = &AudioEventRTS::getNextPlayPortion; return *(void **)&f; }

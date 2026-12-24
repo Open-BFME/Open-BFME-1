@@ -36,8 +36,9 @@ private:
 	int m_b8;
 };
 
+// Pick-any like the copy that W3DTerrainBackgroundSetInMeshRecursive.cpp compiles for its own use.
 // ?isEdgeAligned@W3DTerrainBackground@@QAE_NHHH@Z
-Bool W3DTerrainBackground::isEdgeAligned(int x, int y, int requested)
+inline __declspec(noinline) Bool W3DTerrainBackground::isEdgeAligned(int x, int y, int requested)
 {
 	int yValue = y;
 	WorldHeightMap *map = m_map;
@@ -166,3 +167,7 @@ divideX:
 resultTrue:
 	return 1;
 }
+
+// ?forceTerrainIsEdgeAligned@@YAPAXXZ absent-from-retail
+// Emits the pick-any body above for the link.
+void *forceTerrainIsEdgeAligned() { Bool (W3DTerrainBackground::*f)(int, int, int) = &W3DTerrainBackground::isEdgeAligned; return *(void **)&f; }

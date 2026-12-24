@@ -17,8 +17,9 @@ void StringBase<char>::format_va(const char *fmt, char *args)
         releaseBuffer();
 }
 
+// Pick-any like the copy that Rva005B5E50Translate.cpp compiles for its own use.
 template <>
-void StringBase<wchar_t>::format_va(const wchar_t *fmt, char *args)
+inline __declspec(noinline) void StringBase<wchar_t>::format_va(const wchar_t *fmt, char *args)
 {
     wchar_t buffer[8192];
     int len = vswprintf(buffer, 8192, fmt, args);
@@ -29,3 +30,7 @@ void StringBase<wchar_t>::format_va(const wchar_t *fmt, char *args)
     else
         releaseBuffer();
 }
+
+// ?forceWideFormatVa@@YAXAAV?$StringBase@G@@PBGPAD@Z absent-from-retail
+// Emits the pick-any body above for the link.
+void forceWideFormatVa(StringBase<wchar_t> &out, const wchar_t *fmt, char *args) { out.format_va(fmt, args); }

@@ -743,7 +743,8 @@ PSPlayerStats GameSpyPSMessageQueue::findPlayerStatsByID( Int id )
 
 //-------------------------------------------------------------------------
 
-Bool PSThreadClass::tryConnect( void )
+// Pick-any like the copy that PersistentStorageDispatchEvents.cpp compiles for its own use.
+inline __declspec(noinline) Bool PSThreadClass::tryConnect( void )
 {
 	Int result;
 

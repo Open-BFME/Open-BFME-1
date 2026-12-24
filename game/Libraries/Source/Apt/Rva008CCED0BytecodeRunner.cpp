@@ -185,3 +185,6 @@ finishCleanup:
 
 	return execute.m_cursor;
 }
+
+// Older callers still use the retired dump name.
+#pragma comment(linker, "/alternatename:?d_008cced0@@YAXXZ=?run@Rva008CCED0BytecodeRunner@@QAEPAEPAX0H@Z")

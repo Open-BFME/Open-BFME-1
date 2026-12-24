@@ -1,8 +1,16 @@
 // cl: /O2 /Ob2 /G6 /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib
 // Open-BFME5: clean C++ conversion of the geometry-record pointer update.
 
-#include "coord.h"
-#include "System/geometry.h"
+// upstream layout: Common/System/geometry.h
+// Only the recompute call is declared: that header's inline setters differ from
+// retail's 0x000FD030 and 0x000FD070, and this object would keep a copy of them.
+class GeometryInfo
+{
+	friend class BfmeSubCNG;
+
+private:
+	void calcBoundingStuff();								///< 0x0087EE60
+};
 
 struct Rva0087F270Record
 {
@@ -46,5 +54,5 @@ void BfmeSubCNG::bfmeOneCNG(void *value)
 	}
 
 	GeometryInfo *geometry = reinterpret_cast<GeometryInfo *>(this);
-	geometry->setMajorRadius(geometry->getMajorRadius());
+	geometry->calcBoundingStuff();
 }

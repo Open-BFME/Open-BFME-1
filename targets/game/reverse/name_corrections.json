@@ -25010,5 +25010,85 @@
   "after_sha256": "0063e64f9a775edb4558354c7408819681138096989a44e15fd931e809efb768",
   "evidence": "targets/game/reverse/identity_evidence/006b9500-draft-file-pair.md",
   "reason": "false file pair: over the whole range git pairs this deleted attempt with the pathfinder source; its real successor is Rva006B9320RequestDispatch.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008cc690.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptSetVariable008CC690.cpp",
+  "old_name": "Pool008CC690",
+  "new_name": "BfmeStringPool3AF0",
+  "before_sha256": "242c3c66f29fa054d6b12fe32e084cb84ec771d6a2898ee62270f4f21ba7b1ae",
+  "after_sha256": "beaf532fe47fe59b329b3b56eb66f2baaedd48fad031237b7689a464e9a71c4b",
+  "evidence": "targets/game/reverse/identity_evidence/008cc690-apt-variable-store.md",
+  "reason": "The object at VA 0x01337A30 is already declared with this type in the lookup twin 0x008CC940."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008cc690.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptSetVariable008CC690.cpp",
+  "old_name": "String008CC690",
+  "new_name": "BfmeStrVKI",
+  "before_sha256": "242c3c66f29fa054d6b12fe32e084cb84ec771d6a2898ee62270f4f21ba7b1ae",
+  "after_sha256": "beaf532fe47fe59b329b3b56eb66f2baaedd48fad031237b7689a464e9a71c4b",
+  "evidence": "targets/game/reverse/identity_evidence/008cc690-apt-variable-store.md",
+  "reason": "Parameter type of the matched path parser row at 0x008C6320."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008cc690.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptSetVariable008CC690.cpp",
+  "old_name": "String008CC690",
+  "new_name": "BfmeString008AD350",
+  "before_sha256": "242c3c66f29fa054d6b12fe32e084cb84ec771d6a2898ee62270f4f21ba7b1ae",
+  "after_sha256": "beaf532fe47fe59b329b3b56eb66f2baaedd48fad031237b7689a464e9a71c4b",
+  "evidence": "targets/game/reverse/identity_evidence/008cc690-apt-variable-store.md",
+  "reason": "Name parameter type of the matched helper row at 0x008C6460."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008cc690.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptSetVariable008CC690.cpp",
+  "old_name": "StringBlock008CC690",
+  "new_name": "BfmeStringData3AF0",
+  "before_sha256": "242c3c66f29fa054d6b12fe32e084cb84ec771d6a2898ee62270f4f21ba7b1ae",
+  "after_sha256": "beaf532fe47fe59b329b3b56eb66f2baaedd48fad031237b7689a464e9a71c4b",
+  "evidence": "targets/game/reverse/identity_evidence/008cc690-apt-variable-store.md",
+  "reason": "Data block type of BfmeStrVKI in the matched path parser file."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008cc690.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/AptSetVariable008CC690.cpp",
+  "old_name": "Value008CC690",
+  "new_name": "Rva008C6460Object",
+  "before_sha256": "242c3c66f29fa054d6b12fe32e084cb84ec771d6a2898ee62270f4f21ba7b1ae",
+  "after_sha256": "beaf532fe47fe59b329b3b56eb66f2baaedd48fad031237b7689a464e9a71c4b",
+  "evidence": "targets/game/reverse/identity_evidence/008cc690-apt-variable-store.md",
+  "reason": "Object parameter type of the matched helper row at 0x008C6460."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva0023CAA0MemberCheck.cpp",
+  "old_name": "AudioEventInfoRef",
+  "new_name": "Rva0023CAA0Interface",
+  "before_sha256": "153a6e3c93ef8ae070468b9d43e5ec3fe4f96098080e5980b271d52ee02780a2",
+  "after_sha256": "ca1140ce258563a96eab05de690635a5351004c2be03e78ee60c168a5b2670e7",
+  "evidence": "targets/game/reverse/identity_evidence/prs-370-379-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerPlayAudioEvent.cpp",
+  "old_name": "AudioRequestList",
+  "new_name": "BfmeAwakenDebug",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "2a0c7a258682b9c75f3c622095615fc1d309f6f9d238b8503363210aae050fe9",
+  "evidence": "targets/game/reverse/identity_evidence/prs-370-379-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerPlayAudioEvent.cpp",
+  "old_name": "release",
+  "new_name": "rva006A5F20",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "2a0c7a258682b9c75f3c622095615fc1d309f6f9d238b8503363210aae050fe9",
+  "evidence": "targets/game/reverse/identity_evidence/prs-370-379-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
  }
 ]

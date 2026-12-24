@@ -17,7 +17,8 @@ public:
 	int   m_30;
 };
 
-Rva003D54E0::Rva003D54E0()
+// Pick-any like the copy that PathfinderFindAttackPath.cpp compiles for its own use.
+inline __declspec(noinline) Rva003D54E0::Rva003D54E0()
 {
 	m_00 = 0; m_04 = 0; m_08 = 0; m_0c = 0;
 	m_10 = 0; m_11 = 0;
@@ -113,3 +114,7 @@ Rva008D2B10::Rva008D2B10()
 	m_30 = 0.0f; m_34 = 0.0f;
 	m_3b8 = 0.0f; m_3bc = 0.0f;
 }
+
+// ?forceRva003D54E0Ctor@@YAXXZ absent-from-retail
+// Emits the pick-any constructor above for the link.
+void forceRva003D54E0Ctor() { Rva003D54E0 value; }

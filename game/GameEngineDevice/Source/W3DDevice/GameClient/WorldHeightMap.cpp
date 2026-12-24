@@ -1711,7 +1711,8 @@ struct BfmeCliffMapLayout
 	Int originY;										///< retail this+0x120E4
 };
 
-Bool WorldHeightMap::isCliffMappedTexture(Int x, Int y) { 
+// Pick-any like the copy that W3DTerrainBackgroundSetInMeshRecursive.cpp compiles for its own use.
+inline __declspec(noinline) Bool WorldHeightMap::isCliffMappedTexture(Int x, Int y) { 
 	BfmeCliffMapLayout *self = (BfmeCliffMapLayout *)this;
 
 	Int ndx = (self->originY + y) * self->stride + self->originX + x;
@@ -2639,3 +2640,7 @@ Bool  WorldHeightMap::getRawTileData(Short tileNdx, Int width,
 	}
 	return(false);
 }
+
+// ?forceWorldHeightMapIsCliffMapped@@YAPAXXZ absent-from-retail
+// Emits the pick-any body above for the link.
+void *forceWorldHeightMapIsCliffMapped() { Bool (WorldHeightMap::*f)(Int, Int) = &WorldHeightMap::isCliffMappedTexture; return *(void **)&f; }

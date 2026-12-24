@@ -74,31 +74,34 @@ public:
 
 // The 0x70-byte event, dispatch-only: the retail constructor supplies the vptr
 // and no vtable is emitted here. Counting from the object base, the vptr is at
-// +0x00, the uninterruptable flag at +0x43 and the music tail at +0x64, +0x68
+// +0x00, a flag byte at +0x43 and the music tail at +0x64, +0x68
 // and +0x6C. The speech file had counted the same flag from +0x00 with no vptr
 // modelled, which lands it in the same place and says something different about
 // the object; this states the vptr once and keeps every field where its body
 // reads it.
 //
-// The two constructors are two ILTs, not two readings of one: the ObjectID form
-// is 0x00025306 and the Int form 0x0001EC13.
+// All three bodies call the constructor through ILT 0x00025306, which jumps to
+// the (AsciiString, Int) body 0x000B2CC0. The ObjectID form is a different body,
+// 0x000B4350.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AudioEventRTS.h
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &name, ObjectID owner);
 	AudioEventRTS(const AsciiString &name, Int owner);
 	virtual void slot00();
 	~AudioEventRTS();
 	void setIsLogicalAudio(Bool logical);
 	void setPlayerIndex(Int index);
-	void setUninterruptable(Bool uninterruptable)
+	// Retail 0x000B2350 stores to +0x42; doSpeechPlay reaches it through ILT
+	// 0x00008206. The byte at +0x43 is stored inline, without a setter call.
+	void setUninterruptable(Bool uninterruptable);
+	void setFlag43(Bool flag)
 	{
-		m_uninterruptable = uninterruptable;
+		m_flag43 = flag;
 	}
 
-	unsigned char m_beforeUninterruptable[0x3f];
-	Bool m_uninterruptable;
+	unsigned char m_beforeFlag43[0x3f];
+	Bool m_flag43;
 	unsigned char m_beforeMusicFields[0x64 - 0x44];
 	Int m_musicStackValue;
 	Int m_musicPlayCount;
@@ -188,10 +191,10 @@ public:
 
 void ScriptActions::doSpeechPlay(const AsciiString &speechName, Bool allowOverlap)
 {
-	AudioEventRTS speech(speechName, INVALID_OBJECT_ID);
-	speech.setIsLogicalAudio(true);
+	AudioEventRTS speech(speechName, 0);
+	speech.setUninterruptable(true);
 	speech.setPlayerIndex(ThePlayerList->getLocalPlayer()->getPlayerIndex());
-	speech.setUninterruptable(!allowOverlap);
+	speech.setFlag43(!allowOverlap);
 	TheAudio->addAudioEvent(&speech);
 }
 

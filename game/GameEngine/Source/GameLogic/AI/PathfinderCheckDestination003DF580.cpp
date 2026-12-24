@@ -213,7 +213,8 @@ public:
 	PathfindLayer m_layers[16];
 };
 
-Bool Pathfinder::rva003DF580(const Object *obj, Int cellX, Int cellY, PathfindLayerEnum layer,
+// Pick-any like the copy that PathfinderFindAttackPath.cpp compiles for its own use.
+inline __declspec(noinline) Bool Pathfinder::rva003DF580(const Object *obj, Int cellX, Int cellY, PathfindLayerEnum layer,
 	Int iRadius, Bool centerInCell, Int *allyGoalCount, Bool skipUnitCheck)
 {
 	CHECKDEST_LOG((TheCRCParameterCheck,
@@ -392,3 +393,7 @@ Bool Pathfinder::rva003DF580(const Object *obj, Int cellX, Int cellY, PathfindLa
 	}
 	return true;
 }
+
+// ?forcePathfinderCheck003DF580@@YAPAXXZ absent-from-retail
+// Emits the pick-any body above for the link.
+void *forcePathfinderCheck003DF580() { Bool (Pathfinder::*f)(const Object *, Int, Int, PathfindLayerEnum, Int, Bool, Int *, Bool) = &Pathfinder::rva003DF580; return *(void **)&f; }

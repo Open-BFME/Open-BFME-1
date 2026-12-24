@@ -35,7 +35,17 @@ private:
 
 typedef BitFlags<192> KindOfMaskType;
 
-#define MAKE_KINDOF_MASK(bit) KindOfMaskType(KindOfMaskType::kInit, (bit))
+// Retail builds this mask through ILT 0x00008D0F, the alternate thunk to the
+// one-index BitFlags<192> constructor copy 0x000C4B00, not the canonical
+// 0x001C5450. This TU-only subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public KindOfMaskType
+{
+public:
+	__declspec(nothrow) KindOfMaskTypeAltThunk(BogusInitType, Int bit);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
+
+#define MAKE_KINDOF_MASK(bit) KindOfMaskTypeAltThunk(KindOfMaskType::kInit, (bit))
 
 extern const KindOfMaskType KINDOFMASK_NONE;
 

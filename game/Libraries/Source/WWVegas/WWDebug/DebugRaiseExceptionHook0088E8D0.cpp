@@ -46,3 +46,6 @@ void __stdcall d_0088e8d0(DWORD code, DWORD flags, DWORD numArgs, const DWORD *a
 	((RaiseExceptionProc)g_rva0088e970Found)(code, flags, numArgs, args);
 }
 
+
+// Older callers still use the retired dump name.
+#pragma comment(linker, "/alternatename:?d_0088e8d0@@YAXXZ=?d_0088e8d0@@YGXKKKPBK@Z")

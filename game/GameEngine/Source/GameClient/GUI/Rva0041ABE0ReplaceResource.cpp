@@ -306,7 +306,7 @@ AudioEventInfoRef Drawable::rva004175F0AmbientInfo(BodyDamageType dt)
 }
 
 // ??4Rva00087750Ref@@QAEAAV0@ABV0@@Z
-Rva00087750Ref &Rva00087750Ref::operator=(const Rva00087750Ref &other)
+inline __declspec(noinline) Rva00087750Ref &Rva00087750Ref::operator=(const Rva00087750Ref &other)
 {
 	if (this != &other)
 	{

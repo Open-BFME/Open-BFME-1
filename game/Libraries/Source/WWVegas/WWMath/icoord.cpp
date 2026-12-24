@@ -16,7 +16,8 @@ ICoord2DBase &ICoord2DBase::operator=(const ICoord2DBase &that)
 // was an exclusive duplicate; its row lives with an inline emitter
 // (W3DDevice/GameClient/GUI/Gadget/W3DGadgetTextEntryDraw.cpp).
 
-ICoord2D::ICoord2D(const ICoord2DBase &that)
+// Pick-any like the copy that Rva005B5E50Translate.cpp compiles for its own use.
+inline __declspec(noinline) ICoord2D::ICoord2D(const ICoord2DBase &that)
 {
     x = that.x;
     y = that.y;
@@ -35,7 +36,7 @@ ICoord2D &ICoord2D::operator=(const ICoord2D &that)
     return *this;
 }
 
-ICoord2D &ICoord2D::operator=(const ICoord2DBase &that)
+inline __declspec(noinline) ICoord2D &ICoord2D::operator=(const ICoord2DBase &that)
 {
     x = that.x;
     y = that.y;
@@ -96,4 +97,12 @@ Debug &operator<<(Debug &debug, const ICoord3D &coord)
 {
     debug << "(" << coord.x << ", " << coord.y << ", " << coord.z << ")";
     return debug;
+}
+
+// ?forceICoord2DFromBase@@YAXAAUICoord2D@@ABUICoord2DBase@@@Z absent-from-retail
+// Emits the two pick-any bodies above for the link.
+void forceICoord2DFromBase(ICoord2D &out, const ICoord2DBase &that)
+{
+    ICoord2D copy(that);
+    out = that;
 }

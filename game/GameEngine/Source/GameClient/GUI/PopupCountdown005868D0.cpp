@@ -90,6 +90,10 @@ void __stdcall updateCountdown005868D0(Popup005868D0* popup) {
 // settles. It lives in this file because it calls the static text helper.
 bool bfmeAskBBC();
 void bfmeElseBBC();
+// Retail calls both through the incremental-link thunks 0x0002C82C (0x0051A6D0)
+// and 0x0000F36C (0x0051AF30).
+#pragma comment(linker, "/alternatename:?bfmeAskBBC@@YA_NXZ=?j_0002c82c@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeElseBBC@@YAXXZ=?j_0000f36c@@YAXXZ")
 unsigned char Rva0051A6C0GetFlag();
 void bfmeGo1067B(int, char);
 void _bfme_setLivingWorldRegionConquered(int, const UnicodeString &, const AsciiString &);
@@ -124,7 +128,10 @@ public:
 	void *m_vtable;
 	int m_state;						// +0x04
 };
-extern BfmeHostESM *g_bfmeStateDF;
+// Retail 0x012F7048, defined in GameClient/LivingWorld.cpp.
+class Rva006092D0State;
+extern Rva006092D0State *g_rva012F7048LivingWorld;
+#define LIVING_WORLD_STATE (reinterpret_cast<BfmeHostESM *>(g_rva012F7048LivingWorld))
 
 class BfmeCampaignManagerVictorious
 {
@@ -132,7 +139,9 @@ public:
 	unsigned char m_unmodelled00[0x1C];
 	bool m_flag1C;
 };
-extern BfmeCampaignManagerVictorious *TheLivingWorldCampaignManager;
+class LivingWorldCampaignManager;
+extern LivingWorldCampaignManager *TheLivingWorldCampaignManager;
+#define CAMPAIGN_MANAGER (reinterpret_cast<BfmeCampaignManagerVictorious *>(TheLivingWorldCampaignManager))
 
 extern int g_bfmeRingReset;
 
@@ -212,7 +221,19 @@ public:
 	Rva005880C0Ids m_ids;				// +0x18
 	Rva005880C0Records m_records;		// +0x24
 };
-extern const Rva005880C0Handler g_Va0110B9DC[4];
+// Retail reaches 0x00587E40 through the thunk 0x00002482.
+#pragma comment(linker, "/alternatename:?rva00587E40@Gen_00587D40@@QAEXPAVLivingWorldRegion@@HH@Z=?j_00002482@@YAXXZ")
+
+// The record state handlers, retail .rdata 0x0110B9DC: four thunks, reaching
+// 0x005868D0 (updateCountdown005868D0 above), 0x00585CF0, 0x00585D60 and
+// 0x00585E90. The entries are declared as the thunks they are; the caller reads
+// them as member functions.
+void j_000162e3();
+void j_00032894();
+void j_0000514b();
+void j_0002a97d();
+extern void (*const campaignPopupHandlers[4])();
+void (*const campaignPopupHandlers[4])() = { j_000162e3, j_00032894, j_0000514b, j_0002a97d };
 
 static __forceinline void showMission(Gen_00587D40 *self)
 {
@@ -220,7 +241,7 @@ static __forceinline void showMission(Gen_00587D40 *self)
 	{
 		if (!self->m_shown)
 		{
-			bool flag = TheLivingWorldCampaignManager && TheLivingWorldCampaignManager->m_flag1C;
+			bool flag = CAMPAIGN_MANAGER && CAMPAIGN_MANAGER->m_flag1C;
 			bfmeGo1067B(0, flag);
 			_bfme_setLivingWorldRegionConquered(0, TheGameText->fetchByValue(self->m_mission->m_title), self->m_mission->m_region);
 
@@ -259,7 +280,7 @@ void Gen_00587D40::rva005880C0()
 
 		_STL::vector<LivingWorldRegion *> active;
 		Rva003C9DD0Owner *regions = CAMPAIGN_LOGIC->m_regions;
-		if (regions && g_bfmeStateDF->m_state == 1)
+		if (regions && LIVING_WORLD_STATE->m_state == 1)
 			regions->collect(reinterpret_cast<_STL::vector<Rva003C9DD0Item *> &>(active));
 		for (_STL::vector<LivingWorldRegion *>::iterator it = active.begin(); it != active.end(); ++it)
 		{
@@ -279,7 +300,7 @@ void Gen_00587D40::rva005880C0()
 			do
 			{
 				previous = record->second.m_state;
-				Rva005880C0Handler handler = g_Va0110B9DC[previous];
+				Rva005880C0Handler handler = reinterpret_cast<const Rva005880C0Handler *>(campaignPopupHandlers)[previous];
 				(this->*handler)(record);
 				if (record->second.m_state == 4)
 				{

@@ -224,7 +224,7 @@ void SiegeEngineContain::onContaining( Object *rider, Bool wasSelected )
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // ?onRemoving@RiderChangeContain@@UAEXPAVObject@@@Z
-// Body in RiderChangeContain_onRemoving.asm (exact 715B retail).
+// Retail body unknown: 0x004A747F is a case block inside ControlBar::processCommandUI.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
