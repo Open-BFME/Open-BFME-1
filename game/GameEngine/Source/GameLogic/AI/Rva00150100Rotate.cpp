@@ -108,7 +108,7 @@ class AIGroup
 {
 public:
 	void rva00150A70(Coord3D *anchor, const Coord3D *facing, int commandSource);
-	void prepFollow(::CommandSourceType a0,int a1) {
+	void prepFollowRva0015AB50(::CommandSourceType a0,int a1) {
 	 // retail body is still the gen-dump row ?d_0015ab50@@YAXXZ (no C++ row yet); call it by that defined name
 	 union { void (__cdecl *symbol)(); void (AIGroup::*member)(::CommandSourceType,int); } c;
 	 c.symbol = &__identifier("?d_0015ab50@@YAXXZ");
@@ -125,7 +125,7 @@ void AIGroup::rva00150A70(Coord3D *anchor, const Coord3D *facing,
 		int commandSource)
 {
 	((BfmeOwnerGK *)this)->bfmeRunGK();
-	prepFollow((::CommandSourceType)commandSource, 0);
+	prepFollowRva0015AB50((::CommandSourceType)commandSource, 0);
 
 	BfmeListNodeBase *memberNode = m_memberList->m_bfmeNext;
 	if (memberNode != m_memberList)

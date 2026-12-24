@@ -172,7 +172,7 @@ public:
 	// against, so bind it there.
 	#pragma comment(linker, "/alternatename:?prepSpecial@AIGroup@@QAEXXZ=?j_00006258@@YAXXZ")
 	bool checkSpecial(const Coord3D *position, int commandSource);
-	void prepFollow(CommandSourceType commandSource, int flag);
+	void prepFollowRva0015AB50(CommandSourceType commandSource, int flag);
 	// Formerly sendSpecial here, a name ilt_oracle contradicts at ILT 0x0001A6B3; the body
 	// 0x00157BE0 is the formation move, so the method is spelled by its address.
 	void rva00157BE0(const Coord3D *position, int commandSource, int b, int d, int zero);
@@ -220,7 +220,7 @@ bool AIGroup::tryGroupSpecial(const Coord3D *position, int commandSource, int b,
 		if (!checkSpecial(position, commandSource))
 			return false;
 
-		prepFollow((CommandSourceType)commandSource, b);
+		prepFollowRva0015AB50((CommandSourceType)commandSource, b);
 		rva00157BE0(position, commandSource, b, d, 0);
 		return true;
 	}
