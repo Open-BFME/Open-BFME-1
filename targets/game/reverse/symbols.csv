@@ -13048,6 +13048,13 @@ name,address,notes
 ?BfmeRva003DDF00FillN@_STL@@YAPAURva003DDF00Element@@PAU2@IABU2@ABU__false_type@1@@Z,0x00017085,Open-BFME5 ILT for the 12-byte-element _STL::__uninitialized_fill_n at 0x003D7330
 ?BfmeRva00531220Copy@_STL@@YAPAURva00531220Element@@PAU2@00ABU__false_type@1@@Z,0x00017B9D,Open-BFME5 ILT for the 12-byte-element _STL::__uninitialized_copy at 0x0052D110
 ?BfmeRva00531220FillN@_STL@@YAPAURva00531220Element@@PAU2@IABU2@ABU__false_type@1@@Z,0x00023A0B,Open-BFME5 ILT for the 12-byte-element _STL::__uninitialized_fill_n at 0x0052D160
+??0?$hash_map@H_NU?$hash@H@_STL@@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBH_N@_STL@@@2@@_STL@@QAE@XZ,0x0003C484,selected object ids of 0x005B8520; hash map of Int to Bool; confirmed by the ILT oracle
+??1?$hashtable@U?$pair@$$CBH_N@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBH_N@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBH_N@_STL@@@2@@_STL@@QAE@XZ,0x0000DDC8,selected object ids of 0x005B8520; hash map of Int to Bool; confirmed by the ILT oracle
+??A?$hash_map@H_NU?$hash@H@_STL@@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBH_N@_STL@@@2@@_STL@@QAEAA_NABH@Z,0x00034FB3,selected object ids of 0x005B8520; hash map of Int to Bool; confirmed by the ILT oracle
+?appendDrawableIDArgument@GameMessage@@QAEXW4DrawableID@@@Z,0x000154BF,callee of 0x005B8520 with the enum parameter of the donor header
+?appendPoint@Rva005B8520UILasso@@QAEXVRva005B8520Point@@@Z,0x0004ADAE,lasso point append called by 0x005B8520; name from the committed draft
+?find@?$hash_map@H_NU?$hash@H@_STL@@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBH_N@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBH_N@_STL@@U?$_Nonconst_traits@U?$pair@$$CBH_N@_STL@@@2@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBH_N@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBH_N@_STL@@@2@@2@ABH@Z,0x0002A8A1,selected object ids of 0x005B8520; hash map of Int to Bool; confirmed by the ILT oracle
+?iterate@Rva005B8520UILasso@@QAEHP6A_NPAVDrawable@@PAX@Z1@Z,0x00049F9E,walks the drawables inside the lasso for 0x005B8520; name from the committed draft
 ?BfmeRva00573DB0Copy@_STL@@YAPAURva00573DB0Element@@PAU2@00ABU__false_type@1@@Z,0x00032FBF,Open-BFME5 ILT for the 12-byte-element _STL::__uninitialized_copy at 0x00570880
 ?BfmeRva00573DB0FillN@_STL@@YAPAURva00573DB0Element@@PAU2@IABU2@ABU__false_type@1@@Z,0x0002932F,Open-BFME5 ILT for the 12-byte-element _STL::__uninitialized_fill_n at 0x005708D0
 ?BfmeRva00583330TailCopy@_STL@@YAPAVRva00583330Element@@PAV2@00ABU__false_type@1@@Z,0x00015019,Open-BFME5 ILT for the 28-byte-element _STL::__uninitialized_copy at 0x00581C50

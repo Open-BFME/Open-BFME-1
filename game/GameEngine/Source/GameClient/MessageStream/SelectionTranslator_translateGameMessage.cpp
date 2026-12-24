@@ -1,6 +1,4 @@
 // ?translateGameMessage@SelectionTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z
-// partial score=0.566 date=2026-10-09
-// ?translateGameMessage@SelectionTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/mouselayout /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
 #define Matrix4x4 Matrix4  // BFME renamed it
@@ -75,8 +73,9 @@ static __forceinline UnsignedInt getPickTypesForContext(Bool mode) { return Rva0
 }
 
 extern void bfmeGoEGEb();
+class Rva000C9B60 { public: void *get(Int group); };
 class Rva000C4A70 { public: Bool field() const; };
-class Rva005B8520Terrain { public: PathfindLayerEnum getLayerForDestination(Object *obj, const Coord3D *point); };
+class Rva001A7C20TerrainLogic { public: PathfindLayerEnum getLayerForDestination(Object *obj, const Coord3D *point); };
 class BFMEActionObject { public: Bool testStatus(Int status) const; };
 class BFMERopeDrawableGetPositionShim { public: const Coord3D *get() const; };
 class Rva005B8520Mouse {
@@ -404,10 +403,10 @@ typedef char Rva005B8520PickSize[sizeof(Rva005B8520Layout::PickDrawableStruct)==
 namespace _STL {
 template <> struct hash<ObjectID> { size_t operator()(ObjectID key) const { return (size_t)key; } };
 }
-typedef std::hash_map<UnsignedInt, Bool> Rva005B8520SelectedIDs;
+typedef std::hash_map<Int, Bool> Rva005B8520SelectedIDs;
 
 namespace _STL {
-extern template hash_map<UnsignedInt, Bool, hash<UnsignedInt>, equal_to<UnsignedInt>, allocator<pair<const UnsignedInt, Bool> > >::hash_map();
+extern template hash_map<Int, Bool, hash<Int>, equal_to<Int>, allocator<pair<const Int, Bool> > >::hash_map();
 }
 typedef char Rva005B8520MapSize[sizeof(Rva005B8520SelectedIDs)==20?1:-1];
 
@@ -431,6 +430,31 @@ public:
 };
 static __forceinline Rva005B8520Stream *selectionStream() { return (Rva005B8520Stream *)TheMessageStream; }
 // ?translateGameMessage@SelectionTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z
+// Thing::isKindOf (retail 0x000A2CF0) and the override walk (0x00087A80) only
+// read memory. Retail's compiler could see both, which is what keeps the
+// containing object in a register across the call in the selection loop.
+struct Rva005B8520Override
+{
+	void *m_vtable;
+	const Rva005B8520Override *m_nextOverride;
+	Int m_unreconstructed_08[48];
+	UnsignedInt m_kindof[3];
+	const Rva005B8520Override *getFinal() const { if (m_nextOverride) return m_nextOverride->getFinal(); return this; }
+	Bool isKindOf(KindOfType t) const { return (m_kindof[(UnsignedInt)t>>5]&(1<<((UnsignedInt)t&31)))!=0; }
+};
+inline __declspec(noinline) Bool Thing::isKindOf(KindOfType t) const
+{
+	const Rva005B8520Override *thingTemplate=((const Rva005B8520Override *const *)this)[1];
+	if (thingTemplate!=NULL && thingTemplate->m_nextOverride) thingTemplate=thingTemplate->m_nextOverride->getFinal();
+	return thingTemplate->isKindOf(t);
+}
+// Declared only: the never-taken call makes the list iterator live in memory,
+// as in retail.
+void bfmeKeepInMemory(void *);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+typedef _STL::vector<Object *> LiveObjectVector;
+static inline LiveObjectVector *liveObjects(Squad *s) { return (LiveObjectVector *)bfmeLiveObjects(s); }
 GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessage *msg)
 {
     GameMessageDisposition disp = KEEP_MESSAGE;
@@ -503,7 +527,7 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
                     && !((Rva005B8520UI *)TheInGameUI)->isAnySelectedKindOf((KindOfType)54) && !((Rva005B8520UI *)TheInGameUI)->isAnySelectedKindOf((KindOfType)146))
                 {
                     ((Rva005B8520View *)TheTacticalView)->screenToTerrain(&pixel,&position,FALSE);
-                    if (((Rva005B8520Terrain *)TheTerrainLogic)->getLayerForDestination(NULL,&position)!=(PathfindLayerEnum)1) goto mouseoverTerrain;
+                    if (((Rva001A7C20TerrainLogic *)TheTerrainLogic)->getLayerForDestination(NULL,&position)!=(PathfindLayerEnum)1) goto mouseoverTerrain;
                 }
                 if ((!bfmeObjectDead(objUnderCursor) || ((Rva000C4A70 *)objUnderCursor)->field() || objUnderCursor->isKindOf((KindOfType)57)))
                 {
@@ -549,11 +573,8 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
     {
         Bool dragSelecting=*(Bool *)((char *)this+6);
         *(Bool *)((char *)this+6)=FALSE;
-        if (((Rva005B8520UI *)TheInGameUI)->isQuitMenuVisible() || (TheTacticalView && ((Rva005B8520View *)TheTacticalView)->slot1C8()))
-        {
-            disp=DESTROY_MESSAGE;
-            break;
-        }
+        if (((Rva005B8520UI *)TheInGameUI)->isQuitMenuVisible()) { disp=DESTROY_MESSAGE; break; }
+        if (TheTacticalView && ((Rva005B8520View *)TheTacticalView)->slot1C8()) { disp=DESTROY_MESSAGE; break; }
         IRegion2D selectionRegion=msg->getArgument(0)->pixelRegion;
         Bool isPoint=selectionRegion.height()==0 && selectionRegion.width()==0;
         DrawableList drawablesThatWillSelect;
@@ -562,8 +583,8 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
         ((Bool *)&pds)[5]=dragSelecting;
         if (bfmeUIByte(0x1318) || !isPoint)
         {
-            ((UnsignedInt *)&pds)[10]|=0x800;
             ((UnsignedInt *)&pds)[11]|=0x80;
+            ((UnsignedInt *)&pds)[10]|=0x800;
         }
         if (bfmeUIByte(0x1318))
         {
@@ -625,11 +646,12 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
             newMsg->appendBooleanArgument(!addToGroup);
             Player *localPlayer=bfmeLocalPlayer();
             Rva005B8520SelectedIDs selectedIDs;
-            Drawable *draw=NULL;
             DrawableListIt it;
             for (it=drawablesThatWillSelect.begin();it!=drawablesThatWillSelect.end();++it)
             {
-                draw=*it;
+                if (0) bfmeKeepInMemory(&it);
+                _ReadWriteBarrier();
+                Drawable *draw=*it;
                 if (!draw) continue;
                 Object *obj=bfmeDrawableObject(draw);
                 if (!obj) continue;
@@ -644,11 +666,10 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
                         draw=((Rva005B8520ObjectSlots *)(container))->getDrawable();
                     }
                 }
-                Object *containedBy=bfmeContainedBy(obj);
-                if (containedBy && !obj->isKindOf((KindOfType)54))
+                if (bfmeContainedBy(obj) && !obj->isKindOf((KindOfType)54))
                 {
-                    obj=containedBy;
-                    draw=((Rva005B8520ObjectSlots *)(containedBy))->getDrawable();
+                    obj=bfmeContainedBy(obj);
+                    draw=((Rva005B8520ObjectSlots *)(obj))->getDrawable();
                 }
                 Drawable *drawToSelect=NULL;
                 ObjectID objToAppend=INVALID_ID;
@@ -800,18 +821,22 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
                 else
                 {
                     Player *player=bfmeLocalPlayer();
-                    Squad *selectedSquad=player?player->getHotkeySquad(m_lastGroupSelGroup):NULL;
-                    if (!selectedSquad) m_lastGroupSelGroup=-1;
-                    else
+                    if (player)
                     {
-                            BfmeVecAK *objlist=bfmeLiveObjects(selectedSquad);
-                            Int numObjs=objlist->size();
+                        Squad *selectedSquad=(Squad *)((Rva000C9B60 *)player)->get(m_lastGroupSelGroup);
+                        if (selectedSquad)
+                        {
+                            const LiveObjectVector &objlist=*liveObjects(selectedSquad);
+                            Int numObjs=objlist.size();
                             for (Int i=0;i<numObjs;++i)
                             {
-                                Drawable *draw=((Rva005B8520ObjectSlots *)((*objlist)[i]))->getDrawable();
+                                Drawable *draw=((Rva005B8520ObjectSlots *)(objlist[i]))->getDrawable();
                                 if (draw && !bfmeDrawableSelected(draw)) { m_lastGroupSelGroup=-1; break; }
                             }
+                        }
+                        else m_lastGroupSelGroup=-1;
                     }
+                    else m_lastGroupSelGroup=-1;
                 }
             }
             if (now-m_lastGroupSelTime<5 && group==m_lastGroupSelGroup)
@@ -819,10 +844,10 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
                 Player *player=bfmeLocalPlayer();
                 if (player)
                 {
-                    Squad *selectedSquad=player->getHotkeySquad(group);
+                    Squad *selectedSquad=(Squad *)((Rva000C9B60 *)player)->get(group);
                     if (selectedSquad)
                     {
-                        BfmeVecAK *objlist=bfmeLiveObjects(selectedSquad);
+                        LiveObjectVector *objlist=liveObjects(selectedSquad);
                         Int numObjs=objlist->size();
                         if (numObjs>0) ((Rva005B8520View *)TheTacticalView)->lookAt(((const BFMERopeDrawableGetPositionShim *)((Rva005B8520ObjectSlots *)((*objlist)[numObjs-1]))->getDrawable())->get());
                     }
@@ -837,10 +862,10 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
                 Player *player=bfmeLocalPlayer();
                 if (player)
                 {
-                    Squad *selectedSquad=player->getHotkeySquad(group);
+                    Squad *selectedSquad=(Squad *)((Rva000C9B60 *)player)->get(group);
                     if (selectedSquad)
                     {
-                        BfmeVecAK *objlist=bfmeLiveObjects(selectedSquad);
+                        LiveObjectVector *objlist=liveObjects(selectedSquad);
                         Int numObjs=objlist->size();
                         for (Int i=0;i<numObjs;++i)
                         {
@@ -876,10 +901,10 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
                 Player *player=bfmeLocalPlayer();
                 if (player)
                 {
-                    Squad *selectedSquad=player->getHotkeySquad(group);
+                    Squad *selectedSquad=(Squad *)((Rva000C9B60 *)player)->get(group);
                     if (selectedSquad)
                     {
-                        BfmeVecAK *objlist=bfmeLiveObjects(selectedSquad);
+                        LiveObjectVector *objlist=liveObjects(selectedSquad);
                         Int numObjs=objlist->size();
                         if (numObjs>0) ((Rva005B8520View *)TheTacticalView)->lookAt(((const BFMERopeDrawableGetPositionShim *)((Rva005B8520ObjectSlots *)((*objlist)[numObjs-1]))->getDrawable())->get());
                     }
@@ -891,10 +916,10 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
                 Player *player=bfmeLocalPlayer();
                 if (player)
                 {
-                    Squad *selectedSquad=player->getHotkeySquad(group);
+                    Squad *selectedSquad=(Squad *)((Rva000C9B60 *)player)->get(group);
                     if (selectedSquad)
                     {
-                        BfmeVecAK *objlist=bfmeLiveObjects(selectedSquad);
+                        LiveObjectVector *objlist=liveObjects(selectedSquad);
                         Int numObjs=objlist->size();
                         for (Int i=0;i<numObjs;++i) ((Rva005B8520UI *)TheInGameUI)->selectDrawable(((Rva005B8520ObjectSlots *)((*objlist)[i]))->getDrawable());
                     }
@@ -923,10 +948,10 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
             Player *player=bfmeLocalPlayer();
             if (player)
             {
-                Squad *selectedSquad=player->getHotkeySquad(group);
+                Squad *selectedSquad=(Squad *)((Rva000C9B60 *)player)->get(group);
                 if (selectedSquad)
                 {
-                    BfmeVecAK *objlist=bfmeLiveObjects(selectedSquad);
+                    LiveObjectVector *objlist=liveObjects(selectedSquad);
                     Int numObjs=objlist->size();
                     if (numObjs>0) ((Rva005B8520View *)TheTacticalView)->lookAt(((const BFMERopeDrawableGetPositionShim *)((Rva005B8520ObjectSlots *)((*objlist)[numObjs-1]))->getDrawable())->get());
                 }
