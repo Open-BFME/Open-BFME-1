@@ -24130,5 +24130,15 @@
   "after_sha256": "9fcaebfa40208b105564d683c60edb20f653387ba0106376e2d3977cd49f2659",
   "evidence": "targets/game/reverse/identity_evidence/005fb530-lightning-emission-position-name.md",
   "reason": "The thunk table contradicts getPosition for this owner at 0x005FB530 in every parameter spelling tried. The owner class is kept and the method name becomes address-derived."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x007d9aa0.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/ScreenFilterRva007DB820PostRender.cpp",
+  "old_name": "ScreenMotionBlurFilter",
+  "new_name": "Rva007DB820",
+  "before_sha256": "fb3a9f4784d23ef3ab87edf81f29fdcd1f04efcafea57c7a3237cd9876182976",
+  "after_sha256": "8de31bdc0ce8f3d5ee6e3ea35b057bfd9d77a0a23afcc95b4c4f0644ff9e0276",
+  "evidence": "targets/game/reverse/identity_evidence/007d9aa0-postrender.md",
+  "reason": "The constructor at 0x007DB820 installs the vtable at VA 0x01128C0C whose slot 3 reaches 0x007D9AA0. The motion blur filter has its own vtable at VA 0x01128BD0 and its own post-render body at 0x007D88B0."
  }
 ]
