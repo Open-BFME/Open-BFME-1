@@ -50,40 +50,11 @@
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeDrawModuleDataConstructorThunk.cpp
-// ??0W3DTreeDrawModuleData@@QAE@XZ present-unmatched
-W3DTreeDrawModuleData::W3DTreeDrawModuleData() :
-m_framesToMoveInward(1),
-m_framesToMoveOutward(1),
-m_darkening(0.0f),
-m_maxOutwardMovement(1.0f)
-{
-
-	// Topple parameters. [7/7/2003]
-	const Real START_VELOCITY_PERCENT = 0.2f;
-	const Real START_ACCEL_PERCENT = 0.01f;
-	const Real VELOCITY_BOUNCE_PERCENT = 0.3f;			// multiply the velocity by this when you bounce
-  const Real MINIMUM_TOPPLE_SPEED = 0.5f;         // Won't let trees fall slower than this
-	m_toppleFX = NULL;
-	m_bounceFX = NULL;
-	m_stumpName.clear();
-	m_killWhenToppled = true;
-	m_doTopple = false;
-	m_doShadow = false;
-	m_initialVelocityPercent = START_VELOCITY_PERCENT;
-	m_initialAccelPercent = START_ACCEL_PERCENT;
-	m_bounceVelocityPercent = VELOCITY_BOUNCE_PERCENT;
-  m_minimumToppleSpeed = MINIMUM_TOPPLE_SPEED;
-	m_sinkFrames = 10*LOGICFRAMES_PER_SECOND;
-	m_sinkDistance = 20.0f;
-
-}
+// ??0W3DTreeDrawModuleData@@QAE@XZ: retail body 0x0077F360 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDrawModuleData.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/W3DTreeDrawModuleDataDestructorThunk.cpp
-// ??1W3DTreeDrawModuleData@@UAE@XZ present-unmatched
-W3DTreeDrawModuleData::~W3DTreeDrawModuleData()
-{
-}
+// ??1W3DTreeDrawModuleData@@UAE@XZ: retail body 0x0077F460 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDrawModuleData.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ?buildFieldParse@W3DTreeDrawModuleData@@ present-unmatched

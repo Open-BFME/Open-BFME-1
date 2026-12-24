@@ -39,11 +39,11 @@
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/ModelConditionUpgradeModuleDataCtorThunk.cpp
-// ??0ModelConditionUpgradeModuleData@@QAE@XZ present-unmatched
-ModelConditionUpgradeModuleData::ModelConditionUpgradeModuleData()
-{
-	m_conditionFlag = MODELCONDITION_INVALID;
-}
+// ??0ModelConditionUpgradeModuleData@@QAE@XZ: retail body 0x002D6A20 lives in game/GameEngine/Source/GameLogic/Object/Upgrade/ModelConditionUpgradeModuleDataCtorThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body anchored the vtable here, which emits the scalar deleting destructor row; the inline copy
+// constructor stores the same vtable and keeps it emitted.
+// ?forceModelConditionUpgradeModuleDataVtable@@YAPAVModelConditionUpgradeModuleData@@ABV1@@Z absent-from-retail
+ModelConditionUpgradeModuleData *forceModelConditionUpgradeModuleDataVtable(const ModelConditionUpgradeModuleData &other) { return ::new ModelConditionUpgradeModuleData(other); }
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

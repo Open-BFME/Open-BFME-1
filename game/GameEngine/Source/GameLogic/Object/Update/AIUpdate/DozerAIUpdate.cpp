@@ -365,89 +365,7 @@ void DozerActionMoveToActionPosState::loadPostProcess( void )
 /** We are supposed to be on route to our action position now, see when we get there or
 	* detect that we have encountered a problem that's going to cause it to give up */
 //-------------------------------------------------------------------------------------------------
-// ?update@DozerActionMoveToActionPosState@@UAE?AW4StateReturnType@@XZ present-unmatched
-StateReturnType DozerActionMoveToActionPosState::update( void )
-{
-	Object *goalObject = getMachineGoalObject();
-	Object *dozer = getMachineOwner();
-
-	// sanity
-	if( goalObject == NULL || dozer == NULL )
-		return STATE_FAILURE;
-
-	AIUpdateInterface *ai = dozer->getAIUpdateInterface();
-	ObjectID currentRepairer = goalObject->getSoleHealingBenefactor(); 
-	if( m_task==DOZER_TASK_REPAIR && currentRepairer != INVALID_ID && currentRepairer != dozer->getID() )//oops I guess someone beat me to it!
-	{
-		if ( ai )	
-		{
-			DozerAIInterface *dozerAI = ai->getDozerAIInterface();
-			if ( dozerAI )
-				dozerAI->internalTaskComplete( m_task );
-		}
-		getMachine()->setGoalObject( NULL );
-		return STATE_FAILURE;
-	}
-
-	// Double oops, someone else has taken over the build responsibility for this building.  We can't double up.
-	// This can happen because a guy who is moving to build who is told to build will idle for a frame after registering.
-	// Two workers, two started buildings.
-	// Grab both workers, resume on one building
-	// First will register, second will see first as active and say no
-	// Grab both, click on other building
-	// First will register, and idle for a frame, second will see first as not active and say yes
-	// Next frame, first will start the build task, without reasking validity
-	// Infinite number of workers can be told to build something with just two in progress buildings
-	if( (m_task == DOZER_TASK_BUILD) && goalObject && (goalObject->getBuilderID() != dozer->getID()) )
-	{
-		// Geebus.  Returning failure is ignored, so you have to explicitly make the ai stop trying to restart the machine
-		if ( ai )	
-		{
-			DozerAIInterface *dozerAI = ai->getDozerAIInterface();
-			if ( dozerAI )
-				dozerAI->internalTaskComplete( m_task );
-		}
-		getMachine()->setGoalObject( NULL );
-		return STATE_FAILURE;
-	}
-
-	// if distance between us and our goal position is close enough
-	const Coord3D *goalPos = getMachine()->getGoalPosition();
-	Real distSqr = ThePartitionManager->getDistanceSquared( dozer, goalPos, FROM_BOUNDINGSPHERE_2D );
-	const Real SLOP = 15.0f;
-	Real allowableDistanceSqr = sqr(max( MIN_ACTION_TOLERANCE, dozer->getGeometryInfo().getBoundingSphereRadius() + SLOP ));
-
-
-	if( distSqr <= allowableDistanceSqr )
-	{
-		if( m_task == DOZER_TASK_BUILD )
-		{
-
-			//
-			// the object is now no longer awaiting construction, it is being constructed ... note
-			// that we might possibly be here multiple times for a single object being built
-			// but the setting of the same model condition doesn't have any adverse effects
-			//
-			goalObject->clearAndSetModelConditionFlags(
-				MAKE_MODELCONDITION_MASK(MODELCONDITION_AWAITING_CONSTRUCTION), 
-				MAKE_MODELCONDITION_MASK2(MODELCONDITION_PARTIALLY_CONSTRUCTED, MODELCONDITION_ACTIVELY_BEING_CONSTRUCTED));
-
-		}  // end if
-
-		return STATE_SUCCESS;
-
-	}  // end if
-
-
-	// if we're in the idle state fail our move
-	// Failure transition is back to DOZER_ACTION_PICK_ACTION_POS, so 
-	// it is ok to fail. jba.
-	if( ai && ai->isIdle() )
-		return STATE_FAILURE;
-
-	return STATE_CONTINUE;
-
-}  // end update
+// ?update@DozerActionMoveToActionPosState@@UAE?AW4StateReturnType@@XZ: retail body 0x002B8100 lives in game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerActionMoveToActionPosState_update.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Dozer does the "action" */
@@ -1221,40 +1139,7 @@ void DozerAIUpdateModuleData::buildFieldParse( MultiIniFieldParse& p)
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/DozerAIUpdateCtorThunk.cpp
-// ??0DozerAIUpdate@@QAE@PAVThing@@PBVModuleData@@@Z present-unmatched
-DozerAIUpdate::DozerAIUpdate( Thing *thing, const ModuleData* moduleData ) : 
-							 AIUpdateInterface( thing, moduleData )
-               
-{
-	Int i, j;
-
-	for( i = 0; i < DOZER_NUM_TASKS; i++ )
-	{
-
-		m_task[ i ].m_targetObjectID = INVALID_ID;
-		m_task[ i ].m_taskOrderFrame = 0;
-
-		for( j = 0; j < DOZER_NUM_DOCK_POINTS; j++ )
-		{
-
-			m_dockPoint[ i ][ j ].valid = FALSE;
-			m_dockPoint[ i ][ j ].location.zero();
-
-		}  // end for j
-
-	}  // end for i
-	m_currentTask = DOZER_TASK_INVALID;
-
-	m_buildSubTask = DOZER_SELECT_BUILD_DOCK_LOCATION;  // irrelavant, but I want non-garbage value
-
-	//
-	// initialize the dozer machine to NULL, we want to do this and create it during the update
-	// implementation because at this point we don't have the object all setup
-	//
-	m_dozerMachine = NULL;
-
-	createMachines();
-}  // end DozerAIUpdate
+// ??0DozerAIUpdate@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x002B8680 lives in game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerAIUpdateCtorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -1352,66 +1237,7 @@ void DozerAIUpdate::removeBridgeScaffolding( Object *bridgeTower )
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ?update@DozerAIUpdate@@UAE?AW4UpdateSleepTime@@XZ present-unmatched
-UpdateSleepTime DozerAIUpdate::update( void )
-{
-
-	//
-	// NOTE: Any changes to DozerAIUpdate::* you probably want to reflect and copy into
-	// WorkerAIUPdate:* as well ... sigh
-	//
-
-	//
-	// now that we're really executing we have all the necessary object modules in place to
-	// correctly create a state machine and set the default state
-	//
-	createMachines();
-
-	// set us as being to able to move with super precision off grid locations
- /*
-	if( getCurLocomotor() )	 {
-			getCurLocomotor()->setUltraAccurate( TRUE );
-			getCurLocomotor()->setAllowInvalidPosition(TRUE);
-	}*/
-	
-	// extend the normal AI system
-	UpdateSleepTime result;
-	result = AIUpdateInterface::update();
-
-	// do nothing if we're dead
-	///@todo shouldn't this be at a higher level?
-	if( getObject()->isEffectivelyDead() )
-		return UPDATE_SLEEP_NONE;
-
-	// get and validate our current task
-	DozerTask currentTask = getCurrentTask();
-	if( currentTask != DOZER_TASK_INVALID )
-	{
-		
-
-		ObjectID taskTarget = getTaskTarget( currentTask );
-		Object *targetObject = TheGameLogic->findObjectByID( taskTarget );
-		Bool invalidTask = FALSE;
-
-		// validate the task and the target
-		if( currentTask == DOZER_TASK_REPAIR &&
-				TheActionManager->canRepairObject( getObject(), targetObject, getLastCommandSource() ) == FALSE )
-			invalidTask = TRUE;
-		
-		// cancel the task if it's now invalid
-		if( invalidTask == TRUE )
-			cancelTask( currentTask );
-
-	}  // end if
-	else
-		getObject()->setWeaponSetFlag(WEAPONSET_MINE_CLEARING_DETAIL);//maybe go clear some mines, if I feel like it
-
-	// run our own state machine
-	m_dozerMachine->updateStateMachine();
-
-	return UPDATE_SLEEP_NONE;
-		
-}  // end update
+// ?update@DozerAIUpdate@@UAE?AW4UpdateSleepTime@@XZ: retail body 0x002B7BB0 lives in game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerAIUpdate_update.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** The entry point of a construct command to the Dozer */

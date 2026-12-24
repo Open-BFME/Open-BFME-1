@@ -600,48 +600,7 @@ void NAT::gotInternalAddress(Int nodeNumber, UnsignedInt address) {
 
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/NAT_notifyUsersOfConnectionDoneMethodThunk.cpp
-// ?notifyUsersOfConnectionDone@NAT@@IAEXH@Z present-unmatched
-void NAT::notifyUsersOfConnectionDone(Int nodeIndex) {
-	GameSlot *localSlot = m_slotList[m_connectionNodes[m_localNodeNumber].m_slotIndex];
-	DEBUG_ASSERTCRASH(localSlot != NULL, ("NAT::notifyUsersOfConnectionDone - localSlot is NULL, WTF?"));
-	if (localSlot == NULL) {
-		DEBUG_LOG(("NAT::notifyUsersOfConnectionDone - localSlot is NULL, failed this connection\n"));
-		setConnectionState(m_localNodeNumber, NATCONNECTIONSTATE_FAILED);
-		return;
-	}
-
-	PeerRequest req;
-	AsciiString options;
-	options.format("CONNDONE%d %d", nodeIndex, m_localNodeNumber);
-
-	req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-	req.UTM.isStagingRoom = TRUE;
-	req.id = "NAT";
-	AsciiString names;
-	for (Int i=0; i<MAX_SLOTS; ++i)
-	{
-		if (m_connectionNodes[m_localNodeNumber].m_slotIndex == i) {
-			continue;
-		}
-
-		if ((m_slotList[i] == NULL) || (m_slotList[i]->isHuman() == FALSE)) {
-			continue;
-		}
-
-		AsciiString name;
-		name.translate(m_slotList[i]->getName());
-		if (names.isNotEmpty())
-		{
-			names.concat(',');
-		}
-		names.concat(name);
-	}
-	req.nick = names.str();
-	req.options = options.str();
-
-	DEBUG_LOG(("NAT::notifyUsersOfConnectionDone - sending %s to %s\n", options.str(), names.str()));
-	TheGameSpyPeerMessageQueue->addRequest(req);
-}
+// ?notifyUsersOfConnectionDone@NAT@@IAEXH@Z: retail body 0x006712E0 lives in game/GameEngine/Source/GameNetwork/NAT_notifyUsersOfConnectionDone.cpp; the Zero Hour body here was a second strong definition.
 
 // ?notifyUsersOfConnectionFailed@NAT@@IAEXH@Z present-unmatched
 // Real body 0x006715C0, 581 bytes -- unblocked by removing the setGameOptions
