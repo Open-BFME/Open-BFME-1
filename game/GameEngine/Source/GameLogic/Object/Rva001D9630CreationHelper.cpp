@@ -281,7 +281,7 @@ class PhysicsBehavior
 public:
     void setIgnoreCollisionsWith(const Object *);
     const Coord3D *getVelocity() const;
-    void applyMotiveForce(const Coord3D *);
+    void rva0029AC40(const Coord3D *);
     void setAngles(Real, Real, Real);
     void setAllowBouncing(bool value) { *((bool *)this + 0x5d) = value; }
 };
@@ -607,14 +607,14 @@ void GenericObjectCreationNugget::rva001D9630(Object *obj, const AsciiString &mo
         sourceObj->getUnitDirectionVector3D(force);
         Real height = sourceObj->bfmeGetNonnegativePreferredLocomotorHeight() * m_velocityScale;
         force.scale(height);
-        objectPhysics->applyMotiveForce(&force);
+        objectPhysics->rva0029AC40(&force);
     }
     if ((m_disposition & GEN_INHERIT_SHADOW_VELOCITY) && sourceObj && sourceObj->getPhysics() && objectPhysics) {
         Coord3D force;
         sourceObj->getUnitDirectionVector3D(force);
         Real height = sourceObj->bfmeGetNonnegativePreferredLocomotorHeight() * m_velocityScale * -1.0f;
         force.scale(height);
-        objectPhysics->applyMotiveForce(&force);
+        objectPhysics->rva0029AC40(&force);
     }
     if ((m_disposition & GEN_INHERIT_NORMAL_VELOCITY) && objectPhysics) {
         Coord3D force;
@@ -622,7 +622,7 @@ void GenericObjectCreationNugget::rva001D9630(Object *obj, const AsciiString &mo
         force.normalize();
         Real intensity = m_velocityScale * m_dispositionIntensity;
         force.scale(intensity);
-        objectPhysics->applyMotiveForce(&force);
+        objectPhysics->rva0029AC40(&force);
     }
     if (m_disposition & 0x800) {
         static NameKeyType key_FadeAndDieOrnamentUpdate = TheNameKeyGenerator->nameToKey("FadeAndDieOrnamentUpdate");
@@ -678,7 +678,7 @@ void GenericObjectCreationNugget::rva001D9630(Object *obj, const AsciiString &mo
         if (floatUpdate) floatUpdate->setEnabled(TRUE);
     }
     if (accumulatedForce.lengthSqr() > 0 && objectPhysics)
-        objectPhysics->applyMotiveForce(&accumulatedForce);
+        objectPhysics->rva0029AC40(&accumulatedForce);
     if (m_containInsideSourceObject) {
         if (sourceObj->getContain() && sourceObj->getContain()->isValidContainerFor(obj, TRUE)) {
             sourceObj->getContain()->addToContain(obj);

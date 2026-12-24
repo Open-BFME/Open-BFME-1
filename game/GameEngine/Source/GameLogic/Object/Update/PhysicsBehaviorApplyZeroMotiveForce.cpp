@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 //
 // Retail 0x0029B310: PhysicsBehavior thiscall that builds a zero Coord3D and
-// passes it to applyMotiveForce. ecx is forwarded as this.
+// passes it to rva0029AC40. ecx is forwarded as this.
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 struct Coord3D
@@ -21,12 +21,12 @@ struct Coord3D
 class PhysicsBehavior
 {
 public:
-	void applyMotiveForce(const Coord3D *force);
+	void rva0029AC40(const Coord3D *force);
 	void applyZeroMotiveForce();
 };
 
 // ?applyZeroMotiveForce@PhysicsBehavior@@QAEXXZ
 void PhysicsBehavior::applyZeroMotiveForce()
 {
-	applyMotiveForce(&Coord3D());
+	rva0029AC40(&Coord3D());
 }

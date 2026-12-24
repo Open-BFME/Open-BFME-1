@@ -187,7 +187,7 @@ public: bool isKindOf(KindOfType k) const;
 class PhysicsBehavior
 {
 public:
-	void applyMotiveForce(const Coord3D *force);
+	void rva0029AC40(const Coord3D *force);
 };
 
 class StructureCollapseRetailObject
@@ -401,7 +401,7 @@ void QueueProductionExitUpdate::exitObjectViaDoor(Object *newObj, ExitDoorType)
 		startingForce.x *= height;
 		startingForce.y *= height;
 		startingForce.z *= height;
-		phys->applyMotiveForce(&startingForce);
+		phys->rva0029AC40(&startingForce);
 	}
 
 	reinterpret_cast<GameLogicColorIndexView *>(TheGameLogic)->applyObjectColorIndex383930(produced, creationObject->getColorIndex());

@@ -64,7 +64,7 @@
 // compiler folds their calls away, which is also why neither local carries an
 // unwind level.  The type is the three-float aggregate the pinned call sites
 // spell `UCoord3D`: ?calcRandomForce@@YAXMMMMAAUCoord3D@@@Z (0x00207F20),
-// ?applyMotiveForce@PhysicsBehavior@@QAEXPBUCoord3D@@@Z (ILT 0x0002A284) and
+// ?rva0029AC40@PhysicsBehavior@@QAEXPBUCoord3D@@@Z (ILT 0x0002A284) and
 // ?setPosition@Thing@@QAEXPBUCoord3D@@@Z (ILT 0x0003A1A7) all resolve only
 // with the struct spelling.
 struct Coord3D
@@ -119,7 +119,7 @@ class ModelConditionFlags {};
 enum KindOfType { KINDOF_RVA00209BB0_HULK=0x51 };
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
 #include "../../../../Include/Common/Enums/SlowDeathPhaseType.h"
-class PhysicsBehavior { public: void applyMotiveForce(const Coord3D *); };
+class PhysicsBehavior { public: void rva0029AC40(const Coord3D *); };
 class Thing {
 public:
  virtual void slot00(); virtual void slot04(); virtual void slot08(); virtual void slot0c();
@@ -258,7 +258,7 @@ void SlowDeathBehavior::beginSlowDeath(const DamageInfo *) {
     if(obj->getHeightAboveTerrain()<1.0f) { Coord3D pos=*obj->getPosition(); pos.z+=1.0f; obj->setPosition(&pos); }
     Coord3D force;
     calcRandomForce(d->m_flingForce,d->m_flingForce+d->m_flingForceVariance,d->m_flingPitch,d->m_flingPitch+d->m_flingPitchVariance,force);
-    physics->applyMotiveForce(&force);
+    physics->rva0029AC40(&force);
     float orientation=atan2(force.y,force.x);
     obj->setOrientation(orientation);
     setFlag(obj,113);

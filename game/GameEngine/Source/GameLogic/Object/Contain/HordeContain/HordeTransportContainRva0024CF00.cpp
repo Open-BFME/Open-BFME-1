@@ -49,7 +49,7 @@ enum DeathType { };
 class PhysicsBehavior
 {
 public:
-	void applyMotiveForce(const Coord3D *force);
+	void rva0029AC40(const Coord3D *force);
 	// Readable wrapper: called right before the random launch force.
 	void randomForce(bool on) { rva0029A6A0(on); }
 	void rva0029A6A0(bool);
@@ -187,7 +187,7 @@ void Rva0024CF00Owner::process(Rva0024CF00OldContain *old, Object *object)
 			object->m_modelConditionFlags.m_words[3] |= 0x1000000;
 			object->notifyModelConditionChanged();
 		}
-		physics->applyMotiveForce(&force);
+		physics->rva0029AC40(&force);
 	}
 	object->kill((DamageType)8, (DeathType)0);
 }

@@ -209,7 +209,7 @@ public:
 class PhysicsBehavior
 {
 public:
-	void applyMotiveForce(const Coord3D *force);
+	void rva0029AC40(const Coord3D *force);
 };
 
 struct Rva21ABF0LookupValue
@@ -365,7 +365,7 @@ void Rva21ABF0Worker::visit(void *value)
             force.x = scaled.X;
             force.y = scaled.Y;
             force.z = scaled.Z;
-			physics->applyMotiveForce(&force);
+			physics->rva0029AC40(&force);
 		}
 
 		object->kill(DAMAGE_UNRESISTABLE, DEATH_NORMAL);

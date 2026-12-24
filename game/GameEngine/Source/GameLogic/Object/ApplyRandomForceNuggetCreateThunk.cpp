@@ -26,7 +26,7 @@
 class PhysicsBehavior
 {
 public:
-	void applyMotiveForce(const Coord3D *force);		///< ILT thunk at 0x0002A284
+	void rva0029AC40(const Coord3D *force);		///< ILT thunk at 0x0002A284
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
@@ -65,7 +65,7 @@ Object *ApplyRandomForceNugget::create(const Object *primary, const Object *, un
 		{
 			Coord3D force;
 			calcRandomForce(m_minForce, m_maxForce, m_minSpinRate, m_maxSpinRate, &force);
-			physics->applyMotiveForce(&force);
+			physics->rva0029AC40(&force);
 		}
 	}
 }

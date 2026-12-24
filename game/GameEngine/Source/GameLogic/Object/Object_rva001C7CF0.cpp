@@ -6,7 +6,7 @@
 // override chain through the matched Overridable::getFinalOverride (0x00087A80
 // via ILT 0x000022BB), bails on ThingTemplate+0x4b0, then builds a Coord3D from
 // a degrees-to-radians scale (the literal pool entry 0x3C8EFA35 == PI/180 at
-// 0x01075954) and hands it to the pinned PhysicsBehavior::applyMotiveForce
+// 0x01075954) and hands it to the pinned PhysicsBehavior::rva0029AC40
 // (0x0029AC40 via ILT 0x0002A284). It then sets model-condition bit 120 of the
 // 320-bit flag field at Object+0x110 (word 3 is Object+0x11c, bit 24), pushes
 // the field into Drawable::replaceModelConditionState (0x0041CCD0 via ILT
@@ -54,13 +54,13 @@ public:
 	unsigned char m_byte4B0;                 // 0x4b0
 };
 
-// Retail ILT 0x0002A284 jumps to applyMotiveForce at 0x0029AC40.
+// Retail ILT 0x0002A284 jumps to rva0029AC40 at 0x0029AC40.
 extern void j_0002a284();
 
 class PhysicsBehavior
 {
 public:
-	void applyMotiveForce(const Coord3D *force);
+	void rva0029AC40(const Coord3D *force);
 	// Unnamed retail body 0x0029A6A0 reached through ILT 0x0000D81E; no pin
 	// carries a semantic name for it, so it keeps its address.
 	void rva0029A6A0(Bool flag);

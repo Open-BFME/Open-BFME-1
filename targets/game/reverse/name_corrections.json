@@ -24480,5 +24480,15 @@
   "after_sha256": "d01f14724c1834ab61c324acc46df82957524378b9bf010d1016549c19fc34f7",
   "evidence": "targets/game/reverse/identity_evidence/00894380-end-materialization.md",
   "reason": "The draft of 0x00894380 (saved input playback; now in AptTick00894660.cpp) and the new source of 0x0057A470 (skirmish profile display) are unrelated functions. Git pairs the deleted draft with the added file; no name was changed."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Rva001D9630CreationHelper.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Rva001D9630CreationHelper.cpp",
+  "old_name": "applyMotiveForce",
+  "new_name": "rva0029AC40",
+  "before_sha256": "8eb73c36c06c703f5d94478893a524a65eef59f0cf80c5ebe3a3a22ad6b3d438",
+  "after_sha256": "c747289706d8c2b28766168475dd91c34e29ae2bdf080e402642bfa7473693fd",
+  "evidence": "targets/game/reverse/identity_evidence/0002a284-physics-force-pin.md",
+  "reason": "The thunk table contradicts applyMotiveForce for the body at 0x0029AC40, which picks a landing point and a flight time. No evidence gives the real name, so the call uses its address."
  }
 ]
