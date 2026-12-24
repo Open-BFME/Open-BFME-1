@@ -14,8 +14,7 @@
 // Object/SpecialPower/SpecialPowerModule.cpp:708) instruction for
 // instruction: bail while m_pausedCount is positive or the object is disabled,
 // tell the update modules the intent, and trigger immediately unless the module
-// data says the update module starts the attack.  finishSpecialPower is that
-// upstream triggerSpecialPower.
+// data says the update module starts the attack.
 
 #include "../../../../Include/Common/ScalarTypes.h"
 
@@ -27,8 +26,10 @@ class Waypoint;
 
 class SpecialPowerModule
 {
-public:
-	void finishSpecialPower(UnsignedInt arg);
+	friend class SpecialPowerModuleInterface;
+
+protected:
+	void triggerSpecialPower(const Coord3D *location);
 };
 
 class SpecialPowerModuleInterface
@@ -77,5 +78,5 @@ void SpecialPowerModuleInterface::doSpecialPowerAtLocation(const Coord3D *loc, U
 		intent = { __identifier("?j_000361ab@@YAXXZ") };
 	(mod->*intent.member)(0, loc, commandOptions, 0);
 	if (specialPowerModuleBase(this)->m_moduleData[0xc] == 0)
-		mod->finishSpecialPower((UnsignedInt)loc);
+		mod->triggerSpecialPower(loc);
 }
