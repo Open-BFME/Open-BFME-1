@@ -407,3 +407,33 @@ def test_index_cache_keyed_on_inputs(tmp_path):
     assert second.ilt == {0x2000}
     ghidra.write_text("rva,size\n")
     assert row_extent.load_index(ghidra, data, sections, read, cache).ilt == set()
+
+
+DIVIDE = b"\xb8\xcd\xcc\xcc\xcc"  # mov eax, 0xCCCCCCCD
+
+
+def test_operand_constant_ending_aligned_passes(env):
+    # 0x000A5D40 divides by ten: `mov eax, 0xCCCCCCCD` at 0x000A67CB ends 16-byte aligned.
+    assert refusals(env, row("?stats@@YAXXZ", 0x000A5D40, 4164)) == []
+    data = b"\x90" * 11 + DIVIDE + b"\xc3"
+    assert judge(data, {}, row("?divides@@YAXXZ", 0x1000, len(data))) == []
+
+
+def test_real_padding_still_refused_beside_an_operand_constant():
+    # The constant passes; the padding after the ret does not.
+    data = b"\x90" * 11 + DIVIDE + b"\xc3" + b"\xcc" * 15 + b"\x33\xc0\xc3"
+    found = judge(data, {}, row("?two@@YAXXZ", 0x1000, len(data)))
+    assert len(found) == 1 and "15 B of int3 padding" in found[0]
+
+
+def test_constant_that_no_flow_reaches_is_no_excuse():
+    # Bytes after a ret can be decoded as `mov eax, 0xCCCCCCCD`; nothing reaches them.
+    data = b"\x90" * 10 + b"\xc3" + DIVIDE + b"\x33\xc0\xc3"
+    found = judge(data, {}, row("?junk@@YAXXZ", 0x1000, len(data)))
+    assert len(found) == 1 and "int3 padding" in found[0]
+
+
+def test_operand_running_into_padding_is_refused():
+    # Four CC bytes, of which the instruction holds three.
+    data = b"\x90" * 10 + DIVIDE + b"\xcc" + b"\x33\xc0\xc3"
+    assert judge(data, {}, row("?mixed@@YAXXZ", 0x1000, len(data)))
