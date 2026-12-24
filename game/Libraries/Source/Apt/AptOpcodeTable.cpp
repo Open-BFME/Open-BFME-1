@@ -109,6 +109,7 @@ public:
 	static void _FunctionAptActionLessThan(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionRva008C72D0(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionRva008C73B0(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
+	static void _FunctionRva008C7500(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionRva008C7BF0(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionRva008CB3C0(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionRandom(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
@@ -137,7 +138,6 @@ void bfmeRetreatCounter8C5730(void *, BfmeCallback8C5700 *);
 void aptMarkOwner(void *, Rva008C6DC0Holder *);
 void aptClearOwnerFlag_008C6DF0(void *, Rva008C6DC0Holder *);
 void bfmeSwapTop(BfmeStack7490 *);
-void Rva008C7500(void);
 void rva8C77F0PushStringLength(Rva8C77F0State *);
 void stackSubstring008C7950(Stack008C7950 *);
 void bfmeGo1217(BfmeA1217 *, const unsigned char **);
@@ -256,7 +256,7 @@ Op g_Va012D5A68[186] =
 	(Op)&AptActionInterpreter::_FunctionRva008C72D0,	// 0x10
 	(Op)&AptActionInterpreter::_FunctionRva008C73B0,	// 0x11
 	(Op)&bfmeSwapTop,	// 0x12
-	(Op)&Rva008C7500,	// 0x13
+	(Op)&AptActionInterpreter::_FunctionRva008C7500,	// 0x13
 	(Op)&rva8C77F0PushStringLength,	// 0x14
 	(Op)&stackSubstring008C7950,	// 0x15
 	0,	// 0x16
