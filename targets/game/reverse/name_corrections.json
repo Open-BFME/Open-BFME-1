@@ -24460,5 +24460,55 @@
   "after_sha256": "447929dbc97f015cbbd46263e04b1dd3a4d6b926657a3b67b51688204c5d0ae3",
   "evidence": "targets/game/reverse/identity_evidence/006d3480-height-map-draw.md",
   "reason": "The draft used apply as a placeholder method on address-named classes. 0x006D2480 has a recorded address name and the other bodies have no known name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001d29a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp",
+  "old_name": "ModuleData",
+  "new_name": "Rva001C0CF0",
+  "before_sha256": "f2678c7a38e9a416972829a1eea0062331987381fbf22ff40a1e4ceb9fff902d",
+  "after_sha256": "5956f6064fce5d2af4d027526ef1c5afed8b0d1592c18a64d6012425d44f1c8c",
+  "evidence": "targets/game/reverse/identity_evidence/001D29A0-object-constructor-abi.md",
+  "reason": "Not a rename. ModuleData keeps its name in the new file. Rva001C0CF0 is an extra base class between it and FiringTrackerModuleData, named after its matched constructor."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001d29a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp",
+  "old_name": "Object",
+  "new_name": "BfmeHostBU",
+  "before_sha256": "f2678c7a38e9a416972829a1eea0062331987381fbf22ff40a1e4ceb9fff902d",
+  "after_sha256": "5956f6064fce5d2af4d027526ef1c5afed8b0d1592c18a64d6012425d44f1c8c",
+  "evidence": "targets/game/reverse/identity_evidence/001D29A0-object-constructor-abi.md",
+  "reason": "Not a rename. The class is still Object. BfmeHostBU is only the parameter type in the recorded name of the matched callee 0x00594FD0, and the call casts to it."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001d29a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp",
+  "old_name": "ObjectSMCHelperModuleData",
+  "new_name": "Rva001BDC80",
+  "before_sha256": "f2678c7a38e9a416972829a1eea0062331987381fbf22ff40a1e4ceb9fff902d",
+  "after_sha256": "5956f6064fce5d2af4d027526ef1c5afed8b0d1592c18a64d6012425d44f1c8c",
+  "evidence": "targets/game/reverse/identity_evidence/001D29A0-object-constructor-abi.md",
+  "reason": "Not a rename. ObjectSMCHelperModuleData keeps its name in the new file. Rva001BDC80 is its extra base class, named after its matched constructor."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001d29a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp",
+  "old_name": "Snapshot",
+  "new_name": "Rva00C9EE44Snapshot",
+  "before_sha256": "f2678c7a38e9a416972829a1eea0062331987381fbf22ff40a1e4ceb9fff902d",
+  "after_sha256": "5956f6064fce5d2af4d027526ef1c5afed8b0d1592c18a64d6012425d44f1c8c",
+  "evidence": "targets/game/reverse/identity_evidence/001D29A0-object-constructor-abi.md",
+  "reason": "Not a rename. Snapshot keeps its name in the new file. Rva00C9EE44Snapshot is a class derived from it, named after the second table the constructor installs."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001d29a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp",
+  "old_name": "add",
+  "new_name": "bfmeUnlinkBU",
+  "before_sha256": "f2678c7a38e9a416972829a1eea0062331987381fbf22ff40a1e4ceb9fff902d",
+  "after_sha256": "5956f6064fce5d2af4d027526ef1c5afed8b0d1592c18a64d6012425d44f1c8c",
+  "evidence": "targets/game/reverse/identity_evidence/001D29A0-object-constructor-abi.md",
+  "reason": "The draft made up the name add for the callee 0x00594FD0. The matched ledger row for that body is ?bfmeUnlinkBU@BfmeSubBU@@QAEXPAVBfmeHostBU@@@Z, so the call uses the recorded name."
  }
 ]

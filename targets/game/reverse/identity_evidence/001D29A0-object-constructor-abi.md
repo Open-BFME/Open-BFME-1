@@ -113,3 +113,22 @@ recursive getter forms, native field getters, ModuleData ctor visibility,
 module-name lifetime, and behavior cursor declaration order. The bank preserves
 the best complete body; no asm, byte emission, volatile forcing, or speculative
 pin was added. Investigation t=55min, model=gpt-6.
+
+## Exact, 2026-12-24
+
+`game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp` now compiles to
+all 4,246 bytes and replaces the byte dump. The four arguments are the ones
+derived above, but their spelling was wrong: retail's thunk table contradicts
+`BitFlags<86>` with `unsigned` and confirms `BitFlags<86, ObjectStatusType>` with
+`ObjectID` (see 003830c0-object-status-mask-spelling.md). The first four callees listed above are
+pinned at their ILT thunks. The virtual base table `??_8Object@@7B@` at
+0x0109EEE0 holds -4 and 0x358, as the independent reader at +0x68 requires, and
+the retail image holds those eight bytes once.
+
+Names against the retired draft: `Object`, `Snapshot`, `ModuleData` and
+`ObjectSMCHelperModuleData` are unchanged. `Rva001BDC80` and `Rva001C0CF0` are
+extra base classes named after their matched constructors, and
+`Rva00C9EE44Snapshot` derives from `Snapshot`. The draft's
+`Rva00594FD0::add(Object*)` was an invented name; the matched ledger row for
+0x00594FD0 is `?bfmeUnlinkBU@BfmeSubBU@@QAEXPAVBfmeHostBU@@@Z`, which the call
+now uses with a cast.
