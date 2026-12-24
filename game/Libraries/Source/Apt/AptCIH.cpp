@@ -7,7 +7,7 @@ class BfmePtrTable64_008A4B20 { public: int remove(BfmeRef008A4B20 *); };
 class BfmeItemHH;
 class AptAnimationPoolData { public: void removeFromBIL(BfmeItemHH *); };
 class BfmeNode1220 { public: int bfmeTest1220(int *,int); };
-class BfmeNodeDX { public: void bfmeEmit1281(int,void *,int); };
+class BfmeNodeDX { public: bool bfmeEmit1281(int,void *,int); };
 class BfmeD1046 { public: void bfmeReset1046(int); };
 class BfmeNestedBE;
 BfmeNestedBE *Rva008930C0AptLookup(int);
