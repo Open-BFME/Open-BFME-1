@@ -19,7 +19,6 @@
 // docs/naming_evidence.md). Matched getMaxTurnRate at 0x001B5860 reads
 // +0x28/+0x2c as normal/damaged turn periods.
 
-extern "C" const int __identifier("??_7Overridable@@6B@")[];
 extern "C" const int __identifier("??_7LocomotorTemplate@@6B@")[];
 
 class Overridable
@@ -31,10 +30,7 @@ public:
 	void *m_vptr;
 
 protected:
-	inline ~Overridable()
-	{
-		m_vptr = const_cast<int *>(__identifier("??_7Overridable@@6B@"));
-	}
+	~Overridable();
 
 private:
 	Overridable *m_nextOverride;
