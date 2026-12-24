@@ -32,3 +32,17 @@ typing the lookup helpers remains necessary. tools/callees.py still reports
 inferred thiscall one-pointer signatures at 0x00765B70 and 0x00765DC0,
 whose existing candidate names/ABIs conflict. This commit records identity
 and the extended interface without changing source, pins or ledger names.
+
+## Thunk table check (2026-12-24)
+
+The slot, owner and interface method above stand. The method name is not used
+as the symbol of the body: `tools/ilt_oracle.py check` places every spelling of
+W3DScriptedModelDraw / W3DModelDraw `replaceModelConditionState` outside the
+windows of thunk slots 26113 and 16769-16777 (p_false 5.87e-04), so the thunk
+table contradicts it. The matched C++ therefore uses the address-derived name
+`Rva0076B980ScriptedModelDraw::rva0076B980`; the comment at the top of the file
+gives the identity.
+
+The draft's local cast helper `andFlags` is gone as well: its target, thunk
+0x00047A73 to 0x00208350, is the matched `BfmeBitsNB::bfmeAndWith`, and the
+file now calls it by that name.
