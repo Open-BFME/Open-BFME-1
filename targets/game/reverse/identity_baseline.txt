@@ -36,7 +36,7 @@ multi_name.different = 0
 size_outlier.indicted = 1
 ctor_vtable.contradicted = 19
 ctor_vtable.unreadable = 0
-one_identity.surplus = 2074
+one_identity.surplus = 2073
 # Retail registration proves DynamicPortalBehaviour owns ctor 001F8B80 and factory 001156B0; four false aliases retired.
 # fcf825b4f7 retired the false FXNugget zero-store claim; the body still has aliases.
 # 4c8346b3c9 retired the GDIFileStream ctor over-claim at 0x00087A50 (a zero-store body).
@@ -2524,7 +2524,6 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x00973D10 ?Delete@?$DynamicVectorClass@PAVPrototypeClass@@@@QAE_NABQAVPrototypeClass@@@Z
 @ one_identity.surplus 0x00973D10 ?Delete@?$DynamicVectorClass@PAX@@QAE_NABQAX@Z
 @ one_identity.surplus 0x00974500 ?Resize@?$DynamicVectorClass@M@@UAE_NHPBM@Z
-@ one_identity.surplus 0x00974500 ?Resize@?$DynamicVectorClass@PAVVertexMaterialClass@@@@UAE_NHPBQAVVertexMaterialClass@@@Z
 @ one_identity.surplus 0x00974500 ?Resize@?$DynamicVectorClass@VShaderClass@@@@UAE_NHPBVShaderClass@@@Z
 @ one_identity.surplus 0x00979200 ??0AlphaVectorStruct@@QAE@ABU0@@Z
 @ one_identity.surplus 0x00979200 ??4AlphaVectorStruct@@QAEABU0@ABU0@@Z

@@ -578,76 +578,12 @@ const PlayerTemplate* PlayerTemplateStore::findPlayerTemplate(NameKeyType nameke
 // @todo: PERF_EVALUATE Get a perf timer on this. 
 // If this function is called frequently, there are some relatively trivial changes we could make to 
 // have it run a lot faster.
-// ?getAllSideStrings@PlayerTemplateStore@@QAEXPAV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@Z present-unmatched
-class BFMERetailAsciiString
-{
-	public:
-	void releaseBuffer();
-};
-
-template <class T>
-class BFMERetailStringBase
-{
-public:
-	BFMERetailStringBase(const BFMERetailStringBase &source);
-	~BFMERetailStringBase()
-	{
-		reinterpret_cast<BFMERetailAsciiString *>(this)->releaseBuffer();
-	}
-
-protected:
-	T *m_data;
-};
-
-struct BFMEFindAsciiStringView : private BFMERetailStringBase<char>
-{
-	BFMEFindAsciiStringView(const BFMEFindAsciiStringView &source)
-		: BFMERetailStringBase<char>(source)
-	{
-	}
-
-	~BFMEFindAsciiStringView()
-	{
-	}
-
-	bool operator==(const BFMEFindAsciiStringView &that) const
-	{
-		return strcmp(static_cast<const char *>(m_data) + 4,
-			static_cast<const char *>(that.m_data) + 4) == 0;
-	}
-};
-
-void PlayerTemplateStore::getAllSideStrings(AsciiStringList *outStringList)
-{
-	if (!outStringList) 
-		return;
-
-	// should outStringList be cleared first? If so, that would go here
-	AsciiStringList tmpList;
-
-	Int numTemplates = getPlayerTemplateCount();
-	for ( Int i = 0; i < numTemplates; ++i ) 
-	{
-		const PlayerTemplate *pt = getNthPlayerTemplate(i);
-		// Sanity
-		if (!pt)			
-			continue; 
-
-		std::list<BFMEFindAsciiStringView> &viewList =
-			reinterpret_cast<std::list<BFMEFindAsciiStringView> &>(tmpList);
-		const BFMEFindAsciiStringView &side =
-			reinterpret_cast<const BFMEFindAsciiStringView &>(pt->getSide());
-		if (std::find(viewList.begin(), viewList.end(), side) == viewList.end())
-			tmpList.push_back(pt->getSide());
-	}
-	// tmpList is now filled with all unique sides found in the player templates.
-
-	// splice is a constant-time function which takes all elements from tmpList and 
-	// inserts them before outStringList->end(), and also removes them from tmpList
-	outStringList->splice(outStringList->end(), tmpList);
-	
-	// all done
-}	
+// ?getAllSideStrings@PlayerTemplateStore@@QAEXPAV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@Z: retail body 0x000E2B10 lives in game/GameEngine/Source/Common/RTS/PlayerTemplateStoreGetAllSideStrings.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forcePlayerTemplateAsciiStringListEmpty@@YAPAXXZ absent-from-retail
+void *forcePlayerTemplateAsciiStringListEmpty() { bool (AsciiStringList::*f)(void) const = &AsciiStringList::empty; return *(void **)&f; }
+// ?forcePlayerTemplateStoreCount@@YAPAXXZ absent-from-retail
+void *forcePlayerTemplateStoreCount() { Int (PlayerTemplateStore::*f)(void) const = &PlayerTemplateStore::getPlayerTemplateCount; return *(void **)&f; }
 
 //-------------------------------------------------------------------------------------------------
 /*static*/ void PlayerTemplateStore::parsePlayerTemplateDefinition( INI* ini )
