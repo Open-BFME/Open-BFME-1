@@ -72,10 +72,19 @@ public:
 	Rva8D0D80Table m_table;
 };
 
+class AptValue;
+class EAStringC;
+class AptObject;
+// Retail 0x008D0080, Apt/Rva008D0080CreateObject.cpp.
+class AptActionInterpreter
+{
+public:
+	AptObject *_createObject(AptValue *, AptValue *, const EAStringC *, int, bool);
+};
+
 class Rva8D0D80State
 {
 public:
-	Rva8D0D80Result *create(void *, void *, void *, int, int);
 	void popValues(int count);
 	int m_count;
 	int m_unused;
@@ -98,8 +107,9 @@ void rva8D0D80BuildObject(Rva8D0D80State *state, Rva8D0D80Context *context)
 	--state->m_count;
 
 	Rva8D0D80Context *callContext = context;
-	Rva8D0D80Result *result = state->create(callContext->m_owner, callContext->m_scope,
-		reinterpret_cast<char *>(&bfmeObjDAE[100]), 0, 1);
+	Rva8D0D80Result *result = reinterpret_cast<Rva8D0D80Result *>(
+		reinterpret_cast<AptActionInterpreter *>(state)->_createObject((AptValue *)callContext->m_owner,
+			(AptValue *)callContext->m_scope, (const EAStringC *)&bfmeObjDAE[100], 0, true));
 	if (result != 0)
 	{
 		for (int remaining = count; remaining > 0; --remaining)

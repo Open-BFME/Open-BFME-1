@@ -33,7 +33,9 @@ extern Rva00899560Pool *g_rva01337810GcRoots;
 // (game/gen_asm/d_008cb600.asm and game/gen_asm/d_008a0830.asm); the
 // bfmeStep1216* spellings were pins for them, not definitions.  The owners are
 // address-derived void() symbols, so reference those and cast at the calls.
-extern void d_008d0f10();
+class Rva008AE770Stack;
+struct Rva008D0F10Context;
+extern void rva008D0F10InvokeNamedMember(Rva008AE770Stack *, Rva008D0F10Context *);
 extern void d_008a30c0();
 
 typedef void (__cdecl *Rva008D0F10Step)(BfmeA1216 *a, const unsigned char **b);
@@ -54,7 +56,7 @@ void bfmeGo1216(BfmeA1216 *a, const unsigned char **b)
 	++a->m_bfme00;
 	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
 		e->bfmeV1216A();
-	(reinterpret_cast<Rva008D0F10Step>(d_008d0f10))(a, b);
+	(reinterpret_cast<Rva008D0F10Step>(rva008D0F10InvokeNamedMember))(a, b);
 	e = a->m_bfme08[a->m_bfme00 - 1];
 	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
 		e->bfmeV1216B();
