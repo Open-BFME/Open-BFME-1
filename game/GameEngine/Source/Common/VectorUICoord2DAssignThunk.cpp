@@ -1,4 +1,4 @@
-// cl: /O2
+// cl: /O2 /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 
 #include <vector>

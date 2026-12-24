@@ -1,4 +1,4 @@
-// cl: /D_STLP_USE_STATIC_LIB /DNDEBUG /MD /EHsc
+// cl: /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /DNDEBUG /MD /EHsc
 // stlport
 // Open-BFME: HordeContain initial payload cleanup, retail 0x0023C000.
 
