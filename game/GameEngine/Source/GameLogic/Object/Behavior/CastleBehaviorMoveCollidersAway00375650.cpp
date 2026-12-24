@@ -1,5 +1,3 @@
-// ?d_00375650@@YAXXZ
-// partial score=0.8554 date=2026-09-28
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Source
 // stlport
 // CastleBehavior::rva00375650, retail 0x00375650 (747 bytes).
@@ -28,6 +26,7 @@ typedef float Real;
 
 #define NULL 0
 
+// class-gate: allow Coord3D the member normalize() call and the copy constructor decide the code
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/GameCommon.h
 struct Coord3D
 {
@@ -131,6 +130,8 @@ public:
 	virtual void aiDoCommand(const AICommandParms *parms) = 0;
 	void aiBfmeCommand54(const Coord3D *pos, CommandSourceType cmdSource);	///< 0x000FFB80
 };
+
+inline void copyComponent(Real &out, const Real &in) { out = in; }
 
 class UpdateModule
 {
@@ -283,7 +284,10 @@ void CastleBehavior::rva00375650(Object *obj)
 	if (obj == NULL)
 		return;
 
-	Coord3D pos = *obj->getPosition();
+	Coord3D pos;
+	pos.x = obj->getPosition()->x;
+	pos.y = obj->getPosition()->y;
+	copyComponent(pos.z, obj->getPosition()->z);
 	GeometryInfo geom = obj->getGeometryInfo();
 	Real maxDist = geom.getBoundingSphereRadius() * 1.1f;	// just a little slop
 
@@ -317,9 +321,13 @@ void CastleBehavior::rva00375650(Object *obj)
 		if (ai == NULL)
 			continue;
 
+		// Repeats the test above; retail's register choice needs the second read.
+		if (them->m_ai == NULL)
+			continue;
+
 		Coord3D dir = *them->getPosition();
-		dir.z = 0.0f;
 		dir.x -= obj->getPosition()->x;
+		dir.z = 0.0f;
 		dir.y -= obj->getPosition()->y;
 		if (sqrtf(dir.x * dir.x + dir.y * dir.y) > 0.0f)
 		{
@@ -332,11 +340,13 @@ void CastleBehavior::rva00375650(Object *obj)
 		}
 
 		Real dist = maxDist * 1.5f;
+		Real scaledX = dir.x * dist;
+		const Real &offsetX = scaledX;
 		dir.y *= dist;
 		dir.z *= dist;
 
 		Coord3D dest;
-		dest.x = pos.x + dir.x * dist;
+		dest.x = pos.x + offsetX;
 		dest.y = pos.y + dir.y;
 		dest.z = pos.z + dir.z;
 		ai->aiBfmeCommand54(&dest, CMD_FROM_AI);
