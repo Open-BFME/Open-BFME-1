@@ -1,13 +1,10 @@
-// ?Rva005337E0@BfmeAptScreenOnlineChat@@QAEXXZ
-// partial score=0.72 date=2026-09-17
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 //
-// Retail RVA 0x005337E0, 1382 bytes.  The ILT caller in OnlineChat's
-// InitGadgets path proves the address-derived member name below.  The body
-// rebuilds the player-list refresh: preserve selected display names, classify
-// the player map, sort twelve-byte records, refill the list, and restore the
-// selection/top entry.
+// The online chat screen's player list refresh at 0x005337E0. InitGadgets calls
+// it with the screen in ecx, which proves the owner; the method name is
+// address-derived. It remembers the selected names, classifies every player,
+// sorts the records, refills the list and restores the selection and top entry.
 
 #include <algorithm>
 #include <map>
@@ -234,7 +231,7 @@ public:
 	unsigned char m_bfmeBodyEUG[0x20c];
 };
 
-class BfmeQueueEUG
+class GameSpyPSMessageQueue
 {
 public:
 	virtual void bfmeSlot0EUG();
@@ -249,7 +246,7 @@ public:
 	virtual PSPlayerStats findPlayerStatsByID(Int id);
 };
 
-extern BfmeQueueEUG *g_bfmeQueueEUG;
+extern GameSpyPSMessageQueue *TheGameSpyPSMessageQueue;
 
 // The sort family is independently matched at these addresses.  The
 // comparator's state dword is unused by the proven comparator body.
@@ -268,25 +265,25 @@ struct S4SortElem12
 	Bool BfmeLess0052E880(const S4SortElem12 &other) const;
 };
 
-struct S4Cmp00531FA0
+// The vector's growth routine at 0x00531220 carries this address-derived element name.
+struct Rva00531220Element : public S4SortElem12
 {
-	void *m_bfmeState;
+};
+typedef std::vector<Rva00531220Element> SortRecords;
+
+struct S4Cmp00531FA0 : public std::binary_function<S4SortElem12, S4SortElem12, bool>
+{
 	Bool operator()(S4SortElem12 left, S4SortElem12 right) const;
 };
 
-// The target inlines STLport's sort driver but reaches the already-landed
-// helper bodies through their retail ILT thunks.  Variadic declarations keep
-// the exact dword-push ABI without inventing a semantic callee name.
-extern void Rva005337E0Intro(void *, ...);
-extern void Rva005337E0Insertion(void *, ...);
-extern void Rva005337E0Unguarded(void *, ...);
+// The matched list row routine at 0x00530550.
+namespace Rva00530550
+{
+Int insertPlayerInListbox(GameWindow *listbox, const PlayerInfo &info, Int color);
+}
 
-#pragma comment(linker, "/alternatename:?Rva005337E0Intro@@YAXPAXZZ=?j_00025b03@@YAXXZ")
-#pragma comment(linker, "/alternatename:?Rva005337E0Insertion@@YAXPAXZZ=?j_000118d8@@YAXXZ")
-#pragma comment(linker, "/alternatename:?Rva005337E0Unguarded@@YAXPAXZZ=?j_0002ec80@@YAXXZ")
-
-extern Int Rva005337E0AddPlayer(void *, ...);
-#pragma comment(linker, "/alternatename:?Rva005337E0AddPlayer@@YAHPAXZZ=?j_00019141@@YAXXZ")
+extern "C" void __cdecl _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 inline Bool operator==(const UnicodeString &left, const UnicodeString &right)
 {
@@ -321,9 +318,9 @@ void BfmeAptScreenOnlineChat::Rva005337E0()
 	Int *selectedIndices;
 	GadgetListBoxGetSelected(m_playersList, (Int *)(&selectedIndices));
 
-	std::vector<S4SortElem12> records;
-	std::vector<Int> indicesToSelect;
+	SortRecords records;
 	std::vector<UnicodeString> selectedNames;
+	std::vector<Int> indicesToSelect;
 	Int numSelected = 0;
 	Int i;
 
@@ -331,9 +328,7 @@ void BfmeAptScreenOnlineChat::Rva005337E0()
 		i < maxSelectedItems && selectedIndices[i] >= 0; ++i)
 	{
 		++numSelected;
-		UnicodeString selectedName =
-			GadgetListBoxGetText(m_playersList, selectedIndices[i], 2);
-		selectedNames.push_back(selectedName);
+		selectedNames.push_back(GadgetListBoxGetText(m_playersList, selectedIndices[i], 2));
 	}
 
 	Int previousTopIndex = GadgetListBoxGetTopVisibleEntry(m_playersList);
@@ -345,17 +340,8 @@ void BfmeAptScreenOnlineChat::Rva005337E0()
 		Int key;
 		Int color;
 
-		if (info->m_flags & 0x20)
-		{
-			key = 1000;
-			color = 7;
-		}
-		else if (TheGameSpyConfig->isPlayerVIP(info->m_profileID))
-		{
-			key = 1000;
-			color = 7;
-		}
-		else
+		if (!(info->m_flags & 0x20) &&
+			!TheGameSpyConfig->isPlayerVIP(info->m_profileID))
 		{
 			BuddyInfoMap::iterator bIt = buddies.find(info->m_profileID);
 			if (bIt != buddies.end())
@@ -369,6 +355,11 @@ void BfmeAptScreenOnlineChat::Rva005337E0()
 				color = 6;
 			}
 		}
+		else
+		{
+			key = 1000;
+			color = 7;
+		}
 
 		if (info->isIgnored())
 		{
@@ -378,13 +369,13 @@ void BfmeAptScreenOnlineChat::Rva005337E0()
 
 		if (info->m_profileID != 0)
 		{
-			if (g_bfmeQueueEUG->findPlayerStatsByID(info->m_profileID).id == 0)
+			if (TheGameSpyPSMessageQueue->findPlayerStatsByID(info->m_profileID).id == 0)
 			{
 				BfmeReqEUG request;
 				request.m_bfmeKindEUG = 0;
 				*reinterpret_cast<Int *>(request.m_bfmeBodyEUG) =
 					info->m_profileID;
-				g_bfmeQueueEUG->bfmeAddEUG(&request);
+				TheGameSpyPSMessageQueue->bfmeAddEUG(&request);
 			}
 		}
 
@@ -392,24 +383,30 @@ void BfmeAptScreenOnlineChat::Rva005337E0()
 		record.m_bfmeObj = reinterpret_cast<S4Named0052E880 *>(info);
 		record.m_bfmeKey = key;
 		record.m_bfmeThird = color;
-		records.push_back(record);
+		records.push_back(static_cast<const Rva00531220Element &>(record));
 	}
 
-	S4Cmp00531FA0 comparator;
-	std::sort(records.begin(), records.end(), comparator);
-
-	for (std::vector<S4SortElem12>::iterator it = records.begin();
-		it != records.end(); ++it)
+	S4SortElem12 *first = records.begin(), *last = records.end();
+	if (first != last)
 	{
-		S4SortElem12 *record = &*it;
-		Int index = Rva005337E0AddPlayer(m_playersList,
-			reinterpret_cast<PlayerInfo *>(record->m_bfmeObj),
+		std::__introsort_loop(first, last, (S4SortElem12 *)0, std::__lg(last - first) * 2, S4Cmp00531FA0());
+		std::__final_insertion_sort(first, last, S4Cmp00531FA0());
+	}
+
+	for (SortRecords::iterator rit = records.begin();
+		rit != records.end(); ++rit)
+	{
+		S4SortElem12 *record = &*rit;
+		Int index = Rva00530550::insertPlayerInListbox(m_playersList,
+			*reinterpret_cast<PlayerInfo *>(record->m_bfmeObj),
 			GameSpyColor[record->m_bfmeThird]);
 
 		UnicodeString name;
 		name.translate(reinterpret_cast<PlayerInfo *>(record->m_bfmeObj)->m_baseName);
-		if (std::find(selectedNames.begin(), selectedNames.end(), name) !=
-			selectedNames.end())
+		UnicodeString *namesEnd = selectedNames.end();
+		_ReadWriteBarrier(); // emits nothing; keeps retail's order and registers of the two loads
+		UnicodeString *namesBegin = selectedNames.begin();
+		if (std::find(namesBegin, namesEnd, name) != namesEnd)
 		{
 			indicesToSelect.push_back(index);
 		}
@@ -419,8 +416,14 @@ void BfmeAptScreenOnlineChat::Rva005337E0()
 	if (selectedCount != 0)
 	{
 		Int *newIndices = new Int[selectedCount];
-		for (i = 0; i < selectedCount; ++i)
-			newIndices[i] = indicesToSelect[i];
+		i = 0;
+		std::vector<Int>::iterator indexIt = indicesToSelect.begin();
+		while (indexIt != indicesToSelect.end())
+		{
+			newIndices[i] = *indexIt;
+			++i;
+			++indexIt;
+		}
 		GadgetListBoxSetSelected(m_playersList, newIndices, selectedCount);
 		delete[] newIndices;
 	}
