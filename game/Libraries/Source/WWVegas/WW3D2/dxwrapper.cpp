@@ -1697,7 +1697,7 @@ bool DX8Wrapper::Find_Color_And_Z_Mode(int resx,int resy,int bitdepth,D3DFORMAT 
 	** now search for a valid format
 	*/
 	bool found = false;
-	unsigned int mode = 0;
+	unsigned int mode;	// retail stores no initial value
 
 	for (int format_index=0; format_index < format_count; format_index++) {
 		found |= Find_Color_Mode(format_table[format_index],resx,resy,&mode);
@@ -1725,58 +1725,7 @@ bool DX8Wrapper::Find_Color_And_Z_Mode(int resx,int resy,int bitdepth,D3DFORMAT 
 // find the resolution mode with at least resx,resy with the highest supported
 // refresh rate
 // byte-exact reconstruction: game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_Find_Color_Mode_Thunk.cpp
-// ?Find_Color_Mode@DX8Wrapper@@ present-unmatched
-bool DX8Wrapper::Find_Color_Mode(D3DFORMAT colorbuffer, int resx, int resy, UINT *mode)
-{
-	UINT i,j,modemax;
-	UINT rx,ry;
-	D3DDISPLAYMODE dmode;
-	::ZeroMemory(&dmode, sizeof(D3DDISPLAYMODE));
-
-	rx=(unsigned int) resx;
-	ry=(unsigned int) resy;
-
-	bool found=false;
-
-	modemax=D3DInterface->GetAdapterModeCount(D3DADAPTER_DEFAULT);
-
-	i=0;
-
-	while (i<modemax && !found)
-	{
-		D3DInterface->EnumAdapterModes(D3DADAPTER_DEFAULT, i, &dmode);
-		if (dmode.Width==rx && dmode.Height==ry && dmode.Format==colorbuffer) {
-			WWDEBUG_SAY(("Found valid color mode.  Width = %d Height = %d Format = %d\r\n",dmode.Width,dmode.Height,dmode.Format));
-			found=true;
-		}
-		i++;
-	}
-
-	i--; // this is the first valid mode
-
-	// no match
-	if (!found) {
-		WWDEBUG_SAY(("Failed to find a valid color mode\r\n"));
-		return false;
-	}
-
-	// go to the highest refresh rate in this mode
-	bool stillok=true;
-
-	j=i;
-	while (j<modemax && stillok)
-	{
-		D3DInterface->EnumAdapterModes(D3DADAPTER_DEFAULT, j, &dmode);
-		if (dmode.Width==rx && dmode.Height==ry && dmode.Format==colorbuffer)
-			stillok=true; else stillok=false;
-		j++;
-	}
-
-	if (stillok==false) *mode=j-2;
-	else *mode=i;
-
-	return true;
-}
+// ?Find_Color_Mode@DX8Wrapper@@KA_NW4_D3DFORMAT@@HHPAI@Z: retail body 0x009021C0 lives in game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_D3DCalls.cpp; the Zero Hour body here was a second strong definition.
 
 // Helper function to find a Z buffer mode for the colorbuffer
 // Will look for greatest Z precision
