@@ -441,9 +441,9 @@ void ReleaseWindowInfo( void )
 }
 
 typedef std::set<GameSpyStagingRoom *> BuddyGameSet;
-static BuddyGameSet *theBuddyGames = NULL;
+BuddyGameSet *theBuddyGames = NULL; // shared with LobbyUtils_populateBuddyGames.cpp
 // ?populateBuddyGames@@YAXXZ
-// Body in LobbyUtils_populateBuddyGames.asm (exact 551B retail @ 0x0062CCE0).
+// Body in LobbyUtils_populateBuddyGames.cpp (exact 551B retail @ 0x0062CCE0).
 // Drift candidate 0x00542C30 was misplaced (inside unrelated code); true body
 // between matched insert@set @0x62CCA0 and clearBuddyGames @0x62CFC0.
 // Keep set::insert / Rb_tree::insert_unique COMDATs in this TU (were only
