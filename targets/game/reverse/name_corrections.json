@@ -23430,5 +23430,35 @@
   "after_sha256": "b1c522d7c725277e1611ab5c873fd6713ed735e8c4f8e12f6a1e325d8a5541a6",
   "evidence": "targets/game/reverse/identity_evidence/00762f40-model-draw-particle-bones.md",
   "reason": "The old decoration has no argument but the body reads a byte argument and returns with ret 4, and the ILT order of slot 0x0003D974 contradicts the Zero Hour name with or without that argument. The owner stays; the method takes its address."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00373ed0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/CastleBehaviorRva00373ED0.cpp",
+  "old_name": "method",
+  "new_name": "rva00373ED0",
+  "before_sha256": "903d0802accebf3f915b08113b6db7928c0487d2fdcbfa8702320f589ee6db5d",
+  "after_sha256": "ecab84ad6bb0d61d947c5cd032ec6a0e3b8518ca3505fd330b17b247dd10e57a",
+  "evidence": "targets/game/reverse/identity_evidence/00373ed0-castle-capture-method.md",
+  "reason": "The attempt's method was a stand-in word; no original name is known"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0060f3c0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/LivingWorld/Rva0060F3C0PlaySound.cpp",
+  "old_name": "playSound",
+  "new_name": "rva0060F3C0",
+  "before_sha256": "f773921dd8e8d77d633ac852e10ba38c29b29fcd7290a4bc68ce0068d47fb35c",
+  "after_sha256": "a7beea90b7ef00917a18efafcf5a75e12d73cfe42cc749870d2675bb54b5b5d4",
+  "evidence": "targets/game/reverse/identity_evidence/0060f3c0-living-world-sound.md",
+  "reason": "The thunk table contradicts playSound at 0x0060F3C0 and no other source names the method."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0060f3c0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/LivingWorld/Rva0060F3C0PlaySound.cpp",
+  "old_name": "AudioEventRTS",
+  "new_name": "Rva000B4780AudioEvent",
+  "before_sha256": "f773921dd8e8d77d633ac852e10ba38c29b29fcd7290a4bc68ce0068d47fb35c",
+  "after_sha256": "a7beea90b7ef00917a18efafcf5a75e12d73cfe42cc749870d2675bb54b5b5d4",
+  "evidence": "targets/game/reverse/identity_evidence/0060f3c0-living-world-sound.md",
+  "reason": "The class still derives from AudioEventRTS. The local object uses a caller-local class because the called thin constructor shares its C++ spelling with 0x000B4690."
  }
 ]
