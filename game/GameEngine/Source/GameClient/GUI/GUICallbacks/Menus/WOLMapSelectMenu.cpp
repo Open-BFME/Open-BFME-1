@@ -70,6 +70,126 @@ public:
 };
 
 
+// BFME's GameInfo vtable has two leading slots that are absent from the
+// vendored header, so resetAccepted / resetStartSpots / adjustSlotsForMap sit
+// at 0x18 / 0x1C / 0x20 in retail (witness: ?adjustSlotsForMap@GameInfo@@UAEXXZ
+// pinned at ??_7GameInfo@@6B@ slot 8, and the sibling WOLGameSetupMenu.cpp
+// callback's BfmeTemplateSelectionGameInfo with resetAccepted at 0x18).
+class BfmeMapSelectGameInfo
+{
+public:
+	virtual Int slot000() = 0;
+	virtual Int slot004() = 0;
+	virtual void reset() = 0;
+	virtual void startGame( Int gameID ) = 0;
+	virtual Bool amIHost() const = 0;
+	virtual Int getLocalSlotNum() const = 0;
+	virtual void resetAccepted() = 0;
+	virtual void resetStartSpots() = 0;
+	virtual void adjustSlotsForMap() = 0;
+};
+
+// GameSpyInfo's BFME vtable carries eight more slots than the vendored header,
+// putting setGameOptions at 0xCC; this view is the one the matched sibling
+// WOLGameSetupMenu.cpp already uses.
+class BfmeVirtualGameSpyInfo
+{
+public:
+	virtual void slot000() = 0;
+	virtual void slot004() = 0;
+	virtual void slot008() = 0;
+	virtual void slot00C() = 0;
+	virtual void slot010() = 0;
+	virtual void slot014() = 0;
+	virtual void slot018() = 0;
+	virtual void slot01C() = 0;
+	virtual void slot020() = 0;
+	virtual void slot024() = 0;
+	virtual void slot028() = 0;
+	virtual void slot02C() = 0;
+	virtual void slot030() = 0;
+	virtual void slot034() = 0;
+	virtual void slot038() = 0;
+	virtual void slot03C() = 0;
+	virtual void slot040() = 0;
+	virtual void slot044() = 0;
+	virtual void slot048() = 0;
+	virtual PlayerInfo *findPlayerName( const char *name ) = 0;
+	virtual void slot050() = 0;
+	virtual BuddyInfoMap *getBuddyMap() = 0;
+	virtual void slot058() = 0;
+	virtual void slot05C() = 0;
+	virtual void slot060() = 0;
+	virtual void slot064() = 0;
+	virtual AsciiString getLocalName() = 0;
+	virtual void slot06C() = 0;
+	virtual void slot070() = 0;
+	virtual void slot074() = 0;
+	virtual void slot078() = 0;
+	virtual void slot07C() = 0;
+	virtual void slot080() = 0;
+	virtual void slot084() = 0;
+	virtual void slot088() = 0;
+	virtual void slot08C() = 0;
+	virtual void slot090() = 0;
+	virtual void slot094() = 0;
+	virtual void slot098() = 0;
+	virtual void slot09C() = 0;
+	virtual void slot0A0() = 0;
+	virtual void slot0A4() = 0;
+	virtual void slot0A8() = 0;
+	virtual void slot0AC() = 0;
+	virtual void leaveStagingRoom() = 0;
+	virtual void slot0B4() = 0;
+	virtual void slot0B8() = 0;
+	virtual void slot0BC() = 0;
+	virtual Bool amIHost() = 0;
+	virtual GameSpyStagingRoom *getCurrentStagingRoom() = 0;
+	virtual void slot0C8() = 0;
+	virtual void setGameOptions() = 0;
+	virtual void slot0D0() = 0;
+	virtual void slot0D4() = 0;
+	virtual void slot0D8() = 0;
+	virtual void slot0DC() = 0;
+	virtual void slot0E0() = 0;
+	virtual void slot0E4() = 0;
+	virtual void unregisterTextWindow( GameWindow *window ) = 0;
+	virtual Int addText( UnicodeString message, Color c, GameWindow *win ) = 0;
+	virtual void slot0F0() = 0;
+	virtual void slot0F4() = 0;
+	virtual void slot0F8() = 0;
+	virtual void slot0FC() = 0;
+	virtual void slot100() = 0;
+	virtual void slot104() = 0;
+	virtual void slot108() = 0;
+	virtual void slot10C() = 0;
+	virtual void slot110() = 0;
+	virtual const AsciiString &getPingString() = 0;
+};
+
+class BfmeWOLMapSelectLayout
+{
+public:
+	virtual void slot00() = 0;
+	virtual ~BfmeWOLMapSelectLayout();
+	virtual void slot08() = 0;
+	virtual void slot0C() = 0;
+	virtual void slot10() = 0;
+	virtual void slot14() = 0;
+	virtual void slot18() = 0;
+	virtual void slot1C() = 0;
+	virtual void destroyWindows() = 0;
+};
+
+// ILT 00029CEE -> 00457090 takes four cdecl stack arguments. Its final
+// argument is a pointer to a caller-owned AsciiString temporary, which the
+// caller destroys after return (unlike the ZH by-value API). Same pattern as
+// the matched WOLMapSelectInitialize00503FA0 sibling.
+extern void j_00029cee();
+inline void populateMapListboxByRef(GameWindow *w, bool system, bool multiplayer, const AsciiString &map) {
+ ((void (__cdecl *)(GameWindow*,bool,bool,const AsciiString&))j_00029cee)(w,system,multiplayer,map);
+}
+
 #ifdef _INTERNAL
 // for occasional debugging...
 //#pragma optimize("", off)
@@ -135,7 +255,7 @@ static const char *perPlayerGadgetsToHide[] =
 	//"ButtonStartPosition",
 	NULL // keep this last
 };
-void positionStartSpots( AsciiString mapName, GameWindow *buttonMapStartPositions[], GameWindow *mapWindow);
+void positionStartSpots( AsciiString mapName, GameWindow *buttonMapStartPositions[], GameWindow *mapWindow, GameWindow *extra);
 
 static void showGameSpyGameOptionsUnderlyingGUIElements( Bool show )
 {
@@ -344,7 +464,7 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 		}  // end input
 
 		//---------------------------------------------------------------------------------------------
-		case GLM_DOUBLE_CLICKED:
+		case 0x4015: // BFME GLM_DOUBLE_CLICKED
 			{
 				GameWindow *control = (GameWindow *)mData1;
 				Int controlID = control->winGetWindowId();
@@ -367,7 +487,7 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 
 
 
-			case GLM_SELECTED:
+			case 0x4014: // BFME GLM_SELECTED
 			{
 				
 				GameWindow *control = (GameWindow *)mData1;
@@ -377,7 +497,7 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 					int rowSelected = mData2;
 					if( rowSelected < 0 )
 					{
-						positionStartSpots( AsciiString::TheEmptyString, buttonMapStartPosition, winMapPreview);
+						positionStartSpots( AsciiString::TheEmptyString, buttonMapStartPosition, winMapPreview, NULL);
 //						winMapPreview->winClearStatus(WIN_STATUS_IMAGE);
 						break;
 					}
@@ -405,7 +525,7 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 					{
 						winMapPreview->winClearStatus(WIN_STATUS_IMAGE);
 					}
-					positionStartSpots( asciiMap, buttonMapStartPosition, winMapPreview);
+					positionStartSpots( asciiMap, buttonMapStartPosition, winMapPreview, NULL);
 				}
 				break;
 			}
@@ -419,8 +539,8 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 			{
 				showGameSpyGameOptionsUnderlyingGUIElements( TRUE );
 
-				WOLMapSelectLayout->destroyWindows();
-				WOLMapSelectLayout->deleteInstance();
+				((BfmeWOLMapSelectLayout *)WOLMapSelectLayout)->destroyWindows();
+				delete (BfmeWOLMapSelectLayout *)WOLMapSelectLayout;
 				WOLMapSelectLayout = NULL;
 				WOLPositionStartSpots();
 			}  // end if
@@ -428,7 +548,7 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 			{
 				if (TheMapCache)
 					TheMapCache->updateCache();
-				populateMapListbox( mapList, TRUE, TRUE, TheGameSpyGame->getMap() );
+				populateMapListboxByRef( mapList, TRUE, TRUE, reinterpret_cast<GameInfo *>(TheGameSpyGame)->getMap() );
 				CustomMatchPreferences pref;
 				pref.setUsesSystemMapDir(TRUE);
 				pref.write();
@@ -437,7 +557,7 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 			{
 				if (TheMapCache)
 					TheMapCache->updateCache();
-				populateMapListbox( mapList, FALSE, TRUE, TheGameSpyGame->getMap() );
+				populateMapListboxByRef( mapList, FALSE, TRUE, reinterpret_cast<GameInfo *>(TheGameSpyGame)->getMap() );
 				CustomMatchPreferences pref;
 				pref.setUsesSystemMapDir(FALSE);
 				pref.write();
@@ -467,24 +587,25 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 						asciiMap.translate( map );
 					TheGameSpyGame->setMap(asciiMap);
 					asciiMap.toLower();
-					std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(asciiMap);
-					if (it != TheMapCache->end())
+					MapCache *cache = TheMapCache;
+					std::map<AsciiString, MapMetaData>::iterator it = cache->find(asciiMap);
+					if (it != cache->end())
 					{
 						TheGameSpyGame->getGameSpySlot(0)->setMapAvailability(TRUE);
 						TheGameSpyGame->setMapCRC( it->second.m_CRC );
 						TheGameSpyGame->setMapSize( it->second.m_filesize );
 					}
 
-					TheGameSpyGame->adjustSlotsForMap(); // BGC- adjust the slots for the new map.
-					TheGameSpyGame->resetAccepted();
-					TheGameSpyGame->resetStartSpots();
-					TheGameSpyInfo->setGameOptions();
+					((BfmeMapSelectGameInfo *)TheGameSpyGame)->adjustSlotsForMap(); // BGC- adjust the slots for the new map.
+					((BfmeMapSelectGameInfo *)TheGameSpyGame)->resetAccepted();
+					((BfmeMapSelectGameInfo *)TheGameSpyGame)->resetStartSpots();
+					((BfmeVirtualGameSpyInfo *)TheGameSpyInfo)->setGameOptions();
 
 					WOLDisplaySlotList();
 					WOLDisplayGameOptions();
 
-					WOLMapSelectLayout->destroyWindows();
-					WOLMapSelectLayout->deleteInstance();
+					((BfmeWOLMapSelectLayout *)WOLMapSelectLayout)->destroyWindows();
+					delete (BfmeWOLMapSelectLayout *)WOLMapSelectLayout;
 					WOLMapSelectLayout = NULL;
 
 					showGameSpyGameOptionsUnderlyingGUIElements( TRUE );
