@@ -1,18 +1,14 @@
 // ?render@Rva00934940Renderer@@QAEXXZ
-// partial score=0.479763199226773 date=2026-09-27
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /I. /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Oy
-// Anonymous batched renderer at RVA 0x00934940, full extent 8277 bytes.
-// The matched Render2DClass::Reset at 0x00934820 independently witnesses this
-// physical owner; Render2DClass::Render is a distinct body at 0x00933E50.
-// Keep this member address-derived. The seven batch lists hold linked vertex
-// records whose index ranges are copied before the texture/stencil draw pass.
-// Bank only: 8275 emitted bytes, 4304 probe-masked differing positions, score
-// 0.479763199226773 after the two-byte extent penalty; normalized shape .992.
-// See targets/game/reverse/identity_evidence/00934940-batched-renderer.md.
+// Batched 2D renderer, retail 0x00934940 (8,277 bytes). It copies the vertices,
+// flattens the seven index lists of every batch into one dynamic index buffer
+// and draws each non-empty list with its own shader, texture and stencil state.
+// Render2DClass::Reset (0x00934820) works on the same object and is called last;
+// Render2DClass::Render is another function, so the name keeps the address. See
+// targets/game/reverse/identity_evidence/00934940-batched-renderer.md.
 // stlport
 #define Matrix4x4 Matrix4
 #include "winbase_shim.h"
-#include "game/Libraries/Source/WWVegas/WW3D2/render2d.h"
 #include "game/Libraries/Source/WWVegas/WW3D2/vertmaterial.h"
 #include "game/Libraries/Source/WWVegas/WW3D2/shader.h"
 #include "wwdebug.h"
@@ -22,6 +18,9 @@
 #include "game/Libraries/Source/WWVegas/WW3D2/dx8vertexbuffer.h"
 #include "game/Libraries/Source/WWVegas/WW3D2/dx8indexbuffer.h"
 #include "game/Libraries/Source/WWVegas/WW3D2/dx8fvf.h"
+
+// BFME's Reset is not virtual; the vendored header's is.
+class Render2DClass { public: void Reset(); };
 
 class BoxDynamicVBAccessClass
 {
@@ -69,10 +68,15 @@ struct Rva00934940Resolution : DX8Wrapper {
  using DX8Wrapper::Get_Device_Resolution_Height;
 };
 extern int g_bfmeFirstEB, g_bfmeSecondEB, g_bfmeThirdEB, g_bfmeFourthEB, g_bfmeFifthEB;
-extern unsigned Rva012D7180;
-struct Rva00934940RawArray {
- void *Data; int Size, m_count, GrowthStep;
+extern int g_bfmeBlendSrc;
+// An index past the end selects the first element.
+template<class T> struct Rva00934940RawArray {
+ T *Data; int Size, m_count, GrowthStep;
  int Count() const { return m_count; }
+ T &operator[](unsigned n) {
+  if(n>=(unsigned)m_count)return Data[0];
+  return Data[n];
+ }
 };
 
 // Scoped copy of the canonical state-cache operation. BFME's aligned device
@@ -125,26 +129,17 @@ struct Rva00934940Batch {
 struct Rva00934940View {
  unsigned Shader;
  float CoordinateScale[2],CoordinateOffset[2];
- Rva00934940RawArray Vertices,Indices;
+ Rva00934940RawArray<Rva00934940Vertex> Vertices;
+ Rva00934940RawArray<unsigned short> Indices;
  DynamicVectorClass<Rva00934940Batch> Batches;
  TextureBaseClass *Texture;
  int CurrentBatch;
  bool IsDirty;
- Rva00934940Vertex *GetVertex(unsigned n) {
-  if(n>=(unsigned)Vertices.Count())return (Rva00934940Vertex*)Vertices.Data;
-  return (Rva00934940Vertex*)Vertices.Data+n;
- }
- unsigned short *GetIndex(unsigned n) {
-  if(n>=(unsigned)Indices.Count())return (unsigned short*)Indices.Data;
-  return (unsigned short*)Indices.Data+n;
- }
-
 };
-class Rva00934940Renderer {public:void render();};
+class Rva00934940Renderer : public Rva00934940View { public: void render(); };
 void Rva00934940Renderer::render()
 {
- Rva00934940View *self=reinterpret_cast<Rva00934940View*>(this);
- if(!self->Vertices.Count())return;
+ if(!Vertices.Count())return;
  Matrix4 view,proj;
  Matrix4 identity(true);
  DX8Wrapper::Get_Transform(D3DTS_VIEW,view);
@@ -161,23 +156,23 @@ void Rva00934940Renderer::render()
  DX8Wrapper::Set_World_Identity();
  DX8Wrapper::Set_View_Identity();
  DX8Wrapper::Set_Transform(D3DTS_PROJECTION,identity);
- BoxDynamicVBAccessClass vb(BUFFER_TYPE_DYNAMIC_DX8,5,self->Vertices.Count(),0);
- DynamicIBAccessClass ib(BUFFER_TYPE_DYNAMIC_DX8,self->Indices.Count());
+ BoxDynamicVBAccessClass vb(BUFFER_TYPE_DYNAMIC_DX8,5,Vertices.Count(),0);
+ DynamicIBAccessClass ib(BUFFER_TYPE_DYNAMIC_DX8,Indices.Count());
  {
   BoxDynamicVBAccessClass::WriteLockClass vertices(&vb);
-  memcpy(vertices.Get_Formatted_Vertex_Array(),self->Vertices.Data,self->Vertices.Count()*44);
+  memcpy(vertices.Get_Formatted_Vertex_Array(),&Vertices[0],Vertices.Count()*sizeof(Rva00934940Vertex));
   DynamicIBAccessClass::WriteLockClass indices(&ib);
   unsigned short *output=indices.Get_Index_Array();
-  for(unsigned batch=0;batch<(unsigned)self->Batches.Count();++batch){
-   Rva00934940Batch &b=self->Batches[batch];
+  for(unsigned batch=0;batch<(unsigned)Batches.Count();++batch){
+   Rva00934940Batch &b=Batches[batch];
    BoxSetTexture(0,b.Texture);
    for(unsigned kind=0;kind<7;++kind){
     if(b.Head[kind]>=0){
-     Rva00934940Vertex *v=self->GetVertex(b.Head[kind]);
+     Rva00934940Vertex *v=&Vertices[b.Head[kind]];
      while(v){
-      memcpy(output,self->GetIndex(v->FirstIndex),v->IndexCount*2);
+      memcpy(output,&Indices[v->FirstIndex],v->IndexCount*2);
       output+=v->IndexCount;
-      v=v->Next?self->GetVertex(v->Next):NULL;
+      v=v->Next?&Vertices[v->Next]:NULL;
      }
     }
    }
@@ -187,8 +182,8 @@ void Rva00934940Renderer::render()
  DX8Wrapper::Set_Index_Buffer(ib,0);
  bool changed=false;
  int startIndex=0;
- for(unsigned batch=0;batch<(unsigned)self->Batches.Count();++batch){
-  Rva00934940Batch &b=self->Batches[batch];
+ for(unsigned batch=0;batch<(unsigned)Batches.Count();++batch){
+  Rva00934940Batch &b=Batches[batch];
   BoxSetTexture(0,b.Texture);
   for(unsigned kind=0;kind<7;++kind){
    if(b.Head[kind]<0)continue;
@@ -203,10 +198,9 @@ void Rva00934940Renderer::render()
     }
     ShaderClass::Invalidate();
    }
-   unsigned depth=(g_bfmeFirstEB&0xffffe703)|0x22302;
    unsigned blend=((g_bfmeFourthEB<<9)|g_bfmeFifthEB)<<5;
-   unsigned compare=g_bfmeThirdEB&0xffff3f1f;
-   blend|=compare;blend&=0xfffff8ff;depth<<=3;blend|=depth;
+   blend|=g_bfmeThirdEB&0xffff3f1f;blend&=0xfffff8ff;
+   blend|=((g_bfmeFirstEB&0xffffe703)|0x22302)<<3;
    if(!b.Texture)blend&=0xfffeffff;
    if(kind==5)blend=(blend&0xfff7ffff)|0x40000;
    else blend&=0xfff3ffff;
@@ -224,12 +218,7 @@ void Rva00934940Renderer::render()
    }else if(kind==3 || kind==4){
     changed=true;
     DX8Wrapper::Apply_Render_State_Changes();
-    if(!CapsView()->rvaField272 || CapsView()->rvaField278<3){
-     DX8Wrapper::Set_DX8_Render_State(D3DRS_TEXTUREFACTOR,0x60606060);
-     Rva00934940DX8::Set_DX8_Texture_Stage_State(0,D3DTSS_COLORARG1,D3DTA_TEXTURE);
-     Rva00934940DX8::Set_DX8_Texture_Stage_State(0,D3DTSS_COLORARG2,D3DTA_TFACTOR);
-     Rva00934940DX8::Set_DX8_Texture_Stage_State(0,D3DTSS_COLOROP,D3DTOP_MODULATE);
-    }else{
+    if(CapsView()->rvaField272 && CapsView()->rvaField278>=3){
      BoxSetTexture(1,b.Texture);BoxSetTexture(2,b.Texture);
      DX8Wrapper::Set_DX8_Render_State(D3DRS_TEXTUREFACTOR,0x8092A587);
      Rva00934940DX8::Set_DX8_Texture_Stage_State(0,D3DTSS_COLORARG0,D3DTA_TFACTOR|D3DTA_ALPHAREPLICATE);
@@ -247,24 +236,29 @@ void Rva00934940Renderer::render()
      Rva00934940DX8::Set_DX8_Texture_Stage_State(2,D3DTSS_ALPHAOP,D3DTOP_MODULATE);
      Rva00934940DX8::Set_DX8_Texture_Stage_State(3,D3DTSS_COLOROP,D3DTOP_DISABLE);
      Rva00934940DX8::Set_DX8_Texture_Stage_State(3,D3DTSS_ALPHAOP,D3DTOP_DISABLE);
+    }else{
+     DX8Wrapper::Set_DX8_Render_State(D3DRS_TEXTUREFACTOR,0x60606060);
+     Rva00934940DX8::Set_DX8_Texture_Stage_State(0,D3DTSS_COLORARG1,D3DTA_TEXTURE);
+     Rva00934940DX8::Set_DX8_Texture_Stage_State(0,D3DTSS_COLORARG2,D3DTA_TFACTOR);
+     Rva00934940DX8::Set_DX8_Texture_Stage_State(0,D3DTSS_COLOROP,D3DTOP_MODULATE);
     }
    }
    if(g_bfmeSecondEB){
     DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILENABLE,TRUE);
-    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILREF,Rva012D7180);
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILREF,g_bfmeBlendSrc);
     DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILMASK,0xffffffff);
     DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILWRITEMASK,0xffffffff);
-    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILPASS,D3DSTENCILOP_KEEP);
     DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILZFAIL,D3DSTENCILOP_KEEP);
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILFAIL,D3DSTENCILOP_KEEP);
     if(g_bfmeSecondEB==2){
      DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILFUNC,D3DCMP_ALWAYS);
-     DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILFAIL,D3DSTENCILOP_REPLACE);
+     DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILPASS,D3DSTENCILOP_REPLACE);
     }else if(g_bfmeSecondEB==1){
      DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILFUNC,D3DCMP_EQUAL);
-     DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILFAIL,D3DSTENCILOP_KEEP);
+     DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILPASS,D3DSTENCILOP_KEEP);
     }
    }
-   DX8Wrapper::Draw_Triangles(startIndex,b.IndexCount[kind]/3,0,self->Vertices.Count());
+   DX8Wrapper::Draw_Triangles(startIndex,b.IndexCount[kind]/3,0,Vertices.Count());
    startIndex+=b.IndexCount[kind];
   }
  }
@@ -282,5 +276,5 @@ void Rva00934940Renderer::render()
   ShaderClass::Invalidate();
  }
  if(g_bfmeSecondEB)DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILENABLE,FALSE);
- reinterpret_cast<Render2DClass*>(this)->Render2DClass::Reset();
+ reinterpret_cast<Render2DClass*>(this)->Reset();
 }
