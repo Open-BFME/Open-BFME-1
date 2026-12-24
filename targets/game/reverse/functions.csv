@@ -37454,7 +37454,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0056c670@@YAXXZ,,0x0056C670,219,game/gen_asm/d_0056a2f0.asm,matched,gen-dump;ghidra=FUN_0096c670
 ?d_0056c7a0@@YAXXZ,,0x0056C7A0,220,game/gen_asm/d_0056a2f0.asm,matched,gen-dump;ghidra=FUN_0096c7a0
 ?d_00572400@@YAXXZ,,0x00572400,1,game/GameEngine/Source/Common/Rva00572400Noop.cpp,matched,opaque address-derived body with proven ret boundary
-?d_00575b70@@YAXXZ,,0x00575B70,3413,game/gen_asm/d_00499050.asm,matched,gen-dump;carved start=rel32-call/jmp;ghidra-start end=ret+int3 callers=1;ghidra=FUN_00975b70
 ?d_005805a0@@YAXXZ,,0x005805A0,1,game/GameEngine/Source/Common/Rva005805A0Noop.cpp,matched,carved one-byte ret body with no proven owner so address-derived name preserves identity
 ?d_005805b0@@YAXXZ,,0x005805B0,1,game/GameEngine/Source/Common/Rva005805B0Noop.cpp,matched,carved one-byte ret body with no proven owner
 ?d_005850b0@@YAXXZ,,0x005850B0,1,game/GameEngine/Source/Common/Rva005850B0.cpp,matched,carved one-byte ret body; ret plus int3 boundary; address-derived identity
@@ -173476,3 +173475,4 @@ _WinMain@16,,0x000600F0,1362,game/Main/WinMain.cpp,matched,program entry; crtexe
 ?fill@BfmeShadowBufferEntry@@QAEXPAE@Z,,0x007C1F30,1089,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/BfmeVolumetricShadowBufferEntryRender.cpp,matched,shadow volume light facing flags per triangle; render sibling 0x007C2490 in the same file;model=claude-opus-5-6;host=vm
 ?rva006A20D0@MilesAudioManager@@QAE_NIPAX0@Z,,0x006A20D0,1323,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006A20D0.cpp,matched,resolve an audio handle to its event and playing audio; thunk 0x00008549; refcounted assignment 0x00696810;model=claude-opus-5-6;host=vm
 ?rva00595e60@AptPalantirHeroSelector@@QAEXXZ,,0x00595E60,1350,game/GameEngine/Source/Common/Rva0058D770Rank.cpp,matched,per-frame update of the palantir hero buttons; owner from the constructor at 0x00595AC0;model=claude-opus-5-6;host=vm
+?_bfme_populateSinglePlayer@BfmeAptScreenScoreScreen@@QAEXXZ,,0x00575B70,3413,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptScoreScreenPopulateSinglePlayer.cpp,matched,single player score screen; ea-name-disputed=the retail thunk order (ilt_oracle.py) contradicts AptScoreScreen::CollectGameData in every decoration tried and the matched _bfme_showScoreScreen caller pins this name through ILT 0x0003D08C;model=claude-opus-5-6;host=vm
