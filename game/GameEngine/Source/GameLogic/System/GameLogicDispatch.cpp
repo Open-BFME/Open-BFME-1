@@ -231,7 +231,7 @@ void GameLogic::clearGameData( Bool showScoreScreen )
   * appropriate objects.
 	* @todo Rename this to "CommandProcessor", or similiar. */
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/System/GameLogicMessageDispatcherThunk.cpp
+// byte-exact reconstruction: game/GameEngine/Source/GameLogic/System/GameLogicLogicMessageDispatcher.cpp
 // ?logicMessageDispatcher@GameLogic@@ present-unmatched
 void GameLogic::logicMessageDispatcher( GameMessage *msg, void *userData )
 {
