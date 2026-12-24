@@ -37968,7 +37968,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_008cc690@@YAXXZ,,0x008CC690,687,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccc690
 ?d_008cc940@@YAXXZ,,0x008CC940,917,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccc940
 ?d_008cde50@@YAXXZ,,0x008CDE50,907,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccde50
-?d_008cf030@@YAXXZ,,0x008CF030,380,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccf030
 ?d_008cf5a0@@YAXXZ,,0x008CF5A0,408,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00ccf5a0
 ?d_008d0080@@YAXXZ,,0x008D0080,2566,game/gen_asm/d_00882630.asm,matched,gen-dump;carved start=ghidra-start end=ret+int3 callers=0;ghidra=FUN_00cd0080
 ?d_008d0f10@@YAXXZ,,0x008D0F10,1579,game/gen_asm/d_008cb600.asm,matched,gen-dump;ghidra=FUN_00cd0f10
@@ -173471,3 +173470,4 @@ uw_00c4c461,,0x00C4C461,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3D
 ?get_deformed_vertices@MeshGeometryClass@@IAEXPAVVector3@@PBVHTreeClass@@@Z,,0x00925860,1199,game/Libraries/Source/WWVegas/WW3D2/MeshGeometryDeformedPositions.cpp,matched,MeshGeometryClass::get_deformed_vertices with positions only; runs over bone links and percent weights; body ends in ret 8 at 0x00925D0C;model=claude-opus-5-6;host=vm
 ?unlinkAfterQuery@BfmeQuery1279@@QAEXPAUBfmeQueryNode1279@@@Z,,0x008BD760,71,game/Libraries/Source/Apt/Rva008BD760UnlinkAfterQuery.cpp,matched,Apt display list: query a node by key then unlink it from its prev and next links;model=claude-opus-5-6;host=vm
 ?sMethod_shift@AptArray@@SAPAVAptValue@@PAV2@H@Z,,0x008B9080,107,game/Libraries/Source/Apt/AptArrayShift.cpp,matched,Apt script array shift: takes the first element off and moves the rest down; BFME 2 matched function of the same name;model=claude-opus-5-6;host=vm
+?_FunctionAptActionImplementsOp@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z,,0x008CF030,380,game/Libraries/Source/EA/Apt/AptActionInterpreterImplementsOp.cpp,matched,Apt implements instruction; opcode table 0x012D5A68 index 44 holds this address and BFME 2 lists ImplementsOp there;model=claude-opus-5-6;host=vm
