@@ -285,7 +285,7 @@ static __forceinline Rva008A9B00 *&rva01338478FreeHead()
 	return *(Rva008A9B00 **)&g_rva01338478NodeHead;
 }
 
-extern void __cdecl d_0089abc0();
+extern void __cdecl Rva0089ABC0RegisterBuiltins();
 
 // value callbacks installed at BfmeA1029+0x20
 extern void __cdecl d_008c64c0();
@@ -414,7 +414,7 @@ void Rva0089BBF0InitGlobals()
 	((Rva0089BBF0Notify *)g_Va013379F0)->notify();
 
 	g_Rva01337A28Index = (void *)0;
-	d_0089abc0();
+	Rva0089ABC0RegisterBuiltins();
 
 	g_Va013379CC.m_mul[0] = 1.0f;
 	g_Va013379CC.m_mul[1] = 1.0f;

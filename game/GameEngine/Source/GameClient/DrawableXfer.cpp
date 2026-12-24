@@ -32,7 +32,13 @@ public:
 	char *text;
 	int tag;
 };
-#define invalidData() throw XferException(5,0)
+// `throw XferException(5,0)` would emit a second name for retail's ThrowInfo at
+// 0x011DFE5C, which the ledger owns as ?g_guardTargetTypeThrowInfo@@3HA; the three
+// sites spell the throw the way PlayerListXfer.cpp and GameLogicDoXfer.cpp do.
+extern int g_guardTargetTypeThrowInfo;
+extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
+struct DrawableXferErrorStorage { char *text; int tag; };
+#define invalidData() {DrawableXferErrorStorage error;((XferException *)&error)->XferException::XferException(5,0);_CxxThrowException(&error,&g_guardTargetTypeThrowInfo);}
 extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char*,const char*);
 extern "C" unsigned __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
@@ -278,7 +284,7 @@ void Drawable::xfer(Xfer *x)
 #define B(O) *x==field<bool>(p,O);
  *x==m_4c; *x==m_50; *x==m_54; *x==m_58; *x==m_5c; *x==m_60; *x==m_64; *x==m_68; *x==m_6c; *x==m_74; *x==m_70; *x==m_350; *x==m_78; *x==m_7c; *x==m_80; *x==m_2b0;
  ObjectID oid=m_9c?m_9c->getID():RvaInvalidID;Rva0010C3C0((MidVirtualSlot90Receiver*)x,&oid);
- if(x->IsLoading()){if(m_9c){if(oid!=m_9c->getID())invalidData();}else if(oid)invalidData();}
+ if(x->IsLoading()){if(m_9c){if(oid!=m_9c->getID())invalidData()}else if(oid)invalidData()}
  *x==m_b0; *x==m_b4; *x==m_b8; x->XferRawBytes(p+0xc4,4);*x==m_c8; *x==m_cc; *x==m_dc;
  bool loco=m_d8!=0;*x==loco;
  if(loco){if(x->IsLoading()&&!m_d8)m_d8=new DrawableLocoInfo;
@@ -303,7 +309,7 @@ void Drawable::xfer(Xfer *x)
  }else{
   if(m_280)full->rva00410f10()->clear();
   for(int i=0;i<icons;++i){*x==indexName;int index=rvaIconIndex(indexName.str());
-   *x==keep;full->rva00410f10()->keep[index]=keep;*x==templateName;Anim2DTemplate*t=TheAnim2DCollection->findTemplate(templateName);if(!t)invalidData();
+   *x==keep;full->rva00410f10()->keep[index]=keep;*x==templateName;Anim2DTemplate*t=TheAnim2DCollection->findTemplate(templateName);if(!t)invalidData()
    full->rva00410f10()->icon[index]=new Anim2D(t,TheAnim2DCollection);x->operator==(*reinterpret_cast<Snapshot*>(full->rva00410f10()->icon[index]));
   }
  }
