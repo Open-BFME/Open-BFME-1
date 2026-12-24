@@ -67,10 +67,7 @@ Bool LANGameSlot::isUser( LANPlayer *user )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANGameInfoSlotLookup.cpp
-Bool LANGameSlot::isUser( UnicodeString userName )
-{
-	return (m_state == SLOT_PLAYER && !userName.compareNoCase(getName()));
-}
+// ?isUser@LANGameSlot@@QAE_NVUnicodeString@@@Z: retail body 0x0068E8D0 lives in game/GameEngine/Source/GameNetwork/LANGameInfoSlotLookup.cpp; the Zero Hour body here was a second strong definition.
 
 // The retail body is owned by game/GameEngine/Source/GameNetwork/LANGameInfoBodies.cpp.
 // Single-identity split; the merged TU reproduces retail (0x0068D340).
@@ -90,21 +87,7 @@ LANGameInfo::LANGameInfo()
 	setLocalIP(TheLAN->GetLocalIP());
 }
 
-// ?setSlot@LANGameInfo@@QAEXHVLANGameSlot@@@Z present-unmatched
-void LANGameInfo::setSlot( Int slotNum, LANGameSlot slotInfo )
-{
-	DEBUG_ASSERTCRASH( slotNum >= 0 && slotNum < MAX_SLOTS, ("LANGameInfo::setSlot - Invalid slot number"));
-	if (slotNum < 0 || slotNum >= MAX_SLOTS)
-		return;
-
-	m_LANSlot[slotNum] = slotInfo;
-	
-	if (slotNum == 0)
-	{
-		m_LANSlot[slotNum].setAccept();
-		m_LANSlot[slotNum].setMapAvailability(true);
-	}
-}
+// ?setSlot@LANGameInfo@@QAEXHVLANGameSlot@@@Z: retail body 0x0068EA70 lives in game/GameEngine/Source/GameNetwork/LANGameInfoBodies.cpp; the Zero Hour body here was a second strong definition.
 
 // ?getLANSlot@LANGameInfo@@QAEPAVLANGameSlot@@H@Z present-unmatched
 LANGameSlot* LANGameInfo::getLANSlot( Int slotNum )
@@ -143,21 +126,7 @@ Int LANGameInfo::getLocalSlotNum( void ) const
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANGameInfoSlotLookup.cpp
-// ?getSlotNum@LANGameInfo@@QAEHVUnicodeString@@@Z present-unmatched
-Int LANGameInfo::getSlotNum( UnicodeString userName )
-{
-	DEBUG_ASSERTCRASH(m_inGame, ("Looking for game slot while not in game"));
-	if (!m_inGame)
-		return -1;
-
-	for (Int i=0; i<MAX_SLOTS; ++i)
-	{
-		LANGameSlot *slot = getLANSlot(i);
-		if (slot->isUser( userName ))
-			return i;
-	}
-	return -1;
-}
+// ?getSlotNum@LANGameInfo@@QAEHVUnicodeString@@@Z: retail body 0x0068EB10 lives in game/GameEngine/Source/GameNetwork/LANGameInfoSlotLookup.cpp; the Zero Hour body here was a second strong definition.
 
 // ?amIHost@LANGameInfo@@QAE_NXZ present-unmatched
 Bool LANGameInfo::amIHost( void )

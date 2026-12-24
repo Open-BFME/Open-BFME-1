@@ -250,10 +250,16 @@ Int SidesInfo::removeFromBuildList(BuildListInfo *pBuildList)
  SidesList - Constructor.
 */
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Map/SidesListCtorThunk.cpp
-// ??0SidesList@@QAE@XZ present-unmatched
-SidesList::SidesList(void) : m_numSides(0), m_numSkirmishSides(0)
+// ??0SidesList@@QAE@XZ: retail body 0x0019EA80 lives in game/GameEngine/Source/GameLogic/Map/SidesListCtorThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body anchored the SidesList vtable here, which emits the inline rows init and update; a derived
+// class that inherits those slots keeps them emitted.
+class SidesListVtableForce : public SidesList
 {
-}
+public:
+	SidesListVtableForce() { }
+};
+// ?forceSidesListVtableRows@@YAPAVSidesList@@XZ absent-from-retail
+SidesList *forceSidesListVtableRows() { return ::new SidesListVtableForce; }
 
 /**
  SidesList - Destructor - 

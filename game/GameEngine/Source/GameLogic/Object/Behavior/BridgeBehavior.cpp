@@ -60,29 +60,15 @@
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorModuleDataCtorThunk.cpp
-// ??0BridgeBehaviorModuleData@@QAE@XZ present-unmatched
-BridgeBehaviorModuleData::BridgeBehaviorModuleData( void )
-{
-
-	m_lateralScaffoldSpeed = 1.0f;
-	m_verticalScaffoldSpeed = 1.0f;
-
-}  // end BridgeBehaviorModuleData
+// ??0BridgeBehaviorModuleData@@QAE@XZ: retail body 0x001F53A0 lives in game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorModuleDataCtorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/BridgeBehaviorModuleDataDestructorThunk.cpp
-// ??1BridgeBehaviorModuleData@@UAE@XZ present-unmatched
-BridgeBehaviorModuleData::~BridgeBehaviorModuleData( void )
-{
-
-	// clear the fx list
-	m_fx.clear();
-
-	// clear the ocl list
-	m_ocl.clear();
-
-}  // end ~BridgeBehaviorModuleData
+// ??1BridgeBehaviorModuleData@@UAE@XZ: retail body 0x001F5440 lives in game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorModuleDataDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only user of the class vftable here; the implicit copy
+// constructor keeps it, and with it the scalar deleting destructor row, emitted.
+// ?forceBridgeBehaviorModuleDataVftable@@YAXPAXABVBridgeBehaviorModuleData@@@Z absent-from-retail
+void forceBridgeBehaviorModuleDataVftable( void *place, const BridgeBehaviorModuleData &other ) { ::new (place) BridgeBehaviorModuleData( other ); }
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
@@ -422,88 +408,12 @@ ObjectID BridgeBehavior::getTowerID( BridgeTowerType towerType )
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorOnHealing.cpp
-// ?onDamage@BridgeBehavior@@UAEXPAVDamageInfo@@@Z present-unmatched
-void BridgeBehavior::onDamage( DamageInfo *damageInfo )
-{
-
-	//
-	// get our body info so we now how much damage percent is being done to us ... we need this
-	// so that we can propagate the same damage percentage amont the towers and the bridge
-	//
-	BodyModuleInterface *body = getObject()->getBodyModule();
-	Real damagePercentage = damageInfo->in.m_amount / body->getMaxHealth();
-
-	//
-	// if the damage didn't come from a bridge tower, then we must propagate this damage
-	// to all our towers
-	//
-	Object *source = TheGameLogic->findObjectByID( damageInfo->in.m_sourceID );
-	if( source == NULL || source->isKindOf( KINDOF_BRIDGE_TOWER ) == FALSE )
-	{
-		Object *tower;
-
-		for( Int i = 0; i < BRIDGE_MAX_TOWERS; i++ )
-		{
-
-			tower = TheGameLogic->findObjectByID( getTowerID( (BridgeTowerType)i ) );
-			if( tower )
-			{
-				BodyModuleInterface *towerBody = tower->getBodyModule();
-				DamageInfo towerDamage;
-
-				towerDamage.in.m_amount = damagePercentage * towerBody->getMaxHealth();
-				towerDamage.in.m_sourceID = getObject()->getID();  // we're now the source
-				towerDamage.in.m_damageType = damageInfo->in.m_damageType;
-				towerDamage.in.m_deathType = damageInfo->in.m_deathType;
-				tower->attemptDamage( &towerDamage );
-
-			}  // end if
-
-		}  // end for i
-
-	}  // end if
-
-}  // end onDamage
+// ?onDamage@BridgeBehavior@@UAEXPAVDamageInfo@@@Z: retail body 0x001F4CC0 lives in game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorOnHealing.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorOnHealing.cpp
-// ?onHealing@BridgeBehavior@@UAEXPAVDamageInfo@@@Z present-unmatched
-void BridgeBehavior::onHealing( DamageInfo *damageInfo )
-{
-
-	//
-	// get our body info so we now how much healing percent is being done to us ... we need this
-	// so that we can propagate the same healing percentage amont the towers and the bridge
-	//
-	BodyModuleInterface *body = getObject()->getBodyModule();
-	Real healingPercentage = damageInfo->in.m_amount / body->getMaxHealth();
-
-	//
-	// if the healing didn't come from a bridge tower, then we must propagate this healing
-	// to all our towers
-	//
-	Object *source = TheGameLogic->findObjectByID( damageInfo->in.m_sourceID );
-	if( source == NULL || source->isKindOf( KINDOF_BRIDGE_TOWER ) == FALSE )
-	{
-		Object *tower;
-
-		for( Int i = 0; i < BRIDGE_MAX_TOWERS; i++ )
-		{
-
-			tower = TheGameLogic->findObjectByID( getTowerID( (BridgeTowerType)i ) );
-			if( tower )
-			{
-				BodyModuleInterface *towerBody = tower->getBodyModule();
-				tower->attemptHealing(healingPercentage * towerBody->getMaxHealth(), getObject());
-
-			}  // end if
-
-		}  // end for i
-
-	}  // end if
-
-}  // end onHealing
+// ?onHealing@BridgeBehavior@@UAEXPAVDamageInfo@@@Z: retail body 0x001F4E20 lives in game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorOnHealing.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Pick a random surface spot on the bridge surface */
@@ -621,99 +531,7 @@ void BridgeBehavior::doAreaEffects( TerrainRoadType *bridgeTemplate,
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// ?onBodyDamageStateChange@BridgeBehavior@@UAEXPBVDamageInfo@@W4BodyDamageType@@1@Z present-unmatched
-void BridgeBehavior::onBodyDamageStateChange( const DamageInfo* damageInfo, 
-																							BodyDamageType oldState, 
-																							BodyDamageType newState )
-{
-
-	//
-	// check for coming back from the dead, if our new state is not the rubble state, we can't
-	// possibly be dead
-	//
-	if( newState != BODY_RUBBLE )
-		m_deathFrame = 0;
-
-	// first resolve any fx stuff if we need to 
-	if( m_fxResolved == FALSE )
-		resolveFX();
-
-	// sanity
-	if( m_fxResolved == FALSE )
-		return;
-
-	// sanity
-	DEBUG_ASSERTCRASH( oldState != newState, ("BridgeBehavior::onBodyDamageStateChange - oldState and newState should be different if this is getting called\n") );
-
-	Object *us = getObject();
-	Bridge *bridge = TheTerrainLogic->findBridgeAt( us->getPosition() );
-
-	// sanity
-	if( bridge == NULL )
-	{
-
-		DEBUG_CRASH(( "BridgeBehavior - Unable to find bridge\n" ));
-		return;
-
-	}  // end if
-
-	// get the bridge template name
-	AsciiString bridgeTemplateName = bridge->getBridgeTemplateName();
-
-	// find the bridge template
-	TerrainRoadType *bridgeTemplate = TheTerrainRoads->findBridge( bridgeTemplateName );
-
-	// sanity
-	DEBUG_ASSERTCRASH( bridgeTemplate, ("BridgeBehavior: Unable to find bridge template '%s' in bridge object '%s'\n",	
-																		 bridgeTemplateName,
-																		 us->getTemplate()->getName().str()) );
-
-	//
-	// given the old state and the new state, did we get worse (damaged) or did
-	// we get better (repaired)?
-	//
-	Bool gotRepaired = IS_CONDITION_WORSE( oldState, newState );
-
-	// get the effect data
-	AsciiString soundString;
-	AsciiString oclString[ MAX_BRIDGE_BODY_FX ];
-	AsciiString fxString[ MAX_BRIDGE_BODY_FX ];
-	if( gotRepaired )
-	{
-
-		// play the sound
-		TheAudio->addAudioEvent( &m_repairToSound[ newState ] );
-
-		for( Int i = 0; i < MAX_BRIDGE_BODY_FX; i++ )
-			doAreaEffects( bridgeTemplate, bridge, m_repairToOCL[ newState ][ i ], m_repairToFX[ newState ][ i ] );
-
-	}  // end if
-	else
-	{
-
-		// play the sound
-		TheAudio->addAudioEvent( &m_damageToSound[ newState ] );
-
-		for( Int i = 0; i < MAX_BRIDGE_BODY_FX; i++ )
-			doAreaEffects( bridgeTemplate, bridge, m_damageToOCL[ newState ][ i ], m_damageToFX[ newState ][ i ] );
-
-	}  // end else
-
-	// update bridge damage states
-	///@todo this should be re-written, there no need for this looping bridge examination
-	TheTerrainLogic->updateBridgeDamageStates();
-
-	//
-	// for the local player, if this bridge has switched from rubble, to usable, or from
-	// usable to rubble, we should reflect the change on the radar.  note that we
-	// request that the radar queue a refresh sometime in the future because it keeps
-	// track of how often we makes requests to do a refresh and doesn't do them too 
-	// often because it's expensive to refresh the terrain
-	//
-	if( oldState == BODY_RUBBLE || newState == BODY_RUBBLE )
-		TheRadar->queueTerrainRefresh();
-
-}  // end onBodyDamageStateChange
+// ?onBodyDamageStateChange@BridgeBehavior@@UAEXPBVDamageInfo@@W4BodyDamageType@@1@Z: retail body 0x001F2E80 lives in game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorBodyState.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
@@ -725,28 +543,7 @@ void BridgeBehavior::onBodyDamageStateChange( const DamageInfo* damageInfo,
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorOnHealing.cpp
-// ?onDie@BridgeBehavior@@UAEXPBVDamageInfo@@@Z present-unmatched
-void BridgeBehavior::onDie( const DamageInfo *damageInfo )
-{
-
-	// kill the towers associated with us
-	Object *tower;
-	for( Int i = 0; i < BRIDGE_MAX_TOWERS; ++i )
-	{
-
-		tower = TheGameLogic->findObjectByID( getTowerID( (BridgeTowerType)i ) );
-		if( tower )
-			tower->kill();
-
-	}  // end for, i
-
-	// we need to handle anything that was on top of us now that we've been destroyed
-	handleObjectsOnBridgeOnDie();
-
-	// we have now died, record the death frame
-	m_deathFrame = TheGameLogic->getFrame();
-			
-}  // end onDie
+// ?onDie@BridgeBehavior@@UAEXPBVDamageInfo@@@Z: retail body 0x001F5740 lives in game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorOnHealing.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 #if 0 // ?handleObjectsOnBridgeOnDie@BridgeBehavior@@IAEXXZ is owned by BridgeBehaviorHandleObjectsOnDie.cpp (its retail copy is the BFME one; this ZH copy has a PhysicsBehavior branch retail lacks).  Two strong definitions collided at link; retail has exactly one.  The line count below is kept so every later __LINE__ is unchanged.
@@ -1177,90 +974,13 @@ void BridgeBehavior::createScaffolding( void )
 /** Remove the bridge scaffolding.  If we don't have any then this call is ignored */
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorOnHealing.cpp
-// ?removeScaffolding@BridgeBehavior@@UAEXXZ present-unmatched
-void BridgeBehavior::removeScaffolding( void )
-{
-
-	// if we have no scaffolding, do nothing
-	if( m_scaffoldPresent == FALSE )
-		return;
-
-	// go through each object and tell them to reverse course
-	Object *obj;
-	ObjectIDListIterator it;
-	BridgeScaffoldBehaviorInterface *scaffoldBehavior;
-	for( it = m_scaffoldObjectIDList.begin(); it != m_scaffoldObjectIDList.end(); ++it )
-	{
-
-		// get the object
-		obj = TheGameLogic->findObjectByID( (*it) );
-		if( obj == NULL )
-			continue;
-
-		// get the scaffold behavior
-		scaffoldBehavior = BridgeScaffoldBehavior::getBridgeScaffoldBehaviorInterfaceFromObject( obj );
-		DEBUG_ASSERTCRASH( scaffoldBehavior, ("Unable to find bridge scaffold behavior interface\n") );
-		
-		// reverse the motion
-		scaffoldBehavior->reverseMotion();
-
-	}  // end for, it
-
-	// clear our scaffold object list
-	m_scaffoldObjectIDList.clear();
-
-	// scaffolding is no longer present
-	m_scaffoldPresent = FALSE;
-
-	// when scaffolding is gone, a bridge can be used again if we're not in a rubble state
-	Object *us = getObject();
-	BodyModuleInterface *body = us->getBodyModule();
-
-	if( body->getDamageState() != BODY_RUBBLE )
-	{
-		Bridge *bridge = TheTerrainLogic->findBridgeAt( us->getPosition() );
-
-		if( bridge )
-			TheAI->pathfinder()->changeBridgeState( bridge->getLayer(), TRUE );
-
-	}  // end if
-
-}  // end removeScaffolding
+// ?removeScaffolding@BridgeBehavior@@UAEXXZ: retail body 0x001F3C30 lives in game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorOnHealing.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** Is any of the scaffolding in motion */
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorOnHealing.cpp
-// ?isScaffoldInMotion@BridgeBehavior@@UAE_NXZ present-unmatched
-Bool BridgeBehavior::isScaffoldInMotion( void )
-{
-	Object *obj;
-
-	// go through the scaffold objects, if any of them are in motion the scaffold is in motion
-	ObjectIDListIterator it;
-	for( it = m_scaffoldObjectIDList.begin(); it != m_scaffoldObjectIDList.end(); ++it )
-	{
-
-		// get object
-		obj = TheGameLogic->findObjectByID( (*it) );
-		if( obj == NULL )
-			continue;
-
-		// get scaffold interface
-		BridgeScaffoldBehaviorInterface *bsbi = BridgeScaffoldBehavior::getBridgeScaffoldBehaviorInterfaceFromObject( obj );
-		if( bsbi == NULL )
-			continue;
-
-		// check in motion
-		if( bsbi->getCurrentMotion() != STM_STILL )
-			return TRUE;
-
-	}  // end for
-
-	// not in motion
-	return FALSE;
-
-}  // end isScaffoldInMotion
+// ?isScaffoldInMotion@BridgeBehavior@@UAE_NXZ: retail body 0x001F3D40 lives in game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorOnHealing.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */
@@ -1279,97 +999,14 @@ void BridgeBehavior::crc( Xfer *xfer )
 	* Version Info:
 	* 1: Initial version */
 // ------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorOnHealing.cpp
-// ?xfer@BridgeBehavior@@MAEXPAVXfer@@@Z present-unmatched
-void BridgeBehavior::xfer( Xfer *xfer )
-{
-	Object *us = getObject();
-
-	// version
-	XferVersion currentVersion = 1;
-	XferVersion version = currentVersion;
-	xfer->xferVersion( &version, currentVersion );
-
-	// extend base class
-	UpdateModule::xfer( xfer );
-
-	// set us as the bridge object in the bridge info
-	if( xfer->getXferMode() == XFER_LOAD )
-	{
-		Bridge *bridge = TheTerrainLogic->findBridgeAt( us->getPosition() );
-
-		// sanity
-		DEBUG_ASSERTCRASH( bridge, ("BridgeBehavior::xfer - Unable to find bridge\n" ));
-
-		// set new object ID in bridge info to us
-		bridge->setBridgeObjectID( us->getID() );
-
-	}  // end if
-
-	// xfer the tower object ids
-	for( Int i = 0; i < BRIDGE_MAX_TOWERS; ++i )
-		xfer->xferObjectID( &m_towerID[ i ] );
-
-	// set the tower object ids in the bridge info
-	if( xfer->getXferMode() == XFER_LOAD )
-	{
-		Object *us = getObject();
-		Bridge *bridge = TheTerrainLogic->findBridgeAt( us->getPosition() );
-
-		// sanity
-		DEBUG_ASSERTCRASH( bridge, ("BridgeBehavior::xfer - Unable to find bridge\n" ));
-
-		// set new object ID in bridge info to us
-		for( Int i = 0; i < BRIDGE_MAX_TOWERS; ++i )
-			bridge->setTowerObjectID( m_towerID[ i ], (BridgeTowerType)i );
-
-	}  // end if
-
-	// scaffold present flag
-	xfer->xferBool( &m_scaffoldPresent );
-
-	// scaffold object id list
-	UnsignedShort scaffoldObjectCount = 0;
-	scaffoldObjectCount = m_scaffoldObjectIDList.size();
-	xfer->xferUnsignedShort( &scaffoldObjectCount );
-	ObjectID scaffoldObjectID;
-	if( xfer->getXferMode() == XFER_SAVE )
-	{
-		
-		// write out all object IDs
-		ObjectIDListIterator it;
-		for( it = m_scaffoldObjectIDList.begin(); it != m_scaffoldObjectIDList.end(); ++it )
-		{
-
-			scaffoldObjectID = *it;
-			xfer->xferObjectID( &scaffoldObjectID );
-
-		}  // end for
-
-	}  // end if, save
-	else
-	{
-
-		// read all object IDs
-		DEBUG_ASSERTCRASH( m_scaffoldObjectIDList.size() == 0,
-											 ("BridgeBehavior::xfer - scaffold object list should be empty\n") );
-		for( Int i = 0; i < scaffoldObjectCount; ++i )
-		{
-
-			// read id
-			xfer->xferObjectID( &scaffoldObjectID );
-
-			// put on list
-			m_scaffoldObjectIDList.push_back( scaffoldObjectID );
-
-		}  // end for i
-
-	}  // end load
-
-	// death frame
-	xfer->xferUnsignedInt( &m_deathFrame );
-		
-}  // end xfer
+// ?xfer@BridgeBehavior@@MAEXPAVXfer@@@Z: retail body 0x001F4970 lives in game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorOnHealing.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceBridgeBehaviorSetBridgeObjectID@@YAPAXXZ absent-from-retail
+void *forceBridgeBehaviorSetBridgeObjectID() { void (Bridge::*f)(ObjectID) = &Bridge::setBridgeObjectID; return *(void **)&f; }
+// ?forceBridgeBehaviorSetTowerObjectID@@YAPAXXZ absent-from-retail
+void *forceBridgeBehaviorSetTowerObjectID() { void (Bridge::*f)(ObjectID, BridgeTowerType) = &Bridge::setTowerObjectID; return *(void **)&f; }
+// ?forceBridgeBehaviorObjectIDListSize@@YAPAXXZ absent-from-retail
+void *forceBridgeBehaviorObjectIDListSize() { ObjectIDList::size_type (ObjectIDList::*f)(void) const = &ObjectIDList::size; return *(void **)&f; }
 
 // ------------------------------------------------------------------------------------------------
 /** Load post process */

@@ -147,16 +147,7 @@ private:
 //-------------------------------------------------------------------------
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/Thread/GameResultsQueueCtorThunk.cpp
-// ??0GameResultsQueue@@QAE@XZ present-unmatched
-GameResultsQueue::GameResultsQueue() : m_requestCount(0), m_responseCount(0)
-{
-	for (Int i=0; i<NumWorkerThreads; ++i)
-	{
-		m_workerThreads[i] = NULL;
-	}
-
-	startThreads();
-}
+// ??0GameResultsQueue@@QAE@XZ: retail body 0x0000DAFD lives in game/GameEngine/Source/GameNetwork/GameSpy/Thread/GameResultsQueueCtorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 // ??1GameResultsQueue@@UAE@XZ present-unmatched
 GameResultsQueue::~GameResultsQueue()
