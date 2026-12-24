@@ -1,0 +1,125 @@
+// cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/stringinline
+// stlport
+//
+// Retail 0x003AD560 (548 bytes, thiscall). Walks the 0x28-byte records at +0x14
+// and hands each one to the living world object at 0x012F1028: by its first name
+// when it has one, otherwise by its second name, otherwise by its position.
+// Reached through ILT 0x000250D6, whose pin gives this body its name.
+
+#include <vector>
+#include "StringInline.h"
+
+typedef unsigned int UnsignedInt;
+
+// The empty destructor emits nothing. It makes the compiler push the arguments
+// in front of a by-value pair one at a time, as retail does.
+// class-gate: allow ICoord2D BFME's user copy constructor and empty destructor, absent from the canonical header, decide the argument push order here
+struct ICoord2D
+{
+	ICoord2D() {}
+	ICoord2D(const ICoord2D &that) : x(that.x), y(that.y) {}
+	~ICoord2D() {}
+	int x;
+	int y;
+};
+
+struct Rva003BDA10Pair
+{
+	int first;
+	int second;
+};
+
+// Retail tests the 16-bit length in the string header through a zero-extended read.
+struct AsciiStringHeader
+{
+	int m_references;
+	unsigned short m_length;
+};
+
+static inline int textLength(const AsciiString &text)
+{
+	const AsciiStringHeader *header = *(const AsciiStringHeader *const *)&text;
+	return header ? header->m_length : 0;
+}
+
+static inline bool hasText(const AsciiString &text) { return textLength(text) != 0; }
+static inline bool hasNoText(const AsciiString &text) { return textLength(text) == 0; }
+
+
+// The body at 0x003AC9D0 is shared with this accessor.
+class AnimateWindow
+{
+public:
+	ICoord2D getEndPos();
+};
+
+class Rec003AD560
+{
+public:
+	AsciiString getAt18();				// 0x003AD230
+	AsciiString getAt08();			// 0x003AD1D0
+	AsciiString getAt04();			// 0x003AD1A0
+	AsciiString getAt0C();			// 0x003AD200
+	AnimateWindow &getCoord() { return *(AnimateWindow *)this; }
+	bool isDirect() const { return m_flag1D; }
+
+	char m_pad00[0x1C];
+	bool m_flag1C;							// +0x1C
+	bool m_flag1D;							// +0x1D
+	Rva003BDA10Pair m_pair;					// +0x20
+};
+
+class Rec003AD560Vector : public _STL::vector<Rec003AD560>
+{
+};
+
+class Glo012F1028Type
+{
+public:
+	void *getSub() const { return m_sub; }
+	void runInt(const AsciiString &target);	// 0x003C0E40
+	void addPair(ICoord2D pair, const AsciiString &first, bool flag,
+		const AsciiString &second);			// 0x003C1DD0
+	void call36264(const AsciiString &first, const AsciiString &second,
+		const Rva003BDA10Pair &pair);		// 0x003BD9C0
+	void call1713E(const ICoord2D &position, const AsciiString &name,
+		const Rva003BDA10Pair &pair);		// 0x003BDA10
+
+	char m_head[0x28];
+	void *m_sub;						// +0x28
+};
+
+extern Glo012F1028Type *Glo012F1028;
+
+class Glo012F1024Item
+{
+public:
+	void j_000250d6(void);
+
+private:
+	char m_head[0x14];
+	Rec003AD560Vector m_recs;	// +0x14
+};
+
+void Glo012F1024Item::j_000250d6(void)
+{
+	Glo012F1028Type *&global = Glo012F1028;
+	if (global->getSub())
+		for (UnsignedInt index = 0; index < m_recs.size(); ++index) {
+			Rec003AD560 &record = m_recs[index];
+			if (hasText(record.getAt18())) {
+				if (record.isDirect())
+					global->runInt(record.getAt08());
+				else {
+					bool flag;
+					global->addPair(record.getCoord().getEndPos(), record.getAt18(),
+						(flag = record.m_flag1C), record.getAt08());
+				}
+			} else if (!hasNoText(record.getAt04()))
+				global->call36264(record.getAt04(), record.getAt0C(),
+					record.m_pair);
+			else
+				global->call1713E(record.getCoord().getEndPos(), record.getAt0C(),
+					record.m_pair);
+		}
+}
