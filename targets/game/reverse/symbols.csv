@@ -92416,7 +92416,10 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0MobMemberSlavedUpdateSecondaryBase1@@QAE@XZ,0x002D9B80,UpgradeMux ctor body matched as ??0Rva002D9B80@@QAE@XZ at 0x002D9B80; MobMemberSlavedUpdate ctor calls it on +0x20 subobject
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+?rva000FA8B0@Rva000F95C0@@QAEHPBVThingTemplate@@H@Z,0x000FA8B0,member call from ProductionUpdate::update 0x0029E330 through thunk 0x0000A7A9; receiver is the revival tracker of lookup 0x000F95C0
+?rva000FAB10@Rva000F95C0@@QAEPAVObject@@HPBUCoord3D@@@Z,0x000FAB10,member call from ProductionUpdate::update 0x0029E330 through thunk 0x000076FD; receiver is the revival tracker of lookup 0x000F95C0
 ?rva002230A0@Rva002230A0Map@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@_STL@@ABH@Z,0x002230A0,abi-view=?find@BfmeMemberIndexMap@@QAE?AUBfmeMemberIndexIterator@@ABH@Z;address-qualified view returning the STLport iterator; retail CALL at 0x0024CFDD targets ILT 0x0001F000
+?rva0029C410@Rva0029C410@@QAE?AVAsciiString@@XZ,0x0029C410,AsciiString getter at +0x24 shared by identical code folding; called by ProductionUpdate::update 0x0029E330
 ?rva003AC9F0@Rec003AD8B0@@QBE?AURva003C1C50Coord@@XZ,0x003AC9F0,abi-view=?dup_003ac9f0@@YAXXZ;by-value two-int getter (+0x10) called from 0x003AD8B0 through its ILT
 ?rva003AD260@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD260,abi-view=?dup_003ad260@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
 ?rva003AD290@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD290,by-value string getter called from 0x003AD8B0 through its ILT
