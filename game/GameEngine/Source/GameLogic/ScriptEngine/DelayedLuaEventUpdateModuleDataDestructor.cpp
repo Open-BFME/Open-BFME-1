@@ -1,7 +1,7 @@
 // cl: /O2 /Ob1
 // Retail 0x0028BCA0 (7 bytes): the complete destructor of DelayedLuaEventUpdateModuleData. Only the
 // store of Snapshot's table (0x01073744) survives; the derived and
-// ModuleData stores die against the inlined ~Snapshot. Pinned ILT
+// ModuleData stores die against that store, written out below. Pinned ILT
 // 0x00049B4D routes ??1DelayedLuaEventUpdateModuleData@@UAE@XZ here, and tools/ilt_oracle.py confirms the
 // decoration; the scalar deleting destructor lives in DelayedLuaEventUpdateModuleDataDeletingDestructor.cpp.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h

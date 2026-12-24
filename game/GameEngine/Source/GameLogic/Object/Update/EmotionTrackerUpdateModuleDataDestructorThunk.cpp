@@ -19,13 +19,13 @@ public:
 	~EmotionTrackerUpdateEntry();
 };
 
-extern "C" const void *__identifier("??_7UpdateModuleData@@6B@")[];
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class __declspec(novtable) UpdateModuleDataView
 {
 public:
-	virtual ~UpdateModuleDataView() { *(const void ***)this = __identifier("??_7UpdateModuleData@@6B@"); }
+	virtual ~UpdateModuleDataView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 
 private:
 	unsigned char m_data[12];

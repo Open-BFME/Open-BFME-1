@@ -8,13 +8,13 @@
 // The witnessed ModuleData prefix is eight bytes; the two canonical
 // AsciiString handles therefore occupy the parsed offsets directly.
 
-extern "C" const void *__identifier("??_7ModuleData@@6B@")[];
+extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
 
 class __declspec(novtable) ModuleDataView
 {
 public:
 	ModuleDataView() {}
-	virtual ~ModuleDataView() { *(const void ***)this = __identifier("??_7ModuleData@@6B@"); }
+	virtual ~ModuleDataView() { *(const void ***)this = __identifier("??_7Snapshot@@6B@"); }
 
 private:
 	unsigned int m_moduleTagNameKey;
