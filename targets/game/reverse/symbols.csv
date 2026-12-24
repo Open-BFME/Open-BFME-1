@@ -13929,7 +13929,7 @@ name,address,notes
 ?Rva0062FA20@@YAXHVAsciiString@@@Z,0x0062FA20,compiler-private ABI helper visible beside 0062FE40; full 843-byte decoded body and source probe; identity_evidence/0062fe40-patch-donor.md
 ?Rva00643BC0@PeerThreadClass@@AAEXPAX@Z,0x00045372,REL32 pin from Thread_Function 0x0064FB90 (ILT call site)
 ?Rva00643C10@PeerThreadClass@@AAEXPAX@Z,0x00009359,REL32 pin from Thread_Function 0x0064FB90 (ILT call site)
-?Rva0068EF70ParseBuffer@@YA_NPAVGameInfo@@PADI@Z,0x00048702,ILT thunk the byte-matched 0x00690490 body calls at +0x1B1 on the packet path; thunk target is the 1881B cdecl (game buffer length) -> bool LAN game-info decoder at 0x0068EF70 still filed as the address-keyed ?d_0068ef70 gen dump so this name describes the call site only and the real identity stays unproven
+?ByteBufferToGameInfo@@YA_NPAVGameInfo@@PBEI@Z,0x00048702,ILT thunk to 0x0068EF70; tools/ilt_oracle.py confirms the name
 ?Rva006A16B0Empty@@3PADA,0x0107388B,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x006A16B0 calls; autopin
 ?Rva006A16B0Table@@3PAURva006A16B0Entry@@A,0x0111BAC8,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x006A16B0 calls; autopin
 ?Rva006D4690Apply@@YAXPAX@Z,0x00038389,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x006D4FF0 calls; autopin
@@ -16565,7 +16565,6 @@ name,address,notes
 ?addArgType@GameMessageParser@@IAEXHH@Z,0x0000B569,GameMessageParser::addArgType via ILT thunk
 ?addArgType@GameMessageParser@@QAEXW4GameMessageArgumentDataType@@H@Z,0x0000B569,GameMessageParser::addArgType thunk
 ?addAudioEvent@Rva003B7780Owner@@QAEXPAVRva003B7740@@@Z,0x00015DD4,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x003B7780 calls; autopin
-?addAudioEventEx@AudioManager@@QAEIPBVAudioEventRTS@@HHH@Z,0x00020B08,AudioManager::addAudioEvent thiscall impl
 ?addBool@Rva007E8810Message@@QAEXPBD_N@Z,0x007E8980,V2 lane: FESL message append key/value bool field
 ?addBridge@Pathfinder@@QAE?AW4PathfindLayerEnum@@PAVBridge@@@Z,0x0003C966,ILT fronting the 87-byte body at 0x003D5850; from TerrainLogic::addLandmarkBridgeToLogic
 ?addBridgeToLogic@TerrainLogic@@UAEXPAVBridgeInfo@@PAVDict@@VAsciiString@@@Z,0x001aa780,vtable-slot ??_7TerrainLogic@@6BSnapshot@@@ slot 43 anchors=20
@@ -16936,7 +16935,6 @@ name,address,notes
 ?attackTargetNow@HordeContain@@UAEXPAVObject@@@Z,0x0000483B,ILT to the matched HordeContain::attackTargetNow body 0x00241F10; ilt_oracle CONFIRMED exact; HorseHordeContain extend-base override 0x0024D340 tail-jumps here
 ?attemptDamage@ActiveBody@@UAEXPAVDamageInfo@@@Z,0x0003B372,route=0x00211D40; ILT thunk of ActiveBody::attemptDamage (ilt_oracle CONFIRMED); the base call of PorcupineFormationBodyModule and DetachableRiderBody::attemptDamage
 ?attemptToPurchaseScience@Player@@QAE_NW4ScienceType@@@Z,0x00004BC4,ILT thunk to Player::attemptToPurchaseScience; identity from Zero Hour ScriptActions.cpp doPlayerPurchaseScience
-?audioManagerAddEventHelper@@YGIPBVAudioEventRTS@@HHH@Z,0x00020B08,AudioManager addAudioEvent helper YGI stdcall
 ?awardInitialCaptureBonus@AutoDepositUpdate@@QAEXPAVPlayer@@@Z,0x00038A87,Player::becomingTeamMember direct-call ILT thunk
 ?b_0000130c@@YAXXZ,0x0000130C,gen-thunk body
 ?b_000015a5@@YAXXZ,0x000015A5,gen-thunk body
@@ -89289,7 +89287,7 @@ name,address,notes
 ?writeINI_part1@FXParticleSystem@@YAXPBXPAVFile@@PAI@Z,0x000460C9,DefaultModuleTemplate writeINI helper 1
 ?writeINI_part2@FXParticleSystem@@YAXPAVFile@@PAI@Z,0x0004618C,DefaultModuleTemplate writeINI helper 2
 ?writeInt@DataChunkOutput@@QAEXH@Z,0x000092B4,ObjectsList writer ILT to the matched DataChunkOutput integer writer
-?writeLANGameInfo@@YAXPBVLANGameInfo@@PADI@Z,0x00041579,LAN request game-info serializer thunk
+?GameInfoToByteBuffer@@YAXPBVGameInfo@@PAEI@Z,0x00041579,LAN request game-info serializer thunk
 ?writePhysicsPair@FXParticleSystem@@YAXPAX0PBXPAURandomVariableWriteView@1@@Z,0x00033384,DefaultModuleTemplate VelocityDamping writer ILT
 ?writePhysicsScalar@FXParticleSystem@@YAXPAVINI@@PAXPBXPBM@Z,0x0001FC8A,DefaultModuleTemplate Gravity writer ILT
 ?writePhysicsVector@FXParticleSystem@@YAXPAVINI@@PAXPBXPBM@Z,0x000382E4,DefaultModuleTemplate DriftVelocity writer ILT
@@ -90035,7 +90033,6 @@ _accept@12,0x0081BE6E,decode_calls pin for _gpiProcessPeers callee (accept)
 _assignment,0x0099CB80,vendored=lua-4.0.1
 _atexit,0x009F6E26,CRT atexit (registers static destructors)
 _atoi,0x009F6DEE,Y2 lane: atoi import thunk (gen-import ?ji_009f6dee@@YAXXZ names the same address)
-_audioManagerAddEventHelper@16,0x00020B08,AudioManager::addAudioEvent stdcall helper pin
 _bfmeAllocDB,0x0082E540
 _bfmeAppend,0x009D9180,address-derived varargs formatting helper target from the direct REL32 calls at retail 0x009D936D and 0x009D9386
 _bfmeArrayNew,0x00881F70,address-derived array allocator target from the direct REL32 call at retail 0x009D6259
@@ -92441,6 +92438,15 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0SpecialPowerUpdateModule@@QAE@PAVThing@@PBVModuleData@@@Z,0x0001DD40,base constructor called by DeflectSpecialPower SiegeDeploySpecialPower SiegeDeployHordeSpecialPower and WeaponModeSpecialPowerUpdate; the retail thunk table CONFIRMS the name
 ??1BfmeBaseVUQ@@UAE@XZ,0x00001C80,TU-local stand-in; ILT route=0x0005C520 to PE-exported ??1Snapshot@@UAE@XZ; SidesList cleanup state 1
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
+??4Rva006A1790EventRef@@QAEAAV0@PAVRva006A1790Event@@@Z,0x0003355F,call target of the exact 0x006AEF20
+?copyStringAt240@Rva00235D20Host@@QAE?AVAsciiString@@XZ,0x0001D0CF,ILT thunk to the +0x240 string copy 0x00235D20; called by 0x0023CEC0
+?findHandle@RequestTable006A6B40@@QAE?AU?$_Ht_iterator@PAUAudioRequest006A6B40@@U?$_Const_traits@PAUAudioRequest006A6B40@@@_STL@@PAU1@URequestHash006A6B40@@U?$_Identity@PAUAudioRequest006A6B40@@@3@U?$equal_to@PAUAudioRequest006A6B40@@@3@V?$allocator@PAUAudioRequest006A6B40@@@3@@_STL@@I@Z,0x0001EE7A,call target of the exact 0x006AEF20
+?rva00064140@Rva00064140Iterator@@QAEAAU1@XZ,0x0001F25D,real tree iterator step; retail 0x00064BF0 calls it out of line
+?rva00064160@Rva00064140Iterator@@QAEAAU1@XZ,0x0001A465,real tree iterator step; retail 0x00064BF0 calls it out of line
+?rva000B2B50@AudioEventRTS@@QAEXPAVXfer@@@Z,0x0003925C,call target of the exact 0x006AEF20
+?rva0061E9C0@GameInfo@@QAEXH@Z,0x0001C78D,ILT thunk to the +0x48 setter 0x0061E9C0; called by 0x0068EF70
+?assign00696810@PlayingAudioRef@@QAEAAV1@ABV1@@Z,0x0000B60E,retail thunk to the reference-counted assignment at 0x00696810; called by 0x006AEF20
+?setSeed@GameInfo@@QAEXI@Z,0x0001F4A6,ILT thunk to the +0x4C setter 0x0061E9D0; called by 0x0068EF70; tools/ilt_oracle.py confirms the name
 ?_M_insert_overflow@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@IAEXPAURva002E1520Record@@ABU3@ABU__false_type@2@I_N@Z,0x0001B8AB,ILT to the vector insert-overflow body at 0x002E1DA0; full-vector arm of push_back at 0x002E22F0 +0x1ed
 ?reserve@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@QAEXI@Z,0x000430F4,ILT to the vector reserve body at 0x002E1A90; 0x002E22F0 +0x6e passes the record count
 ?rva003AD410@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x0002BA62,abi-view=?dup_003ad410@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD410; called by the loop at 0x003AE490 on each 32-byte entry

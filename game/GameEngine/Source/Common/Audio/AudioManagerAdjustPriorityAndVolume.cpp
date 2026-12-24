@@ -1,6 +1,6 @@
 // cl: /O2 /Ob1 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // AudioManager per-time-of-day priority+volume override lookup, called from
-// AudioManager::addAudioEventEx. Class layout (owner
+// AudioManager::rva006B9500. Class layout (owner
 // padb8[0xb8] + Entry[3] of 0x1c4B each, with an inline find-style helper at
 // Entry+0x1b8) is proven by the already-landed 0x006AE150 body
 // (game/GameEngine/Source/Common/Rva006AE150ScaledValue.cpp) and by the

@@ -1,5 +1,29 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## Route small typed writes through the one block writer: `writeBlock(cursor, &value, sizeof(value), limit)` (2026-12-23)
+
+`GameInfoToByteBuffer` (0x0068E090, 1037 B) inlines 18 bounded writes. With a separate body per width
+(`*cursor = value`) VC7.1 kept the cursor in one register, stored literals as immediates and shared
+one failure exit. Retail gives each write its own `jbe; mov out,in; jmp` exits, a new cursor
+register per write, `mov al,0x50` before the limit test, and a stack round trip for the 16-bit
+field. All of that is the byte, word and dword writers calling the block writer, whose `memcpy` has
+a constant size once inlined. The block writer needs two separate early returns; one combined
+condition merges the exits. Earlier drafts forced the round trip with a volatile union and stayed
+at 1008 bytes. The matched out-of-line copies (0x0068D5A0 to 0x0068D6A0) cannot tell the two forms
+apart, so they are not evidence for the open-coded one.
+Measured in `game/GameEngine/Source/GameNetwork/GameInfoToByteBuffer.cpp`.
+
+## A call result held in a bool local decides which value is spilled for the whole function (2026-12-23)
+
+`Rva006B66A0AudioOwner::rva006B66A0` (0x006B66A0, 495 B, `/O2 /Ob1 /EHsc`) starts with
+`if (!canPlayNow(event)) { ... }`. Written that way VC7.1 spills the owner into a new slot and
+keeps the record in EBX (494 B, slot-form EH prologue). `bool available = canPlayNow(event);
+if (!available) { ... }` emits the same call and test, but keeps the owner in EBX, spills the
+record into the first parameter's slot and gives retail's prologue: EXACT. About 60 earlier
+spellings of the statement that showed the last two differing bytes had not moved it.
+Measured with the matched source
+`game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006B66A0.cpp`.
+
 ## Base of a two-arm record window computed after the x87 test: index from the member in each arm, middle record by reference (2026-12-10)
 
 `W3DView::moveAlongWaypointPath` (0x0073CB10, 1540 B, `/DNDEBUG /MD`)
