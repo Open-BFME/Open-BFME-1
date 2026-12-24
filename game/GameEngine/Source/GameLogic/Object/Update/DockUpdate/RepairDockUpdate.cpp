@@ -70,16 +70,18 @@ RepairDockUpdateModuleData::RepairDockUpdateModuleData( void )
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Update/DockUpdate/RepairDockUpdateConstructor.cpp
-// ??0RepairDockUpdate@@QAE@PAVThing@@PBVModuleData@@@Z present-unmatched
-RepairDockUpdate::RepairDockUpdate( Thing *thing, const ModuleData* moduleData )
-								: DockUpdate( thing, moduleData )
+// ??0RepairDockUpdate@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x002CED20 lives in game/GameEngine/Source/GameLogic/Object/Update/DockUpdate/RepairDockUpdateConstructor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only user of the class vftable here; a derived probe's
+// vftable keeps the inline virtual rows emitted without copying the module.
+struct RepairDockUpdateEmissionProbe : public RepairDockUpdate
 {
-
-  m_lastRepair = INVALID_ID;
-	m_healthToAddPerFrame = 0.0f;
-
-}  // end RepairDockUpdate
+	RepairDockUpdateEmissionProbe( Thing *thing, const ModuleData *moduleData ) : RepairDockUpdate( thing, moduleData ) { }
+};
+// ?forceRepairDockUpdateVirtuals@@YAXPAXPAVThing@@PBVModuleData@@@Z absent-from-retail
+void forceRepairDockUpdateVirtuals( void *place, Thing *thing, const ModuleData *moduleData )
+{
+	::new (place) RepairDockUpdateEmissionProbe( thing, moduleData );
+}
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

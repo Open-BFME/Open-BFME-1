@@ -421,61 +421,10 @@ void TeamRelationMap::crc( Xfer *xfer )
 	* Version Info;
 	* 1: Initial version */
 // ------------------------------------------------------------------------------------------------
-// ?xfer@TeamRelationMap@@MAEXPAVXfer@@@Z present-unmatched
-void TeamRelationMap::xfer( Xfer *xfer )
-{
-
-	// version
-	XferVersion currentVersion = 1;
-	XferVersion version = currentVersion;
-	xfer->xferVersion( &version, currentVersion );
-
-	// team relation count
-	TeamRelationMapType::iterator teamRelationIt;
-	UnsignedShort teamRelationCount = m_map.size();
-	xfer->xferUnsignedShort( &teamRelationCount );
-
-	// team relations
-	TeamID teamID;
-	Relationship r;
-	if( xfer->getXferMode() == XFER_SAVE )
-	{
-
-		// go through all team relations
-		for( teamRelationIt = m_map.begin(); teamRelationIt != m_map.end(); ++teamRelationIt )
-		{
-
-			// write team ID
-			teamID = (*teamRelationIt).first;
-			xfer->xferUser( &teamID, sizeof( TeamID ) );
-			
-			// write relationship
-			r = (*teamRelationIt).second;
-			xfer->xferUser( &r, sizeof( Relationship ) );
-
-		}  // end for
-
-	}  // end if, save
-	else
-	{
-
-		for( UnsignedShort i = 0; i < teamRelationCount; ++i )
-		{
-
-			// read team ID
-			xfer->xferUser( &teamID, sizeof( TeamID ) );
-
-			// read relationship
-			xfer->xferUser( &r, sizeof( Relationship ) );
-
-			// assign relationship
-			m_map[teamID] = r;
-			
-		}  // end for, i
-
-	}  // end else load
-
-}  // end xfer
+// ?xfer@TeamRelationMap@@MAEXPAVXfer@@@Z: retail body 0x000F3C50 lives in game/GameEngine/Source/Common/RTS/TeamRelationMap_xfer.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceTeamRelationMapIteratorNext@@YAXPAX@Z absent-from-retail
+void forceTeamRelationMapIteratorNext(void *it) { ++*(TeamRelationMapType::iterator *)it; }
 
 // ------------------------------------------------------------------------------------------------
 /** Load post process */
@@ -595,8 +544,7 @@ void TeamFactory::initFromSides(SidesList *sides)
 }
 
 // ------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp
-// ?initTeam@TeamFactory@@QAEXABVAsciiString@@0_NPAVDict@@@Z present-unmatched
+// ?initTeam@TeamFactory@@QAEXABVAsciiString@@0_NPAVDict@@@Z: retail body 0x000F8170 lives in game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp; the Zero Hour body here was a second strong definition.
 // TeamFactoryCtorThunk.cpp cannot come home, and the blocker is initTeam's
 // allocator rather than any of the four bodies. Recording it so the next agent
 // does not re-derive the layout.
@@ -635,34 +583,19 @@ void TeamFactory::initFromSides(SidesList *sides)
 //
 // Unblocking it means emitting the pool allocation with the seven-argument
 // constructor, which needs the magic-enum spelling rather than the macro.
-void TeamFactory::initTeam(const AsciiString& name, const AsciiString& owner, Bool isSingleton, Dict *d)
-{
-	DEBUG_ASSERTCRASH(findTeamPrototype(name)==NULL,("team already exists"));
-	Player *pOwner = ThePlayerList->findPlayerWithNameKey(NAMEKEY(owner));
-	DEBUG_ASSERTCRASH(pOwner, ("no owner found for team %s (%s)\n",name.str(),owner.str()));
-	if (!pOwner)
-		pOwner = ThePlayerList->getNeutralPlayer(); 
-	/*TeamPrototype *tp =*/ newInstance(TeamPrototype)(this, name, pOwner, isSingleton, d, ++m_uniqueTeamPrototypeID);
-	if (isSingleton) {
-		// Create the singleton team.
-		createInactiveTeam(name);
-	}
-}
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceTeamPrototypePoolDelete@@YAPAXXZ absent-from-retail
+void *forceTeamPrototypePoolDelete() { void (*f)(void *, TeamPrototype::TeamPrototypeMagicEnum) = &TeamPrototype::operator delete; return *(void **)&f; }
 
 //=============================================================================
-// byte-exact reconstruction: game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp
-// ?addTeamPrototypeToList@TeamFactory@@QAEXPAVTeamPrototype@@@Z present-unmatched
-void TeamFactory::addTeamPrototypeToList(TeamPrototype* team)
+// ?addTeamPrototypeToList@TeamFactory@@QAEXPAVTeamPrototype@@@Z: retail body 0x000F3DA0 lives in game/GameEngine/Source/Common/RTS/TeamFactoryCtorThunk.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceTeamFactoryPrototypeMapIndex@@YAPAXXZ absent-from-retail
+void *forceTeamFactoryPrototypeMapIndex()
 {
-	NameKeyType nk = NAMEKEY(team->getName());
-	TeamPrototypeMap::iterator it = m_prototypes.find(nk);
-	if (it != m_prototypes.end())
-	{
-		DEBUG_ASSERTCRASH((*it).second==team, ("TeamFactory::addTeamPrototypeToList: Team %s already exists... skipping.", team->getName().str()));
-		return;	// already present
-	}
-
-	m_prototypes[nk] = team;
+	typedef std::map< NameKeyType, TeamPrototype*, std::less<NameKeyType> > PrototypeMap;
+	TeamPrototype *&(PrototypeMap::*f)(const NameKeyType &) = &PrototypeMap::operator[];
+	return *(void **)&f;
 }
 
 //=============================================================================
@@ -988,153 +921,7 @@ fclose( fp );
 // ------------------------------------------------------------------------
 // ------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/RTS/TeamTemplateInfoConstructorThunk.cpp
-// ??0TeamTemplateInfo@@QAE@PAVDict@@@Z present-unmatched
-TeamTemplateInfo::TeamTemplateInfo(Dict *d) :
-	m_numUnitsInfo(0)
-{
-	Bool exists;
-	Int min, max;
-	AsciiString templateName;
-	min = d->getInt(TheKey_teamUnitMinCount1, &exists);
-	max = d->getInt(TheKey_teamUnitMaxCount1, &exists);
-	templateName = d->getAsciiString(TheKey_teamUnitType1, &exists);
-	if (max>0 && exists) {
-		m_unitsInfo[m_numUnitsInfo].minUnits = min;
-		m_unitsInfo[m_numUnitsInfo].maxUnits = max;
-		m_unitsInfo[m_numUnitsInfo].unitThingName = templateName;
-		m_numUnitsInfo++;
-	}
-
-	min = d->getInt(TheKey_teamUnitMinCount2, &exists);
-	max = d->getInt(TheKey_teamUnitMaxCount2, &exists);
-	templateName = d->getAsciiString(TheKey_teamUnitType2, &exists);
-	if (max>0 && exists) {
-		m_unitsInfo[m_numUnitsInfo].minUnits = min;
-		m_unitsInfo[m_numUnitsInfo].maxUnits = max;
-		m_unitsInfo[m_numUnitsInfo].unitThingName = templateName;
-		m_numUnitsInfo++;
-	}
-
-	min = d->getInt(TheKey_teamUnitMinCount3, &exists);
-	max = d->getInt(TheKey_teamUnitMaxCount3, &exists);
-	templateName = d->getAsciiString(TheKey_teamUnitType3, &exists);
-	if (max>0 && exists) {
-		m_unitsInfo[m_numUnitsInfo].minUnits = min;
-		m_unitsInfo[m_numUnitsInfo].maxUnits = max;
-		m_unitsInfo[m_numUnitsInfo].unitThingName = templateName;
-		m_numUnitsInfo++;
-	}
-
-	min = d->getInt(TheKey_teamUnitMinCount4, &exists);
-	max = d->getInt(TheKey_teamUnitMaxCount4, &exists);
-	templateName = d->getAsciiString(TheKey_teamUnitType4, &exists);
-	if (max>0 && exists) {
-		m_unitsInfo[m_numUnitsInfo].minUnits = min;
-		m_unitsInfo[m_numUnitsInfo].maxUnits = max;
-		m_unitsInfo[m_numUnitsInfo].unitThingName = templateName;
-		m_numUnitsInfo++;
-	}
-
-	min = d->getInt(TheKey_teamUnitMinCount5, &exists);
-	max = d->getInt(TheKey_teamUnitMaxCount5, &exists);
-	templateName = d->getAsciiString(TheKey_teamUnitType5, &exists);
-	if (max>0 && exists) {
-		m_unitsInfo[m_numUnitsInfo].minUnits = min;
-		m_unitsInfo[m_numUnitsInfo].maxUnits = max;
-		m_unitsInfo[m_numUnitsInfo].unitThingName = templateName;
-		m_numUnitsInfo++;
-	}
-
-	min = d->getInt(TheKey_teamUnitMinCount6, &exists);
-	max = d->getInt(TheKey_teamUnitMaxCount6, &exists);
-	templateName = d->getAsciiString(TheKey_teamUnitType6, &exists);
-	if (max>0 && exists) {
-		m_unitsInfo[m_numUnitsInfo].minUnits = min;
-		m_unitsInfo[m_numUnitsInfo].maxUnits = max;
-		m_unitsInfo[m_numUnitsInfo].unitThingName = templateName;
-		m_numUnitsInfo++;
-	}
-
-	min = d->getInt(TheKey_teamUnitMinCount7, &exists);
-	max = d->getInt(TheKey_teamUnitMaxCount7, &exists);
-	templateName = d->getAsciiString(TheKey_teamUnitType7, &exists);
-	if (max>0 && exists) {
-		m_unitsInfo[m_numUnitsInfo].minUnits = min;
-		m_unitsInfo[m_numUnitsInfo].maxUnits = max;
-		m_unitsInfo[m_numUnitsInfo].unitThingName = templateName;
-		m_numUnitsInfo++;
-	}
-
-	AsciiString waypoint = d->getAsciiString(TheKey_teamHome, &exists);
-	m_homeLocation.x = m_homeLocation.y = 0;
-	m_homeLocation.z = 0;
-	m_hasHomeLocation = false;
-	if (exists) {
-		for (Waypoint *way = TheTerrainLogic->getFirstWaypoint(); way; way = way->getNext()) {
-			if (way->getName() == waypoint) {
-				m_homeLocation = *way->getLocation();
-				m_hasHomeLocation = true;
-			}
-		}
-	}
-
-	m_scriptOnCreate = d->getAsciiString(TheKey_teamOnCreateScript, &exists);
-	m_isAIRecruitable	= d->getBool(TheKey_teamIsAIRecruitable, &exists);
-	if (!exists) {
-		m_isAIRecruitable = false;
-	}
-	m_isBaseDefense	= d->getBool(TheKey_teamIsBaseDefense, &exists);
-	m_isPerimeterDefense	= d->getBool(TheKey_teamIsPerimeterDefense, &exists);
-	m_automaticallyReinforce = d->getBool(TheKey_teamAutoReinforce, &exists);
-
-	Int interact	= d->getInt(TheKey_teamAggressiveness, &exists);
-	m_initialTeamAttitude = AI_NORMAL;
-	if (exists) {
-		m_initialTeamAttitude = (AttitudeType) interact;
-	}
-
-	m_transportsReturn	= d->getBool(TheKey_teamTransportsReturn, &exists);
-	m_avoidThreats = d->getBool(TheKey_teamAvoidThreats, &exists);
-
-	m_attackCommonTarget = d->getBool(TheKey_teamAttackCommonTarget, &exists);
-
-	m_maxInstances = d->getInt(TheKey_teamMaxInstances, &exists);
-
-	m_scriptOnIdle = d->getAsciiString(TheKey_teamOnIdleScript, &exists);
-	m_initialIdleFrames = d->getInt(TheKey_teamInitialIdleFrames, &exists);
-	m_scriptOnEnemySighted = d->getAsciiString(TheKey_teamEnemySightedScript, &exists);
-	m_scriptOnAllClear = d->getAsciiString(TheKey_teamAllClearScript, &exists);
-	m_scriptOnDestroyed = d->getAsciiString(TheKey_teamOnDestroyedScript, &exists);
-	m_destroyedThreshold = d->getReal(TheKey_teamDestroyedThreshold, &exists);
-	m_scriptOnUnitDestroyed = d->getAsciiString(TheKey_teamOnUnitDestroyedScript, &exists);
-
-	m_productionPriority = d->getInt(TheKey_teamProductionPriority, &exists);
-	m_productionPrioritySuccessIncrease = d->getInt(TheKey_teamProductionPrioritySuccessIncrease, &exists);
-	m_productionPriorityFailureDecrease = d->getInt(TheKey_teamProductionPriorityFailureDecrease, &exists);
-
-	// Production scripts stuff
-	m_productionCondition = d->getAsciiString(TheKey_teamProductionCondition, &exists);
-	m_executeActions = d->getBool(TheKey_teamExecutesActionsOnCreate, &exists);
-
-	
-	// Which scripts to attempt during run?
-	for (int i = 0; i < MAX_GENERIC_SCRIPTS; ++i) {
-		AsciiString keyName;
-		keyName.format("%s%d", TheNameKeyGenerator->keyToName(TheKey_teamGenericScriptHook).str(), i);			
-		m_teamGenericScripts[i] = d->getAsciiString(NAMEKEY(keyName), &exists);
-		if (!exists) {
-			m_teamGenericScripts[i].clear();
-		}
-	}
-
-
-	// reinforcement team info.
-	m_transportUnitType = d->getAsciiString(TheKey_teamTransport, &exists);
-	m_transportsExit = d->getBool(TheKey_teamTransportsExit, &exists);
-	m_teamStartsFull = d->getBool(TheKey_teamStartsFull, &exists);
-	m_startReinforceWaypoint = d->getAsciiString(TheKey_teamReinforcementOrigin, &exists);
-	m_veterancy = (VeterancyLevel)d->getInt(TheKey_teamVeterancy, &exists);
-}
+// ??0TeamTemplateInfo@@QAE@PAVDict@@@Z: retail body 0x000EFEB0 lives in game/GameEngine/Source/Common/RTS/TeamTemplateInfoConstructor.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------
 /** CRC */

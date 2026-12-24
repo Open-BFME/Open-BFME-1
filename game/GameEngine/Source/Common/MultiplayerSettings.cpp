@@ -133,17 +133,7 @@ MultiplayerColorDefinition * MultiplayerSettings::getColor(Int which)
 // The retail-matched implementation lives in its dedicated translation unit.
 
 
-// ?newMultiplayerColorDefinition@MultiplayerSettings@@ present-unmatched
-MultiplayerColorDefinition * MultiplayerSettings::newMultiplayerColorDefinition(AsciiString name)
-{
- 	MultiplayerColorDefinition tmp;
-	Int numColors = getNumColors();
-
-	m_colorList[numColors] = tmp;
-	m_numColors = m_colorList.size();
-
-	return &m_colorList[numColors];
-}
+// ?newMultiplayerColorDefinition@MultiplayerSettings@@QAEPAVMultiplayerColorDefinition@@VAsciiString@@@Z: retail body 0x0008F2B0 lives in game/GameEngine/Source/Common/INI/INIMultiplayer.cpp; the Zero Hour body here was a second strong definition.
 
 // ?addStartingMoneyChoice@MultiplayerSettings@@ present-unmatched
 void MultiplayerSettings::addStartingMoneyChoice( const Money & money, Bool isDefault )

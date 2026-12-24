@@ -856,10 +856,7 @@ void FXList::doFXObj(const Object* primary, const Object* secondary) const
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/FXListStoreLifecycle.cpp
-// ??0FXListStore@@QAE@XZ present-unmatched
-FXListStore::FXListStore()
-{
-}
+// ??0FXListStore@@QAE@XZ: retail body 0x0042E020 lives in game/GameEngine/Source/GameClient/FXListStoreLifecycle.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ??1FXListStore@@UAE@XZ body: FXListStoreLifecycle.cpp (exact retail @ 0x0042DE50)
@@ -879,22 +876,16 @@ const FXList *FXListStore::findFXList(const char* name) const
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?parseFXListDefinition@FXListStore@@SAXPAVINI@@@Z present-unmatched
-// The FXList block's parser is 0x0042E130 (319 bytes), not the 77-byte body this
-// file used to claim -- that one reads TheDamageFXStore and is
-// DamageFXStore::parseDamageFXDefinition, now in Common/DamageFX.cpp. The two
-// are interchangeable under byte comparison because a store-map parser's only
-// distinguishing operands are DIR32 slots, which the verifier fills from the
-// target. The real body builds an AsciiString and is matched in
-// FXListStoreParse.cpp; this transcription is kept for its TU.
-/*static */ void FXListStore::parseFXListDefinition(INI *ini)
+// ?parseFXListDefinition@FXListStore@@SAXPAVINI@@@Z: retail body 0x0042E130 lives in game/GameEngine/Source/GameClient/FXListStoreParse.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only user of the nugget parse table and of the store map's
+// operator[]; keep the matched inline rows they emit.
+// ?forceFXListFieldParseTable@@YAPBXXZ absent-from-retail
+const void *forceFXListFieldParseTable() { return TheFXListFieldParse; }
+// ?forceFXListStoreMapIndex@@YAPAXPAX@Z absent-from-retail
+void *forceFXListStoreMapIndex(void *map)
 {
-	// read the FXList name
-	const char *c = ini->getNextToken();
-	NameKeyType key = TheNameKeyGenerator->nameToKey(c);
-	FXList& fxl = TheFXListStore->m_fxmap[key];
-	fxl.clear();
-	ini->initFromINI(&fxl, TheFXListFieldParse);
+	typedef std::hash_map< NameKeyType, FXList, rts::hash<NameKeyType>, rts::equal_to<NameKeyType> > FXListMap;
+	return &(*(FXListMap *)map)[(NameKeyType)0];
 }
 
 //-------------------------------------------------------------------------------------------------

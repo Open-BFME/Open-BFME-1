@@ -110,26 +110,12 @@ RenderObjClass *Create_Render_Obj(const char *name, Real scale, Int color);
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ??1W3DDebrisDraw@@MAE@XZ present-unmatched
-W3DDebrisDraw::~W3DDebrisDraw(void)
-{
-	if (TheW3DShadowManager && m_shadow)
-	{	
-		TheW3DShadowManager->removeShadow(m_shadow);
-		m_shadow = NULL;
-	}
-	if (m_renderObject)
-	{
-		W3DDisplay::m_3DScene->Remove_Render_Object(m_renderObject);
-  	REF_PTR_RELEASE(m_renderObject);
- 		m_renderObject = NULL; 	
-	}
-	for (int i = 0; i < STATECOUNT; ++i)
-	{
-		REF_PTR_RELEASE(m_anims[i]);
-		m_anims[i] = NULL;
-	}
-}
+// ??1W3DDebrisDraw@@MAE@XZ: retail body 0x00750730 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DDebrisDrawDestructor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of these inline rows; keep them emitted.
+// A derived class' vtable names the inherited inline virtuals without re-emitting any base vtable.
+struct W3DDebrisDrawEmissionProbe : public W3DDebrisDraw { W3DDebrisDrawEmissionProbe(Thing *thing, const ModuleData *data) : W3DDebrisDraw(thing, data) {} };
+// ?forceW3DDebrisDrawVtable@@YAXPAVThing@@PBVModuleData@@@Z absent-from-retail
+void forceW3DDebrisDrawVtable(Thing *thing, const ModuleData *data) { W3DDebrisDrawEmissionProbe probe(thing, data); }
 
 //-------------------------------------------------------------------------------------------------
 // ?setShadowsEnabled@W3DDebrisDraw@@UAEX_N@Z present-unmatched

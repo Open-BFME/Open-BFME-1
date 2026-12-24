@@ -67,19 +67,17 @@ static const char *TheStructureCollapsePhaseNames[] =
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Update/StructureCollapseUpdateLifecycle.cpp
-// ??0StructureCollapseUpdate@@QAE@PAVThing@@PBVModuleData@@@Z present-unmatched
-StructureCollapseUpdate::StructureCollapseUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
+// ??0StructureCollapseUpdate@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x002AE200 lives in game/GameEngine/Source/GameLogic/Object/Update/StructureCollapseUpdateLifecycle.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only user of the class vftable here; a derived probe's
+// vftable keeps the inline virtual rows emitted without copying the module.
+struct StructureCollapseUpdateEmissionProbe : public StructureCollapseUpdate
 {
-	m_collapseFrame = 0;
-	m_collapseState = COLLAPSESTATE_STANDING;
-	m_collapseVelocity = 0.0f;
-	//Added By Sadullah Nader
-	//Initialization(s) inserted
-	m_burstFrame = 0;
-	m_currentHeight = 0.0f;
-	//
-	setWakeFrame(getObject(), UPDATE_SLEEP_FOREVER);
+	StructureCollapseUpdateEmissionProbe( Thing *thing, const ModuleData *moduleData ) : StructureCollapseUpdate( thing, moduleData ) { }
+};
+// ?forceStructureCollapseUpdateVirtuals@@YAXPAXPAVThing@@PBVModuleData@@@Z absent-from-retail
+void forceStructureCollapseUpdateVirtuals( void *place, Thing *thing, const ModuleData *moduleData )
+{
+	::new (place) StructureCollapseUpdateEmissionProbe( thing, moduleData );
 }
 
 //-------------------------------------------------------------------------------------------------
