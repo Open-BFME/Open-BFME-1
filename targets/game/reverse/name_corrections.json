@@ -23650,5 +23650,45 @@
   "after_sha256": "f213bfe2d408351eba951436e1cffc66dd6a75ece5f01553b9aa512c5be7ee7b",
   "evidence": "targets/game/reverse/identity_evidence/006b5a80-worker-calls.md",
   "reason": "invented draft name replaced by the name the ledger records for the matched body at the same retail address"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b61c0.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/BufferedStreamService006B61C0.cpp",
+  "old_name": "FileSource006B61C0",
+  "new_name": "Rva00694710AudioWorker",
+  "before_sha256": "5cd30ebda5fa2700d9c948ded45aee82b66f50a9af540cf6080e19ecf728b314",
+  "after_sha256": "ef3e9f037897c0f04c87b6131fe01f997821631fe0027aaf971b00b7707dcc9c",
+  "evidence": "targets/game/reverse/identity_evidence/006b61c0-worker-calls.md",
+  "reason": "Matched callee; the ledger's recorded name replaces the attempt's invented one."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b61c0.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/BufferedStreamService006B61C0.cpp",
+  "old_name": "StreamFileRef006B61C0",
+  "new_name": "Rva00691140Handle",
+  "before_sha256": "5cd30ebda5fa2700d9c948ded45aee82b66f50a9af540cf6080e19ecf728b314",
+  "after_sha256": "ef3e9f037897c0f04c87b6131fe01f997821631fe0027aaf971b00b7707dcc9c",
+  "evidence": "targets/game/reverse/identity_evidence/006b61c0-worker-calls.md",
+  "reason": "Matched callee; the ledger's recorded name replaces the attempt's invented one."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b61c0.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/BufferedStreamService006B61C0.cpp",
+  "old_name": "get",
+  "new_name": "rva00694130",
+  "before_sha256": "5cd30ebda5fa2700d9c948ded45aee82b66f50a9af540cf6080e19ecf728b314",
+  "after_sha256": "ef3e9f037897c0f04c87b6131fe01f997821631fe0027aaf971b00b7707dcc9c",
+  "evidence": "targets/game/reverse/identity_evidence/006b61c0-worker-calls.md",
+  "reason": "Matched callee; the ledger's recorded name replaces the attempt's invented one."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b61c0.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/BufferedStreamService006B61C0.cpp",
+  "old_name": "pump",
+  "new_name": "Rva006B61C0Pump",
+  "before_sha256": "5cd30ebda5fa2700d9c948ded45aee82b66f50a9af540cf6080e19ecf728b314",
+  "after_sha256": "ef3e9f037897c0f04c87b6131fe01f997821631fe0027aaf971b00b7707dcc9c",
+  "evidence": "targets/game/reverse/identity_evidence/006b61c0-worker-calls.md",
+  "reason": "Retail's thunk table contradicts the invented plain name; the address-qualified form keeps the description."
  }
 ]
