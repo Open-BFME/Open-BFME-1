@@ -92431,3 +92431,4 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?rva003ACA10@Glo012F1024Item32@@QBE?AUICoord2D@@XZ,0x00007950,abi-view=?getStartPos@AnimateWindow@@QAE?AUICoord2D@@XZ;ILT to the 18-byte two-int getter at 0x003ACA10; called by the loop at 0x003AE490 on each 32-byte entry
 ?rva003C0250@Glo012F1028Type@@QAE_NABVAsciiString@@ABUICoord2D@@_N00M@Z,0x00024D4D,ILT to 0x003C0250 (ret 0x18); 0x003AE490 +0xb4 calls it with the global 0x012F1028 in ECX and six arguments
 ?rva003CC780@Rva003CC780CopyView@@QAEXPBX@Z,0x003CC780,abi-view=??0Rva003CC780Record@@QAE@ABU0@@Z;void view of the record copy constructor; called through ILT 0x00042316 by the grid constructor 0x003D28D0
+?findPosition00238D10@MeleePosition00238D10@@QAE_NPAVObject@@PAUCoord3D@@0PBU3@_NPAH3@Z,0x00238D10,HordeContain 0x002440E0 calls it with its seven arguments; ret 0x1C and the visible copy of the body in HordeMeleeTarget002440E0.cpp compiles to the retail bytes
