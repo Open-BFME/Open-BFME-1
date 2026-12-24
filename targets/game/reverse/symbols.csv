@@ -80784,7 +80784,7 @@ name,address,notes
 ?calcFlightPath@BezierProjectileBehavior@@AAE_N_N@Z,0x00021BD9,ILT 0x00021BD9 -> 0x001EF5E0; BezierProjectileBehavior::projectileFireAtObjectOrPosition recalc path ilt-verified=T1-access(efp=1.30e-03)
 ?calcNumPrereqUnitsOwned@ProductionPrerequisite@@ABEHPBVPlayer@@QAH@Z,0x000379B1
 ?calcPercent@@YA?AVUnicodeString@@ABUOverallStats@@HV1@@Z,0x0050B200,Generals WOLWelcomeMenu twin; updateOverallStats calls this helper six times at retail 0x0050B440
-?calcPhysicsXformThrust@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z,0x00027651,ILT thunk to the thrust physics transform helper
+?calcPhysicsXformThrustRva00420B60@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z,0x00027651,ILT thunk to the thrust physics transform helper
 ?calcPhysicsXformTreads@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z,0x00034ABD,ILT thunk to the treads physics transform helper
 ?calcPitches@GeometryInfo@@QBEXABUCoord3D@@ABV1@0AAM2@Z,0x0087EC20,GeometryInfo pitch calculation body decoded from Weapon::isWithinTargetPitch retail callsite
 ?calcSleepDelay@LifetimeUpdate@@AAEIII@Z,0x0003596D,LifetimeUpdate constructor calls its out-of-line helper through this ILT
