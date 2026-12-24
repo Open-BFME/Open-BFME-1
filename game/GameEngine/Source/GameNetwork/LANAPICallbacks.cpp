@@ -182,206 +182,7 @@ void LANAPI::OnHasMap( UnsignedInt playerIP, Bool status )
 	}//if
 }// void LANAPI::OnHasMap( UnicodeString player, Bool status ) 
 
-// ?OnGameOptions@LANAPI@@ present-unmatched
-void LANAPI::OnGameOptions( UnsignedInt playerIP, Int playerSlot, AsciiString options )
-{
-	if (!m_currentGame)
-		return;
-
-	if (m_currentGame->getIP(playerSlot) != playerIP)
-		return; // He's not in our game?!?
-	
-	
-	if (m_currentGame->isGameInProgress())
-		return; // we don't want to process any game options while in game.
-
-	if (playerSlot == 0 && !m_currentGame->amIHost())
-	{
-		m_currentGame->setLastHeard(timeGetTime());
-		AsciiString oldOptions = GameInfoToAsciiString(m_currentGame); // save these off for if we get booted
-		if(ParseGameOptionsString(m_currentGame,options))
-		{
-			lanUpdateSlotList();
-			updateGameOptions();
-		}
-		Bool booted = true;
-		for(Int player = 1; player< MAX_SLOTS; player++)
-		{
-			if(m_currentGame->getIP(player) == m_localIP)
-			{
-				booted = false;
-				break;
-			}				
-		}
-		if(booted)
-		{
-			// restore the options with us in so we can save prefs
-			ParseGameOptionsString(m_currentGame, oldOptions);
-			OnPlayerLeave(m_name);
-		}
-
-	}
-	else
-	{
-		// Check for user/host updates
-		{
-			AsciiString key;
-			AsciiString munkee = options;
-			munkee.nextToken(&key, "=");
-			//DEBUG_LOG(("GameOpt request: key=%s, val=%s from player %d\n", key.str(), munkee.str(), playerSlot));
-
-			LANGameSlot *slot = m_currentGame->getLANSlot(playerSlot);
-			if (!slot)
-				return;
-
-			if (key == "User")
-			{
-				slot->setLogin(munkee.str()+1);
-				return;
-			}
-			else if (key == "Host")
-			{
-				LANPlayer *user = slot->getUser();
-				if (user)
-					user->setHost(munkee.str()+1);
-				return;
-			}
-		}
-
-		// Parse player requests (side, color, etc)
-		if( AmIHost() && m_localIP != playerIP)
-		{
-			if (options.compare("HELLO") == 0)
-			{
-				m_currentGame->setPlayerLastHeard(playerSlot, timeGetTime());
-			}
-			else
-			{
-				m_currentGame->setPlayerLastHeard(playerSlot, timeGetTime());
-				Bool change = false;
-				Bool shouldUnaccept = false;
-				AsciiString key;
-				options.nextToken(&key, "=");
-				Int val = atoi(options.str()+1);
-				DEBUG_LOG(("GameOpt request: key=%s, val=%s from player %d\n", key.str(), options.str(), playerSlot));
-
-				LANGameSlot *slot = m_currentGame->getLANSlot(playerSlot);
-				if (!slot)
-					return;
-
-				if (key == "Color")
-				{
-					if (val >= -1 && val < TheMultiplayerSettings->getNumColors() && val != slot->getColor() && slot->getPlayerTemplate() != PLAYERTEMPLATE_OBSERVER)
-					{
-						Bool colorAvailable = TRUE;
-						if(val != -1 )
-						{
-							for(Int i=0; i <MAX_SLOTS; i++)
-							{
-								LANGameSlot *checkSlot = m_currentGame->getLANSlot(i);
-								if(val == checkSlot->getColor() && slot != checkSlot)
-								{
-									colorAvailable = FALSE;
-									break;
-								}
-							}
-						}
-						if(colorAvailable)
-							slot->setColor(val);
-						change = true;
-					}
-					else
-					{
-						DEBUG_LOG(("Rejecting invalid color %d\n", val));
-					}
-				}
-				else if (key == "PlayerTemplate")
-				{
-					if (val >= PLAYERTEMPLATE_MIN && val < ThePlayerTemplateStore->getPlayerTemplateCount() && val != slot->getPlayerTemplate())
-					{
-						slot->setPlayerTemplate(val);
-						if (val == PLAYERTEMPLATE_OBSERVER)
-						{
-							slot->setColor(-1);
-							slot->setStartPos(-1);
-							slot->setTeamNumber(-1);
-						}
-						change = true;
-						shouldUnaccept = true;
-					}
-					else
-					{
-						DEBUG_LOG(("Rejecting invalid PlayerTemplate %d\n", val));
-					}
-				}
-				else if (key == "StartPos" && slot->getPlayerTemplate() != PLAYERTEMPLATE_OBSERVER)
-				{
-						
-					if (val >= -1 && val < MAX_SLOTS && val != slot->getStartPos())
-					{
-						Bool startPosAvailable = TRUE;
-						if(val != -1)
-							for(Int i=0; i <MAX_SLOTS; i++)
-							{
-								LANGameSlot *checkSlot = m_currentGame->getLANSlot(i);
-								if(val == checkSlot->getStartPos() && slot != checkSlot)
-								{
-									startPosAvailable = FALSE;
-									break;
-								}
-							}
-						if(startPosAvailable)
-							slot->setStartPos(val);
-						change = true;
-						shouldUnaccept = true;
-					}
-					else
-					{
-						DEBUG_LOG(("Rejecting invalid startPos %d\n", val));
-					}
-				}
-				else if (key == "Team")
-				{
-					if (val >= -1 && val < MAX_SLOTS/2 && val != slot->getTeamNumber() && slot->getPlayerTemplate() != PLAYERTEMPLATE_OBSERVER)
-					{
-						slot->setTeamNumber(val);
-						change = true;
-						shouldUnaccept = true;
-					}
-					else
-					{
-						DEBUG_LOG(("Rejecting invalid team %d\n", val));
-					}
-				}
-				else if (key == "NAT")
-				{
-					if ((val >= FirewallHelperClass::FIREWALL_TYPE_SIMPLE) &&
-							(val <= FirewallHelperClass::FIREWALL_TYPE_DESTINATION_PORT_DELTA))
-					{
-						slot->setNATBehavior((FirewallHelperClass::FirewallBehaviorType)val);
-						DEBUG_LOG(("NAT behavior set to %d for player %d\n", val, playerSlot));
-						change = true;
-					}
-					else
-					{
-						DEBUG_LOG(("Rejecting invalid NAT behavior %d\n", (Int)val));
-					}
-				}
-
-				if (change)
-				{
-					if (shouldUnaccept)
-						m_currentGame->resetAccepted();
-					RequestGameOptions(GenerateGameOptionsString(), true);
-					lanUpdateSlotList();
-					DEBUG_LOG(("Slot value is color=%d, PlayerTemplate=%d, startPos=%d, team=%d\n",
-						slot->getColor(), slot->getPlayerTemplate(), slot->getStartPos(), slot->getTeamNumber()));
-					DEBUG_LOG(("Slot list updated to %s\n", GenerateGameOptionsString().str()));
-				}
-			}
-		}
-	}
-}
+// ?OnGameOptions@LANAPI@@UAEXPAUBfmeNetAddress@@IVAsciiString@@@Z: retail body 0x00689F00 lives in game/GameEngine/Source/GameNetwork/LANAPIOnGameOptions.cpp; the Zero Hour body here was a second strong definition.
 
 
 /*
@@ -637,4 +438,24 @@ void LANAPI::OnChat( UnicodeString player, UnsignedInt ip, UnicodeString message
 		}
 	}
 	GadgetListBoxSetItemData(chatWindow, (void *)-1, index);
+}
+
+// Header setters this file has rows for; only the removed Zero Hour body used them here.
+// ?forceGameLastHeard@@YAPAXXZ absent-from-retail
+void *forceGameLastHeard()
+{
+	void (LANGameInfo::*f)(UnsignedInt) = &LANGameInfo::setLastHeard;
+	return *(void **)&f;
+}
+// ?forceSlotNATBehavior@@YAPAXXZ absent-from-retail
+void *forceSlotNATBehavior()
+{
+	void (GameSlot::*f)(FirewallHelperClass::FirewallBehaviorType) = &GameSlot::setNATBehavior;
+	return *(void **)&f;
+}
+// ?forcePlayerLogin@@YAPAXXZ absent-from-retail
+void *forcePlayerLogin()
+{
+	void (LANPlayer::*f)(AsciiString) = &LANPlayer::setLogin;
+	return *(void **)&f;
 }

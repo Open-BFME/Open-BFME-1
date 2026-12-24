@@ -115,39 +115,7 @@ ThingFactory::ThingFactory()
 //-------------------------------------------------------------------------------------------------
 /** Create a new template with name 'name' and add to our template list */
 //-------------------------------------------------------------------------------------------------
-// ?newTemplate@ThingFactory@@ present-unmatched
-ThingTemplate *ThingFactory::newTemplate( const AsciiString& name )
-{
-	ThingTemplate *newTemplate;
-
-	// allocate template
-	newTemplate = newInstance(ThingTemplate);
-
-	// if the default template is present, get it and copy over any data to the new template
-	const ThingTemplate *defaultT = findTemplate( AsciiString( "DefaultThingTemplate" ), FALSE );
-	if( defaultT )
-	{
-
-		// copy over static data
-		*newTemplate = *defaultT;
-		newTemplate->setCopiedFromDefault();
-
-	}  // end if
-
-	// give template a unique identifier
-	newTemplate->friend_setTemplateID( m_nextTemplateID++ );
-	DEBUG_ASSERTCRASH( m_nextTemplateID != 0, ("m_nextTemplateID wrapped to zero") );
-
-	// assign name
-	newTemplate->friend_setTemplateName( name );
-
-	// add to list
-	addTemplate( newTemplate );
-
-	// return the newly created template
-	return newTemplate;
-
-}
+// ?newTemplate@ThingFactory@@QAEPAVThingTemplate@@ABVAsciiString@@@Z: retail body 0x00139B40 lives in game/GameEngine/Source/Common/Thing/ThingFactoryNewTemplate.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Create newTemplate, copy data from final override of 'thingTemplate' to the newly created one,
@@ -492,3 +460,11 @@ void ThingFactory::postProcessLoad()
 	exit(0);
 #endif
 }  // end postProcess
+
+// The removed Zero Hour body was the only user here of the template assignment; this keeps
+// the out-of-line copies this file has rows for.
+// ?forceThingTemplateAssign@@YAXAAVThingTemplate@@ABV1@@Z absent-from-retail
+void forceThingTemplateAssign(ThingTemplate &to, const ThingTemplate &from)
+{
+	to = from;
+}

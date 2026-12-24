@@ -3946,21 +3946,7 @@ void Drawable::removeFromList(Drawable **pListHead)
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ?updateHiddenStatus@Drawable@@IAEXXZ present-unmatched
-void Drawable::updateHiddenStatus()
-{
-	Bool hidden = m_hidden || m_hiddenByStealth;
-	if( hidden )
-		TheInGameUI->deselectDrawable( this );
-
-	for (DrawModule** dm = getDrawModules(); *dm; ++dm)
-	{
-		ObjectDrawInterface* di = (*dm)->getObjectDrawInterface();
-		if (di)
-			di->setHidden(hidden != 0);
-	}
-	
-}
+// ?updateHiddenStatus@Drawable@@IAEXXZ: retail body 0x00411CD0 lives in game/GameEngine/Source/GameClient/DrawableUpdateHiddenStatus.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Hide or un-hide drawable */

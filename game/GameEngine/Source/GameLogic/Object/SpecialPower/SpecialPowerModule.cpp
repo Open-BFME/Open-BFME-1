@@ -272,16 +272,7 @@ Bool SpecialPowerModule::initiateIntentToDoSpecialPower( const Object *targetObj
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ?triggerSpecialPower@SpecialPowerModule@@IAEXPBUCoord3D@@@Z present-unmatched
-void SpecialPowerModule::triggerSpecialPower( const Coord3D *location )
-{
-	aboutToDoSpecialPower( location );	// do BEFORE recharge
-
-	createViewObject(location);
-	
-	// we won't be able to use the power for X number of frames now
-	startPowerRecharge();
-}
+// ?triggerSpecialPower@SpecialPowerModule@@IAEXPBUCoord3D@@@Z: retail body 0x00269C50 lives in game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModuleTriggerSpecialPower.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
