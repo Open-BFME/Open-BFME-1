@@ -1,56 +1,55 @@
-// ?playSound@BfmeLivingWorldManager@@QAEXXZ
-// partial score=0.9293 date=2026-09-07
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
+// ?rva0060F3C0@BfmeLivingWorldManager@@QAEXXZ
 
 // The LivingWorldManager plays a queued Living World audio event, drops the
 // queued name, marks LivingWorldLogic as active, and clears its pending flag.
 
-extern "C" __declspec(dllimport) int __stdcall bfmeLockVGP(int *refCount);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(
+	long volatile *value);
 
 class BfmeStringData
 {
 public:
 	virtual ~BfmeStringData();
 
-	int m_refCount;
+	long m_refCount;
+
+	void destroy()
+	{
+		delete this;
+	}
 
 	void Release_Ref()
 	{
-		if (bfmeLockVGP(&m_refCount) <= 0)
-			delete this;
+		long references = InterlockedDecrement(&m_refCount);
+		if (references <= 0)
+			destroy();
 	}
 };
 
-class AsciiString
+class AsciiString;
+
+// The queued name, seen as the string's one data pointer.
+class QueuedSoundName
 {
 public:
-	AsciiString() : m_data(0)
+	const AsciiString &asString() const
 	{
-	}
-
-	AsciiString(const AsciiString &other) : m_data(other.m_data)
-	{
-	}
-
-	~AsciiString()
-	{
-	}
-
-	bool isEmpty() const
-	{
-		return m_data == 0;
+		return *reinterpret_cast<const AsciiString *>(this);
 	}
 
 	void clear()
 	{
-		if (m_data)
+		// Through a reference and a separate destroy(): this gives the string
+		// data and its address the registers retail uses.
+		BfmeStringData *&data = m_data;
+		if (data != 0)
 		{
-			m_data->Release_Ref();
+			data->Release_Ref();
 			m_data = 0;
 		}
 	}
 
-	private:
 	BfmeStringData *m_data;
 };
 
@@ -62,15 +61,18 @@ enum LivingWorldID
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &eventName, LivingWorldID ownerID);
-	void destroyAudioEventRTS();
-	~AudioEventRTS()
-	{
-		destroyAudioEventRTS();
-	}
+	~AudioEventRTS();
 
 private:
 	unsigned char m_padding[0x70];
+};
+
+// Retail has two AudioEventRTS constructors with this signature. This name
+// selects the thin one at 0x000B4780, which calls initFromName out of line.
+class Rva000B4780AudioEvent : public AudioEventRTS
+{
+public:
+	Rva000B4780AudioEvent(const AsciiString &eventName, LivingWorldID ownerID);
 };
 
 class ClientSubsystem
@@ -106,27 +108,22 @@ extern CampaignObject *TheLivingWorldLogic;
 class BfmeLivingWorldManager
 {
 public:
-	void playSound();
-	AsciiString &soundName()
-	{
-		return *reinterpret_cast<AsciiString *>(&m_soundName);
-	}
+	void rva0060F3C0();
 
 private:
 	unsigned char m_padding[0x238];
-	BfmeStringData *m_soundName;
+	QueuedSoundName m_soundName;
 	LivingWorldID m_soundOwner;
 	unsigned char m_padding240[0x54];
 	unsigned char m_soundPending;
 };
 
-// ?playSound@BfmeLivingWorldManager@@QAEXXZ
-void BfmeLivingWorldManager::playSound()
+void BfmeLivingWorldManager::rva0060F3C0()
 {
-	AsciiString &soundName = *reinterpret_cast<AsciiString *>(&m_soundName);
-	if (m_soundName)
+	QueuedSoundName &soundName = m_soundName;
+	if (m_soundName.m_data)
 	{
-		AudioEventRTS event(soundName, m_soundOwner);
+		Rva000B4780AudioEvent event(soundName.asString(), m_soundOwner);
 		ClientSubsystem *audio = TheAudioClientUpdate;
 		audio->addAudioEvent(&event);
 		soundName.clear();
