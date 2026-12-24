@@ -83600,6 +83600,7 @@ name,address,notes
 ?g_bfmeVftTQA@@3PAPAXA,0x00CC7450,pin
 ?g_bfmeVftTQD@@3PAPAXA,0x00D29D30,pin
 ?g_bfmeVftTUA@@3PAPAXA,0x00D296B0,pin
+?rva004005D0@Path@@QAEXPAVObject@@PAVPathNode@@1PBUCoord3D@@M@Z,0x0001F27B,Path reverse-turn helper ILT; called from 0x00401070
 ?vftable_011296B0@@3HA,0x00D296B0,pin
 ?g_bfmeVftTVA@@3PAPAXA,0x00D29A9C,pin
 ?g_bfmeVftTXA@@3PAPAXA,0x00D3DEE4,pin
