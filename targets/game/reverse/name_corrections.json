@@ -24400,5 +24400,65 @@
   "after_sha256": "4ada83b6ce350d1067b0c2e82410d8e1ba002394d7d65d7ea49ccba4df0f3bcd",
   "evidence": "targets/game/reverse/identity_evidence/0035ee70-xml-reader-token-step.md",
   "reason": "The ILT order contradicts finish for the XML reader token step at 0x0035EE70; the other callers already use the address name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002e9aa0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngineParseObjectStatusEvent.cpp",
+  "old_name": "finish",
+  "new_name": "rva0035EE70",
+  "before_sha256": "8cf9e548782e2159a0fff916521d10a3f1230fc5359d8c0f82ac4b694c9cc5f5",
+  "after_sha256": "3c953e090b81f389820641fd6f69bfffab6410ad3d7e04b104fea76daa6ff224",
+  "evidence": "targets/game/reverse/identity_evidence/0035ee70-xml-reader-token-step.md",
+  "reason": "The ILT order contradicts finish for the XML reader token step at 0x0035EE70; the other callers already use the address name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002ec0a0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngineParseTokenEventList.cpp",
+  "old_name": "finish",
+  "new_name": "rva0035EE70",
+  "before_sha256": "69a8a493e9e176ddc733b1f81cffcaf064466aeb82f1e75807994f2385dfae1f",
+  "after_sha256": "4ada83b6ce350d1067b0c2e82410d8e1ba002394d7d65d7ea49ccba4df0f3bcd",
+  "evidence": "targets/game/reverse/identity_evidence/0035ee70-xml-reader-token-step.md",
+  "reason": "The ILT order contradicts finish for the XML reader token step at 0x0035EE70; the other callers already use the address name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004e8320.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/VictoryConditionsShowEndGame.cpp",
+  "old_name": "getTotalBuildingsBuilt",
+  "new_name": "bfme_setAptText",
+  "before_sha256": "e0e75c3454bd2f675f25ae98e17f09a9876a0d55be43189dc35ebb0034c23251",
+  "after_sha256": "efe237c991f6f54fee28361c04b010f1c3c8438f7a2a6a22ffbe85cd32345832",
+  "evidence": "targets/game/reverse/identity_evidence/prs-346-354-range-pairs.md",
+  "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006d3480.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRender.cpp",
+  "old_name": "Render",
+  "new_name": "rva006D3480",
+  "before_sha256": "d2dc5618aa17ac202ad94b7a03cb30163afdd617d5554ce89d77763ba3b25f87",
+  "after_sha256": "447929dbc97f015cbbd46263e04b1dd3a4d6b926657a3b67b51688204c5d0ae3",
+  "evidence": "targets/game/reverse/identity_evidence/006d3480-height-map-draw.md",
+  "reason": "The draft label Render was never recorded and the ILT order contradicts it on HeightMapRenderObjClass."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006d3480.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRender.cpp",
+  "old_name": "apply",
+  "new_name": "rva006D2480",
+  "before_sha256": "d2dc5618aa17ac202ad94b7a03cb30163afdd617d5554ce89d77763ba3b25f87",
+  "after_sha256": "447929dbc97f015cbbd46263e04b1dd3a4d6b926657a3b67b51688204c5d0ae3",
+  "evidence": "targets/game/reverse/identity_evidence/006d3480-height-map-draw.md",
+  "reason": "The draft used apply as a placeholder method on address-named classes. 0x006D2480 has a recorded address name and the other bodies have no known name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006d3480.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRender.cpp",
+  "old_name": "apply",
+  "new_name": "rva006DA2D0",
+  "before_sha256": "d2dc5618aa17ac202ad94b7a03cb30163afdd617d5554ce89d77763ba3b25f87",
+  "after_sha256": "447929dbc97f015cbbd46263e04b1dd3a4d6b926657a3b67b51688204c5d0ae3",
+  "evidence": "targets/game/reverse/identity_evidence/006d3480-height-map-draw.md",
+  "reason": "The draft used apply as a placeholder method on address-named classes. 0x006D2480 has a recorded address name and the other bodies have no known name."
  }
 ]
