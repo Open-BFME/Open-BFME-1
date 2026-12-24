@@ -1,10 +1,4 @@
-// ?checkFootprint003DFF70@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_NPAH@Z
-// partial score=0.5087 date=2026-10-13
-// Native Overridable/OVERRIDE access preserves kindof offset+C8; native base is12B.
-// Measured against full816B boundary:822B377diff (prior824B438diff).
-// No identity/signature/pin changes; bank only. Lookup visibility worsens844B705diff.
-// stlport
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /I. /Igame/GameEngine/Source/GameLogic/Object /Igame/GameEngine/Source/Common/Thing
+// cl: /DNDEBUG /MD /Igame/GameEngine/Source/GameLogic/Object
 //
 // Retail 0x003DFF70 (816 bytes through ret 0x1c): a BFME variant of the Zero
 // Hour Pathfinder::checkDestination (AIPathfind.cpp:4924) that also reports a
@@ -19,34 +13,44 @@
 // terrain slot at +0xBC accepts the cell centre) and accumulates *cost from
 // the goal and position units instead of rejecting allies' cells. Layouts
 // follow PathfindCheckDestination.cpp (0x003DD7A0).
+//
+// Match notes: the two impassable types (5 and 6) are rejected by separate
+// statements; one `||` test makes MSVC 7.1 keep the constant 1 in a register
+// for the whole function. One variable holds the goal and then the position id.
 
-typedef int Int;
-typedef bool Bool;
-typedef float Real;
+#include "../../../Include/Common/ScalarTypes.h"
+
 typedef unsigned int ObjectID;
-const ObjectID INVALID_ID=0;
+const ObjectID INVALID_ID = 0;
 
+#include "../../../../Libraries/Include/Lib/ICoord2D.h"
+#include "../../../../Libraries/Include/Lib/Coord3D.h"
+struct IRegion2D { ICoord2D lo, hi; };
 
-
-enum Relationship { ENEMIES=0, NEUTRAL=1, ALLIES=2 };
-
-
-
-
-
-
-
-
+enum Relationship { ENEMIES = 0, NEUTRAL = 1, ALLIES = 2 };
 enum PathfindLayerEnum { LAYER_GROUND = 1 };
 
+// The override walk stays an out-of-line call through ILT 0x000022BB.
+class Overridable
+{
+public:
+	virtual ~Overridable();
+	const Overridable *getFinalOverride() const;
 
-#include "Common/GameMemory.h"
-#include "Common/Overridable.h"
-#include "Common/Override.h"
+	Overridable *m_nextOverride;	// +0x04
+	bool m_isOverride;					// +0x08
+};
 
 class ThingTemplate : public Overridable
 {
 public:
+	const ThingTemplate *resolve() const
+	{
+		if (m_nextOverride)
+			return (const ThingTemplate *)m_nextOverride->getFinalOverride();
+		return this;
+	}
+
 	unsigned char m_beforeKindof[0xc8 - 0x0c];
 	unsigned int m_kindof[4];	// +0xC8 KindOf bit words
 };
@@ -59,7 +63,7 @@ public:
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
 #define OBJECT_TU_MEMBERS \
- const ThingTemplate *getTemplate() const { return OVERRIDE<ThingTemplate>(m_template); } \
+ const ThingTemplate *getTemplate() const { if (!m_template) return 0; return ((const ThingTemplate *)m_template)->resolve(); } \
  ObjectID getID() const { return (ObjectID)m_id; } \
  AIUpdateInterface *getAIUpdateInterface() const { return m_ai; } \
  Bool bfmeIsComputerControlled() const; \
@@ -151,11 +155,7 @@ public:
 	{
 		if (objID == INVALID_ID)
 			return false;
-		if (!m_info)
-			return false;
-		if (m_info->m_obstacleID == objID)
-			return true;
-		return false;
+		if (!m_info) return false; if (m_info->m_obstacleID == objID) return true; return false;
 	}
 
 	ObjectID getGoalUnit() const { return m_info ? m_info->m_goalUnitID : INVALID_ID; }
@@ -200,6 +200,13 @@ __declspec(noinline) PathfindCell *PathfindLayer::getCell(Int cellX, Int cellY)
 	return cell;
 }
 
+static __forceinline void cellCentre(Coord3D &pos, Int cellX, Int cellY)
+{
+	pos.x = (cellX + 0.5f) * 10.0f;
+	pos.y = (cellY + 0.5f) * 10.0f;
+	pos.z = TheTerrainLogic->getLayerHeight(pos.x, pos.y, LAYER_GROUND);
+}
+
 class Pathfinder
 {
 public:
@@ -230,27 +237,24 @@ private:
 	PathfindLayer m_layers[16];
 };
 
+// ?checkFootprint003DFF70@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_NPAH@Z
 Bool Pathfinder::checkFootprint003DFF70(const Object *obj, Int cellX, Int cellY,
 	PathfindLayerEnum layer, Int iRadius, Bool centerInCell, Int *cost)
 {
-	Int radiusCopy = iRadius;
-
 	if (obj->getTemplate()->m_kindof[3] & 0x1000)
 	{
 		if (layer != LAYER_GROUND)
 		{
-			radiusCopy = 1;
+			iRadius = 1;
 			centerInCell = true;
 		}
 		else
 		{
 			Coord3D pos;
-			pos.y = (cellY + 0.5f) * 10.0f;
-			pos.x = (cellX + 0.5f) * 10.0f;
-			pos.z = TheTerrainLogic->getLayerHeight(pos.x, pos.y, LAYER_GROUND);
+			cellCentre(pos, cellX, cellY);
 			if (TheTerrainLogic->slotBC(&pos))
 			{
-				radiusCopy = 1;
+				iRadius = 1;
 				centerInCell = true;
 			}
 		}
@@ -258,11 +262,11 @@ Bool Pathfinder::checkFootprint003DFF70(const Object *obj, Int cellX, Int cellY,
 	if ((obj->getTemplate()->m_kindof[2] & 0x2000000) &&
 		(obj->getTemplate()->m_kindof[0] & 0x100) && layer != LAYER_GROUND)
 	{
-		radiusCopy = 1;
+		iRadius = 1;
 		centerInCell = false;
 	}
 
-	Int numCellsAbove = radiusCopy;
+	Int numCellsAbove = iRadius;
 	if (centerInCell) numCellsAbove++;
 	*cost = 0;
 	Int i, j;
@@ -273,9 +277,9 @@ Bool Pathfinder::checkFootprint003DFF70(const Object *obj, Int cellX, Int cellY,
 		ignoreId = obj->getAIUpdateInterface()->getIgnoredObstacleID();
 		objID = obj->getID();
 	}
-	for (i = cellX - radiusCopy; i < cellX + numCellsAbove; i++)
+	for (i = cellX - iRadius; i < cellX + numCellsAbove; i++)
 	{
-		for (j = cellY - radiusCopy; j < cellY + numCellsAbove; j++)
+		for (j = cellY - iRadius; j < cellY + numCellsAbove; j++)
 		{
 			PathfindCell *cell = getCell(layer, i, j);
 			if (cell == 0)
@@ -292,21 +296,23 @@ Bool Pathfinder::checkFootprint003DFF70(const Object *obj, Int cellX, Int cellY,
 					continue;
 				return false;
 			}
-			if (cell->getRawType() == 5 || cell->getRawType() == 6)
+			if (cell->getRawType() == 5)
+				return false;
+			if (cell->getRawType() == 6)
 				return false;
 			if ((cell->getGoalAircraftByte() & 1) && obj->bfmeIsComputerControlled())
 				return false;
 			if (cell->getFlags() == 0)
 				continue;
 
-			ObjectID goalUnitID = cell->getGoalUnit();
-			if (goalUnitID == objID)
+			ObjectID unitID = cell->getGoalUnit();
+			if (unitID == objID)
 				continue;
-			if (ignoreId != INVALID_ID && ignoreId == goalUnitID)
+			if (ignoreId != INVALID_ID && ignoreId == unitID)
 				continue;
-			if (goalUnitID != INVALID_ID)
+			if (unitID != INVALID_ID)
 			{
-				Object *unit = TheGameLogic->findObjectByID(goalUnitID);
+				Object *unit = TheGameLogic->findObjectByID(unitID);
 				if (unit)
 				{
 					if (unit->m_containedBy == obj)
@@ -318,17 +324,22 @@ Bool Pathfinder::checkFootprint003DFF70(const Object *obj, Int cellX, Int cellY,
 				}
 			}
 
-			ObjectID posUnitID = cell->getPosUnit();
-			if (posUnitID == objID)
+			unitID = cell->getPosUnit();
+			if (unitID == objID)
 				continue;
-			if (posUnitID == INVALID_ID)
-				continue;
-			Object *unit = TheGameLogic->findObjectByID(posUnitID);
-			if (!unit)
-				continue;
-			if (unit->m_containedBy == obj)
-				continue;
-			*cost += obj->getRelationship(unit) == ALLIES ? 3 : 1;
+			if (unitID != INVALID_ID)
+			{
+				Object *unit = TheGameLogic->findObjectByID(unitID);
+				if (unit)
+				{
+					if (unit->m_containedBy == obj)
+						continue;
+					if (obj->getRelationship(unit) == ALLIES)
+						*cost += 3;
+					else
+						(*cost)++;
+				}
+			}
 		}
 	}
 	return true;
