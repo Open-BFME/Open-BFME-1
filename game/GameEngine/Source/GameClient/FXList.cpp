@@ -589,12 +589,12 @@ public:
 				Matrix3D aimingMatrix(1);
 				aimingMatrix.Rotate_Z( aimingAngle );
 
-				reallyDoFX(primary->getPosition(), &aimingMatrix, primary, secondary);
+				rva0042A270(primary->getPosition(), &aimingMatrix, primary, secondary);
 			}
 			else
 				// if we have an object, then adjust the offset and direction by the object's transformation
 				// matrix, so that (say) an offset of +10 in the z axis "follows" the orientation of the object.
-				reallyDoFX(primary->getPosition(), primary->getTransformMatrix(), primary, secondary);
+				rva0042A270(primary->getPosition(), primary->getTransformMatrix(), primary, secondary);
 		}
 		else
 		{
@@ -629,7 +629,9 @@ public:
 	}
 
 protected:
-	void reallyDoFX(const Coord3D *, const Matrix3D *, const Object *, const Object *) const;
+	// reallyDoFX of BFME at 0x0042A270. The pin of its thunk has an
+	// address-derived name: the thunk table contradicts reallyDoFX with a struct Coord3D.
+	void rva0042A270(const Coord3D *, const Matrix3D *, const Object *, const Object *) const;
 
 	void reallyDoFX(const Coord3D *primary, const Matrix3D* mtx, const Object* thingToAttachTo, Real overrideRadius ) const
 	{
