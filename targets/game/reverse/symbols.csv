@@ -81368,6 +81368,7 @@ name,address,notes
 ?create@RadarCreateEventShim@@QAEXPBUCoord3D@@W4RadarEventType@@M@Z,0x00108140,Radar createEvent incremental-link thunk target through a TU-local forwarding shim
 ?create@Rva004588D0DecalTemplate@@QAEXURva0075BE60Position@@IHAAVRadiusDecal@@M@Z,0x0000D3E6,ILT to 0x004588D0; by-value position view for 0x0075BE60: body RET 28 reads a twelve-byte position then count color RadiusDecal reference and scale
 ?create@Rva005D0490@@QAEPAXXZ,0x00001B18,Open2 0x005D0490 tail callee (ILT -> 0x005CFF50)
+?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z,0x008D0080,EA's name from ea_evidence.csv; replaces the address-derived pin create@Rva8D0D80State; called by 0x008D0C60 and 0x008D0D80 and 0x008D1540
 ?create@Rva8D0D80State@@QAEPAVRva8D0D80Result@@PAX00HH@Z,0x008D0080,address-derived Apt object creation helper called by 0x008D0D80
 ?create@ScriptEngineCreateNamedMapRevealShim@@QAEXABVAsciiString@@0M0@Z,0x0034EF80,ScriptEngine createNamedMapReveal incremental-link thunk target through a TU-local forwarding shim
 ?create@StructureCollapseOCLShim@@QBEPAVObject@@PBV2@PBUCoord3D@@1I@Z,0x00002A59,StructureCollapse doPhaseStuff BFME OCL creation call thunk
@@ -87324,7 +87325,7 @@ name,address,notes
 ?ready@GenOwner@@QAE_NXZ,0x0004425B,S3 back-step guarded virtual float family predicate (address-derived name)
 ?ready@Rva00412010Inner@@QAE_NXZ,0x00019B5F,Open-BFME5 ILT callee of Rva00412010::test; gen-thunk target FUN_005c9980
 ?realMapPathToPortableMapPath@GameState@@QBE?AV?$StringBase@D@@ABV2@@Z,0x0010F280,same body as the AsciiString-typed ledger row; BFME AsciiString is StringBase<char> so the callee mangles with the instantiation
-?reallyDoFX@ParticleSystemFXNugget@@IBEXPBUCoord3D@@PBVMatrix3D@@PBVObject@@2@Z,0x0000F105,zh-landmulti per-site callee copy (body proven byte-equal)
+?rva0042A270@ParticleSystemFXNugget@@IBEXPBUCoord3D@@PBVMatrix3D@@PBVObject@@2@Z,0x0000F105,ILT to 0x0042A270; called by doFXObj 0x0042B120; replaces the pin reallyDoFX that ilt_oracle contradicts
 ?rebuildPolygonList007A50A0@WaterRenderObjClass@@QAEXH@Z,0x000151D6,ILT to 0x007A50A0; WaterRenderObjClass::update 0x007A7D70 calls this ILT at +0x7A with one zero stack argument when bit 0 of 0x012EF418 is set; target is thiscall ret 4 and ignores the argument; it clears the this+0x2ac list through 0x007A1330 then appends one new 0x80-byte object per polygon trigger (flag +0x32 and more than 2 points); address-derived name; the older setGridTransform(const Matrix3D*) pin here is contradicted by the matched 24-byte setter at 0x0079FB30
 ?rebuildScatterTargets@Weapon@@IAEXXZ,0x00040589,ILT jmp to body 0x001E8670 (landed Rva001E8670Weapon rebuildScatterTargets); called by Weapon::setClipPercentFull 0x001E9E60+0x115 with ecx=this and no args; callee ends bare ret; ZH Weapon.cpp:1883 twin call; ZH Weapon.h:786 protected
 ?receiveGrant@StealthUpdate@@QAEX_NI@Z,0x00040DC2,ILT to the two-argument StealthUpdate receiveGrant body at 0x002AD380; OpenContain::markAllPassengersDetected passes false and one frame
@@ -92412,6 +92413,7 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??0?$pair@IPAURva00077a90Record@@@_STL@@QAE@ABIABQAURva00077a90Record@@@Z,0x00039C70,ILT 0x00039C70 -> 0x00072510; pair<int,Record*> ctor in Rva00077A90Grow
 ??$?0II@?$pair@$$CBII@_STL@@QAE@ABU?$pair@II@1@@Z,0x000053D0,ILT 0x000053D0 -> 0x0006C5C0; pair<const int,int> copy ctor in Rva00077A90Grow
 ??$?0IPAURva00077a90Record@@@?$pair@$$CBIPAURva00077a90Record@@@_STL@@QAE@ABU?$pair@IPAURva00077a90Record@@@1@@Z,0x00014673,ILT 0x00014673 -> 0x0006B520; pair<const int,Record*> copy ctor in Rva00077A90Grow
+??$equal@U?$_Rb_tree_iterator@VAsciiString@@U?$_Const_traits@VAsciiString@@@_STL@@@_STL@@U12@@_STL@@YA_NU?$_Rb_tree_iterator@VAsciiString@@U?$_Const_traits@VAsciiString@@@_STL@@@0@00@Z,0x000162E8,ILT to 0x004525B0; std::equal over set<AsciiString> called at 0x00455653
 ?insert@?$map@IIU?$less@I@_STL@@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBII@_STL@@U?$_Nonconst_traits@U?$pair@$$CBII@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBII@2@@Z,0x0002576B,ILT 0x0002576B -> 0x00077880; map<int,int> insert in Rva00077A90Grow
 ?insert@?$map@IPAURva00077a90Record@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAURva00077a90Record@@@_STL@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBIPAURva00077a90Record@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAURva00077a90Record@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBIPAURva00077a90Record@@@2@@Z,0x00022CB9,ILT 0x00022CB9 -> 0x00077930; map<int,Record*> insert in Rva00077A90Grow
 ?getSlot@GameInfo@@QBEPBVGameSlot@@H@Z,0x000170BC,BFME const overload of GameInfo::getSlot: BfmeAptScreenMapTransfer constructor 0x005104C0 calls ILT 0x000170BC (-> byte-identical copy 0x0061E8E0); ilt_oracle CONFIRMED exact
@@ -92445,3 +92447,32 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??_C@_0BC@EOILHCKO@lightAmbientColor?$AA@,0x0107CDA4,retail literal: 0x0107CDA4 holds "lightAmbientColor" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
 ??_C@_0BC@JLKHCDDM@lightDiffuseColor?$AA@,0x0107CDBC,retail literal: 0x0107CDBC holds "lightDiffuseColor" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
 ??_C@_0N@NOHGKKOJ@objectRadius?$AA@,0x0107D058,retail literal: 0x0107D058 holds "objectRadius" + NUL; the name literal WorldHeightMap.cpp emits through WellKnownKeys.h DEFINE_KEY
+?bfme_setAptText@Rva00579160Manager@@QAEXABVBFMERetailAsciiString@@ABVUnicodeString@@@Z,0x0000BDCA,ILT to 0x0046CBF0 WindowManager::bfme_setAptText; called at 0x0051DB30
+?isReady@BfmeMainMenuState@@QAE_NXZ,0x00011388,ILT to 0x00690B70; main menu state test at 0x0051DB30
+?push_back@?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z,0x00008F17,ILT 0x00008F17 to body 0x00755F10; thunk-order oracle confirms this name; W3DModelDraw 0x00778590 pushes 12-byte STLport strings built by 0x002D89D0 and destroyed by 0x000A5120
+?rva000FA8B0@Rva000F95C0@@QAEHPBVThingTemplate@@H@Z,0x000FA8B0,member call from ProductionUpdate::update 0x0029E330 through thunk 0x0000A7A9; receiver is the revival tracker of lookup 0x000F95C0
+?rva000FAB10@Rva000F95C0@@QAEPAVObject@@HPBUCoord3D@@@Z,0x000FAB10,member call from ProductionUpdate::update 0x0029E330 through thunk 0x000076FD; receiver is the revival tracker of lookup 0x000F95C0
+?rva002230A0@Rva002230A0Map@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@_STL@@ABH@Z,0x002230A0,abi-view=?find@BfmeMemberIndexMap@@QAE?AUBfmeMemberIndexIterator@@ABH@Z;address-qualified view returning the STLport iterator; retail CALL at 0x0024CFDD targets ILT 0x0001F000
+?rva0029C410@Rva0029C410@@QAE?AVAsciiString@@XZ,0x0029C410,AsciiString getter at +0x24 shared by identical code folding; called by ProductionUpdate::update 0x0029E330
+?rva003AC9F0@Rec003AD8B0@@QBE?AURva003C1C50Coord@@XZ,0x003AC9F0,abi-view=?dup_003ac9f0@@YAXXZ;by-value two-int getter (+0x10) called from 0x003AD8B0 through its ILT
+?rva003AD260@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD260,abi-view=?dup_003ad260@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD290@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD290,by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD2C0@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD2C0,abi-view=?dup_003ad2c0@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD2F0@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD2F0,abi-view=?dup_003ad2f0@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD320@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD320,abi-view=?dup_003ad320@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD350@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD350,abi-view=?dup_003ad350@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD380@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD380,abi-view=?rva28@Rva003AD380@@QBE?AVAsciiString@@XZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva009272e0@Rva009272E0Mesh@@QAEPBVVector3@@H@Z,0x009272E0,address-derived view of the matched body; the body returns the vertex normal array of get_vert_normals in EAX
+?d_003e86a0@@YAXXZ,0x003E86A0,legacy address-only alias of ?rva003E86A0@Pathfinder@@QAEPAVPath@@PAVObject@@0PAV2@01@Z; game/gen_asm/d_002e22f0.asm still calls this name
+?d_008d0080@@YAXXZ,0x008D0080,legacy address-only alias of ?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z; game/gen_asm/d_008d1540.asm still calls this name
+??0BfmeThingTB@@QAE@XZ,0x008CBA80,constructor spelling of the matched ?bfmeInitTB@BfmeThingTB@@QAEPAV1@XZ; it stores the vtable and returns this; called at new from 0x008D0080
+??0BfmeThingTG@@QAE@XZ,0x008CBB30,constructor spelling of the matched ?bfmeInitTG@BfmeThingTG@@QAEPAV1@XZ; it stores the vtable and returns this; called at new from 0x008D0080
+??0BfmeOwnerCGF@@QAE@I@Z,0x0039CED0,constructor spelling of the matched ??0Rva0039CED0SingleStore@@QAE@PAX@Z; it stores one dword; called at new from 0x000DC270
+?ClassifyWall@Pathfinder@@AAEXPAVObject@@_N@Z,0x0003B962,confirmed exact by tools/ilt_oracle.py for 0x003F9310; called by 0x003FA5B0
+?findTeamPrototypeByID@TeamFactory@@QAEPAVTeamPrototype@@I@Z,0x000EF010,confirmed by the retail link table; Zero Hour TeamFactory::findTeamPrototypeByID; called by 0x000DC270
+?rva004141F0@Rva004141F0@@QAE_NXZ,0x004141F0,address-derived bool view of ?bfmeItemAskAll1158@BfmeOwner1158@@QAEDXZ; 0x003FA5B0 stores the result as a bool
+?rva003D49E0@PathfindCell@@QAE_NXZ,0x0000F7BD,byte-return alias of the matched guarded bitfield getter body at 0x003D49E0 (route=0x003D49E0); 0x003EEB90 calls it with the cell in ecx and tests only al
+?rva003D4A00@PathfindCell@@QAE_NXZ,0x00038E92,byte-return alias of the matched guarded bitfield getter body at 0x003D4A00 (route=0x003D4A00); 0x003EEB90 calls it with the cell in ecx and tests only al
+?xferFloatMap_000DA060@Rva000DC270Player@@QAEXPAVXfer@@PAX@Z,0x000DA060,address-derived; the call at 0x000DC270 also loads this which the body never reads
+?xferMappedMap_000DA250@Rva000DC270Player@@QAEXPAVXfer@@PAX@Z,0x000DA250,address-derived; the call at 0x000DC270 also loads this which the body never reads
+?Rva000F10F0@Team@@QAE_NPAPAVObject@@PAMPAV2@PAVThingTemplate@@PAVCoord3D@@@Z,0x000F10F0,abi-view=?Rva000F10F0@Team@@QAE_NPAPAVObject@@PAMPAV2@PAVThingTemplate@@PAUCoord3D@@@Z;Coord3D class-tag spelling of the matched Team helper; called three times by Team::tryToRecruit 0x000F2A00
