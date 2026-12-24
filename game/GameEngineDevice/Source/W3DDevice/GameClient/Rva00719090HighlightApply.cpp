@@ -1,5 +1,4 @@
-// ?bfmeHighlightApply@@YAXIPAXIPAUTexture@@PAUIDirect3DSurface8@@12@Z
-// partial score=0.64 date=2026-09-28
+// cl: /DNDEBUG /MD /EHsc
 // Retail RVA 0x00719090, 1936 bytes.
 // ScreenHilightFilter::postRender (0x007D7040) calls this through ILT
 // 0x0003F242 with seven cdecl arguments; the name is the one that caller's
@@ -13,6 +12,7 @@
 
 struct IDirect3DSurface8;
 struct Texture;
+struct ShaderComResource;
 
 // Direct3D 9 device slots this body calls; the rest are placeholders.
 struct IDirect3DDevice8
@@ -51,17 +51,17 @@ struct IDirect3DDevice8
 	virtual void __stdcall slot079(); virtual void __stdcall slot080(); virtual void __stdcall slot081();
 	virtual void __stdcall slot082(); virtual void __stdcall slot083(); virtual void __stdcall slot084();
 	virtual void __stdcall slot085(); virtual void __stdcall slot086();
-	virtual long __stdcall SetVertexDeclaration(unsigned declaration);
+	virtual long __stdcall SetVertexDeclaration(ShaderComResource *declaration);
 	virtual void __stdcall slot088(); virtual void __stdcall slot089(); virtual void __stdcall slot090();
 	virtual void __stdcall slot091();
-	virtual long __stdcall SetVertexShader(unsigned shader);
+	virtual long __stdcall SetVertexShader(ShaderComResource *shader);
 	virtual void __stdcall slot093();
 	virtual long __stdcall SetVertexShaderConstantF(unsigned reg, const float *data, unsigned count);
 	virtual void __stdcall slot095(); virtual void __stdcall slot096(); virtual void __stdcall slot097();
 	virtual void __stdcall slot098(); virtual void __stdcall slot099(); virtual void __stdcall slot100();
 	virtual void __stdcall slot101(); virtual void __stdcall slot102(); virtual void __stdcall slot103();
 	virtual void __stdcall slot104(); virtual void __stdcall slot105(); virtual void __stdcall slot106();
-	virtual long __stdcall SetPixelShader(unsigned shader);
+	virtual long __stdcall SetPixelShader(ShaderComResource *shader);
 	virtual void __stdcall slot108();
 	virtual long __stdcall SetPixelShaderConstantF(unsigned reg, const float *data, unsigned count);
 };
@@ -114,16 +114,16 @@ extern unsigned number_of_DX8_calls;
 
 // W3DShaderManager::init (0x00718E90) fills these from shaders\Glow.pso,
 // shaders\Glow.vso and the vertex declaration it creates.
-struct BfmeShaderManagerStatics
+class W3DShaderManager
 {
-	unsigned m_padding00[5];
-	unsigned m_glowPixelShader;
-	unsigned m_glowVertexShader;
-	unsigned m_padding1c[2];
-	unsigned m_glowVertexDeclaration;
-};
+	friend void bfmeHighlightApply(unsigned, void *, unsigned, Texture *,
+		IDirect3DSurface8 *, Texture *, IDirect3DSurface8 *);
 
-extern BfmeShaderManagerStatics g_bfmeShaderManager;
+protected:
+	static ShaderComResource *m_resource012F9D14;
+	static ShaderComResource *m_resource012F9D18;
+	static ShaderComResource *m_resource012F9D24;
+};
 
 void bfmeHighlightDrawQuad(unsigned);
 
@@ -131,7 +131,8 @@ void bfmeHighlightApply(unsigned factorBits, void *samplesArg, unsigned size,
 	Texture *texture0, IDirect3DSurface8 *surface1, Texture *texture1,
 	IDirect3DSurface8 *surface0)
 {
-	if (g_bfmeShaderManager.m_glowPixelShader == 0 || g_bfmeShaderManager.m_glowVertexShader == 0)
+	if (W3DShaderManager::m_resource012F9D14 == 0
+		|| W3DShaderManager::m_resource012F9D18 == 0)
 		return;
 
 	DX8Wrapper::Set_Render_Target(surface1, false);
@@ -155,13 +156,13 @@ void bfmeHighlightApply(unsigned factorBits, void *samplesArg, unsigned size,
 	dev->SetTexture(1, texture0);
 	dev->SetTexture(2, texture0);
 	dev->SetTexture(3, texture0);
-	dev->SetPixelShader(g_bfmeShaderManager.m_glowPixelShader);
+	dev->SetPixelShader(W3DShaderManager::m_resource012F9D14);
 	{
 		IDirect3DDevice8 *d = DX8Wrapper::_Get_D3D_Device8();
-		d->SetVertexDeclaration(g_bfmeShaderManager.m_glowVertexDeclaration);
+		d->SetVertexDeclaration(W3DShaderManager::m_resource012F9D24);
 	}
 	++number_of_DX8_calls;
-	dev->SetVertexShader(g_bfmeShaderManager.m_glowVertexShader);
+	dev->SetVertexShader(W3DShaderManager::m_resource012F9D18);
 	dev->SetRenderState(0x1b, 0);
 	dev->SetRenderState(0x13, 2);
 	dev->SetRenderState(0x14, 4);
@@ -181,7 +182,8 @@ void bfmeHighlightApply(unsigned factorBits, void *samplesArg, unsigned size,
 			pc[k].Y = factor * s.Z;
 			pc[k].Z = factor * s.Z;
 			pc[k].W = factor * s.Z;
-			vc[k] = Vector4(inv * s.X, inv * s.Y, 0.0f, 0.0f);
+			// The float casts keep retail's order of the loads and stores.
+			vc[k] = Vector4((float)(inv * s.X), (float)(inv * s.Y), 0.0f, 0.0f);
 		}
 		dev->SetPixelShaderConstantF(0, &pc[0].X, 4);
 		Vector4 c7(0.5f, 0.0f, 0.0f, 0.0f);
@@ -211,7 +213,7 @@ void bfmeHighlightApply(unsigned factorBits, void *samplesArg, unsigned size,
 			pc[k].Y = factor * s.Z;
 			pc[k].Z = factor * s.Z;
 			pc[k].W = factor * s.Z;
-			vc[k] = Vector4(inv * s.Y, inv * s.X, 0.0f, 0.0f);
+			vc[k] = Vector4((float)(inv * s.Y), (float)(inv * s.X), 0.0f, 0.0f);
 		}
 		dev->SetPixelShaderConstantF(0, &pc[0].X, 4);
 		dev->SetVertexShaderConstantF(0x0a, &vc[0].X, 4);
