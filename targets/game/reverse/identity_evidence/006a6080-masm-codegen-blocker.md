@@ -44,3 +44,17 @@ body, so the name stays address-derived). Source:
   existing functions.csv rows, the `?b_006a6080@@YAXXZ` pin remains the
   gen-thunk entry for 0x00038645, and no gen_asm file calls the withdrawn
   `?d_006a6080@@YAXXZ` name, so no compatibility pin is added.
+
+## Resolved 2026-12-24
+
+The body is C++ now
+(game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006A6080.cpp).
+Storing the result of `AIL_stream_loop_count` in a local before the loop budget
+is computed, in the second loop only, gives both register sites.
+
+Identity: `?Rva006A6080@@YAXXZ` was a placeholder. The body is a `__thiscall`
+with four stack arguments (`ret 0x10`) and a `bool` result that reads the mutex
+at +0x95C, the stream list at +0x9D0 and the queues at +0x9D4 of the
+MilesAudioManager, as the matched 0x006A5600 and 0x006A57D0 do. The row now
+carries `?rva006A6080@MilesAudioManager@@QAE_NABVAsciiString@@HHI@Z`; the method
+name itself stays address-derived.
