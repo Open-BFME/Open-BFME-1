@@ -137,30 +137,13 @@ const FieldParse UpgradeTemplate::m_upgradeFieldParseTable[] =
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/UpgradeTemplateDestructorThunk.cpp
-// ??1UpgradeTemplate@@MAE@XZ present-unmatched
-UpgradeTemplate::~UpgradeTemplate( void )
-{
-
-}  // end ~UpgradeTemplate
+// ??1UpgradeTemplate@@MAE@XZ: retail body 0x0010ACB0 lives in game/GameEngine/Source/Common/System/UpgradeTemplateDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Calculate the time it takes (in logic frames) for a player to build this UpgradeTemplate */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/UpgradeTemplate_calcTimeToBuild.cpp
-// ?calcTimeToBuild@UpgradeTemplate@@QBEHPAVPlayer@@@Z present-unmatched
-Int UpgradeTemplate::calcTimeToBuild( Player *player ) const
-{
-#if defined(_DEBUG) || defined(_INTERNAL) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
-	if( player->buildsInstantly() )
-	{
-		return 1;
-	}
-#endif
-
-	///@todo modify this by power state of player
-	return m_buildTime * LOGICFRAMES_PER_SECOND;
-
-}  // end calcTimeToBuild
+// ?calcTimeToBuild@UpgradeTemplate@@QBEHPAVPlayer@@@Z: retail body 0x0010A680 lives in game/GameEngine/Source/Common/System/UpgradeTemplate.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Calculate the cost takes this player to build this upgrade */
@@ -193,16 +176,7 @@ static AsciiString getVetUpgradeName(VeterancyLevel v)
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/UpgradeTemplate_cacheButtonImage.cpp
-// ?cacheButtonImage@UpgradeTemplate@@QAEXXZ present-unmatched
-void UpgradeTemplate::cacheButtonImage()
-{
-	if( m_buttonImageName.isNotEmpty() )
-	{
-		m_buttonImage = TheMappedImageCollection->findImageByName( m_buttonImageName );
-		DEBUG_ASSERTCRASH( m_buttonImage, ("UpgradeTemplate: %s is looking for button image %s but can't find it. Skipping...", m_name.str(), m_buttonImageName.str() ) );
-		m_buttonImageName.clear();	// we're done with this, so nuke it
-	}
-}
+// ?cacheButtonImage@UpgradeTemplate@@QAEXXZ: retail body 0x0010AE70 lives in game/GameEngine/Source/Common/System/UpgradeTemplate.cpp; the Zero Hour body here was a second strong definition.
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -260,27 +234,7 @@ UpgradeCenter::~UpgradeCenter( void )
 // in a dense region is coincidence, and the ledger has enough rows placed that
 // way already.
 //
-// ?init@UpgradeCenter@@UAEXXZ present-unmatched
-void UpgradeCenter::init( void )
-{
-	UpgradeTemplate* up;
-	
-	// name will be overridden by friend_makeVeterancyUpgrade
-
-// no, there ISN'T an upgrade for this one...
-//up = newUpgrade("");
-//up->friend_makeVeterancyUpgrade(LEVEL_REGULAR);
-
-	up = newUpgrade("");
-	up->friend_makeVeterancyUpgrade(LEVEL_VETERAN);
-
-	up = newUpgrade("");
-	up->friend_makeVeterancyUpgrade(LEVEL_ELITE);
-
-	up = newUpgrade("");
-	up->friend_makeVeterancyUpgrade(LEVEL_HEROIC);
-
-}
+// ?init@UpgradeCenter@@UAEXXZ: retail body 0x0010B360 lives in game/GameEngine/Source/Common/System/UpgradeCenter_init.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Upgrade center system reset */

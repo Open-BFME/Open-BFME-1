@@ -255,7 +255,7 @@ extern ControlBar *TheControlBar;
 extern ScienceStore *TheScienceStore;
 #define TheBfmeGameLogic ((GameLogicPortraitShim *)TheGameLogic)
 
-// ?GetPurchaseScienceStatus@ControlBar@@QAEXPAVPlayer@@HPAPBVCommandButton@@PA_N22@Z present-unmatched
+// ?GetPurchaseScienceStatus@ControlBar@@QAEXPAVPlayer@@HPAPBVCommandButton@@PA_N22@Z
 void ControlBar::GetPurchaseScienceStatus(
     Player *player,
     Int buttonIndex,

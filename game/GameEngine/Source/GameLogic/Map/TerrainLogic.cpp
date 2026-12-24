@@ -360,35 +360,7 @@ Bridge::~Bridge()
 /** isPointOnBridge - see if point is on bridge. */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/RTS/BridgeIsPointOnBridgeThunk.cpp
-// ?isPointOnBridge@Bridge@@QAE_NPBUCoord3D@@@Z present-unmatched
-// DECLINED under the anti-lift rule, not merely unattempted. The donor is a
-// 5-byte ILT whose whole content is a cast-and-call into an unnamed shim, and
-// its jump lands at 0x001a5f40 -- still an unconverted dump (game/gen_asm/d_001a38b0.asm).
-// This body is therefore the only readable statement of what the function does,
-// and folding would replace it with a three-line stub forwarding into a dump.
-Bool Bridge::isPointOnBridge(const Coord3D *pLoc)
-{
-	if (pLoc->x < m_bounds.lo.x) return(false);
-	if (pLoc->x > m_bounds.hi.x) return(false);
-	if (pLoc->y < m_bounds.lo.y) return(false);
-	if (pLoc->y > m_bounds.hi.y) return(false);
-
-	Vector3 testPt(pLoc->x, pLoc->y, pLoc->z);
-	Vector3 left1(m_bridgeInfo.fromLeft.x, m_bridgeInfo.fromLeft.y, m_bridgeInfo.fromLeft.z);
-	Vector3 right1(m_bridgeInfo.fromRight.x, m_bridgeInfo.fromRight.y, m_bridgeInfo.fromRight.z);
-	Vector3 left2(m_bridgeInfo.toLeft.x, m_bridgeInfo.toLeft.y, m_bridgeInfo.toLeft.z);
-	Vector3 right2(m_bridgeInfo.toRight.x, m_bridgeInfo.toRight.y, m_bridgeInfo.toRight.z);
-
-	unsigned char flags;
-
-	if (Point_In_Triangle_2D(left1, right1, left2, testPt, 0, 1, flags)) {
-		return true;
-	}
-	if (Point_In_Triangle_2D(right1, left2, right2, testPt, 0, 1, flags)) {
-		return true;
-	}
-	return(false);
-}
+// ?isPointOnBridge@Bridge@@QAE_NPBUCoord3D@@@Z: the thunk 0x00014637 lives in BridgeMemberThunks.cpp and the retail body 0x001A5F40 in BridgeIsPointOnBridge.cpp; the Zero Hour body here was a second strong definition.
 
 /*-------------------------------------------------------------------------------------------------
 /** Clip a floating point line to the region provided.  The source line runs from p1 to p2, and is clipped
@@ -736,17 +708,20 @@ Bool Bridge::pickBridge(const Vector3 &from, const Vector3 &to, Vector3 *pos)
 	Vector3 intersectPos;
 	intersectPos = from + (to-from) * t;
 
-	Coord3D loc;
-	loc.x = intersectPos.X;
-	loc.y = intersectPos.Y;
-	loc.z = intersectPos.Z;
+	{
+		// The scope matters: it lets loc take the dead slot of left1, as in retail.
+		Coord3D loc;
+		loc.x = intersectPos.X;
+		loc.y = intersectPos.Y;
+		loc.z = intersectPos.Z;
 
-	if (isPointOnBridge(&loc)) {
-		*pos = intersectPos;
-		//DEBUG_LOG(("Picked bridge %.2f, %.2f, %.2f\n", intersectPos.X, intersectPos.Y, intersectPos.Z));
-		return TRUE;
+		if (isPointOnBridge(&loc)) {
+			*pos = intersectPos;
+			//DEBUG_LOG(("Picked bridge %.2f, %.2f, %.2f\n", intersectPos.X, intersectPos.Y, intersectPos.Z));
+			return TRUE;
+		}
+		return FALSE;
 	}
-	return FALSE;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1445,21 +1420,7 @@ Waypoint *TerrainLogic::getClosestWaypointOnPath( const Coord3D *pos, AsciiStrin
 /** Return true if the waypoint path containing pWay is labeled with the label. */
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Map/TerrainLogicNameLookups.cpp
-// ?isPurposeOfPath@TerrainLogic@@UAE_NPAVWaypoint@@VAsciiString@@@Z present-unmatched
-Bool TerrainLogic::isPurposeOfPath( Waypoint *pWay, AsciiString label )
-{
-	if (label.StringBase<char>::isEmpty() || pWay==NULL) {
-		DEBUG_LOG(("***Warning - asking for empth path label.\n"));
-		return false;
-	}
-
-	Bool match = false;
-	if (label == pWay->getPathLabel1()) match = true;
-	if (label == pWay->getPathLabel2()) match = true;
-	if (label == pWay->getPathLabel3()) match = true;
-
-	return match;
-}
+// ?isPurposeOfPath@TerrainLogic@@UAE_NPAVWaypoint@@VAsciiString@@@Z: retail body 0x001AAAC0 lives in game/GameEngine/Source/GameLogic/Map/TerrainLogicNameLookups.cpp; the Zero Hour body here was a second strong definition.
 
 
 //-------------------------------------------------------------------------------------------------
@@ -1995,126 +1956,10 @@ Real TerrainLogic::getWaterHeight( const WaterHandle *water )
 /** Set the water height.  If the water rises, then any objects that now find themselves
 	* underwater will be damaged by the amount provided in the parameter 'damageAmount' */
 // ------------------------------------------------------------------------------------------------
-// byte-exact BFME reconstruction: game/GameEngine/Source/GameLogic/Map/TerrainLogicSetWaterHeight.cpp
-// ?setWaterHeight@TerrainLogic@@UAEXPBVWaterHandle@@MM_N@Z present-unmatched
-void TerrainLogic::setWaterHeight( const WaterHandle *water, Real height, Real damageAmount,
-																	 Bool forcePathfindUpdate )
-{
-
-	// sanity
-	if( water == NULL )
-		return;
-
-	//
-	// if this is a handle to gridded water simple change the transform to raise/lower the whole
-	// water table.  Note: The other meaning this *could* have if we want it to is to leave
-	// the water table transform where it is and actually change the height of the water at
-	// every grid point
-	//
-	Real previousHeight = 0.0f;
-	if( water == &m_gridWaterHandle )
-	{
-
-		// get transform information
-		Matrix3D transform;
-		TheTerrainVisual->getWaterTransform( water, &transform );
-
-		// save the old height
-		previousHeight = transform.Get_Z_Translation();
-
-		// set the new height
-		transform.Set_Z_Translation( height );
-		TheTerrainVisual->setWaterTransform( &transform );
-
-	}  // end if
-	else
-	{
-
-		// save the previous height
-		previousHeight = getWaterHeight( water );
-
-		// set the new height at all the points in the polygon trigger
-		const ICoord3D *p;
-		ICoord3D newPoint;
-		Int numPoints = water->m_polygon->getNumPoints();
-		for( Int i = 0; i < numPoints; ++i )
-		{
-
-			p = water->m_polygon->getPoint( i );
-			newPoint.x = p->x;
-			newPoint.y = p->y;
-			newPoint.z = height;
-			water->m_polygon->setPoint( newPoint, i );
-
-		}  // end for
-		height = getWaterHeight(water);
-
-	}  // end else
-
-	// find the bounding rectangle of this water area
-	Region3D affectedRegion;
-	affectedRegion.zero();
-	findAxisAlignedBoundingRect( water, &affectedRegion );
-
-	// changes in the water level force us to recalculate the pathfinding map
-	if( forcePathfindUpdate || previousHeight != height )
-	{
-
-		// do the pathfind remapping
-		TheAI->pathfinder()->forceMapRecalculation(); 
-
-	}  // end if
-
-	//
-	// if the water height has risen, we need apply water damage to things that are now
-	// under the water
-	//
-	if( damageAmount > 0.0f && height > previousHeight )
-	{
-
-		// find the center of the water "area" given the bounding region
-		Coord3D center;
-		center.x = affectedRegion.lo.x + affectedRegion.width() / 2.0f;
-		center.y = affectedRegion.lo.y + affectedRegion.height() / 2.0f;
-		center.z = 0.0f;  // irrelavant
-
-		// the max radius to scan around us is the diagonal of the bounding region
-		Real maxDist = sqrt( affectedRegion.width() * affectedRegion.width() + 
-												 affectedRegion.height() * affectedRegion.height() );
-
-		// scan the objects in the area of the water affected
-		ObjectIterator *iter = ThePartitionManager->iterateObjectsInRange( &center,
-																																			 maxDist,
-																																			 FROM_CENTER_2D, 
-																																			 NULL );
-		MemoryPoolObjectHolder hold( iter );
-		Object *obj;
-		const Coord3D *objPos;
-		for( obj = iter->first(); obj; obj = iter->next() )
-		{
-
-			// get other object position
-			objPos = obj->getPosition();
-
-			// if this object is underwater, do some damage
-			if( isUnderwater( objPos->x, objPos->y ) )
-			{
-
-				// do a lot of water damage
-				DamageInfo damageInfo;
-				damageInfo.in.m_damageType = DAMAGE_WATER;
-				damageInfo.in.m_deathType = DEATH_NORMAL;
-				damageInfo.in.m_sourceID = INVALID_ID;
-				damageInfo.in.m_amount = damageAmount;
-				obj->attemptDamage( &damageInfo );
-
-			}  // end if
-
-		}  // end for obj
-
-	}  // end if, water has risen
-
-}  // end setWaterHeight
+// ?setWaterHeight@TerrainLogic@@UAEXPBVWaterHandle@@MM_N@Z: retail body 0x001AC560 lives in game/GameEngine/Source/GameLogic/Map/TerrainLogicSetWaterHeight.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline rows below; keep them emitted.
+// ?forceTerrainLogicRegion3DZero@@YAPAXXZ absent-from-retail
+void *forceTerrainLogicRegion3DZero() { void (Region3D::*f)() = &Region3D::zero; return *(void **)&f; }
 
 // ------------------------------------------------------------------------------------------------
 /** Change the height of a water table over time */
@@ -2668,3 +2513,18 @@ void TerrainLogic::loadPostProcess( void )
 	}
 
 }  // end loadPostProcess
+
+// Zero Hour's isPointOnBridge was the only user here of these header functions; taking
+// their address keeps the out-of-line copies this file has rows for.
+// ?forceVector2Index@@YAPAXXZ absent-from-retail
+void *forceVector2Index()
+{
+	const float &(Vector2::*f)(int) const = &Vector2::operator[];
+	return *(void **)&f;
+}
+// ?forceVector2Set@@YAPAXXZ absent-from-retail
+void *forceVector2Set()
+{
+	void (Vector2::*f)(float, float) = &Vector2::Set;
+	return *(void **)&f;
+}
