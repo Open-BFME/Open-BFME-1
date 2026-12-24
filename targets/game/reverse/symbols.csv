@@ -221,6 +221,8 @@ name,address,notes
 ??$_Construct@U?$pair@$$CBHURva00224140Value@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBHURva00224140Value@@@0@ABU10@@Z,0x000402E6,Open-BFME5 the value _Construct the tree _M_insert at 0x00224060 reaches
 ??$_Construct@U?$pair@$$CBHURva002253A0Value@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBHURva002253A0Value@@@0@ABU10@@Z,0x0003DAAF,Open-BFME5 the value _Construct the tree _M_insert at 0x00224200 reaches
 ??$_Construct@U?$pair@$$CBHURva00225540Value@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBHURva00225540Value@@@0@ABU10@@Z,0x0000701D,Open-BFME5 the value _Construct the tree _M_insert at 0x00225460 reaches
+??0?$vector@UGen002E1260@@V?$allocator@UGen002E1260@@@_STL@@@_STL@@QAE@ABV01@@Z,0x002E7320,copy constructor of the event-list record's +8 vector; retail call at 0x002EC571 (row ??0BfmeSortElem20Tail)
+??0Gen002E9E10@@QAE@ABVAsciiString@@@Z,0x002E17C0,event-list record constructor from its name; retail call at 0x002EC198 through ILT 0x00038401 (row bfmeInitBUF)
 ??0PartitionFilterPlayerAffiliation@@QAE@PBVPlayer@@I_N@Z,0x00034BB7,AutoAbilityBehavior::update 0x001EDCA0 calls this ILT twice; its jmp lands on the 39-byte constructor at 0x00160CE0 that stores vtable 0x0109689C and Zero Hour's player/match/affiliation members; ilt_oracle CONFIRMED for this ZH decoration and contradicted for eleven others; evidence=identity_evidence/0x001edca0-autoability-update.md
 ??0Rva00149E60@@QAE@W4AbleToAttackType@@PBVObject@@W4CommandSourceType@@@Z,0x00149E60,AIAttackFireWeaponState::update 0x0017C250+0x311 calls it through ILT 0x0001960F; body stores vtable 0x010956C4 and m_next=0 then arg2 at +8 arg3 at +0xC arg1 at +0x10 and returns this with ret 0xC: Zero Hour's PartitionFilterPossibleToAttack constructor shape; ilt_oracle CONFIRMS the ZH ctor decoration here but functions.csv gives that name to 0x004C12B0 (contradicted there) so this pin stays address-named
 ??1?$_List_base@PAURva004402D0Element@@V?$allocator@PAURva004402D0Element@@@_STL@@@_STL@@QAE@XZ,0x004402D0,InGameUI destructor 0x0044AE70 call for the +0x12C4 member list; element type unproven so address-named; ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
@@ -2580,6 +2582,7 @@ name,address,notes
 ??0BfmeDX8IndexBuffer@@QAE@GW4UsageType@0@@Z,0x0091D0A0,view-class alias of ??0DX8IndexBufferClass@@QAE@GW4UsageType@0@@Z; W3DVolumetricShadow.cpp allocates the retail 0x18-byte size through a standalone view because the vendored class is four bytes shorter
 ??0BfmeDX8IndexBuffer@@QAE@IW4UsageType@0@@Z,0x0091D0A0,view-class unsigned-count ABI alias of DX8IndexBufferClass at 0x0091D0A0. ReAcquireResources passes a full-width count slot
 ??0BfmeDX8VertexBuffer@@QAE@IGW4UsageType@0@I@Z,0x0091F2F0,view-class alias of ??0DX8VertexBufferClass@@QAE@IGW4UsageType@0@I@Z; W3DVolumetricShadow.cpp allocates the retail 0x20-byte size through a standalone view because the vendored class is four bytes shorter
+??0BfmeDecalRange00604C90@@QAE@XZ,0x00604C90,Empty default constructor behind thunk 0x00037010; retail 0x007B23F0 passes it to the vector constructor for its two decal range arrays
 ??0BfmeDelayedLuaEvent@@QAE@XZ,0x0003A1C5,Open-BFME5 ILT the DelayedLuaEventList constructor at 0x000EDBB0 hands to the EH vector constructor iterator as the element constructor; DIR32 sites are masked by the byte gate so this records the address
 ??0BfmeDelayedLuaEventList@@QAE@XZ,0x00019CF9,local constructor identity adapter to DelayedLuaEventList thunk
 ??0BfmeDrawBaseERH@@QAE@PAVBfmeThingERH@@PBVBfmeModuleDataERH@@@Z,0x00036AED,pin
@@ -10174,6 +10177,7 @@ name,address,notes
 ??4?$ostreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@QAEAAV01@G@Z,0x00835E90,STLport 4.5.3 wide output-iterator assignment; canonical exact copy-and-fill caller and direct wide basic_streambuf::sputc call at 0x00835ED0 prove identity
 ??4?$vector@U?$pair@W4ObjectID@@I@_STL@@V?$allocator@U?$pair@W4ObjectID@@I@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z,0x0002DC9F
 ??4?$vector@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z,0x0002E00F,Open-BFME5 ILT thunk to body 0x00152530; the STLport vector assignment ?aiFollowExitProductionPath@AICommandInterface@@... at 0x00165C30 uses to copy the caller path into AICommandParms m_coords
+??4?$vector@UGen002E1260@@V?$allocator@UGen002E1260@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z,0x002E13B0,assignment of the event-list record's +8 vector; retail call at 0x002EC597 (row for the 12-byte element vector)
 ??4?$vector@UICoord2D@@V?$allocator@UICoord2D@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z,0x00018A70
 ??4?$vector@UPmICoord2D@@V?$allocator@UPmICoord2D@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z,0x00026C6A,"ILT to the eight-byte-element vector assign 0x001E7330 (sar edi,3), which ??4WtVecCoord2D@@QAEAAV0@ABV0@@Z already pins; PartitionOffsetVecCopy.cpp's view of vector<ICoord2D>"
 ??4?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z,0x00018A70,PlayerTemplate science-vector assignment callee at the retail call site
@@ -16494,7 +16498,6 @@ name,address,notes
 ?_bfme_showAptScreenWithArg@WindowManager@@QAEXABVAsciiString@@PAXPAVRefCountClass@@@Z,0x00464FE0,mechanics-derived name: same shape as 0x00464ED0 on the vector at this+0x14/+0x18 and 0x0046DBC0(name; arg); ILT 0x0000ACFE
 ?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z,0x0000ACFE,DisconnectScreen constructor registers its player-color providers through this ILT
 ?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0051EE20FunctorHolder@@@Z,0x0000ACFE,MainMenu ctor provider registration through this ILT
-?_bfme_showEndGameScreen@VictoryConditions@@UAEXABVAsciiString@@_N00@Z,0x0035F600,vtable 0x010E8D90 slot 18 (+0x48) via ILT 0x00008B48; BFME-only ret 0x10: (titleKey evil screenName cheerSound) -> TheGameText fetch of titleKey into APT field :VictoryDefeat via WindowManager::bfme_setAptText 0x0046CBF0 then APT ShowEndGame(evil?1:0 screenName cheer) through the /_level%d helper 0x004675F0; +0x0C=1 +0x10=timeGetTime TheDisplay+0x13C=0; call sites doVictory 0x002F1CF4 doDefeat 0x002F1E31 doLocalDefeat 0x002F1F72 update 0x0035FC2B
 ?_bfme_showMapTransferLoadScreen@@YA_NPAX@Z,0x00017404,additive: retail call target of the red row ?DoAnyMapTransfers@@YA_NPAVGameInfo@@@Z
 ?_bfme_showPlayerControls@DisconnectMenu@@QAEXH_N@Z,0x000135C0,DisconnectManager status update visibility setter through ILT to the existing 0x0050E650 body
 ?_bfme_showScoreScreen@@YA_NXZ,0x005774E0,BFME replacement of ZH TheShell->push(Menus/ScoreScreen.wnd) in GameLogic::clearGameData (sole caller 0x00396BC3 right after TheShell->showShell(FALSE) 0x00396BBE): returns TRUE at once if TheScoreScreen 0x012F4B50 exists; type = 4 when TheRecorder(0x012ED62C)->getMode()==PLAYBACK else TheGameLogic+0x10c 5->3 1->2 2->1 else (isInSinglePlayerGame || mode 6) ? 0 : return FALSE; AudioEventRTS ScoreScreenMusic -> TheAudio(0x012ED668)->addAudioEvent +0x44; TheShell(0x012F4B58)->push(ScoreScreen.apt FALSE) 0x00580080 at 0x005775ED which runs the ctor; then TheScoreScreen->_bfme_populateSinglePlayer (type 0) or _bfme_populateMultiPlayer(type); ILT 0x000323CB
@@ -81580,6 +81583,7 @@ name,address,notes
 ?d_009d8c30@@YAXXZ,0x009D8C30,Legacy address-only compatibility for retired dump referenced by d_009cf9a0.asm; no type identity claim
 ?d_009d9110@@YAXXZ,0x009D9110,Address-only compatibility for withdrawn dump; native rva009D9110 static (game/GameEngine/Source/Common/Gen009D9360.cpp); game/gen_asm/d_009d9a30.asm still calls this name
 ?d_009d9160@@YAXXZ,0x009D9160,Address-only compatibility for withdrawn dump; native rva009D9160 body (game/Libraries/Source/xfer/xfer_debug.cpp); game/gen_asm/d_009d9a30.asm still calls this name
+?d_009d9d90@@YAXXZ,0x009D9D90,Address-only compatibility for withdrawn dump; native _bfme_dumpXferStream body (game/Libraries/Source/xfer/XferDumpStream.cpp); game/gen_asm/d_00384fd0.asm still calls this name
 ?d_009f2ae0@@YAXXZ,0x009F2AE0,legacy address-only alias of ?link@PartitionFilter@@QAEPAV1@PAV1@@Z; AIPlayerFindSupplyCenter.cpp and 18 game/gen_asm files still names this symbol after the dump conversion
 ?d_009f4900@@YAXXZ,0x009F4900,Address-only compatibility for the retired dump name; game/Libraries/Source/partitionmanager/Gen009F5040Handle.cpp still calls it; body is Gen009F5040::calculate_009F4900
 ?d_009f4ed0@@YAXXZ,0x009F4ED0,legacy address-only alias of ?RemoveAllObjects@PartitionManagerImpl@@QAEXXZ; game/GameEngine/Source/Common/Bfme/T_009F4FB0.cpp still names this symbol after the dump conversion
@@ -82240,6 +82244,7 @@ name,address,notes
 ?findClientUpdateModule@Drawable@@QAEPAVClientUpdateModule@@W4NameKeyType@@@Z,0x00031D2C,LaserFXNugget positional dispatch call target
 ?findClosestByKindOf@RegroupingPlayerView@@QAEPAVObject@@PAV2@V?$BitFlags@$0MA@@@1@Z,0x00003909,RegroupingState onEnter retail calls ILT 0x00003909 three times with Player receiver and two 24-byte BFME kind-of masks; body 0x000CFC30 is matched Player::findClosestByKindOf
 ?findClosestByKindOf@Rva002C6DD0PlayerView@@QAEPAVObject@@PAV2@V?$BitFlags@$0MA@@@1@Z,0x000CFC30,TU-local ABI view proven by 3 target call sites and the canonical 192-bit Player body
+?findClosestEnemy@AI@@QAEPAVObject@@PBV2@MIPBVAttackPriorityInfo@@PAVPartitionFilter@@@Z,0x0003F990,ILT thunk to 0x0014D120; ZH name confirmed by the ILT order; called by the body at 0x001F8080
 ?findClosestFreeGarrisonPointIndex@BfmeGarrisonFindClosestCall@@QAEHHPBUCoord3D@@@Z,0x0002130F,TU-local ABI adapter for the verified GarrisonContain closest-point ILT; not a body identity
 ?findClosestFreeGarrisonPointIndex@GarrisonContain@@IAEHHPBUCoord3D@@@Z,0x0002130F,GarrisonContain closest free point ILT
 ?findClosestRepulsor@AI@@QAEPAVObject@@PBV2@M@Z,0x0002BDB4,AIMoveAwayFromRepulsorsState::onEnter direct-call ILT thunk
@@ -82253,7 +82258,6 @@ name,address,notes
 ?findCrateTemplate@CrateSystem@@QBEPBVCrateTemplate@@VAsciiString@@@Z,0x0001B8CE,Open-BFME5 ILT; CrateSystem::newCrateTemplate calls the BFME find-by-name implementation through this retail thunk
 ?findDefinition@AttributeModifierDefinitionStore@@QAEPAUAttributeModifierDefinition@@I@Z,0x0001DBBA,AttributeModifierPoolUpdate active-entry test resolves each modifier key through the definition store
 ?findDozer@AIPlayer@@MAEPAVObject@@PBVCoord3D@@@Z,0x0002CA57,ILT to AIPlayer::findDozer body 0x00165A50 (ledger row spells Coord3D PBU); ilt_oracle CONFIRMED the class-keyed PBV name here; AISkirmishPlayer::findDozer 0x00168900 tail-jumps to it
-?findEnemyNear@AI@@QAEPAVObject@@PAV2@MHHH@Z,0x0003F990,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0016DF90 calls; autopin
 ?findExperienceScalarTable@ExperienceLevelSystem@@QAEPAUBfmeVec@@ABVAsciiString@@@Z,0x00021797,BfmeThingEFE constructor calls this ILT to resolve its configured scalar table
 ?findFXList@FXListStore@@QBEPBVFXList@@PBD@Z,0x0001669E,0x006E2540 witnessed caller ABI;route=0x0042B660
 ?findFlag@BFMEScriptEngineFlagLookup@@QAEPA_NVAsciiString@@@Z,0x0004278F,TU-scoped ABI name for the ScriptEngine flag lookup ILT; target body 0x00344E10 is semantically proven but its canonical retail spelling is unknown
@@ -87224,6 +87228,7 @@ name,address,notes
 ?push_back@?$vector@UGenNode_006fa270@@V?$allocator@UGenNode_006fa270@@@_STL@@@_STL@@QAEXABUGenNode_006fa270@@@Z,0x006FA960,Address-derived intrusive handle binding; complete helper and call ABI verified in targets/game/reverse/identity_evidence/006fa9b0-render-count-recovery.md
 ?push_back@?$vector@URva0013E5D0Nugget@@V?$allocator@URva0013E5D0Nugget@@@_STL@@@_STL@@QAEXABURva0013E5D0Nugget@@@Z,0x000311FB,retail call target decoded from addModuleInfo object relocation
 ?push_back@?$vector@URva00746420Record@@V?$allocator@URva00746420Record@@@_STL@@@_STL@@QAEXABURva00746420Record@@@Z,0x00044495,retail ILT 0x00044495 routes to vector push_back body 0x007463A0; 24-byte record payload proven by 0x007416E0
+?push_back@?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z,0x00755F10,ILT-confirmed 12-byte vector push_back shared with AnimSet; called through thunk 0x00008F17 from 0x009D9D90
 ?push_back@?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAEXABVAsciiString@@@Z,0x00032317,Open-BFME5 ILT thunk to body 0x000638C0 - a second per-TU copy of the same template the ledger already matches at 0x00757E20; ?addPublicBone@ModelConditionInfo@@QBEXABVAsciiString@@@Z at 0x00772BF0 appends through it
 ?push_back@BFMECRCStreamList@@QAEXABQAVBfmeByteStream@@@Z,0x00387F20,processLogicCRC 0x0038B4D7 passes address of CRCRecord+0x10 stream into GameLogic+0x4C list via 0x0001DEBC; 45B existing STLport pointer-list body has same 12B node and copied four-byte pointer
 ?push_back@PathVector@@QAEXABUCoord3D@@@Z,0x00035F8F,local vector view alias to the retail Coord3D push_back ILT
@@ -88859,6 +88864,8 @@ name,address,notes
 ?swapWith@SidesInfoAssignmentTemp@@QAEXPAVSidesInfo@@@Z,0x00196130,temporary swap helper used by SidesInfo assignment wrapper at 0x0019AFF0
 ?switchToContext@ControlBar@@IAEXW4ControlBarContext@@PAVDrawable@@@Z,0x000329D4,Open-BFME7: incremental-link thunk for the real body at 0x0049E780 (int3-bounded start; reads m_currContext at +0x60 and m_currentSelectedDrawable at +0x5C); the ledger row for this name sits at 0x0049E901 which is inside that body
 ?tagAt@XmlNameSlotList@@QAEPBDH@Z,0x0035EF60,pin for Rva002E2970 applyNameFlags
+?taggedIndent@@YAXPAVFile@@H@Z,0x009D9160,file-static tab indent of the save stream text dump 0x009D9D90; same body as rva009D9160 in xfer_debug.cpp
+?taggedPrint@@YAXPAVFile@@PBDZZ,0x009D9110,file-static formatted write of the save stream text dump 0x009D9D90; same body as rva009D9110 in Gen009D9360.cpp
 ?tail003C12A0@Transfer003C3D90@@QAEXPAVXfer@@@Z,0x003C12A0,Address-derived body ABI; Aligned call 003C3ED7 passes xfer with ecx owner; ret 4 and callee_protos confirm thiscall
 ?tail@Gen_00417cb0@@QAEXPAX@Z,0x00417A70,Open-BFME5 address-derived name; tail-jmp target of 0x00417CB0 via ILT 0x000294B5; identity not asserted
 ?tail@Rva0024CD10@@QAEXXZ,0x000133EF,assigned-body helper for Rva0024CD10
@@ -92371,6 +92378,7 @@ rva00618600Vft,0x01116D64,vtable installed by Rva00618600Poly constructor
 ?j_0002e802@@YAXXZ,0x0002E802,the five-byte ILT the QuickMatchPreferences constructor row at 0x0002E802 emits as ?forward@Rva0002E802QuickMatchPreferences@@QAEXXZ; pinned so the GUICallbacks alias onto this thunk is judgeable
 ?_M_insert_overflow@?$vector@PAVSlowDeathBehaviorInterface@@V?$allocator@PAVSlowDeathBehaviorInterface@@@_STL@@@_STL@@IAEXPAPAVSlowDeathBehaviorInterface@@ABQAV3@ABU__true_type@2@I_N@Z,0x002086C0,vector<SlowDeathBehaviorInterface*> reallocating insert; SlowDeathBehavior::onDie 0x0020A150 +0x18B and push_back 0x00209200 call it through ILT 0x00017CBA; the onDie unit's COMDAT equals the 265-byte body; ilt_oracle CONFIRMED exact (the family-emit Gen_t pin at this body is contradicted)
 ?d_008cf740@@YAXXZ,0x008CF740,Address-only compatibility for withdrawn dump; native ?run@Rva008CF740@@QAEXPAVRva008CF740Value@@0H@Z body (game/Libraries/Source/Apt/Rva008CF740Run.cpp); gen_asm dumps d_008a0830/d_008af650/d_008cb600 and ArraySortScriptFunction008B9850.cpp still call this name
+?d_009148c0@@YAXXZ,0x009148C0,legacy address-only alias of ?rva009148C0@PointGroupClass@@QAEXPAVVector3@@PAMPAEH@Z; game/gen_asm/d_0090e910.asm and PointGroupClassUpdateArrays00917B10.cpp still call this name after the dump conversion
 ?j_00001c17@@YAXXZ,0x00001C17,Self-addressed frozen MASM compatibility symbol at the ILT slot itself. Verified E8 from 001E9380 and E9 to 001E65C0. See identity_evidence/001e65c0-weapon-target-position.md.
 ?rva00273F90@AIUpdateInterface@@QAE?AW4UpdateSleepTime@@XZ,0x00273F90,ABI-only pin (thiscall no args returning UpdateSleepTime in eax; plain ret) for the main-update callee of AIUpdateInterface::update 0x0027E5A0 through ILT 0x0000DA80; identity unproven so the name keeps the address
 ?rva0027C250@AIUpdateInterface@@QAE?AW4UpdateSleepTime@@XZ,0x0027C250,ABI-only pin (thiscall no args returning UpdateSleepTime in eax; plain ret) for the quick-update callee of AIUpdateInterface::update 0x0027E5A0 through ILT 0x00020FA9; identity unproven so the name keeps the address
