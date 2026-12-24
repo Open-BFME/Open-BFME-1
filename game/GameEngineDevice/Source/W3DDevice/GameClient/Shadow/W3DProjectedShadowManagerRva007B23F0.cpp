@@ -1,7 +1,5 @@
-// ?d_007b23f0@@YAXXZ
-// partial score=0.3015 date=2026-10-21
 // ?project007B23F0@W3DProjectedShadowManager@@QAEXPAUShadowPair007B6D30@@@Z
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/sweep /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath
+// cl: /Igame/Libraries/Include /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/sweep /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
 #define __PLACEMENT_VEC_NEW_INLINE
@@ -10,6 +8,8 @@
 #include "vector2.h"
 #include "vector3.h"
 #include "matrix3d.h"
+
+#include "Lib/Coord3D.h"
 
 typedef float Real;
 typedef int Int;
@@ -35,11 +35,6 @@ __forceinline long fastFloatToLong007B23F0(float value)
 }
 #define REAL_TO_INT_FLOOR(x) fastFloatToLong007B23F0((float)floor((double)(x)))
 #define REAL_TO_INT_CEIL(x) fastFloatToLong007B23F0((float)ceil((double)(x)))
-
-struct Coord3D
-{
-	float x, y, z;
-};
 
 // ---------------------------------------------------------------------------
 // Retail 0x007AE900's helper, copied into this TU (docs/shape_levers.md,
@@ -277,8 +272,19 @@ static void projectRangesRva007AF940(const Vector3 &axisA, const Vector3 &axisB,
 	yr = minMax4Rva007AF710(c0.Y, c1.Y, c2.Y, c3.Y);
 }
 
+// A minimum and a maximum along one axis. Retail builds the arrays of these with
+// the constructor thunk at 0x00037010 (body 0x00604C90), which isn't Vector2's
+// (0x000427EE), so they are a separate class; its retail name isn't known. The
+// matched helpers above are recorded with Vector2 parameters, hence the base.
+class BfmeDecalRange00604C90 : public Vector2
+{
+public:
+	BfmeDecalRange00604C90() {}
+};
+typedef BfmeDecalRange00604C90 DecalRange;
+
 // ---------------------------------------------------------------------------
-class ShadowTexture007B6D30;
+struct ShadowTexture007B6D30;
 
 struct Shadow007B6D30
 {
@@ -288,13 +294,14 @@ struct Shadow007B6D30
 	float m_angle20;
 	char pad24[4];
 	unsigned int m_diffuse28;
-	char pad2c[4];
+	char pad2c[8];
 	unsigned int m_type34;
 	char pad38[0x20];
 	float m_decalSizeX58, m_decalSizeY5c;
 	char pad60[8];
 	ShadowTexture007B6D30 *m_texture68;
 	float m_offsetU6c, m_offsetV70;
+	__forceinline void getSize(float *x, float *y) const { *x = m_decalSizeX58; *y = m_decalSizeY5c; }
 };
 
 class RenderObjClass;
@@ -382,15 +389,28 @@ public:
 	virtual long __stdcall Unlock();
 };
 
-extern ShadowDecalBuffer007B23F0 *shadowDecalVertexBufferD3D;
-extern ShadowDecalBuffer007B23F0 *shadowDecalIndexBufferD3D;
+struct IDirect3DVertexBuffer8 : public ShadowDecalBuffer007B23F0 {};
+struct IDirect3DIndexBuffer8 : public ShadowDecalBuffer007B23F0 {};
+
+extern IDirect3DVertexBuffer8 *shadowDecalVertexBufferD3D;
+extern IDirect3DIndexBuffer8 *shadowDecalIndexBufferD3D;
 extern int nShadowDecalVertsInBuf;
 extern int nShadowDecalStartBatchVertex;
 extern int nShadowDecalIndicesInBuf;
 extern int nShadowDecalStartBatchIndex;
 extern int nShadowDecalPolysInBatch;
-extern int nShadowDecalVertsInBatch;
-extern int drawEdgeX, drawEdgeY, drawStartX, drawStartY;
+// Declared file-static, not extern: retail keeps the batch count in a register
+// across the stores through pvIndices, which VC7.1 does only for a datum with
+// internal linkage (docs/shape_levers.md). The matched W3DProjectedShadow.cpp
+// owns the storage at VA 0x01306E20.
+static int nShadowDecalVertsInBatch;
+// The part of the terrain being drawn. No ledger row owns these four words yet,
+// so they keep address names; the aliases are Zero Hour's.
+extern int g_Va01306DF4, g_Va01306DF8, g_Va01306DFC, g_Va01306E00;
+#define drawEdgeX g_Va01306DF4
+#define drawEdgeY g_Va01306DF8
+#define drawStartX g_Va01306DFC
+#define drawStartY g_Va01306E00
 
 #define SHADOW_DECAL_VERTEX_SIZE 32768
 #define SHADOW_DECAL_INDEX_SIZE 65536
@@ -410,7 +430,7 @@ public:
 class Rva006BE030LookupWord
 {
 public:
-	unsigned short lookup(int x, int y) const;
+	unsigned short lookup(int x, int y);
 };
 class Gen_0074B410
 {
@@ -439,28 +459,35 @@ public:
 // caller (0x007B6D30) passes the paired-shadow record, and the body is Zero
 // Hour's queueDualDecal statement for statement with BFME's separate
 // vertex/index locks, its four-argument flush and the paired vertex format.
+// Copies through an integer register, reading the source before the destination
+// pointer as retail does.
+static inline void copyRealBits(Real &to, const Real &from) { *(Int *)&to = *(volatile const Int *)&from; }
+
+// The second decal's texture coordinates add the products in another order than
+// Vector3::Dot_Product does.
+static inline float dotYXZ(const Vector3 &a, const Vector3 &b) { return a.Y * b.Y + a.X * b.X + a.Z * b.Z; }
+static inline float dotXZY(const Vector3 &a, const Vector3 &b) { return a.X * b.X + (a.Z * b.Z + a.Y * b.Y); }
+
 void W3DProjectedShadowManager::project007B23F0(ShadowPair007B6D30 *pair)
 {
 	Shadow007B6D30 *shadow0 = pair->m_shadow58;
-	Shadow007B6D30 *shadow1 = pair->m_shadow5c;
 	ShadowTexture007B6D30 *texture0 = shadow0 ? shadow0->m_texture68 : 0;
+	Shadow007B6D30 *shadow1 = pair->m_shadow5c;
 	ShadowTexture007B6D30 *texture1 = shadow1 ? shadow1->m_texture68 : 0;
 	if (!texture0 || !texture1)
 		return;
 
 	Real decalSizeX[2], decalSizeY[2];
-	decalSizeX[0] = shadow0->m_decalSizeX58;
-	decalSizeY[0] = shadow0->m_decalSizeY5c;
-	decalSizeX[1] = shadow1->m_decalSizeX58;
-	decalSizeY[1] = shadow1->m_decalSizeY5c;
+	shadow0->getSize(&decalSizeX[0], &decalSizeY[0]);
+	shadow1->getSize(&decalSizeX[1], &decalSizeY[1]);
 	if ((decalSizeX[0] == 0.0f || decalSizeY[0] == 0.0f) && (decalSizeX[1] == 0.0f || decalSizeY[1] == 0.0f))
 		return;
 
 	Matrix3D objXform(true);
 	Vector3 objPos;
 	Vector3 normal;
-	Real layerHeight = 0.0f;
 	RenderObjClass *robj = pair->m_object60;
+	Real layerHeight = 0.0f;
 	if (robj)
 	{
 		objPos = robj->Get_Position();
@@ -473,7 +500,8 @@ void W3DProjectedShadowManager::project007B23F0(ShadowPair007B6D30 *pair)
 	}
 	else
 	{
-		Coord3D pos = pair->m_pos08;
+		Coord3D pos;
+		pos = pair->m_pos08;
 		objPos.X = pos.x;
 		objPos.Y = pos.y;
 		objPos.Z = 0.0f;
@@ -483,8 +511,8 @@ void W3DProjectedShadowManager::project007B23F0(ShadowPair007B6D30 *pair)
 	Matrix3D rotations[2];
 	rotations[0].Make_Identity();
 	rotations[1].Make_Identity();
-	rotations[0].Rotate_Z(shadow0->m_angle20 + pair->m_angle20);
-	rotations[1].Rotate_Z(shadow1->m_angle20 + pair->m_angle20);
+	rotations[0].Rotate_Z(pair->m_shadow58->m_angle20 + pair->m_angle20);
+	rotations[1].Rotate_Z(pair->m_shadow5c->m_angle20 + pair->m_angle20);
 
 	Vector3 uVector[2], vVector[2];
 	decalAxesRva007AF7E0(rotations[0], uVector[0], vVector[0]);
@@ -492,42 +520,41 @@ void W3DProjectedShadowManager::project007B23F0(ShadowPair007B6D30 *pair)
 
 	Vector3 decalPos[2];
 	Coord3D pos;
-	pos = shadow0->m_pos08;
-	decalPos[0].X = pos.x;
-	decalPos[0].Y = pos.y;
-	decalPos[0].Z = 0.0f;
-	pos = shadow1->m_pos08;
-	decalPos[1].X = pos.x;
-	decalPos[1].Y = pos.y;
-	decalPos[1].Z = 0.0f;
+	pos = pair->m_shadow58->m_pos08;
+	decalPos[0].Set(pos.x, pos.y, 0.0f);
+	pos = pair->m_shadow5c->m_pos08;
+	decalPos[1].Set(pos.x, pos.y, 0.0f);
 	objXform.mulVector3(decalPos[0]);
 	objXform.mulVector3(decalPos[1]);
 
 	Real uOffset[2], vOffset[2];
+	shadow0 = pair->m_shadow58;
 	if (shadow0)
 	{
 		uOffset[0] = shadow0->m_offsetU6c;
 		vOffset[0] = shadow0->m_offsetV70;
 	}
+	shadow1 = pair->m_shadow5c;
 	if (shadow1)
 	{
 		uOffset[1] = shadow1->m_offsetU6c;
 		vOffset[1] = shadow1->m_offsetV70;
 	}
 
-	Vector2 xRange[2], yRange[2];
-	projectRangesRva007AF940(uVector[0], vVector[0], decalSizeX[0], decalSizeY[0], uOffset[0], vOffset[0], xRange[0], yRange[0]);
-	projectRangesRva007AF940(uVector[1], vVector[1], decalSizeX[1], decalSizeY[1], uOffset[1], vOffset[1], xRange[1], yRange[1]);
+	// VC7.1 orders these two arrays on the stack by their names.
+	DecalRange xExtent[2], yExtent[2];
+	projectRangesRva007AF940(uVector[0], vVector[0], decalSizeX[0], decalSizeY[0], uOffset[0], vOffset[0], xExtent[0], yExtent[0]);
+	projectRangesRva007AF940(uVector[1], vVector[1], decalSizeX[1], decalSizeY[1], uOffset[1], vOffset[1], xExtent[1], yExtent[1]);
 
 	decalPos[0].X += objPos.X;
 	decalPos[1].X += objPos.X;
 	decalPos[0].Y += objPos.Y;
 	decalPos[1].Y += objPos.Y;
 
-	Vector2 boundsX(WWMath::Min(xRange[0].X + decalPos[0].X, xRange[1].X + decalPos[1].X),
-		WWMath::Max(xRange[0].Y + decalPos[0].X, xRange[1].Y + decalPos[1].X));
-	Vector2 boundsY(WWMath::Min(yRange[0].X + decalPos[0].Y, yRange[1].X + decalPos[1].Y),
-		WWMath::Max(yRange[0].Y + decalPos[0].Y, yRange[1].Y + decalPos[1].Y));
+	Vector2 boundsX(WWMath::Min(xExtent[0].X + decalPos[0].X, xExtent[1].X + decalPos[1].X),
+		WWMath::Max(xExtent[0].Y + decalPos[0].X, xExtent[1].Y + decalPos[1].X));
+	Vector2 boundsY(WWMath::Min(yExtent[0].X + decalPos[0].Y, yExtent[1].X + decalPos[1].Y),
+		WWMath::Max(yExtent[0].Y + decalPos[0].Y, yExtent[1].Y + decalPos[1].Y));
 
 	if (decalSizeX[0] == 0.0f)
 		uVector[0].X = uVector[0].Y = uVector[0].Z = 0.0f;
@@ -591,7 +618,7 @@ void W3DProjectedShadowManager::project007B23F0(ShadowPair007B6D30 *pair)
 	if (vertsPerRow <= 1 || vertsPerColumn <= 1)
 		return;
 
-	Int numVerts = vertsPerRow * vertsPerColumn;
+	Int numVerts = vertsPerColumn * vertsPerRow;
 	Int numIndex = (endX - startX) * (endY - startY) * 6;
 
 	SHADOW_DECAL_DUAL_VERTEX *pvVertices;
@@ -619,6 +646,7 @@ void W3DProjectedShadowManager::project007B23F0(ShadowPair007B6D30 *pair)
 
 	if (pvVertices)
 	{
+		UnsignedInt diffuse = pair->m_diffuse28;
 		Int i, j;
 		if (layerHeight)
 			for (j = startY; j <= endY; j++)
@@ -628,17 +656,17 @@ void W3DProjectedShadowManager::project007B23F0(ShadowPair007B6D30 *pair)
 				for (i = startX; i <= endX; i++)
 				{
 					hmapVertex.X = (float)(i - borderSize) * MAP_XY_FACTOR;
-					hmapVertex.Z = __max((float)reinterpret_cast<const Rva006BE030LookupWord *>(hmap)->lookup(i, j) * MAP_HEIGHT_SCALE, layerHeight);
+					hmapVertex.Z = __max((float)reinterpret_cast<Rva006BE030LookupWord *>(hmap)->lookup(i, j) * MAP_HEIGHT_SCALE, layerHeight);
 					decalVertex[0] = hmapVertex - decalPos[0];
 					decalVertex[1] = hmapVertex - decalPos[1];
-					pvVertices->x = hmapVertex.X;
+					copyRealBits(pvVertices->x, hmapVertex.X);
 					pvVertices->y = hmapVertex.Y;
 					pvVertices->z = hmapVertex.Z;
 					pvVertices->diffuse = diffuse;
 					pvVertices->u0 = Vector3::Dot_Product(uVector[0], decalVertex[0]) + uOffset[0];
 					pvVertices->v0 = Vector3::Dot_Product(vVector[0], decalVertex[0]) + vOffset[0];
-					pvVertices->u1 = Vector3::Dot_Product(uVector[1], decalVertex[1]) + uOffset[1];
-					pvVertices->v1 = Vector3::Dot_Product(vVector[1], decalVertex[1]) + vOffset[1];
+					pvVertices->u1 = uOffset[1] + dotYXZ(uVector[1], decalVertex[1]);
+					pvVertices->v1 = vOffset[1] + dotXZY(vVector[1], decalVertex[1]);
 					pvVertices++;
 				}
 			}
@@ -650,17 +678,17 @@ void W3DProjectedShadowManager::project007B23F0(ShadowPair007B6D30 *pair)
 				for (i = startX; i <= endX; i++)
 				{
 					hmapVertex.X = (float)(i - borderSize) * MAP_XY_FACTOR;
-					hmapVertex.Z = (float)reinterpret_cast<const Rva006BE030LookupWord *>(hmap)->lookup(i, j) * MAP_HEIGHT_SCALE + 0.01f * MAP_XY_FACTOR;
+					hmapVertex.Z = (float)reinterpret_cast<Rva006BE030LookupWord *>(hmap)->lookup(i, j) * MAP_HEIGHT_SCALE + 0.01f * MAP_XY_FACTOR;
 					decalVertex[0] = hmapVertex - decalPos[0];
 					decalVertex[1] = hmapVertex - decalPos[1];
-					pvVertices->x = hmapVertex.X;
+					copyRealBits(pvVertices->x, hmapVertex.X);
 					pvVertices->y = hmapVertex.Y;
 					pvVertices->z = hmapVertex.Z;
 					pvVertices->diffuse = diffuse;
 					pvVertices->u0 = Vector3::Dot_Product(uVector[0], decalVertex[0]) + uOffset[0];
 					pvVertices->v0 = Vector3::Dot_Product(vVector[0], decalVertex[0]) + vOffset[0];
-					pvVertices->u1 = Vector3::Dot_Product(uVector[1], decalVertex[1]) + uOffset[1];
-					pvVertices->v1 = Vector3::Dot_Product(vVector[1], decalVertex[1]) + vOffset[1];
+					pvVertices->u1 = uOffset[1] + dotYXZ(uVector[1], decalVertex[1]);
+					pvVertices->v1 = vOffset[1] + dotXZY(vVector[1], decalVertex[1]);
 					pvVertices++;
 				}
 			}
@@ -689,11 +717,10 @@ void W3DProjectedShadowManager::project007B23F0(ShadowPair007B6D30 *pair)
 
 	if (pvIndices)
 	{
-		Int rowStart;
-		Int i, j, k;
+		Int i, j, k, rowStart;
 		for (j = startY, rowStart = 0; j < endY; j++, rowStart += vertsPerRow)
 		{
-			for (i = rowStart, k = startX; k < endX; i++, k++)
+			for (k = startX, i = rowStart; k < endX; i++, k++)
 			{
 				if (reinterpret_cast<const Gen_0074B410 *>(hmap)->bfmeBitA(k, j))
 				{
