@@ -1,43 +1,31 @@
 // ?Render@DX8TextureCategoryClass@@QAEXXZ
-// partial score=0.9918 date=2026-09-25
-// ?Render@DX8TextureCategoryClass@@QAEXXZ
-// BFME RVA 0x00948BD0, 4397 bytes: decoded through RET at 0x00949CFC;
-// INT3 begins at 0x00949CFD. The internal branch target 0x009498A0 is not a start.
-
-// Identity: matched DX8RigidFVFCategoryContainer::Render at 0x00949EA0 calls
-// this body; the source-level task loop and category layout agree.
-// Rebuilt from the ZH dx8renderer.cpp Render body, reconciled to retail.
-
-// Compared using tools/probe.py: ours=4397, retail=4397, 36 differing bytes.
-// Remaining differences are the sorted-render argument preparation at +0x683
-// through +0x6CA, its join jump at +0x6D3, and the task reload at +0xFD9..+0xFE9.
-// All 14 exception states and all other operations are reproduced.
-
-// Important BFME differences kept here:
+// cl: /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWDebug /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
+// stlport
+// DX8TextureCategoryClass::Render, retail 0x00948BD0, 4397 bytes: decoded through
+// RET at 0x00949CFC; INT3 begins at 0x00949CFD. The matched
+// DX8RigidFVFCategoryContainer::Render at 0x00949EA0 calls this body.
+// Rebuilt from the Zero Hour dx8renderer.cpp Render body, reconciled to retail:
 // - owning BfmeHandleCX texture accessor and BoxSetTexture reference argument;
 // - snapshot state-name temporaries, supplied by including ww3d.h before dx8wrapper.h;
 // - skin transform uses the pointer pair at mesh +0x314 and an inverse transform;
 // - virtual scalar returns at +0x1A4 and +0x1D4 are full integers;
-// - a separate bool stage comparison retains retail's sete/test sequence;
 // - texture-stage device slot is +0x10C, not the shared D3D interface's +0x118;
-// - task pool contains a lock at +0x10, absent from the shared ZH ObjectPoolClass.
-
+// - the task pool contains a lock at +0x10, absent from the shared ObjectPoolClass.
 // Mesh and mapper views retain address-derived names for unproved virtual identities.
-// The category and math classes use the existing headers. A declaration-only
-// polygon Render is necessary because retail calls 0x0092CB30 out of line.
-// No compiler-generated helper bytes are included in the claimed body extent.
-// cl: /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWDebug /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
-// stlport
 #define Matrix4x4 Matrix4
 #include "wwstring.h"
 #define MUTEX_H
 #include "ww3d.h"
+// The header declares the mesh renderer by value; BFME keeps a pointer.
+#define TheDX8MeshRenderer Rva00948BD0HeaderMeshRenderer
 #include "dx8renderer.h"
+#undef TheDX8MeshRenderer
 #include "matrix3d.h"
 #include "sphere.h"
 #include "sortingrenderer.h"
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
+#include "mempool.h"
+extern DX8MeshRendererClass *TheDX8MeshRenderer;
+extern bool g_Va0134B0EC; // DX8TextureCategoryClass::m_gForceMultiply in Zero Hour
 
 class BfmeHandleCX {
 public:
@@ -205,24 +193,33 @@ static __forceinline void Rva00948BD0SetIndexBaseOffset(unsigned offset)
     Rva00948BD0RenderState::RS().index_base_offset = offset;
     Rva00948BD0RenderState::RC() |= 0x00020000;
 }
+// Forwarding helper: retail loads all four halfwords before the first push.
+static __forceinline void Rva00948BD0Insert(const SphereClass &sphere, unsigned short start,
+    unsigned short polygons, unsigned short minimum, unsigned short vertices)
+{
+    SortingRendererClass::Insert_Triangles(sphere,start,polygons,minimum,vertices);
+}
 class DX8PolygonRendererClass : public MultiListObjectClass {
 public:
     void Render(int);
     MeshModelClass *mmc; DX8TextureCategoryClass *category; unsigned field10; unsigned field14; unsigned field18; unsigned field1c; unsigned field20;
     void Render_Sorted(int base,const SphereClass &sphere) {
         Rva00948BD0SetIndexBaseOffset(base);
-        SortingRendererClass::Insert_Triangles(sphere,field10,field18/3,field1c,field20);
+        Rva00948BD0Insert(sphere,field10,field18/3,field1c,field20);
     }
 };
-struct Rva00948BD0Pool {
-    void *head; void *blocks; int freeCount; int totalCount; FastCriticalSectionClass mutex;
-    void Free(void *p) {
+class PolyRenderTaskClass;
+// Retail's pool has a lock behind the four words of the shared template.
+template<> class ObjectPoolClass<PolyRenderTaskClass,256> {
+public:
+    __forceinline void Free_Object_Memory(PolyRenderTaskClass *p) {
         FastCriticalSectionClass::LockClass lock(mutex);
         *(void**)p=head; head=p; ++freeCount;
     }
+private:
+    void *head; void *blocks; int freeCount; int totalCount; FastCriticalSectionClass mutex;
 };
-extern Rva00948BD0Pool Rva0134B128Pool;
-class PolyRenderTaskClass {
+class PolyRenderTaskClass : public AutoPoolClass<PolyRenderTaskClass,256> {
 public:
     DX8PolygonRendererClass *Renderer;
     Rva00948BD0Mesh *Mesh;
@@ -232,7 +229,6 @@ public:
     Rva00948BD0Mesh *Peek_Mesh() { return Mesh; }
     PolyRenderTaskClass *Get_Next_Visible() { return NextVisible; }
     void Set_Next_Visible(PolyRenderTaskClass *v) { NextVisible=v; }
-    static void operator delete(void *p) { Rva0134B128Pool.Free(p); }
 };
 class Rva00948BD0DX8 : public DX8Wrapper {
 public: static unsigned GetStage(unsigned stage,unsigned state) { return TextureStageStates[stage][state]; }
@@ -259,7 +255,7 @@ void DX8TextureCategoryClass::Render()
     DX8Wrapper::Set_Material(vmaterial);
     ShaderClass theShader=Get_Shader();
     DX8Wrapper::Set_Shader(theShader);
-    if(m_gForceMultiply && theShader.Get_Dst_Blend_Func()==ShaderClass::DSTBLEND_ZERO) {
+    if(g_Va0134B0EC && theShader.Get_Dst_Blend_Func()==ShaderClass::DSTBLEND_ZERO) {
         theShader.Set_Dst_Blend_Func(ShaderClass::DSTBLEND_SRC_COLOR);
         theShader.Set_Src_Blend_Func(ShaderClass::SRCBLEND_ZERO);
         DX8Wrapper::Set_Shader(theShader);
@@ -283,16 +279,14 @@ void DX8TextureCategoryClass::Render()
         if(mesh->Peek_Model()->Get_Flag(0x200)) {
             Vector3 mesh_position;
             Vector3 camera_z_vector;
-            DX8MeshRendererClass *globalRenderer=*(DX8MeshRendererClass**)&TheDX8MeshRenderer;
-            ((Rva00948BD0Mesh*)globalRenderer->Peek_Camera())->Get_Transform().Get_Z_Vector(&camera_z_vector);
+            ((Rva00948BD0Mesh*)TheDX8MeshRenderer->Peek_Camera())->Get_Transform().Get_Z_Vector(&camera_z_vector);
             mesh->Get_Transform().Get_Translation(&mesh_position);
             tmp_world.Obj_Look_At(mesh_position,mesh_position+camera_z_vector,0.0f);
             world_transform=&tmp_world;
         } else if(mesh->Peek_Model()->Get_Flag(0x800)) {
             Vector3 mesh_position;
             Vector3 camera_position;
-            DX8MeshRendererClass *globalRenderer=*(DX8MeshRendererClass**)&TheDX8MeshRenderer;
-            ((Rva00948BD0Mesh*)globalRenderer->Peek_Camera())->Get_Transform().Get_Translation(&camera_position);
+            ((Rva00948BD0Mesh*)TheDX8MeshRenderer->Peek_Camera())->Get_Transform().Get_Translation(&camera_position);
             mesh->Get_Transform().Get_Translation(&mesh_position);
             tmp_world.Obj_Look_At(mesh_position,camera_position,0.0f);
             world_transform=&tmp_world;
@@ -359,8 +353,11 @@ void DX8TextureCategoryClass::Render()
                 }
                 DX8Wrapper::Set_Material(0);
                 DX8Wrapper::Set_Material(vmaterial);
-                _ReadWriteBarrier();
-            } else renderer->Render(mesh->Get_Base_Vertex_Offset());
+            } else {
+                renderer->Render(mesh->Get_Base_Vertex_Offset());
+                // This use emits nothing, but it keeps prt in ebp as in retail.
+                prt->Peek_Mesh();
+            }
         }
         if(mesh->Get_ObjectScale()!=1.0f)
             DX8Wrapper::Set_DX8_Render_State(D3DRS_NORMALIZENORMALS,FALSE);
