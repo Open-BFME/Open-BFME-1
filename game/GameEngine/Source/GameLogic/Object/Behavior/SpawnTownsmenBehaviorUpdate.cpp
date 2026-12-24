@@ -1,5 +1,3 @@
-// ?update@SpawnTownsmenBehavior@@UAE?AW4UpdateSleepTime@@XZ
-// partial score=0.9123 date=2026-10-15
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Include /Igame/GameEngine/Source /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 
 #define _STLP_NO_EXCEPTIONS 1
@@ -7,6 +5,11 @@
 // stlport
 #include <bitset>
 #include <vector>
+
+extern "C" void _WriteBarrier();
+#pragma intrinsic(_WriteBarrier)
+// Counts one more use of the compared values for the register allocator; emits no code.
+#define KEEP_USE(v) { if (v) _WriteBarrier(); else _WriteBarrier(); }
 
 typedef float Real;
 typedef int Int;
@@ -29,17 +32,12 @@ enum UpdateSleepTime
 
 class Team;
 
-// This TU models the object-status mask storage used by the factory.
+// Object-status mask handed to the factory; retail clears its three words inline.
 template <int N>
 class BitFlags
 {
 public:
-	BitFlags() {}
-	// ?zero0020CE30@?$BitFlags@$0FG@@@QAEAAV1@XZ absent-from-retail
-	BitFlags &zero0020CE30()
-	{
-		return *static_cast<BitFlags *>(memset(this, 0, sizeof(*this)));
-	}
+	BitFlags() { memset(this, 0, sizeof(*this)); }
 
 private:
 	unsigned long m_bits[3];
@@ -91,14 +89,23 @@ public:
 class BfmeListAK
 {
 public:
-	BfmeListAK();
 	void bfmeAddAK(void *key, void *value);
 
 	void *m_bfmeHeadAK;
 	void *m_bfmeRootAK;
 };
 
-// List construction needs a proven pin to body 0x001DB0F0 via ILT 0x00048135.
+// Constructs the list above. Retail calls the body at 0x001DB0F0 through ILT
+// 0x00048135; that body also serves other two-word types, so its name is
+// address-derived.
+class Rva001DB0F0List
+{
+public:
+	Rva001DB0F0List();
+
+	void *m_head;
+	void *m_root;
+};
 
 class SpawnTownsmenBehaviorModuleData
 {
@@ -139,6 +146,12 @@ class SpawnTownsmenBehavior : public SpawnTownsmenObjectModule,
 public:
 	virtual UpdateSleepTime update();
 };
+
+static __forceinline Object *createObject(ThingFactory *factory, const ThingTemplate *thing,
+	Team *team, const ObjectStatusMaskType &status, UnsignedInt extra)
+{
+	return factory->newObject(thing, team, status, extra);
+}
 
 // ?townsmenList@@YAAAPAVBfmeListAK@@PAVObject@@@Z absent-from-retail
 static inline BfmeListAK *&townsmenList(Object *object)
@@ -184,7 +197,7 @@ UpdateSleepTime SpawnTownsmenBehavior::update()
 	{
 		// Keep the counter store before the list allocation.
 		*reinterpret_cast<volatile Int *>(&living) = 0;
-		list = new BfmeListAK;
+		list = reinterpret_cast<BfmeListAK *>(new Rva001DB0F0List);
 		townsmenList(object) = list;
 	}
 	else
@@ -196,13 +209,16 @@ UpdateSleepTime SpawnTownsmenBehavior::update()
 		if (tmpl != 0)
 		{
 			ObjectStatusMaskType status;
-			Object *townsman = TheThingFactory->newObject(tmpl, object->m_team, status.zero0020CE30(), 0);
-			Real z = TheTerrainLogic->getGroundHeight(object->m_cachedPos.x + data->m_offsetX,
-				data->m_offsetY + object->m_cachedPos.y, 0) + object->m_cachedPos.z;
+			Object *townsman = createObject(TheThingFactory, tmpl, object->m_team, status, 0);
+
+			Real z = object->m_cachedPos.z + TheTerrainLogic->getGroundHeight(
+				object->m_cachedPos.x + data->m_offsetX, data->m_offsetY + object->m_cachedPos.y, 0);
 			pos.x = object->m_cachedPos.x + data->m_offsetX;
 			pos.y = data->m_offsetY + object->m_cachedPos.y;
 			pos.z = z;
+
 			townsman->setPosition(&pos);
+			KEEP_USE(townsman != object)
 			list->bfmeAddAK((void *)1, (void *)townsman->m_id);
 		}
 	}
