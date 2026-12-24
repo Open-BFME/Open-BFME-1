@@ -81530,6 +81530,7 @@ name,address,notes
 ?d_008930c0@@YAPAXH@Z,0x008930C0,typed one-argument call alias for the address-derived Apt lookup helper
 ?d_00893f10@@YAXXZ,0x00893F10,Address-only compatibility for withdrawn dump; native ?Rva00893F10@@YAXXZ body (game/masm_dumps/Rva00893F10VectorHelper.asm); game/gen_asm/d_0088a430.asm and d_00894a90.asm still call this name
 ?d_00894660@@YAXXZ,0x00894660,address-only legacy compatibility for elapsed-tick callers; one unsigned cdecl argument
+?d_008941a0@@YAXXZ,0x008941A0,legacy address-only alias of ?find008941A0@Rva00894120Vector@@QAEXPAX@Z; game/gen_asm/d_0084de40.asm still names this symbol after the dump conversion
 ?d_00894a90@@YAXXZ,0x00894A90,address-only legacy compatibility for cast callers; cdecl one int decoded in 00466610 and 0046D8E0
 ?d_00894ff0@@YAXXZ,0x00894FF0,legacy address-only compatibility pin for retired generated name; retained by game/gen_asm/d_00891ca0.asm
 ?d_00895950@@YAXXZ,0x00895950,legacy address-only alias of ?rva00895950@Rva00893030Manager@@QAE?AVRefHandle008958D0@@PAVBfmeStrVKI@@@Z; game/gen_asm/d_0088a430.asm still names this symbol after the dump conversion
