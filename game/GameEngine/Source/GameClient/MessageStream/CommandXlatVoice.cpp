@@ -46,14 +46,14 @@ struct RvaC4390Interface;
 struct RvaC4390First { public: RvaC4390Interface* getInterface(); };
 struct RvaC4390Second { public: RvaC4390First* resolve(int); };
 class AssistedTargetingObjectShim { public: void* find(int); };
-void d_00278830(); void d_002acd90();
+void d_002acd90();
 char bfmeGo1098B(int,int,int);
 class BfmeThingDDE { public: int bfmeGoDDE(); };
 struct BfmeFlagHolder; class BfmeFlagCandidate; struct BfmeThingEGA;
 bool __stdcall bfmeMpSkirmishFlagGate(BfmeFlagHolder*, BfmeFlagCandidate*);
 void* __stdcall bfmeGoEGAa(void*,BfmeThingEGA*);
 
-class Rva00278830; class Rva002ACD90; class Rva001BE3F0; class Rva001BE270; class Drawable; class Object; class Player; class ThingTemplate; class CommandButton;
+class AIUpdateInterface; class Rva002ACD90; class Rva001BE3F0; class Rva001BE270; class Drawable; class Object; class Player; class ThingTemplate; class CommandButton;
 class Rva0049B320; class Rva001BFE20; class Rva001BFE40; class Rva001CF980; class Rva001C3920;
 class PickAndPlayInfo { public: bool field00; char pad01[3]; Drawable* m_drawTarget; int* m_weaponSlot; int m_specialPowerType; Coord3D m_position; Rva0049B320* field1c; };
 typedef _STL::list<Drawable*> DrawableList;
@@ -144,7 +144,7 @@ public:
     virtual Drawable* getDrawable() const; // vtable +0x28
 
  OVERRIDE<ThingTemplate> m_template; char pad08[0x30]; Coord3D m_position; char pad44[0x30]; unsigned m_id;
- char pad78[0x18]; unsigned field90; unsigned field94; char pad98[0x78]; Rva000D2F40 field110; char pad124[0xe0]; Rva00278830* field204; char pad208[0xc]; Object* m_containedBy;
+ char pad78[0x18]; unsigned field90; unsigned field94; char pad98[0x78]; Rva000D2F40 field110; char pad124[0xe0]; AIUpdateInterface* field204; char pad208[0xc]; Object* m_containedBy;
  public:
  __forceinline const ThingTemplate* getTemplate() const { return m_template; }
 __forceinline Rva001BFE20* rva001BFE20() const {
@@ -814,11 +814,7 @@ __forceinline Rva0037D810Function Rva0037D810Binding() {
 }
 
 // 005A8A10: nine stack inputs; 005A92D0: ECX drawable, seven stack inputs.
-class Rva00278830 { public: char pad00[0x31e]; bool field31e;bool rva00278830() const {
- typedef bool (Rva00278830::*Function)() const;
- union { void (*raw)(); Function member; } fn; fn.raw=d_00278830;
- return (this->*fn.member)();
-} };
+class AIUpdateInterface { public: char pad00[0x31e]; bool field31e; bool isMoving() const; };
 class Rva002ACD90Data { public: char pad00[0x70]; AudioEventRTS field70,fielde0,field150,field1c0,field230,field2a0; };
 class Rva002ACD90 {
 public:
@@ -875,9 +871,9 @@ static __declspec(noinline) void Rva005A8A10(Drawable* draw,GameMessage::Type ms
   choices[3][3]=draw->rva00416FA0(71);
  }
  bool hasPosition=info && !(info->m_position.x==g_va012B87AC.x && info->m_position.y==g_va012B87AC.y && info->m_position.z==g_va012B87AC.z);
- Rva00278830* ai=obj->field204;
+ AIUpdateInterface* ai=obj->field204;
  if(!ai) return;
- bool flag=ai->rva00278830() || ai->field31e;
+ bool flag=ai->isMoving() || ai->field31e;
  if(TheInGameUI->m_waypointMode && flag) return;
  if(*rank10<=0) {
   if(hasPosition) {

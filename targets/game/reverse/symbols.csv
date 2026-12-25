@@ -92937,7 +92937,7 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?rva001C9AC0@Dispatch397540Calls@@QAEXH@Z,0x000122AB,abi-view=?handle@Gen001C9AC0@@QAEXH@Z;typed call view used by GameLogic::logicMessageDispatcher 0x00397540
 ?rva001CE830@Dispatch397540Calls@@QAEXH@Z,0x0001EDD5,abi-view=?rva001CE830@Rva001CE830Object@@QAEXH@Z;typed call view used by GameLogic::logicMessageDispatcher 0x00397540
 ?rva001C9A10@Dispatch397540Calls@@QAEXH@Z,0x000348EC,abi-view=?handle@Gen001C9A10@@QAEXH@Z;typed call view used by GameLogic::logicMessageDispatcher 0x00397540
-?rva00278830@Dispatch397540Calls@@QAE_NXZ,0x00044774,abi-view=?d_00278830@@YAXXZ;typed call view used by GameLogic::logicMessageDispatcher 0x00397540
+?rva00278830@Dispatch397540Calls@@QAE_NXZ,0x00044774,abi-view=?isMoving@AIUpdateInterface@@QBE_NXZ;typed call view used by GameLogic::logicMessageDispatcher 0x00397540
 ?rva001CC880@Dispatch397540Calls@@QAE_NH@Z,0x0003C295,abi-view=?testStatusRva001CC880@Object@@QBE_NW4ObjectStatusTypes@@@Z;typed call view used by GameLogic::logicMessageDispatcher 0x00397540
 ?rva000D87E0@Dispatch397540Calls@@QAEXH@Z,0x00024D70,abi-view=?aiIdle@AICommandInterface@@QAEXW4CommandSourceType@@@Z;typed call view used by GameLogic::logicMessageDispatcher 0x00397540
 ?rva001CE6F0@Dispatch397540Calls@@QAEXI@Z,0x00033631,abi-view=?rva001CE6F0@Object@@QAEXH@Z;typed call view used by GameLogic::logicMessageDispatcher 0x00397540

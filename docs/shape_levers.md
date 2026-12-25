@@ -5677,3 +5677,20 @@ What remained was commutative x87 order, which source operand order did not move
   travel.z = 0.0f;` gave retail's y, x, z and its `landing.z` addition.
 
 Source: `game/GameEngine/Source/GameLogic/Object/Update/PhysicsBehaviorRva0029AC40.cpp`.
+
+## `if (p->m && !p->test()) return p->m->f();` keeps `p->m` in a register across the call: make the callee's whole chain visible (2026-12-25)
+
+`AIUpdateInterface::isMoving` (0x00278830, 99 bytes, VC7.1 `/DNDEBUG /MD`) had an
+ESI/EDI mirror (26 bytes) in every loop or recursive spelling that held `m_ai` in
+a local. Retail reads `container->m_ai` once and reuses it after
+`container->isKindOf()`. VC7.1 does that by itself when it can see that the callee
+writes no memory. It needs the full call chain: `Thing::isKindOf` visible with
+`Overridable::getFinalOverride` only declared gave 107 bytes, and both visible
+gave the match, with the plain Zero Hour-style expression and no local.
+`inline __declspec(noinline)` on the callee keeps the call and the visibility.
+
+Before calling a caller-side register mirror a wall, give each direct callee its
+real body, down to the leaves. An indirect call or an undefined callee anywhere in
+the chain should defeat it (inferred, not tested).
+
+Source: `game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterfaceIsMoving.cpp`.
