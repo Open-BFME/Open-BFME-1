@@ -4,6 +4,9 @@
 #include <list>
 #include <vector>
 
+// Retail 0x00888600: the UnicodeString spelling is the StringBase body.
+#pragma comment(linker, "/alternatename:?concat@UnicodeString@@QAEXPBGH@Z=?concat@?$StringBase@G@@QAEXPBGH@Z")
+
 // FILE: AptScreenFactories.cpp ///////////////////////////////////////////////
 //
 // BFME-only. Fifteen ninety-eight-byte factories sit between 0x00104AC0 and
