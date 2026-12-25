@@ -1,5 +1,8 @@
 # 0x003E9D80: body exact, landing blocked by its callers' unit
 
+**Landed 2026-12-26.** d37e46b572 retired the pin and 897ff088fa taught the gate the guards; the steps
+below are history.
+
 The body is solved: `targets/game/reverse/attempts/0x003e9d80.cpp` compiles to retail's
 1213 bytes [0x003E9D80, 0x003EA23D) and passed `add_match.py` (1/1, 5 float constants, 6 DIR32
 references) under `?rva003E9D80@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z`. The row was not

@@ -1,6 +1,4 @@
 // ?rva003E9D80@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z
-// partial score=0.9884 date=2026-12-25
-// ?rva003E9D80@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Include
 // Pathfinder position update for an AI unit, retail 0x003E9D80 (1213 bytes with
 // the final RET 8; the old dump row stopped inside the epilogue).
@@ -15,12 +13,8 @@ typedef float Real;
 typedef bool Bool;
 typedef unsigned int ObjectID;
 
-struct ICoord2D
-{
-	Int x, y;
-};
-
 #include "Lib/Coord3D.h"
+#include "Lib/ICoord2D.h"
 
 enum PathfindLayerEnum
 {
@@ -169,7 +163,7 @@ class Pathfinder
 {
 public:
 	Bool rva003E9D80(Object *obj, const Coord3D *newPos);
-	void removePos(Object *obj);
+	void rva003E3F70(Object *obj);		///< retail 0x003E3F70, Zero Hour's removePos
 	PathfindCell *getCell(PathfindLayerEnum layer, Int cellX, Int cellY);
 	Bool worldToCell(const Coord3D *worldPosition, ICoord2D *cellIndex);
 
@@ -234,7 +228,7 @@ Bool Pathfinder::rva003E9D80(Object *obj, const Coord3D *newPos)
 	if (!ai->groundMovementNotSlot1F0_003E9D80())
 	{
 		if (curCell.x >= 0 && curCell.y >= 0)
-			removePos(obj);
+			rva003E3F70(obj);
 		return false;
 	}
 

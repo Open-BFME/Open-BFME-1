@@ -37,3 +37,17 @@ Rejected experiments include scalar and enum signedness, Boolean and byte result
 ## Identity limits
 
 The existing bank calls this Pathfinder::updatePos, supported by the corresponding Zero Hour operation and existing named callers. That evidence does not establish the exact retail spelling. The ILT oracle contradicts both the bank's Bool-returning decoration and the older void-returning decoration when checked against the actual thunk. Raw results are in build/updatepos-003e9d80/oracle.log. EA evidence supplies a Pathfinder source-file row but no method-name row for this target. The inherited bank name is retained for continuity; a production recovery needs an address-qualified name unless stronger identity evidence resolves the contradiction.
+
+## Landed
+
+The complete body [0x003E9D80, 0x003EA23D), 1213 bytes, matches from
+game/GameEngine/Source/GameLogic/AI/PathfinderRva003E9D80.cpp. Both residues above came from the
+claim helper. The plain condition (position unit empty, or goal unit is the object's own) with
+accessors that name their result (`ObjectID id = m_info ? m_info->m_posUnitID : 0; return id;`)
+gives retail's four scalar homes and its EAX cell receiver together.
+
+Identity: the callers listed above fix the Pathfinder receiver and the
+(Object *, const Coord3D *) arguments. The thunk table contradicts updatePos
+(00013647-updatepos-pin-retirement.md), so the method keeps its address for a name. The Bool
+return is proven by a caller this note missed earlier: the matched
+Object::setTriggerAreaFlagsForChangeInPosition calls thunk 0x00013647 at +0xF4 and tests AL at +0xF9.

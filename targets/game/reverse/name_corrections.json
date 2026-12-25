@@ -25710,5 +25710,15 @@
   "after_sha256": "5956f6064fce5d2af4d027526ef1c5afed8b0d1592c18a64d6012425d44f1c8c",
   "evidence": "targets/game/reverse/identity_evidence/001D29A0-object-constructor-abi.md",
   "reason": "The draft made up the name add for the callee 0x00594FD0. The matched ledger row for that body is ?bfmeUnlinkBU@BfmeSubBU@@QAEXPAVBfmeHostBU@@@Z, so the call uses the recorded name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e9d80.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderRva003E9D80.cpp",
+  "old_name": "removePos",
+  "new_name": "rva003E3F70",
+  "before_sha256": "e774fbcd54845fc9fec12291a1d58b696d82422b5a1aac5aabe2f4b9a50b797b",
+  "after_sha256": "9b114f048accb9f570275bf1799483d79c18009b7705e46705a304cec4f42f30",
+  "evidence": "targets/game/reverse/identity_evidence/003e3f70-pathfinder-remove-position.md",
+  "reason": "The thunk table contradicts removePos for the callee 0x003E3F70. Its pin was retired in d37e46b572, so the call uses the recorded address name."
  }
 ]
