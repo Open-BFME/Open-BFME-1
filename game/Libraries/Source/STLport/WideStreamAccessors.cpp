@@ -2,7 +2,8 @@
 // stlport
 //
 // STLport 4.5.3 inline accessors of the wide stream classes that retail keeps
-// out of line and no other unit here emits. basic_streambuf<wchar_t> has them
+// out of line. stlport_wide_streambuf_xsgetn.cpp also instantiates
+// basic_streambuf<wchar_t>; no row names it for these. That class has them
 // at 0x0083FD20..0x0083FDA0 and basic_ios<wchar_t> at 0x0083E970, each in the
 // order the class declares its members.
 // Evidence: targets/game/reverse/identity_evidence/0083fcc0-stlport-wide-stream-accessors.md

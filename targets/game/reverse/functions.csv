@@ -12422,7 +12422,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??_GPartitionFilterPossibleToAttack@@MAEPAXI@Z,,0x004C12E0,30,game/GameEngine/Source/GameLogic/Object/PartitionFilterPossibleToAttackDeletingDestructor.cpp,matched,authentic protected scalar-deleting destructor; exact constructor 0x004C12B0 installs vtable 0x00CFD964 whose slot zero routes through ILT 0x00009B7E; complete destructor ILT 0x0002C935 reaches tail body 0x004C1150
 ??_GPartitionFilterRejectBuildings@@UAEPAXI@Z,,0x001DD430,30,game/GameEngine/Source/GameLogic/Object/PartitionFilterRejectBuildingsDeletingDestructor.cpp,matched,authentic protected scalar-deleting destructor; vtable 0x00C9FB64 slots name PartitionFilterRejectBuildings (?allow@PartitionFilterRejectBuildings@@MAE_NPAVObject@@@Z); slot zero routes through ILT 0x000058E9; complete destructor ILT 0x0002C9AD reaches tail body 0x0014A610;ilt-verified=T1-access(efp=3.91e-03)
 ??_GPartitionFilterRejectByKindOf@@UAEPAXI@Z,,0x00161300,30,game/GameEngine/Source/GameLogic/Object/PartitionFilterRejectByKindOfDeletingDestructor.cpp,matched,authentic protected scalar-deleting destructor; vtable 0x00C9686C slots name PartitionFilterRejectByKindOf (?allow@PartitionFilterRejectByKindOf@@UAE_NPAVObject@@@Z); slot zero routes through ILT 0x00039FA4; complete destructor ILT 0x00034F04 reaches tail body 0x00160C60;ilt-verified=T1-access(efp=6.85e-03)
-??_GPartitionFilterRelationship@@MAEPAXI@Z,,0x000ED500,30,game/GameEngine/Source/GameLogic/Object/PartitionFilterRelationshipDeletingDestructor.cpp,matched,authentic protected scalar-deleting destructor; vtable 0x00C85DC0 slots name PartitionFilterRelationship (?allow@PartitionFilterRelationship@@UAE_NPAVObject@@@Z and ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ); slot zero routes through ILT 0x000080B7; complete destructor ILT 0x00004C87 reaches tail body 0x000EC7A0
 ??_GPassiveAreaEffectBehavior@@MAEPAXI@Z,,0x00202390,30,game/GameEngine/Source/GameLogic/Object/Behavior/PassiveAreaEffectBehaviorDestructors.cpp,matched,authentic scalar-deleting destructor; exact constructor 0x00202100 and complete destructor 0x002022B0 share vtable 0x010A5304; factories and module-name methods corroborate identity;ilt-verified=T1-access(efp=9.78e-04)
 ??_GPassiveAreaEffectBehaviorModuleData@@UAEPAXI@Z,,0x00202840,30,game/GameEngine/Source/GameLogic/Object/Behavior/PassiveAreaEffectBehaviorModuleDataCtorThunk.cpp,matched,model=gpt-6-astra;host=GreatFaram
 ??_GPath@@MAEPAXI@Z,,0x001500D0,30,game/GameEngine/Source/GameLogic/AI/PathDeletingDestructor.cpp,matched,authentic Path scalar-deleting destructor; matched Path constructor 0x000335B4 and complete destructor 0x003FEB80 plus named pathfinding methods establish identity
@@ -37352,7 +37351,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_005805b0@@YAXXZ,,0x005805B0,1,game/GameEngine/Source/Common/Rva005805B0Noop.cpp,matched,carved one-byte ret body with no proven owner
 ?d_005850b0@@YAXXZ,,0x005850B0,1,game/GameEngine/Source/Common/Rva005850B0.cpp,matched,carved one-byte ret body; ret plus int3 boundary; address-derived identity
 ?d_00585750@@YAXXZ,,0x00585750,1,game/GameEngine/Source/Common/Rva00585750Empty.cpp,matched,carved boundary contains only ret; no semantic identity evidence
-?d_0058801d@@YAXXZ,,0x0058801D,31,game/gen_asm/d_0057da50.asm,matched,gen-dump;ghidra=Catch@0098801d
 ?d_0058a080@@YAXXZ,,0x0058A080,8,game/gen_asm/d_0057da50.asm,matched,gen-dump;ghidra=FUN_0098a080
 ?d_0058a260@@YAXXZ,,0x0058A260,8,game/gen_asm/d_0057da50.asm,matched,gen-dump;ghidra=FUN_0098a260
 ?d_0058a450@@YAXXZ,,0x0058A450,8,game/gen_asm/d_0057da50.asm,matched,gen-dump;ghidra=FUN_0098a450
@@ -37590,10 +37588,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c09714@@YAXXZ,,0x00C09714,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009714
 ?d_00c09c79@@YAXXZ,,0x00C09C79,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009c79
 ?d_00c09c8f@@YAXXZ,,0x00C09C8F,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009c8f
-?d_00c0bbe0@@YAXXZ,,0x00C0BBE0,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bbe0
-?d_00c0bbff@@YAXXZ,,0x00C0BBFF,34,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bbff
-?d_00c0bc21@@YAXXZ,,0x00C0BC21,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bc21
-?d_00c0bc40@@YAXXZ,,0x00C0BC40,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bc40
 ?d_00c0c07e@@YAXXZ,,0x00C0C07E,24,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100c07e
 ?d_00c0d830@@YAXXZ,,0x00C0D830,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0100d830
 ?d_00c0d838@@YAXXZ,,0x00C0D838,8,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100d838
@@ -37612,8 +37606,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c18af0@@YAXXZ,,0x00C18AF0,17,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018af0
 ?d_00c18b01@@YAXXZ,,0x00C18B01,20,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018b01
 ?d_00c18b1d@@YAXXZ,,0x00C18B1D,17,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018b1d
-?d_00c1c939@@YAXXZ,,0x00C1C939,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c939
-?d_00c1c958@@YAXXZ,,0x00C1C958,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c958
 ?d_00c1f8b9@@YAXXZ,,0x00C1F8B9,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101f8b9
 ?d_00c1fd60@@YAXXZ,,0x00C1FD60,11,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101fd60
 ?d_00c20b7b@@YAXXZ,,0x00C20B7B,22,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@01020b7b
@@ -37624,7 +37616,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c30e80@@YAXXZ,,0x00C30E80,17,game/gen_asm/d_00c25c80.asm,matched,gen-dump;ghidra=Unwind@01030e80
 ?d_00c355e9@@YAXXZ,,0x00C355E9,23,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@010355e9
 ?d_00c35663@@YAXXZ,,0x00C35663,34,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01035663
-?d_00c37efb@@YAXXZ,,0x00C37EFB,24,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01037efb
 ?d_00c3dc08@@YAXXZ,,0x00C3DC08,11,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@0103dc08
 ?d_00c3e7d7@@YAXXZ,,0x00C3E7D7,24,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@0103e7d7
 ?d_00c43f90@@YAXXZ,,0x00C43F90,11,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01043f90
@@ -37632,16 +37623,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c46e56@@YAXXZ,,0x00C46E56,22,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01046e56
 ?d_00c486c8@@YAXXZ,,0x00C486C8,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@010486c8
 ?d_00c48778@@YAXXZ,,0x00C48778,11,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01048778
-?d_00c49088@@YAXXZ,,0x00C49088,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01049088
-?d_00c490a1@@YAXXZ,,0x00C490A1,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@010490a1
-?d_00c49296@@YAXXZ,,0x00C49296,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01049296
 ?d_00c4a800@@YAXXZ,,0x00C4A800,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104a800
 ?d_00c4a819@@YAXXZ,,0x00C4A819,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104a819
 ?d_00c4b9b8@@YAXXZ,,0x00C4B9B8,17,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104b9b8
 ?d_00c4d2b0@@YAXXZ,,0x00C4D2B0,11,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104d2b0
-?d_00c4e8a0@@YAXXZ,,0x00C4E8A0,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8a0
-?d_00c4e8c2@@YAXXZ,,0x00C4E8C2,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8c2
-?d_00c4e8e4@@YAXXZ,,0x00C4E8E4,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8e4
 ?d_00c4f37b@@YAXXZ,,0x00C4F37B,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104f37b
 ?d_00c4f39d@@YAXXZ,,0x00C4F39D,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104f39d
 ?d_00c4f3bf@@YAXXZ,,0x00C4F3BF,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104f3bf
@@ -122509,7 +122494,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_000bb6a0@@QAEPAXH@Z,,0x000BB6A0,15,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=this-zero3-4;ghidra=FUN_004bb6a0
 ?m@Gen_000c3b90@@QAEXXZ,,0x000C3B90,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_004c3b90
 ?m@Gen_000c3e50@@QAEXXZ,,0x000C3E50,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_004c3e50
-?m@Gen_000c3e80@@QAEXXZ,,0x000C3E80,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_004c3e80
 ?m@Gen_000c7c00@@QAEXH@Z,,0x000C7C00,10,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=setter-d8;ghidra=FUN_004c7c00
 ?m@Gen_000c7c10@@QAEHXZ,,0x000C7C10,4,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=getter-d8;ghidra=FUN_004c7c10
 ?m@Gen_000c85c0@@QAEXXZ,,0x000C85C0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_004c85c0
@@ -122531,8 +122515,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_000e45a0@@QAEPAXHH@Z,,0x000E45A0,11,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_004e45a0
 ?m@Gen_000e45b0@@QAEPAXHH@Z,,0x000E45B0,11,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_004e45b0
 ?m@Gen_000ea900@@QAEXH@Z,,0x000EA900,3,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-void-4;ghidra=FUN_004ea900
-?m@Gen_000ec7a0@@QAEXXZ,,0x000EC7A0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_004ec7a0
-?m@Gen_000ec7d0@@QAEXXZ,,0x000EC7D0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_004ec7d0
 ?m@Gen_000edc30@@QAEIXZ,,0x000EDC30,6,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_004edc30
 ?m@Gen_000edec0@@QAEHXZ,,0x000EDEC0,4,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=getter-d8;ghidra=FUN_004edec0
 ?m@Gen_000f9420@@QAEPAXHH@Z,,0x000F9420,11,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_004f9420
@@ -122603,7 +122585,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_00149e50@@QAEXXZ,,0x00149E50,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_00549e50
 ?m@Gen_00149e90@@QAEXXZ,,0x00149E90,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_00549e90
 ?m@Gen_00149f00@@QAEXXZ,,0x00149F00,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_00549f00
-?m@Gen_00149f10@@QAEXXZ,,0x00149F10,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_00549f10
 ?m@Gen_00149f50@@QAEXXZ,,0x00149F50,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_00549f50
 ?m@Gen_00149f80@@QAEXXZ,,0x00149F80,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_00549f80
 ?m@Gen_00149fb0@@QAEXXZ,,0x00149FB0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_00549fb0
@@ -173529,3 +173510,22 @@ __chkstk,,0x009F6C60,61,inputs/toolchains/vs2003/Program Files/Microsoft Visual 
 ?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z,,0x003830C0,115,game/GameEngine/Source/GameLogic/System/GameLogic_friend_createObject.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/003830c0-object-status-mask-spelling.md;GameLogic::friend_createObject; allocates 0x3C4 bytes and calls the Object constructor 0x001D29A0 through ILT 0x00047F5A; decoration confirmed by the thunk table;model=claude-opus-5-6;host=vm
 ??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z,,0x001D29A0,4246,game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/001D29A0-object-constructor-abi.md;Object constructor; called through ILT 0x00047F5A by the matched GameLogic::friend_createObject; fourth argument is the object id and the fifth stack argument is the virtual base flag;model=claude-opus-5-6;host=vm
 ?rva003E9D80@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z,,0x003E9D80,1213,game/GameEngine/Source/GameLogic/AI/PathfinderRva003E9D80.cpp,matched,Pathfinder position update; receiver and arguments proven by callers; thunk table contradicts updatePos; full extent through RET 8;model=claude-opus-5-6;host=vm
+??1Rva001DCBB0Filter@@UAE@XZ,,0x00149F10,7,game/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior_update.cpp,matched,inline filter destructor; retail funclet 0x00C0BBE0 state 0 of 0x00204B50 calls it through ILT 0x00035E72;model=claude-opus-5-6;host=nobara-pc
+??1Rva0025ED50ObjectFilter@@UAE@XZ,,0x000EC7D0,7,game/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior_update.cpp,matched,inline filter destructor; retail funclet 0x00C0BBFF state 1 of 0x00204B50 calls it through ILT 0x00017A71;model=claude-opus-5-6;host=nobara-pc
+??1Rva0025ED50RootFilter@@UAE@XZ,,0x000C3E80,7,game/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior_update.cpp,matched,inline filter destructor; retail funclet 0x00C0BC21 state 2 of 0x00204B50 calls it through ILT 0x000451C4;model=claude-opus-5-6;host=nobara-pc
+??_GPartitionFilterRelationship@@UAEPAXI@Z,,0x000ED500,30,game/GameEngine/Source/GameLogic/Object/PartitionFilterRelationshipDeletingDestructor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/000ed500-partition-filter-relationship-public-destructor.md;public scalar-deleting destructor; vtable 0x00C85DC0 slots name PartitionFilterRelationship; thunk table confirms UAE and contradicts MAE;model=claude-opus-5-6;host=nobara-pc
+??1PartitionFilterRelationship@@UAE@XZ,,0x000EC7A0,7,game/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior_update.cpp,matched,inline filter destructor; retail funclet 0x00C0BC40 state 3 of 0x00204B50 calls it through ILT 0x00004C87;model=claude-opus-5-6;host=nobara-pc
+?Rva00C1C939Cleanup@@YAXXZ,,0x00C1C939,31,game/GameEngine/Source/GameLogic/System/GameLogicLogicMessageDispatcher.cpp,matched,gen-funclet;object-symbol=$L109101;parent=?logicMessageDispatcher@GameLogic@@QAEXPAVGameMessage@@PAX@Z;retail parent 0x00397540 -> handler 0x00C1C977;model=claude-opus-5-6;host=nobara-pc
+?Rva00C1C958Cleanup@@YAXXZ,,0x00C1C958,31,game/GameEngine/Source/GameLogic/System/GameLogicLogicMessageDispatcher.cpp,matched,gen-funclet;object-symbol=$L109103;parent=?logicMessageDispatcher@GameLogic@@QAEXPAVGameMessage@@PAX@Z;retail parent 0x00397540 -> handler 0x00C1C977;model=claude-opus-5-6;host=nobara-pc
+?Rva00C49088Cleanup@@YAXXZ,,0x00C49088,25,game/GameEngineDevice/Source/MilesAudioDevice/BufferedStreamFill006B5A80.cpp,matched,gen-funclet;object-symbol=$L4915;parent=?transferBytesToPlayBuffer@MilesAudioManager@@QAEXPAUStreamSlot006B7E70@@I@Z;retail parent 0x006B5A80 -> handler 0x00C490BA;model=claude-opus-5-6;host=nobara-pc
+?Rva00C490A1Cleanup@@YAXXZ,,0x00C490A1,25,game/GameEngineDevice/Source/MilesAudioDevice/BufferedStreamFill006B5A80.cpp,matched,gen-funclet;object-symbol=$L4918;parent=?transferBytesToPlayBuffer@MilesAudioManager@@QAEXPAUStreamSlot006B7E70@@I@Z;retail parent 0x006B5A80 -> handler 0x00C490BA;model=claude-opus-5-6;host=nobara-pc
+?Rva00C49296Cleanup@@YAXXZ,,0x00C49296,25,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerPlayAudioEvent.cpp,matched,gen-funclet;object-symbol=$L12799;parent=?rva006B8A60@MilesAudioManager@@QAEXPAUAudioRequest@@H@Z;retail parent 0x006B8A60 -> handler 0x00C492DF;model=claude-opus-5-6;host=nobara-pc
+?Rva00C4E8A0Cleanup@@YAXXZ,,0x00C4E8A0,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DHordeModelDrawRva00755F70.cpp,matched,gen-funclet;object-symbol=$L11404;parent=?rva00755F70@W3DHordeModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z;retail parent 0x00755F70 -> handler 0x00C4E969;model=claude-opus-5-6;host=nobara-pc
+?Rva00C4E8C2Cleanup@@YAXXZ,,0x00C4E8C2,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DHordeModelDrawRva00755F70.cpp,matched,gen-funclet;object-symbol=$L11410;parent=?rva00755F70@W3DHordeModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z;retail parent 0x00755F70 -> handler 0x00C4E969;model=claude-opus-5-6;host=nobara-pc
+?Rva00C4E8E4Cleanup@@YAXXZ,,0x00C4E8E4,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DHordeModelDrawRva00755F70.cpp,matched,gen-funclet;object-symbol=$L11412;parent=?rva00755F70@W3DHordeModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z;retail parent 0x00755F70 -> handler 0x00C4E969;model=claude-opus-5-6;host=nobara-pc
+?Rva00C37EFBCleanup@@YAXXZ,,0x00C37EFB,24,game/GameEngine/Source/GameClient/GUI/Palantir/Rva00597FC0ClientConstructor.cpp,matched,gen-funclet;object-symbol=$L7722;parent=??0Rva00597FC0Client@@QAE@XZ;retail parent 0x00597FC0 -> handler 0x00C37F79;model=claude-opus-5-6;host=nobara-pc
+?Rva00C0BBE0Cleanup@@YAXXZ,,0x00C0BBE0,31,game/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior_update.cpp,matched,gen-funclet;object-symbol=$L1145;parent=?update@ReplenishUnitsBehavior@@UAE?AW4UpdateSleepTime@@XZ;retail parent 0x00204B50 -> handler 0x00C0BC8A;model=claude-opus-5-6;host=nobara-pc
+?Rva00C0BBFFCleanup@@YAXXZ,,0x00C0BBFF,34,game/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior_update.cpp,matched,gen-funclet;object-symbol=$L1147;parent=?update@ReplenishUnitsBehavior@@UAE?AW4UpdateSleepTime@@XZ;retail parent 0x00204B50 -> handler 0x00C0BC8A;model=claude-opus-5-6;host=nobara-pc
+?Rva00C0BC21Cleanup@@YAXXZ,,0x00C0BC21,31,game/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior_update.cpp,matched,gen-funclet;object-symbol=$L1149;parent=?update@ReplenishUnitsBehavior@@UAE?AW4UpdateSleepTime@@XZ;retail parent 0x00204B50 -> handler 0x00C0BC8A;model=claude-opus-5-6;host=nobara-pc
+?Rva00C0BC40Cleanup@@YAXXZ,,0x00C0BC40,31,game/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior_update.cpp,matched,gen-funclet;object-symbol=$L1151;parent=?update@ReplenishUnitsBehavior@@UAE?AW4UpdateSleepTime@@XZ;retail parent 0x00204B50 -> handler 0x00C0BC8A;model=claude-opus-5-6;host=nobara-pc
+?dup_0058801D@@YAXXZ,,0x0058801D,31,game/GameEngine/Source/Common/BfmeW1106Rva00587E40.cpp,matched,compiler-catch;gen-funclet;parent=?rva00587E40@BfmeW1106@@QAEXPAURva00587E40Key@@HH@Z;object-symbol=$L7738;retail FuncInfo 0x012264F0 try 0 catch(...) handler; erases the record then rethrows;model=claude-opus-5-6;host=nobara-pc
