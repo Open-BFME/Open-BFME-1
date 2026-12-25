@@ -137,9 +137,9 @@ public:
 // Retail inlines this length-limited comparison of the two names.
 static inline Int compareSideNoCase(const AsciiString &side, const AsciiString &key)
 {
-	Int keyLength = key.getLength();
+	Int keyLength = ((const StringBase<char> &)key).getLength();
 	const char *keyText = key.str();
-	Int sideLength = side.getLength();
+	Int sideLength = ((const StringBase<char> &)side).getLength();
 	const char *sideText = side.str();
 	Int result = _memicmp(sideText, keyText, sideLength < keyLength ? sideLength : keyLength);
 	if (result != 0)
