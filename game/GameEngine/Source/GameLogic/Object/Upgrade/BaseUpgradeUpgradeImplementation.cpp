@@ -88,6 +88,8 @@ public:
 class Matrix3D
 {
 public:
+	// The array iterator takes the 48-byte element constructor at ILT 0x000458EF.
+	Matrix3D();
 	Real Get_X_Translation() const { return Row[0].W; }
 	Real Get_Y_Translation() const { return Row[1].W; }
 	Real Get_Z_Translation() const { return Row[2].W; }
