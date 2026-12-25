@@ -108,11 +108,17 @@ class Rva001BE010 { public: Int get(); };
 class BfmeSpotCN;
 class Gen_0016E370 { public: Real bfmeDistanceSquared(const BfmeSpotCN *other) const; };
 
+// The ledger name of the stealth test at 0x001CAEE0 (ILT 0x00003B1B).
+class BFMEObjectStealthQuery
+{
+public:
+	Bool isStealthedAndUndetected(const Object *viewer) const;
+};
+
 class Object
 {
 public:
 	Player *getControllingPlayer() const;
-	Bool isStealthedAndUndetected(const Player *player) const;
 	Bool crushPolicy(Object *other, CrushSquishTestType test) const;
 	Bool rva001c7530();
 	Real bfmeGetNonnegativePreferredLocomotorHeight() const;
@@ -248,7 +254,7 @@ StateReturnType AIAttackMeleeEngageState::updateInternal()
 	Object *victim = getMachineGoalObject();
 	if (!victim || (victim->m_status94 & 0x40000))
 		return STATE_FAILURE;
-	if (victim->isStealthedAndUndetected(source->getControllingPlayer()))
+	if (((const BFMEObjectStealthQuery *)victim)->isStealthedAndUndetected((const Object *)source->getControllingPlayer()))
 		return STATE_FAILURE;
 	if (victim->m_privateStatus & 1)
 		return STATE_FAILURE;

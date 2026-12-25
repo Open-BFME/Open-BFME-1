@@ -89,7 +89,8 @@ public:
 	void *m_sub;						// +0x28
 };
 
-extern Glo012F1028Type *Glo012F1028;
+class LivingWorldLogic;
+extern LivingWorldLogic *TheLivingWorldLogic;
 
 class Glo012F1024Item
 {
@@ -103,7 +104,7 @@ private:
 
 void Glo012F1024Item::j_000250d6(void)
 {
-	Glo012F1028Type *&global = Glo012F1028;
+	Glo012F1028Type *&global = *(Glo012F1028Type **)&TheLivingWorldLogic;
 	if (global->getSub())
 		for (UnsignedInt index = 0; index < m_recs.size(); ++index) {
 			Rec003AD560 &record = m_recs[index];

@@ -27,8 +27,8 @@
 #include "Common/BitFlags.h"
 #include <vector>
 class RenderObjClass;
-class BfmeR1094 { public: char pad[0x8c]; BitFlags<192> flags; };
-class BfmeK1094 { public: BfmeR1094 *bfmeCur1094(); };
+class Player { public: char pad[0x8c]; BitFlags<192> flags; };
+class Object { public: Player *getControllingPlayer() const; };
 class BfmeItemBP {
 public:
  virtual void unused00(); virtual void unused01(); virtual void unused02(); virtual void unused03();
@@ -92,7 +92,7 @@ void Rva002D8D90Owner::method()
  masks(activation,conflicting);
  Rva002D8D90Object *object=*(Rva002D8D90Object**)((char*)this-8);
  if(object->upgrades.testForAny(conflicting))return;
- BfmeR1094 *player=((BfmeK1094*)object)->bfmeCur1094();
+ Player *player=((Object*)object)->getControllingPlayer();
  if(player->flags.testForAny(conflicting))return;
  field10=true;
  float field00a0=0,field00a4=0;

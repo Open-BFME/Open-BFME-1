@@ -40,7 +40,8 @@ typedef _STL::pair<AsciiString,int> StringInt00377550;
 struct Data00377550 { char pad00[0x1c]; AsciiString name1c; char pad20[0x34]; _STL::vector<StringInt00377550> entries54; };
 class ThingTemplate;
 class BfmeThingFactory { public: const ThingTemplate *findTemplate(const AsciiString &); };
-extern BfmeThingFactory *TheThingFactory;
+class ThingFactory;
+extern ThingFactory *TheThingFactory;
 // The owners two matched callees were landed under.
 class BfmeQ1086 { public: void bfmeGo1086A(); };
 class Rva00372FA0Owner { public: int method(const void *, int, bool); };
@@ -72,7 +73,7 @@ bool CastleBehavior::rva00377550()
                 int count = data->entries54.size();
                 for (int j=0; j<count; ++j) {
                     StringInt00377550 entry = data->entries54[j];
-                    const ThingTemplate *type=TheThingFactory->findTemplate(entry.first);
+                    const ThingTemplate *type=((BfmeThingFactory *)TheThingFactory)->findTemplate(entry.first);
                     if (type) ((Rva00372FA0Owner *)this)->method(type,entry.second,true);
                 }
             }

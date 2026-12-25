@@ -106,7 +106,7 @@ public:
 class BfmeThing932D
 {
 public:
-	char go();
+	char bfmeGo932D();
 };
 
 class Rva003679B0
@@ -290,7 +290,7 @@ void SpecialPowerModule::applyRva00269780( ObjectIterator *iter )
 			Int levels = data->m_giveLevels;
 			while( levels > 0 )
 			{
-				if( ((BfmeThing932D *)tracker)->go() )
+				if( ((BfmeThing932D *)tracker)->bfmeGo932D() )
 				{
 					tracker->gainExpForLevel( 1, true, false );
 					--levels;

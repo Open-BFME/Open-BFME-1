@@ -92,7 +92,8 @@ public:
 	const ThingTemplate *findTemplate(const AsciiString &name);
 };
 
-extern BfmeThingFactory *TheThingFactory;
+class ThingFactory;
+extern ThingFactory *TheThingFactory;
 extern ScriptEngine *TheScriptEngine;
 extern PlayerList *ThePlayerList;
 
@@ -116,7 +117,7 @@ protected:
 Bool ScriptConditions::evaluateBuiltByPlayer(Condition *pCondition,
 	Parameter *pTypeParm, Parameter *pPlayerParm)
 {
-	const ThingTemplate *pTemplate = TheThingFactory->findTemplate(pTypeParm->getString());
+	const ThingTemplate *pTemplate = ((BfmeThingFactory *)TheThingFactory)->findTemplate(pTypeParm->getString());
 	if (!pTemplate)
 		return false;
 

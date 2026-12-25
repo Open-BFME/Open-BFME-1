@@ -12,7 +12,7 @@ extern AptValue *g_bfmeFallbackDB;
 
 // 0x01337A30: the Apt string pool; slot 1 releases a block.
 struct BfmeStringPool3AF0 { void *m_unused; void (__cdecl *free)(void *); };
-extern BfmeStringPool3AF0 *g_bfmeStringPool1284;
+extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
 
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned int);
 class BfmeItemDX;
@@ -41,14 +41,14 @@ public:
 	{
 		BfmeHdrVKI *data = m_block;
 		if (--data->m_bfme00 == 0)
-			g_bfmeStringPool1284->free(data);
+			g_rva01337A30AllocPair->free(data);
 	}
 	__forceinline EAStringC &operator=(const EAStringC &other)
 	{
 		++other.m_block->m_bfme00;
 		BfmeHdrVKI *old = m_block;
 		if (--old->m_bfme00 == 0)
-			g_bfmeStringPool1284->free(old);
+			g_rva01337A30AllocPair->free(old);
 		m_block = other.m_block;
 		return *this;
 	}

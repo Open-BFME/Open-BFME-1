@@ -324,11 +324,19 @@ struct Rva001E9380ThingVtable
     };
 };
 
+// The ledger name of the stealth test at 0x001CAEE0 (ILT 0x00003B1B).
+class BFMEObjectStealthQuery
+{
+public:
+	Bool isStealthedAndUndetected(const Object *viewer) const;
+    char m_00[0x3c];
+    UnsignedInt m_frame;
+};
+
 class Object : public Thing
 {
 public:
     Bool isLocallyControlled() const;
-    Bool queryRva001CAEE0(const Player *) const;
     Real getDistanceSquared(const Object *) const;
     char m_pad44[0x1b8];
     Rva001E9380Query1fcBase *m_query1fc;
@@ -377,12 +385,6 @@ public:
     char m_00[12];
     Pathfinder *m_pathfinder;
     Pathfinder *pathfinder() { return m_pathfinder; }
-};
-class BFMEObjectStealthQuery
-{
-public:
-    char m_00[0x3c];
-    UnsignedInt m_frame;
 };
 extern TerrainLogic *TheTerrainLogic;
 class GameLogic;
@@ -533,7 +535,7 @@ void WeaponTemplate::rva001e9380(const Object *sourceObj,
         if (BFME_GAME_LOGIC_FRAME < firingWeapon->m_suspendFXFrame)
             fx = 0;
         Bool handled;
-        if (!sourceObj->isLocallyControlled() && sourceObj->queryRva001CAEE0(0) && !m_playFXWhenStealthed)
+        if (!sourceObj->isLocallyControlled() && ((const BFMEObjectStealthQuery *)sourceObj)->isStealthedAndUndetected(0) && !m_playFXWhenStealthed)
             handled = true;
         else
         {

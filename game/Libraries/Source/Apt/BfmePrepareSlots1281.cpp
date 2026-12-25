@@ -26,10 +26,10 @@ public:
 	bool contains(void *node);
 };
 
-class Rva008D1FB0Chain
+class Rva008D1FB0
 {
 public:
-	bool compare(void *node);
+	bool method(void *node);
 };
 
 struct Rva8BB1A0BoundsSource;
@@ -146,7 +146,7 @@ void BfmeSlotDispatcher1281::bfmePrepare1281(int group, int slot, unsigned int e
 				bfmeContains1281(entry, encoded)) {
 				if (bfmeBit15Clear(selected) ||
 					(!reinterpret_cast<Rva008D1EE0Chain *>(entry)->contains(selected) &&
-					 reinterpret_cast<Rva008D1FB0Chain *>(entry)->compare(selected)))
+					 reinterpret_cast<Rva008D1FB0 *>(entry)->method(selected)))
 					selected = entry;
 			}
 		}

@@ -50,7 +50,11 @@ struct BfmeZoneLayer
 
 void bfmeResolveZones(int sourceZone, int targetZone,
 	zoneStorageType *zoneEquivalency, zoneStorageType *zoneListHeads,
-	zoneStorageType *zoneListNext, int sizeOfZones);
+	zoneStorageType *zoneListNext);
+// The callee's matched definition takes five arguments; these callers also push
+// the zone count (24 bytes of cleanup), so the call goes through a six-argument type.
+typedef void (__cdecl *BfmeResolveZonesSized)(int, int, unsigned short *, unsigned short *, unsigned short *, int);
+#define BFME_RESOLVE_ZONES ((BfmeResolveZonesSized)bfmeResolveZones)
 bool zonePairsFromMapCells = true;
 
 struct Record
@@ -82,7 +86,7 @@ private:
 	PairMap m_pairs;
 	PairMap::iterator m_current;
 };
-#define RESOLVE(a, b, t) bfmeResolveZones(a, b, m_zoneEquivalency[k][t], \
+#define RESOLVE(a, b, t) BFME_RESOLVE_ZONES(a, b, m_zoneEquivalency[k][t], \
 	m_zoneListHeads[k][t], m_zoneListNext[k][t], m_maxZone)
 
 static __forceinline bool compatible(const BfmeZoneCell &a, const BfmeZoneCell &b, int n, bool p, bool q)

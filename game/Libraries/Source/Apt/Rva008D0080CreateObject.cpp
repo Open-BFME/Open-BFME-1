@@ -383,9 +383,9 @@ struct Rva00899560Pool
 	int m_count;
 	Rva008A9B00 **m_items;
 };
-extern Rva00899560Pool *g_rva8CD130IdleHook;
+extern Rva00899560Pool *g_rva01337810GcRoots;
 struct Rva008C3B60Node;
-extern Rva008C3B60Node *Rva008C3B60Head;
+extern Rva008C3B60Node *g_rva01338478NodeHead;
 
 static __forceinline int floatBits(const float &value)
 {
@@ -452,11 +452,11 @@ AptObject *AptActionInterpreter::_createObject(AptValue *context, AptValue *with
 		else if (name->is("String"))
 		{
 			BfmeStrVKI text;
-			Rva008A9B00 *string = (Rva008A9B00 *)Rva008C3B60Head;
+			Rva008A9B00 *string = (Rva008A9B00 *)g_rva01338478NodeHead;
 			if (string)
 			{
-				Rva008C3B60Head = (Rva008C3B60Node *)string->m_next;
-				g_rva8CD130IdleHook->add(string);
+				g_rva01338478NodeHead = (Rva008C3B60Node *)string->m_next;
+				g_rva01337810GcRoots->add(string);
 				if (string->m_text.m_data != (AptStringHeader *)&g_rva012D5298Empty)
 					((BfmeStrVKK *)&string->m_text)->bfmeTruncVKK(0);
 			}

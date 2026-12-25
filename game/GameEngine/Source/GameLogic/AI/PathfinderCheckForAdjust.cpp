@@ -117,8 +117,8 @@ public:
 	                               const Coord3D *groupDest, Real originalZ, void **options, Int onlyIfLayer);
 
 	PathfindCell *getCell(PathfindLayerEnum layer, Int x, Int y);
-	Bool rva003DF580(Object *obj, Int x, Int y, PathfindLayerEnum layer, Int radius, Bool center,
-	                 void **options, Int a8);
+	Bool rva003DF580(const Object *obj, Int x, Int y, PathfindLayerEnum layer, Int radius, Bool center,
+	                 Int *options, Bool a8);
 	bool slowDoesPathExistRva003EDF90(Object *obj, const Coord3D *from, const Coord3D *to,
 	                                  ObjectID ignoreObject);
 
@@ -164,7 +164,7 @@ Bool Pathfinder::checkForAdjustRva003F0F40(Object *obj, const LocomotorSet &loco
 			return false;
 		}
 	}
-	if (!rva003DF580(obj, cellX, cellY, layer, radius, center, options, 0))
+	if (!rva003DF580(obj, cellX, cellY, layer, radius, center, (Int *)options, 0))
 	{
 		CRITTER_DESYNC_LOG((TheCRCParameterCheck, "        CheckDestination failed, return false"));
 		return false;

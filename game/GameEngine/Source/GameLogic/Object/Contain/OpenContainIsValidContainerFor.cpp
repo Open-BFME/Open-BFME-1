@@ -42,12 +42,6 @@ public:
 	Bool isKindOf(KindOfType kind) const;
 };
 
-class BfmeObjectCall
-{
-public:
-	Player *getControllingPlayer(void) const;
-};
-
 template <typename T> class BfmeStringBase
 {
 	friend class BFMERetailAsciiString;
@@ -113,6 +107,7 @@ public:
 class Object : public Thing
 {
 public:
+	Player *getControllingPlayer(void) const;
 	Bool testStatus(Int status) const;
 	Relationship getRelationship(const Object *other) const;
 
@@ -283,15 +278,15 @@ Bool OpenContain::isValidContainerFor(const Object *object,
 				factory->findTemplate(*(const AsciiString *)&name);
 			if (thingTemplate != 0 &&
 				((Rva0039F0A0 *)&data->m_filter)->accepts(thingTemplate,
-					((const BfmeObjectCall *)object)->getControllingPlayer(),
-					((const BfmeObjectCall *)owner)->getControllingPlayer()))
+					object->getControllingPlayer(),
+					owner->getControllingPlayer()))
 				goto relationship;
 		}
 		return false;
 	}
 
 	if (!data->m_filter.accepts((Object *)object,
-			((const BfmeObjectCall *)owner)->getControllingPlayer()))
+			owner->getControllingPlayer()))
 		return false;
 
 relationship:
@@ -305,8 +300,8 @@ relationship:
 		allowed = data->m_allowNeutralInside;
 		goto checkAllowed;
 	case ALLIES:
-		if (((const BfmeObjectCall *)object)->getControllingPlayer() ==
-			((const BfmeObjectCall *)owner)->getControllingPlayer())
+		if (object->getControllingPlayer() ==
+			owner->getControllingPlayer())
 		{
 			if (data->m_allowOwnPlayerInsideOverride != 0)
 				goto success;

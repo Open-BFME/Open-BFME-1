@@ -110,7 +110,8 @@ public:
 	virtual BFMEIndexBufferDebugStream &Get_Stream(const char *owner, int context);
 };
 
-extern BFMEIndexBufferDebugClass *g_BFMEIndexBufferDebug;
+extern void *g_Rva00F36E5C;
+#define g_BFMEIndexBufferDebug (*(BFMEIndexBufferDebugClass **)&g_Rva00F36E5C)
 bool _bfme_debugReportingEnabled();
 void _bfme_debugRecordCallsite(int kind);
 

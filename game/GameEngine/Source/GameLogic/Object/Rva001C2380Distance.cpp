@@ -15,7 +15,7 @@ extern "C" double __cdecl fabs(double value);
 #pragma intrinsic(sqrt)
 #pragma intrinsic(fabs)
 
-extern const Real BfmeBoundaryZero3D;
+extern const Real g_rva01075350;
 
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 
@@ -106,7 +106,7 @@ Real Object::rva001c2380Distance(const Coord3D *position,
 		if (projectedX < piece->m_majorRadius &&
 			projectedY < piece->m_minorRadius)
 		{
-			return BfmeBoundaryZero3D;
+			return g_rva01075350;
 		}
 		else if (projectedX < piece->m_majorRadius)
 		{
@@ -121,7 +121,7 @@ Real Object::rva001c2380Distance(const Coord3D *position,
 		else
 		{
 			Real directionLengthSquared = delta.Length2();
-			if (directionLengthSquared != BfmeBoundaryZero3D)
+			if (directionLengthSquared != g_rva01075350)
 			{
 				Real inverseDistance = WWMath::Inv_Sqrt(directionLengthSquared);
 				direction *= inverseDistance;

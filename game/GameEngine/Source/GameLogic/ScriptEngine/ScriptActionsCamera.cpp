@@ -23,7 +23,7 @@
 
 
 typedef unsigned int ObjectID;
-typedef unsigned int DrawableID;
+enum DrawableID;
 
 class Drawable;
 class Object;
@@ -160,6 +160,8 @@ public:
 		return *(const unsigned char *)((const char *)this + 0x3ac) != 0;
 	}
 
+	DrawableID getID(void) const;
+
 	const Coord3D *getPosition(void) const;
 };
 
@@ -181,12 +183,6 @@ public:
 	virtual Drawable *firstDrawable(void) = 0;
 };
 
-class BfmeDrawableWithID
-{
-public:
-	DrawableID bfmeGetID(void);
-};
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
 class Object
 {
@@ -201,7 +197,7 @@ public:
 	virtual void slot07(void) = 0;
 	virtual void slot08(void) = 0;
 	virtual void slot09(void) = 0;
-	virtual BfmeDrawableWithID *getDrawable(void) const = 0;
+	virtual Drawable *getDrawable(void) const = 0;
 
 private:
 	char m_pad[0x70];
@@ -334,7 +330,7 @@ void ScriptActions::doCameraTetherNamed(const AsciiString &unit, Bool snapToUnit
 	if (theObj)
 	{
 		TheTacticalView->setCameraLock(theObj->m_id);
-		TheTacticalView->setCameraLockDrawableID(theObj->getDrawable()->bfmeGetID());
+		TheTacticalView->setCameraLockDrawableID(theObj->getDrawable()->getID());
 		if (snapToUnit)
 			TheTacticalView->snapToCameraLock();
 		TheTacticalView->oneArgument(play);

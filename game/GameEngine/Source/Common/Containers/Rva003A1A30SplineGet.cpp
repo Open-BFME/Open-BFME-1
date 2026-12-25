@@ -15,7 +15,7 @@
 
 class View;
 extern View *TheTacticalView;
-extern const float BfmeBoundaryZero3D;
+extern const float g_rva01075350;
 extern float g_bfmeDefaultBU;
 
 class BfmeVec3GK
@@ -105,7 +105,7 @@ bool BfmeMgrGK::rva003A1A30(BfmeObjGK *obj, bool notify, float *outDelta)
 	}
 
 	float t;
-	if (len > BfmeBoundaryZero3D)
+	if (len > g_rva01075350)
 		t = rem / len;
 	else
 		t = g_bfmeDefaultBU;

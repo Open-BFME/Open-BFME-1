@@ -74,7 +74,11 @@ extern void *g_Rva00F36E5C;
 #define g_rva00889690 ( *(Rva00889690Obj **)&g_Rva00F36E5C )
 extern void __cdecl _bfme_debugRecordCallsite(int kind);
 extern void __cdecl bfmeResolveZones(int sourceZone, int targetZone,
-	UShort *zoneEquivalency18, UShort *zoneListHeadsBB98, UShort *zoneListNext17718, int size);
+	UShort *zoneEquivalency18, UShort *zoneListHeadsBB98, UShort *zoneListNext17718);
+// The callee's matched definition takes five arguments; these callers also push
+// the zone count (24 bytes of cleanup), so the call goes through a six-argument type.
+typedef void (__cdecl *BfmeResolveZonesSized)(int, int, unsigned short *, unsigned short *, unsigned short *, int);
+#define BFME_RESOLVE_ZONES ((BfmeResolveZonesSized)bfmeResolveZones)
 
 class PathfindZoneManager
 {
@@ -109,7 +113,7 @@ private:
 			target.zone = (UShort)sourceZone;
 			return;
 		}
-		bfmeResolveZones(sourceZone, targetZone, zoneEquivalency18, zoneListHeadsBB98,
+		BFME_RESOLVE_ZONES(sourceZone, targetZone, zoneEquivalency18, zoneListHeadsBB98,
 				zoneListNext17718, maxZone);
 	}
 

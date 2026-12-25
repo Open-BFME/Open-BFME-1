@@ -22,13 +22,13 @@
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
 #include "../../../Include/Common/Enums/PathfindLayerEnum.h"
 
-extern const float BfmeBoundaryZero3D;
+extern const float g_rva01075350;
 extern float g_bfmeDefaultBU;
 
 static __forceinline void normalize(Coord3D &v)
 {
 	float len = (float)sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
-	if (len != BfmeBoundaryZero3D)
+	if (len != g_rva01075350)
 	{
 		float scale = g_bfmeDefaultBU / len;
 		v.x *= scale;

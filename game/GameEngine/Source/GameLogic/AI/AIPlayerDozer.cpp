@@ -84,7 +84,7 @@ public:
 class TeamInQueue
 {
 public:
-	TeamInQueue *next();
+	TeamInQueue *dlink_next_TeamBuildQueue() const;
 
 	unsigned char m_pad[0x14];
 	WorkOrder *m_workOrders;				// +0x14
@@ -302,7 +302,7 @@ Bool AIPlayer::dozerInQueue()
 					!workOrder->m_isResourceGatherer)
 					return true;
 			}
-			currentTeam = currentTeam->next();
+			currentTeam = currentTeam->dlink_next_TeamBuildQueue();
 		} while (currentTeam);
 	}
 	return false;

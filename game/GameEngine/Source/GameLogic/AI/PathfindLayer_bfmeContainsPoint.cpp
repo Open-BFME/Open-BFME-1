@@ -37,6 +37,9 @@ class Bridge;
 #define PATHFIND_CELL_SIZE_F 10.0f
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPathfind.h
+// The ledger name of the cell type setter at 0x003F68B0.
+class Gen_003F68B0 { public: void bfmeSetMode(unsigned int); };
+
 class PathfindCell
 {
 public:
@@ -48,7 +51,7 @@ public:
 	};
 
 	void reset(void);
-	void setType(CellType type);
+	void setType(CellType type) { ((Gen_003F68B0 *)this)->bfmeSetMode((unsigned int)type); }
 	void setLayer(Int layer) { m_layer = layer; }
 	void setConnectLayer(Int layer) { m_connectsToLayer = layer; }
 
