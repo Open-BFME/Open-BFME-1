@@ -811,76 +811,8 @@ void initSkirmish( void )
 //		buttonRehost->winHide(TRUE);
 }
 
-void PlayMovieAndBlock(AsciiString movieTitle)
-{
-	VideoStreamInterface *videoStream = TheVideoPlayer->open( movieTitle );
-	if ( videoStream == NULL )
-	{
-		return;
-	}
-
-	// Create the new buffer
-	VideoBuffer *videoBuffer = TheDisplay->createVideoBuffer();
-	if (	videoBuffer == NULL || 
-				!videoBuffer->allocate(	videoStream->width(), 
-													videoStream->height())
-		)
-	{
-		delete videoBuffer;
-		videoBuffer = NULL;
-
-		if ( videoStream )
-			videoStream->close();
-		videoStream = NULL;
-
-		return;
-	}
-
-	GameWindow *movieWindow = s_blankLayout->getFirstWindow();
-	TheWritableGlobalData->m_loadScreenRender = TRUE;
-	while (videoStream->frameIndex() < videoStream->frameCount() - 1)
-	{
-		TheGameEngine->serviceWindowsOS();
-
-		if(!videoStream->isFrameReady())
-		{
-			Sleep(1);
-			continue;
-		}
-
-		if (!TheGameEngine->isActive())
-		{	//we are alt-tabbed out, so just increment the frame
-			videoStream->frameNext();
-			videoStream->frameDecompress();
-			continue;
-		}
-
-		videoStream->frameDecompress();
-		videoStream->frameRender(videoBuffer);
-		videoStream->frameNext();
-
-		if(videoBuffer)
-			movieWindow->winGetInstanceData()->setVideoBuffer(videoBuffer);
-
-		//TheWindowManager->update();
-
-		TheDisplay->draw();
-	}
-	TheWritableGlobalData->m_loadScreenRender = FALSE;
-	movieWindow->winGetInstanceData()->setVideoBuffer(NULL);
-	if (videoBuffer)
-	{
-		delete videoBuffer;
-		videoBuffer = NULL;
-	}
-	if (videoStream)
-	{
-		videoStream->close();
-		videoStream = NULL;
-	}
-
-	setFPMode();
-}
+// The retail body is defined in ScoreScreenFinishSinglePlayerInit.cpp.
+void PlayMovieAndBlock(AsciiString movieTitle);
 
 // Retail implementation lives in the canonical ScoreScreen initializer TU.
 
