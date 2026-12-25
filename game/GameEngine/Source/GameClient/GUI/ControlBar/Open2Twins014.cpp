@@ -77,3 +77,7 @@ const Image * __cdecl Open2SelectPortrait143730(
 
 	return portraitTemplate->getSelectedPortraitImage();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?getSelectedPortraitImage@Open2Template143730@@QBEPBVImage@@XZ=?bfmeResolveBF@BfmeHolderBF@@QAEPAXXZ")
+#pragma comment(linker, "/alternatename:?isInMultiplayerOrSkirmishGame@Open2Logic143730@@QAE_NXZ=?isInMultiplayerOrSkirmishGame@GameLogicPortraitShim@@QAE_NXZ")

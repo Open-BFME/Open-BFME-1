@@ -36,3 +36,9 @@ private:
 W3DQuadrupedDrawModuleData::W3DQuadrupedDrawModuleData()
 {
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1W3DQuadrupedDrawModuleDataBase@@UAE@XZ=??1S4Base0077C1F0@@UAE@XZ")
+#pragma comment(linker, "/alternatename:??0W3DQuadrupedElement@@QAE@XZ=??0AsciiString@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1W3DQuadrupedElement@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:??0W3DQuadrupedDrawModuleDataBase@@QAE@XZ=??0W3DScriptedModelDrawModuleData@@QAE@XZ")

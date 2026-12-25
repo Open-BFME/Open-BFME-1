@@ -112,3 +112,7 @@ void BfmeQ1100::bfmeGo1100B(void)
 	if (reinterpret_cast<BfmeZ1100 *>(TheMouse))
 		reinterpret_cast<BfmeZ1100 *>(TheMouse)->bfmeEnd1100(1);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeCall1100@@YAXH@Z=?bfmeGoEDC@@YAXPAX@Z")
+#pragma comment(linker, "/alternatename:?bfmeDo1100@@YAXH@Z=?ShowControlBar@@YAX_N@Z")

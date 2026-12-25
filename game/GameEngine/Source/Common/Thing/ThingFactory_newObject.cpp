@@ -170,3 +170,6 @@ Object *ThingFactory::newObject(const ThingTemplate *thingTemplate, Team *team,
 
 	return createdObject;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@@@PAVTeam@@I@Z=?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z")

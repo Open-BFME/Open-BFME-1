@@ -33,3 +33,7 @@ void DefaultModuleTemplate<6>::writeINI(File &file, unsigned int value) const
 }
 
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?writeINI_part2@FXParticleSystem@@YAXPAVFile@@PAI@Z=?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z")
+#pragma comment(linker, "/alternatename:?writeINI_part1@FXParticleSystem@@YAXPBXPAVFile@@PAI@Z=?Rva005F2E00WriteCollisionHeader@@YAXPBXPAVFile@@PAI@Z")

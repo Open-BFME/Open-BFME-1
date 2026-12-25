@@ -33,3 +33,9 @@ void BfmeThingSUA::bfmeFourSUA(int a, int b)
 {
 	bfmeFwdFourSUA(a, b);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeFwdOneSUA@BfmeThingSUA@@QAEXDH@Z=?find@?$basic_string@DURva00653990CharTraits@@V?$allocator@D@_STL@@@_STL@@QBEIDI@Z")
+#pragma comment(linker, "/alternatename:?bfmeFwdTwoSUA@BfmeThingSUA@@QAEXHD@Z=?bfmeAssignV16@BfmeStrV16@@QAEPAV1@ID@Z")
+#pragma comment(linker, "/alternatename:?bfmeFwdThreeSUA@BfmeThingSUA@@QAEXDH@Z=?bfmeRFindChV40@@YGHDI@Z")
+#pragma comment(linker, "/alternatename:?bfmeFwdFourSUA@BfmeThingSUA@@QAEXHH@Z=?_M_fill_assign@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXIABQAX@Z")

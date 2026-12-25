@@ -167,3 +167,6 @@ void LANAPI::RequestGameLeave(void)
 	m_pendingAction = 3;
 	m_expiration = timeGetTime() + m_actionTimeout;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?flushQueue@LANAPIMemberObject@@QAEXXZ=?update@Transport@@QAE_NXZ")

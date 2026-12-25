@@ -112,3 +112,7 @@ template void __linear_insert<S4SortElem20 *, S4SortElem20,
 	S4Cmp002EB8E0);
 
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?set@BfmeSortElem20Tail@@QAEAAV1@ABV1@@Z=??4?$vector@UGen_t_002e13b0_p12cd@@V?$allocator@UGen_t_002e13b0_p12cd@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")
+#pragma comment(linker, "/alternatename:?BfmeCopyBackward002EA550@_STL@@YAPAUS4SortElem20@@PAU2@00ABUrandom_access_iterator_tag@1@PAH@Z=?rva002EA550CopyBackward@@YAPAURva002EA550Elem@@PAU1@00@Z")

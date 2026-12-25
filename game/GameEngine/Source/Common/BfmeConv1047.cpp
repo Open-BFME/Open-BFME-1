@@ -168,3 +168,7 @@ void BfmeF1047::bfmeGo1047F(int *p)
 	m_bfmeHead = n;
 }
 
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeAlloc1047@@YAPAXH@Z=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")
+#pragma comment(linker, "/alternatename:?bfmeInitVal1047@@YAXPAUBfmeValS1047@@H@Z=??$_Construct@UModelConditionInfo@@U1@@_STL@@YAXPAUModelConditionInfo@@ABU1@@Z")

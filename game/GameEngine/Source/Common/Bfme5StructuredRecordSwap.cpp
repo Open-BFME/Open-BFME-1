@@ -59,3 +59,7 @@ void BfmeStructuredSwapRecord::bfmeSwap(BfmeStructuredSwapRecord &other)
 	bfmeSwapStructuredShort(m_word18, other.m_word18);
 	bfmeSwapStructuredShort(m_word1a, other.m_word1a);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeSwapStructuredPart@@YAXPAUBfmeStructuredSwapPart@@0@Z=??$swap@V?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_001935d0_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_001935d0_p12cd@@@_STL@@@2@@_STL@@@_STL@@YAXAAV?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_001935d0_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_001935d0_p12cd@@@_STL@@@2@@0@0@Z")
+#pragma comment(linker, "/alternatename:?bfmeSwapStructuredHead@@YAXPAVBfmeStructuredSwapRecord@@0@Z=??$swap@V?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_00193630_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_00193630_p12cd@@@_STL@@@2@@_STL@@@_STL@@YAXAAV?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_00193630_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_00193630_p12cd@@@_STL@@@2@@0@0@Z")

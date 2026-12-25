@@ -85,3 +85,17 @@ void bfmeEnsure_005D9D10(void)
 {
 	static BfmeStaticThingF theBfmeThing;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0BfmeStaticThingA@@QAE@XZ=??0S4Publisher005F36D0@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??0BfmeStaticThingB@@QAE@XZ=??0S4Publisher005F8540@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??0BfmeStaticThingC@@QAE@XZ=??0S4Publisher005F4FF0@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??0BfmeStaticThingD@@QAE@XZ=??0S4Publisher005F6590@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??0BfmeStaticThingE@@QAE@XZ=??0S4Publisher005F2D80@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??0BfmeStaticThingF@@QAE@XZ=?bfmeGoEBG@BfmeThingEBG@@QAEPAU1@XZ")
+#pragma comment(linker, "/alternatename:??1BfmeStaticThingA@@QAE@XZ=?Gen_005f3140@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1BfmeStaticThingB@@QAE@XZ=?releaseRva005F7FA0Resource@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1BfmeStaticThingC@@QAE@XZ=?releaseRva005F4340Resource@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1BfmeStaticThingD@@QAE@XZ=?Rva005F5500@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1BfmeStaticThingE@@QAE@XZ=?Rva005F0D10@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1BfmeStaticThingF@@QAE@XZ=?m@Gen_005f7810@@QAEXXZ")

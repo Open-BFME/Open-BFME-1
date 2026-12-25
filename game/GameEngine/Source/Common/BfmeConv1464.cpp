@@ -114,3 +114,7 @@ BfmeStrV24 *BfmeStrV24::bfmeReplaceV24(char *first, char *last, char *sf, char *
 		mov eax, this
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeImplV24@BfmeStrV24@@QAEXPAD000@Z=?bfmeInsertRangeV50@@YGXPAD000@Z")
+#pragma comment(linker, "/alternatename:?bfmeEraseV24@BfmeStrV24@@QAEXPAD0@Z=?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z")

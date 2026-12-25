@@ -452,3 +452,8 @@ ThingTemplate &ThingTemplate::operator=(const ThingTemplate &other)
 
 	return *this;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??4ScienceInfoBase@@QAEAAV0@ABV0@@Z=?m@Gen_00094900@@QAEPAXH@Z")
+#pragma comment(linker, "/alternatename:?bfmeStepBVA@BfmeThingBVA@@QAEXPAV1@@Z=??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_00135df0_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00135df0_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00135df0_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z")
+#pragma comment(linker, "/alternatename:??4Rva0076F980Mid@@QAEAAV0@ABV0@@Z=??4?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")

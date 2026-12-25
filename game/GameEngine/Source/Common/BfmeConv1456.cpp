@@ -76,3 +76,8 @@ BfmeStrV16 *BfmeStrV16::bfmeAssignV16(unsigned n, char v)
 		mov eax, this
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeAppendV16@BfmeStrV16@@QAEXID@Z=?bfmeAppendVLT@BfmeStrVLT@@QAEPAV1@ID@Z")
+#pragma comment(linker, "/alternatename:?bfmeEraseV16@BfmeStrV16@@QAEXPAD0@Z=?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z")
+#pragma comment(linker, "/alternatename:?bfmeFillV16@@YAPADPADID@Z=?assign@?$char_traits@D@_STL@@SAPADPADID@Z")

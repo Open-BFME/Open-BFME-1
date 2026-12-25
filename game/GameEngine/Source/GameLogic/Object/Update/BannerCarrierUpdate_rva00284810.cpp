@@ -181,3 +181,7 @@ void BannerCarrierUpdate::rva00284810(BannerCarrierObjectName *entry,
 		object->m_ai->rvaSlot1FC(set);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?clearAndSetModelConditionFlags@Object@@QAEXABVBfmeConditionFlags@@0@Z=?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z")
+#pragma comment(linker, "/alternatename:??0BfmeConditionFlags@@QAE@HHHHHHHHHHHH@Z=??0BfmeA1166@@QAE@HIIIIIIIIIII@Z")

@@ -154,3 +154,9 @@ void Object::rva001CA2E0()
 
 	m_unmodelled345[0x368 - 0x345] = true;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?getFinalOverride@ThingTemplate@@QAEPAV1@XZ=?getFinalOverride@Overridable@@QBEPBV1@XZ")
+#pragma comment(linker, "/alternatename:?rva009A2590@CollisionManager@@QAEXPAX@Z=?m@Gen_009a2590@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?rva009F2660@PartitionManager@@QAEXPAX@Z=?m@Gen_009f2660@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?rva008F73A0@ShroudManager@@QAEXPAX@Z=?m@Gen_008f73a0@@QAEXXZ")

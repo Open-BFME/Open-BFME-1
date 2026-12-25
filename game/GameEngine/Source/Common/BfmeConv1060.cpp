@@ -94,3 +94,7 @@ void bfmeGo1060D(BfmeO1060 *o, int b, int c, int d)
 
 	(reinterpret_cast<BfmeW1060 *>(TheTransitionHandler))->m_bfmeSub.bfmeFind1060(&t)->m_bfmeFn(o, b, c, d);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeFind1060@BfmeSub1060@@QAEPAUBfmeFn1060@@PAH@Z=??A?$hash_map@W4NameKeyType@@P6APAVTransition@@XZU?$hash@W4NameKeyType@@@rts@@U?$equal_to@W4NameKeyType@@@4@V?$allocator@U?$pair@$$CBW4NameKeyType@@P6APAVTransition@@XZ@_STL@@@_STL@@@_STL@@QAEAAP6APAVTransition@@XZABW4NameKeyType@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeGet1060@BfmeO1060@@QAEHH@Z=?getNextToken@INI@@QAEPBDPBD@Z")

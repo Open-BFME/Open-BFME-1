@@ -100,3 +100,7 @@ void __stdcall bfmeInsertRangeV43(int pos, BfmeStrV43 *other, int opos, int n)
 		mov eax, dword ptr [ebp-0xB0]
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeImplV43@BfmeStrV43@@QAEXPAD000@Z=?bfmeInsertRangeV50@@YGXPAD000@Z")
+#pragma comment(linker, "/alternatename:?bfmeLenErrV43@BfmeStrV43@@QAEXXZ=?m@Gen_000a34e0@@QAEXXZ")

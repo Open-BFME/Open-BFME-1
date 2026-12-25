@@ -111,3 +111,7 @@ void ControlBar::togglePurchaseScience( void )
 	m_genStarFlash = 0;
 	finishShowPurchaseScience();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?hidePurchaseScience@@YAXXZ=?hidePurchaseScience@ControlBar@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?hasPurchaseScience@Player@@QAE_NXZ=?isPlayerActive@Player@@QBE_NXZ")

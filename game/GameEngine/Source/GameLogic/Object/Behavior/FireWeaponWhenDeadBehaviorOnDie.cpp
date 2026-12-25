@@ -238,3 +238,6 @@ void FireWeaponWhenDeadBehavior::onDie( const DamageInfo *damageInfo )
 		TheWeaponStore->createAndFireTempWeapon( d->m_deathWeapon, getObject(), &position );
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeComputeFV@BfmeThingFV@@QAEXPAVBfmeArgFV@@PAVBfmeVec3FV@@@Z=?transformPoint@Thing@@QAEXPBUCoord3D@@PAU2@@Z")

@@ -63,3 +63,8 @@ void registerBannerAptCallbacks()
 		g_bannerAptCallbacksRegistered = true;
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?registerAptCallback@WindowManager@@QAEXABVBFMERetailAsciiString@@VBannerAptCallbackHolder@@@Z=?bindShown@WindowManager@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")
+#pragma comment(linker, "/alternatename:?bannerAptOnButton@@YAXXZ=?bfmeGoDXI@@YAXPAX@Z")
+#pragma comment(linker, "/alternatename:?bannerAptOnInitialized@@YAXXZ=?Rva0050D3B0@@YAXXZ")

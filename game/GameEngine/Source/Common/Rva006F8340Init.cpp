@@ -52,3 +52,8 @@ void Rva006F8340Obj::apply(Rva006F8340KindSrc *p, Rva006F8340String name,
 	m_7d = b;
 	m_7e = a;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1Rva006F8340String@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?copyFrom@Rva006F8340String@@QAEXABV1@@Z=?set@?$StringBase@D@@QAEXABV1@@Z")
+#pragma comment(linker, "/alternatename:?getKind@Rva006F8340KindSrc@@QAEHXZ=?getID@Drawable@@QBE?AW4DrawableID@@XZ")

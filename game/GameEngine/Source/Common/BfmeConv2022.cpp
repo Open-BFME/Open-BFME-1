@@ -139,3 +139,7 @@ void BfmeHostTL::bfmeApplyTL(int unused, BfmeUStrTL text)
 	else
 		bfmeFallbackTL();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1BfmeUStrTL@@QAE@XZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFallbackTL@@YGXXZ=?lanUpdateSlotList004CAF70@@YAXXZ")

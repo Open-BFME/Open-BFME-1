@@ -108,3 +108,10 @@ BfmeMade_009CB5F0 * __cdecl bfmeMake_009CB5F0(void *owner)
 {
 	return new BfmeMade_009CB5F0(owner);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0BfmeMadeBase_0045DC70@@QAE@PAX@Z=??0S4Dtor00494090@@QAE@PAX@Z")
+#pragma comment(linker, "/alternatename:??0BfmeMade_00494200@@QAE@PAX@Z=??0S4Dtor00494090@@QAE@PAX@Z")
+#pragma comment(linker, "/alternatename:??0BfmeMade_0078D390@@QAE@PAX@Z=??0Rva0078D310Host@@QAE@PAX@Z")
+#pragma comment(linker, "/alternatename:??0BfmeMade_0078F520@@QAE@PAX@Z=??0Rva0078D310Host@@QAE@PAX@Z")
+#pragma comment(linker, "/alternatename:??0BfmeMade_009CB5F0@@QAE@PAX@Z=??0MemoryWriteFile@@QAE@PBD@Z")

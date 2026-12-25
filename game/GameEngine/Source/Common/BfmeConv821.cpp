@@ -176,3 +176,9 @@ void BfmeThing46D::doAction()
 	}
 	m_flag4 = 1;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?doUpdate@BfmeTarget78E@@QAEXPAX@Z=?eraseMaps@BfmeThingEZC@@QAEXPAX@Z")
+#pragma comment(linker, "/alternatename:?findTarget@BfmeFinder78E@@QAEPAVBfmeTarget78E@@XZ=?getControllingPlayer@Object@@QBEPAVPlayer@@XZ")
+#pragma comment(linker, "/alternatename:?find@GameLogicFindControlBarOverrideILT@@QBE_NABVAsciiString@@HAAPBVCommandButton@@@Z=?findControlBarOverride@GameLogic@@QBE_NABVAsciiString@@HAAPBVCommandButton@@@Z")
+#pragma comment(linker, "/alternatename:?lookup@BfmeMgr412@@QAEPAVBfmeObj412@@PAX@Z=?findCommandSet@ControlBar@@QAEPBVCommandSet@@ABVAsciiString@@@Z")

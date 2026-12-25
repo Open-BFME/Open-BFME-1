@@ -220,3 +220,7 @@ void Rva007A1230ArrayOwner::setTexture(
 				self->m_textureNames[indexValue].str(), 0, 0));
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bind@TextureHolder@@QAEXABVBFMEWaterTrackTextureHandle@@@Z=??4Gen_005D2040@@QAEAAV0@ABV0@@Z")
+#pragma comment(linker, "/alternatename:?releaseOwnedState@Rva007A1230ArrayOwner@@AAEXXZ=?bfmeClearUND@BfmeThingUND@@QAEXXZ")

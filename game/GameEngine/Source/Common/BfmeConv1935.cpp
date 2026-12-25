@@ -43,3 +43,8 @@ void BfmeHostDB::bfmeAddDB(StringBaseG text, void *first, void *second)
 	next->m_bfmePrevDB = n;
 	head->m_bfmeNextDB = n;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?releaseBuffer@StringBaseG@@AAEXXZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
+#pragma comment(linker, "/alternatename:_bfmeCopyDB=??$_Construct@U?$pair@$$CBUGen_t_003be7c0_k4@@UGen_t_003be7c0_p8pod@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBUGen_t_003be7c0_k4@@UGen_t_003be7c0_p8pod@@@0@ABU10@@Z")
+#pragma comment(linker, "/alternatename:_bfmeAllocDB=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")

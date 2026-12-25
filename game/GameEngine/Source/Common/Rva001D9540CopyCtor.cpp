@@ -41,3 +41,7 @@ Rva001D9540::Rva001D9540(const Rva001D9540 &src)
 
 	m_end = (void **)__identifier("?__copy_trivial@_STL@@YAPAXPBX0PAX@Z")(src.begin(), src.end(), begin());
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?initializeBase@Rva001D9540@@QAEXIABURva001D9540Alloc@@@Z=??0?$_Vector_base@PAVRva002622D0Subject@@V?$allocator@PAVRva002622D0Subject@@@_STL@@@_STL@@QAE@IABV?$allocator@PAVRva002622D0Subject@@@1@@Z")
+#pragma comment(linker, "/alternatename:?allocatorValue@Rva001D9540@@QBE?AURva001D9540Alloc@@XZ=?get_allocator@?$vector@PAVObjectCreationNugget@@V?$allocator@PAVObjectCreationNugget@@@_STL@@@_STL@@QBE?AV?$allocator@PAVObjectCreationNugget@@@2@XZ")

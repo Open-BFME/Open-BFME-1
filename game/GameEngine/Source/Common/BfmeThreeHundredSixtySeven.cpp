@@ -29,3 +29,7 @@ void BfmeThingWB::bfmeGoWB(void *what)
 	}
 	bfmeStepWB(what);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeStepWB@BfmeThingWB@@QAEXPAX@Z=?invoke@Rva000AFC70@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeInitWB@BfmeSubWB@@QAEXPAUBfmeItemWB@@@Z=?set@?$StringBase@D@@QAEXABV1@@Z")

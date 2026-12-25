@@ -459,3 +459,7 @@ struct BfmeThingFAH
 };
 
 
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeRunFAA@BfmeSubFAA@@QAEXH@Z=?setEffectivelyDead@Object@@QAEX_N@Z")
+#pragma comment(linker, "/alternatename:?bfmeGetFAD@BfmeSubFAD@@QAEPAUBfmeResFAD@@XZ=?queryAt001CF980@Object@@QAEPAVRva001CF980Result@@XZ")

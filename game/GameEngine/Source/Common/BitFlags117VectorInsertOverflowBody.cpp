@@ -139,3 +139,7 @@ void vector<Type, Allocator>::_M_insert_overflow(
 
 template class vector<BitFlags<117>, allocator<BitFlags<117> > >;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?BfmeBitFlags117UninitializedFillN@_STL@@YAPAV?$BitFlags@$0HF@@@PAV2@IABV2@ABU__false_type@1@@Z=??$__uninitialized_fill_n@PAV?$BitFlags@$0HF@@@IV1@@_STL@@YAPAV?$BitFlags@$0HF@@@PAV1@IABV1@ABU__false_type@0@@Z")
+#pragma comment(linker, "/alternatename:?BfmeBitFlags117UninitializedCopy@_STL@@YAPAV?$BitFlags@$0HF@@@PAV2@00ABU__false_type@1@@Z=??$__uninitialized_copy@PAV?$BitFlags@$0HF@@@PAV1@@_STL@@YAPAV?$BitFlags@$0HF@@@PAV1@00ABU__false_type@0@@Z")

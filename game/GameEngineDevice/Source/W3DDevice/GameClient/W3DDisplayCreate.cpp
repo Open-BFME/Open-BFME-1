@@ -202,3 +202,7 @@ VideoBuffer *W3DDisplay::createVideoBuffer(bool allowAlpha)
 
 	return new W3DVideoBuffer(format);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?setFrameFade@W3DDynamicLightPulseShim@@QAEXII@Z=?bfmeSet1205@BfmeA1205@@QAEXHH@Z")
+#pragma comment(linker, "/alternatename:?getADynamicLight@RTS3DSceneLightPulseShim@@QAEPAVW3DDynamicLightPulseShim@@XZ=?getADynamicLight@RTS3DScene@@QAEPAVW3DDynamicLight@@XZ")

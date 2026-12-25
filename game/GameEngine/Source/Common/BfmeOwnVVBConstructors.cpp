@@ -64,3 +64,8 @@ BfmeOwnVVB::BfmeOwnVVB(void *arg)
 {
 	init(arg);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?init@BfmeOwnVVB@@AAEXPAX@Z=?init@Rva001901F0@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:??0BfmeElemBX@@QAE@XZ=??0AsciiString@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1BfmeElemBX@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

@@ -149,3 +149,11 @@ void Rva000A8820::parseNameRealVectorEntry( INI *ini, void *instance, void *, co
 	entry.m_value = value;
 	self->m_entries.push_back( entry );
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?releaseBuffer@RetailLayoutString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@Rva0025CDB0Vector@@AAEXPAURva0025CDB0Entry@@ABU2@ABURva0025CDB0FalseType@@I_N@Z=?_M_insert_overflow@?$vector@URva0025CB00Element@_STL@@V?$allocator@URva0025CB00Element@_STL@@@2@@_STL@@IAEXPAURva0025CB00Element@2@ABU32@ABU__false_type@2@I_N@Z")
+#pragma comment(linker, "/alternatename:?Rva0025CD50CopyConstruct@@YAXPAURva0025CDB0Entry@@ABU1@@Z=??$_Construct@U?$pair@$$CBUGen_t_0025be10_k4@@UGen_t_0025be10_p4pod@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBUGen_t_0025be10_k4@@UGen_t_0025be10_p4pod@@@0@ABU10@@Z")
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@Rva000A8820Vector@@AAEXPAURva000A8820Entry@@ABU2@ABURva0025CDB0FalseType@@I_N@Z=?_M_insert_overflow@?$vector@URva000A8500Element@_STL@@V?$allocator@URva000A8500Element@_STL@@@2@@_STL@@IAEXPAURva000A8500Element@2@ABU32@ABU__false_type@2@I_N@Z")
+#pragma comment(linker, "/alternatename:?Rva000A87C0CopyConstruct@@YAXPAURva000A8820Entry@@ABU1@@Z=??$_Construct@U?$pair@$$CBUGen_t_000a7980_k4@@UGen_t_000a7980_p4pod@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBUGen_t_000a7980_k4@@UGen_t_000a7980_p4pod@@@0@ABU10@@Z")
+#pragma comment(linker, "/alternatename:?set@RetailLayoutString@@QAEXPBDH@Z=?set@?$StringBase@D@@QAEXPBDH@Z")

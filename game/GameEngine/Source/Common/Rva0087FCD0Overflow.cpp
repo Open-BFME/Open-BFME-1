@@ -88,3 +88,10 @@ void BfmeVecCD::overflow(BfmeElemCD *pos, const BfmeElemCD &value,
 	_M_finish = newFinish;
 	_M_end_of_storage = newStart + length;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?clear@BfmeVecCD@@QAEXXZ=?_M_clear@?$vector@UGen_t_000feb70_p16cd@@V?$allocator@UGen_t_000feb70_p16cd@@@_STL@@@_STL@@IAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFillCD@@YAPAUBfmeElemCD@@PAU1@IABU1@ABUBfmeFalseCD@@@Z=?bfmeFillF5@@YAPAUBfmeElemF5@@PAU1@IPBU1@@Z")
+#pragma comment(linker, "/alternatename:?copyFrom@BfmeTailCD@@QAEXPBU1@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:?bfmeCopyCD@@YAPAUBfmeElemCD@@PBU1@0PAU1@ABUBfmeFalseCD@@@Z=?bfmeCopyF4@@YAPAUBfmeElemF4@@PAU1@00@Z")
+#pragma comment(linker, "/alternatename:?bfmeAllocSmallCD@@YAPAXI@Z=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")

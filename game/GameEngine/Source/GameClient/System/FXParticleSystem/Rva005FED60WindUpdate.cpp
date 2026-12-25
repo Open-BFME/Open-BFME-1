@@ -237,3 +237,6 @@ void Rva005FED60Wind::method()
 		}
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?emptyParticleSystem@@YAPAVParticleSystem@@XZ=?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")

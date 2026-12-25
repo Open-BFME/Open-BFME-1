@@ -421,3 +421,8 @@ Bool Team::someInsideSomeOutside(PolygonTrigger *pTrigger, UnsignedInt whichToCo
 	}
 	return anyConsidered && anyInside && anyOutside;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?isInside@BfmeObjectInsideView@@QBE_NPAVPolygonTrigger@@@Z=?isInside@Object@@QBE_NPBVPolygonTrigger@@@Z")
+#pragma comment(linker, "/alternatename:?didEnter@BfmeObjectInsideView@@QBE_NPAVPolygonTrigger@@@Z=?didEnter@Object@@QBE_NPBVPolygonTrigger@@@Z")
+#pragma comment(linker, "/alternatename:?didExit@BfmeObjectInsideView@@QBE_NPAVPolygonTrigger@@@Z=?didExit@Object@@QBE_NPBVPolygonTrigger@@@Z")

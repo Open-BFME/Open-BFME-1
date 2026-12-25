@@ -724,3 +724,7 @@ void AptPalantirHeroSelector::rva00595e60()
 		}
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?call@Rva001CAF20@@QAEPAURva004A5E30OverrideView@@XZ=?bfmeGoERH@BfmeHostERH@@QAEHXZ")
+#pragma comment(linker, "/alternatename:?_bfme_removeNamedAptGadget@WindowManager@@QAEXABVAsciiString@@@Z=?invoke@Rva0046B2A0@@QAEXXZ")

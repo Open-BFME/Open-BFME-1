@@ -190,3 +190,7 @@ void BfmeEventSrcA11::triggerB(void *p3)
 	unsigned int code = *pByte;
 	bfmeSendEventA19(m_p1, m_p2, p3, code, 0);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeSendEventA11@@YAXPAX00IH@Z=?Rva00069DF0UpperBound@@YAPAURva00069DF0Element@@PAU1@0ABU1@@Z")
+#pragma comment(linker, "/alternatename:?bfmeSendEventA19@@YAXPAX00IH@Z=?Rva00069E60LowerBound@@YAPAURva00069DF0Element@@PAU1@0ABU1@@Z")

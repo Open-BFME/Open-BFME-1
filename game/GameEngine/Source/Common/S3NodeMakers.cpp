@@ -133,3 +133,11 @@ BfmeNode *__stdcall bfmeMakeNode_00927760(void *source)
 
 	return node;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeHashCombineA@@YAIII@Z=?Rva00527830@@YAHHH@Z")
+#pragma comment(linker, "/alternatename:?bfmeHashCombineB@@YAIII@Z=?Rva0054E7E0@@YAHHH@Z")
+#pragma comment(linker, "/alternatename:?bfmeHashCombineC@@YAIII@Z=?Rva0056DF40@@YAHHH@Z")
+#pragma comment(linker, "/alternatename:?bfmeInitBodyA@@YAXPAUBfmeNodeBody@@PAX@Z=??$_Construct@U?$pair@$$CBUGen_t_004697d0_k4@@UGen_t_004697d0_p12cd@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBUGen_t_004697d0_k4@@UGen_t_004697d0_p12cd@@@0@ABU10@@Z")
+#pragma comment(linker, "/alternatename:?bfmeInitBodyB@@YAXPAUBfmeNodeBody@@PAX@Z=?Open2Construct46A760@@YAXPAVOpen2Rec46A760@@ABV1@@Z")
+#pragma comment(linker, "/alternatename:?bfmeInitBodyC@@YAXPAUBfmeNodeBody@@PAX@Z=??$_Construct@U?$pair@$$CBU?$pair@HH@_STL@@H@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBU?$pair@HH@_STL@@H@0@ABU10@@Z")

@@ -207,3 +207,11 @@ void Rva0024BA90::update(BfmeRvaBA90Member *member)
 		member->set(0x14);
 	((BfmeRvaBA90Manager *)ThePartitionManager)->notify((char *)member + 0x6c);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?notify@BfmeRvaBA90Manager@@QAEXPAX@Z=?m@Gen_009f2670@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?set@BfmeRvaBA90Member@@QAEXH@Z=?handle@Gen001C9A10@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?check@BfmeRvaBA90Member@@QAE_NH@Z=?bfmeHasWeaponTemplateSet@Thing@@QBE_NW4WeaponSetType@@@Z")
+#pragma comment(linker, "/alternatename:?setMode@BfmeRvaBA90Member@@QAEXHH@Z=?setStatusBit@Object@@QAEXH_N@Z")
+#pragma comment(linker, "/alternatename:?consume@BfmeRvaBA90GlobalBResult@@QAEXH@Z=?appendObjectIDArgument@GameMessage@@QAEXI@Z")
+#pragma comment(linker, "/alternatename:?find@BfmeRvaBA90Query@@QAEXPAVBfmeRvaBA90Member@@@Z=?addToContain@OpenContain@@UAEXPAVObject@@@Z")

@@ -93,3 +93,7 @@ void Gen_00587750::bfmeRemove(BfmeSplitNode *node)
 
 	--m_bfmeCount;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1BfmeSplitValue@@QAE@XZ=??1Rva005871C0@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?bfmeUnlink@@YAPAUBfmeSplitNode@@PAU1@PAPAU1@11@Z=?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z")

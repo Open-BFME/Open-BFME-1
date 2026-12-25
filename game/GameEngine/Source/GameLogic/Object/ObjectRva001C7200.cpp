@@ -160,3 +160,6 @@ void Object::rva001c7200(void)
 	if (ai)
 		ai->setLocomotorGoalNone();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?rva003E4680@Rva003E4680Pathfinder@@QAEHPAVObject@@PBUCoord3D@@PAI@Z=?rva003E4680@Pathfinder@@QAEHPAVObject@@PAVCoord3D@@PAX@Z")

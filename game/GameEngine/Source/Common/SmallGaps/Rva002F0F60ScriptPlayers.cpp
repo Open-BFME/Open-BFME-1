@@ -23,3 +23,7 @@ void __stdcall scriptPlayers002F0F60Apply(Rva002F0F60Script* script, int arg)
 			player->m_sub.apply(value);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?apply@Rva002EE330Sub@@QAEXH@Z=?m@Gen_000c7c00@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?resolvePlayerMask@ScriptEngine@@QAEHPAXH@Z=?getPlayerMaskFromAsciiString@BfmeScriptEngine_getPlayerMaskFromAsciiString@@QAEGABVAsciiString@@PA_N@Z")

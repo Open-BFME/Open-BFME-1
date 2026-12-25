@@ -118,3 +118,10 @@ char bfmeHeroRankZE(int rank)
 
 	return 1;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0StringBaseNarrowZE@@IAE@PBD@Z=??0?$StringBase@D@@AAE@PBD@Z")
+#pragma comment(linker, "/alternatename:??0StringBaseNarrowZE@@IAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??1StringBaseNarrowZE@@IAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:??1StringBaseWideZE@@IAE@XZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeStoreZE@BfmePalantirZE@@QAEXABVAsciiStringZE@@ABVUnicodeStringZE@@@Z=?bfme_setAptText@WindowManager@@QAEXABVAsciiString@@ABVUnicodeString@@@Z")

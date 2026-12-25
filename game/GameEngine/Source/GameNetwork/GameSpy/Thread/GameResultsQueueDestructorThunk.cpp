@@ -70,3 +70,10 @@ GameSpyBuddyMessageQueue::~GameSpyBuddyMessageQueue()
 	}
 	m_worker = 0;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1GameResultsThreadAux@@QAE@XZ=??1LockClass@MutexClass@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1GameResultsMutex@@QAE@XZ=??1GameResultsCounter@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1GameResultsRequestQueue@@QAE@XZ=??1?$deque@UGen_t_0063cba0_p16pod@@V?$allocator@UGen_t_0063cba0_p16pod@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1GameResultsResponseQueue@@QAE@XZ=??1?$deque@UGen_t_0063cc90_p16pod@@V?$allocator@UGen_t_0063cc90_p16pod@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?shutdown@GameResultsThread@@QAEXXZ=?Stop@ThreadClass@@QAEXXZ")

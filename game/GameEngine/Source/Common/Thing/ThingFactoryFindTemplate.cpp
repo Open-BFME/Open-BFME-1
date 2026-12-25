@@ -57,3 +57,8 @@ const ThingTemplate *BfmeThingFactory::findTemplate(const AsciiString &templateN
     }
     return 0;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??ARva00137E80Map@@QAEAAPAVThingTemplate@@ABVAsciiString@@@Z=??A?$hash_map@VAsciiString@@W4Rva001360E0Mapped@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva001360E0Mapped@@@_STL@@@6@@_STL@@QAEAAW4Rva001360E0Mapped@@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?erase@Rva00137E80Map@@QAEIABVAsciiString@@@Z=?erase@?$hashtable@U?$pair@$$CBVAsciiString@@PAVThingTemplate@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVThingTemplate@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVThingTemplate@@@_STL@@@2@@_STL@@QAEIABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?newTemplate@BfmeThingFactory@@QAEPAVThingTemplate@@ABVAsciiString@@@Z=?newTemplate@ThingFactory@@QAEPAVThingTemplate@@ABVAsciiString@@@Z")

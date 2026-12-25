@@ -36,3 +36,9 @@ void __stdcall bfmeSelectYI(int unused)
 	if (entry != 0)
 		((BfmeRegistryYI *)TheControlBar)->bfmeUseYI(0, entry);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeUseYI@BfmeRegistryYI@@QAEXHPAX@Z=?rva004C1B60@ControlBar@@QAEXPAVGameWindow@@PAX@Z")
+#pragma comment(linker, "/alternatename:?bfmeFindYI@BfmeRegistryYI@@QAEPAXABVAsciiStringYI@@@Z=?findCommandButton@ControlBar@@QAEPBVCommandButton@@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:??0AsciiStringYI@@QAE@PBD@Z=??0?$StringBase@D@@AAE@PBD@Z")
+#pragma comment(linker, "/alternatename:??1AsciiStringYI@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

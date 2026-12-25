@@ -40,3 +40,6 @@ W3DModelDrawModuleData::W3DModelDrawModuleData()
 	m_78 = 0;
 	m_70 = 0xffffffff;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0W3DModelDrawModuleDataBase@@QAE@XZ=??0RespawnBodyModuleData@@QAE@XZ")

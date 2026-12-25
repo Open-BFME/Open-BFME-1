@@ -148,3 +148,8 @@ void ScriptEngine::Rva00343780(ScriptAction *action)
 		}
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?findGroup@ScriptEngine@@IAEPAVScriptGroup@@VAsciiString@@PAV3@@Z=?lookupNamedItemA@BFMEScriptEngineFlagLookup@@QAEPAVBfmeNamedItem0033c340@@VAsciiString@@PAV3@@Z")
+#pragma comment(linker, "/alternatename:?findScript@ScriptEngine@@IAEPAVScript@@VAsciiString@@PAV3@@Z=?lookupNamedItemB@BFMEScriptEngineFlagLookup@@QAEPAVBfmeNamedItem0033c340@@VAsciiString@@PAV3@@Z")
+#pragma comment(linker, "/alternatename:?Rva0033C290@ScriptEngine@@IAEPAVRva00355950Arr@@PAVAsciiString@@@Z=?bfmeLookupERJ@@YGPAXPAVBfmeStrERJ@@@Z")

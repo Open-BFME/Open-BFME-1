@@ -29,3 +29,7 @@ void *BfmeThingDMC::bfmeGoDMC(unsigned char flags)
 		::operator delete(this);
 	return this;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeVecDtorDMC@@YGXPAXIHP6AX0@Z@Z=??_M@YGXPAXIHP6EX0@Z@Z")
+#pragma comment(linker, "/alternatename:_bfmeDtorCbDMC=?Rva008F9330Empty@@YAXXZ")

@@ -211,3 +211,7 @@ void ControlBar::update()
 	}
 	m_rva2F0->update();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?nameToKey@NameKeyGenerator@@QAEHPBD@Z=?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z")
+#pragma comment(linker, "/alternatename:?bfmeTailZC@BfmeThingZC@@QAEXXZ=?updateContextCommand@ControlBar@@IAEXXZ")

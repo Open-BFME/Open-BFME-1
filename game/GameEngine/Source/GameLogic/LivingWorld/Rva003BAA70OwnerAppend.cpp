@@ -108,3 +108,7 @@ void Rva003BAA70Owner::append( Rva003BAA70Record *record )
 
 	m_records.push_back( *value );
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@URva0061B4B0Element@@V?$allocator@URva0061B4B0Element@@@_STL@@@_STL@@IAEXPAURva0061B4B0Element@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@URva0061AE10Element@_STL@@V?$allocator@URva0061AE10Element@_STL@@@2@@_STL@@IAEXPAURva0061AE10Element@2@ABU32@ABU__false_type@2@I_N@Z")
+#pragma comment(linker, "/alternatename:??$BfmeElementConstruct@URva0061B4B0Element@@@_STL@@YAXPAURva0061B4B0Element@@ABU1@@Z=??$_Construct@U?$pair@$$CBUGen_t_0061abc0_k4@@UGen_t_0061abc0_p12cd@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBUGen_t_0061abc0_k4@@UGen_t_0061abc0_p12cd@@@0@ABU10@@Z")

@@ -54,3 +54,9 @@ void BfmeForwarderBK::bfmeSetBK(const AsciiStringBK &first, int value,
 		m_bfmeTargetBK->bfmeSecondBK(second);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0StringBaseNarrowBK@@IAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??1StringBaseNarrowBK@@IAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeSecondBK@BfmeTargetBK@@QAEXVAsciiStringBK@@@Z=?updateTexture@Gen006CBA30Owner@@QAEXVUnicodeString@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeFirstBK@BfmeTargetBK@@QAEXVAsciiStringBK@@H@Z=?updateMacroTexture@BaseHeightMapRenderObjClass@@QAEXVAsciiString@@_N@Z")

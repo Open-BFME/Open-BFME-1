@@ -96,3 +96,6 @@ void ScriptEngine::appendSequentialScript(Bfme5CtorA0 *scriptToSequence)
 	if (!found)
 		m_sequentialScripts.push_back(newSequentialScript);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??4Bfme5CtorA0@@QAEAAV0@ABV0@@Z=??4Rva00336C90@@QAEAAV0@ABV0@@Z")

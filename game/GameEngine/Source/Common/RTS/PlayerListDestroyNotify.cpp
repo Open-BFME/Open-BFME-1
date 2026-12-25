@@ -102,3 +102,9 @@ void __stdcall destroyNotify(void *obj)
 	}
 	bfmeFinishRV(0);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeFinishRV@@YAXH@Z=?ShowControlBar@@YAX_N@Z")
+#pragma comment(linker, "/alternatename:?dropB@ControlBar@@QAEXPAX@Z=?setControlBarSchemeByPlayer@ControlBar@@QAEXPAVPlayer@@@Z")
+#pragma comment(linker, "/alternatename:?dropA@ControlBar@@QAEXPAX@Z=?initSpecialPowershortcutBar@ControlBar@@QAEXPAVPlayer@@@Z")
+#pragma comment(linker, "/alternatename:?notify@PartitionManager@@QAEXXZ=?m@Gen_008f7420@@QAEXXZ")

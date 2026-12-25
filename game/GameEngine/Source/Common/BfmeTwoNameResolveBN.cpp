@@ -81,3 +81,10 @@ void BfmeResolverBN::bfmeResolveBN(void)
 	if (!m_bfmeOtherNameBN.bfmeEmptyBN())
 		m_bfmeSecondBN = ((BfmeOtherBN *)TheThingFactory)->bfmeLookupBN(m_bfmeOtherNameBN);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0StringBaseNarrowBN@@IAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??1StringBaseNarrowBN@@IAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeLookupBN@BfmeOtherBN@@QAEPAXABVAsciiStringBN@@@Z=?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeFindBN@BfmeRegistryBN@@QAEPAXVAsciiStringBN@@@Z=?findWeaponTemplate@WeaponStore@@QBEPBVWeaponTemplate@@VAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeRefreshBN@BfmeResolverBN@@QAEXXZ=?clear@Rva002DF360@@QAEXXZ")

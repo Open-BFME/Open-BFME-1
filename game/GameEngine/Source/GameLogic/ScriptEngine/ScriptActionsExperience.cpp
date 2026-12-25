@@ -158,3 +158,9 @@ void ScriptActions::doTeamSetExperiencePoints(
 	members->bfmeVisit(bfmeTeamSetExperiencePointsVisitor, (void *)points);
 	members->bfmeVisit(bfmeTeamRefreshExperienceVisitor, 0);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeTeamRefreshExperienceVisitor@@YAXPAVObject@@PAX@Z=?bfmeGoBHE@@YAHPAUBfmeOwnerBHE@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeTeamGiveExperienceLevelVisitor@@YAXPAVObject@@PAX@Z=?bfmeApplyBS@@YAHPAVBfmeAgentBS@@PAVBfmeInfoBS@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeTeamGiveExperiencePointsVisitor@@YAXPAVObject@@PAX@Z=?bfmeRva0037D120AddExperience@@YAHPAUBfmeObjectD120@@H@Z")
+#pragma comment(linker, "/alternatename:?bfmeTeamSetExperiencePointsVisitor@@YAXPAVObject@@PAX@Z=?bfmeRva0037D150Apply@@YAHPAUBfmeObjectD150@@H@Z")

@@ -409,3 +409,7 @@ struct Gen_00171740 { unsigned m(); };
 unsigned Gen_00171740::m() { return 0x01098234u; }
 struct Gen_00171890 { unsigned m(); };
 unsigned Gen_00171890::m() { return 0x01098384u; }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?m@T_00013e49@@QAEXXZ=?m@Gen_000946c0@@QAEDXZ")
+#pragma comment(linker, "/alternatename:?f_00881ef0@@YAXPAX@Z=??_V@YAXPAX@Z")

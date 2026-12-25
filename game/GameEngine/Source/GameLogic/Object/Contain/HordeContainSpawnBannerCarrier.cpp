@@ -299,3 +299,7 @@ void HordeContain::spawnBannerCarrier( void )
 	if( update )
 		m_1CC = update->m_moduleData->m_countdown;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?findTemplate@ThingFactory@@QAEPAVThingTemplate@@ABVAsciiString@@@Z=?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?copyStringAt240@Rva00235D20Host@@QAE?AVAsciiString@@XZ=?copyStringAt240@Rva00235D20Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")

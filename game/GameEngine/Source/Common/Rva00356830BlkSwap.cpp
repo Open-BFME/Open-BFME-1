@@ -85,3 +85,8 @@ void Rva003569D0Blk::swap(Rva003569D0Blk &other)
 	swapInt(m_18, other.m_18);
 	swapInt(m_1c, other.m_1c);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?swap@@YAXAAURva00356830Proxy14@@0@Z=??$swap@V?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_00351ed0_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_00351ed0_p12cd@@@_STL@@@2@@_STL@@@_STL@@YAXAAV?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_00351ed0_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_00351ed0_p12cd@@@_STL@@@2@@0@0@Z")
+#pragma comment(linker, "/alternatename:?swap@@YAXAAURva00356830Proxy8@@0@Z=??$swap@V?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_00351ea0_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_00351ea0_p12cd@@@_STL@@@2@@_STL@@@_STL@@YAXAAV?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_00351ea0_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_00351ea0_p12cd@@@_STL@@@2@@0@0@Z")
+#pragma comment(linker, "/alternatename:?swap@@YAXAAURva003569D0Proxy14@@0@Z=??$swap@V?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_00351f00_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_00351f00_p12cd@@@_STL@@@2@@_STL@@@_STL@@YAXAAV?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_00351f00_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_00351f00_p12cd@@@_STL@@@2@@0@0@Z")

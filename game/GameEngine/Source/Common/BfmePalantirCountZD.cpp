@@ -110,3 +110,10 @@ char bfmePalantirCountZD(int count, int total)
 
 	return 1;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0StringBaseNarrowZD@@IAE@PBD@Z=??0?$StringBase@D@@AAE@PBD@Z")
+#pragma comment(linker, "/alternatename:??1StringBaseNarrowZD@@IAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:??1StringBaseWideZD@@IAE@XZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeStoreZD@BfmePalantirZD@@QAEXABVAsciiStringZD@@ABVUnicodeStringZD@@@Z=?bfme_setAptText@WindowManager@@QAEXABVAsciiString@@ABVUnicodeString@@@Z")
+#pragma comment(linker, "/alternatename:?set@StringBaseWideZD@@QAEXPBGH@Z=?set@?$StringBase@G@@QAEXPBGH@Z")

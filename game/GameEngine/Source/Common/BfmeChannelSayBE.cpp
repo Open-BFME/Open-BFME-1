@@ -50,3 +50,8 @@ char BfmeChannelBE::bfmeSayBE(const UnicodeStringBE &text)
 
 	return sent;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0StringBaseWideBE@@IAE@ABV0@@Z=??0?$StringBase@G@@AAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??1StringBaseWideBE@@IAE@XZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeSendBE@@YAXHVUnicodeStringBE@@@Z=?GadgetComboBoxSetText@@YAXPAVGameWindow@@VUnicodeString@@@Z")

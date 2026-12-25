@@ -330,3 +330,8 @@ void ScriptActions::doUnitGuardArea(const AsciiString &unitName,
 		}
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?groupGuardObject@AIGroup@@QAEXPAVObject@@W4GuardMode@@W4CommandSourceType@@@Z=?groupGuardPosition@Open2Group1568A0@@QAEXPBUCoord3D@@W4GuardMode@1@W4CommandSourceType@1@@Z")
+#pragma comment(linker, "/alternatename:?groupGuardArea@AIGroup@@QAEXPAVPolygonTrigger@@W4GuardMode@@W4CommandSourceType@@@Z=?groupGuardPosition@Open2Group156960@@QAEXPBUCoord3D@@W4GuardMode@1@W4CommandSourceType@1@@Z")
+#pragma comment(linker, "/alternatename:?groupGuardAreaFromPosition@AIGroup@@QAEXPAVPolygonTrigger@@W4GuardMode@@W4CommandSourceType@@PBUCoord3D@@@Z=?groupBfmeCommand44@AIGroup@@QAEXPBVPolygonTrigger@@HW4CommandSourceType@@PBUCoord3D@@@Z")

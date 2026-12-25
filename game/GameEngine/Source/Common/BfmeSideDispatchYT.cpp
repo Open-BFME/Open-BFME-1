@@ -56,3 +56,9 @@ void Gen_0058ECA0::bfmeApplyYT(int unused)
 	if (entry != 0)
 		((BfmeRegistryYT *)TheControlBar)->bfmeUseYT(0, entry);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeUseYT@BfmeRegistryYT@@QAEXHPAX@Z=?rva004C1B60@ControlBar@@QAEXPAVGameWindow@@PAX@Z")
+#pragma comment(linker, "/alternatename:?bfmeFindYT@BfmeRegistryYT@@QAEPAXABVAsciiStringYT@@@Z=?findCommandButton@ControlBar@@QAEPBVCommandButton@@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:??0AsciiStringYT@@QAE@PBD@Z=??0?$StringBase@D@@AAE@PBD@Z")
+#pragma comment(linker, "/alternatename:??1AsciiStringYT@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

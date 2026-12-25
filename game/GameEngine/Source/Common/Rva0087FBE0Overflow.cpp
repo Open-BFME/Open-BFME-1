@@ -96,3 +96,8 @@ void BfmeVecBE::overflow(BfmeElemBE *pos, const BfmeElemBE &value,
 	_M_finish = newFinish;
 	_M_end_of_storage = newStart + length;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?clear@BfmeVecBE@@QAEXXZ=?bfmeDestroy@Gen_000FEAF0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?copyFrom@BfmeElemBE@@QAEXABU1@@Z=??0GeometryShape@@QAE@ABU0@@Z")
+#pragma comment(linker, "/alternatename:?bfmeAllocSmallBE@@YAPAXI@Z=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")

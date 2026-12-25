@@ -108,3 +108,9 @@ void BfmeAptScreenOnlineChat::_bfme_onBttnAccept( const char *name )
 	Rva00533EA0( m_friendsList );
 	Rva00534380();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?Rva0052E7B0@BfmeAptScreenOnlineChat@@QAEXPAVGameWindow@@@Z=?bfmeRemoveSavedIgnoreFromEntryE7B@@YGXPAVGameWindow@@@Z")
+#pragma comment(linker, "/alternatename:?Rva0052E5B0@BfmeAptScreenOnlineChat@@QAEXPAVGameWindow@@@Z=?bfmeSelectByNameE5B@@YGXH@Z")
+#pragma comment(linker, "/alternatename:?Rva0052E680@BfmeAptScreenOnlineChat@@QAEXPAVGameWindow@@@Z=?bfmeAddSavedIgnoreFromEntryE6B@@YGXPAVGameWindow@@@Z")
+#pragma comment(linker, "/alternatename:?Rva0052E4C0@BfmeAptScreenOnlineChat@@QAEXPAVGameWindow@@@Z=?bfmeSelectByNameEBA@@YGXH@Z")

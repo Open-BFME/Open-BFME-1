@@ -60,3 +60,9 @@ void BfmeResolverAS::resolveWeaponTemplate(void)
 
 	m_weaponTemplate = ((BfmeRegistryAS *)TheWeaponStore)->bfmeFindAS(m_weaponName);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0StringBaseNarrowAS@@IAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??1StringBaseNarrowAS@@IAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFindAS@BfmeRegistryAS@@QAEPAXVAsciiStringAS@@@Z=?findWeaponTemplate@WeaponStore@@QBEPBVWeaponTemplate@@VAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeRefreshAS@BfmeResolverAS@@QAEXXZ=?clear@Rva002DF360@@QAEXXZ")

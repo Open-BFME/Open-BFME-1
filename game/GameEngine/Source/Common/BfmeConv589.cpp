@@ -34,3 +34,7 @@ void BfmeThingCEF::bfmeGoCEF(BfmeOwnerCEF *owner)
 	bfmeOneCEF();
 	bfmeTwoCEF();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeTwoCEF@BfmeThingCEF@@QAEXXZ=?ambientAudio00088480@MapObject@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeAttachCEF@BfmeSubCEF@@QAEXPAUBfmeListCEF@@@Z=?set@?$StringBase@D@@QAEXABV1@@Z")

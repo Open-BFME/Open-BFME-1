@@ -64,3 +64,9 @@ void BfmeQ1086::bfmeGo1086A(void)
 		reinterpret_cast<BfmeC1086 *>(TheLuaScriptEngine)->bfmeDel1086(this);
 	m_bfme368 = 0;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeDel1086@BfmeC1086@@QAEXPAVBfmeQ1086@@@Z=?rva002E4180@Rva0012F060COwner@@QAEXPAVObject@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeDrop1086B@BfmeB1086@@QAEXPAH@Z=?m@Gen_009a25a0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeDrop1086A@BfmeA1086@@QAEXPAH@Z=?m@Gen_009f2670@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeClose1086@BfmeD1086@@QAEXXZ=?makeDirty@PartitionData@@QAEXXZ")

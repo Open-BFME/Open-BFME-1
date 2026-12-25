@@ -84,3 +84,7 @@ void Rva0024B7E0::dispatch(BfmeRvaB7E0Object *object, Bool flag)
 		((BfmeRvaB7E0Owner *)this)->finish(object, flag);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?notifyNotReady@BfmeRvaB7E0Manager@@QAEXPAX@Z=?m@Gen_009f2670@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?isReady@BfmeRvaB7E0AI@@QAE_NXZ=?isDrawableEffectivelyHidden@Drawable@@QBE_NXZ")

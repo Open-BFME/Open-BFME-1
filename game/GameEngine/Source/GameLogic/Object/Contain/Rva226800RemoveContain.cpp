@@ -239,3 +239,9 @@ void Rva226800RemoveContain::remove(Object *object, Bool exposeStealthUnits)
 }
 
 #undef NAMEKEY
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?setLayer@Rva226800LayerObject@@QAEXW4PathfindLayerEnum@@@Z=?setLayer@Object@@QAEXW4PathfindLayerEnum@@@Z")
+#pragma comment(linker, "/alternatename:?nameToKey@Rva226800NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z=?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z")
+#pragma comment(linker, "/alternatename:?getFinalOverride@Rva226800Overridable@@QAEPAV1@XZ=?getFinalOverride@Overridable@@QBEPBV1@XZ")
+#pragma comment(linker, "/alternatename:?setStatus@Rva226800StatusObject@@QAEXABV?$BitFlags@$0FG@@@_N@Z=?setStatus@Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z")

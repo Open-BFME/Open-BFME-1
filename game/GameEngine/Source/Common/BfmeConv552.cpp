@@ -34,3 +34,7 @@ void BfmeThingBXE::bfmeGoBXE()
 	node->m_bfmePayload.bfmeDtorBXE();
 	bfmeFreeBXE(node, 0x24);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeFreeBXE@@YAXPAXI@Z=?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z")
+#pragma comment(linker, "/alternatename:?bfmeDtorBXE@BfmePayloadBXE@@QAEXXZ=??1QueuedDownload@@QAE@XZ")

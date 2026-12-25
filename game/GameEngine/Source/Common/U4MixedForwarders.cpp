@@ -210,3 +210,8 @@ void U4Timer006038C0::start( unsigned int duration )
 		m_rate = 1.0f;
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?u4Widen005F5080@@YAXPAUU4Ret005F5080@@N@Z=??$_M_put_num@DV?$char_traits@D@_STL@@N@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@N@Z")
+#pragma comment(linker, "/alternatename:?u4Take005F79A0@@YAXPAUU4Ret005F79A0@@H@Z=??$_M_put_num@DV?$char_traits@D@_STL@@J@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@J@Z")
+#pragma comment(linker, "/alternatename:?u4FormatInt@@YAXPAVINI@@H@Z=??$_M_put_num@DV?$char_traits@D@_STL@@J@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@J@Z")

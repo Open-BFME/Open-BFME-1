@@ -250,3 +250,8 @@ void __cdecl parseAmbientAudioProperties_000B6030(Dict *properties, const Rva004
 		}
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?rva000874E0@Rva0041D290AudioInfo@@ABE_NXZ=?bfmeReady@Gen_000874E0@@QBEHXZ")
+#pragma comment(linker, "/alternatename:?getSound@Rva00416FA0Receiver@@QBEPBVRva000B6030Event@@H@Z=?getSound@ThingTemplate@@QBEPBVAudioEventRTS@@H@Z")
+#pragma comment(linker, "/alternatename:??0Rva0041D290AudioInfo@@QAE@ABV0@H@Z=?bfmeInitCJA@BfmeThingCJA@@QAEPAU1@PAX0@Z")

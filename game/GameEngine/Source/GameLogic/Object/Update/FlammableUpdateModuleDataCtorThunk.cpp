@@ -104,3 +104,8 @@ FlammableUpdateModuleData::FlammableUpdateModuleData()
 	m_height = 60.0f;
 	m_damageType = -1;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?releaseBuffer@RetailLayoutString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?erase@FlammableUpdateModuleDataMemberB@@AAEXPAX0@Z=?erase@?$vector@UGen_t_00294340_p8cd@@V?$allocator@UGen_t_00294340_p8cd@@@_STL@@@_STL@@QAEPAUGen_t_00294340_p8cd@@PAU3@0@Z")
+#pragma comment(linker, "/alternatename:??1FlammableUpdateModuleDataMemberB@@QAE@XZ=??1?$vector@UGen00294280@@V?$allocator@UGen00294280@@@_STL@@@_STL@@QAE@XZ")

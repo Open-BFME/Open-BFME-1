@@ -113,3 +113,7 @@ public:
 Pathfinder::~Pathfinder()
 {
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?f_00881eb0@@YAXPAX@Z=??3@YAXPAX@Z")
+#pragma comment(linker, "/alternatename:??1BfmePathfinderDtorObject@@QAE@XZ=??1?$_Rb_tree@UGen_t_000ef440_k4@@U1@U?$_Identity@UGen_t_000ef440_k4@@@_STL@@U?$less@UGen_t_000ef440_k4@@@3@V?$allocator@UGen_t_000ef440_k4@@@3@@_STL@@QAE@XZ")

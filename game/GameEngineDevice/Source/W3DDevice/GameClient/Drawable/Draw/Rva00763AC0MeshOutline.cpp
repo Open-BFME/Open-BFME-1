@@ -274,3 +274,7 @@ Gen00375590EntryStorage *Rva00763AC0::rva00763AC0(RenderObjClass *mesh, float *h
 		mesh->Release_Ref();
 	return 0;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0Gen00375590EntryStorage@@QAE@H@Z=??0BfmeOwnVVB@@QAE@PAX@Z")
+#pragma comment(linker, "/alternatename:?rva007629F0@Rva0077B3F0@@QAEXAAVMatrix3D@@@Z=?adjust@AttachmentTransform007629F0@@QAEXAAVMatrix3D@@@Z")

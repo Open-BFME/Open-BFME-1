@@ -571,3 +571,7 @@ void LANAPI::handleSetAccept( LANMessage *msg, BfmeNetAddress *sender )
 		}
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?isHuman@BfmeGameSlot@@QBE_NXZ=?isHuman@GameSlot@@QBE_NXZ")
+#pragma comment(linker, "/alternatename:?getSlot@BfmeGameInfo@@QAEPAVBfmeGameSlot@@H@Z=?getSlot@GameInfo@@QAEPAVGameSlot@@H@Z")

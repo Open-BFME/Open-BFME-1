@@ -516,3 +516,8 @@ Object *HordeContain::rva00245BF0(Object *object, const Object *source, bool fla
 	combined->m_horde.slot44(created->m_objectUpgradesCompleted, false);
 	return created;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?findTemplate@ThingFactory@@QAEPAVThingTemplate@@ABVAsciiString@@@Z=?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?getFinalOverride@ThingTemplate@@QAEPAV1@XZ=?getFinalOverride@Overridable@@QBEPBV1@XZ")
+#pragma comment(linker, "/alternatename:?rva00245B20@Rva00245B20Owner@@QAEXPAVObject@@H_N1@Z=?rva00245b20@BfmeHordeContainOwner@@QAEXPAVObject@@H_NH@Z")

@@ -39,3 +39,7 @@ private:
 UserPreferencesBodyShim::~UserPreferencesBodyShim()
 {
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1UserPreferencesMap@@QAE@XZ=??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_00080340_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00080340_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00080340_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1UserPreferencesFilename@@QAE@XZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")

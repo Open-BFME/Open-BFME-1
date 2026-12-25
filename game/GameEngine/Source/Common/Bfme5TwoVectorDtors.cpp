@@ -127,3 +127,8 @@ private:
 Gen_0039C060::~Gen_0039C060(void)
 {
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1BfmeBaseZ@@QAE@XZ=??1?$vector@UGen000E5300@@V?$allocator@UGen000E5300@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1BfmeTailQ@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:??1BfmeTailP@@QAE@XZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")

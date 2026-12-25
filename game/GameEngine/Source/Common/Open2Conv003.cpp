@@ -150,3 +150,10 @@ char Rva006A2FD0::handle( void *key )
 	}
 	return deliver( key, id );
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1Gen009DB400@@QAE@XZ=??1LockClass@MutexClass@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?deliver@Rva006A2FD0@@QAEDPAXI@Z=?bfmeSend1007@BfmeB1007@@QAEDHPAX@Z")
+#pragma comment(linker, "/alternatename:?getID@Open26A2FD0Drawable@@QAEIXZ=?getID@Drawable@@QBE?AW4DrawableID@@XZ")
+#pragma comment(linker, "/alternatename:?find@Open26A2FD0Logic@@QAEPAVOpen26A2FD0Object@@PAX@Z=?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")
+#pragma comment(linker, "/alternatename:?close@Open2LiveHandle@@QAEXXZ=?Stop@ThreadClass@@QAEXXZ")

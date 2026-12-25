@@ -224,3 +224,10 @@ void BuddyThreadClass::requestCallback(GPConnection *connection,
 
 	TheGameSpyBuddyMessageQueue->addResponse(response);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?gpGetBuddyStatus@@YAXPAVGPConnection@@HPAUGPBuddyStatus@@@Z=_gpGetBuddyStatus")
+#pragma comment(linker, "/alternatename:?gpGetInfo@@YAXPAVGPConnection@@HHHP6AX0PAX1@Z1@Z=_gpGetInfo")
+#pragma comment(linker, "/alternatename:?getInfoResponseForStatus@@YAXPAVGPConnection@@PAUGPGetInfoResponseArg@@PAX@Z=?bfmeCopyRecAgain@@YAXHPBVBfmeRecOA@@PAVBfmeRecOB@@@Z")
+#pragma comment(linker, "/alternatename:?MultiByteToWideCharSingleLine@@YA?AV?$basic_string@GU?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@PBD@Z=?MultiByteToWideCharSingleLine@@YA?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@PBD@Z")
+#pragma comment(linker, "/alternatename:?getInfoResponseForRequest@@YAXPAVGPConnection@@PAUGPGetInfoResponseArg@@PAX@Z=?bfmeCopyRec@@YAXHPBVBfmeRecOA@@PAVBfmeRecOB@@@Z")

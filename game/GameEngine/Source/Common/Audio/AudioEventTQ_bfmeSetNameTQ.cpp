@@ -52,3 +52,8 @@ void AudioEventTQ::bfmeSetNameTQ(BfmeStrTQ name)
 		currentName.bfmeSetTQ(name);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1BfmeStrTQ@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeSetTQ@BfmeStrTQ@@QAEXABV1@@Z=?set@?$StringBase@D@@QAEXABV1@@Z")
+#pragma comment(linker, "/alternatename:?bfmeDiffersTQ@BfmeStrTQ@@QBEHABV1@@Z=?compare@?$StringBase@D@@QBEHABV1@@Z")

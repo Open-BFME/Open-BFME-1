@@ -180,3 +180,6 @@ Rva00359530StringRecordTable::Rva00359530StringRecordTable(const Rva00359530Stri
         throw;
     }
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??$_Construct@URva0035B130Element@_STL@@@_STL@@YAXPAURva0035B130Element@0@ABU10@@Z=?Open2Construct3550F0@@YAXPAVOpen2Rec3550F0@@ABV1@@Z")

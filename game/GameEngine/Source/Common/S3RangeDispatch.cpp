@@ -77,3 +77,8 @@ void bfmeRunRange_00575A50(BfmeRangeValue *first, BfmeRangeValue *last, BfmeRang
 
 	bfmeDispatchC(first, 0, last - first, third, fourth, fifth);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeDispatchA@@YAXPAUBfmeRangeValue@@HHPAX11@Z=?GenAdjust00260D80@@YAXPAUGen8ByteElement@@HHU1@P6A_NABU1@2@Z@Z")
+#pragma comment(linker, "/alternatename:?bfmeDispatchB@@YAXPAUBfmeRangeValue@@HHPAX11@Z=??$__adjust_heap@PAUStringLookUp@@HU1@UStringLookUpCompare00437D80@@@_STL@@YAXPAUStringLookUp@@HHU1@UStringLookUpCompare00437D80@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeDispatchC@@YAXPAUBfmeRangeValue@@HHPAX11@Z=??$__adjust_heap@PAUS4SortElem8@@HU1@US4Cmp00575AA0@@@_STL@@YAXPAUS4SortElem8@@HHU1@US4Cmp00575AA0@@@Z")

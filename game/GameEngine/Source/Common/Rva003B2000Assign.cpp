@@ -48,3 +48,7 @@ Rva003B2000 &Rva003B2000::operator=(const Rva003B2000 &other)
 	m_22 = other.m_22;
 	return *this;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??4Rva0036CA00Str@@QAEAAV0@ABV0@@Z=?set@?$StringBase@D@@QAEXABV1@@Z")
+#pragma comment(linker, "/alternatename:??4Rva0076F980Mid@@QAEAAV0@ABV0@@Z=??4?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")

@@ -121,3 +121,7 @@ void BfmeHostBB::bfmeSaveBB(BfmeAgentBB *ag)
 		bfmeXferVecBB(ag, &m_bfmeBeginBB);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:_bfmeXferVecBB=?xferCoord3DVector@@YAPAVXfer@@PAV1@PAV?$vector@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@@Z")
+#pragma comment(linker, "/alternatename:_bfmeCopyBB=??$__copy@PAUCoord3D@@PAU1@H@_STL@@YAPAUCoord3D@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z")

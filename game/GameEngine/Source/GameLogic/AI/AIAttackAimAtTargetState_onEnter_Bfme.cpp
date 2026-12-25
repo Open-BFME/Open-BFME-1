@@ -350,3 +350,8 @@ StateReturnType AIAttackAimAtTargetState::onEnter()
 
 // Retail calls this body through its incremental-link thunk.
 #pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?stateReturn@Gen00039BD5@@QAE?AW4StateReturnType@@H@Z=?stateReturn@Gen00039BD5@@QAE?AW4StateReturnType@@_N@Z")
+#pragma comment(linker, "/alternatename:?isLeechRangeWeapon@BfmeOutOfWeaponRangeTemplate@@QBE_NXZ=?get@Rva001E1770ByteField@@QBEEXZ")
+#pragma comment(linker, "/alternatename:?isContactWeapon@BfmeOutOfWeaponRangeTemplate@@QBE_NXZ=?m@Gen_001e1760@@QAE_NXZ")

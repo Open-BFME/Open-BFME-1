@@ -175,3 +175,7 @@ char __stdcall bfmeGo923G(void *a, void *b)
 	o->m_bfmeFlag = 1;
 	return 1;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeFree923F@@YGXPAXH@Z=?notifyHilight@Rva003C8340@@QAEXPAVRva003C8340Item@@_N@Z")
+#pragma comment(linker, "/alternatename:?bfmeFind923G@@YGPAUBfmeObj923G@@PAX@Z=?rva003C8A50@LivingWorldRegionManager@@QAEPAVLivingWorldRegion@@ABVAsciiString@@@Z")

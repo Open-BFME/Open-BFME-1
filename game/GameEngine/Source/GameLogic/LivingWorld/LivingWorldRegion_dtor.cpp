@@ -90,3 +90,8 @@ LivingWorldRegion::~LivingWorldRegion()
 	}
 	m_ptrEC = 0;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1Gen_dtor_0061a440@@UAE@XZ=??1Gen_00619F60@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Gen_uwm_0004178b@@QAE@XZ=??1Rva0061A5F0@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Gen_uwm_00023a7e@@QAE@XZ=??1?$vector@UGen0061A200@@V?$allocator@UGen0061A200@@@_STL@@@_STL@@QAE@XZ")

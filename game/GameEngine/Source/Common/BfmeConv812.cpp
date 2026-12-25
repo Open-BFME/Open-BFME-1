@@ -144,3 +144,11 @@ void BfmeThingEHDa::bfmeGoEHDb()
 		n->bfmeRunEHDb();
 }
 
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeGetEHA@BfmeObjEHA@@QAEPAUBfmeSubEHA@@XZ=?winGetUserData@GameWindow@@QAEPAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFreeEHB@@YAXPAXI@Z=?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z")
+#pragma comment(linker, "/alternatename:?bfmeDtorEHBa@BfmeSubEHBa@@QAEXXZ=?invoke@Rva0042B6F0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeDtorEHBb@BfmeSubEHBb@@QAEXXZ=??1?$pair@$$CBUGen_t_0045f300_k4@@UGen_t_0045f300_p12cd@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?bfmeRunEHDa@BfmeNodeEHD@@QAEXXZ=?broadcast@Rva00414140@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeRunEHDb@BfmeNodeEHD@@QAEXXZ=?broadcast@Rva00414170@@QAEXXZ")

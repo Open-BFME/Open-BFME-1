@@ -45,3 +45,6 @@ void BfmeThingFW::bfmeXferFW(BfmeXferFW *xfer)
 	xfer->bfmeEndFW();
 	sub->bfmeApplyFW(sub->m_bfmeFirstFW, sub->m_bfmeSecondFW);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeHelperFW@@YAXPAVBfmeXferFW@@PAVBfmeSubFW@@@Z=?xferAsciiStringVector@@YAPAVXfer@@PAV1@PAV?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@Z")

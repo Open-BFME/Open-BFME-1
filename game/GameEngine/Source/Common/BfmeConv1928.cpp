@@ -121,3 +121,7 @@ void BfmeSinkCS::bfmeWriteCS(void *first, const BFMERetailAsciiString &text, voi
 		}
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeGetID@BfmeDrawableWithID@@QAEIXZ=?getID@Drawable@@QBE?AW4DrawableID@@XZ")
+#pragma comment(linker, "/alternatename:?releaseBufferCS@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

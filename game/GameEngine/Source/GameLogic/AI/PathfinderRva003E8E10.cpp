@@ -673,3 +673,8 @@ Bool Pathfinder::rva003E8E10(Object *unit, const Weapon *weapon, const Locomotor
 	}
 	return false;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?rva003DF580@Pathfinder@@QAE_NPAVObject@@HHW4PathfindLayerEnum@@H_NPAPAXH@Z=?rva003DF580@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_NPAH2@Z")
+#pragma comment(linker, "/alternatename:?adjust@VectorAdjust003E3B20@@QAEXPAUObject003E3B20@@0PAUCoord3D@@@Z=?adjust@VectorAdjust003E3B20@@QAEXPAUObject003E3B20@@0PAVCoord3D@@@Z")
+#pragma comment(linker, "/alternatename:?get@Rva00005EE3ThingDirectionIlt@@QBEXAAUCoord3D@@@Z=?getUnitDirectionVector2D@Thing@@QBEXAAUCoord3D@@@Z")

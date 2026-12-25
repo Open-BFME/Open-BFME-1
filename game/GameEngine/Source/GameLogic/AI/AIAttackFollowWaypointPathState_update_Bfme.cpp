@@ -234,3 +234,7 @@ StateReturnType AIAttackFollowWaypointPathState::update()
 
 	return AIFollowWaypointPathState::bfmeUpdate1888B0();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?computeGoal@AIFollowWaypointPathState@@QAEX_N@Z=?computeGoal@AIFollowWaypointPathState@@IAEX_N@Z")
+#pragma comment(linker, "/alternatename:?bfmeUpdate1888B0@AIFollowWaypointPathState@@QAE?AW4StateReturnType@@XZ=?update@AIFollowWaypointPathState@@UAE?AW4StateReturnType@@XZ")

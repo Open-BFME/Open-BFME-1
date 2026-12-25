@@ -139,3 +139,7 @@ void vector<Type, Allocator>::_M_insert_overflow(
 
 template class vector<tConnInfoStruct, allocator<tConnInfoStruct> >;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?BfmeConnInfoUninitializedFillN@_STL@@YAPAUtConnInfoStruct@@PAU2@IABU2@ABU__false_type@1@@Z=??$__uninitialized_fill_n@PAUtConnInfoStruct@@IU1@@_STL@@YAPAUtConnInfoStruct@@PAU1@IABU1@ABU__false_type@0@@Z")
+#pragma comment(linker, "/alternatename:?BfmeConnInfoUninitializedCopy@_STL@@YAPAUtConnInfoStruct@@PAU2@00ABU__false_type@1@@Z=??$__uninitialized_copy@PAUtConnInfoStruct@@PAU1@@_STL@@YAPAUtConnInfoStruct@@PAU1@00ABU__false_type@0@@Z")

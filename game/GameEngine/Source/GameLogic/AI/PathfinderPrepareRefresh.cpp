@@ -70,3 +70,7 @@ void Pathfinder::bfmePrepareRefresh(void)
 	m_bfmeDirtyA = 0;
 	m_bfmeDirtyB = 0;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?releaseCell@Pathfinder@@QAEXPAVPathfindCell@@H@Z=?rva003F8820@Pathfinder@@QAEXPAVBridge@@_N@Z")
+#pragma comment(linker, "/alternatename:?bfmeNotifyBridge@PathfindLayer@@AAEXXZ=?classifyCells@PathfindLayer@@QAEXXZ")

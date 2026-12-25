@@ -68,3 +68,6 @@ void Player::applyBattlePlanBonusesForPlayerObjects(const BattlePlanBonuses *bon
 
 	iterateObjects(localApplyBattlePlanBonusesToObject, (void *)bonus);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?localApplyBattlePlanBonusesToObject@@YAXPAVObject@@PAX@Z=?localApplyBattlePlanBonusesToObject@@YAHPAVObject@@PAX@Z")

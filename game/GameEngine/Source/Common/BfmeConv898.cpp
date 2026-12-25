@@ -127,3 +127,9 @@ void __stdcall bfmeGoGI(void *a, void *b)
 			s->bfmeUseGI(b);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeTwoGE@BfmeThingGE@@QAEXPAUBfmeSubGE@@PAH1@Z=?bfmeRelinkEAT@BfmeNodeEAT@Rva0035E510@@QAEXPAV12@PAH1@Z")
+#pragma comment(linker, "/alternatename:?bfmeOneGE@BfmeThingGE@@QAEXPAUBfmeSubGE@@PAH1@Z=?bfmeLinkEAT@BfmeNodeEAT@Rva0035E510@@QAEXPAV12@PAH1@Z")
+#pragma comment(linker, "/alternatename:?bfmeOneGH@BfmeResGH@@QAEXPAX0@Z=?setSize@Shadow@@QAEXMM@Z")
+#pragma comment(linker, "/alternatename:?bfmeUseGI@BfmeSubGI@@QAEXPAX@Z=?enableAmbientSoundFromScript@Drawable@@QAEX_N@Z")

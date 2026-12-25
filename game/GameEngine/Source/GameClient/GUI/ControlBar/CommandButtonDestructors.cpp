@@ -125,3 +125,7 @@ private:
 CommandButton::~CommandButton()
 {
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1Rva000658A0Elem@@QAE@XZ=??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Rva0049B890Elem@@QAE@XZ=??1?$vector@UGen0049B890@@V?$allocator@UGen0049B890@@@_STL@@@_STL@@QAE@XZ")

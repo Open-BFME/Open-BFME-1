@@ -34,3 +34,7 @@ void BfmeAptScreenOnlineHome::bfmeOnInitMessageGadget(
 		}
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeBindOnlineHomeMessageGadget@@YAXPAVGameWindow@@H@Z=?bfmeGo924A@@YAXPAVBfmeKeyLC@@D@Z")
+#pragma comment(linker, "/alternatename:?bfmePrepareOnlineHomeGadget@@YAXPAVGameWindow@@@Z=?GadgetListBoxReset@@YAXPAVGameWindow@@@Z")

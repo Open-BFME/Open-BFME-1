@@ -60,3 +60,7 @@ void Rva226790InsertAndCount::insert(Rva226790Object *object)
 	if ((value->flags & 2) != 0)
 		++flaggedCount;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?getFinalOverride@Rva226790Template@@QAEPAV1@XZ=?getFinalOverride@Overridable@@QBEPBV1@XZ")
+#pragma comment(linker, "/alternatename:?bfmeAlloc1046@@YAPAXH@Z=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")

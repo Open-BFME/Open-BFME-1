@@ -296,3 +296,10 @@ Object *AIUpdateInterface::checkForCrateToPickup(void)
 
 	return 0;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeLookupC@@YAHPAX@Z=?getSingleBitFromName@?$BitFlags@$0L@@@SAHPBD@Z")
+#pragma comment(linker, "/alternatename:?bfmeFinish@Gen_0015BCB0@@AAEHXZ=?onEnter@AIPickUpCrateState@@UAE?AW4StateReturnType@@XZ")
+#pragma comment(linker, "/alternatename:?bfmeFind@BfmeFinder@@QAEPAXXZ=?checkForCrateToPickup@AIUpdateInterface@@QAEPAVObject@@XZ")
+#pragma comment(linker, "/alternatename:?bfmeFinish@Gen_00189D00@@AAEHXZ=?onEnter@AIPickUpCrateState@@UAE?AW4StateReturnType@@XZ")
+#pragma comment(linker, "/alternatename:?bfmeFinish@Gen_002BC050@@AAEHXZ=?onEnter@AIPickUpCrateState@@UAE?AW4StateReturnType@@XZ")

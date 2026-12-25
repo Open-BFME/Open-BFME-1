@@ -163,3 +163,9 @@ Gen_0049A4B0::~Gen_0049A4B0(void)
 Gen_00619F60::~Gen_00619F60(void)
 {
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1BfmeDtorBase_00077560@@QAE@XZ=??1SubsystemInterface@@UAE@XZ")
+#pragma comment(linker, "/alternatename:??1BfmeDtorBase_0049A4B0@@QAE@XZ=??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?bfmeStart@BfmeVecMember@@QAEXPAX0PAPAX@Z=??$_M_initialize_aux@H@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXHHABU__true_type@1@@Z")
+#pragma comment(linker, "/alternatename:??1BfmeDtorBase_00619F60@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

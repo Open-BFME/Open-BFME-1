@@ -327,3 +327,20 @@ W3DScriptedModelDrawModuleData::W3DScriptedModelDrawModuleData()
 	m_d20 = 0x60;
 	m_b40 = 0;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?set@RetailLayoutString@@QAEXPBDH@Z=?set@?$StringBase@D@@QAEXPBDH@Z")
+#pragma comment(linker, "/alternatename:??0Rva0077CC10Element@@QAE@ABU0@@Z=??0Gen_t_00776240_p128pod@@QAE@ABU0@@Z")
+#pragma comment(linker, "/alternatename:??1Rva0077CDE0Opaque2@@QAE@XZ=??1?$vector@UGen0002306F@@V?$allocator@UGen0002306F@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Rva0077CDE0Vec3@@QAE@XZ=??1?$vector@UGen0004A1C4@@V?$allocator@UGen0004A1C4@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??0Rva0077CDE0ArrElem@@QAE@XZ=??0BfmeList950B@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Rva0077CDE0Opaque8@@QAE@XZ=??1?$vector@UGen00770440@@V?$allocator@UGen00770440@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Rva0077CDE0Elem6@@QAE@XZ=??1?$vector@URva00779CF0Element@@V?$allocator@URva00779CF0Element@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Rva0077CDE0Elem5@@QAE@XZ=??1?$vector@UGen0002A8BA@@V?$allocator@UGen0002A8BA@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Rva0077CDE0Opaque4@@QAE@XZ=??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Rva0077CDE0Opaque1@@QAE@XZ=??1?$vector@URva0077AD90Element@@V?$allocator@URva0077AD90Element@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Rva0077CC10Element@@QAE@XZ=??1Gen_t_00776240_p128pod@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?InsertOverflow@Rva0077CDE0Vec3@@QAEXPAURva0077CC10Element@@ABU2@PBXI_N@Z=?_M_insert_overflow@?$vector@URva0077CC10Element@@V?$allocator@URva0077CC10Element@@@_STL@@@_STL@@IAEXPAURva0077CC10Element@@ABU3@ABU__false_type@2@I_N@Z")
+#pragma comment(linker, "/alternatename:??0Rva0077CC10Element@@QAE@XZ=??0Gen_t_00776240_p128pod@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?Set@Rva0077CDE0Elem6@@QAEXII@Z=?erase@?$vector@URva007701C0Element@@V?$allocator@URva007701C0Element@@@_STL@@@_STL@@QAEPAURva007701C0Element@@PAU3@0@Z")
+#pragma comment(linker, "/alternatename:?Set@Rva0077CDE0Elem5@@QAEXII@Z=?erase@?$vector@UGen_dtor_0002a8bab@@V?$allocator@UGen_dtor_0002a8bab@@@_STL@@@_STL@@QAEPAUGen_dtor_0002a8bab@@PAU3@0@Z")

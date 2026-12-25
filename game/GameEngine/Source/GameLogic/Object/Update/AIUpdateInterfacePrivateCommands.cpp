@@ -1032,3 +1032,8 @@ Bool AIUpdateInterface::bfmeCurrentWeaponTemplateFlag4() const
 		return weapon->getTemplate()->m_bit4;
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?setCurrentVictim@AIUpdateInterface@@IAEXPBVObject@@@Z=?setCurrentVictim@AIUpdateInterface@@QAEXPBVObject@@@Z")
+#pragma comment(linker, "/alternatename:?getPosition@Object@@QBE?AUCoord3D@@XZ=?bfmeGet1263@BfmeA1263@@QAEXPAUBfmeVec1263@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeAskCLE@BfmeSubCLE@@QAEPAVBfmeXCLE@@H@Z=?find@AssistedTargetingObjectShim@@QAEPAXH@Z")

@@ -70,3 +70,7 @@ void Q1Receiver0134FAAC::m009F19E0(int source)
 	}
 	this->refresh();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeStepBVA@BfmeThingBVA@@QAEXPAV1@@Z=??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_00135df0_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00135df0_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00135df0_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z")
+#pragma comment(linker, "/alternatename:?refresh@Q1Receiver0134FAAC@@QAEXXZ=?UpdateActiveAssets@AssetManagerImpl@@QAEXXZ")

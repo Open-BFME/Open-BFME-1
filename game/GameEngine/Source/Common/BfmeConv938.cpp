@@ -71,3 +71,8 @@ void __fastcall bfmeGo938H(BfmeThing938H *t)
 	if (t)
 		t->bfmeVirt938H(1);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeCall938D@@YAXPAD0@Z=?loadSubsystemFiles@INI@@SA_NPBDPAX@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall938C@@YAXHHH@Z=?showAptSaveLoad@@YAXPAXHD@Z")
+#pragma comment(linker, "/alternatename:?g_bfme938FnD@@3PADA=?parseAnim2DDefinition@INI@@SAXPAV1@@Z")

@@ -170,3 +170,10 @@ void __stdcall doModifyBuildableStatus(void *key, void *param2)
 		((BfmeMgr089 *)TheGameLogic)->send(obj, param2);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?registerObj@BfmeMgrF1D@@QAEPAXPAX@Z=?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?send@BfmeSub2B8_112@@QAEXPAXH@Z=?rva00592130@AptPalantirHeroSelector@@QAEXABVAsciiString@@H@Z")
+#pragma comment(linker, "/alternatename:?bfmeHelperB20@@YAXPAX0@Z=?helper@Rva002EFB20@@YAXPAX_N@Z")
+#pragma comment(linker, "/alternatename:?sendCode@BfmeObjF3E@@QAEXHPAX@Z=?setScriptStatus@Object@@QAEXW4ObjectScriptStatusBit@@_N@Z")
+#pragma comment(linker, "/alternatename:?send@BfmeMgr089@@QAEXPAX0@Z=?setBuildableStatusOverride@GameLogic@@QAEXPBVThingTemplate@@W4BuildableStatus@@@Z")

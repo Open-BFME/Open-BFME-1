@@ -226,3 +226,7 @@ void AptPalantirStore::rva00591b60()
 	if ( !notEmpty.byte )
 		m_value00 = 0;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?_bfme_removeNamedAptGadget@WindowManager@@QAEXABVAsciiString@@@Z=?invoke@Rva0046B2A0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?nodeDeallocate@_STL@@YAXPAXI@Z=?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z")

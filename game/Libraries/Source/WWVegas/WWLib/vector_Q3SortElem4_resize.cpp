@@ -82,3 +82,7 @@ template void vector<Q3SortElem4, allocator<Q3SortElem4> >::resize(
 	unsigned int, Q3SortElem4);
 
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@UQ3SortElem4@@V?$allocator@UQ3SortElem4@@@_STL@@@_STL@@QAEXPAUQ3SortElem4@@IABU3@@Z=?_M_fill_insert@?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAEXPAVAsciiString@@IABV3@@Z")
+#pragma comment(linker, "/alternatename:?erase@?$vector@UQ3SortElem4@@V?$allocator@UQ3SortElem4@@@_STL@@@_STL@@QAEPAUQ3SortElem4@@PAU3@0@Z=?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z")

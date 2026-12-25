@@ -422,3 +422,7 @@ void W3DGadgetPushButtonDraw(GameWindow *window, WinInstanceData *instData)
 				(Real)(size.y + 2), 1.0f, pData->colorBorder);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?j_000327a4@@YAXPAVGameWindow@@PAVWinInstanceData@@PAUPushButtonData@@@Z=?DrawNumber00794B70@@YAXPAVGameWindow@@PAVWinInstanceData@@PAUPushButtonData@@@Z")
+#pragma comment(linker, "/alternatename:?drawRemainingRectClock@Display@@QAEXMMMMMH@Z=?bfmeRun@Gen_00793CD0@@QAEXPAX00000@Z")

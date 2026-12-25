@@ -121,3 +121,12 @@ void BfmeThing935H::bfmeGo935H()
 	if (bits & 0x2000)
 		o->bfmeTail935H();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeCall935A@BfmeGlob935A@@QAEXXZ=?Rva006B61C0Pump@MilesAudioManager@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeTail935B@BfmeSub935B@@QAEDXZ=?isLocalPlayer@LANGameSlot@@QBE_NXZ")
+#pragma comment(linker, "/alternatename:?bfmeTail935C@@YAXXZ=?lanUpdateSlotList004CAF70@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCall935E@BfmeSub935E@@QAEXPAX@Z=??$_M_find@VAsciiString@@@?$hashtable@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@1@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall935F@BfmeSub935F@@QAEXPAPAX@Z=?erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_00625fe0_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00625fe0_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00625fe0_p12cd@@@_STL@@@2@@_STL@@QAEIABH@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall935G@@YGXPAXHHH@Z=?rva006B9500@AudioManager@@QAEIPBVAudioEventRTS@@HHH@Z")
+#pragma comment(linker, "/alternatename:?bfmeTail935H@BfmeObj935H@@QAEXXZ=?bfmeApplyVLN@BfmeOwnVLN@@QAEPAV1@XZ")

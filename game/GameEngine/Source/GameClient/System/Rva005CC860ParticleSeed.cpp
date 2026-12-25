@@ -135,3 +135,7 @@ void Rva005CC860Particle::seed(BfmeSeedTarget *target)
     Rva005CC860Id value = field7C ? field7C->readSeedField() : Rva005CC860Invalid;
     bfmeHandOver_0000240A(target, &value);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?Make00001B18@@YAPAVGen00001B18@@XZ=?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")
+#pragma comment(linker, "/alternatename:?bfmeHandOver_0000240A@@YAXPAVBfmeSeedTarget@@PAX@Z=?Rva0010C2E0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")

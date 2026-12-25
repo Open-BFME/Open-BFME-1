@@ -310,3 +310,7 @@ void LuaScriptEngine::rva002E9680ParseModelConditionEvent(BfmeLexEAN *parser)
 	if (((XmlNameSlotList *)parser)->rva0035EE70() == 2)
 		((XmlNameSlotList *)parser)->rva0035EE70();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?parse@Rva002E7E00Owner@@QAEXVAsciiString@@@Z=?parse@Rva002E7E00Owner@@QAEXV?$StringBase@D@@@Z")
+#pragma comment(linker, "/alternatename:?getTailEAN@BfmeLexEAN@@QAEPADXZ=?m@Gen_0035ef40@@QAEHXZ")

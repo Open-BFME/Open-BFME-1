@@ -572,3 +572,6 @@ void VictoryConditions::reset( void )
 		: VICTORY_NOBUILDINGS;
 	hideEndGame();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?unidentified_00012eea@PlayerShim@@QBE_NXZ=?isPlayerDead@Player@@QBE_NXZ")

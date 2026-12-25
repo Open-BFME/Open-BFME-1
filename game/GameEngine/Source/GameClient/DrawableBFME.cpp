@@ -569,3 +569,8 @@ int Drawable::bfmeVisibilityGate()
 failure:
 	return 0;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?startAmbientSound@Drawable@@AAEX_N@Z=?tail@Gen_00417cb0@@QAEXPAX@Z")
+#pragma comment(linker, "/alternatename:?replaceModelConditionState@Drawable@@QAEXABVModelConditionFlags@@_NI@Z=?replaceModelConditionState@Drawable@@QAEXABVModelConditionFlags@@II@Z")
+#pragma comment(linker, "/alternatename:?bfmeFindTargetGate@@YAPAVBfmeTargetGateModule@@PBVObject@@@Z=?rva002B21E0FindWallUpgradeUpdate@@YAPAVModule@@PBVObject@@@Z")

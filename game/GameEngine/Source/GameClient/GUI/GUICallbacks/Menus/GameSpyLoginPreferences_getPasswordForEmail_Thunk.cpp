@@ -89,3 +89,7 @@ AsciiString GameSpyLoginPreferences::getPasswordForEmail(AsciiString email)
 		return AsciiString::TheEmptyString;
 	return m_emailPasswordMap[email];
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??APassMap@@QAEAAVAsciiString@@ABV1@@Z=??A?$map@VAsciiString@@V1@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAVAsciiString@@ABV2@@Z")
+#pragma comment(linker, "/alternatename:?find@PassMap@@QAEPAUPassMapNode@@ABVAsciiString@@@Z=??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva00080600Value@@URva00080600KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva00080600Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva00080600Value@@@1@ABVAsciiString@@@Z")

@@ -62,3 +62,7 @@ namespace _STL
 		m_finish = destination;
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0?$_Vector_base@VGen_00193D50@@V?$allocator@VGen_00193D50@@@_STL@@@_STL@@QAE@IABV?$allocator@VGen_00193D50@@@1@@Z=??0Gen_001938A0@@QAE@IPAX@Z")
+#pragma comment(linker, "/alternatename:?get_allocator@?$vector@VGen_00193D50@@V?$allocator@VGen_00193D50@@@_STL@@@_STL@@QBE?AV?$allocator@VGen_00193D50@@@2@XZ=?m@Gen_00192470@@QAEHH@Z")

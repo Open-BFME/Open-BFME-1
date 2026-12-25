@@ -127,3 +127,8 @@ void BfmeHostCW::rva0033C120(const char *name)
 		}
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?releaseBuffer@BfmeStrERD@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFindERD@BfmeMgrERD@@QAEPAVBfmeTmplERD@@ABVBfmeStrERD@@@Z=?findTemplate@ParticleSystemManager@@QBEPAVParticleSystemTemplate@@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:??0BfmeStrERD@@QAE@PBD@Z=??0?$StringBase@D@@AAE@PBD@Z")

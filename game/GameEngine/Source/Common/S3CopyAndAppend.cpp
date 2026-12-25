@@ -250,3 +250,10 @@ void Gen_004492A0::bfmeAppend(void *source)
 	following->m_bfmePrev = node;
 	position->m_bfmeNext = node;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0BfmeSubB@@QAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:?bfmeConstructA@@YAXPAUBfmeAppendValue@@PAX@Z=?Open2Construct14BBC0@@YAXPAVOpen2Rec14BBC0@@ABV1@@Z")
+#pragma comment(linker, "/alternatename:?bfmeConstructB@@YAXPAUBfmeAppendValue@@PAX@Z=??$_Construct@U?$pair@$$CBUGen_t_0033bc30_k4@@UGen_t_0033bc30_p4pod@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBUGen_t_0033bc30_k4@@UGen_t_0033bc30_p4pod@@@0@ABU10@@Z")
+#pragma comment(linker, "/alternatename:?bfmeConstructC@@YAXPAUBfmeAppendValue@@PAX@Z=??$_Construct@U?$pair@$$CBUGen_t_00439450_k4@@UGen_t_00439450_p12cd@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBUGen_t_00439450_k4@@UGen_t_00439450_p12cd@@@0@ABU10@@Z")
+#pragma comment(linker, "/alternatename:?bfmeConstructD@@YAXPAUBfmeAppendValue@@PAX@Z=??$_Construct@U?$pair@$$CBHUGen_t_00442b90_p12cd@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBHUGen_t_00442b90_p12cd@@@0@ABU10@@Z")

@@ -479,3 +479,24 @@ void Rva0077B3F0::rva0075F400()
         }
     }
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1Rva0077B3F0Handle@@QAE@XZ=?unlink@GenNode_006fa270@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?rva005C2240@Rva0077B3F0HandleBase@@QAEXXZ=?bfmeLeaveZK@BfmeNodeZK@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?rva007629F0@Rva0077B3F0@@QAEXAAVMatrix3D@@@Z=?adjust@AttachmentTransform007629F0@@QAEXAAVMatrix3D@@@Z")
+#pragma comment(linker, "/alternatename:?rva005CFF50@@YAPAVRva0077B3F0Particle@@XZ=?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")
+#pragma comment(linker, "/alternatename:?rva0075F810@Rva0077B3F0@@QAEXXZ=?update@RecoilDraw0075F810@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?rva004585F0@Rva0077B3F0Radius@@QAEXXZ=?update@RadiusDecal@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?rva0075C9F0@Rva0077B3F0@@QAEXPAVRva0077B3F0Render@@@Z=?update@Rva0075C9F0DispatchOwner@@QAEXPAVRva0075C9F0DispatchTarget@@@Z")
+#pragma comment(linker, "/alternatename:?rva0082B870@@YAPAURva0077B3F0Node@@PAU1@@Z=?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z")
+#pragma comment(linker, "/alternatename:?rva00421830@Rva0077B3F0Drawable@@QAEXPAX@Z=?draw@DrawTransform00421830@@QAEXPAX@Z")
+#pragma comment(linker, "/alternatename:?rva00411EF0@Rva0077B3F0Drawable@@QAEXXZ=?bfmeSubBAll1158@BfmeOwner1158@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?rva0075EF90@Rva0077B3F0Tint@@QAEAAV1@ABV1@@Z=?bfmeAssign@Gen_0075EF90@@QAEAAV1@ABV1@@Z")
+#pragma comment(linker, "/alternatename:?rva007397E0@@YA_NPAVRva0077B3F0Render@@MMM@Z=?Rva007397E0@@YA_NPAXMMM@Z")
+#pragma comment(linker, "/alternatename:?rva0076C080@Rva0077B3F0@@QAEXXZ=?advanceAnimation@Rva0076C080@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?rva005C1FB0@Rva0077B3F0Particle@@QAEXXZ=?destroy@ParticleSystem@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?rva005BDD90@Rva0077B3F0Particle@@QAEXXZ=?start@ParticleSystem@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?rva005C21D0@Rva0077B3F0HandleBase@@QAEAAV1@ABV1@@Z=?apply@U1Sub@@QAEAAV1@PAVU1CachedHolder@@@Z")
+#pragma comment(linker, "/alternatename:?rva005C3A30@Rva0077B3F0Manager@@QAE?AVRva0077B3F0Handle@@PBURva0077B3F0Template@@_N@Z=?make@Rva005C3A30@@QAE?AUBfmeVec3@@PAX0@Z")
+#pragma comment(linker, "/alternatename:?rva005C9F90@Rva0077B3F0Manager@@QBEPAURva0077B3F0Template@@ABVAsciiString@@@Z=?findTemplate@ParticleSystemManager@@QBEPAVParticleSystemTemplate@@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?rva005BDE00@Rva0077B3F0Particle@@QAEXPBURva0077B3F0Coord@@@Z=?setPosition@ParticleSystem@@QAEXPBUCoord3D@@@Z")

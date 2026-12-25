@@ -177,3 +177,9 @@ void __stdcall bfmeRemoveSavedIgnoreFromEntryE7B(GameWindow *entry)
 			reinterpret_cast<GameSpyInfo *>(TheGameSpyInfo)->removeFromSavedIgnoreListE7B(rec->m_bfmeIdEBA);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeLookupEBA@@YAPAVBfmeRecEBA@@PAVBfmeUStrEBA@@@Z=?bfmeLookupETA@@YAPAXABVBfmeUniETA@@@Z")
+#pragma comment(linker, "/alternatename:??1BfmeUStrEBA@@QAE@XZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeSetEBA@BfmeUStrEBA@@QAEXABV1@@Z=?set@?$StringBase@G@@QAEXABV1@@Z")
+#pragma comment(linker, "/alternatename:?bfmeFormatEBA@@YA?AVBfmeUStrEBA@@H@Z=?GadgetTextEntryGetText@@YA?AVUnicodeString@@PAVGameWindow@@@Z")

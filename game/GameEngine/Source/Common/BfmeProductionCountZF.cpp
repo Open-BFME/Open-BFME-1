@@ -124,3 +124,11 @@ void bfmeProductionCountZF(int slot, int count)
 
 	((BfmePalantirZF *)g_rva012F19E8WindowManager)->bfmeStoreZF(key, value);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1StringBaseNarrowZF@@IAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:??0StringBaseWideZF@@IAE@PBG@Z=??0?$StringBase@G@@AAE@PBG@Z")
+#pragma comment(linker, "/alternatename:??1StringBaseWideZF@@IAE@XZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeStoreZF@BfmePalantirZF@@QAEXABVAsciiStringZF@@ABVUnicodeStringZF@@@Z=?bfme_setAptText@WindowManager@@QAEXABVAsciiString@@ABVUnicodeString@@@Z")
+#pragma comment(linker, "/alternatename:?set@StringBaseWideZF@@QAEXPBGH@Z=?set@?$StringBase@G@@QAEXPBGH@Z")
+#pragma comment(linker, "/alternatename:?format@UnicodeStringZF@@QAAXV1@ZZ=?format@UnicodeString@@QAAXV1@ZZ")

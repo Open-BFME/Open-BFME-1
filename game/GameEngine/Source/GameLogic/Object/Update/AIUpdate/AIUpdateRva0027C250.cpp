@@ -721,3 +721,6 @@ UpdateSleepTime AIUpdateInterface::rva0027C250()
 	}
 	return UPDATE_SLEEP_FOREVER;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1Path@@QAE@XZ=??1Path@@MAE@XZ")

@@ -110,3 +110,7 @@ template class _Rb_tree<Rva000BF790Key, Rva000BF790Key,
 	_Select1st<Rva000BF790Key>, less<Rva000BF790Key>,
 	allocator<Rva000BF790Key> >;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?BfmeNodeValueConstruct000BF790@_STL@@YAXPAXPBX@Z=??$_Construct@UModelConditionInfo@@U1@@_STL@@YAXPAUModelConditionInfo@@ABU1@@Z")
+#pragma comment(linker, "/alternatename:?nodeAllocate@_STL@@YAPAXI@Z=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")

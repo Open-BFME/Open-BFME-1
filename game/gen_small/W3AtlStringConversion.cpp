@@ -160,3 +160,6 @@ void Rva0005DB10AnsiToWide::init(const char *source, UINT codePage)
 		W3AtlThrowLastWin32();
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:_W3AtlThrowLastWin32@0=?AtlThrowLastWin32@ATL@@YGXXZ")

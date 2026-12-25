@@ -330,3 +330,9 @@ bool Rva0013C720Owner::dump(const char *filename)
 	}
 	return true;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1Rva0077CDE0Opaque2@@QAE@XZ=??1?$vector@UGen0002306F@@V?$allocator@UGen0002306F@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Rva0077CDE0Vec3@@QAE@XZ=??1?$vector@UGen0004A1C4@@V?$allocator@UGen0004A1C4@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??0Rva0077CDE0Vec3@@QAE@ABV0@@Z=??0?$vector@URva0077CC10Element@@V?$allocator@URva0077CC10Element@@@_STL@@@_STL@@QAE@ABV01@@Z")
+#pragma comment(linker, "/alternatename:??0Rva0077CDE0Opaque2@@QAE@ABV0@@Z=??0?$vector@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@V?$allocator@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@@2@@_STL@@QAE@ABV01@@Z")

@@ -154,3 +154,7 @@ BfmeAptScreenSpellStore::~BfmeAptScreenSpellStore()
 
 	reinterpret_cast<void * &>(g_purchaseScienceWindow) = (void *)zero;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?_bfme_removeNamedAptGadget@WindowManager@@QAEXABVAsciiString@@@Z=?invoke@Rva0046B2A0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?hideShell@Shell@@QAEX_N@Z=?hide@Shell@@QAEX_N@Z")

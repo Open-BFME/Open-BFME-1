@@ -35,3 +35,7 @@ void BfmeItemVSD::bfmeStoreVSD(const char *text, int value)
 
 	m_bfme04 = value;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeSetVSD@BfmeItemVSD@@QAEXPBDH@Z=?set@?$StringBase@D@@QAEXPBDH@Z")
+#pragma comment(linker, "/alternatename:?bfmeEraseVSD@BfmeVecVSD@@QAEXPAX0@Z=?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z")

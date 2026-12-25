@@ -50,3 +50,8 @@ BFME_FLAG_OUT_FORWARDER( Rva006A12B0, Gen000336C2 )
 BFME_FLAG_OUT_FORWARDER( Rva006A1420, Gen000096FB )
 // @?Rva006A4BE0@@YAHPAVGenArgA@@PAVGenArgB@@@Z 0x006A4BE0
 BFME_FLAG_OUT_FORWARDER( Rva006A4BE0, Gen000096FB )
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?Gen000247E9@@YAHPAVGenArgA@@PAVGenArgB@@PA_N@Z=?__destroy_aux@_STL@@YAXPAVRva000BB5D0Ref@@0ABU__false_type@1@@Z")
+#pragma comment(linker, "/alternatename:?Gen000336C2@@YAHPAVGenArgA@@PAVGenArgB@@PA_N@Z=?__destroy_aux@_STL@@YAXPAVThingRef@@0ABU__false_type@1@@Z")
+#pragma comment(linker, "/alternatename:?Gen000096FB@@YAHPAVGenArgA@@PAVGenArgB@@PA_N@Z=?__destroy_aux@_STL@@YAXPAVThingRefB@@0ABU__false_type@1@@Z")

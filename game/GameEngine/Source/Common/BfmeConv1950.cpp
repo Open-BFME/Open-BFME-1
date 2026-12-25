@@ -46,3 +46,9 @@ void BfmeVecERE::bfmeResizeERE(unsigned int count, BfmeItemERE value)
 		bfmeInsertERE(m_bfmeLastERE, extra, &value);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?releaseBuffer@BfmeStrERE@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:??1BfmeSubERE@@QAE@XZ=??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?bfmeInsertERE@BfmeVecERE@@QAEXPAUBfmeItemERE@@I0@Z=?_M_fill_insert@?$vector@UEvaSideSounds@@V?$allocator@UEvaSideSounds@@@_STL@@@_STL@@QAEXPAUEvaSideSounds@@IABU3@@Z")
+#pragma comment(linker, "/alternatename:?bfmeEraseERE@BfmeVecERE@@QAEXPAUBfmeItemERE@@0@Z=?erase@?$vector@UGen_t_000de910_p16cd@@V?$allocator@UGen_t_000de910_p16cd@@@_STL@@@_STL@@QAEPAUGen_t_000de910_p16cd@@PAU3@0@Z")

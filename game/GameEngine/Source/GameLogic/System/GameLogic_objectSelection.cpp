@@ -229,3 +229,7 @@ void GameLogic::deselectObject(Object *obj, PlayerMaskType playerMask, Bool affe
 		reinterpret_cast<BFMEGameLogicObjectSelectionDeselectShim *>(obj)->notifyRva001C89E0(player);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?queryInterfaceRva001BF6B0@Object@@QAEPAVBfmeInterface001BF6B0@@XZ=?getCountermeasuresBehaviorInterface@Object@@QAEPAVCountermeasuresBehaviorInterface@@XZ")
+#pragma comment(linker, "/alternatename:?notifyRva001C89E0@BFMEGameLogicObjectSelectionDeselectShim@@QAEXPAVPlayer@@@Z=?notifyRva001C89E0@Object@@QAEXPAVPlayer@@@Z")

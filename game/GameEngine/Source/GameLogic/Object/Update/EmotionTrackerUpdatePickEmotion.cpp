@@ -275,3 +275,7 @@ Emotion *EmotionTrackerUpdate::rva00290B90()
 		m_forcedRetry = 0;
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?lookup@Rva002EEDA0ShroudManager@@QAEHPBUCoord3D@@HI@Z=?m@Gen_008f7470@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?Rva0037C310@Rva0037C310Owner@@QAE_NHHPAVObject@@@Z=?CanBeActivatedFor@EmotionNugget@@QAE_NHHPBVObject@@@Z")

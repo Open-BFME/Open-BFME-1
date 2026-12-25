@@ -295,3 +295,11 @@ StateReturnType AIAttackPursueTargetState::updateInternal()
 	}
 	return code;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?clearCurrentVictim@BfmeAIUpdateVictimThunk@@QAEXPBVObject@@@Z=?setCurrentVictim@AIUpdateInterface@@QAEXPBVObject@@@Z")
+#pragma comment(linker, "/alternatename:?isGoalPosWithinAttackRange@Weapon@@QBE_NPBVObject@@PBUCoord3D@@01H@Z=?isGoalPosWithinAttackRange@Weapon@@QBE_NPBVObject@@PBUCoord3D@@01M@Z")
+#pragma comment(linker, "/alternatename:?setTurretTargetObject@Rva001764E0AIUpdate@@QAEXW4WhichTurretType@@PAVObject@@_N@Z=?setTurretTargetObject@AIUpdateInterface@@QAEXW4WhichTurretType@@PAVObject@@_N@Z")
+#pragma comment(linker, "/alternatename:?getWhichTurretForCurWeapon@Rva001764E0AIUpdate@@QBE?AW4WhichTurretType@@XZ=?getWhichTurretForCurWeapon@AIUpdateInterface@@QBE?AW4WhichTurretType@@XZ")
+#pragma comment(linker, "/alternatename:?isStealthedAndUndetected@Object@@QBE_NPBVPlayer@@@Z=?isStealthedAndUndetected@BFMEObjectStealthQuery@@QBE_NPBVObject@@@Z")
+#pragma comment(linker, "/alternatename:?getControllingPlayer@BfmeObjectCall@@QBEPAVPlayer@@XZ=?getControllingPlayer@Object@@QBEPAVPlayer@@XZ")

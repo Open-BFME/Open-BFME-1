@@ -54,3 +54,7 @@ Vector3YQ *Gen_00423300::bfmeAnchorYQ(BfmeThingYQ *thing)
 
 	return &s_bfmeFallbackYQ;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeFindYQ@BfmeThingYQ@@QAEPAVBfmeEntryYQ@@HH@Z=?rva000D4660@Player@@QBEPAVObject@@_NPAPAV2@@Z")
+#pragma comment(linker, "/alternatename:??1Vector3YQ@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

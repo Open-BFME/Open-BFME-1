@@ -60,3 +60,7 @@ void BfmeLivingWorldCampaignManager::bfmeReplenishPair(
 	if (army)
 		army->bfmeApplyPair(left, right);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeFindFGE@BfmeGlobFGE@@QAEPAVBfmeResFGE@@PAX@Z=?invoke@Rva00383870@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeApplyPair@LivingWorldArmy@@QAEXPAX0@Z=?rva00365630@LivingWorldPlayerArmy@@QAEXPAX0@Z")

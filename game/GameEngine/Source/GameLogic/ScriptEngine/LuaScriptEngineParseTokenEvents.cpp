@@ -85,3 +85,6 @@ void LuaScriptEngine::ProcessEventsElement(BfmeLexEAN *parser)
 		status = ((XmlNameSlotList *)parser)->rva0035EE70();
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?getTailEAN@BfmeLexEAN@@QAEPADXZ=?m@Gen_0035ef40@@QAEHXZ")

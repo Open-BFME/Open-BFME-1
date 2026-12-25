@@ -30,3 +30,7 @@ private:
 W3DModelDrawModuleData::~W3DModelDrawModuleData()
 {
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1W3DModelDrawModuleDataBase@@UAE@XZ=??1ActiveBodyModuleData@@UAE@XZ")
+#pragma comment(linker, "/alternatename:??1W3DModelDrawModuleDataMember@@QAE@XZ=??1AttributeHandleStandIn@@QAE@XZ")

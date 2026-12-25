@@ -129,3 +129,7 @@ template void deque<BFMENetworkQueueItem, allocator<BFMENetworkQueueItem> >::_M_
 template void deque<BFMENetworkQueueItem1, allocator<BFMENetworkQueueItem1> >::_M_push_back_aux_v(
 	const BFMENetworkQueueItem1 &);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?_M_reallocate_map@?$deque@VBFMENetworkQueueItem@@V?$allocator@VBFMENetworkQueueItem@@@_STL@@@_STL@@IAEXI_N@Z=?_M_reallocate_map@?$deque@UGen_t_00654750_p12cd@@V?$allocator@UGen_t_00654750_p12cd@@@_STL@@@_STL@@IAEXI_N@Z")
+#pragma comment(linker, "/alternatename:?_M_reallocate_map@?$deque@VBFMENetworkQueueItem1@@V?$allocator@VBFMENetworkQueueItem1@@@_STL@@@_STL@@IAEXI_N@Z=?_M_reallocate_map@?$deque@UGen_t_00654780_p12cd@@V?$allocator@UGen_t_00654780_p12cd@@@_STL@@@_STL@@IAEXI_N@Z")

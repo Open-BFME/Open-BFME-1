@@ -117,3 +117,8 @@ void BfmeE974::bfmeGo974E(BfmeArg974 *a, int b)
 	if (!b && a)
 		m_bfmeSlot = a->m_bfmeVal;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeTail974D@BfmeD974@@QAEXXZ=?update@GarrisonContain@@UAE?AW4UpdateSleepTime@@XZ")
+#pragma comment(linker, "/alternatename:?bfmeCb974D@@YGXXZ=?bfmeNotifyYT@@YAXPAVBfmeUnitYT@@PAX@Z")
+#pragma comment(linker, "/alternatename:?bfmeBase974E@BfmeE974@@QAEXPAUBfmeArg974@@H@Z=?privateDock@AIUpdateInterface@@MAEXPAVObject@@W4CommandSourceType@@@Z")

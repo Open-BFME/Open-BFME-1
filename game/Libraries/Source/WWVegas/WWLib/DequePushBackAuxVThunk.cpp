@@ -40,3 +40,6 @@ template void deque<MapObject *, allocator<MapObject *> >::_M_push_back_aux_v(Ma
 template void deque<PartitionCell *, allocator<PartitionCell *> >::_M_push_back_aux_v(PartitionCell * const &);
 template void deque<SightingInfo *, allocator<SightingInfo *> >::_M_push_back_aux_v(SightingInfo * const &);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?push_back_aux@DequePushBackAuxVThunkShim@_STL@@QAEXPBX@Z=?_M_push_back_aux_v@?$deque@PAXV?$allocator@PAX@_STL@@@_STL@@IAEXABQAX@Z")

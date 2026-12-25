@@ -38,3 +38,7 @@ private:
 FlammableUpdateModuleData::~FlammableUpdateModuleData()
 {
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1FlammableUpdateModuleDataMemberB@@QAE@XZ=??1?$vector@UGen00294280@@V?$allocator@UGen00294280@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1FlammableUpdateModuleDataMemberA@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

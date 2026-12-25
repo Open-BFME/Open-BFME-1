@@ -50,3 +50,7 @@ int RankInfo::getSkillPointsNeeded(const AsciiString &side) const
 	}
 	return m_default10;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeCompare1294@AsciiString@@QBEHPBD@Z=?compare@?$StringBase@D@@QBEHPBD@Z")
+#pragma comment(linker, "/alternatename:?bfmeUsePrimaryRank1294@BfmeGameLogic1294@@QAE_NXZ=?_bfme_isInLivingWorldCampaign@GameLogic@@QAE_NXZ")

@@ -56,3 +56,10 @@ void __stdcall bfmeApplyYU(int unused)
 	if (entry != 0)
 		reinterpret_cast<BfmeRegistryYU *>(TheControlBar)->bfmeUseYU(0, entry);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeActiveYU@BfmeObserverYU@@QAE_NXZ=?_bfme_isInLivingWorldCampaign@GameLogic@@QAE_NXZ")
+#pragma comment(linker, "/alternatename:?bfmeUseYU@BfmeRegistryYU@@QAEXHPAX@Z=?rva004C1B60@ControlBar@@QAEXPAVGameWindow@@PAX@Z")
+#pragma comment(linker, "/alternatename:?bfmeFindYU@BfmeRegistryYU@@QAEPAXABVAsciiStringYU@@@Z=?findCommandButton@ControlBar@@QAEPBVCommandButton@@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:??0AsciiStringYU@@QAE@PBD@Z=??0?$StringBase@D@@AAE@PBD@Z")
+#pragma comment(linker, "/alternatename:??1AsciiStringYU@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

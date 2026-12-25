@@ -164,3 +164,6 @@ void LANAPI::RequestEnableMPSetupUI(Bool enable)
 	sendMessage(&packet, 0);
 	m_memberObject->flushQueue();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?flushQueue@LANAPIMemberObject@@QAEXXZ=?update@Transport@@QAE_NXZ")

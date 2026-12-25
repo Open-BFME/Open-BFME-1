@@ -222,3 +222,11 @@ void Gen_005899D0::bfmeSet(int value)
 		bfmeChanged();
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bar@Rva000946B0G@@QAEXPAX@Z=?bfmeTellDN@BfmeThingDN@@QAEXPAX@Z")
+#pragma comment(linker, "/alternatename:?bfmeChanged@Gen_00411DD0@@AAEXXZ=?updateHiddenStatus@Drawable@@IAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeChanged@Gen_0041B0D0@@AAEXXZ=?refreshAmbientSound0041AE50@Drawable@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeChanged@Gen_00505530@@AAEXXZ=?update@BfmeQuickMatchProgressBody@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeChanged@Gen_00505550@@AAEXXZ=?update@BfmeQuickMatchProgressBody@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeChanged@Gen_005899B0@@AAEXXZ=?bfmeGo1062D@@YAXXZ")

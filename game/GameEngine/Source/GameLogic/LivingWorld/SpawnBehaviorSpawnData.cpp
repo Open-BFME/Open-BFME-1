@@ -105,3 +105,8 @@ void LivingWorldRegion::rva0061B100(void)
 	m_reclaimOrphans = (unsigned char)z;
 	m_requireSpawner = (unsigned char)z;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?erase@Rva0076F980Mid@@QAEPAVAsciiString@@PAV2@0@Z=?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z")
+#pragma comment(linker, "/alternatename:??4Rva0076F980Mid@@QAEAAV0@ABV0@@Z=??4?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")
+#pragma comment(linker, "/alternatename:?bfmeMakeBNG@@YAPAXPAX0@Z=?Rva003C9220@@YAHHH@Z")

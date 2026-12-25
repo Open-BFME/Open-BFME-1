@@ -146,3 +146,6 @@ Particle *ParticleSystem::createParticle(const ParticleInfo *info,
 
 	return new Particle(BfmeParticleSystemHandle(this), info);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0BfmeParticleSystemHandle@@QAE@PAVParticleSystem@@@Z=??0BfmeNodeZK@@QAE@PAVBfmeOwnerZK@@@Z")

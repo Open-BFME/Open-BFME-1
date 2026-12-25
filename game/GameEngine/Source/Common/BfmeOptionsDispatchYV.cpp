@@ -57,3 +57,9 @@ void __stdcall bfmeOptionsYV(int unused)
 	if (entry != 0)
 		TheControlBar->bfmeUseYV(0, entry);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeUseYV@ControlBar@@QAEXHPAX@Z=?rva004C1B60@ControlBar@@QAEXPAVGameWindow@@PAX@Z")
+#pragma comment(linker, "/alternatename:?bfmeFindYV@ControlBar@@QAEPAXABVAsciiStringYV@@@Z=?findCommandButton@ControlBar@@QAEPBVCommandButton@@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:??0AsciiStringYV@@QAE@PBD@Z=??0?$StringBase@D@@AAE@PBD@Z")
+#pragma comment(linker, "/alternatename:??1AsciiStringYV@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

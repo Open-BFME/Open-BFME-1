@@ -272,3 +272,24 @@ void Gen_006fd020(void)
 {
 	((BfmeGlobal_012f706c *)TheLivingWorldManager)->bfmeCall_0000386e();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeCall_0004a7a5@BfmeGlobal_012ed62c@@QAEXXZ=?isMultiplayer@RecorderClass@@QAE_NXZ")
+#pragma comment(linker, "/alternatename:?bfmeCall_0003514d@BfmeGlobal_012f4b70@@QAEXXZ=?rva005841D0@BannerUI@@QAEHXZ")
+#pragma comment(linker, "/alternatename:?bfmeCall_00028ce0@BfmeGlobal_012f076c@@QAEXXZ=?AppendDebugMessage@ScriptEngine@@QAEXABVAsciiString@@_N@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall_00045c91@BfmeGlobal_012f4b98@@QAEXXZ=?handle@Gen00596B60@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall_0004aa98@BfmeGlobal_012f076c@@QAEXXZ=?setToppleDirection@ScriptEngine@@QAEXABVAsciiString@@PBUCoord3D@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall_00045ec1@BfmeGlobal_012f142c@@QAEXXZ=?setEvaEnabled@Eva@@QAEX_N@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall_008f73f0@BfmeGlobal_012ed5bc@@QAEXXZ=?m@Gen_008f73f0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCall_000238a3@BfmeGlobal_012f0898@@QAEXXZ=?_bfme_quitLocalGame@GameLogic@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCall_000459d5@BfmeGlobal_012f6928@@QAEXXZ=?getRayEffectData@RayEffectSystem@@QAEXPBVDrawable@@PAURayEffectData@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall_00030832@BfmeGlobal_012f6928@@QAEXXZ=?deleteRayEffect@RayEffectSystem@@QAEXPBVDrawable@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall_000290d2@BfmeGlobal_012f19e8@@QAEXXZ=?apply@Rva00465B80@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCall_00046d1c@BfmeGlobal_012f4c64@@QAEXXZ=?emitSelectedA@LookAtTranslator@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCall_0003cbd2@BfmeGlobal_012f4c64@@QAEXXZ=?emitSelectedB@LookAtTranslator@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCall_0000b99c@BfmeGlobal_012ed668@@QAEXXZ=?queue@AudioReferenceQueue006A2B50@@QAEXI@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall_00041b5a@BfmeGlobal_012ed668@@QAEXXZ=?queue006A2CD0@AudioReferenceQueue006A2B50@@QAEXI@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall_00020f36@BfmeGlobal_012ed668@@QAEXXZ=?queue006A2E50@AudioReferenceQueue006A2B50@@QAEXI@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall_00029532@BfmeGlobal_012f7fe0@@QAEXXZ=?query@Gen006C6E20Terrain@@QAE_NMM@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall_0002ec85@BfmeGlobal_012f7fe0@@QAEXXZ=?query@Gen_006CC000Terrain@@QAE_NMM@Z")
+#pragma comment(linker, "/alternatename:?bfmeCall_0000386e@BfmeGlobal_012f706c@@QAEXXZ=?flip@Rva0060D580@@QAEXXZ")

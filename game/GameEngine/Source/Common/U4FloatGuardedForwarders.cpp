@@ -130,3 +130,7 @@ void u4Guard005FF120( INI *ini, void *instance, void *store, const float *left,
 	if ( *left != *right )
 		u4Next005F5120( ini, instance, store, left );
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?u4FormatFloat@@YAXPAVINI@@N@Z=??$_M_put_num@DV?$char_traits@D@_STL@@N@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@N@Z")
+#pragma comment(linker, "/alternatename:?u4AppendVector@@YAPAVINI@@PAV1@PBX@Z=?bfmeWriteYR@@YAPAVStreamWriter@@PAV1@PAUVector3@@@Z")

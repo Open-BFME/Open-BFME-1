@@ -15,3 +15,6 @@ void forceInactiveBodyDeletingDestructor()
 {
 	InactiveBody value;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1InactiveBody@@UAE@XZ=??1Rva00213B70NestedDtor@@UAE@XZ")

@@ -408,3 +408,6 @@ struct Gen_0027f2e0 { int m(); };
 int Gen_0027f2e0::m() { return 0; }
 struct Gen_0027f350 { int m(int a); };
 int Gen_0027f350::m(int a) { return 0; }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?m@T_000382c1@@QAEXXZ=?getGroup@Object@@QAEPAVAIGroup@@XZ")

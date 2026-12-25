@@ -33,3 +33,6 @@ void BfmeA1282::bfmeGo1286(BfmeQ1282 *a1, int a2, int a3, int a4)
 	a1->bfmeBind1282(&m_bfme64);
 	bfmeFinish1282(a1, a2, a3, a4);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:_bfmeStep1282@12=?copyMatrixAndGo@BfmeSub1CC_EC3@@QAEXPAUMat12@@HH@Z")

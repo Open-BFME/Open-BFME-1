@@ -117,3 +117,9 @@ SkirmishPreferences::~SkirmishPreferences(void)
 Gen_00080950::~Gen_00080950(void)
 {
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeClear@BfmeListA@@QAEXXZ=?clear@?$_List_base@VUnicodeString@@V?$allocator@VUnicodeString@@@_STL@@@_STL@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeClear@BfmeListB@@QAEXXZ=?clear@?$_List_base@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAEXXZ")
+#pragma comment(linker, "/alternatename:??1BfmeDtorBaseW@@UAE@XZ=??1UserPreferencesBodyShim@@UAE@XZ")
+#pragma comment(linker, "/alternatename:??1BfmeDtorBaseV@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

@@ -31,3 +31,7 @@ char *BfmeThingQI::bfmeSetQI(char *at, unsigned char one)
 
 	return bfmeInsertQI(at, one);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeInsertQI@BfmeThingQI@@QAEPADPADE@Z=?bfmeInsertChV46@@YGPADPADD@Z")
+#pragma comment(linker, "/alternatename:?bfmePushQI@BfmeThingQI@@QAEXE@Z=?push_back@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXD@Z")

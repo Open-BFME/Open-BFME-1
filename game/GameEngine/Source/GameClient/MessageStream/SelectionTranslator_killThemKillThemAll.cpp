@@ -141,3 +141,10 @@ Bool SelectionTranslator::killThemKillThemAll(Drawable *draw, GameMessage *killT
     }
     return FALSE;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?appendObjectIDArgument@GameMessage@@QAEXW4ObjectID@@@Z=?appendObjectIDArgument@GameMessage@@QAEXI@Z")
+#pragma comment(linker, "/alternatename:?releaseBuffer@ZHUnicodeString@@IAEXXZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
+#pragma comment(linker, "/alternatename:??0BfmeSelectFriendsUnicodeBase@@AAE@PBG@Z=??0?$StringBase@G@@AAE@PBG@Z")
+#pragma comment(linker, "/alternatename:??0BfmeSelectFriendsUnicodeBase@@AAE@ABV0@@Z=??0?$StringBase@G@@AAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:?releaseBuffer@BfmeSelectFriendsUnicodeBase@@AAEXXZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")

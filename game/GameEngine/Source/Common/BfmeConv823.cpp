@@ -134,3 +134,7 @@ int BfmeThing960::getResult(int index)
 	}
 	return 0;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?validate@BfmeThingE80@@QAE_NPAX0@Z=?test@Rva002DF120@@QAEEPAX0@Z")
+#pragma comment(linker, "/alternatename:?validate@BfmeThingACF@@QAE_NPAX0@Z=?test@Rva002DF120@@QAEEPAX0@Z")

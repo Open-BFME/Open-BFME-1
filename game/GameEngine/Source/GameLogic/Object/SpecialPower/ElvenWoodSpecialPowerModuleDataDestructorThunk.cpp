@@ -38,3 +38,8 @@ private:
 ElvenWoodSpecialPowerModuleData::~ElvenWoodSpecialPowerModuleData()
 {
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1ElvenWoodSpecialPowerModuleDataBase@@UAE@XZ=??1SpecialPowerModuleData@@UAE@XZ")
+#pragma comment(linker, "/alternatename:??1ElvenWoodSpecialPowerModuleDataMemberA@@QAE@XZ=??1?$vector@UGen_t_0025c910_p8cd@@V?$allocator@UGen_t_0025c910_p8cd@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1ElvenWoodSpecialPowerModuleDataMemberB@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

@@ -35,3 +35,7 @@ void BfmeVec440::push_back(const BfmeElem440 *value)
 		overflow(_M_finish, *value, reinterpret_cast<const BfmeFalse440 &>(value), 1, true);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?overflow@BfmeVec440@@QAEXPAUBfmeElem440@@ABU2@ABUBfmeFalse440@@I_N@Z=?overflow@BfmeVec2E@@QAEXPAUBfmeElem2E@@ABU2@ABUBfmeFalse2E@@I_N@Z")
+#pragma comment(linker, "/alternatename:?copyFrom@BfmeElem440@@QAEXPBU1@@Z=??0GeometryInfo@@QAE@ABV0@@Z")
