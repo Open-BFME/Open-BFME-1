@@ -124,6 +124,10 @@ namespace _STL
 template <>
 void _Construct(PeerResponse *p, const PeerResponse &val);
 
+// The matched body at 0x00648920 is in Thread/GameSpyThreadDequeBodies.cpp.
+template <>
+void deque<PeerResponse, allocator<PeerResponse> >::_M_push_back_aux_v(const PeerResponse &value);
+
 class DequePingRequestThunkShim
 {
 public:
@@ -219,6 +223,9 @@ void BfmePeerResponseQueueAnchor(_STL::queue<PeerResponse> &q, const PeerRespons
 {
 	q.push(value);
 }
+
+// The growth body in GameSpyThreadDequeBodies.cpp calls this one.
+template void _STL::deque<PeerResponse, _STL::allocator<PeerResponse> >::_M_reallocate_map(size_t, bool);
 
 // deque<PingRequest>::_M_push_back_aux_v (236B at 0x00660750) and its
 // PingResponse twin (236B at 0x00660880). Both names were parked on 5-byte
