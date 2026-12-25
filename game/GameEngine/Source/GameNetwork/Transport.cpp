@@ -29,8 +29,8 @@
 #include "GameNetwork/Transport.h"
 #include "GameNetwork/NetworkInterface.h"
 
-// Retail's packet check calls the WWLib CRC through the thunk at 0x0000A984.
-extern unsigned long CRC_Memory( const unsigned char *data, unsigned long length, unsigned long crc );
+// ILT 0x0000A984 reaches the packet CRC at 0x00065250.
+UnsignedInt BFMEComputeCRC(const UnsignedByte *data, UnsignedInt length, UnsignedInt crc);
 
 
 /**
@@ -229,7 +229,7 @@ Bool Transport::doRecv()
 		// header. That check is the reason BFME's header has no magic field left
 		// to check, and it is the only validation an incoming packet gets.
 		if (msgLen <= 0 || msgLen > MAX_MESSAGE_LEN ||
-				incomingMessage.header.crc != CRC_Memory(incomingMessage.data, msgLen, 0))
+				incomingMessage.header.crc != BFMEComputeCRC(incomingMessage.data, msgLen, 0))
 		{
 			++m_badPackets;
 			m_unknownPackets[m_statisticsSlot]++;
@@ -431,7 +431,7 @@ Bool Transport::queueSend(const TransportAddress *dest, const UnsignedByte *buf,
 			m_outBuffer[i].port = dest->port;
 			m_outBuffer[i].length = len;
 			memcpy(m_outBuffer[i].data, buf, len);
-			m_outBuffer[i].header.crc = CRC_Memory(buf, len, 0);
+			m_outBuffer[i].header.crc = BFMEComputeCRC(buf, len, 0);
 
 			// Encrypt packet
 			encryptBuf((unsigned char *)&m_outBuffer[i], len + sizeof(TransportMessageHeader));

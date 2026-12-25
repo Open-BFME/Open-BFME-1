@@ -54,16 +54,13 @@ public:
 // The global at retail 0x012F3330 is EA's singleton, declared and defined once
 // as GameWindowTransitionsHandler *TheTransitionHandler in
 // GameWindowTransitions.cpp (?TheTransitionHandler@@3PAVGameWindowTransitionsHandler@@A).
-// The member is reached through this file's own view of the object, cast at
-// the use, so the called ILT thunk 0x00045C28 stays the one retail calls.
-class GameWindowTransitionsHandler;
-extern GameWindowTransitionsHandler *TheTransitionHandler;	///< retail [0x012F3330]
-
-class TransitionHandler
+class GameWindowTransitionsHandler
 {
 public:
-	void setGroup(AsciiString name, int flag);	///< ILT 0x00045C28
+	void setGroup(AsciiString groupName, bool immediate);	///< ILT 0x00045C28
 };
+
+extern GameWindowTransitionsHandler *TheTransitionHandler;	///< retail [0x012F3330]
 
 extern PlayerList *ThePlayerList;			///< retail [0x012ED748]
 extern InGameUI *TheInGameUI;				///< retail [0x012F148C]
@@ -97,7 +94,7 @@ void ControlBar::onPlayerRankChanged(const Player *p)
 	{
 		if (TheTransitionHandler && TheInGameUI->getInputEnabled())
 		{
-			((TransitionHandler *)TheTransitionHandler)->setGroup("ControlBarArrow", 0);
+			TheTransitionHandler->setGroup("ControlBarArrow", false);
 		}
 	}
 

@@ -24,6 +24,18 @@
 #include "Common/IgnorePreferences.h"
 #include "Common/QuotedPrintable.h"
 
+// Retail releases both narrow temporaries and the wide argument directly
+// through StringBase at 0x00887940 and 0x008881D0.
+inline AsciiString::~AsciiString()
+{
+	reinterpret_cast<StringBase<char> *>(this)->releaseBuffer();
+}
+
+inline UnicodeString::~UnicodeString()
+{
+	reinterpret_cast<StringBase<unsigned short> *>(this)->releaseBuffer();
+}
+
 class LanLobbyUserNamePrefs : public UserPreferences
 {
 public:
