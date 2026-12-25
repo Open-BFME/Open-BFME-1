@@ -7,6 +7,7 @@ class StringBase
 friend class AsciiString;
 
 private:
+	StringBase(const T *text);
 	StringBase() {}
 	StringBase(const StringBase<T> &that);
 private:
@@ -16,7 +17,7 @@ private:
 class AsciiString : private StringBase<char>
 {
 public:
-	AsciiString(const char *text);
+	AsciiString(const char *text) : StringBase<char>(text) {}
 	AsciiString(const AsciiString &that)
 	{
 		((StringBase<char> *)this)->StringBase<char>::StringBase(

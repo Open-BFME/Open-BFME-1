@@ -11,6 +11,7 @@ template <class T> class StringBase
 	friend class AsciiString;
 
 private:
+	StringBase(const T *text);
 	StringBase(const StringBase<T> &source);
 private:
 	void releaseBuffer(void);
@@ -28,7 +29,10 @@ class AsciiString
 {
 public:
 	AsciiString();
-	AsciiString(const char *text);
+	AsciiString(const char *text)
+	{
+		((StringBase<char> *)this)->StringBase<char>::StringBase(text);
+	}
 	AsciiString(const AsciiString &source)
 	{
 		((StringBase<char> *)this)->StringBase<char>::StringBase(
