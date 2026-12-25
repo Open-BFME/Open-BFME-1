@@ -1,4 +1,12 @@
 
+// Both callers pass this unchanged to ILT 0x1D813, the shared
+// predicate at RVA 0x2DF120. Its result is tested in AL.
+class Rva002DF120
+{
+public:
+	unsigned char test(void *first, void *second);
+};
+
 class BfmeSub58_E80
 {
 public:
@@ -9,17 +17,16 @@ public:
 	#pragma comment(linker, "/alternatename:?execute@BfmeSub58_E80@@QAE_NPAXH@Z=?j_0001da34@@YAXXZ")
 };
 
-struct BfmeThingE80
+struct BfmeThingE80 : public Rva002DF120
 {
 	unsigned char pad[0x58];
 	BfmeSub58_E80 m_sub58;
-	bool validate(void *a, void *b);
 	bool checkAndExecute(void *a, void *b);
 };
 
 bool BfmeThingE80::checkAndExecute(void *a, void *b)
 {
-	if (!validate(a, b))
+	if (!Rva002DF120::test(a, b))
 		return false;
 	return m_sub58.execute(b, 0) ? true : false;
 }
@@ -34,17 +41,16 @@ public:
 	#pragma comment(linker, "/alternatename:?run@BfmeSub58_ACF@@QAE_NPAX0@Z=?j_00004633@@YAXXZ")
 };
 
-struct BfmeThingACF
+struct BfmeThingACF : public Rva002DF120
 {
 	unsigned char pad[0x58];
 	BfmeSub58_ACF *m_sub58;
-	bool validate(void *a, void *b);
 	bool checkAndRun(void *a, void *b);
 };
 
 bool BfmeThingACF::checkAndRun(void *a, void *b)
 {
-	if (validate(a, b) && m_sub58)
+	if (Rva002DF120::test(a, b) && m_sub58)
 		return m_sub58->run(b, a);
 	return false;
 }
