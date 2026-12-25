@@ -59,6 +59,7 @@ public:
 }
 class W3DTerrainBackground
 {
+	friend void *forceW3DTerrainBackgroundAdvanceLeft();
 protected:
 	Bool advanceLeft( ICoord2D &left, int xOffset, int yOffset,
 		int width, int height );
@@ -70,7 +71,10 @@ protected:
 	Rva00729300BitPlane *m_map;
 };
 
-Bool W3DTerrainBackground::advanceLeft( ICoord2D &left, int xOffset,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in Rva0072A3D0TerrainEdgeFan.cpp,
+// W3DTerrainBackgroundRva0072B580.cpp.
+inline __declspec(noinline) Bool W3DTerrainBackground::advanceLeft( ICoord2D &left, int xOffset,
 	int yOffset, int width, int height )
 {
 	Rva00729300BitPlane *map = m_map;
@@ -95,4 +99,12 @@ Bool W3DTerrainBackground::advanceLeft( ICoord2D &left, int xOffset,
 			return true;
 	}
 	return false;
+}
+
+// ?forceW3DTerrainBackgroundAdvanceLeft@@YAPAXXZ absent-from-retail
+void *forceW3DTerrainBackgroundAdvanceLeft()
+{
+	Bool (W3DTerrainBackground::*function)(ICoord2D &left, int xOffset,
+	int yOffset, int width, int height) = &W3DTerrainBackground::advanceLeft;
+	return *(void **)&function;
 }
