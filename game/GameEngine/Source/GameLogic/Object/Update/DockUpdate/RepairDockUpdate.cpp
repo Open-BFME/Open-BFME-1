@@ -49,20 +49,7 @@ RepairDockUpdateModuleData::RepairDockUpdateModuleData( void )
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-/*static*/ void RepairDockUpdateModuleData::buildFieldParse(MultiIniFieldParse& p)
-{
-
-	DockUpdateModuleData::buildFieldParse( p );
-
-	static const FieldParse dataFieldParse[] = 
-	{
-		{ "TimeForFullHeal", INI::parseDurationReal, NULL, offsetof( RepairDockUpdateModuleData, m_framesForFullHeal ) },
-		{ 0, 0, 0, 0 }
-	};
-
-  p.add(dataFieldParse);
-
-}  // end buildFieldParse
+// The retail buildFieldParse and its field table are in RepairDockUpdateModuleDataBuildFieldParse.cpp.
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
