@@ -32,7 +32,8 @@ public:
 class ShaderClass;
 // Not _PresetOpaqueShader: retail records the shadow buffer's own shader at 0x012BBF14
 // (bits 0x00101823; Opaque's are 0x0011581B), the one setupRenderState sets.
-extern ShaderClass Rva012BBF14Shader;
+// The bits are written out, as shader.cpp does for its opaque preset.
+ShaderClass Rva012BBF14Shader(0x00101823);
 
 namespace Debug_Statistics
 {
