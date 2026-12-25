@@ -25600,5 +25600,35 @@
   "after_sha256": "f0e68105e46462e0d37654895c647cb76b25b28da7bb19fce463f661176d3857",
   "evidence": "targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md",
   "reason": "The attempt built postTimedOp's holder through LoadGameFadeHolder(AsciiString). Retail's thunk table contradicts that decorated constructor name at 0x0038BD90 (tools/ilt_oracle.py) and the commit guard refuses it. The ledger already names that body Rva0038BD90NamedPtr, so the source uses that class."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00157be0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/Rva00157BE0AIGroupFormationMove.cpp",
+  "old_name": "aiBfmeCommand36FollowPath",
+  "new_name": "rva00157BE0",
+  "before_sha256": "e79068dda28ee043294a6eb50a6c3faf543eff79933519aa09a939008aa64c72",
+  "after_sha256": "73f2b5a892f3045ba7265068a166abd1654772c3bd208baba9111e0bde99fdc6",
+  "evidence": "targets/game/reverse/identity_evidence/0001a6b3-aigroup-formation-move.md",
+  "reason": "false token pair: the landed source still calls aiBfmeCommand36FollowPath, and rva00157BE0 is the method of the row itself"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00157be0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/Rva00157BE0AIGroupFormationMove.cpp",
+  "old_name": "rva000",
+  "new_name": "m_bfmeHead",
+  "before_sha256": "e79068dda28ee043294a6eb50a6c3faf543eff79933519aa09a939008aa64c72",
+  "after_sha256": "73f2b5a892f3045ba7265068a166abd1654772c3bd208baba9111e0bde99fdc6",
+  "evidence": "targets/game/reverse/identity_evidence/0001a6b3-aigroup-formation-move.md",
+  "reason": "padding member at +0x00 of the local AIGroup view; neither spelling names anything"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x00157be0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/Rva00157BE0AIGroupFormationMove.cpp",
+  "old_name": "rva008",
+  "new_name": "m_unmodelled008",
+  "before_sha256": "e79068dda28ee043294a6eb50a6c3faf543eff79933519aa09a939008aa64c72",
+  "after_sha256": "73f2b5a892f3045ba7265068a166abd1654772c3bd208baba9111e0bde99fdc6",
+  "evidence": "targets/game/reverse/identity_evidence/0001a6b3-aigroup-formation-move.md",
+  "reason": "padding member at +0x08 of the local AIGroup view; neither spelling names anything"
  }
 ]
