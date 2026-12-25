@@ -1293,30 +1293,8 @@ if (TheLAN != NULL)
 	
 }
 
-void DeinitLanGameGadgets( void )
-{
-	parentLanGameOptions = NULL;
-	buttonEmote = NULL;
-	buttonSelectMap = NULL;
-	buttonStart = NULL;
-	buttonBack = NULL;
-	listboxChatWindowLanGame = NULL;
-	textEntryChat = NULL;
-	textEntryMapDisplay = NULL;
-  checkboxLimitSuperweapons = NULL;
-  comboBoxStartingCash = NULL;
-	windowMap = NULL;
-	for (Int i = 0; i < MAX_SLOTS; i++)
-	{
-		comboBoxPlayer[i] = NULL;
-		comboBoxColor[i] = NULL;
-		comboBoxPlayerTemplate[i] = NULL;
-		comboBoxTeam[i] = NULL;
-		buttonAccept[i] = NULL;
-//		buttonStartPosition[i] = NULL;
-		buttonMapStartPosition[i] = NULL;
-	}
-}
+// The retail teardown is defined in LanGameOptionsMenu_Deinit.cpp.
+void DeinitLanGameGadgets( void );
 
 //-------------------------------------------------------------------------------------------------
 /** Initialize the Lan Game Options Menu */
