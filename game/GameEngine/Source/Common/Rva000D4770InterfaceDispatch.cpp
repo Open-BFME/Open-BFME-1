@@ -52,8 +52,17 @@ public:
 	void *m_id;
 };
 
-void __stdcall rva000D4770InterfaceDispatch(Thing *thing, Object *object)
+// Retail's callers load the owning Player into ECX before pushing the two
+// objects (FoundationAIUpdate 0x002BA390 +0x344); the body ignores ECX.
+class Player
 {
+public:
+	void rva000D4770(Object *builder, Object *object);
+};
+
+void Player::rva000D4770(Object *builder, Object *object)
+{
+	Thing *thing = (Thing *)builder;
 	if (thing == 0 || object == 0 || !thing->isKindOf((KindOfType)0x67))
 		return;
 
