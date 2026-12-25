@@ -1,34 +1,16 @@
 // cl: /O2 /Ob1 /DNDEBUG /MD
 // stlport
-// BFME retail 0x001C61C0: STLport vector erase for a 0x5c-byte POD.
+// BFME retail 0x001C61C0: STLport vector erase for a 0x5c-byte DamageInfo.
 
 #include <vector>
 
 class DamageInfoInput
 {
-	char m_unreconstructed[0x4c];
-};
-
-class DamageInfoOutputTail
-{
 public:
-	DamageInfoOutputTail &operator=(const DamageInfoOutputTail &other)
-	{
-		m_actualDamageClipped = other.m_actualDamageClipped;
-		m_noEffect = other.m_noEffect;
-		return *this;
-	}
+	DamageInfoInput &operator=(const DamageInfoInput &);
 
-	float m_actualDamageClipped;
-	bool m_noEffect;
-	char m_padding[3];
-};
-
-class DamageInfoOutput
-{
-public:
-	float m_actualDamageDealt;
-	DamageInfoOutputTail m_tail;
+private:
+	char m_unreconstructed[0x48];
 };
 
 class Snapshot
@@ -37,6 +19,15 @@ protected:
 	virtual void crc();
 	virtual void xfer();
 	virtual void loadPostProcess();
+};
+
+// Match the 0x5C-byte layout used by DamageInfoCopy.cpp.
+class DamageInfoOutput : public Snapshot
+{
+public:
+	float m_actualDamageDealt;
+	float m_actualDamageClipped;
+	bool m_noEffect;
 };
 
 class DamageInfo : public Snapshot

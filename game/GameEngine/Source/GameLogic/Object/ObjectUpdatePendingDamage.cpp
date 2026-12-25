@@ -16,31 +16,20 @@ protected:
 class DamageInfoInput
 {
 public:
+	DamageInfoInput &operator=(const DamageInfoInput &);
+
 	unsigned char m_beforeDelay[0x20];
 	float m_delay;
-	unsigned char m_afterDelay[0x28];
+	unsigned char m_afterDelay[0x24];
 };
 
-class DamageInfoOutputTail
-{
-public:
-	DamageInfoOutputTail &operator=(const DamageInfoOutputTail &other)
-	{
-		m_actualDamageClipped = other.m_actualDamageClipped;
-		m_noEffect = other.m_noEffect;
-		return *this;
-	}
-
-	float m_actualDamageClipped;
-	bool m_noEffect;
-	unsigned char m_padding[3];
-};
-
-class DamageInfoOutput
+// Match the 0x5C-byte layout used by DamageInfoCopy.cpp.
+class DamageInfoOutput : public Snapshot
 {
 public:
 	float m_actualDamageDealt;
-	DamageInfoOutputTail m_tail;
+	float m_actualDamageClipped;
+	bool m_noEffect;
 };
 
 class DamageInfo : public Snapshot
