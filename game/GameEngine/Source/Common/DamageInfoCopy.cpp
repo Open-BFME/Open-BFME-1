@@ -7,30 +7,7 @@ public:
 	DamageInfoInput &operator=(const DamageInfoInput &);
 
 private:
-	char m_unreconstructed[0x4c];
-};
-
-class DamageInfoOutputTail
-{
-public:
-	DamageInfoOutputTail &operator=(const DamageInfoOutputTail &other)
-	{
-		m_actualDamageClipped = other.m_actualDamageClipped;
-		m_noEffect = other.m_noEffect;
-		return *this;
-	}
-
-	float m_actualDamageClipped;
-	bool m_noEffect;
-	char m_padding[3];
-};
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Damage.h
-class DamageInfoOutput
-{
-public:
-	float m_actualDamageDealt;
-	DamageInfoOutputTail m_tail;
+	char m_unreconstructed[0x48];
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
@@ -40,6 +17,17 @@ protected:
 	virtual void crc();
 	virtual void xfer();
 	virtual void loadPostProcess();
+};
+
+// The copy at 0x001C2C60 skips the output vptr at +0x4C, then copies
+// both floats and the flag as in DamageInfoOutput::operator= (0x0014FE60).
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Damage.h
+class DamageInfoOutput : public Snapshot
+{
+public:
+	float m_actualDamageDealt;
+	float m_actualDamageClipped;
+	bool m_noEffect;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Damage.h
