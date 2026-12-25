@@ -35,8 +35,4 @@ was filed as a generated thunk; it is the map destructor's own body.
 The `pair` destructor is called by the `AsciiString` map's `_M_erase` through thunk
 0x0040ABFF. The tree had it as the address-named `?invoke@Rva00664D80@@QAEXXZ`.
 
-Five of these bodies (0x00665120, 0x00665170, 0x00667820, 0x00667B50, 0x00668990)
-keep their generated rows for now: symbols.csv pins their corrected names. A row
-can replace each one once master no longer carries the `FileIDLess` pins, which
-pin_consistency.py counts as standing identities until then. The two units
-already emit all five at retail's bytes.
+Every body in the table now has its own row, in the unit that emits it.
