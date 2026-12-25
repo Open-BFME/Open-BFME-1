@@ -16,7 +16,7 @@ template<> inline const char *StringBase<char>::str() const { return m_data ? m_
 #include "ascii_string.h"
 #include <string.h>
 
-extern "C" __declspec(dllimport) int __cdecl _stricmp(const char *, const char *);
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char *, const char *);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long *);
 class INI {
 public:
@@ -131,34 +131,34 @@ void parseAnimationSound00606180(INI *ini, void *instance, void *, const void *)
  const char *token=ini->getNextTokenOrNull(ini->seps606180());
  ModelConditionFlags required;
  ModelConditionFlags excluded;
- if (token && !_stricmp(token,requiredKey)) {
+ if (token && !_strcmpi(token,requiredKey)) {
   token=ini->getNextToken(ini->seps606180());
   bool done=false;
   do {
    if (!required.setBitByName(token))
     throw INIException(3,"AnimationSound line: unknown model condition '%s' in %s list",token,requiredKey);
    token=ini->getNextTokenOrNull(ini->seps606180());
-   if (token && !_stricmp(token,requiredKey))
+   if (token && !_strcmpi(token,requiredKey))
     token=ini->getNextTokenOrNull(ini->seps606180());
-   if (!token || !_stricmp(token,excludedKey) || !_stricmp(token,animationKey) || !_stricmp(token,framesKey))
+   if (!token || !_strcmpi(token,excludedKey) || !_strcmpi(token,animationKey) || !_strcmpi(token,framesKey))
     done=true;
   } while (!done);
  }
- if (token && !_stricmp(token,excludedKey)) {
+ if (token && !_strcmpi(token,excludedKey)) {
   token=ini->getNextToken(ini->seps606180());
   bool done=false;
   do {
    if (!excluded.setBitByName(token))
     throw INIException(3,"AnimationSound line: unknown model condition '%s' in %s list",token,excludedKey);
    token=ini->getNextTokenOrNull(ini->seps606180());
-   if (token && !_stricmp(token,excludedKey))
+   if (token && !_strcmpi(token,excludedKey))
     token=ini->getNextTokenOrNull(ini->seps606180());
-   if (!token || !_stricmp(token,animationKey) || !_stricmp(token,framesKey))
+   if (!token || !_strcmpi(token,animationKey) || !_strcmpi(token,framesKey))
     done=true;
   } while (!done);
  }
  do {
-  if (!token || _stricmp(token,animationKey))
+  if (!token || _strcmpi(token,animationKey))
    throw INIException(3,"AnimationSound line: expected '%s' next, got '%s'",animationKey,token?token:"<End of line>");
   AsciiString animation(ini->getNextToken(ini->seps606180()));
   token=ini->getNextSubToken(framesKey);
@@ -167,6 +167,6 @@ void parseAnimationSound00606180(INI *ini, void *instance, void *, const void *)
    AnimationSoundInfo item(info,animation,frame,required,excluded);
    ((Rva00606180Tree *)((char *)instance+8))->insert(item);
    token=ini->getNextTokenOrNull(ini->seps606180());
-  } while (token && _stricmp(token,animationKey));
+  } while (token && _strcmpi(token,animationKey));
  } while (token);
 }
