@@ -54,11 +54,11 @@ public:
 };
 
 // Four-byte texture reference returned by value; its destructor releases.
-class Rva00785300TextureRef
+class Rva007849F0Handle
 {
 public:
-	Rva00785300TextureRef() : m_texture(0) {}
-	~Rva00785300TextureRef() { if (m_texture) m_texture->Release_Ref(); }
+	Rva007849F0Handle() : m_texture(0) {}
+	~Rva007849F0Handle() { if (m_texture) m_texture->Release_Ref(); }
 	TextureClass *m_texture;
 };
 
@@ -122,7 +122,7 @@ public:
 class BfmeThingRD
 {
 public:
-	Rva00785300TextureRef bfmeGoRD();
+	Rva007849F0Handle bfmeGoRD();
 };
 class Gen_00784480
 {
@@ -156,29 +156,29 @@ typedef void (__fastcall *Rva00785300CloseFn)(Rva00785FD0Renderer *, void *);
 #define closeTriangles ((Rva00785300CloseFn)j_000361d3)
 #define closeLines ((Rva00785300CloseFn)j_00039559)
 
-static inline TextureFilterClass *filterOf(Rva00785300TextureRef &tex)
+static inline TextureFilterClass *filterOf(Rva007849F0Handle &tex)
 {
 	return reinterpret_cast<TextureFilterClass *>(((ShroudTexture *)&tex)->getFilter());
 }
 
 // The mode is loaded before each getFilter() call, so each store is an inline
 // call that receives the value and fetches the filter itself.
-static inline void setMagFilter(Rva00785300TextureRef &tex, int value)
+static inline void setMagFilter(Rva007849F0Handle &tex, int value)
 {
 	filterOf(tex)->Set_Mag_Filter((TextureFilterClass::FilterType)value);
 }
 
-static inline void setMinFilter(Rva00785300TextureRef &tex, int value)
+static inline void setMinFilter(Rva007849F0Handle &tex, int value)
 {
 	filterOf(tex)->Set_Min_Filter((TextureFilterClass::FilterType)value);
 }
 
-static inline void setMipMapping(Rva00785300TextureRef &tex, int value)
+static inline void setMipMapping(Rva007849F0Handle &tex, int value)
 {
 	filterOf(tex)->Set_Mip_Mapping((TextureFilterClass::FilterType)value);
 }
 
-static inline void setTexture(const Rva00785300TextureRef &tex)
+static inline void setTexture(const Rva007849F0Handle &tex)
 {
 	((BfmeThingVGV *)g_rva00785FD0Renderer)->bfmeSetVGV((BfmeTexVGS **)&tex);
 }
@@ -295,7 +295,7 @@ void Rva00785FD0Item::cleanup()
 			Rva00785300TexturedShape *tri = shape->textured();
 			if (!tri)
 				break;
-			Rva00785300TextureRef tex = ((BfmeThingRD *)tri)->bfmeGoRD();
+			Rva007849F0Handle tex = ((BfmeThingRD *)tri)->bfmeGoRD();
 			if (tex.m_texture)
 			{
 				if (!tri->m_scaled)
@@ -336,7 +336,7 @@ void Rva00785FD0Item::cleanup()
 			if (!tri)
 				break;
 			unsigned color = bfmeHelpWI(tri->m_color);
-			setTexture(Rva00785300TextureRef());
+			setTexture(Rva007849F0Handle());
 			LineVertex0078B040 *v = reserveTriangles(
 				g_rva00785FD0Renderer, tri->m_triangles.size());
 			if (!v)
@@ -360,7 +360,7 @@ void Rva00785FD0Item::cleanup()
 			if (!line)
 				break;
 			unsigned color = bfmeHelpWI(line->m_color);
-			setTexture(Rva00785300TextureRef());
+			setTexture(Rva007849F0Handle());
 			LineVertex0078B040 *cursor = reserveLines(g_rva00785FD0Renderer, line->m_lines.size());
 			if (!cursor)
 				break;

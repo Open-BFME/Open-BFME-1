@@ -4,7 +4,6 @@
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeCmpRE@BfmeOtherRE@@QAEDHH@Z=?load@Rva007E8F20Country@@QAE_NPAVRva007E8810Message@@H@Z")
-#pragma comment(linker, "/alternatename:?bfmeFillRD@BfmeSubRD@@QAEXPAPAX@Z=?j_0003ba61@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeFreeRC@@YAXPAX@Z=??_V@YAXPAX@Z")
 #pragma comment(linker, "/alternatename:?bfmeOneRB@@YAXHPAUBfmeObjRB@@@Z=?j_0003f427@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeTwoRB@@YAXHH@Z=?j_0003fd82@@YAXXZ")
@@ -50,30 +49,36 @@ void BfmeThingRC::bfmeGoRC()
 	}
 }
 
-class BfmeSubRD
+// Four-byte counted handle returned by value (Rva007849F0Handle.cpp).
+class Rva007849F0Handle
 {
 public:
-	void bfmeFillRD(void **out);
+	Rva007849F0Handle() : m_target(0) {}
+	Rva007849F0Handle(const Rva007849F0Handle &other);
+	~Rva007849F0Handle();
+	void *m_target;
+};
+
+class Rva007849F0
+{
+public:
+	Rva007849F0Handle getHandle();
 };
 
 class BfmeThingRD
 {
 public:
-	void **bfmeGoRD(void **out);
+	Rva007849F0Handle bfmeGoRD();
 	char m_bfmePad[0x18];
-	BfmeSubRD *m_bfmeSub;
+	Rva007849F0 *m_bfmeSub;
 };
 
-void **BfmeThingRD::bfmeGoRD(void **out)
+Rva007849F0Handle BfmeThingRD::bfmeGoRD()
 {
-	volatile int tmp = 0;
-	BfmeSubRD *s = m_bfmeSub;
-	if (!s) {
-		*out = 0;
-		return out;
-	}
-	s->bfmeFillRD(out);
-	return out;
+	Rva007849F0 *s = m_bfmeSub;
+	if (!s)
+		return Rva007849F0Handle();
+	return s->getHandle();
 }
 
 class BfmeOtherRE
