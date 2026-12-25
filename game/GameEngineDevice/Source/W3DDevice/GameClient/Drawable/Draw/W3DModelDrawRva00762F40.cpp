@@ -43,7 +43,7 @@ public:
 	float m[12];
 };
 
-extern char Rva006A16B0Empty[];
+extern const char g_bfmeEmptyAscii[];
 
 class BFMERetailAsciiString
 {
@@ -52,7 +52,7 @@ public:
 
 	const char *str() const
 	{
-		return m_data ? (const char *)m_data + 8 : Rva006A16B0Empty;
+		return m_data ? (const char *)m_data + 8 : g_bfmeEmptyAscii;
 	}
 
 private:
