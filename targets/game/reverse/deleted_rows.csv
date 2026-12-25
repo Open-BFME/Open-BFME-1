@@ -39531,3 +39531,5 @@ Gen_listmd_008c3e50,0x008C3E50,"gen-shim scaffold placeholder superseded by the 
 ?j_0055ccd6@@YAXXZ,0x0055CCD6,jump at +6 of the 11-byte adjustor thunk at 0x0055CCD0
 ?j_009ef920@@YAXXZ,0x009EF920,tail jump at +0x20 of deque push_back at 0x009EF900
 ?insert_unique@?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@UPristineBon,0x00024ADC,eighteen separate jump table entries claimed as one emitted 90-byte body under a truncated name; the real body is at 0x00768710 and callers reach it through the first entry
+?dup_007f9602@@YAXXZ,0x007F9602,started two bytes late; the body begins at the aligned 0x007F9600 and returns its receiver
+?dup_00718D05@@YAXXZ,0x00718D05,catch block inside the extent of its parent; the parent row now covers its full 446 bytes

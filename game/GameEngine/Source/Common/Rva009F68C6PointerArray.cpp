@@ -25,3 +25,39 @@ void Rva009F68C6PointerArray::RemoveAll()
 	count = 0;
 	capacity = 0;
 }
+
+// 0x009F69CB: an owner with this array at +0x30 releases it with a tail jump.
+// 0x009F69D3 beside it reaches the same array after deleting its lock at +0x18.
+class Rva009F69CBOwner
+{
+public:
+	void releaseArray();
+
+private:
+	unsigned char lead[0x30];
+	Rva009F68C6PointerArray array;
+};
+
+void Rva009F69CBOwner::releaseArray()
+{
+	array.RemoveAll();
+}
+
+extern "C" void *__cdecl memset(void *memory, int value, unsigned int size);
+#pragma intrinsic(memset)
+
+// 0x009F6848: clears four dwords and returns the receiver.
+class Rva009F6848Record
+{
+public:
+	Rva009F6848Record *clear();
+
+private:
+	int fields[4];
+};
+
+Rva009F6848Record *Rva009F6848Record::clear()
+{
+	memset(this, 0, sizeof(*this));
+	return this;
+}
