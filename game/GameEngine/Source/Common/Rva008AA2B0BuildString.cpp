@@ -39,6 +39,8 @@ public:
 		++m_data->m_refCount;
 	}
 
+	EAStringC &UTF8_Initialize008A0320(int value);
+
 	~EAStringC()
 	{
 		BfmeStringData3AF0 *data = m_data;
@@ -73,12 +75,8 @@ public:
 	BfmeStringData3AF0 *m_data;
 };
 
-// 0x008A0320 is a real body whose ledger name ?d_008a0320@@YAXXZ carries no
-// proven signature, so it is reached through a member-pointer cast: the body
-// takes (this, int) and returns a reference, and retail's caller passes this
-// in ecx, so the call must keep thiscall codegen.
-extern void __cdecl d_008a0320();
-typedef Rva008A0320String &(Rva008A0320String::*Fn008A0320)(int);
+// 0x008A0320 is EAStringC::UTF8_Initialize008A0320(int), a thiscall that
+// returns a reference to the string.
 
 class BfmeStrVKJ
 {
@@ -246,8 +244,7 @@ Rva008C3B60Node *rva008AA2B0(int unused, int count)
 			{
 				Rva008A0320String text;
 				{
-					union { void (*fn)(); Fn008A0320 call; } u = { d_008a0320 };
-					(text.*u.call)(value);
+					reinterpret_cast<EAStringC &>(text).UTF8_Initialize008A0320(value);
 				}
 				((BfmeStrVKJ *)&result)->bfmeAssignVKJ(
 					*(const BfmeStrVKJ *)&text);

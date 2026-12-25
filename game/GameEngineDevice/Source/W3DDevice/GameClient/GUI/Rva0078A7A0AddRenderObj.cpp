@@ -72,7 +72,7 @@ static int g_Va013069CC = 0;
 class Rva009EB960;
 extern Rva009EB960 *Rva0134FAA0;
 #define FirstUpdateSubsystem Rva0134FAA0
-extern float g_bfmeDefaultBR; // 0.0f at VA 0x01075350
+extern const float g_rva01075350; // 0.0f at VA 0x01075350
 extern RenderObjClass *__cdecl Create_Render_Obj(const char *name);
 void *operator new(unsigned int size);
 
@@ -121,7 +121,7 @@ void Rva00789900Init::renderSetup(const AsciiString &, const AsciiString &name, 
 		if (separator == 0 || separator[0] == 0)
 			continue;
 		float factor = (float)(atoi(separator + 1) * 0.01);
-		if (!(factor > g_bfmeDefaultBR))
+		if (!(factor > g_rva01075350))
 			continue;
 
 		LightClass *light = new LightClass(LightClass::POINT);

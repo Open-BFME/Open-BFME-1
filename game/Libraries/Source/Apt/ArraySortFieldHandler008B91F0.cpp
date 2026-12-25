@@ -7,8 +7,11 @@
 // pointer bridge -- and the bridge sits at the call sites, not in a member, so
 // this object emits no body under the pinned placeholder name (one would be
 // judged against retail's 520-byte body at 0x0089CEF0 and charged as a loser).
-void d_0089cef0();
-class BfmeTab1024 {};
+class BfmeTab1024
+{
+public:
+	int bfmeFind1024(int key);
+};
 extern "C" int __cdecl atoi(const char *);
 extern "C" int __cdecl compareValues008B90F0(unsigned *, unsigned *);
 struct BfmeBuf1233 { unsigned short refs, length; };
@@ -88,11 +91,9 @@ extern "C" int bfmeHandler1233(unsigned *a, unsigned *b) {
     Value008B91F0 *right = (Value008B91F0 *)(*b & ~1u);
     if ((left->flags & 0x3f) == 0x1b && !left->undefined() &&
         right->isType(0x1b)) {
-        union { void (*raw)(); int (BfmeTab1024::*typed)(int); } bfmeFind;
-        bfmeFind.raw = &d_0089cef0;
-        b = (unsigned *)(((BfmeTab1024 *)&left->field08)->*bfmeFind.typed)((int)&g_bfmeStr1233);
+        b = (unsigned *)((BfmeTab1024 *)&left->field08)->bfmeFind1024((int)&g_bfmeStr1233);
         if (!b) return 0;
-        a = (unsigned *)(((BfmeTab1024 *)&right->field08)->*bfmeFind.typed)((int)&g_bfmeStr1233);
+        a = (unsigned *)((BfmeTab1024 *)&right->field08)->bfmeFind1024((int)&g_bfmeStr1233);
         if (!a) return 0;
         return compareValues008B90F0((unsigned *)&b, (unsigned *)&a);
     }
