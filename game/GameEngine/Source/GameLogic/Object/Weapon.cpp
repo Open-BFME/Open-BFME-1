@@ -444,7 +444,9 @@ struct BfmeWeaponTemplateFireTimingView
 	Int m_maxDelayBetweenShots;
 };
 
-Int WeaponTemplate::getDelayBetweenShots(const WeaponBonus& bonus) const 
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in WeaponRva001E9FD0PrivateFire.cpp.
+inline __declspec(noinline) Int WeaponTemplate::getDelayBetweenShots(const WeaponBonus& bonus) const 
 {
 	const BfmeWeaponTemplateFireTimingView *self =
 		(const BfmeWeaponTemplateFireTimingView *)this;
@@ -2416,7 +2418,9 @@ public:
 };
 
 // ?getStatus@Weapon@@QBE?AW4WeaponStatus@@XZ
-WeaponStatus Weapon::getStatus() const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in WeaponRva001E9FD0PrivateFire.cpp.
+inline __declspec(noinline) WeaponStatus Weapon::getStatus() const
 {
 	const BfmeWeaponStatusCache *self = (const BfmeWeaponStatusCache *)this;
 

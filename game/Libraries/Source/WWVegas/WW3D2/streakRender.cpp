@@ -32,6 +32,11 @@
 // (2-bit field) and emits that COMDAT copy; rename it so only retail-equal
 // copies carry the name. Inlined calls are unchanged.
 #define Get_Alpha_Test Get_Alpha_Test_LocalView
+// The retail body of RenderStreak (0x0095CE80) is in StreakRendererRenderStreak.cpp.
+// This file keeps the Zero Hour body under a local name, because it is what
+// emits the helpers matched here.
+// ?RenderStreak_LocalView@StreakRendererClass@@ absent-from-retail
+#define RenderStreak RenderStreak_LocalView
 #include "streakrender.h"
 #include "ww3d.h"
 #include "rinfo.h"
@@ -139,7 +144,9 @@ void StreakRendererClass::Render
 
 
 
-void StreakRendererClass::subdivision_util(unsigned int point_cnt, const Vector3 *xformed_pts,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in StreakRendererRenderStreak.cpp.
+inline __declspec(noinline) void StreakRendererClass::subdivision_util(unsigned int point_cnt, const Vector3 *xformed_pts,
 	const float *base_tex_v, unsigned int *p_sub_point_cnt, Vector3 *xformed_subdiv_pts,
 	float *subdiv_tex_v)
 {
@@ -1360,7 +1367,9 @@ void StreakRendererClass::RenderStreak
 // +0x30 here. Five sites in this body, all of them these two members.
 #define BFME_STREAK_VBSIZE(s) (*(unsigned int *)((char *)(s) + 0x44))
 #define BFME_STREAK_VB(s)     (*(VertexFormatXYZUV1 **)((char *)(s) + 0x48))
-VertexFormatXYZUV1 *StreakRendererClass::getVertexBuffer(unsigned int number)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in StreakRendererRenderStreak.cpp.
+inline __declspec(noinline) VertexFormatXYZUV1 *StreakRendererClass::getVertexBuffer(unsigned int number)
 {
 	// TODO: use a stl vector instead of our own array.
 	if (number > BFME_STREAK_VBSIZE(this))
