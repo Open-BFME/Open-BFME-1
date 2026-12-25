@@ -97,17 +97,13 @@ public:
 	bool test( int x, int y ) const;
 };
 
-// Retail 0x012F7FE0: BaseHeightMapRenderObjClass *TheTerrainRenderObject
-// (W3DDevice/GameClient/BaseHeightMap.h). Only getStaticDiffuse is needed, so
-// the class stays opaque and the call is made through a cast at the one use.
-class BaseHeightMapRenderObjClass;
-extern BaseHeightMapRenderObjClass *TheTerrainRenderObject;
-
-class BfmeA1087
+// Retail 0x012F7FE0. The terrain query reaches 0x006CC7B0 via ILT 0x0002B04E.
+class BaseHeightMapRenderObjClass
 {
 public:
 	int getStaticDiffuse( int x, int y );
 };
+extern BaseHeightMapRenderObjClass *TheTerrainRenderObject;
 
 class WorldHeightMap
 {
@@ -124,15 +120,6 @@ public:
 			return 0;
 		return m_data[ndx];
 	}
-	bool getFlipState( Int x, Int y ) const
-	{
-		if (x < 0 || y < 0 || y >= m_height || x >= m_width)
-			return false;
-		unsigned ndx = m_flipStride * y + (x >> 3);
-		if (ndx >= m_flipBits.size())
-			return false;
-		return (m_flipBits[ndx] & (1 << (x & 7))) != 0;
-	}
 	bool testFlip( Int x, Int y ) const { return ((const Rva00729300BitPlane *)this)->test( x, y ); }
 	ShroudTexture rva0074C4F0( Int xOrigin, Int yOrigin, Int width, Int pixelsPerGrid, Int format );
 
@@ -148,6 +135,18 @@ public:
 	unsigned char m_pad38[0x44 - 0x38];
 	_STL::vector<unsigned char> m_flipBits;		// +0x44
 };
+
+// Both terrain loops inline the bounds check and read the vector at +0x44.
+// Keep this layout-specific access local to the loop's translation unit.
+static inline bool getFlipState( const WorldHeightMap *map, Int x, Int y )
+{
+	if (x < 0 || y < 0 || y >= map->m_height || x >= map->m_width)
+		return false;
+	unsigned ndx = map->m_flipStride * y + (x >> 3);
+	if (ndx >= map->m_flipBits.size())
+		return false;
+	return (map->m_flipBits[ndx] & (1 << (x & 7))) != 0;
+}
 
 #define MAP_XY_FACTOR 10.0f
 #define MAP_HEIGHT_SCALE (MAP_XY_FACTOR/256.0f)
@@ -243,8 +242,8 @@ void W3DTerrainBackground::doTesselatedUpdate( const IRegion2D &partialRange, Wo
 	// Add to the vertex buffer.
 	for (j=minY; j<=maxY; j++) {
 		for (i=minX; i<=maxX; i++) {
-			if (m_map->getFlipState(i, j)) {
-				Int diffuse = ((BfmeA1087 *)TheTerrainRenderObject)->getStaticDiffuse(i,j);
+			if (getFlipState(m_map, i, j)) {
+				Int diffuse = TheTerrainRenderObject->getStaticDiffuse(i,j);
 				Vector3 pos;
 				Int k = i<limitX?i:limitX;
 				Int l = j<limitY?j:limitY;
