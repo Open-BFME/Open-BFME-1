@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /GX
+// cl: /DNDEBUG /MD /GX /Igame/Libraries/Source/WWVegas/WWLib
 // readable body of ?init@LANAPI@@UAEXXZ: game/GameEngine/Source/GameNetwork/lanapi.cpp
 
 // The six LANAPI bodies that turn on our own address on the LAN.
@@ -23,6 +23,7 @@
 // both stay and this comment is the reconciliation.
 
 #include "../../Include/Common/ScalarTypes.h"
+#include "string_base.h"
 
 
 typedef unsigned short WideChar;
@@ -105,11 +106,9 @@ private:
 class AsciiString
 {
 public:
-	void set(const char *text, Int length);
-
 	AsciiString &operator=(const char *text)
 	{
-		set(text, text ? (Int)strlen(text) : 0);
+		((StringBase<char> *)this)->set(text, text ? (Int)strlen(text) : 0);
 		return *this;
 	}
 

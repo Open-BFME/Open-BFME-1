@@ -1,8 +1,9 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // readable body of ?Load_Geom@W3DShadowGeometryManager@@QAEHPAVRenderObjClass@@PBD@Z: game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp
 // Open-BFME5: clean C++ reconstruction of W3DShadowGeometryManager::Load_Geom.
 
 #include "../../../../../GameEngine/Include/Common/ScalarTypes.h"
+#include "string_base.h"
 #define FALSE false
 #define TRUE true
 #ifndef NULL
@@ -66,7 +67,6 @@ class AsciiString
 public:
 	AsciiString(void) : m_data(0) {}
 	~AsciiString(void);
-	void set(const char *text, int length);
 	const char *str(void) const
 	{
 		static const char nullCharacter = 0;
@@ -120,7 +120,7 @@ public:
 	{
 		AsciiString *namebuf = &m_namebuf;
 		int length = name ? (int)strlen(name) : 0;
-		namebuf->set(name, length);
+		((StringBase<char> *)namebuf)->set(name, length);
 	}
 
 private:
