@@ -49,8 +49,20 @@ struct BfmeThingCRA
 	void *m_bfmeKey;
 };
 
-BfmeResCRA *__stdcall bfmeGoCRA(BfmeThingCRA *thing)
+class Object;
+class UpgradeSink;
+
+// GiveUpgradeUpdate (0x0025E610) calls this thiscall on itself; the body never
+// reads ECX.
+class Rva0025DE10Call
 {
+public:
+	UpgradeSink *callAt0025DE10(Object *target);
+};
+
+UpgradeSink *Rva0025DE10Call::callAt0025DE10(Object *target)
+{
+	BfmeThingCRA *thing = (BfmeThingCRA *)target;
 	if (thing == 0)
 		return 0;
 	int id = (int)(size_t)thing->m_bfmeKey;
@@ -61,5 +73,5 @@ BfmeResCRA *__stdcall bfmeGoCRA(BfmeThingCRA *thing)
 	BfmeSubCRA *sub = mid->m_bfmeSub;
 	if (sub == 0)
 		return 0;
-	return sub->bfmeGetCRA();
+	return (UpgradeSink *)sub->bfmeGetCRA();
 }

@@ -30581,7 +30581,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeGoCPE@BfmeThingCPE@@QAE_NXZ,,0x002142D0,49,game/GameEngine/Source/Common/BfmeConv633.cpp,matched,
 ?bfmeGoCQB@BfmeThingCQB@@QAEXPAX@Z,,0x002341C0,47,game/GameEngine/Source/Common/BfmeConv634.cpp,matched,
 ?bfmeGoCQE@BfmeThingCQE@@QAEXPAVBfmeArgCQE@@@Z,,0x00248AA0,51,game/GameEngine/Source/Common/BfmeConv637.cpp,matched,
-?bfmeGoCRA@@YGPAVBfmeResCRA@@PAUBfmeThingCRA@@@Z,,0x0025DE10,52,game/GameEngine/Source/Common/BfmeConv632.cpp,matched,
 ?bfmeGoCRB@BfmeThingCRB@@QAEXPAX0@Z,,0x00267A10,54,game/GameEngine/Source/Common/BfmeConv635.cpp,matched,
 ?bfmeGoCRC@@YAXPAUBfmeThingCRC@@PAX1@Z,,0x00263A60,53,game/GameEngine/Source/Common/BfmeConv636.cpp,matched,
 ?bfmeGoCS@BfmeThingCS@@QAEXPAVBfmeTargetCS@@@Z,,0x0040D9C0,26,game/GameEngine/Source/Common/BfmeOneHundredEightyFour.cpp,matched,
@@ -173528,3 +173527,4 @@ __chkstk,,0x009F6C60,61,inputs/toolchains/vs2003/Program Files/Microsoft Visual 
 ??_F?$list@U?$pair@VAsciiString@@W4ObjectID@@@_STL@@V?$allocator@U?$pair@VAsciiString@@W4ObjectID@@@_STL@@@2@@_STL@@QAEXXZ,,0x00344B10,13,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineRva00347E60.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00344B10-script-object-list-ctor.md;ScriptEngine named-object list default constructor closure; ilt_oracle CONFIRMED;model=claude-opus-5-6;host=ymo-workstation
 ??0?$list@U?$pair@VAsciiString@@W4ObjectID@@@_STL@@V?$allocator@U?$pair@VAsciiString@@W4ObjectID@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$pair@VAsciiString@@W4ObjectID@@@_STL@@@1@@Z,,0x00343C70,32,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineRva00347E60.cpp,matched,ScriptEngine named-object list constructor; ilt_oracle CONFIRMED;model=claude-opus-5-6;host=ymo-workstation
 ?GetSnapshotName@ScriptEngine@@MAEPBDXZ,,0x00348410,6,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineRva00347E60.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00344B10-script-object-list-ctor.md;Snapshot vtable 0x010E7A18 slot 2; returns the class name literal;model=claude-opus-5-6;host=ymo-workstation
+?callAt0025DE10@Rva0025DE10Call@@QAEPAVUpgradeSink@@PAVObject@@@Z,,0x0025DE10,52,game/GameEngine/Source/Common/BfmeConv632.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0025de10-upgrade-sink-call.md;model=claude-sonnet-5-6;host=ymo-workstation
