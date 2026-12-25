@@ -3,8 +3,8 @@
 //
 // OpenContain primary vtable slot +0x48 at retail RVA 0x00228050: sends every
 // contained object of kind 33 whose controlling player differs from the given
-// object's out of the container, after giving its StealthUpdate a one-frame
-// grant. The method name is not recovered.
+// object's out of the container, after marking its StealthUpdate as
+// detected. The method name is not recovered.
 
 #include <bitset>
 #include <list>
@@ -65,7 +65,7 @@ private:
 class StealthUpdate
 {
 public:
-	void receiveGrant(Bool active, UnsignedInt frames);
+	void markAsDetected(UnsignedInt numFrames, Bool propagate);
 };
 
 class Module;
@@ -145,7 +145,7 @@ Bool Rva00228050OpenContain::method(Object *other)
 				static const NameKeyType key_StealthUpdate = NAMEKEY("StealthUpdate");
 				StealthUpdate *stealth = (StealthUpdate *)rider->findModule(key_StealthUpdate);
 				if (stealth)
-					stealth->receiveGrant(false, 1);
+					stealth->markAsDetected(0, true);
 				rider->getAI()->getCommandInterface()->aiExit(getObject(), CMD_FROM_AI);
 			}
 			else

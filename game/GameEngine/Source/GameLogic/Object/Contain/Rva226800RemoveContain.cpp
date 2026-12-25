@@ -62,7 +62,7 @@ public:
 class StealthUpdate
 {
 public:
-	void receiveGrant(Bool active, UnsignedInt frames);
+	void markAsDetected(UnsignedInt numFrames, Bool propagate);
 };
 
 class Module;
@@ -217,7 +217,7 @@ void Rva226800RemoveContain::remove(Object *object, Bool exposeStealthUnits)
 				((Rva226800NameKeyGenerator *)TheNameKeyGenerator)->nameToKey("StealthUpdate");
 			StealthUpdate *stealth = (StealthUpdate *)object->findModule(key_StealthUpdate);
 			if (stealth)
-				stealth->receiveGrant(false, 1);
+				stealth->markAsDetected(0, true);
 		}
 	}
 
