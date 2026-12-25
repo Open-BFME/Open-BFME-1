@@ -25530,5 +25530,75 @@
   "after_sha256": "0965a7cf666cf7d02ec299223acf846203476f50eebd1bc1e0cf45d783e21556",
   "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
   "reason": "false file pair: over the whole range git pairs this deleted draft with a source that landed another function; its real successor is Rva002417E0MemberMove.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001e9fd0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva002417E0MemberMove.cpp",
+  "old_name": "m_linearTargets",
+  "new_name": "rva001B8010",
+  "before_sha256": "ea7288a4631e8e1f740abb10b5529fa50aa2e34d7373cf7c0a23d3bfe78b1936",
+  "after_sha256": "da7e5227b3860a1a942b3363de20ffbe130be0cd69239756c86e3631fb7d551b",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false file pair: over the whole range git pairs this deleted draft with a source that landed another function; its real successor is WeaponRva001E9FD0PrivateFire.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva002417E0MemberMove.cpp",
+  "old_name": "pad1BC",
+  "new_name": "m_unmodelled_18",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "da7e5227b3860a1a942b3363de20ffbe130be0cd69239756c86e3631fb7d551b",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false token pair: the draft padded AIUpdateInterface at 0x1BC, the landed source has no such gap; m_unmodelled_18 pads another class"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva002417E0MemberMove.cpp",
+  "old_name": "raw",
+  "new_name": "j_000131a6",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "da7e5227b3860a1a942b3363de20ffbe130be0cd69239756c86e3631fb7d551b",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false token pair: raw is a parameter of a cast helper in the draft, j_000131a6 a jump table entry the landed source calls"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva002417E0MemberMove.cpp",
+  "old_name": "slot000",
+  "new_name": "rva002417E0",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "da7e5227b3860a1a942b3363de20ffbe130be0cd69239756c86e3631fb7d551b",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false token pair: slot000 is a virtual slot of a view class in the draft, rva002417E0 the landed function itself"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e6ee0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderExamineNeighboringCells003E6EE0.cpp",
+  "old_name": "initialize",
+  "new_name": "bfmeCopyIndexed",
+  "before_sha256": "01c44c28c5a6c43af5838c8c3618a066ce0d75daff838cca14e8da9b3ddf0202",
+  "after_sha256": "0a39555be1575fead192bdaa9f6cbd12c5d3bf57c839ab205cbd35866e72e7ca",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false token pair: initialize set up a movement-info helper (0x003DB820) in the draft; bfmeCopyIndexed is the ledger name of 0x003D6400"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e6ee0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderExamineNeighboringCells003E6EE0.cpp",
+  "old_name": "removeFromOpenList",
+  "new_name": "bfmeCopyIndexed",
+  "before_sha256": "01c44c28c5a6c43af5838c8c3618a066ce0d75daff838cca14e8da9b3ddf0202",
+  "after_sha256": "0a39555be1575fead192bdaa9f6cbd12c5d3bf57c839ab205cbd35866e72e7ca",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false token pair: the draft called PathfindCell::removeFromOpenList before the insertion; the landed source has no such call, and bfmeCopyIndexed is the ledger name of 0x003D6400"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0038d100.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/GameLogicRva0038D100.cpp",
+  "old_name": "LoadGameFadeHolder",
+  "new_name": "Rva0038BD90NamedPtr",
+  "before_sha256": "4b19e9a9da76b473b1b97c1640fdc8aa52999cedbc2be38ada2cb3fa9850934b",
+  "after_sha256": "f0e68105e46462e0d37654895c647cb76b25b28da7bb19fce463f661176d3857",
+  "evidence": "targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md",
+  "reason": "The attempt built postTimedOp's holder through LoadGameFadeHolder(AsciiString). Retail's thunk table contradicts that decorated constructor name at 0x0038BD90 (tools/ilt_oracle.py) and the commit guard refuses it. The ledger already names that body Rva0038BD90NamedPtr, so the source uses that class."
  }
 ]

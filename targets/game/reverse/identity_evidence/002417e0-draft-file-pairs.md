@@ -10,3 +10,12 @@ of them up, so names are compared between unrelated functions:
   That body landed in `Rva002417E0MemberMove.cpp`.
 
 Each landing commit passed the same check on its own, against the right file.
+
+After the call names were bound to the ledger, git pairs `0x002417e0.cpp`
+with its real successor, but the token comparison lines up unrelated names:
+
+- `pad1BC`, `raw` and `slot000` are a padding, a helper parameter and a view
+  slot of the draft. None was renamed.
+- `attempts/0x003e6ee0.cpp` called `initialize` (helper at 0x003DB820) and
+  `removeFromOpenList`. Neither is the body at 0x003D6400, which the ledger
+  names `bfmeCopyIndexed`.
