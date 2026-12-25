@@ -47,4 +47,4 @@ bool Gen_002281B0::bfmeUpdate(BfmeObjB0 *obj, int mode)
 
 // The callees below have a byte-matched retail body under another name;
 // each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:?find@Rva00223160Map@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@_STL@@ABH@Z=dup_223160")
+#pragma comment(linker, "/alternatename:?find@Rva00223160Map@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@_STL@@ABH@Z=?j_000346da@@YAXXZ")

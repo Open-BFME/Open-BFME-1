@@ -29,10 +29,6 @@ private:
 	unsigned int m_214;
 };
 
-// Slot 0 of the retail vtable 0x010B40F0 is the deleting destructor 0x00259EE0,
-// which calls the complete destructor 0x00259F10 through the thunk 0x0002C78C.
-#pragma comment(linker, "/alternatename:??1DarknessSpecialPowerModuleData@@UAE@XZ=?j_0002c78c@@YAXXZ")
-
 // ??0DarknessSpecialPowerModuleData@@QAE@XZ
 DarknessSpecialPowerModuleData::DarknessSpecialPowerModuleData()
 {

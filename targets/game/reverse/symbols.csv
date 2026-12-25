@@ -92983,13 +92983,6 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?merge@PairMerge00406EC0@@QAEXPBVPathfindCell@@0@Z,0x0001EA06,abi-view=?merge@PairMerge00406EC0@@QAEXPBUPathfindCell@@0@Z;the same method with PathfindCell compiled as a class (the pathfind shim declares it so); 0x00407030 calls ILT 0x0001EA06 twice with the zone manager in ECX and two cell pointers
 ??0Rva006910F0Handle@@QAE@ABV0@@Z,0x0003834D,ILT thunk to the file reference copy constructor 0x00691110; called by 0x006B9500
 ?erase@?$list@PAURva006B9320Request@@V?$allocator@PAURva006B9320Request@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAURva006B9320Request@@U?$_Nonconst_traits@PAURva006B9320Request@@@_STL@@@2@U32@@Z,0x00007CE3,ILT thunk to the pointer-list erase 0x0069B5D0; called by 0x006B9500
-??1DarknessSpecialPowerModuleData@@UAE@XZ,0x0002C78C,ILT to the complete destructor 0x00259F10; reached from the deleting destructor 0x00259EE0 in slot 0 of vtable 0x010B40F0 that the constructor 0x00259EB0 installs
-?slot00@Rva00267FC0@@UBEXXZ,0x0001D683,ILT held by slot 0 of the SpecialPowerModule interface vtable VA 0x010B7B00
-?slot01@Rva00267FC0@@UBEXXZ,0x0000FDC6,ILT held by slot 1 of the SpecialPowerModule interface vtable VA 0x010B7B00
-?slot03@Rva00267FC0@@UBEXXZ,0x0004298D,ILT held by slot 3 of the SpecialPowerModule interface vtable VA 0x010B7B00
-?slot04@Rva00267FC0@@UBEXXZ,0x0002DF38,ILT held by slot 4 of the SpecialPowerModule interface vtable VA 0x010B7B00
-?slot09@Rva00267FC0@@UAEXXZ,0x0002806F,ILT held by slot 9 of the SpecialPowerModule interface vtable VA 0x010B7B00
-?slot15@Rva00267FC0@@UAEXXZ,0x00042C1C,ILT held by slot 15 of the SpecialPowerModule interface vtable VA 0x010B7B00
 ??1Rva00593980GameClientMember@@QAE@XZ,0x00042E51,destructor of the member at +0x154; unwind funclet 0x00C37E99 of the constructor 0x00597FC0 jumps to this ILT
 ??1Rva00597790@@QAE@XZ,0x00011D42,destructor of the member at +0x17C; unwind funclet 0x00C37EA7 of the constructor 0x00597FC0 jumps to this ILT
 ??1Rva00592570ResourceImageSlot@@QAE@XZ,0x00049E72,destructor of the member at +0x460; unwind funclet 0x00C37EC3 of the constructor 0x00597FC0 jumps to this ILT
