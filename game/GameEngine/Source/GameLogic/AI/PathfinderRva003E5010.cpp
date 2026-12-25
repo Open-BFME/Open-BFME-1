@@ -35,7 +35,6 @@ extern "C" __declspec(dllimport) double __cdecl floor( double );
 
 extern const float g_bfmeDirectionWeight1285;
 extern const float g_Rva010977E0;
-extern const float g_Va010EEB2C;	// 1/32, the step along the way to the target
 extern const float g_rva01075350;
 extern float g_Rva01095F98;
 
@@ -294,7 +293,7 @@ void Pathfinder::rva003E5010( Object *source, Coord3D *destination, Object *targ
 	ICoord2D last;
 	last.x = last.y = -1;
 	Real t;
-	for (t = 0.0f; t <= 1.0f; t += g_Va010EEB2C)
+	for (t = 0.0f; t <= 1.0f; t += 0.03125f)
 	{
 		Real x = (1.0f - t) * destination->x + t * target->m_position.x;
 		Real y = (1.0f - t) * destination->y + t * target->m_position.y;
