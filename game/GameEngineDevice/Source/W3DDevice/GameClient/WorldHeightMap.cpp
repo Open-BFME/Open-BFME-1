@@ -341,15 +341,8 @@ BfmeMapObjectListHolder *BfmeTheMapObjectListHolder;	///< retail [0x012ED5DC]
 	return count;
 }
 
-//-------------------------------------------------------------------------------------------------
-// ?getThingTemplate@MapObject@@QBEPBVThingTemplate@@XZ present-unmatched
-const ThingTemplate *MapObject::getThingTemplate( void ) const
-{
-	if (m_thingTemplate)
-		return (const ThingTemplate*) m_thingTemplate->getFinalOverride(); 
-	
-	return NULL;
-}
+// MapObject::getThingTemplate is inline at its matched callers; retail has no
+// claimed out-of-line body, and the Zero Hour copy here was a second definition.
 
 
 /* ********* WorldHeightMap class ****************************/
