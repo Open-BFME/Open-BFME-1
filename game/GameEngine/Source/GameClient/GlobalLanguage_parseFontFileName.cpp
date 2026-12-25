@@ -38,6 +38,6 @@ void GlobalLanguage::parseFontFileName( INI *ini, void *instance, void *store, c
 	GlobalLanguage *self = (GlobalLanguage *)instance;
 	AsciiString token = ini->getNextAsciiString();
 	Open2Rec439370 entry;
-	entry.m_at00.set( token );
+	((StringBase<char> &)entry.m_at00).set( (const StringBase<char> &)token );
 	self->m_localFonts.push_front( entry );
 }

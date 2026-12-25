@@ -107,12 +107,12 @@ void CampaignManager::xfer(Xfer *xfer)
 
     AsciiString currentCampaign;
     if (m_currentCampaign)
-        currentCampaign.set(m_currentCampaign->m_name);
+        ((StringBase<char> &)currentCampaign).set((const StringBase<char> &)m_currentCampaign->m_name);
     xfer->xferAsciiString(&currentCampaign);
 
     AsciiString currentMission;
     if (m_currentMission)
-        currentMission.set(m_currentMission->m_name);
+        ((StringBase<char> &)currentMission).set((const StringBase<char> &)m_currentMission->m_name);
     xfer->xferAsciiString(&currentMission);
 
     xfer->xferInt(&m_currentRankPoints);
