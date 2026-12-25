@@ -133,12 +133,6 @@ UDP::UDP()
   myPort=0;
 }
 
-UDP::~UDP()
-{
-	if (fd)
-		closesocket(fd);
-}
-
 Int UDP::Bind(const char *Host,UnsignedShort port)
 {
   char hostName[100];
