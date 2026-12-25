@@ -7,7 +7,8 @@ class AIGroup
     void groupAttackObjectPrivate(bool, Object *, int, CommandSourceType);
 };
 
-void d_00155da0();
+// The matched body at 0x00155DA0, by its ledger name.
+extern "C" void __cdecl __identifier("?attack00155DA0@AIGroupGroupAttackObjectPrivateShim@@QAEX_NPAVObject@@HW4CommandSourceType@@@Z")();
 
 class AIGroupGroupAttackObjectPrivateShim
 {
@@ -18,10 +19,10 @@ public:
 void AIGroup::groupAttackObjectPrivate(bool forced, Object *target, int maxShots, CommandSourceType source)
 {
     union {
-        void (*asFunction)(void);
+        void (__cdecl *asFunction)(void);
         void (AIGroupGroupAttackObjectPrivateShim::*asMember)(bool, Object *, int, CommandSourceType);
     } targetCall;
-    targetCall.asFunction = d_00155da0;
+    targetCall.asFunction = &__identifier("?attack00155DA0@AIGroupGroupAttackObjectPrivateShim@@QAEX_NPAVObject@@HW4CommandSourceType@@@Z");
     (((AIGroupGroupAttackObjectPrivateShim *)this)->*targetCall.asMember)(
         forced, target, maxShots, source);
 }

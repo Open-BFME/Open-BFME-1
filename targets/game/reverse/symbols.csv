@@ -81477,7 +81477,6 @@ name,address,notes
 ?d_000da060@@YAXXZ,0x000DA060,address-only legacy dump compatibility
 ?d_00112a50@@YAXXZ,0x00112A50,Address-only compatibility for withdrawn dump; native embedPristineMap body (game/GameEngine/Source/Common/System/SaveGame/GameStateMapDoXfer.cpp); game/gen_asm/d_000f93a0.asm still names this dump
 ?d_00112f30@@YAXXZ,0x00112F30,Address-only compatibility for withdrawn dump; native ?rva00112F30@@YAXABVAsciiString@@AAV1@@Z body (game/GameEngine/Source/Common/System/SaveGame/GameStateMapDoXfer.cpp); game/gen_asm/d_000f93a0.asm still calls this name
-?d_00155da0@@YAXXZ,0x00155DA0,Address-only compatibility for the retired dump name; game/GameEngine/Source/GameLogic/AI/AIGroupGroupAttackObjectPrivateThunk.cpp still calls it; body is attack00155DA0
 ?d_0016af70@@YAXXZ,0x0016AF70,legacy address-only alias of ?rva0016AF70@@YA_NPAVRva0016AF70State@@PAX@Z; game/GameEngine/Source/GameLogic/AI/AttackStateMachineCtor.cpp still names this symbol after the dump conversion
 ?d_001f0960@@YAXXZ,0x001F0960,Address-only compatibility for withdrawn dump; native ?update@BezierProjectileBehavior@@UAE?AW4UpdateSleepTime@@XZ body (game/GameEngine/Source/GameLogic/Object/Behavior/BezierProjectileBehavior_update.cpp); game/gen_asm/d_001e7c30.asm still calls this name
 ?d_001f96e0@@YAXXZ,0x001F96E0,Address-only compatibility for the retired dump name; game/GameEngine/Source/Common/BfmeThreeHundredSixteen.cpp still calls it; body is ?createWaypoints@DynamicPortalBehaviour@@QAEXXZ

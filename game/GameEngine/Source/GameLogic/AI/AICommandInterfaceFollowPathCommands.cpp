@@ -144,7 +144,9 @@ void AICommandInterface::aiBfmeCommand9FollowPath( const _STL::vector<Coord3D> *
 	aiDoCommand(&parms);
 }
 
-void AICommandInterface::aiBfmeCommand36FollowPath( const _STL::vector<Coord3D> *path, Object *object, Object *otherObject, CommandSourceType commandSource )
+// 36 and 37 are select-any so that Rva00157BE0AIGroupFormationMove.cpp, which must
+// see their bodies to match, can carry its own copies.
+inline __declspec(noinline) void AICommandInterface::aiBfmeCommand36FollowPath( const _STL::vector<Coord3D> *path, Object *object, Object *otherObject, CommandSourceType commandSource )
 {
 	AICommandParms parms(AICMD_BFME_36, commandSource);
 	parms.m_coords = *path;
@@ -153,7 +155,7 @@ void AICommandInterface::aiBfmeCommand36FollowPath( const _STL::vector<Coord3D> 
 	aiDoCommand(&parms);
 }
 
-void AICommandInterface::aiBfmeCommand37FollowPath( const _STL::vector<Coord3D> *path, Object *object, Object *otherObject, CommandSourceType commandSource )
+inline __declspec(noinline) void AICommandInterface::aiBfmeCommand37FollowPath( const _STL::vector<Coord3D> *path, Object *object, Object *otherObject, CommandSourceType commandSource )
 {
 	AICommandParms parms(AICMD_BFME_37, commandSource);
 	parms.m_coords = *path;
@@ -168,4 +170,12 @@ void AICommandInterface::aiFollowExitProductionPath( const _STL::vector<Coord3D>
 	parms.m_coords = *path;
 	parms.m_obj = ignoreObject;
 	aiDoCommand(&parms);
+}
+
+// Emits the two select-any bodies above.
+// ?forceFollowPathCommands3637@@YAXPAVAICommandInterface@@PBV?$vector@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@@Z absent-from-retail
+void forceFollowPathCommands3637(AICommandInterface *commands, const _STL::vector<Coord3D> *path)
+{
+	commands->aiBfmeCommand36FollowPath(path, 0, 0, (CommandSourceType)0);
+	commands->aiBfmeCommand37FollowPath(path, 0, 0, (CommandSourceType)0);
 }
