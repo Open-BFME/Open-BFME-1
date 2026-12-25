@@ -40,11 +40,25 @@ private:
  char m_flag;
 };
 
-Gen_00895670::Gen_00895670(BfmeRefVGO obj, void *extra)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in AptLinkerLoad00896AF0.cpp.
+inline __declspec(noinline) Gen_00895670::Gen_00895670(BfmeRefVGO obj, void *extra)
 {
  m_zero=0;
  m_obj=obj.m_bfmeP;
  if(obj.m_bfmeP) ++*(int*)obj.m_bfmeP;
  m_extra=extra;
  m_flag=0;
+}
+
+struct ForceGen_00895670Gen_00895670Tag {};
+inline void *operator new(unsigned int, void *memory, ForceGen_00895670Gen_00895670Tag *)
+{
+	return memory;
+}
+
+// ?forceGen_00895670Gen_00895670@@YAXPAXVBfmeRefVGO@@0@Z absent-from-retail
+void forceGen_00895670Gen_00895670(void *memory, BfmeRefVGO obj, void *extra)
+{
+	new (memory, (ForceGen_00895670Gen_00895670Tag *)0) Gen_00895670(obj, extra);
 }

@@ -32,7 +32,10 @@ struct GeometryShape
 };
 
 // ??0GeometryShape@@QAE@ABU0@@Z
-GeometryShape::GeometryShape(const GeometryShape &other)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in GeometryParseOther.cpp,
+// GeometryShapeVectorCopyConstructor.cpp.
+inline __declspec(noinline) GeometryShape::GeometryShape(const GeometryShape &other)
 	: m_type(other.m_type),
 	  m_height(other.m_height),
 	  m_majorRadius(other.m_majorRadius),
@@ -44,4 +47,16 @@ GeometryShape::GeometryShape(const GeometryShape &other)
 	  m_enabled(other.m_enabled),
 	  m_unmodelled21()
 {
+}
+
+struct ForceGeometryShapeGeometryShapeTag {};
+inline void *operator new(unsigned int, void *memory, ForceGeometryShapeGeometryShapeTag *)
+{
+	return memory;
+}
+
+// ?forceGeometryShapeGeometryShape@@YAXPAXABUGeometryShape@@@Z absent-from-retail
+void forceGeometryShapeGeometryShape(void *memory, const GeometryShape &other)
+{
+	new (memory, (ForceGeometryShapeGeometryShapeTag *)0) GeometryShape(other);
 }

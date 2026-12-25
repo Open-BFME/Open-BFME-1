@@ -75,6 +75,7 @@ public:
 
 class GeometryInfo : public Snapshot
 {
+	friend void *forceGeometryInfoCalcBoundingStuff();
 public:
 	void rva0087E650(Rva0087E650Bounds *bounds);
 
@@ -148,7 +149,9 @@ __declspec(noinline) Real GeometryShape::rva0087ED70() const
 }
 
 // ?calcBoundingStuff@GeometryInfo@@AAEXXZ
-void GeometryInfo::calcBoundingStuff()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in GeometryParseOther.cpp.
+inline __declspec(noinline) void GeometryInfo::calcBoundingStuff()
 {
 	m_boundingCircleRadius = 0.0f;
 	m_boundingSphereRadius = 0.0f;
@@ -169,4 +172,11 @@ void GeometryInfo::calcBoundingStuff()
 	m_boundsCenter18.z = (bounds.m_maxZ + bounds.m_minZ) * g_rva0107533C;
 	m_extent24 = bfmeMax(bounds.m_maxX, -bounds.m_minX);
 	m_extent28 = bfmeMax(bounds.m_maxY, -bounds.m_maxY);
+}
+
+// ?forceGeometryInfoCalcBoundingStuff@@YAPAXXZ absent-from-retail
+void *forceGeometryInfoCalcBoundingStuff()
+{
+	void (GeometryInfo::*function)() = &GeometryInfo::calcBoundingStuff;
+	return *(void **)&function;
 }
