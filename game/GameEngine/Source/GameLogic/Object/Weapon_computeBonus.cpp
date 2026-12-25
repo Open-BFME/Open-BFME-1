@@ -63,6 +63,7 @@ public:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Weapon.h
 class Weapon
 {
+	friend void *forceWeaponComputeBonus();
 protected:
 	void computeBonus(const Object *source, UnsignedInt extra,
 			WeaponBonus &bonus) const;
@@ -73,7 +74,9 @@ private:
 };
 
 // ?computeBonus@Weapon@@IBEXPBVObject@@IAAVWeaponBonus@@@Z
-void Weapon::computeBonus(const Object *source, UnsignedInt extra,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in WeaponRva001E9FD0PrivateFire.cpp.
+inline __declspec(noinline) void Weapon::computeBonus(const Object *source, UnsignedInt extra,
 		WeaponBonus &bonus) const
 {
 	bonus.m_bfmeA = 1.0f;
@@ -94,4 +97,11 @@ void Weapon::computeBonus(const Object *source, UnsignedInt extra,
 
 	if (own)
 		own->bfmeApplyBonuses(mask, bonus);
+}
+
+// ?forceWeaponComputeBonus@@YAPAXXZ absent-from-retail
+void *forceWeaponComputeBonus()
+{
+	void (Weapon::*function)(const Object *, UnsignedInt, WeaponBonus &) const = &Weapon::computeBonus;
+	return *(void **)&function;
 }

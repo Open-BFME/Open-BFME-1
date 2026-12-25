@@ -25,14 +25,14 @@ enum KindOfType { KINDOF_BFME_108 = 108 };
 class Overridable
 {
 public:
-	Overridable *getFinalOverride( void );
+	const Overridable *getFinalOverride( void ) const;
 	void *m_vtable;
 	Overridable *m_nextOverride;
 };
 class ThingTemplate : public Overridable
 {
 public:
-	ThingTemplate *getFinalOverride( void )
+	ThingTemplate *finalOverride( void )
 	{
 		if (m_nextOverride == 0) return this;
 		return (ThingTemplate *)m_nextOverride->getFinalOverride();
@@ -155,11 +155,11 @@ inline __declspec(noinline) void Pathfinder::getRadiusAndCenter(
 	Real diameter;
 	Int maxRadius = 2;
 	ThingTemplate *t1 = object->getTemplate();
-	if ((t1 == 0 ? t1 : t1->getFinalOverride())->m_flagsC8 & 0x400) {
+	if ((t1 == 0 ? t1 : t1->finalOverride())->m_flagsC8 & 0x400) {
 		maxRadius = 4;
 	} else {
 		ThingTemplate *t2 = object->getTemplate();
-		if ((t2 == 0 ? t2 : t2->getFinalOverride())->m_flagsD4 & 0x1000) {
+		if ((t2 == 0 ? t2 : t2->finalOverride())->m_flagsD4 & 0x1000) {
 			maxRadius = 4;
 		}
 	}
@@ -170,9 +170,9 @@ inline __declspec(noinline) void Pathfinder::getRadiusAndCenter(
 	}
 
 	if ((object->getTemplate() == 0 ? object->getTemplate() :
-		object->getTemplate()->getFinalOverride())->m_level > g_rva01075350) {
+		object->getTemplate()->finalOverride())->m_level > g_rva01075350) {
 		diameter = (object->getTemplate() == 0 ? object->getTemplate() :
-		object->getTemplate()->getFinalOverride())->m_level;
+		object->getTemplate()->finalOverride())->m_level;
 	}
 
 	radius = FL2( diameter / 10.0f + g_Rva01095F98 );

@@ -31,7 +31,7 @@ extern Rva00899560Pool *g_rva01337810GcRoots;
 #define g_rva8CD130IdleHook g_rva01337810GcRoots
 void Rva00894380();
 extern void d_00891fa0();
-extern void d_00896710();
+extern "C" void __cdecl __identifier("?rva00896710@BfmeTracker4310@@QAEXXZ")();
 extern void d_008a30c0();
 extern void j_00897470();
 class Gen_008C6BC0 { public: void bfmeReset(); };
@@ -314,7 +314,7 @@ void Rva00894380()
         }
         else
         {
-            (((Rva00896710Call *)g_bfmeTracker4310)->*memberCall<TrackerCall>(d_00896710))();
+            (((Rva00896710Call *)g_bfmeTracker4310)->*memberCall<TrackerCall>(__identifier("?rva00896710@BfmeTracker4310@@QAEXXZ")))();
             break;
         }
     }

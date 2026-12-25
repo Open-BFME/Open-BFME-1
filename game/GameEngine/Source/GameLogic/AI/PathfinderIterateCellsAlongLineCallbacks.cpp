@@ -108,6 +108,7 @@ struct Rva003F1CA0Struct;
 
 class Pathfinder
 {
+	friend void *forcePathfinderIterateExamineCells();
 public:
 	Int iterateCellsAlongLine( const ICoord2D &startCell, const ICoord2D &destinationCell,
 		PathfindLayerEnum layer, Rva003DE480Struct *callbackInfo );
@@ -284,7 +285,9 @@ Int Pathfinder::iterateCellsAlongLine( const ICoord2D &startCell, const ICoord2D
 		startCell, destinationCell, layer, callbackInfo );
 }
 
-Int Pathfinder::iterateCellsAlongLine( const ICoord2D &startCell, const ICoord2D &destinationCell,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in PathfinderExamineNeighboringCells003E6EE0.cpp.
+inline __declspec(noinline) Int Pathfinder::iterateCellsAlongLine( const ICoord2D &startCell, const ICoord2D &destinationCell,
 	PathfindLayerEnum layer, ExamineCellsStruct *callbackInfo )
 {
 	return walkCellsAlongLine<ExamineCellsStruct, &ExamineCellsStruct::cellCallback>(
@@ -296,4 +299,11 @@ Int Pathfinder::iterateCellsAlongLine( const ICoord2D &startCell, const ICoord2D
 {
 	return walkCellsAlongLine<TightenPathCallbackInfo, &TightenPathCallbackInfo::cellCallback>(
 		startCell, destinationCell, layer, (TightenPathCallbackInfo *)callbackInfo );
+}
+
+// ?forcePathfinderIterateExamineCells@@YAPAXXZ absent-from-retail
+void *forcePathfinderIterateExamineCells()
+{
+	Int (Pathfinder::*function)(const ICoord2D &, const ICoord2D &, PathfindLayerEnum, ExamineCellsStruct *) = &Pathfinder::iterateCellsAlongLine;
+	return *(void **)&function;
 }

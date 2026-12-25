@@ -183,7 +183,7 @@ public:
 	Int m_0c;
 };
 
-extern void d_008f7f00();
+extern "C" void __cdecl __identifier("?doRectFill@PartitionData@@AAE_NMMMMM@Z")();
 
 class Rva008F7F00Fill
 {
@@ -259,7 +259,7 @@ void PartitionData::updateCellsTouched()
 			Real minorRadius = shape.m_minorRadius;
 			Real majorRadius = shape.m_majorRadius;
 			union { void (*asFunction)(); void (Rva008F7F00Fill::*asMember)(Real, Real, Real, Real, Real); } fnCast;
-			fnCast.asFunction = d_008f7f00;
+			fnCast.asFunction = __identifier("?doRectFill@PartitionData@@AAE_NMMMMM@Z");
 			(reinterpret_cast<Rva008F7F00Fill *>(this)->*fnCast.asMember)(pos->x, pos->y, majorRadius, minorRadius, thing->slot08Angle());
 			break;
 		}

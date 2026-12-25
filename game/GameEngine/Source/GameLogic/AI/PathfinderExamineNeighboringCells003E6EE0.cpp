@@ -143,7 +143,7 @@ public:
 	PathfindCellInfo *m_freeNext;
 	PathfindCellInfo **m_freePrevLink;
 };
-extern PathfindCellInfo *g_bfmePathfindFreeList;
+extern void *g_rva012F1094;	// free-list head of PathfindCellInfo
 PathfindCellInfo *__cdecl bfmeAcquirePathfindCellInfo(PathfindCellInfo **, PathfindCell *, const ICoord2D *);
 
 class PathfindCell
@@ -153,9 +153,9 @@ public:
 	{
 		if (!m_info)
 		{
-			if (!g_bfmePathfindFreeList)
+			if (!g_rva012F1094)
 				PathfindCellInfo::allocateCellInfos();
-			m_info = bfmeAcquirePathfindCellInfo(&g_bfmePathfindFreeList, this, pos);
+			m_info = bfmeAcquirePathfindCellInfo((PathfindCellInfo **)&g_rva012F1094, this, pos);
 		}
 		else
 			m_info->m_prevOpen = (PathfindCellInfo *)0;
@@ -263,6 +263,14 @@ struct Rva003E6EE0Points
 	const Rva003E6EE0Point &back() const { return *(m_end - 1); }
 };
 
+// The matched owner of 0x003D6400, PathfindIndexedSlotCopy.cpp.
+class BfmeThingBRE;
+class Gen_003D6400
+{
+public:
+	void bfmeCopyIndexed(BfmeThingBRE *cell);
+};
+
 class Pathfinder
 {
 public:
@@ -274,7 +282,6 @@ public:
 	Bool bfmeStepE0930(Object *obj, ICoord2D *info, ICoord2D *start);
 	Bool bfmeStepE05B0_003E05B0(Object *obj, ICoord2D *info);
 	UnsignedInt rva003DB900(PathfindCell *cell, PathfindCell *goalCell);
-	void rva003D6400(PathfindCell *cell);
 
 	__forceinline PathfindCell *getCell(Int layer, Int x, Int y)
 	{
@@ -923,7 +930,7 @@ Int Pathfinder::examineNeighboringCellsRva003E6EE0(PathfindCell *parentCell, Pat
 			costRemaining = 0; // find the closest valid cell.
 		newCell->m_info->m_totalCost = newCell->m_info->m_costSoFar + costRemaining;
 		// insert newCell in the open list
-		this->rva003D6400(newCell);
+		((Gen_003D6400 *)this)->bfmeCopyIndexed((BfmeThingBRE *)newCell);
 	}
 	return cellCount;
 }

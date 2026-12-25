@@ -107,10 +107,24 @@ public:
 	WeaponBonus m_bonuses[0x16];
 };
 
+// Matched owners of three bodies this unit calls under other views.
+class Object;
+class BfmeHostERT
+{
+public:
+	char bfmeQueryERT();
+};
+class BFMEObjectStealthQuery
+{
+public:
+	Bool isStealthedAndUndetected(const Object *viewer) const;
+};
+extern "C" void __cdecl __identifier("?adjustTargetPositionOnVictim@WeaponTemplate@@QBE?AVCoord3D@@PBVObject@@0_N@Z")();
+
 class ObjectFilter
 {
 public:
-	Bool isValid() const;
+	Bool hasRules() const { return ((BfmeHostERT *)this)->bfmeQueryERT() != 0; }
 
 	Int m_index;
 	Int m_04;
@@ -257,7 +271,6 @@ class Object : public Thing
 {
 public:
 	Bool isLocallyControlled() const;
-	Bool queryRva001CAEE0(const Player *player) const;
 	Real getDistanceSquared(const Object *other) const;
 	WeaponContainView *getContain() const { return m_contain; }
 	AIUpdateInterface *getAI() const { return m_ai; }
@@ -354,8 +367,13 @@ public:
 	Real getWeaponSpeed() const { return m_weaponSpeed; }
 	Real getWeaponRecoilAmount() const { return m_weaponRecoil; }
 	Real getMinimumAttackRange() const;
-	Coord3D rva001E7C30(const Object *source, const Object *victim, Coord3D position);
-	Coord3D rva001E65C0(const Object *source, const Object *victim, Bool flag);
+	Coord3D rva001e7c30(const Object *source, const Object *victim, Coord3D position);
+	Coord3D adjustTargetPosition(const Object *source, const Object *victim, Bool flag)
+	{
+		union { void (__cdecl *symbol)(); Coord3D (WeaponTemplate::*member)(const Object *, const Object *, Bool); } c;
+		c.symbol = &__identifier("?adjustTargetPositionOnVictim@WeaponTemplate@@QBE?AVCoord3D@@PBVObject@@0_N@Z");
+		return (this->*c.member)(source, victim, flag);
+	}
 	void rva001E9380(const Object *sourceObj, const Coord3D *sourcePos, WeaponSlotType wslot, Int barrel,
 		Object *victimObj, ObjectID victimID, const Coord3D *victimPos, const WeaponBonus &bonus,
 		Bool ignoreRanges, Weapon *weapon, ObjectID *projectileID);
@@ -455,6 +473,7 @@ public:
 		const Coord3D *targetPos, Real extra) const;
 	void reloadAmmo(const Object *source);
 	UnsignedInt getRemainingAmmo(Bool countReloadingAsEmpty) const;
+	UnsignedInt getRemainingAmmoInline(Bool countReloadingAsEmpty) const;
 
 	WeaponSlotType getWeaponSlot() const { return m_wslot; }
 	WeaponStatus getStatus() const
@@ -519,10 +538,10 @@ __forceinline long fast_float2long_round(float f)
 // The callees below are matched in other files. They are repeated so that the
 // compiler can see them.
 
-inline UnsignedInt Weapon::getRemainingAmmo(Bool countReloadingAsEmpty) const
+__forceinline UnsignedInt Weapon::getRemainingAmmoInline(Bool countReloadingAsEmpty) const
 {
 	const WeaponTemplate *tmpl = m_template;
-	if (tmpl->m_ammoFilter.isValid())
+	if (tmpl->m_ammoFilter.hasRules())
 	{
 		Object *owner = TheGameLogic->findObjectByID(m_sourceID);
 		WeaponContainView *provider = owner ? owner->getContain() : 0;
@@ -677,7 +696,7 @@ inline __declspec(noinline) void WeaponTemplate::rva001E9380(const Object *sourc
         Coord3D aimPosition;
         if (victimObj)
         {
-            aimPosition = rva001E65C0(sourceObj, victimObj, true);
+            aimPosition = adjustTargetPosition(sourceObj, victimObj, true);
         }
         else
             aimPosition.set(targetPosition);
@@ -687,7 +706,7 @@ inline __declspec(noinline) void WeaponTemplate::rva001E9380(const Object *sourc
         if (TheGameLogic->getFrame() < firingWeapon->m_suspendFXFrame)
             fx = 0;
         Bool handled;
-        if (!sourceObj->isLocallyControlled() && sourceObj->queryRva001CAEE0(0) && !m_playFXWhenStealthed)
+        if (!sourceObj->isLocallyControlled() && ((const BFMEObjectStealthQuery *)sourceObj)->isStealthedAndUndetected(0) && !m_playFXWhenStealthed)
             handled = true;
         else
         {
@@ -736,7 +755,7 @@ inline __declspec(noinline) void WeaponTemplate::rva001E9380(const Object *sourc
             WeaponNugget *nugget=*node;
             if (scatter)
             {
-                damagePosition = rva001E7C30(sourceObj, victimObj, damagePosition);
+                damagePosition = rva001e7c30(sourceObj, victimObj, damagePosition);
                 victimObj = 0;
             }
             if (nugget->v02(firingWeapon,&damagePosition))
@@ -747,7 +766,7 @@ inline __declspec(noinline) void WeaponTemplate::rva001E9380(const Object *sourc
     {
         if (scatter)
         {
-            damagePosition = rva001E7C30(sourceObj,victimObj,damagePosition);
+            damagePosition = rva001e7c30(sourceObj,victimObj,damagePosition);
             victimObj=0;
         }
         else if (passenger == true && victimObj->getContain())
@@ -815,7 +834,7 @@ Bool Weapon::rva001E9FD0(const Object *sourceObj, const Coord3D *sourcePos, Obje
 	UnsignedInt now = TheGameLogic->getFrame();
 	Bool reloaded = false;
 	Int delay = m_template->getDelayBetweenShots(bonus);
-	if (getRemainingAmmo(false) > 0)
+	if (getRemainingAmmoInline(false) > 0)
 	{
 		Int barrelCount = sourceObj->getDrawable()->getBarrelCount(getWeaponSlot());
 		if (m_curBarrel >= barrelCount)
@@ -887,7 +906,7 @@ Bool Weapon::rva001E9FD0(const Object *sourceObj, const Coord3D *sourcePos, Obje
 			else
 			{
 				setStatus(OUT_OF_AMMO);
-				if (!m_template->m_ammoFilter.isValid())
+				if (!m_template->m_ammoFilter.hasRules())
 					m_whenWeCanFireAgain = 0x7fffffff;
 			}
 		}

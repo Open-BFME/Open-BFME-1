@@ -42,6 +42,7 @@ private:
 
 class Pathfinder
 {
+	friend void *forcePathfinderStepE05B0();
 public:
 	Bool bfmeStepE05B0_003E05B0(Object *object, ICoord2D *stateView);
 	__forceinline PathfindCell *getCell(Int layer, Int x, Int y);
@@ -113,7 +114,9 @@ struct Rva003E05B0State {
  * Assumes your locomotor already said you can go there.
  */
 // ?bfmeStepE05B0_003E05B0@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@@Z
-Bool Pathfinder::bfmeStepE05B0_003E05B0(Object *object, ICoord2D *stateView)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in PathfinderExamineNeighboringCells003E6EE0.cpp.
+inline __declspec(noinline) Bool Pathfinder::bfmeStepE05B0_003E05B0(Object *object, ICoord2D *stateView)
 {
 	Rva003E05B0State *state = (Rva003E05B0State *)stateView;
 	state->allyFixedCount = 0;
@@ -225,4 +228,11 @@ Bool Pathfinder::bfmeStepE05B0_003E05B0(Object *object, ICoord2D *stateView)
 		}
 	}
 	return true;
+}
+
+// ?forcePathfinderStepE05B0@@YAPAXXZ absent-from-retail
+void *forcePathfinderStepE05B0()
+{
+	Bool (Pathfinder::*function)(Object *, ICoord2D *) = &Pathfinder::bfmeStepE05B0_003E05B0;
+	return *(void **)&function;
 }

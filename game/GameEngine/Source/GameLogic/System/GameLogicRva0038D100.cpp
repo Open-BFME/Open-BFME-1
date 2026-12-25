@@ -20,6 +20,14 @@ typedef int Int;
 typedef unsigned int UnsignedInt;
 typedef float Real;
 
+// The ledger rows of these bodies carry other owner names; call them through
+// the rows' names.
+extern "C" void __cdecl __identifier("?set@Rva004893C0ByteSetter@@QAEXXZ")();
+extern "C" void __cdecl __identifier("?clear@Rva004893D0ByteClear@@QAEXXZ")();
+extern "C" void __cdecl __identifier("?h00489410@Glo00EF3330@@QAEXXZ")();
+extern "C" void __cdecl __identifier("?h004893E0@Glo00EF3330@@QAEXXZ")();
+extern "C" void __cdecl __identifier("?bfmeForward@Gen_00382CC0@@QAEXPAX@Z")();
+
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 class GameEngine
@@ -181,10 +189,30 @@ public:
 	void setGroup(AsciiString groupName, Bool immediate);
 	void reverse(AsciiString groupName);
 	Bool isFinished(void);
-	void rva004893C0(void);                                               // sets +0x55
-	void rva004893D0(void);                                               // clears +0x55
-	void rva00489410(void);
-	void rva004893E0(void);
+	__forceinline void callRva004893C0(void) // sets +0x55
+	{
+		union { void (__cdecl *symbol)(); void (GameWindowTransitionsHandler::*member)(void); } c;
+		c.symbol = &__identifier("?set@Rva004893C0ByteSetter@@QAEXXZ");
+		(this->*c.member)();
+	}
+	__forceinline void callRva004893D0(void) // clears +0x55
+	{
+		union { void (__cdecl *symbol)(); void (GameWindowTransitionsHandler::*member)(void); } c;
+		c.symbol = &__identifier("?clear@Rva004893D0ByteClear@@QAEXXZ");
+		(this->*c.member)();
+	}
+	__forceinline void callRva00489410(void)
+	{
+		union { void (__cdecl *symbol)(); void (GameWindowTransitionsHandler::*member)(void); } c;
+		c.symbol = &__identifier("?h00489410@Glo00EF3330@@QAEXXZ");
+		(this->*c.member)();
+	}
+	__forceinline void callRva004893E0(void)
+	{
+		union { void (__cdecl *symbol)(); void (GameWindowTransitionsHandler::*member)(void); } c;
+		c.symbol = &__identifier("?h004893E0@Glo00EF3330@@QAEXXZ");
+		(this->*c.member)();
+	}
 };
 
 extern GameWindowTransitionsHandler *TheTransitionHandler;
@@ -198,14 +226,14 @@ public:
 	~Rva00382960(void)
 	{
 		if (TheTransitionHandler)
-			TheTransitionHandler->rva00489410();
+			TheTransitionHandler->callRva00489410();
 	}
 };
 
 inline __declspec(noinline) Rva00382960::Rva00382960(void)
 {
 	if (TheTransitionHandler)
-		TheTransitionHandler->rva004893E0();
+		TheTransitionHandler->callRva004893E0();
 }
 
 class WindowManager
@@ -281,7 +309,12 @@ class GameLogic
 {
 public:
 	Bool rva0038D100(void);
-	void rva00382CC0(Int progress);                                       // m_loadScreen->update(progress)
+	__forceinline void callRva00382CC0(Int progress) // m_loadScreen->update(progress)
+	{
+		union { void (__cdecl *symbol)(); void (GameLogic::*member)(Int); } c;
+		c.symbol = &__identifier("?bfmeForward@Gen_00382CC0@@QAEXPAX@Z");
+		(this->*c.member)(progress);
+	}
 	void destroyLoadScreen(void);                                         // 0x00382CE0
 
 	char m_pad000[0x3c];
@@ -338,7 +371,7 @@ Bool GameLogic::rva0038D100(void)
 						m_loadScreen->update(100);
 					return true;
 				}
-				rva00382CC0((Int)g_Va012F089C);
+				callRva00382CC0((Int)g_Va012F089C);
 				g_Va012F089C += 0.25f;
 				return true;
 			}
@@ -356,7 +389,7 @@ Bool GameLogic::rva0038D100(void)
 				Rva00382960 guard;
 				TheTransitionHandler->vslot10();
 				TheTransitionHandler->setGroup("FadeWholeScreen", false);
-				TheTransitionHandler->rva004893C0();
+				TheTransitionHandler->callRva004893C0();
 				TheTransitionHandler->vslot14();
 			}
 			while (TheDisplay->vslotF0() && TheDisplay->pct() < 100 && !TheTransitionHandler->isFinished())
@@ -367,7 +400,7 @@ Bool GameLogic::rva0038D100(void)
 			TheDisplay->bfmeStopMovie();
 			TheTransitionHandler->reverse("FadeWholeScreen");
 			TheTransitionHandler->vslot14();
-			TheTransitionHandler->rva004893D0();
+			TheTransitionHandler->callRva004893D0();
 			m_field95 = false;
 			restoreMouse = true;
 		}
@@ -381,7 +414,7 @@ Bool GameLogic::rva0038D100(void)
 					if (m_string70.isNotEmpty())
 					{
 						TheTransitionHandler->setGroup("FadeWholeScreen", false);
-						TheTransitionHandler->rva004893C0();
+						TheTransitionHandler->callRva004893C0();
 						while (TheDisplay->vslotF0() && TheDisplay->pct() < 100 && !TheTransitionHandler->isFinished())
 						{
 							TheGameEngine->vslot40();
@@ -397,13 +430,13 @@ Bool GameLogic::rva0038D100(void)
 						else
 						{
 							TheDisplay->vslotEC();
-							TheTransitionHandler->rva004893D0();
+							TheTransitionHandler->callRva004893D0();
 						}
 					}
 					else
 					{
 						TheDisplay->vslotEC();
-						TheTransitionHandler->rva004893D0();
+						TheTransitionHandler->callRva004893D0();
 						restoreMouse = true;
 					}
 					break;
@@ -412,7 +445,7 @@ Bool GameLogic::rva0038D100(void)
 				case 3:
 				case 6:
 					TheTransitionHandler->setGroup("FadeWholeScreen", false);
-					TheTransitionHandler->rva004893C0();
+					TheTransitionHandler->callRva004893C0();
 					TheTransitionHandler->vslot14();
 					while (TheDisplay->vslotF0() && TheDisplay->pct() < 100 && !TheTransitionHandler->isFinished())
 					{
@@ -440,7 +473,7 @@ Bool GameLogic::rva0038D100(void)
 
 				default:
 					TheDisplay->vslotEC();
-					TheTransitionHandler->rva004893D0();
+					TheTransitionHandler->callRva004893D0();
 					restoreMouse = true;
 					break;
 			}

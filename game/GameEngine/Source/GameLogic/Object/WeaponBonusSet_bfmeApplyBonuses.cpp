@@ -15,6 +15,7 @@ public:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Weapon.h
 class WeaponBonusSet
 {
+	friend void *forceWeaponBonusSetApplyBonuses();
 public:
 	void bfmeApplyBonuses(UnsignedInt mask, WeaponBonus &bonus) const;
 
@@ -23,7 +24,9 @@ private:
 };
 
 // ?bfmeApplyBonuses@WeaponBonusSet@@QBEXIAAVWeaponBonus@@@Z
-void WeaponBonusSet::bfmeApplyBonuses(UnsignedInt mask, WeaponBonus &bonus) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in WeaponRva001E9FD0PrivateFire.cpp.
+inline __declspec(noinline) void WeaponBonusSet::bfmeApplyBonuses(UnsignedInt mask, WeaponBonus &bonus) const
 {
 	if (mask != 0)
 	{
@@ -38,4 +41,11 @@ void WeaponBonusSet::bfmeApplyBonuses(UnsignedInt mask, WeaponBonus &bonus) cons
 			}
 		}
 	}
+}
+
+// ?forceWeaponBonusSetApplyBonuses@@YAPAXXZ absent-from-retail
+void *forceWeaponBonusSetApplyBonuses()
+{
+	void (WeaponBonusSet::*function)(UnsignedInt, WeaponBonus &) const = &WeaponBonusSet::bfmeApplyBonuses;
+	return *(void **)&function;
 }

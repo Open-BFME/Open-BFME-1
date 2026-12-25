@@ -253,7 +253,7 @@ public:
 };
 
 // Not declared here as members of their real classes: only the calls are known.
-class ThingSetOrientationShim
+class Thing
 {
 public:
 	void setOrientation(Real angle);
@@ -437,7 +437,7 @@ void HordeContain002417E0::rva002417E0(Object *member, const Coord3D *destinatio
 			{
 				if (((BfmeThingAIA *)member)->bfmeAskAIA(14))
 				{
-					((ThingSetOrientationShim *)member)->setOrientation(orientation);
+					((Thing *)member)->setOrientation(orientation);
 					ai->slot1e8();
 					m_byteE8 = TRUE;
 					return;

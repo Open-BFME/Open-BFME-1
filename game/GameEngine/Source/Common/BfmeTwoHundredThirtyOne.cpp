@@ -81,6 +81,7 @@ struct BfmeLinkLO
 
 class BfmeThingLO
 {
+	friend void *forceBfmeThingLOTellLO();
 public:
 	void bfmeTellLO(void *one, void *two, void *three, void *four);
 
@@ -89,7 +90,9 @@ private:
 	BfmeLinkLO *m_bfmeRing;			// 0x538
 };
 
-void BfmeThingLO::bfmeTellLO(void *one, void *two, void *three, void *four)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in WeaponRva001E9FD0PrivateFire.cpp.
+inline __declspec(noinline) void BfmeThingLO::bfmeTellLO(void *one, void *two, void *three, void *four)
 {
 	if (two == 0)
 		return;
@@ -111,3 +114,9 @@ void BfmeThingLO::bfmeTellLO(void *one, void *two, void *three, void *four)
 	}
 }
 
+// ?forceBfmeThingLOTellLO@@YAPAXXZ absent-from-retail
+void *forceBfmeThingLOTellLO()
+{
+	void (BfmeThingLO::*function)(void *, void *, void *, void *) = &BfmeThingLO::bfmeTellLO;
+	return *(void **)&function;
+}

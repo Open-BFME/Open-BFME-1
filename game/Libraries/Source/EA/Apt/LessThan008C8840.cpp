@@ -22,7 +22,7 @@ public:
 };
 class AptBoolean : public AptValue { public: static AptBoolean *Create(bool); };
 unsigned int AptGetSwfVersion();
-void d_008c4a30();
+extern "C" void __cdecl __identifier("?Rva008C4A30Check@@YA_NPAVRva8CD130Value@@@Z")();
 extern AptValue *g_bfmeFallbackDB;
 struct Stack008C8840 {
     int m_count, m_capacity;
@@ -49,7 +49,7 @@ void LessThan008C8840(Stack008C8840 *state) {
     if (top->isString() && under->isString()) {
         comparison=under->text().compare(top->text())<0;
     } else {
-        if (((bool (__cdecl *)(AptValue *))d_008c4a30)(top) || ((bool (__cdecl *)(AptValue *))d_008c4a30)(under)) {
+        if (((bool (__cdecl *)(AptValue *))__identifier("?Rva008C4A30Check@@YA_NPAVRva8CD130Value@@@Z"))(top) || ((bool (__cdecl *)(AptValue *))__identifier("?Rva008C4A30Check@@YA_NPAVRva8CD130Value@@@Z"))(under)) {
             state->pop(2); state->push(g_bfmeFallbackDB); return;
         }
         if (top->isFloat() || under->isFloat()) {

@@ -16,7 +16,7 @@ extern Rva008AE770Stack Rva008AE770TheStack;
 // whose only proven signature is void(). The real body is __cdecl and returns
 // an AptBoolean-compatible bool in AL, so call it through a reinterpreted
 // function pointer rather than aliasing a second name onto one address.
-void d_008c4a30();
+extern "C" void __cdecl __identifier("?Rva008C4A30Check@@YA_NPAVRva8CD130Value@@@Z")();
 typedef bool (__cdecl *Rva008C4A30Predicate)(AptValue *);
 
 AptBoolean *__cdecl rva008C6800(void *, int count)
@@ -29,5 +29,5 @@ AptBoolean *__cdecl rva008C6800(void *, int count)
     AptValue *top = args[stk.m_count - 1];
     // The generated callee's void() placeholder hides its retail cdecl ABI:
     // the body reads one stack pointer and returns a Boolean in AL.
-    return AptBoolean::Create(((Rva008C4A30Predicate)(void *)d_008c4a30)(top));
+    return AptBoolean::Create(((Rva008C4A30Predicate)(void *)__identifier("?Rva008C4A30Check@@YA_NPAVRva8CD130Value@@@Z"))(top));
 }

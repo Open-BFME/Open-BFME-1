@@ -25,9 +25,9 @@ enum {
     W3D_CHUNK_AABTREE = 0x90
 };
 
-// Retail's read_vertex_influences is the 559-byte body at 0x00925380, carried by
-// the ledger row d_00925380; the call goes through that name.
-extern void d_00925380();
+// Retail's read_vertex_influences is the 559-byte body at 0x00925380. This
+// view does not declare it, so the call goes through the ledger name.
+extern "C" void __cdecl __identifier("?read_vertex_influences@MeshGeometryClass@@IAE_NAAVChunkLoadClass@@@Z")();
 
 class MeshGeometryClass {
 protected:
@@ -61,7 +61,7 @@ bool MeshGeometryClass::read_chunks(ChunkLoadClass &cload)
                 error = read_user_text(cload);
                 break;
             case W3D_CHUNK_VERTEX_INFLUENCES: {
-                union { void (*fn)(); bool (MeshGeometryClass::*call)(ChunkLoadClass &); } route = { d_00925380 };
+                union { void (*fn)(); bool (MeshGeometryClass::*call)(ChunkLoadClass &); } route = { __identifier("?read_vertex_influences@MeshGeometryClass@@IAE_NAAVChunkLoadClass@@@Z") };
                 error = (this->*route.call)(cload);
             }
                 break;
