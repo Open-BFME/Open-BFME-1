@@ -48,7 +48,9 @@ public:
 	BfmeCellEV *m_bfmeSecondEV;
 };
 
-void BfmeHostEV::bfmeExtentsEV(BfmeVec2EV *a, BfmeVec2EV *b, BfmeVec2EV *out)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva0058E390HelpBoxText.cpp.
+inline __declspec(noinline) void BfmeHostEV::bfmeExtentsEV(BfmeVec2EV *a, BfmeVec2EV *b, BfmeVec2EV *out)
 {
 	const float *k = rva00579160TheManagerView()->bfmeScaleEV();
 
@@ -76,4 +78,11 @@ void BfmeHostEV::bfmeExtentsEV(BfmeVec2EV *a, BfmeVec2EV *b, BfmeVec2EV *out)
 
 	out->m_bfmeXEV = a->m_bfmeXEV > b->m_bfmeXEV ? a->m_bfmeXEV : b->m_bfmeXEV;
 	out->m_bfmeYEV = a->m_bfmeYEV > b->m_bfmeYEV ? a->m_bfmeYEV : b->m_bfmeYEV;
+}
+
+// ?forceBfmeHostEVBfmeExtentsEV@@YAPAXXZ absent-from-retail
+void *forceBfmeHostEVBfmeExtentsEV()
+{
+	void (BfmeHostEV::*function)(BfmeVec2EV *a, BfmeVec2EV *b, BfmeVec2EV *out) = &BfmeHostEV::bfmeExtentsEV;
+	return *(void **)&function;
 }

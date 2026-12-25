@@ -122,7 +122,9 @@ void INI::parseCredits( INI *ini )
 
 
 // ??0CreditsLine@@ present-unmatched
-CreditsLine::CreditsLine()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in CreditsAddText0040D540List.cpp.
+inline __declspec(noinline) CreditsLine::CreditsLine()
 {
 	m_useSecond = FALSE;
 	m_done = FALSE;
@@ -305,3 +307,9 @@ void *forceCreditsLineIteratorDecrement() { ForceCreditsLineIterator &(ForceCred
 //-----------------------------------------------------------------------------
 
 // ?getUnicodeString@CreditsManager@@ is defined by CreditsGetUnicodeString.cpp.
+
+// ?forceCreditsLineCreditsLine@@YAXPAX@Z absent-from-retail
+void forceCreditsLineCreditsLine(void *memory)
+{
+	new (memory) CreditsLine();
+}

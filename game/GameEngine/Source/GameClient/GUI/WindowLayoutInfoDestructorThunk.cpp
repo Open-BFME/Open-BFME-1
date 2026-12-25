@@ -79,6 +79,15 @@ public:
 };
 
 // ??1WindowLayoutInfo@@QAEXXZ (candidate; identity unproven beyond layout match)
-WindowLayoutInfo::~WindowLayoutInfo()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in GameWindowManagerScript.cpp,
+// WindowLayout.cpp.
+inline __declspec(noinline) WindowLayoutInfo::~WindowLayoutInfo()
 {
+}
+
+// ?forceWindowLayoutInfoDtorWindowLayoutInfo@@YAXPAVWindowLayoutInfo@@@Z absent-from-retail
+void forceWindowLayoutInfoDtorWindowLayoutInfo(WindowLayoutInfo *object)
+{
+	object->WindowLayoutInfo::~WindowLayoutInfo();
 }

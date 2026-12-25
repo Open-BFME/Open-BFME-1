@@ -75,7 +75,9 @@ public:
 
 extern Display *TheDisplay;
 
-void Rva00589040Draw(int tag, float bx, float by,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva0058E390HelpBoxText.cpp.
+inline __declspec(noinline) void Rva00589040Draw(int tag, float bx, float by,
 	const Rva00589040Vec2 *v1, const Rva00589040Vec2 *v2)
 {
 	bx += (v1->m_x - v2->m_x) * 0.5f;
@@ -90,4 +92,12 @@ void Rva00589040Draw(int tag, float bx, float by,
 	TheDisplay->begin();
 	display->line(tag, bx, by, ex, ey, -1, 2);
 	display->end();
+}
+
+// ?forceRva00589040Draw@@YAPAXXZ absent-from-retail
+void *forceRva00589040Draw()
+{
+	void (*function)(int tag, float bx, float by,
+	const Rva00589040Vec2 *v1, const Rva00589040Vec2 *v2) = &Rva00589040Draw;
+	return *(void **)&function;
 }

@@ -95,11 +95,21 @@ namespace _STL { template <> void _List_base<AsciiString, allocator<AsciiString>
 
 // Retail 0x004DAB40 / 0x004DAC70: the PeerResponse constructor and destructor
 // are out of line (called through ILT 0x42069 / 0x44733 from 59 / 66 sites).
-PeerResponse::PeerResponse()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in PeerHandleQMMatch.cpp,
+// PeerPlayerMessageCallback.cpp,
+// PeerRoomMessageCallback.cpp,
+// others.
+inline __declspec(noinline) PeerResponse::PeerResponse()
 {
 }
 
-PeerResponse::~PeerResponse()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in PeerHandleQMMatch.cpp,
+// PeerPlayerMessageCallback.cpp,
+// PeerRoomMessageCallback.cpp,
+// others.
+inline __declspec(noinline) PeerResponse::~PeerResponse()
 {
 }
 
@@ -1497,3 +1507,15 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 
 	return MSG_HANDLED;
 }// WOLLoginMenuSystem
+
+// ?forcePeerResponsePeerResponse@@YAXPAX@Z absent-from-retail
+void forcePeerResponsePeerResponse(void *memory)
+{
+	new (memory) PeerResponse();
+}
+
+// ?forcePeerResponseDtorPeerResponse@@YAXPAVPeerResponse@@@Z absent-from-retail
+void forcePeerResponseDtorPeerResponse(PeerResponse *object)
+{
+	object->PeerResponse::~PeerResponse();
+}

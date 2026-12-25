@@ -13,7 +13,16 @@ public:
 };
 
 // ?getStatus@Image@@QBEIXZ
-UnsignedInt Image::getStatus(void) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in W3DDisplay.cpp.
+inline __declspec(noinline) UnsignedInt Image::getStatus(void) const
 {
 	return m_status;
+}
+
+// ?forceImageGetStatus@@YAPAXXZ absent-from-retail
+void *forceImageGetStatus()
+{
+	UnsignedInt (Image::*function)(void) const = &Image::getStatus;
+	return *(void **)&function;
 }

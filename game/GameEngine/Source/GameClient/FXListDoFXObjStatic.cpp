@@ -15,7 +15,9 @@ class Matrix3D;
 // Static doFXObj is emitted and verified in PropagandaTowerBehavior_doScan.cpp.
 
 // ?doFXPos@FXList@@SAXPBV1@PBUCoord3D@@PBVMatrix3D@@M1@Z
-void FXList::doFXPos(const FXList *fxList, const Coord3D *position,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in FlammableUpdateTryToIgnite.cpp.
+inline __declspec(noinline) void FXList::doFXPos(const FXList *fxList, const Coord3D *position,
 	const Matrix3D *transform, float speed, const Coord3D *secondary)
 {
 	if (fxList)
@@ -24,4 +26,12 @@ void FXList::doFXPos(const FXList *fxList, const Coord3D *position,
 		if (!self->bfmeIsBlocked())
 			self->doFXPos(position, transform, speed, secondary);
 	}
+}
+
+// ?forceFXListDoFXPos@@YAPAXXZ absent-from-retail
+void *forceFXListDoFXPos()
+{
+	void (*function)(const FXList *fxList, const Coord3D *position,
+	const Matrix3D *transform, float speed, const Coord3D *secondary) = &FXList::doFXPos;
+	return *(void **)&function;
 }

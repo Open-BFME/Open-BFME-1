@@ -15,7 +15,9 @@ public:
 	GameWindow *m_00;
 };
 
-Int Rva004B5AA0::m( const Image *image, Int height, Int width, Color color )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in GadgetImageComboBox.cpp.
+inline __declspec(noinline) Int Rva004B5AA0::m( const Image *image, Int height, Int width, Color color )
 {
 	if( !m_00 )
 		return -1;
@@ -26,4 +28,11 @@ Int Rva004B5AA0::m( const Image *image, Int height, Int width, Color color )
 		GadgetListBoxSetListLength( listbox, 2 * (Int)*(Short *)data );
 
 	return GadgetListBoxAddEntryImage( listbox, image, -1, 0, width, height, TRUE, color );
+}
+
+// ?forceRva004B5AA0M@@YAPAXXZ absent-from-retail
+void *forceRva004B5AA0M()
+{
+	Int (Rva004B5AA0::*function)(const Image *image, Int height, Int width, Color color) = &Rva004B5AA0::m;
+	return *(void **)&function;
 }

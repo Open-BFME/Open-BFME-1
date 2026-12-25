@@ -93,12 +93,16 @@ ShellMenuSchemeLine::ShellMenuSchemeLine( void )
 	m_width = 1;
 }
 // ??1ShellMenuSchemeLine@@QAE@XZ present-unmatched
-ShellMenuSchemeLine::~ShellMenuSchemeLine( void )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in ShellMenuSchemeDestructor.cpp.
+inline __declspec(noinline) ShellMenuSchemeLine::~ShellMenuSchemeLine( void )
 {
 }
 
 // ??1ShellMenuSchemeImage@@QAE@XZ present-unmatched
-ShellMenuSchemeImage::~ShellMenuSchemeImage( void )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in ShellMenuSchemeDestructor.cpp.
+inline __declspec(noinline) ShellMenuSchemeImage::~ShellMenuSchemeImage( void )
 {
 	m_image = NULL;
 }
@@ -292,3 +296,15 @@ void ShellMenuSchemeManager::update( void )
 //-----------------------------------------------------------------------------
 // PRIVATE FUNCTIONS //////////////////////////////////////////////////////////
 //-----------------------------------------------------------------------------
+
+// ?forceShellMenuSchemeImageDtorShellMenuSchemeImage@@YAXPAVShellMenuSchemeImage@@@Z absent-from-retail
+void forceShellMenuSchemeImageDtorShellMenuSchemeImage(ShellMenuSchemeImage *object)
+{
+	object->ShellMenuSchemeImage::~ShellMenuSchemeImage();
+}
+
+// ?forceShellMenuSchemeLineDtorShellMenuSchemeLine@@YAXPAVShellMenuSchemeLine@@@Z absent-from-retail
+void forceShellMenuSchemeLineDtorShellMenuSchemeLine(ShellMenuSchemeLine *object)
+{
+	object->ShellMenuSchemeLine::~ShellMenuSchemeLine();
+}

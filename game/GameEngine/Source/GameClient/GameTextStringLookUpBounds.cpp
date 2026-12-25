@@ -25,7 +25,9 @@ struct GameTextStringCompare
 	void *state;
 };
 
-GameTextStringLookUp *__cdecl GameTextLowerBound004371E0(
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in GameTextFetchLabel.cpp.
+inline __declspec(noinline) GameTextStringLookUp *__cdecl GameTextLowerBound004371E0(
 	GameTextStringLookUp *first, GameTextStringLookUp *last,
 	const char *const &value, GameTextStringCompare comp, int *distance)
 {
@@ -48,7 +50,9 @@ GameTextStringLookUp *__cdecl GameTextLowerBound004371E0(
 	return first;
 }
 
-GameTextStringLookUp *__cdecl GameTextUpperBound00437260(
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in GameTextFetchLabel.cpp.
+inline __declspec(noinline) GameTextStringLookUp *__cdecl GameTextUpperBound00437260(
 	GameTextStringLookUp *first, GameTextStringLookUp *last,
 	const char *const &value, GameTextStringCompare comp, int *distance)
 {
@@ -69,4 +73,20 @@ GameTextStringLookUp *__cdecl GameTextUpperBound00437260(
 		}
 	}
 	return first;
+}
+
+// ?forceGameTextLowerBound004371E0@@YAPAXXZ absent-from-retail
+void *forceGameTextLowerBound004371E0()
+{
+	GameTextStringLookUp * (*function)(GameTextStringLookUp *first, GameTextStringLookUp *last,
+	const char *const &value, GameTextStringCompare comp, int *distance) = &GameTextLowerBound004371E0;
+	return *(void **)&function;
+}
+
+// ?forceGameTextUpperBound00437260@@YAPAXXZ absent-from-retail
+void *forceGameTextUpperBound00437260()
+{
+	GameTextStringLookUp * (*function)(GameTextStringLookUp *first, GameTextStringLookUp *last,
+	const char *const &value, GameTextStringCompare comp, int *distance) = &GameTextUpperBound00437260;
+	return *(void **)&function;
 }

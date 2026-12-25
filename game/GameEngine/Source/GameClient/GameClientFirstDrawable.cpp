@@ -26,7 +26,16 @@ private:
 	Drawable *m_drawableList;
 };
 
-Drawable *GameClient::firstDrawable()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in GameClient.cpp,
+// W3DGameClient.cpp.
+inline __declspec(noinline) Drawable *GameClient::firstDrawable()
 {
 	return m_drawableList;
+}
+
+// ?forceGameClientFirstDrawable@@YAXPAVGameClient@@@Z absent-from-retail
+void forceGameClientFirstDrawable(GameClient *object)
+{
+	object->GameClient::firstDrawable();
 }

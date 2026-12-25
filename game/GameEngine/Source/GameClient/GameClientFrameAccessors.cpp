@@ -14,12 +14,30 @@ private:
 	unsigned int m_frame;
 };
 
-void GameClient::setFrame( unsigned int frame )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in GameClient.cpp,
+// W3DGameClient.cpp.
+inline __declspec(noinline) void GameClient::setFrame( unsigned int frame )
 {
 	m_frame = frame;
 }
 
-unsigned int GameClient::getFrame( void )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in GameClient.cpp,
+// W3DGameClient.cpp.
+inline __declspec(noinline) unsigned int GameClient::getFrame( void )
 {
 	return m_frame;
+}
+
+// ?forceGameClientGetFrame@@YAXPAVGameClient@@@Z absent-from-retail
+void forceGameClientGetFrame(GameClient *object)
+{
+	object->GameClient::getFrame();
+}
+
+// ?forceGameClientSetFrame@@YAXPAVGameClient@@I@Z absent-from-retail
+void forceGameClientSetFrame(GameClient *object, unsigned int frame)
+{
+	object->GameClient::setFrame(frame);
 }

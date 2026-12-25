@@ -31,7 +31,9 @@ public:
 	int m_offset;
 };
 
-Rva0048E730Layout layoutRva0048E730( Rva0048E730Element **first,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva0048FC90ShowText.cpp.
+inline __declspec(noinline) Rva0048E730Layout layoutRva0048E730( Rva0048E730Element **first,
 	Rva0048E730Element **last, Rva0048E730Layout layout )
 {
 	while( first != last ) {
@@ -39,4 +41,12 @@ Rva0048E730Layout layoutRva0048E730( Rva0048E730Element **first,
 		++first;
 	}
 	return layout;
+}
+
+// ?forceLayoutRva0048E730@@YAPAXXZ absent-from-retail
+void *forceLayoutRva0048E730()
+{
+	Rva0048E730Layout (*function)(Rva0048E730Element **first,
+	Rva0048E730Element **last, Rva0048E730Layout layout) = &layoutRva0048E730;
+	return *(void **)&function;
 }
