@@ -26,3 +26,4 @@ Shape: the two fade posts go through one forced-inline helper. Its scope gives
 the group name's temporary a stack slot apart from the scoped guard's.
 
 pin-identity-override: ?rva0038D100@GameLogic@@QAE_NXZ 0x00040791 caller=0x0006B910 the client update calls thunk 0x00040791 (jump to 0x0038D100) on TheGameLogic; the body returns al=1 on every exit and calls the real delete-and-clear body 0x00382CE0, so the borrowed name deleteLoadScreen is wrong
+pin-identity-override: ?rva0038D100@GameLogic@@QAE_NXZ 0x0038D100 caller=0x0006B910 the row for the same body: the client update reaches 0x0038D100 through thunk 0x00040791, and the borrowed deleteLoadScreen name belongs to 0x00382CE0
