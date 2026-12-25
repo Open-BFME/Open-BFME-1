@@ -16,7 +16,8 @@
 
 // Not _PresetAlphaShader: retail passes its own statically initialised shader at 0x012BAFA8
 // (bits 0x000198B7; Alpha's are 0x001198B3). Nothing else in retail references it.
-extern ShaderClass Rva012BAFA8Shader;
+// The bits are written out, as in shader.cpp: their primary-gradient value, 6, has no name in shader.h.
+ShaderClass Rva012BAFA8Shader(0x000198B7);
 #include "coord3d.h"
 
 class Overridable {
