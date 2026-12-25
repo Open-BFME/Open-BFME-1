@@ -178,9 +178,10 @@ public:
 	}
 	Bool checkForPossible( const PathfindMovementProfile &profile, Int fromZone, Bool center,
 		Int cellX, Int cellY, PathfindLayerEnum layer, Coord3D *dest, Bool startingInObstacle );
-	Bool rva003DF580( Object *obj, Int cellX, Int cellY, PathfindLayerEnum layer,
-		Int radius, Bool centerInCell, void **blocker, Int flags );
-	Bool bfmeWrapE6E90( Object *obj, Int cellX, Int cellY, PathfindLayerEnum layer,
+	Bool rva003DF580( const Object *obj, Int cellX, Int cellY, PathfindLayerEnum layer,
+		Int radius, Bool centerInCell, Int *blocker, Bool flags );
+	unsigned char bfmeWrapE6E90( void *, void *, void *, void *, void *, void * );
+	typedef Bool (Pathfinder::*WrapE6E90)( Object *obj, Int cellX, Int cellY, PathfindLayerEnum layer,
 		Int radius, Bool centerInCell );
 	Bool bfmeWrapE6E90Inline( Object *obj, Int cellX, Int cellY, PathfindLayerEnum layer,
 		Int radius, Bool centerInCell );
@@ -217,7 +218,7 @@ inline Bool Pathfinder::bfmeWrapE6E90Inline( Object *obj, Int cellX, Int cellY,
 	PathfindLayerEnum layer, Int radius, Bool centerInCell )
 {
 	void *blocker;
-	if (!rva003DF580( obj, cellX, cellY, layer, radius, centerInCell, &blocker, 0 ))
+	if (!rva003DF580( obj, cellX, cellY, layer, radius, centerInCell, (Int *)&blocker, 0 ))
 		return false;
 	return blocker == 0;
 }
@@ -287,7 +288,7 @@ Bool Pathfinder::adjustToPossibleDestination( Object *obj, const LocomotorSet &l
 		zone2 = m_zoneManager.getEffectiveZone( profile, goalCell->getZone() );
 
 		if (zone1 == zone2) {
-			if (bfmeWrapE6E90( obj, goalCellNdx.x, goalCellNdx.y, destinationLayer, radius, center )) {
+			if ((this->*(WrapE6E90)&Pathfinder::bfmeWrapE6E90)( obj, goalCellNdx.x, goalCellNdx.y, destinationLayer, radius, center )) {
 				return true;
 			}
 		}

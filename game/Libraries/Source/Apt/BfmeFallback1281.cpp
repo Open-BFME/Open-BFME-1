@@ -105,7 +105,9 @@ extern void *g_bfmeExtra1282;
 extern BfmeRoute1285 g_bfmeRouteTable1282[7];
 extern "C" int __identifier("bfmeObjDAE")[1];
 #define g_bfmeRouteKeys1282 __identifier("bfmeObjDAE")
-extern void (__cdecl *g_bfmePlay1282)(void *handle, int zero);
+// The play callback cell 0x01337884 is defined as g_bfmeSlot19VB.
+extern void (*g_bfmeSlot19VB)();
+#define g_bfmePlay1282 ((void (__cdecl *)(void *, int))g_bfmeSlot19VB)
 
 class BfmeSlotDispatcher1281
 {

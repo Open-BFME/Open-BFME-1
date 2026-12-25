@@ -168,10 +168,22 @@ extern const float g_bfmeDirectionWeight1285;
 extern struct BfmePickWorld1284 *g_bfmeHolderBU;
 extern const float g_rva01075350;
 extern void *g_bfmeExtra1282;
-extern BfmeRoute1285 g_bfmeRouteTable1282[7];
+// Retail 0x012D5980, seven routes: every loop here stops at entry 7.
+BfmeRoute1285 g_bfmeRouteTable1282[7] =
+{
+	{ 0x800, 0x71, 1 },
+	{ 0x400, 0x70, 0 },
+	{ 0x1000, 0x72, 1 },
+	{ 0x2000, 0x74, 1 },
+	{ 0x4000, 0x73, 1 },
+	{ 0x8000, 0x67, 0 },
+	{ 0x10000, 0x66, 0 },
+};
 extern "C" int __identifier("bfmeObjDAE")[1];
 #define g_bfmeRouteKeys1282 __identifier("bfmeObjDAE")
-extern void (__cdecl *g_bfmePlay1282)(void *handle, int zero);
+// The play callback cell 0x01337884 is defined as g_bfmeSlot19VB.
+extern void (*g_bfmeSlot19VB)();
+#define g_bfmePlay1282 ((void (__cdecl *)(void *, int))g_bfmeSlot19VB)
 
 static __forceinline int bfmeAbs1285(int value)
 {
