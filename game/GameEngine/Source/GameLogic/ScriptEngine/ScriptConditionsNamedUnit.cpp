@@ -79,6 +79,7 @@ template <class T> class StringBase
 	int compare(const StringBase &) const throw();
 
 	private:
+	StringBase(const T *text);
 	StringBase(const StringBase &);
 	~StringBase();
 private:
@@ -90,7 +91,10 @@ struct BfmeStringData { int references; unsigned short length; unsigned short ca
 class AsciiString
 {
 public:
-	AsciiString(const char *text);
+	AsciiString(const char *text)
+	{
+		((StringBase<char> *)this)->StringBase<char>::StringBase(text);
+	}
 	AsciiString(const AsciiString &that)
 	{
 		((StringBase<char> *)this)->StringBase<char>::StringBase(

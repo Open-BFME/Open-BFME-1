@@ -22,12 +22,16 @@ template <class T> class StringBase
 public:
 	void set(const StringBase<T> &other);
 private:
+	StringBase(const T *text);
 	void releaseBuffer();
 };
 class AsciiString
 {
 public:
-	AsciiString(const char *text);
+	AsciiString(const char *text)
+	{
+		((StringBase<char> *)this)->StringBase<char>::StringBase(text);
+	}
 	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 
 	const char *str() const
