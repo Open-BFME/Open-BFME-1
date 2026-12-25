@@ -5648,3 +5648,15 @@ arm straight to the comparison it fails, so the 999999 arm never rejoins. With
 0x002C1D80 went from 1019 to 1015 bytes on that change alone; 0x002BC870 was
 matched with the same spelling. The order of the arms and head spellings tried
 (8 heads by 12 arm orders) did not matter to it.
+
+## `mov ecx,[t]; mov [arg home],ecx; fmul [arg home]` twice: construct the vector, scale it by a repeated conversion (2026-12-25)
+
+Retail scales a flat vector with a factor it copied through an integer
+register into a second slot and never caches on the x87 stack. Assigning the
+fields and calling `scale(flightTime)` propagates the copy away and emits
+`fld s; fmul st(2)`. Measured on 0x0029AC40 (990 bytes, banked, not exact):
+naming the float once gave 979 bytes; `Coord3D travel(v->x, v->y, 0.0f);
+travel.scale(frames);` with `frames` left `unsigned int` and converted at every
+use gave the whole tail, operand order included. The conversion's common
+subexpression takes the first slot and the inlined by-value parameter the
+second. Either half alone does not do it.
