@@ -36,9 +36,8 @@ struct NamedReveal
 	__forceinline ~NamedReveal() {}
 };
 
-// The five maps from +0x16040 to +0x16070 are cleared
+// The four maps from +0x16040 to +0x16064 are cleared
 // through the ledger's names for their tree erase.
-struct Gen_t_00077690_p12cd { void *m_payload[3]; };
 struct Gen_t_0033d150_p12cd { void *m_payload[3]; };
 struct Gen_t_0033d1a0_p8cd { void *m_payload[2]; };
 struct Gen_t_0033d1f0_p8cd { void *m_payload[2]; };
@@ -50,7 +49,6 @@ typedef std::map<int, Gen_t_0033d150_p12cd> CounterMap;
 typedef std::map<int, Gen_t_0033d1a0_p8cd> FlagMap;
 typedef std::map<int, Gen_t_0033d1f0_p8cd> UnitReferenceMap;
 typedef std::map<int, Gen_t_0033d240_p8cd> TeamReferenceMap;
-typedef std::map<int, Gen_t_00077690_p12cd> HumanImpassableMap;
 typedef std::map<Gen_t_0033d290_k4, Gen_t_0033d290_p4pod> ObjectTypeCount;
 
 bool operator<(const AsciiString &, const AsciiString &);
@@ -63,8 +61,45 @@ DECLARE_TREE_ERASE(int, Gen_t_0033d150_p12cd)
 DECLARE_TREE_ERASE(int, Gen_t_0033d1a0_p8cd)
 DECLARE_TREE_ERASE(int, Gen_t_0033d1f0_p8cd)
 DECLARE_TREE_ERASE(int, Gen_t_0033d240_p8cd)
-DECLARE_TREE_ERASE(int, Gen_t_00077690_p12cd)
 }
+
+// The tree at +0x16070 is erased by the matched body at 0x00077340, whose row
+// is Rva00077340Owner::erase. Its key and value types are unproven, so this is
+// STLport's tree layout with that row as the erase.
+struct Rva00077340Node;
+class Rva00077340Owner
+{
+public:
+	void erase(Rva00077340Node *node);
+};
+
+struct HumanImpassableHeader
+{
+	Int m_color;
+	Rva00077340Node *m_root;
+	HumanImpassableHeader *m_leftmost;
+	HumanImpassableHeader *m_rightmost;
+};
+
+class HumanImpassableMap : public Rva00077340Owner
+{
+public:
+	void clear(void)
+	{
+		if (m_nodeCount != 0) {
+			erase(m_header->m_root);
+			m_header->m_leftmost = m_header;
+			m_header->m_root = 0;
+			m_header->m_rightmost = m_header;
+			m_nodeCount = 0;
+		}
+	}
+
+private:
+	HumanImpassableHeader *m_header;
+	UnsignedInt m_nodeCount;
+	Int m_keyCompare;
+};
 
 // A cleanup object that holds nothing. Retail inlines NamedReveal's destructor
 // into reset; the compiler only does that in a function that has a cleanup
