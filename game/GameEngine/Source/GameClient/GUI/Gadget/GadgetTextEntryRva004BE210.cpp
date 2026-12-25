@@ -1,6 +1,8 @@
-// ?GadgetTextEntrySetCursorPosition@@YAXPAVGameWindow@@I@Z
-// partial score=0.4545 date=2026-09-25
 // cl: /DNDEBUG /MD /EHsc
+// Retail 0x004BE210, 242 bytes: move a text entry gadget's cursor and scroll the
+// text so that the cursor and a few characters around it stay visible. The ILT
+// order contradicts the plain name GadgetTextEntrySetCursorPosition, so the name
+// carries the address.
 // The DisplayString vtable offsets below are the retail slots used by this body.
 typedef unsigned char Byte;
 typedef unsigned int UnsignedInt;
@@ -47,7 +49,14 @@ struct BfmeEntryDataForCursor
     Byte padding20[4];
     UnsignedInt visibleStart;               // +0x24
 };
-void __cdecl GadgetTextEntrySetCursorPosition(GameWindow *window, UnsignedInt position)
+
+// Width of the text between the first visible character and the cursor.
+static inline Int visibleWidth(DisplayString *const &text, const BfmeEntryDataForCursor &entry)
+{
+    return text->getWidth(entry.charPos) - text->getWidth((Int)entry.visibleStart);
+}
+
+void __cdecl GadgetTextEntrySetCursorPositionRva004BE210(GameWindow *window, UnsignedInt position)
 {
     BfmeEntryDataForCursor *entry =
         (BfmeEntryDataForCursor *)window->winGetUserData();
@@ -67,16 +76,13 @@ void __cdecl GadgetTextEntrySetCursorPosition(GameWindow *window, UnsignedInt po
     if (width > 8)
         width -= 8;
 
-    DisplayString *text = entry->text;
-    Int endWidth = text->getWidth(entry->charPos);
-    Int startWidth = text->getWidth((Int)entry->visibleStart);
-    if (endWidth - startWidth <= width)
+    if (visibleWidth(entry->text, *entry) <= width)
         return;
 
     Int length = entry->text->getTextLength();
     Int cursorPlusFive = (Int)entry->charPos + 5;
     const Int &measurementEnd = cursorPlusFive < length ? cursorPlusFive : length;
-    endWidth = entry->text->getWidth(measurementEnd);
+    Int endWidth = entry->text->getWidth(measurementEnd);
     while (endWidth - entry->text->getWidth((Int)entry->visibleStart) > width) {
         ++entry->visibleStart;
     }
