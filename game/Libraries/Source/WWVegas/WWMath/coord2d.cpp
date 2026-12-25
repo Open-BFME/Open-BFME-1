@@ -38,7 +38,10 @@ Coord2D::Coord2D(const Coord3DBase &that)
     y = that.y;
 }
 
-Coord2D::Coord2D(float x, float y)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in PolygonTriggerClipSegment0018FBF0.cpp,
+// Rva004B0D40.cpp.
+inline __declspec(noinline) Coord2D::Coord2D(float x, float y)
 {
     this->x = x;
     this->y = y;
@@ -356,4 +359,16 @@ void *forceCoord2DNormalize()
 {
 	void (Coord2D::*function)() = &Coord2D::normalize;
 	return *(void **)&function;
+}
+
+struct ForceCoord2DCoord2DTag {};
+inline void *operator new(unsigned int, void *memory, ForceCoord2DCoord2DTag *)
+{
+	return memory;
+}
+
+// ?forceCoord2DCoord2D@@YAXPAXMM@Z absent-from-retail
+void forceCoord2DCoord2D(void *memory, float x, float y)
+{
+	new (memory, (ForceCoord2DCoord2DTag *)0) Coord2D(x, y);
 }
