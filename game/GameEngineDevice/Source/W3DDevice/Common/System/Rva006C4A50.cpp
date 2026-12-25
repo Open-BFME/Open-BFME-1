@@ -6,7 +6,7 @@
 // BFME adds a fifth packed-color argument to the ZH draw algorithm.
 // All address-qualified views below describe witnessed call ABIs only.
 typedef ICoord2D Rva006C4A50Pair;
-class W3DRadarResetSurface { void *p; public: ~W3DRadarResetSurface(); void clear(unsigned); };
+class W3DRadarResetSurface { void *p; public: ~W3DRadarResetSurface(); void clear(bool); };
 class W3DRadarResetTexture { void *p; public: W3DRadarResetSurface getSurfaceLevel(); };
 int Rva006C0890(int,int);
 

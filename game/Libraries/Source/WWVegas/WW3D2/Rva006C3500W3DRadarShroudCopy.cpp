@@ -56,7 +56,7 @@ public:
 			m_surface->addRef();
 	}
 	~W3DRadarResetSurface();
-	void clear(UnsignedInt color);
+	void clear(bool white);
 
 	SurfaceResource *m_surface;
 };

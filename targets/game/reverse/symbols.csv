@@ -81112,7 +81112,6 @@ name,address,notes
 ?clear@ThingTemplateUnicodeString@@QAEXXZ,0x008881D0,ThingTemplate ctor 0x00147600 calls this on its UnicodeString members at +0x14 and +0x18 (matched destructor ThingTemplateBFMERetailDestructor.cpp types them); same body as ?clear@UnicodeString@@QAEXXZ
 ?clear@UnicodeString@@QAEXXZ,0x008881D0,retail UnicodeString::clear body called from DictPair::clear
 ?clear@W3DAnimationInfoAllocateAndCopyShim@_STL@@QAEXXZ,0x003B0E90,_STL vector _M_clear W3DAnimationInfo incremental-link thunk target through a TU-local forwarding shim
-?clear@W3DRadarResetSurface@@QAEXI@Z,0x008FC830,W3DRadar reset BFME value-surface clear
 ?clear@WindowVideoHashtableClearShim@_STL@@QAEXXZ,0x004984F0,_STL hashtable clear GameWindow/WindowVideo incremental-link thunk target through a TU-local forwarding shim
 ?clearA@Member48@@QAEXXZ,0x0000AAE7,TerrainLogic::reset list::clear ILT to 0x001ACC70
 ?clearAffected@Rva0025EB90Owner@@QAEXXZ,0x0025EB90,matched GloriousChargeUpdate update25EC70+9 passes primarythis viaILT4315D; full179B body listObjectIDs atE8 clears condition191 andword360 then virtual28 result flags; RET0; address-labelled helper

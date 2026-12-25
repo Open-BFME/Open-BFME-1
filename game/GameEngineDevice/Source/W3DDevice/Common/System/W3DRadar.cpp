@@ -846,7 +846,7 @@ class W3DRadarResetSurface
 {
 public:
 	~W3DRadarResetSurface();
-	void clear( UnsignedInt color );
+	void clear( bool white );
 
 private:
 	void *m_surface;

@@ -179,23 +179,24 @@ unsigned int SurfaceClass::Rva008FCA30_Surface_Byte_Size() const
 // SurfaceByteSize.cpp clear(bool), matched there at 0x00116780. BFME 1 target
 // evidence: the body reads one COM pointer at +0, calls this TU's
 // Get_Description and Rva008FC4F0_PixelSize, uses LockRect/UnlockRect slots
-// 0x34/0x38, fills rows from the argument's low byte and writes packed
-// FF FE FF FF 55 55 55 55 DXT blocks. Its matched callers (W3DRadar.cpp,
-// Rva006C3500W3DRadarShroudCopy.cpp) spell the argument UnsignedInt.
+// 0x34/0x38, fills rows from the flag and writes packed
+// FF FE FF FF 55 55 55 55 DXT blocks. The parameter is bool: the caller at
+// 0x0094D450 +0x33B passes its byte flag with xor ecx,ecx / mov cl, which an
+// unsigned parameter does not reproduce (it emits movzx).
 // Shape: the row height stays a local (the donor's desc.Height store is not
 // retail), and OR-ing the re-selected fill into the opaque byte is what makes
 // VC7.1 materialise 0xFF in dl (`or dl,0xff`) rather than store immediates.
 class W3DRadarResetSurface
 {
 public:
-	void clear(unsigned int color);
+	void clear(bool white);
 
 private:
 	BfmeSurfaceResource *m_surface;
 };
 
-// ?clear@W3DRadarResetSurface@@QAEXI@Z
-void W3DRadarResetSurface::clear(unsigned int color)
+// ?clear@W3DRadarResetSurface@@QAEX_N@Z
+void W3DRadarResetSurface::clear(bool white)
 {
 	if (!m_surface)
 		return;
@@ -206,7 +207,6 @@ void W3DRadarResetSurface::clear(unsigned int color)
 	::ZeroMemory(&lock, sizeof(lock));
 	BFME_Surface_ErrorCode(m_surface->LockRect(&lock, 0, 0));
 	unsigned char *bits = (unsigned char *)lock.pBits;
-	unsigned char white = (unsigned char)color;
 	unsigned fill = white ? 255 : 0;
 	unsigned height;
 	if (size == 0 && (desc.Format == 0x31545844 || desc.Format == 0x32545844 ||
