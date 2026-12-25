@@ -114,3 +114,7 @@ void Rva008FBCB0P20Queue::append(int value1, int value2, int value3, int marker)
 		values.push_back(value);
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?vectorSmallAllocate@_STL@@YAPAXI@Z=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")
+#pragma comment(linker, "/alternatename:?_M_reallocate_map@?$deque@UGen_t_008fb4d0_p20pod@@V?$allocator@UGen_t_008fb4d0_p20pod@@@_STL@@@_STL@@IAEXI_N@Z=?_M_reallocate_map@?$deque@VPingRequest@@V?$allocator@VPingRequest@@@_STL@@@_STL@@IAEXI_N@Z")

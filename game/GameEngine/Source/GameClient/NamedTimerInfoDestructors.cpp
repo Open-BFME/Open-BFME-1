@@ -48,3 +48,7 @@ void forceNamedTimerInfoDeletingDestructor(const NamedTimerInfo &that)
 {
 	NamedTimerInfo value(that);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1BfmeNamedTimerAsciiString@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:??1BfmeNamedTimerUnicodeString@@QAE@XZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")

@@ -46,3 +46,7 @@ unsigned char *Gen009D7B80::bfmeInsert(const BfmeCharRange *value)
 	++m_count;
 	return node->pair;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?gen009D8190@@YAXPAXPBX@Z=??$_Construct@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@0@ABU10@@Z")
+#pragma comment(linker, "/alternatename:?bfmeResize@Gen009D7B80@@AAEXI@Z=?resize@?$hashtable@UBfmeCharRangeValue009D7BC0@@UBfmeCharRange009D7BC0@@UBfmeCharRangeHash009D7BC0@@UBfmeCharRangeExtract009D7BC0@@U?$equal_to@UBfmeCharRange009D7BC0@@@_STL@@V?$allocator@UBfmeCharRangeValue009D7BC0@@@6@@_STL@@QAEXI@Z")

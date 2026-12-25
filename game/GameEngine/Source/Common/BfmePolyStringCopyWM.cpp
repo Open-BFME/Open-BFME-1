@@ -41,3 +41,8 @@ Gen_003A8A70::Gen_003A8A70(const Gen_003A8A70 &other)
 	  m_bfmeFlag(other.m_bfmeFlag)
 {
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1AsciiStringWM@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:??0AsciiStringWM@@QAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??1Gen_003A8A70@@UAE@XZ=??_GGen_dtor_003a8b10@@UAEPAXI@Z")

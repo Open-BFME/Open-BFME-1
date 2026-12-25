@@ -183,3 +183,7 @@ Bool BuildAssistant::isPossibleToMakeUnit(Object *owner, const ThingTemplate *se
         return false;
     return true;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?method@Rva0049B2A0@@QBEPBVThingTemplate@@XZ=?getThingTemplate@BfmeOwnerLU@@QAEPAVThingTemplate@@XZ")
+#pragma comment(linker, "/alternatename:?method@Rva000F9700Owner@@QAE_NH@Z=?evaluateSkirmishSupplySourceAttacked@ScriptConditions@@IAE_NPAVParameter@@@Z")

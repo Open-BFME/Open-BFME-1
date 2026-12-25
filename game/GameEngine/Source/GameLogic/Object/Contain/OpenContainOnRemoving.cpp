@@ -199,3 +199,8 @@ void OpenContain::onRemoving(Object *rider)
   }
  }
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0?$BitFlags@$0BDA@@@QAE@W4BogusInitType@0@HHHHH@Z=??0BfmeE1166@@QAE@HIIIII@Z")
+#pragma comment(linker, "/alternatename:?erase@Rva00224870RiderMap@@QAEIABH@Z=?erase@?$_Rb_tree@HU?$pair@$$CBHVAsciiString@@@_STL@@U?$_Select1st@U?$pair@$$CBHVAsciiString@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVAsciiString@@@_STL@@@2@@_STL@@QAEIABH@Z")
+#pragma comment(linker, "/alternatename:?erase@Rva00225BE0RiderMap@@QAEIABH@Z=?erase@?$_Rb_tree@HU?$pair@$$CBHVBuddyInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@@_STL@@QAEIABH@Z")

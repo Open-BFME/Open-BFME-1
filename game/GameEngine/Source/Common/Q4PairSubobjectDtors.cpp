@@ -100,3 +100,10 @@ Q4_PAIR_DTOR( Rva004297D0, Mem00427390, Mem00887940, 0xb4 )
 Q4_PAIR_DTOR( Rva00429B60, Mem00427390, Mem00887940, 0xb4 )
 Q4_PAIR_DTOR( Rva00429EF0, Mem00427390, Mem00887940, 0xb8 )
 Q4_PAIR_DTOR( Rva0042B460, Mem00427390, Mem00887940, 0xb4 )
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1Mem00887940@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:??1Mem0027E4E0@@QAE@XZ=??1DamageModuleModuleData@@UAE@XZ")
+#pragma comment(linker, "/alternatename:??1Mem00258730@@QAE@XZ=??1SpecialPowerModuleData@@UAE@XZ")
+#pragma comment(linker, "/alternatename:??1Mem000658A0@@QAE@XZ=??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Mem00427390@@QAE@XZ=??1FXNugget@@UAE@XZ")

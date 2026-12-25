@@ -114,3 +114,6 @@ Rva0044F4D0::Rva0044F4D0(int what)
 		*reinterpret_cast<unsigned *>(reinterpret_cast<char *>(texture) + 4) |= 0x01000000;
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeBaseSJ@BfmeThingSJ@@QAEXH@Z=??0BfmeThingSJ@@QAE@H@Z")

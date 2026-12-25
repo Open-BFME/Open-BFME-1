@@ -365,3 +365,6 @@ void W3DRenderObjectSnapshot::xfer( Xfer *const xfer )
 
 	m_robj->Set_Sub_Object_Transforms_Dirty( false );
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?set@RetailLayoutString@@QAEXPBDH@Z=?set@?$StringBase@D@@QAEXPBDH@Z")

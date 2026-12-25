@@ -77,3 +77,7 @@ UnicodeStringAM __stdcall bfmeTimePlayedAM(float seconds)
 
 	return text;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0StringBaseWideAM@@IAE@ABV0@@Z=??0?$StringBase@G@@AAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??1StringBaseWideAM@@IAE@XZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")

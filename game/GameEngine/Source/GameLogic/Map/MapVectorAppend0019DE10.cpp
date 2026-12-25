@@ -45,3 +45,7 @@ void MapVectorAppend0019DE10::append(int key, const Inner0019DE10& value) {
 
 typedef char ElementWidth0019DE10[(sizeof(Gen_00193D50)==0x8c)?1:-1];
 typedef char VectorWidth0019DE10[(sizeof(Outer0019DE10)==12)?1:-1];
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??1?$vector@VGen_00193D50@@V?$allocator@VGen_00193D50@@@_STL@@@_STL@@QAE@XZ=??1?$vector@UGen00196F30@@V?$allocator@UGen00196F30@@@_STL@@@_STL@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@VGen_00193D50@@V?$allocator@VGen_00193D50@@@_STL@@@_STL@@IAEXPAVGen_00193D50@@ABV3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@URva001999C0Element@@V?$allocator@URva001999C0Element@@@_STL@@@_STL@@IAEXPAURva001999C0Element@@ABU3@ABU__false_type@2@I_N@Z")

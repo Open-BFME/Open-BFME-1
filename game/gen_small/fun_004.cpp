@@ -410,3 +410,7 @@ struct Gen_00753140 { void *m(int a, int b); };
 void *Gen_00753140::m(int a, int b) { *(int *)this = b; return this; }
 struct Gen_00753170 { void *m(int a, int b); };
 void *Gen_00753170::m(int a, int b) { *(int *)this = b; return this; }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?f_00881eb0@@YAXPAX@Z=??3@YAXPAX@Z")
+#pragma comment(linker, "/alternatename:?m@T_008fc7d0@@QAEXXZ=?Unlock@SurfaceClass@@QAEXXZ")

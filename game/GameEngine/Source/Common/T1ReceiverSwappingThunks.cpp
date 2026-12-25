@@ -84,3 +84,9 @@ T1_RECEIVER_FORWARD( 005C98A0, 005C8D40 )
 T1_RECEIVER_FORWARD( 005C98C0, 005C8E90 )
 T1_RECEIVER_FORWARD( 005CACC0, 005C8D40 )
 T1_RECEIVER_FORWARD( 005CACE0, 005C8E90 )
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?apply@T1Recv_005C49D0@@QAEXPAVT1Arg_005C49D0@@@Z=?_M_put_nowiden@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXPBD@Z")
+#pragma comment(linker, "/alternatename:?apply@T1Recv_005C47D0@@QAEXPAVT1Arg_005C47D0@@@Z=?_M_put_char@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXD@Z")
+#pragma comment(linker, "/alternatename:?accept@T1Sink_005C8D40@@QAEPAXPAX0@Z=?fill@Rva005C8D40@@QAEXPAVRva005C8D40Output@@PAX@Z")
+#pragma comment(linker, "/alternatename:?accept@T1Sink_005C8E90@@QAEPAXPAX0@Z=?fill@U1SupplierHigh@@QAEXPAVU1FillTargetHigh@@PAX@Z")

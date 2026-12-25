@@ -72,3 +72,7 @@ AsciiStringAI BfmeTableAI::bfmeNumberedAI(int number)
 
 	return bfmeLookupAI(key);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0StringBaseNarrowAI@@IAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??1StringBaseNarrowAI@@IAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

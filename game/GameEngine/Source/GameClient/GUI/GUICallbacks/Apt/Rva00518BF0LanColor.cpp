@@ -187,3 +187,8 @@ bool Rva00518BF0LobbyView::apply( GameSlot *slot, int color )
 	}
 	return true;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?release@Rva00518BF0Name@@AAEXXZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?compare@Rva00518BF0Name@@QBEHABV1@@Z=?compare@?$StringBase@G@@QBEHABV1@@Z")
+#pragma comment(linker, "/alternatename:?getName00518BF0@GameSlot@@QBE?AVRva00518BF0Name@@XZ=?getName@GameSlot@@QBE?AVUnicodeString@@XZ")

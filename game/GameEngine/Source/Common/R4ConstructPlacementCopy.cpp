@@ -70,3 +70,7 @@ R4_CONSTRUCT_PAIR( Rva0033BE50, Gen00193760, int )
 R4_CONSTRUCT_PAIR( Rva0033BEC0, Gen00193760, int )
 R4_CONSTRUCT_PAIR( Rva003884B0, Gen00887B60, short )
 R4_CONSTRUCT_PAIR( Rva00430840, Gen00887B60, short )
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0Gen00193760@@QAE@ABU0@@Z=??0?$pair@$$CBUGen_t_00193760_k4@@UGen_t_00193760_p12cd@@@_STL@@QAE@ABU01@@Z")
+#pragma comment(linker, "/alternatename:??0Gen00887B60@@QAE@ABU0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")

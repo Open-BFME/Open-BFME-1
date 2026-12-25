@@ -131,3 +131,6 @@ Rva8CD130Value *rva008AE600(void *context)
 cleanup:
 	return (Rva8CD130Value *)g_bfmeFallbackDB;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?rva0089EEF0@Rva8CD130String@@QAEXII@Z=?rva0089EEF0@EAStringC@@QAEHHH@Z")

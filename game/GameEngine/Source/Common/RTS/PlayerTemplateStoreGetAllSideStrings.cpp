@@ -138,3 +138,6 @@ void PlayerTemplateStore::getAllSideStrings(std::list<AsciiString> *outStringLis
 		reinterpret_cast<std::list<BFMEFindAsciiStringView> *>(outStringList);
 	outViewList->splice(outViewList->end(), tmpList);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0?$BFMERetailStringBase@D@@QAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")

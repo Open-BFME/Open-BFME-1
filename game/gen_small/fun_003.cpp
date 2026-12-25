@@ -409,3 +409,6 @@ struct Gen_005bc4d0 { unsigned m(); };
 unsigned Gen_005bc4d0::m() { return 0x0110F674u; }
 struct Gen_005bd000 { void m(); };
 void Gen_005bd000::m() { *(unsigned *)this = 0x0110F898u; }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?f_00881eb0@@YAXPAX@Z=??3@YAXPAX@Z")

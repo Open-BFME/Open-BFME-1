@@ -10,3 +10,6 @@ void Rva0000F277ProductionPrereqUnitRecInsertOverflowThunk(void)
 {
 	rva0000f277Target();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?rva0000f277Target@@YAXXZ=?_M_insert_overflow@?$vector@UPrereqUnitRec@ProductionPrerequisite@@V?$allocator@UPrereqUnitRec@ProductionPrerequisite@@@_STL@@@_STL@@IAEXPAUPrereqUnitRec@ProductionPrerequisite@@ABU34@ABU__false_type@2@I_N@Z")

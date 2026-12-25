@@ -30,3 +30,6 @@ BfmePairEL __cdecl bfmeMakePairEL(
 {
 	return BfmePairEL(first, second);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0BfmeWordEL@@QAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")

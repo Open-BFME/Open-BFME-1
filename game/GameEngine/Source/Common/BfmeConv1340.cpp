@@ -31,3 +31,7 @@ BfmeNodeUQC *__stdcall bfmeGoUQC(const unsigned short *v)
 	new ((void *)&n->m_bfmeValue) unsigned short(*v);
 	return n;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeWriteUQB@BfmeChunkUQB@@QAEIPAXI@Z=?Write@ChunkSaveClass@@QAEKPBXK@Z")
+#pragma comment(linker, "/alternatename:?bfmeAllocUQC@@YAPAXI@Z=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")

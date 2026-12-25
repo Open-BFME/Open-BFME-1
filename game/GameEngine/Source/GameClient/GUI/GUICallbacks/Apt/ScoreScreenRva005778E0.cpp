@@ -213,3 +213,6 @@ bool BfmeAptScreenScoreScreen::rva005778E0() {
   GadgetListBoxSetTopVisibleEntry(m_persistentUnitsListBox, 0);
   return true;
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeNumberedAI@Rva00573580Lookup@@QAE?AVAsciiString@@H@Z=?bfmeNumberedAI@BfmeTableAI@@QAE?AVAsciiStringAI@@H@Z")
