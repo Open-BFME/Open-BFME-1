@@ -47,13 +47,12 @@ void bfmeGoDYF(const char *s)
 }
 
 extern "C" __declspec(dllimport) int __cdecl sscanf(const char *s, const char *fmt, void *out);
-extern "C" unsigned char bfmeFmtDYG[];
 
 int bfmeGoDYG(void *s)
 {
 	if (!s)
 		return -1;
-	if (sscanf((const char *)s, (const char *)bfmeFmtDYG, &s) == 1)
+	if (sscanf((const char *)s, "_level%d", &s) == 1)
 		return (int)s;
 	return -1;
 }

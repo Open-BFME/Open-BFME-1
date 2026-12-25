@@ -1,7 +1,6 @@
 // Open-BFME7: recursive Apt hierarchy path builder behind bfmeResetEVF and
 // bfmeNormalizeEVF; unnamed nodes get an "instance%ld" name registered in the
 // parent owner's table.
-extern char bfmeFmtDYG[];
 
 extern "C" int __cdecl sprintf(char *buffer, const char *format, ...);
 
@@ -150,7 +149,7 @@ void bfmeApplyEVF(void *raw_node, BfmeStrVKI *text, int mode)
 		if ((mode == 0 && node->m_level != 0) || mode == 1)
 		{
 			char buffer[16];
-			sprintf(buffer, bfmeFmtDYG, node->m_level);
+			sprintf(buffer, "_level%d", node->m_level);
 			*text = BfmeStrVKI(buffer);
 		}
 		return;

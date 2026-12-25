@@ -1,7 +1,6 @@
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *buffer,
 	const char *format, ...);
 
-extern char g_bfmeFmtESP[];
 extern const char g_bfmeEmptyESP[];
 
 void bfmeApplyESP(const char *first, const char *second);
@@ -35,7 +34,7 @@ char BfmeHostESP::bfmeClearESP(unsigned int index)
 
 	char name[32];
 
-	sprintf(name, g_bfmeFmtESP, index);
+	sprintf(name, "_level%d", index);
 
 	bfmeApplyESP(g_bfmeEmptyESP, name);
 
