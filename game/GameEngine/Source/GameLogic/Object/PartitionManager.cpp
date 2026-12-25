@@ -2864,17 +2864,7 @@ void PartitionManager::unRegisterGhostObject( GhostObject* object )
 /** 
 	Reveals the map for the given player, AND permanently disables all Shroud generation (Observer Mode).
 	*/
-// ?revealMapForPlayerPermanently@PartitionManager@@QAEXH@Z present-unmatched
-void PartitionManager::revealMapForPlayerPermanently( Int playerIndex )
-{
-	// By skipping the removeLooker, I consider myself as actively looking at everything, 
-	// so Shroud generation will no longer function
-	// By adding a looker directly I don't hit the Ally logic of the normal look/doShroudReveal
-	for (int i = 0; i < m_totalCellCount; ++i) 
-	{
-		m_cells[i].addLooker( playerIndex );
-	}
-}
+// PartitionManager::revealMapForPlayerPermanently: retail 0x008F73E0, PartitionManagerRevealMapForPlayer.cpp.
 
 /** 
 		Adds a layer of permanent blindness.  Used solely to undo the permanent reveal for debugging

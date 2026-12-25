@@ -40,11 +40,20 @@ private:
 	PartitionManagerImpl008F8D60Element *m_elements;
 };
 
+// The permanent reveal's sweep at 0x008F8DB0 is matched under this name
+// (Common/BfmeConv1519.cpp); its receiver is the same implementation object.
+class BfmeMgrVNR
+{
+public:
+	void bfmeUpdateVNR(Int playerIndex);
+};
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
 class PartitionManager
 {
 public:
 	void revealMapForPlayer(Int playerIndex);
+	void revealMapForPlayerPermanently(Int playerIndex);
 
 private:
 	char m_bfmeHead[0x0c];
@@ -54,6 +63,11 @@ private:
 void PartitionManager::revealMapForPlayer(Int playerIndex)
 {
 	m_impl->revealMapForPlayer(playerIndex);
+}
+
+void PartitionManager::revealMapForPlayerPermanently(Int playerIndex)
+{
+	reinterpret_cast<BfmeMgrVNR *>(m_impl)->bfmeUpdateVNR(playerIndex);
 }
 
 void PartitionManagerImpl008F8D60::revealMapForPlayer(Int playerIndex)

@@ -1198,13 +1198,11 @@ static __forceinline void initPartition00394260(void *self, Region00394260* a0) 
 union { void (Gen_009f2640::*entry)(); void (Receiver00394260::*member)(Region00394260*); } call;
 call.entry=&Gen_009f2640::m; (((Receiver00394260*)self)->*call.member)(a0);
 }
-class Gen_008f73e0 { public: void m(); };
+class PartitionManager { public: void revealMapForPlayer(int); void revealMapForPlayerPermanently(int); };
 static __forceinline void revealPermanently00394260(void *self, int a0) {
-union { void (Gen_008f73e0::*entry)(); void (Receiver00394260::*member)(int); } call;
-call.entry=&Gen_008f73e0::m; (((Receiver00394260*)self)->*call.member)(a0);
+((PartitionManager*)self)->revealMapForPlayerPermanently(a0);
 }
 
-class PartitionManager { public: void revealMapForPlayer(int); };
 inline void reveal00394260(void *p,int i) { ((PartitionManager*)p)->revealMapForPlayer(i); }
 struct Preferences00394260 { char data[0x14]; Preferences00394260() { D0003713C(this); } ~Preferences00394260() { D00001307(this); } };
 struct MenuGuard00394260 {
