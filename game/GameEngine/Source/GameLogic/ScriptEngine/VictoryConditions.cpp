@@ -119,11 +119,9 @@ private:
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/victory_conditions_create.cpp
 	
 //-------------------------------------------------------------------------------------------------
-// ?init@VictoryConditions@@ present-unmatched
-void VictoryConditions::init( void )
-{
-	reset();
-}
+// ?init@VictoryConditions@@UAEXXZ: retail body 0x35f1d0 lives in game/GameEngine/Source/GameClient/GameClient.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?init@VictoryConditions@@UAEXXZ=?dup_0035f1d0@@YAXXZ")
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/victory_conditions.cpp

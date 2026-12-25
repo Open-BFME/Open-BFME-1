@@ -654,18 +654,9 @@ void Display::update( void )
 // Display::reset
 //============================================================================
 
-// ?reset@Display@@UAEXXZ present-unmatched
-void Display::reset()
-{
-	//Remove letterbox border that may have been enabled by a script
-	m_letterBoxFadeLevel = 0;
-	m_letterBoxEnabled = FALSE;
-	stopMovie();
-
-	// Reset all views that need resetting
-	for( View *v = m_viewList; v; v = v->getNextView() )
-		v->reset();
-}
+// ?reset@Display@@UAEXXZ: retail body 0x40fd90 lives in game/GameEngine/Source/Common/Rva0040FD90Clear.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?reset@Display@@UAEXXZ=?bfmeClearFD@BfmeObjFD@@QAEXXZ")
 
 //============================================================================
 // Display::isMoviePlaying

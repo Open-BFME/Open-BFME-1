@@ -239,12 +239,9 @@ void *forceWorldHeightMapMapObjectStack(MapObject *object)
 
 
 
-// ?setThingTemplate@MapObject@@QAEXPBVThingTemplate@@@Z present-unmatched
-void MapObject::setThingTemplate(const ThingTemplate *thing)
-{
-	m_thingTemplate = thing;
-	m_objectName = thing->getName();
-}
+// ?setThingTemplate@MapObject@@QAEXPBVThingTemplate@@@Z: retail body 0x88a70 lives in game/GameEngine/Source/Common/BfmeConv589.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?setThingTemplate@MapObject@@QAEXPBVThingTemplate@@@Z=?bfmeGoCEF@BfmeThingCEF@@QAEXPAUBfmeOwnerCEF@@@Z")
 
 
 // ?setName@MapObject@@QAEXVAsciiString@@@Z present-unmatched
@@ -2449,30 +2446,8 @@ void WorldHeightMap::getTerrainColorAt(Real x, Real y, RGBColor *pColor)
 #undef REAL_TO_INT_FLOOR
 #define REAL_TO_INT_FLOOR(x)			(fast_float2long_round(fast_float_floor(x)))
 
-// ?getTerrainNameAt@WorldHeightMap@@QAE?AVAsciiString@@MM@Z present-unmatched
-AsciiString WorldHeightMap::getTerrainNameAt(Real x, Real y)
-{
-	Int xIndex = REAL_TO_INT_FLOOR(x/MAP_XY_FACTOR);
-	Int yIndex = REAL_TO_INT_FLOOR(y/MAP_XY_FACTOR);
-	xIndex += m_borderSize;
-	yIndex += m_borderSize;
-	if (xIndex<0) xIndex = 0;
-	if (yIndex<0) yIndex = 0;
-	if (xIndex >= m_width) xIndex = m_width-1;
-	if (yIndex >= m_height) yIndex = m_height-1;
-	Int ndx = (yIndex*m_width)+xIndex;
-	if (ndx<0 || ndx >= this->m_dataSize) return AsciiString::TheEmptyString;
-	Int tileNdx = m_tileNdxes[ndx];
-	tileNdx = tileNdx>>2;	 // We pack 4 grids into a tile.
-
-	Int i;
-	for (i=0; i<this->m_numTextureClasses; i++) {
-		if (tileNdx >= m_textureClasses[i].firstTile && tileNdx < m_textureClasses[i].firstTile + m_textureClasses[i].numTiles) {
-			return(m_textureClasses[i].name);
-		}
-	}
-	return AsciiString::TheEmptyString;
-}	
+// ?getTerrainNameAt@WorldHeightMap@@QAE?AVAsciiString@@MM@Z: retail body 0x74a0d0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMap_getTerrainNameAt_Bfme.cpp;
+// the Zero Hour body here was a second strong definition.
 
 
 static UnsignedByte s_buffer[DATA_LEN_BYTES];

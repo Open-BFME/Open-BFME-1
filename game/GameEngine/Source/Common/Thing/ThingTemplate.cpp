@@ -91,6 +91,27 @@ void std::vector<ArmorTemplateSet, std::allocator<ArmorTemplateSet> >::_M_insert
 //#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
 #endif
 
+// Retail compares through StringBase<char>::compare (0x0005FEB0); the header's
+// inline AsciiString::compare would put a non-retail copy first in the link.
+class BfmeThingTemplateCopyString;
+
+template <typename T> class StringBase
+{
+	friend class BfmeThingTemplateCopyString;
+
+	private:
+	StringBase(const StringBase<T> &other);
+	~StringBase() { releaseBuffer(); }
+private:
+	void releaseBuffer();
+
+	public:
+	int compare(const StringBase<T> &other) const;
+	void set(const StringBase<T> &other);
+
+	void *m_data;
+};
+
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 const Int USE_EXP_VALUE_FOR_SKILL_VALUE = -999;
@@ -497,7 +518,7 @@ void ModuleInfo::addModuleInfo(ThingTemplate *thingTemplate,
 	nugget = reinterpret_cast<Container *>((char *)thingTemplate + 0x2a0)->find(moduleTag);
 	if (nugget != NULL)
 	{
-		if (!overrideable || nugget->first.compare(name) != 0)
+		if (!overrideable || ((const StringBase<char> &)nugget->first).compare((const StringBase<char> &)name) != 0)
 		{
 			throw INIException(3,
 				"addModuleInfo - ERROR defining module '%s' on thing template '%s'. The module '%s' has the tag '%s' which must be unique among all modules for this object, but the tag '%s' is also already on draw module '%s' within this object.\n\nPlease make unique tag names within an object definition.",
@@ -1099,24 +1120,6 @@ void ThingTemplate::validate()
 }
 
 //-------------------------------------------------------------------------------------------------
-class BfmeThingTemplateCopyString;
-
-template <typename T> class StringBase
-{
-	friend class BfmeThingTemplateCopyString;
-
-	private:
-	StringBase(const StringBase<T> &other);
-	~StringBase() { releaseBuffer(); }
-private:
-	void releaseBuffer();
-
-	public:
-	void set(const StringBase<T> &other);
-
-	void *m_data;
-};
-
 class BfmeThingTemplateCopyString : private StringBase<char>
 {
 public:

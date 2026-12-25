@@ -201,49 +201,9 @@ void Shell::pop( void )
 //-------------------------------------------------------------------------------------------------
 // Shell::showShell: retail body (0x00580150) in Shell_showShell_Thunk.cpp.
 
-// byte-exact reconstruction: game/GameEngine/Source/Common/Shell_showShellMapMethodThunk.cpp
-// ?showShellMap@Shell@@QAEX_N@Z present-unmatched
-void Shell::showShellMap(Bool useShellMap )
-{
-	// we don't want any of this to show if we're loading straight into a file
-	if(TheGlobalData->m_initialFile.isNotEmpty() || !TheGameLogic )
-		return;
-	if(useShellMap && TheGlobalData->m_shellMapOn)
-	{
-		// we're already in a shell game, return
-		if(TheGameLogic->isInGame() && TheGameLogic->getGameMode() == GAME_SHELL)
-			return;
-		// we're in some other kind of game, clear it out foo!
-		if(TheGameLogic->isInGame())
-			TheMessageStream->appendMessage( GameMessage::MSG_CLEAR_GAME_DATA );
-
-		TheWritableGlobalData->m_pendingFile = TheGlobalData->m_shellMapName;
-		InitGameLogicRandom(0);
-		GameMessage *msg = TheMessageStream->appendMessage( GameMessage::MSG_NEW_GAME );
-		msg->appendIntegerArgument(GAME_SHELL);
-		m_shellMapOn = TRUE;
-	}
-	else
-	{
-		// we're in a shell game, stop it!
-		if(TheGameLogic->isInGame() && TheGameLogic->getGameMode() == GAME_SHELL)
-			TheMessageStream->appendMessage( GameMessage::MSG_CLEAR_GAME_DATA );
-
-		// if the shell is active,we need a background
-		if(!m_isShellActive)
-			return;
-		if(!m_background)
-			m_background = TheWindowManager->winCreateLayout("Menus/BlankWindow.wnd");
-		
-		DEBUG_ASSERTCRASH(m_background,("We Couldn't Load Menus/BlankWindow.wnd"));
-		m_background->getFirstWindow()->winSetStatus(WIN_STATUS_IMAGE);
-		m_background->hide(FALSE);
-		if (top())
-			top()->bringForward();
-		m_shellMapOn = FALSE;
-		m_clearBackground = FALSE;
-	}
-}
+// ?showShellMap@Shell@@QAEX_N@Z: retail body 0x57fb40 lives in game/GameEngine/Source/GameClient/GUI/Shell/Shell_showShellMap.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?showShellMap@Shell@@QAEX_N@Z=?showShellMap@Shell@@QAE_N_N@Z")
 
 //-------------------------------------------------------------------------------------------------
 /** Run the shutdown() function for the top of the stack just like we're going to pop

@@ -14,9 +14,8 @@ public:
 		static void operator delete[](void* block) { ::operator delete[](block); }
 	};
 };
-__declspec(noinline) FXParticleSystem::LightningEmissionInfo::~LightningEmissionInfo()
-{
-}
+// ??1LightningEmissionInfo@FXParticleSystem@@UAE@XZ: retail body 0x5d6770 lives in game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp;
+// the Zero Hour body here was a second strong definition.
 // ?Rva005D6A60MakeArray@@YAPAULightningEmissionInfo@FXParticleSystem@@H@Z absent-from-retail
 FXParticleSystem::LightningEmissionInfo* Rva005D6A60MakeArray(int count)
 {

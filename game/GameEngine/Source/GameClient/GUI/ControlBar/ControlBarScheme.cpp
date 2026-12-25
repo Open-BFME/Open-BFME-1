@@ -1014,19 +1014,13 @@ void ControlBarSchemeManager::update( void )
 }
 
 //-----------------------------------------------------------------------------
-// ?drawForeground@ControlBarSchemeManager@@QAEXUICoord2D@@@Z present-unmatched
-void ControlBarSchemeManager::drawForeground( ICoord2D offset )
-{
-	if(m_currentScheme)	
-		m_currentScheme->drawForeground( m_multiplyer, offset);
-}
+// ?drawForeground@ControlBarSchemeManager@@QAEXUICoord2D@@@Z: retail body 0x4ad980 lives in game/GameEngine/Source/Common/BfmeConv1724.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?drawForeground@ControlBarSchemeManager@@QAEXUICoord2D@@@Z=?bfmeFwdLA@BfmeOwnLA@@QAEXUBfmePairLA@@@Z")
 //-----------------------------------------------------------------------------
-// ?drawBackground@ControlBarSchemeManager@@QAEXUICoord2D@@@Z present-unmatched
-void ControlBarSchemeManager::drawBackground( ICoord2D offset )
-{
-	if(m_currentScheme)	
-		m_currentScheme->drawBackground( m_multiplyer, offset );
-}
+// ?drawBackground@ControlBarSchemeManager@@QAEXUICoord2D@@@Z: retail body 0x4ad9c0 lives in game/GameEngine/Source/Common/BfmeConv1725.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?drawBackground@ControlBarSchemeManager@@QAEXUICoord2D@@@Z=?bfmeFwdLB@BfmeOwnLB@@QAEXUBfmePairLB@@@Z")
 
 //-----------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarSchemeManagerSetControlBarSchemeByPlayerTemplate_4ADE40.cpp

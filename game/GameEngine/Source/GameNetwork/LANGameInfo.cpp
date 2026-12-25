@@ -158,13 +158,8 @@ void LANGameInfo::setSeed( Int seed )
 // ?LANDisplayGameList@@YAXPAVGameWindow@@PAVLANGameInfo@@@Z
 // Body in game/masm_dumps/LANDisplayGameList_YAXPAVGameWindow_PAVLANGameInfo_Z_0068EBF0.asm (exact 710B retail @ 0x0068EBF0).
 
-AsciiString GenerateGameOptionsString( void )
-{
-	if(!TheLAN->GetMyGame() || !TheLAN->GetMyGame()->amIHost())
-		return AsciiString.TheEmptyString;
-
-	return GameInfoToAsciiString(TheLAN->GetMyGame());
-}
+// ?GenerateGameOptionsString@@YA?AVAsciiString@@XZ: retail body 0x68dff0 lives in game/GameEngine/Source/GameNetwork/GenerateGameOptionsString.cpp;
+// the Zero Hour body here was a second strong definition.
 
 Bool ParseGameOptionsString(LANGameInfo *game, AsciiString options)
 {

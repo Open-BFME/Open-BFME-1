@@ -441,54 +441,12 @@ void W3DPowerDrawA( GameWindow *window, WinInstanceData *instData )
 }
 
 
-void W3DCommandBarBackgroundDraw( GameWindow *window, WinInstanceData *instData )
-{
-
-	ControlBarSchemeManager *man = TheControlBar->getControlBarSchemeManager();
-	if(!man)
-		return;
-	static NameKeyType winNamekey	= TheNameKeyGenerator->nameToKey( AsciiString( "ControlBar.wnd:BackgroundMarker" ) );
-	GameWindow *win =  TheWindowManager->winGetWindowFromId(NULL,winNamekey);
-	static ICoord2D basePos;
-	if(!win)
-	{
-		return;
-		//win = TheWindowManager->winGetWindowFromId(NULL,TheNameKeyGenerator->nameToKey( AsciiString( "ControlBar.wnd:BackgroundMarker" ) ));
-	}
-	TheControlBar->getBackgroundMarkerPos(&basePos.x, &basePos.y);
-	ICoord2D pos, offset;
-	win->winGetScreenPosition(&pos.x,&pos.y);
-	offset.x = pos.x - basePos.x;
-	offset.y = pos.y - basePos.y;
-
-	man->drawBackground(offset);
-}
+// ?W3DCommandBarBackgroundDraw@@YAXPAVGameWindow@@PAVWinInstanceData@@@Z: retail body 0x79cc00 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/GUICallbacks/W3DCommandBarBackgroundDraw.cpp;
+// the Zero Hour body here was a second strong definition.
 
 
-void W3DCommandBarForegroundDraw( GameWindow *window, WinInstanceData *instData )
-{
-
-	ControlBarSchemeManager *man = TheControlBar->getControlBarSchemeManager();
-	if(!man)
-		return;
-
-	static NameKeyType winNamekey	= TheNameKeyGenerator->nameToKey( AsciiString( "ControlBar.wnd:BackgroundMarker" ) );
-	GameWindow *win = TheWindowManager->winGetWindowFromId(NULL,winNamekey);
-	static ICoord2D basePos;
-	if(!win)
-	{
-		return;
-		//win = TheWindowManager->winGetWindowFromId(NULL,TheNameKeyGenerator->nameToKey( AsciiString( "ControlBar.wnd:BackgroundMarker" ) ));
-	}
-	TheControlBar->getForegroundMarkerPos(&basePos.x, &basePos.y);
-	ICoord2D pos, offset;
-	win->winGetScreenPosition(&pos.x,&pos.y);
-	offset.x = pos.x - basePos.x;
-	offset.y = pos.y - basePos.y;
-
-	man->drawForeground(offset);
-
-}
+// ?W3DCommandBarForegroundDraw@@YAXPAVGameWindow@@PAVWinInstanceData@@@Z: retail body 0x79cd60 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/GUICallbacks/W3DCommandBarForegroundDraw.cpp;
+// the Zero Hour body here was a second strong definition.
 
 void W3DNoDraw( GameWindow *window, WinInstanceData *instData )
 {

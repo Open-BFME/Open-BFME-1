@@ -1303,33 +1303,8 @@ void ControlBar::onDrawableDeselected( Drawable *draw )
 //-------------------------------------------------------------------------------------------------
 
 // Matched via game/masm_dumps/ControlBar_getStarImage.asm @ 0x0049CC00
-const Image *ControlBar::getStarImage(void )
-{
-	if(m_lastFlashedAtPointValue > ThePlayerList->getLocalPlayer()->getSciencePurchasePoints() || ThePlayerList->getLocalPlayer()->getSciencePurchasePoints() <= 0)
-		m_genStarFlash = FALSE;
-	else
-		m_lastFlashedAtPointValue = ThePlayerList->getLocalPlayer()->getSciencePurchasePoints();
-	
-	GameWindow *win= TheWindowManager->winGetWindowFromId( NULL, TheNameKeyGenerator->nameToKey( "ControlBar.wnd:ButtonGeneral" ) );
-	if(!win)
-		return NULL;
-	if(!m_genStarFlash)
-	{
-		GadgetButtonSetEnabledImage(win, m_generalButtonEnable);
-		return NULL;
-	}
-
-	if(TheGameLogic->getFrame()% LOGICFRAMES_PER_SECOND > LOGICFRAMES_PER_SECOND/2)
-	{
-		GadgetButtonSetEnabledImage(win, m_generalButtonHighlight);
-		return NULL;
-	}
-
-	GadgetButtonSetEnabledImage(win, m_generalButtonEnable);
-
-	return NULL;
-
-}
+// ?getStarImage@ControlBar@@QAEPBVImage@@XZ: retail body 0x49cc00 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar_getStarImage_Thunk.cpp;
+// the Zero Hour body here was a second strong definition.
 
 
 //-------------------------------------------------------------------------------------------------
@@ -3044,18 +3019,12 @@ void ControlBar::setUpDownImages( void )
 
 }
 
-// ?getForegroundMarkerPos@ControlBar@@QAEXPAH0@Z present-unmatched
-void ControlBar::getForegroundMarkerPos(Int *x, Int *y)
-{
-	*x = m_controlBarForegroundMarkerPos.x;
-	*y = m_controlBarForegroundMarkerPos.y;
-}
-// ?getBackgroundMarkerPos@ControlBar@@QAEXPAH0@Z present-unmatched
-void ControlBar::getBackgroundMarkerPos(Int *x, Int *y)
-{
-	*x = m_controlBarBackgroundMarkerPos.x;
-	*y = m_controlBarBackgroundMarkerPos.y;
-}
+// ?getForegroundMarkerPos@ControlBar@@QAEXPAH0@Z: retail body 0x49d2b0 lives in game/GameEngine/Source/Common/Bfme/Rva0049D2B0GetFields.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?getForegroundMarkerPos@ControlBar@@QAEXPAH0@Z=?get@Rva0049D2B0@@QAEXPAPAX0@Z")
+// ?getBackgroundMarkerPos@ControlBar@@QAEXPAH0@Z: retail body 0x49d2e0 lives in game/GameEngine/Source/Common/Bfme/Rva0049D2E0GetFields.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?getBackgroundMarkerPos@ControlBar@@QAEXPAH0@Z=?get@Rva0049D2E0@@QAEXPAPAX0@Z")
 
 // ?drawTransitionHandler@ControlBar@@QAEXXZ present-unmatched
 void ControlBar::drawTransitionHandler( void )

@@ -294,38 +294,8 @@ static void findClosestOrphan( Object *obj, void *userData )
 }  // findClosestOrphan
 
 // ------------------------------------------------------------------------------------------------
-// ?reclaimOrphanSpawn@SpawnBehavior@@ present-unmatched
-Object *SpawnBehavior::reclaimOrphanSpawn( void )
-{
-	Player *player = getObject()->getControllingPlayer();
-	const SpawnBehaviorModuleData *md = getSpawnBehaviorModuleData();
-
-	//
-	// iterate all the objects my controlling player has and look for any orphaned things
-	// that we would normally spawn, if found we'll just make it our own
-	//
-	// EVEN MORE NEW AND DIFFERENT
-	// This block scans the list for matchTemplates 
-	//
-
-	OrphanData orphanData;
-	AsciiString prevName = "";
-	for (std::vector<AsciiString>::const_iterator tempName = md->m_spawnTemplateNameData.begin();
-			tempName != md->m_spawnTemplateNameData.end(); 
-			++tempName)
-	{
-		if (prevName.compare(*tempName)) // the list may have redundancy, this will skip some of it
-			continue;
-		orphanData.m_matchTemplate = TheThingFactory->findTemplate( *tempName );;
-		orphanData.m_source = getObject();
-		orphanData.m_closest = NULL;
-		orphanData.m_closestDistSq = BIG_DISTANCE;
-		player->iterateObjects( findClosestOrphan, &orphanData );
-		prevName = *tempName;
-	}
-
-	return orphanData.m_closest;
-}
+// ?reclaimOrphanSpawn@SpawnBehavior@@AAEPAVObject@@XZ: retail body 0x20b860 lives in game/GameEngine/Source/GameLogic/Object/Contain/SpawnBehaviorReclaimOrphanSpawn.cpp;
+// the Zero Hour body here was a second strong definition.
 
 // Retail SpawnBehavior::createSpawn (0x0020C3B0) is implemented in SpawnBehaviorCreateSpawn.cpp.
 

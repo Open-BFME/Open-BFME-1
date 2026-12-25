@@ -1691,89 +1691,8 @@ AsciiString Condition::getUiText(void)
 *	Input: DataChunkInput 
 *		
 */
-Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData)
-{
-	Condition	*pCondition = newInstance(Condition);
-	OrCondition *pOr = (OrCondition *)userData;
-	pCondition->m_conditionType = (enum ConditionType)file.readInt();
-	const ConditionTemplate* ct = TheScriptEngine->getConditionTemplate(pCondition->m_conditionType);
-	if (info->version >= K_SCRIPT_CONDITION_VERSION_4) {
-		NameKeyType key = file.readNameKey();
-		Bool match = false;
-		if (ct && ct->m_internalNameKey == key) {
-			match = TRUE; // All good. jba. [3/20/2003]
-		}
-		if (!match) {
-			//  name and id don't match.  Find the name [3/20/2003]
-			Int i;
-			for (i=0; i<Condition::NUM_ITEMS; i++) {
-				ct = TheScriptEngine->getConditionTemplate(i);
-				if (key == ct->m_internalNameKey) {
-					match = true;
-					DEBUG_LOG(("Rematching script condition %s\n", KEYNAME(key).str()));
-					pCondition->m_conditionType = (enum ConditionType)i;
-					break;
-				}
-			}
-		}
-		if (!match) {
-			// Invalid script [3/20/2003]
-			DEBUG_CRASH(("Invalid script condition.  Making it false. jba."));
-			pCondition->m_conditionType = CONDITION_FALSE;
-			pCondition->m_numParms = 0;
-		}
-	}
-	pCondition->m_numParms =file.readInt();
-	Int i;
-	for (i=0; i<pCondition->m_numParms; i++) 
-	{
-		pCondition->m_parms[i] = Parameter::ReadParameter(file);
-	}
-	
-	if (file.getChunkVersion() < K_SCRIPT_CONDITION_VERSION_2) {
-		for (int j = 0; ParameterChangesVer2[j] != -1; ++j) {
-			if (pCondition->m_conditionType == ParameterChangesVer2[j]) {
-				pCondition->m_parms[pCondition->m_numParms] = newInstance(Parameter)(Parameter::SURFACES_ALLOWED, 3);
-				pCondition->m_numParms = 3;
-			}
-		}
-	}
-	// heal old files.
-	switch (pCondition->m_conditionType)
-	{
-		case SKIRMISH_SPECIAL_POWER_READY:
-			if (pCondition->m_numParms == 1)
-			{
-				pCondition->m_numParms = 2;
-				pCondition->m_parms[1] = pCondition->m_parms[0];
-				pCondition->m_parms[0] = newInstance(Parameter)(Parameter::SIDE, 0);
-				pCondition->m_parms[0]->friend_setString(THIS_PLAYER);
-			}
-			break;
-	}
-#ifdef COUNT_SCRIPT_USAGE
-	const ConditionTemplate* conT = TheScriptEngine->getConditionTemplate(pCondition->m_conditionType);
-	conT->m_numTimesUsed++;
-	conT->m_firstMapUsed = TheGlobalData->m_mapName;
-#endif
-	if (ct->getNumParameters() != pCondition->getNumParameters()) {
-		// Invalid script [3/20/2003]
-		DEBUG_CRASH(("Invalid script condition.  Making it false. jba."));
-		pCondition->m_conditionType = ConditionType::CONDITION_FALSE;
-		pCondition->m_numParms = 0;
-	}
-	Condition *pLast = pOr->getFirstAndCondition();
-	while (pLast && pLast->getNext()) {
-		pLast = pLast->getNext();
-	}
-	if (pLast) {
-		pLast->setNextCondition(pCondition);
-	} else {
-		pOr->setFirstAndCondition(pCondition);
-	}
-	DEBUG_ASSERTCRASH(file.atEndOfChunk(), ("Unexpected data left over."));	
-	return true;
-}
+// ?ParseConditionDataChunk@Condition@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z: retail body 0x35a510 lives in game/GameEngine/Source/GameLogic/ScriptEngine/Condition_ParseConditionDataChunk_Thunk.cpp;
+// the Zero Hour body here was a second strong definition.
 
 
 // The exact retail constructor is emitted by Template.cpp.
@@ -1847,25 +1766,8 @@ void Parameter::qualify(const AsciiString& qualifier,
 *	Input: DataChunkInput 
 *		
 */
-void Parameter::WriteParameter(DataChunkOutput &chunkWriter)
-{
-
-	/**********Parameter  DATA ***********************/
-	chunkWriter.writeInt(m_paramType);
-	if (m_paramType == KIND_OF_PARAM) {
-		// To get the proper kindof string stored.
-		m_string = KindOfMaskType::getNameFromSingleBit(m_int);
-	}
-	if (m_paramType == COORD3D) {
-		chunkWriter.writeReal(m_coord.x);
-		chunkWriter.writeReal(m_coord.y);
-		chunkWriter.writeReal(m_coord.z);
-	} else {
-		chunkWriter.writeInt(m_int);
-		chunkWriter.writeReal(m_real);
-		chunkWriter.writeAsciiString(m_string);
-	}
-}
+// ?WriteParameter@Parameter@@QAEXAAVDataChunkOutput@@@Z: retail body 0x351320 lives in game/GameEngine/Source/GameLogic/ScriptEngine/Parameter_WriteParameter_Thunk.cpp;
+// the Zero Hour body here was a second strong definition.
 
 /**
 * Parameter::ReadParameter - read a parameter.

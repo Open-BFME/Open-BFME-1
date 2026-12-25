@@ -174,15 +174,9 @@ active for full duration of game*/
 
 /** Do per-map reset.  This frees up shadows from all objects since
 they may not exist on the next map*/
-// ?Reset@W3DShadowManager@@QAEXXZ present-unmatched
-void W3DShadowManager::Reset( void )
-{
-
-	if (TheW3DVolumetricShadowManager)
-		TheW3DVolumetricShadowManager->reset();
-	if (TheW3DProjectedShadowManager)
-		TheW3DProjectedShadowManager->reset();
-}
+// ?Reset@W3DShadowManager@@QAEXXZ: retail body 0x7b7580 lives in game/GameEngine/Source/Common/S3GuardedGlobalTriples.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?Reset@W3DShadowManager@@QAEXXZ=?Rva007B7580@@YAXXZ")
 
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DShadowManagerReAcquireThunk.cpp
 
@@ -197,11 +191,9 @@ void W3DShadowManager::ReleaseResources(void)
 
 // W3DShadowManager::addShadow: retail body in W3DShadowManagerAddShadow.cpp.
 
-// ?removeShadow@W3DShadowManager@@QAEXPAVShadow@@@Z present-unmatched
-void W3DShadowManager::removeShadow(Shadow *shadow)
-{
-	shadow->release();
-}
+// ?removeShadow@W3DShadowManager@@QAEXPAVShadow@@@Z: retail body 0x7b77e0 lives in game/GameEngine/Source/Common/VirtualSlot5CallThunk.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?removeShadow@W3DShadowManager@@QAEXPAVShadow@@@Z=?d_007b77e0@@YAXXZ")
 
 // ?removeAllShadows@W3DShadowManager@@QAEXXZ present-unmatched
 void W3DShadowManager::removeAllShadows(void)

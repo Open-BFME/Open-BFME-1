@@ -622,17 +622,9 @@ void Mouse::mouseNotifyResolutionChange( void )
 //-------------------------------------------------------------------------------------------------
 /** Reset mouse system */
 //-------------------------------------------------------------------------------------------------
-// ?reset@Mouse@@ present-unmatched
-void Mouse::reset( void )
-{
-
-	///@ todo Write Mouse::reset() if there needs to be anything here
-
-	// reset the text of the cursor text
-  if ( m_cursorTextDisplayString )
-  	m_cursorTextDisplayString->reset();
-
-}  // end reset
+// ?reset@Mouse@@UAEXXZ: retail body 0x5a4410 lives in game/GameEngine/Source/Common/VirtualCallForwarders.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?reset@Mouse@@UAEXXZ=?forward@Rva005A4410VCall@@QAEXXZ")
 
 //-------------------------------------------------------------------------------------------------
 /** Update the states of the mouse position and buttons */

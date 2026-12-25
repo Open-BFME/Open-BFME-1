@@ -658,43 +658,9 @@ void StreakLineClass::Set_Texture_Reduction_Factor(float trf)
 
  
 
-// ?Render_Streak_Line@StreakLineClass@@ present-unmatched
-void StreakLineClass::Render_Streak_Line(RenderInfoClass & rinfo)
-{
-
-	WWASSERT(PointLocations.Count() == PointColors.Count());
-	WWASSERT(PointLocations.Count() == PointWidths.Count());
-
-	// Line must have at least two points to be valid
-	if (PointLocations.Count() < 2) return;
-	if (PointColors.Count() < 2) return;
-	if (PointWidths.Count() < 2) return;
-
-	if(PointLocations.Count() != PointColors.Count()) return;
-	if(PointLocations.Count() != PointWidths.Count()) return;
-
-	SphereClass bounding_sphere;
-	Get_Obj_Space_Bounding_Sphere(bounding_sphere);			
-
-
-//	StreakRenderer.Render(
-//		rinfo,
-//		Transform,
-//		PointLocations.Count(),
-//		&(PointLocations[0]),
-//		bounding_sphere
-//		);
-	StreakRenderer.RenderStreak(
-		rinfo,
-		Transform,
-		PointLocations.Count(),
-		&(PointLocations[0]),
-		&(PointColors[0]),
-		&(PointWidths[0]),
-		bounding_sphere,
-		Personalities
-		);
-}
+// ?Render_Streak_Line@StreakLineClass@@IAEXAAVRenderInfoClass@@@Z: retail body 0x919ac0 lives in game/Libraries/Source/WWVegas/WW3D2/StreakLineRender.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?Render_Streak_Line@StreakLineClass@@IAEXAAVRenderInfoClass@@@Z=?d_00919ac0@@YAXXZ")
 
 
 // BFME's collision-mask virtual is at +0x1dc (ZH declares +0x1b4).

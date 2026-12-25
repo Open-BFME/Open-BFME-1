@@ -144,84 +144,8 @@ void W3DGadgetHorizontalSliderDraw( GameWindow *window, WinInstanceData *instDat
 // W3DGadgetHorizontalSliderImageDraw =========================================
 /** Draw horizontal slider with user supplied images */
 //=============================================================================
-void W3DGadgetHorizontalSliderImageDraw( GameWindow *window, 
-																				 WinInstanceData *instData )
-{
-	const Image *fillSquare, *blankSquare, *highlightSquare;
-	ICoord2D origin, size, start, end, highlightOffset;
-
-	// get screen position and size
-	window->winGetScreenPosition( &origin.x, &origin.y );
-	window->winGetSize( &size.x, &size.y );
-
-	highlightSquare = GadgetSliderGetHiliteImageLeft( window );
-	blankSquare	= GadgetSliderGetDisabledImageRight( window );
-	fillSquare = GadgetSliderGetDisabledImageLeft( window );
-
-	SliderData *s = (SliderData *)window->winGetUserData();
-	
-	Real xMulti = INT_TO_REAL(TheDisplay->getWidth()) / 800;
-
-	// figure out how many boxes we draw for this slider
-	Int numBoxes = 0;
-	Int numSelectedBoxes = 0;
-	Int numHighlightBoxes = 0;
-	Int boxWidth = fillSquare->getImageWidth()* xMulti;
-	Int boxPadding = 2;
-	start.x = origin.x;
-	end.x	= start.x + boxWidth;
-	Real selectedPercent = (s->position - s->minVal)/INT_TO_REAL((s->maxVal - s->minVal));
-	Int maxSelectedX = origin.x + REAL_TO_INT(selectedPercent * size.x);
-	while(end.x < origin.x + size.x )
-	{
-		if (start.x <= maxSelectedX && end.x < origin.x + size.x && s->position != s->minVal)
-			++numSelectedBoxes;
-		start.x = end.x + boxPadding;
-		end.x	= start.x + boxWidth;
-		++numBoxes;
-	}
-	numHighlightBoxes = numBoxes + 1;
-	Int distanceCovered = end.x - origin.x - boxWidth;
-	highlightOffset.x = -(boxWidth + boxPadding)/2;
-	highlightOffset.y = boxWidth/3;
-	Int blankness = size.x - distanceCovered;
-	origin.x += blankness/2;
-
-	Int i;
-	if( BitTest( instData->getState(), WIN_STATE_HILITED ) )
-	{
-		ICoord2D backgroundStart, backgroundEnd;
-		backgroundStart.y = origin.y + highlightOffset.y;
-		backgroundEnd.y = backgroundStart.y + boxWidth + boxPadding;
-		for (i=0; i<numHighlightBoxes; ++i)
-		{
-			backgroundStart.x = origin.x + highlightOffset.x + i*(boxWidth+boxPadding);
-			backgroundEnd.x = backgroundStart.x + boxWidth + boxPadding;
-			TheWindowManager->winDrawImage( highlightSquare, 
-																		backgroundStart.x, backgroundStart.y,
-																		backgroundEnd.x, backgroundEnd.y );
-		}
-	}
-
-	start.y = origin.y;
-	end.y = start.y + boxWidth;
-	for (i=0; i<numSelectedBoxes; ++i)
-	{
-		start.x = origin.x + i*(boxWidth+boxPadding);
-		end.x = start.x + boxWidth;
-		TheWindowManager->winDrawImage( fillSquare, 
-																	start.x, start.y,
-																	end.x, end.y );
-	}
-	for (i=numSelectedBoxes; i<numBoxes; ++i)
-	{
-		start.x = origin.x + i*(boxWidth+boxPadding);
-		end.x = start.x + boxWidth;
-		TheWindowManager->winDrawImage( blankSquare, 
-																	start.x, start.y,
-																	end.x, end.y );
-	}
-}
+// ?W3DGadgetHorizontalSliderImageDraw@@YAXPAVGameWindow@@PAVWinInstanceData@@@Z: retail body 0x790ea0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Gadget/W3DHorizontalSliderDraw_Thunk.cpp;
+// the Zero Hour body here was a second strong definition.
 
 // W3DGadgetHorizontalSliderImageDraw =========================================
 /** Draw horizontal slider with user supplied images */

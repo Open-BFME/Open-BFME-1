@@ -1757,28 +1757,9 @@ void ParticleSystem::addParticle( Particle *particleToAdd )
 // ------------------------------------------------------------------------------------------------
 /** Remove given particle from the list - ONLY FOR USE BY PARTICLE */
 // ------------------------------------------------------------------------------------------------
-// ?removeParticle@ParticleSystem@@QAEXPAVParticle@@@Z present-unmatched
-void ParticleSystem::removeParticle( Particle *particleToRemove )
-{
-	if (!particleToRemove->m_inSystemList)
-		return;
-
-	// remove links from prev & next objs
-	if (particleToRemove->m_systemNext)
-		particleToRemove->m_systemNext->m_systemPrev = particleToRemove->m_systemPrev;
-	if (particleToRemove->m_systemPrev)
-		particleToRemove->m_systemPrev->m_systemNext = particleToRemove->m_systemNext;
-
-	// update head & tail if neccessary
-	if (particleToRemove == m_systemParticlesHead)
-		m_systemParticlesHead = particleToRemove->m_systemNext;
-	if (particleToRemove == m_systemParticlesTail)
-		m_systemParticlesTail = particleToRemove->m_systemPrev;
-
-	particleToRemove->m_systemNext = particleToRemove->m_systemPrev = NULL;
-	particleToRemove->m_inSystemList = FALSE;
-	--m_particleCount;
-}
+// ?removeParticle@ParticleSystem@@QAEXPAVParticle@@@Z: retail body 0x5be240 lives in game/GameEngine/Source/GameClient/System/ParticleSystemManager_friend_add.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?removeParticle@ParticleSystem@@QAEXPAVParticle@@@Z=?friend_removeParticleSystem@ParticleSystemManager@@QAEXPAVParticleSystem@@@Z")
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
@@ -2477,33 +2458,9 @@ void ParticleSystemManager::addParticle( Particle *particleToAdd, ParticlePriori
 // ------------------------------------------------------------------------------------------------
 /** Remove a particle from the global particle list. */
 // ------------------------------------------------------------------------------------------------
-// ?removeParticle@ParticleSystemManager@@QAEXPAVParticle@@@Z present-unmatched
-void ParticleSystemManager::removeParticle( Particle *particleToRemove)
-{
-	if (!particleToRemove->m_inOverallList)
-		return;
-
-	// get priority of the particle we're removing
-	ParticlePriorityType priority = particleToRemove->getPriority();
-
-	// remove links from prev & next objs
-	if (particleToRemove->m_overallNext)
-		particleToRemove->m_overallNext->m_overallPrev = particleToRemove->m_overallPrev;
-	if (particleToRemove->m_overallPrev)
-		particleToRemove->m_overallPrev->m_overallNext = particleToRemove->m_overallNext;
-
-	// update head & tail if neccessary
-	if (particleToRemove == m_allParticlesHead[ priority ])
-		m_allParticlesHead[ priority ] = particleToRemove->m_overallNext;
-	if (particleToRemove == m_allParticlesTail[ priority ])
-		m_allParticlesTail[ priority ] = particleToRemove->m_overallPrev;
-
-	particleToRemove->m_overallNext = particleToRemove->m_overallPrev = NULL;
-	particleToRemove->m_inOverallList = FALSE;
-	--m_particleCount;
-
-
-}
+// ?removeParticle@ParticleSystemManager@@QAEXPAVParticle@@@Z: retail body 0x5c2070 lives in game/GameEngine/Source/GameClient/System/Rva005C2070.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?removeParticle@ParticleSystemManager@@QAEXPAVParticle@@@Z=?remove@Rva005C2070@@QAEXPAVBfmeSlotNode@@@Z")
 
 // ------------------------------------------------------------------------------------------------
 /** Add a particle system to the master particle system list. */

@@ -444,46 +444,21 @@ void PolygonTrigger::deletePoint(Int ndx)
 	m_boundsNeedsUpdate = true;
 }
 
-// ?getCenterPoint@PolygonTrigger@@ present-unmatched
-void PolygonTrigger::getCenterPoint(Coord3D* pOutCoord)	const
-{
-	DEBUG_ASSERTCRASH(pOutCoord != NULL, ("pOutCoord was null. Non-Fatal, but shouldn't happen."));
-	if (!pOutCoord) {
-		return;
-	}
+// ?getCenterPoint@PolygonTrigger@@QBEXPAUCoord3D@@@Z: retail body 0x18f790 lives in game/GameEngine/Source/GameLogic/Map/BfmeConv1263.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?getCenterPoint@PolygonTrigger@@QBEXPAUCoord3D@@@Z=?bfmeGet1263@BfmeA1263@@QAEXPAUBfmeVec1263@@@Z")
 
-	if (m_boundsNeedsUpdate) {
-		updateBounds();
-	}
-	(*pOutCoord).x = (m_bounds.lo.x + m_bounds.hi.x) / 2.0f;
-	(*pOutCoord).y = (m_bounds.lo.y + m_bounds.hi.y) / 2.0f;
-
-	(*pOutCoord).z = TheTerrainLogic->getGroundHeight(pOutCoord->x, pOutCoord->y);
-}
-
-// ?getRadius@PolygonTrigger@@ present-unmatched
-Real PolygonTrigger::getRadius(void)	const
-{
-	if (m_boundsNeedsUpdate) {
-		updateBounds();
-	}
-	return m_radius;
-}
+// ?getRadius@PolygonTrigger@@QBEMXZ: retail body 0x18f880 lives in game/GameEngine/Source/Common/BfmeConv779.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?getRadius@PolygonTrigger@@QBEMXZ=?bfmeGoDTJ@BfmeThingDTJ@@QAEMXZ")
 
 
 // Retail pointInTrigger is implemented in PolygonTrigger_pointInTrigger.cpp.
 
 // ------------------------------------------------------------------------------------------------
-// ?getWaterHandle@PolygonTrigger@@ present-unmatched
-const WaterHandle* PolygonTrigger::getWaterHandle(void)	const
-{
-
-	if( isWaterArea() )
-		return &m_waterHandle;
-
-	return NULL;  // this polygon trigger is not a water area
-
-}
+// ?getWaterHandle@PolygonTrigger@@QBEPBVWaterHandle@@XZ: retail body 0x18f0b0 lives in game/gen_small/accessors_000.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?getWaterHandle@PolygonTrigger@@QBEPBVWaterHandle@@XZ=?m@Gen_0018f0b0@@QAEPADXZ")
 
 // ?isValid@PolygonTrigger@@ present-unmatched
 Bool PolygonTrigger::isValid(void) const

@@ -10,9 +10,9 @@ struct Rva005D5D90Elem {
 	static void operator delete[](void* block) { ::operator delete[](block); }
 };
 // ??1Rva005D5D90Elem@@UAE@XZ absent-from-retail
-__declspec(noinline) Rva005D5D90Elem::~Rva005D5D90Elem()
-{
-}
+// ??1Rva005D5D90Elem@@UAE@XZ: retail body 0x5d5c20 lives in game/GameEngine/Source/GameClient/System/FXParticleSystem/ConcreteModuleTemplateEmissionVolumeDestructor.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:??1Rva005D5D90Elem@@UAE@XZ=??1LineEmissionVolumeModuleTemplate@FXParticleSystem@@UAE@XZ")
 // ?Rva005D5D90MakeArray@@YAPAURva005D5D90Elem@@H@Z absent-from-retail
 Rva005D5D90Elem* Rva005D5D90MakeArray(int count)
 {

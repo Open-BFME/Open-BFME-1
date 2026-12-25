@@ -257,22 +257,8 @@ void GSMessageBoxOk(UnicodeString title, UnicodeString message, GameWinMsgBoxFun
 	* GSMessageBoxOkCancel puts up an OK/Cancel dialog box and saves the
 	* pointers to it and its callbacks.
 	*/
-void GSMessageBoxOkCancel(UnicodeString title, UnicodeString message, GameWinMsgBoxFunc newOkFunc, GameWinMsgBoxFunc newCancelFunc)
-{
-	if (g_Va012F70A4)
-	{
-		b_00042a50();
-		g_Va012F70A4 = FALSE;
-	}
-	if (okFunc)
-		okFunc = NULL;
-	if (cancelFunc)
-		cancelFunc = NULL;
-	MessageBoxOkCancel(title, message, messageBoxOK, messageBoxCancel);
-	okFunc = newOkFunc;
-	cancelFunc = newCancelFunc;
-	g_Va012F70A4 = TRUE;
-}
+// ?GSMessageBoxOkCancel@@YAXVUnicodeString@@0P6AXXZ1@Z: retail body 0x627d80 lives in game/GameEngine/Source/GameNetwork/GameSpyOverlay_GSMessageBoxOkCancel.cpp;
+// the Zero Hour body here was a second strong definition.
 
 /**
 	* GSMessageBoxYesNo puts up a Yes/No dialog box and saves the

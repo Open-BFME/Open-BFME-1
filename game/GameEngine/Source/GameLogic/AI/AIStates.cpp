@@ -2761,22 +2761,9 @@ StateReturnType AIFollowPathState::onEnter()
 }
 
 //----------------------------------------------------------------------------------------------------------
-// ?onExit@AIFollowPathState@@UAEXW4StateExitType@@@Z present-unmatched
-void AIFollowPathState::onExit( StateExitType status )
-{
-	AIInternalMoveToState::onExit( status );
-
-	// turn off precision-z-pos when we exit, just in case.
-	AIUpdateInterface *ai = getMachineOwner()->getAI();
-	if (!ai) return;
-	ai->setCanPathThroughUnits(false);
-	if (ai->getCurLocomotor())
-		ai->getCurLocomotor()->setUsePreciseZPos(false);
-
-	//Assign this value to the AIUpdateInterface so object's can access this value while
-	//determine which waypoints to plot in the waypoint renderer.
-	ai->friend_setCurrentGoalPathIndex( -1 ); 
-}
+// ?onExit@AIFollowPathState@@UAEXW4StateExitType@@@Z: retail body 0x1790f0 lives in game/GameEngine/Source/GameLogic/AI/AIWaypointPathStates.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?onExit@AIFollowPathState@@UAEXW4StateExitType@@@Z=?onExit@AIFollowWaypointPathExactState@@UAEXW4StateExitType@@@Z")
 
 //----------------------------------------------------------------------------------------------------------
 // BFME retail implementation, including its AI layout and desync logging.

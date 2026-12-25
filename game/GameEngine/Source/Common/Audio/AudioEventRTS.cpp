@@ -237,18 +237,14 @@ Real AudioEventRTS::getVolumeShift( void ) const
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?getAttackFilename@AudioEventRTS@@ present-unmatched
-AsciiString AudioEventRTS::getAttackFilename( void ) const
-{
-	return m_attackName;
-}
+// ?getAttackFilename@AudioEventRTS@@QBE?AVAsciiString@@XZ: retail body 0xb32c0 lives in game/GameEngine/Source/Common/System/CDManager.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?getAttackFilename@AudioEventRTS@@QBE?AVAsciiString@@XZ=?dup_000b32c0@@YAXXZ")
 
 //-------------------------------------------------------------------------------------------------
-// ?getDecayFilename@AudioEventRTS@@ present-unmatched
-AsciiString AudioEventRTS::getDecayFilename( void ) const
-{
-	return m_decayName;
-}
+// ?getDecayFilename@AudioEventRTS@@QBE?AVAsciiString@@XZ: retail body 0xb32f0 lives in game/GameEngine/Source/GameNetwork/NetCommandMsg_text.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?getDecayFilename@AudioEventRTS@@QBE?AVAsciiString@@XZ=?dup_000b32f0@@YAXXZ")
 
 //-------------------------------------------------------------------------------------------------
 // ?getDelay@AudioEventRTS@@ present-unmatched

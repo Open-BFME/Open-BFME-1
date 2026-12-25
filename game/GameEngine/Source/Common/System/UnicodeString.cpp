@@ -128,22 +128,9 @@ void UnicodeString::ensureUniqueBufferOfSize(int numCharsNeeded, Bool preserveDa
 
 
 // -----------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/UnicodeString_releaseBufferMethodThunk.cpp
-// ?releaseBuffer@UnicodeString@@ present-unmatched
-void UnicodeString::releaseBuffer()
-{
-	ScopedCriticalSection scopedCriticalSection(TheUnicodeStringCriticalSection);
-
-	validate();
-	if (m_data)
-	{
-		if (--m_data->m_refCount == 0)
-		{
-			TheDynamicMemoryAllocator->freeBytes(m_data);
-		}
-		m_data = 0;
-	}
-}
+// ?releaseBuffer@UnicodeString@@IAEXXZ: retail body 0x8881d0 lives in game/Libraries/Source/string/StringBase.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?releaseBuffer@UnicodeString@@IAEXXZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
 
 // The exported wchar-pointer constructor delegates to the wide StringBase
 // constructor; its matched inline definition lives in WWLib/unicode_string.cpp.

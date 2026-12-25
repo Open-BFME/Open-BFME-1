@@ -928,21 +928,8 @@ static void placeNetworkBuildingsForPlayer(Int slotNum, const GameSlot *pSlot, P
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-void handleNameChange( MapObject *mapObj )
-{
-	if( !mapObj->getName().compare( "AmericaTankLeopard" ) )
-	{
-		mapObj->setName( "AmericaTankCrusader" );
-		const ThingTemplate *thingTemplate = TheThingFactory->findTemplate( mapObj->getName() );
-		mapObj->setThingTemplate( thingTemplate );
-	}
-	if( !mapObj->getName().compare( "AmericaVehicleHumVee" ) )
-	{
-		mapObj->setName( "AmericaVehicleHumvee" );
-		const ThingTemplate *thingTemplate = TheThingFactory->findTemplate( mapObj->getName() );
-		mapObj->setThingTemplate( thingTemplate );
-	}
-}
+// ?handleNameChange@@YAXPAVMapObject@@@Z: retail body 0x388970 lives in game/GameEngine/Source/Common/GameLogic_resetMethodThunk.cpp;
+// the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

@@ -1010,11 +1010,9 @@ TeamPrototype::TeamPrototype( TeamFactory *tf,
 // ??1TeamPrototype@@MAE@XZ: retail body 0x000F6E40 lives in game/GameEngine/Source/Common/RTS/TeamPrototypeDestructor.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------
-// ?getControllingPlayer@TeamPrototype@@QBEPAVPlayer@@XZ present-unmatched
-Player *TeamPrototype::getControllingPlayer() const
-{
-	return m_owningPlayer;
-}
+// ?getControllingPlayer@TeamPrototype@@QBEPAVPlayer@@XZ: retail body 0xec850 lives in game/gen_small/fun_000.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?getControllingPlayer@TeamPrototype@@QBEPAVPlayer@@XZ=?m@Gen_000ec850@@QAEHXZ")
 
 // ------------------------------------------------------------------------
 // Team *TeamPrototype::findTeamByID( TeamID teamID )
@@ -1107,11 +1105,9 @@ void TeamPrototype::increaseAIPriorityForSuccess(void) const
 
 // ------------------------------------------------------------------------
 // Make a team more likely to be selected by the ai for building due to success.
-// ?decreaseAIPriorityForFailure@TeamPrototype@@QBEXXZ present-unmatched
-void TeamPrototype::decreaseAIPriorityForFailure(void) const
-{
-	m_teamTemplate.m_productionPriority -= m_teamTemplate.m_productionPriorityFailureDecrease;
-}
+// ?decreaseAIPriorityForFailure@TeamPrototype@@QBEXXZ: retail body 0xec8c0 lives in game/GameEngine/Source/Common/Bfme/Rva000EC8C0SubtractField.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?decreaseAIPriorityForFailure@TeamPrototype@@QBEXXZ=?subtractField@Rva000EC8C0SubtractField@@QAEXXZ")
 
 // ------------------------------------------------------------------------
 // ?countBuildings@TeamPrototype@@QAEHXZ
@@ -2037,42 +2033,8 @@ void Team::notifyTeamOfObjectDeath( void )
 
 
 // ------------------------------------------------------------------------
-Bool Team::didPartialEnter(PolygonTrigger *pTrigger, UnsignedInt whichToConsider) const
-{
-	// If any units entered or exited, they set this flag.
-	if (!*(const Bool *)((const char *)this + 0x30)) return false;
-	volatile Int bfmeFramePad[ 6 ];
-	bfmeFramePad[ 0 ] = 0;
-
-	for (DLINK_ITERATOR<Object> iter = iterate_TeamMemberList(); !iter.done(); iter.advance())
-	{
-		AIUpdateInterface *ai = iter.cur()->getAIUpdateInterface();
-		if (ai) {
-			const LocomotorSet& locoSet = ai->getLocomotorSet();
-			{
-				if (!locoSetMatches(locoSet.getValidSurfaces(), whichToConsider)) {
-					continue;
-				}
-			}
-		} else {
-			// things without ai should consider themselves ground units
-			if (!locoSetMatches(LOCOMOTORSURFACE_GROUND, whichToConsider)) {
-				continue;
-			}
-		}
-
-		if (iter.cur()->isEffectivelyDead())
-			continue;
-
-		if (iter.cur()->isKindOf(KINDOF_INERT))
-			continue;
-
-		if (iter.cur()->didEnter(pTrigger)) {
-			return true;
-		} 
-	}
-	return false;
-}
+// ?didPartialEnter@Team@@QBE_NPAVPolygonTrigger@@I@Z: retail body 0xf56d0 lives in game/GameEngine/Source/Common/RTS/TeamTriggerAreaTests.cpp;
+// the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------
 Bool Team::didPartialExit(PolygonTrigger *pTrigger, UnsignedInt whichToConsider) const
@@ -2113,56 +2075,8 @@ Bool Team::didPartialExit(PolygonTrigger *pTrigger, UnsignedInt whichToConsider)
 }
 
 // ------------------------------------------------------------------------
-Bool Team::didAllExit(PolygonTrigger *pTrigger, UnsignedInt whichToConsider) const
-{
-	// If any units entered or exited, they set this flag.
-	if (!*(const Bool *)((const char *)this + 0x30)) 
-		return false;
-	volatile Int bfmeFramePad[ 3 ];
-	bfmeFramePad[ 0 ] = 0;
-	bfmeFramePad[ 1 ] = 0;
-	bfmeFramePad[ 2 ] = 0;
-
-	Bool anyConsidered = false;
-	Bool exited = false;
-	Bool inside = false;
-	for (DLINK_ITERATOR<Object> iter = iterate_TeamMemberList(); !iter.done(); iter.advance())
-	{
-		AIUpdateInterface *ai = iter.cur()->getAIUpdateInterface();
-		if (ai) {
-			const LocomotorSet& locoSet = ai->getLocomotorSet();
-			{
-				if (!locoSetMatches(locoSet.getValidSurfaces(), whichToConsider)) {
-					continue;
-				}
-			}
-		} else {
-			// things without ai should consider themselves ground units
-			if (!locoSetMatches(LOCOMOTORSURFACE_GROUND, whichToConsider)) {
-				continue;
-			}
-		}
-
-		if (iter.cur()->isEffectivelyDead())
-			continue;
-		
-		if (iter.cur()->isKindOf(KINDOF_INERT))
-			continue;
-
-		if (iter.cur()->didExit(pTrigger)) {
-			exited = true;
-		} else {
-			if (iter.cur()->isInside(pTrigger)) {
-				inside = true;
-			}
-		}
-
-		// We need this in order to prevent this from returning a false positive
-		anyConsidered = true;
-	}
-	return anyConsidered && exited && !inside &&
-		bfmeFramePad[ 0 ] == 0 && bfmeFramePad[ 1 ] == 0 && bfmeFramePad[ 2 ] == 0;
-}
+// ?didAllExit@Team@@QBE_NPAVPolygonTrigger@@I@Z: retail body 0xf58b0 lives in game/GameEngine/Source/Common/RTS/TeamTriggerAreaTests.cpp;
+// the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------
 // Bool Team::allInside(PolygonTrigger *pTrigger, UnsignedInt whichToConsider) const

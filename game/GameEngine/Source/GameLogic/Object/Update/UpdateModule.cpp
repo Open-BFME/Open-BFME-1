@@ -96,86 +96,9 @@ void UpdateModule::crc( Xfer *xfer )
 	* 1: Initial version 
 	*/
 // ------------------------------------------------------------------------------------------------
-// ?xfer@UpdateModule@@MAEXPAVXfer@@@Z present-unmatched
-void UpdateModule::xfer( Xfer *xfer )
-{
-
-	// version
-	const XferVersion currentVersion = 1;
-	XferVersion version = currentVersion;
-	xfer->xferVersion( &version, currentVersion );
-
-	// extend base class
-	BehaviorModule::xfer( xfer );
-
-#if defined(_DEBUG) || defined(_INTERNAL)
-	/*
-		this is a fix for the following scenario:
-
-		save a game that has an object that uses module "FOO"
-		now change the code for module "FOO" from being nonsleepy to being sleepy
-		now reload that saved game
-		as soon as "FOO" attempts to wake itself up, you're dead. 
-		
-		this fix simply looks to see if the module in question is now sleepy in code,
-		but was saved in sleepy form, and if so, quietly nudges a reasonable
-		value into m_nextCallFrameAndPhase. 
-	*/
-	#define FIX_OLD_SAVES
-#endif
-
-#ifdef FIX_OLD_SAVES
-	#ifdef ALLOW_NONSLEEPY_UPDATES
-		Bool thisModuleIsNowSleepy = (m_nextCallFrameAndPhase != 0);
-	#else
-		const Bool thisModuleIsNowSleepy = true;
-	#endif
-#endif
-
-	// next call frame and phase
-	xfer->xferUnsignedInt( &m_nextCallFrameAndPhase );
-	
-	if (xfer->getXferMode() == XFER_LOAD)
-	{
-		/*
-			ensure the phase matches.
-
-			pre-Jan 2, 2003:
-				PHASE_INITIAL				= 0,
-				PHASE_NORMAL				= 1,
-				PHASE_FINAL					= 2
-			
-			post-Jan 2, 2003:
-				PHASE_INITIAL				= 0,
-				PHASE_PHYSICS				= 1,
-				PHASE_NORMAL				= 2,
-				PHASE_FINAL					= 3
-		*/
-		m_nextCallFrameAndPhase &= ~3;
-		m_nextCallFrameAndPhase |= getUpdatePhase();
-	}
-
-#ifdef FIX_OLD_SAVES
-	if (xfer->getXferMode() == XFER_LOAD
-			&& thisModuleIsNowSleepy 
-			&& m_nextCallFrameAndPhase == 0)
-	{
-	#ifdef ALLOW_NONSLEEPY_UPDATES
-		// when the file was saved, this module was nonsleepy, but now it is sleepy.
-	#else
-		// note that 'm_nextCallFrameAndPhase' should only be zero for legacy save files.
-	#endif
-		friend_setNextCallFrame(TheGameLogic->getFrame());
-	}
-#endif
-
-	// m_indexInLogic is not saved -- it's restored in gamelogic::postprocess.
-	if( xfer->getXferMode() == XFER_LOAD )
-	{
-		m_indexInLogic = -1;
-	}
-
-}  // end xfer
+// ?xfer@UpdateModule@@MAEXPAVXfer@@@Z: retail body 0x2b2080 lives in game/GameEngine/Source/GameLogic/AI/Gen002B2080Handle.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?xfer@UpdateModule@@MAEXPAVXfer@@@Z=?handle@Gen002B2080@@QAEXPAVFlagPairTarget@@@Z")
 
 // ------------------------------------------------------------------------------------------------
 /** Load post process */

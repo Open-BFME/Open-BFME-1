@@ -98,22 +98,8 @@ UINT __stdcall Rva0005B880GetConversionAcpThunk(void)
 }
 
 // ?Rva0005B890AnsiToWide@@YGPAGPAGPBDHI@Z
-WCHAR *__stdcall Rva0005B890AnsiToWide(WCHAR *destination, const char *source,
-	int destinationLength, UINT codePage)
-{
-	int converted;
-
-	if (destination == 0 || source == 0)
-	{
-		return 0;
-	}
-
-	*destination = 0;
-	converted = MultiByteToWideChar(codePage, 0, source, -1,
-		destination, destinationLength);
-
-	return converted ? destination : 0;
-}
+// ?Rva0005B890AnsiToWide@@YGPAGPAGPBDHI@Z: retail body 0x5b890 lives in game/gen_small/U3StringGlue.cpp;
+// the Zero Hour body here was a second strong definition.
 
 // ?Rva0005B8E0WideToAnsi@@YGPADPADPBGHI@Z
 char *__stdcall Rva0005B8E0WideToAnsi(char *destination, const WCHAR *source,

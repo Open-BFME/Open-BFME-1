@@ -46,10 +46,9 @@ public:
 	AsciiString m_bfmeKeyBG;
 };
 
-__declspec(noinline) AsciiString BfmeNamedBG::bfmeGetKeyBG() const
-{
-	return m_bfmeKeyBG;
-}
+// ?bfmeGetKeyBG@BfmeNamedBG@@QBE?AVAsciiString@@XZ: retail body 0x60aa10 lives in game/GameEngine/Source/GameNetwork/Rva003A4390NameGetter.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?bfmeGetKeyBG@BfmeNamedBG@@QBE?AVAsciiString@@XZ=?dup_0060aa10@@YAXXZ")
 
 BfmeNamedBG::~BfmeNamedBG()
 {

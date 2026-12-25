@@ -7486,64 +7486,9 @@ void Pathfinder::updateAircraftGoal( Object *obj, const Coord3D *newGoalPos)
  * Used for a unit that is going to be moving several times, like following a waypoint path, 
  * or intentionally collides with other units (like a car bomb). jba
  */
-// byte-exact reconstruction: game/Libraries/Source/WWVegas/WWLib/W3DRadarBuildTerrainTextureThunk.cpp
-// ?removeGoal@Pathfinder@@QAEXPAVObject@@@Z present-unmatched
-void Pathfinder::removeGoal( Object *obj)
-{
-	if (obj->isKindOf(KINDOF_IMMOBILE)) {
-		// Only consider mobile.
-		return;
-	}
-	AIUpdateInterface *ai = obj->getAIUpdateInterface();
-	if (!ai) return; // only consider ai objects.
-	ICoord2D goalCell = *ai->getPathfindGoalCell();
-
-	Bool centerInCell;
-	Int radius;
-	ICoord2D newCell;
-	getRadiusAndCenter(obj, radius, centerInCell);
-	if (radius==0) {
-		radius++;
-	}
-	Int numCellsAbove = radius;
-	if (centerInCell) numCellsAbove++;
-	newCell.x = newCell.y = -1;
-	if (newCell.x==goalCell.x && newCell.y == goalCell.y) {
-		return;
-	}
-	ICoord2D cellNdx;
-	ai->setPathfindGoalCell(newCell);
-	Int i,j;
-	if (goalCell.x>=0 && goalCell.y>=0) {
-		for (i=goalCell.x-radius; i<goalCell.x+numCellsAbove; i++) {
-			for (j=goalCell.y-radius; j<goalCell.y+numCellsAbove; j++) {
-				PathfindCell	*cell = getCell(LAYER_GROUND, i, j);
-				if (cell) {
-					if (cell->getGoalUnit()==obj->getID()) {
-						cellNdx.x = i;
-						cellNdx.y = j;
-						cell->setGoalUnit(INVALID_ID, cellNdx);
-					}
-					if (cell->getGoalAircraft()==obj->getID()) {
-						cellNdx.x = i;
-						cellNdx.y = j;
-						cell->setGoalAircraft(INVALID_ID, cellNdx);
-					}
-				}
-				if (obj->getDestinationLayer()!=LAYER_GROUND) {
-					cell = getCell( obj->getDestinationLayer(), i, j);
-					if (cell) {
-						if (cell->getGoalUnit()==obj->getID()) {
-							cellNdx.x = i;
-							cellNdx.y = j;
-							cell->setGoalUnit(INVALID_ID, cellNdx);
-						}
-					}
-				}
-			}
-		}
-	}
-}
+// ?removeGoal@Pathfinder@@QAEXPAVObject@@@Z: retail body 0x3e3d20 lives in game/GameEngine/Source/GameLogic/AI/PathfinderRemoveGoal003E3D20.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?removeGoal@Pathfinder@@QAEXPAVObject@@@Z=?removeGoal003E3D20@Pathfinder@@QAEXPAVObject@@@Z")
 
 /** 
  * Updates the position cell for an ai unit.

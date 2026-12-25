@@ -8,9 +8,9 @@ struct Rva00892890 {
 	int m_value;
 };
 // ??1Rva00892890@@UAE@XZ absent-from-retail
-__declspec(noinline) Rva00892890::~Rva00892890()
-{
-}
+// ??1Rva00892890@@UAE@XZ: retail body 0x892890 lives in game/GameEngine/Source/Common/Rva00895050InlineContainerSwap.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:??1Rva00892890@@UAE@XZ=??1Rva00892640Item@@QAE@XZ")
 // ?Rva00892D40MakeArray@@YAPAURva00892890@@H@Z absent-from-retail
 Rva00892890* Rva00892D40MakeArray(int count)
 {
