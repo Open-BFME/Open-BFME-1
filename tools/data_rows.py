@@ -27,8 +27,9 @@ Verification (build.py, per source and in the full gate), per row:
             one, and no larger than the symbol's allocation extent (to the next
             symbol or the section end, padding included), which alone proves
             nothing; a compiler vftable's complete dedicated read-only COMDAT
-            with one DIR32 word per slot; a COMMON symbol's own size; otherwise
-            refused.
+            with one DIR32 word per slot; a function-local static guard's
+            complete dedicated 4-byte .bss COMDAT; a COMMON symbol's own size;
+            otherwise refused.
   bytes     initialised: equal to retail over the extent outside relocation
             fields, and every relocation's target (symbol + in-place addend)
             equal to retail's pointer there, the target's address coming from
@@ -481,6 +482,33 @@ def _vftable_size(sec, symbols, sym):
     return size, "the vftable's complete dedicated COFF COMDAT section size"
 
 
+def _static_guard_size(sec, symbols, sym):
+    """A function-local static's init guard (`??_B?1??f@@...@51`) owns its 4-byte .bss COMDAT.
+
+    Like a vftable, the compiler makes this symbol and no sizeof probe can name
+    it. VC7.1 gives an inline function's guard one external COMDAT DWORD. Accept
+    only that: a complete, dedicated, uninitialised 4-byte section holding the
+    guard alone. verify_row still requires zeros in retail at its address.
+    """
+    flags = sec["flags"]
+    required = 0x40000000 | 0x80000000 | 0x1000 | UNINIT  # READ | WRITE | COMDAT | BSS
+    forbidden = 0x20000000 | 0x20 | 0x40  # EXECUTE | CODE | INITIALIZED_DATA
+    if (not re.fullmatch(r"\?\?_B\?\d+\?\?.+@5\d+", sym["name"])
+            or sym["storage"] != EXTERNAL or sym["type"] != 0 or sym["value"] != 0
+            or flags & required != required or flags & forbidden
+            or sec["size"] != 4 or sec["relocs"]):
+        return None
+    for other in symbols.values():
+        if other is sym or other["section"] != sym["section"]:
+            continue
+        # The actual COFF section symbol is metadata, not a second datum.
+        if (other["name"] == sec["name"] and other["storage"] == STATIC
+                and other["type"] == 0 and other["value"] == 0):
+            continue
+        return None
+    return 4, "the static guard's complete dedicated 4-byte .bss COMDAT"
+
+
 def symbol_size(sections, symbols, sym, source=None, sizer=compiled_size):
     """(proven sizes, what proves them) for a defined or COMMON data symbol.
 
@@ -490,8 +518,9 @@ def symbol_size(sections, symbols, sym, source=None, sizer=compiled_size):
     command (`sizer`), which resolves namespaces, typedefs, packing and array
     bounds as the real build does; it must fit the extent and agree with the
     mangled scalar type when there is one. A compiler vftable instead needs a
-    complete, dedicated read-only COMDAT with one relocated word per slot; a
-    COMMON symbol carries its own size. Anything else is refused."""
+    complete, dedicated read-only COMDAT with one relocated word per slot, and a
+    static guard its complete, dedicated 4-byte .bss COMDAT; a COMMON symbol
+    carries its own size. Anything else is refused."""
     _, rl = _tools()
     if sym["section"] == 0:  # COMMON: the value is the size
         return {sym["value"]}, "COMMON symbol size"
@@ -502,7 +531,7 @@ def symbol_size(sections, symbols, sym, source=None, sizer=compiled_size):
     extent = (later[0] if later else sec["size"]) - sym["value"]
     if source is None:
         return set(), f"no source to evaluate sizeof in (allocation extent {extent} is not a size)"
-    table = _vftable_size(sec, symbols, sym)
+    table = _vftable_size(sec, symbols, sym) or _static_guard_size(sec, symbols, sym)
     size, how = table if table is not None else sizer(source, sym["name"])
     if size is None:
         return set(), how
