@@ -158981,8 +158981,8 @@ uw_00c2a154,,0x00C2A154,8,game/gen_small/uw_gen_000.cpp,matched,gen-funclet;obje
 uw_00c2a15c,,0x00C2A15C,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L430
 uw_00c2a164,,0x00C2A164,8,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2436
 uw_00c2a1a0,,0x00C2A1A0,8,game/gen_small/uw_gen_007.cpp,matched,gen-funclet;object-symbol=$L7992
-uw_00c2a1a8,,0x00C2A1A8,8,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/NetworkDirectConnect.cpp,matched,gen-funclet;parent=?PopulateRemoteIPComboBox@@YAXXZ;object-symbol=$L42428;eh-state-pin $L42423->$L42428: retail unwind map (?PopulateRemoteIPComboBox@@YAXXZ states [1]) binds this address to $L42428;repin-model=claude-opus-5.5
-uw_00c2a1b0,,0x00C2A1B0,8,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/NetworkDirectConnect.cpp,matched,gen-funclet;parent=?PopulateRemoteIPComboBox@@YAXXZ;object-symbol=$L42429;eh-state-pin $L42424->$L42429: retail unwind map (?PopulateRemoteIPComboBox@@YAXXZ states [2]) binds this address to $L42429;repin-model=claude-opus-5.5
+uw_00c2a1a8,,0x00C2A1A8,8,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/NetworkDirectConnect.cpp,matched,gen-funclet;parent=?PopulateRemoteIPComboBox@@YAXXZ;object-symbol=$L42791;eh-state-pin $L42423->$L42428: retail unwind map (?PopulateRemoteIPComboBox@@YAXXZ states [1]) binds this address to $L42428;repin-model=claude-opus-5.5;eh-state-pin $L42428->$L42791: retail unwind map (?PopulateRemoteIPComboBox@@YAXXZ states [1]) binds this address to $L42791;repin-model=gpt-6
+uw_00c2a1b0,,0x00C2A1B0,8,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/NetworkDirectConnect.cpp,matched,gen-funclet;parent=?PopulateRemoteIPComboBox@@YAXXZ;object-symbol=$L42792;eh-state-pin $L42424->$L42429: retail unwind map (?PopulateRemoteIPComboBox@@YAXXZ states [2]) binds this address to $L42429;repin-model=claude-opus-5.5;eh-state-pin $L42429->$L42792: retail unwind map (?PopulateRemoteIPComboBox@@YAXXZ states [2]) binds this address to $L42792;repin-model=gpt-6
 uw_00c2a1d0,,0x00C2A1D0,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1410
 uw_00c2a1db,,0x00C2A1DB,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L466
 uw_00c2a1e3,,0x00C2A1E3,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L466
@@ -158996,7 +158996,7 @@ uw_00c2a21b,,0x00C2A21B,8,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;obje
 uw_00c2a223,,0x00C2A223,8,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2490
 uw_00c2a22b,,0x00C2A22B,8,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2499
 uw_00c2a233,,0x00C2A233,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1410
-uw_00c2a23e,,0x00C2A23E,8,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/NetworkDirectConnect.cpp,matched,gen-funclet;parent=?NetworkDirectConnectInit@@YAXPAVWindowLayout@@PAX@Z;object-symbol=$L42535;eh-state-pin $L42530->$L42535: retail unwind map (?NetworkDirectConnectInit@@YAXPAVWindowLayout@@PAX@Z states [13]) binds this address to $L42535;repin-model=claude-opus-5.5
+uw_00c2a23e,,0x00C2A23E,8,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/NetworkDirectConnect.cpp,matched,gen-funclet;parent=?NetworkDirectConnectInit@@YAXPAVWindowLayout@@PAX@Z;object-symbol=$L42892;eh-state-pin $L42530->$L42535: retail unwind map (?NetworkDirectConnectInit@@YAXPAVWindowLayout@@PAX@Z states [13]) binds this address to $L42535;repin-model=claude-opus-5.5;eh-state-pin $L42535->$L42892: retail unwind map (?NetworkDirectConnectInit@@YAXPAVWindowLayout@@PAX@Z states [13]) binds this address to $L42892;repin-model=gpt-6
 uw_00c2a246,,0x00C2A246,8,game/gen_small/uw_gen_005.cpp,matched,gen-funclet;object-symbol=$L5687
 uw_00c2a280,,0x00C2A280,8,game/gen_small/uw_gen_007.cpp,matched,gen-funclet;object-symbol=$L7992
 uw_00c2a288,,0x00C2A288,8,game/gen_small/uw_gen_006.cpp,matched,gen-funclet;object-symbol=$L2580
