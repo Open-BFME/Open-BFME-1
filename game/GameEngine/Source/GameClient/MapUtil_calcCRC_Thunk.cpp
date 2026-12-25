@@ -2,38 +2,14 @@
 // Canonical MapUtil CRC helper, retail 0x00450560.
 
 #include "../../Include/Common/ScalarTypes.h"
-
-
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 extern "C" char *__cdecl strcpy(char *, const char *);
 extern "C" unsigned int __cdecl strlen(const char *);
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 extern "C" __declspec(dllimport) char *__cdecl strncpy(char *, const char *, unsigned int);
-unsigned long __cdecl CRC_Memory(const unsigned char *buffer, unsigned long length, unsigned long crc);
-
-template <typename T> class StringBase
-{
-	friend class AsciiString;
-private:
-	StringBase() : m_data(0) {}
-	StringBase(const StringBase &other);
-	~StringBase() { releaseBuffer(); }
-private:
-	void releaseBuffer();
-	void set(const StringBase &other);
-	struct Data { Int refs; unsigned short length, capacity; T text[1]; };
-	Data *m_data;
-};
-
-class AsciiString : private StringBase<char>
-{
-public:
-	AsciiString() : StringBase<char>() {}
-	AsciiString(const AsciiString &other) : StringBase<char>(other) {}
-	~AsciiString() {}
-	AsciiString &operator=(const AsciiString &other) { set(other); return *this; }
-	const char *str() const { return m_data ? m_data->text : ""; }
-};
+// The call through ILT 0x0000A984 reaches the packet CRC at 0x00065250.
+UnsignedInt BFMEComputeCRC(const UnsignedByte *data, UnsignedInt length, UnsignedInt crc);
 
 class File
 {
@@ -75,7 +51,7 @@ UnsignedInt calcCRC(AsciiString dirName, AsciiString fname)
 	UnsignedByte buf[4096];
 	Int num;
 	while ((num = fp->read(buf, 4096)) > 0)
-		theCRC = CRC_Memory(buf, num, theCRC);
+		theCRC = BFMEComputeCRC(buf, num, theCRC);
 
 	fp->close();
 	return theCRC;
