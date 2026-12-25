@@ -25390,5 +25390,35 @@
   "after_sha256": "f7641e3ccdd50866577c51dc5183e2855c9b1005691da537d651b8d08a9f10c5",
   "evidence": "targets/game/reverse/identity_evidence/0024c530-address-derived-owner.md",
   "reason": "The die callback at 0x0024CEE0 still belongs to HordeTransportContain. Its call through ILT 0x0000A862 reaches the 820-byte bone-force body at 0x0024C530. The old destructor declaration contradicts that body and the recorded ILT evidence."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva002417E0MemberMove.cpp",
+  "old_name": "pad1BC",
+  "new_name": "m_unmodelled_18",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "51306024a3b924e209b5ff93c2d0bcb546a5910ec06b00962e1b214268db026a",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-horde-member-move.md",
+  "reason": "Not a rename. The banked draft and the landed file both have the old name; the check pairs it by position with an unrelated token."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva002417E0MemberMove.cpp",
+  "old_name": "raw",
+  "new_name": "j_000131a6",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "51306024a3b924e209b5ff93c2d0bcb546a5910ec06b00962e1b214268db026a",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-horde-member-move.md",
+  "reason": "Not a rename. The banked draft and the landed file both have the old name; the check pairs it by position with an unrelated token."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva002417E0MemberMove.cpp",
+  "old_name": "slot000",
+  "new_name": "rva002417E0",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "51306024a3b924e209b5ff93c2d0bcb546a5910ec06b00962e1b214268db026a",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-horde-member-move.md",
+  "reason": "Not a rename. The banked draft and the landed file both have the old name; the check pairs it by position with an unrelated token."
  }
 ]
