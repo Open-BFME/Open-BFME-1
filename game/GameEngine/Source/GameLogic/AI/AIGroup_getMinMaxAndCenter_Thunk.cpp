@@ -77,7 +77,9 @@ private:
 };
 
 // ?getMinMaxAndCenter@AIGroup@@QAE_NPAUCoord2D@@0PAUCoord3D@@@Z
-Bool AIGroup::getMinMaxAndCenter( Coord2D *minimumBounds,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in AIGroupMoveToPosition.cpp.
+inline __declspec(noinline) Bool AIGroup::getMinMaxAndCenter( Coord2D *minimumBounds,
 	Coord2D *maximumBounds, Coord3D *groupCenter )
 {
 	Int count = 0;
@@ -130,4 +132,12 @@ Bool AIGroup::getMinMaxAndCenter( Coord2D *minimumBounds,
 	Bool isFormation = (id != NO_FORMATION_ID);
 	if (count < 2) isFormation = false;
 	return isFormation;
+}
+
+// ?forceAIGroupGetMinMaxAndCenter@@YAPAXXZ absent-from-retail
+void *forceAIGroupGetMinMaxAndCenter()
+{
+	Bool (AIGroup::*function)(Coord2D *minimumBounds,
+	Coord2D *maximumBounds, Coord3D *groupCenter) = &AIGroup::getMinMaxAndCenter;
+	return *(void **)&function;
 }

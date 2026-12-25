@@ -18,6 +18,14 @@ public:
 	virtual ~DozerActionMoveToActionPosState();
 };
 
-DozerActionMoveToActionPosState::~DozerActionMoveToActionPosState()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in DozerActionStateMachine_ctor_Thunk.cpp.
+inline __declspec(noinline) DozerActionMoveToActionPosState::~DozerActionMoveToActionPosState()
 {
+}
+
+// ?forceDozerActionMoveToActionPosStateDtorDozerActionMoveToActionPosState@@YAXPAVDozerActionMoveToActionPosState@@@Z absent-from-retail
+void forceDozerActionMoveToActionPosStateDtorDozerActionMoveToActionPosState(DozerActionMoveToActionPosState *object)
+{
+	object->DozerActionMoveToActionPosState::~DozerActionMoveToActionPosState();
 }

@@ -37,7 +37,9 @@
 //
 // The single bit goes in with bitset::_Unchecked_set, which is one
 // `or [mem],reg`; the checked spelling costs a load, an or and a store.
-void Object::setStatusBit(Int bit, Bool set)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in RiderChangeContainRiderSwitch.cpp.
+inline __declspec(noinline) void Object::setStatusBit(Int bit, Bool set)
 {
 	ObjectStatusMaskType mask;
 	mask.set(bit);
@@ -56,4 +58,11 @@ void Object::rva001CE740(Int value)
 {
 	setStatus(MAKE_OBJECT_STATUS_MASK(4), true);
 	m_33c = value;
+}
+
+// ?forceObjectSetStatusBit@@YAPAXXZ absent-from-retail
+void *forceObjectSetStatusBit()
+{
+	void (Object::*function)(Int bit, Bool set) = &Object::setStatusBit;
+	return *(void **)&function;
 }

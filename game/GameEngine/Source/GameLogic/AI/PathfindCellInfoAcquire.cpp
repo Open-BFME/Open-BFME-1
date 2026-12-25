@@ -32,7 +32,10 @@ void *g_rva012F1094 = 0;
 // External symbol: ?g_rva012F1098@@3HA
 int g_rva012F1098 = 0;                          // retail 0x012F1098
 
-PathfindCellInfo *__cdecl bfmeAcquirePathfindCellInfo(
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in PathfinderCheckChangeLayers.cpp,
+// PathfinderFindAttackPath.cpp.
+inline __declspec(noinline) PathfindCellInfo *__cdecl bfmeAcquirePathfindCellInfo(
 	PathfindCellInfo **freeListHead, PathfindCell *pathfindCell, const ICoord2D *cellPosition)
 {
 	PathfindCellInfo *cellInfoRecord = *freeListHead;
@@ -80,4 +83,11 @@ void PathfindCell::bfmeEnsureInfo(const ICoord2D *cellPosition)
 	{
 		m_info->m_prevOpen = 0;
 	}
+}
+
+// ?forceBfmeAcquirePathfindCellInfo@@YAPAXXZ absent-from-retail
+void *forceBfmeAcquirePathfindCellInfo()
+{
+	PathfindCellInfo * (*function)(PathfindCellInfo **freeListHead, PathfindCell *pathfindCell, const ICoord2D *cellPosition) = &bfmeAcquirePathfindCellInfo;
+	return *(void **)&function;
 }

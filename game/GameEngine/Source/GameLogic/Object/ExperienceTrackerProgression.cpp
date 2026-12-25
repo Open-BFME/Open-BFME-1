@@ -162,7 +162,10 @@ ExperienceTracker::ExperienceTracker(Object *parent) :
 }
 
 // ?isTrainable@ExperienceTracker@@QBE_NXZ
-Bool ExperienceTracker::isTrainable() const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in ExperienceTrackerAddExperiencePoints.cpp,
+// ExperienceTrackerBFMEXfer.cpp.
+inline __declspec(noinline) Bool ExperienceTracker::isTrainable() const
 {
 	return m_parent->getTemplate()->isTrainable();
 }
@@ -195,4 +198,11 @@ Bool ExperienceTracker::gainExpForLevel(
 	}
 
 	return gainedLevel;
+}
+
+// ?forceExperienceTrackerIsTrainable@@YAPAXXZ absent-from-retail
+void *forceExperienceTrackerIsTrainable()
+{
+	Bool (ExperienceTracker::*function)() const = &ExperienceTracker::isTrainable;
+	return *(void **)&function;
 }

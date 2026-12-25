@@ -85,7 +85,16 @@ private:
 	unsigned char m_checkForPath;
 };
 
-const Coord3D *AIInternalMoveToState::getMachineGoalPosition(void) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in AIMoveToState_onEnter_Thunk.cpp.
+inline __declspec(noinline) const Coord3D *AIInternalMoveToState::getMachineGoalPosition(void) const
 {
 	return &m_machine->m_goalPosition;
+}
+
+// ?forceAIInternalMoveToStateGetMachineGoalPosition@@YAPAXXZ absent-from-retail
+void *forceAIInternalMoveToStateGetMachineGoalPosition()
+{
+	const Coord3D * (AIInternalMoveToState::*function)(void) const = &AIInternalMoveToState::getMachineGoalPosition;
+	return *(void **)&function;
 }

@@ -208,7 +208,9 @@ Bool Object::applyAttributeModifier(const AsciiString &name, Int duration)
 // No module, no multiplier; otherwise the selector and the output pointer are
 // tail-forwarded to the pool's accumulator.  The selector enum spelling is not
 // recoverable from retail, so Int describes only what the bytes establish.
-Bool Object::getAttributeModifierMultiplier(Int which, Real *out) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in SlaughterHordeContainAddHordeMember.cpp.
+inline __declspec(noinline) Bool Object::getAttributeModifierMultiplier(Int which, Real *out) const
 {
 	AttributeModifierPoolUpdate *pool = findAttributeModifierPoolUpdate();
 	if (pool == 0)
@@ -252,4 +254,11 @@ Real Object::bfmeGetCrewSpeedMultiplier() const
 	if (contain == 0)
 		return 1.0f;
 	return contain->bfmeGetCrewSpeedMultiplier();
+}
+
+// ?forceObjectGetAttributeModifierMultiplier@@YAPAXXZ absent-from-retail
+void *forceObjectGetAttributeModifierMultiplier()
+{
+	Bool (Object::*function)(Int which, Real *out) const = &Object::getAttributeModifierMultiplier;
+	return *(void **)&function;
 }

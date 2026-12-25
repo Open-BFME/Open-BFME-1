@@ -85,7 +85,9 @@ public:
     char pad1d0[8]; int at1d8; Coord3D at1dc;
     float rva002774c0();
 };
-float Gen_000E5A50::bfmeDistanceSquared(const BfmeVec3EJ *p) const {
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in SlavedUpdate_doGuardLogic.cpp.
+inline __declspec(noinline) float Gen_000E5A50::bfmeDistanceSquared(const BfmeVec3EJ *p) const {
     float dx=x-p->x; float dy=y-p->y; float dz=z-p->z;
     return dx*dx+dy*dy+dz*dz;
 }
@@ -138,4 +140,11 @@ float AIUpdateInterface::rva002774c0() {
     case 3: return 0.0f;
     }
     return 0.0f;
+}
+
+// ?forceGen_000E5A50BfmeDistanceSquared@@YAPAXXZ absent-from-retail
+void *forceGen_000E5A50BfmeDistanceSquared()
+{
+	float (Gen_000E5A50::*function)(const BfmeVec3EJ *p) const = &Gen_000E5A50::bfmeDistanceSquared;
+	return *(void **)&function;
 }

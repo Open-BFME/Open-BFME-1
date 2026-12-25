@@ -16,7 +16,9 @@ public:
     void method(unsigned long key);
 };
 
-void Rva00077C70Receiver::method(unsigned long key)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva00077CE0Apply.cpp.
+inline __declspec(noinline) void Rva00077C70Receiver::method(unsigned long key)
 {
     {
         __asm {
@@ -40,4 +42,11 @@ void Rva00077C70Receiver::method(unsigned long key)
             pop eax
         }
     }
+}
+
+// ?forceRva00077C70ReceiverMethod@@YAPAXXZ absent-from-retail
+void *forceRva00077C70ReceiverMethod()
+{
+	void (Rva00077C70Receiver::*function)(unsigned long key) = &Rva00077C70Receiver::method;
+	return *(void **)&function;
 }

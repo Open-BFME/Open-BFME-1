@@ -183,7 +183,10 @@ private:
 	Int m_ignoreObstacleID;				// +0x844
 };
 
-bool Pathfinder::bfmeStepD4F90( void *movementInfo, PathfindCell *pathfindCell )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in PathfinderFindAttackPath.cpp,
+// PathfinderRva003E17A0.cpp.
+inline __declspec(noinline) bool Pathfinder::bfmeStepD4F90( void *movementInfo, PathfindCell *pathfindCell )
 {
 	const PathfindCell *toCell = pathfindCell;
 	register BfmeMovementPositionInfo *info = (BfmeMovementPositionInfo *)movementInfo;
@@ -469,4 +472,11 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 		(this->*u.call)();
 	}
 	return MAX_COST;
+}
+
+// ?forcePathfinderBfmeStepD4F90@@YAPAXXZ absent-from-retail
+void *forcePathfinderBfmeStepD4F90()
+{
+	bool (Pathfinder::*function)(void *movementInfo, PathfindCell *pathfindCell) = &Pathfinder::bfmeStepD4F90;
+	return *(void **)&function;
 }

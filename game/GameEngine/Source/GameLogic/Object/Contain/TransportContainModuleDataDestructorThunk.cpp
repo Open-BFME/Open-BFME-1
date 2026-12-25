@@ -39,7 +39,10 @@ private:
 };
 
 // ??1TransportContainModuleData@@UAE@XZ
-TransportContainModuleData::~TransportContainModuleData()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in HelixContain.cpp,
+// RiderChangeContain.cpp.
+inline __declspec(noinline) TransportContainModuleData::~TransportContainModuleData()
 {
 }
 
@@ -48,3 +51,9 @@ TransportContainModuleData::~TransportContainModuleData()
 // ?j_000376e1@@YAXXZ, so bind the declaration there instead of giving it a body
 // retail keeps elsewhere.
 #pragma comment(linker, "/alternatename:??1TransportContainModuleDataBase@@UAE@XZ=?j_000376e1@@YAXXZ")
+
+// ?forceTransportContainModuleDataDtorTransportContainModuleData@@YAXPAVTransportContainModuleData@@@Z absent-from-retail
+void forceTransportContainModuleDataDtorTransportContainModuleData(TransportContainModuleData *object)
+{
+	object->TransportContainModuleData::~TransportContainModuleData();
+}

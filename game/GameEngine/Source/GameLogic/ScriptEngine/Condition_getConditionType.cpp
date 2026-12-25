@@ -16,7 +16,16 @@ private:
 };
 
 // @?getConditionType@Condition@@QAE?AW4ConditionType@1@XZ 0x002ED4B0
-Condition::ConditionType Condition::getConditionType()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva0032D720Dispatcher.cpp.
+inline __declspec(noinline) Condition::ConditionType Condition::getConditionType()
 {
 	return m_conditionType;
+}
+
+// ?forceConditionGetConditionType@@YAPAXXZ absent-from-retail
+void *forceConditionGetConditionType()
+{
+	Condition::ConditionType (Condition::*function)() = &Condition::getConditionType;
+	return *(void **)&function;
 }

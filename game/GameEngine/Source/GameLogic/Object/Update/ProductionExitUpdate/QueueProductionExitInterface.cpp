@@ -97,7 +97,9 @@ public:
 
 // ?isExitBusy@QueueProductionExitUpdate@@UBE_NXZ
 // Zero Hour returns FALSE inline; retail is the same three bytes.
-bool QueueProductionExitUpdate::isExitBusy() const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in QueueProductionExitUpdate.cpp.
+inline __declspec(noinline) bool QueueProductionExitUpdate::isExitBusy() const
 {
 	return false;
 }
@@ -140,4 +142,10 @@ void QueueProductionExitUpdate::exitObjectByBudding(Object *newObj, Object *budH
 	m_currentDelay = data->m_exitDelayData;
 	if (m_currentBurstCount)
 		m_currentBurstCount--;
+}
+
+// ?forceQueueProductionExitUpdateIsExitBusy@@YAXPAVQueueProductionExitUpdate@@@Z absent-from-retail
+void forceQueueProductionExitUpdateIsExitBusy(QueueProductionExitUpdate *object)
+{
+	object->QueueProductionExitUpdate::isExitBusy();
 }

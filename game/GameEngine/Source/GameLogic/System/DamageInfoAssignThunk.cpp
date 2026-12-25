@@ -50,11 +50,23 @@ private:
 };
 
 // ??4DamageInfo@@QAEAAV0@ABV0@@Z
-DamageInfo &DamageInfo::operator=(const DamageInfo &other)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in BfmeVectorErase001C61C0.cpp,
+// DamageInfoCopy.cpp,
+// FireWeaponWhenDeadBehaviorOnDie.cpp,
+// others.
+inline __declspec(noinline) DamageInfo &DamageInfo::operator=(const DamageInfo &other)
 {
 	in = other.in;
 	out.m_actualDamageDealt = other.out.m_actualDamageDealt;
 	out.m_actualDamageClipped = other.out.m_actualDamageClipped;
 	out.m_noEffect = other.out.m_noEffect;
 	return *this;
+}
+
+// ?forceDamageInfoAssign@@YAPAXXZ absent-from-retail
+void *forceDamageInfoAssign()
+{
+	DamageInfo & (DamageInfo::*function)(const DamageInfo &other) = &DamageInfo::operator=;
+	return *(void **)&function;
 }

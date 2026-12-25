@@ -24,7 +24,9 @@ private:
 };
 
 // ?parse@DeathStatusFlags@@QAEXVAsciiString@@@Z
-void DeathStatusFlags::parse(AsciiString description)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in LuaScriptEngineParseObjectStatusEvent.cpp.
+inline __declspec(noinline) void DeathStatusFlags::parse(AsciiString description)
 {
 	Bool foundNormal = false;
 	Bool foundAddOrSub = false;
@@ -36,4 +38,11 @@ void DeathStatusFlags::parse(AsciiString description)
 			token.str(), &foundNormal, &foundAddOrSub))
 			break;
 	}
+}
+
+// ?forceDeathStatusFlagsParse@@YAPAXXZ absent-from-retail
+void *forceDeathStatusFlagsParse()
+{
+	void (DeathStatusFlags::*function)(AsciiString description) = &DeathStatusFlags::parse;
+	return *(void **)&function;
 }

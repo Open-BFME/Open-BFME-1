@@ -20,7 +20,9 @@ private:
 	PartitionCell *m_cells;
 };
 
-void PartitionManager::getCellRange(PartitionCell **first, PartitionCell **last, int x1, int x2, int y)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in PartitionDataDoSmallFill008F8520.cpp.
+inline __declspec(noinline) void PartitionManager::getCellRange(PartitionCell **first, PartitionCell **last, int x1, int x2, int y)
 {
 	if (x2 < 0 || x1 >= m_cellCountX || y < 0 || y >= m_cellCountY)
 	{
@@ -36,4 +38,11 @@ void PartitionManager::getCellRange(PartitionCell **first, PartitionCell **last,
 		*first = row + x1;
 
 	*last += x2 < m_cellCountX ? x2 + 1 : m_cellCountX;
+}
+
+// ?forcePartitionManagerGetCellRange@@YAPAXXZ absent-from-retail
+void *forcePartitionManagerGetCellRange()
+{
+	void (PartitionManager::*function)(PartitionCell **first, PartitionCell **last, int x1, int x2, int y) = &PartitionManager::getCellRange;
+	return *(void **)&function;
 }

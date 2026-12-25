@@ -92,7 +92,9 @@ private:
 };
 
 // ?appendNode@Path@@QAEXPBUCoord3D@@W4PathfindLayerEnum@@@Z
-void Path::appendNode( const Coord3D *nodePosition, PathfindLayerEnum pathLayer )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in PathFinishTurnArc.cpp.
+inline __declspec(noinline) void Path::appendNode( const Coord3D *nodePosition, PathfindLayerEnum pathLayer )
 {
 	if (m_isOptimized && m_pathTail)
 	{
@@ -142,3 +144,10 @@ inline __declspec(noinline) void Path::prependNode(const Coord3D *nodePosition, 
 
 // ?forcePrependNode@@YAPAXXZ absent-from-retail
 void *forcePrependNode(){ void (Path::*f)(const Coord3D *, PathfindLayerEnum) = &Path::prependNode; return *(void **)&f; }
+
+// ?forcePathAppendNode@@YAPAXXZ absent-from-retail
+void *forcePathAppendNode()
+{
+	void (Path::*function)(const Coord3D *nodePosition, PathfindLayerEnum pathLayer) = &Path::appendNode;
+	return *(void **)&function;
+}

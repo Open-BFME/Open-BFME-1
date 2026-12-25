@@ -9,6 +9,14 @@ public:
 	virtual void init(void);
 };
 
-void LocomotorStore::init(void)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Locomotor.cpp.
+inline __declspec(noinline) void LocomotorStore::init(void)
 {
+}
+
+// ?forceLocomotorStoreInit@@YAXPAVLocomotorStore@@@Z absent-from-retail
+void forceLocomotorStoreInit(LocomotorStore *object)
+{
+	object->LocomotorStore::init();
 }

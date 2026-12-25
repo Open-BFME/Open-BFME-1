@@ -290,7 +290,9 @@ Real AIUpdateInterface::getCurLocomotorSpeed()
 // offsets its shim gets wrong: m_isInUpdate lands at +0x216 instead of +0x330,
 // and getObject() reads +0x0c instead of +0x08. Correcting either means editing
 // inputs/reference/shims/aiupdatelayout, which is compiled into that whole TU.
-void AIUpdateInterface::setQueueForPathTime( int frames )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in AIUpdateInterfaceComputePath.cpp.
+inline __declspec(noinline) void AIUpdateInterface::setQueueForPathTime( int frames )
 {
 	if (frames >= UPDATE_SLEEP_NONE && getWakeFrame() > UPDATE_SLEEP(frames))
 	{
@@ -423,4 +425,11 @@ void AIUpdateInterface::privateGetHealed( Object *healDepot, CommandSourceType c
 	// enter the heal dest for healing
 	aiEnter( healDepot, cmdSource );
 
+}
+
+// ?forceAIUpdateInterfaceSetQueueForPathTime@@YAPAXXZ absent-from-retail
+void *forceAIUpdateInterfaceSetQueueForPathTime()
+{
+	void (AIUpdateInterface::*function)(int frames) = &AIUpdateInterface::setQueueForPathTime;
+	return *(void **)&function;
 }

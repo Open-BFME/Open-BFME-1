@@ -69,7 +69,9 @@ union BfmeFinishThunkCast
 	BfmeFinishThunk memberFunction;
 };
 
-void BfmeSub1CC_EC3::copyMatrixAndGo(Mat12 *m, int a, int b)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in LocomotorMovementSteps.cpp.
+inline __declspec(noinline) void BfmeSub1CC_EC3::copyMatrixAndGo(Mat12 *m, int a, int b)
 {
 	m_64 = m->m_08;
 	m_68 = m->m_0C;
@@ -87,4 +89,11 @@ void BfmeSub1CC_EC3::copyMatrixAndGo(Mat12 *m, int a, int b)
 	BfmeFinishThunkCast cast;
 	cast.freeFunction = reinterpret_cast<void (__cdecl *)(Mat12 *, int, int, int)>(&::j_00033861);
 	(this->*cast.memberFunction)(m, a, *(int *)&t, b);
+}
+
+// ?forceBfmeSub1CC_EC3CopyMatrixAndGo@@YAPAXXZ absent-from-retail
+void *forceBfmeSub1CC_EC3CopyMatrixAndGo()
+{
+	void (BfmeSub1CC_EC3::*function)(Mat12 *m, int a, int b) = &BfmeSub1CC_EC3::copyMatrixAndGo;
+	return *(void **)&function;
 }

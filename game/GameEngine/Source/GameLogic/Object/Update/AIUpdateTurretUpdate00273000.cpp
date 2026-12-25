@@ -143,7 +143,9 @@ public:
 	TurretAI *m_turretAI[2];					///< retail this+0x1E8
 };
 
-void AIUpdateInterface::rva00273000(Object *obj, UpdateSleepTime *sleep)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in AIUpdateInterfaceRva00273F90.cpp.
+inline __declspec(noinline) void AIUpdateInterface::rva00273000(Object *obj, UpdateSleepTime *sleep)
 {
 	BfmeObjectSub204 *sub = obj->m_bfmeSub204;
 	if (sub != 0 && sub->bfmeSlot99())
@@ -163,4 +165,11 @@ void AIUpdateInterface::rva00273000(Object *obj, UpdateSleepTime *sleep)
 				*sleep = tmp;
 		}
 	}
+}
+
+// ?forceAIUpdateInterfaceRva00273000@@YAPAXXZ absent-from-retail
+void *forceAIUpdateInterfaceRva00273000()
+{
+	void (AIUpdateInterface::*function)(Object *obj, UpdateSleepTime *sleep) = &AIUpdateInterface::rva00273000;
+	return *(void **)&function;
 }

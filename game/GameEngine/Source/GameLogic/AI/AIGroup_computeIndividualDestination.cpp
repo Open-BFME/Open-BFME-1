@@ -199,7 +199,9 @@ public:
 };
 
 // ?computeIndividualDestination@AIGroup@@QAEXPAUCoord3D@@PBU2@PAVObject@@1E@Z
-void AIGroup::computeIndividualDestination(Coord3D *individualDestination, const Coord3D *groupDestination,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in AIGroupMoveToPosition.cpp.
+inline __declspec(noinline) void AIGroup::computeIndividualDestination(Coord3D *individualDestination, const Coord3D *groupDestination,
 	Object *object, const Coord3D *groupCenter, Bool isFormation)
 {
 	const unsigned int templateFlags = object->getTemplate()->m_flags;
@@ -257,4 +259,12 @@ void AIGroup::computeIndividualDestination(Coord3D *individualDestination, const
 				"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIGroup.cpp", 0x233);
 		}
 	}
+}
+
+// ?forceAIGroupComputeIndividualDestination@@YAPAXXZ absent-from-retail
+void *forceAIGroupComputeIndividualDestination()
+{
+	void (AIGroup::*function)(Coord3D *individualDestination, const Coord3D *groupDestination,
+	Object *object, const Coord3D *groupCenter, Bool isFormation) = &AIGroup::computeIndividualDestination;
+	return *(void **)&function;
 }

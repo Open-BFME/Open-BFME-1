@@ -63,7 +63,9 @@ public:
 		ICoord2D *foundCell, void *callbackData, Int iterationsAfterHit);
 };
 
-Bool Pathfinder::iterateCircular3(const ICoord2D *searchCenterCell, Int maxCells,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in PathfinderRva003E8E10.cpp.
+inline __declspec(noinline) Bool Pathfinder::iterateCircular3(const ICoord2D *searchCenterCell, Int maxCells,
 	ICoord2D *foundCell, void *callbackData, Int iterationsAfterHit)
 {
 	Bool found = false;
@@ -165,4 +167,12 @@ Bool Pathfinder::iterateCircular3(const ICoord2D *searchCenterCell, Int maxCells
 	}
 
 	return found;
+}
+
+// ?forcePathfinderIterateCircular3@@YAPAXXZ absent-from-retail
+void *forcePathfinderIterateCircular3()
+{
+	Bool (Pathfinder::*function)(const ICoord2D *searchCenterCell, Int maxCells,
+	ICoord2D *foundCell, void *callbackData, Int iterationsAfterHit) = &Pathfinder::iterateCircular3;
+	return *(void **)&function;
 }

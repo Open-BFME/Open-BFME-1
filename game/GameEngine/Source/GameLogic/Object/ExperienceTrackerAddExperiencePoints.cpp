@@ -195,7 +195,9 @@ __forceinline Bool ExperienceTracker::isTrainable() const
 // experience scaling, and final level-system notification follow the
 // five-argument BFME call sites; provideFeedback is intentionally unused by
 // this retail body.
-void ExperienceTracker::addExperiencePoints(
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in SlaughterHordeContainAddHordeMember.cpp.
+inline __declspec(noinline) void ExperienceTracker::addExperiencePoints(
 	Real experienceGain,
 	Bool canScaleForBonus,
 	Bool isShared,
@@ -248,4 +250,15 @@ void ExperienceTracker::addExperiencePoints(
 		m_parent, allowLevelGain);
 
 	(void)provideFeedback;
+}
+
+// ?forceExperienceTrackerAddExperiencePoints@@YAPAXXZ absent-from-retail
+void *forceExperienceTrackerAddExperiencePoints()
+{
+	void (ExperienceTracker::*function)(Real experienceGain,
+	Bool canScaleForBonus,
+	Bool isShared,
+	Bool allowLevelGain,
+	Bool provideFeedback) = &ExperienceTracker::addExperiencePoints;
+	return *(void **)&function;
 }
