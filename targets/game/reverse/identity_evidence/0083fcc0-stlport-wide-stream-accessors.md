@@ -2,12 +2,15 @@
 
 Fifteen getters of the form `mov eax,[ecx+N] / ret`, 3 or 4 bytes each. Address
 names for them were withdrawn (`deleted_rows.csv`, "the library identity may be
-recoverable"). This note recovers it.
+recoverable"), except for 0x0083E970, which has no withdrawn name. This note
+recovers the identities.
 
 ## Boundary
 
 Each body starts on a 16-byte boundary behind int3 padding or behind the padding
-of the previous row, and ends at its own `ret`, followed by int3.
+of the previous row, and ends at its own `ret`, followed by int3. The exception
+is the start of 0x0083E970: `fill(c)` ends with `ret 4` at 0x0083E96D..0x0083E96F,
+so `exceptions` follows it with no int3 between.
 
 ## Identity, from BFME 1 retail bytes
 
