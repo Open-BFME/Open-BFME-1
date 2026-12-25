@@ -53,14 +53,6 @@ public:
 		Real amount, const Object *source, UnsignedInt duration);  // vslot +0x44
 
 	Player *getControllingPlayer() const;
-	__forceinline Bool hasAnyDamageWeapon() const
-	{
-		typedef Bool (Object::*Predicate)() const;
-		union { void (*raw)(void); Predicate member; } target;
-		target.raw = j_000189f3;
-		return (this->*target.member)();
-	}
-
 	Bool testWeaponBonusCondition(int condition) const
 	{
 		return (m_weaponBonusFlags & (1 << condition)) != 0;
@@ -81,6 +73,16 @@ public:
 	unsigned char m_pad204[0x9C];
 	UnsignedInt m_weaponBonusFlags;                           // this+0x2A0
 };
+
+// Calls through ILT 0x000189F3. A file-local function, so this unit defines no
+// second Object::hasAnyDamageWeapon beside the one in Object.cpp.
+static __forceinline Bool callRva000189F3(const Object *object)
+{
+	typedef Bool (Object::*Predicate)() const;
+	union { void (*raw)(void); Predicate member; } target;
+	target.raw = j_000189f3;
+	return (object->*target.member)();
+}
 
 // The official damage-weapon predicate is reached through retail ILT
 // 0x000189F3. The local typed call preserves its const-thiscall ABI.
@@ -144,7 +146,7 @@ void PropagandaTowerBehavior::effectLogic(
 
 	if (giving)
 	{
-		if (obj->hasAnyDamageWeapon() == true)
+		if (callRva000189F3(obj) == true)
 		{
 			if (obj->testWeaponBonusCondition(8) == false)
 				obj->setWeaponBonusCondition(8);
