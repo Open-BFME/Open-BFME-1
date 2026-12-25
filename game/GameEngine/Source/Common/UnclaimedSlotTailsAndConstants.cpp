@@ -289,3 +289,22 @@ public:
 };
 
 void Rva0083FD50::advance( int count ) { m_8 += count; }
+
+// 0x009F2EF0: `xor al,al / ret`, a third copy of the constant beside 0x009F2E80
+bool Rva009F2EF0False( void ) { return false; }
+
+// 0x0095C500: `ret 0x14`, a callee-cleaned no-op with five dword arguments
+void __stdcall Rva0095C500Noop( int, int, int, int, int ) {}
+
+// 0x008B8490: `mov eax,[esp+4] / and eax,-2 / ret`, the argument without its
+// lowest bit; its neighbour 0x008B84A0 returns that bit
+unsigned int Rva008B8490ClearLowBit( unsigned int value ) { return value & ~1u; }
+
+// 0x009CAAC0: `mov ecx,[esp+4] / jmp 0x009CA8A0`, destroys the key and directory
+// record pair its argument points at
+struct Rva009CAAC0Pair
+{
+	~Rva009CAAC0Pair();
+};
+
+void Rva009CAAC0Destroy( Rva009CAAC0Pair *pair ) { pair->~Rva009CAAC0Pair(); }

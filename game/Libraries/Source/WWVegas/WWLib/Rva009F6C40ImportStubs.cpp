@@ -9,6 +9,7 @@ extern "C" __declspec(dllimport) int __cdecl __getmainargs(void);
 extern "C" __declspec(dllimport) int __cdecl __p__commode(void);
 extern "C" __declspec(dllimport) int __cdecl __p__fmode(void);
 extern "C" __declspec(dllimport) int __cdecl __set_app_type(void);
+extern "C" __declspec(dllimport) int __cdecl __setusermatherr(void);
 extern "C" __declspec(dllimport) int __cdecl _access(void);
 extern "C" __declspec(dllimport) int __cdecl _atoi64(void);
 extern "C" __declspec(dllimport) int __cdecl _beginthread(void);
@@ -217,3 +218,21 @@ int Rva009F7F04__getmainargs(void) { return __getmainargs(); }
 int Rva009F7FB6__p__commode(void) { return __p__commode(); }
 int Rva009F7FBC__p__fmode(void) { return __p__fmode(); }
 int Rva009F7FC2__set_app_type(void) { return __set_app_type(); }
+
+int Rva009F7FAA__setusermatherr(void) { return __setusermatherr(); }
+
+// The exception class members are thiscall imports. Each stub is only
+// `jmp [slot]`, so ecx and the stack pass through untouched. __identifier spells
+// the import cell's own name; C linkage supplies the leading underscore.
+extern "C" {
+extern void (*__identifier("_imp_?what@exception@@UBEPBDXZ"))();
+extern void (*__identifier("_imp_??0exception@@QAE@XZ"))();
+extern void (*__identifier("_imp_??1exception@@UAE@XZ"))();
+extern void (*__identifier("_imp_??0exception@@QAE@ABV0@@Z"))();
+extern void (*__identifier("_imp_?_set_se_translator@@YAP6AXIPAU_EXCEPTION_POINTERS@@@ZP6AXI0@Z@Z"))();
+}
+void Rva009F6F58exception_what() { __identifier("_imp_?what@exception@@UBEPBDXZ")(); }
+void Rva009F6F5Eexception_ctor() { __identifier("_imp_??0exception@@QAE@XZ")(); }
+void Rva009F6F64exception_dtor() { __identifier("_imp_??1exception@@UAE@XZ")(); }
+void Rva009F6F6Aexception_copy() { __identifier("_imp_??0exception@@QAE@ABV0@@Z")(); }
+void Rva009F7DC2_set_se_translator() { __identifier("_imp_?_set_se_translator@@YAP6AXIPAU_EXCEPTION_POINTERS@@@ZP6AXI0@Z@Z")(); }

@@ -6,7 +6,26 @@
 // matched complete destructor at 0x0055CB50 resets both views and tears down
 // the screen-reference vector and singleton state.
 
-class BfmeAptScreenOnlineShell
+#include "../../../Include/GameClient/BfmeAptScreenBaseLayout.h"
+
+// The window base fills 0x218 bytes, so the functor base after it needs its own
+// entry: 0x0055CCD0 steps this back by 0x218 and jumps to the destructor above.
+class _bfme_AptGameWindow
+{
+public:
+	virtual ~_bfme_AptGameWindow();
+
+private:
+	BfmeAptScreenBaseLayout<> m_primaryStorage;
+};
+
+class BfmeAptFunctorMarker
+{
+public:
+	virtual ~BfmeAptFunctorMarker();
+};
+
+class BfmeAptScreenOnlineShell : public _bfme_AptGameWindow, public BfmeAptFunctorMarker
 {
 public:
 	virtual ~BfmeAptScreenOnlineShell();
