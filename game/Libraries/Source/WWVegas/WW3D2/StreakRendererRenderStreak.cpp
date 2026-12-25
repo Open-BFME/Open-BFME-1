@@ -1,80 +1,108 @@
-// ?RenderStreak@StreakRendererClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@IPAVVector3@@PAVVector4@@PAMABVSphereClass@@PAI@Z
-// partial score=0.3373 date=2026-09-25
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
-// stlport
-#define Matrix4x4 Matrix4  // BFME renamed it
-/*
-**	Command & Conquer Generals Zero Hour(tm)
-**	Copyright 2025 Electronic Arts Inc.
-**
-**	This program is free software: you can redistribute it and/or modify
-**	it under the terms of the GNU General Public License as published by
-**	the Free Software Foundation, either version 3 of the License, or
-**	(at your option) any later version.
-**
-**	This program is distributed in the hope that it will be useful,
-**	but WITHOUT ANY WARRANTY; without even the implied warranty of
-**	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-**	GNU General Public License for more details.
-**
-**	You should have received a copy of the GNU General Public License
-**	along with this program.  If not, see <http://www.gnu.org/licenses/>.
-*/
-/***********************************************************************************************
- ***              EA PACIFIC CONFIDENTIAL              ***
- ***********************************************************************************************
- *                                                                                             *
- *              Original Author:: Mark Lorenzen                                                *
- *                                                                                             *
- * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-/*
-**	Command & Conquer Generals Zero Hour(tm)
-**	Copyright 2025 Electronic Arts Inc.
-**
-**	This program is free software: you can redistribute it and/or modify
-**	it under the terms of the GNU General Public License as published by
-**	the Free Software Foundation, either version 3 of the License, or
-**	(at your option) any later version.
-**
-**	This program is distributed in the hope that it will be useful,
-**	but WITHOUT ANY WARRANTY; without even the implied warranty of
-**	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-**	GNU General Public License for more details.
-**
-**	You should have received a copy of the GNU General Public License
-**	along with this program.  If not, see <http://www.gnu.org/licenses/>.
-*/
-/***********************************************************************************************
- ***              C O N F I D E N T I A L  ---  W E S T W O O D  S T U D I O S               ***
- ***********************************************************************************************
- *                                                                                             *
- *                 Project Name : ww3d                                                         *
- *                                                                                             *
- *                     $Archive:: /Commando/Code/ww3d2/Streakrender.h                      $*
- *                                                                                             *
- *              Original Author:: Greg Hjelstrom                                               *
- *                                                                                             *
- *                      $Author:: Greg_h                                                      $*
- *                                                                                             *
- *                     $Modtime:: 6/08/01 5:23p                                               $*
- *                                                                                             *
- *                    $Revision:: 1                                                           $*
- *                                                                                             *
- *---------------------------------------------------------------------------------------------*
- * Functions:                                                                                  *
- * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#ifndef STREAKRENDER_H
-#define STREAKRENDER_H
-#include "always.h"
-#include "shader.h"
-#include "texture.h"
-#include "matrix3d.h"
-#include "vector2.h"
-class RenderInfoClass;
-class SphereClass;
+// cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/sweep /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/Wwutil /Igame/Libraries/Source/WWVegas/WWDownload /Igame/Libraries/Source/Compression /Igame/Libraries/Source/WWVegas/WWDebug /DWIN32 /D_WINDOWS
+
+// StreakRendererClass::RenderStreak, ported from Zero Hour streakRender.cpp
+// (GPL-3.0-or-later, Copyright 2025 Electronic Arts Inc.).
+#include "winbase_shim.h"
+#include "rinfo.h"
+#include "ww3d.h"
+#include "dx8wrapper.h"
+#include "sortingrenderer.h"
+#include "vp.h"
+#include "vector3i.h"
+#include "random.h"
+#include "v3_rnd.h"
+
 struct W3dEmitterLinePropertiesStruct;
-struct VertexFormatXYZUV1;
+
 #define MAX_STREAK_SUBDIV_LEVELS 7
+#define STREAK_CHUNK_SIZE 128
+#define MAX_STREAK_POINT_BUFFER_SIZE (1 + STREAK_CHUNK_SIZE)
+#define MAX_STREAK_POLY_BUFFER_SIZE (STREAK_CHUNK_SIZE * 2)
+
+// MSVC 7.1 picks the operand order of float sums and products from its internal
+// symbol numbers. The small helpers below emit no code; they only keep those numbers
+// where the retail build had them (see the notes on 0x0095CE80).
+static __forceinline void Nop1() { int z0 = 0; }
+struct VN12 { float m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11; __forceinline VN12(float a0, float a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11) { m0 = a0; m1 = a1; m2 = a2; m3 = a3; m4 = a4; m5 = a5; m6 = a6; m7 = a7; m8 = a8; m9 = a9; m10 = a10; m11 = a11; } };
+static __forceinline void VnA() { VN12 v(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0); }
+static __forceinline void Nop6() { int z0 = 0; int z1 = 0; int z2 = 0; int z3 = 0; int z4 = 0; int z5 = 0; }
+static __forceinline float DDy(float dx, float x, float z, float y, const Vector3 &a) { return dx*x + a.Y*y + a.Z*z; }
+static __forceinline float DE1(float dx, float x, const Vector3 &p, const Vector3 &a) { return DDy(dx, x, p.Z, p.Y, a); }
+static __forceinline void CrossK(Vector3 *set_result, const Vector3 &a, const Vector3 &b) { set_result->X = (a.Y * b.Z - a.Z * b.Y); set_result->Y = (a.Z * b.X - a.X * b.Z); set_result->Z = (float)((float)((a.X * b.Y - a.Y * b.X))); }
+static __forceinline float DotE(const Vector3 &a, const Vector3 &b) { return (float)((float)(a.X*b.X + a.Y*b.Y + a.Z*b.Z)); }
+static __forceinline float LenN(const Vector3 &v) { return (float)((float)((float)((float)(v.Y*v.Y + v.Z*v.Z) + v.X*v.X))); }
+static __forceinline void NormN(Vector3 &v) { float len2 = LenN(v); if (len2 != 0.0f) { float oolen = WWMath::Inv_Sqrt(len2); v.X *= oolen; v.Y *= oolen; v.Z *= oolen; } }
+static __forceinline Vector3 SumW3(const Vector3 &a, int k0, int k1, int k2, const Vector3 &b) { return Vector3(a.X + b.X, a.Y + b.Y, a.Z + b.Z); }
+static __forceinline float DVx(float x, const Vector3 &a, const Vector3 &b) { return x*b.X + a.Y*b.Y + a.Z*b.Z; }
+static __forceinline float DVzyx(float z, float y, float x, const Vector3 &a, const Vector3 &b) { return x*b.X + y*b.Y + z*b.Z; }
+static __forceinline void Rva0095CE80Clamp(Vector4 &color) {
+	if (!CPUDetectClass::Has_CMOV_Instruction()) {
+		color[0] = color[0] <= 0.0f ? 0.0f : (color[0] > 1.0f ? 1.0f : color[0]);
+		color[1] = color[1] <= 0.0f ? 0.0f : (color[1] > 1.0f ? 1.0f : color[1]);
+		color[2] = color[2] <= 0.0f ? 0.0f : (color[2] > 1.0f ? 1.0f : color[2]);
+		color[3] = color[3] <= 0.0f ? 0.0f : (color[3] > 1.0f ? 1.0f : color[3]);
+		return;
+	}
+	__asm
+	{
+		mov esi,dword ptr color
+		mov edx,0x3f800000
+		mov edi,dword ptr[esi]
+		mov ebx,edi
+		sar edi,31
+		not edi
+		and edi,ebx
+		cmp edi,edx
+		cmovnb edi,edx
+		mov dword ptr[esi],edi
+		mov edi,dword ptr[esi+4]
+		mov ebx,edi
+		sar edi,31
+		not edi
+		and edi,ebx
+		cmp edi,edx
+		cmovnb edi,edx
+		mov dword ptr[esi+4],edi
+		mov edi,dword ptr[esi+8]
+		mov ebx,edi
+		sar edi,31
+		not edi
+		and edi,ebx
+		cmp edi,edx
+		cmovnb edi,edx
+		mov dword ptr[esi+8],edi
+		mov edi,dword ptr[esi+12]
+		mov ebx,edi
+		sar edi,31
+		not edi
+		and edi,ebx
+		cmp edi,edx
+		cmovnb edi,edx
+		mov dword ptr[esi+12],edi
+	}
+}
+static __forceinline unsigned Rva0095CE80Color(Vector4 color) {
+	Rva0095CE80Clamp(color);
+	return DX8Wrapper::Convert_Color(color);
+}
+class BoxDynamicVBAccessClass {
+    const FVFInfoClass &FVFInfo;
+    unsigned Type,FVF,Start;
+    unsigned short VertexCount,VertexBufferOffset;
+    class BoxVertexBufferClass *VertexBuffer;
+public:
+    BoxDynamicVBAccessClass(unsigned,unsigned,unsigned short,unsigned);
+    ~BoxDynamicVBAccessClass();
+    const FVFInfoClass &FVF_Info() const { return FVFInfo; }
+    class WriteLockClass {
+        BoxDynamicVBAccessClass *DynamicVBAccess; VertexFormatXYZNDUV2 *Vertices;
+    public:
+        WriteLockClass(BoxDynamicVBAccessClass*); ~WriteLockClass();
+        VertexFormatXYZNDUV2 *Get_Formatted_Vertex_Array() { return Vertices; }
+    };
+};
+void BoxSetTexture(unsigned,TextureBaseClass*&);
+
 /**
 ** StreakRendererClass
 ** This class implements the low-level line rendering functionality used by both SegmentedLineClass
@@ -102,7 +130,7 @@ public:
 	float					Get_Noise_Amplitude(void) const						{ return NoiseAmplitude; }
 	float					Get_Merge_Abort_Factor(void) const					{ return MergeAbortFactor; }
 	unsigned int		Get_Current_Subdivision_Level(void)	const			{ return SubdivisionLevel; }
-	TextureMapMode		Get_Texture_Mapping_Mode(void) const;
+	TextureMapMode		Get_Texture_Mapping_Mode(void) const						{ return (TextureMapMode)((Bits & TEXTURE_MAP_MODE_MASK) >> TEXTURE_MAP_MODE_OFFSET); }
 	float					Get_Texture_Tile_Factor(void) const					{ return TextureTileFactor; }
 	int					Is_Merge_Intersections(void) const					{ return Bits & MERGE_INTERSECTIONS; }
 	int					Is_Freeze_Random(void) const							{ return Bits & FREEZE_RANDOM; }
@@ -116,7 +144,6 @@ public:
 	void					Set_Noise_Amplitude(float amplitude)				{ NoiseAmplitude = amplitude; }
 	void					Set_Merge_Abort_Factor(float factor)				{ MergeAbortFactor = factor; }
 	void					Set_Current_Subdivision_Level(unsigned int lv)	{
-		DEBUG_ASSERTCRASH(lv == 0, ("Streak renderer does not work for non-zero subdivisions"));
 		SubdivisionLevel = lv; SubdivisionLevel = 0;
 	}
 	void					Set_Texture_Mapping_Mode(TextureMapMode mode);
@@ -171,128 +198,19 @@ private:
   unsigned int m_vertexBufferSize;
   VertexFormatXYZUV1 *m_vertexBuffer;
 };
-inline StreakRendererClass::TextureMapMode StreakRendererClass::Get_Texture_Mapping_Mode(void) const
-{ 
-	return (TextureMapMode)((Bits & TEXTURE_MAP_MODE_MASK) >> TEXTURE_MAP_MODE_OFFSET); 
-}
-inline void StreakRendererClass::Set_Texture_Mapping_Mode(StreakRendererClass::TextureMapMode mode)
+inline VertexFormatXYZUV1 *StreakRendererClass::getVertexBuffer(unsigned int number)
 {
-	Bits &= ~TEXTURE_MAP_MODE_MASK;
-	Bits |= ((mode << TEXTURE_MAP_MODE_OFFSET) & TEXTURE_MAP_MODE_MASK);
-}
-inline void StreakRendererClass::Reset_Line(void)
-{
-}
-#endif //STREAKRENDER_H
-#include "ww3d.h"
-#include "rinfo.h"
-#include "dx8wrapper.h"
-#include "sortingrenderer.h"
-#include "vp.h"
-#include "vector3i.h"
-#include "random.h"
-#include "v3_rnd.h"
-#ifdef _INTERNAL
-#endif
-// BFME uses its FVF-indexed dynamic vertex-buffer access (FVF slot 5),
-// not the Generals dynamic_fvf_type access used by the upstream renderer.
-class BoxDynamicVBAccessClass
-{
-	const FVFInfoClass &FVFInfo;
-	unsigned int Type, FVF, Start;
-	unsigned short VertexCount, VertexBufferOffset;
-	class BoxVertexBufferClass *VertexBuffer;
-public:
-	BoxDynamicVBAccessClass(unsigned int type, unsigned int fvf, unsigned short count, unsigned int start);
-	~BoxDynamicVBAccessClass();
-	const FVFInfoClass &FVF_Info() const { return FVFInfo; }
-	class WriteLockClass
+	if (number > m_vertexBufferSize)
 	{
-		BoxDynamicVBAccessClass *DynamicVBAccess;
-		VertexFormatXYZNDUV2 *Vertices;
-	public:
-		WriteLockClass(BoxDynamicVBAccessClass *access);
-		~WriteLockClass();
-		VertexFormatXYZNDUV2 *Get_Formatted_Vertex_Array() { return Vertices; }
-	};
-};
-/* We have chunking logic which handles N segments at a time. To simplify the subdivision logic,
-** we will ensure that N is a power of two and that N >= 2^MAX_STREAK_SUBDIV_LEVELS, so that the
-** subdivision logic can be inside the chunking loop.
-*/
-#if MAX_STREAK_SUBDIV_LEVELS > 7
-#define STREAK_CHUNK_SIZE (1 << MAX_STREAK_SUBDIV_LEVELS)
-#else
-#define STREAK_CHUNK_SIZE (128)
-#endif
-#define MAX_STREAK_POINT_BUFFER_SIZE (1 + STREAK_CHUNK_SIZE)
-#define MAX_STREAK_POLY_BUFFER_SIZE (STREAK_CHUNK_SIZE * 2)
-StreakRendererClass & StreakRendererClass::operator = (const StreakRendererClass & that)
-{
-	if (this != &that) {
-		REF_PTR_SET(Texture,that.Texture);
-		Shader = that.Shader;
-		Width = that.Width;
-		Color = that.Color;
-		Opacity = that.Opacity;
-		SubdivisionLevel = that.SubdivisionLevel;
-		NoiseAmplitude = that.NoiseAmplitude;
-		MergeAbortFactor = that.MergeAbortFactor;
-		Bits = that.Bits;
+		unsigned int numberToAlloc = number + (number >> 1);
+		delete [] m_vertexBuffer;
+		m_vertexBuffer = W3DNEWARRAY VertexFormatXYZUV1[numberToAlloc];
+		m_vertexBufferSize = numberToAlloc;
 	}
-	return *this;
+	return m_vertexBuffer;
 }
-StreakRendererClass::~StreakRendererClass(void)
-{
-	REF_PTR_RELEASE(Texture);
-	delete [] m_vertexBuffer;
-}
-void StreakRendererClass::Init(const W3dEmitterLinePropertiesStruct & props)
-{
-	Set_Merge_Intersections(props.Flags & W3D_ELINE_MERGE_INTERSECTIONS);
-	Set_Freeze_Random(props.Flags & W3D_ELINE_FREEZE_RANDOM);
-	Set_Disable_Sorting(props.Flags & W3D_ELINE_DISABLE_SORTING);
-	Set_End_Caps(props.Flags & W3D_ELINE_END_CAPS);
-	int texture_mode = ((props.Flags & W3D_ELINE_TEXTURE_MAP_MODE_MASK) >> W3D_ELINE_TEXTURE_MAP_MODE_OFFSET);
-	switch (texture_mode) 
-	{
-	case W3D_ELINE_UNIFORM_WIDTH_TEXTURE_MAP:
-		Set_Texture_Mapping_Mode(UNIFORM_WIDTH_TEXTURE_MAP);
-		break;
-	case W3D_ELINE_UNIFORM_LENGTH_TEXTURE_MAP:
-		Set_Texture_Mapping_Mode(UNIFORM_LENGTH_TEXTURE_MAP);		
-		break;
-	case W3D_ELINE_TILED_TEXTURE_MAP:
-		Set_Texture_Mapping_Mode(TILED_TEXTURE_MAP);		
-		break;
-	};
-	Set_Current_Subdivision_Level(props.SubdivisionLevel);
-	Set_Noise_Amplitude(props.NoiseAmplitude);
-	Set_Merge_Abort_Factor(props.MergeAbortFactor);
-}
-void StreakRendererClass::Set_Texture(TextureClass *texture)
-{ 
-	REF_PTR_SET(Texture,texture); 
-}
-TextureClass * StreakRendererClass::Get_Texture(void) const
-{
-	if (Texture != NULL) {
-		Texture->Add_Ref();
-	}
-	return Texture;
-}
-void StreakRendererClass::Render
-(	
-	RenderInfoClass & rinfo,
-	const Matrix3D & transform,
-	unsigned int num_points,
-	Vector3 * points,
-	const SphereClass & obj_sphere
-)
-{
-	return;
-}
-void StreakRendererClass::subdivision_util(unsigned int point_cnt, const Vector3 *xformed_pts,
+
+inline __declspec(noinline) void StreakRendererClass::subdivision_util(unsigned int point_cnt, const Vector3 *xformed_pts,
 	const float *base_tex_v, unsigned int *p_sub_point_cnt, Vector3 *xformed_subdiv_pts,
 	float *subdiv_tex_v)
 {
@@ -366,7 +284,6 @@ void StreakRendererClass::subdivision_util(unsigned int point_cnt, const Vector3
 	subdiv_tex_v[sub_pointIndex++] = base_tex_v[point_cnt - 1];
 	*p_sub_point_cnt = sub_pointIndex;
 }
-void BoxSetTexture(unsigned,TextureBaseClass *&);
 
 void StreakRendererClass::RenderStreak
 (	
@@ -399,9 +316,8 @@ void StreakRendererClass::RenderStreak
 	/*
 	** Process line geometry:
 	*/
-	const float parallel_factor = 0.9f;
-	const unsigned int chunk_capacity = (STREAK_CHUNK_SIZE >> SubdivisionLevel) + 1;
-	unsigned int chunk_size = chunk_capacity;
+#define parallel_factor 0.9f
+	unsigned int chunk_size = (STREAK_CHUNK_SIZE >> SubdivisionLevel) + 1;
 	if (chunk_size > num_points) chunk_size = num_points;
 	for (unsigned int chunkIndex = 0; chunkIndex < num_points - 1; chunkIndex += (chunk_size - 1)) 
 	{
@@ -469,8 +385,10 @@ void StreakRendererClass::RenderStreak
 		float subdiv_tex_v[MAX_STREAK_POINT_BUFFER_SIZE];
 		unsigned int sub_point_cnt;
 		subdivision_util(point_cnt, xformed_pts, base_tex_v, &sub_point_cnt, xformed_subdiv_pts, subdiv_tex_v);
-		Vector3 *points = xformed_subdiv_pts;
-		float *tex_v = subdiv_tex_v;
+
+#define points xformed_subdiv_pts
+
+#define tex_v subdiv_tex_v
 		point_cnt = sub_point_cnt;
 		/*
 		** Calculate line segment edge planes:
@@ -514,10 +432,7 @@ void StreakRendererClass::RenderStreak
 			Vector3 &segdir = segment[segmentIndex].StartPlane;
 			segdir = next_point - curr_point;
 			segdir.Normalize();
-			float segdir_dot = segdir.X * curr_point.X;
-			segdir_dot += segdir.Y * curr_point.Y;
-			segdir_dot += segdir.Z * curr_point.Z;
-			Vector3 nearest = curr_point + segdir * -segdir_dot;
+			Vector3 nearest = curr_point + segdir * -Vector3::Dot_Product(segdir, curr_point);
 			Vector3 offset;
 			Vector3::Cross_Product(segdir, nearest, &offset);
 			offset.Normalize();
@@ -526,15 +441,15 @@ void StreakRendererClass::RenderStreak
 			Vector3 top_normal;
 			Vector3::Cross_Product(top, segdir, &top_normal);
 			top_normal.Normalize();
-			segment[segmentIndex].EdgePlane[TOP_EDGE] = top_normal;
+			Vector3 &ep2 = segment[segmentIndex].EdgePlane[TOP_EDGE]; ep2 = top_normal;
 			Vector3 bottom_normal;
 			Vector3::Cross_Product(segdir, bottom, &bottom_normal);
 			bottom_normal.Normalize();
-			segment[segmentIndex].EdgePlane[BOTTOM_EDGE] = bottom_normal;
+			Vector3 &ep3 = segment[segmentIndex].EdgePlane[BOTTOM_EDGE]; ep3 = bottom_normal;
 			if (segmentIndex > 1) 
 			{
 				Vector3 prev_plane;
-				Vector3::Cross_Product(points[segmentIndex - 2], curr_point, &prev_plane);
+				Vector3 &prev_point = points[segmentIndex - 2]; Vector3::Cross_Product(prev_point, curr_point, &prev_plane);
 				prev_plane.Normalize();
 				Vector3 curr_plane;
 				Vector3::Cross_Product(curr_point, next_point, &curr_plane);
@@ -578,21 +493,21 @@ void StreakRendererClass::RenderStreak
 		intersection[0][BOTTOM_EDGE].Direction.Set(1,0,0);	// Should never be used
 		intersection[0][BOTTOM_EDGE].Fold = true;				// Should never be used
 		intersection[0][BOTTOM_EDGE].Parallel = false;		// Should never be used
+		Vector3 &first_point = points[0];
 		intersection[1][TOP_EDGE].PointCount = 1;
 		intersection[1][TOP_EDGE].NextSegmentID = 1;
-		intersection[1][TOP_EDGE].Point = points[0];
+		intersection[1][TOP_EDGE].Point = first_point;
 		intersection[1][TOP_EDGE].TexV = tex_v[0];
 		intersection[1][TOP_EDGE].Fold = true;
 		intersection[1][TOP_EDGE].Parallel = false;
 		intersection[1][BOTTOM_EDGE].PointCount = 1;
 		intersection[1][BOTTOM_EDGE].NextSegmentID = 1;
-		intersection[1][BOTTOM_EDGE].Point = points[0];
+		intersection[1][BOTTOM_EDGE].Point = first_point;
 		intersection[1][BOTTOM_EDGE].TexV = tex_v[0];
 		intersection[1][BOTTOM_EDGE].Fold = true;
 		intersection[1][BOTTOM_EDGE].Parallel = false;
 		Vector3 top;
 		Vector3 bottom;
-		Vector3 &first_point = points[0];
 		Vector3 *first_plane = &(segment[1].EdgePlane[0]);
 		top = first_point - first_plane[TOP_EDGE] * Vector3::Dot_Product(first_plane[TOP_EDGE], first_point);
 		top.Normalize();
@@ -615,20 +530,20 @@ void StreakRendererClass::RenderStreak
 			segment[0].StartPlane = segment[0].EdgePlane[TOP_EDGE] = segment[0].EdgePlane[BOTTOM_EDGE] = -start_pl;
 		}
 		segment[1].StartPlane = segment[0].StartPlane;
+		Vector3 &last_point = points[point_cnt - 1];
 		unsigned int last_isec = num_intersections[TOP_EDGE]; // Same # top, bottom intersections
 		intersection[last_isec][TOP_EDGE].PointCount = 1;
 		intersection[last_isec][TOP_EDGE].NextSegmentID = numsegs + 1; // Last dummy segment
-		intersection[last_isec][TOP_EDGE].Point = points[point_cnt - 1];
+		intersection[last_isec][TOP_EDGE].Point = last_point;
 		intersection[last_isec][TOP_EDGE].TexV = tex_v[point_cnt - 1];
 		intersection[last_isec][TOP_EDGE].Fold = true;
 		intersection[last_isec][TOP_EDGE].Parallel = false;
 		intersection[last_isec][BOTTOM_EDGE].PointCount = 1;
 		intersection[last_isec][BOTTOM_EDGE].NextSegmentID = numsegs + 1;// Last dummy segment
-		intersection[last_isec][BOTTOM_EDGE].Point = points[point_cnt - 1];
+		intersection[last_isec][BOTTOM_EDGE].Point = last_point;
 		intersection[last_isec][BOTTOM_EDGE].TexV = tex_v[point_cnt - 1];
 		intersection[last_isec][BOTTOM_EDGE].Fold = true;
 		intersection[last_isec][BOTTOM_EDGE].Parallel = false;
-		Vector3 &last_point = points[point_cnt - 1];
 		Vector3 *last_plane = &(segment[numsegs].EdgePlane[0]);
 		top = last_point - last_plane[TOP_EDGE] * Vector3::Dot_Product(last_plane[TOP_EDGE], last_point);
 		top.Normalize();
@@ -665,7 +580,7 @@ void StreakRendererClass::RenderStreak
 			intersection[intersectionIndex][BOTTOM_EDGE].Point = midpoint;
 			intersection[intersectionIndex][BOTTOM_EDGE].TexV = mid_tex_v;
 			vdp = Vector3::Dot_Product(segment[intersectionIndex - 1].EdgePlane[TOP_EDGE], segment[intersectionIndex].EdgePlane[TOP_EDGE]);
-			if (fabs(vdp) < parallel_factor) 
+			if (fabs(vdp) < 0.9f) 
 			{
 				Vector3::Cross_Product(segment[intersectionIndex - 1].EdgePlane[TOP_EDGE], segment[intersectionIndex].EdgePlane[TOP_EDGE],
 					&(intersection[intersectionIndex][TOP_EDGE].Direction));
@@ -681,19 +596,19 @@ void StreakRendererClass::RenderStreak
 				Vector3 pl;
 				if (vdp > 0.0f) 
 				{
-					pl = segment[intersectionIndex - 1].EdgePlane[TOP_EDGE] + segment[intersectionIndex].EdgePlane[TOP_EDGE];
+					pl = SumW3(segment[intersectionIndex - 1].EdgePlane[TOP_EDGE], 0, 0, 0, segment[intersectionIndex].EdgePlane[TOP_EDGE]);
 				} 
 				else 
 				{
 					pl = segment[intersectionIndex - 1].EdgePlane[TOP_EDGE] - segment[intersectionIndex].EdgePlane[TOP_EDGE];
 				}
 				pl.Normalize();
-				intersection[intersectionIndex][TOP_EDGE].Direction = midpoint - pl * Vector3::Dot_Product(pl, midpoint);
+				intersection[intersectionIndex][TOP_EDGE].Direction = midpoint - pl * DVx(pl.X, pl, midpoint);
 				intersection[intersectionIndex][TOP_EDGE].Direction.Normalize();
 				intersection[intersectionIndex][TOP_EDGE].Parallel = true;
 			}
 			vdp = Vector3::Dot_Product(segment[intersectionIndex - 1].EdgePlane[BOTTOM_EDGE], segment[intersectionIndex].EdgePlane[BOTTOM_EDGE]);
-			if (fabs(vdp) < parallel_factor) 
+			if (fabs(vdp) < 0.9f) 
 			{
 				Vector3::Cross_Product(segment[intersectionIndex - 1].EdgePlane[BOTTOM_EDGE], segment[intersectionIndex].EdgePlane[BOTTOM_EDGE],
 					&(intersection[intersectionIndex][BOTTOM_EDGE].Direction));
@@ -709,14 +624,14 @@ void StreakRendererClass::RenderStreak
 				Vector3 pl;
 				if (vdp > 0.0f) 
 				{
-					pl = segment[intersectionIndex - 1].EdgePlane[BOTTOM_EDGE] + segment[intersectionIndex].EdgePlane[BOTTOM_EDGE];
+					pl = SumW3(segment[intersectionIndex - 1].EdgePlane[BOTTOM_EDGE], 0, 0, 0, segment[intersectionIndex].EdgePlane[BOTTOM_EDGE]);
 				} 
 				else 
 				{
 					pl = segment[intersectionIndex - 1].EdgePlane[BOTTOM_EDGE] - segment[intersectionIndex].EdgePlane[BOTTOM_EDGE];
 				}
-				pl.Normalize();
-				intersection[intersectionIndex][BOTTOM_EDGE].Direction = midpoint - pl * Vector3::Dot_Product(pl, midpoint);
+				NormN(pl);
+				intersection[intersectionIndex][BOTTOM_EDGE].Direction = midpoint - pl * DVx(pl.X, pl, midpoint);
 				intersection[intersectionIndex][BOTTOM_EDGE].Direction.Normalize();
 				intersection[intersectionIndex][BOTTOM_EDGE].Parallel = true;
 			}
@@ -737,6 +652,7 @@ void StreakRendererClass::RenderStreak
 		** other conditions hold true, we need to merge intersections to avoid visual glitches
 		** caused by the polys folding over on themselves.
 		*/
+		VertexFormatXYZUV1 *vertexArray = NULL;
 		if (Is_Merge_Intersections()) 
 		{
 			unsigned int intersectionIndex_r;
@@ -765,30 +681,30 @@ void StreakRendererClass::RenderStreak
 										(Vector3::Dot_Product(next_int->Direction, prev_seg->EdgePlane[edge]) > 0.0f )) ) 
 						{
 							unsigned int new_count = curr_int->PointCount + next_int->PointCount;
-							float oo_new_count = 1.0f / (float)new_count;
-							float curr_factor = oo_new_count * (float)curr_int->PointCount;
-							float next_factor = oo_new_count * (float)curr_int->PointCount;
+							float curr_factor = (1.0f / (float)new_count) * (float)curr_int->PointCount;
+							float next_factor = (1.0f / (float)new_count) * (float)curr_int->PointCount;
 							Vector3 new_point = curr_int->Point * curr_factor + next_int->Point * next_factor;
 							float new_tex_v = curr_int->TexV * curr_factor + next_int->TexV * next_factor;
 							bool new_parallel;
 							Vector3 new_direction;
-							vdp = Vector3::Dot_Product(prev_seg->EdgePlane[edge], next_seg->EdgePlane[edge]);
-							if (fabs(vdp) < parallel_factor) 
+							vdp = DotE(prev_seg->EdgePlane[edge], next_seg->EdgePlane[edge]);
+							if (fabs(vdp) < 0.9f) 
 							{
-								Vector3::Cross_Product(prev_seg->EdgePlane[edge], next_seg->EdgePlane[edge], &new_direction);
+								CrossK(&new_direction, prev_seg->EdgePlane[edge], next_seg->EdgePlane[edge]); Nop1();
 								new_direction.Normalize();
-								if (Vector3::Dot_Product(new_direction, new_point) < 0.0f) 
+								if (DE1(new_direction.X, new_point.X, new_point, new_direction) < 0.0f) 
 								{
 									new_direction = -new_direction;
 								}
-								new_parallel = false;
+ 								new_parallel = false;
 							} 
 							else 
 							{
+								Nop6();
 								Vector3 pl;
 								if (vdp > 0.0f) 
 								{
-									pl = prev_seg->EdgePlane[edge] + next_seg->EdgePlane[edge];
+									pl = next_seg->EdgePlane[edge] + prev_seg->EdgePlane[edge];
 								} 
 								else 
 								{
@@ -797,7 +713,7 @@ void StreakRendererClass::RenderStreak
 								pl.Normalize();
 								if (curr_int->Parallel) 
 								{
-									new_direction = new_direction - pl * Vector3::Dot_Product(pl, new_direction);
+									new_direction = curr_int->Direction - pl * Vector3::Dot_Product(pl, curr_int->Direction);
 									new_direction.Normalize();
 								} 
 								else
@@ -809,8 +725,7 @@ void StreakRendererClass::RenderStreak
 							}
 							if (MergeAbortFactor > 0.0f) 
 							{
-								float abort_dist = radius * MergeAbortFactor;
-								float abort_dist2 = abort_dist * abort_dist;
+								float abort_dist2 = radius * MergeAbortFactor; abort_dist2 *= abort_dist2;
 								Vector3 diff_curr = curr_int->Point -
 									new_direction * Vector3::Dot_Product(curr_int->Point, new_direction);
 								if (diff_curr.Length2() > abort_dist2) break;
@@ -871,12 +786,12 @@ void StreakRendererClass::RenderStreak
 		** and the other isnt, and generate triangle strips otherwise.
 		*/
 		unsigned int vnum = num_intersections[TOP_EDGE] + num_intersections[BOTTOM_EDGE];		
-		VertexFormatXYZUV1 *vertexArray = getVertexBuffer(vnum);
+		vertexArray = getVertexBuffer(vnum);
 		Vector3i v_index_array[MAX_STREAK_POLY_BUFFER_SIZE];
 		unsigned int vertexIndex = 0;
 		unsigned int triangleIndex = 0;
 		Vector3 &top_dir = intersection[1][TOP_EDGE].Direction;
-		top = top_dir * Vector3::Dot_Product(points[0], top_dir);
+		top = top_dir * DVzyx(points[0].Z, points[0].Y, points[0].X, points[0], top_dir);
 		Vector3 &bottom_dir = intersection[1][BOTTOM_EDGE].Direction;
 		bottom = bottom_dir * Vector3::Dot_Product(points[0], bottom_dir);
 		vertexArray[vertexIndex].x = top.X;
@@ -951,8 +866,8 @@ void StreakRendererClass::RenderStreak
 					bottom_int_idx++;
 					residual_bottom_points = intersection[bottom_int_idx][BOTTOM_EDGE].PointCount;
 					pointIndex++;
-					Vector3 &bottom_dir = intersection[bottom_int_idx][BOTTOM_EDGE].Direction;
-					bottom = bottom_dir * Vector3::Dot_Product(points[pointIndex], bottom_dir);
+
+					bottom = intersection[bottom_int_idx][BOTTOM_EDGE].Direction * Vector3::Dot_Product(points[pointIndex], intersection[bottom_int_idx][BOTTOM_EDGE].Direction);
 					vertexArray[vertexIndex].x = bottom.X;
 					vertexArray[vertexIndex].y = bottom.Y;
 					vertexArray[vertexIndex].z = bottom.Z;
@@ -971,8 +886,8 @@ void StreakRendererClass::RenderStreak
 					top_int_idx++;
 					residual_top_points = intersection[top_int_idx][TOP_EDGE].PointCount;
 					pointIndex++;
-					Vector3 &top_dir = intersection[top_int_idx][TOP_EDGE].Direction;
-					top = top_dir * Vector3::Dot_Product(points[pointIndex], top_dir);
+
+					top = intersection[top_int_idx][TOP_EDGE].Direction * Vector3::Dot_Product(points[pointIndex], intersection[top_int_idx][TOP_EDGE].Direction);
 					vertexArray[vertexIndex].x = top.X;
 					vertexArray[vertexIndex].y = top.Y;
 					vertexArray[vertexIndex].z = top.Z;
@@ -999,14 +914,12 @@ void StreakRendererClass::RenderStreak
 		*/
 		// BFME alpha-test occupies both bits 18 and 19; ZH's getter
 		// checks only bit 18 and can sort alpha-tested streaks.
-		bool sorting = !Is_Sorting_Disabled() &&
-			(reinterpret_cast<const unsigned int &>(Shader) & 0xe0u) != 0 &&
-			(reinterpret_cast<const unsigned int &>(Shader) & 0xc0000u) == 0;
+		VnA();
+		bool sorting = (!Is_Sorting_Disabled()) && (Shader.Get_Dst_Blend_Func() != ShaderClass::DSTBLEND_ZERO && Shader.Get_Alpha_Test() == ShaderClass::ALPHATEST_DISABLE);
+
 		ShaderClass shader = Shader;
-		// Retail BFME clears culling at bit 20 and encodes primary
-		// gradient modulation as 6 in bits 10..12, unlike the ZH shader.
-		reinterpret_cast<unsigned int &>(shader) &= ~0x100400u;
-		reinterpret_cast<unsigned int &>(shader) |= 0x1800u;
+		shader.Set_Cull_Mode(ShaderClass::CULL_MODE_DISABLE);
+		shader.Set_Primary_Gradient((ShaderClass::PriGradientType)6);
 		VertexMaterialClass *mat;		
 		mat=VertexMaterialClass::Get_Preset(VertexMaterialClass::PRELIT_DIFFUSE);
 		DX8Wrapper::Set_Material(mat);
@@ -1028,22 +941,20 @@ void StreakRendererClass::RenderStreak
 			unsigned int i;
 			unsigned char *vb=(unsigned char*)Lock.Get_Formatted_Vertex_Array();			
 			const FVFInfoClass& fvfinfo=Verts.FVF_Info();			
-			int segIdx = 0;
-			unsigned int argb = 0x00000000;
-			unsigned int oddEven = 0;
+			
+			
+			
 			const unsigned verticesOffset = fvfinfo.Get_Location_Offset();
 			const unsigned diffuseOffset = fvfinfo.Get_Diffuse_Offset();
 			const unsigned textureOffset = fvfinfo.Get_Tex_Offset(0);
 			const unsigned vbSize = fvfinfo.Get_FVF_Size();
 			for (i=0; i<vnum; i++)
 			{
-				DEBUG_ASSERTCRASH(vertexArray[i].x != (float)0xdeadbeef && vertexArray[i].y != (float)0xdeadbeef && vertexArray[i].z != (float)0xdeadbeef && vertexArray[i].u1 != (float)0xdeadbeeef && vertexArray[i].v1 != (float)0xdeadbeef, ("Uninitialized vertexArray[%d]", i));
-				DEBUG_ASSERTCRASH((! _isnan(vertexArray[i].x) && _finite(vertexArray[i].x) && ! _isnan(vertexArray[i].y) && _finite(vertexArray[i].y) && ! _isnan(vertexArray[i].z) && _finite(vertexArray[i].z)) , ("Bad vertexArray[%d]", i));
 				Vector3 *vertex = reinterpret_cast<Vector3 *>(vb + verticesOffset);
 				vertex->X = vertexArray[i].x;
 				vertex->Y = vertexArray[i].y;
 				vertex->Z = vertexArray[i].z;
-				*reinterpret_cast<unsigned int *>(vb + diffuseOffset) = DX8Wrapper::Convert_Color_Clamp(colors[MIN((i/2), point_cnt)]); // TODO: Does not work correctly when subdivision are not 0
+				*reinterpret_cast<unsigned int *>(vb + diffuseOffset) = Rva0095CE80Color(colors[MIN((i/2), point_cnt)]); // TODO: Does not work correctly when subdivision are not 0
 				Vector2 *texture = reinterpret_cast<Vector2 *>(vb + textureOffset);
 				texture->U = vertexArray[i].u1;
 				texture->V = vertexArray[i].v1;
@@ -1076,23 +987,4 @@ void StreakRendererClass::RenderStreak
 		}
 	}	// Chunking loop
 	DX8Wrapper::Set_Transform(D3DTS_VIEW,view);
-}
-#define BFME_STREAK_VBSIZE(s) (*(unsigned int *)((char *)(s) + 0x44))
-#define BFME_STREAK_VB(s)     (*(VertexFormatXYZUV1 **)((char *)(s) + 0x48))
-VertexFormatXYZUV1 *StreakRendererClass::getVertexBuffer(unsigned int number)
-{
-	if (number > BFME_STREAK_VBSIZE(this))
-	{
-		unsigned int numberToAlloc = number + (number >> 1);
-	  delete [] BFME_STREAK_VB(this);
-		BFME_STREAK_VB(this) = W3DNEWARRAY VertexFormatXYZUV1[numberToAlloc];		
-		BFME_STREAK_VBSIZE(this) = numberToAlloc;
-	}
-#ifdef _INTERNAL
-	for (unsigned i = 0; i < number; ++i)
-	{
-	  m_vertexBuffer[i].x = m_vertexBuffer[i].y = m_vertexBuffer[i].z = m_vertexBuffer[i].u1 = m_vertexBuffer[i].v1 = (float)0xdeadbeef + uv_offset.Y;
-	}
-#endif
-	return BFME_STREAK_VB(this);
 }
