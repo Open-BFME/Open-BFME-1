@@ -15,21 +15,21 @@ public:
 	static const FieldParse *getFieldParse(void);
 };
 
-extern const FieldParse g_bfme5FieldsA[];
+// Both builders add the same UpgradeMuxData field table at VA 0x010898A0.
+extern const FieldParse g_bfmeBaseTableABF[];
 extern const FieldParse g_bfme5FieldsB[];
-extern const FieldParse g_bfme5FieldsC[];
 extern const FieldParse g_bfme5FieldsD[];
 
 void __cdecl bfme5BuildFieldParseA(MultiIniFieldParse *p)
 {
-	p->add(g_bfme5FieldsA, 0x58);
+	p->add(g_bfmeBaseTableABF, 0x58);
 	p->add(DieMuxData::getFieldParse(), 0x2c);
 	p->add(g_bfme5FieldsB, 0);
 }
 
 void __cdecl bfme5BuildFieldParseB(MultiIniFieldParse *p)
 {
-	p->add(g_bfme5FieldsC, 0x14);
+	p->add(g_bfmeBaseTableABF, 0x14);
 	p->add(DieMuxData::getFieldParse(), 0x7c);
 	p->add(g_bfme5FieldsD, 0);
 }
