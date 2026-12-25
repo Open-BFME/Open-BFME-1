@@ -1,10 +1,12 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /O2 /Igame/Libraries/Source/WWVegas/WWMath
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /O2 /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWMath
+// stlport
 // RVA 0x00405E80: initial incremental zone-building pass.
 // Named scheduler at 0x00408AD0 calls via ILT 0x0002FF9F with
 // (map, bounds, startPercent, endPercent); ret16 confirms the ABI.
 // Retail witnesses 16-byte cells, 0x228-byte blocks, three 24000-entry
 // zone tables, and the manager map at +0x235FC.
 #include "region.h"
+#include <map>
 
 typedef unsigned char Byte;
 typedef unsigned short UShort;
@@ -26,34 +28,11 @@ struct Rva00405E80ZoneBlock
 	char opaque225[3];
 };
 
-struct Rva00405E80TreeNode
-{
-	int color;
-	Rva00405E80TreeNode *parent;
-	Rva00405E80TreeNode *left;
-	Rva00405E80TreeNode *right;
-};
-
-class Rva00405E80Tree
-{
-public:
-	Rva00405E80TreeNode *header;
-	int size;
-
-	void eraseNodes(Rva00405E80TreeNode *node);
-
-	__forceinline void clear()
-	{
-		if (size != 0)
-		{
-			eraseNodes(header->parent);
-			header->left = header;
-			header->parent = 0;
-			header->right = header;
-			size = 0;
-		}
-	}
-};
+// The pending-cell table is an STLport int map: the pass clears it inline and
+// the node eraser 0x004041B0 frees 0x34-byte nodes, so the payload is 32 plain
+// bytes. The payload keeps the name the eraser's ledger row uses.
+struct Gen_t_004041b0_p32pod { int a[8]; };
+typedef _STL::map<int, Gen_t_004041b0_p32pod> Rva00405E80Tree;
 
 class Rva00405E80DebugReport
 {
@@ -116,7 +95,7 @@ private:
 	unsigned maxZone;
 	char opaque2329C[0x360];
 	Rva00405E80Tree pendingCells;
-	char opaque23604[0x24];
+	char opaque23608[0x20];
 	Rva00405E80ZoneBlock **zoneBlocks;
 
     static __forceinline bool compatible(const PathfindCell &a, const PathfindCell &b)
@@ -215,7 +194,3 @@ void PathfindZoneManager::method00405E80(PathfindCell **map,
 		}
 	}
 }
-
-// The callees below have a byte-matched retail body under another name;
-// each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:?eraseNodes@Rva00405E80Tree@@QAEXPAURva00405E80TreeNode@@@Z=?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@@Z")

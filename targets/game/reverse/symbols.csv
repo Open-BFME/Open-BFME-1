@@ -82093,7 +82093,6 @@ name,address,notes
 ?erase@UnsignedPairTreeEraseShim@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBGE@_STL@@@2@@Z,0x007612D0,_STL unsigned pair tree incremental-link thunk target through a TU-local forwarding shim
 ?erase@W3DProjectileStreamResources@@QAEXPAX0@Z,0x00007A45,ILT thunk for the resources clear the W3DProjectileStreamDraw ctor at 0x00369FD0 performs (body 0x001D2940)
 ?erase@WindowVideoHashtableEraseShim@_STL@@QAEXPBX@Z,0x00498A90,_STL hashtable erase GameWindowVideo incremental-link thunk target through a TU-local forwarding shim
-?eraseNodes@Rva00405E80Tree@@QAEXPAURva00405E80TreeNode@@@Z,0x004041B0,Address-scoped tree eraser ABI; retail recurses via ILT 0x1B9B9 on right child +0xC then left +8 and frees 0x34-byte nodes; ret4
 ?eraseSubtree@Rva00605820Tree@@QAEXPAURva00605820Node@@@Z,0x000082D3,route=0x00605820; retail605836 recurses on node+C with same ECX; canonical STLport _M_erase confirms right recursion
 ?eraseViaThunk@Rva00124FC0RbTree@@QAEXPAURva00124FC0RbTreeNode@@@Z,0x000296E0,ILT thunk back to the 0x00124FC0 red-black-tree erase body
 ?errorCallback@BuddyThreadClass@@QAEXPAVGPConnection@@PAUGPErrorArg@@@Z,0x0000BEE2
