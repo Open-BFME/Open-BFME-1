@@ -1,13 +1,7 @@
-// Open-BFME5 conversions.
-
-extern "C" unsigned int __cdecl strlen(const char *text);
-
-class BfmeStrVSF
-{
-public:
-	void bfmeSetVSF(const char *text, int length);
-	char *m_bfme00;
-};
+// cl: /O2 /MD /Igame/Libraries/Source/WWVegas/WWLib
+// stlport
+#include "ascii_string.h"
+#include <string.h>
 
 struct BfmeInfoVSF
 {
@@ -16,13 +10,12 @@ struct BfmeInfoVSF
 	const char *m_bfme08;
 };
 
-// Retail 0x012ED4E9 (byte, set to 1 by bfmeApplyVSF) and 0x012ED4EC (4-byte
-// string object) are zero at rest and nothing else in the tree defines them, so
-// this TU owns both. The 12-byte object at 0x012ED4F0 is owned by
-// StaticInit/Rva012ED4F0Global.cpp and stays a declaration here.
+// The four-byte globals at VA 0x012ED4EC and 0x012ED4F0 are AsciiString
+// objects. Retail's 0x00C6A8F0 constructs the first and registers its
+// cleanup. The neighboring initializer owns the second object.
 extern "C" char g_bfmeFlagVSF = 0;
-extern "C" BfmeStrVSF g_bfmeNameVSF = { 0 };
-extern "C" BfmeStrVSF g_bfmeHostVSF;
+extern "C" { AsciiString g_bfmeNameVSF; }
+extern "C" AsciiString g_bfmeHostVSF;
 
 int bfmeApplyVSF(const BfmeInfoVSF *info)
 {
@@ -35,14 +28,14 @@ int bfmeApplyVSF(const BfmeInfoVSF *info)
 	else
 		length = 0;
 
-	g_bfmeNameVSF.bfmeSetVSF(info->m_bfme04, length);
+	g_bfmeNameVSF.StringBase<char>::set(info->m_bfme04, length);
 
 	if (info->m_bfme08 != 0)
 		length = strlen(info->m_bfme08);
 	else
 		length = 0;
 
-	g_bfmeHostVSF.bfmeSetVSF(info->m_bfme08, length);
+	g_bfmeHostVSF.StringBase<char>::set(info->m_bfme08, length);
 
 	return 1;
 }
