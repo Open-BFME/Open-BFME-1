@@ -136,3 +136,8 @@ advanceZone:
 	if (m_currentZone >= 0)
 		++m_currentZone;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeCollapseZones@PathfindZoneManager@@QAEXPAPAVPathfindCell@@ABUIRegion2D@@_N@Z=?bfmeCollapseZones@PathfindZoneManager@@QAEXPAPAUPathfindCell@@ABUIRegion2D@@_N@Z")
+#pragma comment(linker, "/alternatename:?method00404B10@PathfindZoneManager@@QAEXPAPAVPathfindCell@@PAVPathfindLayer@@ABUIRegion2D@@HH@Z=?bfmeBuildProfileZones@PathfindZoneManager@@QAEXPAPAUBfmeZoneCell@@PAUBfmeZoneLayer@@ABUBfmeZoneRegion@@HH@Z")

@@ -53,3 +53,11 @@ void bfmeGo1240(BfmeA1240 *a)
 	if (!((unsigned char)(v->m_bfme04 >> 30) & 1))
 		v->bfmeV1240A();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeF1240@BfmeE1240@@QAEMXZ=?toNumber@AptValue@@QAEMXZ")
+#pragma comment(linker, "/alternatename:?bfmeVal1240@BfmeE1240@@QAEHXZ=?toInteger@AptValue@@QBEHXZ")
+#pragma comment(linker, "/alternatename:_bfmeMake1240=?Create@AptInteger@@SAPAV1@H@Z")
+#pragma comment(linker, "/alternatename:_bfmeMakeF1240=?Rva008A4EA0MakeFloat@@YAPAVAptValue@@M@Z")
+#pragma comment(linker, "/alternatename:_bfmeQuery1240=?AptGetSwfVersion@@YAIXZ")

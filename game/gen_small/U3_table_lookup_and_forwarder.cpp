@@ -72,3 +72,7 @@ void *Rva00065F30Table::lookup(Int index, Real value, Int unused)
 
 	return entry->m_below;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?createEx@Rva0005FA90Factory@@AAEPAXPAX00000@Z=?CreateEx@CImage@ATL@@QAEHHHHKPBKK@Z")

@@ -134,3 +134,9 @@ void BfmeThingVJO::bfmeGoVJO(int id)
 	m_bfme1c->bfmeD44VJO(id);
 	((Gen_007e86c0 *)&msg)->m();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeInitVJO@BfmeMsgVJO@@QAEXPADH@Z=??0BfmeC994@@QAE@PADH@Z")
+#pragma comment(linker, "/alternatename:?bfmeReportVJO@@YAPAVBfmeRVJO@@XZ=?Rva007EB810Get@@YAPAURva007EB810Diag@@XZ")
+#pragma comment(linker, "/alternatename:?bfmeResetVJO@BfmeCVJO@@QAEXPAVBfmeXVJO@@@Z=?Rva008014F0ResetHpState@@YGXPAVRva008022A0Owner@@@Z")

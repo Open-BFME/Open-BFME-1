@@ -96,3 +96,8 @@ void BaseHeightMapRenderObjClass::allocateScorchBuffers(void)
 	m_curNumScorchVertices = 0;
 	m_curNumScorchIndices = 0;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0DX8IndexBufferClass@@QAE@GW4UsageType@0@@Z=??0DX8IndexBufferClass@@QAE@IW4UsageType@0@@Z")
+#pragma comment(linker, "/alternatename:??0Rva006D65B0ScorchHandle@@QAE@W4MipCountType@@@Z=?bfmeGoBNH@BfmeThingBNH@@QAEPAV1@PAX@Z")

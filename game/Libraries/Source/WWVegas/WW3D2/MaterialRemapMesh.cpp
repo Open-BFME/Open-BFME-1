@@ -177,3 +177,10 @@ void MaterialRemapperClass::Remap_Mesh(const MeshMatDescClass *src, MeshMatDescC
   }
  }
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?Get_Single_Texture@MeshMatDescClass@@QBE?AVBfmeHandleCX@@HH@Z=?bfmeGet@Gen_0092C9D0@@QBE?AVBfmeHandleCX@@HH@Z")
+#pragma comment(linker, "/alternatename:?Get_Texture@MeshMatDescClass@@QBE?AVBfmeHandleCX@@HHH@Z=?bfmeGet@Gen_00929A20@@QBE?AVBfmeHandleCX@@HHH@Z")
+#pragma comment(linker, "/alternatename:?Set_Single_Texture@MeshMatDescClass@@QAEXABVBfmeHandleCX@@HH@Z=?bfmeSetVGT@BfmeMeshVGT@@QAEXPAPAVBfmeTexVGS@@HH@Z")
+#pragma comment(linker, "/alternatename:?Set_Texture@MeshMatDescClass@@QAEXHABVBfmeHandleCX@@HH@Z=?bfmeSetVGR@BfmeMeshVGR@@QAEXHPAPAVBfmeTexVGR@@HH@Z")

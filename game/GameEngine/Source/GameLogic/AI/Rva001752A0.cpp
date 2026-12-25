@@ -223,3 +223,11 @@ found:
     *destination = candidate;
     return true;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?b_000fb930@@YAXXZ=?normalize@Coord3D@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?b_003eac80@@YAXXZ=?adjustToPossibleDestination@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@PAUCoord3D@@@Z")
+#pragma comment(linker, "/alternatename:?b_003edf90@@YAXXZ=?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z")
+#pragma comment(linker, "/alternatename:?b_003f5e20@@YAXXZ=?rva003F5E20@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@PAVWeapon@@_N@Z")
+#pragma comment(linker, "/alternatename:?getLayerForDestination@Rva001A7C20TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z=?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")

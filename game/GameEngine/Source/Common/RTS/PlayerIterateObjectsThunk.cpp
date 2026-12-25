@@ -27,3 +27,7 @@ void Player::iterateObjects( ObjectIterateFunc func, void *userData ) const
 {
 	((const PlayerIterateObjectsShim *)this)->iterateObjects(func, userData);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?iterateObjects@PlayerIterateObjectsShim@@QBEXP6AXPAVObject@@PAX@Z1@Z=?iterateObjects@Player@@QBEHP6AXPAVObject@@PAX@Z1@Z")

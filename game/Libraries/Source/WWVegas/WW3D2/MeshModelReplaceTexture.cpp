@@ -198,3 +198,10 @@ void MeshClass::Replace_VertexMaterial(VertexMaterialClass *vmat,VertexMaterialC
 // ?forceMeshModelReplaceTexture@@YAPAXXZ absent-from-retail
 // Emits the pick-any body above for the link.
 void *forceMeshModelReplaceTexture() { void (MeshModelClass::*f)(const BfmeHandleCX &, const BfmeHandleCX &) = &MeshModelClass::Replace_Texture; return *(void **)&f; }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?Get_Single_Texture@MeshModelClass@@QBE?AVBfmeHandleCX@@HH@Z=?bfmeGoBUZA@BfmeThingBUZA@@QBE?AUBfmeHandleUZA@@HH@Z")
+#pragma comment(linker, "/alternatename:?Get_Texture@MeshModelClass@@QBE?AVBfmeHandleCX@@HHH@Z=?bfmeGet@Gen_0092F070@@QBE?AVBfmeHandleCX@@HHH@Z")
+#pragma comment(linker, "/alternatename:?Set_Single_Texture@MeshMatDescClass@@QAEXABVBfmeHandleCX@@HH@Z=?bfmeSetVGT@BfmeMeshVGT@@QAEXPAPAVBfmeTexVGS@@HH@Z")
+#pragma comment(linker, "/alternatename:?Set_Texture@MeshMatDescClass@@QAEXHABVBfmeHandleCX@@HH@Z=?bfmeSetVGR@BfmeMeshVGR@@QAEXHPAPAVBfmeTexVGR@@HH@Z")

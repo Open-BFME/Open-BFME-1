@@ -121,3 +121,8 @@ void BfmeNodeEAT::bfmeSwapEAT(BfmeNodeEAT *other)
 }
 
 } // namespace Rva0035E510
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeSwapAEAT@BfmeSubAEAT@Rva0035E510@@QAEXPAV12@@Z=?swap@Rva00356830Blk@@QAEXAAV1@@Z")
+#pragma comment(linker, "/alternatename:?bfmeSwapBEAT@BfmeSubBEAT@Rva0035E510@@QAEXPAV12@@Z=?swap@Rva003569D0Blk@@QAEXAAV1@@Z")

@@ -68,3 +68,7 @@ typedef _STL::pair<const WeaponSetFlags, const WeaponTemplateSet *> WeaponTempla
 typedef SparseMatchFinder<WeaponTemplateSet, WeaponSetFlags>::MapHelper WeaponTemplateSetMapHelper;
 typedef _STL::_Rb_tree<const WeaponSetFlags, WeaponTemplateSetPair, _STL::_Select1st<WeaponTemplateSetPair>, WeaponTemplateSetMapHelper, _STL::allocator<WeaponTemplateSetPair> > WeaponTemplateSetTree;
 template _STL::_Rb_tree_node<WeaponTemplateSetPair> *WeaponTemplateSetTree::_M_find<WeaponSetFlags>(const WeaponSetFlags &) const;
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?find@WeaponTemplateBitFlagsFindShim@_STL@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@@2@ABV?$BitFlags@$0BB@@@@Z=??$_M_find@V?$BitFlags@$0L@@@@?$_Rb_tree@$$CBV?$BitFlags@$0L@@@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@U?$_Select1st@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@@3@UMapHelper@?$SparseMatchFinder@VArmorTemplateSet@@V?$BitFlags@$0L@@@@@V?$allocator@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@@1@ABV?$BitFlags@$0L@@@@Z")

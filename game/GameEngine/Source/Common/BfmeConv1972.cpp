@@ -91,3 +91,9 @@ void BfmeHostESI::bfmeApplyESI(BfmeDictESI *dict)
 
 	m_bfme1cESI->bfmeSink17ESI(pid);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeGetESI@BfmeDictESI@@QAEPAXPBDPAX@Z=?bfmeGoRF@BfmeThingRF@@QAEPAXPAX0@Z")
+#pragma comment(linker, "/alternatename:?bfmeLogGetESI@@YAPAVBfmeLogESI@@XZ=?Rva007EB810Get@@YAPAURva007EB810Diag@@XZ")
+#pragma comment(linker, "/alternatename:?bfmeSetESI@BfmeStateESI@@QAEXH@Z=?Rva008014F0ResetHpState@@YGXPAVRva008022A0Owner@@@Z")

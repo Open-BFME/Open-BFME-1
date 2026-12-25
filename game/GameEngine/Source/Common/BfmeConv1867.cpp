@@ -37,3 +37,9 @@ void BfmeOwnerYX::bfmeCleanupYX()
 	if (m_bfmeArrayYX != 0)
 		delete [] m_bfmeArrayYX;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeShutdownYX@BfmeOwnerYX@@QAEXXZ=?Rva00958570_Flush_Buffered_Frames@FrameGrabClass@@IAEXXZ")
+#pragma comment(linker, "/alternatename:_bfmeFreeAYX@4=?ji_00afd504@@YAXXZ")
+#pragma comment(linker, "/alternatename:_bfmeFreeBYX@4=?ji_00afd510@@YAXXZ")

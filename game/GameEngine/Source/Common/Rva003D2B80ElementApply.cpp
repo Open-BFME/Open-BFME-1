@@ -108,3 +108,8 @@ void Rva003D2E00ElementCall::apply(const Rva003D2E00Region *)
 	(m_children[2]->*update.member)(m_children[3], m_children[0], m_children[1]);
 	(m_children[3]->*update.member)(m_children[2], m_children[1], m_children[0]);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??2Rva003D2B80Child@@SAPAXI@Z=??2@YAPAXI@Z")
+#pragma comment(linker, "/alternatename:?rva003D2B80ReleaseRaw@@YAXXZ=??3@YAXPAX@Z")

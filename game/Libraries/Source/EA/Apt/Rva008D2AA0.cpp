@@ -28,3 +28,7 @@ int Rva89A6E0Derived::rva008D2AA0(int, int key)
             reinterpret_cast<char *>(g_Va013387D8) + 8)->*lookup.member)(key);
     return result;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_0089cef0@@YAXXZ=?bfmeFind1024@BfmeTab1024@@QAEHH@Z")

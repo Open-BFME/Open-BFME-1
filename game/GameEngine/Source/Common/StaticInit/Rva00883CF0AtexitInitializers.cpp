@@ -49,3 +49,8 @@ void Rva00C6D8A0Initialize() { atexit(b_00c70c90); }
 void Rva00C6DBA0Initialize() { atexit(b_00c70e70); }
 void Rva00C6DBE0Initialize() { atexit(bfmeForward_00C70E80); }
 void Rva00C6E140Initialize() { atexit(bfmeGoECF); }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?b_00883cc0@@YAXXZ=?rva00883c0@Rva008838F0Owner@@SAXXZ")
+#pragma comment(linker, "/alternatename:?b_00c70c90@@YAXXZ=?bfmeForward@Gen_00C70C90@@QAEXXZ")

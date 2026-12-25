@@ -20,3 +20,7 @@ void Rva000287C7FactoryCtorThunk::operator()()
 {
 	((Rva000287C7FactoryCtorTarget *)this)->construct();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?construct@Rva000287C7FactoryCtorTarget@@QAEXXZ=??0BattlePlanUpdateModuleData@@QAE@XZ")

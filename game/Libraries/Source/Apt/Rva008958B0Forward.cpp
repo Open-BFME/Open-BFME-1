@@ -17,3 +17,7 @@ void Rva008958B0::invoke(const void *key)
     native.entry = d_00895790;
     (this->*native.member)(key, 1, 3, 2);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_00895790@@YAXXZ=?rva00895790@Gen_uw_00893e70@@QAEXABVBfmeStrVKI@@HHH@Z")

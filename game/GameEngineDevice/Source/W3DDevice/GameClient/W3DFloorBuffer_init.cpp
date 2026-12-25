@@ -235,3 +235,9 @@ void W3DFloorBuffer::init(void)
 
 	m_2a = 1;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0W3DRadarResetSurface@@QAE@PAVSurfaceResource@@@Z=??0BfmeThingDC@@QAE@PAUBfmeItemDC@@@Z")
+#pragma comment(linker, "/alternatename:?Rva008FCE00SurfaceOperation@@YAXXZ=?DrawPixel@SurfaceClass@@QAEXIII@Z")
+#pragma comment(linker, "/alternatename:?init@Rva006D6050@@QAEXHHHHHH@Z=?init@Rva006D6050@@QAEXIIIIII@Z")

@@ -172,3 +172,8 @@ public:
 extern class Rva006092D0State *g_rva012F7048LivingWorld;
 
 void Rva002F0930() { reinterpret_cast<Glo00EF7048 *>(g_rva012F7048LivingWorld)->slot( 1 ); }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?h000EF060@Glo00EED810@@QAEXH@Z=?findTeamByID@TeamFactory@@QAEPAVTeam@@I@Z")
+#pragma comment(linker, "/alternatename:?h0046B2B0@Glo00EF19E8@@QAEXH@Z=?bfmeClose1183@BfmeW1183@@QAE_NI@Z")

@@ -23,3 +23,7 @@ void Object::setStatus(BitFlags<45> flags, bool value)
 {
     ((ObjectSetStatusShim *)this)->set(flags, value);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?set@ObjectSetStatusShim@@QAEXV?$BitFlags@$0CN@@@_N@Z=?parse@Rva0019A470Owner@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@H@Z")

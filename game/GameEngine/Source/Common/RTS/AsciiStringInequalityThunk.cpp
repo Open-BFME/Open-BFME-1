@@ -17,3 +17,7 @@ inline __declspec(noinline) bool operator<(const AsciiString &a, const AsciiStri
 // ?forceAsciiStringLess@@YA_NABVAsciiString@@0@Z absent-from-retail
 // Emits the pick-any body above for the link.
 bool forceAsciiStringLess(const AsciiString &a, const AsciiString &b) { return a < b; }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?less@AsciiStringLessShim@@SA_NABVAsciiString@@0@Z=??$?MDV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0@Z")

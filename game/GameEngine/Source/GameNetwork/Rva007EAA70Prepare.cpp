@@ -133,3 +133,9 @@ void Rva007EAB40Owner::prepare()
 	((Rva007EAServiceList *)this)->add((Rva00803080 *)svc);
 	m_29C = Rva007FCF80(m_04);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?Gen007F0130@@YAPAXI@Z=??2Gen007F0130@@SAPAXI@Z")
+#pragma comment(linker, "/alternatename:?Rva007FBC00@@YAIXZ=?m@Gen_007fbc00@@QAEIXZ")
+#pragma comment(linker, "/alternatename:?Rva007FD060@@YAIXZ=?m@Gen_007fd060@@QAEIXZ")

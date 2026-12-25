@@ -89,3 +89,9 @@ void Rva002E2970Host::applyNameFlags(XmlNameSlotList *xml)
 	}
 	xml->rva0035EE70();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?count@XmlNameSlotList@@QAEHXZ=?m@Gen_0035ef50@@QAEHXZ")
+#pragma comment(linker, "/alternatename:?nameAt@XmlNameSlotList@@QAEPBDH@Z=?get@Rva0035EF90@@QAEPAXH@Z")
+#pragma comment(linker, "/alternatename:?tagAt@XmlNameSlotList@@QAEPBDH@Z=?get@Rva0035EF60@@QAEPAXH@Z")

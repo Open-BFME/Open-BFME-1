@@ -156,3 +156,7 @@ void W3DDisplay::setShroudLevel(int x, int y, CellShroudStatus setting)
 		}
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?getTaintLevelByte006e@BfmeTaintManager@@QAEEHH@Z=?m@Gen_00880e50@@QAEXXZ")

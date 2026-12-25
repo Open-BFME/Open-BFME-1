@@ -50,3 +50,8 @@ void BfmeOwnerZX::bfmeWalkZX(void *a, void *b)
 		node = next;
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeForwardZX@BfmeSubZX@@QAEXH@Z=?getShroudedStatus@PartitionData@@QAE?AW4ObjectShroudStatus@@H@Z")
+#pragma comment(linker, "/alternatename:?bfmeGoZX@BfmeSubZX@@QAEXXZ=?bfmeGoCDE@BfmeThingCDE@@QAEXXZ")

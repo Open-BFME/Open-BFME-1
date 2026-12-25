@@ -128,3 +128,7 @@ void AptActionInterpreter::_FunctionRva008C6FA0(
 	if (!result->GetMaxRefCountHit())
 		result->AddRef();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_008a4cd0@@YAXXZ=?Rva008A4EA0MakeFloat@@YAPAVAptValue@@M@Z")

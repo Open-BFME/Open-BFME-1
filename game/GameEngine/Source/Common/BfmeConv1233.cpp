@@ -81,3 +81,8 @@ void *bfmeVisit1233(BfmeN1233 *a, int n)
 	}
 	return g_bfmeFallbackDB;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeName1233@BfmeE1233@@QAEXPAUBfmeStr1233@@@Z=?getName@Rva8CD130Value@@QAEXPAVRva8CD130String@@@Z")
+#pragma comment(linker, "/alternatename:_bfmeReport1233=?ji_009f7d80@@YAXXZ")

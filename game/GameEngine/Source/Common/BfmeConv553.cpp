@@ -199,3 +199,7 @@ void BfmeThingBXF::bfmeGoBXF()
 	call.function = &d_0041a2e0;
 	(this->*call.method)(0);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_0041a2e0@@YAXXZ=?flash@Rva0041A2E0@@QAEXPBURGBColor@@@Z")

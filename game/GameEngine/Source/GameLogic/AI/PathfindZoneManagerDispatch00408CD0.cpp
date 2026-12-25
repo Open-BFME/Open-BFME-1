@@ -86,3 +86,8 @@ void PathfindZoneManager::dispatch00408CD0(PathfindCell** map,
     if (state4 >= 0)
         ++state4;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeCollapseZones@PathfindZoneManager@@QAEXPAPAVPathfindCell@@ABUIRegion2D@@_N@Z=?bfmeCollapseZones@PathfindZoneManager@@QAEXPAPAUPathfindCell@@ABUIRegion2D@@_N@Z")
+#pragma comment(linker, "/alternatename:?phase00404B10@PathfindZoneManager@@AAEXPAPAVPathfindCell@@PAVPathfindLayer@@ABUIRegion2D@@HH@Z=?bfmeBuildProfileZones@PathfindZoneManager@@QAEXPAPAUBfmeZoneCell@@PAUBfmeZoneLayer@@ABUBfmeZoneRegion@@HH@Z")

@@ -14,3 +14,7 @@ void j_0000fd1c(GameWindow *window, bool flag)
 {
     RefreshGameListBoxShim::run(window, flag);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?run@RefreshGameListBoxShim@@SAXPAVGameWindow@@_N@Z=?RefreshGameListBox@@YAXPAVGameWindow@@_N@Z")

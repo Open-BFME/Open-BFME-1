@@ -142,3 +142,8 @@ void __stdcall bfmeSetupPair_007F2720(BfmeSetupRecord *record, int second)
 	record->bfmeWrite("TXN", value);
 	record->bfmeWrite("sessionId", second);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeWrite@BfmeSetupRecord@@QAEXPBDH@Z=?addString@BfmeC994@@QAEXPBD0@Z")
+#pragma comment(linker, "/alternatename:?bfmeWriteAlt@BfmeSetupRecord@@QAEXPBDH@Z=?bfmeGoCIB@BfmeThingCIB@@QAEXPAX0@Z")

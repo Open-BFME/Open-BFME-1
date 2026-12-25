@@ -23,3 +23,10 @@ void releaseCodecState( CodecState **state )
 	freeCodecMemory( *state );
 	*state = 0;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?freeCodecMemory@@YAXPAX@Z=?Rva009A5980@@YAXPAX@Z")
+#pragma comment(linker, "/alternatename:?releaseCodecBuffer@@YAXPAPAX@Z=?Rva009A6EC0Release@@YAXPAPAX@Z")
+#pragma comment(linker, "/alternatename:?releaseCodecCallback@@YAXPAPAX@Z=?bfmeGoBZB@@YAXPAUBfmeHolderBZB@@@Z")
+#pragma comment(linker, "/alternatename:?releaseCodecMembers@@YAXPAUCodecState@@@Z=?bfmeFreeJT@@YAXPAVBfmeThingJT@@@Z")

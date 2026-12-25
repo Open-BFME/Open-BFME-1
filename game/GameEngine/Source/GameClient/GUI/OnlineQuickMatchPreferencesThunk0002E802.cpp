@@ -19,3 +19,7 @@ void Rva0002E802QuickMatchPreferences::forward()
 {
 	((Rva000AB6D0QuickMatchCtor *)this)->run();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?run@Rva000AB6D0QuickMatchCtor@@QAEXXZ=??0QuickMatchPreferences@@QAE@XZ")

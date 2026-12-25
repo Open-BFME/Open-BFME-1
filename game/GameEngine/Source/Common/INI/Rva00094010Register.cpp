@@ -58,3 +58,7 @@ void Rva00094010Register(INI *ini, const AsciiString &name,
 	static_cast<BfmeThingBPA *>(TheOptionGroupTarget)->bfmeGoBFA(&TheOptionGroupName,
 		(void *)&name, definition);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?getLineNum@INI@@QBEHXZ=?bfmeGoBCF@BfmeThingBCF@@QAEXXZ")

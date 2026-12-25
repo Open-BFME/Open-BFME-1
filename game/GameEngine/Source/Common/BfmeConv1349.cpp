@@ -97,3 +97,9 @@ void __stdcall bfmeGoVCC(BfmeThingVCC *p)
 	p->m_bfme14 = 0;
 	p->m_bfme18 = 0;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeAppendVCB@BfmeBufVCB@@QAEXPBD@Z=?append@Rva00800290Buffer@@QAEXPBD@Z")
+#pragma comment(linker, "/alternatename:?bfmeFreeVCC@@YAXPAXH@Z=??3Gen007F0170@@SAXPAX@Z")
+#pragma comment(linker, "/alternatename:?bfmeGetVCC@@YAPAVBfmeSinkVCC@@XZ=?bfmeGo929C@@YAPAXXZ")

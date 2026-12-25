@@ -227,3 +227,11 @@ void W3DRadar::drawEvents(Int pixelX, Int pixelY, Int width, Int height, Int unu
 		}
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?rva006C1C10@Glo012F4B98Type@@QAE?AVRva0058C2B0RefPtr@@XZ=?bfmeGoDULa@@YGPAXPAX@Z")
+#pragma comment(linker, "/alternatename:?rva006C1C40@Glo012F4B98Type@@QAE?AVRva0058C2B0RefPtr@@XZ=?bfmeGoDULb@@YGPAXPAX@Z")
+#pragma comment(linker, "/alternatename:?rva006C1C70@Glo012F4B98Type@@QAE?AVRva0058C2B0RefPtr@@XZ=?bfmeGoDULc@@YGPAXPAX@Z")
+#pragma comment(linker, "/alternatename:?rva006C1CA0@Glo012F4B98Type@@QAE?AVRva0058C2B0RefPtr@@XZ=?bfmeGoDULd@@YGPAXPAX@Z")
+#pragma comment(linker, "/alternatename:?rva006C1CD0@Glo012F4B98Type@@QAE?AVRva0058C2B0RefPtr@@XZ=?bfmeGoDULe@@YGPAXPAX@Z")

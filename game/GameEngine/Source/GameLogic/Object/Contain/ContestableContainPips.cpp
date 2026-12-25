@@ -50,3 +50,7 @@ Bool ContestableContain::getContainerPipsToShow(Int &numTotal, Int &numFull, Int
     }
     return ok;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?getContainerPipsToShow@OpenContain@@MBE_NAAH00000@Z=?getContainerPipsToShow@OpenContain@@UAE_NAAH00000@Z")

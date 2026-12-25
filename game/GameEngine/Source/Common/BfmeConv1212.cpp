@@ -35,3 +35,8 @@ void bfmeGo1212(int *a, void *b)
 	if (g->m_bfme04 && *a == 0)
 		g->bfmeStep1212C();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeStep1212C@BfmeG1212@@QAEXXZ=?rva008A30C0@Rva00899560Pool@@QAEXXZ")
+#pragma comment(linker, "/alternatename:_bfmeStep1212A=?rva008D0F10InvokeNamedMember@@YAXPAVRva008AE770Stack@@PAURva008D0F10Context@@@Z")

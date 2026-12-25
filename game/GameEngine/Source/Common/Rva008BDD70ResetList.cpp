@@ -152,3 +152,9 @@ void BfmeD1046::bfmeReset1046(int n)
 		entry = next;
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_0089cc80@@YAXXZ=?bfmeErase1279@BfmeLookup1279@@QAEXAAUBfmeKey1279@@@Z")
+#pragma comment(linker, "/alternatename:?d_0089cef0@@YAXXZ=?bfmeFind1024@BfmeTab1024@@QAEHH@Z")
+#pragma comment(linker, "/alternatename:?d_008a30c0@@YAXXZ=?rva008A30C0@Rva00899560Pool@@QAEXXZ")

@@ -233,3 +233,8 @@ Bool GiantBirdAIUpdate::chooseLocomotorSet(LocomotorSetType wst)
 {
 	return AIUpdateInterface::chooseLocomotorSet(wst);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?vectorLargeDeallocate@_STL@@YAXPAX@Z=??3@YAXPAX@Z")
+#pragma comment(linker, "/alternatename:?vectorSmallDeallocate@_STL@@YAXPAXI@Z=?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z")

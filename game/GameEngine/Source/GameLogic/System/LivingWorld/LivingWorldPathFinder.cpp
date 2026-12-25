@@ -50,3 +50,9 @@ bool BfmeObjHC::bfmeDoHC(void *a,void *b,void *out,int flag) {
     }
     return false;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?find003C5360@BfmeObjHC@@QAEPAUDistanceNode003C5990@@PAX0@Z=?Rva003C5360Find@@YGPAURva003C5360String@@PAURva003C5360Vector@@PAU1@@Z")
+#pragma comment(linker, "/alternatename:?trace003C5C10@BfmeObjHC@@QAEXPAUDistanceNode003C5990@@PAX@Z=?bfmeGoIC@@YGXPAUBfmeNodeIC@@PAVBfmeThingIC@@@Z")
+#pragma comment(linker, "/alternatename:?update@DistanceUpdate003C5990@@QAEXPAUDistanceNode003C5990@@H@Z=?update@DistanceUpdate003C5990@@QAEXPAUDistanceNode003C5990@@_N@Z")

@@ -72,3 +72,7 @@ char BfmeHostEY::bfmeLookupEY(void *key, BfmeVec2EY *size, BfmeVec2EY *origin)
 
 	return 1;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeFindEY@BfmeMapEY@@QBE?AVBfmeIterEY@@PAX@Z=??$find@I@?$_Rb_tree@IU?$pair@$$CBIURva0094CCF0Value@@@_STL@@U?$_Select1st@U?$pair@$$CBIURva0094CCF0Value@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIURva0094CCF0Value@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIURva0094CCF0Value@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIURva0094CCF0Value@@@_STL@@@2@@1@ABI@Z")

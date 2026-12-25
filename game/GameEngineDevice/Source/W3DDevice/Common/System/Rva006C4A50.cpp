@@ -233,3 +233,10 @@ void Rva006C4A50Owner::method(int x,int y,int w,int h,int color)
  if(at<bool>(0x1464)) ((Rva006C4A50Display*)TheDisplay)->slot90(0);
  at<bool>(0x146c)=false;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?drawEvents@Rva006C4A50Owner@@QAEXHHHHH@Z=?drawEvents@W3DRadar@@IAEXHHHHH@Z")
+#pragma comment(linker, "/alternatename:?fill@Rva006C4A50Display@@QAEXMMMMH@Z=?bfmeRunB@Bfme5Host@@QAEXHHHHH@Z")
+#pragma comment(linker, "/alternatename:?line@Rva006C4A50Display@@QAEXMMMMMH@Z=?bfmeRun@Gen_00479E00@@QAEXPAX00000@Z")
+#pragma comment(linker, "/alternatename:?renderObjectList@Rva006C4A50Owner@@QAEXPAXPAVW3DRadarResetTexture@@H@Z=?renderObjectListRva006C43F0@W3DRadar@@IAEXPBVRadarObject@@PAVW3DRadarResetTexture@@H@Z")

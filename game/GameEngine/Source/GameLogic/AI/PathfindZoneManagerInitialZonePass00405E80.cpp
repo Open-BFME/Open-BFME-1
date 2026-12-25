@@ -215,3 +215,7 @@ void PathfindZoneManager::method00405E80(PathfindCell **map,
 		}
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?eraseNodes@Rva00405E80Tree@@QAEXPAURva00405E80TreeNode@@@Z=?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@@Z")

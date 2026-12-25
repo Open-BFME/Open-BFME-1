@@ -45,3 +45,9 @@ void __stdcall bfmeListAllEBC(const BfmeStrEBC &a, const BfmeStrEBC &b, void *ou
 		TheArchiveFileSystem->bfmeListEBC(dir2, a, b, out, flag);
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0BfmeStrEBC@@QAE@PBD@Z=??0?$StringBase@D@@AAE@PBD@Z")
+#pragma comment(linker, "/alternatename:??1BfmeStrEBC@@QAE@XZ=??1AIUpdateModuleData@@UAE@XZ")
+#pragma comment(linker, "/alternatename:?bfmeListEBC@ArchiveFileSystem@@QAEXABVBfmeStrEBC@@00PAXH@Z=?getFileListInDirectory@ArchiveFileSystem@@QBEXABVAsciiString@@00AAV?$set@VAsciiString@@U?$less_than_nocase@VAsciiString@@@rts@@V?$allocator@VAsciiString@@@_STL@@@_STL@@_N@Z")

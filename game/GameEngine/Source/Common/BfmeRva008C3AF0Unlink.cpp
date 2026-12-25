@@ -140,3 +140,7 @@ void __cdecl bfmeClearHash3AF0(void)
 		++slot;
 	} while ((int)slot < (int)(void *)&Rva008AE770TheStack);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeStep1211C@BfmeG1211@@QAEXXZ=?rva008A30C0@Rva00899560Pool@@QAEXXZ")

@@ -43,3 +43,7 @@ void aptPopAfter008D1A50(Rva008D19C0Stack* stack, int arg)
 	if (((Rva8CD130IdleHook *)g_rva01337810GcRoots)->m_enabled && stack->m_count == 0)
 		(reinterpret_cast<Rva008D19C0Idle>(d_008a30c0))((Rva8CD130IdleHook *)g_rva01337810GcRoots);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_008a30c0@@YAXXZ=?rva008A30C0@Rva00899560Pool@@QAEXXZ")

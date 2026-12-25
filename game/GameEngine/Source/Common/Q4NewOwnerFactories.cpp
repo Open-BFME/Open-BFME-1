@@ -75,3 +75,18 @@ Q4_NEW_OWNER_FACTORY( Host005EDA90, Gen005EDB10, 0x30 )
 Q4_NEW_OWNER_FACTORY( Host005EDC00, Gen005EDC80, 0x28 )
 Q4_NEW_OWNER_FACTORY( Host005EDD60, Gen005EDDE0, 0x38 )
 Q4_NEW_OWNER_FACTORY( Host00931010, Gen00930E00, 0x38 )
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0Gen0035E3B0@@QAE@PAVHost0035E450@@@Z=??0ScriptList@@QAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??0Gen005EC600@@QAE@PAVHost005EC580@@@Z=??0Rva005EC600@@QAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??0Gen005EC870@@QAE@PAVHost005EC7F0@@@Z=??0Rva005EC870@@QAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??0Gen005ECCC0@@QAE@PAVHost005ECC40@@@Z=??0Rva005ECCC0@@QAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??0Gen005ED0D0@@QAE@PAVHost005ED050@@@Z=??0Rva005ED0D0@@QAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??0Gen005ED4E0@@QAE@PAVHost005ED460@@@Z=??0Rva005ED4E0@@QAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??0Gen005ED7D0@@QAE@PAVHost005ED750@@@Z=??0Rva005ED7D0@@QAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??0Gen005ED980@@QAE@PAVHost005ED900@@@Z=??0Rva005ED980@@QAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??0Gen005EDB10@@QAE@PAVHost005EDA90@@@Z=??0Rva005EDB10@@QAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??0Gen005EDC80@@QAE@PAVHost005EDC00@@@Z=??0Rva005EDC80@@QAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??0Gen005EDDE0@@QAE@PAVHost005EDD60@@@Z=??0Rva005EDDE0@@QAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??0Gen00930E00@@QAE@PAVHost00931010@@@Z=??0MaterialInfoClass@@QAE@ABV0@@Z")

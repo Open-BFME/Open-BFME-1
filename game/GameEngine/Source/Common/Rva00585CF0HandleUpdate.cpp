@@ -241,3 +241,8 @@ void BfmeHostYF::rva00585E90(BfmeHandleYF h)
 		o->m_bfme30YF = 4;
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?rva0046B2A0@Rva00579160Manager@@QAEIABVAsciiString@@@Z=?invoke@Rva0046B2A0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?rva0060D4C0@BfmeGameCW@@QAEXPAX@Z=?bfmeGoBQE@@YGXPAX@Z")

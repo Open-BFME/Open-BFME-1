@@ -30,3 +30,17 @@ void j_007f7960() { b_007f6c60(); }
 void j_00801c30() { b_00801570(); }
 void j_00801fa0() { b_00801600(); }
 void j_00802c90() { b_00802a10(); }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?b_000bab30@@YAXXZ=?parseAnim2DTemplate@INI@@SAXPAV1@PAX1PBX@Z")
+#pragma comment(linker, "/alternatename:?b_000bcd80@@YAXXZ=?parseScienceVector@INI@@SAXPAV1@PAX1PBX@Z")
+#pragma comment(linker, "/alternatename:?b_002c1150@@YAXXZ=??0Rva002C1150PickUpCrateState@@QAE@PAVStateMachine@@@Z")
+#pragma comment(linker, "/alternatename:?b_002c11e0@@YAXXZ=??0Rva002C11E0State@@QAE@PAX@Z")
+#pragma comment(linker, "/alternatename:?b_002c1250@@YAXXZ=?Rva002C1250@@YAPBDXZ")
+#pragma comment(linker, "/alternatename:?b_00439150@@YAXXZ=?parseFontDesc@GlobalLanguage@@SAXPAVINI@@PAX1PBX@Z")
+#pragma comment(linker, "/alternatename:?b_007f6ba0@@YAXXZ=?clear@Rva007F6BA0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?b_007f6c60@@YAXXZ=?clear@Rva007F6C60@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?b_00801570@@YAXXZ=?clear@Rva00801570@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?b_00801600@@YAXXZ=?clear@Rva00801600@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?b_00802a10@@YAXXZ=?clear@Rva00802A10@@QAEXXZ")

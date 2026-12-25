@@ -132,3 +132,8 @@ const FieldParse g_u4FieldParse0060CD80[] =
 	{ "EyeDecalBeamAnimObject", INI::parseAsciiString, 0, 0x10 },
 	{ 0, 0, 0, 0 }
 };
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0U4Made005EA530@@QAE@PAVU4Maker005EA530@@@Z=??0Rva005EA560@@QAE@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??0U4Thing0060CD80@@QAE@XZ=??0LivingWorldEyeTower@@QAE@XZ")

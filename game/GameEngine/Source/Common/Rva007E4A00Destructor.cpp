@@ -28,3 +28,8 @@ Rva007E4A00::~Rva007E4A00( void )
 	((Gen009A4D60_0081C330 *)this)->gen009A4D60();
 	((Gen009A4D60_0081C330 *)this)->gen0081C330();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?gen0081C330@Gen009A4D60_0081C330@@QAEXXZ=?m@Gen_0081c330@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?gen009A4D60@Gen009A4D60_0081C330@@QAEXXZ=?m@Gen_009a4d60@@QAEXXZ")

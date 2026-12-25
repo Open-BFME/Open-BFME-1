@@ -211,3 +211,7 @@ UpdateSleepTime StructureToppleUpdate::update( void )
 
 	return UPDATE_SLEEP_NONE;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?rva00132200@Rva00132200Target@@QAEXPBVMatrix3D@@@Z=?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z")

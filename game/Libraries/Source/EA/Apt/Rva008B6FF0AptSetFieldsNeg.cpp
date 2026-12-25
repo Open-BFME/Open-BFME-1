@@ -85,3 +85,9 @@ AptValue* aptSetFieldNeg008B7210(Rva008B6D70Obj* self, int argc)
 	self->refreshNeg(self->m_extra, self->m_rect, -self->m_context);
 	return Rva008B6D70MakeValue(0);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?Rva008B6D70MakeValue@@YAPAVAptValue@@H@Z=?Create@AptInteger@@SAPAV1@H@Z")
+#pragma comment(linker, "/alternatename:?refreshNeg@Rva008B6D70Obj@@QAEXPAX0H@Z=?apply@Rva8CB8C0Bounds@@QAEXPAURva8CB8C0BoundsBlock@@0H@Z")
+#pragma comment(linker, "/alternatename:?toInteger@AptValue@@QAEHXZ=?toInteger@AptValue@@QBEHXZ")

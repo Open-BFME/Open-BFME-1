@@ -252,3 +252,8 @@ void Network::RelayCommandsToCommandList(void)
 		}
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?beginPlayerLeave@BFMEConnectionManager@@QAEHE@Z=?processPlayerLeave@ConnectionManager@@QAE?AW4PlayerLeaveCode@@E@Z")
+#pragma comment(linker, "/alternatename:?clearLeaveRequestTime@BFMEConnectionManager@@QAEXXZ=?set@Rva00662E70@@QAEXXZ")

@@ -50,3 +50,8 @@ BfmeStrVSO BfmeSrcVSO::bfmeMakeVSO()
 	}
 	return accumulated;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??1BfmeStrVSO@@QAE@XZ=??1AIUpdateModuleData@@UAE@XZ")
+#pragma comment(linker, "/alternatename:?bfmeAssignVSO@BfmeStrVSO@@QAEXABV1@@Z=??4AudioEventRTS@@QAEAAV0@ABV0@@Z")

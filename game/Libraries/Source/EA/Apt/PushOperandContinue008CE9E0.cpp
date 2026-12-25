@@ -64,3 +64,7 @@ void pushOperandContinue008CE9E0(Rva8CEE00State *state,Rva8CEE00Cursor *cursor) 
  if(!((unsigned char)(value->m_flags>>30)&1)) value->addRef();
  rva8CDE50Continue(state,cursor);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??3Gen_uws16_00891a80@@SAXPAXI@Z=?ji_00891a80@@YAXXZ")

@@ -86,3 +86,12 @@ S4_CTOR_THEN_PUBLISH( 005F2D80, 0090F650, Gen0090F680, TheGen012F6D88 )
 S4_CTOR_THEN_PUBLISH( 005F36D0, 00912580, PointGroupClass, TheBfmeSecondManager )
 S4_CTOR_THEN_PUBLISH( 005F6590, 0090F650, Gen0090F680, TheGen012F6DFC )
 S4_CTOR_THEN_PUBLISH( 005F8540, 0091A730, StreakLineClass, g_rva005F7FA0Resource )
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0S4Made00912580@@QAE@XZ=??0PointGroupClass@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??0S4Made0091A730@@QAE@XZ=??0StreakLineClass@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?s4First005F2D80@@YAXXZ=?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$05$E?BUTTERFLY_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?BUTTERFLY_DRAW_MODULE_NAME@2@3QBDBVButterflyDrawModule@2@VButterflyDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")
+#pragma comment(linker, "/alternatename:?s4First005F36D0@@YAXXZ=?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$05@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")
+#pragma comment(linker, "/alternatename:?s4First005F6590@@YAXXZ=?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")
+#pragma comment(linker, "/alternatename:?s4First005F8540@@YAXXZ=?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")

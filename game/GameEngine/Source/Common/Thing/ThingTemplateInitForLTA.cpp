@@ -187,3 +187,7 @@ void ThingTemplate::initForLTA( const AsciiString &name )
 
 	m_records.clear();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??4Rva00147F10Record@@QAEAAU0@ABU0@@Z=?bfmeAssign@BfmeCopyElementA@@QAEPAU1@PAU1@@Z")

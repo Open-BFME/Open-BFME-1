@@ -162,3 +162,8 @@ NetCommandMsg *NetPacket::readGameMessage(UnsignedByte *packetData, Int &readOff
 
 	return (NetCommandMsg *)msg;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?readGameMessageArgumentFromPacket@NetPacket@@KAXW4GameMessageArgumentDataType@@PAVNetGameCommandMsg@@PAEAAHH@Z=?readGameMessageArgumentFromPacket@NetPacket@@KAXW4GameMessageArgumentDataType@@PAVNetGameCommandMsg@@PAEAAH@Z")
+#pragma comment(linker, "/alternatename:?setGameMessageType@NetGameCommandMsg@@QAEXH@Z=?m@Gen_00673730@@QAEXH@Z")

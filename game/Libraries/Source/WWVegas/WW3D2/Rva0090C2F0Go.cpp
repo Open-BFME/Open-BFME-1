@@ -82,3 +82,7 @@ void Rva0090C2F0Inner::go(int arg1, int arg2, int arg3, int arg4, int arg5, int 
 	m_28 = arg2;
 	m_30 = arg2;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_00904be0@@YAXXZ=?Rva00904BE0CreateTexture@@YAPAURva00904BE0Texture@@IIIIII@Z")

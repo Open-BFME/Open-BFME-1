@@ -120,3 +120,7 @@ Bool DynamicPortalBehaviour::IsEndPortalAboveWall(Coord3D *position) const
 
 	return TheAI->pathfinder()->bfmeGroundCellThreshold(&selected, FALSE);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?getMultiLogicalBonePosition@Object@@QBEHPBDHPAVCoord3D@@PAVMatrix3D@@_NH@Z=?getMultiLogicalBonePosition@Object@@QBEHPBDHPAUCoord3D@@PAVMatrix3D@@_NH@Z")

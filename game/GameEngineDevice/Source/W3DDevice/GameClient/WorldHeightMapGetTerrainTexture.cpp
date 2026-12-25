@@ -182,3 +182,7 @@ TerrainTextureRef WorldHeightMap::getTerrainTexture()
     }
     return m_terrainTex;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?update@Rva006D5390@@QAEHPAVWorldHeightMap@@@Z=?m@Gen_006d5390@@QAEHH@Z")

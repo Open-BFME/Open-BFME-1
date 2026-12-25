@@ -30,3 +30,7 @@ Rva00896060Owner::~Rva00896060Owner()
 		(this->*target.member)(arg);
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_00895d30@@YAXXZ=?bfmeSubmitEVA@Rva00893030Manager@@QAEXPAVBfmeStrVKI@@@Z")

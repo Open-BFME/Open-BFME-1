@@ -50,3 +50,7 @@ void _Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::_M_erase(_Rb_tree_node<Va
 typedef _STL::pair<const UnicodeString, bool> UnicodeStringBoolPair;
 typedef _STL::_Rb_tree<UnicodeString, UnicodeStringBoolPair, _STL::_Select1st<UnicodeStringBoolPair>, UnicodeStringLessThan, _STL::allocator<UnicodeStringBoolPair> > UnicodeStringTree;
 template void UnicodeStringTree::_M_erase(_STL::_Rb_tree_node<UnicodeStringBoolPair> *);
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?erase@UnicodeStringTreeEraseShim@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVUnicodeString@@_N@_STL@@@2@@Z=?_M_erase@?$_Rb_tree@VUnicodeString@@U?$pair@$$CBVUnicodeString@@_N@_STL@@U?$_Select1st@U?$pair@$$CBVUnicodeString@@_N@_STL@@@3@UUnicodeStringLessThan@@V?$allocator@U?$pair@$$CBVUnicodeString@@_N@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVUnicodeString@@_N@_STL@@@2@@Z")

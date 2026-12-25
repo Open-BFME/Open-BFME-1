@@ -17,3 +17,7 @@ int Rva006F8700Owner::rva006F8700(void *a, int b, void *c, void *p)
 		return (0);
 	return this->rva006F83F0(a, b, c, p);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?rva006F83F0@Rva006F8700Owner@@QAEHPAXH00@Z=?getModelVertices@W3DFloor@@IAEHPAUVertexFormatXYZNDUV1@@HABVMatrix3D@@PAVMeshClass@@@Z")

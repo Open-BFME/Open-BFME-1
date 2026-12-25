@@ -151,3 +151,8 @@ void AptPalantir::renderRadarViewBoxRva0079DEE0(){
  }
  renderer->render();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?render@RenderBuffer0079DEE0@@QAEXXZ=?render@Rva00934940Renderer@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?update@QuadrilateralInset0079D530@@QAEXXZ=?rva0079D530@AptPalantir@@QAEXXZ")

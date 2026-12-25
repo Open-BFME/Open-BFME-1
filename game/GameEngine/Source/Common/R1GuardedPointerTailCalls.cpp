@@ -230,3 +230,13 @@ void Rva005376D0::go() { if( m_mask & m_bits ) d_0083e8f0(); }
 // The callees below have a byte-matched retail body under another name;
 // each alias lands on the address the pin or row already records.
 #pragma comment(linker, "/alternatename:?d_003f9140@@YAXXZ=?classifyMap@Pathfinder@@IAEXXZ")
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_0083e8f0@@YAXXZ=?_M_throw_failure@ios_base@_STL@@IAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen003C7570@@QAEXXZ=?bfmeGo923F@BfmeThing923F@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen0060CF20@@QAEXXZ=?bfmeFlush@Gen_0060CF20@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen00663230@@QAEXXZ=?initTransport@ConnectionManager@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen006BA220@@QAEXXZ=?release@Gen0002857E@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen006DEB70@@QAEXXZ=?rva006DEB70@Rva006DED60RoadBuffer@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?handle@Gen0072F080@@QAEXXZ=?setDetail@TerrainTracksRenderObjClassSystem@@QAEXXZ")

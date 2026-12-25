@@ -50,3 +50,7 @@ void bfmeGo1217(BfmeA1217 *a, const unsigned char **b)
 			((void (__fastcall *)(BfmeG1217 *))d_008a30c0)(g);
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_008a30c0@@YAXXZ=?rva008A30C0@Rva00899560Pool@@QAEXXZ")

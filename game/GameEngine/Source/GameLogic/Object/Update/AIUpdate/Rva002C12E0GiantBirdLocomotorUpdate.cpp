@@ -177,3 +177,8 @@ int Rva002C12E0Owner::method002C12E0()
 	}
 	return UPDATE_SLEEP_NONE;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?helper002BD940@Rva002C12E0Owner@@QAEXXZ=?bfmeGo002BD940@Rva002BD940Owner@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?locoUpdate2@Rva002C12E0Locomotor@@QAEXPAX0@Z=?locoUpdate_moveTowardsAngle@Locomotor@@QAEXPAVObject@@M@Z")

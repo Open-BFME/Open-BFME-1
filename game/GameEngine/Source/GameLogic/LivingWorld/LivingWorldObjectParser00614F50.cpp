@@ -113,3 +113,10 @@ void parseLivingWorldObject00614F50( INI *ini )
 	if( !isOverride )
 		g_bfmeGameCW->m_nameMap[ nameKey ] = object;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0BfmeLivingWorldMapObject@@QAE@XZ=??0Rva00618630@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?getFieldParse@BfmeLivingWorldMapObject@@QAEPBUFieldParse@@XZ=?m@Gen_006185f0@@QAEIXZ")
+#pragma comment(linker, "/alternatename:?rva0060F620Clone@BfmeLivingWorldManager@@QAEPAVBfmeLivingWorldMapObject@@PAV2@@Z=?bfmeNewOverrideERG@BfmeCrateSystemERG@@QAEPAVBfmeCrateERG@@PAV2@@Z")
+#pragma comment(linker, "/alternatename:?rva006185E0@BfmeLivingWorldMapObject@@QAEXXZ=?Rva006185E0Noop@@YAXXZ")

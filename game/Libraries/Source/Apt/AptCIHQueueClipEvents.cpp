@@ -316,3 +316,8 @@ bool BfmeNodeDX::bfmeEmit1281(int mask, void *value, int flag)
 	}
 	return bQueued;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0Rva008D62F0Object@@QAE@PAXPAVRva8CE5C0Value@@H0@Z=?bfmeGo1055C@BfmeB1055@@QAEPAV1@HHHH@Z")
+#pragma comment(linker, "/alternatename:??0Rva8CE5C0Object@@QAE@PAXPAVRva8CE5C0Value@@H0@Z=?bfmeGo1055B@BfmeB1055@@QAEPAV1@HHHH@Z")

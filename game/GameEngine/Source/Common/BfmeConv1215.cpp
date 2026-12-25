@@ -65,3 +65,7 @@ void bfmeGo1215(BfmeA1215 *a, const unsigned char **b)
 	if (g->m_bfme04 && a->m_bfme00 == 0)
 		(reinterpret_cast<Rva008A30C0Idle>(d_008a30c0))(g);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_008a30c0@@YAXXZ=?rva008A30C0@Rva00899560Pool@@QAEXXZ")

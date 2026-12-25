@@ -58,3 +58,7 @@ Rva0006A980Range::Rva0006A980Range(const Rva0006A980Range &other)
 
 	m_value1C = m_value20 = m_value24 = m_value28 = 0;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?build@Rva0006A980Cursor@@QAEXPBU1@@Z=??0?$vector@UGen_t_00069cc0_p16cd@@V?$allocator@UGen_t_00069cc0_p16cd@@@_STL@@@_STL@@QAE@ABV01@@Z")

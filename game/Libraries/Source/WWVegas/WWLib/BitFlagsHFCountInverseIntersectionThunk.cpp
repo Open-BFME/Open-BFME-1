@@ -20,3 +20,7 @@ int BitFlags<Bits>::countInverseIntersection(const BitFlags<Bits> &other) const
 }
 
 template int BitFlags<117>::countInverseIntersection(const BitFlags<117> &) const;
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?run@BitFlagsHFCountInverseIntersectionShim@@QBEHABV1@@Z=?draw@DrawTransform00421830@@QAEXPAX@Z")

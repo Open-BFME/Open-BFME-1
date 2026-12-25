@@ -100,3 +100,8 @@ long BfmeThingTSA::bfmeGoTwoTSA()
 			&g_bfmeIidTSA);
 	return hr;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeDtorTRB@BfmeThingTRB@@QAEXXZ=?m@Gen_008dd8a0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeReportTSA@@YGXJPAVBfmeThingTSA@@PAUBfmeGuidTSA@@@Z=?_com_issue_errorex@@YGXJPAUIUnknown@@ABU_GUID@@@Z")

@@ -273,3 +273,7 @@ void BfmeHostEY::bfmeRefreshEY()
 	}
 	D3DXFilterTexture(((TextureBaseClass *)&m_result)->Peek_D3D_Base_Texture(), 0, ~0u, ~0u);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?clear@W3DRadarResetSurface@@QAEX_N@Z=?clear@W3DRadarResetSurface@@QAEXI@Z")

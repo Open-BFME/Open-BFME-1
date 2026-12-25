@@ -273,3 +273,10 @@ void W3DLaserDraw::doDrawModule(const Matrix3D* transformMtx)
 	if (++m_at28 >= m_textures.size()) m_at28=0;
 	return;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?apply@Rva0094F960@@QAEXABQAVTextureClass@@@Z=?invoke@Rva0094F960@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?apply@Rva0094F970@@QAEXM@Z=?invoke@Rva0094F970@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?apply@Rva0094FCF0@@QAEXMM@Z=?Set_Width@SegmentedLineClass@@QAEXMM@Z")
+#pragma comment(linker, "/alternatename:?update@Rva001048C0@@QAE_NPBMPAM@Z=?bfmeQueryBX@BfmeSubBX@@QAE_NPAH0@Z")

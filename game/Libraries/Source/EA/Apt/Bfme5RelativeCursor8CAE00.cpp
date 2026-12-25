@@ -27,3 +27,7 @@ void __cdecl bfmeAdvanceCursor8CAE00(int *target, BfmeCursor8CAE00 *cursor)
 	if (g_rva01337810GcRoots->m_count != 0 && *target == 0)
 		(reinterpret_cast<Rva8CAE00IdleHook>(d_008a30c0))(g_rva01337810GcRoots);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_008a30c0@@YAXXZ=?rva008A30C0@Rva00899560Pool@@QAEXXZ")

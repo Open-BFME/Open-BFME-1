@@ -234,3 +234,7 @@ failure:
 		reinterpret_cast<char *>(object->m_ai) + 0x20);
 	commands->aiIdle(CMD_FROM_AI);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?callAt0025DE10@Rva0025DE10Call@@QAEPAVUpgradeSink@@PAVObject@@@Z=?bfmeGoCRA@@YGPAVBfmeResCRA@@PAUBfmeThingCRA@@@Z")

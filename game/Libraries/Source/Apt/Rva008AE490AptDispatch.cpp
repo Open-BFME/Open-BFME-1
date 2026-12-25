@@ -168,3 +168,7 @@ int rva008AE490(void *context, int value)
 	}
 	return reinterpret_cast<int>(g_bfmeFallbackDB);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_008a18c0@@YAXXZ=?clear@Rva008A18C0Holder@@QAEXXZ")

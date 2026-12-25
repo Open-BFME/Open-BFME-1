@@ -49,3 +49,7 @@ void PointGroupClass::rva00917B10(Vector3 *point_loc, Vector4 *point_diffuse, fl
 	rva00916CD0(point_frame, active_points, unknown);
 	rva00912880(point_diffuse, active_points);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_009148c0@@YAXXZ=?rva009148C0@PointGroupClass@@QAEXPAVVector3@@PAMPAEH@Z")

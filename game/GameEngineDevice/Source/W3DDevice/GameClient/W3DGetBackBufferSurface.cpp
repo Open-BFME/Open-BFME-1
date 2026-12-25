@@ -106,3 +106,8 @@ void copySurfaceRects006e(W3DRadarResetSurface source, const BfmeRect *sourceRec
 		source.getSurface(), sourceRect, destination.getSurface(), destinationRect, mode);
 	++number_of_DX8_calls;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0W3DRadarResetSurface@@QAE@IIII@Z=??0SurfaceClass@@QAE@IIW4WW3DFormat@@W4_D3DPOOL@@@Z")
+#pragma comment(linker, "/alternatename:??0W3DRadarResetSurface@@QAE@PAVSurfaceResource@@@Z=??0BfmeThingDC@@QAE@PAUBfmeItemDC@@@Z")

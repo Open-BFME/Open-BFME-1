@@ -120,3 +120,8 @@ float U4Blend006095D0::blend( float lo, float hi, int t ) const
 {
 	return lo + ( hi - lo ) * m_curve.evaluate( t );
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0U4Base00094900@@QAE@ABV0@@Z=?m@Gen_00094900@@QAEPAXH@Z")
+#pragma comment(linker, "/alternatename:?release@U4Counted005F0D40@@QAEXXZ=?Release_Ref@TextureBaseClass@@QAEXXZ")

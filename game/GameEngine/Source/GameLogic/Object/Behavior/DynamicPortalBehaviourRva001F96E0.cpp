@@ -227,3 +227,7 @@ void DynamicPortalBehaviour::createWaypoints()
 		}
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0Rva001A2D50Node@@QAE@HVAsciiString@@PBVCoord3D@@000_NH0@Z=??0Waypoint@@QAE@HVAsciiString@@PBUCoord3D@@000_NH0@Z")

@@ -67,3 +67,7 @@ void Rva006F8F00Payload::perNode(void *destination_ib, void *destination_vb, int
 	m_numVertex += numVertex;
 	m_numPolygons += numIndex / 3;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?rva006F83F0@Rva006F8700Owner@@QAEHPAXH00@Z=?getModelVertices@W3DFloor@@IAEHPAUVertexFormatXYZNDUV1@@HABVMatrix3D@@PAVMeshClass@@@Z")

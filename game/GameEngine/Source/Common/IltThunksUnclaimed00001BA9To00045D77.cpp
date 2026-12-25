@@ -69,3 +69,27 @@ void j_0003c178() { b_00169f70(); }
 void j_0003dbbd() { b_00784b50(); }
 void j_00041010() { b_0059a680(); }
 void j_00045d77() { b_0059a6b0(); }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?b_00169f50@@YAXXZ=?isPositive@Rva00169F50@@QBEHXZ")
+#pragma comment(linker, "/alternatename:?b_00169f70@@YAXXZ=?get@Rva00169F70@@QBEHXZ")
+#pragma comment(linker, "/alternatename:?b_00169f80@@YAXXZ=?get@Rva00169F80@@QBEHXZ")
+#pragma comment(linker, "/alternatename:?b_00169f90@@YAXXZ=?get@Rva00169F90@@QBEEXZ")
+#pragma comment(linker, "/alternatename:?b_00169fa0@@YAXXZ=?get@Rva00169FA0@@QBEHXZ")
+#pragma comment(linker, "/alternatename:?b_00169fb0@@YAXXZ=?storeWord@Rva00169FB0@@QAEXI@Z")
+#pragma comment(linker, "/alternatename:?b_00169fc0@@YAXXZ=?get@Rva00169FC0@@QBEHXZ")
+#pragma comment(linker, "/alternatename:?b_00169fd0@@YAXXZ=?get@Rva00169FD0@@QBEHXZ")
+#pragma comment(linker, "/alternatename:?b_00169fe0@@YAXXZ=?get@Rva00169FE0@@QBEHXZ")
+#pragma comment(linker, "/alternatename:?b_00169ff0@@YAXXZ=?storeWord@Rva00169FF0@@QAEXI@Z")
+#pragma comment(linker, "/alternatename:?b_0016a000@@YAXXZ=?get@Rva0016A000@@QBEEXZ")
+#pragma comment(linker, "/alternatename:?b_0016a010@@YAXXZ=?get@Rva0016A010@@QBEPBVAudioEventRTS@@XZ")
+#pragma comment(linker, "/alternatename:?b_0016a020@@YAXXZ=?get@Rva0016A020@@QBEPBVAudioEventRTS@@XZ")
+#pragma comment(linker, "/alternatename:?b_0016a030@@YAXXZ=?get@Rva0016A030@@QBEPBVAudioEventRTS@@XZ")
+#pragma comment(linker, "/alternatename:?b_0059a670@@YAXXZ=?get@Rva0059A670@@SAIPBI@Z")
+#pragma comment(linker, "/alternatename:?b_0059a680@@YAXXZ=?get@Rva0059A680@@SAIPBI@Z")
+#pragma comment(linker, "/alternatename:?b_0059a6b0@@YAXXZ=?update@ButtonFlashTransition@@UAEXH@Z")
+#pragma comment(linker, "/alternatename:?b_006be420@@YAXXZ=?method@Rva006BE420@@UAE_NMM@Z")
+#pragma comment(linker, "/alternatename:?b_006be470@@YAXXZ=?method@Rva006BE470@@UAEXXZ")
+#pragma comment(linker, "/alternatename:?b_006be480@@YAXXZ=?method@Rva006BE480@@QBEMXZ")
+#pragma comment(linker, "/alternatename:?b_00784b50@@YAXXZ=??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVShellMenuSchemeImage@@@_STL@@U12@V?$allocator@U?$_List_node@PAVShellMenuSchemeImage@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@PAVShellMenuSchemeImage@@@_STL@@@1@PAU?$_List_node@PAVShellMenuSchemeImage@@@1@@Z")

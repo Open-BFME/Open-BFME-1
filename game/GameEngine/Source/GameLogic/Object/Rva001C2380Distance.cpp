@@ -159,3 +159,8 @@ Real Object::rva001c2380Distance(const Coord3D *position,
 		return 0.0f;
 	return closestDistance * closestDistance;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?pieceAt@BfmeGeometryInfo@@QBEPBUBfmeGeometryPiece@@H@Z=?bfmeAtE15@BfmeObjE15@@QAEPAUBfmeShapeE15@@H@Z")
+#pragma comment(linker, "/alternatename:?transformCenter@BfmeGeometryPiece@@QBEXPAUCoord3D@@M@Z=?bfmeApplyVNB@BfmeXformVNB@@QAEXPAUBfmeVecVNB@@M@Z")
