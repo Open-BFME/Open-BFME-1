@@ -26,7 +26,30 @@ public:
 	}
 };
 
-extern "C" void *bfmeVftableBG[];
+// The class's table at retail 0x01115C60: ten slots, ended by zero dwords. Each
+// slot names the link thunk it holds, by its ledger row.
+extern void j_0002259d();
+extern void j_00038997();
+extern void j_0002441a();
+extern void j_00025ced();
+extern void j_00037290();
+extern void j_00037df3();
+extern void j_00005b78();
+extern void j_00010069();
+extern void j_0002c25a();
+extern void j_00005498();
+extern "C" void *const bfmeVftableBG[] = {
+	reinterpret_cast<void *>(&j_0002259d),
+	reinterpret_cast<void *>(&j_00038997),
+	reinterpret_cast<void *>(&j_0002441a),
+	reinterpret_cast<void *>(&j_00025ced),
+	reinterpret_cast<void *>(&j_00037290),
+	reinterpret_cast<void *>(&j_00037df3),
+	reinterpret_cast<void *>(&j_00005b78),
+	reinterpret_cast<void *>(&j_00010069),
+	reinterpret_cast<void *>(&j_0002c25a),
+	reinterpret_cast<void *>(&j_00005498),
+};
 
 class BfmeNamedBG
 {
@@ -54,7 +77,7 @@ BfmeNamedBG::BfmeNamedBG(const AsciiStringBG &name)
 
 	m_bfmeBBG = 0;
 
-	m_bfmeVfptrBG = bfmeVftableBG;
+	m_bfmeVfptrBG = (void *)bfmeVftableBG;
 
 	m_bfmeCBG = 0;
 }
