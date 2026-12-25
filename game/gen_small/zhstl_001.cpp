@@ -31,9 +31,6 @@
 #include <utility>
 
 template class _STL::map<NameKeyType, VeterancyLevel>;
-template class _STL::map<const ThingTemplate *, Int>;
 template class _STL::map<UnsignedShort, Int>;
 template class _STL::hash_map<UnsignedInt, Relationship>;
 template class _STL::map<NameKeyType, Real>;
-template class _STL::vector<HorzLine>;
-template class _STL::vector<void *>;

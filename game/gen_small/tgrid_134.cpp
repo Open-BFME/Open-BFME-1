@@ -480,6 +480,12 @@ template class _STL::deque<Gen_t_00590820_p12cd >;
 struct Gen_t_00593270_p12cd { int a[3]; Gen_t_00593270_p12cd(); Gen_t_00593270_p12cd(const Gen_t_00593270_p12cd&); ~Gen_t_00593270_p12cd(); Gen_t_00593270_p12cd& operator=(const Gen_t_00593270_p12cd&); };
 bool operator==(const Gen_t_00593270_p12cd&, const Gen_t_00593270_p12cd&);
 bool operator<(const Gen_t_00593270_p12cd&, const Gen_t_00593270_p12cd&);
+// Declared, not instantiated: this unit would emit a copy that differs from
+// retail and is linked ahead of the matched one.
+namespace _STL
+{
+template <> void deque<Gen_t_00593270_p12cd >::_M_reallocate_map(size_t, bool);
+}
 template class _STL::deque<Gen_t_00593270_p12cd >;
 // 0x005932A0 deque_p12cd
 struct Gen_t_005932a0_p12cd { int a[3]; Gen_t_005932a0_p12cd(); Gen_t_005932a0_p12cd(const Gen_t_005932a0_p12cd&); ~Gen_t_005932a0_p12cd(); Gen_t_005932a0_p12cd& operator=(const Gen_t_005932a0_p12cd&); };

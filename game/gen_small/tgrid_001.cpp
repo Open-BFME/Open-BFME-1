@@ -38,8 +38,14 @@ struct Gen_p16cd { int a[4]; Gen_p16cd(); Gen_p16cd(const Gen_p16cd&); ~Gen_p16c
 bool operator==(const Gen_p16cd&, const Gen_p16cd&);
 bool operator<(const Gen_p16cd&, const Gen_p16cd&);
 
+// Declared, not instantiated: this unit would emit a copy that differs from
+// retail and is linked ahead of the matched one.
+namespace _STL
+{
+template <> list<int >::iterator list<int >::insert(list<int >::iterator, const int &);
+template <> void list<int >::push_back(const int &);
+}
 template class _STL::list<int >;
-template class _STL::list<void * >;
 template class _STL::list<Gen_p4pod >;
 template class _STL::list<Gen_p8pod >;
 template class _STL::list<Gen_p12pod >;

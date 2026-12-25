@@ -56,8 +56,10 @@ struct Gen_p32cd { int a[8]; Gen_p32cd(); Gen_p32cd(const Gen_p32cd&); ~Gen_p32c
 bool operator==(const Gen_p32cd&, const Gen_p32cd&);
 bool operator<(const Gen_p32cd&, const Gen_p32cd&);
 
-template class _STL::vector<int >;
-template class _STL::vector<void * >;
+// Only the members the ledger rows need: the whole class would add copies that
+// differ from retail and are linked first.
+template class _STL::_Vector_base<int, _STL::allocator<int> >;
+template void _STL::vector<int >::reserve(size_t);
 template class _STL::vector<Gen_p1pod >;
 template class _STL::vector<Gen_p2pod >;
 template class _STL::vector<Gen_p4pod >;

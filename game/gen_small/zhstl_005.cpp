@@ -36,7 +36,6 @@ bool operator<(const upgradePair &, const upgradePair &);
 template class _STL::deque<GameResultsRequest>;
 template class _STL::vector<ICoord2D>;
 template class _STL::vector<upgradePair>;
-template class _STL::vector<bool>;
 template class _STL::basic_string<char, _STL::char_traits<char>, _STL::allocator<char> >;
 
 // The container instantiations above do not reach these: a hash_map's iterator
