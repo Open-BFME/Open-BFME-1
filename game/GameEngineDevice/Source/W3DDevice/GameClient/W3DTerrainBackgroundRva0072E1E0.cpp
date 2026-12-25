@@ -39,16 +39,6 @@ public:
 			return 0;
 		return m_data[ndx];
 	}
-	bool getFlipState( Int x, Int y ) const
-	{
-		if (x < 0 || y < 0 || y >= m_height || x >= m_width)
-			return false;
-		unsigned ndx = m_flipStride * y + (x >> 3);
-		if (ndx >= m_flipBits.size())
-			return false;
-		return (m_flipBits[ndx] & (1 << (x & 7))) != 0;
-	}
-	void clearFlipStates( void ) { ((Gen_007498B0 *)this)->bfmeClearBits(); }
 
 	Int m_refs;										// +0x04
 	Int m_width;									// +0x08
@@ -62,6 +52,23 @@ public:
 	unsigned char m_pad38[0x44 - 0x38];
 	_STL::vector<unsigned char> m_flipBits;		// +0x44
 };
+
+static inline void clearFlipStates( WorldHeightMap *map )
+{
+	reinterpret_cast<Gen_007498B0 *>(map)->bfmeClearBits();
+}
+
+// Both terrain loops inline the bounds check and read the vector at +0x44.
+// Keep this layout-specific access local to the loop's translation unit.
+static inline bool getFlipState( const WorldHeightMap *map, Int x, Int y )
+{
+	if (x < 0 || y < 0 || y >= map->m_height || x >= map->m_width)
+		return false;
+	unsigned ndx = map->m_flipStride * y + (x >> 3);
+	if (ndx >= map->m_flipBits.size())
+		return false;
+	return (map->m_flipBits[ndx] & (1 << (x & 7))) != 0;
+}
 
 // Heights of one grid vertex: this level, the next level and the blend.
 struct Rva0072E1E0Heights
@@ -132,7 +139,7 @@ void W3DTerrainBackground::rva0072E1E0( Real param, Int mode, Real *maxDelta )
 			m_savedStep = m_step;
 			m_step = m_nextStep;
 		}
-		m_map->clearFlipStates();
+		clearFlipStates(m_map);
 		setInMeshRecursive(0, 0, m_width);
 
 		Int numVertices = 0;
@@ -140,7 +147,7 @@ void W3DTerrainBackground::rva0072E1E0( Real param, Int mode, Real *maxDelta )
 		memset(ndx, 0, count*sizeof(UnsignedShort));
 		for (j=minY; j<=maxY; j+=m_step) {
 			for (i=minX; i<=maxX; i+=m_step) {
-				if (m_map->getFlipState(i, j)) {
+				if (getFlipState(m_map, i, j)) {
 					Int ndxNdx = i-minX + (m_width+1)*(j-minY);
 					ndx[ndxNdx] = numVertices;
 					numVertices++;
@@ -158,13 +165,13 @@ void W3DTerrainBackground::rva0072E1E0( Real param, Int mode, Real *maxDelta )
 		}
 	}
 
-	m_map->clearFlipStates();
+	clearFlipStates(m_map);
 	setInMeshRecursive(0, 0, m_width);
 
 	Real largest = 0.0f;
 	for (j=minY; j<=maxY; j+=m_step) {
 		for (i=minX; i<=maxX; i+=m_step) {
-			if (m_map->getFlipState(i, j)) {
+			if (getFlipState(m_map, i, j)) {
 				Int ndx = i-minX + (m_width+1)*(j-minY);
 				m_heights[ndx].m_blended = (1.0f - m_blend)*m_heights[ndx].m_current + m_heights[ndx].m_next*m_blend;
 				Real delta = fabs(m_heights[ndx].m_next - m_heights[ndx].m_current);
