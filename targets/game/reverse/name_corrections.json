@@ -25720,5 +25720,25 @@
   "after_sha256": "9b114f048accb9f570275bf1799483d79c18009b7705e46705a304cec4f42f30",
   "evidence": "targets/game/reverse/identity_evidence/003e3f70-pathfinder-remove-position.md",
   "reason": "The thunk table contradicts removePos for the callee 0x003E3F70. Its pin was retired in d37e46b572, so the call uses the recorded address name."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/AI/PathfinderBfmeCheckAttackViewAltHelper.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderBfmeCheckAttackViewAltHelper.cpp",
+  "old_name": "getCell",
+  "new_name": "bfmeGetCellByIndicesTwin",
+  "before_sha256": "8063448778ce841050ad6879668fa1a3c8f5e4bcc56b07ec4574f6febb8a8816",
+  "after_sha256": "df69ec81f3714395326cfd78f1a3ffabcfc3a7ef323104935d51b19876b48454",
+  "evidence": "targets/game/reverse/identity_evidence/003d4f00-pathfinder-layer-twins.md",
+  "reason": "The inlined lookup at 0x003E4330 calls ILT 0x00009A89 to reach 0x003FBB20. This identifies the wrapper at 0x003D4F00. The other getCell at 0x003D4E80 calls 0x003FBAB0 through ILT 0x000105CD."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/AI/PathfinderRva003E49F0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderRva003E49F0.cpp",
+  "old_name": "getCell",
+  "new_name": "bfmeGetCellByIndicesTwin",
+  "before_sha256": "38ac4ccb436fbc3980e37ac98c8e9bcdaf6f382b350a5d8473fb0ded76c3312b",
+  "after_sha256": "55091308a35db70f8bba4f75b3fa025fbd684c4d845ac9e850de1507b7e2f176",
+  "evidence": "targets/game/reverse/identity_evidence/003d4f00-pathfinder-layer-twins.md",
+  "reason": "The inlined lookup at 0x003E49F0 calls ILT 0x00009A89 to reach 0x003FBB20. This identifies the wrapper at 0x003D4F00. The other getCell at 0x003D4E80 calls 0x003FBAB0 through ILT 0x000105CD."
  }
 ]
