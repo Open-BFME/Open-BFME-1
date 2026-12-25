@@ -99,10 +99,17 @@ public:
 class LuaScriptEngine;
 extern LuaScriptEngine *TheLuaScriptEngine;
 
+// setCompletedWaypoint: the ledger's row at 0x0026F930 (ILT 0x0002F93C) stores the
+// pointer as a plain dword.
+class Rva0026F930
+{
+public:
+	void set(unsigned int value);
+};
+
 class AIUpdateInterface
 {
 public:
-	void setCompletedWaypoint(const Waypoint *waypoint);
 	void bfmeSetCompletedWaypoint(const Waypoint *waypoint);
 
 	Locomotor *getCurLocomotor() const
@@ -206,7 +213,7 @@ void AIFollowWaypointPathExactState::onExit(StateExitType status)
 	if (ai)
 	{
 		*(UnsignedByte *)((UnsignedByte *)ai + 0x328) = 0;
-		ai->setCompletedWaypoint(0);
+		reinterpret_cast<Rva0026F930 *>(ai)->set(0);
 		Locomotor *locomotor = ai->getCurLocomotor();
 		if (locomotor)
 			locomotor->clearPreciseZPos();
