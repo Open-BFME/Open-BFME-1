@@ -13,7 +13,8 @@
 
 #include "ascii_string.h"
 
-extern AsciiString TheBfmeCrateNameDefault;			// 0x01336E50
+// VA 0x01336E50 is AsciiString::TheEmptyString.
+#define TheBfmeCrateNameDefault AsciiString::TheEmptyString
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 // Retail runs the 16-byte base constructor at 0x009A1A30 here (vptr
@@ -45,7 +46,6 @@ private:
 	AsciiString m_bfmeName;					// +0x0C
 };
 
-// ??0Gen_002F1B10@@QAE@XZ present-unmatched
 Gen_002F1B10::Gen_002F1B10()
 {
 	m_bfme08 = false;

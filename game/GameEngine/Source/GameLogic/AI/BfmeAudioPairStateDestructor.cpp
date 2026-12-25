@@ -35,7 +35,8 @@ private:
 	AudioEventRTS m_secondEvent;
 };
 
-extern AsciiString TheBfmeCrateNameDefault;
+// VA 0x01336E50 is AsciiString::TheEmptyString.
+#define TheBfmeCrateNameDefault AsciiString::TheEmptyString
 
 BfmeAudioPairState::BfmeAudioPairState() :
 	m_firstName(),

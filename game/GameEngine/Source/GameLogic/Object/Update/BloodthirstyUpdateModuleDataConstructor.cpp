@@ -19,7 +19,8 @@
 
 #include "ascii_string.h"
 
-extern AsciiString TheBfmeCrateNameDefault;			// 0x01336E50
+// VA 0x01336E50 is AsciiString::TheEmptyString.
+#define TheBfmeCrateNameDefault AsciiString::TheEmptyString
 
 class RS_Member
 {

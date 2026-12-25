@@ -5,7 +5,8 @@
 
 #include "ascii_string.h"
 
-extern AsciiString TheBfmeCrateNameDefault;
+// VA 0x01336E50 is AsciiString::TheEmptyString.
+#define TheBfmeCrateNameDefault AsciiString::TheEmptyString
 
 class CommandSetUpgradeModuleDataBase
 {

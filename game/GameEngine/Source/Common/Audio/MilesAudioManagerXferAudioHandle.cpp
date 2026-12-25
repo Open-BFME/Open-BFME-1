@@ -479,7 +479,8 @@ private:
 };
 
 extern void j_00008549(void);
-extern AsciiString TheBfmeCrateNameDefault;
+// VA 0x01336E50 is AsciiString::TheEmptyString.
+#define TheBfmeCrateNameDefault AsciiString::TheEmptyString
 
 #pragma comment(linker, "/alternatename:??1AudioEventRTS@@QAE@XZ=?j_00026f35@@YAXXZ")
 
