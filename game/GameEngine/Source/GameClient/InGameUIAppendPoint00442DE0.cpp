@@ -10,7 +10,12 @@ inline Coord3D::~Coord3D() {}
 // Matched normalize body (RVA 0x000FB930, 79 bytes), kept out of line but visible.
 static const float zero_value = 0.0f;
 static const float one = 1.0f;
-__declspec(noinline) void Coord3D::normalize()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in AIAttackMeleeApproachState_computePath.cpp,
+// AIAttackMeleeHordeApproachTargetState_computePath.cpp,
+// AIFearState_onEnter.cpp,
+// others.
+inline __declspec(noinline) void Coord3D::normalize()
 {
     float len = (float)sqrt(x * x + y * y + z * z);
     if (len != zero_value) {
@@ -74,3 +79,10 @@ void Rva00442DE0Owner::appendPointRva00442DE0(Rva00442DE0Point pos)
     points.push_back(pt);
 }
 
+
+// ?forceCoord3DNormalize@@YAPAXXZ absent-from-retail
+void *forceCoord3DNormalize()
+{
+	void (Coord3D::*function)() = &Coord3D::normalize;
+	return *(void **)&function;
+}

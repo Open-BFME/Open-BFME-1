@@ -19,10 +19,24 @@ private:
 	UnicodeString m_message;
 };
 
-PopupMessageData::PopupMessageData()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in InGameUI_popupMessage_Thunk.cpp.
+inline __declspec(noinline) PopupMessageData::PopupMessageData()
 {
 }
 
 PopupMessageData::~PopupMessageData()
 {
+}
+
+struct ForcePopupMessageDataPopupMessageDataTag {};
+inline void *operator new(unsigned int, void *memory, ForcePopupMessageDataPopupMessageDataTag *)
+{
+	return memory;
+}
+
+// ?forcePopupMessageDataPopupMessageData@@YAXPAX@Z absent-from-retail
+void forcePopupMessageDataPopupMessageData(void *memory)
+{
+	new (memory, (ForcePopupMessageDataPopupMessageDataTag *)0) PopupMessageData();
 }
