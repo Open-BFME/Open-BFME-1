@@ -1,4 +1,4 @@
-// cl: /O2 /Ob1 /EHsc
+// cl: /O2 /Ob1 /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWDebug
 
 // Retail 0x006EB3E0 is the complete 178-byte body reached by slot 19 of the
 // W3DDisplay vtable at 0x0111EDD0.  Its original virtual spelling is retained
@@ -7,6 +7,7 @@
 // claim here.
 
 #include <math.h>
+#include "ww3d.h"
 
 struct Rva006EB3E0ResolutionDesc
 {
@@ -55,17 +56,6 @@ private:
 	Rva006EB3E0DynamicVector<Rva006EB3E0ResolutionDesc> m_resolutions;
 };
 
-// The retail call uses the tracked incremental-link thunk at 0x008FD190,
-// which is the thunk candidate for this already-matched provider body.
-class W3DDisplay;
-class DX8Wrapper
-{
-	// Keep the original protected-static access encoded in the retail symbol.
-protected:
-	static const RenderDeviceDescClass &Get_Render_Device_Desc(int device);
-	friend class W3DDisplay;
-};
-
 #define RVA006EB3E0_DATA(type, value) (static_cast<type>(value))
 
 class W3DDisplay
@@ -81,7 +71,7 @@ void W3DDisplay::rva006EB3E0(int modeIndex, int *xres, int *yres,
 	int *bitDepth)
 {
 	int numResolutions = 0;
-	const RenderDeviceDescClass &devDesc = DX8Wrapper::Get_Render_Device_Desc(0);
+	const RenderDeviceDescClass &devDesc = WW3D::Get_Render_Device_Desc(0);
 	const Rva006EB3E0DynamicVector<Rva006EB3E0ResolutionDesc> &resolutions =
 		devDesc.Enumerate_Resolutions();
 
@@ -111,7 +101,7 @@ void W3DDisplay::rva006EB3E0(int modeIndex, int *xres, int *yres,
 // Retail float operands contain 0x3faaa993 (1.3333f) and 0x3c23d70a (0.01f).
 int W3DDisplay::getDisplayModeCount()
 {
-	const RenderDeviceDescClass &devDesc = DX8Wrapper::Get_Render_Device_Desc(0);
+	const RenderDeviceDescClass &devDesc = WW3D::Get_Render_Device_Desc(0);
 	const Rva006EB3E0DynamicVector<Rva006EB3E0ResolutionDesc> &resolutions =
 		devDesc.Enumerate_Resolutions();
 	int numResolutions = 0;
