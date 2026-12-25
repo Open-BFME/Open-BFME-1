@@ -65,11 +65,6 @@ struct Rva0045C9E0CameraMarker
 	AsciiString m_name;
 };
 
-// ??1Rva0045C9E0CameraMarker@@QAE@XZ: retail body 0x0045C490 lives in MemberOffsetTailThunks.cpp;
-// the body here was a second strong definition. That unit spells it by address, so bind the
-// name to retail's ILT.
-#pragma comment(linker, "/alternatename:??1Rva0045C9E0CameraMarker@@QAE@XZ=?j_00028984@@YAXXZ")
-
 class View
 {
 public:
