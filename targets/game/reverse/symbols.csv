@@ -89047,6 +89047,7 @@ name,address,notes
 ?undoNamedMapReveal@ScriptEngineundoNamedMapRevealShim@@QAEXABVAsciiString@@@Z,0x0034D320,ScriptEngine::undoNamedMapReveal incremental-link thunk target through a TU-local forwarding shim
 ?undoRevealMapForPlayerPermanently@PartitionManager@@QAEXH@Z,0x008F7400,REL32 pin from ScriptActions::doBorderSwitch @0x2EFC50
 ?undoShroudReveal@PartitionManager@@QAEXPBUCoord3D@@MI@Z,0x008F7730,Open-BFME5 direct body call; ?undoNamedMapReveal@ScriptEngine@@QAEXABVAsciiString@@@Z at 0x0034D320 ends in it exactly where its do twin ends in doShroudReveal
+?rva00067940@SubsystemInterface@@UAE_NH@Z,0x00067940,BFME nine-slot SubsystemInterface slot6 return-false ret4 stub; FXListStore table 0x00CF35A4 slot6 holds ILT 0x00033497 to it
 ?unidentifiedSlot07@SubsystemInterface@@UAEXXZ,0x009A16C0,BFME nine-slot SubsystemInterface slot7 direct retail ret stub shared by table01075EE8 and base01141640
 ?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z,0x009A16D0,BFME nine-slot SubsystemInterface slot8 direct retail ret4 stub shared by table01075EE8 and base01141640
 ?unidentified_000029D7@Object@@QBEHXZ,0x000029D7,UNIDENTIFIED no-argument Object accessor whose result canResumeConstructionOf compares against the actor's field at +0x74; address-derived name; do not treat as an identity

@@ -2,6 +2,13 @@
 // stlport
 #include <hash_map>
 
+// BFME's SubsystemInterface has nine slots. Retail's FXListStore table
+// (VA 0x010F35A4) overrides 0, 1, 4 and 5 and inherits the other five.
+// Slots 6 to 8 have no proven name; each is bound to the body retail stores
+// there: ILT 0x00033497, 0x009A16C0 and 0x009A16D0.
+#pragma comment(linker, "/alternatename:?rva00067940@SubsystemInterface@@UAE_NH@Z=?j_00033497@@YAXXZ")
+#pragma comment(linker, "/alternatename:?unidentifiedSlot07@SubsystemInterface@@UAEXXZ=?method@Rva009A16C0@@UAEXXZ")
+#pragma comment(linker, "/alternatename:?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z=?method@Rva009A16D0@@UAEXI@Z")
 class SubsystemInterface
 {
 public:
@@ -9,8 +16,12 @@ public:
     virtual ~SubsystemInterface();
     virtual void init() = 0;
     virtual bool loadIniFilesFromLegend();
+    virtual void postProcessLoad();
     virtual void reset() = 0;
     virtual void update() = 0;
+    virtual bool rva00067940(int arg);
+    virtual void unidentifiedSlot07();
+    virtual void unidentifiedSlot08(int arg);
 
 private:
     void *m_name;
