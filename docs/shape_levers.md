@@ -5654,9 +5654,26 @@ matched with the same spelling. The order of the arms and head spellings tried
 Retail scales a flat vector with a factor it copied through an integer
 register into a second slot and never caches on the x87 stack. Assigning the
 fields and calling `scale(flightTime)` propagates the copy away and emits
-`fld s; fmul st(2)`. Measured on 0x0029AC40 (990 bytes, banked, not exact):
-naming the float once gave 979 bytes; `Coord3D travel(v->x, v->y, 0.0f);
-travel.scale(frames);` with `frames` left `unsigned int` and converted at every
-use gave the whole tail, operand order included. The conversion's common
+`fld s; fmul st(2)`. Measured on 0x0029AC40 (990 bytes, exact since the next
+entry): naming the float once gave 979 bytes; `scale(frames)` with `frames` left
+`unsigned int` and converted at every use gave the tail. The conversion's common
 subexpression takes the first slot and the inlined by-value parameter the
 second. Either half alone does not do it.
+
+## One use of a local reloads from its member, or a derived pointer is rematerialised: make the recursive callee visible (2026-12-25)
+
+0x0029AC40 (990 bytes, VC7.1 `/DNDEBUG /MD /EHsc`) kept `object` in EBX and
+`object + 0x38` in EBP. Ours gave 989 bytes with the position rematerialised, or
+990 with one `mov ecx,[ebp+8]` too many when a single call went through
+`m_object`. About 9,000 spellings of the locals were inert. Defining
+`Overridable::getFinalOverride()` inline and recursive, as Zero Hour does, behind
+a null-checking `getTemplate()` fixed the allocation far from the call.
+
+What remained was commutative x87 order, which source operand order did not move:
+
+- `falling += step * mult * g` loaded `g` first. Naming the first product
+  (`Real v = step * mult; falling += v * g;`) or casting it gave retail's order.
+- `Coord3D travel(v->x, v->y, 0.0f)` summed z, y, x. `travel.set(v);
+  travel.z = 0.0f;` gave retail's y, x, z and its `landing.z` addition.
+
+Source: `game/GameEngine/Source/GameLogic/Object/Update/PhysicsBehaviorRva0029AC40.cpp`.
