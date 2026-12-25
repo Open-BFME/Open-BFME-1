@@ -10,9 +10,16 @@
 // The compiler looks at the callees. The PathPoint in the horde step and its
 // goal copies get retail's stack slots, load order and registers only when no
 // callee can keep their addresses, so the bodies of the callees that take them
-// are in this file. Those matched elsewhere claim no row here. Two are
-// reconstructions that are not byte-exact yet: the turn step 0x001B8400 and
-// Path::computePointOnPath 0x003FD7D0.
+// are in this file. Those matched elsewhere claim no row here. One is a
+// reconstruction that is not byte-exact yet: the turn step 0x001B8400.
+//
+// Path::computePointOnPath, 0x003FD7D0, 940 bytes, is the matched body. It walks
+// the optimized path from a cached cursor (node, position, distance along the
+// segment) and returns the point one look-ahead distance further on. A segment
+// that ends in a waypoint of kind 1 clamps the distance to just before its end;
+// one of kind 3 slows the walk by the segment's slope. The loop's null test goes
+// through isNode() because retail repeats it on the back edge, where a plain
+// `while (current)` lets the compiler drop it.
 
 #include <math.h>
 #include <vector>
@@ -572,111 +579,157 @@ inline __declspec(noinline) void Rva001B49E0Owner::setPosition( const Coord3D *p
 	m_z = local.z;
 }
 
-// ?computePointOnPath@Path@@QAEXPAVObject@@PAVRva001B7200Locomotor@@PAURva001B7200PathPoint@@_N@Z present-unmatched
-__declspec(noinline) void Path::computePointOnPath( Object *, Rva001B7200Locomotor *loco, Rva001B7200PathPoint *point, Bool advance )
+static inline void setZero(Coord3D &c)
+{
+	c.x = 0.0f;
+	c.y = 0.0f;
+	c.z = 0.0f;
+}
+
+static inline void setCoord(Coord3D &c, const Coord3D *from)
+{
+	c.x = from->x;
+	c.y = from->y;
+	c.z = from->z;
+}
+
+static inline void subCoord(Coord3D &c, const Coord3D *by)
+{
+	c.x -= by->x;
+	c.y -= by->y;
+	c.z -= by->z;
+}
+
+static inline Real coordLength(const Coord3D &c)
+{
+	return (Real)sqrt(c.x * c.x + c.y * c.y + c.z * c.z);
+}
+
+static inline bool isNode(const PathNode *node)
+{
+	if (node)
+		return true;
+	return false;
+}
+
+// ?computePointOnPath@Path@@QAEXPAVObject@@PAVRva001B7200Locomotor@@PAURva001B7200PathPoint@@_N@Z
+__declspec(noinline) void Path::computePointOnPath(Object *, Rva001B7200Locomotor *locomotor,
+	Rva001B7200PathPoint *point, bool useCache)
 {
 	Real distance = 40.0f;
-	if( loco )
+	if (locomotor)
 	{
-		distance = ( (Locomotor *)loco )->getPreferredHeight();
-		if( distance <= 0.1f )
-			distance = advance ? 0.1f : 1.0f;
+		distance = ((Locomotor *)locomotor)->getPreferredHeight();
+		if (distance <= 0.1f)
+			distance = useCache ? 0.1f : 1.0f;
 	}
+
 	point->m_layer = 1;
-	Coord3D &out = point->m_position;
-	out.x = out.y = out.z = 0.0f;
+	setZero(point->m_position);
 	point->m_distance = 0.0f;
 	point->m_waypointID = INVALID_WAYPOINT_ID;
-	point->m_nextX = point->m_nextY = point->m_nextZ = 0.0f;
-	if( !m_path )
+	setZero(*(Coord3D *)&point->m_nextX);
+	if (!m_path)
 		return;
-	if( !m_cachedNode )
+
+	if (!m_cachedNode)
 	{
 		m_cachedNode = m_path;
 		m_cachedDistance = 0.0f;
 		m_cachedPosition = m_path->m_position;
 	}
-	Coord3D *cached = &m_cachedPosition;
-	Real along = m_cachedDistance;
+
 	const PathNode *current = m_cachedNode;
-	Coord3D position = *cached;
+	Real along = m_cachedDistance;
 	Real segment = 0.00001f;
+	Coord3D position;
+	setCoord(position, &m_cachedPosition);
 	Coord2D direction;
-	while( current )
+
+	while (isNode(current))
 	{
-		const PathNode *next = current->getNextOptimized( &direction, &segment );
-		if( !next )
+		const PathNode *next = current->getNextOptimized(&direction, &segment);
+		if (!next)
 			break;
+
 		Real scale = 1.0f;
-		if( next->m_waypointID != INVALID_WAYPOINT_ID )
+		if (next->m_waypointID != INVALID_WAYPOINT_ID)
 		{
-			Waypoint *waypoint = TheTerrainLogic->getWaypointByID( next->m_waypointID );
-			if( waypoint )
+			Waypoint *waypoint = TheTerrainLogic->getWaypointByID(next->m_waypointID);
+			if (waypoint)
 			{
-				if( waypoint->getType() == 1 && segment - along > distance )
-					distance = ( segment - along ) - 0.001;
-				if( waypoint->getType() == 3 )
+				if (waypoint->m_type == 1 && segment - along > distance)
+					distance = (segment - along) - 0.001;
+				if (waypoint->m_type == 3)
 				{
-					scale = segment / ( (Real)fabs( next->m_position.z - current->m_position.z ) + 1.0f );
-					if( scale > 1.0f )
+					scale = segment /
+						((Real)fabs(next->m_position.z - current->m_position.z) + 1.0f);
+					if (scale > 1.0f)
 						scale = 1.0f;
-					else if( scale < 0.5f )
+					else if (scale < 0.5f)
 						scale *= 0.85f;
 				}
 			}
 		}
-		if( segment - along > distance * scale )
+
+		if (segment - along > distance * scale)
 		{
 			distance *= scale;
-			out = position;
+			point->m_position = position;
 			direction.normalize();
-			out.x += direction.x * distance;
-			out.y += direction.y * distance;
-			out.z += ( next->m_position.z - current->m_position.z ) * ( distance / segment );
+			Coord2D delta;
+			delta.x = direction.x * distance;
+			delta.y = direction.y * distance;
+			point->m_position.x += delta.x;
+			point->m_position.y += delta.y;
+			point->m_position.z +=
+				(next->m_position.z - current->m_position.z) * (distance / segment);
 			point->m_distance = segment - along;
-			*(Coord3D *)&point->m_nextX = next->m_position;
 			along += distance;
+			*(Coord3D *)&point->m_nextX = next->m_position;
 			point->m_waypointID = next->m_waypointID;
 			point->m_layer = next->m_layer;
 			goto finished;
 		}
-		Real consumed = ( segment - along ) / scale;
+
+		distance = distance - (segment - along) / scale;
 		current = next;
-		position = next->m_position;
+		position = current->m_position;
 		along = 0.0f;
-		distance -= consumed;
 	}
-	if( m_pathTail )
+
+	if (m_pathTail)
 	{
-		out = m_pathTail->m_position;
+		point->m_position = m_pathTail->m_position;
 		*(Coord3D *)&point->m_nextX = m_pathTail->m_position;
 		point->m_waypointID = m_pathTail->m_waypointID;
 		point->m_layer = m_pathTail->m_layer;
 		current = m_pathTail;
-		point->m_distance = 0.0f;
 		along = 0.0f;
-		position = out;
-		position.x -= cached->x;
-		position.y -= cached->y;
-		position.z -= cached->z;
-		point->m_distance = position.length();
+		point->m_distance = 0.0f;
+		Coord3D offset;
+		setCoord(offset, &point->m_position);
+		subCoord(offset, &m_cachedPosition);
+		point->m_distance = coordLength(offset);
 	}
+
 finished:
-	if( advance )
+	if (useCache)
 	{
 		m_cachedNode = current;
 		m_cachedDistance = along;
-		*cached = out;
-		TheAI->m_pathfinder->set( *(const BlockRva003D5C60BlockAssign *)&out );
+		m_cachedPosition = point->m_position;
+		TheAI->m_pathfinder->set(*(const BlockRva003D5C60BlockAssign *)&point->m_position);
 	}
-	if( current )
+
+	if (current)
 	{
 		const PathNode *next = current->m_nextOptimized;
 		Real remaining = 0.0f;
-		while( next )
+		while (next)
 		{
 			point->m_distance = remaining + point->m_distance;
-			next = next->getNextOptimized( &direction, &remaining );
+			next = next->getNextOptimized(&direction, &remaining);
 		}
 	}
 }
