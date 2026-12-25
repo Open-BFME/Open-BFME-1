@@ -51,9 +51,10 @@ struct GeometryShapeDimensions
 	Real m_minorRadius;
 };
 
-struct GeometryShapeRecord : public GeometryShapeDimensions
+struct GeometryShape : public GeometryShapeDimensions
 {
-	GeometryShapeRecord(int type, Real height, Real majorRadius, Real minorRadius)
+	GeometryShape(const GeometryShape &other);
+	GeometryShape(int type, Real height, Real majorRadius, Real minorRadius)
 		: GeometryShapeDimensions(type, height, majorRadius, minorRadius),
 		  m_name(),
 		  m_enabled(true)
@@ -73,26 +74,25 @@ struct BfmeFalseBE
 struct BfmeElemBE
 {
 	char m_data[ 0x24 ];
-	void copyFrom(const BfmeElemBE &src);
 };
 
-typedef char GeometryShapeRecordSizeCheck[ sizeof(GeometryShapeRecord) == sizeof(BfmeElemBE) ? 1 : -1 ];
+typedef char GeometryShapeSizeCheck[ sizeof(GeometryShape) == sizeof(BfmeElemBE) ? 1 : -1 ];
 
 class BfmeVecBE
 {
 public:
 	void overflow(BfmeElemBE *pos, const BfmeElemBE &value,
 		const BfmeFalseBE &, unsigned fill, bool atEnd);
-	void append(const BfmeElemBE &value, const BfmeFalseBE &tag)
+	void append(const GeometryShape &value, const BfmeFalseBE &tag)
 	{
 		if (_M_finish != _M_end_of_storage)
 		{
 			if (_M_finish)
-				_M_finish->copyFrom(value);
+				new (_M_finish) GeometryShape(value);
 			++_M_finish;
 		}
 		else
-			overflow(_M_finish, value, tag, 1, true);
+			overflow(_M_finish, reinterpret_cast<const BfmeElemBE &>(value), tag, 1, true);
 	}
 
 	BfmeElemBE *_M_start;
@@ -115,10 +115,10 @@ private:
 // ?parseAdditionalGeometry@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z
 void GeometryInfo::parseAdditionalGeometry(INI *ini, void *, void *store, const void *)
 {
-	GeometryShapeRecord shape(INI::scanIndexList(ini->getNextToken(), GeometryNames), 1.0f, 1.0f, 1.0f);
+	GeometryShape shape(INI::scanIndexList(ini->getNextToken(), GeometryNames), 1.0f, 1.0f, 1.0f);
 	GeometryInfo *geometry = static_cast<GeometryInfo *>(store);
 	// Retail passes the finished ini argument's slot as the empty insertion tag.
 	BfmeFalseBE &tag = *new (&ini) BfmeFalseBE;
-	geometry->m_shapes.append(*reinterpret_cast<const BfmeElemBE *>(&shape), tag);
+	geometry->m_shapes.append(shape, tag);
 	geometry->calcBoundingStuff();
 }
