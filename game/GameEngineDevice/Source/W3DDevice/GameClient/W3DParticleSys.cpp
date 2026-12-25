@@ -31,6 +31,10 @@
 // W3D Particle System implementation
 // Author: Michael S. Booth, November 2001
 
+// This unit's ParticleSystem view emits an inline getPriority that differs from
+// retail's 0x005BD580; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getPriority getPriority_LocalView
 #include "common/GlobalData.h"
 #include "GameClient/Color.h"
 #include "W3DDevice/GameClient/W3DParticleSys.h"

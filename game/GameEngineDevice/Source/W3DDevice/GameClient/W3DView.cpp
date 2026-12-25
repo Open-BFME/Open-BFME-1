@@ -43,6 +43,10 @@
 // offsets (0x145/0x146); declare it out of line instead, so this unit emits no COMDAT
 // copy unlike retail's 0x00410BA0 (BFME reads 0x3AD/0x3AE).
 #define isDrawableEffectivelyHidden() isDrawableEffectivelyHidden() const; Bool zhInlineIsDrawableEffectivelyHidden()
+// This unit's View view emits an inline getAngle that differs from
+// retail's 0x007460F0; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getAngle getAngle_LocalView
 #include <stdlib.h>
 #include <windows.h>
 

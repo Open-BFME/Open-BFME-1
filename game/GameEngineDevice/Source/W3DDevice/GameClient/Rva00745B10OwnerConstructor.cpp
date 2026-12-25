@@ -28,6 +28,10 @@
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
 struct Coord2D { Real x, y; Coord2D() : x(0), y(0) {} };
+// This unit's Coord3D view emits an inline Coord3D that differs from
+// retail's 0x00083330; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define Coord3D Coord3D_LocalView
 struct Coord3D { Real x, y, z; Coord3D() : x(0), y(0), z(0) {} };
 
 class ParabolicEase
