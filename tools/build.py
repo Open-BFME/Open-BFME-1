@@ -3786,11 +3786,13 @@ def guard_problem(sym, base, others):
     name, so it can have neither a data row nor an address in the name, but only two
     pieces of code can touch it: F itself, and the 14-byte unwind helper that clears
     bit 0 when the initializer throws. So F must be one matched, non-generated row,
-    and every occurrence of BASE in the image must be an operand inside F's extent or
-    of the one such helper. OTHERS, the names dir32_addresses.csv and data_rows.csv
-    already hold at BASE, may only be stand-ins that spell BASE itself
+    its built object must reference exactly one guard of F, SYM, where retail holds
+    BASE, and every occurrence of BASE in the image must lie inside F's extent or be
+    an operand of the one such helper. OTHERS, the names dir32_addresses.csv and
+    data_rows.csv already hold at BASE, may only be stand-ins that spell BASE itself
     (`g_Va012EF538`); a real name there wins. The scope number in ??_B?1? cannot be
-    read from retail, so an F that touches a second such guard is refused."""
+    read from retail, so only the one the object emits passes, and an F with two
+    guards proves neither."""
     import dir32_record_guard
     function = GUARD_RE.match(sym).group(1)
     rows = [row for row in load_all_function_rows() if row["name"] == function]
@@ -3801,6 +3803,12 @@ def guard_problem(sym, base, others):
         encoded = ENCODED_ADDRESS_RE.search(other.split("@", 1)[0])
         if not encoded or int(encoded.group(1), 16) != base:
             return f"retail 0x{base:08X} is already recorded as {other}, a name that is no address stand-in"
+    if not row_object(rows[0]).exists():
+        return f"{function} is not built, so it proves no guard"
+    touched = {(name, va) for _, _, name, va in dir32_references(rows)
+               if va == base or (GUARD_RE.match(name) and GUARD_RE.match(name).group(1) == function)}
+    if touched != {(sym, base)}:
+        return f"{function} does not reference {sym} alone at 0x{base:08X} in its built object"
     image, image_sections = exe_image()
     word = struct.pack("<I", base)
     helper = b"\xa1" + word + b"\x83\xe0\xfe\xa3" + word + b"\xc3"
@@ -3809,19 +3817,12 @@ def guard_problem(sym, base, others):
     cleanup = image.find(helper)
     if cleanup < 0 or image.find(helper, cleanup + 1) >= 0:
         return f"retail has no single unwind helper that clears bit 0 of 0x{base:08X}, so it is no guard"
-    for guard in re.finditer(rb"\xa1(.{4})\x83\xe0\xfe\xa3\1\xc3", image, re.DOTALL):
-        if guard.group(1) != word and guard.group(1) in image[start:end]:
-            second = struct.unpack("<I", guard.group(1))[0]
-            return (f"{function} also touches the guard 0x{second:08X}, and nothing in retail "
-                    "says which scope number belongs to which")
-    inside, at = 0, image.find(word)
+    at = image.find(word)
     while at >= 0:
-        if start <= at and at + 4 <= end:
-            inside += 1
-        elif at not in (cleanup + 1, cleanup + 9):
+        if not (start <= at and at + 4 <= end) and at not in (cleanup + 1, cleanup + 9):
             return f"retail also holds 0x{base:08X} outside {function} and its unwind helper"
         at = image.find(word, at + 1)
-    return None if inside else f"{function} does not reference 0x{base:08X}"
+    return None
 
 
 def unrecorded_dir32_problem(sym, base, identities, symbol_map=None):
