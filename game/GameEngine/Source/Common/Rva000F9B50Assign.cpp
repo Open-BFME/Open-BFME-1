@@ -49,7 +49,9 @@ public:
 	BfmeVecElem_000FAFF0 &operator=(const BfmeVecElem_000FAFF0 &other);
 };
 
-BfmeVecElem_000FAFF0 &BfmeVecElem_000FAFF0::operator=(const BfmeVecElem_000FAFF0 &other)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in UnitRevivalTrackerRevive000FAB10.cpp.
+inline __declspec(noinline) BfmeVecElem_000FAFF0 &BfmeVecElem_000FAFF0::operator=(const BfmeVecElem_000FAFF0 &other)
 {
 	m_00.set(other.m_00);
 	m_04 = other.m_04;
@@ -71,4 +73,11 @@ BfmeVecElem_000FAFF0 &BfmeVecElem_000FAFF0::operator=(const BfmeVecElem_000FAFF0
 	m_58.set(other.m_58);
 	m_5C.set(other.m_5C);
 	return *this;
+}
+
+// ?forceBfmeVecElem_000FAFF0Assign@@YAPAXXZ absent-from-retail
+void *forceBfmeVecElem_000FAFF0Assign()
+{
+	BfmeVecElem_000FAFF0 & (BfmeVecElem_000FAFF0::*function)(const BfmeVecElem_000FAFF0 &other) = &BfmeVecElem_000FAFF0::operator=;
+	return *(void **)&function;
 }

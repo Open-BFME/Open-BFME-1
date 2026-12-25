@@ -35,7 +35,9 @@ private:
 	Rva006B07B0Value *m_value;
 };
 
-float Rva006B07B0Owner::compute(
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in MilesAudioManagerStopChain.cpp.
+inline __declspec(noinline) float Rva006B07B0Owner::compute(
 	Rva006B07B0Argument *argument, void *second, int mode)
 {
 	void *slot = argument->m_data->m_slot14;
@@ -62,4 +64,11 @@ float Rva006B07B0Owner::compute(
 			multiplier = Rva006B07B0One;
 	}
 	return result * multiplier;
+}
+
+// ?forceRva006B07B0OwnerCompute@@YAPAXXZ absent-from-retail
+void *forceRva006B07B0OwnerCompute()
+{
+	float (Rva006B07B0Owner::*function)(Rva006B07B0Argument *argument, void *second, int mode) = &Rva006B07B0Owner::compute;
+	return *(void **)&function;
 }

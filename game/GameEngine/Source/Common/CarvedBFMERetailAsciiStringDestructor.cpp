@@ -10,6 +10,17 @@ public:
 	~BFMERetailAsciiString();
 };
 
-BFMERetailAsciiString::~BFMERetailAsciiString()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in AIUpdateInterfaceDestructors.cpp,
+// ActiveBodyModuleDataCtor.cpp,
+// AnimationSoundClientBehavior.cpp,
+// others.
+inline __declspec(noinline) BFMERetailAsciiString::~BFMERetailAsciiString()
 {
+}
+
+// ?forceBFMERetailAsciiStringDtorBFMERetailAsciiString@@YAXPAVBFMERetailAsciiString@@@Z absent-from-retail
+void forceBFMERetailAsciiStringDtorBFMERetailAsciiString(BFMERetailAsciiString *object)
+{
+	object->BFMERetailAsciiString::~BFMERetailAsciiString();
 }

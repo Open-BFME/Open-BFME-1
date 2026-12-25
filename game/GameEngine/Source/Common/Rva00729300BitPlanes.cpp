@@ -62,7 +62,10 @@ bool Rva00729300BitPlane::test( int x, int y ) const
 	return result;
 }
 
-bool Rva00729370BitPlane::test( int x, int y ) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in W3DTerrainBackgroundRva0072B580.cpp,
+// W3DTerrainBackgroundSetInMeshRecursive.cpp.
+inline __declspec(noinline) bool Rva00729370BitPlane::test( int x, int y ) const
 {
 	register const Rva00729370BitPlane *self = this;
 	if( x < 0 || y < 0 || y >= self->m_height || x >= self->m_width )
@@ -147,7 +150,10 @@ private:
 	Rva00729300BitPlane *m_map;
 };
 
-bool Rva00729570Terrain::advanceRight( ICoord2D &right, int xOffset,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in Rva0072A3D0TerrainEdgeFan.cpp,
+// W3DTerrainBackgroundRva0072B580.cpp.
+inline __declspec(noinline) bool Rva00729570Terrain::advanceRight( ICoord2D &right, int xOffset,
 	int yOffset, int width, int height )
 {
 	Rva00729300BitPlane *map = m_map;
@@ -210,4 +216,19 @@ int Rva00729D30Terrain::rva00729BF0(int xOffset, int yOffset, int width, bool *c
 		++count;
 	}
 	return count;
+}
+
+// ?forceRva00729570TerrainAdvanceRight@@YAPAXXZ absent-from-retail
+void *forceRva00729570TerrainAdvanceRight()
+{
+	bool (Rva00729570Terrain::*function)(ICoord2D &right, int xOffset,
+	int yOffset, int width, int height) = &Rva00729570Terrain::advanceRight;
+	return *(void **)&function;
+}
+
+// ?forceRva00729370BitPlaneTest@@YAPAXXZ absent-from-retail
+void *forceRva00729370BitPlaneTest()
+{
+	bool (Rva00729370BitPlane::*function)(int x, int y) const = &Rva00729370BitPlane::test;
+	return *(void **)&function;
 }

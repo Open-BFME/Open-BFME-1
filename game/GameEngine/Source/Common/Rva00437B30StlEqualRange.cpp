@@ -52,7 +52,9 @@ namespace _STL
 	};
 }
 
-_STL::pair<GameTextStringLookUp *, GameTextStringLookUp *> Rva00437B30EqualRange(
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in GameTextFetchLabel.cpp.
+inline __declspec(noinline) _STL::pair<GameTextStringLookUp *, GameTextStringLookUp *> Rva00437B30EqualRange(
 	GameTextStringLookUp *first, GameTextStringLookUp *last,
 	const char *const &value, GameTextStringCompare comp, int *distance)
 {
@@ -94,4 +96,12 @@ _STL::pair<GameTextStringLookUp *, GameTextStringLookUp *> Rva00437B30EqualRange
 	}
 	return _STL::pair<GameTextStringLookUp *, GameTextStringLookUp *>(
 		first, first);
+}
+
+// ?forceRva00437B30EqualRange@@YAPAXXZ absent-from-retail
+void *forceRva00437B30EqualRange()
+{
+	_STL::pair<GameTextStringLookUp *, GameTextStringLookUp *> (*function)(GameTextStringLookUp *first, GameTextStringLookUp *last,
+	const char *const &value, GameTextStringCompare comp, int *distance) = &Rva00437B30EqualRange;
+	return *(void **)&function;
 }

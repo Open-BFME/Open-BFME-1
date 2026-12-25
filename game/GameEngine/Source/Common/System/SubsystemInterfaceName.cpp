@@ -19,7 +19,17 @@ private:
 };
 
 // ?setName@SubsystemInterface@@QAEXVAsciiString@@@Z
-void SubsystemInterface::setName(AsciiString name)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in GameEngineInit.cpp,
+// SubsystemInterface.cpp.
+inline __declspec(noinline) void SubsystemInterface::setName(AsciiString name)
 {
 	m_name = name;
+}
+
+// ?forceSubsystemInterfaceSetName@@YAPAXXZ absent-from-retail
+void *forceSubsystemInterfaceSetName()
+{
+	void (SubsystemInterface::*function)(AsciiString name) = &SubsystemInterface::setName;
+	return *(void **)&function;
 }

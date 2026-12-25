@@ -12,7 +12,10 @@ extern float ACos(float);
 #define BFME_UNIT_ANGLE_LIMIT (0.99f)
 #define BFME_UNIT_ANGLE_ZERO (0.0f)
 
-float bfmeUnitAngle(const Coord3D *a, const Coord3D *b)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in PathBuildTurnArc.cpp,
+// PathFinishTurnArc.cpp.
+inline __declspec(noinline) float bfmeUnitAngle(const Coord3D *a, const Coord3D *b)
 {
 	float dot = a->z * b->z + a->y * b->y + a->x * b->x;
 	if (dot > BFME_UNIT_ANGLE_ONE)
@@ -23,4 +26,11 @@ float bfmeUnitAngle(const Coord3D *a, const Coord3D *b)
 		return BFME_UNIT_ANGLE_ZERO;
 	float result = ACos(dot);
 	return result;
+}
+
+// ?forceBfmeUnitAngle@@YAPAXXZ absent-from-retail
+void *forceBfmeUnitAngle()
+{
+	float (*function)(const Coord3D *a, const Coord3D *b) = &bfmeUnitAngle;
+	return *(void **)&function;
 }

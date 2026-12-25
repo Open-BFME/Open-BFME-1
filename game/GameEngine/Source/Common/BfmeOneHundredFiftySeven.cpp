@@ -106,7 +106,9 @@ private:
 	BfmeNodeZA *m_bfmeHead;			// 0x0
 };
 
-BfmeIterZA BfmeTreeZA::bfmeLowerZA(const BfmeWantZA *want) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva00064BF0Tree.cpp.
+inline __declspec(noinline) BfmeIterZA BfmeTreeZA::bfmeLowerZA(const BfmeWantZA *want) const
 {
 	BfmeNodeZA *head = m_bfmeHead;
 	BfmeNodeZA *found = head;
@@ -128,4 +130,11 @@ BfmeIterZA BfmeTreeZA::bfmeLowerZA(const BfmeWantZA *want) const
 	result.m_bfmeNode = found;
 
 	return result;
+}
+
+// ?forceBfmeTreeZABfmeLowerZA@@YAPAXXZ absent-from-retail
+void *forceBfmeTreeZABfmeLowerZA()
+{
+	BfmeIterZA (BfmeTreeZA::*function)(const BfmeWantZA *want) const = &BfmeTreeZA::bfmeLowerZA;
+	return *(void **)&function;
 }

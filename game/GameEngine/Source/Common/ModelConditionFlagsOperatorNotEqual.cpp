@@ -26,7 +26,16 @@ private:
 	UnsignedInt m_bits[10];
 };
 
-Bool ModelConditionFlags::operator!=(const ModelConditionFlags &other) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva0076B980ScriptedModelDraw.cpp.
+inline __declspec(noinline) Bool ModelConditionFlags::operator!=(const ModelConditionFlags &other) const
 {
 	return !equals(&other);
+}
+
+// ?forceModelConditionFlagsNotEqual@@YAPAXXZ absent-from-retail
+void *forceModelConditionFlagsNotEqual()
+{
+	Bool (ModelConditionFlags::*function)(const ModelConditionFlags &other) const = &ModelConditionFlags::operator!=;
+	return *(void **)&function;
 }

@@ -61,10 +61,19 @@ private:
 	int m_bfmeSlots;							// +0x12b0
 };
 
-BfmeSlotLD *Gen_008A0C90::bfmeAt(int offset) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva008A1E80DataItem.cpp.
+inline __declspec(noinline) BfmeSlotLD *Gen_008A0C90::bfmeAt(int offset) const
 {
 	int index = ((m_bfmeEnd - m_bfmeBegin) + offset) % m_bfmeSlots;
 	if (index >= 0)
 		return m_bfmeBegin + index;
 	return m_bfmeBegin + (index + m_bfmeSlots);
+}
+
+// ?forceGen_008A0C90BfmeAt@@YAPAXXZ absent-from-retail
+void *forceGen_008A0C90BfmeAt()
+{
+	BfmeSlotLD * (Gen_008A0C90::*function)(int offset) const = &Gen_008A0C90::bfmeAt;
+	return *(void **)&function;
 }

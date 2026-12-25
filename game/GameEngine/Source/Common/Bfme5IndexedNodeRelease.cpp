@@ -50,7 +50,9 @@ private:
 };
 
 // ?bfmeRelease@BfmeIndexedNodesFM@@QAEXH@Z
-void BfmeIndexedNodesFM::bfmeRelease(int index)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva00198F00RemoveOwnedTeams.cpp.
+inline __declspec(noinline) void BfmeIndexedNodesFM::bfmeRelease(int index)
 {
 	bfmePrepareRelease(index);
 
@@ -115,4 +117,11 @@ void BfmeIndexedNodesFM::bfmePrepareRelease(int index)
 		if (node->m_chainNext)
 			m_nodes[node->m_chainNext].m_chainPrevious = node->m_chainPrevious;
 	}
+}
+
+// ?forceBfmeIndexedNodesFMBfmeRelease@@YAPAXXZ absent-from-retail
+void *forceBfmeIndexedNodesFMBfmeRelease()
+{
+	void (BfmeIndexedNodesFM::*function)(int index) = &BfmeIndexedNodesFM::bfmeRelease;
+	return *(void **)&function;
 }

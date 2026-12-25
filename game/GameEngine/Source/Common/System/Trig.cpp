@@ -12,12 +12,16 @@ float Rva00873900ASin(float x)
     return (float)asin(x);
 }
 
-float Sin(float radians)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva005FED60WindUpdate.cpp.
+inline __declspec(noinline) float Sin(float radians)
 {
     return sinf(radians);
 }
 
-float Cos(float radians)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva005FED60WindUpdate.cpp.
+inline __declspec(noinline) float Cos(float radians)
 {
     return cosf(radians);
 }
@@ -45,4 +49,18 @@ float deg2rad(float degrees)
 float rad2deg(float radians)
 {
     return radians * 57.2957763671875f;
+}
+
+// ?forceCos@@YAPAXXZ absent-from-retail
+void *forceCos()
+{
+	float (*function)(float radians) = &Cos;
+	return *(void **)&function;
+}
+
+// ?forceSin@@YAPAXXZ absent-from-retail
+void *forceSin()
+{
+	float (*function)(float radians) = &Sin;
+	return *(void **)&function;
 }

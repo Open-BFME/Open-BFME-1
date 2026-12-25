@@ -16,6 +16,14 @@ struct GeometryRecord
 	~GeometryRecord();
 };
 
-GeometryRecord::~GeometryRecord()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in GeometryParseOther.cpp.
+inline __declspec(noinline) GeometryRecord::~GeometryRecord()
 {
+}
+
+// ?forceGeometryRecordDtorGeometryRecord@@YAXPAUGeometryRecord@@@Z absent-from-retail
+void forceGeometryRecordDtorGeometryRecord(GeometryRecord *object)
+{
+	object->GeometryRecord::~GeometryRecord();
 }

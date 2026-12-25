@@ -157,7 +157,9 @@ private:
 };
 
 // ?set@GeometryInfo@@QAEXW4GeometryType@@_NMMM@Z
-void GeometryInfo::set(GeometryType type, Bool isSmall, Real height,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in GeometryParseOther.cpp.
+inline __declspec(noinline) void GeometryInfo::set(GeometryType type, Bool isSmall, Real height,
 	Real majorRadius, Real minorRadius)
 {
 	BfmeElem60 shape(type, height, majorRadius, minorRadius);
@@ -167,4 +169,12 @@ void GeometryInfo::set(GeometryType type, Bool isSmall, Real height,
 		m_shapes.resize(1);
 	m_shapes[0] = shape;
 	calcBoundingStuff();
+}
+
+// ?forceGeometryInfoSet@@YAPAXXZ absent-from-retail
+void *forceGeometryInfoSet()
+{
+	void (GeometryInfo::*function)(GeometryType type, Bool isSmall, Real height,
+	Real majorRadius, Real minorRadius) = &GeometryInfo::set;
+	return *(void **)&function;
 }

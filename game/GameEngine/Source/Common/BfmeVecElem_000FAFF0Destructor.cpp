@@ -51,7 +51,9 @@ private:
 };
 
 // ??1BfmeVecElem_000FAFF0@@QAE@XZ
-BfmeVecElem_000FAFF0::~BfmeVecElem_000FAFF0()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in UnitRevivalTrackerRevive000FAB10.cpp.
+inline __declspec(noinline) BfmeVecElem_000FAFF0::~BfmeVecElem_000FAFF0()
 {
 }
 
@@ -61,4 +63,10 @@ BfmeVecElem_000FAFF0::~BfmeVecElem_000FAFF0()
 void bfmeDeleteBfmeVecElem_000FAFF0(BfmeVecElem_000FAFF0 *block)
 {
 	delete block;
+}
+
+// ?forceBfmeVecElem_000FAFF0DtorBfmeVecElem_000FAFF0@@YAXPAVBfmeVecElem_000FAFF0@@@Z absent-from-retail
+void forceBfmeVecElem_000FAFF0DtorBfmeVecElem_000FAFF0(BfmeVecElem_000FAFF0 *object)
+{
+	object->BfmeVecElem_000FAFF0::~BfmeVecElem_000FAFF0();
 }

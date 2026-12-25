@@ -37,7 +37,9 @@ private:
 	int m_activeTail;
 };
 
-int Rva00359330StringRecordTable::findRecordIndex( AsciiString *name )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva0035DD40GroupParserParse.cpp.
+inline __declspec(noinline) int Rva00359330StringRecordTable::findRecordIndex( AsciiString *name )
 {
 	unsigned int nameIndex = findNameIndex( name );
 	if ( nameIndex < m_nameIndexesEnd - m_nameIndexesBegin )
@@ -79,7 +81,9 @@ private:
 	int m_activeTail;
 };
 
-int Rva00359530StringRecordTable::findRecordIndex( AsciiString *name )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva0035DF10ScriptParserParse.cpp.
+inline __declspec(noinline) int Rva00359530StringRecordTable::findRecordIndex( AsciiString *name )
 {
 	unsigned int nameIndex = findNameIndex( name );
 	if ( nameIndex < m_nameIndexesEnd - m_nameIndexesBegin )
@@ -90,4 +94,18 @@ int Rva00359530StringRecordTable::findRecordIndex( AsciiString *name )
 	}
 
 	return -1;
+}
+
+// ?forceRva00359330StringRecordTableFindRecordIndex@@YAPAXXZ absent-from-retail
+void *forceRva00359330StringRecordTableFindRecordIndex()
+{
+	int (Rva00359330StringRecordTable::*function)(AsciiString *name) = &Rva00359330StringRecordTable::findRecordIndex;
+	return *(void **)&function;
+}
+
+// ?forceRva00359530StringRecordTableFindRecordIndex@@YAPAXXZ absent-from-retail
+void *forceRva00359530StringRecordTableFindRecordIndex()
+{
+	int (Rva00359530StringRecordTable::*function)(AsciiString *name) = &Rva00359530StringRecordTable::findRecordIndex;
+	return *(void **)&function;
 }

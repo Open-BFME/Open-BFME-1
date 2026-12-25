@@ -35,7 +35,9 @@ public:
 	Rva008951B0Node *m_bfmeHead;
 };
 
-Rva008951B0Handle Rva008951B0Owner::find( void *key )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in AptLinkerLoad00896AF0.cpp.
+inline __declspec(noinline) Rva008951B0Handle Rva008951B0Owner::find( void *key )
 {
 	Rva008951B0Node *node = m_bfmeHead;
 
@@ -48,4 +50,11 @@ Rva008951B0Handle Rva008951B0Owner::find( void *key )
 	}
 
 	return Rva008951B0Handle( 0 );
+}
+
+// ?forceRva008951B0OwnerFind@@YAPAXXZ absent-from-retail
+void *forceRva008951B0OwnerFind()
+{
+	Rva008951B0Handle (Rva008951B0Owner::*function)(void *key) = &Rva008951B0Owner::find;
+	return *(void **)&function;
 }

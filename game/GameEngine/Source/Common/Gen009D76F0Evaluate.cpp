@@ -51,7 +51,9 @@ public:
 	BfmeStringBuckets009D76F0 buckets;
 };
 
-void *Gen009D76F0::evaluate( void *argument )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in xfer_save.cpp.
+inline __declspec(noinline) void *Gen009D76F0::evaluate( void *argument )
 {
 	const char *const &key = *static_cast<const char **>( argument );
 	Gen009D76F0 *table = this;
@@ -64,4 +66,11 @@ void *Gen009D76F0::evaluate( void *argument )
 	{
 	}
 	return node;
+}
+
+// ?forceGen009D76F0Evaluate@@YAPAXXZ absent-from-retail
+void *forceGen009D76F0Evaluate()
+{
+	void * (Gen009D76F0::*function)(void *argument) = &Gen009D76F0::evaluate;
+	return *(void **)&function;
 }

@@ -92,7 +92,10 @@ public:
 	char *m_samplePool;
 };
 
-void Rva0069A6F0Owner::setReverb(Rva0069A6F0Playing **pp)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in MilesAudioManagerProcessAmbientStreams.cpp,
+// MilesAudioManagerStopChain.cpp.
+inline __declspec(noinline) void Rva0069A6F0Owner::setReverb(Rva0069A6F0Playing **pp)
 {
 	Rva0069A6F0Playing *p = *pp;
 	switch (p->m_type)
@@ -131,4 +134,11 @@ void Rva0069A6F0Owner::setReverb(Rva0069A6F0Playing **pp)
 		return;
 	}
 	}
+}
+
+// ?forceRva0069A6F0OwnerSetReverb@@YAPAXXZ absent-from-retail
+void *forceRva0069A6F0OwnerSetReverb()
+{
+	void (Rva0069A6F0Owner::*function)(Rva0069A6F0Playing **pp) = &Rva0069A6F0Owner::setReverb;
+	return *(void **)&function;
 }

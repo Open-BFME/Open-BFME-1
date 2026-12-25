@@ -20,7 +20,9 @@ public:
 	float m_bfmeRow2;
 };
 
-void Rva001B49E0Owner::setPosition( const Coord3D *position )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in LocomotorMovementSteps.cpp.
+inline __declspec(noinline) void Rva001B49E0Owner::setPosition( const Coord3D *position )
 {
 	Coord3D local;
 
@@ -31,4 +33,11 @@ void Rva001B49E0Owner::setPosition( const Coord3D *position )
 	m_bfmeRow0 = local.x;
 	m_bfmeRow1 = local.y;
 	m_bfmeRow2 = local.z;
+}
+
+// ?forceRva001B49E0OwnerSetPosition@@YAPAXXZ absent-from-retail
+void *forceRva001B49E0OwnerSetPosition()
+{
+	void (Rva001B49E0Owner::*function)(const Coord3D *position) = &Rva001B49E0Owner::setPosition;
+	return *(void **)&function;
 }

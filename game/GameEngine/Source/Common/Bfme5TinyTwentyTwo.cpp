@@ -21,7 +21,9 @@ private:
 };
 
 // ?bfmeDistanceSquared@Gen_0016E370@@QBEMPBVBfmeSpotCN@@@Z
-float Gen_0016E370::bfmeDistanceSquared(const BfmeSpotCN *other) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in AnimalAIUpdate_update.cpp.
+inline __declspec(noinline) float Gen_0016E370::bfmeDistanceSquared(const BfmeSpotCN *other) const
 {
 	float dx = m_bfmeX - other->m_bfmeX;
 	float dy = m_bfmeY - other->m_bfmeY;
@@ -140,4 +142,11 @@ private:
 bool Gen_001C4990::bfmeHasBit(int bit) const
 {
 	return (m_bfmeMask & (1 << (bit & 31))) != 0;
+}
+
+// ?forceGen_0016E370BfmeDistanceSquared@@YAPAXXZ absent-from-retail
+void *forceGen_0016E370BfmeDistanceSquared()
+{
+	float (Gen_0016E370::*function)(const BfmeSpotCN *other) const = &Gen_0016E370::bfmeDistanceSquared;
+	return *(void **)&function;
 }

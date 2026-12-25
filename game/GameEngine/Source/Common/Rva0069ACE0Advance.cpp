@@ -48,7 +48,9 @@ public:
 	float m_step;
 };
 
-unsigned char Rva0069ACE0Owner::advance(Rva0069ACE0Obj **pp)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in MilesAudioManagerStopChain.cpp.
+inline __declspec(noinline) unsigned char Rva0069ACE0Owner::advance(Rva0069ACE0Obj **pp)
 {
 	Rva0069ACE0Obj *o = *pp;
 	if (o->m_f39)
@@ -91,4 +93,11 @@ unsigned char Rva0069ACE0Owner::advance(Rva0069ACE0Obj **pp)
 		}
 	}
 	return 1;
+}
+
+// ?forceRva0069ACE0OwnerAdvance@@YAPAXXZ absent-from-retail
+void *forceRva0069ACE0OwnerAdvance()
+{
+	unsigned char (Rva0069ACE0Owner::*function)(Rva0069ACE0Obj **pp) = &Rva0069ACE0Owner::advance;
+	return *(void **)&function;
 }

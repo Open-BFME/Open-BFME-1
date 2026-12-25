@@ -15,6 +15,14 @@ public:
 	virtual void nextLine(Char *buf, Int bufSize);
 };
 
-void StreamingArchiveFile::nextLine(Char *buf, Int bufSize)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in StreamingArchiveFile.cpp.
+inline __declspec(noinline) void StreamingArchiveFile::nextLine(Char *buf, Int bufSize)
 {
+}
+
+// ?forceStreamingArchiveFileNextLine@@YAXPAVStreamingArchiveFile@@PADH@Z absent-from-retail
+void forceStreamingArchiveFileNextLine(StreamingArchiveFile *object, Char *buf, Int bufSize)
+{
+	object->StreamingArchiveFile::nextLine(buf, bufSize);
 }

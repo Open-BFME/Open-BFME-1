@@ -46,11 +46,20 @@ private:
 };
 
 // ?bfmePush@Gen_00896500@@QAEXPAPAVBfmeRefBC@@@Z
-void Gen_00896500::bfmePush(BfmeRefBC **value)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in AptLinkerLoad00896AF0.cpp.
+inline __declspec(noinline) void Gen_00896500::bfmePush(BfmeRefBC **value)
 {
 	BfmeNodeBC *node = new BfmeNodeBC(*value);
 
 	node->m_next = m_head;
 
 	m_head = node;
+}
+
+// ?forceGen_00896500BfmePush@@YAPAXXZ absent-from-retail
+void *forceGen_00896500BfmePush()
+{
+	void (Gen_00896500::*function)(BfmeRefBC **value) = &Gen_00896500::bfmePush;
+	return *(void **)&function;
 }

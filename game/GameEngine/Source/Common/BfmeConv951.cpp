@@ -33,7 +33,9 @@ float BfmeGap951::bfmeGapA951(const BfmePt951 *a, const BfmePt951 *b) const
 	return gap * gap;
 }
 
-float BfmeGap951::bfmeGapB951(const BfmePt951 *other) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in AIAttackMeleeHordeApproachTargetState_computePath.cpp.
+inline __declspec(noinline) float BfmeGap951::bfmeGapB951(const BfmePt951 *other) const
 {
 	float dx = m_bfmeX - other->m_bfmeX;
 	float dy = m_bfmeY - other->m_bfmeY;
@@ -42,4 +44,11 @@ float BfmeGap951::bfmeGapB951(const BfmePt951 *other) const
 	if (gap < 0.0f)
 		return 0.0f;
 	return gap * gap;
+}
+
+// ?forceBfmeGap951BfmeGapB951@@YAPAXXZ absent-from-retail
+void *forceBfmeGap951BfmeGapB951()
+{
+	float (BfmeGap951::*function)(const BfmePt951 *other) const = &BfmeGap951::bfmeGapB951;
+	return *(void **)&function;
 }

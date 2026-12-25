@@ -24,7 +24,9 @@ public:
 	BfmeNodeVMU *m_bfme00;
 };
 
-void BfmeListVMU::bfmeEraseVMU(BfmeNodeVMU **it)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in AptLinkerLoad00896AF0.cpp.
+inline __declspec(noinline) void BfmeListVMU::bfmeEraseVMU(BfmeNodeVMU **it)
 {
 	BfmeNodeVMU *t = *it;
 	BfmeNodeVMU *p = m_bfme00;
@@ -56,4 +58,11 @@ void BfmeListVMU::bfmeEraseVMU(BfmeNodeVMU **it)
 		reinterpret_cast<Gen_00893990 *>(n)->bfmeCleanup();
 		g_bfmeFreeDWF(n);
 	}
+}
+
+// ?forceBfmeListVMUBfmeEraseVMU@@YAPAXXZ absent-from-retail
+void *forceBfmeListVMUBfmeEraseVMU()
+{
+	void (BfmeListVMU::*function)(BfmeNodeVMU **it) = &BfmeListVMU::bfmeEraseVMU;
+	return *(void **)&function;
 }

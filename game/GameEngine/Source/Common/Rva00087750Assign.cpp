@@ -26,7 +26,11 @@ private:
 	Rva00087750Counted *m_ptr;
 };
 
-Rva00087750Ref &Rva00087750Ref::operator=(const Rva00087750Ref &rhs)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in AudioManager_isMusicAlreadyLoaded.cpp,
+// MilesAudioManagerXferAudioHandle.cpp,
+// Rva0041ABE0ReplaceResource.cpp.
+inline __declspec(noinline) Rva00087750Ref &Rva00087750Ref::operator=(const Rva00087750Ref &rhs)
 {
 	if (this != &rhs)
 	{
@@ -63,4 +67,11 @@ Rva00087860Ref &Rva00087860Ref::operator=(const Rva00087860Ref &rhs)
 		m_ptr = rhs.m_ptr;
 	}
 	return *this;
+}
+
+// ?forceRva00087750RefAssign@@YAPAXXZ absent-from-retail
+void *forceRva00087750RefAssign()
+{
+	Rva00087750Ref & (Rva00087750Ref::*function)(const Rva00087750Ref &rhs) = &Rva00087750Ref::operator=;
+	return *(void **)&function;
 }

@@ -23,7 +23,10 @@ public:
 	unsigned *m_bfmeP;
 };
 
-BfmeRefVGO &BfmeRefVGO::bfmeAssignVGO(const BfmeRefVGO &o)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in AptLinkerLoad00896AF0.cpp,
+// Gen00896320Append.cpp.
+inline __declspec(noinline) BfmeRefVGO &BfmeRefVGO::bfmeAssignVGO(const BfmeRefVGO &o)
 {
 	if (&o != this)
 	{
@@ -34,4 +37,11 @@ BfmeRefVGO &BfmeRefVGO::bfmeAssignVGO(const BfmeRefVGO &o)
 			Rva00894D80Accessor::increment(m_bfmeP);
 	}
 	return *this;
+}
+
+// ?forceBfmeRefVGOBfmeAssignVGO@@YAPAXXZ absent-from-retail
+void *forceBfmeRefVGOBfmeAssignVGO()
+{
+	BfmeRefVGO & (BfmeRefVGO::*function)(const BfmeRefVGO &o) = &BfmeRefVGO::bfmeAssignVGO;
+	return *(void **)&function;
 }

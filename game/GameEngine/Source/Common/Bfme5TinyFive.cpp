@@ -55,7 +55,9 @@ private:
 };
 
 // ?bfmeAny@Gen_00208330@@QBEEXZ
-unsigned char Gen_00208330::bfmeAny(void) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva0076C080AdvanceAnimation.cpp.
+inline __declspec(noinline) unsigned char Gen_00208330::bfmeAny(void) const
 {
 	for (unsigned int index = 0; index < 10; ++index)
 	{
@@ -107,4 +109,11 @@ private:
 void Gen_001E19F0::bfmeArm(int delay)
 {
 	m_deadline = g_bfmeClockBL->m_frame + delay;
+}
+
+// ?forceGen_00208330BfmeAny@@YAPAXXZ absent-from-retail
+void *forceGen_00208330BfmeAny()
+{
+	unsigned char (Gen_00208330::*function)(void) const = &Gen_00208330::bfmeAny;
+	return *(void **)&function;
 }
