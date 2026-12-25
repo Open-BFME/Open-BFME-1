@@ -320,7 +320,9 @@ void BoneFXUpdate::doParticleSystemAtBone(const ParticleSystemTemplate *particle
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // ?computeNextClientFXTime@BoneFXUpdate@@IAEXPBUBaseBoneListInfo@@AAH@Z present-unmatched
-void BoneFXUpdate::computeNextClientFXTime(const BaseBoneListInfo *info, Int &nextFrame)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in BoneFXUpdate_update_Thunk.cpp.
+inline __declspec(noinline) void BoneFXUpdate::computeNextClientFXTime(const BaseBoneListInfo *info, Int &nextFrame)
 {
 	if (info->onlyOnce) {
 		nextFrame = -1;
@@ -332,7 +334,9 @@ void BoneFXUpdate::computeNextClientFXTime(const BaseBoneListInfo *info, Int &ne
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // ?computeNextLogicFXTime@BoneFXUpdate@@IAEXPBUBaseBoneListInfo@@AAH@Z present-unmatched
-void BoneFXUpdate::computeNextLogicFXTime(const BaseBoneListInfo *info, Int &nextFrame)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in BoneFXUpdate_update_Thunk.cpp.
+inline __declspec(noinline) void BoneFXUpdate::computeNextLogicFXTime(const BaseBoneListInfo *info, Int &nextFrame)
 {
 	if (info->onlyOnce) {
 		nextFrame = -1;
@@ -570,3 +574,25 @@ void BoneFXUpdate::loadPostProcess( void )
 	UpdateModule::loadPostProcess();
 
 }  // end loadPostProcess
+
+struct ForceBoneFXUpdateComputeNextClientFXTime : public BoneFXUpdate
+{
+	void call(const BaseBoneListInfo *info, Int &nextFrame) { computeNextClientFXTime(info, nextFrame); }
+};
+
+// ?forceBoneFXUpdateComputeNextClientFXTime@@YAXPAUForceBoneFXUpdateComputeNextClientFXTime@@PBUBaseBoneListInfo@@AAH@Z absent-from-retail
+void forceBoneFXUpdateComputeNextClientFXTime(ForceBoneFXUpdateComputeNextClientFXTime *object, const BaseBoneListInfo *info, Int &nextFrame)
+{
+	object->call(info, nextFrame);
+}
+
+struct ForceBoneFXUpdateComputeNextLogicFXTime : public BoneFXUpdate
+{
+	void call(const BaseBoneListInfo *info, Int &nextFrame) { computeNextLogicFXTime(info, nextFrame); }
+};
+
+// ?forceBoneFXUpdateComputeNextLogicFXTime@@YAXPAUForceBoneFXUpdateComputeNextLogicFXTime@@PBUBaseBoneListInfo@@AAH@Z absent-from-retail
+void forceBoneFXUpdateComputeNextLogicFXTime(ForceBoneFXUpdateComputeNextLogicFXTime *object, const BaseBoneListInfo *info, Int &nextFrame)
+{
+	object->call(info, nextFrame);
+}

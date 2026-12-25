@@ -24,9 +24,26 @@ public:
 	void insert_overflow(int *pos, const int &x, const __true_type &tag, unsigned int fill_len, bool at_end);
 };
 
-void vector<int, allocator<int> >::_M_insert_overflow(
+// Select-any COMDAT: a strong definition would collide in the link with the
+// instantiations in the files that use vector<int>.
+inline __declspec(noinline) void vector<int, allocator<int> >::_M_insert_overflow(
 	int *pos, const int &x, const __true_type &tag, unsigned int fill_len, bool at_end)
 {
 	((IntInsertOverflowShim *)this)->insert_overflow(pos, x, tag, fill_len, at_end);
 }
+}
+
+struct ForceIntVectorInsertOverflow : public _STL::vector<int, _STL::allocator<int> >
+{
+	void call(int *pos, const int &x, const _STL::__true_type &tag, unsigned int fill_len, bool at_end)
+	{
+		_M_insert_overflow(pos, x, tag, fill_len, at_end);
+	}
+};
+
+// ?forceIntVectorInsertOverflow@@YAXPAUForceIntVectorInsertOverflow@@PAHABHABU__true_type@_STL@@I_N@Z absent-from-retail
+void forceIntVectorInsertOverflow(ForceIntVectorInsertOverflow *object, int *pos, const int &x,
+	const _STL::__true_type &tag, unsigned int fill_len, bool at_end)
+{
+	object->call(pos, x, tag, fill_len, at_end);
 }

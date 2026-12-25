@@ -14,7 +14,14 @@
 #include <bitset>
 #include "Common/AsciiString.h"
 #define BFME_STRING_INLINE_H
+// ObjectPlacement0038A770.cpp also builds as its own file; its external helper
+// and the local class get other names here so the two objects do not collide.
+// ?emitNetworkPlace0038A770@@YAPAVObject@@HABVAsciiString@@AAUCoord3D@@PAVPlayer@@PBVPlayerTemplate@@@Z absent-from-retail
+#define emitPlace0038A770 emitNetworkPlace0038A770
+#define Context0038A770 NetworkContext0038A770
 #include "ObjectPlacement0038A770.cpp"
+#undef Context0038A770
+#undef emitPlace0038A770
 
 // Retail inlines ~AsciiString at every scope exit and calls
 // StringBase<char>::releaseBuffer (0x00887940) directly, never the

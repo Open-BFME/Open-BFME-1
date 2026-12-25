@@ -399,7 +399,9 @@ void W3DGhostObject::updateParentObject(Object *object, PartitionData *mod)
 /**Remove the dummy render objects from scene that belong to given player*/
 // ------------------------------------------------------------------------------------------------
 // ?removeFromScene@W3DGhostObject@@IAEXH@Z present-unmatched
-void W3DGhostObject::removeFromScene(int playerIndex)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in W3DGhostObjectSetLocalPlayerIndex.cpp.
+inline __declspec(noinline) void W3DGhostObject::removeFromScene(int playerIndex)
 {
 	W3DRenderObjectSnapshot *snap=m_parentSnapshots[playerIndex];
 
@@ -414,7 +416,9 @@ void W3DGhostObject::removeFromScene(int playerIndex)
 /**Add the dummy render objects to scene so player sees the correct version within the fog*/
 // ------------------------------------------------------------------------------------------------
 // ?addToScene@W3DGhostObject@@IAEXH@Z present-unmatched
-void W3DGhostObject::addToScene(int playerIndex)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in W3DGhostObjectSetLocalPlayerIndex.cpp.
+inline __declspec(noinline) void W3DGhostObject::addToScene(int playerIndex)
 {
 	W3DRenderObjectSnapshot *snap=m_parentSnapshots[playerIndex];
 
@@ -1083,3 +1087,25 @@ void W3DGhostObjectManager::xfer( Xfer *xfer )
 	}  // end else, loading
 
 }  // end xfer
+
+struct ForceW3DGhostObjectRemoveFromScene : public W3DGhostObject
+{
+	void call(int playerIndex) { removeFromScene(playerIndex); }
+};
+
+// ?forceW3DGhostObjectRemoveFromScene@@YAXPAUForceW3DGhostObjectRemoveFromScene@@H@Z absent-from-retail
+void forceW3DGhostObjectRemoveFromScene(ForceW3DGhostObjectRemoveFromScene *object, int playerIndex)
+{
+	object->call(playerIndex);
+}
+
+struct ForceW3DGhostObjectAddToScene : public W3DGhostObject
+{
+	void call(int playerIndex) { addToScene(playerIndex); }
+};
+
+// ?forceW3DGhostObjectAddToScene@@YAXPAUForceW3DGhostObjectAddToScene@@H@Z absent-from-retail
+void forceW3DGhostObjectAddToScene(ForceW3DGhostObjectAddToScene *object, int playerIndex)
+{
+	object->call(playerIndex);
+}

@@ -319,7 +319,9 @@ static WWINLINE void Rva006D7EA0RotateVector(const Matrix3D &A, const Vector3 &i
 	out->Z = z;
 }
 
-Int W3DBridge::getModelVertices(VertexFormatXYZNDUV1 *destination_vb, Int curVertex, Real xOffset,
+// Helper copy: the retail definition lives in W3DBridgeGetModelVerticesThunk.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) Int W3DBridge::getModelVertices(VertexFormatXYZNDUV1 *destination_vb, Int curVertex, Real xOffset,
 																Vector3 &vec, Vector3 &vecNormal, Vector3 &vecZ, Vector3 &offset, 
 																const Matrix3D &mtx, 
 																MeshClass *pMesh, RefRenderObjListIterator *pLightsIterator)

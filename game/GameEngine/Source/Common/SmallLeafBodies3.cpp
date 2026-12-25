@@ -6,7 +6,7 @@
 // ret 4 -- three dwords copied out of a reference into a member aggregate.  The
 // `add ecx` rather than a displacement off `this` is the aggregate's own
 // assignment operator inlined, with ecx made to point at the member.
-#define BFME_BLOCK_ASSIGN( NAME, LEAD, DWORDS )                               \
+#define BFME_BLOCK_ASSIGN_AS( LINKAGE, NAME, LEAD, DWORDS )                   \
 	struct Block##NAME                                                        \
 	{                                                                         \
 		unsigned int m_dword[ DWORDS ];                                       \
@@ -19,7 +19,10 @@
 		char         m_lead[ LEAD ];                                          \
 		Block##NAME  m_block;                                                 \
 	};                                                                        \
-	void NAME::set( const Block##NAME &value ) { m_block = value; }
+	LINKAGE void NAME::set( const Block##NAME &value ) { m_block = value; }
+#define BFME_BLOCK_STRONG
+#define BFME_BLOCK_ASSIGN( NAME, LEAD, DWORDS )                               \
+	BFME_BLOCK_ASSIGN_AS( BFME_BLOCK_STRONG, NAME, LEAD, DWORDS )
 
 // mov eax,[esp+4] / mov edx,[eax] / mov [ecx+<D>],edx / mov eax,[eax+4] /
 // mov [ecx+<D>+4],eax / ret 4 -- two dwords, copied field by field off `this`
@@ -77,7 +80,9 @@ BFME_BLOCK_ASSIGN( Rva00299790BlockAssign, 0x8, 3 )
 BFME_BLOCK_ASSIGN( Rva00299990BlockAssign, 0x8, 3 )
 BFME_BLOCK_ASSIGN( Rva002BB950BlockAssign, 0x498, 3 )
 BFME_BLOCK_ASSIGN( Rva003A1030BlockAssign, 0xA4, 3 )
-BFME_BLOCK_ASSIGN( Rva003D5C60BlockAssign, 0x848, 3 )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in LocomotorMovementSteps.cpp.
+BFME_BLOCK_ASSIGN_AS( inline __declspec(noinline), Rva003D5C60BlockAssign, 0x848, 3 )
 BFME_BLOCK_ASSIGN( Rva004094A0BlockAssign, 0x48, 3 )
 BFME_BLOCK_ASSIGN( Rva006C55E0BlockAssign, 0x1440, 4 )
 BFME_BLOCK_ASSIGN( Rva0077E010BlockAssign, 0x134, 3 )
@@ -135,3 +140,10 @@ int __stdcall Rva0058A830First( int first, int second )
 	return first;
 }
 
+
+// ?forceRva003D5C60BlockAssignSet@@YAPAXXZ absent-from-retail
+void *forceRva003D5C60BlockAssignSet()
+{
+	void (Rva003D5C60BlockAssign::*function)(const BlockRva003D5C60BlockAssign &value) = &Rva003D5C60BlockAssign::set;
+	return *(void **)&function;
+}

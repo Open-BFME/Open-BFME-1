@@ -28,7 +28,9 @@
 #include "GameLogic/AIPathfind.h"
 #include "GameLogic/TerrainLogic.h"
 
-void Pathfinder::adjustCoordToCell(Int cellX, Int cellY, Bool centerInCell, Coord3D &position, PathfindLayerEnum layer)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in PathfinderSnapClosestGoalPosition.cpp.
+inline __declspec(noinline) void Pathfinder::adjustCoordToCell(Int cellX, Int cellY, Bool centerInCell, Coord3D &position, PathfindLayerEnum layer)
 {
 	if (centerInCell) {
 		position.x = ((Real)cellX + 0.5f) * PATHFIND_CELL_SIZE_F;
@@ -38,4 +40,15 @@ void Pathfinder::adjustCoordToCell(Int cellX, Int cellY, Bool centerInCell, Coor
 		position.y = ((Real)cellY+0.05) * PATHFIND_CELL_SIZE_F;
 	}
 	position.z = TheTerrainLogic->getLayerHeight( position.x, position.y, layer );
+}
+
+struct ForcePathfinderAdjustCoordToCell : public Pathfinder
+{
+	void call(Int cellX, Int cellY, Bool centerInCell, Coord3D &position, PathfindLayerEnum layer) { adjustCoordToCell(cellX, cellY, centerInCell, position, layer); }
+};
+
+// ?forcePathfinderAdjustCoordToCell@@YAXPAUForcePathfinderAdjustCoordToCell@@HH_NAAUCoord3D@@W4PathfindLayerEnum@@@Z absent-from-retail
+void forcePathfinderAdjustCoordToCell(ForcePathfinderAdjustCoordToCell *object, Int cellX, Int cellY, Bool centerInCell, Coord3D &position, PathfindLayerEnum layer)
+{
+	object->call(cellX, cellY, centerInCell, position, layer);
 }

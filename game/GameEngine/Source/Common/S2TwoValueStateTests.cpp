@@ -23,7 +23,7 @@
 // is typed `int` only because the compare is a dword compare -- an enum with
 // int underlying type encodes identically.
 
-#define BFME_TWO_VALUE_TEST( NAME, OFFSET, A, B )                         \
+#define BFME_TWO_VALUE_TEST_AS( LINKAGE, NAME, OFFSET, A, B )             \
 	class NAME                                                            \
 	{                                                                     \
 	public:                                                               \
@@ -31,15 +31,20 @@
 		char m_lead[ OFFSET ];                                            \
 		int m_state;                                                      \
 	};                                                                    \
-	int NAME::isEither() const                                            \
+	LINKAGE int NAME::isEither() const                                    \
 	{                                                                     \
 		return m_state == ( A ) || m_state == ( B );                      \
 	}
+#define BFME_STRONG
+#define BFME_TWO_VALUE_TEST( NAME, OFFSET, A, B )                         \
+	BFME_TWO_VALUE_TEST_AS( BFME_STRONG, NAME, OFFSET, A, B )
 
 // @?isEither@Rva0029BBC0@@QBEHXZ 0x0029BBC0
 BFME_TWO_VALUE_TEST( Rva0029BBC0, 0x004, 1, 3 )
 // @?isEither@Rva0075AF00@@QBEHXZ 0x0075AF00
-BFME_TWO_VALUE_TEST( Rva0075AF00, 0x034, 0x400, 0x800 )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in W3DModelDrawRva00778590.cpp.
+BFME_TWO_VALUE_TEST_AS( inline __declspec(noinline), Rva0075AF00, 0x034, 0x400, 0x800 )
 // @?isEither@Rva0005C5E0@@QBEHXZ 0x0005C5E0
 BFME_TWO_VALUE_TEST( Rva0005C5E0, 0x10C, 1, 5 )
 
@@ -70,4 +75,11 @@ bool Rva004D8F50( int state )
 	if( state == 3 || state == 2 )
 		return true;
 	return false;
+}
+
+// ?forceRva0075AF00IsEither@@YAPAXXZ absent-from-retail
+void *forceRva0075AF00IsEither()
+{
+	int (Rva0075AF00::*function)() const = &Rva0075AF00::isEither;
+	return *(void **)&function;
 }

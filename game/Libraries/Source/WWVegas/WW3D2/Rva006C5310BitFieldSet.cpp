@@ -28,8 +28,17 @@ private:
 	unsigned int ShaderBits;
 };
 
-void ShaderClass::Set_Cull_Mode( CullModeType x )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies from shader.h.
+inline __declspec(noinline) void ShaderClass::Set_Cull_Mode( CullModeType x )
 {
 	ShaderBits &= ~MASK_CULLMODE;
 	ShaderBits |= x << SHIFT_CULLMODE;
+}
+
+// ?forceShaderClassSetCullMode@@YAPAXXZ absent-from-retail
+void *forceShaderClassSetCullMode()
+{
+	void (ShaderClass::*function)(ShaderClass::CullModeType x) = &ShaderClass::Set_Cull_Mode;
+	return *(void **)&function;
 }

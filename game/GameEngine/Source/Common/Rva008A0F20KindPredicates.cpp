@@ -63,14 +63,20 @@ public:
 	Bool isKind0DOr12(bool allowClear) const;
 };
 
-#define RVA_KIND_PREDICATE( NAME, KIND )                                  \
-	Bool Rva008A0F20Header::NAME(void) const                              \
+#define RVA_KIND_PREDICATE_AS( LINKAGE, NAME, KIND )                      \
+	LINKAGE Bool Rva008A0F20Header::NAME(void) const                      \
 	{                                                                     \
 		return ( m_bits04 & 0x3f ) == KIND                                \
 				&& !( (UnsignedByte)~( m_bits04 >> 15 ) & 1 );            \
 	}
 
-RVA_KIND_PREDICATE( isKind13, 0x13 )
+#define RVA_KIND_STRONG
+#define RVA_KIND_PREDICATE( NAME, KIND )                                  \
+	RVA_KIND_PREDICATE_AS( RVA_KIND_STRONG, NAME, KIND )
+
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva008A15F0TickIntervalTimers.cpp.
+RVA_KIND_PREDICATE_AS( inline __declspec(noinline), isKind13, 0x13 )
 RVA_KIND_PREDICATE( isKind0C, 0x0c )
 RVA_KIND_PREDICATE( isKind0F, 0x0f )
 RVA_KIND_PREDICATE( isKind11, 0x11 )
@@ -121,4 +127,11 @@ UnsignedByte Rva008A0F20Header::isBit15Clear(void) const
 	flag = ~flag;
 	flag &= 1;
 	return flag;
+}
+
+// ?forceRva008A0F20HeaderIsKind13@@YAPAXXZ absent-from-retail
+void *forceRva008A0F20HeaderIsKind13()
+{
+	Bool (Rva008A0F20Header::*function)(void) const = &Rva008A0F20Header::isKind13;
+	return *(void **)&function;
 }

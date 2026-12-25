@@ -96,16 +96,19 @@ public:
 		void *evaluate( void *argument );                                     \
 	};
 
-#define BFME_SELF_PAIR_MAKER( NAME, CALLEE )                                  \
+#define BFME_SELF_PAIR_MAKER_AS( LINKAGE, NAME, CALLEE )                      \
 	class NAME : public CALLEE                                                \
 	{                                                                         \
 	public:                                                                   \
 		SelfPair make( void *argument );                                      \
 	};                                                                        \
-	SelfPair NAME::make( void *argument )                                     \
+	LINKAGE SelfPair NAME::make( void *argument )                             \
 	{                                                                         \
 		return SelfPair( evaluate( argument ), this );                        \
 	}
+#define BFME_SELF_PAIR_STRONG
+#define BFME_SELF_PAIR_MAKER( NAME, CALLEE )                                  \
+	BFME_SELF_PAIR_MAKER_AS( BFME_SELF_PAIR_STRONG, NAME, CALLEE )
 
 
 BFME_SELF_PAIR_HASH_CALLEE( 000D7180 )
@@ -190,5 +193,14 @@ BFME_SELF_PAIR_MAKER( Rva006AB680Maker, Rva006A8050Lookup )
 BFME_SELF_PAIR_MAKER( Rva006AC3E0Maker, AudioEventInfoHashLookup )
 BFME_SELF_PAIR_MAKER( Rva006AC410Maker, AudioEventInfoHashLookup )
 BFME_SELF_PAIR_MAKER( Rva006AC5A0Maker, Rva006A8050Lookup )
-BFME_SELF_PAIR_MAKER( Rva009D7A40Maker, Gen009D76F0 )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in xfer_save.cpp.
+BFME_SELF_PAIR_MAKER_AS( inline __declspec(noinline), Rva009D7A40Maker, Gen009D76F0 )
 BFME_SELF_PAIR_MAKER( Rva009D7860Maker, Gen009D76F0 )
+
+// ?forceRva009D7A40MakerMake@@YAPAXXZ absent-from-retail
+void *forceRva009D7A40MakerMake()
+{
+	SelfPair (Rva009D7A40Maker::*function)(void *argument) = &Rva009D7A40Maker::make;
+	return *(void **)&function;
+}
