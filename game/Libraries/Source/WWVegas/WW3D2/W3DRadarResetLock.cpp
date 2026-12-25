@@ -84,10 +84,11 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(BfmeCsVHM *
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BfmeCsVHM *critical_section);
 extern "C" unsigned long __stdcall GetCurrentThreadId();
 
-extern void *g_bfmeEventVHM;
-extern BfmeCsVHM g_bfmeCsVHM;
-extern volatile int g_bfmeOwnerVHM;
-extern volatile int g_bfmeDepthVHM;
+// Shared with the device initialization and release paths in dxwrapper.cpp.
+void *g_bfmeEventVHM;
+BfmeCsVHM g_bfmeCsVHM;
+volatile int g_bfmeOwnerVHM;
+volatile int g_bfmeDepthVHM;
 
 void __cdecl W3DRadarResetLock()
 {

@@ -6,25 +6,29 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *criticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *criticalSection);
 
+struct BfmeCsVHM
+{
+	char m_bfmePad[24];
+};
+
+extern void *g_bfmeEventVHM;
+extern BfmeCsVHM g_bfmeCsVHM;
+extern volatile int g_bfmeOwnerVHM;
+extern volatile int g_bfmeDepthVHM;
+
 class DX8Wrapper
 {
 public:
 	static unsigned char Try_Acquire_Device_Lock(unsigned long timeout);
-
-private:
-	static void *WaitHandle;
-	static char CriticalSection[24];
-	static volatile unsigned long OwnerThreadId;
-	static volatile unsigned LockCount;
 };
 
 unsigned char DX8Wrapper::Try_Acquire_Device_Lock(unsigned long timeout)
 {
-	if (WaitForSingleObject(WaitHandle, timeout) == 0x102)
+	if (WaitForSingleObject(g_bfmeEventVHM, timeout) == 0x102)
 		return 0;
-	EnterCriticalSection(CriticalSection);
-	OwnerThreadId = GetCurrentThreadId();
-	++LockCount;
-	LeaveCriticalSection(CriticalSection);
+	EnterCriticalSection(&g_bfmeCsVHM);
+	g_bfmeOwnerVHM = GetCurrentThreadId();
+	g_bfmeDepthVHM = static_cast<unsigned>(g_bfmeDepthVHM) + 1;
+	LeaveCriticalSection(&g_bfmeCsVHM);
 	return 1;
 }
