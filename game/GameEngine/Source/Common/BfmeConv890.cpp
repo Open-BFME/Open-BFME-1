@@ -354,14 +354,20 @@ struct BfmeHoldFAE
 };
 
 extern int *g_rva0018EC80;		// retail 0x012ACB50, defined in Rva0018EC80Get.cpp
-extern int g_bfmeBFAE;
+// Retail 0x012ACB4C, defined in GameLogic/Map/PolygonTrigger.cpp.
+class PolygonTrigger
+{
+	friend void bfmeGoFAE();
+protected:
+	static int s_currentID;
+};
 extern int TheBfmeDrawableDirtyFlags;	// retail 0x012EF418
 
 void bfmeGoFAE()
 {
 	BfmeItemFAE *p = ((BfmeHoldFAE*)g_rva0018EC80)->m_bfmeP;
 	((BfmeHoldFAE*)g_rva0018EC80)->m_bfmeP = 0;
-	g_bfmeBFAE = 1;
+	PolygonTrigger::s_currentID = 1;
 	if (p)
 		p->bfmeDelFAE(1);
 	TheBfmeDrawableDirtyFlags |= 1;

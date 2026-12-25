@@ -82824,7 +82824,6 @@ name,address,notes
 ?g_bfmeB991@@3PAVBfmeB991@@A,0x00EF9D88,pin
 ?g_bfmeBEAX@@3PAVBfmeRefEAX@@A,0x00F07184,pin ref B for BfmeConv2013
 ?g_bfmeBEUA@@3PAVBfmeGlobBEUA@@A,0x00EED748,pin
-?g_bfmeBFAE@@3HA,0x00EACB4C,pin
 ?g_bfmeBMG@@3HA,0x00EB9660,pin
 ?g_bfmeBVIW@@3PAXA,0x00F0A600,pin
 ?g_bfmeBadE15@@3UBfmeShapeE15@@A,0x00ED4CE8,Open-BFME5 sentinel for 0x0087E150

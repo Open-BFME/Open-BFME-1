@@ -16,7 +16,7 @@
 // GlobalData's m_waterExtentX/m_waterExtentY (+0x80/+0x84). The node is
 // threaded on the +0xc tail cursor through its own +4 link, the +0x10-rooted
 // chain is rescanned to keep m_id ahead of every node's +0xc id, and m_id+1 is
-// republished into the global id counter g_bfmeBFAE.
+// republished into the global id counter PolygonTrigger::s_currentID.
 
 #include "ascii_string.h"
 
@@ -38,7 +38,13 @@ public:
 	BfmeOwnVVB *m_nodes;		// +0x4 (after the implicit vptr)
 };
 
-extern int g_bfmeBFAE;
+// Retail 0x012ACB4C, defined in GameLogic/Map/PolygonTrigger.cpp.
+class PolygonTrigger
+{
+	friend class Rva00190F10Owner;
+protected:
+	static int s_currentID;
+};
 
 // upstream layout: Code/GameEngine/Source/Common/BfmeOwnVVBConstructors.cpp
 class BfmeOwnVVB : public BfmeOwnVVBNodeList
@@ -180,8 +186,8 @@ bool Rva00190F10Owner::rva00190f10(void *argA, Rva00190F10Arg *argB)
 		m_scanCursor = *m_scanCursor ? &(*m_scanCursor)->m_nodes : 0;
 	}
 
-	if (m_id + 1 > g_bfmeBFAE)
-		g_bfmeBFAE = m_id + 1;
+	if (m_id + 1 > PolygonTrigger::s_currentID)
+		PolygonTrigger::s_currentID = m_id + 1;
 
 	g_bfmeDirtyBG |= 1;
 	return true;

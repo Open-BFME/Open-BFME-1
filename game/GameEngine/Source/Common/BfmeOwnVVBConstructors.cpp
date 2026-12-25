@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // Open-BFME7: the two constructors of the BfmeOwnVVB owner whose destructor
 // landed in BfmeOwnVVBDestructor.cpp: 0x001903F0 (id, arg) and 0x00190340
-// (arg, id drawn from the global counter g_bfmeBFAE). The node-list pointer at
+// (arg, id drawn from the global counter PolygonTrigger::s_currentID). The node-list pointer at
 // +4 is zeroed before the vptr store, so it lives in a non-virtual base; the
 // two AsciiString members default to null, the six-element table is built by
 // the CRT vector constructor iterator over an out-of-line element ctor/dtor,
@@ -26,7 +26,13 @@ private:
 	char m_body[4];
 };
 
-extern int g_bfmeBFAE;
+// Retail 0x012ACB4C, defined in GameLogic/Map/PolygonTrigger.cpp.
+class PolygonTrigger
+{
+	friend class BfmeOwnVVB;
+protected:
+	static int s_currentID;
+};
 
 class BfmeOwnVVB : public BfmeOwnVVBNodeList
 {
@@ -54,7 +60,7 @@ BfmeOwnVVB::BfmeOwnVVB(int id, void *arg)
 }
 
 BfmeOwnVVB::BfmeOwnVVB(void *arg)
-	: m_id(g_bfmeBFAE++), m_extra3c(0)
+	: m_id(PolygonTrigger::s_currentID++), m_extra3c(0)
 {
 	init(arg);
 }

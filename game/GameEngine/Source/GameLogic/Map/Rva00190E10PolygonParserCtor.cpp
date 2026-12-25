@@ -22,10 +22,12 @@ class PolygonTrigger
 {
 public:
     virtual ~PolygonTrigger();
+protected:
+    friend class Rva00190E10PolygonParser;
+    static int s_currentID;  // retail 0x012ACB4C, defined in PolygonTrigger.cpp
 };
 struct BfmePolygonTriggerTable { PolygonTrigger *head; };
 extern int *g_rva0018EC80;  // retail 0x012ACB50, defined in Rva0018EC80Get.cpp
-extern int g_bfmeBFAE;
 extern int TheBfmeDrawableDirtyFlags;
 class BfmeLinkNode;
 extern BfmeLinkNode *g_Rva00EEF41C;
@@ -56,7 +58,7 @@ Rva00190E10PolygonParser::Rva00190E10PolygonParser(
     m_14 = 0;
     PolygonTrigger *old = ((BfmePolygonTriggerTable*)g_rva0018EC80)->head;
     ((BfmePolygonTriggerTable*)g_rva0018EC80)->head = 0;
-    g_bfmeBFAE = 1;
+    PolygonTrigger::s_currentID = 1;
     delete old;
     TheBfmeDrawableDirtyFlags |= 1;
 }
