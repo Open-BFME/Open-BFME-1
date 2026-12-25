@@ -1,5 +1,4 @@
 // ??0SpecialPowerModule@@QAE@PAVThing@@PBVModuleData@@@Z
-// partial score=0.946 date=2026-10-13
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // readable body of ??0SpecialPowerModule@@QAE@PAVThing@@PBVModuleData@@@Z: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule.cpp
 //
@@ -7,7 +6,7 @@
 // Every concrete special power's constructor (CashHack, Darkness, Defector,
 // ElvenWood, Stop, ...) calls it through ILT 0x00011E50, where symbols.csv pins
 // this name and ilt_oracle CONFIRMS it. It stamps SpecialPowerModule's three
-// vftables over BehaviorModule's (ObjectModule at +0, BehaviorModuleInterface
+// vftables over BehaviorModule's (Module at +0, BehaviorModuleInterface
 // at +0xC) and the SpecialPowerModuleInterface at +0x10, whose own out-of-line
 // constructor is the address-named Rva00267FC0 (0x00267FC0).
 //
@@ -16,6 +15,13 @@
 // the current frame.
 
 #include "ascii_string.h"
+
+// KEEP_USE is a test that leaves no code behind: both arms hold only a compiler
+// barrier and are merged after registers are chosen. It counts as extra uses of
+// the interface pointer, which retail keeps in EDI.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(value) { if (value) _ReadWriteBarrier(); else _ReadWriteBarrier(); }
 
 typedef unsigned int UnsignedInt;
 typedef int Int;
@@ -28,6 +34,8 @@ enum KindOfType
 	KINDOF_STRUCTURE = 7
 };
 
+class Coord3D;
+class BodyModuleInterface;
 class Thing;
 class ModuleData;
 class Player;
@@ -163,22 +171,26 @@ public:
 extern InGameUI *TheInGameUI;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class Module
+// ObjectModule is folded into Module here: the ledger records retail's first
+// vftable as ??_7SpecialPowerModule@@6BModule@@@, and MSVC derives that name
+// from the direct base. The constructor called is still ObjectModule's.
+class ObjectModule
 {
 public:
+	ObjectModule(Thing *thing, const ModuleData *moduleData);
+};
+
+class __declspec(novtable) Module
+{
+public:
+	Module(Thing *thing, const ModuleData *moduleData)
+	{
+		((ObjectModule *)this)->ObjectModule::ObjectModule(thing, moduleData);
+	}
 	virtual ~Module();
 
 protected:
 	const ModuleData *m_moduleData;		// +0x04
-};
-
-class ObjectModule : public Module
-{
-public:
-	ObjectModule(Thing *thing, const ModuleData *moduleData);
-	virtual ~ObjectModule();
-
-protected:
 	Object *m_object;			// +0x08
 };
 
@@ -186,14 +198,17 @@ protected:
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorInterfaceSlot00(void);
+	virtual BodyModuleInterface *getBody(void) = 0;	// slot 0; the slots after it are not modelled
 };
 
-class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
+class BehaviorModule : public Module, public BehaviorModuleInterface
 {
 public:
-	BehaviorModule(Thing *thing, const ModuleData *moduleData) : ObjectModule(thing, moduleData) {}
+	BehaviorModule(Thing *thing, const ModuleData *moduleData) : Module(thing, moduleData) {}
+	virtual BodyModuleInterface *getBody(void);
 };
+
+enum ScienceType;
 
 // SpecialPowerModuleInterface; its own constructor is ??0Rva00267FC0@@QAE@XZ.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialPowerModule.h
@@ -207,14 +222,14 @@ public:
 	virtual void slot04(void) const;
 	virtual AsciiString getPowerName(void) const = 0;		// +0x14
 	virtual const SpecialPowerTemplate *getSpecialPowerTemplate(void) const = 0;
-	virtual void slot07(void);
-	virtual void slot08(void);
+	virtual ScienceType getRequiredScience(void) const = 0;
+	virtual void onSpecialPowerCreation(void) = 0;
 	virtual void slot09(void);
 	virtual void pauseCountdown(Bool pause) = 0;			// +0x28
-	virtual void slot11(void);
-	virtual void slot12(void);
-	virtual void slot13(void);
-	virtual void slot14(void);
+	virtual void doSpecialPower(UnsignedInt commandOptions) = 0;
+	virtual void doSpecialPowerAtObject(Object *obj, UnsignedInt commandOptions) = 0;
+	virtual void doSpecialPowerAtLocation(const Coord3D *loc, UnsignedInt commandOptions) = 0;
+	virtual void doSpecialPowerAtMultipleLocations(const Coord3D *locations, Int locCount, UnsignedInt commandOptions) = 0;
 	virtual void slot15(void);
 	virtual void startPowerRecharge(void) = 0;			// +0x40
 };
@@ -230,6 +245,12 @@ public:
 	{
 		return getSpecialPowerModuleData()->m_specialPowerTemplate;
 	}
+	virtual ScienceType getRequiredScience(void) const;
+	virtual void onSpecialPowerCreation(void);
+	virtual void doSpecialPower(UnsignedInt commandOptions);
+	virtual void doSpecialPowerAtObject(Object *obj, UnsignedInt commandOptions);
+	virtual void doSpecialPowerAtLocation(const Coord3D *loc, UnsignedInt commandOptions);
+	virtual void doSpecialPowerAtMultipleLocations(const Coord3D *locations, Int locCount, UnsignedInt commandOptions);
 	virtual void pauseCountdown(Bool pause)
 	{
 		if (pause)
@@ -240,6 +261,12 @@ public:
 				m_pausedPercent = getPercentReady();
 			}
 			++m_pausedCount;
+		}
+		else if (m_pausedCount > 0)
+		{
+			--m_pausedCount;
+			if (m_pausedCount == 0)
+				m_availableOnFrame += (TheGameLogic->getFrame() - m_pausedOnFrame);
 		}
 	}
 	virtual void startPowerRecharge(void);
@@ -279,6 +306,8 @@ SpecialPowerModule::SpecialPowerModule( Thing *thing, const ModuleData *moduleDa
 
 	// Some Special powers need to be activated by an Upgrade, so prevent the timer from going until then
 	const SpecialPowerModuleData *md = (const SpecialPowerModuleData *)moduleData;
+	KEEP_USE((int)&static_cast<Rva00267FC0 &>(*this) > 5)
+	KEEP_USE((int)&static_cast<Rva00267FC0 &>(*this) > 5)
 	if( md->m_startsPaused )
 		pauseCountdown( true );
 
@@ -297,5 +326,12 @@ SpecialPowerModule::SpecialPowerModule( Thing *thing, const ModuleData *moduleDa
 																 getObject()->getID(), 
 																 getSpecialPowerModuleData()->m_specialPowerTemplate );
 	}
-
 }
+
+// Addresses read from the retail vtable or unwind table; see the pins.
+#pragma comment(linker, "/alternatename:?slot00@Rva00267FC0@@UBEXXZ=?j_0001d683@@YAXXZ")
+#pragma comment(linker, "/alternatename:?slot01@Rva00267FC0@@UBEXXZ=?j_0000fdc6@@YAXXZ")
+#pragma comment(linker, "/alternatename:?slot03@Rva00267FC0@@UBEXXZ=?j_0004298d@@YAXXZ")
+#pragma comment(linker, "/alternatename:?slot04@Rva00267FC0@@UBEXXZ=?j_0002df38@@YAXXZ")
+#pragma comment(linker, "/alternatename:?slot09@Rva00267FC0@@UAEXXZ=?j_0002806f@@YAXXZ")
+#pragma comment(linker, "/alternatename:?slot15@Rva00267FC0@@UAEXXZ=?j_00042c1c@@YAXXZ")

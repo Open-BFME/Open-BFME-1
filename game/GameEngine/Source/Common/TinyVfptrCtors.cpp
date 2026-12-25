@@ -1,4 +1,4 @@
-// One hundred and forty-five 9-byte __thiscall bodies of the single shape
+// One hundred and forty-four 9-byte __thiscall bodies of the single shape
 //
 //     mov eax,ecx / mov dword ptr [eax],<DIR32> / ret
 //
@@ -12,7 +12,7 @@
 // takes a DIR32 site's four bytes from retail, so the address each ctor stores
 // is not evidence and is not reconstructed here -- what these rows prove is the
 // SHAPE (copy this, store one relocated dword, return this), together with the
-// fact that all 145 addresses are distinct.
+// fact that all 144 addresses are distinct.
 //
 // IDENTITY IS NOT RECOVERED.  Every class name is derived from the retail RVA
 // of its constructor; the virtual member is declared and never defined, which
@@ -92,7 +92,6 @@ BFME_VFPTR_CTOR( Rva0022CC70 )
 BFME_VFPTR_CTOR( Rva002321A0 )
 BFME_VFPTR_CTOR( Rva0024F680 )
 BFME_VFPTR_CTOR( Rva00253BF0 )
-BFME_VFPTR_CTOR( Rva00267FC0 )
 BFME_VFPTR_CTOR( Rva0026A700 )
 BFME_VFPTR_CTOR( Rva0026E890 )
 BFME_VFPTR_CTOR( Rva002818A0 )

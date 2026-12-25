@@ -165,7 +165,8 @@ ScienceType SpecialPowerModule::getRequiredScience( void ) const
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-const SpecialPowerTemplate * SpecialPowerModule::getSpecialPowerTemplate( void ) const
+// Pick-any like the copy that SpecialPowerModule_ctor.cpp compiles for its own use.
+inline __declspec(noinline) const SpecialPowerTemplate * SpecialPowerModule::getSpecialPowerTemplate( void ) const
 {
 
 	return getSpecialPowerModuleData()->m_specialPowerTemplate;
@@ -517,7 +518,8 @@ void SpecialPowerModule::doSpecialPowerUsingWaypoints( const Waypoint *way, Unsi
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-void SpecialPowerModule::pauseCountdown( Bool pause )
+// Pick-any like the copy that SpecialPowerModule_ctor.cpp compiles for its own use.
+inline __declspec(noinline) void SpecialPowerModule::pauseCountdown( Bool pause )
 {
 	if (pause)// If pausing
 	{
@@ -596,3 +598,11 @@ void SpecialPowerModule::xfer( Xfer *xfer )
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/SpecialPowerModule_loadPostProcessMethodThunk.cpp
 // ?loadPostProcess@SpecialPowerModule@@MAEXXZ: retail body 0x0026A1A0 lives in game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule_loadPostProcessMethodThunk.cpp; the Zero Hour body here was a second strong definition.
+
+// ?forceSpecialPowerModulePause@@YAXPAVSpecialPowerModule@@@Z absent-from-retail
+// Emits the two pick-any bodies above for the link.
+void forceSpecialPowerModulePause( SpecialPowerModule *module )
+{
+	if( module->SpecialPowerModule::getSpecialPowerTemplate() )
+		module->SpecialPowerModule::pauseCountdown( TRUE );
+}
