@@ -136,7 +136,11 @@ public:
 	static UnicodeString TheEmptyString;
 
 	UnicodeString() : m_data( 0 ) {}
-	UnicodeString( const unsigned short *text );
+	// Retail calls the base constructor at 0x00888DE0 here.
+	__forceinline UnicodeString( const unsigned short *text )
+	{
+		((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase( text );
+	}
 	UnicodeString( const UnicodeString &other )
 	{
 		((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(
