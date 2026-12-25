@@ -1,30 +1,20 @@
 // cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/shims/campaignmanagerascii /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWLib
 
-// Retail reaches both compareNoCase and releaseBuffer as StringBase<G>
-// members so UnicodeString is spelled as the derived class rather than a
-// stand-in. That also rules out the languagefilter shim here -- its minimal
-// StringBase would redefine the real one that AsciiString.h pulls in.
 #include "Common/AsciiString.h"
 
 #include "../../Include/Common/Enums/SlotState.h"
 
-
-
-
-
-
-
-
-
 // Modelled on the AsciiString shim rather than derived from StringBase: the
 // real StringBase default ctor is out of line so inheriting it emits a call
 // where retail inlines a single zero store and shares the zero with the EH
-// state. An undefined ~UnicodeString is already pinned to the same address as
-// releaseBuffer<G>. unsigned short not wchar_t because this TU compiles with
-// /Zc:wchar_t- and pulls no header declaring wchar_t; G is unsigned short.
+// state. At +0x5B the local string releases its buffer directly (0x008881D0).
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
 #include "../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"
 inline UnicodeString::UnicodeString() { m_text = 0; }
+inline UnicodeString::~UnicodeString()
+{
+	reinterpret_cast<StringBase<unsigned short> *>(this)->releaseBuffer();
+}
 
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameInfo.h
