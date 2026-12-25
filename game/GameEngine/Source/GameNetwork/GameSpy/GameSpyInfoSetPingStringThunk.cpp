@@ -16,7 +16,15 @@ private:
 };
 
 // ?setPingString@GameSpyInfo@@UAEXABVAsciiString@@@Z
-void GameSpyInfo::setPingString(const AsciiString &ping)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in PeerDefs.cpp.
+inline __declspec(noinline) void GameSpyInfo::setPingString(const AsciiString &ping)
 {
 	m_ping = ping;
+}
+
+// ?forceGameSpyInfoSetPingString@@YAXPAVGameSpyInfo@@ABVAsciiString@@@Z absent-from-retail
+void forceGameSpyInfoSetPingString(GameSpyInfo *object, const AsciiString &ping)
+{
+	object->GameSpyInfo::setPingString(ping);
 }

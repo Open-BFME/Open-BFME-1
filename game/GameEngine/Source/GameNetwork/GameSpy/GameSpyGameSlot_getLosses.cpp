@@ -17,7 +17,16 @@ private:
 };
 
 // Retail RVA 0x006370B0.
-Int GameSpyGameSlot::getLosses(void) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in LobbyUtilsGameTooltip.cpp.
+inline __declspec(noinline) Int GameSpyGameSlot::getLosses(void) const
 {
 	return m_losses;
+}
+
+// ?forceGameSpyGameSlotGetLosses@@YAPAXXZ absent-from-retail
+void *forceGameSpyGameSlotGetLosses()
+{
+	Int (GameSpyGameSlot::*function)(void) const = &GameSpyGameSlot::getLosses;
+	return *(void **)&function;
 }
