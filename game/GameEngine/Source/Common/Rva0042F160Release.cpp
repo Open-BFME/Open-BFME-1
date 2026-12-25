@@ -1,4 +1,4 @@
-// cl: /O2 /Ob0
+// cl: /O2
 
 #include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
 

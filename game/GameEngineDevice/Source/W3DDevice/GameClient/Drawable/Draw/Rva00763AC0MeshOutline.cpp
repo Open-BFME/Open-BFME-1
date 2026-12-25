@@ -102,10 +102,16 @@ struct BfmeVector3BG
 	int m_008;
 };
 
-class Gen00375590EntryStorage
+// Keep the opaque return type used by W3DScriptedModelDrawGetRamp.cpp.
+class Gen00375590EntryStorage;
+
+// ILT 0x504C calls BfmeOwnVVB(void *) at 0x190340. The 0x88 allocation
+// and capacity passed in the argument slot match Gen00375590PlayerObjectCreate.cpp
+// and PolygonTriggerParse00190700.cpp.
+class BfmeOwnVVB
 {
 public:
-	Gen00375590EntryStorage(int count);
+	BfmeOwnVVB(void *arg);
 
 private:
 	char m_data[0x88];
@@ -117,10 +123,10 @@ public:
 	void bfmeAppendVector3(const BfmeVector3BG *point);
 };
 
-class Rva0077B3F0
+class AttachmentTransform007629F0
 {
 public:
-	void rva007629F0(Matrix3D &transform);
+	void adjust(Matrix3D &transform);
 };
 
 class Rva00763AC0
@@ -160,7 +166,7 @@ Gen00375590EntryStorage *Rva00763AC0::rva00763AC0(RenderObjClass *mesh, float *h
 	}
 	else
 		transform = obj->m_008;
-	((Rva0077B3F0 *)this)->rva007629F0(transform);
+	reinterpret_cast<AttachmentTransform007629F0 *>(this)->adjust(transform);
 	m_renderObject->Set_Transform(transform);
 	if (mesh && mesh->Class_ID() == RenderObjClass::CLASSID_MESH)
 	{
@@ -252,7 +258,7 @@ Gen00375590EntryStorage *Rva00763AC0::rva00763AC0(RenderObjClass *mesh, float *h
 				}
 				if (count > 2)
 				{
-					Gen00375590EntryStorage *poly = new Gen00375590EntryStorage(count + 1);
+					BfmeOwnVVB *poly = new BfmeOwnVVB(reinterpret_cast<void *>(count + 1));
 					for (i = 0; i < count; i++)
 					{
 						Vector3 pt;
@@ -265,7 +271,7 @@ Gen00375590EntryStorage *Rva00763AC0::rva00763AC0(RenderObjClass *mesh, float *h
 						*height = (float)ip.m_008;
 					}
 					mesh->Release_Ref();
-					return poly;
+					return reinterpret_cast<Gen00375590EntryStorage *>(poly);
 				}
 			}
 		}
