@@ -6,6 +6,11 @@
 //     emits absolute offsets and diverges (61.66% vs 100%).
 //   * every assignment is kept in retail's order, duplicates included -- see the
 //     SET_BASE_CONSTRUCTION_SPEED block, where retail assigns m_uiStrings[1] twice.
+//   * the forward declaration below. VC7.1 picks registers for the constants of the
+//     SET_RANDOM_COUNTER block (+0x1ff) by the number of front-end symbols that come
+//     before init(); with the ascii_string.h of d47d2ffd34 it otherwise takes eax for 4
+//     where retail takes ecx (31 bytes). Rebuild this file when that header changes.
+class Player;
 #include "script_engine.h"
 
 void ScriptEngine::init()
