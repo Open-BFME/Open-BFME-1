@@ -226,3 +226,13 @@ NetPacketList NetPacket::ConstructBigCommandPacketList(NetCommandRef *ref)
 
 	return packetList;
 }
+
+// Keep the destructor visible here so the factory's vtable uses the same
+// scalar deleting destructor as NetPacket_init.cpp (retail 0x006796D0).
+__forceinline NetPacket::~NetPacket()
+{
+	if (m_lastCommand != 0) {
+		delete m_lastCommand;
+		m_lastCommand = 0;
+	}
+}
