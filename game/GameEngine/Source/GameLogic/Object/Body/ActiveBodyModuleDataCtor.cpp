@@ -1,6 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?set@BFMERetailAsciiString@@QAEXPBDH@Z=?set@?$StringBase@D@@QAEXPBDH@Z")
 // Open-BFME: ActiveBodyModuleData's constructor, retail 0x0020F7C0, 230 bytes.
 //
 // The BFME1 module data is much wider than the Zero Hour twin, and every offset
