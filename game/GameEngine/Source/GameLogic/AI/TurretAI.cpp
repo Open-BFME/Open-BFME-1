@@ -786,7 +786,6 @@ void TurretAI::setTurretEnabled( Bool enabled )
  */
 // ?stopRotOrPitchSound@TurretAI@@AAEXXZ: retail body 0x0018D460 lives in game/GameEngine/Source/Common/BfmeConv1023.cpp;
 // the Zero Hour body here was a second strong definition.
-#pragma comment(linker, "/alternatename:?stopRotOrPitchSound@TurretAI@@AAEXXZ=?bfmeGo1023A@BfmeA1023@@QAEXXZ")
 
 #ifdef INTER_TURRET_DELAY
 //----------------------------------------------------------------------------------------------------------

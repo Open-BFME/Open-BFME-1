@@ -36,10 +36,10 @@ public:
 	char bfmeAsk1023(void);
 };
 
-class BfmeA1023
+class TurretAI
 {
-public:
-	void bfmeGo1023A(void);
+private:
+	void stopRotOrPitchSound();
 
 	char m_bfmePad[0x20];
 	BfmeSub1023 m_bfmeSub;
@@ -47,7 +47,7 @@ public:
 	int m_bfmeVal;
 };
 
-void BfmeA1023::bfmeGo1023A(void)
+void TurretAI::stopRotOrPitchSound()
 {
 	if (m_bfmeSub.bfmeAsk1023() != 0)
 		((BfmeG1023 *)TheAudio)->bfmeKill1023(m_bfmeVal);

@@ -29904,7 +29904,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeGo1022I@BfmeI1022@@QAEXXZ,,0x0052CD10,38,game/GameEngine/Source/Common/BfmeConv1022.cpp,matched,
 ?bfmeGo1022J@BfmeJ1022@@QAEXH@Z,,0x00558470,40,game/GameEngine/Source/Common/BfmeConv1022.cpp,matched,
 ?bfmeGo1022L@@YAHH@Z,,0x004B3C30,46,game/GameEngine/Source/Common/BfmeConv1022.cpp,matched,
-?bfmeGo1023A@BfmeA1023@@QAEXXZ,,0x0018D460,32,game/GameEngine/Source/Common/BfmeConv1023.cpp,matched,
 ?bfmeGo1023B@BfmeB1023@@QAEXH@Z,,0x00491F70,36,game/GameEngine/Source/Common/BfmeConv1023.cpp,matched,
 ?bfmeGo1023F@@YAXXZ,,0x004CAF00,41,game/GameEngine/Source/Common/BfmeConv1023.cpp,matched,
 ?bfmeGo1023H@BfmeS1023@@QAEXXZ,,0x002962C0,45,game/GameEngine/Source/Common/BfmeConv1023.cpp,matched,
@@ -173529,3 +173528,4 @@ uw_00c5568a,,0x00C5568A,33,game/Libraries/Source/WWVegas/WWLib/stlport_money_get
 ??0BfmeDecalRange00604C90@@QAE@XZ,,0x00604C90,16,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DProjectedShadowManagerRva007B23F0.cpp,matched,retail ILT 0x00037010 points to this 16-byte zero initializer passed by project007B23F0 for two pairs of 8-byte decal ranges;model=gpt-6;host=laptop
 ?Set_Specular@LightClass@@QAEXABVVector3@@@Z,,0x006E79E0,33,game/Libraries/Source/WWVegas/WW3D2/light.cpp,matched,LightClass inline setter emitted in light.cpp through the canonical light.h. Retain the selected 33-byte retail copy after dropping the unmatched W3DPropBuffer::drawProps duplicate.;model=gpt-6;host=laptop
 ?Create_Additional_Swap_Chain@DX8Wrapper@@SAPAUIDirect3DSwapChain8@@PAX@Z,,0x00905620,130,game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp,matched,D3D9 CreateAdditionalSwapChain windowed params. Slot 13 and the 56-byte BFME_PRESENT_PARAMETERS layout match retail. Reads +8 and +40 from the existing dxwrapper.cpp block at VA 0x013400C4.;model=gpt-6;host=laptop
+?stopRotOrPitchSound@TurretAI@@AAEXXZ,,0x0018D460,32,game/GameEngine/Source/Common/BfmeConv1023.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0018d460-turretai-stop-sound.md;model=claude-sonnet-5-6;host=ymo-workstation
