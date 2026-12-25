@@ -7,7 +7,10 @@ class AsciiString
 {
 public:
 	AsciiString();
-	AsciiString(const char *text);
+	AsciiString(const char *text)
+	{
+		((StringBase<char> *)this)->StringBase<char>::StringBase(text);
+	}
 	AsciiString(const AsciiString &that)
 	{
 		((StringBase<char> *)this)->StringBase<char>::StringBase(

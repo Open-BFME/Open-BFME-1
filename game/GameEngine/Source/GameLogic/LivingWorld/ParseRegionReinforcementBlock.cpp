@@ -49,7 +49,10 @@ public:
 			return result;
 		return thisLength - otherLength;
 	}
-	~AsciiString();
+	~AsciiString()
+	{
+		reinterpret_cast<StringBase<char> *>(this)->releaseBuffer();
+	}
 
 private:
 	char *m_text;
