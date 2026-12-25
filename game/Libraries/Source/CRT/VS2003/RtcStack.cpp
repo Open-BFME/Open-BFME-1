@@ -2,7 +2,7 @@
 // Independent reconstruction of native stack.obj's ordinary fastcall guard
 // checker, from retail, COFF identity/relocations and CodeView types. The
 // descriptor layouts are the public rtcapi.h definitions (8 and 12 bytes).
-// Its flag-dependent sibling remains assembly in RTC_CheckEsp.asm; no naked
+// Its flag-dependent sibling __RTC_CheckEsp comes from msvcrt.lib; no naked
 // C++ or compiler-generated import aliases are used here.
 #include <rtcapi.h>
 #pragma intrinsic(_ReturnAddress)
