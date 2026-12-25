@@ -5,18 +5,20 @@
 // Once the menu has started (+0x259) only a pressed escape (message 0x15,
 // key 1) is taken: states 1 and 2 ignore it, state 4 hides the credits, state
 // 7 leaves the battle school and every other state tells the movie
-// "EscapeKeyPressed".  Until then any key outside the credits, or a mouse move
+// (int)"EscapeKeyPressed".  Until then any key outside the credits, or a mouse move
 // (0x18) more than 20 pixels from where the first one landed, starts the menu:
-// the mouse is shown and the movie is told "ShowMainMenu".  The nested switch
+// the mouse is shown and the movie is told (int)"ShowMainMenu".  The nested switch
 // form follows Open-BFME-2's AptMainMenu handler at 0x00514950.  The member
 // name is unrecorded and keeps the address.
 #include <stdlib.h>
 
-class WindowManager
+// WindowManager's apt call at 0x004675F0, under its ledger name and argument words.
+class BfmeLevelAN
 {
 public:
-	void *_bfme_callAptFunction( unsigned int, const char *, int, const char *, const char *, const char *, const char *, const char * );
+	char *bfmeBuildAN( unsigned int, int, int, int, int, int, int, int );
 };
+class WindowManager;
 extern WindowManager *g_rva012F19E8WindowManager;
 
 class Mouse
@@ -72,8 +74,8 @@ int BfmeAptScreenMainMenu::rva0051E700( int message, int data, int state )
 					return 1;
 				if ( m_state264 == 4 )
 				{
-					g_rva012F19E8WindowManager->_bfme_callAptFunction(
-						m_level250, "HideCredits", 0, 0, 0, 0, 0, 0 );
+					reinterpret_cast<BfmeLevelAN *>( g_rva012F19E8WindowManager )->bfmeBuildAN(
+						m_level250, (int)"HideCredits", 0, 0, 0, 0, 0, 0 );
 					return 1;
 				}
 				if ( m_state264 == 7 )
@@ -81,8 +83,8 @@ int BfmeAptScreenMainMenu::rva0051E700( int message, int data, int state )
 					reinterpret_cast<AptMainMenu *>( this )->BattleSchool( 0 );
 					return 1;
 				}
-				g_rva012F19E8WindowManager->_bfme_callAptFunction(
-					m_level250, "EscapeKeyPressed", 0, 0, 0, 0, 0, 0 );
+				reinterpret_cast<BfmeLevelAN *>( g_rva012F19E8WindowManager )->bfmeBuildAN(
+					m_level250, (int)"EscapeKeyPressed", 0, 0, 0, 0, 0, 0 );
 				return 1;
 			}
 			break;
@@ -119,8 +121,8 @@ int BfmeAptScreenMainMenu::rva0051E700( int message, int data, int state )
 	{
 		TheMouse->_bfme_setEngineVisibility( true );
 		m_started259 = true;
-		g_rva012F19E8WindowManager->_bfme_callAptFunction(
-			m_level250, "ShowMainMenu", 0, 0, 0, 0, 0, 0 );
+		reinterpret_cast<BfmeLevelAN *>( g_rva012F19E8WindowManager )->bfmeBuildAN(
+			m_level250, (int)"ShowMainMenu", 0, 0, 0, 0, 0, 0 );
 	}
 
 	return 0;

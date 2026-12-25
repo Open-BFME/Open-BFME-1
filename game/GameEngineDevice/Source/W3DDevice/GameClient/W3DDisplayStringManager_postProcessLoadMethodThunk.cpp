@@ -66,7 +66,8 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/GameFont.h
-class FontLibrary
+class FontLibrary;
+class FontLibraryBFMERetail
 {
 public:
 	GameFont *getFont(AsciiString *name, float pointSize, Bool bold);
@@ -93,7 +94,7 @@ extern GameTextInterface *TheGameText;
 
 void W3DDisplayStringManager::postProcessLoad()
 {
-	GameFont *font = TheFontLibrary->getFont(
+	GameFont *font = ((FontLibraryBFMERetail *)TheFontLibrary)->getFont(
 		&TheDrawGroupInfo->m_fontName,
 		(float)TheDrawGroupInfo->m_fontSize,
 		TheDrawGroupInfo->m_fontIsBold);

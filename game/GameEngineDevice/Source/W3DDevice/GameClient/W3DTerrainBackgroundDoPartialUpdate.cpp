@@ -35,16 +35,13 @@ struct BfmeDX8ScopedLock
 class TextureClass;
 
 // Retail 0x012F7FE0: BaseHeightMapRenderObjClass *TheTerrainRenderObject
-// (W3DDevice/GameClient/BaseHeightMap.h). Only getStaticDiffuse is needed, so
-// the class stays opaque and the call is made through a cast at the one use.
-class BaseHeightMapRenderObjClass;
-extern BaseHeightMapRenderObjClass *TheTerrainRenderObject;
-
-class BfmeA1087
+// (W3DDevice/GameClient/BaseHeightMap.h). Only getStaticDiffuse is needed.
+class BaseHeightMapRenderObjClass
 {
 public:
 	int getStaticDiffuse( int x, int y );
 };
+extern BaseHeightMapRenderObjClass *TheTerrainRenderObject;
 
 struct BfmeCellVKF;
 class BfmeMapVKF
@@ -266,7 +263,7 @@ void W3DTerrainBackground::doPartialUpdate( const IRegion2D &partialRange, World
 			}
 
 			Vector3 pos;
-			curVb->diffuse = (alpha[0] << 24) | ((BfmeA1087 *)TheTerrainRenderObject)->getStaticDiffuse(i, j);
+			curVb->diffuse = (alpha[0] << 24) | TheTerrainRenderObject->getStaticDiffuse(i, j);
 			pos.Z = ((float)m_map->getHeight(i, j)*MAP_HEIGHT_SCALE);
 			pos.X = i*MAP_XY_FACTOR - m_map->getBorderSizeInline()*MAP_XY_FACTOR;
 			pos.Y = j*MAP_XY_FACTOR - m_map->getBorderSizeInline()*MAP_XY_FACTOR;
@@ -278,7 +275,7 @@ void W3DTerrainBackground::doPartialUpdate( const IRegion2D &partialRange, World
 			curVb++;
 			m_curNumCliffVertices++;
 
-			curVb->diffuse = (alpha[1] << 24) | ((BfmeA1087 *)TheTerrainRenderObject)->getStaticDiffuse(i + 1, j);
+			curVb->diffuse = (alpha[1] << 24) | TheTerrainRenderObject->getStaticDiffuse(i + 1, j);
 			pos.Z = ((float)m_map->getHeight(i + 1, j)*MAP_HEIGHT_SCALE);
 			pos.X = (i + 1)*MAP_XY_FACTOR - m_map->getBorderSizeInline()*MAP_XY_FACTOR;
 			pos.Y = j*MAP_XY_FACTOR - m_map->getBorderSizeInline()*MAP_XY_FACTOR;
@@ -290,7 +287,7 @@ void W3DTerrainBackground::doPartialUpdate( const IRegion2D &partialRange, World
 			curVb++;
 			m_curNumCliffVertices++;
 
-			curVb->diffuse = (alpha[3] << 24) | ((BfmeA1087 *)TheTerrainRenderObject)->getStaticDiffuse(i, j + 1);
+			curVb->diffuse = (alpha[3] << 24) | TheTerrainRenderObject->getStaticDiffuse(i, j + 1);
 			pos.Z = ((float)m_map->getHeight(i, j + 1)*MAP_HEIGHT_SCALE);
 			pos.X = i*MAP_XY_FACTOR - m_map->getBorderSizeInline()*MAP_XY_FACTOR;
 			pos.Y = (j + 1)*MAP_XY_FACTOR - m_map->getBorderSizeInline()*MAP_XY_FACTOR;
@@ -302,7 +299,7 @@ void W3DTerrainBackground::doPartialUpdate( const IRegion2D &partialRange, World
 			curVb++;
 			m_curNumCliffVertices++;
 
-			curVb->diffuse = (alpha[2] << 24) | ((BfmeA1087 *)TheTerrainRenderObject)->getStaticDiffuse(i + 1, j + 1);
+			curVb->diffuse = (alpha[2] << 24) | TheTerrainRenderObject->getStaticDiffuse(i + 1, j + 1);
 			pos.Z = ((float)m_map->getHeight(i + 1, j + 1)*MAP_HEIGHT_SCALE);
 			pos.X = (i + 1)*MAP_XY_FACTOR - m_map->getBorderSizeInline()*MAP_XY_FACTOR;
 			pos.Y = (j + 1)*MAP_XY_FACTOR - m_map->getBorderSizeInline()*MAP_XY_FACTOR;

@@ -39,10 +39,10 @@ public:
 	unsigned char m_anyPushChanged;
 };
 
-// The second BFME-only buffer has a distinct, 0x1E1CD0-byte layout.  Its
-// public class name has not been recovered, but the call at +0x308 proves the
+// The second BFME-only buffer has a distinct, 0x1E1CD0-byte layout, the
+// shrub buffer of the 0x0071EEC0 row. The call at +0x308 proves the
 // same CameraClass/RefRenderObjListIterator ABI and target body 0x0071EEC0.
-class Rva0071EEC0Buffer
+class W3DShrubBuffer
 {
 public:
 	void rva0071EEC0(CameraClass *camera,
@@ -76,7 +76,7 @@ protected:
 	VertexMaterialClass *m_vertexMaterialClass;       // +0x304C
 	unsigned char m_unmodeled3050[0x3094 - 0x3050];
 	W3DTreeBuffer *m_treeBuffer;                      // +0x3094
-	Rva0071EEC0Buffer *m_buffer3098;                  // +0x3098
+	W3DShrubBuffer *m_buffer3098;                  // +0x3098
 };
 
 // The already matched public method is a five-byte ILT-forwarding TU.  This

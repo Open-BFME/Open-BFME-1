@@ -216,7 +216,8 @@ public:
 	virtual BfmeAwakenLog *v6c(Int first, Int second);
 };
 
-extern BfmeAwakenDebug *TheBfmeAwakenDebug;
+extern void *g_Rva00F36E5C;
+#define TheBfmeAwakenDebug (*(BfmeAwakenDebug **)&g_Rva00F36E5C)
 extern bool _bfme_debugReportingEnabled();
 extern void _bfme_debugRecordCallsite(Int kind);
 

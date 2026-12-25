@@ -40,7 +40,7 @@ struct Rva00734CB0Light {
 		Real x, y, z;
 	} lightPos;
 };
-struct GlobalData {
+class GlobalData {
   public:
 	char m_pad00[0x218];
 	Int m_timeOfDay;
@@ -49,7 +49,7 @@ struct GlobalData {
 	char m_pad65c[0xdbc - 0x65c];
 	Bool m_field0dbc;
 };
-extern struct GlobalData *TheWritableGlobalData;
+extern class GlobalData *TheWritableGlobalData;
 template <int N> class Rva00734CB0Slots : public Rva00734CB0Slots<N - 1> {
   public:
 	virtual void slot(char (*)[N]) = 0;
@@ -83,6 +83,7 @@ struct Rva00734CB0MatDesc {
 		return m_color[i] ? m_color[i]->m_array : 0;
 	}
 };
+class BfmeC998 { public: void bfmeGo998C(int); };
 struct Rva009272E0Mesh {
 	char m_pad00[0x24];
 	Int m_polygons, m_vertices;
@@ -100,7 +101,13 @@ struct Rva009272E0Mesh {
 	const unsigned *Get_Color_Array(int i, bool create) const {
 		return m_matDesc->Get_Color_Array(i, create);
 	}
-	const Vector3 *rva009272e0(int);
+	// The ledger rows this body as BfmeC998::bfmeGo998C(int), declared void; it returns
+	// the vertex normal array.
+	const Vector3 *normalArray(int copy)
+	{
+		typedef const Vector3 *(BfmeC998::*NormalArray)(int);
+		return (reinterpret_cast<BfmeC998 *>(this)->*(NormalArray)&BfmeC998::bfmeGo998C)(copy);
+	}
 };
 class Rva00734CB0MaterialInfo {
   public:
@@ -315,7 +322,7 @@ void W3DTreeBuffer::rva00734CB0(void *dynamicLightsIterator) {
 			if (m_curNumTreeIndices[bNdx] + 3 * numIndex + 6 >= 60000)
 				break;
 			const Vector2 *uvs = m_treeTypes[type].m_mesh->Peek_Model()->Get_UV_Array_By_Index(0);
-			const Vector3 *normals = m_treeTypes[type].m_mesh->Peek_Model()->rva009272e0(0);
+			const Vector3 *normals = m_treeTypes[type].m_mesh->Peek_Model()->normalArray(0);
 			const unsigned *vecDiffuse =
 				m_treeTypes[type].m_mesh->Peek_Model()->Get_Color_Array(0, false);
 			UnsignedInt diffuse = 0;

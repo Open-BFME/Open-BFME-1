@@ -115,7 +115,8 @@ public:
 	H3DSAMPLE ptr_4;
 	unsigned char pad_8[0x38];
 };
-class Rva006A9800This { public: void rvaElemClose(Rva006A9800Elem *elem); };
+struct Rva006A5080Slot;
+class Rva006A5080Owner { public: void releaseSlot(Rva006A5080Slot *slot); };
 
 // Miles global mutex held for a scope, as in QueueAudioReference006A2B50.
 class Rva006A59F0MilesLock
@@ -284,7 +285,7 @@ void MilesAudioManager::rva006A59F0(PlayingAudio *release)
 			m_slotsB44[release->m_slot].byte_0 = 0;
 		}
 		AIL_stop_3D_sample(m_slotsB44[release->m_slot].ptr_4);
-		((Rva006A9800This *)this)->rvaElemClose(&m_slotsB44[release->m_slot]);
+		((Rva006A5080Owner *)this)->releaseSlot((Rva006A5080Slot *)&m_slotsB44[release->m_slot]);
 		released = true;
 		break;
 	}

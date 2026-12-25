@@ -153,6 +153,19 @@ public:
 		Color color = 0xffffffff);						// +0xF4
 };
 
+// Display's remaining-clock helper at 0x00793CD0, under its ledger name.
+class Gen_00793CD0
+{
+public:
+	void bfmeRun(void *, void *, void *, void *, void *, void *);
+	void drawRemainingRectClock(Real startX, Real startY, Real width,
+		Real height, Real percent, Color color)
+	{
+		typedef void (Gen_00793CD0::*Call)(Real, Real, Real, Real, Real, Color);
+		(this->*(Call)&Gen_00793CD0::bfmeRun)(startX, startY, width, height, percent, color);
+	}
+};
+
 class Display
 {
 public:
@@ -194,8 +207,6 @@ public:
 		Real endX, Real endY, Color color, Int mode);
 	void drawRectClock(Real startX, Real startY, Real width, Real height,
 		Real percent, Color color);
-	void drawRemainingRectClock(Real startX, Real startY, Real width,
-		Real height, Real percent, Color color);
 	void drawOpenRect(Real startX, Real startY, Real width, Real height,
 		Real lineWidth, Color color);
 };
@@ -437,7 +448,7 @@ void W3DGadgetPushButtonImageDrawThree(GameWindow *window, WinInstanceData *inst
 					(Real)size.x, (Real)size.y, (Real)pData->percentClock,
 					pData->colorClock);
 			else if (pData->drawClock == INVERSE_CLOCK)
-				TheDisplay->drawRemainingRectClock((Real)start.x, (Real)start.y,
+				((Gen_00793CD0 *)TheDisplay)->drawRemainingRectClock((Real)start.x, (Real)start.y,
 					(Real)size.x, (Real)size.y, (Real)pData->percentClock,
 					pData->colorClock);
 			pData->drawClock = 0;

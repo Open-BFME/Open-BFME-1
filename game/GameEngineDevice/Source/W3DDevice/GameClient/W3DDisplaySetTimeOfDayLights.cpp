@@ -165,7 +165,7 @@ extern View *TheTacticalView;
 class DX8Wrapper
 {
 public:
-    static bool Owns_Device_Lock();
+    static int Owns_Device_Lock();
 };
 
 class W3DDisplay
@@ -203,7 +203,7 @@ void W3DDisplay::setTimeOfDay(TimeOfDay tod)
     {
 
         ((Rva006C8E00Dispatch *)TheTerrainRenderObject)->invoke(tod);
-        if (DX8Wrapper::Owns_Device_Lock())
+        if ((char)DX8Wrapper::Owns_Device_Lock())
             TheTacticalView->forceRedraw();
 
     }

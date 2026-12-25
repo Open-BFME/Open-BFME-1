@@ -29,7 +29,7 @@ class Rva00944430 { void rva00944430(void **, CameraClass *, const float *); fri
 class Drawable { public: bool isDrawableEffectivelyHidden() const; };
 class GlobalData;
 class GameLogic;
-extern GlobalData *TheGlobalData;
+extern GlobalData *TheWritableGlobalData;
 extern GameLogic *TheGameLogic;
 struct Rva00715DC0GlobalView {
  char pad0[0x1b4]; unsigned m_defaultOcclusionDelay;
@@ -44,7 +44,7 @@ struct Rva00715DC0DrawableView {
  char pad3[0x3b0-0x114]; bool m_field3b0;
 };
 struct Rva00715DC0Info { unsigned field0; Rva00715DC0DrawableView *m_drawable; unsigned field8, m_flags; };
-#define DATA reinterpret_cast<Rva00715DC0GlobalView *>(TheGlobalData)
+#define DATA reinterpret_cast<Rva00715DC0GlobalView *>(TheWritableGlobalData)
 // Native STLport vector helper is out of line at ILT00007DD8/body00715D40.
 namespace _STL { template<> __declspec(noinline) void vector<RenderObjClass *>::push_back(RenderObjClass *const &x) {
  if (this->_M_finish != this->_M_end_of_storage._M_data) {

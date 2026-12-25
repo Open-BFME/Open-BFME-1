@@ -142,7 +142,6 @@ struct Rva005A00B0AudioClient
 	virtual void slotAC(const AudioEventRTS *event) const;	// fills m_eventInfo
 };
 
-extern Rva005A00B0AudioClient *TheAudioClientUpdate;
 
 class AudioManager;
 extern AudioManager *TheAudio;
@@ -261,7 +260,7 @@ AudioEventInfoRef Drawable::rva00417430AmbientInfo(BodyDamageType dt)
 		if (!sound->m_eventName.isEmpty())
 		{
 			if (!sound->m_eventInfo.m_info)
-				TheAudioClientUpdate->slotAC(sound);
+				((Rva005A00B0AudioClient *)TheAudio)->slotAC(sound);
 			return AudioEventInfoRef(sound->m_eventInfo.m_info);
 		}
 		else if (dt != BODY_PRISTINE && dt != BODY_RUBBLE)
@@ -270,7 +269,7 @@ AudioEventInfoRef Drawable::rva00417430AmbientInfo(BodyDamageType dt)
 			if (pristineSound->m_eventName.isNotEmpty())
 			{
 				if (!pristineSound->m_eventInfo.m_info)
-					TheAudioClientUpdate->slotAC(pristineSound);
+					((Rva005A00B0AudioClient *)TheAudio)->slotAC(pristineSound);
 				return pristineSound->m_eventInfo;
 			}
 		}
@@ -288,7 +287,7 @@ AudioEventInfoRef Drawable::rva004175F0AmbientInfo(BodyDamageType dt)
 	if (!sound->m_eventName.isEmpty())
 	{
 		if (!sound->m_eventInfo.m_info)
-			TheAudioClientUpdate->slotAC(sound);
+			((Rva005A00B0AudioClient *)TheAudio)->slotAC(sound);
 		return sound->m_eventInfo;
 	}
 
@@ -298,7 +297,7 @@ AudioEventInfoRef Drawable::rva004175F0AmbientInfo(BodyDamageType dt)
 		if (pristineSound->m_eventName.isNotEmpty())
 		{
 			if (!pristineSound->m_eventInfo.m_info)
-				TheAudioClientUpdate->slotAC(pristineSound);
+				((Rva005A00B0AudioClient *)TheAudio)->slotAC(pristineSound);
 			return pristineSound->m_eventInfo;
 		}
 	}

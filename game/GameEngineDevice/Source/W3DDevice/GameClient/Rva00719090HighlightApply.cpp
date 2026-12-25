@@ -125,7 +125,7 @@ protected:
 	static ShaderComResource *m_resource012F9D24;
 };
 
-void bfmeHighlightDrawQuad(unsigned);
+void ShaderQuadRva00716F50(int size);
 
 void bfmeHighlightApply(unsigned factorBits, void *samplesArg, unsigned size,
 	Texture *texture0, IDirect3DSurface8 *surface1, Texture *texture1,
@@ -189,7 +189,7 @@ void bfmeHighlightApply(unsigned factorBits, void *samplesArg, unsigned size,
 		Vector4 c7(0.5f, 0.0f, 0.0f, 0.0f);
 		dev->SetPixelShaderConstantF(7, &c7.X, 1);
 		dev->SetVertexShaderConstantF(0x0a, &vc[0].X, 4);
-		bfmeHighlightDrawQuad(size);
+		ShaderQuadRva00716F50(size);
 	}
 
 	dev->SetTexture(0, 0);
@@ -217,7 +217,7 @@ void bfmeHighlightApply(unsigned factorBits, void *samplesArg, unsigned size,
 		}
 		dev->SetPixelShaderConstantF(0, &pc[0].X, 4);
 		dev->SetVertexShaderConstantF(0x0a, &vc[0].X, 4);
-		bfmeHighlightDrawQuad(size);
+		ShaderQuadRva00716F50(size);
 	}
 
 	for (i = 0; i < 4; ++i) {

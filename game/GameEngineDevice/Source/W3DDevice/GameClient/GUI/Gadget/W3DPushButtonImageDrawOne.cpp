@@ -291,13 +291,13 @@ public:
 
 extern MappedImageCollection *TheMappedImageCollection;
 
-void d_00933af0(void);
+void bfmeStencilClearHelper933AF0(void);
 void Rva00933B80StencilBlendA(void);
 void Rva00933BF0StencilBlendB(void);
 void Rva00933810StencilStateA(void);
 
 // Existing retail thunk at RVA 0x000327A4 (the banked number-draw body).
-void j_000327a4(GameWindow *window, WinInstanceData *instData, struct PushButtonData *pData);
+void DrawNumber00794B70(GameWindow *window, WinInstanceData *instData, struct PushButtonData *pData);
 
 inline void fillRectInline(Display *display, Real x, Real y, Real width, Real height, Color color)
 {
@@ -501,7 +501,7 @@ void W3DGadgetPushButtonImageDrawOne(GameWindow *window, WinInstanceData *instDa
 				drawMode = 4;
 			else
 				drawMode = 0;
-			d_00933af0();
+			bfmeStencilClearHelper933AF0();
 			Rva00933B80StencilBlendA();
 			fillRectInline(TheDisplay, start.x, start.y, end.x - start.x, end.y - start.y, 0xffffffff);
 			Rva00933BF0StencilBlendB();
@@ -575,7 +575,7 @@ void W3DGadgetPushButtonImageDrawOne(GameWindow *window, WinInstanceData *instDa
 			TheDisplay->drawOpenRect(start.x - 1, start.y - 1, size.x + 2, size.y + 2, 1, pData->colorBorder);
 
 		if (pData->field28 == 1)
-			j_000327a4(window, instData, pData);
+			DrawNumber00794B70(window, instData, pData);
 	}
 
 	if (BitTest(window->winGetStatus(), WIN_STATUS_FLASHING) && !radial)

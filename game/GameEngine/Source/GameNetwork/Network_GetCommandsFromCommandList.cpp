@@ -54,9 +54,11 @@ public:
 	GameMessage *m_first;				// +0x08
 };
 
+enum PlayerLeaveCode;
 class ConnectionManager
 {
 public:
+	PlayerLeaveCode processPlayerLeave(unsigned char playerId);
 	bool isPacketRouter(void);
 };
 
@@ -66,7 +68,6 @@ public:
 	void sendGameCommand(void *msg);
 	void sendPlayerLeaveCommands(void);
 	bool hasLeaveRequestTimedOut(void);
-	int beginPlayerLeave(void *playerId);
 };
 
 class NetCommandMsg
@@ -212,7 +213,7 @@ void Network::GetCommandsFromCommandList(void)
 	if (m_conMgr != 0 && m_conMgr->hasLeaveRequestTimedOut())
 	{
 		if (m_conMgr != 0)
-			m_conMgr->beginPlayerLeave((void *)getLocalPlayerID());
+			m_conMgr->processPlayerLeave((unsigned char)getLocalPlayerID());
 		NetDestroyPlayerCommandMsg *netmsg = new NetDestroyPlayerCommandMsg;
 		netmsg->m_playerID = getLocalPlayerID();
 		netmsg->setPlayerIndex(getLocalPlayerID());

@@ -115,10 +115,14 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/Drawable.h
-class Drawable
+enum KindOfType;
+class Thing
 {
 public:
-	Bool isKindOf(int kind) const;
+	Bool isKindOf(KindOfType kind) const;
+};
+class Drawable : public Thing
+{
 };
 
 class W3DShadowGeometry
@@ -240,7 +244,7 @@ W3DVolumetricShadow *BfmeVolumetricShadowManager::addShadow(
 	shadow->setShadowLengthScale(sunElevationAngleTan);
 
 	shadow->m_field34 = shadowInfo->m_field80;
-	if (!draw || !draw->isKindOf(2))
+	if (!draw || !draw->isKindOf((KindOfType)2))
 		shadow->setOptimalExtrusionPadding(0.1f);
 
 	shadow->m_next = m_shadowList;

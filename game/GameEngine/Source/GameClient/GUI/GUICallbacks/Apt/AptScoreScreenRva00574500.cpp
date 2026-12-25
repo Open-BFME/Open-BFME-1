@@ -23,9 +23,10 @@ enum KindOfType { Kind00574500=0x59 };
 class ThingTemplate { public: bool isKindOf(KindOfType) const; };
 struct Template00574500 { char at00[0xc]; UnicodeString at0c; };
 class BfmeThingFactory { public: const ThingTemplate* findTemplate(const AsciiString&); };
-extern BfmeThingFactory* TheThingFactory;
+class ThingFactory;
+extern ThingFactory* TheThingFactory;
 class WindowManager { public: void unidentified_00015235(int,const char*,int,const void*,int,int,int,int); };
-extern WindowManager* g_theWindowManager;
+extern WindowManager* g_rva012F19E8WindowManager;
 class GameWindowManager { public:
 virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3(); virtual void slot4(); virtual void slot5(); virtual void slot6(); virtual void slot7(); virtual void slot8(); virtual void slot9(); virtual void slot10(); virtual void slot11(); virtual void slot12(); virtual void slot13(); virtual void slot14(); virtual void slot15(); virtual void slot16(); virtual void slot17(); virtual void slot18(); virtual void slot19(); virtual void slot20(); virtual void slot21(); virtual void slot22(); virtual void slot23(); virtual void slot24(); virtual void slot25(); virtual void slot26(); virtual void slot27(); virtual void slot28(); virtual void slot29(); virtual void slot30(); virtual void slot31(); virtual void slot32(); virtual void slot33(); virtual void slot34(); virtual void slot35(); virtual void slot36(); virtual void slot37(); virtual void slot38(); virtual void slot39(); virtual void slot40(); virtual void slot41(); virtual void slot42(); virtual void slot43();
 virtual int winSetFocus(GameWindow*);
@@ -67,7 +68,7 @@ int BfmeAptScreenScoreScreen::rva00574500(int message,unsigned int data1,unsigne
     m_record=(ScoreRecord00574500*)GadgetListBoxGetItemData(m_listBox,row,0);
     if(m_record) {
      const ThingTemplate* type=0;
-     if(TheThingFactory) type=TheThingFactory->findTemplate(((const LivingWorldArmy*)m_record)->getName());
+     if(TheThingFactory) type=((BfmeThingFactory*)TheThingFactory)->findTemplate(((const LivingWorldArmy*)m_record)->getName());
      if(type && type->isKindOf(Kind00574500)) { label="TOOLTIP:YouMayNotRenameAHero"; TheMouse->setCursorTooltip(TheGameText->fetch(label),-1,0,1.0f); }
      else { label="TOOLTIP:ClickToRenameThisUnit"; TheMouse->setCursorTooltip(TheGameText->fetch(label),-1,0,1.0f); }
     }
@@ -85,7 +86,7 @@ int BfmeAptScreenScoreScreen::rva00574500(int message,unsigned int data1,unsigne
   m_row=row;
   const ThingTemplate* type=0;
   if(TheThingFactory) {
-   type=TheThingFactory->findTemplate(((const LivingWorldArmy*)m_record)->getName());
+   type=((BfmeThingFactory*)TheThingFactory)->findTemplate(((const LivingWorldArmy*)m_record)->getName());
    if(type && type->isKindOf(Kind00574500)) { m_record=0; m_row=-1; break; }
   }
   UnicodeString name;
@@ -95,12 +96,12 @@ int BfmeAptScreenScoreScreen::rva00574500(int message,unsigned int data1,unsigne
   GadgetTextEntrySetText(m_textEntry,name);
   TheWindowManager->winSetFocus(m_textEntry);
   m_listBox->winEnable(false);
-  int movie=m_movie; g_theWindowManager->unidentified_00015235(movie,"openRenamePersistentUnit",0,0,0,0,0,0);
+  int movie=m_movie; g_rva012F19E8WindowManager->unidentified_00015235(movie,"openRenamePersistentUnit",0,0,0,0,0,0);
   break; }
  case 0x4030:
   if((GameWindow*)data1==m_textEntry && !data2 && m_record) {
    _bfme_renameAccept(0);
-   g_theWindowManager->unidentified_00015235(m_movie,"closeRenamePersistentUnit",0,0,0,0,0,0);
+   g_rva012F19E8WindowManager->unidentified_00015235(m_movie,"closeRenamePersistentUnit",0,0,0,0,0,0);
   }
   break;
  default: return defaultHandler(message,(void*)data1,(void*)data2);

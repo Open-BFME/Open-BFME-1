@@ -7,7 +7,7 @@
 //
 // Three files, three handle models for the same two members at +0x27c. The
 // difference was not cosmetic and the pins decide it: the handle's clear() is
-// pinned as ?clear@ParticleSystemFieldClearShim@@QAEXXZ at the ILT thunk
+// pinned as ?bfmeLeaveZK@BfmeNodeZK@@QAEXXZ through the ILT thunk
 // 0x00015640, and tossEmitters is the body that calls it, so that is the name
 // the base keeps. The other two files put the same storage on a U1Sub base
 // whose apply() they only declared and never called -- nothing pins it from
@@ -42,18 +42,18 @@ class ParticleSystemZA;
 ParticleSystemZA *bfmeNullSystemZA();
 
 // The tracked handle's storage and its field-clear helper. The class name is
-// load-bearing: clear() is pinned under it.
-class ParticleSystemFieldClearShim
+// load-bearing: the clear at 0x005C2240 is rowed under it.
+class BfmeNodeZK
 {
 public:
-	void clear(void);
+	void bfmeLeaveZK(void);
 
 	ParticleSystem *m_system;
-	ParticleSystemFieldClearShim *m_previous;
-	ParticleSystemFieldClearShim *m_next;
+	BfmeNodeZK *m_previous;
+	BfmeNodeZK *m_next;
 };
 
-class TankParticleSystemPtr : public ParticleSystemFieldClearShim
+class TankParticleSystemPtr : public BfmeNodeZK
 {
 public:
 	operator bool(void) const
@@ -113,12 +113,12 @@ void W3DTankDraw::tossEmitters(void)
 	{
 		m_treadDebrisLeft->attachToObject(0);
 		m_treadDebrisLeft->destroy();
-		m_treadDebrisLeft.clear();
+		m_treadDebrisLeft.bfmeLeaveZK();
 	}
 	if (m_treadDebrisRight)
 	{
 		m_treadDebrisRight->attachToObject(0);
 		m_treadDebrisRight->destroy();
-		m_treadDebrisRight.clear();
+		m_treadDebrisRight.bfmeLeaveZK();
 	}
 }

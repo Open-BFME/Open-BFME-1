@@ -34,12 +34,12 @@ class Rva0069AEB0Node
 {
 public:
 	virtual void slot00(void);
-	void stop(Int which);
 };
 
 class AudioEventRTS : public Rva0069AEB0Node
 {
 public:
+	void setIsLogicalAudio(Bool isLogical);
 	virtual void slot00(void);
 	AudioEventRTS(const AsciiString &eventName, Int extra);
 	~AudioEventRTS();
@@ -128,7 +128,7 @@ Bool _bfme_showScoreScreen(void)
 
 	{
 		AudioEventRTS audioEvent(AsciiString("ScoreScreenMusic"), 2);
-		audioEvent.stop(1);
+		audioEvent.setIsLogicalAudio(true);
 		((AudioClientUpdate *)TheAudio)->addAudioEvent(&audioEvent);
 		TheShell->push(AsciiString("ScoreScreen.apt"), false);
 

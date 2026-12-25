@@ -56,6 +56,7 @@ struct Rva0071DF10MatDesc {
     return m_color[i] ? m_color[i]->m_array : 0;
   }
 };
+class BfmeC998 { public: void bfmeGo998C(int); };
 struct Rva009272E0Mesh {
   char m_pad00[0x24];
   Int m_polygons, m_vertices;
@@ -75,7 +76,12 @@ struct Rva009272E0Mesh {
   __forceinline const unsigned *Get_Color_Array(int i, bool create) const {
     return m_matDesc->Get_Color_Array(i, create);
   }
-  const Vector3 *rva009272e0(int);
+  // The ledger rows this body as BfmeC998::bfmeGo998C(int), declared void; it returns
+  // the vertex normal array.
+  const Vector3 *normalArray(int copy) {
+    typedef const Vector3 *(BfmeC998::*NormalArray)(int);
+    return (reinterpret_cast<BfmeC998 *>(this)->*(NormalArray)&BfmeC998::bfmeGo998C)(copy);
+  }
 };
 class MaterialInfoClass {
 public:
@@ -360,7 +366,7 @@ void W3DShrubBuffer::rva0071DF10(void *pDynamicLightsIterator) {
       const Vector2 *uvs =
           m_treeTypes[type].m_mesh->Peek_Model()->Get_UV_Array_By_Index(0);
       const Vector3 *normals =
-          m_treeTypes[type].m_mesh->Peek_Model()->rva009272e0(0);
+          m_treeTypes[type].m_mesh->Peek_Model()->normalArray(0);
       const unsigned *vecDiffuse =
           m_treeTypes[type].m_mesh->Peek_Model()->Get_Color_Array(0, false);
 
