@@ -1,12 +1,8 @@
 // Retail 008B91F0. Existing bfmeHandler1233 comparator callback identity.
 // 008B90F0 returns strcmp-style EAX: -1/0/+1 from tagged value arguments.
-// The two calls at 0x8B923E and 0x8B9257 reach retail 0x0089CEF0, whose ledger
-// row is the matched gen dump ?d_0089cef0@@YAXXZ (game/gen_asm/d_0089a830.asm),
-// as tools/callees.py 0x8b91f0 308 prints for the callee.  Nothing defines a
-// method named bfmeFind1024 here, so the calls name the dump through the raw
-// pointer bridge -- and the bridge sits at the call sites, not in a member, so
-// this object emits no body under the pinned placeholder name (one would be
-// judged against retail's 520-byte body at 0x0089CEF0 and charged as a loser).
+// The two calls at 0x8B923E and 0x8B9257 reach BfmeTab1024::bfmeFind1024 at
+// 0x0089CEF0 (matched in BfmeStringMap0089CA10.cpp).  It is only declared here,
+// so this object emits no second body for it.
 class BfmeTab1024
 {
 public:

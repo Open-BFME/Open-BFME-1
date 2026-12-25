@@ -81545,7 +81545,7 @@ name,address,notes
 ?d_008996b0@@YAXXZ,0x008996B0,legacy ABI alias for AptBoolean::Create; existing Apt caller TUs retain the address-only declaration after the generated row conversion
 ?d_0089cc80@@YAXXZ,0x0089CC80,legacy address-only alias of ?bfmeErase1279@BfmeLookup1279@@QAEXAAUBfmeKey1279@@@Z (game/GameEngine/Source/Common/BfmeStringMap0089CA10.cpp); BfmeQueryProcess1279.cpp and Rva008BDD70ResetList.cpp still store this name as the erase callback after the dump conversion
 ?d_0089cef0@@YAXXZ,0x0089CEF0,legacy address-only alias of ?bfmeFind1024@BfmeTab1024@@QAEHH@Z (game/GameEngine/Source/Common/BfmeStringMap0089CA10.cpp); gen_asm dumps and matched callers still call this name after the dump conversion
-?d_008a0320@@YAXXZ,0x008A0320,Address-only compatibility pin for the matched 008AA2B0 member-pointer call; decoded ECX receiver and one int argument with ret4; evidence=targets/game/reverse/identity_evidence/008a0320-utf8-initialize.md
+?d_008a0320@@YAXXZ,0x008A0320,Address-only compatibility pin for game/gen_asm/d_008a9710.asm; decoded ECX receiver and one int argument with ret4; evidence=targets/game/reverse/identity_evidence/008a0320-utf8-initialize.md
 ?d_008a18c0@@YAXXZ,0x008A18C0,Address-only compatibility for withdrawn dump; native Rva008A18C0Holder::clear body (game/Libraries/Source/EA/Apt/Rva008A18C0Holder.cpp); game/gen_asm/d_008cb600.asm still calls this name
 ?d_008a4cd0@@YAXXZ,0x008A4CD0,legacy ABI alias for Rva008A4EA0MakeFloat; existing Apt caller TUs retain the address-only declaration after the generated row conversion
 ?d_008a6100@@YAXXZ,0x008A6100,address-only compatibility pin for retired dump name; callback immediate in matched lookup 008A73E0; native spelling unclaimed
@@ -81554,7 +81554,7 @@ name,address,notes
 ?d_008ae770@@YAXXZ,0x008AE770,legacy address-only compatibility pin for retired generated name; referenced by game/gen_asm/d_0083c710.asm
 ?d_008b6580@@YAXXZ,0x008B6580,legacy address-only compatibility pin for retired generated name; referenced by game/gen_asm/d_008af650.asm
 ?d_008b66b0@@YAXXZ,0x008B66B0,legacy address-only compatibility pin for retired generated name; referenced by game/gen_asm/d_008af650.asm
-?d_008be760@@YAXXZ,0x008BE760,Address-only compatibility for withdrawn dump; native ?create008BE760@BfmeSubmitter1283@@QAEXHPAXHHHHPAPAVBfmeNodeDX@@PAH@Z body (game/GameEngine/Source/Common/BfmeSubmitter1283CreateCharacter.cpp); game/GameEngine/Source/Common/BfmeSubmitterColors1283.cpp still calls this name
+?d_008be760@@YAXXZ,0x008BE760,Address-only compatibility for withdrawn dump; native ?create008BE760@BfmeSubmitter1283@@QAEXHPAXHHHHPAPAVBfmeNodeDX@@PAH@Z body (game/GameEngine/Source/Common/BfmeSubmitter1283CreateCharacter.cpp)
 ?d_008c4a30@@YAXXZ,0x008C4A30,Address-only compatibility for the retired dump name; LessThan008C8840.cpp and Rva008C6800.cpp and d_008c4940.asm still call it; body is Rva008C4A30Check
 ?d_008c55b0@@YAXXZ,0x008C55B0,address-only legacy compatibility for matched pair parser member-pointer casts; thiscall three pointers and pointer result independently decoded
 ?d_008c6320@@YAXXZ,0x008C6320,The matched Apt callers retain extern void d_008c6320 and cast it to a __cdecl function type with five stack arguments. The exact rva008C6320 body and ParsePath8C4DA0 prove the target and ABI. These callers ignore the bool result.
