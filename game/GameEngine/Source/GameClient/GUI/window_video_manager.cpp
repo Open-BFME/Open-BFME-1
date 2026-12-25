@@ -269,19 +269,9 @@ void WindowVideoManager::playMovie( GameWindow *win, AsciiString movieName, Wind
 	m_stopAllMovies = FALSE;
 }
 
+// The pause, resume and stop methods for one or all movies are defined
+// in the corresponding WindowVideoManager*.cpp files.
 
-// ?WindowVideoManager::pauseMovie present-unmatched
-void WindowVideoManager::pauseMovie( GameWindow *win )
-{
-	WindowVideoMap::iterator it = m_playingVideos.find(win);
-	if(it != m_playingVideos.end())
-	{
-		WindowVideo *winVid = it->second;
-		if(winVid)
-		winVid->setWindowState(WINDOW_VIDEO_STATE_PAUSE);
-	}
-	
-}
 // ?hideMovie@WindowVideoManager@@QAEXPAVGameWindow@@@Z
 // Open-BFME5: map lookup + direct state store at +0x10 (BFME WindowVideo layout).
 void WindowVideoManager::hideMovie( GameWindow *win )
@@ -292,32 +282,6 @@ void WindowVideoManager::hideMovie( GameWindow *win )
 		WindowVideo *winVid = it->second;
 		if(winVid)
 			*reinterpret_cast<int *>(reinterpret_cast<char *>(winVid) + 0x10) = WINDOW_VIDEO_STATE_HIDDEN;
-	}
-}
-
-// ?WindowVideoManager::resumeMovie present-unmatched
-void WindowVideoManager::resumeMovie( GameWindow *win )
-{
-	WindowVideoMap::iterator it = m_playingVideos.find(win);
-	if(it != m_playingVideos.end())
-	{
-		WindowVideo *winVid = it->second;
-		if(winVid)
-			winVid->setWindowState(WINDOW_VIDEO_STATE_PLAY);
-	}
-	m_pauseAllMovies = FALSE;
-	m_stopAllMovies = FALSE;
-}
-
-// ?WindowVideoManager::stopMovie present-unmatched
-void WindowVideoManager::stopMovie( GameWindow *win )
-{
-	WindowVideoMap::iterator it = m_playingVideos.find(win);
-	if(it != m_playingVideos.end())
-	{
-		WindowVideo *winVid = it->second;
-		if(winVid)
-			winVid->setWindowState(WINDOW_VIDEO_STATE_STOP);
 	}
 }
 
@@ -332,56 +296,6 @@ void WindowVideoManager::stopAndRemoveMovie( GameWindow *win )
 		winVid = NULL;
 		m_playingVideos.erase(it);
 	}
-}
-
-// ?WindowVideoManager::stopAllMovies present-unmatched
-void WindowVideoManager::stopAllMovies( void )
-{
-	WindowVideoMap::iterator it = m_playingVideos.begin();
-	//Iterate through the maps
-	while(it != m_playingVideos.end())
-	{
-		WindowVideo *winVid = it->second;
-		if(winVid)
-			winVid->setWindowState(WINDOW_VIDEO_STATE_STOP);
-		it++;
-	}
-	
-	m_stopAllMovies = TRUE;
-	m_pauseAllMovies = FALSE;
-}
-
-// ?WindowVideoManager::pauseAllMovies present-unmatched
-void WindowVideoManager::pauseAllMovies( void )
-{
-	WindowVideoMap::iterator it = m_playingVideos.begin();
-	//Iterate through the maps
-	while(it != m_playingVideos.end())
-	{
-		WindowVideo *winVid = it->second;
-		if(winVid)
-			winVid->setWindowState(WINDOW_VIDEO_STATE_PAUSE);
-		it++;
-	}
-	
-	m_pauseAllMovies = TRUE;
-	m_stopAllMovies = FALSE;
-}
-
-// ?WindowVideoManager::resumeAllMovies present-unmatched
-void WindowVideoManager::resumeAllMovies( void )
-{
-	WindowVideoMap::iterator it = m_playingVideos.begin();
-	//Iterate through the maps
-	while(it != m_playingVideos.end())
-	{
-		WindowVideo *winVid = it->second;
-		if(winVid)
-			winVid->setWindowState(WINDOW_VIDEO_STATE_PLAY);
-		it++;
-	}
-	m_stopAllMovies = FALSE;
-	m_pauseAllMovies = FALSE;
 }
 
 // ?WindowVideoManager::getWinState present-unmatched
