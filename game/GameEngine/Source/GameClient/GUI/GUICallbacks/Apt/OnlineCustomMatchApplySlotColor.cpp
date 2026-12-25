@@ -4,7 +4,7 @@
 // bytes. Apt apply-color: write slot+0xC, host setGameOptions (+0xCC), else
 // isPlayer(getLocalName) and UTM PEERREQUEST_UTMPLAYER (type 0xD) with
 // "Color=%d" / "REQ/". Tail compares local-slot getName to the argument
-// slot and, on match, clearLocalStagingState on this-0x3C. String-anchored
+// slot and, on match, applyLocalSlotToPreferences on this-0x3C. String-anchored
 // on "Color=%d" and "REQ/". Thunk 0x0001781E.
 
 template <typename T> struct StringData
@@ -28,6 +28,9 @@ private:
 	StringBase( const T *text );
 	StringBase( const StringBase<T> &other );
 	~StringBase() { releaseBuffer(); }
+public:
+	int compare( const StringBase<T> &other ) const throw();
+
 private:
 	void releaseBuffer();
 
@@ -56,7 +59,6 @@ public:
 	UnicodeString() : StringBase<unsigned short>() {}
 	UnicodeString( const UnicodeString &other ) : StringBase<unsigned short>( other ) {}
 	~UnicodeString() {}
-	int compare( const UnicodeString &other ) const throw();
 };
 
 class GameSlot
@@ -75,7 +77,8 @@ public:
 	int m_color;
 };
 
-class GameSpyStagingRoom
+// ILT 0x0001EC18 reaches GameInfo::getSlot at 0x0061E8B0.
+class GameInfo
 {
 public:
 	virtual void slot00();
@@ -85,6 +88,10 @@ public:
 	virtual void slot04();
 	virtual int getLocalSlotNum() const;
 	GameSlot *getSlot( int index );
+};
+
+class GameSpyStagingRoom : public GameInfo
+{
 };
 
 #define GAMESPY_SLOT( n ) virtual void gamespySlot##n() = 0
@@ -157,7 +164,7 @@ class BfmeAptScreenOnlineCustomMatch
 {
 public:
 	bool applySlotColor( GameSlot *slot, int color );
-	void clearLocalStagingState();
+	void applyLocalSlotToPreferences();
 };
 
 typedef char PeerRequestSizeCheck[ sizeof( PeerRequest ) == 0x194 ? 1 : -1 ];
@@ -201,7 +208,7 @@ bool BfmeAptScreenOnlineCustomMatch::applySlotColor( GameSlot *slot, int color )
 			room->getSlot( room->getLocalSlotNum() )->getName() ) == 0 )
 	{
 		reinterpret_cast<BfmeAptScreenOnlineCustomMatch *>(
-			reinterpret_cast<char *>( this ) - 0x3C )->clearLocalStagingState();
+			reinterpret_cast<char *>( this ) - 0x3C )->applyLocalSlotToPreferences();
 	}
 	return true;
 }
