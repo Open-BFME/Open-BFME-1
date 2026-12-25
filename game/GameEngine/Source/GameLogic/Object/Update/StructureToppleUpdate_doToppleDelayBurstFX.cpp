@@ -154,9 +154,9 @@ public:
 
 extern ParticleSystemManager *TheParticleSystemManager;
 
-// Retail's empty-string sentinel, ?bfmeEmptyStr107388B@@3QBDB
+// Retail's empty-string sentinel, ?g_bfmeEmptyAscii@@3QBDB
 // (targets/game/reverse/dir32_addresses.csv, 0x0107388B).
-extern const char bfmeEmptyStr107388B[];
+extern const char g_bfmeEmptyAscii[];
 
 struct AsciiString
 {
@@ -165,7 +165,7 @@ struct AsciiString
 	const char *str() const
 	{
 		return m_data ? reinterpret_cast<const char *>(m_data) + 8 :
-			bfmeEmptyStr107388B;
+			g_bfmeEmptyAscii;
 	}
 };
 

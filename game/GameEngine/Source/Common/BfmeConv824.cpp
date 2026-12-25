@@ -14,14 +14,14 @@ void __cdecl bfmeHandleDeactivation574(void *obj, void *param)
 	}
 }
 
-extern const char bfmeEmptyStr107388B[];
+extern const char g_bfmeEmptyAscii[];
 
 struct BfmeStrHolder43D
 {
 	const char *m_raw;
 	const char* str() const
 	{
-		return m_raw ? (const char*)((char*)m_raw + 8) : bfmeEmptyStr107388B;
+		return m_raw ? (const char*)((char*)m_raw + 8) : g_bfmeEmptyAscii;
 	}
 };
 
