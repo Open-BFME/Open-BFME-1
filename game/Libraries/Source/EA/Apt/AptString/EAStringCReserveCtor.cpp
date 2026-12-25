@@ -57,7 +57,9 @@ public:
 // game/GameEngine/Source/Common/Data/Rva012D5298.cpp.
 extern EAStringC::StringDataC g_rva012D5298Empty;
 
-EAStringC::EAStringC(unsigned int nSize)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in EAStringCReplaceAll.cpp.
+inline __declspec(noinline) EAStringC::EAStringC(unsigned int nSize)
 {
 	if (nSize)
 	{
@@ -138,4 +140,16 @@ EAStringC rva0089EB30(const char *prefix, const EAStringC &text)
 	resultData->m_uSize = textSize + prefixSize;
 	resultData->m_uHash = 0;
 	return result;
+}
+
+struct ForceEAStringCEAStringCTag {};
+inline void *operator new(unsigned int, void *memory, ForceEAStringCEAStringCTag *)
+{
+	return memory;
+}
+
+// ?forceEAStringCEAStringC@@YAXPAXI@Z absent-from-retail
+void forceEAStringCEAStringC(void *memory, unsigned int nSize)
+{
+	new (memory, (ForceEAStringCEAStringCTag *)0) EAStringC(nSize);
 }
