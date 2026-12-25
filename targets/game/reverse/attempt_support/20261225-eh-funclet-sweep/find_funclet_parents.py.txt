@@ -1,0 +1,48 @@
+import sys,struct,bisect,collections,json,re; sys.path.insert(0,'/home/user/Open-BFME-1/tools')
+import eligibility as e, eh_state_pins as h, build
+ret=h.Retail(); idx=ret.action_index(); img=ret.image; base=ret.base
+rows=[r for r in e.load_rows() if r['target_rva']]
+opn={}
+for r in rows:
+    if r['status']=='matched' and (e.is_dump_row(r)): opn[e.rva_of(r)]=r
+fi_need=collections.defaultdict(list)
+for f in opn:
+    for fi,s in idx.get(f,[]): fi_need[fi].append((f,s))
+# handler stubs: b8 <fi va> e9
+text=bytes(img)
+code={}
+for fi in fi_need:
+    pat=b'\xb8'+struct.pack('<I',fi+base); at=text.find(pat)
+    while at!=-1:
+        if text[at+5]==0xe9: code[at]=fi
+        at=text.find(pat,at+1)
+# parents push handler
+bys=sorted((e.rva_of(r),int(r['target_size']),i) for i,r in enumerate(rows) if r['status']=='matched')
+starts=[b[0] for b in bys]
+par=collections.defaultdict(list)
+want={struct.pack('<I',a+base):a for a in code}
+for m in re.finditer(rb'\x68(....)',text[0x1000:0xBF0000],re.S):
+    a=want.get(m.group(1))
+    if a is not None: par[a].append(m.start()+0x1000)
+# overlapping-safe rescan per handler
+for a in code:
+    if not par[a]:
+        at=text.find(b'\x68'+struct.pack('<I',a+base))
+        if at!=-1: par[a].append(at)
+out=[];tot=collections.Counter()
+for a,fi in code.items():
+    for site in par[a]:
+        i=bisect.bisect_right(starts,site)-1; c=[]
+        while i>=0 and starts[i]>site-0x4000:
+            if starts[i]+bys[i][1]>site: c.append(rows[bys[i][2]])
+            i-=1
+        for r in c[:3]:
+            kind='dump' if e.is_dump_row(r) else ('gen' if 'game/gen_' in r['source'] else 'cpp')
+            for f,s in fi_need[fi]:
+                out.append(dict(f=f,size=int(opn[f]['target_size']),state=s,parent=r['name'],prva=e.rva_of(r),src=r['source'],kind=kind,off=site+1-e.rva_of(r)))
+seen={}
+for o in out: seen.setdefault(o['f'],o)
+for o in seen.values(): tot[o['kind']]+=1; tot[o['kind']+'B']+=o['size']
+print('open dumps',len(opn),'are EH actions',len({f for v in fi_need.values() for f,_ in v}),'with parent',len(seen),tot)
+print('sources',len({o['src'] for o in seen.values() if o['kind']=='cpp'}))
+json.dump(out,open('/home/user/Open-BFME-1/build/fun.json','w'))
