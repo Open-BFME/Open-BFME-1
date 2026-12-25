@@ -5,7 +5,7 @@
 // startPos=-1 when template<=-2, resetAccepted (+0x18) always then again
 // on host with setGameOptions and this+0x14=1. Guest UTM type 0xD
 // "PlayerTemplate=%d" via range-assign. Tail is the Color name-compare
-// plus clearLocalStagingState on this-0x3C. Thunk 0x0000ED4F.
+// plus applyLocalSlotToPreferences on this-0x3C. Thunk 0x0000ED4F.
 
 extern "C" unsigned int strlen( const char *s );
 
@@ -30,6 +30,9 @@ private:
 	StringBase( const T *text );
 	StringBase( const StringBase<T> &other );
 	~StringBase() { releaseBuffer(); }
+public:
+	int compare( const StringBase<T> &other ) const throw();
+
 private:
 	void releaseBuffer();
 
@@ -58,7 +61,6 @@ public:
 	UnicodeString() : StringBase<unsigned short>() {}
 	UnicodeString( const UnicodeString &other ) : StringBase<unsigned short>( other ) {}
 	~UnicodeString() {}
-	int compare( const UnicodeString &other ) const throw();
 };
 
 class GameSlot
@@ -78,7 +80,8 @@ public:
 	int m_playerTemplate;
 };
 
-class GameSpyStagingRoom
+// ILT 0x0001EC18 reaches GameInfo::getSlot at 0x0061E8B0.
+class GameInfo
 {
 public:
 	virtual void slot00();
@@ -89,6 +92,10 @@ public:
 	virtual int getLocalSlotNum() const;
 	virtual void resetAccepted();
 	GameSlot *getSlot( int index );
+};
+
+class GameSpyStagingRoom : public GameInfo
+{
 };
 
 #define GAMESPY_SLOT( n ) virtual void gamespySlot##n() = 0
@@ -161,7 +168,7 @@ class BfmeAptScreenOnlineCustomMatch
 {
 public:
 	bool applySlotPlayerTemplate( GameSlot *slot, int playerTemplate );
-	void clearLocalStagingState();
+	void applyLocalSlotToPreferences();
 
 private:
 	unsigned char m_pad[ 0x14 ];
@@ -212,7 +219,7 @@ bool BfmeAptScreenOnlineCustomMatch::applySlotPlayerTemplate( GameSlot *slot, in
 			room->getSlot( room->getLocalSlotNum() )->getName() ) == 0 )
 	{
 		reinterpret_cast<BfmeAptScreenOnlineCustomMatch *>(
-			reinterpret_cast<char *>( this ) - 0x3C )->clearLocalStagingState();
+			reinterpret_cast<char *>( this ) - 0x3C )->applyLocalSlotToPreferences();
 	}
 	return true;
 }

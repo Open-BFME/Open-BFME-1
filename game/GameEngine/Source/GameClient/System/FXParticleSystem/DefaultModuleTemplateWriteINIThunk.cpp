@@ -6,11 +6,12 @@ class File
 {
 };
 
+// Retail ILTs 0x460C9 and 0x4618C lead to the header and finish helpers.
+void Rva005F2E00WriteCollisionHeader(const void *self, File *file, unsigned int *indent);
+void Rva005EE1D0Finish(File *file, unsigned int *indent);
+
 namespace FXParticleSystem
 {
-
-void __cdecl writeINI_part1(const void *self, File *file, unsigned int *value);
-void __cdecl writeINI_part2(File *file, unsigned int *value);
 
 template <int Category>
 class DefaultModuleTemplate
@@ -28,8 +29,8 @@ public:
 // ?writeINI@?$DefaultModuleTemplate@$05@FXParticleSystem@@UBEXAAVFile@@I@Z
 void DefaultModuleTemplate<6>::writeINI(File &file, unsigned int value) const
 {
-	writeINI_part1(this, &file, &value);
-	writeINI_part2(&file, &value);
+	Rva005F2E00WriteCollisionHeader(this, &file, &value);
+	Rva005EE1D0Finish(&file, &value);
 }
 
 }

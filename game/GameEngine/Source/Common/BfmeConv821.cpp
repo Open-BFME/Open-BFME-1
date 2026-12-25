@@ -1,13 +1,13 @@
-class BfmeTarget78E
-{
-public:
-	void doUpdate(void *p);
-};
+// cl: /DNDEBUG /DWIN32 /MD /D_STLP_USE_STATIC_LIB /EHsc /Iinputs/vendor/stlport /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/controlbarvtables /Iinputs/reference/shims/controlbarlayout /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
+// stlport
+#include "PreRTS.h"
+#include "GameLogic/Object.h"
+#include "GameClient/ControlBar.h"
 
-class BfmeFinder78E
+class BfmeThingEZC
 {
 public:
-	BfmeTarget78E* findTarget();
+	void eraseMaps(void *key);
 };
 
 struct BfmeThing78E
@@ -17,11 +17,11 @@ struct BfmeThing78E
 
 void BfmeThing78E::doAction()
 {
-	BfmeFinder78E *finder = *(BfmeFinder78E**)((char*)this - 8);
+	Object *object = *reinterpret_cast<Object **>(reinterpret_cast<char *>(this) - 8);
 	char *ptr = *(char**)((char*)this - 0xc);
-	BfmeTarget78E *target = finder->findTarget();
+	Player *target = object->getControllingPlayer();
 	if (target)
-		target->doUpdate(ptr + 0x78);
+		reinterpret_cast<BfmeThingEZC *>(target)->eraseMaps(ptr + 0x78);
 }
 
 class BfmeThingCEE
@@ -43,18 +43,6 @@ void BfmeThingCEE::doCall(void *a, char *b)
 		vfn6(a, b + 0x38);
 }
 
-class AsciiString
-{
-	char m_data[4];
-};
-
-class CommandButton
-{
-public:
-	char m_pad[0x10];
-	int m_command;
-};
-
 // The thunk at 0x00017A12 reaches the matched ThingTemplate row 0x00144DC0.
 class AssetList;
 class ThingTemplate
@@ -71,14 +59,12 @@ public:
 	BfmeCommandButtonDispatchILT *resolve();
 };
 
-class GameLogic
-{
-};
+class GameLogic;
 
-class GameLogicFindControlBarOverrideILT
+class Rva00002509Thunk
 {
 public:
-	bool find(const AsciiString &name, int slot, const CommandButton *&button) const;
+	bool forward(const AsciiString &name, int slot, const CommandButton *&button) const;
 };
 
 extern GameLogic *TheGameLogic;
@@ -94,14 +80,6 @@ private:
 	const CommandButton *m_button[20];
 };
 
-class BfmeMgr412
-{
-public:
-	BfmeObj412* lookup(void *p);
-};
-
-class ControlBar;
-
 extern ControlBar *TheControlBar;
 
 void BfmeObj412::call(void *b, void *c)
@@ -109,11 +87,11 @@ void BfmeObj412::call(void *b, void *c)
 	for (int i = 0; i < 20; ++i)
 	{
 		const CommandButton *button;
-		if (!TheGameLogic || !((const GameLogicFindControlBarOverrideILT *)TheGameLogic)->find(m_name, i, button))
+		if (!TheGameLogic || !((const Rva00002509Thunk *)TheGameLogic)->forward(m_name, i, button))
 			button = m_button[i];
 		if (button)
 		{
-			switch (button->m_command)
+			switch (button->getCommandType())
 			{
 			case 1:
 			case 3:
@@ -133,9 +111,12 @@ void BfmeObj412::call(void *b, void *c)
 
 void __cdecl bfmeHelper412(char *a, void *b, void *c)
 {
-	BfmeObj412 *obj = ((BfmeMgr412 *)TheControlBar)->lookup(a + 0x70);
-	if (obj)
-		obj->call(b, c);
+	const AsciiString &name = *reinterpret_cast<const AsciiString *>(a + 0x70);
+	const CommandSet *set = TheControlBar->findCommandSet(name);
+	// The matched callback at 0x49C5F0 takes a non-const receiver but only
+	// reads the command set's name and button slots.
+	if (set)
+		reinterpret_cast<BfmeObj412 *>(const_cast<CommandSet *>(set))->call(b, c);
 }
 
 class BfmeSubVfn46D
