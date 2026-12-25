@@ -44,7 +44,9 @@ public:
     explicit UnicodeString(const wchar_t *str) {
         ((StringBase<wchar_t> *)this)->StringBase<wchar_t>::StringBase(str);
     }
-    ~UnicodeString();
+    ~UnicodeString() {
+        reinterpret_cast<StringBase<wchar_t> *>(this)->releaseBuffer();
+    }
     void set(const UnicodeString &that) {
         ((StringBase<wchar_t> *)this)->set(*(const StringBase<wchar_t> *)&that);
     }
