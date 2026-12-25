@@ -25,5 +25,5 @@ spelling on its own.
 
 A second witness: `ReplenishUnitsBehavior::update` (0x00204B50) destroys a
 temporary of this class. Unwind state 3 (funclet 0x00C0BC40) calls
-0x000EC7A0 through ILT 0x00004C87. An unrelated class can only do that when
-the destructor is public.
+0x000EC7A0 through ILT 0x00004C87. That fits a public destructor; it does not
+prove it alone, since a friend could make the same call.
