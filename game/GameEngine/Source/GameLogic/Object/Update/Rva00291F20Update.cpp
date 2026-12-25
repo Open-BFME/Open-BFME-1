@@ -2,6 +2,9 @@
 // ?Rva00291F20@Rva00291F20Self@@QAEIXZ
 // Module update whose this is the interface subobject at base+0x10; base fields are read at negative offsets.
 
+// Nothing defines this name; its pin is the ILT entry below.
+#pragma comment(linker, "/alternatename:?clearCondition@Object@@QAEXH@Z=?j_000348ec@@YAXXZ")
+
 class Player;
 class Object;
 

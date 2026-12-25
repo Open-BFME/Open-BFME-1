@@ -36,7 +36,9 @@ private:
 };
 
 // ?_bfme_detach@U1Sub@@QAEXXZ
-void U1Sub::_bfme_detach(void)
+// Pick-any copy: ParticleSystemFXNuggetReallyDoFX.cpp needs the body visible and
+// emits an equal copy, which a strong definition here would collide with.
+inline __declspec(noinline) void U1Sub::_bfme_detach(void)
 {
 	if (m_next)
 		m_next->m_prev = m_prev;
@@ -50,4 +52,10 @@ void U1Sub::_bfme_detach(void)
 
 	m_next = 0;
 	m_prev = 0;
+}
+
+// ?forceU1SubDetachCopy@@YAXPAVU1Sub@@@Z absent-from-retail
+void forceU1SubDetachCopy(U1Sub *link)
+{
+	link->_bfme_detach();
 }

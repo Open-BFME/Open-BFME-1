@@ -7488,6 +7488,7 @@ void Pathfinder::updateAircraftGoal( Object *obj, const Coord3D *newGoalPos)
  */
 // ?removeGoal@Pathfinder@@QAEXPAVObject@@@Z: retail body 0x3e3d20 lives in game/GameEngine/Source/GameLogic/AI/PathfinderRemoveGoal003E3D20.cpp;
 // the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?setType@PathfindCell@@QAEXW4CellType@1@@Z=?bfmeSetMode@Gen_003F68B0@@QAEXI@Z")
 #pragma comment(linker, "/alternatename:?removeGoal@Pathfinder@@QAEXPAVObject@@@Z=?removeGoal003E3D20@Pathfinder@@QAEXPAVObject@@@Z")
 
 /** 

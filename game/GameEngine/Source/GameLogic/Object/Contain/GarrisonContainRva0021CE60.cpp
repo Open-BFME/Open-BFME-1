@@ -8,6 +8,9 @@
 // position. The receiver's class name is not proven; +8 is read exactly like
 // GarrisonContain::m_object (GarrisonContainTrackTargets.cpp).
 
+// Nothing defines this name; its pin is the ILT entry below.
+#pragma comment(linker, "/alternatename:?clearCondition@Object@@QAEXH@Z=?j_000348ec@@YAXXZ")
+
 typedef bool Bool;
 typedef unsigned int UnsignedInt;
 typedef int Int;
