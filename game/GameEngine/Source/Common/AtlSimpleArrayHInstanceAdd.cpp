@@ -80,6 +80,11 @@ public:
 		return m_aT[nIndex];
 	}
 
+	int GetSize() const
+	{
+		return m_nSize;
+	}
+
 	T *m_aT;
 	int m_nSize;
 	int m_nAllocSize;
@@ -88,4 +93,5 @@ public:
 template BOOL CSimpleArray<HINSTANCE>::Add(const HINSTANCE& t);
 template int CSimpleArray<void *, CSimpleArrayEqualHelper<void *> >::RemoveAt(int);
 template void *& CSimpleArray<void *, CSimpleArrayEqualHelper<void *> >::operator[](int);
+template int CSimpleArray<void *, CSimpleArrayEqualHelper<void *> >::GetSize() const;
 }
