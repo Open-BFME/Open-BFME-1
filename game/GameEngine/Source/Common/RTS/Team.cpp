@@ -1010,11 +1010,6 @@ TeamPrototype::TeamPrototype( TeamFactory *tf,
 // ??1TeamPrototype@@MAE@XZ: retail body 0x000F6E40 lives in game/GameEngine/Source/Common/RTS/TeamPrototypeDestructor.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------
-// ?getControllingPlayer@TeamPrototype@@QBEPAVPlayer@@XZ: retail body 0xec850 lives in game/gen_small/fun_000.cpp;
-// the Zero Hour body here was a second strong definition.
-#pragma comment(linker, "/alternatename:?getControllingPlayer@TeamPrototype@@QBEPAVPlayer@@XZ=?m@Gen_000ec850@@QAEHXZ")
-
-// ------------------------------------------------------------------------
 // Team *TeamPrototype::findTeamByID( TeamID teamID )
 // Body in TeamPrototypeInstanceWalks.cpp (exact NB retail).
 
@@ -1700,6 +1695,13 @@ struct BfmeTeamControlFields
 #pragma comment(linker, "/alternatename:?getFinalOverride@BfmeTeamControlOverridable@@QBEPBV1@XZ=?j_000022bb@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeTransferPowerInfluence@BfmeTeamControlObject@@QAEXPAVPlayer@@0@Z=?j_00014b91@@YAXXZ")
 #pragma comment(linker, "/alternatename:?refreshTeamMember@BfmeTeamControlObject@@QAEXXZ=?j_00039b5d@@YAXXZ")
+
+// ?getControllingPlayer@TeamPrototype@@QBEPAVPlayer@@XZ
+// Retail 0x000EC850 reads the owner at +0x08, not at the Zero Hour offset.
+Player *TeamPrototype::getControllingPlayer() const
+{
+	return ((const BfmeTeamPrototypeOwner *)this)->getControllingPlayer();
+}
 
 // ?getControllingPlayer@Team@@QBEPAVPlayer@@XZ
 Player *Team::getControllingPlayer() const
