@@ -281,7 +281,7 @@ static void projectRangesRva007AF940(const Vector3 &axisA, const Vector3 &axisB,
 class BfmeDecalRange00604C90 : public Vector2
 {
 public:
-	BfmeDecalRange00604C90() {}
+	BfmeDecalRange00604C90() : Vector2(0.0f, 0.0f) {}
 };
 typedef BfmeDecalRange00604C90 DecalRange;
 

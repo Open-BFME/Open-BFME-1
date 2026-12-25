@@ -123119,7 +123119,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_00603100@@QAEIXZ,,0x00603100,6,game/gen_small/fun_004.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_00a03100
 ?m@Gen_00604540@@QAEIXZ,,0x00604540,6,game/gen_small/fun_004.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_00a04540
 ?m@Gen_00604bc0@@QAEIXZ,,0x00604BC0,6,game/gen_small/fun_004.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_00a04bc0
-?m@Gen_00604c90@@QAEPAXXZ,,0x00604C90,16,game/gen_small/fun_004.cpp,matched,gen-shim;skeleton=this-zero2-0;ghidra=FUN_00a04c90
 ?m@Gen_006185f0@@QAEIXZ,,0x006185F0,6,game/gen_small/getters_000.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_00a185f0
 ?m@Gen_006197d0@@QAE_NXZ,,0x006197D0,3,game/gen_small/fun_004.cpp,matched,gen-shim;skeleton=ret-false;ghidra=FUN_00a197d0
 ?m@Gen_0061ba40@@QAEXXZ,,0x0061BA40,1,game/gen_small/fun_004.cpp,matched,gen-shim;skeleton=ret-void;ghidra=FUN_00a1ba40
@@ -173529,3 +173528,4 @@ uw_00c5568a,,0x00C5568A,33,game/Libraries/Source/WWVegas/WWLib/stlport_money_get
 ?self@Rva000C8DD0Self@@QAEPAV1@XZ,,0x000C8DD0,3,game/GameEngine/Source/Common/Rva000C8DD0ThisGetter.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/000fc6e0-matrix3d-default-ctor.md;ILT 0x00044D28 contradicts Matrix3D. Three-byte this return and INT3 boundary only;model=gpt-6;host=laptop
 ??0Matrix3D@@QAE@XZ,,0x000FC6E0,3,game/GameEngine/Source/Common/Thing/Thing.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/000fc6e0-matrix3d-default-ctor.md;Three independent 48-byte array walks use ILT 0x000458EF confirmed exact. Thing.cpp emits retail constructor;model=gpt-6;host=laptop
 ??1Rva0045C9E0CameraMarker@@QAE@XZ,,0x0045C490,8,game/GameEngine/Source/GameClient/CameraMarkerDeletingDestructor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0045c490-camera-marker-dtor.md;View marker destructor through ILT 0x00028984 releases the narrow name at +4;model=gpt-6;host=laptop
+??0BfmeDecalRange00604C90@@QAE@XZ,,0x00604C90,16,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DProjectedShadowManagerRva007B23F0.cpp,matched,retail ILT 0x00037010 points to this 16-byte zero initializer passed by project007B23F0 for two pairs of 8-byte decal ranges;model=gpt-6;host=laptop
