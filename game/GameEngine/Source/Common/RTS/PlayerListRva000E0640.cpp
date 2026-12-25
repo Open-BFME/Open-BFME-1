@@ -74,18 +74,21 @@ struct pair
 };
 }
 
-struct BfmePairEL : _STL::pair<AsciiString, AsciiString>
-{
-};
+typedef _STL::pair<AsciiString, AsciiString> AsciiStringPair;
 
+// The splitter's own unit names the returned pair BfmePairEL. A definition of
+// that class here would give its destructor a body retail does not have, so the
+// call goes through a type that returns the pair itself.
+struct BfmePairEL;
 BfmePairEL __cdecl Rva00194810(const BfmeWordEL &name);
+typedef AsciiStringPair (__cdecl *SplitName)(const BfmeWordEL &name);
 
 // Two string references assigned from one pair, in the manner of a tie().
 // The same shape exists out of line at 0x000DF920.
 struct StringPairTie
 {
 	StringPairTie(AsciiString &first, AsciiString &second) : m_first(first), m_second(second) {}
-	void operator=(const BfmePairEL &pair)
+	void operator=(const AsciiStringPair &pair)
 	{
 		m_first.set(pair.first);
 		m_second.set(pair.second);
@@ -195,7 +198,7 @@ Team *PlayerList::Rva000E0640(AsciiString owner, MapObject *mapObject)
 		return team;
 
 	AsciiString playerPart;
-	StringPairTie(playerPart, owner) = Rva00194810(static_cast<BfmeWordEL &>(owner));
+	StringPairTie(playerPart, owner) = ((SplitName)Rva00194810)(static_cast<BfmeWordEL &>(owner));
 	if (playerPart.startsWith("Plyr", 4))
 	{
 		AsciiString playerSuffix(playerPart, 4, playerPart.getLength() - 4);
