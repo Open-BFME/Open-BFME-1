@@ -37633,7 +37633,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c4a819@@YAXXZ,,0x00C4A819,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104a819
 ?d_00c4b9b8@@YAXXZ,,0x00C4B9B8,17,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104b9b8
 ?d_00c4d2b0@@YAXXZ,,0x00C4D2B0,11,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104d2b0
-?d_00c4e8e4@@YAXXZ,,0x00C4E8E4,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8e4
 ?d_00c4f37b@@YAXXZ,,0x00C4F37B,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104f37b
 ?d_00c4f39d@@YAXXZ,,0x00C4F39D,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104f39d
 ?d_00c4f3bf@@YAXXZ,,0x00C4F3BF,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104f3bf
@@ -173529,3 +173528,4 @@ __chkstk,,0x009F6C60,61,inputs/toolchains/vs2003/Program Files/Microsoft Visual 
 ?Rva00C49296Cleanup@@YAXXZ,,0x00C49296,25,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerPlayAudioEvent.cpp,matched,gen-funclet;object-symbol=$L12799;parent=?rva006B8A60@MilesAudioManager@@QAEXPAUAudioRequest@@H@Z;retail parent 0x006B8A60 -> handler 0x00C492DF;model=claude-opus-5-6;host=nobara-pc
 ?Rva00C4E8A0Cleanup@@YAXXZ,,0x00C4E8A0,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DHordeModelDrawRva00755F70.cpp,matched,gen-funclet;object-symbol=$L11404;parent=?rva00755F70@W3DHordeModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z;retail parent 0x00755F70 -> handler 0x00C4E969;model=claude-opus-5-6;host=nobara-pc
 ?Rva00C4E8C2Cleanup@@YAXXZ,,0x00C4E8C2,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DHordeModelDrawRva00755F70.cpp,matched,gen-funclet;object-symbol=$L11410;parent=?rva00755F70@W3DHordeModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z;retail parent 0x00755F70 -> handler 0x00C4E969;model=claude-opus-5-6;host=nobara-pc
+?Rva00C4E8E4Cleanup@@YAXXZ,,0x00C4E8E4,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DHordeModelDrawRva00755F70.cpp,matched,gen-funclet;object-symbol=$L11412;parent=?rva00755F70@W3DHordeModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z;retail parent 0x00755F70 -> handler 0x00C4E969;model=claude-opus-5-6;host=nobara-pc
