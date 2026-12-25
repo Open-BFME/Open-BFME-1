@@ -65,7 +65,9 @@ public:
 		return m_data ? &m_data->m_text[0] : g_bfmeEmptyAscii;
 	}
 	void __cdecl format(AsciiString fmt, ...);
-	void concat(const AsciiString &other)
+	// Named apart from AsciiString::concat: this pointer-and-length body is
+	// this unit's inline shape, not the copy the link keeps.
+	void concatPingView(const AsciiString &other)
 	{
 		const StringBase<char> *src = (const StringBase<char> *)&other;
 		((StringBase<char> *)this)->concat(
@@ -119,7 +121,7 @@ AsciiString Pinger::getPingString(int timeout)
 			ping = timeout;
 		ping = ping * 255 / timeout;
 		tmp.format(AsciiString("%2.2X"), ping);
-		pingString.concat(tmp);
+		pingString.concatPingView(tmp);
 	}
 	return pingString;
 }
