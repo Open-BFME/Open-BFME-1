@@ -10,11 +10,9 @@
 // units declare the class): ?ownerIdle@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z,
 // ?isForcedIntoWantingState@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z and
 // ?ownerAvailableForSupplying@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z.
-// Two siblings are not pinnable and stay baselined: the ILT window of slot 22336
+// One sibling is not pinnable and stays baselined: the ILT window of slot 22336
 // is too wide for p_false < 1e-3 on
-// ?isForcedIntoBusyState@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z, and
-// ilt_oracle CONTRADICTS ?ownerNotDockingOrIdle@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z
-// at the body its thunk 0x0040C5E0 reaches, so that table entry's name is wrong.
+// ?isForcedIntoBusyState@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z.
 // These virtual declarations select the existing retail vtables; they do not
 // claim the complete virtual interfaces. State is 0x24 and StateMachine 0x44.
 #include "ascii_string.h"
@@ -56,10 +54,14 @@ public:
     static bool condition002C5BE0(State *, void *);
     static bool isForcedIntoBusyState(State *, void *);
     static bool isForcedIntoWantingState(State *, void *);
-    static bool ownerNotDockingOrIdle(State *, void *);
     static bool ownerAvailableForSupplying(State *, void *);
 };
 extern void j_000032dd();
+// Retail's thunk 0x0040C5E0 reaches the matched predicate at 0x002C5CA0. ZH's
+// table has ownerNotDockingOrIdle here, but ilt_oracle CONTRADICTS that name at
+// this slot, so the entry uses the ledger's own name for the body.
+struct BfmeState956;
+char bfmeReadyB956(BfmeState956 *, void *);
 // 0x010C94C8 and 0x010C9538 are the vftables the dir32 record owns as
 // ??_7Rva002C62D0State@@6B@ and ??_7Rva002C63A0State@@6B@. Same shape as
 // RegroupingState/DockingState above: novtable suppresses the private vftable
@@ -127,13 +129,13 @@ SupplyTruckStateMachine::SupplyTruckStateMachine(Object *owner)
         StateConditionInfo(isForcedIntoWantingState, 2, 0),
         StateConditionInfo(ownerDocking, 4, 0),
         StateConditionInfo((StateTransFuncPtr)j_000032dd, 5, 0),
-        StateConditionInfo(ownerNotDockingOrIdle, 1, 0),
+        StateConditionInfo((StateTransFuncPtr)bfmeReadyB956, 1, 0),
         StateConditionInfo(0, 0, 0)
     };
     static const StateConditionInfo wantingConditions[] = {
         StateConditionInfo(ownerDocking, 4, 0),
         StateConditionInfo((StateTransFuncPtr)j_000032dd, 5, 0),
-        StateConditionInfo(ownerNotDockingOrIdle, 1, 0),
+        StateConditionInfo((StateTransFuncPtr)bfmeReadyB956, 1, 0),
         StateConditionInfo(0, 0, 0)
     };
     static const StateConditionInfo regroupingConditions[] = {
@@ -145,7 +147,7 @@ SupplyTruckStateMachine::SupplyTruckStateMachine(Object *owner)
     static const StateConditionInfo dockingConditions[] = {
         StateConditionInfo(isForcedIntoBusyState, 1, 0),
         StateConditionInfo(ownerAvailableForSupplying, 2, 0),
-        StateConditionInfo(ownerNotDockingOrIdle, 1, 0),
+        StateConditionInfo((StateTransFuncPtr)bfmeReadyB956, 1, 0),
         StateConditionInfo(0, 0, 0)
     };
     defineState(1, new SupplyTruckBusyState(this), 1, 1, busyConditions);
