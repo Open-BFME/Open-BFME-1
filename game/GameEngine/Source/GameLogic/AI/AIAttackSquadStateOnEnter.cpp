@@ -141,7 +141,6 @@ class Object
 public:
 	Weapon *getCurrentWeapon(WeaponSlotType *slot);
 	bool testStatus(int status) const;
-	void *find(int slot);
 	Player *getControllingPlayer() const;
 
 	unsigned char m_pad000[0x90];
@@ -154,6 +153,13 @@ public:
 	Object *m_containedBy;
 	unsigned char m_pad218[0x344 - 0x218];
 	unsigned char m_privateStatus;
+};
+
+// The unfolded twin of Object::getCurrentWeapon at 0x001BE270.
+class AssistedTargetingObjectShim
+{
+public:
+	void *find(int slot);
 };
 
 class AIAttackSquadState : public State
@@ -170,7 +176,7 @@ public:
 
 static Bool rva0016B010(Object *obj)
 {
-	Weapon *weapon = (Weapon *)obj->find(0);
+	Weapon *weapon = (Weapon *)reinterpret_cast<AssistedTargetingObjectShim *>(obj)->find(0);
 	if (weapon && (((Rva001E1770ByteField *)weapon->dword_4)->get() ||
 			((Rva001E1780ByteField *)weapon->dword_4)->get()))
 		return 1;
@@ -215,6 +221,7 @@ class Pathfinder
 {
 public:
 	unsigned char m_padding00[0x0c];
+	bool rva003F5E20(Object *source, const Coord3D *goal, Weapon *weapon, bool extra);
 };
 
 class AI
@@ -226,14 +233,6 @@ public:
 
 extern AI *TheAI;
 
-// These ABI views keep the verified ILT routes at this retail call site.
-// In particular the pathfinder receives the current Weapon* as its third argument.
-class BfmePathfinderMethods
-{
-public:
-	bool rva003F5E20(const Object *source, const Coord3D *goal,
-		const Weapon *weapon, int extra);
-};
 // ?update@AIAttackSquadState@@UAE?AW4StateReturnType@@XZ
 // Retail vtable 0x01097E30 slot 6 routes here. Keep the actual rva0016B010
 // helper in this TU: the compiler passes its Object* in EDI, not on the stack.
@@ -268,9 +267,9 @@ StateReturnType AIAttackSquadState::update()
 
 	if (goal != 0 && (goal->m_privateStatus & 1) == 0)
 	{
-		if (!((BfmePathfinderMethods *)TheAI->m_pathfinder)->rva003F5E20(owner,
+		if (!TheAI->m_pathfinder->rva003F5E20(owner,
 			reinterpret_cast<const Coord3D *>(reinterpret_cast<const char *>(goal) + 0x38),
-			weapon, 0))
+			weapon, false))
 			return STATE_FAILURE;
 	}
 
