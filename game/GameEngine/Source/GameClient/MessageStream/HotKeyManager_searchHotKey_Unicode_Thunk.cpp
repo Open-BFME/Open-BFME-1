@@ -56,7 +56,9 @@ public:
 	{
 		StringBase<unsigned short>::concat( text, length );
 	}
-	void concat( unsigned short character )
+	// Named apart from UnicodeString::concat: this unit's inline shape is not
+	// the copy the link keeps.
+	void concatMarkerChar( unsigned short character )
 	{
 		StringBase<unsigned short>::concat( &character, 1 );
 	}
@@ -80,7 +82,7 @@ AsciiString HotKeyManager::searchHotKey( const UnicodeString& uStr )
 		if (*marker == L'&')
 		{
 			UnicodeString tmp = UnicodeString::TheEmptyString;
-			tmp.concat( *(marker + 1) );
+			tmp.concatMarkerChar( *(marker + 1) );
 			AsciiString retStr;
 			retStr.translate( tmp );
 			return retStr;
