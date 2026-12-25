@@ -34,11 +34,18 @@ namespace _STL
 template<> int &map<int, int, Rva00226FA0Less>::operator[](const int &key);
 }
 
-// ILT 0x0000D517 -> 0x00224870, erase by key on the same tree.
-class Rva00224870RiderMap
+// ILT 0x0000D517 -> 0x00224870, erase by key on the same tree. The call names the
+// thunk because the map type of that body is not settled.
+extern void j_0000d517();
+class Rva00240C50SlotTree
 {
 public:
-	unsigned int erase(const int &key);
+	unsigned int erase(const int &key)
+	{
+		typedef unsigned int (Rva00240C50SlotTree::*Erase)(const int &);
+		union { void (*raw)(); Erase call; } u = { j_0000d517 };
+		return (this->*u.call)(key);
+	}
 };
 
 struct Rva00240C50Point
@@ -80,7 +87,7 @@ public:
 
 private:
 	const Rva00240C50Point &getSlotPosition(int slot) const { return m_slots[slot].m_position; }
-	void eraseMember(const Object *member) { ((Rva00224870RiderMap *)&m_memberSlots)->erase(member->getID()); }
+	void eraseMember(const Object *member) { ((Rva00240C50SlotTree *)&m_memberSlots)->erase(member->getID()); }
 
 	void *m_vtable;
 	const Rva00240C50ModuleData *m_moduleData;	// +0x004

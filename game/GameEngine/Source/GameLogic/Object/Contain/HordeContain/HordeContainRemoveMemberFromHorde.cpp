@@ -38,11 +38,18 @@ namespace _STL
 template<> int &map<int, int, Rva00226FA0Less>::operator[](const int &key);
 }
 
-// ILT 0x0000D517 -> 0x00224870, erase by key on the same tree.
-class Rva00224870RiderMap
+// ILT 0x0000D517 -> 0x00224870, erase by key on the same tree. The call names the
+// thunk because the map type of that body is not settled.
+extern void j_0000d517();
+class Rva00240B10SlotTree
 {
 public:
-	unsigned int erase(const int &key);
+	unsigned int erase(const int &key)
+	{
+		typedef unsigned int (Rva00240B10SlotTree::*Erase)(const int &);
+		union { void (*raw)(); Erase call; } u = { j_0000d517 };
+		return (this->*u.call)(key);
+	}
 };
 
 // ILT 0x0001EB1E -> 0x0023DC00, erase by key on the id set.
@@ -108,7 +115,7 @@ public:
 
 private:
 	bool isTracked(ObjectID id) const { return m_trackedID1B4 == id || m_trackedID1BC == id; }
-	void eraseSlot(const Object *member) { ((Rva00224870RiderMap *)&m_memberSlots)->erase(member->getID()); }
+	void eraseSlot(const Object *member) { ((Rva00240B10SlotTree *)&m_memberSlots)->erase(member->getID()); }
 
 	// The at### names count from the horde interface at +0xE4.
 	char at000[0x114 - 0xE8];
