@@ -69,6 +69,8 @@ private:
 
 // ?HeaderTemplateGetRegistryLanguage@@YA?AVHeaderTemplateString@@XZ => jmp ?GetRegistryLanguage@@YA?AVAsciiString@@XZ
 HeaderTemplateString HeaderTemplateGetRegistryLanguage();
+// Pinned at ILT 0x000132AF, which jumps to the matched GetRegistryLanguage.
+#pragma comment(linker, "/alternatename:?HeaderTemplateGetRegistryLanguage@@YA?AVHeaderTemplateString@@XZ=?GetRegistryLanguage@@YA?AVAsciiString@@XZ")
 
 struct BfmeFontListNode
 {
