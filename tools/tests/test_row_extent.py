@@ -444,6 +444,19 @@ def test_padding_swallowed_by_a_row_that_starts_mid_instruction_is_refused():
     assert judge(data, {}, new) == []
 
 
+def test_an_operand_constant_does_not_hide_a_later_function_start(env):
+    # 0x0081BD40 opens with `mov [ebp-4], 0xCCCCCCCC`; the import stub 0x0081BDA2 right
+    # behind its ret is a Ghidra function. Here it has no matched row.
+    found = refusals(env, row("?joined@@YAXXZ", 0x0081BD40, 104))
+    assert len(found) == 1 and "function start at 0x0081BDA2" in found[0]
+    data = DIVIDE + b"\x33\xc0\xc3" + b"\x33\xc9\xc3"
+    found = judge(data, {0x1008: 3}, row("?two@@YAXXZ", 0x1000, len(data)))
+    assert len(found) == 1 and "function start at 0x00001008" in found[0]
+    # A start the row itself runs into is part of its body.
+    data = DIVIDE + b"\x74\x01\xc3" + b"\x33\xc9\xc3"
+    assert judge(data, {0x1008: 3}, row("?one@@YAXXZ", 0x1000, len(data))) == []
+
+
 def test_operand_running_into_padding_is_refused():
     # Four CC bytes, of which the instruction holds three.
     data = b"\x90" * 10 + DIVIDE + b"\xcc" + b"\x33\xc0\xc3"

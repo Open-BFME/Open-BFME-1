@@ -300,68 +300,100 @@ GUARD = f"??_B?1?{GUARDED}@51"
 GUARD_VA, KEY_VA = 0x012EF570, 0x012EF56C
 
 
-def _guard(monkeypatch, base=GUARD_VA, sym=GUARD, recorded=("?g_Va012EF570@@3IA",),
-           helper=True, extra=b"", rows=1, source="game/Object.cpp", data=None, second=None):
+def _guard(monkeypatch, tmp_path, base=GUARD_VA, sym=GUARD, recorded=("?g_Va012EF570@@3IA",),
+           helper=True, extra=b"", rows=1, source="game/Object.cpp", data=None, emitted=None, built=True):
     """Judge SYM at BASE. Retail's F (0x40 B at 0x10) tests and sets the guard, then writes
-    and reads the key beside it; the unwind helper is at 0x60, EXTRA at 0x80. SECOND is another
-    guard F tests, with its own helper; DATA is what data_rows.csv places where."""
+    and reads the key beside it; the unwind helper is at 0x60, EXTRA at 0x80. EMITTED lists
+    the (name, address) references of F's object, GUARD at GUARD_VA by default; DATA is
+    what data_rows.csv places where."""
     word, key = GUARD_VA.to_bytes(4, "little"), KEY_VA.to_bytes(4, "little")
     image = bytearray(0x100)
     image[0x10:0x10 + 22] = b"\x8a\x0d" + word + b"\x09\x05" + word + b"\xa3" + key + b"\xa1" + key
     if helper:
         image[0x60:0x6E] = b"\xa1" + word + b"\x83\xe0\xfe\xa3" + word + b"\xc3"
     image[0x80:0x80 + len(extra)] = extra
-    if second:
-        other = second.to_bytes(4, "little")
-        image[0x30:0x36] = b"\x8a\x0d" + other
-        image[0x70:0x7E] = b"\xa1" + other + b"\x83\xe0\xfe\xa3" + other + b"\xc3"
     row = {"name": GUARDED, "target_rva": "0x10", "target_size": "64", "source": source,
            "status": "matched", "notes": ""}
+    obj = tmp_path / "Object.obj"
+    if built:
+        obj.write_bytes(b"")
+    emitted = [(GUARD, GUARD_VA), ("?g_Va012EF56C@@3IA", KEY_VA)] if emitted is None else emitted
+    monkeypatch.setattr(build, "row_object", lambda _row: obj)
+    monkeypatch.setattr(build, "dir32_references", lambda found: [
+        (found[0], 4 * at, name, va) for at, (name, va) in enumerate(emitted)])
     monkeypatch.setattr(build, "load_all_function_rows", lambda: [row] * rows)
     monkeypatch.setattr(build, "exe_image", lambda: (bytes(image), None))
     monkeypatch.setattr(build, "rva_to_file_offset", lambda _sections, rva: rva)
     return build.unrecorded_dir32_problem(sym, base, ({base: set(recorded)}, data or {}))
 
 
-def test_a_guard_only_its_function_and_unwind_helper_touch_passes(monkeypatch):
-    assert _guard(monkeypatch) is None
-    assert _guard(monkeypatch, recorded=()) is None
+def test_a_guard_only_its_function_and_unwind_helper_touch_passes(monkeypatch, tmp_path):
+    assert _guard(monkeypatch, tmp_path) is None
+    assert _guard(monkeypatch, tmp_path, recorded=()) is None
 
 
 @pytest.mark.parametrize("base", [KEY_VA, GUARD_VA + 4, 0x012EF538])
-def test_a_guard_at_a_wrong_address_fails(monkeypatch, base):
+def test_a_guard_at_a_wrong_address_fails(monkeypatch, tmp_path, base):
     # KEY_VA is the static the guard protects: only F touches it, but no helper clears it.
-    assert "no single unwind helper" in _guard(monkeypatch, base=base, recorded=())
+    assert "no single unwind helper" in _guard(
+        monkeypatch, tmp_path, base=base, recorded=(), emitted=[(GUARD, base)])
+    assert "does not reference" in _guard(monkeypatch, tmp_path, base=base, recorded=())
 
 
-def test_the_guard_of_another_function_fails(monkeypatch):
+def test_the_guard_of_another_function_fails(monkeypatch, tmp_path):
     other = GUARD.replace("ObjectSMCHelper", "ObjectDefectionHelper")
-    assert "not one matched" in _guard(monkeypatch, sym=other)
+    assert "not one matched" in _guard(monkeypatch, tmp_path, sym=other)
 
 
-def test_a_word_other_code_reads_is_no_guard(monkeypatch):
-    assert "outside" in _guard(monkeypatch, extra=b"\xa1" + GUARD_VA.to_bytes(4, "little"))
+def test_a_word_other_code_reads_is_no_guard(monkeypatch, tmp_path):
+    assert "outside" in _guard(monkeypatch, tmp_path, extra=b"\xa1" + GUARD_VA.to_bytes(4, "little"))
 
 
-def test_a_guard_needs_one_authored_row_and_an_unwind_helper(monkeypatch):
-    assert "not one matched" in _guard(monkeypatch, rows=2)
-    assert "not one matched" in _guard(monkeypatch, source="game/gen_asm/Object.asm")
-    assert "no single unwind helper" in _guard(monkeypatch, helper=False)
+def test_a_guard_needs_one_authored_row_and_an_unwind_helper(monkeypatch, tmp_path):
+    assert "not one matched" in _guard(monkeypatch, tmp_path, rows=2)
+    assert "not one matched" in _guard(monkeypatch, tmp_path, source="game/gen_asm/Object.asm")
+    assert "no single unwind helper" in _guard(monkeypatch, tmp_path, helper=False)
 
 
-def test_a_guard_cannot_displace_a_real_name(monkeypatch):
-    assert "already recorded" in _guard(monkeypatch, recorded=("?TheKey@@3IA",))
-    assert "already recorded" in _guard(monkeypatch, recorded=("?g_Va012EF538@@3IA",))
+def test_a_guard_cannot_displace_a_real_name(monkeypatch, tmp_path):
+    assert "already recorded" in _guard(monkeypatch, tmp_path, recorded=("?TheKey@@3IA",))
+    assert "already recorded" in _guard(monkeypatch, tmp_path, recorded=("?g_Va012EF538@@3IA",))
 
 
-def test_a_guard_cannot_displace_the_owner_in_the_data_ledger(monkeypatch):
-    assert "already recorded" in _guard(monkeypatch, data={"?TheKey@@3IA": GUARD_VA})
-    assert _guard(monkeypatch, data={"?g_Va012EF570@@3IA": GUARD_VA, "?TheKey@@3IA": KEY_VA}) is None
+def test_a_guard_cannot_displace_the_owner_in_the_data_ledger(monkeypatch, tmp_path):
+    assert "already recorded" in _guard(monkeypatch, tmp_path, data={"?TheKey@@3IA": GUARD_VA})
+    assert _guard(monkeypatch, tmp_path, data={"?g_Va012EF570@@3IA": GUARD_VA, "?TheKey@@3IA": KEY_VA}) is None
 
 
-def test_two_guards_in_one_function_prove_neither(monkeypatch):
-    # ??_B?1? and ??_B?2? could be swapped and still match byte for byte.
-    second = GUARD_VA + 8
-    for sym in (GUARD, GUARD.replace("??_B?1?", "??_B?2?")):
-        for base in (GUARD_VA, second):
-            assert "scope number" in _guard(monkeypatch, base=base, sym=sym, recorded=(), second=second)
+def test_only_the_guard_the_functions_object_emits_passes(monkeypatch, tmp_path):
+    assert "not built" in _guard(monkeypatch, tmp_path, built=False)
+    # The scope number is invisible in retail: ?1?, ?2? and ?9? name the same word.
+    for scope in ("?2?", "?9?"):
+        assert "does not reference" in _guard(monkeypatch, tmp_path, sym=GUARD.replace("?1?", scope, 1))
+    assert "does not reference" in _guard(monkeypatch, tmp_path, emitted=[])
+
+
+@pytest.mark.parametrize("second_va", [GUARD_VA, GUARD_VA + 8])
+def test_two_guards_in_one_function_prove_neither(monkeypatch, tmp_path, capsys, second_va):
+    # At two addresses they could be swapped and still match byte for byte; at one
+    # address, two names would claim the same word.
+    second = GUARD.replace("?1?", "?2?", 1)
+    emitted = [(GUARD, GUARD_VA), (second, second_va)]
+    for sym, base in emitted:
+        assert _guard(monkeypatch, tmp_path, base=base, sym=sym, recorded=(), emitted=emitted)
+    # Both gates that accept new names refuse the pair.
+    monkeypatch.setattr(build, "in_retail_image", lambda _va: True)
+    monkeypatch.setattr(build, "read_dir32_addresses", lambda *_: {})
+    monkeypatch.setattr(build, "read_dir32_whitelist", lambda *_: set())
+    monkeypatch.setattr(build, "dir32_identities", lambda _recorded: ({}, {}))
+    monkeypatch.setattr(build, "load_symbol_map", lambda: {})
+    monkeypatch.setattr(build, "unowned_dir32_baseline", lambda: set())
+    monkeypatch.setattr(build, "ROOT", tmp_path)
+    whitelist = tmp_path / "whitelist.txt"
+    whitelist.write_text("")
+    monkeypatch.setattr(build, "DIR32_WHITELIST", whitelist)
+    for gate in (build.verify_dir32_addresses, build.verify_dir32_consistency):
+        with pytest.raises(SystemExit):
+            gate(build.load_all_function_rows())
+        out = capsys.readouterr().out
+        assert "FAIL 2" in out and f"{second} alone" in out
