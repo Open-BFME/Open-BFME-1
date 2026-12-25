@@ -2697,14 +2697,7 @@ NetCommandMsg * NetPacket::readKeepAliveMessage(UnsignedByte *data, Int &i) {
 	return msg;
 }
 
-/**
- * Reads the disconnect keep alive data, of which there is none.
- */
-NetCommandMsg * NetPacket::readDisconnectKeepAliveMessage(UnsignedByte *data, Int &i) {
-	NetDisconnectKeepAliveCommandMsg *msg = newInstance(NetDisconnectKeepAliveCommandMsg);
-
-	return msg;
-}
+// readDisconnectKeepAliveMessage is defined in NetPacket_read.cpp.
 
 /**
  * Reads the disconnect player data.  Which is the slot number of the player being disconnected.
@@ -2796,10 +2789,7 @@ NetCommandMsg * NetPacket::readProgressMessage(UnsignedByte *data, Int &i) {
 	return msg;
 }
 
-NetCommandMsg * NetPacket::readLoadCompleteMessage(UnsignedByte *data, Int &i) {
-	NetCommandMsg *msg = newInstance(NetCommandMsg);
-	return msg;
-}
+// readLoadCompleteMessage is defined in NetPacket_read.cpp.
 
 NetCommandMsg * NetPacket::readTimeOutGameStartMessage(UnsignedByte *data, Int &i) {
 	NetCommandMsg *msg = newInstance(NetCommandMsg);
