@@ -1,33 +1,75 @@
-// ?bfmeBlocksFormationRefresh@AIUpdateInterface@@QAE_NXZ
-// partial score=0.85 date=2026-09-02
-// cl: /DNDEBUG /MD
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHs-c-
+// AIUpdateInterface::isMoving, retail 0x00278830: a unit inside a container that
+// is not KINDOF 0x6C moves when the container moves. The tail call compiles to a loop.
 //
-// Retail 0x00278830: walk Object+0x214 while not isKindOf(0x6c), then
-// flag at AI+0x324, isIdle at vtable +0x180, locomotor-goal at +0x1d8.
-//
-// 2026-12-10 (wave 9, lane E): the bank kept in this file was the 101 B form
-// (`return ai->m_locomotorGoalType != 0;`), two bytes over retail because the
-// load lands in ECX and MSVC then needs `xor eax,eax` before `setne al`. The
-// explicit `(Bool)(...)` cast below is the 99/99 B spelling the 2026-12-01
-// handoff measured: 26 non-reloc diffs, shape 0.974, two structural ones only
-// (the ai/next ESI-EDI pair and the `ai = next` copy placed after the reload).
-// Four further loop shapes (for(;linked;), while with the copy last, for(;;)
-// with a bottom test, combined guard) are all 99/99 B with the same two, so
-// the pair is not reachable from the loop's shape. Pragma-scoped /Os measured
-// and closed: see 20261210-laneE-wave9-donor-disposition.md.
+// Thing::isKindOf is visible here (matched copy: Common/Thing/Thing_isKindOf.cpp).
+// With it and Overridable::getFinalOverride (0x00087A80, INIWater.cpp) in view
+// VC7.1 knows the call stores nothing, keeps the
+// container's m_ai in EDI across it, and copies it to ESI for the next round.
 
-typedef bool Bool;
+#include "../../../../../Include/Common/ScalarTypes.h"
 
 enum KindOfType
 {
 	KINDOF_BFME_6C = 0x6C
 };
 
+class Overridable
+{
+public:
+	virtual ~Overridable();
+
+	const Overridable *getFinalOverride( void ) const;
+
+	Overridable *m_nextOverride;
+};
+
+inline __declspec(noinline) const Overridable *Overridable::getFinalOverride( void ) const
+{
+	if( m_nextOverride )
+		return m_nextOverride->getFinalOverride();
+	return this;
+}
+
+class ThingTemplate : public Overridable
+{
+public:
+	Bool isKindOf( KindOfType t ) const
+	{
+		return ( m_kindof[ (UnsignedInt)t >> 5 ] & ( 1 << ( (UnsignedInt)t & 31 ) ) ) != 0;
+	}
+
+private:
+	unsigned char m_unreconstructed_08[ 0xC8 - 0x08 ];
+	UnsignedInt m_kindof[ 6 ];
+};
+
 class Thing
 {
 public:
-	Bool isKindOf(KindOfType t) const;
+	const ThingTemplate *getTemplate( void ) const;
+	Bool isKindOf( KindOfType t ) const;
+
+private:
+	virtual ~Thing();
+
+	const ThingTemplate *m_template;
 };
+
+inline const ThingTemplate *Thing::getTemplate( void ) const
+{
+	const ThingTemplate *thingTemplate = m_template;
+	if( thingTemplate == 0 )
+		return 0;
+	if( thingTemplate->m_nextOverride )
+		thingTemplate = (const ThingTemplate *)thingTemplate->m_nextOverride->getFinalOverride();
+	return thingTemplate;
+}
+
+inline __declspec(noinline) Bool Thing::isKindOf( KindOfType t ) const
+{
+	return getTemplate()->isKindOf( t );
+}
 
 #define BFME_AI_SLOT(n) virtual void unusedSlot##n();
 class AIUpdateInterface;
@@ -35,7 +77,7 @@ class AIUpdateInterface;
 class Object : public Thing
 {
 public:
-	unsigned char m_unmodelled_00[0x204];
+	unsigned char m_unmodelled_08[0x204 - 0x08];
 	AIUpdateInterface *m_ai;
 	unsigned char m_unmodelled_208[0x214 - 0x208];
 	Object *m_linked;
@@ -70,7 +112,7 @@ public:
 	BFME_AI_SLOT(92) BFME_AI_SLOT(93) BFME_AI_SLOT(94) BFME_AI_SLOT(95)
 	virtual Bool isIdle() const;
 
-	Bool bfmeBlocksFormationRefresh();
+	Bool isMoving() const;
 
 private:
 	unsigned char m_unmodelled_04[4];
@@ -81,28 +123,18 @@ private:
 	unsigned char m_flag324;
 };
 
-Bool AIUpdateInterface::bfmeBlocksFormationRefresh()
+Bool AIUpdateInterface::isMoving() const
 {
-	AIUpdateInterface *ai = this;
-	register AIUpdateInterface *next;
-	Object *linked = ai->m_object->m_linked;
-	if (linked)
+	Object *container = m_object->m_linked;
+	if (container)
 	{
-		do
-		{
-			next = linked->m_ai;
-			if (!next)
-				break;
-			if (linked->isKindOf(KINDOF_BFME_6C))
-				break;
-			ai = next;
-			linked = ai->m_object->m_linked;
-		} while (linked);
+		AIUpdateInterface *ai = container->m_ai;
+		if (ai && !container->isKindOf(KINDOF_BFME_6C))
+			return container->m_ai->isMoving();
 	}
-
-	if (ai->m_flag324)
+	if (m_flag324)
 		return true;
-	if (ai->isIdle())
+	if (isIdle())
 		return false;
-	return (Bool)(ai->m_locomotorGoalType != 0);
+	return m_locomotorGoalType != 0 ? true : false;
 }

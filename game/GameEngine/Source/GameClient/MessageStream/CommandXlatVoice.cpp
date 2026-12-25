@@ -46,7 +46,7 @@ struct RvaC4390Interface;
 struct RvaC4390First { public: RvaC4390Interface* getInterface(); };
 struct RvaC4390Second { public: RvaC4390First* resolve(int); };
 class AssistedTargetingObjectShim { public: void* find(int); };
-void d_00278830(); void d_002acd90();
+void d_002acd90();
 char bfmeGo1098B(int,int,int);
 class BfmeThingDDE { public: int bfmeGoDDE(); };
 struct BfmeFlagHolder; class BfmeFlagCandidate; struct BfmeThingEGA;
@@ -814,11 +814,9 @@ __forceinline Rva0037D810Function Rva0037D810Binding() {
 }
 
 // 005A8A10: nine stack inputs; 005A92D0: ECX drawable, seven stack inputs.
+class AIUpdateInterface { public: bool isMoving() const; };
 class Rva00278830 { public: char pad00[0x31e]; bool field31e;bool rva00278830() const {
- typedef bool (Rva00278830::*Function)() const;
- union { void (*raw)(); Function member; } fn; fn.raw=d_00278830;
- return (this->*fn.member)();
-} };
+ return reinterpret_cast<const AIUpdateInterface *>(this)->isMoving(); } };
 class Rva002ACD90Data { public: char pad00[0x70]; AudioEventRTS field70,fielde0,field150,field1c0,field230,field2a0; };
 class Rva002ACD90 {
 public:
