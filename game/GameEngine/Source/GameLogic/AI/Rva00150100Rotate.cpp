@@ -64,7 +64,6 @@ void Rva00150100Rotate(const Coord3D *pB, const Coord3D *pA, Coord2D *vec)
 
 
 
-extern "C" void __cdecl __identifier("?d_0015ab50@@YAXXZ")();
 class Object;
 
 class BfmePosTP
@@ -108,12 +107,7 @@ class AIGroup
 {
 public:
 	void rva00150A70(Coord3D *anchor, const Coord3D *facing, int commandSource);
-	void prepFollowRva0015AB50(::CommandSourceType a0,int a1) {
-	 // retail body is still the gen-dump row ?d_0015ab50@@YAXXZ (no C++ row yet); call it by that defined name
-	 union { void (__cdecl *symbol)(); void (AIGroup::*member)(::CommandSourceType,int); } c;
-	 c.symbol = &__identifier("?d_0015ab50@@YAXXZ");
-	 (this->*c.member)(a0,a1);
-	}
+	void prepFollowRva0015AB50(::CommandSourceType commandSource, int unused);	// ILT 0x0002E636
 
 private:
 	char m_bfmeHead[0x04];
