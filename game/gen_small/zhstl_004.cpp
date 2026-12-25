@@ -39,16 +39,13 @@ bool operator<(const EvaCheck &, const EvaCheck &);
 bool operator==(const SpecialPowerReadyTimerType &, const SpecialPowerReadyTimerType &);
 bool operator<(const SpecialPowerReadyTimerType &, const SpecialPowerReadyTimerType &);
 
-template class _STL::vector<ScienceType>;
-template class _STL::vector<ScienceInfo *>;
-template class _STL::vector<Money>;
-template class _STL::vector<ProductionPrerequisite>;
+template void _STL::__destroy_aux(ProductionPrerequisite *, ProductionPrerequisite *, const __false_type &);
 template class _STL::vector<EvaCheck>;
-template class _STL::vector<EvaSideSounds>;
-template class _STL::vector<FXBoneInfo>;
-template class _STL::vector<AsciiString>;
-template class _STL::vector<Coord3D>;
-template class _STL::map<AsciiString, HotKey>;
+template class _STL::_Vector_base<AsciiString, _STL::allocator<AsciiString> >;
+// Only the members the ledger rows need: the whole class would add copies that
+// differ from retail and are linked first.
+template Coord3D *_STL::vector<Coord3D>::erase(Coord3D *, Coord3D *);
+template void _STL::vector<Coord3D>::clear();
+template class _STL::_Rb_tree_base<_STL::pair<const AsciiString, HotKey >, _STL::allocator<_STL::pair<const AsciiString, HotKey > > >;
 template class _STL::map<Int, MultiplayerColorDefinition>;
-template class _STL::hash_map<Int, Relationship>;
 template class _STL::list<SpecialPowerReadyTimerType>;

@@ -54,8 +54,10 @@ template class _STL::hash_map<AsciiString, AudioEventInfo *, rts::hash<AsciiStri
 template class _STL::list<AudioRequest *>;
 template class _STL::list<_STL::pair<AsciiString, Real> >;
 template class _STL::list<Coord3D>;
-template class _STL::set<AsciiString, rts::less_than_nocase<AsciiString> >;
-template class _STL::set<AsciiString>;
-template class _STL::map<AsciiString, Coord3D>;
+// Only the members the ledger rows need: the whole class would add copies that
+// differ from retail and are linked first.
+template class _STL::_Rb_tree_base<AsciiString, _STL::allocator<AsciiString > >;
+template _STL::set<AsciiString>::iterator _STL::set<AsciiString>::insert(_STL::set<AsciiString>::iterator, const AsciiString &);
+template class _STL::_Rb_tree_base<_STL::pair<const AsciiString, Coord3D >, _STL::allocator<_STL::pair<const AsciiString, Coord3D > > >;
 template class _STL::map<AsciiString, ArchivedFileInfo>;
 template class _STL::map<AsciiString, DetailedArchivedDirectoryInfo>;
