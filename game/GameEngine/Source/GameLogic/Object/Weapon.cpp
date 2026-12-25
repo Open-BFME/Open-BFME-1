@@ -1486,7 +1486,7 @@ void WeaponStore::setDelayedDamage(const WeaponTemplate *weapon, const Coord3D* 
 }
 
 //-------------------------------------------------------------------------------------------------
-// WeaponStore::postProcessLoad has no known retail body: 0x0023E5F0, once listed under that name, is HordeContainModuleData::parseComboInfo.
+// WeaponStore::postProcessLoad is slot 3 of the retail vtable 0x010A13C8: ILT 0x00031831, body 0x001E4350. 0x0023E5F0, once listed under that name, is HordeContainModuleData::parseComboInfo.
 // The removed body was the only emitter of the STLport row vector<WeaponTemplate *>::begin; keep it emitted.
 // ?forceWeaponStoreTemplateVectorBegin@@YAPAXXZ absent-from-retail
 void *forceWeaponStoreTemplateVectorBegin() { typedef std::vector<WeaponTemplate *> V; V::iterator (V::*f)(void) = &V::begin; return *(void **)&f; }
@@ -3267,3 +3267,5 @@ void WeaponBonusSet::appendBonuses(WeaponBonusConditionFlags flags, WeaponBonus&
 		this->m_bonus[i].appendBonuses(bonus);
 	}
 }
+
+#pragma comment(linker, "/alternatename:?postProcessLoad@WeaponStore@@UAEXXZ=?j_00031831@@YAXXZ")

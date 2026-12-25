@@ -125,11 +125,10 @@ public:
 extern char *Rva008A5380Holder;
 
 class AptValue;
-extern AptValue **g_bfmeArr1233;
 
 struct Rva008AE770Stack
 {
-	__forceinline BfmeNode1220 *top() { return (BfmeNode1220 *)g_bfmeArr1233[m_count - 1]; }
+	__forceinline BfmeNode1220 *top() { return (BfmeNode1220 *)m_items[m_count - 1]; }
 	__forceinline void pop()
 	{
 		BfmeNode1220 *value = top();
@@ -138,7 +137,9 @@ struct Rva008AE770Stack
 		--m_count;
 	}
 
-	int m_count;
+	int m_count;		// 0x01338748
+	int m_unknown04;
+	AptValue **m_items;		// 0x01338750
 };
 extern Rva008AE770Stack Rva008AE770TheStack;
 
@@ -233,3 +234,6 @@ void BfmeSlotDispatcher1281::bfmeResolve1281(int group, int slot, void **result,
 		*result = value;
 	value->slot04();
 }
+
+// Same address as the defined array (dir32_addresses.csv).
+#pragma comment(linker, "/alternatename:?g_bfmeRouteKeys1282@@3PAPAUBfmeStringData3AF0@@A=_bfmeObjDAE")

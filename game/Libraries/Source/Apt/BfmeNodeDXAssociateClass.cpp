@@ -284,3 +284,6 @@ void BfmeNodeDX::finish008B06C0()
 
 // Same address as the defined data row (dir32_addresses.csv).
 #pragma comment(linker, "/alternatename:?g_bfmeHolderBU@@3PAUBfmeManager1282@@A=?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A")
+
+// The stack object is defined as a struct in Rva00C6DCC0StaticInit.cpp.
+#pragma comment(linker, "/alternatename:?Rva008AE770TheStack@@3VRva008AE770Stack@@A=?Rva008AE770TheStack@@3URva008AE770Stack@@A")

@@ -92994,3 +92994,4 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ??1Rva00597790@@QAE@XZ,0x00011D42,destructor of the member at +0x17C; unwind funclet 0x00C37EA7 of the constructor 0x00597FC0 jumps to this ILT
 ??1Rva00592570ResourceImageSlot@@QAE@XZ,0x00049E72,destructor of the member at +0x460; unwind funclet 0x00C37EC3 of the constructor 0x00597FC0 jumps to this ILT
 ?d_009a1f90@@YAXXZ,0x009A1F90,legacy address-only alias of ?releaseContents@Rva009A2030OwnedRecord@@AAEXXZ; game/gen_asm/d_0006bc3e.asm still names this symbol after the dump conversion
+?postProcessLoad@WeaponStore@@UAEXXZ,0x00031831,ILT held by slot 3 of the WeaponStore vtable 0x010A13C8; the same slot of the SubsystemInterface vtable 0x01141640 holds postProcessLoad
