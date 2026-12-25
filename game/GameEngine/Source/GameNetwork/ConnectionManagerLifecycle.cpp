@@ -26,15 +26,10 @@ public:
  NetCommandList *m_netCommandList;
 };
 void HideDisconnectWindow();
-// Tag the three local comparator types by their witnessed erase bodies.
-// Retail has separate non-ICF copies of these template helpers; reusing the
-// generic map type would alias an already pinned helper in another TU.
-template<unsigned int Address> struct FileIDLess {
- bool operator()(unsigned short left,unsigned short right) const { return left<right; }
-};
-typedef std::map<unsigned short,AsciiString,FileIDLess<0x00667B50> > FileCommandMap;
-typedef std::map<unsigned short,unsigned char,FileIDLess<0x00665120> > FileMaskMap;
-typedef std::map<unsigned short,int,FileIDLess<0x00665170> > FileProgressMap;
+// Zero Hour ConnectionManager.h:46-48.
+typedef std::map<unsigned short,AsciiString> FileCommandMap;
+typedef std::map<unsigned short,unsigned char> FileMaskMap;
+typedef std::map<unsigned short,int> FileProgressMap;
 class ConnectionManager {
 public:
  ConnectionManager();

@@ -27,16 +27,12 @@
 // EH state stores (byte 1 before the helper, byte 2 after) and an unwind
 // funclet: state 1 destroys the constructed prefix, state 2 all 64 elements.
 //
-// The element is RadarEvent: 0x50 bytes, its ctor (0x001075E0) writes the
-// reference pointer at +0x4C and its dtor (0x001075F0) releases it, both
-// proven by the matched Radar::~Radar that destroys the same array.  The dtor is
-// only DECLARED here, so the array unwinds through that matched body; the ctor
-// is spelled here because the element needs one, and a class cannot carry both
-// the destructor name the ledger holds (??1RadarEvent@@QAE@XZ) and the
-// constructor name it holds for 0x001075E0 (??0Rva001075E0@@QAE@XZ in
-// game/GameEngine/Source/Common/Q1ConstantFieldConstructors.cpp).  The ten
-// bytes are identical to that row's, so a later lane can retire the duplicate
-// by repointing it here; until then the image carries one extra 10-byte copy.
+// The element is Radar::RadarEvent, nested as Zero Hour's Radar.h nests it: 0x50
+// bytes, its ctor (0x001075E0) writes the reference pointer at +0x4C and its dtor
+// (0x001075F0) releases it.  Retail's incremental-link thunk table places both
+// nested names exactly and rules out the file-scope spelling; evidence in
+// targets/game/reverse/identity_evidence/001075E0-radar-event.md.  The dtor is
+// only declared here, so the array unwinds through RadarDestructorThunk.cpp's body.
 //
 // The constructor stores +0x1454/+0x1458 with 0xFFFF0001 and +0x145C/+0x1460
 // with 0x0000FFFF, the same four words and the byte at +0x1464 the matched
@@ -67,21 +63,6 @@ private:
 	unsigned int m_name;
 };
 
-// BFME's radar event: 0x50 bytes with a ref-counted payload at +0x4C.
-struct RadarEvent
-{
-	int m_type;
-	bool m_active;
-	unsigned char m_unmodeled008[ 0x47 ];
-	void *m_reference;
-
-	// 0x001075E0: mov eax,ecx / mov dword ptr [eax+0x4c],0 / ret
-	RadarEvent() : m_reference( 0 ) {}
-
-	// 0x001075F0, the matched body in RadarDestructorThunk.cpp
-	~RadarEvent();
-};
-
 struct RadarCoord3D
 {
 	float m_x, m_y, m_z;
@@ -101,6 +82,21 @@ public:
 	virtual ~Radar();
 
 protected:
+	// BFME's radar event: 0x50 bytes with a ref-counted payload at +0x4C.
+	struct RadarEvent
+	{
+		int m_type;
+		bool m_active;
+		unsigned char m_unmodeled008[ 0x47 ];
+		void *m_reference;
+
+		// 0x001075E0: mov eax,ecx / mov dword ptr [eax+0x4c],0 / ret
+		RadarEvent() : m_reference( 0 ) {}
+
+		// 0x001075F0, the matched body in RadarDestructorThunk.cpp
+		~RadarEvent();
+	};
+
 	void clearAllEvents( void );				///< the matched body at 0x001076F0
 
 	// +0x0C and +0x0D are the two bytes retail's constructor clears.  They are

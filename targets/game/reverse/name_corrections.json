@@ -25640,5 +25640,25 @@
   "after_sha256": "76e0a86f71f321046808b334d417944b0b7ae43d790a2b5f9ed62791add82d54",
   "evidence": "targets/game/reverse/identity_evidence/006e6e50-empty-debug-icon.md",
   "reason": "'m' is the gen-shim placeholder spelling; the new name is the recorded address-derived pin"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/GlobalDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/Common/GlobalDataDestructor.cpp",
+  "old_name": "GdElemSlot",
+  "new_name": "BfmeGdElem36",
+  "before_sha256": "377a5381edfc2a883c490fdc95d4acd01938a53336885efd00ffe417372ffe3e",
+  "after_sha256": "871bf280ceec6034b5395ab762ad8752e285b6ba681152ee497207513727caf5",
+  "evidence": "targets/game/reverse/identity_evidence/000128fa-globaldata-light-element.md",
+  "reason": "Both spellings are agent-made placeholders for one 36-byte GlobalData element; ilt_oracle contradicts GdElemSlot at the paired constructor thunk 0x00036E7B"
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "forward",
+  "new_name": "j_00042fdc",
+  "before_sha256": "aff25131f9c8eb1180ea069b11e708d15b41a545ac156cd354472beca167a411",
+  "after_sha256": "5440e68a80e27b1f0040998d54bb31347b0f0798f28db2294cf2d461513a9aaa",
+  "evidence": "targets/game/reverse/identity_evidence/007612D0-pristine-bone-erase.md",
+  "reason": "0x00042FDC is a linker thunk claimed by address; the old name carried the wrong node type"
  }
 ]

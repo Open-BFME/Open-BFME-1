@@ -400,10 +400,10 @@ private:
 	int *m_end;
 };
 
-class Rva00386080AsciiStringElement
+class PlayerLeaveStatus
 {
 public:
-	~Rva00386080AsciiStringElement(void);
+	~PlayerLeaveStatus(void);
 
 private:
 	unsigned int m_prefix[6];                    // +0x00 .. +0x14
@@ -510,14 +510,14 @@ private:
 	unsigned char m_flag1A8;                          // +0x1A8
 	unsigned char m_pad1A9[3];                        // +0x1A9
 	Rva00389AB0ObjectList m_objectTOC;                // +0x1AC
-	Rva00386080AsciiStringElement m_playerLeaveStatus[8]; // +0x1B0
+	PlayerLeaveStatus m_playerLeaveStatus[8]; // +0x1B0
 };
 
 // Retail layout checks: 4-byte string handles, 12-byte vector triples,
 // and the full 0x290-byte GameLogic object including eight 0x1C-byte records.
 typedef char GameLogicSize290[(sizeof(GameLogic) == 0x290) ? 1 : -1];
 typedef char TailMemberSize30[(sizeof(Gen_003643C0) == 0x30) ? 1 : -1];
-typedef char StringElementSize1C[(sizeof(Rva00386080AsciiStringElement) == 0x1C) ? 1 : -1];
+typedef char StringElementSize1C[(sizeof(PlayerLeaveStatus) == 0x1C) ? 1 : -1];
 typedef char IntVectorSize0C[(sizeof(Rva00387FB0IntVector) == 0x0C) ? 1 : -1];
 
 // ??1GameLogic@@UAE@XZ
@@ -583,10 +583,6 @@ GameLogic::~GameLogic(void)
 // corresponding container view already reproduces, so bind the member
 // declaration there rather than adding a second copy of the same code.
 #pragma comment(linker, "/alternatename:??1Rva000CEBD0IntListState@@QAE@XZ=??1?$_List_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ")
-// Nothing defines ??1Rva00386080AsciiStringElement@@QAE@XZ; its pin 0x00386080 is the matched body the
-// corresponding container view already reproduces, so bind the member
-// declaration there rather than adding a second copy of the same code.
-#pragma comment(linker, "/alternatename:??1Rva00386080AsciiStringElement@@QAE@XZ=?invoke@Rva00386080@@QAEXXZ")
 // Nothing defines ??1Rva003894E0HashMap@@QAE@XZ; its pin 0x003894E0 is the matched body the
 // corresponding container view already reproduces, so bind the member
 // declaration there rather than adding a second copy of the same code.

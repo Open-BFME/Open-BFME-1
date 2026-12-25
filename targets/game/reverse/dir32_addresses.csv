@@ -397,7 +397,6 @@ name,va
 ??1GameSpyStagingRoomSlot@@QAE@XZ,0x00407D92
 ??1GdAsciiStringElem@@QAE@XZ,0x0040D828
 ??1GdCoordSlot@@QAE@XZ,0x0041364C
-??1GdElemSlot@@QAE@XZ,0x004128FA
 ??1Gen00529110Element@@QAE@XZ,0x0043EB53
 ??1Gen00776240Field7C@@QAE@XZ,0x004455E8
 ??1GenW3DPropBufferEntry@@QAE@XZ,0x00444CF6
@@ -444,7 +443,6 @@ name,va
 ??1ProxyClass@@QAE@XZ,0x0041AAD2
 ??1QuadDrawModuleInfo@FXParticleSystem@@UAE@XZ,0x0041C5CB
 ??1QuadDrawModuleTemplate@FXParticleSystem@@UAE@XZ,0x004459F8
-??1RadarEvent@@QAE@XZ,0x00425D15
 ??1RadiusDecal@@QAE@XZ,0x0044A9A3
 ??1RayEffectData@@QAE@XZ,0x004038C3
 ??1RenderDeviceDescClass@@QAE@XZ,0x00D077B0
@@ -457,7 +455,6 @@ name,va
 ??1Rva000ED4A0@@QAE@XZ,0x00441362
 ??1Rva00146BA0ArrayItem@@QAE@XZ,0x0040E746
 ??1Rva001976F0@@QAE@XZ,0x00423939
-??1Rva00386080AsciiStringElement@@QAE@XZ,0x0042A8E2
 ??1Rva00387FB0IntVector@@QAE@XZ,0x004392AC
 ??1Rva004029F0@@QAE@XZ,0x00440138
 ??1Rva0048D530CandidateString@@QAE@XZ,0x0043B304

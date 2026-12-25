@@ -33,7 +33,6 @@ public:
         ((StringBase<char> *)this)->StringBase<char>::StringBase(*(const StringBase<char> *)&that);
     }
     ~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
-    void toLower() { ((StringBase<char> *)this)->toLower(); }
     bool isEmpty() const
     {
         const StringBase<char> *self = (const StringBase<char> *)this;
@@ -89,7 +88,7 @@ void CampaignManager::setCampaignAndMission(AsciiString campaign, AsciiString mi
     }
     std::list<Campaign *>::iterator it;
     it = m_campaignList.begin();
-    campaign.toLower();
+    ((StringBase<char> *)&campaign)->toLower();
     while (it != m_campaignList.end())
     {
         Campaign *camp = *it;

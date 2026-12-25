@@ -27,6 +27,7 @@ class BfmeDropObjectA
 {
 public:
 	~BfmeDropObjectA();
+	void operator delete(void *p, unsigned int bytes) { TheBfmeFree(p, bytes); }
 	bool isLinked() const { return m_kind == 4 || m_kind == 5; }
 
 	int m_refCount;
@@ -50,15 +51,17 @@ public:
 		if (m_obj)
 			++m_obj->m_refCount;
 	}
+	// Same destructor as the other two views of this handle: the release reads
+	// the new count through the helper, so every unit emits the same
+	// destructor COMDAT.
 	~BfmeRefHolder()
 	{
-		BfmeDropObjectA *object = m_obj;
-		if (m_obj && --m_obj->m_refCount == 0)
-		{
-			object->~BfmeDropObjectA();
-			TheBfmeFree(object, sizeof(BfmeDropObjectA));
-		}
+		if (m_obj && decrement((unsigned *)m_obj) == 0)
+			delete m_obj;
 	}
+private:
+	static unsigned decrement(unsigned *count) { return --*count; }
+public:
 	BfmeDropObjectA *operator->() const { return m_obj; }
 
 	BfmeDropObjectA *m_obj;

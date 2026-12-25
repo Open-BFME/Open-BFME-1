@@ -100,6 +100,10 @@ private:
 	MutexClass::LockClass *m_ownedLock;
 };
 
+// The engine watchdog, retail VA 0x012EF18C. GameEngine::init stores
+// createWatchdog's result here and the engine teardown at 0x0007B420 clears it.
+Watchdog *Watchdog0040F780 = 0;
+
 Watchdog *createWatchdog(int timeout, int warningInterval, int warningDelay)
 {
 	return new Watchdog(timeout, warningInterval, warningDelay);

@@ -109,10 +109,10 @@ private:
 	float m_x, m_y, m_z;
 };
 
-class GdElemSlot
+class BfmeGdElem36
 {
 public:
-	~GdElemSlot();
+	~BfmeGdElem36();
 private:
 	char m_pad[36];
 };
@@ -138,7 +138,7 @@ private:
 	unsigned char m_pad204[0x20c - 0x204];
 	BFMERetailAsciiString m_getHealedAnimationName;								// +0x20c
 	unsigned char m_pad210[0x224 - 0x210];
-	GdElemSlot m_elemD0[18], m_elemD1[18], m_elemD2[18];		// +0x224, +0x4ac, +0x734 (0x288 each)
+	BfmeGdElem36 m_elemD0[18], m_elemD1[18], m_elemD2[18];		// +0x224, +0x4ac, +0x734 (0x288 each)
 	unsigned char m_pad9bc[0xa04 - 0x9bc];
 	GdCoordSlot m_coords[3];									// +0xa04 (0x24)
 	unsigned char m_padA28[0xaa4 - 0xa28];

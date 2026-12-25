@@ -62,10 +62,8 @@ public:
 		return m_data ? m_data->m_text[index] : 0;
 	}
 
-	void concat( const Rva0058FE60WideChar *text, int length )
-	{
-		StringBase<Rva0058FE60WideChar>::concat( text, length );
-	}
+	// Re-export the base member; a forwarder here would emit its own copy.
+	using StringBase<Rva0058FE60WideChar>::concat;
 
 	void swap( UnicodeString &other )
 	{

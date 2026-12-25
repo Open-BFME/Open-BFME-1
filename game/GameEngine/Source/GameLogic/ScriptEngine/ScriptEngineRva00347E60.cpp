@@ -52,9 +52,9 @@ public:
 	virtual ~Snapshot();
 
 protected:
-	virtual void crc(Xfer *xfer) = 0;
-	virtual void xfer(Xfer *xfer) = 0;
-	virtual void loadPostProcess() = 0;
+	virtual void LoadPostProcess() = 0;
+	virtual const char *GetSnapshotName() = 0;
+	virtual void DoXfer(Xfer &xfer) = 0;
 };
 
 class Template
@@ -154,9 +154,10 @@ public:
 	virtual void update();
 
 protected:
-	virtual void crc(Xfer *xfer);
-	virtual void xfer(Xfer *xfer);
-	virtual void loadPostProcess();
+	// Snapshot slots 1-3 of retail's table 0x010E7A18; ilt_oracle confirms each name.
+	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
+	virtual void DoXfer(Xfer &xfer);
 
 	void setGlobalDifficulty(int difficulty) { m_gameDifficulty = difficulty; }
 
@@ -235,6 +236,12 @@ extern bool g_012F075D;
 #define LogicCanAppContinue g_012F075D
 extern bool g_012F075C;
 #define ClientCanAppContinue g_012F075C
+
+// Slot 2 of the Snapshot table 0x010E7A18, through thunk 0x00401456.
+const char *ScriptEngine::GetSnapshotName()
+{
+	return "ScriptEngine";
+}
 
 ScriptEngine::ScriptEngine()
 	: m_00018(0),

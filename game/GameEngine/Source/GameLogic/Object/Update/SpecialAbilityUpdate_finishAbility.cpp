@@ -133,7 +133,13 @@ public:
 	virtual void slot09() = 0;
 	virtual void slot10() = 0;
 	virtual void onExit(Bool, Bool) = 0;
-	void finishAbility();
+	virtual void slot12() = 0;
+	virtual void slot13() = 0;
+	virtual void slot14() = 0;
+	virtual void slot15() = 0;
+	virtual void slot16() = 0;
+protected:
+	virtual void finishAbility();
 private:
 	SpecialAbilityUpdateModuleData *m_data;
 	Object *m_object;
@@ -147,7 +153,7 @@ private:
 };
 
 
-// ?finishAbility@SpecialAbilityUpdate@@QAEXXZ
+// ?finishAbility@SpecialAbilityUpdate@@MAEXXZ
 void SpecialAbilityUpdate::finishAbility()
 {
 	SpecialAbilityUpdateModuleData *data = m_data;

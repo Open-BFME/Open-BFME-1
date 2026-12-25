@@ -7,6 +7,9 @@
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeEmit@Gen_00417cb0@@AAEXPAX0@Z=?j_0002cb79@@YAXXZ")
+// ModuleInfo::getNthName: retail calls ILT 0x0000EB56, whose body 0x0013B2F0 is
+// matched under another class view (Rva0013B2F0StringGetter.cpp).
+#pragma comment(linker, "/alternatename:?getNthName@ModuleInfo@@QBE?AVBFMERetailAsciiString@@H@Z=?j_0000eb56@@YAXXZ")
 // stlport
 // Drawable::Drawable(const ThingTemplate *, DrawableStatus, Int), retail
 // 0x00418DA0, 2484 bytes. Identity: the matched W3DGameClient::
