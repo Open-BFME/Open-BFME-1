@@ -221,3 +221,6 @@ void AIUpdateInterface::loadPostProcess()
 	ownerRoute.function = j_000143d0;
 	(reinterpret_cast<Owner002E4030 *>(TheLuaScriptEngine)->*ownerRoute.member)(object);
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")

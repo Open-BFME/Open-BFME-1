@@ -247,3 +247,6 @@ void Rva0024C530Owner::rva0024C530(void)
 		}
 	}
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?rva0029AC40@PhysicsBehavior@@QAEXPBUCoord3D@@@Z=?j_0002a284@@YAXXZ")

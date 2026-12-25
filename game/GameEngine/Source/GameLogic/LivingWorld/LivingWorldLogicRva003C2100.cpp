@@ -107,3 +107,8 @@ void LivingWorldLogic::rva003C2100(LivingWorldRegion *region)
 		}
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?rva003838A0@GameLogic@@QAEXABVAsciiString@@HPBUCoord2D@@_N@Z=?invoke@Rva003838A0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?rva003a4390@Gen003BD7D0Node@@QAE?AVAsciiString@@XZ=?j_0004958a@@YAXXZ")

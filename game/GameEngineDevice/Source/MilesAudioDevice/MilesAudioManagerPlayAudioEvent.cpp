@@ -185,7 +185,7 @@ public:
 };
 
 class Rva000877E0Ref { public: ~Rva000877E0Ref(); };
-extern void dup_006968a0();
+extern void b_006968a0();
 
 class PlayingAudioRef
 {
@@ -197,7 +197,7 @@ public:
 	{
 		typedef void (PlayingAudioRef::*Function)();
 		union { void (*raw)(); Function member; } call;
-		call.raw = dup_006968a0;
+		call.raw = b_006968a0;
 		(this->*call.member)();
 	}
 	PlayingAudio *operator->() const { return m_ptr; }

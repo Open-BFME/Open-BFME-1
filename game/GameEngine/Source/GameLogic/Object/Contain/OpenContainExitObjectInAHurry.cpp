@@ -337,3 +337,6 @@ void OpenContain::exitObjectInAHurry(Object *exitObject)
 		TheAI->pathfinder()->addObjectToPathfindMap(exitObj);
 	}
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z=?j_000294e2@@YAXXZ")

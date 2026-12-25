@@ -182,3 +182,6 @@ void SiegeExit0024AE60::release(Object *rider,void *argument)
         ((Rva0024C2A0Owner *)((char *)this+0x30))->processNested(rider,argument);
     }
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z=?j_000294e2@@YAXXZ")

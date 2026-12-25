@@ -170,8 +170,8 @@ struct Rva007A8FF0GlobalData {
 static inline Rva007A8FF0GlobalData *Rva007A8FF0Globals() {
     return reinterpret_cast<Rva007A8FF0GlobalData *>(TheWritableGlobalData);
 }
-extern Bool g_Va01306D80;
-#define wireframeForDebug g_Va01306D80
+Bool wireframeForDebug = false;
+
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

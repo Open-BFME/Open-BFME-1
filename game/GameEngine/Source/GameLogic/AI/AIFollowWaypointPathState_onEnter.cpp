@@ -367,3 +367,6 @@ StateReturnType AIFollowWaypointPathState::onEnter() {
   }
   return scratch.ret;
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")

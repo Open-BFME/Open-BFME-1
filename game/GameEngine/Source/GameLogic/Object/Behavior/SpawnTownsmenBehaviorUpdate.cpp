@@ -227,3 +227,7 @@ UpdateSleepTime SpawnTownsmenBehavior::update()
 		return (UpdateSleepTime)m_moduleData->m_updateDelay;
 	return UPDATE_SLEEP_SPAWN_TOWNSMEN;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0Rva001DB0F0List@@QAE@XZ=?j_00048135@@YAXXZ")

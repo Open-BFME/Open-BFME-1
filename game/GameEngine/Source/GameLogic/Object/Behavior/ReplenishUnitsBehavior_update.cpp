@@ -265,3 +265,6 @@ UpdateSleepTime ReplenishUnitsBehavior::update()
 	}
 	return (UpdateSleepTime)data->m_sleep88;
 }
+
+// Slot 1 of the retail vtable 0x010A5AAC; see the pin.
+#pragma comment(linker, "/alternatename:?allow@Rva00204360VptrZeroObject@@UAE_NPAVObject@@@Z=?j_0004a7b4@@YAXXZ")

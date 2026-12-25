@@ -520,3 +520,6 @@ Bool AIUpdateInterface::computeAttackPathRva00275F30(PathfindServicesInterface *
 		return true;
 	return false;
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")

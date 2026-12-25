@@ -178,3 +178,6 @@ void HordeContain::rva00234E60()
 		TheAI->pathfinder()->updateGoal003E9720( member, &position, owner->getLayer(), HORDE_CONTAIN_FILE, 2257 );
 	}
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")

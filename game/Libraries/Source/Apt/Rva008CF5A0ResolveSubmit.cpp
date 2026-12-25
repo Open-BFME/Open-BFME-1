@@ -130,3 +130,6 @@ void Rva008CF5A0Dispatch::resolveSubmit(void *first, void *second, Rva8CCCE0Valu
 		g_bfmeHolderBU->clear();
 	}
 }
+
+// Same address as the defined data row (dir32_addresses.csv).
+#pragma comment(linker, "/alternatename:?g_bfmeHolderBU@@3PAVRva008A18C0Holder@@A=?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A")

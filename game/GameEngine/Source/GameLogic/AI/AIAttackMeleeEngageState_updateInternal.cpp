@@ -394,3 +394,6 @@ StateReturnType AIAttackMeleeEngageState::updateInternal()
 		m_field70 = TheGameLogic->getFrame() + 10;
 	return STATE_CONTINUE;
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")

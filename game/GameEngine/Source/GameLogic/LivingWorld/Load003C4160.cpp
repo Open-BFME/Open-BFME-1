@@ -148,3 +148,7 @@ void Transfer003C3D90::records003C3BA0(Xfer *xfer) {
             ((Rva000F9CF0 *)(m_68.first() + i))->xfer(xfer);
     }
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_003a44a0@@YAXXZ=?rva003A44A0@Gen003BDE80Element@@QAEX_N@Z")

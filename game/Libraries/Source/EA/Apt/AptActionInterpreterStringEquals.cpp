@@ -219,3 +219,7 @@ void AptActionInterpreter::_FunctionRva008C7500(
 	if (!result->maxRefCountHit())
 		result->AddRef();
 }
+
+// The two tables under the names dir32_addresses.csv records.
+#pragma comment(linker, "/alternatename:?vtable01135D68@@3QBDB=??_7Rva008A9B00Base@@6B@")
+#pragma comment(linker, "/alternatename:?vtable011360A8@@3QBDB=??_7Rva008995E0Value@@6B@")

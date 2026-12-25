@@ -96,3 +96,6 @@ void GiantBirdFollowPathState::onExit(StateExitType status)
 	TheAI->pathfinder()->updateGoal003E9720((Object *)ai, (const Coord3D *)(ai + 0x38),
 		1, __FILE__, __LINE__);
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")

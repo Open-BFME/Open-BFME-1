@@ -232,3 +232,10 @@ void BfmeAptScreenSkirmish::_bfme_updateProfileDisplay() {
   callAptFunction(field250, "SetProgressBar", 1, progress, 0, 0, 0, 0);
   tooltipPlayerLevelIcon(side, (void *)Rva012B8054Image);
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?rva0009c4b0@SkirmishBattleHonors@@QAE?AVUnicodeString@@M@Z=?j_00022c23@@YAXXZ")
+
+// Same address as the defined data row (dir32_addresses.csv).
+#pragma comment(linker, "/alternatename:?TheSkirmishGameInfo@@3PAVGameInfo@@A=?TheSkirmishGameInfo@@3PAVSkirmishGameInfo@@A")

@@ -933,3 +933,10 @@ Bool AerialPathfinder::rva00149470ComputePath(Object *object,
 	}
 	return true;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeCheckGK@BfmeMgrGK@@QAEDPAVBfmeObjGK@@HH@Z=?j_000481fd@@YAXXZ")
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")

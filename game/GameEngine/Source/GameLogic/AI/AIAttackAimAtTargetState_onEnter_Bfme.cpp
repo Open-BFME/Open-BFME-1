@@ -347,3 +347,6 @@ StateReturnType AIAttackAimAtTargetState::onEnter()
 	source->setStatus(MAKE_OBJECT_STATUS_MASK(OBJECT_STATUS_IS_AIMING_WEAPON), true);
 	return reinterpret_cast<Gen00039BD5 *>(this)->stateReturn(1);
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")

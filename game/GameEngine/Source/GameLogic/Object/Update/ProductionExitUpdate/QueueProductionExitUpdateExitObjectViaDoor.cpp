@@ -493,3 +493,6 @@ __declspec(noinline) void ExperienceTracker::setExperienceSink(ObjectID sink)
 {
  m_experienceSink=sink;
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?rva0029AC40@PhysicsBehavior@@QAEXPBUCoord3D@@@Z=?j_0002a284@@YAXXZ")

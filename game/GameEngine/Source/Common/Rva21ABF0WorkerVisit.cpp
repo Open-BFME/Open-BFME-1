@@ -405,3 +405,7 @@ void Rva21ABF0Worker::visit(void *value)
 		object->kill(DAMAGE_UNRESISTABLE, DEATH_NORMAL);
 }
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?rva0029AC40@PhysicsBehavior@@QAEXPBUCoord3D@@@Z=?j_0002a284@@YAXXZ")

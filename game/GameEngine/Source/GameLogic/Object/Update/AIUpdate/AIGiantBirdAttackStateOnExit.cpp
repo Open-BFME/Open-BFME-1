@@ -98,3 +98,6 @@ void AIGiantBirdAttackState::onExit(StateExitType status)
 	if (ai != 0)
 		*(unsigned char *)(ai + 0x490) = 0;
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z=?j_000294e2@@YAXXZ")

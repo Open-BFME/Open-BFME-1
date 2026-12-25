@@ -515,3 +515,7 @@ void LANAPI::handleRequestJoinRva0068C400(LANMessage *msg, BfmeNetAddress *sende
 	sendMessage(&reply, (UnsignedInt)&response);
 	requestOptions(true, NoAddress().self());
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?copyStringAt60@Rva0068AEC0Host@@QBE?AVAsciiString@@XZ=?copyStringAt60@Rva0068AEC0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")

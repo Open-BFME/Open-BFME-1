@@ -22,15 +22,15 @@ typedef void *HSAMPLE;
 typedef void *H3DSAMPLE;
 typedef void *HSTREAM;
 
-extern "C" __declspec(dllimport) void __stdcall _AIL_sample_volume_pan(
+extern "C" __declspec(dllimport) void __stdcall AIL_sample_volume_pan(
 	HSAMPLE sample, Real *volume, Real *pan);
-extern "C" __declspec(dllimport) void __stdcall _AIL_set_sample_volume_pan(
+extern "C" __declspec(dllimport) void __stdcall AIL_set_sample_volume_pan(
 	HSAMPLE sample, Real volume, Real pan);
-extern "C" __declspec(dllimport) void __stdcall _AIL_set_3D_sample_volume(
+extern "C" __declspec(dllimport) void __stdcall AIL_set_3D_sample_volume(
 	H3DSAMPLE sample, Real volume);
-extern "C" __declspec(dllimport) void __stdcall _AIL_stream_volume_pan(
+extern "C" __declspec(dllimport) void __stdcall AIL_stream_volume_pan(
 	HSTREAM stream, Real *volume, Real *pan);
-extern "C" __declspec(dllimport) void __stdcall _AIL_set_stream_volume_pan(
+extern "C" __declspec(dllimport) void __stdcall AIL_set_stream_volume_pan(
 	HSTREAM stream, Real volume, Real pan);
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(
@@ -237,8 +237,8 @@ void MilesAudioManager::rva006B24D0(const AsciiString &eventName, Real unused, i
 		else if (fade > g_bfmeDefaultBU)
 			fade = g_bfmeDefaultBU;
 		volume = volume * fade;
-		_AIL_sample_volume_pan(playing->m_milesHandle, 0, &pan);
-		_AIL_set_sample_volume_pan(playing->m_milesHandle, volume, pan);
+		AIL_sample_volume_pan(playing->m_milesHandle, 0, &pan);
+		AIL_set_sample_volume_pan(playing->m_milesHandle, volume, pan);
 	}
 
 	for (it = m_playing3DSounds.begin(); it != m_playing3DSounds.end(); ++it)
@@ -278,7 +278,7 @@ void MilesAudioManager::rva006B24D0(const AsciiString &eventName, Real unused, i
 		else if (fade > g_bfmeDefaultBU)
 			fade = g_bfmeDefaultBU;
 		volume = volume * fade;
-		_AIL_set_3D_sample_volume(sample3D, volume);
+		AIL_set_3D_sample_volume(sample3D, volume);
 	}
 
 	for (it = m_playingStreams.begin(); it != m_playingStreams.end(); ++it)
@@ -307,8 +307,8 @@ void MilesAudioManager::rva006B24D0(const AsciiString &eventName, Real unused, i
 		else if (fade > g_bfmeDefaultBU)
 			fade = g_bfmeDefaultBU;
 		volume = volume * fade;
-		_AIL_stream_volume_pan(playing->m_milesHandle, 0, &pan);
-		_AIL_set_stream_volume_pan(playing->m_milesHandle, volume, pan);
+		AIL_stream_volume_pan(playing->m_milesHandle, 0, &pan);
+		AIL_set_stream_volume_pan(playing->m_milesHandle, volume, pan);
 	}
 
 	for (int q = 0; q < 2; ++q)
@@ -340,3 +340,6 @@ void MilesAudioManager::rva006B24D0(const AsciiString &eventName, Real unused, i
 		((Rva006AD590Owner *)this)->bfmeAdjustPriorityAndVolume(adjustedEvent);
 	}
 }
+
+// Same address as the defined data row (dir32_addresses.csv).
+#pragma comment(linker, "/alternatename:?g_bfmeDefaultBU@@3MB=?g_bfmeDefaultBU@@3MA")

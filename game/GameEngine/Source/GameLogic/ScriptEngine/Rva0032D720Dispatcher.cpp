@@ -1222,3 +1222,15 @@ bool Rva0032D720::evaluate(Condition* c)
         return false;
     }
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_00323550@@YAXXZ=?evaluate@Rva00323550Condition@@QAE_NPAVParameter@@0@Z")
+#pragma comment(linker, "/alternatename:?d_00326490@@YAXXZ=?evaluate@Rva00326490Condition@@QAE_NPAVParameter@@0@Z")
+#pragma comment(linker, "/alternatename:?d_00327790@@YAXXZ=?evaluateTeamAttackedByType@ScriptConditions@@IAE_NPAVParameter@@0@Z")
+#pragma comment(linker, "/alternatename:?d_003287e0@@YAXXZ=?evaluate@Rva003287E0Condition@@QAE_NPAVParameter@@00_N1@Z")
+#pragma comment(linker, "/alternatename:?d_00328a80@@YAXXZ=?evaluate@Rva00328A80Condition@@QAE_NPAVParameter@@00_N@Z")
+#pragma comment(linker, "/alternatename:?d_00329400@@YAXXZ=?evaluate@Rva00329400Condition@@QAE_NPAVParameter@@0@Z")
+#pragma comment(linker, "/alternatename:?d_00329a80@@YAXXZ=?evaluateRva00329A80@ScriptConditions@@IAE_NPAVParameter@@0@Z")
+#pragma comment(linker, "/alternatename:?d_00329c20@@YAXXZ=?evaluateRva00329C20@ScriptConditions@@IAE_NPAVParameter@@0@Z")
+#pragma comment(linker, "/alternatename:?d_0032b190@@YAXXZ=?evaluate@Rva0032B190Condition@@QAE_NPAVParameter@@00@Z")

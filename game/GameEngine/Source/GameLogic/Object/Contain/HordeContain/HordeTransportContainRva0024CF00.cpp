@@ -191,3 +191,6 @@ void Rva0024CF00Owner::process(Rva0024CF00OldContain *old, Object *object)
 	}
 	object->kill((DamageType)8, (DeathType)0);
 }
+
+// Retail calls this body through its incremental-link thunk.
+#pragma comment(linker, "/alternatename:?rva0029AC40@PhysicsBehavior@@QAEXPBUCoord3D@@@Z=?j_0002a284@@YAXXZ")

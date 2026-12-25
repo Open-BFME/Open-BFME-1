@@ -411,3 +411,7 @@ void Rva006DED60RoadBuffer::rva006DC970(void *info, void *flagArg)
 	DX8Wrapper::Set_DX8_ZBias(*(float *)&savedBias);
 	ShaderClass::Invalidate();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?Set_DX8_ZBias@DX8Wrapper@@SAXM@Z=?set@BFMEZBiasSetter@@SAXM@Z")

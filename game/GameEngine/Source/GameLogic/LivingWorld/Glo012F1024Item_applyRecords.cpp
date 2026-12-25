@@ -123,3 +123,14 @@ void Glo012F1024Item::j_000250d6(void)
 					record.m_pair);
 		}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?addPair@Glo012F1028Type@@QAEXUICoord2D@@ABVAsciiString@@_N1@Z=?j_00033186@@YAXXZ")
+#pragma comment(linker, "/alternatename:?call1713E@Glo012F1028Type@@QAEXABUICoord2D@@ABVAsciiString@@ABURva003BDA10Pair@@@Z=?j_0001713e@@YAXXZ")
+#pragma comment(linker, "/alternatename:?call36264@Glo012F1028Type@@QAEXABVAsciiString@@0ABURva003BDA10Pair@@@Z=?j_00036264@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getAt04@Rec003AD560@@QAE?AVAsciiString@@XZ=?j_000279b7@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getAt08@Rec003AD560@@QAE?AVAsciiString@@XZ=?j_0002b3e6@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getAt0C@Rec003AD560@@QAE?AVAsciiString@@XZ=?j_0004959e@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getAt18@Rec003AD560@@QAE?AVAsciiString@@XZ=?j_0001c792@@YAXXZ")
+#pragma comment(linker, "/alternatename:?runInt@Glo012F1028Type@@QAEXABVAsciiString@@@Z=?j_0003e531@@YAXXZ")
