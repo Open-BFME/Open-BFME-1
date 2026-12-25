@@ -57,7 +57,10 @@ public:
 		m_dlink_next_build = 0;
 	}
 
-	void dlink_removeFrom_TeamReadyQueue( TeamInQueue **pListHead )
+	// The ready links here are at +0x0C/+0x10 (0x00160640), as in
+	// AIPlayer_aiPreTeamDestroyThunk.cpp. The 0x000EC320 copy in
+	// AIPlayer.cpp uses +0x10/+0x14 and must keep its own symbol.
+	void dlink_removeFrom_TeamReadyQueue_LocalView( TeamInQueue **pListHead )
 	{
 		if( m_dlink_next_ready )
 			m_dlink_next_ready->m_dlink_prev_ready = m_dlink_prev_ready;
@@ -121,7 +124,7 @@ void AIPlayer::removeAll_TeamReadyQueue( RemoveAllProc removeCallback )
 	{
 		TeamInQueue *tmp = m_readyQueueHead;
 
-		tmp->dlink_removeFrom_TeamReadyQueue( &m_readyQueueHead );
+		tmp->dlink_removeFrom_TeamReadyQueue_LocalView( &m_readyQueueHead );
 
 		if( removeCallback )
 			(*removeCallback)( tmp );
