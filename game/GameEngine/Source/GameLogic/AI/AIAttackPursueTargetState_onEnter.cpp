@@ -210,7 +210,14 @@ public:
 	Bool byte_33a;							// +0x33a
 };
 
-class Object
+// Retail reaches the direction accessor as a Thing member (0x00132140).
+class Thing
+{
+public:
+	const Coord3D *getUnitDirectionVector2D() const;
+};
+
+class Object : public Thing
 {
 public:
 	const ThingTemplate *getTemplate() const
@@ -226,11 +233,9 @@ public:
 
 	Bool isMobile() const;
 	Weapon *getCurrentWeapon(WeaponSlotType *wslot = 0);
-	void *find(int slot);
 	Player *getControllingPlayer() const;
 	Bool crushPolicy(Object *otherObject, CrushSquishTestType test) const;
 	Real bfmeGetNonnegativePreferredLocomotorHeight() const;
-	const Coord3D *getUnitDirectionVector2D() const;
 	Bool testStatus(int status) const;
 	Bool isSignificantlyAboveTerrain() const;
 	int getLayer() const;
@@ -293,6 +298,7 @@ extern "C" void __cdecl bfmeRetailCritterDesyncLog(
 bool rva0014ca60(BfmeOutOfWeaponRangeObject *source, BfmeOutOfWeaponRangeObject *victim);
 
 extern void j_0000e7dc();
+extern void j_00009c41();
 
 class ThiscallReceiverView {};
 template<class MemberFunctionType> __forceinline MemberFunctionType makeThiscallMemberPointer(void (*raw)())
@@ -305,6 +311,7 @@ template<class MemberFunctionType> __forceinline MemberFunctionType makeThiscall
 	(((ThiscallReceiverView *)(obj))->*makeThiscallMemberPointer<MemberFunctionType>(fn))
 
 typedef Bool (ThiscallReceiverView::*WeaponIsTooCloseMethod)(Object *, Object *);
+typedef void *(ThiscallReceiverView::*ObjectSlotQueryMethod)(int);
 
 #define CRCDEBUG_LOG(msg) \
 	if (Glo012F0239 && TheCRCParameterCheck) \
@@ -312,7 +319,7 @@ typedef Bool (ThiscallReceiverView::*WeaponIsTooCloseMethod)(Object *, Object *)
 
 static UnsignedByte rva0016B010(Object *obj)
 {
-	Weapon *weapon = (Weapon *)obj->find(0);
+	Weapon *weapon = (Weapon *)CALL_THISCALL(ObjectSlotQueryMethod, obj, j_00009c41)(0);
 	if (weapon && (((Rva001E1770ByteField *)weapon->m_template)->get() ||
 			((Rva001E1780ByteField *)weapon->m_template)->get()))
 		return 1;
