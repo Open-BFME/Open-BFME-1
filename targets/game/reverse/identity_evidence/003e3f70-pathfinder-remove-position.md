@@ -15,3 +15,7 @@ The pin is now `?rva003E3F70@Pathfinder@@QAEXPAVObject@@@Z`.
   thunk 0x0001D9DA and its callers use the address-derived name.
 
 pin-identity-override: ?rva003E3F70@Pathfinder@@QAEXPAVObject@@@Z 0x0001D9DA caller=0x002289F0 the matched OpenContain::exitObjectInAHurry calls ILT 0x0001D9DA at +0x241 under the address name; the old removePos pin is retired as ILT-contradicted
+
+Landed: the 424-byte body matches from game/GameEngine/Source/GameLogic/AI/PathfinderRva003E9D80.cpp,
+beside the position update. The aligned frame that stopped the bank appears once
+getRadiusAndCenter's own body is visible to this caller.

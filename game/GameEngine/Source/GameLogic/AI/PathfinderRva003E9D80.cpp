@@ -1,6 +1,6 @@
 // ?rva003E9D80@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Include
-// Pathfinder position update for an AI unit, retail 0x003E9D80 (1213 bytes with
+// Pathfinder position update and removal for an AI unit. The update is retail 0x003E9D80 (1213 bytes with
 // the final RET 8; the old dump row stopped inside the epilogue).
 //
 // The body is Zero Hour's Pathfinder::updatePos with BFME's layers and claim
@@ -322,6 +322,63 @@ Bool Pathfinder::rva003E9D80(Object *obj, const Coord3D *newPos)
 		}
 	}
 	return true;
+}
+
+/**
+ * Removes the position cells of an ai unit. Zero Hour calls this removePos; the
+ * thunk table contradicts that name for retail 0x003E3F70.
+ */
+// ?rva003E3F70@Pathfinder@@QAEXPAVObject@@@Z
+void Pathfinder::rva003E3F70(Object *obj)
+{
+	BfmeOverridable *kindTemplate = obj->getTemplate();
+	if (kindTemplate && kindTemplate->m_override)
+		kindTemplate = kindTemplate->getFinalOverride();
+	if (kindTemplate->m_flagsC8 & 4)
+	{
+		// Only consider mobile.
+		return;
+	}
+	if (!m_isMapReady)
+		return;
+	if (obj->getAIUpdateInterface() == 0)
+		return; // only consider ai objects.
+
+	ICoord2D curCell = *obj->getCurPathfindCell();
+	Int radius;
+	Bool centerInCell;
+	getRadiusAndCenter(obj, radius, centerInCell);
+	Int numCellsAbove = radius;
+	if (centerInCell)
+		numCellsAbove++;
+	PathfindLayerEnum layer = (PathfindLayerEnum)obj->getLayer();
+
+	ICoord2D newCell;
+	newCell.x = newCell.y = -1;
+	obj->setCurPathfindCell(newCell);
+	if (curCell.x < 0 || curCell.y < 0)
+		return;
+
+	Int i, j;
+	ICoord2D cellNdx;
+	for (i = curCell.x - radius; i < curCell.x + numCellsAbove; i++)
+	{
+		for (j = curCell.y - radius; j < curCell.y + numCellsAbove; j++)
+		{
+			cellNdx.x = i;
+			cellNdx.y = j;
+			PathfindCell *cell = getCell(layer, i, j);
+			if (cell && cell->getPosUnit() == obj->getID())
+				cell->setPosUnit(0, cellNdx);
+			if (layer != LAYER_GROUND && layer < 16)
+			{
+				// Remove from the ground, if present.
+				cell = getGroundCell(i, j);
+				if (cell && cell->getPosUnit() == obj->getID())
+					cell->setPosUnit(0, cellNdx);
+			}
+		}
+	}
 }
 
 // The existing radius helper stays visible without adding a strong definition.
