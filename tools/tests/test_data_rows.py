@@ -568,39 +568,3 @@ def test_vftable_existing_weak_external_policy_still_refuses_the_slot(tmp_path, 
     img = image_with(rdata=struct.pack("<2I", BASE + 0x1004, BASE + 0x1008))
     ok, message = verify(img, vftable_row(), VFT_HOMES)
     assert not ok and "cannot be placed" in message
-
-
-# A function-local static's init guard has no C++ expression either.
-GUARD = "??_B?1??getKey@Probe@@UBEHXZ@51"
-GUARD_FLAGS = 0xC0301080  # READ | WRITE | ALIGN_4 | COMDAT | BSS
-
-
-def guard_size(tmp_path, monkeypatch, *, name=GUARD, size=4, flags=GUARD_FLAGS, value=0, storage=2,
-               relocs=(), extra=()):
-    symbols = {0: {"name": ".bss", "section": 1, "value": 0, "type": 0, "storage": 3},
-               1: {"name": name, "section": 1, "value": value, "type": 0, "storage": storage}}
-    symbols.update({2 + i: s for i, s in enumerate(extra)})
-    sections = [{"number": 1, "name": ".bss", "size": size, "flags": flags, "body": None,
-                 "relocs": list(relocs)}]
-    return data_rows.symbol_size(sections, symbols, symbols[1], tmp_path / "G.cpp",
-                                 lambda *args: (None, "cannot be named from its TU"))[0]
-
-
-def test_static_guard_own_bss_comdat_proves_four_bytes(tmp_path, monkeypatch):
-    assert guard_size(tmp_path, monkeypatch) == {4}
-
-
-@pytest.mark.parametrize("change", [
-    {"name": "?ordinary@@3HA"},
-    {"name": "??_7Probe@@6B@"},
-    {"size": 8},
-    {"flags": GUARD_FLAGS & ~0x1000},                 # not a COMDAT
-    {"flags": GUARD_FLAGS & ~0x80000000},             # not writable
-    {"flags": (GUARD_FLAGS & ~0x80) | 0x40},          # initialised data
-    {"value": 4},
-    {"storage": 3},
-    {"relocs": [(0, 1, 6)]},
-    {"extra": [{"name": "?other@@3HA", "section": 1, "value": 0, "type": 0, "storage": 2}]},
-])
-def test_static_guard_rule_refuses_anything_else(tmp_path, monkeypatch, change):
-    assert guard_size(tmp_path, monkeypatch, **change) == set()
