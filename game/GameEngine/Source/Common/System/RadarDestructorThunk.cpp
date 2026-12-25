@@ -32,36 +32,35 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Radar.h
-struct RadarEvent
-{
-    int m_type;
-    bool m_active;
-    unsigned char m_padding[0x47];
-    RadarEventReference *m_reference;
-
-    RadarEvent() : m_reference(0) {}
-
-    ~RadarEvent()
-    {
-        RadarEventReference *reference = m_reference;
-        if (reference != 0)
-        {
-            int referenceCount = --reference->m_referenceCount;
-            if (referenceCount <= 0)
-            {
-                reference->release(1);
-            }
-        }
-    }
-};
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Radar.h
 class Radar : public Snapshot, public SubsystemInterface
 {
 protected:
     void deleteListResources();
 
 private:
+    struct RadarEvent
+    {
+        int m_type;
+        bool m_active;
+        unsigned char m_padding[0x47];
+        RadarEventReference *m_reference;
+
+        RadarEvent() : m_reference(0) {}
+
+        ~RadarEvent()
+        {
+            RadarEventReference *reference = m_reference;
+            if (reference != 0)
+            {
+                int referenceCount = --reference->m_referenceCount;
+                if (referenceCount <= 0)
+                {
+                    reference->release(1);
+                }
+            }
+        }
+    };
+
     bool m_radarHidden;
     bool m_radarForceOn;
     void *m_objectList;
