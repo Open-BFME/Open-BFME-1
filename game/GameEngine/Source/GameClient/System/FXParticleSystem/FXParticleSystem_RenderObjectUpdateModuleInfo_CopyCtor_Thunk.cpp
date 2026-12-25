@@ -20,8 +20,8 @@ class RenderObjectUpdateModuleInfo {
 public:
     RenderObjectUpdateModuleInfo(const RenderObjectUpdateModuleInfo &that);
     virtual ~RenderObjectUpdateModuleInfo();
-    virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
     RenderObjectUpdateModuleInfo &operator=(const RenderObjectUpdateModuleInfo &that);
 

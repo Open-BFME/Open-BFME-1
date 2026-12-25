@@ -31,8 +31,8 @@ class SnapshotInfo
 {
 public:
 	virtual ~SnapshotInfo();
-	virtual const char *GetSnapshotName();
 	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
 	virtual void DoXfer(Xfer &xfer);
 };
 
@@ -41,8 +41,8 @@ class RenderObjectUpdateModuleInfo : public SnapshotInfo
 public:
 	RenderObjectUpdateModuleInfo();
 	virtual ~RenderObjectUpdateModuleInfo();
-	virtual const char *GetSnapshotName();
 	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
 	virtual void DoXfer(Xfer &xfer);
 
 private:
