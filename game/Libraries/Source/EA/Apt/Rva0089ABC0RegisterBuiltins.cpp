@@ -188,7 +188,10 @@ extern unsigned char g_Va0133873C;
 extern unsigned char g_Va013385E8;
 extern unsigned char g_Va01338548;
 extern char *g_rva008C8350Builtin86F4;
-extern AptLinkedValue *g_Va013379F4;
+// VA 0x013379F4: the root prototype object, written here and compared by
+// AptSetVariable008CC690.cpp, which spells it as the holder type.
+class Rva89ACB0Holder;
+Rva89ACB0Holder *g_Va013379F4;
 extern AptLinkedValue *g_Va013379C0;
 extern int g_bfmeRegisterClass1015;
 
@@ -233,7 +236,7 @@ void Rva0089ABC0RegisterBuiltins()
 	AptTaggedValue *owner = findBuiltin(&g_rva8D0D80CreateTag);
 	AptLinkedValue *root = new AptLinkedValue(0);
 	setRight(owner->links(), root);
-	g_Va013379F4 = root;
+	g_Va013379F4 = (Rva89ACB0Holder *)root;
 	owner->mark();
 	root->mark();
 
