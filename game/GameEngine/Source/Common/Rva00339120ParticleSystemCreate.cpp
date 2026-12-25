@@ -1,5 +1,3 @@
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Retail 0x00339120, 146 bytes.
 //
 // The body allocates a 0xd0-byte particle-system object from a template,
@@ -7,26 +5,20 @@
 // before restoring the EH chain.  The owner is not identified by a named
 // caller or vtable, so its class and method retain the retail address.
 
-class BfmeTmplERD;
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-class BfmeSysERD
+namespace FXParticleSystem
+{
+// As in BfmeConv2010.cpp, the allocation is 0xD0 bytes. The native
+// copy constructor at 0x005D01F0 initializes the subobjects.
+class ParticleSystemTemplate
 {
 public:
-	BfmeSysERD(BfmeTmplERD *tmpl);
-
+	ParticleSystemTemplate(const ParticleSystemTemplate &);
+private:
 	unsigned char m_bfmeBodyERD[0xd0];
 };
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
+}
 
 class BfmeStrEAU;
 class BfmeThingEAU;
@@ -48,12 +40,14 @@ public:
 // ?rva00339120@Rva00339120Owner@@QAEXPBDPAX@Z
 void Rva00339120Owner::rva00339120(const char *name, void *param)
 {
-	BfmeSysERD *thing = new BfmeSysERD((BfmeTmplERD *)param);
+	FXParticleSystem::ParticleSystemTemplate *thing =
+		new FXParticleSystem::ParticleSystemTemplate(
+			*static_cast<const FXParticleSystem::ParticleSystemTemplate *>(param));
 
 	{
-		BFMERetailAsciiString text(name);
+		AsciiString text(name);
 
 		TheParticleSystemManager->bfmeRegisterEAU(
-			(BfmeStrEAU *)&text, (BfmeThingEAU *)thing);
+			reinterpret_cast<BfmeStrEAU *>(&text), reinterpret_cast<BfmeThingEAU *>(thing));
 	}
 }
