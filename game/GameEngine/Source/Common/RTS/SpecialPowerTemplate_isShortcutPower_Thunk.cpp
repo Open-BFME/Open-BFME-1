@@ -29,11 +29,9 @@
 // ?friend_getFinalOverride@Overridable@@QAEPAV1@XZ -- so the const walk is
 // reached by casting rather than by a second const overload.
 
-// MSVC does not expand a recursive inline at all unless inline_recursion is on;
-// with it off the walk unrolls once and calls. Retail unrolls exactly twice, so
-// the depth is pinned here rather than left to the default.
-#pragma inline_recursion(on)
-#pragma inline_depth(2)
+// Retail unrolls the walk exactly twice; walkFinalOverride2 below spells that,
+// and the recursive walk itself stays declared only so that this unit emits no
+// copy of it.
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 template <typename T>
@@ -71,10 +69,19 @@ class Overridable
 public:
 	virtual ~Overridable();
 
-	Overridable *friend_getFinalOverride(void)
+	// Declared only: an inline body here emits a copy that is not retail's
+	// 0x00097880 loop. The helpers spell the 2 levels retail unrolls.
+	Overridable *friend_getFinalOverride(void);
+	__forceinline Overridable *walkFinalOverride1(void)
 	{
 		if (m_nextOverride)
 			return m_nextOverride->friend_getFinalOverride();
+		return this;
+	}
+	__forceinline Overridable *walkFinalOverride2(void)
+	{
+		if (m_nextOverride)
+			return m_nextOverride->walkFinalOverride1();
 		return this;
 	}
 
@@ -114,7 +121,7 @@ private:
 bool SpecialPowerTemplate::isShortcutPower(void) const
 {
 	const SpecialPowerTemplate *self = (const SpecialPowerTemplate *)
-		const_cast<SpecialPowerTemplate *>(this)->friend_getFinalOverride();
+		const_cast<SpecialPowerTemplate *>(this)->walkFinalOverride2();
 	return self->m_shortcutPower;
 }
 
@@ -122,7 +129,7 @@ bool SpecialPowerTemplate::isShortcutPower(void) const
 const AudioEventRTS *SpecialPowerTemplate::getInitiateSound(void) const
 {
 	const SpecialPowerTemplate *self = (const SpecialPowerTemplate *)
-		const_cast<SpecialPowerTemplate *>(this)->friend_getFinalOverride();
+		const_cast<SpecialPowerTemplate *>(this)->walkFinalOverride2();
 	return &self->m_initiateSound;
 }
 
@@ -130,7 +137,7 @@ const AudioEventRTS *SpecialPowerTemplate::getInitiateSound(void) const
 const AudioEventRTS *SpecialPowerTemplate::getInitiateAtTargetSound(void) const
 {
 	const SpecialPowerTemplate *self = (const SpecialPowerTemplate *)
-		const_cast<SpecialPowerTemplate *>(this)->friend_getFinalOverride();
+		const_cast<SpecialPowerTemplate *>(this)->walkFinalOverride2();
 	return &self->m_initiateAtTargetSound;
 }
 
@@ -138,7 +145,7 @@ const AudioEventRTS *SpecialPowerTemplate::getInitiateAtTargetSound(void) const
 float SpecialPowerTemplate::getRadiusCursorRadius(void) const
 {
 	const SpecialPowerTemplate *self = (const SpecialPowerTemplate *)
-		const_cast<SpecialPowerTemplate *>(this)->friend_getFinalOverride();
+		const_cast<SpecialPowerTemplate *>(this)->walkFinalOverride2();
 	return self->m_radiusCursorRadius;
 }
 
@@ -147,6 +154,6 @@ AsciiString SpecialPowerTemplate::getPalantirMovie(void) const
 {
 	const SpecialPowerTemplate *volatile unused = 0;
 	const SpecialPowerTemplate *self = (const SpecialPowerTemplate *)
-		const_cast<SpecialPowerTemplate *>(this)->friend_getFinalOverride();
+		const_cast<SpecialPowerTemplate *>(this)->walkFinalOverride2();
 	return self->m_palantirMovie;
 }

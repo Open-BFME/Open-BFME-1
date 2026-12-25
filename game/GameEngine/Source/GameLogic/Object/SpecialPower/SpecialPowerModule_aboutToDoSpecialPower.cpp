@@ -6,9 +6,7 @@
 // announcements: notify the script engine, then play the template's initiate
 // sound and, given a location, its initiate-at-target sound.
 // The template accessors walk Overridable::friend_getFinalOverride inline;
-// retail unrolls that walk twice inside this caller, hence the pinned depth.
-#pragma inline_recursion(on)
-#pragma inline_depth(3)
+// retail unrolls that walk twice inside this caller, which walkFinalOverride2 spells.
 #include "ascii_string.h"
 
 class Coord3D;
@@ -19,10 +17,19 @@ extern void j_00001e88();
 class Overridable
 {
 public:
-	Overridable *friend_getFinalOverride(void)
+	// Declared only: an inline body here emits a copy that is not retail's
+	// 0x00097880 loop. The helpers spell the 2 levels retail unrolls.
+	Overridable *friend_getFinalOverride(void);
+	__forceinline Overridable *walkFinalOverride1(void)
 	{
 		if (m_next)
 			return m_next->friend_getFinalOverride();
+		return this;
+	}
+	__forceinline Overridable *walkFinalOverride2(void)
+	{
+		if (m_next)
+			return m_next->walkFinalOverride1();
 		return this;
 	}
 
@@ -69,11 +76,11 @@ public:
 	AsciiString getName(void) const;
 	const AudioEventRTS *getInitiateSound(void) const
 	{
-		return &((SpecialPowerTemplate *)const_cast<SpecialPowerTemplate *>(this)->friend_getFinalOverride())->m_initiateSound;
+		return &((SpecialPowerTemplate *)const_cast<SpecialPowerTemplate *>(this)->walkFinalOverride2())->m_initiateSound;
 	}
 	const AudioEventRTS *getInitiateAtTargetSound(void) const
 	{
-		return &((SpecialPowerTemplate *)const_cast<SpecialPowerTemplate *>(this)->friend_getFinalOverride())->m_initiateAtLocationSound;
+		return &((SpecialPowerTemplate *)const_cast<SpecialPowerTemplate *>(this)->walkFinalOverride2())->m_initiateAtLocationSound;
 	}
 
 private:
