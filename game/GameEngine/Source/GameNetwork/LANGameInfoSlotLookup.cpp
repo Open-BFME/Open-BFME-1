@@ -23,10 +23,8 @@ class UnicodeString : private StringBase<unsigned short>
 public:
     UnicodeString(const UnicodeString &other) : StringBase<unsigned short>(other) {}
     ~UnicodeString() {}
-    int compareNoCase(const UnicodeString &other) const throw()
-    {
-        return StringBase<unsigned short>::compareNoCase(other);
-    }
+    // Re-export the base member; a forwarder here would emit its own copy.
+    using StringBase<unsigned short>::compareNoCase;
 };
 
 #include "../../Include/Common/Enums/SlotState.h"
