@@ -43,10 +43,9 @@ public:
 struct Rva001C8D80EntryListBase { ~Rva001C8D80EntryListBase() { *(int **)this=bfmeVtable000A1B30; } };
 struct Rva001C8D80EntryList : Rva001C8D80EntryListBase { DelayedLuaEventList head; BfmeDelayedLuaEvent events[3]; };
 class TerrainRecordScan001AEFF0 { public: void rva001AF550(Object *); };
-void d_003e9d80();
-class Rva001C8D80Call {};
+class Pathfinder { public: bool rva003E9D80(Object *,const Coord3D *); };
 inline void terrainMoved(void *p,Object *o) { ((TerrainRecordScan001AEFF0 *)p)->rva001AF550(o); }
-inline bool pathMoved(void *p,Object *o,const Coord3D *v) { union { void (*raw)(); bool (Rva001C8D80Call::*fn)(Object *,const Coord3D *); } c; c.raw=d_003e9d80; return (((Rva001C8D80Call *)p)->*c.fn)(o,v); }
+inline bool pathMoved(void *p,Object *o,const Coord3D *v) { return ((Pathfinder *)p)->rva003E9D80(o,v); }
 struct Rva001C8D80Record { PolygonTrigger *trigger; bool entered,exited,inside; char pad; };
 inline Rva001C8D80Record *records(Object *p) { return (Rva001C8D80Record *)((char *)p+0x2d8); }
 inline unsigned &eventFrame(Object *p) { return *(unsigned *)((char *)p+0x300); }
