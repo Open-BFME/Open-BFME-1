@@ -9269,7 +9269,7 @@ name,address,notes
 ??1PartitionFilterPossibleToAttack@@MAE@XZ,0x0002C935,exact constructor 0x004C12B0 and dedicated vtable 0x00CFD964 establish the protected complete destructor called by wrapper 0x004C12E0
 ??1PartitionFilterRejectBuildings@@UAE@XZ,0x0002C9AD,vtable 0x00C9FB64 slots name PartitionFilterRejectBuildings; protected complete destructor called by wrapper 0x001DD430;ilt-verified=T1-access(efp=3.91e-03)
 ??1PartitionFilterRejectByKindOf@@UAE@XZ,0x00034F04,vtable 0x00C9686C slots name PartitionFilterRejectByKindOf; protected complete destructor called by wrapper 0x00161300;ilt-verified=T1-access(efp=6.85e-03)
-??1PartitionFilterRelationship@@MAE@XZ,0x00004C87,vtable 0x00C85DC0 slots name PartitionFilterRelationship; protected complete destructor called by wrapper 0x000ED500
+??1PartitionFilterRelationship@@UAE@XZ,0x00004C87,vtable 0x00C85DC0 slots name PartitionFilterRelationship; public complete destructor called by wrapper 0x000ED500
 ??1PassiveAreaEffectBehavior@@MAE@XZ,0x000116E4,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x002022B0;ilt-verified=T1-access(efp=9.78e-04)
 ??1PassiveAreaEffectBehaviorModuleData@@UAE@XZ,0x0002F0C2,destructor ILT used by the PassiveAreaEffectBehaviorModuleData scalar-deleting destructor
 ??1PassiveAreaEffectBehaviorModuleDataMemberA@@QAE@XZ,0x00026AB2,Open-BFME5 pin
@@ -12779,7 +12779,7 @@ name,address,notes
 ??_GPartitionFilterPossibleToAttack@@MAEPAXI@Z,0x00009B7E,dedicated vtable 0x00CFD964 slot zero routes through this ILT to scalar wrapper 0x004C12E0
 ??_GPartitionFilterRejectBuildings@@UAEPAXI@Z,0x000058E9,vtable 0x00C9FB64 slot zero routes through this ILT to scalar wrapper 0x001DD430;ilt-verified=T1-access(efp=3.91e-03)
 ??_GPartitionFilterRejectByKindOf@@UAEPAXI@Z,0x00039FA4,vtable 0x00C9686C slot zero routes through this ILT to scalar wrapper 0x00161300;ilt-verified=T1-access(efp=6.85e-03)
-??_GPartitionFilterRelationship@@MAEPAXI@Z,0x000080B7,vtable 0x00C85DC0 slot zero routes through this ILT to scalar wrapper 0x000ED500
+??_GPartitionFilterRelationship@@UAEPAXI@Z,0x000080B7,vtable 0x00C85DC0 slot zero routes through this ILT to scalar wrapper 0x000ED500
 ??_GPhysicsBehaviorModuleData@@UAEPAXI@Z,0x00040827,dedicated vtable 0x00CC0910 slot zero routes through this ILT to scalar wrapper 0x0029A610;ilt-verified=T1-access(efp=9.78e-04)
 ??_GPinger@@UAEPAXI@Z,0x00047E97,exact Pinger constructor 0x00660FD0 installs vtable 0x0111A1D0 whose slot zero routes through this ILT to wrapper 0x00661160
 ??_GPlayer@@MAEPAXI@Z,0x000167C0,vtable 0x00C840CC slot zero routes through this ILT to scalar wrapper 0x000DDDF0
