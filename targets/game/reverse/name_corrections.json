@@ -25630,5 +25630,15 @@
   "after_sha256": "73f2b5a892f3045ba7265068a166abd1654772c3bd208baba9111e0bde99fdc6",
   "evidence": "targets/game/reverse/identity_evidence/0001a6b3-aigroup-formation-move.md",
   "reason": "padding member at +0x08 of the local AIGroup view; neither spelling names anything"
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "rva006E6E50",
+  "before_sha256": "e0ba1d5eeb3d4f7d9baa2a6ccadf5b256afe0060cc42b44fb60a3e2c8fefbfa5",
+  "after_sha256": "76e0a86f71f321046808b334d417944b0b7ae43d790a2b5f9ed62791add82d54",
+  "evidence": "targets/game/reverse/identity_evidence/006e6e50-empty-debug-icon.md",
+  "reason": "'m' is the gen-shim placeholder spelling; the new name is the recorded address-derived pin"
  }
 ]

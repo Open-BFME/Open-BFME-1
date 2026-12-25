@@ -72,3 +72,10 @@ void BfmeCell::rva001DE2A0(const Coord3D *position, Real cellSize,
 	triple.third = 0.0f;
 	((Rva006E6E50Call)j_000243ac)(position, cellSize - 20.0f, 6, triple);
 }
+
+// Retail 0x006E6E50: the empty body the two calls above reach through ILT
+// 0x000243AC. Every caller passes these four arguments and cleans the stack;
+// it is defined here so callers that name it have one definition to link to.
+void rva006E6E50(const Coord3D *, float, int, Rva006E6E50Triple)
+{
+}
