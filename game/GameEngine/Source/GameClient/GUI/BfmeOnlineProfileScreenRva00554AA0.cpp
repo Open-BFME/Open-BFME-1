@@ -160,10 +160,10 @@ struct RankPoints
 
 extern RankPoints *TheRankPointValues;
 extern int g_bfmePeerReqE4, g_bfmePeerReqE8;
-extern const char *g_bfmeOnlineProfileImageLevelIconA;
-extern const char *g_bfmeOnlineProfileImageLevelIconB;
-extern const char *g_bfmeOnlineProfileImageLevelIconC;
-extern const char *g_bfmeOnlineProfileImageLevelIconD;
+const char *g_bfmeOnlineProfileImageLevelIconA = "OnlineProfile/componentImages/ImageLevelIconA";
+const char *g_bfmeOnlineProfileImageLevelIconB = "OnlineProfile/componentImages/ImageLevelIconB";
+const char *g_bfmeOnlineProfileImageLevelIconC = "OnlineProfile/componentImages/ImageLevelIconC";
+const char *g_bfmeOnlineProfileImageLevelIconD = "OnlineProfile/componentImages/ImageLevelIconD";
 extern void j_0003cc54();
 extern void j_00022976();
 extern void j_0000132f();

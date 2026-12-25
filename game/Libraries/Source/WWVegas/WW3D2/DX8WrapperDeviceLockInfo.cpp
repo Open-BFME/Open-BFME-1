@@ -13,13 +13,12 @@ extern int g_Va013405DC;
 // Matched data owner: ?g_013405E0@@3KA.
 unsigned long g_013405E0;
 
+extern volatile int g_bfmeOwnerVHM;
+
 class DX8Wrapper
 {
 public:
 	static void rva00903170(const char *file, int line);
-
-private:
-	static volatile unsigned long OwnerThreadId;
 };
 
 void DX8Wrapper::rva00903170(const char *file, int line)
@@ -28,5 +27,5 @@ void DX8Wrapper::rva00903170(const char *file, int line)
 	g_Va013405D4 = timeGetTime();
 	g_Va013405D8 = file;
 	g_Va013405DC = line;
-	g_013405E0 = OwnerThreadId;
+	g_013405E0 = g_bfmeOwnerVHM;
 }
