@@ -91,7 +91,9 @@ public:
 extern class GlobalData *TheWritableGlobalData;
 
 class Money { public: void deposit(unsigned amount, bool flag); char m_pad[4]; };
-class ScoreKeeper { public: void addMoneyEarned(int amount); char m_pad[4]; };
+class ScoreKeeper { public: char m_pad[4]; };
+// Retail 0x000E8B20, matched in Bfme5TinyTwenty.cpp.
+class Gen_000E8AF0 { public: void bfmeAddCount(int amount); };
 class Rva000C97C0PlayerThunk { public: int unidentified_00024938(int amount); };
 // This unit's Player view emits an inline getPlayerColor that differs from
 // the retail copies; rename it so only retail-equal copies carry the
@@ -241,7 +243,7 @@ UpdateSleepTime AutoDepositUpdate::update( void )
 		}
 		moneyAmount = ((Rva000C97C0PlayerThunk *)player)->unidentified_00024938( moneyAmount );
 		player->m_money.deposit( moneyAmount, true );
-		player->m_scoreKeeper.addMoneyEarned(moneyAmount);
+		reinterpret_cast<Gen_000E8AF0 *>(&player->m_scoreKeeper)->bfmeAddCount(moneyAmount);
 
 		ExperienceTracker *xp = getObject()->getExperienceTracker();
 		if( xp && xp->isAcceptingExperiencePoints() )

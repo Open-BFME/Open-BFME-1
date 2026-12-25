@@ -228,7 +228,8 @@ public:
 	Bool testB(int bit) const { return (m_conditions[bit >> 5] & (1u << (bit & 31))) != 0; }
 	Bool testC(int bit) const { if (m_conditions[bit >> 5] & (1u << (bit & 31))) return true; return false; }
 	unsigned int testCondition(int bit) const { return m_conditions[bit >> 5] & (1u << (bit & 31)); }
-	__forceinline void clearCondition(int bit)
+	// ?clearModelCondition_LocalView@Object@@QAEXH@Z absent-from-retail
+	__forceinline void clearModelCondition_LocalView(int bit)
 	{
 		if (m_conditions[bit >> 5] & (1u << (bit & 31)))
 		{
@@ -507,11 +508,11 @@ public:
 UpdateSleepTime AIUpdateInterface::rva0027C250()
 {
 	Object *object = getObject();
-	object->clearCondition(MC_102);
-	object->clearCondition(MC_125);
-	object->clearCondition(MC_126);
-	object->clearCondition(MC_129);
-	object->clearCondition(MC_130);
+	object->clearModelCondition_LocalView(MC_102);
+	object->clearModelCondition_LocalView(MC_125);
+	object->clearModelCondition_LocalView(MC_126);
+	object->clearModelCondition_LocalView(MC_129);
+	object->clearModelCondition_LocalView(MC_130);
 
 	if (rvaSlot18C() && object->getContainedBy() == 0 && object->bfmeResolveMeleeTarget(0) == 0)
 	{
@@ -526,7 +527,7 @@ UpdateSleepTime AIUpdateInterface::rva0027C250()
 
 	if (object->m_privateStatus & 1)
 	{
-		object->clearCondition(MC_146);
+		object->clearModelCondition_LocalView(MC_146);
 		C3 pos;
 		pos.set(object->getPosition());
 		Real groundZ = TheTerrainLogic->getLayerHeight(pos.x, pos.y, (PathfindLayerEnum)object->getLayer());
@@ -543,13 +544,13 @@ UpdateSleepTime AIUpdateInterface::rva0027C250()
 
 	if (object->m_physics && object->m_physics->m_flag5C)
 	{
-		object->clearCondition(MC_146);
+		object->clearModelCondition_LocalView(MC_146);
 		return UPDATE_SLEEP_FOREVER;
 	}
 
 	if (rvaSlot184())
 		getStateMachine()->updateStateMachine();
-	object->clearCondition(MC_146);
+	object->clearModelCondition_LocalView(MC_146);
 
 	Object *container = object->getContainedBy();
 	if (m_locomotorGoalType == POSITION_EXPLICIT || m_locomotorGoalType == POSITION_EXPLICIT_HORDE)
@@ -700,9 +701,9 @@ UpdateSleepTime AIUpdateInterface::rva0027C250()
 		Real angleDiff = stdAngleDiff(current, m_locomotorGoalData.x);
 		if (angleDiff > -1.1920929e-07f && angleDiff < 1.1920929e-07f)
 		{
-			object->clearCondition(MC_60);
-			object->clearCondition(MC_126);
-			object->clearCondition(MC_125);
+			object->clearModelCondition_LocalView(MC_60);
+			object->clearModelCondition_LocalView(MC_126);
+			object->clearModelCondition_LocalView(MC_125);
 			m_locomotorGoalType = NONE;
 			return UPDATE_SLEEP_NONE;
 		}

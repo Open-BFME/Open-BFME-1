@@ -105,7 +105,10 @@ public:
 		m_target = p;
 		m_hasTarget = true;
 	}
-	unsigned char m_pad000[0x124];
+	unsigned char m_pad000[0x98];
+	class U1Sub *m_firstHandle;
+	class U1Sub *m_lastHandle;
+	unsigned char m_pad0a0[0x124 - 0xa0];
 	unsigned int m_delayLeft;
 	unsigned char m_pad128[4];
 	int m_systemLifetime;
@@ -116,7 +119,19 @@ public:
 class U1Sub
 {
 public:
-	void _bfme_detach();
+	void _bfme_detach()
+	{
+		if (m_previous)
+			m_previous->m_next = m_next;
+		else
+			m_system->m_firstHandle = m_next;
+		if (m_next)
+			m_next->m_previous = m_previous;
+		else
+			m_system->m_lastHandle = m_previous;
+		m_previous = 0;
+		m_next = 0;
+	}
 	ParticleSystem *m_system;
 	U1Sub *m_previous;
 	U1Sub *m_next;

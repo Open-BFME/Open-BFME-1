@@ -22,7 +22,9 @@ public:
 class CreditsLine
 {
 public:
-    CreditsLine() : style(4), text(), secondText(), useSecond(0), done(0),
+    // Inlined below; the tag keeps this copy apart from the one in Credits.cpp.
+    // ??0CreditsLine@@QAE@H@Z absent-from-retail
+    explicit CreditsLine(int) : style(4), text(), secondText(), useSecond(0), done(0),
         display(0), secondDisplay(0), posX(0), posY(0), height(0), color(0) {}
     ~CreditsLine();
 
@@ -55,7 +57,7 @@ private:
 
 void CreditsManager::addText(AsciiString text)
 {
-    CreditsLine *line = new CreditsLine;
+    CreditsLine *line = new CreditsLine(0);
     switch (currentStyle)
     {
     case 0:

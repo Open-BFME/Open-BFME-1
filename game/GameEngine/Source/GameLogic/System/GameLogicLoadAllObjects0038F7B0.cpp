@@ -264,7 +264,9 @@ class BfmeThingAUC { public: void bfmeGoAUC(); };
 class AssetList
 {
 public:
-	__forceinline AssetList()
+	// Inlined copy of the constructor; the tag keeps the retail name for 0x00143B20.
+	// ??0AssetList@@QAE@H@Z absent-from-retail
+	__forceinline explicit AssetList(int)
 	{
 		m_header = 0;
 		m_header = (AssetTreeHeader *)_STL::__node_alloc<true, 0>::allocate(0x14);
@@ -350,7 +352,7 @@ void GameLogic::rva0038F7B0(ObjectMapVector *created, const KindOfType *skipKind
 		useTrees = !TheAI->getAiData()->m_noShrubs;
 	}
 
-	AssetList assets;
+	AssetList assets(0);
 	Int count = 0;
 	for (MapObject *mapObj = BfmeTheMapObjectListHolder->m_head; mapObj; mapObj = mapObj->m_next)
 	{

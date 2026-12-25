@@ -59,10 +59,10 @@ enum KindOfType
 #define THING_TU_MEMBERS Bool isKindOf(KindOfType kind) const;
 #include "object.h"
 
-typedef _STL::list<int> BfmeMemberList;
+typedef _STL::list<Object *> BfmeMemberList;
 typedef _STL::_List_node_base BfmeMemberNode;
 typedef BfmeMemberList::const_iterator BfmeMemberIterator;
-namespace _STL { template<> _List_base<int, allocator<int> >::~_List_base(); }
+namespace _STL { template<> _List_base<Object *, allocator<Object *> >::~_List_base(); }
 typedef _STL::vector<int> BfmeObjectVector;
 namespace _STL { template<> vector<Object *, allocator<Object *> >::~vector(); }
 

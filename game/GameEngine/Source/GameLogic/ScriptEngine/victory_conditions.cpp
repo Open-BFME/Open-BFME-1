@@ -550,7 +550,7 @@ Bool VictoryConditions::isPlayerDefeated(Int index)
 //-------------------------------------------------------------------------------------------------
 // ?init@VictoryConditions@@UAEXXZ: retail body 0x35f1d0 lives in game/GameEngine/Source/GameClient/GameClient.cpp;
 // the Zero Hour body here was a second strong definition.
-#pragma comment(linker, "/alternatename:?init@VictoryConditions@@UAEXXZ=?dup_0035f1d0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?init@VictoryConditions@@UAEXXZ=?j_0004585e@@YAXXZ")
 
 //-------------------------------------------------------------------------------------------------
 void VictoryConditions::reset( void )

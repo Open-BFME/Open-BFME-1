@@ -58,7 +58,9 @@ typedef _STL::set<
 
 class AssetList {
 public:
-    AssetList()
+    // Inlined copy of the constructor; the tag keeps the retail name for 0x00143B20.
+    // ??0AssetList@@QAE@H@Z absent-from-retail
+    explicit AssetList(int)
         : m_treeLayoutPad(0),
           m_changed(true) {
     }
@@ -92,7 +94,7 @@ T1Base_005F3750::T1Base_005F3750(
     : ::ParticleModule005F2CA0(first, second)
     , FXParticleSystem::DefaultDrawModuleInfo() {
     if (Rva0134FAA0 != 0) {
-        AssetList assets;
+        AssetList assets(0);
         ParticleSystemZA *systemObject =
             *(ParticleSystemZA **)((unsigned char *)this + 4);
         if (systemObject == 0)

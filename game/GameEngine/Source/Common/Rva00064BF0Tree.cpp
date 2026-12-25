@@ -137,13 +137,13 @@ inline __declspec(noinline) BfmeIterZA BfmeTreeZA::bfmeLowerZA( const BfmeWantZA
 	BfmeNodeZA *node = (BfmeNodeZA *)m_header->_M_parent;
 	while( node )
 	{
-		if( node->m_value.m_time < want->m_time )
-			node = (BfmeNodeZA *)node->_M_right;
-		else
+		if( node->m_value.m_time >= want->m_time )
 		{
 			found = node;
 			node = (BfmeNodeZA *)node->_M_left;
 		}
+		else
+			node = (BfmeNodeZA *)node->_M_right;
 	}
 	BfmeIterZA result;
 	result.m_node = found;

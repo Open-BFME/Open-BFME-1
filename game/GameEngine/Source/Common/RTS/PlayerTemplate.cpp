@@ -170,6 +170,21 @@ AsciiString PlayerTemplate::getStartingUnit( Int i ) const
 	(*reinterpret_cast<ProductionChangeMap *>(reinterpret_cast<char *>(self) + 0x60))[buildTemplateKey] = percentChange;
 }
 
+// Retail 0x000D97B0 is a table subscript, not the map one; its body is in
+// AsciiStringFloatMapSubscript.cpp, so only declare it here.
+namespace _STL
+{
+template <>
+Real &map< AsciiString, Real, less<AsciiString>, allocator< pair<const AsciiString, Real> > >::operator[]( const AsciiString &key );
+}
+
+// ?forceProductionTimeMapInsert@@YAXAAV?$map@VAsciiString@@MU?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@M@_STL@@@3@@_STL@@ABVAsciiString@@@Z absent-from-retail
+// Emits the pair constructors that the map subscript used to bring in.
+void forceProductionTimeMapInsert( std::map< AsciiString, Real, std::less<AsciiString> > &table, const AsciiString &key )
+{
+	table.insert( table.lower_bound( key ), std::pair<const AsciiString, Real>( key, 0.0f ) );
+}
+
 class BFMEPlayerTemplateAsciiString
 {
 public:

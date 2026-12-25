@@ -128,7 +128,8 @@ public:
 	void winSetEnabledTextColors( int color, int borderColor );
 	int winSetEnabledImage( int index, const Image *image );
 	unsigned int winGetStatus( void );
-	unsigned int winSetStatus( unsigned int status );
+	// Retail 0x00478420, the setter that adds bits to the status word.
+	unsigned int _bfme_winSetStatus( unsigned int status );
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/NameKeyGenerator.h
@@ -471,7 +472,7 @@ void grabSinglePlayerInfo()
 			if (image)
 			{
 				parent->winSetEnabledImage(0, image);
-				parent->winSetStatus(parent->winGetStatus() | 0x80);
+				parent->_bfme_winSetStatus(parent->winGetStatus() | 0x80);
 			}
 		}
 	}

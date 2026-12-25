@@ -75,11 +75,12 @@ public:
 	int getIgnoredObstacleID();
 };
 
-class GameLogic
-{
-public:
-	Object *findObjectByID(Int id);
-};
+// Retail compiled bfmeStepE0930 with the lookup body visible.
+#include <hash_map>
+#define BFME_GAMELOGIC_LOOKUP_VISIBLE
+#define ObjectID GameLogicLookupObjectID
+#include "../../Common/Thing/GameLogicObjectLookup.h"
+#undef ObjectID
 extern GameLogic *TheBfmeGameLogic;
 
 class GlobalData
@@ -764,8 +765,8 @@ static __forceinline Bool checkCellUnits(Object *object, PathfindCell *cell, TCh
 	return true;
 }
 
-// ?bfmeStepE0930@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@1@Z present-unmatched
-// Retail 0x003E0930 has only a byte-dump row here. This body, from Open-BFME-2's
+// ?bfmeStepE0930@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@1@Z
+// PathfinderStepE0930.cpp owns retail 0x003E0930. This equal copy, from Open-BFME-2's
 // PathfinderCheckMovementOverlap.cpp, shows the caller what the call touches.
 __declspec(noinline) inline Bool Pathfinder::bfmeStepE0930(Object *object, ICoord2D *stateView, ICoord2D *otherCell)
 {

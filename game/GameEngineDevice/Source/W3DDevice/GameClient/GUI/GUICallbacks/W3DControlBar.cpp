@@ -441,6 +441,17 @@ void W3DPowerDrawA( GameWindow *window, WinInstanceData *instData )
 }
 
 
+// Emits the inline nameToKey(const AsciiString&), which matches retail 0x00066F40 here.
+// The removed bar draw bodies emitted it before. This unit links ahead of six menu units
+// whose copy reads the string at another offset, and the linker keeps the first copy.
+#pragma inline_depth(0)
+// ?forceNameToKeyCopy@@YA?AW4NameKeyType@@PAVNameKeyGenerator@@ABVAsciiString@@@Z absent-from-retail
+NameKeyType forceNameToKeyCopy( NameKeyGenerator *generator, const AsciiString &name )
+{
+	return generator->nameToKey( name );
+}
+#pragma inline_depth()
+
 // ?W3DCommandBarBackgroundDraw@@YAXPAVGameWindow@@PAVWinInstanceData@@@Z: retail body 0x79cc00 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/GUICallbacks/W3DCommandBarBackgroundDraw.cpp;
 // the Zero Hour body here was a second strong definition.
 

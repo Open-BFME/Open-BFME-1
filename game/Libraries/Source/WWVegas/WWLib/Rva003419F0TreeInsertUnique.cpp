@@ -7,6 +7,7 @@
 // mapped value for this instantiation.
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #define _STLP_NO_EXCEPTIONS
+#define BFME_STLP_NODE_ALLOC // retail takes the nodes from the node allocator
 #include "PreRTS.h"
 #include "Common/AsciiString.h"
 

@@ -33,6 +33,12 @@
 #include "Common/CRC.h"
 #include "Common/GameState.h"
 #include "Common/Registry.h"
+#include "GameNetwork/GameInfo.h"
+// Declare the destructor inside the class: retail calls the one at 0x00686CD0
+// (LANGameInfoDestructorThunk.cpp), not an implicit Zero Hour copy.
+#define amIHost(arg) amIHost(arg); ~LANGameInfo()
+#include "GameNetwork/LANGameInfo.h"
+#undef amIHost
 #include "GameNetwork/LANAPI.h"
 #include "GameNetwork/NetworkUtil.h"
 #include "Common/GlobalData.h"

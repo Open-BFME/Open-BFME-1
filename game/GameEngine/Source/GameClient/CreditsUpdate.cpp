@@ -24,6 +24,7 @@
 // The real ret is at 0x0040D334; its five-entry table ends at 0x0040D34C.
 // Reference algorithm: Credits.cpp. These TU-local ABI views preserve BFME
 // font and display-string slots; the string types use their shared headers.
+#define _STLP_NO_EXCEPTIONS 1
 #include <list>
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 #include "../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"

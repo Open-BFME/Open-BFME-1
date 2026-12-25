@@ -189,7 +189,8 @@ public:
 			notifyModelConditionChanged();
 		}
 	}
-	__forceinline void clearCondition(Int bit)
+	// ?clearModelCondition_LocalView@Object@@QAEXH@Z absent-from-retail
+	__forceinline void clearModelCondition_LocalView(Int bit)
 	{
 		if (m_conditions110.test(bit))
 		{
@@ -354,7 +355,7 @@ void HordeContain002417E0::rva002417E0(Object *member, const Coord3D *destinatio
 
 	if (((LocomotorCall002417E0 *)locomotor)->rva001b49c0(member))
 	{
-		member->clearCondition(60);
+		member->clearModelCondition_LocalView(60);
 		return;
 	}
 
@@ -450,7 +451,7 @@ void HordeContain002417E0::rva002417E0(Object *member, const Coord3D *destinatio
 
 			if (ai->isMoving())
 				((Rva0026F110 *)ai)->set();
-			member->clearCondition(60);
+			member->clearModelCondition_LocalView(60);
 			ai->slot1e8();
 			if (flag1FC)
 			{

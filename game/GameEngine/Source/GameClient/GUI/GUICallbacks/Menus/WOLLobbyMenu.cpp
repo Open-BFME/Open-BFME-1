@@ -76,6 +76,12 @@
 #include "GameNetwork/GameSpy/PersistentStorageThread.h"
 #include "GameNetwork/GameSpy/LobbyUtils.h"
 #include "GameNetwork/RankPointValue.h"
+
+// Zero Hour only: its own order type keeps this set, which uses the new allocator,
+// apart from the set<int> functions that retail shares.
+struct LobbyIndexLess_LocalView : public std::less<Int> {};
+typedef std::set<Int, LobbyIndexLess_LocalView> LobbyIndexSet_LocalView;
+
 #undef PlayerInfo
 
 #ifdef _INTERNAL
@@ -471,7 +477,7 @@ void PopulateLobbyPlayerListbox(void)
 		GadgetListBoxGetSelected(listboxLobbyPlayers, (Int *)(&selectedIndices));
 		std::set<AsciiString> selectedNames;
 		std::set<AsciiString>::const_iterator selIt;
-		std::set<Int> indicesToSelect;
+		LobbyIndexSet_LocalView indicesToSelect;
 		UnicodeString uStr;
 		Int numSelected = 0;
 		for (Int i=0; i<maxSelectedItems; ++i)
@@ -549,7 +555,7 @@ void PopulateLobbyPlayerListbox(void)
 		// restore selection
 		if (indicesToSelect.size())
 		{
-			std::set<Int>::const_iterator indexIt;
+			LobbyIndexSet_LocalView::const_iterator indexIt;
 			Int *newIndices = NEW Int[indicesToSelect.size()];
 			for (i=0, indexIt = indicesToSelect.begin(); indexIt != indicesToSelect.end(); ++i, ++indexIt)
 			{

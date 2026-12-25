@@ -268,7 +268,9 @@ typedef Rva001408C0Target *(__cdecl *FindPrototypeFn)(const char *name);
 class AssetList
 {
 public:
-	AssetList() : m_treeLayoutPad(0), m_changed(true) {}
+	// Inlined copy of the constructor; the tag keeps the retail name for 0x00143B20.
+	// ??0AssetList@@QAE@H@Z absent-from-retail
+	explicit AssetList(int) : m_treeLayoutPad(0), m_changed(true) {}
 
 private:
 	friend class Particle;
@@ -429,7 +431,7 @@ Particle::Particle(const BfmeParticleSystemHandle &system, const ParticleInfo *i
 		{
 			for (Int i = 4; i; --i)
 				name.removeLastChar();
-			AssetList assets;
+			AssetList assets(0);
 			if (assets.m_prototypes.insert(((FindPrototypeFn)bfmeGoEMEb)(name.str())).second)
 				assets.m_changed = true;
 			Rva009EBAC0((int)&assets);

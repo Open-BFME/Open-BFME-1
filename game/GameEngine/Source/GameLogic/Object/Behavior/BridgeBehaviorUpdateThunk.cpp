@@ -38,7 +38,9 @@ class Matrix3D;
 class Object { char pad00[0x38]; public: Coord3D m_position; bool getSingleLogicalBonePosition(const char*,Coord3D*,Matrix3D*) const; };
 class BridgeInfo;
 class TerrainRoadType;
-class Bridge { public: AsciiString getBridgeTemplateName(); char pad00[0xc]; BridgeInfo *peekBridgeInfo() const { return (BridgeInfo*)((char*)this+12); } };
+class Bridge { public: AsciiString getBridgeTemplateName(); char pad00[8]; AsciiString m_templateName; BridgeInfo *peekBridgeInfo() const { return (BridgeInfo*)((char*)this+12); } };
+// Retail 0x001F22A0. Pick-any copy; retail calls it out of line.
+inline __declspec(noinline) AsciiString Bridge::getBridgeTemplateName() { return m_templateName; }
 class TerrainLogic { public:
 #define SLOT(n) virtual void slot##n();
  SLOT(0) SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9)

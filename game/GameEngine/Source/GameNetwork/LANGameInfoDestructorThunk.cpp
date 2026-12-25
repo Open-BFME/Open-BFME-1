@@ -32,11 +32,11 @@ class UnicodeString : public StringBase<unsigned short>
 {
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/LANPlayer.h
-class LANPlayer
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/LANGameInfo.h
+class LANGameSlot
 {
 public:
-	~LANPlayer();
+	~LANGameSlot();
 
 private:
 	unsigned char m_body[0x68];
@@ -52,7 +52,7 @@ private:
 	unsigned char m_gap0[0x3C];
 	BFMERetailAsciiString m_name;
 	unsigned char m_gap1[0x18];
-	LANPlayer m_players[8];
+	LANGameSlot m_players[8];
 	unsigned char m_gap2[0x08];
 	UnicodeString m_text;
 };

@@ -59,12 +59,19 @@ struct Rva001408C0Target;
 class AssetList
 {
  _STL::set<Rva001408C0Target*> prototypes;
- unsigned int field0c;
- bool changed;
+ volatile unsigned int field0c;
+ volatile bool changed;
 public:
  AssetList();
  AssetList &operator<<(const AsciiString &);
 };
+// Retail 0x00143B20, called through ILT 0x0002FB80. Pick-any copy; the volatile
+// members keep the retail order of the two stores.
+inline __declspec(noinline) AssetList::AssetList()
+{
+ field0c = 0;
+ changed = true;
+}
 extern void Rva009EBAC0(int);
 struct Rect006F21B0 { struct Coord { float x,y; }; Coord lo,hi; };
 class Image

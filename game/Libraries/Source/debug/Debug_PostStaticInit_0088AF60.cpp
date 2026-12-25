@@ -67,6 +67,8 @@ public:
 // Canonical pointer cell at retail VA 0x01336E5C.
 extern void *g_Rva00F36E5C;
 
+// Retail's only copy of the RepeatChar constructor omits the frame pointer.
+#pragma optimize("y", on)
 class Debug
 {
 public:
@@ -99,6 +101,7 @@ private:
 	void ExecCommand(const char *cmdstart, const char *cmdend);
 	static void PostStaticInit(void);
 };
+#pragma optimize("y", off)
 
 #define Instance (*(Debug **)&g_Rva00F36E5C)
 

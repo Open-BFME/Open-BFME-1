@@ -232,7 +232,8 @@ public:
 			notifyModelConditionChanged();
 		}
 	}
-	__forceinline void clearCondition(Int bit)
+	// ?clearModelCondition_LocalView@Object@@QAEXH@Z absent-from-retail
+	__forceinline void clearModelCondition_LocalView(Int bit)
 	{
 		if (m_conditions110.test(bit))
 		{
@@ -344,7 +345,7 @@ void HorseHordeContain0024DA80::rva0024DA80(Object *member, const Coord3D *pos, 
 
 	if (rva001b49c0((Obj001B49C0 *)member))
 	{
-		member->clearCondition(60);
+		member->clearModelCondition_LocalView(60);
 		return;
 	}
 
@@ -422,7 +423,7 @@ doIdle:
 			return;
 		}
 
-		member->clearCondition(60);
+		member->clearModelCondition_LocalView(60);
 		ai->slot1e8();
 		if (m_byte1fc)
 		{
@@ -471,7 +472,7 @@ doIdle:
 	ai->setDesiredSpeed(dist);
 
 	member->setCondition(60);
-	member->clearCondition(127);
+	member->clearModelCondition_LocalView(127);
 
 	Bool raise = FALSE;
 	if (((BFMESelectionStatusBits *)member)->test(0x80))
@@ -483,20 +484,20 @@ doIdle:
 	Real fastSpeed = maxSpeed * 0.66f;
 	if (dist > preferredHeight && preferredHeight < fastSpeed)
 	{
-		member->clearCondition(128);
+		member->clearModelCondition_LocalView(128);
 	}
 	else if (dist < preferredHeight && preferredHeight < fastSpeed)
 	{
-		member->clearCondition(127);
+		member->clearModelCondition_LocalView(127);
 		if (((WordBitTest000D2F40 *)&owner->m_conditions110)->test(0x80) || !ownerAI->isMoving())
 			member->setCondition(128);
 		else
-			member->clearCondition(128);
+			member->clearModelCondition_LocalView(128);
 	}
 	else
 	{
-		member->clearCondition(127);
-		member->clearCondition(128);
+		member->clearModelCondition_LocalView(127);
+		member->clearModelCondition_LocalView(128);
 	}
 
 	if (raise && preferredHeight > 0.0f)

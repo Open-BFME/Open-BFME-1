@@ -1,4 +1,5 @@
 // cl: /DNDEBUG /MD
+// stlport
 //
 // Retail 0x003E6EE0 (2308 bytes, ret 0x24): the open-list step
 // of every BFME cell search. Zero Hour's eight-neighbour walk with BFME's changes:
@@ -91,11 +92,9 @@ public:
 };
 typedef Int (Rva003E6EE0Call::*Rva0026F940)();
 
-class GameLogic
-{
-public:
-	Object *findObjectByID(Int id);
-};
+// Retail compiled bfmeStepE0930 with the lookup body visible.
+#define BFME_GAMELOGIC_LOOKUP_VISIBLE
+#include "../../Common/Thing/GameLogicObjectLookup.h"
 extern GameLogic *TheBfmeGameLogic;
 
 class TerrainLogic
@@ -553,8 +552,8 @@ static __forceinline Bool checkCellUnits(Object *object, PathfindCell *cell, TCh
 	return true;
 }
 
-// ?bfmeStepE0930@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@1@Z present-unmatched
-// Retail 0x003E0930 has only a byte-dump row here. This body, from Open-BFME-2's
+// ?bfmeStepE0930@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@1@Z
+// PathfinderStepE0930.cpp owns retail 0x003E0930. This equal copy, from Open-BFME-2's
 // PathfinderCheckMovementOverlap.cpp, shows the caller what the call touches.
 __declspec(noinline) inline Bool Pathfinder::bfmeStepE0930(Object *object, ICoord2D *stateView, ICoord2D *otherCell)
 {
@@ -591,6 +590,22 @@ __declspec(noinline) inline Bool Pathfinder::bfmeStepE0930(Object *object, ICoor
 		}
 	}
 	return true;
+}
+
+extern void j_0001f253();
+
+// Retail compiled bfmeStepE05B0 without the lookup body, so this call goes
+// through the ILT thunk of findObjectByID.
+static __forceinline Object *findObjectViaThunk(GameLogic *logic, Int id)
+{
+	typedef Object *(GameLogic::*Function)(Int);
+	union
+	{
+		void (*asRaw)();
+		Function asMember;
+	} cast;
+	cast.asRaw = j_0001f253;
+	return (logic->*cast.asMember)(id);
 }
 
 __declspec(noinline) inline Bool Pathfinder::bfmeStepE05B0_003E05B0(Object *object, ICoord2D *stateView)
@@ -653,7 +668,7 @@ __declspec(noinline) inline Bool Pathfinder::bfmeStepE05B0_003E05B0(Object *obje
 				continue;
 
 			lastID = id;
-			Object *found = TheBfmeGameLogic->findObjectByID(id);
+			Object *found = findObjectViaThunk(TheBfmeGameLogic, id);
 			if (found == 0)
 				continue;
 

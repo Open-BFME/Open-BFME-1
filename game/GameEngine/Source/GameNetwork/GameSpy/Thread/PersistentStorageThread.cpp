@@ -1234,7 +1234,11 @@ void PSPlayerStats::reset( void )
 }
 
 //-------------------------------------------------------------------------
-#define CHECK(x) if (k == #x && generalMarker >= 0) { bfme.x[generalMarker] = atoi(v.c_str()); continue; }
+// The parser stores through the operator[] at 0x000A56D0, which OpenContain.cpp
+// owns under its enter/exit map; the other users of these maps call 0x006473A0.
+#include "GameLogic/Module/OpenContain.h"
+typedef std::map<ObjectID, ObjectEnterExitType> ParsedStatMap;
+#define CHECK(x) if (k == #x && generalMarker >= 0) { (UnsignedInt &)((ParsedStatMap &)bfme.x)[(const ObjectID &)generalMarker] = atoi(v.c_str()); continue; }
 
 // BFME uses the same field layout as formatPlayerKVPairs below. The wire keys
 // include its side streaks and ladder history, rather than the ZH superweapons.

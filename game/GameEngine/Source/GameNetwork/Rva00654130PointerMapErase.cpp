@@ -4,6 +4,17 @@
 
 #include <map>
 
+// Retail 0x00653020 orders these keys as signed values.
+namespace _STL {
+template <> struct less<void *> : public binary_function<void *, void *, bool>
+{
+	bool operator()(void *const &left, void *const &right) const
+	{
+		return (int)left < (int)right;
+	}
+};
+}
+
 void __cdecl operator delete(void *memory);
 
 class Gen_00654130

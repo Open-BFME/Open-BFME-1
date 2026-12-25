@@ -74,6 +74,22 @@
 #include "GameLogic/Powers.h"
 #include "GameLogic/Weapon.h"
 
+// Retail takes the nodes of the two best-match maps from the node allocator;
+// the other containers of this file keep operator new.
+namespace _STL
+{
+#define NODE_ALLOC_TREE(SET, FLAGS) \
+	template <> inline _Rb_tree_node<pair<const FLAGS, const SET*> >* \
+	allocator<_Rb_tree_node<pair<const FLAGS, const SET*> > >::allocate(size_type n, const void*) \
+	{ return n != 0 ? (pointer)_Node_alloc::allocate(n * sizeof(value_type)) : 0; } \
+	template <> inline void \
+	allocator<_Rb_tree_node<pair<const FLAGS, const SET*> > >::deallocate(pointer p, size_type n) \
+	{ if (p != 0) _Node_alloc::deallocate((void*)p, n * sizeof(value_type)); }
+NODE_ALLOC_TREE(WeaponTemplateSet, WeaponSetFlags)
+NODE_ALLOC_TREE(ArmorTemplateSet, ArmorSetFlags)
+#undef NODE_ALLOC_TREE
+}
+
 #include "Common/UnitTimings.h" //Contains the DO_UNIT_TIMINGS define jba.	
 
 // vector<ArmorTemplateSet>::_M_insert_overflow is retail 0x00144170, a body

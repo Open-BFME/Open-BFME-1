@@ -193,7 +193,7 @@ void W3DShadowManager::ReleaseResources(void)
 
 // ?removeShadow@W3DShadowManager@@QAEXPAVShadow@@@Z: retail body 0x7b77e0 lives in game/GameEngine/Source/Common/VirtualSlot5CallThunk.cpp;
 // the Zero Hour body here was a second strong definition.
-#pragma comment(linker, "/alternatename:?removeShadow@W3DShadowManager@@QAEXPAVShadow@@@Z=?d_007b77e0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?removeShadow@W3DShadowManager@@QAEXPAVShadow@@@Z=?j_0003ac38@@YAXXZ")
 
 // ?removeAllShadows@W3DShadowManager@@QAEXXZ present-unmatched
 void W3DShadowManager::removeAllShadows(void)

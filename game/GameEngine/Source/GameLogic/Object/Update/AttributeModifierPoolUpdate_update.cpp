@@ -27,6 +27,17 @@ struct AttributeModifierEntry {
 struct ModifierKey0036A140 {
     int value;
 };
+// The key needs no destruction, so retail's deque destructor only frees blocks.
+namespace _STL {
+    template<> struct __type_traits<ModifierKey0036A140> {
+        typedef __true_type this_dummy_member_must_be_first;
+        typedef __false_type has_trivial_default_constructor;
+        typedef __false_type has_trivial_copy_constructor;
+        typedef __false_type has_trivial_assignment_operator;
+        typedef __true_type has_trivial_destructor;
+        typedef __false_type is_POD_type;
+    };
+}
 struct DefinitionFlags36A140 {
     unsigned m_bits;
     int getSingleBit()const {

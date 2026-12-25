@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 //
 // W3DShaderManager::createGaussianVector, retail 0x00719CD0, 534 bytes.
@@ -13,6 +13,7 @@
 // vector of 12-byte samples; its reallocation helper is matched as
 // Rva00719AF0VectorInsertOverflowBody.cpp, which names the element type.
 
+#define _STLP_NO_EXCEPTIONS 1
 #include <vector>
 #include <math.h>
 

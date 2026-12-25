@@ -33,6 +33,17 @@ public:
     virtual void slot18(const Rva0065B350Response &);
 };
 
+// Retail 0x00653020 orders these keys as signed values.
+namespace _STL {
+template <> struct less<void *> : public binary_function<void *, void *, bool>
+{
+	bool operator()(void *const &left, void *const &right) const
+	{
+		return (int)left < (int)right;
+	}
+};
+}
+
 class GameSpyPSMessageQueueInterface;
 extern GameSpyPSMessageQueueInterface *TheGameSpyPSMessageQueue;
 class Gen_00654130 { public: void bfmeErase(void *); };

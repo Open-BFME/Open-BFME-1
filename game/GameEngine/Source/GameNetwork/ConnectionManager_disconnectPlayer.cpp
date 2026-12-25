@@ -77,9 +77,17 @@ private:
 	StringBase(const T *text);
 	StringBase(const StringBase &other);
 	~StringBase();
+	void releaseBuffer();
 	void set(const StringBase &other);
 	BFMEStringData<T> *m_data;
 };
+
+// Retail calls the wide releaseBuffer (0x008881D0) where this destructor inlines.
+template <>
+inline StringBase<unsigned short>::~StringBase()
+{
+	releaseBuffer();
+}
 
 class AsciiString : private StringBase<char>
 {

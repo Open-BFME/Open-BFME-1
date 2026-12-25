@@ -8,8 +8,6 @@ inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 
 // Matched normalize body (RVA 0x000FB930, 79 bytes), kept out of line but visible.
-static const float zero_value = 0.0f;
-static const float one = 1.0f;
 // Select-any COMDAT: a strong definition would collide in the link with the
 // inline copies in AIAttackMeleeApproachState_computePath.cpp,
 // AIAttackMeleeHordeApproachTargetState_computePath.cpp,
@@ -18,8 +16,8 @@ static const float one = 1.0f;
 inline __declspec(noinline) void Coord3D::normalize()
 {
     float len = (float)sqrt(x * x + y * y + z * z);
-    if (len != zero_value) {
-        float scale = one / len;
+    if (len != 0.0f) {
+        float scale = 1.0f / len;
         x *= scale;
         y *= scale;
         z *= scale;

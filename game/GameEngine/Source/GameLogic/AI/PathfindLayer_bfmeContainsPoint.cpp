@@ -51,7 +51,9 @@ public:
 	};
 
 	void reset(void);
-	void setType(CellType type) { ((Gen_003F68B0 *)this)->bfmeSetMode((unsigned int)type); }
+	// Not the ILT entry 0x003F68B0 itself, which carries the plain name.
+	// ?setType_LocalView@PathfindCell@@QAEXW4CellType@1@@Z absent-from-retail
+	void setType_LocalView(CellType type) { ((Gen_003F68B0 *)this)->bfmeSetMode((unsigned int)type); }
 	void setLayer(Int layer) { m_layer = layer; }
 	void setConnectLayer(Int layer) { m_connectsToLayer = layer; }
 
@@ -98,11 +100,11 @@ private:
 
 		cell->reset();
 		cell->setLayer(m_layer);
-		cell->setType(PathfindCell::CELL_IMPASSABLE);
+		cell->setType_LocalView(PathfindCell::CELL_IMPASSABLE);
 		if (cornersInside > 0)
-			cell->setType(PathfindCell::CELL_CLEAR);
+			cell->setType_LocalView(PathfindCell::CELL_CLEAR);
 		else if (cornersInside != 0)
-			cell->setType(PathfindCell::CELL_BRIDGE_IMPASSABLE);
+			cell->setType_LocalView(PathfindCell::CELL_BRIDGE_IMPASSABLE);
 	}
 
 	char m_bfmeHead[4];

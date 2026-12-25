@@ -288,17 +288,21 @@ public:
 class ParticleSystemTemplate;
 class ParticleSystem { public: void attachToObject(const Object *); };
 class U1Sub { public: void _bfme_detach(); };
-class ParticleSystemHandle
+class ParticleSystemHandle;
+// The handle as this function sees it. Retail expands the null check here and
+// calls detach, while the handle's own destructor expands detach as well.
+class ParticleSystemHandle_LocalView
 {
 public:
-    ~ParticleSystemHandle() { if (m_system) ((U1Sub *)this)->_bfme_detach(); }
+    // ??1ParticleSystemHandle_LocalView@@QAE@XZ absent-from-retail
+    ~ParticleSystemHandle_LocalView() { if (m_system) ((U1Sub *)this)->_bfme_detach(); }
     ParticleSystem *get() const;
     ParticleSystem *m_system;
     void *m_next;
     void *m_prev;
 };
 extern "C" ParticleSystem *__cdecl __identifier("?j_00001b18@@YAXXZ")();
-inline ParticleSystem *ParticleSystemHandle::get() const {
+inline ParticleSystem *ParticleSystemHandle_LocalView::get() const {
     return m_system ? m_system : __identifier("?j_00001b18@@YAXXZ")();
 }
 class ParticleSystemManager
@@ -500,7 +504,7 @@ private:
 typedef char Rva001D9630NuggetSize[sizeof(GenericObjectCreationNugget) == 0x148 ? 1 : -1];
 typedef char Rva001D9630CommandSize[sizeof(AICommandParms) == 0x9c ? 1 : -1];
 typedef char Rva001D9630AnimSize[sizeof(GenericObjectCreationNuggetAnimSet) == 12 ? 1 : -1];
-typedef char Rva001D9630HandleSize[sizeof(ParticleSystemHandle) == 12 ? 1 : -1];
+typedef char Rva001D9630HandleSize[sizeof(ParticleSystemHandle_LocalView) == 12 ? 1 : -1];
 
 static __forceinline void rva001D9630Rotate(Coord3D &pos, Real s, Real c)
 {
@@ -562,7 +566,8 @@ void GenericObjectCreationNugget::rva001D9630(Object *obj, const AsciiString &mo
     if (!m_particleSysName.isEmpty()) {
         const ParticleSystemTemplate *particleTemplate = TheParticleSystemManager->findTemplate(m_particleSysName);
         if (particleTemplate) {
-            TheParticleSystemManager->createParticleSystem(particleTemplate, TRUE).get()->attachToObject(obj);
+            (TheParticleSystemManager->*reinterpret_cast<ParticleSystemHandle_LocalView (ParticleSystemManager::*)(
+                const ParticleSystemTemplate *, Bool)>(&ParticleSystemManager::createParticleSystem))(particleTemplate, TRUE).get()->attachToObject(obj);
         }
     }
     BodyModuleInterface *body = obj->getBodyModule();

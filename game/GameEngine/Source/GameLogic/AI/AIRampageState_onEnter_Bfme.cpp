@@ -118,13 +118,19 @@ public:
 		return m_ai;
 	}
 
-	void clearCondition(int condition);
 	void setStatus(const BitFlags<86> &status, Bool set);
 
 	unsigned char m_pad00[0x38];
 	Coord3D m_position;
 	unsigned char m_pad44[0x204 - 0x44];
 	AIUpdateInterface *m_ai;
+};
+
+// Retail 0x001C9A10 sets a weapon set flag; it takes the Object as this.
+class Gen001C9A10
+{
+public:
+	void handle(int bit);
 };
 
 class StateMachine
@@ -195,7 +201,7 @@ StateReturnType AIRampageState::onEnter()
 
 	aiUpdate->m_flag334 = true;
 	aiUpdate->m_flag333 = true;
-	owner->clearCondition(8);
+	reinterpret_cast<Gen001C9A10 *>(owner)->handle(8);
 	TheGameLogic->deselectObject(owner, 0xffff, true);
 
 	{

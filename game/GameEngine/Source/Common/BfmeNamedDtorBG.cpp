@@ -48,7 +48,7 @@ public:
 
 // ?bfmeGetKeyBG@BfmeNamedBG@@QBE?AVAsciiString@@XZ: retail body 0x60aa10 lives in game/GameEngine/Source/GameNetwork/Rva003A4390NameGetter.cpp;
 // the Zero Hour body here was a second strong definition.
-#pragma comment(linker, "/alternatename:?bfmeGetKeyBG@BfmeNamedBG@@QBE?AVAsciiString@@XZ=?dup_0060aa10@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeGetKeyBG@BfmeNamedBG@@QBE?AVAsciiString@@XZ=?j_0000510f@@YAXXZ")
 
 BfmeNamedBG::~BfmeNamedBG()
 {

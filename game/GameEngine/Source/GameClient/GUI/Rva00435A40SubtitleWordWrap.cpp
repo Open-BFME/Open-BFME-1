@@ -12,6 +12,7 @@
 // matched Drawable_drawConstructPercent.cpp model.  The element type keeps the
 // address-derived name of its matched _M_insert_overflow (0x004358A0).
 #define _STLP_USE_STATIC_LIB 1
+#define _STLP_NO_EXCEPTIONS 1
 
 #include <vector>
 #include "unicode_string.h"

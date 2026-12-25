@@ -49,6 +49,8 @@ void d_0088dc30();
 class Debug;
 #include "../WWVegas/WWDebug/debug_stack.h"
 
+// Retail's only copy of the RepeatChar constructor omits the frame pointer.
+#pragma optimize("y", on)
 // Zero Hour debug_debug.h declares these overloads in this order; MSVC
 // places the overload group in reverse, which reproduces the retail slots
 // (+0x04 MemDump, +0x38 const char *, +0x3C RepeatChar).
@@ -133,6 +135,7 @@ public:
     unsigned char m_unmodelled9F4B[0x9F58 - 0x9F4B];
     bool m_unmodelled9F58;                          // +0x9F58
 };
+#pragma optimize("y", off)
 
 Debug &operator<<(Debug &dbg, const DebugStackwalk::Signature &sig);
 

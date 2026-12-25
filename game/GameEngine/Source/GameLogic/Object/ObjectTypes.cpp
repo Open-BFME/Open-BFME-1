@@ -36,6 +36,76 @@
 #include "PreRTS.h"
 #include "GameLogic/ObjectTypes.h"
 
+// Retail's 0x001DBEC0 expands the string compare in the find loop. This shim's
+// operator== does not, so the loop reads the retail string header directly.
+extern "C" int __cdecl memcmp(const void *left, const void *right, unsigned int count);
+#pragma intrinsic(memcmp)
+struct FoundStringView
+{
+	struct Header
+	{
+		int ref_count;
+		unsigned short length;
+		unsigned short capacity;
+		char data[1];
+	};
+
+	// ?compare@FoundStringView@@QBEHABU1@@Z absent-from-retail
+	int compare(const FoundStringView &that) const
+	{
+		const int len = that.m_data ? that.m_data->length : 0;
+		const char *data = that.m_data ? &that.m_data->data[0] : "";
+		const int myLen = m_data ? m_data->length : 0;
+		const char *myData = m_data ? &m_data->data[0] : "";
+		const int result = memcmp(myData, data, myLen < len ? myLen : len);
+		if (result != 0)
+			return result;
+		return myLen - len;
+	}
+
+	Header *m_data;
+};
+static bool operator==(const FoundStringView &left, const FoundStringView &right)
+{
+	return left.compare(right) == 0;
+}
+
+namespace _STL
+{
+template <>
+inline const AsciiString *__find(const AsciiString *first, const AsciiString *last, const AsciiString &value,
+	const random_access_iterator_tag &tag)
+{
+	int trips = (last - first) >> 2;
+	for (; trips > 0; --trips)
+	{
+		if (*(const FoundStringView *)first == (const FoundStringView &)value) return first;
+		++first;
+		if (*(const FoundStringView *)first == (const FoundStringView &)value) return first;
+		++first;
+		if (*(const FoundStringView *)first == (const FoundStringView &)value) return first;
+		++first;
+		if (*(const FoundStringView *)first == (const FoundStringView &)value) return first;
+		++first;
+	}
+	switch (last - first)
+	{
+	case 3:
+		if (*(const FoundStringView *)first == (const FoundStringView &)value) return first;
+		++first;
+	case 2:
+		if (*(const FoundStringView *)first == (const FoundStringView &)value) return first;
+		++first;
+	case 1:
+		if (*(const FoundStringView *)first == (const FoundStringView &)value) return first;
+		++first;
+	case 0:
+	default:
+		return last;
+	}
+}
+}
+
 #include "Common/GameState.h"
 #include "Common/Player.h"
 #include "Common/ThingFactory.h"
