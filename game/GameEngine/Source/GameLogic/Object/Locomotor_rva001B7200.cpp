@@ -61,7 +61,10 @@ public:
 class AIUpdateInterface
 {
 public:
-	Path *getPath() { return m_path; }
+	// Named for its offset: MSVC also emits it out of line, and as getPath() that
+	// copy clashed with the +0x130 one from AIStates.cpp. Always inlined here.
+	// ?getPath140@AIUpdateInterface@@QAEPAVPath@@XZ absent-from-retail
+	Path *getPath140() { return m_path; }
 
 	char m_pad000[0x140];
 	Path *m_path;
@@ -205,7 +208,7 @@ Bool Rva001B7200Locomotor::rva001B7200(Object *object, Rva001B7200IdRecord *reco
 
 	HordeContainInterface *horde = contain->getHordeContainInterface();
 	AIUpdateInterface *ai = object->getAIUpdateInterface();
-	Path *path = ai ? ai->getPath() : 0;
+	Path *path = ai ? ai->getPath140() : 0;
 	if (path == 0)
 		return false;
 
