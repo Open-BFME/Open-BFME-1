@@ -47,6 +47,10 @@ public:
 	}
 };
 
+// This unit's Drawable view emits an inline getObject that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getObject getObject_LocalView
 class Drawable
 {
 public:

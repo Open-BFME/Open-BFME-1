@@ -149,6 +149,14 @@ public:
 	Int *m_capacity;
 };
 
+// This unit's BoneFXUpdate view emits an inline computeNextClientFXTime that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define computeNextClientFXTime computeNextClientFXTime_LocalView
+// This unit's BoneFXUpdate view emits an inline computeNextLogicFXTime that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define computeNextLogicFXTime computeNextLogicFXTime_LocalView
 class BoneFXUpdate : public UpdateModule
 {
 public:

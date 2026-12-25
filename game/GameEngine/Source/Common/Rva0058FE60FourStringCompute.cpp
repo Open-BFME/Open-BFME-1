@@ -31,6 +31,14 @@ private:
 	Rva0058FE60StringData<T> *m_data;
 };
 
+// This unit's UnicodeString view emits an inline getCharAt that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getCharAt getCharAt_LocalView
+// This unit's UnicodeString view emits an inline getLength that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getLength getLength_LocalView
 class UnicodeString : private StringBase<Rva0058FE60WideChar>
 {
 public:

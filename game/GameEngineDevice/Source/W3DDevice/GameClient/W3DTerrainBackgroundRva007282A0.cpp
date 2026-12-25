@@ -23,6 +23,10 @@ public:
 	void bfmeMarkAX(int x, int y, unsigned char value);
 };
 
+// This unit's WorldHeightMap view emits an inline setFlipState that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define setFlipState setFlipState_LocalView
 class WorldHeightMap
 {
 public:

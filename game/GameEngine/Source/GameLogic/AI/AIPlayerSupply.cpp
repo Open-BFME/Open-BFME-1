@@ -51,6 +51,10 @@
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 #include "../../../../Libraries/Include/Lib/Coord2D.h"
 
+// This unit's Coord3D view emits an inline zero that differs from
+// retail's 0x00083340; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define zero zero_LocalView
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 struct Coord3D
 {
@@ -102,6 +106,10 @@ private:
 class Module;
 class OCLUpdate;
 
+// This unit's Object view emits an inline getGeometryInfo that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getGeometryInfo getGeometryInfo_LocalView
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
 class Object
 {
@@ -134,6 +142,10 @@ public:
 // retail's (+0x84) and emits that COMDAT copy; rename it so only retail-equal
 // copies carry the name. Inlined calls are unchanged.
 #define setDesiredGatherers setDesiredGatherers_LocalView
+// This unit's BuildListInfo view emits an inline setCurrentGatherers that differs from
+// retail's 0x001A1B60; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define setCurrentGatherers setCurrentGatherers_LocalView
 class BuildListInfo
 {
 public:

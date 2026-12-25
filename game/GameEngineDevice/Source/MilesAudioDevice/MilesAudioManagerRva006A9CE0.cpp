@@ -27,6 +27,10 @@ public:
 	virtual const AsciiString &getAudioName() const;
 };
 
+// This unit's AudioEventRTS view emits an inline getEventName that differs from
+// retail's 0x00087400; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getEventName getEventName_LocalView
 class AudioEventRTS
 {
 public:

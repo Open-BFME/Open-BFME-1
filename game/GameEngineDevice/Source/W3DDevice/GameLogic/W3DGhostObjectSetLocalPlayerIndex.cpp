@@ -71,6 +71,14 @@ public:
 	void bfmeSweepBP();
 };
 
+// This unit's W3DGhostObject view emits an inline addToScene that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define addToScene addToScene_LocalView
+// This unit's W3DGhostObject view emits an inline removeFromScene that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define removeFromScene removeFromScene_LocalView
 class W3DGhostObject : public GhostObject
 {
 public:
