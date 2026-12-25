@@ -51,7 +51,12 @@
 #include "GameLogic/Module/BridgeScaffoldBehavior.h"
 #include "GameLogic/Module/PhysicsUpdate.h"
 #include "GameLogic/PartitionManager.h"
+// Retail calls Bridge::getBridgeTemplateName (0x001F22A0) out of line, and the
+// copy this unit's Zero Hour AsciiString would emit is not that body. Declare
+// it only; the header's inline body takes a throwaway name.
+#define getBridgeTemplateName getBridgeTemplateName(void); AsciiString unusedBridgeTemplateName
 #include "GameLogic/TerrainLogic.h"
+#undef getBridgeTemplateName
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
