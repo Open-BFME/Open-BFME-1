@@ -10,8 +10,8 @@
 // The compiler looks at the callees. The PathPoint in the horde step and its
 // goal copies get retail's stack slots, load order and registers only when no
 // callee can keep their addresses, so the bodies of the callees that take them
-// are in this file. Those matched elsewhere claim no row here. One is a
-// reconstruction that is not byte-exact yet: the turn step 0x001B8400.
+// are in this file. Those matched elsewhere claim no row here. The turn step
+// has the same body as the matched copy in LocomotorRva001B8400Pivot.cpp.
 //
 // Path::computePointOnPath, 0x003FD7D0, 940 bytes, is the matched body. It walks
 // the optimized path from a cached cursor (node, position, distance along the
@@ -734,7 +734,11 @@ finished:
 	}
 }
 
-// ?rva001B8400@Rva001B8400Locomotor@@QAEXPAVObject@@PBUCoord3D@@MPAM@Z present-unmatched
+// As in LocomotorRva001B8400Pivot.cpp, keep both turn tests visible to VC7.1.
+// Local radius values in both branches preserve the x87 matrix multiply order.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 inline __declspec(noinline) void Rva001B8400Locomotor::rva001B8400( Object *obj, const Coord3D *goal, Real maxTurnRate, Real *relAngle )
 {
 	Real angle = obj->getOrientation();
@@ -744,10 +748,25 @@ inline __declspec(noinline) void Rva001B8400Locomotor::rva001B8400( Object *obj,
 		turnRate *= 0.0625f;
 	AIUpdateInterface *ai = obj->getAI();
 	Bool slow = ai && ai->isTurnSlow();
+	// No code: comparing the flag with an int 1 makes the compiler keep the
+	// constant 1 in ebp for the whole function, as retail does.
+	{
+		Int one = 1;
+		if( slow == one )
+			_ReadWriteBarrier();
+		else
+			_ReadWriteBarrier();
+	}
 	m_turnDirection = 0;
+	// No code either: this keeps the store above ahead of the template test.
+	if( slow )
+		_ReadWriteBarrier();
+	else
+		_ReadWriteBarrier();
 	if( getTemplate()->m_appearance == 5 )
 	{
-		Real turnPointOffset = offset * obj->m_boundingCircleRadius;
+		Real radius = obj->m_boundingCircleRadius;
+		Real turnPointOffset = offset * radius;
 		Coord3D turnPos;
 		turnPos.x = obj->getPosition()->x;
 		turnPos.y = obj->getPosition()->y;
@@ -785,7 +804,8 @@ inline __declspec(noinline) void Rva001B8400Locomotor::rva001B8400( Object *obj,
 	}
 	else
 	{
-		Real turnPointOffset = offset * obj->m_boundingCircleRadius;
+		Real radius = obj->m_boundingCircleRadius;
+		Real turnPointOffset = offset * radius;
 		Coord3D turnPos;
 		turnPos.x = obj->getPosition()->x;
 		turnPos.y = obj->getPosition()->y;
@@ -815,7 +835,24 @@ inline __declspec(noinline) void Rva001B8400Locomotor::rva001B8400( Object *obj,
 		}
 		if( slow )
 			amount *= 0.5f;
-		m_transform.In_Place_Pre_Rotate_Z( amount );
+		Real c = (Real)cos( amount );
+		Real s = (Real)sin( amount );
+		{
+			Matrix3D &m = m_transform;
+			float t1, t2;
+			t1 = m[0][0];
+			t2 = m[1][0];
+			m[0][0] = (float)( c * t1 - s * t2 );
+			m[1][0] = (float)( s * t1 + (c * t2) );
+			t1 = m[0][1];
+			t2 = m[1][1];
+			m[0][1] = (float)( c * t1 - s * t2 );
+			m[1][1] = (float)( s * t1 + (c * t2) );
+			t1 = m[0][2];
+			t2 = m[1][2];
+			m[0][2] = (float)( c * t1 - s * t2 );
+			m[1][2] = (float)( s * t1 + (c * t2) );
+		}
 	}
 	Real speed = m_currentSpeed;
 	Real half = effectiveMaxSpeed( obj ) * 0.5f;
@@ -833,7 +870,8 @@ inline __declspec(noinline) void Rva001B8400Locomotor::rva001B8400( Object *obj,
 	}
 	if( animate )
 	{
-		if( m_turnDirection == -1 )
+		Int turn = m_turnDirection;
+		if( turn == -1 )
 		{
 			if( speed > half )
 				obj->bfmeClearYG( (const BitFlags< 320 > &)BfmeI1166( 0, MODELCONDITION_TURN_RIGHT_HIGH_SPEED,
@@ -841,7 +879,7 @@ inline __declspec(noinline) void Rva001B8400Locomotor::rva001B8400( Object *obj,
 			else
 				obj->setModelConditionState( MODELCONDITION_TURN_RIGHT );
 		}
-		else if( m_turnDirection == 1 )
+		else if( turn == 1 )
 		{
 			if( speed > half )
 				obj->bfmeClearYG( (const BitFlags< 320 > &)BfmeI1166( 0, MODELCONDITION_TURN_LEFT_HIGH_SPEED,
