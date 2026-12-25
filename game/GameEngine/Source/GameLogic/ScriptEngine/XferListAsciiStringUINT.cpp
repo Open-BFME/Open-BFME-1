@@ -65,6 +65,16 @@ public:
 	int tag;
 };
 
+// Retail throws through the record the ledger names g_guardTargetTypeThrowInfo
+// (VA 0x011DFE5C); `throw XferException(...)` would name a second one, __TI1.
+struct XferErrorStorage
+{
+	char *text;
+	int tag;
+};
+extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
+extern int g_guardTargetTypeThrowInfo;
+
 typedef _STL::pair<AsciiString, UnsignedInt> PairAsciiStringUINT;
 typedef _STL::list<PairAsciiStringUINT> ListAsciiStringUINT;
 
@@ -97,7 +107,9 @@ Xfer *xferListAsciiStringUINT(Xfer *xfer, ListAsciiStringUINT *list)
 	{
 		if (!list->empty())
 		{
-			throw XferException(4, "List must be empty on load");
+			XferErrorStorage error;
+			((XferException *)&error)->XferException::XferException(4, "List must be empty on load");
+			_CxxThrowException(&error, &g_guardTargetTypeThrowInfo);
 		}
 
 		PairAsciiStringUINT newPair;
