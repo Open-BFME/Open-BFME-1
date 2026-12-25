@@ -14,6 +14,14 @@ private:
 
 #include "unicode_string.h"
 
+// Retail assigns the four text members through StringBase<unsigned short>::set
+// at 0x00888530, not through UnicodeString::operator=.
+static __forceinline void assignText(UnicodeString &target, const UnicodeString &source)
+{
+	reinterpret_cast<StringBase<unsigned short> &>(target).set(
+		reinterpret_cast<const StringBase<unsigned short> &>(source));
+}
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 #include "ascii_string.h"
 
@@ -264,10 +272,10 @@ ThingTemplate &ThingTemplate::operator=(const ThingTemplate &other)
 {
 	ScienceInfoBase::operator=(other);
 
-	m_displayName = other.m_displayName;
-	m_description = other.m_description;
-	m_recruitText = other.m_recruitText;
-	m_reviveText = other.m_reviveText;
+	assignText(m_displayName, other.m_displayName);
+	assignText(m_description, other.m_description);
+	assignText(m_recruitText, other.m_recruitText);
+	assignText(m_reviveText, other.m_reviveText);
 	m_hotkey = other.m_hotkey;
 	m_nameString = other.m_nameString;
 	m_editorName = other.m_editorName;

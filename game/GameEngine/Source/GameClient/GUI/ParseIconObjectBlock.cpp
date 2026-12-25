@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 // Open-BFME7: ParseIconObjectBlock (retail 0x0060B710 209 B; the name is the
 // exception text's own): with no INI it throws INIException(3

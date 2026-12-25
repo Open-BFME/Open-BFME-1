@@ -13,7 +13,6 @@
 #include <wchar.h>
 #include "string_base.h"
 template<> inline bool StringBase<unsigned short>::isEmpty() const { return !m_data || m_data->length == 0; }
-template<> inline bool StringBase<unsigned short>::isNotEmpty() const { return getLength() != 0; }
 template<> inline unsigned short StringBase<unsigned short>::getCharAt(int index) const { return m_data ? peek()[index] : 0; }
 #include "unicode_string.h"
 
@@ -130,7 +129,7 @@ Rva0048F5C0Entry::Rva0048F5C0Entry(const UnicodeString &text, Rva0048F5C0Context
 		}
 		--length;
 	}
-	if (segment.isNotEmpty())
+	if (segment.getLength() != 0)
 		m_segments.push_back(new Rva0048EC80ResourceOwner(
 			*(const Rva0048EC80UnicodeString *)&segment,
 			(Rva0048EC80Descriptor *)context, width));

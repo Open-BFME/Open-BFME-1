@@ -1,6 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /D_STLP_USE_STATIC_LIB /MD /EHsc /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/asciistring_thin /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWSaveLoad /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 
+#define _STLP_NO_EXCEPTIONS 1
 #define BFME_STLP_NODE_ALLOC
 #include <vector>
 
@@ -69,6 +70,18 @@ public:
 	int tag;
 };
 
+// Raised the way PlayerListXfer.cpp does: built in raw storage and thrown
+// through the recorded throw info name.
+struct XferExceptionStorage
+{
+	char *text;
+	int tag;
+};
+// The C++-linkage name is pinned at 0x009F6D00, the import thunk of gen_small/imports_000.cpp.
+#pragma comment(linker, "/alternatename:?_CxxThrowException@@YGXPAX0@Z=?ji_009f6d00@@YAXXZ")
+extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
+extern int g_guardTargetTypeThrowInfo;
+
 typedef _STL::vector<UnicodeString> UnicodeStringVector;
 
 // ?xferUnicodeStringVector@@YAPAVXfer@@PAV1@PAV?$vector@VUnicodeString@@V?$allocator@VUnicodeString@@@_STL@@@_STL@@@Z
@@ -96,7 +109,9 @@ Xfer *xferUnicodeStringVector(Xfer *xfer, UnicodeStringVector *vector)
     {
         if (!vector->empty())
         {
-            throw XferException(4, "Vector must be empty on load");
+            XferExceptionStorage error;
+            ((XferException *)&error)->XferException::XferException(4, "Vector must be empty on load");
+            _CxxThrowException(&error, &g_guardTargetTypeThrowInfo);
         }
 
         vector->reserve(count);

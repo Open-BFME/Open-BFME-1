@@ -6,6 +6,7 @@
 // Existing exact room-copy (0x004F97B0), map operator[] (0x006357D0), and pair
 // destruction (0x00631920) bodies independently establish that member geometry.
 // TU-scoped interface prefixes below preserve only this body's used ABI slots.
+#define _STLP_NO_EXCEPTIONS 1
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #define __PLACEMENT_VEC_NEW_INLINE
 #include <stl/_config.h>

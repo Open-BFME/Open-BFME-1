@@ -26,7 +26,9 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Damage.h
-class DamageInfoOutput
+// Zero Hour field order without the base subobject retail skips at +0, so this
+// is not the retail DamageInfoOutput and must not carry its name.
+class DamageInfoOutput_LocalView
 {
 public:
 	float m_actualDamageDealt;
@@ -47,7 +49,7 @@ class DamageInfo : public Snapshot
 {
 private:
 	DamageInfoInput in;
-	DamageInfoOutput out;
+	DamageInfoOutput_LocalView out;
 };
 
 namespace _STL

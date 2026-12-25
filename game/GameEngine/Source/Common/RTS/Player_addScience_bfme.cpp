@@ -190,7 +190,7 @@ public:
 class ControlBar
 {
 public:
-	void markUIDirty()
+	void markUIDirty_LocalView()
 	{
 		m_UIDirty = 1;
 	}
@@ -285,7 +285,7 @@ Bool Player::addScience(ScienceType science)
 			teams.advance();
 		}
 
-		TheControlBar->markUIDirty();
+		TheControlBar->markUIDirty_LocalView();
 	}
 
 	if (TheScriptEngine)

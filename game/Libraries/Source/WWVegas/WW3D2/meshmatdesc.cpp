@@ -57,6 +57,10 @@
 #include <vertmaterial.h>
 #pragma pop_macro("W3DMPO_GLUE")
 
+// Defined with its retail body in MatBufferDestructor0092A220.cpp. Declared
+// ahead of meshmatdesc.h, whose MatBufferClass already uses it.
+#include "sharebuf.h"
+template<> ShareBufferClass<VertexMaterialClass *>::~ShareBufferClass(void);
 #include "meshmatdesc.h"
 #include "texture.h"
 #include "vertmaterial.h"

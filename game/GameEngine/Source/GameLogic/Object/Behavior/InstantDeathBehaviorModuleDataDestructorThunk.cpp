@@ -30,16 +30,17 @@ private:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DieModule.h
-class DieModuleData : public Snapshot
+// Not the class whose destructor is the 0x00101EB0 body: retail inlines this one.
+class DieModuleData_LocalView : public Snapshot
 {
 public:
-	virtual ~DieModuleData() {}
+	virtual ~DieModuleData_LocalView() {}
 
 private:
 	unsigned char m_data[0x2c];
 };
 
-class __declspec(novtable) InstantDeathBehaviorModuleData : public DieModuleData
+class __declspec(novtable) InstantDeathBehaviorModuleData : public DieModuleData_LocalView
 {
 public:
 	virtual ~InstantDeathBehaviorModuleData();

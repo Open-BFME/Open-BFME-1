@@ -29,7 +29,7 @@ void parseWeaponBoneName(INI *ini, void *instance, void *store, const void *)
 	int slot = INI::scanIndexList(ini->getNextToken(), TheWeaponSlotTypeNames);
 	bones[slot] = ini->getNextAsciiString();
 	bones[slot].StringBase<char>::toLower();
-	if (bones[slot].isNone())
+	if (bones[slot].StringBase<char>::isNone())
 		bones[slot].clear();
 
 	if (self)

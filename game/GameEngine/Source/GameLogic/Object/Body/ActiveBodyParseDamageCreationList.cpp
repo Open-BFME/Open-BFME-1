@@ -16,10 +16,9 @@
 // optional index tokens.  The name lists the two scanIndexList calls carry are
 // the retail arrays at VA 0x012AE2C4 and VA 0x012AE2D4, read straight out of
 // the image.  The three values go into one 12-byte record appended to the
-// vector at instance+0x50.  The record type is spelled State::TransitionInfo
-// because that is the element type retail's own
-// vector<State::TransitionInfo>::_M_insert_overflow symbol carries at the
-// overflow call.
+// vector at instance+0x50.  The record type has no recovered name.  Its overflow
+// call goes to the 0x002109B0 body, not to the State::TransitionInfo one at
+// 0x000A1DD0.
 
 #include <vector>
 
@@ -36,22 +35,43 @@ private:
 	char m_unreconstructed_000[0x41c];
 };
 
-class State
+struct DamageCreationEntry_LocalView
+{
+	const ObjectCreationList *ocl;
+	int rock;
+	int side;
+};
+
+// Address-derived view of the overflow entry at ILT 0x0000E868
+// (Rva0000E868VectorInsertThunk.cpp).
+class Rva0000E868Vector
 {
 public:
-	struct TransitionInfo
-	{
-		const ObjectCreationList *ocl;
-		int rock;
-		int side;
-	};
+	void insert(void *position, const void *value, const _STL::__false_type &tag,
+		unsigned int fillLength, bool atEnd);
 };
+
+// vector::push_back with the overflow body reached through its retail entry.
+template<> inline void _STL::vector<DamageCreationEntry_LocalView>::push_back(
+	const DamageCreationEntry_LocalView &value)
+{
+	if (_M_finish != _M_end_of_storage._M_data)
+	{
+		_STL::_Construct(_M_finish, value);
+		++_M_finish;
+	}
+	else
+	{
+		_STL::__false_type tag;
+		((Rva0000E868Vector *)this)->insert(_M_finish, &value, tag, 1, true);
+	}
+}
 
 class BfmeDamageModuleData
 {
 public:
 	char m_unreconstructed_000[0x50];
-	_STL::vector<State::TransitionInfo> m_damageCreationList;	// +0x50
+	_STL::vector<DamageCreationEntry_LocalView> m_damageCreationList;	// +0x50
 };
 
 static const char *const theRockNames[] =
@@ -69,7 +89,7 @@ static const char *const theDamageSideNames[] =
 void parseDamageCreationList(INI *ini, void *instance, void *store,
 	const void *userData)
 {
-	State::TransitionInfo info;
+	DamageCreationEntry_LocalView info;
 
 	INI::parseObjectCreationList(ini, instance, &info.ocl, 0);
 

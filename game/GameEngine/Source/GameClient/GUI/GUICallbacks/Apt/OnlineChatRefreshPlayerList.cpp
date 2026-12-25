@@ -6,6 +6,7 @@
 // address-derived. It remembers the selected names, classifies every player,
 // sorts the records, refills the list and restores the selection and top entry.
 
+#define _STLP_NO_EXCEPTIONS 1
 #include <algorithm>
 #include <map>
 #include <vector>

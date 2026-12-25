@@ -11,6 +11,8 @@
 class SpecialAbilityUpdateModuleData
 {
 public:
+	// Matched in SpecialAbilityUpdateModuleData_ctor_Thunk.cpp.
+	SpecialAbilityUpdateModuleData();
 	virtual ~SpecialAbilityUpdateModuleData();
 };
 

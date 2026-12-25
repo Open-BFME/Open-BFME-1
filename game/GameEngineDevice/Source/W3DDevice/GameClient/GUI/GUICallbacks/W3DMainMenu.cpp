@@ -735,7 +735,7 @@ void W3DMainMenuButtonDropShadowDraw( GameWindow *window,
 	}
 	
 	// draw the button text
-	if( instData->getTextLength() )
+	if( instData->getTextDisplayString() && instData->getTextDisplayString()->getTextLength() )
 		drawText( window, instData );
 
 	// get window position

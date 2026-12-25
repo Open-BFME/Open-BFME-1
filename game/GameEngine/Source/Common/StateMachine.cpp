@@ -33,7 +33,11 @@
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/Errors.h"
+// State::TransitionInfo is private; the vector member below has to name it, so give it a public
+// typedef next to the vector that holds it.
+#define m_transitions m_transitions; public: typedef TransitionInfo TransitionInfoAccess
 #include "Common/StateMachine.h"
+#undef m_transitions
 #include "Common/ThingTemplate.h"
 #include "Common/GameState.h"
 #include "Common/GlobalData.h"
@@ -60,6 +64,44 @@
  */
 // State::State is defined by the retail-matching StateConstructor.cpp.
 // Keep this TU from emitting a second strong definition with the ZH layout.
+
+// The retail body at 0x000A1DD0, as TransitionInfoVectorInsertOverflowBody.cpp has it: node
+// allocator, no exception cleanup, and the copy half shared with Coord3D. push_back has to see
+// the body, otherwise it stores the unused tag byte.
+template<> inline __declspec(noinline) void std::vector<State::TransitionInfoAccess>::_M_insert_overflow(
+	State::TransitionInfoAccess *position, const State::TransitionInfoAccess &value, const _STL::__false_type &,
+	size_type fillLength, bool atEnd )
+{
+	const _STL::__false_type &tag = reinterpret_cast<const _STL::__false_type &>( atEnd );
+	const size_type oldSize = size();
+	const size_type length = oldSize + _STL::max( oldSize, fillLength );
+
+	State::TransitionInfoAccess *newStart = length ? (State::TransitionInfoAccess *)
+		_STL::__node_alloc<true, 0>::allocate( length * sizeof( State::TransitionInfoAccess ) ) : 0;
+	State::TransitionInfoAccess *newFinish = (State::TransitionInfoAccess *)
+		_STL::__uninitialized_copy<const Coord3D *, Coord3D *>( (const Coord3D *)_M_start,
+			(const Coord3D *)position, (Coord3D *)newStart, tag );
+	if( fillLength == 1 )
+	{
+		_STL::_Construct( newFinish, value );
+		++newFinish;
+	}
+	else
+		newFinish = _STL::__uninitialized_fill_n( newFinish, fillLength, value, tag );
+	if( !atEnd )
+		newFinish = (State::TransitionInfoAccess *)
+			_STL::__uninitialized_copy<const Coord3D *, Coord3D *>( (const Coord3D *)position,
+				(const Coord3D *)_M_finish, (Coord3D *)newFinish, tag );
+	if( _M_start )
+		_STL::__node_alloc<true, 0>::deallocate( _M_start,
+			( _M_end_of_storage._M_data - _M_start ) * sizeof( State::TransitionInfoAccess ) );
+	_M_set( newStart, newFinish, newStart + length );
+}
+namespace _STL
+{
+template State::TransitionInfoAccess *__uninitialized_copy( State::TransitionInfoAccess *,
+	State::TransitionInfoAccess *, State::TransitionInfoAccess *, const __false_type & );
+}
 
 //-----------------------------------------------------------------------------
 /**

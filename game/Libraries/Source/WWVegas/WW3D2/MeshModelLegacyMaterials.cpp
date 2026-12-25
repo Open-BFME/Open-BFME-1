@@ -53,6 +53,10 @@ public:
     }
 };
 
+// Owned by VectorClassBfmeHandleCXResize.cpp.
+template <> bool VectorClass<BfmeHandleCX>::Resize(int newsize, BfmeHandleCX const *array);
+template <> void VectorClass<BfmeHandleCX>::Clear(void);
+
 class ChunkLoadClass {
 public:
     unsigned long Cur_Chunk_Length();

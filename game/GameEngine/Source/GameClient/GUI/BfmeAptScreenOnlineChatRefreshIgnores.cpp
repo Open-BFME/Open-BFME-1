@@ -20,6 +20,11 @@ inline UnicodeString::~UnicodeString()
 	((StringBase<unsigned short> *)this)->releaseBuffer();
 }
 
+// Retail calls the int find copy at ILT 0x0003D5AA (body 0x0052D210); the copy
+// that owns the _STL::__find name is ILT 0x0000D89B.
+extern void j_0003d5aa();
+typedef int *(__cdecl *FindInt_LocalView)( int *, int *, const int &, const _STL::random_access_iterator_tag & );
+
 class GameWindow;
 int GadgetListBoxGetNumEntries( GameWindow *listbox );
 void GadgetListBoxGetSelected( GameWindow *listbox, int *selection );
@@ -144,7 +149,7 @@ void BfmeAptScreenOnlineChat::Rva00534380( void )
 	{
 		int color = entry->m_flag ? 11 : 12;
 		int row = Rva0052DC00AddFriend( m_ignoreList, entry->m_profileID, &entry->m_name, GameSpyColor[ color ] );
-		_STL::vector<int>::iterator found = _STL::find( selectedIDs.begin(), selectedIDs.end(), entry->m_profileID );
+		_STL::vector<int>::iterator found = ((FindInt_LocalView)j_0003d5aa)( selectedIDs.begin(), selectedIDs.end(), entry->m_profileID, _STL::random_access_iterator_tag() );
 		if( found != selectedIDs.end() )
 			newSelection.push_back( row );
 	}

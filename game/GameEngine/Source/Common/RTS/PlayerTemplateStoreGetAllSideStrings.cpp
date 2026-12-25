@@ -30,6 +30,14 @@ protected:
 	T *m_data;
 };
 
+struct BFMEFindStringHeader
+{
+	int refCount;
+	unsigned short length;
+	unsigned short capacity;
+	char data[1];
+};
+
 struct BFMEFindAsciiStringView : private BFMERetailStringBase<char>
 {
 	BFMEFindAsciiStringView(const BFMEFindAsciiStringView &source)
@@ -42,8 +50,23 @@ struct BFMEFindAsciiStringView : private BFMERetailStringBase<char>
 	}
 	bool operator==(const BFMEFindAsciiStringView &other) const
 	{
-		return strcmp(static_cast<const char *>(m_data) + 4,
-			static_cast<const char *>(other.m_data) + 4) == 0;
+		return compare(other) == 0;
+	}
+	const BFMEFindStringHeader *header() const { return reinterpret_cast<const BFMEFindStringHeader *>(m_data); }
+	// Length-aware comparison, as in Rva0034E520.cpp: retail's find inlines it.
+	int compare(const BFMEFindAsciiStringView &string) const
+	{
+		const BFMEFindAsciiStringView *self = this;
+		const BFMEFindAsciiStringView *that = &string;
+		int thatLen = that->header() ? that->header()->length : 0;
+		const char *thatData = that->header() ? &that->header()->data[0] : (const char *)"";
+		int thisLen = self->header() ? self->header()->length : 0;
+		const char *thisData = self->header() ? &self->header()->data[0] : (const char *)"";
+		int n = thisLen < thatLen ? thisLen : thatLen;
+		int c = memcmp(thisData, thatData, n);
+		if (c != 0)
+			return c;
+		return thisLen - thatLen;
 	}
 };
 

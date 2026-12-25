@@ -45,7 +45,14 @@
 // Declare the destructor inside the class: retail calls the one at 0x00686CD0
 // (LANGameInfoDestructorThunk.cpp), not an implicit Zero Hour copy.
 #define amIHost(arg) amIHost(arg); ~LANGameInfo()
+// Declare LANGameInfo::getName only: the Zero Hour inline reads the name at another
+// offset than retail's body (LANGameInfoGetName.cpp).
+#include "GameNetwork/LANPlayer.h"
+#define getName(arg) BFME_GETNAME_##arg
+#define BFME_GETNAME_ getName()
+#define BFME_GETNAME_void getName(void); UnicodeString getName_LocalView(void)
 #include "GameNetwork/LANGameInfo.h"
+#undef getName
 #undef amIHost
 #include "GameNetwork/LANAPI.h"
 #include "GameNetwork/LANAPICallbacks.h"

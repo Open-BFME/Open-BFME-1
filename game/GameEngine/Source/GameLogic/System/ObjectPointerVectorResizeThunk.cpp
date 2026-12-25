@@ -57,7 +57,7 @@ public:
 	// callee side, which is what leaves the dead compare behind: erase passes
 	// end() as both arguments, so the range is empty by construction and the
 	// length always zero, but neither was known when the guard was written.
-	Type *erase(Type *first, Type *last)
+	Type *erase_LocalView(Type *first, Type *last)
 	{
 		Type *i = __copy_trivial(last, _M_finish, first);
 		_M_finish = i;
@@ -79,7 +79,7 @@ template <class Type, class Allocator>
 void vector<Type, Allocator>::resize(unsigned int newSize, Type value)
 {
 	if (newSize < size())
-		erase(begin() + newSize, end());
+		erase_LocalView(begin() + newSize, end());
 	else
 		_M_fill_insert(end(), newSize - size(), value);
 }

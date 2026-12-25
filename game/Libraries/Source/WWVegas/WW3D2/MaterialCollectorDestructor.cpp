@@ -43,9 +43,8 @@ public:
     BfmeHandleCX(const BfmeHandleCX &other) : p(other.p) {
         if (p) p->Add_Ref();
     }
-    ~BfmeHandleCX() {
-        if (p) p->Release_Ref();
-    }
+    // The vector's array cleanup calls TextureHandleDestructor.cpp's body.
+    ~BfmeHandleCX();
     BfmeHandleCX &operator=(const BfmeHandleCX &other) {
         if (other.p) other.p->Add_Ref();
         if (p) p->Release_Ref();
@@ -54,6 +53,13 @@ public:
     }
     bool operator==(const BfmeHandleCX &other) const { return p == other.p; }
     bool operator!=(const BfmeHandleCX &other) const { return p != other.p; }
+};
+
+struct LastTextureHandle_LocalView {
+    TextureClass *p;
+    ~LastTextureHandle_LocalView() {
+        if (p) p->Release_Ref();
+    }
 };
 
 class MaterialCollectorClass {
@@ -66,6 +72,6 @@ private:
     DynamicVectorClass<BfmeHandleCX> Textures;
     ShaderClass LastShader;
     VertexMaterialClass *LastMaterial;
-    BfmeHandleCX LastTexture;
+    LastTextureHandle_LocalView LastTexture;
 };
 MaterialCollectorClass::~MaterialCollectorClass() { Reset(); }

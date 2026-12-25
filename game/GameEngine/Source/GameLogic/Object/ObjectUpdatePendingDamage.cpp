@@ -36,7 +36,9 @@ public:
 	unsigned char m_padding[3];
 };
 
-class DamageInfoOutput
+// Zero Hour field order without the base subobject retail skips at +0, so this
+// is not the retail DamageInfoOutput and must not carry its name.
+class DamageInfoOutput_LocalView
 {
 public:
 	float m_actualDamageDealt;
@@ -47,7 +49,7 @@ class DamageInfo : public Snapshot
 {
 public:
 	DamageInfoInput in;
-	DamageInfoOutput out;
+	DamageInfoOutput_LocalView out;
 };
 
 class Object

@@ -1,6 +1,12 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
+// The 12-byte element's copy and fill helpers carry these names in the ledger;
+// the vector templates below pick the overloads declared after Rva003DDF00Element.
+#define __uninitialized_copy BfmeRva003DDF00Copy
+#define __uninitialized_fill_n BfmeRva003DDF00FillN
 #include <vector>
+#undef __uninitialized_copy
+#undef __uninitialized_fill_n
 
 // Pathfinder::buildHierachicalPath, retail 0x003E7A30.
 // BFME records the parent chain in a 12-byte vector before it builds the Path.
@@ -15,6 +21,26 @@ struct Rva003DDF00Element
 };
 
 
+
+namespace _STL
+{
+inline __declspec(noinline) Rva003DDF00Element *BfmeRva003DDF00Copy( Rva003DDF00Element *first,
+	Rva003DDF00Element *last, Rva003DDF00Element *result, const __false_type & )
+{
+	for( ; first != last; ++first, ++result )
+		_Construct( result, *first );
+	return result;
+}
+
+inline __declspec(noinline) Rva003DDF00Element *BfmeRva003DDF00FillN( Rva003DDF00Element *result,
+	unsigned int count, const Rva003DDF00Element &value, const __false_type & )
+{
+	Rva003DDF00Element *current = result;
+	for( ; count > 0; --count, ++current )
+		_Construct( current, value );
+	return current;
+}
+}
 
 struct PathfindCellInfo
 {

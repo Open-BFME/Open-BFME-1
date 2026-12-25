@@ -44,10 +44,7 @@ class Player;
 // Overridable::friend_getFinalOverride is defined recursively and inline in the
 // header; retail unrolls the walk twice and calls the out-of-line non-const copy
 // (ILT 0x00048C61) for the rest, as SpecialPowerTemplate_isShortcutPower_Thunk.cpp
-// documents. MSVC does not expand a recursive inline unless inline_recursion
-// is on, so the depth is pinned.
-#pragma inline_recursion(on)
-#pragma inline_depth(3)
+// documents.
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Overridable.h
 class Overridable
@@ -56,6 +53,15 @@ public:
 	virtual ~Overridable();
 
 	Overridable *friend_getFinalOverride(void)
+	{
+		if (m_nextOverride)
+			return m_nextOverride->friend_getFinalOverride();
+		return this;
+	}
+
+	// Retail unrolls the walk twice in its callers. Spelling the first step here
+	// leaves the out-of-line copy above as the plain retail loop.
+	__forceinline Overridable *walkFinalOverride(void)
 	{
 		if (m_nextOverride)
 			return m_nextOverride->friend_getFinalOverride();
@@ -73,14 +79,14 @@ public:
 	Bool isSharedNSync(void) const
 	{
 		const SpecialPowerTemplate *self = (const SpecialPowerTemplate *)
-			const_cast<SpecialPowerTemplate *>(this)->friend_getFinalOverride();
+			const_cast<SpecialPowerTemplate *>(this)->walkFinalOverride();
 		return self->m_sharedNSync;
 	}
 
 	Bool hasPublicTimer(void) const
 	{
 		const SpecialPowerTemplate *self = (const SpecialPowerTemplate *)
-			const_cast<SpecialPowerTemplate *>(this)->friend_getFinalOverride();
+			const_cast<SpecialPowerTemplate *>(this)->walkFinalOverride();
 		return self->m_hasPublicTimer;
 	}
 

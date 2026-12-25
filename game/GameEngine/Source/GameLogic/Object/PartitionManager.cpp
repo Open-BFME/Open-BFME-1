@@ -59,6 +59,11 @@
 //-----------------------------------------------------------------------------
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
+// Declare the five-argument GeometryInfo constructor only: retail's body is in
+// GeometryInfoConstructor.cpp, the Zero Hour inline differs.
+#define GeometryInfo(a, b, c, d, e) GeometryInfo(a, b, c, d, e); void zeroHourSetup_LocalView(a, b, c, d, e)
+#include "Common/Geometry.h"
+#undef GeometryInfo
 #include "Common/ActionManager.h"
 #include "Common/DiscreteCircle.h"
 #include "Common/GameEngine.h"

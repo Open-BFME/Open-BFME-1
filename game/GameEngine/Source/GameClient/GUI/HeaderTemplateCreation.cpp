@@ -29,10 +29,7 @@ class AsciiString : private StringBase<char>
 public:
 	AsciiString( void ) : StringBase<char>() {}
 	AsciiString( const AsciiString &other ) : StringBase<char>( other ) {}
-	void set( const char *text, int length )
-	{
-		StringBase<char>::set( text, length );
-	}
+	using StringBase<char>::set;
 	AsciiString &operator=( const AsciiString &other )
 	{
 		StringBase<char>::set( other );

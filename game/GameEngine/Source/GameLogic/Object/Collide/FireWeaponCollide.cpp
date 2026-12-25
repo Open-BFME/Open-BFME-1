@@ -44,6 +44,12 @@
 #include "GameLogic/Object.h"
 #include "GameLogic/Module/FireWeaponCollide.h"
 
+// The parser is defined in BitFlagsParseFromINI.cpp.
+template<> void BitFlags<OBJECT_STATUS_COUNT>::parseFromINI( INI *ini, void *instance, void *store, const void *userData );
+
+// ?forceFireWeaponCollideStatusReset@@YAPAXXZ absent-from-retail
+void *forceFireWeaponCollideStatusReset() { _STL::bitset<OBJECT_STATUS_COUNT> &(_STL::bitset<OBJECT_STATUS_COUNT>::*f)( void ) = &_STL::bitset<OBJECT_STATUS_COUNT>::reset; return *(void **)&f; }
+
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // ?buildFieldParse@FireWeaponCollideModuleData@@ present-unmatched

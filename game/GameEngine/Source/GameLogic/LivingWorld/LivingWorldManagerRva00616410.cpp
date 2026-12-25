@@ -2,6 +2,7 @@
 // stlport
 
 #define _STLP_NO_EXCEPTIONS 1
+#define BFME_STLP_NODE_ALLOC 1
 #include "Common/STLTypedefs.h"
 #include <hash_map>
 

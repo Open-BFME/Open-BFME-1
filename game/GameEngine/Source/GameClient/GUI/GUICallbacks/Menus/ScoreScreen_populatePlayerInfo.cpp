@@ -568,6 +568,18 @@ struct Rva004E5DF0Stats
 	std::string lastLadderPlayed;       // +0x1b8
 };
 
+// Retail's subscript calls land on the map copy at 0x000A56D0, which OpenContain.cpp
+// owns under these enum types. Same layout as PerGeneralMap. The body must stay
+// visible: with a declaration alone the caller keeps the index differently.
+enum ObjectID { INVALID_ID = 0 };
+enum ObjectEnterExitType { WANTS_NEITHER = 2 };
+typedef std::map<ObjectID, ObjectEnterExitType> GeneralCounts_LocalView;
+static inline UnsignedInt &generalCount_LocalView(PerGeneralMap &counts, const Int &general)
+{
+	return reinterpret_cast<UnsignedInt &>(
+		reinterpret_cast<GeneralCounts_LocalView &>(counts)[reinterpret_cast<const ObjectID &>(general)]);
+}
+
 typedef char CheckResponseSize[sizeof(PSResponse)==0x1f0 ? 1:-1];
 #include <bitset>
 
@@ -1012,33 +1024,33 @@ void populatePlayerInfo( Player *player, Int pos)
 
 					if (TheGameLogic->sawCRCMismatch())
 					{
-						++statsView.desyncs[ptIdx];
+						++generalCount_LocalView(statsView.desyncs, ptIdx);
 					}
 					else if (gameEndedInDisconnect)
 					{
-						++statsView.discons[ptIdx];
+						++generalCount_LocalView(statsView.discons, ptIdx);
 					}
 					else if (localVictoryConditions()->isLocalAlliedDefeat() || !localVictoryConditions()->getEndFrame())
 					{
-						++statsView.losses[ptIdx];
+						++generalCount_LocalView(statsView.losses, ptIdx);
 					}
 					else
 					{
-						++statsView.wins[ptIdx];
+						++generalCount_LocalView(statsView.wins, ptIdx);
 					}
 
 					ScoreKeeper *s = player->getScoreKeeper();
-					statsView.buildingsBuilt[ptIdx] += s->getTotalBuildingsBuilt();
-					statsView.buildingsKilled[ptIdx] += s->getTotalBuildingsDestroyed();
-					statsView.buildingsLost[ptIdx] += s->getTotalBuildingsLost();
+					generalCount_LocalView(statsView.buildingsBuilt, ptIdx) += s->getTotalBuildingsBuilt();
+					generalCount_LocalView(statsView.buildingsKilled, ptIdx) += s->getTotalBuildingsDestroyed();
+					generalCount_LocalView(statsView.buildingsLost, ptIdx) += s->getTotalBuildingsLost();
 
 					if (TheGameSpyGame->isQMGame())
 					{
-						statsView.QMGames[ptIdx]++;
+						generalCount_LocalView(statsView.QMGames, ptIdx)++;
 					}
 					else
 					{
-						statsView.customGames[ptIdx]++;
+						generalCount_LocalView(statsView.customGames, ptIdx)++;
 					}
 
 					if (TheGameLogic->sawCRCMismatch())
@@ -1074,9 +1086,9 @@ void populatePlayerInfo( Player *player, Int pos)
 						statsView.maxLossesInARow = max(statsView.lossesInARow, statsView.maxLossesInARow);
 					}
 
-					statsView.earnings[ptIdx] += s->getTotalMoneyEarned();
-					statsView.duration[ptIdx] += TheGameLogic->getFrame() / 5 / 60; 
-					statsView.games[ptIdx]++;
+					generalCount_LocalView(statsView.earnings, ptIdx) += s->getTotalMoneyEarned();
+					generalCount_LocalView(statsView.duration, ptIdx) += TheGameLogic->getFrame() / 5 / 60; 
+					generalCount_LocalView(statsView.games, ptIdx)++;
 
 					statsView.gamesAsRandom += (localSlot->getOriginalPlayerTemplate() == PLAYERTEMPLATE_RANDOM);
 
@@ -1094,25 +1106,25 @@ void populatePlayerInfo( Player *player, Int pos)
 					switch (gameSize)
 					{
 					case 2:
-						statsView.gamesOf2p[ptIdx]++;
+						generalCount_LocalView(statsView.gamesOf2p, ptIdx)++;
 						break;
 					case 3:
-						statsView.gamesOf3p[ptIdx]++;
+						generalCount_LocalView(statsView.gamesOf3p, ptIdx)++;
 						break;
 					case 4:
-						statsView.gamesOf4p[ptIdx]++;
+						generalCount_LocalView(statsView.gamesOf4p, ptIdx)++;
 						break;
 					case 5:
-						statsView.gamesOf5p[ptIdx]++;
+						generalCount_LocalView(statsView.gamesOf5p, ptIdx)++;
 						break;
 					case 6:
-						statsView.gamesOf6p[ptIdx]++;
+						generalCount_LocalView(statsView.gamesOf6p, ptIdx)++;
 						break;
 					case 7:
-						statsView.gamesOf7p[ptIdx]++;
+						generalCount_LocalView(statsView.gamesOf7p, ptIdx)++;
 						break;
 					case 8:
-						statsView.gamesOf8p[ptIdx]++;
+						generalCount_LocalView(statsView.gamesOf8p, ptIdx)++;
 						break;
 					default:
 						return; 
@@ -1120,7 +1132,7 @@ void populatePlayerInfo( Player *player, Int pos)
 
 					statsView.lastFPS = TheDisplay->getAverageFPS(); 
 
-					statsView.surrenders[ptIdx] += TheGameInfo->haveWeSurrendered()  || !localVictoryConditions()->getEndFrame();
+					generalCount_LocalView(statsView.surrenders, ptIdx) += TheGameInfo->haveWeSurrendered()  || !localVictoryConditions()->getEndFrame();
 
 					AsciiString systemSpec;
 					systemSpec.format("LOD%d", TheGameLODManager->findStaticLODLevel());
@@ -1128,9 +1140,9 @@ void populatePlayerInfo( Player *player, Int pos)
                     const char *endSpec = spec + strlen(spec);
                     statsView.systemSpec.assign(spec, endSpec);
 
-					statsView.unitsBuilt[ptIdx] += s->getTotalUnitsBuilt();
-					statsView.unitsKilled[ptIdx] += s->getTotalUnitsDestroyed();
-					statsView.unitsLost[ptIdx] += s->getTotalUnitsLost();
+					generalCount_LocalView(statsView.unitsBuilt, ptIdx) += s->getTotalUnitsBuilt();
+					generalCount_LocalView(statsView.unitsKilled, ptIdx) += s->getTotalUnitsDestroyed();
+					generalCount_LocalView(statsView.unitsLost, ptIdx) += s->getTotalUnitsLost();
 
 					if (!TheGameLogic->sawCRCMismatch() && !gameEndedInDisconnect && !localVictoryConditions()->isLocalAlliedDefeat() && localVictoryConditions()->getEndFrame())
 					{

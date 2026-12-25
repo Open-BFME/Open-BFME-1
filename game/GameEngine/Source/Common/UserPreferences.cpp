@@ -49,6 +49,15 @@
 #include "Common/GameSpyMiscPreferences.h"
 #include "Common/UserPreferences.h"
 #include "Common/LadderPreferences.h"
+// Owned by stlport_rb_tree_long_ladderpref_insert.cpp (retail 0x000AAD50).
+namespace _STL
+{
+typedef pair<const time_t, LadderPref> LadderPrefPair_LocalView;
+typedef _Rb_tree<time_t, LadderPrefPair_LocalView, _Select1st<LadderPrefPair_LocalView>, less<time_t>,
+	allocator<LadderPrefPair_LocalView> > LadderPrefTree_LocalView;
+template <> LadderPrefTree_LocalView::iterator LadderPrefTree_LocalView::_M_insert(
+	_Rb_tree_node_base *, _Rb_tree_node_base *, const LadderPrefPair_LocalView &, _Rb_tree_node_base *);
+}
 #include "Common/Player.h"
 #include "Common/PlayerTemplate.h"
 #include "Common/Registry.h"

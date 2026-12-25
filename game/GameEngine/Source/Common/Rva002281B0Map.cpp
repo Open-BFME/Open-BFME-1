@@ -1,6 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
-#define _STLP_USE_NEWALLOC 1
 #include <map>
 
 class BfmeObjB0

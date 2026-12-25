@@ -33,6 +33,7 @@ class ShareBufferClass : public RefCountClass
 {
 public:
     ShareBufferClass(const ShareBufferClass &);
+    virtual ~ShareBufferClass(void) {}
 
 protected:
     Type *RawBuffer;
@@ -59,6 +60,9 @@ ShareBufferClass<Type>::ShareBufferClass(const ShareBufferClass<Type> &that) :
         Array[i] = that.Array[i];
     }
 }
+
+// Defined with its retail body in MatBufferDestructor0092A220.cpp.
+template <> ShareBufferClass<VertexMaterialClass *>::~ShareBufferClass(void);
 
 template ShareBufferClass<unsigned int>::ShareBufferClass(
     const ShareBufferClass<unsigned int> &);

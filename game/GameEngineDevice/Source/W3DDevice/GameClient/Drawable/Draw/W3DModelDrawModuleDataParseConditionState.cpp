@@ -212,7 +212,7 @@ void W3DModelDrawModuleData::parseConditionState( INI *ini, void *instance, void
 
 	if ( info.m_modelNames.size() == 0 )
 		throw INIException( 3, "*** ASSET ERROR: you must specify a model name" );
-	else if ( info.m_modelNames[ 0 ].isNone() )
+	else if ( info.m_modelNames[ 0 ].StringBase<char>::isNone() )
 		info.m_modelNames.clear();
 
 	info.m_conditions = conditionsYes;

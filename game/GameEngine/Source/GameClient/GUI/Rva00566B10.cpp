@@ -40,10 +40,7 @@ public:
 	AsciiString( const AsciiString &other ) : StringBase<char>( other ) {}
 	~AsciiString() {}
 	AsciiString &operator=( const char *text );
-	void set( const char *text, int length )
-	{
-		StringBase<char>::set( text, length );
-	}
+	using StringBase<char>::set;
 	void concat( const char *text, int length )
 	{
 		StringBase<char>::concat( text, length );

@@ -3,16 +3,50 @@
 #define Matrix4x4 Matrix4
 
 #include "PreRTS.h"
-#include "GameNetwork/GameSpy/ThreadUtils.h"
-#include "GameNetwork/GameSpy/LadderDefs.h"
-#include "GameNetwork/GameSpy/PeerDefs.h"
-#include "GameNetwork/GameSpy/GSConfig.h"
-#include "Common/GameState.h"
-#include "Common/File.h"
-#include "Common/FileSystem.h"
-#include "Common/PlayerTemplate.h"
-#include "GameClient/GameText.h"
-#include "GameClient/MapUtil.h"
+#include "Common/UnicodeString.h"
+#include "Common/AsciiString.h"
+#include "Common/STLTypedefs.h"
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameSpy/LadderDefs.h
+// The destructor is only declared: LadderInfoDestructor.cpp owns 0x0062A9E0.
+class LadderInfo
+{
+public:
+	LadderInfo();
+	~LadderInfo();
+	UnicodeString name;
+	UnicodeString description;
+	UnicodeString location;
+	Int playersPerTeam;
+	Int minWins;
+	Int maxWins;
+	Bool randomMaps;
+	Bool randomFactions;
+	Bool validQM;
+	Bool validCustom;
+	std::list<AsciiString> validMaps;
+	std::list<AsciiString> validFactions;
+	AsciiString cryptedPassword;
+	AsciiString address;
+	UnsignedShort port;
+	AsciiString homepageURL;
+	Bool submitReplay;
+	Int index;
+};
+
+typedef std::list<LadderInfo *> LadderInfoList;
+
+class LadderList
+{
+public:
+	LadderList();
+	~LadderList();
+
+private:
+	LadderInfoList m_localLadders;
+	LadderInfoList m_specialLadders;
+	LadderInfoList m_standardLadders;
+};
 
 // The destructor at retail 0x0062AB10 removes each LadderInfo pointer from the
 // three list members. The LadderList declaration supplies the exact STLport

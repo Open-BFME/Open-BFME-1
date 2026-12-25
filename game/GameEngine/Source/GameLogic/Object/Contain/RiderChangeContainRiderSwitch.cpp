@@ -161,7 +161,7 @@ extern InGameUI *TheInGameUI;
 class ControlBar
 {
 public:
-	void markUIDirty() { m_UIDirty = true; }
+	void markUIDirty_LocalView() { m_UIDirty = true; }
 
 private:
 	char m_pad00[0x24];
@@ -410,7 +410,7 @@ void RiderChangeContain::onContaining(Object *rider, Bool wasSelected)
 			obj->setStatusBit(data->m_riders[i].m_objectStatusType, true);
 			rider->setStatusBit(OBJECT_STATUS_RIDER_CONTAINED, true);
 			obj->setCommandSetStringOverride(data->m_riders[i].m_commandSet);
-			TheControlBar->markUIDirty();
+			TheControlBar->markUIDirty_LocalView();
 
 			AIUpdateInterface *ai = obj->getAI();
 			if (ai)

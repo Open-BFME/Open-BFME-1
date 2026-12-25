@@ -8,6 +8,7 @@
 #undef _STLP_DEFAULT_CONSTRUCTOR_BUG
 #include "PreRTS.h"
 #include "Common/AsciiString.h"
+inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 #define _STLP_NO_EXCEPTIONS 1
 #include <map>
 

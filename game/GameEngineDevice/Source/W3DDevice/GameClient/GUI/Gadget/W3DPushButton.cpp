@@ -285,7 +285,7 @@ void W3DGadgetPushButtonImageDrawOne( GameWindow *window,
 	}  // end if
 
 	// draw the button text
-	if( instData->getTextLength() )
+	if( instData->getTextDisplayString() && instData->getTextDisplayString()->getTextLength() )
 		drawButtonText( window, instData );
 
 	// get window position

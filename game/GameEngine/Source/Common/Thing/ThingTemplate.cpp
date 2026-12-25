@@ -1162,6 +1162,40 @@ struct BfmeThingTemplateCopyLayout
 extern Bool TheBfmeOverrideCopyInProgress;			// 0x012ED611
 
 // copy the guts of that into this, but preserve this' name, id, and list-links.
+// These keep the out-of-line copies this file has rows for without emitting the Zero
+// Hour ThingTemplate::operator=.
+// ?forceThingTemplateMemberAssign@@YAXAAV?$vector@VArmorTemplateSet@@V?$allocator@VArmorTemplateSet@@@_STL@@@_STL@@AAV?$vector@VWeaponTemplateSet@@V?$allocator@VWeaponTemplateSet@@@_STL@@@2@AAV?$vector@VProductionPrerequisite@@V?$allocator@VProductionPrerequisite@@@_STL@@@2@AAV?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@2@AAVModuleInfo@@AAVAudioArray@@AAV?$map@VAsciiString@@VAudioEventRTS@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@VAudioEventRTS@@@_STL@@@4@@2@AAV?$map@VAsciiString@@PBVFXList@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@PBVFXList@@@_STL@@@4@@2@AAV?$SparseMatchFinder@VWeaponTemplateSet@@V?$BitFlags@$0BB@@@@@AAV?$SparseMatchFinder@VArmorTemplateSet@@V?$BitFlags@$0L@@@@@AAVUnicodeString@@@Z absent-from-retail
+void forceThingTemplateMemberAssign(ArmorTemplateSetVector &armor, WeaponTemplateSetVector &weapons,
+	std::vector<ProductionPrerequisite> &prereqs, std::vector<AsciiString> &names, ModuleInfo &modules, AudioArray &audio,
+	PerUnitSoundMap &sounds, PerUnitFXMap &fx,
+	SparseMatchFinder<WeaponTemplateSet, WeaponSetFlags> &weaponFinder,
+	SparseMatchFinder<ArmorTemplateSet, ArmorSetFlags> &armorFinder, UnicodeString &text)
+{
+	armor = *(const ArmorTemplateSetVector *)(&armor + 1);
+	weapons = *(const WeaponTemplateSetVector *)(&weapons + 1);
+	prereqs = *(const std::vector<ProductionPrerequisite> *)(&prereqs + 1);
+	names = *(const std::vector<AsciiString> *)(&names + 1);
+	modules = *(const ModuleInfo *)(&modules + 1);
+	audio = *(const AudioArray *)(&audio + 1);
+	sounds = *(const PerUnitSoundMap *)(&sounds + 1);
+	fx = *(const PerUnitFXMap *)(&fx + 1);
+	weaponFinder = *(const SparseMatchFinder<WeaponTemplateSet, WeaponSetFlags> *)(&weaponFinder + 1);
+	armorFinder = *(const SparseMatchFinder<ArmorTemplateSet, ArmorSetFlags> *)(&armorFinder + 1);
+	text = *(const UnicodeString *)(&text + 1);
+}
+
+// Retail copies through the ILT 0x000136AB of ThingTemplate::operator= (0x00139070);
+// spelling the assignment here would emit the Zero Hour copy of that operator.
+extern void j_000136ab(void);
+
+static __forceinline void assignBfmeTemplate(ThingTemplate *target, const ThingTemplate *source)
+{
+	typedef void (ThingTemplate::*Assign)(const ThingTemplate *);
+	union { void (*raw)(void); Assign member; } call;
+	call.raw = j_000136ab;
+	(target->*call.member)(source);
+}
+
 void ThingTemplate::copyFrom(const ThingTemplate* that)
 {
 	const void *sourceAddress = that;
@@ -1177,7 +1211,7 @@ void ThingTemplate::copyFrom(const ThingTemplate* that)
 	BfmeThingTemplateCopyString name = self->m_name;
 
 	TheBfmeOverrideCopyInProgress = true;
-	*this = *that;
+	assignBfmeTemplate(this, that);
 	TheBfmeOverrideCopyInProgress = false;
 
 	self->m_next = next;

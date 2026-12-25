@@ -37,9 +37,37 @@ public:
 
 class ParticleSystemTemplate;
 
+// The handle and its unlinking destructor as in ParticleSystemHandleListClear.cpp.
+struct BfmeParticleSystemHandle;
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ParticleSys.h
+class ParticleSystem
+{
+public:
+	unsigned char m_pad[ 0x98 ];
+	BfmeParticleSystemHandle *m_firstHandle;
+	BfmeParticleSystemHandle *m_lastHandle;
+};
+
 struct BfmeParticleSystemHandle
 {
-	void *m_system;
+	~BfmeParticleSystemHandle()
+	{
+		if ( m_system )
+		{
+			if ( m_previous )
+				m_previous->m_next = m_next;
+			else
+				m_system->m_firstHandle = m_next;
+			if ( m_next )
+				m_next->m_previous = m_previous;
+			else
+				m_system->m_lastHandle = m_previous;
+			m_previous = 0;
+			m_next = 0;
+		}
+	}
+	ParticleSystem *m_system;
 	BfmeParticleSystemHandle *m_previous;
 	BfmeParticleSystemHandle *m_next;
 };

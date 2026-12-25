@@ -599,7 +599,13 @@ public: \
 #include "GameLogic/Module/SlavedUpdate.h"
 #pragma pop_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
 #include "GameLogic/Module/MobMemberSlavedUpdate.h"
+// The module data constructor and destructor are matched in
+// SpecialAbilityUpdateModuleData_ctor_Thunk.cpp and
+// SpecialAbilityUpdateModuleDataDestructorThunk.cpp. Zero Hour's inline body
+// moves to a tagged constructor that only the factory anchor below uses.
+#define SpecialAbilityUpdateModuleData() SpecialAbilityUpdateModuleData(); virtual ~SpecialAbilityUpdateModuleData(); __forceinline explicit SpecialAbilityUpdateModuleData( int )
 #include "GameLogic/Module/SpecialAbilityUpdate.h"
+#undef SpecialAbilityUpdateModuleData
 #include "GameLogic/Module/MissileLauncherBuildingUpdate.h"
 #include "GameLogic/Module/StealthDetectorUpdate.h"
 #pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")
@@ -811,7 +817,7 @@ ModuleData* bfmeFactoryAnchorSupplyTruckAIUpdateModuleData() { return ::new Supp
 ModuleData* bfmeFactoryAnchorUpgradeDieModuleData() { return ::new UpgradeDieModuleData; }
 ModuleData* bfmeFactoryAnchorBoneFXUpdateModuleData() { return ::new BoneFXUpdateModuleData; }
 ModuleData* bfmeFactoryAnchorCrushDieModuleData() { return ::new CrushDieModuleData; }
-ModuleData* bfmeFactoryAnchorSpecialAbilityUpdateModuleData() { return ::new SpecialAbilityUpdateModuleData; }
+ModuleData* bfmeFactoryAnchorSpecialAbilityUpdateModuleData() { return ::new SpecialAbilityUpdateModuleData( 0 ); }
 ModuleData* bfmeFactoryAnchorTunnelContainModuleData() { return ::new TunnelContainModuleData; }
 ModuleData* bfmeFactoryAnchorWorkerAIUpdateModuleData() { return ::new WorkerAIUpdateModuleData; }
 

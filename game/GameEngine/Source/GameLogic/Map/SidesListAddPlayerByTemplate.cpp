@@ -17,6 +17,10 @@ extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(
 	const WideChar *text);
 extern const char g_Rva0107301CEmptyString[];
 
+// Other sources call the two-argument AsciiString::set by name; retail runs the
+// StringBase body at 0x00887D20.
+#pragma comment(linker, "/alternatename:?set@AsciiString@@QAEXPBDH@Z=?set@?$StringBase@D@@QAEXPBDH@Z")
+
 class AsciiString
 {
 public:
@@ -35,11 +39,6 @@ public:
 	void set(const char *text)
 	{
 		((StringBase<char> *)this)->set(text, text ? strlen(text) : 0);
-	}
-
-	void set(const char *text, int length)
-	{
-		((StringBase<char> *)this)->set(text, length);
 	}
 
 	void concat(const char *text)
@@ -184,7 +183,7 @@ void SidesList::addPlayerByTemplate(AsciiString playerTemplateName)
 
 	if (playerTemplateName.isEmpty())
 	{
-		playerName.set(g_Rva0107301CEmptyString, 0);
+		((StringBase<char> *)&playerName)->set(g_Rva0107301CEmptyString, 0);
 		playerDisplayName = L"Neutral";
 		isHuman = false;
 	}

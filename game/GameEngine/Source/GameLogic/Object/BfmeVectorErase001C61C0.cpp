@@ -24,7 +24,9 @@ public:
 	char m_padding[3];
 };
 
-class DamageInfoOutput
+// Zero Hour field order without the base subobject retail skips at +0, so this
+// is not the retail DamageInfoOutput and must not carry its name.
+class DamageInfoOutput_LocalView
 {
 public:
 	float m_actualDamageDealt;
@@ -43,7 +45,7 @@ class DamageInfo : public Snapshot
 {
 private:
 	DamageInfoInput in;
-	DamageInfoOutput out;
+	DamageInfoOutput_LocalView out;
 };
 
 class BfmeVectorOwner001C61C0 : public _STL::vector<DamageInfo>

@@ -37,7 +37,11 @@ public:
 	AsciiString(const AsciiString &other);
 	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 
-	AsciiString &operator=(const AsciiString &other);
+	// Retail calls StringBase<char>::set (0x00887C90) directly.
+	__forceinline void assign(const AsciiString &other)
+	{
+		((StringBase<char> *)this)->set(*(const StringBase<char> *)&other);
+	}
 
 	operator const char *(void) const
 	{
@@ -81,7 +85,7 @@ private:
 void UpgradeTemplate::friend_makeVeterancyUpgrade(VeterancyLevel v)
 {
 	m_type = UPGRADE_TYPE_OBJECT;
-	m_name = getVetUpgradeName(v);
+	m_name.assign(getVetUpgradeName(v));
 	m_nameKey = TheNameKeyGenerator->nameToKey(m_name);
 	m_displayNameLabel.clear();
 	m_buildTime = 0.0f;

@@ -71,6 +71,9 @@
 #include "GameLogic/Module/PhysicsUpdate.h"
 #include "GameLogic/Module/ContainModule.h"
 #include "GameLogic/Module/SpawnBehavior.h"
+
+// The parser is defined in BitFlagsParseFromINI.cpp.
+template<> void BitFlags<OBJECT_STATUS_COUNT>::parseFromINI( INI *ini, void *instance, void *store, const void *userData );
 #undef isDrawableEffectivelyHidden
 
 

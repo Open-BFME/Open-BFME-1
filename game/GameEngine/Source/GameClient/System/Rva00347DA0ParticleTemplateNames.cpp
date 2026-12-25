@@ -20,6 +20,10 @@ template<class T> struct equal_to { bool operator()(const T &, const T &) const;
 }
 class ParticleSystemTemplate;
 typedef _STL::hash_map<AsciiString, ParticleSystemTemplate *, rts::hash<AsciiString>, rts::equal_to<AsciiString> > BfmeTableCG;
+// Retail steps with the bucket index copy at ILT 0x00044ADF, the one the hash
+// insert at 0x005C9A20 uses; the ParticleSystemTemplate copy is ILT 0x0001F843.
+struct Rva005C9A20Value;
+typedef _STL::hash_map<AsciiString, Rva005C9A20Value *, rts::hash<AsciiString>, rts::equal_to<AsciiString> > StepTable_LocalView;
 class ParticleSystemManager
 {
 public:
@@ -35,6 +39,6 @@ public:
 void __stdcall bfmeDumpCG_00347DA0(BfmeSinkCG *sink)
 {
 	BfmeTableCG &table = TheParticleSystemManager->m_bfme9CCG;
-	for (BfmeTableCG::iterator it = table.begin(); it != table.end(); ++it)
+	for (BfmeTableCG::iterator it = table.begin(); it != table.end(); ++reinterpret_cast<StepTable_LocalView::iterator &>(it))
 		sink->bfmeEmitCG(it->first.str());
 }

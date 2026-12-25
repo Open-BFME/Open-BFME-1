@@ -72,7 +72,7 @@ public:
     char pad2[0x44-0x28];
     int runtimeFlags;
     bool isWaypointLocal() const { return (runtimeFlags & 4) != 0; }
-    const ThingTemplate *getThingTemplate() const { return thing ? static_cast<const ThingTemplate *>(thing->getFinalOverride()) : 0; }
+    const ThingTemplate *getThingTemplate_LocalView() const { return thing ? static_cast<const ThingTemplate *>(thing->getFinalOverride()) : 0; }
     AsciiString getWaypointName();
     void verifyValidUniqueID();
 };
@@ -95,7 +95,7 @@ void MapObject::verifyValidUniqueID()
     }
     int indexOfThisObject = highestIndex + 1;
     const char *thingName;
-    if (getThingTemplate()) thingName = getThingTemplate()->name.str();
+    if (getThingTemplate_LocalView()) thingName = getThingTemplate_LocalView()->name.str();
     else if (isWaypointLocal()) thingName = getWaypointName().str();
     else thingName = name.str();
     const char *pName = thingName;

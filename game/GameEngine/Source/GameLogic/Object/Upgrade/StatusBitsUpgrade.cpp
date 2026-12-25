@@ -63,6 +63,9 @@
 #include "GameLogic/Object.h"
 #include "GameLogic/Module/StatusBitsUpgrade.h"
 
+// The parser is defined in BitFlagsParseFromINI.cpp.
+template<> void BitFlags<OBJECT_STATUS_COUNT>::parseFromINI( INI *ini, void *instance, void *store, const void *userData );
+
 //-----------------------------------------------------------------------------
 // DEFINES ////////////////////////////////////////////////////////////////////
 //-----------------------------------------------------------------------------

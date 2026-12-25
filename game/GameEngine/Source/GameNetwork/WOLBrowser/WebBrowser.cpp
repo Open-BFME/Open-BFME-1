@@ -44,6 +44,9 @@
 *
 ******************************************************************************/
 
+// The sweep comdef.h stub gives _bstr_t an empty inline constructor; Bstr_t_ctor.cpp
+// owns the real one, so the stub gets its own name here.
+#define _bstr_t _bstr_t_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`

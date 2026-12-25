@@ -151,11 +151,9 @@ void ObjectTypes::addObjectType(const AsciiString &objectType)
 // The BFME removeObjectType body is defined in ObjectTypesRemoveObjectType.cpp.
 
 //-------------------------------------------------------------------------------------------------
-// ?getListName@ObjectTypes@@ present-unmatched
-const AsciiString& ObjectTypes::getListName() const
-{
-	return m_listName;
-}
+// BFME keeps m_listName at +4, the Zero Hour header here says +8, so
+// getListName is not defined in this file; retail reaches the body at 0x001DB5B0 by ILT.
+#pragma comment(linker, "/alternatename:?getListName@ObjectTypes@@QBEABVAsciiString@@XZ=?j_0003eae0@@YAXXZ")
 
 //-------------------------------------------------------------------------------------------------
 // ?setListName@ObjectTypes@@ present-unmatched

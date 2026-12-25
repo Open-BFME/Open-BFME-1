@@ -10,7 +10,7 @@ struct BfmeRva449E0Key
 	int m_key;
 };
 
-bool operator<(const BfmeRva449E0Key &left,
+inline bool operator<(const BfmeRva449E0Key &left,
 	const BfmeRva449E0Key &right)
 {
 	return left.m_key < right.m_key;

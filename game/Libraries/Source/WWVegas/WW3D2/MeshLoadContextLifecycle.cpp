@@ -38,7 +38,7 @@ class BfmeHandleCX
 public:
 	BfmeHandleCX(void) : p(0) {}
 	BfmeHandleCX(const BfmeHandleCX &other) : p(other.p) { if (p) p->Add_Ref(); }
-	~BfmeHandleCX(void) { if (p) p->Release_Ref(); }
+	~BfmeHandleCX(void);
 	BfmeHandleCX &operator=(const BfmeHandleCX &other)
 	{
 		if (other.p) other.p->Add_Ref();

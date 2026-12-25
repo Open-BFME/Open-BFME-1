@@ -42,6 +42,14 @@
 #include "Common/StackDump.h"
 #include "Common/SubsystemInterface.h"
 
+// Retail frees string buffers through STLport's node allocator (0x0074CD10).
+template<> inline void _STL::_String_base<char, _STL::allocator<char> >::_M_deallocate_block()
+{
+	const size_t bytes = _M_end_of_storage._M_data - _M_start;
+	if( _M_start )
+		_STL::__node_alloc<true, 0>::deallocate( _M_start, bytes );
+}
+
 __declspec(noinline) void reconstructPingRequest(void *dest, const void *src)
 {
 	new (dest) PingRequest(*reinterpret_cast<const PingRequest *>(src));

@@ -182,6 +182,10 @@ public:
     bool operator!=(const BfmeHandleCX &other) const { return p != other.p; }
 };
 
+// Owned by VectorClassBfmeHandleCXResize.cpp.
+template <> bool VectorClass<BfmeHandleCX>::Resize(int newsize, BfmeHandleCX const *array);
+template <> void VectorClass<BfmeHandleCX>::Clear(void);
+
 class Gen_0092F070 { public: BfmeHandleCX bfmeGet(int index,int pass,int stage) const; };
 
 class Gen_0092C9D0

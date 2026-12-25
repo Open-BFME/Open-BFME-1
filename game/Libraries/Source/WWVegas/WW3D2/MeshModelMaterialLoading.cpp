@@ -68,6 +68,10 @@ public:
 };
 
 
+// Owned by VectorClassBfmeHandleCXResize.cpp.
+template <> bool VectorClass<BfmeHandleCX>::Resize(int newsize, BfmeHandleCX const *array);
+template <> void VectorClass<BfmeHandleCX>::Clear(void);
+
 BfmeHandleCX Load_Texture(ChunkLoadClass &cload);
 
 class VertexMaterialClass {

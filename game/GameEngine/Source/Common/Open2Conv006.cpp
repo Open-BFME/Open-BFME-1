@@ -49,8 +49,6 @@ public:
 	AsciiString( const AsciiString &other ) : m_data( other.m_data ) {}
 	~AsciiString() {}
 
-	void set( const char *text, int length ) { m_data.set( text, length ); }
-
 	AsciiString &operator=( const AsciiString &other )
 	{
 		m_data.set( other.m_data );
@@ -90,7 +88,7 @@ public:
 Rva00761E10::Rva00761E10()
 {
 	m_state = -1;
-	m_name.set( "", 0 );
+	reinterpret_cast<StringBase<char> *>( &m_name )->set( "", 0 );
 	m_first = 0;
 	m_third = 0;
 }

@@ -30,7 +30,7 @@ public:
 		return &m_firstLANSlot;
 	}
 
-	Bool amIHost(void)
+	Bool amIHost_LocalView(void)
 	{
 		if (!m_inGame)
 			return false;
@@ -106,7 +106,7 @@ extern AsciiString GameInfoToAsciiString(const GameInfo *game, Bool includeSlots
 
 AsciiString GenerateGameOptionsString(void)
 {
-	if (!TheLAN->GetMyGame() || !TheLAN->GetMyGame()->amIHost())
+	if (!TheLAN->GetMyGame() || !TheLAN->GetMyGame()->amIHost_LocalView())
 		return AsciiString::TheEmptyString;
 
 	return GameInfoToAsciiString(TheLAN->GetMyGame(), 1);

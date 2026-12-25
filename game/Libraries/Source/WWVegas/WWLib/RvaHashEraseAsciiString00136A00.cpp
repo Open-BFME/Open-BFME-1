@@ -55,4 +55,40 @@ typedef _STL::hashtable<Rva00136A00Pair, AsciiString, rts::hash<AsciiString>,
 	_STL::_Select1st<Rva00136A00Pair>, _STL::equal_to<AsciiString>,
 	_STL::allocator<Rva00136A00Pair> > Rva00136A00HashTable;
 
-template unsigned int Rva00136A00HashTable::erase(const AsciiString &key);
+// STLport's erase, with the bucket lookup spelled as retail calls it (two
+// arguments, 0x00134B70); the one-argument helper would emit a copy of its own.
+namespace _STL
+{
+template <>
+size_t Rva00136A00HashTable::erase(const AsciiString &__key)
+{
+  const size_type __n = _M_bkt_num_key(__key, _M_buckets.size());
+  _Node* __first = (_Node*)_M_buckets[__n];
+  size_type __erased = 0;
+
+  if (__first) {
+    _Node* __cur = __first;
+    _Node* __next = __cur->_M_next;
+    while (__next) {
+      if (_M_equals(_M_get_key(__next->_M_val), __key)) {
+        __cur->_M_next = __next->_M_next;
+        _M_delete_node(__next);
+        __next = __cur->_M_next;
+        ++__erased;
+        --_M_num_elements._M_data;
+      }
+      else {
+        __cur = __next;
+        __next = __cur->_M_next;
+      }
+    }
+    if (_M_equals(_M_get_key(__first->_M_val), __key)) {
+      _M_buckets[__n] = __first->_M_next;
+      _M_delete_node(__first);
+      ++__erased;
+      --_M_num_elements._M_data;
+    }
+  }
+  return __erased;
+}
+}

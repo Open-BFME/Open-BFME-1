@@ -66,10 +66,7 @@ public:
 		return m_text ? (const char *)m_text + 8 : "";
 	}
 
-	void set( const char *text, Int length )
-	{
-		RetailLayoutString::set( text, length );
-	}
+	using RetailLayoutString::set;
 
 private:
 	void releaseBuffer( void );

@@ -12,13 +12,19 @@ struct BfmeRva44E60Input
 struct BfmeRva44E60Record
 {
 	BfmeRva44E60Record(void);
-	BfmeRva44E60Record(const BfmeRva44E60Record &other);
 
 	int m_value;
 	int m_first;
 	int m_second;
 	int m_unused;
 };
+
+// Retail calls this copy out of line and copies the four fields without a frame.
+template<> inline __declspec(noinline) void _STL::_Construct( BfmeRva44E60Record *place, const BfmeRva44E60Record &value )
+{
+	if( place != 0 )
+		*place = value;
+}
 
 class Rva00244E60
 {

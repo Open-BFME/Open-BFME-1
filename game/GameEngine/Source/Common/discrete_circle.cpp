@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWMath
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWMath
 // stlport
 /*
 **	Command & Conquer Generals Zero Hour(tm)
@@ -47,6 +47,38 @@
 #include "prerts.h"
 #include "coord.h"
 #include "discrete_circle.h"
+
+namespace _STL
+{
+// Same body as in HorzLineVectorInsertOverflowBody.cpp: STLport's own code, but
+// retail calls the twelve-byte copy and fill that carry the Coord3D names.
+template <> inline void vector<HorzLine>::_M_insert_overflow(HorzLine *position,
+	const HorzLine &value, const __false_type &, size_t fillLength, bool atEnd)
+{
+	const __false_type &tag = reinterpret_cast<const __false_type &>(atEnd);
+	const size_t oldSize = size();
+	const size_t length = oldSize + (max)(oldSize, fillLength);
+
+	HorzLine *newStart = this->_M_end_of_storage.allocate(length);
+	HorzLine *newFinish = (HorzLine *)__uninitialized_copy(
+		(Coord3D *)this->_M_start, (Coord3D *)position, (Coord3D *)newStart, tag);
+	if (fillLength == 1)
+	{
+		_Construct(newFinish, value);
+		++newFinish;
+	}
+	else
+		newFinish = (HorzLine *)__uninitialized_fill_n(
+			(Coord3D *)newFinish, fillLength, (const Coord3D &)value, tag);
+	if (!atEnd)
+		newFinish = (HorzLine *)__uninitialized_copy(
+			(Coord3D *)position, (Coord3D *)this->_M_finish, (Coord3D *)newFinish, tag);
+	_M_clear();
+	_M_set(newStart, newFinish, newStart + length);
+}
+template HorzLine *__uninitialized_copy(HorzLine *, HorzLine *, HorzLine *, const __false_type &);
+template HorzLine *__uninitialized_fill_n(HorzLine *, unsigned int, const HorzLine &, const __false_type &);
+}
 
 //-------------------------------------------------------------------------------------------------
 DiscreteCircle::DiscreteCircle(Int xCenter, Int yCenter, Int radius)

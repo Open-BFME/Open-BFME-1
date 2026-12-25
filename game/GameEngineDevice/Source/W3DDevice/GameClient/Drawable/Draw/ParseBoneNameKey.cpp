@@ -43,6 +43,10 @@ public:
 	bool isNone() const;
 };
 
+// Other sources call AsciiString::isNone by name; retail runs the StringBase
+// body at 0x008881A0.
+#pragma comment(linker, "/alternatename:?isNone@AsciiString@@QBE_NXZ=?isNone@?$StringBase@D@@QBE_NXZ")
+
 class AsciiString : private StringBase<char>
 {
 public:
@@ -52,7 +56,7 @@ public:
 	~AsciiString() {}
 
 	void toLower( void ) { StringBase<char>::toLower(); }
-	bool isNone( void ) const { return StringBase<char>::isNone(); }
+	using StringBase<char>::isNone;
 	bool isEmpty( void ) const { return m_data == 0 || m_data->m_length == 0; }
 	const char *str( void ) const
 	{

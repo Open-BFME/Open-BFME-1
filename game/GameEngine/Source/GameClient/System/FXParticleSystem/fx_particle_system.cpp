@@ -210,6 +210,10 @@ template<> CategoryModuleTemplateBase<0>::~CategoryModuleTemplateBase();
 // CategoryModuleTemplateBase00DestructorThunk.cpp.
 template<> CategoryModuleTemplateBase<1>::~CategoryModuleTemplateBase();
 
+// The verified CategoryModuleTemplateBase<8> destructor (retail 0x0005E250) is owned by
+// LifeEventModuleTemplateDestructorThunk.cpp.
+template<> CategoryModuleTemplateBase<8>::~CategoryModuleTemplateBase();
+
 template class CategoryModuleInfo<0>;
 template class CategoryModuleInfo<1>;
 template class CategoryModuleInfo<2>;

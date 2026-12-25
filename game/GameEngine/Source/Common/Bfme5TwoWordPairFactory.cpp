@@ -17,6 +17,7 @@ struct BfmePairEL
 		: first(firstValue), second(secondValue)
 	{
 	}
+	~BfmePairEL(void);
 
 	BfmeWordEL first;
 	BfmeWordEL second;

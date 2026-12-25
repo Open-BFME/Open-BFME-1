@@ -7,9 +7,6 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include "ascii_string.h"
 #include <wchar.h>
-template <> inline bool StringBase<unsigned short>::isNotEmpty() const {
-  return m_data != 0 && m_data->length != 0;
-}
 #include "Common/UnicodeString.h"
 #include <vector>
 
@@ -27,6 +24,15 @@ template <class Method> __forceinline Method retailMethod(void (*raw)()) {
 }
 inline UnicodeString::~UnicodeString() {
   ((StringBase<wchar_t> *)this)->releaseBuffer();
+}
+struct TextHeader {
+  int refs;
+  unsigned short length;
+};
+// Always inlined, so no second copy of StringBase::isNotEmpty is emitted.
+__forceinline bool hasText(const UnicodeString &text) {
+  const TextHeader *header = *(const TextHeader *const *)&text;
+  return header != 0 && header->length != 0;
 }
 class GameWindow;
 class Image;
@@ -161,7 +167,7 @@ bool BfmeAptScreenScoreScreen::rva005778E0() {
     const Rva005778E0Template *object = i->object;
     LivingWorldArmy *record = i->record;
     UnicodeString text;
-    if (record->field78.isNotEmpty())
+    if (hasText(record->field78))
       text = record->field78;
     else
       text = object->field0c;

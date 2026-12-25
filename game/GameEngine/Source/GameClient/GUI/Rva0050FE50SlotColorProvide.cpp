@@ -9,10 +9,12 @@ public:
 	int getApparentColor( void ) const;
 };
 
+// Retail calls the const getSlot body through ILT 0x000170BC, not getConstSlot.
+#pragma comment(linker, "/alternatename:?getSlot@GameInfo@@QBEPBVGameSlot@@H@Z=?j_000170bc@@YAXXZ")
 class GameInfo
 {
 public:
-	const GameSlot *getConstSlot( int index ) const;
+	const GameSlot *getSlot( int index ) const;
 };
 
 class MultiplayerColorDefinition
@@ -52,7 +54,7 @@ void Rva0050FE50Host::bfmeProvide( int index, char *output, bool setting )
 	if ( index < 0 || index >= 8 )
 		return;
 
-	const GameSlot *slot = m_game->getConstSlot( index );
+	const GameSlot *slot = m_game->getSlot( index );
 	MultiplayerColorDefinition *color =
 		TheMultiplayerSettings->getColor( slot->getApparentColor() );
 	sprintf( output, "%d", color->m_color );

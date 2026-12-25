@@ -50,6 +50,52 @@
 //         Includes                                                      
 //----------------------------------------------------------------------------
 
+#include "Common/AsciiString.h"
+#include <string.h>
+#include <functional>
+
+template <class T> class StringBase
+{
+	friend class AsciiString;
+
+public:
+	// Retail compares by the 16-bit lengths, not with strcmp (matched _M_find
+	// in ArchiveTreeFind.cpp).
+	int compare( const StringBase<T> &s ) const
+	{
+		int otherLength = s.m_data ? s.m_data->length : 0;
+		const char *otherData = s.m_data ? s.m_data->data : (const char *)"";
+		int length = m_data ? m_data->length : 0;
+		const char *data = m_data ? m_data->data : (const char *)"";
+		int result = memcmp( data, otherData, length < otherLength ? length : otherLength );
+		return result ? result : length - otherLength;
+	}
+	void concat( const T *s, int len );
+
+private:
+	struct Data
+	{
+		int refCount;
+		unsigned short length;
+		unsigned short capacity;
+		T data[1];
+	};
+
+	StringBase(const StringBase<T> &src);
+	Data *m_data;
+};
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return ((const StringBase<char> &)left).compare((const StringBase<char> &)right) < 0;
+	}
+};
+}
+
 #include "PreRTS.h"
 #include "Common/ArchiveFile.h"
 #include "Common/ArchiveFileSystem.h"
@@ -62,17 +108,6 @@
 // reference header instead inlines concat down to ensureUniqueBufferOfSize, so
 // the wrappers are written out here. Declaring StringBase rather than inventing a
 // name is what makes the call mangle to the body the ledger already claims.
-template <class T> class StringBase
-{
-	friend class AsciiString;
-
-public:
-	void concat( const T *s, int len );
-
-private:
-	StringBase(const StringBase<T> &src);
-	void *m_data;
-};
 
 // Force the forwarder inline because retail's nested _Construct also calls the base directly.
 __forceinline AsciiString::AsciiString(const AsciiString &stringSrc)

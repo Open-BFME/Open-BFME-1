@@ -91,7 +91,7 @@ public:
 
 // ShellHooks.h declares the table `char *`; retail's consumers (DIR32 record
 // ?TheShellHookNames@@3PAPBDA) read it as `const char *`, so the header's
-// declaration is renamed out of the way and the table is defined const below.
+// declaration is renamed out of the way.
 #define TheShellHookNames TheShellHookNamesZHDeclaration
 #include "GameClient/ShellHooks.h"
 #undef TheShellHookNames

@@ -58,6 +58,15 @@ extern "C" __declspec(dllimport) char *getenv( const char *name );
 #include "GameClient/Shell.h"
 #include "GameClient/ShellHooks.h"
 #include "GameClient/KeyDefs.h"
+#include "GameNetwork/GameInfo.h"
+// Declare LANGameInfo::getName only: the Zero Hour inline reads the name at another
+// offset than retail's body (LANGameInfoGetName.cpp).
+#include "GameNetwork/LANPlayer.h"
+#define getName(arg) BFME_GETNAME_##arg
+#define BFME_GETNAME_ getName()
+#define BFME_GETNAME_void getName(void); UnicodeString getName_LocalView(void)
+#include "GameNetwork/LANGameInfo.h"
+#undef getName
 #include "GameClient/GameInfoWindow.h"
 #include "GameClient/GameWindowManager.h"
 #include "GameClient/GadgetListBox.h"

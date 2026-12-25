@@ -463,8 +463,22 @@ void ThingFactory::postProcessLoad()
 
 // The removed Zero Hour body was the only user here of the template assignment; this keeps
 // the out-of-line copies this file has rows for.
-// ?forceThingTemplateAssign@@YAXAAVThingTemplate@@ABV1@@Z absent-from-retail
-void forceThingTemplateAssign(ThingTemplate &to, const ThingTemplate &from)
+// ?forceThingFactoryMemberAssign@@YAXAAV?$vector@VArmorTemplateSet@@V?$allocator@VArmorTemplateSet@@@_STL@@@_STL@@AAV?$vector@VWeaponTemplateSet@@V?$allocator@VWeaponTemplateSet@@@_STL@@@2@AAV?$vector@VProductionPrerequisite@@V?$allocator@VProductionPrerequisite@@@_STL@@@2@AAV?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@2@AAVModuleInfo@@AAVAudioArray@@AAV?$map@VAsciiString@@VAudioEventRTS@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@VAudioEventRTS@@@_STL@@@4@@2@AAV?$map@VAsciiString@@PBVFXList@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@PBVFXList@@@_STL@@@4@@2@AAV?$SparseMatchFinder@VWeaponTemplateSet@@V?$BitFlags@$0BB@@@@@AAV?$SparseMatchFinder@VArmorTemplateSet@@V?$BitFlags@$0L@@@@@AAVUnicodeString@@@Z absent-from-retail
+void forceThingFactoryMemberAssign(ArmorTemplateSetVector &armor, WeaponTemplateSetVector &weapons,
+	std::vector<ProductionPrerequisite> &prereqs, std::vector<AsciiString> &names, ModuleInfo &modules, AudioArray &audio,
+	PerUnitSoundMap &sounds, PerUnitFXMap &fx,
+	SparseMatchFinder<WeaponTemplateSet, WeaponSetFlags> &weaponFinder,
+	SparseMatchFinder<ArmorTemplateSet, ArmorSetFlags> &armorFinder, UnicodeString &text)
 {
-	to = from;
+	armor = *(const ArmorTemplateSetVector *)(&armor + 1);
+	weapons = *(const WeaponTemplateSetVector *)(&weapons + 1);
+	prereqs = *(const std::vector<ProductionPrerequisite> *)(&prereqs + 1);
+	names = *(const std::vector<AsciiString> *)(&names + 1);
+	modules = *(const ModuleInfo *)(&modules + 1);
+	audio = *(const AudioArray *)(&audio + 1);
+	sounds = *(const PerUnitSoundMap *)(&sounds + 1);
+	fx = *(const PerUnitFXMap *)(&fx + 1);
+	weaponFinder = *(const SparseMatchFinder<WeaponTemplateSet, WeaponSetFlags> *)(&weaponFinder + 1);
+	armorFinder = *(const SparseMatchFinder<ArmorTemplateSet, ArmorSetFlags> *)(&armorFinder + 1);
+	text = *(const UnicodeString *)(&text + 1);
 }

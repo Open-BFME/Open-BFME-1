@@ -30,4 +30,14 @@ public:
 
 typedef std::map<long, LadderPref> LadderPrefMap;
 
+// Owned by stlport_rb_tree_long_ladderpref_insert.cpp (retail 0x000AAD50).
+namespace _STL
+{
+typedef pair<const long, LadderPref> LadderPrefPair_LocalView;
+typedef _Rb_tree<long, LadderPrefPair_LocalView, _Select1st<LadderPrefPair_LocalView>, less<long>,
+	allocator<LadderPrefPair_LocalView> > LadderPrefTree_LocalView;
+template <> LadderPrefTree_LocalView::iterator LadderPrefTree_LocalView::_M_insert(
+	_Rb_tree_node_base *, _Rb_tree_node_base *, const LadderPrefPair_LocalView &, _Rb_tree_node_base *);
+}
+
 template LadderPref &LadderPrefMap::operator[](const long &key);

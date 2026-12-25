@@ -85,7 +85,11 @@ public:
 
 #define DEFINE_VETERANCY_NAMES				// for TheVeterancyNames[]
 
+// The assignment is defined in CrateTemplateAssign.cpp; the header leaves it
+// implicit, so declare it next to the first plain member.
+#define m_creationChance m_creationChance; CrateTemplate &operator=( const CrateTemplate &that )
 #include "GameLogic/CrateSystem.h"
+#undef m_creationChance
 #include "Common/BitFlagsIO.h"
 
 CrateSystem *TheCrateSystem = NULL;
@@ -252,6 +256,9 @@ CrateTemplate *CrateSystem::newCrateTemplate( AsciiString name )
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/System/CrateSystem_friend_findCrateTemplate.cpp
 // ?findCrateTemplate@CrateSystem@@QBEPBVCrateTemplate@@VAsciiString@@@Z: retail body 0x00379440 lives in game/GameEngine/Source/GameLogic/System/CrateSystem_friend_findCrateTemplate.cpp; the Zero Hour body here was a second strong definition.
 // The removed body was the only emitter of these inline rows; keep them emitted.
+// ?forceCrateSystemCreationEntryListAssign@@YAPAXXZ absent-from-retail
+void *forceCrateSystemCreationEntryListAssign() { crateCreationEntryList &(crateCreationEntryList::*f)(const crateCreationEntryList &) = &crateCreationEntryList::operator=; return *(void **)&f; }
+
 // ?forceCrateSystemCrateTemplateGetName@@YAPAXXZ absent-from-retail
 void *forceCrateSystemCrateTemplateGetName() { AsciiString (CrateTemplate::*f)(void) = &CrateTemplate::getName; return *(void **)&f; }
 // ?forceCrateSystemOverrideCast@@YAPAXXZ absent-from-retail

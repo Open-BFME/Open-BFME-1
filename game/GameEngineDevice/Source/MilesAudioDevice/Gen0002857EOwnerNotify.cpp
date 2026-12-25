@@ -7,6 +7,8 @@
 // cl: /O2 /EHsc /DNDEBUG /DWIN32 /D_WINDOWS /MD /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/stringinline
 // stlport
 
+// Built with STLport exceptions off: retail inlines the node creation.
+#define _STLP_NO_EXCEPTIONS 1
 #include "StringInline.h"
 #include <set>
 #include "../../../GameEngine/Include/Common/ScalarTypes.h"

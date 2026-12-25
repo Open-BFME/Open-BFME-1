@@ -91,7 +91,7 @@ class FXListStore { public: const FXList *findFXList(const char *) const; };
 extern FXListStore *TheFXListStore;
 class UpgradeCenter { public: const UpgradeTemplate *findUpgrade(const AsciiString &) const; };
 extern UpgradeCenter *TheUpgradeCenter;
-class ControlBar { public: void markUIDirty() { m_uiDirty = true; } char m_unmodelled_00[0x24]; bool m_uiDirty; };
+class ControlBar { public: void markUIDirty_LocalView() { m_uiDirty = true; } char m_unmodelled_00[0x24]; bool m_uiDirty; };
 extern ControlBar *TheControlBar;
 class ExperienceLevelSystem { public: void gainLevels(Object *, int, bool); };
 extern ExperienceLevelSystem *TheExperienceLevelSystem;
@@ -718,7 +718,7 @@ UpdateSleepTime ProductionUpdate::update()
 					AsciiString name = ((Rva0029C440 *)selectedTemplate)->rva0029C440( i );
 					if( TheUpgradeCenter->findUpgrade( name ) == upgrade )
 					{
-						TheControlBar->markUIDirty();
+						TheControlBar->markUIDirty_LocalView();
 						break;
 					}
 				}

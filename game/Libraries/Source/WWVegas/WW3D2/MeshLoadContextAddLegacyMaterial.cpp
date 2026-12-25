@@ -115,6 +115,10 @@ public:
     bool operator!=(const BfmeHandleCX &other) const { return p != other.p; }
 };
 
+// Owned by VectorClassBfmeHandleCXResize.cpp.
+template <> bool VectorClass<BfmeHandleCX>::Resize(int newsize, BfmeHandleCX const *array);
+template <> void VectorClass<BfmeHandleCX>::Clear(void);
+
 // The texture getter's ledger name gives its four-byte owning result its own
 // type; the layout is the same pointer.
 class BFMEWaterTrackTextureHandle {

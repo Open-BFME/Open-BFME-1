@@ -71,13 +71,15 @@ class ThingTemplate : public Overridable
 };
 
 typedef std::map<const ThingTemplate *, Int> AttackPriorityMap;
-typedef _STL::pair<const ThingTemplate * const, Int> AttackPriorityValue;
-typedef _STL::_Rb_tree<const ThingTemplate *, AttackPriorityValue,
-	_STL::_Select1st<AttackPriorityValue>, _STL::less<const ThingTemplate *>,
-	_STL::allocator<AttackPriorityValue> > AttackPriorityTree;
+// Retail emitted several copies of the map subscript. This comparator names the
+// copy called here (0x000EA510, defined in zhstl_007.cpp); the code is the same.
+struct Gen_lt_000ea510 : public _STL::less<const ThingTemplate *> {};
+typedef std::map<const ThingTemplate *, Int, Gen_lt_000ea510> AttackPrioritySubscriptMap;
 namespace _STL
 {
-template <> AttackPriorityTree::~_Rb_tree();
+// Declared only: both bodies live in other files.
+template <> AttackPriorityMap::map();
+template <> Int &AttackPrioritySubscriptMap::operator[](const ThingTemplate *const &key);
 }
 
 class AttackPriorityInfo
@@ -103,6 +105,6 @@ void AttackPriorityInfo::setPriority(const ThingTemplate *thing, Int priority)
 		Overridable *self = (Overridable *)thing;
 		const void *key = self->m_nextOverride != 0 ?
 			(const void *)self->m_nextOverride->getFinalOverride() : (const void *)self;
-		(*m_priorityMap)[(const ThingTemplate *)key] = priority;
+		(*reinterpret_cast<AttackPrioritySubscriptMap *>(m_priorityMap))[(const ThingTemplate *)key] = priority;
 	}
 }

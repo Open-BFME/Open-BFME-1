@@ -38,13 +38,19 @@ struct BfmeRva44E60Input
 struct BfmeRva44E60Record
 {
 	BfmeRva44E60Record( void );
-	BfmeRva44E60Record( const BfmeRva44E60Record &other );
 
 	Int m_value;
 	Real m_first;
 	Real m_second;
 	Real m_third;
 };
+
+// Retail calls this copy out of line and copies the four fields without a frame.
+template<> inline __declspec(noinline) void _STL::_Construct( BfmeRva44E60Record *place, const BfmeRva44E60Record &value )
+{
+	if( place != 0 )
+		*place = value;
+}
 
 // landed: game/GameEngine/Source/GameLogic/Object/Contain/Rva002459D0HordeMemberAdd.cpp
 class Rva00244A80Element

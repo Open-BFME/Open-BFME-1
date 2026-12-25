@@ -40,6 +40,12 @@
 #include "GameLogic/Module/GrantUpgradeCreate.h"
 #include "GameLogic/Object.h"
 
+// The parser is defined in BitFlagsParseFromINI.cpp.
+template<> void BitFlags<OBJECT_STATUS_COUNT>::parseFromINI( INI *ini, void *instance, void *store, const void *userData );
+
+// ?forceGrantUpgradeCreateStatusSet@@YAPAXXZ absent-from-retail
+void *forceGrantUpgradeCreateStatusSet() { _STL::bitset<OBJECT_STATUS_COUNT> &(_STL::bitset<OBJECT_STATUS_COUNT>::*f)( size_t, int ) = &_STL::bitset<OBJECT_STATUS_COUNT>::_Unchecked_set; return *(void **)&f; }
+
 // BFME tests ExemptStatus / object status with Generals-style ObjectStatusBits
 // masks (UNDER_CONSTRUCTION = 1<<2), not ZH BitFlags indices.
 enum

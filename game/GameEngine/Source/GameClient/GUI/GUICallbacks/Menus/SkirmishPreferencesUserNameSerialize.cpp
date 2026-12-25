@@ -84,10 +84,7 @@ public:
 		return data ? data->m_text : (const WideChar *)((const char *)&BFMEEmptyUnicodeString);
 	}
 
-	void concat(const WideChar *text, int length)
-	{
-		StringBase<WideChar>::concat(text, length);
-	}
+	using StringBase<WideChar>::concat;
 };
 
 AsciiString UnicodeStringToQuotedPrintable(UnicodeString original);
