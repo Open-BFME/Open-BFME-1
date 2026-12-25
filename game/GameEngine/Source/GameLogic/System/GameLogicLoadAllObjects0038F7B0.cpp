@@ -5,6 +5,10 @@
 // ?createBridgeObjectsRva003916F0@GameLogic@@QAEX_N@Z
 // Retail 0x003916F0..0x00391944 (596 bytes, ret 4): the bridge-object phase of
 // GameLogic::startNewGame (ILT 0x0002835D), which passes its vector to 0x0038F7B0.
+// Load-bearing: VC7.1 orders two stack reloads in startNewGame (+0x131b, edi/ebx) by
+// the number of front-end symbols ahead of it. The compare() of d47d2ffd34 in
+// ascii_string.h flipped them; this declaration restores retail's order.
+class LivingWorldRegion;
 #include <math.h>
 #include <string.h>
 #define __PLACEMENT_VEC_NEW_INLINE  // always.h defines array placement-new itself
