@@ -57,7 +57,8 @@ public:
 
 class AptValue;
 
-extern Rva00896AF0Tracker *g_bfmeTracker4310;
+// Retail 0x013377F8, the tracker singleton (data_rows.csv).
+Rva00896AF0Tracker *g_bfmeTracker4310 = 0;
 extern AptValue *g_bfmeFallbackDB;
 extern void bfmeResetEVF(void *context, BfmeStrVKI *text);
 
