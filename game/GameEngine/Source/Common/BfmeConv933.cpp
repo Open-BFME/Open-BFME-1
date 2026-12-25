@@ -108,19 +108,19 @@ public:
 	void bfmeGo933D(void *a);
 };
 
-// retail 0x0024C530 (the body ILT 0x0000A862 forwards to): the destructor the
-// flag at +0x152 guards, reached through an explicit destructor call.
-class __declspec(novtable) HordeTransportContain
+// The die callback calls ILT 0x0000A862, which leads to the matched
+// rider-launch body. See 0024c530-address-derived-owner.md.
+class Rva0024C530Owner
 {
 public:
-	virtual ~HordeTransportContain();
+	void rva0024C530();
 };
 
 void BfmeThing933D::bfmeGo933D(void *a)
 {
 	BfmeA933D *p = *(BfmeA933D **)((char *)this - 0x24);
 	if (p->m_bfmeFlag)
-		((HordeTransportContain *)((char *)this - 0x28))->HordeTransportContain::~HordeTransportContain();
+		((Rva0024C530Owner *)((char *)this - 0x28))->rva0024C530();
 }
 
 struct BfmeVec933F

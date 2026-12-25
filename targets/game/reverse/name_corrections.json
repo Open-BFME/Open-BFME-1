@@ -25380,5 +25380,15 @@
   "after_sha256": "89b551bc43c0dee492907f151645a2c678e65b1692f31fcb300adbaf7e749a01",
   "evidence": "targets/game/reverse/identity_evidence/0x008b2f50_this_ebx_tie.md",
   "reason": "line pairing only: the address labels became the names of the matched callbacks 0x008B2DB0 to 0x008B2DE0"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeConv933.cpp",
+  "new_path": "game/GameEngine/Source/Common/BfmeConv933.cpp",
+  "old_name": "HordeTransportContain",
+  "new_name": "Rva0024C530Owner",
+  "before_sha256": "51f6517a328d49a67547cd17431859662d23db362f03374143af080b10e44723",
+  "after_sha256": "f7641e3ccdd50866577c51dc5183e2855c9b1005691da537d651b8d08a9f10c5",
+  "evidence": "targets/game/reverse/identity_evidence/0024c530-address-derived-owner.md",
+  "reason": "The die callback at 0x0024CEE0 still belongs to HordeTransportContain. Its call through ILT 0x0000A862 reaches the 820-byte bone-force body at 0x0024C530. The old destructor declaration contradicts that body and the recorded ILT evidence."
  }
 ]
