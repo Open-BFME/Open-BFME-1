@@ -5,10 +5,15 @@
 // through ILT 0x0000B1D6.  The wrapped destructor is the empty derived
 // destructor over SpecialPowerModuleData.
 
+// Selects the constructors that only make this unit emit the vftable. A copy
+// constructor would emit a non-retail body under a name other units share.
+struct SpecialPowerViewTag {};
+
 class __declspec(novtable) SpecialPowerModuleData
 {
 public:
 	virtual ~SpecialPowerModuleData();
+	__forceinline SpecialPowerModuleData(SpecialPowerViewTag) {}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0004770d@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was matched against,
 	// so bind it there.
@@ -20,7 +25,9 @@ private:
 
 class FreezingRainSpecialPowerModuleData : public SpecialPowerModuleData
 {
-	friend void forceFreezingRainSpecialPowerModuleDataDeletingDestructorCopy(const FreezingRainSpecialPowerModuleData &that);
+public:
+	__forceinline FreezingRainSpecialPowerModuleData(SpecialPowerViewTag tag) : SpecialPowerModuleData(tag) {}
+	friend void forceFreezingRainSpecialPowerModuleDataDeletingDestructorCopy(SpecialPowerViewTag tag);
 public:
 	__declspec(noinline) virtual ~FreezingRainSpecialPowerModuleData();
 
@@ -29,9 +36,8 @@ private:
 	unsigned int m_weatherType;
 };
 
-// ~FreezingRainSpecialPowerModuleData is matched out of line (SpecialPowerModuleDataDestructorThunk.cpp). The implicit copy constructor (no
-// retail twin) emits the vftable and with it ??_G without a second destructor body.
-void forceFreezingRainSpecialPowerModuleDataDeletingDestructorCopy(const FreezingRainSpecialPowerModuleData &that)
+// ~FreezingRainSpecialPowerModuleData is matched out of line (SpecialPowerModuleDataDestructorThunk.cpp). The tag constructor emits the vftable and with it ??_G without a second destructor body.
+void forceFreezingRainSpecialPowerModuleDataDeletingDestructorCopy(SpecialPowerViewTag tag)
 {
-	FreezingRainSpecialPowerModuleData value(that);
+	FreezingRainSpecialPowerModuleData value(tag);
 }

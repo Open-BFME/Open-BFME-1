@@ -11,19 +11,25 @@
 // shape VC7.1 gives an implicit virtual destructor; both ILTs are
 // ilt_oracle CONFIRMED exact.
 
+// Selects the constructors that only make this unit emit the vftable. A copy
+// constructor would emit a non-retail body under a name other units share.
+struct SpecialPowerViewTag {};
+
 class __declspec(novtable) SpecialPowerModuleData
 {
 public:
 	virtual ~SpecialPowerModuleData();
+	__forceinline SpecialPowerModuleData(SpecialPowerViewTag) {}
 };
 
 class ScavengerSpecialPowerModuleData : public SpecialPowerModuleData
 {
+public:
+	__forceinline ScavengerSpecialPowerModuleData(SpecialPowerViewTag tag) : SpecialPowerModuleData(tag) {}
 };
 
-// The implicit copy constructor (no retail twin) emits the vftable and with
-// it ??_G without a second, non-retail copy of the default constructor.
-void forceScavengerSpecialPowerModuleDataDeletingDestructor(const ScavengerSpecialPowerModuleData &that)
+// The tag constructor emits the vftable and with it ??_G.
+void forceScavengerSpecialPowerModuleDataDeletingDestructor(SpecialPowerViewTag tag)
 {
-	ScavengerSpecialPowerModuleData value(that);
+	ScavengerSpecialPowerModuleData value(tag);
 }

@@ -11,19 +11,25 @@
 // shape VC7.1 gives an implicit virtual destructor; both ILTs are
 // ilt_oracle CONFIRMED exact.
 
+// Selects the constructors that only make this unit emit the vftable. A copy
+// constructor would emit a non-retail body under a name other units share.
+struct SpecialPowerViewTag {};
+
 class __declspec(novtable) SpecialPowerModuleData
 {
 public:
 	virtual ~SpecialPowerModuleData();
+	__forceinline SpecialPowerModuleData(SpecialPowerViewTag) {}
 };
 
 class SplitHordeSpecialPowerModuleData : public SpecialPowerModuleData
 {
+public:
+	__forceinline SplitHordeSpecialPowerModuleData(SpecialPowerViewTag tag) : SpecialPowerModuleData(tag) {}
 };
 
-// The implicit copy constructor (no retail twin) emits the vftable and with
-// it ??_G without a second, non-retail copy of the default constructor.
-void forceSplitHordeSpecialPowerModuleDataDeletingDestructor(const SplitHordeSpecialPowerModuleData &that)
+// The tag constructor emits the vftable and with it ??_G.
+void forceSplitHordeSpecialPowerModuleDataDeletingDestructor(SpecialPowerViewTag tag)
 {
-	SplitHordeSpecialPowerModuleData value(that);
+	SplitHordeSpecialPowerModuleData value(tag);
 }
