@@ -43,11 +43,11 @@ class OCLSpecialPower;
 
 // Polymorphic so the derived override below shares its vptr at +0 and the
 // direct base call takes `this` unadjusted.
-class SpecialPowerModuleInterface
+class SpecialPowerModule
 {
 public:
 	virtual void slot00();
-	void doSpecialPowerAtLocation( const Coord3D *loc, unsigned int commandOptions );
+	virtual void doSpecialPowerAtLocation( const Coord3D *loc, unsigned int commandOptions );
 };
 
 class ObjectCreationList
@@ -58,7 +58,7 @@ class ObjectCreationList
 		const Coord3D *secondary, float angle, unsigned int lifetimeFrames ) const;
 };
 
-class OCLSpecialPower : public SpecialPowerModuleInterface
+class OCLSpecialPower : public SpecialPowerModule
 {
 public:
 	virtual void doSpecialPower( unsigned int commandOptions );
@@ -74,7 +74,7 @@ void OCLSpecialPower::doSpecialPower( unsigned int commandOptions )
 		triple.m_x = owner->m_x;
 		triple.m_y = owner->m_y;
 		triple.m_z = owner->m_z;
-		doSpecialPowerAtLocation( (const Coord3D *)&triple, commandOptions );
+		SpecialPowerModule::doSpecialPowerAtLocation( (const Coord3D *)&triple, commandOptions );
 		const ObjectCreationList *ocl =
 			((const OCLSpecialPower *)( (char *)this - 0x10 ))->findOCL();
 		if ( ocl != 0 )

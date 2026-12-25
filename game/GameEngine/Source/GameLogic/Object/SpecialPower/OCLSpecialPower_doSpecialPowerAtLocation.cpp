@@ -145,14 +145,14 @@ struct OCLSpecialPowerData
 	std::vector<AsciiString> m_upgrades;
 };
 
-class SpecialPowerModuleInterface
+class SpecialPowerModule
 {
 public:
 	virtual void slot00();
-	void doSpecialPowerAtLocation(const Coord3D *loc, unsigned int commandOptions);
+	virtual void doSpecialPowerAtLocation(const Coord3D *loc, unsigned int commandOptions);
 };
 
-class OCLSpecialPower : public SpecialPowerModuleInterface
+class OCLSpecialPower : public SpecialPowerModule
 {
 public:
 	virtual void doSpecialPowerAtLocation(const Coord3D *loc, unsigned int commandOptions);
@@ -175,7 +175,7 @@ void OCLSpecialPower::doSpecialPowerAtLocation(const Coord3D *loc, unsigned int 
 		return;
 
 	// call the base class action cause we are *EXTENDING* functionality
-	SpecialPowerModuleInterface::doSpecialPowerAtLocation(loc, commandOptions);
+	SpecialPowerModule::doSpecialPowerAtLocation(loc, commandOptions);
 
 	const ObjectCreationList *ocl = ((const OCLSpecialPower *)((char *)this - 0x10))->findOCL();
 
