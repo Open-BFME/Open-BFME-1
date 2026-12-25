@@ -39526,3 +39526,8 @@ Gen_listmd_008c3e50,0x008C3E50,"gen-shim scaffold placeholder superseded by the 
 ??1StopSpecialPowerModuleData@@UAE@XZ,0x002693E0,false name of the constructor at 0x002693E0: targets/game/reverse/identity_evidence/002693e0-specialpowermodule-constructor.md
 ??1DarknessSpecialPowerModuleData@@UAE@XZ,0x002693E0,claim superseded by the gate-required claim for ??0SpecialPowerModule@@QAE@PAVThing@@PBVModuleData@@@Z at 0x002693E0/426B from game/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule_ctor.cpp. The prior claim at 0x002693E0/426B from game/GameEngine/Source/GameLogic/Object/SpecialPower/DarknessSpecialPowerModuleDataDestructorThunk.cpp was retired.
 ?d_00b028a4@@YAXXZ,0x00B028A4,"gen-dump scaffold placeholder superseded by the real identity of these bytes: __EH_prolog, a gate-required claim from inputs/toolchains/vs2003/Program Files/Microsoft Visual Studio .NET 2003/Vc7/lib/msvcrt.lib over the same 31-byte range. The game/gen_asm/d_00aa0d0d.asm scaffold reproduces those bytes but carries no identity."
+?j_0050dca6@@YAXXZ,0x0050DCA6,jump at +6 of the 11-byte adjustor thunk at 0x0050DCA0
+?j_00519b96@@YAXXZ,0x00519B96,jump at +6 of the 11-byte adjustor thunk at 0x00519B90
+?j_0055ccd6@@YAXXZ,0x0055CCD6,jump at +6 of the 11-byte adjustor thunk at 0x0055CCD0
+?j_009ef920@@YAXXZ,0x009EF920,tail jump at +0x20 of deque push_back at 0x009EF900
+?insert_unique@?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@UPristineBon,0x00024ADC,eighteen separate jump table entries claimed as one emitted 90-byte body under a truncated name; the real body is at 0x00768710 and callers reach it through the first entry

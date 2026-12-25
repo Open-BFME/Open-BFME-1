@@ -237,12 +237,37 @@ name,address,notes
 ??1?$_Rb_tree@IU?$pair@$$CBIURva009EDBE0Value@@@_STL@@U?$_Select1st@U?$pair@$$CBIURva009EDBE0Value@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIURva009EDBE0Value@@@_STL@@@2@@_STL@@QAE@XZ,0x009EE070,folded tree destructor of the pending multimap; called at 0x009F0B99 in 0x009EFF50
 ??1?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@3@@_STL@@QAE@XZ,0x004491D0,InGameUI destructor 0x0044AE70 call for the +0x77C member map (ZH NamedTimerMap); ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
 ??1AttackPriorityInfo@@UAE@XZ,0x000268F5,ILT of 0x0034E2E0 (ledger ??1Rva0034C5E0); ScriptEngine::~ScriptEngine pushes it for the 0x100-element array at +0x1607C
+??1Rva009CAAC0Pair@@QAE@XZ,0x009CA8A0,address-derived view of the pair destructor; called at 0x009CAAC4
+??_EBfmeAptScreenLanLobby@@UAEPAXI@Z,0x000267B0,weak alias of the scalar deleting dtor ??_G at this address; target of the adjustor thunk at 0x00519B90
+??_EBfmeAptScreenOnlineShell@@UAEPAXI@Z,0x00032B55,weak alias of the scalar deleting dtor ??_G at this address; target of the adjustor thunk at 0x0055CCD0
+??_ENamedPivotMapClass@@UAEPAXI@Z,0x00974EF0,weak alias of the scalar deleting dtor ??_G at this address; target of the adjustor thunk at 0x00974ED0
 ?_M_advance@?$_Deque_iterator_base@PAVRva009EF0D0Element@@@_STL@@QAEXH@Z,0x009ED4A0,folded with the int deque iterator; called at 0x009F0234 in 0x009EFF50
 ?_M_deallocate_block@?$_String_base@GV?$allocator@G@_STL@@@_STL@@QAEXXZ,0x004D4B90,ILT confirmed exact; complete 43-byte body releases the wide block through delete above 128 bytes else node deallocate
+?b_000ca940@@YAXXZ,0x000CA940,gen-thunk body
+?b_000ceb40@@YAXXZ,0x000CEB40,gen-thunk body
+?b_000dfa70@@YAXXZ,0x000DFA70,gen-thunk body
+?b_001333b0@@YAXXZ,0x001333B0,gen-thunk body
+?b_001dd590@@YAXXZ,0x001DD590,gen-thunk body
+?b_00220380@@YAXXZ,0x00220380,gen-thunk body
+?b_0028c410@@YAXXZ,0x0028C410,gen-thunk body
+?b_0029c1c0@@YAXXZ,0x0029C1C0,gen-thunk body
+?b_0029c520@@YAXXZ,0x0029C520,gen-thunk body
+?b_00337700@@YAXXZ,0x00337700,gen-thunk body
+?b_004092a0@@YAXXZ,0x004092A0,gen-thunk body
+?b_00585060@@YAXXZ,0x00585060,gen-thunk body
+?b_0060def0@@YAXXZ,0x0060DEF0,gen-thunk body
+?b_006813f0@@YAXXZ,0x006813F0,gen-thunk body
+?b_006bf600@@YAXXZ,0x006BF600,gen-thunk body
+?b_00744520@@YAXXZ,0x00744520,gen-thunk body
+?b_00768710@@YAXXZ,0x00768710,gen-thunk body
 ?Rva001752A0@@YA_NPAVCoord3D@@PAVObject@@1@Z,0x001752A0,abi-view=?Rva001752A0@@YA_NPAUCoord3D@@PAVObject@@1@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
 ?adjustToPossibleDestination@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@PAVCoord3D@@@Z,0x003EAC80,abi-view=?adjustToPossibleDestination@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@PAUCoord3D@@@Z;Coord3D class-tag ABI view; AIAttackMeleeHordeApproachTargetState::computePath 0x00182F70 calls it from a class Coord3D view
 ?clearFloatingText@InGameUI@@IAEXXZ,0x0043F400,InGameUI destructor 0x0044AE70 call for the ZH destructor order call after delete[] m_placeIcon; ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
 ?clearWorldAnimations@InGameUI@@IAEXXZ,0x0043F5D0,InGameUI destructor 0x0044AE70 call for the ZH destructor order call after clearFloatingText; ilt_oracle checked; evidence=identity_evidence/0x0044ae70-ingameui-dtor-callees.md
+?handle@Rva0050DCA0@@UAEXXZ,0x000105A5,address-derived override reached by the adjustor thunk at the same address-derived name; target read from the REL32 in the thunk
+?handle@Rva00956CF0@@UAEXXZ,0x00956D10,address-derived override reached by the adjustor thunk at the same address-derived name; target read from the REL32 in the thunk
+?handle@Rva00957810@@UAEXXZ,0x00957820,address-derived override reached by the adjustor thunk at the same address-derived name; target read from the REL32 in the thunk
+?handle@Rva00957B80@@UAEXXZ,0x00957B90,address-derived override reached by the adjustor thunk at the same address-derived name; target read from the REL32 in the thunk
 ?j_00007ed7@@YAXPAXPBX@Z,0x00007ED7,self-addressed caller view of the ILT to 0x00235CD0 (value copy the 0x0023B4D0 _M_insert reaches); replaces the ilt_oracle-contradicted _Construct<pair<const int Rva0023B5B0Value>> pin;model=claude-opus-5-5
 ??$_Construct@U?$pair@$$CBHURva00372570Value@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBHURva00372570Value@@@0@ABU10@@Z,0x00031F1B,Open-BFME5 the value _Construct the tree _M_insert at 0x00370BF0 reaches
 ??$_Construct@U?$pair@$$CBHURva00375F30Value@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBHURva00375F30Value@@@0@ABU10@@Z,0x0001F00A,Open-BFME5 the value _Construct the tree _M_insert at 0x003754B0 reaches
