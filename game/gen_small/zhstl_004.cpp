@@ -46,6 +46,8 @@ template class _STL::_Vector_base<AsciiString, _STL::allocator<AsciiString> >;
 // differ from retail and are linked first.
 template Coord3D *_STL::vector<Coord3D>::erase(Coord3D *, Coord3D *);
 template void _STL::vector<Coord3D>::clear();
+// Not rowed here; this is the retail-equal copy that the link picks first.
+template void _STL::vector<EvaSideSounds>::_M_clear();
 template class _STL::_Rb_tree_base<_STL::pair<const AsciiString, HotKey >, _STL::allocator<_STL::pair<const AsciiString, HotKey > > >;
 template class _STL::map<Int, MultiplayerColorDefinition>;
 template class _STL::list<SpecialPowerReadyTimerType>;
