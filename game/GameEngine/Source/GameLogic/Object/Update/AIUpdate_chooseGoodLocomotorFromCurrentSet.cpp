@@ -50,18 +50,13 @@ class Object
 {
 public:
 	Int getLayer() const;
+	AIGroup *getGroup();
 
 	const Coord3D *getPosition() const
 	{
 		return reinterpret_cast<const Coord3D *>(
 			reinterpret_cast<const char *>(this) + 0x38);
 	}
-};
-
-class T_000382c1
-{
-public:
-	void m();
 };
 
 class AIUpdateInterface
@@ -97,16 +92,10 @@ void AIUpdateInterface::chooseGoodLocomotorFromCurrentSet()
 
 	if (previous != m_curLocomotor)
 	{
-		typedef AIGroup *(T_000382c1::*GroupCall)();
-		union
-		{
-			void (T_000382c1::*address)();
-			GroupCall member;
-		} route = { &T_000382c1::m };
-		AIGroup *group = (reinterpret_cast<T_000382c1 *>(m_object)->*route.member)();
+		AIGroup *group = m_object->getGroup();
 		if (group)
 		{
-			group = (reinterpret_cast<T_000382c1 *>(m_object)->*route.member)();
+			group = m_object->getGroup();
 			reinterpret_cast<unsigned char *>(group)[0x10] = 1;
 		}
 
