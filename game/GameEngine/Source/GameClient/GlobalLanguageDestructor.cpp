@@ -49,7 +49,7 @@ struct FontDesc
 
 struct BfmeFontEntry
 {
-	void *unmodelled;
+	AsciiString sourcePath;
 	AsciiString value;
 };
 

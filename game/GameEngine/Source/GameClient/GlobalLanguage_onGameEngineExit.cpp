@@ -83,7 +83,7 @@ private:
 
 struct BfmeFontEntry
 {
-	void *unmodelled;
+	AsciiString sourcePath;
 	AsciiString value;
 };
 
