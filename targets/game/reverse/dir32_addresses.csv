@@ -13397,8 +13397,6 @@ _bfmeOffEAA,0x01109918
 _bfmeOffEAB,0x01105E70
 _bfmeOnEAA,0x01109920
 _bfmeOnEAB,0x01105E6C
-_bfmeRetailCritterDesyncFlag,0x012F0239
-_bfmeRetailCritterDesyncSink,0x012ED4FC
 _bfmeStrAEYC,0x01076C18
 _bfmeStrBEYC,0x01076C14
 _bfmeStrDWK,0x010BBAA8

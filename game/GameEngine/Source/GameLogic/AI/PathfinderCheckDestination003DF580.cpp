@@ -15,7 +15,7 @@
 // The override walker has a visible body, as in retail's pathfinder TU, so the
 // trace flag and sink stay in registers across it. The "BEGIN cell iteration"
 // trace reads the sink again for the call instead of reusing the tested value;
-// naming that read bfmeRetailCritterDesyncSink (the same global) reproduces it.
+// a volatile read of the same global reproduces it.
 #include "../../../Include/Common/ScalarTypes.h"
 typedef unsigned int ObjectID;
 
@@ -37,7 +37,6 @@ enum Relationship { ENEMIES = 0, NEUTRAL = 1, ALLIES = 2 };
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 extern bool Glo012F0239;
-extern "C" void *bfmeRetailCritterDesyncSink;
 extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *, const char *, ...);
 
 #define CHECKDEST_LOG(args) \
@@ -291,7 +290,7 @@ inline __declspec(noinline) Bool Pathfinder::rva003DF580(const Object *obj, Int 
 	}
 	*allyGoalCount = 0;
 
-	CHECKDEST_LOG(((CRCParameterCheck *)bfmeRetailCritterDesyncSink,
+	CHECKDEST_LOG((*(CRCParameterCheck *volatile *)&TheCRCParameterCheck,
 		"          BEGIN cell iteration (deep innards), i from %d to %d, j from %d to %d",
 		cellX - iRadius, cellX + numCellsAbove, cellY - iRadius, cellY + numCellsAbove));
 

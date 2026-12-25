@@ -40,12 +40,13 @@ class PathfindCell;
 class PathfindCellInfo;
 
 extern "C" void __cdecl bfmeRetailCritterDesyncLog(void *, const char *, ...);
-extern "C" bool bfmeRetailCritterDesyncFlag;
-extern "C" void *bfmeRetailCritterDesyncSink;
+extern bool Glo012F0239;
+class CRCParameterCheck;
+extern CRCParameterCheck *TheCRCParameterCheck;
 static unsigned g_rva012F1060;
 extern PathfindCellInfo *g_bfmePathfindFreeList;
 
-#define TRACE(msg) if (bfmeRetailCritterDesyncFlag && bfmeRetailCritterDesyncSink) bfmeRetailCritterDesyncLog(bfmeRetailCritterDesyncSink, "CritterDesync:    Pathfinder::InternalFindPath() " msg)
+#define TRACE(msg) if (Glo012F0239 && TheCRCParameterCheck) bfmeRetailCritterDesyncLog(TheCRCParameterCheck, "CritterDesync:    Pathfinder::InternalFindPath() " msg)
 
 extern void j_00042a37();
 
@@ -365,8 +366,8 @@ inline __declspec(noinline) PathfindCell *Pathfinder::getClippedCell(PathfindLay
 
 Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet, const Coord3D *from, const Coord3D *rawTo)
 {
-    if (bfmeRetailCritterDesyncSink)
-        bfmeRetailCritterDesyncLog(bfmeRetailCritterDesyncSink, "CritterDesync:    Pathfinder::InternalFindPath() called");
+    if (TheCRCParameterCheck)
+        bfmeRetailCritterDesyncLog(TheCRCParameterCheck, "CritterDesync:    Pathfinder::InternalFindPath() called");
     g_rva012F1060 = 0;
     Bool centerInCell = true;
     int radius = 0;
@@ -457,8 +458,8 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
             Path *path = buildActualPath(obj, locomotorSet.getValidSurfaces(), from, goalCell, centerInCell, false);
             goalCell->rva003F6F10();
             rva003D5FC0();
-            if (bfmeRetailCritterDesyncFlag && bfmeRetailCritterDesyncSink)
-                bfmeRetailCritterDesyncLog(bfmeRetailCritterDesyncSink, "CritterDesync:    Pathfinder::InternalFindPath() 12 return %s", path ? "VALID" : "NULL");
+            if (Glo012F0239 && TheCRCParameterCheck)
+                bfmeRetailCritterDesyncLog(TheCRCParameterCheck, "CritterDesync:    Pathfinder::InternalFindPath() 12 return %s", path ? "VALID" : "NULL");
             return path;
         }
     }
@@ -531,8 +532,8 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
             Path *path = buildActualPath(obj, locomotorSet.getValidSurfaces(), from, goalCell, centerInCell, false);
             parentCell->rva003F6F10();
             rva003D5FC0();
-            if (bfmeRetailCritterDesyncFlag && bfmeRetailCritterDesyncSink)
-                bfmeRetailCritterDesyncLog(bfmeRetailCritterDesyncSink, "CritterDesync:    Pathfinder::InternalFindPath() 19 return %s", path ? "VALID" : "NULL");
+            if (Glo012F0239 && TheCRCParameterCheck)
+                bfmeRetailCritterDesyncLog(TheCRCParameterCheck, "CritterDesync:    Pathfinder::InternalFindPath() 19 return %s", path ? "VALID" : "NULL");
             return path;
         }
         parentCell->rva003F6C30(&m_closedList);
