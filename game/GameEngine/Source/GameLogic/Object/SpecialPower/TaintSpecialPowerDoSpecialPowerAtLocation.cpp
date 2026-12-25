@@ -19,10 +19,11 @@
 
 class Coord3D;
 
-class SpecialPowerModuleInterface
+// Seen from the interface sub-object: slot 13 is the base class's own body.
+class SpecialPowerModule
 {
 public:
-	void doSpecialPowerAtLocation(const Coord3D *loc, UnsignedInt commandOptions);
+	virtual void doSpecialPowerAtLocation(const Coord3D *loc, UnsignedInt commandOptions);
 };
 
 struct TaintNameString
@@ -69,6 +70,6 @@ void TaintSpecialPowerInterface::doSpecialPowerAtLocation(const Coord3D *loc, Un
 		return;
 	if (name->m_data[2] == 0)
 		return;
-	((SpecialPowerModuleInterface *)this)->doSpecialPowerAtLocation(loc, commandOptions);
+	((SpecialPowerModule *)this)->SpecialPowerModule::doSpecialPowerAtLocation(loc, commandOptions);
 	taintSpecialPower(this)->after(loc);
 }
