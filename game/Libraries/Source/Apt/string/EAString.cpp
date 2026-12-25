@@ -28,15 +28,15 @@ extern EAStringData g_emptyStringData;
 extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
 
 template <typename T>
-class StringBase
+class EAStringViewBase
 {
 protected:
 	EAStringData *data;
 
-	StringBase() {}
-	StringBase(const StringBase &other) : data(other.data) { ++data->refCount; }
-	StringBase(EAStringData *value) : data(value) { ++data->refCount; }
-	~StringBase()
+	EAStringViewBase() {}
+	EAStringViewBase(const EAStringViewBase &other) : data(other.data) { ++data->refCount; }
+	EAStringViewBase(EAStringData *value) : data(value) { ++data->refCount; }
+	~EAStringViewBase()
 	{
 		EAStringData *old = data;
 		if (--old->refCount == 0)
@@ -46,15 +46,15 @@ protected:
 	friend class EAStringC;
 };
 
-class EAStringC : private StringBase<char>
+class EAStringC : private EAStringViewBase<char>
 {
-	EAStringC() : StringBase<char>()
+	EAStringC() : EAStringViewBase<char>()
 	{
 		data = &g_emptyStringData;
 		++data->refCount;
 	}
 
-	EAStringC(const EAStringC &other) : StringBase<char>(other) {}
+	EAStringC(const EAStringC &other) : EAStringViewBase<char>(other) {}
 
 public:
 	EAStringC &operator=(const EAStringC &other)
