@@ -25330,5 +25330,25 @@
   "after_sha256": "900161b1553b5fe71521a0671cc49c1262449e82c8a4b940047a25e66b0a0d66",
   "evidence": "targets/game/reverse/identity_evidence/0x008b2f50_this_ebx_tie.md",
   "reason": "line pairing only: the address labels became the names of the matched callbacks 0x008B2DB0 to 0x008B2DE0"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003f3460.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindClosestPath.cpp",
+  "old_name": "examineNeighboringCells",
+  "new_name": "rva003E6EE0",
+  "before_sha256": "2cdd8413cdf5424f765b663aa0c88625e0aad5dfea3881e42fc67e6043d2f9e4",
+  "after_sha256": "9fc2cadb2da23b00c816e9d7c0729243f03622a0bfdd70d8cdde94c5f0e51e12",
+  "evidence": "targets/game/reverse/identity_evidence/0x003ec8c0-findsafepath-helpers.md",
+  "reason": "Same helper as in findSafePath: ilt_oracle contradicts examineNeighboringCells for 0x003E6EE0, and the pin at ILT 0x000127A6 already has the address-derived name."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackgroundRva007282A0.cpp",
+  "old_name": "if",
+  "new_name": "rva007282A0",
+  "before_sha256": "153a6e3c93ef8ae070468b9d43e5ec3fe4f96098080e5980b271d52ee02780a2",
+  "after_sha256": "15ce404e709f2524243fa9b7d2663973b537aa09c78ea578756303ecd10016fc",
+  "evidence": "targets/game/reverse/identity_evidence/prs-370-379-range-pairs.md",
+  "reason": "False file pairing: git matches a deleted ambient sound source with the unrelated new terrain file. The old name is the keyword if, not a function."
  }
 ]

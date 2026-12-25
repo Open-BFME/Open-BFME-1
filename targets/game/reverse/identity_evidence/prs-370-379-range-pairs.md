@@ -21,3 +21,11 @@ name pairs git derives are not renames:
 - `Rva006B9320Owner` is the receiver of the pick-any copy of 0x006B9320, a second
   function the draft did not contain. It replaces none of `AudioManagerMutex`,
   `AudioTimeMap`, `PendingRequestHandle` or `PendingRequestRecord`.
+
+## DrawableRva004175F0AmbientInfo.cpp and W3DTerrainBackgroundRva007282A0.cpp
+
+Over the range with PR #381, git pairs the deleted source of 0x004175F0 with the new
+source of 0x007282A0. `functions.csv` records 0x004175F0 in `Rva0041ABE0ReplaceResource.cpp`
+under the name given above. The new file holds
+`?rva007282A0@W3DTerrainBackground@@IAEXHHHM@Z`, an unrelated terrain function. The reported
+old name is the keyword `if`.
