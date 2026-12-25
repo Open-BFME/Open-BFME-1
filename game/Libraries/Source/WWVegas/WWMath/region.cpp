@@ -217,7 +217,9 @@ void Region3D::expandBy(const Coord3D &point)
     }
 }
 
-bool Region3D::isInRegionNoZ(const Coord3D *point) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in BuildAssistant_isLocationLegalToBuild.cpp.
+inline __declspec(noinline) bool Region3D::isInRegionNoZ(const Coord3D *point) const
 {
     return x_min < point->x &&
         point->x < x_max &&
@@ -276,3 +278,10 @@ Debug &operator<<(Debug &debug, const RealRange &range)
 // ?forceRegion2DDefault@@YAXXZ absent-from-retail
 // Emits the pick-any constructor and destructor above for the link.
 void forceRegion2DDefault() { Region2D region; }
+
+// ?forceRegion3DIsInRegionNoZ@@YAPAXXZ absent-from-retail
+void *forceRegion3DIsInRegionNoZ()
+{
+	bool (Region3D::*function)(const Coord3D *point) const = &Region3D::isInRegionNoZ;
+	return *(void **)&function;
+}

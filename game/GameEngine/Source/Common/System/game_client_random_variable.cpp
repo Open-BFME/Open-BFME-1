@@ -1,6 +1,8 @@
 #include "game_client_random_variable.h"
 
-GameClientRandomVariable &GameClientRandomVariable::operator=(const GameClientRandomVariable &that)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in T1Base005FDE80Ctor.cpp.
+inline __declspec(noinline) GameClientRandomVariable &GameClientRandomVariable::operator=(const GameClientRandomVariable &that)
 {
     struct Raw {
         unsigned int distribution;
@@ -12,17 +14,23 @@ GameClientRandomVariable &GameClientRandomVariable::operator=(const GameClientRa
     return *this;
 }
 
-GameClientRandomVariable::DistributionType GameClientRandomVariable::getDistributionType() const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in ParticleSys.cpp.
+inline __declspec(noinline) GameClientRandomVariable::DistributionType GameClientRandomVariable::getDistributionType() const
 {
     return distribution;
 }
 
-float GameClientRandomVariable::getMinimumValue() const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in ParticleSys.cpp.
+inline __declspec(noinline) float GameClientRandomVariable::getMinimumValue() const
 {
     return minimum;
 }
 
-float GameClientRandomVariable::getMaximumValue() const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in ParticleSys.cpp.
+inline __declspec(noinline) float GameClientRandomVariable::getMaximumValue() const
 {
     return maximum;
 }
@@ -39,4 +47,32 @@ bool operator==(const GameClientRandomVariable &left, const GameClientRandomVari
 bool operator!=(const GameClientRandomVariable &left, const GameClientRandomVariable &right)
 {
     return !(left == right);
+}
+
+// ?forceGameClientRandomVariableAssign@@YAPAXXZ absent-from-retail
+void *forceGameClientRandomVariableAssign()
+{
+	GameClientRandomVariable & (GameClientRandomVariable::*function)(const GameClientRandomVariable &that) = &GameClientRandomVariable::operator=;
+	return *(void **)&function;
+}
+
+// ?forceGameClientRandomVariableGetDistributionType@@YAPAXXZ absent-from-retail
+void *forceGameClientRandomVariableGetDistributionType()
+{
+	GameClientRandomVariable::DistributionType (GameClientRandomVariable::*function)() const = &GameClientRandomVariable::getDistributionType;
+	return *(void **)&function;
+}
+
+// ?forceGameClientRandomVariableGetMaximumValue@@YAPAXXZ absent-from-retail
+void *forceGameClientRandomVariableGetMaximumValue()
+{
+	float (GameClientRandomVariable::*function)() const = &GameClientRandomVariable::getMaximumValue;
+	return *(void **)&function;
+}
+
+// ?forceGameClientRandomVariableGetMinimumValue@@YAPAXXZ absent-from-retail
+void *forceGameClientRandomVariableGetMinimumValue()
+{
+	float (GameClientRandomVariable::*function)() const = &GameClientRandomVariable::getMinimumValue;
+	return *(void **)&function;
 }

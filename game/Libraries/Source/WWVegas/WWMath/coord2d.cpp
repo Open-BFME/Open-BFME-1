@@ -175,7 +175,12 @@ static const float one = 1.0f;
 static const float zero_value = 0.0f;
 static const float length_estimate_factor = 0.25f;
 
-void Coord2D::normalize()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in AIGroupMoveInfantry00156C60.cpp,
+// AIGroupMoveVehicles00158A40.cpp,
+// AIPathfind.cpp,
+// others.
+inline __declspec(noinline) void Coord2D::normalize()
 {
     float len = (float)sqrt(x * x + y * y);
     if (len != zero_value) {
@@ -344,4 +349,11 @@ Debug &operator<<(Debug &debug, const Coord2D &coord)
 {
     debug << "(" << coord.x << ", " << coord.y << ")";
     return debug;
+}
+
+// ?forceCoord2DNormalize@@YAPAXXZ absent-from-retail
+void *forceCoord2DNormalize()
+{
+	void (Coord2D::*function)() = &Coord2D::normalize;
+	return *(void **)&function;
 }
