@@ -25350,5 +25350,35 @@
   "after_sha256": "15ce404e709f2524243fa9b7d2663973b537aa09c78ea578756303ecd10016fc",
   "evidence": "targets/game/reverse/identity_evidence/prs-370-379-range-pairs.md",
   "reason": "False file pairing: git matches a deleted ambient sound source with the unrelated new terrain file. The old name is the keyword if, not a function."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003f3460.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderFindClosestPath.cpp",
+  "old_name": "examineNeighboringCells",
+  "new_name": "rva003E6EE0",
+  "before_sha256": "2cdd8413cdf5424f765b663aa0c88625e0aad5dfea3881e42fc67e6043d2f9e4",
+  "after_sha256": "b3ab0d1f931e9676b2ada26840c36cdcec44117a496df6392b5340fd1f3bd2c4",
+  "evidence": "targets/game/reverse/identity_evidence/0x003ec8c0-findsafepath-helpers.md",
+  "reason": "Same helper as in findSafePath: ilt_oracle contradicts examineNeighboringCells for 0x003E6EE0, and the pin at ILT 0x000127A6 already has the address-derived name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b2f50.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp",
+  "old_name": "ArrayValue008B9C60",
+  "new_name": "Rva008B9C90HeaderedDeleting",
+  "before_sha256": "327bc64386c8c030f312a37708ed75d13a064ec49411179fe1fc70f6c855cb39",
+  "after_sha256": "89b551bc43c0dee492907f151645a2c678e65b1692f31fcb300adbaf7e749a01",
+  "evidence": "targets/game/reverse/identity_evidence/0x008b2f50_this_ebx_tie.md",
+  "reason": "the ledger constructor at 0x008B9C60 has this class name; the attempt used a local label"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b2f50.cpp",
+  "new_path": "game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp",
+  "old_name": "Va00CB2DD0",
+  "new_name": "Rva008B2DB0Get",
+  "before_sha256": "327bc64386c8c030f312a37708ed75d13a064ec49411179fe1fc70f6c855cb39",
+  "after_sha256": "89b551bc43c0dee492907f151645a2c678e65b1692f31fcb300adbaf7e749a01",
+  "evidence": "targets/game/reverse/identity_evidence/0x008b2f50_this_ebx_tie.md",
+  "reason": "line pairing only: the address labels became the names of the matched callbacks 0x008B2DB0 to 0x008B2DE0"
  }
 ]
