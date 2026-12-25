@@ -100,7 +100,9 @@ extern SidesList *TheSidesList;
 extern const StaticNameKey TheKey_playerFaction, TheKey_playerDisplayName, TheKey_playerName, TheKey_playerIsSkirmish,
 	TheKey_multiplayerStartIndex, TheKey_playerIsHuman, TheKey_playerIsPreorder, TheKey_playerAIType,
 	TheKey_skirmishDifficulty, TheKey_playerStartMoney, TheKey_teamOwner, TheKey_teamName;
-extern const StaticNameKey g_Va012A7990; // key string "playerFactionIcon"
+extern const StaticNameKey TheKey_playerFactionIcon;
+// Not a Zero Hour WellKnownKey: retail 0x012A7990 holds { 0, "playerFactionIcon" }.
+const StaticNameKey TheKey_playerFactionIcon("playerFactionIcon");
 #define KEY(name) ((name).key())
 
 class PlayerTemplate
@@ -430,5 +432,5 @@ void Player::initFromDict(const Dict *d)
 	}
 	m_currentSelection = new Squad;
 
-	m_factionIcon = d->getAsciiString(KEY(g_Va012A7990), &exists);
+	m_factionIcon = d->getAsciiString(KEY(TheKey_playerFactionIcon), &exists);
 }

@@ -731,3 +731,7 @@ bool ActionManager::canDoSpecialPowerAtLocation(
   }
   return false;
 }
+
+// Typed views of two bodies the ledger names otherwise, through the thunks retail calls.
+#pragma comment(linker, "/alternatename:?isCellTypeFiveOrOutsideRva003D95A0@Pathfinder@@QAE_NPBUCoord3D@@W4PathfindLayerEnum@@@Z=?j_0002e0c8@@YAXXZ")
+#pragma comment(linker, "/alternatename:?length@Rva000B6CA0Coord@@QBEMXZ=?j_0002fe0f@@YAXXZ")

@@ -87,7 +87,7 @@ struct Rva006C9270GlobalData
 };
 
 extern Rva006C9270GlobalData *TheWritableGlobalData;
-extern char g_bfmeFlagSGA;
+extern bool Flag0133F42F;
 
 class Rva009EB7A0RefOwner
 {
@@ -166,10 +166,12 @@ extern W3DShadowManager *TheW3DShadowManager;
 
 extern float g_Va012F8268[3];
 extern float g_Va012F825C[3];
-extern float g_Va012F8254[2];
-extern float g_Va012F824C[2];
-extern float g_Va012F8244[2];
-extern float g_Va012F823C[2];
+// One value per view, read from livingworld.txt: the floor and ceiling of the view fade
+// (0x006FDE50) and the facing limit and turn scale of the scroll step (0x006FE200).
+float livingWorldFadeFloors[2];
+float livingWorldFadeCeilings[2];
+float livingWorldFacingLimits[2];
+float livingWorldTurnScales[2];
 extern float g_006fd030;
 extern float g_bfmeDefaultRateCX;
 extern float g_Va012F8230;
@@ -221,7 +223,7 @@ static void callRva006FE730(Rva00700030 *self)
 // ?rva006ff160@Rva00700030@@QAEXXZ
 void Rva00700030::rva006ff160()
 {
-	g_bfmeFlagSGA = 1;
+	Flag0133F42F = true;
 	TheWritableGlobalData->m_xdbc = false;
 
 	const Rva006FF160Settings *settings = &g_bfmeGameCW->m_settings;
@@ -400,13 +402,13 @@ void Rva00700030::rva006ff160()
 			if (i == 2)
 				break;
 			fgets(line, 100, file);
-			g_Va012F8254[i] = (float)atof(line);
+			livingWorldFadeFloors[i] = (float)atof(line);
 			fgets(line, 100, file);
-			g_Va012F824C[i] = (float)atof(line);
+			livingWorldFadeCeilings[i] = (float)atof(line);
 			fgets(line, 100, file);
-			g_Va012F8244[i] = (float)atof(line);
+			livingWorldFacingLimits[i] = (float)atof(line);
 			fgets(line, 100, file);
-			g_Va012F823C[i] = (float)atof(line);
+			livingWorldTurnScales[i] = (float)atof(line);
 		}
 		fgets(line, 100, file);
 		g_006fd030 = (float)atof(line);
@@ -422,8 +424,12 @@ void Rva00700030::rva006ff160()
 		index = 1;
 	m_xec = g_Va012F8268[index];
 	m_x88 = g_Va012F825C[index];
-	g_Va012F8274 = g_Va012F8254[index];
-	g_Va012BAC4C = g_Va012F824C[index];
-	g_Va012BAC50 = g_Va012F8244[index];
-	g_Va012BAC54 = g_Va012F823C[index];
+	g_Va012F8274 = livingWorldFadeFloors[index];
+	g_Va012BAC4C = livingWorldFadeCeilings[index];
+	g_Va012BAC50 = livingWorldFacingLimits[index];
+	g_Va012BAC54 = livingWorldTurnScales[index];
 }
+
+// The two singletons under the types this file views them with.
+#pragma comment(linker, "/alternatename:?g_bfmeGameCW@@3PAVBfmeGameCW@@A=?TheLivingWorldManager@@3PAVLivingWorldManager@@A")
+#pragma comment(linker, "/alternatename:?TheWritableGlobalData@@3PAURva006C9270GlobalData@@A=?TheWritableGlobalData@@3PAVGlobalData@@A")

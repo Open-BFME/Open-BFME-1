@@ -358,7 +358,7 @@ extern const float g_bfmeDirectionWeight1285;
 extern const float g_Rva010977E0;
 extern const float g_rva01075350;
 extern float g_Rva01095F98;
-extern float g_Va012B49D4;	// 0.01, weight of the squared path cost
+float COST_TO_DISTANCE_FACTOR_SQR = 0.1f * 0.1f;	// weight of the squared path cost, writable in retail
 inline __declspec(noinline) Bool Pathfinder::worldToCell( const Coord3D *worldPosition, ICoord2D *cellIndex )
 {
 	cellIndex->x = REAL_TO_INT_FLOOR(worldPosition->x/10);
@@ -599,7 +599,7 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 				closestDistScreenSqr = distSqr;
 			}
 			UnsignedShort cost = cell->m_info->m_costSoFar;
-			Real score = (cost * (cost * g_Va012B49D4)) * pathCostMultiplier + distSqr;
+			Real score = (cost * (cost * COST_TO_DISTANCE_FACTOR_SQR)) * pathCostMultiplier + distSqr;
 			score += (UnsignedInt)(m_bfmeWaypoints.size() * 10000);
 			if (score < closestDistanceSqr)
 			{

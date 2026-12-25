@@ -347,3 +347,6 @@ Rva00899560Value *PropertyLookup008B2F50::lookup(NativeProperties008B3C40 *owner
     }
     return 0;
 }
+
+// The constructor body 0x008D5750 under the name of its row.
+#pragma comment(linker, "/alternatename:??0Rva008D5750Object@@QAE@HPAX@Z=?bfmeGo911F@BfmeThing911F@@QAEPAV1@HPAX@Z")
