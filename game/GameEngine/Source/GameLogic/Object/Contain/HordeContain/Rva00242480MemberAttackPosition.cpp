@@ -138,7 +138,10 @@ void Rva00242480HordeContain::method(const Coord3D *pos) {
 // gen-alias to a byte-equal map<int,GameSpyStagingRoom*> instantiation in
 // PeerDefs.cpp; the pinned view name stays.
 // ?find@BfmeMemberIndexMap@@QAE?AUBfmeMemberIndexIterator@@ABH@Z
-__declspec(noinline) BfmeMemberIndexIterator BfmeMemberIndexMap::find(const int &id)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in HordeMeleeTarget002440E0.cpp,
+// Rva002310F0SwayPosition.cpp.
+inline __declspec(noinline) BfmeMemberIndexIterator BfmeMemberIndexMap::find(const int &id)
 {
     Node00242480 *y = m_header;
     Node00242480 *x = m_header->parent;
@@ -152,4 +155,11 @@ __declspec(noinline) BfmeMemberIndexIterator BfmeMemberIndexMap::find(const int 
     if (y == m_header || id < y->key)
         it.node = m_header;
     return it;
+}
+
+// ?forceBfmeMemberIndexMapFind@@YAPAXXZ absent-from-retail
+void *forceBfmeMemberIndexMapFind()
+{
+	BfmeMemberIndexIterator (BfmeMemberIndexMap::*function)(const int &id) = &BfmeMemberIndexMap::find;
+	return *(void **)&function;
 }

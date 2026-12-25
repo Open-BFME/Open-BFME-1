@@ -184,7 +184,9 @@ private:
 
 // Matched body (pathfind_getcell.cpp, retail 0x003FBAB0), visible here as in
 // retail's AIPathfind.cpp.
-__declspec(noinline) PathfindCell *PathfindLayer::getCell(Int cellX, Int cellY)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in PathfinderPickBridge.cpp.
+inline __declspec(noinline) PathfindCell *PathfindLayer::getCell(Int cellX, Int cellY)
 {
 	if (m_layerCells == 0)
 		return 0;
@@ -343,4 +345,11 @@ Bool Pathfinder::checkFootprint003DFF70(const Object *obj, Int cellX, Int cellY,
 		}
 	}
 	return true;
+}
+
+// ?forcePathfindLayerGetCell@@YAPAXXZ absent-from-retail
+void *forcePathfindLayerGetCell()
+{
+	PathfindCell * (PathfindLayer::*function)(Int cellX, Int cellY) = &PathfindLayer::getCell;
+	return *(void **)&function;
 }

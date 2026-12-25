@@ -27,7 +27,9 @@ private:
 };
 
 // ??0ArmorUpgradeModuleData@@QAE@XZ
-ArmorUpgradeModuleData::ArmorUpgradeModuleData()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in ArmorUpgradeFriendNewModuleDataThunk.cpp.
+inline __declspec(noinline) ArmorUpgradeModuleData::ArmorUpgradeModuleData()
     : m_block0(),
       m_block1(),
       m0(0), m1(0), m2(0), m3(0), m4(0), m5(0), m6(0), m7(0), m8(0), m9(0),
@@ -36,4 +38,16 @@ ArmorUpgradeModuleData::ArmorUpgradeModuleData()
       m_a(0),
       m_b(0)
 {
+}
+
+struct ForceArmorUpgradeModuleDataArmorUpgradeModuleDataTag {};
+inline void *operator new(unsigned int, void *memory, ForceArmorUpgradeModuleDataArmorUpgradeModuleDataTag *)
+{
+	return memory;
+}
+
+// ?forceArmorUpgradeModuleDataArmorUpgradeModuleData@@YAXPAX@Z absent-from-retail
+void forceArmorUpgradeModuleDataArmorUpgradeModuleData(void *memory)
+{
+	new (memory, (ForceArmorUpgradeModuleDataArmorUpgradeModuleDataTag *)0) ArmorUpgradeModuleData();
 }

@@ -26,7 +26,9 @@ private:
 };
 
 // ??0StealthUpgradeModuleData@@QAE@XZ
-StealthUpgradeModuleData::StealthUpgradeModuleData()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in StealthUpgradeFriendNewModuleDataThunk.cpp.
+inline __declspec(noinline) StealthUpgradeModuleData::StealthUpgradeModuleData()
     : m_block0(),
       m_block1(),
       m0(0), m1(0), m2(0), m3(0), m4(0), m5(0), m6(0), m7(0), m8(0), m9(0),
@@ -35,4 +37,16 @@ StealthUpgradeModuleData::StealthUpgradeModuleData()
       m_a(0),
       m_b(0)
 {
+}
+
+struct ForceStealthUpgradeModuleDataStealthUpgradeModuleDataTag {};
+inline void *operator new(unsigned int, void *memory, ForceStealthUpgradeModuleDataStealthUpgradeModuleDataTag *)
+{
+	return memory;
+}
+
+// ?forceStealthUpgradeModuleDataStealthUpgradeModuleData@@YAXPAX@Z absent-from-retail
+void forceStealthUpgradeModuleDataStealthUpgradeModuleData(void *memory)
+{
+	new (memory, (ForceStealthUpgradeModuleDataStealthUpgradeModuleDataTag *)0) StealthUpgradeModuleData();
 }

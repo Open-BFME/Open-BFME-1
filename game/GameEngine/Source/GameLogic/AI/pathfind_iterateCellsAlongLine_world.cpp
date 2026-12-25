@@ -198,7 +198,9 @@ Int Pathfinder::iterateCellsAlongLine(const Coord3D &startWorld, const Coord3D &
 }
 
 // retail 0x003E7F20 -- forwards to the cell-space walk at 0x003E3650
-Int Pathfinder::iterateCellsAlongLine(const Coord3D &startWorld, const Coord3D &endWorld,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in PathfinderIterateCellsAlongLineRva003E3650.cpp.
+inline __declspec(noinline) Int Pathfinder::iterateCellsAlongLine(const Coord3D &startWorld, const Coord3D &endWorld,
 																PathfindLayerEnum layer, Rva003E3650Struct *userData)
 {
 	ICoord2D start, end;
@@ -265,4 +267,12 @@ Int Pathfinder::iterateCellsAlongLine(const Coord3D &startWorld, const Coord3D &
 	worldToCell( &startWorld, &start );
 	worldToCell( &endWorld, &end );
 	return iterateCellsAlongLine(start, end, layer, userData);
+}
+
+// ?forcePathfinderIterateCellsAlongLine@@YAPAXXZ absent-from-retail
+void *forcePathfinderIterateCellsAlongLine()
+{
+	Int (Pathfinder::*function)(const Coord3D &startWorld, const Coord3D &endWorld,
+																PathfindLayerEnum layer, Rva003E3650Struct *userData) = &Pathfinder::iterateCellsAlongLine;
+	return *(void **)&function;
 }

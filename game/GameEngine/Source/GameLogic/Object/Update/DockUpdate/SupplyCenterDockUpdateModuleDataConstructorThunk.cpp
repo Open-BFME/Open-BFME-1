@@ -28,9 +28,23 @@ private:
 };
 
 // ??0SupplyCenterDockUpdateModuleData@@QAE@XZ
-SupplyCenterDockUpdateModuleData::SupplyCenterDockUpdateModuleData()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in SupplyCenterDockUpdateModuleDataDestructor.cpp.
+inline __declspec(noinline) SupplyCenterDockUpdateModuleData::SupplyCenterDockUpdateModuleData()
 {
 	m_valueMultiplier = 1.0f;
 	m_bonusScienceMultiplier = 1.0f;
 	m_bonusScience = -1;
+}
+
+struct ForceSupplyCenterDockUpdateModuleDataSupplyCenterDockUpdateModuleDataTag {};
+inline void *operator new(unsigned int, void *memory, ForceSupplyCenterDockUpdateModuleDataSupplyCenterDockUpdateModuleDataTag *)
+{
+	return memory;
+}
+
+// ?forceSupplyCenterDockUpdateModuleDataSupplyCenterDockUpdateModuleData@@YAXPAX@Z absent-from-retail
+void forceSupplyCenterDockUpdateModuleDataSupplyCenterDockUpdateModuleData(void *memory)
+{
+	new (memory, (ForceSupplyCenterDockUpdateModuleDataSupplyCenterDockUpdateModuleDataTag *)0) SupplyCenterDockUpdateModuleData();
 }

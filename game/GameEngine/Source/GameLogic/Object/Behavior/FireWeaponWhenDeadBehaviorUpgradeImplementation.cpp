@@ -9,11 +9,20 @@
 
 class FireWeaponWhenDeadBehavior
 {
+	friend void forceFireWeaponWhenDeadBehaviorUpgradeImplementation(FireWeaponWhenDeadBehavior *object);
 protected:
 	virtual void upgradeImplementation();
 };
 
-void FireWeaponWhenDeadBehavior::upgradeImplementation()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in FireWeaponWhenDeadBehavior.cpp.
+inline __declspec(noinline) void FireWeaponWhenDeadBehavior::upgradeImplementation()
 {
 	// nothing!
+}
+
+// ?forceFireWeaponWhenDeadBehaviorUpgradeImplementation@@YAXPAVFireWeaponWhenDeadBehavior@@@Z absent-from-retail
+void forceFireWeaponWhenDeadBehaviorUpgradeImplementation(FireWeaponWhenDeadBehavior *object)
+{
+	object->FireWeaponWhenDeadBehavior::upgradeImplementation();
 }
