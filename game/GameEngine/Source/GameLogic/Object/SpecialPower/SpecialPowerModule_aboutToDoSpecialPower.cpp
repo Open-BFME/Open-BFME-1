@@ -55,6 +55,14 @@ private:
 	unsigned char m_unreconstructed[0x70];
 };
 
+// This unit's SpecialPowerTemplate view emits an inline getInitiateAtTargetSound that differs from
+// retail's 0x002688C0; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getInitiateAtTargetSound getInitiateAtTargetSound_LocalView
+// This unit's SpecialPowerTemplate view emits an inline getInitiateSound that differs from
+// retail's 0x00268890; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getInitiateSound getInitiateSound_LocalView
 class SpecialPowerTemplate : public Overridable
 {
 public:

@@ -24,6 +24,10 @@ inline UnicodeString::UnicodeString() { m_text = 0; }
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
 
 
+// This unit's AsciiString view emits an inline getLength that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getLength getLength_LocalView
 class AsciiString : private StringBase<char>
 {
 public:

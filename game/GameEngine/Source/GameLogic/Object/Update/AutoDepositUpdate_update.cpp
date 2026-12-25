@@ -93,6 +93,10 @@ extern class GlobalData *TheWritableGlobalData;
 class Money { public: void deposit(unsigned amount, bool flag); char m_pad[4]; };
 class ScoreKeeper { public: void addMoneyEarned(int amount); char m_pad[4]; };
 class Rva000C97C0PlayerThunk { public: int unidentified_00024938(int amount); };
+// This unit's Player view emits an inline getPlayerColor that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getPlayerColor getPlayerColor_LocalView
 class Player
 {
 public: 

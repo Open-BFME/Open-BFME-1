@@ -27,6 +27,10 @@ private:
 	Overridable *m_next;
 };
 
+// This unit's SpecialPowerTemplate view emits an inline isSharedNSync that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define isSharedNSync isSharedNSync_LocalView
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/SpecialPower.h
 class SpecialPowerTemplate : public Overridable
 {

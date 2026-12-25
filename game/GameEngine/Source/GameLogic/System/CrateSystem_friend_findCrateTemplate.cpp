@@ -48,6 +48,14 @@ template <class T> class StringBase
 	friend class AsciiString;
 };
 
+// This unit's AsciiString view emits an inline compare that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define compare compare_LocalView
+// This unit's AsciiString view emits an inline getLength that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getLength getLength_LocalView
 class AsciiString
 {
 public:

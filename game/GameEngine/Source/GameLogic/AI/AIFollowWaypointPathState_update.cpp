@@ -95,6 +95,10 @@ public:
 
 template <> class AIUpdateVirtualSlots<0> {};
 
+// This unit's AIUpdateInterface view emits an inline setCompletedWaypoint that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define setCompletedWaypoint setCompletedWaypoint_LocalView
 class AIUpdateInterface : public AIUpdateVirtualSlots<123>
 {
 public:

@@ -77,6 +77,10 @@ public:
 	char m_pad000[0xee0];
 	Rva00083240Thunk m_multiPlayMults;
 };
+// This unit's GameLogic view emits an inline destroyObject that differs from
+// retail's 0x0038B0C0; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define destroyObject destroyObject_LocalView
 class GameLogic
 {
 public:

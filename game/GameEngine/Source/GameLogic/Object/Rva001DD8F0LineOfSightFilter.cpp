@@ -67,6 +67,10 @@ public:
 	Real getMaxHeightAbovePosition() const;
 };
 
+// This unit's Object view emits an inline getGeometryInfo that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getGeometryInfo getGeometryInfo_LocalView
 class Object
 {
 public:

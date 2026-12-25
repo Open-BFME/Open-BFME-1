@@ -58,6 +58,14 @@ public:
 	Overridable *m_nextOverride;			// +0x04
 };
 
+// This unit's SpecialPowerTemplate view emits an inline getFO that differs from
+// retail's 0x00097EA0; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getFO getFO_LocalView
+// This unit's SpecialPowerTemplate view emits an inline isSharedNSync that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define isSharedNSync isSharedNSync_LocalView
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/SpecialPower.h
 class SpecialPowerTemplate : public Overridable
 {

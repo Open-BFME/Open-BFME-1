@@ -36,6 +36,10 @@ public:
 };
 extern NameKeyGenerator *TheNameKeyGenerator;
 
+// This unit's Coord3D view emits an inline normalize that differs from
+// retail's 0x000FB930; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define normalize normalize_LocalView
 class Coord3D
 {
 public:

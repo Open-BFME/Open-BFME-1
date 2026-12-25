@@ -12,6 +12,10 @@
 // an explicit character count.  Keep this view local to the thunk so the
 // shared reference headers remain untouched.
 #define ASCIISTRING_H
+// This unit's AsciiString view emits an inline getLength that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getLength getLength_LocalView
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 class AsciiString
 {

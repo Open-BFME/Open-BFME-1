@@ -25,6 +25,10 @@ private:
 	unsigned char m_body[0x2C];
 };
 
+// This unit's Coord3D view emits an inline Coord3D that differs from
+// retail's 0x00083330; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define Coord3D Coord3D_LocalView
 struct Coord3D
 {
 	Coord3D() : x(0.0f), y(0.0f), z(0.0f) {}

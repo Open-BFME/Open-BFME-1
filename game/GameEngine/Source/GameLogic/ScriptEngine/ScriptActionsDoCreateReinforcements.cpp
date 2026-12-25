@@ -290,6 +290,10 @@ public:
     Bool m_teamStartsFull;                      // +0xB4
     Bool m_transportsExit;                      // +0xB5
 };
+// This unit's TeamPrototype view emits an inline getTemplateInfo that differs from
+// retail's 0x003BCD70; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getTemplateInfo getTemplateInfo_LocalView
 class TeamPrototype
 {
 public:

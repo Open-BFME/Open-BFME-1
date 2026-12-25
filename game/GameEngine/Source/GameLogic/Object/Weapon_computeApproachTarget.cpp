@@ -93,6 +93,10 @@ private:
 	Real m_cachedAngle;								///< +0x44
 };
 
+// This unit's Object view emits an inline getGeometryInfo that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getGeometryInfo getGeometryInfo_LocalView
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
 class Object : public Thing
 {

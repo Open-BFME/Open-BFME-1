@@ -39,6 +39,18 @@
 // non-retail 142-byte COMDAT here (Zero Hour AICommandParms); this macro turns it
 // into a declaration so calls bind to the retail body 0x000D86C0.
 #define aiMoveToPosition(a, b) aiMoveToPosition(a, b); void zhInlineAiMoveToPosition(a, b)
+// This unit's Player view emits an inline getSciencePurchasePoints that differs from
+// retail's 0x000C8C90; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getSciencePurchasePoints getSciencePurchasePoints_LocalView
+// This unit's BuildListInfo view emits an inline getBuildingName that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getBuildingName getBuildingName_LocalView
+// This unit's BuildListInfo view emits an inline getScript that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getScript getScript_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 #include "Common/GameMemory.h"
 #include "Common/GameState.h"

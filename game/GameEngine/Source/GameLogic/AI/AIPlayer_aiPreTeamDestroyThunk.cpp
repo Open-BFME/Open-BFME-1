@@ -28,6 +28,14 @@ public:
 	OBJCLASS *cur() const { return m_cur; }
 };
 
+// This unit's TeamInQueue view emits an inline dlink_isInList_TeamReadyQueue that differs from
+// retail's 0x000EC2D0; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define dlink_isInList_TeamReadyQueue dlink_isInList_TeamReadyQueue_LocalView
+// This unit's TeamInQueue view emits an inline dlink_removeFrom_TeamReadyQueue that differs from
+// retail's 0x000EC320; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define dlink_removeFrom_TeamReadyQueue dlink_removeFrom_TeamReadyQueue_LocalView
 class TeamInQueue
 {
 public:
