@@ -73,6 +73,9 @@ struct Rva001F96E0Six
 };
 
 // Field view of the Waypoint built through constructor 0x001AB600.
+// The matched body there is Waypoint's constructor; it takes the struct-keyed
+// Coord3D, while this unit needs the class with a destructor.
+#pragma comment(linker, "/alternatename:??0Rva001A2D50Node@@QAE@HVAsciiString@@PBVCoord3D@@000_NH0@Z=??0Waypoint@@QAE@HVAsciiString@@PBUCoord3D@@000_NH0@Z")
 class Rva001A2D50Node
 {
 public:
