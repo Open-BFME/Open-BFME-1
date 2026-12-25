@@ -25,7 +25,7 @@ public:
 	virtual void release();
 };
 
-extern void (*WideFreePtr)(void *block);
+extern void (*g_bfmeFreeDWF)(void *block);
 
 class Rva008B93A0Middle : public Rva008B93A0Root
 {
@@ -74,7 +74,7 @@ Rva008B9C90HeaderedDeleting::~Rva008B9C90HeaderedDeleting()
 					ptr->release();
 			}
 		}
-		WideFreePtr(m_block);
+		g_bfmeFreeDWF(m_block);
 		m_block = (Rva008B93A0Item **)z;
 	}
 }
