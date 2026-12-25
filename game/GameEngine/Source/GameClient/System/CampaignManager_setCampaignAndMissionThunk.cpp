@@ -22,6 +22,10 @@
 extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
 #pragma intrinsic(memcmp)
 
+// This unit's AsciiString view emits an inline compare that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define compare compare_LocalView
 class AsciiString {
 public:
     AsciiString(const AsciiString &that)

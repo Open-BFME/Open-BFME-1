@@ -54,6 +54,18 @@ private:
 	UnsignedInt m_state;								///< retail this+0x08
 };
 
+// This unit's GameWindow view emits an inline winGetDisabledColor that differs from
+// retail's 0x0059E4A0; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define winGetDisabledColor winGetDisabledColor_LocalView
+// This unit's GameWindow view emits an inline winGetEnabledColor that differs from
+// retail's 0x00484260; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define winGetEnabledColor winGetEnabledColor_LocalView
+// This unit's GameWindow view emits an inline winGetHiliteColor that differs from
+// retail's 0x0078CF80; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define winGetHiliteColor winGetHiliteColor_LocalView
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/GameWindow.h
 class GameWindow
 {

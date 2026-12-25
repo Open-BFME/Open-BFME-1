@@ -25,6 +25,10 @@
 //																																						//
 ////////////////////////////////////////////////////////////////////////////////
 
+// This unit's UnicodeString view emits an inline compare that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define compare compare_LocalView
 ///////////////////////////////////////////////////////////////////////////////////////
 // FILE: LANAPICallbacks.cpp
 // Author: Chris Huybregts, October 2001

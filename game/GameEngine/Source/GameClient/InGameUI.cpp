@@ -38,6 +38,10 @@
 
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #define BFME_PARTICLE_LIST_NODE_TAIL
+// This unit's UnicodeString view emits an inline compare that differs from
+// the retail copies; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define compare compare_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include <list>

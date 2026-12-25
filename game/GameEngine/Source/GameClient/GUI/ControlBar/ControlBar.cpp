@@ -48,6 +48,10 @@
 // INICommandButton.cpp both reference the retail name and neither linked.
 // TU-local spelling bridge; no header or shim is touched.
 #define s_commandButtonFieldParseTable m_commandButtonFieldParseTable
+// This unit's Player view emits an inline getSciencePurchasePoints that differs from
+// retail's 0x000C8C90; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getSciencePurchasePoints getSciencePurchasePoints_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 #include "Common/Overridable.h"
 #undef deleteOverrides

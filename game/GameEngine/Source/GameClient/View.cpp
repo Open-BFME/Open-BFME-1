@@ -28,6 +28,10 @@
 // A "view", or window, into the World
 // Author: Michael S. Booth, February 2001
 
+// This unit's View view emits an inline getAngle that differs from
+// retail's 0x007460F0; rename it so only retail-equal copies carry the
+// name in the link. The calls in this file are unchanged.
+#define getAngle getAngle_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/GameEngine.h"
