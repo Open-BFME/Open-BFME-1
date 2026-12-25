@@ -1143,6 +1143,7 @@ address_global	game/Libraries/Source/debug/debug_internal.cpp	g_Rva00F36E5C	5
 address_global	game/Libraries/Source/debug/debug_purecall.cpp	g_Rva00F36E5C	3
 address_global	game/Libraries/Source/ini/INILoadBFMERetail.cpp	g_Va0130CE54	3	allow=0612850084ead10436a3de134c6fb13ebad0294b
 address_global	game/Libraries/Source/memorypool/memorypool_allocator.cpp	g_bfmeRva0130EA10Owner	2
+address_global	game/Libraries/Source/memorypool/memorypool_tracker_allocate.cpp	g_Va01336CDC	2	allow=a7cb0b96b6652e3882e82d2d495c457d98530fb0
 alternatename	game/GameEngine/Source/Common/Audio/MiscAudioDeletingDestructor.cpp	??1MiscAudio@@UAE@XZ	1
 alternatename	game/GameEngine/Source/Common/Bfme/Rva003A6F40CopyRecord.cpp	_bfmeVftRva003B7190Record	1
 alternatename	game/GameEngine/Source/Common/BfmeAltAAV.cpp	??0LANAPI@@QAE@XZ	1

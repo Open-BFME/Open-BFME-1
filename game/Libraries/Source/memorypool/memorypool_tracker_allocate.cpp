@@ -36,7 +36,7 @@ public:
 };
 
 // Retail 0x01336CDC: running serial stamped on each new tracker node.
-extern unsigned int g_Va01336CDC;
+unsigned int g_Va01336CDC;
 
 class Rva008838F0Node
 {
