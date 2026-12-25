@@ -52,19 +52,21 @@ public:
                               const char *);
 };
 extern GameTextInterface *TheGameText;
-extern const char *Rva012B8054Image;
-extern WindowManager *g_theWindowManager;
+const char *Rva012B8054Image = "CreateComponents/ImageLevelIconMain";
+extern WindowManager *g_rva012F19E8WindowManager;
 class BfmeA1024 {
 public:
   void bfmeGo1024A(int, int);
 };
 inline void rva0046c790(const AsciiString &name, const AsciiString &icon) {
-  ((BfmeA1024 *)g_theWindowManager)->bfmeGo1024A((int)&name, (int)&icon);
+  ((BfmeA1024 *)g_rva012F19E8WindowManager)->bfmeGo1024A((int)&name, (int)&icon);
 }
+// WindowManager's apt call at 0x004675F0, under its ledger name and argument words.
+class BfmeLevelAN { public: char *bfmeBuildAN(unsigned int, int, int, int, int, int, int, int); };
 inline void callAptFunction(unsigned level, const char *name, int count,
                             const char *a, const char *b, const char *c,
                             const char *d, const char *e) {
-  g_theWindowManager->_bfme_callAptFunction(level, name, count, a, b, c, d, e);
+  ((BfmeLevelAN *)g_rva012F19E8WindowManager)->bfmeBuildAN(level, (int)name, count, (int)a, (int)b, (int)c, (int)d, (int)e);
 }
 class SkirmishPreferences {
 public:
@@ -126,7 +128,7 @@ static __forceinline void setText(const char *name,
                                   const UnicodeString &source) {
   AsciiString key(name);
   UnicodeString copy(source);
-  g_theWindowManager->bfme_setAptText(key, copy);
+  g_rva012F19E8WindowManager->bfme_setAptText(key, copy);
 }
 void BfmeAptScreenSkirmish::_bfme_updateProfileDisplay() {
   UnicodeString text;

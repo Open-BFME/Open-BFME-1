@@ -87,8 +87,10 @@ enum { POOL_STRING_COUNT = 178 };
 
 extern "C" EAStringC bfmeObjDAE[POOL_STRING_COUNT];
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned int bytes);
-extern BfmeNode3AF0 **g_bfmeHashArr3AF0;
-extern int g_bfmeHashCount3AF0;
+// The string table this function allocates: buckets at 0x01338470, count at 0x01338474,
+// both zero-filled at load.
+BfmeNode3AF0 **g_bfmeHashArr3AF0 = 0;
+int g_bfmeHashCount3AF0 = 0;
 
 void Rva008BF100Initialize(int bucketCount)
 {
