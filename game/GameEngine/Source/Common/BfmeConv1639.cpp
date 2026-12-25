@@ -14,10 +14,12 @@ public:
 	virtual void bfmeSlot0VUH(int flags);
 };
 
+// The base vftable (0x0107FCB0) holds one entry, a scalar deleting destructor,
+// so the destructor is virtual.
 class BfmeBaseVUH
 {
 public:
-	~BfmeBaseVUH()
+	virtual ~BfmeBaseVUH()
 	{
 		BfmeSinkVUH *sink = m_bfme04;
 
@@ -27,23 +29,20 @@ public:
 		m_bfme04 = 0;
 	}
 
-	// This TU carries no body for its own vtable slot 0: retail installs the
-	// shared single-entry base vftable (0x0107FCB0, whose only entry is the
-	// 0x0043D168 thunk) from the destructor, so the slot stays undefined here
-	// and pure is how that is spelled.  The vftable itself is emitted out of
-	// line, so no key-function reference is left behind.
-	virtual void bfmeSlot0VUH() = 0;
 	BfmeSinkVUH *m_bfme04;
 	char m_bfmePad08[4];
 };
 
-class BfmeOwnVUH : public BfmeBaseVUH
+// 0x001B5550 is LocomotorTemplate's destructor: the pinned name, the dedicated
+// vftable 0x00C9DE9C and the deleting destructor at 0x001B60B0 agree. Only the
+// members the destructor touches are declared.
+class LocomotorTemplate : public BfmeBaseVUH
 {
 public:
-	~BfmeOwnVUH();
+	virtual ~LocomotorTemplate();
 	AsciiString m_bfme0c;
 };
 
-BfmeOwnVUH::~BfmeOwnVUH()
+LocomotorTemplate::~LocomotorTemplate()
 {
 }
