@@ -4,39 +4,13 @@
 // at retail 0x0051FB59 and loads this body's ILT thunk right after. The thunk
 // order rules out that exact method name, so this one carries the address.
 
-template <typename T> class StringBase
+#include "../../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"
+
+// Retail releases the string directly through StringBase at 0x008881D0.
+inline UnicodeString::~UnicodeString()
 {
-	friend class UnicodeString;
-
-private:
-	StringBase() : m_data( 0 ) {}
-	StringBase( const T *text );
-	StringBase( const StringBase<T> &other );
-	~StringBase();
-
-	void *m_data;
-};
-
-struct UnicodeStringData
-{
-	unsigned int m_refCount;
-	unsigned short m_length;
-};
-
-class UnicodeString
-{
-public:
-	UnicodeString() : m_data( 0 ) {}
-	UnicodeString( const UnicodeString &other )
-	{
-		((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(
-			*(const StringBase<unsigned short> *)&other );
-	}
-	~UnicodeString();
-
-private:
-	UnicodeStringData *m_data;
-};
+	reinterpret_cast<StringBase<unsigned short> *>(this)->releaseBuffer();
+}
 
 class BfmeStringLiteralBase
 {

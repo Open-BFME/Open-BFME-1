@@ -16,6 +16,12 @@
 
 #include "../../../../../Include/Common/ScalarTypes.h"
 
+// Retail releases the string directly through StringBase at 0x008881D0.
+inline UnicodeString::~UnicodeString()
+{
+	reinterpret_cast<StringBase<unsigned short> *>(this)->releaseBuffer();
+}
+
 class GameWindow
 {
 public:

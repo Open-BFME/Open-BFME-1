@@ -10,6 +10,12 @@
 #undef private
 #include "Common/AsciiString.h"
 
+// Retail releases the string directly through StringBase at 0x00887940.
+inline AsciiString::~AsciiString()
+{
+	reinterpret_cast<StringBase<char> *>(this)->releaseBuffer();
+}
+
 class GameWindow;
 
 class SubsystemInterface
