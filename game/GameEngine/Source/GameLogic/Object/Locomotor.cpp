@@ -2575,18 +2575,12 @@ void LocomotorSet::xferSelfAndCurLocoPtr(Xfer *xfer, Locomotor** loco)
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?clear@LocomotorSet@@QAEXXZ present-unmatched
-void LocomotorSet::clear()
-{
-	for (int i = 0; i < m_locomotors.size(); ++i)
-	{
-		if (m_locomotors[i])
-			m_locomotors[i]->deleteInstance();
-	}
-	m_locomotors.clear();
-	m_validLocomotorSurfaces = 0;
-	m_downhillOnly = FALSE;
-}
+// AIUpdateInterfaceCtorThunk.cpp emits the retail clear thunk at 0x00023ECA.
+// It forwards to the counted-vector cleanup at 0x001B98B0 in Bfme5CountedClears.cpp.
+// Keep the verified STLport pointer copy at 0x001B4EF0 in this unit.
+// ??$__copy_ptrs@PAPAVLocomotor@@PAPAV1@@_STL@@YAPAPAVLocomotor@@PAPAV1@00ABU__true_type@0@@Z
+template Locomotor **_STL::__copy_ptrs(Locomotor **, Locomotor **,
+                                       Locomotor **, const _STL::__true_type &);
 
 //-------------------------------------------------------------------------------------------------
 // BFME moved two members this body reads through Locomotor's inline getters:
