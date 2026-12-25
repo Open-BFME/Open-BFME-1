@@ -1,5 +1,15 @@
 # RVA 003E9D80 claim-value temporary
 
+## Resolved on 2026-12-24
+
+The body is exact over its full 1,213 bytes in
+game/GameEngine/Source/GameLogic/AI/PathfinderUpdatePos.cpp. The last difference
+was a rotation of eax, ecx and edx in the two claim paths. Reading the goal ID
+through a small inline helper that tests the cell pointer again fixes it: the
+compiler removes the test, but the removed temporary moves the rotation by one.
+The old 1,206-byte extent stopped before the epilogue. The sections below are the
+history of the draft.
+
 ## Current result
 
 The improved body is saved in targets/game/reverse/attempts/0x003e9d80.cpp. It adopts the existing canonical Coord3D header and retains the original donor comments. At revision 945a9518f21363ad7b76cf9f3d4d5eff32a7d428 it emits the complete retail extent and improves the previous bank. This remains a partial reconstruction. It does not pass the strict byte gate and makes no new production claim. The authoritative saved-source measurement is build/updatepos-003e9d80/bank-measurement.json, and the complete offset explanations are in build/updatepos-003e9d80/best-offsets.txt. The saved bank's raw probe is build/updatepos-003e9d80/bank-probe.log. The byte-equivalent trial and its strict gate output are retained in build/updatepos-003e9d80/final-bank-candidate.cpp and build/updatepos-003e9d80/final-candidate-scoped-byte-gate.log.

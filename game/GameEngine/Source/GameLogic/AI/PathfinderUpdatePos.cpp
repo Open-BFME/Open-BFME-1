@@ -1,18 +1,19 @@
-// ?updatePos@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z
-// partial score=0.932 date=2026-10-15
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Include
-// Evidence: targets/game/reverse/identity_evidence/003e9d80-claim-value-temporary.md
+//
+// Retail 0x003E9D80, 1,213 bytes, ret 8: Zero Hour's Pathfinder::updatePos. When a moving unit
+// enters another pathfind cell, its ID is taken out of the cells it covered and put into the cells
+// it covers now, on its layer, on the ground, or on both near the end of a bridge. A cell is taken
+// only if no unit stands there or the unit already has it as its goal.
+//
+// Retail's thunk table contradicts the Zero Hour name with every plausible signature, so the method
+// keeps its address. Evidence: targets/game/reverse/identity_evidence/003e9d80-claim-value-temporary.md
 
 typedef int Int;
 typedef float Real;
 typedef bool Bool;
 typedef unsigned int ObjectID;
 
-struct ICoord2D
-{
-	Int x, y;
-};
-
+#include "../../../../Libraries/Include/Lib/ICoord2D.h"
 #include "Lib/Coord3D.h"
 
 enum PathfindLayerEnum
@@ -144,27 +145,10 @@ public:
 class PathfindCell
 {
 public:
-	ObjectID getGoalUnit(void) const
-	{
-		PathfindCellInfo *info = (PathfindCellInfo *)m_info;
-		return info ? info->m_goalUnitID : 0;
-	}
-
 	ObjectID getPosUnit(void) const
 	{
-		PathfindCellInfo *info = (PathfindCellInfo *)m_info;
+		PathfindCellInfo *info = m_info;
 		return info ? info->m_posUnitID : 0;
-	}
-
-	// The decoded claim guard writes the cached ID if the position is vacant
-	// or the goal belongs to the object current ID.
-	void rva003E9D80CanTakePos(Object *object, ObjectID unitID, const ICoord2D &cellPosition)
-	{
-		PathfindCellInfo *info = (PathfindCellInfo *)m_info;
-		ObjectID positionUnit = info ? info->m_posUnitID : 0;
-		if (positionUnit == 0)
-			{ setPosUnit(unitID, cellPosition); return; }
-		if (info->m_goalUnitID == object->getID()) setPosUnit(unitID, cellPosition);
 	}
 
 	Int getType(void) const { return m_packed & 0x7; }
@@ -172,7 +156,7 @@ public:
 
 	void setPosUnit(ObjectID unitID, const ICoord2D &cellPosition);
 
-	void *m_info;
+	PathfindCellInfo *m_info;
 	unsigned char m_pad04[8];
 	unsigned int m_packed;
 };
@@ -180,8 +164,8 @@ public:
 class Pathfinder
 {
 public:
-	Bool updatePos(Object *obj, const Coord3D *newPos);
-	void removePos(Object *obj);
+	Bool rva003E9D80(Object *obj, const Coord3D *newPos);
+	void rva003E3F70(Object *obj);
 	PathfindCell *getCell(PathfindLayerEnum layer, Int cellX, Int cellY);
 	Bool worldToCell(const Coord3D *worldPosition, ICoord2D *cellIndex);
 
@@ -206,10 +190,18 @@ protected:
 	Int m_extentHiY;
 };
 
+// The cell is known to exist here. The test leaves no code, but without it eax, ecx and edx rotate.
+static inline ObjectID goalUnitOf(PathfindCell *cell)
+{
+	if (cell == 0)
+		return 0;
+	return cell->m_info->m_goalUnitID;
+}
+
 /**
  * Updates the position cell for an ai unit.
  */
-Bool Pathfinder::updatePos(Object *obj, const Coord3D *newPos)
+Bool Pathfinder::rva003E9D80(Object *obj, const Coord3D *newPos)
 {
 	if (obj->isEffectivelyDead())
 	{
@@ -237,7 +229,7 @@ Bool Pathfinder::updatePos(Object *obj, const Coord3D *newPos)
 	if (!m_isMapReady)
 		return false;
 
-	ObjectID objID = obj->getID();
+	const ObjectID objID = obj->getID();
 	AIUpdateInterface *ai = obj->getAIUpdateInterface();
 	if (ai == 0)
 		return false; // only consider ai objects.
@@ -246,7 +238,7 @@ Bool Pathfinder::updatePos(Object *obj, const Coord3D *newPos)
 	if (!ai->groundMovementNotSlot1F0_003E9D80())
 	{
 		if (curCell.x >= 0 && curCell.y >= 0)
-			removePos(obj);
+			rva003E3F70(obj);
 		return false;
 	}
 
@@ -294,8 +286,8 @@ Bool Pathfinder::updatePos(Object *obj, const Coord3D *newPos)
 	if (obj->isKindOf((KindOfType)0x6c))
 		return false;
 
-	Int i, j;
 	ICoord2D cellNdx;
+	Int i, j;
 	//DEBUG_LOG(("Updating unit pos at cell %d, %d\n", newCell.x, newCell.y));
 	if (curCell.x >= 0 && curCell.y >= 0)
 	{
@@ -328,12 +320,20 @@ Bool Pathfinder::updatePos(Object *obj, const Coord3D *newPos)
 			if (doLayer)
 			{
 				cell = getCell(layer, i, j);
-				if (cell) cell->rva003E9D80CanTakePos(obj, objID, cellNdx);
+				if (cell)
+				{
+					if (cell->getPosUnit() == 0 || goalUnitOf(cell) == obj->getID())
+						cell->setPosUnit(objID, cellNdx);
+				}
 			}
 			if (doGround)
 			{
 				cell = getGroundCell(i, j);
-				if (cell) cell->rva003E9D80CanTakePos(obj, objID, cellNdx);
+				if (cell)
+				{
+					if (cell->getPosUnit() == 0 || goalUnitOf(cell) == obj->getID())
+						cell->setPosUnit(objID, cellNdx);
+				}
 			}
 		}
 	}

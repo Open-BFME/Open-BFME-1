@@ -25660,5 +25660,25 @@
   "after_sha256": "2e555c2f228547f9ff96f654b6fdb9afa72a972051ac8f5824b24b4445d1ee5a",
   "evidence": "targets/game/reverse/identity_evidence/003e3f70-pathfinder-remove-position.md",
   "reason": "Retail's thunk table contradicts removePos with every spelling tried, so the method keeps its address as its name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e9d80.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderUpdatePos.cpp",
+  "old_name": "removePos",
+  "new_name": "rva003E3F70",
+  "before_sha256": "0699d62aaf79365cdf673f907f4c2eb924ec35799810b5deccdb7afd69c32a1b",
+  "after_sha256": "1053afecf64490335cd952365be3d13706dff6c52ca321b005356a398794b29a",
+  "evidence": "targets/game/reverse/identity_evidence/003e3f70-pathfinder-remove-position.md",
+  "reason": "Retail's thunk table contradicts removePos with every spelling tried, so the callee keeps its address as its name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e9d80.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderUpdatePos.cpp",
+  "old_name": "updatePos",
+  "new_name": "rva003E9D80",
+  "before_sha256": "0699d62aaf79365cdf673f907f4c2eb924ec35799810b5deccdb7afd69c32a1b",
+  "after_sha256": "1053afecf64490335cd952365be3d13706dff6c52ca321b005356a398794b29a",
+  "evidence": "targets/game/reverse/identity_evidence/00013647-updatepos-pin-retirement.md",
+  "reason": "Retail's thunk table contradicts updatePos with every spelling tried, so the method keeps its address as its name."
  }
 ]
