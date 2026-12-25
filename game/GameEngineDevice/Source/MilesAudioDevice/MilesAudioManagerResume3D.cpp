@@ -198,7 +198,10 @@ public:
 	void apply(unsigned int classes, unsigned int types, bool value);
 };
 
-void MilesAudioManager::resume3D(PlayingAudioRef *playingRef)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in BufferedStreamService006B61C0.cpp,
+// MilesAudioManagerStopChain.cpp.
+inline __declspec(noinline) void MilesAudioManager::resume3D(PlayingAudioRef *playingRef)
 {
 	PlayingAudio *playing = playingRef->m_ptr;
 	PlayingAudioType type = playing->m_type;
@@ -432,4 +435,11 @@ void MilesAudioManager::rva006A8970(AudioAffect which, int affectMask, int keepS
 			}
 		}
 	}
+}
+
+// ?forceMilesAudioManagerResume3D@@YAPAXXZ absent-from-retail
+void *forceMilesAudioManagerResume3D()
+{
+	void (MilesAudioManager::*function)(PlayingAudioRef *playingRef) = &MilesAudioManager::resume3D;
+	return *(void **)&function;
 }

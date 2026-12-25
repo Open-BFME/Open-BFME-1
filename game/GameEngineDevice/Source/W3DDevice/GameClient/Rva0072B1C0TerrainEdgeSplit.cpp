@@ -32,7 +32,9 @@ private:
 extern void j_0000fb00();
 typedef void (Rva00729D30Terrain::*Rva0072A3D0Fn)( int, int, int, int, int, int, int, int );
 
-void Rva00729D30Terrain::rva0072B1C0( int arg0, int arg1, int xOffset, int yOffset, int width,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in W3DTerrainBackgroundRva0072B580.cpp.
+inline __declspec(noinline) void Rva00729D30Terrain::rva0072B1C0( int arg0, int arg1, int xOffset, int yOffset, int width,
 	bool *flag0, bool *flag1, bool *flag2, bool *flag3, int arg9, int arg10 )
 {
 	union { void (*fn)(); Rva0072A3D0Fn call; } rva0072A3D0 = { j_0000fb00 };
@@ -101,4 +103,12 @@ void Rva00729D30Terrain::rva0072B1C0( int arg0, int arg1, int xOffset, int yOffs
 		*flag1 = true;
 		*flag0 = true;
 	}
+}
+
+// ?forceRva00729D30TerrainRva0072B1C0@@YAPAXXZ absent-from-retail
+void *forceRva00729D30TerrainRva0072B1C0()
+{
+	void (Rva00729D30Terrain::*function)(int arg0, int arg1, int xOffset, int yOffset, int width,
+	bool *flag0, bool *flag1, bool *flag2, bool *flag3, int arg9, int arg10) = &Rva00729D30Terrain::rva0072B1C0;
+	return *(void **)&function;
 }

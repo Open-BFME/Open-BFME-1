@@ -107,7 +107,9 @@ static bool rva006A1C10(Rva006A1C60Wrapper &playing, const Rva006A1C60Coord *pos
     }
     return trigger->rva0018FA20(*(Rva006A1C60Coord *)pos);
 }
-void Rva006A1C60::body(Rva006A1C60Wrapper *w,unsigned char *out) {
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in MilesAudioManagerStopChain.cpp.
+inline __declspec(noinline) void Rva006A1C60::body(Rva006A1C60Wrapper *w,unsigned char *out) {
 	if(regions.empty()) {
 		*out = w->inner->volume != 1.0f ? 1 : 0;
 		w->inner->volume=1.0f;
@@ -170,4 +172,11 @@ void Rva006A1C60::body(Rva006A1C60Wrapper *w,unsigned char *out) {
 	*out=value!=w->inner->volume ? 1 : 0;
 	w->inner->volume=value;
 	w->inner->index=best;
+}
+
+// ?forceRva006A1C60Body@@YAPAXXZ absent-from-retail
+void *forceRva006A1C60Body()
+{
+	void (Rva006A1C60::*function)(Rva006A1C60Wrapper *w,unsigned char *out) = &Rva006A1C60::body;
+	return *(void **)&function;
 }

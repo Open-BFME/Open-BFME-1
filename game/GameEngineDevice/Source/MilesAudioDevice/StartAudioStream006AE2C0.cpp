@@ -97,7 +97,9 @@ class MilesAudioManager { public:
     char pad9d4[0xac4-0x9d4]; int indices_ac4[3]; Ref006AE2C0 refs_ad0[3];
     char padadc[0xb30-0xadc]; Table006AE2C0 table_b30;
 };
-void MilesAudioManager::start(const Ref006AE2C0 &ref,float fraction) {
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in MilesAudioManagerXfer.cpp.
+inline __declspec(noinline) void MilesAudioManager::start(const Ref006AE2C0 &ref,float fraction) {
     AudioEventRTS *&event=ref.ptr->event_14;
     void *stream=ref.ptr->handle_8;
     AudioEventInfo *&info=event->info;
@@ -139,3 +141,10 @@ void MilesAudioManager::start(const Ref006AE2C0 &ref,float fraction) {
     AIL_pause_stream(stream,ref.ptr->paused());
 }
 
+
+// ?forceMilesAudioManagerStart@@YAPAXXZ absent-from-retail
+void *forceMilesAudioManagerStart()
+{
+	void (MilesAudioManager::*function)(const Ref006AE2C0 &ref,float fraction) = &MilesAudioManager::start;
+	return *(void **)&function;
+}

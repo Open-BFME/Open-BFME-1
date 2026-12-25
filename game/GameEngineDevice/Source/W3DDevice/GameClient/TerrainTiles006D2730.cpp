@@ -178,7 +178,9 @@ private:
 	int m_count;
 	float m_heightF;
 };
-void Rva006D2480Owner::rva006D2480(RenderInfoClass *info, Bool second, Bool flag, int *maxX, int *maxA, int *maxY, int *maxB)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in HeightMapRender.cpp.
+inline __declspec(noinline) void Rva006D2480Owner::rva006D2480(RenderInfoClass *info, Bool second, Bool flag, int *maxX, int *maxA, int *maxY, int *maxB)
 {
 	int x = 0;
 	int xOff = 0;
@@ -214,4 +216,11 @@ void Rva006D2480Owner::rva006D2480(RenderInfoClass *info, Bool second, Bool flag
 			yOff += 0x10;
 		} while (y < m_height);
 	}
+}
+
+// ?forceRva006D2480OwnerRva006D2480@@YAPAXXZ absent-from-retail
+void *forceRva006D2480OwnerRva006D2480()
+{
+	void (Rva006D2480Owner::*function)(RenderInfoClass *info, Bool second, Bool flag, int *maxX, int *maxA, int *maxY, int *maxB) = &Rva006D2480Owner::rva006D2480;
+	return *(void **)&function;
 }

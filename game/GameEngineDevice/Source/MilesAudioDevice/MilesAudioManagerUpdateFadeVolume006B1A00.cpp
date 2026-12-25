@@ -114,7 +114,9 @@ private:
 	Rva006B1A00TableEntry *m_slotTable;
 };
 
-void Rva006B1B40MilesAudioManager::rva006B1A00(
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in MilesAudioManagerStopChain.cpp.
+inline __declspec(noinline) void Rva006B1B40MilesAudioManager::rva006B1A00(
 	Rva006B1B40PlayingAudioRef *playingRef)
 {
 	Rva006B1B40AudioEvent *event = playingRef->m_ptr->m_event;
@@ -167,4 +169,11 @@ void Rva006B1B40MilesAudioManager::rva006B1A00(
 		stream = (HSTREAM)playingRef->m_ptr->m_sample;
 		AIL_set_stream_volume_pan(stream, volume, pan);
 	}
+}
+
+// ?forceRva006B1B40MilesAudioManagerRva006B1A00@@YAPAXXZ absent-from-retail
+void *forceRva006B1B40MilesAudioManagerRva006B1A00()
+{
+	void (Rva006B1B40MilesAudioManager::*function)(Rva006B1B40PlayingAudioRef *playingRef) = &Rva006B1B40MilesAudioManager::rva006B1A00;
+	return *(void **)&function;
 }

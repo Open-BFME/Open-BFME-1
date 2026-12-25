@@ -571,7 +571,10 @@ Bool WorldHeightMap::getFlipState(Int xIndex, Int yIndex) const
 /** Sets the value of the flip state bit.
 */
 // ?setFlipState@WorldHeightMap@@QAEXHH_N@Z present-unmatched
-void WorldHeightMap::setFlipState(Int xIndex, Int yIndex, Bool value) 
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in W3DTerrainBackgroundRva007282A0.cpp,
+// W3DTerrainBackgroundRva0072B580.cpp.
+inline __declspec(noinline) void WorldHeightMap::setFlipState(Int xIndex, Int yIndex, Bool value) 
 {
 	if (xIndex<0 || yIndex<0) return ;
 	if (yIndex>=m_height) return ;
@@ -2644,3 +2647,10 @@ Bool  WorldHeightMap::getRawTileData(Short tileNdx, Int width,
 // ?forceWorldHeightMapIsCliffMapped@@YAPAXXZ absent-from-retail
 // Emits the pick-any body above for the link.
 void *forceWorldHeightMapIsCliffMapped() { Bool (WorldHeightMap::*f)(Int, Int) = &WorldHeightMap::isCliffMappedTexture; return *(void **)&f; }
+
+// ?forceWorldHeightMapSetFlipState@@YAPAXXZ absent-from-retail
+void *forceWorldHeightMapSetFlipState()
+{
+	void (WorldHeightMap::*function)(Int xIndex, Int yIndex, Bool value) = &WorldHeightMap::setFlipState;
+	return *(void **)&function;
+}
