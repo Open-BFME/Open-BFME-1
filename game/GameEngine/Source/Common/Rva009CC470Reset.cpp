@@ -1,4 +1,4 @@
-// cl: /O2 /Ob0
+// cl: /O2
 //
 // The two dwords at +0 and +4 are AsciiStrings: retail releases each with
 // StringBase<char>::releaseBuffer at 0x00887940, which the shared header's
