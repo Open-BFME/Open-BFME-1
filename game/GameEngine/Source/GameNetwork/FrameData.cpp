@@ -36,6 +36,25 @@
 // ZH getFrame/setFrame pair and every assignment to it are gone. See
 // inputs/reference/shims/framedata/GameNetwork/FrameData.h for the offset evidence.
 
+// FrameDataManager uses these callbacks for its array of 0x14-byte elements.
+// The constructor zeroes the failure counters. init() sets them to -2.
+FrameData::FrameData()
+{
+	m_commandList = NULL;
+	m_commandCount = 0;
+	m_frameCommandCount = -1;
+	m_lastFailedCC = 0;
+	m_lastFailedFrameCC = 0;
+}
+
+FrameData::~FrameData()
+{
+	if (m_commandList != NULL) {
+		delete m_commandList;
+		m_commandList = NULL;
+	}
+}
+
 /**
  * Initialize this thing.
  */

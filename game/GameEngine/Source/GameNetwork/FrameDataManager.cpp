@@ -106,12 +106,9 @@ FrameDataManager::FrameDataManager(Bool isLocal) {
  * destructor.
  */
 FrameDataManager::~FrameDataManager() {
-	// init(), not reset(): the reference's FrameData::reset is nothing but a call
-	// to init, so the two bodies are identical and the image carries only one of
-	// them at 0x00670170. Whichever name BFME's source used, the call lands
-	// there. FRAME_DATA_LENGTH is re-read from its global on every iteration.
+	// Retail calls reset through ILT 0x0003BB6F, unlike the init loop below.
 	for (Int i = 0; i < FRAME_DATA_LENGTH; ++i) {
-		m_frameData[i].init();
+		m_frameData[i].reset();
 	}
 
 	if (m_frameData)

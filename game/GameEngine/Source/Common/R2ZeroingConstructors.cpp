@@ -1,4 +1,4 @@
-// Thirty-four tiny __thiscall constructors, all one shape:
+// Thirty-three tiny __thiscall constructors, all one shape:
 //
 //     mov eax,ecx / xor ecx,ecx / <four or five member stores> / ret
 //
@@ -10,9 +10,8 @@
 // for a byte), so the compiler saw two or more zero initialisers.
 //
 // THE STORE ORDER IS SOURCE ORDER.  MSVC 7.1 emits member initialisation in
-// the order it is written, and four of the thirty-four prove it by NOT being
-// in ascending offset order: 0x0015C490 stores +4 before +0, 0x00670130 stores
-// +8 before +4 before +0, 0x00740940 stores +0xC first, and 0x007D3580 stores
+// the order it is written. Three constructors store fields out of offset order.
+// 0x0015C490 stores +4 before +0, 0x00740940 stores +0xC first, and 0x007D3580 stores
 // its +0 pointer LAST.  Each is transcribed in the order retail emits.
 //
 // NONE OF THE LEADING DWORD STORES IS A VPTR.  MSVC always writes the vptr
@@ -617,25 +616,6 @@ Rva005CD5C0::Rva005CD5C0()
 	m_at10 = 0;
 	m_at14 = 0;
 	m_at18 = 0;
-}
-
-class Rva00670130
-{
-public:
-	int m_at00;
-	int m_at04;
-	int m_at08;
-	int m_at0C;
-	int m_at10;
-	Rva00670130();
-};
-Rva00670130::Rva00670130()
-{
-	m_at08 = 0;
-	m_at04 = 0;
-	m_at00 = -1;
-	m_at0C = 0;
-	m_at10 = 0;
 }
 
 class Rva00740940
