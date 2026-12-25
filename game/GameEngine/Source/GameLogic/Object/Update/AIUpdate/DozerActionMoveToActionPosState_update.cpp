@@ -277,3 +277,6 @@ StateReturnType DozerActionMoveToActionPosState::update()
 		return STATE_FAILURE;
 	return STATE_CONTINUE;
 }
+
+// Retail 0x010C6788 (.rdata): 70.0f, the minimum action tolerance.
+extern const Real g_Va010C6788 = 70.0f;

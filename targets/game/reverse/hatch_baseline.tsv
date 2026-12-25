@@ -858,6 +858,7 @@ address_global	game/GameEngine/Source/GameLogic/Object/Gen001B1040ObjectTemplate
 address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AIGiantBirdSwoopStateOnEnter.cpp	g_Rva012F02D4	2
 address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AIGiantBirdSwoopStateOnEnter.cpp	g_Rva012F02DC	2
 address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AIGiantBirdSwoopStateOnEnter.cpp	g_Rva012F02E4	2
+address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerActionMoveToActionPosState_update.cpp	g_Va010C6788	3	allow=778db65b413f2d4094d6663f5fc91e9f66ebb189
 address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/GiantBirdAttackMoveToStateOnEnter.cpp	g_Rva012F02D4	2
 address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/GiantBirdGuardStateConstructors.cpp	g_Rva002C03F0StateVTable	2
 address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/GiantBirdGuardStateConstructors.cpp	g_Rva002C04D0StateVTable	2
