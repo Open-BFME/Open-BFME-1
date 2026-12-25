@@ -10,6 +10,17 @@ public:
 };
 
 // ?_bfme_ro_v40@RenderObjClass@@UAEXXZ
-void RenderObjClass::_bfme_ro_v40(void)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in Animatable3DObjClassCopyConstructorThunk.cpp,
+// FlatHeightMap.cpp,
+// HLodDestructorNothrow.cpp,
+// others.
+inline __declspec(noinline) void RenderObjClass::_bfme_ro_v40(void)
 {
+}
+
+// ?forceRenderObjClass_bfme_ro_v40@@YAXPAVRenderObjClass@@@Z absent-from-retail
+void forceRenderObjClass_bfme_ro_v40(RenderObjClass *object)
+{
+	object->RenderObjClass::_bfme_ro_v40();
 }

@@ -76,7 +76,9 @@ public:
 };
 
 // ?Add_Tri@Render2DClass@@QAEXABVVector2@@00000K@Z
-void Render2DClass::Add_Tri(const Vector2 &v0, const Vector2 &v1, const Vector2 &v2,
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in W3DDisplayRva006F21B0.cpp.
+inline __declspec(noinline) void Render2DClass::Add_Tri(const Vector2 &v0, const Vector2 &v1, const Vector2 &v2,
 	const Vector2 &uv0, const Vector2 &uv1, const Vector2 &uv2,
 	BfmeUInt32 color)
 {
@@ -107,4 +109,13 @@ void Render2DClass::Add_Tri(const Vector2 &v0, const Vector2 &v1, const Vector2 
 	reinterpret_cast<unsigned short *>(indices)[0] = (unsigned short)baseVertexPair;
 	reinterpret_cast<unsigned short *>(indices)[1] = (unsigned short)baseVertexPair + 1;
 	reinterpret_cast<unsigned short *>(indices)[2] = (unsigned short)baseVertexPair + 2;
+}
+
+// ?forceRender2DClassAdd_Tri@@YAPAXXZ absent-from-retail
+void *forceRender2DClassAdd_Tri()
+{
+	void (Render2DClass::*function)(const Vector2 &v0, const Vector2 &v1, const Vector2 &v2,
+	const Vector2 &uv0, const Vector2 &uv1, const Vector2 &uv2,
+	BfmeUInt32 color) = &Render2DClass::Add_Tri;
+	return *(void **)&function;
 }

@@ -15,7 +15,19 @@ private:
 };
 
 // ?Get_Frame_Time@WW3D@@SAIXZ
-unsigned int WW3D::Get_Frame_Time(void)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in Rva0076C080AdvanceAnimation.cpp,
+// W3DSnowManagerUpdate.cpp,
+// W3DViewUpdateBfme.cpp,
+// others.
+inline __declspec(noinline) unsigned int WW3D::Get_Frame_Time(void)
 {
 	return SyncTime - PreviousSyncTime;
+}
+
+// ?forceWW3DGet_Frame_Time@@YAPAXXZ absent-from-retail
+void *forceWW3DGet_Frame_Time()
+{
+	unsigned int (*function)(void) = &WW3D::Get_Frame_Time;
+	return *(void **)&function;
 }

@@ -46,13 +46,17 @@ public:
 };
 
 // ?Class_ID@ParticleEmitterClass@@UBEHXZ
-int ParticleEmitterClass::Class_ID(void) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in part_emt.cpp.
+inline __declspec(noinline) int ParticleEmitterClass::Class_ID(void) const
 {
 	return 15;
 }
 
 // ?Class_ID@ParticleBufferClass@@UBEHXZ
-int ParticleBufferClass::Class_ID(void) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in part_buf.cpp.
+inline __declspec(noinline) int ParticleBufferClass::Class_ID(void) const
 {
 	return 16;
 }
@@ -61,4 +65,16 @@ int ParticleBufferClass::Class_ID(void) const
 int Null3DObjClass::Class_ID(void) const
 {
 	return 22;
+}
+
+// ?forceParticleBufferClassClass_ID@@YAXPAVParticleBufferClass@@@Z absent-from-retail
+void forceParticleBufferClassClass_ID(ParticleBufferClass *object)
+{
+	object->ParticleBufferClass::Class_ID();
+}
+
+// ?forceParticleEmitterClassClass_ID@@YAXPAVParticleEmitterClass@@@Z absent-from-retail
+void forceParticleEmitterClassClass_ID(ParticleEmitterClass *object)
+{
+	object->ParticleEmitterClass::Class_ID();
 }

@@ -109,7 +109,9 @@ inline static bool Equal_Material(const VertexMaterialClass *mat1,
 }
 
 // ?Add_Mesh@DX8TextureCategoryClass@@QAEIAAVVertex_Split_Table@@IIPAVIndexBufferClass@@I@Z
-unsigned DX8TextureCategoryClass::Add_Mesh(
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in DX8RigidFVFCategoryContainerAddMesh.cpp.
+inline __declspec(noinline) unsigned DX8TextureCategoryClass::Add_Mesh(
 	Vertex_Split_Table &split_table,
 	unsigned vertex_offset,
 	unsigned index_offset,
@@ -200,4 +202,15 @@ unsigned DX8TextureCategoryClass::Add_Mesh(
 	}
 
 	return index_count;
+}
+
+// ?forceDX8TextureCategoryClassAdd_Mesh@@YAPAXXZ absent-from-retail
+void *forceDX8TextureCategoryClassAdd_Mesh()
+{
+	unsigned (DX8TextureCategoryClass::*function)(Vertex_Split_Table &split_table,
+	unsigned vertex_offset,
+	unsigned index_offset,
+	IndexBufferClass *index_buffer,
+	unsigned pass) = &DX8TextureCategoryClass::Add_Mesh;
+	return *(void **)&function;
 }

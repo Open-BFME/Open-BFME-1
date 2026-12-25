@@ -37,7 +37,9 @@ private:
 	Gen_0092F070 *m_model;
 };
 
-BfmeHandleCX Gen_00945B20::bfmeGet(int pidx, int pass, int stage) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in DX8RigidFVFCategoryContainerAddMesh.cpp.
+inline __declspec(noinline) BfmeHandleCX Gen_00945B20::bfmeGet(int pidx, int pass, int stage) const
 {
 	volatile int dead = 0;
 	Gen_0092F070 *model = m_model;
@@ -45,4 +47,11 @@ BfmeHandleCX Gen_00945B20::bfmeGet(int pidx, int pass, int stage) const
 	if (desc->m_bfmeArrays[stage + pass * 2])
 		return model->bfmeGet(pidx, pass, stage);
 	return ((BfmeThingBUZA *)model)->bfmeGoBUZA(pass, stage);
+}
+
+// ?forceGen_00945B20BfmeGet@@YAPAXXZ absent-from-retail
+void *forceGen_00945B20BfmeGet()
+{
+	BfmeHandleCX (Gen_00945B20::*function)(int pidx, int pass, int stage) const = &Gen_00945B20::bfmeGet;
+	return *(void **)&function;
 }

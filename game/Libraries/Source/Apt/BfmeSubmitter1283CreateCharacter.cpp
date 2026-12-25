@@ -454,7 +454,9 @@ done:
 	*created = isNew;
 }
 
-void BfmeQuery1279::bfmeQuery1279(void *key, int name, void **previousResult, void **nodeResult)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva008BD760UnlinkAfterQuery.cpp.
+inline __declspec(noinline) void BfmeQuery1279::bfmeQuery1279(void *key, int name, void **previousResult, void **nodeResult)
 {
 	BfmeQuery1279 *self = this;
 	BfmeQueryNode1279 *node = self->m_root->m_next;
@@ -489,4 +491,11 @@ void BfmeQuery1279::bfmeQuery1279(void *key, int name, void **previousResult, vo
 	else
 		*nodeResult = 0;
 	*previousResult = keyPrevious;
+}
+
+// ?forceBfmeQuery1279BfmeQuery1279@@YAPAXXZ absent-from-retail
+void *forceBfmeQuery1279BfmeQuery1279()
+{
+	void (BfmeQuery1279::*function)(void *key, int name, void **previousResult, void **nodeResult) = &BfmeQuery1279::bfmeQuery1279;
+	return *(void **)&function;
 }
