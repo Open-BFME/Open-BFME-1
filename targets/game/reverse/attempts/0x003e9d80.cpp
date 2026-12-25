@@ -1,7 +1,14 @@
-// ?updatePos@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z
-// partial score=0.932 date=2026-10-15
+// ?rva003E9D80@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z
+// partial score=0.9884 date=2026-12-25
+// ?rva003E9D80@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Include
-// Evidence: targets/game/reverse/identity_evidence/003e9d80-claim-value-temporary.md
+// Pathfinder position update for an AI unit, retail 0x003E9D80 (1213 bytes with
+// the final RET 8; the old dump row stopped inside the epilogue).
+//
+// The body is Zero Hour's Pathfinder::updatePos with BFME's layers and claim
+// test, but retail's thunk table contradicts that name, so the method keeps its
+// address. Evidence:
+// targets/game/reverse/identity_evidence/003e9d80-claim-value-temporary.md
 
 typedef int Int;
 typedef float Real;
@@ -144,35 +151,16 @@ public:
 class PathfindCell
 {
 public:
-	ObjectID getGoalUnit(void) const
-	{
-		PathfindCellInfo *info = (PathfindCellInfo *)m_info;
-		return info ? info->m_goalUnitID : 0;
-	}
-
-	ObjectID getPosUnit(void) const
-	{
-		PathfindCellInfo *info = (PathfindCellInfo *)m_info;
-		return info ? info->m_posUnitID : 0;
-	}
-
-	// The decoded claim guard writes the cached ID if the position is vacant
-	// or the goal belongs to the object current ID.
-	void rva003E9D80CanTakePos(Object *object, ObjectID unitID, const ICoord2D &cellPosition)
-	{
-		PathfindCellInfo *info = (PathfindCellInfo *)m_info;
-		ObjectID positionUnit = info ? info->m_posUnitID : 0;
-		if (positionUnit == 0)
-			{ setPosUnit(unitID, cellPosition); return; }
-		if (info->m_goalUnitID == object->getID()) setPosUnit(unitID, cellPosition);
-	}
+	// The named result is what gives the caller retail's stack homes.
+	ObjectID getGoalUnit(void) const { ObjectID id = m_info ? m_info->m_goalUnitID : 0; return id; }
+	ObjectID getPosUnit(void) const { ObjectID id = m_info ? m_info->m_posUnitID : 0; return id; }
 
 	Int getType(void) const { return m_packed & 0x7; }
 	Int getLayer(void) const { return (m_packed >> 6) & 0x3f; }
 
 	void setPosUnit(ObjectID unitID, const ICoord2D &cellPosition);
 
-	void *m_info;
+	PathfindCellInfo *m_info;
 	unsigned char m_pad04[8];
 	unsigned int m_packed;
 };
@@ -180,7 +168,7 @@ public:
 class Pathfinder
 {
 public:
-	Bool updatePos(Object *obj, const Coord3D *newPos);
+	Bool rva003E9D80(Object *obj, const Coord3D *newPos);
 	void removePos(Object *obj);
 	PathfindCell *getCell(PathfindLayerEnum layer, Int cellX, Int cellY);
 	Bool worldToCell(const Coord3D *worldPosition, ICoord2D *cellIndex);
@@ -209,7 +197,7 @@ protected:
 /**
  * Updates the position cell for an ai unit.
  */
-Bool Pathfinder::updatePos(Object *obj, const Coord3D *newPos)
+Bool Pathfinder::rva003E9D80(Object *obj, const Coord3D *newPos)
 {
 	if (obj->isEffectivelyDead())
 	{
@@ -328,12 +316,14 @@ Bool Pathfinder::updatePos(Object *obj, const Coord3D *newPos)
 			if (doLayer)
 			{
 				cell = getCell(layer, i, j);
-				if (cell) cell->rva003E9D80CanTakePos(obj, objID, cellNdx);
+				if (cell && (cell->getPosUnit() == 0 || cell->getGoalUnit() == obj->getID()))
+					cell->setPosUnit(objID, cellNdx);
 			}
 			if (doGround)
 			{
 				cell = getGroundCell(i, j);
-				if (cell) cell->rva003E9D80CanTakePos(obj, objID, cellNdx);
+				if (cell && (cell->getPosUnit() == 0 || cell->getGoalUnit() == obj->getID()))
+					cell->setPosUnit(objID, cellNdx);
 			}
 		}
 	}

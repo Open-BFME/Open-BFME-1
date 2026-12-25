@@ -1,0 +1,143 @@
+diff --git a/game/GameEngine/Source/GameLogic/Object/Contain/OpenContainExitObjectInAHurry.cpp b/game/GameEngine/Source/GameLogic/Object/Contain/OpenContainExitObjectInAHurry.cpp
+index 43776d627f..46103985bb 100644
+--- a/game/GameEngine/Source/GameLogic/Object/Contain/OpenContainExitObjectInAHurry.cpp
++++ b/game/GameEngine/Source/GameLogic/Object/Contain/OpenContainExitObjectInAHurry.cpp
+@@ -162,7 +162,7 @@ public:
+ 	void addObjectToPathfindMap(Object *object);
+ 	void removePos(Object *object);
+ 	void removeGoal(Object *object);
+-	void updatePos(Object *object, const Coord3D *position);
++	bool rva003E9D80(Object *object, const Coord3D *position);
+ 	void updateGoal003E9720(Object *object, const Coord3D *position,
+ 		PathfindLayerEnum layer, const char *file, Int line);
+ 	Bool adjustToPossibleDestination(Object *object,
+@@ -309,7 +309,7 @@ void OpenContain::exitObjectInAHurry(Object *exitObject)
+ 			{
+ 				TheAI->pathfinder()->removePos(me);
+ 				TheAI->pathfinder()->removeGoal(me);
+-				TheAI->pathfinder()->updatePos(me, me->getPosition());
++				TheAI->pathfinder()->rva003E9D80(me, me->getPosition());
+ 				TheAI->pathfinder()->updateGoal003E9720(me, me->getPosition(),
+ 					TheTerrainLogic->getLayerForDestination(me,
+ 						me->getPosition()), "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\OpenContain.cpp", 0x605);
+diff --git a/game/GameEngine/Source/GameLogic/Object/Contain/OpenContainExitObjectViaDoor.cpp b/game/GameEngine/Source/GameLogic/Object/Contain/OpenContainExitObjectViaDoor.cpp
+index 46e8bc4d71..b9614b3f23 100644
+--- a/game/GameEngine/Source/GameLogic/Object/Contain/OpenContainExitObjectViaDoor.cpp
++++ b/game/GameEngine/Source/GameLogic/Object/Contain/OpenContainExitObjectViaDoor.cpp
+@@ -170,7 +170,7 @@ public:
+ 	void addObjectToPathfindMap(Object *object);
+ 	void removePos(Object *object);
+ 	void removeGoal(Object *object);
+-	void updatePos(Object *object, const Coord3D *position);
++	bool rva003E9D80(Object *object, const Coord3D *position);
+ 	void updateGoal003E9720(Object *object, const Coord3D *position,
+ 		PathfindLayerEnum layer, const char *file, Int line);
+ 	Bool adjustToPossibleDestination(Object *object,
+@@ -315,7 +315,7 @@ void OpenContain::exitObjectViaDoor(Object *exitObject, ExitDoorType)
+ 			{
+ 				TheAI->pathfinder()->removePos(me);
+ 				TheAI->pathfinder()->removeGoal(me);
+-				TheAI->pathfinder()->updatePos(me, me->getPosition());
++				TheAI->pathfinder()->rva003E9D80(me, me->getPosition());
+ 				TheAI->pathfinder()->updateGoal003E9720(me, me->getPosition(),
+ 					TheTerrainLogic->getLayerForDestination(me,
+ 						me->getPosition()), "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\OpenContain.cpp", 0x5A3);
+diff --git a/game/GameEngine/Source/GameLogic/Object/Contain/SiegeEngineContainExitObjectViaDoor.cpp b/game/GameEngine/Source/GameLogic/Object/Contain/SiegeEngineContainExitObjectViaDoor.cpp
+index 1d2211a9ea..83ee0ffdc1 100644
+--- a/game/GameEngine/Source/GameLogic/Object/Contain/SiegeEngineContainExitObjectViaDoor.cpp
++++ b/game/GameEngine/Source/GameLogic/Object/Contain/SiegeEngineContainExitObjectViaDoor.cpp
+@@ -184,7 +184,7 @@ public:
+ 	void addObjectToPathfindMap(Object *object);
+ 	void removePos(Object *object);
+ 	void removeGoal(Object *object);
+-	void updatePos(Object *object, const Coord3D *position);
++	bool rva003E9D80(Object *object, const Coord3D *position);
+ 	void updateGoal003E9720(Object *object, const Coord3D *position,
+ 		PathfindLayerEnum layer, const char *file, Int line);
+ 	Real getLayerHeight(PathfindLayerEnum layer, const Coord3D *position, Coord3D *normal);
+diff --git a/game/GameEngine/Source/GameLogic/Object/Object.cpp b/game/GameEngine/Source/GameLogic/Object/Object.cpp
+index b22c060b91..ffb1a364fb 100644
+--- a/game/GameEngine/Source/GameLogic/Object/Object.cpp
++++ b/game/GameEngine/Source/GameLogic/Object/Object.cpp
+@@ -108,7 +108,11 @@ template Int BitFlags<116>::getSingleBitFromName(const char *);
+ #include "GameClient/CommandXlat.h"
+ 
+ #include "GameLogic/AI.h"
++// Retail's position update at 0x003E9D80 returns bool and is not named updatePos
++// (its thunk contradicts that), so declare it beside Zero Hour's.
++#define updatePos updatePos( Object *obj, const Coord3D *newPos ); Bool rva003E9D80
+ #include "GameLogic/AIPathfind.h"
++#undef updatePos
+ #include "GameLogic/ExperienceTracker.h"
+ #include "GameLogic/FiringTracker.h"
+ #include "GameLogic/GameLogic.h"
+@@ -2292,7 +2296,7 @@ void Object::setLayer(PathfindLayerEnum layer)
+ 		}
+ 		TheAI->pathfinder()->removePos(this);
+ 		*layerField = layer;
+-		TheAI->pathfinder()->updatePos(this, getPosition());
++		TheAI->pathfinder()->rva003E9D80(this, getPosition());
+ 	}
+ }
+ 
+diff --git a/game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterfaceLoadPostProcess.cpp b/game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterfaceLoadPostProcess.cpp
+index 865e8dc438..0d230414f7 100644
+--- a/game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterfaceLoadPostProcess.cpp
++++ b/game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterfaceLoadPostProcess.cpp
+@@ -23,7 +23,7 @@
+ // 002E4030: ECX=owner singleton at VA 012F060C, Object argument, ret 4.
+ // Object::getLayer (ILT 0003A391 -> 001BEC20) returns int EAX, plain ret.
+ // Pathfinder methods use ECX=TheAI+0C pointee: removeGoal/removePos ret 4;
+-// updatePos ret 8; updateGoal ret 14h. The hub reads only Coord3D.x/y.
++// rva003E9D80 ret 8; updateGoal ret 14h. The hub reads only Coord3D.x/y.
+ // Keep the final owner call OUTSIDE the if/else: VC7.1 then restores EBX
+ // before that call in the stationary arm, exactly as retail does at +00C4.
+ 
+@@ -66,7 +66,7 @@ public:
+ 	void removeGoal(Object *obj);
+ 	void updateGoal003E9720(Object *obj, const Coord3D *pos, int layer, const char *file, int line);
+ 	void removePos(Object *obj);
+-	void updatePos(Object *obj, const Coord3D *pos);
++	bool rva003E9D80(Object *obj, const Coord3D *pos);
+ };
+ 
+ extern void j_0000cb3f();
+@@ -185,7 +185,7 @@ void AIUpdateInterface::loadPostProcess()
+ 				object, posPtr, layer,
+ 				"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate.cpp", 0x20eb);
+ 			reinterpret_cast<Pathfinder *>(TheAI->m_pathfinderRaw)->removePos(object);
+-			reinterpret_cast<Pathfinder *>(TheAI->m_pathfinderRaw)->updatePos(object, posPtr);
++			reinterpret_cast<Pathfinder *>(TheAI->m_pathfinderRaw)->rva003E9D80(object, posPtr);
+ 		}
+ 
+ 		{
+diff --git a/targets/game/reverse/identity_evidence/003e9d80-claim-value-temporary.md b/targets/game/reverse/identity_evidence/003e9d80-claim-value-temporary.md
+index f755513e5a..0110ef5b20 100644
+--- a/targets/game/reverse/identity_evidence/003e9d80-claim-value-temporary.md
++++ b/targets/game/reverse/identity_evidence/003e9d80-claim-value-temporary.md
+@@ -37,3 +37,12 @@ Rejected experiments include scalar and enum signedness, Boolean and byte result
+ ## Identity limits
+ 
+ The existing bank calls this Pathfinder::updatePos, supported by the corresponding Zero Hour operation and existing named callers. That evidence does not establish the exact retail spelling. The ILT oracle contradicts both the bank's Bool-returning decoration and the older void-returning decoration when checked against the actual thunk. Raw results are in build/updatepos-003e9d80/oracle.log. EA evidence supplies a Pathfinder source-file row but no method-name row for this target. The inherited bank name is retained for continuity; a production recovery needs an address-qualified name unless stronger identity evidence resolves the contradiction.
++
++## Pin retired
++
++The thunk table contradicts updatePos for this body in every return, access and parameter
++spelling tried (p_false 1.96e-04). The callers that spelled the call updatePos now use the
++address name, and the updatePos pin at the thunk 0x00013647 is retired. The body writes its
++result to AL, so the method is declared bool; no caller reads it.
++
++pin-identity-override: ?rva003E9D80@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z 0x00013647 caller=0x002284D0 the matched OpenContain::exitObjectViaDoor calls ILT 0x00013647 on TheAI+0x0C; the old updatePos pin is retired as ILT-contradicted
+diff --git a/targets/game/reverse/symbols.csv b/targets/game/reverse/symbols.csv
+index 4ec126c3fb..c0d426d529 100644
+--- a/targets/game/reverse/symbols.csv
++++ b/targets/game/reverse/symbols.csv
+@@ -89205,7 +89205,7 @@ name,address,notes
+ ?updatePlayerCells008FC3B0@PartitionManagerImpl008F8D60Element@@QAEXPAVPartitionManagerImpl008F8D60@@H@Z,0x008FC3B0,PartitionManager reveal-map per-cell call target; exact sibling implementation
+ ?updatePlayerCells008FC3B0@ShroudManagerImpl008FBA40Element@@QAEXPAVShroudManagerImpl@@H@Z,0x008FC3B0,RVA 0x008FB010 per-element player update call target
+ ?updatePlayerCells008FC450@ShroudManagerImpl008FBA40Element@@QAEXPAVShroudManagerImpl@@H@Z,0x008FC450,RVA 0x008FB060 per-element alternate player update call target
+-?updatePos@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@@Z,0x00013647,Open-BFME5 ILT; called by ?setLayer@Object@@QAEXW4PathfindLayerEnum@@@Z at 0x001BEBB0 on TheAI+0x0C with the object position after the layer store
++?rva003E9D80@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z,0x00013647,ILT thunk to the Pathfinder position update at 0x003E9D80; the thunk table contradicts updatePos so the name is its address
+ ?updateRecord@RecorderClass@@QAEXXZ,0x0009BFE0,zh-sweep callee pin derived from retail REL32 displacement
+ ?updateScorches@BaseHeightMapScorchUpdater@@QAEXXZ,0x00032966,BaseHeightMap scorch update ILT thunk
+ ?updateShadowState@W3DVolumetricShadow@@QAEXXZ,0x0001315B,render helper ILT
