@@ -137,7 +137,8 @@ public:
 	void bfmeForward(void);					// retail 0x0000B23A
 };
 
-extern Gen_00C6FFA0Target TheBfmeObject_00C6FFA0;		// 0x12f1404
+// 0x12f1404 is TheSkyboxTextureSets; this atexit thunk tears it down.
+extern "C" Gen_00C6FFA0Target __identifier("?TheSkyboxTextureSets@@3V?$hash_map@VAsciiString@@PAVSkyboxTextureSet@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@4@V?$allocator@U?$pair@$$CBVAsciiString@@PAVSkyboxTextureSet@@@_STL@@@_STL@@@_STL@@A");
 class Gen_00C6FFC0Target
 {
 public:
@@ -925,7 +926,7 @@ void bfmeForward_00C6FF60(void)
 // ?bfmeForward_00C6FFA0@@YAXXZ
 void bfmeForward_00C6FFA0(void)
 {
-	TheBfmeObject_00C6FFA0.bfmeForward();
+	__identifier("?TheSkyboxTextureSets@@3V?$hash_map@VAsciiString@@PAVSkyboxTextureSet@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@4@V?$allocator@U?$pair@$$CBVAsciiString@@PAVSkyboxTextureSet@@@_STL@@@_STL@@@_STL@@A").bfmeForward();
 }
 // ?bfmeForward_00C6FFC0@@YAXXZ
 void bfmeForward_00C6FFC0(void)

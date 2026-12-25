@@ -81,6 +81,8 @@ struct Rva00C6B4E0Init
 		(this->*call.method)();
 	}
 	~Rva00C6B4E0Init();
+
+	char m_storage[0x14];
 };
 
 struct Rva00C6B840Init
@@ -166,10 +168,10 @@ extern "C" { Rva00C6B450Init __identifier("?TheCloudEffectSaved@@3UCloudEffect@@
 // the name its consumers bind; define the storage under that symbol.
 // Retire ?g_rva012F1198@@3URva00C6B450Init@@A
 extern "C" { Rva00C6B450Init __identifier("?TheCloudEffectActive@@3UCloudEffect@@A"); }
-// 0x012F1404 is recorded (DIR32) as ?TheBfmeObject_00C6FFA0@@3VGen_00C6FFA0Target@@A,
-// the name its consumers bind; define the storage under that symbol.
+// 0x012F1404 is TheSkyboxTextureSets (parseSkyboxTextureSet, 0x000B8C90): the
+// 20-byte STLport hash_map that the INI and water units share.
 // Retire ?g_rva012F1404@@3URva00C6B4E0Init@@A
-extern "C" { Rva00C6B4E0Init __identifier("?TheBfmeObject_00C6FFA0@@3VGen_00C6FFA0Target@@A"); }
+extern "C" { Rva00C6B4E0Init __identifier("?TheSkyboxTextureSets@@3V?$hash_map@VAsciiString@@PAVSkyboxTextureSet@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@4@V?$allocator@U?$pair@$$CBVAsciiString@@PAVSkyboxTextureSet@@@_STL@@@_STL@@@_STL@@A"); }
 // 0x012F1990 is recorded (DIR32) as ?TheBfmeObject_00C70090@@3VGen_00C70090Target@@A,
 // the name its consumers bind; define the storage under that symbol.
 extern "C" { Rva00C6B840Init __identifier("?TheBfmeObject_00C70090@@3VGen_00C70090Target@@A"); }
