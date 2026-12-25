@@ -214,7 +214,6 @@ public:
 	void putInBucket( void *bucket ) { ((BfmeThingBRE *)this)->bfmeGoBRE( bucket ); }
 	void detachFromBucket( void ) { ((Gen_003F69E0 *)this)->bfmeDetach(); }
 	void putOnClosedList( BfmeNodeNO **list ) { ((BfmeThingNO *)this)->bfmeMoveNO( list ); }
-	void releaseInfo( void ) { ((Rva003F7380State *)this)->finishReset(); }
 	PathfindCellInfo *m_info;				// +0x00
 	unsigned char m_pad04[0x0c - 0x04];
 	UnsignedInt m_packed;					// +0x0c
@@ -322,7 +321,6 @@ public:
 		worldToCell( pos, &cell );
 		return getCell( layer, cell.x, cell.y );
 	}
-	void cleanOpenAndClosedLists( void ) { ((PathfindCellInfoPool *)this)->reset(); }
 private:
 	unsigned char m_pad004[0x08 - 0x04];
 	Bool m_isMapReady;						// +0x008
@@ -340,6 +338,11 @@ private:
 	unsigned char m_padc9d[0x2470c - 0xc9d];
 	_STL::vector<Coord3D> m_bfmeWaypoints;	// +0x2470c
 };
+// Zero Hour's PathfindCell::releaseInfo and Pathfinder::cleanOpenAndClosedLists.
+// They are static here because AIPathfind.cpp still defines the member names.
+static __forceinline void releaseCellInfo( PathfindCell *cell ) { ((Rva003F7380State *)cell)->finishReset(); }
+static __forceinline void cleanCellLists( Pathfinder *pathfinder ) { ((PathfindCellInfoPool *)pathfinder)->reset(); }
+
 extern "C" __declspec(dllimport) double __cdecl floor( double );
 __forceinline long fast_float2long_round( float value )
 {
@@ -566,9 +569,9 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 			{
 				m_isTunneling = false;
 				Path *path = buildActualPath( obj, locomotorSet.getValidSurfaces(), from, goalCell, centerInCell, blocked );
-				cell->releaseInfo();
-				goalCell->releaseInfo();
-				cleanOpenAndClosedLists();
+				releaseCellInfo( cell );
+				releaseCellInfo( goalCell );
+				cleanCellLists( this );
 				return path;
 			}
 			foundGoal = true;
@@ -638,12 +641,12 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 		adjustTo.x = closestCell->getXIndex() * 10 + 5.0f;
 		adjustTo.y = closestCell->getYIndex() * 10 + 5.0f;
 		Path *path = buildActualPath( obj, locomotorSet.getValidSurfaces(), from, closestCell, centerInCell, blocked );
-		cleanOpenAndClosedLists();
-		goalCell->releaseInfo();
+		cleanCellLists( this );
+		releaseCellInfo( goalCell );
 		return path;
 	}
-	goalCell->releaseInfo();
-	cleanOpenAndClosedLists();
+	releaseCellInfo( goalCell );
+	cleanCellLists( this );
 	return 0;
 }
 }

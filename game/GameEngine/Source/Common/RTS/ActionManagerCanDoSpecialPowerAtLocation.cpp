@@ -161,6 +161,14 @@ template BitFlags<192>::BitFlags(BitFlags<192>::BogusInitType, int);
 template BitFlags<192>::BitFlags(BitFlags<192>::BogusInitType, int, int, int,
                                  int);
 typedef BitFlags<192> KindOfMask192;
+// Retail builds the one-index masks through ILT 0x00008D0F, the alternate thunk to
+// the constructor copy 0x000C4B00, not the canonical 0x001C5450. This TU-only
+// subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public KindOfMask192 {
+public:
+  KindOfMaskTypeAltThunk(BogusInitType, int);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 extern const KindOfMask192 KINDOFMASK_NONE;
 // Recorded name of the constructor that sets two bits of the same mask.
 class KindOfMask {
@@ -431,7 +439,7 @@ bool ActionManager::canDoSpecialPowerAtLocation(
         iter = ThePartitionManager->iterate(
             loc, 575.0f, ITER_FASTEST,
             &PartitionFilterAcceptByKindOf(
-                KindOfMask192(KindOfMask192::kInit, 119), KINDOFMASK_NONE),
+                KindOfMaskTypeAltThunk(KindOfMask192::kInit, 119), KINDOFMASK_NONE),
             false);
         while ((other = iter.next()) != 0) {
           Rva0036CD30Owner *castle =
@@ -455,7 +463,7 @@ bool ActionManager::canDoSpecialPowerAtLocation(
         if (!mod->rva000C6930Slot58(loc))
           return false;
         PartitionFilterAcceptByKindOf filter(
-            KindOfMask192(KindOfMask192::kInit, 7), KINDOFMASK_NONE);
+            KindOfMaskTypeAltThunk(KindOfMask192::kInit, 7), KINDOFMASK_NONE);
         if (ThePartitionManager->getClosestObject(loc, 1.0f, FROM_CENTER_2D,
                                                   &filter))
           return false;
@@ -468,7 +476,7 @@ bool ActionManager::canDoSpecialPowerAtLocation(
       }
       case 114: {
         PartitionFilterAcceptByKindOf filter(
-            KindOfMask192(KindOfMask192::kInit, 7), KINDOFMASK_NONE);
+            KindOfMaskTypeAltThunk(KindOfMask192::kInit, 7), KINDOFMASK_NONE);
         if (ThePartitionManager->getClosestObject(loc, 1.0f, FROM_CENTER_2D,
                                                   &filter))
           return false;
@@ -489,7 +497,7 @@ bool ActionManager::canDoSpecialPowerAtLocation(
         Object *closest = ThePartitionManager->getClosestObject(
             loc, 200.0f, FROM_CENTER_2D,
             Rva0025ED50RootFilter().link(&PartitionFilterAcceptByKindOf(
-                KindOfMask192(KindOfMask192::kInit, 165), KINDOFMASK_NONE)));
+                KindOfMaskTypeAltThunk(KindOfMask192::kInit, 165), KINDOFMASK_NONE)));
         if (!closest)
           return false;
       }
@@ -561,7 +569,7 @@ bool ActionManager::canDoSpecialPowerAtLocation(
         Rva0025ED50WideResult iter = ThePartitionManager->iterate(
             loc, 675.0f, ITER_FASTEST,
             &PartitionFilterAcceptByKindOf(
-                KindOfMask192(KindOfMask192::kInit, 119), KINDOFMASK_NONE),
+                KindOfMaskTypeAltThunk(KindOfMask192::kInit, 119), KINDOFMASK_NONE),
             false);
         Object *other = iter.rva000C44D0Next();
         KW16_(loc)
@@ -600,7 +608,7 @@ bool ActionManager::canDoSpecialPowerAtLocation(
         Object *closest = ThePartitionManager->getClosestObject(
             loc, 200.0f, FROM_CENTER_2D,
             &PartitionFilterAcceptByKindOf(
-                KindOfMask192(KindOfMask192::kInit, 59), KINDOFMASK_NONE));
+                KindOfMaskTypeAltThunk(KindOfMask192::kInit, 59), KINDOFMASK_NONE));
         if (closest)
           return false;
         Coord3D pos;
@@ -644,7 +652,7 @@ bool ActionManager::canDoSpecialPowerAtLocation(
         Object *closest = ThePartitionManager->getClosestObject(
             loc, 125.0f, FROM_CENTER_2D,
             &PartitionFilterAcceptByKindOf(
-                KindOfMask192(KindOfMask192::kInit, 59), KINDOFMASK_NONE));
+                KindOfMaskTypeAltThunk(KindOfMask192::kInit, 59), KINDOFMASK_NONE));
         if (closest)
           return false;
         {
