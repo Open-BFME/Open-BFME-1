@@ -4,6 +4,12 @@
 #include "PreRTS.h"
 #include "Common/IgnorePreferences.h"
 
+// The two narrow temporaries release their buffers directly at 0x00887940.
+inline AsciiString::~AsciiString()
+{
+	reinterpret_cast<StringBase<char> *>(this)->releaseBuffer();
+}
+
 // ?getIgnores@IgnorePreferences@@QAE?AV?$map@HVAsciiString@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVAsciiString@@@_STL@@@3@@_STL@@XZ
 IgnorePrefMap IgnorePreferences::getIgnores(void)
 {

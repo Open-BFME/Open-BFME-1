@@ -46,6 +46,18 @@
 #include "Common/IgnorePreferences.h"
 #include "Common/QuotedPrintable.h"
 
+// The two narrow temporaries release their buffers directly at 0x00887940.
+inline AsciiString::~AsciiString()
+{
+	reinterpret_cast<StringBase<char> *>(this)->releaseBuffer();
+}
+
+// The wide argument releases its buffer at 0x008881D0.
+inline UnicodeString::~UnicodeString()
+{
+	reinterpret_cast<StringBase<unsigned short> *>(this)->releaseBuffer();
+}
+
 class Gen000871D0Owner : public UserPreferences
 {
 public:
