@@ -25440,5 +25440,95 @@
   "after_sha256": "39fcf3f0b05c300739924d7472f91c4c1adf62a7f56200b7d4167eebe6bee048",
   "evidence": "targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md",
   "reason": "The attempt built postTimedOp's holder through LoadGameFadeHolder(AsciiString). Retail's thunk table contradicts that decorated constructor name at 0x0038BD90 (tools/ilt_oracle.py) and the commit guard refuses it. The ledger already names that body Rva0038BD90NamedPtr, so the source uses that class."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x001e9fd0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/Rva002417E0MemberMove.cpp",
+  "old_name": "m_linearTargets",
+  "new_name": "rva001B8010",
+  "before_sha256": "ea7288a4631e8e1f740abb10b5529fa50aa2e34d7373cf7c0a23d3bfe78b1936",
+  "after_sha256": "51306024a3b924e209b5ff93c2d0bcb546a5910ec06b00962e1b214268db026a",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false file pair: over the whole range git pairs this deleted draft with a source that landed another function; its real successor is WeaponRva001E9FD0PrivateFire.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/WeaponRva001E9FD0PrivateFire.cpp",
+  "old_name": "body",
+  "new_name": "rva001E9380",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "0965a7cf666cf7d02ec299223acf846203476f50eebd1bc1e0cf45d783e21556",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false file pair: over the whole range git pairs this deleted draft with a source that landed another function; its real successor is Rva002417E0MemberMove.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/WeaponRva001E9FD0PrivateFire.cpp",
+  "old_name": "pad000",
+  "new_name": "m_bfmeGap",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "0965a7cf666cf7d02ec299223acf846203476f50eebd1bc1e0cf45d783e21556",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false file pair: over the whole range git pairs this deleted draft with a source that landed another function; its real successor is Rva002417E0MemberMove.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/WeaponRva001E9FD0PrivateFire.cpp",
+  "old_name": "pad048",
+  "new_name": "m_bfmeHead",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "0965a7cf666cf7d02ec299223acf846203476f50eebd1bc1e0cf45d783e21556",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false file pair: over the whole range git pairs this deleted draft with a source that landed another function; its real successor is Rva002417E0MemberMove.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/WeaponRva001E9FD0PrivateFire.cpp",
+  "old_name": "slot048",
+  "new_name": "bfmeSpare002LO",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "0965a7cf666cf7d02ec299223acf846203476f50eebd1bc1e0cf45d783e21556",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false file pair: over the whole range git pairs this deleted draft with a source that landed another function; its real successor is Rva002417E0MemberMove.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/WeaponRva001E9FD0PrivateFire.cpp",
+  "old_name": "slot04C",
+  "new_name": "bfmeSpare003LO",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "0965a7cf666cf7d02ec299223acf846203476f50eebd1bc1e0cf45d783e21556",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false file pair: over the whole range git pairs this deleted draft with a source that landed another function; its real successor is Rva002417E0MemberMove.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/WeaponRva001E9FD0PrivateFire.cpp",
+  "old_name": "slot050",
+  "new_name": "bfmeSpare004LO",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "0965a7cf666cf7d02ec299223acf846203476f50eebd1bc1e0cf45d783e21556",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false file pair: over the whole range git pairs this deleted draft with a source that landed another function; its real successor is Rva002417E0MemberMove.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/WeaponRva001E9FD0PrivateFire.cpp",
+  "old_name": "slot054",
+  "new_name": "bfmeDoLO",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "0965a7cf666cf7d02ec299223acf846203476f50eebd1bc1e0cf45d783e21556",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false file pair: over the whole range git pairs this deleted draft with a source that landed another function; its real successor is Rva002417E0MemberMove.cpp"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x002417e0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/WeaponRva001E9FD0PrivateFire.cpp",
+  "old_name": "slot058",
+  "new_name": "bfmeSpare006LO",
+  "before_sha256": "88aa72e4267495eba7c18b59dd9845ec513c1c0cd9a4840ac4f055e455067f1c",
+  "after_sha256": "0965a7cf666cf7d02ec299223acf846203476f50eebd1bc1e0cf45d783e21556",
+  "evidence": "targets/game/reverse/identity_evidence/002417e0-draft-file-pairs.md",
+  "reason": "false file pair: over the whole range git pairs this deleted draft with a source that landed another function; its real successor is Rva002417E0MemberMove.cpp"
  }
 ]
