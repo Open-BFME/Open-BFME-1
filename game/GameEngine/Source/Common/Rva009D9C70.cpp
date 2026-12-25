@@ -1,4 +1,4 @@
-// cl: /O2 /Ob1 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /O2 /DNDEBUG /DWIN32 /MD /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 // Retail 009D9C70..009D9D80, between INT3 padding runs. The three calls
 // to bfmeAppend use newline, null and "<%s>\n". The following calls are

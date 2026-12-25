@@ -77,20 +77,27 @@ public:
 extern GameLogic *TheGameLogic;
 extern Display *TheDisplay;
 
-class Rva00490350Base
+extern "C" const void *__identifier("??_7Rva00490350Base@@6B@")[];
+// Rva00490470's vtable is referenced via `novtable` directly.
+
+class __declspec(novtable) Rva00490350BaseView
 {
 public:
-	__forceinline Rva00490350Base(void)
+	__forceinline Rva00490350BaseView(void)
 	{
+		*(const void ***)this = __identifier("??_7Rva00490350Base@@6B@");
 		m_bfmeNext = reinterpret_cast<Rva00490350Base *>(g_bfmeHeadCA);
 
-		g_bfmeHeadCA = reinterpret_cast<Gen_004902A0 *>(static_cast<Rva00490350Base *>(this));
+		g_bfmeHeadCA = reinterpret_cast<Gen_004902A0 *>(this);
 
 		m_bfmeCount = 0;
 		m_bfmeArmed = true;
 	}
 
-	virtual ~Rva00490350Base(void);
+	virtual ~Rva00490350BaseView(void)
+	{
+		*(const void ***)this = __identifier("??_7Rva00490350Base@@6B@");
+	}
 
 	Rva00490350Base *m_bfmeNext;				// +0x04
 	int m_bfmeCount;					// +0x08
@@ -98,7 +105,7 @@ public:
 };
 
 // Its destructor is 0x00490470, which ~Gen_00491580 (0x00491620) ends by calling.
-class Rva00490470 : public Rva00490350Base
+class __declspec(novtable) Rva00490470 : public Rva00490350BaseView
 {
 public:
 	virtual ~Rva00490470(void);

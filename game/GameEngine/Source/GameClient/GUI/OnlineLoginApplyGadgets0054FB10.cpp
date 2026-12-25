@@ -15,7 +15,6 @@
 #define _WCTYPE_INLINE_DEFINED
 #include "ascii_string.h"
 #include "unicode_string.h"
-template<class T> inline T StringBase<T>::getCharAt(int i) const { if(m_data) return m_data->data[i]; return 0; }
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short>*)this)->releaseBuffer(); }
 #undef iswalnum
 extern "C" __declspec(dllimport) int __cdecl iswalnum(unsigned short);
@@ -74,9 +73,11 @@ bool BfmeAptScreenOnlineLogin::applyLoginGadgets0054FB10() {
    UnicodeString text78=bfmeGetTextAt78();
    unsigned index=0x342c2be0;
    for(;;) {
-    unsigned len78=text78.getLength();
+    unsigned len78 = (*(StringHeader0054FB10*const*)&text78) ? (unsigned short)(*(StringHeader0054FB10*const*)&text78)->field04 : 0;
     if(Rva0054E5E0(index,Rva0054E860(len78,len78))==0x342c2be0) break;
-    if(iswalnum(text78.getCharAt(Rva0054E9E0(index,index)))) ++count;
+    int idx78=Rva0054E9E0(index,index);
+    unsigned short ch78 = (*(StringHeader0054FB10*const*)&text78) ? reinterpret_cast<const unsigned short*>((*(StringHeader0054FB10*const*)&text78)+1)[idx78] : 0;
+    if(iswalnum(ch78)) ++count;
     index=Rva0054E7E0(index,0x352d2ff1);
    }
    unsigned encodedCount=Rva0054E8E0(count,count);

@@ -42,7 +42,8 @@ void WaterTracksRenderSystem::saveTracks()
 	}
 	AsciiString file_name = ((BFMETerrainLogic *)TheTerrainLogic)->getSourceFilename();
 	char path[256];
-	strcpy(path, file_name.str());
+	const char *file_name_ptr = *(const char * const *)&file_name;
+	strcpy(path, file_name_ptr ? file_name_ptr + 8 : "");
 	Int length = strlen(path);
 	strcpy(path + length - 4, ".wak");
 

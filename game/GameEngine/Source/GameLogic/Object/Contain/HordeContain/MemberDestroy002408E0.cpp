@@ -1,4 +1,4 @@
-// cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Source/GameLogic/Object /Igame/GameEngine/Source/GameClient
+// cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/GameEngine/Source/GameLogic/Object /Igame/GameEngine/Source/GameClient
 // stlport
 // HordeContain secondary receiver at complete owner +0xE4.
 #include <list>

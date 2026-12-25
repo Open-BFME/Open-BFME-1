@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 // Open-BFME: 0x009013A0 parses a '#' descriptor for its sole caller 0x00901F80,
 // which calls it only when the model name starts with '#'. 0x00901160 splits

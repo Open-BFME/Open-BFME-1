@@ -1,3 +1,4 @@
+// cl: /DNDEBUG /DWIN32 /MD /D_STLP_USE_STATIC_LIB
 // stlport
 // Clean C++ conversion of the writer close-tag method at retail RVA 0x009D9AD0.
 // The object carries the same pending flag and STLport string stack as the

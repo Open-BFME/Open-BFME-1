@@ -1,7 +1,7 @@
 // ?processNestedRiders@Rva0024C940Owner@@QAEXXZ
 // Retail RVA 0x0024C940, reached as the second containment-maintenance call
 // from HordeTransportContain::update.
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 #include <list>
 
