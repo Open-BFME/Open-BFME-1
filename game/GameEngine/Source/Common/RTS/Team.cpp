@@ -2037,41 +2037,18 @@ void Team::notifyTeamOfObjectDeath( void )
 // the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------
-Bool Team::didPartialExit(PolygonTrigger *pTrigger, UnsignedInt whichToConsider) const
+// ?didPartialExit@Team@@QBE_NPAVPolygonTrigger@@I@Z: retail body 0x000F57C0 lives in game/GameEngine/Source/Common/RTS/TeamTriggerAreaTests.cpp;
+// the Zero Hour body here was a second strong definition.
+// It was also the last user of the static locoSetMatches (0x000EC7E0); this keeps that body emitted.
+// Calls, not its address: the compiler gives a static with known callers retail's register convention.
+// ?forceTeamLocoSetMatches@@YAHHHI@Z absent-from-retail
+Int forceTeamLocoSetMatches(LocomotorSurfaceTypeMask first, LocomotorSurfaceTypeMask second, UnsignedInt surfaceBitFlags)
 {
-	// If any units entered or exited, they set this flag.
-	if (!*(const Bool *)((const char *)this + 0x30)) return false;
-	volatile Int bfmeFramePad[ 6 ];
-	bfmeFramePad[ 0 ] = 0;
-
-	for (DLINK_ITERATOR<Object> iter = iterate_TeamMemberList(); !iter.done(); iter.advance())
-	{
-		AIUpdateInterface *ai = iter.cur()->getAIUpdateInterface();
-		if (ai) {
-			const LocomotorSet& locoSet = ai->getLocomotorSet();
-			{
-				if (!locoSetMatches(locoSet.getValidSurfaces(), whichToConsider)) {
-					continue;
-				}
-			}
-		} else {
-			// things without ai should consider themselves ground units
-			if (!locoSetMatches(LOCOMOTORSURFACE_GROUND, whichToConsider)) {
-				continue;
-			}
-		}
-
-		if (iter.cur()->isEffectivelyDead())
-			continue;
-
-		if (iter.cur()->isKindOf(KINDOF_INERT))
-			continue;
-
-		if (iter.cur()->didExit(pTrigger)) {
-			return true;
-		} 
-	}
-	return false;
+	if (!locoSetMatches(first, surfaceBitFlags))
+		return 1;
+	if (!locoSetMatches(second, surfaceBitFlags))
+		return 2;
+	return 0;
 }
 
 // ------------------------------------------------------------------------

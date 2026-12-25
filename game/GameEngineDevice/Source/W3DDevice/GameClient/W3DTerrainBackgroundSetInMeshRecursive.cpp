@@ -15,7 +15,7 @@ class Rva00729370BitPlane
 {
 public:
 	bool test( int x, int y ) const;
-	bool testInline( int x, int y ) const
+	__forceinline bool testInline( int x, int y ) const
 	{
 		register const Rva00729370BitPlane *self = this;
 		if( x < 0 || y < 0 || y >= self->m_height || x >= self->m_width ) return false;

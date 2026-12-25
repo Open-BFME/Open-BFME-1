@@ -41,9 +41,12 @@ Rva00892640Item::Rva00892640Item()
 }
 
 // The emitted 53-byte helper also occurs at 0x008924B0, which already has a
-// differently named owner. Keep it for inlining without claiming a second row.
+// differently named owner. Keep it for inlining only: it is always inlined, so no
+// second definition is emitted here. Rva00893F10ContainerInsert.cpp calls it
+// under this name, so bind the name to that owner (Common/BfmeConv1045.cpp).
+#pragma comment(linker, "/alternatename:??4Rva00892640Item@@QAEAAU0@ABU0@@Z=?bfmeGo1045G@BfmeG1045@@QAEPAV1@PAV1@@Z")
 // ??4Rva00892640Item@@QAEAAU0@ABU0@@Z present-unmatched
-Rva00892640Item &Rva00892640Item::operator=(
+__forceinline Rva00892640Item &Rva00892640Item::operator=(
 	const Rva00892640Item &other)
 {
 	BfmeStringData3AF0 *incoming = other.m_handle;

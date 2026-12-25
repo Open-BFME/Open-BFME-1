@@ -29,7 +29,9 @@ struct Rva00892640Item
 	void *m_extra;
 };
 
-Rva00892640Item::Rva00892640Item()
+// The constructor and destructor bodies are inlined here; the retail copies
+// 0x00892870 and 0x00892890 live in Common/Rva00895050InlineContainerSwap.cpp.
+__forceinline Rva00892640Item::Rva00892640Item()
 {
 	m_handle = sharedEmptyString012D5298();
 	++m_handle->m_refs;
@@ -37,8 +39,10 @@ Rva00892640Item::Rva00892640Item()
 }
 
 // As in Rva00895050InlineContainerSwap.cpp, resize inlines this assignment.
+// Always inlined, so no second definition is emitted; the retail body
+// 0x008924B0 lives in Common/BfmeConv1045.cpp.
 // ??4Rva00892640Item@@QAEAAU0@ABU0@@Z present-unmatched
-Rva00892640Item &Rva00892640Item::operator=(const Rva00892640Item &other)
+__forceinline Rva00892640Item &Rva00892640Item::operator=(const Rva00892640Item &other)
 {
 	BfmeStringData3AF0 *incoming = other.m_handle;
 	++incoming->m_refs;
@@ -51,7 +55,7 @@ Rva00892640Item &Rva00892640Item::operator=(const Rva00892640Item &other)
 	return *this;
 }
 
-Rva00892640Item::~Rva00892640Item()
+__forceinline Rva00892640Item::~Rva00892640Item()
 {
 	BfmeStringData3AF0 *old = m_handle;
 	--old->m_refs;

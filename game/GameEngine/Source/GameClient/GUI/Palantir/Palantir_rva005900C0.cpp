@@ -8,7 +8,6 @@
 
 
 template<class T> inline bool StringBase<T>::isEmpty() const { return !m_data || !m_data->length; }
-template<class T> inline bool StringBase<T>::isNotEmpty() const { return m_data && m_data->length; }
 inline UnicodeString::UnicodeString() { m_text=0; }
 inline UnicodeString::UnicodeString(const UnicodeString &s) { ((StringBase<unsigned short>*)this)->StringBase<unsigned short>::StringBase(*(const StringBase<unsigned short>*)&s); }
 inline UnicodeString::UnicodeString(const wchar_t *s) { ((StringBase<unsigned short>*)this)->StringBase<unsigned short>::StringBase((const unsigned short*)s); }
@@ -53,7 +52,7 @@ void Rva00593E60State::rva005900C0(Rva0058BE30FourString *record) {
     if(m_value4<0) return;
     UnicodeString first(record->m_string4);
     UnicodeString second(record->m_string8);
-    if(first.isEmpty() && second.isNotEmpty())
+    if(first.isEmpty() && !second.isEmpty())
         ((StringBase<unsigned short>*)&first)->swap(*(StringBase<unsigned short>*)&second);
     BfmeVec2EV extents;
     { BfmeVec2EV a,b;
@@ -65,7 +64,7 @@ void Rva00593E60State::rva005900C0(Rva0058BE30FourString *record) {
     m_ptr18->slot04(first);
     m_ptr18->slot3C(&width,&firstHeight);
     float firstSize=(float)firstHeight;
-    if(first.isNotEmpty() && extents.m_bfmeYEV>firstSize) firstSize=extents.m_bfmeYEV;
+    if(!first.isEmpty() && extents.m_bfmeYEV>firstSize) firstSize=extents.m_bfmeYEV;
     UnicodeString hotkey;
     if(record->m_word10) {
         UnicodeString letter((const wchar_t*)&record->m_word10,1);
@@ -75,11 +74,11 @@ void Rva00593E60State::rva005900C0(Rva0058BE30FourString *record) {
     m_ptr20->slot3C(&width,&hotkeyHeight);
     float hotkeySize=(float)hotkeyHeight;
     if(record->m_word10) {
-        if(first.isNotEmpty() && firstSize>hotkeySize) hotkeySize=firstSize;
+        if(!first.isEmpty() && firstSize>hotkeySize) hotkeySize=firstSize;
     } else hotkeySize=firstSize;
     total+=hotkeySize;
     m_ptr1C->slot04(second);
-    if(second.isNotEmpty()) {
+    if(!second.isEmpty()) {
         m_ptr1C->slot3C(&width,&height);
         float secondSize=(float)height;
         if(extents.m_bfmeYEV>secondSize) secondSize=extents.m_bfmeYEV;

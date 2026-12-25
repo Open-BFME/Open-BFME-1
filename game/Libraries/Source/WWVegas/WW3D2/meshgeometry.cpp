@@ -1977,17 +1977,8 @@ void MeshGeometryClass::Scale(const Vector3 &sc)
 
 
 // Destination pointers MUST point to arrays large enough to hold all vertices
-// ?MeshGeometryClass::get_deformed_vertices present-unmatched
-void MeshGeometryClass::get_deformed_vertices(Vector3 *dst_vert,const HTreeClass * htree)
-{
-	Vector3 * src_vert = Vertex->Get_Array();
-	uint16 * bonelink = VertexBoneLink->Get_Array();
-	for (int vi = 0; vi < Get_Vertex_Count(); vi++) {
-		const Matrix3D & tm = htree->Get_Transform(bonelink[vi]);
-		Matrix3D::Transform_Vector(tm, src_vert[vi], &(dst_vert[vi]));
-	}
-}
-
+// ?get_deformed_vertices@MeshGeometryClass@@IAEXPAVVector3@@PBVHTreeClass@@@Z: retail body 0x00925860 lives in MeshGeometryDeformedPositions.cpp;
+// the Zero Hour body here was a second strong definition.
 
 // Destination pointers MUST point to arrays large enough to hold all vertices
 // ?MeshGeometryClass::get_deformed_vertices present-unmatched

@@ -70,23 +70,8 @@ IPEnumeration::IPEnumeration( void )
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/IPEnumerationRuntime.cpp
-// ??1IPEnumeration@@ present-unmatched
-IPEnumeration::~IPEnumeration( void )
-{
-	if (m_isWinsockInitialized)
-	{
-		WSACleanup();
-		m_isWinsockInitialized = false;
-	}
-
-	EnumeratedIP *ip = m_IPlist;
-	while (ip)
-	{
-		ip = ip->getNext();
-		m_IPlist->deleteInstance();
-		m_IPlist = ip;
-	}
-}
+// ??1IPEnumeration@@QAE@XZ: retail body 0x00625040 lives in IPEnumerationRuntime.cpp;
+// the Zero Hour body here was a second strong definition.
 
 // Retail getAddresses is owned by IPEnumerationGetAddresses.cpp.
 

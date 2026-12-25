@@ -178,22 +178,8 @@ static DynamicVectorClass<Vector3>	_TempVertexBuffer;
  *                                                                                             *
  * HISTORY:                                                                                    *
  *=============================================================================================*/
-// ?MeshClass::MeshClass present-unmatched
-MeshClass::MeshClass(const MeshClass & that) :
-	RenderObjClass(that),
-	Model(NULL),
-	DecalMesh(NULL),
-	LightEnvironment(NULL),
-	BaseVertexOffset(that.BaseVertexOffset),
-	NextVisibleSkin(NULL),
-	IsDisabledByDebugger(false),
-	MeshDebugId(MeshDebugIdCount++),
-	m_alphaOverride(1.0f),
-	m_materialPassAlphaOverride(1.0f),
-	m_materialPassEmissiveOverride(1.0f)
-{
-	REF_PTR_SET(Model,that.Model);					// mesh instances share models by default
-}
+// ??0MeshClass@@QAE@ABV0@@Z: retail body 0x0092CD00 lives in MeshClassConstructor.cpp;
+// the Zero Hour body here was a second strong definition.
 
 
 /***********************************************************************************************

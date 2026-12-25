@@ -122,112 +122,13 @@ void W3DLaserDrawModuleData::buildFieldParse(MultiIniFieldParse& p)
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ??0W3DLaserDraw@@ present-unmatched
-W3DLaserDraw::W3DLaserDraw( Thing *thing, const ModuleData* moduleData ) : 
-	DrawModule( thing, moduleData ),
-	m_line3D(NULL),
-	m_texture(NULL),
-	m_textureAspectRatio(1.0f),
-	m_selfDirty(TRUE)
-{
-	Vector3 dummyPos1( 0.0f, 0.0f, 0.0f );
-	Vector3 dummyPos2( 1.0f, 1.0f, 1.0f );
-	Int i;
-
-	const W3DLaserDrawModuleData *data = getW3DLaserDrawModuleData();
-
-	m_texture = WW3DAssetManager::Get_Instance()->Get_Texture( data->m_textureName.str() );
-	if (m_texture)
-	{
-		if (!m_texture->Is_Initialized())
-			m_texture->Init();	//make sure texture is actually loaded before accessing surface.
-
-		SurfaceClass::SurfaceDescription surfaceDesc; 
-		m_texture->Get_Level_Description(surfaceDesc);
-		m_textureAspectRatio = (Real)surfaceDesc.Width/(Real)surfaceDesc.Height;
-	}
-
-	//Get the color components for calculation purposes.
-	Real innerRed, innerGreen, innerBlue, innerAlpha, outerRed, outerGreen, outerBlue, outerAlpha;
-	GameGetColorComponentsReal( data->m_innerColor, &innerRed, &innerGreen, &innerBlue, &innerAlpha );
-	GameGetColorComponentsReal( data->m_outerColor, &outerRed, &outerGreen, &outerBlue, &outerAlpha );
-
-	//Make sure our beams range between 1 and the maximum cap.
-#ifdef I_WANT_TO_BE_FIRED
-// srj sez: this data is const for a reason. casting away the constness because we don't like the values
-// isn't an acceptable solution. if you need to constrain the values, do so at parsing time, when
-// it's still legal to modify these values. (In point of fact, there's not even really any reason to limit
-// the numBeams or segments anymore.)
-	data->m_numBeams =		 __min( __max( 1, data->m_numBeams ), MAX_LASER_LINES );
-	data->m_segments =		 __min( __max( 1, data->m_segments ), MAX_SEGMENTS );
-	data->m_tilingScalar = __max( 0.01f, data->m_tilingScalar );
-#endif
-
-	//Allocate an array of lines equal to the number of beams * segments
-	m_line3D = NEW SegmentedLineClass *[ data->m_numBeams * data->m_segments ];
-
-	for( int segment = 0; segment < data->m_segments; segment++ )
-	{
-		//We don't care about segment positioning yet until we actually set the position
-		
-		// create all the lines we need at the right transparency level
-		for( i = data->m_numBeams - 1; i >= 0; i-- )
-		{
-			int index = segment * data->m_numBeams + i;
-
-			Real red, green, blue, alpha, width;
-
-			if( data->m_numBeams == 1 )
-			{	
-				width = data->m_innerBeamWidth;
-				alpha = innerAlpha;
-				red = innerRed * innerAlpha;
-				green = innerGreen * innerAlpha;
-				blue = innerBlue * innerAlpha;
-			}
-			else
-			{
-				//Calculate the scale between min and max values
-				//0 means use min value, 1 means use max value
-				//0.2 means min value + 20% of the diff between min and max
-				Real scale = i / ( data->m_numBeams - 1.0f);
-				
-				width		= data->m_innerBeamWidth	+ scale * (data->m_outerBeamWidth - data->m_innerBeamWidth);
-				alpha		= innerAlpha							+ scale * (outerAlpha - innerAlpha);
-				red			= innerRed								+ scale * (outerRed - innerRed) * innerAlpha;
-				green		= innerGreen							+ scale * (outerGreen - innerGreen) * innerAlpha;
-				blue		= innerBlue								+ scale * (outerBlue - innerBlue) * innerAlpha;
-			}
-
-			m_line3D[ index ] = NEW SegmentedLineClass;
-			
-			SegmentedLineClass *line = m_line3D[ index ];
-			if( line )
-			{
-				line->Set_Texture( m_texture );
-				line->Set_Shader( ShaderClass::_PresetAdditiveShader );	//pick the alpha blending mode you want - see shader.h for others.
-				line->Set_Width( width );
-				line->Set_Color( Vector3( red, green, blue ) );
-				line->Set_UV_Offset_Rate( Vector2(0.0f, data->m_scrollRate) );	//amount to scroll texture on each draw
-				if( m_texture )
-				{
-					line->Set_Texture_Mapping_Mode(SegLineRendererClass::TILED_TEXTURE_MAP);	//this tiles the texture across the line
-				}
-
-				// add to scene
-				W3DDisplay::m_3DScene->Add_Render_Object( line );	//add it to our scene so it gets rendered with other objects.
-
-				// hide the render object until the first time we come to draw it and
-				// set the correct position
-				line->Set_Visible( 0 );
-			}
-
-
-		}  // end for i
-
-	} //end segment loop
-
-}
+// ??0W3DLaserDraw@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x00757E70 lives in W3DLaserDrawBfmeConstructor.cpp;
+// the Zero Hour body here was a second strong definition.
+// The removed body emitted the vtable, the only user of the inline row forced here.
+#pragma inline_depth(0)
+// ?forceLaserReactToTransformChange@@YAXPAVW3DLaserDraw@@@Z absent-from-retail
+void forceLaserReactToTransformChange(W3DLaserDraw *draw) { draw->W3DLaserDraw::reactToTransformChange(NULL, NULL, 0.0f); }
+#pragma inline_depth()
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

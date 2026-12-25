@@ -87,6 +87,11 @@ class PlayingAudio
 {
 public:
 	virtual ~PlayingAudio();
+	void Release_Ref()
+	{
+		if (InterlockedDecrement(&m_refCount) <= 0)
+			delete this;
+	}
 
 	long m_refCount;
 	void *m_milesHandle;
@@ -109,8 +114,8 @@ public:
 	}
 	~PlayingAudioRef()
 	{
-		if (ptr && InterlockedDecrement(&ptr->m_refCount) <= 0)
-			delete ptr;
+		if (ptr)
+			ptr->Release_Ref();
 	}
 
 	PlayingAudio *ptr;

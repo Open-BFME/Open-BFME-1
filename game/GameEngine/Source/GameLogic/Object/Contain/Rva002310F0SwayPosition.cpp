@@ -5,8 +5,7 @@
 // sine waves, spread out for scattering members, and lifted over a large unit
 // that walks through the horde. The owning object starts 0xE4 bytes before the
 // interface. Names stay address-derived; the owner spelling is not proven here.
-// The bodies of BfmeMemberIndexMap::find and Coord2D::toAngle
-// are visible but not inlined, so the compiler knows they keep no address.
+// BfmeMemberIndexMap::find stays visible so the compiler knows it keeps no address.
 #include <math.h>
 #pragma intrinsic(sin, cos, sqrt, fabs)
 
@@ -94,22 +93,6 @@ public:
 	unsigned int m_frame;
 };
 extern GameLogic *TheGameLogic;
-
-float ACos(float value);
-inline __declspec(noinline) float Coord2D::toAngle() const
-{
-	float len = (float)sqrt(x * x + y * y);
-	if (len == 0.0f)
-		return 0.0f;
-	float cosine = x / len;
-	if (cosine < -1.0f)
-		cosine = -1.0f;
-	if (cosine > 1.0f)
-		cosine = 1.0f;
-	if (y < 0.0f)
-		return -ACos(cosine);
-	return ACos(cosine);
-}
 
 struct ModuleData002310F0
 {

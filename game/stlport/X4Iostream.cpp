@@ -150,44 +150,22 @@ ios_base::Init::~Init() {
 }
 
 
-filebuf*
-_Stl_create_filebuf(FILE* f, ios_base::openmode mode )
-{
-  basic_filebuf<char, char_traits<char> >* result;
-  
-  result = new basic_filebuf<char, char_traits<char> >();
-
-  _STLP_TRY {
-    result->_M_open(_FILE_fd(f), mode);
-  }
-  _STLP_CATCH_ALL {}
-
-  if (!result->is_open()) {
-    delete result;
-    result = 0;
-  }
-  return result;
-}
+// ?_Stl_create_filebuf@_STL@@YAPAV?$basic_filebuf@DV?$char_traits@D@_STL@@@1@PAU_iobuf@@H@Z:
+// retail body 0x00842AC0 lives in CreateFilebuf.cpp; the body here was a second strong definition.
+filebuf* _Stl_create_filebuf(FILE* f, ios_base::openmode mode);
 
 # ifndef _STLP_NO_WCHAR_T
 
-wfilebuf*
-_Stl_create_wfilebuf(FILE* f, ios_base::openmode mode )
+// ?_Stl_create_wfilebuf@_STL@@YAPAV?$basic_filebuf@GV?$char_traits@G@_STL@@@1@PAU_iobuf@@H@Z:
+// retail body 0x00842B60 lives in CreateFilebuf.cpp; the body here was a second strong definition.
+wfilebuf* _Stl_create_wfilebuf(FILE* f, ios_base::openmode mode);
+
+// The two removed bodies were the only emitters of the filebuf member rows forced here.
+// ?forceFilebufMembers@_STL@@YAXPAXH@Z absent-from-retail
+void forceFilebufMembers(void* p, ios_base::openmode mode)
 {
-  basic_filebuf<wchar_t, char_traits<wchar_t> >* result;
-  
-  result = new basic_filebuf<wchar_t, char_traits<wchar_t> >();
-
-  _STLP_TRY {
-    result->_M_open(_FILE_fd(f), mode);
-  }
-  _STLP_CATCH_ALL {}
-
-  if (!result->is_open()) {
-    delete result;
-    result = 0;
-  }
-  return result;
+  (new(p) filebuf())->_M_open(0, mode);
+  (new(p) wfilebuf())->_M_open(0, mode);
 }
 
 # endif

@@ -355,7 +355,7 @@ WindowMsgHandledType KeyboardTextEntryInput( GameWindow *window, UnsignedInt msg
 				//else check is modifiers are persent
 				else
 				{
-					char c = e->text->getText().getCharAt(e->text->getTextLength() - 1 );
+					char c = ((const StringBase<unsigned short> &)e->text->getText()).getCharAt(e->text->getTextLength() - 1 );
 					if(c == '+' )
 					{
 						e->text->appendChar( ch );
@@ -372,7 +372,7 @@ WindowMsgHandledType KeyboardTextEntryInput( GameWindow *window, UnsignedInt msg
 						//if any of the modifiers are down, just replace letter
 						if( ( shiftDown | ctrlDown | altDown ) && ( !absolute ) )
 						{
-							char test = e->text->getText().getCharAt(e->text->getTextLength() - 1);
+							char test = ((const StringBase<unsigned short> &)e->text->getText()).getCharAt(e->text->getTextLength() - 1);
 							// only replace letter if not the same as last char of string (removes flickering)
 							if( test != ch )
 							{

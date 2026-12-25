@@ -65,13 +65,10 @@ struct Rva0045C9E0CameraMarker
 	AsciiString m_name;
 };
 
-// ??1Rva0045C9E0CameraMarker@@QAE@XZ present-unmatched -- the node destructor is
-// real (its ILT is pinned at 0x00028984 and clearMarkers0045C8A0() calls it), but
-// no row here claims its bytes; the definition stays because removing it changes
-// clearMarkers0045C8A0()'s inlining.
-Rva0045C9E0CameraMarker::~Rva0045C9E0CameraMarker()
-{
-}
+// ??1Rva0045C9E0CameraMarker@@QAE@XZ: retail body 0x0045C490 lives in MemberOffsetTailThunks.cpp;
+// the body here was a second strong definition. That unit spells it by address, so bind the
+// name to retail's ILT.
+#pragma comment(linker, "/alternatename:??1Rva0045C9E0CameraMarker@@QAE@XZ=?j_00028984@@YAXXZ")
 
 class View
 {

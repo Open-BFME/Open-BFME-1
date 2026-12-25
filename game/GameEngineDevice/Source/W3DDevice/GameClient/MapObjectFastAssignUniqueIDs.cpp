@@ -73,7 +73,7 @@ public:
     char pad2[0x44-0x28];
     int runtimeFlags;
     bool isWaypoint() const { return (runtimeFlags & 4) != 0; }
-    const ThingTemplate *getThingTemplate() const { return thing ? static_cast<const ThingTemplate *>(thing->getFinalOverride()) : 0; }
+    const ThingTemplate *getThingTemplate_LocalView() const { return thing ? static_cast<const ThingTemplate *>(thing->getFinalOverride()) : 0; }
     AsciiString getWaypointName();
     static void fastAssignAllUniqueIDs();
 };
@@ -103,7 +103,7 @@ void MapObject::fastAssignAllUniqueIDs()
     while (actualNumObjects) {
         MapObject *obj = objStack.top();
         const char* thingName;
-        if (obj->getThingTemplate()) thingName = obj->getThingTemplate()->name.str();
+        if (obj->getThingTemplate_LocalView()) thingName = obj->getThingTemplate_LocalView()->name.str();
         else if (obj->isWaypoint()) thingName = obj->getWaypointName().str();
         else thingName = obj->name.str();
         const char *pName = thingName;

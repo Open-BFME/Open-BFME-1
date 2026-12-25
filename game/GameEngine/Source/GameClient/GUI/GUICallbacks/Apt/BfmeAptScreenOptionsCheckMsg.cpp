@@ -5,15 +5,6 @@
 #include "ascii_string.h"
 #include "unicode_string.h"
 
-class BFMERetailAsciiString : public AsciiString
-{
-public:
-    BFMERetailAsciiString() : AsciiString() {}
-    BFMERetailAsciiString(const char *text) : AsciiString(text) {}
-    BFMERetailAsciiString(const BFMERetailAsciiString &other) : AsciiString(other) {}
-    ~BFMERetailAsciiString() {}
-};
-
 // ??0UnicodeString@@QAE@ABV0@@Z absent-from-retail
 inline UnicodeString::UnicodeString(const UnicodeString &other)
 {
@@ -502,7 +493,7 @@ unhandledMessage:
             {
                 if (0 != 0 || (TheBfmeGameLogic && !((unsigned char)((Rva0005C5E0 *)TheBfmeGameLogic)->isEither()) && !g_optByte12F4AD0))
                 {
-                    AudioEventRTS event(BFMERetailAsciiString("VolumeSampleMusic"), 2);
+                    AudioEventRTS event(AsciiString("VolumeSampleMusic"), 2);
                     if (0 == 0 || 0 == 4)
                         g_Va012F4AE4 = (void *)TheAudioClientUpdate->slot22(&event);
                     else
@@ -550,7 +541,7 @@ unhandledMessage:
             {
                 if (1 != 0 || (TheBfmeGameLogic && !((unsigned char)((Rva0005C5E0 *)TheBfmeGameLogic)->isEither()) && !g_optByte12F4AD0))
                 {
-                    AudioEventRTS event(BFMERetailAsciiString("VolumeSampleSoundFX"), 2);
+                    AudioEventRTS event(AsciiString("VolumeSampleSoundFX"), 2);
                     if (1 == 0 || 1 == 4)
                         g_Va012F4AE4 = (void *)TheAudioClientUpdate->slot22(&event);
                     else
@@ -598,7 +589,7 @@ unhandledMessage:
             {
                 if (2 != 0 || (TheBfmeGameLogic && !((unsigned char)((Rva0005C5E0 *)TheBfmeGameLogic)->isEither()) && !g_optByte12F4AD0))
                 {
-                    AudioEventRTS event(BFMERetailAsciiString("VolumeSampleVoice"), 2);
+                    AudioEventRTS event(AsciiString("VolumeSampleVoice"), 2);
                     if (2 == 0 || 2 == 4)
                         g_Va012F4AE4 = (void *)TheAudioClientUpdate->slot22(&event);
                     else
@@ -646,7 +637,7 @@ unhandledMessage:
             {
                 if (3 != 0 || (TheBfmeGameLogic && !((unsigned char)((Rva0005C5E0 *)TheBfmeGameLogic)->isEither()) && !g_optByte12F4AD0))
                 {
-                    AudioEventRTS event(BFMERetailAsciiString("VolumeSampleAmbient"), 2);
+                    AudioEventRTS event(AsciiString("VolumeSampleAmbient"), 2);
                     if (3 == 0 || 3 == 4)
                         g_Va012F4AE4 = (void *)TheAudioClientUpdate->slot22(&event);
                     else
@@ -694,7 +685,7 @@ unhandledMessage:
             {
                 if (4 != 0 || (TheBfmeGameLogic && !((unsigned char)((Rva0005C5E0 *)TheBfmeGameLogic)->isEither()) && !g_optByte12F4AD0))
                 {
-                    AudioEventRTS event(BFMERetailAsciiString("VolumeSampleMovie"), 2);
+                    AudioEventRTS event(AsciiString("VolumeSampleMovie"), 2);
                     if (4 == 0 || 4 == 4)
                         g_Va012F4AE4 = (void *)TheAudioClientUpdate->slot22(&event);
                     else

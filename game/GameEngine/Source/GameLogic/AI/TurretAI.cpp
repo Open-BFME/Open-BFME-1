@@ -328,14 +328,20 @@ void TurretAIData::buildFieldParse(MultiIniFieldParse& p)
 // Do not emit the incompatible Zero Hour constructor here.
 
 //----------------------------------------------------------------------------------------------------------
-// ??1TurretAI@@MAE@XZ present-unmatched
-TurretAI::~TurretAI()
-{
-	stopRotOrPitchSound();
+// ??1TurretAI@@MAE@XZ: retail body 0x0018D600 lives in game/GameEngine/Source/Common/Rva0018D600Destructor.cpp;
+// the Zero Hour body here was a second strong definition. The owner restores
+// TurretAI's vtable 0x0109BBF4 and is what the TurretAI deleting destructor calls.
+#pragma comment(linker, "/alternatename:??1TurretAI@@MAE@XZ=??1Rva0018D600@@UAE@XZ")
 
-	if (m_turretStateMachine)
-		m_turretStateMachine->deleteInstance();
+
+// The destructor emitted the vtable, and with it the inline getOriginalVictimPos; this keeps that body emitted.
+#pragma inline_depth(0)
+// ?forceTurretAIGetOriginalVictimPos@@YAPBUCoord3D@@PBVTurretAI@@@Z absent-from-retail
+const Coord3D *forceTurretAIGetOriginalVictimPos(const TurretAI *turret)
+{
+	return turret->TurretAI::getOriginalVictimPos();
 }
+#pragma inline_depth()
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */
@@ -778,14 +784,9 @@ void TurretAI::setTurretEnabled( Bool enabled )
 /**
  * Stop turret rotation sound
  */
-// ?stopRotOrPitchSound@TurretAI@@AAEXXZ present-unmatched
-void TurretAI::stopRotOrPitchSound()
-{
-	if (m_turretRotOrPitchSound.isCurrentlyPlaying()) 
-	{
-		TheAudio->removeAudioEvent(m_turretRotOrPitchSound.getPlayingHandle());
-	}
-}
+// ?stopRotOrPitchSound@TurretAI@@AAEXXZ: retail body 0x0018D460 lives in game/GameEngine/Source/Common/BfmeConv1023.cpp;
+// the Zero Hour body here was a second strong definition.
+#pragma comment(linker, "/alternatename:?stopRotOrPitchSound@TurretAI@@AAEXXZ=?bfmeGo1023A@BfmeA1023@@QAEXXZ")
 
 #ifdef INTER_TURRET_DELAY
 //----------------------------------------------------------------------------------------------------------

@@ -6164,30 +6164,18 @@ WindModuleInfo::WindModuleInfo(const WindModuleInfo &that)
 // ??0WindModuleInfo@FXParticleSystem@@QAE@XZ is implemented by the exact
 // retail thunk in WindModuleInfoCtorThunk.cpp.
 
-// ??1BoxEmissionVolumeModuleTemplate@FXParticleSystem@@UAE@XZ
-BoxEmissionVolumeModuleTemplate::~BoxEmissionVolumeModuleTemplate()
-{
-    unsigned char *info = this ? (unsigned char *)this + 8 : 0;
-    *(volatile unsigned int *)info = (unsigned int)g_vtbl_01073744;
-
-    unsigned char *base = this ? (unsigned char *)this + 4 : 0;
-    *(volatile unsigned int *)base = (unsigned int)__identifier("??_7?$CategoryModuleInfo@$04@FXParticleSystem@@6B@");
-    *(volatile unsigned int *)this = (unsigned int)g_vtbl_01073758;
-}
+// ??1BoxEmissionVolumeModuleTemplate@FXParticleSystem@@UAE@XZ: retail body 0x005D5F80 lives in ConcreteModuleTemplateEmissionVolumeDestructor.cpp;
+// the body here was a second strong definition.
+// No unit defines this spelling (the row reads its bytes from the BOX ConcreteModuleTemplate destructor); bind it to retail's ILT.
+#pragma comment(linker, "/alternatename:??1BoxEmissionVolumeModuleTemplate@FXParticleSystem@@UAE@XZ=?j_0001dca0@@YAXXZ")
 
 // ??1ButterflyDrawModuleTemplate@FXParticleSystem@@UAE@XZ
 // Body in ButterflyDrawModuleTemplate_dtor.asm (50B; ICF twin of Quad dtor).
 
-// ??1CylinderEmissionVolumeModuleTemplate@FXParticleSystem@@UAE@XZ
-CylinderEmissionVolumeModuleTemplate::~CylinderEmissionVolumeModuleTemplate()
-{
-    unsigned char *info = this ? (unsigned char *)this + 8 : 0;
-    *(volatile unsigned int *)info = (unsigned int)g_vtbl_01073744;
-
-    unsigned char *base = this ? (unsigned char *)this + 4 : 0;
-    *(volatile unsigned int *)base = (unsigned int)__identifier("??_7?$CategoryModuleInfo@$04@FXParticleSystem@@6B@");
-    *(volatile unsigned int *)this = (unsigned int)g_vtbl_01073758;
-}
+// ??1CylinderEmissionVolumeModuleTemplate@FXParticleSystem@@UAE@XZ: retail body 0x005D65B0 lives in ConcreteModuleTemplateEmissionVolumeDestructor.cpp;
+// the body here was a second strong definition.
+// No unit defines this spelling (the row reads its bytes from the BOX ConcreteModuleTemplate destructor); bind it to retail's ILT.
+#pragma comment(linker, "/alternatename:??1CylinderEmissionVolumeModuleTemplate@FXParticleSystem@@UAE@XZ=?j_00012968@@YAXXZ")
 
 // ??1CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@UAE@XZ: retail body
 // (0x005D78F0) in CylindricalEmissionVelocityModuleTemplateDestructorThunk.cpp.
@@ -6199,130 +6187,8 @@ CylinderEmissionVolumeModuleTemplate::~CylinderEmissionVolumeModuleTemplate()
 // ??1LifeEventModuleInfo@FXParticleSystem@@UAE@XZ: retail body 0x5dddc0 lives in game/GameEngine/Source/GameClient/System/FXParticleSystem/LifeEventModuleInfoDestructorThunk.cpp;
 // the Zero Hour body here was a second strong definition.
 
-// ??1LifeEventModuleTemplate@FXParticleSystem@@UAE@XZ
-__declspec(naked) LifeEventModuleTemplate::~LifeEventModuleTemplate()
-{
-    __asm {
-        __emit 0x6a
-        __emit 0xff
-        __emit 0x68
-        __emit 0x00
-        __emit 0xae
-        __emit 0x03
-        __emit 0x01
-        __emit 0x64
-        __emit 0xa1
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x50
-        __emit 0x64
-        __emit 0x89
-        __emit 0x25
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x83
-        __emit 0xec
-        __emit 0x08
-        __emit 0x56
-        __emit 0x8b
-        __emit 0xf1
-        __emit 0x57
-        __emit 0x89
-        __emit 0x74
-        __emit 0x24
-        __emit 0x0c
-        __emit 0x85
-        __emit 0xf6
-        __emit 0xc7
-        __emit 0x44
-        __emit 0x24
-        __emit 0x18
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x74
-        __emit 0x05
-        __emit 0x8d
-        __emit 0x7e
-        __emit 0x0c
-        __emit 0xeb
-        __emit 0x02
-        __emit 0x33
-        __emit 0xff
-        __emit 0x89
-        __emit 0x7c
-        __emit 0x24
-        __emit 0x08
-        __emit 0x8d
-        __emit 0x4f
-        __emit 0x04
-        __emit 0xc6
-        __emit 0x44
-        __emit 0x24
-        __emit 0x18
-        __emit 0x01
-        __emit 0xe8
-        __emit 0x1c
-        __emit 0x99
-        __emit 0x2a
-        __emit 0x00
-        __emit 0x85
-        __emit 0xf6
-        __emit 0xc7
-        __emit 0x07
-        __emit 0x44
-        __emit 0x37
-        __emit 0x07
-        __emit 0x01
-        __emit 0x74
-        __emit 0x09
-        __emit 0xc7
-        __emit 0x46
-        __emit 0x04
-        __emit 0x5c
-        __emit 0x37
-        __emit 0x07
-        __emit 0x01
-        __emit 0xeb
-        __emit 0x08
-        __emit 0x33
-        __emit 0xc0
-        __emit 0xc7
-        __emit 0x00
-        __emit 0x5c
-        __emit 0x37
-        __emit 0x07
-        __emit 0x01
-        __emit 0x8b
-        __emit 0x4c
-        __emit 0x24
-        __emit 0x10
-        __emit 0xc7
-        __emit 0x06
-        __emit 0x58
-        __emit 0x37
-        __emit 0x07
-        __emit 0x01
-        __emit 0x5f
-        __emit 0x5e
-        __emit 0x64
-        __emit 0x89
-        __emit 0x0d
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x83
-        __emit 0xc4
-        __emit 0x14
-        __emit 0xc3
-    }
-}
+// ??1LifeEventModuleTemplate@FXParticleSystem@@UAE@XZ: retail body 0x005DDFE0 lives in LifeEventModuleTemplateDestructorThunk.cpp;
+// the body here was a second strong definition.
 
 // ??1LightningDrawModuleTemplate@FXParticleSystem@@UAE@XZ
 LightningDrawModuleTemplate::~LightningDrawModuleTemplate()
@@ -6496,105 +6362,8 @@ void QuadDrawDtorBody::destroy()
 #pragma comment(linker, "/alternatename:??1QuadDrawModuleTemplate@FXParticleSystem@@UAE@XZ=?destroy@QuadDrawDtorBody@FXParticleSystem@@QAEXXZ")
 #pragma comment(linker, "/alternatename:??1ButterflyDrawModuleTemplate@FXParticleSystem@@UAE@XZ=?destroy@QuadDrawDtorBody@FXParticleSystem@@QAEXXZ")
 
-// ??1RenderObjectDrawModuleInfo@FXParticleSystem@@UAE@XZ
-__declspec(naked) RenderObjectDrawModuleInfo::~RenderObjectDrawModuleInfo()
-{
-    __asm {
-        __emit 0x6a
-        __emit 0xff
-        __emit 0x68
-        __emit 0x4e
-        __emit 0xae
-        __emit 0x03
-        __emit 0x01
-        __emit 0x64
-        __emit 0xa1
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x50
-        __emit 0x64
-        __emit 0x89
-        __emit 0x25
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x51
-        __emit 0x56
-        __emit 0x8b
-        __emit 0xf1
-        __emit 0x89
-        __emit 0x74
-        __emit 0x24
-        __emit 0x04
-        __emit 0x8d
-        __emit 0x4e
-        __emit 0x30
-        __emit 0xc7
-        __emit 0x44
-        __emit 0x24
-        __emit 0x10
-        __emit 0x02
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0xe8
-        __emit 0x23
-        __emit 0x97
-        __emit 0x2a
-        __emit 0x00
-        __emit 0x8d
-        __emit 0x4e
-        __emit 0x20
-        __emit 0xc6
-        __emit 0x44
-        __emit 0x24
-        __emit 0x10
-        __emit 0x01
-        __emit 0xe8
-        __emit 0x16
-        __emit 0x97
-        __emit 0x2a
-        __emit 0x00
-        __emit 0x8d
-        __emit 0x4e
-        __emit 0x10
-        __emit 0xc6
-        __emit 0x44
-        __emit 0x24
-        __emit 0x10
-        __emit 0x00
-        __emit 0xe8
-        __emit 0x09
-        __emit 0x97
-        __emit 0x2a
-        __emit 0x00
-        __emit 0x8b
-        __emit 0x4c
-        __emit 0x24
-        __emit 0x08
-        __emit 0xc7
-        __emit 0x06
-        __emit 0x44
-        __emit 0x37
-        __emit 0x07
-        __emit 0x01
-        __emit 0x5e
-        __emit 0x64
-        __emit 0x89
-        __emit 0x0d
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x00
-        __emit 0x83
-        __emit 0xc4
-        __emit 0x10
-        __emit 0xc3
-    }
-}
+// ??1RenderObjectDrawModuleInfo@FXParticleSystem@@UAE@XZ: retail body 0x005DE1F0 lives in RenderObjectDrawModuleInfoDestructorThunk.cpp;
+// the body here was a second strong definition.
 
 // ??1RenderObjectDrawModuleTemplate@FXParticleSystem@@UAE@XZ
 __declspec(naked) RenderObjectDrawModuleTemplate::~RenderObjectDrawModuleTemplate()

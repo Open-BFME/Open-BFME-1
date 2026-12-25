@@ -94,15 +94,18 @@ public:
 	NetCommandList *getReadyCommands();
 
 protected:
-	void removeFromList(NetCommandWrapperListNode *node);
+	// TU-local spelling: NetCommandWrapperList.cpp owns the retail body of
+	// removeFromList (0x006766D0); this unit only inlines it.
+	void removeFromListLocal(NetCommandWrapperListNode *node);
 
 	void *m_vptr;
 	NetCommandWrapperListNode *m_list;				// this+0x04
 };
 
-// Matched from NetCommandWrapperList.cpp; defined here because retail inlines
-// it into getReadyCommands.
-void NetCommandWrapperList::removeFromList(NetCommandWrapperListNode *node) {
+// Copy of removeFromList from NetCommandWrapperList.cpp; defined here because
+// retail inlines it into getReadyCommands.
+// ?removeFromListLocal@NetCommandWrapperList@@IAEXPAVNetCommandWrapperListNode@@@Z absent-from-retail
+__forceinline void NetCommandWrapperList::removeFromListLocal(NetCommandWrapperListNode *node) {
 	if (node == NULL) {
 		return;
 	}
@@ -150,7 +153,7 @@ NetCommandList *NetCommandWrapperList::getReadyCommands()
 				msg = NULL;
 			}
 
-			removeFromList(temp);
+			removeFromListLocal(temp);
 			temp = NULL;
 		}
 		temp = next;

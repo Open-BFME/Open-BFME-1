@@ -322,15 +322,16 @@ void showNotificationBox( AsciiString nick, UnicodeString message)
 // deleteNotificationBox: retail body is bfmeGo1086B (Rva004E9CF0OnlineShellTeardown.cpp),
 // reached through the pinned ILT 0x000271DD; no definition here.
 
-void PopulateOldBuddyMessages(void)
+// ?PopulateOldBuddyMessages@@YAXXZ: retail body 0x004EB9A0 lives in
+// PopulateOldBuddyMessages.cpp; the Zero Hour body here was a second strong definition.
+
+// Emits insertChat and the BuddyMessage copy constructor with their unwind funclets,
+// which are rowed in this file; only the removed body used them.
+// ?forceBuddyMessageInsertChat@@YAXABVBuddyMessage@@@Z absent-from-retail
+void forceBuddyMessageInsertChat(const BuddyMessage &source)
 {
-	// show previous messages
-	BuddyMessageList *messages = TheGameSpyInfo->getBuddyMessages();
-	for (BuddyMessageList::iterator mIt = messages->begin(); mIt != messages->end(); ++mIt)
-	{
-		BuddyMessage message = *mIt;
-		insertChat(message);
-	}
+	BuddyMessage message = source;
+	insertChat(message);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -419,261 +420,8 @@ WindowMsgHandledType WOLBuddyOverlayInput( GameWindow *window, UnsignedInt msg,
 //-------------------------------------------------------------------------------------------------
 /** WOL Buddy Overlay window system callback */
 //-------------------------------------------------------------------------------------------------
-WindowMsgHandledType WOLBuddyOverlaySystem( GameWindow *window, UnsignedInt msg, 
-														 WindowMsgData mData1, WindowMsgData mData2 )
-{
-	UnicodeString txtInput;
-	if(BuddyControlSystem(window, msg, mData1, mData2) == MSG_HANDLED)
-	{
-		return MSG_HANDLED;
-	}
-	switch( msg )
-	{
-		
-		
-		case GWM_CREATE:
-			{
-				
-				break;
-			} // case GWM_DESTROY:
-
-		case GWM_DESTROY:
-			{
-				break;
-			} // case GWM_DESTROY:
-
-		case GWM_INPUT_FOCUS:
-			{	
-				// if we're givin the opportunity to take the keyboard focus we must say we want it
-				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
-
-				return MSG_HANDLED;
-			}//case GWM_INPUT_FOCUS:
-		case GLM_RIGHT_CLICKED:
-			{
-				GameWindow *control = (GameWindow *)mData1;
-				Int controlID = control->winGetWindowId();
-
-				if( controlID == listboxIgnoreID ) 
-				{
-					RightClickStruct *rc = (RightClickStruct *)mData2;
-					WindowLayout *rcLayout;
-					if(rc->pos < 0)
-						break;
-
-					Bool isBuddy = false, isRequest = false;
-					GPProfile profileID = (GPProfile)GadgetListBoxGetItemData(control, rc->pos);
-					UnicodeString nick = GadgetListBoxGetText(control, rc->pos);
-					BuddyInfoMap *buddies = TheGameSpyInfo->getBuddyMap();
-					BuddyInfoMap::iterator bIt;
-					bIt = buddies->find(profileID);
-					if (bIt != buddies->end())
-					{
-						isBuddy = true;
-					}
-					else
-					{
-						buddies = TheGameSpyInfo->getBuddyRequestMap();
-						bIt = buddies->find(profileID);
-						if (bIt != buddies->end())
-						{
-							isRequest = true;
-						}
-						else
-						{
-							// neither buddy nor request
-							//break;
-						}
-					}
-
-					GadgetListBoxSetSelected(control, rc->pos);
-					if (isBuddy)
-						rcLayout = TheWindowManager->winCreateLayout(AsciiString("Menus/RCBuddiesMenu.wnd"));
-					else if (isRequest)
-						rcLayout = TheWindowManager->winCreateLayout(AsciiString("Menus/RCBuddyRequestMenu.wnd"));
-					else
-						rcLayout = TheWindowManager->winCreateLayout(AsciiString("Menus/RCNonBuddiesMenu.wnd"));
-					rcMenu = rcLayout->getFirstWindow();
-					rcMenu->winGetLayout()->runInit();
-					rcMenu->winBringToTop();
-					rcMenu->winHide(FALSE);
-					
-					
-
-					rcMenu->winSetPosition(rc->mouseX, rc->mouseY);
-					GameSpyRCMenuData *rcData = NEW GameSpyRCMenuData;
-					rcData->m_id = profileID;
-					rcData->m_nick.translate(nick);
-					rcData->m_itemType = (isBuddy)?ITEM_BUDDY:((isRequest)?ITEM_REQUEST:ITEM_NONBUDDY);
-					setUnignoreText(rcLayout, rcData->m_nick, rcData->m_id);
-					rcMenu->winSetUserData((void *)rcData);
-					TheWindowManager->winSetLoneWindow(rcMenu);
-				}
-				break;
-			}
-		case GBM_SELECTED:
-			{
-				GameWindow *control = (GameWindow *)mData1;
-				Int controlID = control->winGetWindowId();
-
-				if (controlID == buttonHideID)
-				{
-					GameSpyCloseOverlay( GSOVERLAY_BUDDY );
-				}
-				else if (controlID == radioButtonBuddiesID)
-				{
-					parentBuddies->winHide(FALSE);
-					parentIgnore->winHide(TRUE);
-				}
-				else if (controlID == radioButtonIgnoreID)
-				{
-					parentBuddies->winHide(TRUE);
-					parentIgnore->winHide(FALSE);
-					refreshIgnoreList();
-				}
-				else if (controlID == buttonAddBuddyID)
-				{
-					/*
-					UnicodeString uName = GadgetTextEntryGetText(textEntry);
-					AsciiString aName;
-					aName.translate(uName);
-					if (!aName.isEmpty())
-					{
-						TheWOLBuddyList->requestBuddyAdd(aName);
-					}
-					GadgetTextEntrySetText(textEntry, UnicodeString::TheEmptyString);
-					*/
-				}
-				else if (controlID == buttonDeleteBuddyID)
-				{
-					/*
-					int selected;
-					AsciiString selectedName = AsciiString::TheEmptyString;
-
-					GadgetListBoxGetSelected(listbox, &selected);
-					if (selected >= 0)
-						selectedName = TheNameKeyGenerator->keyToName((NameKeyType)(int)GadgetListBoxGetItemData(listbox, selected));
-
-					if (!selectedName.isEmpty())
-					{
-						TheWOLBuddyList->requestBuddyDelete(selectedName);
-					}
-					*/
-				}
-				break;
-			}// case GBM_SELECTED:
-		case GLM_DOUBLE_CLICKED:
-			{
-				/*
-				GameWindow *control = (GameWindow *)mData1;
-				Int controlID = control->winGetWindowId();
-				if( controlID == listboxBuddyID ) 
-				{
-					int rowSelected = mData2;
-				
-					if (rowSelected >= 0)
-					{
-						UnicodeString buddyName;
-						GameWindow *listboxWindow = TheWindowManager->winGetWindowFromId( parent, listboxBuddyID );
-
-							// get text of buddy name
-						buddyName = GadgetListBoxGetText( listboxWindow, rowSelected,0 );
-						GPProfile buddyID = (GPProfile)GadgetListBoxGetItemData( listboxWindow, rowSelected, 0 );
-
-						Int index = -1;
-						gpGetBuddyIndex(TheGPConnection, buddyID, &index);
-						if (index >= 0)
-						{
-							GPBuddyStatus status;
-							gpGetBuddyStatus(TheGPConnection, rowSelected, &status);
-
-							UnicodeString string;
-							string.format(L"To join %s in %hs:", buddyName.str(), status.locationString);
-							GameSpyAddText(string, GSCOLOR_DEFAULT);
-
-							if (status.status == GP_CHATTING)
-							{
-								AsciiString location = status.locationString;
-								AsciiString val;
-								location.nextToken(&val, "/");
-								location.nextToken(&val, "/");
-								location.nextToken(&val, "/");
-
-								string.format(L"  ???");
-								if (!val.isEmpty())
-								{
-									Int groupRoom = atoi(val.str());
-									if (TheGameSpyChat->getCurrentGroupRoomID() == groupRoom)
-									{
-										// already there
-										string.format(L"  nothing");
-										GameSpyAddText(string, GSCOLOR_DEFAULT);
-									}
-									else
-									{
-										GroupRoomMap *rooms = TheGameSpyChat->getGroupRooms();
-										if (rooms)
-										{
-											Bool needToJoin = true;
-											GroupRoomMap::iterator it = rooms->find(groupRoom);
-											if (it != rooms->end())
-											{
-												// he's in a different room
-												if (TheGameSpyChat->getCurrentGroupRoomID())
-												{
-													string.format(L"  leave group room");
-													GameSpyAddText(string, GSCOLOR_DEFAULT);
-
-													TheGameSpyChat->leaveRoom(GroupRoom);
-												}
-												else if (TheGameSpyGame->isInGame())
-												{
-													if (TheGameSpyGame->isGameInProgress())
-													{
-														string.format(L"  can't leave game in progress");
-														GameSpyAddText(string, GSCOLOR_DEFAULT);
-														needToJoin = false;
-													}
-													else
-													{
-														string.format(L"  leave game setup");
-														GameSpyAddText(string, GSCOLOR_DEFAULT);
-
-														TheGameSpyChat->leaveRoom(StagingRoom);
-														TheGameSpyGame->leaveGame();
-													}
-												}
-												if (needToJoin)
-												{
-													string.format(L"  join lobby %d", groupRoom);
-													TheGameSpyChat->joinGroupRoom(groupRoom);
-													GameSpyAddText(string, GSCOLOR_DEFAULT);
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-						else
-						{
-							DEBUG_CRASH(("No buddy associated with that ProfileID"));
-							GameSpyUpdateBuddyOverlay();
-						}
-					}
-				}
-				*/
-				break;
-			}
-		
-		default:
-			return MSG_IGNORED;
-
-	}//Switch
-
-	return MSG_HANDLED;
-}// WOLBuddyOverlaySystem
+// ?WOLBuddyOverlaySystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z: retail body 0x004EFAF0 lives in
+// WOLBuddyOverlaySystem.cpp; the Zero Hour body here was a second strong definition.
 
 WindowMsgHandledType PopupBuddyNotificationSystem( GameWindow *window, UnsignedInt msg, 
 														 WindowMsgData mData1, WindowMsgData mData2 )
@@ -916,39 +664,13 @@ WindowMsgHandledType WOLBuddyOverlayRCMenuSystem( GameWindow *window, UnsignedIn
 
 // Retail setUnignoreText (0x004EB100) is provided by setUnignoreText_Thunk.cpp.
 
-void refreshIgnoreList( void )
+// ?refreshIgnoreList@@YAXXZ: retail body 0x004EF6D0 lives in
+// WOLBuddyOverlayRefreshIgnoreList.cpp; the Zero Hour body here was a second strong definition.
+
+// Emits the set<AsciiString> assignment and tree walk rowed in this file; only the
+// removed body used them.
+// ?forceIgnoreListAssign@@YAXAAV?$set@VAsciiString@@U?$less@VAsciiString@@@_STL@@V?$allocator@VAsciiString@@@3@@_STL@@ABV12@@Z absent-from-retail
+void forceIgnoreListAssign( IgnoreList &target, const IgnoreList &source )
 {
-
-	
-	SavedIgnoreMap tempMap;
-	tempMap = TheGameSpyInfo->returnSavedIgnoreList();
-	SavedIgnoreMap::iterator it = tempMap.begin();
-	GadgetListBoxReset(listboxIgnore);
-	while(it != tempMap.end())
-	{
-		UnicodeString name;
-		name.translate(it->second);
-		Int pos = GadgetListBoxAddEntryText(listboxIgnore, name, GameMakeColor(255,100,100,255),-1);
-		GadgetListBoxSetItemData(listboxIgnore, (void *)it->first,pos );
-		++it;
-	}
-	IgnoreList tempList;
-	tempList = TheGameSpyInfo->returnIgnoreList();
-	IgnoreList::iterator iListIt = tempList.begin();
-	while( iListIt != tempList.end())
-	{
-		AsciiString aName = *iListIt;
-		UnicodeString name;
-		name.translate(aName);
-		Int pos = GadgetListBoxAddEntryText(listboxIgnore, name, GameMakeColor(255,100,100,255),-1);
-		GadgetListBoxSetItemData(listboxIgnore, 0,pos );
-		++iListIt;
-	}
-
-//
-//	GPProfile profileID = 0;
-//	PlayerInfoMap::iterator it = TheGameSpyInfo->getPlayerInfoMap()->find(aName);
-//	if (it != TheGameSpyInfo->getPlayerInfoMap()->end())
-//		profileID = it->second.m_profileID;
-
+	target = source;
 }

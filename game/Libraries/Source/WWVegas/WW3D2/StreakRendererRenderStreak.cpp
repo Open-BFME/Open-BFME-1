@@ -2,6 +2,7 @@
 
 // StreakRendererClass::RenderStreak, ported from Zero Hour streakRender.cpp
 // (GPL-3.0-or-later, Copyright 2025 Electronic Arts Inc.).
+#define BFME_RANDOM3CLASS_CTOR_NOINLINE
 #include "winbase_shim.h"
 #include "rinfo.h"
 #include "ww3d.h"

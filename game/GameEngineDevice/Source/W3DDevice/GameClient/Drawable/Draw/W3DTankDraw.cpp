@@ -256,23 +256,15 @@ void W3DTankDrawModuleData::buildFieldParse(MultiIniFieldParse& p)
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ??0W3DTankDraw@@ present-unmatched
-W3DTankDraw::W3DTankDraw( Thing *thing, const ModuleData* moduleData )
-: W3DModelDraw( thing, moduleData ),m_prevRenderObj(NULL), m_treadDebrisLeft(NULL), m_treadDebrisRight(NULL)
+// ??0W3DTankDraw@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x0077F050 lives in W3DTankDrawConstructor.cpp;
+// the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline constructor row forced here.
+struct ForceTankTreadObjectInfo : public W3DTankDraw { static void construct(void *p); };
+// ?construct@ForceTankTreadObjectInfo@@SAXPAX@Z absent-from-retail
+void ForceTankTreadObjectInfo::construct(void *p)
 {
-	m_treadDebrisLeft = NULL;
-	m_treadDebrisRight = NULL;
-
-	for (Int i=0; i<MAX_TREADS_PER_TANK; i++)
-		m_treads[i].m_robj = NULL;
-
-	m_treadCount=0;
-	//Assume all things face along x axis when created.
-	m_lastDirection.x=1.0f;
-	m_lastDirection.y=0.0f;
-	m_lastDirection.z=0.0f;
-
-	createEmitters();
+	TreadObjectInfo treads[MAX_TREADS_PER_TANK];
+	*(TreadObjectInfo *)p = treads[1];
 }
 
 //-------------------------------------------------------------------------------------------------

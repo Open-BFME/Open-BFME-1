@@ -155,133 +155,8 @@ static void drawButtonText( GameWindow *window, WinInstanceData *instData )
 // W3DGadgetPushButtonDraw ====================================================
 /** Draw colored pushbutton using standard graphics */
 //=============================================================================
-void W3DGadgetPushButtonDraw( GameWindow *window, WinInstanceData *instData )
-{
-	Color color, border;
-	ICoord2D origin, size, start, end;
-
-	// get window position and size
-	window->winGetScreenPosition( &origin.x, &origin.y );
-	window->winGetSize( &size.x, &size.y );
-
-	//
-	// get pointer to image we want to draw depending on our state,
-	// see GadgetPushButton.h for info
-	//
-	if( BitTest( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
-	{
-
-		if( BitTest( instData->getState(), WIN_STATE_SELECTED ) )
-		{
-			color			= GadgetButtonGetDisabledSelectedColor( window );
-			border		= GadgetButtonGetDisabledSelectedBorderColor( window );
-		}
-		else
-		{
-			color			= GadgetButtonGetDisabledColor( window );
-			border		= GadgetButtonGetDisabledBorderColor( window );
-		}
-
-	}  // end if, disabled
-	else if( BitTest( instData->getState(), WIN_STATE_HILITED ) )
-	{
-
-		if( BitTest( instData->getState(), WIN_STATE_SELECTED ) )
-		{
-			color			= GadgetButtonGetHiliteSelectedColor( window );
-			border		= GadgetButtonGetHiliteSelectedBorderColor( window );
-		}
-		else
-		{
-			color			= GadgetButtonGetHiliteColor( window );
-			border		= GadgetButtonGetHiliteBorderColor( window );
-		}
-
-	}  // end else if, hilited and enabled
-	else
-	{
-
-		if( BitTest( instData->getState(), WIN_STATE_SELECTED ) )
-		{
-			color			= GadgetButtonGetEnabledSelectedColor( window );
-			border		= GadgetButtonGetEnabledSelectedBorderColor( window );
-		}
-		else
-		{
-			color			= GadgetButtonGetEnabledColor( window );
-			border		= GadgetButtonGetEnabledBorderColor( window );
-		}
-
-	}  // end else, enabled only
-
-	// compute draw position
-	start.x = origin.x;
-	start.y = origin.y;
-	end.x = start.x + size.x;
-	end.y = start.y + size.y;
-
-	// box and border
-	if( border != WIN_COLOR_UNDEFINED )
-	{
-
-		TheWindowManager->winOpenRect( border, WIN_DRAW_LINE_WIDTH,
-																	 start.x, start.y, end.x, end.y );
-
-	}  // end if
-
-	if( color != WIN_COLOR_UNDEFINED )
-	{
-
-		// draw inside border
-		start.x++;
-		start.y++;
-		end.x--;
-		end.y--;
-		TheWindowManager->winFillRect( color, WIN_DRAW_LINE_WIDTH,
-																	 start.x, start.y, end.x, end.y );
-
-	}  // end if
-
-	// draw the button text
-	if( instData->getTextLength() )
-		drawButtonText( window, instData );
-
-	// if we have a video buffer, draw the video buffer
-	if ( instData->m_videoBuffer )
-	{
-		TheDisplay->drawVideoBuffer( instData->m_videoBuffer, origin.x, origin.y, origin.x + size.x, origin.y + size.y );
-	}
-	
-	PushButtonData *pData = (PushButtonData *)window->winGetUserData();
-	if( pData )
-	{
-		if( pData->overlayImage )
-		{
-			//Render the overlay image now.
-			TheDisplay->drawImage( pData->overlayImage, origin.x, origin.y, origin.x + size.x, origin.y + size.y );
-		}
-
-		if( pData->drawClock )
-		{
-			if( pData->drawClock == NORMAL_CLOCK )
-			{
-				TheDisplay->drawRectClock(origin.x, origin.y, size.x, size.y, pData->percentClock,pData->colorClock);
-			}
-			else if( pData->drawClock == INVERSE_CLOCK )
-			{
-				TheDisplay->drawRemainingRectClock( origin.x, origin.y, size.x, size.y, pData->percentClock,pData->colorClock );
-			}
-			pData->drawClock = NO_CLOCK;
-			window->winSetUserData(pData);
-		}
-		
-		if( pData->drawBorder && pData->colorBorder != GAME_COLOR_UNDEFINED )
-		{
-			TheDisplay->drawOpenRect(origin.x -1, origin.y - 1, size.x + 2, size.y + 2,1 , pData->colorBorder);
-		}
-	}
-
-}  // end W3DGadgetPushButtonDraw
+// ?W3DGadgetPushButtonDraw@@YAXPAVGameWindow@@PAVWinInstanceData@@@Z: retail body 0x794d30 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Gadget/W3DPushButtonDraw_Thunk.cpp;
+// the Zero Hour body here was a second strong definition.
 
 
 
@@ -500,3 +375,21 @@ void W3DGadgetPushButtonImageDrawOne( GameWindow *window,
 
 // Retail W3DGadgetPushButtonImageDrawThree (0x00794120) is defined in
 // W3DPushButtonImageDrawThree.cpp. Keep one provider for the dispatcher.
+
+// Emits the inline gadget accessors that this file owns.
+// ?forceW3DPushButtonAccessors@@YAXPAVGameWindow@@@Z absent-from-retail
+void forceW3DPushButtonAccessors( GameWindow *window )
+{
+	GadgetButtonGetDisabledSelectedColor( window );
+	GadgetButtonGetDisabledSelectedBorderColor( window );
+	GadgetButtonGetDisabledColor( window );
+	GadgetButtonGetDisabledBorderColor( window );
+	GadgetButtonGetHiliteSelectedColor( window );
+	GadgetButtonGetHiliteSelectedBorderColor( window );
+	GadgetButtonGetHiliteColor( window );
+	GadgetButtonGetHiliteBorderColor( window );
+	GadgetButtonGetEnabledSelectedColor( window );
+	GadgetButtonGetEnabledSelectedBorderColor( window );
+	GadgetButtonGetEnabledColor( window );
+	GadgetButtonGetEnabledBorderColor( window );
+}

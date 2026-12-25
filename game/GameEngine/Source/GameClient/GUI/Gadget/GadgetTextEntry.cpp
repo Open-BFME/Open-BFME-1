@@ -202,7 +202,12 @@ extern void GadgetTextEntrySetCursorPositionRva004BE210( GameWindow *window, Uns
 // GadgetTextEntryInput =======================================================
 /** Handle input for text entry field */
 //=============================================================================
-WindowMsgHandledType GadgetTextEntryInput( GameWindow *window, UnsignedInt msg,
+// ?GadgetTextEntryInput@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z: retail body 0x004BEBD0 lives in
+// GadgetTextEntryInput.cpp; the Zero Hour body here was a second strong definition.
+// It stays under a local name because the row dup_00C28E70 is pinned to a compiler
+// label ($L42528) whose number depends on this body being compiled.
+// ?GadgetTextEntryInput_LocalView@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z absent-from-retail
+WindowMsgHandledType GadgetTextEntryInput_LocalView( GameWindow *window, UnsignedInt msg,
 													 WindowMsgData mData1, WindowMsgData mData2 )
 {
 	EntryData *e = (EntryData *)window->winGetUserData();

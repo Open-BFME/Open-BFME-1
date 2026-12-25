@@ -1887,119 +1887,17 @@ void ReverseSoundTransition::skip( void )
 // PRIVATE FUNCTIONS //////////////////////////////////////////////////////////
 //-----------------------------------------------------------------------------
 
-void PushButtonImageDrawThree(GameWindow *window, Int alpha )
+// ?PushButtonImageDrawThree@@YAXPAVGameWindow@@H@Z: retail body 0x59abc0 lives in game/GameEngine/Source/GameClient/GUI/PushButtonImageDrawThreeRva0059ABC0.cpp;
+// the Zero Hour body here was a second strong definition. The owner's row carries the address token.
+#pragma comment(linker, "/alternatename:?PushButtonImageDrawThree@@YAXPAVGameWindow@@H@Z=?PushButtonImageDrawThree@Rva0059ABC0@@YAXPAVGameWindow@@H@Z")
+
+// Emits the inline gadget accessors that this file owns.
+// ?forcePushButtonImageAccessors@@YAXPAVGameWindow@@@Z absent-from-retail
+void forcePushButtonImageAccessors(GameWindow *window)
 {
-	WinInstanceData *instData = window->winGetInstanceData();
-	const Image *leftImage, *rightImage, *centerImage;
-	ICoord2D origin, size, start, end;
-	Int xOffset, yOffset;
-	Int i;
-	Int color = GameMakeColor(255,255,255,alpha);
-	// get screen position and size
-	window->winGetScreenPosition( &origin.x, &origin.y );
-	window->winGetSize( &size.x, &size.y );
-
-	// get image offset
-	xOffset = instData->m_imageOffset.x;
-	yOffset = instData->m_imageOffset.y;
-
-	leftImage					= GadgetButtonGetLeftEnabledImage( window );
-	rightImage				= GadgetButtonGetRightEnabledImage( window );
-	centerImage				= GadgetButtonGetMiddleEnabledImage( window );
-
-	// sanity, we need to have these images to make it look right
-	if( leftImage == NULL || rightImage == NULL || 
-			centerImage == NULL )
-		return;
-
-	// get image sizes for the ends
-	ICoord2D leftSize, rightSize;
-	leftSize.x = leftImage->getImageWidth();
-	leftSize.y = leftImage->getImageHeight();
-	rightSize.x = rightImage->getImageWidth();
-	rightSize.y = rightImage->getImageHeight();
-
-	// get two key points used in the end drawing
-	ICoord2D leftEnd, rightStart;
-	leftEnd.x = origin.x + leftSize.x + xOffset;
-	leftEnd.y = origin.y + size.y + yOffset;
-	rightStart.x = origin.x + size.x - rightSize.x + xOffset;
-	rightStart.y = origin.y + yOffset;
-
-	// draw the center repeating bar
-	Int centerWidth, pieces;
-
-	// get width we have to draw our repeating center in
-	centerWidth = rightStart.x - leftEnd.x;
-	
-	if( centerWidth <= 0)
-	{
-		// draw left end
-		start.x = origin.x + xOffset;
-		start.y = origin.y + yOffset;
-		end.y = leftEnd.y;
-		end.x = origin.x + xOffset + size.x/2;
-		TheDisplay->drawImage(leftImage, start.x, start.y, end.x, end.y,color);
-
-		// draw right end
-		start.y = rightStart.y;
-		start.x = end.x;
-		end.x = origin.x + size.x;
-		end.y = start.y + size.y;
-		TheDisplay->drawImage(rightImage, start.x, start.y, end.x, end.y,color);
-	}
-	else
-	{
-		
-		// how many whole repeating pieces will fit in that width
-		pieces = centerWidth / centerImage->getImageWidth();
-
-		// draw the pieces
-		start.x = leftEnd.x;
-		start.y = origin.y + yOffset;
-		end.y = start.y + size.y + yOffset; //centerImage->getImageHeight() + yOffset;
-		for( i = 0; i < pieces; i++ )
-		{
-
-			end.x = start.x + centerImage->getImageWidth();
-			
-			TheDisplay->drawImage( centerImage, 
-																			start.x, start.y,
-																			end.x, end.y,color );
-			start.x += centerImage->getImageWidth();
-
-		}  // end for i
-
-		// we will draw the image but clip the parts we don't want to show
-		IRegion2D reg;
-		reg.lo.x = start.x;
-		reg.lo.y = start.y;
-		reg.hi.x = rightStart.x;
-		reg.hi.y = end.y;
-		centerWidth = rightStart.x - start.x;
-		if( centerWidth > 0)
-		{
-			TheDisplay->setClipRegion(&reg);
-			end.x = start.x + centerImage->getImageWidth();
-			TheDisplay->drawImage( centerImage,
-																			start.x, start.y,
-																			end.x, end.y,color );
-			TheDisplay->enableClipping(FALSE);
-		}
-
-		// draw left end
-		start.x = origin.x + xOffset;
-		start.y = origin.y + yOffset;
-		end = leftEnd;
-		TheDisplay->drawImage(leftImage, start.x, start.y, end.x, end.y,color);
-
-		// draw right end
-		start = rightStart;
-		end.x = start.x + rightSize.x;
-		end.y = start.y + size.y;
-		TheDisplay->drawImage(rightImage, start.x, start.y, end.x, end.y,color);
-	}
-	
+	GadgetButtonGetLeftEnabledImage( window );
+	GadgetButtonGetRightEnabledImage( window );
+	GadgetButtonGetMiddleEnabledImage( window );
 }
 
 // drawTypeText (retail 0x005A0450) lives with its only caller,

@@ -125,20 +125,11 @@ void Module::loadPostProcess( void )
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ??0ObjectModule@@ present-unmatched
-ObjectModule::ObjectModule( Thing *thing, const ModuleData* moduleData ) : Module(moduleData)
-{ 
-	if (!moduleData)
-	{
-		DEBUG_CRASH(("module data may not be null\n"));
-		throw INI_INVALID_DATA;
-	}
-
-	DEBUG_ASSERTCRASH( thing, ("Thing passed to ObjectModule is NULL!\n") );
-	m_object = AsObject(thing);
-	DEBUG_ASSERTCRASH( m_object, ("Thing passed to ObjectModule is not an Object!\n") );
-
-}  // end ObjectModule
+// ??0ObjectModule@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x00113C60 lives in ObjectModuleConstructor.cpp;
+// the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline row forced here.
+// ?forceAsObject@@YAPAXXZ absent-from-retail
+void *forceAsObject() { return (void *)(Object *(*)(Thing *))&AsObject; }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -290,51 +281,10 @@ Bool UpgradeMuxData::isTriggeredBy(const std::string &upgrade) const
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?getUpgradeActivationMasks@UpgradeMuxData@@ present-unmatched
-void UpgradeMuxData::getUpgradeActivationMasks(UpgradeMaskType& activation, UpgradeMaskType& conflicting) const
-{
-	// already computed.
-	if (!m_activationUpgradeNames.empty() || !m_conflictingUpgradeNames.empty())
-	{
-		m_activationMask.clear();
-		m_conflictingMask.clear();
-		
-		std::vector<AsciiString>::const_iterator it;
-		for( it = m_activationUpgradeNames.begin();
-					it != m_activationUpgradeNames.end();
-					it++)
-		{
-			const UpgradeTemplate* theTemplate = TheUpgradeCenter->findUpgrade( *it );
-			if( !theTemplate && !it->StringBase<char>::isEmpty() && !it->isNone())
-			{
-				DEBUG_CRASH(("An upgrade module references %s, which is not an Upgrade", it->str()));
-				throw INI_INVALID_DATA;
-			}
-
-			m_activationMask.set( theTemplate->getUpgradeMask() );
-		}
-
-		for( it = m_conflictingUpgradeNames.begin();
-					it != m_conflictingUpgradeNames.end();
-					it++)
-		{
-			const UpgradeTemplate* theTemplate = TheUpgradeCenter->findUpgrade( *it );
-			if( !theTemplate && !it->StringBase<char>::isEmpty() && !it->isNone())
-			{
-				DEBUG_CRASH(("An upgrade module references %s, which is not an Upgrade", it->str()));
-				throw INI_INVALID_DATA;
-			}
-			m_conflictingMask.set( theTemplate->getUpgradeMask() );
-		}
-
-		// We set the trigger upgrade names with the activationUpgradeNames entries to be used later.
-		// We have to do this because the activationUpgradeNames are toasted just below.
-		m_triggerUpgradeNames = m_activationUpgradeNames;
-
-		//Clear the names now that we've cached the values!
-		m_activationUpgradeNames.clear();
-		m_conflictingUpgradeNames.clear();
-	}
-	activation = m_activationMask;
-	conflicting = m_conflictingMask;
-}
+// ?getUpgradeActivationMasks@UpgradeMuxData@@QBEXAAV?$BitFlags@$0IA@@@0@Z: retail body 0x002D9FF0 lives in UpgradeMuxData_getUpgradeActivationMasks.cpp;
+// the Zero Hour body here was a second strong definition.
+// That unit spells the class by address, so bind this name to retail's ILT.
+#pragma comment(linker, "/alternatename:?getUpgradeActivationMasks@UpgradeMuxData@@QBEXAAV?$BitFlags@$0IA@@@0@Z=?j_0002644f@@YAXXZ")
+// The removed body was the only emitter of the inline row forced here.
+// ?forceUpgradeMaskReset@@YAPAXXZ absent-from-retail
+void *forceUpgradeMaskReset() { std::bitset<128> &(std::bitset<128>::*f)() = &std::bitset<128>::reset; return *(void **)&f; }

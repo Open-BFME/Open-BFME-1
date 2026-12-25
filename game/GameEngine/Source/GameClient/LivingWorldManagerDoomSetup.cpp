@@ -28,7 +28,7 @@ class AsciiStringBG_Rva0060BBD0
 public:
 	AsciiStringBG_Rva0060BBD0(const char *text) : m_text(text) {}
 	AsciiStringBG_Rva0060BBD0(const AsciiStringBG_Rva0060BBD0 &other) : m_text(other.m_text) {}
-	~AsciiStringBG_Rva0060BBD0() {}
+	~AsciiStringBG_Rva0060BBD0();
 
 private:
 	AsciiString m_text;

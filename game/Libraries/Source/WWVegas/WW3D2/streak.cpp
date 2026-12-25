@@ -74,17 +74,14 @@ public:
 // Retain the verified float vector constructor used by the original body.
 template SimpleDynVecClass<float>::SimpleDynVecClass(int);
 
-// ??0StreakLineClass@@ present-unmatched
-StreakLineClass::StreakLineClass(const StreakLineClass & src) :
-		MaxSubdivisionLevels(src.MaxSubdivisionLevels),
-		NormalizedScreenArea(src.NormalizedScreenArea),
-		PointLocations(src.PointLocations),
-		PointColors(src.PointColors),
-		PointWidths(src.PointWidths),
-		LineRenderer(src.LineRenderer),
-		StreakRenderer(src.StreakRenderer),
-		Personalities(src.Personalities)
+// ??0StreakLineClass@@QAE@ABV0@@Z: retail body 0x00919F40 lives in StreakLineCtor.cpp;
+// the Zero Hour body here was a second strong definition.
+// The removed body was the only emitter of the inline vector copy constructors forced here.
+// ?forceStreakVectorCopies@@YAXPAXABV?$SimpleDynVecClass@M@@ABV?$SimpleDynVecClass@VVector4@@@@@Z absent-from-retail
+void forceStreakVectorCopies(void *p, const SimpleDynVecClass<float> &widths, const SimpleDynVecClass<Vector4> &colors)
 {
+	::new (p) SimpleDynVecClass<float>(widths);
+	::new (p) SimpleDynVecClass<Vector4>(colors);
 }
 
 // ??4StreakLineClass@@ present-unmatched

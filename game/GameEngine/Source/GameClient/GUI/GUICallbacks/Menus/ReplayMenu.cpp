@@ -84,28 +84,20 @@ static Bool justEntered = FALSE;
 static GameWindow *buttonAnalyzeReplay = NULL;
 #endif
 
-void deleteReplay( void );
-void copyReplay( void );
+// ?copyReplay@@YAXXZ (0x004E1090) and ?deleteReplay@@YAXXZ (0x004E2100): the retail
+// bodies live in ReplayMenuDeleteCopy.cpp. The Zero Hour bodies here anchor the rowed
+// unwind funclets uw_00c2b3b0..uw_00c2b5d2, so they stay with internal linkage and do
+// not define the names a second time for the linker.
+static void deleteReplay( void );
+static void copyReplay( void );
 static Bool callCopy = FALSE;
 static Bool callDelete = FALSE;
 void deleteReplayFlag( void ) { callDelete = TRUE;}
 void copyReplayFlag( void ) { callCopy = TRUE;}
 
-UnicodeString GetReplayFilenameFromListbox(GameWindow *listbox, Int index)
-{
-	UnicodeString fname = GadgetListBoxGetText(listbox, index);
-
-	if (fname == TheGameText->fetch("GUI:LastReplay"))
-	{
-		fname.translate(TheRecorder->getLastReplayFileName());
-	}
-
-	UnicodeString ext;
-	ext.translate(TheRecorder->getReplayExtention());
-	fname.concat(ext);
-
-	return fname;
-}
+// ?GetReplayFilenameFromListbox@@YA?AVUnicodeString@@PAVGameWindow@@H@Z: retail body 0x004E0740 lives in
+// ReplayMenuGetReplayFilenameFromListbox.cpp; the Zero Hour body here was a second strong definition.
+UnicodeString GetReplayFilenameFromListbox(GameWindow *listbox, Int index);
 
 
 //-------------------------------------------------------------------------------------------------
@@ -291,30 +283,8 @@ void PopulateReplayFileListbox(GameWindow *listbox);
 //-------------------------------------------------------------------------------------------------
 /** single player menu update method */
 //-------------------------------------------------------------------------------------------------
-void ReplayMenuUpdate( WindowLayout *layout, void *userData )
-{
-	if(justEntered)
-	{
-		if(initialGadgetDelay == 1)
-		{
-			TheTransitionHandler->remove("MainMenuDefaultMenuLogoFade");
-			TheTransitionHandler->setGroup("ReplayMenuFade");
-			initialGadgetDelay = 2;
-			justEntered = FALSE;
-		}
-		else
-			initialGadgetDelay--;
-	}
-
-	if(callCopy)
-		copyReplay();
-	if(callDelete)
-		deleteReplay();
-		// We'll only be successful if we've requested to 
-	if(isShuttingDown && TheShell->isAnimFinished()&& TheTransitionHandler->isFinished())
-		TheShell->shutdownComplete( layout );
-
-}  // end ReplayMenuUpdate
+// ?ReplayMenuUpdate@@YAXPAVWindowLayout@@PAX@Z: retail body 0x004E2410 lives in
+// ReplayMenuUpdate.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Replay menu input callback */
@@ -563,7 +533,7 @@ WindowMsgHandledType ReplayMenuSystem( GameWindow *window, UnsignedInt msg,
 	return MSG_HANDLED;
 }  // end ReplayMenuSystem
 
-void deleteReplay( void )
+static __declspec(noinline) void deleteReplay( void )
 {
 	callDelete = FALSE;
 	Int selected;
@@ -596,7 +566,7 @@ void deleteReplay( void )
 }
 
 
-void copyReplay( void )
+static __declspec(noinline) void copyReplay( void )
 {
 	callCopy = FALSE;
 	Int selected;
@@ -635,3 +605,10 @@ void copyReplay( void )
 
 }
 
+// Keeps the two static bodies above, and with them the funclet rows, in the object.
+// ?forceReplayMenuFunclets@@YAXXZ absent-from-retail
+void forceReplayMenuFunclets( void )
+{
+	copyReplay();
+	deleteReplay();
+}

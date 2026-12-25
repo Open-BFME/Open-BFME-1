@@ -3821,18 +3821,8 @@ void W3DVolumetricShadowManager::invalidateCachedLightPositions(void)
 
 // ~W3DVolumetricShadowManager ============================================================
 // ============================================================================
-W3DVolumetricShadowManager::~W3DVolumetricShadowManager( void )
-{
-	ReleaseResources();
-	delete m_W3DShadowGeometryManager;
-	m_W3DShadowGeometryManager = NULL;
-	delete TheW3DBufferManager;
-	TheW3DBufferManager=NULL;
-
-	//all shadows should be freed up at this point but check anyway
-	assert(m_shadowList==NULL);
-
-}  // end ~W3DVolumetricShadowManager
+// ??1W3DVolumetricShadowManager@@QAE@XZ: retail body 0x007BDE90 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadowManagerDestructorThunk.cpp;
+// the Zero Hour body here was a second strong definition.
 
 /** Releases all W3D/D3D assets before a reset.. */
 // ?ReleaseResources@W3DVolumetricShadowManager@@QAEXXZ present-unmatched
@@ -4043,17 +4033,24 @@ W3DShadowGeometryManager::~W3DShadowGeometryManager(void)
 }
 
 /** Release all loaded animations */
-void W3DShadowGeometryManager::Free_All_Geoms(void)
-{
-	// Make an iterator, and release all ptrs
-	W3DShadowGeometryManagerIterator it( *this );
-	for( it.First(); !it.Is_Done(); it.Next() ) {
-		W3DShadowGeometry *geom = it.Get_Current_Geom();
-		geom->Release_Ref();
-	}
+// ?Free_All_Geoms@W3DShadowGeometryManager@@QAEXXZ: retail body 0x007BB670 lives in game/Libraries/Source/WWVegas/WW3D2/hanimmgr.cpp;
+// the Zero Hour body here was a second strong definition. Retail has one body for both
+// managers: ~W3DVolumetricShadowManager calls 0x007BB670 on the geometry manager.
+#pragma comment(linker, "/alternatename:?Free_All_Geoms@W3DShadowGeometryManager@@QAEXXZ=?Free_All_Anims@HAnimManagerClass@@QAEXXZ")
 
-	// Then clear the table
-	GeomPtrTable->Reset();
+// Keeps the inline iterator constructor (0x007B96B0) emitted.
+// ?forceW3DShadowGeometryManagerIterator@@YAXAAVW3DShadowGeometryManager@@@Z absent-from-retail
+void forceW3DShadowGeometryManagerIterator(W3DShadowGeometryManager &manager)
+{
+	W3DShadowGeometryManagerIterator it( manager );
+	it.First();
+}
+
+// Keeps the scalar deleting destructor (0x007BDB00) emitted.
+// ?forceDeleteW3DShadowGeometryManager@@YAXPAVW3DShadowGeometryManager@@@Z absent-from-retail
+void forceDeleteW3DShadowGeometryManager(W3DShadowGeometryManager *manager)
+{
+	delete manager;
 }
 
 /** Find animation in cache */

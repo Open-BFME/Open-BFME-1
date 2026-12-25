@@ -690,7 +690,7 @@ void SpecialAbilityUpdate::triggerAbilityEffect()
                 BodyModuleInterface *body = target->m_body;
                 if (!body)
                     return;
-                if (!body->getGrabObject().isEmpty())
+                if (!body->getGrabObject().StringBase<char>::isEmpty())
                 {
                     const ThingTemplate *thing =
                         TheThingFactory->findTemplate(target->m_body->getGrabObject());
