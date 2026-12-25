@@ -1,6 +1,3 @@
-// ?rva0038D100@GameLogic@@QAE_NXZ
-// partial score=0.998 date=2026-12-23
-// ?rva0038D100@GameLogic@@QAE_NXZ
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 //
 // GameLogic method at retail 0x0038D100 (1516 B including its 8-entry mode
@@ -167,7 +164,8 @@ public:
 	char m_pad004[0x111 - 0x004];
 	Bool m_field111;                                                      // +0x111
 	char m_pad112[0x138 - 0x112];
-	Int m_field138; Int pct() const { return m_field138; }                                                       // +0x138
+	Int pct(void) const { return m_field138; }
+	Int m_field138;                                                      // +0x138
 };
 
 class GameWindowTransitionsHandler
@@ -255,19 +253,22 @@ public:
 
 class TimedOperation;
 
-// The by-value holder postTimedOp takes; built here from the group name.
-class LoadGameFadeHolder
+// The one-pointer by-value holder built from the group name.
+class Rva0038BD90NamedPtr
 {
 public:
-	LoadGameFadeHolder(AsciiString name);                                 // 0x0038BD90
-	LoadGameFadeHolder(const LoadGameFadeHolder &other);
-	~LoadGameFadeHolder(void);
+	Rva0038BD90NamedPtr(AsciiString name);                                 // 0x0038BD90
+	Rva0038BD90NamedPtr(const Rva0038BD90NamedPtr &other);
+	~Rva0038BD90NamedPtr(void);
 
 private:
 	TimedOperation *m_value;
 };
 
+// postTimedOp's ledger row names the same one-pointer holder LoadGameFadeHolder.
+class LoadGameFadeHolder;
 Bool postTimedOp(LoadGameFadeHolder holder, void *key);
+typedef Bool (*PostNamedOp)(Rva0038BD90NamedPtr holder, void *key);
 
 class LoadScreen
 {
@@ -304,10 +305,18 @@ extern GlobalData *TheWritableGlobalData;
 extern WindowManager *g_theWindowManager;
 extern Mouse *TheMouse;
 extern AudioManager *TheAudio;
-extern Real g_loadProgress12F089C;                                        // 0x012F089C
-extern UnsignedInt g_fadeOpKey12ED588;                                    // 0x012ED588
+extern Real g_Va012F089C;
+extern UnsignedInt fadeQueueKey;
 
 // ?rva0038D100@GameLogic@@QAE_NXZ
+// Queues the fade operation under a group name.  The name's temporary has to
+// live in this helper's scope: retail gives it a stack slot apart from the
+// scoped guard's, which a braced local in the body does not.
+static __forceinline void postFadeOp(const AsciiString &groupName)
+{
+	((PostNamedOp)postTimedOp)(groupName, &fadeQueueKey);
+}
+
 Bool GameLogic::rva0038D100(void)
 {
 	if (!m_field94)
@@ -329,8 +338,8 @@ Bool GameLogic::rva0038D100(void)
 						m_loadScreen->update(100);
 					return true;
 				}
-				rva00382CC0((Int)g_loadProgress12F089C);
-				g_loadProgress12F089C += 0.25f;
+				rva00382CC0((Int)g_Va012F089C);
+				g_Va012F089C += 0.25f;
 				return true;
 			}
 		}
@@ -382,10 +391,7 @@ Bool GameLogic::rva0038D100(void)
 						if (m_string70.isNotEmpty())
 						{
 							TheDisplay->vslotE8(m_string70, 1, 0x30);
-							{
-								AsciiString fadeGroup("FadeWholeScreen");
-								postTimedOp(fadeGroup, &g_fadeOpKey12ED588);
-							}
+							postFadeOp("FadeWholeScreen");
 							m_string70.clear();
 						}
 						else
@@ -413,10 +419,7 @@ Bool GameLogic::rva0038D100(void)
 						TheGameEngine->vslot40();
 						Sleep(5);
 					}
-					{
-						AsciiString fadeGroup("FadeWholeScreen");
-						postTimedOp(fadeGroup, &g_fadeOpKey12ED588);
-					}
+					postFadeOp("FadeWholeScreen");
 					TheTransitionHandler->vslot14();
 					break;
 

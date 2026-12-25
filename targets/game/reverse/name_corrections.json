@@ -25420,5 +25420,25 @@
   "after_sha256": "51306024a3b924e209b5ff93c2d0bcb546a5910ec06b00962e1b214268db026a",
   "evidence": "targets/game/reverse/identity_evidence/002417e0-horde-member-move.md",
   "reason": "Not a rename. The banked draft and the landed file both have the old name; the check pairs it by position with an unrelated token."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0038d100.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/GameLogicRva0038D100.cpp",
+  "old_name": "LoadGameFadeHolder",
+  "new_name": "Rva0038BD90NamedPtr",
+  "before_sha256": "58da6fea3507af1f92aa114448160479613d44be5ab472c210fea044ba88aa5b",
+  "after_sha256": "39fcf3f0b05c300739924d7472f91c4c1adf62a7f56200b7d4167eebe6bee048",
+  "evidence": "targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md",
+  "reason": "The attempt built postTimedOp's holder through LoadGameFadeHolder(AsciiString). Retail's thunk table contradicts that decorated constructor name at 0x0038BD90 (tools/ilt_oracle.py) and the commit guard refuses it. The ledger already names that body Rva0038BD90NamedPtr, so the source uses that class."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0038d100.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/GameLogicRva0038D100.cpp",
+  "old_name": "LoadGameFadeHolder",
+  "new_name": "Rva0038BD90NamedPtr",
+  "before_sha256": "4b19e9a9da76b473b1b97c1640fdc8aa52999cedbc2be38ada2cb3fa9850934b",
+  "after_sha256": "39fcf3f0b05c300739924d7472f91c4c1adf62a7f56200b7d4167eebe6bee048",
+  "evidence": "targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md",
+  "reason": "The attempt built postTimedOp's holder through LoadGameFadeHolder(AsciiString). Retail's thunk table contradicts that decorated constructor name at 0x0038BD90 (tools/ilt_oracle.py) and the commit guard refuses it. The ledger already names that body Rva0038BD90NamedPtr, so the source uses that class."
  }
 ]

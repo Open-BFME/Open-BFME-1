@@ -92883,7 +92883,11 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ??0LivingWorldManager@@QAE@XZ,0x006171D0,built and registered as TheLivingWorldManager;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
 ??0MetaMap@@QAE@XZ,0x005B6A80,built and registered as TheMetaMap;evidence=targets/game/reverse/identity_evidence/00079060-gameengine-init.md
 __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
-?rva0038D100@GameLogic@@QAE_NXZ,0x00040791,ILT -> 0x0038D100; address-derived; called on TheGameLogic by GameEngine::_bfme_updateClientSubsystems and 0x004329D0;evidence=targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md
+?rva00382CC0@GameLogic@@QAEXH@Z,0x00382CC0,address-derived; GameLogic 0x0038D100 calls it on this with the load progress;evidence=targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md
+?rva004893C0@GameWindowTransitionsHandler@@QAEXXZ,0x004893C0,address-derived; called on TheTransitionHandler by 0x0038D100;evidence=targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md
+?rva004893D0@GameWindowTransitionsHandler@@QAEXXZ,0x004893D0,address-derived; called on TheTransitionHandler by 0x0038D100;evidence=targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md
+?rva004893E0@GameWindowTransitionsHandler@@QAEXXZ,0x004893E0,address-derived; called on TheTransitionHandler by the guard constructor 0x00382960;evidence=targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md
+?rva00489410@GameWindowTransitionsHandler@@QAEXXZ,0x00489410,address-derived; called on TheTransitionHandler by 0x0038D100;evidence=targets/game/reverse/identity_evidence/0038d100-gamelogic-load-screen.md
 ?getNthAsciiString@Dict@@QBE?AVAsciiString@@H@Z,0x00024F23,ILT thunk to 0x00068680; string case of DataChunkOutput::writeDict;evidence=targets/game/reverse/identity_evidence/20261223-00068680-dict-getnthasciistring.md
 ??1LocomotorSet@@UAE@XZ,0x00012EB3,ILT thunk; destroys the local set in 0x00396D40;evidence=targets/game/reverse/identity_evidence/20261223-00396d40-set-rally-point.md
 ?setPosition@AudioEventRTS@@QAEXPBVCoord3D@@@Z,0x00001E88,ILT thunk to 0x000B2210 with the class spelling of Coord3D that the thunk order confirms;evidence=targets/game/reverse/identity_evidence/20261223-00396d40-set-rally-point.md
