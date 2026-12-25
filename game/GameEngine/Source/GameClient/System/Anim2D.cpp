@@ -64,7 +64,6 @@ Anim2DCollection *TheAnim2DCollection = NULL;
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 // ??1Anim2DTemplate@@UAE@XZ
-#pragma inline_depth(0)
 Anim2DTemplate::~Anim2DTemplate( void )
 {
 
@@ -73,7 +72,6 @@ Anim2DTemplate::~Anim2DTemplate( void )
 		delete [] m_images;
 
 }  // end ~Anim2DTemplate
-#pragma inline_depth(255)
 
 // ------------------------------------------------------------------------------------------------
 /** Field parse table for 2D animation templates */

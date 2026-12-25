@@ -15,6 +15,17 @@
 #include <map>
 #include <stddef.h>
 
+// The stats request releases narrow strings at 0x00887940 and wide ones at 0x008881D0.
+inline AsciiString::~AsciiString()
+{
+	reinterpret_cast<StringBase<char> *>(this)->releaseBuffer();
+}
+
+inline UnicodeString::~UnicodeString()
+{
+	reinterpret_cast<StringBase<unsigned short> *>(this)->releaseBuffer();
+}
+
 // The BFME GameSpyInfo vtable has the APT menu layout: getLocalName is slot
 // 0x68 and getLocalProfileID is slot 0x70.  This view deliberately names only
 // the retail slots used by this body.
