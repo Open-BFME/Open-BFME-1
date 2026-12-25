@@ -133,7 +133,9 @@ extern GameWindowManager *TheWindowManager;
 
 void bfmeGo1071A( int index, char value );
 void bfmeGoVLF( void );
-void b_004bffe0( void );
+// Retail stores the ILT thunk 0x000489A0 of the left HUD's input callback
+// (LeftHUDInput, 0x004BFFE0).
+void j_000489a0( void );
 
 class Rva00596970
 {
@@ -170,7 +172,7 @@ void Rva00596970::create( void )
 	desc.m_y = -0x80;
 	desc.m_width = -0x80;
 	desc.m_height = -0x80;
-	desc.m_callback = (void *)b_004bffe0;
+	desc.m_callback = (void *)j_000489a0;
 
 	GameWindow *window = TheWindowManager->_bfme_slot29( &desc );
 	m_window = window;
