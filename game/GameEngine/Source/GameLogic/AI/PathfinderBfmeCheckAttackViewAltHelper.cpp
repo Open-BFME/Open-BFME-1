@@ -137,7 +137,7 @@ class Pathfinder
 {
 public:
 	Int bfmeCheckAttackViewAltHelper( Object *obj, Coord3D *pos, void *cellIds );
-	PathfindCell *getCell( PathfindLayerEnum layer, Int cellX, Int cellY )
+	PathfindCell *bfmeGetCellByIndicesTwin( PathfindLayerEnum layer, Int cellX, Int cellY )
 	{
 		if (cellX >= m_extent.lo.x && cellX <= m_extent.hi.x &&
 			cellY >= m_extent.lo.y && cellY <= m_extent.hi.y)
@@ -248,7 +248,7 @@ Int Pathfinder::bfmeCheckAttackViewAltHelper( Object *obj, Coord3D *pos, void *c
 
 			if (checkLayer)
 			{
-				PathfindCell *layerCell = getCell(layer, i, j);
+				PathfindCell *layerCell = bfmeGetCellByIndicesTwin(layer, i, j);
 				if (layerCell)
 				{
 					ObjectID id = layerCell->getPosUnit();
@@ -270,7 +270,7 @@ Int Pathfinder::bfmeCheckAttackViewAltHelper( Object *obj, Coord3D *pos, void *c
 
 			if (checkGround)
 			{
-				PathfindCell *groundCell = getCell(LAYER_GROUND, i, j);
+				PathfindCell *groundCell = bfmeGetCellByIndicesTwin(LAYER_GROUND, i, j);
 				if (groundCell)
 				{
 					ObjectID id = groundCell->getPosUnit();

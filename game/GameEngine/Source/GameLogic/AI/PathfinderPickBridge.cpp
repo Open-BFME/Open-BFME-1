@@ -60,8 +60,16 @@ private:
 class PathfindLayer
 {
 public:
-	// Retail 0x003FBAB0, matched in pathfind_getcell.cpp; kept out of line.
+	// ILT 0x000105CD selects getCell at 0x003FBAB0. The attack-view
+	// scans at 0x003E4330 and 0x003E49F0 use ILT 0x00009A89 to reach
+	// a separate copy at 0x003FBB20. Both implement the same lookup.
 	inline __declspec(noinline) PathfindCell *getCell(Int cellX, Int cellY)
+	{
+		return rva003FBB20(cellX, cellY);
+	}
+
+	// ?rva003FBB20@PathfindLayer@@QAEPAVPathfindCell@@HH@Z
+	__forceinline PathfindCell *rva003FBB20(Int cellX, Int cellY)
 	{
 		if (m_layerCells == 0)
 			return 0;

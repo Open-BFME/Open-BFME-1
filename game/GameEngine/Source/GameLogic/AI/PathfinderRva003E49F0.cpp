@@ -150,7 +150,7 @@ public:
 		}
 		return 0;
 	}
-	PathfindCell *getCell( PathfindLayerEnum layer, Int cellX, Int cellY );
+	PathfindCell *bfmeGetCellByIndicesTwin( PathfindLayerEnum layer, Int cellX, Int cellY );
 
 protected:
 	void getRadiusAndCenter( const Object *obj, Int &iRadius, Bool &center );
@@ -163,7 +163,8 @@ private:
 	PathfindLayer m_layers[16];
 };
 
-inline PathfindCell *Pathfinder::getCell( PathfindLayerEnum layer, Int cellX, Int cellY )
+// ILT 0x00042249 targets the copy at 0x003D4F00 that calls 0x003FBB20.
+inline PathfindCell *Pathfinder::bfmeGetCellByIndicesTwin( PathfindLayerEnum layer, Int cellX, Int cellY )
 {
 	if (cellX >= m_extent.lo.x && cellX <= m_extent.hi.x &&
 		cellY >= m_extent.lo.y && cellY <= m_extent.hi.y)
@@ -265,7 +266,7 @@ Int Pathfinder::rva003E49F0( Object *obj, Coord3D *pos, void *cellIds )
 
 			if (checkLayer)
 			{
-				PathfindCell *layerCell = getCell(layer, i, j);
+				PathfindCell *layerCell = bfmeGetCellByIndicesTwin(layer, i, j);
 				if (layerCell)
 				{
 					ObjectID id = layerCell->getPosUnit();
@@ -289,7 +290,7 @@ Int Pathfinder::rva003E49F0( Object *obj, Coord3D *pos, void *cellIds )
 
 			if (checkGround)
 			{
-				PathfindCell *groundCell = getCell(LAYER_GROUND, i, j);
+				PathfindCell *groundCell = bfmeGetCellByIndicesTwin(LAYER_GROUND, i, j);
 				if (groundCell)
 				{
 					ObjectID id = groundCell->getPosUnit();
