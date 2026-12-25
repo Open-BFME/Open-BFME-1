@@ -240,7 +240,10 @@ name,address,notes
 ??1Rva009CAAC0Pair@@QAE@XZ,0x009CA8A0,address-derived view of the pair destructor; called at 0x009CAAC4
 ??_EBfmeAptScreenLanLobby@@UAEPAXI@Z,0x000267B0,weak alias of the scalar deleting dtor ??_G at this address; target of the adjustor thunk at 0x00519B90
 ??_EBfmeAptScreenOnlineShell@@UAEPAXI@Z,0x00032B55,weak alias of the scalar deleting dtor ??_G at this address; target of the adjustor thunk at 0x0055CCD0
+??_EGameLogic@@W7AEPAXI@Z,0x00040697,ILT thunk in slot 0 of GameLogic Snapshot vtable 0x010EB560; jmp reaches adjustor 0x0038F4A0 (sub ecx 8) into ??_GGameLogic 0x00390A20; ilt_oracle CONFIRMED p 9.13e-04
 ??_ENamedPivotMapClass@@UAEPAXI@Z,0x00974EF0,weak alias of the scalar deleting dtor ??_G at this address; target of the adjustor thunk at 0x00974ED0
+?GetSnapshotName@GameLogic@@MAEPBDXZ,0x0001D7E6,ILT thunk in slot 2 of GameLogic Snapshot vtable 0x010EB560; jmp reaches 0x0038F490 which returns the literal GameLogic; ilt_oracle CONFIRMED p 1.30e-04
+?LoadPostProcess@GameLogic@@MAEXXZ,0x0001848A,ILT thunk in slot 1 of GameLogic Snapshot vtable 0x010EB560; jmp reaches 0x0038E6F0; ilt_oracle CONFIRMED p 3.91e-04 and contradicts the lower-case spelling
 ?_M_advance@?$_Deque_iterator_base@PAVRva009EF0D0Element@@@_STL@@QAEXH@Z,0x009ED4A0,folded with the int deque iterator; called at 0x009F0234 in 0x009EFF50
 ?_M_deallocate_block@?$_String_base@GV?$allocator@G@_STL@@@_STL@@QAEXXZ,0x004D4B90,ILT confirmed exact; complete 43-byte body releases the wide block through delete above 128 bytes else node deallocate
 ?b_000ca940@@YAXXZ,0x000CA940,gen-thunk body
@@ -9461,7 +9464,6 @@ name,address,notes
 ??1Rva00364980HeapElement@@QAE@XZ,0x000257ED,REL32 wide heap element destructor target from 0x00363D6A
 ??1Rva00365B40Record@@QAE@XZ,0x000257ED,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00365B40 calls; autopin
 ??1Rva003691A0OwnedRecord@@QAE@XZ,0x00024DB6,retail clean C++ delete loop calls the bounded 0x003691A0 record destructor through this ILT thunk
-??1Rva00386080AsciiStringElement@@QAE@XZ,0x00386080,Open-BFME5 address-qualified typed array-element destructor; complete 8B body adds 0x18 to ecx and tail-jumps to matched BFMERetailAsciiString::releaseBuffer; target ILT 0x0002A8E2
 ??1Rva00387480IntList@@QAE@XZ,0x00387480,Open-BFME5 address-qualified typed STLport int-list-base destructor; complete 66B body walks sentinel links and deallocates 0x0C-byte int nodes; target ILT 0x0000CD1F
 ??1Rva00387FB0IntVector@@QAE@XZ,0x00387FB0,Open-BFME5 address-qualified typed three-pointer int-vector base destructor; complete 45B body uses +0x00 and +0x08 and dispatches scalar/deallocate at 0x80; target ILT 0x000392AC
 ??1Rva003894E0HashMap@@QAE@XZ,0x003894E0,Open-BFME5 address-qualified typed STLport int-key hash-map destructor; complete distinct 126B body reads bucket pointers and dispatches scalar/deallocate at 0x80; target ILT 0x0003711E
