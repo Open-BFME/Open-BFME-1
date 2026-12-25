@@ -433,6 +433,17 @@ def test_constant_that_no_flow_reaches_is_no_excuse():
     assert len(found) == 1 and "int3 padding" in found[0]
 
 
+def test_padding_swallowed_by_a_row_that_starts_mid_instruction_is_refused():
+    # From its second byte, `33 B8` + int3 x4 decodes as `mov eax, 0xCCCCCCCC`. A
+    # Ghidra function or a matched row right behind the run says it is padding.
+    data = b"\x90" * 0x1A + b"\x33\xb8" + b"\xcc" * 4 + b"\x33\xc0\xc3"
+    new = row("?mid@@YAXXZ", 0x101B, len(data) - 0x1B)
+    found = judge(data, {0x1020: 3}, new)
+    assert len(found) == 1 and "4 B of int3 padding" in found[0]
+    # Known limit: without that neighbour nothing tells the two apart.
+    assert judge(data, {}, new) == []
+
+
 def test_operand_running_into_padding_is_refused():
     # Four CC bytes, of which the instruction holds three.
     data = b"\x90" * 10 + DIVIDE + b"\xcc" + b"\x33\xc0\xc3"

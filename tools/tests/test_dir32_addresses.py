@@ -220,9 +220,11 @@ VBTABLE_VA = 0x0109EEE0
 
 
 def _vbtable(monkeypatch, tmp_path, base, table=VBTABLE, relocs=0, image=None,
-             sym="??_8Object@@7B@", source="game/Object.cpp", recorded=None):
-    """Judge SYM at BASE. The built constructor object defines TABLE; retail holds VBTABLE
-    at VBTABLE_VA and zeros around it, unless IMAGE says otherwise."""
+             sym="??_8Object@@7B@", source="game/Object.cpp", recorded=None, stored=None,
+             section=".rdata"):
+    """Judge SYM at BASE. The built constructor object defines TABLE and stores it from BASE,
+    unless STORED lists other (name, address) operands; retail holds VBTABLE at VBTABLE_VA
+    in SECTION and zeros around it, unless IMAGE says otherwise."""
     obj = tmp_path / "Object.obj"
     obj.write_bytes(b"")
     if image is None:
@@ -235,8 +237,10 @@ def _vbtable(monkeypatch, tmp_path, base, table=VBTABLE, relocs=0, image=None,
     monkeypatch.setattr(build, "_object_layout", lambda *_key: (
         table, [{"raw_pointer": 0, "raw_size": len(table), "reloc_count": relocs}],
         [{"name": "??_8Object@@7B@", "section": 1, "value": 0}]))
-    monkeypatch.setattr(build, "exe_image", lambda: (bytes(image), None))
-    monkeypatch.setattr(build, "rva_to_file_offset", lambda _sections, rva: rva - 0x00C9EE00)
+    monkeypatch.setattr(build, "dir32_references", lambda rows: [
+        (rows[0], 0x33, name, va) for name, va in ([(sym, base)] if stored is None else stored)])
+    monkeypatch.setattr(build, "exe_image", lambda: (bytes(image), [
+        {"name": section, "rva": 0x00C9EE00, "size": len(image), "raw_pointer": 0}]))
     return build.unrecorded_dir32_problem(sym, base, (recorded or {}, {}))
 
 
@@ -268,6 +272,23 @@ def test_a_vbtable_needs_an_authored_constructor_of_its_own_class(monkeypatch, t
         monkeypatch, tmp_path, VBTABLE_VA, source="game/gen_asm/Object.cpp")
 
 
+@pytest.mark.parametrize("stored", [
+    [],  # an unrelated class: its constructor never stores the table
+    [("??_8Object@@7B@", VBTABLE_VA + 8)],
+    [("??_8Object@@7B@", VBTABLE_VA), ("??_8Object@@7B@", VBTABLE_VA + 8)],
+    [("??_8Object@@7B@", VBTABLE_VA), ("??_8Thing@@7B@", VBTABLE_VA)],
+])
+def test_a_vbtable_the_constructor_does_not_store_from_there_fails(monkeypatch, tmp_path, stored):
+    assert "do not store" in _vbtable(monkeypatch, tmp_path, VBTABLE_VA, stored=stored)
+
+
+def test_a_vbtable_outside_file_backed_rdata_fails(monkeypatch, tmp_path):
+    assert "file-backed .rdata" in _vbtable(monkeypatch, tmp_path, VBTABLE_VA, section=".data")
+    short = bytearray(0xE4)  # .rdata ends inside the table
+    short[0xE0:0xE4] = VBTABLE[:4]
+    assert "file-backed .rdata" in _vbtable(monkeypatch, tmp_path, VBTABLE_VA, image=short)
+
+
 def test_a_vbtable_with_relocations_or_a_recorded_owner_fails(monkeypatch, tmp_path):
     assert "not a plain table" in _vbtable(monkeypatch, tmp_path, VBTABLE_VA, relocs=1)
     assert "already recorded" in _vbtable(monkeypatch, tmp_path, VBTABLE_VA,
@@ -280,21 +301,26 @@ GUARD_VA, KEY_VA = 0x012EF570, 0x012EF56C
 
 
 def _guard(monkeypatch, base=GUARD_VA, sym=GUARD, recorded=("?g_Va012EF570@@3IA",),
-           helper=True, extra=b"", rows=1, source="game/Object.cpp"):
+           helper=True, extra=b"", rows=1, source="game/Object.cpp", data=None, second=None):
     """Judge SYM at BASE. Retail's F (0x40 B at 0x10) tests and sets the guard, then writes
-    and reads the key beside it; the unwind helper is at 0x60, EXTRA at 0x80."""
+    and reads the key beside it; the unwind helper is at 0x60, EXTRA at 0x80. SECOND is another
+    guard F tests, with its own helper; DATA is what data_rows.csv places where."""
     word, key = GUARD_VA.to_bytes(4, "little"), KEY_VA.to_bytes(4, "little")
     image = bytearray(0x100)
     image[0x10:0x10 + 22] = b"\x8a\x0d" + word + b"\x09\x05" + word + b"\xa3" + key + b"\xa1" + key
     if helper:
         image[0x60:0x6E] = b"\xa1" + word + b"\x83\xe0\xfe\xa3" + word + b"\xc3"
     image[0x80:0x80 + len(extra)] = extra
+    if second:
+        other = second.to_bytes(4, "little")
+        image[0x30:0x36] = b"\x8a\x0d" + other
+        image[0x70:0x7E] = b"\xa1" + other + b"\x83\xe0\xfe\xa3" + other + b"\xc3"
     row = {"name": GUARDED, "target_rva": "0x10", "target_size": "64", "source": source,
            "status": "matched", "notes": ""}
     monkeypatch.setattr(build, "load_all_function_rows", lambda: [row] * rows)
     monkeypatch.setattr(build, "exe_image", lambda: (bytes(image), None))
     monkeypatch.setattr(build, "rva_to_file_offset", lambda _sections, rva: rva)
-    return build.unrecorded_dir32_problem(sym, base, ({base: set(recorded)}, {}))
+    return build.unrecorded_dir32_problem(sym, base, ({base: set(recorded)}, data or {}))
 
 
 def test_a_guard_only_its_function_and_unwind_helper_touch_passes(monkeypatch):
@@ -326,3 +352,16 @@ def test_a_guard_needs_one_authored_row_and_an_unwind_helper(monkeypatch):
 def test_a_guard_cannot_displace_a_real_name(monkeypatch):
     assert "already recorded" in _guard(monkeypatch, recorded=("?TheKey@@3IA",))
     assert "already recorded" in _guard(monkeypatch, recorded=("?g_Va012EF538@@3IA",))
+
+
+def test_a_guard_cannot_displace_the_owner_in_the_data_ledger(monkeypatch):
+    assert "already recorded" in _guard(monkeypatch, data={"?TheKey@@3IA": GUARD_VA})
+    assert _guard(monkeypatch, data={"?g_Va012EF570@@3IA": GUARD_VA, "?TheKey@@3IA": KEY_VA}) is None
+
+
+def test_two_guards_in_one_function_prove_neither(monkeypatch):
+    # ??_B?1? and ??_B?2? could be swapped and still match byte for byte.
+    second = GUARD_VA + 8
+    for sym in (GUARD, GUARD.replace("??_B?1?", "??_B?2?")):
+        for base in (GUARD_VA, second):
+            assert "scope number" in _guard(monkeypatch, base=base, sym=sym, recorded=(), second=second)
