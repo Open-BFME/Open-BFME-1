@@ -108,7 +108,13 @@ template Int BitFlags<116>::getSingleBitFromName(const char *);
 #include "GameClient/CommandXlat.h"
 
 #include "GameLogic/AI.h"
+// Retail's thunk table contradicts removePos and updatePos, so the two methods keep their
+// addresses as names. The macros declare them beside the Zero Hour declarations.
+#define removePos(obj) removePos(obj); void rva003E3F70(obj)
+#define updatePos(obj, pos) updatePos(obj, pos); Bool rva003E9D80(obj, pos)
 #include "GameLogic/AIPathfind.h"
+#undef removePos
+#undef updatePos
 #include "GameLogic/ExperienceTracker.h"
 #include "GameLogic/FiringTracker.h"
 #include "GameLogic/GameLogic.h"
@@ -233,8 +239,8 @@ AsciiString DescribeObject(const Object *obj)
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/ObjectConstructorThunk.cpp
-// ??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0CN@@@PAVTeam@@@Z present-unmatched
+// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp
+// ??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z present-unmatched
 Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatusMask, Team *team ) : 
 	Thing(tt),
 	m_indicatorColor(0),
@@ -2290,9 +2296,9 @@ void Object::setLayer(PathfindLayerEnum layer)
 				DEBUG_CRASH(("Probably shouldn't be chaging layer. jba."));
 			}
 		}
-		TheAI->pathfinder()->removePos(this);
+		TheAI->pathfinder()->rva003E3F70(this);
 		*layerField = layer;
-		TheAI->pathfinder()->updatePos(this, getPosition());
+		TheAI->pathfinder()->rva003E9D80(this, getPosition());
 	}
 }
 

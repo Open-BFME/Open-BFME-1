@@ -3718,6 +3718,113 @@ def unowned_dir32_baseline():
             | read_dir32_unowned_known())
 
 
+VBTABLE_RE = re.compile(r"^\?\?_8(.+)@@7B@$")
+
+
+def vbtable_problem(sym, base):
+    """None when retail's bytes prove the virtual base table ??_8C@@7B@ at BASE, else
+    why not. The table is offsets only: no code slot reaches it, and its compiler-made
+    name can have neither a data row nor an address in it. So a matched, non-generated
+    constructor of C decides, which stores the table: its built object defines the table
+    without relocations, retail's operand where it names the table is BASE, and nothing
+    else in it is. Retail also holds exactly those bytes at BASE, in file-backed .rdata,
+    and nowhere else in the image. A layout that several classes share stays refused.
+    Not proven: that retail's table ends where the compiled one does. A compiled table
+    that is only the beginning of retail's passes."""
+    import dir32_record_guard
+    cls = VBTABLE_RE.match(sym).group(1)
+    ctors = [row for row in load_all_function_rows()
+             if row["name"].startswith(f"??0{cls}@@") and dir32_record_guard.authored_row(
+                 row.get("source") or "", row.get("status") or "", row["name"], row.get("notes") or "")]
+    if not ctors:
+        return f"no matched, non-generated constructor row of {cls} proves its virtual base table"
+    tables, stored = set(), set()
+    for row in ctors:
+        obj = row_object(row)
+        if not obj.exists():
+            continue
+        stored |= {(name, va) for _, _, name, va in dir32_references([row])
+                   if name == sym or va == base}
+        stat = obj.stat()
+        data, sections, symbols = _object_layout(str(obj), stat.st_mtime_ns, stat.st_size)
+        for symbol in symbols:
+            if symbol["name"] != sym or symbol["section"] <= 0:
+                continue
+            section = sections[symbol["section"] - 1]
+            if symbol["value"] or section["reloc_count"]:
+                return f"{sym} is not a plain table of offsets in {obj.name}"
+            start = section["raw_pointer"]
+            tables.add(data[start : start + section["raw_size"]])
+    if len(tables) != 1:
+        return (f"the built constructor objects of {cls} define {len(tables)} different "
+                f"tables {sym}, not one")
+    table = tables.pop()
+    if len(table) < 8 or len(table) % 4:
+        return f"{sym} is {len(table)} B, not a virtual base table"
+    if stored != {(sym, base)}:
+        return f"the constructors of {cls} do not store {sym}, and only it, from 0x{base:08X}"
+    image, image_sections = exe_image()
+    rdata = [section for section in image_sections if section["name"] == ".rdata"]
+    try:
+        at = rva_to_file_offset(rdata, base - 0x400000)
+        rva_to_file_offset(rdata, base - 0x400000 + len(table) - 1)
+    except ValueError:
+        return f"0x{base:08X} is not in retail's file-backed .rdata, so it holds no {sym}"
+    if image[at : at + len(table)] != table:
+        return f"retail's bytes at 0x{base:08X} are not the compiled {sym}"
+    if image.find(table) != at or image.find(table, at + 1) >= 0:
+        return f"retail holds the bytes of {sym} in more than one place, so they prove no address"
+    return None
+
+
+GUARD_RE = re.compile(r"^\?\?_B\?\d\?(\?.+Z)@51$")
+
+
+def guard_problem(sym, base, others):
+    """None when the retail image proves the initialization guard ??_B?1?<F>@51 of a
+    function-local static at BASE, else why not. The compiler makes the word and its
+    name, so it can have neither a data row nor an address in the name, but only two
+    pieces of code can touch it: F itself, and the 14-byte unwind helper that clears
+    bit 0 when the initializer throws. So F must be one matched, non-generated row,
+    its built object must reference exactly one guard of F, SYM, where retail holds
+    BASE, and every occurrence of BASE in the image must lie inside F's extent or be
+    an operand of the one such helper. OTHERS, the names dir32_addresses.csv and
+    data_rows.csv already hold at BASE, may only be stand-ins that spell BASE itself
+    (`g_Va012EF538`); a real name there wins. The scope number in ??_B?1? cannot be
+    read from retail, so only the one the object emits passes, and an F with two
+    guards proves neither."""
+    import dir32_record_guard
+    function = GUARD_RE.match(sym).group(1)
+    rows = [row for row in load_all_function_rows() if row["name"] == function]
+    if len(rows) != 1 or not dir32_record_guard.authored_row(
+            rows[0].get("source") or "", rows[0].get("status") or "", function, rows[0].get("notes") or ""):
+        return f"{function} is not one matched, non-generated row, so it proves no guard"
+    for other in others:
+        encoded = ENCODED_ADDRESS_RE.search(other.split("@", 1)[0])
+        if not encoded or int(encoded.group(1), 16) != base:
+            return f"retail 0x{base:08X} is already recorded as {other}, a name that is no address stand-in"
+    if not row_object(rows[0]).exists():
+        return f"{function} is not built, so it proves no guard"
+    touched = {(name, va) for _, _, name, va in dir32_references(rows)
+               if va == base or (GUARD_RE.match(name) and GUARD_RE.match(name).group(1) == function)}
+    if touched != {(sym, base)}:
+        return f"{function} does not reference {sym} alone at 0x{base:08X} in its built object"
+    image, image_sections = exe_image()
+    word = struct.pack("<I", base)
+    helper = b"\xa1" + word + b"\x83\xe0\xfe\xa3" + word + b"\xc3"
+    start = rva_to_file_offset(image_sections, int(rows[0]["target_rva"], 16))
+    end = start + int(rows[0]["target_size"])
+    cleanup = image.find(helper)
+    if cleanup < 0 or image.find(helper, cleanup + 1) >= 0:
+        return f"retail has no single unwind helper that clears bit 0 of 0x{base:08X}, so it is no guard"
+    at = image.find(word)
+    while at >= 0:
+        if not (start <= at and at + 4 <= end) and at not in (cleanup + 1, cleanup + 9):
+            return f"retail also holds 0x{base:08X} outside {function} and its unwind helper"
+        at = image.find(word, at + 1)
+    return None
+
+
 def unrecorded_dir32_problem(sym, base, identities, symbol_map=None):
     """None when an address-resolved identity backs a DIR32 to a name the record
     does not hold yet, else why not. A fresh decorated name is otherwise a free
@@ -3729,6 +3836,9 @@ def unrecorded_dir32_problem(sym, base, identities, symbol_map=None):
         return (f"the data ledger places {sym} at 0x{data[sym]:08X}, "
                 f"not at 0x{base:08X}")
     others = sorted(at.get(base, set()) - {sym})
+    if GUARD_RE.match(sym):
+        owners = {name for name, va in data.items() if va == base and name != sym}
+        return guard_problem(sym, base, sorted(owners.union(others)))
     # A matched data row is already an owned identity, not a proposed alias.
     # Historical DIR32 names at the same address must not hide that ownership.
     # Keep the encoded-address check below, even for ledger-owned data.
@@ -3797,6 +3907,8 @@ def unrecorded_dir32_problem(sym, base, identities, symbol_map=None):
         if dir32_record_guard.function_owner_problem(
                 sym, base, rows=_dir32_guard_rows(), starts=starts) is None:
             return None
+    if VBTABLE_RE.match(sym):
+        return vbtable_problem(sym, base)
     return (f"nothing in the ledger owns 0x{base:08X}. Give the datum a data row first "
             "(tools/add_data_match.py), or use an address name (g_Va<VA>)")
 

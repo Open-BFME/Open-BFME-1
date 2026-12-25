@@ -53,7 +53,13 @@ or the inner row has the catch shape inside it.
 Three more rules (review rowcheck 2026-10-13, RC2A/RC2B):
 
 - aligned padding: a run of >=3 int3 that ends 16-byte aligned with more code
-  after it inside the row. Operand CC bytes end unaligned.
+  after it inside the row. A run that lies inside one operand of an instruction
+  the row's own control flow reaches (`mov eax, 0xCCCCCCCD`, the divide-by-10
+  constant) is no padding, for this rule and the span rule (operand_bytes),
+  unless it ends at a known body start (Ghidra function or matched row). A row
+  that starts inside an instruction can decode real padding as an operand; where
+  neither list knows the next body, that still passes. A known start further
+  behind such a run still refuses the row when its control flow does not reach it.
 - unpadded prologue: a known start S inside the row (Ghidra start, matched-row
   start, direct-call or ILT target) that a ret/jmp ends exactly at, with no
   int3 before it, opening a prologue (55 8B EC, 6A FF 68, 64 A1 00000000,
@@ -358,6 +364,39 @@ def verified_child(child, parent, read):
     return catch_shape(child, parent["rva"], parent["size"], read)
 
 
+def control_flow(rva, body):
+    """{offset: size} of every instruction in the body that control flow from the row's
+    start reaches. It follows branches, not calls, and stops at int3; code behind an
+    indirect jump is not reached."""
+    end, seen, todo = rva + len(body), {}, [rva]
+    while todo:
+        at = todo.pop()
+        while rva <= at < end and at - rva not in seen:
+            insn = next(disasm().disasm(body[at - rva:at - rva + 15], at, 1), None)
+            if insn is None or insn.mnemonic == "int3":
+                break
+            seen[at - rva] = insn.size
+            if insn.mnemonic.startswith(("j", "loop")):
+                try:
+                    todo.append(int(insn.op_str, 16))
+                except ValueError:
+                    pass  # indirect
+            if insn.mnemonic in ("ret", "jmp"):
+                break
+            at += insn.size
+    return seen
+
+
+def operand_bytes(flow, low, high):
+    """True when body[low:high] lies inside one instruction of FLOW (control_flow), past
+    its first byte. Following branches instead of decoding straight through keeps real
+    padding out: nothing jumps into it. That holds only when the row starts at an
+    instruction: from the middle of one, the bytes before padding can decode as an
+    instruction that takes the padding in. check_row therefore keeps a run that ends at
+    a known start. A run in code that is not reached stays padding."""
+    return any(at < low and high <= at + size for at, size in flow.items())
+
+
 def unpadded_prologue(row, body, extents, index):
     """The first known start inside the row that opens an unpadded prologue
     straight after a ret/jmp, as (start, previous instruction), or None."""
@@ -419,7 +458,7 @@ def check_row(row, extents, read, rows_by_name=None, index=None):
         return f"{where}: cannot read the retail image to judge its extent ({error})"
     if len(body) < size:
         return f"{where}: runs past the end of its PE section"
-    index = 0
+    index, flow = 0, None
     while index < len(body):
         if body[index] != 0xCC:
             index += 1
@@ -427,6 +466,15 @@ def check_row(row, extents, read, rows_by_name=None, index=None):
         end = index
         while end < len(body) and body[end] == 0xCC:
             end += 1
+        if end - index >= MIN_PAD_RUN and not extents.starts_in(rva + end, rva + end + 1):
+            flow = control_flow(rva, body) if flow is None else flow
+            if operand_bytes(flow, index, end):
+                beyond = [s for s in extents.starts_in(rva + end, rva + size) if s - rva not in flow]
+                if beyond:
+                    return (f"{where} contains the function start at 0x{beyond[0]:08X}, which its "
+                            "control flow does not reach. Split it into one row per body.")
+                index = end
+                continue
         if end - index >= MIN_PAD_RUN:
             later = extents.starts_in(rva + end, rva + size)
             if later:

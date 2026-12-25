@@ -3450,7 +3450,7 @@ name,address,notes
 ??0Obf00590B50@@QAE@PAH0@Z,0x00590B50,per-member callee of the 100-byte obfuscated hook wrappers in BigObfHookWrappers.cpp
 ??0Obf00590C30@@QAE@PAH0@Z,0x00590C30,per-member callee of the 100-byte obfuscated hook wrappers in BigObfHookWrappers.cpp
 ??0Obf00619E50@@QAE@PAH0@Z,0x00619E50,per-member callee of the 100-byte obfuscated hook wrappers in BigObfHookWrappers.cpp
-??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@@@PAVTeam@@IH@Z,0x00047F5A,BFME Object constructor called by GameLogic::friend_createObject at 0x003830C0. The five-argument ABI and 0x3C4 allocation match retail 0x001D29A0.
+??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z,0x00047F5A,BFME Object constructor called by GameLogic::friend_createObject at 0x003830C0; the fifth stack argument is the virtual base flag
 ??0ObjectCreationUpgrade@@QAE@PAVThing@@PBVModuleData@@@Z,0x000246B8,ObjectCreationUpgrade ctor for friend_new
 ??0ObjectHelper@@QAE@PAVThing@@PBVModuleData@@@Z,0x00021BE8,packet 001c0ea0 callee pin
 ??0ObjectModule@@QAE@PAVThing@@PBVModuleData@@@Z,0x000170E4,shared ObjectModule constructor ILT to 0x00113C60; called by named object-module constructors
@@ -87564,7 +87564,7 @@ name,address,notes
 ?removeParticle@ParticleSystem@@QAEXPAVParticle@@@Z,0x00026E7C,Particle destructor call at 0x005CE9CF reaches the matched owning-system list unlink body
 ?removeParticle@ParticleSystemManager@@QAEXPAVParticle@@@Z,0x0003E865,Particle destructor call at 0x005CEA2D reaches the matched global-particle list unlink body
 ?removePlayer@DisconnectMenu@@QAEXHVUnicodeString@@@Z,0x0003F233,DisconnectManager::disconnectPlayer direct-call ILT thunk
-?removePos@Pathfinder@@QAEXPAVObject@@@Z,0x0001D9DA,Open-BFME5 ILT; called by ?setLayer@Object@@QAEXW4PathfindLayerEnum@@@Z at 0x001BEBB0 on TheAI+0x0C before the layer store
+?rva003E3F70@Pathfinder@@QAEXPAVObject@@@Z,0x0001D9DA,Open-BFME5 ILT; called by ?setLayer@Object@@QAEXW4PathfindLayerEnum@@@Z at 0x001BEBB0 on TheAI+0x0C before the layer store
 ?removeProp@W3DPropBuffer@@QAEXH@Z,0x00018F84
 ?removePropsForConstruction@W3DPropBuffer@@QAEXPBUCoord3D@@ABVGeometryInfo@@M@Z,0x0001B054,removeTreesAndPropsForConstruction tail-call target (incremental-link thunk; body 0x7039E0 sits in the W3DPropBuffer.cpp region)
 ?removeServerFromMap@PeerThreadClass@Rva00647F90@@QAEHPAU_SBServer@@@Z,0x0000252C,exact helper ABI from the matched 0x00647F90 body used in 0x00648220
@@ -89204,7 +89204,7 @@ name,address,notes
 ?updatePlayerCells008FC3B0@PartitionManagerImpl008F8D60Element@@QAEXPAVPartitionManagerImpl008F8D60@@H@Z,0x008FC3B0,PartitionManager reveal-map per-cell call target; exact sibling implementation
 ?updatePlayerCells008FC3B0@ShroudManagerImpl008FBA40Element@@QAEXPAVShroudManagerImpl@@H@Z,0x008FC3B0,RVA 0x008FB010 per-element player update call target
 ?updatePlayerCells008FC450@ShroudManagerImpl008FBA40Element@@QAEXPAVShroudManagerImpl@@H@Z,0x008FC450,RVA 0x008FB060 per-element alternate player update call target
-?updatePos@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@@Z,0x00013647,Open-BFME5 ILT; called by ?setLayer@Object@@QAEXW4PathfindLayerEnum@@@Z at 0x001BEBB0 on TheAI+0x0C with the object position after the layer store
+?rva003E9D80@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z,0x00013647,Open-BFME5 ILT; called by ?setLayer@Object@@QAEXW4PathfindLayerEnum@@@Z at 0x001BEBB0 on TheAI+0x0C with the object position after the layer store
 ?updateRecord@RecorderClass@@QAEXXZ,0x0009BFE0,zh-sweep callee pin derived from retail REL32 displacement
 ?updateScorches@BaseHeightMapScorchUpdater@@QAEXXZ,0x00032966,BaseHeightMap scorch update ILT thunk
 ?updateShadowState@W3DVolumetricShadow@@QAEXXZ,0x0001315B,render helper ILT
@@ -93029,3 +93029,8 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?GetLengthEstimate2D@Rva000C3D10Coord@@QBEMXZ,0x00043464,abi-view=?GetLengthEstimate2D@Coord3D@@QBEMXZ;same three floats; called by canDoSpecialPowerAtLocation 0x000C6930
 ?length@Rva000B6CA0Coord@@QBEMXZ,0x0002FE0F,abi-view=?length@Coord3D@@QBEMXZ;same three floats; called by canDoSpecialPowerAtLocation 0x000C6930
 ?isCellTypeFiveOrOutsideRva003D95A0@Pathfinder@@QAE_NPBUCoord3D@@W4PathfindLayerEnum@@@Z,0x0002E0C8,bool caller view of the cell predicate at 0x003D95A0; canDoSpecialPowerAtLocation tests al
+?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@@@PAVTeam@@I@Z,0x000168DD,abi-view=?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;one-argument mask spelling still used by ThingFactory::newObject 0x00138520
+??0ObjectGuardingHelper@@QAE@PAVThing@@PBVModuleData@@@Z,0x00038726,ILT to 0x00256710; constructor of the helper that the matched Object constructor 0x001D29A0 creates with ModuleTag_GuardingHelper
+?allocateObjectID@GameLogic@@QAE?AW4ObjectID@@XZ,0x00035378,ILT to 0x003830A0; post-increments GameLogic+0x108; called by the matched Object constructor 0x001D29A0 for a new object id
+?canPossiblyHaveAnyWeapon@ThingTemplate@@QBE_NXZ,0x0002440B,ILT to 0x0013E340; scans the weapon sets at +0x2F8; guards the weapon helpers in the matched Object constructor 0x001D29A0
+?getNthName@ModuleInfo@@QBE?AVAsciiString@@H@Z,0x0000EB56,ILT to 0x0013B2F0; module name of row N by value; called on ThingTemplate+0x294 by the matched Object constructor 0x001D29A0

@@ -4,49 +4,59 @@
 // The retail newObj debug string identifies the same method.
 // The allocator requests 0x3C4 bytes.
 // The body calls the Object constructor at retail RVA 0x001D29A0.
-// The constructor receives four caller arguments and a trailing literal 1.
+// The constructor receives four caller arguments and a trailing 1, the flag the
+// compiler adds because Object has a virtual base.
+// Both decorations are confirmed by retail's thunk table; the evidence is in
+// targets/game/reverse/identity_evidence/003830c0-object-status-mask-spelling.md.
 #include "../../../Include/Common/ScalarTypes.h"
 
-// The Object constructor spelling used here is pinned at ILT 0x00047F5A (row
-// ?j_00047f5a@@YAXXZ, game/gen_small/thunks_034.cpp), whose target is the
-// matched 4246-byte body at 0x001D29A0 already owned by the ?$0CN@
-// status-mask spelling of the same constructor. Retail calls the stub from this
-// body, so bind the spelling used here to the stub row instead of adding a
-// second voice of one body.
-#pragma comment(linker, "/alternatename:??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@@@PAVTeam@@IH@Z=?j_00047f5a@@YAXXZ")
+enum ObjectStatusType
+{
+	OBJECT_STATUS_NONE = 0
+};
 
-template <int N>
+enum ObjectID
+{
+	INVALID_ID = 0
+};
+
+template <int N, class E>
 class BitFlags
 {
 public:
-	UnsignedInt m_words[6];
+	UnsignedInt m_words[( N + 31 ) / 32];
 };
 
-typedef BitFlags<86> ObjectStatusMaskType;
+typedef BitFlags<86, ObjectStatusType> ObjectStatusMaskType;
 
 class ThingTemplate;
 class Team;
 
-class Object
+class Rva00C9EDB8VirtualBase
+{
+	char m_unmodelled[ 4 ];
+};
+
+class Object : public virtual Rva00C9EDB8VirtualBase
 {
 public:
 	Object( const ThingTemplate *p1, const ObjectStatusMaskType &p2,
-		Team *p3, UnsignedInt p4, int one );
+		Team *p3, ObjectID p4 );
 
 private:
-	char m_unmodelled[ 0x3C4 ];
+	char m_unmodelled[ 0x3C4 - 8 ];
 };
 
 class GameLogic
 {
 public:
 	Object *friend_createObject( const ThingTemplate *,
-		const ObjectStatusMaskType &, Team *, UnsignedInt );
+		const ObjectStatusMaskType &, Team *, ObjectID );
 };
 
-// ?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@@@PAVTeam@@I@Z
+// ?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z
 Object *GameLogic::friend_createObject( const ThingTemplate *p1,
-	const ObjectStatusMaskType &p2, Team *p3, UnsignedInt p4 )
+	const ObjectStatusMaskType &p2, Team *p3, ObjectID p4 )
 {
-	return new Object( p1, p2, p3, p4, 1 );
+	return new Object( p1, p2, p3, p4 );
 }
