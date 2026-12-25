@@ -16,6 +16,12 @@
 #include "Common/Dict.h"
 #include "Common/Errors.h"
 #include <list>
+
+// Retail releases the temporary strings through StringBase<char> at 0x00887940.
+inline AsciiString::~AsciiString()
+{
+	reinterpret_cast<StringBase<char> *>(this)->releaseBuffer();
+}
 class BfmeParserRegistryVE;
 class Q1Forwardee0000871A;
 

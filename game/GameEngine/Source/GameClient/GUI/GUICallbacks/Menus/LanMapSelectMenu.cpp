@@ -49,6 +49,18 @@
 #include "GameClient/MapUtil.h"
 #include "GameNetwork/GUIUtil.h"
 
+// Retail releases the temporary strings through StringBase<char> at 0x00887940.
+inline AsciiString::~AsciiString()
+{
+	reinterpret_cast<StringBase<char> *>(this)->releaseBuffer();
+}
+
+// Wide strings use the corresponding release at 0x008881D0.
+inline UnicodeString::~UnicodeString()
+{
+	reinterpret_cast<StringBase<unsigned short> *>(this)->releaseBuffer();
+}
+
 #ifdef _INTERNAL
 // for occasional debugging...
 //#pragma optimize("", off)
