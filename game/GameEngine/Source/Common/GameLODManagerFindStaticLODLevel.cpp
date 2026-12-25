@@ -20,10 +20,12 @@ inline AsciiString &AsciiString::operator=(const char *s){((StringBase<char>*)th
 extern void j_0003e6da();
 extern void j_0001391c();
 class __single_inheritance Rva0007E0F0Calls{};
-template<> __forceinline AsciiString &std::map<AsciiString,AsciiString>::operator[](const AsciiString &key){
+// A local helper, not a specialization of operator[]: a specialization is emitted
+// as a COMDAT that competes with the matched map operator at 0x0007DF70.
+static __forceinline AsciiString &preferenceValue(std::map<AsciiString,AsciiString> &map,const AsciiString &key){
  typedef AsciiString &(Rva0007E0F0Calls::*F)(const AsciiString&);
  union{void(*p)();F f;}u;u.p=j_0003e6da;
- return (((Rva0007E0F0Calls*)this)->*u.f)(key);
+ return (((Rva0007E0F0Calls*)&map)->*u.f)(key);
 }
 static const char *StaticGameLODNames[]={"VeryLow","Low","Medium","High","UltraHigh","Custom"};
 #define PROFILE_ERROR_LIMIT 0.94f
@@ -101,11 +103,11 @@ StaticGameLODLevel GameLODManager::findStaticLODLevel(void)
 
 		//Save ideal detail level for future usage
 		OptionPreferences optionPref;
-		{ AsciiString key("IdealStaticGameLOD"); const char *levelName=StaticGameLODNames[view->m_idealDetailLevel]; optionPref[key] = levelName; }
+		{ AsciiString key("IdealStaticGameLOD"); const char *levelName=StaticGameLODNames[view->m_idealDetailLevel]; preferenceValue(optionPref,key) = levelName; }
 		if (view->m_currentStaticLOD == STATIC_GAME_LOD_UNKNOWN)	//save for future usage.
-			{ AsciiString key("StaticGameLOD"); const char *levelName=StaticGameLODNames[view->m_idealDetailLevel]; optionPref[key] = levelName; }
+			{ AsciiString key("StaticGameLOD"); const char *levelName=StaticGameLODNames[view->m_idealDetailLevel]; preferenceValue(optionPref,key) = levelName; }
 		if (view->m_currentDynamicLOD == STATIC_GAME_LOD_UNKNOWN)
-			{ AsciiString key("FixedStaticGameLOD"); const char *levelName=StaticGameLODNames[view->m_idealDetailLevel]; optionPref[key] = levelName; }
+			{ AsciiString key("FixedStaticGameLOD"); const char *levelName=StaticGameLODNames[view->m_idealDetailLevel]; preferenceValue(optionPref,key) = levelName; }
 
 		// Retail's `if` guards only the two GlobalData stores: its `je` lands on the
 		// resolution string's own zero-init, so the preference is written either way.
@@ -116,7 +118,7 @@ StaticGameLODLevel GameLODManager::findStaticLODLevel(void)
 		}
 			AsciiString resolution;
 			resolution.format(AsciiString("%d %d"), xres, yres);
-			optionPref["Resolution"] = resolution;
+			preferenceValue(optionPref,"Resolution") = resolution;
 		optionPref.write();
 	}
 
