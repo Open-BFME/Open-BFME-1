@@ -54,17 +54,14 @@ public:
 	virtual void setLocomotorGoalNone(void) = 0;
 };
 
+#include "../../../Include/Common/Enums/PathfindLayerEnum.h"
+
 class Pathfinder
 {
 public:
 	void removeGoal(Object *object);
-};
-
-class BfmeIdlePathfinder : public Pathfinder
-{
-public:
-	void updateGoal(Object *object, const Coord3D *position, int layer,
-		const char *reason, int flags);
+	void updateGoal003E9720(Object *object, const Coord3D *position, PathfindLayerEnum layer,
+		const char *file, int line);
 };
 
 // Fills the list with up to 16 object ids and returns how many it found.
@@ -77,14 +74,14 @@ public:
 class AI
 {
 public:
-	BfmeIdlePathfinder *pathfinder(void)
+	Pathfinder *pathfinder(void)
 	{
 		return m_pathfinder;
 	}
 
 private:
 	unsigned char m_unreconstructed_000[0x0c];
-	BfmeIdlePathfinder *m_pathfinder;
+	Pathfinder *m_pathfinder;
 };
 
 extern AI *TheAI;
@@ -141,7 +138,7 @@ void Object::rva001c7200(void)
 	ObjectID objects[16];
 	int count = ((Rva003E4680Pathfinder *)TheAI->pathfinder())->rva003E4680(this, &m_position, objects);
 	int layer = m_forceGroundLayer ? 1 : m_layer;
-	TheAI->pathfinder()->updateGoal(this, &m_position, layer, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Object.cpp", 1700);
+	TheAI->pathfinder()->updateGoal003E9720(this, &m_position, (PathfindLayerEnum)layer, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Object.cpp", 1700);
 
 	for (int i = 0; i < count; ++i)
 	{

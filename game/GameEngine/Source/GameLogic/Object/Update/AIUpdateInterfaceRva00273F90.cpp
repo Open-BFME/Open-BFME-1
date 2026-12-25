@@ -17,6 +17,7 @@
 #include "../../../../Include/Common/ScalarTypes.h"
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
 #include "../../../../Include/Common/Enums/KindOfType.h"
+#include "../../../../Include/Common/Enums/PathfindLayerEnum.h"
 #include "../../../../../Libraries/Include/Lib/Coord3D.h"
 
 enum ObjectID
@@ -89,13 +90,7 @@ public:
 	Bool goalPosition( Object *obj, Coord3D *pos );
 	void snapPosition( Object *obj, Coord3D *pos );
 	Bool queueForPath( ObjectID id );
-};
-
-// The pinned spelling of Pathfinder's five-argument updateGoal (0x003E9720).
-class BfmeIdlePathfinder
-{
-public:
-	void updateGoal( Object *obj, const Coord3D *pos, int layer, const char *file, int line );
+	void updateGoal003E9720( Object *obj, const Coord3D *pos, PathfindLayerEnum layer, const char *file, int line );
 };
 
 class AI
@@ -374,7 +369,7 @@ UpdateSleepTime AIUpdateInterface::rva00273F90()
 			m_finalPosition = goalPos;
 			m_flag31D = false;
 			if ( !obj->isKindOf( KINDOF_BIT_108 ) )
-				((BfmeIdlePathfinder *)TheAI->pathfinder())->updateGoal( obj, &goalPos, getObject()->getLayer(),
+				TheAI->pathfinder()->updateGoal003E9720( obj, &goalPos, (PathfindLayerEnum)getObject()->getLayer(),
 					"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate.cpp", 0x75f );
 		}
 		m_movementComplete = false;
