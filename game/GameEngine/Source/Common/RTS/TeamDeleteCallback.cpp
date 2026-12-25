@@ -106,7 +106,9 @@ private:
 extern TeamFactory *TheTeamFactory;
 
 // ?teamAboutToBeDeleted@TeamPrototype@@QAEXPAVTeam@@@Z
-void TeamPrototype::teamAboutToBeDeleted(Team *team)
+// Helper copy: the retail definition lives in Team.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) void TeamPrototype::teamAboutToBeDeleted(Team *team)
 {
 	for (InstanceIterator iter = iterate_TeamInstanceList(); !iter.done(); iter.advance())
 	{
@@ -116,7 +118,9 @@ void TeamPrototype::teamAboutToBeDeleted(Team *team)
 }
 
 // ?teamAboutToBeDeleted@TeamFactory@@QAEXPAVTeam@@@Z
-void TeamFactory::teamAboutToBeDeleted(Team *team)
+// Helper copy: the retail definition lives in Team.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) void TeamFactory::teamAboutToBeDeleted(Team *team)
 {
 	for (std::map<BfmeTeamPrototypeKey, TeamPrototype *, std::less<BfmeTeamPrototypeKey> >::iterator it = m_prototypes.begin(); it != m_prototypes.end(); ++it)
 	{

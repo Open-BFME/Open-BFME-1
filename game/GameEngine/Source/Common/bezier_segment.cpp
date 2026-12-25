@@ -38,7 +38,9 @@
 
 //-------------------------------------------------------------------------------------------------
 // ?BezierSegment::BezierSegment present-unmatched
-BezierSegment::BezierSegment(Real x0, Real y0, Real z0, 
+// Helper copy: the retail definition lives in BezierSegment.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) BezierSegment::BezierSegment(Real x0, Real y0, Real z0, 
 														 Real x1, Real y1, Real z1, 
 														 Real x2, Real y2, Real z2, 
 														 Real x3, Real y3, Real z3)
@@ -61,7 +63,9 @@ BezierSegment::BezierSegment(Real x0, Real y0, Real z0,
 }
 
 // ?BezierSegment::BezierSegment present-unmatched
-BezierSegment::BezierSegment(Real cp[12])
+// Helper copy: the retail definition lives in BezierSegment.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) BezierSegment::BezierSegment(Real cp[12])
 {
 	m_controlPoints[0].x = cp[0];
 	m_controlPoints[0].y = cp[1];
@@ -81,7 +85,9 @@ BezierSegment::BezierSegment(Real cp[12])
 }
 
 // ?BezierSegment::BezierSegment present-unmatched
-BezierSegment::BezierSegment(const Coord3D& cp0, const Coord3D& cp1, const Coord3D& cp2, const Coord3D& cp3)
+// Helper copy: the retail definition lives in BezierSegment.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) BezierSegment::BezierSegment(const Coord3D& cp0, const Coord3D& cp1, const Coord3D& cp2, const Coord3D& cp3)
 {
 	m_controlPoints[0] = cp0;
 	m_controlPoints[1] = cp1;

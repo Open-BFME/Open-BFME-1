@@ -204,7 +204,9 @@ static float Rva007AE900Body(Rva007AE900Src *obj, const Coord3D007AE900 *groundP
 // 0x007B23F0 body). Present only so MSVC 7.1 sees a single call site and can
 // choose the eax/ebx/esi register convention the retail body expects.
 // absent-from-retail
-float Rva007AE900Caller(Rva007AE900Src *obj, const Coord3D007AE900 *pos, Coord3D007AE900 *normal)
+// Helper copy: the retail definition lives in BfmeConv2211.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) float Rva007AE900Caller(Rva007AE900Src *obj, const Coord3D007AE900 *pos, Coord3D007AE900 *normal)
 {
 	return Rva007AE900Body(obj, pos, normal);
 }

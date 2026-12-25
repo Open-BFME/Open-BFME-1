@@ -529,7 +529,9 @@ Bool AIGroup::moveVehiclesInColumns00158A40( const Coord3D *pos, CommandSourceTy
 // Both bodies are matched elsewhere. The compiler has to see that they do not keep
 // the addresses they are given.
 // ?getCenter@AIGroup@@QAE_NPAUCoord3D@@@Z present-unmatched
-bool AIGroup::getCenter( Coord3D *center )
+// Helper copy: the retail definition lives in AIGroupCenter.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) bool AIGroup::getCenter( Coord3D *center )
 {
 	int count = 0;
 	center->x = 0.0f;

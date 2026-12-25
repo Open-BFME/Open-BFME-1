@@ -62,7 +62,19 @@ inline const ThingTemplate *Thing::getTemplate( void ) const
 	return thingTemplate;
 }
 
-Bool Thing::isKindOf( KindOfType t ) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in AIUpdateInterfaceComputePath.cpp,
+// BuildAssistant_isLocationClearOfObjects.cpp,
+// ContestableContainPips.cpp,
+// others.
+inline __declspec(noinline) Bool Thing::isKindOf( KindOfType t ) const
 {
 	return getTemplate()->isKindOf( t );
+}
+
+// ?forceThingIsKindOf@@YAPAXXZ absent-from-retail
+void *forceThingIsKindOf()
+{
+	Bool (Thing::*function)(KindOfType t) const = &Thing::isKindOf;
+	return *(void **)&function;
 }

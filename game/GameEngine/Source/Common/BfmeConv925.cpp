@@ -53,7 +53,9 @@ public:
 	BfmeKeyLC *m_bfmeKey;
 };
 
-void BfmeThing925C::bfmeGo925C()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in GadgetImageComboBox.cpp.
+inline __declspec(noinline) void BfmeThing925C::bfmeGo925C()
 {
 	BfmeKeyLC *k = m_bfmeKey;
 	if (k) {
@@ -69,7 +71,9 @@ public:
 	BfmeKeyLC *m_bfmeKey;
 };
 
-void BfmeThing925D::bfmeGo925D(void *v)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in GadgetImageComboBox.cpp.
+inline __declspec(noinline) void BfmeThing925D::bfmeGo925D(void *v)
 {
 	BfmeKeyLC *k = m_bfmeKey;
 	if (k) {
@@ -93,4 +97,18 @@ int BfmeThing925E::bfmeGo925E()
 		return 0;
 	BfmeNodeLC *o = (BfmeNodeLC *)((GameWindow *)k)->winGetUserData();
 	return GadgetListBoxGetNumEntries((GameWindow *)o->m_bfmeP);
+}
+
+// ?forceBfmeThing925CBfmeGo925C@@YAPAXXZ absent-from-retail
+void *forceBfmeThing925CBfmeGo925C()
+{
+	void (BfmeThing925C::*function)() = &BfmeThing925C::bfmeGo925C;
+	return *(void **)&function;
+}
+
+// ?forceBfmeThing925DBfmeGo925D@@YAPAXXZ absent-from-retail
+void *forceBfmeThing925DBfmeGo925D()
+{
+	void (BfmeThing925D::*function)(void *v) = &BfmeThing925D::bfmeGo925D;
+	return *(void **)&function;
 }

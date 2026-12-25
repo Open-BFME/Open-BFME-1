@@ -46,7 +46,9 @@ template class _STL::vector<Coord3D, _STL::allocator<Coord3D> >;
 // Retail BezierSegment::BezierSegment (0x000B6D00) is implemented in BezierSegmentConstructionAndLength.cpp.
 
 //-------------------------------------------------------------------------------------------------
-BezierSegment::BezierSegment(Real x0, Real y0, Real z0, 
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in bezier_segment.cpp.
+inline __declspec(noinline) BezierSegment::BezierSegment(Real x0, Real y0, Real z0, 
 														 Real x1, Real y1, Real z1, 
 														 Real x2, Real y2, Real z2, 
 														 Real x3, Real y3, Real z3)
@@ -68,7 +70,9 @@ BezierSegment::BezierSegment(Real x0, Real y0, Real z0,
 	m_controlPoints[3].z = z3;
 }
 
-BezierSegment::BezierSegment(Real cp[12])
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in bezier_segment.cpp.
+inline __declspec(noinline) BezierSegment::BezierSegment(Real cp[12])
 {
 	m_controlPoints[0].x = cp[0];
 	m_controlPoints[0].y = cp[1];
@@ -87,7 +91,9 @@ BezierSegment::BezierSegment(Real cp[12])
 	m_controlPoints[3].z = cp[11];
 }
 
-BezierSegment::BezierSegment(const Coord3D& cp0, const Coord3D& cp1, const Coord3D& cp2, const Coord3D& cp3)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in bezier_segment.cpp.
+inline __declspec(noinline) BezierSegment::BezierSegment(const Coord3D& cp0, const Coord3D& cp1, const Coord3D& cp2, const Coord3D& cp3)
 {
 	m_controlPoints[0] = cp0;
 	m_controlPoints[1] = cp1;
@@ -159,3 +165,42 @@ const D3DXMATRIX BezierSegment::s_bezBasisMatrix = D3DXMATRIX(
 	-3.0f,  3.0f,  0.0f,  0.0f,
 	 1.0f,  0.0f,  0.0f,  0.0f
 );
+
+struct ForceBezierSegmentBezierSegmentTag {};
+inline void *operator new(unsigned int, void *memory, ForceBezierSegmentBezierSegmentTag *)
+{
+	return memory;
+}
+
+// ?forceBezierSegmentBezierSegment@@YAXPAXMMMMMMMMMMMM@Z absent-from-retail
+void forceBezierSegmentBezierSegment(void *memory, Real x0, Real y0, Real z0, 
+														 Real x1, Real y1, Real z1, 
+														 Real x2, Real y2, Real z2, 
+														 Real x3, Real y3, Real z3)
+{
+	new (memory, (ForceBezierSegmentBezierSegmentTag *)0) BezierSegment(x0, y0, z0, x1, y1, z1, x2, y2, z2, x3, y3, z3);
+}
+
+struct ForceBezierSegmentBezierSegment2Tag {};
+inline void *operator new(unsigned int, void *memory, ForceBezierSegmentBezierSegment2Tag *)
+{
+	return memory;
+}
+
+// ?forceBezierSegmentBezierSegment2@@YAXPAXQAM@Z absent-from-retail
+void forceBezierSegmentBezierSegment2(void *memory, Real cp[12])
+{
+	new (memory, (ForceBezierSegmentBezierSegment2Tag *)0) BezierSegment(cp);
+}
+
+struct ForceBezierSegmentBezierSegment3Tag {};
+inline void *operator new(unsigned int, void *memory, ForceBezierSegmentBezierSegment3Tag *)
+{
+	return memory;
+}
+
+// ?forceBezierSegmentBezierSegment3@@YAXPAXABUCoord3D@@111@Z absent-from-retail
+void forceBezierSegmentBezierSegment3(void *memory, const Coord3D& cp0, const Coord3D& cp1, const Coord3D& cp2, const Coord3D& cp3)
+{
+	new (memory, (ForceBezierSegmentBezierSegment3Tag *)0) BezierSegment(cp0, cp1, cp2, cp3);
+}

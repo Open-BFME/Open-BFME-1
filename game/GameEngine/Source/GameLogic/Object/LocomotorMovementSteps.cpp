@@ -508,7 +508,9 @@ public:
 
 // The callees below are matched in other files, except where noted.
 
-float BfmeSub1CC_EC3::queryDivMin40( void *object )
+// Helper copy: the retail definition lives in Locomotor_queryDivMin.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline float BfmeSub1CC_EC3::queryDivMin40( void *object )
 {
 	Real speed = effectiveMaxSpeed( object );
 	Real frames = (Real)getTemplate()->m_acceleration;
@@ -518,7 +520,9 @@ float BfmeSub1CC_EC3::queryDivMin40( void *object )
 	return acceleration;
 }
 
-float BfmeSub1CC_EC3::queryDivMin4C( void *object )
+// Helper copy: the retail definition lives in Locomotor_queryDivMin.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline float BfmeSub1CC_EC3::queryDivMin4C( void *object )
 {
 	Real speed = effectiveMaxSpeed( object );
 	Real frames = (Real)getTemplate()->m_braking;

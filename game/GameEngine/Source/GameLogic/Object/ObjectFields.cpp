@@ -529,7 +529,9 @@ extern GameLogic* TheGameLogic;
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // ?isKindOf@Thing@@QBE_NW4KindOfType@@@Z
-Bool Thing::isKindOf( KindOfType k ) const
+// Helper copy: the retail definition lives in Thing_isKindOf.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline Bool Thing::isKindOf( KindOfType k ) const
 {
 	const Overridable* tmpl = *(const Overridable* const*)((const char*)this + 4);
 	if (tmpl != NULL)

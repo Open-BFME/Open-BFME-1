@@ -12,6 +12,14 @@ public:
 };
 
 // ??1Rva0006B450Node@@UAE@XZ present-unmatched
-Rva0006B450Node::~Rva0006B450Node()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in U3_deleting_dtors.cpp.
+inline Rva0006B450Node::~Rva0006B450Node()
 {
+}
+
+// ?forceRva0006B450NodeDtorRva0006B450Node@@YAXPAVRva0006B450Node@@@Z absent-from-retail
+void forceRva0006B450NodeDtorRva0006B450Node(Rva0006B450Node *object)
+{
+	object->Rva0006B450Node::~Rva0006B450Node();
 }

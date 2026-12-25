@@ -35,7 +35,9 @@ private:
 };
 
 // ??6AssetList@@QAEAAV0@ABVAsciiString@@@Z
-AssetList &AssetList::operator <<(const AsciiString &name)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva007710F0AssetListCollect.cpp.
+inline __declspec(noinline) AssetList &AssetList::operator <<(const AsciiString &name)
 {
 	if (m_prototypes.insert(
 		((FindPrototypeFn)bfmeGoEMEb)(name.str())).second)
@@ -46,10 +48,27 @@ AssetList &AssetList::operator <<(const AsciiString &name)
 }
 
 // ??6AssetList@@QAEAAV0@ABV0@@Z
-AssetList &AssetList::operator <<(const AssetList &other)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in Rva007710F0AssetListCollect.cpp,
+// ThingTemplateGetAssetList.cpp.
+inline __declspec(noinline) AssetList &AssetList::operator <<(const AssetList &other)
 {
 	m_prototypes.insert(other.m_prototypes.begin(),
 		other.m_prototypes.end());
 	m_changed = true;
 	return *this;
+}
+
+// ?forceAssetListInsert@@YAPAXXZ absent-from-retail
+void *forceAssetListInsert()
+{
+	AssetList & (AssetList::*function)(const AsciiString &name) = &AssetList::operator<<;
+	return *(void **)&function;
+}
+
+// ?forceAssetListInsert2@@YAPAXXZ absent-from-retail
+void *forceAssetListInsert2()
+{
+	AssetList & (AssetList::*function)(const AssetList &other) = &AssetList::operator<<;
+	return *(void **)&function;
 }

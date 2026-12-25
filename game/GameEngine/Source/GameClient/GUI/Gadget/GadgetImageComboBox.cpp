@@ -164,11 +164,15 @@ __declspec(noinline) void Rva004B5C90::invoke(bool hide)
 }
 
 
-__declspec(noinline) void BfmeThing925C::bfmeGo925C() {
+// Helper copy: the retail definition lives in BfmeConv925.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) void BfmeThing925C::bfmeGo925C() {
     GameWindow* window=*(GameWindow**)this;
     if(window) GadgetListBoxReset(((Rva004B6190Data*)window->winGetUserData())->m_08);
 }
-__declspec(noinline) void BfmeThing925D::bfmeGo925D(void* value) {
+// Helper copy: the retail definition lives in BfmeConv925.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) void BfmeThing925D::bfmeGo925D(void* value) {
     GameWindow* window=*(GameWindow**)this;
     if(window) *(void**)((char*)((Rva004B6190Data*)window->winGetUserData())->m_08->winGetUserData()+0x34)=value;
 }

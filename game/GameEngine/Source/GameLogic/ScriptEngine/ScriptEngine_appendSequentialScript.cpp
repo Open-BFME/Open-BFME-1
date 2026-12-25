@@ -38,7 +38,9 @@ public:
 	Bfme5CtorA0 *m_nextScriptInSequence;
 };
 
-Bfme5CtorA0::Bfme5CtorA0()
+// Helper copy: the retail definition lives in Bfme5FlatCtors.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline Bfme5CtorA0::Bfme5CtorA0()
 	: m_base(0),
 	  m_objectID(0),
 	  m_scriptToExecuteSequentially(0),

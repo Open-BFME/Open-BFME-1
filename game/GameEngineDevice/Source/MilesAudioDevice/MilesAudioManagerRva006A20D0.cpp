@@ -170,7 +170,9 @@ private:
 // reserved AHSV_* values.  The lookup order is the 2D, 3D and stream lists,
 // then per slot the event vector at +0x94 and the two deques at +0x9d4, then
 // the pending requests, then the handle-keyed request table at +0x50.
-bool MilesAudioManager::rva006A20D0(unsigned int handle, void *eventOut, void *playingOut)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in MilesAudioManagerXferAudioHandle.cpp.
+inline __declspec(noinline) bool MilesAudioManager::rva006A20D0(unsigned int handle, void *eventOut, void *playingOut)
 {
 	AudioEventRTS **event = (AudioEventRTS **)eventOut;
 	PlayingAudioRef *ref = (PlayingAudioRef *)playingOut;
@@ -279,4 +281,11 @@ bool MilesAudioManager::rva006A20D0(unsigned int handle, void *eventOut, void *p
 	}
 
 	return false;
+}
+
+// ?forceMilesAudioManagerRva006A20D0@@YAPAXXZ absent-from-retail
+void *forceMilesAudioManagerRva006A20D0()
+{
+	bool (MilesAudioManager::*function)(unsigned int handle, void *eventOut, void *playingOut) = &MilesAudioManager::rva006A20D0;
+	return *(void **)&function;
 }

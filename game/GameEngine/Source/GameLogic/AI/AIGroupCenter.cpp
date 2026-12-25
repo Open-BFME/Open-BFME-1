@@ -53,7 +53,10 @@ private:
     _STL::list<Object *> m_memberList;
 };
 
-bool AIGroup::getCenter( Coord3D *center )
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in AIGroupMoveInfantry00156C60.cpp,
+// AIGroupMoveVehicles00158A40.cpp.
+inline __declspec(noinline) bool AIGroup::getCenter( Coord3D *center )
 {
 	int count = 0;
 	center->x = 0.0f;
@@ -109,3 +112,10 @@ bool AIGroup::getCenter( Coord3D *center )
 	return count > 0;
 }
 
+
+// ?forceAIGroupGetCenter@@YAPAXXZ absent-from-retail
+void *forceAIGroupGetCenter()
+{
+	bool (AIGroup::*function)(Coord3D *center) = &AIGroup::getCenter;
+	return *(void **)&function;
+}

@@ -709,7 +709,9 @@ Team *TeamFactory::createTeam(const AsciiString& name)
 
 // ------------------------------------------------------------------------
 // ?teamAboutToBeDeleted@TeamFactory@@QAEXPAVTeam@@@Z
-void TeamFactory::teamAboutToBeDeleted(Team* team)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in TeamDeleteCallback.cpp.
+inline __declspec(noinline) void TeamFactory::teamAboutToBeDeleted(Team* team)
 {
 	BfmeTeamPrototypeMap &prototypes = ((BfmeTeamFactoryMap *)this)->m_prototypes;
 	for (BfmeTeamPrototypeMap::iterator it = prototypes.begin(); it != prototypes.end(); ++it)
@@ -1048,7 +1050,9 @@ void TeamPrototype::countObjectsByThingTemplate(Int numTmplates, const ThingTemp
 
 // ------------------------------------------------------------------------
 // ?teamAboutToBeDeleted@TeamPrototype@@QAEXPAVTeam@@@Z
-void TeamPrototype::teamAboutToBeDeleted(Team* team)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in TeamDeleteCallback.cpp.
+inline void TeamPrototype::teamAboutToBeDeleted(Team* team)
 {
 	for( BfmeTeamInstanceIterator iter = ((const BfmeTeamPrototypeInstances *)this)->iterate(); !iter.done(); iter.advance() )
 	{
@@ -2537,3 +2541,17 @@ void Team::xfer( Xfer *xfer )
 // ------------------------------------------------------------------------
 // ------------------------------------------------------------------------
 // ------------------------------------------------------------------------
+
+// ?forceTeamPrototypeTeamAboutToBeDeleted@@YAPAXXZ absent-from-retail
+void *forceTeamPrototypeTeamAboutToBeDeleted()
+{
+	void (TeamPrototype::*function)(Team* team) = &TeamPrototype::teamAboutToBeDeleted;
+	return *(void **)&function;
+}
+
+// ?forceTeamFactoryTeamAboutToBeDeleted@@YAPAXXZ absent-from-retail
+void *forceTeamFactoryTeamAboutToBeDeleted()
+{
+	void (TeamFactory::*function)(Team* team) = &TeamFactory::teamAboutToBeDeleted;
+	return *(void **)&function;
+}

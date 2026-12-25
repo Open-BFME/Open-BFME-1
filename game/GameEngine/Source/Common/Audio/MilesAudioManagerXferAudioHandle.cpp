@@ -341,7 +341,9 @@ private:
 };
 
 // ?rva006A20D0@MilesAudioManager@@QAE_NIPAX0@Z present-unmatched
-__declspec(noinline) bool MilesAudioManager::rva006A20D0(AudioHandle handle, void *eventOutArg, void *infoOutArg)
+// Helper copy: the retail definition lives in MilesAudioManagerRva006A20D0.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) bool MilesAudioManager::rva006A20D0(AudioHandle handle, void *eventOutArg, void *infoOutArg)
 {
 	AudioEventRTS **eventOut = (AudioEventRTS **)eventOutArg;
 	Rva00087750Ref *infoOut = (Rva00087750Ref *)infoOutArg;

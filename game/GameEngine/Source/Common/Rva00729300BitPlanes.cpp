@@ -41,7 +41,10 @@ public:
 	Rva00729300Bytes m_bits;
 };
 
-bool Rva00729300BitPlane::test( int x, int y ) const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in Rva0072A3D0TerrainEdgeFan.cpp,
+// W3DTerrainBackgroundRva0072B580.cpp.
+inline bool Rva00729300BitPlane::test( int x, int y ) const
 {
 	register const Rva00729300BitPlane *self = this;
 	if( x < 0 || y < 0 || y >= self->m_height || x >= self->m_width )
@@ -230,5 +233,12 @@ void *forceRva00729570TerrainAdvanceRight()
 void *forceRva00729370BitPlaneTest()
 {
 	bool (Rva00729370BitPlane::*function)(int x, int y) const = &Rva00729370BitPlane::test;
+	return *(void **)&function;
+}
+
+// ?forceRva00729300BitPlaneTest@@YAPAXXZ absent-from-retail
+void *forceRva00729300BitPlaneTest()
+{
+	bool (Rva00729300BitPlane::*function)(int x, int y) const = &Rva00729300BitPlane::test;
 	return *(void **)&function;
 }

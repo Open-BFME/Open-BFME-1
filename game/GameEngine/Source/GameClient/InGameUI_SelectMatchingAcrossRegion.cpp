@@ -261,7 +261,9 @@ virtual void rvaSlot92();
 virtual void setDisplayedMaxWarning(bool);
 };
 
-bool Thing::isKindOf(KindOfType t) const { const ThingTemplate *tmpl=getTemplateLocal(); return (((const unsigned int*)((const char*)tmpl+0xc8))[(unsigned)t>>5] & (1 << ((unsigned)t&31))) != 0; }
+// Helper copy: the retail definition lives in Thing_isKindOf.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) bool Thing::isKindOf(KindOfType t) const { const ThingTemplate *tmpl=getTemplateLocal(); return (((const unsigned int*)((const char*)tmpl+0xc8))[(unsigned)t>>5] & (1 << ((unsigned)t&31))) != 0; }
 
 int InGameUI::selectMatchingAcrossRegion(IRegion2D *region)
 {

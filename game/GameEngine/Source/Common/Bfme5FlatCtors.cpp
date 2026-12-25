@@ -27,7 +27,10 @@ public:
 	int m_bfme28;
 };
 
-Bfme5CtorA0::Bfme5CtorA0(void)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in ScriptEngineDoXfer.cpp,
+// ScriptEngine_appendSequentialScript.cpp.
+inline __declspec(noinline) Bfme5CtorA0::Bfme5CtorA0(void)
 {
 	bfme5ZeroFour(&m_bfme04);
 	m_bfme14 = 0;
@@ -36,4 +39,16 @@ Bfme5CtorA0::Bfme5CtorA0(void)
 	m_bfme20 = -1;
 	m_bfme24 = 0;
 	m_bfme28 = 0;
+}
+
+struct ForceBfme5CtorA0Bfme5CtorA0Tag {};
+inline void *operator new(unsigned int, void *memory, ForceBfme5CtorA0Bfme5CtorA0Tag *)
+{
+	return memory;
+}
+
+// ?forceBfme5CtorA0Bfme5CtorA0@@YAXPAX@Z absent-from-retail
+void forceBfme5CtorA0Bfme5CtorA0(void *memory)
+{
+	new (memory, (ForceBfme5CtorA0Bfme5CtorA0Tag *)0) Bfme5CtorA0();
 }

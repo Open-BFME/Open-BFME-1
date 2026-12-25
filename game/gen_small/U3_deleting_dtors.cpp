@@ -34,7 +34,9 @@ public:
 };
 
 // ??_GRva0006B450Node@@UAEPAXI@Z
-Rva0006B450Node::~Rva0006B450Node()
+// Helper copy: the retail definition lives in Rva0006B450Node.cpp.
+// Inline keeps this one a select-any COMDAT, so the two do not collide.
+inline __declspec(noinline) Rva0006B450Node::~Rva0006B450Node()
 {
 }
 

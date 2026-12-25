@@ -32,7 +32,9 @@ private:
 	float m_30;
 };
 
-float BfmeSub1CC_EC3::queryDivMin40(void *val)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in LocomotorMovementSteps.cpp.
+inline __declspec(noinline) float BfmeSub1CC_EC3::queryDivMin40(void *val)
 {
 	float q = effectiveMaxSpeed(val);
 	const Overridable *t = m_template;
@@ -45,7 +47,9 @@ float BfmeSub1CC_EC3::queryDivMin40(void *val)
 	return r;
 }
 
-float BfmeSub1CC_EC3::queryDivMin4C(void *val)
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in LocomotorMovementSteps.cpp.
+inline __declspec(noinline) float BfmeSub1CC_EC3::queryDivMin4C(void *val)
 {
 	float q = effectiveMaxSpeed(val);
 	const Overridable *t = m_template;
@@ -56,4 +60,18 @@ float BfmeSub1CC_EC3::queryDivMin4C(void *val)
 	if (r > m_30)
 		r = m_30;
 	return r;
+}
+
+// ?forceBfmeSub1CC_EC3QueryDivMin40@@YAPAXXZ absent-from-retail
+void *forceBfmeSub1CC_EC3QueryDivMin40()
+{
+	float (BfmeSub1CC_EC3::*function)(void *val) = &BfmeSub1CC_EC3::queryDivMin40;
+	return *(void **)&function;
+}
+
+// ?forceBfmeSub1CC_EC3QueryDivMin4C@@YAPAXXZ absent-from-retail
+void *forceBfmeSub1CC_EC3QueryDivMin4C()
+{
+	float (BfmeSub1CC_EC3::*function)(void *val) = &BfmeSub1CC_EC3::queryDivMin4C;
+	return *(void **)&function;
 }

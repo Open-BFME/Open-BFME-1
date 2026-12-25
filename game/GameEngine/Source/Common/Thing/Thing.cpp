@@ -176,7 +176,12 @@ Thing::~Thing()
 //DECLARE_PERF_TIMER(ThingMatrixStuff)
 
 //=============================================================================
-const ThingTemplate *Thing::getTemplate() const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in AIGroup.cpp,
+// AIGuardMachineLookForInnerTarget.cpp,
+// AIMoveToState_onEnter_Thunk.cpp,
+// others.
+inline const ThingTemplate *Thing::getTemplate() const
 {
 	return m_template;
 }
@@ -463,3 +468,10 @@ void Thing::transformPoint( const Coord3D *in, Coord3D *out )
 	out->z = vectorOut.Z;
 
 }  // end transformPoint
+
+// ?forceThingGetTemplate@@YAPAXXZ absent-from-retail
+void *forceThingGetTemplate()
+{
+	const ThingTemplate * (Thing::*function)() const = &Thing::getTemplate;
+	return *(void **)&function;
+}

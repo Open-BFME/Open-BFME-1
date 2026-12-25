@@ -16,7 +16,9 @@ public:
 	bool rva00132a20(const Rva00132A20ThingMask &) const;
 };
 
-bool Rva00132A20ThingMask::any() const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copy in Rva0039F0A0FilterAccepts.cpp.
+inline bool Rva00132A20ThingMask::any() const
 {
 	for (unsigned int i = 0; i < 6; ++i)
 	{
@@ -33,4 +35,11 @@ bool Rva00132A20ThingMask::rva00132a20(
 	for (unsigned int i = 0; i < 6; ++i)
 		tmp.m_words[i] &= m_words[i];
 	return tmp.any();
+}
+
+// ?forceRva00132A20ThingMaskAny@@YAPAXXZ absent-from-retail
+void *forceRva00132A20ThingMaskAny()
+{
+	bool (Rva00132A20ThingMask::*function)() const = &Rva00132A20ThingMask::any;
+	return *(void **)&function;
 }
