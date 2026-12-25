@@ -4,23 +4,25 @@ public:
 	void bfmeSendBCF(void *what);
 };
 
-class BfmeThingBCF
-{
-public:
-	void bfmeGoBCF();
-	unsigned char m_bfmeHead[0xc];
-	void *m_bfmeWhat;
-	unsigned char m_bfmeGap[0x824];
-	BfmeSubBCF m_bfmeSub;
-};
-
 class Gen_009CBC90
 {
 public:
 	int bfmeAt(int index) const;
 };
 
-void BfmeThingBCF::bfmeGoBCF()
+// The INI reader's line-number accessor: the parsed line index at +0x0C looked
+// up in the line table at +0x834.
+class INI
 {
-	((Gen_009CBC90 *)&m_bfmeSub)->bfmeAt((int)m_bfmeWhat);
+public:
+	int getLineNum() const;
+	unsigned char m_bfmeHead[0xc];
+	int m_lineIndex;
+	unsigned char m_bfmeGap[0x824];
+	Gen_009CBC90 m_lineTable;
+};
+
+int INI::getLineNum() const
+{
+	return m_lineTable.bfmeAt(m_lineIndex);
 }

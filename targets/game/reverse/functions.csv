@@ -30410,7 +30410,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeGoBCA@@YAXPAD@Z,,0x0016F6F0,16,game/GameEngine/Source/Common/BfmeConv437.cpp,matched,
 ?bfmeGoBCD@BfmeThingBCD@@QAEXXZ,,0x0078F9A0,16,game/GameEngine/Source/Common/BfmeConv440.cpp,matched,
 ?bfmeGoBCE@BfmeThingBCE@@QAEXXZ,,0x007E9EE0,16,game/GameEngine/Source/Common/BfmeConv441.cpp,matched,
-?bfmeGoBCF@BfmeThingBCF@@QAEXXZ,,0x00850810,16,game/GameEngine/Source/Common/BfmeConv442.cpp,matched,
 ?bfmeGoBDB@@YAXPAXPAVBfmeSubBDB@@@Z,,0x0021A2F0,17,game/GameEngine/Source/Common/BfmeConv443.cpp,matched,
 ?bfmeGoBDC@BfmeThingBDC@@QAEXXZ,,0x00232050,17,game/GameEngine/Source/Common/BfmeConv444.cpp,matched,
 ?bfmeGoBDF@BfmeThingBDF@@QAEXXZ,,0x003CA6C0,17,game/GameEngine/Source/Common/BfmeConv446.cpp,matched,
@@ -173513,3 +173512,4 @@ __chkstk,,0x009F6C60,61,inputs/toolchains/vs2003/Program Files/Microsoft Visual 
 ?rva006E6E50@@YAXPBUCoord3D@@MHURva006E6E50Triple@@@Z,,0x006E6E50,1,game/GameEngine/Source/GameLogic/System/BfmeCellRva001DE2A0.cpp,matched,model=claude-sonnet-5-6;host=ymo-workstation
 ?rva000D4770@Player@@QAEXPAVObject@@0@Z,,0x000D4770,91,game/GameEngine/Source/Common/Rva000D4770InterfaceDispatch.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/000d4770-player-thiscall-shape.md;model=claude-sonnet-5-6;host=ymo-workstation
 ?clear@W3DRadarResetSurface@@QAEX_N@Z,,0x008FC830,508,game/Libraries/Source/WWVegas/WW3D2/SurfaceClass_DrawPixel.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/w3dradarresetsurface-clear-bool.md;model=claude-sonnet-5-6;host=ymo-workstation
+?getLineNum@INI@@QBEHXZ,,0x00850810,16,game/GameEngine/Source/Common/BfmeConv442.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00850810-ini-getlinenum.md;model=claude-sonnet-5-6;host=ymo-workstation
