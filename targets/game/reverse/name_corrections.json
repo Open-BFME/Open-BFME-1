@@ -25650,5 +25650,15 @@
   "after_sha256": "279a95aab797f8b9e9819193622981a5f9b8547d5dce4adf73eaff0dce82713a",
   "evidence": "targets/game/reverse/identity_evidence/0015ab50-rotate-into-frame.md",
   "reason": "The attempt's static helper is the matched ledger row 0x0015A2D0, so the definition takes the recorded name. The descriptive name stays on the inline wrapper that both call sites use."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x003e3f70.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/PathfinderRva003E3F70.cpp",
+  "old_name": "removePos",
+  "new_name": "rva003E3F70",
+  "before_sha256": "f0775b68b5f02cd7929e1885152e2035a8cb828c471d3e8c89671176f0456c4f",
+  "after_sha256": "2e555c2f228547f9ff96f654b6fdb9afa72a972051ac8f5824b24b4445d1ee5a",
+  "evidence": "targets/game/reverse/identity_evidence/003e3f70-pathfinder-remove-position.md",
+  "reason": "Retail's thunk table contradicts removePos with every spelling tried, so the method keeps its address as its name."
  }
 ]
