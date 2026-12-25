@@ -615,3 +615,6 @@ void W3DGadgetPushButtonImageDrawOne(GameWindow *window, WinInstanceData *instDa
 	else if (radial)
 		drawCenteredScaledImage00794040(radialBorder, &start, &size, overlayColor);
 }
+
+// Same address as the defined data row (dir32_addresses.csv).
+#pragma comment(linker, "/alternatename:?TheMappedImageCollection@@3PAVMappedImageCollection@@A=?TheMappedImageCollection@@3PAVImageCollection@@A")

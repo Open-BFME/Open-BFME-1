@@ -195,6 +195,8 @@ public:
 	BehaviorModule(Thing *thing, const ModuleData *moduleData) : ObjectModule(thing, moduleData) {}
 };
 
+enum ScienceType;
+
 // SpecialPowerModuleInterface; its own constructor is ??0Rva00267FC0@@QAE@XZ.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialPowerModule.h
 class Rva00267FC0
@@ -207,12 +209,12 @@ public:
 	virtual void slot04(void) const;
 	virtual AsciiString getPowerName(void) const = 0;		// +0x14
 	virtual const SpecialPowerTemplate *getSpecialPowerTemplate(void) const = 0;
-	virtual void slot07(void);
-	virtual void slot08(void);
+	virtual ScienceType getRequiredScience(void) const = 0;
+	virtual void onSpecialPowerCreation(void) = 0;
 	virtual void slot09(void);
 	virtual void pauseCountdown(Bool pause) = 0;			// +0x28
-	virtual void slot11(void);
-	virtual void slot12(void);
+	virtual void doSpecialPower(UnsignedInt commandOptions) = 0;
+	virtual void doSpecialPowerAtObject(Object *obj, UnsignedInt commandOptions) = 0;
 	virtual void slot13(void);
 	virtual void slot14(void);
 	virtual void slot15(void);
@@ -230,6 +232,10 @@ public:
 	{
 		return getSpecialPowerModuleData()->m_specialPowerTemplate;
 	}
+	virtual ScienceType getRequiredScience(void) const;
+	virtual void onSpecialPowerCreation(void);
+	virtual void doSpecialPower(UnsignedInt commandOptions);
+	virtual void doSpecialPowerAtObject(Object *obj, UnsignedInt commandOptions);
 	virtual void pauseCountdown(Bool pause)
 	{
 		if (pause)
@@ -299,3 +305,13 @@ SpecialPowerModule::SpecialPowerModule( Thing *thing, const ModuleData *moduleDa
 	}
 
 }
+
+// Addresses read from the retail vtable or unwind table; see the pins.
+#pragma comment(linker, "/alternatename:?slot00@Rva00267FC0@@UBEXXZ=?j_0001d683@@YAXXZ")
+#pragma comment(linker, "/alternatename:?slot01@Rva00267FC0@@UBEXXZ=?j_0000fdc6@@YAXXZ")
+#pragma comment(linker, "/alternatename:?slot03@Rva00267FC0@@UBEXXZ=?j_0004298d@@YAXXZ")
+#pragma comment(linker, "/alternatename:?slot04@Rva00267FC0@@UBEXXZ=?j_0002df38@@YAXXZ")
+#pragma comment(linker, "/alternatename:?slot09@Rva00267FC0@@UAEXXZ=?j_0002806f@@YAXXZ")
+#pragma comment(linker, "/alternatename:?slot15@Rva00267FC0@@UAEXXZ=?j_00042c1c@@YAXXZ")
+// Slots 13 and 14 (0x0026A620, 0x0026A690) stay open: their rows carry
+// SpecialPowerModuleInterface names and admit no second pin.

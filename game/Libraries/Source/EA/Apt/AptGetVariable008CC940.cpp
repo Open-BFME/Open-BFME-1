@@ -310,7 +310,7 @@ static __forceinline Rva00899770 *pooledString()
 }
 
 typedef void (__cdecl *NotifyString)(const char *);
-extern NotifyString g_Va013378C4;
+NotifyString undefinedVariableNotify = 0;
 
 Rva00899770 *Rva008AE770Stack::createString(void *value, int with,
 	BfmeStrVKI *name, int one, int locals, int noContext)
@@ -369,7 +369,7 @@ Rva00899770 *Rva008AE770Stack::createString(void *value, int with,
 		return result;
 	if (with)
 		return createString(value, 0, name, one, 1, 0);
-	if (g_Va013378C4)
-		g_Va013378C4(name->str());
+	if (undefinedVariableNotify)
+		undefinedVariableNotify(name->str());
 	return (Rva00899770 *)g_bfmeFallbackDB;
 }

@@ -51,7 +51,7 @@ struct BfmeZoneLayer
 void bfmeResolveZones(int sourceZone, int targetZone,
 	zoneStorageType *zoneEquivalency, zoneStorageType *zoneListHeads,
 	zoneStorageType *zoneListNext, int sizeOfZones);
-extern bool g_Va012B4D2C;
+bool zonePairsFromMapCells = true;
 
 struct Record
 {
@@ -162,7 +162,7 @@ void PathfindZoneManager::bfmeBuildProfileZones(BfmeZoneCell **map, BfmeZoneLaye
 		unsigned f = k / 3;
 		int n = k % 3;
 		bool p = f & 1, q = (f >> 1) & 1;
-		if (g_Va012B4D2C)
+		if (zonePairsFromMapCells)
 		{
 			for (int j = firstY; j < lastY; ++j)
 				for (i = bounds.loX; i <= bounds.hiX; ++i)

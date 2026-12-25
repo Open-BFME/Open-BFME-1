@@ -344,3 +344,7 @@ void Rva00894800(Gen_004659D0 *parameters)
 	bfmeArenaInit(0x800);
 	g_bfme1017H = 1;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_008bf100@@YAXXZ=?Rva008BF100Initialize@@YAXH@Z")

@@ -144,3 +144,7 @@ void Rva00894120Vector::find008941A0(void *param)
 	else
 		append(Rva00894120Item(name, 1));
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?decrement@Rva00894D90Accessor@@SAIPAH@Z=?decrement@Rva00894D90Accessor@@SAIPAI@Z")

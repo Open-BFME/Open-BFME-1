@@ -325,3 +325,7 @@ void AssetManagerImpl::UpdateActiveAssets()
 		}
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0Q1ReceiverTreeStorage@@QAE@ABV?$set@UGen_t_009ee8e0_k4@@U?$less@UGen_t_009ee8e0_k4@@@_STL@@V?$allocator@UGen_t_009ee8e0_k4@@@3@@_STL@@@Z=??0?$_Rb_tree@UGen_t_009ee8e0_k4@@U1@U?$_Identity@UGen_t_009ee8e0_k4@@@_STL@@U?$less@UGen_t_009ee8e0_k4@@@3@V?$allocator@UGen_t_009ee8e0_k4@@@3@@_STL@@QAE@ABV01@@Z")

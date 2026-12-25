@@ -416,3 +416,8 @@ void AptActionInterpreter::_FunctionAptActionEquals2(
 	interpreter->pop(2);
 	interpreter->push(makeBoolean(result != 0));
 }
+
+// Same address as the defined data row (dir32_addresses.csv).
+#pragma comment(linker, "/alternatename:?g_bfmeDefaultString1284@@3UAptStringBlock@@A=?g_rva012D5298Empty@@3VStringDataC@EAStringC@@A")
+#pragma comment(linker, "/alternatename:?g_bfmeRegistryVNF@@3PAUAptValueRegistry@@A=?g_rva01337810GcRoots@@3PAURva00899560Pool@@A")
+#pragma comment(linker, "/alternatename:?g_pool01337A30@@3PAUAptStringPool@@A=?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A")

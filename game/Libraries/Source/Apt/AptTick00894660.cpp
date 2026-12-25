@@ -319,3 +319,10 @@ void Rva00894380()
         }
     }
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_008941a0@@YAXXZ=?find008941A0@Rva00894120Vector@@QAEXPAX@Z")
+
+// Byte dumps still call this body by its retired dump name.
+#pragma comment(linker, "/alternatename:?d_00892a70@@YAXXZ=?Rva00892A70@@YAHI@Z")

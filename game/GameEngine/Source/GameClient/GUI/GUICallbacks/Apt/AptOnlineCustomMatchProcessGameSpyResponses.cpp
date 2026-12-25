@@ -1309,3 +1309,7 @@ void AptOnlineCustomMatch::ProcessGameSpyResponses()
 		}
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?rva005409A0@OnlineCustomMatchCalls00541480@@QAEXXZ=?j_00027327@@YAXXZ")

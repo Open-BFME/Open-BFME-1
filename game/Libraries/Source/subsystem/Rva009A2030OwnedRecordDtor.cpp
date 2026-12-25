@@ -82,3 +82,6 @@ void Rva009A2030OwnedRecord::releaseContents()
 	m_pairs.clear();
 	m_count = 0;
 }
+
+// Byte dumps still call this body by its retired dump name.
+#pragma comment(linker, "/alternatename:?d_009a1f90@@YAXXZ=?releaseContents@Rva009A2030OwnedRecord@@AAEXXZ")

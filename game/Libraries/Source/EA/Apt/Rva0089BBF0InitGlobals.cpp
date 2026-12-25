@@ -469,3 +469,7 @@ void Rva0089BBF0InitGlobals()
 	memset(&g_Va013387B0, 0, sizeof(g_Va013387B0));
 	((Rva8CD130IdleHook *)g_rva01337810GcRoots)->run();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_008c64c0@@YAXXZ=?Rva008C64C0@@YAPAVAptValue@@PAV1@H@Z")

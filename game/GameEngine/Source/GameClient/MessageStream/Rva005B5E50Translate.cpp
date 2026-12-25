@@ -475,7 +475,7 @@ extern class Shell *TheShell;
 #define g_Rva005B5E50Shell ((Rva005B5E50Shell *)TheShell)
 extern class Mouse *TheMouse;
 #define g_Rva005B5E50Mouse ((Rva005B5E50Mouse *)TheMouse)
-extern bool g_Va012F4C88[4];
+bool scrollDir[4] = { false, false, false, false };
 class Rva005B5E50 {
 public:
     virtual int translate(const Rva005B5E50Message *msg);
@@ -508,10 +508,10 @@ int Rva005B5E50::translate(const Rva005B5E50Message *msg) {
         bool down=!(state&1);
         if(g_Rva005B5E50Shell && g_Rva005B5E50Shell->at058) break;
         switch(key) {
-        case 0xc8:g_Va012F4C88[0]=down;break;
-        case 0xd0:g_Va012F4C88[1]=down;break;
-        case 0xcb:g_Va012F4C88[2]=down;break;
-        case 0xcd:g_Va012F4C88[3]=down;break;
+        case 0xc8:scrollDir[0]=down;break;
+        case 0xd0:scrollDir[1]=down;break;
+        case 0xcb:scrollDir[2]=down;break;
+        case 0xcd:scrollDir[3]=down;break;
         case 0x4b:at154=down;break;
         case 0x4d:at155=down;break;
         case 0x48:at156=down;break;
@@ -519,7 +519,7 @@ int Rva005B5E50::translate(const Rva005B5E50Message *msg) {
         }
         if(g_Rva005B5E50UI->slot0ac() || (at038 && at148!=2)) break;
         int count=0;
-        for(int i=0;i<4;++i) if(g_Va012F4C88[i]) ++count;
+        for(int i=0;i<4;++i) if(scrollDir[i]) ++count;
         if(count && !at038) start(2);
         else if(!count && at038) stop();
         break;

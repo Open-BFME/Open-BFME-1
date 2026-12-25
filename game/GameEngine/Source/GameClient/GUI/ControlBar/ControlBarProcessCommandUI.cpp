@@ -1203,3 +1203,8 @@ CBCommandStatus ControlBar::processCommandUI(const CommandButton *commandButton,
 	}
 	return CBC_COMMAND_USED;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?getCommandTrigger@CommandButton@@QBE?AVAsciiString@@XZ=?copyStringAt184@Rva004A3C00Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")
+#pragma comment(linker, "/alternatename:?m_containData@ControlBar@@1PAUContainEntry@@A=?m_containData@ControlBar@@1PAUContainEntry@1@A")

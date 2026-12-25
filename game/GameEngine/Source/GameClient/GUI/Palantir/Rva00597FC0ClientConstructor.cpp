@@ -378,3 +378,22 @@ Rva00597FC0Client::Rva00597FC0Client()
 	for( Coord2D *point = m_4dc; point != m_4dc + 4; ++point )
 		*(Rva00597FC0ClientPosition *)point = zero;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?rva00589870@Rva00597FC0Client@@QAEXXZ=?j_00023be1@@YAXXZ")
+#pragma comment(linker, "/alternatename:?rva005898C0@Rva00597FC0Client@@QAEXXZ=?j_00042398@@YAXXZ")
+#pragma comment(linker, "/alternatename:?rva005898E0@Rva00597FC0Client@@QAEXXZ=?j_0000feac@@YAXXZ")
+#pragma comment(linker, "/alternatename:?rva00589900@Rva00597FC0Client@@QAEXXZ=?j_0000f33f@@YAXXZ")
+#pragma comment(linker, "/alternatename:?rva00589920@Rva00597FC0Client@@QAEXXZ=?j_00040cd2@@YAXXZ")
+#pragma comment(linker, "/alternatename:?rva0058C050@Rva00597FC0Client@@QAEXXZ=?j_00016739@@YAXXZ")
+#pragma comment(linker, "/alternatename:?rva0058C100@Rva00597FC0Client@@QAEXXZ=?j_00034879@@YAXXZ")
+#pragma comment(linker, "/alternatename:?rva0058C1A0@Rva00597FC0Client@@QAEXXZ=?j_0003c452@@YAXXZ")
+#pragma comment(linker, "/alternatename:?rva0058ECA0@Rva00597FC0Client@@QAEXXZ=?j_00012b48@@YAXXZ")
+#pragma comment(linker, "/alternatename:?rva0058EDB0@Rva00597FC0Client@@QAEXXZ=?j_00012a3a@@YAXXZ")
+#pragma comment(linker, "/alternatename:?rva0058EED0@Rva00597FC0Client@@QAEXXZ=?j_0000dcb5@@YAXXZ")
+
+// Addresses read from the retail vtable or unwind table; see the pins.
+#pragma comment(linker, "/alternatename:??1Rva00593980GameClientMember@@QAE@XZ=?j_00042e51@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1Rva00597790@@QAE@XZ=?j_00011d42@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1Rva00592570ResourceImageSlot@@QAE@XZ=?j_00049e72@@YAXXZ")

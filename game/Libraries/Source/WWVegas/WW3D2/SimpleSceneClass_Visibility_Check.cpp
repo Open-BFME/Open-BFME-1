@@ -165,3 +165,7 @@ next:
 		KEEP_USE(visible)
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?link@Gen_00943CF0@@AAEXPAXHHH@Z=?second@Gen_00943CF0@@AAEXPAX000@Z")

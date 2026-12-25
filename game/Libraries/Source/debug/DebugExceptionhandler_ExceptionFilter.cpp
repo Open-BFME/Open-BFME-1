@@ -371,3 +371,7 @@ extern "C" INT_PTR __stdcall Rva0088DC30DialogProc(HWND hDlg, UINT msg, WPARAM w
 
 	return 1;
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_0088dc30@@YAXXZ=_Rva0088DC30DialogProc@16")

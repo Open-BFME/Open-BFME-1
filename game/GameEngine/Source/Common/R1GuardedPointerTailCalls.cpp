@@ -226,3 +226,7 @@ public:
 	int m_bits;
 };
 void Rva005376D0::go() { if( m_mask & m_bits ) d_0083e8f0(); }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_003f9140@@YAXXZ=?classifyMap@Pathfinder@@IAEXXZ")

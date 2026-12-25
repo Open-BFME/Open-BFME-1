@@ -414,3 +414,7 @@ Rva0042A270Caller Rva0042A270MakeCaller()
 {
 	return Rva0042A270Caller();
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?setAttachBone005BE1A0@Rva005BE1A0@@QAEXABVAsciiString@@@Z=?j_00005056@@YAXXZ")

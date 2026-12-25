@@ -361,7 +361,7 @@ static int nShadowDecalPolysInBatch;
 static int nShadowDecalVertsInBatch;
 static int drawEdgeX, drawEdgeY, drawStartX, drawStartY;
 
-extern const float g_Va011283A4; // 50.0f, added to the search radius
+extern const float shadowQueueRadiusMargin = 50.0f; // 50.0f, added to the search radius
 
 #define SHADOW_DECAL_VERTEX_SIZE 32768
 #define SHADOW_DECAL_INDEX_SIZE 65536
@@ -494,7 +494,7 @@ void W3DProjectedShadowManager::queue007B4FE0(Shadow007B6D30 *shadow, int flagA,
 			delta.z -= objPos.Z;
 			if (!flagB && ThePartitionManager && delta.GetLengthSqrd() > 2500.0f) {
 				float radius = sqrtf(shadow->m_decalSizeX58 * shadow->m_decalSizeX58 +
-					shadow->m_decalSizeY5c * shadow->m_decalSizeY5c) + g_Va011283A4;
+					shadow->m_decalSizeY5c * shadow->m_decalSizeY5c) + shadowQueueRadiusMargin;
 				Rva0025ED50WideResult iter = ThePartitionManager->iterate(&decalPos, radius,
 					ITER_SORTED_NEAR_TO_FAR,
 					&PartitionFilterAcceptByKindOf(BitFlags<192>(BitFlags<192>::kInit, 0x3b), KINDOFMASK_NONE),

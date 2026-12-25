@@ -277,3 +277,10 @@ void BfmeNodeDX::finish008B06C0()
 		table = parent->slot18();
 	}
 }
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeLookup1279@BfmeLookup1279@@QAEPAVBfmeNode1279@@AAUBfmeKey1279@@@Z=?bfmeFind1024@BfmeTab1024@@QAEHH@Z")
+
+// Same address as the defined data row (dir32_addresses.csv).
+#pragma comment(linker, "/alternatename:?g_bfmeHolderBU@@3PAUBfmeManager1282@@A=?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A")
