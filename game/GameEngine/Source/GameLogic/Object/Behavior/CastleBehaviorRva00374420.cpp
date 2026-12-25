@@ -1,5 +1,5 @@
 // ?rva00374420Update@Gen_00374420@@QAEXPAURva003720F0Context@@0@Z
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/sweep /Iinputs/reference/shims/namekeygenerator /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // stlport
 //
 // Retail 0x00374420, 386B. No caller/vtable proves the enclosing class's own
@@ -13,8 +13,8 @@
 // byte-for-byte (same STLport hash_map<ObjectID,Object*> instantiation,
 // node layout next@0/key@4/value@8); and the per-object action block calls
 // Object::clearAndSetModelConditionFlags (ILT 0x95ED), a vtable-slot-0x28
-// Drawable accessor, DrawableApplyPendingThunk::apply(false)
-// (applyPendingModelConditionFlags@Drawable), Object::findModule with the
+// Drawable accessor, Drawable::applyPendingModelConditionFlags(false),
+// Object::findModule with the
 // cached key, and Rva003720F0Owner::update (the SAME real landed method as
 // Rva003720F0AudioRefresh.cpp) forwarding this function's own two Context*
 // parameters -- so the found CastleMemberBehavior module shares that
@@ -23,11 +23,12 @@
 
 #define _STLP_USE_NEWALLOC 1
 #define _STLP_NO_EXCEPTIONS 1
+// Same VC7.1 placement-new guard as sweep/PreRTS.h.
+#define __PLACEMENT_VEC_NEW_INLINE
+#include "Common/NameKeyGenerator.h"
 #include <hash_map>
 #include <vector>
 
-typedef int Bool;
-typedef int ObjectID;
 
 class BfmeX1011;
 class BfmeLook1011
@@ -38,26 +39,11 @@ public:
 class GameLogic;
 extern GameLogic *TheBfmeGameLogic;
 
-class BfmeQ1060
+class Module;
+class Drawable
 {
-public:
-	int bfmeConv1060(int name);
-};
-class NameKeyGenerator;
-extern NameKeyGenerator *TheNameKeyGenerator;
-
-class BfmeItemDJ;
-class BfmeThingDJ
-{
-public:
-	BfmeItemDJ *bfmeFindDJ(int key);
-};
-
-
-class DrawableApplyPendingThunk
-{
-public:
-	void apply(bool pending);
+	friend class Gen_00374420;
+	void applyPendingModelConditionFlags(bool immediate);
 };
 
 struct Rva003720F0Context;
@@ -81,7 +67,7 @@ public:
 	virtual void _pad7(void);
 	virtual void _pad8(void);
 	virtual void _pad9(void);
-	virtual DrawableApplyPendingThunk *getDrawableSlot10(void);
+	virtual Drawable *getDrawableSlot10(void);
 };
 
 // Object as this function reaches it: the hash_map's mapped_type. Same slice
@@ -92,6 +78,9 @@ typedef BitFlags<320> ModelConditionFlags;
 
 class Object
 {
+	friend class Gen_00374420;
+protected:
+	Module *findModule(NameKeyType key) const;
 public:
 	void clearAndSetModelConditionFlags(const ModelConditionFlags &clr,
 		const ModelConditionFlags &set);
@@ -140,8 +129,7 @@ private:
 void Gen_00374420::rva00374420Update(Rva003720F0Context *previous,
 	Rva003720F0Context *current)
 {
-	static int key = ((BfmeQ1060 *)TheNameKeyGenerator)->bfmeConv1060(
-		(int)"CastleMemberBehavior");
+	static NameKeyType key = TheNameKeyGenerator->nameToKey("CastleMemberBehavior");
 
  {
 	Object *object = (Object *)((BfmeLook1011 *)TheBfmeGameLogic)->bfmeFind1011(
@@ -151,9 +139,9 @@ void Gen_00374420::rva00374420Update(Rva003720F0Context *previous,
 		object->clearAndSetModelConditionFlags(
 			*(const ModelConditionFlags *)previous, *(const ModelConditionFlags *)current);
 
-		reinterpret_cast<ObjectSlot10View *>(object)->getDrawableSlot10()->apply(false);
+		reinterpret_cast<ObjectSlot10View *>(object)->getDrawableSlot10()->applyPendingModelConditionFlags(false);
 
-		BfmeItemDJ *module = ((BfmeThingDJ *)object)->bfmeFindDJ(key);
+		Module *module = object->findModule(key);
 		if (module)
 			((Rva003720F0Owner *)module)->update(previous, current);
 	}
@@ -167,9 +155,9 @@ void Gen_00374420::rva00374420Update(Rva003720F0Context *previous,
 		found->clearAndSetModelConditionFlags(
 			*(const ModelConditionFlags *)previous, *(const ModelConditionFlags *)current);
 
-		reinterpret_cast<ObjectSlot10View *>(found)->getDrawableSlot10()->apply(false);
+		reinterpret_cast<ObjectSlot10View *>(found)->getDrawableSlot10()->applyPendingModelConditionFlags(false);
 
-		BfmeItemDJ *module2 = ((BfmeThingDJ *)found)->bfmeFindDJ(key);
+		Module *module2 = found->findModule(key);
 		if (module2)
 			((Rva003720F0Owner *)module2)->update(previous, current);
 	}
