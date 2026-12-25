@@ -10,9 +10,8 @@
 // units declare the class): ?ownerIdle@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z,
 // ?isForcedIntoWantingState@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z and
 // ?ownerAvailableForSupplying@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z.
-// One sibling is not pinnable and stays baselined: the ILT window of slot 22336
-// is too wide for p_false < 1e-3 on
-// ?isForcedIntoBusyState@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z.
+// isForcedIntoWantingState and isForcedIntoBusyState are matched rows in
+// SupplyTruckAIUpdate.cpp, so their entries need no thunk pin.
 // These virtual declarations select the existing retail vtables; they do not
 // claim the complete virtual interfaces. State is 0x24 and StateMachine 0x44.
 #include "ascii_string.h"

@@ -241,6 +241,28 @@ public:
 	virtual Bool slot018() const = 0;
 };
 
+// Interface slots the two forced-state predicates call. setForceBusyState is
+// slot 13 (+0x34) above; 0x002C5B70 calls the slot after it.
+class SupplyTruckForcedStateView
+{
+public:
+	virtual void slot000() = 0;
+	virtual void slot004() = 0;
+	virtual void slot008() = 0;
+	virtual void slot00c() = 0;
+	virtual void slot010() = 0;
+	virtual void slot014() = 0;
+	virtual void slot018() = 0;
+	virtual void slot01c() = 0;
+	virtual void slot020() = 0;
+	virtual void slot024() = 0;
+	virtual void slot028() = 0;
+	virtual void slot02c() = 0;
+	virtual Bool isForcedIntoWantingState() = 0;
+	virtual void slot034() = 0;
+	virtual Bool isForcedIntoBusyState() = 0;
+};
+
 class Rva002C6DD0SupplyInterfaceView
 {
 public:
@@ -887,11 +909,14 @@ TheInGameUI->DEBUG_addFloatingText("exiting docking state", getMachineOwner()->g
 //-------------------------------------------------------------------------------------------------
 /* static */ Bool SupplyTruckStateMachine::isForcedIntoWantingState( State *thisState, void* userData )
 {
-	Object *owner = thisState->getMachineOwner();
-	AIUpdateInterface *ai = owner->getAIUpdateInterface();
+	// Same three BFME offsets as ownerDocking below.
+	char *machine = *(char **)((char *)thisState + 0x1c);
+	Object *owner = *(Object **)(machine + 0x10);
+	AIUpdateInterface *ai = *(AIUpdateInterface **)((char *)owner + 0x204);
 	if( !ai )
 		return false;
-	SupplyTruckAIInterface *update = ai->getSupplyTruckAIInterface();
+	SupplyTruckForcedStateView *update = reinterpret_cast<SupplyTruckForcedStateView *>(
+		reinterpret_cast<Rva002C6CC0AIUpdateView *>(ai)->getSupplyTruckAIInterface());
 	if( !update )
 		return false;
 
@@ -911,11 +936,14 @@ TheInGameUI->DEBUG_addFloatingText(tmp, owner->getPosition(), GameMakeColor(255,
 //-------------------------------------------------------------------------------------------------
 /* static */ Bool SupplyTruckStateMachine::isForcedIntoBusyState( State *thisState, void* userData )
 {
-	Object *owner = thisState->getMachineOwner();
-	AIUpdateInterface *ai = owner->getAIUpdateInterface();
+	// Same three BFME offsets as ownerDocking below.
+	char *machine = *(char **)((char *)thisState + 0x1c);
+	Object *owner = *(Object **)(machine + 0x10);
+	AIUpdateInterface *ai = *(AIUpdateInterface **)((char *)owner + 0x204);
 	if( !ai )
 		return false;
-	SupplyTruckAIInterface *update = ai->getSupplyTruckAIInterface();
+	SupplyTruckForcedStateView *update = reinterpret_cast<SupplyTruckForcedStateView *>(
+		reinterpret_cast<Rva002C6CC0AIUpdateView *>(ai)->getSupplyTruckAIInterface());
 	if( !update )
 		return false;
 
