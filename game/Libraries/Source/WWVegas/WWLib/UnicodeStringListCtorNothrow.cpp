@@ -10,4 +10,17 @@
 #include "../../../../../inputs/reference/shims/stringbaseunicode/Common/UnicodeString.h"
 #include <list>
 
-template class _STL::list<UnicodeString>;
+// Nodes use the out-of-line destructor in the list clear operation at
+// 0x0009F2F0. Only the constructor's temporary releases its buffer directly.
+namespace _STL {
+extern template void _List_base<UnicodeString, allocator<UnicodeString> >::clear();
+}
+
+inline UnicodeString::~UnicodeString()
+{
+    ((StringBase<wchar_t> *)this)->releaseBuffer();
+}
+
+// The list assignment has its own owner in UnicodeStringListAssign.cpp.
+// Only the sized constructor is needed here.
+template _STL::list<UnicodeString>::list(size_t);
