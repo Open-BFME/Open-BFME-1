@@ -46,7 +46,8 @@ extern void d_009373a0();
 typedef void (__cdecl *BfmeRecordStatistics)(int, int,
 	const Debug_Statistics::ShaderClass &);
 
-extern W3DRadarFormatCaps *TheW3DRadarFormatCaps;
+// The device caps pointer at 0x01340578 is DX8Wrapper::CurrentCaps.
+#define TheW3DRadarFormatCaps ((const W3DRadarFormatCaps *)DX8Wrapper::Get_Current_Caps())
 
 class BfmeVolumetricShadowBufferLocks
 {

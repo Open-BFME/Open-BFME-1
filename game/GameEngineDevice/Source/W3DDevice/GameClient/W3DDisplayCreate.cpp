@@ -116,7 +116,16 @@ public:
 	bool supportTextureFormat(WW3DFormat format);
 };
 
-extern W3DRadarFormatCaps *TheW3DRadarFormatCaps;
+// The device caps pointer at 0x01340578 is DX8Wrapper::CurrentCaps.
+class DX8Caps;
+class DX8Wrapper
+{
+public:
+	static W3DRadarFormatCaps *&formatCaps() { return (W3DRadarFormatCaps *&)CurrentCaps; }
+protected:
+	static DX8Caps *CurrentCaps;
+};
+#define TheW3DRadarFormatCaps DX8Wrapper::formatCaps()
 
 int Rva00903060Get(void);
 int Rva00739D20(int format, bool allowAlpha);

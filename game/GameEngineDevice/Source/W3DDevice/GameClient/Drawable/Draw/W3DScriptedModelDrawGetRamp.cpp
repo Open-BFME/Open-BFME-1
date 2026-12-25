@@ -84,6 +84,13 @@ public:
 };
 
 class PolygonTrigger;
+class RenderObjClass;
+class Gen00375590EntryStorage;
+class Rva00763AC0
+{
+public:
+	Gen00375590EntryStorage *rva00763AC0(RenderObjClass *robj, float *height);
+};
 
 class BridgeInfo
 {
@@ -136,7 +143,12 @@ public:
 	        SLOT(23) SLOT(24) SLOT(25) SLOT(26) SLOT(27) SLOT(28) SLOT(29) SLOT(30) SLOT(31) SLOT(32) SLOT(33)
 	            SLOT(34) SLOT(35) SLOT(36) SLOT(37) SLOT(38) SLOT(39) SLOT(40) SLOT(41) SLOT(42) SLOT(43)
 	                SLOT(44) SLOT(45) virtual RenderObjClass *getRenderObject();
-	PolygonTrigger *getPolygonRva00763AC0(RenderObjClass *robj, float *height);
+	// The ledger owns 0x00763AC0 as Rva00763AC0::rva00763AC0, with another name for
+	// the polygon it returns.
+	PolygonTrigger *getPolygonRva00763AC0(RenderObjClass *robj, float *height)
+	{
+		return (PolygonTrigger *)((Rva00763AC0 *)this)->rva00763AC0(robj, height);
+	}
 	bool getRampRva00766AA0(BridgeInfo *info, AsciiString boneName, PolygonTrigger **polygon, RenderObjClass **mesh);
 	static void setCoord(Coord3D &coord, float x, float y, float z)
 	{

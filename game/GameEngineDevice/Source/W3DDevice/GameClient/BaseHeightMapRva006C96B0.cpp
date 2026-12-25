@@ -79,11 +79,11 @@ public:
 };
 extern GlobalData *TheWritableGlobalData;
 
-extern "C" __declspec(dllimport) double __cdecl BfmeFloorER(double value);
-extern "C" __declspec(dllimport) double __cdecl bfmeMathVE(double value);
+extern "C" __declspec(dllimport) double __cdecl floor(double value);
+extern "C" __declspec(dllimport) double __cdecl ceil(double value);
 
-static __forceinline Real floorReal(Real value) { return (Real)BfmeFloorER(value); }
-static __forceinline Real ceilReal(Real value) { return (Real)bfmeMathVE(value); }
+static __forceinline Real floorReal(Real value) { return (Real)floor(value); }
+static __forceinline Real ceilReal(Real value) { return (Real)ceil(value); }
 
 __forceinline long fast_float2long_round(float f)
 {

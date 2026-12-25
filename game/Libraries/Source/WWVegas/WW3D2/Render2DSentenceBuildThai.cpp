@@ -23,7 +23,7 @@
 #include "vector2.h"
 #include "../WWLib/vector.h"
 
-__declspec(dllimport) unsigned int __cdecl bfmeLenVGI(const unsigned short *);
+extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const unsigned short *);
 
 namespace _STL
 {
@@ -158,7 +158,7 @@ Vector2 Render2DSentenceClass::Rva00941C60_Method(const unsigned short *text, in
 	float maxX = 0;
 	int hotKeyPosX = 0, hotKeyPosY = 0;
 	bool calcHotKeyX = false;
-	int length = (int)bfmeLenVGI(text);
+	int length = (int)wcslen(text);
 	_STL::vector<unsigned short> glyphs;
 	glyphs.resize(length + 1, 0);
 	unsigned short *glyph = glyphs.begin();
