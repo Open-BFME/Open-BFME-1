@@ -76,7 +76,8 @@ public:
 	int m_teamNumber;
 };
 
-class GameSpyStagingRoom
+// ILT 0x0001EC18 reaches GameInfo::getSlot at 0x0061E8B0.
+class GameInfo
 {
 public:
 	virtual void slot00();
@@ -87,6 +88,10 @@ public:
 	virtual int getLocalSlotNum() const;
 	virtual void resetAccepted();
 	GameSlot *getSlot( int index );
+};
+
+class GameSpyStagingRoom : public GameInfo
+{
 };
 
 #define GAMESPY_SLOT( n ) virtual void gamespySlot##n() = 0
