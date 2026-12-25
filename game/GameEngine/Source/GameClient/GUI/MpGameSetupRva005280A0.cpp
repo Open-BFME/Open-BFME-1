@@ -1,5 +1,5 @@
 // ?rva005280A0@MpGameSetup@@QAE_NXZ
-// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Igame/GameEngine/Source/GameClient
+// cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/stringbaseunicode /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Igame/GameEngine/Source/GameClient
 //
 // Retail 0x005280A0, 570 B (RET at +0x239, INT3 after). MpGameSetup's
 // start-countdown tick: it calls the matched countReadyPlayers (0x00524A70,
@@ -14,9 +14,12 @@
 // `mov ecx,esi` receiver copy at +0x1E0, which an extern or volatile global
 // does not (docs/shape_levers.md, global store schedule).
 
+#include <stddef.h>
 #include "ascii_string.h"
 #include "game_window.h"
 #include "Common/UnicodeString.h"
+
+inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
 
 class GameTextInterface
 {

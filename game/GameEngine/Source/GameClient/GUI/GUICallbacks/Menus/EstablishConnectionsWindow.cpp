@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // Open-BFME5: EstablishConnectionsControlSystem, retail 0x004C8570.
 //
 // The Zero Hour body unchanged: a switch with one arm, which compiles to the
@@ -36,6 +36,7 @@ extern EstablishConnectionsMenu *TheEstablishConnectionsMenu;	///< retail 0x012F
 int buttonQuitID = 0;										///< retail 0x012F39C0
 
 #include "../../../../../Include/Common/NameKeyType.h"
+#include "ascii_string.h"
 
 
 
@@ -48,36 +49,6 @@ public:
 };
 
 extern NameKeyGenerator *TheNameKeyGenerator;
-
-class BFMERetailAsciiString;
-
-template <typename T> class StringBase
-{
-	friend class BFMERetailAsciiString;
-
-	private:
-	StringBase() : m_data( 0 ) {}
-	StringBase( const T *text );
-	StringBase( const StringBase<T> &other );
-	~StringBase();
-
-private:
-	void *m_data;
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString() : StringBase<char>() {}
-	BFMERetailAsciiString( const char *text ) : StringBase<char>( text ) {}
-	BFMERetailAsciiString( const BFMERetailAsciiString &other )
-		: StringBase<char>( other ) {}
-	~BFMERetailAsciiString() {}
-	const char *str() const
-	{
-		return m_data ? (const char *)((const char *)m_data + 8) : "";
-	}
-};
 
 class BfmeEstablishWindowLayout
 {
@@ -106,7 +77,7 @@ public:
 	virtual void slot18(); virtual void slot19(); virtual void slot20();
 	virtual void slot21(); virtual void slot22(); virtual void slot23();
 	virtual void slot24(); virtual void slot25(); virtual void slot26();
-	virtual BfmeEstablishWindowLayout *winCreateLayout( BFMERetailAsciiString file );
+	virtual BfmeEstablishWindowLayout *winCreateLayout( AsciiString file );
 	virtual void slot28(); virtual void slot29(); virtual void slot30();
 	virtual void slot31(); virtual void slot32(); virtual void slot33();
 	virtual void slot34(); virtual void slot35(); virtual void slot36();
@@ -154,7 +125,7 @@ static GameWindow *buttonQuitWindow = 0;
 static void InitEstablishConnectionsDialog( void )
 {
 	{
-		BFMERetailAsciiString button( "EstablishConnectionsScreen.wnd:ButtonQuit" );
+		AsciiString button( "EstablishConnectionsScreen.wnd:ButtonQuit" );
 		buttonQuitID = TheNameKeyGenerator->nameToKey( button.str() );
 	}
 	buttonQuitWindow = localWindowManager()->winGetWindowFromId( 0, (NameKeyType)buttonQuitID );

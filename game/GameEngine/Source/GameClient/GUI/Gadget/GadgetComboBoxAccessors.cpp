@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/shims/languagefilter /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/stringbaseunicode /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWLib
 
 // The three combo-box accessors that live outside GadgetComboBox.cpp:
 //
@@ -23,21 +23,22 @@
 //   the second winGetUserData call, which is exactly where retail puts it;
 //   hoisting the accessor to its own statement swaps the two.
 //
-// The UnicodeString is the languagefilter shim's, not the Zero Hour header's:
-// retail's `return UnicodeString::TheEmptyString` encodes 0x00888400 =
+// The stringbaseunicode shim forwards both copies and destruction to StringBase.
+// Retail's `return UnicodeString::TheEmptyString` encodes 0x00888400 =
 // ??0?$StringBase@G@@AAE@ABV0@@Z, so the string body lives on
 // StringBase<WideChar> with UnicodeString as its friend and the forwarding copy
-// constructor inlined at the call site. The Zero Hour header would emit
-// ??0UnicodeString@@QAE@ABV0@@Z instead. The private /I is what keeps that
-// spelling out of GadgetComboBox.cpp.
+// constructor inlined at the call site.
 //
 // Probed before merging: the three carried three different flag lines, and
 // SetText's is a superset of the other two. All three still matched under it,
 // unchanged otherwise.
 
+#include "Lib/BaseType.h"
 #include "Common/UnicodeString.h"
 
 #include "../../../../Include/Common/ScalarTypes.h"
+
+inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
 
 enum { GWS_COMBO_BOX = 0x00008000 };	// GameClient/Gadget.h
 
