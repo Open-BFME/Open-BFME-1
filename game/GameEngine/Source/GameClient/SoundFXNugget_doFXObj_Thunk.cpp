@@ -2,11 +2,6 @@
 
 #include "ascii_string.h"
 
-enum ObjectID
-{
-	OBJECT_ID_UNUSED = 0
-};
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 #include "../../../Libraries/Include/Lib/Coord3D.h"
 
@@ -44,7 +39,7 @@ private:
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString& eventName, ObjectID ownerID);
+	AudioEventRTS(const AsciiString& eventName, int timeOfDay);
 	// Non-virtual local view: retail encodes the ILT at 0x00026F35,
 	// which the ledger names ??1AudioEventRTS@@QAE@XZ for the body at
 	// 0x000B31F0. The vptr the virtual spelling added is folded back
@@ -101,7 +96,7 @@ private:
 // ?doFXObj@SoundFXNugget@@UBEXPBVObject@@0@Z
 void SoundFXNugget::doFXObj(const Object *primary, const Object *) const
 {
-	AudioEventRTS sound(m_soundName, OBJECT_ID_UNUSED);
+	AudioEventRTS sound(m_soundName, 0);
 	if (primary)
 	{
 		sound.setPlayerIndex(primary->getControllingPlayer()->getPlayerIndex());
@@ -114,7 +109,7 @@ void SoundFXNugget::doFXObj(const Object *primary, const Object *) const
 void SoundFXNugget::doFXPos(const Coord3D *primary, const Matrix3D *,
 	float, const Coord3D *) const
 {
-	AudioEventRTS sound(m_soundName, OBJECT_ID_UNUSED);
+	AudioEventRTS sound(m_soundName, 0);
 
 	if (primary)
 	{
