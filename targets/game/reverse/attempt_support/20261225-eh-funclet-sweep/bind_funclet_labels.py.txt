@@ -1,0 +1,45 @@
+import sys,json,collections,os; sys.path.insert(0,'/home/user/Open-BFME-1/tools'); os.chdir('/home/user/Open-BFME-1')
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+import build, eh_state_pins as h, eligibility as e
+O=[o for o in json.load(open('build/fun.json')) if o['kind']=='cpp']; ret=h.Retail()
+srcs=sorted({o['src'] for o in O})
+def comp(s):
+    p=build.ROOT/s; ob=build.obj_path(p)
+    try:
+        if s.endswith('.lib') : return s,'lib'
+        if not (ob.exists() and build.compile_is_current(p,ob)):
+            ok,t,_=build.try_compile_source(p,ob)
+            if not ok: return s,'nocompile '+t[-200:]
+        return s,ob
+    except (Exception,SystemExit) as x: return s,'err '+str(x)[-200:]
+with ThreadPoolExecutor(4) as ex: objs=dict(ex.map(comp,srcs))
+rowsym={}
+for r in e.load_rows():
+    if r['status']=='matched' and r['target_rva']:
+        m=h.OBJECT_SYMBOL.search(r['notes']); rowsym[(r['source'],e.rva_of(r))]=(m.group(1) if m else r['name'])
+res=[];why=collections.Counter(); cache={}
+for o in O:
+    ob=objs[o['src']]
+    if isinstance(ob,str): why[ob[:40]]+=1; continue
+    if o['src'] not in cache: cache[o['src']]=h.Obj(Path(ob).read_bytes())
+    ob=cache[o['src']]; sym=rowsym[(o['src'],o['prva'])]
+    t=h.tables(ob,{sym:o['prva']},ret); good=[x for x in t if x['theirs'] and any(a==o['f'] for _,a in x['theirs'])]
+    if not good: why['no table']+=1; o['why']='no table'; res.append(o); continue
+    x=good[0]
+    if [a for a,_ in x['ours']]!=[a for a,_ in x['theirs']]: o['why']='tables differ'; why['tables differ']+=1; res.append(o); continue
+    labs={x['ours'][i][1] for i,(_,a) in enumerate(x['theirs']) if a==o['f']}
+    if len(labs)!=1 or None in labs: o['why']='split'; why['split']+=1; res.append(o); continue
+    L=labs.pop(); body,names=ob.signature(L); body=body.rstrip(b'\xcc') if len(body)>o['size'] else body
+    r=bytearray(ret.image[o['f']:o['f']+o['size']])
+    for w,_,_ in names: r[w:w+4]=b'\0\0\0\0'
+    o['label']=L; o['calls']=[n for _,n,_ in names]; o['bytes']= bytes(r)==body
+    if not o['bytes']: o['diff']=(bytes(r).hex(),body.hex())
+    why['ok' if o['bytes'] else 'byte diff']+=1; res.append(o)
+json.dump(res,open('build/lab.json','w')); print(why)
+s=collections.Counter()
+for o in res:
+    if o.get('bytes'): s[o['src']]+=1
+print(s.most_common()); print(sum(o['size'] for o in {o['f']:o for o in res if o.get('bytes')}.values()),'bytes')
+for o in res:
+    if not o.get('bytes'): print('%X'%o['f'],o['size'],o.get('why') or o.get('diff'),o['src'][-50:])

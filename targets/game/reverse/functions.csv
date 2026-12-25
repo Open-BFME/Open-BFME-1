@@ -37034,7 +37034,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_003d7d10@@YAXXZ,,0x003D7D10,14,game/GameEngine/Source/Common/VtableSlot2StoreThunk.cpp,matched,object-symbol=?getHundredth@VtableSlot2StoreThunk@@QBE?AUVtableSlot2Result@@XZ;Open-BFME5 clean C++ vtable slot 2 value return
 ?rva003DF580@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_NPAH2@Z,,0x003DF580,2029,game/GameEngine/Source/GameLogic/AI/PathfinderCheckDestination003DF580.cpp,matched,Pathfinder::CheckDestination per its own trace string; address name kept; ZH cell walk plus BFME horde rules;model=claude-opus-5-6;host=vm
 ?examineNeighboringCellsRva003E6EE0@Pathfinder@@QAEHPAVPathfindCell@@0ABVLocomotorSet@@_N2HABUICoord2D@@PBVObject@@H@Z,,0x003E6EE0,2308,game/GameEngine/Source/GameLogic/AI/PathfinderExamineNeighboringCells003E6EE0.cpp,matched,Zero Hour examineNeighboringCells with the address in the name since the ILT table rejects the plain spelling; ZH eight-neighbour step with BFME layer and closed-list rules;model=claude-opus-5-6;host=vm
-?d_003e3f70@@YAXXZ,,0x003E3F70,424,game/gen_asm/d_003dd7a0.asm,matched,gen-dump;ghidra=FUN_007e3f70
 ?getAircraftPathRva003EDC50@Pathfinder@@QAEPAVPath@@PBVObject@@PBUCoord3D@@@Z,,0x003EDC50,657,game/GameEngine/Source/GameLogic/AI/PathfinderAircraftPath003EDC50.cpp,matched,Pathfinder aircraft path with tall building detours; ILT 0x000328A3; twin of Zero Hour getAircraftPath with the BFME locomotor test for wings; the detour finder 0x003ECC70 has a visible body;model=claude-opus-5-6;host=vm
 ?ClassifyWall@Pathfinder@@AAEXPAVObject@@_N@Z,,0x003F9310,3812,game/GameEngine/Source/GameLogic/AI/PathfinderClassifyWall003F9310.cpp,matched,Pathfinder wall classification worker; recursive call through ILT 0x0003B962 and per-cell classifier 0x003F8070 prove the owner; matches the BFME 2 ClassifyWall shape;model=claude-opus-5-6;host=vm
 ?d_003fd560@@YAXXZ,,0x003FD560,14,game/GameEngine/Source/Common/VtableSlot2StoreThunk.cpp,matched,object-symbol=?getHundredFirst@VtableSlot2StoreThunk@@QBE?AUVtableSlot2Result@@XZ;Open-BFME5 clean C++ vtable slot 2 value return
@@ -37516,221 +37515,42 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_009acb60@@YAHPAE@Z,,0x009ACB60,28,game/GameEngine/Source/Common/Rva009AC660ReadHeader.cpp,matched,same-TU static header reader private ABI with caller-proven int boolean;model=gpt-6-luna;host=archlinux
 ?m009F0FA0@Q1Receiver0134FAAC@@QAEXPAVRva009EF0D0Element@@@Z,,0x009F0FA0,1228,game/Libraries/Source/assetmanager/Q1Receiver0134FAAC_m009F0FA0.cpp,matched,asset load phases: records the key and waits for the worker then unlinks the asset from its queue and runs the missing phases; Open BFME 2 twin AssetManagerImpl::LoadAsset 0x00623600; seven-entry phase table;model=claude-opus-5-6;host=vm
 ?d_009f74f4@@YAXXZ,,0x009F74F4,14,game/gen_asm/d_009a4740.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail callers=0
-?d_00bf2738@@YAXXZ,,0x00BF2738,11,game/gen_asm/d_00bf2738.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail callers=0
-?d_00bf2743@@YAXXZ,,0x00BF2743,11,game/gen_asm/d_00bf2620.asm,matched,gen-dump;ghidra=Unwind@00ff2743
-?d_00bf274e@@YAXXZ,,0x00BF274E,11,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@00ff274e
-?d_00bf2759@@YAXXZ,,0x00BF2759,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff2759
-?d_00bf276c@@YAXXZ,,0x00BF276C,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@00ff276c
-?d_00bf3f8d@@YAXXZ,,0x00BF3F8D,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3f8d
-?d_00bf3f98@@YAXXZ,,0x00BF3F98,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3f98
-?d_00bf3fa3@@YAXXZ,,0x00BF3FA3,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3fa3
-?d_00bf3fae@@YAXXZ,,0x00BF3FAE,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3fae
-?d_00bf3fb9@@YAXXZ,,0x00BF3FB9,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3fb9
-?d_00bf3fc4@@YAXXZ,,0x00BF3FC4,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3fc4
-?d_00bf3fcf@@YAXXZ,,0x00BF3FCF,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3fcf
-?d_00bf3fda@@YAXXZ,,0x00BF3FDA,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3fda
-?d_00bf3fe5@@YAXXZ,,0x00BF3FE5,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3fe5
-?d_00bf3ff0@@YAXXZ,,0x00BF3FF0,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3ff0
-?d_00bf3ffb@@YAXXZ,,0x00BF3FFB,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff3ffb
-?d_00bf4006@@YAXXZ,,0x00BF4006,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4006
-?d_00bf4011@@YAXXZ,,0x00BF4011,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4011
-?d_00bf401c@@YAXXZ,,0x00BF401C,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff401c
-?d_00bf4027@@YAXXZ,,0x00BF4027,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4027
-?d_00bf4032@@YAXXZ,,0x00BF4032,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4032
-?d_00bf403d@@YAXXZ,,0x00BF403D,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff403d
-?d_00bf4048@@YAXXZ,,0x00BF4048,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4048
-?d_00bf4053@@YAXXZ,,0x00BF4053,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4053
-?d_00bf405e@@YAXXZ,,0x00BF405E,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff405e
-?d_00bf4069@@YAXXZ,,0x00BF4069,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4069
-?d_00bf4074@@YAXXZ,,0x00BF4074,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4074
-?d_00bf407f@@YAXXZ,,0x00BF407F,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff407f
-?d_00bf408a@@YAXXZ,,0x00BF408A,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff408a
-?d_00bf4095@@YAXXZ,,0x00BF4095,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4095
-?d_00bf40a0@@YAXXZ,,0x00BF40A0,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff40a0
-?d_00bf40ab@@YAXXZ,,0x00BF40AB,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff40ab
-?d_00bf40b6@@YAXXZ,,0x00BF40B6,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff40b6
-?d_00bf40c1@@YAXXZ,,0x00BF40C1,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff40c1
-?d_00bf40cc@@YAXXZ,,0x00BF40CC,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff40cc
-?d_00bf40d7@@YAXXZ,,0x00BF40D7,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff40d7
-?d_00bf40e2@@YAXXZ,,0x00BF40E2,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff40e2
-?d_00bf40ed@@YAXXZ,,0x00BF40ED,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff40ed
-?d_00bf40f8@@YAXXZ,,0x00BF40F8,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff40f8
-?d_00bf4103@@YAXXZ,,0x00BF4103,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4103
-?d_00bf410e@@YAXXZ,,0x00BF410E,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff410e
-?d_00bf4119@@YAXXZ,,0x00BF4119,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4119
-?d_00bf4124@@YAXXZ,,0x00BF4124,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4124
-?d_00bf412f@@YAXXZ,,0x00BF412F,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff412f
-?d_00bf413a@@YAXXZ,,0x00BF413A,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff413a
-?d_00bf4145@@YAXXZ,,0x00BF4145,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4145
-?d_00bf4150@@YAXXZ,,0x00BF4150,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4150
-?d_00bf416b@@YAXXZ,,0x00BF416B,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff416b
-?d_00bf4176@@YAXXZ,,0x00BF4176,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4176
-?d_00bf4181@@YAXXZ,,0x00BF4181,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff4181
-?d_00bf41b4@@YAXXZ,,0x00BF41B4,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff41b4
-?d_00bf41c7@@YAXXZ,,0x00BF41C7,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff41c7
 ?d_00bf9cf0@@YAXXZ,,0x00BF9CF0,25,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ff9cf0
-?d_00bfc2fe@@YAXXZ,,0x00BFC2FE,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@00ffc2fe
 ?d_00bfc306@@YAXXZ,,0x00BFC306,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ffc306
-?d_00bfe008@@YAXXZ,,0x00BFE008,11,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@00ffe008
-?d_00c04810@@YAXXZ,,0x00C04810,34,game/gen_asm/d_00aa0d0d.asm,matched,gen-dump;ghidra=Unwind@01004810
 ?d_00c06b13@@YAXXZ,,0x00C06B13,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01006b13
-?d_00c06ca0@@YAXXZ,,0x00C06CA0,19,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01006ca0
-?d_00c08eb1@@YAXXZ,,0x00C08EB1,25,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01008eb1
-?d_00c08eca@@YAXXZ,,0x00C08ECA,25,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01008eca
-?d_00c09615@@YAXXZ,,0x00C09615,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009615
 ?d_00c09620@@YAXXZ,,0x00C09620,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@01009620
-?d_00c09636@@YAXXZ,,0x00C09636,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009636
-?d_00c09641@@YAXXZ,,0x00C09641,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@01009641
-?d_00c09657@@YAXXZ,,0x00C09657,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009657
-?d_00c09670@@YAXXZ,,0x00C09670,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009670
-?d_00c0968b@@YAXXZ,,0x00C0968B,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100968b
-?d_00c096a6@@YAXXZ,,0x00C096A6,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@010096a6
-?d_00c096b1@@YAXXZ,,0x00C096B1,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@010096b1
-?d_00c096c9@@YAXXZ,,0x00C096C9,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@010096c9
-?d_00c09714@@YAXXZ,,0x00C09714,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009714
 ?d_00c09c79@@YAXXZ,,0x00C09C79,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009c79
-?d_00c09c8f@@YAXXZ,,0x00C09C8F,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01009c8f
 ?d_00c0bbe0@@YAXXZ,,0x00C0BBE0,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bbe0
 ?d_00c0bbff@@YAXXZ,,0x00C0BBFF,34,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bbff
 ?d_00c0bc21@@YAXXZ,,0x00C0BC21,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bc21
 ?d_00c0bc40@@YAXXZ,,0x00C0BC40,31,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100bc40
 ?d_00c0c07e@@YAXXZ,,0x00C0C07E,24,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100c07e
-?d_00c0d830@@YAXXZ,,0x00C0D830,8,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0100d830
-?d_00c0d838@@YAXXZ,,0x00C0D838,8,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100d838
-?d_00c0e091@@YAXXZ,,0x00C0E091,20,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@0100e091
-?d_00c10480@@YAXXZ,,0x00C10480,11,game/gen_asm/d_00c06477.asm,matched,gen-dump;ghidra=Unwind@01010480
-?d_00c1879a@@YAXXZ,,0x00C1879A,25,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@0101879a
-?d_00c187b3@@YAXXZ,,0x00C187B3,27,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@010187b3
-?d_00c18814@@YAXXZ,,0x00C18814,27,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018814
-?d_00c1884b@@YAXXZ,,0x00C1884B,24,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@0101884b
-?d_00c188a9@@YAXXZ,,0x00C188A9,24,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@010188a9
-?d_00c188c1@@YAXXZ,,0x00C188C1,24,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@010188c1
-?d_00c188d9@@YAXXZ,,0x00C188D9,24,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@010188d9
-?d_00c188f1@@YAXXZ,,0x00C188F1,24,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@010188f1
-?d_00c18909@@YAXXZ,,0x00C18909,24,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018909
-?d_00c18adf@@YAXXZ,,0x00C18ADF,17,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018adf
-?d_00c18af0@@YAXXZ,,0x00C18AF0,17,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018af0
-?d_00c18b01@@YAXXZ,,0x00C18B01,20,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018b01
-?d_00c18b1d@@YAXXZ,,0x00C18B1D,17,game/gen_asm/d_00c17e98.asm,matched,gen-dump;ghidra=Unwind@01018b1d
-?d_00c1c939@@YAXXZ,,0x00C1C939,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c939
-?d_00c1c958@@YAXXZ,,0x00C1C958,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101c958
-?d_00c1f8b9@@YAXXZ,,0x00C1F8B9,31,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101f8b9
-?d_00c1fd60@@YAXXZ,,0x00C1FD60,11,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@0101fd60
-?d_00c20b7b@@YAXXZ,,0x00C20B7B,22,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@01020b7b
-?d_00c22158@@YAXXZ,,0x00C22158,17,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@01022158
 ?d_00c25300@@YAXXZ,,0x00C25300,25,game/gen_asm/d_009f6921.asm,matched,gen-dump;ghidra=Unwind@01025300
-?d_00c30733@@YAXXZ,,0x00C30733,17,game/gen_asm/d_00c25c80.asm,matched,gen-dump;ghidra=Unwind@01030733
-?d_00c30dbc@@YAXXZ,,0x00C30DBC,23,game/gen_asm/d_00c25c80.asm,matched,gen-dump;ghidra=Unwind@01030dbc
-?d_00c30e80@@YAXXZ,,0x00C30E80,17,game/gen_asm/d_00c25c80.asm,matched,gen-dump;ghidra=Unwind@01030e80
-?d_00c355e9@@YAXXZ,,0x00C355E9,23,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@010355e9
-?d_00c35663@@YAXXZ,,0x00C35663,34,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01035663
-?d_00c37efb@@YAXXZ,,0x00C37EFB,24,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01037efb
-?d_00c3dc08@@YAXXZ,,0x00C3DC08,11,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@0103dc08
-?d_00c3e7d7@@YAXXZ,,0x00C3E7D7,24,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@0103e7d7
-?d_00c43f90@@YAXXZ,,0x00C43F90,11,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01043f90
-?d_00c43f9b@@YAXXZ,,0x00C43F9B,11,game/gen_asm/d_00c33460.asm,matched,gen-dump;ghidra=Unwind@01043f9b
-?d_00c46e56@@YAXXZ,,0x00C46E56,22,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01046e56
 ?d_00c486c8@@YAXXZ,,0x00C486C8,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@010486c8
-?d_00c48778@@YAXXZ,,0x00C48778,11,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01048778
-?d_00c49088@@YAXXZ,,0x00C49088,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01049088
-?d_00c490a1@@YAXXZ,,0x00C490A1,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@010490a1
-?d_00c49296@@YAXXZ,,0x00C49296,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01049296
 ?d_00c4a800@@YAXXZ,,0x00C4A800,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104a800
 ?d_00c4a819@@YAXXZ,,0x00C4A819,25,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104a819
-?d_00c4b9b8@@YAXXZ,,0x00C4B9B8,17,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104b9b8
 ?d_00c4d2b0@@YAXXZ,,0x00C4D2B0,11,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104d2b0
-?d_00c4e8a0@@YAXXZ,,0x00C4E8A0,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8a0
-?d_00c4e8c2@@YAXXZ,,0x00C4E8C2,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8c2
-?d_00c4e8e4@@YAXXZ,,0x00C4E8E4,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104e8e4
-?d_00c4f37b@@YAXXZ,,0x00C4F37B,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104f37b
-?d_00c4f39d@@YAXXZ,,0x00C4F39D,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104f39d
-?d_00c4f3bf@@YAXXZ,,0x00C4F3BF,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0104f3bf
-?d_00c5002b@@YAXXZ,,0x00C5002B,34,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0105002b
-?d_00c5028b@@YAXXZ,,0x00C5028B,24,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@0105028b
-?d_00c50305@@YAXXZ,,0x00C50305,24,game/gen_asm/d_00c44ba8.asm,matched,gen-dump;ghidra=Unwind@01050305
-?d_00c5544b@@YAXXZ,,0x00C5544B,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105544b
-?d_00c5546a@@YAXXZ,,0x00C5546A,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105546a
-?d_00c55491@@YAXXZ,,0x00C55491,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01055491
-?d_00c554b0@@YAXXZ,,0x00C554B0,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010554b0
-?d_00c554e2@@YAXXZ,,0x00C554E2,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010554e2
-?d_00c55501@@YAXXZ,,0x00C55501,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01055501
-?d_00c55528@@YAXXZ,,0x00C55528,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01055528
-?d_00c55547@@YAXXZ,,0x00C55547,33,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01055547
-?d_00c5558b@@YAXXZ,,0x00C5558B,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105558b
-?d_00c555aa@@YAXXZ,,0x00C555AA,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010555aa
-?d_00c555d4@@YAXXZ,,0x00C555D4,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010555d4
-?d_00c555f3@@YAXXZ,,0x00C555F3,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010555f3
-?d_00c55625@@YAXXZ,,0x00C55625,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01055625
-?d_00c55644@@YAXXZ,,0x00C55644,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01055644
-?d_00c5566b@@YAXXZ,,0x00C5566B,31,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105566b
-?d_00c5568a@@YAXXZ,,0x00C5568A,33,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105568a
 ?d_00c56f60@@YAXXZ,,0x00C56F60,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f60
 ?d_00c56f6f@@YAXXZ,,0x00C56F6F,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f6f
 ?d_00c56f7e@@YAXXZ,,0x00C56F7E,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f7e
 ?d_00c56f8d@@YAXXZ,,0x00C56F8D,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f8d
 ?d_00c56f9c@@YAXXZ,,0x00C56F9C,18,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01056f9c
-?d_00c57308@@YAXXZ,,0x00C57308,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01057308
 ?d_00c57317@@YAXXZ,,0x00C57317,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01057317
 ?d_00c5732e@@YAXXZ,,0x00C5732E,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105732e
 ?d_00c58780@@YAXXZ,,0x00C58780,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058780
-?d_00c587d0@@YAXXZ,,0x00C587D0,11,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010587d0
 ?d_00c587db@@YAXXZ,,0x00C587DB,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010587db
-?d_00c58810@@YAXXZ,,0x00C58810,11,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058810
 ?d_00c5881b@@YAXXZ,,0x00C5881B,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105881b
-?d_00c58850@@YAXXZ,,0x00C58850,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058850
-?d_00c5885f@@YAXXZ,,0x00C5885F,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105885f
-?d_00c5886e@@YAXXZ,,0x00C5886E,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105886e
-?d_00c5887d@@YAXXZ,,0x00C5887D,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105887d
-?d_00c588a3@@YAXXZ,,0x00C588A3,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010588a3
-?d_00c588b2@@YAXXZ,,0x00C588B2,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010588b2
-?d_00c588c1@@YAXXZ,,0x00C588C1,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010588c1
-?d_00c588d0@@YAXXZ,,0x00C588D0,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010588d0
-?d_00c588df@@YAXXZ,,0x00C588DF,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010588df
-?d_00c588ee@@YAXXZ,,0x00C588EE,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010588ee
-?d_00c588fd@@YAXXZ,,0x00C588FD,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010588fd
-?d_00c5890c@@YAXXZ,,0x00C5890C,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105890c
-?d_00c5891b@@YAXXZ,,0x00C5891B,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105891b
-?d_00c5892a@@YAXXZ,,0x00C5892A,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105892a
-?d_00c58939@@YAXXZ,,0x00C58939,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058939
-?d_00c58948@@YAXXZ,,0x00C58948,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058948
-?d_00c58957@@YAXXZ,,0x00C58957,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058957
-?d_00c58966@@YAXXZ,,0x00C58966,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058966
-?d_00c58975@@YAXXZ,,0x00C58975,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058975
-?d_00c58984@@YAXXZ,,0x00C58984,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058984
-?d_00c58993@@YAXXZ,,0x00C58993,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058993
-?d_00c589a2@@YAXXZ,,0x00C589A2,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010589a2
-?d_00c589b1@@YAXXZ,,0x00C589B1,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010589b1
-?d_00c589c0@@YAXXZ,,0x00C589C0,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010589c0
-?d_00c589cf@@YAXXZ,,0x00C589CF,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010589cf
-?d_00c589de@@YAXXZ,,0x00C589DE,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010589de
-?d_00c589ed@@YAXXZ,,0x00C589ED,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010589ed
-?d_00c589fc@@YAXXZ,,0x00C589FC,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@010589fc
-?d_00c58a0b@@YAXXZ,,0x00C58A0B,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058a0b
-?d_00c58a22@@YAXXZ,,0x00C58A22,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058a22
-?d_00c58a31@@YAXXZ,,0x00C58A31,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058a31
-?d_00c58a40@@YAXXZ,,0x00C58A40,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058a40
-?d_00c58aa0@@YAXXZ,,0x00C58AA0,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058aa0
 ?d_00c58aaf@@YAXXZ,,0x00C58AAF,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058aaf
-?d_00c58abe@@YAXXZ,,0x00C58ABE,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058abe
 ?d_00c58ad5@@YAXXZ,,0x00C58AD5,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058ad5
 ?d_00c58ae4@@YAXXZ,,0x00C58AE4,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058ae4
-?d_00c58af3@@YAXXZ,,0x00C58AF3,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058af3
 ?d_00c58b02@@YAXXZ,,0x00C58B02,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b02
-?d_00c58b11@@YAXXZ,,0x00C58B11,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b11
-?d_00c58b20@@YAXXZ,,0x00C58B20,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b20
 ?d_00c58b2f@@YAXXZ,,0x00C58B2F,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b2f
 ?d_00c58b3e@@YAXXZ,,0x00C58B3E,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b3e
-?d_00c58b4d@@YAXXZ,,0x00C58B4D,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b4d
-?d_00c58b5c@@YAXXZ,,0x00C58B5C,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b5c
 ?d_00c58b6b@@YAXXZ,,0x00C58B6B,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b6b
 ?d_00c58b7a@@YAXXZ,,0x00C58B7A,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b7a
-?d_00c58b89@@YAXXZ,,0x00C58B89,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b89
-?d_00c58b98@@YAXXZ,,0x00C58B98,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@01058b98
-?d_00c5a158@@YAXXZ,,0x00C5A158,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a158
 ?d_00c5a270@@YAXXZ,,0x00C5A270,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a270
 ?d_00c5a520@@YAXXZ,,0x00C5A520,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a520
 ?d_00c5a52f@@YAXXZ,,0x00C5A52F,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a52f
-?d_00c5a546@@YAXXZ,,0x00C5A546,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a546
 ?d_00c5a555@@YAXXZ,,0x00C5A555,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a555
 ?d_00c5a564@@YAXXZ,,0x00C5A564,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a564
 ?d_00c5a582@@YAXXZ,,0x00C5A582,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a582
@@ -37742,10 +37562,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00c5a5e4@@YAXXZ,,0x00C5A5E4,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a5e4
 ?d_00c5a5f3@@YAXXZ,,0x00C5A5F3,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a5f3
 ?d_00c5a70f@@YAXXZ,,0x00C5A70F,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a70f
-?d_00c5a777@@YAXXZ,,0x00C5A777,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a777
-?d_00c5a786@@YAXXZ,,0x00C5A786,15,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a786
-?d_00c5a960@@YAXXZ,,0x00C5A960,25,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a960
-?d_00c5a979@@YAXXZ,,0x00C5A979,25,game/gen_asm/d_00c550fd.asm,matched,gen-dump;ghidra=Unwind@0105a979
 ?d_00c5fdfe@@YAXXZ,,0x00C5FDFE,8,game/gen_asm/d_00bf2738.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail callers=0
 ?d_00c5fe11@@YAXXZ,,0x00C5FE11,8,game/gen_asm/d_00bf2738.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail callers=0
 ?d_00c5fe2f@@YAXXZ,,0x00C5FE2F,8,game/gen_asm/d_00bf4ec3.asm,matched,gen-dump;carved start=ghidra-start end=jmp-tail refs=0
@@ -173529,3 +173345,187 @@ __chkstk,,0x009F6C60,61,inputs/toolchains/vs2003/Program Files/Microsoft Visual 
 ?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z,,0x003830C0,115,game/GameEngine/Source/GameLogic/System/GameLogic_friend_createObject.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/003830c0-object-status-mask-spelling.md;GameLogic::friend_createObject; allocates 0x3C4 bytes and calls the Object constructor 0x001D29A0 through ILT 0x00047F5A; decoration confirmed by the thunk table;model=claude-opus-5-6;host=vm
 ??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z,,0x001D29A0,4246,game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/001D29A0-object-constructor-abi.md;Object constructor; called through ILT 0x00047F5A by the matched GameLogic::friend_createObject; fourth argument is the object id and the fifth stack argument is the virtual base flag;model=claude-opus-5-6;host=vm
 ?rva003E9D80@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@@Z,,0x003E9D80,1213,game/GameEngine/Source/GameLogic/AI/PathfinderRva003E9D80.cpp,matched,Pathfinder position update; receiver and arguments proven by callers; thunk table contradicts updatePos; full extent through RET 8;model=claude-opus-5-6;host=vm
+?rva003E3F70@Pathfinder@@QAEXPAVObject@@@Z,,0x003E3F70,424,game/GameEngine/Source/GameLogic/AI/PathfinderRva003E9D80.cpp,matched,Pathfinder position-cell removal; receiver proven by Object::setLayer; thunk table contradicts removePos;model=claude-opus-5-6;host=vm
+uw_00bf3f8d,,0x00BF3F8D,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5623;retail unwind map of the parent (state 12) names this address;model=claude-opus-5-6;host=vm
+uw_00bf3f98,,0x00BF3F98,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5624;retail unwind map of the parent (state 13) names this address;model=claude-opus-5-6;host=vm
+uw_00bf3fa3,,0x00BF3FA3,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5629;retail unwind map of the parent (state 14) names this address;model=claude-opus-5-6;host=vm
+uw_00bf3fae,,0x00BF3FAE,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5633;retail unwind map of the parent (state 15) names this address;model=claude-opus-5-6;host=vm
+uw_00bf3fb9,,0x00BF3FB9,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5635;retail unwind map of the parent (state 16) names this address;model=claude-opus-5-6;host=vm
+uw_00bf3fc4,,0x00BF3FC4,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5637;retail unwind map of the parent (state 17) names this address;model=claude-opus-5-6;host=vm
+uw_00bf3fcf,,0x00BF3FCF,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5639;retail unwind map of the parent (state 18) names this address;model=claude-opus-5-6;host=vm
+uw_00bf3fda,,0x00BF3FDA,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5641;retail unwind map of the parent (state 19) names this address;model=claude-opus-5-6;host=vm
+uw_00bf3fe5,,0x00BF3FE5,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5643;retail unwind map of the parent (state 20) names this address;model=claude-opus-5-6;host=vm
+uw_00bf3ff0,,0x00BF3FF0,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5646;retail unwind map of the parent (state 21) names this address;model=claude-opus-5-6;host=vm
+uw_00bf3ffb,,0x00BF3FFB,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5651;retail unwind map of the parent (state 22) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4006,,0x00BF4006,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5653;retail unwind map of the parent (state 23) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4011,,0x00BF4011,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5655;retail unwind map of the parent (state 24) names this address;model=claude-opus-5-6;host=vm
+uw_00bf401c,,0x00BF401C,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5657;retail unwind map of the parent (state 25) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4027,,0x00BF4027,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5659;retail unwind map of the parent (state 26) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4032,,0x00BF4032,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5662;retail unwind map of the parent (state 27) names this address;model=claude-opus-5-6;host=vm
+uw_00bf403d,,0x00BF403D,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5664;retail unwind map of the parent (state 28) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4048,,0x00BF4048,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5666;retail unwind map of the parent (state 29) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4053,,0x00BF4053,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5668;retail unwind map of the parent (state 30) names this address;model=claude-opus-5-6;host=vm
+uw_00bf405e,,0x00BF405E,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5670;retail unwind map of the parent (state 31) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4069,,0x00BF4069,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5672;retail unwind map of the parent (state 32) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4074,,0x00BF4074,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5674;retail unwind map of the parent (state 33) names this address;model=claude-opus-5-6;host=vm
+uw_00bf407f,,0x00BF407F,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5676;retail unwind map of the parent (state 34) names this address;model=claude-opus-5-6;host=vm
+uw_00bf408a,,0x00BF408A,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5678;retail unwind map of the parent (state 35) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4095,,0x00BF4095,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5681;retail unwind map of the parent (state 36) names this address;model=claude-opus-5-6;host=vm
+uw_00bf40a0,,0x00BF40A0,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5683;retail unwind map of the parent (state 37) names this address;model=claude-opus-5-6;host=vm
+uw_00bf40ab,,0x00BF40AB,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5686;retail unwind map of the parent (state 38) names this address;model=claude-opus-5-6;host=vm
+uw_00bf40b6,,0x00BF40B6,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5689;retail unwind map of the parent (state 39) names this address;model=claude-opus-5-6;host=vm
+uw_00bf40c1,,0x00BF40C1,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5691;retail unwind map of the parent (state 40) names this address;model=claude-opus-5-6;host=vm
+uw_00bf40cc,,0x00BF40CC,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5693;retail unwind map of the parent (state 41) names this address;model=claude-opus-5-6;host=vm
+uw_00bf40d7,,0x00BF40D7,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5695;retail unwind map of the parent (state 42) names this address;model=claude-opus-5-6;host=vm
+uw_00bf40e2,,0x00BF40E2,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5697;retail unwind map of the parent (state 43) names this address;model=claude-opus-5-6;host=vm
+uw_00bf40ed,,0x00BF40ED,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5699;retail unwind map of the parent (state 44) names this address;model=claude-opus-5-6;host=vm
+uw_00bf40f8,,0x00BF40F8,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5701;retail unwind map of the parent (state 45) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4103,,0x00BF4103,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5703;retail unwind map of the parent (state 46) names this address;model=claude-opus-5-6;host=vm
+uw_00bf410e,,0x00BF410E,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5705;retail unwind map of the parent (state 47) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4119,,0x00BF4119,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5707;retail unwind map of the parent (state 48) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4124,,0x00BF4124,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5709;retail unwind map of the parent (state 49) names this address;model=claude-opus-5-6;host=vm
+uw_00bf412f,,0x00BF412F,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5715;retail unwind map of the parent (state 50) names this address;model=claude-opus-5-6;host=vm
+uw_00bf413a,,0x00BF413A,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5717;retail unwind map of the parent (state 51) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4145,,0x00BF4145,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5719;retail unwind map of the parent (state 52) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4150,,0x00BF4150,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5721;retail unwind map of the parent (state 53) names this address;model=claude-opus-5-6;host=vm
+uw_00bf416b,,0x00BF416B,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5727;retail unwind map of the parent (state 56) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4176,,0x00BF4176,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5729;retail unwind map of the parent (state 57) names this address;model=claude-opus-5-6;host=vm
+uw_00bf4181,,0x00BF4181,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5731;retail unwind map of the parent (state 58) names this address;model=claude-opus-5-6;host=vm
+uw_00bf41b4,,0x00BF41B4,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5739;retail unwind map of the parent (state 64) names this address;model=claude-opus-5-6;host=vm
+uw_00bf41c7,,0x00BF41C7,11,game/GameEngine/Source/Common/GameEngineInit.cpp,matched,gen-funclet;parent=?init@GameEngine@@UAEXHQAPAD@Z;object-symbol=$L5742;retail unwind map of the parent (state 66) names this address;model=claude-opus-5-6;host=vm
+uw_00c58850,,0x00C58850,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L1488;retail unwind map of the parent (state 0) names this address;model=claude-opus-5-6;host=vm
+uw_00c5885f,,0x00C5885F,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2093;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00c5886e,,0x00C5886E,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2350;retail unwind map of the parent (state 2) names this address;model=claude-opus-5-6;host=vm
+uw_00c5887d,,0x00C5887D,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2381;retail unwind map of the parent (state 3) names this address;model=claude-opus-5-6;host=vm
+uw_00c588a3,,0x00C588A3,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2755;retail unwind map of the parent (state 6) names this address;model=claude-opus-5-6;host=vm
+uw_00c588b2,,0x00C588B2,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2773;retail unwind map of the parent (state 7) names this address;model=claude-opus-5-6;host=vm
+uw_00c588c1,,0x00C588C1,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2791;retail unwind map of the parent (state 8) names this address;model=claude-opus-5-6;host=vm
+uw_00c588d0,,0x00C588D0,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2809;retail unwind map of the parent (state 9) names this address;model=claude-opus-5-6;host=vm
+uw_00c588df,,0x00C588DF,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2827;retail unwind map of the parent (state 10) names this address;model=claude-opus-5-6;host=vm
+uw_00c588ee,,0x00C588EE,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2845;retail unwind map of the parent (state 11) names this address;model=claude-opus-5-6;host=vm
+uw_00c588fd,,0x00C588FD,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2863;retail unwind map of the parent (state 12) names this address;model=claude-opus-5-6;host=vm
+uw_00c5890c,,0x00C5890C,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2881;retail unwind map of the parent (state 13) names this address;model=claude-opus-5-6;host=vm
+uw_00c5891b,,0x00C5891B,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2899;retail unwind map of the parent (state 14) names this address;model=claude-opus-5-6;host=vm
+uw_00c5892a,,0x00C5892A,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2917;retail unwind map of the parent (state 15) names this address;model=claude-opus-5-6;host=vm
+uw_00c58939,,0x00C58939,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2935;retail unwind map of the parent (state 16) names this address;model=claude-opus-5-6;host=vm
+uw_00c58948,,0x00C58948,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2953;retail unwind map of the parent (state 17) names this address;model=claude-opus-5-6;host=vm
+uw_00c58957,,0x00C58957,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2971;retail unwind map of the parent (state 18) names this address;model=claude-opus-5-6;host=vm
+uw_00c58966,,0x00C58966,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L2989;retail unwind map of the parent (state 19) names this address;model=claude-opus-5-6;host=vm
+uw_00c58975,,0x00C58975,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3007;retail unwind map of the parent (state 20) names this address;model=claude-opus-5-6;host=vm
+uw_00c58984,,0x00C58984,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3025;retail unwind map of the parent (state 21) names this address;model=claude-opus-5-6;host=vm
+uw_00c58993,,0x00C58993,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3043;retail unwind map of the parent (state 22) names this address;model=claude-opus-5-6;host=vm
+uw_00c589a2,,0x00C589A2,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3061;retail unwind map of the parent (state 23) names this address;model=claude-opus-5-6;host=vm
+uw_00c589b1,,0x00C589B1,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3079;retail unwind map of the parent (state 24) names this address;model=claude-opus-5-6;host=vm
+uw_00c589c0,,0x00C589C0,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3097;retail unwind map of the parent (state 25) names this address;model=claude-opus-5-6;host=vm
+uw_00c589cf,,0x00C589CF,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3115;retail unwind map of the parent (state 26) names this address;model=claude-opus-5-6;host=vm
+uw_00c589de,,0x00C589DE,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3133;retail unwind map of the parent (state 27) names this address;model=claude-opus-5-6;host=vm
+uw_00c589ed,,0x00C589ED,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3151;retail unwind map of the parent (state 28) names this address;model=claude-opus-5-6;host=vm
+uw_00c589fc,,0x00C589FC,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3169;retail unwind map of the parent (state 29) names this address;model=claude-opus-5-6;host=vm
+uw_00c58a0b,,0x00C58A0B,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3207;retail unwind map of the parent (state 30) names this address;model=claude-opus-5-6;host=vm
+uw_00c58a22,,0x00C58A22,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3246;retail unwind map of the parent (state 32) names this address;model=claude-opus-5-6;host=vm
+uw_00c58a31,,0x00C58A31,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3264;retail unwind map of the parent (state 33) names this address;model=claude-opus-5-6;host=vm
+uw_00c58a40,,0x00C58A40,15,game/Libraries/Source/EA/Apt/AptObjectMemberLookup008B0EE0.cpp,matched,gen-funclet;parent=?rva008B0EE0@@YAPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z;object-symbol=$L3282;retail unwind map of the parent (state 34) names this address;model=claude-opus-5-6;host=vm
+uw_00c5a158,,0x00C5A158,15,game/Libraries/Source/EA/Apt/AptGetVariable008CC940.cpp,matched,gen-funclet;parent=?createString@Rva008AE770Stack@@QAEPAVRva00899770@@PAXHPAVBfmeStrVKI@@HHH@Z;object-symbol=$L825;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00c587d0,,0x00C587D0,11,game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp,matched,gen-funclet;parent=?aptCopyRecord008B0B00@@YAPAXPAUOwner008B09A0@@H@Z;object-symbol=$L614;retail unwind map of the parent (state 0) names this address;model=claude-opus-5-6;host=vm
+uw_00c58810,,0x00C58810,11,game/Libraries/Source/EA/Apt/Rva008B0B00CopyRecord.cpp,matched,gen-funclet;parent=?aptCopyRecord008B0CF0@@YAPAXPAUOwner008B09A0@@H@Z;object-symbol=$L714;retail unwind map of the parent (state 0) names this address;model=claude-opus-5-6;host=vm
+uw_00c58aa0,,0x00C58AA0,15,game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp,matched,gen-funclet;parent=?lookup@PropertyLookup008B2F50@@QAEPAURva00899560Value@@PAVNativeProperties008B3C40@@PAUString008B3C40@@@Z;object-symbol=$L1210;retail unwind map of the parent (state 0) names this address;model=claude-opus-5-6;host=vm
+uw_00c58abe,,0x00C58ABE,15,game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp,matched,gen-funclet;parent=?lookup@PropertyLookup008B2F50@@QAEPAURva00899560Value@@PAVNativeProperties008B3C40@@PAUString008B3C40@@@Z;object-symbol=$L1236;retail unwind map of the parent (state 2) names this address;model=claude-opus-5-6;host=vm
+uw_00c58af3,,0x00C58AF3,15,game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp,matched,gen-funclet;parent=?lookup@PropertyLookup008B2F50@@QAEPAURva00899560Value@@PAVNativeProperties008B3C40@@PAUString008B3C40@@@Z;object-symbol=$L1215;retail unwind map of the parent (state 6) names this address;model=claude-opus-5-6;host=vm
+uw_00c58b11,,0x00C58B11,15,game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp,matched,gen-funclet;parent=?lookup@PropertyLookup008B2F50@@QAEPAURva00899560Value@@PAVNativeProperties008B3C40@@PAUString008B3C40@@@Z;object-symbol=$L1217;retail unwind map of the parent (state 8) names this address;model=claude-opus-5-6;host=vm
+uw_00c58b20,,0x00C58B20,15,game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp,matched,gen-funclet;parent=?lookup@PropertyLookup008B2F50@@QAEPAURva00899560Value@@PAVNativeProperties008B3C40@@PAUString008B3C40@@@Z;object-symbol=$L1218;retail unwind map of the parent (state 9) names this address;model=claude-opus-5-6;host=vm
+uw_00c58b4d,,0x00C58B4D,15,game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp,matched,gen-funclet;parent=?lookup@PropertyLookup008B2F50@@QAEPAURva00899560Value@@PAVNativeProperties008B3C40@@PAUString008B3C40@@@Z;object-symbol=$L1310;retail unwind map of the parent (state 12) names this address;model=claude-opus-5-6;host=vm
+uw_00c58b5c,,0x00C58B5C,15,game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp,matched,gen-funclet;parent=?lookup@PropertyLookup008B2F50@@QAEPAURva00899560Value@@PAVNativeProperties008B3C40@@PAUString008B3C40@@@Z;object-symbol=$L1422;retail unwind map of the parent (state 13) names this address;model=claude-opus-5-6;host=vm
+uw_00c58b89,,0x00C58B89,15,game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp,matched,gen-funclet;parent=?lookup@PropertyLookup008B2F50@@QAEPAURva00899560Value@@PAVNativeProperties008B3C40@@PAUString008B3C40@@@Z;object-symbol=$L1223;retail unwind map of the parent (state 16) names this address;model=claude-opus-5-6;host=vm
+uw_00c58b98,,0x00C58B98,15,game/Libraries/Source/EA/Apt/Rva008B2F50PropertyLookup.cpp,matched,gen-funclet;parent=?lookup@PropertyLookup008B2F50@@QAEPAURva00899560Value@@PAVNativeProperties008B3C40@@PAUString008B3C40@@@Z;object-symbol=$L1224;retail unwind map of the parent (state 17) names this address;model=claude-opus-5-6;host=vm
+uw_00c57308,,0x00C57308,15,game/Libraries/Source/Apt/AptLinkerLoad00896AF0.cpp,matched,gen-funclet;parent=?rva00896AF0@Rva00896AF0Tracker@@QAEXPAVRva8CD130String@@V2@@Z;object-symbol=$L1525;retail unwind map of the parent (state 5) names this address;model=claude-opus-5-6;host=vm
+uw_00c5a546,,0x00C5A546,15,game/Libraries/Source/Apt/Rva008D0080CreateObject.cpp,matched,gen-funclet;parent=?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z;object-symbol=$L2165;retail unwind map of the parent (state 3) names this address;model=claude-opus-5-6;host=vm
+uw_00c5a777,,0x00C5A777,15,game/Libraries/Source/Apt/AptCIHQueueClipEvents.cpp,matched,gen-funclet;parent=?bfmeEmit1281@BfmeNodeDX@@QAE_NHPAXH@Z;object-symbol=$L857;retail unwind map of the parent (state 2) names this address;model=claude-opus-5-6;host=vm
+uw_00c5a786,,0x00C5A786,15,game/Libraries/Source/Apt/AptCIHQueueClipEvents.cpp,matched,gen-funclet;parent=?bfmeEmit1281@BfmeNodeDX@@QAE_NHPAXH@Z;object-symbol=$L858;retail unwind map of the parent (state 3) names this address;model=claude-opus-5-6;host=vm
+uw_00c04810,,0x00C04810,34,game/GameEngine/Source/GameLogic/AI/AIFindClosestEnemy.cpp,matched,gen-funclet;parent=?findClosestEnemy@AI@@QAEPAVObject@@PBV2@MIPBVAttackPriorityInfo@@PAVPartitionFilter@@@Z;object-symbol=$L35706;retail unwind map of the parent (state 11) names this address;model=claude-opus-5-6;host=vm
+uw_00c06ca0,,0x00C06CA0,19,game/GameEngine/Source/GameLogic/Map/PolygonTriggerParse00190700.cpp,matched,gen-funclet;parent=?guard@Rva00190700Guard@@QAE_NPAX0@Z;object-symbol=$L1298;retail unwind map of the parent (state 2) names this address;model=claude-opus-5-6;host=vm
+uw_00c08eb1,,0x00C08EB1,25,game/GameEngine/Source/GameLogic/Object/DescribeObject.cpp,matched,gen-funclet;parent=?DescribeObject@@YA?AVAsciiString@@PBVObject@@@Z;object-symbol=$L2294;retail unwind map of the parent (state 2) names this address;model=claude-opus-5-6;host=vm
+uw_00c08eca,,0x00C08ECA,25,game/GameEngine/Source/GameLogic/Object/DescribeObject.cpp,matched,gen-funclet;parent=?DescribeObject@@YA?AVAsciiString@@PBVObject@@@Z;object-symbol=$L2298;retail unwind map of the parent (state 3) names this address;model=claude-opus-5-6;host=vm
+uw_00c09615,,0x00C09615,11,game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp,matched,gen-funclet;parent=??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;object-symbol=$L20383;retail unwind map of the parent (state 14) names this address;model=claude-opus-5-6;host=vm
+uw_00c09636,,0x00C09636,11,game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp,matched,gen-funclet;parent=??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;object-symbol=$L20386;retail unwind map of the parent (state 17) names this address;model=claude-opus-5-6;host=vm
+uw_00c09641,,0x00C09641,8,game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp,matched,gen-funclet;parent=??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;object-symbol=$L21030;retail unwind map of the parent (state 18) names this address;model=claude-opus-5-6;host=vm
+uw_00c09657,,0x00C09657,11,game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp,matched,gen-funclet;parent=??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;object-symbol=$L20389;retail unwind map of the parent (state 20) names this address;model=claude-opus-5-6;host=vm
+uw_00c09670,,0x00C09670,11,game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp,matched,gen-funclet;parent=??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;object-symbol=$L20392;retail unwind map of the parent (state 22) names this address;model=claude-opus-5-6;host=vm
+uw_00c0968b,,0x00C0968B,11,game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp,matched,gen-funclet;parent=??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;object-symbol=$L20395;retail unwind map of the parent (state 24) names this address;model=claude-opus-5-6;host=vm
+uw_00c096a6,,0x00C096A6,11,game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp,matched,gen-funclet;parent=??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;object-symbol=$L20398;retail unwind map of the parent (state 26) names this address;model=claude-opus-5-6;host=vm
+uw_00c096b1,,0x00C096B1,8,game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp,matched,gen-funclet;parent=??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;object-symbol=$L21471;retail unwind map of the parent (state 27) names this address;model=claude-opus-5-6;host=vm
+uw_00c096c9,,0x00C096C9,11,game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp,matched,gen-funclet;parent=??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;object-symbol=$L20401;retail unwind map of the parent (state 29) names this address;model=claude-opus-5-6;host=vm
+uw_00c09714,,0x00C09714,11,game/GameEngine/Source/GameLogic/Object/ObjectConstructor.cpp,matched,gen-funclet;parent=??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@W4ObjectStatusType@@@@PAVTeam@@W4ObjectID@@@Z;object-symbol=$L20414;retail unwind map of the parent (state 35) names this address;model=claude-opus-5-6;host=vm
+uw_00c09c8f,,0x00C09C8F,31,game/GameEngine/Source/GameLogic/Object/Rva001D88C0NuggetReallyCreate.cpp,matched,gen-funclet;parent=?rva001D88C0@GenericObjectCreationNugget@@QBE?AV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@PBUCoord3D@@PBVMatrix3D@@MPBVObject@@I@Z;object-symbol=$L20264;retail unwind map of the parent (state 0) names this address;model=claude-opus-5-6;host=vm
+uw_00c0d830,,0x00C0D830,8,game/GameEngine/Source/GameLogic/Object/Contain/BfmeRvaB7E0OwnerFinish.cpp,matched,gen-funclet;parent=?finish@BfmeRvaB7E0Owner@@QAEXPAVBfmeRvaB7E0Object@@_N@Z;object-symbol=$L6499;retail unwind map of the parent (state 0) names this address;model=claude-opus-5-6;host=vm
+uw_00c0d838,,0x00C0D838,8,game/GameEngine/Source/GameLogic/Object/Contain/BfmeRvaB7E0OwnerFinish.cpp,matched,gen-funclet;parent=?finish@BfmeRvaB7E0Owner@@QAEXPAVBfmeRvaB7E0Object@@_N@Z;object-symbol=$L6500;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00c0e091,,0x00C0E091,20,game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContainRva00247FD0.cpp,matched,gen-funclet;parent=?rva00247FD0@HordeContain@@UAEXAAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@Z;object-symbol=$L24704;retail unwind map of the parent (state 3) names this address;model=claude-opus-5-6;host=vm
+uw_00c10480,,0x00C10480,11,game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterfaceComputeAttackPath.cpp,matched,gen-funclet;parent=?computeAttackPathRva00275F30@AIUpdateInterface@@QAE_NPAVPathfindServicesInterface@@PBVObject@@PBUCoord3D@@@Z;object-symbol=$L2787;retail unwind map of the parent (state 0) names this address;model=claude-opus-5-6;host=vm
+uw_00c1879a,,0x00C1879A,25,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;parent=??1ScriptEngine@@UAE@XZ;object-symbol=$L10683;retail unwind map of the parent (state 3) names this address;model=claude-opus-5-6;host=vm
+uw_00c187b3,,0x00C187B3,27,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;parent=??1ScriptEngine@@UAE@XZ;object-symbol=$L10684;retail unwind map of the parent (state 4) names this address;model=claude-opus-5-6;host=vm
+uw_00c18814,,0x00C18814,27,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;parent=??1ScriptEngine@@UAE@XZ;object-symbol=$L10690;retail unwind map of the parent (state 10) names this address;model=claude-opus-5-6;host=vm
+uw_00c1884b,,0x00C1884B,24,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;parent=??1ScriptEngine@@UAE@XZ;object-symbol=$L10693;retail unwind map of the parent (state 13) names this address;model=claude-opus-5-6;host=vm
+uw_00c188a9,,0x00C188A9,24,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;parent=??1ScriptEngine@@UAE@XZ;object-symbol=$L10699;retail unwind map of the parent (state 19) names this address;model=claude-opus-5-6;host=vm
+uw_00c188c1,,0x00C188C1,24,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;parent=??1ScriptEngine@@UAE@XZ;object-symbol=$L10700;retail unwind map of the parent (state 20) names this address;model=claude-opus-5-6;host=vm
+uw_00c188d9,,0x00C188D9,24,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;parent=??1ScriptEngine@@UAE@XZ;object-symbol=$L10701;retail unwind map of the parent (state 21) names this address;model=claude-opus-5-6;host=vm
+uw_00c188f1,,0x00C188F1,24,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;parent=??1ScriptEngine@@UAE@XZ;object-symbol=$L10702;retail unwind map of the parent (state 22) names this address;model=claude-opus-5-6;host=vm
+uw_00c18909,,0x00C18909,24,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDtor.cpp,matched,gen-funclet;parent=??1ScriptEngine@@UAE@XZ;object-symbol=$L10703;retail unwind map of the parent (state 23) names this address;model=claude-opus-5-6;host=vm
+uw_00c18adf,,0x00C18ADF,17,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDoXfer.cpp,matched,gen-funclet;parent=?DoXfer@ScriptEngine@@MAEXAAVXfer@@@Z;object-symbol=$L21840;retail unwind map of the parent (state 16) names this address;model=claude-opus-5-6;host=vm
+uw_00c18af0,,0x00C18AF0,17,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDoXfer.cpp,matched,gen-funclet;parent=?DoXfer@ScriptEngine@@MAEXAAVXfer@@@Z;object-symbol=$L21915;retail unwind map of the parent (state 17) names this address;model=claude-opus-5-6;host=vm
+uw_00c18b01,,0x00C18B01,20,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDoXfer.cpp,matched,gen-funclet;parent=?DoXfer@ScriptEngine@@MAEXAAVXfer@@@Z;object-symbol=$L21965;retail unwind map of the parent (state 18) names this address;model=claude-opus-5-6;host=vm
+uw_00c18b1d,,0x00C18B1D,17,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDoXfer.cpp,matched,gen-funclet;parent=?DoXfer@ScriptEngine@@MAEXAAVXfer@@@Z;object-symbol=$L22651;retail unwind map of the parent (state 22) names this address;model=claude-opus-5-6;host=vm
+uw_00c1c939,,0x00C1C939,31,game/GameEngine/Source/GameLogic/System/GameLogicLogicMessageDispatcher.cpp,matched,gen-funclet;parent=?logicMessageDispatcher@GameLogic@@QAEXPAVGameMessage@@PAX@Z;object-symbol=$L109101;retail unwind map of the parent (state 22) names this address;model=claude-opus-5-6;host=vm
+uw_00c1c958,,0x00C1C958,31,game/GameEngine/Source/GameLogic/System/GameLogicLogicMessageDispatcher.cpp,matched,gen-funclet;parent=?logicMessageDispatcher@GameLogic@@QAEXPAVGameMessage@@PAX@Z;object-symbol=$L109103;retail unwind map of the parent (state 23) names this address;model=claude-opus-5-6;host=vm
+uw_00c1f8b9,,0x00C1F8B9,31,game/GameEngine/Source/GameLogic/LargeGroupAudio/Rva003D1A60SoundUpdate.cpp,matched,gen-funclet;parent=?processRva003D1A60@Rva003D2E00ElementCall@@QAEXXZ;object-symbol=$L8435;retail unwind map of the parent (state 2) names this address;model=claude-opus-5-6;host=vm
+uw_00c1fd60,,0x00C1FD60,11,game/GameEngine/Source/GameLogic/Pathfinder/PathfinderRva003E17A0.cpp,matched,gen-funclet;parent=?rva003E17A0@Pathfinder@@QAEPAVPath@@PAVObject@@PBUCoord3D@@@Z;object-symbol=$L1313;retail unwind map of the parent (state 0) names this address;model=claude-opus-5-6;host=vm
+uw_00c3e7d7,,0x00C3E7D7,24,game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldManagerConstructor.cpp,matched,gen-funclet;parent=??0LivingWorldManager@@QAE@XZ;object-symbol=$L14012;retail unwind map of the parent (state 5) names this address;model=claude-opus-5-6;host=vm
+uw_00c5a960,,0x00C5A960,25,game/GameEngine/Source/GameLogic/Object/PartitionDataDoSmallFill008F8520.cpp,matched,gen-funclet;parent=?DoSmallFill@PartitionData@@AAE_NMMM@Z;object-symbol=$L1146;retail unwind map of the parent (state 0) names this address;model=claude-opus-5-6;host=vm
+uw_00c5a979,,0x00C5A979,25,game/GameEngine/Source/GameLogic/Object/PartitionDataDoSmallFill008F8520.cpp,matched,gen-funclet;parent=?DoSmallFill@PartitionData@@AAE_NMMM@Z;object-symbol=$L1148;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00bf2738,,0x00BF2738,11,game/Main/WinMain.cpp,matched,gen-funclet;parent=_WinMain@16;object-symbol=$L91676;retail unwind map of the parent (state 2) names this address;model=claude-opus-5-6;host=vm
+uw_00bf2743,,0x00BF2743,11,game/Main/WinMain.cpp,matched,gen-funclet;parent=_WinMain@16;object-symbol=$L91677;retail unwind map of the parent (state 3) names this address;model=claude-opus-5-6;host=vm
+uw_00bf274e,,0x00BF274E,11,game/Main/WinMain.cpp,matched,gen-funclet;parent=_WinMain@16;object-symbol=$L91678;retail unwind map of the parent (state 4) names this address;model=claude-opus-5-6;host=vm
+uw_00bf2759,,0x00BF2759,11,game/Main/WinMain.cpp,matched,gen-funclet;parent=_WinMain@16;object-symbol=$L91531;retail unwind map of the parent (state 5) names this address;model=claude-opus-5-6;host=vm
+uw_00bf276c,,0x00BF276C,8,game/Main/WinMain.cpp,matched,gen-funclet;parent=_WinMain@16;object-symbol=$L91533;retail unwind map of the parent (state 7) names this address;model=claude-opus-5-6;host=vm
+uw_00c20b7b,,0x00C20B7B,22,game/GameEngine/Source/GameClient/Drawable_createEmbeddedPortals.cpp,matched,gen-funclet;parent=?createEmbeddedPortals@Drawable@@QAEXXZ;object-symbol=$L5562;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00c22158,,0x00C22158,17,game/GameEngine/Source/GameClient/GUI/Rva00435A40SubtitleWordWrap.cpp,matched,gen-funclet;parent=?publish@Rva00435A40Sink@@QAEXABV?$StringBase@G@@I@Z;object-symbol=$L6038;retail unwind map of the parent (state 3) names this address;model=claude-opus-5-6;host=vm
+uw_00c30733,,0x00C30733,17,game/GameEngine/Source/GameClient/GUI/SkirmishScreenStateFillMapList.cpp,matched,gen-funclet;parent=?rva0052A2E0@SkirmishScreenState@@QAEXH@Z;object-symbol=$L8068;retail unwind map of the parent (state 8) names this address;model=claude-opus-5-6;host=vm
+uw_00c30dbc,,0x00C30DBC,23,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/OnlineChatRefreshPlayerList.cpp,matched,gen-funclet;parent=?Rva005337E0@BfmeAptScreenOnlineChat@@QAEXXZ;object-symbol=$L11808;retail unwind map of the parent (state 4) names this address;model=claude-opus-5-6;host=vm
+uw_00c30e80,,0x00C30E80,17,game/GameEngine/Source/GameClient/GUI/BfmeAptScreenOnlineChatRefreshIgnores.cpp,matched,gen-funclet;parent=?Rva00534380@BfmeAptScreenOnlineChat@@QAEXXZ;object-symbol=$L13748;retail unwind map of the parent (state 6) names this address;model=claude-opus-5-6;host=vm
+uw_00c355e9,,0x00C355E9,23,game/GameEngine/Source/GameClient/GUI/Rva56E070PrepareFinish.cpp,matched,gen-funclet;parent=?prepareFinish@Rva56E070StateOwner@@QAEXXZ;object-symbol=$L8746;retail unwind map of the parent (state 11) names this address;model=claude-opus-5-6;host=vm
+uw_00c35663,,0x00C35663,34,game/GameEngine/Source/GameClient/GUI/Rva56E070PrepareFinish.cpp,matched,gen-funclet;parent=?prepareFinish@Rva56E070StateOwner@@QAEXXZ;object-symbol=$L8182;retail unwind map of the parent (state 21) names this address;model=claude-opus-5-6;host=vm
+uw_00c37efb,,0x00C37EFB,24,game/GameEngine/Source/GameClient/GUI/Palantir/Rva00597FC0ClientConstructor.cpp,matched,gen-funclet;parent=??0Rva00597FC0Client@@QAE@XZ;object-symbol=$L7722;retail unwind map of the parent (state 11) names this address;model=claude-opus-5-6;host=vm
+uw_00c3dc08,,0x00C3DC08,11,game/GameEngine/Source/GameClient/LivingWorldArmyVisualRva0060ACB0.cpp,matched,gen-funclet;parent=?create@Rva0060ACB0@@QAEPAVRva0060ACB0Object@@ABVAsciiString@@MMPAVRva0060ACB0Record@@H_N@Z;object-symbol=$L2702;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00c43f90,,0x00C43F90,11,game/GameEngine/Source/GameNetwork/native_connection_timing.cpp,matched,gen-funclet;parent=?ackCommand@BFMEConnectionManager@@QAEXPAVNetCommandRef@@PAUNetPacketAddress@@@Z;object-symbol=$L8381;retail unwind map of the parent (state 0) names this address;model=claude-opus-5-6;host=vm
+uw_00c43f9b,,0x00C43F9B,11,game/GameEngine/Source/GameNetwork/native_connection_timing.cpp,matched,gen-funclet;parent=?ackCommand@BFMEConnectionManager@@QAEXPAVNetCommandRef@@PAUNetPacketAddress@@@Z;object-symbol=$L8382;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00c46e56,,0x00C46E56,22,game/GameEngine/Source/GameNetwork/ByteBufferToGameInfo.cpp,matched,gen-funclet;parent=?ByteBufferToGameInfo@@YA_NPAVGameInfo@@PBEI@Z;object-symbol=$L1536;retail unwind map of the parent (state 2) names this address;model=claude-opus-5-6;host=vm
+uw_00bfc2fe,,0x00BFC2FE,8,game/GameEngine/Source/Common/RTS/UnitRevivalTrackerRevive000FAB10.cpp,matched,gen-funclet;parent=?revive000FAB10@Rva000FAB10Tracker@@QAEPAVObject@@HPBUCoord3D@@@Z;object-symbol=$L16515;retail unwind map of the parent (state 5) names this address;model=claude-opus-5-6;host=vm
+uw_00bfe008,,0x00BFE008,11,game/GameEngine/Source/Common/System/SaveGame/GameStateMapDoXfer.cpp,matched,gen-funclet;parent=?DoXfer@GameStateMap@@UAEXAAVXfer@@@Z;object-symbol=$L1809;retail unwind map of the parent (state 9) names this address;model=claude-opus-5-6;host=vm
+uw_00c48778,,0x00C48778,11,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006AEF20.cpp,matched,gen-funclet;parent=?rva006AEF20@MilesAudioManager@@QAEXPAVXfer@@PAVPlayingAudioRef@@PAUXferVersion@@@Z;object-symbol=$L9776;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00c49088,,0x00C49088,25,game/GameEngineDevice/Source/MilesAudioDevice/BufferedStreamFill006B5A80.cpp,matched,gen-funclet;parent=?transferBytesToPlayBuffer@MilesAudioManager@@QAEXPAUStreamSlot006B7E70@@I@Z;object-symbol=$L4915;retail unwind map of the parent (state 7) names this address;model=claude-opus-5-6;host=vm
+uw_00c490a1,,0x00C490A1,25,game/GameEngineDevice/Source/MilesAudioDevice/BufferedStreamFill006B5A80.cpp,matched,gen-funclet;parent=?transferBytesToPlayBuffer@MilesAudioManager@@QAEXPAUStreamSlot006B7E70@@I@Z;object-symbol=$L4918;retail unwind map of the parent (state 8) names this address;model=claude-opus-5-6;host=vm
+uw_00c49296,,0x00C49296,25,game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerPlayAudioEvent.cpp,matched,gen-funclet;parent=?rva006B8A60@MilesAudioManager@@QAEXPAUAudioRequest@@H@Z;object-symbol=$L12799;retail unwind map of the parent (state 4) names this address;model=claude-opus-5-6;host=vm
+uw_00c4b9b8,,0x00C4B9B8,17,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayGatherAnimationDebuggingInfo.cpp,matched,gen-funclet;parent=?gatherAnimationDebuggingInfo@W3DDisplay@@IAEXXZ;object-symbol=$L20082;retail unwind map of the parent (state 9) names this address;model=claude-opus-5-6;host=vm
+uw_00c4e8a0,,0x00C4E8A0,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DHordeModelDrawRva00755F70.cpp,matched,gen-funclet;parent=?rva00755F70@W3DHordeModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z;object-symbol=$L11404;retail unwind map of the parent (state 0) names this address;model=claude-opus-5-6;host=vm
+uw_00c4e8c2,,0x00C4E8C2,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DHordeModelDrawRva00755F70.cpp,matched,gen-funclet;parent=?rva00755F70@W3DHordeModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z;object-symbol=$L11410;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00c4e8e4,,0x00C4E8E4,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DHordeModelDrawRva00755F70.cpp,matched,gen-funclet;parent=?rva00755F70@W3DHordeModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z;object-symbol=$L11412;retail unwind map of the parent (state 2) names this address;model=claude-opus-5-6;host=vm
+uw_00c4f37b,,0x00C4F37B,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva007739F0ModelVariant.cpp,matched,gen-funclet;parent=?validateCachedBones@Rva0076DCC0Owner@@QAEXPAVBoneRenderObjView@@MPAUBoneCacheState@@H@Z;object-symbol=$L28292;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00c4f39d,,0x00C4F39D,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva007739F0ModelVariant.cpp,matched,gen-funclet;parent=?validateCachedBones@Rva0076DCC0Owner@@QAEXPAVBoneRenderObjView@@MPAUBoneCacheState@@H@Z;object-symbol=$L28295;retail unwind map of the parent (state 2) names this address;model=claude-opus-5-6;host=vm
+uw_00c4f3bf,,0x00C4F3BF,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva007739F0ModelVariant.cpp,matched,gen-funclet;parent=?validateCachedBones@Rva0076DCC0Owner@@QAEXPAVBoneRenderObjView@@MPAUBoneCacheState@@H@Z;object-symbol=$L28298;retail unwind map of the parent (state 3) names this address;model=claude-opus-5-6;host=vm
+uw_00c5002b,,0x00C5002B,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawRva00778590.cpp,matched,gen-funclet;parent=?rva00778590@W3DModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z;object-symbol=$L20751;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00c5028b,,0x00C5028B,24,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawDestructor.cpp,matched,gen-funclet;parent=??1W3DModelDraw@@MAE@XZ;object-symbol=$L1652;retail unwind map of the parent (state 8) names this address;model=claude-opus-5-6;host=vm
+uw_00c50305,,0x00C50305,24,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawDestructor.cpp,matched,gen-funclet;parent=??1W3DModelDraw@@MAE@XZ;object-symbol=$L1660;retail unwind map of the parent (state 16) names this address;model=claude-opus-5-6;host=vm
+uw_00c5544b,,0x00C5544B,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z;object-symbol=$L16345;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00c5546a,,0x00C5546A,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z;object-symbol=$L16347;retail unwind map of the parent (state 2) names this address;model=claude-opus-5-6;host=vm
+uw_00c55491,,0x00C55491,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z;object-symbol=$L16352;retail unwind map of the parent (state 6) names this address;model=claude-opus-5-6;host=vm
+uw_00c554b0,,0x00C554B0,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z;object-symbol=$L16354;retail unwind map of the parent (state 7) names this address;model=claude-opus-5-6;host=vm
+uw_00c554e2,,0x00C554E2,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z;object-symbol=$L16360;retail unwind map of the parent (state 12) names this address;model=claude-opus-5-6;host=vm
+uw_00c55501,,0x00C55501,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z;object-symbol=$L16362;retail unwind map of the parent (state 13) names this address;model=claude-opus-5-6;host=vm
+uw_00c55528,,0x00C55528,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z;object-symbol=$L16367;retail unwind map of the parent (state 17) names this address;model=claude-opus-5-6;host=vm
+uw_00c55547,,0x00C55547,33,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z;object-symbol=$L16369;retail unwind map of the parent (state 18) names this address;model=claude-opus-5-6;host=vm
+uw_00c5558b,,0x00C5558B,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_wide_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@@Z;object-symbol=$L16730;retail unwind map of the parent (state 1) names this address;model=claude-opus-5-6;host=vm
+uw_00c555aa,,0x00C555AA,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_wide_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@@Z;object-symbol=$L16732;retail unwind map of the parent (state 2) names this address;model=claude-opus-5-6;host=vm
+uw_00c555d4,,0x00C555D4,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_wide_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@@Z;object-symbol=$L16737;retail unwind map of the parent (state 6) names this address;model=claude-opus-5-6;host=vm
+uw_00c555f3,,0x00C555F3,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_wide_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@@Z;object-symbol=$L16739;retail unwind map of the parent (state 7) names this address;model=claude-opus-5-6;host=vm
+uw_00c55625,,0x00C55625,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_wide_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@@Z;object-symbol=$L16745;retail unwind map of the parent (state 12) names this address;model=claude-opus-5-6;host=vm
+uw_00c55644,,0x00C55644,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_wide_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@@Z;object-symbol=$L16747;retail unwind map of the parent (state 13) names this address;model=claude-opus-5-6;host=vm
+uw_00c5566b,,0x00C5566B,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_wide_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@@Z;object-symbol=$L16752;retail unwind map of the parent (state 17) names this address;model=claude-opus-5-6;host=vm
+uw_00c5568a,,0x00C5568A,33,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_wide_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@@Z;object-symbol=$L16754;retail unwind map of the parent (state 18) names this address;model=claude-opus-5-6;host=vm
