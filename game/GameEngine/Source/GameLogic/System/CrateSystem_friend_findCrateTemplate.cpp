@@ -159,7 +159,7 @@ const CrateTemplate *CrateSystem::findCrateTemplate(AsciiString name) const
 {
 	// search weapon list for name
 	for (Int i = 0; i < m_crateTemplateVector.size(); i++)
-		if(m_crateTemplateVector[i]->getName() == name) {
+		if(m_crateTemplateVector[i]->getName().compare(name) == 0) {
 			CrateTemplateOverride overridable(m_crateTemplateVector[i]);
 			return overridable;
 		}
@@ -170,7 +170,7 @@ CrateTemplate *CrateSystem::friend_findCrateTemplate(AsciiString name)
 {
 	// search weapon list for name
 	for (Int i = 0; i < m_crateTemplateVector.size(); i++)
-		if(m_crateTemplateVector[i]->getName() == name) {
+		if(m_crateTemplateVector[i]->getName().compare(name) == 0) {
 			CrateTemplateOverride overridable(m_crateTemplateVector[i]);
 			return (CrateTemplate *)(const CrateTemplate *)overridable;
 		}
