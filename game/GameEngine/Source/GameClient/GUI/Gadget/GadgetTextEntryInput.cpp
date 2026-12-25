@@ -17,6 +17,12 @@ class GameWindow;
 #include "ascii_string.h"
 #include "unicode_string.h"
 
+// Both getText temporaries release their wide buffers directly at 0x008881D0.
+inline UnicodeString::~UnicodeString()
+{
+    ((StringBase<wchar_t> *)this)->releaseBuffer();
+}
+
 typedef unsigned short WideChar;
 typedef UnsignedInt WindowMsgData;
 
