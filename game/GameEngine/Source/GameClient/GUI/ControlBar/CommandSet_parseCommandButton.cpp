@@ -44,10 +44,48 @@ public:
 
 extern ControlBar *TheControlBar;
 
+typedef void (*INIFieldParseProc)( INI *ini, void *instance, void *store, const void *userData );
+
+struct FieldParse
+{
+	const char *token;
+	INIFieldParseProc parse;
+	const void *userData;
+	Int offset;
+};
+
 class CommandSet
 {
 public:
 	static void parseCommandButton( INI *ini, void *instance, void *store, const void *userData );
+	static const FieldParse m_commandSetFieldParseTable[];
+};
+
+// Retail VA 0x010FB5E0, read by INI::parseCommandSetDefinition (0x004A2150).
+// BFME has twenty button slots, Zero Hour eighteen. m_command is at +0x10.
+const FieldParse CommandSet::m_commandSetFieldParseTable[] =
+{
+	{ "1",	CommandSet::parseCommandButton, (const void *)0,	0x10 },
+	{ "2",	CommandSet::parseCommandButton, (const void *)1,	0x10 },
+	{ "3",	CommandSet::parseCommandButton, (const void *)2,	0x10 },
+	{ "4",	CommandSet::parseCommandButton, (const void *)3,	0x10 },
+	{ "5",	CommandSet::parseCommandButton, (const void *)4,	0x10 },
+	{ "6",	CommandSet::parseCommandButton, (const void *)5,	0x10 },
+	{ "7",	CommandSet::parseCommandButton, (const void *)6,	0x10 },
+	{ "8",	CommandSet::parseCommandButton, (const void *)7,	0x10 },
+	{ "9",	CommandSet::parseCommandButton, (const void *)8,	0x10 },
+	{ "10",	CommandSet::parseCommandButton, (const void *)9,	0x10 },
+	{ "11",	CommandSet::parseCommandButton, (const void *)10,	0x10 },
+	{ "12",	CommandSet::parseCommandButton, (const void *)11,	0x10 },
+	{ "13",	CommandSet::parseCommandButton, (const void *)12,	0x10 },
+	{ "14",	CommandSet::parseCommandButton, (const void *)13,	0x10 },
+	{ "15",	CommandSet::parseCommandButton, (const void *)14,	0x10 },
+	{ "16",	CommandSet::parseCommandButton, (const void *)15,	0x10 },
+	{ "17",	CommandSet::parseCommandButton, (const void *)16,	0x10 },
+	{ "18",	CommandSet::parseCommandButton, (const void *)17,	0x10 },
+	{ "19",	CommandSet::parseCommandButton, (const void *)18,	0x10 },
+	{ "20",	CommandSet::parseCommandButton, (const void *)19,	0x10 },
+	{ 0, 0, 0, 0 }
 };
 
 // ?parseCommandButton@CommandSet@@SAXPAVINI@@PAX1PBX@Z
