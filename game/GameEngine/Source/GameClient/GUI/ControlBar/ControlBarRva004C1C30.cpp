@@ -73,6 +73,7 @@ class GameWindow;
 class CommandButton;
 enum ScienceType { SCIENCE_INVALID = -1 };
 typedef std::vector<ScienceType> Rva004C1C30Vector;
+class CountermeasuresBehaviorInterface;
 class StructureCompletionInterface {
 public:
     virtual void slot00();
@@ -297,7 +298,8 @@ extern NameKeyGenerator *TheNameKeyGenerator;
 class Object {
 public:
     Player *getControllingPlayer() const;
-    StructureCompletionInterface *getStructureCompletionInterface();
+    // 0x001BF670; the interface it returns is viewed as StructureCompletionInterface here.
+    const CountermeasuresBehaviorInterface *getCountermeasuresBehaviorInterface() const;
     bool isFactionStructure() const;
     ProductionUpdateInterface *getProductionUpdateInterface();
     bool hasUpgrade(const UpgradeTemplate *) const;
@@ -480,7 +482,7 @@ void Rva004C1B60Adapter::rva004C1C30(UnicodeString &title, UnicodeString &cost, 
 
 		if (m_data->getCommandType() == 0x31 && obj)
 		{
-			StructureCompletionInterface *production = obj->getStructureCompletionInterface();
+			StructureCompletionInterface *production = (StructureCompletionInterface *)obj->getCountermeasuresBehaviorInterface();
 			if (production)
 			{
 				float costValue = production->slot2C(player);

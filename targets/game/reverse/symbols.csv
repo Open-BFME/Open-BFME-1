@@ -84742,7 +84742,6 @@ name,address,notes
 ?getString@Rva007E8810Message@@QAE_NPBDPADH@Z,0x007E8A80,V2 lane: FESL message lookup string field by key into a sized buffer
 ?getStringFromRegistry@@YA_NPAXVAsciiString@@1AAV1@@Z,0x00108E80,registry string primitive via thunk 0x288D
 ?getStringFromRegistry@@YA_NPAXVUnicodeString@@1AAV1@@Z,0x00109030,Unicode registry primitive via thunk 0x45345
-?getStructureCompletionInterface@Object@@QAEPAVStructureCompletionInterface@@XZ,0x000351D9,Open-BFME5 retail unidentified structure interface getter thunk
 ?getSurfaceLevel@W3DRadarResetTexture@@QAE?AVW3DRadarResetSurface@@I@Z,0x0090DDC0,W3DRadar value-surface level accessor called by the zero-level wrapper
 ?getSurfaceLevel@W3DRadarResetTexture@@QAE?AVW3DRadarResetSurface@@XZ,0x0090E670,W3DRadar reset BFME value-surface accessor
 ?getTailEAN@BfmeLexEAN@@QAEPADXZ,0x000262BA,REL32 pin from rva002EC770ParseToken 0x002EC770 (ILT to the 0x0035EF40 accessor)

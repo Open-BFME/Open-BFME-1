@@ -311,6 +311,7 @@ public:
 	virtual Bool queueCreateUnit(const ThingTemplate *unitType, int productionIndex, int productionID);
 };
 
+class CountermeasuresBehaviorInterface;
 class StructureCompletionInterface
 {
 public:
@@ -454,7 +455,8 @@ public:
 	Bool hasUpgrade(const UpgradeTemplate *upgrade) const;
 	Bool affectedByUpgrade(const UpgradeTemplate *upgrade) const;
 	ProductionUpdateInterface *getProductionUpdateInterface();
-	StructureCompletionInterface *getStructureCompletionInterface();
+	// 0x001BF670; the interface it returns is viewed as StructureCompletionInterface here.
+	const CountermeasuresBehaviorInterface *getCountermeasuresBehaviorInterface() const;
 	Player *getControllingPlayer() const;
 	unsigned int getID() const { return m_id; }
 	__forceinline Weapon *getCurrentWeapon(int *slot) const
@@ -675,7 +677,7 @@ void Object::doCommandButton(const CommandButton *commandButton, CommandSourceTy
 
 		case 49:
 		{
-			StructureCompletionInterface *completion = getStructureCompletionInterface();
+			StructureCompletionInterface *completion = (StructureCompletionInterface *)getCountermeasuresBehaviorInterface();
 			if (completion && completion->slot1C() && completion->slot18(getControllingPlayer()))
 				completion->slot10(0);
 			break;

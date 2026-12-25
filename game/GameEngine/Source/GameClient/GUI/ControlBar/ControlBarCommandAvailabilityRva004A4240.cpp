@@ -294,6 +294,7 @@ public:
 	virtual Bool v0c();
 };
 
+class CountermeasuresBehaviorInterface;
 class StructureCompletionInterface
 {
 public:
@@ -408,7 +409,8 @@ public:
 	Bool affectedByUpgrade(const UpgradeTemplate *upgrade) const;
 	ProductionUpdateInterface *getProductionUpdateInterface();
 	ProjectileUpdateInterface *getProjectileUpdateInterface() const;
-	StructureCompletionInterface *getStructureCompletionInterface();
+	// 0x001BF670; the interface it returns is viewed as StructureCompletionInterface here.
+	const CountermeasuresBehaviorInterface *getCountermeasuresBehaviorInterface() const;
 	Bool isKindOf(Int kindOf) const { return ((const BFMEActionThing *)this)->isKindOf(kindOf); }
 	Module *findModule(NameKeyType key) const;
 	SpecialPowerModuleInterface *getSpecialPowerModule(const SpecialPowerTemplate *power) const;
@@ -776,7 +778,7 @@ Int BfmeRva004A4240CommandAvailabilityView::call(const CommandButton *command, G
 
 		case 0x31:
 		{
-			StructureCompletionInterface *sci = obj->getStructureCompletionInterface();
+			StructureCompletionInterface *sci = (StructureCompletionInterface *)obj->getCountermeasuresBehaviorInterface();
 			if (sci == 0)
 				return COMMAND_HIDDEN;
 			if (sci->v1c())

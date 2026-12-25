@@ -147,6 +147,7 @@ public:
 	Pathfinder *PathfinderInstance;
 };
 
+class CountermeasuresBehaviorInterface;
 class StructureCompletionInterface
 {
 public:
@@ -161,7 +162,8 @@ class Object
 {
 public:
 	void friend_adjustPowerForPlayer(bool);
-	StructureCompletionInterface *getStructureCompletionInterface();
+	// 0x001BF670; the interface it returns is viewed as StructureCompletionInterface here.
+	const CountermeasuresBehaviorInterface *getCountermeasuresBehaviorInterface() const;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ControlBar.h
@@ -234,8 +236,8 @@ void Player::onStructureConstructionComplete(Object *builder, Object *structure,
 		TheControlBar->UIDirty = true;
 	}
 
-	if (structure->getStructureCompletionInterface() != 0) {
-		structure->getStructureCompletionInterface()->onConstructionComplete(builder);
+	if (structure->getCountermeasuresBehaviorInterface() != 0) {
+		((StructureCompletionInterface *)structure->getCountermeasuresBehaviorInterface())->onConstructionComplete(builder);
 	}
 }
 
