@@ -242,8 +242,10 @@ name,address,notes
 ??_EBfmeAptScreenOnlineShell@@UAEPAXI@Z,0x00032B55,weak alias of the scalar deleting dtor ??_G at this address; target of the adjustor thunk at 0x0055CCD0
 ??_EGameLogic@@W7AEPAXI@Z,0x00040697,ILT thunk in slot 0 of GameLogic Snapshot vtable 0x010EB560; jmp reaches adjustor 0x0038F4A0 (sub ecx 8) into ??_GGameLogic 0x00390A20; ilt_oracle CONFIRMED p 9.13e-04
 ??_ENamedPivotMapClass@@UAEPAXI@Z,0x00974EF0,weak alias of the scalar deleting dtor ??_G at this address; target of the adjustor thunk at 0x00974ED0
+??_EScriptEngine@@W7AEPAXI@Z,0x00017D87,ILT thunk in slot 0 of ScriptEngine Snapshot vtable 0x010E7A18; jmp reaches adjustor 0x00348420; ilt_oracle CONFIRMED p 3.91e-04
 ?GetSnapshotName@GameLogic@@MAEPBDXZ,0x0001D7E6,ILT thunk in slot 2 of GameLogic Snapshot vtable 0x010EB560; jmp reaches 0x0038F490 which returns the literal GameLogic; ilt_oracle CONFIRMED p 1.30e-04
 ?LoadPostProcess@GameLogic@@MAEXXZ,0x0001848A,ILT thunk in slot 1 of GameLogic Snapshot vtable 0x010EB560; jmp reaches 0x0038E6F0; ilt_oracle CONFIRMED p 3.91e-04 and contradicts the lower-case spelling
+?LoadPostProcess@ScriptEngine@@MAEXXZ,0x00012E36,ILT thunk in slot 1 of ScriptEngine Snapshot vtable 0x010E7A18; jmp reaches 0x0033C9E0; ilt_oracle CONFIRMED p 5.87e-04
 ?_M_advance@?$_Deque_iterator_base@PAVRva009EF0D0Element@@@_STL@@QAEXH@Z,0x009ED4A0,folded with the int deque iterator; called at 0x009F0234 in 0x009EFF50
 ?_M_deallocate_block@?$_String_base@GV?$allocator@G@_STL@@@_STL@@QAEXXZ,0x004D4B90,ILT confirmed exact; complete 43-byte body releases the wide block through delete above 128 bytes else node deallocate
 ?b_000ca940@@YAXXZ,0x000CA940,gen-thunk body

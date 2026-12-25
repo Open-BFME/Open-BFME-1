@@ -1,4 +1,4 @@
-// Sixteen 13-byte __thiscall members that hand one direct call the address of a
+// Fifteen 13-byte __thiscall members that hand one direct call the address of a
 // single-byte local and discard it.
 //
 //     push ecx / lea eax,[esp+3] / push eax / call <REL32> / pop ecx / ret
@@ -14,7 +14,7 @@
 // ecx unchanged, so the callee is a __thiscall member of this class or of a
 // base of it, taking that pointer.
 //
-// THE ONLY AXIS IS THE REL32 TARGET: sixteen members, sixteen distinct callees.
+// THE ONLY AXIS IS THE REL32 TARGET: fifteen members, fifteen distinct callees.
 //
 // IDENTITY IS NOT RECOVERED.  Names are address-derived; callee pins are
 // additive and address-derived.
@@ -45,7 +45,6 @@ BFME_BYTE_OUT_CALLEE( 000FD720 )
 BFME_BYTE_OUT_CALLEE( 00110D40 )
 BFME_BYTE_OUT_CALLEE( 00127440 )
 BFME_BYTE_OUT_CALLEE( 00201170 )
-BFME_BYTE_OUT_CALLEE( 00343C70 )
 BFME_BYTE_OUT_CALLEE( 0037E8F0 )
 BFME_BYTE_OUT_CALLEE( 00387F90 )
 BFME_BYTE_OUT_CALLEE( 004ADA00 )
@@ -79,7 +78,6 @@ BFME_BYTE_OUT_FORWARDER( Rva00127AB0ByteOutForwarder, Gen00127440 )
 BFME_BYTE_OUT_FORWARDER( Rva001964C0ByteOutForwarder, Gen000657E0 )
 BFME_BYTE_OUT_FORWARDER( Rva002085E0ByteOutForwarder, Gen00201170 )
 BFME_BYTE_OUT_FORWARDER( Rva0033D8A0ByteOutForwarder, Gen000BB6A0 )
-BFME_BYTE_OUT_FORWARDER( Rva00344B10ByteOutForwarder, Gen00343C70 )
 BFME_BYTE_OUT_FORWARDER( Rva0037EDA0ByteOutForwarder, Gen0037E8F0 )
 BFME_BYTE_OUT_FORWARDER( Rva00388960ByteOutForwarder, Gen00387F90 )
 BFME_BYTE_OUT_FORWARDER( Rva00430AE0ByteOutForwarder, Gen000FD720 )
