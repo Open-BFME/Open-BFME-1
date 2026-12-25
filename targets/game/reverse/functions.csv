@@ -122325,7 +122325,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_000bb6a0@@QAEPAXH@Z,,0x000BB6A0,15,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=this-zero3-4;ghidra=FUN_004bb6a0
 ?m@Gen_000c3b90@@QAEXXZ,,0x000C3B90,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_004c3b90
 ?m@Gen_000c3e50@@QAEXXZ,,0x000C3E50,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_004c3e50
-?m@Gen_000c3e80@@QAEXXZ,,0x000C3E80,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_004c3e80
 ?m@Gen_000c7c00@@QAEXH@Z,,0x000C7C00,10,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=setter-d8;ghidra=FUN_004c7c00
 ?m@Gen_000c7c10@@QAEHXZ,,0x000C7C10,4,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=getter-d8;ghidra=FUN_004c7c10
 ?m@Gen_000c85c0@@QAEXXZ,,0x000C85C0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_004c85c0
@@ -173529,3 +173528,4 @@ uw_00c5566b,,0x00C5566B,31,game/Libraries/Source/WWVegas/WWLib/stlport_money_get
 uw_00c5568a,,0x00C5568A,33,game/Libraries/Source/WWVegas/WWLib/stlport_money_get_wide_string.cpp,matched,gen-funclet;parent=?do_get@?$money_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@@Z;object-symbol=$L16754;retail unwind map of the parent (state 18) names this address;model=claude-opus-5-6;host=vm
 ??1Rva001DCBB0Filter@@UAE@XZ,,0x00149F10,7,game/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior_update.cpp,matched,inline filter destructor; retail funclet 0x00C0BBE0 state 0 of 0x00204B50 calls it through ILT 0x00035E72;model=claude-opus-5-6;host=nobara-pc
 ??1Rva0025ED50ObjectFilter@@UAE@XZ,,0x000EC7D0,7,game/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior_update.cpp,matched,inline filter destructor; retail funclet 0x00C0BBFF state 1 of 0x00204B50 calls it through ILT 0x00017A71;model=claude-opus-5-6;host=nobara-pc
+??1Rva0025ED50RootFilter@@UAE@XZ,,0x000C3E80,7,game/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior_update.cpp,matched,inline filter destructor; retail funclet 0x00C0BC21 state 2 of 0x00204B50 calls it through ILT 0x000451C4;model=claude-opus-5-6;host=nobara-pc
