@@ -25090,5 +25090,215 @@
   "after_sha256": "2a0c7a258682b9c75f3c622095615fc1d309f6f9d238b8503363210aae050fe9",
   "evidence": "targets/game/reverse/identity_evidence/prs-370-379-range-pairs.md",
   "reason": "Not a rename. Over the whole range the attempt file is paired with a source that landed another function. The evidence file names where each body landed."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008BC3E0SlotResolve.cpp",
+  "old_name": "AudioEventInfo",
+  "new_name": "BfmeLookup1285",
+  "before_sha256": "153a6e3c93ef8ae070468b9d43e5ec3fe4f96098080e5980b271d52ee02780a2",
+  "after_sha256": "e96b56d47ac9d290489f486ad394a6c000162e4fc3c91f00b85ec2f46c3b09bc",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this moved getter with the Apt source; its body went to Rva0041ABE0ReplaceResource.cpp with all names"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008BC3E0SlotResolve.cpp",
+  "old_name": "AudioEventInfoRef",
+  "new_name": "BfmeNode1220",
+  "before_sha256": "153a6e3c93ef8ae070468b9d43e5ec3fe4f96098080e5980b271d52ee02780a2",
+  "after_sha256": "e96b56d47ac9d290489f486ad394a6c000162e4fc3c91f00b85ec2f46c3b09bc",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this moved getter with the Apt source; its body went to Rva0041ABE0ReplaceResource.cpp with all names"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008BC3E0SlotResolve.cpp",
+  "old_name": "TheAudioClientUpdate",
+  "new_name": "Rva008A5380Holder",
+  "before_sha256": "153a6e3c93ef8ae070468b9d43e5ec3fe4f96098080e5980b271d52ee02780a2",
+  "after_sha256": "e96b56d47ac9d290489f486ad394a6c000162e4fc3c91f00b85ec2f46c3b09bc",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this moved getter with the Apt source; its body went to Rva0041ABE0ReplaceResource.cpp with all names"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008BC3E0SlotResolve.cpp",
+  "old_name": "case",
+  "new_name": "BfmeNode1220",
+  "before_sha256": "153a6e3c93ef8ae070468b9d43e5ec3fe4f96098080e5980b271d52ee02780a2",
+  "after_sha256": "e96b56d47ac9d290489f486ad394a6c000162e4fc3c91f00b85ec2f46c3b09bc",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this moved getter with the Apt source; its body went to Rva0041ABE0ReplaceResource.cpp with all names"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/DrawableRva004175F0AmbientInfo.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008BC3E0SlotResolve.cpp",
+  "old_name": "slot98",
+  "new_name": "bfmeLine1226",
+  "before_sha256": "153a6e3c93ef8ae070468b9d43e5ec3fe4f96098080e5980b271d52ee02780a2",
+  "after_sha256": "e96b56d47ac9d290489f486ad394a6c000162e4fc3c91f00b85ec2f46c3b09bc",
+  "evidence": "targets/game/reverse/identity_evidence/00417ae0-ambient-sound-restart.md",
+  "reason": "false file pair: over the whole range git pairs this moved getter with the Apt source; its body went to Rva0041ABE0ReplaceResource.cpp with all names"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0042a270.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/ParticleSystemFXNuggetReallyDoFX.cpp",
+  "old_name": "reallyDoFX",
+  "new_name": "rva0042A270",
+  "before_sha256": "50c10a7059ce2a4a2435fa682ee9363aca71408d1db0abc1d5a0da7e0200e1f3",
+  "after_sha256": "0bb1161b01b57a8a6f82b14800df915b05d355f18bd9946232eb6ad4a709cc4c",
+  "evidence": "targets/game/reverse/identity_evidence/0042a270-particle-nugget-name.md",
+  "reason": "the thunk table contradicts reallyDoFX with a struct Coord3D; the row and the pin have an address-derived name"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "AssociateInstance008B06C0",
+  "new_name": "BfmeNodeDX",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "c0d96cdaec6a66a40f4d2973da6d7ceb596029b97f89aaa5d3b486d1b6c05834",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "KeyRecord008B06C0",
+  "new_name": "BfmeSlot1220",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "c0d96cdaec6a66a40f4d2973da6d7ceb596029b97f89aaa5d3b486d1b6c05834",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "Registry008B06C0",
+  "new_name": "BfmeManager1282",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "c0d96cdaec6a66a40f4d2973da6d7ceb596029b97f89aaa5d3b486d1b6c05834",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "Stack008B06C0",
+  "new_name": "Rva008AE770Stack",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "c0d96cdaec6a66a40f4d2973da6d7ceb596029b97f89aaa5d3b486d1b6c05834",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "Table0089CEF0",
+  "new_name": "BfmeLookup1279",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "c0d96cdaec6a66a40f4d2973da6d7ceb596029b97f89aaa5d3b486d1b6c05834",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "Value008B06C0",
+  "new_name": "BfmeNode1279",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "c0d96cdaec6a66a40f4d2973da6d7ceb596029b97f89aaa5d3b486d1b6c05834",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "Value008B06C0",
+  "new_name": "Rva00899C20Registry",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "c0d96cdaec6a66a40f4d2973da6d7ceb596029b97f89aaa5d3b486d1b6c05834",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "Value008B06C0",
+  "new_name": "Rva008CF740Value",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "c0d96cdaec6a66a40f4d2973da6d7ceb596029b97f89aaa5d3b486d1b6c05834",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "find",
+  "new_name": "bfmeLookup1279",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "c0d96cdaec6a66a40f4d2973da6d7ceb596029b97f89aaa5d3b486d1b6c05834",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x008b06c0.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeNodeDXAssociateClass.cpp",
+  "old_name": "stack01338748",
+  "new_name": "Rva008AE770TheStack",
+  "before_sha256": "c9cbf262dbd5db3b54b83c3ded5b7e09f7719d4893535326c4d37533939f9b4d",
+  "after_sha256": "c0d96cdaec6a66a40f4d2973da6d7ceb596029b97f89aaa5d3b486d1b6c05834",
+  "evidence": "targets/game/reverse/identity_evidence/008b06c0-draft-names.md",
+  "reason": "address-derived draft name replaced by the name the ledger records at the same retail address; table in the evidence file"
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006B9500.cpp",
+  "old_name": "AudioManagerMutex",
+  "new_name": "Gen_000874E0",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "73437f4171df30881d9e740756952bcd74fb94a151eada773e044f9156ac003e",
+  "evidence": "targets/game/reverse/identity_evidence/prs-370-379-range-pairs.md",
+  "reason": "Not a rename. The new name belongs to another class or to the pick-any copy of 0x006B9320, which the draft did not contain. The evidence file has the details."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006B9500.cpp",
+  "old_name": "AudioManagerMutex",
+  "new_name": "Rva006B9320Owner",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "73437f4171df30881d9e740756952bcd74fb94a151eada773e044f9156ac003e",
+  "evidence": "targets/game/reverse/identity_evidence/prs-370-379-range-pairs.md",
+  "reason": "Not a rename. The new name belongs to another class or to the pick-any copy of 0x006B9320, which the draft did not contain. The evidence file has the details."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006B9500.cpp",
+  "old_name": "AudioTimeMap",
+  "new_name": "Rva006B9320Owner",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "73437f4171df30881d9e740756952bcd74fb94a151eada773e044f9156ac003e",
+  "evidence": "targets/game/reverse/identity_evidence/prs-370-379-range-pairs.md",
+  "reason": "Not a rename. The new name belongs to another class or to the pick-any copy of 0x006B9320, which the draft did not contain. The evidence file has the details."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006B9500.cpp",
+  "old_name": "PendingRequestHandle",
+  "new_name": "Rva006B9320Owner",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "73437f4171df30881d9e740756952bcd74fb94a151eada773e044f9156ac003e",
+  "evidence": "targets/game/reverse/identity_evidence/prs-370-379-range-pairs.md",
+  "reason": "Not a rename. The new name belongs to another class or to the pick-any copy of 0x006B9320, which the draft did not contain. The evidence file has the details."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x006b9500.cpp",
+  "new_path": "game/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManagerRva006B9500.cpp",
+  "old_name": "PendingRequestRecord",
+  "new_name": "Rva006B9320Owner",
+  "before_sha256": "e96835051b0a5381f6c0809fdc54272b36e87fb181b0b9db758ae9d04b13cdd9",
+  "after_sha256": "73437f4171df30881d9e740756952bcd74fb94a151eada773e044f9156ac003e",
+  "evidence": "targets/game/reverse/identity_evidence/prs-370-379-range-pairs.md",
+  "reason": "Not a rename. The new name belongs to another class or to the pick-any copy of 0x006B9320, which the draft did not contain. The evidence file has the details."
  }
 ]

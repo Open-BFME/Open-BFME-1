@@ -10,3 +10,14 @@ appear, and none is a rename: `functions.csv` records each attempt's address in 
 - 0x006B9500 was paired with `MilesAudioManagerPlayAudioEvent.cpp`. It landed as
   `?rva006B9500@AudioManager@@QAEIPBVAudioEventRTS@@HHH@Z`
   in `Rva006B9320RequestDispatch.cpp`.
+
+## 0x006B9500 and MilesAudioManagerRva006B9500.cpp
+
+The deleted draft of 0x006B9500 and the new file hold the same function, but the
+name pairs git derives are not renames:
+
+- The draft's `AudioManagerMutex` is `ScopedMutex` in the new file.
+  `Gen_000874E0` is the view that calls the matched body 0x000874E0.
+- `Rva006B9320Owner` is the receiver of the pick-any copy of 0x006B9320, a second
+  function the draft did not contain. It replaces none of `AudioManagerMutex`,
+  `AudioTimeMap`, `PendingRequestHandle` or `PendingRequestRecord`.
