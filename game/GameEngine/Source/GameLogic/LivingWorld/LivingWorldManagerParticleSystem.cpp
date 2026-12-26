@@ -123,19 +123,27 @@ public:
 
 extern ParticleSystemManager *TheParticleSystemManager;
 
-struct Gen_t_00617d60_p16cd
+struct Rva00617D60Element
 {
 	BfmeParticleSystemHandle m_handle;
 	int m_systemId;
 };
 
-typedef _STL::vector<Gen_t_00617d60_p16cd> Rva00617D60Vector;
+typedef _STL::vector<Rva00617D60Element> Rva00617D60Vector;
+
+namespace _STL
+{
+// Retail 0x00617D60, matched in Rva00617070VectorInsertOverflow.cpp with the
+// growth body it calls.
+template <>
+void vector<Rva00617D60Element>::push_back(const Rva00617D60Element &value);
+}
 
 struct Rva00617D60RawVector
 {
-	Gen_t_00617d60_p16cd *m_start;
-	Gen_t_00617d60_p16cd *m_finish;
-	Gen_t_00617d60_p16cd *m_endOfStorage;
+	Rva00617D60Element *m_start;
+	Rva00617D60Element *m_finish;
+	Rva00617D60Element *m_endOfStorage;
 };
 
 class Gen_00609320
@@ -179,19 +187,19 @@ void BfmeLivingWorldManager::rva00617c60()
 	}
 	Rva00617D60RawVector *particleSystems =
 		(Rva00617D60RawVector *)&m_particleSystems;
-	Gen_t_00617d60_p16cd *start = particleSystems->m_start;
-	Gen_t_00617d60_p16cd *finish = particleSystems->m_finish;
+	Rva00617D60Element *start = particleSystems->m_start;
+	Rva00617D60Element *finish = particleSystems->m_finish;
 	_STL::random_access_iterator_tag tag;
 	W3DAnimationInfo *destination = _STL::W3DAnimationInfoCopyShim::copy(
 		(W3DAnimationInfo *)finish, (W3DAnimationInfo *)finish,
 		(W3DAnimationInfo *)start, tag, (int *)0);
-	Gen_t_00617d60_p16cd *oldFinish = particleSystems->m_finish;
+	Rva00617D60Element *oldFinish = particleSystems->m_finish;
 	for (W3DAnimationInfo *current = destination;
 		current != (W3DAnimationInfo *)oldFinish; ++current)
 	{
 		current->~W3DAnimationInfo();
 	}
-	particleSystems->m_finish = (Gen_t_00617d60_p16cd *)destination;
+	particleSystems->m_finish = (Rva00617D60Element *)destination;
 	rva00610090();
 }
 
@@ -211,7 +219,7 @@ void BfmeLivingWorldManager::rva00617e30()
 		}
 		if (sysTemplate)
 		{
-			Gen_t_00617d60_p16cd particleSystem;
+			Rva00617D60Element particleSystem;
 			particleSystem.m_handle = TheParticleSystemManager->createParticleSystem(
 				sysTemplate, TRUE);
 			if (particleSystem.m_handle)

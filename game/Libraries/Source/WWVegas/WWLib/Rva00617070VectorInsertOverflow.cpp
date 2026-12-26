@@ -1,12 +1,12 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 
-// STLport vector<Gen_t_00617d60_p16cd>::_M_insert_overflow at retail
+// STLport vector<Rva00617D60Element>::_M_insert_overflow at retail
 // 0x00617070. The matched push_back at 0x00617D60 and the retail type name
 // identify this 16-byte specialization. Its copy constructor and _M_clear
 // calls use the adjacent incremental-link thunks at 0x0004A296 and
 // 0x0001FD2F.
 
-struct Gen_t_00617d60_p16cd
+struct Rva00617D60Element
 {
 	char m_body[16];
 };
@@ -88,6 +88,9 @@ __forceinline Type *uninitialized_fill_n(Type *result, unsigned int count,
 template <class Type, class Allocator>
 class vector
 {
+public:
+	void push_back(const Type &value);
+
 protected:
 	void _M_insert_overflow(Type *position, const Type &value,
 		const __false_type &, unsigned int fillLength, bool atEnd);
@@ -157,7 +160,20 @@ void vector<Type, Allocator>::_M_insert_overflow(
 	_M_start = newStart;
 	_M_end_of_storage = newStart + length;
 }
+
+// Retail 0x00617D60 (62 B): push_back appends in place or grows through the body above.
+template <class Type, class Allocator>
+void vector<Type, Allocator>::push_back(const Type &value)
+{
+	if (_M_finish != _M_end_of_storage)
+	{
+		elementConstruct00617070(_M_finish, value);
+		++_M_finish;
+	}
+	else
+		_M_insert_overflow(_M_finish, value, __false_type(), 1, true);
+}
 }
 
-template class _STL::vector<Gen_t_00617d60_p16cd,
-	_STL::allocator<Gen_t_00617d60_p16cd> >;
+template class _STL::vector<Rva00617D60Element,
+	_STL::allocator<Rva00617D60Element> >;
