@@ -1,36 +1,9 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-// readable body of ??0State@@: game/GameEngine/Source/Common/StateMachine.cpp
-
+//
+// State's constructor, which emits State's table (0x01080770) and with it every
+// State body the table reaches except ~State.
 #include "ascii_string.h"
-
-class StateMachine;
-
-class TransitionVector
-{
-public:
-	TransitionVector() : m_begin( 0 ), m_end( 0 ), m_storageEnd( 0 ) {}
-
-private:
-	void *m_begin;
-	void *m_end;
-	void *m_storageEnd;
-};
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/StateMachine.h
-class State
-{
-public:
-	State( StateMachine *machine, AsciiString name );
-	virtual ~State();
-
-private:
-	int m_ID;
-	int m_successStateID;
-	int m_failureStateID;
-	TransitionVector m_transitions;
-	StateMachine *m_machine;
-	bool m_sleepTransitionPending;
-};
+#include "../../Include/Common/State.h"
 
 State::State( StateMachine *machine, AsciiString name )
 {

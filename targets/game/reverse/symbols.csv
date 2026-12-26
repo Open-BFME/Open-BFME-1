@@ -12530,7 +12530,6 @@ name,address,notes
 ??_GAIAttackSquadState@@UAEPAXI@Z,0x0000F0BF,dedicated vtable 0x01097E30 slot zero routes to scalar wrapper 0x0017FF20;ilt-verified=T1-access(efp=8.15e-03)
 ??_GAIBackAwayAndCowerState@@UAEPAXI@Z,0x00014CF9,vtable 0x00C97AF8 slot zero routes through this ILT to scalar wrapper 0x0017F540;ilt-verified=T1-access(efp=8.15e-03)
 ??_GAIBackAwayState@@UAEPAXI@Z,0x00025E19,dedicated vtable 0x0109AE00 slot zero routes to scalar wrapper 0x00185890 ilt-verified=T1-access(efp=5.22e-03)
-??_GAIBusyState@@MAEPAXI@Z,0x0004897D,dedicated vtable 0x01097AA0 slot zero routes through this ILT to scalar wrapper 0x0017F310
 ??_GAIDeadState@@UAEPAXI@Z,0x00042B04,dedicated vtable 0x01097EA0 slot zero routes through this ILT to scalar wrapper 0x0017FF50;ilt-verified=T1-access(efp=2.28e-03)
 ??_GAIDockAdvancePositionState@@UAEPAXI@Z,0x0004B3D0,vtable 0x00C95C68 slot zero routes through this ILT to scalar wrapper 0x0014F4D0 ilt-verified=T1-access(efp=2.94e-03)
 ??_GAIDockMoveToEntryState@@UAEPAXI@Z,0x00036476,vtable 0x00C95CC0 slot zero routes through this ILT to scalar wrapper 0x0014F550 ilt-verified=T1-access(efp=2.28e-03)

@@ -25750,5 +25750,55 @@
   "after_sha256": "b6bd53b6883debfc4a1046e909799cc4516dad3326675a6c60657148ccdb21f0",
   "evidence": "targets/game/reverse/identity_evidence/000fc6e0-matrix3d-default-ctor.md",
   "reason": "ILT 0x44D28 contradicts the Matrix3D constructor at 0xC8DD0. Three 48-byte array walks and ILT 0x458EF establish the constructor at 0xFC6E0. The independent three-byte self return at 0xC8DD0 has no supported class name."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "get",
+  "new_name": "rva000A1AC0",
+  "before_sha256": "34c1f2ecb290ce37d4f85e4464f3a8d8109a429a5aae9316fd466d70f4095417",
+  "after_sha256": "e9bc22159a427c99592f230a9cccf65b0277a5b5efeb682957de50ccb84d260b",
+  "evidence": "targets/game/reverse/identity_evidence/01080770-state-virtual-table.md",
+  "reason": "The old name described the opcode of an unowned body on an address-derived class or function. The body is a virtual slot of State, reached from its table at 0x01080770; its meaning is unproven, so the State member keeps the address."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "b_000a1ae0",
+  "new_name": "rva000A1AE0",
+  "before_sha256": "654707f9c11b1533bdc92e896b67388d494b284fcc961f041711e1312b1d3bfb",
+  "after_sha256": "d735df4a28885c90177feaf0e0b8dfdfe98eb994c540ec0fe0d016460e281774",
+  "evidence": "targets/game/reverse/identity_evidence/01080770-state-virtual-table.md",
+  "reason": "The old name described the opcode of an unowned body on an address-derived class or function. The body is a virtual slot of State, reached from its table at 0x01080770; its meaning is unproven, so the State member keeps the address."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "get",
+  "new_name": "rva000A1AB0",
+  "before_sha256": "a8899c494682a5eaec9feba245d7dc7f710f25794e2ab20f099df251aa6ca7c3",
+  "after_sha256": "06bc8f925d082b7645c7c4e79c6b3d12f6da585f1135210dd72853eaea3b2fc0",
+  "evidence": "targets/game/reverse/identity_evidence/01080770-state-virtual-table.md",
+  "reason": "The old name described the opcode of an unowned body on an address-derived class or function. The body is a virtual slot of State, reached from its table at 0x01080770; its meaning is unproven, so the State member keeps the address."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "get",
+  "new_name": "rva000A1AA0",
+  "before_sha256": "c19041803251ef46f71a8fff193684f6bbce2c86137ef3060c83cd009a9dbc0b",
+  "after_sha256": "e5150dcf8cad1f7156becdfa61bfed8d1633069c2b2d1c94afc548aa08ddf951",
+  "evidence": "targets/game/reverse/identity_evidence/01080770-state-virtual-table.md",
+  "reason": "The old name described the opcode of an unowned body on an address-derived class or function. The body is a virtual slot of State, reached from its table at 0x01080770; its meaning is unproven, so the State member keeps the address."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "get",
+  "new_name": "rva000A1AD0",
+  "before_sha256": "dd441b7a9176e635b7be582f5560a98671d442cfad618c9abecf017ca9fb99cb",
+  "after_sha256": "cf474f9d239e4f64643e43534e6e1c12bd0b8b5457bdd71f00b6f93f30c2b924",
+  "evidence": "targets/game/reverse/identity_evidence/01080770-state-virtual-table.md",
+  "reason": "The old name described the opcode of an unowned body on an address-derived class or function. The body is a virtual slot of State, reached from its table at 0x01080770; its meaning is unproven, so the State member keeps the address."
  }
 ]

@@ -38,44 +38,6 @@ bool Rva00170F90Tiny::m()
 	return true;
 }
 
-struct Rva00171000Tiny
-{
-	int m();
-};
-
-int Rva00171000Tiny::m()
-{
-	return 0;
-}
-
-struct Rva00171010Tiny
-{
-	void m( int );
-};
-
-void Rva00171010Tiny::m( int )
-{
-}
-
-struct Rva00171020Tiny
-{
-	int m();
-};
-
-int Rva00171020Tiny::m()
-{
-	return 0;
-}
-
-struct Rva00171050Tiny
-{
-	void m( int );
-};
-
-void Rva00171050Tiny::m( int )
-{
-}
-
 struct Rva001712B0Tiny
 {
 	void m( int );
