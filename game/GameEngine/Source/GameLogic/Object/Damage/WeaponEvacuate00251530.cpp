@@ -13,7 +13,8 @@ class Route00251530 {};
 class Rva0016F9E0WeaponNameShim {public: AsciiString getName() const;};
 class BfmeSubCW {public: int bfmeCheckCW(void*) throw();};
 __forceinline bool equal00251530(AsciiString &a,const AsciiString &b) {return ((BfmeSubCW*)&a)->bfmeCheckCW((void*)&b)==0;}
-extern Route00251530 *g00251530Va012F0898;
+class GameLogic;
+extern GameLogic *TheGameLogic;
 struct Damage00251530 {char at000[8]; int at008; char at00c[4]; int at010;};
 struct Data00251530 {char at000[8]; AsciiString at008; int at00c;};
 struct Node00251530 {Node00251530 *next,*prev; Object *object;};
@@ -68,7 +69,7 @@ void WeaponEvacuate00251530::run(Damage00251530 *damage) {
  Data00251530 *data=*(Data00251530**)((char*)this-12);
  typedef Object *(Route00251530::*Find)(int);
  union {void (*fn)(); Find call;} find={j_0001f253};
- Object *source=(g00251530Va012F0898->*find.call)(damage->at008);
+ Object *source=(reinterpret_cast<Route00251530*>(TheGameLogic)->*find.call)(damage->at008);
  if(!source) return;
  typedef Route00251530 *(Route00251530::*Weapon)(void*);
  union {void (*fn)(); Weapon call;} weaponCall={j_00031a7f};
