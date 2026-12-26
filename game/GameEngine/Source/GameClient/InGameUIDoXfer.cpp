@@ -56,6 +56,22 @@ public:
  ~XferException();
  char *text; int tag;
 };
+
+// Both error paths use the XferException record at VA 0x011DFE5C.
+// The ledger owns its first word. Construct directly into eight bytes
+// of stack storage and let the runtime handle exception cleanup.
+struct XferErrorStorage { char *text; int tag; };
+typedef char CheckXferStorage[sizeof(XferErrorStorage) == 8 && sizeof(XferException) == 8 ? 1 : -1];
+extern int g_guardTargetTypeThrowInfo;
+extern "C" void __stdcall _CxxThrowException(void *, _ThrowInfo *);
+
+static __declspec(noreturn) __forceinline void throwXferException()
+{
+ XferErrorStorage error;
+ reinterpret_cast<XferException *>(&error)->XferException::XferException(0, 0);
+ _CxxThrowException(&error, reinterpret_cast<_ThrowInfo *>(&g_guardTargetTypeThrowInfo));
+}
+
 class SuperweaponInfo {
 public:
  virtual ~SuperweaponInfo();
@@ -143,10 +159,10 @@ void InGameUI::DoXfer(Xfer &xferRef) {
   for(;;) {
    int playerIndex; *xfer==playerIndex;
    if(playerIndex==-1) break;
-   else if(playerIndex<0 || playerIndex>=32) throw XferException(0,0);
+   else if(playerIndex<0 || playerIndex>=32) throwXferException();
    AsciiString templateName; *xfer==templateName;
    const SpecialPowerTemplate *powerTemplate=TheSpecialPowerStore->findSpecialPowerTemplate(templateName);
-   if(!powerTemplate) throw XferException(0,0);
+   if(!powerTemplate) throwXferException();
    AsciiString powerName;
    ObjectID id; unsigned timestamp; bool hiddenByScript,hiddenByScience,ready;
    *xfer==powerName; Rva0010C3C0((MidVirtualSlot90Receiver *)xfer,(int*)&id); *xfer==timestamp;
