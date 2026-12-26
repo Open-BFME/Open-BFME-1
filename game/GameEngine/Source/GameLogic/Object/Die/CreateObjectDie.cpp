@@ -68,17 +68,7 @@ struct BfmeCreateObjectDieModuleDataView
 //#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
 #endif
 
-// ------------------------------------------------------------------------------------------------
-// ------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/CreateObjectDieModuleDataCtorThunk.cpp
-// ??0CreateObjectDieModuleData@@ present-unmatched
-CreateObjectDieModuleData::CreateObjectDieModuleData()
-{
-
-	m_ocl = NULL;
-	m_transferPreviousHealth = FALSE;
-
-}
+// The retail module data constructor is defined in CreateObjectDieModuleDataCtorThunk.cpp.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
