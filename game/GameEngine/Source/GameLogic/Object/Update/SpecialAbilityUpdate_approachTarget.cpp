@@ -36,16 +36,9 @@ class Overridable
 public:
 	Overridable *friend_getFinalOverride();
 
-	// Zero Hour's recursive getFinalOverride with two levels expanded in place,
-	// as retail does.
-	const Overridable *getFinalOverride() const
-	{
-		if (m_nextOverride)
-			return m_nextOverride->getNextFinalOverride();
-		return this;
-	}
-
 private:
+	friend class SpecialPowerTemplate;
+
 	const Overridable *getNextFinalOverride() const
 	{
 		if (m_nextOverride)
@@ -60,7 +53,15 @@ private:
 class SpecialPowerTemplate : public Overridable
 {
 public:
-	const SpecialPowerTemplate *getFO() const { return (const SpecialPowerTemplate *)getFinalOverride(); }
+	// Zero Hour's recursive getFinalOverride with two levels expanded in place,
+	// as retail does.
+	const SpecialPowerTemplate *getFO() const
+	{
+		if (m_nextOverride)
+			return (const SpecialPowerTemplate *)m_nextOverride->getNextFinalOverride();
+		return this;
+	}
+
 	Int getSpecialPowerType() const { return getFO()->m_type; }
 
 	unsigned char pad008[0x0c];
@@ -149,13 +150,15 @@ public:
 	AsciiString m_contactPointName;			// +0x250
 };
 
+// ILT 0x00046E34 jumps to SpecialAbilityUpdate::adjust002A5FB0.
+void j_00046e34();
+
 class SpecialAbilityUpdate
 {
 public:
 	virtual void slot00(); virtual void slot01(); virtual void slot02(); virtual void slot03();
 	virtual void slot04(); virtual void slot05(); virtual void slot06(); virtual void slot07();
 	virtual void slot08(); virtual void slot09(); virtual void slot10();
-	Bool rva002A5FB0(Coord3D *pos, Real range);
 
 protected:
 	virtual void onExit(Bool unknown1, Bool unknown2);
@@ -222,7 +225,7 @@ Bool SpecialAbilityUpdate::approachTarget()
 
 			const SpecialPowerTemplate *power = data->m_specialPowerTemplate;
 			Bool ranged = data->m_startAbilityRange > 50.0f;
-			power = (const SpecialPowerTemplate *)power->getFinalOverride();
+			power = power->getFO();
 			if (power->m_type == SpecialPowerApproachParent)
 			{
 				Object *parent = target->field214;
@@ -257,7 +260,9 @@ Bool SpecialAbilityUpdate::approachTarget()
 					&& ((Gen_001BEC20 *)target)->bfmeScale() != 1 && ranged)
 				{
 					Coord3D approachPos = *targetPos;
-					rva002A5FB0(&approachPos, data->m_startAbilityRange);
+					typedef Bool (SpecialAbilityUpdate::*Adjust)(Coord3D *, Real);
+					union { void (*entry)(); Adjust call; } adjust = { j_00046e34 };
+					(this->*adjust.call)(&approachPos, data->m_startAbilityRange);
 					ai->getCommandInterface()->aiFacePosition(&approachPos, CMD_FROM_AI);
 					return true;
 				}

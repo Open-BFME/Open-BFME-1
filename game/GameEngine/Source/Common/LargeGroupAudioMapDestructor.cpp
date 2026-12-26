@@ -1,26 +1,7 @@
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 
-namespace _STL
-{
-
-// The node allocator's pool entry points are private STLport members
-// (_STL::__node_alloc<true, 0>::_M_allocate at 0x0082E540, _M_deallocate at
-// 0x0082E5F0); these TU-local helpers reach them under their real names.
-template <bool __threads, int __inst> class __node_alloc;
-static void nodePoolDeallocate(void *block, unsigned int bytes);
-template <bool __threads, int __inst>
-class __node_alloc
-{
-	friend void nodePoolDeallocate(void *, unsigned int);
-	static void *__cdecl _M_allocate(unsigned int __n);
-	static void __cdecl _M_deallocate(void *__p, unsigned int __n);
-};
-static inline void nodePoolDeallocate(void *block, unsigned int bytes) { __node_alloc<true, 0>::_M_deallocate(block, bytes); }
-
-}
-
-extern void __cdecl operator delete(void *block);
+#include <vector>
 
 class SoundKeyPair
 {
@@ -29,28 +10,6 @@ public:
 };
 
 #include "ascii_string.h"
-
-class SoundKeyVector
-{
-public:
-	~SoundKeyVector()
-	{
-		SoundKeyPair **start = m_begin;
-		if (start)
-		{
-			unsigned int bytes = (unsigned int)(m_capacity - start) *
-				sizeof(SoundKeyPair *);
-			if (bytes > 0x80)
-				::operator delete(start);
-			else
-				_STL::nodePoolDeallocate(start, bytes);
-		}
-	}
-
-	SoundKeyPair **m_begin;
-	SoundKeyPair **m_end;
-	SoundKeyPair **m_capacity;
-};
 
 class BfmeSinkVUH
 {
@@ -81,14 +40,14 @@ public:
 private:
 	unsigned char m_padding0c[8];
 	AsciiString m_soundName;
-	SoundKeyVector m_sound;
+	_STL::vector<SoundKeyPair *> m_sound;
 };
 
 // ??1LargeGroupAudioMap@@UAE@XZ
 LargeGroupAudioMap::~LargeGroupAudioMap()
 {
-	SoundKeyPair **it = m_sound.m_begin;
-	SoundKeyPair **end = m_sound.m_end;
+	SoundKeyPair **it = m_sound.begin();
+	SoundKeyPair **end = m_sound.end();
 	while (it != end)
 	{
 		SoundKeyPair *pair = *it;
@@ -98,6 +57,6 @@ LargeGroupAudioMap::~LargeGroupAudioMap()
 			operator delete(pair);
 		}
 		++it;
-		end = m_sound.m_end;
+		end = m_sound.end();
 	}
 }
