@@ -46,12 +46,12 @@ private:
 	char m_body[0x44];
 };
 
-// The factory registers this instance as "AIHordeMachine". That runtime state
-// label does not independently recover the constructor's C++ class identity.
-class Rva001812B0AIHordeMachine
+// The factory registers this instance as "AIHordeMachine"; the class's own vtable
+// names it AttackHordeStateMachine.
+class AttackHordeStateMachine
 {
 public:
-	Rva001812B0AIHordeMachine(Object *owner, AIAttackState *attack,
+	AttackHordeStateMachine(Object *owner, AIAttackState *attack,
 		AsciiString name);
 
 private:
@@ -100,7 +100,6 @@ private:
 	char m_body[0x44];
 };
 
-#pragma comment(linker, "/alternatename:??0Rva001812B0AIHordeMachine@@QAE@PAVObject@@PAVAIAttackState@@VAsciiString@@@Z=?j_000268dc@@YAXXZ")
 #pragma comment(linker, "/alternatename:??0Rva00180810AIAttackMachine@@QAE@PAVObject@@PAVAIAttackState@@VAsciiString@@EEE@Z=?j_00010ebf@@YAXXZ")
 
 class AIAttackState
@@ -134,7 +133,7 @@ void AIAttackState::createAttackMachine(Object *owner)
 	}
 	else if (m_attackMachineType == ATTACK_MACHINE_HORDE)
 	{
-		m_attackMachine = new Rva001812B0AIHordeMachine(
+		m_attackMachine = new AttackHordeStateMachine(
 			owner, this, AsciiString("AIHordeMachine"));
 	}
 	else if (m_attackMachineType == ATTACK_MACHINE_HORDE_CONTESTER)

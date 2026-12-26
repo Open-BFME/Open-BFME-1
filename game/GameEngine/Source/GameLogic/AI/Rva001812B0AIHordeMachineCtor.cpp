@@ -1,8 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/stringinline
-// Rva001812B0AIHordeMachine constructor, retail 0x001812B0, 767 bytes.
+// AttackHordeStateMachine constructor, retail 0x001812B0, 767 bytes.
 // AIAttackState::createAttackMachine (0x00184110) builds it through ILT
-// 0x000268DC with the debug name "AIHordeMachine"; its own vtable 0x01097238
-// is not shared with a landed sibling, so the class keeps the address token.
+// 0x000268DC with the debug name "AIHordeMachine". The class is
+// AttackHordeStateMachine: slot 2 of its vtable 0x01097238 returns that literal
+// (0x0016ABB0).
+// Evidence: targets/game/reverse/identity_evidence/001812b0-attackhordestatemachine.md
 // Shape follows the matched sibling AttackMeleeStateMachine constructor
 // (AttackMeleeStateMachineCtor.cpp, 0x00180EE0): StateMachine base, then
 // states newed and defined in order; the horde branch is taken when the
@@ -191,15 +193,19 @@ private:
 	unsigned char m_storage[ 0x78 ];
 };
 
-class Rva001812B0AIHordeMachine : public StateMachine
+class AttackHordeStateMachine : public StateMachine
 {
 public:
-	Rva001812B0AIHordeMachine( Object *owner, AIAttackState *attack,
+	AttackHordeStateMachine( Object *owner, AIAttackState *attack,
 		AsciiString name );
+
+protected:
+	// Defined in Common/VptrTailJumpDestructors.cpp (0x0016ABA0).
+	virtual ~AttackHordeStateMachine();
 };
 
-// ??0Rva001812B0AIHordeMachine@@QAE@PAVObject@@PAVAIAttackState@@VAsciiString@@@Z
-Rva001812B0AIHordeMachine::Rva001812B0AIHordeMachine(
+// ??0AttackHordeStateMachine@@QAE@PAVObject@@PAVAIAttackState@@VAsciiString@@@Z
+AttackHordeStateMachine::AttackHordeStateMachine(
 	Object *owner, AIAttackState *attack, AsciiString name )
 	: StateMachine( owner, name, false )
 {

@@ -3586,7 +3586,7 @@ name,address,notes
 ??0Rva0016CF40Machine@@QAE@PAVObject@@@Z,0x0003FE4F,ILT thunk: machine ctor called by the xfer twin 0x0016CF40 (sibling of AIDockMachine); real ctor at 0x0015FE90 still an unconverted dump
 ??0Rva0016D9C0Machine@@QAE@PAVObject@@@Z,0x0000715D,ILT thunk: machine ctor called by the xfer twin 0x0016D9C0 (sibling of AIGuardRetaliateMachine)
 ??0Rva00180810AIAttackMachine@@QAE@PAVObject@@PAVAIAttackState@@VAsciiString@@EEE@Z,0x00010EBF,retail factory call at 0x00184110 reaches this ILT; address-derived constructor identity
-??0Rva001812B0AIHordeMachine@@QAE@PAVObject@@PAVAIAttackState@@VAsciiString@@@Z,0x000268DC,retail factory call at 0x00184110 reaches this ILT; address-derived constructor identity
+??0AttackHordeStateMachine@@QAE@PAVObject@@PAVAIAttackState@@VAsciiString@@@Z,0x000268DC,"route=0x001812B0; retail factory call at 0x00184110 reaches this ILT; vtable slot 2 returns the class name; ilt_oracle CONFIRMED"
 ??0Rva0019A1D0Member@@QAE@H@Z,0x00018129,ILT thunk to 0x00196D90 member ctor
 ??0Rva0019A1D0Owner@@QAE@XZ,0x00008792,tree owner constructor used by Rva001A0320Owner::fill
 ??0Rva0019AFF0Temp@@QAE@PAX@Z,0x001985E0,ICF-shared body also reached as the constructor call in rva0019aff0
