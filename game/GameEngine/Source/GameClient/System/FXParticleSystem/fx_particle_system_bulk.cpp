@@ -633,6 +633,8 @@ namespace FXParticleSystem {
 // CategoryModuleTemplate<6>'s destructor (0x005BFDD0) is defined in
 // CategoryModuleTemplate06DestructorThunk.cpp.
 template<> CategoryModuleTemplate<6>::~CategoryModuleTemplate();
+// CategoryModuleTemplateBase05DestructorThunk.cpp owns this base destructor.
+template<> CategoryModuleTemplateBase<6>::~CategoryModuleTemplateBase();
 
 // The verified CategoryModuleTemplateBase<5> destructor is owned by
 // CategoryModuleTemplateBase04DestructorThunk.cpp.
