@@ -91,3 +91,7 @@ void BfmeObj4310::bfmeDrop(void)
 
 	release();
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?g_bfmeTracker4310@@3PAVBfmeTracker4310@@A=?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A")
+#pragma comment(linker, "/alternatename:?bfmeCleanup@BfmeObj4310@@QAEXH@Z=?cleanup@Rva008C3F10Value@@QAEXD@Z")

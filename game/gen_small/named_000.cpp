@@ -13,3 +13,6 @@ void __stdcall _com_issue_error(long hr)
 {
 	_com_raise_error(hr, 0);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:__imp_?_com_raise_error@@YGXJPAX@Z=?__errorPfn@@3P6GXJPAUIErrorInfo@@@ZA")

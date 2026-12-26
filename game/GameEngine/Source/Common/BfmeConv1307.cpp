@@ -163,3 +163,8 @@ void BfmeThingTBB::bfmeGoTBB(int a)
 	m_bfmeSink->bfmeDoTBB(0);
 	bfmeUseTBB(a);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?g_bfmeGlo012F15F8@@3PAVBfmeOverrideTBA@@A=?TheWeatherSetting@@3V?$OVERRIDE@VWeatherSetting@@@@A")
+#pragma comment(linker, "/alternatename:?bfmeUseTBB@BfmeThingTBB@@QAEXH@Z=?onExit@GiantBirdNormalFlightState@@UAEXW4StateExitType@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeOneTBA@BfmeThingTBA@@QAEXXZ=?reset@SnowManager@@UAEXXZ")

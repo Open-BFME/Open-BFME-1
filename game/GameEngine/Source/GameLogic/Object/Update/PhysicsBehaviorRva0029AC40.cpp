@@ -236,3 +236,6 @@ void PhysicsBehavior::rva0029AC40(const Coord3D *velocity)
 	// The callee's third parameter is an integer slot that receives the float's bits.
 	rva0029AB10((const Rva0029AB10Coord3D *)&landing, arc, *(unsigned int *)&speed);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?TheGlobalData@@3PAVGlobalData@@A=?TheWritableGlobalData@@3PAVGlobalData@@A")

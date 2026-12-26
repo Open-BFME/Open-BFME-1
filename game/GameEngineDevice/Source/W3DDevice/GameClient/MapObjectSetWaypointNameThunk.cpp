@@ -43,3 +43,8 @@ void MapObject::setWaypointName(AsciiString name)
 	AsciiString *result = g_theWaypointNameDict.setAsciiString(name);
 	m_name.set(result);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?set@AsciiStringField@@QAEXPAVAsciiString@@@Z=?setAsciiString@Dict@@QAEXW4NameKeyType@@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?setAsciiString@Dict@@QAEPAVAsciiString@@V2@@Z=?key@StaticNameKey@@QBE?AW4NameKeyType@@XZ")
+#pragma comment(linker, "/alternatename:?g_theWaypointNameDict@@3VDict@@A=?TheKey_waypointName@@3VStaticNameKey@@B")

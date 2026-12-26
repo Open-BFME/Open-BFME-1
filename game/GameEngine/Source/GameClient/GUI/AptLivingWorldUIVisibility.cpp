@@ -39,3 +39,7 @@ void hideAptLivingWorldUI()
 		g_aptLivingWorldInitialized = false;
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?AptLivingWorldWindowIndex@@YAHHH@Z=?Rva0009B4B0@@YAHHH@Z")
+#pragma comment(linker, "/alternatename:?g_aptLivingWorldWindowIndex@@3HA=?g_aptLivingWorldWindowIndex@@3PAXA")

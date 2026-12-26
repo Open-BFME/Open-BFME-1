@@ -178,3 +178,11 @@ void Rva00369AD0( Gen008509C0 *source, int unused, Gen000140D8 *sink )
 		item = source->next( 0 );
 	}
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?handle@Gen00049A2B@@QAE_NPAVGenItem@@PA_N1@Z=?parseToken@Rva001EB180BitFlagsParser@@QAE_NPBDPA_N1@Z")
+#pragma comment(linker, "/alternatename:?next@Gen008509C0@@QAEPAVGenItem@@H@Z=?getNextTokenOrNull@INI@@QAEPBDPBD@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen00006F78@@QAE_NPAVGenItem@@PA_N1@Z=?parseToken@Rva0029C7B0BitFlagsParser@@QAE_NPBDPA_N1@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen0002E893@@QAE_NPAVGenItem@@PA_N1@Z=?parseToken@Rva00368EA0BitFlagsParser@@QAE_NPBDPA_N1@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen000341FD@@QAE_NPAVGenItem@@PA_N1@Z=?parseToken@Rva0061C870BitFlagsParser@@QAE_NPBDPA_N1@Z")
+#pragma comment(linker, "/alternatename:?ModelConditionNames@@3QBQBDB=?Rva00EA6918ModelConditionNames@@3PAPBDA")

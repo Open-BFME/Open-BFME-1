@@ -69,3 +69,6 @@ __declspec(noinline) bool forceIsBrowserOpen(const char *browsername)
 {
 	return DX8WebBrowser::Is_Browser_Open(browsername);
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?g_bfmeObjECF@@3VBfmeObjECFPtr@@A=?Rva00959410Dispatch@@3URva00959410Ptr@@A")

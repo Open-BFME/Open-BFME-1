@@ -327,3 +327,12 @@ void Open2SendNotice51B2F0( int what )
 		AptLivingWorldWindowIndex( g_aptLivingWorldWindowIndex, g_aptLivingWorldWindowIndex ),
 		"DestroyRegionConqueredNotice", 1, text, 0, 0, 0, 0 );
 }
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?aiGuardPosition@Open2Commands156070@@QAEXPBUCoord3D@@W4GuardMode@@W4CommandSourceType@@@Z=?aiAttackTeam@AICommandInterface@@QAEXPBVTeam@@HW4CommandSourceType@@@Z")
+#pragma comment(linker, "/alternatename:?aiGuardPosition@Open2Commands1568A0@@QAEXPBUCoord3D@@W4GuardMode@@W4CommandSourceType@@@Z=?aiGuardObject@AICommandInterface@@QAEXPAVObject@@W4GuardMode@@W4CommandSourceType@@@Z")
+#pragma comment(linker, "/alternatename:?aiGuardPosition@Open2Commands156900@@QAEXPBUCoord3D@@W4GuardMode@@W4CommandSourceType@@@Z=?aiBfmeCommand20@AICommandInterface@@QAEXPBVTeam@@HW4CommandSourceType@@@Z")
+#pragma comment(linker, "/alternatename:?aiGuardPosition@Open2Commands156960@@QAEXPBUCoord3D@@W4GuardMode@@W4CommandSourceType@@@Z=?aiGuardArea@AICommandInterface@@QAEXPBVPolygonTrigger@@W4GuardMode@@W4CommandSourceType@@@Z")
+#pragma comment(linker, "/alternatename:?unidentified_00015235@Open2WindowManager@@QAEXHPBDHPBXHHHH@Z=?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")
+#pragma comment(linker, "/alternatename:?AptLivingWorldWindowIndex@@YAHHH@Z=?Rva0009B4B0@@YAHHH@Z")
+#pragma comment(linker, "/alternatename:?g_aptLivingWorldWindowIndex@@3HA=?g_aptLivingWorldWindowIndex@@3PAXA")

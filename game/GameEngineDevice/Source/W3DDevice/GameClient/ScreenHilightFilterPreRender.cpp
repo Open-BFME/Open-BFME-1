@@ -61,3 +61,8 @@ bool ScreenHilightFilter::preRender(bool &skip,int &mode){
 
 
 
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:?bfmeCurrentCU@@YAIXZ=?m@Gen_00421e10@@QAEIXZ")
+#pragma comment(linker, "/alternatename:?bfmeCopyCuSnap@@YAXPAX0@Z=?rva00719CD0CreateGaussianVector@W3DShaderManager@@SAXPAV?$vector@URva00719AF0Element@@V?$allocator@URva00719AF0Element@@@_STL@@@_STL@@PBUGaussianParams@@@Z")
+#pragma comment(linker, "/alternatename:?HighlightDevice@@3PAUDevice@@A=?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")

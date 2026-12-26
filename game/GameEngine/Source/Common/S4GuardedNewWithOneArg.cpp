@@ -91,3 +91,9 @@ BfmeAptScreenOnlineQuickMatch *s4mk0055BC20( int a )
 
 class BfmeAptScreenOnlineCustomMatch;
 S4_GUARDED_NEW( 0055BCA0, 124, BfmeAptScreenOnlineCustomMatch *, TheBfmeOnlineCustomMatch )
+
+// Link-Census: the callees below have a byte-matched retail body under another name.
+#pragma comment(linker, "/alternatename:??0S4Guarded0055BA20@@QAE@H@Z=??0BfmeAptScreenOnlineLogin@@QAE@PAX@Z")
+#pragma comment(linker, "/alternatename:?g_s4Guard0055BA20@@3PAXA=?TheBfmeOnlineLogin@@3PAVBfmeAptScreenOnlineLogin@@A")
+#pragma comment(linker, "/alternatename:??0S4Guarded0055BB20@@QAE@H@Z=??0BfmeAptScreenOnlineChat@@QAE@H@Z")
+#pragma comment(linker, "/alternatename:??0S4Guarded0055BCA0@@QAE@H@Z=??0BfmeAptScreenOnlineCustomMatch@@QAE@H@Z")
