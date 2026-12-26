@@ -62,7 +62,7 @@ W3DTreeDrawModuleData::W3DTreeDrawModuleData() :
 {
 	m_toppleFX = 0;
 	m_bounceFX = 0;
-	m_stumpName.clear();
+	m_stumpName.StringBase<char>::clear();
 	m_killWhenToppled = true;
 	m_doTopple = false;
 	m_morphFX = 0;
