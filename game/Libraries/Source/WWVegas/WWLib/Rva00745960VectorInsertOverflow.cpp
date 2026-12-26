@@ -1,13 +1,11 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 
-struct Gen_t_007463a0_p24cd
+// The element of the vector W3DViewScreenToTerrain.cpp fills at 0x007463A0:
+// five dwords and a byte, copied one by one by 0x007416E0.
+struct Rva00746420Record
 {
-	char bytes[ 24 ];
-};
-
-struct Rva007417A0Element
-{
-	char bytes[ 24 ];
+	int m_words[ 5 ];
+	unsigned char m_flag;
 };
 
 // Retail reached the element copy through the ILT thunk at 0x000349FF; the
@@ -80,6 +78,9 @@ __forceinline Type *uninitialized_fill_n( Type *result, unsigned int count,
 template <class Type, class Allocator>
 class vector
 {
+public:
+	void push_back( const Type &value );
+
 protected:
 	void _M_insert_overflow( Type *position, const Type &value,
 		const __false_type &, unsigned int fillLength, bool atEnd );
@@ -143,6 +144,20 @@ void vector<Type, Allocator>::_M_insert_overflow( Type *position,
 	m_start = newStart;
 	m_end_of_storage = newStart + length;
 }
+
+// Retail 0x007463A0 (62 B): appends in place, or grows through the
+// _M_insert_overflow above by way of the thunk at 0x00023399.
+template <class Type, class Allocator>
+void vector<Type, Allocator>::push_back( const Type &value )
+{
+	if ( m_finish != m_end_of_storage )
+	{
+		elementConstruct( m_finish, &value );
+		++m_finish;
+	}
+	else
+		_M_insert_overflow( m_finish, value, __false_type(), 1, true );
+}
 }
 
-template class _STL::vector<Gen_t_007463a0_p24cd, _STL::allocator<Gen_t_007463a0_p24cd> >;
+template class _STL::vector<Rva00746420Record, _STL::allocator<Rva00746420Record> >;
