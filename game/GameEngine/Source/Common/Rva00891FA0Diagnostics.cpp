@@ -10,10 +10,9 @@ struct Rva00891FA0Record
 
 int g_rva00891FA0Ready;
 int g_rva00891FA0Value;
-extern "C" __declspec(dllimport) void __cdecl Rva00891FA0SendText(
-    const char *text);
-extern "C" __declspec(dllimport) void __cdecl Rva00891FA0SendRecord(
-    Rva00891FA0Record *record, int count);
+// Installed by bfmeInstallHandlersVB at VA 0x01337840 and 0x01337844.
+extern void (__cdecl *g_bfmeSlot05VB)(void);
+extern void (__cdecl *g_bfmeSlot06VB)(void);
 
 // ?d_00891fa0@@YAXXZ
 void d_00891fa0(void)
@@ -24,10 +23,10 @@ void d_00891fa0(void)
     char text[16];
     Rva00891FA0Record record;
     sprintf(text, "%06d", g_rva00891FA0Value);
-    Rva00891FA0SendText(text);
+    ((void (__cdecl *)(const char *))g_bfmeSlot06VB)(text);
     record.value = g_rva00891FA0Value;
     record.kind = 3;
-    Rva00891FA0SendRecord(&record, 5);
+    ((void (__cdecl *)(const void *, int))g_bfmeSlot05VB)(&record, 5);
 }
 
 void Rva00892150SetReady(int ready)
