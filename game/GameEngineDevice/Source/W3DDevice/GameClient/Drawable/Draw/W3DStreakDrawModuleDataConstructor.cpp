@@ -10,7 +10,7 @@
 class W3DStreakDrawModuleDataBase
 {
 public:
-	virtual void moduleDataAnchor();
+	virtual ~W3DStreakDrawModuleDataBase() {}
 
 private:
 	unsigned char m_unmodelled_04[4];
@@ -20,6 +20,7 @@ class W3DStreakDrawModuleData : public W3DStreakDrawModuleDataBase
 {
 public:
 	W3DStreakDrawModuleData();
+	virtual ~W3DStreakDrawModuleData();
 
 private:
 	float m_unmodelled_08;					// +0x08
