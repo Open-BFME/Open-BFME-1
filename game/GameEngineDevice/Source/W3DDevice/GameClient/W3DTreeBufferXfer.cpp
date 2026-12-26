@@ -8,59 +8,26 @@
 #include "sphere.h"
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
-
-
-
-
+#include "string_base.h"
 
 extern "C" __declspec(dllimport) int __cdecl _memicmp(const void *buf1, const void *buf2, unsigned int count);
 
-struct BfmeAsciiStringData
+// Both type-name comparisons inline the length-limited _memicmp. The
+// conditional return also preserves the shared 91-byte comparison.
+template <>
+inline int StringBase<char>::compareNoCase(const StringBase<char> &other) const
 {
-	UnsignedShort m_refCount;
-	UnsignedShort m_numCharsAllocated;
-	UnsignedShort m_len;
-	UnsignedShort m_pad;
-};
+	Int lenOther = other.getLength();
+	const char *pOther = other.str();
+	Int lenThis = getLength();
+	const char *pThis = str();
+	Int shorter = lenThis < lenOther ? lenThis : lenOther;
 
-// StringBase<char>::releaseBuffer (0x00887940): retail inlines ~AsciiString
-// at every scope exit and calls it directly, never the 0x0005EE90 stub.
-template <class T> class StringBase
-{
-	void releaseBuffer(void);
-	friend class AsciiString;
-};
+	Int diff = _memicmp(pThis, pOther, shorter);
+	return diff != 0 ? diff : lenThis - lenOther;
+}
 
-class AsciiString
-{
-public:
-	AsciiString() : m_data(0) {}
-	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
-
-	AsciiString &operator=(const AsciiString &other) { set(other); return *this; }
-	void set(const AsciiString &other);
-
-	Int getLength(void) const { return m_data ? m_data->m_len : 0; }
-	const char *str(void) const { return m_data ? (const char *)(m_data + 1) : ""; }
-
-	Int compareNoCase(const AsciiString &other) const
-	{
-		Int lenOther = other.getLength();
-		const char *pOther = other.str();
-		Int lenThis = getLength();
-		const char *pThis = str();
-		Int shorter = lenThis < lenOther ? lenThis : lenOther;
-
-		Int diff = _memicmp(pThis, pOther, shorter);
-		if (diff != 0)
-			return diff;
-
-		return lenThis - lenOther;
-	}
-
-private:
-	BfmeAsciiStringData *m_data;
-};
+#include "ascii_string.h"
 
 #include "../../../../Libraries/Include/Lib/Coord2D.h"
 
@@ -377,8 +344,8 @@ void W3DTreeBuffer::xfer(Xfer *xfer)
 		if (xfer->IsLoading()) {
 			Int j;
 			for (j = 0; j < m_numTreeTypes; j++) {
-				if (m_treeTypes[j].m_modelName.compareNoCase(modelName) == 0 &&
-						m_treeTypes[j].m_nameC.compareNoCase(modelTexture) == 0) {
+				if (m_treeTypes[j].m_modelName.StringBase<char>::compareNoCase(modelName) == 0 &&
+						m_treeTypes[j].m_nameC.StringBase<char>::compareNoCase(modelTexture) == 0) {
 					treeType = j;
 					break;
 				}
