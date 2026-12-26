@@ -197,27 +197,6 @@ public:
 		Real desiredSpeed);
 };
 
-class Rva001BA1C0Handler
-{
-public:
-	void rva001BA1C0(Object *obj, const Coord3D *goalPos);
-	Bool behavior(void *object, const Coord3D *position);
-};
-
-class Rva001BBBC0Mover
-{
-public:
-	void move(Object *obj, const Coord3D *goalPos, Real onPathDistToGoal,
-		Real desiredSpeed);
-};
-
-class Rva001BC510Mover
-{
-public:
-	void move(Object *obj, const Coord3D *goalPos, Real onPathDistToGoal,
-		Real desiredSpeed);
-};
-
 // The retail global at 0x012F0898 is EA's `GameLogic *TheGameLogic`, defined
 // once in game/GameEngine/Source/GameLogic/System/GameLogic.cpp. Referencing it
 // under the canonical spelling gives the linker one symbol; the stamp field is
@@ -256,6 +235,8 @@ private:
 	char m_pad094[1];
 	char m_moving;
 };
+
+typedef void (Rva001BC820Locomotor::*MoveStep)(Object *, const Coord3D *, Real, Real);
 
 void Rva001BC820Locomotor::locoUpdate_moveTowardsPosition(Object *obj,
 	const Coord3D &goalPos, Real onPathDistToGoal, Real desiredSpeed, Bool *blocked)
@@ -340,9 +321,12 @@ void Rva001BC820Locomotor::locoUpdate_moveTowardsPosition(Object *obj,
 				onPathDistToGoal, desiredSpeed);
 			break;
 		case 3:
-			((Rva001BC510Mover *)this)->move(obj, &goalPos,
-				onPathDistToGoal, desiredSpeed);
+		{
+			extern void j_00025c02(); // ILT to 0x001BC510
+			union { void (*entry)(); MoveStep move; } step = { j_00025c02 };
+			(this->*step.move)(obj, &goalPos, onPathDistToGoal, desiredSpeed);
 			break;
+		}
 		case 1:
 			((Rva001BB0D0Mover *)this)->move(obj, &goalPos,
 				onPathDistToGoal, desiredSpeed);
@@ -350,9 +334,12 @@ void Rva001BC820Locomotor::locoUpdate_moveTowardsPosition(Object *obj,
 		case 5:
 			break;
 		default:
-			((Rva001BBBC0Mover *)this)->move(obj, &goalPos,
-				onPathDistToGoal, desiredSpeed);
+		{
+			extern void j_0001e821(); // ILT to 0x001BBBC0
+			union { void (*entry)(); MoveStep move; } step = { j_0001e821 };
+			(this->*step.move)(obj, &goalPos, onPathDistToGoal, desiredSpeed);
 			break;
+		}
 	}
 
 	BfmeOwnerJC *tail;
@@ -368,7 +355,12 @@ void Rva001BC820Locomotor::locoUpdate_moveTowardsPosition(Object *obj,
 	// contributes no machine-code instruction.
 	_ReadWriteBarrier();
 	if (!(tail && ((Rva001B3FE0 *)tail)->test()))
-		((Rva001BA1C0Handler *)this)->rva001BA1C0(obj, &goalPos);
+	{
+		typedef Bool (Rva001BC820Locomotor::*HandleBehaviorZ)(Object *, const Coord3D *);
+		extern void j_0000febb(); // ILT to 0x001BA1C0
+		union { void (*entry)(); HandleBehaviorZ behavior; } height = { j_0000febb };
+		(this->*height.behavior)(obj, &goalPos);
+	}
 
 	((Thing *)obj)->rva00132200(&m_savedTransform);
 	m_moving = 0;
@@ -535,6 +527,9 @@ void Locomotor::locoUpdate_moveTowardsAngle(Object *obj, Real goalAngle)
 		desiredPos.x += Cos(goalAngle) * 1000.0f;
 		desiredPos.y += Sin(goalAngle) * 1000.0f;
 		((BfmeC1054 *)this)->bfmeGo1054C((BfmeD1054 *)obj, (int)&desiredPos, 0);
-		((Rva001BA1C0Handler *)this)->behavior(obj, obj->getPosition());
+		typedef Bool (Locomotor::*HandleBehaviorZ)(Object *, const Coord3D *);
+		extern void j_0000febb(); // ILT to 0x001BA1C0
+		union { void (*entry)(); HandleBehaviorZ behavior; } height = { j_0000febb };
+		(this->*height.behavior)(obj, obj->getPosition());
 	}
 }
