@@ -10,15 +10,6 @@ void Rva00170E90Tiny::m( int )
 {
 }
 
-struct Rva00170F20Tiny
-{
-	void m( int );
-};
-
-void Rva00170F20Tiny::m( int )
-{
-}
-
 struct Rva00170F70Tiny
 {
 	void m( int );

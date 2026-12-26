@@ -12622,7 +12622,6 @@ name,address,notes
 ??_GCommandButtonHuntUpdate@@UAEPAXI@Z,0x0000EF2A,constructor-installed vtable 0x010BD004 slot zero routes through this ILT to scalar wrapper 0x0028AD70
 ??_GCommandSet@@UAEPAXI@Z,0x00021166,CommandSet vtable 0x010FB7C0 slot-zero ILT; retail thunk routes to scalar wrapper 0x0049C8D0;ilt-verified=T7-follows-public-complete-dtor
 ??_GCommandSetUpgrade@@MAEPAXI@Z,0x0003E12B,vtable 0x00CCC444 slot zero routes through this ILT to scalar wrapper 0x002D42A0
-??_GContinueState@@MAEPAXI@Z,0x0000D79C,dedicated vtable 0x010979B8 slot zero routes through this ILT to scalar wrapper 0x0017F290
 ??_GCostModifierUpgrade@@UAEPAXI@Z,0x00049CD8,unique primary vtable 0x010CC5AC slot zero routes through this ILT to scalar wrapper 0x002D46A0; object-symbol=??_GGen_dtor_002d46a0@@UAEPAXI@Z
 ??_GCreateModule@@MAEPAXI@Z,0x0003020B,primary class vtable slot zero ILT to 0x0024F4D0
 ??_GCreateObjectDie@@MAEPAXI@Z,0x0000523B,vtable 0x00CB2B2C slot zero routes through this ILT to scalar wrapper 0x00254770
