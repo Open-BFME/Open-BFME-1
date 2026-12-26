@@ -15,8 +15,18 @@ extern "C" void __cdecl _ReadWriteBarrier(void);
 #define KEEP_USE(v) { if (v) _ReadWriteBarrier(); else _ReadWriteBarrier(); }
 
 // 0x01337A30: the Apt string pool; slot 1 releases a block.
-struct BfmeStringPool3AF0 { void *unused; void (__cdecl *free)(void *); };
-extern BfmeStringPool3AF0 *g_bfmeStringPool1284;
+struct BfmeStringPool3AF0 { void *m_alloc; void (__cdecl *m_free)(void *); };
+extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
+
+struct Rva00891B80Block;
+class EAStringC
+{
+	Rva00891B80Block *m_block;
+public:
+	EAStringC();
+	~EAStringC();
+};
+extern "C" EAStringC bfmeObjDAE[178];
 
 struct StringBlock008B06C0 { unsigned short refs, length, capacity, flags; char text[1]; };
 class BfmeStrVKI
@@ -27,7 +37,7 @@ public:
 	{
 		StringBlock008B06C0 *data = m_block;
 		if (--data->refs == 0)
-			g_bfmeStringPool1284->free(data);
+			g_rva01337A30AllocPair->m_free(data);
 	}
 	void bfmeSetVKI(const char *text);
 	StringBlock008B06C0 *m_block;
@@ -65,7 +75,13 @@ class BfmeItemDX;
 void bfmePush(BfmeItemDX *);
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned);
 class BfmeHeld99CB0;
-class Rva89ACB0Holder
+class Rva00897590HeaderedDelete
+{
+public:
+	static void operator delete(void *storage, unsigned int size);
+};
+
+class Rva89ACB0Holder : public Rva00897590HeaderedDelete
 {
 public:
 	Rva89ACB0Holder(BfmeHeld99CB0 *);
@@ -76,7 +92,6 @@ public:
 		bfmePush((BfmeItemDX *)block);
 		return block;
 	}
-	static void operator delete(void *, unsigned);
 	char m_00[0x1c];
 };
 
@@ -107,9 +122,7 @@ extern Rva008AE770Stack Rva008AE770TheStack;
 
 struct Rva00899C20Registry;
 extern Rva00899C20Registry *g_Va013387D8;
-extern unsigned char g_Va013385F8;		// the string "Object"
 extern void *g_Rva01337A28Index;		// class name to class function
-extern int g_bfmeRouteKeys1282[];		// the event handler names
 
 // Event handler slots; the first eight are looked up here.
 struct BfmeSlot1220 { unsigned int m_flags; int m_index; };
@@ -220,8 +233,10 @@ void BfmeNodeDX::finish008B06C0()
 		Rva89ACB0Holder *hash = new Rva89ACB0Holder(0);
 		((Gen_00899320 *)data->m_hash)->bfmeSet((BfmeTaggedItem *)hash);
 	}
+	// StringPoolInitialize assigns "movieclip" to entry 94.
+	EAStringC (&g_bfmeRouteKeys1282)[178] = bfmeObjDAE;
 	setPrototype(data, (Rva008CF740Value *)(((Rva008CF740Value *)((BfmeLookup1279 *)((char *)g_Va013387D8 + 8))->bfmeLookup1279(
-		*(BfmeKey1279 *)&g_Va013385F8))->slot18()->m_link0C & ~1));
+		*(BfmeKey1279 *)&g_bfmeRouteKeys1282[94]))->slot18()->m_link0C & ~1));
 
 	if (movie->count() > 0)
 	{
