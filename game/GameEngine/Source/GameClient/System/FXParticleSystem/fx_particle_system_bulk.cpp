@@ -6361,16 +6361,8 @@ __declspec(naked) RenderObjectDrawModuleTemplate::~RenderObjectDrawModuleTemplat
     }
 }
 
-// ??1StreakDrawModuleTemplate@FXParticleSystem@@UAE@XZ
-StreakDrawModuleTemplate::~StreakDrawModuleTemplate()
-{
-    unsigned char *info = this ? (unsigned char *)this + 8 : 0;
-    *(volatile unsigned int *)info = (unsigned int)g_vtbl_01073744;
-
-    unsigned char *base = this ? (unsigned char *)this + 4 : 0;
-    *(volatile unsigned int *)base = (unsigned int)__identifier("??_7?$CategoryModuleInfo@$05@FXParticleSystem@@6B@");
-    *(volatile unsigned int *)this = (unsigned int)g_vtbl_01073758;
-}
+// ??1StreakDrawModuleTemplate@FXParticleSystem@@UAE@XZ: retail body 0x005D8750 lives in StreakDrawModuleTemplateDestructorThunk.cpp;
+// the body here was a second strong definition.
 
 // ??1TerrainCollisionModuleInfo@FXParticleSystem@@UAE@XZ is defined in TerrainCollisionModuleInfoDestructorThunk.cpp.
 
