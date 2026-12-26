@@ -34,7 +34,7 @@
 multi_name.family = 0
 multi_name.different = 0
 size_outlier.indicted = 1
-ctor_vtable.contradicted = 19
+ctor_vtable.contradicted = 18
 ctor_vtable.unreadable = 0
 one_identity.surplus = 2071
 # Retail registration proves DynamicPortalBehaviour owns ctor 001F8B80 and factory 001156B0; four false aliases retired.
@@ -43,7 +43,6 @@ one_identity.surplus = 2071
 null_reloc.rows = 50
 null_reloc.bodies = 18
 null_reloc.max_unreadable = 1000
-@ ctor_vtable.contradicted 0x00126760 ??0RunOffMapBehaviorModuleData@@QAE@XZ
 @ ctor_vtable.contradicted 0x001EE950 ??0SpyVisionUpdate@@QAE@PAVThing@@PBVModuleData@@@Z
 @ ctor_vtable.contradicted 0x0020D5C0 ??0BunkerBusterBehavior@@QAE@PAVThing@@PBVModuleData@@@Z
 @ ctor_vtable.contradicted 0x0020D5C0 ??0CheckpointUpdate@@QAE@PAVThing@@PBVModuleData@@@Z
