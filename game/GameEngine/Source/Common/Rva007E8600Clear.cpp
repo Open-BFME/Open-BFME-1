@@ -16,10 +16,23 @@ extern void *g_rva007e8530;
 
 namespace ATL
 {
+// Defined in the class, as in atlbase.h, so this copy and the ones the units
+// that include the ATL headers emit fold together instead of colliding.
 class CAtlWinModule
 {
 public:
-	~CAtlWinModule();
+	__declspec(noinline) ~CAtlWinModule()
+	{
+		rva007e8530_bar(this, g_rva007e8530);
+		int z = 0;
+		if (m_20 != 0)
+		{
+			free(m_20);
+			m_20 = (void *)z;
+		}
+		m_24 = z;
+		m_28 = z;
+	}
 
 private:
 	char m_pad[0x20];
@@ -28,16 +41,9 @@ private:
 	int m_28;
 };
 
-CAtlWinModule::~CAtlWinModule()
+// Emits the destructor above; no retail twin.
+void forceCAtlWinModuleDestructor(CAtlWinModule *module)
 {
-	rva007e8530_bar(this, g_rva007e8530);
-	int z = 0;
-	if (m_20 != 0)
-	{
-		free(m_20);
-		m_20 = (void *)z;
-	}
-	m_24 = z;
-	m_28 = z;
+	module->~CAtlWinModule();
 }
 }

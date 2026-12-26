@@ -130,7 +130,7 @@ class WorkerAIUpdate
 	  public BfmeWorkerInterfaceTail1,
 	  public BfmeWorkerInterfaceTail2
 {
-public:
+protected:
 	virtual ~WorkerAIUpdate();
 
 private:
@@ -144,7 +144,7 @@ private:
 	AudioEventRTS m_suppliesDepletedVoice;
 };
 
-// ??1WorkerAIUpdate@@UAE@XZ
+// ??1WorkerAIUpdate@@MAE@XZ
 WorkerAIUpdate::~WorkerAIUpdate()
 {
 	if (m_dozerMachine)

@@ -1,30 +1,31 @@
-// cl: /O2 /GR- /EHsc-
+// cl: /DNDEBUG /MD /EHsc
 //
 // FlightDeckBehaviorModuleData scalar-deleting destructor, retail 0x002131F0
 // (30 bytes).  Its dedicated vtable at 0x010A8268 is installed by the exact
 // named constructor at 0x002131B0; slot zero routes through ILT 0x00029609.
 
-// The scalar-deleting destructor (??_G, matched 30B row) must call the rowed
-// complete destructor ??1Rva00213220 (0x00213220, defined in
-// BigPairMemberDtors.cpp) rather than a FlightDeckBehaviorModuleData
-// complete destructor nothing defines. An explicit empty derived destructor
-// inlines into the generated ??_G wrapper, leaving the direct base call.
-class Rva00213220
+// The destructor (0x00213220) is implicit: it stores no table of its own,
+// destroys the one member that needs it, then the base.
+class ActiveBodyModuleData
 {
 public:
-	~Rva00213220();
+	virtual ~ActiveBodyModuleData();
 };
 
-class FlightDeckBehaviorModuleData : public Rva00213220
+class AttributeModifierAuraUpdateModuleDataMemberD
 {
 public:
-	virtual ~FlightDeckBehaviorModuleData();
+	~AttributeModifierAuraUpdateModuleDataMemberD();
+
+private:
+	void *m_data;
 };
 
-// ??1FlightDeckBehaviorModuleData@@UAE@XZ present-unmatched
-FlightDeckBehaviorModuleData::~FlightDeckBehaviorModuleData()
+class FlightDeckBehaviorModuleData : public ActiveBodyModuleData
 {
-}
+	char m_pad[0x5C - 4];
+	AttributeModifierAuraUpdateModuleDataMemberD m_member;
+};
 
 // The implicit copy constructor (no retail twin) emits the vftable and with
 // it ??_G without a second, non-retail copy of the default constructor.

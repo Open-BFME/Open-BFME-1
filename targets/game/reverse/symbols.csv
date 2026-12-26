@@ -4711,12 +4711,12 @@ name,address,notes
 ??1AIMoveToState@@MAE@XZ,0x00046D7B,exact constructor 0x00173430 and dedicated vtable 0x01098F08 establish the protected complete destructor called by wrapper 0x00182120
 ??1AIMoveToStateSA@@UAE@XZ,0x0004B475,constructor 0x00173620 and dedicated vtable 0x01098FA8 establish the protected complete destructor called by wrapper 0x00182150; destructor chains to exact AIInternalMoveToState
 ??1AIPanicState@@UAE@XZ,0x0001CA08,exact constructor 0x0017FBE0 and dedicated vtable 0x0109A988 establish the protected complete destructor called by wrapper 0x001855C0 ilt-verified=T1-access(efp=1.30e-03)
-??1AIPickUpCrateState@@MAE@XZ,0x0004B213,vtable 0x00C960D0 slots name AIPickUpCrateState; protected complete destructor called by wrapper 0x0015CDD0
+??1AIPickUpCrateState@@UAE@XZ,0x0004B213,vtable 0x00C960D0 slots name AIPickUpCrateState; complete destructor called by wrapper 0x0015CDD0
 ??1AIQuarrelState@@UAE@XZ,0x000317A0,constructor 0x001719A0 and dedicated vtable 0x01098470 establish the protected complete destructor called by wrapper 0x00180410
 ??1AIRampageState@@UAE@XZ,0x00040967,constructor 0x001719F0 and dedicated vtable 0x010984D8 establish the protected complete destructor called by wrapper 0x00180510
 ??1AIStateMachine@@MAE@XZ,0x00020D9C,protected complete destructor ILT called by scalar wrapper 0x00187240; route reaches matched body 0x00187270 and exact constructor 0x00185A20 installs dedicated vtable 0x0109AEF8
 ??1AITNGuardAttackAggressorState@@UAE@XZ,0x00046D30,vtable 0x00C9B7A0 slots name AITNGuardAttackAggressorState; protected complete destructor called by wrapper 0x0018B360 ilt-verified=T1-access(efp=4.57e-03)
-??1AITNGuardIdleState@@MAE@XZ,0x00022FB1,vtable 0x00C9B5E0 slots name AITNGuardIdleState; protected complete destructor called by wrapper 0x0018AF30
+??1AITNGuardIdleState@@UAE@XZ,0x00022FB1,vtable 0x00C9B5E0 slots name AITNGuardIdleState; complete destructor called by wrapper 0x0018AF30
 ??1AITNGuardInnerState@@UAE@XZ,0x00041ED4,vtable 0x00C9B560 slots name AITNGuardInnerState; protected complete destructor called by wrapper 0x0018AEF0 ilt-verified=T1-access(efp=1.63e-03)
 ??1AITNGuardMachine@@MAE@XZ,0x0003D4C9,protected complete destructor ILT called by scalar wrapper 0x00189E10; exact constructor 0x0018AFB0 installs dedicated vtable 0x0109B4B0
 ??1AITNGuardOuterState@@UAE@XZ,0x000321A0,vtable 0x00C9B650 slots name AITNGuardOuterState; protected complete destructor called by wrapper 0x0018AF70 ilt-verified=T1-access(efp=2.28e-03)
@@ -4997,7 +4997,6 @@ name,address,notes
 ??1BfmeMsgVJH@@QAE@XZ,0x007E86C0,pin
 ??1BfmeMsgVJI@@QAE@XZ,0x007E86C0,pin
 ??1BfmeMultiBaseZX@@UAE@XZ,0x00047C53,Open-BFME5 deepest base destructor the 0x00289B00 destructor calls
-??1BfmeNamedBaseBG@@UAE@XZ,0x0061E3E0,Open-BFME5 scaffold base dtor in BfmeNamedCtorBG.cpp; retail base-class destructor the named dtor 0x0060AB40 calls last, still a dump
 ??1BfmeNamedTimerAsciiString@@QAE@XZ,0x00887940,NamedTimerInfo member at +0x04 is the retail AsciiString object destroyed second
 ??1BfmeNamedTimerUnicodeString@@QAE@XZ,0x008881D0,NamedTimerInfo member at +0x08 is the retail UnicodeString object destroyed first
 ??1BfmeNodeY@@QAE@XZ,0x00028EC0,node dtor in bfmeUnregisterY 0x0035ADC0 (sibling of 0x0035AC30)
@@ -9226,7 +9225,7 @@ name,address,notes
 ??1Open2Rec5822D0@@QAE@XZ,0x00581F30,destructor of the 12-byte record whose copy constructor is the landed ??0Open2Rec5822D0@@QAE@ABV0@@Z at 0x005822D0; the parser at 0x00584C30 destroys the same stack record it copy-constructs from; the two StringBase<char> members chain through releaseBuffer 0x00887940
 ??1OpenContain@@UAE@XZ,0x00039D6A,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x002262E0
 ??1OptionPreferences@@UAE@XZ,0x00001307
-??1OrConditionAllocation@@MAE@XZ,0x00030959,exact constructor 0x0034F890 and dedicated vtable 0x00CE84D8 establish the protected complete destructor called by wrapper 0x00350DD0
+??1OrCondition@@UAE@XZ,0x00030959,exact constructor 0x0034F890 and dedicated vtable 0x00CE84D8 establish the complete destructor called by wrapper 0x00350DD0
 ??1OrthoEmissionVelocityModule@FXParticleSystem@@UAE@XZ,0x00033753,destructor ILT used by the OrthoEmissionVelocityModule scalar-deleting destructor
 ??1OutwardEmissionVelocityModule@FXParticleSystem@@UAE@XZ,0x00034829,destructor ILT used by the OutwardEmissionVelocityModule scalar-deleting destructor
 ??1PB_DeepBase@@UAE@XZ,0x00047C53,Open-BFME5 SlaveWatcherBehavior base destructor ILT pin
@@ -10113,7 +10112,7 @@ name,address,notes
 ??1WindowTransitionINI@@QAE@XZ,0x008512E0,TU-local BFME INI ABI declaration for GameWindowTransitionsHandler::load
 ??1WindowVideo@@QAE@XZ,0x000253E7
 ??1WorkerAIUpdate@@MAE@XZ,0x0003EFBD,constructor installs vtable 0x010C9F58 whose first slot reaches deleting wrapper 0x002C8340; wrapper directly calls this protected scalar-destructor ILT thunk
-??1WorkerStateMachine@@MAE@XZ,0x0003EC0C,constructor installs vtable 0x010CA1F0 whose first slot reaches deleting wrapper 0x002C8760; wrapper directly calls this protected scalar-destructor ILT thunk
+??1WorkerStateMachine@@UAE@XZ,0x0003EC0C,constructor installs vtable 0x010CA1F0 whose first slot reaches deleting wrapper 0x002C8760; wrapper directly calls this scalar-destructor ILT thunk
 ??1WoundArrowUpdate@@MAE@XZ,0x00003BD4,destructor ILT to 0x0026E010
 ??1WriteLockClass@BoxDynamicVBAccessClass@@QAE@XZ,0x0091F240,TU-local DynamicVB lock ABI for BoxRenderObjClass::render_box
 ??1WriteLockClass@DynamicIBAccessClass@@QAE@XZ,0x0091D4E0,DynamicIB lock ABI for BoxRenderObjClass::render_box
@@ -10950,7 +10949,6 @@ name,address,notes
 ??_7ObjectWeaponStatusHelper@@6BUpdateModuleInterface@@@,0x0109E804,secondary vtable at this+0x10
 ??_7OnlineLoginFunctorWrapper@@6B@,0x00D080B0,16-byte OnlineLogin fscommand functor wrapper vtable (refcount then vptr then this/method)
 ??_7OnlineLoginInitGadgetsFunctorWrapper@@6B@,0x00D080BC,16-byte OnlineLogin InitGadgets functor wrapper vtable used by _bfme_setAptScreenRef
-??_7OrConditionAllocation@@6B@,0x00CE84D8,exact constructor 0x0034F890 installs this dedicated vtable
 ??_7ParkingPlaceBehavior@@6BPPB_DeepBase@@@,0x010A2A1C,exact constructor 0x001F59F0 installs this dedicated vtable; slot zero ILT 0x0002F80B reaches scalar wrapper 0x001F5F30
 ??_7PartitionFilter@@6B@,0x00C83B5C,355B25ED50 temporary-filter destruction restores this base table; slots deleting wrapperC3BB0 through43CB6 and purecall88C500 and default player maskC3BA0 through3B9E4 independently decoded
 ??_7PartitionFilter@Rva00327D30@@6B@,0x00C83B5C,retail 00327D30 +099 installs BFME filter base table; existing canonical table pin independently identifies slots
@@ -11014,7 +11012,6 @@ name,address,notes
 ??_7ReverseSoundTransition@@6B@,0x00D0CAB8,vtable whose slots name ReverseSoundTransition
 ??_7RiderChangeContain@@6B@,0x00CACAF0,exact constructor 0x00229FB0 installs this dedicated vtable; slot zero ILT 0x000310AC reaches scalar wrapper 0x0022A510
 ??_7Rva000C8480Owner@@6B@,0x00C83CA4,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x000C8480 calls; autopin
-??_7Rva000E9A40@@6B@,0x00C84DF0,Open-BFME5 own vtable stored by the 0x000E9A40 destructor
 ??_7Rva0014C850Store@@6B@,0x00C959D4,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0014C850 calls; autopin
 ??_7Rva001FC330MultiTailDtor@@6BRva00047C53MultiBase@@@,0x00CA40C4,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x001FC330 calls; autopin
 ??_7Rva001FC330MultiTailDtor@@6BRva1FC330IfaceA@@@,0x00CA4108,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x001FC330 calls; autopin
@@ -12567,12 +12564,12 @@ name,address,notes
 ??_GAIMoveToState@@MAEPAXI@Z,0x0001E0F6,dedicated vtable 0x01098F08 slot zero routes to scalar wrapper 0x00182120
 ??_GAIMoveToStateSA@@UAEPAXI@Z,0x0001B0CC,dedicated vtable 0x01098FA8 slot zero routes to scalar wrapper 0x00182150
 ??_GAIPanicState@@UAEPAXI@Z,0x00002A45,dedicated vtable 0x0109A988 slot zero routes to scalar wrapper 0x001855C0 ilt-verified=T1-access(efp=1.30e-03)
-??_GAIPickUpCrateState@@MAEPAXI@Z,0x00044599,vtable 0x00C960D0 slot zero routes through this ILT to scalar wrapper 0x0015CDD0
+??_GAIPickUpCrateState@@UAEPAXI@Z,0x00044599,vtable 0x00C960D0 slot zero routes through this ILT to scalar wrapper 0x0015CDD0
 ??_GAIPlayer@@UAEPAXI@Z,0x00046CDB,vtable 0x00C968B0 slot zero routes through this ILT to scalar wrapper 0x00161DF0;ilt-verified=T1-access(efp=3.52e-03)
 ??_GAIQuarrelState@@UAEPAXI@Z,0x0001B243,dedicated vtable 0x01098470 slot zero routes to scalar wrapper 0x00180410
 ??_GAIRampageState@@UAEPAXI@Z,0x0003F07B,dedicated vtable 0x010984D8 slot zero routes to scalar wrapper 0x00180510
 ??_GAITNGuardAttackAggressorState@@UAEPAXI@Z,0x0001C9F9,vtable 0x00C9B7A0 slot zero routes through this ILT to scalar wrapper 0x0018B360 ilt-verified=T1-access(efp=4.57e-03)
-??_GAITNGuardIdleState@@MAEPAXI@Z,0x00041D62,vtable 0x00C9B5E0 slot zero routes through this ILT to scalar wrapper 0x0018AF30
+??_GAITNGuardIdleState@@UAEPAXI@Z,0x00041D62,vtable 0x00C9B5E0 slot zero routes through this ILT to scalar wrapper 0x0018AF30
 ??_GAITNGuardInnerState@@UAEPAXI@Z,0x00045D3B,vtable 0x00C9B560 slot zero routes through this ILT to scalar wrapper 0x0018AEF0 ilt-verified=T1-access(efp=1.63e-03)
 ??_GAITNGuardOuterState@@UAEPAXI@Z,0x00048540,vtable 0x00C9B650 slot zero routes through this ILT to scalar wrapper 0x0018AF70 ilt-verified=T1-access(efp=2.28e-03)
 ??_GAITunnelNetworkGuardState@@UAEPAXI@Z,0x000416F5,dedicated vtable 0x010982B8 slot zero routes to scalar wrapper 0x00180290;ilt-verified=T1-access(efp=3.91e-03)
@@ -12769,7 +12766,7 @@ name,address,notes
 ??_GObjectTypes@@MAEPAXI@Z,0x0003DFBE,dedicated vtable 0x00C9FB2C slot zero routes through this ILT to scalar wrapper 0x001DC3D0
 ??_GObjectWeaponStatusHelper@@MAEPAXI@Z,0x0000BF0A,primary class vtable slot zero ILT to 0x001C1480;ilt-verified=T1-access(efp=1.63e-03)
 ??_GOneRingPenaltyUpdate@@MAEPAXI@Z,0x0000B131,primary class vftable slot zero ILT to 0x00298FA0
-??_GOrConditionAllocation@@MAEPAXI@Z,0x0002A1DF,dedicated vtable 0x00CE84D8 slot zero routes through this ILT to scalar wrapper 0x00350DD0
+??_GOrCondition@@UAEPAXI@Z,0x0002A1DF,dedicated vtable 0x00CE84D8 slot zero routes through this ILT to scalar wrapper 0x00350DD0
 ??_GParticleEmitterPrototypeClass@@UAEPAXI@Z,0x00036197,constructor-installed vtable 0x01095704 slot zero routes through this ILT to 0x0014ABD0
 ??_GPartitionFilterFlammable@@UAEPAXI@Z,0x0003E595,vtable 0x00CBE9EC slot zero routes through this ILT to scalar wrapper 0x00292590;ilt-verified=T1-access(efp=9.46e-03)
 ??_GPartitionFilterPlayer@@UAEPAXI@Z,0x00003EB8,vtable 0x00C9688C slot zero routes through this ILT to scalar wrapper 0x00161360
@@ -12951,7 +12948,6 @@ name,address,notes
 ?Add_Line@Render2DClass@@QAEXABVVector2@@0MK@Z,0x0002A92D,Render2DClass::Add_Outline four direct calls to the retail link thunk
 ?Add_Line@Render2DClass@@QAEXABVVector2@@0MKK@Z,0x000409E4,BFME W3DDisplay two-color drawLine callee; ILT to the retail Add_Line body at 0x006E7750
 ?Add_Mesh@DX8TextureCategoryClass@@QAEIAAVVertex_Split_Table@@IIPAVIndexBufferClass@@I@Z,0x009471F0,retail Insert_To_Texture_Category calls the existing DX8TextureCategoryClass Add_Mesh body twice with its proven split table index buffer and pass arguments
-?Add_Object@PredictiveLODOptimizerClass@@SAXPAVRenderObjClass@@@Z,0x0097A512,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0097A360 calls; autopin
 ?Add_Prototype_Impl@AssetManagerImpl@@QAEXPAX@Z,0x009EF1A0,Add_Prototype thiscall impl body
 ?Add_Quad@Render2DClass@@QAEXABVRectClass@@0KKKK@Z,0x0004183A,retail ILT thunk to the six-argument quad body at 0x006E7210
 ?Add_Record_Texture@@YAXABV?$RefCountPtr@VTextureClass@@@@@Z,0x00937CC0,statistics.cpp file-static Add_Record_Texture (argument in esi); called from Record_Texture 0x00937D60; body still 3 bytes off (EH state placement)

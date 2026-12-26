@@ -14,10 +14,10 @@ public:
 extern "C" char RenderObjectDrawCategory_vtbl4;
 extern "C" char ModuleTemplate_vtbl0;
 
-class RenderObjectDrawTemplateBase
+class __declspec(novtable) RenderObjectDrawTemplateBase
 {
 public:
-	__forceinline ~RenderObjectDrawTemplateBase()
+	__forceinline virtual ~RenderObjectDrawTemplateBase()
 	{
 		void *category = this ? (unsigned char *)this + 4 : 0;
 		*(void **)category = &RenderObjectDrawCategory_vtbl4;
@@ -25,10 +25,10 @@ public:
 	}
 };
 
-class RenderObjectDrawModuleTemplate : public RenderObjectDrawTemplateBase
+class __declspec(novtable) RenderObjectDrawModuleTemplate : public RenderObjectDrawTemplateBase
 {
 public:
-	~RenderObjectDrawModuleTemplate();
+	virtual ~RenderObjectDrawModuleTemplate();
 };
 
 // ??1RenderObjectDrawModuleTemplate@FXParticleSystem@@UAE@XZ

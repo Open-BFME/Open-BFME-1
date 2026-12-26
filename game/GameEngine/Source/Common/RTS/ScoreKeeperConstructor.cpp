@@ -36,6 +36,7 @@ class ScoreKeeper : public Snapshot
 {
 public:
 	ScoreKeeper(void);
+	virtual ~ScoreKeeper(void);	// retail body 0x000E9A40, Rva000E9A40Destructor.cpp
 	void reset(Int playerIdx);
 
 	virtual void crc(void) { }

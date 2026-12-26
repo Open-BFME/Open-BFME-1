@@ -135,6 +135,8 @@ class WorkerAIUpdate
 {
 public:
 	WorkerAIUpdate(Thing *thing, const ModuleData *moduleData);
+
+protected:
 	virtual ~WorkerAIUpdate();
 
 private:

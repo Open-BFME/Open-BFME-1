@@ -5,27 +5,34 @@
 // slot zero routes through ILT 0x0003D861 to this 30-byte wrapper, whose
 // complete destructor is reached through ILT 0x0001F76C.
 
-// The scalar-deleting destructor (??_G, matched 30B row) must call the rowed
-// complete destructor ??1Rva00259320 (0x00259320, defined in
-// Q4PairSubobjectDtors.cpp) rather than a CloudBreakSpecialPowerModuleData
-// complete destructor nothing defines. An explicit empty derived destructor
-// inlines into the generated ??_G wrapper, leaving the direct base call.
-class Rva00259320
+// The destructor (0x00259320) is implicit: it stores no table of its own, destroys
+// the one member that needs it, then the base.
+class SpecialPowerModuleData
 {
 public:
-	~Rva00259320();
+	virtual ~SpecialPowerModuleData();
 };
 
-class CloudBreakSpecialPowerModuleData : public Rva00259320
+template <class T> class StringBase
+{
+	void releaseBuffer();
+	friend class AsciiStringMember;
+};
+
+class AsciiStringMember
 {
 public:
-	virtual ~CloudBreakSpecialPowerModuleData();
+	__forceinline ~AsciiStringMember() { reinterpret_cast<StringBase<char> *>(this)->releaseBuffer(); }
+
+private:
+	void *m_data;
 };
 
-// ??1CloudBreakSpecialPowerModuleData@@UAE@XZ present-unmatched
-CloudBreakSpecialPowerModuleData::~CloudBreakSpecialPowerModuleData()
+class CloudBreakSpecialPowerModuleData : public SpecialPowerModuleData
 {
-}
+	char m_pad[0x218 - 4];
+	AsciiStringMember m_member;
+};
 
 // The implicit copy constructor (no retail twin) emits the vftable and with
 // it ??_G without a second, non-retail copy of the default constructor.

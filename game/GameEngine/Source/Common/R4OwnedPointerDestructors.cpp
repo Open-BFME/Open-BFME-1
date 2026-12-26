@@ -93,7 +93,7 @@ public:
 		m_owned = 0;                                                          \
 	}
 
-R4_OWNED_PTR_DTOR_GUARDED( Rva00173F30, R4Base000A1B30, 0x20 )
+R4_OWNED_PTR_DTOR_GUARDED( AIBackAwayAndCowerState, R4Base000A1B30, 0x20 )
 R4_OWNED_PTR_DTOR_GUARDED( Rva001780A0, AIInternalMoveToState, 0x4C )
 R4_OWNED_PTR_DTOR_GUARDED( Rva00179550, AIInternalMoveToState, 0x5C )
 

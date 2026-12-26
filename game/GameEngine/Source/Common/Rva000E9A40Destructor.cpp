@@ -27,11 +27,8 @@
 //   +0x2E8  a StringBase<unsigned short> (UnicodeString) releaseBuffer
 //           (retail 0x008881D0) -- state 4, torn down FIRST
 //
-// IDENTITY IS NOT FULLY RECOVERED: the field shape (three lone ThingTemplate
-// count-maps, one MAX_PLAYER_COUNT-sized array of the same map, a
-// UnicodeString) strongly resembles a ScoreKeeper-shaped tally object, but no
-// exact matching ZH header carries a UnicodeString alongside the three ZH
-// ScoreKeeper maps, so this stays address-derived.
+// Identity: ScoreKeeper. The matched constructor (0x000EA390) stores the same
+// vtable and builds the same members; ilt_oracle confirms ??1ScoreKeeper here.
 
 class BfmeBaseVUQ
 {
@@ -66,10 +63,10 @@ private:
 	void *m_data;
 };
 
-class Rva000E9A40 : public BfmeBaseVUQ
+class ScoreKeeper : public BfmeBaseVUQ
 {
 public:
-	virtual ~Rva000E9A40(void);
+	virtual ~ScoreKeeper(void);
 	virtual void bfmePure000E9A40(void) = 0;	// keeps MSVC from emitting its own vftable
 
 private:
@@ -81,7 +78,7 @@ private:
 	BfmeDtorMemberG000E9A40 m_str;				// +0x2E8
 };
 
-// @??1Rva000E9A40@@UAE@XZ 0x000E9A40
-Rva000E9A40::~Rva000E9A40(void)
+// @??1ScoreKeeper@@UAE@XZ 0x000E9A40
+ScoreKeeper::~ScoreKeeper(void)
 {
 }

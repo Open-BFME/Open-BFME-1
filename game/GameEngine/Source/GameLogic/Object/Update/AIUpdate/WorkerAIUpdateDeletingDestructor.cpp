@@ -20,11 +20,7 @@ protected:
 	virtual ~WorkerAIUpdate();
 };
 
-// symbols.csv pins this protected spelling at ILT 0x0003EFBD, which jumps to the
-// matched ??1WorkerAIUpdate@@UAE@XZ (0x002C7A80, WorkerAIUpdateDestructorThunk.cpp).
-// An empty stand-in defined here was a non-retail strong copy; bind the name
-// to that row instead.
-#pragma comment(linker, "/alternatename:??1WorkerAIUpdate@@MAE@XZ=??1WorkerAIUpdate@@UAE@XZ")
+// The complete destructor (0x002C7A80) lives in WorkerAIUpdateDestructorThunk.cpp.
 
 void Force_WorkerAIUpdate_Deleting_Destructor(WorkerAIUpdate *update)
 {

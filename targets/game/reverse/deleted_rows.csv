@@ -40156,3 +40156,20 @@ _Rva0086B360Dispatch,0x0086B360,claim superseded by the gate-required claim for 
 ?Delete@DebugIOOds@@UAEXXZ,0x008895D0,wrong identity: retail vtables give this address to ?Delete@DebugCmdInterfaceDebug@@UAEXXZ; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
 ?dup_00890480@@YAXXZ,0x00890480,superseded: retail vtables give this address to ?Delete@DebugIOFlat@@UAEXXZ; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
 ?dup_008912f0@@YAXXZ,0x008912F0,superseded: retail vtables give this address to ?Delete@DebugIOCon@@UAEXXZ; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+??1Rva00173F30@@UAE@XZ,0x00173F30,superseded: retail's deleting destructor names this body ??1AIBackAwayAndCowerState@@UAE@XZ; see targets/game/reverse/identity_evidence/00173f30-own-destructors.md
+??1Rva000E9A40@@UAE@XZ,0x000E9A40,superseded: retail's deleting destructor names this body ??1ScoreKeeper@@UAE@XZ; see targets/game/reverse/identity_evidence/00173f30-own-destructors.md
+??1Rva00215DF0@@QAE@XZ,0x00215DF0,superseded: retail's deleting destructor names this body ??1AODCrushCollideModuleData@@UAE@XZ; see targets/game/reverse/identity_evidence/00173f30-own-destructors.md
+??1Rva00250DF0@@QAE@XZ,0x00250DF0,superseded: retail's deleting destructor names this body ??1EvacuateDamageModuleData@@UAE@XZ; see targets/game/reverse/identity_evidence/00173f30-own-destructors.md
+??1Rva00259320@@QAE@XZ,0x00259320,superseded: retail's deleting destructor names this body ??1CloudBreakSpecialPowerModuleData@@UAE@XZ; see targets/game/reverse/identity_evidence/00173f30-own-destructors.md
+??1Rva0026B8E0@@QAE@XZ,0x0026B8E0,superseded: retail's deleting destructor names this body ??1TaintSpecialPowerModuleData@@UAE@XZ; see targets/game/reverse/identity_evidence/00173f30-own-destructors.md
+??1WorkerAIUpdate@@UAE@XZ,0x002C7A80,superseded: retail's deleting destructor names this body ??1WorkerAIUpdate@@MAE@XZ; see targets/game/reverse/identity_evidence/00173f30-own-destructors.md
+??0OrConditionAllocation@@QAE@XZ,0x0034F890,superseded: ilt_oracle confirms ??0OrCondition@@QAE@XZ for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md
+??1BfmeDeletingChainOwner@@UAE@XZ,0x0034FC90,superseded: ilt_oracle confirms ??1OrCondition@@UAE@XZ for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md
+??_GOrConditionAllocation@@MAEPAXI@Z,0x00350DD0,superseded: ilt_oracle confirms ??_GOrCondition@@UAEPAXI@Z for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md
+??1Rva002C8120TailDtor@@UAE@XZ,0x002C8120,superseded: ilt_oracle confirms ??1WorkerStateMachine@@UAE@XZ for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md
+??_GWorkerStateMachine@@MAEPAXI@Z,0x002C8760,superseded: ilt_oracle confirms ??_GWorkerStateMachine@@UAEPAXI@Z for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md
+??_GAIPickUpCrateState@@MAEPAXI@Z,0x0015CDD0,superseded: ilt_oracle confirms ??_GAIPickUpCrateState@@UAEPAXI@Z for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md
+??_GAITNGuardIdleState@@MAEPAXI@Z,0x0018AF30,superseded: ilt_oracle confirms ??_GAITNGuardIdleState@@UAEPAXI@Z for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md
+?j_0015b730@@YAXXZ,0x0015B730,superseded: ilt_oracle confirms ??1AIPickUpCrateState@@UAE@XZ for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md
+?j_0018af60@@YAXXZ,0x0018AF60,superseded: ilt_oracle confirms ??1AITNGuardIdleState@@UAE@XZ for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md
+?j_00260b50@@YAXXZ,0x00260B50,superseded: ilt_oracle confirms ??1ManTheWallsSpecialPower@@UAE@XZ for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md

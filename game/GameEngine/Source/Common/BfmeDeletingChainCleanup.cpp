@@ -7,24 +7,25 @@ public:
 	BfmeDeleteNode *m_next;
 };
 
-class BfmeDeletingChainOwner
+// OrCondition: its matched constructor 0x0034F890 stores the same table 0x010E84D8.
+class OrCondition
 {
 public:
-	virtual ~BfmeDeletingChainOwner();
+	virtual ~OrCondition();
 
 private:
-	BfmeDeleteNode *m_chain;
-	BfmeDeleteNode *m_owned;
+	BfmeDeleteNode *m_nextOr;
+	BfmeDeleteNode *m_firstAnd;
 };
 
-BfmeDeletingChainOwner::~BfmeDeletingChainOwner()
+OrCondition::~OrCondition()
 {
-	if (m_owned != 0) {
-		delete m_owned;
-		m_owned = 0;
+	if (m_firstAnd != 0) {
+		delete m_firstAnd;
+		m_firstAnd = 0;
 	}
 
-	BfmeDeleteNode *node = m_chain;
+	BfmeDeleteNode *node = m_nextOr;
 	while (node != 0) {
 		BfmeDeleteNode *next = node->m_next;
 		node->m_next = 0;

@@ -21,20 +21,20 @@ public:
 class LivingWorldManager;
 extern LivingWorldManager *TheLivingWorldManager;
 
-// Defined in BfmeNamedCtorBG.cpp (its own row keeps this file's row from
-// counting as an orphan-inducing duplicate class); undefined here so the
-// compiler cannot elide the call. The base -- not the derived class --
-// introduces the vtable, so its vfptr and this both sit at offset 0.
-class BfmeNamedBaseBG
+// The base destructor is retail 0x0061E3E0, defined in
+// GameLogic/LivingWorld/Rva0061DA30BaseDestructor.cpp. The base introduces the
+// vtable, so its vfptr and this both sit at offset 0.
+class Rva01117624Owner
 {
 public:
-	virtual ~BfmeNamedBaseBG();
+	~Rva01117624Owner();
+	virtual void slot0() = 0;
 };
 
-class BfmeNamedBG : public BfmeNamedBaseBG
+class BfmeNamedBG : public Rva01117624Owner
 {
 public:
-	~BfmeNamedBG();
+	virtual ~BfmeNamedBG();
 
 	__declspec(noinline) AsciiString bfmeGetKeyBG() const;
 

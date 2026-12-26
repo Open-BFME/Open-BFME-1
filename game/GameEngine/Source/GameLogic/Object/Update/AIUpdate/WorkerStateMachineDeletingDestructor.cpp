@@ -1,31 +1,23 @@
 // cl: /DNDEBUG /MD /EHsc
 //
-// WorkerStateMachine is declared in WorkerAIUpdate.h with a protected virtual
-// destructor.  A friend force function keeps that access shape while asking
-// MSVC to emit the retail scalar deleting destructor.
+// WorkerStateMachine's destructor (0x002C8120) stores its own table 0x010CA1F0
+// and jumps to ~StateMachine; the compiler emits the scalar deleting destructor
+// (0x002C8760) beside it. ilt_oracle confirms both names as public.
 
-class WorkerStateMachine;
-void Force_WorkerStateMachine_Deleting_Destructor(WorkerStateMachine *machine);
+class StateMachine
+{
+protected:
+	virtual ~StateMachine();
+};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/WorkerAIUpdate.h
-class WorkerStateMachine
+class WorkerStateMachine : public StateMachine
 {
-	friend void Force_WorkerStateMachine_Deleting_Destructor(WorkerStateMachine *machine);
-
-	// A unit-only ctor: constructing through it emits the vftable and ??_G.
-	// ??0WorkerStateMachine@@AAE@H@Z absent-from-retail
-	explicit WorkerStateMachine(int) {}
-
-protected:
+public:
 	virtual ~WorkerStateMachine();
 };
 
-// The wrapper calls the complete destructor through ILT 0x0003EC0C (pinned),
-// which reaches retail's body at 0x002C8120. An empty stand-in defined here
-// was a second, non-retail strong definition beside WorkerAIUpdate.cpp's.
-
-void Force_WorkerStateMachine_Deleting_Destructor(WorkerStateMachine *machine)
+// ??1WorkerStateMachine@@UAE@XZ
+WorkerStateMachine::~WorkerStateMachine()
 {
-	delete machine;
-	WorkerStateMachine value(0);
 }

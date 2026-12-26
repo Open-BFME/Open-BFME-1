@@ -138,21 +138,17 @@ enum
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ??1WorkerAIUpdate@@MAE@XZ present-unmatched
-WorkerAIUpdate::~WorkerAIUpdate( void )
+// byte-exact destructor (0x002C7A80): WorkerAIUpdateDestructorThunk.cpp
+
+// The destructor's vtable used to emit these header-inline bodies (0x002C7D60,
+// 0x002C7D70, 0x00642A10) here; uninlined calls keep this unit's copies.
+#pragma inline_depth(0)
+void forceWorkerAIUpdateInlines( WorkerAIUpdate *update )
 {
-
-	// delete our behavior state machine
-	if( m_dozerMachine )
-		m_dozerMachine->deleteInstance();
-
-	if( m_supplyTruckStateMachine )
-		m_supplyTruckStateMachine->deleteInstance();
-
-	if( m_workerMachine )
-		m_workerMachine->deleteInstance();
-
+	update->WorkerAIUpdate::setBuildSubTask( update->WorkerAIUpdate::getBuildSubTask() );
+	update->WorkerAIUpdate::getPreferredDockID();
 }
+#pragma inline_depth()
 
 // Retail WorkerAIUpdate::isCurrentlyFerryingSupplies (0x002C7E30) is implemented in WorkerAIUpdate_isCurrentlyFerryingSupplies_Thunk.cpp.
 
