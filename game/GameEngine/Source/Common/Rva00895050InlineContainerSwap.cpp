@@ -33,7 +33,7 @@ struct Rva00892640Item
 	void *m_extra;
 };
 
-Rva00892640Item::Rva00892640Item()
+inline Rva00892640Item::Rva00892640Item()
 {
 	m_handle = (BfmeStringData3AF0 *)&g_rva012D5298Empty;
 	++m_handle->m_refs;
@@ -60,7 +60,7 @@ __forceinline Rva00892640Item &Rva00892640Item::operator=(
 	return *this;
 }
 
-Rva00892640Item::~Rva00892640Item()
+inline Rva00892640Item::~Rva00892640Item()
 {
 	BfmeStringData3AF0 *old = m_handle;
 	--old->m_refs;
