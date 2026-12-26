@@ -1,15 +1,6 @@
 // Address-derived tiny member bodies from the 0x00170xx region.
 // Their opcodes prove only the return shape and stack cleanup.
 
-struct Rva00170E90Tiny
-{
-	void m( int );
-};
-
-void Rva00170E90Tiny::m( int )
-{
-}
-
 struct Rva00170F70Tiny
 {
 	void m( int );
