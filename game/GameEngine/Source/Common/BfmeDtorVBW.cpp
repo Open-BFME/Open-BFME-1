@@ -27,10 +27,15 @@ public:
 	BfmeStringData3AF0 *m_data;
 };
 
-class Rva00893030Manager
+class Rva00893030Manager;
+class BfmeNode95200;
+class Gen_00895200
 {
 public:
 	void remove(void *key);
+
+private:
+	BfmeNode95200 *m_head;
 };
 
 extern Rva00893030Manager *g_rva00893030Manager;
@@ -41,7 +46,7 @@ public:
 	void run(void *value);
 };
 
-extern void (__cdecl *g_rva0133784C)(void *value);
+extern void (__cdecl *g_bfmeSlot08VB)(void);
 
 class BfmeDropObjectA
 {
@@ -59,11 +64,12 @@ private:
 
 BfmeDropObjectA::~BfmeDropObjectA()
 {
-	g_rva00893030Manager->remove(this);
+	// The manager starts with the list traversed by remove at 0x00895200.
+	reinterpret_cast<Gen_00895200 *>(g_rva00893030Manager)->remove(this);
 
 	if (m_kind == 3 || m_kind == 4 || m_kind == 5)
 	{
 		((Rva008A25C0Object *)((char *)m_object + 8))->run(m_argument);
-		g_rva0133784C(m_buffer);
+		((void (__cdecl *)(void *))g_bfmeSlot08VB)(m_buffer);
 	}
 }

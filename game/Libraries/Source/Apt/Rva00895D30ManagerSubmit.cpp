@@ -18,7 +18,7 @@ struct BfmeStringPool3AF0
 
 extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
 extern void (*TheBfmeFree)(void *, unsigned int);
-extern void (__cdecl *g_rva0133784C)(void *);
+extern void (__cdecl *g_bfmeSlot08VB)(void);
 
 class BfmeStrVKI
 {
@@ -167,7 +167,7 @@ void Rva00893030Manager::bfmeSubmitEVA(BfmeStrVKI *name)
     else if (object->m_kind == 2)
     {
         if (object->m_buffer)
-            g_rva0133784C(object->m_buffer);
+            ((void (__cdecl *)(void *))g_bfmeSlot08VB)(object->m_buffer);
     }
     else if (object->m_kind == 3 || object->m_kind == 4 || object->m_kind == 5)
     {
