@@ -5182,12 +5182,7 @@ name,address,notes
 ??1DamageFXStore@@UAE@XZ,0x00014650,ILT to the matched DamageFXStore destructor at RVA 0x000678B0
 ??1DarknessSpecialPower@@MAE@XZ,0x00029A28,destructor ILT to 0x00259BD0
 ??1DataChunkInfo@@QAE@XZ,0x00103240,compiler-synthesized DataChunkInput::parse info dtor; releaseBuffer parentLabel then label; retail addr currently mis-claimed by a gen-tgrid STL pair placeholder
-??1DebugCmdInterfaceDebug@@UAE@XZ,0x00889620,pinharvest x1 (body)
 ??1DebugDisplay@@UAE@XZ,0x005BD280,DebugDisplay complete virtual destructor body; scalar wrapper 0x005BD250 calls its ILT 0x00015E4C, which resets the derived vtable 0x0110F8D4 to DebugDisplayInterface vtable 0x0110F898
-??1DebugIOCon@@UAE@XZ,0x00889620,pinharvest x1 (body)
-??1DebugIOFlat@@UAE@XZ,0x00889620,pinharvest x1 (body)
-??1DebugIONet@@UAE@XZ,0x00889620,pinharvest x1 (body)
-??1DebugIOOds@@UAE@XZ,0x00889620,pinharvest x1 (body)
 ??1DebugMember@@QAE@XZ,0x0088CDD0,empty Debug member dtor at +0x9E6F
 ??1DefaultDrawModuleInfo@FXParticleSystem@@UAE@XZ,0x00008CBA,authentic virtual destructor callee; matched destructor 0x005D5690 and constructor vtable 0x01110920 prove identity
 ??1DefaultProductionExitUpdate@@MAE@XZ,0x000172BF,destructor ILT to 0x002CFC30

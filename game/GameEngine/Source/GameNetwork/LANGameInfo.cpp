@@ -32,13 +32,13 @@
 // LAN game setup state info
 // Author: Matthew D. Campbell, December 2001
 
+// Declare the destructor: retail's body is 0x006858A0 (LANGameInfoBodies.cpp).
+#define LANGameSlot() ~LANGameSlot(); LANGameSlot()
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "GameClient/GameInfoWindow.h"
 #include "GameClient/GameText.h"
 #include "GameClient/GadgetListBox.h"
-// Declare the destructor: retail's body is 0x006858A0 (LANGameInfoBodies.cpp).
-#define LANGameSlot() ~LANGameSlot(); LANGameSlot()
 #include "GameNetwork/LANGameInfo.h"
 #undef LANGameSlot
 #include "GameNetwork/LANAPICallbacks.h"

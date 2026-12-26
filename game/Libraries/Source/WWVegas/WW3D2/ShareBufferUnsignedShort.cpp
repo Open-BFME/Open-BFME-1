@@ -22,7 +22,7 @@ protected:
 };
 
 template <class T>
-ShareBufferClass<T>::~ShareBufferClass(void)
+__declspec(noinline) ShareBufferClass<T>::~ShareBufferClass(void)
 {
 	delete[] RawBuffer;
 }

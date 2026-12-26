@@ -36,7 +36,7 @@ multi_name.different = 0
 size_outlier.indicted = 1
 ctor_vtable.contradicted = 18
 ctor_vtable.unreadable = 0
-one_identity.surplus = 2054
+one_identity.surplus = 2047
 # Retail registration proves DynamicPortalBehaviour owns ctor 001F8B80 and factory 001156B0; four false aliases retired.
 # fcf825b4f7 retired the false FXNugget zero-store claim; the body still has aliases.
 # 4c8346b3c9 retired the GDIFileStream ctor over-claim at 0x00087A50 (a zero-store body).
@@ -2264,20 +2264,11 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x00888D50 ?format@?$StringBase@D@@QAAXPBDZZ
 @ one_identity.surplus 0x00888D50 ?format@AsciiString@@QAAXPBDZZ
 @ one_identity.surplus 0x00888D50 ?format@UnicodeString@@QAAXPBGZZ
-@ one_identity.surplus 0x008895D0 ?Delete@DebugCmdInterfaceDebug@@UAEXXZ
-@ one_identity.surplus 0x008895D0 ?Delete@DebugIOCon@@UAEXXZ
-@ one_identity.surplus 0x008895D0 ?Delete@DebugIOOds@@UAEXXZ
-@ one_identity.surplus 0x0088A680 ??_GDebugCmdInterfaceDebug@@UAEPAXI@Z
-@ one_identity.surplus 0x0088A680 ??_GDebugIOCon@@UAEPAXI@Z
-@ one_identity.surplus 0x0088A680 ??_GDebugIOFlat@@UAEPAXI@Z
-@ one_identity.surplus 0x0088A680 ??_GDebugIONet@@UAEPAXI@Z
-@ one_identity.surplus 0x0088A680 ??_GDebugIOOds@@UAEPAXI@Z
 @ one_identity.surplus 0x008D64A0 ??0BezierSegment@@QAE@MMMMMMMMMMMM@Z
 @ one_identity.surplus 0x008D64A0 ??0Matrix3D@@QAE@MMMMMMMMMMMM@Z
 @ one_identity.surplus 0x008E1A70 ?Rotate_Vector@Matrix3@@SAXABV1@ABVVector3@@PAV2@@Z
 @ one_identity.surplus 0x008E1A70 ?Rotate_Vector@Matrix3x3@@SAXABV1@ABVVector3@@PAV2@@Z
 @ one_identity.surplus 0x008E2260 ??_GCullSystemClass@@UAEPAXI@Z
-@ one_identity.surplus 0x008E2260 ??_GDebugCmdInterface@@MAEPAXI@Z
 @ one_identity.surplus 0x008E2260 ??_GGameMessageTranslator@@UAEPAXI@Z
 @ one_identity.surplus 0x008E2260 ??_GOverridable@@UAEPAXI@Z
 @ one_identity.surplus 0x008E2260 ??_GPostLoadableClass@@UAEPAXI@Z

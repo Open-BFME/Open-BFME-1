@@ -42,12 +42,8 @@ protected:
 class DebugCmdInterfaceDebug : public DebugCmdInterface
 {
 public:
-    virtual ~DebugCmdInterfaceDebug();
     virtual void Delete();
 };
-
-// Out of line because retail's deleting destructors call it (0x0088A6B0 -> 0x0088A6E0).
-__declspec(noinline) DebugCmdInterfaceDebug::~DebugCmdInterfaceDebug() {}
 
 // ?Delete@DebugCmdInterfaceDebug@@UAEXXZ
 // Destroys through vtable slot 0 with the "do not free" flag, then frees

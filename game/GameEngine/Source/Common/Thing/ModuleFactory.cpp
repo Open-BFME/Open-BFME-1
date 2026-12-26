@@ -620,7 +620,10 @@ public: \
 #include "GameLogic/Module/FireOCLAfterWeaponCooldownUpdate.h"
 #include "GameLogic/Module/HijackerUpdate.h"
 #include "GameLogic/Module/StructureCollapseUpdate.h"
+// Declare FXBoneInfo's destructor: retail's body is 0x0037E1A0 (FXBoneInfoDestructor.cpp).
+#define boneName boneName; ~FXBoneInfo()
 #include "GameLogic/Module/StructureToppleUpdate.h"
+#undef boneName
 #include "GameLogic/Module/SupplyCenterDockUpdate.h"
 #include "GameLogic/Module/SupplyCenterProductionExitUpdate.h"
 #include "GameLogic/Module/SupplyTruckAIUpdate.h"

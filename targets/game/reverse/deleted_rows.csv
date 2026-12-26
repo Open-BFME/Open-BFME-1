@@ -40136,3 +40136,23 @@ _Rva0086B360Dispatch,0x0086B360,claim superseded by the gate-required claim for 
 ?setNext@LANGameInfo@@QAEXPAV1@@Z,0x0025E790,wrong identity: field offsets and ilt_oracle give this address to ?set@Rva0025E790DwordField@@QAEXI@Z; see targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?setActive@Script@@QAEX_N@Z,0x003A3CB0,wrong identity: field offsets and ilt_oracle give this address to ?set@Rva003A3CB0ByteField@@QAEX_N@Z; see targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?dup_0060d2b0@@YAXXZ,0x0060D2B0,wrong identity: field offsets and ilt_oracle give this address to ?set@Rva0060D2B0ByteField@@QAEX_N@Z; see targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
+??_GDebugCmdInterfaceDebug@@UAEPAXI@Z,0x0088A680,wrong identity: retail vtables give this address to ??_GDebug@@UAEPAXI@Z; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+?dup_0088a6b0@@YAXXZ,0x0088A6B0,superseded: retail vtables give this address to ??_GDebugCmdInterfaceDebug@@UAEPAXI@Z; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+??_GDebugIOCon@@UAEPAXI@Z,0x0088A680,wrong identity: retail vtables give this address to ??_GDebug@@UAEPAXI@Z; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+?dup_00891510@@YAXXZ,0x00891510,superseded: retail vtables give this address to ??_GDebugIOCon@@UAEPAXI@Z; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+??_GDebugIOFlat@@UAEPAXI@Z,0x0088A680,wrong identity: retail vtables give this address to ??_GDebug@@UAEPAXI@Z; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+?dup_00890e30@@YAXXZ,0x00890E30,superseded: retail vtables give this address to ??_GDebugIOFlat@@UAEPAXI@Z; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+??_GDebugIONet@@UAEPAXI@Z,0x0088A680,wrong identity: retail vtables give this address to ??_GDebug@@UAEPAXI@Z; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+?dup_0088fe80@@YAXXZ,0x0088FE80,superseded: retail vtables give this address to ??_GDebugIONet@@UAEPAXI@Z; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+??_GDebugIOOds@@UAEPAXI@Z,0x0088A680,wrong identity: retail vtables give this address to ??_GDebug@@UAEPAXI@Z; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+?dup_0088fa70@@YAXXZ,0x0088FA70,superseded: retail vtables give this address to ??_GDebugIOOds@@UAEPAXI@Z; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+??1Rva0088A6E0Virtual@@UAE@XZ,0x0088A6E0,wrong identity: retail vtables give this address to ??1DebugCmdInterfaceDebug@@UAE@XZ; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+??1Rva0088FAA0DebugIOOds@@UAE@XZ,0x0088FAA0,wrong identity: retail vtables give this address to ??1DebugIOOds@@UAE@XZ; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+??1Rva0088FB30NetIO@@UAE@XZ,0x0088FB30,wrong identity: retail vtables give this address to ??1DebugIONet@@UAE@XZ; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+??_GRva00889250Deleting@@UAEPAXI@Z,0x00889250,wrong identity: retail vtables give this address to ??_GDebugCmdInterface@@MAEPAXI@Z; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+??_GDebugCmdInterface@@MAEPAXI@Z,0x008E2260,superseded: retail vtables give this address to another class; DebugCmdInterface has 0x00889250; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+?Delete@DebugIOFlat@@UAEXXZ,0x0088F970,wrong identity: retail vtables give this address to ?Delete@DebugIOOds@@UAEXXZ; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+?Delete@DebugIOCon@@UAEXXZ,0x008895D0,wrong identity: retail vtables give this address to ?Delete@DebugCmdInterfaceDebug@@UAEXXZ; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+?Delete@DebugIOOds@@UAEXXZ,0x008895D0,wrong identity: retail vtables give this address to ?Delete@DebugCmdInterfaceDebug@@UAEXXZ; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+?dup_00890480@@YAXXZ,0x00890480,superseded: retail vtables give this address to ?Delete@DebugIOFlat@@UAEXXZ; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md
+?dup_008912f0@@YAXXZ,0x008912F0,superseded: retail vtables give this address to ?Delete@DebugIOCon@@UAEXXZ; see targets/game/reverse/identity_evidence/0088a680-debug-io-destructors.md

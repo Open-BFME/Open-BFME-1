@@ -36,7 +36,11 @@
 // unit emits that COMDAT copy; rename it so only retail's 0x000E59A0 (BFME reads
 // 0x204) is ?getAI@Object@@QAEPAVAIUpdateInterface@@XZ. Inlined calls are unchanged.
 #define getAI getAI_ZHLayout
+// Declare the destructor: retail's body is 0x0029A640 (PhysicsBehaviorModuleDataDestructor.cpp).
+#define PhysicsBehaviorModuleData() virtual ~PhysicsBehaviorModuleData(); PhysicsBehaviorModuleData()
 #include "PreRTS.h"	
+#include "GameLogic/Module/PhysicsUpdate.h"
+#undef PhysicsBehaviorModuleData
 
 #include "Common/Player.h"
 #include "Common/ThingFactory.h"

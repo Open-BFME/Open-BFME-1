@@ -104,6 +104,7 @@ private:
 
 public:
 	GameSpyStagingRoom();
+	GameSpyStagingRoom &operator=(const GameSpyStagingRoom &other);	// retail body 0x004F15B0, GameSpyStagingRoomAssign.cpp
 	virtual void reset( void );
 
 	void cleanUpSlotPointers(void);
