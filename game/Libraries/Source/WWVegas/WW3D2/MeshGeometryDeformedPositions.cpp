@@ -113,6 +113,3 @@ void MeshGeometryClass::get_deformed_vertices(Vector3 *dst_vert, const HTreeClas
 		dst_vert += n;
 	}
 }
-
-// Link-Census: the name below has a byte-matched retail definition under another name.
-#pragma comment(linker, "/alternatename:?g_01076C24@@3MA=?g_01076C24@@3MB")

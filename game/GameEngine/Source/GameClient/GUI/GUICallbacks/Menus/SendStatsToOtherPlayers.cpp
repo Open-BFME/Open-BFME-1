@@ -15,16 +15,6 @@
 #include <map>
 #include <stddef.h>
 
-// Retail inlines ~AsciiString at every scope exit and calls
-// StringBase<char>::releaseBuffer (0x00887940) directly, never the
-// 0x0005EE90 jmp body the out-of-line declaration would bind to.
-inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
-
-// Retail inlines ~UnicodeString at every scope exit and calls
-// StringBase<unsigned short>::releaseBuffer (0x008881D0) directly, never
-// the 0x0005EEA0 jmp body the out-of-line declaration would bind to.
-inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
-
 // The BFME GameSpyInfo vtable has the APT menu layout: getLocalName is slot
 // 0x68 and getLocalProfileID is slot 0x70.  This view deliberately names only
 // the retail slots used by this body.

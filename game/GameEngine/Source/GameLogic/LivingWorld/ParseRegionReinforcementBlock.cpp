@@ -49,8 +49,7 @@ public:
 			return result;
 		return thisLength - otherLength;
 	}
-	// Retail calls releaseBuffer (0x00887940) directly, not the 0x0005EE90 stub.
-	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
+	~AsciiString();
 
 private:
 	char *m_text;

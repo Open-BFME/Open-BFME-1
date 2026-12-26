@@ -137,7 +137,3 @@ void __cdecl bfmeInitH78_005CD990( BfmeA1054 *p )
 	p->m_h8 = h8;
 	p->m_fn8 = j_0003c9cf;
 }
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:_bfmeHookA1054=?parse@Rva005C7EB0Parse@@SAXPAVINI@@PAX1PBX@Z")
-#pragma comment(linker, "/alternatename:_bfmeHookB1054=?parse@Rva005C7B50Parse@@SAXPAVINI@@PAX1PBX@Z")

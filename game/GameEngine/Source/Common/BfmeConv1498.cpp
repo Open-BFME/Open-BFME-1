@@ -101,7 +101,3 @@ void __stdcall bfmeReplaceV54(unsigned pos, unsigned n, char *other)
 	done:
 	}
 }
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?bfmeInsertV54@BfmeStrV54@@QAEXPAD0000@Z=?bfmeReplaceAliasedRange@Rva008312E0String@@QAEAAV1@PAD000ABURva008312E0Tag@@@Z")
-#pragma comment(linker, "/alternatename:?bfmeThrow2V54@BfmeStrV54@@QAEXXZ=?m@Gen_000a34e0@@QAEXXZ")
