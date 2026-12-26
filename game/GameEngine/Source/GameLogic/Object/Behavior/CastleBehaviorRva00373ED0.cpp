@@ -192,8 +192,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 
 	PartitionFilter *m_next;
@@ -204,7 +204,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 // The two mask filters' constructors have to be in sight: they tell the
@@ -215,7 +215,7 @@ public:
 	__declspec(noinline) Rva00251980VptrZeroBlockObject(const VptrZeroBlock24 &mask)
 		: m_block(mask) {}
 	virtual ~Rva00251980VptrZeroBlockObject() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	VptrZeroBlock24 m_block;
 };
@@ -227,7 +227,7 @@ public:
 		const VptrZeroBlock24 &first, const VptrZeroBlock24 &second)
 		: m_first(first), m_second(second) {}
 	virtual ~Rva00160BE0VptrZeroBlockObject() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	VptrZeroBlock24 m_first;
 	VptrZeroBlock24 m_second;

@@ -39,7 +39,8 @@ class PartitionFilter
 public:
 	PartitionFilter(void) : m_next(0) {}
 	virtual ~PartitionFilter(void) {}
-	virtual Bool allow(Object *object) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
 };
@@ -51,7 +52,9 @@ public:
 		UnsignedInt affiliation, Bool match)
 		: m_player(player), m_match(match), m_affiliation(affiliation) {}
 
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	const Player *m_player;
@@ -64,7 +67,9 @@ class PartitionFilterUnmannedObject : public PartitionFilter
 public:
 	PartitionFilterUnmannedObject(Bool match) : m_match(match) {}
 
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	Bool m_match;
@@ -74,7 +79,9 @@ class PartitionFilterOnMap : public PartitionFilter
 {
 public:
 	PartitionFilterOnMap(void) {}
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 };
 
 class AIGroup

@@ -28,25 +28,28 @@ public:
 	GeometryInfo m_geometry;
 };
 
-class Rva001DD2E0Owner
+class Object;
+
+class PartitionFilterWouldCollide
 {
 public:
-	bool check(Rva001DD2E0Item *item);
+	virtual bool Allow(const Object &object) const;
 
-	unsigned char m_head[8];
+	void *m_next;
 	Coord3D m_position;
 	GeometryInfo *m_geometry;
 	Real m_angle;
 	bool m_kind;
 };
 
-bool Rva001DD2E0Owner::check(Rva001DD2E0Item *item)
+bool PartitionFilterWouldCollide::Allow(const Object &object) const
 {
-	int value = *reinterpret_cast<int *>(&item->m_angle);
+	const Rva001DD2E0Item *item = reinterpret_cast<const Rva001DD2E0Item *>(&object);
+	int value = *reinterpret_cast<const int *>(&item->m_angle);
 	volatile int keep = value;
 
 	return m_geometry->bfmeIntersects(m_position, m_angle, item->m_geometry,
 		item->m_position, item->m_angle) == m_kind;
 }
 
-// ?check@Rva001DD2E0Owner@@QAE_NPAVRva001DD2E0Item@@@Z
+// ?Allow@PartitionFilterWouldCollide@@UBE_NABVObject@@@Z

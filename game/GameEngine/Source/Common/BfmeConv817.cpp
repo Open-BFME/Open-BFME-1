@@ -143,19 +143,24 @@ struct BfmeArgD1B
 	BfmeSubVfnD1B *m_sub;
 };
 
-struct BfmeThingD1B
+class Object;
+
+class PartitionFilterGarrisonable
 {
-	unsigned char pad[8];
-	char m_flag8;
-	bool matches(BfmeArgD1B *arg);
+protected:
+	virtual bool Allow(const Object &object) const;
+
+private:
+	void *m_next;
+	char m_match;
 };
 
-bool BfmeThingD1B::matches(BfmeArgD1B *arg)
+bool PartitionFilterGarrisonable::Allow(const Object &object) const
 {
-	BfmeSubVfnD1B *sub = arg->m_sub;
+	BfmeSubVfnD1B *sub = reinterpret_cast<const BfmeArgD1B *>(&object)->m_sub;
 	if (!sub)
-		return m_flag8 == 0;
-	return sub->vfn2() == m_flag8;
+		return m_match == 0;
+	return sub->vfn2() == m_match;
 }
 
 class BfmeItemVfn404

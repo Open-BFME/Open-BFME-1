@@ -26,8 +26,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
 };
@@ -38,7 +38,7 @@ class Rva0025ED50ObjectFilter : public PartitionFilter
 public:
 	Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	Object *m_object;
 };
 
@@ -49,7 +49,7 @@ public:
 	Rva0025F2D0KindOfAnyFilter(const Rva00259910KindOfMask &mask)
 		: m_mask(mask) {}
 	virtual ~Rva0025F2D0KindOfAnyFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	Rva00259910KindOfMask m_mask;
 };
 
@@ -59,7 +59,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 // Retail table 0x0109688C: player +0x08, match flag +0x0C.
@@ -69,7 +69,9 @@ public:
 	PartitionFilterPlayer(const Player *player, Bool match)
 		: m_player(player), m_match(match) {}
 	virtual ~PartitionFilterPlayer() {}
-	virtual Bool allow(Object *);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 	const Player *m_player;
 	Bool m_match;
 };

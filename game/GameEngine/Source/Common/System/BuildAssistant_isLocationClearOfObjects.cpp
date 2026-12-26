@@ -186,13 +186,14 @@ private:
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
+class Object;
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *m_next;
 };
@@ -205,7 +206,7 @@ public:
 		: m_position(pos), m_geom(geom), m_angle(angle), m_desired(desired)
 	{
 	}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	Coord3D m_position;
 	const GeometryInfo &m_geom;
@@ -219,7 +220,7 @@ public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(
 		const KindOfMaskType &mustBeSet, const KindOfMaskType &mustBeClear)
 		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;

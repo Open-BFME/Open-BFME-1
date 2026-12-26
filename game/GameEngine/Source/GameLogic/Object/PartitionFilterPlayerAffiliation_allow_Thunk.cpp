@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc
-// Lift the PartitionFilterPlayerAffiliation::allow __emit thunk to clean C++.
+// Lift the PartitionFilterPlayerAffiliation::Allow __emit thunk to clean C++.
 //
 // Zero Hour's PartitionManager.h declares this filter with exactly the members
 // retail uses -- m_player, m_match, m_affiliation -- and they land on the retail
@@ -46,7 +46,7 @@ private:
 class PartitionFilterPlayerAffiliation
 {
 protected:
-	virtual bool allow(Object *);
+	virtual bool Allow(const Object &other) const;
 
 private:
 	unsigned char m_unreconstructed_04[0x08 - 4];			///< vtable slot then unpinned base bytes
@@ -55,10 +55,9 @@ private:
 	unsigned int m_affiliation;								///< retail this+0x10
 };
 
-// ?allow@PartitionFilterPlayerAffiliation@@MAE_NPAVObject@@@Z
-bool PartitionFilterPlayerAffiliation::allow(Object *other)
+bool PartitionFilterPlayerAffiliation::Allow(const Object &other) const
 {
-	switch (m_player->getRelationship(other->getTeam()))
+	switch (m_player->getRelationship(other.getTeam()))
 	{
 		case ENEMIES:
 			if (m_affiliation & ALLOW_ENEMIES)

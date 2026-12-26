@@ -162,7 +162,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_base(0) { }
 	virtual ~PartitionFilter() { }
-	virtual Bool allow(Object *obj) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 private:
 	UnsignedInt m_base;
@@ -183,7 +184,7 @@ public:
 	}
 
 	// defined once, in AerialPathfinder_separationPush.cpp (retail vftable 0x010860A0)
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	operator Int()
 	{

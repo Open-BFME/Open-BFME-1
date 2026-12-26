@@ -99,18 +99,18 @@ struct BfmeObjectEventDispatch
 // Float this view declared; and the relationship filter's getPlayerMask is
 // vtable ??_7PartitionFilterRelationship@@6B@ slot [2] = 0x004034DB =
 // ?j_000034db, the thunk onto the rowed non-virtual
-// ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (78 B, 0x001DC910).
+// ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (78 B, 0x001DC910).
 #pragma comment(linker, "/alternatename:?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HMHHH@Z=?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z")
 
-void j_000034db();	// ILT onto ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
+void j_000034db();	// ILT onto ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (0x001DC910)
 
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *) { return false; }
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
@@ -122,17 +122,13 @@ public:
 	PartitionFilterRelationship(Object *object, int flags, bool match)
 		: m_object(object), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	  // vtable ??_7PartitionFilterRelationship@@6B@ slot [2] = 0x004034DB =
 	  // ?j_000034db, the thunk onto the rowed non-virtual
-	  // ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910). The virtual
+	  // ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (0x001DC910). The virtual
 	  // spelling has no ledger row, so an /alternatename is unjudgeable here;
 	  // forward into the pinned thunk instead of inventing a body.
-	  virtual Int getPlayerMask()
-	  {
-	    typedef Int (__fastcall *Call)(void *);
-	    return ((Call)j_000034db)(this);
-	  }
+	  virtual unsigned int AllowPlayer() const;
 
 	Object *m_object;
 	int m_flags;

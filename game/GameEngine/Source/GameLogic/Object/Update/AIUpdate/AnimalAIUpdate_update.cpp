@@ -283,8 +283,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *object) = 0;
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
 };
@@ -293,7 +293,7 @@ class Rva0025F2D0KindOfAnyFilter : public PartitionFilter
 {
 public:
 	Rva0025F2D0KindOfAnyFilter(const KindOfMaskType &mask) : m_mask(mask) {}
-	virtual bool allow(Object *object);
+	virtual bool Allow(const Object &) const;
 	KindOfMaskType m_mask;
 };
 
@@ -303,8 +303,8 @@ public:
 	PartitionFilterRelationship(Object *object, int flags, bool match)
 		: m_object(object), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual bool allow(Object *object);
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 	Object *m_object;
 	int m_flags;
 	bool m_match;
@@ -316,7 +316,7 @@ public:
 	inline __declspec(noinline) PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear) : m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
 	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual bool allow(Object *object);
+	virtual bool Allow(const Object &) const;
 	KindOfMaskType m_mustBeSet, m_mustBeClear;
 };
 

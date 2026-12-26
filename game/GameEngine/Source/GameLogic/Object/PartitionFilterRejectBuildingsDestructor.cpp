@@ -10,8 +10,9 @@ class Object;
 class PartitionFilter
 {
 public:
-	virtual bool allow(Object *other) = 0;
 	virtual ~PartitionFilter() {}
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 };
 
 class PartitionFilterRejectBuildings : public PartitionFilter

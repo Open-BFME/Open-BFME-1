@@ -36,16 +36,16 @@ extern PlayerList *ThePlayerList;
 class PartitionFilterRelationship
 {
 public:
-	int getPlayerMask(void);
+	virtual unsigned int AllowPlayer() const;
 
 private:
-	unsigned char m_unreconstructed_00[8];
+	void *m_next;
 	Object *m_obj;
 	unsigned int m_flags;
 	bool m_extra;
 };
 
-int PartitionFilterRelationship::getPlayerMask(void)
+unsigned int PartitionFilterRelationship::AllowPlayer() const
 {
 	Player *player = m_obj->getControllingPlayer();
 	if (!player)

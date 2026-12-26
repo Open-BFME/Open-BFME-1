@@ -54,6 +54,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
 };
@@ -75,6 +77,7 @@ static __forceinline void setFilterVptr(void *filter, unsigned int value)
 class __declspec(novtable) Rva00203DB0FilterA : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	explicit Rva00203DB0FilterA(const Object *object) : PartitionFilter()
 	{
 		setFilterVptr(this, (unsigned int)__identifier("??_7Rva0014A580FunctorValueWrapper@@6B@"));
@@ -87,6 +90,7 @@ public:
 class __declspec(novtable) Rva00203DB0FilterC : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	explicit Rva00203DB0FilterC(const Object *object) : PartitionFilter()
 	{
 		setFilterVptr(this, (unsigned int)__identifier("??_7Rva0014A5E0FunctorValueWrapper@@6B@"));
@@ -101,7 +105,7 @@ class __declspec(novtable) PartitionFilterRejectBuildings : public PartitionFilt
 public:
 	explicit PartitionFilterRejectBuildings(const Object *object);
 	virtual ~PartitionFilterRejectBuildings() {}
-	virtual unsigned char allow(Object *) { return 0; }
+	virtual bool Allow(const Object &) const { return 0; }
 	const Object *m_object;
 	unsigned char m_acquireEnemies;
 };
@@ -126,6 +130,7 @@ public:
 class Rva00203DB0ObjectFilter : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	explicit Rva00203DB0ObjectFilter(void *owner) : PartitionFilter()
 	{
 		setFilterVptr(this, (unsigned int)__identifier("??_7BfmeObjEQT@@6B@"));
@@ -138,6 +143,7 @@ public:
 class __declspec(novtable) Rva00203DB0RelationFilter : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	explicit Rva00203DB0RelationFilter(const Object *object) : PartitionFilter()
 	{
 		setFilterVptr(this, (unsigned int)g_010956C4);
@@ -154,6 +160,7 @@ public:
 class __declspec(novtable) Rva00203DB0InsignificantFilter : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	Rva00203DB0InsignificantFilter() : PartitionFilter()
 	{
 		setFilterVptr(this, (unsigned int)__identifier("??_7Rva00149F20VptrZeroObject@@6B@"));
@@ -168,6 +175,7 @@ public:
 class __declspec(novtable) Rva00203DB0FogFilter : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	explicit Rva00203DB0FogFilter(int player) : PartitionFilter()
 	{
 		setFilterVptr(this, (unsigned int)__identifier("??_7HLodPrototypeClass@@6B@"));

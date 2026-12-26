@@ -154,8 +154,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -175,7 +175,7 @@ public:
 		m_angle = angle;
 		m_desired = desired;
 	}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	Coord3D m_position;
 	const GeometryInfo *m_geom;
@@ -189,7 +189,7 @@ public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(
 		const KindOfMaskType &mustBeSet, const KindOfMaskType &mustBeClear)
 		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -202,7 +202,7 @@ public:
 	Rva001FC280VptrZeroBlockObject(const ObjectStatusMaskType &mustBeSet,
 		const ObjectStatusMaskType &mustBeClear)
 		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	ObjectStatusMaskType m_mustBeSet;
 	ObjectStatusMaskType m_mustBeClear;
@@ -215,14 +215,14 @@ class __declspec(novtable) Rva000FBDC0Filter : public PartitionFilter
 {
 public:
 	Rva000FBDC0Filter() { *(volatile void **)this = (void *)&__identifier("?g_target_000FBDC0@@3HA"); }
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 };
 
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
 	Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 };
 
 struct SimpleObjectIteratorClump

@@ -9,19 +9,21 @@ public:
 	unsigned char m_bfmeBits;				// +0x344
 };
 
-class Gen_001DCDB0
+class Object;
+
+class PartitionFilterSameMapStatus
 {
-public:
-	int bfmeSameBit(const BfmeThingCP *other) const;
+protected:
+	virtual bool Allow(const Object &object) const;
 
 private:
-	int m_bfmeHead[2];					// +0x00
+	void *m_next;						// +0x04
 	BfmeThingCP *m_bfmeThing;				// +0x08
 };
 
-// ?bfmeSameBit@Gen_001DCDB0@@QBEHPBVBfmeThingCP@@@Z
-int Gen_001DCDB0::bfmeSameBit(const BfmeThingCP *other) const
+bool PartitionFilterSameMapStatus::Allow(const Object &object) const
 {
+	const BfmeThingCP *other = reinterpret_cast<const BfmeThingCP *>(&object);
 	unsigned char bits = m_bfmeThing->m_bfmeBits;
 
 	bits = bits ^ other->m_bfmeBits;
@@ -38,19 +40,19 @@ public:
 	unsigned int m_bfmeMask;				// +0x1A4
 };
 
-class Gen_001DD8C0
+class PartitionFilterUnmannedObject
 {
-public:
-	int bfmeMatches(const BfmeMaskCP *other) const;
+protected:
+	virtual bool Allow(const Object &object) const;
 
 private:
-	int m_bfmeHead[2];					// +0x00
+	void *m_next;						// +0x04
 	unsigned char m_bfmeWanted;				// +0x08
 };
 
-// ?bfmeMatches@Gen_001DD8C0@@QBEHPBVBfmeMaskCP@@@Z
-int Gen_001DD8C0::bfmeMatches(const BfmeMaskCP *other) const
+bool PartitionFilterUnmannedObject::Allow(const Object &object) const
 {
+	const BfmeMaskCP *other = reinterpret_cast<const BfmeMaskCP *>(&object);
 	unsigned char bit = (unsigned char)(other->m_bfmeMask >> 5);
 
 	bit = bit & 1;

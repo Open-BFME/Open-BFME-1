@@ -45,9 +45,17 @@ public:
 	unsigned char m_bfmeBits;				// +0x344
 };
 
-// ?bfmeIsClear@@YGHPAVBfmeThingBN@@@Z
-int __stdcall bfmeIsClear(BfmeThingBN *thing)
+class Object;
+
+class PartitionFilterOnMap
 {
+protected:
+	virtual bool Allow(const Object &object) const;
+};
+
+bool PartitionFilterOnMap::Allow(const Object &object) const
+{
+	const BfmeThingBN *thing = reinterpret_cast<const BfmeThingBN *>(&object);
 	return ~(thing->m_bfmeBits >> 3) & 1;
 }
 

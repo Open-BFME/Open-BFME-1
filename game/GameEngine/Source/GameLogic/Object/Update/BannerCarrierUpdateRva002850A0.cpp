@@ -51,8 +51,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *object) = 0;
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	// The body has to be in sight (0x009F2AE0): it tells the compiler that the
 	// call leaves this object's members alone.
@@ -72,8 +72,11 @@ public:
 	PartitionFilterPlayerAffiliation(const Player *player, unsigned int affiliation, bool match)
 		: m_player(player), m_affiliation(affiliation), m_match(match) {}
 	virtual ~PartitionFilterPlayerAffiliation() {}
-	virtual bool allow(Object *object);
-	virtual int getPlayerMask();
+	
+	protected: virtual bool Allow(const Object &) const;
+	
+	protected: virtual unsigned int AllowPlayer() const;
+	public:
 
 private:
 	const Player *m_player;
@@ -87,7 +90,7 @@ public:
 	PartitionFilterAcceptByKindOf(const BitFlags<192> &mustBeSet,
 		const BitFlags<192> &mustBeClear);
 	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual bool allow(Object *object);
+	virtual bool Allow(const Object &) const;
 
 private:
 	BitFlags<192> m_mustBeSet;

@@ -131,8 +131,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *object) = 0;
-	virtual int playerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *m_next;
 };
 
@@ -141,8 +141,8 @@ class __declspec(novtable) Rva010BE170 : public PartitionFilter
 {
 public:
 	Rva010BE170(EmotionTrackerUpdate *module);
-	virtual bool allow(Object *object);
-	virtual int playerMask();
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 	bool wasTested() const { return m_tested; }
 	EmotionTrackerUpdate *m_module;
 	Object *m_object;

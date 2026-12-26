@@ -56,13 +56,14 @@ __forceinline void feedback(VeterancyCrateCollide *module, Object *object, const
     (((Rva00218EE0Calls *)module)->*u.call)(object, text);
 }
 
+class Object;
 class PartitionFilter
 {
 public:
     PartitionFilter() : m_next(0) {}
     virtual ~PartitionFilter() {}
-    virtual bool allow(Object *) = 0;
-    virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
     PartitionFilter *link(PartitionFilter *next);
     PartitionFilter *m_next;
 };
@@ -71,7 +72,7 @@ class Rva0025ED50ObjectFilter : public PartitionFilter
 public:
     Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
     virtual ~Rva0025ED50ObjectFilter() {}
-    virtual bool allow(Object *);
+    virtual bool Allow(const Object &) const;
     Object *m_object;
 };
 class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
@@ -79,8 +80,8 @@ class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
 public:
     Rva0016A9F0FunctorValueWrapper(Player *player) : m_player(player) {}
     virtual ~Rva0016A9F0FunctorValueWrapper() {}
-    virtual bool allow(Object *);
-    virtual int getPlayerMask();
+    virtual bool Allow(const Object &) const;
+    virtual unsigned int AllowPlayer() const;
     Player *m_player;
 };
 struct Rva00218EE0Item

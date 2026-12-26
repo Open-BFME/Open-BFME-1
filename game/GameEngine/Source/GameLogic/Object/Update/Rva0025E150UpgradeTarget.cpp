@@ -31,17 +31,17 @@ struct BfmeNodeND;
 // 0x0025E150):
 //   PartitionFilterPlayerAffiliation::allow -> table 0x00C9689C slot [1] =
 //   0x0040992B = ?j_0000992b onto the rowed protected
-//   ?allow@PartitionFilterPlayerAffiliation@@MAE_NPAVObject@@@Z (86 B, 0x001DD140);
+//   ?Allow@PartitionFilterPlayerAffiliation@@MBE_NABVObject@@@Z (86 B, 0x001DD140);
 //   its getPlayerMask -> the same table's slot [2] = 0x00437D30 = ?j_00037d30
-//   onto the rowed ?queryMask@Rva001DD100PlayerMaskQuery@@QBEIXZ (0x001DD100),
+//   onto the rowed ?AllowPlayer@PartitionFilterPlayerAffiliation@@MBEIXZ (0x001DD100),
 //   so the override is real and not the shared base leaf.
 //   Rva0025E150UpgradeFilter::allow -> table 0x00CB5180 slot [1] = 0x0042AAEA =
 //   ?j_0002aaea onto the rowed 0x001DCCC0 ?bfmeGo985C@BfmeC985@@QAEDPAVBfmeArg985@@@Z
 //   (slot [2] there is the shared leaf 0x0043B9E4).
 // All three are virtual spellings with no ledger row, so each override forwards
 // into the pinned ILT instead of inventing a body.
-extern void j_0000992b();	// ILT onto ?allow@PartitionFilterPlayerAffiliation@@MAE_NPAVObject@@@Z (0x001DD140)
-extern void j_00037d30();	// ILT onto ?queryMask@Rva001DD100PlayerMaskQuery@@QBEIXZ (0x001DD100)
+extern void j_0000992b();	// ILT onto ?Allow@PartitionFilterPlayerAffiliation@@MBE_NABVObject@@@Z (0x001DD140)
+extern void j_00037d30();	// ILT onto ?AllowPlayer@PartitionFilterPlayerAffiliation@@MBEIXZ (0x001DD100)
 extern void j_0002aaea();	// ILT onto Rva0025E150UpgradeFilter::allow body 0x001DCCC0
 
 class PartitionFilter
@@ -49,8 +49,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -64,7 +64,7 @@ public:
 	explicit Rva0025ED50ObjectFilter(Object *object)
 		: m_object(object) {}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 };
@@ -74,7 +74,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 // Vtable 0x0109689C: dtor 0x00161390, allow 0x001DD140,
@@ -85,20 +85,13 @@ public:
 	explicit PartitionFilterPlayerAffiliation(Player *player)
 		: m_player(player), m_match(true), m_affiliation(2) {}
 	virtual ~PartitionFilterPlayerAffiliation() {}
-	virtual Bool allow(Object *object)
-	{
-		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)j_0000992b)(object);
-	}
-	virtual Int getPlayerMask()
-	{
-		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_00037d30)(this);
-	}
 
 	Player *m_player;
 	Bool m_match;
 	Int m_affiliation;
+protected:
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 };
 
 // Vtable 0x010B5180: dtor 0x0025DBB0, allow 0x001DCCC0, and the inherited
@@ -110,8 +103,7 @@ public:
 	explicit Rva0025E150UpgradeFilter(BfmeNodeND *node)
 		: m_node(node) {}
 	virtual ~Rva0025E150UpgradeFilter() {}
-	virtual Bool allow(Object *object)
-	{
+	virtual bool Allow(const Object &that) const { Object *object = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
 		return ((Call)j_0002aaea)(object);
 	}

@@ -56,8 +56,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *m_next;
 };
 
@@ -67,7 +67,7 @@ public:
 	Rva00265150RJFilter(void *subobject, void *extra, Bool match)
 		: m_subobject(subobject), m_extra(extra), m_match(match) {}
 	virtual ~Rva00265150RJFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	void *m_subobject;
 	void *m_extra;
 	Bool m_match;

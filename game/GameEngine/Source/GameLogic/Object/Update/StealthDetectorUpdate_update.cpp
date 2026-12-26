@@ -301,10 +301,15 @@ protected:
 
 };
 
-class PartitionFilter {public:PartitionFilter():next(0){} virtual ~PartitionFilter(){} virtual bool allow(Object*)=0;virtual int getPlayerMask();PartitionFilter *link(PartitionFilter*);PartitionFilter *next;};
-class PartitionFilterSameMapStatus:public PartitionFilter {public:PartitionFilterSameMapStatus(Object*o):obj(o){} virtual ~PartitionFilterSameMapStatus(){} virtual bool allow(Object*);Object*obj;};
-class PartitionFilterAcceptByKindOf:public PartitionFilter {public:PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&);virtual ~PartitionFilterAcceptByKindOf(){}virtual bool allow(Object*);BitFlags<192> yes,no;};
-class PartitionFilterRelationship:public PartitionFilter {public:PartitionFilterRelationship(Object*o,int f,bool b):obj(o),flags(f),flag(b){}virtual ~PartitionFilterRelationship(){}virtual bool allow(Object*);virtual int getPlayerMask();Object*obj;int flags;bool flag;};
+class PartitionFilter {public:PartitionFilter():next(0){} virtual ~PartitionFilter(){}
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
+ PartitionFilter *link(PartitionFilter*);PartitionFilter *next;};
+class PartitionFilterSameMapStatus:public PartitionFilter {public:PartitionFilterSameMapStatus(Object*o):obj(o){} virtual ~PartitionFilterSameMapStatus(){} 
+	protected: virtual bool Allow(const Object &) const;
+	public:Object*obj;};
+class PartitionFilterAcceptByKindOf:public PartitionFilter {public:PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&);virtual ~PartitionFilterAcceptByKindOf(){}virtual bool Allow(const Object &) const;BitFlags<192> yes,no;};
+class PartitionFilterRelationship:public PartitionFilter {public:PartitionFilterRelationship(Object*o,int f,bool b):obj(o),flags(f),flag(b){}virtual ~PartitionFilterRelationship(){}virtual bool Allow(const Object &) const;virtual unsigned int AllowPlayer() const;Object*obj;int flags;bool flag;};
 
 struct Rva002AB690Entry{Object *obj;unsigned value;};
 struct Rva002AB690ResultData{std::vector<Rva002AB690Entry> entries;Rva002AB690Entry* current;int references;};

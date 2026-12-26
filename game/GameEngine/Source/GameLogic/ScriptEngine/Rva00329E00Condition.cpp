@@ -165,7 +165,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *m_next;
 };
@@ -190,7 +191,7 @@ public:
 		m_attackType = attackType;
 		m_source = source;
 	}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	Bool allows(Object *obj) { return ((BfmeThingEQ *)this)->bfmeAskEQ(obj); }
 

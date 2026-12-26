@@ -43,8 +43,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
 };
@@ -60,8 +60,7 @@ public:
 	virtual ~Rva0025F2D0KindOfAnyFilter() {}
 	// vtable ??_7Rva0025F2D0KindOfAnyFilter@@6B@ (0x010B243C) slot [1] is
 	// 0x00416F7C = ?j_00016f7c, the thunk onto 0x001DCCA0.
-	virtual Bool allow(Object *obj)
-	{
+	virtual bool Allow(const Object &that) const { Object *obj = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
 		return ((Call)j_00016f7c)(obj);
 	}
@@ -76,7 +75,7 @@ public:
 		const Rva0025F2D0ObjectStatusMask &mustClear)
 		: m_mustSet(mustSet), m_mustClear(mustClear) {}
 	virtual ~PartitionFilterRejectByObjectStatus() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	Rva0025F2D0ObjectStatusMask m_mustSet;
 	Rva0025F2D0ObjectStatusMask m_mustClear;
 };
@@ -87,8 +86,8 @@ public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
 		: m_object(object), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 	Object *m_object;
 	Int m_flags;
 	Bool m_match;

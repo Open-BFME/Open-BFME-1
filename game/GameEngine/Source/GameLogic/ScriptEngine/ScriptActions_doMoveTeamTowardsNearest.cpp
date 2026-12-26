@@ -135,13 +135,14 @@ public:
 
 class ThingFactory;
 
+class Object;
 class PartitionFilter
 {
 public:
 	__forceinline PartitionFilter(void) { m_next = 0; }
 	virtual ~PartitionFilter(void) {}
-	virtual Bool allow(Object *object) = 0;
-	virtual Int getPlayerMask(void);
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 
 	PartitionFilter *m_next;
@@ -158,7 +159,9 @@ public:
 	}
 
 protected:
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 	const ThingTemplate *m_thingTemplate;
 	Bool m_match;
@@ -173,8 +176,8 @@ public:
 		m_trigger = trigger;
 	}
 
-protected:
-	virtual Bool allow(Object *object);
+public:
+	virtual bool Allow(const Object &) const;
 
 	const PolygonTrigger *m_trigger;
 };
@@ -189,7 +192,9 @@ public:
 	}
 
 protected:
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 	const Object *m_object;
 };

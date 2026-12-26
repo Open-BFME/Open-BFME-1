@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME5: partition filter bodies whose member offsets PartitionManager.cpp
-// cannot reproduce -- PartitionFilterIrregularArea::allow,
-// PartitionFilterPlayer::allow, and PartitionFilterPossibleToAttack's
+// cannot reproduce -- PartitionFilterIrregularArea::Allow,
+// PartitionFilterPlayer::Allow, and PartitionFilterPossibleToAttack's
 // constructor.
 //
 // All three are the Zero Hour source unchanged; only the layout differs, and
@@ -53,7 +53,7 @@ private:
 class PartitionFilterIrregularArea
 {
 protected:
-	virtual bool allow(Object *);
+	virtual bool Allow(const Object &other) const;
 
 private:
 	unsigned char m_unreconstructed_04[0x08 - 4];		///< vtable slot then unpinned base bytes
@@ -71,7 +71,7 @@ public:
 		CommandSourceType commandSource);
 
 protected:
-	virtual bool allow(Object *);
+	virtual bool Allow(const Object &other) const;
 
 private:
 	AbleToAttackType m_attackType;						///< retail this+0x04
@@ -83,7 +83,7 @@ private:
 class PartitionFilterPlayer
 {
 protected:
-	virtual bool allow(Object *);
+	virtual bool Allow(const Object &other) const;
 
 private:
 	unsigned char m_unreconstructed_04[0x08 - 4];		///< vtable slot then unpinned base bytes
@@ -91,17 +91,15 @@ private:
 	bool m_match;										///< retail this+0x0C
 };
 
-// ?allow@PartitionFilterIrregularArea@@MAE_NPAVObject@@@Z
-bool PartitionFilterIrregularArea::allow(Object *other)
+bool PartitionFilterIrregularArea::Allow(const Object &other) const
 {
 
-	return PointInsideArea2D(other->getPosition(), m_area, m_numPointsInArea);
+	return PointInsideArea2D(other.getPosition(), m_area, m_numPointsInArea);
 }
 
-// ?allow@PartitionFilterPlayer@@MAE_NPAVObject@@@Z
-bool PartitionFilterPlayer::allow(Object *other)
+bool PartitionFilterPlayer::Allow(const Object &other) const
 {
-	return ((m_player == other->getControllingPlayer()) == m_match);
+	return ((m_player == other.getControllingPlayer()) == m_match);
 }
 
 // ??0PartitionFilterPossibleToAttack@@QAE@W4AbleToAttackType@@PBVObject@@W4CommandSourceType@@@Z

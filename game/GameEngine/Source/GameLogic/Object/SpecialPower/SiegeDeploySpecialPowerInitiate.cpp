@@ -99,8 +99,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *m_next;
 };
 
@@ -109,7 +109,7 @@ class Rva00251980VptrZeroBlockObject : public PartitionFilter
 public:
 	Rva00251980VptrZeroBlockObject(const VptrZeroBlock24 &mask);
 	virtual ~Rva00251980VptrZeroBlockObject() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	VptrZeroBlock24 m_block;
 };
 

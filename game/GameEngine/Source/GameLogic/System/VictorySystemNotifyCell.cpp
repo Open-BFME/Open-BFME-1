@@ -24,8 +24,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *m_next;
 };
 
@@ -34,8 +34,8 @@ class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
 public:
 	Rva0016A9F0FunctorValueWrapper(Player *player) : m_08(player) {}
 	virtual ~Rva0016A9F0FunctorValueWrapper() {}
-	virtual bool allow(Object *);
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
 	Player *m_08;
 };

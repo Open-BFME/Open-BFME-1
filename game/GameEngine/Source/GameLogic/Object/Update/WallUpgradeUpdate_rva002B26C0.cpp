@@ -37,8 +37,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 
 	PartitionFilter *m_next;
@@ -52,7 +52,7 @@ public:
 		const Rva00260180KindOfMask &mustClear)
 		: m_mustSet(mustSet), m_mustClear(mustClear) {}
 	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	Rva00260180KindOfMask m_mustSet;
 	Rva00260180KindOfMask m_mustClear;
@@ -66,7 +66,7 @@ public:
 		const Rva00260180ObjectStatusMask &mustClear)
 		: m_mustSet(mustSet), m_mustClear(mustClear) {}
 	virtual ~PartitionFilterRejectByObjectStatus() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	Rva00260180ObjectStatusMask m_mustSet;
 	Rva00260180ObjectStatusMask m_mustClear;
@@ -77,7 +77,7 @@ class Rva00260180SelfFilter : public PartitionFilter
 public:
 	Rva00260180SelfFilter(Object *object) : m_object(object) {}
 	virtual ~Rva00260180SelfFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 };
@@ -87,7 +87,7 @@ class Rva0025ED50ObjectFilter : public PartitionFilter
 public:
 	Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 };
@@ -97,7 +97,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 
@@ -111,7 +111,7 @@ class __declspec(novtable) Rva000FBDC0Filter : public PartitionFilter {
 public:
     Rva000FBDC0Filter() { *(volatile void **)this = (void *)&__identifier("?g_target_000FBDC0@@3HA"); }
     virtual ~Rva000FBDC0Filter() {}
-    virtual Bool allow(Object *);
+    virtual bool Allow(const Object &) const;
 };
 struct Rva002B26C0Entry { Object *object; int value; };
 struct Rva002B26C0Data {

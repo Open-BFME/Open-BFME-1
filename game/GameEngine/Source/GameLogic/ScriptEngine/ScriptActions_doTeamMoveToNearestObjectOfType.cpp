@@ -29,7 +29,8 @@ class PartitionFilter
 public:
 	PartitionFilter(void) : m_next(0) {}
 	virtual ~PartitionFilter(void) {}
-	virtual Bool allow(Object *object) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
 };
@@ -40,7 +41,9 @@ public:
 	PartitionFilterThing(const ThingTemplate *thingTemplate, Bool match)
 		: m_thingTemplate(thingTemplate), m_match(match) {}
 
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	const ThingTemplate *m_thingTemplate;

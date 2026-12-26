@@ -77,12 +77,14 @@ public:
 		Bool *isWildcard);
 };
 
+class Object;
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *object) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
 };
@@ -93,7 +95,9 @@ public:
 	PartitionFilterPlayer(const Player *player, Bool match)
 		: m_player(player), m_match(match) {}
 protected:
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 private:
 	const Player *m_player;
 	Bool m_match;
@@ -104,7 +108,7 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear);
-	virtual Bool allow(Object *object);
+	virtual bool Allow(const Object &) const;
 private:
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;

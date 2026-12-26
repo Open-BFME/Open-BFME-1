@@ -70,29 +70,25 @@ public:
 //   forwarder ?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z
 //   (57 B, matched): hidden return pointer plus five 4-byte slots.
 //   base getPlayerMask -> the value all four filter tables share, 0x0043B9E4 =
-//   ?j_0003b9e4 onto the rowed 4-byte leaf ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0).
+//   ?j_0003b9e4 onto the rowed 4-byte leaf ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0).
 //   Relationship getPlayerMask -> ??_7PartitionFilterRelationship@@6B@ (VA
 //   0x00C85DC0) slot [2] = 0x004034DB = ?j_000034db onto the rowed non-virtual
-//   ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (78 B, 0x001DC910).
+//   ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (78 B, 0x001DC910).
 // Both virtual spellings have no ledger row, so each override forwards into the
 // pinned ILT instead of inventing a body.
 #pragma comment(linker, "/alternatename:?invoke@BfmeObjectEventDispatch@@QAEXPAX0PAUBfmeDelayedLuaEventList@@@Z=?j_0003d4e7@@YAXXZ")
 #pragma comment(linker, "/alternatename:?iterate@PartitionManager@@QAE?AURva0025ED50WideResult@@PBUCoord3D@@MW4IterOrderType@@PAVPartitionFilter@@_N@Z=?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z")
 
-void j_0003b9e4();	// ILT onto ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0)
-void j_000034db();	// ILT onto ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
+void j_0003b9e4();	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
+void j_000034db();	// ILT onto ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (0x001DC910)
 
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask()
-	{
-		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_0003b9e4)(this);
-	}
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *m_next;
 };
@@ -103,12 +99,8 @@ public:
 	PartitionFilterRelationship(Object *obj, Int flags, Bool match)
 		: m_obj(obj), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask()
-	{
-		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_000034db)(this);
-	}
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
 	Object *m_obj;
 	Int m_flags;

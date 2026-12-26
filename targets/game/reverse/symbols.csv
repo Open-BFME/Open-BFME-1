@@ -9257,8 +9257,8 @@ name,address,notes
 ??1ParticleUplinkCannonUpdateModuleDataMemberB@@QAE@XZ,0x0001FD43,Open-BFME5 pin
 ??1PartitionCell@@QAE@XZ,0x00032C95,Open-BFME5 retail PartitionCell destructor
 ??1PartitionFilterFlammable@@UAE@XZ,0x0000D378,vtable 0x00CBE9EC slots name PartitionFilterFlammable; protected complete destructor called by wrapper 0x00292590;ilt-verified=T1-access(efp=9.46e-03)
-??1PartitionFilterPlayer@@MAE@XZ,0x00016D5B,vtable 0x00C9688C slots name PartitionFilterPlayer; protected complete destructor called by wrapper 0x00161360
-??1PartitionFilterPlayerAffiliation@@MAE@XZ,0x0003D659,vtable 0x00C9689C slots name PartitionFilterPlayerAffiliation; protected complete destructor called by wrapper 0x00161390
+??1PartitionFilterPlayer@@UAE@XZ,0x00016D5B,vtable 0x00C9688C slots name PartitionFilterPlayer; complete destructor called by wrapper 0x00161360
+??1PartitionFilterPlayerAffiliation@@UAE@XZ,0x0003D659,vtable 0x00C9689C slots name PartitionFilterPlayerAffiliation; complete destructor called by wrapper 0x00161390
 ??1PartitionFilterPolygonTrigger@@UAE@XZ,0x0000C5F9,vtable 0x00C95714 slots name PartitionFilterPolygonTrigger; protected complete destructor called by wrapper 0x0014AC00;ilt-verified=T1-access(efp=3.59e-03)
 ??1PartitionFilterPossibleToAttack@@MAE@XZ,0x0002C935,exact constructor 0x004C12B0 and dedicated vtable 0x00CFD964 establish the protected complete destructor called by wrapper 0x004C12E0
 ??1PartitionFilterRejectBuildings@@UAE@XZ,0x0002C9AD,vtable 0x00C9FB64 slots name PartitionFilterRejectBuildings; protected complete destructor called by wrapper 0x001DD430;ilt-verified=T1-access(efp=3.91e-03)
@@ -12777,8 +12777,8 @@ name,address,notes
 ??_GOrConditionAllocation@@MAEPAXI@Z,0x0002A1DF,dedicated vtable 0x00CE84D8 slot zero routes through this ILT to scalar wrapper 0x00350DD0
 ??_GParticleEmitterPrototypeClass@@UAEPAXI@Z,0x00036197,constructor-installed vtable 0x01095704 slot zero routes through this ILT to 0x0014ABD0
 ??_GPartitionFilterFlammable@@UAEPAXI@Z,0x0003E595,vtable 0x00CBE9EC slot zero routes through this ILT to scalar wrapper 0x00292590;ilt-verified=T1-access(efp=9.46e-03)
-??_GPartitionFilterPlayer@@MAEPAXI@Z,0x00003EB8,vtable 0x00C9688C slot zero routes through this ILT to scalar wrapper 0x00161360
-??_GPartitionFilterPlayerAffiliation@@MAEPAXI@Z,0x000275E8,vtable 0x00C9689C slot zero routes through this ILT to scalar wrapper 0x00161390
+??_GPartitionFilterPlayer@@UAEPAXI@Z,0x00003EB8,vtable 0x00C9688C slot zero routes through this ILT to scalar wrapper 0x00161360
+??_GPartitionFilterPlayerAffiliation@@UAEPAXI@Z,0x000275E8,vtable 0x00C9689C slot zero routes through this ILT to scalar wrapper 0x00161390
 ??_GPartitionFilterPolygonTrigger@@UAEPAXI@Z,0x000432AC,vtable 0x00C95714 slot zero routes through this ILT to scalar wrapper 0x0014AC00;ilt-verified=T1-access(efp=3.59e-03)
 ??_GPartitionFilterPossibleToAttack@@MAEPAXI@Z,0x00009B7E,dedicated vtable 0x00CFD964 slot zero routes through this ILT to scalar wrapper 0x004C12E0
 ??_GPartitionFilterRejectBuildings@@UAEPAXI@Z,0x000058E9,vtable 0x00C9FB64 slot zero routes through this ILT to scalar wrapper 0x001DD430;ilt-verified=T1-access(efp=3.91e-03)
@@ -12962,6 +12962,7 @@ name,address,notes
 ?Add_Record_Texture@@YAXABV?$RefCountPtr@VTextureClass@@@@@Z,0x00937CC0,statistics.cpp file-static Add_Record_Texture (argument in esi); called from Record_Texture 0x00937D60; body still 3 bytes off (EH state placement)
 ?Add_To_Collection@CullSystemClass@@IAEXPAVCullableClass@@@Z,0x008E21D0
 ?Add_To_Static_Sort_List@WW3D@@SAXPAVRenderObjClass@@I@Z,0x008FD4C0
+?Allow@Rva00204360VptrZeroObject@@UBE_NABVObject@@@Z,0x0004A7B4,slot 1 of retail filter table 0x010A5AAC holds this ILT; the class name is a stand-in
 ?Alloc@FastAllocatorGeneral@@QAEPAXI@Z,0x00AFEE40,decoded from Allocate_Memory call site
 ?AllocateHeap@?$CTempBuffer@D$0IA@VCCRTAllocator@ATL@@@ATL@@AAEXI@Z,0x0005CBD0,direct body pin: VS2003 ATL CTempBuffer<char> heap allocation helper; exact 37-byte body reached through retail ILT 0x00042A1E; campaign=luna36h-20260907;lane=xfer;model=gpt-5.6-sol-ultra
 ?AllocateMemory@@YAPAXKPAH@Z,0x008793F0,DoBitops retail calls resolve to the benchmark allocator body
@@ -87142,7 +87143,7 @@ name,address,notes
 ?playerFromParam@ScriptConditions@@IAEPAVPlayer@@PAVParameter@@@Z,0x00025347,Open-BFME5 ILT; called by ?evaluateSkirmishSupplySourceAttacked@ScriptConditions@@IAE_NPAVParameter@@@Z at 0x000F9700
 ?playerHasPrereqsForScience@ScienceStore@@QBE_NPBVPlayer@@W4ScienceType@@@Z,0x0000DCDD
 ?playerLeftCallback@@YAXPAXW4RoomType@@PBD20@Z,0x0064AF80,PeerCallbacks struct slot +0x28 (playerLeft) filled at 0x0064FC70 in the PeerThreadClass thread body 0x0064FB90 (the table order matches peer.h and the ledger-named QRKeyListCallback at +0x5c / QRTeamKeyCallback at +0x58); builds PeerResponse type 0xb with nick=arg3 roomType=arg2 and getPlayerInfo 0x0064AA70 then TheGameSpyPeerMessageQueue 0x012F71C8 addResponse +0x20; BFME extra: when the nick is the local name (0x00647920) and t+0x228 is neither 0 nor 0xe it also posts response 0x11 and request 0x12; ZH PeerThread.cpp playerLeftCallback
-?pointInTrigger@PolygonTrigger@@QBE_NAAUICoord3D@@@Z,0x0004AB6F,decoded target call from PartitionFilterPolygonTrigger::allow
+?pointInTrigger@PolygonTrigger@@QBE_NAAUICoord3D@@@Z,0x0004AB6F,decoded target call from PartitionFilterPolygonTrigger::Allow
 ?poke@BfmeGameCW@@QAEXH@Z,0x0060D5D0,alternatename-aliased onto already-landed Rva0060D5D0Noop; Gen_006091B0::bfmeSetEnabled reloads g_bfmeGameCW into ECX before this tail call even though the callee ignores it (identical-code-folding residue)
 ?poke@Open2715D80Inner@@QAEPAVOpen2715D80Owner@@XZ,0x000022BB,Open2 0x00715D80 guarded poke (ILT)
 ?poke@U4Global006094C0@@QAEXXZ,0x006159C0,U4 lane: no-argument tail callee of the guarded jump at 0x006094C0; address-derived name

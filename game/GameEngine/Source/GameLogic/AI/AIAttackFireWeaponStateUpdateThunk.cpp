@@ -239,8 +239,8 @@ class PartitionFilter {
   public:
     PartitionFilter() : m_next(0) {}
     virtual ~PartitionFilter() {}
-    virtual bool allow(Object *) = 0;
-    virtual void slot2() = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
     PartitionFilter *m_next;
     PartitionFilter *link(PartitionFilter *);
 };
@@ -248,7 +248,9 @@ class PartitionFilterSameMapStatus : public PartitionFilter {
   public:
     const Object *m_object;
     PartitionFilterSameMapStatus(const Object *p) : m_object(p) {}
-    virtual bool allow(Object *);
+    
+	protected: virtual bool Allow(const Object &) const;
+	public:
     virtual void slot2();
 };
 // Zero Hour's PartitionFilterPossibleToAttack shape. Its out-of-line constructor is
@@ -264,14 +266,14 @@ class Rva00149E60 : public PartitionFilter {
     CommandSourceType m_commandSource;
     AbleToAttackType m_attackType;
     Rva00149E60(AbleToAttackType t, const Object *obj, CommandSourceType commandSource);
-    virtual bool allow(Object *);
+    virtual bool Allow(const Object &) const;
     virtual void slot2();
 };
 class Rva0016A9F0FunctorValueWrapper : public PartitionFilter {
   public:
     Player *m_08;
     Rva0016A9F0FunctorValueWrapper(Player *p) : m_08(p) {}
-    virtual bool allow(Object *);
+    virtual bool Allow(const Object &) const;
     virtual void slot2();
 };
 class PartitionManager {

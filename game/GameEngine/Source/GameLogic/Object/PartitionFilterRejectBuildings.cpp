@@ -80,6 +80,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) { }
 	virtual ~PartitionFilter() { }
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 protected:
 	PartitionFilter *m_next;
@@ -88,7 +90,9 @@ protected:
 class PartitionFilterRejectBuildings : public PartitionFilter
 {
 protected:
-	virtual Bool allow(Object *other);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	const Object *m_self;
@@ -109,8 +113,9 @@ PartitionFilterRejectBuildings::PartitionFilterRejectBuildings(const Object *sel
 	}
 }
 
-Bool PartitionFilterRejectBuildings::allow(Object *other)
+bool PartitionFilterRejectBuildings::Allow(const Object &that) const
 {
+	Object *other = (Object *)&that;
 	ThingTemplate *templatePtr = other->m_template;
 	if (templatePtr != 0 && templatePtr->m_next != 0)
 		templatePtr = (ThingTemplate *)templatePtr->m_next->getFinalOverride();

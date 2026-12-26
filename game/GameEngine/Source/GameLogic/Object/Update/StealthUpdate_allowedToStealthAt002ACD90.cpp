@@ -124,13 +124,14 @@ private:
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
+class Object;
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);			///< 0x009F2AE0
 
@@ -142,7 +143,7 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear);				///< 0x000C3DD0 (ILT 0x000382FD)
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -153,7 +154,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
 	Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 };
 
 #include "../../../../Include/Common/Enums/DistanceCalculationType.h"

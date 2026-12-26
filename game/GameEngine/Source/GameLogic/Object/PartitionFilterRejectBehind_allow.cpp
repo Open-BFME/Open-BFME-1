@@ -30,15 +30,14 @@ public:
 class PartitionFilterRejectBehind
 {
 public:
-	virtual Bool allow(Object *other);
+	virtual Bool Allow(const Object &other) const;
 
 private:
 	unsigned int m_unreconstructed_04;
 	Object *m_obj;
 };
 
-// ?allow@PartitionFilterRejectBehind@@UAE_NPAVObject@@@Z
-Bool PartitionFilterRejectBehind::allow(Object *other)
+Bool PartitionFilterRejectBehind::Allow(const Object &other) const
 {
 	Vector3 dir = m_obj->getTransformMatrix()->Get_X_Vector();
 	Real len2 = dir.Length2();
@@ -48,7 +47,7 @@ Bool PartitionFilterRejectBehind::allow(Object *other)
 	Vector3 v;
 	typedef void (BfmeDeltaOwner::*DeltaTo)(void *, char *);
 	union { void (*fn)(); DeltaTo call; } deltaTo = { j_0002eb59 };
-	(((BfmeDeltaOwner *)m_obj)->*deltaTo.call)(&v, (char *)other);
+	(((BfmeDeltaOwner *)m_obj)->*deltaTo.call)(&v, (char *)&other);
 
 	Real dot = dir.X * v.X + dir.Y * v.Y + dir.Z * v.Z;
 	if (dot > g_rva01075350)

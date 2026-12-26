@@ -169,7 +169,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 	Bool allowChain(Object *other)
 	{
@@ -197,7 +198,7 @@ public:
 		m_obj = obj;
 	}
 	virtual ~PartitionFilter01095734() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	const Object *m_obj;
 };
 
@@ -206,7 +207,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 class PartitionFilterRejectBuildings : public PartitionFilter
@@ -214,7 +215,9 @@ class PartitionFilterRejectBuildings : public PartitionFilter
 public:
 	PartitionFilterRejectBuildings(const Object *obj);
 	virtual ~PartitionFilterRejectBuildings() {}
-	virtual Bool allow(Object *);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 	const Object *m_obj;
 	Bool m_acquireEnemies;
 };
@@ -245,7 +248,7 @@ public:
 		const ObjectStatusMask0014DAB0 &mustClear)
 		: m_mustSet(mustSet), m_mustClear(mustClear) {}
 	virtual ~PartitionFilterRejectByObjectStatus() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	ObjectStatusMask0014DAB0 m_mustSet;
 	ObjectStatusMask0014DAB0 m_mustClear;
 };
@@ -261,7 +264,7 @@ public:
 		m_source = source;
 	}
 	virtual ~PartitionFilter010956C4() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	const Object *m_obj;
 	Int m_kind;
 	Int m_source;
@@ -272,7 +275,7 @@ class PartitionFilterPolygonTrigger : public PartitionFilter
 public:
 	PartitionFilterPolygonTrigger(const PolygonTrigger *trigger) : m_trigger(trigger) {}
 	virtual ~PartitionFilterPolygonTrigger() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	const PolygonTrigger *m_trigger;
 };
 

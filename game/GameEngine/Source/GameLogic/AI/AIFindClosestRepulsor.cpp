@@ -31,26 +31,27 @@ public:
     TAiData *getAiData() { return *(TAiData **)((char *)this + 0x14); }
     Object *findClosestRepulsor(const Object *, Real);
 };
+class Object;
 class PartitionFilter {
 public:
     PartitionFilter() : m_next(0) {}
     virtual ~PartitionFilter() {}
-    virtual Bool allow(Object *) = 0;
-    virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
     PartitionFilter *link(PartitionFilter *next);
     PartitionFilter *m_next;
 };
 class Rva001DCBB0Filter : public PartitionFilter {
 public:
     Rva001DCBB0Filter(Object *, unsigned char);
-    virtual Bool allow(Object *);
+    virtual bool Allow(const Object &) const;
     unsigned char m_storage[8];
 };
 class PartitionFilterRepulsor : public PartitionFilter {
 public:
     PartitionFilterRepulsor(const Object *object) : m_self(object) {}
 protected:
-    virtual Bool allow(Object *);
+    virtual bool Allow(const Object &) const;
 private:
     const Object *m_self;
 };

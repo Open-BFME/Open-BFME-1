@@ -301,8 +301,9 @@ class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
-	virtual Bool allow(Object *objOther);
 	virtual ~PartitionFilter() {}
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 
 protected:
@@ -313,7 +314,9 @@ class PartitionFilterSameMapStatus : public PartitionFilter
 {
 public:
 	PartitionFilterSameMapStatus(const Object *obj) : m_obj(obj) {}
-	virtual Bool allow(Object *objOther);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 	virtual ~PartitionFilterSameMapStatus() {}
 
 private:
@@ -324,7 +327,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
 	Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *objOther);
+	virtual bool Allow(const Object &) const;
 	virtual ~Rva0025ED50RootFilter() {}
 };
 
@@ -340,7 +343,7 @@ public:
 
 	PartitionFilterRelationship(const Object *obj, Int flags, Bool bfmeFlag = false)
 		: m_obj(obj), m_flags(flags), m_bfmeFlag10(bfmeFlag) {}
-	virtual Bool allow(Object *objOther);
+	virtual bool Allow(const Object &) const;
 	virtual ~PartitionFilterRelationship() {}
 
 private:

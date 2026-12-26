@@ -200,8 +200,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next( 0 ) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow( Object * ) = 0;
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link( PartitionFilter *next );
 
@@ -217,7 +217,7 @@ public:
 	Rva00297440VptrZeroObject( const void *filter, Bool match )
 		: m_filter( filter ), m_match( match ) {}
 	virtual ~Rva00297440VptrZeroObject() {}
-	virtual Bool allow( Object * );
+	virtual bool Allow(const Object &) const;
 
 	const void *m_filter;
 	Bool m_match;
@@ -230,8 +230,8 @@ class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
 public:
 	Rva0016A9F0FunctorValueWrapper( Player *p ) : m_player( p ) {}
 	virtual ~Rva0016A9F0FunctorValueWrapper() {}
-	virtual Bool allow( Object * );
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
 	Player *m_player;
 };
@@ -241,7 +241,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow( Object * );
+	virtual bool Allow(const Object &) const;
 };
 
 class Rva0025ED50ObjectFilter : public PartitionFilter
@@ -250,7 +250,7 @@ public:
 	explicit Rva0025ED50ObjectFilter( Object *object )
 		: m_object( object ) {}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow( Object * );
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 };

@@ -192,8 +192,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
 };
@@ -205,7 +205,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 // Retail vtable 0x0109687C is recorded as PartitionFilterOnMap's.
@@ -214,7 +214,9 @@ class PartitionFilterOnMap : public PartitionFilter
 public:
 	PartitionFilterOnMap() {}
 	virtual ~PartitionFilterOnMap() {}
-	virtual Bool allow(Object *);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 };
 
 class PartitionFilterPlayer : public PartitionFilter
@@ -223,7 +225,9 @@ public:
 	PartitionFilterPlayer(const Player *player, Bool match)
 		: m_player(player), m_match(match) {}
 	virtual ~PartitionFilterPlayer() {}
-	virtual Bool allow(Object *);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 	const Player *m_player;
 	Bool m_match;
 };
@@ -243,7 +247,7 @@ class BfmeA1196 : public PartitionFilter
 public:
 	BfmeA1196(BfmeSrc1196 *owner, char match);
 	virtual ~BfmeA1196() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	Coord3D m_position;
 	Real m_range;
 	Bool m_match;
@@ -259,7 +263,7 @@ public:
 	Rva00410750VptrZeroBlockObject(const Rva004182A0KindOfMask &mask)
 		: m_mask(mask) {}
 	virtual ~Rva00410750VptrZeroBlockObject() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	Rva004182A0KindOfMask m_mask;
 };
 

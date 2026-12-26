@@ -39,17 +39,22 @@ class BfmeScriptEngine_getPlayerMaskFromAsciiString {
 public: unsigned short getPlayerMaskFromAsciiString(const AsciiString &, bool *);
 };
 template<> BitFlags<192>::BitFlags(BitFlags<192>::BogusInitType, Int);
+class Object;
 class PartitionFilter { public:
- PartitionFilter():m_next(0){} virtual ~PartitionFilter(){} virtual bool allow(Object*)=0;
- PartitionFilter *link(PartitionFilter*); PartitionFilter *m_next;
+ PartitionFilter():m_next(0){} virtual ~PartitionFilter(){}
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
+  PartitionFilter *link(PartitionFilter*); PartitionFilter *m_next;
 };
 extern const BitFlags<192> KINDOFMASK_NONE;
 class PartitionFilterPlayer:public PartitionFilter {
-public: PartitionFilterPlayer(const Player*p,bool match):m_player(p),m_match(match){} virtual bool allow(Object*);
+public: PartitionFilterPlayer(const Player*p,bool match):m_player(p),m_match(match){} 
+	protected: virtual bool Allow(const Object &) const;
+	public:
 private: const Player*m_player; bool m_match;
 };
 class PartitionFilterAcceptByKindOf:public PartitionFilter {
-public: PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&); virtual bool allow(Object*);
+public: PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&); virtual bool Allow(const Object &) const;
 private: BitFlags<192> setBits,clearBits;
 };
 class PartitionManager { public: Object *getClosestObject(const Coord3D*,float,int,PartitionFilter*); };

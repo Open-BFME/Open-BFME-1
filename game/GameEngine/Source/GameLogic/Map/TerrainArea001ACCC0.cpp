@@ -20,8 +20,8 @@ class Object;
 class PartitionFilter {
 public:
  virtual ~PartitionFilter() {}
- virtual bool allow(Object *)=0;
- virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
  PartitionFilter *m_next;
 };
 class PartitionFilterAcceptByKindOf:public PartitionFilter {
@@ -29,7 +29,7 @@ class PartitionFilterAcceptByKindOf:public PartitionFilter {
 public:
  PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&);
  virtual ~PartitionFilterAcceptByKindOf() {}
- virtual bool allow(Object*);
+ virtual bool Allow(const Object &) const;
 };
 extern void j_0002c471();
 struct Entry001ACCC0 {Object *object; unsigned unknown04;};

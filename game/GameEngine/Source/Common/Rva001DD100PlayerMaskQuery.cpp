@@ -17,23 +17,23 @@ public:
 extern PlayerList *ThePlayerList;
 static inline PlayerList *thePlayersView() { return ThePlayerList; }
 
-class Rva001DD100PlayerMaskQuery
+class PartitionFilterPlayerAffiliation
 {
-public:
-	unsigned int queryMask( void ) const;
+protected:
+	virtual unsigned int AllowPlayer() const;
 
 private:
-	unsigned char m_unreconstructed_00[8];
+	void *m_next;
 	BfmePlayer001DD100 *m_player;
 	bool m_match;
 	unsigned char m_padding_0d[3];
-	int m_flags;
+	int m_affiliation;
 };
 
-unsigned int Rva001DD100PlayerMaskQuery::queryMask( void ) const
+unsigned int PartitionFilterPlayerAffiliation::AllowPlayer() const
 {
 	unsigned int result = thePlayersView()->getPlayersWithRelationship(
-		m_player->getPlayerIndex(), m_flags | 1, 0 );
+		m_player->getPlayerIndex(), m_affiliation | 1, 0 );
 	if( !m_match )
 	{
 		result = ~result;

@@ -45,19 +45,19 @@ class Object
 // tables this row itself installs (+0x2F loads 0x01097144, +0x5B loads
 // 0x010A5158):
 //   table 0x00C97144 (VA 0x01097144) slot [1] = 0x00430C6F = ?j_00030c6f onto
-//   the rowed 28-byte ?bfmeGoESB@BfmeThingESB@@QAE_NPAVBfmeObjESA@@@Z
+//   the rowed 28-byte ?Allow@PartitionFilterSamePlayer@@UBE_NABVObject@@@Z
 //   (0x001DC8B0) -- Rva0016A9F0FunctorValueWrapper::allow;
 //   the same table slot [2] = 0x0043A9E0 = ?j_0003a9e0 onto the rowed 14-byte
-//   ?getMask@Rva001DC890Owner@@QBEHXZ (0x001DC890) -- its getPlayerMask, so this
+//   ?AllowPlayer@PartitionFilterSamePlayer@@UBEIXZ (0x001DC890) -- its getPlayerMask, so this
 //   player filter really does override the mask accessor;
 //   table 0x00CA5158 (VA 0x010A5158, Rva00265150RJFilter) slot [2] = 0x0043B9E4
-//   = ?j_0003b9e4 onto the rowed 4-byte leaf ?get@Rva000C3BA0@@QAEHXZ
+//   = ?j_0003b9e4 onto the rowed 4-byte leaf ?AllowPlayer@PartitionFilter@@UBEIXZ
 //   (0x000C3BA0) -- the shared base mask.
 // All three are virtual spellings with no ledger row, so each override forwards
 // into the pinned ILT instead of inventing a body.
 extern void j_00030c6f();	// ILT onto Rva0016A9F0FunctorValueWrapper::allow body 0x001DC8B0
 extern void j_0003a9e0();	// ILT onto Rva0016A9F0FunctorValueWrapper::getPlayerMask body 0x001DC890
-extern void j_0003b9e4();	// ILT onto ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0)
+extern void j_0003b9e4();	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
 
 // Retail vtable 0x01097144; the matched consumer at 0x0041E9E0 uses the same
 // table with the player payload at +8.
@@ -66,8 +66,8 @@ class PartitionFilter
   public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -84,15 +84,13 @@ class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
   public:
 	Rva0016A9F0FunctorValueWrapper(Player *p) : m_08(p) {}
 	virtual ~Rva0016A9F0FunctorValueWrapper() {}
-	virtual bool allow(Object *object)
-	{
+	virtual bool Allow(const Object &that) const { Object *object = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
 		return ((Call)j_00030c6f)(object);
 	}
-	virtual Int getPlayerMask()
-	{
+	virtual unsigned int AllowPlayer() const {
 		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_0003a9e0)(this);
+		return ((Call)j_0003a9e0)(const_cast<Rva0016A9F0FunctorValueWrapper *>(this));
 	}
 
 	Player *m_08;
@@ -107,11 +105,10 @@ class Rva00265150RJFilter : public PartitionFilter
 	Rva00265150RJFilter(void *subobject, void *extra, Bool match)
 		: m_subobject(subobject), m_extra(extra), m_match(match) {}
 	virtual ~Rva00265150RJFilter() {}
-	virtual bool allow(Object *);
-	virtual Int getPlayerMask()
-	{
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const {
 		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_0003b9e4)(this);
+		return ((Call)j_0003b9e4)(const_cast<Rva00265150RJFilter *>(this));
 	}
 
 	void *m_subobject;

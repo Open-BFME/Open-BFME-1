@@ -113,8 +113,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -127,7 +127,7 @@ class Rva0025ED50ObjectFilter : public PartitionFilter
 public:
 	Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 };
@@ -138,7 +138,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 // Retail vtable 0x01085DC0.
@@ -148,8 +148,8 @@ public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
 		: m_obj(object), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
 	Object *m_obj;
 	Int m_flags;
@@ -164,7 +164,7 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const BitFlags<192> &, const BitFlags<192> &);
 	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	BitFlags<192> m_yes;
 	BitFlags<192> m_no;

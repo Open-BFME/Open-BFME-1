@@ -244,18 +244,6 @@ int Rva000C3620::get(void)
 	return m_value;
 }
 
-class Rva000C3BA0
-{
-public:
-	int get(void);
-};
-
-// ?get@Rva000C3BA0@@QAEHXZ
-int Rva000C3BA0::get(void)
-{
-	return -1;
-}
-
 class Rva000C3C60
 {
 public:

@@ -11,23 +11,22 @@ public:
 	unsigned int m_bfmeShift;				// +0x24
 };
 
-class Gen_001DD040
+class PartitionFilterPlayer
 {
-public:
-	unsigned int bfmeMask(void) const;
+protected:
+	virtual unsigned int AllowPlayer() const;
 
 private:
-	int m_bfmeHead[2];					// +0x00
-	BfmeShiftCE *m_bfmeThing;				// +0x08
-	unsigned char m_bfmeKeep;				// +0x0C
+	void *m_next;						// +0x04
+	BfmeShiftCE *m_player;				// +0x08
+	unsigned char m_match;				// +0x0C
 };
 
-// ?bfmeMask@Gen_001DD040@@QBEIXZ
-unsigned int Gen_001DD040::bfmeMask(void) const
+unsigned int PartitionFilterPlayer::AllowPlayer() const
 {
-	unsigned int mask = 1 << m_bfmeThing->m_bfmeShift;
+	unsigned int mask = 1 << m_player->m_bfmeShift;
 
-	if (!m_bfmeKeep)
+	if (!m_match)
 		mask = ~mask;
 
 	return mask;

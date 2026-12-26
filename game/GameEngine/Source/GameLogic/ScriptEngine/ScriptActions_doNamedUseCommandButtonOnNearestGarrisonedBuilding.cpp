@@ -117,7 +117,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *object) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 
 	PartitionFilter *m_next;
@@ -129,7 +130,9 @@ public:
 	PartitionFilterSameMapStatus(const Object *object) : m_object(object) {}
 
 protected:
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	const Object *m_object;
@@ -144,7 +147,9 @@ public:
 		  m_sourceType(sourceType) {}
 
 protected:
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	Object *m_source;
@@ -159,7 +164,9 @@ public:
 	PartitionFilterGarrisonable(Bool match) : m_match(match) {}
 
 protected:
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	Bool m_match;
@@ -173,7 +180,9 @@ public:
 		: m_player(player), m_match(match), m_affiliation(affiliation) {}
 
 protected:
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	const Player *m_player;
@@ -196,7 +205,7 @@ class Rva000C3DD0VptrZeroBlockObject : public PartitionFilter
 public:
 	__declspec(nothrow) Rva000C3DD0VptrZeroBlockObject(
 		const VptrZeroBlock24 &first, const VptrZeroBlock24 &second);
-	virtual Bool allow(Object *object);
+	virtual bool Allow(const Object &) const;
 
 	VptrZeroBlock24 m_first;
 	VptrZeroBlock24 m_second;

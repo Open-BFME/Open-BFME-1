@@ -274,8 +274,8 @@ class PartitionFilter {
 public:
   PartitionFilter() : m_next(0) {}
   virtual ~PartitionFilter() {}
-  virtual bool allow(Object *) = 0;
-  virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
   PartitionFilter *link(PartitionFilter *);
   PartitionFilter *m_next;
 };
@@ -283,13 +283,13 @@ class Rva0025ED50RootFilter : public PartitionFilter {
 public:
   Rva0025ED50RootFilter() {}
   virtual ~Rva0025ED50RootFilter() {}
-  virtual bool allow(Object *);
+  virtual bool Allow(const Object &) const;
 };
 class PartitionFilterAcceptByKindOf : public PartitionFilter {
 public:
   PartitionFilterAcceptByKindOf(const KindOfMask192 &a, const KindOfMask192 &b);
   virtual ~PartitionFilterAcceptByKindOf() {}
-  virtual bool allow(Object *);
+  virtual bool Allow(const Object &) const;
   KindOfMask192 m_yes, m_no;
 };
 inline __declspec(noinline)

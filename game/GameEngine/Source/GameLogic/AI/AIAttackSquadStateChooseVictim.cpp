@@ -265,6 +265,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 
 	PartitionFilter *m_next;
@@ -290,6 +292,7 @@ static __forceinline void setFilterVptr(void *filter, UnsignedInt value)
 class __declspec(novtable) PartitionFilterRelationship : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
 	{
 		setFilterVptr(this, (UnsignedInt)__identifier("??_7PartitionFilterRelationship@@6B@"));
@@ -312,6 +315,7 @@ public:
 class __declspec(novtable) Rva0017D2F0DwordTailFilter : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	Rva0017D2F0DwordTailFilter(const Object *object, Int flags, int state)
 	{
 		setFilterVptr(this, (UnsignedInt)g_010956C4);
@@ -330,6 +334,7 @@ public:
 class __declspec(novtable) Rva0025ED50ObjectFilter : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	Rva0025ED50ObjectFilter(Object *object)
 	{
 		setFilterVptr(this, (UnsignedInt)__identifier("??_7PartitionFilterSameMapStatus@@6B@"));
@@ -351,6 +356,8 @@ public:
 
 	const Object *m_self;
 	Bool m_acquireEnemies;
+protected:
+	virtual bool Allow(const Object &) const;
 };
 
 // ??0PartitionFilterAcceptByKindOf@@QAE@ABV?$BitFlags@$0MA@@@0@Z, ILT at
@@ -366,6 +373,7 @@ public:
 class __declspec(novtable) PartitionFilterAcceptByKindOf : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	__declspec(noinline) PartitionFilterAcceptByKindOf(
 		const KindOfMaskType &mustBeClear,
 		const KindOfMaskType &mustBeSet) throw();

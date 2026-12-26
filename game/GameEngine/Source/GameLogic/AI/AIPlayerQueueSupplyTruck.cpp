@@ -498,6 +498,7 @@ struct KindOfMaskType
 
 extern const KindOfMaskType KINDOFMASK_NONE;
 
+class Object;
 class PartitionFilter
 {
   public:
@@ -507,6 +508,8 @@ class PartitionFilter
     virtual ~PartitionFilter()
     {
     }
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
     PartitionFilter *link(PartitionFilter *next);
     PartitionFilter *m_next;
 };
@@ -514,7 +517,8 @@ class PartitionFilter
 class PartitionFilterAcceptByKindOf : public PartitionFilter
 {
   public:
-    PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
+    virtual bool Allow(const Object &) const;
+	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
                                   const KindOfMaskType &mustBeClear)
         : m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear)
     {
@@ -533,6 +537,8 @@ class PartitionFilterPlayer : public PartitionFilter
 
     Player *m_player;
     Bool m_match;
+protected:
+	virtual bool Allow(const Object &) const;
 };
 
 class PartitionFilterOnMap : public PartitionFilter
@@ -541,6 +547,8 @@ class PartitionFilterOnMap : public PartitionFilter
     PartitionFilterOnMap()
     {
     }
+protected:
+	virtual bool Allow(const Object &) const;
 };
 
 class PartitionManager

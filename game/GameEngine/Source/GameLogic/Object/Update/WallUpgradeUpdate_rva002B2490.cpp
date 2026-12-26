@@ -9,13 +9,14 @@
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
+class Object;
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual int allow(void *) = 0;
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
@@ -33,7 +34,7 @@ public:
 	{
 		*(volatile unsigned int *)this = 0x01083B5C;
 	}
-	virtual int allow(void *);
+	virtual bool Allow(const Object &) const;
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -52,7 +53,7 @@ public:
 	{
 		*(volatile unsigned int *)this = 0x01083B5C;
 	}
-	virtual int allow(void *);
+	virtual bool Allow(const Object &) const;
 
 	void *m_object;
 };

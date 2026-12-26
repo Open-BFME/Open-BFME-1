@@ -19,11 +19,13 @@ struct BfmeOwnerBMC492
 	BfmeSubBMC492 m_bfmeSub;
 };
 
-class BfmeThingBMC492
+class Object;
+
+class PartitionFilterRejectByObjectStatus
 {
 public:
-	bool bfmeCheckBMC(BfmeOwnerBMC492 *owner);
-	unsigned char m_bfmeHead[8];
+	virtual bool Allow(const Object &object) const;
+	void *m_next;
 	BfmePartBMC492 m_bfmeA;
 	unsigned char m_bfmeGap[8];
 	BfmePartBMC492 m_bfmeB;
@@ -38,8 +40,9 @@ __forceinline R call2(void (*p)(), void *self, A a, B b)
 	return (((BfmeSubBMC492 *)self)->*u.f)(a, b);
 }
 
-// ?bfmeCheckBMC@BfmeThingBMC492@@QAE_NPAUBfmeOwnerBMC492@@@Z
-bool BfmeThingBMC492::bfmeCheckBMC(BfmeOwnerBMC492 *owner)
+// ?Allow@PartitionFilterRejectByObjectStatus@@UBE_NABVObject@@@Z
+bool PartitionFilterRejectByObjectStatus::Allow(const Object &object) const
 {
+	BfmeOwnerBMC492 *owner = (BfmeOwnerBMC492 *)&object;
 	return !call2<unsigned char>(j_00008e68, &owner->m_bfmeSub, &m_bfmeA, &m_bfmeB);
 }

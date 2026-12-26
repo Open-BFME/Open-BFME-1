@@ -400,8 +400,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -416,7 +416,7 @@ public:
 	    : m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear)
 	{
 	}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -426,7 +426,7 @@ class Rva0025ED50ObjectFilter : public PartitionFilter
 {
 public:
 	Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 };
@@ -438,7 +438,7 @@ public:
 	    : m_object(object), m_flags(flags), m_match(match)
 	{
 	}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 	Int m_flags;
@@ -452,21 +452,21 @@ class __declspec(novtable) Rva000FBDC0Filter : public PartitionFilter
 {
 public:
 	Rva000FBDC0Filter() { *(void **)this = (void *)&__identifier("?g_target_000FBDC0@@3HA"); }
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 };
 
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
 	Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 };
 
 class Rva00260180SelfFilter : public PartitionFilter
 {
 public:
 	Rva00260180SelfFilter(Object *object) : m_object(object) {}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 };

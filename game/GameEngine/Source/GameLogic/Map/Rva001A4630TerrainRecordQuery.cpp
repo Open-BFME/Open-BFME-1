@@ -302,8 +302,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *object) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *filter);
 private:
 	PartitionFilter *m_next;
@@ -315,7 +315,7 @@ public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(const BitFlags<192>& mustBeSet, const BitFlags<192>& mustBeClear)
 		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
 	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *object);
+	virtual bool Allow(const Object &) const;
 private:
 	BitFlags<192> m_mustBeSet;
 	BitFlags<192> m_mustBeClear;
@@ -325,7 +325,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
 	Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *object);
+	virtual bool Allow(const Object &) const;
 };
 
 enum DistanceCalculationType

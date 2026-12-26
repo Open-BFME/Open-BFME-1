@@ -31,8 +31,8 @@ class PartitionFilter {
 public:
  PartitionFilter():m_next(0) {}
  virtual ~PartitionFilter() {}
- virtual bool allow(Object*)=0;
- virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
  PartitionFilter *m_next;
 };
 extern "C" float __cdecl sinf(float value);
@@ -58,7 +58,7 @@ public:
 		const BfmeSweepKindOfMask &mustBeSet,
 		const BfmeSweepKindOfMask &mustBeClear) : m_mustBeSet(mustBeSet),m_mustBeClear(mustBeClear) {}
  virtual ~PartitionFilterAcceptByKindOf() {}
- virtual bool allow(Object*);
+ virtual bool Allow(const Object &) const;
  BfmeSweepKindOfMask m_mustBeSet;
  BfmeSweepKindOfMask m_mustBeClear;
 };

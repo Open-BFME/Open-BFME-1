@@ -34,16 +34,16 @@ struct Rva001DC890Inner
 	int getMask( void ) const { return 1 << m_index24; }
 };
 
-class Rva001DC890Owner
+class PartitionFilterSamePlayer
 {
 public:
-	int getMask( void ) const;
+	virtual unsigned int AllowPlayer() const;
 private:
-	char m_unmodelled00[ 8 ];
+	void *m_next;
 	Rva001DC890Inner *m_inner08;
 };
 
-int Rva001DC890Owner::getMask( void ) const
+unsigned int PartitionFilterSamePlayer::AllowPlayer() const
 {
 	return m_inner08->getMask();
 }

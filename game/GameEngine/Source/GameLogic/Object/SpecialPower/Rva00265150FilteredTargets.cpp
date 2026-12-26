@@ -32,8 +32,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -52,8 +52,7 @@ public:
 	virtual ~Rva00265150DistanceFilter() {}
 		// vtable ??_7Rva00265150DistanceFilter@@6B@ (0x010B6B64) slot [1] is
 	// 0x00405AFB = ?j_00005afb, the thunk onto 0x00264B80; forward into it.
-	virtual Bool allow(Object *obj)
-	{
+	virtual bool Allow(const Object &that) const { Object *obj = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
 		return ((Call)j_00005afb)(obj);
 	}
@@ -69,7 +68,7 @@ class Rva0025ED50ObjectFilter : public PartitionFilter
 public:
 	Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 };
@@ -82,7 +81,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 // Retail vtable 0x010A5158.  The matched slot-1 body is
@@ -95,8 +94,7 @@ public:
 	virtual ~Rva00265150RJFilter() {}
 		// vtable ??_7Rva00265150RJFilter@@6B@ (0x010A5158) slot [1] is 0x0041289B =
 	// ?j_0001289b, the thunk onto 0x001DD260; forward into it rather than invent a body.
-	virtual Bool allow(Object *obj)
-	{
+	virtual bool Allow(const Object &that) const { Object *obj = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
 		return ((Call)j_0001289b)(obj);
 	}
@@ -114,8 +112,8 @@ public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
 		: m_obj(object), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
 	Object *m_obj;
 	Int m_flags;

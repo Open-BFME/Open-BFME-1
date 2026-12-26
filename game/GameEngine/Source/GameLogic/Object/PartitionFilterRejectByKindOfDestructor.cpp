@@ -15,8 +15,8 @@ class PartitionFilter
 {
 public:
 	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *other) = 0;
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 };
 
 class PartitionFilterRejectByKindOf : public PartitionFilter

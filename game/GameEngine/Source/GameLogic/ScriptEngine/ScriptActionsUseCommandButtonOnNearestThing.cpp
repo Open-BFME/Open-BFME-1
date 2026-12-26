@@ -110,7 +110,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *object) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 
 	PartitionFilter *m_next;
@@ -122,7 +123,9 @@ public:
 	PartitionFilterSameMapStatus(const Object *object) : m_object(object) {}
 
 protected:
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	const Object *m_object;
@@ -134,7 +137,9 @@ public:
 	PartitionFilterThing(const ThingTemplate *thingTemplate, Bool match)
 		: m_tThing(thingTemplate), m_match(match) {}
 
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	const ThingTemplate *m_tThing;
@@ -150,7 +155,9 @@ public:
 		  m_sourceType(sourceType) {}
 
 protected:
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	Object *m_source;

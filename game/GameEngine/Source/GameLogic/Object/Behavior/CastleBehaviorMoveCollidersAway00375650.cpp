@@ -184,13 +184,14 @@ public:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
 // BFME filters: virtual destructor, allow, getPlayerMask, then the next link
 // at +4 (vtable 0x01083B5C).
+class Object;
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *m_next;
 };
@@ -204,7 +205,7 @@ public:
 		: m_position(pos), m_geom(geom), m_angle(angle), m_desired(desired)
 	{
 	}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	Coord3D m_position;
 	const GeometryInfo &m_geom;

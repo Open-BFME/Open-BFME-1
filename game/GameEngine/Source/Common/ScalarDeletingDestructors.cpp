@@ -34,7 +34,6 @@
 BFME_SCALAR_DELETING_DTOR( Rva00087370Deleting )
 BFME_SCALAR_DELETING_DTOR( Rva0008A3E0Deleting )
 BFME_SCALAR_DELETING_DTOR( Rva000AFC40Deleting )
-BFME_SCALAR_DELETING_DTOR( Rva000C3BB0Deleting )
 BFME_SCALAR_DELETING_DTOR( Rva00101B70Deleting )
 // Matched DataChunkOutput::openDataChunk installs VA01086318; its first
 // slot routes through ILT0004737F to this OutputChunk deleting destructor.

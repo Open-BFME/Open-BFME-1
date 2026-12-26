@@ -31,19 +31,22 @@ public: bool isKindOfMulti(const KindOfMaskType &mustBeSet, const KindOfMaskType
 #include "Thing/thing.h"
 #undef THING_TU_MEMBERS
 
-class Gen_001dcc80
+class Object;
+
+class PartitionFilterAcceptByKindOf
 {
 public:
-	bool test(Thing *thing) const;
+	virtual bool Allow(const Object &object) const;
 
 private:
-	char m_unknown00[8];
+	void *m_next;
 	KindOfMaskType m_mustBeSet;			// +0x08
 	char m_unknown18[8];
 	KindOfMaskType m_mustBeClear;			// +0x20
 };
 
-bool Gen_001dcc80::test(Thing *thing) const
+bool PartitionFilterAcceptByKindOf::Allow(const Object &object) const
 {
+	const Thing *thing = reinterpret_cast<const Thing *>(&object);
 	return thing->isKindOfMulti(m_mustBeSet, m_mustBeClear);
 }

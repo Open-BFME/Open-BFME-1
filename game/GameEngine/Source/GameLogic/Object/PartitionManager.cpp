@@ -242,7 +242,7 @@ inline Bool filtersAllow(PartitionFilter **filters, Object *objOther)
 
 	for (PartitionFilter **fp = filters; fp && *fp; fp++)
 	{
-		if (!(*fp)->allow(objOther))
+		if (!(*fp)->Allow(*objOther))
 		{
 			if (DoFilterProfiling)
 			{
@@ -282,7 +282,7 @@ inline Bool filtersAllow(PartitionFilter **filters, Object *objOther)
 #else
 	for (PartitionFilter **fp = filters; fp && *fp; fp++)
 	{
-		if (!(*fp)->allow(objOther))
+		if (!(*fp)->Allow(*objOther))
 		{
 			return false;
 		}
@@ -4773,17 +4773,19 @@ void PartitionManager::restoreFoggedCells(const ShroudStatusStoreRestore &inPart
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterFreeOfFog@@MAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterFreeOfFog::allow( Object *other )
+// ?Allow@PartitionFilterFreeOfFog@@MBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterFreeOfFog::Allow(const Object &that) const
 {
+	Object *other = const_cast<Object *>(&that);
 	return other->getShroudedStatus(m_comparisonIndex) == OBJECTSHROUD_CLEAR;
 }
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterInsignificantBuildings@@MAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterInsignificantBuildings::allow( Object *other )
+// ?Allow@PartitionFilterInsignificantBuildings@@MBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterInsignificantBuildings::Allow(const Object &that) const
 {
+	Object *other = const_cast<Object *>(&that);
 	if (other->isStructure()) {
 		if (other->isNonFactionStructure() && !m_allowInsignificant) {
 			ContainModuleInterface *cmi = other->getContain();
@@ -4837,8 +4839,9 @@ struct BfmeRepulsorObject
 
 enum { BFME_KINDOF_INERT = 0x58 };
 
-Bool PartitionFilterRepulsor::allow( Object *other )
+Bool PartitionFilterRepulsor::Allow(const Object &that) const
 {
+	Object *other = const_cast<Object *>(&that);
 	const Object *self = ((BfmeRepulsorFilterSelf *)this)->self;
 
 	if (other == self) 
@@ -4888,12 +4891,13 @@ Bool PartitionFilterRepulsor::allow( Object *other )
 
 //-----------------------------------------------------------------------------
 
-// allow@PartitionFilterIrregularArea@@MAE_NPAVObject@@@Z
+// PartitionFilterIrregularArea::Allow
 // Body in PartitionFilters_allow_Thunk.cpp (exact 27B retail).
 
 //-----------------------------------------------------------------------------
-Bool PartitionFilterPolygonTrigger::allow( Object *other )
+Bool PartitionFilterPolygonTrigger::Allow(const Object &that) const
 {
+	Object *other = const_cast<Object *>(&that);
 	ICoord3D iPos;
 	iPos.x = other->getPosition()->x;
 	iPos.y = other->getPosition()->y;
@@ -4904,11 +4908,11 @@ Bool PartitionFilterPolygonTrigger::allow( Object *other )
 
 //-----------------------------------------------------------------------------
 
-// allow@PartitionFilterPlayer@@MAE_NPAVObject@@@Z
+// PartitionFilterPlayer::Allow
 // Body in PartitionFilters_allow_Thunk.cpp (exact 39B retail).
 
 //-----------------------------------------------------------------------------
-// PartitionFilterPlayerAffiliation::allow: the retail body lives in
+// PartitionFilterPlayerAffiliation::Allow: the retail body lives in
 // PartitionFilterPlayerAffiliation_allow_Thunk.cpp.
 
 //-----------------------------------------------------------------------------
@@ -4938,8 +4942,9 @@ struct BfmeOverridableNext
 // of line and expands no level of its inline body here, so the inline depth is
 // pinned at zero across this function.
 #pragma inline_depth(0)
-Bool PartitionFilterThing::allow( Object *other )
+Bool PartitionFilterThing::Allow(const Object &that) const
 {
+	Object *other = const_cast<Object *>(&that);
 	const Overridable *otherTemplate =
 		reinterpret_cast<BfmePartitionThingHead *>(other)->m_template;
 	const Overridable *nextTemplate =
@@ -4949,54 +4954,39 @@ Bool PartitionFilterThing::allow( Object *other )
 	if (nextTemplate)
 		otherTemplate = nextTemplate->getFinalOverride();
 
-	BfmePartitionFilterThingFields *self =
-		reinterpret_cast<BfmePartitionFilterThingFields *>(this);
+	const BfmePartitionFilterThingFields *self =
+		reinterpret_cast<const BfmePartitionFilterThingFields *>(this);
 	return self->m_tThing->isEquivalentTo(
 		reinterpret_cast<const ThingTemplate *>(otherTemplate)) == self->m_match;
 }
 #pragma inline_depth(default)
 
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterGarrisonable@@MAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterGarrisonable::allow( Object *other )
-{
-	ContainModuleInterface *cmi = other->getContain();
-	if (!cmi) {
-		return !m_match;
-	}
-
-	return (cmi->isGarrisonable() == m_match);
-}
+// PartitionFilterGarrisonable::Allow: the retail body lives in its own unit.
 
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterGarrisonableByPlayer@@MAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterGarrisonableByPlayer::allow( Object *other )
+// ?Allow@PartitionFilterGarrisonableByPlayer@@MBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterGarrisonableByPlayer::Allow(const Object &that) const
 {
+	Object *other = const_cast<Object *>(&that);
 	return TheActionManager->canPlayerGarrison(m_player, other, m_commandSource) == m_match;
 }
 
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterUnmannedObject@@MAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterUnmannedObject::allow( Object *other )
-{
-	return (other->isDisabledByType( DISABLED_UNMANNED ) == m_match);
-}
+// PartitionFilterUnmannedObject::Allow: the retail body lives in its own unit.
 
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterValidCommandButtonTarget@@MAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterValidCommandButtonTarget::allow( Object *other )
-{
-	return (m_commandButton->isValidToUseOn(m_source, other, NULL, m_commandSource) == m_match);
-}
+// PartitionFilterValidCommandButtonTarget::Allow: the retail body lives in its own unit.
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterIsFlying@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterIsFlying::allow(Object *objOther)
+// ?Allow@PartitionFilterIsFlying@@UBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterIsFlying::Allow(const Object &that) const
 {
+	Object *objOther = const_cast<Object *>(&that);
 	return objOther->isUsingAirborneLocomotor();
 }
 
@@ -5016,59 +5006,23 @@ PartitionFilterWouldCollide::PartitionFilterWouldCollide(const Coord3D& pos, con
 
 //-----------------------------------------------------------------------------
 
-// ?allow@PartitionFilterWouldCollide@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterWouldCollide::allow(Object *objOther)
+// PartitionFilterWouldCollide::Allow: the retail body lives in its own unit.
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+// PartitionFilterSamePlayer::Allow: the retail body lives in its own unit.
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+Bool PartitionFilterRelationship::Allow(const Object &that) const
 {
-	CollideInfo thisInfo(&m_position, m_geom, m_angle);
-	CollideInfo thatInfo(objOther->getPosition(), objOther->getGeometryInfo(), objOther->getOrientation());
-
-  Bool doesCollide;
-
-	// invariant for all geometries: first do z collision check.
-	if (thisInfo.position.z + thisInfo.geom.getMaxHeightAbovePosition() >= thatInfo.position.z && 
-			thisInfo.position.z <= thatInfo.position.z + thatInfo.geom.getMaxHeightAbovePosition())
-	{
-		GeometryType thisGeom = m_geom.getGeomType();
-		GeometryType thatGeom = objOther->getGeometryInfo().getGeomType();
-
-		//
-		// NOTE: This assumes geometry enumerations that start at GEOMETRY_FIRST AND depends on the
-		// order in which they appear in the enum list
-		//
-		CollideTestProc collideProc = theCollideTestProcs[ (thisGeom - GEOMETRY_FIRST) * GEOMETRY_NUM_TYPES + (thatGeom - GEOMETRY_FIRST) ];
-		CollideLocAndNormal cinfo;
-		doesCollide = (*collideProc)(&thisInfo, &thatInfo, &cinfo);
-	}
-	else
-	{
-		// no z-intersection -> no collision.
-		doesCollide = false;
-	}
-
-  return doesCollide == m_desiredCollisionResult;
-}
-
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-
-//-----------------------------------------------------------------------------
-// ?allow@PartitionFilterSamePlayer@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterSamePlayer::allow(Object *objOther)
-{
-	if (m_player == objOther->getControllingPlayer())
-		return true;
-
-	return false;
-}
-
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-
-//-----------------------------------------------------------------------------
-Bool PartitionFilterRelationship::allow(Object *objOther)
-{
+	Object *objOther = const_cast<Object *>(&that);
 	const unsigned char *layout = reinterpret_cast<const unsigned char *>(this);
 	const Bool useObject = *reinterpret_cast<const Bool *>(layout + 0x10);
 	const Object *relationshipObject = *reinterpret_cast<const Object * const *>(layout + 0x08);
@@ -5087,14 +5041,11 @@ Bool PartitionFilterRelationship::allow(Object *objOther)
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-PartitionFilterAcceptOnTeam::PartitionFilterAcceptOnTeam(const Team *team) : m_team(team)
-{
-}
-
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterAcceptOnTeam@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterAcceptOnTeam::allow(Object *objOther) 
+// ?Allow@PartitionFilterAcceptOnTeam@@UBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterAcceptOnTeam::Allow(const Object &that) const 
 {
+	Object *objOther = const_cast<Object *>(&that);
 	// objOther is guaranteed to be non-null, so we don't need to check (srj)
 	return (objOther->getTeam() == m_team);
 }
@@ -5103,15 +5054,12 @@ Bool PartitionFilterAcceptOnTeam::allow(Object *objOther)
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-PartitionFilterAcceptOnSquad::PartitionFilterAcceptOnSquad(const Squad *squad) : m_squad(squad)
-{
-}
-
 //-----------------------------------------------------------------------------
 
-// ?allow@PartitionFilterAcceptOnSquad@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterAcceptOnSquad::allow(Object *objOther)
+// ?Allow@PartitionFilterAcceptOnSquad@@UBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterAcceptOnSquad::Allow(const Object &that) const
 {
+	Object *objOther = const_cast<Object *>(&that);
 	return (m_squad && m_squad->isOnSquad(objOther) && !objOther->isEffectivelyDead());
 }
 
@@ -5119,31 +5067,22 @@ Bool PartitionFilterAcceptOnSquad::allow(Object *objOther)
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterSameMapStatus@@MAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterSameMapStatus::allow(Object* objOther)
-{
-	// objOther is guaranteed to be non-null, so we don't need to check (srj)
-	return objOther->isOffMap() == m_obj->isOffMap();
-}
+// PartitionFilterSameMapStatus::Allow: the retail body lives in its own unit.
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterOnMap@@MAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterOnMap::allow(Object* objOther)
-{
-	// objOther is guaranteed to be non-null, so we don't need to check (srj)
-	return !objOther->isOffMap();
-}
+// PartitionFilterOnMap::Allow: the retail body lives in its own unit.
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterAlive@@MAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterAlive::allow( Object *objOther )
+// ?Allow@PartitionFilterAlive@@MBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterAlive::Allow(const Object &that) const
 {
+	Object *objOther = const_cast<Object *>(&that);
 	return !objOther->isEffectivelyDead();
 }
 
@@ -5151,65 +5090,25 @@ Bool PartitionFilterAlive::allow( Object *objOther )
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-PartitionFilterRejectBehind::PartitionFilterRejectBehind( Object *obj )
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+// PartitionFilterLineOfSight::Allow: the retail body lives in its own unit.
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+// PartitionFilterPossibleToAttack's constructor: the matched body lives in
+// PartitionFilters_allow_Thunk.cpp.
+
+//-----------------------------------------------------------------------------
+// ?Allow@PartitionFilterPossibleToAttack@@UBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterPossibleToAttack::Allow(const Object &that) const
 {
-	m_obj = obj;
-}
-
-//-----------------------------------------------------------------------------
-
-//-----------------------------------------------------------------------------
-PartitionFilterLineOfSight::PartitionFilterLineOfSight(const Object *obj)
-{
-	m_obj = obj;
-}
-
-//-----------------------------------------------------------------------------
-// ?allow@PartitionFilterLineOfSight@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterLineOfSight::allow(Object *objOther)
-{
-	// objOther is guaranteed to be non-null, so we don't need to check (srj)
-
-	if (!ThePartitionManager->isClearLineOfSightTerrain(m_obj, *m_obj->getPosition(), objOther, *objOther->getPosition()))
-		return false;
-
-	if (TheAI && TheAI->pathfinder()->isViewBlockedByObstacle(m_obj, objOther))
-		return false;
-
-	return true;
-}
-
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-
-//-----------------------------------------------------------------------------
-// BFME declares these three the other way round -- the attack type at +0x04,
-// the source at +0x08 and the command source at +0x0C, where the reference
-// class declares obj, commandSource, attackType. An initialiser list emits in
-// the CLASS's declaration order, so it cannot reach retail's; the stores go in
-// the body, which emits as written.
-struct BfmePossibleToAttackFilter
-{
-	void *vtable;
-	AbleToAttackType attackType;						///< retail this+0x04
-	const Object *source;								///< retail this+0x08
-	CommandSourceType commandSource;					///< retail this+0x0C
-};
-
-PartitionFilterPossibleToAttack::PartitionFilterPossibleToAttack(AbleToAttackType t, const Object *obj, CommandSourceType commandSource)
-{
-	BfmePossibleToAttackFilter *self = (BfmePossibleToAttackFilter *)this;
-
-	self->attackType = t;
-	self->source = obj;
-	self->commandSource = commandSource;
-}
-
-//-----------------------------------------------------------------------------
-// ?allow@PartitionFilterPossibleToAttack@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterPossibleToAttack::allow(Object *objOther)
-{
+	Object *objOther = const_cast<Object *>(&that);
 	// objOther is guaranteed to be non-null, so we don't need to check (srj)
 	
 	// we should have already filtered out isAbleToAttack!
@@ -5227,16 +5126,11 @@ Bool PartitionFilterPossibleToAttack::allow(Object *objOther)
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-PartitionFilterPossibleToEnter::PartitionFilterPossibleToEnter(const Object *obj, CommandSourceType commandSource) :
-	m_obj(obj),
-	m_commandSource(commandSource)
-{
-}
-
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterPossibleToEnter@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterPossibleToEnter::allow(Object *objOther)
+// ?Allow@PartitionFilterPossibleToEnter@@UBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterPossibleToEnter::Allow(const Object &that) const
 {
+	Object *objOther = const_cast<Object *>(&that);
 	if (!objOther || !m_obj) 
 		return FALSE;
 
@@ -5249,16 +5143,11 @@ Bool PartitionFilterPossibleToEnter::allow(Object *objOther)
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-PartitionFilterPossibleToHijack::PartitionFilterPossibleToHijack(const Object *obj, CommandSourceType commandSource) :
-	m_obj(obj),
-	m_commandSource(commandSource)
-{
-}
-
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterPossibleToHijack@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterPossibleToHijack::allow(Object *objOther)
+// ?Allow@PartitionFilterPossibleToHijack@@UBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterPossibleToHijack::Allow(const Object &that) const
 {
+	Object *objOther = const_cast<Object *>(&that);
 	if (!objOther || !m_obj) 
 		return FALSE;
 
@@ -5285,9 +5174,10 @@ PartitionFilterLastAttackedBy::PartitionFilterLastAttackedBy(Object *obj)
 
 //-----------------------------------------------------------------------------
 
-// ?allow@PartitionFilterLastAttackedBy@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterLastAttackedBy::allow(Object *other)
+// ?Allow@PartitionFilterLastAttackedBy@@UBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterLastAttackedBy::Allow(const Object &that) const
 {
+	Object *other = const_cast<Object *>(&that);
 	// objOther is guaranteed to be non-null, so we don't need to check (srj)
 	if (other->getID() == m_lastAttackedBy)
 		return true;
@@ -5300,9 +5190,10 @@ Bool PartitionFilterLastAttackedBy::allow(Object *other)
 //-----------------------------------------------------------------------------
 
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterAcceptByObjectStatus@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterAcceptByObjectStatus::allow(Object *objOther)
-{ 
+// ?Allow@PartitionFilterAcceptByObjectStatus@@UBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterAcceptByObjectStatus::Allow(const Object &that) const
+{
+	Object *objOther = const_cast<Object *>(&that); 
 	ObjectStatusMaskType status = objOther->getStatusBits();
 	return status.testForAll( m_mustBeSet ) && status.testForNone( m_mustBeClear );
 }
@@ -5313,13 +5204,7 @@ Bool PartitionFilterAcceptByObjectStatus::allow(Object *objOther)
 //-----------------------------------------------------------------------------
 
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterRejectByObjectStatus@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterRejectByObjectStatus::allow(Object *objOther)
-{ 
-	ObjectStatusMaskType status = objOther->getStatusBits();
-
-	return !( status.testForAll( m_mustBeSet ) && status.testForNone( m_mustBeClear ) );
-}
+// PartitionFilterRejectByObjectStatus::Allow: the retail body lives in its own unit.
 
 
 //-----------------------------------------------------------------------------
@@ -5327,25 +5212,22 @@ Bool PartitionFilterRejectByObjectStatus::allow(Object *objOther)
 //-----------------------------------------------------------------------------
 
 //-----------------------------------------------------------------------------
-// ?allow@PartitionFilterAcceptByKindOf@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterAcceptByKindOf::allow(Object *objOther)
+// PartitionFilterAcceptByKindOf::Allow: the retail body lives in its own unit.
+
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+// ?Allow@PartitionFilterStealthedAndUndetected@@UBE_NABVObject@@@Z present-unmatched
+Bool PartitionFilterStealthedAndUndetected::Allow(const Object &that) const
 {
-	return objOther->isKindOfMulti(m_mustBeSet, m_mustBeClear);
-}
-
-
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-
-//-----------------------------------------------------------------------------
-// ?allow@PartitionFilterStealthedAndUndetected@@UAE_NPAVObject@@@Z present-unmatched
-Bool PartitionFilterStealthedAndUndetected::allow( Object *objOther )
-{
+	Object *objOther = const_cast<Object *>(&that);
 	// objOther is guaranteed to be non-null, so we don't need to check (srj)
 
 	Bool stealthed = objOther->testStatus( OBJECT_STATUS_STEALTHED );

@@ -151,7 +151,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *object) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 private:
 	PartitionFilter *m_next;
@@ -171,7 +172,7 @@ public:
 		m_angle = angle;
 		m_desired = desired;
 	}
-	virtual Bool allow(Object *object);
+	virtual bool Allow(const Object &) const;
 
 private:
 	Coord3D m_position;

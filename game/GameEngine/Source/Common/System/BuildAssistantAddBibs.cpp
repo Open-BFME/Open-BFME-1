@@ -157,12 +157,14 @@ public:
 };
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
+class Object;
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) { }
 	virtual ~PartitionFilter() { }
-	virtual Bool allow(Object *obj) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 private:
 	PartitionFilter *m_next;
@@ -174,7 +176,7 @@ public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear) : m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
 	virtual ~PartitionFilterAcceptByKindOf() { }
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	operator Int()
 	{

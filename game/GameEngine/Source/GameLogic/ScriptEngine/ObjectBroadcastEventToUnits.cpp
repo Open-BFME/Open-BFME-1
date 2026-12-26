@@ -97,8 +97,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *) { return false; }
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *m_next;
 };
@@ -108,6 +108,7 @@ class Player;
 class Rva001DCBB0Filter : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	Rva001DCBB0Filter(Object *object, unsigned char match);
 
 	Player *m_player;

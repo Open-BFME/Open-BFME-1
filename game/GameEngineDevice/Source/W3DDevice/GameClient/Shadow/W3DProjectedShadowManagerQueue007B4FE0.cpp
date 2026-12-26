@@ -147,8 +147,8 @@ class PartitionFilter
 {
 public:
 	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *) = 0;
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *m_next;
 };
 class PartitionFilterAcceptByKindOf : public PartitionFilter
@@ -157,7 +157,7 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const BitFlags<192> &, const BitFlags<192> &);
 	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 enum IterOrderType { ITER_FASTEST, ITER_SORTED_NEAR_TO_FAR };

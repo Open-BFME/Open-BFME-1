@@ -20,16 +20,17 @@ class BfmeObjESA
 {
 };
 
-struct BfmeThingESB
+class PartitionFilterSamePlayer
 {
-	bool bfmeGoESB(BfmeObjESA *o);
-	unsigned char m_bfmeHead[8];
-	void *m_bfmeP;
+public:
+	virtual bool Allow(const Object &object) const;
+	void *m_next;
+	void *m_player;
 };
 
-bool BfmeThingESB::bfmeGoESB(BfmeObjESA *o)
+bool PartitionFilterSamePlayer::Allow(const Object &object) const
 {
-	return m_bfmeP == ((Object *)o)->getControllingPlayer();
+	return m_player == object.getControllingPlayer();
 }
 
 class PlayerList

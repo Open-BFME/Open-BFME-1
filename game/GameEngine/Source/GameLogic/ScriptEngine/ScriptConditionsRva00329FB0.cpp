@@ -191,12 +191,14 @@ public:
 // same vftable).
 extern const void **g_010956C4;
 
+class Object;
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next( 0 ) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow( Object * ) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *m_next;
 };
@@ -212,7 +214,7 @@ public:
 		m_commandSource = commandSource;
 	}
 	virtual ~Rva00329FB0AttackFilter() {}
-	virtual Bool allow( Object * );
+	virtual bool Allow(const Object &) const;
 
 	Bool allows( Object *object ) { return ( (BfmeThingEQ *)this )->bfmeAskEQ( object ) != 0; }
 

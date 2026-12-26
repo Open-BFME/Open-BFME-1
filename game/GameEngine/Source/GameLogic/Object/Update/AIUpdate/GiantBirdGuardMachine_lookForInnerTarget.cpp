@@ -205,13 +205,14 @@ public:
 };
 #pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 
+class Object;
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -230,8 +231,8 @@ public:
 	PartitionFilterRelationship(const Object *obj, Int flags, Bool match)
 		: m_obj(obj), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *objOther);
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
 	const Object *m_obj;
 	Int m_flags;
@@ -242,8 +243,8 @@ class PartitionFilterPolygonTrigger : public PartitionFilter
 {
 public:
 	PartitionFilterPolygonTrigger(const PolygonTrigger *trigger) : m_trigger(trigger) {}
-protected:
-	virtual Bool allow(Object *other);
+public:
+	virtual bool Allow(const Object &) const;
 
 	const PolygonTrigger *m_trigger;
 
@@ -260,14 +261,14 @@ class __declspec(novtable) PartitionFilterIsFlying : public PartitionFilter
 {
 public:
 	PartitionFilterIsFlying() { *(volatile void **)this = (void *)&__identifier("?g_target_0015B910@@3HA"); }
-	virtual Bool allow(Object *objOther);
+	virtual bool Allow(const Object &) const;
 };
 
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
 	Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 };
 
 class PartitionFilterAcceptByKindOf : public PartitionFilter
@@ -275,7 +276,7 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear);
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -414,7 +415,7 @@ Bool GiantBirdGuardMachine::lookForInnerTarget(void)
 					&& owner->getControllingPlayer()->getFlag29D())
 					target = TheAI->findClosestEnemy(owner, visionRange, 0x4a, 0, 0);
 			}
-			if (!target || (area && !f3.allow(target)))
+			if (!target || (area && !f3.Allow(*target)))
 				target = ThePartitionManager->getClosestObject(&pos, visionRange,
 					FROM_CENTER_3D, &f1);
 		}

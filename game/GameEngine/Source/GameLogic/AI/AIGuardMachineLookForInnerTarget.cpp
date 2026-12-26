@@ -269,13 +269,14 @@ private:
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
+class Object;
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -294,8 +295,8 @@ public:
 	PartitionFilterRelationship(const Object *obj, Int flags, Bool match)
 		: m_obj(obj), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *objOther);
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
 	const Object *m_obj;
 	Int m_flags;
@@ -306,7 +307,9 @@ class PartitionFilterSameMapStatus : public PartitionFilter
 {
 public:
 	PartitionFilterSameMapStatus(const Object *obj) : m_obj(obj) {}
-	virtual Bool allow(Object *objOther);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 	const Object *m_obj;
 };
@@ -315,7 +318,7 @@ class PartitionFilterPolygonTrigger : public PartitionFilter
 {
 public:
 	PartitionFilterPolygonTrigger(const PolygonTrigger *trigger) : m_trigger(trigger) {}
-	virtual Bool allow(Object *other);
+	virtual bool Allow(const Object &) const;
 
 	const PolygonTrigger *m_trigger;
 };
@@ -330,7 +333,7 @@ class __declspec(novtable) PartitionFilterIsFlying : public PartitionFilter
 {
 public:
 	PartitionFilterIsFlying() { *(volatile void **)this = (void *)&__identifier("?g_target_0015B910@@3HA"); }
-	virtual Bool allow(Object *objOther);
+	virtual bool Allow(const Object &) const;
 };
 
 // Retail 0x010956C4, recorded as ?g_010956C4@@3PAPBXA (data_rows.csv).
@@ -345,7 +348,7 @@ public:
 		m_kind = kind;
 		m_source = source;
 	}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	const Object *m_obj;
 	Int m_kind;
@@ -356,7 +359,9 @@ class PartitionFilterRejectBuildings : public PartitionFilter
 {
 public:
 	PartitionFilterRejectBuildings(const Object *obj);
-	virtual Bool allow(Object *obj);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 	const Object *m_obj;
 	Bool m_acquireEnemies;
@@ -367,7 +372,7 @@ class PartitionFilterAcceptByKindOf : public PartitionFilter
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear) throw();
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -384,7 +389,7 @@ public:
 		m_pos = pos;
 		m_obj = obj;
 	}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	const Coord3D *m_pos;
 	const Object *m_obj;
@@ -403,7 +408,7 @@ class __declspec(novtable) Gen_dtor_0015c540 : public Gen_dtor_0015c540_base
 public:
 	Gen_dtor_0015c540() {}
 	virtual ~Gen_dtor_0015c540();
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 	_STL::vector<Int> m_ids;
 };

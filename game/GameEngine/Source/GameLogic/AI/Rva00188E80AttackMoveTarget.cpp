@@ -52,12 +52,14 @@ public:
 	Real bfmeEstimate( const Object *source, const Object *victim ) const;
 };
 
+class Object;
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next( 0 ) {}
 	virtual ~PartitionFilter() {}
-	virtual bool allow( Object *object ) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *m_next;
 };
@@ -66,7 +68,7 @@ class Rva0016AA20VptrZeroObject : public PartitionFilter
 {
 public:
 	Rva0016AA20VptrZeroObject( Object *source, bool flag ) : m_source( source ), m_flag( flag ) {}
-	virtual bool allow( Object *object );
+	virtual bool Allow(const Object &) const;
 
 	Object *m_source;
 	bool m_flag;

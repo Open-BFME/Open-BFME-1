@@ -29,6 +29,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 
 protected:
@@ -44,6 +46,7 @@ protected:
 class Rva0025ED50RootFilter : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
 };
@@ -51,6 +54,7 @@ public:
 class Rva00260180SelfFilter : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	Rva00260180SelfFilter(Object *object)
 	{
 		m_object = object;
@@ -63,6 +67,7 @@ public:
 class Rva0025ED50ObjectFilter : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	Rva0025ED50ObjectFilter(Object *object)
 	{
 		m_object = object;
@@ -75,6 +80,7 @@ public:
 class BfmeObjEQT : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	BfmeObjEQT(Object *object)
 	{
 		m_object = object;
@@ -93,11 +99,14 @@ public:
 private:
 	const Object *m_self;
 	Bool m_acquireEnemies;
+protected:
+	virtual bool Allow(const Object &) const;
 };
 
 class PartitionFilterRelationship : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
 	{
 		m_object = object;

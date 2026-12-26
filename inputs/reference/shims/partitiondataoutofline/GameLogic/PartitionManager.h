@@ -28,6 +28,12 @@
 // matched at 0x008F8BF0 in PartitionData_friendUpdateCellsTouched.cpp. ZH
 // defines it inline, so PartitionManager.cpp, which calls it without
 // inlining, emitted its own ZH-shaped COMDAT that collides with the owner.
+// BFME's PartitionFilter also differs from ZH's: retail's table (VA 0x01083B5C)
+// has three slots -- the virtual destructor, Allow(const Object &) const and
+// AllowPlayer() const -- and the link pointer follows the vptr, so every
+// filter's own members start at +0x08. See
+// targets/game/reverse/identity_evidence/01083b5c-partitionfilter-tables.md.
+//
 // Otherwise identical to ZH GameLogic/PartitionManager.h.
 //
 
@@ -603,10 +609,16 @@ public:
 class PartitionFilter
 {
 public:
-	virtual Bool allow(Object *objOther) = 0;
+	PartitionFilter() : m_next(NULL) { }
+	virtual ~PartitionFilter() { }
+	virtual Bool Allow(const Object &objOther) const = 0;
+	virtual UnsignedInt AllowPlayer() const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() = 0;
 #endif
+
+protected:
+	PartitionFilter *m_next;
 };
 
 //=====================================
@@ -617,7 +629,7 @@ class PartitionFilterIsFlying : public PartitionFilter
 {
 public:
 	PartitionFilterIsFlying() { }
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterIsFlying"; }
 #endif
@@ -633,7 +645,7 @@ private:
   Bool m_desiredCollisionResult;  // collision must match this for allow to return true
 public:
 	PartitionFilterWouldCollide(const Coord3D& pos, const GeometryInfo& geom, Real angle, Bool desired);
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterWouldCollide"; }
 #endif
@@ -649,7 +661,8 @@ private:
 	const Player *m_player;
 public:
 	PartitionFilterSamePlayer(const Player *player) : m_player(player) { }
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
+	virtual UnsignedInt AllowPlayer() const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterSamePlayer"; }
 #endif
@@ -675,7 +688,8 @@ public:
 		ALLOW_NEUTRAL					= (1<<NEUTRAL)		///< allow objects that m_obj considers neutral
 	};
 	PartitionFilterRelationship(const Object *obj, Int flags) : m_obj(obj), m_flags(flags) { }
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
+	virtual UnsignedInt AllowPlayer() const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterRelationship"; }
 #endif
@@ -691,8 +705,8 @@ class PartitionFilterAcceptOnTeam : public PartitionFilter
 private:
 	const Team *m_team;
 public:
-	PartitionFilterAcceptOnTeam(const Team *team);
-	virtual Bool allow(Object *objOther);
+	PartitionFilterAcceptOnTeam(const Team *team) : m_team(team) { }
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterAcceptOnTeam"; }
 #endif
@@ -708,8 +722,8 @@ class PartitionFilterAcceptOnSquad : public PartitionFilter
 private:
 	const Squad *m_squad;
 public:
-	PartitionFilterAcceptOnSquad(const Squad *squad);
-	virtual Bool allow(Object *objOther);
+	PartitionFilterAcceptOnSquad(const Squad *squad) : m_squad(squad) { }
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterAcceptOnSquad"; }
 #endif
@@ -731,8 +745,8 @@ class PartitionFilterLineOfSight : public PartitionFilter
 private:
 	const Object *m_obj;
 public:
-	PartitionFilterLineOfSight(const Object *obj);
-	virtual Bool allow(Object *objOther);
+	PartitionFilterLineOfSight(const Object *obj) { m_obj = obj; }
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterLineOfSight"; }
 #endif
@@ -750,7 +764,7 @@ private:
 	AbleToAttackType m_attackType;
 public:
 	PartitionFilterPossibleToAttack(AbleToAttackType t, const Object *obj, CommandSourceType commandSource);
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterPossibleToAttack"; }
 #endif
@@ -767,8 +781,8 @@ private:
 	CommandSourceType m_commandSource;
 
 public:
-	PartitionFilterPossibleToEnter(const Object *obj, CommandSourceType commandSource);
-	virtual Bool allow(Object *objOther);
+	PartitionFilterPossibleToEnter(const Object *obj, CommandSourceType commandSource) : m_obj(obj), m_commandSource(commandSource) { }
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterPossibleToEnter"; }
 #endif
@@ -785,8 +799,8 @@ private:
 	CommandSourceType m_commandSource;
 
 public:
-	PartitionFilterPossibleToHijack(const Object *obj, CommandSourceType commandSource);
-	virtual Bool allow(Object *objOther);
+	PartitionFilterPossibleToHijack(const Object *obj, CommandSourceType commandSource) : m_obj(obj), m_commandSource(commandSource) { }
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterPossibleToHijack"; }
 #endif
@@ -802,7 +816,7 @@ private:
 	ObjectID m_lastAttackedBy;
 public:
 	PartitionFilterLastAttackedBy(Object *obj);
-	virtual Bool allow(Object *other);
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterLastAttackedBy"; }
 #endif
@@ -818,7 +832,7 @@ private:
 	ObjectStatusMaskType m_mustBeSet, m_mustBeClear;
 public:
 	PartitionFilterAcceptByObjectStatus( ObjectStatusMaskType mustBeSet, ObjectStatusMaskType mustBeClear) : m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) { }
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterAcceptByObjectStatus"; }
 #endif
@@ -838,7 +852,7 @@ public:
 		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) 
 	{ 
 	}
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterRejectByObjectStatus"; }
 #endif
@@ -855,7 +869,7 @@ private:
 	Bool m_allow;
 public:
 	PartitionFilterStealthedAndUndetected( const Object *obj, Bool allow ) { m_obj = obj; m_allow = allow; } 
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterStealthedAndUndetected"; }
 #endif
@@ -871,7 +885,7 @@ private:
 	KindOfMaskType m_mustBeSet, m_mustBeClear;
 public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType& mustBeSet, const KindOfMaskType& mustBeClear) : m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) { }
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterAcceptByKindOf"; }
 #endif
@@ -891,7 +905,7 @@ public:
 		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) 
 	{ 
 	}
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterRejectByKindOf"; }
 #endif
@@ -907,8 +921,8 @@ class PartitionFilterRejectBehind: public PartitionFilter
 private:
 	Object *m_obj;
 public:
-	PartitionFilterRejectBehind( Object *obj );
-	virtual Bool allow( Object *other );
+	PartitionFilterRejectBehind( Object *obj ) { m_obj = obj; }
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterRejectBehind"; }
 #endif
@@ -923,7 +937,7 @@ class PartitionFilterAlive : public PartitionFilter
 public:
 	PartitionFilterAlive(void) { }
 protected:
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterAlive"; }
 #endif
@@ -941,7 +955,7 @@ private:
 public:
 	PartitionFilterSameMapStatus(const Object *obj) : m_obj(obj) { }
 protected:
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterSameMapStatus"; }
 #endif
@@ -956,7 +970,7 @@ class PartitionFilterOnMap : public PartitionFilter
 public:
 	PartitionFilterOnMap() { }
 protected:
-	virtual Bool allow(Object *objOther);
+	virtual Bool Allow(const Object &objOther) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterOnMap"; }
 #endif
@@ -976,7 +990,7 @@ private:
 public:
 	PartitionFilterRejectBuildings(const Object *o);
 protected:
-	virtual Bool allow( Object *other );
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterRejectBuildings"; }
 #endif
@@ -996,7 +1010,7 @@ public:
 	PartitionFilterInsignificantBuildings(Bool allowNonBuildings, Bool allowInsignificant) : 
 			m_allowNonBuildings(allowNonBuildings), m_allowInsignificant(allowInsignificant) {}
 protected:
-	virtual Bool allow( Object *other );
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterInsignificantBuildings"; }
 #endif
@@ -1014,7 +1028,7 @@ public:
 	PartitionFilterFreeOfFog(Int toWhom) : 
 			m_comparisonIndex(toWhom){}
 protected:
-	virtual Bool allow( Object *other );
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterFreeOfFog"; }
 #endif
@@ -1031,7 +1045,7 @@ private:
 public:
 	PartitionFilterRepulsor(const Object *o) : m_self(o) { }
 protected:
-	virtual Bool allow( Object *other );
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterRepulsor"; }
 #endif
@@ -1052,7 +1066,7 @@ private:
 public:
 	PartitionFilterIrregularArea(Coord3D* area, Int numPointsInArea) : m_area(area), m_numPointsInArea(numPointsInArea) {}
 protected:
-	virtual Bool allow( Object *other );
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterIrregularArea"; }
 #endif
@@ -1071,8 +1085,8 @@ private:
 
 public:
 	PartitionFilterPolygonTrigger(const PolygonTrigger *trigger) : m_trigger(trigger) {}
-protected:
-	virtual Bool allow( Object *other );
+public:
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterPolygonTrigger"; }
 #endif
@@ -1092,7 +1106,8 @@ private:
 public:
 	PartitionFilterPlayer(const Player *player, Bool match) : m_player(player), m_match(match) {}
 protected:
-	virtual Bool allow( Object *other );
+	virtual Bool Allow(const Object &other) const;
+	virtual UnsignedInt AllowPlayer() const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterPlayer"; }
 #endif
@@ -1117,7 +1132,8 @@ public:
 	{
 	}
 protected:
-	virtual Bool allow( Object *other );
+	virtual Bool Allow(const Object &other) const;
+	virtual UnsignedInt AllowPlayer() const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterPlayerAffiliation"; }
 #endif
@@ -1137,7 +1153,7 @@ private:
 public:
 	PartitionFilterThing(const ThingTemplate *thing, Bool match) : m_tThing(thing), m_match(match) {}
 protected:
-	virtual Bool allow( Object *other );
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterThing"; }
 #endif
@@ -1162,7 +1178,7 @@ public:
 		//
 	}
 protected:
-	virtual Bool allow( Object *other );
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterGarrisonable"; }
 #endif
@@ -1185,7 +1201,7 @@ public:
 	{
 	}
 protected:
-	virtual Bool allow( Object *other );
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterGarrisonableByPlayer"; }
 #endif
@@ -1203,7 +1219,7 @@ private:
 public:
 	PartitionFilterUnmannedObject( Bool match ) : m_match(match) {}
 protected:
-	virtual Bool allow( Object *other );
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterUnmannedObject"; }
 #endif
@@ -1225,7 +1241,7 @@ public:
 	PartitionFilterValidCommandButtonTarget( Object *source, const CommandButton *commandButton, Bool match, CommandSourceType commandSource) : 
 		m_source(source), m_commandButton(commandButton), m_match(match), m_commandSource(commandSource) {}
 protected:
-	virtual Bool allow( Object *other );
+	virtual Bool Allow(const Object &other) const;
 #if defined(_DEBUG) || defined(_INTERNAL)
 	virtual const char* debugGetName() { return "PartitionFilterValidCommandButtonTarget"; }
 #endif

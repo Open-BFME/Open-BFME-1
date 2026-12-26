@@ -25,8 +25,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual bool allow(Object *objOther) = 0;
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *m_next;
 };
 
@@ -38,7 +38,7 @@ public:
 	// ??0PartitionFilterAcceptByKindOf@@QAE@ABV?$BitFlags@$0MA@@@0@Z present-unmatched
 	__declspec(noinline) PartitionFilterAcceptByKindOf(const BitFlags<192> &mustBeSet, const BitFlags<192> &mustBeClear)
 		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-	virtual bool allow(Object *objOther);
+	virtual bool Allow(const Object &) const;
 private:
 	BitFlags<192> m_mustBeSet, m_mustBeClear;
 };

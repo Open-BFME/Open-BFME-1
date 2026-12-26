@@ -109,9 +109,9 @@ extern const KindOfMaskType KINDOFMASK_NONE;
 //   ?j_00027958 onto 0x001DCDB0; RootFilter::allow -> table 0x00C83B80 slot
 //   [1] = 0x0043E748 = ?j_0003e748 onto 0x001DCD70.
 //   base getPlayerMask -> 0x0043B9E4 = ?j_0003b9e4 onto the rowed 4-byte leaf
-//   ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0); Relationship getPlayerMask -> table
+//   ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0); Relationship getPlayerMask -> table
 //   0x00C85DC0 slot [2] = 0x004034DB = ?j_000034db onto the rowed non-virtual
-//   ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (78 B, 0x001DC910).
+//   ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (78 B, 0x001DC910).
 //   The player filter this row builds (a private view earlier spelled
 //   PlayerFilter0028AE90 after the row's own RVA 0x0028AE90) is the class whose
 //   table dir32_addresses.csv records at 0x01097144 as
@@ -119,17 +119,17 @@ extern const KindOfMaskType KINDOFMASK_NONE;
 //   AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp
 //   already use for the same shape -- and this row's own table
 //   (VA 0x00C97144) names slot [1] = 0x00430C6F = ?j_00030c6f onto the rowed
-//   28-byte ?bfmeGoESB@BfmeThingESB@@QAE_NPAVBfmeObjESA@@@Z (0x001DC8B0) and
+//   28-byte ?Allow@PartitionFilterSamePlayer@@UBE_NABVObject@@@Z (0x001DC8B0) and
 //   slot [2] = 0x0043A9E0 = ?j_0003a9e0 onto the rowed 14-byte
-//   ?getMask@Rva001DC890Owner@@QBEHXZ (0x001DC890).
+//   ?AllowPlayer@PartitionFilterSamePlayer@@UBEIXZ (0x001DC890).
 // The six virtual spellings have no ledger row, so each override forwards into
 // the pinned ILT instead of inventing a body; the two non-virtual spellings are
 // bound with /alternatename using link_check's mangled text verbatim.
 #pragma comment(linker, "/alternatename:?getClosestObject@PartitionManager@@QAEPAVObject@@PBUCoord3D@@MHPAVPartitionFilter@@@Z=?bfmeGo1050D@BfmeC1050@@QAEPAXHHHH@Z")
 #pragma comment(linker, "/alternatename:?getDistanceSquared@Object@@QBEMPBV1@@Z=?j_00043ced@@YAXXZ")
 
-extern void j_0003b9e4();	// ILT onto ?get@Rva000C3BA0@@QAEHXZ (0x000C3BA0)
-extern void j_000034db();	// ILT onto ?getPlayerMask@PartitionFilterRelationship@@QAEHXZ (0x001DC910)
+extern void j_0003b9e4();	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
+extern void j_000034db();	// ILT onto ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (0x001DC910)
 extern void j_00027958();	// ILT onto Rva0025ED50ObjectFilter::allow body 0x001DCDB0
 extern void j_0003e748();	// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD70
 extern void j_00030c6f();	// ILT onto Rva0016A9F0FunctorValueWrapper::allow body 0x001DC8B0
@@ -140,12 +140,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask()
-	{
-		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_0003b9e4)(this);
-	}
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -159,7 +155,7 @@ public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear) throw();
 	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -172,8 +168,7 @@ public:
 	explicit Rva0025ED50ObjectFilter(Object *object)
 		: m_object(object) {}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *object)
-	{
+	virtual bool Allow(const Object &that) const { Object *object = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
 		return ((Call)j_00027958)(object);
 	}
@@ -187,8 +182,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *object)
-	{
+	virtual bool Allow(const Object &that) const { Object *object = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
 		return ((Call)j_0003e748)(object);
 	}
@@ -211,12 +205,8 @@ public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
 		: m_obj(object), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask()
-	{
-		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_000034db)(this);
-	}
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
 	Object *m_obj;
 	Int m_flags;
@@ -229,15 +219,13 @@ class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
 public:
 	Rva0016A9F0FunctorValueWrapper(Player *player) : m_player(player) {}
 	virtual ~Rva0016A9F0FunctorValueWrapper() {}
-	virtual Bool allow(Object *object)
-	{
+	virtual bool Allow(const Object &that) const { Object *object = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
 		return ((Call)j_00030c6f)(object);
 	}
-	virtual Int getPlayerMask()
-	{
+	virtual unsigned int AllowPlayer() const {
 		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_0003a9e0)(this);
+		return ((Call)j_0003a9e0)(const_cast<Rva0016A9F0FunctorValueWrapper *>(this));
 	}
 
 	Player *m_player;

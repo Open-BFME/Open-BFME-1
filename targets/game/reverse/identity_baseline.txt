@@ -36,7 +36,7 @@ multi_name.different = 0
 size_outlier.indicted = 1
 ctor_vtable.contradicted = 18
 ctor_vtable.unreadable = 0
-one_identity.surplus = 2065
+one_identity.surplus = 2054
 # Retail registration proves DynamicPortalBehaviour owns ctor 001F8B80 and factory 001156B0; four false aliases retired.
 # fcf825b4f7 retired the false FXNugget zero-store claim; the body still has aliases.
 # 4c8346b3c9 retired the GDIFileStream ctor over-claim at 0x00087A50 (a zero-store body).
@@ -216,13 +216,6 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x00087A50 ??0CullLinkClass@@QAE@PAVCullSystemClass@@@Z
 @ one_identity.surplus 0x00087A50 ??0GDIFileStream2@@QAE@PAVFile@@@Z
 @ one_identity.surplus 0x00087A50 ??0HashTableIteratorClass@@QAE@AAVHashTableClass@@@Z
-@ one_identity.surplus 0x00087A50 ??0PartitionFilterAcceptOnSquad@@QAE@PBVSquad@@@Z
-@ one_identity.surplus 0x00087A50 ??0PartitionFilterAcceptOnTeam@@QAE@PBVTeam@@@Z
-@ one_identity.surplus 0x00087A50 ??0PartitionFilterFreeOfFog@@QAE@H@Z
-@ one_identity.surplus 0x00087A50 ??0PartitionFilterLineOfSight@@QAE@PBVObject@@@Z
-@ one_identity.surplus 0x00087A50 ??0PartitionFilterLiveMapEnemies@@QAE@PBVObject@@@Z
-@ one_identity.surplus 0x00087A50 ??0PartitionFilterRejectBehind@@QAE@PAVObject@@@Z
-@ one_identity.surplus 0x00087A50 ??0PartitionFilterWithinAttackRange@@QAE@PBVObject@@@Z
 @ one_identity.surplus 0x00087A50 ??0StaticNameKey@@QAE@PBD@Z
 @ one_identity.surplus 0x00089D60 ?push@?$queue@PAVPartitionCell@@V?$deque@PAVPartitionCell@@V?$allocator@PAVPartitionCell@@@_STL@@@_STL@@@_STL@@QAEXABQAVPartitionCell@@@Z
 @ one_identity.surplus 0x00089D60 ?push@?$queue@PAVSightingInfo@@V?$deque@PAVSightingInfo@@V?$allocator@PAVSightingInfo@@@_STL@@@_STL@@@_STL@@QAEXABQAVSightingInfo@@@Z
@@ -1047,10 +1040,6 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x0043CD10 ??0?$RLEBlitTransRemapXlat@E@@QAE@PBE0@Z
 @ one_identity.surplus 0x0043CD10 ??0?$RLEBlitTransZRemapXlat@E@@QAE@PBQBEPBE@Z
 @ one_identity.surplus 0x0043CD10 ??0?$RLEBlitTransZRemapXlat@G@@QAE@PBQBEPBG@Z
-@ one_identity.surplus 0x0043CD10 ??0PartitionFilterHordeMember@@QAE@PAVObject@@PBVHordeUpdateModuleData@@@Z
-@ one_identity.surplus 0x0043CD10 ??0PartitionFilterIsValidCarriage@@QAE@PAVObject@@PBVRailroadBehaviorModuleData@@@Z
-@ one_identity.surplus 0x0043CD10 ??0PartitionFilterPossibleToEnter@@QAE@PBVObject@@W4CommandSourceType@@@Z
-@ one_identity.surplus 0x0043CD10 ??0PartitionFilterPossibleToHijack@@QAE@PBVObject@@W4CommandSourceType@@@Z
 @ one_identity.surplus 0x0043CD10 ??0Surface@@QAE@HH@Z
 @ one_identity.surplus 0x0045B6F0 ?Atan@WWMath@@SAMM@Z
 @ one_identity.surplus 0x0045B6F0 ?atan@@YAMM@Z

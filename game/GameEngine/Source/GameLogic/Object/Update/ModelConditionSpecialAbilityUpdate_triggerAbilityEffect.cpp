@@ -41,22 +41,23 @@ public:
 //   evidence, its spelling is not asserted here).
 //   PartitionFilterPlayerAffiliation::allow -> table 0x00C9689C slot [1] =
 //   0x0040992B = ?j_0000992b onto the rowed protected
-//   ?allow@PartitionFilterPlayerAffiliation@@MAE_NPAVObject@@@Z (86 B, 0x001DD140);
+//   ?Allow@PartitionFilterPlayerAffiliation@@MBE_NABVObject@@@Z (86 B, 0x001DD140);
 //   its getPlayerMask -> slot [2] = 0x00437D30 = ?j_00037d30 onto the rowed
-//   ?queryMask@Rva001DD100PlayerMaskQuery@@QBEIXZ (0x001DD100).
+//   ?AllowPlayer@PartitionFilterPlayerAffiliation@@MBEIXZ (0x001DD100).
 // All three are virtual spellings with no ledger row, so each override forwards
 // into the pinned ILT instead of inventing a body.
 extern void j_00027958();	// ILT onto 0x001DCDB0 (table 0x00C85DD0 slot [1])
-extern void j_0000992b();	// ILT onto ?allow@PartitionFilterPlayerAffiliation@@MAE_NPAVObject@@@Z (0x001DD140)
-extern void j_00037d30();	// ILT onto ?queryMask@Rva001DD100PlayerMaskQuery@@QBEIXZ (0x001DD100)
+extern void j_0000992b();	// ILT onto ?Allow@PartitionFilterPlayerAffiliation@@MBE_NABVObject@@@Z (0x001DD140)
+extern void j_00037d30();	// ILT onto ?AllowPlayer@PartitionFilterPlayerAffiliation@@MBEIXZ (0x001DD100)
 
+class Object;
 class PartitionFilter
 {
 public:
     PartitionFilter() : m_next(0) {}
     virtual ~PartitionFilter() {}
-    virtual Bool allow(Object *) = 0;
-    virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
     PartitionFilter *link(PartitionFilter *next);
     PartitionFilter *m_next;
 };
@@ -66,12 +67,9 @@ class PartitionFilterSameMapStatus : public PartitionFilter
 public:
     explicit PartitionFilterSameMapStatus(const Object *object) : m_object(object) {}
     virtual ~PartitionFilterSameMapStatus() {}
-    virtual Bool allow(Object *object)
-    {
-        typedef Bool (__stdcall *Call)(Object *);
-        return ((Call)j_00027958)(object);
-    }
     const Object *m_object;
+protected:
+	virtual bool Allow(const Object &) const;
 };
 
 class PartitionFilterPlayerAffiliation : public PartitionFilter
@@ -80,19 +78,12 @@ public:
     PartitionFilterPlayerAffiliation(Player *player, UnsignedInt affiliation, Bool match)
         : m_player(player), m_match(match), m_affiliation(affiliation) {}
     virtual ~PartitionFilterPlayerAffiliation() {}
-    virtual Bool allow(Object *object)
-    {
-        typedef Bool (__stdcall *Call)(Object *);
-        return ((Call)j_0000992b)(object);
-    }
-    virtual Int getPlayerMask()
-    {
-        typedef Int (__fastcall *Call)(void *);
-        return ((Call)j_00037d30)(this);
-    }
     Player *m_player;
     Bool m_match;
     UnsignedInt m_affiliation;
+protected:
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 };
 
 struct Rva00298680Entry

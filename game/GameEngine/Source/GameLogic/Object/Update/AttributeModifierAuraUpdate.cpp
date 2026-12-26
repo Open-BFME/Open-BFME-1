@@ -41,8 +41,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -56,7 +56,7 @@ class Rva0025ED50ObjectFilter : public PartitionFilter
 public:
 	Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 };
@@ -69,7 +69,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 // Retail vtable 0x010A5158.  The matched slot-1 body is
@@ -80,7 +80,7 @@ public:
 	Rva00265150RJFilter(void *subobject, void *extra, Bool match)
 		: m_subobject(subobject), m_extra(extra), m_match(match) {}
 	virtual ~Rva00265150RJFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	void *m_subobject;
 	void *m_extra;
@@ -95,8 +95,8 @@ public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
 		: m_obj(object), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
 	Object *m_obj;
 	Int m_flags;
@@ -180,8 +180,7 @@ class Rva0025F2D0KindOfAnyFilter : public PartitionFilter {
 public:
  Rva0025F2D0KindOfAnyFilter(const AuraKindMask2803 &mask) : m_mask(mask) {}
  virtual ~Rva0025F2D0KindOfAnyFilter() {}
- virtual Bool allow(Object *object)
- {
+ virtual bool Allow(const Object &that) const { Object *object = (Object *)&that;
   typedef Bool (__stdcall *Call)(Object *);
   return ((Call)j_00016f7c)(object);
  }

@@ -252,7 +252,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *obj) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 
 	PartitionFilter *m_next;
@@ -274,7 +275,7 @@ public:
 		m_player = player;
 	}
 	virtual ~PartitionFilterSamePlayer() {}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 private:
 	const Player *m_player;
@@ -308,7 +309,7 @@ public:
 	__declspec(noinline) PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet, const KindOfMaskType &mustBeClear)
 		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
 	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 private:
 	KindOfMaskType m_mustBeSet, m_mustBeClear;
@@ -319,7 +320,9 @@ class PartitionFilterSameMapStatus : public PartitionFilter
 public:
 	PartitionFilterSameMapStatus(const Object *obj) : m_obj(obj) {}
 	virtual ~PartitionFilterSameMapStatus() {}
-	virtual Bool allow(Object *obj);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	const Object *m_obj;

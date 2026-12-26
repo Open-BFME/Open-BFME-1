@@ -22,8 +22,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *m_next;
 };
@@ -33,7 +33,7 @@ class PartitionFilterRelationship : public PartitionFilter
 public:
 	PartitionFilterRelationship(const Object *obj, Int flags, Bool allowRelationship);
 
-	virtual Bool allow(Object *objOther);
+	virtual bool Allow(const Object &) const;
 
 private:
 	const Object *m_obj;

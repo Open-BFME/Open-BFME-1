@@ -242,7 +242,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) { }
 	virtual ~PartitionFilter() { }
-	virtual Bool allow(Object *object) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 
 	PartitionFilter *m_next;
@@ -255,7 +256,9 @@ public:
 		unsigned int affiliation, Bool match)
 		: m_player(player), m_match(match), m_affiliation(affiliation) { }
 
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	const Player *m_player;
@@ -269,7 +272,7 @@ public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear)
 		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) { }
-	virtual Bool allow(Object *object);
+	virtual bool Allow(const Object &) const;
 
 private:
 	KindOfMaskType m_mustBeSet;

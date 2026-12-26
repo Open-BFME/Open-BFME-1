@@ -148,8 +148,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) = 0;
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -187,7 +187,7 @@ public:
 		const KindOfMaskType &mustBeClear)
 		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
 	virtual ~PartitionFilterAcceptByKindOf() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	KindOfMaskType m_mustBeSet;
 	KindOfMaskType m_mustBeClear;
@@ -199,7 +199,7 @@ public:
 	explicit Rva0025ED50ObjectFilter(Object *object)
 		: m_object(object) {}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 };
@@ -209,7 +209,7 @@ class Rva001DCBB0Filter : public PartitionFilter
 public:
 	Rva001DCBB0Filter(Object *object, unsigned char match);
 	virtual ~Rva001DCBB0Filter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	Player *m_player;
 	unsigned char m_match;
@@ -220,7 +220,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 class PartitionFilterRelationship : public PartitionFilter
@@ -236,8 +236,8 @@ public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
 		: m_obj(object), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
-	virtual Int getPlayerMask();
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
 	Object *m_obj;
 	Int m_flags;
@@ -254,7 +254,9 @@ public:
 	// MAE, not the UAE this public declaration produced; protected here binds the
 	// rowed body instead of leaving the name unresolved.
 protected:
-	virtual Bool allow(Object *);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 public:
 
 	const Player *m_player;

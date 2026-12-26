@@ -1,12 +1,12 @@
 // cl: /DNDEBUG /MD /EHsc
 //
-// Rva001DD8F0LineOfSightFilter::allow, retail 0x001DD8F0, 264 bytes. This is
+// PartitionFilterLineOfSight::Allow, retail 0x001DD8F0, 264 bytes. This is
 // BFME's form of Zero Hour's PartitionFilterLineOfSight::allow: a 12-byte
 // partition filter (vptr, next, source object) that lets a candidate through
 // when both the terrain and the pathfinder's obstacles leave the view open.
-// Retail's thunk table contradicts Zero Hour's class name, so the class keeps an
-// address-derived one. AIFindAllyNear, AutoAbilityBehaviorUpdate and
-// SpecialAbilityUpdate reach it through ILT 0x00013E71 under the older spelling
+// Retail's thunk table confirms the class name with BFME's spelling,
+// Allow(const Object &) const. AIFindAllyNear, AutoAbilityBehaviorUpdate and
+// SpecialAbilityUpdate reach it through ILT 0x00013E71 under the older class name
 // BfmeObjEQT.
 //
 // The template reads go through Zero Hour's OVERRIDE<ThingTemplate>, whose
@@ -122,32 +122,31 @@ extern TerrainLogic *TheTerrainLogic;
 const Int KindOfAdjustsSightPoints = 32 + 27;
 const Int KindOfSeesFromOwnPosition = 7;
 
-class Rva001DD8F0LineOfSightFilter
+class PartitionFilterLineOfSight
 {
 public:
-	virtual ~Rva001DD8F0LineOfSightFilter();
-	virtual Bool allow(Object *other);
+	virtual ~PartitionFilterLineOfSight();
+	virtual Bool Allow(const Object &other) const;
 
 private:
-	Rva001DD8F0LineOfSightFilter *m_next;
+	PartitionFilterLineOfSight *m_next;
 	const Object *m_obj;
 };
 
-// ?allow@Rva001DD8F0LineOfSightFilter@@UAE_NPAVObject@@@Z
-Bool Rva001DD8F0LineOfSightFilter::allow(Object *other)
+Bool PartitionFilterLineOfSight::Allow(const Object &other) const
 {
 	const Coord3D *from = m_obj->getPosition();
 	Coord3D origin;
 	origin.x = from->x;
 	origin.y = from->y;
 	origin.z = from->z;
-	const Coord3D *to = other->getPosition();
+	const Coord3D *to = other.getPosition();
 	Coord3D victimPos;
 	victimPos.x = to->x;
 	victimPos.y = to->y;
 	victimPos.z = to->z;
 
-	if (other->isKindOf(KindOfAdjustsSightPoints))
+	if (other.isKindOf(KindOfAdjustsSightPoints))
 	{
 		if (TheAI && TheAI->pathfinder())
 			TheAI->pathfinder()->bfmeAdjustLOSPoints(&victimPos, &origin);
@@ -155,13 +154,13 @@ Bool Rva001DD8F0LineOfSightFilter::allow(Object *other)
 
 	if (!m_obj->isKindOf(KindOfSeesFromOwnPosition))
 		origin.z += m_obj->getGeometryInfo().getMaxHeightAbovePosition();
-	victimPos.z += other->getGeometryInfo().getMaxHeightAbovePosition();
+	victimPos.z += other.getGeometryInfo().getMaxHeightAbovePosition();
 
 	if (!TheTerrainLogic->isClearLineOfSight(origin, victimPos))
 		return false;
 
 	AI *ai = TheAI;
-	if (ai != 0 && ai->pathfinder()->isAttackViewBlockedByObstacle(m_obj, other))
+	if (ai != 0 && ai->pathfinder()->isAttackViewBlockedByObstacle(m_obj, &other))
 		return false;
 	return true;
 }

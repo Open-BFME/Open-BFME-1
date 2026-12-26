@@ -38,7 +38,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_base(0) { }
 	virtual ~PartitionFilter() { }
-	virtual Bool allow(Object *obj) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *link(PartitionFilter *next);
 
@@ -62,7 +63,7 @@ public:
 	}
 
 	// defined once, in AerialPathfinder_separationPush.cpp (retail vftable 0x010860A0)
-	virtual Bool allow(Object *obj);
+	virtual bool Allow(const Object &) const;
 
 private:
 	Coord3D m_position;
@@ -79,8 +80,7 @@ public:
 	Rva001F6FC0VptrZeroObject(Object *obj, unsigned char crusherLevel)
 		: m_obj(obj), m_crusherLevel(crusherLevel) { }
 
-	virtual Bool allow(Object *obj)
-	{
+	virtual bool Allow(const Object &) const {
 		return false;
 	}
 

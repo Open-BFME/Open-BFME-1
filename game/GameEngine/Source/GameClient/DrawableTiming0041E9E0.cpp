@@ -45,8 +45,8 @@ class PartitionFilter
     virtual ~PartitionFilter()
     {
     }
-    virtual bool allow(Object *) = 0;
-    virtual int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
     PartitionFilter *link(PartitionFilter *);
     PartitionFilter *m_next;
 };
@@ -64,8 +64,8 @@ class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
     virtual ~Rva0016A9F0FunctorValueWrapper()
     {
     }
-    virtual bool allow(Object *);
-    virtual int getPlayerMask();
+    virtual bool Allow(const Object &) const;
+    virtual unsigned int AllowPlayer() const;
     Player *m_08;
 };
 // Retail 0x010C995C is already recorded (dir32_addresses.csv) as
@@ -84,7 +84,7 @@ class __declspec(novtable) RootFilter0041E9E0 : public PartitionFilter
     virtual ~RootFilter0041E9E0()
     {
     }
-    virtual bool allow(Object *);
+    virtual bool Allow(const Object &) const;
 };
 struct Entry0041E9E0
 {

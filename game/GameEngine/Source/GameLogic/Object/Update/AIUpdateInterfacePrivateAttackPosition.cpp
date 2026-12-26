@@ -44,14 +44,17 @@ class PartitionFilter {
 public:
  PartitionFilter():next(0) {}
  virtual ~PartitionFilter() {}
- virtual Bool allow(Object *)=0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
  PartitionFilter *link(PartitionFilter *);
  PartitionFilter *next;
 };
 class PartitionFilterSameMapStatus:public PartitionFilter {
 public:
  PartitionFilterSameMapStatus(const Object *p):source(p) {}
-protected: virtual Bool allow(Object *);
+protected: 
+	protected: virtual bool Allow(const Object &) const;
+	public:
 private: const Object *source;
 };
 extern const void *g_010956C4[];
@@ -62,7 +65,7 @@ public:
   *reinterpret_cast<unsigned int *>(this)=(unsigned int)g_010956C4;
   source=p; command=c; attackType=0;
  }
-protected: virtual Bool allow(Object *);
+protected: virtual bool Allow(const Object &) const;
 private: const Object *source; CommandSourceType command; int attackType;
 };
 class PartitionManager {

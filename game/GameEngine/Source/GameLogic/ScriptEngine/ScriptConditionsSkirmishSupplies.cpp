@@ -142,8 +142,8 @@ class PartitionFilter {
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *object) = 0;
- virtual Int getPlayerMask();
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
  PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
 };
@@ -155,7 +155,7 @@ public:
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear)
 		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
-	virtual Bool allow(Object *object);
+	virtual bool Allow(const Object &) const;
 
 private:
 	KindOfMaskType m_mustBeSet;
@@ -167,7 +167,9 @@ public:
 	PartitionFilterPlayerAffiliation(const Player *player,
 		UnsignedInt affiliation, Bool match)
 		: m_player(player), m_match(match), m_affiliation(affiliation) {}
-	virtual Bool allow(Object *object);
+	
+	protected: virtual bool Allow(const Object &) const;
+	public:
 
 private:
 	const Player *m_player;
@@ -178,7 +180,9 @@ private:
 class PartitionFilterOnMap : public PartitionFilter {
 public:
 	PartitionFilterOnMap() {}
-	protected: virtual Bool allow(Object *object);
+	protected: 
+	protected: virtual bool Allow(const Object &) const;
+	public:
 };
 
 // Native BFME result ABI: witnessed by 009F2960 and landed range callers.

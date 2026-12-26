@@ -92,7 +92,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *) { return false; }
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 	PartitionFilter *m_next;
 };
@@ -126,7 +127,7 @@ public:
 		const VptrZeroBlock24 &first, const VptrZeroBlock24 &second)
 		: m_first(first), m_second(second) {}
 	virtual ~Rva000C3DD0VptrZeroBlockObject() {}
-	virtual Bool allow(Object *object);
+	virtual bool Allow(const Object &) const;
 
 	VptrZeroBlock24 m_first;
 	VptrZeroBlock24 m_second;

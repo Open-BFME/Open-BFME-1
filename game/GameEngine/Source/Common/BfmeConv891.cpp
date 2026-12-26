@@ -87,10 +87,15 @@ public:
 	char bfmeCallFBC(void *x, void *a, int z, void *y);
 };
 
-struct BfmeThingFBC
+class Object;
+
+class PartitionFilterValidCommandButtonTarget
 {
-	bool bfmeGoFBC(void *a);
-	unsigned char m_bfmeHead[8];
+protected:
+	virtual bool Allow(const Object &object) const;
+
+public:
+	void *m_next;
 	void *m_bfme8;
 	BfmeObjFBC *m_bfmeObj;
 	char m_bfme10;
@@ -98,8 +103,9 @@ struct BfmeThingFBC
 	void *m_bfme14;
 };
 
-bool BfmeThingFBC::bfmeGoFBC(void *a)
+bool PartitionFilterValidCommandButtonTarget::Allow(const Object &object) const
 {
+	void *a = (void *)&object;
 	return m_bfmeObj->bfmeCallFBC(m_bfme8, a, 0, m_bfme14) == m_bfme10;
 }
 
@@ -170,8 +176,8 @@ class __declspec(novtable) PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() { setFilterVptr(this, (unsigned int)__identifier("??_7PartitionFilter@@6B@")); }
-	virtual bool allow(Object *);
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
 };
@@ -185,7 +191,7 @@ public:
 		m_object = object;
 	}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 	Object *m_object;
 };
 
@@ -194,7 +200,7 @@ class __declspec(novtable) Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() { setFilterVptr(this, (unsigned int)__identifier("??_7Rva0025ED50RootFilter@@6B@")); }
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 class __declspec(novtable) PartitionFilterRelationship : public PartitionFilter
@@ -208,8 +214,8 @@ public:
 		m_match = match;
 	}
 	virtual ~PartitionFilterRelationship() {}
-	virtual bool allow(Object *);
-	virtual int getPlayerMask();
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 	Object *m_object;
 	int m_flags;
 	bool m_match;

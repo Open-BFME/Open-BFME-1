@@ -57,7 +57,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	PartitionFilter *link(PartitionFilter *next);
 
 	PartitionFilter *m_next;
@@ -66,6 +67,7 @@ public:
 class Rva001DCBB0Filter : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	Rva001DCBB0Filter(Object *object, unsigned char match);
 	virtual ~Rva001DCBB0Filter() {}
 
@@ -78,7 +80,7 @@ class Rva0025ED50ObjectFilter : public PartitionFilter
 public:
 	explicit Rva0025ED50ObjectFilter(Object *object) : m_object(object) {}
 	virtual ~Rva0025ED50ObjectFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 };
@@ -88,7 +90,7 @@ class Rva0025ED50RootFilter : public PartitionFilter
 public:
 	Rva0025ED50RootFilter() {}
 	virtual ~Rva0025ED50RootFilter() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 };
 
 class PartitionFilterRelationship : public PartitionFilter
@@ -97,7 +99,7 @@ public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
 		: m_object(object), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	Object *m_object;
 	Int m_flags;
@@ -110,7 +112,7 @@ public:
 	Rva00204360VptrZeroObject(void *contain, unsigned char match)
 		: m_contain(contain), m_match(match) {}
 	virtual ~Rva00204360VptrZeroObject() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	void *m_contain;
 	unsigned char m_match;
@@ -121,7 +123,7 @@ class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
 public:
 	explicit Rva0016A9F0FunctorValueWrapper(void *player) : m_player(player) {}
 	virtual ~Rva0016A9F0FunctorValueWrapper() {}
-	virtual Bool allow(Object *);
+	virtual bool Allow(const Object &) const;
 
 	void *m_player;
 };
@@ -145,6 +147,7 @@ struct VptrZeroBlock12
 class Rva001FC280VptrZeroBlockObject : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	Rva001FC280VptrZeroBlockObject(const VptrZeroBlock12 &first, const VptrZeroBlock12 &second) throw();
 	virtual ~Rva001FC280VptrZeroBlockObject() {}
 
@@ -267,4 +270,4 @@ UpdateSleepTime ReplenishUnitsBehavior::update()
 }
 
 // Slot 1 of the retail vtable 0x010A5AAC; see the pin.
-#pragma comment(linker, "/alternatename:?allow@Rva00204360VptrZeroObject@@UAE_NPAVObject@@@Z=?j_0004a7b4@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Allow@Rva00204360VptrZeroObject@@UBE_NABVObject@@@Z=?j_0004a7b4@@YAXXZ")

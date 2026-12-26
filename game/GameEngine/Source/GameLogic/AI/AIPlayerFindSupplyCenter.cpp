@@ -183,6 +183,8 @@ class PartitionFilter
 public:
 	PartitionFilter() : m_next(0) {}
 	virtual ~PartitionFilter() {}
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 	// Matched out-of-line body 0x009F2AE0 (PartitionFilterLink.cpp).
 	PartitionFilter *link(PartitionFilter *next);
 	PartitionFilter *m_next;
@@ -191,6 +193,7 @@ public:
 class PartitionFilterAcceptByKindOf : public PartitionFilter
 {
 public:
+	virtual bool Allow(const Object &) const;
 	PartitionFilterAcceptByKindOf(const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear)
 		: m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear)
@@ -211,6 +214,8 @@ public:
 
 	Player *m_player;
 	Bool m_match;
+protected:
+	virtual bool Allow(const Object &) const;
 };
 
 class PartitionFilterOnMap : public PartitionFilter
@@ -219,6 +224,8 @@ public:
 	PartitionFilterOnMap()
 	{
 	}
+protected:
+	virtual bool Allow(const Object &) const;
 };
 
 class PartitionManager

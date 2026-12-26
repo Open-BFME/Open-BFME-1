@@ -123,12 +123,14 @@ public:
 	Real getOrientation() const { return m_cachedAngle; }
 #include "object.h"
 
+class Object;
 class PartitionFilter
 {
 public:
 	PartitionFilter() : m_next( 0 ) { }
 	virtual ~PartitionFilter() { }
-	virtual Bool allow( Object *obj ) = 0;
+	virtual bool Allow(const Object &object) const = 0;
+	virtual unsigned int AllowPlayer() const;
 
 private:
 	PartitionFilter *m_next;
@@ -140,7 +142,7 @@ public:
 	PartitionFilterAcceptByKindOf( const KindOfMaskType &mustBeSet,
 		const KindOfMaskType &mustBeClear );
 	virtual ~PartitionFilterAcceptByKindOf() { }
-	virtual Bool allow( Object *obj );
+	virtual bool Allow(const Object &) const;
 
 private:
 	KindOfMaskType m_mustBeSet;
