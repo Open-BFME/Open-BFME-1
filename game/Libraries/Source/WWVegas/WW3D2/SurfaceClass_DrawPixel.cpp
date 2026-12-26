@@ -82,8 +82,6 @@ private:
 	BfmeSurfaceResource *D3DSurface;
 };
 
-extern void d_008fc4f0(void);
-
 // Keep the format table beside the SurfaceClass methods that consume it.  The
 // address-qualified helper name is retained because its historical verb is
 // unavailable, while its caller and exact switch body are established.
@@ -118,11 +116,7 @@ void SurfaceClass::DrawPixel(const unsigned int x, const unsigned int y, unsigne
 	SurfaceDescription sd;
 	Get_Description(sd);
 
-	typedef unsigned (SurfaceClass::SurfaceDescription::*PixelSizeOperation)(void);
-	union { void *asVoid; PixelSizeOperation asMember; } pixelSizeCast;
-	pixelSizeCast.asVoid = reinterpret_cast<void *>(d_008fc4f0);
-	unsigned int size =
-		(reinterpret_cast<SurfaceClass::SurfaceDescription *>(&sd)->*pixelSizeCast.asMember)();
+	unsigned int size = Rva008FC4F0_PixelSize(sd);
 
 	D3DLOCKED_RECT lock_rect;
 	::ZeroMemory(&lock_rect, sizeof(D3DLOCKED_RECT));
