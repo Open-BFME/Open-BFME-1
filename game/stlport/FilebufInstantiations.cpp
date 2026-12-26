@@ -36,6 +36,14 @@ int _STL::basic_filebuf<char, _STL::char_traits<char> >::_M_input_error();
 template <>
 bool _STL::basic_filebuf<wchar_t, _STL::char_traits<wchar_t> >::_M_switch_to_input_mode();
 
+// basic_filebuf::_M_seek_return is retail 0x00841B90 (char) with a verified
+// provider (FilebufSeekReturnChar.cpp); the /EHsc instantiation here emits a
+// different COMDAT copy that the link kept ahead of retail's, so this TU only
+// declares it.
+template <>
+_STL::fpos<mbstate_t> _STL::basic_filebuf<char, _STL::char_traits<char> >::_M_seek_return(
+	long, mbstate_t);
+
 // BFME's two-argument filebuf opens forward to the three-argument Win32
 // implementation with the retail default protection constant (0x80).
 template <>
