@@ -52,13 +52,37 @@ public:
 };
 
 // upstream layout: GameLogic/Module/UpdateModule.h
-class UpdateModule : public ObjectModule,
-	public BehaviorModuleInterface,
-	public UpdateModuleInterface
+// The three subobjects' names are opaque and keep the address of the table
+// ProneUpdate installs in each (0x010C13F4 at +0x00, 0x010C1330 at +0x0C,
+// 0x010C1324 at +0x10), so MSVC spells its vftables
+// ??_7ProneUpdate@@6BVa010C13F4Subobject@@@ and so on. Retail proves which
+// table sits at which offset, not what BFME called the base that introduced
+// it, and MSVC 7.1 derives that part of the name from the whole declared
+// hierarchy. novtable keeps the two interface subobjects from installing
+// tables of their own, so the inlined base stores stay
+// BehaviorModuleInterface's and UpdateModuleInterface's. This is the same
+// pattern AutoFindHealingUpdateConstructor.cpp uses for its three tables.
+class Va010C13F4Subobject : public ObjectModule
+{
+public:
+	Va010C13F4Subobject(Thing *thing, const ModuleData *moduleData) : ObjectModule(thing, moduleData) {}
+};
+
+class __declspec(novtable) Va010C1330Subobject : public BehaviorModuleInterface
+{
+};
+
+class __declspec(novtable) Va010C1324Subobject : public UpdateModuleInterface
+{
+};
+
+class UpdateModule : public Va010C13F4Subobject,
+	public Va010C1330Subobject,
+	public Va010C1324Subobject
 {
 public:
 	UpdateModule(Thing *thing, const ModuleData *moduleData)
-		: ObjectModule(thing, moduleData),
+		: Va010C13F4Subobject(thing, moduleData),
 		  m_nextCallFrameAndPhase(0), m_indexInLogic(-1), m_pad(-1)
 	{
 	}
