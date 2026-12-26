@@ -132,11 +132,11 @@ class __declspec(novtable) Rva00C9EE28Slots {
 public:
 	virtual void a0() {};
 };
-class __declspec(novtable) Rva00C9EE28Base : public Rva00C9EE28Slots, public virtual Rva00C9EDB8VirtualBase {
+class __declspec(novtable) Rva00C9EE28 : public Rva00C9EE28Slots, public virtual Rva00C9EDB8VirtualBase {
 public:
 	// Same layout as BfmeCtor001BDE10 (0x001BDE10). Its empty destructor stores the two tables that its
 	// constructor stores, without setting the virtual base pointer a second time.
-	Rva00C9EE28Base() { ((BfmeCtor001BDE10 *)this)->BfmeCtor001BDE10::~BfmeCtor001BDE10(); }
+	Rva00C9EE28() { ((BfmeCtor001BDE10 *)this)->BfmeCtor001BDE10::~BfmeCtor001BDE10(); }
 };
 class Rva001BDE50 {
 public:
@@ -180,7 +180,7 @@ struct Rva001D29A0Pair {
 };
 class Object : public Thing,
 			   public Rva00C9EE44Snapshot,
-			   public Rva00C9EE28Base,
+			   public Rva00C9EE28,
 			   public Rva00C9EE00,
 			   public Rva00C9EDD0 {
 public:

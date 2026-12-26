@@ -101,7 +101,7 @@ struct Rva00C9EDB8VirtualBase
 {
 	virtual void vbaseSlot0(); virtual void vbaseSlot1(); virtual void vbaseSlot2(); virtual void vbaseSlot3(); virtual void vbaseSlot4();
 };
-struct Rva00C9EE28Base : virtual Rva00C9EDB8VirtualBase { virtual void base064Slot0(); };
+struct Rva00C9EE28 : virtual Rva00C9EDB8VirtualBase { virtual void base064Slot0(); };
 struct Rva00C9EE00 { virtual void base06CSlot0(); };
 struct Rva00C9EDD0 { virtual void base070Slot0(); };
 
@@ -170,7 +170,7 @@ extern AptPalantir *TheAptPalantir;
 class Radar { public: void removeObject(Object *); };
 extern Radar *TheRadar;
 
-class PartitionManager { public: void rva008F73C0(Rva00C9EE28Base *obj); };
+class PartitionManager { public: void rva008F73C0(Rva00C9EE28 *obj); };
 class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
@@ -178,7 +178,7 @@ extern ShroudManager *TheShroudManager;
 class AIGroup { public: bool remove(Object *); };
 class BfmeQ1086 { public: void bfmeGo1086A(); };
 
-class Object : public Thing, public Snapshot, public Rva00C9EE28Base, public Rva00C9EE00, public Rva00C9EDD0
+class Object : public Thing, public Snapshot, public Rva00C9EE28, public Rva00C9EE00, public Rva00C9EDD0
 {
 public:
 	virtual const char *GetSnapshotName(); virtual void LoadPostProcess(); virtual void DoXfer(Xfer &);
