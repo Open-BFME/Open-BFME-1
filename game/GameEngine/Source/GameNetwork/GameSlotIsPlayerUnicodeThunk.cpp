@@ -14,21 +14,23 @@
 
 class GameSlot;
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
+// Retail 0x008881D0 is StringBase<unsigned short>::releaseBuffer (called by public clear()).
 class UnicodeString
 {
 public:
-	int compareNoCase(const UnicodeString& that) const
-	{
-		return ((const StringBase<unsigned short> *)this)->compareNoCase(
-			*(const StringBase<unsigned short> *)&that);
-	}
-
-
-protected:
-	friend class GameSlot;
-	void releaseBuffer();
+	// Kept empty so only StringBase<unsigned short>::clear/releaseBuffer is called.
 };
+
+static __forceinline int compareNoCaseUni_LocalView(const UnicodeString &a, const UnicodeString &b)
+{
+	return reinterpret_cast<const StringBase<unsigned short> *>(&a)->compareNoCase(
+		*reinterpret_cast<const StringBase<unsigned short> *>(&b));
+}
+
+static __forceinline void releaseUni_LocalView(UnicodeString &s)
+{
+	reinterpret_cast<StringBase<unsigned short> *>(&s)->clear();
+}
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameInfo.h
 class GameSlot
@@ -45,13 +47,13 @@ protected:
 bool GameSlot::isPlayer(UnicodeString userName) const
 {
 	bool result;
-	if (m_state == SLOT_PLAYER && m_name.compareNoCase(userName) == 0) {
+	if (m_state == SLOT_PLAYER && compareNoCaseUni_LocalView(m_name, userName) == 0) {
 		result = true;
 	} else {
 		result = false;
 	}
 
 done:
-	userName.releaseBuffer();
+	releaseUni_LocalView(userName);
 	return result;
 }

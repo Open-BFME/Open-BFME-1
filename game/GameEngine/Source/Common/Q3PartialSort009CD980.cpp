@@ -14,23 +14,17 @@
 extern "C" __declspec(dllimport) int __cdecl _memicmp(
 	const void *left, const void *right, unsigned int count);
 
-template <>
-inline int StringBase<char>::compareNoCase(const char *str, int len) const
+// Retail 0x00090570 is called out-of-line in the first branch; the second branch inlines _memicmp.
+static __forceinline int compareNoCaseInline_LocalView(const AsciiString &a, const AsciiString &b)
 {
-	int myLen = m_data ? m_data->length : 0;
-	const char *data = m_data ? &m_data->data[0] : "";
-	int result = _memicmp(data, str, myLen < len ? myLen : len);
+	int thatLen = static_cast<const StringBase<char> &>(b).getLength();
+	const char *thatData = static_cast<const StringBase<char> &>(b).str();
+	int thisLen = static_cast<const StringBase<char> &>(a).getLength();
+	const char *thisData = static_cast<const StringBase<char> &>(a).str();
+	int result = _memicmp(thisData, thatData, thisLen < thatLen ? thisLen : thatLen);
 	if (result != 0)
 		return result;
-	return myLen - len;
-}
-
-template <>
-inline int StringBase<char>::compareNoCase(const StringBase<char> &str) const
-{
-	int len = str.m_data ? str.m_data->length : 0;
-	const char *data = str.m_data ? &str.m_data->data[0] : "";
-	return compareNoCase(data, len);
+	return thisLen - thatLen;
 }
 
 struct Q3SortElem4
@@ -65,9 +59,10 @@ void Gen009CD980(Q3SortElem4 *first, Q3SortElem4 *middle,
 	{
 		bool shouldPop;
 		if (i->m_base.str()[0] == '_' && first->m_base.str()[0] == '_')
-			shouldPop = i->m_base.compareNoCase(first->m_base) > 0;
+			shouldPop = static_cast<const StringBase<char> &>(i->m_base).compareNoCase(
+				static_cast<const StringBase<char> &>(first->m_base)) > 0;
 		else
-			shouldPop = i->m_base.compareNoCase(first->m_base) < 0;
+			shouldPop = compareNoCaseInline_LocalView(i->m_base, first->m_base) < 0;
 		if (shouldPop)
 		{
 			bfmePopHeapVOU((BfmeElemVOU *)first, (BfmeElemVOU *)middle,

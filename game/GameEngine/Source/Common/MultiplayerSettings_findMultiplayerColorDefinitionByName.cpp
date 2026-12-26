@@ -24,10 +24,12 @@
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 template <typename T> class StringBase
 {
-public:
+private:
 	StringBase(const StringBase &);
 
-	Int compare(const T *str, Int len) const
+public:
+	// Local view helper renamed so it does not emit a colliding COMDAT.
+	Int compare_LocalView(const T *str, Int len) const
 	{
 		const Int myLen = m_data ? m_data->length : 0;
 		const T *data = m_data ? &m_data->data[0] : (const T *)"";
@@ -41,7 +43,7 @@ public:
 	{
 		const Int len = str.m_data ? str.m_data->length : 0;
 		const T *data = str.m_data ? &str.m_data->data[0] : (const T *)"";
-		return compare(data, len);
+		return compare_LocalView(data, len);
 	}
 
 private:

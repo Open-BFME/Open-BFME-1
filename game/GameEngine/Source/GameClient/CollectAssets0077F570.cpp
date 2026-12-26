@@ -29,13 +29,14 @@ public:
 	{
 		return m_data ? m_data + 8 : "";
 	}
-	bool isNotEmpty() const
-	{
-		return m_data != 0 && *(const unsigned short *)(m_data + 4) != 0;
-	}
 
 	const char *m_data;
 };
+
+static __forceinline bool isNotEmptyAscii_LocalView(const AsciiString &s)
+{
+	return s.m_data != 0 && *(const unsigned short *)(s.m_data + 4) != 0;
+}
 
 struct Rva001408C0Target;
 
@@ -74,11 +75,24 @@ public:
 extern ThingFactory *TheThingFactory;
 static inline BfmeThingFactory *localTheThingFactory() { return (BfmeThingFactory *)TheThingFactory; }
 
-class Gen_00429F60Target
+// Retail 0x00428250 is matched as BfmeShadowPart::bfmeSetSize (ILT 0x00022D86).
+class BfmeShadowPart
 {
 public:
-	void bfmeForward(void *list, void *context);
+	void bfmeSetSize(float a, float b);
 };
+
+class Gen_00429F60Target
+{
+};
+
+static __forceinline void forwardShadowArgs_LocalView(Gen_00429F60Target *self, void *list, void *context)
+{
+	typedef void (BfmeShadowPart::*Fn)(void *, void *);
+	union { void (BfmeShadowPart::*typed)(float, float); Fn raw; } u;
+	u.typed = &BfmeShadowPart::bfmeSetSize;
+	(reinterpret_cast<BfmeShadowPart *>(self)->*u.raw)(list, context);
+}
 
 struct Record0077F570
 {
@@ -110,15 +124,15 @@ void collectAssets0077F570(Record0077F570 *record, AssetList *list, void *contex
 	}
 
 	if (record->m_bfmePartA)
-		record->m_bfmePartA->bfmeForward(list, context);
+		forwardShadowArgs_LocalView(record->m_bfmePartA, list, context);
 
 	if (record->m_bfmePartB)
-		record->m_bfmePartB->bfmeForward(list, context);
+		forwardShadowArgs_LocalView(record->m_bfmePartB, list, context);
 
-	if (record->m_bfmeNameC.isNotEmpty())
+	if (isNotEmptyAscii_LocalView(record->m_bfmeNameC))
 		*list << record->m_bfmeNameC;
 
-	if (record->m_bfmeTemplateName.isNotEmpty())
+	if (isNotEmptyAscii_LocalView(record->m_bfmeTemplateName))
 	{
 		const ThingTemplate *found = localTheThingFactory()->findTemplate(record->m_bfmeTemplateName);
 		if (found)
@@ -126,5 +140,5 @@ void collectAssets0077F570(Record0077F570 *record, AssetList *list, void *contex
 	}
 
 	if (record->m_bfmePartC)
-		record->m_bfmePartC->bfmeForward(list, context);
+		forwardShadowArgs_LocalView(record->m_bfmePartC, list, context);
 }

@@ -18,13 +18,15 @@ class StringBase
 	friend class AsciiString;
 	friend class UnicodeString;
 
+public:
+	// Retail 0x00888530 exports StringBase<unsigned short>::set as public.
+	void set(const StringBase<T> &other);
+
 private:
 	StringBase() : data(0) {}
 	StringBase(const StringBase<T> &other);
 	~StringBase() { releaseBuffer(); }
-private:
 	void releaseBuffer();
-	void set(const StringBase<T> &other);
 
 	BfmeStringDataE6B<T> *data;
 };
@@ -45,7 +47,8 @@ public:
 		: StringBase<unsigned short>(other) {}
 	~UnicodeString() {}
 
-	void set(const UnicodeString &other)
+	// Local view helper renamed so it does not emit a colliding COMDAT.
+	void set_LocalView(const UnicodeString &other)
 	{
 		StringBase<unsigned short>::set(other);
 	}
@@ -177,7 +180,7 @@ void __stdcall bfmeAddSavedIgnoreFromEntryE6B(GameWindow *entry)
 {
 	UnicodeString text;
 
-	text.set(GadgetTextEntryGetText(entry));
+	text.set_LocalView(GadgetTextEntryGetText(entry));
 
 	if (text.dataPointer() != 0 && text.dataPointer()->m_bfmeLenE6B != 0)
 	{

@@ -22,9 +22,19 @@ public:
 	~AsciiString() {}
 
 	const char *str() const { return m_data ? m_data->data : ""; }
-	int getLength() const { return m_data ? m_data->length : 0; }
-	void concat(const char *str, int len);
+	friend int getLengthAscii_LocalView(const AsciiString &s);
+	friend void concatAscii_LocalView(AsciiString &s, const char *str, int len);
 };
+
+static __forceinline int getLengthAscii_LocalView(const AsciiString &s)
+{
+	return reinterpret_cast<const StringBase<char> *>(&s)->getLength();
+}
+
+static __forceinline void concatAscii_LocalView(AsciiString &s, const char *str, int len)
+{
+	static_cast<StringBase<char> &>(s).concat(str, len);
+}
 
 class BFMEScriptEngineFlagLookup
 {
@@ -39,7 +49,7 @@ AsciiString BFMEScriptEngineFlagLookup::joinRva0033DB00(AsciiString name)
 {
 	AsciiString canonical = canonicalFlagName(name);
 	__declspec(align(4)) char slash = '/';
-	canonical.concat(&slash, 1);
-	canonical.concat(name.str(), name.getLength());
+	concatAscii_LocalView(canonical, &slash, 1);
+	concatAscii_LocalView(canonical, name.str(), getLengthAscii_LocalView(name));
 	return canonical;
 }

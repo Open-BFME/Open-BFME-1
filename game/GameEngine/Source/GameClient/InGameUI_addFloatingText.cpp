@@ -8,11 +8,15 @@
 
 typedef int Color;
 
+class UnicodeString;
+
 template <typename T> class StringBase
 {
+	friend class UnicodeString;
+private:
+	StringBase(const StringBase<T> &other);
 public:
 	StringBase() : m_data(0) {}
-	StringBase(const StringBase<T> &other);
 	void set(const StringBase<T> &other);
 
 private:
@@ -24,7 +28,6 @@ class UnicodeString : private StringBase<unsigned short>
 public:
 	UnicodeString() : StringBase<unsigned short>() {}
 	UnicodeString(const UnicodeString &other) : StringBase<unsigned short>(other) {}
-	~UnicodeString() {}
 
 	UnicodeString &operator=(const UnicodeString &other)
 	{
