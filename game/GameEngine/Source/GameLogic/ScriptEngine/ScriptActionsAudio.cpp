@@ -28,49 +28,17 @@ enum ObjectID
 	INVALID_OBJECT_ID = 0
 };
 
-template <typename T>
-struct BfmeStringHeader
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
+template<> inline bool StringBase<char>::isEmpty() const
 {
-	int m_refCount;
-	unsigned short m_length;
-	unsigned short m_capacity;
-	T m_data[1];
-};
+	return m_data == 0 || m_data->length == 0;
+}
 
-template <typename T>
-class StringBase
+template<> inline bool StringBase<char>::isNotEmpty() const
 {
-	friend class AsciiString;
-
-private:
-	StringBase() : m_data(0) {}
-	StringBase(const StringBase &that);
-	void set(const StringBase &that);
-	void releaseBuffer();
-
-protected:
-	BfmeStringHeader<T> *m_data;
-};
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString : private StringBase<char>
-{
-public:
-	AsciiString() : StringBase<char>() {}
-	AsciiString(const AsciiString &that) : StringBase<char>(that) {}
-	~AsciiString() { StringBase<char>::releaseBuffer(); }
-
-	AsciiString &operator=(const AsciiString &that)
-	{
-		StringBase<char>::set(that);
-		return *this;
-	}
-
-	Bool isNotEmpty() const
-	{
-		return m_data != 0 && m_data->m_length != 0;
-	}
-};
+	return !isEmpty();
+}
 
 // The 0x70-byte event, dispatch-only: the retail constructor supplies the vptr
 // and no vtable is emitted here. Counting from the object base, the vptr is at
