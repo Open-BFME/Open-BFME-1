@@ -11787,7 +11787,6 @@ _DefaultProductionExitUpdateFieldParse,0x00423687
 _DelayedUpgradeFieldParse,0x00427278
 _DeletionUpdateFieldParse,0x0040F83A
 _DeployStyleAIUpdateFieldParse,0x00406708
-_ElvenWoodSpecialPowerModuleData_vtbl,0x010B4C38
 _EntEnragedInitialValueData,0x010BE788
 _EnumLocalesProcA@4,0x00C4E210
 _FoundationAIUpdateFieldParse,0x004231E6

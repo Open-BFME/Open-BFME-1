@@ -40186,3 +40186,10 @@ _Rva0086B360Dispatch,0x0086B360,claim superseded by the gate-required claim for 
 ?dup_009ed490@@YAXXZ,0x009ED490,superseded: these bytes are now ??0Rva009ED490Proxy@@QAE@ABURva009EDA70Allocator@@I@Z; see targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md
 ??1Rva00129560@@QAE@XZ,0x00129560,superseded: these bytes are now ??1SymbioticStructuresBodyModuleData@@UAE@XZ; see targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md
 ??0UpgradeModuleModuleData@@QAE@XZ,0x00128D20,second name for ??0SymbioticStructuresBodyModuleData@@QAE@XZ and contradicted by ilt_oracle; see targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md
+?Rva0078ED00New@@YGPAVRva007974C0VptrCtor@@PAX@Z,0x0078ED00,superseded: the dispatcher 0x0078F950 stores this factory as ?Rva0078ED00New@@YGPAXPAX@Z; the return type is not recovered
+?Rva0078ED80New@@YGPAVRva00797550VptrCtor@@PAX@Z,0x0078ED80,superseded: the dispatcher 0x0078F950 stores this factory as ?Rva0078ED80New@@YGPAXPAX@Z; the return type is not recovered
+?Rva0078EF00New@@YGPAVRva00791F40VptrCtor@@PAX@Z,0x0078EF00,superseded: the dispatcher 0x0078F950 stores this factory as ?Rva0078EF00New@@YGPAXPAX@Z; the return type is not recovered
+?Rva0078EF80New@@YGPAVRva00791FF0VptrCtor@@PAX@Z,0x0078EF80,superseded: the dispatcher 0x0078F950 stores this factory as ?Rva0078EF80New@@YGPAXPAX@Z; the return type is not recovered
+?Rva0078F000New@@YGPAVRva00792040VptrCtor@@PAX@Z,0x0078F000,superseded: the dispatcher 0x0078F950 stores this factory as ?Rva0078F000New@@YGPAXPAX@Z; the return type is not recovered
+?Rva0078F080New@@YGPAVRva00792070VptrCtor@@PAX@Z,0x0078F080,superseded: the dispatcher 0x0078F950 stores this factory as ?Rva0078F080New@@YGPAXPAX@Z; the return type is not recovered
+?dispatchEvents@BFMENetworkBackend@@QAEXXZ,0x0065CA50,superseded: these bytes are now ?Thread_Function@BFMENetworkBackend@@UAEXXZ; see targets/game/reverse/identity_evidence/0065ca50-storage-thread-function.md

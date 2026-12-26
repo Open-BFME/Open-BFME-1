@@ -78,7 +78,6 @@ class GettingBuiltBehaviorModuleData : public Snapshot
 {
 public:
 	GettingBuiltBehaviorModuleData();
-	virtual ~GettingBuiltBehaviorModuleData();
 
 private:
 	unsigned char m_gap0[4];

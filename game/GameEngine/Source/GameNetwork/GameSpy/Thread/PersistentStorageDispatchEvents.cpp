@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC  /Iinputs/reference/shims/gamewindow /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
-// BFMENetworkBackend::dispatchEvents, retail 0x0065CA50 (3,235 bytes): the
+// BFMENetworkBackend::Thread_Function, retail 0x0065CA50 (3,235 bytes): the
 // persistent-storage thread's request loop. Derived from EA's
 // PSThreadClass::Thread_Function (PersistentStorageThread.cpp, GPL-3.0-or-later)
 // and the finished Open-BFME-2 body; layouts, offsets and callees are BFME 1's.
@@ -179,7 +179,18 @@ void setPersistentDataCallback(int localid, int profileid, persisttype_t type, i
 enum persisttype_e;
 void getPreorderCallback(int localid, int profileid, persisttype_e type, int index, int success, int modified, char *data, int len, void *instance);
 
-class PSThreadClass
+// Vtable 0x0111988C: slot 1 Execute 0x009DB650, slot 2 Thread_Function 0x0065CA50.
+class ThreadClass
+{
+public:
+	virtual ~ThreadClass();
+	virtual void Execute();
+protected:
+	virtual void Thread_Function() = 0;
+	char m_threadBase[0x4C];
+};
+
+class PSThreadClass : public ThreadClass
 {
 	friend class BFMENetworkBackend;
 private:
@@ -197,7 +208,6 @@ public:
 	void incrOpCount() { ++m_opCount; }
 	void decrOpCount() { --m_opCount; }
 protected:
-	char m_threadBase[0x50];
 	Bool m_loginOK;
 	Bool m_doneTryingToLogin;
 	Int m_opCount;
@@ -216,14 +226,14 @@ public:
 class BFMENetworkBackend : public PSThreadClass
 {
 public:
-	void dispatchEvents();
+	virtual void Thread_Function();
 	void _bfme_requestLadderRank(int profileID);
 	void requestLadderPlayerCount(int ladder);
 };
 
 template <class T> inline const T &storageMin(const T &a, const T &b) { return a < b ? a : b; }
 
-void BFMENetworkBackend::dispatchEvents()
+void BFMENetworkBackend::Thread_Function()
 {
 	try
 	{

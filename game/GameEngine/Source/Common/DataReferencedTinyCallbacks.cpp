@@ -4,7 +4,7 @@
 // absolute address stored by already-matched code or tables. Names keep the
 // address; no owner or semantic identity is claimed.
 
-// 0x00651800: callback registered by BFMENetworkBackend::dispatchEvents
+// 0x00651800: callback registered by BFMENetworkBackend::Thread_Function
 // (DIR32 0x0065CDEF); only its seventh argument is used, a counted object
 // whose +0x54 count is released.
 struct Rva00651800Counter

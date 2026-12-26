@@ -157,7 +157,7 @@ private:
 };
 
 // retail 0x0078ED00
-Rva007974C0VptrCtor *__stdcall Rva0078ED00New( void *argument )
+void *__stdcall Rva0078ED00New( void *argument )
 {
 	return new Rva007974C0VptrCtor( argument );
 }
@@ -172,7 +172,7 @@ private:
 };
 
 // retail 0x0078ED80
-Rva00797550VptrCtor *__stdcall Rva0078ED80New( void *argument )
+void *__stdcall Rva0078ED80New( void *argument )
 {
 	return new Rva00797550VptrCtor( argument );
 }
@@ -217,7 +217,7 @@ private:
 };
 
 // retail 0x0078EF00
-Rva00791F40VptrCtor *__stdcall Rva0078EF00New( void *argument )
+void *__stdcall Rva0078EF00New( void *argument )
 {
 	return new Rva00791F40VptrCtor( argument );
 }
@@ -232,7 +232,7 @@ private:
 };
 
 // retail 0x0078EF80
-Rva00791FF0VptrCtor *__stdcall Rva0078EF80New( void *argument )
+void *__stdcall Rva0078EF80New( void *argument )
 {
 	return new Rva00791FF0VptrCtor( argument );
 }
@@ -247,7 +247,7 @@ private:
 };
 
 // retail 0x0078F000
-Rva00792040VptrCtor *__stdcall Rva0078F000New( void *argument )
+void *__stdcall Rva0078F000New( void *argument )
 {
 	return new Rva00792040VptrCtor( argument );
 }
@@ -262,7 +262,7 @@ private:
 };
 
 // retail 0x0078F080
-Rva00792070VptrCtor *__stdcall Rva0078F080New( void *argument )
+void *__stdcall Rva0078F080New( void *argument )
 {
 	return new Rva00792070VptrCtor( argument );
 }

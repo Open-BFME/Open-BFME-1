@@ -2,7 +2,13 @@
 
 // Open-BFME5: DefectorSpecialPowerModuleData ctor.
 
-class ModuleDataBase_DefectorSpecialPowerModuleData
+class SpecialPowerModuleData
+{
+public:
+	virtual ~SpecialPowerModuleData(); // retail 0x00258730
+};
+
+class ModuleDataBase_DefectorSpecialPowerModuleData : public SpecialPowerModuleData
 {
 public:
 	ModuleDataBase_DefectorSpecialPowerModuleData();
@@ -10,7 +16,6 @@ public:
 // matched gen-thunk that pin_consistency routes to the base constructor body the
 // retail call encodes, so bind it there.
 #pragma comment(linker, "/alternatename:??0ModuleDataBase_DefectorSpecialPowerModuleData@@QAE@XZ=?j_00015c44@@YAXXZ")
-	virtual ~ModuleDataBase_DefectorSpecialPowerModuleData();
 private:
 	unsigned char m_base[524];
 };
@@ -20,7 +25,7 @@ class DefectorSpecialPowerModuleData : public ModuleDataBase_DefectorSpecialPowe
 {
 public:
 	DefectorSpecialPowerModuleData();
-	virtual ~DefectorSpecialPowerModuleData();
+	// Implicit destructor 0x0025A170: a jump to the base destructor 0x00258730.
 private:
 	unsigned int m_field;
 };
