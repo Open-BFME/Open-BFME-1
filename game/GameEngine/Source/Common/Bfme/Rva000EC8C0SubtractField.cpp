@@ -1,19 +1,22 @@
 // cl: /DNDEBUG /MD /EHsc
 
-// Retail 0x000EC8C0 is an unnamed field helper: subtract the dword at +0x1D0
-// from the dword at +0x1C8 and store the result back at +0x1C8.  The owner is
-// intentionally left address-derived because the bytes provide no identity.
-struct Rva000EC8C0SubtractField
+// Retail 0x000EC8C0 is TeamPrototype::decreaseAIPriorityForFailure: the
+// doTeamDecreasePriority caller at 0x002F3A60 reaches it through the ILT thunk
+// at 0x0003DDBB and then prints "priority decreased to %d for failure" from
+// the field at +0x1C8.  Only the two fields the body touches are modelled.
+class TeamPrototype
 {
-	unsigned char m_unmodelled_000[0x1C8];
-	int m_value;
-	unsigned char m_unmodelled_1CC[4];
-	int m_subtrahend;
+public:
+	void decreaseAIPriorityForFailure() const;
 
-	void subtractField();
+private:
+	unsigned char m_unmodelled_000[0x1C8];
+	mutable int m_productionPriority;
+	unsigned char m_unmodelled_1CC[4];
+	int m_productionPriorityFailureDecrease;
 };
 
-void Rva000EC8C0SubtractField::subtractField()
+void TeamPrototype::decreaseAIPriorityForFailure() const
 {
-	m_value -= m_subtrahend;
+	m_productionPriority -= m_productionPriorityFailureDecrease;
 }

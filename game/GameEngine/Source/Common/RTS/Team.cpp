@@ -1106,10 +1106,6 @@ void TeamPrototype::increaseAIPriorityForSuccess(void) const
 
 // ------------------------------------------------------------------------
 // Make a team more likely to be selected by the ai for building due to success.
-// ?decreaseAIPriorityForFailure@TeamPrototype@@QBEXXZ: retail body 0xec8c0 lives in game/GameEngine/Source/Common/Bfme/Rva000EC8C0SubtractField.cpp;
-// the Zero Hour body here was a second strong definition.
-#pragma comment(linker, "/alternatename:?decreaseAIPriorityForFailure@TeamPrototype@@QBEXXZ=?subtractField@Rva000EC8C0SubtractField@@QAEXXZ")
-
 // ------------------------------------------------------------------------
 // ?countBuildings@TeamPrototype@@QAEHXZ
 Int TeamPrototype::countBuildings(void)
