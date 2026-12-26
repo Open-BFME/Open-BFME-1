@@ -25750,5 +25750,15 @@
   "after_sha256": "b6bd53b6883debfc4a1046e909799cc4516dad3326675a6c60657148ccdb21f0",
   "evidence": "targets/game/reverse/identity_evidence/000fc6e0-matrix3d-default-ctor.md",
   "reason": "ILT 0x44D28 contradicts the Matrix3D constructor at 0xC8DD0. Three 48-byte array walks and ILT 0x458EF establish the constructor at 0xFC6E0. The independent three-byte self return at 0xC8DD0 has no supported class name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x0015ab50.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/AI/AIGroupPrepFollow.cpp",
+  "old_name": "rotateIntoFrame",
+  "new_name": "Rva0015A2D0Rotate",
+  "before_sha256": "e27f3e8c613d7eb4e46347c45a93174cce213477240e2642936690c7c39d28cb",
+  "after_sha256": "279a95aab797f8b9e9819193622981a5f9b8547d5dce4adf73eaff0dce82713a",
+  "evidence": "targets/game/reverse/identity_evidence/0015ab50-rotate-into-frame.md",
+  "reason": "The attempt's static helper is the matched ledger row 0x0015A2D0, so the definition takes the recorded name. The descriptive name stays on the inline wrapper that both call sites use."
  }
 ]
