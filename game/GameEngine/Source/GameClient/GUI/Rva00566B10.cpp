@@ -41,10 +41,7 @@ public:
 	~AsciiString() {}
 	AsciiString &operator=( const char *text );
 	using StringBase<char>::set;
-	void concat( const char *text, int length )
-	{
-		StringBase<char>::concat( text, length );
-	}
+	void concat( const char *text, int length );
 	const char *str() const
 	{
 		return m_data ? m_data->m_text : "";

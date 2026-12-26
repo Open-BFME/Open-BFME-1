@@ -72,7 +72,7 @@ public:
 	}
 
 	void concat(char c) { StringBase<char>::concat(&c, 1); }
-	void concat(const char *s, int len) { StringBase<char>::concat(s, len); }
+	void concat(const char *s, int len);
 
 	friend bool operator<(const AsciiString &left, const AsciiString &right);
 };

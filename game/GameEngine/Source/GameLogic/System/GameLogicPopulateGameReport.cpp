@@ -65,10 +65,7 @@ public:
 		return m_data ? m_data->m_length : 0;
 	}
 
-	void concat( const char *text, Int length )
-	{
-		StringBase<char>::concat( text, length );
-	}
+	void concat( const char *text, Int length );
 
 	void set( const AsciiString &other )
 	{

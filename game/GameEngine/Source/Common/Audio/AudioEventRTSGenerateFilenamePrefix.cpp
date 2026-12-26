@@ -55,10 +55,7 @@ public:
 		StringBase<char>::concat(*(const StringBase<char> *)&other);
 	}
 
-	void concat(const char *text, Int length)
-	{
-		StringBase<char>::concat(text, length);
-	}
+	void concat(const char *text, Int length);
 
 	Header *getData() const { return m_data; }
 

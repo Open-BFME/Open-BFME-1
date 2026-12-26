@@ -154,7 +154,7 @@ public:
 	AsciiString( const AsciiString &other ) : m_data( other.m_data ) {}
 	~AsciiString() {}
 
-	void concat( const char *text, int length ) { m_data.concat( text, length ); }
+	void concat( const char *text, int length );
 	const char *str() const { return m_data.str(); }
 
 	StringBase<char> m_data;

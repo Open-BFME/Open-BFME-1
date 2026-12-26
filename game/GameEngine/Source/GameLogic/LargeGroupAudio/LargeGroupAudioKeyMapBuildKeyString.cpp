@@ -53,10 +53,7 @@ public:
 	{
 		StringBase<char>::concat(source.str(), source.getLength());
 	}
-	void concat(const char *source, int length)
-	{
-		StringBase<char>::concat(source, length);
-	}
+	void concat(const char *source, int length);
 };
 
 namespace _STL

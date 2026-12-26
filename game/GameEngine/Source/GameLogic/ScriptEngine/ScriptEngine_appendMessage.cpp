@@ -107,10 +107,7 @@ public:
 		return *this;
 	}
 
-	void concat(const char *text, Int length)
-	{
-		StringBase<char>::concat(text, length);
-	}
+	void concat(const char *text, Int length);
 
 	void concat(char c)
 	{

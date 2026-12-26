@@ -64,10 +64,7 @@ public:
 		((StringBase<char> *)this)->releaseBuffer();
 	}
 
-	void concat(const char *text, int length)
-	{
-		((StringBase<char> *)this)->concat(text, length);
-	}
+	void concat(const char *text, int length);
 
 	void concat(const AsciiString &source)
 	{

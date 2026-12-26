@@ -54,10 +54,7 @@ public:
 		return ((const StringBase<char> *)this)->endsWith(text);
 	}
 
-	void concat(const char *text, int length)
-	{
-		((StringBase<char> *)this)->concat(text, length);
-	}
+	void concat(const char *text, int length);
 
 	void concat(const char *text)
 	{

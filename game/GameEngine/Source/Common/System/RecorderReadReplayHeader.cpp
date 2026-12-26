@@ -68,10 +68,7 @@ public:
 		return m_data ? &m_data->data[0] : g_bfmeEmptyAscii;
 	}
 
-	void concat(const char *text, int length)
-	{
-		((StringBase<char> *)this)->concat(text, length);
-	}
+	void concat(const char *text, int length);
 
 	void concat(const char *text)
 	{

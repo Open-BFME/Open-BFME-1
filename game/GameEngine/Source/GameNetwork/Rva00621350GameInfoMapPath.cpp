@@ -51,10 +51,7 @@ public:
 	{
 		return StringBase<char>::nextToken(out, delimiters);
 	}
-	void concat(const char *text, int length)
-	{
-		StringBase<char>::concat(text, length);
-	}
+	void concat(const char *text, int length);
 	void concat(char source)
 	{
 		StringBase<char>::concat(&source, 1);

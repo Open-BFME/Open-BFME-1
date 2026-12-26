@@ -35,10 +35,7 @@ public:
 	AsciiString(const AsciiString &other) : StringBase<char>(other) {}
 	~AsciiString() {}
 
-	void concat(const char *text, Int length)
-	{
-		StringBase<char>::concat(text, length);
-	}
+	void concat(const char *text, Int length);
 	void concat(char c) { concat(&c, 1); }
 
 	const char *str(void) const

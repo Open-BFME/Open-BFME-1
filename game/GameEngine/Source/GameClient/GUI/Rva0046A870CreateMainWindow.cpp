@@ -55,10 +55,7 @@ public:
 	AsciiString() : StringBase<char>() {}
 	AsciiString( const AsciiString &other ) : StringBase<char>( other ) {}
 	~AsciiString() { ((BFMERetailAsciiString *)this)->releaseBuffer(); }
-	void concat( const char *text, int length )
-	{
-		((StringBase<char> *)this)->concat( text, length );
-	}
+	void concat( const char *text, int length );
 	const char *str() const
 	{
 		return m_data ? (const char *)((const char *)m_data + 8) : g_bfmeEmptyAE;
