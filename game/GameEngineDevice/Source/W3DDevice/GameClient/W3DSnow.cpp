@@ -109,8 +109,6 @@ public:
 	unsigned char m_supportPointSprites;
 };
 
-extern BfmeSnowDeviceCaps *g_bfmeCaps1340578;
-
 class BfmeSnowDevice
 {
 public:
@@ -227,7 +225,7 @@ Bool W3DSnowManager::ReAcquireResources(void)
 	setting = walkSnowOverride(base);
 	register const BfmeSnowOverride *current = base;
 	if (setting->m_usePointSprites != 0 &&
-		g_bfmeCaps1340578->m_supportPointSprites != 0)
+		reinterpret_cast<const BfmeSnowDeviceCaps *>(DX8Wrapper::Get_Current_Caps())->m_supportPointSprites != 0)
 	{
 		BfmeSnowDevice *device = reinterpret_cast<BfmeSnowDevice *>(DX8Wrapper::_Get_D3D_Device8());
 		if (layout->m_vertexBufferD3D == 0)

@@ -72,10 +72,6 @@ struct BfmeVertexMaterialCaps
 	unsigned int vendor_id;
 };
 
-// retail VA 0x01340578, the shared device caps pointer, under the name
-// W3DSnow.cpp already uses for this global.
-extern BfmeVertexMaterialCaps *g_bfmeCaps1340578;
-
 VertexMaterialClass* VertexMaterialClass::Presets[VertexMaterialClass::PRESET_COUNT];
 
 #ifdef DYN_MAT8
@@ -997,7 +993,7 @@ void VertexMaterialClass::Apply(void) const
 		}
 	}
 
-	BfmeVertexMaterialCaps *caps = g_bfmeCaps1340578;
+	const BfmeVertexMaterialCaps *caps = reinterpret_cast<const BfmeVertexMaterialCaps *>(DX8Wrapper::Get_Current_Caps());
 	if (caps && caps->vendor_id == 2 &&
 		(caps->device_id == 0x5144 ||
 		 (caps->device_id >= 0x5157 && caps->device_id <= 0x515a))) {
