@@ -394,6 +394,20 @@ IgnoreList GameSpyInfo::returnIgnoreList( void )
  return m_ignoreList;
 }
 
+// Retail's _Construct for this pair (76 B at 0x000A9EA0) is reached through the
+// ILT at 0x0001C67A that symbols.csv pins this name to; the byte-true body is
+// matched in game/gen_small/tgrid_101.cpp under its placeholder row. This TU's
+// asciistringsetoutofline AsciiString view inlines the refcount copy and emits
+// a different 34-byte shape under the same name, and this TU sits first in link
+// order among the definers, so the link kept the wrong copy. Declare the
+// specialization without a body so this TU emits no copy; the name still
+// resolves to the retail-shape copies the other map<Int, AsciiString> TUs emit.
+namespace _STL {
+template <>
+void _Construct<pair<const Int, AsciiString>, pair<const Int, AsciiString> >(
+	pair<const Int, AsciiString> *, const pair<const Int, AsciiString> &);
+}
+
 void GameSpyInfo::addToSavedIgnoreList( Int profileID, AsciiString nick)
 {
 	m_savedIgnoreMap[profileID] = nick;
