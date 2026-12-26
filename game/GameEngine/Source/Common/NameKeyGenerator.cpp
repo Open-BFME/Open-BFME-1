@@ -41,13 +41,8 @@ AsciiString AsciiString::TheEmptyString;
 // Body in game/masm_dumps/NameKeyGenerator_ctor.asm (exact 120B retail SEH ctor @ 0x90380).
 
 //------------------------------------------------------------------------------------------------- 
-NameKeyGenerator::~NameKeyGenerator()
-{
-	
-	// free all system data
-	freeSockets();
-
-}  // end ~NameKeyGenerator
+// ??1NameKeyGenerator@@UAE@XZ (0x0008FE00) is matched in NameKeyGenerator_ctor.cpp,
+// beside the constructor that stores the same vtable.
 
 //------------------------------------------------------------------------------------------------- 
 void NameKeyGenerator::init()
@@ -83,7 +78,9 @@ void NameKeyGenerator::freeSockets()
 	}
 
 	// BFME-only: also drop the reverse key->Bucket index (see shim header).
-	keyToBucketMap().clear();
+	// Retail keys the index by unsigned int with the default hasher; the shim header
+	// still spells NameKeyType (identity_evidence/0107f984-namekeygenerator.md).
+	reinterpret_cast<std::hash_map<UnsignedInt, Bucket *> &>(keyToBucketMap()).clear();
 
 }  // end freeSockets
 
