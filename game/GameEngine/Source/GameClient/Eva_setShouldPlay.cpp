@@ -36,6 +36,14 @@ struct EvaCheck
 	Bool trigger(const EvaCheckInfo *info, const Coord3D *pos);
 };
 
+// The live table's own size(), retail 0x009F44E0 (EvaUpdate.cpp). The plain
+// vector<EvaCheck>::size() COMDAT belongs to units with another element stride.
+class EvaCheckVec : public _STL::vector<EvaCheck>
+{
+public:
+	int size() const { return _M_finish - _M_start; }
+};
+
 class Eva
 {
 public:
@@ -45,7 +53,7 @@ private:
 	unsigned char m_head[0xC];
 	_STL::vector<EvaCheckInfo> m_checkInfos;
 	unsigned char m_mid[0x4C - 0x18];
-	_STL::vector<EvaCheck> m_checks;
+	EvaCheckVec m_checks;
 };
 
 Bool Eva::setShouldPlay(EvaMessage messageToPlay, const Coord3D *pos)
