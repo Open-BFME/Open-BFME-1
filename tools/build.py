@@ -1358,9 +1358,6 @@ def _cmd_fingerprint(command, env):
                 target = None
             mappings.append((drive.name, target))
         payload.append(mappings)
-    import marker_reencode
-    if marker_reencode.applies(_host_path(command[-1]) or command[-1]):
-        payload.append(marker_reencode.fingerprint())
     return hashlib.md5(json.dumps(payload).encode()).hexdigest()
 
 
@@ -1941,22 +1938,6 @@ def try_compile_source(source, output, *, input_proof=None):
     message, and a raised SystemExit is how wine-not-found still fails loud.
     """
     output.parent.mkdir(parents=True, exist_ok=True)
-    import marker_reencode
-    if not marker_reencode.applies(source):
-        return _try_compile_source(source, output, input_proof)
-
-    # Readers of a shared object must never see the intermediate VC7.1 bytes.
-    # Serialize writers of this object and its receipt, including retries.
-    with output.with_suffix(output.suffix + ".lock").open("a+b") as handle:
-        lock(handle, exclusive=True)
-        try:
-            with tempfile.TemporaryDirectory(dir=output.parent) as stage:
-                return _try_compile_source(source, output, input_proof, Path(stage) / "marker.obj")
-        finally:
-            unlock(handle)
-
-
-def _try_compile_source(source, output, input_proof, staged_output=None):
     _deps_sidecar(output).unlink(missing_ok=True)
     command, env = compiler_command(source, output)
     is_cl = source.suffix.lower() != ".asm"
@@ -1969,21 +1950,12 @@ def _try_compile_source(source, output, input_proof, staged_output=None):
     code = 1
     for attempt in range(3):
         before = input_proof.before(source, output, command, env) if input_proof else None
-        invocation = command + (["-showIncludes"] if is_cl else [])
-        if staged_output is not None:
-            # Keep the canonical destination in the cache key and input proof.
-            slot = invocation.index("-Fo" + output.relative_to(ROOT).as_posix())
-            invocation[slot] = "-Fo" + staged_output.relative_to(ROOT).as_posix()
-        result = run_compiler(invocation, env)
+        result = run_compiler(command + (["-showIncludes"] if is_cl else []), env)
         stdout = result.stdout or ""
         filtered = "\n".join(l for l in stdout.splitlines()
                              if not l.startswith("Note: including file:"))
         code = result.returncode
         if code == 0:
-            if staged_output is not None:
-                import marker_reencode
-                marker_reencode.reencode_object(staged_output)
-                staged_output.replace(output)
             _write_deps_sidecar(source, output, fingerprint, stdout, is_cl,
                                 command, env, inventory_before, retry_dirs)
             if input_proof:

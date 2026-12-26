@@ -26030,15 +26030,5 @@
   "after_sha256": "2ffd2451131417a5aa9feebe82e9982f0cf76887e0d714a760011cb33c5107d9",
   "evidence": "targets/game/reverse/identity_evidence/aptpalantir-tables-01127A34.md",
   "reason": "The constructor unit's class spelling gave retail 0x01127A34 a second, unowned table name. The tables are recorded under the destructor unit's spelling Rva0079D1D0AptPalantir, which the constructor unit now shares; row names keep AptPalantir through object-symbol. ilt_oracle contradicts the AptPalantir decorated names on these bodies, so the source spelling is not a lost identity."
- },
- {
-  "old_path": "targets/game/reverse/attempts/0x0054bf00.cpp",
-  "new_path": "game/GameEngine/Source/Common/BigObfFallbacks.cpp",
-  "old_name": "FallbackFrame",
-  "new_name": "Rva00061710Functor",
-  "before_sha256": "2e17a24b9868fe39dd8ba3fdbbeae4073caabd0f98d50dc3c400a6a07b297263",
-  "after_sha256": "d1179585cadd0f668bede099176502b4cffa92a919674eb8b7ebcef621cfe6b2",
-  "evidence": "targets/game/reverse/identity_evidence/bigobf-marker-reencoding.md",
-  "reason": "Not a rename. FallbackFrame modelled the stack frame of the old inline-assembly attempt; the C++ body has no such type. The functor it is paired with is unrelated."
  }
 ]
