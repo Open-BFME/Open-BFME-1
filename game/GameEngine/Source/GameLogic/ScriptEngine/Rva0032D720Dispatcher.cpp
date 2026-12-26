@@ -32,7 +32,6 @@ protected:
     // 00324600: ScriptConditionsTeamCompare.cpp
     bool evaluateTeamCountCompare(class Parameter *,class Parameter *,class Parameter *);
     // 00327560: ScriptConditionsNamedUnit.cpp
-    bool evaluateNamedUnitRankLevel(class Parameter *,class Parameter *);
     // 00322300: ScriptConditions.cpp
     bool evaluateNamedUnitDestroyed(class Parameter *);
     // 00322390: ScriptConditions.cpp
@@ -84,7 +83,6 @@ protected:
     // 00328680: ScriptConditionsPlayerHasNOrFewerBases.cpp
     bool evaluatePlayerHasNOrFewerBases(class Parameter *,class Parameter *);
     // 0032B390: ScriptConditionsNamedUnit.cpp
-    bool evaluateNamedReachedWaypointsEnd(class Parameter *,class Parameter *);
     // 0032B520: ScriptConditions_evaluateTeamReachedWaypointsEnd.cpp
     bool evaluateTeamReachedWaypointsEnd(class Parameter *,class Parameter *);
     // 0032B730: ScriptConditionsEvaluateNamedSelected.cpp
@@ -403,8 +401,10 @@ extern void j_000287bd(void);
 extern void d_00329e00(void);
 // ILT 0004463E -> body 0032CDB0; existing game/gen_small/thunks_032.cpp.
 extern void j_0004463e(void);
-// ILT 00006537 -> body 0032C680; existing game/gen_asm/d_0032b730.asm.
-extern void d_0032c680(void);
+// Retail entries for ScriptConditionsNamedUnit.cpp and ScriptConditionsRva0032C680.cpp.
+extern void j_00021a53(void); // evaluateNamedReachedWaypointsEnd, 0032B390
+extern void j_00044dc3(void); // evaluateNamedUnitRankLevel, 00327560
+extern void j_00006537(void); // condition 176, 0032C680
 // ILT 0002B661 -> body 0032C7F0 (ScriptConditions::rva0032C7F0).
 extern void j_0002b661(void);
 // ILT 0002769C -> body 0032C990; existing game/gen_small/thunks_018.cpp.
@@ -838,7 +838,7 @@ private:
     {
         typedef bool (Rva0032D720::*Function)(Parameter*, Parameter*, Parameter*);
         union { void (*raw)(void); Function member; } fn;
-        fn.raw = d_0032c680;
+        fn.raw = j_00006537;
         return (this->*fn.member)(a0, a1, a2);
     }
     __forceinline bool rva0032C7F0(Parameter* a0, Parameter* a1, Parameter* a2)
@@ -881,7 +881,12 @@ bool Rva0032D720::evaluate(Condition* c)
     case 170:
         return evaluateTeamCountCompare(c->getParameter(0), c->getParameter(1), c->getParameter(2));
     case 172:
-        return evaluateNamedUnitRankLevel(c->getParameter(0), c->getParameter(1));
+    {
+        typedef bool (Rva0032D720::*Function)(Parameter *, Parameter *);
+        union { void (*raw)(); Function member; } fn;
+        fn.raw = j_00044dc3;
+        return (this->*fn.member)(c->getParameter(0), c->getParameter(1));
+    }
     case 15:
         return evaluateNamedUnitDestroyed(c->getParameter(0));
     case 56:
@@ -954,7 +959,12 @@ bool Rva0032D720::evaluate(Condition* c)
     case 47:
         return !rva00322880(c->getParameter(0));
     case 34:
-        return evaluateNamedReachedWaypointsEnd(c->getParameter(0), c->getParameter(1));
+    {
+        typedef bool (Rva0032D720::*Function)(Parameter *, Parameter *);
+        union { void (*raw)(); Function member; } fn;
+        fn.raw = j_00021a53;
+        return (this->*fn.member)(c->getParameter(0), c->getParameter(1));
+    }
     case 35:
         return evaluateTeamReachedWaypointsEnd(c->getParameter(0), c->getParameter(1));
     case 37:
