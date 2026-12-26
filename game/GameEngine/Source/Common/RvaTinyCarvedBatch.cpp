@@ -390,9 +390,3 @@ Rva0016B920Owner *Rva0016B920Owner::self()
 {
 	return this;
 }
-
-// ?Rva0016C980Zero@@YAHXZ
-int Rva0016C980Zero()
-{
-	return 0;
-}
