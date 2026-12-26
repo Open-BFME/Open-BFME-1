@@ -2040,8 +2040,6 @@ functions	0x0020B4C0	?getClosestSlave@SpawnBehavior@@UAEPAVObject@@PBUCoord3D@@@
 functions	0x0020B6B0	?getCanAnySlavesUseWeaponAgainstTarget@SpawnBehavior@@UAE?AW4CanAttackResult@@W4AbleToAttackType@@PBVObject@@PBUCoord3D@@W4CommandSourceType@@@Z
 functions	0x0020BED0	?xferListInt@@YAPAVXfer@@PAV1@PAV?$list@HV?$allocator@H@_STL@@@_STL@@@Z
 functions	0x0020C020	??_GSpawnBehavior@@UAEPAXI@Z
-functions	0x0020CC10	?getLastHeard@LANGameInfo@@QAEIXZ
-functions	0x0020CC20	?setLastHeard@LANGameInfo@@QAEXI@Z
 functions	0x0020D260	_SpawnUnitBehaviorFieldParse
 functions	0x0020D5C0	??0BunkerBusterBehavior@@QAE@PAVThing@@PBVModuleData@@@Z
 functions	0x0020D5C0	??0CheckpointUpdate@@QAE@PAVThing@@PBVModuleData@@@Z
@@ -2173,7 +2171,6 @@ functions	0x0022FEE0	?capacity@?$vector@VProductionPrerequisite@@V?$allocator@VP
 functions	0x00230800	?setBuildSubTask@DozerAIUpdate@@UAEXW4DozerBuildSubTask@@@Z
 functions	0x00231A00	?_M_insert_overflow@?$vector@UFlightDeckInfo@FlightDeckBehavior@@V?$allocator@UFlightDeckInfo@FlightDeckBehavior@@@_STL@@@_STL@@IAEXPAUFlightDeckInfo@FlightDeckBehavior@@ABU34@ABU__false_type@2@I_N@Z
 functions	0x00231BE0	?push_back@?$vector@UFlightDeckInfo@FlightDeckBehavior@@V?$allocator@UFlightDeckInfo@FlightDeckBehavior@@@_STL@@@_STL@@QAEXABUFlightDeckInfo@FlightDeckBehavior@@@Z
-functions	0x00232090	?getNext@LANGameInfo@@QAEPAV1@XZ
 functions	0x00232170	?winGetInputFunc@GameWindow@@QAEP6A?AW4WindowMsgHandledType@@PAV1@III@ZXZ
 functions	0x00233490	??$_Construct@UDetonatorInfo@MinefieldBehavior@@U12@@_STL@@YAXPAUDetonatorInfo@MinefieldBehavior@@ABU12@@Z
 functions	0x00233490	??$_Construct@UEvaCheck@@U1@@_STL@@YAXPAUEvaCheck@@ABU1@@Z
@@ -2253,7 +2250,6 @@ functions	0x0025B8E0	?doSpecialPowerAtObject@ElvenWoodSpecialPower@@UAEXPAVObjec
 functions	0x0025CAA0	?doSpecialPowerAtLocation@ElvenWoodSpecialPowerInterface@@QAEXPAVSpecialPowerLocation@@PAVSpecialPowerCommandOptions@@@Z
 functions	0x0025D830	?doSpecialPowerAtObject@FreezingRainSpecialPower@@UAEXPAVObject@@I@Z
 functions	0x0025E010	?checkTarget@SpecialAbilityUpdate@@QAE_NPAVObject@@@Z
-functions	0x0025E790	?setNext@LANGameInfo@@QAEXPAV1@@Z
 functions	0x0025FE70	??_GLevelGrantSpecialPower@@MAEPAXI@Z
 functions	0x002608E0	??$swap@V?$TPoint2D@H@@@@YAXAAV?$TPoint2D@H@@0@Z
 functions	0x00260A40	??$__copy_backward@PAU?$pair@W4ObjectID@@I@_STL@@PAU12@H@_STL@@YAPAU?$pair@W4ObjectID@@I@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
@@ -2907,7 +2903,6 @@ functions	0x00336560	?isSystemForever@ParticleSystem@@QBE_NXZ
 functions	0x00336570	?getParticleCount@ParticleSystemManager@@QBEIXZ
 functions	0x003365A0	?hide@Radar@@QAEX_N@Z
 functions	0x003365F0	?setNextAction@ScriptAction@@QAEXPAV1@@Z
-functions	0x00336610	?setWindowed@Display@@UAEX_N@Z
 functions	0x00336640	?setHeight@GameLogic@@QAEXM@Z
 functions	0x003367B0	??0ShellGameLoadScreen@@QAE@XZ
 functions	0x00336D90	?xfer@SequentialScript@@UAEXPAVXfer@@@Z
@@ -3144,7 +3139,6 @@ functions	0x003A0AB0	??_GRankInfo@@MAEPAXI@Z
 functions	0x003A0AE0	??1RankInfo@@MAE@XZ
 functions	0x003A0F60	?fmod@@YAMMM@Z
 functions	0x003A0F80	_fmodf
-functions	0x003A3CB0	?setActive@Script@@QAEX_N@Z
 functions	0x003A3D50	?getBuildVariations@ThingTemplate@@QBEABV?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@XZ
 functions	0x003A64E0	??_GPrereqUnitRec@ProductionPrerequisite@@QAEPAXI@Z
 functions	0x003A6FC0	??_GApplyRandomForceNugget@@MAEPAXI@Z
@@ -4458,10 +4452,6 @@ functions	0x00683D80	?getOutgoingPacketsPerSecond@Transport@@QAEMXZ
 functions	0x00683F00	?getUnknownBytesPerSecond@Transport@@QAEMXZ
 functions	0x00684080	?getUnknownPacketsPerSecond@Transport@@QAEMXZ
 functions	0x00684200	?init@Transport@@QAE_NPBUTransportAddress@@@Z
-functions	0x00684BE0	?getIniCRC@GameSpyStagingRoom@@QBEIXZ
-functions	0x00684BF0	?setIniCRC@GameSpyStagingRoom@@QAEXI@Z
-functions	0x00684C00	?getExeCRC@GameSpyStagingRoom@@QBEIXZ
-functions	0x00684C10	?setExeCRC@GameSpyStagingRoom@@QAEXI@Z
 functions	0x00684CF0	?sendMessage@LANAPI@@IAEXPAULANMessage@@I@Z
 functions	0x00685290	?removePlayer@LANAPI@@IAEXPAVLANPlayer@@@Z
 functions	0x006852E0	?AmIHost@LANAPI@@UAEHXZ

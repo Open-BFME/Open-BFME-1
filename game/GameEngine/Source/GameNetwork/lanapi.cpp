@@ -4,6 +4,8 @@
 // These copies are not the retail bodies; keep them off the retail names.
 #define getPlayerLastHeard getPlayerLastHeard_LocalView
 #define getPlayerName getPlayerName_LocalView
+#define getLastHeard getLastHeard_LocalView
+#define setNext setNext_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
 **	Command & Conquer Generals Zero Hour(tm)

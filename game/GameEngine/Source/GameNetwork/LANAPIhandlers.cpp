@@ -33,6 +33,8 @@
 // Description: LAN callback handlers
 ///////////////////////////////////////////////////////////////////////////////////////
 
+// The Zero Hour layout puts this field at another offset than retail; keep the copy off the retail name.
+#define getNext getNext_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/CRC.h"

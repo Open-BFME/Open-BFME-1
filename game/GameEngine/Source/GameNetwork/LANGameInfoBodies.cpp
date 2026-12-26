@@ -259,6 +259,10 @@ public:
 	UnsignedInt getPlayerLastHeard(Int who);
 	void setPlayerLastHeard(Int who, UnsignedInt lastHeard);
 	void setSlot(Int slotNum, LANGameSlot slotInfo);
+	UnsignedInt getLastHeard(void) { return m_lastHeard; }		// 0x00684BE0
+	void setLastHeard(UnsignedInt lastHeard) { m_lastHeard = lastHeard; }	// 0x00684BF0
+	LANGameInfo *getNext(void) { return m_next; }			// 0x00684C00
+	void setNext(LANGameInfo *next) { m_next = next; }		// 0x00684C10
 
 private:
 	LANGameSlot m_LANSlot[MAX_SLOTS];		// this+0x58, stride 0x68
@@ -268,6 +272,16 @@ private:
 	Bool m_isDirectConnect;				// this+0x3a4
 };
 
+
+// Retail keeps a body for each LANGameInfo inline; taking their addresses emits them.
+// ?forceLANGameInfoAccessors@@YAXXZ absent-from-retail
+void forceLANGameInfoAccessors(void)
+{
+	UnsignedInt (LANGameInfo::*volatile getLastHeard)(void) = &LANGameInfo::getLastHeard;
+	void (LANGameInfo::*volatile setLastHeard)(UnsignedInt) = &LANGameInfo::setLastHeard;
+	LANGameInfo *(LANGameInfo::*volatile getNext)(void) = &LANGameInfo::getNext;
+	void (LANGameInfo::*volatile setNext)(LANGameInfo *) = &LANGameInfo::setNext;
+}
 
 LANGameInfo::LANGameInfo()
 	: m_next(0), m_lastHeard(0), m_isDirectConnect(false)

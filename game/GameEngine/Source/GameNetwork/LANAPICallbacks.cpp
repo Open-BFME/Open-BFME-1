@@ -34,6 +34,8 @@
 // Author: Chris Huybregts, October 2001
 // Description: LAN API Callbacks
 ///////////////////////////////////////////////////////////////////////////////////////
+// The Zero Hour layout puts this field at another offset than retail; keep the copy off the retail name.
+#define setLastHeard setLastHeard_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "strtok_r.h"

@@ -42498,7 +42498,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?dup_0040d8e0@@YAXXZ,,0x0040D8E0,20,game/GameEngine/Source/GameLogic/Map/TerrainLogic.cpp,matched,gen-alias;object-symbol=?zero@Region3D@@QAEXXZ;C++ alias
 ?dup_0040f510@@YAXXZ,,0x0040F510,1,game/GameEngine/Source/Common/RvaShard0TinyNoops20.cpp,matched,address-derived anonymous one-byte carved return
 ?dup_0040f540@@YAXXZ,,0x0040F540,10,game/GameEngine/Source/Common/Audio/AudioEventRTS.cpp,matched,gen-alias;object-symbol=?setHandleToKill@AudioEventRTS@@QAEXI@Z;C++ alias
-?dup_0040f560@@YAXXZ,,0x0040F560,10,game/GameEngine/Source/GameClient/Display.cpp,matched,gen-alias;object-symbol=?setWindowed@Display@@UAEX_N@Z;C++ alias
+?setWindowed@Display@@UAEX_N@Z,,0x0040F560,10,game/GameEngine/Source/GameClient/Display.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?dup_0040f630@@YAXXZ,,0x0040F630,13,game/Libraries/Source/WWVegas/WW3D2/streak.cpp,matched,gen-alias;object-symbol=?Set_Merge_Abort_Factor@StreakLineClass@@QAEXM@Z;C++ alias
 ?dup_0040f640@@YAXXZ,,0x0040F640,24,game/GameEngine/Source/Common/Rva0040F640VectorStore.cpp,matched,object-symbol=?set@Rva0040F640Body@@QAEXABURva0040F640Vector@@@Z;carved address-derived body;three-float store
 ?dup_00410020@@YAXXZ,,0x00410020,10,game/GameEngine/Source/Common/Audio/AudioEventRTS.cpp,matched,gen-alias;object-symbol=?setAudioEventInfo@AudioEventRTS@@QBEXPBUAudioEventInfo@@@Z;C++ alias
@@ -45091,7 +45091,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?dup_0060b040@@YAXXZ,,0x0060B040,59,game/GameEngine/Source/GameLogic/Object/Update/BannerCarrierUpdateModuleDataDestructors.cpp,matched,gen-alias;object-symbol=?erase@?$vector@PAVBannerCarrierObjectName@@V?$allocator@PAVBannerCarrierObjectName@@@_STL@@@_STL@@QAEPAPAVBannerCarrierObjectName@@PAPAV3@0@Z;C++ alias
 ?dup_0060b190@@YAXXZ,,0x0060B190,42,game/GameEngine/Source/GameLogic/Object/Update/BannerCarrierUpdateModuleDataDestructors.cpp,matched,gen-alias;object-symbol=?clear@?$vector@PAVBannerCarrierObjectName@@V?$allocator@PAVBannerCarrierObjectName@@@_STL@@@_STL@@QAEXXZ;C++ alias
 ?dup_0060c580@@YAXXZ,,0x0060C580,12,game/GameEngine/Source/Common/INI/INILineBuffer.cpp,matched,gen-alias;object-symbol=??A?$vector@UINILine@@V?$allocator@UINILine@@@_STL@@@_STL@@QBEABUINILine@@I@Z;C++ alias
-?dup_0060d2b0@@YAXXZ,,0x0060D2B0,10,game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp,matched,gen-alias;object-symbol=?setActive@Script@@QAEX_N@Z;C++ alias
+?set@Rva0060D2B0ByteField@@QAEX_N@Z,,0x0060D2B0,10,game/GameEngine/Source/Common/Rva001E0C10TinyBodies.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?dup_0060d2e0@@YAXXZ,,0x0060D2E0,7,game/GameEngine/Source/Common/RvaA2180Offset144Getter.cpp,matched,gen-alias;object-symbol=?get_value@RvaA2180Offset144Getter@@QAEIXZ;C++ alias
 ?dup_0060d4f0@@YAXXZ,,0x0060D4F0,1,game/GameEngine/Source/Common/RvaShard0TinyNoops18.cpp,matched,address-derived anonymous one-byte carved return
 ?dup_0060d5a0@@YAXXZ,,0x0060D5A0,5,game/GameEngine/Source/Common/Audio/GameAudio.cpp,matched,gen-alias;object-symbol=?isCurrentlyPlaying@AudioManager@@UAE_NI@Z;C++ alias
@@ -55199,7 +55199,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?getEventFX@LifeEventModuleInfo@FXParticleSystem@@QAEPBVFXList@@XZ,0x0003E96E,0x5fc780,62,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,matched,
 ?getEventFX@TerrainCollisionModuleInfo@FXParticleSystem@@QAEPBVFXList@@XZ,0x0002B9A9,0x5fd2b0,62,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,matched,
 ?getEventName@AudioEventRTS@@QBEABVAsciiString@@XZ,,0x00087400,4,game/GameEngine/Source/Common/Audio/GameAudio.cpp,matched,
-?getExeCRC@GameSpyStagingRoom@@QBEIXZ,,0x00684C00,7,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenu.cpp,matched,
+?getNext@LANGameInfo@@QAEPAV1@XZ,,0x00684C00,7,game/GameEngine/Source/GameNetwork/LANGameInfoBodies.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?getExistingBuildFacilityTemplate@ProductionPrerequisite@@QBEPBVThingTemplate@@PBVPlayer@@@Z,,0x000E47F0,125,game/GameEngine/Source/Common/RTS/ProductionPrerequisite.cpp,matched,
 ?getExitPosition@DefaultProductionExitUpdate@@UBE_NAAUCoord3D@@@Z,,0x002CFF10,150,game/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/DefaultProductionExitUpdate_getNaturalRallyPoint.cpp,matched,DefaultProductionExitUpdate exit and natural-rally methods consolidated in one TU
 ?getExitPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z,,0x002CB6A0,128,game/GameEngine/Source/GameLogic/Object/Update/DockUpdate/DockUpdate.cpp,matched,
@@ -55456,7 +55456,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?getIndicatorColor@Object@@QBEIXZ,,0x001BE4F0,42,game/GameEngine/Source/GameLogic/Object/ObjectTeamAndPlayer.cpp,matched,Open-BFME5 override colour at +0x244 else the controlling player colour at +0x1C4
 ?getIndicesNVertices@W3DBridge@@QAEXPAGPAUVertexFormatXYZNDUV1@@PAH2PAV?$RefMultiListIterator@VRenderObjClass@@@@@Z,,0x006D99F0,1095,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DBridgeBuffer.cpp,matched,
 ?getInfoForAudioEvent@AudioManager@@UBEXPBVAudioEventRTS@@@Z,,0x00699FD0,200,game/GameEngine/Source/Common/Audio/AudioManagerGetInfoForAudioEvent.cpp,matched,retail vtable slot +0x118; AudioEventRTS fields +0x8/+0x14; manager mutex +0x95c
-?getIniCRC@GameSpyStagingRoom@@QBEIXZ,,0x00684BE0,7,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenu.cpp,matched,gen-alias;object-symbol=?getIniCRC@GameSpyStagingRoom@@QBEIXZ;C++ alias
+?getLastHeard@LANGameInfo@@QAEIXZ,,0x00684BE0,7,game/GameEngine/Source/GameNetwork/LANGameInfoBodies.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?getInitiateAtTargetSound@SpecialPowerTemplate@@QBEPBVAudioEventRTS@@XZ,,0x002688C0,32,game/GameEngine/Source/Common/RTS/SpecialPowerTemplate_isShortcutPower_Thunk.cpp,matched,Open-BFME5 m_initiateAtTargetSound at +0x94
 ?getInitiateSound@SpecialPowerTemplate@@QBEPBVAudioEventRTS@@XZ,,0x00268890,27,game/GameEngine/Source/Common/RTS/SpecialPowerTemplate_isShortcutPower_Thunk.cpp,matched,Open-BFME5 m_initiateSound at +0x24
 ?getInputEnabled@InGameUI@@QAE_NXZ,,0x00382890,23,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar_onPlayerRankChanged_Thunk.cpp,matched,gen-alias;object-symbol=?getInputEnabled@InGameUI@@QAE_NXZ;C++ alias;ilt-verified=T1-access(efp=1.63e-03)
@@ -55536,7 +55536,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?getLastFrame@BFMENetRequestFrameDataCommandMsg@@QAEIXZ,,0x00674300,4,game/GameEngine/Source/GameNetwork/NetCommandMsg_ctors.cpp,matched,matched request validator 0x006659B0 proves inclusive first/last frame payload
 ?getLastGeneral@SkirmishBattleHonors@@QBE?AVAsciiString@@XZ,,0x0009D9D0,113,game/GameEngine/Source/Common/SkirmishBattleHonorsLoyalGames.cpp,matched,
 ?getLastHealingTimestamp@BodyModule@@UBEIXZ,,0x006CF680,3,game/GameEngine/Source/GameLogic/Object/Body/ActiveBody.cpp,matched,icf-owner=?Get_Sort_Level@RenderObjClass@@UBEHXZ
-?getLastHeard@LANGameInfo@@QAEIXZ,,0x0020CC10,7,game/GameEngine/Source/GameNetwork/lanapi.cpp,matched,gen-alias;object-symbol=?getLastHeard@LANGameInfo@@QAEIXZ;C++ alias
+?get@Rva0020CC10DwordField@@QBEIXZ,,0x0020CC10,7,game/GameEngine/Source/Common/Rva001E0C10TinyBodies.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?getLastLadderAddr@CustomMatchPreferences@@QAE?AVAsciiString@@XZ,,0x000AC1B0,98,game/GameEngine/Source/Common/UserPreferences.cpp,matched,clean C++; preferences map getter returning AsciiString by value; key slot zero-initialised
 ?getLastLadderPort@CustomMatchPreferences@@QAEGXZ,,0x000AC230,85,game/GameEngine/Source/Common/UserPreferences.cpp,matched,
 ?getLastLadderPort@QuickMatchPreferences@@QAEGXZ,,0x000ABEA0,85,game/GameEngine/Source/Common/UserPreferences.cpp,matched,
@@ -55877,7 +55877,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?getNext@?$CategoryModuleClass@$06@FXParticleSystem@@QBEPBV12@XZ,0x0000CE73,0x005C1800,4,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_category_accessors.cpp,matched,returns next module in category list
 ?getNext@?$CategoryModuleClass@$07@FXParticleSystem@@QBEPBV12@XZ,0x00032498,0x005C18A0,4,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_category_accessors.cpp,matched,returns next module in category list
 ?getNext@?$CategoryModuleClass@$0A@@FXParticleSystem@@QBEPBV12@XZ,0x00014579,0x005C1220,4,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_category_accessors.cpp,matched,returns next module in category list
-?getNext@LANGameInfo@@QAEPAV1@XZ,,0x00232090,7,game/GameEngine/Source/GameNetwork/LANAPIhandlers.cpp,matched,gen-alias;object-symbol=?getNext@LANGameInfo@@QAEPAV1@XZ;C++ alias
+?get@Rva00232090DwordField@@QBEIXZ,,0x00232090,7,game/GameEngine/Source/Common/Rva001E0C10TinyBodies.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?getNextAsciiString@INI@@QAE?AVAsciiString@@XZ,,0x008516E0,393,game/GameEngine/Source/Common/INI/INI_getNextAsciiString_Thunk.cpp,matched,Ghidra boundary plus static quoted-token buffer flow
 ?getNextFormationID@AI@@QAE?AW4FormationID@@XZ,,0x0014A570,10,game/GameEngine/Source/GameLogic/AI/ai.cpp,matched,
 ?getNextHeader@HeaderTemplateManager@@QAEPAVHeaderTemplate@@PAV2@@Z,,0x0048C440,42,game/GameEngine/Source/GameClient/GUI/HeaderTemplate.cpp,matched,
@@ -130637,7 +130637,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?setAIDifficulty@AIPlayer@@QAEXW4GameDifficulty@@@Z,,0x0045B5C0,10,game/GameEngine/Source/Common/RTS/Player.cpp,matched,
 ?setAbilityBits@SpecialAbilityUpdate@@QAEXXZ,,0x0026D8A0,135,game/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdate_setAbilityBits.cpp,matched,
 ?setAction@Script@@QAEXPAVScriptAction@@@Z,,0x00112970,10,game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp,matched,
-?setActive@Script@@QAEX_N@Z,,0x003A3CB0,10,game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp,matched,
+?set@Rva003A3CB0ByteField@@QAEX_N@Z,,0x003A3CB0,10,game/GameEngine/Source/Common/Rva001E0C10TinyBodies.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?setActive@Team@@QAEXXZ,,0x000C8A50,16,game/GameEngine/Source/GameLogic/AI/TeamInQueueDestructors.cpp,matched,gen-alias;object-symbol=?setActive@Team@@QAEXXZ;C++ alias
 ?setActiveBoundary@TerrainLogic@@QAEXH@Z,,0x001A8080,183,game/GameEngine/Source/GameLogic/Map/TerrainLogic_setActiveBoundary_Thunk.cpp,matched,clean C++;named caller doBorderSwitch@ScriptActions@0x002EFC50;BFME vector at this+0x24;getExtent vcall +0x20;existing Gen facade rows at 0x009F2640 and 0x008F7390 typed via member-pointer unions;object notifier and TacticalView slot independently anchored
 ?setAddButtonEnabled@Rva00511260Owner@@QAEX_N@Z,,0x00511260,83,game/GameEngine/Source/Common/SmallGaps/Rva00511260SetAddButton.cpp,matched,small gap leaf: when dirty (+0x292) or the flag changes store it and fire EnableAddButton/DisableAddButton on the manager thunk 0x00015235 with the target at +0x250 and six zero args; ret 4
@@ -130846,7 +130846,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?setEngineInputEnabled@BfmeInGameUI_setInputEnabled@@QAEX_N@Z,,0x0043B260,20,game/GameEngine/Source/GameLogic/ScriptEngine/BfmeInGameUISetInputEnabledThunk.cpp,matched,Open-BFME5 exact clean C++ engine-input virtual dispatch; BFME flag +0x0D
 ?setEvaEnabled@Eva@@QAEX_N@Z,,0x00422C30,53,game/GameEngine/Source/GameClient/Eva.cpp,matched,Open-BFME5 exact C++ retail-layout Eva enable setter
 ?setEvent@Rva008D30D0Owner@@QAEXPAURva008D30D0String@@PAXH@Z,,0x008D30D0,326,game/Libraries/Source/EA/Apt/Rva008D30D0EventFlags.cpp,matched,address-derived Apt event-bit setter; retail string table and receiver field at +0x18
-?setExeCRC@GameSpyStagingRoom@@QAEXI@Z,,0x00684C10,13,game/GameEngine/Source/GameNetwork/GameSpy/PeerDefs.cpp,matched,
+?setNext@LANGameInfo@@QAEXPAV1@@Z,,0x00684C10,13,game/GameEngine/Source/GameNetwork/LANGameInfoBodies.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?setExitPosition@Rva00248F40HordeContain@@QAEXPAVObject@@@Z,,0x00248F40,56,game/GameEngine/Source/GameLogic/Object/Contain/HordeContainExitPosition.cpp,matched,clean C++ transform copy and Object setPosition
 ?setExitPosition@Rva0024B9B0HordeContain@@QAEXPAVObject@@@Z,,0x0024B9B0,56,game/GameEngine/Source/GameLogic/Object/Contain/HordeContainExitPosition.cpp,matched,clean C++ identical contain sibling and Object setPosition
 ?setExperienceSink@ExperienceTracker@@QAEXW4ObjectID@@@Z,,0x001B2000,10,game/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/QueueProductionExitUpdateExitObjectViaDoor.cpp,matched,Exact sink setter at ExperienceTracker+18; ctor layout plus original source and production-exit caller identify ObjectID
@@ -130973,7 +130973,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?setImageSize@Image@@QAEXPAUICoord2D@@@Z,,0x005D1BD0,18,game/GameEngineDevice/Source/W3DDevice/Common/System/W3DRadar.cpp,matched,
 ?setIndestructible@ActiveBody@@UAEX_N@Z,,0x00210690,121,game/GameEngine/Source/GameLogic/Object/Body/ActiveBody_setIndestructible.cpp,matched,
 ?setIndicatorColor@Drawable@@QAEXI@Z,,0x004186E0,143,game/GameEngine/Source/GameClient/Drawable_setIndicatorColor.cpp,matched,Drawable setIndicatorColor: stores colour at +0x3C0 then bfmeSetIndicatorOn(GameLogic+0x114 flag or m_object isAnyKindOf kinds 119 and 179); single bool expression lets MSVC duplicate the call tail into both arms
-?setIniCRC@GameSpyStagingRoom@@QAEXI@Z,,0x00684BF0,13,game/GameEngine/Source/GameNetwork/GameSpy/PeerDefs.cpp,matched,
+?setLastHeard@LANGameInfo@@QAEXI@Z,,0x00684BF0,13,game/GameEngine/Source/GameNetwork/LANGameInfoBodies.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?setInputEnabled@BfmeInGameUI_setInputEnabled@@QAEX_N@Z,,0x0043B280,20,game/GameEngine/Source/GameLogic/ScriptEngine/BfmeInGameUISetInputEnabledThunk.cpp,matched,Open-BFME5 clean C++ setInputEnabled virtual impl this+0xe
 ?setInputEnabled@InGameUI@@UAEX_N@Z,,0x0043B360,151,game/GameEngine/Source/GameClient/InGameUIBodies.cpp,matched,BFME disabled-to-enabled mode reset with SelectionTranslator drag-state cleanup
 ?setInputEnabled@InGameUI@@UAEX_NPA_N@Z,,0x0043B2A0,146,game/GameEngine/Source/GameClient/InGameUIInputState.cpp,matched,BFME two-gate input transition core; InGameUI and W3DInGameUI vtable slot 72; matched wrappers pass bool plus field 0x0D or 0x0E; campaign=luna36h-20260907;lane=expand34;model=gpt-5.6-sol-ultra run=20260908T000055Z-a1537a470bb8
@@ -130994,7 +130994,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?setLastFrame@BFMENetRequestFrameDataCommandMsg@@QAEXI@Z,,0x006742D0,10,game/GameEngine/Source/GameNetwork/NetCommandMsg_ctors.cpp,matched,matched request validator 0x006659B0 proves inclusive first/last frame payload
 ?setLastFrameInGame@GameSlot@@QAEXI@Z,,0x001BD780,10,game/GameEngine/Source/GameLogic/ScriptEngine/VictoryConditions.cpp,matched,
 ?setLastGeneral@SkirmishBattleHonors@@QAEXVAsciiString@@@Z,,0x0009D930,121,game/GameEngine/Source/Common/SkirmishBattleHonorsLoyalGames.cpp,matched,
-?setLastHeard@LANGameInfo@@QAEXI@Z,,0x0020CC20,13,game/GameEngine/Source/GameNetwork/LANAPICallbacks.cpp,matched,
+?set@Rva0020CC20DwordField@@QAEXI@Z,,0x0020CC20,13,game/GameEngine/Source/Common/Rva001E0C10TinyBodies.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?setLastLadder@CustomMatchPreferences@@QAEXABVAsciiString@@G@Z,,0x000AD7A0,223,game/GameEngine/Source/Common/UserPreferences.cpp,matched,proper-source promotion; existing CustomMatchPreferences implementation
 ?setLastLadder@QuickMatchPreferences@@QAEXABVAsciiString@@G@Z,,0x000AD140,223,game/GameEngine/Source/Common/UserPreferences.cpp,matched,Exact real QuickMatchPreferences setter; ILT at 0x00029B36 forwards here
 ?dup_00131db0@@YAXXZ,,0x00131DB0,10,game/GameEngine/Source/Common/Thing/Thing.cpp,matched,gen-alias;object-symbol=?Set_Z_Translation@Matrix3D@@QAEXM@Z;C++ alias;identity-correction=targets/game/reverse/identity_evidence/001f5ad0-bridge-scaffold-and-aiplayer-slots.md
@@ -131090,7 +131090,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?setNemesisID@AIGuardMachine@@QAEXW4ObjectID@@@Z,,0x0016A390,10,game/GameEngine/Source/GameLogic/AI/AIGuard.cpp,matched,
 ?setNemesisID@AIGuardRetaliateMachine@@QAEXW4ObjectID@@@Z,,0x001F83A0,10,game/GameEngine/Source/GameLogic/AI/AIStates.cpp,matched,
 ?setNewFrame@NetDisconnectScreenOffCommandMsg@@QAEXI@Z,,0x00674370,10,game/GameEngine/Source/GameNetwork/NetCommandMsg_ctors.cpp,matched,
-?setNext@LANGameInfo@@QAEXPAV1@@Z,,0x0025E790,13,game/GameEngine/Source/GameNetwork/lanapi.cpp,matched,
+?set@Rva0025E790DwordField@@QAEXI@Z,,0x0025E790,13,game/GameEngine/Source/Common/Rva001E0C10TinyBodies.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?setNextAction@ScriptAction@@QAEXPAV1@@Z,,0x003365F0,10,game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp,matched,
 ?setNextCondition@Condition@@QAEXPAV1@@Z,,0x0034F910,10,game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp,matched,
 ?setNextDockActionFrame@AIDockProcessDockState@@QAEXXZ,,0x0014EE40,81,game/GameEngine/Source/GameLogic/AI/AIDock.cpp,matched,
@@ -131468,7 +131468,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?setWidth@W3DView@@UAEXH@Z,,0x0073DD00,256,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DView.cpp,matched,BFME layout: getHeight vtable +0x44; W3DView camera +0x104; TheDisplay getWidth +0x2C
 ?setWinStreak@SkirmishBattleHonors@@QAEXVAsciiString@@H@Z,,0x0009C970,126,game/GameEngine/Source/Common/SkirmishBattleHonorsPlayerStats.cpp,matched,per-player WinStreak concatenates key onto name then setInt
 ?setWindow@Rva0048D2D0Input@@QAEXPAVGameWindow@@@Z,,0x0048D2D0,84,game/GameEngine/Source/GameClient/GUI/Rva0048D2D0InputSetWindow.cpp,matched,IMM32 context transition with GameWindow status hooks
-?setWindowed@Display@@UAEX_N@Z,,0x00336610,10,game/GameEngine/Source/GameClient/Display.cpp,matched,
+?setActive@Script@@QAEX_N@Z,,0x00336610,10,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine_appendMessage.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md
 ?setWins@GameSpyGameSlot@@QAEXH@Z,,0x0016A420,10,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenu.cpp,matched,
 ?setWins@SkirmishBattleHonors@@QAEXVAsciiString@@H@Z,,0x0009C5B0,126,game/GameEngine/Source/Common/SkirmishBattleHonorsPlayerStats.cpp,matched,per-player Wins concatenates key onto name then setInt
 ?setWordWrap@W3DDisplayString@@UAEXH@Z,,0x006F4B00,40,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayString.cpp,matched,byte-scan placement; unique

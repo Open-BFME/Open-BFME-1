@@ -26130,5 +26130,55 @@
   "after_sha256": "c4fc713f308d33297440b16d2298707a73c01bf5fda75b7a5c6e74cc8fdedc7c",
   "evidence": "targets/game/reverse/identity_evidence/001f5ad0-bridge-scaffold-and-aiplayer-slots.md",
   "reason": "This body writes +0x34 and has no caller. The AIPlayer vtable holds 0x00160EA0 for selectSkillset and it writes the selector at +0x30; retail does not name this one."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "Script",
+  "new_name": "Rva003A3CB0ByteField",
+  "before_sha256": "0452699f187a7722954e625e94a4d3bd9b7b7a43e277e0e81f89f959e2e41d1d",
+  "after_sha256": "6a72aa68b69a2672853a232890b65a194d68aa140c32b1b1eb18fcde7b8dbac3",
+  "evidence": "targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md",
+  "reason": "ilt_oracle contradicts Script::setActive here and confirms it at 0x00336610, where the field offset matches the matched ScriptEngine::update unit. Retail does not name the class behind this body."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "LANGameInfo",
+  "new_name": "Rva00232090DwordField",
+  "before_sha256": "3ba057c000d83daeb55940d80d20006189d3ddf17bafdab09d2a5c0dbf6f0cac",
+  "after_sha256": "a9f88214b18b5cf9f38a248c25c88a1b882f79c78bcd3815264d373bbd830749",
+  "evidence": "targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md",
+  "reason": "ilt_oracle contradicts LANGameInfo::getNext here and confirms it at 0x00684C00, where the field offset matches the matched LANGameInfo constructor. Retail does not name the class behind this body."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "LANGameInfo",
+  "new_name": "Rva0020CC20DwordField",
+  "before_sha256": "4d5b7faa47643219787fb38ea1370fdff048632d68a25c764ffd1cd58b890265",
+  "after_sha256": "10de0a0ec5d5a137fb20aa66a3f0cca636060168fed63b244d30f3d56f29f55b",
+  "evidence": "targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md",
+  "reason": "ilt_oracle contradicts LANGameInfo::setLastHeard here and confirms it at 0x00684BF0, where the field offset matches the matched LANGameInfo constructor. Retail does not name the class behind this body."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "LANGameInfo",
+  "new_name": "Rva0025E790DwordField",
+  "before_sha256": "88d86a9404a8cdcab555f30df1854aab7fc76db8a69a9121880fa521cc46c382",
+  "after_sha256": "f96d62b56690a54457a01f973a04f03505a0d492f65b5cbf1d99a91b5c56c360",
+  "evidence": "targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md",
+  "reason": "ilt_oracle contradicts LANGameInfo::setNext here and confirms it at 0x00684C10, where the field offset matches the matched LANGameInfo constructor. Retail does not name the class behind this body."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "LANGameInfo",
+  "new_name": "Rva0020CC10DwordField",
+  "before_sha256": "9793e1a1e4cf83ff549af97e319499d0ebb5ccd717618f83ae5cd84fbf63819f",
+  "after_sha256": "395d8e7e039e25877efb9b8d9034b6c5a88c753270122aab5ea9328fef6e1385",
+  "evidence": "targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md",
+  "reason": "ilt_oracle contradicts LANGameInfo::getLastHeard here and confirms it at 0x00684BE0, where the field offset matches the matched LANGameInfo constructor. Retail does not name the class behind this body."
  }
 ]

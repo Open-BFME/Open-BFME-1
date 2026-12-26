@@ -355,3 +355,93 @@ unsigned int Rva00642A20DwordField::get(void) const
 {
 	return m_value;
 }
+
+class Rva0020CC10DwordField
+{
+public:
+	unsigned int get(void) const;
+
+	char m_padding[0x364];
+	unsigned int m_value;
+};
+
+// ?get@Rva0020CC10DwordField@@QBEIXZ
+unsigned int Rva0020CC10DwordField::get(void) const
+{
+	return m_value;
+}
+
+class Rva0020CC20DwordField
+{
+public:
+	void set(unsigned int value);
+
+	char m_padding[0x364];
+	unsigned int m_value;
+};
+
+// ?set@Rva0020CC20DwordField@@QAEXI@Z
+void Rva0020CC20DwordField::set(unsigned int value)
+{
+	m_value = value;
+}
+
+class Rva00232090DwordField
+{
+public:
+	unsigned int get(void) const;
+
+	char m_padding[0x360];
+	unsigned int m_value;
+};
+
+// ?get@Rva00232090DwordField@@QBEIXZ
+unsigned int Rva00232090DwordField::get(void) const
+{
+	return m_value;
+}
+
+class Rva0025E790DwordField
+{
+public:
+	void set(unsigned int value);
+
+	char m_padding[0x360];
+	unsigned int m_value;
+};
+
+// ?set@Rva0025E790DwordField@@QAEXI@Z
+void Rva0025E790DwordField::set(unsigned int value)
+{
+	m_value = value;
+}
+
+class Rva003A3CB0ByteField
+{
+public:
+	void set(bool value);
+
+	char m_padding[0x1C];
+	bool m_value;
+};
+
+// ?set@Rva003A3CB0ByteField@@QAEX_N@Z
+void Rva003A3CB0ByteField::set(bool value)
+{
+	m_value = value;
+}
+
+class Rva0060D2B0ByteField
+{
+public:
+	void set(bool value);
+
+	char m_padding[0x1C];
+	bool m_value;
+};
+
+// ?set@Rva0060D2B0ByteField@@QAEX_N@Z
+void Rva0060D2B0ByteField::set(bool value)
+{
+	m_value = value;
+}

@@ -48,6 +48,8 @@
 // Desc:      Contains the information describing scripts.
 //
 //-----------------------------------------------------------------------------
+// The Zero Hour layout puts this field at another offset than retail; keep the copy off the retail name.
+#define setActive setActive_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
