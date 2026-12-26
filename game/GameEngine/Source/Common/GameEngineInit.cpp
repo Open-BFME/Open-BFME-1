@@ -118,7 +118,7 @@ class Rva00076B60 { public: Rva00076B60(); char m_data[0x10]; };
 class Rva00880F00Subsystem { public: Rva00880F00Subsystem(); char m_data[0x10]; };
 class BfmeOwnBY { public: BfmeOwnBY(); char m_data[0x2c]; };
 class Rva000C3FF0 { public: Rva000C3FF0(); char m_data[0x8]; };
-class Rva001129B0 { public: Rva001129B0(); char m_data[0xc]; };
+class GameStateMap { public: GameStateMap(); char m_data[0xc]; };
 
 class SubsystemLegend { public: SubsystemLegend(); char m_data[0xc]; };
 class GlobalData { public: GlobalData(); char m_data[0x1290]; };
@@ -634,7 +634,7 @@ void GameEngine::init(Int argc, char *argv[])
 		commandMap.format("Lang\\%s\\CommandMap.ini", GetRegistryLanguage().str());
 		ini.load(commandMap, INI_LOAD_OVERWRITE, 0);
 		initSubsystem(TheActionManager, "TheActionManager", (ActionManager *)new Rva000C3FF0, 0);
-		initSubsystem(TheGameStateMap, "TheGameStateMap", (GameStateMap *)new Rva001129B0, 0);
+		initSubsystem(TheGameStateMap, "TheGameStateMap", new GameStateMap, 0);
 		initSubsystem(TheGameState, "TheGameState", new GameState, 0);
 		initSubsystem(TheGameResultsQueue, "TheGameResultsQueue", GameResultsInterface::_bfme_createNewGameResultsInterface(), 0);
 		xferCRC.close();

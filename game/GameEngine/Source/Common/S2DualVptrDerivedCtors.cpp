@@ -1,5 +1,5 @@
 // cl: -Igame/GameEngine/Source/Common/System -Igame/Libraries/Source/WWVegas/WWLib -Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include
-// Two __thiscall constructors of classes with TWO polymorphic bases, whose
+// A __thiscall constructor of a class with TWO polymorphic bases, whose
 // whole body is the base constructor and the three vptr stores that follow it:
 //
 //     push esi / mov esi,ecx / call <REL32>
@@ -15,7 +15,7 @@
 // has no user-written constructor; the base at +8 puts the first base's size at
 // eight bytes -- a vptr and one dword.  Nothing else is initialised.
 //
-// THE SECOND BASE IS SHARED.  Both rows store 0x01073744 into +8 before their
+// THE SECOND BASE IS SHARED.  This row and GameStateMap's constructor store 0x01073744 into +8 before their
 // own fix-up, so both derive from the same second base; the called base
 // constructor 0x009A1A30 is already pinned in targets/game/reverse/symbols.csv.
 //
@@ -39,18 +39,21 @@ public:
 	virtual void keepSecond();
 };
 
-#define BFME_DUAL_VPTR_CTOR( NAME )                                       \
-	class NAME : public SubsystemInterface, public GenBase01073744        \
-	{                                                                     \
-	public:                                                               \
-		NAME();                                                           \
-		virtual void keepOwn();                                           \
-	};                                                                    \
-	NAME::NAME()                                                          \
-	{                                                                     \
-	}
+// The first base under the name the DIR32 record gives this class's first table.
+class __declspec(novtable) GenBase009A1A30 : public SubsystemInterface
+{
+};
 
-// @??0Rva001129B0@@QAE@XZ 0x001129B0
-BFME_DUAL_VPTR_CTOR( Rva001129B0 )
-// @??0Rva00694E00@@QAE@XZ 0x00694E00
-BFME_DUAL_VPTR_CTOR( Rva00694E00 )
+class Rva00694E00 : public GenBase009A1A30, public GenBase01073744
+{
+public:
+	Rva00694E00();
+	virtual void keepOwn();
+};
+
+// ??0GameStateMap@@QAE@XZ (0x001129B0), the other body of this shape, is in
+// System/SaveGame/GameStateMapConstructor.cpp.
+// ??0Rva00694E00@@QAE@XZ 0x00694E00
+Rva00694E00::Rva00694E00()
+{
+}
