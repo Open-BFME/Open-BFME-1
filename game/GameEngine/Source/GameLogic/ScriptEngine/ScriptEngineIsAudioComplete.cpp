@@ -12,64 +12,8 @@
 
 typedef float Real;
 typedef unsigned int UnsignedInt;
-extern "C" int __cdecl memcmp(const void *left, const void *right, unsigned int count);
-#pragma intrinsic(memcmp)
 
-template <class T>
-struct BfmeStringHeader
-{
-	int references;
-	unsigned short length;
-	unsigned short capacity;
-	T data[1];
-};
-
-template <class T>
-class StringBase
-{
-	friend class AsciiString;
-
-private:
-	StringBase() : m_data(0) {}
-	StringBase(const StringBase &source);
-	void set(const StringBase &source);
-	void releaseBuffer();
-
-protected:
-	BfmeStringHeader<T> *m_data;
-};
-
-class AsciiString : private StringBase<char>
-{
-public:
-	AsciiString() : StringBase<char>() {}
-	AsciiString(const AsciiString &that) : StringBase<char>(that) {}
-	~AsciiString() { StringBase<char>::releaseBuffer(); }
-
-	AsciiString &operator=(const AsciiString &that)
-	{
-		StringBase<char>::set(that);
-		return *this;
-	}
-
-	int compare(const AsciiString &that) const
-	{
-		int otherLength = that.m_data ? that.m_data->length : 0;
-		const char *otherData = that.m_data ? that.m_data->data : "";
-		int selfLength = m_data ? m_data->length : 0;
-		const char *selfData = m_data ? m_data->data : "";
-		int count = selfLength < otherLength ? selfLength : otherLength;
-		int result = memcmp(selfData, otherData, count);
-		if (result != 0)
-			return result;
-		return selfLength - otherLength;
-	}
-};
-
-static bool operator==(const AsciiString &left, const AsciiString &right)
-{
-	return left.compare(right) == 0;
-}
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 extern const Real LOGICFRAMES_PER_MSEC_REAL = 0.00499999989f;
 
@@ -181,7 +125,7 @@ bool Rva0034E5B0ScriptEngine::isAudioComplete(const AsciiString &testAudio, bool
 	ListAsciiStringUINTIt findIt;
 	for (findIt = m_testingAudio.begin(); findIt != m_testingAudio.end(); ++findIt)
 	{
-		if (findIt->first == testAudio)
+		if (findIt->first.compare(testAudio) == 0)
 			break;
 	}
 
