@@ -10152,6 +10152,7 @@ name,address,notes
 ??3@YAXPAXPAUGen_uwt_0002aaa9@@@Z,0x0002AAA9,gen-uw-pin dtor target read from the retail funclet bytes
 ??3@YAXPAXPAUGen_uwt_00033d3e@@@Z,0x00033D3E,gen-uw-pin dtor target read from the retail funclet bytes
 ??3BfmeThingBE@@SAXPAXI@Z,0x008BD020,sized class delete jmp [TheBfmeFree] stub; reached by rel32 only from funclets 0x00C5A730 (BfmeThingCBC::bfmeStepCBC state0 delete of new BfmeThingBE) and 0x00C59300
+??3BfmeThingTG@@SAXPAXI@Z,0x008C4800,resolve Rva008D0080CreateObject.cpp local BfmeThingTG class view sized delete to the matched Q2IndirectPairDispatch.cpp body; retail funclet 00C5A5BE call rel32 targets 0x008C4800
 ??3Gen007E9B10@@SAXPAXI@Z,0x007F0170,Open-BFME5 the sized member operator delete the DirtySock scalar deleting destructors call
 ??3Gen007F1BF0@@SAXPAXI@Z,0x007F0170,Open-BFME5 the sized member operator delete the DirtySock scalar deleting destructors call
 ??3Gen007F2120@@SAXPAXI@Z,0x007F0170,Open-BFME5 the sized member operator delete the DirtySock scalar deleting destructors call
@@ -10192,10 +10193,13 @@ name,address,notes
 ??3Gen_uws64_008ab870@@SAXPAXI@Z,0x008AB870,gen-uw-pin dtor target read from the retail funclet bytes
 ??3Gen_uws960_008979b0@@SAXPAXI@Z,0x008979B0,gen-uw-pin dtor target read from the retail funclet bytes
 ??3Rva00803080Request@@SAXPAXI@Z,0x007F0190,FESL Rva00803080Request sized delete alias of Gen007F0190
+??3Rva00899F00Base@@SAXPAXI@Z,0x008A3160,resolve Rva008D0080CreateObject.cpp local class view sized delete to the matched HeaderedDeleteOperators.cpp body; retail funclet 00C5A5F3 call rel32 targets 0x008A3160
 ??3Rva008A9B00@@SAXPAXI@Z,0x00891A80,opaque sized deallocation of Rva008A9B00; retail 008C7950 unwind state1 at 00C59E08 and 008C9B70 states0/2 at 00C59F10/00C59F27 push16 then allocation pointer and caller pop8; 00891A80 tail-forwards through callback VA01337830
 ??3Rva008B2EF0@@SAXPAXI@Z,0x008B2B10,resolve Rva008B2F50PropertyLookup.cpp local class view sized delete to the matched Q2IndirectPairDispatch.cpp body; retail funclets 00C58AE4/00C58B02/00C58B2F/00C58B7A call rel32 targets 0x008B2B10
+??3Rva008B38D0@@SAXPAXI@Z,0x008C47A0,resolve Rva008D0080CreateObject.cpp local class view sized delete to the matched Q2IndirectPairDispatch.cpp body; retail funclet 00C5A5A0 call rel32 targets 0x008C47A0
 ??3Rva008D5750Object@@SAXPAXI@Z,0x008B2B70,resolve Rva008B2F50PropertyLookup.cpp local class view sized delete to the matched Q2IndirectPairDispatch.cpp body; retail funclet 00C58AAF call rel32 targets 0x008B2B70
 ??3Rva89ACB0Holder@@SAXPAXI@Z,0x00897590,resolve BfmeNodeDXAssociateClass.cpp local Rva89ACB0Holder class view sized delete to the matched HeaderedDeleteOperators.cpp body; retail funclet 00C58780 call rel32 0xFFC3EE05 targets 0x00897590
+??3Rva8CB8C0Bounds@@SAXPAXI@Z,0x008C4620,resolve Rva008D0080CreateObject.cpp local class view sized delete to the matched Q2IndirectPairDispatch.cpp body; retail funclet 00C5A564 call rel32 targets 0x008C4620
 ??3ServiceHubImpl@@SAXPAXI@Z,0x007F0170,Open-BFME5 the sized member operator delete the ServiceHubImpl scalar deleting destructor calls
 ??4?$PrimitiveAnimationChannelClass@M@@QAEABV0@ABV0@@Z,0x000026AD,pinharvest x2 (thunk)
 ??4?$PrimitiveAnimationChannelClass@UAlphaVectorStruct@@@@QAEABV0@ABV0@@Z,0x00021468,"exact retail rel32 target of the byte-verified caller; replaces a harvested pin at 0x0001F90B, which is an unclaimed neighbouring body"
