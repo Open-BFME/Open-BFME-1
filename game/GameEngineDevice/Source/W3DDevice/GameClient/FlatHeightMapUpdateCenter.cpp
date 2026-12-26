@@ -27,7 +27,6 @@ extern bool g_aiTargetDispatchSuppressed;
 extern class GlobalData *TheWritableGlobalData;
 #define Rva00EF08A0 g_aiTargetDispatchSuppressed
 #define Rva00EED5C8 ((Rva006D2A00Global*)reinterpret_cast<void *>(TheWritableGlobalData))
-extern int g_Va012F8018,g_Va012F8010,g_Va012F8014;
 class FlatHeightMapRenderObjClass {
 public:
  char pad0[0x2ff0]; Rva006D2A00Map *field_2ff4; char pad2ff8[0x11]; bool field_3009;
@@ -48,6 +47,9 @@ void FlatHeightMapRenderObjClass::updateCenter(CameraClass *camera,RefMultiListI
  field_30f0=0; field_30f4=0;
  field_30e8=field_30e0*16; field_30ec=field_30e4*16;
  int i,j,culled=0,t2=0,t4=0;
+ static int prevCulled = 0;
+ static int prevT2X = 0;
+ static int prevT4X = 0;
  for(i=0;i<field_30e0;i++) for(j=0;j<field_30e4;j++) {
   W3DTerrainBackground *tile=field_30d8+j*field_30e0+i;
   tile->updateCenter(camera);
@@ -146,8 +148,10 @@ void FlatHeightMapRenderObjClass::updateCenter(CameraClass *camera,RefMultiListI
    }
   } else field_30fc=field_30dc;
  }
- if(culled!=g_Va012F8018 || t4!=g_Va012F8014 || t2!=g_Va012F8010) {
-  g_Va012F8018=culled;g_Va012F8010=t2;g_Va012F8014=t4;
+ if (culled != prevCulled || t4 != prevT4X || t2 != prevT2X) {
+  prevCulled = culled;
+  prevT2X = t2;
+  prevT4X = t4;
  }
  field_3178=3;
 }
