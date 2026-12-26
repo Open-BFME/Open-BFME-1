@@ -1,11 +1,16 @@
-// cl: /DNDEBUG /MD /EHsc
-//
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
+// stlport
+#define Matrix4x4 Matrix4  // BFME renamed it
+#define __PLACEMENT_VEC_NEW_INLINE  // always.h/GameMemory.h define array placement-new themselves
+#include "dx8vertexbuffer.h"
+#include "dx8wrapper.h"
+
 // BoxDynamicVBAccessClass DX8 per-slot allocator at retail RVA 0091F5B0
 // (384 bytes). The matched constructor at RVA 0091F730 calls this when
 // type == 2; the sorting-array path is owned by
 // BoxDynamicVBAccess_AllocateSorting.cpp at RVA 0091F040.
-// The reference vertex-buffer layout is four bytes shorter than the retail
-// 0x20-byte allocation, so this TU retains its standalone ABI views.
+// BFME 1 allocates 32 bytes and writes the start flag at +0x18.
+typedef char CheckBoxVertexBufferSize[sizeof(DX8VertexBufferClass) == 0x20 ? 1 : -1];
 
 class BfmeDynamicVertexBuffer
 {
@@ -26,22 +31,10 @@ public:
 	}
 };
 
-class SortingVertexBufferClass : public BfmeDynamicVertexBuffer
-{
-public:
-	SortingVertexBufferClass(unsigned short count);
-
-private:
-	unsigned char m_bfmeRest[0x18];
-};
-
+// The existing 15-slot array uses this view of each buffer.
 class BfmeDX8VertexBuffer : public BfmeDynamicVertexBuffer
 {
 public:
-	enum UsageType { USAGE_DEFAULT = 0, USAGE_DYNAMIC = 1 };
-
-	BfmeDX8VertexBuffer(unsigned fvf, unsigned short count, UsageType usage, unsigned unused);
-
 	int m_bfme08;
 	int m_bfme0C;
 	int m_bfme10;
@@ -50,17 +43,12 @@ public:
 	unsigned char m_bfmePad[7];
 };
 
-
-
-
-extern SortingVertexBufferClass *BfmeDynamicSortingVertexArray;
-
 extern bool BfmeDynamicDX8VertexBufferInUse[];
 extern unsigned short BfmeDynamicDX8VertexBufferOffset[];
 extern unsigned short BfmeDynamicDX8VertexBufferSize[];
 extern BfmeDX8VertexBuffer *BfmeDynamicDX8VertexBuffer[];
 extern const unsigned BfmeDynamicFVFTable[];
-extern unsigned char *BfmeCurrentCaps;
+
 
 class BoxDynamicVBAccessClass
 {
@@ -95,14 +83,16 @@ void BoxDynamicVBAccessClass::bfmeAllocateSorting()
 	}
 	if (BfmeDynamicDX8VertexBuffer[m_index] == 0)
 	{
-		BfmeDX8VertexBuffer::UsageType usage = BfmeDX8VertexBuffer::USAGE_DYNAMIC;
-		if (BfmeCurrentCaps[0x13b])
-			usage = (BfmeDX8VertexBuffer::UsageType)5;
-		BfmeDynamicDX8VertexBuffer[m_index] = new BfmeDX8VertexBuffer(
-			BfmeDynamicFVFTable[m_index],
-			BfmeDynamicDX8VertexBufferSize[m_index],
-			usage,
-			0);
+		DX8VertexBufferClass::UsageType usage = DX8VertexBufferClass::USAGE_DYNAMIC;
+		// Retail reads the N-patch flag at +0x13B. The shared caps view uses +0xDF.
+		if (reinterpret_cast<const unsigned char *>(DX8Wrapper::Get_Current_Caps())[0x13B])
+			usage = (DX8VertexBufferClass::UsageType)(usage | DX8VertexBufferClass::USAGE_NPATCHES);
+		BfmeDynamicDX8VertexBuffer[m_index] =
+			reinterpret_cast<BfmeDX8VertexBuffer *>(new DX8VertexBufferClass(
+				BfmeDynamicFVFTable[m_index],
+				BfmeDynamicDX8VertexBufferSize[m_index],
+				usage,
+				0));
 		BfmeDynamicDX8VertexBufferOffset[m_index] = 0;
 	}
 	BfmeDynamicDX8VertexBuffer[m_index]->m_startFlag = (unsigned char)(m_start != 0);
