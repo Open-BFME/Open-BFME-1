@@ -47,6 +47,22 @@ AsciiString Rva003A4390Owner::getName()
 	return m_name;
 }
 
+// The same shape at 0x0060AA10 needs its own name: the symbol above is pinned
+// to 0x003A4390, so callers of this copy could not link against it.
+class Rva0060AA10Owner
+{
+public:
+	virtual ~Rva0060AA10Owner();
+	AsciiString getName();
+
+	AsciiString m_name;
+};
+
+AsciiString Rva0060AA10Owner::getName()
+{
+	return m_name;
+}
+
 typedef _STL::map<unsigned short, int> Rva0037C2E0Map;
 
 template Rva0037C2E0Map::iterator Rva0037C2E0Map::insert(Rva0037C2E0Map::iterator, const Rva0037C2E0Map::value_type &);

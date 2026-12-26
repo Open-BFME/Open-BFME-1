@@ -32,14 +32,14 @@ __forceinline const char *bfmeNameText(const BFMERetailAsciiString &name)
 }
 
 // Neither callee is a member of BfmeItemAM in retail: 0x0060AA10 is the shared
-// 32-byte name getter body (?dup_0060aa10@@YAXXZ) and 0x0061E3E0 the destructor
+// 32-byte name getter body (Rva0060AA10Owner::getName) and 0x0061E3E0 the destructor
 // body (?d_0061e3e0@@YAXXZ).  Both run thiscall on the item, so the calls are
 // routed through a member-pointer typedef over the plain externs instead of
 // being given BfmeItemAM member names that do not exist.
 // 0x0061E3E0 is rowed as the destructor ??1Rva01117624Owner@@QAE@XZ
 // (Rva0061DA30BaseDestructor.cpp); the ?d_ spelling this unit emits binds to it.
 #pragma comment(linker, "/alternatename:?d_0061e3e0@@YAXXZ=??1Rva01117624Owner@@QAE@XZ")
-extern void dup_0060aa10();
+extern "C" void __identifier("?getName@Rva0060AA10Owner@@QAE?AVAsciiString@@XZ")();
 extern void d_0061e3e0();
 
 class BfmeItemAM
@@ -120,7 +120,7 @@ void BfmeHostAAY::bfmeStep3AAY()
 		BfmeItemDtorFn call;
 	};
 
-	const GetNameRoute getName = { dup_0060aa10 };
+	const GetNameRoute getName = { __identifier("?getName@Rva0060AA10Owner@@QAE?AVAsciiString@@XZ") };
 	const DtorRoute dtor = { d_0061e3e0 };
 
 	for (BfmeItemMapAAY::iterator it = m_bfmeItemsAAY.begin();
