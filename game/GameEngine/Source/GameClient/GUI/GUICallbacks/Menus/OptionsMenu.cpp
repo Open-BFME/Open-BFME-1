@@ -74,6 +74,18 @@
 //added by saad
 //used to access a messagebox that does "ok" and "cancel"
 #include "GameClient/MessageBox.h"
+#include "../../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+
+inline AsciiString::AsciiString(const char *text)
+{
+	((StringBase<char> *)this)->StringBase<char>::StringBase(text);
+}
+
+inline AsciiString &AsciiString::operator=(const AsciiString &src)
+{
+	((StringBase<char> *)this)->set(*(const StringBase<char> *)&src);
+	return *this;
+}
 
 // This is for non-RC builds only!!!
 #define VERBOSE_VERSION L"Release"

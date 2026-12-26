@@ -81,6 +81,7 @@ private:
 		T data[1];
 	};
 
+	StringBase(const T *text);
 	StringBase(const StringBase<T> &src);
 	Data *m_data;
 };
@@ -108,6 +109,10 @@ template <> struct less<AsciiString>
 // reference header instead inlines concat down to ensureUniqueBufferOfSize, so
 // the wrappers are written out here. Declaring StringBase rather than inventing a
 // name is what makes the call mangle to the body the ledger already claims.
+inline AsciiString::AsciiString(const char *text)
+{
+	((StringBase<char> *)this)->StringBase<char>::StringBase(text);
+}
 
 // Force the forwarder inline because retail's nested _Construct also calls the base directly.
 __forceinline AsciiString::AsciiString(const AsciiString &stringSrc)
