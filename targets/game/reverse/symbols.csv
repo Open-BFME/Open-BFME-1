@@ -5007,7 +5007,7 @@ name,address,notes
 ??1BfmeObjectIterator@@QAE@XZ,0x00030841,ILT thunk to 0x000C4CF0: retail ??1BfmeWideResult@@QAE@XZ at 0x000C5FC0 (via ILT 0x0002C471) calls ILT 0x00030841 at +0x15 for its payload; the five BfmeWideResult TUs emit that 37-byte body byte-identical with this symbol at the same call
 ??1BfmeObjectList@@QAE@XZ,0x0000E68D,team stand ground list destructor view uses the retail out-of-line list cleanup body
 ??1BfmeOneWB@@QAE@XZ,0x00471850,Open-BFME5 stand-in for the +0x30 sub-object destructor; only the unwind funclet references it
-??1BfmeOnlineLoginMember3C@@QAE@XZ,0x0004426F,OnlineLogin member at offset 0x3C destructor
+??1GameSpyLoginPreferences@@UAE@XZ,0x0004426F,OnlineLogin member at offset 0x3C destructor;ilt-verified=class-GED-dtor(efp=3.81e-03)
 ??1BfmeOtherX@@QAE@XZ,0x00024D8E,Open-BFME5 the last member destructor the multi-member vector destructor at 0x000A83D0 runs first
 ??1BfmeOwnVUG@@QAE@XZ,0x0002F487,route=0x0013B8F0; retail ILT 0x0002F487 is an E9 jump stub to the matched BfmeOwnVUG dtor body
 ??1BfmeOwnedMember@@QAE@XZ,0x00887940,Open-BFME5 provisional destructor for the owned member the zeroing constructors unwind

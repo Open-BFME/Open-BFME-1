@@ -55,7 +55,6 @@ functions	0x0002047D	??AModuleTemplateMap@ModuleFactory@@QAEAAVModuleTemplate@1@
 functions	0x00021EC7	?forward@WinInstanceDataInitThunk@@QAEXXZ
 functions	0x00022D36	?_M_create_node@?$list@PAVAnimateWindow@@V?$allocator@PAVAnimateWindow@@@_STL@@@_STL@@IAEPAU?$_List_node@PAVAnimateWindow@@@2@ABQAVAnimateWindow@@@Z
 functions	0x00024023	??$__copy@PAVW3DAnimationInfo@@PAV1@H@_STL@@YAPAVW3DAnimationInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
-functions	0x00024ADC	?insert_unique@?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@UPristineBon
 functions	0x000261E3	?Set_DX8_Texture_Stage_State@DX8Wrapper@@SAXIKI@Z
 functions	0x00027BAB	??$__find@U?$_List_iterator@VAsciiString@@U?$_Nonconst_traits@VAsciiString@@@_STL@@@_STL@@VAsciiString@@@_STL@@YA?AU?$_List_iterator@VAsciiString@@U?$_Nonconst_traits@VAsciiString@@@_STL@@@0@U10@0ABVAsciiString@@ABUinput_iterator_tag@0@@Z
 functions	0x00028957	??$_Construct@UPrereqUnitRec@ProductionPrerequisite@@U12@@_STL@@YAXPAUPrereqUnitRec@ProductionPrerequisite@@ABU12@@Z
@@ -136,7 +135,6 @@ functions	0x0005E960	??1?$DynamicVectorClass@K@@UAE@XZ
 functions	0x0005EBC0	?Clone@Image@Gdiplus@@QAEPAV12@XZ
 functions	0x0005F270	?str@AsciiString@@QBEPBDXZ
 functions	0x0005F590	??6@YAAAVDebug@@AAV0@ABV?$StringBase@D@@@Z
-functions	0x0005FEB0	?compare@AsciiString@@QBEHABV1@@Z
 functions	0x000607A0	??8@YA_NABV?$StringBase@G@@0@Z
 functions	0x00061D90	??0?$BitFlags@$0BB@@@QAE@XZ
 functions	0x00061D90	??0?$BitFlags@$0L@@@QAE@XZ
@@ -354,7 +352,6 @@ functions	0x0008DED0	??R?$less@W4ObjectID@@@_STL@@QBE_NABW4ObjectID@@0@Z
 functions	0x0008F4F0	??R?$equal_to@PBVGameWindow@@@_STL@@QBE_NABQBVGameWindow@@0@Z
 functions	0x0008F5E0	??$make_pair@W4ObjectID@@W41@@_STL@@YA?AU?$pair@W4ObjectID@@W41@@0@ABW4ObjectID@@0@Z
 functions	0x0008F600	??0?$pair@U?$_Ht_iterator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@U?$equal_to@VAsciiString@@@6@V?$allocator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@@_STL@@_N@_STL@@QAE@ABU?$_Ht_iterator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@U?$equal_to@VAsciiString@@@6@V?$allocator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@@1@AB_N@Z
-functions	0x0008FE90	?reset@NameKeyGenerator@@UAEXXZ
 functions	0x00090430	?size@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@V1@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QBEIXZ
 functions	0x00090A90	?getAudioLOD@OptionPreferences@@QAEHXZ
 functions	0x00090D90	?getAnisotropicTextureFiltering@OptionPreferences@@QAEEXZ
@@ -651,7 +648,6 @@ functions	0x000C8B80	?getDrawModuleInfo@ThingTemplate@@QBEABVModuleInfo@@XZ
 functions	0x000C8C30	?getDamageStatusType@WeaponTemplate@@QBE?AW4ObjectStatusTypes@@XZ
 functions	0x000C8DB0	?setIP@GameSlot@@QAEXI@Z
 functions	0x000C8DB0	?setMaxTurnRate@Locomotor@@QAEXM@Z
-functions	0x000C8DD0	??0Matrix3D@@QAE@XZ
 functions	0x000C8E60	?getTemplate@ParticleSystem@@QAEPBVParticleSystemTemplate@@XZ
 functions	0x000C8E90	?getSideInfo@SidesList@@QAEPAUSidesInfo@@H@Z
 functions	0x000C8EF0	?setAngle@View@@UAEXM@Z
@@ -725,7 +721,6 @@ functions	0x000D6A50	?erase@?$hashtable@U?$pair@$$CBVAsciiString@@PBVCommandButt
 functions	0x000D6F50	?_M_skip_to_next@?$_Hashtable_iterator@U?$pair@$$CBVAsciiString@@PBVCommandButton@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PBVCommandButton@@@_STL@@@2@U?$equal_to@VAsciiString@@@5@V?$allocator@U?$pair@$$CBVAsciiString@@PBVCommandButton@@@_STL@@@2@@_STL@@QAEPAU?$_Hashtable_node@U?$pair@$$CBVAsciiString@@PBVCommandButton@@@_STL@@@2@XZ
 functions	0x000D86C0	?aiMoveToPosition@AICommandInterface@@QAEXPBUCoord3D@@W4CommandSourceType@@@Z
 functions	0x000D97B0	??A?$map@VAsciiString@@MU?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@M@_STL@@@3@@_STL@@QAEAAMABVAsciiString@@@Z
-functions	0x000DB020	?updateLoadProgress@GameLogic@@QAEXH@Z
 functions	0x000DD440	??1Player@@MAE@XZ
 functions	0x000DD960	?loadPostProcess@Player@@MAEXXZ
 functions	0x000DDDF0	??_GPlayer@@MAEPAXI@Z
@@ -747,7 +742,6 @@ functions	0x000DF6F0	?getPlayersMask@PlayerList@@QAEIXZ
 functions	0x000DF740	?xfer@PlayerList@@UAEXPAVXfer@@@Z
 functions	0x000DF810	?isLocalAlliedWith@PlayerList@@QAEEPAVObject@@@Z
 functions	0x000DF8A0	?destroyNotify@@YGXPAX@Z
-functions	0x000E0640	?addSide@SidesList@@QAEXPBVDict@@@Z
 functions	0x000E32D0	?assign@PlayerTemplateAssignShim@@QAEAAVPlayerTemplate@@ABV2@@Z
 functions	0x000E45D0	??0?$pair@$$CB_KUModelConditionInfo@@@_STL@@QAE@ABU01@@Z
 functions	0x000E49D0	??0BridgeOCLInfo@@QAE@XZ
@@ -794,7 +788,6 @@ functions	0x000EC7B0	??0HModelPrototypeClass@@QAE@PAVHModelDefClass@@@Z
 functions	0x000ED040	??$?MHH@_STL@@YA_NABU?$pair@HH@0@0@Z
 functions	0x000ED290	??4Vector3@@QAEAAV0@ABV0@@Z
 functions	0x000ED420	?getSizeOfGroup@Squad@@QBEHXZ
-functions	0x000ED500	??_GPartitionFilterRelationship@@MAEPAXI@Z
 functions	0x000ED560	??0BridgeFXInfo@@QAE@XZ
 functions	0x000ED580	??1TeamTemplateInfo@@QAE@XZ
 functions	0x000ED6F0	?getGenericScript@TeamPrototype@@QAEPAVScript@@HPAVUnicodeString@@@Z
@@ -934,7 +927,6 @@ functions	0x000FBB90	??AVector2@@QBEABMH@Z
 functions	0x000FC2E0	??0DecalMeshClass@@QAE@PAVMeshClass@@PAVDecalSystemClass@@@Z
 functions	0x000FC590	?capacity@?$vector@URunwayInfo@ParkingPlaceBehavior@@V?$allocator@URunwayInfo@ParkingPlaceBehavior@@@_STL@@@_STL@@QBEIXZ
 functions	0x000FC5D0	??$__copy@PBUGeometryRecord@@PAU1@H@_STL@@YAPAUGeometryRecord@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z
-functions	0x000FC6F0	??_GDecalMeshClass@@UAEPAXI@Z
 functions	0x000FC780	?iterateFootprint@BuildAssistant@@QAEXPBVThingTemplate@@MPBUCoord3D@@MP6AX1PAX@Z2@Z
 functions	0x000FCB00	?get_allocator@?$vector@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QBE?AV?$allocator@UGeometryShape@@@2@XZ
 functions	0x000FCCD0	??0?$_STLP_alloc_proxy@PAUGeometryShape@@U1@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QAE@ABV?$allocator@UGeometryShape@@@1@PAUGeometryShape@@@Z
@@ -982,7 +974,6 @@ functions	0x00106710	??$max@M@@YAMMM@Z
 functions	0x00106C60	?radarToWorld@Radar@@QAE_NPBUICoord2D@@PAUCoord3D@@@Z
 functions	0x00106D20	?worldToRadar@Radar@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z
 functions	0x00107270	?loadPostProcess@Radar@@MAEXXZ
-functions	0x001075F0	??1RadarEvent@@QAE@XZ
 functions	0x00107C50	?screenPixelToWorld@Radar@@QAE_NPBUICoord2D@@PAUCoord3D@@@Z
 functions	0x00107D60	?internalCreateEvent@Radar@@IAEXPBUCoord3D@@W4RadarEventType@@MPBURGBAColorInt@@2@Z
 functions	0x00108140	?createEvent@Radar@@QAEXPBUCoord3D@@W4RadarEventType@@M@Z
@@ -1371,8 +1362,6 @@ functions	0x00125E40	??1ConvertToCarBombCrateCollideModuleData@@UAE@XZ
 functions	0x001262E0	?clear@?$BitFlags@$0ED@@@QAEXXZ
 functions	0x00126380	??1?$_Rb_tree_base@U?$pair@$$CBW4NameKeyType@@PAVLocomotorTemplate@@@_STL@@V?$allocator@U?$pair@$$CBW4NameKeyType@@PAVLocomotorTemplate@@@_STL@@@2@@_STL@@QAE@XZ
 functions	0x00127970	??_GQuantityModifier@@QAEPAXI@Z
-functions	0x001279A0	??_GBSurface@@UAEPAXI@Z
-functions	0x001279D0	??1BSurface@@UAE@XZ
 functions	0x001281B0	?erase@?$vector@UUpgrades@CashHackSpecialPowerModuleData@@V?$allocator@UUpgrades@CashHackSpecialPowerModuleData@@@_STL@@@_STL@@QAEPAUUpgrades@CashHackSpecialPowerModuleData@@PAU34@0@Z
 functions	0x00128D20	??0UpgradeModuleModuleData@@QAE@XZ
 functions	0x00128DA0	?friend_newModuleData@UpgradeModule@@SAPAVModuleData@@PAVINI@@@Z
@@ -1417,7 +1406,6 @@ functions	0x00133FA0	??$__copy_ptrs@PAVArmorTemplateSet@@PAV1@@_STL@@YAPAVArmorT
 functions	0x00133FD0	??$__uninitialized_copy@PAUTransitionInfo@State@@PAU12@@_STL@@YAPAUTransitionInfo@State@@PAU12@00ABU__false_type@0@@Z
 functions	0x00134330	??0crateCreationEntry@@QAE@ABU0@@Z
 functions	0x00135680	?_M_next_size@?$hashtable@U?$pair@$$CBHH@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@ABEII@Z
-functions	0x00135A10	??0?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@ABV01@@Z
 functions	0x00136A00	?erase@?$hashtable@U?$pair@$$CBVAsciiString@@PAVThingTemplate@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVThingTemplate@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVThingTemplate@@@_STL@@@2@@_STL@@QAEIABVAsciiString@@@Z
 functions	0x00138520	?newObject@ThingFactory@@QAEPAVObject@@PBVThingTemplate@@PAVTeam@@ABV?$BitFlags@$0FG@@@I@Z
 functions	0x0013A450	?Get_Category_Name@WWMemoryLogClass@@SAPBDH@Z
@@ -1608,8 +1596,6 @@ functions	0x0016D820	?xfer@AIGuardRetaliateState@@MAEXPAVXfer@@@Z
 functions	0x0016E5A0	??_GAttackMeleeStateMachine@@UAEPAXI@Z
 functions	0x0016E600	??_GAttackFireWhileMovingMachine@@UAEPAXI@Z
 functions	0x0016F9E0	?loadPostProcess@AIAttackState@@MAEXXZ
-functions	0x00170E70	?loadPostProcess@FailureState@@MAEXXZ
-functions	0x00170F00	?loadPostProcess@ContinueState@@MAEXXZ
 functions	0x00172600	?onEnter@AIInternalMoveToStateOnEnterShim@@QAE?AW4StateReturnType@@XZ
 functions	0x00172D80	?onExit@AIInternalMoveToStateOnExitShim@@QAEXW4StateExitType@@@Z
 functions	0x00172E70	?update@AIInternalMoveToStateUpdateShim@@QAE?AW4StateReturnType@@XZ
@@ -1619,7 +1605,6 @@ functions	0x001790F0	?onExit@AIFollowWaypointPathExactState@@UAEXW4StateExitType
 functions	0x0017DDA0	?update@AIMeleeReAcquireState@@UAE?AW4StateReturnType@@XZ
 functions	0x0017F1E0	?onExit@AIPanicState@@UAEXW4StateExitType@@@Z
 functions	0x0017F290	??_GContinueState@@MAEPAXI@Z
-functions	0x0017F310	??_GAIBusyState@@MAEPAXI@Z
 functions	0x0017F4A0	??0MoveAwayPanicState@@QAE@PAVStateMachine@@@Z
 functions	0x0017F8D0	??0AIAttackMeleeEngageState@@QAE@PAVStateMachine@@H@Z
 functions	0x0017FF90	??_GAIDockState@@MAEPAXI@Z
@@ -1652,7 +1637,6 @@ functions	0x0018B590	??$find@PAW4ScienceType@@W41@@_STL@@YAPAW4ScienceType@@PAW4
 functions	0x0018BF80	?xfer@Squad@@MAEXPAVXfer@@@Z
 functions	0x0018C2E0	?loadPostProcess@TurretStateMachine@@MAEXXZ
 functions	0x0018C630	?loadPostProcess@TurretAI@@MAEXXZ
-functions	0x0018CF30	??_GTurretStateMachine@@MAEPAXI@Z
 functions	0x0018D260	?setTurretTargetPosition@TurretAI@@QAEXPBUCoord3D@@@Z
 functions	0x0018D580	?update@TurretAIIdleState@@UAE?AW4StateReturnType@@XZ
 functions	0x0018D6B0	?isInLanGame@GameLogic@@QAE_NXZ
@@ -1680,7 +1664,6 @@ functions	0x00193F60	?writeTeams@SidesList@@QAEXAAVDataChunkOutput@@@Z
 functions	0x00194050	??0LibraryMapsParser@@QAE@PAX000@Z
 functions	0x00195120	??$find@H@?$_Rb_tree@HU?$pair@$$CBHI@_STL@@U?$_Select1st@U?$pair@$$CBHI@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHI@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHI@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHI@_STL@@@2@@1@ABH@Z
 functions	0x00195910	??0?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@3@@_STL@@QAE@ABU?$less@VAsciiString@@@1@ABV?$allocator@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@1@@Z
-functions	0x00197400	??$_Destroy@PAURopeInfo@ChinookCombatDropState@@@_STL@@YAXPAURopeInfo@ChinookCombatDropState@@0@Z
 functions	0x00198700	?readDataChunk@LibraryMapLists@@QAE_NAAVDataChunkInput@@PAVDataChunkInfo@@@Z
 functions	0x0019B360	?parse@LibraryMapsParser@@QAE_NAAVDataChunkInput@@PAVDataChunkInfo@@@Z
 functions	0x0019DFE0	??0?$map@VAsciiString@@UCoord3D@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@4@@_STL@@QAE@XZ
@@ -1845,7 +1828,6 @@ functions	0x001C4090	?count@?$BitFlags@$0ED@@@QBEHXZ
 functions	0x001C40C0	?count@?$BitFlags@$0HF@@@QBEHXZ
 functions	0x001C4150	?xfer@?$BitFlags@$0L@@@QAEXPAVXfer@@@Z
 functions	0x001C41C0	?xfer@?$BitFlags@$0BN@@@QAEXPAVXfer@@@Z
-functions	0x001C4310	?getBattlePlansActiveSpecific@Player@@QBEHW4BattlePlanStatus@@@Z
 functions	0x001C45E0	??6@YAAAVDebug@@AAV0@PBVObject@@@Z
 functions	0x001C4670	?restoreOriginalTeam@Object@@QAEXXZ
 functions	0x001C4830	?replaceModelConditionFlags@Object@@QAEXABVModelConditionFlags@@_N@Z
@@ -1883,13 +1865,11 @@ functions	0x001CDE30	?apply@ObjectAttemptDamageHook@@QAEXPAVDamageInfo@@@Z
 functions	0x001CE7B0	?checkIgnoreAICommandStatus@Object@@QAEXXZ
 functions	0x001CE7F0	?checkNoCollisionsStatus@Object@@QAEXXZ
 functions	0x001CEA50	?setWeaponLock@Object@@QAEXHH@Z
-functions	0x001CEFC0	??1InactiveBody@@UAE@XZ
 functions	0x001CF9F0	?query@Object@@QAE_NPAV1@H@Z
 functions	0x001D01D0	?internal_classifyObjectFootprint@Pathfinder@@IAEXPAVObject@@_N@Z
 functions	0x001D0490	?attemptDamage@Object@@QAEXPAVDamageInfo@@@Z
 functions	0x001D0FA0	?updateTeam@Object@@QAEXPAVTeam@@@Z
 functions	0x001D27D0	?removeWallFromMyFootprint@Pathfinder@@QAEXPAVObject@@@Z
-functions	0x001D29A0	??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0CN@@@PAVTeam@@@Z
 functions	0x001D4010	??1Object@@MAE@XZ
 functions	0x001D5C20	?lazySet@Object@@QAEXPAX@Z
 functions	0x001D5CF0	??_GObject@@MAEPAXI@Z
@@ -2078,9 +2058,7 @@ functions	0x00203E60	??0EnragedBehaviorModuleData@@QAE@XZ
 functions	0x00203F00	??_GEnragedBehaviorModuleData@@UAEPAXI@Z
 functions	0x00203F30	??1EnragedBehaviorModuleData@@UAE@XZ
 functions	0x002046E0	??_GReplenishUnitsBehavior@@UAEPAXI@Z
-functions	0x00204B50	??1ReplenishUnitsBehavior@@UAE@XZ
 functions	0x00204E70	?parseFromINI@?$BitFlags@$0CN@@@SAXPAVINI@@PAX1PBX@Z
-functions	0x00205AC0	??1ShareExperienceBehavior@@UAE@XZ
 functions	0x00206710	?stopDocking@SiegeDockingBehavior@@AAEXXZ
 functions	0x00206FF0	?xfer@SiegeDockingBehavior@@MAEXPAVXfer@@@Z
 functions	0x002072E0	_SlaveWatcherBehaviorFieldParse
@@ -2244,7 +2222,6 @@ functions	0x002388F0	?getMembers@HordeContain@@UAEXPAV?$list@PAVObject@@V?$alloc
 functions	0x0023C4D0	?slot98@HordeContainInterface@@QAE_NXZ
 functions	0x0023E280	?parseBannerCarrierPosition@@YAXPAVINI@@PAX1PBX@Z
 functions	0x0023E420	?parseHordeContainSplitResult@@YAXPAVINI@@PAX1PBX@Z
-functions	0x0023E5F0	?postProcessLoad@WeaponStore@@UAEXXZ
 functions	0x0023EF90	??1HordeContain@@UAE@XZ
 functions	0x002408B0	??_GHordeContain@@UAEPAXI@Z
 functions	0x00246740	??1?$vector@V?$list@HV?$allocator@H@_STL@@@_STL@@V?$allocator@V?$list@HV?$allocator@H@_STL@@@_STL@@@2@@_STL@@QAE@XZ
@@ -2336,19 +2313,14 @@ functions	0x00268980	?getRadiusCursorRadius@SpecialPowerTemplate@@QBEMXZ
 functions	0x002689B0	?getPalantirMovie@SpecialPowerTemplate@@QBE?AVAsciiString@@XZ
 functions	0x00268A00	??_GRiderChangeContainModuleData@@UAEPAXI@Z
 functions	0x00269130	?createViewObject@SpecialPowerModule@@IAEXPBUCoord3D@@@Z
-functions	0x002693E0	??1DarknessSpecialPowerModuleData@@UAE@XZ
-functions	0x002693E0	??1StopSpecialPowerModuleData@@UAE@XZ
 functions	0x0026A1A0	?loadPostProcess@SpecialPowerModule@@MAEXXZ
 functions	0x0026A2E0	?initiateIntentToDoSpecialPower@SpecialPowerModule@@IAEXPBVObject@@PBUCoord3D@@II@Z
 functions	0x0026A5B0	?doSpecialPowerAtObject@SpecialPowerModule@@UAEXPAVObject@@I@Z
-functions	0x0026A620	?doSpecialPowerAtLocation@SpecialPowerModuleInterface@@QAEXPBVCoord3D@@I@Z
-functions	0x0026A690	?doSpecialPowerUsingWaypoints@SpecialPowerModuleInterface@@QAEXPBVCoord3D@@II@Z
 functions	0x0026A770	?pauseCountdown@SpecialPowerModule@@UAEX_N@Z
 functions	0x0026A820	??0WeaponModeSpecialPowerUpdateModuleDataBase@@QAE@XZ
 functions	0x0026A9F0	??_GWeaponModeSpecialPowerUpdateModuleDataBase@@UAEPAXI@Z
 functions	0x0026AA20	?isReady@SpecialPowerModule@@UBE_NXZ
 functions	0x0026ABC0	?getReadyFrame@SpecialPowerModule@@UBEIXZ
-functions	0x0026AE90	??1DefectorSpecialPowerModuleData@@UAE@XZ
 functions	0x0026B0B0	?doSpecialPowerAtObject@SplitHordeSpecialPower@@UAEXPAVObject@@I@Z
 functions	0x0026B5B0	??0StopSpecialPowerModuleData@@QAE@XZ
 functions	0x0026B7E0	?doSpecialPowerAtObject@TaintSpecialPower@@UAEXPAVObject@@I@Z
@@ -2415,7 +2387,6 @@ functions	0x0027E4E0	??1HordeAIUpdateModuleData@@UAE@XZ
 functions	0x0027E4E0	??1TransportAIUpdateModuleData@@UAE@XZ
 functions	0x0027E4E0	??1UpdateModuleModuleData@@UAE@XZ
 functions	0x0027E4E0	??1WanderAIUpdateModuleData@@UAE@XZ
-functions	0x0027E5A0	??1AnimalAIUpdate@@UAE@XZ
 functions	0x0027EAE0	??0AIUpdateInterfaceModuleData@@QAE@XZ
 functions	0x0027EAE0	??0AnimalAIUpdateModuleData@@QAE@XZ
 functions	0x0027EAE0	??0AssaultTransportAIUpdateModuleData@@QAE@XZ
@@ -2615,7 +2586,6 @@ functions	0x002A8060	?aiMoveToObject@AICommandInterface@@QAEXPAVObject@@W4Comman
 functions	0x002A8940	?startPacking@SpecialAbilityUpdate@@QAEX_N@Z
 functions	0x002A8CE0	?startUnpacking@SpecialAbilityUpdate@@QAEXXZ
 functions	0x002A9420	?startPreparation@SpecialAbilityUpdate@@QAEXXZ
-functions	0x002A9850	??1WeaponSetSpecialAbilityUpdate@@UAE@XZ
 functions	0x002AA910	??1LevelGrantSpecialPower@@MAE@XZ
 functions	0x002AA910	??1SpecialAbilityUpdate@@UAE@XZ
 functions	0x002AAEC0	??_GSpecialAbilityUpdate@@UAEPAXI@Z
@@ -3194,7 +3164,6 @@ functions	0x00382C20	?isInMultiplayerOrSkirmishGame@GameLogicPortraitShim@@QAE_N
 functions	0x00382CB0	?Get_Additional_Model_Count@HLodClass@@QBEHXZ
 functions	0x00382CE0	?destroyLoadScreen@GameLogic@@QAEXXZ
 functions	0x00383050	?processCommandList@GameLogic@@QAEXXZ
-functions	0x003830C0	?friend_createObject@GameLogic@@QAEPAVObject@@PBVThingTemplate@@ABV?$BitFlags@$0FG@@@PAVTeam@@I@Z
 functions	0x00383B90	?getPlayerLeaveStatus@GameLogic@@QAEPAUPlayerLeaveStatus@@H@Z
 functions	0x00383BC0	?setPlayerLeaveStatus@GameLogic@@QAEXHH@Z
 functions	0x00385430	?assignRandomStillImage@@YAXPAVAsciiString@@HH@Z
@@ -3207,8 +3176,6 @@ functions	0x0038DA10	?update@GameLogic@@UAEXH@Z
 functions	0x0038E6F0	?loadPostProcess@GameLogic@@MAEXXZ
 functions	0x003967C0	?Set_Priority@TextureLoadTaskClass@@QAEXW4PriorityType@1@@Z
 functions	0x00396910	??0SphereClass@@QAE@ABVVector3@@M@Z
-functions	0x00396D40	?doSetRallyPoint@@YAXPAVObject@@ABUCoord3D@@@Z
-functions	0x0039B050	??0IPEnumeration@@QAE@XZ
 functions	0x0039B060	??1ThingRef@@QAE@XZ
 functions	0x0039B090	?setWeather@GlobalWeatherSystem@@QAEXH@Z
 functions	0x0039B380	?parseWeatherData@@YAXPAVINI@@@Z
@@ -3412,7 +3379,6 @@ functions	0x003EA570	?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@
 functions	0x003EA980	?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@ABUCoord3D@@01@Z
 functions	0x003EAC00	?isGroundPathPassable@Pathfinder@@QAE_NABUCoord3D@@W4PathfindLayerEnum@@0H@Z
 functions	0x003EAC80	?adjustToPossibleDestination@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@PAUCoord3D@@@Z
-functions	0x003EBA30	?moveAllies@Pathfinder@@QAE_NPAVObject@@PAVPath@@@Z
 functions	0x003EC070	?cellCallback@MADStruct@@QAEHPAVPathfindCell@@0HH@Z
 functions	0x003EC8C0	?findSafePath@Pathfinder@@EAEPAVPath@@PBVObject@@ABVLocomotorSet@@PBUCoord3D@@22M@Z
 functions	0x003ECF90	?checkForTarget@Pathfinder@@IAE_NPBVObject@@HHPBVWeapon@@0PBUCoord3D@@H_NPAU4@@Z
@@ -3623,14 +3589,12 @@ functions	0x0043ED60	?canSelectedObjectsOverrideSpecialPowerDestination@InGameUI
 functions	0x0043EE20	?canSelectedObjectsEffectivelyUseWeapon@InGameUI@@QBE_NPBVCommandButton@@PBVObject@@PBUCoord3D@@W4SelectionRules@1@@Z
 functions	0x0043EF70	?selectMatchingAcrossScreen@InGameUI@@UAEHXZ
 functions	0x00440A10	??_GSuperweaponInfo@@MAEPAXI@Z
-functions	0x00440B40	?createReplayControl@InGameUI@@IAEXXZ
 functions	0x004416D0	?message@InGameUI@@UAAXVAsciiString@@ZZ
 functions	0x00441880	?message@InGameUI@@UAAXVUnicodeString@@ZZ
 functions	0x004419B0	?messageColor@InGameUI@@UAAXPBURGBColor@@VUnicodeString@@ZZ
 functions	0x00443270	?canSelectedObjectsDoSpecialPower@InGameUI@@QBE_NPBVCommandButton@@PBVObject@@PBUCoord3D@@W4SelectionRules@1@IPAV3@@Z
 functions	0x004435A0	?addFloatingText@InGameUI@@UAEXABVUnicodeString@@PBUCoord3D@@H@Z
 functions	0x00443720	?addWorldAnimation@InGameUI@@QAEXPAVAnim2DTemplate@@PBUCoord3D@@W4WorldAnimationOptions@@MM@Z
-functions	0x004445C0	?createMouseoverHint@InGameUI@@
 functions	0x004481C0	?selectMatchingAcrossRegion@InGameUI@@UAEHPAUIRegion2D@@@Z
 functions	0x0044EC20	?IntersectLine2D@@YA_NPBUCoord2D@@000PAU1@@Z
 functions	0x0044ED90	?PointInsideArea2D@@YA_NPBUCoord2D@@0H@Z
@@ -3883,7 +3847,6 @@ functions	0x004AB800	?setCurPos@AnimateWindow@@QAEXUICoord2D@@@Z
 functions	0x004AD4C0	?drawForeground@ControlBarScheme@@QAEXUCoord2D@@UICoord2D@@@Z
 functions	0x004AD600	?drawBackground@ControlBarScheme@@QAEXUCoord2D@@UICoord2D@@@Z
 functions	0x004AED60	?findContainedObject@ControlBar@@QAEPAVObject@@PAVGameWindow@@@Z
-functions	0x004AEE00	?updateSlotExitImage@ControlBar@@QAEXPBVImage@@@Z
 functions	0x004B2D10	?setPlayerName@EstablishConnectionsMenu@@QAEXHVUnicodeString@@@Z
 functions	0x004B2DC0	?setPlayerStatus@EstablishConnectionsMenu@@QAEXHW4NATConnectionState@@@Z
 functions	0x004B67F0	?GadgetSliderGetDisabledBorderColor@@YAHPAVGameWindow@@@Z
@@ -4027,7 +3990,6 @@ functions	0x00537540	?getNumCommands@NetPacket@@QAEHXZ
 functions	0x005375B0	?W3d_Shader_Get_Depth_Compare@@YAHPBUW3dShaderStruct@@@Z
 functions	0x00537670	?Is_Done@Font3DDataIterator@@UAE_NXZ
 functions	0x00537670	?isScreenVisible@DisconnectMenu@@QAE_NXZ
-functions	0x00538290	?copyCustomMatchListRow@@YGXPBUCustomMatchListSource@@PAUCustomMatchListRow@@@Z
 functions	0x005383F0	?setConnectingPlayerName@@YAXHABVUnicodeString@@@Z
 functions	0x00538490	?setConnectingPlayerStatus@@YAXHABVUnicodeString@@@Z
 functions	0x00538690	?setConnectingPlayerNameOwned@@YGXHVUnicodeString@@@Z
@@ -4185,7 +4147,6 @@ functions	0x005BA670	??1Anim2D@@MAE@XZ
 functions	0x005BABA0	?draw@Anim2D@@QAEXHHHH@Z
 functions	0x005BB020	??_GAnim2D@@MAEPAXI@Z
 functions	0x005BB400	?parseAnim2DDefinition@INI@@SAXPAV1@@Z
-functions	0x005BC020	??1Campaign@@MAE@XZ
 functions	0x005BC4E0	??1CampaignManager@@QAE@XZ
 functions	0x005BCDA0	?xfer@CampaignManager@@UAEXPAVXfer@@@Z
 functions	0x005BCF20	?parseCampaignDefinition@INI@@SAXPAV1@@Z
@@ -4549,7 +4510,6 @@ functions	0x00683D80	?getOutgoingPacketsPerSecond@Transport@@QAEMXZ
 functions	0x00683F00	?getUnknownBytesPerSecond@Transport@@QAEMXZ
 functions	0x00684080	?getUnknownPacketsPerSecond@Transport@@QAEMXZ
 functions	0x00684200	?init@Transport@@QAE_NPBUTransportAddress@@@Z
-functions	0x00684560	??1UDPDrain@@QAE@XZ
 functions	0x00684BE0	?getIniCRC@GameSpyStagingRoom@@QBEIXZ
 functions	0x00684BF0	?setIniCRC@GameSpyStagingRoom@@QAEXI@Z
 functions	0x00684C00	?getExeCRC@GameSpyStagingRoom@@QBEIXZ
@@ -4840,19 +4800,14 @@ functions	0x006CF680	?getViewFilterType@View@@UAE?AW4FilterTypes@@XZ
 functions	0x006CF680	?getWorkerAIInterface@AIUpdateInterface@@UAEPAVWorkerAIInterface@@XZ
 functions	0x006CF680	?getWorkerAIInterface@AIUpdateInterface@@UBEPBVWorkerAIInterface@@XZ
 functions	0x006CF680	?height@VideoStream@@UAEHXZ
-functions	0x006CF680	?onEnter@AIBusyState@@UAE?AW4StateReturnType@@XZ
 functions	0x006CF680	?onEnter@ActAsDozerState@@UAE?AW4StateReturnType@@XZ
 functions	0x006CF680	?onEnter@ActAsSupplyTruckState@@UAE?AW4StateReturnType@@XZ
-functions	0x006CF680	?onEnter@ContinueState@@UAE?AW4StateReturnType@@XZ
 functions	0x006CF680	?onEnter@TurretAIAimTurretState@@UAE?AW4StateReturnType@@XZ
 functions	0x006CF680	?onEnter@TurretAIRecenterTurretState@@UAE?AW4StateReturnType@@XZ
 functions	0x006CF680	?readEntireAndClose@StreamingArchiveFile@@UAEPADXZ
-functions	0x006CF680	?update@AIBusyState@@UAE?AW4StateReturnType@@XZ
-functions	0x006CF680	?update@AIWaitState@@UAE?AW4StateReturnType@@XZ
 functions	0x006CF680	?update@ActAsDozerState@@UAE?AW4StateReturnType@@XZ
 functions	0x006CF680	?update@ActAsSupplyTruckState@@UAE?AW4StateReturnType@@XZ
 functions	0x006CF680	?update@CleanUpState@@UAE?AW4StateReturnType@@XZ
-functions	0x006CF680	?update@ContinueState@@UAE?AW4StateReturnType@@XZ
 functions	0x006CF680	?update@DockingState@@UAE?AW4StateReturnType@@XZ
 functions	0x006CF680	?update@SupplyTruckBusyState@@UAE?AW4StateReturnType@@XZ
 functions	0x006CF680	?update@SupplyTruckIdleState@@UAE?AW4StateReturnType@@XZ
@@ -4954,7 +4909,6 @@ functions	0x006ED470	?setDisplayedStats@SubtitleManager@@QAEXH@Z
 functions	0x006ED4F0	?getColor@SubtitleManager@@QBEIH@Z
 functions	0x006EDF00	?saveScreenShot@W3DDisplay@@IAEXPADII@Z
 functions	0x006EE740	??0SubtitleEntry@@QAE@ABV0@@Z
-functions	0x006F0300	?gatherDebugStats@W3DDisplay@@
 functions	0x006F47D0	?setTextColor@W3DDisplayString@@QAEXPAH@Z
 functions	0x006F48B0	?setDropColor@W3DDisplayString@@QAEXPAH@Z
 functions	0x006F4990	?draw@W3DDisplayString@@UAEXHH@Z
@@ -5254,7 +5208,6 @@ functions	0x0075F040	??0WeaponBarrelInfo@ModelConditionInfo@@QAE@XZ
 functions	0x0075FC70	?getCurrentBonePositions@W3DModelDraw@@UBEHPBDHPAUCoord3D@@PAVMatrix3D@@H@Z
 functions	0x007603A0	?handleWeaponFireFX@W3DScriptedModelDraw@@QAE_NW4WeaponSlotType@@HPBVFXList@@MPBUCoord3D@@@Z
 functions	0x007611B0	??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVParticleSystem@@@_STL@@U12@V?$allocator@U?$_List_node@PAVParticleSystem@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@PAVParticleSystem@@@_STL@@@1@PAU?$_List_node@PAVParticleSystem@@@1@@Z
-functions	0x007612D0	?_M_erase@?$_Rb_tree@GU?$pair@$$CBGE@_STL@@U?$_Select1st@U?$pair@$$CBGE@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGE@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGE@_STL@@@2@@Z
 functions	0x00761370	??$_Construct@UWeaponBarrelInfo@ModelConditionInfo@@U12@@_STL@@YAXPAUWeaponBarrelInfo@ModelConditionInfo@@ABU12@@Z
 functions	0x00761570	??$__copy_ptrs@PBUWeaponBarrelInfo@ModelConditionInfo@@PAU12@@_STL@@YAPAUWeaponBarrelInfo@ModelConditionInfo@@PBU12@0PAU12@ABU__false_type@0@@Z
 functions	0x00761700	??$__copy@PAUWeaponBarrelInfo@ModelConditionInfo@@PAU12@H@_STL@@YAPAUWeaponBarrelInfo@ModelConditionInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
@@ -5262,7 +5215,6 @@ functions	0x00761CF0	?getContainedBy@Object@@QBEPBV1@XZ
 functions	0x00762500	?updateSubObjectsFromShroud@W3DModelDraw@@AAEXXZ
 functions	0x00762640	?setHidden@W3DModelDraw@@QAEXE@Z
 functions	0x007628C0	?setFullyObscuredByShroud@W3DModelDraw@@UAEX_N@Z
-functions	0x00762F40	?updateBonesForClientParticleSystems@W3DModelDraw@@UAE_NXZ
 functions	0x00763230	?setTerrainDecal@W3DModelDraw@@UAEXW4TerrainDecalType@@@Z
 functions	0x00763520	?clientOnly_getRenderObjBoneTransform@W3DModelDraw@@UBE_NABVAsciiString@@PAVMatrix3D@@@Z
 functions	0x00763620	?reactToTransformChange@W3DModelDraw@@UAEXPBVMatrix3D@@PBUCoord3D@@M@Z
@@ -5270,11 +5222,8 @@ functions	0x00764A50	??0?$_List_base@PAVParticleSystem@@V?$allocator@PAVParticle
 functions	0x00764F70	??$__copy_ptrs@PAUWeaponBarrelInfo@ModelConditionInfo@@PAU12@@_STL@@YAPAUWeaponBarrelInfo@ModelConditionInfo@@PAU12@00ABU__false_type@0@@Z
 functions	0x0076A580	?parseModelConditionFlags@@YAXPAVINI@@PAV?$BitFlags@$0BDA@@@1@Z
 functions	0x0076A9F0	?erase@?$vector@UWeaponBarrelInfo@ModelConditionInfo@@V?$allocator@UWeaponBarrelInfo@ModelConditionInfo@@@_STL@@@_STL@@QAEPAUWeaponBarrelInfo@ModelConditionInfo@@PAU34@0@Z
-functions	0x0076AB10	?_M_copy@?$_Rb_tree@GU?$pair@$$CBGE@_STL@@U?$_Select1st@U?$pair@$$CBGE@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGE@_STL@@@2@@_STL@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBGE@_STL@@@2@PAU32@0@Z
-functions	0x0076ABF0	??4?$_Rb_tree@GU?$pair@$$CBGE@_STL@@U?$_Select1st@U?$pair@$$CBGE@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGE@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z
 functions	0x0076ACD0	??4?$vector@UWeaponBarrelInfo@@V?$allocator@UWeaponBarrelInfo@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 functions	0x0076B080	??0?$vector@U?$pair@VAsciiString@@I@_STL@@V?$allocator@U?$pair@VAsciiString@@I@_STL@@@2@@_STL@@QAE@ABV01@@Z
-functions	0x0076D0E0	??4?$map@GEU?$less@G@_STL@@V?$allocator@U?$pair@$$CBGE@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z
 functions	0x0076D1A0	?clear@?$vector@UWeaponBarrelInfo@ModelConditionInfo@@V?$allocator@UWeaponBarrelInfo@ModelConditionInfo@@@_STL@@@_STL@@QAEXXZ
 functions	0x0076D380	?_M_insert_overflow@?$vector@UWeaponBarrelInfo@ModelConditionInfo@@V?$allocator@UWeaponBarrelInfo@ModelConditionInfo@@@_STL@@@_STL@@IAEXPAUWeaponBarrelInfo@ModelConditionInfo@@ABU34@ABU__false_type@2@I_N@Z
 functions	0x0076F610	??0?$list@PAVParticleSystem@@V?$allocator@PAVParticleSystem@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVParticleSystem@@@1@@Z
@@ -5847,7 +5796,6 @@ pins	0x00002C9D	??_GObjectModule@@UAEPAXI@Z
 pins	0x00002D15	??1?$vector@UEvaCheckInfoRecord@@V?$allocator@UEvaCheckInfoRecord@@@_STL@@@_STL@@QAE@XZ
 pins	0x00002D15	??1EvaCheckInfoVec@@QAE@XZ
 pins	0x00002D29	?testForAny@?$BitFlags@$0MA@@@QBE_NABV1@@Z
-pins	0x00002D60	??1AIBusyState@@MAE@XZ
 pins	0x00002DD3	??$__copy@PAVLivingWorldPlayerArmy@@PAV1@H@_STL@@YAPAVLivingWorldPlayerArmy@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 pins	0x00002E3C	?parse@RenderObjectUpdateTemplateParseShim@FXParticleSystem@@QAEXPAVINI@@@Z
 pins	0x00002EA0	??1AIGiantBirdAttackState@@UAE@XZ
@@ -5900,7 +5848,6 @@ pins	0x000049E9	?setFrameFade@W3DDynamicLightPulseShim@@QAEXII@Z
 pins	0x00004A75	?assign@StlWStr@@QAEAAV1@PBG0@Z
 pins	0x00004AB1	?_M_clear@?$vector@URunwayInfo@FlightDeckBehavior@@V?$allocator@URunwayInfo@FlightDeckBehavior@@@_STL@@@_STL@@IAEXXZ
 pins	0x00004B47	?parseFXList@INI@@SAXPAV1@PAX1PBX@Z
-pins	0x00004C87	??1PartitionFilterRelationship@@MAE@XZ
 pins	0x00004C9B	??0CleanupHazardUpdate@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x00004DBD	??1Anim2D@@MAE@XZ
 pins	0x00004E67	?adjustFontSize@GlobalLanguageData@@QAEHH@Z
@@ -5937,7 +5884,6 @@ pins	0x000061D6	?getLANSlot@LANGameInfo@@QAEPAVLANGameSlot@@H@Z
 pins	0x000061D6	?getSlot@GameSpyStagingRoom@@QAEPAVGameSlot@@H@Z
 pins	0x00006258	?prepSpecial@AIGroup@@QAEXXZ
 pins	0x00006375	??1GenericObjectCreationNuggetAnimSets@@QAE@XZ
-pins	0x000063CF	?doCommandButton@Object@@QAEXPBVCommandButton@@HH@Z
 pins	0x000063FC	?bannerAptOnButton@@YAXXZ
 pins	0x00006780	??0CountermeasuresBehavior@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x00006780	??0NeutronMissileSlowDeathBehavior@@QAE@PAVThing@@PBVModuleData@@@Z
@@ -5991,7 +5937,6 @@ pins	0x00007FB8	??1SpyVisionUpdateModuleDataMemberG@@QAE@XZ
 pins	0x00008049	??$_Construct@URunwayInfo@FlightDeckBehavior@@U12@@_STL@@YAXPAURunwayInfo@FlightDeckBehavior@@ABU12@@Z
 pins	0x00008049	?_Construct@_STL@@YAXPAURunwayInfo@FlightDeckBehavior@@ABU23@@Z
 pins	0x00008094	?writeDefaultAlphaHeader@FXParticleSystem@@YAXPBXPAVFile@@PAI@Z
-pins	0x000080B7	??_GPartitionFilterRelationship@@MAEPAXI@Z
 pins	0x00008170	?findOrInsert@ControlBarOverrideMapABI@@QAEAAPBVCommandButton@@ABVAsciiString@@@Z
 pins	0x000082F6	?insert_unique@?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@PAVLocomotorTemplate@@@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@PAVLocomotorTemplate@@@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@PAVLocomotorTemplate@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4NameKeyType@@PAVLocomotorTemplate@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBW4NameKeyType@@PAVLocomotorTemplate@@@_STL@@@2@@2@U32@ABU?$pair@$$CBW4NameKeyType@@PAVLocomotorTemplate@@@2@@Z
 pins	0x00008391	??$__copy@PBUPrereqUnitRec@ProductionPrerequisite@@PAU12@H@_STL@@YAPAUPrereqUnitRec@ProductionPrerequisite@@PBU12@0PAU12@ABUrandom_access_iterator_tag@0@PAH@Z
@@ -6106,7 +6051,6 @@ pins	0x0000BF32	??1ButtonFlashTransition@@MAE@XZ
 pins	0x0000BF78	?getShowProps@OptionPreferences@@QAEEXZ
 pins	0x0000BFF5	?setBorderShroudLevel@TaintBuffer@@QAEXE@Z
 pins	0x0000C054	?find@ModuleTemplateMap@@QBE?AUModuleTemplateMapIterator@@ABH@Z
-pins	0x0000C176	?size@?$list@HV?$allocator@H@_STL@@@_STL@@QBEIXZ
 pins	0x0000C315	??0GeometryUpgradeBase@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x0000C315	?construct@QueueProductionExitUpdateBase@@QAEXPAVThing@@PBVModuleData@@@Z
 pins	0x0000C33D	?grantScience@Player@@QAEXW4ScienceType@@@Z
@@ -6135,11 +6079,8 @@ pins	0x0000CE5F	?findByCondition@RvaModuleData@@QBEPBURvaModelConditionInfo@@ABV
 pins	0x0000CED2	??$_Construct@UFactionVictoryParameters@@U1@@_STL@@YAXPAUFactionVictoryParameters@@ABU1@@Z
 pins	0x0000CF59	?scoreRowFinalInsertionSort@@YAXPAUScoreRowSortValue@@00@Z
 pins	0x0000D1F2	??_GTextOnFrameTransition@@MAEPAXI@Z
-pins	0x0000D3E1	?setPolicies@EmotionTrackerUpdateName@@QAEXVKindOfMask@@0@Z
-pins	0x0000D3E1	?setPolicies@RespawnPolicyMember@@QAEXURespawnPolicy@@0@Z
 pins	0x0000D71F	??$_Construct@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBVAsciiString@@UCoord3D@@@0@ABU10@@Z
 pins	0x0000D765	?unregister@AnimationSoundClientBehaviorGlobal@@QAEXPAVAnimationSoundClientBehavior@@@Z
-pins	0x0000D79C	??_GContinueState@@MAEPAXI@Z
 pins	0x0000D823	??1DisplayString@@MAE@XZ
 pins	0x0000D823	??1W3DDisplayStringBase@@UAE@XZ
 pins	0x0000D828	??1RetailLayoutString@@QAE@XZ
@@ -6194,7 +6135,6 @@ pins	0x0000F0A6	??0CritterEmitterUpdateModuleDataInner@@QAE@XZ
 pins	0x0000F0A6	??0FWWD_BaseModuleData@@QAE@XZ
 pins	0x0000F0A6	??0FWWDead_UpgradeMuxData@@QAE@XZ
 pins	0x0000F0A6	??0UpgradeModuleDataSub@@QAE@XZ
-pins	0x0000F105	?reallyDoFX@ParticleSystemFXNugget@@IBEXPBUCoord3D@@PBVMatrix3D@@PBVObject@@2@Z
 pins	0x0000F1C3	??1DemoTrapUpdateModuleData@@MAE@XZ
 pins	0x0000F277	?_M_insert_overflow@?$vector@UPrereqUnitRec@ProductionPrerequisite@@V?$allocator@UPrereqUnitRec@ProductionPrerequisite@@@_STL@@@_STL@@IAEXPAUPrereqUnitRec@ProductionPrerequisite@@ABU34@ABU__false_type@2@I_N@Z
 pins	0x0000F2FE	??A?$hash_map@W4NameKeyType@@P6APAVTransition@@XZU?$hash@W4NameKeyType@@@rts@@U?$equal_to@W4NameKeyType@@@4@V?$allocator@U?$pair@$$CBW4NameKeyType@@P6APAVTransition@@XZ@_STL@@@_STL@@@_STL@@QAEAAP6APAVTransition@@XZABW4NameKeyType@@@Z
@@ -6321,7 +6261,6 @@ pins	0x00013462	??0SpecialDisguiseUpdateBase@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x00013476	??0Money@@QAE@ABV0@@Z
 pins	0x00013552	?loadRoadsHelper6@W3DRoadBuffer@@QAEXXZ
 pins	0x000135E8	?insert_unique@?$_Rb_tree@U?$pair@HH@_STL@@U?$pair@$$CBU?$pair@HH@_STL@@PAVTeamPrototype@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@HH@_STL@@PAVTeamPrototype@@@_STL@@@2@U?$less@U?$pair@HH@_STL@@@2@V?$allocator@U?$pair@$$CBU?$pair@HH@_STL@@PAVTeamPrototype@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@HH@_STL@@PAVTeamPrototype@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBU?$pair@HH@_STL@@PAVTeamPrototype@@@_STL@@@2@@2@U32@ABU?$pair@$$CBU?$pair@HH@_STL@@PAVTeamPrototype@@@2@@Z
-pins	0x00013647	?updatePos@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@@Z
 pins	0x0001366F	?setStatus@Object@@QAEXV?$BitFlags@$0CN@@@_N@Z
 pins	0x00013746	??4StlStr@@QAEAAV0@PBD@Z
 pins	0x00013796	?_M_range_initialize@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@AAEXPBG0ABUforward_iterator_tag@2@@Z
@@ -6349,7 +6288,6 @@ pins	0x00014470	??$_M_allocate_and_copy@PBUPrereqUnitRec@ProductionPrerequisite@
 pins	0x00014565	??0ContestableContainModuleDataBase@@QAE@XZ
 pins	0x00014637	?isPointOnBridge@Bridge@@QAE_NPBUCoord3D@@@Z
 pins	0x0001478B	?hasAnyObjects@Team@@QAE_N_N@Z
-pins	0x000148A8	?GadgetTextEntrySetCursorPosition@@YAXPAVGameWindow@@I@Z
 pins	0x0001491B	?apply@ObjectAttemptDamageHook@@QAEXPAVDamageInfo@@@Z
 pins	0x00014952	?getText@SubtitleEntry@@QBE?AVAsciiString@@XZ
 pins	0x00014961	??$_M_allocate_and_copy@PBVProductionPrerequisite@@@?$vector@VProductionPrerequisite@@V?$allocator@VProductionPrerequisite@@@_STL@@@_STL@@IAEPAVProductionPrerequisite@@IPBV2@0@Z
@@ -6441,7 +6379,6 @@ pins	0x00016F2C	?applyDifficultyBonuses@ScriptActionsDifficultyListNode@@QAEX_N@
 pins	0x00016F95	?construct@DefaultModuleTemplate1CtorShim@FXParticleSystem@@QAEXXZ
 pins	0x000170BC	?getConstSlot@GameInfo@@QBEPBVGameSlot@@H@Z
 pins	0x000170D0	?addNugget@EmotionSystem@@QAEXPAVEmotionNugget@@@Z
-pins	0x000170DA	?doSpecialPowerAtLocation@SpecialPowerModuleInterface@@QAEXPAVSpecialPowerLocation@@PAVSpecialPowerCommandOptions@@@Z
 pins	0x000170E4	??0ALU_DeepBase@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x000170E4	??0BB_DeepBase@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x000170E4	??0BFU_DeepBase@@QAE@PAVThing@@PBVModuleData@@@Z
@@ -6504,7 +6441,6 @@ pins	0x00017BD9	??0RetailLayoutString@@QAE@XZ
 pins	0x00017BD9	??0W3DQuadrupedElement@@QAE@XZ
 pins	0x00017C10	?getUnpackCost@CastleBehavior@@QBEIPAVPlayer@@@Z
 pins	0x00017C56	?updateCenter@BaseHeightMapUpdateCamera@@QAEXPAVCameraClass@@@Z
-pins	0x00017CC4	??1TurretStateMachine@@MAE@XZ
 pins	0x00017D05	??0?$_Vector_base@UGeometryRecord@@V?$allocator@UGeometryRecord@@@_STL@@@_STL@@QAE@IABV?$allocator@UGeometryRecord@@@1@@Z
 pins	0x00017D64	??1CrossFadeImage@@MAE@XZ
 pins	0x00017DFA	?getStatusBits@Object@@QBE?AV?$BitFlags@$0CN@@@XZ
@@ -6614,7 +6550,6 @@ pins	0x0001A401	??1W3DModelDrawModuleDataMember@@QAE@XZ
 pins	0x0001A48D	?removeOverrideTeamRelationship@Team@@QAEXI@Z
 pins	0x0001A492	?removeTreesAndPropsForConstruction@BaseHeightMapRenderObjClass@@QAEXPBUCoord3D@@ABVGeometryInfo@@M@Z
 pins	0x0001A5F5	?_M_lower_bound@?$_Rb_tree@U?$pair@HH@_STL@@U?$pair@$$CBU?$pair@HH@_STL@@PAVTeamPrototype@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@HH@_STL@@PAVTeamPrototype@@@_STL@@@2@U?$less@U?$pair@HH@_STL@@@2@V?$allocator@U?$pair@$$CBU?$pair@HH@_STL@@PAVTeamPrototype@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@HH@_STL@@PAVTeamPrototype@@@_STL@@@2@ABU?$pair@HH@2@@Z
-pins	0x0001A6B3	?sendSpecial@AIGroup@@QAEXPBUCoord3D@@HHHH@Z
 pins	0x0001A780	??$_M_allocate_and_copy@PAPAX@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@IAEPAPAXIPAPAX0@Z
 pins	0x0001A780	??$_M_allocate_and_copy@PBQAX@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@IAEPAPAXIPBQAX0@Z
 pins	0x0001A95B	?getLayer@Pathfinder@@QAEHPBUCoord3D@@@Z
@@ -6639,7 +6574,6 @@ pins	0x0001B33D	?construct@BoxEmissionVolumeModuleCtorShim@FXParticleSystem@@QAE
 pins	0x0001B34C	?setMapSize@GameSpyStagingRoom@@QAEXI@Z
 pins	0x0001B405	?validMovementTerrain@Pathfinder@@QAE_NHPBVLocomotor@@PBUCoord3D@@@Z
 pins	0x0001B5DB	?setMap@GameSpyStagingRoom@@QAEXVAsciiString@@@Z
-pins	0x0001B5F9	?setFlipRecursive@W3DTerrainBackground@@IAEXHHH@Z
 pins	0x0001B60D	?_M_lower_bound@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@V1@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@V1@@_STL@@@2@ABVAsciiString@@@Z
 pins	0x0001B770	_W3AtlParseLocaleAcp@0
 pins	0x0001B77A	?indent@StreamWriter@@QAEXH@Z
@@ -6736,11 +6670,8 @@ pins	0x0001D7C8	?computeApproachPosition@DockUpdate@@IAE?AUCoord3D@@HPAVObject@@
 pins	0x0001D980	?find@CostMapShim@@QAE?AUCostMapIteratorShim@@ABH@Z
 pins	0x0001D999	?_M_erase@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@V1@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@V1@@_STL@@@2@@Z
 pins	0x0001D9C1	?_M_erase@?$_Rb_tree@IU?$pair@$$CBIPAVState@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAVState@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAVState@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIPAVState@@@_STL@@@2@@Z
-pins	0x0001D9DA	?removePos@Pathfinder@@QAEXPAVObject@@@Z
 pins	0x0001DB15	?newMap@Player@@QAEXXZ
 pins	0x0001DBBA	?findDefinition@AttributeModifierDefinitionStore@@QAEPAUAttributeModifierDefinition@@I@Z
-pins	0x0001DD40	??0SiegeDeploySpecialPowerBase@@QAE@PAVThing@@PBVModuleData@@@Z
-pins	0x0001DD40	??0WeaponModeSpecialPowerUpdateBase@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x0001DDE5	?getPlayerFromMask@PlayerList@@QAEPAVPlayer@@G@Z
 pins	0x0001DE26	??0LargeGroupAudioUnusedKnownKeysBase@@QAE@ABV0@@Z
 pins	0x0001DFE8	?findBrokenBridge@Pathfinder@@QAEHPBXPBVCoord3D@@1@Z
@@ -6807,12 +6738,8 @@ pins	0x0002047D	??AModuleTemplateMap@ModuleFactory@@QAEAAVModuleTemplate@1@ABH@Z
 pins	0x00020671	?getCell@Pathfinder@@QAEPAVPathfindCell@@W4PathfindLayerEnum@@HH@Z
 pins	0x000206BC	?ReAcquireResources@WaterTracksRenderSystemInitShim@@QAEXXZ
 pins	0x0002083D	??1ParticleSystemTemplateZA@@QAE@XZ
-pins	0x00020865	?calcPhysicsXformHoverOrWings@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z
 pins	0x000209FA	?getWeaponSetFlags@Object@@QBEABVWeaponSetFlags@@XZ
 pins	0x00020AFE	?_M_pop_front_aux@?$deque@VPlayingAudioRef@@V?$allocator@VPlayingAudioRef@@@_STL@@@_STL@@IAEXXZ
-pins	0x00020B08	?addAudioEventEx@AudioManager@@QAEIPBVAudioEventRTS@@HHH@Z
-pins	0x00020B08	?audioManagerAddEventHelper@@YGIPBVAudioEventRTS@@HHH@Z
-pins	0x00020B08	_audioManagerAddEventHelper@16
 pins	0x00020C98	?_M_insert_overflow@?$vector@UEvaSideSounds@@V?$allocator@UEvaSideSounds@@@_STL@@@_STL@@IAEXPAUEvaSideSounds@@ABU3@ABU__false_type@2@I_N@Z
 pins	0x00020D24	?erase@?$list@VPlayingAudioRef@@V?$allocator@VPlayingAudioRef@@@_STL@@@_STL@@QAE?AU?$_List_iterator@VPlayingAudioRef@@U?$_Nonconst_traits@VPlayingAudioRef@@@_STL@@@2@U32@@Z
 pins	0x00020D9C	??1AIStateMachine@@MAE@XZ
@@ -6837,7 +6764,6 @@ pins	0x0002191D	?notifyModelConditionChanged@Object@@QAEXXZ
 pins	0x00021927	?formatInteger@@YAPAVStreamWriter@@PAV1@I@Z
 pins	0x00021927	?u1FormatPointer@@YAXPAVINI@@PAX@Z
 pins	0x00021CB0	??0?\@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@QAE@ABV01@@Z
-pins	0x00021D14	??1DecalMeshClass@@UAE@XZ
 pins	0x00021D96	?hasAnyObjects@TeamPrototype@@QAE_N_N@Z
 pins	0x00021DEB	??$__copy@PAUParticleSysBoneInfo@@PAU1@H@_STL@@YAPAUParticleSysBoneInfo@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 pins	0x00021DEB	??$__copy@PAUQuantityModifier@@PAU1@H@_STL@@YAPAUQuantityModifier@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
@@ -6942,7 +6868,6 @@ pins	0x0002514E	??1ObjectHelper@@UAE@XZ
 pins	0x0002517B	??1?$pair@$$CBJVLadderPref@@@_STL@@QAE@XZ
 pins	0x0002517B	??1?$pair@$$CBVAsciiString@@V1@@_STL@@QAE@XZ
 pins	0x0002517B	??1?$pair@$$CBW4NameKeyType@@VObjectCreationList@@@_STL@@QAE@XZ
-pins	0x000251AD	?finishSpecialPower@SpecialPowerModule@@QAEXI@Z
 pins	0x000251D0	?_M_insert_overflow@?$vector@UHideShowSubObjInfo@ModelConditionInfo@@V?$allocator@UHideShowSubObjInfo@ModelConditionInfo@@@_STL@@@_STL@@IAEXPAUHideShowSubObjInfo@ModelConditionInfo@@ABU34@ABU__false_type@2@I_N@Z
 pins	0x000252B6	?invert@?$DeathModelFlags@$09@@QBEXPAV1@@Z
 pins	0x00025306	??0AudioEventRTS@@QAE@ABVAsciiString@@@Z
@@ -7041,7 +6966,6 @@ pins	0x00027471	?compareNoCase@AsciiString@@QBEHABV1@@Z
 pins	0x00027570	??0?$vector@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QAE@ABV01@@Z
 pins	0x000275BB	??1FlightDeckBehaviorModuleData@@UAE@XZ
 pins	0x000275E8	??_GPartitionFilterPlayerAffiliation@@MAEPAXI@Z
-pins	0x00027651	?calcPhysicsXformThrust@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z
 pins	0x000278B8	??1?$DefaultModule@$05@FXParticleSystem@@UAE@XZ
 pins	0x00027903	?aiMoveToAndEvacuate@AICommandInterface@@QAEXPBUCoord3D@@W4CommandSourceType@@@Z
 pins	0x00027921	?load@GameWindowTransitionsHandler@@QAEXXZ
@@ -7118,7 +7042,6 @@ pins	0x0002A14E	?getTerrainLighting@OptionPreferences@@QAEEXZ
 pins	0x0002A185	??4ScienceVecStorage@@QAEAAV0@ABV0@@Z
 pins	0x0002A1DF	??_GOrConditionAllocation@@MAEPAXI@Z
 pins	0x0002A216	?findParticleSystemByID@ParticleSystemManager@@QAE?AVParticleSystemHandle@@W4ParticleSystemID@@@Z
-pins	0x0002A284	?applyMotiveForce@PhysicsBehavior@@QAEXPBUCoord3D@@@Z
 pins	0x0002A379	??0MobMemberSlavedUpdate@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x0002A6D5	?fillCurrentLANGameInfo@@YAXPADI@Z
 pins	0x0002A76B	?construct@LightningDrawModuleCtorShim@FXParticleSystem@@QAEXAAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@PBX@Z
@@ -7230,9 +7153,7 @@ pins	0x0002E3C0	??0ParticleSystemZA@@QAE@PAVParticleSystemTemplateZA@@HH@Z
 pins	0x0002E3FC	??1DynamicDecalFXNugget@@MAE@XZ
 pins	0x0002E5F0	??$__copy@PAUWeaponTemplateSet@@PAU1@H@_STL@@YAPAUWeaponTemplateSet@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 pins	0x0002E5FA	?setNextOptimized@PathNode@@QAEXPAV1@@Z
-pins	0x0002E636	?prepFollow@AIGroup@@QAEXW4CommandSourceType@@H@Z
 pins	0x0002E68B	?commonInit@AudioEventRTS@@QAEXXZ
-pins	0x0002E735	?setFlipRecursive@W3DTerrainBackground@@IAEXHHHH@Z
 pins	0x0002E89D	??_GSmartBombTargetHomingUpdate@@MAEPAXI@Z
 pins	0x0002E91A	??$_Construct@UHorzLine@@U1@@_STL@@YAXPAUHorzLine@@ABU1@@Z
 pins	0x0002EA3C	?setDebugPath@Pathfinder@@QAEXPAVPath@@@Z
@@ -7248,7 +7169,6 @@ pins	0x0002EF2D	?allocateBridgeBuffers@W3DBridgeBuffer@@AAEXXZ
 pins	0x0002F01D	?aptPalantirOnSpellBookUIShown@@YAXXZ
 pins	0x0002F022	?_M_insert_overflow@?$vector@UPayload@DeliverPayloadNugget@@V?$allocator@UPayload@DeliverPayloadNugget@@@_STL@@@_STL@@IAEXPAUPayload@DeliverPayloadNugget@@ABU34@ABU__false_type@2@I_N@Z
 pins	0x0002F06D	??0LargeGroupAudioKeyMap@@QAE@ABV0@@Z
-pins	0x0002F095	?_M_copy@?$_Rb_tree@GU?$pair@$$CBGE@_STL@@U?$_Select1st@U?$pair@$$CBGE@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGE@_STL@@@2@@_STL@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBGE@_STL@@@2@PAU32@0@Z
 pins	0x0002F1CB	?iterateObjects@Player@@QBEXP6AXPAVObject@@PAX@Z1@Z
 pins	0x0002F28E	?getMap@GameSpyStagingRoom@@QBE?AVAsciiString@@XZ
 pins	0x0002F28E	?getMapTo@GameInfoMapShim@@QBEPAVAsciiString@@PAV2@@Z
@@ -7299,7 +7219,6 @@ pins	0x000307E7	?setStatus@Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z
 pins	0x00030959	??1OrConditionAllocation@@MAE@XZ
 pins	0x000309CC	?Free_Definitions@DefinitionMgrClass@@SAXXZ
 pins	0x000309F4	??1ClearanceTestingSlowDeathBehaviorModuleDataMember@@QAE@XZ
-pins	0x00030A8A	?privateFireWeapon@Weapon@@QAE_NPBVObject@@PBUCoord3D@@0H1HHHPAH@Z
 pins	0x00030B48	?erase@?$vector@VLivingWorldArmy@@V?$allocator@VLivingWorldArmy@@@_STL@@@_STL@@QAEPAVLivingWorldArmy@@PAV3@0@Z
 pins	0x00030BDE	??1?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@3@@_STL@@QAE@XZ
 pins	0x00030C56	?setLeavingPlayerID@NetPlayerLeaveCommandMsg@@QAEXE@Z
@@ -7348,7 +7267,6 @@ pins	0x00031D9F	?requestCallback@BuddyThreadClass@@QAEXPAVGPConnection@@PAUGPRec
 pins	0x00031DB8	?updateVotes@DisconnectMenu@@QAEXHH@Z
 pins	0x00031DBD	?assign@EvaMessageVector@@QAEXABV1@@Z
 pins	0x00031EFD	?construct@DefaultModuleTemplate7CopyCtorShim@FXParticleSystem@@QAEXPBX@Z
-pins	0x00031F7A	?clearModelConditionState@Object@@QAEXH@Z
 pins	0x00031F7A	?clearModelConditionState@Object@@QAEXW4ModelConditionFlagType@@@Z
 pins	0x00031F7A	?clearStatus@Object@@QAEXW4ObjectStatusTypes@@@Z
 pins	0x00031F8E	?testForAll@?$BitFlags@$0MA@@@QBE_NABV1@@Z
@@ -7417,7 +7335,6 @@ pins	0x000344A0	??$_Construct@VLivingWorldPlayerArmy@@V1@@_STL@@YAXPAVLivingWorl
 pins	0x00034559	??0MissingAnimClass@@QAE@PBD@Z
 pins	0x000345B8	?_M_insert_overflow@?$vector@VLivingWorldPlayerArmy@@V?$allocator@VLivingWorldPlayerArmy@@@_STL@@@_STL@@IAEXPAVLivingWorldPlayerArmy@@ABV3@ABU__false_type@2@I_N@Z
 pins	0x00034649	??$_M_allocate_and_copy@PBUEvaMessageInfo@@@?$vector@UEvaMessageInfo@@V?$allocator@UEvaMessageInfo@@@_STL@@@_STL@@IAEPAUEvaMessageInfo@@IPBU2@0@Z
-pins	0x000346DA	??$find@H@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@1@ABH@Z
 pins	0x0003475C	??0StructureCollapseOCLVector@@QAE@XZ
 pins	0x00034789	?intersectsVisibleBounds@W3DVolumetricShadow@@QBE_NABVAABoxClass@@@Z
 pins	0x00034847	?parse@SphereEmissionVolumeTemplateParseShim@FXParticleSystem@@QAEXPAVINI@@@Z
@@ -7434,7 +7351,6 @@ pins	0x00034E3C	?xfer@PathfindCell@@QAEXPAVXfer@@@Z
 pins	0x00034EDC	??0WeaponBonusUpdate@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x00034F95	?__unguarded_partition@@YAPAUQ3SortElem16@@PAU1@0U1@UQ3SortCompare@@@Z
 pins	0x000351C5	?getUserName@LanLobbyUserNamePrefs@@QAE?AVUnicodeString@@XZ
-pins	0x000351D9	?getStructureCompletionInterface@Object@@QAEPAVStructureCompletionInterface@@XZ
 pins	0x00035337	?internalChangeHealth@ActiveBody@@UAEXM_N@Z
 pins	0x000353FF	?get_allocator@?$vector@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QBE?AV?$allocator@UGeometryShape@@@2@XZ
 pins	0x00035490	?construct@RenderObjectUpdateTemplateCtorShim@FXParticleSystem@@QAEXXZ
@@ -7625,7 +7541,6 @@ pins	0x0003CCD1	?hasAnyObjects@Team@@QBE_NPBVObjectFilter@@_N@Z
 pins	0x0003CF51	?get_allocator@?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QBE?AV?$allocator@PAVObject@@@2@XZ
 pins	0x0003CF92	??$_Construct@U?$pair@$$CBIPAX@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBIPAX@0@ABU10@@Z
 pins	0x0003D028	??1ReverseSoundTransition@@MAE@XZ
-pins	0x0003D041	??1RopeInfo@ChinookCombatDropState@@QAE@XZ
 pins	0x0003D055	??0HordeGarrisonContainModuleDataBase@@QAE@XZ
 pins	0x0003D055	??0SiegeEngineContainModuleData@@QAE@XZ
 pins	0x0003D0EB	?advanceUpdate@SpecialAbilityUpdate@@QAEXXZ
@@ -7683,7 +7598,6 @@ pins	0x0003E6A3	??0ParticleSystemTemplateTail@FXParticleSystem@@QAE@ABV01@@Z
 pins	0x0003E6DA	??ALANPreferences@@QAEAAVAsciiString@@ABV1@@Z
 pins	0x0003E6DA	??APassMap@@QAEAAVAsciiString@@ABV1@@Z
 pins	0x0003E6DA	??APreferenceMap@@QAEAAVAsciiString@@ABV1@@Z
-pins	0x0003E757	?finish@ElvenWoodSpecialPower@@QAEXPAVSpecialPowerLocation@@@Z
 pins	0x0003E865	?removeParticle@ParticleSystemManager@@QAEXPAVParticle@@@Z
 pins	0x0003E8F1	?construct@ButterflyDrawTemplateCtorShim@FXParticleSystem@@QAEXXZ
 pins	0x0003EA7C	??1WeaponModeSpecialPowerUpdateModuleData@@UAE@XZ
@@ -7713,13 +7627,11 @@ pins	0x0003F503	??0ArrowStormUpdateModuleDataBase@@QAE@XZ
 pins	0x0003F503	??0GiveUpgradeUpdateModuleDataBase@@QAE@XZ
 pins	0x0003F503	??0ModelConditionSpecialAbilityUpdateModuleDataBase@@QAE@XZ
 pins	0x0003F503	??0SpecialDisguiseUpdateModuleDataBase@@QAE@XZ
-pins	0x0003F503	??0SpecialPowerModuleData@@QAE@XZ
 pins	0x0003F503	??0WeaponFireSpecialAbilityUpdateModuleDataBase@@QAE@XZ
 pins	0x0003F553	?parse@LifeEventTemplateParseShim@FXParticleSystem@@QAEXPAVINI@@@Z
 pins	0x0003F6E8	?aptPalantirOnButtonSpell@@YAXPAD@Z
 pins	0x0003F8AA	?setMap@CustomMatchPreferences@@QAEXVAsciiString@@@Z
 pins	0x0003F94F	??1Script@@MAE@XZ
-pins	0x0003F990	?findEnemyNear@AI@@QAEPAVObject@@PAV2@MHHH@Z
 pins	0x0003FA67	??0WOLLoginNickList@@QAE@ABV0@@Z
 pins	0x0003FC7E	?allocate@ShadowPool@@QAE_NHH@Z
 pins	0x0003FC97	?applyTopplingForce@ToppleUpdate@@QAEXPBUCoord3D@@MI@Z
@@ -7749,7 +7661,6 @@ pins	0x000406FB	?pick@BridgeAreaEffectsRandomPositionShim@@QAEXPAVTerrainRoadTyp
 pins	0x00040728	?freeScorchBuffers@BaseHeightMapRenderObjClass@@AAEXXZ
 pins	0x00040732	?aiFacePosition@AICommandInterface@@QAEXPBUCoord3D@@H@Z
 pins	0x00040746	?forceFireWeapon@Weapon@@QAEPAVObject@@PBV2@PBUCoord3D@@@Z
-pins	0x00040791	?deleteLoadScreen@GameLogicClientUpdate@@QAEXXZ
 pins	0x0004093A	??$__find@U?$_Rb_tree_iterator@HU?$_Const_traits@H@_STL@@@_STL@@H@_STL@@YA?AU?$_Rb_tree_iterator@HU?$_Const_traits@H@_STL@@@0@U10@0ABHABUinput_iterator_tag@0@@Z
 pins	0x00040953	?getTerrainTexture@WorldHeightMap@@QAE?AVTerrainTextureRef@@XZ
 pins	0x00040953	?getTerrainTexture@WorldHeightMap@@QAEXPAVTerrainTextureRef@@@Z
@@ -7766,7 +7677,6 @@ pins	0x00040CB4	?_M_initialize_buckets@?$hashtable@U?$pair@$$CBHV?$list@VExperie
 pins	0x00040CF0	?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@AAEXI@Z
 pins	0x00040DB3	??1LANPreferences@@QAE@XZ
 pins	0x00040DB3	??1LanLobbyUserNamePrefs@@QAE@XZ
-pins	0x00040DC2	?receiveGrant@StealthUpdate@@QAEX_NI@Z
 pins	0x00040DFE	?setMapCRC@GameSpyStagingRoom@@QAEXI@Z
 pins	0x000410BA	?construct@DefaultModuleTemplate6CopyCtorShim@FXParticleSystem@@QAEXPBX@Z
 pins	0x0004115F	?groupGuardPosition@AIGroup@@QAEXPBUCoord3D@@W4GuardMode@1@W4CommandSourceType@1@@Z
@@ -7776,7 +7686,6 @@ pins	0x000412C2	?refreshLayout@GameWindowManager@@QAEXPAX@Z
 pins	0x000413AD	??$_Destroy@PAUHideShowSubObjInfo@ModelConditionInfo@@@_STL@@YAXPAUHideShowSubObjInfo@ModelConditionInfo@@0@Z
 pins	0x000413B2	?isValid@ObjectFilter@@QBE_NXZ
 pins	0x000414BB	??1T2VBaseA@@UAE@XZ
-pins	0x00041579	?writeLANGameInfo@@YAXPBVLANGameInfo@@PADI@Z
 pins	0x00041597	?aptPalantirOnButtonSpellStore@@YAXXZ
 pins	0x0004167D	?_M_skip_to_next@?$_Hashtable_iterator@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@PBVGameWindow@@UhashConstGameWindowPtr@WindowVideoManager@@U?$_Select1st@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@@2@U?$equal_to@PBVGameWindow@@@2@V?$allocator@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@@2@@_STL@@QAEPAU?$_Hashtable_node@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@@2@XZ
 pins	0x0004169B	?erase@?$list@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UCoord3D@@U?$_Nonconst_traits@UCoord3D@@@_STL@@@2@U32@0@Z
@@ -7802,7 +7711,6 @@ pins	0x0004284D	??0?$BitFlags@$0BDA@@@QAE@W4BogusInitType@0@HHHH@Z
 pins	0x00042884	?startProneEffects@ProneUpdate@@AAEXXZ
 pins	0x000428A7	?construct_from@DefaultModuleTemplate00BaseCopyShim@FXParticleSystem@@QAEXPBX@Z
 pins	0x000428ED	?hide@Shell@@QAEX_N@Z
-pins	0x00042915	??_GTurretStateMachine@@MAEPAXI@Z
 pins	0x00042A7D	?openMouse@DirectInputMouse@@AAEXXZ
 pins	0x00042AC3	?xfer@?$BitFlags@$0L@@@QAEXPAVXfer@@@Z
 pins	0x00042B27	??_GMoney@@MAEPAXI@Z
@@ -7814,7 +7722,6 @@ pins	0x00042EA6	??$__copy@PAVAsciiString@@PAV1@H@_STL@@YAPAVAsciiString@@PAV1@00
 pins	0x00042EDD	?attachModel@Drawable@@QAEXVAsciiString@@_NH@Z
 pins	0x00042F2D	??1SupplyTruckAIUpdate@@UAE@XZ
 pins	0x00042F64	?remove@BuffManagerRegistry@@QAEXPAVBuffManager@@@Z
-pins	0x00042FDC	?_M_erase@?$_Rb_tree@GU?$pair@$$CBGE@_STL@@U?$_Select1st@U?$pair@$$CBGE@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGE@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGE@_STL@@@2@@Z
 pins	0x0004338D	?_M_insert@?$hashtable@U?$pair@$$CBVAsciiString@@VBannerType@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@VBannerType@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@VBannerType@@@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBVAsciiString@@VBannerType@@@2@ABU32@@Z
 pins	0x00043612	??1?$DefaultModule@$06@FXParticleSystem@@UAE@XZ
 pins	0x000438AB	??1BannerCarrierUpgrade@@QAE@XZ
@@ -7934,7 +7841,6 @@ pins	0x00047E38	?getSelectedPortraitImage@ThingTemplatePortraitShim@@QBEPBVImage
 pins	0x00047EB0	?_M_skip_to_next@?$_Hashtable_iterator@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@PBVGameWindow@@UhashConstGameWindowPtr@WindowVideoManager@@U?$_Select1st@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@@2@U?$equal_to@PBVGameWindow@@@2@V?$allocator@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@@2@@_STL@@QAEPAU?$_Hashtable_node@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@@2@XZ
 pins	0x00047EBA	?invoke@LoadGameFadeWrapper@@UAEIM_N@Z
 pins	0x00047ED8	?query@Object@@QAE_NPAV1@H@Z
-pins	0x00047F5A	??0Object@@QAE@PBVThingTemplate@@ABV?$BitFlags@$0FG@@@PAVTeam@@IH@Z
 pins	0x000480F4	?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z
 pins	0x00048108	?Release_Ref@SkyBoxRenderObject@@QAEXXZ
 pins	0x000481E9	?_M_clear@?$vector@UNugget@ModuleInfo@@V?$allocator@UNugget@ModuleInfo@@@_STL@@@_STL@@IAEXXZ
@@ -7954,7 +7860,6 @@ pins	0x00048851	?xferInteger_48851@@YAXAAVXfer@@AAH@Z
 pins	0x000488BA	?erase@?$map@VAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@_STL@@@3@@_STL@@QAEIABVAsciiString@@@Z
 pins	0x000488E7	??$_M_allocate_and_copy@PBQAX@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@IAEPAPAXIPBQAX0@Z
 pins	0x000488F6	?update@AIMoveOutOfTheWayStateUpdateShim@@QAE?AW4StateReturnType@@XZ
-pins	0x0004897D	??_GAIBusyState@@MAEPAXI@Z
 pins	0x00048A3B	??0BaseModuleData@@QAE@XZ
 pins	0x00048A3B	??0FirestormDynamicGeometryInfoUpdateModuleDataBase@@QAE@XZ
 pins	0x00048A3B	??0GiantBirdAIUpdateModuleDataBase@@QAE@XZ
@@ -7983,7 +7888,6 @@ pins	0x00049378	??0RiderChangeContainBase@@QAE@PAVThing@@PBVModuleData@@@Z
 pins	0x000493BE	?_M_erase@?$_Rb_tree@$$CBV?$BitFlags@$0L@@@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@U?$_Select1st@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@@3@UMapHelper@?$SparseMatchFinder@VArmorTemplateSet@@V?$BitFlags@$0L@@@@@V?$allocator@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@@2@@Z
 pins	0x0004941D	??0AudioEventRTS@@QAE@ABVAsciiString@@PBUCoord3D@@H@Z
 pins	0x0004949A	?resetHelper4949a@@YAXXZ
-pins	0x000494AE	??0?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@ABV01@@Z
 pins	0x00049553	?getDecayFilename@AudioEventRTS@@QAE?AVAsciiString@@XZ
 pins	0x00049585	?applyAttributeModifier@AttributeModifierPoolUpdate@@QAE_NABVAsciiString@@H@Z
 pins	0x00049684	??1GameResultsResponseQueueWide@@QAE@XZ
@@ -8006,8 +7910,6 @@ pins	0x0004A1EC	?setCursor@Mouse@@UAEXH@Z
 pins	0x0004A1EC	?setCursor@Win32Mouse@@UAEXH@Z
 pins	0x0004A232	?assign@ParticleSystemTemplateTailAssignShim@FXParticleSystem@@QAEXPBX@Z
 pins	0x0004A2F5	?initFromMesh@W3DShadowGeometry@@QAEHPAVRenderObjClass@@HPAV1@@Z
-pins	0x0004A327	?clientSafeQuickDoesPathExist@Pathfinder@@QAE_NPAVObject@@PBVCoord3D@@1H@Z
-pins	0x0004A327	?slowDoesPathExist@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z
 pins	0x0004A340	?MessageBoxOk@@YAPAVGameWindow@@VUnicodeString@@0P6AXXZ@Z
 pins	0x0004A363	?getFileLengthMS@AudioManager@@QBEMVAsciiString@@@Z
 pins	0x0004A426	??0DamDieModuleData@@QAE@XZ
@@ -8084,10 +7986,8 @@ pins	0x00087F10	??0?$_STLP_alloc_proxy@IHV?$allocator@H@_STL@@@_STL@@QAE@ABV?$al
 pins	0x00088060	?_M_destroy_nodes@?$_Deque_base@HV?$allocator@H@_STL@@@_STL@@IAEXPAPAH0@Z
 pins	0x00089190	?_M_initialize_map@?$_Deque_base@HV?$allocator@H@_STL@@@_STL@@IAEXI@Z
 pins	0x0008A450	?destroy@GameMessageListDestructorShim@@QAEXXZ
-pins	0x0008F880	?clear@?$hashtable@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@W4NameKeyType@@U?$hash@W4NameKeyType@@@rts@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@@2@U?$equal_to@W4NameKeyType@@@5@V?$allocator@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@@2@@_STL@@QAEXXZ
 pins	0x0008FAB0	?insert_unique_noresize@?$hashtable@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@W4NameKeyType@@U?$hash@W4NameKeyType@@@rts@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@@2@U?$equal_to@W4NameKeyType@@@5@V?$allocator@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@@2@W4NameKeyType@@U?$hash@W4NameKeyType@@@rts@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@@2@U?$equal_to@W4NameKeyType@@@6@V?$allocator@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBW4NameKeyType@@PAVBucket@@@2@@Z
 pins	0x0008FB70	?resize@?$hashtable@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@W4NameKeyType@@U?$hash@W4NameKeyType@@@rts@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@@2@U?$equal_to@W4NameKeyType@@@5@V?$allocator@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@@2@@_STL@@QAEXI@Z
-pins	0x0008FF00	?_M_initialize_buckets@?$hashtable@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@W4NameKeyType@@U?$hash@W4NameKeyType@@@rts@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@@2@U?$equal_to@W4NameKeyType@@@5@V?$allocator@U?$pair@$$CBW4NameKeyType@@PAVBucket@@@_STL@@@2@@_STL@@AAEXI@Z
 pins	0x00092C20	??0?$_STLP_alloc_proxy@PAU?$_List_node@PAUAudioRequest@@@_STL@@U12@V?$allocator@U?$_List_node@PAUAudioRequest@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@PAUAudioRequest@@@_STL@@@1@PAU?$_List_node@PAUAudioRequest@@@1@@Z
 pins	0x00092CB0	??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@M@_STL@@@_STL@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@M@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@M@_STL@@@_STL@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@M@_STL@@@1@@Z
 pins	0x00094CD0	??0?$_STLP_alloc_proxy@PAVAsciiString@@V1@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@ABV?$allocator@VAsciiString@@@1@PAVAsciiString@@@Z
@@ -8362,8 +8262,6 @@ pins	0x0034EF80	?create@ScriptEngineCreateNamedMapRevealShim@@QAEXABVAsciiString
 pins	0x00352DB0	?write@ConditionWriteChunkShim@@SAXAAVDataChunkOutput@@PAVCondition@@@Z
 pins	0x003546E0	?_M_initialize_map@?$_Deque_base@PAXV?$allocator@PAX@_STL@@@_STL@@IAEXI@Z
 pins	0x00357D30	?run@ConditionDuplicateShim@@QBEPAVCondition@@XZ
-pins	0x0035EE70	?finish@XmlNameSlotList@@QAEHXZ
-pins	0x0035EE70	?finish@XmlNameSlotList@@QAEXXZ
 pins	0x0035EF50	?count@XmlNameSlotList@@QAEHXZ
 pins	0x0035EF60	?tagAt@XmlNameSlotList@@QAEPBDH@Z
 pins	0x0035EF90	?nameAt@XmlNameSlotList@@QAEPBDH@Z
@@ -8427,11 +8325,7 @@ pins	0x003C16A0	?insert_overflow@UnsignedShortInsertOverflowShim@_STL@@QAEXPAGAB
 pins	0x003CD590	??0LargeGroupAudioUnusedKnownKeys@@QAE@ABV0@@Z
 pins	0x003D3380	??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@_STL@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@_STL@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@1@@Z
 pins	0x003DBDC0	?_M_insert@?$_Rb_tree@HU?$pair@$$CBHE@_STL@@U?$_Select1st@U?$pair@$$CBHE@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHE@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHE@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHE@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBHE@2@0@Z
-pins	0x003E6EE0	?examineNeighboringCells@Pathfinder@@IAEHPAVPathfindCell@@0ABVLocomotorSet@@_N2HABUICoord2D@@PBVObject@@H@Z
-pins	0x003E9720	?updateGoal@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z
-pins	0x003E9720	?updateGoal@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z
 pins	0x003EC8C0	?findSafePath@Pathfinder@@EAEPAVPath@@PBVObject@@ABVLocomotorSet@@PBUCoord3D@@22M@Z
-pins	0x003F0F40	?checkForAdjust@Pathfinder@@QAEEPAVObject@@ABVLocomotorSet@@EHHHHEPAUCoord3D@@PBU4@MPAPAVPathfindCell@@H@Z
 pins	0x003F18E0	?iterateCircular2@Pathfinder@@QAE_NPAUICoord2D@@HPAX@Z
 pins	0x003F68B0	?setType@PathfindCell@@QAEXW4CellType@1@@Z
 pins	0x003F6E10	?releaseInto@MixFileInfoBuffer@@QAEXPAX@Z
@@ -8441,7 +8335,6 @@ pins	0x003FF570	??1?$_Rb_tree@PAVPathNode@@U?$pair@QAVPathNode@@H@_STL@@U?$_Sele
 pins	0x003FF630	??1?$_Rb_tree@HU?$pair@$$CBHPAVPathNode@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVPathNode@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVPathNode@@@_STL@@@2@@_STL@@QAE@XZ
 pins	0x004019F0	??A?$map@PAVPathNode@@HU?$less@PAVPathNode@@@_STL@@V?$allocator@U?$pair@QAVPathNode@@H@_STL@@@3@@_STL@@QAEAAHABQAVPathNode@@@Z
 pins	0x00401A80	??A?$map@HPAVPathNode@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVPathNode@@@_STL@@@3@@_STL@@QAEAAPAVPathNode@@ABH@Z
-pins	0x00410E10	?calcPhysicsXformHoverOrWings@Drawable@@IAEXPBVLocomotor@@AAUPhysicsXformInfo@1@@Z
 pins	0x00416D20	?getDisplayName@Drawable@@QBEDAAVUnicodeString@@@Z
 pins	0x00416FA0	?assign@Q2FlagOwner@@QAEXH@Z
 pins	0x00416FC0	?query@Q2FlagOwner@@QAE_NH@Z
@@ -8533,7 +8426,6 @@ pins	0x005A6470	?emit@LookAtTranslator@@QAEXPAULookAtEvent@@@Z
 pins	0x005A67E0	?translateGameMessage@LookAtTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z
 pins	0x005A8140	?equal@AsciiStringEqualityShim@@SA_NABVAsciiString@@0@Z
 pins	0x005ADC10	?evaluateForceAttack@CommandTranslator@@AAEHPAVDrawable@@PBVCoord3D@@W4CommandEvaluateType@@@Z
-pins	0x005ADE90	?evaluateContextCommand@CommandTranslator@@AAE?AW4CommandEvaluateType@@PAVDrawable@@PBVCoord3D@@W42@@Z
 pins	0x005BC270	?next@CampaignGetNextMissionShim@@QAEPAVMission@@PAV2@@Z
 pins	0x005C21D0	?apply@U1Sub@@QAEXPAVU1CachedHolder@@@Z
 pins	0x005C2590	??0?$_STLP_alloc_proxy@PAU?$_List_node@UCoord3D@@@_STL@@U12@V?$allocator@U?$_List_node@UCoord3D@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@UCoord3D@@@_STL@@@1@PAU?$_List_node@UCoord3D@@@1@@Z
@@ -8594,11 +8486,6 @@ pins	0x00660750	?push_back_aux@DequePingRequestThunkShim@_STL@@QAEXPBX@Z
 pins	0x00660880	?push_back_aux@DequePingResponseThunkShim@_STL@@QAEXPBX@Z
 pins	0x00661CA0	?setQuitting@Connection@@QAEXI@Z
 pins	0x00664D20	?send@ConnectionManagerSendFrameDataShim@@QAEXII@Z
-pins	0x00665120	?_M_erase@?$_Rb_tree@GU?$pair@$$CBGE@_STL@@U?$_Select1st@U?$pair@$$CBGE@_STL@@@2@U?$FileIDLess@$0GGFBCA@@@V?$allocator@U?$pair@$$CBGE@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGE@_STL@@@2@@Z
-pins	0x00665170	?_M_erase@?$_Rb_tree@GU?$pair@$$CBGH@_STL@@U?$_Select1st@U?$pair@$$CBGH@_STL@@@2@U?$FileIDLess@$0GGFBHA@@@V?$allocator@U?$pair@$$CBGH@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGH@_STL@@@2@@Z
-pins	0x00667820	??1?$_Rb_tree@GU?$pair@$$CBGE@_STL@@U?$_Select1st@U?$pair@$$CBGE@_STL@@@2@U?$FileIDLess@$0GGFBCA@@@V?$allocator@U?$pair@$$CBGE@_STL@@@2@@_STL@@QAE@XZ
-pins	0x00667B50	?_M_erase@?$_Rb_tree@GU?$pair@$$CBGVAsciiString@@@_STL@@U?$_Select1st@U?$pair@$$CBGVAsciiString@@@_STL@@@2@U?$FileIDLess@$0GGHLFA@@@V?$allocator@U?$pair@$$CBGVAsciiString@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGVAsciiString@@@_STL@@@2@@Z
-pins	0x00668990	??1?$_Rb_tree@GU?$pair@$$CBGVAsciiString@@@_STL@@U?$_Select1st@U?$pair@$$CBGVAsciiString@@@_STL@@@2@U?$FileIDLess@$0GGHLFA@@@V?$allocator@U?$pair@$$CBGVAsciiString@@@_STL@@@2@@_STL@@QAE@XZ
 pins	0x0066B720	?count@DisconnectManagerCountVotesShim@@QAEHH@Z
 pins	0x0066BC30	?isPlayerVotedOut@DisconnectManagerIsPlayerVotedOutShim@@QAE_NHPAVConnectionManager@@@Z
 pins	0x0066E870	?getNATPortAllocationScheme@FirewallHelperClassGetNATPortAllocationSchemeShim@@QAEHHPAG0AA_N1@Z
@@ -8633,7 +8520,6 @@ pins	0x00683830	?queueSend@Transport@@QAE_NPAUNetPacketAddress@@PBEH@Z
 pins	0x00684630	?read@UDPReadShim@@QAEHPAEIPAUsockaddr_in@@@Z
 pins	0x00684900	?bind@UDPBindShim@@QAEHIG@Z
 pins	0x006869C0	??0LANPlayer@@QAE@ABV0@@Z
-pins	0x0068BFA0	?handleGameStart@LANAPI@@IAEXPAULANMessage@@I@Z
 pins	0x00690490	?ParseGameOptionsString@@YA_NPAVLANGameInfo@@VAsciiString@@PADI@Z
 pins	0x006922E0	?begin@?$hashtable@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@@2@U?$equal_to@VAsciiString@@@5@V?$allocator@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@@2@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@@2@U?$equal_to@VAsciiString@@@6@V?$allocator@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@@2@@2@XZ
 pins	0x0069CC60	??$__copy@U?$_Deque_iterator@HU?$_Const_traits@H@_STL@@@_STL@@U?$_Deque_iterator@HU?$_Nonconst_traits@H@_STL@@@2@H@_STL@@YA?AU?$_Deque_iterator@HU?$_Nonconst_traits@H@_STL@@@0@U?$_Deque_iterator@HU?$_Const_traits@H@_STL@@@0@0U10@ABUrandom_access_iterator_tag@0@PAH@Z
@@ -8675,7 +8561,6 @@ pins	0x00725B70	?release@DistLODClassFreeShim@@QAEXXZ
 pins	0x00728250	?isCliffMappedTexture@WorldHeightMapIsCliffMappedTextureShim@@QAE_NHH@Z
 pins	0x0072EDF0	?shutdown@TerrainTracksShutdownShim@@QAEXXZ
 pins	0x0073C890	?pitchCameraOneFrame@W3DView@@AAEXXZ
-pins	0x00741360	?moveAlongWaypointPath@W3DView@@AAEXH_N@Z
 pins	0x00753160	??0?$_STLP_alloc_proxy@PAU?$_List_node@UCoord3D@@@_STL@@U12@V?$allocator@U?$_List_node@UCoord3D@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@UCoord3D@@@_STL@@@1@PAU?$_List_node@UCoord3D@@@1@@Z
 pins	0x00753280	?copy@ProductionPrerequisiteCopyShim@_STL@@SAPAVProductionPrerequisite@@PAV3@00ABUrandom_access_iterator_tag@2@PAH@Z
 pins	0x00753450	?destroy@ProductionPrerequisiteDestructorShim@@QAEXXZ
