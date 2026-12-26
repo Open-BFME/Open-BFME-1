@@ -131,9 +131,9 @@ public:
 	}
 };
 
-class Rva0020B860SpawnBehavior : public Rva0020B860UpdateModule
+class SpawnBehavior : public Rva0020B860UpdateModule
 {
-public:
+private:
 	// ?reclaimOrphanSpawn@SpawnBehavior@@AAEPAVObject@@XZ
 	Object *reclaimOrphanSpawn();
 };
@@ -150,7 +150,7 @@ public:
 };
 
 // ?reclaimOrphanSpawn@SpawnBehavior@@AAEPAVObject@@XZ
-Object *Rva0020B860SpawnBehavior::reclaimOrphanSpawn()
+Object *SpawnBehavior::reclaimOrphanSpawn()
 {
 	Player *player = getObject()->getControllingPlayer();
 	const Rva0020B860SpawnBehaviorModuleData *md = getSpawnBehaviorModuleData();

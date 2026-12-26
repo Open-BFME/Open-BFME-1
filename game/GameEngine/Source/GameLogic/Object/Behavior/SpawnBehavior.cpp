@@ -294,9 +294,7 @@ static void findClosestOrphan( Object *obj, void *userData )
 }  // findClosestOrphan
 
 // ------------------------------------------------------------------------------------------------
-// ?reclaimOrphanSpawn@SpawnBehavior@@AAEPAVObject@@XZ: retail body 0x20b860 lives in game/GameEngine/Source/GameLogic/Object/Contain/SpawnBehaviorReclaimOrphanSpawn.cpp;
-// the Zero Hour body here was a second strong definition.
-#pragma comment(linker, "/alternatename:?reclaimOrphanSpawn@SpawnBehavior@@AAEPAVObject@@XZ=?j_00019100@@YAXXZ")
+// ?reclaimOrphanSpawn@SpawnBehavior@@AAEPAVObject@@XZ: retail body 0x20b860 lives in game/GameEngine/Source/GameLogic/Object/Contain/SpawnBehaviorReclaimOrphanSpawn.cpp.
 
 // Retail SpawnBehavior::createSpawn (0x0020C3B0) is implemented in SpawnBehaviorCreateSpawn.cpp.
 
