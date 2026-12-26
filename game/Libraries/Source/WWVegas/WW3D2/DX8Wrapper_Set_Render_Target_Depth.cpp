@@ -46,6 +46,7 @@ private:
 	static IDirect3DSurface8 *CurrentDepthBuffer;
 	static IDirect3DSurface8 *DefaultRenderTarget;
 	static IDirect3DSurface8 *DefaultDepthBuffer;
+protected:
 	static bool IsRenderToTexture;
 };
 

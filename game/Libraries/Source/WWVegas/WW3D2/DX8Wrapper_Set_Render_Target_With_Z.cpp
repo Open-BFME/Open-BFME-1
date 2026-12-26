@@ -57,7 +57,7 @@ public:
 	static void Set_Render_Target(IDirect3DSurface8 *renderTarget, IDirect3DSurface8 *depthBuffer);
 	static void Set_Render_Target(IDirect3DSurface8 *renderTarget, bool useDefaultDepthBuffer);
 
-private:
+protected:
 	static bool IsRenderToTexture;
 };
 
