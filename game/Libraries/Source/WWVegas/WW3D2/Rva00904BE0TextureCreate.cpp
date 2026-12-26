@@ -1,22 +1,15 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
+// stlport
+#define Matrix4x4 Matrix4  // BFME renamed it
+#define __PLACEMENT_VEC_NEW_INLINE  // always.h/GameMemory.h define array placement-new themselves
+#include "dx8wrapper.h"
+
 // Retail 0x00904BE0 creates a D3D texture for the 0x0090C2F0 texture object.
 // The caller supplies the D3D pool and usage values after normalizing its
 // public mode flags.  The error report uses the BFME index-buffer debug stream.
 
-struct Rva00904BE0Device;
 struct Rva00904BE0Texture;
 
-extern "C" long __stdcall D3DXCreateTexture(
-	Rva00904BE0Device *device,
-	unsigned width,
-	unsigned height,
-	unsigned mip_levels,
-	unsigned usage,
-	unsigned format,
-	unsigned pool,
-	Rva00904BE0Texture **texture);
-
-extern Rva00904BE0Device *Rva01340534Device;
 extern void _bfme_debugRecordCallsite(int kind);
 
 class Rva00904BE0Message
@@ -82,10 +75,6 @@ public:
 extern void *g_Rva00F36E5C;
 #define g_rva00889690 ( *(Rva00889690Obj **)&g_Rva00F36E5C )
 
-// retail VA 0x0111D770: the "DX8 error " literal the debug stream reports.
-// Not recorded in dir32_addresses.csv, so it keeps an address-derived name.
-extern const char g_Va0111D770[];
-
 static __forceinline void Rva00904BE0Report(long result)
 {
 	if (result != 0)
@@ -93,7 +82,7 @@ static __forceinline void Rva00904BE0Report(long result)
 		_bfme_debugRecordCallsite(1);
 		g_rva00889690->slot60();
 		g_rva00889690->slot6c(0, 0)
-			->slot38((const void *)g_Va0111D770)
+			->slot38("DX8 error ")
 			->slot00((void *)result)
 			->slot4c(1);
 	}
@@ -107,43 +96,43 @@ Rva00904BE0Texture *Rva00904BE0CreateTexture(
 	unsigned pool,
 	unsigned usage)
 {
-	Rva00904BE0Texture *texture = 0;
+	IDirect3DTexture8 *texture = 0;
 
-	if (usage == 1)
+	if (usage == D3DUSAGE_RENDERTARGET)
 	{
 		long result = D3DXCreateTexture(
-			Rva01340534Device,
+			DX8Wrapper::_Get_D3D_Device8(),
 			width,
 			height,
 			mip_levels,
-			1,
-			format,
-			pool,
+			D3DUSAGE_RENDERTARGET,
+			static_cast<D3DFORMAT>(format),
+			static_cast<D3DPOOL>(pool),
 			&texture);
 		if (result < 0)
 			return 0;
 		if (result == 0)
-			return texture;
+			return reinterpret_cast<Rva00904BE0Texture *>(texture);
 		Rva00904BE0Report(result);
 	}
 	else
 	{
-		if (pool == 1 && usage == 0x200)
+		if (pool == D3DPOOL_MANAGED && usage == D3DUSAGE_DYNAMIC)
 			usage = 0;
 
 		long result = D3DXCreateTexture(
-			Rva01340534Device,
+			DX8Wrapper::_Get_D3D_Device8(),
 			width,
 			height,
 			mip_levels,
 			usage,
-			format,
-			pool,
+			static_cast<D3DFORMAT>(format),
+			static_cast<D3DPOOL>(pool),
 			&texture);
 		if (result == 0)
-			return texture;
+			return reinterpret_cast<Rva00904BE0Texture *>(texture);
 		Rva00904BE0Report(result);
 	}
 
-	return texture;
+	return reinterpret_cast<Rva00904BE0Texture *>(texture);
 }

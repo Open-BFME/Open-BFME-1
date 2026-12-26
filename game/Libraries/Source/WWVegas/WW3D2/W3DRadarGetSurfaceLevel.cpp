@@ -124,17 +124,13 @@ public:
 extern void *g_Rva00F36E5C;
 extern void _bfme_debugRecordCallsite( int kind );
 
-// retail VA 0x0111D770: the "DX8 error " literal the debug stream reports.
-// Not recorded in dir32_addresses.csv, so it keeps an address-derived name.
-extern const char g_Va0111D770[];
-
 static __forceinline void W3DRadarDX8ErrorCode( int result )
 {
 	if( result != 0 )
 	{
 		_bfme_debugRecordCallsite( 1 );
 		reinterpret_cast<BFMEIndexBufferDebugClass *>(g_Rva00F36E5C)->slot60();
-		reinterpret_cast<BFMEIndexBufferDebugClass *>(g_Rva00F36E5C)->slot6c( 0, 0 )->slot38( (const void *)g_Va0111D770 )
+		reinterpret_cast<BFMEIndexBufferDebugClass *>(g_Rva00F36E5C)->slot6c( 0, 0 )->slot38( "DX8 error " )
 			->slot00( result )->slot4c( 1 );
 	}
 }
