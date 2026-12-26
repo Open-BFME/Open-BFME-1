@@ -18,22 +18,11 @@
 **	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-// FILE: NameKeyGeneratorNameToLowercaseKey.cpp
-// Own TU for NameKeyGenerator::nameToLowercaseKey(const char*)@0x9EDD70 (187B).
-// Kept separate from Common/NameKeyGenerator.cpp because that file carries a
-// pre-existing nonmatching row (parseStringAsNameKeyType, a different BFME
-// function) that blocks whole-file byte verification, and this reconstruction
-// byte-matches independently here.
-//
-// BFME retail compiled this method against a stale header (a real in-image
-// inconsistency): its Bucket has NO vtable ({m_nextInSocket@0, m_key@4,
-// m_nameString@8}, 12 bytes) and m_sockets starts at this+4 with m_nextID at
-// this+0x2bf40 -- whereas the matched siblings (init/reset/nameToKey/
-// freeSockets) use the vptr'd Bucket with m_sockets at this+8 and m_nextID at
-// this+0x2bf44. Retail's early `if (!nameString) return NAMEKEY_INVALID;` is
-// also proven by the absence of the `s ? strlen(s) : 0` test in the
-// nameString store below. Model the stale layout locally so the shared shim
-// (used by the matched siblings) stays untouched.
+// The asset library's own string-to-key table, retail 0x009EDD70. Its layout is
+// older than the engine's NameKeyGenerator: buckets without a vtable, sockets at
+// +0x04, no key-to-bucket index. The engine's nameToLowercaseKey (0x00090140) is
+// NameKeyGeneratorNameToLowercaseKeyIndexed.cpp. See
+// targets/game/reverse/identity_evidence/009edd70-asset-library-namekey-class.md.
 
 #include "PreRTS.h"
 
@@ -42,38 +31,45 @@
 // emits the same out-of-line call retail makes (through its ILT thunk).
 UnsignedInt calcHashForLowercaseString(const char* p);
 
-//------------------------------------------------------------------------------------------------- 
-NameKeyType NameKeyGenerator::nameToLowercaseKey(const char* nameString)
+class Rva009EDD70NameKeyGenerator
 {
-	struct LegacyBucket
+public:
+	NameKeyType nameToLowercaseKey(const char *nameString);
+
+private:
+	enum { SOCKET_COUNT = 45007 };
+
+	struct Bucket
 	{
-		LegacyBucket() : m_nextInSocket(NULL), m_key(NAMEKEY_INVALID) { }
-		LegacyBucket *m_nextInSocket;
+		Bucket() : m_nextInSocket(NULL), m_key(NAMEKEY_INVALID) { }
+		Bucket *m_nextInSocket;
 		NameKeyType m_key;
 		AsciiString m_nameString;
 	};
-	LegacyBucket **const sockets = reinterpret_cast<LegacyBucket **>(reinterpret_cast<char *>(this) + 4);
-	UnsignedInt *const nextID = reinterpret_cast<UnsignedInt *>(reinterpret_cast<char *>(this) + 0x2bf40);
 
+	unsigned char m_pad00[4];
+	Bucket *m_sockets[SOCKET_COUNT];	// +0x04
+	UnsignedInt m_nextID;				// +0x2BF40
+};
+
+NameKeyType Rva009EDD70NameKeyGenerator::nameToLowercaseKey(const char *nameString)
+{
 	if (nameString == NULL)
 		return NAMEKEY_INVALID;
 
 	UnsignedInt hash = calcHashForLowercaseString(nameString) % SOCKET_COUNT;
 
-	// hmm, do we have it already?
-	for (LegacyBucket *b = sockets[hash]; b; b = b->m_nextInSocket)
+	for (Bucket *b = m_sockets[hash]; b; b = b->m_nextInSocket)
 	{
 		if (_strcmpi(nameString, b->m_nameString.str()) == 0)
-			return b->m_key; 
+			return b->m_key;
 	}
 
-	// nope, guess not. let's allocate it.
-	LegacyBucket *b = new LegacyBucket;
-	b->m_key = (NameKeyType)(*nextID)++;
+	Bucket *b = new Bucket;
+	b->m_key = (NameKeyType)m_nextID++;
 	b->m_nameString = nameString;
-	b->m_nextInSocket = sockets[hash];
-	sockets[hash] = b;
+	b->m_nextInSocket = m_sockets[hash];
+	m_sockets[hash] = b;
 
 	return b->m_key;
-
-}  // end nameToLowercaseKey
+}

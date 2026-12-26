@@ -37,7 +37,7 @@ public:
 	int m_lock;
 };
 
-class NameKeyGenerator
+class Rva009EDD70NameKeyGenerator
 {
 public:
 	NameKeyType nameToLowercaseKey(const char *name);
@@ -52,7 +52,7 @@ private:
 	unsigned char m_unmodelled_000[0x2c];
 	CRITICAL_SECTION m_lock;
 	unsigned char m_unmodelled_048[0x1a8];
-	NameKeyGenerator *m_hash_context;
+	Rva009EDD70NameKeyGenerator *m_hash_context;
 };
 
 class AssetRegistry;

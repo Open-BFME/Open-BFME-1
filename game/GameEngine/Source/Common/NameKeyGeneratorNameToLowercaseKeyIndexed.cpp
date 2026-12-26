@@ -1,9 +1,9 @@
 // cl: /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /DNDEBUG /MD /EHsc /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/sweep /Iinputs/reference/shims/namekeygenerator /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // stlport
 
-// The current-layout copy of NameKeyGenerator::nameToLowercaseKey.  Unlike
-// the stale-header copy at 0x009EDD70, this body uses the vptr'd 16-byte Bucket
-// and maintains BFME's reverse key-to-Bucket index.
+// NameKeyGenerator::nameToLowercaseKey: buckets with a vtable, plus BFME's
+// reverse key-to-Bucket index. The asset library's older table (0x009EDD70) is
+// NameKeyGeneratorNameToLowercaseKey.cpp.
 
 #include "PreRTS.h"
 

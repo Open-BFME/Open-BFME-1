@@ -26040,5 +26040,75 @@
   "after_sha256": "9389b45aeca6508b6efdc7403237863d2e9dbcdc1d55f0a313f75344d923e521",
   "evidence": "targets/game/reverse/identity_evidence/001d9630-creation-helper-matrix-callee.md",
   "reason": "Retail's two calls in 0x001D9630 reach 0x00132200. setTransformMatrix is the separate matched body at 0x00132350; the inline wrapper gave that name to a five-byte jump."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/UnclaimedMemberTailForwarders.cpp",
+  "new_path": "game/GameEngine/Source/Common/UnclaimedMemberTailForwarders.cpp",
+  "old_name": "NameKeyGenerator",
+  "new_name": "Rva009EDD70NameKeyGenerator",
+  "before_sha256": "2ee34bdc414b88db1da7c2e7c1027b736dde01beafc45d2829ca7ad27a6f2c57",
+  "after_sha256": "285cf32d70a2bd0775c08c22a48cf5c507d46f413d811879f676d49defa8326f",
+  "evidence": "targets/game/reverse/identity_evidence/009edd70-asset-library-namekey-class.md",
+  "reason": "Two classes shared one name. 0x009EDD70 has a different layout from NameKeyGenerator and only the asset library calls it; retail does not name its class. The name NameKeyGenerator::nameToLowercaseKey goes to 0x00090140, which the ILT oracle confirms."
+ },
+ {
+  "old_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/BfmeObjEME_bfmeGetEME.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/BfmeObjEME_bfmeGetEME.cpp",
+  "old_name": "NameKeyGenerator",
+  "new_name": "Rva009EDD70NameKeyGenerator",
+  "before_sha256": "462698c238327f6001cdeca700e23d3650c52dabf58f8e4402333a17979c54b0",
+  "after_sha256": "f154b91680e0a961818ef429beab3455ccd17b027bf0a96d855fa5e80b49d2bc",
+  "evidence": "targets/game/reverse/identity_evidence/009edd70-asset-library-namekey-class.md",
+  "reason": "Two classes shared one name. 0x009EDD70 has a different layout from NameKeyGenerator and only the asset library calls it; retail does not name its class. The name NameKeyGenerator::nameToLowercaseKey goes to 0x00090140, which the ILT oracle confirms."
+ },
+ {
+  "old_path": "game/Libraries/Source/assetmanager/Add_Prototype_Impl.cpp",
+  "new_path": "game/Libraries/Source/assetmanager/Add_Prototype_Impl.cpp",
+  "old_name": "NameKeyGenerator",
+  "new_name": "Rva009EDD70NameKeyGenerator",
+  "before_sha256": "67eefebde982f6616a02cc880853303551b5570452241a25fc4184c2f806c241",
+  "after_sha256": "81d4c8d8556f2a578910c7d91d5a32122ef475c9d15b3639750884ccee5bb8a3",
+  "evidence": "targets/game/reverse/identity_evidence/009edd70-asset-library-namekey-class.md",
+  "reason": "Two classes shared one name. 0x009EDD70 has a different layout from NameKeyGenerator and only the asset library calls it; retail does not name its class. The name NameKeyGenerator::nameToLowercaseKey goes to 0x00090140, which the ILT oracle confirms."
+ },
+ {
+  "old_path": "game/Libraries/Source/assetmanager/Find_Asset.cpp",
+  "new_path": "game/Libraries/Source/assetmanager/Find_Asset.cpp",
+  "old_name": "NameKeyGenerator",
+  "new_name": "Rva009EDD70NameKeyGenerator",
+  "before_sha256": "4e4f3caa580bb94e186e8cd68e1f1b7f42445fe289d6e98920ca9a3ee74c94ab",
+  "after_sha256": "61e7349aa6254fd2ed91a657abbfe06557db53bb4088b533ef7c7a10c6a4fbe9",
+  "evidence": "targets/game/reverse/identity_evidence/009edd70-asset-library-namekey-class.md",
+  "reason": "Two classes shared one name. 0x009EDD70 has a different layout from NameKeyGenerator and only the asset library calls it; retail does not name its class. The name NameKeyGenerator::nameToLowercaseKey goes to 0x00090140, which the ILT oracle confirms."
+ },
+ {
+  "old_path": "game/Libraries/Source/assetmanager/Gen_009EBA60Target_bfmeInvoke.cpp",
+  "new_path": "game/Libraries/Source/assetmanager/Gen_009EBA60Target_bfmeInvoke.cpp",
+  "old_name": "NameKeyGenerator",
+  "new_name": "Rva009EDD70NameKeyGenerator",
+  "before_sha256": "021243f7dcbe3572e679c3457598070f6594e42f0d4a0d2085906eff31b1c9b5",
+  "after_sha256": "0fb56483f5f31123b9105a37c5970e3cac5ba23e4b3c9423e344ff483292e4cc",
+  "evidence": "targets/game/reverse/identity_evidence/009edd70-asset-library-namekey-class.md",
+  "reason": "Two classes shared one name. 0x009EDD70 has a different layout from NameKeyGenerator and only the asset library calls it; retail does not name its class. The name NameKeyGenerator::nameToLowercaseKey goes to 0x00090140, which the ILT oracle confirms."
+ },
+ {
+  "old_path": "game/Libraries/Source/assetmanager/Render_Obj_Exists.cpp",
+  "new_path": "game/Libraries/Source/assetmanager/Render_Obj_Exists.cpp",
+  "old_name": "NameKeyGenerator",
+  "new_name": "Rva009EDD70NameKeyGenerator",
+  "before_sha256": "b15aba9ec2d42e9a1f37191ff8672a3cfabd180c21ed5a5bbe6b6d220c9c5490",
+  "after_sha256": "4989216891eb4b348262c6261b78622de5633b40449191ab9502e88df5004f32",
+  "evidence": "targets/game/reverse/identity_evidence/009edd70-asset-library-namekey-class.md",
+  "reason": "Two classes shared one name. 0x009EDD70 has a different layout from NameKeyGenerator and only the asset library calls it; retail does not name its class. The name NameKeyGenerator::nameToLowercaseKey goes to 0x00090140, which the ILT oracle confirms."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "NameKeyGenerator",
+  "new_name": "Rva009EDD70NameKeyGenerator",
+  "before_sha256": "9d0331e96f68f5cada266cabd306fede9aefa641afe76a27abcb445dc92cd284",
+  "after_sha256": "dc4ffc391679985137cefce830dcf8984b325f720e038519008d20f551b90161",
+  "evidence": "targets/game/reverse/identity_evidence/009edd70-asset-library-namekey-class.md",
+  "reason": "Two classes shared one name. 0x009EDD70 has a different layout from NameKeyGenerator and only the asset library calls it; retail does not name its class. The name NameKeyGenerator::nameToLowercaseKey goes to 0x00090140, which the ILT oracle confirms."
  }
 ]

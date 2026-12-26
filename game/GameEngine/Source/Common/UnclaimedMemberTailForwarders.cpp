@@ -134,7 +134,7 @@ class BfmeTexVGR;
 class BfmeMeshVGR { public: void bfmeSetVGR( int index, BfmeTexVGR **textures, int a, int b ); };
 class Rva00988F00Owner { public: float field2C() const; };
 #include "../../Include/Common/NameKeyType.h"
-class NameKeyGenerator { public: NameKeyType nameToLowercaseKey( const char *name ); };
+class Rva009EDD70NameKeyGenerator { public: NameKeyType nameToLowercaseKey( const char *name ); };
 class SegLineRendererClass { public: void Reset_Line(); };
 
 // mov ecx,[ecx+disp32] / jmp
@@ -159,7 +159,7 @@ void Rva0094DFB0Forward::forward( int index, BfmeTexVGR **textures, int a, int b
 class Rva0097E4E0Forward { public: float forward(); char m_lead[ 0x130 ]; Rva00988F00Owner *m_target; };
 float Rva0097E4E0Forward::forward() { return m_target->field2C(); }
 
-class Rva009EDE30Forward { public: NameKeyType forward( const char *name ); char m_lead[ 0x1F0 ]; NameKeyGenerator *m_target; };
+class Rva009EDE30Forward { public: NameKeyType forward( const char *name ); char m_lead[ 0x1F0 ]; Rva009EDD70NameKeyGenerator *m_target; };
 NameKeyType Rva009EDE30Forward::forward( const char *name ) { return m_target->nameToLowercaseKey( name ); }
 
 // add ecx,disp32 / jmp

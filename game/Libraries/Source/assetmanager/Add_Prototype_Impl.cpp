@@ -86,7 +86,7 @@ public:
 
 
 
-class NameKeyGenerator
+class Rva009EDD70NameKeyGenerator
 {
 public:
 	NameKeyType nameToLowercaseKey(const char *name);
@@ -129,7 +129,7 @@ private:
 	GenAssetHash m_map44;
 	GenAssetHash::iterator m_iterator58;
 	unsigned char m_unmodelled_060[0x190];
-	NameKeyGenerator *m_hash_context;
+	Rva009EDD70NameKeyGenerator *m_hash_context;
 };
 
 // ?Add_Prototype_Impl@AssetManagerImpl@@QAEXPAX@Z

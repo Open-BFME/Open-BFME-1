@@ -58,7 +58,7 @@ public:
 
 
 
-class NameKeyGenerator
+class Rva009EDD70NameKeyGenerator
 {
 public:
 	NameKeyType nameToLowercaseKey(const char *name);
@@ -96,7 +96,7 @@ private:
 	CRITICAL_SECTION m_lock;
 	GenAssetHash m_assets;
 	char m_gap[0x1f0 - 0x44 - sizeof(GenAssetHash)];
-	NameKeyGenerator *m_hash_context;
+	Rva009EDD70NameKeyGenerator *m_hash_context;
 };
 
 void Gen_009EBA60Target::bfmeInvoke(void *name, void *source)
