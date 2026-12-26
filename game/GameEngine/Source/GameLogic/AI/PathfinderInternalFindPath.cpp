@@ -25,6 +25,8 @@ struct Coord3D
 	float y;
 	float z;
 };
+// These copies are not the retail bodies; keep them off the retail names.
+#define rva003F6C30 rva003F6C30_LocalView
 #define BFME_HAVE_COORD3D
 #include "../../../Include/Common/ScalarTypes.h"
 
@@ -172,7 +174,7 @@ public:
     Bool isObstaclePresent(int);
     Bool startPathfind(PathfindCell *);
     void rva003F6F10();
-    // ?rva003F6C30@PathfindCell@@QAEXPAPAVPathfindCellInfo@@@Z absent-from-retail
+    // ?rva003F6C30_LocalView@PathfindCell@@QAEXPAPAVPathfindCellInfo@@@Z absent-from-retail
     __forceinline void rva003F6C30(PathfindCellInfo **head)
     {
         typedef void (PathfindCell::*Fn)(PathfindCellInfo **);
@@ -552,3 +554,6 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
     TRACE("24 return NULL");
     return 0;
 }
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?rva003F6C30@PathfindCell@@QAEXPAPAVPathfindCellInfo@@@Z=?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z")

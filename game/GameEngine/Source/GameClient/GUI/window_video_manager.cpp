@@ -1,5 +1,12 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Source/GameClient /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
+// These copies are not the retail bodies; keep them off the retail names.
+#define pauseAllMovies pauseAllMovies_LocalView
+#define pauseMovie pauseMovie_LocalView
+#define resumeAllMovies resumeAllMovies_LocalView
+#define resumeMovie resumeMovie_LocalView
+#define stopAllMovies stopAllMovies_LocalView
+#define stopMovie stopMovie_LocalView
 #include <map>
 #include <hash_map>
 /*

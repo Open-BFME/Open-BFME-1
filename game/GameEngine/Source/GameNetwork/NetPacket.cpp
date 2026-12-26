@@ -1,5 +1,7 @@
 // cl: /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/networkutil /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
 // stlport
+// These copies are not the retail bodies; keep them off the retail names.
+#define addAckCommand addAckCommand_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 #define __PLACEMENT_VEC_NEW_INLINE  // always.h/GameMemory.h define array placement-new themselves
 /*
@@ -2281,7 +2283,7 @@ Bool NetPacket::isFrameRepeat(NetCommandRef *msg) {
 /**
  * Add this ack command to the packet.  Returns true if successful.
  */
-// ?addAckCommand@NetPacket@@IAE_NPAVNetCommandRef@@GE@Z present-unmatched
+// ?addAckCommand_LocalView@NetPacket@@IAE_NPAVNetCommandRef@@GE@Z present-unmatched
 Bool NetPacket::addAckCommand(NetCommandRef *msg, UnsignedShort commandID, UnsignedByte originalPlayerID) {
 	if (isAckRepeat(msg)) {
 		if (m_packetLen >= MAX_PACKET_SIZE) {
@@ -2958,3 +2960,6 @@ void NetPacket::dumpPacketToLog() {
 	}
 	DEBUG_LOG(("End of packet dump\n"));
 }
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?addAckCommand@NetPacket@@IAE_NPAVNetCommandRef@@GE@Z=?addAckCommand@NetPacket@@IAE_NPAVNetCommandRef@@GEI@Z")

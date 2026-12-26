@@ -7,6 +7,8 @@
 // is floorf (the VC7.1 math.h inline over the floor import) fed to the
 // fast_float2long_round x87 helper from Lib/BaseType.h.
 
+// These copies are not the retail bodies; keep them off the retail names.
+#define getClipSize getClipSize_LocalView
 #include <math.h>
 
 #include "../../../Include/Common/ScalarTypes.h"

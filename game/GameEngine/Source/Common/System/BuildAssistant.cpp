@@ -1,5 +1,8 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/aicommandoutofline /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
 // stlport
+// These copies are not the retail bodies; keep them off the retail names.
+#define setMajorRadius setMajorRadius_LocalView
+#define setMinorRadius setMinorRadius_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 #define __PLACEMENT_VEC_NEW_INLINE  // always.h/GameMemory.h define array placement-new themselves
 // stlport
@@ -1361,3 +1364,7 @@ CanMakeType BuildAssistant::canMakeUnit( Object *builder, const ThingTemplate *w
 /** Start the process for selling the object in question */
 // ------------------------------------------------------------------------------------------------
 // ?sellObject@BuildAssistant@@UAEXPAVObject@@@Z: retail body 0x001003C0 lives in game/GameEngine/Source/Common/System/BuildAssistant_sellObject.cpp; the Zero Hour body here was a second strong definition.
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?setMajorRadius@GeometryInfo@@QAEXM@Z=?bfmeGoCJF@BfmeThingCJF@@QAEXPAX@Z")
+#pragma comment(linker, "/alternatename:?setMinorRadius@GeometryInfo@@QAEXM@Z=?bfmeGoCJG@BfmeThingCJG@@QAEXPAX@Z")

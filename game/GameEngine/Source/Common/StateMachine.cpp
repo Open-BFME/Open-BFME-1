@@ -29,6 +29,10 @@
 // Author: Michael S. Booth, January 2002
 
 // stlport
+// These copies are not the retail bodies; keep them off the retail names.
+#define resetToDefaultState resetToDefaultState_LocalView
+#define setGoalObject setGoalObject_LocalView
+#define setState setState_LocalView
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
@@ -833,3 +837,8 @@ bool Rva009EDF50Owner::m009EDF50(int id)
 {
 	return find(id) != end();
 }
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?resetToDefaultState@StateMachine@@UAE?AW4StateReturnType@@XZ=?bfmeStopJR@BfmeThingJR@@QAEHXZ")
+#pragma comment(linker, "/alternatename:?setGoalObject@StateMachine@@QAEXPBVObject@@@Z=?setValue@Rva001705A0Owner@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?setState@StateMachine@@UAE?AW4StateReturnType@@I@Z=?setState@StateMachine@@QAEPAXPAX@Z")

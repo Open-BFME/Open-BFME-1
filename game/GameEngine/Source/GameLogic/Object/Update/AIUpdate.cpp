@@ -1,5 +1,8 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/iniexception /Iinputs/reference/shims/turretai /Iinputs/reference/shims/aiupdatelayout /Iinputs/reference/shims/aicommandoutofline /Iinputs/reference/shims/sweep /Iinputs/reference/shims/locomotorpreferredheight /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
 // stlport
+// These copies are not the retail bodies; keep them off the retail names.
+#define clearWaypointQueue clearWaypointQueue_LocalView
+#define parseLocomotorSet parseLocomotorSet_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 #define __PLACEMENT_VEC_NEW_INLINE  // always.h/GameMemory.h define array placement-new themselves
 // stlport
@@ -5686,3 +5689,6 @@ Bool AIUpdateInterface::hasLocomotorForSurface(LocomotorSurfaceType surfaceType)
 void *forceAIUpdateGroupRecomputeSpeed() { void (AIGroup::*f)(void) = &AIGroup::recomputeGroupSpeed; return *(void **)&f; }
 // ?forceAIUpdateLocomotorTemplateVectorBegin@@YAPAXXZ absent-from-retail
 void *forceAIUpdateLocomotorTemplateVectorBegin() { LocomotorTemplateVector::const_iterator (LocomotorTemplateVector::*f)(void) const = &LocomotorTemplateVector::begin; return *(void **)&f; }
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?clearWaypointQueue@AIUpdateInterface@@QAEXXZ=?clear@Rva0026EE60@@QAEXXZ")

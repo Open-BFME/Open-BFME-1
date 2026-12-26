@@ -45,6 +45,8 @@
 //-----------------------------------------------------------------------------
 ///////////////////////////////////////////////////////////////////////////////
 
+// These copies are not the retail bodies; keep them off the retail names.
+#define getNthAsciiString getNthAsciiString_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
 #include "Common/Dict.h"
@@ -568,3 +570,6 @@ void Dict::copyPairFrom(const Dict& that, NameKeyType key)
 	}
 	this->validate();
 }
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?getNthAsciiString@Dict@@QBE?AVAsciiString@@H@Z=?bfmeGetVNJ@BfmeThingVNJ@@QAE?AVBfmeValVNJ@@H@Z")

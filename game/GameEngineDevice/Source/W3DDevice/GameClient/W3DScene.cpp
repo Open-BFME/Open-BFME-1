@@ -1,5 +1,8 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
+// These copies are not the retail bodies; keep them off the retail names.
+#define doRender doRender_LocalView
+#define flushOccludedObjectsIntoStencil flushOccludedObjectsIntoStencil_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
 **	Command & Conquer Generals Zero Hour(tm)
@@ -808,7 +811,7 @@ void renderStenciledPlayerColor( UnsignedInt color, UnsignedInt stencilRef, Bool
 }  // end renderStencilShadows
 
 #define MAX_VISIBLE_OCCLUDED_PLAYER_OBJECTS	512 //maximum number of occluded objects permitted per player
-// ?flushOccludedObjectsIntoStencil@RTS3DScene@@IAEXAAVRenderInfoClass@@@Z present-unmatched
+// ?flushOccludedObjectsIntoStencil_LocalView@RTS3DScene@@IAEXAAVRenderInfoClass@@@Z present-unmatched
 void RTS3DScene::flushOccludedObjectsIntoStencil(RenderInfoClass & rinfo)
 {
 	RenderObjClass *robj;
@@ -1176,7 +1179,7 @@ void RTS3DScene::removeDynamicLight(W3DDynamicLight * obj)
 //=============================================================================
 /** Render the scene */
 //=============================================================================
-// ?doRender@RTS3DScene@@QAEXPAVCameraClass@@@Z present-unmatched
+// ?doRender_LocalView@RTS3DScene@@QAEXPAVCameraClass@@@Z present-unmatched
 void RTS3DScene::doRender( CameraClass * cam )
 {
 	m_camera = cam;
@@ -1249,7 +1252,7 @@ void RTS2DScene::Customized_Render( RenderInfoClass &rinfo )
 //=============================================================================
 /** Render the scene */
 //=============================================================================
-// ?doRender@RTS2DScene@@QAEXPAVCameraClass@@@Z present-unmatched
+// ?doRender_LocalView@RTS2DScene@@QAEXPAVCameraClass@@@Z present-unmatched
 void RTS2DScene::doRender( CameraClass * cam )
 {
 
@@ -1333,3 +1336,7 @@ void RTS3DInterfaceScene::Customized_Render( RenderInfoClass &rinfo )
 
  *
  */
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?doRender@RTS2DScene@@QAEXPAVCameraClass@@@Z=?run@Rva00711A80@@QAEXPAX@Z")
+#pragma comment(linker, "/alternatename:?doRender@RTS3DScene@@QAEXPAVCameraClass@@@Z=?run@Rva007118F0@@QAEXPAX@Z")

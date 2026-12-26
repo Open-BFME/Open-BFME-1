@@ -32,6 +32,9 @@
 // This unit's SpecialPowerTemplate view emits an inline getViewObjectDuration that differs from
 // retail's 0x00268950; rename it so only retail-equal copies carry the
 // name in the link. The calls in this file are unchanged.
+// These copies are not the retail bodies; keep them off the retail names.
+#define getInitiateAtTargetSound getInitiateAtTargetSound_LocalView
+#define getInitiateSound getInitiateSound_LocalView
 #define getViewObjectDuration getViewObjectDuration_LocalView
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine

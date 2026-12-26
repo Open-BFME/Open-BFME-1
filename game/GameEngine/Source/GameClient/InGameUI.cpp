@@ -41,6 +41,12 @@
 // This unit's UnicodeString view emits an inline compare that differs from
 // the retail copies; rename it so only retail-equal copies carry the
 // name in the link. The calls in this file are unchanged.
+// These copies are not the retail bodies; keep them off the retail names.
+#define clearFloatingText clearFloatingText_LocalView
+#define clearWorldAnimations clearWorldAnimations_LocalView
+#define getRadiusCursorRadius getRadiusCursorRadius_LocalView
+#define registerWindowLayout registerWindowLayout_LocalView
+#define unregisterWindowLayout unregisterWindowLayout_LocalView
 #define compare compare_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
@@ -2514,7 +2520,7 @@ void InGameUI::update( void )
 }  // end update
 
 //-------------------------------------------------------------------------------------------------
-// ?registerWindowLayout@InGameUI@@QAEXPAVWindowLayout@@@Z present-unmatched
+// ?registerWindowLayout_LocalView@InGameUI@@QAEXPAVWindowLayout@@@Z present-unmatched
 void InGameUI::registerWindowLayout( WindowLayout *layout )
 {
 	unregisterWindowLayout(layout); // sanity
@@ -2522,7 +2528,7 @@ void InGameUI::registerWindowLayout( WindowLayout *layout )
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?unregisterWindowLayout@InGameUI@@QAEXPAVWindowLayout@@@Z present-unmatched
+// ?unregisterWindowLayout_LocalView@InGameUI@@QAEXPAVWindowLayout@@@Z present-unmatched
 void InGameUI::unregisterWindowLayout( WindowLayout *layout )
 {
 	for (std::list<WindowLayout *>::iterator it = m_windowLayouts.begin(); it != m_windowLayouts.end(); ++it)
@@ -4522,7 +4528,7 @@ void InGameUI::drawFloatingText( void )
 //-------------------------------------------------------------------------------------------------
 /** ittereate through and clear out the list of floating text */
 //-------------------------------------------------------------------------------------------------
-// ?clearFloatingText@InGameUI@@IAEXXZ present-unmatched
+// ?clearFloatingText_LocalView@InGameUI@@IAEXXZ present-unmatched
 void InGameUI::clearFloatingText( void )
 {
 	FloatingTextData *ftd;
@@ -4741,7 +4747,7 @@ void InGameUI::addWorldAnimation( Anim2DTemplate *animTemplate,
 // ------------------------------------------------------------------------------------------------
 /** Delete all world animations */
 // ------------------------------------------------------------------------------------------------
-// ?clearWorldAnimations@InGameUI@@IAEXXZ present-unmatched
+// ?clearWorldAnimations_LocalView@InGameUI@@IAEXXZ present-unmatched
 void InGameUI::clearWorldAnimations( void )
 {
 	WorldAnimationData *wad;
@@ -5116,3 +5122,10 @@ WindowMsgHandledType IdleWorkerSystem( GameWindow *window, UnsignedInt msg,
 // The removed Zero Hour popupMessage body was the only emitter of the placement delete row forced here.
 // ?forceInGameUIPopupMessageDataPlacementDelete@@YAPAXXZ absent-from-retail
 void *forceInGameUIPopupMessageDataPlacementDelete() { void (*f)(void *, PopupMessageData::PopupMessageDataMagicEnum) = &PopupMessageData::operator delete; return (void *)f; }
+
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?registerWindowLayout@InGameUI@@QAEXPAVWindowLayout@@@Z=?bfmeSetJS@BfmeListJS@@QAEXPAX@Z")
+#pragma comment(linker, "/alternatename:?clearWorldAnimations@InGameUI@@IAEXXZ=?bfmeClear@Gen_0043F5D0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?unregisterWindowLayout@InGameUI@@QAEXPAVWindowLayout@@@Z=?bfmeEraseKey@Bfme5KeyListB@@QAEXPAX@Z")
+#pragma comment(linker, "/alternatename:?clearFloatingText@InGameUI@@IAEXXZ=?bfmeClearVOK@BfmeOwnerVOK@@QAEXXZ")

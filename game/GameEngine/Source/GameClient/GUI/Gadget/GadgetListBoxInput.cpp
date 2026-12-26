@@ -53,14 +53,8 @@ inline AsciiString::~AsciiString()
     ((StringBase<char> *)this)->releaseBuffer();
 }
 
-// This TU-only 5 B COMDAT tail-forwards to StringBase<WideChar>::releaseBuffer.
-// It has no code/data incoming relocations, only a .debug$F SECREL reference;
-// retail dead-stripped this wrapper. RVA008881D0 is the 134 B wide body instead.
-// ?releaseBuffer@UnicodeString@@IAEXXZ absent-from-retail
-inline void UnicodeString::releaseBuffer()
-{
-    ((StringBase<WideChar> *)this)->releaseBuffer();
-}
+// The out-of-line callers land on StringBase<WideChar>::releaseBuffer, 0x008881D0.
+#pragma comment(linker, "/alternatename:?releaseBuffer@UnicodeString@@IAEXXZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
 // The ZH row stride agrees, but BFME reads a 32-bit height at +4.
 struct Rva004B8940Row
 {

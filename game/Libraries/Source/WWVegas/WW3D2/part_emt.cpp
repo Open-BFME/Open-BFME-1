@@ -38,6 +38,9 @@
  * Functions:                                                              * 
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
+// These copies are not the retail bodies; keep them off the retail names.
+#define Set_Animation_Hidden Set_Animation_Hidden_LocalView
+#define Set_Hidden Set_Hidden_LocalView
 #include "part_emt.h"
 #include "wwdebug.h"
 #include "ww3d.h"

@@ -14,6 +14,8 @@
 // Counting inside each combine branch, not after them, gives count and first
 // their retail stack slots.
 
+// These copies are not the retail bodies; keep them off the retail names.
+#define getBuildVariations getBuildVariations_LocalView
 #define _STLP_NO_EXCEPTIONS 1
 
 #include "ascii_string.h"

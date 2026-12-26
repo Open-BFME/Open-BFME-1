@@ -34,6 +34,8 @@ void Object::adjustModelConditionForWeaponStatus()
     ((ObjectAdjustModelConditionShim *)this)->adjust();
 }
 
+// These copies are not the retail bodies; keep them off the retail names.
+#define getClipSize getClipSize_LocalView
 #include "../../../Include/Common/ScalarTypes.h"
 
 

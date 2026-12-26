@@ -1,5 +1,9 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/asciistringsetoutofline /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
+// These copies are not the retail bodies; keep them off the retail names.
+#define findTeamPrototypeByID findTeamPrototypeByID_LocalView
+#define hasAnyBuildings hasAnyBuildings_LocalView
+#define setAttackPriorityName setAttackPriorityName_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
 **	Command & Conquer Generals Zero Hour(tm)
@@ -608,7 +612,7 @@ void *forceTeamFactoryPrototypeMapIndex()
 // TeamFactory_findTeamPrototypeByName_Thunk.cpp (retail 0x000F2320).
 
 // ------------------------------------------------------------------------
-// ?findTeamPrototypeByID@TeamFactory@@QAEPAVTeamPrototype@@I@Z present-unmatched
+// ?findTeamPrototypeByID_LocalView@TeamFactory@@QAEPAVTeamPrototype@@I@Z present-unmatched
 TeamPrototype *TeamFactory::findTeamPrototypeByID( TeamPrototypeID id )
 {
 	TeamPrototypeMap::iterator it;
@@ -1740,7 +1744,7 @@ void Team::setControllingPlayer(Player *newController)
 }
 
 // ------------------------------------------------------------------------
-// ?setAttackPriorityName@Team@@QAEXVAsciiString@@@Z present-unmatched
+// ?setAttackPriorityName_LocalView@Team@@QAEXVAsciiString@@@Z present-unmatched
 void Team::setAttackPriorityName(AsciiString name)
 {
 	if (m_proto) m_proto->setAttackPriorityName(name);
@@ -2448,3 +2452,8 @@ void *forceTeamFactoryTeamAboutToBeDeleted()
 	void (TeamFactory::*function)(Team* team) = &TeamFactory::teamAboutToBeDeleted;
 	return *(void **)&function;
 }
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?setAttackPriorityName@Team@@QAEXVAsciiString@@@Z=?bfmeApplyXG@Gen_000ED960@@QAEXVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?hasAnyBuildings@Team@@QBE_NV?$BitFlags@$0HE@@@@Z=?hasAnyObjects@Team@@QBE_NPBVObjectFilter@@_N@Z")
+#pragma comment(linker, "/alternatename:?findTeamPrototypeByID@TeamFactory@@QAEPAVTeamPrototype@@I@Z=?bfmeGo1107A@BfmeW1107@@QAEPAUBfmeQ1107@@H@Z")

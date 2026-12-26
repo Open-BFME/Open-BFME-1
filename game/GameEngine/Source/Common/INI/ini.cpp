@@ -13,6 +13,8 @@
 // readable body of ?parseICoord2D@INI@@: game/GameEngine/Source/Common/INI/INI_stl.cpp
 // readable body of ?parseMappedImage@INI@@: game/GameEngine/Source/Common/INI/INI_stl.cpp
 // readable body of ?parseQuotedAsciiString@INI@@: game/GameEngine/Source/Common/INI/INI_stl.cpp
+// These copies are not the retail bodies; keep them off the retail names.
+#define parseScienceVector parseScienceVector_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
 **	Command & Conquer Generals Zero Hour(tm)

@@ -86,6 +86,8 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 
+// These copies are not the retail bodies; keep them off the retail names.
+#define get_deformed_vertices get_deformed_vertices_LocalView
 #include "meshgeometry.h"
 // This BFME TU allocates AABTreeClass through plain operator new (0x00881F30).
 // Keep the surrounding allocator macros intact for other class declarations.

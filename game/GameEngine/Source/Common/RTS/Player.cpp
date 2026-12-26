@@ -1,6 +1,8 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /DZH_EMIT_POOL_GLUE /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/sweep /Iinputs/reference/shims/aicommandoutofline /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
 // Retail's containers use STLport's node allocator (see inputs/reference/shims/stlp_nodealloc), so the list/vector/map COMDATs this TU emits match the retail-shaped copies.
+// These copies are not the retail bodies; keep them off the retail names.
+#define hasUpgradeInProduction hasUpgradeInProduction_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
 **	Command & Conquer Generals Zero Hour(tm)
@@ -2786,7 +2788,7 @@ Bool Player::hasUpgradeComplete( UpgradeMaskType testMask )
 //=================================================================================================
 /** Does the player have this upgrade In Production*/
 //=================================================================================================
-// ?hasUpgradeInProduction@Player@@QAE_NPBVUpgradeTemplate@@@Z present-unmatched
+// ?hasUpgradeInProduction_LocalView@Player@@QAE_NPBVUpgradeTemplate@@@Z present-unmatched
 Bool Player::hasUpgradeInProduction( const UpgradeTemplate *upgradeTemplate )
 {
 	UpgradeMaskType testMask = upgradeTemplate->getUpgradeMask();
@@ -4351,3 +4353,6 @@ void Player::loadPostProcess( void )
 // tools/ilt_oracle.py confirms the name at the thunk). Player::update copies
 // m_playerTeamPrototypes through it out of line, so this unit emits it.
 template std::list<TeamPrototype*>::list(const std::list<TeamPrototype*>&);
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?hasUpgradeInProduction@Player@@QAE_NPBVUpgradeTemplate@@@Z=?bfmeHasBit@Gen_000D2480@@QBE_NPBVBfmeThingEL@@@Z")

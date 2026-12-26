@@ -2,6 +2,10 @@
 // stlport
 // Retail's containers use STLport's node allocator (see inputs/reference/shims/stlp_nodealloc), so the vector COMDATs this TU emits match the retail-shaped copies.
 // stlport-range-errors: vendored (these rows match only with STLport's extern __stl_throw_* calls, which offset another shape difference; see inputs/reference/shims/stlport_bfme/stl/_range_errors.h)
+// These copies are not the retail bodies; keep them off the retail names.
+#define allocateObjectID allocateObjectID_LocalView
+#define isIntroMoviePlaying isIntroMoviePlaying_LocalView
+#define timeOutGameStart timeOutGameStart_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
 **	Command & Conquer Generals Zero Hour(tm)
@@ -38,6 +42,8 @@
 #define deleteOverrides_void deleteOverrides(void); Overridable *zhInlineDeleteOverrides(void)
 #define deleteOverrides_ deleteOverrides()
 #define deleteOverrides(a) deleteOverrides_##a
+// The Zero Hour body below is not the retail one; keep it off the retail name.
+#define isInMultiplayerGame isInMultiplayerGame_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 #include "Common/Overridable.h"
 #undef deleteOverrides
@@ -2711,7 +2717,7 @@ void GameLogic::processCommandList( CommandList *list )
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// ?isIntroMoviePlaying@GameLogic@@QAE_NXZ present-unmatched
+// ?isIntroMoviePlaying_LocalView@GameLogic@@QAE_NXZ present-unmatched
 Bool GameLogic::isIntroMoviePlaying()
 {
 	/// @todo remove this hack
@@ -3789,7 +3795,7 @@ Object *GameLogic::getFirstObject( void )
 // ------------------------------------------------------------------------------------------------
 /** Return a new unique object id. */
 // ------------------------------------------------------------------------------------------------
-// ?allocateObjectID@GameLogic@@QAE?AW4ObjectID@@XZ present-unmatched
+// ?allocateObjectID_LocalView@GameLogic@@QAE?AW4ObjectID@@XZ present-unmatched
 ObjectID GameLogic::allocateObjectID( void )
 {
 	/// @todo Find unused value in current object set
@@ -4241,7 +4247,7 @@ void GameLogic::testTimeOut( void )
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// ?timeOutGameStart@GameLogic@@QAEXXZ present-unmatched
+// ?timeOutGameStart_LocalView@GameLogic@@QAEXXZ present-unmatched
 void GameLogic::timeOutGameStart( void )
 {
 	DEBUG_LOG(("We got the Force TimeOut Start Message\n"));
@@ -5286,3 +5292,8 @@ void Rva0038DA10GameLogic::update(int phase) {
     }
     --depth;
 }
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?allocateObjectID@GameLogic@@QAE?AW4ObjectID@@XZ=?postInc@Rva003830A0@@QAEHXZ")
+#pragma comment(linker, "/alternatename:?timeOutGameStart@GameLogic@@QAEXXZ=?apply@Rva00383730@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?isIntroMoviePlaying@GameLogic@@QAE_NXZ=?bfmeGoFGA@BfmeThingFGA@@QAEHXZ")

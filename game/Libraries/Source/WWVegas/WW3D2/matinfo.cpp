@@ -1,5 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
 // stlport
+// These copies are not the retail bodies; keep them off the retail names.
+#define Reset Reset_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
 **	Command & Conquer Generals Zero Hour(tm)
@@ -329,7 +331,7 @@ void MaterialCollectorClass::Collect_Materials(MeshModelClass *legacyMesh)
     }
 }
 
-// ?Reset@MaterialCollectorClass@@QAEXXZ present-unmatched
+// ?Reset_LocalView@MaterialCollectorClass@@QAEXXZ present-unmatched
 void MaterialCollectorClass::Reset(void)
 {
 	for (int ti=0; ti<Textures.Count(); ti++) {
@@ -427,3 +429,6 @@ int MaterialCollectorClass::Find_Vertex_Material(VertexMaterialClass * mat)
 // collector below no longer calls the legacy pointer-based MeshModel getter.
 VertexMaterialClass *(MeshMatDescClass::*const Rva0092EFC0MaterialGetter)(int) const = &MeshMatDescClass::Get_Single_Material;
 VertexMaterialClass *(MeshModelClass::*const Rva0092F010MaterialGetter)(int) const = &MeshModelClass::Get_Single_Material;
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?Reset@MaterialCollectorClass@@QAEXXZ=?bfmeReset@Gen_0092F4B0@@QAEXXZ")

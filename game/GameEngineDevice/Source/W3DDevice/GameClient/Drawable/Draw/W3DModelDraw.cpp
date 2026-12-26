@@ -1,5 +1,10 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /MD /EHsc /D_STLP_NO_EXCEPTIONS /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/w3dmodeldraw /Iinputs/reference/shims/asciistring8 /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Igame/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
+// These copies are not the retail bodies; keep them off the retail names.
+#define doDrawModule doDrawModule_LocalView
+#define getObjectDrawInterface getObjectDrawInterface_LocalView
+#define getProjectileLaunchOffset getProjectileLaunchOffset_LocalView
+#define updateSubObjects updateSubObjects_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
 **	Command & Conquer Generals Zero Hour(tm)
@@ -1806,7 +1811,7 @@ void W3DModelDraw::adjustTransformMtx(Matrix3D& mtx) const
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?doDrawModule@W3DModelDraw@@UAEXPBVMatrix3D@@@Z present-unmatched
+// ?doDrawModule_LocalView@W3DModelDraw@@UAEXPBVMatrix3D@@@Z present-unmatched
 void W3DModelDraw::doDrawModule(const Matrix3D* transformMtx)
 {
 	// update whether or not we should be animating.
@@ -2930,7 +2935,7 @@ Bool W3DModelDraw::clientOnly_getRenderObjInfo(Coord3D* pos, Real* boundingSpher
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?getProjectileLaunchOffset@W3DModelDraw@@UBE_NABV?$BitFlags@$0HF@@@W4WeaponSlotType@@HPAVMatrix3D@@W4WhichTurretType@@PAUCoord3D@@4@Z present-unmatched
+// ?getProjectileLaunchOffset_LocalView@W3DModelDraw@@UBE_NABV?$BitFlags@$0HF@@@W4WeaponSlotType@@HPAVMatrix3D@@W4WhichTurretType@@PAUCoord3D@@4@Z present-unmatched
 Bool W3DModelDraw::getProjectileLaunchOffset(
 	const ModelConditionFlags& condition, 
 	WeaponSlotType wslot, 
@@ -3613,7 +3618,7 @@ void W3DModelDraw::doHideShowProjectileObjects( UnsignedInt showCount, UnsignedI
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?updateSubObjects@W3DModelDraw@@UAEXXZ present-unmatched
+// ?updateSubObjects_LocalView@W3DModelDraw@@UAEXXZ present-unmatched
 void W3DModelDraw::updateSubObjects()
 {
 	if (!m_renderObject)
@@ -4068,3 +4073,9 @@ void Rva0075BE60::rva0075BE60(unsigned selected, int color)
 // emits 582 bytes instead of 536).
 Real minf(Real a, Real b) { if (a < b) return a; else return b; }
 Real maxf(Real a, Real b) { if (a > b) return a; else return b; }
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?doDrawModule@W3DModelDraw@@UAEXPBVMatrix3D@@@Z=?method@Rva0077B3F0@@QAEXPBVMatrix3D@@@Z")
+#pragma comment(linker, "/alternatename:?updateSubObjects@W3DModelDraw@@UAEXXZ=?method@BfmeRva64290@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?getObjectDrawInterface@W3DModelDraw@@UAEPAVObjectDrawInterface@@XZ=?apply@Rva0075BF30Forwarder@@QAEXPAX@Z")
+#pragma comment(linker, "/alternatename:?getProjectileLaunchOffset@W3DModelDraw@@UBE_NABV?$BitFlags@$0HF@@@W4WeaponSlotType@@HPAVMatrix3D@@W4WhichTurretType@@PAUCoord3D@@4@Z=?getProjectileLaunchOffset@Rva00775470ModelDraw@@UBE_NABV?$BitFlags@$0HF@@@W4WeaponSlotType@@HPAVMatrix3D@@W4WhichTurretType@@PAUCoord3D@@4@Z")

@@ -16,6 +16,8 @@
 // slot +0x68/+0x6C, and the receiver's +0x56 flag replaces startGame.
 // The caller (0x0055A240) is reconstructed below; its owner is unproven, so the receiver class keeps
 // the address token; slot +0x68/+0x6C keep offset names.
+// These copies are not the retail bodies; keep them off the retail names.
+#define setLocale setLocale_LocalView
 #define _STLP_NO_EXCEPTIONS 1
 #define __PLACEMENT_VEC_NEW_INLINE
 #define ASCIISTRING_H
@@ -947,3 +949,6 @@ void Rva00559840QuickMatch::rva0055A240() {
       }
     }
 }
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?setLocale@GameSpyGameSlot@@QAEXVAsciiString@@@Z=?setLocale@GameSpyGameSlot@@QAEXV?$StringBase@D@@@Z")

@@ -30,6 +30,8 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+// These copies are not the retail bodies; keep them off the retail names.
+#define getBridgeScaffoldBehaviorInterfaceFromObject getBridgeScaffoldBehaviorInterfaceFromObject_LocalView
 #include "PreRTS.h"
 #include "../../../../Include/GameLogic/Module/UpdateModule.h" // BFME UpdateModule layout (extra field)
 #include "Common/Xfer.h"
@@ -286,7 +288,7 @@ UpdateSleepTime BridgeScaffoldBehavior::update( void )
 /** STATIC MEMBER:
 	* Helper function to retrieve a bridge scaffold interface from an object if one is present */
 // ------------------------------------------------------------------------------------------------
-// ?getBridgeScaffoldBehaviorInterfaceFromObject@BridgeScaffoldBehavior@@SAPAVBridgeScaffoldBehaviorInterface@@PAVObject@@@Z present-unmatched
+// ?getBridgeScaffoldBehaviorInterfaceFromObject_LocalView@BridgeScaffoldBehavior@@SAPAVBridgeScaffoldBehaviorInterface@@PAVObject@@@Z present-unmatched
 BridgeScaffoldBehaviorInterface *BridgeScaffoldBehavior::getBridgeScaffoldBehaviorInterfaceFromObject( Object *obj )
 {
 
@@ -374,3 +376,6 @@ void BridgeScaffoldBehavior::loadPostProcess( void )
 	UpdateModule::loadPostProcess();
 
 }  // end loadPostProcess
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?getBridgeScaffoldBehaviorInterfaceFromObject@BridgeScaffoldBehavior@@SAPAVBridgeScaffoldBehaviorInterface@@PAVObject@@@Z=?bfmeFindET@@YAHPAUBfmeThingET@@@Z")

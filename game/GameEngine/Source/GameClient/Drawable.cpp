@@ -1,5 +1,11 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/shims/locomotor /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
+// These copies are not the retail bodies; keep them off the retail names.
+#define getDrawModules getDrawModules_LocalView
+#define onLevelStart onLevelStart_LocalView
+#define update update_LocalView
+#define updateDrawableClipStatus updateDrawableClipStatus_LocalView
+#define worldToScreen worldToScreen_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 // The thunk table contradicts the plain name for the body at 0x00420B60.
 #define calcPhysicsXformThrust calcPhysicsXformThrustRva00420B60
@@ -1112,7 +1118,7 @@ void *forceDrawableGetClientUpdateModules() { ClientUpdateModule **(Drawable::*f
  
 //-------------------------------------------------------------------------------------------------
 // Called just after the level loads. Only called for NEW games, not save games.
-// ?onLevelStart@Drawable@@QAEXXZ present-unmatched
+// ?onLevelStart_LocalView@Drawable@@QAEXXZ present-unmatched
 void Drawable::onLevelStart()
 {
   // Make sure the current ambient sound is playing if it should be playing. Needed because
@@ -3957,7 +3963,7 @@ void Drawable::removeFromList(Drawable **pListHead)
 // Body in DrawableVisualState.cpp (exact 74B retail).
 
 //-------------------------------------------------------------------------------------------------
-// ?updateDrawableClipStatus@Drawable@@QAEXIIW4WeaponSlotType@@@Z present-unmatched
+// ?updateDrawableClipStatus_LocalView@Drawable@@QAEXIIW4WeaponSlotType@@@Z present-unmatched
 void Drawable::updateDrawableClipStatus( UnsignedInt shotsRemaining, UnsignedInt maxShots, WeaponSlotType slot )
 {
 	for (DrawModule** dm = getDrawModulesNonDirty(); *dm; ++dm)
@@ -4300,7 +4306,7 @@ void TintEnvelope::setDecayFrames( UnsignedInt frames )
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?update@TintEnvelope@@QAEXXZ present-unmatched
+// ?update_LocalView@TintEnvelope@@QAEXXZ present-unmatched
 void TintEnvelope::update(void)
 {
 	switch ( m_envState )
@@ -4557,3 +4563,10 @@ template<> const char *BitFlags<10>::s_bitNameList[] =
 	"ALERT",
 	NULL
 };
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?getDrawModules@Drawable@@QBEPAPBVDrawModule@@XZ=?m@Gen_00411590@@QAEHXZ")
+#pragma comment(linker, "/alternatename:?updateDrawableClipStatus@Drawable@@QAEXIIW4WeaponSlotType@@@Z=?bfmeSubKAll1158@BfmeOwner1158@@QAEXHHH@Z")
+#pragma comment(linker, "/alternatename:?onLevelStart@Drawable@@QAEXXZ=?broadcast@Rva00412500@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?update@TintEnvelope@@QAEXXZ=?update@Rva00415790@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?worldToScreen@View@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z=?bfmeAskHX@BfmeThingHX@@QAEHPAX0@Z")

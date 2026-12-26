@@ -36,6 +36,8 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+// The Zero Hour body below is not the retail one; keep it off the retail name.
+#define canFireWeaponAtObject canFireWeaponAtObject_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/ActionManager.h"

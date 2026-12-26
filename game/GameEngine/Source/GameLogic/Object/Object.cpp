@@ -1,6 +1,9 @@
 // cl: /DBFME_KINDOF_INLINE_ONLY /DNDEBUG /DWIN32 /MD /EHsc /Iinputs/reference/shims/bfmeobjectlayout /Iinputs/reference/shims/aicommandoutofline /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
 // stlport-range-errors: vendored (these rows match only with STLport's extern __stl_throw_* calls, which offset another shape difference; see inputs/reference/shims/stlport_bfme/stl/_range_errors.h)
+// These copies are not the retail bodies; keep them off the retail names.
+#define getAttackPriorityName getAttackPriorityName_LocalView
+#define setWeaponSetFlag setWeaponSetFlag_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
 **	Command & Conquer Generals Zero Hour(tm)
@@ -2692,7 +2695,7 @@ checkKindOf:
 }
 
 //-------------------------------------------------------------------------------------------------
-// ?setWeaponSetFlag@Object@@QAEXW4WeaponSetType@@@Z present-unmatched
+// ?setWeaponSetFlag_LocalView@Object@@QAEXW4WeaponSetType@@@Z present-unmatched
 void Object::setWeaponSetFlag(WeaponSetType wst) 
 { 
 	m_curWeaponSetFlags.set(wst); 
@@ -6184,3 +6187,7 @@ template<> const char *BitFlags<116>::s_bitNameList[] =
 	"SPECIAL_HARVEST",
 	NULL
 };
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?getAttackPriorityName@TeamPrototype@@QBE?AVAsciiString@@XZ=?copyStringAt270@Rva001C42B0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")
+#pragma comment(linker, "/alternatename:?setWeaponSetFlag@Object@@QAEXW4WeaponSetType@@@Z=?handle@Gen001C9A10@@QAEXH@Z")

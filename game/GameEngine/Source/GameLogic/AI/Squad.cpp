@@ -38,6 +38,9 @@
 /* Revision History:                                                         */
 /*		4/19/2002 : Initial creation                                          */
 /*---------------------------------------------------------------------------*/
+// These copies are not the retail bodies; keep them off the retail names.
+#define dlink_next_TeamMemberList dlink_next_TeamMemberList_LocalView
+#define isOnSquad isOnSquad_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "GameLogic/Squad.h"
@@ -191,7 +194,7 @@ Int Squad::getSizeOfGroup(void) const
 // siblings of each other, not of Squad. Both logged mis-anchored?; neither is
 // re-homed, because a 38- and a 62-byte body are not ILT thunks and the
 // ?j_XXXXXXXX convention does not fit them.
-// ?isOnSquad@Squad@@QBE_NPBVObject@@@Z present-unmatched
+// ?isOnSquad_LocalView@Squad@@QBE_NPBVObject@@@Z present-unmatched
 Bool Squad::isOnSquad(const Object *objToTest) const
 {
 	// @todo need a faster way to do this. Perhaps a more efficient data structure?
@@ -282,3 +285,6 @@ void Squad::loadPostProcess( void )
 {
 
 }  // end loadPostProcess
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?dlink_next_TeamMemberList@Object@@QBEPAV1@XZ=?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ")

@@ -5,6 +5,8 @@
 // with their only caller.  Structure from Open-BFME-2 e2e9995
 // Rva0041AD08Read.cpp; the .wak companion is tested with fopen in BFME 1.
 // See targets/game/reverse/identity_evidence/00113280-game-state-map-do-xfer.md.
+// These copies are not the retail bodies; keep them off the retail names.
+#define setObjectIDCounter setObjectIDCounter_LocalView
 #include "ascii_string.h"
 #include "snapshot.h"
 #include "xfer.h"

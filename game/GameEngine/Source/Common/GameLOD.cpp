@@ -33,6 +33,8 @@
 //
 ///////////////////////////////////////////////////////////////////////////////
 
+// These copies are not the retail bodies; keep them off the retail names.
+#define didMemPass didMemPass_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
 #include "Common/GameLOD.h"
@@ -646,7 +648,7 @@ Int GameLODManager::getLevelTextureReduction(StaticGameLODLevel level)
 	return m_staticGameLODInfo[level].m_textureReduction;
 }
 
-// ?didMemPass@GameLODManager@@QAE_NXZ present-unmatched
+// ?didMemPass_LocalView@GameLODManager@@QAE_NXZ present-unmatched
 Bool GameLODManager::didMemPass( void )
 { 
 	return m_memPassed;	
@@ -699,3 +701,6 @@ int Rva00232AC0Owner::getRva00232AC0() const
 {
     return m_field4;
 }
+
+// Retail bodies of the names above, matched under another name.
+#pragma comment(linker, "/alternatename:?didMemPass@GameLODManager@@QAE_NXZ=?get@Rva0007C570Holder@@QBEDXZ")
