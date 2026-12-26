@@ -1,4 +1,5 @@
-extern "C" unsigned char bfmeVftTH[];
+#define LocomotorVftTable __identifier("??_7Locomotor@@6B@")
+extern "C" unsigned char LocomotorVftTable[];
 
 class BfmeThingTH
 {
@@ -11,7 +12,7 @@ public:
 
 BfmeThingTH *BfmeThingTH::bfmeInitTH(void *what)
 {
-	m_bfmeVft = bfmeVftTH;
+	m_bfmeVft = LocomotorVftTable;
 	m_bfmeNext = 0;
 	bfmeBaseTH(what);
 	return this;

@@ -11321,7 +11321,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??_GGen_dtor_001b0980@@UAEPAXI@Z,,0x001B0980,30,game/gen_small/dtors_002.cpp,matched,gen-dtor;ghidra=FUN_005b0980
 ??_GGen_dtor_001b2f80@@UAEPAXI@Z,,0x001B2F80,30,game/gen_small/dtors_002.cpp,matched,gen-dtor;ghidra=FUN_005b2f80
 ??_GGen_dtor_001b3020@@UAEPAXI@Z,,0x001B3020,30,game/gen_small/dtors_002.cpp,matched,gen-dtor;ghidra=FUN_005b3020
-??_GGen_dtor_001b63b0@@UAEPAXI@Z,,0x001B63B0,30,game/gen_small/dtors_002.cpp,matched,gen-dtor;ghidra=FUN_005b63b0
+??_GLocomotor@@UAEPAXI@Z,,0x001B63B0,30,game/GameEngine/Source/GameLogic/Object/LocomotorDeletingDestructor.cpp,matched,ILT oracle CONFIRMS public ??_G at 0x001B63B0 (p_false=3.78e-03); vtable 0x0109DEF0 slot 0 via ILT 0x0003AFDF; calls complete dtor 0x001B4680 via ILT 0x000474EC then operator delete 0x0081EB0; evidence=targets/game/reverse/identity_evidence/001b63b0-locomotor-deleting-dtor.md;model=mistral-5-0-flash
 ??_GGen_dtor_001b7e00@@UAEPAXI@Z,,0x001B7E00,30,game/gen_small/dtors_002.cpp,matched,gen-dtor;ghidra=FUN_005b7e00
 ??_GGen_dtor_001bbc10@@UAEPAXI@Z,,0x001BBC10,30,game/gen_small/dtors_002.cpp,matched,gen-dtor;ghidra=FUN_005bbc10
 ??_GGen_dtor_001bde70@@UAEPAXI@Z,,0x001BDE70,30,game/gen_small/dtors_002.cpp,matched,gen-dtor;ghidra=FUN_005bde70
@@ -117162,7 +117162,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?j_000474dd@@YAXXZ,,0x000474DD,5,game/gen_small/gthunks_080.cpp,matched,gen-thunk;gap;target=0x005C2C20
 ?j_000474e2@@YAXXZ,,0x000474E2,5,game/gen_small/gthunks_080.cpp,matched,gen-thunk;gap;target=0x0014F480
 ?j_000474e7@@YAXXZ,,0x000474E7,5,game/gen_small/gthunks_080.cpp,matched,gen-thunk;gap;target=0x00062850
-?j_000474ec@@YAXXZ,,0x000474EC,5,game/gen_small/thunks_034.cpp,matched,gen-thunk;target=FUN_005b4680
+?j_000474ec@@YAXXZ,,0x000474EC,5,game/gen_small/thunks_034.cpp,matched,gen-thunk;target=0x001B4680
 ?j_000474f1@@YAXXZ,,0x000474F1,5,game/gen_small/thunks_034.cpp,matched,gen-thunk;target=FUN_0065ca40
 ?j_000474f6@@YAXXZ,,0x000474F6,5,game/gen_small/gthunks_080.cpp,matched,gen-thunk;gap;target=0x0006CDB0
 ?j_000474fb@@YAXXZ,,0x000474FB,5,game/gen_small/gthunks_080.cpp,matched,gen-thunk;gap;target=0x0013CFD0
