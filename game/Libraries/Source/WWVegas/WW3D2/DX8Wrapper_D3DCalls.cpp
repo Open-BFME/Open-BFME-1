@@ -1,17 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc
-// readable body of ?Create_Additional_Swap_Chain@DX8Wrapper@@: game/Libraries/Source/WWVegas/WW3D2/dx8wrapper.cpp
 // readable body of ?_Create_DX8_Surface@DX8Wrapper@@: game/Libraries/Source/WWVegas/WW3D2/dx8wrapper.cpp
 // readable body of ?_Get_DX8_Front_Buffer@DX8Wrapper@@: game/Libraries/Source/WWVegas/WW3D2/dx8wrapper.cpp
 // readable body of ?Find_Color_Mode@DX8Wrapper@@: game/Libraries/Source/WWVegas/WW3D2/dx8wrapper.cpp
 
-// The four DX8Wrapper entry points that reach straight through a Direct3D
-// vtable: the swap-chain and surface creators at 0x00905620 and 0x00904CE0,
-// the front-buffer grab at 0x00904FF0 and the display-mode search at
-// 0x009021C0. Each bumps number_of_DX8_calls once per call it makes.
-//
-// They sit outside dx8wrapper.cpp because each needs the raw COM layout, and
-// they sit together because they need the SAME one -- three of them index the
-// device vtable and one indexes the interface vtable.
+// These three calls use D3D9 vtable slots on the D3D8-named pointers.
+// Create_Additional_Swap_Chain lives with the presentation block in dxwrapper.cpp.
 #include <string.h>
 
 enum WW3DFormat
@@ -38,24 +31,7 @@ struct D3DDISPLAYMODE
 	_D3DFORMAT Format;
 };
 
-struct D3DPRESENT_PARAMETERS
-{
-	unsigned BackBufferWidth;
-	unsigned BackBufferHeight;
-	unsigned BackBufferFormat;
-	unsigned BackBufferCount;
-	unsigned MultiSampleType;
-	unsigned MultiSampleQuality;
-	unsigned SwapEffect;
-	void *hDeviceWindow;
-	int Windowed;
-	int EnableAutoDepthStencil;
-	unsigned AutoDepthStencilFormat;
-	unsigned Flags;
-	unsigned FullScreen_RefreshRateInHz;
-	unsigned PresentationInterval;
-};
-
+struct D3DPRESENT_PARAMETERS;
 class IDirect3DSurface9;
 struct IDirect3DSwapChain8;
 struct IDirect3DDevice8;
@@ -93,7 +69,7 @@ struct IDirect3DDevice8
 	IDirect3DDevice8Vtbl *lpVtbl;
 };
 
-class IDirect3D8;
+struct IDirect3D8;
 struct IDirect3D8Vtbl
 {
 	void *reserved[6];
@@ -101,15 +77,13 @@ struct IDirect3D8Vtbl
 	HRESULT (__stdcall *EnumAdapterModes)(IDirect3D8 *self, UINT adapter, _D3DFORMAT format, UINT mode, D3DDISPLAYMODE *displayMode);
 };
 
-class IDirect3D8
+struct IDirect3D8
 {
-public:
 	IDirect3D8Vtbl *lpVtbl;
 };
 
 enum
 {
-	D3DSWAPEFFECT_COPY = 3,			// not the D3D8 VSYNC alias
 	D3DFMT_A8R8G8B8 = 21,
 	D3DPOOL_SCRATCH = 3
 };
@@ -120,44 +94,15 @@ extern unsigned int number_of_DX8_calls;
 class DX8Wrapper
 {
 public:
-	static IDirect3DSwapChain8 *Create_Additional_Swap_Chain(void *render_window);
 	static IDirect3DSurface9 *_Create_DX8_Surface(
 		unsigned width, unsigned height, WW3DFormat format, D3DPOOL pool);
 	static IDirect3DSurface9 *_Get_DX8_Front_Buffer();
 
 protected:
-	// Protected, not private: retail mangles these as ?Find_Color_Mode@DX8Wrapper@@KA_N...
-	// and ?D3DInterface@DX8Wrapper@@1PAVIDirect3D8@@A.
 	static IDirect3D8 *D3DInterface;
 	static bool __cdecl Find_Color_Mode(_D3DFORMAT colorbuffer, int resx, int resy, UINT *mode);
-
-private:
 	static IDirect3DDevice8 *D3DDevice;
-	static D3DPRESENT_PARAMETERS _PresentParameters;
 };
-
-// ?Create_Additional_Swap_Chain@DX8Wrapper@@SAPAUIDirect3DSwapChain8@@PAX@Z
-// Zero Hour's windowed present-parameter fill, then CreateAdditionalSwapChain.
-IDirect3DSwapChain8 *DX8Wrapper::Create_Additional_Swap_Chain(void *render_window)
-{
-	D3DPRESENT_PARAMETERS params = { 0 };
-	params.BackBufferFormat = _PresentParameters.BackBufferFormat;
-	params.BackBufferCount = 1;
-	params.MultiSampleType = 0;
-	params.hDeviceWindow = render_window;
-	params.SwapEffect = D3DSWAPEFFECT_COPY;
-	params.Windowed = 1;
-	params.EnableAutoDepthStencil = 1;
-	params.AutoDepthStencilFormat = _PresentParameters.AutoDepthStencilFormat;
-	params.Flags = 0;
-	params.FullScreen_RefreshRateInHz = 0;
-	params.PresentationInterval = 0;
-
-	IDirect3DSwapChain8 *swap_chain = 0;
-	D3DDevice->lpVtbl->CreateAdditionalSwapChain(D3DDevice, &params, &swap_chain);
-	++number_of_DX8_calls;
-	return swap_chain;
-}
 
 // ?_Create_DX8_Surface@DX8Wrapper@@SAPAVIDirect3DSurface9@@IIW4WW3DFormat@@W4_D3DPOOL@@@Z
 // BFME wraps D3D9's CreateOffscreenPlainSurface on the D3D8-typed device
