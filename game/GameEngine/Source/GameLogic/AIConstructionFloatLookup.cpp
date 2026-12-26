@@ -15,11 +15,15 @@ struct BfmeLookupIterator
 class BfmeLookupTree
 {
 public:
-	void bfmeFind(BfmeLookupIterator &out, const void *const &key);
-
 	BfmeLookupNode *m_bfmeHeader;
 	unsigned int m_bfmeSize;
 };
+
+// Retail uses separate map-find instances for these two trees. Each ILT
+// entry accepts the tree in ECX, the iterator result and the key address.
+void j_00017af3(); // 0x0013F920
+void j_00010442(); // 0x0013F980
+typedef BfmeLookupIterator *(BfmeLookupTree::*FindCall)(BfmeLookupIterator &, const void *const &);
 
 class Gen_001418F0
 {
@@ -40,7 +44,8 @@ float Gen_001418F0::bfmeFindFloat(const void *key)
 		return g_rva01075350;
 	else
 	{
-		m_bfmeTree.bfmeFind(found, key);
+		union { void (*entry)(); FindCall call; } find = { j_00017af3 };
+		(m_bfmeTree.*find.call)(found, key);
 		if (found.m_bfmeNode == m_bfmeTree.m_bfmeHeader)
 			return g_rva01075350;
 		else
@@ -65,7 +70,8 @@ float *Gen_00141940::bfmeFindFloat(const void *key)
 		return 0;
 	else
 	{
-		m_bfmeTree.bfmeFind(found, key);
+		union { void (*entry)(); FindCall call; } find = { j_00010442 };
+		(m_bfmeTree.*find.call)(found, key);
 		if (found.m_bfmeNode == m_bfmeTree.m_bfmeHeader)
 			return 0;
 		return &found.m_bfmeNode->m_bfmeValue;
