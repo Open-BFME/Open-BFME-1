@@ -1,4 +1,5 @@
 // cl: /DNDEBUG /MD /Igame/Libraries/Include/Lib /Igame/GameEngine/Source/GameLogic/Object
+#pragma comment(linker, "/alternatename:?rva003F6C30@PathfindCell@@QAEXPAPAVPathfindCellInfo@@@Z=?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z")
 //
 // Retail 0x003F0340 (2347 B): Pathfinder::internalFindPath, Zero Hour's
 // A* search with BFME's CritterDesync trace strings, movement profile and

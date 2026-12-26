@@ -1,5 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // stlport
+#pragma comment(linker, "/alternatename:?resetToDefaultState@StateMachine@@UAE?AW4StateReturnType@@XZ=?bfmeStopJR@BfmeThingJR@@QAEHXZ")
+#pragma comment(linker, "/alternatename:?setGoalObject@StateMachine@@QAEXPBVObject@@@Z=?setValue@Rva001705A0Owner@@QAEXH@Z")
+#pragma comment(linker, "/alternatename:?setState@StateMachine@@UAE?AW4StateReturnType@@I@Z=?setState@StateMachine@@QAEPAXPAX@Z")
 /*
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.

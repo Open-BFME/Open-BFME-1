@@ -2,6 +2,9 @@
 // stlport
 // Retail's containers use STLport's node allocator (see inputs/reference/shims/stlp_nodealloc), so the vector COMDATs this TU emits match the retail-shaped copies.
 // stlport-range-errors: vendored (these rows match only with STLport's extern __stl_throw_* calls, which offset another shape difference; see inputs/reference/shims/stlport_bfme/stl/_range_errors.h)
+#pragma comment(linker, "/alternatename:?allocateObjectID@GameLogic@@QAE?AW4ObjectID@@XZ=?postInc@Rva003830A0@@QAEHXZ")
+#pragma comment(linker, "/alternatename:?isIntroMoviePlaying@GameLogic@@QAE_NXZ=?bfmeGoFGA@BfmeThingFGA@@QAEHXZ")
+#pragma comment(linker, "/alternatename:?timeOutGameStart@GameLogic@@QAEXXZ=?apply@Rva00383730@@QAEXXZ")
 // These copies are not the retail bodies; keep them off the retail names.
 #define allocateObjectID allocateObjectID_LocalView
 #define isIntroMoviePlaying isIntroMoviePlaying_LocalView

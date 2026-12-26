@@ -1,5 +1,9 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/shims/locomotor /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
+#pragma comment(linker, "/alternatename:?getDrawModules@Drawable@@QBEPAPBVDrawModule@@XZ=?m@Gen_00411590@@QAEHXZ")
+#pragma comment(linker, "/alternatename:?update@TintEnvelope@@QAEXXZ=?update@Rva00415790@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?updateDrawableClipStatus@Drawable@@QAEXIIW4WeaponSlotType@@@Z=?bfmeSubKAll1158@BfmeOwner1158@@QAEXHHH@Z")
+#pragma comment(linker, "/alternatename:?worldToScreen@View@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z=?bfmeAskHX@BfmeThingHX@@QAEHPAX0@Z")
 // These copies are not the retail bodies; keep them off the retail names.
 #define getDrawModules getDrawModules_LocalView
 #define onLevelStart onLevelStart_LocalView

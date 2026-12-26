@@ -39,6 +39,10 @@
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #define BFME_PARTICLE_LIST_NODE_TAIL
 // This unit's UnicodeString view emits an inline compare that differs from
+#pragma comment(linker, "/alternatename:?clearFloatingText@InGameUI@@IAEXXZ=?bfmeClearVOK@BfmeOwnerVOK@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?clearWorldAnimations@InGameUI@@IAEXXZ=?bfmeClear@Gen_0043F5D0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?registerWindowLayout@InGameUI@@QAEXPAVWindowLayout@@@Z=?bfmeSetJS@BfmeListJS@@QAEXPAX@Z")
+#pragma comment(linker, "/alternatename:?unregisterWindowLayout@InGameUI@@QAEXPAVWindowLayout@@@Z=?bfmeEraseKey@Bfme5KeyListB@@QAEXPAX@Z")
 // the retail copies; rename it so only retail-equal copies carry the
 // name in the link. The calls in this file are unchanged.
 // These copies are not the retail bodies; keep them off the retail names.

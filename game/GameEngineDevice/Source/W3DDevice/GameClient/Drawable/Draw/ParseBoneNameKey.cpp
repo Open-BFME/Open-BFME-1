@@ -1,4 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc
+#pragma comment(linker, "/alternatename:?isNone@AsciiString@@QBE_NXZ=?isNone@?$StringBase@D@@QBE_NXZ")
 // Open-BFME: the bone-name-key INI field parser, retail 0x00773270, 180 bytes.
 //
 // The W3DModelDraw FieldParse table at 0x01124718 pairs four strings with this

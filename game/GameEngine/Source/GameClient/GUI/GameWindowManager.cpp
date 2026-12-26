@@ -2,9 +2,6 @@
 // stlport
 // readable body of ??0ScoreScaleUpTransition@@QAE@XZ: game/GameEngine/Source/GameClient/GUI/GameWindowTransitionsStyles.cpp
 // These copies are not the retail bodies; keep them off the retail names.
-#define gogoGadgetListBox gogoGadgetListBox_LocalView
-#define gogoGadgetStaticText gogoGadgetStaticText_LocalView
-#define gogoGadgetTextEntry gogoGadgetTextEntry_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
 **	Command & Conquer Generals Zero Hour(tm)
@@ -1733,7 +1730,7 @@ void GameWindowManager_force_tabControlDrawFuncs(GameWindowManager *m)
 //-------------------------------------------------------------------------------------------------
 /** Create a list box GUI control */
 //-------------------------------------------------------------------------------------------------
-// ?gogoGadgetListBox_LocalView@GameWindowManager@@UAEPAVGameWindow@@PAV2@IHHHHPAVWinInstanceData@@PAU_ListboxData@@PAVGameFont@@_N@Z present-unmatched
+// ?gogoGadgetListBox@GameWindowManager@@UAEPAVGameWindow@@PAV2@IHHHHPAVWinInstanceData@@PAU_ListboxData@@PAVGameFont@@_N@Z present-unmatched
 GameWindow *GameWindowManager::gogoGadgetListBox( GameWindow *parent, 
 																									UnsignedInt status,
 										                              Int x, Int y, 
@@ -2075,7 +2072,7 @@ GameWindow *GameWindowManager::gogoGadgetProgressBar( GameWindow *parent,
 /** Does all generic window creation, calls appropriate text field create
 	* function to set up specific data */
 //-------------------------------------------------------------------------------------------------
-// ?gogoGadgetStaticText_LocalView@GameWindowManager@@UAEPAVGameWindow@@PAV2@IHHHHPAVWinInstanceData@@PAU_TextData@@PAVGameFont@@_N@Z present-unmatched
+// ?gogoGadgetStaticText@GameWindowManager@@UAEPAVGameWindow@@PAV2@IHHHHPAVWinInstanceData@@PAU_TextData@@PAVGameFont@@_N@Z present-unmatched
 GameWindow *GameWindowManager::gogoGadgetStaticText( GameWindow *parent, 
 																										 UnsignedInt status,
 																										 Int x, Int y, 
@@ -2145,7 +2142,7 @@ GameWindow *GameWindowManager::gogoGadgetStaticText( GameWindow *parent,
 /** Does all generic window creation, calls appropriate entry field create
 	* function to set up specific data */
 //-------------------------------------------------------------------------------------------------
-// ?gogoGadgetTextEntry_LocalView@GameWindowManager@@UAEPAVGameWindow@@PAV2@IHHHHPAVWinInstanceData@@PAU_EntryData@@PAVGameFont@@_N@Z present-unmatched
+// ?gogoGadgetTextEntry@GameWindowManager@@UAEPAVGameWindow@@PAV2@IHHHHPAVWinInstanceData@@PAU_EntryData@@PAVGameFont@@_N@Z present-unmatched
 GameWindow *GameWindowManager::gogoGadgetTextEntry( GameWindow *parent, 
 																										UnsignedInt status,
 																										Int x, Int y, 

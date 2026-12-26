@@ -1,4 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+#pragma comment(linker, "/alternatename:?set@AsciiString@@QAEXPBDH@Z=?set@?$StringBase@D@@QAEXPBDH@Z")
 // Retail ?addPlayerByTemplate@SidesList@@QAEXVAsciiString@@@Z at 0x0019C590.
 //
 // This TU keeps the BFME record layout local.  The fixed side record is the
