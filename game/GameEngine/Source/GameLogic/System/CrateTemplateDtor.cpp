@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-// readable body of ??1CrateTemplate@@MAE@XZ: game/GameEngine/Source/GameLogic/System/CrateSystem.cpp
+// readable body of ??1CrateTemplate@@UAE@XZ: game/GameEngine/Source/GameLogic/System/CrateSystem.cpp
 // Open-BFME5: CrateTemplate::~CrateTemplate at retail 0x00379EC0.
 //
 // Boundary evidence: vtable 0x010EA378 slot 0 -> ILT 0x0002647C ->
@@ -71,7 +71,7 @@ public:
 	int m_killerScience;
 	CrateTemplateCrateList m_crateData;
 
-protected:
+public:
 	virtual ~CrateTemplate( void );
 };
 

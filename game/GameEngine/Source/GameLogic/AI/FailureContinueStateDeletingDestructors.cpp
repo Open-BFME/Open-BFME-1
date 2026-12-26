@@ -17,7 +17,7 @@ class ContinueState : public State
 {
 	friend void forceContinueStateDeletingDestructor();
 
-protected:
+public:
 	virtual ~ContinueState() {}
 };
 

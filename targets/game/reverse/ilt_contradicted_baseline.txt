@@ -1604,7 +1604,6 @@ functions	0x00177F40	?xfer@AIAttackMeleeEngageState@@MAEXPAVXfer@@@Z
 functions	0x001790F0	?onExit@AIFollowWaypointPathExactState@@UAEXW4StateExitType@@@Z
 functions	0x0017DDA0	?update@AIMeleeReAcquireState@@UAE?AW4StateReturnType@@XZ
 functions	0x0017F1E0	?onExit@AIPanicState@@UAEXW4StateExitType@@@Z
-functions	0x0017F290	??_GContinueState@@MAEPAXI@Z
 functions	0x0017F4A0	??0MoveAwayPanicState@@QAE@PAVStateMachine@@@Z
 functions	0x0017F8D0	??0AIAttackMeleeEngageState@@QAE@PAVStateMachine@@H@Z
 functions	0x0017FF90	??_GAIDockState@@MAEPAXI@Z
@@ -3113,8 +3112,6 @@ functions	0x003760C0	?parseFactionDecal@CastleBehaviorModuleData@@SAXPAVINI@@PAX
 functions	0x00378070	??_GSpyVisionUpdateModuleData@@UAEPAXI@Z
 functions	0x003780A0	??1SpyVisionUpdateModuleData@@UAE@XZ
 functions	0x00378A70	?xfer@CaveSystem@@MAEXPAVXfer@@@Z
-functions	0x00379EC0	??1CrateTemplate@@MAE@XZ
-functions	0x0037A2F0	??_GCrateTemplate@@MAEPAXI@Z
 functions	0x0037A920	?parseOnlyIfEnemyThreatBelow@@YAXPAVINI@@PAX1PBX@Z
 functions	0x0037A960	?parseOnlyIfEnemyThreatAbove@@YAXPAVINI@@PAX1PBX@Z
 functions	0x0037A9D0	?getSingleBitFromName@?$BitFlags@$09@@SAHPBD@Z
@@ -6357,7 +6354,6 @@ pins	0x00015DA7	?setControlCommand@ControlBar@@AAEXPAVGameWindow@@PBVCommandButt
 pins	0x00015E0B	?loadPostProcess@UpdateModule@@MAEXXZ
 pins	0x00015FB4	?winSetPrevInLayout@GameWindow@@QAEHPAV1@@Z
 pins	0x000160D1	?createInternal@ObjectCreationList@@QBEXPBVObject@@0I@Z
-pins	0x000161D0	??1ContinueState@@MAE@XZ
 pins	0x0001621B	?setPosition@StructureCollapseRetailObject@@QAEXABVStructureCollapsePosition@@_N@Z
 pins	0x0001636F	?_M_insert_overflow@?$vector@VWeaponTemplateSet@@V?$allocator@VWeaponTemplateSet@@@_STL@@@_STL@@IAEXPAVWeaponTemplateSet@@ABV3@ABU__false_type@2@I_N@Z
 pins	0x0001642D	??1?$vector@UICoord2D@@V?$allocator@UICoord2D@@@_STL@@@_STL@@QAE@XZ
@@ -7193,7 +7189,6 @@ pins	0x0002FB2B	??1RvaStatsMap@@QAE@XZ
 pins	0x0002FC2A	?construct@DefaultModuleTemplate6CtorShim@FXParticleSystem@@QAEXXZ
 pins	0x0002FC48	??1QuadDrawModule@FXParticleSystem@@UAE@XZ
 pins	0x0002FC61	?_M_insert_overflow@?$vector@PAVEmotionNugget@@V?$allocator@PAVEmotionNugget@@@_STL@@@_STL@@IAEXPAPAVEmotionNugget@@ABQAV3@ABU__true_type@2@I_N@Z
-pins	0x0002FC70	??1CrateTemplate@@MAE@XZ
 pins	0x0002FC7A	?SiegeDeploySpecialPower_getPool@@YAPAVMemoryPool@@PAVObject@@@Z
 pins	0x0002FD88	?xfer@W3DDebrisDrawDrawModule@@MAEXPAVXfer@@@Z
 pins	0x0002FD88	?xfer@W3DRopeDrawDrawModule@@MAEXPAVXfer@@@Z

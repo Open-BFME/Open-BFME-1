@@ -9,7 +9,7 @@ class CrateTemplate
 {
 	friend void forceCrateTemplateDeletingDestructor(const CrateTemplate &);
 
-protected:
+public:
 	virtual ~CrateTemplate();
 };
 

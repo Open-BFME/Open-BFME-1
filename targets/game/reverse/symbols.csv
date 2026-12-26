@@ -5156,12 +5156,12 @@ name,address,notes
 ??1ConnectionManager@@QAE@XZ,0x00019E25,ILT thunk to 0x00668D90; the address Network::~Network at 0x006823B0 encodes before operator delete
 ??1ContestableContain@@MAE@XZ,0x0004A674,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x0021B6F0 ilt-verified=T1-access(efp=3.26e-03)
 ??1ContestableContainModuleData@@UAE@XZ,0x0001871E,public complete destructor ILT called by scalar wrapper 0x00249BC0; exact constructor 0x00249B50 installs dedicated vtable 0x010AFE60
-??1ContinueState@@MAE@XZ,0x000161D0,ContinueState complete destructor ILT called by scalar wrapper 0x0017F290; thunk reaches the exact State base destructor body through 0x0017F2C0
+??1ContinueState@@UAE@XZ,0x000161D0,ContinueState complete destructor ILT called by scalar wrapper 0x0017F290; thunk reaches the exact State base destructor body through 0x0017F2C0;ilt-verified=T1-access(efp=4.89e-03)
 ??1CostModifierUpgradeModuleData@@UAE@XZ,0x0003878F,destructor ILT used by the CostModifierUpgradeModuleData scalar-deleting destructor
 ??1CountUpBuffer@@QAE@XZ,0x008881D0,Open-BFME5 pin
 ??1CountUpTransitionBase@@UAE@XZ,0x0001AA9B,Open-BFME5 pin
 ??1CrateCollide@@MAE@XZ,0x0004B68C,base destructor named by all six official crate-collision class definitions
-??1CrateTemplate@@MAE@XZ,0x0002FC70,authentic protected scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x00379EC0
+??1CrateTemplate@@UAE@XZ,0x0002FC70,authentic protected scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x00379EC0;ilt-verified=T1-access(efp=2.28e-03)
 ??1CreateModule@@MAE@XZ,0x0001C657,destructor ILT to 0x0024F400
 ??1CreateObjectDie@@MAE@XZ,0x00025B1C,vtable 0x00CB2B2C slots name CreateObjectDie; protected complete destructor called by wrapper 0x00254770
 ??1CreateObjectDieModuleData@@UAE@XZ,0x00016031,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x002548A0
