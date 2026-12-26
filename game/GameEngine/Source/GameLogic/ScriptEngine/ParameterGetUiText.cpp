@@ -26,7 +26,7 @@ extern "C" unsigned __cdecl strlen(const char *);
 #include "basetype.h"
 #include "Common/BorderColors.h"
 
-template<> inline bool StringBase<char>::isNotEmpty() const { return m_data && m_data->length != 0; }
+template<> inline bool StringBase<char>::isEmpty() const { return !m_data || m_data->length == 0; }
 template<> inline void StringBase<char>::set(const char *s) { set(s,s ? (int)strlen(s) : 0); }
 
 class KindOfMaskType { public: static const char *getNameFromSingleBit(int); };
@@ -118,7 +118,7 @@ public:
 AsciiString Parameter::getUiText() const {
  AsciiString uiText;
  AsciiString uiString=m_string;
- if (!uiString.isNotEmpty()) uiString.set("???");
+ if (uiString.StringBase<char>::isEmpty()) uiString.StringBase<char>::set("???");
  Coord3D pos;
  switch(m_paramType) {
  default: break;
@@ -156,7 +156,7 @@ AsciiString Parameter::getUiText() const {
  case SIDE: uiText.format("Player '%s'",uiString.str()); break;
  case COUNTER: uiText.format("'%s'",uiString.str()); break;
  case INT: uiText.format(" %d ",m_int); break;
- case BOOLEAN: uiText.concat(m_int?"TRUE":"FALSE"); break;
+ case BOOLEAN: uiText.StringBase<char>::concat(m_int?"TRUE":"FALSE"); break;
  case REAL: uiText.format("%.2f",m_real); break;
  case RELATION: uiText.format("Relation '%s'",uiString.str()); break;
  case FLAG: uiText.format("Flag named '%s'",uiString.str()); break;
