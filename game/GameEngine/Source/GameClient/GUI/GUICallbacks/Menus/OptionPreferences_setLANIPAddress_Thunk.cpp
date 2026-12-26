@@ -19,6 +19,9 @@ template <class T> class StringBase
 {
 	friend class AsciiString;
 
+public:
+	void set( const StringBase<T> &other );
+
 private:
 	StringBase() : m_data( 0 ) {}
 	StringBase( const T *text );
@@ -39,7 +42,11 @@ public:
 	~AsciiString() {}
 
 	void format( AsciiString format, ... );
-	AsciiString &operator=( const AsciiString &other );
+	AsciiString &operator=( const AsciiString &other )
+	{
+		StringBase<char>::set( other );
+		return *this;
+	}
 };
 
 namespace _STL
