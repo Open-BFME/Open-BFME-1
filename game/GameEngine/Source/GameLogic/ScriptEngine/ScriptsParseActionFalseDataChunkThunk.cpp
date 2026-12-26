@@ -46,6 +46,8 @@ private:
 // (not +0x28) and emits that COMDAT copy; rename it so only retail's 0x00112980
 // (reads +0x28) carries the name. Inlined calls are unchanged.
 #define getAction getAction_LocalView
+// Likewise setAction: this view writes +0x24, unlike retail's 0x00112970.
+#define setAction setAction_LocalView
 class Script
 {
 public:
