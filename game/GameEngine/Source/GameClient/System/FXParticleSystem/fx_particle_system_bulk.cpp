@@ -6190,16 +6190,8 @@ WindModuleInfo::WindModuleInfo(const WindModuleInfo &that)
 // ??1LifeEventModuleTemplate@FXParticleSystem@@UAE@XZ: retail body 0x005DDFE0 lives in LifeEventModuleTemplateDestructorThunk.cpp;
 // the body here was a second strong definition.
 
-// ??1LightningDrawModuleTemplate@FXParticleSystem@@UAE@XZ
-LightningDrawModuleTemplate::~LightningDrawModuleTemplate()
-{
-    unsigned char *info = this ? (unsigned char *)this + 8 : 0;
-    *(volatile unsigned int *)info = (unsigned int)g_vtbl_01073744;
-
-    unsigned char *base = this ? (unsigned char *)this + 4 : 0;
-    *(volatile unsigned int *)base = (unsigned int)__identifier("??_7?$CategoryModuleInfo@$05@FXParticleSystem@@6B@");
-    *(volatile unsigned int *)this = (unsigned int)g_vtbl_01073758;
-}
+// ??1LightningDrawModuleTemplate@FXParticleSystem@@UAE@XZ: retail body 0x005D9130 lives in LightningDrawModuleTemplateDestructorThunk.cpp;
+// the body here was a second strong definition.
 
 // ??1LightningEmissionModuleTemplate@FXParticleSystem@@UAE@XZ
 LightningEmissionModuleTemplate::~LightningEmissionModuleTemplate()
