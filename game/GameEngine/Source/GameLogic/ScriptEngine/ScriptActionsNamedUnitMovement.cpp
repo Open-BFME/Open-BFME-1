@@ -43,17 +43,11 @@ public:
 	void aiFollowWaypointPathExact(const Waypoint *way,
 		CommandSourceType source);
 	void aiFaceObject(Object *object, CommandSourceType source);
-	// The pin at 0x00040732 spells this last argument H, a plain int, not the
-	// W4CommandSourceType@@ its three neighbours take.
-	void aiFacePosition(const Coord3D *position, int source);
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h
 class AIUpdateInterface
 {
-public:
-	void clearWaypointQueue();
-
 private:
 	unsigned char m_pad[0x20];
 
@@ -190,6 +184,12 @@ void ScriptActions::doNamedFollowWaypointsExact(
 	aiUpdate->m_command.aiFollowWaypointPathExact(way, CMD_FROM_SCRIPT);
 }
 
+// ILT 0x0000C4B9 clears the AI fields at +0x134 and +0x32D.
+// ILT 0x00040732 issues position command 0x27 on the command subobject.
+void j_0000c4b9();
+void j_00040732();
+typedef void (AIUpdateInterface::*ClearWaypointQueue)();
+
 void ScriptActions::doNamedFaceNamed(const AsciiString &unitName, const AsciiString &faceUnitName)
 {
 	Object *obj = TheScriptEngine->getUnitNamed(unitName);
@@ -201,7 +201,8 @@ void ScriptActions::doNamedFaceNamed(const AsciiString &unitName, const AsciiStr
 			AIUpdateInterface *ai = obj->m_ai;
 			if (ai)
 			{
-				ai->clearWaypointQueue();
+				union { void (*entry)(); ClearWaypointQueue call; } clear = { j_0000c4b9 };
+				(ai->*clear.call)();
 				obj->leaveGroup();
 				ai->m_command.aiFaceObject(faceObj, CMD_FROM_SCRIPT);
 			}
@@ -220,9 +221,12 @@ void ScriptActions::doNamedFaceWaypoint(const AsciiString &unitName, const Ascii
 			AIUpdateInterface *ai = obj->m_ai;
 			if (ai)
 			{
-				ai->clearWaypointQueue();
+				union { void (*entry)(); ClearWaypointQueue call; } clear = { j_0000c4b9 };
+				(ai->*clear.call)();
 				obj->leaveGroup();
-				ai->m_command.aiFacePosition(waypoint->getLocation(), 1);
+				typedef void (AICommandInterface::*FacePosition)(const Coord3D *, CommandSourceType);
+				union { void (*entry)(); FacePosition call; } face = { j_00040732 };
+				(ai->m_command.*face.call)(waypoint->getLocation(), CMD_FROM_SCRIPT);
 			}
 		}
 	}
