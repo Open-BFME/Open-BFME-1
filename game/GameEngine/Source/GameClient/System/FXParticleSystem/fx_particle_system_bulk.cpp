@@ -25,6 +25,11 @@ extern template FXParticleSystem::CategoryModuleClass<7> *
 // Category 5's destructor (retail 0x005BFB80) is owned by
 // CategoryModuleTemplate04DestructorThunk.cpp.
 template<> FXParticleSystem::CategoryModuleTemplate<5>::~CategoryModuleTemplate();
+// These too are matched in their own CategoryModuleTemplate*DestructorThunk.cpp units.
+template<> FXParticleSystem::CategoryModuleTemplateBase<4>::~CategoryModuleTemplateBase();
+template<> FXParticleSystem::CategoryModuleTemplateBase<5>::~CategoryModuleTemplateBase();
+template<> FXParticleSystem::CategoryModuleTemplateBase<6>::~CategoryModuleTemplateBase();
+template<> FXParticleSystem::CategoryModuleTemplate<4>::~CategoryModuleTemplate();
 
 // The category accessor TU owns these nine four-byte registry heads.
 extern template FXParticleSystem::CategoryModuleClass<0> *

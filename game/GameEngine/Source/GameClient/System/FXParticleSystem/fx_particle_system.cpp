@@ -194,6 +194,13 @@ template<> CategoryModuleTemplateBase<2>::~CategoryModuleTemplateBase();
 // explicit instantiations below do not emit the header's empty body.
 template<> CategoryModuleTemplate<2>::~CategoryModuleTemplate();
 template<> CategoryModuleTemplate<6>::~CategoryModuleTemplate();
+template<> CategoryModuleTemplate<0>::~CategoryModuleTemplate();
+template<> CategoryModuleTemplate<4>::~CategoryModuleTemplate();
+// Likewise for these base-class destructors (CategoryModuleTemplateBaseNNDestructorThunk.cpp).
+template<> CategoryModuleTemplateBase<3>::~CategoryModuleTemplateBase();
+template<> CategoryModuleTemplateBase<4>::~CategoryModuleTemplateBase();
+template<> CategoryModuleTemplateBase<5>::~CategoryModuleTemplateBase();
+template<> CategoryModuleTemplateBase<6>::~CategoryModuleTemplateBase();
 
 // The verified CategoryModuleTemplate<8> destructor is owned by CategoryModuleTemplate07DestructorThunk.cpp.
 template<> CategoryModuleTemplate<8>::~CategoryModuleTemplate();

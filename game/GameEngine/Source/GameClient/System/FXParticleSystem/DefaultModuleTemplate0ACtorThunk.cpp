@@ -23,11 +23,18 @@ public:
 template <int Category>
 class CategoryModuleTemplateBase : public ModuleTemplate, public CategoryModuleInfo<Category>
 {
+public:
+	// Matched in CategoryModuleTemplateBase0ADestructorThunk.cpp; not emitted here.
+	virtual ~CategoryModuleTemplateBase();
 };
 
 template <int Category>
 class CategoryModuleTemplate : public CategoryModuleTemplateBase<Category>
 {
+public:
+	CategoryModuleTemplate() {}
+	// Matched in CategoryModuleTemplate0ADestructorThunk.cpp; not emitted here.
+	virtual ~CategoryModuleTemplate();
 };
 
 class DefaultColorModuleInfo
