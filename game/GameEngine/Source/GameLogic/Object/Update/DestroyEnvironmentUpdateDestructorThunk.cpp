@@ -108,7 +108,7 @@ private:
 
 class DestroyEnvironmentUpdate : public UpdateModule
 {
-public:
+protected:
 	virtual ~DestroyEnvironmentUpdate();
 
 private:
@@ -116,7 +116,7 @@ private:
 	unsigned int m_objectID;
 };
 
-// ??1DestroyEnvironmentUpdate@@UAE@XZ
+// ??1DestroyEnvironmentUpdate@@MAE@XZ
 DestroyEnvironmentUpdate::~DestroyEnvironmentUpdate()
 {
 	if (m_objectID)

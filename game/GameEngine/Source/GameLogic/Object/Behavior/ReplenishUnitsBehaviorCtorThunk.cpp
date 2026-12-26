@@ -105,6 +105,7 @@ class ReplenishUnitsBehavior : public UpdateModule, public SpawnBehaviorFourthBa
 {
 public:
 	ReplenishUnitsBehavior(Thing *thing, const ModuleData *moduleData);
+protected:
 	virtual ~ReplenishUnitsBehavior() {}
 };
 

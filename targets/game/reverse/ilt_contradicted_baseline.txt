@@ -2056,7 +2056,6 @@ functions	0x00203640	?set@@YAXPAH@Z
 functions	0x00203E60	??0EnragedBehaviorModuleData@@QAE@XZ
 functions	0x00203F00	??_GEnragedBehaviorModuleData@@UAEPAXI@Z
 functions	0x00203F30	??1EnragedBehaviorModuleData@@UAE@XZ
-functions	0x002046E0	??_GReplenishUnitsBehavior@@UAEPAXI@Z
 functions	0x00204E70	?parseFromINI@?$BitFlags@$0CN@@@SAXPAVINI@@PAX1PBX@Z
 functions	0x00206710	?stopDocking@SiegeDockingBehavior@@AAEXXZ
 functions	0x00206FF0	?xfer@SiegeDockingBehavior@@MAEXPAVXfer@@@Z
@@ -2503,8 +2502,6 @@ functions	0x0028C2A0	??0BaseRegenerateUpdateModuleData@@QAE@XZ
 functions	0x0028C620	?getClassMemoryPool@DeletionUpdate@@CAPAVMemoryPool@@XZ
 functions	0x0028C870	?getClassMemoryPool@DemoTrapUpdate@@CAPAVMemoryPool@@XZ
 functions	0x0028CA30	??_GDemoTrapUpdateModuleData@@MAEPAXI@Z
-functions	0x0028CFB0	??1DestroyEnvironmentUpdate@@UAE@XZ
-functions	0x0028D090	??_GDestroyEnvironmentUpdate@@UAEPAXI@Z
 functions	0x0028D4C0	??$_Construct@UWeaponDelayedDamageInfo@WeaponStore@@U12@@_STL@@YAXPAUWeaponDelayedDamageInfo@WeaponStore@@ABU12@@Z
 functions	0x0028D700	?setWakeFrameViaThunk@UpdateModule@@QAEXXZ
 functions	0x0028DC60	??0PropagandaTowerBehaviorModuleData@@QAE@XZ
@@ -5909,7 +5906,6 @@ pins	0x000071E4	??0FWWDead_DieMuxData@@QAE@XZ
 pins	0x000071E4	??0InstantDeathDieMuxData@@QAE@XZ
 pins	0x000071E4	??0SpawnBehaviorModuleDataMemberC@@QAE@XZ
 pins	0x000071E4	??0StructureCollapseBaseData@@QAE@XZ
-pins	0x00007257	??1DestroyEnvironmentUpdate@@UAE@XZ
 pins	0x000078E7	??$__copy@PBVProductionPrerequisite@@PAV1@H@_STL@@YAPAVProductionPrerequisite@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
 pins	0x0000791E	?_M_insert_overflow@?$vector@GV?$allocator@G@_STL@@@_STL@@IAEXPAGABGABU__true_type@2@I_N@Z
 pins	0x00007928	??1FXBoneInfo@@QAE@XZ
@@ -7097,7 +7093,6 @@ pins	0x0002C958	?_M_upper_bound@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiStrin
 pins	0x0002C958	?_M_upper_bound@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@@2@ABVAsciiString@@@Z
 pins	0x0002C958	?_M_upper_bound@?$_Rb_tree@VAsciiString@@V1@U?$_Identity@VAsciiString@@@_STL@@U?$less@VAsciiString@@@3@V?$allocator@VAsciiString@@@3@@_STL@@ABEPAU?$_Rb_tree_node@VAsciiString@@@2@ABVAsciiString@@@Z
 pins	0x0002CC69	??$__uninitialized_copy@PBUGeometryShape@@PAU1@@_STL@@YAPAUGeometryShape@@PBU1@0PAU1@ABU__false_type@0@@Z
-pins	0x0002CCB4	??1ReplenishUnitsBehavior@@UAE@XZ
 pins	0x0002CE5D	?u4FormatInt@@YAXPAVINI@@H@Z
 pins	0x0002CEB7	??1ButterflyDrawModule@FXParticleSystem@@UAE@XZ
 pins	0x0002CFD4	??1?$_List_base@PAVAnimateWindow@@V?$allocator@PAVAnimateWindow@@@_STL@@@_STL@@QAE@XZ

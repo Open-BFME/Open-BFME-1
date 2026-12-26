@@ -5206,7 +5206,7 @@ name,address,notes
 ??1DemoTrapUpdate@@MAE@XZ,0x00010FD7,vtable 0x00CBD7A4 slots name DemoTrapUpdate; protected complete destructor called by wrapper 0x0028C900
 ??1DemoTrapUpdateModuleData@@MAE@XZ,0x0000F1C3,exact constructor 0x0028C9E0 and dedicated vtable 0x00CBD7D8 establish the protected complete destructor called by wrapper 0x0028CA30
 ??1DestroyDie@@MAE@XZ,0x00039A13,vtable 0x00CB2DD4 slots name DestroyDie; protected complete destructor called by wrapper 0x00255070
-??1DestroyEnvironmentUpdate@@UAE@XZ,0x00007257,authentic scalar-deleting wrapper callee ILT; routes to canonical complete destructor body 0x0028CFB0
+??1DestroyEnvironmentUpdate@@MAE@XZ,0x00007257,authentic scalar-deleting wrapper callee ILT; routes to canonical complete destructor body 0x0028CFB0;ilt-verified=T1-access(efp=3.26e-03)
 ??1DestroyEnvironmentUpdateModuleData@@UAE@XZ,0x00024181,exact constructor 0x0028CD30 and dedicated vtable 0x00CBDA00 establish the protected complete destructor called by wrapper 0x0028CEF0;ilt-verified=T1-access(efp=1.63e-03)
 ??1DestroyModule@@MAE@XZ,0x00008F80,destructor ILT to 0x00253C00
 ??1DetachableRiderBody@@MAE@XZ,0x00016469,vtable 0x00CA81A8 slots name DetachableRiderBody; protected complete destructor called by wrapper 0x00212F90
@@ -9357,7 +9357,7 @@ name,address,notes
 ??1RepairSpecialPower@@MAE@XZ,0x000228F9,destructor ILT to 0x00264840
 ??1RepairSpecialPowerModuleData@@UAE@XZ,0x00004AAC,public complete destructor ILT called by scalar wrapper 0x002649B0; exact constructor 0x00264990 installs dedicated vtable 0x010B6B10
 ??1ReplayHeader@RecorderClass@@QAE@XZ,0x00011E9B,ILT jmp 0x00098450; RecorderClass::playbackFile 0x0009B150 calls it at +0x90 and +0x247 with ecx=&header after readReplayHeader; thiscall no args plain ret; body releases +0x48 +0x44 +0x30 UnicodeString and +0x28 +0x20 AsciiString = versionTimeString versionString replayName filename gameOptions of the ReplayHeader layout matched at 0x00099490
-??1ReplenishUnitsBehavior@@UAE@XZ,0x0002CCB4,public complete destructor ILT called by scalar wrapper 0x002046E0; exact constructor 0x002044E0 installs dedicated vtable 0x010A5C44; matched body 0x00204B50
+??1ReplenishUnitsBehavior@@MAE@XZ,0x0002CCB4,public complete destructor ILT called by scalar wrapper 0x002046E0; exact constructor 0x002044E0 installs dedicated vtable 0x010A5C44; matched body 0x00204B50;ilt-verified=T1-access(efp=5.22e-03)
 ??1ResourceGatheringManager@@UAE@XZ,0x000386BD,ILT to the matched ResourceGatheringManager destructor at RVA 0x000E6140
 ??1RespawnBody@@MAE@XZ,0x00020F40,destructor ILT to 0x002146A0;ilt-verified=T1-access(efp=3.26e-03)
 ??1RespawnBodyModuleData@@UAE@XZ,0x0001BE1E,public complete destructor ILT called by scalar wrapper 0x00214AC0; exact constructor 0x002149D0 installs dedicated vtable 0x010A92C8; matched body 0x00211D40

@@ -65,8 +65,9 @@ private:
 
 class DestroyEnvironmentUpdate : public UpdateModule
 {
-public:
+protected:
     virtual ~DestroyEnvironmentUpdate();
+public:
     DestroyEnvironmentUpdate(Thing *, const ModuleData *);
 
 private:
