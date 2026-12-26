@@ -54,16 +54,23 @@ bool Rva00113AA0()
 	return true;
 }
 
-// Slot 1 of the ModuleData tables. Retail does not name the method.
+// Slots 1 and 2 of the ModuleData tables. Retail does not name the methods.
 class ModuleData
 {
 public:
 	virtual void Rva00113AB0Noop();
+	virtual const char *Rva00113AC0Name() const;
 };
 
 // ?Rva00113AB0Noop@ModuleData@@UAEXXZ
 void ModuleData::Rva00113AB0Noop()
 {
+}
+
+// ?Rva00113AC0Name@ModuleData@@UBEPBDXZ
+const char *ModuleData::Rva00113AC0Name() const
+{
+	return "ModuleData";
 }
 
 // ?Rva00113AD0@@YGXH@Z

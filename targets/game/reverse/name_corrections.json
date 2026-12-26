@@ -26580,5 +26580,15 @@
   "after_sha256": "e4d3bed9dc340c8ed27bcac03856491822409fa9e9db27e02718cc6557ff4095",
   "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
   "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "name",
+  "new_name": "Rva00113AC0Name",
+  "before_sha256": "385c881533c5a2adf3d498aafbb0a34a487fc7df0a9567d83b4e69972df2e37e",
+  "after_sha256": "16fb2c905e6cbaddc3251255aa9cad61930421ecc7208c1c3d81f8d5f78502d5",
+  "evidence": "targets/game/reverse/identity_evidence/00268120-special-power-module-data.md",
+  "reason": "name was the generic getter spelling of an address-named holder. The body is slot 2 of the ModuleData tables, and ilt_oracle contradicts ?name@ModuleData@@UBEPBDXZ at 0x00113AC0. Retail does not name the method."
  }
 ]

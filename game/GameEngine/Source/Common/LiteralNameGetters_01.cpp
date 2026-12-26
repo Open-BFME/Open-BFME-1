@@ -1,4 +1,4 @@
-// 110 of the image's 429 six-byte __thiscall members with one shape:
+// 109 of the image's 429 six-byte __thiscall members with one shape:
 //
 //     mov eax,<offset string literal> / ret
 //
@@ -63,7 +63,6 @@ BFME_LITERAL_NAME_GETTER( Rva00106B70Named, "RadarObject" )
 BFME_LITERAL_NAME_GETTER( Rva001076D0Named, "Radar" )
 BFME_LITERAL_NAME_GETTER( Rva0010A7E0Named, "Upgrade" )
 BFME_LITERAL_NAME_GETTER( Rva00111090Named, "GameState" )
-BFME_LITERAL_NAME_GETTER( Rva00113AC0Named, "ModuleData" )
 BFME_LITERAL_NAME_GETTER( Rva00113D30Named, "ObjectModule" )
 BFME_LITERAL_NAME_GETTER( Rva00113E50Named, "DrawableModule" )
 BFME_LITERAL_NAME_GETTER( Rva00122030Named, "UpgradeSoundSelectorClientBehavior" )

@@ -36,10 +36,9 @@ public:
 	// then test cl,cl -- so the kind flag is not behind a call.
 	Bool isBridge( void ) const { return m_isBridge; }
 
-	static const FieldParse m_terrainRoadFieldParseTable[];
-
 protected:
 	friend class INI;
+	static const FieldParse m_terrainRoadFieldParseTable[];
 	static const FieldParse m_terrainBridgeFieldParseTable[];	// protected, as TerrainRoads.cpp emits it
 
 private:

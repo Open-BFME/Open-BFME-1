@@ -49,10 +49,12 @@ class KindOfMask
 template <int NUMBITS> class BitFlags;
 extern const BitFlags<192> KINDOFMASK_NONE;
 
-class RiderChangeContainModuleDataBase
+class ModuleData
 {
 public:
-	virtual ~RiderChangeContainModuleDataBase() {}
+	virtual ~ModuleData() {}
+	virtual void Rva00113AB0Noop();
+	virtual const char *Rva00113AC0Name() const;
 
 protected:
 	unsigned char m_pad04[4];
@@ -78,12 +80,11 @@ public:
 	void setPoliciesRva0039FBA0(KindOfMask, KindOfMask);
 };
 
-class RiderChangeContainModuleData : public RiderChangeContainModuleDataBase
+class RiderChangeContainModuleData : public ModuleData
 {
 public:
 	RiderChangeContainModuleData();
 	virtual ~RiderChangeContainModuleData();
-	virtual void slot();
 
 private:
 	BfmeNamedSlot m_audio0;
