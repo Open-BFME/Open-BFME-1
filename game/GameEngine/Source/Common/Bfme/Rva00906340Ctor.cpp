@@ -1,10 +1,12 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /d1Binl
 
-typedef void (*Rva00906340CellFn)(void *);
-
-void __stdcall rva00906340VecCtor(void *ptr, unsigned size, int count, Rva00906340CellFn ctor, Rva00906340CellFn dtor);
-void rva00906340CellCtor(void *self);
-void rva00906340CellDtor(void *self);
+// The eight cells use the BfmeHandleCX constructor and destructor ILTs
+// 0x000110D6 and 0x00030652. Their addresses are passed to the VC7.1
+// array constructor iterator at 0x009F6EE4, not called directly here.
+typedef void (__thiscall *Rva00906340CellFn)(void *);
+extern "C" void __thiscall __identifier("??0BfmeHandleCX@@QAE@XZ")(void *);
+extern "C" void __thiscall __identifier("??1BfmeHandleCX@@QAE@XZ")(void *);
+void __stdcall __ehvec_ctor(void *, unsigned, int, Rva00906340CellFn, Rva00906340CellFn);
 
 class Rva00906340
 {
@@ -24,7 +26,8 @@ Rva00906340 *Rva00906340::init()
 {
 	m_tag = 0x0010441B;
 	m_zero = 0;
-	rva00906340VecCtor(m_cells, 4, 8, rva00906340CellCtor, rva00906340CellDtor);
+	__ehvec_ctor(m_cells, 4, 8, __identifier("??0BfmeHandleCX@@QAE@XZ"),
+		__identifier("??1BfmeHandleCX@@QAE@XZ"));
 	m_268 = 0;
 	m_260 = 0;
 	m_264 = 0;
