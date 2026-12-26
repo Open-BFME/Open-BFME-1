@@ -48,16 +48,18 @@ protected:
 
 #pragma comment(linker, "/alternatename:??0Rva000A19E0StateBase@@QAE@PAXVAsciiString@@@Z=?j_000035b2@@YAXXZ")
 
-// C-linkage views of the retail vtables these constructors install (VA 0x010966F8,
-// 0x01096770, 0x010967E8 and 0x01096650); the alternate names define no table.
+// C-linkage views of the retail vtables the three state constructors install
+// (VA 0x010966F8, 0x01096770 and 0x010967E8); the names define no table. The
+// machine's own vtable, 0x01096650, is the one the compiler stores.
+//
+// The three state constructors belong in this unit: the machine's constructor
+// matches retail only while their bodies are visible to it.
 #define _bfmeVftAIHarvestApproachSiteState __identifier("??_7Rva0015FD00State@@6B@")
 extern "C" void *_bfmeVftAIHarvestApproachSiteState[];
 #define _bfmeVftRva0015FDB0State __identifier("??_7Rva0015FDB0State@@6B@")
 extern "C" void *_bfmeVftRva0015FDB0State[];
 #define _bfmeVftRva0015FE20State __identifier("??_7Rva0015FE20State@@6B@")
 extern "C" void *_bfmeVftRva0015FE20State[];
-extern "C" void *bfmeVftAIHarvestMachine[];
-#pragma comment(linker, "/alternatename:_bfmeVftAIHarvestMachine=??_7AIHarvestMachine@@6B@")
 
 class Rva0015FD00State : public AIInternalMoveToState
 {
@@ -103,10 +105,13 @@ Rva0015FE20State::Rva0015FE20State(void *machine)
 	m_stateField24 = 0;
 }
 
-class __declspec(novtable) AIHarvestMachine : public StateMachine
+class AIHarvestMachine : public StateMachine
 {
 public:
 	AIHarvestMachine(Object *owner);
+
+protected:
+	virtual ~AIHarvestMachine();
 };
 
 // ??0AIHarvestMachine@@QAE@PAVObject@@@Z
@@ -114,8 +119,6 @@ public:
 AIHarvestMachine::AIHarvestMachine(Object *owner)
 	: StateMachine(owner, AsciiString("AIHarvestMachine"), false)
 {
-	*reinterpret_cast<void **>(this) = bfmeVftAIHarvestMachine;
-
 	defineState(0, (State *)new Rva0015FD00State(this), 1, 9999, 0);
 	defineState(1, (State *)new Rva0015FDB0State(this), 2, 0, 0);
 	defineState(2, (State *)new Rva0015FE20State(this), 9998, 9999, 0);
