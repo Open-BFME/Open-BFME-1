@@ -124,9 +124,10 @@ public:
     virtual void init();
     virtual void reset();
     virtual void update();
-    virtual const char *GetSnapshotName();
-    virtual void LoadPostProcess();
 protected:
+    // Snapshot slots 1-3 at 0x010F5B24. The ILT confirms protected access.
+    virtual void LoadPostProcess();
+    virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &);
 public:
     bool m_superweaponHiddenByScript; // +0xc
