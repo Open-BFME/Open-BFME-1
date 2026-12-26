@@ -1,31 +1,28 @@
 // cl: /DNDEBUG /MD /EHa /Oy-
 
-class Rva0088A6E0Interface
+// The table retail stores at 0x01133034 has three slots: the scalar deleting
+// destructor 0x00889250 (Rva00889250Deleting) and two _purecall entries.
+// y: the shared scalar deleting destructor keeps retail's frameless 31 bytes.
+#pragma optimize("y", on)
+class Rva00889250Deleting
 {
-protected:
-    virtual ~Rva0088A6E0Interface(void) {}
-
 public:
-    Rva0088A6E0Interface(void) {}
-    virtual int Read(char *, int) = 0;
-    virtual void Write(int, const char *, const char *) = 0;
-    virtual void EmergencyFlush(void) = 0;
-    virtual void Execute(void) = 0;
+    virtual ~Rva00889250Deleting(void) {}
+    Rva00889250Deleting(void) throw() {}
+    virtual void anchor04(void) = 0;
     virtual void Delete(void) = 0;
 };
+#pragma optimize("", on)
 
-class Rva0088A6E0Virtual : public Rva0088A6E0Interface
+class Rva0088A6E0Virtual : public Rva00889250Deleting
 {
 public:
-    explicit Rva0088A6E0Virtual(void) {}
-    virtual int Read(char *, int) { return 0; }
-    virtual void Write(int, const char *, const char *) {}
-    virtual void EmergencyFlush(void) {}
-    virtual void Execute(void) {}
+    explicit Rva0088A6E0Virtual(void) throw() {}
+    virtual void anchor04(void) {}
     virtual void Delete(void) { this->~Rva0088A6E0Virtual(); }
 };
 
-Rva0088A6E0Interface *Rva0088A6E0Create(void)
+Rva00889250Deleting *Rva0088A6E0Create(void)
 {
     return new Rva0088A6E0Virtual();
 }
