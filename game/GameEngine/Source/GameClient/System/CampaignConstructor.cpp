@@ -21,7 +21,7 @@ class Campaign
 {
 public:
 	Campaign(void);
-	virtual ~Campaign() {}
+	virtual ~Campaign();
 
 private:
 	AsciiString m_name;

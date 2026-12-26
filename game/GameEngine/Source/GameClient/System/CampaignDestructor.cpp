@@ -1,4 +1,4 @@
-// ??1Campaign@@MAE@XZ
+// ??1Campaign@@UAE@XZ
 // Evidence: targets/game/reverse/identity_evidence/campaign_dtor_005bc020.md
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
@@ -68,7 +68,7 @@ public:
 	MissionList m_missions;
 	AsciiString m_finalMovieName;
 
-protected:
+public:
 	virtual ~Campaign();
 };
 

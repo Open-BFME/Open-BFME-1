@@ -51,3 +51,14 @@ passes after the addition, and the full Campaign source gate resolves all
 calls and its vtable reference.
 
 No shared header, generated source, baseline, or assembly was changed.
+
+## Access correction (2026-12-25)
+
+The protected spelling above was inferred from Zero Hour's pool macro. Retail's
+incremental-link thunk table is sorted by a hash of the decorated name and
+contradicts it: `tools/ilt_oracle.py check` gives CONTRADICTED for
+`??1Campaign@@MAE@XZ` and CONFIRMED (exact, p_false 2.6e-04) for
+`??1Campaign@@UAE@XZ` at 0x005BC020, and likewise CONTRADICTED for
+`??_GCampaign@@MAEPAXI@Z` and CONFIRMED (exact, p_false 5.2e-04) for
+`??_GCampaign@@UAEPAXI@Z` at 0x005BC790. The BFME destructor is public. The
+class, body, extent and layout are unchanged.

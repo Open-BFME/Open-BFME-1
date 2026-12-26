@@ -130,7 +130,7 @@ const FieldParse CampaignManager::m_campaignFieldParseTable[] =
 // ??0Campaign@@QAE@XZ: retail body 0x005BBF40 lives in game/GameEngine/Source/GameClient/System/CampaignConstructor.cpp; the Zero Hour body here was a second strong definition.
 
 //-----------------------------------------------------------------------------
-// ??1Campaign@@MAE@XZ: retail body 0x005BC020 lives in game/GameEngine/Source/GameClient/System/CampaignDestructor.cpp; the Zero Hour body here was a second strong definition.
+// ??1Campaign@@UAE@XZ: retail body 0x005BC020 lives in game/GameEngine/Source/GameClient/System/CampaignDestructor.cpp; the Zero Hour body here was a second strong definition.
 
 // ?getFinalVictoryMovie@Campaign@@QAE?AVAsciiString@@XZ present-unmatched
 AsciiString Campaign::getFinalVictoryMovie( void )

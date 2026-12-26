@@ -61,7 +61,7 @@ class Mission;
 
 class Campaign {
 public:
-    virtual ~Campaign() {}
+    virtual ~Campaign();
     AsciiString m_name;
     Mission *getMission(AsciiString missionName);
 };
