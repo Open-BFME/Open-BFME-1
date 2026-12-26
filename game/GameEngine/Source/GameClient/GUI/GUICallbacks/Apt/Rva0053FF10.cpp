@@ -79,8 +79,9 @@ class GameSpyInfoInterface;
 class GameSpyConfigInterface;
 extern GameSpyInfoInterface *TheGameSpyInfo;
 extern GameSpyConfigInterface *TheGameSpyConfig;
-extern int rva012B78C4;
-extern unsigned int rva012F4A04;
+// Last staging-room selection and its timeGetTime() tick.
+int rva012B78C4 = -1;
+unsigned int rva012F4A04 = 0;
 class WindowManager;
 // Retail 0x012F19E8 is ?g_rva012F19E8WindowManager@@3PAVWindowManager@@A
 // (data_rows.csv, GUI/WindowManager.cpp); g_theWindowManager was only a pin.

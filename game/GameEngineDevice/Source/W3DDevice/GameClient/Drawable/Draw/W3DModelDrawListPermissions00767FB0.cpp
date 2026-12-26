@@ -59,7 +59,7 @@ void W3DModelDraw::rva00767FB0(AsciiString *out, Int perLine)
 	if (!out)
 		return;
 
-	out->clear();
+	out->StringBase<char>::clear();
 	count = 0;
 	first = true;
 	n = m_list58.size();

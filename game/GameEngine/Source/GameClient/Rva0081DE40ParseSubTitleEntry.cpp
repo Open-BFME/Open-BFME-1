@@ -129,8 +129,14 @@ struct Rva0081DE40SubtitleManagerView
 	bool ( *m_fetchLabel )( const char *label, UnicodeString *text );
 };
 
-extern const char *const Rva012C5190SubtitleStyleNames[];
-extern const char *const Rva012C51ACSubtitleAlignNames[];
+extern const char *const Rva012C5190SubtitleStyleNames[] = {
+	"TRANSPARENT", "TRANSPARENT_FADE", "OUTLINED", "OUTLINED_FADE",
+	"SOLID", "SOLID_FADE", 0
+};
+
+extern const char *const Rva012C51ACSubtitleAlignNames[] = {
+	"CENTER", "LEFT", "RIGHT", 0
+};
 
 enum
 {

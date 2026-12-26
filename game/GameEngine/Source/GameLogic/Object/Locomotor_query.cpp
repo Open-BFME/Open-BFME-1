@@ -91,9 +91,6 @@ public:
 
 extern GlobalData *TheWritableGlobalData;
 extern volatile Real g_rva001B59ScaleConstant;
-extern volatile Real g_rva001B59ScaleConstantNormalAlias;
-extern volatile Real g_rva001B59ScaleConstantDamaged;
-extern volatile Real g_rva001B59ScaleConstantDamagedAlias;
 
 Real BfmeSub1CC_EC3::effectiveMaxSpeed(void *objectArgument)
 {
@@ -115,22 +112,19 @@ Real BfmeSub1CC_EC3::effectiveMaxSpeed(void *objectArgument)
 			const Overridable *speedTemplate = m_template;
 			if (speedTemplate == 0)
 			{
-				speed = g_rva001B59ScaleConstantDamagedAlias * m_template->m_speed;
-			}
-			else if (speedTemplate->m_nextOverride != 0)
-			{
-				speed = g_rva001B59ScaleConstant *
-					static_cast<const LocomotorTemplate *>(
-						speedTemplate->m_nextOverride->getFinalOverride())->m_speed;
+				speed = g_rva001B59ScaleConstant * m_template->m_speed;
 			}
 			else
 			{
-				speed = g_rva001B59ScaleConstant * m_template->m_speed;
+				if (speedTemplate->m_nextOverride != 0)
+					speedTemplate = speedTemplate->m_nextOverride->getFinalOverride();
+				speed = g_rva001B59ScaleConstant *
+					static_cast<const LocomotorTemplate *>(speedTemplate)->m_speed;
 			}
 		}
 		else
 		{
-			speed = g_rva001B59ScaleConstantNormalAlias;
+			speed = g_rva001B59ScaleConstant;
 		}
 	}
 	else
@@ -139,7 +133,7 @@ Real BfmeSub1CC_EC3::effectiveMaxSpeed(void *objectArgument)
 		if (damagedTemplate != 0 && damagedTemplate->m_nextOverride != 0)
 			damagedTemplate = static_cast<const LocomotorTemplate *>(
 				damagedTemplate->m_nextOverride->getFinalOverride());
-		speed = g_rva001B59ScaleConstantDamaged *
+		speed = g_rva001B59ScaleConstant *
 			damagedTemplate->m_damagedSpeedFactor;
 	}
 

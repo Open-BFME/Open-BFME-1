@@ -247,7 +247,7 @@ struct Rva00891FA0Record
 	char m_kind;
 	char m_text[255];
 };
-extern "C" __declspec(dllimport) void __cdecl Rva00891FA0SendRecord(Rva00891FA0Record *record, int count);
+extern void (__cdecl *g_bfmeSlot05VB)(void);
 
 // Host callback at 0x01337854: movie name, character name.
 extern void(__cdecl *g_Va01337854)(char *movie, char *character);
@@ -299,7 +299,7 @@ void BfmeTracker4310::rva00896710(void)
 					record.m_value = g_rva00891FA0Value;
 					record.m_kind = 6;
 					strcpy(record.m_text, movie.m_ptr->m_name->m_data);
-					Rva00891FA0SendRecord(&record, length + 6);
+					((void (__cdecl *)(const void *, int))g_bfmeSlot05VB)(&record, length + 6);
 				}
 			}
 		}
