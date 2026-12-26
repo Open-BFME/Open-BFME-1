@@ -33,3 +33,9 @@ Rva00906340 *Rva00906340::init()
 	m_264 = 0;
 	return this;
 }
+
+// The mesh renderer and the slow death module data still use these three names
+// for the same retail callees.
+#pragma comment(linker, "/alternatename:?rva00906340VecCtor@@YGXPAXIHP6AX0@Z1@Z=??_L@YGXPAXIHP6EX0@Z1@Z")
+#pragma comment(linker, "/alternatename:?rva00906340CellCtor@@YAXPAX@Z=??0BfmeHandleCX@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?rva00906340CellDtor@@YAXPAX@Z=??1BfmeHandleCX@@QAE@XZ")
