@@ -46,6 +46,10 @@ public:
 	int tag;
 };
 
+// The XferException throw record shared with XferListAsciiStringUINT at VA 0x011DFE5C.
+extern int g_guardTargetTypeThrowInfo;
+extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
+
 class BfmeWeaponSetXferView
 {
 public:
@@ -107,7 +111,7 @@ public:
 };
 }
 #endif
-extern int g_bfmeTableDJc[];
+extern const char *TheBfmeWeaponSetFlagNames[29];
 int __cdecl bfmeLookupB(void *name);
 
 // Retail routes this BitFlags<29>::xfer call through ILT thunk 0x000335BE
@@ -154,7 +158,7 @@ void BfmeWeaponSetFlags::xfer(BfmeWeaponSetXferView *xfer)
 		{
 			if ((bits & (1 << (bit & 31))) != 0)
 			{
-				const char *name = reinterpret_cast<const char *>(g_bfmeTableDJc[bit]);
+				const char *name = TheBfmeWeaponSetFlagNames[bit];
 				if (name != 0)
 				{
 					BFMERetailAsciiString string(name);
@@ -182,7 +186,9 @@ void BfmeWeaponSetFlags::xfer(BfmeWeaponSetXferView *xfer)
 			int flag = bfmeLookupB(lookupName);
 			if (flag < 0)
 			{
-				throw XferException(0, 0);
+				BfmeWeaponFormattedText error;
+				((XferException *)&error)->XferException::XferException(0, 0);
+				_CxxThrowException(&error, &g_guardTargetTypeThrowInfo);
 			}
 			bits |= 1 << (flag & 31);
 		}

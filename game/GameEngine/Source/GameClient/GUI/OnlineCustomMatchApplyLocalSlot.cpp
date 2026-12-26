@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/stringinline
 //
 // BfmeAptScreenOnlineCustomMatch apply-local-slot, retail 0x005392B0,
-// 127 bytes. TheGameSpyGame getLocalSlotNum (+0x14) then getSlot; copy
+// 127 bytes. TheGameSpyGame getLocalSlotNum (+0x14) then getGameSpySlot; copy
 // color (+0x0C) and playerTemplate (+0x14) into prefs at this+0x174.
 // Hosts also setMap(getMap()) by value and tail-call prefs write (+0x0C).
 
@@ -26,7 +26,9 @@ private:
 	int m_playerTemplate;
 };
 
-class GameSpyStagingRoom
+class GameSpyGameSlot : public GameSlot {};
+
+class GameInfo
 {
 public:
 	virtual void slot00();
@@ -35,8 +37,13 @@ public:
 	virtual void slot03();
 	virtual bool amIHost() const;
 	virtual int getLocalSlotNum() const;
-	GameSlot *getSlot( int index );
 	AsciiString getMap() const;
+};
+
+class GameSpyStagingRoom : public GameInfo
+{
+public:
+	GameSpyGameSlot *getGameSpySlot( int index );
 };
 
 extern GameSpyStagingRoom *TheGameSpyGame;
@@ -71,7 +78,7 @@ void BfmeAptScreenOnlineCustomMatch::applyLocalSlotToPreferences()
 	int slotNum = TheGameSpyGame->getLocalSlotNum();
 	if( slotNum < 0 )
 		return;
-	GameSlot *slot = TheGameSpyGame->getSlot( slotNum );
+	GameSlot *slot = TheGameSpyGame->getGameSpySlot( slotNum );
 	if( !slot )
 		return;
 	CustomMatchPreferences &prefs = self->m_prefs;

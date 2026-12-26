@@ -33,13 +33,22 @@ struct StatusBits
 	unsigned int m_value[3];
 };
 
-class BfmeSinkVUH;
+class BfmeSinkVUH
+{
+public:
+	virtual ~BfmeSinkVUH();
+};
 
 class BfmeBaseVUH
 {
 public:
 	BfmeBaseVUH() : m_owner(0), m_isOverride(0) {}
-	virtual ~BfmeBaseVUH();
+	virtual ~BfmeBaseVUH()
+	{
+		if (m_owner)
+			delete m_owner;
+		m_owner = 0;
+	}
 
 	BfmeSinkVUH *m_owner;
 	unsigned char m_isOverride;

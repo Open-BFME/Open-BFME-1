@@ -17,7 +17,13 @@ inline Coord2D::~Coord2D() {}
 inline Coord2D &Coord2D::Sub(const Coord3DBase &p) { x-=p.x; y-=p.y; return *this; }
 inline float Coord2D::length() const { return (float)sqrt(x*x+y*y); }
 inline Coord3D &Coord3D::Sub(const Coord3DBase &p) { x-=p.x; y-=p.y; z-=p.z; return *this; }
-inline float Coord3D::GetLength2D() const { return (float)sqrt(x*x+y*y); }
+inline float Coord3D::GetLength2D() const
+{
+    float x_value = x;
+    float y_value = y;
+
+    return (float)sqrt(x_value * x_value + y_value * y_value);
+}
 struct Rva001B95B0Flags {
     unsigned m_bits[10];
     unsigned test(unsigned i) const { return m_bits[i>>5] & (1u<<(i&31)); }
@@ -152,9 +158,9 @@ struct Rva001B95B0Template : Overridable {
     char before60[0x60-8];
     float m_circlingRadius;
 };
+void j_00026e95();
 struct Rva00150340Override {
     Rva001B95B0Template *m_template;
-    const Rva001B95B0Template *getResolved() const;
 };
 template<class T> inline const T &minimum001B95B0(const T &a,const T &b) { return b<a ? b:a; }
 struct Rva001B95B0HeightState {
@@ -193,23 +199,25 @@ float Rva001B95B0HeightState::update(Object *object,const Coord3D *goal,float su
                 Rva001B95B0Template *resolved=m_template.m_template;
                 if(resolved && resolved->m_nextOverride) resolved=(Rva001B95B0Template*)resolved->m_nextOverride->getFinalOverride();
                 if(resolved->m_circlingRadius>0.0f) {
+                    typedef const Rva001B95B0Template *(Rva00150340Override::*Resolve)() const;
+                    union { void (*entry)(); Resolve call; } resolve = { j_00026e95 };
                     switch(state98) {
                     case 2: {
                         float delta=height44-height48;
-                        float distanceScale=distance/m_template.getResolved()->m_circlingRadius*2.0f;
+                        float distanceScale=distance/(m_template.*resolve.call)()->m_circlingRadius*2.0f;
                         float result=delta*minimum001B95B0(distanceScale,1.0f)+height48;
                         if(currentHeight>=height44) state98=0;
                         return result;
                     }
                     case 1: {
                         float delta=height44-height48;
-                        float distanceScale=distance/m_template.getResolved()->m_circlingRadius;
+                        float distanceScale=distance/(m_template.*resolve.call)()->m_circlingRadius;
                         float result=delta*minimum001B95B0(distanceScale,1.0f)+height48;
                         if(weapon->getStatus()!=READY_ZERO || !ai->check001B95B0()) state98=2;
                         return result;
                     }
                     case 0:
-                        if(!getFlag(4) && distance<m_template.getResolved()->m_circlingRadius && ai->check001B95B0()) {
+                        if(!getFlag(4) && distance<(m_template.*resolve.call)()->m_circlingRadius && ai->check001B95B0()) {
                             state98=1;
                             return height44;
                         }

@@ -42,6 +42,7 @@
 #include "GameClient/Color.h"
 #include "discrete_circle.h"
 #include <algorithm>
+#include <string.h>
 
 inline const ThingTemplate *Thing::getTemplate() const {
  return m_template;
@@ -89,10 +90,14 @@ static __declspec(noinline) Bool rva006C42B0(
 	if (!stealthQuery->isStealthedAndUndetected(NULL))
 		return TRUE;
 
-	if (object->getControllingPlayer() != ThePlayerList->getLocalPlayer() &&
-		!object->testStatus(OBJECT_STATUS_DETECTED))
+	if (object->getControllingPlayer() != ThePlayerList->getLocalPlayer())
 	{
-		return FALSE;
+		// Retail 0x006C42B0 tests bit 17 of the first status word at +0x90.
+		// Reading just this word avoids emitting the conflicting Object::testStatus.
+		UnsignedInt status;
+		memcpy(&status, reinterpret_cast<const char *>(object) + 0x90, sizeof(status));
+		if ((status & (1u << OBJECT_STATUS_DETECTED)) == 0)
+			return FALSE;
 	}
 
 	UnsignedByte red;
