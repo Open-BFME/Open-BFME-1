@@ -122,16 +122,11 @@ class AICommandInterface
 {
 public:
 	void aiFaceObject(Object *object, CommandSourceType source);
-	// Spelled with a plain int to match the pin at 0x00040732.
-	void aiFacePosition(const Coord3D *position, int source);
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h
 class AIUpdateInterface
 {
-public:
-	void clearWaypointQueue();
-
 private:
 	unsigned char m_pad[0x20];
 
@@ -145,15 +140,19 @@ class AIGroup
 public:
 	void groupFollowWaypointPathAsTeam(const Waypoint *way,
 		CommandSourceType cmdSource);
-	void groupFollowWaypointPathAsTeamClearFormation(const Waypoint *way,
-		CommandSourceType cmdSource);
-	void groupFollowWaypointPath(const Waypoint *way,
-		CommandSourceType cmdSource);
 	void groupFollowWaypointPathAsTeamExact(const Waypoint *way,
 		CommandSourceType cmdSource);
 	void groupFollowWaypointPathExact(const Waypoint *way,
 		CommandSourceType cmdSource);
 };
+
+// Retail group walks and per-member AI commands.
+void j_00012350(); // 0x00155890, follow the path
+void j_0002cb2e(); // 0x00155A10, clear formation before following as a team
+void j_0000c4b9(); // 0x0026EE60, clear the waypoint state
+void j_00040732(); // 0x00266A30, face position (command 0x27)
+typedef void (AIGroup::*FollowWaypointPath)(const Waypoint *, CommandSourceType);
+typedef void (AIUpdateInterface::*ClearWaypointQueue)();
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Team.h
 class Team
@@ -279,10 +278,15 @@ void ScriptActions::doTeamFollowWaypoints(
 	if (asTeam)
 		theGroup->groupFollowWaypointPathAsTeam(way, CMD_FROM_SCRIPT);
 	else if (inFormation)
-		theGroup->groupFollowWaypointPathAsTeamClearFormation(
-			way, CMD_FROM_SCRIPT);
+	{
+		union { void (*entry)(); FollowWaypointPath call; } follow = { j_0002cb2e };
+		(theGroup->*follow.call)(way, CMD_FROM_SCRIPT);
+	}
 	else
-		theGroup->groupFollowWaypointPath(way, CMD_FROM_SCRIPT);
+	{
+		union { void (*entry)(); FollowWaypointPath call; } follow = { j_00012350 };
+		(theGroup->*follow.call)(way, CMD_FROM_SCRIPT);
+	}
 }
 
 void ScriptActions::doTeamFollowWaypointsExact(
@@ -351,7 +355,8 @@ void ScriptActions::doTeamFaceNamed(const AsciiString &teamName, const AsciiStri
 			AIUpdateInterface *ai = *(AIUpdateInterface **)((unsigned char *)obj + 0x204);
 			if (ai)
 			{
-				ai->clearWaypointQueue();
+				union { void (*entry)(); ClearWaypointQueue call; } clear = { j_0000c4b9 };
+				(ai->*clear.call)();
 				obj->leaveGroup();
 				ai->m_command.aiFaceObject(faceObj, CMD_FROM_SCRIPT);
 			}
@@ -379,9 +384,12 @@ void ScriptActions::doTeamFaceWaypoint(const AsciiString &teamName, const AsciiS
 			AIUpdateInterface *ai = *(AIUpdateInterface **)((unsigned char *)obj + 0x204);
 			if (ai)
 			{
-				ai->clearWaypointQueue();
+				union { void (*entry)(); ClearWaypointQueue call; } clear = { j_0000c4b9 };
+				(ai->*clear.call)();
 				obj->leaveGroup();
-				ai->m_command.aiFacePosition(waypoint->getLocation(), 1);
+				typedef void (AICommandInterface::*FacePosition)(const Coord3D *, CommandSourceType);
+				union { void (*entry)(); FacePosition call; } face = { j_00040732 };
+				(ai->m_command.*face.call)(waypoint->getLocation(), CMD_FROM_SCRIPT);
 			}
 		}
 	}
