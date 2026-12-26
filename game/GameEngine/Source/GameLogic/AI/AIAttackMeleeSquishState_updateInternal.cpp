@@ -1,4 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc
+#pragma comment(linker, "/alternatename:?setPathExtraDistance@AIUpdateInterface@@QAEXM@Z=?j_0000ebab@@YAXXZ")
 // ?updateInternal@AIAttackMeleeSquishState@@AAE?AW4StateReturnType@@XZ
 // Retail 0x00177720, 622 bytes. Written from the BFME 2 body
 // AIAttackMeleeSquishState::rva0034D98B in the open-bfme-2 reference project.

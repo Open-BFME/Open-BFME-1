@@ -3,6 +3,7 @@
 // Retail's containers use STLport's node allocator (see inputs/reference/shims/stlp_nodealloc), so the list/vector/map COMDATs this TU emits match the retail-shaped copies.
 // These copies are not the retail bodies; keep them off the retail names.
 #define hasUpgradeInProduction hasUpgradeInProduction_LocalView
+#define hasAnyBuildings hasAnyBuildings_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
 **	Command & Conquer Generals Zero Hour(tm)

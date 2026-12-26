@@ -1,4 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc
+#pragma comment(linker, "/alternatename:?setPathExtraDistance@AIUpdateInterface@@QAEXM@Z=?j_0000ebab@@YAXXZ")
 // ?rva002417E0@HordeContain002417E0@@QAEXPAVObject@@PBUCoord3D@@M@Z
 // Retail 0x002417E0, 1467 bytes, thiscall ret 12: moves one member of a horde
 // to its place.  Reached through ILT 0x0001FB9A from the matched

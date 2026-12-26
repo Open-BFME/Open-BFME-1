@@ -1,4 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc /Ob1 /Igame/Libraries/Source/WWVegas/WWMath /Igame/GameEngine/Include
+#pragma comment(linker, "/alternatename:?setPathExtraDistance@AIUpdateInterface@@QAEXM@Z=?j_0000ebab@@YAXXZ")
 //
 // AIAttackMeleeHordeApproachTargetState::computePath, retail RVA 0x00182F70 (1107 bytes).
 // Picks where a horde member walks to reach its melee target and asks the AI
