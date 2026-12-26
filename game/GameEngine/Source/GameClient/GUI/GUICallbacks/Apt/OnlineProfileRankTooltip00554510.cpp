@@ -115,9 +115,9 @@ void __stdcall rankTooltip00554510(const char *name) {
  ascii.translate(faction);
  AsciiString key("TOOLTIP:");
  AsciiString label;
- if(evil) label.set(RankLabels00554510Evil[rank]);
- else label.set(RankLabels00554510Good[rank]);
- key.concat(label);
+ if(evil) label.StringBase<char>::set(RankLabels00554510Evil[rank]);
+ else label.StringBase<char>::set(RankLabels00554510Good[rank]);
+ key.StringBase<char>::concat(label);
  UnicodeString level=TheGameText->fetch(key);
  UnicodeString tooltip;
  tooltip.format(TheGameText->fetch("APT:CurrentLevelStringFormat"),level.str());
