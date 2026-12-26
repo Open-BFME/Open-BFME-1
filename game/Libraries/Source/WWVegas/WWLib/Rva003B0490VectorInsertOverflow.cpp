@@ -9,7 +9,7 @@
 // follow -- every phase is a call -- so it is a byte array named for this
 // instantiation's own address.
 
-struct Gen_t_003b10f0_p32cd
+struct Rva003B10F0Element
 {
 	char m_body[ 32 ];
 };
@@ -84,6 +84,9 @@ __forceinline Type *uninitialized_fill_n(Type *result, unsigned int count, const
 template <class Type, class Allocator>
 class vector
 {
+public:
+	void push_back(const Type &value);
+
 protected:
 	void _M_insert_overflow(Type *position, const Type &value,
 		const __false_type &, unsigned int fillLength, bool atEnd);
@@ -143,6 +146,19 @@ void vector<Type, Allocator>::_M_insert_overflow(
 	_M_end_of_storage = newStart + length;
 }
 
-// ?_M_insert_overflow@?$vector@UGen_t_003b10f0_p32cd@@V?$allocator@UGen_t_003b10f0_p32cd@@@_STL@@@_STL@@IAEXPAUGen_t_003b10f0_p32cd@@ABU3@ABU__false_type@2@I_N@Z
-template class vector<Gen_t_003b10f0_p32cd, allocator<Gen_t_003b10f0_p32cd> >;
+// Retail 0x003B10F0 (62 B): push_back appends in place or grows through the body above.
+template <class Type, class Allocator>
+void vector<Type, Allocator>::push_back(const Type &value)
+{
+	if (_M_finish != _M_end_of_storage)
+	{
+		BfmeElementConstruct(_M_finish, value);
+		++_M_finish;
+	}
+	else
+		_M_insert_overflow(_M_finish, value, __false_type(), 1, true);
+}
+
+// ?_M_insert_overflow@?$vector@URva003B10F0Element@@V?$allocator@URva003B10F0Element@@@_STL@@@_STL@@IAEXPAURva003B10F0Element@@ABU3@ABU__false_type@2@I_N@Z
+template class vector<Rva003B10F0Element, allocator<Rva003B10F0Element> >;
 }
