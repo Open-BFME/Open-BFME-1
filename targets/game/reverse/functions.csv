@@ -44251,7 +44251,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?dup_0056cc50@@YAXXZ,,0x0056CC50,9,game/GameEngine/Source/Common/RTS/TunnelTracker.cpp,matched,gen-alias;object-symbol=??D?$reverse_iterator@U?$_List_iterator@PAVObject@@U?$_Nonconst_traits@PAVObject@@@_STL@@@_STL@@@_STL@@QBEAAPAVObject@@XZ;C++ alias
 ?dup_00570110@@YAXXZ,,0x00570110,13,game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerAIUpdate.cpp,matched,gen-alias;object-symbol=?setBuildSubTask@DozerAIUpdate@@UAEXW4DozerBuildSubTask@@@Z;C++ alias
 ?dup_00570130@@YAXXZ,,0x00570130,7,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/ScoreScreen.cpp,matched,gen-alias;object-symbol=?getPlayerColor@Player@@QBEHXZ;C++ alias
-?dup_00570140@@YAXXZ,,0x00570140,7,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions.cpp,matched,gen-alias;object-symbol=?getCompletedWaypoint@AIUpdateInterface@@QBEPBVWaypoint@@XZ;C++ alias
+?get@Rva00570140DwordField@@QBEIXZ,,0x00570140,7,game/GameEngine/Source/Common/Rva001E0C10TinyBodies.cpp,matched,opaque leaf getter;dword at this+0x12C
 ?dup_00570150@@YAXXZ,,0x00570150,7,game/GameEngine/Source/GameLogic/AI/AIStates.cpp,matched,gen-alias;object-symbol=?getPath@AIUpdateInterface@@QAEPAVPath@@XZ;C++ alias
 ?dup_00570160@@YAXXZ,,0x00570160,7,game/Libraries/Source/WWVegas/WW3D2/shader.cpp,matched,gen-alias;object-symbol=?Get_Device@DX8Caps@@QBEIXZ;C++ alias
 ?dup_00570550@@YAXXZ,,0x00570550,9,game/GameEngine/Source/Common/INI/INILineBuffer.cpp,matched,gen-alias;object-symbol=?size@?$vector@UINILine@@V?$allocator@UINILine@@@_STL@@@_STL@@QBEIXZ;C++ alias
@@ -45485,7 +45485,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?dup_00641120@@YAXXZ,,0x00641120,367,game/GameEngine/Source/GameNetwork/GameSpy/Thread/GameResultsThread.cpp,matched,gen-alias;object-symbol=?_M_reallocate_map@?$deque@VGameResultsResponse@@V?$allocator@VGameResultsResponse@@@_STL@@@_STL@@IAEXI_N@Z;C++ alias
 ?dup_006412f0@@YAXXZ,,0x006412F0,12,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLoginMenu.cpp,matched,gen-alias;object-symbol=??0PingRequest@@QAE@XZ;C++ alias
 ?dup_006429a0@@YAXXZ,,0x006429A0,10,game/GameEngine/Source/GameNetwork/GameSpy/Thread/PersistentStorageThread.cpp,matched,gen-alias;object-symbol=?setLocalPlayerID@GameSpyPSMessageQueue@@QAEXH@Z;C++ alias
-?dup_00642a20@@YAXXZ,,0x00642A20,7,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions.cpp,matched,gen-alias;object-symbol=?getCompletedWaypoint@AIUpdateInterface@@QBEPBVWaypoint@@XZ;C++ alias
+?get@Rva00642A20DwordField@@QBEIXZ,,0x00642A20,7,game/GameEngine/Source/Common/Rva001E0C10TinyBodies.cpp,matched,opaque leaf getter;dword at this+0x12C
 ?dup_00642a30@@YAXXZ,,0x00642A30,7,game/GameEngine/Source/GameLogic/AI/AIStates.cpp,matched,gen-alias;object-symbol=?getPath@AIUpdateInterface@@QAEPAVPath@@XZ;C++ alias
 ?dup_00642a40@@YAXXZ,,0x00642A40,7,game/Libraries/Source/WWVegas/WW3D2/shader.cpp,matched,gen-alias;object-symbol=?Get_Device@DX8Caps@@QBEIXZ;C++ alias
 ?dup_00642a60@@YAXXZ,,0x00642A60,7,game/GameEngine/Source/GameLogic/Object/Behavior/DumbProjectileBehavior.cpp,matched,gen-alias;object-symbol=?getWeaponBonusCondition@Object@@QBEIXZ;C++ alias
@@ -55394,7 +55394,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?getGPUPerformanceIndex@W3DShaderManager@@SA?AW4StaticGameLODLevel@@XZ,,0x00717970,61,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShaderManager.cpp,matched,W3DShaderManager GPU performance index; authoritative class declaration and source body; BFME compact chipset query inlined with thresholds 1 and 3; retail global and source-order evidence
 ?getGameSpySlot@GameSpyStagingRoom@@QAEPAVGameSpyGameSlot@@H@Z,,0x00637D10,5,game/GameEngine/Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp,matched,ZH getGameSpySlot returns getSlot(index) (assert compiled out); retail tail jmp to GameInfo::getSlot ILT 0x0001EC18 (ilt_oracle CONFIRMED); own ILT 0x000061D6 CONFIRMED;model=claude-opus-5-5;host=app
 ?getGenericScript@TeamPrototype@@QAEPAVScript@@HPAVUnicodeString@@@Z,,0x000ED6F0,236,game/GameEngine/Source/Common/RTS/TeamPrototypeScripts.cpp,matched,Grok conversion independently reviewed; exact C++; independently reviewed helper pins
-?getGeomType@GeometryInfo@@QBE?AW4GeometryType@@XZ,,0x001F5AD0,4,game/GameEngine/Source/GameLogic/AI/AIPathfind.cpp,matched,icf-closed
+?getCurrentMotion@BridgeScaffoldBehavior@@UAE?AW4ScaffoldTargetMotion@@XZ,,0x001F5AD0,4,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeScaffoldBehavior.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/001f5ad0-bridge-scaffold-and-aiplayer-slots.md
 ?getGhostObject@Rva001CA550@@QAEPAXXZ,,0x001CA550,290,game/GameEngine/Source/GameClient/Drawable/Behavior/AnimationSoundClientBehavior.cpp,matched,Grok conversion independently reviewed; exact C++; independently reviewed helper pins
 ?getGoalObject@StateMachine@@QAEPAVObject@@XZ,,0x000A1490,16,game/GameEngine/Source/Common/StateMachine_getGoalObject.cpp,matched,Open-BFME5 small body
 ?getGoalSquad@AIStateMachine@@QAEPAVSquad@@XZ,,0x00321FC0,4,game/GameEngine/Source/GameLogic/AI/AIStates.cpp,matched,icf-scan
@@ -129865,7 +129865,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?selectNextIdleWorker@InGameUI@@UAEXXZ,,0x0043F950,246,game/GameEngine/Source/GameClient/InGameUI_selectNextIdleWorker.cpp,matched,BFME idle worker selection
 ?selectObject@GameLogic@@QAEXPAVObject@@_NG1@Z,,0x00382E30,219,game/GameEngine/Source/GameLogic/System/GameLogic_objectSelection.cpp,matched,Grok conversion independently reviewed; exact C++; independently reviewed helper pins
 ?selectPortrait00596D40@@YGPBVImage@@PAVObject@@@Z,,0x00596D40,798,game/GameEngine/Source/GameClient/GUI/AptPalantirRva00594740.cpp,matched,Address-derived portrait chooser;shared private-ABI list helpers;MultiPortrait and four faction army literals;native AsciiString map with independently exact constructor pin;model=gpt-6-astra
-?selectSkillset@AIPlayer@@UAEXH@Z,,0x001E1040,10,game/GameEngine/Source/GameLogic/AI/AIPlayer.cpp,matched,
+?dup_001e1040@@YAXXZ,,0x001E1040,10,game/GameEngine/Source/Common/RTS/Team.cpp,matched,gen-alias;object-symbol=?setFrameToEvaluate@Script@@QAEXI@Z;C++ alias;identity-correction=targets/game/reverse/identity_evidence/001f5ad0-bridge-scaffold-and-aiplayer-slots.md
 ?selectStorage@Rva000B56F0Object@@QAEPAXXZ,,0x000B56F0,19,game/GameEngine/Source/Common/Rva000B56F0SelectStorage.cpp,matched,cpp-reconstruction;ghidra=FUN_004b56f0
 ?selectTeamToBuild@AIPlayer@@MAE_NXZ,,0x00163220,953,game/GameEngine/Source/GameLogic/AI/AIPlayerSelectTeamToBuild.cpp,matched,real C++ from ZH twin replacing Open-BFME5 __emit lift; AIPlayer vtable 0x010968B0 slot 22; AIPlayer.cpp line 1754 random pick;model=claude-opus-5-5
 ?selectTeamToBuild@AISkirmishPlayer@@MAE_NXZ,,0x001687A0,5,game/GameEngine/Source/GameLogic/AI/AISkirmishPlayer.cpp,matched,ZH AISkirmishPlayer extend-base body; tail jmp to AIPlayer ILT 0x0001B216; ilt_oracle CONFIRMED own ILT 0x000421BD and target;model=claude-opus-5-5;host=app
@@ -130730,7 +130730,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?setChunkNumber@NetWrapperCommandMsg@@QAEXI@Z,,0x00673F10,10,game/GameEngine/Source/GameNetwork/NetCommandMsg.cpp,matched,NetWrapperCommandMsg trivial accessor thunk
 ?setClipPercentFull@Weapon@@QAEXM_N@Z,,0x001E9E60,288,game/GameEngine/Source/GameLogic/Object/Weapon_setClipPercentFull.cpp,matched,BFME contain-module ammo count inlined twice via getTemplate(); REAL_TO_INT_FLOOR as floorf plus fast_float2long_round; ZH twin order after reloadAmmo
 ?setClipRegion@W3DDisplayString@@UAEXPAUIRegion2D@@@Z,,0x006F49E0,228,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayString.cpp,matched,byte-scan placement; unique
-?setCloseEnoughDist@Locomotor@@QAEXM@Z,,0x001F5AF0,10,game/GameEngine/Source/GameLogic/Object/Object.cpp,matched,
+?setVerticalSpeed@BridgeScaffoldBehavior@@UAEXM@Z,,0x001F5AF0,10,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeScaffoldBehavior.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/001f5ad0-bridge-scaffold-and-aiplayer-slots.md
 ?setCodepoint0089DE40@EAStringC@@QAEXH@Z,,0x0089DE40,216,game/Libraries/Source/EA/Apt/AptString/EAStringCAssignCodepoint.cpp,matched,EAStringC single codepoint assign UTF8 encode plus size hash update;model=muse-spark-1.3-contributor
 ?setColor@MapObject@@QAEXH@Z,,0x003C4B20,10,game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMap.cpp,matched,
 ?setColor@MultiplayerColorDefinition@@QAEXURGBColor@@@Z,,0x0008E0A0,75,game/GameEngine/Source/Common/MultiplayerSettings.cpp,matched,
@@ -130997,7 +130997,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?setLastHeard@LANGameInfo@@QAEXI@Z,,0x0020CC20,13,game/GameEngine/Source/GameNetwork/LANAPICallbacks.cpp,matched,
 ?setLastLadder@CustomMatchPreferences@@QAEXABVAsciiString@@G@Z,,0x000AD7A0,223,game/GameEngine/Source/Common/UserPreferences.cpp,matched,proper-source promotion; existing CustomMatchPreferences implementation
 ?setLastLadder@QuickMatchPreferences@@QAEXABVAsciiString@@G@Z,,0x000AD140,223,game/GameEngine/Source/Common/UserPreferences.cpp,matched,Exact real QuickMatchPreferences setter; ILT at 0x00029B36 forwards here
-?setLateralSpeed@BridgeScaffoldBehavior@@UAEXM@Z,,0x00131DB0,10,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeScaffoldBehavior.cpp,matched,
+?dup_00131db0@@YAXXZ,,0x00131DB0,10,game/GameEngine/Source/Common/Thing/Thing.cpp,matched,gen-alias;object-symbol=?Set_Z_Translation@Matrix3D@@QAEXM@Z;C++ alias;identity-correction=targets/game/reverse/identity_evidence/001f5ad0-bridge-scaffold-and-aiplayer-slots.md
 ?setLayer@Bridge@@QAEXW4PathfindLayerEnum@@@Z,,0x0045BF90,13,game/GameEngine/Source/GameLogic/Map/TerrainLogic.cpp,matched,
 ?setLayer@Object@@QAEXW4PathfindLayerEnum@@@Z,,0x001BEBB0,85,game/GameEngine/Source/GameLogic/Object/Object.cpp,matched,
 ?setLeaveFrame@BFMENetInformPlayerLeaveFrameCommandMsg@@QAEXI@Z,,0x006741A0,17,game/GameEngine/Source/GameNetwork/NetCommandMsg_ctors.cpp,matched,matched receiver 0x00664430 proves frame at +0x1C and leaving player at +0x20
@@ -131430,7 +131430,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?setValue@Rva00806400Owner@@QAEXHPAX@Z,,0x00806370,62,game/GameEngine/Source/Common/U2FixedSlotSearches.cpp,matched,U2 lane: notifier walking the same eight listener slots as 0x00806400
 ?setVel@AnimateWindow@@QAEXUCoord2D@@@Z,,0x00495630,17,game/GameEngine/Source/GameClient/GUI/ProcessAnimateWindow.cpp,matched,
 ?setVersion@Version@@QAEXHHHHVAsciiString@@000@Z,,0x000AEB50,188,game/GameEngine/Source/Common/VersionSetVersion.cpp,matched,ZH setVersion four ints then user/location/time/date StringBase set
-?setVerticalSpeed@BridgeScaffoldBehavior@@UAEXM@Z,,0x00160EA0,10,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeScaffoldBehavior.cpp,matched,
+?selectSkillset@AIPlayer@@UAEXH@Z,,0x00160EA0,10,game/GameEngine/Source/GameLogic/AI/AIPlayerDoUpgradesAndSkills.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/001f5ad0-bridge-scaffold-and-aiplayer-slots.md
 ?setVeterancyLevelFlag@@YAIIW4VeterancyLevel@@@Z,,0x000B8DB0,17,game/GameEngine/Source/Common/INI/ini.cpp,matched,
 ?setVideoBuffer@WinInstanceData@@QAEXPAVVideoBuffer@@@Z,,0x00499840,13,game/GameEngine/Source/GameClient/GUI/WinInstanceData.cpp,matched,
 ?setViewFilterPos@View@@UAEXPBUCoord3D@@_N@Z,,0x0045BC00,3,game/GameEngine/Source/GameClient/ViewSetViewFilterPosBfme.cpp,matched,identity=ScriptActions_doCameraMotionBlurJump caller 0x002F41C0 uses View vtable slot 45 at +0xb4; BFME adds the immediate Bool to the View virtual; retail body is ret 8
@@ -131476,7 +131476,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?setWorstLossStreak@SkirmishBattleHonors@@QAEXVAsciiString@@H@Z,,0x0009CD30,126,game/GameEngine/Source/Common/SkirmishBattleHonorsPlayerStats.cpp,matched,per-player WorstLossStreak concatenates key onto name then setInt
 ?setWrappedCommandID@NetWrapperCommandMsg@@QAEXG@Z,,0x00673F70,12,game/GameEngine/Source/GameNetwork/NetCommandMsg.cpp,matched,NetWrapperCommandMsg trivial accessor
 ?setYear@Rva007FF700Date@@QAEHH@Z,,0x007FF4D0,27,game/GameEngine/Source/GameNetwork/Y4DirtySockDate.cpp,matched,calendar year at least 1900 with minus three error;model=openai-codex/gpt-6-sol
-?setZone@PathfindLayer@@QAEXH@Z,,0x001F5AE0,10,game/GameEngine/Source/GameLogic/AI/AIPathfind.cpp,matched,
+?setLateralSpeed@BridgeScaffoldBehavior@@UAEXM@Z,,0x001F5AE0,10,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeScaffoldBehavior.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/001f5ad0-bridge-scaffold-and-aiplayer-slots.md
 ?setZoom@W3DView@@UAEXM@Z,,0x00742F70,185,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewSetZoomBfme.cpp,matched,ILT CONFIRMED setZoom (unique fit among View/W3DView void(Real) names); m_zoom +0x3C clamped between m_minZoom +0x38 and m_maxZoom +0x34 behind two zoom-limited tests;model=claude-opus-5-5;host=app
 ?setZoomToDefault@W3DView@@QAEXXZ,,0x00743060,228,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewSetZoomToDefaultBfme.cpp,matched,
 ?setZoomToPos@ScreenMotionBlurFilter@@SAXPBUCoord3D@@@Z,,0x0073A830,37,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DView.cpp,matched,
@@ -155369,7 +155369,7 @@ uw_00c172f3,,0x00C172F3,8,game/gen_small/uw_gen_005.cpp,matched,gen-funclet;obje
 uw_00c17310,,0x00C17310,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L403
 uw_00c17330,,0x00C17330,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1317
 uw_00c17350,,0x00C17350,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1317
-uw_00c17370,,0x00C17370,8,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions.cpp,matched,gen-funclet;parent=?evaluateNamedReachedWaypointsEnd@ScriptConditions@@IAE_NPAVParameter@@0@Z;object-symbol=$L87702
+uw_00c17370,,0x00C17370,8,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditionsNamedUnit.cpp,matched,gen-funclet;parent=?evaluateNamedReachedWaypointsEnd@ScriptConditions@@IAE_NPAVParameter@@0@Z;object-symbol=$L911
 uw_00c17390,,0x00C17390,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L439
 uw_00c173b0,,0x00C173B0,8,game/gen_small/uw_gen_002.cpp,matched,gen-funclet;object-symbol=$L412
 uw_00c173d0,,0x00C173D0,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1315

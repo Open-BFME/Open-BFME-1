@@ -1,12 +1,8 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/partitiondataoutofline /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/asciistring_outofline /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
-#pragma comment(linker, "/alternatename:?getPathLabel2@Waypoint@@QBE?AVAsciiString@@XZ=?copyStringAt54@Rva001A6F90Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")
-#pragma comment(linker, "/alternatename:?getPathLabel3@Waypoint@@QBE?AVAsciiString@@XZ=?copyStringAt58@Rva001A6FC0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")
 // Retail's containers use STLport's node allocator (see inputs/reference/shims/stlp_nodealloc), so the vector COMDATs this TU emits match the retail-shaped copies.
 // These copies are not the retail bodies; keep them off the retail names.
 #define dlink_next_TeamMemberList dlink_next_TeamMemberList_LocalView
-#define getPathLabel2 getPathLabel2_LocalView
-#define getPathLabel3 getPathLabel3_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
 **	Command & Conquer Generals Zero Hour(tm)
@@ -1268,29 +1264,7 @@ Bool ScriptConditions::evaluatePlayerHasNOrFewerBuildings(Parameter *pBuildingCo
 //-------------------------------------------------------------------------------------------------
 /** evaluateNamedReachedWaypointsEnd */
 //-------------------------------------------------------------------------------------------------
-Bool ScriptConditions::evaluateNamedReachedWaypointsEnd(Parameter *pUnitParm, Parameter* pWaypointPathParm)
-{
-	Object *theObj = TheScriptEngine->getUnitNamed( pUnitParm->getString() );
-	if (!theObj) {
-		return false;
-	}
-	
-	AIUpdateInterface *ai = theObj->getAIUpdateInterface();
-	if (!ai) 
-		return false;
-
-	const Waypoint *targetWay = ai->getCompletedWaypoint();
-
-	if (!targetWay) return false;
-
-	AsciiString	pathName = pWaypointPathParm->getString();
-
-	if (targetWay->getPathLabel1() == pathName) return true;
-	if (targetWay->getPathLabel2() == pathName) return true;
-	if (targetWay->getPathLabel3() == pathName) return true;
-
-	return false;
-}
+// ?evaluateNamedReachedWaypointsEnd@ScriptConditions@@IAE_NPAVParameter@@0@Z: retail body is in ScriptConditionsNamedUnit.cpp
 
 //-------------------------------------------------------------------------------------------------
 /** evaluateTeamReachedWaypointsEnd */

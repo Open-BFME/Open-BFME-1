@@ -325,3 +325,33 @@ unsigned int Rva001F03A0DwordField::get(void) const
 {
 	return m_value;
 }
+
+class Rva00570140DwordField
+{
+public:
+	unsigned int get(void) const;
+
+	char m_padding[0x12C];
+	unsigned int m_value;
+};
+
+// ?get@Rva00570140DwordField@@QBEIXZ
+unsigned int Rva00570140DwordField::get(void) const
+{
+	return m_value;
+}
+
+class Rva00642A20DwordField
+{
+public:
+	unsigned int get(void) const;
+
+	char m_padding[0x12C];
+	unsigned int m_value;
+};
+
+// ?get@Rva00642A20DwordField@@QBEIXZ
+unsigned int Rva00642A20DwordField::get(void) const
+{
+	return m_value;
+}

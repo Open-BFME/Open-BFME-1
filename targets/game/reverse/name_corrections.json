@@ -26110,5 +26110,25 @@
   "after_sha256": "dc4ffc391679985137cefce830dcf8984b325f720e038519008d20f551b90161",
   "evidence": "targets/game/reverse/identity_evidence/009edd70-asset-library-namekey-class.md",
   "reason": "Two classes shared one name. 0x009EDD70 has a different layout from NameKeyGenerator and only the asset library calls it; retail does not name its class. The name NameKeyGenerator::nameToLowercaseKey goes to 0x00090140, which the ILT oracle confirms."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "setLateralSpeed",
+  "new_name": "dup_00131db0",
+  "before_sha256": "4e871443605fa93b2d6bbb5567e9323ab1007fa90929718563adef46f1ea8b79",
+  "after_sha256": "a897f6e80d35a92c0503c90eb5214ac9f6d5ebc7e4dc0bc979152bd99e2bd00e",
+  "evidence": "targets/game/reverse/identity_evidence/001f5ad0-bridge-scaffold-and-aiplayer-slots.md",
+  "reason": "Retail bodies at 0x00131D90 to 0x00131DB0 are Matrix3D translation setters and ilt_oracle confirms Set_Z_Translation here. That name has its row at 0x000C8F00; setLateralSpeed goes to 0x001F5AE0 where the vtable holds it."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "selectSkillset",
+  "new_name": "dup_001e1040",
+  "before_sha256": "5d92742220d3a686d2bdd8e44c908c2ddcf89c3daa5f0b0b7c60a40fee0fe573",
+  "after_sha256": "c4fc713f308d33297440b16d2298707a73c01bf5fda75b7a5c6e74cc8fdedc7c",
+  "evidence": "targets/game/reverse/identity_evidence/001f5ad0-bridge-scaffold-and-aiplayer-slots.md",
+  "reason": "This body writes +0x34 and has no caller. The AIPlayer vtable holds 0x00160EA0 for selectSkillset and it writes the selector at +0x30; retail does not name this one."
  }
 ]

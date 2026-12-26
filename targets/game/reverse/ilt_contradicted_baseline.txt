@@ -1380,7 +1380,6 @@ functions	0x0012BF00	?friend_newModuleData@StealthUpgrade@@SAPAVModuleData@@PAVI
 functions	0x00131BF0	?crossProduct@Coord3D@@SAXPBU1@0PAU1@@Z
 functions	0x00131C40	??8Coord3D@@QAE_NABU0@@Z
 functions	0x00131C40	?equals@Coord3D@@QAE_NABU1@@Z
-functions	0x00131DB0	?setLateralSpeed@BridgeScaffoldBehavior@@UAEXM@Z
 functions	0x00131DE0	??0BezierSegment@@QAE@QAM@Z
 functions	0x00132140	?getUnitDirectionVector2D@Thing@@QBEPBUCoord3D@@XZ
 functions	0x00132190	?getUnitDirectionVector2D@Thing@@QBEXAAUCoord3D@@@Z
@@ -1541,7 +1540,6 @@ functions	0x00160AF0	?getDesiredGatherers@BuildListInfo@@QAEHXZ
 functions	0x00160B00	?setDesiredGatherers@BuildListInfo@@QAEXH@Z
 functions	0x00160B40	??0FindPositionOptions@@QAE@XZ
 functions	0x00160E30	?loadPostProcess@AIPlayer@@MAEXXZ
-functions	0x00160EA0	?setVerticalSpeed@BridgeScaffoldBehavior@@UAEXM@Z
 functions	0x00160F60	?loadPostProcess@TeamInQueue@@MAEXXZ
 functions	0x00161B50	?xfer@TeamInQueue@@MAEXPAVXfer@@@Z
 functions	0x00162190	?computeCenterAndRadiusOfBase@AIPlayer@@IAEXPAUCoord3D@@PAM@Z
@@ -1892,7 +1890,6 @@ functions	0x001E05F0	?xfer@VictorySystem@@UAEXPAVXfer@@@Z
 functions	0x001E0A80	?doFXPos@FXList@@SAXPBV1@PBUCoord3D@@PBVMatrix3D@@M1@Z
 functions	0x001E0B60	?Is_Blocked@WWMouseClass@@ABE_NXZ
 functions	0x001E0C40	?getCurrentPlayerTemplateNum@ChallengeGenerals@@QAEHXZ
-functions	0x001E1040	?selectSkillset@AIPlayer@@UAEXH@Z
 functions	0x001E1060	?setUnderConstruction@BuildListInfo@@QAEX_N@Z
 functions	0x001E1220	?parseMinMaxDuration@@YAXPAVINI@@PAX1PBX@Z
 functions	0x001E1350	?parseShotDelay@WeaponTemplate@@CAXPAVINI@@PAX1PBX@Z
@@ -1973,9 +1970,6 @@ functions	0x001F3EE0	??_GBridgeBehavior@@UAEPAXI@Z
 functions	0x001F4970	?xfer@BridgeBehavior@@MAEXPAVXfer@@@Z
 functions	0x001F5860	?setPositions@BridgeScaffoldBehavior@@UAEXPBUCoord3D@@00@Z
 functions	0x001F59F0	??0ParkingPlaceBehavior@@QAE@PAVThing@@PBVModuleData@@@Z
-functions	0x001F5AD0	?getGeomType@GeometryInfo@@QBE?AW4GeometryType@@XZ
-functions	0x001F5AE0	?setZone@PathfindLayer@@QAEXH@Z
-functions	0x001F5AF0	?setCloseEnoughDist@Locomotor@@QAEXM@Z
 functions	0x001F5E80	?onObjectCreated@BridgeScaffoldBehavior@@UAEXPAVObject@@@Z
 functions	0x001F5F30	??_GParkingPlaceBehavior@@MAEPAXI@Z
 functions	0x001F60F0	?getClassMemoryPool@BridgeTowerBehavior@@CAPAVMemoryPool@@XZ

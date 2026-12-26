@@ -30,8 +30,8 @@ The vtable order in BFME is therefore not Zero Hour's, and the name keeps its ad
 ## Callee names used by the bank
 
 - `rva0087E8D0` (pinned `?rva0087E8D0@GeometryInfo@@QBE_NXZ`) is true when the shape list holds
-  exactly one GEOMETRY_BOX. It is not `getGeomType`, which is the separate 4-byte body at 0x001F5AD0
-  (`?getGeomType@GeometryInfo@@QBE?AW4GeometryType@@XZ`, matched in AIPathfind.cpp). The earlier
+  exactly one GEOMETRY_BOX. It is not `getGeomType`, a header inline with no known retail address
+  (`?getGeomType@GeometryInfo@@QBE?AW4GeometryType@@XZ`). The earlier
   Zero Hour port's `getGeomType() == GEOMETRY_BOX` tests describe a different function.
 - `setMajorRadius` / `setMinorRadius`: bodies 0x000FD030 and 0x000FD070 (ILTs 0x000424B5 and
   0x0002CA2F). Each one stores `[esp+4]` into shape 0 at +8 or +0xC when the shape vector is not
