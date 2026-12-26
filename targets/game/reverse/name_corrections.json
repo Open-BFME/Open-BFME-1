@@ -25800,5 +25800,25 @@
   "after_sha256": "cf474f9d239e4f64643e43534e6e1c12bd0b8b5457bdd71f00b6f93f30c2b924",
   "evidence": "targets/game/reverse/identity_evidence/01080770-state-virtual-table.md",
   "reason": "The old name described the opcode of an unowned body on an address-derived class or function. The body is a virtual slot of State, reached from its table at 0x01080770; its meaning is unproven, so the State member keeps the address."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/AI/ChinookCombatDropStateRopeInfoDestroyRangeThunk.cpp",
+  "new_path": "game/GameEngine/Source/Common/Rva00197400DestroyRange.cpp",
+  "old_name": "RopeInfo",
+  "new_name": "Rva00191910Element",
+  "before_sha256": "6bb1dd29a9a3f20f780b4233b38044323e3b69aa44cd0cd09999f0555a9667be",
+  "after_sha256": "b2b9ef00c22e874919f63d98a0fd1f8b0d625e0ee933cbb9e2e542a2577799ff",
+  "evidence": "targets/game/reverse/identity_evidence/00197400-dict-element-destroy-range.md",
+  "reason": "Retail's thunk table contradicts RopeInfo at 0x00191910 and 0x00197400. The body destroys a Dict at +0x0C of a 16-byte element, a member Zero Hour's RopeInfo does not have. The element's class is unknown, so its name keeps the address."
+ },
+ {
+  "old_path": "targets/game/reverse/symbols.csv",
+  "new_path": "targets/game/reverse/symbols.csv",
+  "old_name": "RopeInfo",
+  "new_name": "Rva00191910Element",
+  "before_sha256": "eb6916cf6d71fabbe9e18fb9b62e6ece61b1fc844d4d2504d5836d35c5146c32",
+  "after_sha256": "02c96a9f4cb6c0fe7d287866f7d882feb02a40c5423e76cfb70c841d08dbadd1",
+  "evidence": "targets/game/reverse/identity_evidence/00197400-dict-element-destroy-range.md",
+  "reason": "Retail's thunk table contradicts RopeInfo at 0x00191910 and 0x00197400. The body destroys a Dict at +0x0C of a 16-byte element, a member Zero Hour's RopeInfo does not have. The element's class is unknown, so its name keeps the address."
  }
 ]
