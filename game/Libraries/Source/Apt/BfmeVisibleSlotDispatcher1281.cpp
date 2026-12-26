@@ -84,8 +84,6 @@ struct BfmeRouteMask1281
 	int m_key;
 };
 
-extern BfmeRouteMask1281 g_Va012D59D4[6];
-
 class BfmeN1034;
 
 class BfmeRouteManager1282
@@ -170,7 +168,13 @@ public:
 
 void BfmeSlotDispatcher1281::bfmeApplySlot1281(void *entry, int mode, void *tail)
 {
-	for (int *key = &g_Va012D59D4[0].m_key; (int)key < (int)&g_Va012D59D4[6].m_key; key += 2) {
+	// BFME 2 AptInput.cpp uses 0x80000 for the last mask and BFME 1 uses 0x40000.
+	static BfmeRouteMask1281 eventNames[6] = {
+		{ 0x80, 0x6A }, { 0x40, 0x69 }, { 0x10, 0x6C },
+		{ 0x20, 0x6E }, { 0x08, 0x6D }, { 0x40000, 0x6F }
+	};
+
+	for (int *key = &eventNames[0].m_key; (int)key < (int)&eventNames[0].m_key + (int)sizeof(eventNames); key += 2) {
 		if ((key[-1] & mode) == 0)
 			continue;
 		Rva8CE5C0Value *node = (Rva8CE5C0Value *)((BfmeNode1220 *)entry)->bfmeTest1220(
