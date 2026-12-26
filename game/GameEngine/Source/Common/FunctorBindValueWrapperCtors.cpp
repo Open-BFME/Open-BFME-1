@@ -1,4 +1,4 @@
-// The 6 byte-identical 25-byte wrapper constructors of the functor-bind
+// Five of the 6 byte-identical 25-byte wrapper constructors of the functor-bind
 // family's BY-VALUE variant.
 //
 // Companion to FunctorBindSlotWrapperCtors.cpp; read
@@ -58,15 +58,5 @@ BFME_FUNCTOR_VALUE_WRAPPER_CTOR( Rva00149FC0FunctorValueWrapper )
 BFME_FUNCTOR_VALUE_WRAPPER_CTOR( Rva00149FF0FunctorValueWrapper )
 BFME_FUNCTOR_VALUE_WRAPPER_CTOR( Rva0014A580FunctorValueWrapper )
 BFME_FUNCTOR_VALUE_WRAPPER_CTOR( Rva0014A5E0FunctorValueWrapper )
-// Pick-any like the copy that ReplenishUnitsBehavior_update.cpp compiles for its own use.
-class Rva0016A9F0FunctorValueWrapper : public FunctorValueWrapperHead
-{
-public:
-	Rva0016A9F0FunctorValueWrapper( void *slot );
-
-	void *m_slot;
-};
-inline __declspec(noinline) Rva0016A9F0FunctorValueWrapper::Rva0016A9F0FunctorValueWrapper( void *slot ) : m_slot( slot ) {}
-// ?forceRva0016A9F0FunctorValueWrapperCtor@@YAXPAX@Z absent-from-retail
-void forceRva0016A9F0FunctorValueWrapperCtor( void *slot ) { Rva0016A9F0FunctorValueWrapper value( slot ); }
+// 0x0016A9F0 is compiled by its caller, ReplenishUnitsBehavior_update.cpp.
 BFME_FUNCTOR_VALUE_WRAPPER_CTOR( Rva0026FA60FunctorValueWrapper )

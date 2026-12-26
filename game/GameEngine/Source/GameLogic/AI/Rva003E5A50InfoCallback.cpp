@@ -15,6 +15,7 @@ extern "C" void _ReadWriteBarrier(void);
 // (thiscall, RET12/RET8, AL). The first is Pathfinder::bfmeStepE0930.
 extern "C" void __identifier("?bfmeStepE0930@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@1@Z")();
 extern void d_003e05b0();
+#pragma comment(linker, "/alternatename:?d_003e05b0@@YAXXZ=?bfmeStepE05B0_003E05B0@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@@Z")
 
 enum
 {
