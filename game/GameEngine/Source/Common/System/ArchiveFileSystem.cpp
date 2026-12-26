@@ -70,9 +70,15 @@ public:
 	void concat( const T *s, int len );
 
 private:
+	StringBase(const T *text);
 	StringBase(const StringBase<T> &src);
 	void *m_data;
 };
+
+inline AsciiString::AsciiString(const char *text)
+{
+	((StringBase<char> *)this)->StringBase<char>::StringBase(text);
+}
 
 // Force the forwarder inline because retail's nested _Construct also calls the base directly.
 __forceinline AsciiString::AsciiString(const AsciiString &stringSrc)
