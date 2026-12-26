@@ -3,8 +3,8 @@
 
 // Open-BFME5 conversions.
 
-extern "C" void bfmeHookA1054(void);
-extern "C" void bfmeHookB1054(void);
+extern void j_00008b39();
+extern void j_00011897();
 extern void j_00041de9();
 extern void j_000410dd();
 extern void j_0002ed75();
@@ -67,7 +67,7 @@ void __stdcall bfmeGo1054A(BfmeA1054 *p)
 	int z = 0;
 
 	p->m_bfmeH = h;
-	p->m_bfmeFn = bfmeHookA1054;
+	p->m_bfmeFn = j_00008b39;
 	p->m_bfme58 = z;
 	p->m_bfme5c = z;
 	bfmeTailA1054(p);
@@ -79,7 +79,7 @@ void __stdcall bfmeGo1054B(BfmeB1054 *p)
 	int z = 0;
 
 	p->m_bfmeH = h;
-	p->m_bfmeFn = bfmeHookB1054;
+	p->m_bfmeFn = j_00011897;
 	p->m_bfme28 = z;
 	p->m_bfme2c = z;
 	bfmeTailB1054(p);
@@ -97,7 +97,7 @@ void bfmeTailB1054Impl(BfmeB1054 *p)
 	p->m_bfme48 = z;
 	p->m_bfme4c = z;
 	p->m_bfmeH5 = bfmeMake1054(5);
-	p->m_bfmeFn5 = bfmeHookA1054;
+	p->m_bfmeFn5 = j_00008b39;
 	p->m_bfme58 = z;
 	p->m_bfme5c = z;
 	bfmeTailA1054Cdecl(reinterpret_cast<BfmeA1054 *>(p));
@@ -148,7 +148,7 @@ void bfmeCategoryHead1054(BfmeCategoryHead1054 *p)
 	p->m_zero18 = z;
 	p->m_zero1c = z;
 	p->m_key2 = bfmeMake1054(2);
-	p->m_callback2 = bfmeHookB1054;
+	p->m_callback2 = j_00011897;
 	p->m_zero28 = z;
 	p->m_zero2c = z;
 	bfmeTailB1054Cdecl(reinterpret_cast<BfmeB1054 *>(p));
