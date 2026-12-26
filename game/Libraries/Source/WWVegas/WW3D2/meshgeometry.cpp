@@ -1980,40 +1980,7 @@ void MeshGeometryClass::Scale(const Vector3 &sc)
 // ?get_deformed_vertices@MeshGeometryClass@@IAEXPAVVector3@@PBVHTreeClass@@@Z: retail body 0x00925860 lives in MeshGeometryDeformedPositions.cpp;
 // the Zero Hour body here was a second strong definition.
 
-// Destination pointers MUST point to arrays large enough to hold all vertices
-// ?MeshGeometryClass::get_deformed_vertices present-unmatched
-void MeshGeometryClass::get_deformed_vertices(Vector3 *dst_vert, Vector3 *dst_norm,const HTreeClass * htree)
-{
-	int vi;
-	int vertex_count=Get_Vertex_Count();
-	Vector3 * src_vert = Vertex->Get_Array();
-#if (OPTIMIZE_VNORMS)
-	Vector3 * src_norm = (Vector3 *)Get_Vertex_Normal_Array();
-#else
-	Vector3 * src_norm = VertexNorm->Get_Array();
-#endif
-	uint16 * bonelink = VertexBoneLink->Get_Array();
-
-	for (vi = 0; vi < vertex_count;) {
-		const Matrix3D & tm = htree->Get_Transform(bonelink[vi]);
-
-		// Make a copy so we can set the translation to zero
-		Matrix3D mytm=tm;		
-
-		int idx=bonelink[vi];
-		int cnt;
-		for (cnt = vi; cnt < vertex_count; cnt++) {
-			if (idx!=bonelink[cnt]) {
-				break;
-			}
-		}
-
-		VectorProcessorClass::Transform(dst_vert+vi,src_vert+vi,mytm,cnt-vi);
-		mytm.Set_Translation(Vector3(0.0f,0.0f,0.0f));
-		VectorProcessorClass::Transform(dst_norm+vi,src_norm+vi,mytm,cnt-vi);
-		vi=cnt;
-	}
-}
+// MeshGeometryDeformedVertices.cpp owns the positions and normals overload at 0x00925D10.
 
 // Destination pointers MUST point to arrays large enough to hold all vertices
 // ?MeshGeometryClass::get_deformed_screenspace_vertices present-unmatched

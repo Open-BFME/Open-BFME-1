@@ -7,7 +7,7 @@
 #include "matrix3d.h"
 #include "sharebuf.h"
 
-extern float g_01076C24;
+extern const float g_01076C24;
 void rva009371E0Inc();
 
 struct Rva00925D10Pivot
