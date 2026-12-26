@@ -42,9 +42,10 @@
 // +0x90, a flag word at +0x1A4, the body module at +0x200. One layout states
 // all three.
 //
-// The two address-derived names stay address-derived: unidentified_0034DB40
-// forwards to TheScriptEngine's virtual at +0x4C, and queryRva001CAEE0 reads
-// the viewer at +0x2C. Neither identity is proven.
+// The single address-derived name stays address-derived:
+// unidentified_0034DB40 forwards to TheScriptEngine's virtual at +0x4C.
+// Retail 0x001CAEE0 is matched as BFMEObjectStealthQuery::isStealthedAndUndetected
+// (ILT 0x00003B1B).
 
 #include "../../../Include/Common/ScalarTypes.h"
 
@@ -119,13 +120,19 @@ enum ObjectShroudStatus
 	OBJECTSHROUD_SHROUDED
 };
 
+// Retail 0x001CAEE0 is matched as BFMEObjectStealthQuery::isStealthedAndUndetected (ILT 0x00003B1B).
+class BFMEObjectStealthQuery
+{
+public:
+	Bool isStealthedAndUndetected(const Object *viewer) const;
+};
+
 class Object : public BfmeObjectVtbl, public BfmeObjectDlinkBase,
 	public BfmeObjectDlinkPad, public BfmeObjectVbptrCarrier
 {
 public:
 	unsigned char m_tail[0x40];
 	Bool hasSpecialPower(SpecialPowerType type) const;
-	Bool queryRva001CAEE0(const Player *viewer) const;	// address-derived: retail 0x001CAEE0
 	ObjectShroudStatus getShroudedStatus(Int playerIndex) const;
 	AIUpdateInterface *getAIUpdateInterface() const
 	{
@@ -272,7 +279,8 @@ private:
 class SpecialPowerTemplate : public Overridable
 {
 public:
-	SpecialPowerType getSpecialPowerType() const { return m_type; }
+	// Local view helper renamed so it does not emit a colliding COMDAT.
+	SpecialPowerType getSpecialPowerType_LocalView() const { return m_type; }
 
 private:
 	unsigned char m_beforeType[0x14 - 0xC];
@@ -438,7 +446,7 @@ Bool ScriptConditions::evaluateSkirmishCommandButtonIsReady(
 			const SpecialPowerTemplate *sp = commandButton->getSpecialPowerTemplate();
 			const Overridable *finalOverride = sp->friend_getFinalOverride();
 			if (!pObj->hasSpecialPower(
-				((const SpecialPowerTemplate *)finalOverride)->getSpecialPowerType()))
+				((const SpecialPowerTemplate *)finalOverride)->getSpecialPowerType_LocalView()))
 				continue;
 		} else if (!commandButton->getUpgradeTemplate()) {
 			if (commandButton->getCommandType() != 0x16)
@@ -474,7 +482,7 @@ Bool ScriptConditions::evaluateRva00328470(
 		UnsignedShort working = mask;
 		while (working) {
 			Player *player = ThePlayerList->getEachPlayerFromMask(working);
-			if (!obj->queryRva001CAEE0(player)) {
+			if (!reinterpret_cast<const BFMEObjectStealthQuery *>(obj)->isStealthedAndUndetected(reinterpret_cast<const Object *>(player))) {
 				Int idx = player->m_playerIndex;
 				ObjectShroudStatus k = obj->getShroudedStatus(idx);
 				if (k == OBJECTSHROUD_CLEAR || k == OBJECTSHROUD_FOGGED)

@@ -82,8 +82,8 @@ public:
 	void ignoreObstacle(const Object *object);
 	const AIUpdateModuleData *getData() const { return m_moduleData; }
 	Bool canAutoAcquire() const { return getData()->m_autoAcquireEnemiesWhenIdle != 0; }
-	Bool canAutoAcquireWhileStealthed() const { return (m_moduleData->m_autoAcquireEnemiesWhenIdle & 2) != 0; }
-	void setNextMoodCheckTime(UnsignedInt frame) { ((Rva0026FA40StoreAndClear *)this)->storeAndClear(frame); }
+	Bool canAutoAcquireWhileStealthed_LocalView() const { return (m_moduleData->m_autoAcquireEnemiesWhenIdle & 2) != 0; }
+	void setNextMoodCheckTime_LocalView(UnsignedInt frame) { ((Rva0026FA40StoreAndClear *)this)->storeAndClear(frame); }
 	const LocomotorSet &getLocomotorSet() const { return m_locomotorSet; }
 	AICommandInterface *getCommands() { return &m_commands; }
 	AIUpdateModuleData *m_moduleData;
@@ -450,7 +450,7 @@ void Rva0015A190Owner::applyPacket(Rva0015A190Packet *params, int cmdSource)
 		{
 			if (!theUnit->testStatus(OBJECT_STATUS_STEALTHED) && !theUnit->testStatus(OBJECT_STATUS_DETECTED))
 			{
-				if (ai->canAutoAcquireWhileStealthed() == false)
+				if (ai->canAutoAcquireWhileStealthed_LocalView() == false)
 				{
 					static NameKeyType key_StealthUpdate = TheNameKeyGenerator->nameToKey("StealthUpdate");
 					StealthUpdate *stealth = theUnit->findUpdateModule(key_StealthUpdate);
@@ -458,7 +458,7 @@ void Rva0015A190Owner::applyPacket(Rva0015A190Packet *params, int cmdSource)
 					{
 						UnsignedInt stealthFrames = stealth->getStealthDelay();
 						UnsignedInt randomFrames = GetGameLogicRandomValue(0, 5, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIGroup.cpp", 0x7f4);
-						ai->setNextMoodCheckTime(TheGameLogic->getFrame() + stealthFrames + randomFrames);
+						ai->setNextMoodCheckTime_LocalView(TheGameLogic->getFrame() + stealthFrames + randomFrames);
 					}
 				}
 			}

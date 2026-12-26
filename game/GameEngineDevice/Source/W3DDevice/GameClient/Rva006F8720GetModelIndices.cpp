@@ -37,12 +37,18 @@ public:
 	Int getModelIndices(UnsignedShort *destination_ib, Int curIndex, Int vertexOffset, MeshClass *pMesh);
 };
 
+// Local accessor avoids emitting a colliding MeshGeometryClass::get_polys COMDAT.
+struct MeshGeometryPolys_LocalView : public MeshGeometryClass
+{
+	const TriIndex *getPolys() const { return Poly->Get_Array(); }
+};
+
 Int Rva006F8720MeshBuffer::getModelIndices(UnsignedShort *destination_ib, Int curIndex, Int vertexOffset, MeshClass *pMesh)
 {
 	if (pMesh == NULL) 
 		return(0);
 	Int numPoly = pMesh->Peek_Model()->Get_Polygon_Count();
-	const TriIndex *pPoly =pMesh->Peek_Model()->Get_Polygon_Array();
+	const TriIndex *pPoly = static_cast<MeshGeometryPolys_LocalView *>(static_cast<MeshGeometryClass *>(pMesh->Peek_Model()))->getPolys();
 	const Int maxBridgeIndex = 30000;
 	if (curIndex+3*numPoly+6 >= maxBridgeIndex) {
 		return(0);

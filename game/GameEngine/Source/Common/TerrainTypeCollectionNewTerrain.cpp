@@ -13,16 +13,23 @@
 
 #include "ascii_string.h"
 
+// Retail 0x000A8490 is matched as Rva000A8490::operator= (ILT 0x0001A00A).
+class Rva000A8490
+{
+public:
+	Rva000A8490 &operator=( const Rva000A8490 &that );
+};
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/TerrainTypes.h
 class TerrainType
 {
 public:
 	TerrainType( void );						// 0x000A82F0 via ILT 0x0004A5E3
 	virtual ~TerrainType();
-	TerrainType &operator=( const TerrainType &that );	// 0x000A8490 via ILT 0x0001A00A
 
 	void friend_setName( AsciiString name ) { m_name = name; }
-	void friend_setNext( TerrainType *next ) { m_next = next; }
+	// Local view helper renamed so it does not emit a colliding COMDAT.
+	void friend_setNext_LocalView( TerrainType *next ) { m_next = next; }
 
 private:
 	AsciiString m_name;							// this+0x04
@@ -53,13 +60,13 @@ TerrainType *TerrainTypeCollection::newTerrain( AsciiString name )
 	// copy default values from the default terrain entry
 	TerrainType *defaultTerrain = findTerrain( AsciiString( "DefaultTerrain" ) );
 	if( defaultTerrain )
-		*terrain = *defaultTerrain;
+		*reinterpret_cast<Rva000A8490 *>(terrain) = *reinterpret_cast<const Rva000A8490 *>(defaultTerrain);
 
 	// assign a name
 	terrain->friend_setName( name );
 
 	// tie to list
-	terrain->friend_setNext( m_terrainList );
+	terrain->friend_setNext_LocalView( m_terrainList );
 	m_terrainList = terrain;
 
 	// return the new terrain

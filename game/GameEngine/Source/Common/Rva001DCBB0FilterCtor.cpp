@@ -4,7 +4,9 @@
 // is stored at +8; arg2 is a flag at +0xC. Null object stores a null player.
 // Virtual dtor on the head is what buys the constructor EH frame.
 
-class VptrZeroHead
+// __declspec(novtable) suppresses VptrZeroHead's vtable store; the derived
+// constructor installs Rva001DCBB0Filter's own vtable directly.
+class __declspec(novtable) VptrZeroHead
 {
 public:
 	VptrZeroHead() : m_unmodelled_04(0) {}
@@ -23,6 +25,7 @@ class Rva001DCBB0Filter : public VptrZeroHead
 {
 public:
 	Rva001DCBB0Filter(Object *object, unsigned char match);
+	virtual ~Rva001DCBB0Filter();
 
 	class Player *m_player;
 	unsigned char m_match;

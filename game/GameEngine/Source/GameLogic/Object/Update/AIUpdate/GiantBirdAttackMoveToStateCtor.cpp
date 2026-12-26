@@ -56,8 +56,10 @@ public:
 // The direct base is GiantBirdNormalFlightState (constructor 0x002BE000), whose
 // constructor inlines here: it hands the State base its own name.  The unwind
 // funclet 0x00C13860 destroys that base through its pinned destructor ILT
-// 0x00022CE6.
-class GiantBirdNormalFlightState : public Rva000A19E0StateBase
+// 0x00022CE6.  novtable suppresses emitting a colliding local
+// ??_7GiantBirdNormalFlightState@@6B@ copy; the derived constructor installs
+// GiantBirdAttackMoveToState's own vtable.
+class __declspec(novtable) GiantBirdNormalFlightState : public Rva000A19E0StateBase
 {
 public:
 	__forceinline GiantBirdNormalFlightState( void *machine )

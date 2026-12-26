@@ -6,12 +6,6 @@
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 struct Coord3D
 {
-	Coord3D()
-	{
-		x = 0;
-		y = 0;
-		z = 0;
-	}
 	float x;
 	float y;
 	float z;
@@ -28,7 +22,11 @@ public:
 // ?applyZeroMotiveForce@PhysicsBehavior@@QAEXXZ
 void PhysicsBehavior::applyZeroMotiveForce()
 {
-	rva0029AC40(&Coord3D());
+	Coord3D zero;
+	zero.x = 0;
+	zero.y = 0;
+	zero.z = 0;
+	rva0029AC40(&zero);
 }
 
 // Retail calls this body through its incremental-link thunk.

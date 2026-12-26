@@ -52,11 +52,15 @@ struct BfmeFiringPosition
 	BfmeFiringPositionWord x, y, z;
 };
 
-class ObjectFilter
+// Retail 0x0039E780 is matched as BfmeHostERT::bfmeQueryERT (ILT 0x000413B2).
+class BfmeHostERT
 {
 public:
-	bool isValid() const;
+	char bfmeQueryERT(void);
+};
 
+class ObjectFilter
+{
 private:
 	char m_fields[12];
 };
@@ -92,7 +96,8 @@ class Object
 {
 public:
 	BfmeFiringPosition bfmeGetLastShotPosition() const;
-	AIUpdateInterface *getAI() const { return m_ai; }
+	// Local view helper renamed so it does not emit a colliding COMDAT.
+	AIUpdateInterface *getAI_LocalView() const { return m_ai; }
 
 	char m_fields[0x38];
 	Coord3DBase m_position;
@@ -163,10 +168,10 @@ int Weapon::getPreAttackDelay(const Object *source, const Object *victim,
 		if (m_template->m_clipSize > 0)
 		{
 			UnsignedInt shotCount;
-			if (m_template->m_shotCountFilter.isValid())
+			if (reinterpret_cast<BfmeHostERT *>(&m_template->m_shotCountFilter)->bfmeQueryERT())
 			{
 				Object *owner = TheGameLogic->findObjectByID(m_ownerID);
-				AIUpdateInterface *ai = owner ? owner->getAI() : 0;
+				AIUpdateInterface *ai = owner ? owner->getAI_LocalView() : 0;
 				if (ai)
 					shotCount = ai->slot64ShotCount(&m_template->m_shotCountFilter);
 				else

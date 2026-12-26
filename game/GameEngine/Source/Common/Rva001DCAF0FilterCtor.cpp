@@ -3,17 +3,15 @@
 // module at +0x200, virtual slot +0x3C is called and the returned record's
 // +8 pointer is stored at this+8.
 
-class VptrZeroHead
+// __declspec(novtable) suppresses VptrZeroHead's vtable store; the derived
+// constructor installs Rva001DCAF0Filter's own vtable directly.
+class __declspec(novtable) VptrZeroHead
 {
 public:
 	VptrZeroHead() : m_unmodelled_04(0) {}
 	virtual ~VptrZeroHead();
 	unsigned int m_unmodelled_04;
 };
-
-VptrZeroHead::~VptrZeroHead()
-{
-}
 
 struct Rva001DCAF0Rec
 {

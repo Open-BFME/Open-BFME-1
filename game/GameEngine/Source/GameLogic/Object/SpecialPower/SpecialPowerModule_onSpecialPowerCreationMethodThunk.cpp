@@ -43,7 +43,7 @@ class SpecialPowerTemplate : public Overridable
 public:
 	AsciiString getName(void) const;
 
-	Bool isSharedNSync(void) const
+	Bool isSharedNSync_LocalView(void) const
 	{
 		return getFinalOverride()->m_sharedNSync;
 	}
@@ -108,7 +108,7 @@ public:
 	}
 };
 
-class BfmeOutOfWeaponRangeObject
+class Thing
 {
 public:
 	Bool isKindOf(KindOfType) const;
@@ -196,7 +196,7 @@ void SpecialPowerModule::onSpecialPowerCreation(void)
 {
 	startPowerRecharge();
 
-	if (getSpecialPowerTemplate()->isSharedNSync())
+	if (getSpecialPowerTemplate()->isSharedNSync_LocalView())
 	{
 		Player *player = getObject()->getControllingPlayer();
 		if (player)
@@ -214,7 +214,7 @@ void SpecialPowerModule::onSpecialPowerCreation(void)
 	if (getSpecialPowerModuleData()->m_specialPowerTemplate->hasPublicTimer() == true)
 	{
 		if (getObject()->getControllingPlayer()
-			&& ((BfmeOutOfWeaponRangeObject *)getObject())->isKindOf(
+			&& ((Thing *)getObject())->isKindOf(
 				(KindOfType)7))
 		{
 			TheInGameUI->addSuperweapon(
