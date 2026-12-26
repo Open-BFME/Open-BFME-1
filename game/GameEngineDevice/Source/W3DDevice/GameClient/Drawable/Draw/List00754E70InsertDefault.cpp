@@ -37,6 +37,7 @@
 
 // The payload copy at 0x00753C60 is not vector<Object *>'s: retail's thunk table contradicts that
 // name there and confirms it at 0x001D9540. Only the four-byte trivial element is proven.
+// Its _Vector_base constructor, retail 0x00753180, is emitted here.
 class Element00754E70;
 class Object;
 
@@ -45,9 +46,6 @@ namespace _STL
 	template <>
 	_Vector_base<Object *, allocator<Object *> >::_Vector_base(
 		size_t, const allocator<Object *> &);
-	template <>
-	_Vector_base<Element00754E70 *, allocator<Element00754E70 *> >::_Vector_base(
-		size_t, const allocator<Element00754E70 *> &);
 }
 
 struct Node00754E70
