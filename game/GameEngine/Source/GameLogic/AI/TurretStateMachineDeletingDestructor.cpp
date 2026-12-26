@@ -1,17 +1,15 @@
 // cl: /DNDEBUG /MD /EHsc
 //
-// Open-BFME: protected scalar-deleting destructor for TurretStateMachine.
-// The retail TurretAI header uses MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE,
-// which places the virtual destructor in the protected pool-glue section.
-// Its dedicated constructor vtable and complete-destructor tail route make
-// this 30-byte wrapper's class identity exact.
+// Open-BFME: public scalar-deleting destructor for TurretStateMachine, 0x0018CF30.
+// Slot zero of the vtable the matched constructor (0x0018DB60) installs. Zero
+// Hour's pool glue makes this destructor protected; retail's thunk order confirms
+// the public spelling and contradicts the protected one.
+// Evidence: targets/game/reverse/identity_evidence/0018c2d0-turretstatemachine-dtor.md
 
 class TurretStateMachine
 {
-protected:
+public:
 	virtual ~TurretStateMachine();
-private:
-	friend void forceTurretStateMachineDeletingDestructor();
 };
 
 void forceTurretStateMachineDeletingDestructor()

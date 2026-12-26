@@ -291,7 +291,9 @@ public:
 AITNGuardMachine::~AITNGuardMachine()
 {
 }
-BFME_VPTR_TAIL_JUMP_DTOR( Rva0018C2D0TailDtor, StateMachine )
+// 0x0018C2D0 is TurretStateMachine's public destructor (ilt_oracle: UAE): it
+// installs vtable 0x0109B828, the one the matched constructor (0x0018DB60) installs.
+BFME_VPTR_TAIL_JUMP_DTOR( TurretStateMachine, StateMachine )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva0024F3F0TailDtor, Rva0004B227TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva002B6420TailDtor, StateMachine )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva002BBAC0TailDtor, StateMachine )

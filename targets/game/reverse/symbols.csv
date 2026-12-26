@@ -9990,7 +9990,7 @@ name,address,notes
 ??1TurretAIIdleState@@UAE@XZ,0x0003F6AC,exact constructor 0x0018D930 and dedicated vtable 0x0109BC70 establish the protected complete destructor called by wrapper 0x0018E520;ilt-verified=T1-access(efp=9.78e-04)
 ??1TurretAIRecenterTurretState@@UAE@XZ,0x000319C1,vtable 0x00C9BDC0 slots name TurretAIRecenterTurretState; protected complete destructor called by wrapper 0x0018E5E0;ilt-verified=T1-access(efp=4.57e-03)
 ??1TurretState@@UAE@XZ,0x00032BF5,exact protected constructor 0x0018D890 and dedicated vtable 0x0109BC18 establish the protected complete destructor called by wrapper 0x0018E4F0;ilt-verified=T1-access(efp=3.26e-03)
-??1TurretStateMachine@@MAE@XZ,0x00017CC4,exact constructor 0x0018DB60 and dedicated vtable 0x0109B828 establish the protected complete destructor called by wrapper 0x0018CF30; body 0x0018C2D0 resets this vtable and tail-jumps to StateMachine cleanup
+??1TurretStateMachine@@UAE@XZ,0x00017CC4,exact constructor 0x0018DB60 and dedicated vtable 0x0109B828 establish the public complete destructor called by wrapper 0x0018CF30; body 0x0018C2D0 resets this vtable and tail-jumps to StateMachine cleanup
 ??1U2Vb0084B480@@UAE@XZ,0x0084B480,U2 lane: vbase-entered class dtor called by the ??_D at 0x0084B6C0 and the ??_G at 0x0084B7C0; unnamed dump elsewhere
 ??1U2Vb0084B5F0@@UAE@XZ,0x0084B5F0,U2 lane: vbase-entered class dtor called by the ??_D at 0x0084B720 and the ??_G at 0x0084B880; unnamed dump elsewhere
 ??1UDP@@QAE@XZ,0x00006591
@@ -12882,7 +12882,7 @@ name,address,notes
 ??_GTurretAIIdleState@@UAEPAXI@Z,0x0001875F,dedicated vtable 0x0109BC70 slot zero routes to scalar wrapper 0x0018E520;ilt-verified=T1-access(efp=9.78e-04)
 ??_GTurretAIRecenterTurretState@@UAEPAXI@Z,0x00030F9E,vtable 0x00C9BDC0 slot zero routes through this ILT to scalar wrapper 0x0018E5E0;ilt-verified=T1-access(efp=4.57e-03)
 ??_GTurretState@@UAEPAXI@Z,0x0003BCDC,dedicated vtable 0x0109BC18 slot zero routes to scalar wrapper 0x0018E4F0;ilt-verified=T1-access(efp=3.26e-03)
-??_GTurretStateMachine@@MAEPAXI@Z,0x00042915,dedicated vtable 0x0109B828 slot zero routes through this ILT to scalar wrapper 0x0018CF30
+??_GTurretStateMachine@@UAEPAXI@Z,0x00042915,dedicated vtable 0x0109B828 slot zero routes through this ILT to scalar wrapper 0x0018CF30
 ??_GUnitCrateCollide@@MAEPAXI@Z,0x00027647,primary class vtable slot zero ILT to 0x00218990
 ??_GUnpauseSpecialPowerUpgrade@@MAEPAXI@Z,0x0002CF93,vtable 0x00CCE464 slot zero routes through this ILT to scalar wrapper 0x002D9860
 ??_GUpgradeDie@@MAEPAXI@Z,0x0002160C,vtable 0x00CB350C slot zero routes through this ILT to scalar wrapper 0x002561D0
