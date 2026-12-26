@@ -29,8 +29,9 @@ private:
 	char m_unmodelled[ 0x10 ];
 };
 
-extern const void *BfmeAptScreenInGameChatVftable[];
-extern const void *BfmeAptScreenInGameChatSecondaryVftable[];
+// The constructor at 0x005160E0 installs these tables at +0 and +0x218.
+extern "C" const void *__identifier("??_7AptInGameChat@@6BBfmeAptScreenBase@@@")[];
+extern "C" const void *__identifier("??_7AptInGameChat@@6BS4Owner@@@")[];
 class Rva005127A0InGameChat;
 extern Rva005127A0InGameChat *g_Rva005127A0InGameChat;
 
@@ -48,9 +49,9 @@ private:
 // ??1AptInGameChat@@UAE@XZ
 AptInGameChat::~AptInGameChat()
 {
-	*(const void ***)( this ) = BfmeAptScreenInGameChatVftable;
+	*(const void ***)( this ) = __identifier("??_7AptInGameChat@@6BBfmeAptScreenBase@@@");
 	*(const void ***)( (char *)this + 0x218 ) =
-		BfmeAptScreenInGameChatSecondaryVftable;
+		__identifier("??_7AptInGameChat@@6BS4Owner@@@");
 
 	if( reinterpret_cast<void * &>(g_Rva005127A0InGameChat) == this )
 	{
