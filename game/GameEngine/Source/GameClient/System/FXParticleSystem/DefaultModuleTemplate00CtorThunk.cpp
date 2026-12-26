@@ -23,12 +23,16 @@ public:
 template <int Category>
 class CategoryModuleTemplateBase : public ModuleTemplate, public CategoryModuleInfo<Category>
 {
+public:
+	// Matched in CategoryModuleTemplateBase00DestructorThunk.cpp; not emitted here.
+	virtual ~CategoryModuleTemplateBase();
 };
 
 template <int Category>
 class CategoryModuleTemplate : public CategoryModuleTemplateBase<Category>
 {
 public:
+	CategoryModuleTemplate() {}
 	// Defined out of line (CategoryModuleTemplate00DestructorThunk.cpp for <1>).
 	virtual ~CategoryModuleTemplate();
 };

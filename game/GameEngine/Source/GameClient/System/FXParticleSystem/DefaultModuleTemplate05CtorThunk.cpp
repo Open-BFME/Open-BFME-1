@@ -32,6 +32,7 @@ template <int Category>
 class CategoryModuleTemplate : public CategoryModuleTemplateBase<Category>
 {
 public:
+	CategoryModuleTemplate() {}
 	virtual ~CategoryModuleTemplate();
 };
 

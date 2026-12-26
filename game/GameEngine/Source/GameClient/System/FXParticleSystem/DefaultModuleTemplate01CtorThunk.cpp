@@ -32,6 +32,7 @@ template <int Category>
 class CategoryModuleTemplate : public CategoryModuleTemplateBase<Category>
 {
 public:
+	CategoryModuleTemplate() {}
 	// Defined out of line (CategoryModuleTemplate01DestructorThunk.cpp for <2>).
 	virtual ~CategoryModuleTemplate();
 };
