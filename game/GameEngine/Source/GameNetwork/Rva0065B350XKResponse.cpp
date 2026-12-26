@@ -78,7 +78,7 @@ int Rva0065B350::handleXKResponse(void *key, int status, const char *text, int, 
         int period = 4;
         AsciiString line;
         FactionCounters0065B500 *current = 0;
-        while (input.nextToken(&line, "\n")) {
+        while (input.StringBase<char>::nextToken(&line, "\n")) {
             line.StringBase<char>::trim();
             line.StringBase<char>::toLower();
             if (strstr(line.str(), "today")) period = 0;
@@ -93,12 +93,12 @@ int Rva0065B350::handleXKResponse(void *key, int status, const char *text, int, 
             }
             if (current) {
                 AsciiString first, second, third;
-                input.nextToken(&first, "\n");
-                input.nextToken(&second, "\n");
-                input.nextToken(&third, "\n");
-                while (!first.isEmpty() && !isdigit(first.getCharAt(0))) first = first.str()+1;
-                while (!second.isEmpty() && !isdigit(second.getCharAt(0))) second = second.str()+1;
-                while (!third.isEmpty() && !isdigit(third.getCharAt(0))) third = third.str()+1;
+                input.StringBase<char>::nextToken(&first, "\n");
+                input.StringBase<char>::nextToken(&second, "\n");
+                input.StringBase<char>::nextToken(&third, "\n");
+                while (!first.isEmpty() && !isdigit(first.StringBase<char>::getCharAt(0))) first = first.str()+1;
+                while (!second.isEmpty() && !isdigit(second.StringBase<char>::getCharAt(0))) second = second.str()+1;
+                while (!third.isEmpty() && !isdigit(third.StringBase<char>::getCharAt(0))) third = third.str()+1;
                 if (!first.isEmpty() && !second.isEmpty() && !third.isEmpty()) {
                     current->words00[period] = atoi(second.str());
                     current->words10[period] = atoi(third.str());
