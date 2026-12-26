@@ -15,6 +15,14 @@
 #include "ascii_string.h"
 #include "unicode_string.h"
 
+// Retail expands UnicodeString assignment and calls
+// StringBase<unsigned short>::set (0x00888530) directly, never the
+// 0x000680A0 body the out-of-line declaration would bind to.
+inline UnicodeString &UnicodeString::operator=(const UnicodeString &that) { ((StringBase<unsigned short> *)this)->set(*(const StringBase<unsigned short> *)&that); return *this; }
+
+// Retail calls releaseBuffer (0x008881D0) directly, not the 0x0005EEA0 stub.
+inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
+
 typedef unsigned int UnsignedInt;
 typedef unsigned char UnsignedByte;
 typedef float Real;

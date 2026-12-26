@@ -13,6 +13,7 @@ private:
 	StringBase( const T *text );
 	StringBase( const StringBase<T> &other );
 	~StringBase();
+	void releaseBuffer();
 
 	void *m_data;
 };
@@ -32,7 +33,8 @@ public:
 		((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(
 			*(const StringBase<unsigned short> *)&other );
 	}
-	~UnicodeString();
+	// Retail calls releaseBuffer (0x008881D0) directly, not the 0x0005EEA0 stub.
+	~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
 
 private:
 	UnicodeStringData *m_data;

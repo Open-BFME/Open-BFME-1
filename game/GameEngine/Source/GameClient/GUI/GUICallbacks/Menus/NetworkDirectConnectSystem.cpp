@@ -57,6 +57,9 @@ inline bool operator<(const UnicodeString &left, const UnicodeString &right)
 }
 
 #include "PreRTS.h"
+
+// Retail calls releaseBuffer (0x00887940) directly, not the 0x0005EE90 stub.
+inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 #include "GameSpy/peer/peer.h"
 #include "Common/QuotedPrintable.h"
 #include "Common/UserPreferences.h"

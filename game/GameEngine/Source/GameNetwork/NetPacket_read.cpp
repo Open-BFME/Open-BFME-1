@@ -88,6 +88,7 @@ private:
 	StringBase(const T *str);
 	StringBase(const StringBase<T> &src);
 	~StringBase();
+	void releaseBuffer();
 
 	struct Header
 	{
@@ -100,6 +101,8 @@ private:
 	Header *m_data;
 };
 
+// Retail calls releaseBuffer (0x00887940) directly, not the 0x0005EE90 stub.
+template <> inline StringBase<char>::~StringBase() { releaseBuffer(); }
 typedef StringBase<char> AsciiString;
 typedef StringBase<unsigned short> UnicodeString;
 

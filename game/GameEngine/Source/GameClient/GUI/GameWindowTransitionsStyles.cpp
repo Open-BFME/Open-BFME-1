@@ -71,6 +71,16 @@
 #include "GameClient/Controlbar.h"
 #include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
 
+// Retail inlines ~AsciiString at every scope exit and calls
+// StringBase<char>::releaseBuffer (0x00887940) directly, never the
+// 0x0005EE90 jmp body the out-of-line declaration would bind to.
+inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
+
+// Retail inlines ~UnicodeString at every scope exit and calls
+// StringBase<unsigned short>::releaseBuffer (0x008881D0) directly, never
+// the 0x0005EEA0 jmp body the out-of-line declaration would bind to.
+inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
+
 // BFME stores ControlBar::m_genArrow at this offset. The ZH header places it
 // at +0x2fc, so this transition keeps the corrected view local to its one
 // direct field read.

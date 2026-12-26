@@ -110,6 +110,11 @@ public:
 #include "GameLogic/Object.h"
 #include "GameLogic/TerrainLogic.h"
 
+// Retail inlines ~AsciiString at every scope exit and calls
+// StringBase<char>::releaseBuffer (0x00887940) directly, never the
+// 0x0005EE90 jmp body the out-of-line declaration would bind to.
+inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
+
 #ifdef _INTERNAL
 // for occasional debugging...
 //#pragma optimize("", off)

@@ -158,6 +158,16 @@ public:
 // (which resolves to the NARROW StringBase<char> body at 0x00887C90).
 #include "string_base.h"
 
+// Retail inlines ~AsciiString at every scope exit and calls
+// StringBase<char>::releaseBuffer (0x00887940) directly, never the
+// 0x0005EE90 jmp body the out-of-line declaration would bind to.
+inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
+
+// Retail inlines ~UnicodeString at every scope exit and calls
+// StringBase<unsigned short>::releaseBuffer (0x008881D0) directly, never
+// the 0x0005EEA0 jmp body the out-of-line declaration would bind to.
+inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
+
 template <> bool StringBase<unsigned short>::isEmpty() const throw();
 template <> int StringBase<unsigned short>::compare(const StringBase<unsigned short>&) const throw();
 #define BFME_MOUSE_SLOT(n) virtual void bfmeMouseSlot##n() = 0;

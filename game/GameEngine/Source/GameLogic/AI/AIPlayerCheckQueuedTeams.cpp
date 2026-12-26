@@ -43,9 +43,12 @@ private:
 	StringBase() : m_data(0) {}
 	StringBase(const StringBase<T> &other);
 	~StringBase();
+	void releaseBuffer();
 
 	void *m_data;
 };
+// Retail calls releaseBuffer (0x00887940) directly, not the 0x0005EE90 stub.
+template <> inline StringBase<char>::~StringBase() { releaseBuffer(); }
 
 class BFMERetailAsciiString : private StringBase<char>
 {

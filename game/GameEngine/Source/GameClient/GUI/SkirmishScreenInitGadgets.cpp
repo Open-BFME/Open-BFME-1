@@ -8,6 +8,10 @@
 inline UnicodeString::UnicodeString(const UnicodeString &that) { ((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(*(const StringBase<unsigned short> *)&that); }
 inline UnicodeString::UnicodeString() { m_text = 0; }
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
+// Retail expands UnicodeString assignment and calls
+// StringBase<unsigned short>::set (0x00888530) directly, never the
+// 0x000680A0 body the out-of-line declaration would bind to.
+inline UnicodeString &UnicodeString::operator=(const UnicodeString &that) { ((StringBase<unsigned short> *)this)->set(*(const StringBase<unsigned short> *)&that); return *this; }
 
 
 class Rva005672C0Map
