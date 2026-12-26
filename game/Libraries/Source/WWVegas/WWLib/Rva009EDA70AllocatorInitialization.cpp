@@ -14,7 +14,8 @@ class Rva009ED490Proxy {
 protected:
     unsigned m_value;
 public:
-    Rva009ED490Proxy(const Rva009EDA70Allocator &, unsigned);
+    // Retail keeps this constructor out of line at 0x009ED490.
+    __declspec(noinline) Rva009ED490Proxy(const Rva009EDA70Allocator &, unsigned value) { m_value = value; }
 };
 struct Rva009EDA70Node { unsigned char bytes[0x18]; };
 class Rva009EDA70Owner : public Rva009ED490Proxy {

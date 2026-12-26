@@ -14,7 +14,7 @@ extern const char g_Rva0107301CEmptyString[];
 class __declspec(novtable) ModuleData
 {
 public:
-	virtual void moduleDataAnchor();
+	virtual void Rva00113AB0Noop();
 	~ModuleData();
 
 	unsigned int m_04;
@@ -181,7 +181,6 @@ class StructureToppleUpdateModuleData : public ModuleData
 {
 public:
 	StructureToppleUpdateModuleData();
-	virtual void moduleDataAnchor();
 
 private:
 	InstantDeathDieMuxData m_dieMuxData;            // +0x08

@@ -12,7 +12,7 @@ public:
 class ModuleData : public Snapshot
 {
 public:
-	virtual void moduleDataAnchor();
+	virtual void Rva00113AB0Noop();
 
 private:
 	unsigned char m_storage[0x0C];

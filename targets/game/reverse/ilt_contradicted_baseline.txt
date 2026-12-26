@@ -1356,7 +1356,6 @@ functions	0x001262E0	?clear@?$BitFlags@$0ED@@@QAEXXZ
 functions	0x00126380	??1?$_Rb_tree_base@U?$pair@$$CBW4NameKeyType@@PAVLocomotorTemplate@@@_STL@@V?$allocator@U?$pair@$$CBW4NameKeyType@@PAVLocomotorTemplate@@@_STL@@@2@@_STL@@QAE@XZ
 functions	0x00127970	??_GQuantityModifier@@QAEPAXI@Z
 functions	0x001281B0	?erase@?$vector@UUpgrades@CashHackSpecialPowerModuleData@@V?$allocator@UUpgrades@CashHackSpecialPowerModuleData@@@_STL@@@_STL@@QAEPAUUpgrades@CashHackSpecialPowerModuleData@@PAU34@0@Z
-functions	0x00128D20	??0UpgradeModuleModuleData@@QAE@XZ
 functions	0x00128DA0	?friend_newModuleData@UpgradeModule@@SAPAVModuleData@@PAVINI@@@Z
 functions	0x001291B0	?clear@?$vector@UUpgrades@OCLSpecialPowerModuleData@@V?$allocator@UUpgrades@OCLSpecialPowerModuleData@@@_STL@@@_STL@@QAEXXZ
 functions	0x001296E0	??A?$map@HVModuleTemplate@ModuleFactory@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVModuleTemplate@ModuleFactory@@@_STL@@@4@@_STL@@QAEAAVModuleTemplate@ModuleFactory@@ABH@Z

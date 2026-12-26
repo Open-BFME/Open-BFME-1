@@ -14,7 +14,8 @@ extern "C" void * const __identifier("??_7ModuleData@@6B@");
 
 class ModuleData;
 
-class RvaInactiveBodyModuleDataBase
+// novtable: the constructor stores the ModuleData table itself.
+class __declspec(novtable) RvaInactiveBodyModuleDataBase
 {
 public:
 	RvaInactiveBodyModuleDataBase() { *(void * const **)this = &__identifier("??_7ModuleData@@6B@"); }

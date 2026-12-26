@@ -13,7 +13,7 @@ class HordeGarrisonContainModuleDataBase
 public:
 	HordeGarrisonContainModuleDataBase();
 
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 };
 
 class HordeGarrisonContainModuleData : public HordeGarrisonContainModuleDataBase

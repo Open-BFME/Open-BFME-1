@@ -17,7 +17,7 @@ class BaikonurLaunchPowerModuleDataBase
 public:
 	BaikonurLaunchPowerModuleDataBase();
 
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 
 private:
 	unsigned char m_unmodelled_04[ 0x64 - 4 ];

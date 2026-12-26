@@ -12,7 +12,7 @@
 class ModuleData
 {
 public:
-	virtual void moduleDataAnchor();		///< vptr at 0x00
+	virtual void Rva00113AB0Noop();
 	~ModuleData();
 
 	int m_moduleTagNameKey;
@@ -34,7 +34,6 @@ class DieModuleData : public ModuleData
 public:
 	DieModuleData() {}
 
-	virtual void moduleDataAnchor();
 
 	InstantDeathDieMuxData m_mux;			///< 0x08
 };
@@ -45,7 +44,6 @@ class SpecialPowerCompletionDieModuleData : public DieModuleData
 public:
 	SpecialPowerCompletionDieModuleData();
 
-	virtual void moduleDataAnchor();
 
 	int m_34;								///< 0x34
 };

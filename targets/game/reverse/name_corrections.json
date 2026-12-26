@@ -26180,5 +26180,405 @@
   "after_sha256": "395d8e7e039e25877efb9b8d9034b6c5a88c753270122aab5ea9328fef6e1385",
   "evidence": "targets/game/reverse/identity_evidence/00684be0-langameinfo-accessors.md",
   "reason": "ilt_oracle contradicts LANGameInfo::getLastHeard here and confirms it at 0x00684BE0, where the field offset matches the matched LANGameInfo constructor. Retail does not name the class behind this body."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Thing/BFMEFactoryModuleDataLaserUpdateCtor.cpp",
+  "new_path": "game/GameEngine/Source/Common/Thing/BFMEFactoryModuleDataLaserUpdateCtor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "ada068b735f8d4e01c662470db065a8447d125e2ec9a43a1d4829245ab1e4079",
+  "after_sha256": "51ea6e7ca39e8e4b044df3fead6257faced640472b6835900e26a5a838e5e06a",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/Drawable/Update/BeaconClientUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/Drawable/Update/BeaconClientUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "924388ea844ff1e39986923e51a436f6fb2cb596871fee4708de7a56cbb7d806",
+  "after_sha256": "a9b9ae24fa9e58947374120d178b4b9fce9db7bf73463044d7623a489d6ce9b6",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Behavior/AimWeaponBehaviorModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/AimWeaponBehaviorModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "ba0a22a8f969c4d9397fc6ed95c4af4d2f601ff0557fbb85191a17a3f6997e57",
+  "after_sha256": "d2756c2e48864be167b8b754afec362f665a825f7b4ee77099dad14f534fab8f",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Behavior/BezierProjectileBehaviorModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/BezierProjectileBehaviorModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "4f99a8950fbfe257ff5f09810ed5db3bb7fbd0ee7a629806d6e37d39b2424577",
+  "after_sha256": "35a6d611d55ba03c7380ae008c329a33c7ff1b61523056e87edeb5944d49a2f9",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Behavior/DualWeaponBehaviorModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/DualWeaponBehaviorModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "f69ce645f2198b2b9331d5f5e727f841e1ff033adb7389603702ba4358ceec1d",
+  "after_sha256": "65bb5237a4e0618b12be74aea19802651d8992b1cd776eec602952fa54a09069",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Behavior/PoisonedBehaviorModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/PoisonedBehaviorModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "a214110490ac9aadf8e372a6b4bb3cf3f2a42ceec970ecd7ba438d9d51e30e07",
+  "after_sha256": "ab05eff4651504162db595ff830110e12d0383522506a26d4d81e909b4d803db",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Behavior/ShareExperienceBehaviorModuleDataCtorThunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/ShareExperienceBehaviorModuleDataCtorThunk.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "0d334fecb38ed5caacf471cd138ccd3ab6edc0e89b3a6b15af9587d2c3f0f7f5",
+  "after_sha256": "6a092de7a0f3f5a005110c4b2cf64e11cebe8db628f09b3e6b5925947bddef1e",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Behavior/SiegeDockingBehaviorModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/SiegeDockingBehaviorModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "d6d108de6a054539fa73fb50954ef51373f7698213d6c1882f09b9c1a385071c",
+  "after_sha256": "a1fb2202a50c72010adeb2652ccfecaa1ab2769b897cf8a8f5ceea4ab291dba3",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehaviorModuleData_ctor_Thunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehaviorModuleData_ctor_Thunk.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "faddbd5a8b5d48a44f8509406c0569dce78e98445a8418d182565788d41e6941",
+  "after_sha256": "4bb4c903c9b4eebd1d7098041bc6c963c8213b2d0c123d31c217d1937a1e6783",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Behavior/SupplyWarehouseCripplingBehaviorModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/SupplyWarehouseCripplingBehaviorModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "a8ecea95431e1d7c57c856d9969ff52649b3f4a84dfae60ca5358848231f1ed7",
+  "after_sha256": "94c566353d7bdd537e9c44aa2bdf4644017eed626821490d30d7c1f053ad8648",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Collide/CivilianSpawnCollideModuleDataCtorThunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Collide/CivilianSpawnCollideModuleDataCtorThunk.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "7243e0adae127f9442664143cd7a44b1c50d50794161cd56e5f0e67d815f3451",
+  "after_sha256": "93331e9e10c06380674772a5465f65763530979ac2a7e964324135838a6ae7c5",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Collide/HordeMemberCollideModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Collide/HordeMemberCollideModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "49586baf94888d431aebfc2b3aa1dc1a3682b1eb036879debf7f2ec45921b5c3",
+  "after_sha256": "d1559c46a6978f251dfc5c468add79a058446fe8a7fde69ec7415183bee10e9b",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Collide/SquishCollideModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Collide/SquishCollideModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "e22a12f6b1931a1819c48ac3eccd96574f35095ea2389f4dd5fee12ecabecd93",
+  "after_sha256": "76cbc875778ff199b8e0f874fcf633f7bdd3de05e134f26c2b5b33ebc64f623d",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Create/ExperienceLevelCreateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Create/ExperienceLevelCreateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "15ccf4450a91293865612f06203bce2c48c3d7c0d2c697f9fc5402f8caf81e2a",
+  "after_sha256": "87f481e5fa5412b4e8922f5601e4a7e6bfd586c22b828f612ef2ba2f8d156660",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Create/LockWeaponCreateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Create/LockWeaponCreateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "5e2e70116c14e45a02f9dffbf494ef9052212b61041ac60d04bd90e9de5e99a9",
+  "after_sha256": "4d977334ef5c3fb352cfc6d418f2558a20693e32e50dcd61864965f00a077b9d",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Damage/ReflectDamageModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Damage/ReflectDamageModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "e716bf5dba30bdf9ded79106e271a622139c7623b4943e0cc9e17431f7665a5d",
+  "after_sha256": "272adefd809389e49b751b30fa7f26a968f481db0eb5c6d2cf4eef41c4278b4b",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Die/FXListDieModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Die/FXListDieModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "c3d4d20cf19b953e252a184f3451d634bb495b076653dc35f9408ddd05387894",
+  "after_sha256": "204d563e3b20e504081cd935afafd82c4f87203371b2694d1e68072d737d5426",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Die/HeroDieModuleDataCtorThunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Die/HeroDieModuleDataCtorThunk.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "39118b627d868257e72b8a251539e921fad35ad5d376c02f732bed106a7169e6",
+  "after_sha256": "ec39861069fc67d2cb4ac27e472a6636847f5fac3af11ea92038f3918636789d",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Die/HeroDieModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Die/HeroDieModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "abc4483d569606aa261f929fc353f1d23f99ad55629ac9ec7ff9b3ea4afe0783",
+  "after_sha256": "acaa9b92f3758d9aaf9a4143886f82aced0a4cb049cb8c488c52a7cbe543cbaa",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Die/KeepObjectDieModuleDataCtorThunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Die/KeepObjectDieModuleDataCtorThunk.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "86a5d30c4b68c500278bc09f8ed388bb95b312cee09b9e0f45f4b2aba4ebd7c4",
+  "after_sha256": "bb8dfdc84df42587504f776480ff97042ae534bdf565df775a6f3215629d0d22",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Die/SpecialPowerCompletionDieModuleDataCtorThunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Die/SpecialPowerCompletionDieModuleDataCtorThunk.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "f62029285ba300fb0787beb8704ed5e9b41e5b7574811ba85577ec44c2fb3c28",
+  "after_sha256": "438f6829151a8da5c760ddd0aadf71747b91e3c6f754c4fa7033e5836d6b870d",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/AutoDepositUpdateModuleDataCtorThunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/AutoDepositUpdateModuleDataCtorThunk.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "bcb85273e23dc27ea74c4df8f277316d213e0015e84cb816a8c414a71dce4360",
+  "after_sha256": "375a9dd058f42793aa7696ecc5c58625052823dd6094e2b91ded30ac77c7c860",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/AutoFindHealingUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/AutoFindHealingUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "b14eac22762a3afea7868e9af02688263727d83c615b5a82356b50c9588656e9",
+  "after_sha256": "ace9595fe423e3c6ef1fc8dacdebc2cb1483a10c01fe9e9a49cbcaf1fad1a9f7",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/DestroyEnvironmentUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/DestroyEnvironmentUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "cd53d08c2c14c32eccb833d5ef8b643a5087ebbd70a7a113a8ee6c2615d15b21",
+  "after_sha256": "d36c97345713534acbe63efb95415d5e1bda85745aab0ad793e5bfdfac3c7954",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/FireSpreadUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/FireSpreadUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "59a50e91af4a451128ca35840a39d8e353400bb906760616656e0faaaf96f68e",
+  "after_sha256": "c2b83e236177232aef02d23670dee43f0f48fd34101b7ab0f704905bc2b832fa",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/FireWeaponUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/FireWeaponUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "e0b87e6c32a03e81c10f81591496c943efd6f6fbb948373597b77777b8cea787",
+  "after_sha256": "0994feab3d77d6e990e4055bd0e31f3c6ce2db68950f50aeb4bd29ea0f13798a",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/FloatUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/FloatUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "e2b5bec46ec5a6617d02a9dce85b7d9de79b65c73cdd625495810acc5e994123",
+  "after_sha256": "93ceb75fe7e02d96e6e028808cb5bad4e7bd94c3fe5723015475f1153cf6c317",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/HeightDieUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/HeightDieUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "e34f9f583de6aefada5b3753a141f715fad671d44ca8b9c310c585caaf8c9b0e",
+  "after_sha256": "6450ac873b4014e46909d7eed7d16f8a554c07a92b6222121c5ca210d7830ede",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/LifetimeUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/LifetimeUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "6b1d1398e868fffe065bcb51a46c64ceb7a6916799e5fc0fa200662600766337",
+  "after_sha256": "1fea167098fea55484d3118d8d4cd578f27fb87e8554efdd065706219296fba7",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/PhysicsBehaviorModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/PhysicsBehaviorModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "a8cb51bc6febcd1fb451724e5c7cce7cf82e2399d1e52d859a363846222d7a64",
+  "after_sha256": "04b03ab04af9ef472fb49331c8afe861d54b409078b60fd435afaa9b1ae03dd1",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/PointDefenseLaserUpdateModuleDataCtorThunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/PointDefenseLaserUpdateModuleDataCtorThunk.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "335cc600f866b7aef970746f0b073ec61a943ebe128df9cf1e42d4e243a2fb2b",
+  "after_sha256": "d316fd2d38a735a1c233db96aff96c6c393e6e003872f0f6f391ed08dddad098",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/QueueProductionExitUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/QueueProductionExitUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "5442204fc6833ac958e44380e93657f4d425af20d9beae3d598f91985d552fbd",
+  "after_sha256": "b2597bc7d0dc78523d4f4e331f65b48901b067f39ad7600d09d95b8049f48075",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/ProneUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/ProneUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "56e524e356e0757cb59d363f4a5d17e4dcdf23d1fd486c94e6e3324bd3e2265b",
+  "after_sha256": "edbcb3e328e799c014a645443d67aa498cbbcee21443d28575e60f684237fe56",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/RadarUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/RadarUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "0473914a0cfde270ddffd9b054b3068d112cc7cdf25ebfe2fed0dbe2d454a0b4",
+  "after_sha256": "196660aebdeb119ace6fffbda844a7b15318b39f1b62be13d09e21d7287b8399",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/RainOfFireUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/RainOfFireUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "888a9389f4329e30f5934bd7f06721859518327c11ccf128f3eaff974402c095",
+  "after_sha256": "4662ba0f9d50058691794b0c5b51d7362dc45e8bc81093a05c73e08d8cb8f7af",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/SpecialEnemySenseUpdateModuleDataCtorThunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/SpecialEnemySenseUpdateModuleDataCtorThunk.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "83f351023af6c48bb8297e4776bcd13083a4195c2952422a4c162f93ce7c6876",
+  "after_sha256": "3e458cf73224e5986c063511e9c173804158b4875a7f261417330b68e1964518",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/StructureToppleUpdateModuleData_ctor_Thunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/StructureToppleUpdateModuleData_ctor_Thunk.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "56079b631447f52418c390e7035d34cde49db3464e74abec99968fb46f03a4d0",
+  "after_sha256": "fcf5e2b1158b5b99e495069a5e28ef06bcc464f63b4a8ca9c0a3c246b08ec88d",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/WeaponBonusUpdateModuleDataCtorThunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/WeaponBonusUpdateModuleDataCtorThunk.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "032a8ea5c3f0c9ae4649ca18dfa09e99af7bac842f0f4c81b033b624b5078b14",
+  "after_sha256": "384eb09ac9753b80e697dce3d70d1c6541ff4567003657493178ee46fbd32096",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Upgrade/ObjectCreationUpgradeModuleDataConstructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Upgrade/ObjectCreationUpgradeModuleDataConstructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "f58a36f4db51ec8d732992c230ade44cc5323efc867811be32e6fd040bde02f5",
+  "after_sha256": "a38fcb433e13857dd9795324dd88c78e887f945fdf113fce5cfc6763476bda55",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/ScriptEngine/DelayedLuaEventUpdateModuleDataDestructor.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/DelayedLuaEventUpdateModuleDataDestructor.cpp",
+  "old_name": "moduleDataAnchor",
+  "new_name": "Rva00113AB0Noop",
+  "before_sha256": "0fb104a11fd02bf62d12405e94ed83d64c15657b03fb44009293558cf26887f1",
+  "after_sha256": "e4d3bed9dc340c8ed27bcac03856491822409fa9e9db27e02718cc6557ff4095",
+  "evidence": "targets/game/reverse/identity_evidence/00113ab0-module-data-slot.md",
+  "reason": "moduleDataAnchor was an invented method name that nothing defined and ilt_oracle contradicts at 0x00113AB0, the body retail keeps in slot 1 of the ModuleData tables. Retail does not name the method."
  }
 ]

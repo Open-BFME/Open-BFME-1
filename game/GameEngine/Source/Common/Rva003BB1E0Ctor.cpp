@@ -27,7 +27,7 @@ class GenBase003BB1E0
 {
 public:
 	GenBase003BB1E0();
-	virtual void handle();
+	virtual void handle() = 0;
 
 	Rva003BB1E0Tree m_tree;
 	int m_at0C;

@@ -14,7 +14,7 @@ public:
 class ModuleData : public Snapshot
 {
 public:
-	virtual void moduleDataAnchor();
+	virtual void Rva00113AB0Noop();
 };
 
 class PhysicsBehaviorModuleData : public ModuleData

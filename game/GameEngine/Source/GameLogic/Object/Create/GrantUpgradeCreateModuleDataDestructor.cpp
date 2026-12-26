@@ -15,7 +15,7 @@ public:
 class CreateModuleData : public Snapshot
 {
 public:
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 
 private:
 	int m_moduleDataBase_04;							// +0x04

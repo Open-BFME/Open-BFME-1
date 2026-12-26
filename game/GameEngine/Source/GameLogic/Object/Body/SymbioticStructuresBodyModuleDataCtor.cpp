@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /Igame
 
 // A base constructed out of line, then this class's vptr, then a layout-string
 // member at +0x5C given a literal.
@@ -15,17 +15,7 @@
 // Two unwind states, 0 and 1, count the two destructible things built before the
 // call that can throw: the base and the member. The literal's length is pushed
 // as 0x2F, which is exactly its 47 characters.
-class RetailLayoutString
-{
-public:
-	RetailLayoutString() : m_data(0) {}
-	~RetailLayoutString();
-
-	void set(const char *text, int length);
-
-private:
-	void *m_data;
-};
+#include "Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/ActiveBody.h
 class ActiveBodyModuleData
@@ -42,14 +32,14 @@ class SymbioticStructuresBodyModuleData : public ActiveBodyModuleData
 {
 public:
 	SymbioticStructuresBodyModuleData();
-	virtual ~SymbioticStructuresBodyModuleData();
+	// Implicit destructor 0x00129560: the string at +0x5C, then the base.
 
 private:
-	RetailLayoutString m_layout;
+	AsciiString m_layout;
 };
 
 // ??0SymbioticStructuresBodyModuleData@@QAE@XZ
 SymbioticStructuresBodyModuleData::SymbioticStructuresBodyModuleData()
 {
-	m_layout.set("Not likely to duplicate this name, is he, Fred?", 47);
+	m_layout.StringBase<char>::set("Not likely to duplicate this name, is he, Fred?", 47);
 }

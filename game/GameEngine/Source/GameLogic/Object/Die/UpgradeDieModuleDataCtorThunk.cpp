@@ -66,7 +66,7 @@ public:
 	UpgradeDieModuleData();
 	virtual ~UpgradeDieModuleData();
 
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 
 	BFMERetailAsciiString m_upgradeName;								///< 0x34
 };

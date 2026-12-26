@@ -17,7 +17,7 @@ class SpecialAbilityUpdateModuleData
 public:
 	SpecialAbilityUpdateModuleData();
 
-	virtual void moduleDataAnchor();
+	virtual ~SpecialAbilityUpdateModuleData();
 
 private:
 	unsigned char m_unmodelled_04[ 0x254 - 4 ];

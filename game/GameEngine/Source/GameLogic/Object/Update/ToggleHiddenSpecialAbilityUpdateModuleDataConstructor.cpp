@@ -14,7 +14,7 @@ class SpecialAbilityUpdateModuleData
 public:
 	SpecialAbilityUpdateModuleData();
 
-	virtual void moduleDataAnchor();
+	virtual ~SpecialAbilityUpdateModuleData();
 };
 
 class ToggleHiddenSpecialAbilityUpdateModuleData : public SpecialAbilityUpdateModuleData

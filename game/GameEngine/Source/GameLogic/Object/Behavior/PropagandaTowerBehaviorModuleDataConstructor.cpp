@@ -17,7 +17,7 @@
 class PropagandaTowerBehaviorModuleDataBase
 {
 public:
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 
 private:
 	unsigned char m_unmodelled_04[4];

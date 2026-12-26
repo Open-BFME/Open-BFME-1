@@ -24,7 +24,7 @@ class __declspec(novtable) ModuleData
 {
 public:
 	ModuleData() {}
-	virtual void moduleDataAnchor();
+	virtual void Rva00113AB0Noop();
 	~ModuleData();
 
 	unsigned int m_field04;

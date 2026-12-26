@@ -20,7 +20,7 @@ private:
 class ModuleData
 {
 public:
-	virtual void moduleDataAnchor();		///< vptr at 0x00
+	virtual void Rva00113AB0Noop();
 
 	// Declared so the base is destructible: without it MSVC emits no EH frame,
 	// because a throw from the member's constructor would have nothing to unwind.
@@ -45,7 +45,6 @@ public:
 	ShareExperienceBehaviorModuleData();
 	virtual ~ShareExperienceBehaviorModuleData();
 
-	virtual void moduleDataAnchor();
 
 	int m_08;								///< 0x08
 	int m_0c;								///< 0x0c

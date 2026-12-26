@@ -13,7 +13,7 @@ class BfmeSpecialPowerModuleDataBase
 public:
 	BfmeSpecialPowerModuleDataBase();
 
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 };
 
 class SplitHordeSpecialPowerModuleData : public BfmeSpecialPowerModuleDataBase

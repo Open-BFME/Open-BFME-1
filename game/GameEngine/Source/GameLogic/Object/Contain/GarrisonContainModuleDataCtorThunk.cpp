@@ -23,7 +23,7 @@ class GarrisonContainModuleData : public HorseHordeContainModuleData
 {
 public:
 	GarrisonContainModuleData();
-	virtual ~GarrisonContainModuleData();
+	// The virtual destructor is implicit: retail only jumps to the base one.
 
 private:
 	unsigned int m_2F4[10];

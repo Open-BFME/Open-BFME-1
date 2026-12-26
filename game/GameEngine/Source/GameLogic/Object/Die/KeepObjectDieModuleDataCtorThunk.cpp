@@ -11,7 +11,7 @@
 class ModuleData
 {
 public:
-	virtual void moduleDataAnchor();		///< vptr at 0x00
+	virtual void Rva00113AB0Noop();
 	~ModuleData();
 
 	int m_04;
@@ -32,7 +32,6 @@ class KeepObjectDieModuleData : public ModuleData
 public:
 	KeepObjectDieModuleData();
 
-	virtual void moduleDataAnchor();
 
 	InstantDeathDieMuxData m_mux;			///< 0x08
 };

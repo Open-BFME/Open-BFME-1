@@ -3,7 +3,7 @@
 class Rva003A6F70
 {
 public:
-	virtual void dummy();
+	virtual void dummy() = 0;
 	int m_04, m_08, m_0C, m_10, m_14, m_18;
 	char m_1C;
 	Rva003A6F70(const Rva003A6F70 &o);

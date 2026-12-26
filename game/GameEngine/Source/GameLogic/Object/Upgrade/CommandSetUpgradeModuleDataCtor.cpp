@@ -21,7 +21,7 @@ private:
 class __declspec(novtable) CommandSetUpgradeModuleDataPrimaryBase
 {
 public:
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 
 private:
 	unsigned int m_field04;
@@ -40,7 +40,7 @@ class CommandSetUpgradeModuleData : public CommandSetUpgradeModuleDataIntermedia
 public:
 	CommandSetUpgradeModuleData();
 	virtual ~CommandSetUpgradeModuleData();
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 
 private:
 	AsciiString m_triggerAlt;

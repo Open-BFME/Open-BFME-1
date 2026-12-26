@@ -39,7 +39,7 @@ public:
 class W3DStreakDrawModuleDataBase
 {
 public:
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 
 private:
 	Char m_pad04[ 4 ];

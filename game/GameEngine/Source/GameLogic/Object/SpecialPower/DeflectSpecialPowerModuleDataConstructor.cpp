@@ -13,7 +13,7 @@ class DeflectSpecialPowerModuleDataBase
 public:
 	DeflectSpecialPowerModuleDataBase();
 
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 };
 
 class DeflectSpecialPowerModuleData : public DeflectSpecialPowerModuleDataBase

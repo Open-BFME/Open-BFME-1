@@ -24,7 +24,7 @@ private:
 class ModuleData
 {
 public:
-	virtual void moduleDataAnchor();
+	virtual void Rva00113AB0Noop();
 	virtual ~ModuleData() {}
 
 	int m_moduleTagNameKey;
@@ -46,7 +46,6 @@ public:
 	AutoDepositUpdateModuleData();
 	virtual ~AutoDepositUpdateModuleData();
 
-	virtual void moduleDataAnchor();
 
 	int m_depositFrame;
 	int m_depositAmount;

@@ -38,7 +38,7 @@ class BfmeSpecialPowerModuleDataBase
 public:
 	BfmeSpecialPowerModuleDataBase();
 
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 
 private:
 	unsigned char m_unmodelled_04[ 0x210 - 4 ];

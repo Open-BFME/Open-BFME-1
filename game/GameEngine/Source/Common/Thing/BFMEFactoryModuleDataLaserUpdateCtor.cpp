@@ -25,7 +25,7 @@ public:
 	{
 	}
 
-	virtual void moduleDataAnchor();
+	virtual void Rva00113AB0Noop();
 
 private:
 	unsigned int m_moduleTagNameKey;			// +0x04, never written

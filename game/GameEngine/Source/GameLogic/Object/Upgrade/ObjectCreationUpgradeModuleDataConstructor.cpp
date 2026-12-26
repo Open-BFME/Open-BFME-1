@@ -11,7 +11,7 @@ class ModuleData
 {
 public:
 	virtual ~ModuleData() {}
-	virtual void moduleDataAnchor();
+	virtual void Rva00113AB0Noop();
 
 	int m_moduleTagNameKey;
 };
@@ -34,7 +34,6 @@ public:
 	ObjectCreationUpgradeModuleData();
 	virtual ~ObjectCreationUpgradeModuleData();
 
-	virtual void moduleDataAnchor();
 
 	// Named factory 0x0011D4A0 passes ILT 0x00009D59 -> 0x002D6D60.
 	// Its table RVA 0x00CCD6C0 names UpgradeObject/+8, Delay/+c,

@@ -19,7 +19,7 @@ class WoundArrowUpdateModuleData : public SpecialAbilityUpdateModuleData
 {
 public:
 	WoundArrowUpdateModuleData();
-	virtual ~WoundArrowUpdateModuleData();
+	// The virtual destructor is implicit: retail only jumps to the base one.
 
 private:
 	float m_field254;

@@ -96,7 +96,7 @@ public:
 class W3DLightDrawModuleData
 {
 public:
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 
 	char m_base[4];
 	float m_ambientX;

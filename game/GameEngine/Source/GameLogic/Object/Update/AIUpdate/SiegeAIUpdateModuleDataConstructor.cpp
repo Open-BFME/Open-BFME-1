@@ -13,7 +13,7 @@ class SiegeAIUpdateModuleDataBase
 public:
 	SiegeAIUpdateModuleDataBase();
 
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 };
 
 class SiegeAIUpdateModuleData : public SiegeAIUpdateModuleDataBase

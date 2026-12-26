@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc
-// Sixteen 76-byte __thiscall destructors, one shape.  Retail:
+// Fifteen 76-byte __thiscall destructors, one shape.  Retail:
 //
 //     push -1 / push <ehdata> / fs:[0] frame ; EH state 0, `this` at [esp+4]
 //     lea ecx,[esi+<OFFSET>] / call <REL32-A>   ; destroy the member at OFFSET
@@ -18,7 +18,7 @@
 // offset-0 subobject is still alive.
 //
 // TWO AXES, BOTH READ DIRECTLY: the OFFSET (a disp8) and the two REL32
-// destructors.  Sixteen members over eleven distinct callees; one member names
+// destructors.  Fifteen members over eleven distinct callees; one member names
 // the same callee for both subobjects.
 //
 // IDENTITY IS NOT RECOVERED.  Every name is derived from an address.  The EH
@@ -109,7 +109,6 @@ BFME_ROW_DTOR( 0090D090, Rva0090D090 )
 class RowMember009DB7A0 { public: ~RowMember009DB7A0() { reinterpret_cast<StringClass *>(this)->Free_String(); } };
 
 BFME_PAIR_DTOR( Rva00078D90, RowMember009A1A40, RowMember00078B80, 7 )
-BFME_PAIR_DTOR( Rva00129560, RowMember00128C50, RowMember00887940, 91 )
 BFME_PAIR_DTOR( Rva00198550, RowMember00197BC0, Mem00197C60, 11 )
 BFME_PAIR_DTOR( Rva00212BB0, RowMember00128C50, RowMember0039D550, 91 )
 BFME_PAIR_DTOR( Rva00212C70, RowMember00128C50, RowMember0039D550, 91 )

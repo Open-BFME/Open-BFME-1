@@ -12,7 +12,7 @@
 class ModuleData
 {
 public:
-	virtual void moduleDataAnchor();		///< vptr at 0x00
+	virtual void Rva00113AB0Noop();
 
 	virtual ~ModuleData() {}
 
@@ -34,7 +34,6 @@ public:
 	CivilianSpawnCollideModuleData();
 	virtual ~CivilianSpawnCollideModuleData();
 
-	virtual void moduleDataAnchor();
 
 	RS_Member m_member;						///< 0x08
 };

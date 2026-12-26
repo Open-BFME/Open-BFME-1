@@ -9,7 +9,7 @@ class W3DFloorDrawModuleDataBase
 {
 public:
 	__declspec(noinline) W3DFloorDrawModuleDataBase();
-	virtual void moduleDataAnchor();
+	virtual void moduleDataAnchor() = 0;
 
 private:
 	unsigned char m_unmodelled_04[4];

@@ -19,7 +19,7 @@ class ToggleMountedSpecialAbilityUpdateModuleData : public SpecialAbilityUpdateM
 {
 public:
 	ToggleMountedSpecialAbilityUpdateModuleData();
-	virtual ~ToggleMountedSpecialAbilityUpdateModuleData();
+	// The virtual destructor is implicit: retail only jumps to the base one.
 
 private:
 	unsigned int m_field254;

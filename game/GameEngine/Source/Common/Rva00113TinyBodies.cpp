@@ -54,8 +54,15 @@ bool Rva00113AA0()
 	return true;
 }
 
-// ?Rva00113AB0Noop@@YAXXZ
-void Rva00113AB0Noop()
+// Slot 1 of the ModuleData tables. Retail does not name the method.
+class ModuleData
+{
+public:
+	virtual void Rva00113AB0Noop();
+};
+
+// ?Rva00113AB0Noop@ModuleData@@UAEXXZ
+void ModuleData::Rva00113AB0Noop()
 {
 }
 

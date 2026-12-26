@@ -19,7 +19,7 @@ private:
 class ModuleData
 {
 public:
-	virtual void moduleDataAnchor();
+	virtual void Rva00113AB0Noop();
 	virtual ~ModuleData() {}
 
 	int m_moduleTagNameKey;
@@ -40,7 +40,6 @@ public:
 	SpecialEnemySenseUpdateModuleData();
 	virtual ~SpecialEnemySenseUpdateModuleData();
 
-	virtual void moduleDataAnchor();
 
 	RS_Member m_08;
 	int m_0c;
