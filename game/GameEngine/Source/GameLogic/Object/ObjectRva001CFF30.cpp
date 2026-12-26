@@ -78,7 +78,6 @@ public:
 	BFME_SLOT(098);
 	virtual Bool isBusy() const = 0;			// +0x18C
 
-	UnsignedInt getMoodMatrixValue() const;
 	void bfmeAttackTarget(Object *target);
 
 	unsigned char m_pad004[0x335 - 0x4];
@@ -139,7 +138,6 @@ public:
 	Object *bfmeResolveMeleeTarget(Int unused);
 	Bool rva001c7530();
 	// 0x001CAEE0: status STEALTHED set and DETECTED clear, as seen by the player
-	Bool queryRva001CAEE0(const Player *viewer) const;
 	void rva001c7200();
 
 private:
@@ -155,6 +153,10 @@ private:
 };
 
 Bool bfmeMeleeHordeTargetInvalid(Object *attacker, Object *target);
+
+// Retail ILTs to the mood flags (0x00279780) and stealth query (0x001CAEE0).
+void j_0001bb3f();
+void j_00003b1b();
 
 void Object::rva001cff30(Object *otherObject)
 {
@@ -197,7 +199,9 @@ void Object::rva001cff30(Object *otherObject)
 	if (testStatus(OBJECT_STATUS_HORDE_MEMBER) && horde != 0 &&
 		horde->crushPolicy(otherObject, TEST_CRUSH_OR_SQUISH) && horde->rva001c7530())
 		return;
-	if (ai->getMoodMatrixValue() & 0x2000)
+	typedef UnsignedInt (AIUpdateInterface::*MoodFlags)() const;
+	union { void (*entry)(); MoodFlags call; } mood = { j_0001bb3f };
+	if ((ai->*mood.call)() & 0x2000)
 		return;
 	if (!((BfmeThingAFA *)this)->bfmeAskAFA(otherObject))
 		return;
@@ -207,7 +211,9 @@ void Object::rva001cff30(Object *otherObject)
 		return;
 	if (testStatus(OBJECT_STATUS_IS_MELEE_ATTACKING))
 		return;
-	if (otherObject->queryRva001CAEE0(getControllingPlayer()))
+	typedef Bool (Object::*StealthQuery)(const Player *) const;
+	union { void (*entry)(); StealthQuery call; } stealth = { j_00003b1b };
+	if ((otherObject->*stealth.call)(getControllingPlayer()))
 		return;
 	if (testStatus(OBJECT_STATUS_STEALTHED) && !testStatus(OBJECT_STATUS_DETECTED))
 		return;
