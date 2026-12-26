@@ -47,11 +47,10 @@ public:
 	~Mem0001FD66();
 };
 
-class Rva00476440
+class __declspec(novtable) Rva00476440 : public Inner010EAD58
 {
 public:
-	~Rva00476440();
-	Inner010EAD58 m_head;
+	virtual ~Rva00476440();
 	char m_pad[ 4 ];
 	Rva00476440RefPtr m_ref;		// +0x8
 	Mem0001FD66 m_tail;			// +0xC
