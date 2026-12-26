@@ -143,7 +143,10 @@ private:
 	int m_maxChars;							// +0x0C
 };
 
-class BfmeAptScreenSkirmish
+// __declspec(novtable): this TU only defines rva0057EDB0; the vtable COMDAT
+// it would emit carries a non-retail rva0057BE50 copy that wins COMDAT
+// selection over the retail-proven body in BfmeAptScreenSkirmishRva0057BE50.cpp.
+class __declspec(novtable) BfmeAptScreenSkirmish
 {
 public:
 	virtual void slot00();
