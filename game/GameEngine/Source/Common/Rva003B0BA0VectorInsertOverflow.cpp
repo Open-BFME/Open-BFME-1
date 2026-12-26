@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 
-struct Gen_t_003b1280_p16cd
+struct Rva003B1280Element
 {
 	char m_body[0x10];
 };
@@ -81,6 +81,9 @@ __forceinline Type *uninitialized_fill_n(Type *result, unsigned int count,
 template <class Type, class Allocator>
 class vector
 {
+public:
+	void push_back(const Type &value);
+
 protected:
 	void _M_insert_overflow(Type *position, const Type &value,
 		const __false_type &, unsigned int fillLength, bool atEnd);
@@ -139,7 +142,20 @@ void vector<Type, Allocator>::_M_insert_overflow(Type *position,
 	_M_start = newStart;
 	_M_end_of_storage = newStart + length;
 }
+
+// Retail 0x003B1280 (62 B): push_back appends in place or grows through the body above.
+template <class Type, class Allocator>
+void vector<Type, Allocator>::push_back(const Type &value)
+{
+	if (_M_finish != _M_end_of_storage)
+	{
+		construct(_M_finish, value);
+		++_M_finish;
+	}
+	else
+		_M_insert_overflow(_M_finish, value, __false_type(), 1, true);
+}
 }
 
-template class _STL::vector<Gen_t_003b1280_p16cd,
-	_STL::allocator<Gen_t_003b1280_p16cd> >;
+template class _STL::vector<Rva003B1280Element,
+	_STL::allocator<Rva003B1280Element> >;
