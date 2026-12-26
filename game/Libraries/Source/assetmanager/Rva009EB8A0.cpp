@@ -11,7 +11,7 @@ class Q1Receiver0134FAAC {
 public:
     void m009F0FA0(Rva009EF0D0Element *);
 };
-extern Q1Receiver0134FAAC *g_q1Receiver0134FAAC;
+Q1Receiver0134FAAC *g_q1Receiver0134FAAC = 0;
 class Rva009EB8A0 {
 public:
     void method();

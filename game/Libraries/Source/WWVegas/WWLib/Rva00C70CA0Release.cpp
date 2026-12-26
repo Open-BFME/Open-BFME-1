@@ -12,7 +12,7 @@ public:
 };
 
 extern _Locale_impl *_Bfme_classic_locale;
-extern int _Bfme_classic_locale_refs;
+int _Bfme_classic_locale_refs = 0;		// 0x0130BCA8
 
 void rva00C70CA0Release(void)
 {

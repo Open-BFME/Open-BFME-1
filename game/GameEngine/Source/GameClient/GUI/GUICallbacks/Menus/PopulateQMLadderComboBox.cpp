@@ -10,7 +10,7 @@ public:
 	void populateLadderList( void );
 };
 
-extern BfmeQuickMatchLadderPanel *TheQuickMatchLadderPanel;		// 0x012F4820
+BfmeQuickMatchLadderPanel *TheQuickMatchLadderPanel = 0;		// 0x012F4820
 
 // ?PopulateQMLadderComboBox@@YAXXZ
 void PopulateQMLadderComboBox( void )

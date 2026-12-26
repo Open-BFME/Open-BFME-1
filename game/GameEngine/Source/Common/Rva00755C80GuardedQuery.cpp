@@ -15,7 +15,7 @@ public:
 
 class BfmeHelperYS;
 extern BfmeHelperYS *g_bfmeCurrentYS;
-extern int g_Va01304B5C;
+int g_Va01304B5C = 0;		// 0x01304B5C
 
 // @?Rva00755C80@@YAXXZ 0x00755C80
 void Rva00755C80(void)

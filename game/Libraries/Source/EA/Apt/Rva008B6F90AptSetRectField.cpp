@@ -8,7 +8,7 @@ class AptValue { public: int toInteger() const; };
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AE770Stack;
 extern Rva008AE770Stack Rva008AE770TheStack;
-extern int g_bfmeCount1233;
+int g_bfmeCount1233 = 0;		// 0x01338748
 struct Rva008B6D70Obj {
 	char m_pad0[0x20];
 	int m_rect[8];
