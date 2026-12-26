@@ -867,8 +867,10 @@ void forceThingTemplateArmorTemplateSetCtor(ArmorTemplateSetVector &v) { ArmorTe
 
 //-------------------------------------------------------------------------------------------------
 // The removed body was the only emitter of the WeaponTemplateSet vector rows; keep them emitted.
-// ?forceThingTemplateWeaponTemplateSetVector@@YAXAAV?$vector@VWeaponTemplateSet@@V?$allocator@VWeaponTemplateSet@@@_STL@@@_STL@@@Z absent-from-retail
-void forceThingTemplateWeaponTemplateSetVector(WeaponTemplateSetVector &v) { WeaponTemplateSet s; v.clear(); v.push_back(s); }
+// The element comes in by reference: building one here emitted the Zero Hour
+// ??0WeaponTemplateSet@@QAE@XZ beside retail's 0x00141E70.
+// ?forceThingTemplateWeaponTemplateSetVector@@YAXAAV?$vector@VWeaponTemplateSet@@V?$allocator@VWeaponTemplateSet@@@_STL@@@_STL@@ABVWeaponTemplateSet@@@Z absent-from-retail
+void forceThingTemplateWeaponTemplateSetVector(WeaponTemplateSetVector &v, const WeaponTemplateSet &s) { v.clear(); v.push_back(s); }
 // ?parseWeaponTemplateSet@ThingTemplate@@KAXPAVINI@@PAX1PBX@Z: retail body 0x00146130 lives in game/GameEngine/Source/Common/Thing/ThingTemplate_parseWeaponTemplateSet_Thunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------

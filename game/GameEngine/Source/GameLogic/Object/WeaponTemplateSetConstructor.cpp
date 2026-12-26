@@ -41,7 +41,14 @@ private:
 	unsigned char m_isWeaponLockSharedAcrossSets;
 };
 
-WeaponTemplateSet::WeaponTemplateSet()
+// Select-any COMDAT: a strong definition collides in the link with the identical
+// inline copy ThingTemplate_parseWeaponTemplateSet_Thunk.cpp emits.
+inline __declspec(noinline) WeaponTemplateSet::WeaponTemplateSet()
 {
 	clear();
 }
+
+// An inline definition is only emitted when something uses it.
+// ?forceWeaponTemplateSetConstructor@@YAPAVWeaponTemplateSet@@PAX@Z absent-from-retail
+inline void *operator new(size_t, void *where) { return where; }
+WeaponTemplateSet *forceWeaponTemplateSetConstructor(void *where) { return new (where) WeaponTemplateSet; }
