@@ -10,7 +10,13 @@ public:
 	#pragma comment(linker, "/alternatename:?bfmeBind1282@BfmeQ1282@@QAEXPAX@Z=?j_000361ce@@YAXXZ")
 };
 
-extern "C" void __stdcall bfmeStep1282(BfmeQ1282 *a, int b, int c);
+// ILT 0x00012F5D targets the movement setup at 0x001B9C50.
+struct Mat12;
+class BfmeSub1CC_EC3
+{
+public:
+	void copyMatrixAndGo(Mat12 *m, int a, int b);
+};
 
 class BfmeA1282
 {
@@ -29,7 +35,7 @@ public:
 
 void BfmeA1282::bfmeGo1286(BfmeQ1282 *a1, int a2, int a3, int a4)
 {
-	bfmeStep1282(a1, a2, 0);
+	((BfmeSub1CC_EC3 *)this)->copyMatrixAndGo((Mat12 *)a1, a2, 0);
 	a1->bfmeBind1282(&m_bfme64);
 	bfmeFinish1282(a1, a2, a3, a4);
 }
