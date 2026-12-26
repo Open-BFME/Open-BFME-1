@@ -100,6 +100,25 @@ template <> struct hash<const ThingTemplate *>
 	}
 };
 }
+// Retail's _M_insert for this map is the 111-byte body at 0x005B7CE0, reached
+// through the incremental-link thunk at 0x00010488 that symbols.csv pins this
+// name to (pin_consistency.py: consistent, route 0x005B7CE0, extent 111
+// matched). The byte-true body is matched in Libraries/Source/WWVegas/WWLib/
+// Open2Twins004.cpp under its placeholder row; stock STLport instantiates a
+// different 76-byte shape here, and this TU is its only definer, so the link
+// kept the wrong copy. Declare the specialization without a body so this TU
+// emits no copy, and bind the name to the pinned ILT thunk that
+// game/gen_small/thunks_007.cpp already defines as ?j_00010488@@YAXXZ (the
+// body at this name's pinned address, so the alias is not a different body).
+#pragma comment(linker, "/alternatename:?_M_insert@?$hashtable@U?$pair@QBVThingTemplate@@_N@_STL@@PBVThingTemplate@@U?$hash@PBVThingTemplate@@@2@U?$_Select1st@U?$pair@QBVThingTemplate@@_N@_STL@@@2@U?$equal_to@PBVThingTemplate@@@2@V?$allocator@U?$pair@QBVThingTemplate@@_N@_STL@@@2@@_STL@@QAEAAU?$pair@QBVThingTemplate@@_N@2@ABU32@@Z=?j_00010488@@YAXXZ")
+namespace _STL {
+template <>
+pair<const ThingTemplate *const, Bool> &hashtable<
+	pair<const ThingTemplate *const, Bool>, const ThingTemplate *, hash<const ThingTemplate *>,
+	_Select1st<pair<const ThingTemplate *const, Bool> >, equal_to<const ThingTemplate *>,
+	allocator<pair<const ThingTemplate *const, Bool> > >::_M_insert(const pair<const ThingTemplate *const, Bool> &);
+}
+
 typedef std::hash_map<const ThingTemplate *, Bool> SelectCountMap;
 
 Bool &selectionCountFor(SelectCountMap &counts, const ThingTemplate *thingTemplate)
