@@ -36,10 +36,6 @@ class StringBase
 private:
 	StringBase(const StringBase<T> &src);
 
-public:
-	void set(const StringBase<T> &src);
-
-private:
 	struct Header
 	{
 		int ref_count;
@@ -61,12 +57,7 @@ public:
 		((StringBase<char> *)this)->StringBase<char>::StringBase(
 			*(const StringBase<char> *)&other);
 	}
-	// Inlined the same way: retail calls StringBase<char>::set at 0x00887C90.
-	AsciiString &operator =(const AsciiString &that)
-	{
-		((StringBase<char> *)this)->set(*(const StringBase<char> *)&that);
-		return *this;
-	}
+	AsciiString &operator =(const AsciiString &that);
 
 private:
 	char *m_text;

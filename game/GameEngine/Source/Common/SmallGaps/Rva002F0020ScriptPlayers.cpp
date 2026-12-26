@@ -18,7 +18,3 @@ void __stdcall scriptPlayers002F0020Set(int param, int value)
 		}
 	}
 }
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?onScript002F0020B@Rva002EE330Player@@QAEXH@Z=?set@Rva000C9870DwordSlot@@QAEXH@Z")
-#pragma comment(linker, "/alternatename:?onScript002F0020A@Rva002EE330Player@@QAEXH@Z=?setRankLevel@Player@@QAE_NH@Z")

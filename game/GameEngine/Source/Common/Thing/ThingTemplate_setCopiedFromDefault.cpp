@@ -21,6 +21,3 @@ void ThingTemplate::setCopiedFromDefault(void)
 	fourth->set(1);
 }
 
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?set@ThingTemplateSubobjectShim@@QAEXH@Z=?setCopiedFromDefault@ModuleInfo@@QAEX_N@Z")

@@ -104,6 +104,3 @@ void ControlBar::onPlayerRankChanged(const Player *p)
 	m_genStarFlash = true;
 	markUIDirty();
 }
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?setGroup@TransitionHandler@@QAEXVAsciiString@@H@Z=?setGroup@GameWindowTransitionsHandler@@QAEXVAsciiString@@_N@Z")

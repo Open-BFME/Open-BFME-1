@@ -34,8 +34,7 @@ class StringBase
 
 	StringBase() : m_data(0) {}
 	StringBase(const StringBase &other);
-	~StringBase() { releaseBuffer(); }
-	void releaseBuffer();
+	~StringBase();
 
 	StringData<T> *m_data;
 };

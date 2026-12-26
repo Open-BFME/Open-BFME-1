@@ -133,7 +133,3 @@ void BfmeThing1A6::doAction(void *val, void *param2)
 		m_sub30->notify(0x2a, val);
 	}
 }
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?notify@BfmeSubVfn1A6@@QAEXHPAX@Z=?bfmeStartXZ@BfmeHostXZ@@QAEHIH@Z")
-#pragma comment(linker, "/alternatename:?step1@BfmeSubVfn1A6@@QAEXXZ=?bfmeSnapshot@Gen_0016AD50@@QAEXXZ")

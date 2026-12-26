@@ -122,6 +122,3 @@ void GeometryInfo::parseAdditionalGeometry(INI *ini, void *, void *store, const 
 	geometry->m_shapes.append(*reinterpret_cast<const BfmeElemBE *>(&shape), tag);
 	geometry->calcBoundingStuff();
 }
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?copyFrom@BfmeElemBE@@QAEXABU1@@Z=??0GeometryShape@@QAE@ABU0@@Z")

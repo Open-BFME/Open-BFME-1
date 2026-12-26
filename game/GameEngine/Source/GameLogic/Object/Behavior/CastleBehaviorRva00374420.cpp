@@ -175,8 +175,3 @@ void Gen_00374420::rva00374420Update(Rva003720F0Context *previous,
 	}
 }
 }
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?apply@DrawableApplyPendingThunk@@QAEX_N@Z=?applyPendingModelConditionFlags@Drawable@@AAEX_N@Z")
-#pragma comment(linker, "/alternatename:?bfmeFindDJ@BfmeThingDJ@@QAEPAVBfmeItemDJ@@H@Z=?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z")
-#pragma comment(linker, "/alternatename:?bfmeConv1060@BfmeQ1060@@QAEHH@Z=?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z")

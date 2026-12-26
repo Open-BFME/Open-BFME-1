@@ -57,6 +57,3 @@ void Rva00339120Owner::rva00339120(const char *name, void *param)
 			(BfmeStrEAU *)&text, (BfmeThingEAU *)thing);
 	}
 }
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:??0BfmeSysERD@@QAE@PAVBfmeTmplERD@@@Z=??0ParticleSystemTemplate@FXParticleSystem@@QAE@ABV01@@Z")

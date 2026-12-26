@@ -115,6 +115,3 @@ void AIUpdateInterface::chooseGoodLocomotorFromCurrentSet()
 		reinterpret_cast<unsigned int *>(reinterpret_cast<char *>(m_curLocomotor) + 0x40)[0] &= ~0x40u;
 	}
 }
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?m@T_000382c1@@QAEXXZ=?getGroup@Object@@QAEPAVAIGroup@@XZ")

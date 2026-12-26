@@ -72,7 +72,3 @@ const FieldParse g_bfme5FieldsD[] =
 	{ "KillOnDeath", __identifier( "?parseBool@INI@@SAXPAV1@PAX1PBX@Z" ), 0, 0x10 },
 	{ 0, 0, 0, 0 }
 };
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?g_bfme5FieldsA@@3QBUFieldParse@@B=?g_bfmeBaseTableABF@@3QBUFieldParse@@B")
-#pragma comment(linker, "/alternatename:?g_bfme5FieldsC@@3QBUFieldParse@@B=?g_bfmeBaseTableABF@@3QBUFieldParse@@B")

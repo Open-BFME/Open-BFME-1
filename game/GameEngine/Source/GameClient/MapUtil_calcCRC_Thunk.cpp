@@ -9,9 +9,7 @@ extern "C" char *__cdecl strcpy(char *, const char *);
 extern "C" unsigned int __cdecl strlen(const char *);
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 extern "C" __declspec(dllimport) char *__cdecl strncpy(char *, const char *, unsigned int);
-// Retail calls the CRC helper behind ILT 0x0000A984, not CRC_Memory at 0x009E19C0.
-extern void j_0000a984();
-typedef unsigned long (__cdecl *MapCrcFn)(const unsigned char *buffer, unsigned long length, unsigned long crc);
+unsigned long __cdecl CRC_Memory(const unsigned char *buffer, unsigned long length, unsigned long crc);
 
 template <typename T> class StringBase
 {
@@ -77,7 +75,7 @@ UnsignedInt calcCRC(AsciiString dirName, AsciiString fname)
 	UnsignedByte buf[4096];
 	Int num;
 	while ((num = fp->read(buf, 4096)) > 0)
-		theCRC = ((MapCrcFn)j_0000a984)(buf, num, theCRC);
+		theCRC = CRC_Memory(buf, num, theCRC);
 
 	fp->close();
 	return theCRC;
