@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System
 // DIR32 debt this unit used to emit: the four sites at 0x00AAD332, 0x00AB1082,
 // 0x01048438 and 0x01048B39 store the ILT thunk 0x0043B2B9, whose jmp reaches
 // 0x004775F0 (the ledger's ??1?$_Rb_tree@VAsciiString@@...). The unit now spells that
@@ -96,14 +96,7 @@ private:
 	Bool m_held;
 };
 
-class Snapshot
-{
-public:
-	virtual ~Snapshot( void ) {}
-	virtual void crc( void ) = 0;
-	virtual void xfer( void ) = 0;
-	virtual void loadPostProcess( void ) = 0;
-};
+#include "snapshot.h"
 
 class SubsystemInterface
 {
@@ -205,9 +198,12 @@ public:
 	MilesAudioManager( void );
 	virtual ~MilesAudioManager( void );
 	virtual void init( void );
-	virtual void crc( void );
-	virtual void xfer( void );
-	virtual void loadPostProcess( void );
+
+protected:
+	// Snapshot slots 1-3 at VA 0x0111C0AC, confirmed by their retail ILT entries.
+	virtual void LoadPostProcess( void );
+	virtual const char *GetSnapshotName( void );
+	virtual void DoXfer( Xfer &transfer );
 
 private:
 	AudioSettings *m_audioSettings;						// +0x00c

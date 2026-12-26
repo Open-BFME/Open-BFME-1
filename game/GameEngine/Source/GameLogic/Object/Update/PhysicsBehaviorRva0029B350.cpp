@@ -109,7 +109,10 @@ void PhysicsBehavior::rva0029B350(bool skipWake)
         pos.x = obj->position.x + direction.X * (delta.length2D() * 0.5f);
         pos.y = obj->position.y + direction.Y * (delta.length2D() * 0.5f);
         pos.z = table->height(terrain, table, pos.x, pos.y, 0);
-        (this->*(Rva0029AB10FloatWhen)&PhysicsBehavior::rva0029AB10)(&pos, at48 * g_Va010C0904, at44 * 0.85f);
+        // Retail uses a separate 0.85f at VA 0x010C0908 here (+0x10E).
+        // RingBurst and Locomotor share the pooled copy at VA 0x010F02EC.
+        static const float at44Scale = 0.85f;
+        (this->*(Rva0029AB10FloatWhen)&PhysicsBehavior::rva0029AB10)(&pos, at48 * g_Va010C0904, at44 * at44Scale);
     }
 
     at5e = true;
