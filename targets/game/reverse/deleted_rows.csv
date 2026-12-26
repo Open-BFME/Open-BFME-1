@@ -40080,7 +40080,6 @@ _Rva0086B360Dispatch,0x0086B360,claim superseded by the gate-required claim for 
 ?Gen0006F200@@YAHHH@Z,0x0006F200,Retract #382 (18cea59791). The baseline manifest identifies this body as a NASM reconstruction in no_ground_truth. Its bytes do not establish original C++ output.
 ?Gen0006F330@@YAHHH@Z,0x0006F330,Retract #382 (18cea59791). The baseline manifest identifies this body as a NASM reconstruction in no_ground_truth. Its bytes do not establish original C++ output.
 ?Gen00098C80@@YAHHH@Z,0x00098C80,Retract #382 (18cea59791). The baseline manifest identifies this body as a NASM reconstruction in no_ground_truth. Its bytes do not establish original C++ output.
-?Gen003859B0@@YAHHH@Z,0x003859B0,Retract #382 (18cea59791). The baseline manifest identifies this body as a NASM reconstruction in no_ground_truth. Its bytes do not establish original C++ output.
 ?Gen00385AE0@@YAHHH@Z,0x00385AE0,Retract #382 (18cea59791). The baseline manifest identifies this body as a NASM reconstruction in no_ground_truth. Its bytes do not establish original C++ output.
 ?Gen003C7780@@YAHHH@Z,0x003C7780,Retract #382 (18cea59791). The baseline manifest identifies this body as a NASM reconstruction in no_ground_truth. Its bytes do not establish original C++ output.
 ?Gen003C78B0@@YAHHH@Z,0x003C78B0,Retract #382 (18cea59791). The baseline manifest identifies this body as a NASM reconstruction in no_ground_truth. Its bytes do not establish original C++ output.
