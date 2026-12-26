@@ -12,9 +12,8 @@
 //
 // The local string view deliberately keeps the canonical StringInline shape:
 // StringBase owns one data pointer, while the AsciiString copy constructor and
-// destructor remain inline forwarders.  setNameLocal needs the real out-of-line
-// copy-assignment ABI as well, so the declaration below is TU-local rather than
-// changing the shared helper.
+// destructor remain inline forwarders. In setNameLocal, assignment also
+// forwards directly to StringBase<char>::set at RVA 0x00887C90.
 
 template <typename T> struct StringInlineData
 {
@@ -26,6 +25,9 @@ template <typename T> struct StringInlineData
 template <typename T> class StringBase
 {
 	friend class AsciiString;
+
+public:
+	void set( const StringBase<T> &other );
 
 private:
 	StringBase() : m_data( 0 ) {}
@@ -44,7 +46,11 @@ public:
 	AsciiString( const AsciiString &other ) : StringBase<char>( other ) {}
 	~AsciiString() {}
 
-	AsciiString &operator=( const AsciiString &other );
+	AsciiString &operator=( const AsciiString &other )
+	{
+		StringBase<char>::set( other );
+		return *this;
+	}
 };
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
