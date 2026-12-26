@@ -178,10 +178,21 @@ BaseY005E5D90::BaseY005E5D90(OwnerY005E5D90 *owner)
 	m_bfme84 = source->m_value.getValue();
 }
 
-class GenY005E5D90 : public BaseY005E5D90
+// The three vftables, under the names dir32_addresses.csv records.
+extern "C" void *__identifier("??_7GenY005E5D90@@6B@")[];
+extern "C" void *__identifier("??_7MidY005E5D90@@6B@")[];
+extern "C" void *__identifier("??_7TailY005E5D90@@6B@")[];
+
+class __declspec(novtable) GenY005E5D90 : public BaseY005E5D90
 {
 public:
-	GenY005E5D90(OwnerY005E5D90 *owner) : BaseY005E5D90(owner) { }
+	GenY005E5D90(OwnerY005E5D90 *owner) : BaseY005E5D90(owner)
+	{
+		void **self = reinterpret_cast<void **>(this);
+		self[0] = __identifier("??_7GenY005E5D90@@6B@");
+		self[1] = __identifier("??_7MidY005E5D90@@6B@");
+		self[2] = __identifier("??_7TailY005E5D90@@6B@");
+	}
 	virtual void b0(void);
 };
 
