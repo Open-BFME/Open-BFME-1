@@ -20,6 +20,8 @@ template<> inline const char *StringBase<char>::str() const { return m_data ? m_
 template<> inline const wchar_t *StringBase<wchar_t>::str() const { return m_data ? m_data->data : L""; }
 #include "Common/AsciiString.h"
 #include "Common/UnicodeString.h"
+inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
+inline UnicodeString::~UnicodeString() { ((StringBase<wchar_t> *)this)->releaseBuffer(); }
 #include <wchar.h>
 extern "C" __declspec(dllimport) unsigned __stdcall timeGetTime();
 extern bool LANbuttonPushed;
