@@ -75,4 +75,4 @@ Gen_0014C7A0::Gen_0014C7A0(AsciiStringWF name)
 // Link-Census: the callees below have a byte-matched retail body under another name.
 #pragma comment(linker, "/alternatename:??0AsciiStringWF@@QAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
 #pragma comment(linker, "/alternatename:??1AsciiStringWF@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:??1Gen_0014C7A0@@UAE@XZ=??_GGen_dtor_0014e100@@UAEPAXI@Z")
+#pragma comment(linker, "/alternatename:??1Gen_0014C7A0@@UAE@XZ=??1Rva0014C850Store@@UAE@XZ")

@@ -2705,6 +2705,3 @@ void GameWindowManager::clearTabList( void )
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?gogoGadgetListBox@GameWindowManager@@UAEPAVGameWindow@@PAV2@IHHHHPAVWinInstanceData@@PAU_ListboxData@@PAVGameFont@@_N@Z=?dispatchFactory@Rva0078F770Owner@@QAEPAVGameWindow@@PAURva0078F950Record@@PAURva0078F770Secondary@@HH@Z")
-#pragma comment(linker, "/alternatename:?gogoGadgetStaticText@GameWindowManager@@UAEPAVGameWindow@@PAV2@IHHHHPAVWinInstanceData@@PAU_TextData@@PAVGameFont@@_N@Z=?gogoGadgetStaticText@GameWindowManager@@UAEPAVGameWindow@@PAV2@PAU_TextData@@PAVGameFont@@_N@Z")
-#pragma comment(linker, "/alternatename:?gogoGadgetTextEntry@GameWindowManager@@UAEPAVGameWindow@@PAV2@IHHHHPAVWinInstanceData@@PAU_EntryData@@PAVGameFont@@_N@Z=?gogoGadgetTextEntry@Rva0047FCF0GameWindowManager@@UAEPAVGameWindow@@PAURva0047FCF0FactoryInput@@PAURva0047FCF0EntryData@@PAVGameFont@@_N@Z")

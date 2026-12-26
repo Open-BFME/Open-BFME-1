@@ -4355,4 +4355,3 @@ void Player::loadPostProcess( void )
 template std::list<TeamPrototype*>::list(const std::list<TeamPrototype*>&);
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?hasUpgradeInProduction@Player@@QAE_NPBVUpgradeTemplate@@@Z=?bfmeHasBit@Gen_000D2480@@QBE_NPBVBfmeThingEL@@@Z")

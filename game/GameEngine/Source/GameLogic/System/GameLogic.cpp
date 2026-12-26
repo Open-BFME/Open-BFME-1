@@ -5294,6 +5294,3 @@ void Rva0038DA10GameLogic::update(int phase) {
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?allocateObjectID@GameLogic@@QAE?AW4ObjectID@@XZ=?postInc@Rva003830A0@@QAEHXZ")
-#pragma comment(linker, "/alternatename:?timeOutGameStart@GameLogic@@QAEXXZ=?apply@Rva00383730@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?isIntroMoviePlaying@GameLogic@@QAE_NXZ=?bfmeGoFGA@BfmeThingFGA@@QAEHXZ")

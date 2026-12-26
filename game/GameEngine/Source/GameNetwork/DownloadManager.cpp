@@ -207,4 +207,3 @@ HRESULT DownloadManager::OnStatusUpdate( Int status )
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?downloadFile@DownloadManager@@UAEJVAsciiString@@00000_N@Z=?bfmeLogVUV@BfmeOwnVUV@@QAEPAXVBfmeStrVUV@@00000H@Z")

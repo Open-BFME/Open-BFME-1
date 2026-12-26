@@ -1113,4 +1113,3 @@ void forceW3DGhostObjectAddToScene(ForceW3DGhostObjectAddToScene *object, int pl
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?restoreParentObject@W3DGhostObject@@IAEXXZ=?bfmeSweepBP@BfmeHostBP@@QAEXXZ")

@@ -707,4 +707,3 @@ void W3DTankDraw::loadPostProcess( void )
 template int VectorClass<Render2DClass *>::ID(Render2DClass * const * ptr);
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getObjectDrawInterface@W3DModelDraw@@UAEPAVObjectDrawInterface@@XZ=?apply@Rva0075BF30Forwarder@@QAEXPAX@Z")

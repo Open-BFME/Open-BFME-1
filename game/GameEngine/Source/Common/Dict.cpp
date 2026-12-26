@@ -572,4 +572,3 @@ void Dict::copyPairFrom(const Dict& that, NameKeyType key)
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getNthAsciiString@Dict@@QBE?AVAsciiString@@H@Z=?bfmeGetVNJ@BfmeThingVNJ@@QAE?AVBfmeValVNJ@@H@Z")

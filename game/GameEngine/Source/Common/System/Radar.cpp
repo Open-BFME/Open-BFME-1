@@ -1610,4 +1610,3 @@ Bool Radar::isPriorityVisible( RadarPriorityType priority ) const
 }  // end isPriorityVisible
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?update@Radar@@UAEXXZ=?update@Rva001077D0Radar@@QAEXXZ")

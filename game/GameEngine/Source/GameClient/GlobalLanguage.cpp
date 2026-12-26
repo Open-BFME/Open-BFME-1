@@ -193,4 +193,3 @@ FontDesc::FontDesc(void)
 //-----------------------------------------------------------------------------
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?adjustFontSize@GlobalLanguage@@QAEHH@Z=?adjustFontSize@GlobalLanguageData@@QAEHH@Z")

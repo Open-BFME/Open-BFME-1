@@ -3686,5 +3686,3 @@ evaluateContain:
 }  // end evaluateContextUI
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getTextLabel@CommandButton@@QBEABVAsciiString@@XZ=?Rva0049B010@Rva0049B010Owner@@QAEABURva0049B010String@@XZ")
-#pragma comment(linker, "/alternatename:?getDescriptionLabel@CommandButton@@QBEABVAsciiString@@XZ=?Rva0049B060@Rva0049B060Owner@@QAEABURva0049B060Item@@XZ")

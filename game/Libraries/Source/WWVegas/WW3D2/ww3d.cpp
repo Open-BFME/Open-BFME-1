@@ -2009,4 +2009,3 @@ void WW3D::Set_Gamma(float gamma,float bright,float contrast,bool calibrate)
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?_Invalidate_Mesh_Cache@WW3D@@SAXXZ=?bfmeGo936C@@YAXXZ")

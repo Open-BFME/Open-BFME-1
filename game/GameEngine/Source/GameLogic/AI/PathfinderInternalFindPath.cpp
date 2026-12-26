@@ -556,4 +556,3 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?rva003F6C30@PathfindCell@@QAEXPAPAVPathfindCellInfo@@@Z=?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z")

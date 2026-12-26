@@ -289,4 +289,3 @@ void W3DTruckDraw::loadPostProcess( void )
 }  // end loadPostProcess
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getObjectDrawInterface@W3DModelDraw@@UAEPAVObjectDrawInterface@@XZ=?apply@Rva0075BF30Forwarder@@QAEXPAX@Z")

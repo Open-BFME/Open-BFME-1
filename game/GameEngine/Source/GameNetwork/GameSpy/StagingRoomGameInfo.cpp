@@ -624,4 +624,3 @@ void *forceStagingRoomScoreKeeperMoneyEarned() { Int (ScoreKeeper::*f)(void) = &
 // ?reset@GameSpyStagingRoom@@UAEXXZ: retail body 0x00637D20 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp; the Zero Hour body here was a second strong definition.
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getLoginName@GameSpyGameSlot@@QBE?AVAsciiString@@XZ=?getLoginName@GameSpyGameSlot@@QBE?AV?$StringBase@D@@XZ")

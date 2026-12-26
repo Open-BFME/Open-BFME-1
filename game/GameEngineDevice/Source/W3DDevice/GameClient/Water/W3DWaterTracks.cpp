@@ -1449,4 +1449,3 @@ static void TestWaterUpdate(void)
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?reset@WaterTracksRenderSystem@@QAEXXZ=?moveAllToInactive@Rva007AAF10Owner@@QAEXXZ")

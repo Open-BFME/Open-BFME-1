@@ -156,4 +156,3 @@ unsigned ThreadClass::_Get_Current_Thread_ID()
 // ThreadClass::Is_Running is owned by ThreadClassLifecycle.cpp.
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?Execute@ThreadClass@@QAEXXZ=?Execute@ThreadClass@@UAEXXZ")

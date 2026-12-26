@@ -314,4 +314,3 @@ void *forceW3DSnowSupportPointSprites() { bool (DX8Caps::*f)(void) const = &DX8C
  * (retail 0x00724A20) is matched in W3DSnowManagerRenderAsQuads.cpp.*/
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?ReleaseResources@W3DSnowManager@@QAEXXZ=?bfmeReleaseResources@BfmeA1137Release@@QAEXXZ")

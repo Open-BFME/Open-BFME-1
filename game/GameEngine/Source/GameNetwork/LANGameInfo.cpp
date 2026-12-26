@@ -232,4 +232,3 @@ Bool ParseGameOptionsString(LANGameInfo *game, AsciiString options)
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getLANSlot@LANGameInfo@@QAEPAVLANGameSlot@@H@Z=?getGameSpySlot@GameSpyStagingRoom@@QAEPAVGameSpyGameSlot@@H@Z")

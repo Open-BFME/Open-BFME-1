@@ -4565,8 +4565,3 @@ template<> const char *BitFlags<10>::s_bitNameList[] =
 };
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getDrawModules@Drawable@@QBEPAPBVDrawModule@@XZ=?m@Gen_00411590@@QAEHXZ")
-#pragma comment(linker, "/alternatename:?updateDrawableClipStatus@Drawable@@QAEXIIW4WeaponSlotType@@@Z=?bfmeSubKAll1158@BfmeOwner1158@@QAEXHHH@Z")
-#pragma comment(linker, "/alternatename:?onLevelStart@Drawable@@QAEXXZ=?broadcast@Rva00412500@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?update@TintEnvelope@@QAEXXZ=?update@Rva00415790@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?worldToScreen@View@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z=?bfmeAskHX@BfmeThingHX@@QAEHPAX0@Z")

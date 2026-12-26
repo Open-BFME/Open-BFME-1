@@ -292,4 +292,3 @@ Bool UpgradeMuxData::isTriggeredBy(const std::string &upgrade) const
 void *forceUpgradeMaskReset() { std::bitset<128> &(std::bitset<128>::*f)() = &std::bitset<128>::reset; return *(void **)&f; }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?xfer@DrawableModule@@MAEXPAVXfer@@@Z=?invoke@Rva00113E70Caller@@QAEXPAVRva00113E70Target@@@Z")

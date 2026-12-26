@@ -1987,4 +1987,3 @@ const char* TheObjectFlagsNames[] =
 };
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?setActionType@ScriptAction@@QAEXW4ScriptActionType@1@@Z=?setConditionType@Rva00354220Condition@@QAEXW4ConditionType@1@@Z")

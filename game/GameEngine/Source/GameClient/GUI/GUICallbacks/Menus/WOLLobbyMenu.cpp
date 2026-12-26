@@ -1761,4 +1761,3 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 }// WOLLobbyMenuSystem
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getLadderIP@GameSpyStagingRoom@@QBE?AVAsciiString@@XZ=?copyStringAt444@Rva004D7AC0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")

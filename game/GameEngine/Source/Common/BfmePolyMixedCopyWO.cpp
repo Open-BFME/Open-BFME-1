@@ -51,4 +51,4 @@ Gen_003A8910::Gen_003A8910(const Gen_003A8910 &other)
 // Link-Census: the callees below have a byte-matched retail body under another name.
 #pragma comment(linker, "/alternatename:??1AsciiStringWO@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:??0AsciiStringWO@@QAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
-#pragma comment(linker, "/alternatename:??1Gen_003A8910@@UAE@XZ=??_GGen_dtor_003a89c0@@UAEPAXI@Z")
+#pragma comment(linker, "/alternatename:??1Gen_003A8910@@UAE@XZ=??1BfmeOwnVUD@@QAE@XZ")

@@ -282,4 +282,3 @@ void AsciiString::format_va(const char* format, va_list args)
 
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?trim@AsciiString@@QAEXXZ=?trim@?$StringBase@D@@QAEXXZ")

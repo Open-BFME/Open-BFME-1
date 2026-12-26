@@ -2069,4 +2069,3 @@ void DozerAIUpdate::loadPostProcess( void )
 }  // end loadPostProcess
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?findGoodBuildOrRepairPositionAndTarget@DozerAIUpdate@@SAPAVObject@@PAV2@0AAUCoord3D@@@Z=?findGoodBuildOrRepairPositionAndTarget@Rva002B8890DozerAIUpdate@@QAEPAVObject@@PAV2@0AAUCoord3D@@@Z")

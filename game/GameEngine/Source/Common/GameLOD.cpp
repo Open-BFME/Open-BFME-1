@@ -703,4 +703,3 @@ int Rva00232AC0Owner::getRva00232AC0() const
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?didMemPass@GameLODManager@@QAE_NXZ=?get@Rva0007C570Holder@@QBEDXZ")

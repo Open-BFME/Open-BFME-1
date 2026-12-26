@@ -19,7 +19,6 @@ extern const char g_Rva0107301CEmptyString[];
 
 // Other sources call the two-argument AsciiString::set by name; retail runs the
 // StringBase body at 0x00887D20.
-#pragma comment(linker, "/alternatename:?set@AsciiString@@QAEXPBDH@Z=?set@?$StringBase@D@@QAEXPBDH@Z")
 
 class AsciiString
 {

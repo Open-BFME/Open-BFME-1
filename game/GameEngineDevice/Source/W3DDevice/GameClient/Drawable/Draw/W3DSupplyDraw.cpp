@@ -119,4 +119,3 @@ void W3DSupplyDraw::loadPostProcess( void )
 
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getObjectDrawInterface@W3DModelDraw@@UAEPAVObjectDrawInterface@@XZ=?apply@Rva0075BF30Forwarder@@QAEXPAX@Z")

@@ -2236,4 +2236,3 @@ static void listingGamesCallback(PEER peer, PEERBool success, const char * name,
 //-------------------------------------------------------------------------
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?removeServerFromMap@PeerThreadClass@@QAEHPAU_SBServer@@@Z=?removeServerFromMap@PeerThreadClass@Rva00647F90@@QAEHPAU_SBServer@@@Z")

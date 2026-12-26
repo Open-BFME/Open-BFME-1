@@ -1366,5 +1366,3 @@ CanMakeType BuildAssistant::canMakeUnit( Object *builder, const ThingTemplate *w
 // ?sellObject@BuildAssistant@@UAEXPAVObject@@@Z: retail body 0x001003C0 lives in game/GameEngine/Source/Common/System/BuildAssistant_sellObject.cpp; the Zero Hour body here was a second strong definition.
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?setMajorRadius@GeometryInfo@@QAEXM@Z=?bfmeGoCJF@BfmeThingCJF@@QAEXPAX@Z")
-#pragma comment(linker, "/alternatename:?setMinorRadius@GeometryInfo@@QAEXM@Z=?bfmeGoCJG@BfmeThingCJG@@QAEXPAX@Z")

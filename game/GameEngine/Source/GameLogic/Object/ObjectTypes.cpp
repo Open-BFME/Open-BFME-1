@@ -153,7 +153,6 @@ void ObjectTypes::addObjectType(const AsciiString &objectType)
 //-------------------------------------------------------------------------------------------------
 // BFME keeps m_listName at +4, the Zero Hour header here says +8, so
 // getListName is not defined in this file; retail reaches the body at 0x001DB5B0 by ILT.
-#pragma comment(linker, "/alternatename:?getListName@ObjectTypes@@QBEABVAsciiString@@XZ=?j_0003eae0@@YAXXZ")
 
 //-------------------------------------------------------------------------------------------------
 // ?setListName@ObjectTypes@@ present-unmatched

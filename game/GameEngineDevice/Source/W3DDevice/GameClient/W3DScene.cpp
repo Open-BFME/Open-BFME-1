@@ -1338,5 +1338,3 @@ void RTS3DInterfaceScene::Customized_Render( RenderInfoClass &rinfo )
  */
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?doRender@RTS2DScene@@QAEXPAVCameraClass@@@Z=?run@Rva00711A80@@QAEXPAX@Z")
-#pragma comment(linker, "/alternatename:?doRender@RTS3DScene@@QAEXPAVCameraClass@@@Z=?run@Rva007118F0@@QAEXPAX@Z")

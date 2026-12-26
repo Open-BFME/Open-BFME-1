@@ -2962,4 +2962,3 @@ void NetPacket::dumpPacketToLog() {
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?addAckCommand@NetPacket@@IAE_NPAVNetCommandRef@@GE@Z=?addAckCommand@NetPacket@@IAE_NPAVNetCommandRef@@GEI@Z")

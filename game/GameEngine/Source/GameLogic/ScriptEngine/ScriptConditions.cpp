@@ -2056,6 +2056,3 @@ Bool ScriptConditions::evaluateCondition( Condition *pCondition )
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getPathLabel3@Waypoint@@QBE?AVAsciiString@@XZ=?copyStringAt58@Rva001A6FC0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")
-#pragma comment(linker, "/alternatename:?dlink_next_TeamMemberList@Object@@QBEPAV1@XZ=?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ")
-#pragma comment(linker, "/alternatename:?getPathLabel2@Waypoint@@QBE?AVAsciiString@@XZ=?copyStringAt54@Rva001A6F90Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")

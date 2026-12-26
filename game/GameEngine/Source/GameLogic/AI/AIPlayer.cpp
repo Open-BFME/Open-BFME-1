@@ -2829,5 +2829,3 @@ void AIPlayer::getPlayerStructureBounds( Region2D *bounds, Int playerNdx, Bool c
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getAIDifficulty@AIPlayer@@QBE?AW4GameDifficulty@@XZ=?m@Gen_00160ec0@@QAEHXZ")
-#pragma comment(linker, "/alternatename:?dlink_next_TeamMemberList@Object@@QBEPAV1@XZ=?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ")

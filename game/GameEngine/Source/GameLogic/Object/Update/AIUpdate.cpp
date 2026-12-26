@@ -5691,4 +5691,3 @@ void *forceAIUpdateGroupRecomputeSpeed() { void (AIGroup::*f)(void) = &AIGroup::
 void *forceAIUpdateLocomotorTemplateVectorBegin() { LocomotorTemplateVector::const_iterator (LocomotorTemplateVector::*f)(void) const = &LocomotorTemplateVector::begin; return *(void **)&f; }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?clearWaypointQueue@AIUpdateInterface@@QAEXXZ=?clear@Rva0026EE60@@QAEXXZ")

@@ -2422,5 +2422,3 @@ void BfmeAptScreenQuickMatchMenu::_bfme_initGadgets( void )
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getLoginName@GameSpyGameSlot@@QBE?AVAsciiString@@XZ=?getLoginName@GameSpyGameSlot@@QBE?AV?$StringBase@D@@XZ")
-#pragma comment(linker, "/alternatename:?setLocale@GameSpyGameSlot@@QAEXVAsciiString@@@Z=?setLocale@GameSpyGameSlot@@QAEXV?$StringBase@D@@@Z")

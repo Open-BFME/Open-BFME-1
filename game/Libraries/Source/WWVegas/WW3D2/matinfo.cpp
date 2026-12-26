@@ -431,4 +431,3 @@ VertexMaterialClass *(MeshMatDescClass::*const Rva0092EFC0MaterialGetter)(int) c
 VertexMaterialClass *(MeshModelClass::*const Rva0092F010MaterialGetter)(int) const = &MeshModelClass::Get_Single_Material;
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?Reset@MaterialCollectorClass@@QAEXXZ=?bfmeReset@Gen_0092F4B0@@QAEXXZ")

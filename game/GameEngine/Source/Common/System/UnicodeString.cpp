@@ -311,4 +311,3 @@ Bool UnicodeString::nextToken(UnicodeString* tok, UnicodeString delimiters)
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getBufferForRead@UnicodeString@@QAEPAGH@Z=?getBufferForRead@?$StringBase@G@@QAEPAGH@Z")

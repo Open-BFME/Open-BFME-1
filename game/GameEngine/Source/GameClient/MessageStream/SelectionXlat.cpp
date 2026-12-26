@@ -417,4 +417,3 @@ void forceDrawableListAssign(DrawableList &to, const DrawableList &from)
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?worldToScreen@View@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z=?bfmeAskHX@BfmeThingHX@@QAEHPAX0@Z")

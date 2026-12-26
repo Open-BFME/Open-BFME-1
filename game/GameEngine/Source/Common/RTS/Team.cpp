@@ -2454,6 +2454,3 @@ void *forceTeamFactoryTeamAboutToBeDeleted()
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?setAttackPriorityName@Team@@QAEXVAsciiString@@@Z=?bfmeApplyXG@Gen_000ED960@@QAEXVAsciiString@@@Z")
-#pragma comment(linker, "/alternatename:?hasAnyBuildings@Team@@QBE_NV?$BitFlags@$0HE@@@@Z=?hasAnyObjects@Team@@QBE_NPBVObjectFilter@@_N@Z")
-#pragma comment(linker, "/alternatename:?findTeamPrototypeByID@TeamFactory@@QAEPAVTeamPrototype@@I@Z=?bfmeGo1107A@BfmeW1107@@QAEPAUBfmeQ1107@@H@Z")

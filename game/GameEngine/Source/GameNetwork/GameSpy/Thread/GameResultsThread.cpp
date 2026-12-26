@@ -483,5 +483,3 @@ void deque<GameResultsResponse, allocator<GameResultsResponse> >::_M_push_back_a
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?endThreads@GameResultsQueue@@UAEXXZ=?shutdown@Rva006407D0@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?startThreads@GameResultsQueue@@UAEXXZ=?bfmeStartTF@BfmeHostTF@@QAEXXZ")

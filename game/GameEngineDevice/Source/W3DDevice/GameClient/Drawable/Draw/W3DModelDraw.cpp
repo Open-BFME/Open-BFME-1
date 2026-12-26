@@ -4075,7 +4075,3 @@ Real minf(Real a, Real b) { if (a < b) return a; else return b; }
 Real maxf(Real a, Real b) { if (a > b) return a; else return b; }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?doDrawModule@W3DModelDraw@@UAEXPBVMatrix3D@@@Z=?method@Rva0077B3F0@@QAEXPBVMatrix3D@@@Z")
-#pragma comment(linker, "/alternatename:?updateSubObjects@W3DModelDraw@@UAEXXZ=?method@BfmeRva64290@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?getObjectDrawInterface@W3DModelDraw@@UAEPAVObjectDrawInterface@@XZ=?apply@Rva0075BF30Forwarder@@QAEXPAX@Z")
-#pragma comment(linker, "/alternatename:?getProjectileLaunchOffset@W3DModelDraw@@UBE_NABV?$BitFlags@$0HF@@@W4WeaponSlotType@@HPAVMatrix3D@@W4WhichTurretType@@PAUCoord3D@@4@Z=?getProjectileLaunchOffset@Rva00775470ModelDraw@@UBE_NABV?$BitFlags@$0HF@@@W4WeaponSlotType@@HPAVMatrix3D@@W4WhichTurretType@@PAUCoord3D@@4@Z")

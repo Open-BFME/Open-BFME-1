@@ -1812,4 +1812,3 @@ GameWindowEditData *GameWindow::winGetEditData( void )
 }  // end winGetEditData
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?winSetLayout@GameWindow@@QAEXPAVWindowLayout@@@Z=?winSetLayout@GameWindow@@QAEHPAVWindowLayout@@@Z")

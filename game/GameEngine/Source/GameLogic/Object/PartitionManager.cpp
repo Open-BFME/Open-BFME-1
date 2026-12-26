@@ -5702,5 +5702,3 @@ SightingInfo::~SightingInfo()
 }  // end loadPostProcess
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?setMajorRadius@GeometryInfo@@QAEXM@Z=?bfmeGoCJF@BfmeThingCJF@@QAEXPAX@Z")
-#pragma comment(linker, "/alternatename:?setMinorRadius@GeometryInfo@@QAEXM@Z=?bfmeGoCJG@BfmeThingCJG@@QAEXPAX@Z")

@@ -6189,5 +6189,3 @@ template<> const char *BitFlags<116>::s_bitNameList[] =
 };
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?getAttackPriorityName@TeamPrototype@@QBE?AVAsciiString@@XZ=?copyStringAt270@Rva001C42B0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")
-#pragma comment(linker, "/alternatename:?setWeaponSetFlag@Object@@QAEXW4WeaponSetType@@@Z=?handle@Gen001C9A10@@QAEXH@Z")

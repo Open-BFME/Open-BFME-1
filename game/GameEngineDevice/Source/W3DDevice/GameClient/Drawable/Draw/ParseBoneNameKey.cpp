@@ -45,7 +45,6 @@ public:
 
 // Other sources call AsciiString::isNone by name; retail runs the StringBase
 // body at 0x008881A0.
-#pragma comment(linker, "/alternatename:?isNone@AsciiString@@QBE_NXZ=?isNone@?$StringBase@D@@QBE_NXZ")
 
 class AsciiString : private StringBase<char>
 {

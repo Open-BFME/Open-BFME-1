@@ -242,6 +242,3 @@ void W3DRadarResetSurface::clear(bool white)
 	}
 	BFME_Surface_ErrorCode(m_surface->UnlockRect());
 }
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?d_008fc4f0@@YAXXZ=?Rva008FC4F0_PixelSize@@YAIABUSurfaceDescription@SurfaceClass@@@Z")

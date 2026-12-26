@@ -601,5 +601,3 @@ void forceBoneFXUpdateComputeNextLogicFXTime(ForceBoneFXUpdateComputeNextLogicFX
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?doParticleSystemAtBone@BoneFXUpdate@@IAEXPBVParticleSystemTemplate@@PBUCoord3D@@@Z=?doParticleSystemAtBone@BoneFXUpdate@@QAEXPBVParticleSystemTemplate@@PBUCoord3D@@@Z")
-#pragma comment(linker, "/alternatename:?doOCLAtBone@BoneFXUpdate@@IAEXPBVObjectCreationList@@PBUCoord3D@@@Z=?bfmeDispatch@Gen_00288030@@QAEXPAVBfmeThing8030@@PAX@Z")

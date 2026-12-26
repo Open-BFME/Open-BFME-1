@@ -5125,7 +5125,3 @@ void *forceInGameUIPopupMessageDataPlacementDelete() { void (*f)(void *, PopupMe
 
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?registerWindowLayout@InGameUI@@QAEXPAVWindowLayout@@@Z=?bfmeSetJS@BfmeListJS@@QAEXPAX@Z")
-#pragma comment(linker, "/alternatename:?clearWorldAnimations@InGameUI@@IAEXXZ=?bfmeClear@Gen_0043F5D0@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?unregisterWindowLayout@InGameUI@@QAEXPAVWindowLayout@@@Z=?bfmeEraseKey@Bfme5KeyListB@@QAEXPAX@Z")
-#pragma comment(linker, "/alternatename:?clearFloatingText@InGameUI@@IAEXXZ=?bfmeClearVOK@BfmeOwnerVOK@@QAEXXZ")

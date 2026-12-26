@@ -1555,4 +1555,3 @@ template const ArmorTemplateSet* SparseMatchFinder<ArmorTemplateSet, ArmorSetFla
 template const WeaponTemplateSet*& std::map<const WeaponSetFlags, const WeaponTemplateSet*, SparseMatchFinder<WeaponTemplateSet, WeaponSetFlags>::MapHelper>::operator[](const WeaponSetFlags&);
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?canPossiblyHaveAnyWeapon@ThingTemplate@@QBE_NXZ=?bfmeAny@Gen_0013E340@@QAEEXZ")

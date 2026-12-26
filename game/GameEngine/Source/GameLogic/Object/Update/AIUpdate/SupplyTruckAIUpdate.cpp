@@ -1079,5 +1079,3 @@ TheInGameUI->DEBUG_addFloatingText(tmp, owner->getPosition(), GameMakeColor(255,
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?ownerIdle@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z=?bfmeAskEE@@YAEPAUBfmeThingEE@@@Z")
-#pragma comment(linker, "/alternatename:?ownerAvailableForSupplying@SupplyTruckStateMachine@@SA_NPAVState@@PAX@Z=?bfmeReadyA956@@YADPAUBfmeState956@@PAX@Z")

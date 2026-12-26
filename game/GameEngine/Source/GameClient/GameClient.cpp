@@ -1280,4 +1280,3 @@ void GameClient::crc( Xfer *xfer )
 }  // end crc
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?update@GameClient@@UAEXXZ=?update@ClientUpdate004329D0@@QAEXXZ")

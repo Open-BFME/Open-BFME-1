@@ -839,6 +839,3 @@ bool Rva009EDF50Owner::m009EDF50(int id)
 }
 
 // Retail bodies of the names above, matched under another name.
-#pragma comment(linker, "/alternatename:?resetToDefaultState@StateMachine@@UAE?AW4StateReturnType@@XZ=?bfmeStopJR@BfmeThingJR@@QAEHXZ")
-#pragma comment(linker, "/alternatename:?setGoalObject@StateMachine@@QAEXPBVObject@@@Z=?setValue@Rva001705A0Owner@@QAEXH@Z")
-#pragma comment(linker, "/alternatename:?setState@StateMachine@@UAE?AW4StateReturnType@@I@Z=?setState@StateMachine@@QAEPAXPAX@Z")
