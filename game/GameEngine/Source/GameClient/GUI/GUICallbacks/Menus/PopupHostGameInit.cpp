@@ -134,7 +134,7 @@ extern GameWindow* checkBoxAllowObservers;
 extern NameKeyType textEntryGameDescriptionID;
 extern GameWindow* textEntryGameDescription;
 extern "C" GameWindow* __identifier("?textEntryGameDescription@@3PAVGameWindow@@A") = 0;
-extern NameKeyType buttonCancelID;
+NameKeyType buttonCancelID = (NameKeyType)0;	// 0x012F3F00
 extern GameWindow* buttonCancel;
 extern "C" GameWindow* __identifier("?buttonCancel@@3PAVGameWindow@@A") = 0;
 extern NameKeyType textEntryLadderPasswordID;

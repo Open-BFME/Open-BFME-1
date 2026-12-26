@@ -4,7 +4,7 @@
 // Evidence: targets/game/reverse/identity_evidence/008d2130-round57-native-lifetime.md
 // cl: /O2 /Ob2 /DNDEBUG /MD /EHsc
 extern void *(*Rva008C5D70Alloc)(unsigned int);
-extern "C" void (*TheBfmeFree)(void *, unsigned int);
+extern void (*TheBfmeFree)(void *, unsigned int);
 class BfmeThingBE {
 public:
  BfmeThingBE();
@@ -14,12 +14,21 @@ public:
 };
 // Retail unwind state 0 pushes 16 and the allocation, then calls the 0x008976D0 thunk.
 struct Gen_uws16_008976d0 { static void operator delete(void *,unsigned); };
+// The sized delete at 0x008976D0 is the import jump that imports_000.cpp owns.
+#pragma comment(linker, "/alternatename:??3Gen_uws16_008976d0@@SAXPAXI@Z=?ji_008976d0@@YAXXZ")
 class Rva0089C860State : public Gen_uws16_008976d0 {
 public:
- Rva0089C860State(int value) { initialize(value); }
  Rva0089C860State *initialize(int);
  static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
  int m_value,m_first,m_second,m_third;
+};
+// Retail calls initialize() from an inlined constructor. That wrapper gets a name
+// of its own, so that its copy does not claim ??0Rva0089C860State (0x0089C860).
+// ??0Rva0089C860StateNew@@QAE@H@Z absent-from-retail
+class Rva0089C860StateNew : public Rva0089C860State
+{
+public:
+	Rva0089C860StateNew(int value) { initialize(value); }
 };
 class Gen_008bd690 { public:int m(); };
 class Gen_008bd6a0 { public:void m(int); };
@@ -68,7 +77,7 @@ void BfmeThingCBC::bfmeStepCBC(int count) {
  } else {
   int old=((Gen_008bd690 *)&counter->m_24)->m();
   BfmeThingBE *replacement=new BfmeThingBE;
-  Rva0089C860State *temporary=new Rva0089C860State(8);
+  Rva0089C860State *temporary=new Rva0089C860StateNew(8);
   ((Gen_008bd6a0 *)&counter->m_24)->m((int)replacement);
   Rva0089C860State *previous=counter->m_10;
   counter->m_10=temporary;

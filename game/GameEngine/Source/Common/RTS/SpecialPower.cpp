@@ -168,57 +168,15 @@ const char* SpecialPowerMaskType::s_bitNameList[] =
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/RTS/SpecialPowerStoreParseSpecialPowerDefinitionThunk.cpp
-// ?parseSpecialPowerDefinition@SpecialPowerStore@@ present-unmatched
-void SpecialPowerStore::parseSpecialPowerDefinition( INI *ini )
+// SpecialPowerStore::parseSpecialPowerDefinition: retail body 0x000EBE90 is matched in
+// SpecialPowerStoreParseSpecialPowerDefinition.cpp; the Zero Hour body here was a second
+// strong definition.
+
+// ?forceSpecialPowerTemplateHelpers@@YAXAAV?$vector@PAVSpecialPowerTemplate@@V?$allocator@PAVSpecialPowerTemplate@@@_STL@@@_STL@@@Z absent-from-retail
+// Keeps the inline pool delete (0x007EFFF0) and the vector insertion helpers emitted here.
+void forceSpecialPowerTemplateHelpers( std::vector<SpecialPowerTemplate *> &templates )
 {
-	// read the name
-	AsciiString name = ini->getNextToken();	
-
-	SpecialPowerTemplate* specialPower = TheSpecialPowerStore->findSpecialPowerTemplatePrivate( name );
-
-	if ( ini->getLoadType() == INI_LOAD_CREATE_OVERRIDES )
-	{
-		if (specialPower)
-		{
-			SpecialPowerTemplate* child = (SpecialPowerTemplate*)specialPower->friend_getFinalOverride();
-			specialPower = newInstance(SpecialPowerTemplate);
-			*specialPower = *child;
-			child->setNextOverride(specialPower);
-			specialPower->markAsOverride();
-			//TheSpecialPowerStore->m_specialPowerTemplates.push_back(specialPower); // nope, do NOT do this
-		}
-		else
-		{
-			specialPower = newInstance(SpecialPowerTemplate);
-			const SpecialPowerTemplate *defaultTemplate = TheSpecialPowerStore->findSpecialPowerTemplate( "DefaultSpecialPower" );
-			if( defaultTemplate )
-				*specialPower = *defaultTemplate;
-			specialPower->friend_setNameAndID(name, ++TheSpecialPowerStore->m_nextSpecialPowerID);
-			specialPower->markAsOverride();
-			TheSpecialPowerStore->m_specialPowerTemplates.push_back(specialPower);
-		}
-	}
-	else
-	{
-		if (specialPower)
-		{
-			throw INI_INVALID_DATA;
-		}
-		else
-		{
-			specialPower = newInstance(SpecialPowerTemplate);
-			const SpecialPowerTemplate *defaultTemplate = TheSpecialPowerStore->findSpecialPowerTemplate( "DefaultSpecialPower" );
-			if( defaultTemplate )
-				*specialPower = *defaultTemplate;
-			specialPower->friend_setNameAndID(name, ++TheSpecialPowerStore->m_nextSpecialPowerID);
-			TheSpecialPowerStore->m_specialPowerTemplates.push_back(specialPower);
-		}
-	}
-
-	// parse the ini definition
-	if (specialPower)
-		ini->initFromINI( specialPower, specialPower->getFieldParse() );
+	templates.push_back( newInstance(SpecialPowerTemplate) );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -245,23 +203,8 @@ void SpecialPowerStore::parseSpecialPowerDefinition( INI *ini )
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/SpecialPowerTemplateCtorThunk.cpp
-// ??0SpecialPowerTemplate@@ present-unmatched
-SpecialPowerTemplate::SpecialPowerTemplate()
-{
-	m_id = 0;
-	m_type = SPECIAL_INVALID;
-	m_reloadTime = 0;
-	m_requiredScience = SCIENCE_INVALID;
-	m_publicTimer = FALSE;
-	m_detectionTime = DEFAULT_DEFECTION_DETECTION_PROTECTION_TIME_LIMIT;
-	m_sharedNSync = FALSE;
-	m_viewObjectDuration = 0;
-	m_viewObjectRange = 0;
-	m_radiusCursorRadius = 0;
-	m_shortcutPower = FALSE;
-
-}  // end SpecialPowerTemplate
+// SpecialPowerTemplate::SpecialPowerTemplate: retail body 0x000EB4F0 is matched in
+// SpecialPowerTemplateCtorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

@@ -1,4 +1,6 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc
+// Retail 0x0091F2F0 is the DX8VertexBufferClass constructor (dx8vertexbuffer.cpp).
+#pragma comment(linker, "/alternatename:??0BfmeDX8VertexBuffer@@QAE@IGW4UsageType@0@I@Z=??0DX8VertexBufferClass@@QAE@IGW4UsageType@0@I@Z")
 #include "../../../../Libraries/Source/WWVegas/WW3D2/texturefilter.h"
 // BFME retail 0x00708030: RoadType::loadTexture.
 
@@ -140,7 +142,7 @@ extern GlobalData *TheWritableGlobalData;
 
 #define BFME_GLOBAL_DATA TheWritableGlobalData
 
-extern Bool g_Va012F9C31;
+Bool g_Va012F9C31 = 0;	// 0x012F9C31
 
 #define BFME_ROAD_DYNAMIC g_Va012F9C31
 

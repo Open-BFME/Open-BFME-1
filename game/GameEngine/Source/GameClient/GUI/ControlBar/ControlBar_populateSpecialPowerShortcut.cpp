@@ -60,11 +60,12 @@ template <typename T> class StringBase
 {
 	friend class AsciiString;
 
-protected:
+private:
 	StringBase() : m_data(0) {}
 	StringBase(const T *text);
 	StringBase(const StringBase<T> &other);
-	~StringBase();
+	~StringBase() { releaseBuffer(); }
+	void releaseBuffer();	// 0x00887940
 
 	AsciiStringData *m_data;
 };
@@ -326,3 +327,6 @@ void ControlBar::populateSpecialPowerShortcut(Player *player)
 	}
 	updateSpecialPowerShortcut();
 }
+
+// 0x00015DA7 (ILT, body 0x0049EDE0): the matched body is declared public.
+#pragma comment(linker, "/alternatename:?setControlCommand@ControlBar@@AAEXPAVGameWindow@@PBVCommandButton@@@Z=?setControlCommand@ControlBar@@QAEXPAVGameWindow@@PBVCommandButton@@@Z")

@@ -114,10 +114,11 @@ struct Gen_uws16_008976d0
 	static void operator delete(void *object, unsigned int bytes);
 };
 
+// The sized delete at 0x008976D0 is the import jump that imports_000.cpp owns.
+#pragma comment(linker, "/alternatename:??3Gen_uws16_008976d0@@SAXPAXI@Z=?ji_008976d0@@YAXXZ")
 class Rva0089C860State : public Gen_uws16_008976d0
 {
 public:
-	Rva0089C860State(int value) { initialize(value); }
 	Rva0089C860State *initialize(int value);
 	~Rva0089C860State();
 	static void *operator new(unsigned int bytes)
@@ -128,6 +129,16 @@ public:
 	int m_flags;
 	BfmeStateNode *m_node;
 	int m_tail;
+};
+// Retail calls initialize() from an inlined constructor. That wrapper gets a name
+// of its own, so that its copy does not claim ??0Rva0089C860State (0x0089C860).
+// ??0Rva0089C860StateNew@@QAE@H@Z absent-from-retail
+class Rva0089C860StateNew : public Gen_uws16_008976d0
+{
+public:
+	Rva0089C860StateNew(int value) { reinterpret_cast<Rva0089C860State *>(this)->initialize(value); }
+	static void *operator new(unsigned int bytes) { return Rva008C5D70Alloc(bytes); }
+	int m_words[4];
 };
 
 struct BfmeKey1279;
@@ -223,7 +234,7 @@ AptValue *rva00899800(void *, int argc)
 	AptValue *under = Rva008AE770TheStack.m_rva01338750[Rva008AE770TheStack.count - 2];
 	if (table == 0)
 	{
-		g_Rva01337A28Index = new Rva0089C860State(8);
+		g_Rva01337A28Index = (Rva0089C860State *)new Rva0089C860StateNew(8);
 		bfmeAppend((int)g_Rva01337A28Index, (int)&Rva00898D20Get,
 			(int)&Rva00898D40At);
 		table = (Rva0089C860State *)g_Rva01337A28Index;

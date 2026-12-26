@@ -20,7 +20,9 @@ Coord2DBase &Coord2DBase::operator=(const Coord2DBase &that)
     return *this;
 }
 
-Coord2D::Coord2D(const Coord2D &that)
+// Select-any COMDAT for the same reason: LivingWorldEyeTowerDoXfer.cpp needs its
+// inline copy, which compiles to the retail bytes at 0x0005BD70.
+inline __declspec(noinline) Coord2D::Coord2D(const Coord2D &that)
 {
     x = that.x;
     y = that.y;
@@ -186,7 +188,7 @@ static const float length_estimate_factor = 0.25f;
 inline __declspec(noinline) void Coord2D::normalize()
 {
     float len = (float)sqrt(x * x + y * y);
-    if (len != zero_value) {
+    if (len != g_rva01075350) {
         float scale = one / len;
         x *= scale;
         y *= scale;
@@ -371,4 +373,10 @@ inline void *operator new(unsigned int, void *memory, ForceCoord2DCoord2DTag *)
 void forceCoord2DCoord2D(void *memory, float x, float y)
 {
 	new (memory, (ForceCoord2DCoord2DTag *)0) Coord2D(x, y);
+}
+
+// ?forceCoord2DCopy@@YAXPAXABVCoord2D@@@Z absent-from-retail
+void forceCoord2DCopy(void *memory, const Coord2D &that)
+{
+	new (memory, (ForceCoord2DCoord2DTag *)0) Coord2D(that);
 }

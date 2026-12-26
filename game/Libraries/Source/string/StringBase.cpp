@@ -63,6 +63,8 @@ struct Rva0005DC70Flags
 {
     bool noCase;
 };
+// Retail calls ILT 0x0000A8D5, which jumps to 0x0005DC70.
+#pragma comment(linker, "/alternatename:?Rva0005DC70CompareWideLengths@@YAHPBGH0HURva0005DC70Flags@@@Z=?j_0000a8d5@@YAXXZ")
 int __cdecl Rva0005DC70CompareWideLengths(const wchar_t *a, int aLen, const wchar_t *b, int bLen, Rva0005DC70Flags flags);
 
 
@@ -861,9 +863,17 @@ bool operator!=(const StringBase<char> &left, const char *right)
     return left.compare(right) != 0;
 }
 
-bool operator==(const StringBase<char> &left, const char *right)
+// COMDAT, because the Apt and menu files emit equal copies of 0x000AA230.
+inline __declspec(noinline) bool operator==(const StringBase<char> &left, const char *right)
 {
     return left.compare(right) == 0;
+}
+
+// The call below keeps the COMDAT in this object.
+// ?forceStringBaseEqualsLiteral@@YA_NABV?$StringBase@D@@PBD@Z absent-from-retail
+bool forceStringBaseEqualsLiteral(const StringBase<char> &left, const char *right)
+{
+    return left == right;
 }
 
 bool operator==(const StringBase<char> &left, const StringBase<char> &right)

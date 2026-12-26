@@ -5183,7 +5183,7 @@ void AIUpdateInterface::resetNextMoodCheckTime()
 
 //----------------------------------------------------------------------------------------------
 // ?setNextMoodCheckTime@AIUpdateInterface@@ present-unmatched
-void AIUpdateInterface::setNextMoodCheckTime( UnsignedInt frame )
+inline void AIUpdateInterface::setNextMoodCheckTime( UnsignedInt frame )
 {
 	m_nextMoodCheckTime = frame;
 	m_randomlyOffsetMoodCheck = false;
@@ -5192,7 +5192,7 @@ void AIUpdateInterface::setNextMoodCheckTime( UnsignedInt frame )
 
 
 // ?canAutoAcquireWhileStealthed@AIUpdateInterface@@ present-unmatched
-Bool AIUpdateInterface::canAutoAcquireWhileStealthed() const 
+inline Bool AIUpdateInterface::canAutoAcquireWhileStealthed() const 
 { 
   if ( getObject() && getObject()->getStealth() && getObject()->getStealth()->isGrantedBySpecialPower() )
     return TRUE;

@@ -27,7 +27,9 @@ Coord3D::Coord3D(const Coord2D &that)
     z = 0.0f;
 }
 
-Coord3D::Coord3D(const Coord3DBase &that)
+// The inline __declspec(noinline) members of this file have pick-any copies
+// with the same bytes in the files that see them as header inlines.
+inline __declspec(noinline) Coord3D::Coord3D(const Coord3DBase &that)
 {
     x = that.x;
     y = that.y;
@@ -75,7 +77,7 @@ float Coord3D::operator*(const Coord2D &that) const
     return x * that.x + y * that.y;
 }
 
-Coord3D &Coord3D::operator*=(float scale)
+inline __declspec(noinline) Coord3D &Coord3D::operator*=(float scale)
 {
     x *= scale;
     y *= scale;
@@ -174,14 +176,14 @@ float Coord3D::Normalize2D()
     return len;
 }
 
-float Coord3D::GetLengthEstimate2D() const
+inline __declspec(noinline) float Coord3D::GetLengthEstimate2D() const
 {
     float ax = fabs(x);
     float ay = fabs(y);
     if (ax > ay) {
-        return ax + length_estimate_factor * ay;
+        return ax + 0.25f * ay;
     }
-    return ay + length_estimate_factor * ax;
+    return ay + 0.25f * ax;
 }
 
 static __forceinline float estimateLength2D(float a, float b)
@@ -202,7 +204,7 @@ static __forceinline float estimateLength3D(const Coord3D &coord)
     return az + length_estimate_factor * estimateLength2D(ax, ay);
 }
 
-float Coord3D::GetLengthEstimate() const
+inline __declspec(noinline) float Coord3D::GetLengthEstimate() const
 {
     return estimateLength3D(*this);
 }
@@ -313,12 +315,15 @@ Coord3D &Coord3D::SetZAxis()
     return *this;
 }
 
-void Coord3D::set(float x, float y, float z)
+// inline: the files that see the header's in-class set() emit the same 23
+// bytes as a pick-any copy, and a strong definition here would collide.
+inline __declspec(noinline) void Coord3D::set(float x, float y, float z)
 {
     this->x = x;
     this->y = y;
     this->z = z;
 }
+
 
 void Coord3D::set(const Coord3DBase *that)
 {
@@ -327,7 +332,7 @@ void Coord3D::set(const Coord3DBase *that)
     z = that->z;
 }
 
-void Coord3D::sub(const Coord3DBase *that)
+inline __declspec(noinline) void Coord3D::sub(const Coord3DBase *that)
 {
     x -= that->x;
     y -= that->y;
@@ -397,4 +402,41 @@ Debug &operator<<(Debug &debug, const Coord3D &coord)
 {
     debug << "(" << coord.x << ", " << coord.y << ", " << coord.z << ")";
     return debug;
+}
+
+// These emit the pick-any copies above that nothing else in this file needs.
+// ?forceCoord3DSetXYZ@@YAPAXXZ absent-from-retail
+void *forceCoord3DSetXYZ()
+{
+    void (Coord3D::*function)(float, float, float) = &Coord3D::set;
+    return *(void **)&function;
+}
+// ?forceCoord3DSub@@YAPAXXZ absent-from-retail
+void *forceCoord3DSub()
+{
+    void (Coord3D::*function)(const Coord3DBase *) = &Coord3D::sub;
+    return *(void **)&function;
+}
+// ?forceCoord3DScale@@YAPAXXZ absent-from-retail
+void *forceCoord3DScale()
+{
+    Coord3D &(Coord3D::*function)(float) = &Coord3D::operator*=;
+    return *(void **)&function;
+}
+// ?forceCoord3DLengthEstimate@@YAPAXXZ absent-from-retail
+void *forceCoord3DLengthEstimate()
+{
+    float (Coord3D::*function)() const = &Coord3D::GetLengthEstimate;
+    return *(void **)&function;
+}
+// ?forceCoord3DLengthEstimate2D@@YAPAXXZ absent-from-retail
+void *forceCoord3DLengthEstimate2D()
+{
+    float (Coord3D::*function)() const = &Coord3D::GetLengthEstimate2D;
+    return *(void **)&function;
+}
+// ?forceCoord3DFromBase@@YAXPAUCoord3D@@ABUCoord3DBase@@@Z absent-from-retail
+void forceCoord3DFromBase(Coord3D *out, const Coord3DBase &that)
+{
+    *out = Coord3D(that);
 }

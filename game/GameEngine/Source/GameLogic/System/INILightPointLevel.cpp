@@ -40,6 +40,10 @@
 // to the base. Declared as a base pointer, the assignment on the map.ini path
 // costs a null check and a 4-byte adjustment that retail does not have.
 
+// Vtable slot 0 holds the ILT entry 0x000110A9 (body 0x0039C130).
+#pragma comment(linker, "/alternatename:?bfmeSlot00@LightPointLevel@@UAEXXZ=?j_000110a9@@YAXXZ")
+// Retail calls the ILT entry 0x00028AF6 (body 0x0039C1A0).
+#pragma comment(linker, "/alternatename:?find@LightPointSystem@@QBEPAVLightPointLevel@@PAXPAVAsciiString@@@Z=?j_00028af6@@YAXXZ")
 #include "Common/INIException.h"
 
 struct FieldParse;

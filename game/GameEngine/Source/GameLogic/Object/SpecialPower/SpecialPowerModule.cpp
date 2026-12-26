@@ -284,44 +284,8 @@ Bool SpecialPowerModule::initiateIntentToDoSpecialPower( const Object *targetObj
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// Matched via game/masm_dumps/SpecialPowerModule_createViewObject.asm @ 0x00269130 (422B)
-void SpecialPowerModule::createViewObject( const Coord3D *location )
-{
-	const SpecialPowerModuleData *modData = getSpecialPowerModuleData();
-	const SpecialPowerTemplate *powerTemplate = modData->m_specialPowerTemplate;
-
-	if( modData == NULL  ||  powerTemplate == NULL )
-		return;
-
-	Real visionRange = powerTemplate->getViewObjectRange();
-	UnsignedInt visionDuration = powerTemplate->getViewObjectDuration();
-
-	if( visionRange == 0 || visionDuration == 0 )
-		return; // We don't want a view object at all.
-
-	AsciiString objectName = TheGlobalData->m_specialPowerViewObjectName;
-	if( objectName.StringBase<char>::isEmpty() )
-		return;
-
-	const ThingTemplate *viewObjectTemplate = TheThingFactory->findTemplate( objectName );
-	if( viewObjectTemplate == NULL )
-		return;
-
-	Object *viewObject = TheThingFactory->newObject( viewObjectTemplate, getObject()->getControllingPlayer()->getDefaultTeam() );
-
-	if( viewObject == NULL )
-		return;
-
-	viewObject->setPosition( location );
-	viewObject->setShroudClearingRange( visionRange );
-
-	static NameKeyType key_DeletionUpdate = NAMEKEY("DeletionUpdate");
-	DeletionUpdate* dup = (DeletionUpdate*)viewObject->findUpdateModule(key_DeletionUpdate);
-	if( dup )
-	{
-		dup->setLifetimeRange( visionDuration, visionDuration );
-	}	
-}
+// ?createViewObject@SpecialPowerModule@@IAEXPBUCoord3D@@@Z: retail body 0x00269130 lives in
+// SpecialPowerModule_createViewObject.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

@@ -646,7 +646,8 @@ Int WaterTracksObj::render(DX8VertexBufferClass	*vertexBuffer, Int batchStart)
 	to the free store once all tracks have faded out.
 */
 //=============================================================================
-WaterTracksObj *WaterTracksRenderSystem::bindTrack(waveType type)
+// Select-any: W3DWaterTracksTestUpdate.cpp keeps an equal copy for its callers.
+inline __declspec(noinline) WaterTracksObj *WaterTracksRenderSystem::bindTrack(waveType type)
 {
 	WaterTracksObj *mod,*nextmod,*prevmod;
 

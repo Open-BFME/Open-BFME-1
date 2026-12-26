@@ -112,6 +112,8 @@ public:
 // ?g_guardTargetTypeThrowInfo@@3HA. A throw expression would mint the compiler's
 // private name for it, so the exception is built in eight bytes of stack
 // storage and thrown through the recorded name.
+// The entry 0x009F6D00 is defined as ji_009f6d00.
+#pragma comment(linker, "/alternatename:?_CxxThrowException@@YGXPAX0@Z=?ji_009f6d00@@YAXXZ")
 extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
 extern int g_guardTargetTypeThrowInfo;
 struct XferErrorStorage { char *text; int tag; };
@@ -409,3 +411,10 @@ void WaterRenderObjClass::replaceSkyboxTexture(
 		}
 	}
 }
+
+// Retail reaches these callees at the addresses below, where the matched bodies
+// carry the names on the right.
+// 0x007A0960
+#pragma comment(linker, "/alternatename:?clampSkyboxSubobject@WaterRenderObjClass@@QAEXPAVBfmeSkyBoxRenderObjClass@@@Z=?clamp007A0960@WaterRenderObjClass@@QAEXPAVRenderObjClass@@@Z")
+// 0x007A1330
+#pragma comment(linker, "/alternatename:?updateMapOverrides@WaterRenderObjClass@@AAEXXZ=?bfmeClearVOL@BfmeOwnerVOL@@QAEXXZ")

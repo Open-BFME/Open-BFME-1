@@ -93044,3 +93044,5 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ??_ELivingWorldLogic@@W7AEPAXI@Z,0x003C31C0,LivingWorldLogic Snapshot vtable 0x010EDBC8 slot 0 via ILT 0x00035247; adjustor subtracts 8 and jumps to the scalar deleting destructor; ilt_oracle CONFIRMED exact p 9.13e-04
 ?LoadPostProcess@LivingWorldLogic@@UAEXXZ,0x003BFC20,LivingWorldLogic Snapshot vtable 0x010EDBC8 slot 1 via ILT 0x0003478E; public override; ilt_oracle CONFIRMED exact p 4.57e-04 and CONTRADICTS protected access
 ??_EGameClient@@UAEPAXI@Z,0x00432750,weak alias of the scalar deleting dtor at this address; target of the adjustor thunk at 0x004318F0 through ILT 0x000090B6; ilt_oracle CONFIRMED ??_GGameClient@@UAEPAXI@Z here
+?bfmeSlot0@BfmeLivingWorldCampaignBase@@UAEXXZ,0x0003E04F,ILT to 0x003AB430; slot 0 of the LivingWorldCampaign vtable at VA 0x010EC788
+?bfmeSlot00@LightPointLevel@@UAEXXZ,0x000110A9,ILT to 0x0039C130

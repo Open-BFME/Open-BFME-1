@@ -17,12 +17,21 @@ public:
 };
 // Shared address-based sized-delete view, also used by matched 00899800.
 struct Gen_uws16_008976d0 { static void operator delete(void *, unsigned); };
+// The sized delete at 0x008976D0 is the import jump that imports_000.cpp owns.
+#pragma comment(linker, "/alternatename:??3Gen_uws16_008976d0@@SAXPAXI@Z=?ji_008976d0@@YAXXZ")
 class Rva0089C860State : public Gen_uws16_008976d0 {
 public:
-    Rva0089C860State(int n) { initialize(n); }
     Rva0089C860State *initialize(int n);
     static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
     int m_00, m_04, m_08, m_0c;
+};
+// Retail calls initialize() from an inlined constructor. That wrapper gets a name
+// of its own, so that its copy does not claim ??0Rva0089C860State (0x0089C860).
+// ??0Rva0089C860StateNew@@QAE@H@Z absent-from-retail
+class Rva0089C860StateNew : public Rva0089C860State
+{
+public:
+	Rva0089C860StateNew(int value) { initialize(value); }
 };
 struct Rva008D32B0Value {
     void *m_00;
@@ -93,7 +102,7 @@ public:
 };
 #define RVA_RELOCATE(lvalue) if (lvalue) (unsigned &)(lvalue) += base
 void Rva008D32B0::relocate(unsigned base, int arg2, void *arg3) {
-    m_state = new Rva0089C860State(2);
+    m_state = new Rva0089C860StateNew(2);
     RVA_RELOCATE(m_rows);
     for (int i = 0; i < m_count; ++i) {
         RVA_RELOCATE(m_rows[i].m_commands);

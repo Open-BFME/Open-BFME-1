@@ -117,6 +117,8 @@ public:
 	virtual Gen_008992C0 *slot18();
 };
 
+// 0x0089C860 is the one body of this constructor; its row names it initialize().
+#pragma comment(linker, "/alternatename:??0Rva0089C860State@@QAE@H@Z=?initialize@Rva0089C860State@@QAEPAV1@H@Z")
 class Rva0089C860State
 {
 public:

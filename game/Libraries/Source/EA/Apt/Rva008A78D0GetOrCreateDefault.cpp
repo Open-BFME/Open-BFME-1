@@ -38,6 +38,8 @@ extern "C" int __cdecl strcmp(const char *a, const char *b);
 
 extern Rva00899FC0 *g_rva01337abc;
 extern void d_008a62a0();
+// d_008a62a0 is retail 0x008A62A0, matched as aptCallbackString008A62A0.
+#pragma comment(linker, "/alternatename:?d_008a62a0@@YAXXZ=?aptCallbackString008A62A0@@YAPAVRva008A9B00@@PAVKeyValuePairs00898D80@@H@Z")
 
 struct Rva00891B80Block
 {

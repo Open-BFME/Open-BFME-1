@@ -133,22 +133,22 @@ struct Rva00263CA0RootFilter
 	PartitionFilter * volatile m_next;
 };
 
-struct Rva00263CA0Entry
+struct BfmeIterEntry
 {
 	Object *object;
 	UnsignedInt unknown04;
 };
 
-struct Rva00263CA0ResultData
+struct BfmeObjectIterator
 {
-	std::vector<Rva00263CA0Entry> entries;
-	Rva00263CA0Entry *current;
+	std::vector<BfmeIterEntry> entries;
+	BfmeIterEntry *current;
 	Int references;
 };
 
 struct BfmeWideResult
 {
-	Rva00263CA0ResultData *value;
+	BfmeObjectIterator *value;
 
 	BfmeWideResult(const BfmeWideResult &other)
 		: value(other.value)
@@ -179,6 +179,8 @@ public:
 
 class PartitionManager;
 extern PartitionManager *ThePartitionManager;
+// The dispatch call target is ILT 0x00002A59 (body 0x001D67C0).
+#pragma comment(linker, "/alternatename:?dispatch@ObjectCreationList@@QAEXPBVObject@@0HH@Z=?j_00002a59@@YAXXZ")
 
 
 struct PlayerHealSpecialPowerModuleData
@@ -256,6 +258,8 @@ class Rva00268CB0
 {
 public:
 	void invoke(Object *target);
+	// The call target is ILT 0x00046C13 (body 0x00268CB0, aboutToDoSpecialPower).
+	#pragma comment(linker, "/alternatename:?invoke@Rva00268CB0@@QAEXPAVObject@@@Z=?j_00046c13@@YAXXZ")
 };
 
 #pragma comment(linker, "/alternatename:?getControllingPlayer@Object@@QBEPAVPlayer@@XZ=?j_00020824@@YAXXZ")

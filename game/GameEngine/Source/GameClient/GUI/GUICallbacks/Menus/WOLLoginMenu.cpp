@@ -32,6 +32,9 @@
 ///////////////////////////////////////////////////////////////////////////////////////
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+// The Zero Hour header gives GameSpyGroupRoom an implicit destructor and an inline constructor;
+// both copies differ from retail (0x004F9850 and 0x004FF9B0). Declare them only.
+#define GameSpyGroupRoom() ~GameSpyGroupRoom(); GameSpyGroupRoom(); void setEmpty_LocalView()
 #define __PLACEMENT_VEC_NEW_INLINE
 #include <map>
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
@@ -762,6 +765,8 @@ static void checkLogin( void )
 //-------------------------------------------------------------------------------------------------
 /** WOL Login Menu update method */
 //-------------------------------------------------------------------------------------------------
+// Retail 0x005001D0 is matched in WOLLoginMenuUpdate.cpp; this Zero Hour body keeps off its name.
+#define WOLLoginMenuUpdate WOLLoginMenuUpdate_LocalView
 void WOLLoginMenuUpdate( WindowLayout * layout, void *userData)
 {
 
@@ -858,6 +863,7 @@ void WOLLoginMenuUpdate( WindowLayout * layout, void *userData)
 	}
 
 }// WOLLoginMenuUpdate
+#undef WOLLoginMenuUpdate
 
 //-------------------------------------------------------------------------------------------------
 /** WOL Login Menu input callback */

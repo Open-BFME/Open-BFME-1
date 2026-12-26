@@ -33,6 +33,8 @@ struct EAStringData
 
 extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
 
+// File-local string base: its inline bodies differ from the engine's StringBase.
+#define StringBase StringBase_LocalView
 template <typename T> class StringBase
 {
 	protected:
@@ -110,7 +112,8 @@ inline EAStringC::EAStringC() : StringBase<char>()
 	++((EAStringData *)&g_rva012D5298Empty)->m_refCount;
 }
 
-void EAStringC::ChangeBuffer(unsigned int reserve, unsigned int offset,
+// Pick-any copy: Mid, Left and Suffix all carry this retail body (0x0089E570).
+inline __declspec(noinline) void EAStringC::ChangeBuffer(unsigned int reserve, unsigned int offset,
 	unsigned int copy, CBPushZero pushZero, unsigned int internalSize)
 {
 	EAStringData *oldData = m_data;

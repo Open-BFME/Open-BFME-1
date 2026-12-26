@@ -103,6 +103,13 @@ public:
 	BfmeMission *m_endOfStorage;				// +0x08
 };
 
+// Copy constructor 0x003B6950 and destructor 0x003A9860, through their ILT entries.
+#pragma comment(linker, "/alternatename:??0Rva003A9860@@QAE@ABV0@@Z=?j_00039fcc@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1Rva003A9860@@QAE@XZ=?j_00037a4c@@YAXXZ")
+
+// Slot 0 of the retail vtable at VA 0x010EC788 holds the ILT entry 0x0003E04F.
+#pragma comment(linker, "/alternatename:?bfmeSlot0@BfmeLivingWorldCampaignBase@@UAEXXZ=?j_0003e04f@@YAXXZ")
+
 class BfmeLivingWorldCampaignBase
 {
 public:

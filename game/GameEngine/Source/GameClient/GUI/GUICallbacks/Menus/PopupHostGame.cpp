@@ -153,7 +153,7 @@ NameKeyType textEntryGameNameID = NAMEKEY_INVALID;
 NameKeyType buttonCreateGameID = NAMEKEY_INVALID;
 static NameKeyType checkBoxAllowObserversID = NAMEKEY_INVALID;
 static NameKeyType textEntryGameDescriptionID = NAMEKEY_INVALID;
-static NameKeyType buttonCancelID = NAMEKEY_INVALID;
+extern NameKeyType buttonCancelID;	// defined in PopupHostGameInit.cpp
 static NameKeyType textEntryLadderPasswordID = NAMEKEY_INVALID;
 NameKeyType comboBoxLadderNameID = NAMEKEY_INVALID;
 static NameKeyType textEntryGamePasswordID = NAMEKEY_INVALID;
@@ -165,7 +165,7 @@ GameWindow *textEntryGameName = NULL;
 extern GameWindow *buttonCreateGame;
 GameWindow *checkBoxAllowObservers = NULL;
 extern GameWindow *textEntryGameDescription;
-static GameWindow *buttonCancel = NULL;
+extern GameWindow *buttonCancel;	// defined in PopupHostGameInit.cpp
 GameWindow *comboBoxLadderName = NULL;
 static GameWindow *textEntryLadderPassword = NULL;
 GameWindow *textEntryGamePassword = NULL;
@@ -329,6 +329,8 @@ void PopulateCustomLadderComboBox(void);
 //-------------------------------------------------------------------------------------------------
 /** Initialize the PopupHostGameInit menu */
 //-------------------------------------------------------------------------------------------------
+// Retail 0x004D68C0 is matched in PopupHostGameInit.cpp; this Zero Hour body keeps off its name.
+#define PopupHostGameInit PopupHostGameInit_LocalView
 void PopupHostGameInit( WindowLayout *layout, void *userData )
 {
 	parentPopupID = TheNameKeyGenerator->nameToKey(AsciiString("PopupHostGame.wnd:ParentHostPopUp"));
@@ -384,6 +386,7 @@ void PopupHostGameInit( WindowLayout *layout, void *userData )
 	TheWindowManager->winSetModal( parentPopup );
 
 }
+#undef PopupHostGameInit
 
 
 //-------------------------------------------------------------------------------------------------

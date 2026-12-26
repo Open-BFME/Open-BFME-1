@@ -88,6 +88,11 @@ __forceinline void _Construct<Rva003A5500Element, Rva003A5500Element>(Rva003A550
 		reinterpret_cast<const Open2Rec3A4420 &>(source));
 }
 
+// Retail 0x003A5500 is matched in RvaVectorInsertOverflow287.cpp.
+template <>
+void vector<Rva003A5500Element, allocator<Rva003A5500Element> >::_M_insert_overflow(
+	Rva003A5500Element *, const Rva003A5500Element &, const __false_type &, size_t, bool);
+
 template <typename T, typename Allocator>
 class public_vector : public vector<T, Allocator>
 {
@@ -229,3 +234,8 @@ void Rva003A5A10::xfer(Rva003A5A10XferView *xfer)
 
 	((Rva005A00B0AudioClient *)TheAudio)->takeItem148(xfer, &m_field24);
 }
+
+// Retail reaches these callees at the addresses below, where the matched bodies
+// carry the names on the right.
+// 0x003A4310
+#pragma comment(linker, "/alternatename:??1Open2Rec3A4420@@QAE@XZ=??1Gen003A4310@@QAE@XZ")
