@@ -29,3 +29,6 @@ void forceAIWaitStateDeletingDestructor()
 {
 	AIWaitState value;
 }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:??1AIBusyState@@MAE@XZ=??1State@@UAE@XZ")

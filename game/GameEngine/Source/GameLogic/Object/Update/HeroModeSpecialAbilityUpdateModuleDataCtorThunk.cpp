@@ -69,3 +69,6 @@ class __declspec(novtable) HeroModeSpecialAbilityUpdateModuleData;
 HeroModeSpecialAbilityUpdateModuleData::~HeroModeSpecialAbilityUpdateModuleData()
 {
 }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:?set@RetailLayoutString@@QAEXPBDH@Z=?set@?$StringBase@D@@QAEXPBDH@Z")

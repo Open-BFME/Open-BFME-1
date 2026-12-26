@@ -153,3 +153,6 @@ matched:
 		((BfmeItemRY *)obj)->bfmeDoRY((void *)condition, (void *)frames);
 	}
 }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:_bfmeGlobalTable12A6918=?Rva00EA6918ModelConditionNames@@3PAPBDA")

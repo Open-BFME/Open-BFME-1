@@ -88,3 +88,6 @@ void DispatchLiteral008C5840(void *, const char **cursor)
         g_bfmeTracker4310->rva00896AF0(&Rva8CD130String(""), Rva8CD130String(args[1]));
     }
 }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:?Callback01337858@@3P6AXPBD0@ZA=?g_bfmeSlot10VB@@3P6AXXZA")

@@ -46,3 +46,6 @@ struct Gen_0056b9e0 { unsigned short m(int a, int b); };
 unsigned short Gen_0056b9e0::m(int a, int b) { return (unsigned short)a; }
 struct Gen_0044f350 { void m(); };
 void Gen_0044f350::m() { *(unsigned *)((char *)this + 4) |= 16777216; }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:?g_01075954@@3MC=?g_01075954@@3MB")

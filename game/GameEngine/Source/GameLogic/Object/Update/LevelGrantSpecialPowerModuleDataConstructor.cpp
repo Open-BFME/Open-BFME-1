@@ -87,3 +87,6 @@ LevelGrantSpecialPowerModuleData::~LevelGrantSpecialPowerModuleData()
 {
     reinterpret_cast<AttributeHandleStandIn *>(&m_member.m_acceptanceFilter)->~AttributeHandleStandIn();
 }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:??0RS_Member@@QAE@XZ=??0Gen003A0410@@QAE@XZ")

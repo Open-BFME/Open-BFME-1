@@ -18,3 +18,6 @@ W3DAnimationInfo::~W3DAnimationInfo()
 {
 	((W3DAnimationInfoDestructorShim *)this)->destroy();
 }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:?destroy@W3DAnimationInfoDestructorShim@@QAEXXZ=?unlink@GenNode_006fa270@@QAEXXZ")

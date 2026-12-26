@@ -91,3 +91,6 @@ matched:
 	union { void (*fn)(); SetModelConditionForDuration call; } u = { j_00049d73 };
 	(unit->*u.call)(condition, frames, percent);
 }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:_bfmeGlobalTable12A6918=?Rva00EA6918ModelConditionNames@@3PAPBDA")

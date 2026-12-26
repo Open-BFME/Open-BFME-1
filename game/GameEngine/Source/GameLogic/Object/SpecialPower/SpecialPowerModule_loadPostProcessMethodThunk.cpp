@@ -72,3 +72,6 @@ void SpecialPowerModule::loadPostProcess(void)
 		}
 	}
 }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:?loadPostProcess@BehaviorModule@@MAEXXZ=?m@Gen_001ef410@@QAEXXZ")

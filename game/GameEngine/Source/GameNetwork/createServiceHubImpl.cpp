@@ -71,3 +71,6 @@ ServiceHubImpl *Rva007EB170(void *a, void *b, void *c, void *d, void *e, void *f
 	void *raw = Gen007F0130(0x2B0);
 	return raw ? new (raw) ServiceHubImpl(a, b, c, d, e, f) : 0;
 }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:?Rva007F0120@@YAXPAX0@Z=?Rva007F00B0@@YAXPAX0@Z")

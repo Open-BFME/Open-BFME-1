@@ -15,3 +15,6 @@ void forceHordeTransportContainDeletingDestructor()
 {
 	HordeTransportContain value;
 }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:??1HordeTransportContain@@UAE@XZ=??1TransportContain@@MAE@XZ")

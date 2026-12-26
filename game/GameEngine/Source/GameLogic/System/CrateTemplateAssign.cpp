@@ -87,3 +87,6 @@ CrateTemplate &CrateTemplate::operator=(const CrateTemplate &other)
 
 	return *this;
 }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:??4ScienceInfoBase@@QAEAAV0@ABV0@@Z=?m@Gen_00094900@@QAEPAXH@Z")

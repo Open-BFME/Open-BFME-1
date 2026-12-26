@@ -130,3 +130,6 @@ void rva008D16A0Dispatch(Rva008AE770Stack *state, Rva008D16A0Context *context) {
     }
     state->m_count-=2;
 }
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:?rva01337858Callback@@3P6AXPBD0@ZA=?g_bfmeSlot10VB@@3P6AXXZA")
