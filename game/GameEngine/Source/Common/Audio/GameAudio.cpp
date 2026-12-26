@@ -1,5 +1,7 @@
 // cl: /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /DNDEBUG /MD /EHsc /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // stlport
+// Thunk 0x0000762B is retail's spelling-independent route to PlayerList::getLocalPlayer.
+#pragma comment(linker, "/alternatename:?getLocalPlayer@Rva002EE330PlayerList@@QAEPAVRva00589320Player@@XZ=?j_0000762b@@YAXXZ")
 /*
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
@@ -87,7 +89,11 @@ public:
 #include "Common/GameEngine.h"
 #include "Common/GameMusic.h"
 #include "Common/GameSounds.h"
+// The Zero Hour layout gets a local name: retail's constructor 0x00694E60 and
+// destructor 0x006952F0 are matched from MiscAudio.cpp.
+#define MiscAudio MiscAudio_LocalView
 #include "Common/MiscAudio.h"
+#undef MiscAudio
 #include "Common/OSDisplay.h"
 #include "Common/Player.h"
 #include "Common/PlayerList.h"
@@ -219,7 +225,7 @@ AudioManager::AudioManager() :
 	m_listenerOrientation.set(0.0, 1.0, 0.0);
 	theAudioHandlePool = AHSV_FirstHandle;
 	m_audioSettings = NEW AudioSettings;
-	m_miscAudio = NEW MiscAudio;
+	m_miscAudio = reinterpret_cast<MiscAudio *>( NEW MiscAudio_LocalView );
 	m_silentAudioEvent = NEW AudioEventRTS;
 	m_savedValues = NULL;
 	m_disallowSpeech = FALSE;
@@ -248,7 +254,7 @@ AudioManager::~AudioManager()
 	delete m_sound;
 	m_sound = NULL;
 	
-	delete m_miscAudio;
+	delete reinterpret_cast<MiscAudio_LocalView *>( m_miscAudio );
 	m_miscAudio = NULL;
 
 	delete m_audioSettings;
