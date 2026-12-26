@@ -23,8 +23,14 @@ extern GlobalData *TheWritableGlobalData;
 // ILT 0x0002CA61 reaches the matched member at 0x001CABE0: ECX is the only
 // argument, and EAX holds the result. Use its existing zero-stack-argument thiscall declaration.
 #include "../../Include/GameLogic/BfmeSubBIC.h"
-// ILT 0x0004067E reaches the one-stack-word thiscall body at 0x0041A2E0.
-extern void d_0041a2e0();
+// ILT 0x0004067E reaches the matched thiscall body at 0x0041A2E0:
+// ?flash@Rva0041A2E0@@QAEXPBURGBColor@@@Z, one stack word (const RGBColor *).
+struct RGBColor;
+class Rva0041A2E0
+{
+public:
+	void flash(const RGBColor *);
+};
 
 class BfmeX1004
 {
@@ -190,16 +196,6 @@ void BfmeThingBXF::bfmeGoBXF()
 		m_bfmeFlag = true;
 		bfmeOnceBXF();
 	}
-	// VC7.1 folds this member-pointer view to the retail direct call while
-	// keeping the dump's defining symbol and the caller's thiscall ABI.
-	union {
-		void (*function)();
-		void (BfmeThingBXF::*method)(int);
-	} call;
-	call.function = &d_0041a2e0;
-	(this->*call.method)(0);
+	reinterpret_cast<Rva0041A2E0 *>(this)->flash(0);
 }
 
-// The callees below have a byte-matched retail body under another name;
-// each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:?d_0041a2e0@@YAXXZ=?flash@Rva0041A2E0@@QAEXPBURGBColor@@@Z")
