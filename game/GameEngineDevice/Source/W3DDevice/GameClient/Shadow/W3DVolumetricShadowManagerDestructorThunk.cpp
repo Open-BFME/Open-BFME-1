@@ -49,17 +49,20 @@ public:
 
 extern W3DBufferManager *TheW3DBufferManager;	// 0x01306DE8
 
-struct BfmeShadowPoolFM
+// Same 24-byte pools as the initializers at 0x00C6C5E0 and 0x00C6C600.
+// The buffer starts at +4 and the ownership flag is at +0x0D.
+class Vector3;
+struct ShadowPool
 {
-	void *ptr;
-	int size;
-	char reserved;
-	bool inUse;
-	int count;
+    char m_prefix[4];
+    Vector3 *m_buffer;
+    int m_available;
+    unsigned char m_flags[4];
+    int m_count;
+    int m_growthStep;
 };
-
-extern BfmeShadowPoolFM g_bfmeShadowPoolA;	// 0x01306F40
-extern BfmeShadowPoolFM g_bfmeShadowPoolB;	// 0x01306F58
+extern ShadowPool ShadowPoolA;
+extern ShadowPool ShadowPoolB;
 
 class W3DShadowGeometryManagerFM
 {
@@ -113,27 +116,27 @@ W3DVolumetricShadowManager::~W3DVolumetricShadowManager()
 	delete TheW3DBufferManager;
 	TheW3DBufferManager = 0;
 
-	g_bfmeShadowPoolA.count = 0;
-	if (g_bfmeShadowPoolA.ptr)
+	ShadowPoolA.m_count = 0;
+	if (ShadowPoolA.m_buffer)
 	{
-		if (g_bfmeShadowPoolA.inUse)
+		if (ShadowPoolA.m_flags[1])
 		{
-			operator delete[](g_bfmeShadowPoolA.ptr);
-			g_bfmeShadowPoolA.ptr = 0;
+			operator delete[](ShadowPoolA.m_buffer);
+			ShadowPoolA.m_buffer = 0;
 		}
 	}
-	g_bfmeShadowPoolA.inUse = false;
-	g_bfmeShadowPoolA.size = 0;
+	ShadowPoolA.m_flags[1] = false;
+	ShadowPoolA.m_available = 0;
 
-	g_bfmeShadowPoolB.count = 0;
-	if (g_bfmeShadowPoolB.ptr)
+	ShadowPoolB.m_count = 0;
+	if (ShadowPoolB.m_buffer)
 	{
-		if (g_bfmeShadowPoolB.inUse)
+		if (ShadowPoolB.m_flags[1])
 		{
-			operator delete[](g_bfmeShadowPoolB.ptr);
-			g_bfmeShadowPoolB.ptr = 0;
+			operator delete[](ShadowPoolB.m_buffer);
+			ShadowPoolB.m_buffer = 0;
 		}
 	}
-	g_bfmeShadowPoolB.inUse = false;
-	g_bfmeShadowPoolB.size = 0;
+	ShadowPoolB.m_flags[1] = false;
+	ShadowPoolB.m_available = 0;
 }
