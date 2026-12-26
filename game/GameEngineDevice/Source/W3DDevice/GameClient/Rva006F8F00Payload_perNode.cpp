@@ -8,13 +8,31 @@
 // advances the caller's running counts. Member names follow the banked
 // 2026-09-21 attempt (W3DBridge::getIndicesNVertices shape).
 
+struct VertexFormatXYZNDUV1;
+class Matrix3D;
 class MeshClass;
 
-// 0x006F83F0 is W3DFloor::getModelVertices; this is its pinned untyped view.
-class Rva006F8700Owner
+// 0x006F83F0 is W3DFloor::getModelVertices (matched in W3DFloorGetModelVertices.cpp).
+// Deriving lets this TU call the protected thiscall by its real ledger name.
+class W3DFloor
+{
+protected:
+	int getModelVertices(VertexFormatXYZNDUV1 *, int, const Matrix3D &, MeshClass *);
+};
+
+class Rva006F8700Owner : public W3DFloor
 {
 public:
-	int rva006F83F0(void *a, int b, void *c, void *p);
+	// Rva006F8700Owner::rva006F8700 (0x006F8700) is this null check in front of
+	// the copier; retail inlines it here, so the vertex count is loaded before the
+	// test. A file-static copy keeps the TU from emitting a second COMDAT of it.
+	static __forceinline int copyVerticesIfMesh(Rva006F8700Owner *owner, void *a, int b, void *c, void *p)
+	{
+		if (p == 0)
+			return (0);
+		return owner->getModelVertices(reinterpret_cast<VertexFormatXYZNDUV1 *>(a), b,
+			*reinterpret_cast<const Matrix3D *>(c), reinterpret_cast<MeshClass *>(p));
+	}
 };
 
 // 0x006F8720, Rva006F8720GetModelIndices.cpp.
@@ -23,16 +41,6 @@ class Rva006F8720MeshBuffer
 public:
 	int getModelIndices(unsigned short *destination_ib, int curIndex, int vertexOffset, MeshClass *pMesh);
 };
-
-// Rva006F8700Owner::rva006F8700 (0x006F8700) is this null check in front of
-// the copier; retail inlines it here, so the vertex count is loaded before the
-// test. A file-static copy keeps the TU from emitting a second COMDAT of it.
-static __forceinline int copyVerticesIfMesh(Rva006F8700Owner *owner, void *a, int b, void *c, void *p)
-{
-	if (p == 0)
-		return (0);
-	return owner->rva006F83F0(a, b, c, p);
-}
 
 class Rva006F8F00Payload
 {
@@ -59,7 +67,7 @@ void Rva006F8F00Payload::perNode(void *destination_ib, void *destination_vb, int
 	m_firstIndex = *curIndexP;
 	m_numVertex = 0;
 	m_numPolygons = 0;
-	int numVertex = copyVerticesIfMesh(reinterpret_cast<Rva006F8700Owner *>(this), destination_vb, *curVertexP, m_field4C, m_mesh);
+	int numVertex = Rva006F8700Owner::copyVerticesIfMesh(reinterpret_cast<Rva006F8700Owner *>(this), destination_vb, *curVertexP, m_field4C, m_mesh);
 	int numIndex = reinterpret_cast<Rva006F8720MeshBuffer *>(this)->getModelIndices(
 		(unsigned short *)destination_ib, *curIndexP, *curVertexP, m_mesh);
 	*curIndexP += numIndex;
@@ -68,6 +76,3 @@ void Rva006F8F00Payload::perNode(void *destination_ib, void *destination_vb, int
 	m_numPolygons += numIndex / 3;
 }
 
-// The callees below have a byte-matched retail body under another name;
-// each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:?rva006F83F0@Rva006F8700Owner@@QAEHPAXH00@Z=?getModelVertices@W3DFloor@@IAEHPAUVertexFormatXYZNDUV1@@HABVMatrix3D@@PAVMeshClass@@@Z")
