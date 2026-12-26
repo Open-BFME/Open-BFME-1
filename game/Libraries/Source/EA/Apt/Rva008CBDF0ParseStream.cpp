@@ -60,9 +60,10 @@ struct Rva00899560Pool
 class Rva008D29A0;
 extern Rva008D29A0 *g_rva008D29A0;
 struct Rva008D29C0Node;
-extern Rva008D29C0Node *Rva008D29C0Head;
-struct Rva008D2A30Node;
-extern Rva008D2A30Node *Rva008D2A30Head;
+// VA 0x013387D0. The integer pool links released nodes through +8.
+Rva008D29C0Node *Rva008D29C0Head;
+class Rva008D2A80;
+extern Rva008D2A80 *g_rva008D2A80;
 extern Rva00899560Pool *g_rva01337810GcRoots;
 extern void *(*Rva008C5D70Alloc)(unsigned int bytes);
 extern AptValue *g_bfmeFallbackDB;
@@ -147,10 +148,10 @@ struct AptBoolean : public PooledValue
 {
 	static __forceinline AptValue *Create(bool value)
 	{
-		AptBoolean *object = (AptBoolean *)Rva008D2A30Head;
+		AptBoolean *object = (AptBoolean *)g_rva008D2A80;
 		if (object)
 		{
-			Rva008D2A30Head = (Rva008D2A30Node *)object->m_next;
+			g_rva008D2A80 = (Rva008D2A80 *)object->m_next;
 			g_rva01337810GcRoots->addPooled(object);
 			object->m_bool = value;
 			return (AptValue *)object;
