@@ -18,7 +18,8 @@ class Rva009F67EDCriticalSection
 {
     unsigned char m_storage[32];
 };
-extern Rva009F67EDCriticalSection g_bfmeRva0134FB18Static;
+// 32-byte critical section, under the name dir32_addresses.csv records.
+extern unsigned long g_token0134FB18;
 class BfmeK1040
 {
 public:
@@ -28,6 +29,6 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void *);
 
 void rva00C715AARelease()
 {
-    ((BfmeK1040 *)&g_bfmeRva0134FB18Static)->bfmeGo1040K();
-    DeleteCriticalSection((char *)&g_bfmeRva0134FB18Static + 4);
+    ((BfmeK1040 *)&g_token0134FB18)->bfmeGo1040K();
+    DeleteCriticalSection((char *)&g_token0134FB18 + 4);
 }

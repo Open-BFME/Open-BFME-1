@@ -11,13 +11,14 @@ private:
     unsigned char m_storage[32];
 };
 
-extern Rva009F67EDCriticalSection g_bfmeRva0134FB18Static;
+// 32-byte critical section, under the name dir32_addresses.csv records.
+extern unsigned long g_token0134FB18;
 void rva00C715AARelease();
 extern "C" int __cdecl atexit(void (__cdecl *callback)());
 
 void bfmeRva00C6E2F2InitializeCriticalSection()
 {
-    new (&g_bfmeRva0134FB18Static) Rva009F67EDCriticalSection;
+    new (&g_token0134FB18) Rva009F67EDCriticalSection;
     atexit(rva00C715AARelease);
 }
 
