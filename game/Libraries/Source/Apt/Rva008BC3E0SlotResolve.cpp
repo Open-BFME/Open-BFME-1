@@ -21,25 +21,33 @@ struct BfmeStringPool3AF0
 	void (__cdecl *m_free)(void *storage);
 };
 
-extern BfmeStringData3AF0 g_bfmeDefaultString1284;
-extern BfmeStringPool3AF0 *g_bfmeStringPool1284;
+struct Rva00891B80Block;
+class EAStringC
+{
+	Rva00891B80Block *m_block;
+public:
+	class StringDataC;
+	EAStringC();
+	~EAStringC();
+};
 
-// Apt's table of preset strings; the elements are used by address, as BfmeStrVKI.
-extern BfmeStringData3AF0 *g_bfmeRouteKeys1282[];
+extern EAStringC::StringDataC g_rva012D5298Empty;
+extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
+extern "C" EAStringC bfmeObjDAE[178];
 
 class BfmeStrVKI
 {
 public:
 	BfmeStrVKI()
 	{
-		m_block = &g_bfmeDefaultString1284;
-		++g_bfmeDefaultString1284.m_refCount;
+		m_block = (BfmeStringData3AF0 *)&g_rva012D5298Empty;
+		++m_block->m_refCount;
 	}
 	__forceinline ~BfmeStrVKI()
 	{
 		BfmeStringData3AF0 *block = m_block;
 		if (--block->m_refCount == 0)
-			g_bfmeStringPool1284->m_free(block);
+			g_rva01337A30AllocPair->m_free(block);
 	}
 	unsigned short length() const { return m_block->m_length; }
 
@@ -122,7 +130,8 @@ class Gen_008A0C30
 public:
 	bool bfmeAllows(BfmeNodeDX *) const;
 };
-extern char *Rva008A5380Holder;
+struct BfmePickWorld1284;
+extern BfmePickWorld1284 *g_bfmeHolderBU;
 
 class AptValue;
 
@@ -162,7 +171,8 @@ void BfmeSlotDispatcher1281::bfmeResolve1281(int group, int slot, void **result,
 	if (slot != 0)
 		return;
 
-	const void *key;
+	const EAStringC *const g_bfmeRouteKeys1282 = bfmeObjDAE;
+	const EAStringC *key;
 	switch (group)
 	{
 	case 14: key = &g_bfmeRouteKeys1282[19]; break;
@@ -230,10 +240,7 @@ void BfmeSlotDispatcher1281::bfmeResolve1281(int group, int slot, void **result,
 		value->slot00();
 	}
 
-	if (value->accepts() && !((Gen_008A0C30 *)Rva008A5380Holder)->bfmeAllows((BfmeNodeDX *)value))
+	if (value->accepts() && !((Gen_008A0C30 *)g_bfmeHolderBU)->bfmeAllows((BfmeNodeDX *)value))
 		*result = value;
 	value->slot04();
 }
-
-// Same address as the defined array (dir32_addresses.csv).
-#pragma comment(linker, "/alternatename:?g_bfmeRouteKeys1282@@3PAPAUBfmeStringData3AF0@@A=_bfmeObjDAE")
