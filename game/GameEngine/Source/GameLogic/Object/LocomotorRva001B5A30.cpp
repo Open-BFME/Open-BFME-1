@@ -58,13 +58,6 @@ public:
 };
 
 extern volatile Real g_rva001B59ScaleConstant;
-
-// Distinct external identities keep MSVC 7.1 from factoring the two x87
-// multiplies into the shared tail. All four names resolve to the same retail
-// field at 0x00EACFE0.
-extern volatile Real g_rva001B59ScaleConstantNormalAlias;
-extern volatile Real g_rva001B59ScaleConstantDamaged;
-extern volatile Real g_rva001B59ScaleConstantDamagedAlias;
 extern GlobalData *TheWritableGlobalData;
 
 class Locomotor
@@ -84,10 +77,10 @@ Real Locomotor::rva001B5A30(Object *object, BodyDamageType condition) const
 	Real scale = object->m_ai->m_locomotorScale;
 	Real result;
 	if (condition < TheWritableGlobalData->m_movementPenaltyDamageState)
-		result = (g_rva001B59ScaleConstant * g_rva001B59ScaleConstantNormalAlias) *
+		result = (g_rva001B59ScaleConstant * g_rva001B59ScaleConstant) *
 			static_cast<const LocomotorTemplate *>(m_template->finalOverrideGuarded())->m_lift;
 	else
-		result = (g_rva001B59ScaleConstantDamaged * g_rva001B59ScaleConstantDamagedAlias) *
+		result = (g_rva001B59ScaleConstant * g_rva001B59ScaleConstant) *
 			static_cast<const LocomotorTemplate *>(m_template->finalOverrideGuarded())->m_liftDamaged;
 
 	result *= scale;
