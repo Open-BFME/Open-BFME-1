@@ -1,13 +1,14 @@
 // cl: /Od
 
-class BfmeStrV54
+// ILT 0x00042DC0 reaches the length check at 0x000A34E0.
+struct Gen_000a34e0 { void m(); };
+
+struct Rva008312E0Tag;
+class Rva008312E0String
 {
 public:
-	void bfmeThrow2V54();
-	void bfmeInsertV54(char *a, char *b, char *c, char *d, char *e);
-	char *b;
-	char *e;
-	char *c;
+	Rva008312E0String &bfmeReplaceAliasedRange(char *, char *, char *, char *,
+		const Rva008312E0Tag &);
 };
 
 // The range-check helper retail reaches through the 0x000132CD thunk, whose
@@ -67,7 +68,7 @@ void __stdcall bfmeReplaceV54(unsigned pos, unsigned n, char *other)
 		cmp edx, ecx
 		jb L4
 		mov ecx, dword ptr [ebp-0xB4]
-		call BfmeStrV54::bfmeThrow2V54
+		call Gen_000a34e0::m
 	L4:
 		mov edx, dword ptr [ebp-0xB4]
 		mov eax, dword ptr [edx]
@@ -97,7 +98,7 @@ void __stdcall bfmeReplaceV54(unsigned pos, unsigned n, char *other)
 		add eax, dword ptr [ebp+0x8]
 		push eax
 		mov ecx, dword ptr [ebp-0xB4]
-		call BfmeStrV54::bfmeInsertV54
+		call Rva008312E0String::bfmeReplaceAliasedRange
 	done:
 	}
 }
