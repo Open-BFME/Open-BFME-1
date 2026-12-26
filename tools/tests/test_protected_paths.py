@@ -1,4 +1,5 @@
 """Verifier/baseline edits need a Verifier-Change trailer; baselines only shrink."""
+import json
 import shutil
 import subprocess
 import sys
@@ -15,6 +16,12 @@ import protected_paths as pp  # noqa: E402
 GATE = "targets/game/reverse/full_gate_baseline.txt"
 IDENT = "targets/game/reverse/identity_baseline.txt"
 ORACLE = "targets/game/reverse/name_oracle_baseline.csv"
+BODY = "targets/game/reverse/body_guard_baseline.csv"
+BODY_HEADER = "check,target_rva,name,detail\n"
+DEBT_LINE = 'dir32,0x0109EE44,??_7Object@@6BSnapshot@@@,"debt"'
+OTHER_LINE = 'dir32,0x0109EE58,??_7Object@@6BThing@@@,"other"'
+SMUGGLE_LINE = 'dir32,0x0109EE44,??_7Object@@6BSnapshot@@@,"smuggled"'
+BODY_BASE = BODY_HEADER + 'dir32,0x00000001,?existing@@YAXXZ,"existing"\n'
 
 
 def git(cwd, *args, check=True):
@@ -237,3 +244,89 @@ def test_a_deleted_count_cannot_come_back_raised(repo):
     tip = commit(repo, "new detector\n\nVerifier-Change: add a zero coverage floor",
                  {IDENT: "multi_name.family = 0\none_identity.surplus = 10\nnew.floor = 0\n"})
     assert pp.check_range(base, tip) == 0
+
+
+def test_only_a_committed_exact_revert_approval_allows_growth(repo, monkeypatch):
+    commit(repo, "add debt", {BODY: BODY_BASE + DEBT_LINE + "\n"})
+    original = commit(repo, "false green\n\nVerifier-Change: remove debt without a source fix",
+                      {BODY: BODY_BASE})
+    record = json.dumps({
+        "revert_of": original,
+        "path": BODY,
+        "line": DEBT_LINE,
+        "reason": "test-only exact false-green revert approval",
+    }) + "\n"
+    message = ("restore approved debt\n\n"
+               "Verifier-Change: restore the explicitly approved false-green line\n"
+               f"Revert-Of: {original}\n")
+    restored = BODY_BASE + DEBT_LINE + "\n"
+
+    # An approval added in the same index as its use must not approve itself.
+    assert staged(repo, message, {BODY: restored, pp.REVERT_RECORD: record}) == 1
+    git(repo, "reset", "-q", "--hard", original)
+    policy = commit(repo, "approve exact revert\n\nVerifier-Change: add one exact revert approval",
+                    {pp.REVERT_RECORD: record})
+
+    # The Verifier-Change trailer alone never excuses growth.
+    assert staged(repo, "restore\n\nVerifier-Change: restore debt without Revert-Of",
+                  {BODY: restored}) == 1
+    git(repo, "reset", "-q", "--hard", policy)
+
+    # The exact line passes both checkers once the approval is already committed.
+    assert staged(repo, message, {BODY: restored}) == 0
+    import body_guard
+    monkeypatch.setattr(body_guard, "ROOT", repo)
+    monkeypatch.setattr(body_guard, "BASELINE", repo / BODY)
+    body_guard.assert_shrink_only("HEAD")
+
+    # Whitespace-padded restoration is not the approved byte-exact line.
+    git(repo, "reset", "-q", "--hard", policy)
+    padded = BODY_BASE + "  " + DEBT_LINE + "  \n"
+    assert staged(repo, message, {BODY: padded}) == 1
+    with pytest.raises(SystemExit):
+        body_guard.assert_shrink_only("HEAD")
+
+    # The same CSV key with different detail is a second, unapproved line.
+    git(repo, "reset", "-q", "--hard", policy)
+    smuggled = BODY_BASE + DEBT_LINE + "\n" + SMUGGLE_LINE + "\n"
+    assert staged(repo, message, {BODY: smuggled}) == 1
+    with pytest.raises(SystemExit):
+        body_guard.assert_shrink_only("HEAD")
+
+    # One extra line remains growth and is refused by both checkers.
+    git(repo, "reset", "-q", "--hard", policy)
+    assert staged(repo, message, {BODY: restored + OTHER_LINE + "\n"}) == 1
+    with pytest.raises(SystemExit):
+        body_guard.assert_shrink_only("HEAD")
+
+    # The trailer must name the same original commit as the record.
+    git(repo, "reset", "-q", "--hard", policy)
+    wrong_message = message.replace(original, "0" * 40)
+    assert staged(repo, wrong_message, {BODY: restored}) == 1
+
+    # The push-range checker accepts the same exact revert through the new policy.
+    git(repo, "reset", "-q", "--hard", policy)
+    tip = commit(repo, message, {BODY: restored})
+    assert pp.check_range(policy, tip) == 0
+
+    # A later legitimate removal makes the old approval stale and unusable.
+    proper = commit(repo, "proper fix\n\nVerifier-Change: clear the debt with a source fix",
+                    {BODY: BODY_BASE})
+    assert staged(repo, message, {BODY: restored}) == 1
+    with pytest.raises(SystemExit):
+        body_guard.assert_shrink_only("HEAD")
+    git(repo, "reset", "-q", "--hard", proper)
+    stale = commit(repo, message, {BODY: restored})
+    assert pp.check_range(proper, stale) == 1
+
+
+def test_malformed_revert_record_fails_closed(repo):
+    commit(repo, "add debt", {BODY: BODY_BASE + DEBT_LINE + "\n"})
+    original = commit(repo, "false green\n\nVerifier-Change: remove debt without a source fix",
+                      {BODY: BODY_BASE})
+    commit(repo, "malformed approval\n\nVerifier-Change: test malformed approval refusal",
+           {pp.REVERT_RECORD: "{not json}\n"})
+    message = ("restore\n\nVerifier-Change: restore debt with malformed approval\n"
+               f"Revert-Of: {original}\n")
+    with pytest.raises(SystemExit):
+        staged(repo, message, {BODY: BODY_BASE + DEBT_LINE + "\n"})

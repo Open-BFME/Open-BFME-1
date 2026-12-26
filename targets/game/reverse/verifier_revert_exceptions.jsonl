@@ -1,0 +1,2 @@
+# Exact false-green reversions approved by the maintainer. Records must be committed before use.
+{"revert_of":"408c9489d62fe37d7d0f0ffaadcda22fff5b74b0","path":"targets/game/reverse/body_guard_baseline.csv","line":"dir32,0x0109EE44,??_7Object@@6BSnapshot@@@,\"nothing in the ledger owns 0x0109EE44. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)\"","reason":"Restore debt removed without a source fix; proper Object Snapshot secondary-vtable ownership remains open."}

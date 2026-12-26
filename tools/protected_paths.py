@@ -14,11 +14,18 @@ RULES.
      trailer line of its message:  Verifier-Change: <reason, 8+ chars>
      Every such change is listed loudly, declared or not, so the owner can
      audit them with `git log --grep '^Verifier-Change:'`.
-  2. SHRINK-ONLY baselines may not grow at all (a new red row, a raised
-     identity count, a new name-oracle finding): the trailer does not
-     excuse growth. The one exception mirrors name_oracle --allow-detector-
-     growth: name_oracle_baseline.csv may grow in a commit that also changes
+  2. SHRINK-ONLY baselines may not grow (a new red row, a raised identity
+     count, a new name-oracle finding): the trailer does not excuse growth.
+     The exceptions mirror name_oracle --allow-detector-growth:
+     name_oracle_baseline.csv may grow in a commit that also changes
      tools/name_oracle.py and carries the trailer (the detector widened).
+     A baseline line may also be restored by an explicitly approved
+     false-green revert: a record committed in verifier_revert_exceptions.jsonl
+     must name the original commit and byte-exact line, that commit must actually
+     have removed the line, no later commit may have removed it again, and the
+     revert message must carry a matching `Revert-Of: <full-sha>` trailer. The
+     record must already be committed; adding an approval and using it in one
+     commit is forbidden.
      pin_consistency_baseline.csv has its own key-level check in both hooks
      (pin_consistency --assert-shrink-only) and is only rule 1 here.
   3. A commit that ADDS a `pin-identity-override: <name> 0x<address> ...`
@@ -44,6 +51,7 @@ needs a server-side or CI run of `--range` over what reaches master.
 """
 import argparse
 import fnmatch
+import json
 import re
 import subprocess
 import sys
@@ -86,14 +94,22 @@ PROTECTED = (
     # debt registers and exemption lists
     "targets/game/reverse/*baseline*", "targets/game/reverse/*_known_red.txt",
     "targets/game/reverse/*whitelist*", "targets/game/reverse/retail_inventory/*",
+    "targets/game/reverse/verifier_revert_exceptions.jsonl",
 )
 
 TRAILER = re.compile(r"^Verifier-Change:[ \t]*(\S.{7,}?)[ \t]*$", re.MULTILINE)
+REVERT_RECORD = "targets/game/reverse/verifier_revert_exceptions.jsonl"
+REVERT_TRAILER = re.compile(r"^Revert-Of:[ \t]*([0-9A-Fa-f]{40})[ \t]*$", re.MULTILINE)
 PLACEHOLDER = re.compile(r"<[^<>]*>")
 
 
 def lines_set(text):
     return {line.strip() for line in text.splitlines() if line.strip() and not line.startswith("#")}
+
+
+def exact_lines(text):
+    """Lines without their terminators, preserving all other whitespace exactly."""
+    return set(text.splitlines())
 
 
 def counts(text):
@@ -181,6 +197,79 @@ def blob(rev, path):
     return got.stdout if got.returncode == 0 else ""
 
 
+def revert_records(rev):
+    """Committed false-green revert approvals; malformed records fail closed."""
+    records = []
+    for lineno, line in enumerate(blob(rev, REVERT_RECORD).splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        try:
+            record = json.loads(line)
+            sha, path = record["revert_of"], record["path"]
+            restored, why = record["line"], record["reason"]
+        except (ValueError, KeyError, TypeError) as error:
+            raise SystemExit(f"protected_paths: invalid {REVERT_RECORD} at {rev} line {lineno}: {error}")
+        if (not isinstance(sha, str) or not re.fullmatch(r"[0-9A-Fa-f]{40}", sha)
+                or not all(isinstance(value, str) and value for value in (path, restored, why))):
+            raise SystemExit(f"protected_paths: invalid {REVERT_RECORD} at {rev} line {lineno}")
+        records.append({"revert_of": sha.lower(), "path": path, "line": restored, "reason": why})
+    return records
+
+
+def revert_removed_lines(sha, path):
+    """Exact lines a non-merge commit removed from path."""
+    parts = git("rev-list", "--parents", "-n", "1", sha, check=True).stdout.split()
+    if len(parts) != 2:
+        return set()
+    return exact_lines(blob(parts[1], path)) - exact_lines(blob(sha, path))
+
+
+def removed_after(sha, old, path, line):
+    """Whether a later commit removed the line relative to every parent."""
+    later = git("log", "--full-history", "--format=%H", f"{sha}..{old}", "--", path,
+                check=True).stdout.split()
+    for commit in later:
+        if line in exact_lines(blob(commit, path)):
+            continue
+        parts = git("rev-list", "--parents", "-n", "1", commit, check=True).stdout.split()
+        parents = parts[1:]
+        if parents and all(line in exact_lines(blob(parent, path)) for parent in parents):
+            return True
+    return False
+
+
+def approved_revert_lines(old_revs, new_rev, path, lines, message):
+    """Exact grown lines approved in every old revision and declared by message.
+
+    message=None is only for body_guard's pre-commit check, which has no commit
+    message yet; commit-msg and pre-push always supply it and require Revert-Of.
+    Records are read from old_revs, never new_rev, so self-approval is impossible.
+    The restoration must be byte-exact and no later commit may have removed the
+    line again, so an approval cannot replay after a legitimate fix.
+    """
+    if not lines or (message is not None and not REVERT_TRAILER.search(message)):
+        return set()
+    trailers = None if message is None else {sha.lower() for sha in REVERT_TRAILER.findall(message)}
+    candidate_lines = exact_lines(blob(new_rev, path))
+    approved = None
+    for old in old_revs:
+        current = set()
+        for record in revert_records(old):
+            sha = record["revert_of"]
+            if (record["path"] != path or record["line"] not in lines
+                    or record["line"] not in candidate_lines):
+                continue
+            if trailers is not None and sha not in trailers:
+                continue
+            if git("merge-base", "--is-ancestor", sha, old).returncode != 0:
+                continue
+            if (record["line"] in revert_removed_lines(sha, path)
+                    and not removed_after(sha, old, path, record["line"])):
+                current.add(record["line"])
+        approved = current if approved is None else approved & current
+    return approved or set()
+
+
 def protected(paths):
     return sorted(p for p in set(paths) if any(fnmatch.fnmatchcase(p, pat) for pat in PROTECTED))
 
@@ -219,13 +308,15 @@ def banner(title, paths, why, where=""):
     print(bar, file=sys.stderr)
 
 
-def growth(old_revs, new_rev, touched, excused):
+def growth(old_revs, new_rev, touched, excused, message=""):
     """[(path, [grown items])] for shrink-only baselines that grew in ONE
     commit (or the staged change): `new_rev` against each of `old_revs`, its
     parents. An item counts only if it is new against every parent. A
     detector exception applies only when that same commit changes the
     detector and declares it (`excused`); review 2026-09-29 found a detector
-    edit in one commit excusing growth in another when the range was pooled."""
+    edit in one commit excusing growth in another when the range was pooled.
+    Exact false-green revert restorations need their own committed approval
+    and Revert-Of declaration in message."""
     out = []
     for path, (measure, detector) in SHRINK_ONLY.items():
         if path not in touched:
@@ -237,6 +328,12 @@ def growth(old_revs, new_rev, touched, excused):
         for old in old_revs:
             items = measure(blob(old, path), new)
             grown = items if grown is None else {k: v for k, v in grown.items() if k in items}
+        if grown:
+            approved = approved_revert_lines(old_revs, new_rev, path, set(grown), message)
+            if approved:
+                print(f"protected_paths: approved exact Revert-Of restoration in {path} "
+                      f"({len(approved)} line(s))", file=sys.stderr)
+                grown = {key: value for key, value in grown.items() if key not in approved}
         if grown:
             out.append((path, sorted(grown.values())))
     return out
@@ -304,10 +401,12 @@ def check_staged(message_file):
     if not hits:
         return 0
     with open(message_file, encoding="utf-8", errors="replace") as handle:
-        why = reason(handle.read())
+        message = handle.read()
+    why = reason(message)
     head = "HEAD" if git("rev-parse", "-q", "--verify", "HEAD").returncode == 0 else None
     banner("PROTECTED VERIFIER/BASELINE PATHS IN THIS COMMIT", hits, why)
-    grown = growth([head], ":", set(staged), set(staged) if why else set()) if head else []
+    grown = (growth([head], ":", set(staged), set(staged) if why else set(), message)
+             if head else [])
     report_growth(grown)
     if not why:
         print("commit-msg: this commit changes verifier code or a baseline without saying so: "
@@ -354,14 +453,15 @@ def check_range(base, tip):
         hits = protected(paths)
         if not hits:
             continue
-        why = reason(git("log", "-1", "--format=%B", sha, check=True).stdout)
+        message = git("log", "-1", "--format=%B", sha, check=True).stdout
+        why = reason(message)
         subject = git("log", "-1", "--format=%s", sha).stdout.strip()
         banner("PROTECTED VERIFIER/BASELINE PATHS", hits, why, f" in {sha[:10]} {subject[:40]}")
         if not why:
             bad += 1
         # every commit against its own parent(s); the exception is this commit's alone
         parents = parents_of(sha) or ["4b825dc642cb6eb9a060e54bf8d69288fbee4904"]   # empty tree
-        mine = growth(parents, sha, set(paths), set(paths) if why else set())
+        mine = growth(parents, sha, set(paths), set(paths) if why else set(), message)
         grown += [(f"{path} in {sha[:10]}", items) for path, items in mine]
     report_growth(grown)
     if undeclared:

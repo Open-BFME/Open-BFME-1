@@ -23,7 +23,9 @@ Findings are keyed (check, target RVA, name). The ones already in the ledger
 when this landed sit in targets/game/reverse/body_guard_baseline.csv, which
 only ever shrinks: a fixed row's line must be removed in the same commit, and
 a line may never be added by hand (`--assert-shrink-only REV`, run by the
-commit hook whenever the file is staged).
+commit hook whenever the file is staged). The sole exception is an exact
+false-green revert approved in verifier_revert_exceptions.jsonl before the
+revert commit and declared there with a matching Revert-Of trailer.
 
 Usage:
   python3 tools/body_guard.py --shadow OUT.csv     all matched rows, objects already built
@@ -38,6 +40,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
+import protected_paths  # noqa: E402
 
 ROOT = build.ROOT
 BASELINE = ROOT / "targets/game/reverse" / "body_guard_baseline.csv"
@@ -398,20 +401,22 @@ def assert_shrink_only(rev):
     import subprocess
     rel = BASELINE.relative_to(ROOT).as_posix()
     shown = subprocess.run(["git", "show", f"{rev}:{rel}"], cwd=ROOT, capture_output=True)
-    if shown.returncode != 0:
-        old = set()
-    else:
-        old = {(r["check"], "0x%08X" % int(r["target_rva"], 16), r["name"])
-               for r in csv.DictReader(shown.stdout.decode("utf-8").splitlines())}
+    old_text = shown.stdout.decode("utf-8") if shown.returncode == 0 else ""
+    old = {(r["check"], "0x%08X" % int(r["target_rva"], 16), r["name"])
+           for r in csv.DictReader(old_text.splitlines())}
     staged = subprocess.run(["git", "show", f":{rel}"], cwd=ROOT, capture_output=True)
     text = staged.stdout.decode("utf-8") if staged.returncode == 0 else ""
     now = {(r["check"], "0x%08X" % int(r["target_rva"], 16), r["name"])
            for r in csv.DictReader(text.splitlines())}
-    added = sorted(now - old)
-    if added and old:
-        print(f"body_guard: {rel} grew by {len(added)} line(s); it may only shrink:")
-        for key in added[:12]:
-            print("    " + ",".join(key))
+    added_lines = protected_paths.exact_lines(text) - protected_paths.exact_lines(old_text)
+    approved_lines = protected_paths.approved_revert_lines([rev], ":", rel, added_lines, None)
+    unapproved_lines = added_lines - approved_lines
+    if approved_lines:
+        print(f"body_guard: allowed {len(approved_lines)} exact pre-approved Revert-Of line(s)")
+    if unapproved_lines and old:
+        print(f"body_guard: {rel} grew by {len(unapproved_lines)} line(s); it may only shrink:")
+        for line in sorted(unapproved_lines)[:12]:
+            print("    " + line)
         raise SystemExit(1)
     print(f"body_guard: baseline shrink-only OK ({len(old)} -> {len(now)})")
 
