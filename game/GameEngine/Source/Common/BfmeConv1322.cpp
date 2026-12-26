@@ -2,38 +2,6 @@
 
 // Open-BFME5 conversions.
 
-// ?bfmeFreeTRB@BfmePoolTRB@@QAEXPAX@Z was a TU-local spelling of retail's
-// ?Free_Object_Memory@?$ObjectPoolClass@VGridLinkClass@@$0BAA@@@QAEXPAVGridLinkClass@@@Z
-// at 0x008DDA50: dis_retail 0x008DDED0 shows bfmeDelTRB pushing the object and
-// loading 0x0133D1AC into ecx before that call, so pool and member are the real
-// mempool.h template, forward-declared GridLinkClass.
-#include "../../../Libraries/Source/WWVegas/WWLib/mempool.h"
-
-class GridLinkClass;
-
-// Keep the retail lock-bearing specialization in ObjectPoolFreeObjectMemory.cpp.
-template<> void ObjectPoolClass<GridLinkClass,256>::Free_Object_Memory(GridLinkClass *);
-
-// Retired unowned reference:
-// ?g_bfmePoolTRB@@3V?$ObjectPoolClass@VGridLinkClass@@$0BAA@@@A
-// gridcull.cpp owns AutoPoolClass<GridLinkClass,256>::Allocator at 0x0133D1AC.
-
-class BfmeThingTRB
-{
-public:
-	void *bfmeDelTRB(unsigned char flags);
-	void bfmeDtorTRB();
-};
-
-// ?bfmeDelTRB@BfmeThingTRB@@QAEPAXE@Z
-void *BfmeThingTRB::bfmeDelTRB(unsigned char flags)
-{
-	bfmeDtorTRB();
-	if (flags & 1)
-		AutoPoolClass<GridLinkClass,256>::operator delete(this);
-	return this;
-}
-
 struct BfmeGuidTSA
 {
 	char m_bfmeBytes[16];
@@ -101,7 +69,4 @@ long BfmeThingTSA::bfmeGoTwoTSA()
 	return hr;
 }
 
-// The callees below have a byte-matched retail body under another name;
-// each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:?bfmeDtorTRB@BfmeThingTRB@@QAEXXZ=?m@Gen_008dd8a0@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?bfmeReportTSA@@YGXJPAVBfmeThingTSA@@PAUBfmeGuidTSA@@@Z=?_com_issue_errorex@@YGXJPAUIUnknown@@ABU_GUID@@@Z")

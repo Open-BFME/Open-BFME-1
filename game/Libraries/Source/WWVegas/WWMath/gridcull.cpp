@@ -56,6 +56,13 @@ GridLinkClass::GridLinkClass(GridCullSystemClass * system) :
 }
 
 
+// The derived link has no additional resources. Destruction restores
+// CullLinkClass's vtable at VA 0x01137808 before pool release.
+GridLinkClass::~GridLinkClass(void)
+{
+}
+
+
 GridCullSystemClass::GridCullSystemClass(void) :
 	MinCellSize(10,10,10),
 	MaxObjExtent(15),
