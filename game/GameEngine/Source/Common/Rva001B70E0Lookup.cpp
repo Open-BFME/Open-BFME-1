@@ -3,7 +3,10 @@
 extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
 
-extern char g_bfmeEmptyERA[];
+// Retail 0x0107388B is matched as ?g_bfmeEmptyAscii@@3QBDB.
+// Retail ILT 0x0003DB09 is matched as ?j_0003db09@@YAXXZ.
+extern "C" void __identifier("?j_0003db09@@YAXXZ")(void);
+extern const char g_bfmeEmptyAscii[];
 
 struct BfmeStrDataERA
 {
@@ -17,7 +20,7 @@ class BfmeStrERA
 public:
 	const char *bfmeTextERA() const
 	{
-		return m_bfmeDataERA ? m_bfmeDataERA->m_bfmeTextERA : g_bfmeEmptyERA;
+		return m_bfmeDataERA ? m_bfmeDataERA->m_bfmeTextERA : g_bfmeEmptyAscii;
 	}
 
 	BfmeStrDataERA *m_bfmeDataERA;
@@ -44,7 +47,13 @@ public:
 class BfmeMapERA
 {
 public:
-	void bfmeFindERA(BfmeNodeERA **out, int *key);
+	__forceinline void bfmeFindERA(BfmeNodeERA **out, int *key)
+	{
+		typedef void (BfmeMapERA::*Fn)(BfmeNodeERA **, int *);
+		union { void (*raw)(void); Fn fn; } u;
+		u.raw = __identifier("?j_0003db09@@YAXXZ");
+		(this->*u.fn)(out, key);
+	}
 
 	BfmeNodeERA *m_bfmeEndERA;
 };

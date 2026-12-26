@@ -7,15 +7,24 @@
 // Rva000F96A0Assign.cpp makes), so they are spelled with the real STLport names
 // StringBase.cpp defines rather than with a private class of our own.
 //
-// This file still cannot link: ScienceInfoBase::operator= and
-// Rva0039C830Mid::operator= are declared-only callees pinned at 0x00048725 and
-// 0x000163BA, and both of those RVAs are five-byte ILT thunks (?j_00048725,
-// ?j_000163ba) whose targets FUN_00494900 / FUN_0079c590 have no ledger row.
+// ScienceInfoBase::operator= and Rva0039C830Mid::operator= call the matched
+// five-byte ILT thunks ?j_00048725 (0x00048725) and ?j_000163ba (0x000163BA)
+// directly.
+
+// Retail 0x00048725 and 0x000163BA are matched as ?j_00048725@@YAXXZ and ?j_000163ba@@YAXXZ.
+extern "C" void __identifier("?j_00048725@@YAXXZ")(void);
+extern "C" void __identifier("?j_000163ba@@YAXXZ")(void);
 
 class ScienceInfoBase
 {
 public:
-	ScienceInfoBase &operator=(const ScienceInfoBase &other);
+	__forceinline ScienceInfoBase &operator=(const ScienceInfoBase &other)
+	{
+		typedef ScienceInfoBase &(ScienceInfoBase::*Fn)(const ScienceInfoBase &);
+		union { void (*raw)(void); Fn fn; } u;
+		u.raw = __identifier("?j_00048725@@YAXXZ");
+		return (this->*u.fn)(other);
+	}
 
 private:
 	char m_head[0x0C];
@@ -24,7 +33,13 @@ private:
 class Rva0039C830Mid
 {
 public:
-	Rva0039C830Mid &operator=(const Rva0039C830Mid &other);
+	__forceinline Rva0039C830Mid &operator=(const Rva0039C830Mid &other)
+	{
+		typedef Rva0039C830Mid &(Rva0039C830Mid::*Fn)(const Rva0039C830Mid &);
+		union { void (*raw)(void); Fn fn; } u;
+		u.raw = __identifier("?j_000163ba@@YAXXZ");
+		return (this->*u.fn)(other);
+	}
 
 private:
 	int m_00;

@@ -28,13 +28,22 @@ public:
 	virtual void slot50();
 };
 
-extern char g_rva007A2330Flag;
+// Retail 0x012D6DFC is matched as Rva012D6DFCShaderDirty.
+// Retail ILT 0x000243B6 is matched as ?j_000243b6@@YAXXZ.
+extern "C" void __identifier("?j_000243b6@@YAXXZ")(void);
+extern bool Rva012D6DFCShaderDirty;
 
 class Rva007A2330
 {
 public:
 	void apply(Rva007A2330Target **target);
-	void helper(Rva007A2330Target **target);
+	__forceinline void helper(Rva007A2330Target **target)
+	{
+		typedef void (Rva007A2330::*Fn)(Rva007A2330Target **);
+		union { void (*raw)(void); Fn fn; } u;
+		u.raw = __identifier("?j_000243b6@@YAXXZ");
+		(this->*u.fn)(target);
+	}
 };
 
 void Rva007A2330::apply(Rva007A2330Target **target)
@@ -43,6 +52,6 @@ void Rva007A2330::apply(Rva007A2330Target **target)
 	(*target)->slot50();
 	ShaderClass::Invert_Backface_Culling(true);
 	ShaderClass::Invert_Backface_Culling(false);
-	g_rva007A2330Flag = 1;
+	Rva012D6DFCShaderDirty = true;
 	helper(target);
 }

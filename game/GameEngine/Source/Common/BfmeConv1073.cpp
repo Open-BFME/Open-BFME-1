@@ -2,10 +2,21 @@
 
 class BfmeX1073;
 
+// Retail ILT 0x00015235 is matched as ?j_00015235@@YAXXZ.
+// Retail 0x0107388B is matched as ?g_bfmeEmptyAscii@@3QBDB.
+extern "C" void __identifier("?j_00015235@@YAXXZ")(void);
+extern const char g_bfmeEmptyAscii[];
+
 class BfmeR1073
 {
 public:
-	void bfmeRun1073(BfmeX1073 *a, char *b, int c, char *d, char *e, char *f, char *g, char *h);
+	__forceinline void bfmeRun1073(BfmeX1073 *a, char *b, int c, char *d, char *e, char *f, char *g, char *h)
+	{
+		typedef void (BfmeR1073::*Fn)(BfmeX1073 *, char *, int, char *, char *, char *, char *, char *);
+		union { void (*raw)(void); Fn fn; } u;
+		u.raw = __identifier("?j_00015235@@YAXXZ");
+		(this->*u.fn)(a, b, c, d, e, f, g, h);
+	}
 };
 
 // Retail global 0x012F19E8; canonical definition in GameClient/GUI/WindowManager.cpp.
@@ -21,7 +32,6 @@ static inline BfmeX1073 *bfmeX1073()
 {
 	return (BfmeX1073 *)g_aptPalantirWindow;
 }
-extern char g_bfmeLit1073[];
 
 class BfmeQ1073
 {
@@ -62,6 +72,6 @@ void bfmeGo1073B(BfmeN1073 *n, float b, float c)
 	_snprintf(buf1, 0x10, "%g", b);
 	_snprintf(buf2, 0x10, "%g", c);
 	q = n->m_bfme00;
-	s = q ? q + 8 : g_bfmeLit1073;
+	s = q ? q + 8 : const_cast<char *>(g_bfmeEmptyAscii);
 	((BfmeR1073 *)g_rva012F19E8WindowManager)->bfmeRun1073(bfmeX1073(), "MoveButtonFlash", 3, s, buf1, buf2, 0, 0);
 }

@@ -196,11 +196,24 @@ int Rva00971B50::call()
 
 // Retail 0x012F0FE0: use the existing data owner; retain the local pointee view.
 extern struct RetailGlobalWeatherSystem *TheGlobalWeatherSystem;
+// Retail 0x00049FDA is matched as ?j_00049fda@@YAXXZ (game/gen_small/thunks_035.cpp).
+// Retail 0x0003AC38 is matched as ?j_0003ac38@@YAXXZ (game/gen_small/thunks_028.cpp).
+extern "C" void __identifier("?j_00049fda@@YAXXZ")(void);
+extern "C" void __identifier("?j_0003ac38@@YAXXZ")(void);
+
+static __forceinline bool callGen00049FDA_LocalView(void *self)
+{
+	typedef bool (Gen00049FDA::*Fn)(void);
+	union { void (*raw)(void); Fn fn; } u;
+	u.raw = __identifier("?j_00049fda@@YAXXZ");
+	return (reinterpret_cast<Gen00049FDA *>(self)->*u.fn)();
+}
+
 bool Rva006E17A0()
 {
 	if ( reinterpret_cast<Gen00049FDA *>(TheGlobalWeatherSystem) )
 	{
-		return reinterpret_cast<Gen00049FDA *>(TheGlobalWeatherSystem)->handle();
+		return callGen00049FDA_LocalView(TheGlobalWeatherSystem);
 	}
 	return false;
 }
@@ -381,10 +394,15 @@ void Rva00417240::run()
 
 class Gen0003AC38
 {
-public:
-	void handle( void *victim );
 };
 
+static __forceinline void callGen0003AC38_LocalView(void *self, void *victim)
+{
+	typedef void (Gen0003AC38::*Fn)(void *);
+	union { void (*raw)(void); Fn fn; } u;
+	u.raw = __identifier("?j_0003ac38@@YAXXZ");
+	(reinterpret_cast<Gen0003AC38 *>(self)->*u.fn)(victim);
+}
 
 class Rva006FCE10
 {
@@ -397,7 +415,7 @@ void Rva006FCE10::release()
 {
 	if ( m_owned )
 	{
-		((Gen0003AC38 *&)TheW3DShadowManager)->handle( m_owned );
+		callGen0003AC38_LocalView(TheW3DShadowManager, m_owned);
 		m_owned = 0;
 	}
 }

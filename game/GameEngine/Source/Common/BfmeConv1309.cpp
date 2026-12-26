@@ -150,15 +150,16 @@ struct BfmeCallsTDB
 	void (__stdcall *m_bfmeRunTDB)(BfmeObjTDB *o, int f);
 };
 
+// Retail 0x00904BA0 is matched as bfmeApplyBQ; 0x012D6DFC is matched as Rva012D6DFCShaderDirty.
 extern unsigned int number_of_DX8_calls;
-extern char g_bfmeDoneTDB;
+extern bool Rva012D6DFCShaderDirty;
 
-void bfmeStepTDB(void);
+void bfmeApplyBQ(void);
 
 void bfmeGoTDB(void)
 {
 	reinterpret_cast<BfmeObjTDB *>(DX8Wrapper::_Get_D3D_Device8())->m_bfmeCalls->m_bfmeRunTDB(reinterpret_cast<BfmeObjTDB *>(DX8Wrapper::_Get_D3D_Device8()), 0);
 	++number_of_DX8_calls;
-	bfmeStepTDB();
-	g_bfmeDoneTDB = 1;
+	bfmeApplyBQ();
+	Rva012D6DFCShaderDirty = true;
 }

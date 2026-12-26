@@ -12,6 +12,10 @@ public:
 
 void bfmeDropA(void *block);
 
+// Retail 0x01337830 is matched as TheBfmeFree; 0x0133782C is matched as g_bfmeFreeDWF.
+extern void (*TheBfmeFree)(void *block, unsigned int size);
+extern void (*g_bfmeFreeDWF)(void *block);
+
 class BfmeElemBW
 {
 public:
@@ -22,9 +26,15 @@ public:
 			bfmeDropA(m_bfmeBlockBW);
 	}
 
-	__declspec(dllimport) static void operator delete(void *block, unsigned int size);
+	static void operator delete(void *block, unsigned int size)
+	{
+		TheBfmeFree(block, size);
+	}
 
-	__declspec(dllimport) static void operator delete[](void *block);
+	static void operator delete[](void *block)
+	{
+		g_bfmeFreeDWF(block);
+	}
 
 	void *m_bfmeBlockBW;
 };
