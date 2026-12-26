@@ -5189,7 +5189,6 @@ name,address,notes
 ??1DebugIONet@@UAE@XZ,0x00889620,pinharvest x1 (body)
 ??1DebugIOOds@@UAE@XZ,0x00889620,pinharvest x1 (body)
 ??1DebugMember@@QAE@XZ,0x0088CDD0,empty Debug member dtor at +0x9E6F
-??1DecalMeshClass@@UAE@XZ,0x00021D14,exact constructor 0x000FC2E0 and dedicated vtable 0x010860C4 establish the complete destructor thunk called by wrapper 0x000FC6F0
 ??1DefaultDrawModuleInfo@FXParticleSystem@@UAE@XZ,0x00008CBA,authentic virtual destructor callee; matched destructor 0x005D5690 and constructor vtable 0x01110920 prove identity
 ??1DefaultProductionExitUpdate@@MAE@XZ,0x000172BF,destructor ILT to 0x002CFC30
 ??1DefectorSpecialPower@@MAE@XZ,0x00022F8E,destructor ILT to 0x00259FA0
@@ -9266,6 +9265,7 @@ name,address,notes
 ??1PartitionFilterRejectBuildings@@UAE@XZ,0x0002C9AD,vtable 0x00C9FB64 slots name PartitionFilterRejectBuildings; protected complete destructor called by wrapper 0x001DD430;ilt-verified=T1-access(efp=3.91e-03)
 ??1PartitionFilterRejectByKindOf@@UAE@XZ,0x00034F04,vtable 0x00C9686C slots name PartitionFilterRejectByKindOf; protected complete destructor called by wrapper 0x00161300;ilt-verified=T1-access(efp=6.85e-03)
 ??1PartitionFilterRelationship@@UAE@XZ,0x00004C87,vtable 0x00C85DC0 slots name PartitionFilterRelationship; public complete destructor called by wrapper 0x000ED500
+??1PartitionFilterWouldCollide@@UAE@XZ,0x00021D14,destructor ILT to 0x000FBD00; identity_evidence/000fc6f0-partitionfilterwouldcollide-dtor.md
 ??1PassiveAreaEffectBehavior@@MAE@XZ,0x000116E4,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x002022B0;ilt-verified=T1-access(efp=9.78e-04)
 ??1PassiveAreaEffectBehaviorModuleData@@UAE@XZ,0x0002F0C2,destructor ILT used by the PassiveAreaEffectBehaviorModuleData scalar-deleting destructor
 ??1PassiveAreaEffectBehaviorModuleDataMemberA@@QAE@XZ,0x00026AB2,Open-BFME5 pin
