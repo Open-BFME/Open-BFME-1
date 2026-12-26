@@ -1,7 +1,7 @@
 // Rva009F5970StateCtor.cpp calls 0x009F59D0 with one unsigned argument, and retail ends with ret 4.
 // The caller does not prove the owning class, so this source keeps the retail address in its class name.
-// Retail calls the matched Vector_base<Gen_t_009f51f0_p8cd> constructor and vector<ICoord2D> assignment.
-// Both element layouts contain two Int values.
+// Retail builds a temporary vector and assigns it to a vector<ICoord2D>, so the temporary's element is
+// ICoord2D as well; its _Vector_base constructor is 0x009F51F0.
 // Retail reads each node link at +0x0C, then passes that node to the matched _InsertObjectIntoTree method.
 // cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWMath
 // stlport
@@ -9,7 +9,21 @@
 #include "coord.h"
 #include <vector>
 
-struct Gen_t_009f51f0_p8cd { Int x, y; };
+// The temporary vector<ICoord2D>, spelled over its base: Coord2DVectorDestructorThunk.cpp
+// defines ~vector<ICoord2D> as retail's jump at 0x0001642D, while retail inlines the
+// destructor here.
+// ??0Rva009F59D0Cells@@QAE@IABUICoord2D@@@Z absent-from-retail
+// ??1Rva009F59D0Cells@@QAE@XZ absent-from-retail
+class Rva009F59D0Cells : public _STL::_Vector_base<ICoord2D, _STL::allocator<ICoord2D> >
+{
+	typedef _STL::_Vector_base<ICoord2D, _STL::allocator<ICoord2D> > Base;
+public:
+	__forceinline Rva009F59D0Cells(unsigned count, const ICoord2D &value)
+		: Base(count, _STL::allocator<ICoord2D>())
+	{
+		_M_finish = _STL::uninitialized_fill_n(_M_start, count, value);
+	}
+};
 
 struct Rva009F59D0Node
 {
@@ -53,9 +67,9 @@ void PartitionManagerImpl::SetTreeDepth(unsigned level)
 	RemoveAllObjects();
 
 	for (int i = 0; i < 17; ++i) {
-		Gen_t_009f51f0_p8cd fillValue = {0, 0};
-		_STL::vector<Gen_t_009f51f0_p8cd> fresh(count, fillValue);
-		m_0018[i] = *reinterpret_cast<const _STL::vector<ICoord2D> *>(&fresh);
+		ICoord2D fillValue = {0, 0};
+		Rva009F59D0Cells fresh(count, fillValue);
+		m_0018[i] = reinterpret_cast<const _STL::vector<ICoord2D> &>(fresh);
 	}
 
 	Rva009F59D0Node *node = m_00E4;
@@ -64,3 +78,8 @@ void PartitionManagerImpl::SetTreeDepth(unsigned level)
 		node = node->m_next;
 	}
 }
+
+// Retail 0x009F51C0 (37 B): the allocator-only constructor of the same base. It calls the same
+// end-of-storage proxy, 0x009F4AA0, as the size constructor at 0x009F51F0.
+template _STL::_Vector_base<ICoord2D, _STL::allocator<ICoord2D> >::_Vector_base(
+	const _STL::allocator<ICoord2D> &);
