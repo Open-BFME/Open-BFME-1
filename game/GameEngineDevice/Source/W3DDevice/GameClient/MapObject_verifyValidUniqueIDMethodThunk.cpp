@@ -7,27 +7,15 @@
 // proves it cannot modify MapObject and preserves retail's cached pointer.
 #include <stdlib.h>
 
-template<class T> struct StringData { int ref_count; unsigned short length, capacity; T text[1]; };
-template<class T> class StringBase {
-    friend class AsciiString;
-protected:
-    StringData<T> *data;
-private:
-    StringBase():data(0) {}
-    StringBase(const T*);
-    StringBase(const StringBase &);
-    ~StringBase() { releaseBuffer(); }
-    private:
-    void releaseBuffer();
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+
 class AsciiString : private StringBase<char> {
 public:
     AsciiString() {}
     AsciiString(const char *p):StringBase<char>(p) {}
     AsciiString(const AsciiString &p):StringBase<char>(p) {}
     ~AsciiString() {}
-    const char *str() const { return data ? data->text : ""; }
-    int getLength() const { return data ? data->length : 0; }
+    const char *str() const { return m_data ? m_data->data : ""; }
     const char *reverseFind(char ch) const {
         const char *s = str();
         const char *p = s + getLength();

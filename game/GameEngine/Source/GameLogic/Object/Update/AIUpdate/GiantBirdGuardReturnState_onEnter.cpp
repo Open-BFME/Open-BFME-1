@@ -116,10 +116,6 @@ private:
 	Coord3D m_position;
 };
 
-// The assertion's source path, retail VA 0x010C7710 ("F:\\bfme\\Code\\gameeng...").
-// dir32_addresses.csv records no name for it, so it keeps its address.
-extern char g_Va010C7710[];
-
 extern GameLogic *TheGameLogic;
 extern AI *TheAI;
 extern TeamFactory *TheTeamFactory;
@@ -134,9 +130,8 @@ StateReturnType GiantBirdGuardReturnState::onEnter()
 	GiantBirdGuardReturnState *state = this;
 	UnsignedInt now = TheGameLogic->getFrame();
 	TAiData *aiData = TheAI->m_aiData;
-	m_frameToSleepUntil = now + GetGameLogicRandomValue(
-		0, aiData->m_guardEnemyReturnScanRate,
-		g_Va010C7710, 0xABB);
+#line 2747 "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate\\GiantBirdAIUpdate.cpp"
+	m_frameToSleepUntil = now + GetGameLogicRandomValue(0, aiData->m_guardEnemyReturnScanRate, __FILE__, __LINE__);
 
 	{
 		GiantBirdGuardMachine *machine = state->m_machine;

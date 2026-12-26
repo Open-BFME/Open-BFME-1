@@ -50,9 +50,20 @@
  *   Line3DClass::Render -- render the 3d line                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-#include "line3d.h"
-#include "vertmaterial.h"
+#include "always.h"
+#include "rendobj.h"
+#include "vector3.h"
+#include "vector4.h"
 #include "shader.h"
+
+// Retail's 0x00951080 calls global operator delete (0x00881EB0).
+// Only Line3DClass omits the Zero Hour pool operators here.
+#pragma push_macro("W3DMPO_GLUE")
+#undef W3DMPO_GLUE
+#define W3DMPO_GLUE(ARGCLASS)
+#include "line3d.h"
+#pragma pop_macro("W3DMPO_GLUE")
+#include "vertmaterial.h"
 #include "wwdebug.h"
 #include "ww3d.h"
 class CameraClass;

@@ -17,6 +17,34 @@
 
 #include "../../../../GameEngine/Include/Common/Enums/PathfindLayerEnum.h"
 
+// Retail uses the Pathfinder itself for the bucket array (+0x34) and
+// closed list (+0x838). Both cell helpers follow m_info at offset zero.
+class PathfindCellInfoPool
+{
+public:
+	void reset();
+};
+
+class BfmeThingBRE;
+class Gen_003D6400
+{
+public:
+	void bfmeCopyIndexed(BfmeThingBRE *destination);
+};
+
+struct BfmeNodeNO;
+class BfmeThingNO
+{
+public:
+	void bfmeMoveNO(BfmeNodeNO **head);
+};
+
+class Rva003F7380State
+{
+public:
+	void finishReset();
+};
+
 class PathfindCell;
 class Object;
 class Path
@@ -63,8 +91,6 @@ class PathfindCell
 {
 public:
 	Bool startPathfind(PathfindCell *goalCell);
-	void rva003F6F10();
-	void rva003F6C30(PathfindCellInfo **head);
 
 	__forceinline void allocateInfo(const ICoord2D *pos)
 	{
@@ -204,14 +230,12 @@ public:
 	Bool worldToCell(const Coord3D *pos, ICoord2D *cell);
 	PathfindCell *getCell(PathfindLayerEnum layer, Int x, Int y);
 	Bool bfmeStepD4F90(void *movementInfo, PathfindCell *cell);
-	void rva003D6400(PathfindCell *cell);
 	PathfindCell *rva003D6490();
 	UnsignedInt rva003DB900(PathfindCell *a, PathfindCell *b);
 	void prependCells(Path *path, const Coord3D *from, PathfindCell *goal, Bool center);
 	PathfindCell *getClippedCell(PathfindLayerEnum layer, const Coord3D *pos);
 	Path *rva003E17A0(Object *obj, const Coord3D *destination);
 	void rva003DAE40(PathfindCell *cell, Object *obj);
-	void rva003D5FC0();
 
 protected:
 	__declspec(noinline) void getRadiusAndCenter(const Object *obj, Int &radius, Bool &center);
@@ -465,7 +489,7 @@ Path *Pathfinder::rva003E17A0(Object *obj, const Coord3D *destination)
 	parentCell->allocateInfo(&startCellNdx);
 	parentCell->startPathfind(goalCell);
 	parentCell->m_info->m_totalCost = (UnsignedShort)rva003DB900(parentCell, goalCell);
-	rva003D6400(parentCell);
+	reinterpret_cast<Gen_003D6400 *>(this)->bfmeCopyIndexed(reinterpret_cast<BfmeThingBRE *>(parentCell));
 	Int cellCount = 0;
 	while ((parentCell = rva003D6490()) != 0)
 	{
@@ -474,11 +498,11 @@ Path *Pathfinder::rva003E17A0(Object *obj, const Coord3D *destination)
 			Path *path = new Path;
 			prependCells(path, objPos, goalCell, centerInCell);
 			path->m_complete = true;
-			goalCell->rva003F6F10();
-			rva003D5FC0();
+			reinterpret_cast<Rva003F7380State *>(goalCell)->finishReset();
+			reinterpret_cast<PathfindCellInfoPool *>(this)->reset();
 			return path;
 		}
-		parentCell->rva003F6C30(&m_closedList);
+		reinterpret_cast<BfmeThingNO *>(parentCell)->bfmeMoveNO(reinterpret_cast<BfmeNodeNO **>(&m_closedList));
 		if (cellCount > 200)
 			break;
 		rva003DAE40(parentCell, obj);
@@ -511,7 +535,7 @@ Path *Pathfinder::rva003E17A0(Object *obj, const Coord3D *destination)
 			if (!bfmeStepD4F90(&profile, newCell))
 			{
 				newCell->allocateInfo(&newCellCoord);
-				newCell->rva003F6C30(&m_closedList);
+				reinterpret_cast<BfmeThingNO *>(newCell)->bfmeMoveNO(reinterpret_cast<BfmeNodeNO **>(&m_closedList));
 				continue;
 			}
 			*neighborFlag = true;
@@ -532,10 +556,10 @@ Path *Pathfinder::rva003E17A0(Object *obj, const Coord3D *destination)
 			newCell->m_info->m_costSoFar = (UnsignedShort)newCostSoFar;
 			newCell->setParentCell(parentCell);
 			newCell->m_info->m_totalCost = newCell->m_info->m_costSoFar + costRemaining;
-			rva003D6400(newCell);
+			reinterpret_cast<Gen_003D6400 *>(this)->bfmeCopyIndexed(reinterpret_cast<BfmeThingBRE *>(newCell));
 		}
 	}
-	rva003D5FC0();
-	goalCell->rva003F6F10();
+	reinterpret_cast<PathfindCellInfoPool *>(this)->reset();
+	reinterpret_cast<Rva003F7380State *>(goalCell)->finishReset();
 	return 0;
 }
