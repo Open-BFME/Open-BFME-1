@@ -34,6 +34,11 @@ private:
 
 class W3DShroudMaterialPassClass : public MaterialPassClass
 {
+public:
+	// Retail 0x011209C4 slots 2 and 3; rowed under these names.
+	virtual void Install_Materials(void) const;
+	virtual void UnInstall_Materials(void) const;
+
 private:
 	friend void forceW3DShroudMaterialPassClassDeletingDestructor();
 };
