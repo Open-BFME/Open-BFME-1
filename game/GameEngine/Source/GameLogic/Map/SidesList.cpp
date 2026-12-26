@@ -67,57 +67,6 @@
 
 inline AsciiString::~AsciiString() { ((StringBase<char>*)this)->releaseBuffer(); }
 
-struct BfmeSidesListXferVersion
-{
-	UnsignedByte m_version;
-	UnsignedByte m_currentVersion;
-};
-
-// BFME's Xfer interface predates the Zero Hour vtable layout used by the
-// released headers. Keep the retail slots local to this translation unit.
-class BfmeSidesListXfer
-{
-public:
-	virtual void slot00();
-	virtual void slot01();
-	virtual void slot02();
-	virtual void slot03();
-	virtual Bool isLightCRC();
-	virtual void slot05();
-	virtual void slot06();
-	virtual void slot07();
-	virtual void slot08();
-	virtual void slot09();
-	virtual void xferVersion(BfmeSidesListXferVersion *version);
-	virtual void slot11();
-	virtual void slot12();
-	virtual void slot13();
-	virtual void slot14();
-	virtual void slot15();
-	virtual void slot16();
-	virtual void slot17();
-	virtual void slot18();
-	virtual void slot19();
-	virtual void xferCoord2D(Coord2D *value);
-	virtual void slot21();
-	virtual void slot22();
-	virtual void slot23();
-	virtual void xferCoord3D(Coord3D *value);
-	virtual void slot25();
-	virtual void xferAsciiString(AsciiString *value);
-	virtual void xferReal(Real *value);
-	virtual void slot28();
-	virtual void xferUnsignedInt(UnsignedInt *value);
-	virtual void xferInt(Int *value);
-	virtual void slot31();
-	virtual void slot32();
-	virtual void slot33();
-	virtual void slot34();
-	virtual void xferBool(Bool *value);
-};
-
-class Xfer; class MidVirtualSlot90Receiver; Xfer &Rva0010C3C0(MidVirtualSlot90Receiver *receiver, void *value);
-
 static const Int K_SIDES_DATA_VERSION_1 = 1;
 static const Int K_SIDES_DATA_VERSION_2 = 2;	// includes Team list.
 static const Int K_SIDES_DATA_VERSION_3 = 3;	// includes Team list.
@@ -820,43 +769,9 @@ void SidesList::loadPostProcess( void )
 
 /* ********* BuildListInfo class ****************************/
 /**
- BuildListInfo - Constructor.
+ BuildListInfo - Constructor, DoXfer, LoadPostProcess and the destructor below live in
+ BuildListInfoDestructors.cpp, which owns the class's retail vtable.
 */
-BuildListInfo::BuildListInfo(void) :
-m_nextBuildList(NULL),
-m_renderObj(NULL),
-m_shadowObj(NULL),
-m_isInitiallyBuilt(false),
-m_numRebuilds(0),
-m_angle(0),
-m_script(AsciiString::TheEmptyString),
-m_health(100),
-m_whiner(true),
-m_unsellable(false),
-m_repairable(true),
-m_objectID(INVALID_ID),
-m_objectTimestamp(0),
-m_underConstruction(false),
-m_isSupplyBuilding(false),
-m_desiredGatherers(0),
-m_currentGatherers(0),
-m_automaticallyBuild(true),
-m_priorityBuild(false),
-m_buildingName(AsciiString::TheEmptyString)
-{
-	// Added by Sadullah Nader
-	// these initialized values are necessary!!!
-	m_location.zero();
-	m_rallyPointOffset.x = 0.0f;
-	m_rallyPointOffset.y = 0.0f;
-	m_selected = FALSE;
-
-	Int i;
-	for (i=0; i<MAX_RESOURCE_GATHERERS; i++) 
-	{
-		m_resourceGatherers[i] = INVALID_ID;
-	}
-}
 
 /**
  BuildListInfo - Destructor - note - if linked, deletes linked items.
@@ -906,68 +821,6 @@ BuildListInfo *BuildListInfo::duplicate(void)
 	}
 	return first;
 }
-
-// ------------------------------------------------------------------------------------------------
-/** CRC */
-// ------------------------------------------------------------------------------------------------
-// ?crc@BuildListInfo@@MAEXPAVXfer@@@Z present-unmatched
-void BuildListInfo::crc( Xfer *xfer )
-{
-
-}  // end crc
-
-// ------------------------------------------------------------------------------------------------
-/** Xfer method
-	* Version Info:
-	* 1: Initial version */
-// ------------------------------------------------------------------------------------------------
-void BuildListInfo::xfer( Xfer *xfer )
-{
-	BfmeSidesListXfer *bfmeXfer = (BfmeSidesListXfer *)xfer;
-	if (bfmeXfer->isLightCRC())
-		return;
-
-	// version
-	BfmeSidesListXferVersion version;
-	version.m_version = 1;
-	version.m_currentVersion = 1;
-	bfmeXfer->xferVersion( &version );
-
-	bfmeXfer->xferAsciiString( &m_buildingName );
-	bfmeXfer->xferAsciiString( &m_templateName );
-	bfmeXfer->xferCoord3D( &m_location );
-	bfmeXfer->xferCoord2D( &m_rallyPointOffset );
-	bfmeXfer->xferReal( &m_angle );
-	bfmeXfer->xferBool( &m_isInitiallyBuilt );
-	bfmeXfer->xferUnsignedInt( &m_numRebuilds );
-	bfmeXfer->xferAsciiString( &m_script );
-	bfmeXfer->xferInt( &m_health );
-	bfmeXfer->xferBool( &m_whiner );
-	bfmeXfer->xferBool( &m_unsellable );
-	bfmeXfer->xferBool( &m_repairable );
-	bfmeXfer->xferBool( &m_automaticallyBuild );
-	// m_renderObj we don't need to xfer this, its for the editor only
-	// m_shadowObj we don't need to xfer this, its for the editor only
-	// m_selected we don't need to xfer this, its for the editor only
-	Rva0010C3C0((MidVirtualSlot90Receiver *)xfer, &m_objectID );
-	bfmeXfer->xferUnsignedInt( &m_objectTimestamp );
-	bfmeXfer->xferBool( &m_underConstruction );
-	for (Int i = 0; i < MAX_RESOURCE_GATHERERS; ++i)
-		Rva0010C3C0((MidVirtualSlot90Receiver *)xfer, &m_resourceGatherers[i] );
-	bfmeXfer->xferBool( &m_isSupplyBuilding );
-	bfmeXfer->xferInt( &m_desiredGatherers );
-	bfmeXfer->xferBool( &m_priorityBuild );
-	bfmeXfer->xferInt( &m_currentGatherers );
-
-}  // end xfer
-
-// ------------------------------------------------------------------------------------------------
-/** Load post process */
-// ------------------------------------------------------------------------------------------------
-void BuildListInfo::loadPostProcess( void )
-{
-
-}  // end loadPostProcess
 
 /* ********* TeamsInfoRec class ****************************/
 // stale marker removed: ??0TeamsInfoRec@@QAE@XZ is matched from this file

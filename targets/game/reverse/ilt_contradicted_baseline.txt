@@ -1672,12 +1672,10 @@ functions	0x00192190	??$__uninitialized_copy@PBVArmorTemplateSet@@PAV1@@_STL@@YA
 functions	0x001921E0	??$__uninitialized_fill_n@PAUHorzLine@@IU1@@_STL@@YAPAUHorzLine@@PAU1@IABU1@ABU__false_type@0@@Z
 functions	0x001924E0	??$__uninitialized_copy@PAUHorzLine@@PAU1@@_STL@@YAPAUHorzLine@@PAU1@00ABU__false_type@0@@Z
 functions	0x00192630	?writeDataChunk@LibraryMapLists@@QAEXAAVDataChunkOutput@@@Z
-functions	0x00192A90	?xfer@BuildListInfo@@MAEXPAVXfer@@@Z
 functions	0x00192D10	?rbegin@?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE?AV?$reverse_iterator@PAVAsciiString@@@2@XZ
 functions	0x00192D80	??0?$pair@$$CBVAsciiString@@V1@@_STL@@QAE@ABVAsciiString@@0@Z
 functions	0x00193430	??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@_STL@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@_STL@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@1@@Z
 functions	0x00193C40	?Get_Key@?$PrimitiveAnimationChannelClass@VVector3@@@@QBEABVKeyClass@1@H@Z
-functions	0x00193EC0	?loadPostProcess@BuildListInfo@@MAEXXZ
 functions	0x00193F60	?writeTeams@SidesList@@QAEXAAVDataChunkOutput@@@Z
 functions	0x00194050	??0LibraryMapsParser@@QAE@PAX000@Z
 functions	0x00195120	??$find@H@?$_Rb_tree@HU?$pair@$$CBHI@_STL@@U?$_Select1st@U?$pair@$$CBHI@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHI@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHI@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHI@_STL@@@2@@1@ABH@Z
