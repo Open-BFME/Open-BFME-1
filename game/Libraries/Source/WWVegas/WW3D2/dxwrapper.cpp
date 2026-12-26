@@ -57,7 +57,12 @@
 #include "dx8fvf.h"
 #include "dx8vertexbuffer.h"
 #include "dx8indexbuffer.h"
+// BFME keeps the mesh renderer behind a pointer (data_rows.csv, 0x0134B0E8),
+// but dx8renderer.h declares the Zero Hour object; hide that declaration here.
+#define TheDX8MeshRenderer TheDX8MeshRendererZeroHourObject
 #include "dx8renderer.h"
+#undef TheDX8MeshRenderer
+extern DX8MeshRendererClass *TheDX8MeshRenderer;
 #include "ww3d.h"
 #include "camera.h"
 #include "wwstring.h"
@@ -522,8 +527,8 @@ void DX8Wrapper::Shutdown(void)
 	_RenderDeviceShortNameTable.Clear();
 	_RenderDeviceDescriptionTable.Clear();
 
-	delete *reinterpret_cast<Rva00949D00Renderer **>(&TheDX8MeshRenderer);
-	*reinterpret_cast<Rva00949D00Renderer **>(&TheDX8MeshRenderer) = NULL;
+	delete reinterpret_cast<Rva00949D00Renderer *>(TheDX8MeshRenderer);
+	TheDX8MeshRenderer = NULL;
 	IsInitted = false;
 }
 
@@ -848,16 +853,11 @@ void Rva009EBBC0(int asset_type);							// 0x009EBBC0
 AssetReference Rva009EBDC0();									// 0x009EBDC0
 void Rva0090F050(void);										// 0x0090F050
 
-// BFME keeps the mesh renderer BEHIND A POINTER: both calls below arrive as
-// `mov ecx, dword ptr [0x0134B0E8]`, a load of the slot, where the address of
-// an object of the vendored header's shape would have been folded into the
-// operand of a `mov ecx, imm32`. symbols.csv agrees -- the slot is pinned as
-// ?TheDX8MeshRenderer@@3PAVDX8MeshRendererClass@@A -- but dx8renderer.h declares
-// the same storage as an object, so read the slot through a pointer type; the
-// cast is a layout no-op.
+// BFME keeps the mesh renderer behind a pointer; callers view it through the
+// type that carries the member they call.
 template <class T> static __forceinline T *dx8_mesh_renderer(void)
 {
-	return *reinterpret_cast<T **>(&TheDX8MeshRenderer);
+	return reinterpret_cast<T *>(TheDX8MeshRenderer);
 }
 
 // The two device slots this body calls. The BFME device is the stock D3D8
