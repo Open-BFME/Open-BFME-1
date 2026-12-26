@@ -29,9 +29,7 @@ class LANGameInfo
 {
 public:
 	~LANGameInfo();
-	LANGameInfo *getNext() { return m_next; }
 
-private:
 	UnsignedByte m_unknown[0x398];
 	LANGameInfo *m_next;
 };
@@ -138,7 +136,7 @@ void LANAPI::reset()
 	while (game)
 	{
 		LANGameInfo *deletable = game;
-		game = game->getNext();
+		game = game->m_next;
 		delete deletable;
 	}
 
