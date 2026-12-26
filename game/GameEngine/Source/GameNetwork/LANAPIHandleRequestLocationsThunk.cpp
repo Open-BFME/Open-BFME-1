@@ -44,8 +44,7 @@ public:
     explicit UnicodeString(const wchar_t *str) {
         ((StringBase<wchar_t> *)this)->StringBase<wchar_t>::StringBase(str);
     }
-    // Retail calls releaseBuffer (0x008881D0) directly, not the 0x0005EEA0 stub.
-    ~UnicodeString() { ((StringBase<wchar_t> *)this)->releaseBuffer(); }
+    ~UnicodeString();
     void set(const UnicodeString &that) {
         ((StringBase<wchar_t> *)this)->set(*(const StringBase<wchar_t> *)&that);
     }

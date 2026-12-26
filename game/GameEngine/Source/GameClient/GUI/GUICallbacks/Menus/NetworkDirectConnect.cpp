@@ -55,11 +55,6 @@
 #include "GameClient/Shell.h"
 #include "GameClient/GameWindowTransitions.h"
 
-// Retail inlines ~AsciiString at every scope exit and calls
-// StringBase<char>::releaseBuffer (0x00887940) directly, never the
-// 0x0005EE90 jmp body the out-of-line declaration would bind to.
-inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
-
 #ifndef _IPENUMERATION_H_
 #define _IPENUMERATION_H_
 class EnumeratedIP
