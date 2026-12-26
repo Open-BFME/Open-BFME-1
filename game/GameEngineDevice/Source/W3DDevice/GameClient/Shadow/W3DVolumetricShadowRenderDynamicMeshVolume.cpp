@@ -145,7 +145,7 @@ struct ShadowDevice007BC270 {
 };
 
 
-extern ShadowBuffer007BC270* lastActiveVertexBuffer;
+ShadowBuffer007BC270* lastActiveVertexBuffer = 0;
 extern int nShadowVertsInBuf,nShadowStartBatchVertex,nShadowIndicesInBuf,nShadowStartBatchIndex;
 extern int SHADOW_VERTEX_SIZE,SHADOW_INDEX_SIZE;
 // class, not struct: retail's datum at 0x01306EEC is

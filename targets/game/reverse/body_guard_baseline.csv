@@ -71,7 +71,6 @@ dir32,0x012F0770,?g_rva012F0770@@3VShellGameLoadScreen@@A,"retail 0x012F0770 is 
 dir32,0x012F0898,?g00251530Va012F0898@@3PAVRoute00251530@@A,"retail 0x012F0898 is already recorded as ?Clock00200420@@3PAUFrame00200420@@A (+147 more); reference that name, not a new one"
 dir32,0x012F7020,?nk@?1??getModuleNameKey@BeaconClientUpdate@@UBE?AW4NameKeyType@@XZ@4W43@A,"retail 0x012F7020 is already recorded as ?TheBeaconClientUpdatePool@?1??getClassMemoryPool@BeaconClientUpdate@@CAPAVMemoryPool@@XZ@4PAV3@A; reference that name,"
 dir32,0x012F7024,??_B?1??getModuleNameKey@BeaconClientUpdate@@UBE?AW4NameKeyType@@XZ@51,"retail 0x012F7024 is already recorded as ?$S288@?1??getClassMemoryPool@BeaconClientUpdate@@CAPAVMemoryPool@@XZ@4IA; reference that name, not a new one"
-dir32,0x01306F34,?lastActiveVertexBuffer@@3PAUShadowBuffer007BC270@@A,"nothing in the ledger owns 0x01306F34. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x01336E10,?obj@?1??getRva008876E0Singleton@@YAPAXXZ@4VRva008876E0Type@@A,the name encodes 0x008876E0 but retail reads 0x01336E10
 dir32,0x01336E2C,??_B?1??getRva008876E0Singleton@@YAPAXXZ@51,the name encodes 0x008876E0 but retail reads 0x01336E2C
 dir32,0x01336E30,?obj@?1??getRva008877A0Singleton@@YAPAXXZ@4VRva008877A0Type@@A,the name encodes 0x008877A0 but retail reads 0x01336E30
