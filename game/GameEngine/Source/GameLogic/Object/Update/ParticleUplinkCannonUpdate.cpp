@@ -58,7 +58,10 @@
 #include "GameLogic\Weapon.h"
 #include "GameLogic\TerrainLogic.h"
 #include "GameLogic\Module\SpecialPowerModule.h"
+// Declare the destructor: retail's body is 0x002A26C0 (ParticleUplinkCannonUpdateModuleDataDestructorThunk.cpp).
+#define ParticleUplinkCannonUpdateModuleData() virtual ~ParticleUplinkCannonUpdateModuleData(); ParticleUplinkCannonUpdateModuleData()
 #include "GameLogic\Module\ParticleUplinkCannonUpdate.h"
+#undef ParticleUplinkCannonUpdateModuleData
 #include "GameLogic\Module\PhysicsUpdate.h"
 #include "GameLogic\Module\LaserUpdate.h"
 #include "GameLogic\Module\ActiveBody.h"

@@ -89,6 +89,7 @@ class GameSpyGroupRoom
 {
 public:
 	GameSpyGroupRoom() { m_name = AsciiString::TheEmptyString; m_translatedName = UnicodeString::TheEmptyString; m_groupID = m_numWaiting = m_maxWaiting = m_numGames = m_numPlaying = 0; }
+	~GameSpyGroupRoom();	// retail body 0x004F9850, GameSpyGroupRoomDestructorThunk.cpp
 	AsciiString m_name;
 	// BFME's group-room record is one dword larger and the extra field sits
 	// here, not at the tail: the constructor @0x636D90 allocates a 0x34-byte

@@ -794,14 +794,7 @@ public:
 		REL_FRIEND		= ALLIES
 	};
 
-	Parameter(ParameterType type, int val = 0) : 
-		m_initialized(false),
-		m_paramType(type),
-		m_int(val),
-		m_real(0)
-	{
-		m_coord.x=0;m_coord.y=0;m_coord.z=0;
-	}
+	Parameter(ParameterType type, int val = 0);	// retail body 0x00352510
 
 private:
 	ParameterType	m_paramType;

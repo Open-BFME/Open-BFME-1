@@ -411,7 +411,7 @@ public:
 	inline Real getShockWaveTaperOff() const { return m_shockWaveTaperOff; }
 
 	inline Real getRequestAssistRange() const {return m_requestAssistRange;}
-	inline AsciiString getName() const { return m_name; }
+	AsciiString getName() const;	// retail body 0x001C2D90, Weapon_getName_Thunk.cpp
 	inline AsciiString getProjectileStreamName() const { return m_projectileStreamName; }
 	inline AsciiString getLaserName() const { return m_laserName; }
 	inline const AsciiString& getLaserBoneName() const { return m_laserBoneName; }

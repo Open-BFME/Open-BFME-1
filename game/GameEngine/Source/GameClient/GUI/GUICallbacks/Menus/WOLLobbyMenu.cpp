@@ -39,6 +39,8 @@
 // emitted an implicit ??0PlayerInfo@@QAE@ABV0@@Z COMDAT of the Zero Hour
 // layout. Declare it instead: the retail body is 0x004F1120 (Open2Records.cpp).
 #define PlayerInfo() PlayerInfo( const PlayerInfo &other ); PlayerInfo()
+// Declare the destructor: retail's body is 0x004F9850 (GameSpyGroupRoomDestructorThunk.cpp).
+#define GameSpyGroupRoom() ~GameSpyGroupRoom(); GameSpyGroupRoom()
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/GameEngine.h"
@@ -86,6 +88,7 @@ struct LobbyIndexLess_LocalView : public std::less<Int> {};
 typedef std::set<Int, LobbyIndexLess_LocalView> LobbyIndexSet_LocalView;
 
 #undef PlayerInfo
+#undef GameSpyGroupRoom
 
 #ifdef _INTERNAL
 // for occasional debugging...

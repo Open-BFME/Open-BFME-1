@@ -429,6 +429,7 @@ struct AICommandParms
 	Path*										m_path;
 
 	AICommandParms(AICommandType cmd, CommandSourceType cmdSource);
+	~AICommandParms();	// retail body 0x000D7330, AICommandParmsDtor.cpp
 };
 
 class AICommandParmsStorage

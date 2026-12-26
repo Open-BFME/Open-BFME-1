@@ -37,7 +37,10 @@
 #include "GameClient/GameInfoWindow.h"
 #include "GameClient/GameText.h"
 #include "GameClient/GadgetListBox.h"
+// Declare the destructor: retail's body is 0x006858A0 (LANGameInfoBodies.cpp).
+#define LANGameSlot() ~LANGameSlot(); LANGameSlot()
 #include "GameNetwork/LANGameInfo.h"
+#undef LANGameSlot
 #include "GameNetwork/LANAPICallbacks.h"
 #include "Common/MultiplayerSettings.h"
 #include "strtok_r.h"

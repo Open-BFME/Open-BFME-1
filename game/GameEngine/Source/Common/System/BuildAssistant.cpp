@@ -97,7 +97,11 @@ public:
 // unit emits that COMDAT copy; rename it so only retail's 0x000E59A0 (BFME reads
 // 0x204) is ?getAI@Object@@QAEPAVAIUpdateInterface@@XZ. Inlined calls are unchanged.
 #define getAI getAI_ZHLayout
+// Declare the copy constructor: retail's body is 0x000FFD10 (GeometryInfoCopyConstructor.cpp).
+#define GeometryInfo(a, b, c, d, e) GeometryInfo(const GeometryInfo &that); GeometryInfo(a, b, c, d, e)
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "Common/Geometry.h"
+#undef GeometryInfo
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a

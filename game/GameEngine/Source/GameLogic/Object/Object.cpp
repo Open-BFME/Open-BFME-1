@@ -50,7 +50,20 @@
 // COMDAT that clashes with the strong retail body 0x00268920 defined in
 // SpecialPowerTemplate_isShortcutPower_Thunk.cpp; this macro makes it a declaration.
 #define isShortcutPower() isShortcutPower() const; Bool zhInlineIsShortcutPower()
+// Declare the copy constructor: retail's body is 0x000FFD10 (GeometryInfoCopyConstructor.cpp).
+#define GeometryInfo(a, b, c, d, e) GeometryInfo(const GeometryInfo &that); GeometryInfo(a, b, c, d, e)
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "Common/Geometry.h"
+#undef GeometryInfo
+#include "Common/Snapshot.h"
+#include "Common/SubsystemInterface.h"
+#include "GameLogic/Scripts.h"
+// Declare AttackPriorityInfo::getName: retail's body is 0x001C2E20.
+#define getName(arg) BFME_GETNAME_##arg
+#define BFME_GETNAME_ getName()
+#define BFME_GETNAME_void getName(void) const; AsciiString getName_LocalView(void)
+#include "GameLogic/ScriptEngine.h"
+#undef getName
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a

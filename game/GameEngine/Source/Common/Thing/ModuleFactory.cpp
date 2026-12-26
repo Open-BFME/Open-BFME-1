@@ -707,7 +707,10 @@ public: \
 #include "GameLogic/Module/SquishCollide.h"
 #pragma pop_macro("MAKE_STANDARD_MODULE_MACRO")
 
+// Declare the destructor: retail's body is 0x00125E40 (ConvertToCarBombCrateCollideModuleDataDestructorThunk.cpp).
+#define ConvertToCarBombCrateCollideModuleData() virtual ~ConvertToCarBombCrateCollideModuleData(); ConvertToCarBombCrateCollideModuleData()
 #include "GameLogic/Module/ConvertToCarBombCrateCollide.h"
+#undef ConvertToCarBombCrateCollideModuleData
 #include "GameLogic/Module/ConvertToHijackedVehicleCrateCollide.h"
 #include "GameLogic/Module/HealCrateCollide.h"
 #pragma push_macro("MAKE_STANDARD_MODULE_DATA_MACRO_ABC")

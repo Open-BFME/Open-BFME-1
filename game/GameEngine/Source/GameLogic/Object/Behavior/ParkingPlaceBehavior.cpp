@@ -34,6 +34,8 @@
 // non-retail 142-byte COMDAT here (Zero Hour AICommandParms); this macro turns it
 // into a declaration so calls bind to the retail body 0x000D86C0.
 #define aiMoveToPosition(a, b) aiMoveToPosition(a, b); void zhInlineAiMoveToPosition(a, b)
+// Declare the destructor: retail's body is 0x000D7330 (AICommandParmsDtor.cpp).
+#define AICommandParms(cmd, source) ~AICommandParms(); AICommandParms(cmd, source)
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 #include "Common/CRCDebug.h"
 #include "Common/Xfer.h"
