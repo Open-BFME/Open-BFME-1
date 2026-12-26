@@ -48,6 +48,14 @@ template <> void list<int >::push_back(const int &);
 template class _STL::list<int >;
 template class _STL::list<Gen_p4pod >;
 template class _STL::list<Gen_p8pod >;
+// Retail 0x00927600 inlines the comparison; RvaTreeInsertUniqueGenP12pod009282C0.cpp
+// emits that body, so only declare the functor here.
+_STLP_BEGIN_NAMESPACE
+_STLP_TEMPLATE_NULL struct less<Gen_p12pod> : public binary_function<Gen_p12pod, Gen_p12pod, bool>
+{
+	bool operator()(const Gen_p12pod &, const Gen_p12pod &) const;
+};
+_STLP_END_NAMESPACE
 template class _STL::list<Gen_p12pod >;
 template class _STL::list<Gen_p16pod >;
 template class _STL::list<Gen_p4cd >;

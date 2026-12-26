@@ -1,6 +1,8 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/scriptenginevtable /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
 #pragma comment(linker, "/alternatename:?setActionType@ScriptAction@@QAEXW4ScriptActionType@1@@Z=?setConditionType@Rva00354220Condition@@QAEXW4ConditionType@1@@Z")
+// Retail reaches 0x00352C20 through ILT 0x0003F94F; BfmeConv1653.cpp holds that body.
+#pragma comment(linker, "/alternatename:??1Script@@MAE@XZ=??1Script@@UAE@XZ")
 // These copies are not the retail bodies; keep them off the retail names.
 #define setActionType setActionType_LocalView
 #define updateDefaults updateDefaults_LocalView
@@ -939,30 +941,7 @@ Bool ScriptGroup::ParseGroupDataChunk(DataChunkInput &file, DataChunkInfo *info,
   Dtor - The condition and action deletes the rest of the list, but we have to loop & delete
 	all the scripts in out list.
 */
-// ??1Script@@MAE@XZ present-unmatched
-Script::~Script(void) 
-{
-	if (m_nextScript) {
-		Script *cur = m_nextScript;
-		Script *next;
-		while (cur) {
-			next = cur->getNext();
-			cur->setNextScript(NULL); // prevents recursion. 
-			cur->deleteInstance();
-			cur = next; 
-		}
-	}
-	if (m_condition) {
-		m_condition->deleteInstance();
-	}
-	if (m_action) {
-		m_action->deleteInstance();
-	}
-
-	if (m_actionFalse) {
-		m_actionFalse->deleteInstance();
-	}
-}
+// The retail body 0x00352C20 lives in BfmeConv1653.cpp; the Zero Hour body here was a second one.
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */

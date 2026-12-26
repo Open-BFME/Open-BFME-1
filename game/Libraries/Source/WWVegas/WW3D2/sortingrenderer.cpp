@@ -290,7 +290,7 @@ static DLListClass<SortingNodeStruct> sorted_list;
 static DLListClass<SortingNodeStruct> clean_list;
 static unsigned total_sorting_vertices;
 
-static SortingNodeStruct* Get_Sorting_Struct()
+SortingNodeStruct* Get_Sorting_Struct()
 {
 
 	SortingNodeStruct* state=clean_list.Head();

@@ -103,6 +103,12 @@ public:
 #include "Common/Geometry.h"
 #undef GeometryInfo
 
+// Declare GeometryInfo's copy constructor only: retail's body is 0x000FFD10 in
+// GeometryInfoCopyConstructor.cpp, the implicit Zero Hour copy differs.
+#define GeometryInfo(a, b, c, d, e) GeometryInfo(const GeometryInfo &); GeometryInfo(a, b, c, d, e)
+#include "Common/Geometry.h"
+#undef GeometryInfo
+
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a
 // `call rel32` into `jmp [__imp__free]` -- where ::operator delete (0x00881EB0)

@@ -95,6 +95,76 @@ NODE_ALLOC_TREE(ArmorTemplateSet, ArmorSetFlags)
 
 #include "Common/UnitTimings.h" //Contains the DO_UNIT_TIMINGS define jba.	
 
+// The retail body at 0x002E7AA0, as WeaponTemplateSetVectorInsertOverflowBody.cpp has it: node
+// allocator and no exception cleanup. push_back has to see a body, otherwise it stores the
+// unused tag byte, and the stock template would put a different copy on the retail name.
+// Retail copies the element as 21 plain words.
+struct WeaponTemplateSetWords { Int m_words[21]; };
+static __forceinline WeaponTemplateSetWords *copyWeaponTemplateSetWords(
+	WeaponTemplateSetWords *first, WeaponTemplateSetWords *last, WeaponTemplateSetWords *result )
+{
+	if( first != last )
+	{
+		do
+		{
+			new ( result ) WeaponTemplateSetWords( *first );
+			++first;
+			++result;
+		}
+		while( first != last );
+	}
+	return result;
+}
+static __forceinline WeaponTemplateSetWords *fillWeaponTemplateSetWords(
+	WeaponTemplateSetWords *result, unsigned int count, const WeaponTemplateSetWords &value )
+{
+	for( ; count > 0; --count )
+	{
+		new ( result ) WeaponTemplateSetWords( value );
+		++result;
+	}
+	return result;
+}
+template <> inline __declspec(noinline) void std::vector<WeaponTemplateSet>::_M_insert_overflow(
+	WeaponTemplateSet *position, const WeaponTemplateSet &value, const _STL::__false_type &,
+	size_type fillLength, bool atEnd )
+{
+	unsigned int oldSize = (unsigned int)( _M_finish - _M_start );
+	const unsigned int &growth = oldSize < fillLength ? fillLength : oldSize;
+	unsigned int length = growth + oldSize;
+
+	WeaponTemplateSetWords *newStart;
+	if( length )
+		newStart = (WeaponTemplateSetWords *)_STL::__node_alloc<true, 0>::allocate( length * sizeof( WeaponTemplateSet ) );
+	else
+		newStart = 0;
+
+	WeaponTemplateSetWords *newFinish = copyWeaponTemplateSetWords(
+		(WeaponTemplateSetWords *)_M_start, (WeaponTemplateSetWords *)position, newStart );
+	if( fillLength == 1 )
+	{
+		new ( newFinish ) WeaponTemplateSetWords( (const WeaponTemplateSetWords &)value );
+		++newFinish;
+	}
+	else
+		newFinish = fillWeaponTemplateSetWords( newFinish, fillLength, (const WeaponTemplateSetWords &)value );
+	if( !atEnd )
+		newFinish = (WeaponTemplateSetWords *)_STL::__uninitialized_copy( position, _M_finish,
+			(WeaponTemplateSet *)newFinish, reinterpret_cast<const _STL::__false_type &>( atEnd ) );
+	if( _M_start )
+		_STL::__node_alloc<true, 0>::deallocate( _M_start,
+			(unsigned int)( _M_end_of_storage._M_data - _M_start ) * sizeof( WeaponTemplateSet ) );
+	_M_finish = (WeaponTemplateSet *)newFinish;
+	_M_start = (WeaponTemplateSet *)newStart;
+	_M_end_of_storage._M_data = (WeaponTemplateSet *)( newStart + length );
+}
+namespace _STL
+{
+template void vector<WeaponTemplateSet, allocator<WeaponTemplateSet> >::_M_set( WeaponTemplateSet *, WeaponTemplateSet *, WeaponTemplateSet * );
+template WeaponTemplateSet *__uninitialized_copy( WeaponTemplateSet *, WeaponTemplateSet *, WeaponTemplateSet *, const __false_type & );
+template WeaponTemplateSet *__uninitialized_fill_n( WeaponTemplateSet *, size_t, const WeaponTemplateSet &, const __false_type & );
+}
+
 // vector<ArmorTemplateSet>::_M_insert_overflow is retail 0x00144170, a body
 // without an EH frame (ArmorTemplateSetVectorInsertOverflowBody.cpp).  The
 // push_back in parseArmorTemplateSet would instantiate it under /EHsc as a

@@ -550,9 +550,10 @@ public:
 	std::string getNick() { return m_nick; }
 	std::string getPassword() { return m_password; }
 
-	void setEmail(std::string email) { m_email = email; }
-	void setNick(std::string nick) { m_nick = nick; }
-	void setPassword(std::string password) { m_password = password; }
+	// Matched at 0x00658120 and after in GameSpyPSMessageQueue_setters.cpp.
+	void setEmail(std::string email);
+	void setNick(std::string nick);
+	void setPassword(std::string password);
 
 private:
 	MutexClass m_requestMutex;

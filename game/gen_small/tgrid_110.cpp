@@ -29,6 +29,13 @@ template class _STL::vector<Gen_t_002e1a90_p12cd >;
 struct Gen_t_002e20c0_p12cd { int a[3]; Gen_t_002e20c0_p12cd(); Gen_t_002e20c0_p12cd(const Gen_t_002e20c0_p12cd&); ~Gen_t_002e20c0_p12cd(); Gen_t_002e20c0_p12cd& operator=(const Gen_t_002e20c0_p12cd&); };
 bool operator==(const Gen_t_002e20c0_p12cd&, const Gen_t_002e20c0_p12cd&);
 bool operator<(const Gen_t_002e20c0_p12cd&, const Gen_t_002e20c0_p12cd&);
+// Retail 0x002E1520 inlines the list copy, as Rva002E2110KeyedListInsert.cpp emits it;
+// only declare that body and its two callers here.
+_STLP_BEGIN_NAMESPACE
+_STLP_TEMPLATE_NULL void _Construct<Gen_t_002e20c0_p12cd, Gen_t_002e20c0_p12cd>(Gen_t_002e20c0_p12cd *, const Gen_t_002e20c0_p12cd &);
+_STLP_TEMPLATE_NULL Gen_t_002e20c0_p12cd *__uninitialized_copy<Gen_t_002e20c0_p12cd *, Gen_t_002e20c0_p12cd *>(Gen_t_002e20c0_p12cd *, Gen_t_002e20c0_p12cd *, Gen_t_002e20c0_p12cd *, const __false_type &);
+_STLP_TEMPLATE_NULL Gen_t_002e20c0_p12cd *__uninitialized_fill_n<Gen_t_002e20c0_p12cd *, unsigned int, Gen_t_002e20c0_p12cd>(Gen_t_002e20c0_p12cd *, unsigned int, const Gen_t_002e20c0_p12cd &, const __false_type &);
+_STLP_END_NAMESPACE
 template class _STL::vector<Gen_t_002e20c0_p12cd >;
 // 0x002E3EA0 vec_p12cd
 struct Gen_t_002e3ea0_p12cd { int a[3]; Gen_t_002e3ea0_p12cd(); Gen_t_002e3ea0_p12cd(const Gen_t_002e3ea0_p12cd&); ~Gen_t_002e3ea0_p12cd(); Gen_t_002e3ea0_p12cd& operator=(const Gen_t_002e3ea0_p12cd&); };

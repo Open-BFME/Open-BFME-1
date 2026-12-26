@@ -38,6 +38,10 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 // The Zero Hour body below is not the retail one; keep it off the retail name.
 #define canFireWeaponAtObject canFireWeaponAtObject_LocalView
+// These helpers are inlined here and have no retail body of their own, so their
+// local copies take local names and cannot stand in for another file's copy.
+#define testStatus testStatus_ActionManagerView
+#define test test_ActionManagerView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/ActionManager.h"
@@ -100,6 +104,7 @@ static Bool appearsToContainFriendlies(const Object* obj, const Object* otherObj
 	return FALSE;
 }
 
+#undef testStatus
 // BFME's out-of-line status helpers predate the ZH inline wrappers in the supplied headers.
 class BFMEActionObject
 {
@@ -282,7 +287,7 @@ Bool ActionManager::canGetRepairedAt( const Object *obj, const Object *repairDes
 		return FALSE;
 
 	// Can't get repaired at something being sold
-	if( repairDest->testStatus(OBJECT_STATUS_SOLD) )
+	if( repairDest->testStatus_ActionManagerView(OBJECT_STATUS_SOLD) )
 		return FALSE;
 	
 	// only vehicles can go get repaired at something
@@ -459,7 +464,7 @@ Bool ActionManager::canEnterObject( const Object *obj, const Object *objectToEnt
 	}
 	
 	// Can't enter something being sold
-	if( objectToEnter->testStatus(OBJECT_STATUS_SOLD) )
+	if( objectToEnter->testStatus_ActionManagerView(OBJECT_STATUS_SOLD) )
 		return FALSE;
 	if ( obj->isKindOf( KINDOF_IGNORED_IN_GUI )  //As in, Angry Mob Members, Cargo Planes
 		|| obj->isKindOf( KINDOF_MOB_NEXUS )   
@@ -958,9 +963,9 @@ Bool ActionManager::canDisableVehicleViaHacking( const Object *obj, const Object
 		}
 
 		//If the enemy unit is stealthed and not detected, then we can't attack it!
-	if( objectToHack->testStatus( OBJECT_STATUS_STEALTHED ) && 
-			!objectToHack->testStatus( OBJECT_STATUS_DETECTED ) &&
-			!objectToHack->testStatus( OBJECT_STATUS_DISGUISED ) )
+	if( objectToHack->testStatus_ActionManagerView( OBJECT_STATUS_STEALTHED ) && 
+			!objectToHack->testStatus_ActionManagerView( OBJECT_STATUS_DETECTED ) &&
+			!objectToHack->testStatus_ActionManagerView( OBJECT_STATUS_DISGUISED ) )
 		{
 			return FALSE;
 		}
@@ -1090,9 +1095,9 @@ Bool ActionManager::canStealCashViaHacking( const Object *obj, const Object *obj
 		}
 
 		//If the enemy unit is stealthed and not detected, then we can't attack it!
-	if( objectToHack->testStatus( OBJECT_STATUS_STEALTHED ) && 
-			!objectToHack->testStatus( OBJECT_STATUS_DETECTED ) &&
-			!objectToHack->testStatus( OBJECT_STATUS_DISGUISED ) )
+	if( objectToHack->testStatus_ActionManagerView( OBJECT_STATUS_STEALTHED ) && 
+			!objectToHack->testStatus_ActionManagerView( OBJECT_STATUS_DETECTED ) &&
+			!objectToHack->testStatus_ActionManagerView( OBJECT_STATUS_DISGUISED ) )
 		{
 			return FALSE;
 		}
@@ -1159,14 +1164,14 @@ Bool ActionManager::canDisableBuildingViaHacking( const Object *obj, const Objec
 	}
 
 	
-	if ( objectToHack->isKindOf( KINDOF_REBUILD_HOLE ) || objectToHack->testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ))
+	if ( objectToHack->isKindOf( KINDOF_REBUILD_HOLE ) || objectToHack->testStatus_ActionManagerView( OBJECT_STATUS_UNDER_CONSTRUCTION ))
 		return FALSE;
 
 
 	//If the enemy unit is stealthed and not detected, then we can't attack it!
-	if( objectToHack->testStatus( OBJECT_STATUS_STEALTHED ) && 
-			!objectToHack->testStatus( OBJECT_STATUS_DETECTED ) &&
-			!objectToHack->testStatus( OBJECT_STATUS_DISGUISED ) )
+	if( objectToHack->testStatus_ActionManagerView( OBJECT_STATUS_STEALTHED ) && 
+			!objectToHack->testStatus_ActionManagerView( OBJECT_STATUS_DETECTED ) &&
+			!objectToHack->testStatus_ActionManagerView( OBJECT_STATUS_DISGUISED ) )
 	{
 		return FALSE;
 	}

@@ -833,6 +833,8 @@ void displayChallengeWinLoss( const Image *imageGeneral, const UnicodeString str
 	GadgetStaticTextSetText(challengeRemarks, strRemarks);
 }
 
+// Retail 0x004E4790 is matched in ScoreScreenFinishSinglePlayerInit.cpp; this Zero Hour body keeps off its name.
+#define finishSinglePlayerInit finishSinglePlayerInit_LocalView
 void finishSinglePlayerInit( void )
 {
 	Bool copyProtectOK = TRUE;
@@ -1020,6 +1022,7 @@ void finishSinglePlayerInit( void )
 	 && !TheCampaignManager->getCurrentCampaign()->isChallengeCampaign())
 		TheTransitionHandler->setGroup("ScoreScreenShow");
 }
+#undef finishSinglePlayerInit
 
 /** Special Init path for making this a single player replay Score Screen */
 //-------------------------------------------------------------------------------------------------

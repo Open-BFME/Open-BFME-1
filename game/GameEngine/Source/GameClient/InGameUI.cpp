@@ -64,6 +64,16 @@ template <> struct _List_node<Object *> : public _List_node_base {
 };
 }
 
+class Drawable;
+// Declared only: the retail bodies (0x000FDE20, 0x000FD7E0) are emitted by the
+// units that hold their rows, and the copy this unit would emit differs.
+namespace _STL
+{
+template <> void list<Drawable *, allocator<Drawable *> >::push_back(Drawable *const &);
+template <> list<Drawable *, allocator<Drawable *> >::iterator
+list<Drawable *, allocator<Drawable *> >::insert(iterator, Drawable *const &);
+}
+
 #define DEFINE_SHADOW_NAMES
 
 // BFME's placement operator delete is one shared 12-byte body that calls the

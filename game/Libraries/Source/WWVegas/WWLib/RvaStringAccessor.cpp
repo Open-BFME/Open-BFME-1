@@ -90,9 +90,29 @@ BfmeWideStringBase Rva00083DA0Host::copyStringAt1280( void )
 		reinterpret_cast<const char *>( this ) + 0x1280 );
 }
 
-class Rva0009F820String
+namespace _STL
+{
+
+template <class Type, class Alloc>
+class list
 {
 public:
+	list( const list &other );
+	~list();
+
+private:
+	void *m_node;
+};
+
+}
+
+// The copy constructor retail calls here, 0x0009F6E0, is the folded STLport
+// list copy the ledger matches as _STL::list<int>.
+class Rva0009F820String : public _STL::list<int, _STL::allocator<int> >
+{
+public:
+	Rva0009F820String( const _STL::list<int, _STL::allocator<int> > &source )
+		: _STL::list<int, _STL::allocator<int> >( source ) {}
 	Rva0009F820String( const Rva0009F820String &other );
 	~Rva0009F820String();
 };
@@ -106,8 +126,9 @@ public:
 // retail 0x0009F820, the string at +0x14
 Rva0009F820String Rva0009F820Host::copyStringAt14( void )
 {
-	return *reinterpret_cast<const Rva0009F820String *>(
-		reinterpret_cast<const char *>( this ) + 0x14 );
+	return Rva0009F820String( *reinterpret_cast<
+		const _STL::list<int, _STL::allocator<int> > *>(
+		reinterpret_cast<const char *>( this ) + 0x14 ) );
 }
 
 class Rva00193D20Host
@@ -469,3 +490,10 @@ BfmeRetailNarrowString Rva00759500Host::copyStringAt8( int )
 		reinterpret_cast<const char *>( this ) + 0x8 );
 }
 
+
+// Retail reaches these callees at the addresses below, where the matched bodies
+// carry the names on the right.
+// 0x00888400
+#pragma comment(linker, "/alternatename:??0?$StringBase@G@@QAE@ABV0@@Z=??0?$StringBase@G@@AAE@ABV0@@Z")
+// 0x00832150
+#pragma comment(linker, "/alternatename:??0Rva00537630String@@QAE@ABV0@@Z=??0locale@_STL@@QAE@ABV01@@Z")

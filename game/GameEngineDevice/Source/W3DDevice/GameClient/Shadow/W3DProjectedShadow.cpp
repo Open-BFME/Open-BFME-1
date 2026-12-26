@@ -1854,14 +1854,16 @@ void W3DShadowTextureManager::freeAllTextures(void)
 	texturePtrTable->Reset();
 }
 
+// COMDATs, like the equal copies in other files, so that they fold: retail
+// 0x007AEF40, 0x007AEF70 and 0x007AEFA0.
 /** Find texture in cache */
-W3DShadowTexture * W3DShadowTextureManager::peekTexture(const char * name)
+inline W3DShadowTexture * W3DShadowTextureManager::peekTexture(const char * name)
 {
 	return (W3DShadowTexture*)texturePtrTable->Find( name );
 }
 
 /** Get texture from cache and increment its reference count */
-W3DShadowTexture * W3DShadowTextureManager::getTexture(const char * name)
+inline __declspec(noinline) W3DShadowTexture * W3DShadowTextureManager::getTexture(const char * name)
 {	
 	W3DShadowTexture * text = peekTexture( name );
 	if ( text != NULL ) {
@@ -1871,7 +1873,7 @@ W3DShadowTexture * W3DShadowTextureManager::getTexture(const char * name)
 }
 
 /** Add texture to cache */
-Bool W3DShadowTextureManager::addTexture(W3DShadowTexture *newTexture)
+inline __declspec(noinline) Bool W3DShadowTextureManager::addTexture(W3DShadowTexture *newTexture)
 {
 	WWASSERT (newTexture != NULL);
 

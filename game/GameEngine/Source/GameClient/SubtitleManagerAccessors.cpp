@@ -3,6 +3,8 @@
 // BFME SubtitleManager indexed accessors.  Their release-build bounds failure
 // path feeds the original diagnostic strings through the shared debug manager.
 
+// Retail calls the ILT entry 0x00014952 (body 0x006ED320).
+#pragma comment(linker, "/alternatename:?getText@SubtitleEntry@@QBE?AVAsciiString@@XZ=?j_00014952@@YAXXZ")
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
@@ -49,6 +51,9 @@ template <typename T>
 class StringBase
 {
 	friend class AsciiString;
+
+public:
+	void set(const StringBase<T> &other);
 
 private:
 	StringBase(const StringBase<T> &src);
@@ -100,8 +105,9 @@ public:
 	AsciiString getText() const;
 	SubtitleEntry &operator=(const SubtitleEntry &that)
 	{
-		m_text = that.m_text;
-		m_label = that.m_label;
+		// Retail 0x006ED250 calls StringBase<char>::set (0x00887C90) directly.
+		((StringBase<char> *)&m_text)->set(*(const StringBase<char> *)&that.m_text);
+		((StringBase<char> *)&m_label)->set(*(const StringBase<char> *)&that.m_label);
 		m_bulk = that.m_bulk;
 		m_tailFirst = that.m_tailFirst;
 		m_tailSecond = that.m_tailSecond;

@@ -34,7 +34,7 @@
 
 // Public Data ////////////////////////////////////////////////////////////////////////////////////
 NameKeyGenerator *TheNameKeyGenerator = NULL;  ///< name key gen. singleton
-AsciiString AsciiString::TheEmptyString;
+// AsciiString::TheEmptyString is defined in Common/System/AsciiString.cpp.
 
 //------------------------------------------------------------------------------------------------- 
 // ??0NameKeyGenerator@@QAE@XZ

@@ -35,6 +35,12 @@
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
+// Declare SkirmishGameInfo's constructor only: retail's body is 0x00075C10 in
+// SkirmishGameInfoCtor.cpp, the Zero Hour inline differs.
+#define SkirmishGameInfo() SkirmishGameInfo(); void zeroHourCtor_LocalView()
+#include "GameNetwork/GameInfo.h"
+#undef SkirmishGameInfo
+
 #include "Common/FileSystem.h"
 #include "Common/GameEngine.h"
 //#include "Common/GameLOD.h"

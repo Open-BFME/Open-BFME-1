@@ -505,6 +505,8 @@ RenderObjClass * SimpleSceneIterator::Current_Item(void)
 struct BfmeSceneVectorElement
 {
 	BfmeSceneVectorElement();
+	// Retail 0x00943650, owned by Rva00943650OwnerCtor.cpp.
+	#pragma comment(linker, "/alternatename:??0BfmeSceneVectorElement@@QAE@XZ=??0Rva00943650Owner@@QAE@XZ")
 	~BfmeSceneVectorElement();
 	unsigned char bytes[0x1c];
 };
@@ -518,6 +520,8 @@ struct Gen_uw_0002e866
 {
 	Gen_00943CF0_Node *head;
 	~Gen_uw_0002e866();
+	// The call target is ILT 0x0002E866 (body 0x00712E90, _Slist_base destructor).
+	#pragma comment(linker, "/alternatename:??1Gen_uw_0002e866@@QAE@XZ=?j_0002e866@@YAXXZ")
 };
 
 // The six copied floats and the scale field are witnessed by retail
@@ -571,6 +575,8 @@ class BfmeSceneVector
 {
 	void clear(Gen_uw_0002e866 *objects);
 	void process(Gen_00943CF0_Node **objects);
+	// Retail 0x00943CF0, owned by Gen_00943CF0.cpp.
+	#pragma comment(linker, "/alternatename:?process@BfmeSceneVector@@AAEXPAPAUGen_00943CF0_Node@@@Z=?process@Gen_00943CF0@@QAEXPAPAUGen_00943CF0_Node@@@Z")
 
 	Rva00943FF0Bounds bounds;
 	BfmeSceneVectorElement *vector;

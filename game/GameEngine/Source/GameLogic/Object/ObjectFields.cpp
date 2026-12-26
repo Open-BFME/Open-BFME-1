@@ -48,6 +48,9 @@
 // rename it so only retail-equal copies carry the name. Inlined calls are
 // unchanged.
 #define getLegalSurfaces getLegalSurfaces_LocalView
+// Object::setDisabled (0x001CE790) is matched in Object.cpp; it is inlined here, so
+// the local copy takes its own name.
+#define setDisabled setDisabled_ObjectFieldsView
 #include "GameLogic/Object.h"
 
 //-------------------------------------------------------------------------------------------------
@@ -493,12 +496,7 @@ public:
 	Locomotor*		m_curLocomotor;										///< +0x1cc
 };
 
-//-------------------------------------------------------------------------------------------------
-// ?isUsingAirborneLocomotor@Object@@QBE_NXZ
-Bool Object::isUsingAirborneLocomotor( void ) const
-{
-	return ( m_ai && m_ai->getCurLocomotor() && ((m_ai->getCurLocomotor()->getLegalSurfaces() & (1 << 3)) != 0) );
-}
+// Object::isUsingAirborneLocomotor (0x001C1770) is matched in Object.cpp.
 
 //-------------------------------------------------------------------------------------------------
 // ?findSpecialPowerWithOverridableDestinationActive@Object@@QBEPAVSpecialPowerUpdateInterface@@W4SpecialPowerType@@@Z
@@ -528,12 +526,11 @@ extern GameLogic* TheGameLogic;
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ?isKindOf@Thing@@QBE_NW4KindOfType@@@Z
-// Helper copy: the retail definition lives in Thing_isKindOf.cpp.
-// Inline keeps this one a select-any COMDAT, so the two do not collide.
-inline Bool Thing::isKindOf( KindOfType k ) const
+// Thing::isKindOf as didEnterOrExit inlines it. The retail body at 0x000A2CF0 is
+// matched in Thing_isKindOf.cpp, and testStatusRva001CC880 calls that one.
+static __forceinline Bool inlinedIsKindOf( const Thing* thing, KindOfType k )
 {
-	const Overridable* tmpl = *(const Overridable* const*)((const char*)this + 4);
+	const Overridable* tmpl = *(const Overridable* const*)((const char*)thing + 4);
 	if (tmpl != NULL)
 		tmpl = tmpl->getFinalOverride();
 	return ((const ThingTemplate*)tmpl)->isKindOf(k);
@@ -543,7 +540,7 @@ inline Bool Thing::isKindOf( KindOfType k ) const
 // ?didEnterOrExit@Object@@IBE_NXZ
 Bool Object::didEnterOrExit( void ) const
 {
-	if (isKindOf(KINDOF_INERT))
+	if (inlinedIsKindOf(this, KINDOF_INERT))
 		return FALSE;
 
 	UnsignedInt now = TheGameLogic->getFrame();

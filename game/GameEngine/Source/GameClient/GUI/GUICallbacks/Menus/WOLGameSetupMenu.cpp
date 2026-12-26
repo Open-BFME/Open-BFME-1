@@ -921,6 +921,11 @@ public:
 		PEERRESPONSE_MAX
 	} peerResponseType;
 
+	PeerResponse() {}
+	// Declared only: PeerResponseCopies.cpp owns the retail layout copies.
+	PeerResponse(const PeerResponse &that);
+	PeerResponse &operator=(const PeerResponse &that);
+
 	std::string groupRoomName; // can't be in union
 
 	std::string nick;   // can't be in a union

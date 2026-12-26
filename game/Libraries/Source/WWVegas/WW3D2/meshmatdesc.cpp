@@ -61,6 +61,9 @@
 // ahead of meshmatdesc.h, whose MatBufferClass already uses it.
 #include "sharebuf.h"
 template<> ShareBufferClass<VertexMaterialClass *>::~ShareBufferClass(void);
+// This copy constructor lives in sharebuf.cpp with its retail body
+// (0x00929D40); the header body has no alignment and differs.
+template<> ShareBufferClass<VertexMaterialClass *>::ShareBufferClass(const ShareBufferClass<VertexMaterialClass *> &);
 #include "meshmatdesc.h"
 #include "texture.h"
 #include "vertmaterial.h"
@@ -506,6 +509,10 @@ void MeshMatDescClass::Make_UV_Array_Unique(int pass,int stage)
 		UV[uvindex] = unique_uv;
 	}
 }
+
+// Retail body 0x0092A090 is in sharebuf.cpp. Declared here and not above:
+// earlier, it would change the code of Make_UV_Array_Unique.
+template<> ShareBufferClass<unsigned>::ShareBufferClass(const ShareBufferClass<unsigned> &);
 
 void MeshMatDescClass::Make_Color_Array_Unique(int array)
 {

@@ -74,6 +74,8 @@ template class _STL::vector<Gen_t_00366730_p128pod >;
 struct Gen_t_00368d50_p16cd { int a[4]; Gen_t_00368d50_p16cd(); Gen_t_00368d50_p16cd(const Gen_t_00368d50_p16cd&); ~Gen_t_00368d50_p16cd(); Gen_t_00368d50_p16cd& operator=(const Gen_t_00368d50_p16cd&); };
 bool operator==(const Gen_t_00368d50_p16cd&, const Gen_t_00368d50_p16cd&);
 bool operator<(const Gen_t_00368d50_p16cd&, const Gen_t_00368d50_p16cd&);
+// The copy loop at 0x001C2CF0 is matched with BfmeTargetXIUseXI.cpp's view of the payload.
+namespace _STL { template <> Gen_t_00368d50_p16cd *__copy(Gen_t_00368d50_p16cd *, Gen_t_00368d50_p16cd *, Gen_t_00368d50_p16cd *, const random_access_iterator_tag &, int *); }
 template class _STL::vector<Gen_t_00368d50_p16cd >;
 // 0x00368DF0 deque_p12cd
 struct Gen_t_00368df0_p12cd { int a[3]; Gen_t_00368df0_p12cd(); Gen_t_00368df0_p12cd(const Gen_t_00368df0_p12cd&); ~Gen_t_00368df0_p12cd(); Gen_t_00368df0_p12cd& operator=(const Gen_t_00368df0_p12cd&); };

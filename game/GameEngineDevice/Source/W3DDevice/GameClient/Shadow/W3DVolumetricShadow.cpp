@@ -1692,87 +1692,19 @@ void W3DVolumetricShadow::Update()
 /** Update shadow volumes belonging to all meshes of this shadow caster.
 *	Use zoffset to extend shadows below object's base by given amount.
 */
-// ?updateVolumes@W3DVolumetricShadow@@ present-unmatched
-void W3DVolumetricShadow::updateVolumes(Real zoffset)
+// updateVolumes, retail 0x007BF3C0, is defined in W3DVolumetricShadowUpdateVolumes.cpp.
+// These two keep the matched inline bodies that only updateVolumes called here.
+// ?forceW3DVolumetricShadowBoundingSphere@@YAPAXXZ absent-from-retail
+void *forceW3DVolumetricShadowBoundingSphere()
 {
-	Int i,j;
-
-	HLodClass *hlod=(HLodClass *)m_robj;
-	MeshClass *mesh;
-	static AABoxClass aaBox;
-	static SphereClass sphere;
-	Int meshIndex;
-
-	DEBUG_ASSERTCRASH(hlod != NULL,("updateVolumes : hlod is NULL!"));
-
-	Bool parentVis=m_robj->Is_Really_Visible();
-
-	for( i = 0; i < MAX_SHADOW_LIGHTS; i++ )
-	{
-		for (j=0; j<m_geometry->getMeshCount(); j++)
-		{
-			meshIndex=m_geometry->getMesh(j)->m_meshRobjIndex;
-
-			if (meshIndex >= 0)
-				mesh = (MeshClass *)hlod->Peek_Lod_Model(0,meshIndex);
-			else
-				mesh = (MeshClass *)m_robj;
-
-			if (mesh) 
-			{	
-				if (!mesh->Is_Not_Hidden_At_All())
-					continue;
-
-				/**@todo: Getting the transform of the mesh may be forcing a full hierarchy evaluation.
-					Expensive for off-screen models... do we really need this?	*/
-				//Extend floor of model by 'zoffset' to compensate for flying units.
-				updateMeshVolume(j, i, &mesh->Get_Transform(), mesh->Get_Bounding_Box(),m_robj->Get_Position().Z - zoffset);
-				//update visibility if not set yet
-				if (m_shadowVolume[i][j])
-				{
-					if(m_shadowVolume[i][j]->getVisibleState() ==	Geometry::STATE_UNKNOWN)
-					{	//Updating the mesh volume didn't update the visibility, must do it here.
-						//First check against bounding sphere
-						if (parentVis)
- 						{ //parent is visible so most likely all sub_objects are also visible so probably all shadows also visible.
- 						  //skip additional visibility tests
- 							m_shadowVolume[i][j]->setVisibleState(Geometry::STATE_VISIBLE);
- 						}
- 						else
-						{	sphere=m_shadowVolume[i][j]->getBoundingSphere();
-							sphere.Center += mesh->Get_Transform().Get_Translation();
-							CollisionMath::OverlapType result=CollisionMath::Overlap_Test(*shadowCameraFrustum,sphere);
-							if (result == CollisionMath::OVERLAPPED)
-							{	//do a more accurate test against bounding box.
-								aaBox=m_shadowVolume[i][j]->getBoundingBox();
-								aaBox.Translate(mesh->Get_Transform().Get_Translation());	//translate bounding box to world space.
-								if (CollisionMath::Overlap_Test(*shadowCameraFrustum,aaBox) != CollisionMath::OUTSIDE)
-									m_shadowVolume[i][j]->setVisibleState(Geometry::STATE_VISIBLE);
-								else
-									m_shadowVolume[i][j]->setVisibleState(Geometry::STATE_INVISIBLE);
-							}
-							else
-								m_shadowVolume[i][j]->setVisibleState((Geometry::VisibleState)result);
-						}
-					}
-					if (m_shadowVolume[i][j]->getVisibleState() ==	Geometry::STATE_VISIBLE)
-					{	//shadow volume is visible.  Add it to list of rendertasks.
-						W3DBufferManager::W3DVertexBufferSlot *vbSlot=m_shadowVolumeVB[i][j];
-						if (vbSlot)
-						{	//add to static mesh volume list.
-							W3DBufferManager::W3DRenderTask *oldTask=vbSlot->m_VB->m_renderTaskList;
-							vbSlot->m_VB->m_renderTaskList=&m_shadowVolumeRenderTask[i][j];
-							vbSlot->m_VB->m_renderTaskList->m_nextTask=oldTask;
-						}
-						else
-						{
-							TheW3DVolumetricShadowManager->addDynamicShadowTask(&m_shadowVolumeRenderTask[i][j]);
-						}
-					}
-				}
-			}
-		}	// end for j
-	}  // end for, i
+	SphereClass &(Geometry::*function)(void) = &Geometry::getBoundingSphere;
+	return *(void **)&function;
+}
+// ?forceW3DVolumetricShadowDynamicTask@@YAPAXXZ absent-from-retail
+void *forceW3DVolumetricShadowDynamicTask()
+{
+	void (W3DVolumetricShadowManager::*function)(W3DVolumetricShadowRenderTask *) = &W3DVolumetricShadowManager::addDynamicShadowTask;
+	return *(void **)&function;
 }
 
 /*floorZ is the assumed ground height below the model.  The code will try to extrude shadows just long enough to hit this point in order

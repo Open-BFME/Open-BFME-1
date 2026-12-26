@@ -34,6 +34,11 @@
 #include <stdlib.h>
 #include <windows.h>
 
+// Declare GeometryInfo's copy constructor only: retail's body is 0x000FFD10 in
+// GeometryInfoCopyConstructor.cpp, the implicit Zero Hour copy differs.
+#define GeometryInfo(a, b, c, d, e) GeometryInfo(const GeometryInfo &); GeometryInfo(a, b, c, d, e)
+#include "Common/Geometry.h"
+#undef GeometryInfo
 #include "Common/GameState.h"
 #include "Common/GlobalData.h"
 #include "Common/PerfTimer.h"

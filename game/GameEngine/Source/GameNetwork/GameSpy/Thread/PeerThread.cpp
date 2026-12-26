@@ -48,7 +48,11 @@ extern "C" void qr2_keybuffer_add(void *keybuffer, int keyid);
 #include "GameNetwork/IPEnumeration.h"
 #include "GameNetwork/GameSpy/BuddyThread.h"
 #include "GameNetwork/GameSpy/PeerDefs.h"
+// PeerResponseCopies.cpp owns the retail copies of these two members; the Zero Hour
+// layout would generate different ones here.
+#define peerResponseType peerResponseType; PeerResponse() {} PeerResponse(const PeerResponse &that); PeerResponse &operator=(const PeerResponse &that)
 #include "GameNetwork/GameSpy/PeerThread.h"
+#undef peerResponseType
 #include "GameNetwork/GameSpy/PersistentStorageThread.h"
 #include "GameNetwork/GameSpy/ThreadUtils.h"
 

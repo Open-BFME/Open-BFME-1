@@ -13,6 +13,12 @@
 
 #include <vector>
 
+// Retail 0x000CB000 calls memmove through the import table; without /MD this
+// file would emit another body first, so it only declares the instantiation.
+_STLP_BEGIN_NAMESPACE
+_STLP_TEMPLATE_NULL int *__copy_ptrs<int *, int *>(int *, int *, int *, const __true_type &);
+_STLP_END_NAMESPACE
+
 struct Gen_p1pod { char a; };
 bool operator==(const Gen_p1pod&, const Gen_p1pod&);
 bool operator<(const Gen_p1pod&, const Gen_p1pod&);

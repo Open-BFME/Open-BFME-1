@@ -62,9 +62,49 @@
 // member, where it cannot shift an offset the other matched bodies here rely on.
 // Declare its destructor in this TU's header view so calls resolve to the
 // separately owned BFME body instead of emitting a second implicit destructor.
+// FlightDeckInfo is private; name it for the vector declaration below.
+#define m_spaces m_spaces; public: typedef FlightDeckInfo FlightDeckInfoAccess; private:
 #define m_inUseByForLanding m_inUseByForLanding; ~RunwayInfo(void); ObjectID m_bfmeRunwayTail
 #include "GameLogic/Module/FlightDeckBehavior.h"
 #undef m_inUseByForLanding
+#undef m_spaces
+
+// The retail body at 0x00231A00, as FlightDeckInfoVectorInsertOverflowBody.cpp has it: node
+// allocator and no exception cleanup. push_back has to see a body, otherwise it stores the
+// unused tag byte, and the stock template would put a different copy on the retail name.
+template <> inline __declspec(noinline) void std::vector<FlightDeckBehavior::FlightDeckInfoAccess>::_M_insert_overflow(
+	FlightDeckBehavior::FlightDeckInfoAccess *position, const FlightDeckBehavior::FlightDeckInfoAccess &value, const _STL::__false_type &,
+	size_type fillLength, bool atEnd )
+{
+	const _STL::__false_type &tag = reinterpret_cast<const _STL::__false_type &>( atEnd );
+	const size_type oldSize = size();
+	const size_type &growth = oldSize < fillLength ? fillLength : oldSize;
+	const size_type length = growth + oldSize;
+
+	FlightDeckBehavior::FlightDeckInfoAccess *newStart = length ? (FlightDeckBehavior::FlightDeckInfoAccess *)
+		_STL::__node_alloc<true, 0>::allocate( length * sizeof( FlightDeckBehavior::FlightDeckInfoAccess ) ) : 0;
+	FlightDeckBehavior::FlightDeckInfoAccess *newFinish = _STL::__uninitialized_copy( _M_start, position, newStart, tag );
+	if( fillLength == 1 )
+	{
+		_STL::_Construct( newFinish, value );
+		++newFinish;
+	}
+	else
+		newFinish = _STL::__uninitialized_fill_n( newFinish, fillLength, value, tag );
+	if( !atEnd )
+		newFinish = _STL::__uninitialized_copy( position, _M_finish, newFinish, tag );
+	if( _M_start )
+		_STL::__node_alloc<true, 0>::deallocate( _M_start,
+			( _M_end_of_storage._M_data - _M_start ) * sizeof( FlightDeckBehavior::FlightDeckInfoAccess ) );
+	_M_finish = newFinish;
+	_M_start = newStart;
+	_M_end_of_storage._M_data = newStart + length;
+}
+namespace _STL
+{
+template FlightDeckBehavior::FlightDeckInfoAccess *__uninitialized_copy( FlightDeckBehavior::FlightDeckInfoAccess *, FlightDeckBehavior::FlightDeckInfoAccess *, FlightDeckBehavior::FlightDeckInfoAccess *, const __false_type & );
+template FlightDeckBehavior::FlightDeckInfoAccess *__uninitialized_fill_n( FlightDeckBehavior::FlightDeckInfoAccess *, size_t, const FlightDeckBehavior::FlightDeckInfoAccess &, const __false_type & );
+}
 #include "GameLogic/Module/JetAIUpdate.h"
 #include "GameLogic/Module/ProductionUpdate.h"
 

@@ -65,7 +65,22 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 
+// Retail 0x00434660 is matched for the constructor name of the box context, so
+// the inlined helper struct of this file keeps a name of its own.
+#define OBBoxAPTContextStruct OBBoxAPTContextStruct_LocalView
+#include "always.h"
+#include "refcount.h"
+#include "simplevec.h"
+#include "vector3.h"
+#include "vector3i.h"
+#include "aaplane.h"
+// The deleting destructor at retail 0x0096ACA0 frees through the global delete,
+// so this class has no pool operators.
+#pragma push_macro("W3DMPO_GLUE")
+#undef W3DMPO_GLUE
+#define W3DMPO_GLUE(ARGCLASS)
 #include "aabtree.h"
+#pragma pop_macro("W3DMPO_GLUE")
 #include "aabtreebuilder.h"
 #include "wwdebug.h"
 #include "tri.h"
@@ -163,11 +178,9 @@ AABTreeClass::AABTreeClass(const AABTreeClass & that) :
  * HISTORY:                                                                                    *
  *   6/19/98    GTH : Created.                                                                 *
  *=============================================================================================*/
-// ?AABTreeClass::~AABTreeClass present-unmatched
-AABTreeClass::~AABTreeClass(void)
-{
-	Reset();
-}
+// Retail 0x0096A920 is matched as bfmeClearVJS in Common/BfmeConv1393.cpp; the
+// constructors here prove it is this destructor.
+#pragma comment(linker, "/alternatename:??1AABTreeClass@@UAE@XZ=?bfmeClearVJS@BfmeThingVJS@@QAEXXZ")
 
 /***********************************************************************************************
  * AABTreeClass::operator =  -- assignment operator                                            *

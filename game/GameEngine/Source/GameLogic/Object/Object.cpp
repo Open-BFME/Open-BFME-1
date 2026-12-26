@@ -5436,6 +5436,13 @@ struct Rva005A00B0AudioClientVtable
 	Rva005A00B0AddAudioEventCall addAudioEvent;
 };
 
+// Declared only: the retail bodies (0x000FDE20, 0x000FD7E0) are emitted by the
+// units that hold their rows, and the copy this unit would emit differs.
+namespace _STL
+{
+template <> void list<Drawable *, allocator<Drawable *> >::push_back(Drawable *const &);
+}
+
 // The matched CaveContain::changeTeamOnAllConnectedCaves caller invokes Object::defect for each connected cave.
 void Object::defect(Team *newTeam, UnsignedInt detectionTime)
 {

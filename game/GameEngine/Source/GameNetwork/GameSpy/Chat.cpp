@@ -140,8 +140,24 @@ Color GameSpyColor[GSCOLOR_MAX] =
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/PeerDefsRegisterTextWindow.cpp
 // ?registerTextWindow@GameSpyInfo@@UAEXPAVGameWindow@@@Z: retail body 0x00626060 lives in game/GameEngine/Source/GameNetwork/GameSpy/PeerDefsRegisterTextWindow.cpp; the Zero Hour body here was a second strong definition.
 // The removed body was the only emitter of the inline rows forced here.
+// insert_unique, 0x00625940, is matched in GameWindowTreeInsertUnique.cpp and _M_erase
+// is emitted by PeerDefs.cpp; the copies this file would emit differ.
+namespace _STL
+{
+typedef _Rb_tree<GameWindow *, GameWindow *, _Identity<GameWindow *>, less<GameWindow *>,
+	allocator<GameWindow *> > ChatGameWindowTree;
+typedef pair<ChatGameWindowTree::iterator, bool> ChatGameWindowInsertResult;
+template <> pair<ChatGameWindowTree::iterator, bool> ChatGameWindowTree::insert_unique(GameWindow *const &);
+template <> void ChatGameWindowTree::_M_erase(_Rb_tree_node<GameWindow *> *);
+}
+
 // ?forceChatGameWindowSetInsert@@YAPAXXZ absent-from-retail
 void *forceChatGameWindowSetInsert() { typedef std::set<GameWindow *> WindowSet; std::pair<WindowSet::iterator, bool> (WindowSet::*f)(GameWindow *const &) = &WindowSet::insert; return *(void **)&f; }
+// ?forceChatGameWindowInsertResult@@YAPAV?$pair@U?$_Rb_tree_iterator@PAVGameWindow@@U?$_Nonconst_traits@PAVGameWindow@@@_STL@@@_STL@@_N@_STL@@PAV12@ABU?$_Rb_tree_iterator@PAVGameWindow@@U?$_Nonconst_traits@PAVGameWindow@@@_STL@@@2@AB_N@Z absent-from-retail
+std::ChatGameWindowInsertResult *forceChatGameWindowInsertResult(const std::ChatGameWindowTree::iterator &it, const bool &added)
+{
+	return new std::ChatGameWindowInsertResult(it, added);
+}
 
 // ?unregisterTextWindow@GameSpyInfo@@ present-unmatched
 void GameSpyInfo::unregisterTextWindow( GameWindow *win )

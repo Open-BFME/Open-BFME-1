@@ -85,13 +85,17 @@ const FieldParse ShellMenuSchemeManager::m_shellMenuSchemeFieldParseTable[] =
 // Body is MASM exact-byte dump (game/masm_dumps/INI_parseShellMenuSchemeDefinition_581790.asm).
 // Retail @ 0x581790; C++ blocked on AsciiString::set vs StringBase::set(s,len) shape.
 
-ShellMenuSchemeLine::ShellMenuSchemeLine( void )
+// Select-any: ShellMenuSchemeManager_parseImagePart_Thunk.cpp keeps an equal copy.
+inline __declspec(noinline) ShellMenuSchemeLine::ShellMenuSchemeLine( void )
 {
 	m_startPos.x = m_startPos.y = 0;
 	m_endPos.x = m_endPos.y = 0;
 	m_color = GAME_COLOR_UNDEFINED;
 	m_width = 1;
 }
+// ?forceShellMenuSchemeLineCtor@@YAXXZ absent-from-retail
+// Emits the select-any body above.
+void forceShellMenuSchemeLineCtor( void ) { ShellMenuSchemeLine line; }
 // ??1ShellMenuSchemeLine@@QAE@XZ present-unmatched
 // Select-any COMDAT: a strong definition would collide in the link with the
 // inline copy in ShellMenuSchemeDestructor.cpp.

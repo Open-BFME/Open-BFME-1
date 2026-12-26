@@ -1481,10 +1481,18 @@ WindowMsgHandledType GameWinDefaultInput( GameWindow *window, UnsignedInt msg,
 // target is not the address the ledger already carries under that name, so it is
 // spelled here and pinned to what this site encodes.
 //-------------------------------------------------------------------------------------------------
+extern void j_0002f3a1( void );
 class BfmeSelectionTranslator
 {
 public:
-	void setLeftMouseButton( Bool state );
+	// Retail reaches the copy at 0x005B73D0 through ILT 0x0002F3A1.
+	__forceinline void setLeftMouseButton( Bool state )
+	{
+		typedef void (BfmeSelectionTranslator::*SetButton)( Bool );
+		union { void (*thunk)( void ); SetButton member; } setter;
+		setter.thunk = j_0002f3a1;
+		(this->*setter.member)( state );
+	}
 	void setDragSelecting();
 };
 

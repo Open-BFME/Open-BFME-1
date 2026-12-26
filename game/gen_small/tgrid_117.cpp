@@ -190,6 +190,41 @@ template class _STL::_Rb_tree<int, TgPair_tree_int_p12cd_00506370, _STL::_Select
 struct Gen_t_0052c1e0_p4pod { int a[1]; };
 bool operator==(const Gen_t_0052c1e0_p4pod&, const Gen_t_0052c1e0_p4pod&);
 bool operator<(const Gen_t_0052c1e0_p4pod&, const Gen_t_0052c1e0_p4pod&);
+// The STLport body without the exception guard, as retail 0x0052C050 has it.
+namespace _STL {
+template <> inline Gen_t_0052c1e0_p4pod* __uninitialized_copy(Gen_t_0052c1e0_p4pod* __first,
+	Gen_t_0052c1e0_p4pod* __last, Gen_t_0052c1e0_p4pod* __result, const __false_type&) {
+	Gen_t_0052c1e0_p4pod* __cur = __result;
+	for ( ; __first != __last; ++__first, ++__cur)
+		_Construct(&*__cur, *__first);
+	return __cur;
+}
+template <> inline Gen_t_0052c1e0_p4pod* __uninitialized_fill_n(Gen_t_0052c1e0_p4pod* __first,
+	unsigned int __n, const Gen_t_0052c1e0_p4pod& __x, const __false_type&) {
+	Gen_t_0052c1e0_p4pod* __cur = __first;
+	for ( ; __n > 0; --__n, ++__cur)
+		_Construct(&*__cur, __x);
+	return __cur;
+}
+template <> inline __declspec(noinline) void vector<Gen_t_0052c1e0_p4pod>::_M_insert_overflow(
+	Gen_t_0052c1e0_p4pod* __position, const Gen_t_0052c1e0_p4pod& __x, const __false_type&,
+	size_type __fill_len, bool __atend) {
+	const size_type __old_size = size();
+	const size_type __len = __old_size + (max)(__old_size, __fill_len);
+	pointer __new_start = this->_M_end_of_storage.allocate(__len);
+	pointer __new_finish = __new_start;
+	__new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+	if (__fill_len == 1) {
+		_Construct(__new_finish, __x);
+		++__new_finish;
+	} else
+		__new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+	if (!__atend)
+		__new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+	_M_clear();
+	_M_set(__new_start, __new_finish, __new_start + __len);
+}
+}
 template class _STL::vector<Gen_t_0052c1e0_p4pod >;
 // 0x00532650 vec_p4cd
 struct Gen_t_00532650_p4cd { int a[1]; Gen_t_00532650_p4cd(); Gen_t_00532650_p4cd(const Gen_t_00532650_p4cd&); ~Gen_t_00532650_p4cd(); Gen_t_00532650_p4cd& operator=(const Gen_t_00532650_p4cd&); };

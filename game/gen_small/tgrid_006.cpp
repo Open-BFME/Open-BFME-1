@@ -14,6 +14,14 @@
 #include <map>
 #include <set>
 
+// The set<int> insert at 0x002348E0 is owned by stlport_rb_tree_int_set_insert.cpp;
+// declare it here so this unit does not emit a copy that differs from retail.
+namespace _STL {
+template <> _Rb_tree_iterator<int, _Nonconst_traits<int> >
+_Rb_tree<int, int, _Identity<int>, less<int>, allocator<int> >::_M_insert(
+	_Rb_tree_node_base *, _Rb_tree_node_base *, const int &, _Rb_tree_node_base *);
+}
+
 struct Gen_p24pod { int a[6]; };
 bool operator==(const Gen_p24pod&, const Gen_p24pod&);
 bool operator<(const Gen_p24pod&, const Gen_p24pod&);

@@ -67,6 +67,11 @@
 // ---------------------------------------------------------------------------
 // (A)
 
+// Retail calls ILT 0x0003AC38 (body 0x007B77E0) here.
+#pragma comment(linker, "/alternatename:?handle@Gen0003AC38@@QAEXPAX@Z=?j_0003ac38@@YAXXZ")
+// Retail calls ILT 0x00049FDA (body 0x0039B020) here.
+#pragma comment(linker, "/alternatename:?handle@Gen00049FDA@@QAE_NXZ=?j_00049fda@@YAXXZ")
+
 class W3DShadowManager;
 extern W3DShadowManager *TheW3DShadowManager;
 

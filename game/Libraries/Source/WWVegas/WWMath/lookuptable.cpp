@@ -38,10 +38,15 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "lookuptable.h"
-#include "curve.h"
 #include "wwfile.h"
-#include "ffactory.h"
+#include "iostruct.h"
+// BFME matches ChunkLoadClass's constructor (0x009E1320) with a BFMEChunkInput argument.
+class BFMEChunkInput;
+#define FileClass BFMEChunkInput
 #include "chunkio.h"
+#undef FileClass
+#include "curve.h"
+#include "ffactory.h"
 #include "persistfactory.h"
 #include "vector2.h"
 
@@ -155,7 +160,7 @@ LookupTableClass * LookupTableMgrClass::Get_Table(const char * name,bool try_to_
 	// check if we already have this table loaded...
 	RefMultiListIterator<LookupTableClass> it(&Tables);
 	for (it.First(); !it.Is_Done(); it.Next()) {
-		if (stricmp(it.Peek_Obj()->Get_Name(),name) == 0) {
+		if (_stricmp(it.Peek_Obj()->Get_Name(),name) == 0) {
 			return it.Get_Obj(); // add a reference for the user...
 		}
 	}
@@ -167,7 +172,7 @@ LookupTableClass * LookupTableMgrClass::Get_Table(const char * name,bool try_to_
 		FileClass * file = _TheFileFactory->Get_File(name);
 		if (file && file->Open()) {
 			
-			ChunkLoadClass cload(file);
+			ChunkLoadClass cload((BFMEChunkInput *)file);
 
 			Curve1DClass * curve = NULL;
 			Load_Table_Desc(cload,&curve);

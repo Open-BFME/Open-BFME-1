@@ -30,6 +30,7 @@ private:
     StringBase(const StringBase&);
     void releaseBuffer();
     ~StringBase() { releaseBuffer(); }
+public:
     void set(const StringBase&);
 };
 class AsciiString : private StringBase<char> {

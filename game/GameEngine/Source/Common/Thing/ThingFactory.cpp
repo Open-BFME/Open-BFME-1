@@ -34,6 +34,9 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+// Zero Hour's inline setReskinnedFrom stores one pointer; BFME's (0x00146840,
+// ThingTemplate_setReskinnedFrom.cpp) appends to a vector. Keep the header's copy local.
+#define setReskinnedFrom setReskinnedFrom_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/ThingFactory.h"

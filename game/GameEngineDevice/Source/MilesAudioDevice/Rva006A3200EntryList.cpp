@@ -24,6 +24,8 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(
 class AsciiString;
 
 extern const AsciiString Rva01336E50EmptyString;
+// 0x01336E50 is the object Rva00C6DC10StaticInit.cpp defines without const.
+#pragma comment(linker, "/alternatename:?Rva01336E50EmptyString@@3VAsciiString@@B=?Rva01336E50EmptyString@@3VAsciiString@@A")
 
 class AudioEventRTS
 {
@@ -64,7 +66,7 @@ class BfmeBaseASCa
 {
 public:
 	BfmeBaseASCa() : m_refCount( 0 ) {}
-	virtual ~BfmeBaseASCa();
+	virtual ~BfmeBaseASCa() {}
 
 	void Add_Ref( void )
 	{
@@ -130,6 +132,11 @@ public:
 		return *this;
 	}
 
+	// Retail 0x0069B4B0 (ILT 0x0003355F) leaves no result in eax, so there is
+	// no return statement. The body stays visible: the callers' registers
+	// depend on it.
+#pragma warning( push )
+#pragma warning( disable : 4716 )
 	Rva006A1790EventRef &operator=( Rva006A1790Event *ptr )
 	{
 		if( ptr != m_ptr )
@@ -143,8 +150,8 @@ public:
 			if( m_ptr )
 				m_ptr->Add_Ref();
 		}
-		return *this;
 	}
+#pragma warning( pop )
 
 	Rva006A1790Event *operator->( void ) const { return m_ptr; }
 

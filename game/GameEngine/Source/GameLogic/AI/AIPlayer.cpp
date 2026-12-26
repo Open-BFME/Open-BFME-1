@@ -237,215 +237,7 @@ void bfmeKeepAIPlayerVftable(Player *p)
 // ------------------------------------------------------------------------------------------------
 /** Queue up a supply truck to be built. */
 // ------------------------------------------------------------------------------------------------
-// candidate retail body 0x00165D50 (2,333 B; see identity_evidence/session9-supply-truck-truncated-dump.md)
-// ?queueSupplyTruck@AIPlayer@@IAEXXZ present-unmatched
-void AIPlayer::queueSupplyTruck( void )
-{			
-	Bool truckInQueue = false;
-	for ( DLINK_ITERATOR<TeamInQueue> iter = iterate_TeamBuildQueue(); !iter.done(); iter.advance())
-	{
-		TeamInQueue *team = iter.cur();
-		WorkOrder *order;
-		for( order = team->m_workOrders; order; order = order->m_next )
-		{
-			// GLA dozers (workers) are also resource gatherers, so make sure it isn't a worker. jba.
-			if (order->m_isResourceGatherer) {
-				truckInQueue = true;
-			}
-		}
-	}	
-	
-	if (truckInQueue) {
-		return; // already building a supply truck.
-	}
-	Int totalHarvesters = 0;
-
-	// See how many harvesters we have servicing this supply src.
-	// Scan my units.
-	Player::PlayerTeamList::const_iterator it;
-	for (it = m_player->getPlayerTeams()->begin(); it != m_player->getPlayerTeams()->end(); ++it) {
-		for (DLINK_ITERATOR<Team> iter = (*it)->iterate_TeamInstanceList(); !iter.done(); iter.advance()) {
-			Team *team = iter.cur();
-			if (!team) {
-				continue;
-			}			
-			for (DLINK_ITERATOR<Object> objIter = team->iterate_TeamMemberList(); !objIter.done(); objIter.advance()) {
-				Object *obj = objIter.cur();
-				if (!obj)  continue;
-				if (!obj->isKindOf(KINDOF_HARVESTER)) continue;
-				if (!obj->getAI()) continue;
-
-				SupplyTruckAIInterface* supplyTruckAI = obj->getAI()->getSupplyTruckAIInterface();
-				if( supplyTruckAI )	{
-					totalHarvesters++;
-				}
-			}
-		}
-	}
-
-	/* Find the info building this. */
-	for( BuildListInfo *info = m_player->getBuildList(); info; info = bfmeBuildListNext(info) )
-	{
-		if (info->isSupplyBuilding() == false) continue;
-		Int desiredGatherers = info->getDesiredGatherers();
-		Int curGatherers = info->getCurrentGatherers();
-
-		if (curGatherers>=desiredGatherers) {
-			// Check & see if any have died.
-			Object *supplyCenter = TheGameLogic->findObjectByID(info->getObjectID());
-			// Check for supplies.
-			if (supplyCenter) {
-				if (supplyCenter->isKindOf(KINDOF_REBUILD_HOLE)) {
-					continue; // don't consider rebuild holes.
-				}
-				// Make sure we have a supplies near it.
-				Coord3D center = *supplyCenter->getPosition();
-				Real radius = SUPPLY_CENTER_CLOSE_DIST + supplyCenter->getGeometryInfo().getBoundingCircleRadius();
-
-				PartitionFilterAcceptByKindOf f1(MAKE_KINDOF_MASK(KINDOF_SUPPLY_SOURCE), KINDOFMASK_NONE);
-				PartitionFilterPlayer f2(m_player, false);	// Only find other.
-				PartitionFilterOnMap filterMapStatus;
-
-				PartitionFilter *filters[] = { &f1, &f2, &filterMapStatus, 0 };
-
-				Object *supplySource = ThePartitionManager->getClosestObject(&center, radius, FROM_BOUNDINGSPHERE_2D, filters);
-				if (!supplySource) {
-					// No supplies.
-					continue;
-				}
-				static const NameKeyType key_warehouseUpdate = NAMEKEY("SupplyWarehouseDockUpdate");
-				SupplyWarehouseDockUpdate *warehouseModule = (SupplyWarehouseDockUpdate*)supplySource->findUpdateModule( key_warehouseUpdate );
-				if( warehouseModule )	{	 
-					Int availableCash = warehouseModule->getBoxesStored()*TheGlobalData->m_baseValuePerSupplyBox;
-					if (availableCash<=0) continue;
-					if( m_player->getRelationship(supplySource->getTeam()) == ENEMIES ) {
-						continue;
-					}
-				}
-				// Ok, it has supplies available near it.
-				checkForSupplyCenter(info, supplyCenter);
-				Int curGatherers = 0;
-				// See how many harvesters we have servicing this supply src.
-				// Scan my units.
-				Player::PlayerTeamList::const_iterator it;
-				for (it = m_player->getPlayerTeams()->begin(); it != m_player->getPlayerTeams()->end(); ++it) {
-					for (DLINK_ITERATOR<Team> iter = (*it)->iterate_TeamInstanceList(); !iter.done(); iter.advance()) {
-						Team *team = iter.cur();
-						if (!team) {
-							continue;
-						}			
-						for (DLINK_ITERATOR<Object> objIter = team->iterate_TeamMemberList(); !objIter.done(); objIter.advance()) {
-							Object *obj = objIter.cur();
-							if (!obj)  continue;
-							if (!obj->isKindOf(KINDOF_HARVESTER)) continue;
-							if (!obj->getAI()) continue;
-
-							SupplyTruckAIInterface* supplyTruckAI = obj->getAI()->getSupplyTruckAIInterface();
-							if( supplyTruckAI )	{
-								ObjectID dock = supplyTruckAI->getPreferredDockID();
-								if (dock == supplyCenter->getID()) {
-									curGatherers++;
-									if (!supplyTruckAI->isCurrentlyFerryingSupplies()) {
-										// Note - although this is the ai, we are sending in CMD_FROM_PLAYER.
-										// This causes the dock object to stick in the docking interface.
-										// The supply truck ai issues dock commands, and they become confused.
-										// Thus, player.  jba.  ;(
-										obj->getAI()->aiDock(supplyCenter, CMD_FROM_PLAYER);
-									}
-								}
-							}
-						}
-					}
-				}
-				//DEBUG_LOG(("Expected %d harvesters, found %d, need %d\n", info->getDesiredGatherers(), 
-				//	curGatherers, info->getDesiredGatherers()-curGatherers) );
-				info->setCurrentGatherers(curGatherers);
-			}
-		} else {
-			/* See if we have any "loose" harvesters (cause my supply center got nuked.) */
-			Player::PlayerTeamList::const_iterator it;
-			for (it = m_player->getPlayerTeams()->begin(); it != m_player->getPlayerTeams()->end(); ++it) {
-				for (DLINK_ITERATOR<Team> iter = (*it)->iterate_TeamInstanceList(); !iter.done(); iter.advance()) {
-					Team *team = iter.cur();
-					if (!team) continue;
-					for (DLINK_ITERATOR<Object> objIter = team->iterate_TeamMemberList(); !objIter.done(); objIter.advance()) {
-						Object *obj = objIter.cur();
-						if (!obj)  continue;
-						if (!obj->isKindOf(KINDOF_HARVESTER)) continue;
-						if (!obj->getAI()) continue;
-
-						SupplyTruckAIInterface* supplyTruckAI = obj->getAI()->getSupplyTruckAIInterface();
-						if( supplyTruckAI )	{
-							ObjectID dock = supplyTruckAI->getPreferredDockID();
-							if (TheGameLogic->findObjectByID(dock)!=NULL) continue;
-							if (supplyTruckAI->isCurrentlyFerryingSupplies() || supplyTruckAI->isForcedIntoWantingState()) 
-							{
-								// This thinks he is a gatherer, but doesn't have a preferred dock id.
-								Object *center = TheGameLogic->findObjectByID(info->getObjectID());
-								if (center) {
-									info->setCurrentGatherers(info->getCurrentGatherers()+1);
-									// Note - although this is the ai, we are sending in CMD_FROM_PLAYER.
-									// This causes the dock object to stick in the docking interface.
-									// The supply truck ai issues dock commands, and they become confused.
-									// Thus, player.  jba.  ;(
-									obj->getAI()->aiDock(center, CMD_FROM_PLAYER);
-									DEBUG_LOG(("Re-attaching supply truck to supply center.\n"));
-									return;
-								}
-							}
-						}
-					}
-				}
-			}
-			if (totalHarvesters >= desiredGatherers*3) {
-				continue; // we got lotsa gatherers.
-			}
-			Bool canBuildUnits = m_player->getCanBuildUnits();
-			// If we need a supply truck thingy, turn on unit building for a moment.
-			m_player->setCanBuildUnits(true);
-			const ThingTemplate *tTemplate = TheThingFactory->firstTemplate();
-			while (tTemplate) {	 
-				Bool isSupplyTruck = tTemplate->isKindOf(KINDOF_HARVESTER);;
-				if (isSupplyTruck) {
-					Object *factory = findFactory(tTemplate, false);
-					if (factory) {
-						// we can build one.
-						WorkOrder *order = newInstance(WorkOrder);
-						order->m_thing = tTemplate;
-						order->m_factoryID = INVALID_ID;
-						order->m_numRequired = 1;
-						order->m_required = true;
-						order->m_isResourceGatherer =true;
-						// prepend to head of list
-						order->m_next = NULL;
-						TeamInQueue *team = newInstance(TeamInQueue);
-						// Put in front of queue.
-						prependTo_TeamBuildQueue(team);
-						team->m_priorityBuild = true;
-						team->m_workOrders = order;
-						team->m_frameStarted = TheGameLogic->getFrame();
-						// Stick it on the default team
-						team->m_team = m_player->getDefaultTeam(); 
-						AsciiString teamName = "Supply truck - building one at the ";
-						teamName.concat(factory->getTemplate()->getName());
-						TheScriptEngine->AppendDebugMessage(teamName, false);
-						m_teamDelay = 0;
-						if (info->getCurrentGatherers()==-1) {
-							// First one is automatic. jba.
-							order->m_factoryID = factory->getID();
-							info->setCurrentGatherers(0);
-						}	else {
-							startTraining( order, team->m_priorityBuild, team->m_team->getName());
-						}
-						break;
-					}
-				}
-				tTemplate = tTemplate->friend_getNextTemplate();
-			}
-			m_player->setCanBuildUnits(canBuildUnits);
-		}
-	}
-}
+// ?queueSupplyTruck@AIPlayer@@IAEXXZ: retail body 0x00165D50 lives in game/GameEngine/Source/GameLogic/AI/AIPlayerQueueSupplyTruck.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
@@ -1981,82 +1773,7 @@ void AIPlayer::doBaseBuilding( void )
 /**
  * See if any ready teams have finished moving to the rally point.
  */
-void AIPlayer::checkReadyTeams( void )
-{
-	// See if any ready teams are gathered at their rally point
-	{	// needed to scope iter.  silly ms c++.
-		for ( DLINK_ITERATOR<TeamInQueue> iter = iterate_TeamReadyQueue(); !iter.done(); iter.advance())
-		{
-			TeamInQueue *team = iter.cur();
-			// If 60 seconds passed, start anyway.
-			Bool timeExpired = team->m_frameStarted+60*LOGICFRAMES_PER_SECOND < TheGameLogic->getFrame();
-			Bool allIdle=TRUE;	
-			Bool anyIdle = FALSE;
-			if (team->m_reinforcement) {
-				Object *obj = TheGameLogic->findObjectByID(team->m_reinforcementID);
-				if (obj && obj->getAIUpdateInterface()) {
-					allIdle = obj->getAIUpdateInterface()->isIdle();
-					anyIdle = allIdle;
-				}
-			} else {
-				allIdle = team->m_team->isIdle();
-				for (DLINK_ITERATOR<Object> iter = team->m_team->iterate_TeamMemberList(); !iter.done(); iter.advance()) {
-					Object *obj = iter.cur();	
-					if (obj->getAI() && obj->getAI()->isIdle()) {
-						anyIdle = true;
-					}
-				}
-			}
-			if (anyIdle && team->m_team->getPrototype()->getTemplateInfo()->m_executeActions) {
-				const Script *script = TheScriptEngine->findScriptByName(team->m_team->getPrototype()->getTemplateInfo()->m_productionCondition);
-				if (script && script->getAction()) {
-					// we have a start action.  So don't wait for allIdle as the team may be guarding.
-					allIdle = true;
-				}
-			}
-			if (timeExpired) allIdle = true;
-			if (allIdle) {
-				if (!team->m_sentToStartLocation) {
-					team->m_sentToStartLocation = true;
-					/*
-					if (team->m_team->getPrototype()->getTemplateInfo()->m_hasHomeLocation && 
-							!team->m_reinforcement) {
- 						AIGroup* theGroup = TheAI->createGroup();
-						if (theGroup) {
-							team->m_team->getTeamAsAIGroup(theGroup);
-							Coord3D destination = team->m_team->getPrototype()->getTemplateInfo()->m_homeLocation;
-							theGroup->groupTightenToPosition( &destination, false, CMD_FROM_AI );
-							team->m_frameStarted = TheGameLogic->getFrame();
-							continue;
-						}
-					}
-					*/
-				}
-				// Start the team up.
-				removeFrom_TeamReadyQueue(team);
-				if (team->m_reinforcement) {
-					Object *obj = TheGameLogic->findObjectByID(team->m_reinforcementID);
-					if (obj&&obj->getAIUpdateInterface()) {
-						obj->getAIUpdateInterface()->joinTeam();
-					}
-				} else {
-					// mark our completed team as "active" - this will invoke any OnCreate scripts, etc.
-					team->m_team->setActive();
-					if (isSkirmishAI()) {
-						TheScriptEngine->clearTeamFlags();
-					}
-					if (TheGlobalData->m_debugAI) {
-						AsciiString teamName = team->m_team->getPrototype()->getName();
-						teamName.concat(" - team activated.");
-						TheScriptEngine->AppendDebugMessage(teamName, false);
-					}
-				}
-				team->deleteInstance();
-				iter = iterate_TeamReadyQueue();
-			}																		 
-		}
-	}
-}
+// ?checkReadyTeams@AIPlayer@@MAEXXZ: retail body 0x00162560 lives in game/GameEngine/Source/GameLogic/AI/AIPlayerCheckReadyTeams.cpp; the Zero Hour body here was a second strong definition.
 
 //----------------------------------------------------------------------------------------------------------
 /**
@@ -2068,6 +1785,21 @@ void AIPlayer::checkReadyTeams( void )
 // ?forceAIPlayerSetDesiredGatherers@@YAPAXXZ absent-from-retail
 void *forceAIPlayerSetDesiredGatherers() { void (BuildListInfo::*f)(Int) = &BuildListInfo::setDesiredGatherers; return *(void **)&f; }
 
+// The two removed bodies (queueSupplyTruck, checkReadyTeams) were the only emitters of these inline rows.
+// ?forceAIPlayerTeamIteratorCur@@YAPAXXZ absent-from-retail
+void *forceAIPlayerTeamIteratorCur() { TeamInQueue *(DLINK_ITERATOR<TeamInQueue>::*f)() const = &DLINK_ITERATOR<TeamInQueue>::cur; return *(void **)&f; }
+// ?forceAIPlayerTeamIteratorDone@@YAPAXXZ absent-from-retail
+void *forceAIPlayerTeamIteratorDone() { Bool (DLINK_ITERATOR<TeamInQueue>::*f)() const = &DLINK_ITERATOR<TeamInQueue>::done; return *(void **)&f; }
+// ?forceAIPlayerIsInTeamReadyQueue@@YAPAXXZ absent-from-retail
+void *forceAIPlayerIsInTeamReadyQueue() { Bool (TeamInQueue::*f)(TeamInQueue *const *) const = &TeamInQueue::dlink_isInList_TeamReadyQueue; return *(void **)&f; }
+// ?forceAIPlayerRemoveFromTeamReadyQueue@@YAPAXXZ absent-from-retail
+void *forceAIPlayerRemoveFromTeamReadyQueue() { void (TeamInQueue::*f)(TeamInQueue **) = &TeamInQueue::dlink_removeFrom_TeamReadyQueue; return *(void **)&f; }
+// ?forceAIPlayerGetDesiredGatherers@@YAPAXXZ absent-from-retail
+void *forceAIPlayerGetDesiredGatherers() { Int (BuildListInfo::*f)() = &BuildListInfo::getDesiredGatherers; return *(void **)&f; }
+// ?forceAIPlayerIsSupplyBuilding@@YAPAXXZ absent-from-retail
+void *forceAIPlayerIsSupplyBuilding() { Bool (BuildListInfo::*f)() = &BuildListInfo::isSupplyBuilding; return *(void **)&f; }
+// ?forceAIPlayerSetCurrentGatherers@@YAPAXXZ absent-from-retail
+void *forceAIPlayerSetCurrentGatherers() { void (BuildListInfo::*f)(Int) = &BuildListInfo::setCurrentGatherers; return *(void **)&f; }
 // ?forceAIPlayerPrependTeamReadyQueue@@YAPAXXZ absent-from-retail
 void *forceAIPlayerPrependTeamReadyQueue() { void (TeamInQueue::*f)(TeamInQueue **) = &TeamInQueue::dlink_prependTo_TeamReadyQueue; return *(void **)&f; }
 

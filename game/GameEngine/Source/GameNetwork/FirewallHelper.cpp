@@ -338,7 +338,8 @@ UnsignedShort FirewallHelperClass::getNextTemporarySourcePort(Int skip)
  *=============================================================================================*/
 // Already declared function-locally further down, where the mangler reply is checked;
 // checked; sendToManglerFromPort needs it too, so it is hoisted here.
-extern unsigned long CRC_Memory(const unsigned char *data, unsigned long length, unsigned long crc);
+// Retail calls the CRC at 0x00065250 (ILT 0x0000A984), native_packet_crc.cpp.
+extern unsigned int BFMEComputeCRC(const unsigned char *data, unsigned int length, unsigned int crc);
 
 Bool FirewallHelperClass::sendToManglerFromPort(UnsignedInt address, UnsignedShort port, UnsignedShort packetID, Bool blitzme)
 {
@@ -378,7 +379,7 @@ Bool FirewallHelperClass::sendToManglerFromPort(UnsignedInt address, UnsignedSho
 	// object, the same swap Transport::queueSend makes. Dropping the object is
 	// also what takes this function's frame down to 0x20 and lets the frame
 	// pointer be omitted.
-	packet.data.CRC = htonl(CRC_Memory((unsigned char *)(&(packet.data.magic)), sizeof(ManglerData) - sizeof(unsigned int), 0));
+	packet.data.CRC = htonl(BFMEComputeCRC((unsigned char *)(&(packet.data.magic)), sizeof(ManglerData) - sizeof(unsigned int), 0));
 
 	packet.length = sizeof(ManglerData);
 
@@ -461,7 +462,7 @@ void FirewallHelperClass::byteAdjust(ManglerData *data) {
 UnsignedShort FirewallHelperClass::getManglerResponse(UnsignedShort packetID, Int time)
 {
 	ManglerMessage *msg = NULL;
-	extern unsigned long CRC_Memory(const unsigned char *data, unsigned long length, unsigned long crc);
+	extern unsigned int BFMEComputeCRC(const unsigned char *data, unsigned int length, unsigned int crc);
 
 //	SpareSocketStruct *spareSocket = NULL;
 
@@ -475,7 +476,7 @@ UnsignedShort FirewallHelperClass::getManglerResponse(UnsignedShort packetID, In
 			}
 			Int retval = m_spareSockets[i].udp->Read((unsigned char *)message, sizeof(ManglerData), &addr);
 			if (retval > 0) {
-				UnsignedInt crc = CRC_Memory((const unsigned char *)(&(message->data.magic)), sizeof(ManglerData) - sizeof(unsigned int), 0);
+				UnsignedInt crc = BFMEComputeCRC((const unsigned char *)(&(message->data.magic)), sizeof(ManglerData) - sizeof(unsigned int), 0);
 				if (crc != htonl(message->data.CRC)) {
 					DEBUG_LOG(("FirewallHelperClass::getManglerResponse - Saw message, CRC mismatch.  Expected CRC %u, computed CRC %u\n", message->data.CRC, crc));
 					continue;
