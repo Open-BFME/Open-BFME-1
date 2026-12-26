@@ -67,13 +67,9 @@ struct BfmeStringData3AF0
 	unsigned short m_refCount, m_length, m_capacity, m_unknown06;
 };
 
-extern char *g_rva008C8350Builtin851C;
-extern char *g_rva008C8350Builtin86F4;
 extern "C" char * bfmeObjDAE[178];
 extern BfmeStringData3AF0 *g_stringBlock01338724;
-extern char *g_rva008C8350Builtin860C;
 extern void *g_rva008B2EA0Base;
-extern char *g_rva008C8350Builtin855C;
 
 // ?rva008C8350StackBuiltin@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
 void AptActionInterpreter::rva008C8350StackBuiltin(
@@ -85,11 +81,11 @@ void AptActionInterpreter::rva008C8350StackBuiltin(
 	if ((top->m_flags & 0x8000) != 0)
 	{
 		if (top->isType(7) || top->isType(6))
-			result->append(g_rva008C8350Builtin860C + 8);
+			result->append(bfmeObjDAE[99] + 8);
 		else if (top->isType(5))
-			result->append(g_rva008C8350Builtin851C + 8);
+			result->append(bfmeObjDAE[39] + 8);
 		else if ((top->getType() == 1 || top->getType() == 0x2a) && !top->isUndefined())
-			result->append(g_rva008C8350Builtin86F4 + 8);
+			result->append(bfmeObjDAE[157] + 8);
 		else if (top->isType(0x1b) || top->isType(0x16))
 			result->append(bfmeObjDAE[100] + 8);
 		else if (top->getType() >= 0x0c && top->getType() <= 0x13 && !top->isUndefined())
@@ -107,7 +103,7 @@ void AptActionInterpreter::rva008C8350StackBuiltin(
 		else if (top->isUndefined())
 			result->append(g_stringBlock01338724 + 1);
 		else if (top->getType() == 0x0a || top->getType() == 9)
-			result->append(g_rva008C8350Builtin855C + 8);
+			result->append(bfmeObjDAE[55] + 8);
 	}
 	else
 		result->append(g_stringBlock01338724 + 1);
