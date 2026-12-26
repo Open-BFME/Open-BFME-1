@@ -634,6 +634,10 @@ namespace FXParticleSystem {
 // CategoryModuleTemplate06DestructorThunk.cpp.
 template<> CategoryModuleTemplate<6>::~CategoryModuleTemplate();
 
+// The verified CategoryModuleTemplateBase<5> destructor is owned by
+// CategoryModuleTemplateBase04DestructorThunk.cpp.
+template<> CategoryModuleTemplateBase<5>::~CategoryModuleTemplateBase();
+
 void writeDrawTemplateBase(const void *self, File &file, const unsigned int *flags);
 void writeDrawInfo(File &file, const unsigned int *flags);
 

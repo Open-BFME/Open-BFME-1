@@ -214,6 +214,10 @@ template<> CategoryModuleTemplateBase<1>::~CategoryModuleTemplateBase();
 // LifeEventModuleTemplateDestructorThunk.cpp.
 template<> CategoryModuleTemplateBase<8>::~CategoryModuleTemplateBase();
 
+// The verified CategoryModuleTemplateBase<5> destructor is owned by
+// CategoryModuleTemplateBase04DestructorThunk.cpp.
+template<> CategoryModuleTemplateBase<5>::~CategoryModuleTemplateBase();
+
 template class CategoryModuleInfo<0>;
 template class CategoryModuleInfo<1>;
 template class CategoryModuleInfo<2>;
