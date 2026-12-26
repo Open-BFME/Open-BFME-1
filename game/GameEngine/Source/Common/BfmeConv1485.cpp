@@ -3,12 +3,15 @@
 class BfmeStrV43
 {
 public:
-	void bfmeLenErrV43();
-	void bfmeImplV43(char *a, char *b, char *c, char *d);
-
 	char *b;
 	char *e;
 };
+
+// ILT 0x00042DC0 reaches the length check at 0x000A34E0.
+struct Gen_000a34e0 { void m(); };
+
+// The insert helper at 0x008300B0 also takes the destination in ECX.
+void __stdcall bfmeInsertRangeV50(char *pos, char *first, char *last, char *tag);
 
 // The range-check helper retail reaches through the 0x000132CD thunk, whose
 // body is the one-byte function at 0x006434C0; that body is the
@@ -70,7 +73,7 @@ void __stdcall bfmeInsertRangeV43(int pos, BfmeStrV43 *other, int opos, int n)
 		cmp edx, eax
 		jbe do_ins
 		mov ecx, dword ptr [ebp-0xB0]
-		call BfmeStrV43::bfmeLenErrV43
+		call Gen_000a34e0::m
 	do_ins:
 		mov ecx, dword ptr [ebp-0xB0]
 		mov edx, dword ptr [ecx]
@@ -96,7 +99,7 @@ void __stdcall bfmeInsertRangeV43(int pos, BfmeStrV43 *other, int opos, int n)
 		add edx, dword ptr [ebp+8]
 		push edx
 		mov ecx, dword ptr [ebp-0xB0]
-		call BfmeStrV43::bfmeImplV43
+		call bfmeInsertRangeV50
 		mov eax, dword ptr [ebp-0xB0]
 	}
 }
