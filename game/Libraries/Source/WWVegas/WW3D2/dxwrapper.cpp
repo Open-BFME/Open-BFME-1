@@ -280,7 +280,7 @@ struct Rva0090AE60D3D8
 	Rva0090AE60D3D8Vtbl *lpVtbl;
 };
 
-enum { BFME_D3DSWAPEFFECT_FLIP = 2 };
+enum { BFME_D3DSWAPEFFECT_FLIP = 2, D3DSWAPEFFECT_COPY = 3 };
 
 static BFME_PRESENT_PARAMETERS								_PresentParameters;
 static DynamicVectorClass<StringClass>					_RenderDeviceNameTable;
@@ -3301,7 +3301,29 @@ void DX8Wrapper::Create_Render_Target
 // ?Set_Render_Target@DX8Wrapper@@SAXPAUIDirect3DSurface8@@0@Z: retail body 0x00905470 lives in game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_Set_Render_Target_Depth.cpp; the Zero Hour body here was a second strong definition.
 
 
-// ?Create_Additional_Swap_Chain@DX8Wrapper@@SAPAUIDirect3DSwapChain8@@PAX@Z: retail body 0x00905620 lives in game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_D3DCalls.cpp; the Zero Hour body here was a second strong definition.
+// ?Create_Additional_Swap_Chain@DX8Wrapper@@SAPAUIDirect3DSwapChain8@@PAX@Z
+// Zero Hour's windowed present-parameter fill, then CreateAdditionalSwapChain.
+IDirect3DSwapChain8 *DX8Wrapper::Create_Additional_Swap_Chain(HWND render_window)
+{
+	BFME_PRESENT_PARAMETERS params = { 0 };
+	params.BackBufferFormat = _PresentParameters.BackBufferFormat;
+	params.BackBufferCount = 1;
+	params.MultiSampleType = 0;
+	params.hDeviceWindow = render_window;
+	params.SwapEffect = D3DSWAPEFFECT_COPY;
+	params.Windowed = 1;
+	params.EnableAutoDepthStencil = 1;
+	params.AutoDepthStencilFormat = _PresentParameters.AutoDepthStencilFormat;
+	params.Flags = 0;
+	params.FullScreen_RefreshRateInHz = 0;
+	params.FullScreen_PresentationInterval = 0;
+
+	IDirect3DSwapChain8 *swap_chain = 0;
+	// D3D9 retains slot 13 but expects the 56-byte presentation block.
+	D3DDevice->CreateAdditionalSwapChain(reinterpret_cast<D3DPRESENT_PARAMETERS *>(&params), &swap_chain);
+	++number_of_DX8_calls;
+	return swap_chain;
+}
 
 // ?Flush_DX8_Resource_Manager@DX8Wrapper@@ present-unmatched
 void DX8Wrapper::Flush_DX8_Resource_Manager(unsigned int bytes)
