@@ -100,7 +100,8 @@ public:
 };
 
 extern GameState *TheGameState;
-extern unsigned long CRC_Memory(const unsigned char *data, unsigned long length, unsigned long crc);
+// Retail calls ILT 0x0000A984, which leads to the 42-byte packet CRC at 0x00065250.
+extern unsigned int BFMEComputeCRC(const unsigned char *data, unsigned int length, unsigned int crc);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameInfo.h
 class GameInfo
@@ -265,7 +266,7 @@ void LANAPI::handleHasMap(LANMessage *msg, UnsignedInt senderIP)
 	if (!m_inLobby && m_currentGame)
 	{
 		AsciiString portableMapName = TheGameState->realMapPathToPortableMapPath(m_currentGame->getMap());
-		if (msg->mapCRC != CRC_Memory(
+		if (msg->mapCRC != BFMEComputeCRC(
 			reinterpret_cast<const unsigned char *>(portableMapName.str()),
 			portableMapName.getLength(), 0))
 		{

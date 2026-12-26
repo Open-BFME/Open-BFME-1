@@ -115,6 +115,7 @@ public:
 	virtual Int getLocalSlotNum() const;
 	const GameSlot *getConstSlot(Int index) const;
 	virtual void resetAccepted();
+	void leaveGame();
 
 protected:
 	unsigned char m_body[8];
@@ -189,7 +190,8 @@ void GameSpyStagingRoom::resetAccepted()
 
 void GameSpyStagingRoom::reset()
 {
-	GameInfo::reset();
+	// ILT 0x00049D14 leads to leaveGame at 0x0061E640, which jumps on to reset.
+	GameInfo::leaveGame();
 	if (m_statsGame != 0)
 		FreeGame(m_statsGame);
 	m_statsGame = 0;

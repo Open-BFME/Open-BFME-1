@@ -54,6 +54,13 @@ inline UnicodeString::UnicodeString(const UnicodeString &stringSrc)
 		*(const StringBase<unsigned short> *)&stringSrc);
 }
 
+// The wide-text constructor is inline too: retail calls 0x00888DE0 directly.
+inline UnicodeString::UnicodeString(const WideChar *s)
+{
+	((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(
+		(const unsigned short *)s);
+}
+
 #define MAGIC_CHAR '_'
 
 // convert an ASCII representation of a hex digit into the digit itself

@@ -64,7 +64,8 @@ private:
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &eventName, ObjectID ownerID);
+	// Retail calls ILT 0x00025306, the (name, int) overload at 0x000B2CC0.
+	AudioEventRTS(const AsciiString &eventName, int extra);
 	virtual ~AudioEventRTS();
 
 	// These two fields are the only AudioEventRTS members this body observes.
@@ -535,7 +536,7 @@ void MilesAudioManager::xferAudioHandle(Xfer &xfer, AudioHandle *handle)
 		xfer == hasEvent;
 		if (hasEvent)
 		{
-			AudioEventRTS event(TheBfmeCrateNameDefault, (ObjectID)0);
+			AudioEventRTS event(TheBfmeCrateNameDefault, 0);
 			reinterpret_cast<BfmeSubAccept_0002C41C *>(&event)->bfmeAccept(
 				 reinterpret_cast<BfmeSeedTarget *>(&xfer));
 			*handle = event.m_playingHandle;
