@@ -1,11 +1,16 @@
 // cl: /O2 /DNDEBUG /MD /EHs-c-
 
-struct Gen_t_0019e270_p12cd
+struct Rva0019E270Element
 {
 	unsigned char m_data[12];
 };
 
 void *operator new(unsigned int bytes);
+
+// Retail reaches the element copy and _M_clear through these incremental-link
+// thunks; their bodies are still ledgered under other placeholder types.
+extern void j_0001124d();
+extern void j_00041709();
 
 namespace _STL
 {
@@ -31,8 +36,12 @@ class allocator
 {
 };
 
-template <class Destination, class Source>
-void __cdecl _Construct(Destination *destination, const Source &source);
+template <class Type>
+static __forceinline void _Construct(Type *destination, const Type &value)
+{
+	typedef void (__cdecl *Copy)(Type *, const Type &);
+	((Copy)(void *)j_0001124d)(destination, value);
+}
 
 template <class Type>
 __forceinline Type *uninitialized_copy(Type *first, Type *last, Type *result)
@@ -64,6 +73,9 @@ __forceinline Type *uninitialized_fill_n(Type *result, unsigned int count,
 template <class Type, class Allocator>
 class vector
 {
+public:
+	void push_back(const Type &value);
+
 protected:
 	void _M_insert_overflow(Type *position, const Type &value,
 		const __false_type &, unsigned int fillLength, bool atEnd);
@@ -112,14 +124,29 @@ void vector<Type, Allocator>::_M_insert_overflow(
 	if (!atEnd)
 		newFinish = uninitialized_copy(position, m_finish, newFinish);
 
-	_M_clear();
+	typedef void (vector<Type, Allocator>::*Clear)();
+	union { void (*thunk)(); Clear call; } clear = { j_00041709 };
+	(this->*clear.call)();
 
 	m_finish = newFinish;
 	m_start = newStart;
 	m_end_of_storage = newStart + length;
 }
 
+// Retail 0x0019E270 (62 B): push_back appends in place or grows through the body above.
+template <class Type, class Allocator>
+void vector<Type, Allocator>::push_back(const Type &value)
+{
+	if (m_finish != m_end_of_storage)
+	{
+		_Construct(m_finish, value);
+		++m_finish;
+	}
+	else
+		_M_insert_overflow(m_finish, value, __false_type(), 1, true);
 }
 
-template class _STL::vector<Gen_t_0019e270_p12cd,
-	_STL::allocator<Gen_t_0019e270_p12cd> >;
+}
+
+template class _STL::vector<Rva0019E270Element,
+	_STL::allocator<Rva0019E270Element> >;
