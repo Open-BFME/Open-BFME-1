@@ -42,33 +42,21 @@ class Coord3D : public Vector3
 
 #include "ascii_string.h"
 
-// class-gate: allow UnicodeString the shared header keeps the default constructor and destructor out of line
-// unicode_string.h declares the default constructor out of line; retail
-// inlines it, and the two bodies below need the inlined shape.
-class UnicodeString
+#include "unicode_string.h"
+
+// Match the inline lifetime operations used by global rally feedback.
+inline UnicodeString::UnicodeString() : m_text(0) {}
+
+inline UnicodeString::UnicodeString(const UnicodeString &other)
 {
-public:
-	UnicodeString() : m_data(0) {}
-	UnicodeString(const UnicodeString &other)
-	{
-		((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(
-			*(const StringBase<unsigned short> *)&other);
-	}
-	~UnicodeString()
-	{
-		((StringBase<unsigned short> *)this)->releaseBuffer();
-	}
-	void __cdecl format(UnicodeString format, ...);
+	((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(
+		*(const StringBase<unsigned short> *)&other);
+}
 
-	const WideChar *str() const
-	{
-		static const WideChar nullChar = 0;
-		return m_data ? (const WideChar *)((const char *)m_data + 8) : &nullChar;
-	}
-
-private:
-	void *m_data;
-};
+inline UnicodeString::~UnicodeString()
+{
+	((StringBase<unsigned short> *)this)->releaseBuffer();
+}
 
 class Drawable;
 class ExitInterface;
@@ -81,11 +69,6 @@ class Player;
 enum NameKeyType
 {
 	NAMEKEY_NONE = 0
-};
-
-enum ObjectID
-{
-	INVALID_ID = 0
 };
 
 class BfmeOverridable
@@ -248,14 +231,19 @@ public:
 #undef UI_SLOT
 };
 
+// The same integer overload and 0x70-byte storage as global rally feedback.
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &eventName, ObjectID ownerID = INVALID_ID);
+	AudioEventRTS(const AsciiString &eventName, Int timeOfDay = 0);
 	virtual ~AudioEventRTS();
 	void setPosition(const Coord3D *position);
 	void setPlayerIndex(Int playerIndex);
+
+private:
+	unsigned char m_unmodelled[0x6C];
 };
+typedef char AudioEventSizeCheck[sizeof(AudioEventRTS) == 0x70 ? 1 : -1];
 
 class AudioClient
 {
