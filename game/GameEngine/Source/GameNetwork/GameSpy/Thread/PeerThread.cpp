@@ -271,7 +271,8 @@ public:
 	Int findServer( SBServer server );
 
 	// get info about the game we are hosting
-	Bool isHosting( void );
+	// This class puts m_isHosting at +0xB0; retail's isHosting (0x006429E0) reads +0xAC.
+	Bool isHosting_LocalView( void );
 	void stopHostingAlready(PEER peer);
 	Bool hasPassword( void );
 	Bool allowObservers( void ) { return m_allowObservers; }
@@ -715,7 +716,7 @@ static void QRServerKeyCallback
 		return;
 	}
 
-	if (!t->isHosting())
+	if (!t->isHosting_LocalView())
 		t->stopHostingAlready(peer);
 
 #ifdef DEBUG_LOGGING
@@ -805,7 +806,7 @@ static void QRPlayerKeyCallback
 		return;
 	}
 
-	if (!t->isHosting())
+	if (!t->isHosting_LocalView())
 		t->stopHostingAlready(peer);
 
 #undef ADD
@@ -865,7 +866,7 @@ static void QRTeamKeyCallback
 		DEBUG_LOG(("QRTeamKeyCallback: bailing because of no thread info\n"));
 		return;
 	}
-	if (!t->isHosting())
+	if (!t->isHosting_LocalView())
 		t->stopHostingAlready(peer);
 
 	// we don't report teams, so this shouldn't get called
@@ -889,7 +890,7 @@ void QRKeyListCallback
 		DEBUG_LOG(("QRKeyListCallback: bailing because of no thread info\n"));
 		return;
 	}
-	if (!t->isHosting())
+	if (!t->isHosting_LocalView())
 		t->stopHostingAlready(peer);
 		*/
 
@@ -944,7 +945,7 @@ static int QRCountCallback
 		DEBUG_LOG(("QRCountCallback: bailing because of no thread info\n"));
 		return 0;
 	}
-	if (!t->isHosting())
+	if (!t->isHosting_LocalView())
 		t->stopHostingAlready(peer);
 
 	if(type == key_player)
@@ -1101,7 +1102,7 @@ void checkQR2Queries( PEER peer, SOCKET sock )
 
 static UnsignedInt localIP = 0;
 
-Bool PeerThreadClass::isHosting( void ) { return m_isHosting; }
+Bool PeerThreadClass::isHosting_LocalView( void ) { return m_isHosting; }
 
 Bool PeerThreadClass::hasPassword( void ) { return m_hasPassword; }
 

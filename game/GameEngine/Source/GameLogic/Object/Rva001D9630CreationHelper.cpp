@@ -110,7 +110,6 @@ struct Rva001D9630ConditionMask
 };
 #define THING_TU_MEMBERS \
     void rva00132200(const Matrix3D *); \
-    void setTransformMatrix(const Matrix3D *mtx) { rva00132200(mtx); } \
     void setOrientation(Real); \
     void getUnitDirectionVector3D(Coord3D &) const;
 class Module;
@@ -581,7 +580,7 @@ void GenericObjectCreationNugget::rva001D9630(Object *obj, const AsciiString &mo
     PhysicsBehavior *objectPhysics = obj->getPhysics();
     Coord3D accumulatedForce; accumulatedForce.zero();
     if (m_disposition & GEN_LIKE_EXISTING) {
-        if (mtx) obj->setTransformMatrix(mtx);
+        if (mtx) obj->rva00132200(mtx);
         else obj->setOrientation(orientation);
         obj->setPosition(&chunkPos);
     } else if (m_disposition & GEN_USE_DISPOSITION_ANGLE) {
@@ -656,7 +655,7 @@ void GenericObjectCreationNugget::rva001D9630(Object *obj, const AsciiString &mo
         }
     }
     if (m_disposition & (GEN_SEND_IT_FLYING|GEN_SEND_IT_UP|GEN_RANDOM_FORCE)) {
-        if (mtx) obj->setTransformMatrix(mtx);
+        if (mtx) obj->rva00132200(mtx);
         obj->setPosition(&chunkPos);
         if (objectPhysics) {
             objectPhysics->setAllowBouncing(true);

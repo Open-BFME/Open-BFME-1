@@ -26030,5 +26030,15 @@
   "after_sha256": "2ffd2451131417a5aa9feebe82e9982f0cf76887e0d714a760011cb33c5107d9",
   "evidence": "targets/game/reverse/identity_evidence/aptpalantir-tables-01127A34.md",
   "reason": "The constructor unit's class spelling gave retail 0x01127A34 a second, unowned table name. The tables are recorded under the destructor unit's spelling Rva0079D1D0AptPalantir, which the constructor unit now shares; row names keep AptPalantir through object-symbol. ilt_oracle contradicts the AptPalantir decorated names on these bodies, so the source spelling is not a lost identity."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Rva001D9630CreationHelper.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Rva001D9630CreationHelper.cpp",
+  "old_name": "setTransformMatrix",
+  "new_name": "rva00132200",
+  "before_sha256": "4bef6cf40d4d15d5c59ff0c4d496bd4e23e7fa899b6dd59e2a51beceaabab5e7",
+  "after_sha256": "9389b45aeca6508b6efdc7403237863d2e9dbcdc1d55f0a313f75344d923e521",
+  "evidence": "targets/game/reverse/identity_evidence/001d9630-creation-helper-matrix-callee.md",
+  "reason": "Retail's two calls in 0x001D9630 reach 0x00132200. setTransformMatrix is the separate matched body at 0x00132350; the inline wrapper gave that name to a five-byte jump."
  }
 ]

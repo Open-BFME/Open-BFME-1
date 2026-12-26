@@ -42,10 +42,8 @@
 // SalvageCrateCollide_executeCrateBehavior.cpp, they are modelled only by
 // their count, in a branch that emits nothing.
 //
-// ?calcRandomForce@@YAXMMMMAAUCoord3D@@@Z present-unmatched here: retail keeps
-// this companion out of line at 0x00207F20, where the ledger already names it
-// from SlowDeathBehavior.cpp.  The copy below is this function's own private
-// helper and is not a second claim on that address.
+// calcRandomForce is a companion that retail keeps out of line at 0x00207F20.
+// This unit owns that row; the call below is what emits it.
 
 #define Coord3D ZHCoord3D
 #define Coord2D ZHCoord2D

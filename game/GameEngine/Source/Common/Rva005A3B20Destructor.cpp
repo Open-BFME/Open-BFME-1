@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 // Open-BFME5: near-twin of ??1CashHackSpecialPowerModuleData (0x00258E20,
-// CashHackSpecialPowerModuleDataDestructorThunk.cpp); same std::vector<8-byte
+// CashHackSpecialPower.cpp); same std::vector<8-byte
 // element> teardown (implicit dtor emits the sar 3 / shl 3 rounding and the
 // operator-delete-vs-node_alloc split automatically), but our vector sits at
 // +0xc behind a SubsystemInterface base (vtable + one int) instead of a large
