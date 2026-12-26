@@ -72,7 +72,7 @@ ShellMenuScheme *ShellMenuSchemeManager::newShellMenuScheme(AsciiString name)
 	}
 
 	ShellMenuScheme *newScheme = new ShellMenuScheme;
-	newScheme->m_name.set(name);
+	newScheme->m_name.StringBase<char>::set(name);
 	m_schemeList.push_back(newScheme);
 	return newScheme;
 }
