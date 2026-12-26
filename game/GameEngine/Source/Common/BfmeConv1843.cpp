@@ -1,4 +1,5 @@
-extern "C" void *bfmeVft1030B[];
+// _STL::_Locale_impl vftable, under its retail symbol.
+extern "C" void *__identifier("??_7_Locale_impl@_STL@@6B@")[];
 extern "C" char *g_bfmeFreeList1150[];
 extern "C" int g_bfmeGuardXH;
 
@@ -35,7 +36,7 @@ public:
 
 void BfmeBufXH::bfmeDtorXH()
 {
-	m_bfmeVfptrXH = bfmeVft1030B;
+	m_bfmeVfptrXH = __identifier("??_7_Locale_impl@_STL@@6B@");
 
 	char *end = m_bfmeEndXH;
 	char *start = m_bfmeStartXH;

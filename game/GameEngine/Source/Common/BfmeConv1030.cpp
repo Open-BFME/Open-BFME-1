@@ -1,7 +1,8 @@
 // Open-BFME5 conversions.
 
 extern "C" void *bfmeVft1030A[];
-extern "C" void *bfmeVft1030B[];
+// _STL::_Locale_impl vftable, under its retail symbol.
+extern "C" void *__identifier("??_7_Locale_impl@_STL@@6B@")[];
 
 extern "C" __declspec(dllimport) int __stdcall CreateMutexA(int a, int b, int c);
 
@@ -41,7 +42,7 @@ public:
 
 BfmeB1030 *BfmeB1030::bfmeGo1030B(int a)
 {
-	m_bfmeVfptr = bfmeVft1030B;
+	m_bfmeVfptr = __identifier("??_7_Locale_impl@_STL@@6B@");
 	m_bfmeSub.bfmeInit1030(a, &a);
 	return this;
 }
