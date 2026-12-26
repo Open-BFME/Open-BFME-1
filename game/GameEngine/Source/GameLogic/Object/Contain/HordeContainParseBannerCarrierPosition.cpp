@@ -17,17 +17,7 @@
 
 extern "C" int __cdecl strcmp( const char *a, const char *b );
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
-{
-public:
-	AsciiString( const char *s );
-	void set( const char *s );
-
-private:
-	void *m_data;
-};
-
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 #include "Common/INIException.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/INI.h
@@ -80,7 +70,7 @@ void parseBannerCarrierPosition( INI *ini, void *instance, void *store,
 	if ( token == 0 || strcmp( token, "UnitType" ) != 0 )
 		throw INIException( 3, "UnitType expected" );
 
-	slot.m_entry->m_unitType.set( ini->getNextToken( ini->getSepsColon() ) );
+	slot.m_entry->m_unitType = ini->getNextToken( ini->getSepsColon() );
 
 	token = ini->getNextTokenOrNull( ini->getSepsColon() );
 	if ( token != 0 && strcmp( token, "Pos" ) == 0 )
