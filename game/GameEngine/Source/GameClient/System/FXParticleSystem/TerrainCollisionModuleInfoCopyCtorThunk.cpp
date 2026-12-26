@@ -18,6 +18,8 @@ public:
 	}
 };
 
+class Xfer;
+
 namespace FXParticleSystem
 {
 
@@ -43,6 +45,10 @@ class TerrainCollisionModuleInfo : public TerrainCollisionModuleInfoBase
 public:
 	TerrainCollisionModuleInfo(const TerrainCollisionModuleInfo &);
 	virtual ~TerrainCollisionModuleInfo();
+	// Retail 0x011112F8 order; the matched rows define these.
+	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
+	virtual void DoXfer(Xfer &xfer);
 
 private:
 	BFMERetailAsciiString m_eventName;
