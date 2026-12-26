@@ -44,6 +44,13 @@ template <>
 _STL::fpos<mbstate_t> _STL::basic_filebuf<char, _STL::char_traits<char> >::_M_seek_return(
 	long, mbstate_t);
 
+// The wchar_t variant has the same wrong-emitter pattern: retail's body is
+// matched in FilebufSeekReturnWide.cpp and x4_iostream.cpp, but this TU's
+// /EHsc instantiation sits first in link order. Declare it without a body.
+template <>
+_STL::fpos<mbstate_t> _STL::basic_filebuf<wchar_t, _STL::char_traits<wchar_t> >::_M_seek_return(
+	long, mbstate_t);
+
 // BFME's two-argument filebuf opens forward to the three-argument Win32
 // implementation with the retail default protection constant (0x80).
 template <>
