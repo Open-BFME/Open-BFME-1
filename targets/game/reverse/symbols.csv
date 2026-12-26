@@ -2997,7 +2997,7 @@ name,address,notes
 ??0Gen006B0E00@@QAE@XZ,0x006B0E00,default ctor called by the 89-byte niladic new-factory family (Q4NewNiladicFactories.cpp); address-derived name; identity not recovered
 ??0Gen006C1D70@@QAE@XZ,0x006C1D70,default ctor called by the 89-byte niladic new-factory family (Q4NewNiladicFactories.cpp); address-derived name; identity not recovered
 ??0Gen006E2310@@QAE@XZ,0x006E2310,default ctor called by the 89-byte niladic new-factory family (Q4NewNiladicFactories.cpp); address-derived name; identity not recovered
-??0Gen006EF850@@QAE@XZ,0x006EF850,default ctor called by the 89-byte niladic new-factory family (Q4NewNiladicFactories.cpp); address-derived name; identity not recovered
+??0W3DDisplay@@QAE@XZ,0x006EF850,installs the W3DDisplay vtable 0x0111EDD0; confirmed by ilt_oracle
 ??0Gen006FB500@@QAE@XZ,0x006FB500,default ctor called by the 89-byte niladic new-factory family (Q4NewNiladicFactories.cpp); address-derived name; identity not recovered
 ??0Gen00745B10@@QAE@XZ,0x00745B10,default ctor called by the 89-byte niladic new-factory family (Q4NewNiladicFactories.cpp); address-derived name; identity not recovered
 ??0Gen0078ABB0@@QAE@XZ,0x0078ABB0,default ctor called by the 89-byte niladic new-factory family (Q4NewNiladicFactories.cpp); address-derived name; identity not recovered - address already carries ??0Rva0078ABB0@@QAE@XZ so this row is a size-only alias
@@ -4114,7 +4114,6 @@ name,address,notes
 ??0W3DDebrisDraw@@QAE@PAVThing@@PBVModuleData@@@Z,0x0002E98D,retail W3DModuleFactory ordinal 1 ctor thunk
 ??0W3DDefaultDraw@@QAE@PAVThing@@PBVModuleData@@@Z,0x00009FED,link thunk to 0x007513C0; the address the factory at 0x006BEFC0 encodes
 ??0W3DDependencyModelDrawModuleData@@QAE@XZ,0x0001235A,pinharvest x1 (thunk)
-??0W3DDisplay@@QAE@XZ,0x00002432
 ??0W3DDynamicLight@@QAE@XZ,0x0004928D,Open-BFME5 BFME W3DDynamicLight ctor ILT reached by getADynamicLight at 0x00712489
 ??0W3DFileSystem@@QAE@XZ,0x00034F86,route=0x006F6330; W3DDisplay init allocation and W3DFileSystem vtable slots prove constructor
 ??0W3DFloorDraw@@QAE@PAVThing@@PBVModuleData@@@Z,0x0000A9D9,link thunk to the W3DFloorDraw constructor; named from the draw-module registration that pairs "W3DFloorDraw" with factory 0x006BF9C0
@@ -82925,7 +82924,6 @@ name,address,notes
 ?g_bfmeDrawVHP@@3PAVBfmeDrawVHP@@A,0x00EF4B98,pin
 ?g_bfmeDrop995@@3PAVBfmeDrop995@@A,0x00EF12CC,pin
 ?g_bfmeDropDXH@@3P6AXPAVBfmeSubDXH@@@ZA,0x00F378A0,pin
-?g_bfmeE1014@@3PAVBfmeE1014@@A,0x00EF3A90,pin
 ?g_bfmeE1021@@3PAVBfmeE1021@@A,0x00EF1464,pin
 ?g_bfmeE1022@@3PAVBfmeE1022@@A,0x00EF33F8,pin
 ?g_bfmeE1054@@3PAUBfmeE1054@@A,0x00F40534,pin

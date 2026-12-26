@@ -94,6 +94,7 @@ void CreateLANGameInfoWindow( GameWindow *sizeAndPosWin )
 
 }
 
+#if 0 // non-retail Zero Hour copy; retail 0x004C8760 is BfmeConv1014.cpp
 void DestroyGameInfoWindow(void)
 {
 	if (gameInfoWindowLayout)
@@ -103,6 +104,7 @@ void DestroyGameInfoWindow(void)
 		gameInfoWindowLayout = NULL;		
 	}
 }
+#endif
 
 void RefreshGameInfoWindow(GameInfo *gameInfo, UnicodeString gameName)
 {

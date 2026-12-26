@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
-// Default constructor 0x006EF850 of the W3DDisplay-vtable object built by make006FB520.
+// W3DDisplay constructor 0x006EF850: it installs the W3DDisplay vtable 0x0111EDD0.
 
 #include <vector>
 
@@ -37,18 +37,6 @@ class RTS3DInterfaceScene;
 // retail globals: RTS3DScene *W3DDisplay::m_3DScene (0x012F8058),
 // mangled ?m_3DScene@W3DDisplay@@2PAVRTS3DScene@@A, and RTS2DScene
 // *W3DDisplay::m_2DScene (0x012F805C), ?m_2DScene@W3DDisplay@@2PAVRTS2DScene@@A.
-class W3DDisplay
-{
-public:
-	static RTS3DScene *m_3DScene;
-	static RTS2DScene *m_2DScene;
-	// Retail 0x012F8060 is the third of the triple: ?m_3DInterfaceScene@W3DDisplay@@2PAVRTS3DInterfaceScene@@A,
-	// right after m_2DScene at 0x012F805C. This unit used to declare it as a
-	// member of the Gen006EF850 placeholder
-	// (?m_3DInterfaceScene@Gen006EF850@@2PAVRTS3DInterfaceScene@@A), a second
-	// identity for one address that the dir32 record refused.
-	static RTS3DInterfaceScene *m_3DInterfaceScene;
-};
 
 // Declared as an object by camerashakesystem.cpp; BFME holds a pointer at its first dword.
 class CameraShakeSystemClass;
@@ -98,11 +86,15 @@ struct Rva006EF850RenderState
 	float m_field298;
 };
 
-class Gen006EF850 : public BfmeObjEE
+class W3DDisplay : public BfmeObjEE
 {
 public:
-	Gen006EF850(void);
-	virtual ~Gen006EF850(void);
+	W3DDisplay(void);
+	virtual ~W3DDisplay(void);
+
+	static RTS3DScene *m_3DScene;
+	static RTS2DScene *m_2DScene;
+	static RTS3DInterfaceScene *m_3DInterfaceScene;	// retail 0x012F8060
 
 
 private:
@@ -125,19 +117,19 @@ private:
 	std::vector<int> m_textureCategories;
 };
 
-typedef char Rva006EF850SizeCheck[(sizeof(Gen006EF850) == 0x2A8) ? 1 : -1];
+typedef char Rva006EF850SizeCheck[(sizeof(W3DDisplay) == 0x2A8) ? 1 : -1];
 
-// ??0Gen006EF850@@QAE@XZ
-Gen006EF850::Gen006EF850(void) :
+// ??0W3DDisplay@@QAE@XZ
+W3DDisplay::W3DDisplay(void) :
 	m_nativeDebugDisplay(0)
 {
 	m_field184 = 0;
 	m_field188 = 0;
 	m_initialized = false;
 
-	W3DDisplay::m_3DScene = 0;
-	W3DDisplay::m_2DScene = 0;
-	W3DDisplay::m_3DInterfaceScene = 0;
+	m_3DScene = 0;
+	m_2DScene = 0;
+	m_3DInterfaceScene = 0;
 
 	m_averageFPS = (float)TheWritableGlobalData->m_framesPerSecondLimit;
 

@@ -20,7 +20,7 @@ class FellBeastSwoopPowerModuleData : public SpecialAbilityUpdateModuleData
 {
 public:
 	FellBeastSwoopPowerModuleData();
-	virtual ~FellBeastSwoopPowerModuleData();
+	// The virtual destructor is implicit: retail 0x0025D0A0 only jumps to the base one.
 
 private:
 	unsigned int m_field254;

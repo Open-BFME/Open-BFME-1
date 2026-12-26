@@ -39,7 +39,6 @@ dir32,0x010FB888,??_7ControlBar@@6B@,"retail 0x010FB888 is already recorded as ?
 dir32,0x01106070,??_7LoadScreen0051BF30@@6B@,"nothing in the ledger owns 0x01106070. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0111A2B0,??_7ConnectionManager@@6B@,"nothing in the ledger owns 0x0111A2B0. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
 dir32,0x0111C0C0,??_7MilesAudioManager@@6BSubsystemInterface@@@,"nothing in the ledger owns 0x0111C0C0. Give the datum a data row first (tools/add_data_match.py), or use an address name (g_Va<VA>)"
-dir32,0x0111EDD0,??_7Gen006EF850@@6B@,"retail 0x0111EDD0 is already recorded as ??_7W3DDisplay@@6B@; reference that name, not a new one"
 dir32,0x011217A0,??_7Rva00745B10Owner@@6BView@@@,"retail 0x011217A0 is already recorded as ??_7Rva00745B10Owner@@6BRva0045C1B0Base@@@; reference that name, not a new one"
 dir32,0x01121AE8,??_7GDIFileStream@@6B@,"retail 0x01121AE8 is already recorded as ??_7Gen_00749740@@6B@; reference that name, not a new one"
 dir32,0x01126CCC,??_7Rva00789900Init@@6B@,"retail 0x01126CCC is already recorded as ?g_Rva00789900Table@@3PAPAXA; reference that name, not a new one"

@@ -4,7 +4,7 @@ class BfmeAttackNuggetBase
 {
 public:
 	BfmeAttackNuggetBase();
-	virtual void handle();
+	virtual void handle() = 0;
 };
 
 class Rva0059AA90 : public BfmeAttackNuggetBase

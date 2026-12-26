@@ -408,8 +408,7 @@ inline Int64 getPerformanceCounterFrequency()
 // W3DDisplay::W3DDisplay =====================================================
 /** */
 //=============================================================================
-// byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayCtorThunk.cpp
-// ??0W3DDisplay@@QAE@XZ present-unmatched
+#if 0 // non-retail Zero Hour copy; retail 0x006EF850 is Gen006EF850Constructor.cpp
 W3DDisplay::W3DDisplay()
 {
 	Int i;
@@ -436,6 +435,15 @@ W3DDisplay::W3DDisplay()
 		m_displayStrings[i] = NULL;
 
 }  // end W3DDisplay
+#endif
+
+#pragma inline_depth(0)
+// The constructor's vtable used to emit this header-inline body (0x0040F5D0).
+void forceDisplayGetFirstView(Display *display)
+{
+	display->Display::getFirstView();
+}
+#pragma inline_depth()
 
 // W3DDisplay::~W3DDisplay ====================================================
 /** */

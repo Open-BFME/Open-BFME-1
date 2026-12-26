@@ -7,11 +7,11 @@ struct BfmeT1090
 	int m_bfme08;
 };
 
-// Row at 0x004C7E10 (pinned ?isLimitAtLeastCount@Rva000C7E10Object@@QBE_NXZ): the sub-object at Player+0xA4.
-class Rva000C7E10Object
+// Player::m_energy at +0xA4; hasSufficientPower is the row at RVA 0x000C7E10.
+class Energy
 {
 public:
-	bool isLimitAtLeastCount(void) const;
+	bool hasSufficientPower(void) const;
 	char m_bfmePad[4];
 };
 
@@ -21,7 +21,7 @@ class Player
 public:
 	int getRankLevelCap(void);
 	char m_bfmePad[0xa4];
-	Rva000C7E10Object m_bfmeSub;
+	Energy m_bfmeSub;
 	char m_bfmePad1[0x17c];
 	int m_bfme224;
 	char m_bfmePad2[0x30];
@@ -85,9 +85,9 @@ char __stdcall bfmeGo1090B(int a)
 		Player *r = ThePlayerList->getEachPlayerFromMask(*(unsigned short *)&a);
 
 		if (r) {
-			Rva000C7E10Object *s = &r->m_bfmeSub;
+			Energy *s = &r->m_bfmeSub;
 
-			if (s && s->isLimitAtLeastCount())
+			if (s && s->hasSufficientPower())
 				return 1;
 		}
 	}

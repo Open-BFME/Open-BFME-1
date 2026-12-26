@@ -248,7 +248,10 @@ public:
 	Int adjustFontSize(Int size);
 };
 
-class FontLibrary
+class FontLibrary;
+
+// getFont at 0x004772D0 carries this class name in the ledger.
+class FontLibraryBFMERetail
 {
 public:
 	GameFont *getFont(AsciiString *name, Real pointSize, UnsignedByte bold);
@@ -487,10 +490,10 @@ void InGameUI::postDraw()
 				if ((info->isCountdown && readySecs != info->timestamp) || (!info->isCountdown && framesLeft != info->timestamp))
 				{
 					if (!readySecs && info->isCountdown)
-						info->displayString->setFont(TheFontLibrary->getFont(&m_namedTimerReadyFont,
+						info->displayString->setFont(reinterpret_cast<FontLibraryBFMERetail *>(TheFontLibrary)->getFont(&m_namedTimerReadyFont,
 							(Real)((GlobalLanguageData *)TheGlobalLanguageData)->adjustFontSize(m_namedTimerReadyPointSize), m_namedTimerReadyBold));
 					else if (info->timestamp == 0 || info->isCountdown)
-						info->displayString->setFont(TheFontLibrary->getFont(&m_namedTimerNormalFont,
+						info->displayString->setFont(reinterpret_cast<FontLibraryBFMERetail *>(TheFontLibrary)->getFont(&m_namedTimerNormalFont,
 							(Real)((GlobalLanguageData *)TheGlobalLanguageData)->adjustFontSize(m_namedTimerNormalPointSize), m_namedTimerNormalBold));
 
 					Int min = readySecs / 60;

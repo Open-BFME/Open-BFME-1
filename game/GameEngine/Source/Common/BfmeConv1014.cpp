@@ -43,7 +43,8 @@ char BfmeD1014::bfmeGo1014D()
 	return 0;
 }
 
-class BfmeE1014
+// The LAN game-info layout; CreateLANGameInfoWindow.cpp fills this pointer.
+class WindowLayout
 {
 public:
 	virtual void bfmeVE01014();
@@ -57,17 +58,17 @@ public:
 	virtual void bfmeStop1014();
 };
 
-BfmeE1014 *g_bfmeE1014 = 0;
+WindowLayout *gameInfoWindowLayout = 0;
 
-void bfmeGo1014E(void)
+void DestroyGameInfoWindow(void)
 {
-	BfmeE1014 *p = g_bfmeE1014;
+	WindowLayout *p = gameInfoWindowLayout;
 
 	if (p != 0) {
 		p->bfmeStop1014();
-		if (g_bfmeE1014 != 0)
-			g_bfmeE1014->bfmeKill1014(1);
-		g_bfmeE1014 = 0;
+		if (gameInfoWindowLayout != 0)
+			gameInfoWindowLayout->bfmeKill1014(1);
+		gameInfoWindowLayout = 0;
 	}
 }
 

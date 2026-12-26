@@ -4522,7 +4522,6 @@ functions	0x006B64A0	?canPlayNow@SoundManager@@QAE_NPAVAudioEventRTS@@@Z
 functions	0x006B78D0	?openDevice@MilesAudioManager@@QAEXXZ
 functions	0x006B8220	?init@AudioManager@@QAEXXZ
 functions	0x006B9A40	?addAudioEvent@AudioManager@@UAEIPBVAudioEventRTS@@@Z
-functions	0x006BA9A0	?createGameDisplay@W3DGameClient@@MAEPAVDisplay@@XZ
 functions	0x006BAD40	?createTerrainLogic@GameLogic@@EAEPAVTerrainLogic@@XZ
 functions	0x006BADB0	?createFileSystem@GameEngine@@MAEPAVFileSystem@@XZ
 functions	0x006BB700	?mapDirectInputMouse@DirectInputMouse@@IAEXPAUMouseIO@@PAU_DIDEVICEOBJECTDATA@@@Z

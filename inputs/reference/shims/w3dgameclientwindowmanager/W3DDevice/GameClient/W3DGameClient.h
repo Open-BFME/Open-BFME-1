@@ -99,7 +99,8 @@ protected:
 	virtual Mouse *createMouse( void );											///< factory for the mouse
 
 	/// factory for creating TheDisplay
-	virtual Display *createGameDisplay( void ) { return NEW W3DDisplay; }
+	// retail: one body (0x006FB520, W3DGameClient_createGameDisplay.cpp, BFME W3DDisplay size 0x2A8)
+	virtual Display *createGameDisplay( void );
 
 	/// factory for creating TheInGameUI
 	virtual InGameUI *createInGameUI( void ) { return NEW W3DInGameUI; }	

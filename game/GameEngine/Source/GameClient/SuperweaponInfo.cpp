@@ -78,7 +78,10 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/GameFont.h
-class FontLibrary
+class FontLibrary;
+
+// getFont at 0x004772D0 carries this class name in the ledger.
+class FontLibraryBFMERetail
 {
 public:
 	GameFont *getFont(AsciiString *name, Real pointSize, unsigned char bold);
@@ -114,10 +117,10 @@ private:
 // language data's adjustment on the way in.
 void SuperweaponInfo::setFont(const AsciiString &fontName, Int pointSize, Bool bold)
 {
-	m_nameDisplayString->setFont(TheFontLibrary->getFont(
+	m_nameDisplayString->setFont(reinterpret_cast<FontLibraryBFMERetail *>(TheFontLibrary)->getFont(
 		const_cast<AsciiString *>(&fontName),
 		(Real)reinterpret_cast<GlobalLanguageData *>(TheGlobalLanguageData)->adjustFontSize(pointSize), bold));
-	m_timeDisplayString->setFont(TheFontLibrary->getFont(
+	m_timeDisplayString->setFont(reinterpret_cast<FontLibraryBFMERetail *>(TheFontLibrary)->getFont(
 		const_cast<AsciiString *>(&fontName),
 		(Real)reinterpret_cast<GlobalLanguageData *>(TheGlobalLanguageData)->adjustFontSize(pointSize), bold));
 }

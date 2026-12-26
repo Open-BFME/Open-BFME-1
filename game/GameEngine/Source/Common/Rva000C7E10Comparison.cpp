@@ -1,16 +1,19 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-// Open-BFME: address-derived comparison at 0x000C7E10.
+// Energy::hasSufficientPower at 0x000C7E10. BFME drops the Zero Hour sabotage test.
+// Evidence: targets/game/reverse/identity_evidence/000c7e10-link-owners.md
 
-struct Rva000C7E10Object
+class Energy
 {
-	unsigned int m_prefix;
-	int m_limit;
-	int m_count;
+public:
+	bool hasSufficientPower() const;
 
-	bool isLimitAtLeastCount() const;
+private:
+	unsigned int m_prefix;
+	int m_energyProduction;
+	int m_energyConsumption;
 };
 
-bool Rva000C7E10Object::isLimitAtLeastCount() const
+bool Energy::hasSufficientPower() const
 {
-	return m_limit >= m_count;
+	return m_energyProduction >= m_energyConsumption;
 }

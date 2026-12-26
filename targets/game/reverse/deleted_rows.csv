@@ -40173,3 +40173,10 @@ _Rva0086B360Dispatch,0x0086B360,claim superseded by the gate-required claim for 
 ?j_0015b730@@YAXXZ,0x0015B730,superseded: ilt_oracle confirms ??1AIPickUpCrateState@@UAE@XZ for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md
 ?j_0018af60@@YAXXZ,0x0018AF60,superseded: ilt_oracle confirms ??1AITNGuardIdleState@@UAE@XZ for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md
 ?j_00260b50@@YAXXZ,0x00260B50,superseded: ilt_oracle confirms ??1ManTheWallsSpecialPower@@UAE@XZ for these bytes; see targets/game/reverse/identity_evidence/0034fc90-public-destructors.md
+?isLimitAtLeastCount@Rva000C7E10Object@@QBE_NXZ,0x000C7E10,superseded: these bytes are now ?hasSufficientPower@Energy@@QBE_NXZ; see targets/game/reverse/identity_evidence/000c7e10-link-owners.md
+??0Gen006EF850@@QAE@XZ,0x006EF850,superseded: these bytes are now ??0W3DDisplay@@QAE@XZ; see targets/game/reverse/identity_evidence/000c7e10-link-owners.md
+?bfmeGo1014E@@YAXXZ,0x004C8760,superseded: these bytes are now ?DestroyGameInfoWindow@@YAXXZ; see targets/game/reverse/identity_evidence/000c7e10-link-owners.md
+?dup_00891890@@YAXXZ,0x00891890,superseded: these bytes are now ?returnFalse@Rva00891890Object@@QAE_NHHH@Z; see targets/game/reverse/identity_evidence/000c7e10-link-owners.md
+?dup_0093d500@@YAXXZ,0x0093D500,superseded: these bytes are now ??0Rva0093D500Proxy@@QAE@ABURva0093E140Allocator@@I@Z; see targets/game/reverse/identity_evidence/000c7e10-link-owners.md
+?make006FB520@@YAPAVGen006EF850@@XZ,0x006FB520,superseded: these bytes are now ?createGameDisplay@W3DGameClient@@MAEPAVDisplay@@XZ; see targets/game/reverse/identity_evidence/000c7e10-link-owners.md
+?createGameDisplay@W3DGameClient@@MAEPAVDisplay@@XZ,0x006BA9A0,superseded: these bytes are now ?make006BA9A0@@YAPAVGen006FA630@@XZ; see targets/game/reverse/identity_evidence/000c7e10-link-owners.md
