@@ -16,10 +16,8 @@ class Object;
 class Drawable
 {
 public:
-	Object *getObject()
-	{
-		return *(Object **)((char *)this + 0xFC);
-	}
+	unsigned char m_unmodelled_00[0xFC];
+	Object *m_object;
 };
 
 class GameMessage
@@ -135,7 +133,7 @@ public:
 	UnsignedInt m_commandButton;
 };
 
-void pickAndPlayUnitVoiceResponse(const _STL::list<Drawable *> *list,
+bool pickAndPlayUnitVoiceResponse(const _STL::list<Drawable *> *list,
 	GameMessage::Type messageType, PickAndPlayInfo *info);
 
 #include "../../../Include/Common/Enums/CommandStatus.h"
@@ -150,7 +148,7 @@ static CommandStatus doAttackMoveCommand(const CommandButton *command, const ICo
 		return COMMAND_COMPLETE;
 
 	Drawable *draw = TheInGameUI->getFirstSelectedDrawable();
-	if (draw == NULL || draw->getObject() == NULL)
+	if (draw == NULL || draw->m_object == NULL)
 		return COMMAND_COMPLETE;
 
 	Coord3D world;
