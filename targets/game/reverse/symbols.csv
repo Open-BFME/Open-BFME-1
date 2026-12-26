@@ -4668,7 +4668,7 @@ name,address,notes
 ??1AIAttackThenIdleStateMachine@@MAE@XZ,0x00006BDB,protected complete destructor ILT called by scalar wrapper 0x0016F310; exact constructor 0x00184A40 installs dedicated vtable 0x010976F8
 ??1AIBackAwayAndCowerState@@UAE@XZ,0x000061CC,vtable 0x00C97AF8 slots name AIBackAwayAndCowerState; protected complete destructor called by wrapper 0x0017F540;ilt-verified=T1-access(efp=8.15e-03)
 ??1AIBackAwayState@@UAE@XZ,0x0004915C,exact constructor 0x001804B0 and dedicated vtable 0x0109AE00 establish the protected complete destructor called by wrapper 0x00185890; chain reaches exact AIInternalMoveToState ilt-verified=T1-access(efp=5.22e-03)
-??1AIBusyState@@MAE@XZ,0x00002D60,exact constructor 0x00170FC0 and dedicated vtable 0x01097AA0 establish the protected complete destructor called by wrapper 0x0017F310
+??1AIBusyState@@UAE@XZ,0x00002D60,destructor ILT to 0x0017F340; ILT oracle exact; identity_evidence/0017f310-aibusystate-dtor.md
 ??1AICommandParms@@QAE@XZ,0x000D7330,implicit AICommandParms destructor: DeployStyleAIUpdate::setMyState 0x002B5800 calls it (through ILT 0x00017C2E) with ECX = the whole AICommandParms local at the end of both restore-command scopes; the body frees only the 12-byte-element vector at +0x20/+0x28 which is m_coords (vector<Coord3D>), the one non-trivial member
 ??1AIDeadState@@UAE@XZ,0x00047B9F,AIDeadState complete destructor ILT called by scalar wrapper 0x0017FF50; thunk reaches the State base destructor body through 0x0017FF80;ilt-verified=T1-access(efp=2.28e-03)
 ??1AIDockAdvancePositionState@@UAE@XZ,0x00016F31,vtable 0x00C95C68 slots name AIDockAdvancePositionState; protected complete destructor called by wrapper 0x0014F4D0 ilt-verified=T1-access(efp=2.94e-03)
