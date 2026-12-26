@@ -22,15 +22,21 @@ struct BfmeStringPool3AF0
 	void (__cdecl *free)(void *);
 };
 
-extern BfmeStringData3AF0 g_bfmeDefaultString1284;
-extern BfmeStringPool3AF0 *g_bfmeStringPool1284;
+class EAStringC
+{
+public:
+	class StringDataC;
+};
+
+extern EAStringC::StringDataC g_rva012D5298Empty;
+extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
 
 class Rva8CD130String
 {
 public:
 	Rva8CD130String()
 	{
-		m_data = &g_bfmeDefaultString1284;
+		m_data = (BfmeStringData3AF0 *)&g_rva012D5298Empty;
 		++m_data->m_refCount;
 	}
 
@@ -38,7 +44,7 @@ public:
 	{
 		BfmeStringData3AF0 *old = m_data;
 		if (--old->m_refCount == 0)
-			g_bfmeStringPool1284->free(old);
+			g_rva01337A30AllocPair->free(old);
 	}
 
 	__forceinline bool operator==(const Rva8CD130String &other) const
@@ -102,7 +108,7 @@ struct Rva00899560Pool
 
 class Rva008D2A80;
 extern Rva008D2A80 *g_rva008D2A80;
-extern Rva00899560Pool *g_rva8CD130IdleHook;
+extern Rva00899560Pool *g_rva01337810GcRoots;
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned int bytes);
 extern const char vtable01135D68[];	// base AptValue table
 extern const char vtable011360A8[];	// boolean value table
@@ -125,7 +131,7 @@ struct Rva008C7500Boolean
 		if (object != 0)
 		{
 			g_rva008D2A80 = (Rva008D2A80 *)object->m_next;
-			g_rva8CD130IdleHook->addPooled((Rva008D2A30Node *)object);
+			g_rva01337810GcRoots->addPooled((Rva008D2A30Node *)object);
 			object->m_value = value;
 		}
 		else
@@ -136,7 +142,7 @@ struct Rva008C7500Boolean
 				object = (Rva008C7500Boolean *)memory;
 				object->m_vtable = (void *)vtable01135D68;
 				object->m_flags = (object->m_flags & 0xf0008005) | 0x40008005;
-				g_rva8CD130IdleHook->addPooled((Rva008D2A30Node *)object);
+				g_rva01337810GcRoots->addPooled((Rva008D2A30Node *)object);
 				object->m_vtable = (void *)vtable011360A8;
 				object->m_value = value;
 			}
@@ -162,7 +168,8 @@ public:
 };
 
 extern unsigned int AptGetSwfVersion();
-extern Rva8CD130Value *g_bfmeFallbackDB;
+class AptValue;
+extern AptValue *g_bfmeFallbackDB;
 
 void AptActionInterpreter::_FunctionRva008C7500(
 	AptActionInterpreter *interpreter, LocalContextT *)
@@ -182,7 +189,7 @@ void AptActionInterpreter::_FunctionRva008C7500(
 		switch (undefinedCount)
 		{
 		case 1:
-			result = g_bfmeFallbackDB;
+			result = (Rva8CD130Value *)g_bfmeFallbackDB;
 			_WriteBarrier();	// the barriers keep `under` out of the cases' registers
 			break;
 		case 2:
