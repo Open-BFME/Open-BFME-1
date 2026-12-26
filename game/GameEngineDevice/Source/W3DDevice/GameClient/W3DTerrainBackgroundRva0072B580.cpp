@@ -86,7 +86,6 @@ class Rva00729D30Terrain
 public:
 	void checkEdges( int xOffset, int yOffset, int width,
 		bool *top, bool *right, bool *bottom, bool *left );
-	void rva0072A3D0( int arg0, int arg1, int xOffset, int yOffset, int width, int height, int arg6, int arg7 );
 	void rva0072B1C0( int arg0, int arg1, int xOffset, int yOffset, int width,
 		bool *flag0, bool *flag1, bool *flag2, bool *flag3, int arg9, int arg10 );
 };
@@ -123,7 +122,6 @@ public:
 	Int getBorderSize() { return m_borderSize; }
 	Bool isCellPresent( Int x, Int y ) { return ((Rva00729370BitPlane *)this)->test( x, y ); }
 	Bool getFlipState( Int x, Int y ) { return ((Rva0074CDD0 *)this)->test( x, y ); }
-	void setFlipState( Int x, Int y, Bool value ) { ((Rva007497A0 *)this)->setBit( x, y, value ); }
 };
 
 class W3DTerrainBackground
@@ -251,9 +249,16 @@ inline __declspec(noinline) Bool W3DTerrainBackground::advanceLeft( ICoord2D &le
 	return false;
 }
 
+// Keep this visible split identical to Rva0072B1C0TerrainEdgeSplit.cpp.
+// All twelve fan calls use the retail thiscall ILT entry at 0x0000FB00,
+// which jumps to Rva0072A3D0TerrainEdgeFan.cpp at RVA 0x0072A3D0.
+extern void j_0000fb00();
+typedef void (Rva00729D30Terrain::*Rva0072A3D0Fn)( int, int, int, int, int, int, int, int );
+
 inline __declspec(noinline) void Rva00729D30Terrain::rva0072B1C0( int arg0, int arg1, int xOffset, int yOffset, int width,
 	bool *flag0, bool *flag1, bool *flag2, bool *flag3, int arg9, int arg10 )
 {
+	union { void (*fn)(); Rva0072A3D0Fn call; } rva0072A3D0 = { j_0000fb00 };
 	*flag0 = *flag1 = *flag2 = *flag3 = false;
 	bool top, right, bottom, left;
 	checkEdges( xOffset, yOffset, width, &top, &right, &bottom, &left );
@@ -262,19 +267,19 @@ inline __declspec(noinline) void Rva00729D30Terrain::rva0072B1C0( int arg0, int 
 	{
 		if( top )
 		{
-			rva0072A3D0( arg0, arg1, xOffset, yOffset, half, width, arg9, arg10 );
-			rva0072A3D0( arg0, arg1, xOffset, yOffset + half, width, half, arg9, arg10 );
+			(this->*rva0072A3D0.call)( arg0, arg1, xOffset, yOffset, half, width, arg9, arg10 );
+			(this->*rva0072A3D0.call)( arg0, arg1, xOffset, yOffset + half, width, half, arg9, arg10 );
 			*flag3 = true;
 		}
 		else if( bottom )
 		{
-			rva0072A3D0( arg0, arg1, xOffset, yOffset + half, width, half, arg9, arg10 );
-			rva0072A3D0( arg0, arg1, xOffset + half, yOffset, half, width, arg9, arg10 );
+			(this->*rva0072A3D0.call)( arg0, arg1, xOffset, yOffset + half, width, half, arg9, arg10 );
+			(this->*rva0072A3D0.call)( arg0, arg1, xOffset + half, yOffset, half, width, arg9, arg10 );
 			*flag2 = true;
 		}
 		else
 		{
-			rva0072A3D0( arg0, arg1, xOffset, yOffset + half, width, half, arg9, arg10 );
+			(this->*rva0072A3D0.call)( arg0, arg1, xOffset, yOffset + half, width, half, arg9, arg10 );
 			*flag3 = true;
 			*flag2 = true;
 		}
@@ -283,19 +288,19 @@ inline __declspec(noinline) void Rva00729D30Terrain::rva0072B1C0( int arg0, int 
 	{
 		if( top )
 		{
-			rva0072A3D0( arg0, arg1, xOffset, yOffset, half, width, arg9, arg10 );
-			rva0072A3D0( arg0, arg1, xOffset, yOffset, width, half, arg9, arg10 );
+			(this->*rva0072A3D0.call)( arg0, arg1, xOffset, yOffset, half, width, arg9, arg10 );
+			(this->*rva0072A3D0.call)( arg0, arg1, xOffset, yOffset, width, half, arg9, arg10 );
 			*flag1 = true;
 		}
 		else if( bottom )
 		{
-			rva0072A3D0( arg0, arg1, xOffset, yOffset, width, half, arg9, arg10 );
-			rva0072A3D0( arg0, arg1, xOffset + half, yOffset, half, width, arg9, arg10 );
+			(this->*rva0072A3D0.call)( arg0, arg1, xOffset, yOffset, width, half, arg9, arg10 );
+			(this->*rva0072A3D0.call)( arg0, arg1, xOffset + half, yOffset, half, width, arg9, arg10 );
 			*flag0 = true;
 		}
 		else
 		{
-			rva0072A3D0( arg0, arg1, xOffset, yOffset, width, half, arg9, arg10 );
+			(this->*rva0072A3D0.call)( arg0, arg1, xOffset, yOffset, width, half, arg9, arg10 );
 			*flag1 = true;
 			*flag0 = true;
 		}
@@ -304,13 +309,13 @@ inline __declspec(noinline) void Rva00729D30Terrain::rva0072B1C0( int arg0, int 
 	{
 		*flag3 = true;
 		*flag1 = true;
-		rva0072A3D0( arg0, arg1, xOffset, yOffset, half, width, arg9, arg10 );
+		(this->*rva0072A3D0.call)( arg0, arg1, xOffset, yOffset, half, width, arg9, arg10 );
 	}
 	else if( bottom )
 	{
 		*flag2 = true;
 		*flag0 = true;
-		rva0072A3D0( arg0, arg1, xOffset + half, yOffset, half, width, arg9, arg10 );
+		(this->*rva0072A3D0.call)( arg0, arg1, xOffset + half, yOffset, half, width, arg9, arg10 );
 	}
 	else
 	{
@@ -349,7 +354,7 @@ void W3DTerrainBackground::rva0072B580(UnsignedShort *ib, Int heights, Int xOffs
 		if (!m_map->isCellPresent(minX, minY))
 			return;
 		Bool flip = m_map->getFlipState(minX, minY);
-		m_map->setFlipState(minX, minY, flip);
+		((Rva007497A0 *)m_map)->setBit( minX, minY, flip );
 		if (!flip) {
 			Int bottomRightNdx = ndx[(m_width + 1) * yOffset + maxX];
 			Int topLeftNdx = ndx[(m_width + 1) * maxY + xOffset];
