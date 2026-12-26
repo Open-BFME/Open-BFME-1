@@ -4,13 +4,15 @@
 // non-POD AnimSet element. The pin and parseAnimSet caller prove this
 // instantiation, while the element's semantic fields remain unnamed.
 
-struct Gen_t_001da8b0_p12cd
+struct Rva001DA8B0Element
 {
 	int m_words[3];
 };
 
-// Retail calls this through an incremental-link thunk.
+// Retail reaches _M_clear and the element copy through these incremental-link
+// thunks.
 extern void j_0000d0fd();
+extern void j_0002a374();
 
 namespace _STL
 {
@@ -23,8 +25,12 @@ class allocator
 {
 };
 
-template <class Type1, class Type2>
-void __cdecl _Construct(Type1 *destination, const Type2 &value);
+template <class Type>
+static __forceinline void _Construct(Type *destination, const Type &value)
+{
+	typedef void (__cdecl *Copy)(Type *, const Type &);
+	((Copy)(void *)j_0002a374)(destination, value);
+}
 
 // STLport's node allocator entry point is the private
 // _STL::__node_alloc<true, 0>::_M_allocate (retail 0x0082E540); this
@@ -69,6 +75,9 @@ __forceinline Type *uninitialized_fill_n(Type *result, unsigned int count,
 template <class Type, class Allocator>
 class vector
 {
+public:
+	void push_back(const Type &value);
+
 protected:
 	void _M_insert_overflow(Type *position, const Type &value,
 		const __false_type &, unsigned int fillLength, bool atEnd);
@@ -127,6 +136,19 @@ void vector<Type, Allocator>::_M_insert_overflow(
 	_M_end_of_storage = newStart + length;
 }
 
-template class vector<Gen_t_001da8b0_p12cd,
-	allocator<Gen_t_001da8b0_p12cd> >;
+// Retail 0x001DA8B0 (62 B): push_back appends in place or grows through the body above.
+template <class Type, class Allocator>
+void vector<Type, Allocator>::push_back(const Type &value)
+{
+	if (_M_finish != _M_end_of_storage)
+	{
+		_Construct(_M_finish, value);
+		++_M_finish;
+	}
+	else
+		_M_insert_overflow(_M_finish, value, __false_type(), 1, true);
+}
+
+template class vector<Rva001DA8B0Element,
+	allocator<Rva001DA8B0Element> >;
 }
