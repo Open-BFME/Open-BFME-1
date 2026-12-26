@@ -95,7 +95,7 @@ struct BfmePolygonTriggerTable
 	PolygonTrigger *m_head;
 };
 
-extern "C" BfmePolygonTriggerTable *g_bfmePolygonTriggerTable;
+extern int *g_rva0018EC80; // Retail 0x012ACB50, defined in Rva0018EC80Get.cpp
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -124,7 +124,7 @@ Real WaterRenderObjClass::getWaterHeight(Real x, Real y)
 	iLoc.y = (Int)bfme_fistp((Real)floor((double)(y + 0.5f)));
 	iLoc.z = 0;
 
-	for (PolygonTrigger *trigger = g_bfmePolygonTriggerTable->m_head;
+	for (PolygonTrigger *trigger = reinterpret_cast<BfmePolygonTriggerTable *>(g_rva0018EC80)->m_head;
 		trigger != 0; trigger = trigger->m_next) {
 		if (!trigger->m_isWaterArea)
 			continue;
