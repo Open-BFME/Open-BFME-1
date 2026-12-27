@@ -58,8 +58,8 @@ __forceinline void writeStreamText(File &file, const StreamText &text)
 extern const float g_rva01075350;
 
 class U1Pair { public: unsigned char padding[4]; float minimum; float maximum; };
-void b_005fff00();
-void b_005ee1d0();
+extern "C" void __identifier("?writeDefaultAlphaHeader@FXParticleSystem@@YAXPBXPAVFile@@PAI@Z")() throw(...);
+extern "C" void __identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z")() throw(...);
 void u1Do_005C9030(void *stream, void *flags, void *name, U1Pair *value);
 void u1Call_005C7110(void *stream, void *flags, void *name, void **value);
 
@@ -75,7 +75,7 @@ void DefaultModuleTemplate<2>::writeINI(File &file, unsigned int flags) const
 {
 	typedef void (__cdecl *BaseWriteFunction)(const void *, File *, unsigned int *);
 	typedef void (__cdecl *FinishWriteFunction)(File *, unsigned int *);
-	reinterpret_cast<BaseWriteFunction>(::b_005fff00)(this, &file, &flags);
+	reinterpret_cast<BaseWriteFunction>(&__identifier("?writeDefaultAlphaHeader@FXParticleSystem@@YAXPBXPAVFile@@PAI@Z"))(this, &file, &flags);
 	OutputStream stream(0x10);
 
 	U1Pair *sizeRate = (U1Pair *)((unsigned char *)this + 0x0c);
@@ -100,6 +100,6 @@ void DefaultModuleTemplate<2>::writeINI(File &file, unsigned int flags) const
 			(void **)(RotationTypeNames + rotation));
 
 	writeStreamText(file, reinterpret_cast<StreamTextAccessor *>(&stream)->getText());
-	reinterpret_cast<FinishWriteFunction>(::b_005ee1d0)(&file, &flags);
+	reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 }

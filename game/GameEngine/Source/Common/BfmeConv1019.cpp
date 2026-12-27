@@ -1,9 +1,15 @@
 // Open-BFME5 conversions.
 
+extern "C" void __identifier("?bfmeFlagVM0@BfmeStrVM0@@QAEXE@Z")() throw(...);
 class BfmeA1019
 {
 public:
-	void bfmeStop1019(int n);
+	__forceinline void bfmeStop1019(int n)
+	{
+		union { void (*symbol)(); void (BfmeA1019::*member)(int); } call;
+		call.symbol = &__identifier("?bfmeFlagVM0@BfmeStrVM0@@QAEXE@Z");
+		(this->*call.member)(n);
+	}
 };
 
 class BfmeB1019

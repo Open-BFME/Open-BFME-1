@@ -584,7 +584,7 @@ extern "C" void __identifier("?parseUnsignedInt@INI@@SAXPAV1@PAX1PBX@Z")(INI *, 
 void j_00036615();
 // Zero comparisons read retail float 0.0f at VA 0x01075350.
 
-void b_005f8b40();
+extern "C" void __identifier("?Rva005F8B40WriteEmissionHeader@@YAXPBXPAVFile@@PAI@Z")() throw(...);
 // Index-list keyword tables at retail VAs 0x01110180, 0x011101B0 and
 // 0x01110208; their data rows live in Rva00D10180.cpp.
 extern const char *const g_rva01110180Names[];
@@ -595,8 +595,8 @@ void Rva005F8FC0WriteVelocityHeader(const void *self, File *file,
     unsigned int *flags);
 }
 void Rva005FCB60WriteBase(const void *self, File *file, unsigned int *flags);
-void b_005fff00();
-void b_005ee1d0();
+extern "C" void __identifier("?writeDefaultAlphaHeader@FXParticleSystem@@YAXPBXPAVFile@@PAI@Z")() throw(...);
+extern "C" void __identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z")() throw(...);
 void b_005cb9f0();
 void u1Do_005C7410(void *ini, void *instance, void *store, U1ByteFlagged *value);
 void u1Do_005C71F0(void *ini, void *instance, void *store, U1CountedHolder *value);
@@ -650,7 +650,6 @@ static __forceinline void xferInteger_48851(Xfer &xfer, int &value)
     typedef void (__cdecl *Function)(Xfer &, int &);
     reinterpret_cast<Function>(&__identifier("?Rva0010C360@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(xfer, value);
 }
-void parseFXList_851EE0(INI *ini, void *data, void *store, const void *userData);
 
 // The store global: ?TheFXListStore@@3PAVFXListStore@@A @ 0x012F144C, defined in
 // game/GameEngine/Source/GameClient/FXList.cpp. Forward declaration only; the
@@ -703,9 +702,15 @@ public:
     void assign(const void *source);
 };
 
+extern "C" void __identifier("??0Rva005ECFA0@@QAE@PAX0@Z")() throw(...);
 class RenderObjectUpdateModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (RenderObjectUpdateModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0Rva005ECFA0@@QAE@PAX0@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class RenderObjectUpdateModuleAllocation {
@@ -772,9 +777,15 @@ struct LifeEventInfoView {
     const FXList *cached;
 };
 
+extern "C" void __identifier("??0PointEmissionVolumeModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class PointEmissionVolumeTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (PointEmissionVolumeTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0PointEmissionVolumeModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 extern "C" void __identifier("?parse@PointEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
@@ -836,9 +847,15 @@ private:
     unsigned char m_storage[0x1c];
 };
 
+extern "C" void __identifier("??0PointEmissionVolumeModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVPointEmissionVolumeModuleTemplate@1@@Z")() throw(...);
 class PointEmissionVolumeModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (PointEmissionVolumeModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0PointEmissionVolumeModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVPointEmissionVolumeModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 __forceinline void initializePointEmissionVolumeModule(void *module)
@@ -849,19 +866,37 @@ __forceinline void initializePointEmissionVolumeModule(void *module)
     *(unsigned int *)((unsigned char *)module + 0x1c) = (unsigned int)__identifier("??_7Rva005ED7D0@@6BV3Slot3@@@");
 }
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$0A@@FXParticleSystem@@QAE@XZ")() throw(...);
 class DefaultModuleTemplate0CtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (DefaultModuleTemplate0CtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0?$DefaultModuleTemplate@$0A@@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$0A@@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class DefaultModuleTemplate0CopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (DefaultModuleTemplate0CopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0?$DefaultModuleTemplate@$0A@@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
+extern "C" void __identifier("??0T1Base_005EFD60@@QAE@PAX0@Z")() throw(...);
 class DefaultModule0CtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (DefaultModule0CtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0T1Base_005EFD60@@QAE@PAX0@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class DefaultModule0Allocation {
@@ -879,19 +914,37 @@ private:
     unsigned char m_storage[0xac];
 };
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$00@FXParticleSystem@@QAE@XZ")() throw(...);
 class DefaultModuleTemplate1CtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (DefaultModuleTemplate1CtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0?$DefaultModuleTemplate@$00@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$00@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class DefaultModuleTemplate1CopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (DefaultModuleTemplate1CopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0?$DefaultModuleTemplate@$00@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
+extern "C" void __identifier("??0T1Base_005EEBC0@@QAE@PAX0@Z")() throw(...);
 class DefaultModule1CtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (DefaultModule1CtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0T1Base_005EEBC0@@QAE@PAX0@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class DefaultModule1Allocation {
@@ -909,19 +962,37 @@ private:
     unsigned char m_storage[0xa0];
 };
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$01@FXParticleSystem@@QAE@XZ")() throw(...);
 class DefaultModuleTemplate2CtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (DefaultModuleTemplate2CtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0?$DefaultModuleTemplate@$01@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$01@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class DefaultModuleTemplate2CopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (DefaultModuleTemplate2CopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0?$DefaultModuleTemplate@$01@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
+extern "C" void __identifier("??0Rva005FFDB0DefaultModule2@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@PBX@Z")() throw(...);
 class DefaultModule2CtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (DefaultModule2CtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0Rva005FFDB0DefaultModule2@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@PBX@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class DefaultModule2Allocation {
@@ -939,19 +1010,37 @@ private:
     unsigned char m_storage[0x60];
 };
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$02@FXParticleSystem@@QAE@XZ")() throw(...);
 class DefaultModuleTemplate3CtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (DefaultModuleTemplate3CtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0?$DefaultModuleTemplate@$02@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$02@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class DefaultModuleTemplate3CopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (DefaultModuleTemplate3CopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0?$DefaultModuleTemplate@$02@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
+extern "C" void __identifier("??0T1Base_005FDE80@@QAE@PAX0@Z")() throw(...);
 class DefaultModule3CtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (DefaultModule3CtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0T1Base_005FDE80@@QAE@PAX0@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class DefaultModule3Allocation {
@@ -968,19 +1057,37 @@ private:
     unsigned char m_storage[0x3c];
 };
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$05@FXParticleSystem@@QAE@XZ")() throw(...);
 class DefaultModuleTemplate6CtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (DefaultModuleTemplate6CtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0?$DefaultModuleTemplate@$05@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$05@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class DefaultModuleTemplate6CopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (DefaultModuleTemplate6CopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0?$DefaultModuleTemplate@$05@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
+extern "C" void __identifier("??0T1Base_005F3750@@QAE@PAX0@Z")() throw(...);
 class DefaultModule6CtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (DefaultModule6CtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0T1Base_005F3750@@QAE@PAX0@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class DefaultModule6Allocation {
@@ -996,19 +1103,37 @@ private:
     unsigned char m_storage[0x1c];
 };
 
+extern "C" void __identifier("??0?$CategoryModuleTemplate@$06@FXParticleSystem@@QAE@XZ")() throw(...);
 class DefaultModuleTemplate7CtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (DefaultModuleTemplate7CtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0?$CategoryModuleTemplate@$06@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$06@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class DefaultModuleTemplate7CopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (DefaultModuleTemplate7CopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0?$DefaultModuleTemplate@$06@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
+extern "C" void __identifier("??0Rva005FEAD0DefaultModule7@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVDefaultModuleTemplate7@1@@Z")() throw(...);
 class DefaultModule7CtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (DefaultModule7CtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0Rva005FEAD0DefaultModule7@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVDefaultModuleTemplate7@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class DefaultModule7Allocation {
@@ -1062,14 +1187,26 @@ private:
     unsigned char m_storage[0x24];
 };
 
+extern "C" void __identifier("??0CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class CylindricalEmissionVelocityTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (CylindricalEmissionVelocityTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
+extern "C" void __identifier("??0CylinderEmissionVolumeModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class CylinderEmissionVolumeTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (CylinderEmissionVolumeTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0CylinderEmissionVolumeModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 extern "C" void __identifier("?parse@CylinderEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
@@ -1105,9 +1242,15 @@ private:
     unsigned char m_storage[0x24];
 };
 
+extern "C" void __identifier("??0CylinderEmissionVolumeModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVCylinderEmissionVolumeModuleTemplate@1@@Z")() throw(...);
 class CylinderEmissionVolumeModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (CylinderEmissionVolumeModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0CylinderEmissionVolumeModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVCylinderEmissionVolumeModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 __forceinline void initializeCylinderEmissionVolumeModule(void *module)
@@ -1118,9 +1261,15 @@ __forceinline void initializeCylinderEmissionVolumeModule(void *module)
     *(unsigned int *)((unsigned char *)module + 0x1c) = (unsigned int)__identifier("??_7Rva005EDDE0@@6BV3Slot3@@@");
 }
 
+extern "C" void __identifier("??0OutwardEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class OutwardEmissionVelocityTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (OutwardEmissionVelocityTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0OutwardEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 extern "C" void __identifier("??0OutwardEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
@@ -1151,9 +1300,15 @@ private:
     unsigned char m_storage[0x24];
 };
 
+extern "C" void __identifier("??0OutwardEmissionVelocityModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVOutwardEmissionVelocityModuleTemplate@1@@Z")() throw(...);
 class OutwardEmissionVelocityModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (OutwardEmissionVelocityModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0OutwardEmissionVelocityModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVOutwardEmissionVelocityModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 __forceinline void initializeOutwardEmissionVelocityModule(void *module)
@@ -1163,9 +1318,15 @@ __forceinline void initializeOutwardEmissionVelocityModule(void *module)
     *(unsigned int *)((unsigned char *)module + 0x18) = (unsigned int)__identifier("??_7T1Derived_005E6940@@6BT1P2_005E3C90@@@");
 }
 
+extern "C" void __identifier("??0CylindricalEmissionVelocityModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVCylindricalEmissionVelocityModuleTemplate@1@@Z")() throw(...);
 class CylindricalEmissionVelocityModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (CylindricalEmissionVelocityModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0CylindricalEmissionVelocityModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVCylindricalEmissionVelocityModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 __forceinline void initializeCylindricalEmissionVelocityModule(void *module)
@@ -1175,9 +1336,15 @@ __forceinline void initializeCylindricalEmissionVelocityModule(void *module)
     *(unsigned int *)((unsigned char *)module + 0x18) = (unsigned int)__identifier("??_7T1Derived_005E6850@@6BT1P2_005E3B90@@@");
 }
 
+extern "C" void __identifier("??0SphericalEmissionVelocityModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVSphericalEmissionVelocityModuleTemplate@1@@Z")() throw(...);
 class SphericalEmissionVelocityModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (SphericalEmissionVelocityModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0SphericalEmissionVelocityModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVSphericalEmissionVelocityModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 __forceinline void initializeSphericalEmissionVelocityModule(void *module)
@@ -1187,9 +1354,15 @@ __forceinline void initializeSphericalEmissionVelocityModule(void *module)
     *(unsigned int *)((unsigned char *)module + 0x18) = (unsigned int)__identifier("??_7T1Derived_005E6670@@6BT1P2_005E3A20@@@");
 }
 
+extern "C" void __identifier("??0SphericalEmissionVelocityModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVSphericalEmissionVelocityModuleTemplate@1@@Z")() throw(...);
 class HemisphericalEmissionVelocityModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (HemisphericalEmissionVelocityModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0SphericalEmissionVelocityModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVSphericalEmissionVelocityModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 __forceinline void initializeHemisphericalEmissionVelocityModule(void *module)
@@ -1199,9 +1372,15 @@ __forceinline void initializeHemisphericalEmissionVelocityModule(void *module)
     *(unsigned int *)((unsigned char *)module + 0x18) = (unsigned int)__identifier("??_7Rva005ED4E0@@6BV3Slot2@@@");
 }
 
+extern "C" void __identifier("??0HemisphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class HemisphericalEmissionVelocityTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (HemisphericalEmissionVelocityTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0HemisphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 extern "C" void __identifier("??0SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
@@ -1240,9 +1419,15 @@ private:
     unsigned char m_storage[0x18];
 };
 
+extern "C" void __identifier("??0BoxEmissionVolumeModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVBoxEmissionVolumeModuleTemplate@1@@Z")() throw(...);
 class BoxEmissionVolumeModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (BoxEmissionVolumeModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0BoxEmissionVolumeModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVBoxEmissionVolumeModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 __forceinline void initializeBoxEmissionVolumeModule(void *module)
@@ -1253,9 +1438,15 @@ __forceinline void initializeBoxEmissionVolumeModule(void *module)
     *(unsigned int *)((unsigned char *)module + 0x1c) = (unsigned int)__identifier("??_7Rva005EDB10@@6BV3Slot3@@@");
 }
 
+extern "C" void __identifier("??0LineEmissionVolumeModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVLineEmissionVolumeModuleTemplate@1@@Z")() throw(...);
 class LineEmissionVolumeModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (LineEmissionVolumeModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0LineEmissionVolumeModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVLineEmissionVolumeModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 __forceinline void initializeLineEmissionVolumeModule(void *module)
@@ -1266,14 +1457,26 @@ __forceinline void initializeLineEmissionVolumeModule(void *module)
     *(unsigned int *)((unsigned char *)module + 0x1c) = (unsigned int)__identifier("??_7Rva005ED980@@6BV3Slot3@@@");
 }
 
+extern "C" void __identifier("??0BoxEmissionVolumeModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class BoxEmissionVolumeTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (BoxEmissionVolumeTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0BoxEmissionVolumeModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
+extern "C" void __identifier("??0SphereEmissionVolumeModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class SphereEmissionVolumeTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (SphereEmissionVolumeTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0SphereEmissionVolumeModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 extern "C" void __identifier("?parse@SphereEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
@@ -1304,9 +1507,15 @@ private:
     unsigned char m_storage[0x14];
 };
 
+extern "C" void __identifier("??0SphereEmissionVolumeModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVSphereEmissionVolumeModuleTemplate@1@@Z")() throw(...);
 class SphereEmissionVolumeModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (SphereEmissionVolumeModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0SphereEmissionVolumeModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVSphereEmissionVolumeModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 __forceinline void initializeSphereEmissionVolumeModule(void *module)
@@ -1317,9 +1526,15 @@ __forceinline void initializeSphereEmissionVolumeModule(void *module)
     *(unsigned int *)((unsigned char *)module + 0x1c) = (unsigned int)__identifier("??_7Rva005EDC80@@6BV3Slot3@@@");
 }
 
+extern "C" void __identifier("??0LineEmissionVolumeModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class LineEmissionVolumeTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (LineEmissionVolumeTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0LineEmissionVolumeModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 extern "C" void __identifier("?parse@LineEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
@@ -1355,9 +1570,15 @@ private:
     unsigned char m_storage[0x28];
 };
 
+extern "C" void __identifier("??0SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class SphericalEmissionVelocityTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (SphericalEmissionVelocityTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 class SphericalEmissionVelocityTemplateCtorShim {
@@ -1419,9 +1640,15 @@ private:
     unsigned char m_storage[0x94];
 };
 
+extern "C" void __identifier("??0LightningEmissionModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVLightningEmissionModuleTemplate@1@@Z")() throw(...);
 class LightningEmissionModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (LightningEmissionModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0LightningEmissionModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVLightningEmissionModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class LightningEmissionModuleAllocation {
@@ -1554,9 +1781,15 @@ private:
     unsigned char m_storage[0x0c];
 };
 
+extern "C" void __identifier("??0ButterflyDrawModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class ButterflyDrawTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (ButterflyDrawTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0ButterflyDrawModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 extern "C" void __identifier("?parse@ButterflyDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
@@ -1570,9 +1803,15 @@ public:
     }
 };
 
+extern "C" void __identifier("??0Gen_005F2D20@@QAE@PAX0@Z")() throw(...);
 class ButterflyDrawModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (ButterflyDrawModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0Gen_005F2D20@@QAE@PAX0@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class ButterflyDrawModuleAllocation {
@@ -1614,14 +1853,26 @@ private:
     unsigned char m_storage[0x38];
 };
 
+extern "C" void __identifier("??0LightningDrawModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class LightningDrawTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (LightningDrawTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0LightningDrawModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
+extern "C" void __identifier("??0Rva005F4E90LightningDrawModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVLightningDrawModuleTemplate@1@@Z")() throw(...);
 class LightningDrawModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (LightningDrawModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0Rva005F4E90LightningDrawModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVLightningDrawModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class LightningDrawModuleAllocation {
@@ -1685,9 +1936,15 @@ public:
     }
 };
 
+extern "C" void __identifier("??0Gen_005F6530@@QAE@PAX0@Z")() throw(...);
 class QuadDrawModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (QuadDrawModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0Gen_005F6530@@QAE@PAX0@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class QuadDrawModuleAllocation {
@@ -1740,9 +1997,15 @@ private:
     unsigned char m_storage[0x48];
 };
 
+extern "C" void __identifier("??0RenderObjectDrawModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class RenderObjectDrawTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (RenderObjectDrawTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0RenderObjectDrawModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 extern "C" void __identifier("??0StreakDrawModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
@@ -1756,9 +2019,15 @@ public:
     }
 };
 
+extern "C" void __identifier("??0T1Base_005F84E0@@QAE@PAX0@Z")() throw(...);
 class StreakDrawModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (StreakDrawModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0T1Base_005F84E0@@QAE@PAX0@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class StreakDrawModuleAllocation {
@@ -1811,9 +2080,15 @@ private:
     unsigned char m_storage[0x0c];
 };
 
+extern "C" void __identifier("??0LifeEventModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class LifeEventTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (LifeEventTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0LifeEventModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
 extern "C" void __identifier("?parse@LifeEventModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
@@ -1827,14 +2102,26 @@ public:
     }
 };
 
+extern "C" void __identifier("??0LifeEventModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class LifeEventTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (LifeEventTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0LifeEventModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
+extern "C" void __identifier("??0Rva005FC920LifeEventModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVLifeEventModuleTemplate@1@@Z")() throw(...);
 class LifeEventModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (LifeEventModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0Rva005FC920LifeEventModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVLifeEventModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class LifeEventModuleAllocation {
@@ -1863,9 +2150,15 @@ public:
     }
 };
 
+extern "C" void __identifier("??0TerrainCollisionModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class TerrainCollisionTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (TerrainCollisionTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0TerrainCollisionModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 extern "C" void __identifier("?parse@TerrainCollisionModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
@@ -1879,9 +2172,15 @@ public:
     }
 };
 
+extern "C" void __identifier("??0TerrainCollisionModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVTerrainCollisionModuleTemplate@1@@Z")() throw(...);
 class TerrainCollisionModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (TerrainCollisionModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0TerrainCollisionModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVTerrainCollisionModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 class TerrainCollisionModuleAllocation {
@@ -2008,19 +2307,37 @@ private:
     unsigned char m_storage[0xA0];
 };
 
+extern "C" void __identifier("??0RenderObjectUpdateModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class RenderObjectUpdateTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (RenderObjectUpdateTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0RenderObjectUpdateModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
+extern "C" void __identifier("??0OrthoEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class OrthoEmissionVelocityTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (OrthoEmissionVelocityTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0OrthoEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
+extern "C" void __identifier("??0OrthoEmissionVelocityModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVOrthoEmissionVelocityModuleTemplate@1@@Z")() throw(...);
 class OrthoEmissionVelocityModuleCtorShim {
 public:
-    void construct(TrackingPtr<ParticleSystem> &sys, const void *source);
+    __forceinline void construct(TrackingPtr<ParticleSystem> &sys, const void *source)
+    {
+        union { void (*symbol)(); void (OrthoEmissionVelocityModuleCtorShim::*member)(TrackingPtr<ParticleSystem> &, const void *); } call;
+        call.symbol = &__identifier("??0OrthoEmissionVelocityModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVOrthoEmissionVelocityModuleTemplate@1@@Z");
+        (this->*call.member)(sys, source);
+    }
 };
 
 __forceinline void initializeOrthoEmissionVelocityModule(void *module)
@@ -7466,13 +7783,13 @@ void TerrainCollisionModuleTemplate::parse(INI *ini)
 // ?parseEventFXListName@LifeEventModuleTemplate@FXParticleSystem@@SAXPAVINI@@PAX1PBX@Z
 void LifeEventModuleTemplate::parseEventFXListName(INI *ini, void *data, void *store, const void *userData)
 {
-    parseFXList_851EE0(ini, data, store, 0);
+    __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(ini, data, store, 0);
 }
 
 // ?parseEventFXListName@TerrainCollisionModuleTemplate@FXParticleSystem@@SAXPAVINI@@PAX1PBX@Z
 void TerrainCollisionModuleTemplate::parseEventFXListName(INI *ini, void *data, void *store, const void *userData)
 {
-    parseFXList_851EE0(ini, data, store, 0);
+    __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(ini, data, store, 0);
 }
 
 // ?tintAllColors@DefaultColorModuleInfo@FXParticleSystem@@QAEXH@Z
@@ -7500,7 +7817,7 @@ void BoxEmissionVolumeModuleTemplate::writeINI(File &file, unsigned int flags) c
     typedef void (__cdecl *BaseWriteFunction)(const void *self, File *file, unsigned int *flags);
     typedef void (__cdecl *FinishWriteFunction)(File *file, unsigned int *flags);
 
-    reinterpret_cast<BaseWriteFunction>(b_005f8b40)(this, &file, &flags);
+    reinterpret_cast<BaseWriteFunction>(&__identifier("?Rva005F8B40WriteEmissionHeader@@YAXPBXPAVFile@@PAI@Z"))(this, &file, &flags);
 
     _STL::basic_ostringstream<char, _STL::char_traits<char>, _STL::allocator<char> > stream(0x10);
     U1ByteFlagged *isHollowSetting = (U1ByteFlagged *)((unsigned char *)this + 0x0c);
@@ -7516,7 +7833,7 @@ void BoxEmissionVolumeModuleTemplate::writeINI(File &file, unsigned int flags) c
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 // ?writeINI@ButterflyDrawModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
 void ButterflyDrawModuleTemplate::writeINI(File &file, unsigned int flags) const
@@ -7533,7 +7850,7 @@ void CylinderEmissionVolumeModuleTemplate::writeINI(File &file, unsigned int fla
     typedef void (__cdecl *BaseWriteFunction)(const void *self, File *file, unsigned int *flags);
     typedef void (__cdecl *FinishWriteFunction)(File *file, unsigned int *flags);
 
-    reinterpret_cast<BaseWriteFunction>(b_005f8b40)(this, &file, &flags);
+    reinterpret_cast<BaseWriteFunction>(&__identifier("?Rva005F8B40WriteEmissionHeader@@YAXPBXPAVFile@@PAI@Z"))(this, &file, &flags);
 
     _STL::basic_ostringstream<char, _STL::char_traits<char>, _STL::allocator<char> > stream(0x10);
     U1ByteFlagged *isHollowSetting = (U1ByteFlagged *)((unsigned char *)this + 0x0c);
@@ -7557,7 +7874,7 @@ void CylinderEmissionVolumeModuleTemplate::writeINI(File &file, unsigned int fla
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 
 // ?writeINI@CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
@@ -7583,7 +7900,7 @@ void CylindricalEmissionVelocityModuleTemplate::writeINI(File &file, unsigned in
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 // ?writeINI@LifeEventModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
 void LifeEventModuleTemplate::writeINI(File &file, unsigned int flags) const
@@ -7609,7 +7926,7 @@ void LifeEventModuleTemplate::writeINI(File &file, unsigned int flags) const
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 // ?writeINI@LightningDrawModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
 void LightningDrawModuleTemplate::writeINI(File &file, unsigned int flags) const
@@ -7645,7 +7962,7 @@ void LightningDrawModuleTemplate::writeINI(File &file, unsigned int flags) const
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 // ?writeINI@LightningEmissionModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
 void LightningEmissionModuleTemplate::writeINI(File &file, unsigned int flags) const
@@ -7655,7 +7972,7 @@ void LightningEmissionModuleTemplate::writeINI(File &file, unsigned int flags) c
     typedef void (__cdecl *BaseWriteFunction)(const void *self, File *file, unsigned int *flags);
     typedef void (__cdecl *FinishWriteFunction)(File *file, unsigned int *flags);
 
-    reinterpret_cast<BaseWriteFunction>(b_005f8b40)(this, &file, &flags);
+    reinterpret_cast<BaseWriteFunction>(&__identifier("?Rva005F8B40WriteEmissionHeader@@YAXPBXPAVFile@@PAI@Z"))(this, &file, &flags);
 
     _STL::basic_ostringstream<char, _STL::char_traits<char>, _STL::allocator<char> > stream(0x10);
     float *startPoint = (float *)((unsigned char *)this + 0x10);
@@ -7708,7 +8025,7 @@ void LightningEmissionModuleTemplate::writeINI(File &file, unsigned int flags) c
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 // ?writeINI@LineEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
 void LineEmissionVolumeModuleTemplate::writeINI(File &file, unsigned int flags) const
@@ -7718,7 +8035,7 @@ void LineEmissionVolumeModuleTemplate::writeINI(File &file, unsigned int flags) 
     typedef void (__cdecl *BaseWriteFunction)(const void *self, File *file, unsigned int *flags);
     typedef void (__cdecl *FinishWriteFunction)(File *file, unsigned int *flags);
 
-    reinterpret_cast<BaseWriteFunction>(b_005f8b40)(this, &file, &flags);
+    reinterpret_cast<BaseWriteFunction>(&__identifier("?Rva005F8B40WriteEmissionHeader@@YAXPBXPAVFile@@PAI@Z"))(this, &file, &flags);
 
     _STL::basic_ostringstream<char, _STL::char_traits<char>, _STL::allocator<char> > stream(0x10);
     U1ByteFlagged *isHollowSetting = (U1ByteFlagged *)((unsigned char *)this + 0x0c);
@@ -7739,7 +8056,7 @@ void LineEmissionVolumeModuleTemplate::writeINI(File &file, unsigned int flags) 
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 // ?writeINI@OrthoEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
 void OrthoEmissionVelocityModuleTemplate::writeINI(File &file, unsigned int flags) const
@@ -7768,7 +8085,7 @@ void OrthoEmissionVelocityModuleTemplate::writeINI(File &file, unsigned int flag
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 // ?writeINI@OutwardEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
 void OutwardEmissionVelocityModuleTemplate::writeINI(File &file, unsigned int flags) const
@@ -7793,7 +8110,7 @@ void OutwardEmissionVelocityModuleTemplate::writeINI(File &file, unsigned int fl
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 
 // ?writeINI@PointEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
@@ -7804,7 +8121,7 @@ void PointEmissionVolumeModuleTemplate::writeINI(File &file, unsigned int flags)
     typedef void (__cdecl *BaseWriteFunction)(const void *self, File *file, unsigned int *flags);
     typedef void (__cdecl *FinishWriteFunction)(File *file, unsigned int *flags);
 
-    reinterpret_cast<BaseWriteFunction>(b_005f8b40)(this, &file, &flags);
+    reinterpret_cast<BaseWriteFunction>(&__identifier("?Rva005F8B40WriteEmissionHeader@@YAXPBXPAVFile@@PAI@Z"))(this, &file, &flags);
 
     _STL::basic_ostringstream<char, _STL::char_traits<char>, _STL::allocator<char> > stream(0x10);
     U1ByteFlagged *isHollowSetting = (U1ByteFlagged *)((unsigned char *)this + 0x0c);
@@ -7815,7 +8132,7 @@ void PointEmissionVolumeModuleTemplate::writeINI(File &file, unsigned int flags)
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 // ?writeINI@QuadDrawModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
 void QuadDrawModuleTemplate::writeINI(File &file, unsigned int flags) const
@@ -7904,7 +8221,7 @@ void RenderObjectDrawModuleTemplate::writeINI(File &file, unsigned int flags) co
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 // ?writeINI@RenderObjectUpdateModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
 void RenderObjectUpdateModuleTemplate::writeINI(File &file, unsigned int flags) const
@@ -7914,7 +8231,7 @@ void RenderObjectUpdateModuleTemplate::writeINI(File &file, unsigned int flags) 
     typedef void (__cdecl *BaseWriteFunction)(const void *self, File *file, unsigned int *flags);
     typedef void (__cdecl *FinishWriteFunction)(File *file, unsigned int *flags);
 
-    reinterpret_cast<BaseWriteFunction>(b_005fff00)(this, &file, &flags);
+    reinterpret_cast<BaseWriteFunction>(&__identifier("?writeDefaultAlphaHeader@FXParticleSystem@@YAXPBXPAVFile@@PAI@Z"))(this, &file, &flags);
 
     _STL::basic_ostringstream<char, _STL::char_traits<char>, _STL::allocator<char> > stream(0x10);
     U1Pair *startSizeX = (U1Pair *)((unsigned char *)this + 0x0c);
@@ -7974,7 +8291,7 @@ void RenderObjectUpdateModuleTemplate::writeINI(File &file, unsigned int flags) 
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 // ?writeINI@SphereEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
 void SphereEmissionVolumeModuleTemplate::writeINI(File &file, unsigned int flags) const
@@ -7984,7 +8301,7 @@ void SphereEmissionVolumeModuleTemplate::writeINI(File &file, unsigned int flags
     typedef void (__cdecl *BaseWriteFunction)(const void *self, File *file, unsigned int *flags);
     typedef void (__cdecl *FinishWriteFunction)(File *file, unsigned int *flags);
 
-    reinterpret_cast<BaseWriteFunction>(b_005f8b40)(this, &file, &flags);
+    reinterpret_cast<BaseWriteFunction>(&__identifier("?Rva005F8B40WriteEmissionHeader@@YAXPBXPAVFile@@PAI@Z"))(this, &file, &flags);
 
     _STL::basic_ostringstream<char, _STL::char_traits<char>, _STL::allocator<char> > stream(0x10);
     U1ByteFlagged *isHollowSetting = (U1ByteFlagged *)((unsigned char *)this + 0x0c);
@@ -7999,7 +8316,7 @@ void SphereEmissionVolumeModuleTemplate::writeINI(File &file, unsigned int flags
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 // ?writeINI@SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
 void SphericalEmissionVelocityModuleTemplate::writeINI(File &file, unsigned int flags) const
@@ -8020,7 +8337,7 @@ void SphericalEmissionVelocityModuleTemplate::writeINI(File &file, unsigned int 
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 // ?writeINI@StreakDrawModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z
 void StreakDrawModuleTemplate::writeINI(File &file, unsigned int flags) const
@@ -8055,7 +8372,7 @@ void TerrainCollisionModuleTemplate::writeINI(File &file, unsigned int flags) co
         writeStreamText(file,
             ((Rva005CB9F0StreamText *)((unsigned char *)&stream))->getText());
     }
-    reinterpret_cast<FinishWriteFunction>(b_005ee1d0)(&file, &flags);
+    reinterpret_cast<FinishWriteFunction>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(&file, &flags);
 }
 
 

@@ -23,11 +23,11 @@ public:
 	const char *getNextToken(const char *seps = 0);
 };
 
-extern void j_00025306(void);
-extern void j_00025266(void);
-extern void j_00026f35(void);
-extern void j_00047b27(void);
-extern void j_00016680(void);
+extern "C" void __identifier("??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z")() throw(...);
+extern "C" void __identifier("?bfmeSetNameTQ@AudioEventTQ@@QAEXVBfmeStrTQ@@@Z")() throw(...);
+extern "C" void __identifier("??1AudioEventRTS@@UAE@XZ")() throw(...);
+extern "C" void __identifier("??0AudioEventRTS@@QAE@ABV0@@Z")() throw(...);
+extern "C" void __identifier("?rva0013f8b0@@YA?AURva0013F8B0Pair@@ABVAsciiString@@ABVAudioEventRTS@@@Z")() throw(...);
 
 struct Rva00142DF0Value
 {
@@ -35,7 +35,7 @@ struct Rva00142DF0Value
 	{
 		typedef void (Rva00142DF0Value::*Call)(const AsciiString &, int);
 		union { void *address; Call member; } call;
-		call.address = (void *)j_00025306;
+		call.address = (void *)&__identifier("??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z");
 		(this->*call.member)(name, extra);
 	}
 
@@ -43,7 +43,7 @@ struct Rva00142DF0Value
 	{
 		typedef void (Rva00142DF0Value::*Call)(const Rva00142DF0Value &);
 		union { void *address; Call member; } call;
-		call.address = (void *)j_00047b27;
+		call.address = (void *)&__identifier("??0AudioEventRTS@@QAE@ABV0@@Z");
 		(this->*call.member)(right);
 	}
 
@@ -51,7 +51,7 @@ struct Rva00142DF0Value
 	{
 		typedef void (Rva00142DF0Value::*Call)();
 		union { void *address; Call member; } call;
-		call.address = (void *)j_00026f35;
+		call.address = (void *)&__identifier("??1AudioEventRTS@@UAE@XZ");
 		(this->*call.member)();
 	}
 
@@ -59,7 +59,7 @@ struct Rva00142DF0Value
 	{
 		typedef void (Rva00142DF0Value::*Call)(AsciiString);
 		union { void *address; Call member; } call;
-		call.address = (void *)j_00025266;
+		call.address = (void *)&__identifier("?bfmeSetNameTQ@AudioEventTQ@@QAEXVBfmeStrTQ@@@Z");
 		(this->*call.member)(name);
 	}
 
@@ -82,10 +82,10 @@ void parseArbitrarySoundsIntoMap(INI *ini, void *instance, void *, const void *u
 	{
 		typedef void (Rva00142DF0Value::*Call)(AsciiString);
 		union { void *address; Call member; } setName;
-		setName.address = (void *)j_00025266;
+		setName.address = (void *)&__identifier("?bfmeSetNameTQ@AudioEventTQ@@QAEXVBfmeStrTQ@@@Z");
 		(a.*setName.member)(token);
 	}
 	union { void *address; Rva0013F8B0Call function; } call;
-	call.address = (void *)j_00016680;
+	call.address = (void *)&__identifier("?rva0013f8b0@@YA?AURva0013F8B0Pair@@ABVAsciiString@@ABVAudioEventRTS@@@Z");
 	mapSounds->insert(call.function(AsciiString(name), a));
 }

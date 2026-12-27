@@ -8,9 +8,9 @@
 
 struct Coord3D { unsigned int x, y, z; };
 
-extern void j_00025306(void);
-extern void j_0002c5cf(void);
-extern void j_00026f35(void);
+extern "C" void __identifier("??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z")() throw(...);
+extern "C" void __identifier("?setIsLogicalAudio@AudioEventRTS@@QAEX_N@Z")() throw(...);
+extern "C" void __identifier("??1AudioEventRTS@@UAE@XZ")() throw(...);
 
 // Retail 0x000B2CC0 (AudioEventRTS::AudioEventRTS(const AsciiString&, int),
 // landed in AudioEventRTSCopyAndLifetime.cpp) and 0x000B31F0 (~AudioEventRTS,
@@ -23,14 +23,14 @@ public:
 	{
 		typedef void (Rva0051BCE0EventStorage::*ConstructCall)(const AsciiString &, int);
 		union { void *address; ConstructCall member; } call;
-		call.address = (void *)j_00025306;
+		call.address = (void *)&__identifier("??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z");
 		(this->*call.member)(name, extra);
 	}
 	~Rva0051BCE0EventStorage()
 	{
 		typedef void (Rva0051BCE0EventStorage::*DestroyCall)();
 		union { void *address; DestroyCall member; } call;
-		call.address = (void *)j_00026f35;
+		call.address = (void *)&__identifier("??1AudioEventRTS@@UAE@XZ");
 		(this->*call.member)();
 	}
 
@@ -38,7 +38,7 @@ public:
 	{
 		typedef void (Rva0051BCE0EventStorage::*SetCall)(bool) throw();
 		union { void *address; SetCall member; } call;
-		call.address = (void *)j_0002c5cf;
+		call.address = (void *)&__identifier("?setIsLogicalAudio@AudioEventRTS@@QAEX_N@Z");
 		(this->*call.member)(value);
 	}
 
@@ -74,7 +74,7 @@ extern AudioManager *TheAudio;
 class Display;
 extern Display *TheDisplay;
 
-extern void j_00044a53(void);
+extern "C" void __identifier("?bfmeFlagVM0@BfmeStrVM0@@QAEXE@Z")() throw(...);
 
 // Retail 0x0040FD20 BfmeStrVM0::bfmeFlagVM0(unsigned char), landed in
 // BfmeConv1435.cpp under a different owner name (ICF-folded); reached here
@@ -86,7 +86,7 @@ public:
 	{
 		typedef void (Rva0051BCE0DisplayThunk::*Fn)(unsigned char);
 		union { void (*freeFn)(void); Fn memberFn; } thunk;
-		thunk.freeFn = j_00044a53;
+		thunk.freeFn = &__identifier("?bfmeFlagVM0@BfmeStrVM0@@QAEXE@Z");
 		(this->*thunk.memberFn)(on);
 	}
 };
