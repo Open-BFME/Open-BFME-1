@@ -94,12 +94,6 @@ public:
 
 protected:
 	void setInt(Int i) { m_int = i; }
-	void setCoord3D(const Coord3D *pLoc)
-	{
-		if (m_paramType == COORD3D) {
-			m_coord = *pLoc;
-		}
-	}
 
 private:
 	ParameterType m_paramType;				///< retail this+0x00
@@ -120,7 +114,9 @@ Parameter *Parameter::ReadParameter(DataChunkInput &file)
 		pos.x = file.readReal();
 		pos.y = file.readReal();
 		pos.z = file.readReal();
-		pParm->setCoord3D(&pos);
+		if (pParm->m_paramType == Parameter::COORD3D) {
+			pParm->m_coord = pos;
+		}
 	}
 	else
 	{

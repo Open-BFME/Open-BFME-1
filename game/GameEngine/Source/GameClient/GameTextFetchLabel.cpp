@@ -55,9 +55,9 @@ static __forceinline int compareChars( const wchar_t *a, const wchar_t *b, int n
 }
 static __forceinline int compareText( const UnicodeString &text, const UnicodeString &that )
 {
-	int thatLen = that.getLength();
+	int thatLen = reinterpret_cast<const StringBase<unsigned short> &>(that).getLength();
 	const wchar_t *thatData = that.str();
-	int thisLen = text.getLength();
+	int thisLen = reinterpret_cast<const StringBase<unsigned short> &>(text).getLength();
 	const wchar_t *thisData = text.str();
 	int d = compareChars( thisData, thatData, thisLen < thatLen ? thisLen : thatLen );
 	if( d != 0 )

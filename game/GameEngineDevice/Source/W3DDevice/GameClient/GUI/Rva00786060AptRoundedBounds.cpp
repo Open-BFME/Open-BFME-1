@@ -15,9 +15,9 @@ public:
  virtual void slot1();
  virtual Rva00785FD0Item *item();
 };
-class BfmeHub982 { public: void bfmeBegin982C(); void bfmeEnd982C0078B4F0(); };
+class BfmeHub982 { public: void bfmeEnd982C0078B4F0(); };
 class BfmeHostDO { public: void bfmeApplyDO(const char *, int, int, int, int); };
-class Rva00785FD0Renderer;
+class Rva00785FD0Renderer { public: void Rva0078C440(); };
 extern Rva00785FD0Renderer *g_rva00785FD0Renderer;
 // retail 0x012F19E8: the one global definition is
 // WindowManager *g_rva012F19E8WindowManager (GUI/WindowManager.cpp).  BfmeHostDO
@@ -45,7 +45,7 @@ void applyRoundedBounds00786060(const char *name, int first, BoundsSource0078606
  rva00785FD0Flush();
  int saved = Rva00782E10::s_value;
  Rva00782E10::s_value = (int)&bfmeHelpWI;
- reinterpret_cast<BfmeHub982 *>(g_rva00785FD0Renderer)->bfmeBegin982C();
+ g_rva00785FD0Renderer->Rva0078C440();
  item->m_xform = g_Rva00F0692CTransform;
  Rva00784090Point minPt, extent;
  item->getRenderRegion(&minPt, &extent);

@@ -51,21 +51,22 @@ extern void j_00043504();
 extern void j_00033433();
 extern void j_00010aaa();
 
-// ??1Gen000075EF@@QAE@XZ is the element destructor's ILT pin.
-class Gen000075EF
+// ??1Gen00606F70@@QAE@XZ (0x00606F70, Gen00606F70Destructor.cpp) is the
+// element destructor's ledger row.
+class Gen00606F70
 {
 public:
-	Gen000075EF()
+	Gen00606F70()
 	{
-		typedef void (Gen000075EF::*Fn)();
+		typedef void (Gen00606F70::*Fn)();
 		union { void (*fn)(); Fn call; } u = { j_00043504 };
 		(this->*u.call)();
 	}
-	~Gen000075EF();
+	~Gen00606F70();
 
 	void parseFlags(INI *ini)
 	{
-		typedef void (Gen000075EF::*Fn)(INI *, AsciiString *);
+		typedef void (Gen00606F70::*Fn)(INI *, AsciiString *);
 		union { void (*fn)(); Fn call; } u = { j_00033433 };
 		(this->*u.call)(ini, 0);
 	}
@@ -133,7 +134,7 @@ void Rva006077C0ParseSoundState(INI *ini, void *instance, void *, const void *)
 	if (instance == 0)
 		return;
 
-	Gen000075EF state;
+	Gen00606F70 state;
 	state.parseFlags(ini);
 
 	MultiIniFieldParse fields;

@@ -300,7 +300,7 @@ extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *sink, cons
 
 // Every collision test runs against the static sphere geometry placed at
 // the zero point 0x0130E908, which only this body references.
-extern const Coord3D g_Va0130E908;
+extern const Coord3D g_Va0130E908 = { 0.0f, 0.0f, 0.0f };
 struct BfmeStaticAAO;
 extern BfmeStaticAAO g_bfmeStaticAAO;
 

@@ -2690,3 +2690,4 @@ _bfmeVft1028A,0x0111A174,va,12,.rdata,game/GameEngine/Source/Common/BfmeConv1028
 ?g_Va012A7418@@3PAPADA,0x012A7418,va,20,.data,game/GameEngine/Source/Common/GameLOD.cpp,matched,targets/game/reverse/identity_evidence/00079060-startup-globals.md,claude-opus-5-6
 ?TheEmotionSystem@@3PAVEmotionSystem@@A,0x012F0878,va,4,.data,game/GameEngine/Source/Common/INI/INI_Emotion.cpp,matched,targets/game/reverse/identity_evidence/00079060-startup-globals.md,claude-opus-5-6
 _bfmeVftDWL,0x010E75B4,va,8,.rdata,game/GameEngine/Source/Common/BfmeConv792.cpp,matched,targets/game/reverse/identity_evidence/0033aee0-dllhandle-copy.md,gpt-6
+?g_Va0130E908@@3UCoord3D@@B,0x0130E908,va,12,.data,game/GameEngine/Source/Common/System/GeometryInfoCollidesWith.cpp,matched,Zero-initialized 12-byte Coord3D at VA 0x0130E908 referenced only by GeometryInfo::getBestContactPoint (0x0087F590); adjacent to g_bfmeStaticAAO (0x0130E918) in .data/.bss,gemini

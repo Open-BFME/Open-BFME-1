@@ -14,12 +14,19 @@ public:
 };
 
 // Display base under its ledger name: destructor 0x0040F6D0 (reached through ILT
-// 0x0001A5F0 and the state-0 unwind funclet) and deleteViews 0x0040D970.
+// 0x0001A5F0 and the state-0 unwind funclet); deleteViews 0x0040D970 is owned
+// by Display (game/GameEngine/Source/GameClient/Display.cpp).
+class Display
+{
+	friend class W3DDisplay;
+protected:
+	virtual void deleteViews(void);
+};
+
 class BfmeObjEE
 {
 public:
 	virtual ~BfmeObjEE(void);
-	void bfmeDelViews(void);
 
 protected:
 	unsigned char m_unmodelled_004[0x24];
@@ -185,7 +192,7 @@ W3DDisplay::~W3DDisplay(void)
 	delete m_2DRender;
 	m_2DRender = 0;
 
-	bfmeDelViews();
+	reinterpret_cast<Display *>(this)->Display::deleteViews();
 
 	REF_PTR_RELEASE(m_3DScene);
 	REF_PTR_RELEASE(m_2DScene);
