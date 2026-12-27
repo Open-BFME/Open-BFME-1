@@ -126,11 +126,23 @@ public:
 	StreamText getText();
 };
 
+extern "C" void __identifier("?_M_put_nowiden@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXPBD@Z")() throw(...);
+extern "C" void __identifier("?put@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEAAV12@D@Z")() throw(...);
 class StreamWriter
 {
 public:
-	void indent(int character);
-	void append(const char *text);
+	__forceinline void indent(int character)
+	{
+		union { void (*symbol)(); void (StreamWriter::*member)(int); } call;
+		call.symbol = &__identifier("?put@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEAAV12@D@Z");
+		(this->*call.member)(character);
+	}
+	__forceinline void append(const char *text)
+	{
+		union { void (*symbol)(); void (StreamWriter::*member)(const char *); } call;
+		call.symbol = &__identifier("?_M_put_nowiden@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXPBD@Z");
+		(this->*call.member)(text);
+	}
 	void separate(int character);
 };
 

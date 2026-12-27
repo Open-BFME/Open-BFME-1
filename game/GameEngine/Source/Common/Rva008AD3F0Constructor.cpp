@@ -77,12 +77,18 @@ class BfmeTab1024
 public:
     int bfmeFind1024(int key);
 };
+extern "C" void __identifier("?invoke@Rva008AC6B0@@QAEXXZ")() throw(...);
 class __declspec(novtable) Gen_008AC620Base
 {
 public:
     Gen_008AC620Base() : m_04(-1), m_08(0), m_0c(0), m_10(0), m_14(0) {}
     ~Gen_008AC620Base() { delete m_10; }
-    virtual void slot0();
+    virtual void slot0()
+    {
+        union { void (*symbol)(); void (Gen_008AC620Base::*member)(); } call;
+        call.symbol = &__identifier("?invoke@Rva008AC6B0@@QAEXXZ");
+        (this->*call.member)();
+    }
     int m_04;
     int m_08;
     int m_0c;

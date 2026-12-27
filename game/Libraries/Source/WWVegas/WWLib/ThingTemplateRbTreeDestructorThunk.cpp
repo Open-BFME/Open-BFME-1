@@ -38,16 +38,28 @@ public:
 	~_Rb_tree();
 };
 
+extern "C" void __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
 class ThingTemplateRbTreeDestructorShim
 {
 public:
-	void destroy();
+	__forceinline void destroy()
+	{
+		union { void (*symbol)(); void (ThingTemplateRbTreeDestructorShim::*member)(); } call;
+		call.symbol = &__identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@@2@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 };
 
+extern "C" void __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_00077fc0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00077fc0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00077fc0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
 class AsciiStringRbTreeDestructorShim
 {
 public:
-	void destroy();
+	__forceinline void destroy()
+	{
+		union { void (*symbol)(); void (AsciiStringRbTreeDestructorShim::*member)(); } call;
+		call.symbol = &__identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_00077fc0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00077fc0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00077fc0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 };
 
 class UnicodeStringRbTreeDestructorShim

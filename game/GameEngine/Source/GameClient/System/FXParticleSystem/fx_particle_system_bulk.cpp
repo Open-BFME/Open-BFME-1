@@ -616,13 +616,28 @@ public:
     Y3Assign_005CE550 &operator=(const Y3Assign_005CE550 &that);
 };
 
+extern "C" void __identifier("?bfmeHandOver_0003EE32@@YAXPAVBfmeSeedTarget@@PAX@Z")() throw(...);
 // GameClientRandomVariable xfer helper (version + distribution/min/max); lives in
 // another translation unit, resolved via targets/game/reverse/symbols.csv.
-void xferRandomVariable(Xfer &xfer, GameClientRandomVariable &v);
+static __forceinline void xferRandomVariable(Xfer &xfer, GameClientRandomVariable &v)
+{
+    typedef void (__cdecl *Function)(Xfer &, GameClientRandomVariable &);
+    reinterpret_cast<Function>(&__identifier("?bfmeHandOver_0003EE32@@YAXPAVBfmeSeedTarget@@PAX@Z"))(xfer, v);
+}
 void xferInteger(Xfer &xfer, int &value);
 void xferRandomVariable_4570F(Xfer &xfer, GameClientRandomVariable &v);
-void xferInteger_4570F(Xfer &xfer, int &value);
-void xferInteger_272CD(Xfer &xfer, int &value);
+extern "C" void __identifier("?Rva0010C340@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
+static __forceinline void xferInteger_4570F(Xfer &xfer, int &value)
+{
+    typedef void (__cdecl *Function)(Xfer &, int &);
+    reinterpret_cast<Function>(&__identifier("?Rva0010C340@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(xfer, value);
+}
+extern "C" void __identifier("?xferIntegerParticlePriority@@YAXAAVXfer@@AAH@Z")() throw(...);
+static __forceinline void xferInteger_272CD(Xfer &xfer, int &value)
+{
+    typedef void (__cdecl *Function)(Xfer &, int &);
+    reinterpret_cast<Function>(&__identifier("?xferIntegerParticlePriority@@YAXAAVXfer@@AAH@Z"))(xfer, value);
+}
 void xferInteger_44FD0(Xfer &xfer, int &value);
 void xferInteger_48851(Xfer &xfer, int &value);
 void parseFXList_851EE0(INI *ini, void *data, void *store, const void *userData);
@@ -742,9 +757,15 @@ public:
     void construct(const void *source);
 };
 
+extern "C" void __identifier("?parse@PointEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class PointEmissionVolumeTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (PointEmissionVolumeTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@PointEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class PointEmissionVolumeTemplateAllocation {
@@ -764,9 +785,15 @@ private:
     unsigned char m_storage[0x10];
 };
 
+extern "C" void __identifier("?parse@BoxEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class BoxEmissionVolumeTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (BoxEmissionVolumeTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@BoxEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class BoxEmissionVolumeTemplateAllocation {
@@ -979,14 +1006,26 @@ private:
     unsigned char m_storage[0x64];
 };
 
+extern "C" void __identifier("??0CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class CylindricalEmissionVelocityTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (CylindricalEmissionVelocityTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("?parse@CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class CylindricalEmissionVelocityTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (CylindricalEmissionVelocityTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class CylindricalEmissionVelocityTemplateAllocation {
@@ -1013,9 +1052,15 @@ public:
     void construct(const void *source);
 };
 
+extern "C" void __identifier("?parse@CylinderEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class CylinderEmissionVolumeTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (CylinderEmissionVolumeTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@CylinderEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class CylinderEmissionVolumeTemplateAllocation {
@@ -1058,14 +1103,26 @@ public:
     void construct(const void *source);
 };
 
+extern "C" void __identifier("??0OutwardEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class OutwardEmissionVelocityTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (OutwardEmissionVelocityTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0OutwardEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("?parse@OutwardEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class OutwardEmissionVelocityTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (OutwardEmissionVelocityTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@OutwardEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class OutwardEmissionVelocityTemplateAllocation
@@ -1127,14 +1184,26 @@ public:
     void construct(const void *source);
 };
 
+extern "C" void __identifier("??0SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class HemisphericalEmissionVelocityTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (HemisphericalEmissionVelocityTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("?parse@SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class HemisphericalEmissionVelocityTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (HemisphericalEmissionVelocityTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class HemisphericalEmissionVelocityTemplateAllocation {
@@ -1187,9 +1256,15 @@ public:
     void construct(const void *source);
 };
 
+extern "C" void __identifier("?parse@SphereEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class SphereEmissionVolumeTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (SphereEmissionVolumeTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@SphereEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class SphereEmissionVolumeTemplateAllocation {
@@ -1227,9 +1302,15 @@ public:
     void construct(const void *source);
 };
 
+extern "C" void __identifier("?parse@LineEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class LineEmissionVolumeTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (LineEmissionVolumeTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@LineEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class LineEmissionVolumeTemplateAllocation {
@@ -1261,12 +1342,22 @@ public:
 
 class SphericalEmissionVelocityTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (SphericalEmissionVelocityTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
 class SphericalEmissionVelocityTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (SphericalEmissionVelocityTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class SphericalEmissionVelocityTemplateAllocation {
@@ -1283,9 +1374,15 @@ private:
     unsigned char m_storage[0x18];
 };
 
+extern "C" void __identifier("??0LightningEmissionModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class LightningEmissionTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (LightningEmissionTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0LightningEmissionModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
 class LightningEmissionTemplateAllocation {
@@ -1322,9 +1419,15 @@ private:
     unsigned char m_storage[0xa8];
 };
 
+extern "C" void __identifier("?parse@LightningEmissionModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class LightningEmissionTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (LightningEmissionTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@LightningEmissionModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 // Open-BFME5: retail createTemplate(INI*) news up the tag's default template,
@@ -1334,9 +1437,15 @@ template <int Category>
 class DefaultParticleModuleTemplate : public LightningEmissionModuleTemplate {
 };
 
+extern "C" void __identifier("?parse@LightningDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class LightningDrawTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (LightningDrawTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@LightningDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 template <>
@@ -1400,9 +1509,15 @@ public:
         : RenderObjectDrawModule(sys, source) {}
 };
 
+extern "C" void __identifier("??0ButterflyDrawModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class ButterflyDrawTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (ButterflyDrawTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0ButterflyDrawModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
 class ButterflyDrawTemplateAllocation {
@@ -1424,9 +1539,15 @@ public:
     void construct(const void *source);
 };
 
+extern "C" void __identifier("?parse@ButterflyDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class ButterflyDrawTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (ButterflyDrawTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@ButterflyDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class ButterflyDrawModuleCtorShim {
@@ -1448,9 +1569,15 @@ private:
     unsigned char m_storage[0x1c];
 };
 
+extern "C" void __identifier("??0LightningDrawModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class LightningDrawTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (LightningDrawTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0LightningDrawModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
 class LightningDrawTemplateAllocation {
@@ -1491,14 +1618,26 @@ private:
     unsigned char m_storage[0x8e4];
 };
 
+extern "C" void __identifier("??0QuadDrawModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class QuadDrawTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (QuadDrawTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0QuadDrawModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("?parse@QuadDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class QuadDrawTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (QuadDrawTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@QuadDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class QuadDrawTemplateAllocation {
@@ -1539,14 +1678,26 @@ private:
     unsigned char m_storage[0x1c];
 };
 
+extern "C" void __identifier("??0RenderObjectDrawModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class RenderObjectDrawTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (RenderObjectDrawTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0RenderObjectDrawModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("?parse@RenderObjectDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class RenderObjectDrawTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (RenderObjectDrawTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@RenderObjectDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class RenderObjectDrawTemplateAllocation {
@@ -1568,9 +1719,15 @@ public:
     void construct(const void *source);
 };
 
+extern "C" void __identifier("??0StreakDrawModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class StreakDrawTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (StreakDrawTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0StreakDrawModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
 class StreakDrawModuleCtorShim {
@@ -1592,9 +1749,15 @@ private:
     unsigned char m_storage[0x1c];
 };
 
+extern "C" void __identifier("?parse@StreakDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class StreakDrawTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (StreakDrawTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@StreakDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class StreakDrawTemplateCopyCtorShim {
@@ -1621,9 +1784,15 @@ public:
     void construct();
 };
 
+extern "C" void __identifier("?parse@LifeEventModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class LifeEventTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (LifeEventTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@LifeEventModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class LifeEventTemplateCopyCtorShim {
@@ -1651,9 +1820,15 @@ private:
     unsigned char m_storage[0x40];
 };
 
+extern "C" void __identifier("??0TerrainCollisionModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class TerrainCollisionTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (TerrainCollisionTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0TerrainCollisionModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
 class TerrainCollisionTemplateCopyCtorShim {
@@ -1661,9 +1836,15 @@ public:
     void construct(const void *source);
 };
 
+extern "C" void __identifier("?parse@TerrainCollisionModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class TerrainCollisionTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (TerrainCollisionTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@TerrainCollisionModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class TerrainCollisionModuleCtorShim {
@@ -1720,14 +1901,26 @@ private:
     unsigned char m_pad[0x18];
 };
 
+extern "C" void __identifier("??0OrthoEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class OrthoEmissionVelocityTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (OrthoEmissionVelocityTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0OrthoEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("?parse@OrthoEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class OrthoEmissionVelocityTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (OrthoEmissionVelocityTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@OrthoEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 class OrthoEmissionVelocityTemplateAllocation {
@@ -1744,14 +1937,26 @@ private:
     unsigned char m_storage[0x30];
 };
 
+extern "C" void __identifier("??0RenderObjectUpdateModuleTemplate@FXParticleSystem@@QAE@XZ")() throw(...);
 class RenderObjectUpdateTemplateCtorShim {
 public:
-    void construct();
+    __forceinline void construct()
+    {
+        union { void (*symbol)(); void (RenderObjectUpdateTemplateCtorShim::*member)(); } call;
+        call.symbol = &__identifier("??0RenderObjectUpdateModuleTemplate@FXParticleSystem@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 
+extern "C" void __identifier("?parse@RenderObjectUpdateModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z")() throw(...);
 class RenderObjectUpdateTemplateParseShim {
 public:
-    void parse(INI *ini);
+    __forceinline void parse(INI *ini)
+    {
+        union { void (*symbol)(); void (RenderObjectUpdateTemplateParseShim::*member)(INI *); } call;
+        call.symbol = &__identifier("?parse@RenderObjectUpdateModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z");
+        (this->*call.member)(ini);
+    }
 };
 
 // Open-BFME5: createTemplate(INI*) allocates the 0xA0-byte particle-template

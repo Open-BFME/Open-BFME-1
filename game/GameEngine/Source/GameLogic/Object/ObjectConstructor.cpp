@@ -309,27 +309,141 @@ public:
 	virtual void onObjectCreated();
 	const ModuleData *m_data;
 };
+extern "C" void __identifier("?Rva00119FC0ReturnZero@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00119EC0ReturnZero@@YAHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00119ed0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?Rva00119F40ReturnZero@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00119F50ReturnZero@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00119F60ReturnZero@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00119F70ReturnZero@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00119F80ReturnZero@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00119F90ReturnZero@@YAHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00119fa0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00119fb0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?Rva00119EE0@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00119EF0ReturnZero@@YAHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00119f00@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00119f10@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00119f20@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00119f30@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?Rva001B2AC0Zero@@YAHXZ")() throw(...);
 class __declspec(novtable) BehaviorModuleInterface {
 public:
-	virtual void *getBody();
-	virtual void *unused1();
-	virtual void *getContain();
-	virtual void *p3();
-	virtual void *p4();
-	virtual void *p5();
-	virtual void *p6();
-	virtual void *p7();
-	virtual void *p8();
-	virtual void *p9();
-	virtual void *p10();
-	virtual void *p11();
-	virtual void *p12();
-	virtual void *p13();
-	virtual void *p14();
-	virtual void *p15();
-	virtual void *p16();
-	virtual void *p17();
-	virtual AIUpdateInterface *getAIUpdateInterface();
+	virtual void *getBody()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?Rva00119EC0ReturnZero@@YAHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *unused1()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?Rva001B2AC0Zero@@YAHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *getContain()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?m@Gen_00119ed0@@QAEHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p3()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?Rva00119EE0@@YAHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p4()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?Rva00119EF0ReturnZero@@YAHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p5()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?m@Gen_00119f00@@QAEHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p6()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?m@Gen_00119f10@@QAEHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p7()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?m@Gen_00119f20@@QAEHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p8()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ");
+		return (this->*call.member)();
+	}
+	virtual void *p9()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?m@Gen_00119f30@@QAEHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p10()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?Rva00119F40ReturnZero@@YAHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p11()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?Rva00119F50ReturnZero@@YAHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p12()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?Rva00119F60ReturnZero@@YAHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p13()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?Rva00119F70ReturnZero@@YAHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p14()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?Rva00119F80ReturnZero@@YAHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p15()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?Rva00119F90ReturnZero@@YAHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p16()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?m@Gen_00119fa0@@QAEHXZ");
+		return (this->*call.member)();
+	}
+	virtual void *p17()
+	{
+		union { void (*symbol)(); void * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?m@Gen_00119fb0@@QAEHXZ");
+		return (this->*call.member)();
+	}
+	virtual AIUpdateInterface *getAIUpdateInterface()
+	{
+		union { void (*symbol)(); AIUpdateInterface * (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?Rva00119FC0ReturnZero@@YAHXZ");
+		return (this->*call.member)();
+	}
 };
 class __declspec(novtable) ObjectModule : public Module {
 public:

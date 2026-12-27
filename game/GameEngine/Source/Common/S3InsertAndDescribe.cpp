@@ -310,10 +310,16 @@ public:
 	void bfmeFlushXO();
 };
 
+extern "C" void __identifier("?bfmeUnlink@Gen_008F7AC0@@QAEXXZ")() throw(...);
 class PartitionData
 {
 public:
-	void unlink();
+	__forceinline void unlink()
+	{
+		union { void (*symbol)(); void (PartitionData::*member)(); } call;
+		call.symbol = &__identifier("?bfmeUnlink@Gen_008F7AC0@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void makeDirty();
 
 	private:

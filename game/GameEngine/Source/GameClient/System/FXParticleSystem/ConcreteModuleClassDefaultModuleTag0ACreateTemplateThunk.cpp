@@ -5,10 +5,16 @@ namespace FXParticleSystem
 template<int Category> class DefaultModuleTag {};
 template<int Category> class DefaultModuleTemplate {};
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$0A@@FXParticleSystem@@QAE@XZ")() throw(...);
 class DefaultModuleTemplate0CtorShim
 {
 public:
-	void construct();
+	__forceinline void construct()
+	{
+		union { void (*symbol)(); void (DefaultModuleTemplate0CtorShim::*member)(); } call;
+		call.symbol = &__identifier("??0?$DefaultModuleTemplate@$0A@@FXParticleSystem@@QAE@XZ");
+		(this->*call.member)();
+	}
 };
 
 extern "C" char DefaultModuleTemplate0Concrete_vtbl0;

@@ -56,7 +56,12 @@ __forceinline void bfmeUninitCopy_000B06B0(BfmeCopy_000B06B0 *result, const Bfme
 
 struct BfmeCopy_000DE0E0 { char m_bfmeBytes[0x4]; };
 
-void __cdecl bfmeConstruct_000DE0E0(BfmeCopy_000DE0E0 *where, const BfmeCopy_000DE0E0 *value);	// retail 0x00007554
+extern "C" void __identifier("??$_Construct@UModelConditionInfo@@U1@@_STL@@YAXPAUModelConditionInfo@@ABU1@@Z")() throw(...);
+static __forceinline void __cdecl bfmeConstruct_000DE0E0(BfmeCopy_000DE0E0 *where, const BfmeCopy_000DE0E0 *value)
+{
+    typedef void (__cdecl *Function)(BfmeCopy_000DE0E0 *, const BfmeCopy_000DE0E0 *);
+    reinterpret_cast<Function>(&__identifier("??$_Construct@UModelConditionInfo@@U1@@_STL@@YAXPAUModelConditionInfo@@ABU1@@Z"))(where, value);
+}// retail 0x00007554
 
 __forceinline void bfmeUninitCopy_000DE0E0(BfmeCopy_000DE0E0 *result, const BfmeCopy_000DE0E0 *first, const BfmeCopy_000DE0E0 *last)
 {

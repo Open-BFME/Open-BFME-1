@@ -13,15 +13,45 @@ inline UnicodeString::UnicodeString() { m_text = 0; }
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
 
 
+extern "C" void __identifier("?bfmeDuplicateInto@Gen_0049A070@@QAE?AVRva00499F30Result@@XZ")() throw(...);
+extern "C" void __identifier("?body@Rva00499E70Zero@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?rva0049A540@BannerThingCounter@@UAEXPAVUnicodeString@@000@Z")() throw(...);
+extern "C" void __identifier("?matches@BfmeUnicodeTextTag@@QBE_NPBV1@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoCWB@@YAHXZ")() throw(...);
 class __declspec(novtable) Rva003BD700Base
 {
 public:
 	virtual void slot00();
-	virtual void slot04();
-	virtual void slot08();
-	virtual void slot0C();
-	virtual void slot10();
-	virtual void slot14();
+	virtual void slot04()
+	{
+		union { void (*symbol)(); void (Rva003BD700Base::*member)(); } call;
+		call.symbol = &__identifier("?bfmeDuplicateInto@Gen_0049A070@@QAE?AVRva00499F30Result@@XZ");
+		(this->*call.member)();
+	}
+	virtual void slot08()
+	{
+		union { void (*symbol)(); void (Rva003BD700Base::*member)(); } call;
+		call.symbol = &__identifier("?body@Rva00499E70Zero@@QBEHXZ");
+		(this->*call.member)();
+	}
+	virtual void slot0C()
+	{
+		union { void (*symbol)(); void (Rva003BD700Base::*member)(); } call;
+		call.symbol = &__identifier("?rva0049A540@BannerThingCounter@@UAEXPAVUnicodeString@@000@Z");
+		(this->*call.member)();
+	}
+	virtual void slot10()
+	{
+		union { void (*symbol)(); void (Rva003BD700Base::*member)(); } call;
+		call.symbol = &__identifier("?matches@BfmeUnicodeTextTag@@QBE_NPBV1@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot14()
+	{
+		union { void (*symbol)(); void (Rva003BD700Base::*member)(); } call;
+		call.symbol = &__identifier("?bfmeGoCWB@@YAHXZ");
+		(this->*call.member)();
+	}
 	~Rva003BD700Base();
 };
 

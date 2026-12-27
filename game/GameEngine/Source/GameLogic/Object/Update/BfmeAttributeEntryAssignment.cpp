@@ -16,10 +16,18 @@ private:
 	unsigned char m_data[0x0C];
 };
 
-extern bool bfmeAttributeStringVectorsEqual(const Rva0076F980Mid *left,
-	const Rva0076F980Mid *right);
-extern bool bfmeAttributeP128VectorsEqual(const BfmeAttributeP128Vector *left,
-	const BfmeAttributeP128Vector *right);
+extern "C" void __identifier("?bfmeAttributeStringVectorsEqual@@YA_NPBUBfmeAttributeStringVector@@0@Z")() throw(...);
+static __forceinline bool bfmeAttributeStringVectorsEqual(const Rva0076F980Mid *left, const Rva0076F980Mid *right)
+{
+    typedef bool (__cdecl *Function)(const Rva0076F980Mid *, const Rva0076F980Mid *);
+    return reinterpret_cast<Function>(&__identifier("?bfmeAttributeStringVectorsEqual@@YA_NPBUBfmeAttributeStringVector@@0@Z"))(left, right);
+}
+extern "C" void __identifier("?bfmeSameAA@@YAHPBUBfmeRunAA@@0@Z")() throw(...);
+static __forceinline bool bfmeAttributeP128VectorsEqual(const BfmeAttributeP128Vector *left, const BfmeAttributeP128Vector *right)
+{
+    typedef bool (__cdecl *Function)(const BfmeAttributeP128Vector *, const BfmeAttributeP128Vector *);
+    return reinterpret_cast<Function>(&__identifier("?bfmeSameAA@@YAHPBUBfmeRunAA@@0@Z"))(left, right);
+}
 
 struct BfmeAttributePlainBlock
 {

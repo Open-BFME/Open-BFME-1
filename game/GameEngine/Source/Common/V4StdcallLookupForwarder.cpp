@@ -117,7 +117,12 @@ public:
 		_STL::allocator<_STL::Rva003A5500Element> > m_entries;
 };
 
-Gen003C0110Result * __stdcall Gen003C0110Lookup( void * key );
+extern "C" void __identifier("?findByName@Rva003C0110Owner@@QAEPAURva003C0110ElementResult@1@PAV?$StringBase@D@@@Z")() throw(...);
+static __forceinline Gen003C0110Result * __stdcall Gen003C0110Lookup(void *key)
+{
+    typedef Gen003C0110Result * (__stdcall *Function)(void *);
+    return reinterpret_cast<Function>(&__identifier("?findByName@Rva003C0110Owner@@QAEPAURva003C0110ElementResult@1@PAV?$StringBase@D@@@Z"))(key);
+}
 
 void __stdcall Rva003C0220( void * key, int value )
 {

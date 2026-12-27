@@ -139,13 +139,19 @@ private:
 	BfmeOwnedMember m_bfmeOwned;
 };
 
+extern "C" void __identifier("??4Gen_00971600@@QAEAAV0@ABV0@@Z")() throw(...);
 class Gen00971730
 {
 public:
 	Gen00971730( void *source );
 
 private:
-	void bfmeInit( void *source );		// retail 0x00971600
+	__forceinline void bfmeInit(void *source)
+	{
+		union { void (*symbol)(); void (Gen00971730::*member)(void *); } call;
+		call.symbol = &__identifier("??4Gen_00971600@@QAEAAV0@ABV0@@Z");
+		(this->*call.member)(source);
+	} // retail 0x00971600
 
 	BfmeOwnedMember m_bfmeOwned;
 };

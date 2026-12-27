@@ -37,13 +37,17 @@ public:
 	virtual UnicodeString fetch(AsciiString label, Bool *exists = 0) = 0;
 };
 
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 class WindowManager
 {
 public:
 	void bfme_setAptText(const AsciiString &name, const UnicodeString &text);
-	void unidentified_00015235(Int movie, const char *eventName, Int argCount,
-		const void *p1, const void *p2, const void *p3, const void *p4,
-		const void *p5);
+	__forceinline void unidentified_00015235(Int movie, const char *eventName, Int argCount, const void *p1, const void *p2, const void *p3, const void *p4, const void *p5)
+	{
+		union { void (*symbol)(); void (WindowManager::*member)(Int, const char *, Int, const void *, const void *, const void *, const void *, const void *); } call;
+		call.symbol = &__identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
+		(this->*call.member)(movie, eventName, argCount, p1, p2, p3, p4, p5);
+	}
 };
 
 class Display

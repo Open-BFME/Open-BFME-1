@@ -203,17 +203,29 @@ public:
     char prefix[0xA4]; Energy energy;
     Energy *getEnergy() { return &energy; }
 };
+extern "C" void __identifier("?bfmePickRV@BfmeThingRV@@QAEPAVBfmeMemberRV@@XZ")() throw(...);
 class PlayerList {
 public:
-    Player *rva000DF860();
+    __forceinline Player *rva000DF860()
+    {
+        union { void (*symbol)(); Player * (PlayerList::*member)(); } call;
+        call.symbol = &__identifier("?bfmePickRV@BfmeThingRV@@QAEPAVBfmeMemberRV@@XZ");
+        return (this->*call.member)();
+    }
     Player *peekLocalPlayer() const { return localPlayer; }
     void *vtable; char prefix[8]; Player *localPlayer;
 };
 extern PlayerList *ThePlayerList;
+extern "C" void __identifier("?bfmeGo980A@BfmeA980@@QAEPAXH@Z")() throw(...);
 class Rva000F9450Value {
 public:
     void *rva000F9450(int);
-    int rva000F9570(int);
+    __forceinline int rva000F9570(int a1)
+    {
+        union { void (*symbol)(); int (Rva000F9450Value::*member)(int); } call;
+        call.symbol = &__identifier("?bfmeGo980A@BfmeA980@@QAEPAXH@Z");
+        return (this->*call.member)(a1);
+    }
 };
 struct Rva004C1C30PlayerView { char prefix[0x684]; Rva000F9450Value values; };
 struct Rva004C1C30Hero {
@@ -230,12 +242,30 @@ public:
     UnicodeString getRequiresList(const Player *) const;
     char prefix[0x24];
 };
+extern "C" void __identifier("?take@Rva0013E470@@QAE_NAAVRva00630D00UStr@@@Z")() throw(...);
+extern "C" void __identifier("?take@Rva0013E4A0@@QAE_NAAVRva00630D00UStr@@@Z")() throw(...);
+extern "C" void __identifier("?take@Rva0013E4D0@@QAE_NAAVRva0036CA00Str@@@Z")() throw(...);
 class ThingTemplate {
 public:
     int calcCostToBuild(const Player *, int) const;
-    bool rva0013E4D0(AsciiString &) const;
-    bool rva0013E470(UnicodeString &) const;
-    bool rva0013E4A0(UnicodeString &) const;
+    __forceinline bool rva0013E4D0(AsciiString &a1) const
+    {
+        union { void (*symbol)(); bool (ThingTemplate::*member)(AsciiString &) const; } call;
+        call.symbol = &__identifier("?take@Rva0013E4D0@@QAE_NAAVRva0036CA00Str@@@Z");
+        return (this->*call.member)(a1);
+    }
+    __forceinline bool rva0013E470(UnicodeString &a1) const
+    {
+        union { void (*symbol)(); bool (ThingTemplate::*member)(UnicodeString &) const; } call;
+        call.symbol = &__identifier("?take@Rva0013E470@@QAE_NAAVRva00630D00UStr@@@Z");
+        return (this->*call.member)(a1);
+    }
+    __forceinline bool rva0013E4A0(UnicodeString &a1) const
+    {
+        union { void (*symbol)(); bool (ThingTemplate::*member)(UnicodeString &) const; } call;
+        call.symbol = &__identifier("?take@Rva0013E4A0@@QAE_NAAVRva00630D00UStr@@@Z");
+        return (this->*call.member)(a1);
+    }
     const UnicodeString &getDisplayName() const { return m_displayName; }
     char prefix[0xC]; UnicodeString m_displayName;
     char middle10[0xD8 - 0x10]; unsigned fieldD8; char middle[0x2C4 - 0xDC];

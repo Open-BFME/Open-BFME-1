@@ -36,10 +36,16 @@ public:
 		const vector<pair<ObjectID, unsigned int>, allocator<pair<ObjectID, unsigned int> > > &rhs);
 };
 
+extern "C" void __identifier("?_M_insert_overflow@?$vector@UGen_t_0036b490_m4pod@@V?$allocator@UGen_t_0036b490_m4pod@@@_STL@@@_STL@@IAEXPAUGen_t_0036b490_m4pod@@ABU3@ABU__true_type@2@I_N@Z")() throw(...);
 class ObjectIDOverflowShim
 {
 public:
-	void insert_overflow(ObjectID *pos, ObjectID const &x, const __false_type &tag, unsigned int n, bool at_end);
+	__forceinline void insert_overflow(ObjectID *pos, ObjectID const &x, const __false_type &tag, unsigned int n, bool at_end)
+	{
+		union { void (*symbol)(); void (ObjectIDOverflowShim::*member)(ObjectID *, ObjectID const &, const __false_type &, unsigned int, bool); } call;
+		call.symbol = &__identifier("?_M_insert_overflow@?$vector@UGen_t_0036b490_m4pod@@V?$allocator@UGen_t_0036b490_m4pod@@@_STL@@@_STL@@IAEXPAUGen_t_0036b490_m4pod@@ABU3@ABU__true_type@2@I_N@Z");
+		(this->*call.member)(pos, x, tag, n, at_end);
+	}
 };
 
 vector<pair<ObjectID, unsigned int>, allocator<pair<ObjectID, unsigned int> > > &vector<pair<ObjectID, unsigned int>, allocator<pair<ObjectID, unsigned int> > >::operator=(const vector<pair<ObjectID, unsigned int>, allocator<pair<ObjectID, unsigned int> > > &rhs)

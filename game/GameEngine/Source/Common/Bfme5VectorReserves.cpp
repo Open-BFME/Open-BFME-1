@@ -54,11 +54,17 @@ private:
 
 struct BfmeElem_00359B50 { char m_bfmeBytes[0x14]; };
 
+extern "C" void __identifier("??$_M_allocate_and_copy@PBURva003553A0Element@@@?$vector@URva003553A0Element@@V?$allocator@URva003553A0Element@@@_STL@@@_STL@@IAEPAURva003553A0Element@@IPBU2@0@Z")() throw(...);
 class Gen_00359B50
 {
 public:
 	void bfmeReserve(unsigned int count);
-	BfmeElem_00359B50 *bfmeMoveTo(unsigned int count, BfmeElem_00359B50 *first, BfmeElem_00359B50 *last);	// retail 0x00004FD9
+	__forceinline BfmeElem_00359B50 *bfmeMoveTo(unsigned int count, BfmeElem_00359B50 *first, BfmeElem_00359B50 *last)
+	{
+		union { void (*symbol)(); BfmeElem_00359B50 * (Gen_00359B50::*member)(unsigned int, BfmeElem_00359B50 *, BfmeElem_00359B50 *); } call;
+		call.symbol = &__identifier("??$_M_allocate_and_copy@PBURva003553A0Element@@@?$vector@URva003553A0Element@@V?$allocator@URva003553A0Element@@@_STL@@@_STL@@IAEPAURva003553A0Element@@IPBU2@0@Z");
+		return (this->*call.member)(count, first, last);
+	} // retail 0x00004FD9
 	void bfmeReleaseOld(void);				// retail 0x00015E56
 
 private:

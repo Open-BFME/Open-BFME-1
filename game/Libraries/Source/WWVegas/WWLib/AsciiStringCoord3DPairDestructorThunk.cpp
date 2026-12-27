@@ -12,10 +12,16 @@ public:
 	~pair();
 };
 
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
 class AsciiStringCoord3DPairDestructorShim
 {
 public:
-	void destroy();
+	__forceinline void destroy()
+	{
+		union { void (*symbol)(); void (AsciiStringCoord3DPairDestructorShim::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 pair<AsciiString const, Coord3D>::~pair()

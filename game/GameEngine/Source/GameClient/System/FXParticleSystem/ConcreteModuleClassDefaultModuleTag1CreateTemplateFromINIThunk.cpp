@@ -15,10 +15,16 @@ public:
 	void parse(INI *ini);
 };
 
+extern "C" void __identifier("??0?$DefaultModuleTemplate@$01@FXParticleSystem@@QAE@XZ")() throw(...);
 class DefaultModuleTemplate2CtorShim
 {
 public:
-	void construct();
+	__forceinline void construct()
+	{
+		union { void (*symbol)(); void (DefaultModuleTemplate2CtorShim::*member)(); } call;
+		call.symbol = &__identifier("??0?$DefaultModuleTemplate@$01@FXParticleSystem@@QAE@XZ");
+		(this->*call.member)();
+	}
 };
 
 extern "C" char DefaultModuleTemplate2Concrete_vtbl0;

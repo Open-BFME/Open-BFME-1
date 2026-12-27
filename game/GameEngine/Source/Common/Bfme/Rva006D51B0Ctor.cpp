@@ -39,6 +39,7 @@ public:
 	int m_bfmeE;
 };
 
+extern "C" void __identifier("?Apply@Rva0090C280@@UAEXI@Z")() throw(...);
 // The heap-allocated inner object retail's texture-base ctor constructs
 // in-place (operator new(0x48) + raw field stores, inlined here rather than
 // called out of line): same layout as Rva0090C2F0Go.cpp's Rva0090C2F0Inner,
@@ -67,7 +68,12 @@ public:
 		m_44 = 0;
 	}
 
-	virtual void handle();
+	virtual void handle()
+	{
+		union { void (*symbol)(); void (Rva0090C2F0Inner::*member)(); } call;
+		call.symbol = &__identifier("?Apply@Rva0090C280@@UAEXI@Z");
+		(this->*call.member)();
+	}
 	void go(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
 
 private:
