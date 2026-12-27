@@ -58,6 +58,42 @@
 	{                                                                     \
 	}
 
+// The same thunk where the override is a body the ledger defines under another
+// name. The override forwards to it with a plain jump, so whatever the caller
+// pushed is still in place there. The member pointer belongs to a class of its
+// own: one of NAME has two bases and would carry a this-delta the union leaves
+// unset.
+class BfmeAdjustorBody
+{
+};
+
+#define BFME_ADJUSTOR_THUNK_TO( NAME, OFFSET, BODY )                               \
+	class NAME##Lead                                                      \
+	{                                                                     \
+	public:                                                               \
+		virtual void handle();                                            \
+		char m_fill[ ( OFFSET ) - 4 ];                                    \
+	};                                                                    \
+	class NAME##Alternate                                                 \
+	{                                                                     \
+	public:                                                               \
+		virtual void handle();                                            \
+	};                                                                    \
+	class NAME : public NAME##Lead, public NAME##Alternate                \
+	{                                                                     \
+	public:                                                               \
+		NAME();                                                           \
+		virtual void handle()                                             \
+		{                                                                 \
+			union { void (*symbol)(); void ( BfmeAdjustorBody::*member )(); } call;   \
+			call.symbol = &BODY;                                          \
+			( reinterpret_cast<BfmeAdjustorBody *>( this )->*call.member )(); \
+		}                                                                 \
+	};                                                                    \
+	NAME::NAME()                                                          \
+	{                                                                     \
+	}
+
 #define BFME_ADJUSTOR_THUNK_HEAD( NAME )                                  \
 	class NAME##Lead                                                      \
 	{                                                                     \
@@ -104,6 +140,20 @@
 	NAME::NAME()                                                          \
 	{                                                                     \
 	}
+
+extern "C" void __identifier("??_GGen_dtor_006baf60@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GW3DParticleSystemManager@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVHemisphericalEmissionVelocityModule@2@VHemisphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_E?$ConcreteModuleTemplate@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?OUTWARD_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?OUTWARD_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVOutwardEmissionVelocityModule@2@VOutwardEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_E?$ConcreteModuleTemplate@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoDLI@BfmeThingDLI@@QAEPAXE@Z")() throw(...);
+extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?BUTTERFLY_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?BUTTERFLY_DRAW_MODULE_NAME@2@3QBDBVButterflyDrawModule@2@VButterflyDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 
 BFME_ADJUSTOR_THUNK( Rva00075D30, 88 )
 BFME_ADJUSTOR_THUNK( Rva000DFA70, 8 )
@@ -158,7 +208,7 @@ BFME_ADJUSTOR_THUNK( Rva00596960, 8 )
 BFME_ADJUSTOR_THUNK( Rva00599480, 536 )
 BFME_ADJUSTOR_THUNK( Rva005C2FF0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005CB580, 8 )
-BFME_ADJUSTOR_THUNK( Rva005DCFD0, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva005DCFD0, 8, __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVHemisphericalEmissionVelocityModule@2@VHemisphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005DCFE0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DCFF0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD000, 8 )
@@ -166,9 +216,9 @@ BFME_ADJUSTOR_THUNK( Rva005DD010, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD020, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD030, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD040, 8 )
-BFME_ADJUSTOR_THUNK( Rva005DD050, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva005DD050, 8, __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005DD060, 8 )
-BFME_ADJUSTOR_THUNK( Rva005DD070, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva005DD070, 8, __identifier("?bfmeGoDLI@BfmeThingDLI@@QAEPAXE@Z") )
 BFME_ADJUSTOR_THUNK( Rva005DD080, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD090, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD0A0, 8 )
@@ -177,20 +227,20 @@ BFME_ADJUSTOR_THUNK( Rva005DD0C0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD0D0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD0E0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD0F0, 8 )
-BFME_ADJUSTOR_THUNK( Rva005DD100, 8 )
-BFME_ADJUSTOR_THUNK( Rva005DD110, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva005DD100, 8, __identifier("??_E?$ConcreteModuleTemplate@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005DD110, 8, __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005DD120, 8 )
-BFME_ADJUSTOR_THUNK( Rva005DD130, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva005DD130, 8, __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?OUTWARD_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?OUTWARD_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVOutwardEmissionVelocityModule@2@VOutwardEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005DD140, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD150, 8 )
-BFME_ADJUSTOR_THUNK( Rva005DD160, 8 )
-BFME_ADJUSTOR_THUNK( Rva005DD170, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva005DD160, 8, __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005DD170, 8, __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005DD180, 8 )
-BFME_ADJUSTOR_THUNK( Rva005DD190, 8 )
-BFME_ADJUSTOR_THUNK( Rva005DD1A0, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva005DD190, 8, __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005DD1A0, 8, __identifier("??_E?$ConcreteModuleTemplate@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005DD1B0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD1C0, 8 )
-BFME_ADJUSTOR_THUNK( Rva005DD1D0, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva005DD1D0, 8, __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?BUTTERFLY_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?BUTTERFLY_DRAW_MODULE_NAME@2@3QBDBVButterflyDrawModule@2@VButterflyDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005DD1E0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD1F0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD200, 8 )
@@ -355,14 +405,14 @@ BFME_ADJUSTOR_THUNK( Rva00619830, 88 )
 BFME_ADJUSTOR_THUNK( Rva00699070, 112 )
 BFME_ADJUSTOR_THUNK( Rva00699080, 8 )
 BFME_ADJUSTOR_THUNK( Rva006BAE90, 8 )
-BFME_ADJUSTOR_THUNK( Rva006BAF50, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva006BAF50, 8, __identifier("??_GGen_dtor_006baf60@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_HEAD( Rva006BC5C0 )
 BFME_ADJUSTOR_THUNK_HEAD( Rva006BE530 )
 BFME_ADJUSTOR_THUNK_HEAD( Rva006C1C00 )
 BFME_ADJUSTOR_THUNK( Rva006CFA50, 8 )
 BFME_ADJUSTOR_THUNK( Rva006D25C0, 8 )
 BFME_ADJUSTOR_THUNK( Rva006F5C40, 8 )
-BFME_ADJUSTOR_THUNK( Rva006FA6E0, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva006FA6E0, 8, __identifier("??_GW3DParticleSystemManager@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva006FBD60, 8 )
 BFME_ADJUSTOR_THUNK( Rva006FC3B0, 8 )
 BFME_ADJUSTOR_THUNK( Rva00725FC0, 8 )

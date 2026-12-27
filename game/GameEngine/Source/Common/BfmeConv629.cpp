@@ -2,9 +2,15 @@ extern "C" unsigned char __identifier("??_7DamageInfo@@6B@")[];
 #define bfmeVftCNIa __identifier("??_7DamageInfo@@6B@")
 extern "C" unsigned char bfmeVftCNIb[];
 
+extern "C" void __identifier("??0Gen_001C07A0@@QAE@ABV0@@Z")() throw(...);
 struct BfmeBaseCNI
 {
-	void bfmeCopyBaseCNI(BfmeBaseCNI *other);
+	__forceinline void bfmeCopyBaseCNI(BfmeBaseCNI *other)
+	{
+		union { void (*symbol)(); void (BfmeBaseCNI::*member)(BfmeBaseCNI *); } call;
+		call.symbol = &__identifier("??0Gen_001C07A0@@QAE@ABV0@@Z");
+		(this->*call.member)(other);
+	}
 	unsigned char m_bfmeHead[0x48];
 };
 

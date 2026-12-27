@@ -4026,16 +4026,28 @@ struct BfmeObjectVisionFields
 // BFME scales the stored vision range by a bonus it queries from a per-object
 // source. Neither the source getter nor the query is declared by the reference
 // Object.h, so both are spelled as views onto the retail entry points.
+extern "C" void __identifier("?d_000282d6@@YAXXZ")() throw(...);
 class BfmeVisionBonusSource
 {
 public:
-	Bool rva00369460( Int which, Real *out );	///< retail ILT 0x000282d6
+	__forceinline Bool rva00369460(Int which, Real *out)
+	{
+		union { void (*symbol)(); Bool (BfmeVisionBonusSource::*member)(Int, Real *); } call;
+		call.symbol = &__identifier("?d_000282d6@@YAXXZ");
+		return (this->*call.member)(which, out);
+	}
 };
 
+extern "C" void __identifier("?findAttributeModifierPoolUpdate@Object@@ABEPAVAttributeModifierPoolUpdate@@XZ")() throw(...);
 class BfmeVisionBonusHolder
 {
 public:
-	BfmeVisionBonusSource *rva001BF830() const;	///< retail ILT 0x000202ed
+	__forceinline BfmeVisionBonusSource *rva001BF830() const
+	{
+		union { void (*symbol)(); BfmeVisionBonusSource *(BfmeVisionBonusHolder::*member)() const; } call;
+		call.symbol = &__identifier("?findAttributeModifierPoolUpdate@Object@@ABEPAVAttributeModifierPoolUpdate@@XZ");
+		return (this->*call.member)();
+	}
 };
 
 //-------------------------------------------------------------------------------------------------

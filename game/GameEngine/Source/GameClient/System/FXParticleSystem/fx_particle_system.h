@@ -9,9 +9,10 @@
 struct Region2D;
 class AssetList;
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/INI.h
+struct FieldParse;
 class INI {
 public:
-    void initFromINI(void *data, const void *parseTable);
+    void initFromINI(void *data, const struct FieldParse *parseTable);
     static void parseFXList(INI *ini, void *data, void *store, const void *userData);
 };
 class File;

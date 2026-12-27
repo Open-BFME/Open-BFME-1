@@ -267,8 +267,18 @@ BFME_SORT_FINAL_DECL( Gen00347CD0, Q3SortElem4 )
 BFME_SORT_FINAL_DECL( Gen003CFA00, Q3SortElem4 )
 BFME_SORT_FINAL_DECL( Gen00483DA0, Q3SortElem4 )
 BFME_SORT_FINAL_DECL( Gen00476880, Q3SortElem16 )
-BFME_SORT_FINAL_DECL( Gen009F3CE0, Q3SortElem8 )
-BFME_SORT_FINAL_DECL( Gen009F3D30, Q3SortElem8 )
+extern "C" void __identifier("?Rva009F3CE0@@YAXPAVRva009F3CE0Elem@@0PAX@Z")() throw(...);
+static __forceinline void Gen009F3CE0( Q3SortElem8 *first, Q3SortElem8 *last, Q3SortCompare comp )
+{
+	typedef void (__cdecl *Function)( Q3SortElem8 *, Q3SortElem8 *, Q3SortCompare );
+	reinterpret_cast<Function>( &__identifier("?Rva009F3CE0@@YAXPAVRva009F3CE0Elem@@0PAX@Z") )( first, last, comp );
+}
+extern "C" void __identifier("?Rva009F3D30@@YAXPAVRva009F3D30Elem@@0PAX@Z")() throw(...);
+static __forceinline void Gen009F3D30( Q3SortElem8 *first, Q3SortElem8 *last, Q3SortCompare comp )
+{
+	typedef void (__cdecl *Function)( Q3SortElem8 *, Q3SortElem8 *, Q3SortCompare );
+	reinterpret_cast<Function>( &__identifier("?Rva009F3D30@@YAXPAVRva009F3D30Elem@@0PAX@Z") )( first, last, comp );
+}
 BFME_SORT_FINAL_DECL( Gen00261A20, Q3SortElem8 )
 BFME_SORT_FINAL_DECL( Gen00438270, Q3SortElem8 )
 BFME_SORT_FINAL_DECL( Gen00574E70, Q3SortElem16 )

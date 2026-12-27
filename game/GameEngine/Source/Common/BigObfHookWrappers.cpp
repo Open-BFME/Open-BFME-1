@@ -126,6 +126,13 @@ BigObfSelectorRecord g_ObfRecord012B90B8 = {
 #define BFME_OBF_FALLBACK( ADDR )                                         \
 	int __cdecl Gen##ADDR( int a, int b );
 
+#define BFME_OBF_FALLBACK_TO( ADDR, BODY )                                 \
+	extern "C" void BODY() throw(...);                                    \
+	static __forceinline int __cdecl Gen##ADDR( int a, int b )            \
+	{                                                                     \
+		return reinterpret_cast<int (__cdecl *)( int, int )>( &BODY )( a, b ); \
+	}
+
 #define BFME_OBF_WRAPPER( NAME, SLOT, STATE, FALLBACK )                   \
 	int __cdecl NAME( int a, int b )                                      \
 	{                                                                     \
@@ -277,14 +284,14 @@ BFME_OBF_CTOR_BODY( 00619E50, g_ObfRecord012B90B8, BFME_OBF_SELECT_TIMESTAMP, 0x
 
 BFME_OBF_FALLBACK( 00061F00 )
 BFME_OBF_FALLBACK( 0006EF90 )
-BFME_OBF_FALLBACK( 0006F0D0 )
+BFME_OBF_FALLBACK_TO( 0006F0D0, __identifier("?d_0006f0d0@@YAXXZ") )
 BFME_OBF_FALLBACK( 0006F200 )
-BFME_OBF_FALLBACK( 0006F330 )
-BFME_OBF_FALLBACK( 00098C80 )
+BFME_OBF_FALLBACK_TO( 0006F330, __identifier("?d_0006f330@@YAXXZ") )
+BFME_OBF_FALLBACK_TO( 00098C80, __identifier("?d_00098c80@@YAXXZ") )
 BFME_OBF_FALLBACK( 003859B0 )
-BFME_OBF_FALLBACK( 00385AE0 )
-BFME_OBF_FALLBACK( 003C7780 )
-BFME_OBF_FALLBACK( 003C78B0 )
+BFME_OBF_FALLBACK_TO( 00385AE0, __identifier("?d_00385ae0@@YAXXZ") )
+BFME_OBF_FALLBACK_TO( 003C7780, __identifier("?d_003c7780@@YAXXZ") )
+BFME_OBF_FALLBACK_TO( 003C78B0, __identifier("?d_003c78b0@@YAXXZ") )
 BFME_OBF_FALLBACK( 00525450 )
 BFME_OBF_FALLBACK( 00525590 )
 BFME_OBF_FALLBACK( 005256D0 )

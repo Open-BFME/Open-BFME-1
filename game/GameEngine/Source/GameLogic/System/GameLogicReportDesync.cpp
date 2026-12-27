@@ -44,8 +44,8 @@ public:
 	void *m_vtable;
 	AsciiString m_name;						// +0x04
 };
-// The stream dump at 0x009D9D90 is still a byte dump.
-extern "C" void __identifier("?d_009d9d90@@YAXXZ")(void);
+// The stream dump at 0x009D9D90, defined in Libraries/Source/xfer/XferDumpStream.cpp.
+extern "C" void __identifier("?_bfme_dumpXferStream@@YA_NPAVFile@@0@Z")(void);
 typedef void (__cdecl *DumpXferStream)(File *input, File *output);
 enum RecorderModeType { RECORDERMODETYPE_RECORD = 0, RECORDERMODETYPE_PLAYBACK = 1 };
 class CommandDumpFile0009A580;
@@ -221,7 +221,7 @@ void GameLogic::bfme_reportDesync(BfmeByteStream *stream, unsigned int frame, in
 	TheRecorder->dumpCommandHistory0009A580((CommandDumpFile0009A580 *)output, frame);
 	text.format("---------------------------------------------------------\n\n");
 	output->write(text.str(), text.getLength());
-	((DumpXferStream)__identifier("?d_009d9d90@@YAXXZ"))(input, output);
+	((DumpXferStream)__identifier("?_bfme_dumpXferStream@@YA_NPAVFile@@0@Z"))(input, output);
 	input->close();
 	output->close();
 	if (__identifier("?g_binaryDeepCRC@@3DA"))

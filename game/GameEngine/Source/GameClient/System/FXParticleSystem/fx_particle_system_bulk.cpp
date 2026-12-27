@@ -625,7 +625,12 @@ static __forceinline void xferRandomVariable(Xfer &xfer, GameClientRandomVariabl
     reinterpret_cast<Function>(&__identifier("?bfmeHandOver_0003EE32@@YAXPAVBfmeSeedTarget@@PAX@Z"))(xfer, v);
 }
 void xferInteger(Xfer &xfer, int &value);
-void xferRandomVariable_4570F(Xfer &xfer, GameClientRandomVariable &v);
+extern "C" void __identifier("?Rva0010C340@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
+static __forceinline void xferRandomVariable_4570F(Xfer &xfer, GameClientRandomVariable &v)
+{
+    typedef void (__cdecl *Function)(Xfer &, GameClientRandomVariable &);
+    reinterpret_cast<Function>(&__identifier("?Rva0010C340@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(xfer, v);
+}
 extern "C" void __identifier("?Rva0010C340@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
 static __forceinline void xferInteger_4570F(Xfer &xfer, int &value)
 {
@@ -7630,61 +7635,61 @@ const FXList *TerrainCollisionModuleInfo::getEventFX()
 // ?parse@BoxEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void BoxEmissionVolumeModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, BOX_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)BOX_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@ButterflyDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void ButterflyDrawModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, BUTTERFLY_DRAW_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)BUTTERFLY_DRAW_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@CylinderEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void CylinderEmissionVolumeModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, CYLINDER_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)CYLINDER_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void CylindricalEmissionVelocityModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, CYLINDRICAL_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)CYLINDRICAL_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@LifeEventModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void LifeEventModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, LIFE_EVENT_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)LIFE_EVENT_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@LightningDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void LightningDrawModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, LIGHTNING_DRAW_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)LIGHTNING_DRAW_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@LightningEmissionModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void LightningEmissionModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, LIGHTNING_EMISSION_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)LIGHTNING_EMISSION_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@LineEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void LineEmissionVolumeModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, LINE_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)LINE_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@OrthoEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void OrthoEmissionVelocityModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, ORTHO_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)ORTHO_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@OutwardEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void OutwardEmissionVelocityModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, OUTWARD_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)OUTWARD_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@ParticleSystemTemplate@FXParticleSystem@@SAXPAVINI@@PAX1PBX@Z
@@ -7729,55 +7734,55 @@ void ParticleSystemTemplate::parse(INI *ini, void *data, void *store, const void
         { 0, 0, 0, 0 }
     };
 
-    ini->initFromINI(data, fields);
+    ini->initFromINI(data, (const FieldParse *)fields);
 }
 
 // ?parse@PointEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void PointEmissionVolumeModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, POINT_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)POINT_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@QuadDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void QuadDrawModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, QUAD_DRAW_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)QUAD_DRAW_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@RenderObjectDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void RenderObjectDrawModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, RENDER_OBJECT_DRAW_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)RENDER_OBJECT_DRAW_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@RenderObjectUpdateModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void RenderObjectUpdateModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, RENDER_OBJECT_UPDATE_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)RENDER_OBJECT_UPDATE_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@SphereEmissionVolumeModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void SphereEmissionVolumeModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, SPHERE_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)SPHERE_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void SphericalEmissionVelocityModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, SPHERICAL_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)SPHERICAL_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@StreakDrawModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void StreakDrawModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, STREAK_DRAW_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)STREAK_DRAW_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parse@TerrainCollisionModuleTemplate@FXParticleSystem@@QAEXPAVINI@@@Z
 void TerrainCollisionModuleTemplate::parse(INI *ini)
 {
-    ini->initFromINI(this, TERRAIN_COLLISION_MODULE_TEMPLATE_PARSE_TABLE);
+    ini->initFromINI(this, (const FieldParse *)TERRAIN_COLLISION_MODULE_TEMPLATE_PARSE_TABLE);
 }
 
 // ?parseEventFXListName@LifeEventModuleTemplate@FXParticleSystem@@SAXPAVINI@@PAX1PBX@Z
