@@ -8,6 +8,8 @@
 #include <vector>
 #include "ascii_string.h"
 
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
+
 class StringBaseNarrowAA
 {
 public:
@@ -23,7 +25,12 @@ protected:
 
 	StringBaseNarrowAA(const StringBaseNarrowAA &other);
 
-	~StringBaseNarrowAA(void);
+	__forceinline ~StringBaseNarrowAA(void)
+	{
+		union { void (*symbol)(); void (StringBaseNarrowAA::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
+		(this->*call.member)();
+	}
 
 	char *m_bfmeNarrowAA;
 };

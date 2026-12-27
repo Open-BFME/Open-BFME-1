@@ -36,10 +36,18 @@ public:
 	virtual ~BfmeBaseVUQ(void) { }
 };
 
+extern "C" void __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")() throw(...);
+
 class BfmeMapTree000E9A40
 {
 public:
-	~BfmeMapTree000E9A40(void);				// retail 0x0003D61D
+	__forceinline ~BfmeMapTree000E9A40(void)
+	{
+		union { void (*symbol)(); void (BfmeMapTree000E9A40::*member)(); } call;
+		call.symbol = &__identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@@2@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}				// retail 0x0003D61D
 
 private:
 	unsigned char m_pad[0xc];
@@ -57,7 +65,12 @@ private:
 class BfmeDtorMemberG000E9A40
 {
 public:
-	~BfmeDtorMemberG000E9A40(void);			// retail 0x008881D0
+	__forceinline ~BfmeDtorMemberG000E9A40(void)
+	{
+		union { void (*symbol)(); void (BfmeDtorMemberG000E9A40::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ");
+		(this->*call.member)();
+	}			// retail 0x008881D0
 
 private:
 	void *m_data;

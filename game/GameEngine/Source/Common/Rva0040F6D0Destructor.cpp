@@ -28,12 +28,19 @@ public:
 	char m_bytes[N];
 };
 
+extern "C" void __identifier("?deleteViews@Display@@MAEXXZ")() throw(...);
+
 class BfmeObjEE : public SubsystemInterface
 {
 public:
 	virtual ~BfmeObjEE();
 	void bfmeGoEE();
-	void bfmeDelViews();
+	__forceinline void bfmeDelViews()
+	{
+		union { void (*symbol)(); void (BfmeObjEE::*member)(); } call;
+		call.symbol = &__identifier("?deleteViews@Display@@MAEXXZ");
+		(this->*call.member)();
+	}
 
 	BfmeGapF6D0<0xA4> m_pad08;
 	UnicodeString m_atAC;

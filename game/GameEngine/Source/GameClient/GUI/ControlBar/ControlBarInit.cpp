@@ -210,12 +210,19 @@ class AnimateWindowManager
 
 
 
+extern "C" void __identifier("?initObserverControls@ControlBar@@QAEXXZ")() throw(...);
+
 // The old ledger calls this observer-window setup body a destructor. Keep its
 // address identity until the separate 0x004A9CD0 observer claim is audited.
 class Rva004A9980
 {
   public:
-    void call();
+    __forceinline void call()
+    {
+    	union { void (*symbol)(); void (Rva004A9980::*member)(); } call;
+    	call.symbol = &__identifier("?initObserverControls@ControlBar@@QAEXXZ");
+    	(this->*call.member)();
+    }
 };
 class ControlBar
 {

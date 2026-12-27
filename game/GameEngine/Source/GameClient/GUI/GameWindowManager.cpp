@@ -134,11 +134,18 @@ enum WindowTransitionINILoadType
 };
 
 class Xfer;
+extern "C" void __identifier("??1INI@@QAE@XZ")() throw(...);
+
 class WindowTransitionINI
 {
 public:
 	WindowTransitionINI( void );
-	~WindowTransitionINI( void );
+	__forceinline ~WindowTransitionINI(void)
+	{
+		union { void (*symbol)(); void (WindowTransitionINI::*member)(); } call;
+		call.symbol = &__identifier("??1INI@@QAE@XZ");
+		(this->*call.member)();
+	}
 
 private:
 	char m_unported[0x848];

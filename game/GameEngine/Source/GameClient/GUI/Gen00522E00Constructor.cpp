@@ -20,6 +20,9 @@
 
 #include "ascii_string.h"
 #include <vector>
+#include "../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("?invoke@Rva005225A0FunctorInvoke@@QAEXXZ")() throw(...);
 
 class __single_inheritance Gen00522E00;
 typedef void (Gen00522E00::*Rva00522E00Callback)(int);
@@ -36,10 +39,11 @@ struct Rva00522E00FunctorBinding
 class FunctorWrapperHead
 {
 public:
+	BFME_TABLE_BASE
 	FunctorWrapperHead() : m_refCount( 0 ) {}
 
 	virtual ~FunctorWrapperHead();
-	virtual void anchor(int value);
+	virtual void functor1() = 0;
 
 	unsigned int m_refCount;
 };
@@ -48,7 +52,7 @@ class Rva00522E00FunctorWrapper : public FunctorWrapperHead
 {
 public:
 	virtual ~Rva00522E00FunctorWrapper();
-	virtual void anchor(int value);
+	BFME_TABLE_SLOT( functor1, FunctorWrapperHead, "?invoke@Rva005225A0FunctorInvoke@@QAEXXZ" )
 	Rva00522E00FunctorWrapper( const Rva00522E00FunctorBinding &binding )
 		: m_binding( binding ) {}
 

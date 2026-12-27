@@ -63,6 +63,9 @@ struct BfmeTreeHeader
 	BfmeTreeHeader *m_right;
 };
 
+extern "C" void __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_004759f0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004759f0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004759f0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_00475950_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00475950_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00475950_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
+
 class BfmeMemACA
 {
 public:
@@ -76,7 +79,12 @@ public:
 		m_node->m_left = m_node;
 		m_node->m_right = m_node;
 	}
-	~BfmeMemACA(void);
+	__forceinline ~BfmeMemACA(void)
+	{
+		union { void (*symbol)(); void (BfmeMemACA::*member)(); } call;
+		call.symbol = &__identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_00475950_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00475950_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00475950_p4pod@@@_STL@@@2@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 
 	BfmeTreeHeader *m_node;
 	unsigned int m_count;
@@ -96,7 +104,12 @@ public:
 		m_node->m_left = m_node;
 		m_node->m_right = m_node;
 	}
-	~BfmeMemBCA(void);
+	__forceinline ~BfmeMemBCA(void)
+	{
+		union { void (*symbol)(); void (BfmeMemBCA::*member)(); } call;
+		call.symbol = &__identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_004759f0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004759f0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004759f0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 
 	BfmeTreeHeader *m_node;
 	unsigned int m_count;

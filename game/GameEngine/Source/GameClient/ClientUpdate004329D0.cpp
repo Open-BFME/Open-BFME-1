@@ -141,11 +141,31 @@ private:
     void populateGameFonts();
 };
 class Gen_005a4400 { public: void m(); };
+extern "C" void __identifier("?rva005B5590@BfmeOwnVVD@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?updateDrawable@Drawable@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?forEach@Rva0042F190Host@@QAEXURva0042F190Args@@@Z")() throw(...);
+extern "C" void __identifier("?update@Display@@UAEXXZ")() throw(...);
+
 struct Calls004329D0 {
-    void rva005B5590();
+    __forceinline void rva005B5590()
+    {
+    	union { void (*symbol)(); void (Calls004329D0::*member)(); } call;
+    	call.symbol = &__identifier("?rva005B5590@BfmeOwnVVD@@QAEXXZ");
+    	(this->*call.member)();
+    }
     void rva005B4D40();
-    void rva0041BE60();
-    void rva0040DE00();
+    __forceinline void rva0041BE60()
+    {
+    	union { void (*symbol)(); void (Calls004329D0::*member)(); } call;
+    	call.symbol = &__identifier("?updateDrawable@Drawable@@QAEXXZ");
+    	(this->*call.member)();
+    }
+    __forceinline void rva0040DE00()
+    {
+    	union { void (*symbol)(); void (Calls004329D0::*member)(); } call;
+    	call.symbol = &__identifier("?update@Display@@UAEXXZ");
+    	(this->*call.member)();
+    }
 };
 struct Drawable004329D0 : Calls004329D0 {
     char pad00[0xfc];
@@ -169,7 +189,13 @@ struct Object004329D0 {
 // Retail 42F190 reads two stack words and ends in ret 8. The existing
 // functor form uses the low byte of its second word; this call view models
 // the two pushes in this caller without imposing an invented semantic name.
-class Rva0042F190Host { public: void rva0042F190(unsigned int,bool); };
+class Rva0042F190Host { public:
+ __forceinline void rva0042F190(unsigned int a0, bool a1)
+ {
+ 	union { void (*symbol)(); void (Rva0042F190Host::*member)(unsigned int, bool); } call;
+ 	call.symbol = &__identifier("?forEach@Rva0042F190Host@@QAEXURva0042F190Args@@@Z");
+ 	(this->*call.member)(a0, a1);
+ } };
 void bfmeGo924G();
 void Rva0090F050();
 void bfmeRun_004647E0();

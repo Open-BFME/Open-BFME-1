@@ -5,6 +5,9 @@
 // "--nullsystem" built from a string temporary, then the system itself.
 
 extern "C" void __identifier("??0?$StringBase@D@@AAE@PBD@Z")() throw(...);
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
+extern "C" void __identifier("??1ParticleSystemTemplate@FXParticleSystem@@UAE@XZ")() throw(...);
+
 class StringBaseZA
 {
 protected:
@@ -15,7 +18,12 @@ protected:
 		(this->*call.member)(text);
 	}
 
-	~StringBaseZA(void);
+	__forceinline ~StringBaseZA(void)
+	{
+		union { void (*symbol)(); void (StringBaseZA::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
+		(this->*call.member)();
+	}
 
 	char *m_bfmeDataZA;
 };
@@ -43,7 +51,12 @@ public:
 		(this->*call.member)(name);
 	}
 
-	~ParticleSystemTemplateZA(void);
+	__forceinline ~ParticleSystemTemplateZA(void)
+	{
+		union { void (*symbol)(); void (ParticleSystemTemplateZA::*member)(); } call;
+		call.symbol = &__identifier("??1ParticleSystemTemplate@FXParticleSystem@@UAE@XZ");
+		(this->*call.member)();
+	}
 };
 
 extern "C" void __identifier("??0ParticleSystem@@QAE@PBVParticleSystemTemplate@@W4ParticleSystemID@@_N@Z")() throw(...);

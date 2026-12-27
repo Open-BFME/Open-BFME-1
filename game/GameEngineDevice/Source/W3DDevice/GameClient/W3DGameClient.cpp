@@ -414,10 +414,17 @@ public:
 	void setTimeOfDay(TimeOfDay tod);
 };
 
+extern "C" void __identifier("?setTimeOfDay@W3DShadowManager@@QAEXW4TimeOfDay@@@Z")() throw(...);
+
 class W3DGameClientShadowShim
 {
 public:
-	void setTimeOfDay(TimeOfDay tod);
+	__forceinline void setTimeOfDay(TimeOfDay tod)
+	{
+		union { void (*symbol)(); void (W3DGameClientShadowShim::*member)(TimeOfDay); } call;
+		call.symbol = &__identifier("?setTimeOfDay@W3DShadowManager@@QAEXW4TimeOfDay@@@Z");
+		(this->*call.member)(tod);
+	}
 };
 
 class W3DGameClientDisplayShim

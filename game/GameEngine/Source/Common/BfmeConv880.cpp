@@ -110,9 +110,16 @@ void BfmeThingENG::bfmeGoENG(void *unused)
 	((BfmeGlobENG *)TheScriptEngine)->bfmeCallENG();
 }
 
+extern "C" void __identifier("?dump@Rva0013C720Owner@@QAE_NPBD@Z")() throw(...);
+
 struct BfmeHolderENI
 {
-	void bfmeCallENI(void *x);
+	__forceinline void bfmeCallENI(void *x)
+	{
+		union { void (*symbol)(); void (BfmeHolderENI::*member)(void *); } call;
+		call.symbol = &__identifier("?dump@Rva0013C720Owner@@QAE_NPBD@Z");
+		(this->*call.member)(x);
+	}
 };
 
 bool __stdcall bfmeGoENI(void *a)

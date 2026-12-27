@@ -5,6 +5,11 @@
 // Argument and member are one-pointer owning handles: retail guards the
 // by-value argument before base construction and drops it on normal exit.
 // Names are address-derived ABI views, not asserted original game names.
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("?run@Rva008A06F0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?go@Rva008A2C60@@QAEXXZ")() throw(...);
+
 class Rva00894D90Accessor
 {
 public:
@@ -50,9 +55,10 @@ class Gen_008AC620
 {
 public:
     Gen_008AC620();
-    virtual void slot0();
+    BFME_TABLE_BASE
+    virtual void slot0() = 0;
     virtual ~Gen_008AC620();
-    virtual void slot2();
+    virtual void slot2() = 0;
     unsigned char m_unmodelled04[8];
     void *m_value0c;
     unsigned char m_unmodelled10[0x20];
@@ -61,8 +67,9 @@ class Rva008A2C80 : public Gen_008AC620
 {
 public:
     Rva008A2C80(Rva008A2BA0Handle value);
-    virtual void slot0();
+    BFME_TABLE_SLOT( slot0, Gen_008AC620, "?run@Rva008A06F0@@QAEXXZ" )
     virtual ~Rva008A2C80();
+    BFME_TABLE_SLOT( slot2, Gen_008AC620, "?go@Rva008A2C60@@QAEXXZ" )
     unsigned int m_value30;
     Rva008A2BA0Handle m_value34;
 };

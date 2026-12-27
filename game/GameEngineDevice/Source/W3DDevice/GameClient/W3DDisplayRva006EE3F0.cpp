@@ -13,10 +13,17 @@ class GameFont;
 
 #include "ascii_string.h"
 
+extern "C" void __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z")() throw(...);
+
 class FontLibrary
 {
 public:
-	GameFont *getFont(AsciiString *name, Real pointSize, Bool bold);
+	__forceinline GameFont * getFont(AsciiString *name, Real pointSize, Bool bold)
+	{
+		union { void (*symbol)(); GameFont * (FontLibrary::*member)(AsciiString *, Real, Bool); } call;
+		call.symbol = &__identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z");
+		return (this->*call.member)(name, pointSize, bold);
+	}
 };
 
 extern FontLibrary *TheFontLibrary;

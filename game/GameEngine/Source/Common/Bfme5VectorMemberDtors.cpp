@@ -105,10 +105,18 @@ Gen_00378650::~Gen_00378650(void)
 {
 }
 
+extern "C" void __identifier("??1?$vector@UGen00363750@@V?$allocator@UGen00363750@@@_STL@@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
+
 class BfmeTailV
 {
 public:
-	~BfmeTailV(void);					// retail 0x00887940
+	__forceinline ~BfmeTailV(void)
+	{
+		union { void (*symbol)(); void (BfmeTailV::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
+		(this->*call.member)();
+	}					// retail 0x00887940
 
 private:
 	int m_bfmeField;
@@ -151,7 +159,12 @@ class BfmeMidA
 {
 public:
 	BfmeMidA(void) : m_bfmeStart(0), m_bfmeFinish(0), m_bfmeEnd(0) {}
-	~BfmeMidA(void);					// retail 0x00035D8C
+	__forceinline ~BfmeMidA(void)
+	{
+		union { void (*symbol)(); void (BfmeMidA::*member)(); } call;
+		call.symbol = &__identifier("??1?$vector@UGen00363750@@V?$allocator@UGen00363750@@@_STL@@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}					// retail 0x00035D8C
 
 	void erase(void)
 	{

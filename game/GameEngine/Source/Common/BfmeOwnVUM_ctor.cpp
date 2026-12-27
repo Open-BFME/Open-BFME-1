@@ -5,7 +5,13 @@
 // their own ABI views.
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+#include "../../Include/Common/bfme_table_slot.h"
 
+extern "C" void __identifier("??_GGen_dtor_00361b00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GLivingWorldPlayerArmy@@QAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva00360A10Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00362bd0@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?xfer@LivingWorldPlayerArmy@@UAEXPAVXfer@@@Z")() throw(...);
 
 extern "C" void * __cdecl memset(void *destination, int value, unsigned int count);
 
@@ -34,34 +40,17 @@ public:
 	int m_14, m_18, m_1c, m_20, m_24;
 };
 
-extern "C" void __identifier("?Rva00360A10Noop@@YAXXZ")() throw(...);
-extern "C" void __identifier("?m@Gen_00362bd0@@QAEIXZ")() throw(...);
-extern "C" void __identifier("?xfer@LivingWorldPlayerArmy@@UAEXPAVXfer@@@Z")() throw(...);
 class BfmeOwnVUM
 {
 public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( army0, BfmeOwnVUM, "??_GGen_dtor_00361b00@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( army1, BfmeOwnVUM, "??_GLivingWorldPlayerArmy@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT( army2, BfmeOwnVUM, "?Rva00360A10Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( army3, BfmeOwnVUM, "?m@Gen_00362bd0@@QAEIXZ" )
+	BFME_TABLE_SLOT( army4, BfmeOwnVUM, "?xfer@LivingWorldPlayerArmy@@UAEXPAVXfer@@@Z" )
 	BfmeOwnVUM();
 	~BfmeOwnVUM();
-	virtual void bfmeSlot0VUM();
-	virtual void bfmeSlot1VUM();
-	virtual void bfmeSlot2VUM()
-	{
-		union { void (*symbol)(); void (BfmeOwnVUM::*member)(); } call;
-		call.symbol = &__identifier("?Rva00360A10Noop@@YAXXZ");
-		(this->*call.member)();
-	}
-	virtual void bfmeSlot3VUM()
-	{
-		union { void (*symbol)(); void (BfmeOwnVUM::*member)(); } call;
-		call.symbol = &__identifier("?m@Gen_00362bd0@@QAEIXZ");
-		(this->*call.member)();
-	}
-	virtual void bfmeSlot4VUM()
-	{
-		union { void (*symbol)(); void (BfmeOwnVUM::*member)(); } call;
-		call.symbol = &__identifier("?xfer@LivingWorldPlayerArmy@@UAEXPAVXfer@@@Z");
-		(this->*call.member)();
-	}
 
 private:
 	AsciiString m_04;

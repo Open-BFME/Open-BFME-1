@@ -30,7 +30,15 @@ inline UnicodeString &UnicodeString::operator=(const UnicodeString &s) { ((Strin
 inline UnicodeString &UnicodeString::operator=(const wchar_t *s) { ((StringBase<unsigned short>*)this)->set((const unsigned short*)s,s?wcslen(s):0); return *this; }
 std::wstring MultiByteToWideCharSingleLine(const char*);
 class GameFont;
-class FontLibrary { public: GameFont *getFont(AsciiString*,float,unsigned char); };
+extern "C" void __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z")() throw(...);
+
+class FontLibrary { public:
+ __forceinline GameFont * getFont(AsciiString* a0, float a1, unsigned char a2)
+ {
+ 	union { void (*symbol)(); GameFont * (FontLibrary::*member)(AsciiString*, float, unsigned char); } call;
+ 	call.symbol = &__identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z");
+ 	return (this->*call.member)(a0, a1, a2);
+ } };
 extern FontLibrary *TheFontLibrary;
 class DisplayString {
 public:

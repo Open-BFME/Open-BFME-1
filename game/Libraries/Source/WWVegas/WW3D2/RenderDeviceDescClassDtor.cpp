@@ -5,6 +5,15 @@
 // form is declared where it can see it; retail calls ??_V@YAXPAX@Z here.
 void operator delete[]( void *block );
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_G?$VectorClass@K@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??8?$VectorClass@VResolutionDescClass@@@@UBE_NABV0@@Z")() throw(...);
+extern "C" void __identifier("?Resize@?$VectorClass@VResolutionDescClass@@@@UAE_NHPBVResolutionDescClass@@@Z")() throw(...);
+extern "C" void __identifier("?Clear@?$VectorClass@E@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?ID@?$VectorClass@VResolutionDescClass@@@@UAEHABVResolutionDescClass@@@Z")() throw(...);
+extern "C" void __identifier("?ID@?$DynamicVectorClass@VKeyClass@Curve3DClass@@@@UAEHPBVKeyClass@Curve3DClass@@@Z")() throw(...);
+
 class StringClass
 {
 public:
@@ -26,7 +35,13 @@ struct ResolutionDescClass
 template <class T> class DynamicVectorClass
 {
 public:
-	virtual void slot0();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( vector0, DynamicVectorClass, "??_G?$VectorClass@K@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( vector1, DynamicVectorClass, "??8?$VectorClass@VResolutionDescClass@@@@UBE_NABV0@@Z" )
+	BFME_TABLE_SLOT( vector2, DynamicVectorClass, "?Resize@?$VectorClass@VResolutionDescClass@@@@UAE_NHPBVResolutionDescClass@@@Z" )
+	BFME_TABLE_SLOT( vector3, DynamicVectorClass, "?Clear@?$VectorClass@E@@UAEXXZ" )
+	BFME_TABLE_SLOT( vector4, DynamicVectorClass, "?ID@?$VectorClass@VResolutionDescClass@@@@UAEHABVResolutionDescClass@@@Z" )
+	BFME_TABLE_SLOT( vector5, DynamicVectorClass, "?ID@?$DynamicVectorClass@VKeyClass@Curve3DClass@@@@UAEHPBVKeyClass@Curve3DClass@@@Z" )
 
 	// The retail unwind states prove this cleanup cannot propagate an exception:
 	// the first StringClass member reuses the vector's state instead of advancing it.

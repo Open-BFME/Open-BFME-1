@@ -5,6 +5,14 @@
 // (0x008FC5B0), so that wrapper is the first base; Renderers is the
 // DynamicVectorClass at +4.
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??8?$VectorClass@PAD@@UBE_NABV0@@Z")() throw(...);
+extern "C" void __identifier("?Resize@?$DynamicVectorClass@H@@UAE_NHPBH@Z")() throw(...);
+extern "C" void __identifier("?Clear@?$DynamicVectorClass@PAVHAnimComboDataClass@@@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?ID@?$DynamicVectorClass@PAVVertexMaterialClass@@@@UAEHABQAVVertexMaterialClass@@@Z")() throw(...);
+extern "C" void __identifier("?ID@?$VectorClass@PAVRender2DClass@@@@UAEHPBQAVRender2DClass@@@Z")() throw(...);
+
 class W3DRadarResetSurface
 {
 public:
@@ -22,13 +30,14 @@ inline W3DRadarResetSurface::W3DRadarResetSurface(void)
 class VectorClassDummy
 {
 public:
+	BFME_TABLE_BASE
 	VectorClassDummy(int size = 0, void *const *array = 0);
 	virtual ~VectorClassDummy(void);
-	virtual bool operator==(VectorClassDummy const &) const;
-	virtual bool Resize(int newsize, void *const *array = 0);
-	virtual void Clear(void);
-	virtual int ID(void *const *ptr);
-	virtual int ID(void *const &ptr);
+	virtual void vector1() = 0;
+	virtual void vector2() = 0;
+	virtual void vector3() = 0;
+	virtual void vector4() = 0;
+	virtual void vector5() = 0;
 
 	void **Vector;
 	int VectorMax;
@@ -57,6 +66,11 @@ inline VectorClassDummy::VectorClassDummy(int size, void *const *array) :
 class DynamicVectorDummy : public VectorClassDummy
 {
 public:
+	BFME_TABLE_SLOT( vector1, VectorClassDummy, "??8?$VectorClass@PAD@@UBE_NABV0@@Z" )
+	BFME_TABLE_SLOT( vector2, VectorClassDummy, "?Resize@?$DynamicVectorClass@H@@UAE_NHPBH@Z" )
+	BFME_TABLE_SLOT( vector3, VectorClassDummy, "?Clear@?$DynamicVectorClass@PAVHAnimComboDataClass@@@@UAEXXZ" )
+	BFME_TABLE_SLOT( vector4, VectorClassDummy, "?ID@?$DynamicVectorClass@PAVVertexMaterialClass@@@@UAEHABQAVVertexMaterialClass@@@Z" )
+	BFME_TABLE_SLOT( vector5, VectorClassDummy, "?ID@?$VectorClass@PAVRender2DClass@@@@UAEHPBQAVRender2DClass@@@Z" )
 	DynamicVectorDummy(int size = 0, void *const *array = 0);
 	int ActiveCount;
 	int GrowthStep;

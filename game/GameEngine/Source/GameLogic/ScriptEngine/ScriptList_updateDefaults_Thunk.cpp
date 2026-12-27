@@ -2,6 +2,13 @@
 // readable body of ??0ScriptList@@QAE@XZ: game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp
 // Open-BFME5: lift MASM dump to standalone C++ thunk.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GScriptList@@QAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?loadPostProcess@ScriptList@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva0035BC10Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@ScriptList@@MAEXPAVXfer@@@Z")() throw(...);
+
 class ScriptList;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/SidesList.h
@@ -61,10 +68,14 @@ public:
 class ScriptList : public ScriptListBase
 {
 public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( snapshot0, ScriptList, "??_GScriptList@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT( snapshot1, ScriptList, "?loadPostProcess@ScriptList@@MAEXXZ" )
+	BFME_TABLE_SLOT( snapshot2, ScriptList, "?name@Rva0035BC10Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( snapshot3, ScriptList, "?xfer@ScriptList@@MAEXPAVXfer@@@Z" )
 	ScriptGroup m_first;
 	ScriptGroup m_second;
 
-	virtual void reset(void);
 	static void updateDefaults(void);
 };
 

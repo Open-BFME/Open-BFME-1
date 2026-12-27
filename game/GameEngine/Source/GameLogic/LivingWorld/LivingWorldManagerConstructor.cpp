@@ -47,6 +47,9 @@ public:
 
 extern "C" void __identifier("??0?$hash_map@HUGen_t_00616f40_p12cd@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHUGen_t_00616f40_p12cd@@@_STL@@@3@@_STL@@QAE@XZ")() throw(...);
 extern "C" void __identifier("?clear@?$hashtable@U?$pair@$$CBHUGen_t_00614450_m4cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_00614450_m4cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00614450_m4cd@@@_STL@@@2@@_STL@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??1?$hashtable@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?destroy@Rva006152A0Vector@@QAEXXZ")() throw(...);
+
 // +0x1AC: hash tables keyed by int, one per slot.
 class Rva00614820
 {
@@ -57,7 +60,12 @@ public:
 		call.symbol = &__identifier("??0?$hash_map@HUGen_t_00616f40_p12cd@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHUGen_t_00616f40_p12cd@@@_STL@@@3@@_STL@@QAE@XZ");
 		(this->*call.member)();
 	}
-	~Rva00614820();
+	__forceinline ~Rva00614820()
+	{
+		union { void (*symbol)(); void (Rva00614820::*member)(); } call;
+		call.symbol = &__identifier("??1?$hashtable@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@@2@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 	__forceinline void rva00614450()
 	{
 		union { void (*symbol)(); void (Rva00614820::*member)(); } call;
@@ -80,7 +88,12 @@ class Rva006152A0
 {
 public:
 	Rva006152A0() : m_start(0), m_finish(0), m_endOfStorage(0) {}
-	~Rva006152A0();
+	__forceinline ~Rva006152A0()
+	{
+		union { void (*symbol)(); void (Rva006152A0::*member)(); } call;
+		call.symbol = &__identifier("?destroy@Rva006152A0Vector@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void *m_start;
 	void *m_finish;
 	void *m_endOfStorage;

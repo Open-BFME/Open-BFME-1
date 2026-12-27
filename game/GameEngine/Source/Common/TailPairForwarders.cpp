@@ -49,20 +49,47 @@
 		gen##SECOND();                                                       \
 	}
 
+// The same pair when the ledger defines both bodies under other names.
+#define BFME_TAIL_PAIR_BODY( METHOD, SYMBOL )                                \
+	__forceinline void METHOD()                                              \
+	{                                                                        \
+		struct __single_inheritance Body {};                                 \
+		union { void (*symbol)(); void (Body::*member)(); } call;            \
+		call.symbol = &__identifier( SYMBOL );                               \
+		(reinterpret_cast<Body *>(this)->*call.member)();                    \
+	}
+
+#define BFME_TAIL_PAIR_BODIES( FIRST, SECOND, FIRSTBODY, SECONDBODY )        \
+	class Gen##FIRST##_##SECOND                                              \
+	{                                                                        \
+	public:                                                                  \
+		BFME_TAIL_PAIR_BODY( gen##FIRST, FIRSTBODY )                         \
+		BFME_TAIL_PAIR_BODY( gen##SECOND, SECONDBODY )                       \
+	};
+
+extern "C" void __identifier("?tick@Rva005A41F0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@Rva005A41F0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeInstallHandlersVB@@YAXXZ")() throw(...);
+extern "C" void __identifier("?init@WindowManager@@UAEXXZ")() throw(...);
+
 BFME_TAIL_PAIR_CALLEES( 00087C30, 00088480 )
 BFME_TAIL_PAIR_CALLEES( 0013AE00, 0013A820 )
 BFME_TAIL_PAIR_CALLEES( 00206CB0, 002B2070 )
 BFME_TAIL_PAIR_CALLEES( 002B2070, 00299BB0 )
 BFME_TAIL_PAIR_CALLEES( 0045A970, 00723FB0 )
 BFME_TAIL_PAIR_CALLEES( 005A3160, 006BB540 )
-BFME_TAIL_PAIR_CALLEES( 005A40E0, 005A3FD0 )
+BFME_TAIL_PAIR_BODIES( 005A40E0, 005A3FD0,
+	"?tick@Rva005A41F0@@QAEXXZ",
+	"?reset@Rva005A41F0@@QAEXXZ" )
 BFME_TAIL_PAIR_CALLEES( 0060BC50, 0061D140 )
 BFME_TAIL_PAIR_CALLEES( 0060BD30, 0061D150 )
 BFME_TAIL_PAIR_CALLEES( 0060BF50, 0061D140 )
 BFME_TAIL_PAIR_CALLEES( 0060C030, 0061D150 )
 BFME_TAIL_PAIR_CALLEES( 0075C940, 0077FD80 )
 BFME_TAIL_PAIR_CALLEES( 00783F60, 00466610 )
-BFME_TAIL_PAIR_CALLEES( 00789440, 0046C5F0 )
+BFME_TAIL_PAIR_BODIES( 00789440, 0046C5F0,
+	"?bfmeInstallHandlersVB@@YAXXZ",
+	"?init@WindowManager@@UAEXXZ" )
 BFME_TAIL_PAIR_CALLEES( 009A4D60, 0081C330 )
 
 BFME_TAIL_PAIR_FORWARDER( Rva00088980TailPairForwarder, Gen00087C30_00088480, 00087C30, 00088480 )

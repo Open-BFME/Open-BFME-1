@@ -30,10 +30,26 @@ void __cdecl operator delete(void *) throw();
 #include "stripoptimizer.h"
 #include "meshgeometry.h"
 
+// The port's own DX8MeshRendererClass holds these two bodies under the class's real name.
+extern "C" void __identifier("?Invalidate@DX8MeshRendererClass@@QAEX_N@Z")() throw(...);
+extern "C" void __identifier("?Clear_Pending_Delete_Lists@DX8MeshRendererClass@@QAEXXZ")() throw(...);
+static __forceinline void InvalidateRenderer(Rva00949D00Renderer *renderer, bool shutdown)
+{
+	union { void (*symbol)(); void (Rva00949D00Renderer::*member)(bool); } call;
+	call.symbol = &__identifier("?Invalidate@DX8MeshRendererClass@@QAEX_N@Z");
+	(renderer->*call.member)(shutdown);
+}
+static __forceinline void ClearPendingDeleteLists(Rva00949D00Renderer *renderer)
+{
+	union { void (*symbol)(); void (Rva00949D00Renderer::*member)(); } call;
+	call.symbol = &__identifier("?Clear_Pending_Delete_Lists@DX8MeshRendererClass@@QAEXXZ");
+	(renderer->*call.member)();
+}
+
 Rva00949D00Renderer::~Rva00949D00Renderer()
 {
-	Invalidate(true);
-	Clear_Pending_Delete_Lists();
+	InvalidateRenderer(this, true);
+	ClearPendingDeleteLists(this);
 	if (texture_category_container_list_skin != NULL) {
 		delete texture_category_container_list_skin;
 	}

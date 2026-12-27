@@ -43,9 +43,24 @@ class Rva0060B6B0 { public: ~Rva0060B6B0(); };
 class BfmeHostAAY { public: void bfmeShutdownAAY(); };
 
 class Rva0060EBB0 { public: ~Rva0060EBB0(); char m_00[0x188]; };
-class Rva00614820 { public: ~Rva00614820(); char m_00[0x14]; };
+extern "C" void __identifier("??1?$hashtable@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?destroy@Rva006152A0Vector@@QAEXXZ")() throw(...);
+
+class Rva00614820 { public:
+ __forceinline ~Rva00614820()
+ {
+ 	union { void (*symbol)(); void (Rva00614820::*member)(); } call;
+ 	call.symbol = &__identifier("??1?$hashtable@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@@2@@_STL@@QAE@XZ");
+ 	(this->*call.member)();
+ } char m_00[0x14]; };
 class Rva006129E0 { public: ~Rva006129E0(); char m_00[0x14]; };
-class Rva006152A0 { public: ~Rva006152A0(); char m_00[0xc]; };
+class Rva006152A0 { public:
+ __forceinline ~Rva006152A0()
+ {
+ 	union { void (*symbol)(); void (Rva006152A0::*member)(); } call;
+ 	call.symbol = &__identifier("?destroy@Rva006152A0Vector@@QAEXXZ");
+ 	(this->*call.member)();
+ } char m_00[0xc]; };
 
 class LwmRef
 {

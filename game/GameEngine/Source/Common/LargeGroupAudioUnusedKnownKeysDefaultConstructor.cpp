@@ -5,6 +5,11 @@
 // the class identity and member layout. Retail clears the base override link
 // and flag, installs the derived vtable, then constructs the key map at +0x0C.
 
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_00094910@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GLargeGroupAudioUnusedKnownKeys@@UAEPAXI@Z")() throw(...);
+
 class LargeGroupAudioKeyMap
 {
 public:
@@ -26,7 +31,8 @@ public:
 
 	~LargeGroupAudioUnusedKnownKeysBase(void);
 
-	virtual void bfmeSlot0(void);
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( override0, LargeGroupAudioUnusedKnownKeysBase, "??_GGen_dtor_00094910@@UAEPAXI@Z" )
 
 private:
 	LargeGroupAudioUnusedKnownKeysBase *m_nextOverride;
@@ -38,7 +44,7 @@ class LargeGroupAudioUnusedKnownKeys : public LargeGroupAudioUnusedKnownKeysBase
 public:
 	LargeGroupAudioUnusedKnownKeys(void);
 
-	virtual void bfmeSlot0(void);
+	BFME_TABLE_SLOT( override0, LargeGroupAudioUnusedKnownKeysBase, "??_GLargeGroupAudioUnusedKnownKeys@@UAEPAXI@Z" )
 
 private:
 	LargeGroupAudioKeyMap m_bfmeKeys;

@@ -28,8 +28,10 @@ struct XferErrorStorage { char *text; int tag; };
 #define THROW_XFER_EXCEPTION(args) do { XferErrorStorage xferErrorStorage; \
 	((XferException *)&xferErrorStorage)->XferException::XferException args; \
 	_CxxThrowException(&xferErrorStorage, &g_guardTargetTypeThrowInfo); } while (0)
-extern "C" void __cdecl gen00344750(Xfer *xfer, void *target);
-extern "C" void __cdecl gen000d7010(Xfer *xfer, void *target);
+extern "C" void __cdecl __identifier("?xferListAsciiStringObjectID@@YAPAVXfer@@PAV1@PAV?$list@U?$pair@VAsciiString@@H@_STL@@V?$allocator@U?$pair@VAsciiString@@H@_STL@@@2@@_STL@@@Z")(Xfer *xfer, void *target);
+#define gen00344750 __identifier("?xferListAsciiStringObjectID@@YAPAVXfer@@PAV1@PAV?$list@U?$pair@VAsciiString@@H@_STL@@V?$allocator@U?$pair@VAsciiString@@H@_STL@@@2@@_STL@@@Z")
+extern "C" void __cdecl __identifier("?Rva000D7010XferScienceVector@@YAPAVXfer@@PAV1@PAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@@Z")(Xfer *xfer, void *target);
+#define gen000d7010 __identifier("?Rva000D7010XferScienceVector@@YAPAVXfer@@PAV1@PAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@@Z")
 
 extern "C" Xfer &__cdecl xferRva00347BB0(Xfer &xfer, int (&targets)[32])
 {

@@ -1178,7 +1178,15 @@ public:
 
 typedef _STL::map<Rva005A7CF0FourStringRecord,Rva005AA450Value,Rva005AA450Less> Rva005AA450NativeSounds;
 void b_005a9f90(); // Existing symbols.csv body binding for Gen_setmd_005a9f90.
-struct Gen_t_005a8640_m40cd { int a[10]; ~Gen_t_005a8640_m40cd(); };
+extern "C" void __identifier("??1Open2Dtor5A7D90@@QAE@XZ")() throw(...);
+
+struct Gen_t_005a8640_m40cd { int a[10];
+ __forceinline ~Gen_t_005a8640_m40cd()
+ {
+ 	union { void (*symbol)(); void (Gen_t_005a8640_m40cd::*member)(); } call;
+ 	call.symbol = &__identifier("??1Open2Dtor5A7D90@@QAE@XZ");
+ 	(this->*call.member)();
+ } };
 typedef _STL::_Rb_tree<Gen_t_005a8640_m40cd,Gen_t_005a8640_m40cd,_STL::_Identity<Gen_t_005a8640_m40cd>,_STL::less<Gen_t_005a8640_m40cd>,_STL::allocator<Gen_t_005a8640_m40cd> > Rva005A8640Tree;
 
 // The existing insertion identity spells a four-string key as AsciiString.

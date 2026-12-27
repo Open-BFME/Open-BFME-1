@@ -1912,10 +1912,19 @@ struct BfmeObjectDifficultyFields
 	Bool m_isReceivingDifficultyBonus;		///< retail this+0x348
 };
 
+extern "C" void __identifier("?hasUpgradeMask@Object@@QBE_NI@Z")() throw(...);
+extern "C" void __identifier("?friend_applyDifficultyBonusesForObject@Player@@QAEXPAVObject@@_N@Z")() throw(...);
+extern "C" void __identifier("?makeDirty@PartitionData@@QAEXXZ")() throw(...);
+
 class BfmeDifficultyBonusPlayer
 {
 public:
-	void friend_applyDifficultyBonusesForObject( Object *object, Bool receive );	///< retail ILT 0x0002278c
+	__forceinline void friend_applyDifficultyBonusesForObject(Object *object, Bool receive)
+	{
+		union { void (*symbol)(); void (BfmeDifficultyBonusPlayer::*member)(Object *, Bool); } call;
+		call.symbol = &__identifier("?friend_applyDifficultyBonusesForObject@Player@@QAEXPAVObject@@_N@Z");
+		(this->*call.member)(object, receive);
+	}	///< retail ILT 0x0002278c
 };
 
 //-------------------------------------------------------------------------------------------------
@@ -3587,7 +3596,12 @@ struct BfmeUpgradeTemplateMask
 class BfmeUpgradeMaskTester
 {
 public:
-	Bool hasUpgradeMask( UnsignedInt mask ) const;	///< retail 0x001c59c0
+	__forceinline Bool hasUpgradeMask(UnsignedInt mask) const
+	{
+		union { void (*symbol)(); Bool (BfmeUpgradeMaskTester::*member)(UnsignedInt) const; } call;
+		call.symbol = &__identifier("?hasUpgradeMask@Object@@QBE_NI@Z");
+		return (this->*call.member)(mask);
+	}	///< retail 0x001c59c0
 };
 
 //-------------------------------------------------------------------------------------------------
@@ -4004,7 +4018,12 @@ void Object::unshroud()
 class BfmeDirtyablePartitionData
 {
 public:
-	void makeDirty();				///< retail 0x008f7b30
+	__forceinline void makeDirty()
+	{
+		union { void (*symbol)(); void (BfmeDirtyablePartitionData::*member)(); } call;
+		call.symbol = &__identifier("?makeDirty@PartitionData@@QAEXXZ");
+		(this->*call.member)();
+	}				///< retail 0x008f7b30
 };
 
 // BFME keeps the looking ranges past where the reference class puts them: the

@@ -32,6 +32,11 @@ typedef bool Bool;
 #include "subsystem_interface.h"
 #include "snapshot.h"
 
+extern "C" void __identifier("?noop@Rva0043AAE0Noop@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??1?$_List_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")() throw(...);
+extern "C" void __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_0044a980_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0044a980_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0044a980_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
+
 // Array element entry points remain opaque where the ledger has no real identity.
 // Retail constructor/destructor pointer pairs (RVA, reached via ILT):
 // MoveHint0043AAD0: 0000602D / 0004454E -> 0043AAD0 / 0043AAE0
@@ -47,23 +52,43 @@ typedef bool Bool;
 // The cleanup table corroborates each array's start, stride and count.
 struct MoveHint0043AAD0 {
     MoveHint0043AAD0();
-    ~MoveHint0043AAD0();
+    __forceinline ~MoveHint0043AAD0()
+    {
+    	union { void (*symbol)(); void (MoveHint0043AAD0::*member)(); } call;
+    	call.symbol = &__identifier("?noop@Rva0043AAE0Noop@@QAEXXZ");
+    	(this->*call.member)();
+    }
     unsigned int field_00, field_04, field_08, field_0c;
     bool field_10;
 };
 struct Message0043DBA0 {
     Message0043DBA0();
-    ~Message0043DBA0();
+    __forceinline ~Message0043DBA0()
+    {
+    	union { void (*symbol)(); void (Message0043DBA0::*member)(); } call;
+    	call.symbol = &__identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ");
+    	(this->*call.member)();
+    }
     unsigned int text, displayString, timestamp, color;
 };
 struct Map0044B780 {
     Map0044B780();
-    ~Map0044B780();
+    __forceinline ~Map0044B780()
+    {
+    	union { void (*symbol)(); void (Map0044B780::*member)(); } call;
+    	call.symbol = &__identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_0044a980_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0044a980_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0044a980_p4pod@@@_STL@@@2@@_STL@@QAE@XZ");
+    	(this->*call.member)();
+    }
     unsigned int storage[3];
 };
 struct List00442C90 {
     List00442C90();
-    ~List00442C90();
+    __forceinline ~List00442C90()
+    {
+    	union { void (*symbol)(); void (List00442C90::*member)(); } call;
+    	call.symbol = &__identifier("??1?$_List_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ");
+    	(this->*call.member)();
+    }
     void *head;
 };
 class RadiusDecalTemplate {

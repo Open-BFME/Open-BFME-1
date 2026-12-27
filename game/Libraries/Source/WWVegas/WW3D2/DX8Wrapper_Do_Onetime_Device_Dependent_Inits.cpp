@@ -10,14 +10,14 @@
 // the default global render states.  Address-derived names where identity is
 // not recovered.
 
-enum TextureFilterMode
-{
-	TEXTURE_FILTER_BILINEAR = 0
-};
-
 class TextureFilterClass
 {
 public:
+	enum TextureFilterMode
+	{
+		TEXTURE_FILTER_BILINEAR = 0
+	};
+
 	static void _Init_Filters( TextureFilterMode mode );
 };
 
@@ -44,13 +44,15 @@ public:
 	static void Init( void );
 };
 
+enum WW3DFormat;
+
 class DX8Wrapper
 {
 public:
 	static void Do_Onetime_Device_Dependent_Inits( void );
 
 protected:
-	static void Rva00906E70ComputeCaps( void *device );
+	static void Compute_Caps( WW3DFormat display_format );
 	static void Set_Default_Global_Render_States( void );
 };
 
@@ -64,14 +66,14 @@ static __forceinline void Rva0091DA30Init()
     reinterpret_cast<Function>(&__identifier("?bfmeResetDynXZ@@YAXXZ"))();
 }
 
-extern "C" void *__identifier("?DisplayFormat@DX8Wrapper@@1W4_D3DFORMAT@@A");
-extern "C" TextureFilterMode __identifier("?TextureFilter@WW3D@@0HA");
+extern "C" WW3DFormat __identifier("?DisplayFormat@DX8Wrapper@@1W4_D3DFORMAT@@A");
+extern "C" TextureFilterClass::TextureFilterMode __identifier("?TextureFilter@WW3D@@0HA");
 extern DX8MeshRendererClass *TheDX8MeshRenderer;
 
 // ?Do_Onetime_Device_Dependent_Inits@DX8Wrapper@@SAXXZ
 void DX8Wrapper::Do_Onetime_Device_Dependent_Inits( void )
 {
-	Rva00906E70ComputeCaps( __identifier("?DisplayFormat@DX8Wrapper@@1W4_D3DFORMAT@@A") );
+	Compute_Caps( __identifier("?DisplayFormat@DX8Wrapper@@1W4_D3DFORMAT@@A") );
 	TextureFilterClass::_Init_Filters( __identifier("?TextureFilter@WW3D@@0HA") );
 	TheDX8MeshRenderer = new DX8MeshRendererClass;
 	TheDX8MeshRenderer->Init();

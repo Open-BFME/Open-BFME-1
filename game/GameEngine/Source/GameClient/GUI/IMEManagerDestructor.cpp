@@ -10,7 +10,28 @@
 #include "unicode_string.h"
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/bfme_table_slot.h"
 
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?dup_0048cd30@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva0048CD40NoOp@@YAXXZ")() throw(...);
+extern "C" void __identifier("?setWindow@Rva0048D2D0Input@@QAEXPAVGameWindow@@@Z")() throw(...);
+extern "C" void __identifier("?decrementAndNotify@Rva0048CDD0CounterNotify@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?incrementAndNotify@Rva0048CDD0CounterNotify@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?test@Rva0048CDD0CounterNotify@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?isMatch@Rva0048CDD0CounterNotify@@QBE_NH@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_0048ce60@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?get@Rva0048CEF0ByteField@@QBEEXZ")() throw(...);
+extern "C" void __identifier("?bfmeGoVGI@BfmeThingVGI@@QAEXPAVBfmeWideVGI@@@Z")() throw(...);
+extern "C" void __identifier("?get@Rva0048CF00DwordField@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0048d050@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?get@Rva0048D170DwordField@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?bfmeAtYJ@Gen_0048DE20@@QAEPAVAsciiString@@H@Z")() throw(...);
+extern "C" void __identifier("?get@Rva0048D180DwordField@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?get@Rva0048D190DwordField@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0048d1a0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?serviceIMEMessage@IMEManager@@UAE_NPAXIHH@Z")() throw(...);
+extern "C" void __identifier("?get@Rva0048CDC0DwordField@@QBEHXZ")() throw(...);
 
 // Keep the array form visible so MSVC emits the retail operator delete[]
 // target (0x00881EF0), rather than folding this array cleanup onto scalar
@@ -53,15 +74,16 @@ extern "C"
 class SubsystemInterface
 {
 public:
+	BFME_TABLE_BASE
 	virtual ~SubsystemInterface();
 	virtual void init() = 0;
 	virtual Bool loadIniFilesFromLegend();
-	virtual void slot03();
+	virtual void postProcessLoad();
 	virtual void reset() = 0;
 	virtual void update() = 0;
-	virtual Bool slot06( Int arg );
-	virtual void slot07();
-	virtual void slot08( Int arg );
+	BFME_TABLE_SLOT( slot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	virtual void unidentifiedSlot07();
+	virtual void unidentifiedSlot08( Int arg );
 
 	void *m_name;
 };
@@ -70,20 +92,50 @@ class IMEManagerInterface : public SubsystemInterface
 {
 public:
 	virtual ~IMEManagerInterface() {}
-	virtual void attach( GameWindow *window ) = 0;
+	virtual void attach() = 0;
 	virtual void detatch() = 0;
 	virtual void enable() = 0;
 	virtual void disable() = 0;
-	virtual Bool isEnabled() = 0;
-	virtual Bool isAttachedTo( GameWindow *window ) = 0;
-	virtual GameWindow *getWindow() = 0;
-	virtual Bool isComposing() = 0;
+	virtual void isEnabled() = 0;
+	virtual void isAttachedTo() = 0;
+	virtual void getWindow() = 0;
+	virtual void isComposing() = 0;
+	virtual void getCompositionString() = 0;
+	virtual void getCompositionCursorPosition() = 0;
+	virtual void getIndexBase() = 0;
+	virtual void getCandidateCount() = 0;
+	virtual void getCandidate() = 0;
+	virtual void getSelectedCandidateIndex() = 0;
+	virtual void getCandidatePageSize() = 0;
+	virtual void getCandidatePageStart() = 0;
+	virtual void serviceIMEMessage() = 0;
+	virtual void result() = 0;
 };
 
 class IMEManager : public IMEManagerInterface
 {
 public:
 	virtual ~IMEManager();
+	virtual void init();
+	BFME_TABLE_SLOT( reset, SubsystemInterface, "?dup_0048cd30@@YAXXZ" )
+	BFME_TABLE_SLOT( update, SubsystemInterface, "?Rva0048CD40NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( attach, SubsystemInterface, "?setWindow@Rva0048D2D0Input@@QAEXPAVGameWindow@@@Z" )
+	BFME_TABLE_SLOT( enable, SubsystemInterface, "?decrementAndNotify@Rva0048CDD0CounterNotify@@QAEXXZ" )
+	BFME_TABLE_SLOT( disable, SubsystemInterface, "?incrementAndNotify@Rva0048CDD0CounterNotify@@QAEXXZ" )
+	BFME_TABLE_SLOT( isEnabled, SubsystemInterface, "?test@Rva0048CDD0CounterNotify@@QBEHXZ" )
+	BFME_TABLE_SLOT( isAttachedTo, SubsystemInterface, "?isMatch@Rva0048CDD0CounterNotify@@QBE_NH@Z" )
+	BFME_TABLE_SLOT( getWindow, SubsystemInterface, "?m@Gen_0048ce60@@QAEHXZ" )
+	BFME_TABLE_SLOT( isComposing, SubsystemInterface, "?get@Rva0048CEF0ByteField@@QBEEXZ" )
+	BFME_TABLE_SLOT( getCompositionString, SubsystemInterface, "?bfmeGoVGI@BfmeThingVGI@@QAEXPAVBfmeWideVGI@@@Z" )
+	BFME_TABLE_SLOT( getCompositionCursorPosition, SubsystemInterface, "?get@Rva0048CF00DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( getIndexBase, SubsystemInterface, "?m@Gen_0048d050@@QAEHXZ" )
+	BFME_TABLE_SLOT( getCandidateCount, SubsystemInterface, "?get@Rva0048D170DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( getCandidate, SubsystemInterface, "?bfmeAtYJ@Gen_0048DE20@@QAEPAVAsciiString@@H@Z" )
+	BFME_TABLE_SLOT( getSelectedCandidateIndex, SubsystemInterface, "?get@Rva0048D180DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( getCandidatePageSize, SubsystemInterface, "?get@Rva0048D190DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( getCandidatePageStart, SubsystemInterface, "?m@Gen_0048d1a0@@QAEHXZ" )
+	BFME_TABLE_SLOT( serviceIMEMessage, SubsystemInterface, "?serviceIMEMessage@IMEManager@@UAE_NPAXIHH@Z" )
+	BFME_TABLE_SLOT( result, SubsystemInterface, "?get@Rva0048CDC0DwordField@@QBEHXZ" )
 	virtual void detatch();
 
 private:

@@ -1,8 +1,29 @@
 // cl: /Igame/Libraries/Source/WWVegas/WW3D2 /DNDEBUG /DWIN32 /D_WINDOWS /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /DNDEBUG /MD /EHsc
 #include "dx8wrapper.h"
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
 
-
-
+extern "C" void __identifier("?init@W3DMouse@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?forward@Rva005A4410VCall@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?update@Mouse@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?draw@W3DMouse@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?rva005A5650LoadMouseIni@@YAXXZ")() throw(...);
+extern "C" void __identifier("?initCursorResources@Win32Mouse@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?createStreamMessages@Mouse@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?setPosition@DirectInputMouse@@UAEXHH@Z")() throw(...);
+extern "C" void __identifier("?copy@Rva005A4660@@QBEXPAI0@Z")() throw(...);
+extern "C" void __identifier("?Rva006BC200Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva006BC210Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?setMouseLimits@Mouse@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva005A5600Ret8@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva005A5610Ret16@@QAEXHHHH@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva005A5620Ret4@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?getRedrawMode@Mouse@@UAE?AW4RedrawMode@1@XZ")() throw(...);
+extern "C" void __identifier("?bfmeGoCDD@BfmeThingCDD@@QAEXPAX0@Z")() throw(...);
+extern "C" void __identifier("?bfmePushGD@BfmeRingGD@@QAEDPAXH@Z")() throw(...);
 
 class D3DSurfaceInterface
 {
@@ -34,6 +55,7 @@ private:
 class Mouse
 {
 public:
+	BFME_TABLE_BASE
 	enum RedrawMode
 	{
 		RM_WINDOWS,
@@ -47,20 +69,30 @@ public:
 		NONE
 	};
 	virtual ~Mouse();
-	virtual void slot01();
-	virtual void slot02();
-	virtual void slot03();
-	virtual void slot04();
-	virtual void slot05();
-	virtual void slot06();
-	virtual void slot07();
-	virtual void slot08();
-	virtual void slot09();
-	virtual void slot0A();
-	virtual void slot0B();
-	virtual void slot0C();
-	virtual void slot0D();
-	virtual void setCursor(int cursor);
+	virtual void mouse1() = 0;
+	virtual void mouse2() = 0;
+	virtual void mouse3() = 0;
+	virtual void mouse4() = 0;
+	virtual void mouse5() = 0;
+	virtual void mouse6() = 0;
+	virtual void mouse7() = 0;
+	virtual void mouse8() = 0;
+	virtual void mouse9() = 0;
+	virtual void mouse10() = 0;
+	virtual void mouse11() = 0;
+	virtual void mouse12() = 0;
+	virtual void mouse13() = 0;
+	virtual void setCursor(MouseCursor cursor) = 0;
+	virtual void mouse15() = 0;
+	virtual void mouse16() = 0;
+	virtual void mouse17() = 0;
+	virtual void mouse18() = 0;
+	virtual void mouse19() = 0;
+	virtual void mouse20() = 0;
+	virtual void setRedrawMode(RedrawMode mode) = 0;
+	virtual void mouse22() = 0;
+	virtual void mouse23() = 0;
+	virtual void mouse24() = 0;
 };
 
 class Win32Mouse : public Mouse
@@ -68,6 +100,7 @@ class Win32Mouse : public Mouse
 public:
 	Win32Mouse();
 	virtual ~Win32Mouse();
+	virtual void setCursor(Mouse::MouseCursor cursor);
 
 protected:
 	unsigned char m_unmodelled[0x5E24];
@@ -92,12 +125,33 @@ public:
 	~MouseThreadHandle();
 };
 
+extern "C" void __identifier("?Execute@ThreadClass@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Is_Running@ThreadClass@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?bfmeGoCHA@BfmeThingCHA@@QAEXPAVBfmeRefCHA@@@Z")() throw(...);
+extern "C" void __identifier("?release@Rva0010B990@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?Stop@ThreadClass@@QAEXXZ")() throw(...);
+
 class MouseThreadClass
 {
 public:
-	void Stop();
-	bool Is_Running();
-	void Execute();
+	__forceinline void Stop()
+	{
+		union { void (*symbol)(); void (MouseThreadClass::*member)(); } call;
+		call.symbol = &__identifier("?Stop@ThreadClass@@QAEXXZ");
+		(this->*call.member)();
+	}
+	__forceinline bool Is_Running()
+	{
+		union { void (*symbol)(); bool (MouseThreadClass::*member)(); } call;
+		call.symbol = &__identifier("?Is_Running@ThreadClass@@QAE_NXZ");
+		return (this->*call.member)();
+	}
+	__forceinline void Execute()
+	{
+		union { void (*symbol)(); void (MouseThreadClass::*member)(); } call;
+		call.symbol = &__identifier("?Execute@ThreadClass@@UAEXXZ");
+		(this->*call.member)();
+	}
 	virtual void Thread_Function();
 	// Retail g_rva012F9808Object is 0x012F9808 and m_handle is at 0x012F9858.
 	// The virtual pointer occupies the first four bytes, so the opaque body
@@ -122,8 +176,18 @@ private:
 class MouseThreadGuardOwner
 {
 public:
-	void prepareStop();
-	void assign(MouseThreadRunGuard *guard);
+	__forceinline void prepareStop()
+	{
+		union { void (*symbol)(); void (MouseThreadGuardOwner::*member)(); } call;
+		call.symbol = &__identifier("?release@Rva0010B990@@QAEXXZ");
+		(this->*call.member)();
+	}
+	__forceinline void assign(MouseThreadRunGuard *guard)
+	{
+		union { void (*symbol)(); void (MouseThreadGuardOwner::*member)(MouseThreadRunGuard *); } call;
+		call.symbol = &__identifier("?bfmeGoCHA@BfmeThingCHA@@QAEXPAVBfmeRefCHA@@@Z");
+		(this->*call.member)(guard);
+	}
 };
 
 class W3DMouseDrawInterface
@@ -144,6 +208,29 @@ class W3DMouse : public Win32Mouse
 public:
 	W3DMouse();
 	virtual ~W3DMouse();
+	BFME_TABLE_SLOT( mouse1, Mouse, "?init@W3DMouse@@UAEXXZ" )
+	BFME_TABLE_SLOT( mouse2, Mouse, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( mouse3, Mouse, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( mouse4, Mouse, "?forward@Rva005A4410VCall@@QAEXXZ" )
+	BFME_TABLE_SLOT( mouse5, Mouse, "?update@Mouse@@UAEXXZ" )
+	BFME_TABLE_SLOT( mouse6, Mouse, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( mouse7, Mouse, "?draw@W3DMouse@@UAEXXZ" )
+	BFME_TABLE_SLOT( mouse8, Mouse, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
+	BFME_TABLE_SLOT( mouse9, Mouse, "?rva005A5650LoadMouseIni@@YAXXZ" )
+	BFME_TABLE_SLOT( mouse10, Mouse, "?initCursorResources@Win32Mouse@@UAEXXZ" )
+	BFME_TABLE_SLOT( mouse11, Mouse, "?createStreamMessages@Mouse@@UAEXXZ" )
+	BFME_TABLE_SLOT( mouse12, Mouse, "?setPosition@DirectInputMouse@@UAEXHH@Z" )
+	BFME_TABLE_SLOT( mouse13, Mouse, "?copy@Rva005A4660@@QBEXPAI0@Z" )
+	virtual void setCursor(Mouse::MouseCursor cursor);
+	BFME_TABLE_SLOT( mouse15, Mouse, "?Rva006BC200Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( mouse16, Mouse, "?Rva006BC210Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( mouse17, Mouse, "?setMouseLimits@Mouse@@UAEXXZ" )
+	BFME_TABLE_SLOT( mouse18, Mouse, "?invoke@Rva005A5600Ret8@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( mouse19, Mouse, "?invoke@Rva005A5610Ret16@@QAEXHHHH@Z" )
+	BFME_TABLE_SLOT( mouse20, Mouse, "?invoke@Rva005A5620Ret4@@QAEXH@Z" )
+	BFME_TABLE_SLOT( mouse22, Mouse, "?getRedrawMode@Mouse@@UAE?AW4RedrawMode@1@XZ" )
+	BFME_TABLE_SLOT( mouse23, Mouse, "?bfmeGoCDD@BfmeThingCDD@@QAEXPAX0@Z" )
+	BFME_TABLE_SLOT( mouse24, Mouse, "?bfmePushGD@BfmeRingGD@@QAEDPAXH@Z" )
 	virtual void setRedrawMode(Mouse::RedrawMode mode);
 
 private:
@@ -264,7 +351,7 @@ W3DMouse::~W3DMouse()
 	if (device)
 	{
 		device->m_vtable->ShowCursor(device, 0);
-		Win32Mouse::setCursor(2);
+		Win32Mouse::setCursor((Mouse::MouseCursor)2);
 	}
 
 	freeD3DAssets();
@@ -293,7 +380,7 @@ void MouseThreadClass::Thread_Function()
 void W3DMouse::setRedrawMode(Mouse::RedrawMode mode)
 {
 	int oldCursor = *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(this) + 0x4DA8);
-	setCursor(0);
+	setCursor(Mouse::NONE);
 	*reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(this) + 0x10E0) = mode;
 
 	switch (mode)
@@ -360,6 +447,6 @@ resetFrames:
 	m_currentD3DFrame = 0;
 	m_currentFrames = 0;
 restoreCursor:
-	setCursor(0);
-	setCursor(oldCursor);
+	setCursor(Mouse::NONE);
+	setCursor((Mouse::MouseCursor)oldCursor);
 }

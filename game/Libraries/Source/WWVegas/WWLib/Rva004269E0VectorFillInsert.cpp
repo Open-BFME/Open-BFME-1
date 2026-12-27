@@ -9,6 +9,8 @@
 #include <vector>
 
 extern "C" void __identifier("??0?$_Rb_tree@HU?$pair@$$CBHUGen_t_00424f50_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00424f50_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00424f50_p4pod@@@_STL@@@2@@_STL@@QAE@ABV01@@Z")() throw(...);
+extern "C" void __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_004247c0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004247c0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004247c0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
+
 class Rva00426C00Tree
 {
 public:
@@ -19,7 +21,12 @@ public:
 		(this->*call.member)(a1);
 	}
 	Rva00426C00Tree &operator=(const Rva00426C00Tree &);
-	~Rva00426C00Tree();
+	__forceinline ~Rva00426C00Tree()
+	{
+		union { void (*symbol)(); void (Rva00426C00Tree::*member)(); } call;
+		call.symbol = &__identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_004247c0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004247c0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004247c0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 
 private:
 	char m_raw[12];

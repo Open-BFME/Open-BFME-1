@@ -10,6 +10,13 @@
 #include <string.h>
 #include "Common/AsciiString.h"
 #include "Common/UnicodeString.h"
+#include "../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_00361b00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GLivingWorldPlayerArmy@@QAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva00360A10Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00362bd0@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?xfer@LivingWorldPlayerArmy@@UAEXPAVXfer@@@Z")() throw(...);
 
 class LivingWorldArmy
 {
@@ -20,12 +27,13 @@ public:
 class BfmeOwnVUM
 {
 public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( army0, BfmeOwnVUM, "??_GGen_dtor_00361b00@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( army1, BfmeOwnVUM, "??_GLivingWorldPlayerArmy@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT( army2, BfmeOwnVUM, "?Rva00360A10Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( army3, BfmeOwnVUM, "?m@Gen_00362bd0@@QAEIXZ" )
+	BFME_TABLE_SLOT( army4, BfmeOwnVUM, "?xfer@LivingWorldPlayerArmy@@UAEXPAVXfer@@@Z" )
 	BfmeOwnVUM( const BfmeOwnVUM &other );
-	virtual void bfmeSlot0VUM();
-	virtual void bfmeSlot1VUM();
-	virtual void bfmeSlot2VUM();
-	virtual void bfmeSlot3VUM();
-	virtual void bfmeSlot4VUM();
 
 private:
 	struct SixWords

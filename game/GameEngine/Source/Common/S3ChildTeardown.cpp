@@ -64,10 +64,17 @@ private:
 	char m_bfmePad[0x18];
 };
 
+extern "C" void __identifier("?bfmeGoVB@BfmeThingVBW@@QAEXXZ")() throw(...);
+
 class BfmeDropObjectB
 {
 public:
-	~BfmeDropObjectB(void);
+	__forceinline ~BfmeDropObjectB(void)
+	{
+		union { void (*symbol)(); void (BfmeDropObjectB::*member)(); } call;
+		call.symbol = &__identifier("?bfmeGoVB@BfmeThingVBW@@QAEXXZ");
+		(this->*call.member)();
+	}
 
 	void operator delete(void *p, unsigned int bytes) { TheBfmeFree(p, bytes); }
 

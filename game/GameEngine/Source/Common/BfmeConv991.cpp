@@ -1,7 +1,17 @@
 // Open-BFME5 conversions.
 
-void bfmeStepA991(void);
-void bfmeStepB991(void);
+extern "C" void __identifier("?bfmeWalkGE@@YAXXZ")() throw(...);
+static __forceinline void bfmeStepA991(void)
+{
+	typedef void (__cdecl *Function)();
+	reinterpret_cast<Function>(&__identifier("?bfmeWalkGE@@YAXXZ"))();
+}
+extern "C" void __identifier("?bfmeGo1038F@@YAXXZ")() throw(...);
+static __forceinline void bfmeStepB991(void)
+{
+	typedef void (__cdecl *Function)();
+	reinterpret_cast<Function>(&__identifier("?bfmeGo1038F@@YAXXZ"))();
+}
 void bfmeFinish991(void);
 
 class BfmeA991

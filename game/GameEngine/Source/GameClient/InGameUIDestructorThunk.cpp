@@ -90,12 +90,41 @@ struct Rva0044AE70Dtor12F8
 };
 
 
+extern "C" void __identifier("?noop@Rva0043AAE0Noop@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??1?$_List_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")() throw(...);
+extern "C" void __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_0044a980_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0044a980_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0044a980_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
+
 // The five member arrays. Size is the whole contract: `_M` takes the element
 // size as an argument and retail pushes 4, 0x10, 0x14, 0x20 and 0x30.
-struct MoveHint0043AAD0 { ~MoveHint0043AAD0(); UnsignedInt field_00, field_04, field_08, field_0c; Bool field_10; };
-struct Message0043DBA0 { ~Message0043DBA0(); UnsignedInt text, displayString, timestamp, color; };
-struct Map0044B780 { ~Map0044B780(); UnsignedInt storage[3]; };
-struct List00442C90 { ~List00442C90(); void *head; };
+struct MoveHint0043AAD0 {
+ __forceinline ~MoveHint0043AAD0()
+ {
+ 	union { void (*symbol)(); void (MoveHint0043AAD0::*member)(); } call;
+ 	call.symbol = &__identifier("?noop@Rva0043AAE0Noop@@QAEXXZ");
+ 	(this->*call.member)();
+ } UnsignedInt field_00, field_04, field_08, field_0c; Bool field_10; };
+struct Message0043DBA0 {
+ __forceinline ~Message0043DBA0()
+ {
+ 	union { void (*symbol)(); void (Message0043DBA0::*member)(); } call;
+ 	call.symbol = &__identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ");
+ 	(this->*call.member)();
+ } UnsignedInt text, displayString, timestamp, color; };
+struct Map0044B780 {
+ __forceinline ~Map0044B780()
+ {
+ 	union { void (*symbol)(); void (Map0044B780::*member)(); } call;
+ 	call.symbol = &__identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_0044a980_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0044a980_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0044a980_p4pod@@@_STL@@@2@@_STL@@QAE@XZ");
+ 	(this->*call.member)();
+ } UnsignedInt storage[3]; };
+struct List00442C90 {
+ __forceinline ~List00442C90()
+ {
+ 	union { void (*symbol)(); void (List00442C90::*member)(); } call;
+ 	call.symbol = &__identifier("??1?$_List_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ");
+ 	(this->*call.member)();
+ } void *head; };
 class RadiusDecalTemplate { public: ~RadiusDecalTemplate(); UnsignedInt storage[12]; };
 
 // ------------------------------------------------------------------ bases

@@ -41,6 +41,62 @@
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GW3DTerrainVisual@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?loadPostProcess@W3DTerrainVisual@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?get_00730520@@YAPADXZ")() throw(...);
+extern "C" void __identifier("?xfer@W3DTerrainVisual@@MAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?setWaterTransform@W3DTerrainVisual@@UAEXPBVMatrix3D@@@Z")() throw(...);
+extern "C" void __identifier("?loadRva00731190@W3DTerrainVisual@@UAE_NVAsciiString@@PAVChunkInputStream@@@Z")() throw(...);
+extern "C" void __identifier("?call@Gen_007309b0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?getTerrainColorAt@W3DTerrainVisual@@UAEXMMPAURGBColor@@@Z")() throw(...);
+extern "C" void __identifier("?getTerrainTile@W3DTerrainVisual@@UAEPAVTerrainType@@MM@Z")() throw(...);
+extern "C" void __identifier("?intersectTerrain@W3DTerrainVisual@@UAE_NPAUCoord3D@@00@Z")() throw(...);
+extern "C" void __identifier("?enableWaterGrid@W3DTerrainVisual@@UAEX_N@Z")() throw(...);
+extern "C" void __identifier("?setWaterGridHeightClamps@W3DTerrainVisual@@UAEXPBVWaterHandle@@MM@Z")() throw(...);
+extern "C" void __identifier("?setWaterAttenuationFactors@W3DTerrainVisual@@UAEXPBVWaterHandle@@MMMM@Z")() throw(...);
+extern "C" void __identifier("?setWaterTransform@W3DTerrainVisual@@UAEXPBVWaterHandle@@MMMM@Z")() throw(...);
+extern "C" void __identifier("?getWaterTransform@W3DTerrainVisual@@UAEXPBVWaterHandle@@PAVMatrix3D@@@Z")() throw(...);
+extern "C" void __identifier("?setWaterGridResolution@W3DTerrainVisual@@UAEXPBVWaterHandle@@MMM@Z")() throw(...);
+extern "C" void __identifier("?getWaterGridResolution@W3DTerrainVisual@@UAEXPBVWaterHandle@@PAM11@Z")() throw(...);
+extern "C" void __identifier("?changeWaterHeight@W3DTerrainVisual@@UAEXMMM@Z")() throw(...);
+extern "C" void __identifier("?addWaterVelocity@W3DTerrainVisual@@UAEXMMMM@Z")() throw(...);
+extern "C" void __identifier("?Rva00730FE0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?removeAllBibs@W3DTerrainVisual@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?addFactionBib@W3DTerrainVisual@@UAEXPAVObject@@_NM@Z")() throw(...);
+extern "C" void __identifier("?removeFactionBib@W3DTerrainVisual@@UAEXPAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?addFactionBibDrawable@W3DTerrainVisual@@UAEXPAVDrawable@@_NM@Z")() throw(...);
+extern "C" void __identifier("?removeFactionBibDrawable@W3DTerrainVisual@@UAEXPAVDrawable@@@Z")() throw(...);
+extern "C" void __identifier("?run@Rva00730CF0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?run@Rva00730D10@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?forward@Rva00730D30Owner@@QAEXPBUCoord3D@@MPAX@Z")() throw(...);
+extern "C" void __identifier("?forward@Rva00730D50Owner@@QAEXPBUCoord3D@@ABVGeometryInfo@@M@Z")() throw(...);
+extern "C" void __identifier("?forward@Rva00730D70Owner@@QAEXPBUCoord3D@@ABVGeometryInfo@@M@Z")() throw(...);
+extern "C" void __identifier("?addProp@W3DTerrainVisual@@UAEXPBVThingTemplate@@PBUCoord3D@@MM@Z")() throw(...);
+extern "C" void __identifier("?bfmeFwdUB@BfmeOwnUB@@QAEXPAXVBfmeVecUB@@0000000@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_00730E00@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?forward@Gen_00730e20@@QAEXURva006CB1E0Value@@M@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_00730E60@@QAEHPAX0@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoELGb@BfmeThingELGb@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?bfmeFwdUC@W3DTerrainVisual@@QAEXPAXVCoord3D@@0000000@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_00730F50@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_00730EB0@@QAE_NPAX0@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_00730ED0@@QAE_NPAX0@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_00730EF0@@QAE_NPAX0@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_00730F10@@QAE_NPAX@Z")() throw(...);
+extern "C" void __identifier("?call@Gen_00730f30@@QAE_NH@Z")() throw(...);
+extern "C" void __identifier("?go@Rva00730C70@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeSetBK@BfmeForwarderBK@@QAEXABVAsciiStringBK@@H0@Z")() throw(...);
+extern "C" void __identifier("?handle@Rva00731040@@W3AEXXZ")() throw(...);
+extern "C" void __identifier("?init@Rva00730590@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@W3DTerrainVisual@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGoQE@BfmeThingQE@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/W3DWater.h
 class WaterRenderObjClass
@@ -131,14 +187,79 @@ public:
 
 #undef BFME_VIRTUAL_SLOT
 
-class W3DTerrainVisualSnapshot { public: virtual void crc(); virtual void xfer(); };
-class W3DTerrainVisualSubsystem { public: virtual void init(); virtual void reset(); };
+class W3DTerrainVisualSnapshot
+{
+public:
+	BFME_TABLE_BASE
+	virtual void snapshot0() = 0;
+	virtual void snapshot1() = 0;
+	virtual void snapshot2() = 0;
+	virtual void snapshot3() = 0;
+};
+
+class W3DTerrainVisualSubsystem
+{
+public:
+	BFME_TABLE_BASE
+	virtual void subsystem0() = 0;
+	virtual void subsystem1() = 0;
+	virtual void subsystem2() = 0;
+	virtual void subsystem3() = 0;
+	virtual void subsystem4() = 0;
+	virtual void subsystem5() = 0;
+	virtual void subsystem6() = 0;
+	virtual void subsystem7() = 0;
+	virtual void subsystem8() = 0;
+};
 
 class W3DTerrainVisualBase : public W3DTerrainVisualSnapshot, public W3DTerrainVisualSubsystem
 {
 public:
 	W3DTerrainVisualBase();
-	virtual void load();
+	virtual void terrain4() = 0;
+	virtual void terrain5() = 0;
+	virtual void terrain6() = 0;
+	virtual void terrain7() = 0;
+	virtual void terrain8() = 0;
+	virtual void terrain9() = 0;
+	virtual void terrain10() = 0;
+	virtual void terrain11() = 0;
+	virtual void terrain12() = 0;
+	virtual void terrain13() = 0;
+	virtual void terrain14() = 0;
+	virtual void terrain15() = 0;
+	virtual void terrain16() = 0;
+	virtual void terrain17() = 0;
+	virtual void terrain18() = 0;
+	virtual void terrain19() = 0;
+	virtual Bool getWaterGridHeight(float worldX, float worldY, float *height) = 0;
+	virtual void terrain21() = 0;
+	virtual void terrain22() = 0;
+	virtual void terrain23() = 0;
+	virtual void terrain24() = 0;
+	virtual void terrain25() = 0;
+	virtual void terrain26() = 0;
+	virtual void terrain27() = 0;
+	virtual void terrain28() = 0;
+	virtual void terrain29() = 0;
+	virtual void terrain30() = 0;
+	virtual void terrain31() = 0;
+	virtual void terrain32() = 0;
+	virtual void terrain33() = 0;
+	virtual void terrain34() = 0;
+	virtual void terrain35() = 0;
+	virtual void terrain36() = 0;
+	virtual void terrain37() = 0;
+	virtual void terrain38() = 0;
+	virtual void terrain39() = 0;
+	virtual void terrain40() = 0;
+	virtual void terrain41() = 0;
+	virtual void terrain42() = 0;
+	virtual void terrain43() = 0;
+	virtual void terrain44() = 0;
+	virtual void terrain45() = 0;
+	virtual void setRawMapHeight(const ICoord2D *gridPos, int height) = 0;
+	virtual void terrain47() = 0;
 private:
 	char m_baseFields[8];
 };
@@ -148,7 +269,61 @@ class W3DTerrainVisual : public W3DTerrainVisualBase
 {
 public:
 	W3DTerrainVisual();
-	virtual void getTerrainColorAt();
+	BFME_TABLE_SLOT( snapshot0, W3DTerrainVisualSnapshot, "??_GW3DTerrainVisual@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( snapshot1, W3DTerrainVisualSnapshot, "?loadPostProcess@W3DTerrainVisual@@MAEXXZ" )
+	BFME_TABLE_SLOT( snapshot2, W3DTerrainVisualSnapshot, "?get_00730520@@YAPADXZ" )
+	BFME_TABLE_SLOT( snapshot3, W3DTerrainVisualSnapshot, "?xfer@W3DTerrainVisual@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( terrain4, W3DTerrainVisualSnapshot, "?setWaterTransform@W3DTerrainVisual@@UAEXPBVMatrix3D@@@Z" )
+	BFME_TABLE_SLOT( terrain5, W3DTerrainVisualSnapshot, "?loadRva00731190@W3DTerrainVisual@@UAE_NVAsciiString@@PAVChunkInputStream@@@Z" )
+	BFME_TABLE_SLOT( terrain6, W3DTerrainVisualSnapshot, "?call@Gen_007309b0@@QAEHXZ" )
+	BFME_TABLE_SLOT( terrain7, W3DTerrainVisualSnapshot, "?getTerrainColorAt@W3DTerrainVisual@@UAEXMMPAURGBColor@@@Z" )
+	BFME_TABLE_SLOT( terrain8, W3DTerrainVisualSnapshot, "?getTerrainTile@W3DTerrainVisual@@UAEPAVTerrainType@@MM@Z" )
+	BFME_TABLE_SLOT( terrain9, W3DTerrainVisualSnapshot, "?intersectTerrain@W3DTerrainVisual@@UAE_NPAUCoord3D@@00@Z" )
+	BFME_TABLE_SLOT( terrain10, W3DTerrainVisualSnapshot, "?enableWaterGrid@W3DTerrainVisual@@UAEX_N@Z" )
+	BFME_TABLE_SLOT( terrain11, W3DTerrainVisualSnapshot, "?setWaterGridHeightClamps@W3DTerrainVisual@@UAEXPBVWaterHandle@@MM@Z" )
+	BFME_TABLE_SLOT( terrain12, W3DTerrainVisualSnapshot, "?setWaterAttenuationFactors@W3DTerrainVisual@@UAEXPBVWaterHandle@@MMMM@Z" )
+	BFME_TABLE_SLOT( terrain13, W3DTerrainVisualSnapshot, "?setWaterTransform@W3DTerrainVisual@@UAEXPBVMatrix3D@@@Z" )
+	BFME_TABLE_SLOT( terrain14, W3DTerrainVisualSnapshot, "?setWaterTransform@W3DTerrainVisual@@UAEXPBVWaterHandle@@MMMM@Z" )
+	BFME_TABLE_SLOT( terrain15, W3DTerrainVisualSnapshot, "?getWaterTransform@W3DTerrainVisual@@UAEXPBVWaterHandle@@PAVMatrix3D@@@Z" )
+	BFME_TABLE_SLOT( terrain16, W3DTerrainVisualSnapshot, "?setWaterGridResolution@W3DTerrainVisual@@UAEXPBVWaterHandle@@MMM@Z" )
+	BFME_TABLE_SLOT( terrain17, W3DTerrainVisualSnapshot, "?getWaterGridResolution@W3DTerrainVisual@@UAEXPBVWaterHandle@@PAM11@Z" )
+	BFME_TABLE_SLOT( terrain18, W3DTerrainVisualSnapshot, "?changeWaterHeight@W3DTerrainVisual@@UAEXMMM@Z" )
+	BFME_TABLE_SLOT( terrain19, W3DTerrainVisualSnapshot, "?addWaterVelocity@W3DTerrainVisual@@UAEXMMMM@Z" )
+	BFME_TABLE_SLOT( terrain21, W3DTerrainVisualSnapshot, "?Rva00730FE0@@YAXXZ" )
+	BFME_TABLE_SLOT( terrain22, W3DTerrainVisualSnapshot, "?removeAllBibs@W3DTerrainVisual@@UAEXXZ" )
+	BFME_TABLE_SLOT( terrain23, W3DTerrainVisualSnapshot, "?addFactionBib@W3DTerrainVisual@@UAEXPAVObject@@_NM@Z" )
+	BFME_TABLE_SLOT( terrain24, W3DTerrainVisualSnapshot, "?removeFactionBib@W3DTerrainVisual@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( terrain25, W3DTerrainVisualSnapshot, "?addFactionBibDrawable@W3DTerrainVisual@@UAEXPAVDrawable@@_NM@Z" )
+	BFME_TABLE_SLOT( terrain26, W3DTerrainVisualSnapshot, "?removeFactionBibDrawable@W3DTerrainVisual@@UAEXPAVDrawable@@@Z" )
+	BFME_TABLE_SLOT( terrain27, W3DTerrainVisualSnapshot, "?run@Rva00730CF0@@QAEXXZ" )
+	BFME_TABLE_SLOT( terrain28, W3DTerrainVisualSnapshot, "?run@Rva00730D10@@QAEXXZ" )
+	BFME_TABLE_SLOT( terrain29, W3DTerrainVisualSnapshot, "?forward@Rva00730D30Owner@@QAEXPBUCoord3D@@MPAX@Z" )
+	BFME_TABLE_SLOT( terrain30, W3DTerrainVisualSnapshot, "?forward@Rva00730D50Owner@@QAEXPBUCoord3D@@ABVGeometryInfo@@M@Z" )
+	BFME_TABLE_SLOT( terrain31, W3DTerrainVisualSnapshot, "?forward@Rva00730D70Owner@@QAEXPBUCoord3D@@ABVGeometryInfo@@M@Z" )
+	BFME_TABLE_SLOT( terrain32, W3DTerrainVisualSnapshot, "?addProp@W3DTerrainVisual@@UAEXPBVThingTemplate@@PBUCoord3D@@MM@Z" )
+	BFME_TABLE_SLOT( terrain33, W3DTerrainVisualSnapshot, "?bfmeFwdUB@BfmeOwnUB@@QAEXPAXVBfmeVecUB@@0000000@Z" )
+	BFME_TABLE_SLOT( terrain34, W3DTerrainVisualSnapshot, "?bfmeForward@Gen_00730E00@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( terrain35, W3DTerrainVisualSnapshot, "?forward@Gen_00730e20@@QAEXURva006CB1E0Value@@M@Z" )
+	BFME_TABLE_SLOT( terrain36, W3DTerrainVisualSnapshot, "?bfmeForward@Gen_00730E60@@QAEHPAX0@Z" )
+	BFME_TABLE_SLOT( terrain37, W3DTerrainVisualSnapshot, "?bfmeGoELGb@BfmeThingELGb@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( terrain38, W3DTerrainVisualSnapshot, "?bfmeFwdUC@W3DTerrainVisual@@QAEXPAXVCoord3D@@0000000@Z" )
+	BFME_TABLE_SLOT( terrain39, W3DTerrainVisualSnapshot, "?bfmeForward@Gen_00730F50@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( terrain40, W3DTerrainVisualSnapshot, "?bfmeForward@Gen_00730EB0@@QAE_NPAX0@Z" )
+	BFME_TABLE_SLOT( terrain41, W3DTerrainVisualSnapshot, "?bfmeForward@Gen_00730ED0@@QAE_NPAX0@Z" )
+	BFME_TABLE_SLOT( terrain42, W3DTerrainVisualSnapshot, "?bfmeForward@Gen_00730EF0@@QAE_NPAX0@Z" )
+	BFME_TABLE_SLOT( terrain43, W3DTerrainVisualSnapshot, "?bfmeForward@Gen_00730F10@@QAE_NPAX@Z" )
+	BFME_TABLE_SLOT( terrain44, W3DTerrainVisualSnapshot, "?call@Gen_00730f30@@QAE_NH@Z" )
+	BFME_TABLE_SLOT( terrain45, W3DTerrainVisualSnapshot, "?go@Rva00730C70@@QAEXXZ" )
+	BFME_TABLE_SLOT( terrain47, W3DTerrainVisualSnapshot, "?bfmeSetBK@BfmeForwarderBK@@QAEXABVAsciiStringBK@@H0@Z" )
+	BFME_TABLE_SLOT( subsystem0, W3DTerrainVisualSubsystem, "?handle@Rva00731040@@W3AEXXZ" )
+	BFME_TABLE_SLOT( subsystem1, W3DTerrainVisualSubsystem, "?init@Rva00730590@@UAEXXZ" )
+	BFME_TABLE_SLOT( subsystem2, W3DTerrainVisualSubsystem, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( subsystem3, W3DTerrainVisualSubsystem, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( subsystem4, W3DTerrainVisualSubsystem, "?reset@W3DTerrainVisual@@UAEXXZ" )
+	BFME_TABLE_SLOT( subsystem5, W3DTerrainVisualSubsystem, "?bfmeGoQE@BfmeThingQE@@QAEXXZ" )
+	BFME_TABLE_SLOT( subsystem6, W3DTerrainVisualSubsystem, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( subsystem7, W3DTerrainVisualSubsystem, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( subsystem8, W3DTerrainVisualSubsystem, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 	virtual Bool getWaterGridHeight(float worldX, float worldY, float *height);
 	virtual void setRawMapHeight(const ICoord2D *gridPos, int height);
 

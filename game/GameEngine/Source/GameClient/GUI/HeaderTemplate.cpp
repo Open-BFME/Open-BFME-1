@@ -127,11 +127,18 @@ enum HeaderTemplateINILoadType
 	HEADER_TEMPLATE_INI_LOAD_OVERWRITE = 1
 };
 
+extern "C" void __identifier("??1INI@@QAE@XZ")() throw(...);
+
 class HeaderTemplateINI
 {
 public:
 	HeaderTemplateINI( void );
-	~HeaderTemplateINI( void );
+	__forceinline ~HeaderTemplateINI(void)
+	{
+		union { void (*symbol)(); void (HeaderTemplateINI::*member)(); } call;
+		call.symbol = &__identifier("??1INI@@QAE@XZ");
+		(this->*call.member)();
+	}
 	void load( HeaderTemplateString filename,
 		HeaderTemplateINILoadType loadType, Xfer *xfer );
 

@@ -17,6 +17,10 @@ typedef bool Bool;
 #include "subsystem_interface.h"
 #include <hash_map>
 #include <vector>
+#include "../../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("?set@Rva005824A0@@QAEXI@Z")() throw(...);
+
 struct Gen_p12cd { int a[3]; Gen_p12cd(); Gen_p12cd(const Gen_p12cd&); ~Gen_p12cd(); };
 class Gen003A0410 { public: Gen003A0410(); ~Gen003A0410(); unsigned value; };
 struct Rva005849A0Entry12 { unsigned words[3]; ~Rva005849A0Entry12(); };
@@ -27,7 +31,7 @@ public: FunctorWrapperHead():m_refCount(0) {} virtual ~FunctorWrapperHead(); int
 };
 class Rva00582470FunctorSingleWrapper:public FunctorWrapperHead {
  BannerUI *owner; unsigned index;
-public: Rva00582470FunctorSingleWrapper(BannerUI *p,unsigned i):owner(p),index(i) {} virtual ~Rva00582470FunctorSingleWrapper(); virtual void invoke();
+public: BFME_TABLE_BASE Rva00582470FunctorSingleWrapper(BannerUI *p,unsigned i):owner(p),index(i) {} virtual ~Rva00582470FunctorSingleWrapper(); BFME_TABLE_SLOT( functor1, Rva00582470FunctorSingleWrapper, "?set@Rva005824A0@@QAEXI@Z" )
 };
 class Rva0050F8B0FunctorHolder {
 public:

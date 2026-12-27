@@ -23,6 +23,14 @@
 
 template<class T> struct StringData { int ref_count; unsigned short length, capacity; T text[1]; };
 #include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+#include "../../../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("?update@Gen_0051BB80@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?init@AptLoadScreen@@UAEXPAVGameInfo@@@Z")() throw(...);
+extern "C" void __identifier("?clear@Rva0051B4C0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGo1072A@BfmeQ1072@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("?returnTrue@Rva00490460VirtualBool@@UAE_NXZ")() throw(...);
+
 class UnicodeString : private StringBase<unsigned short> {
 public:
 	UnicodeString() {}
@@ -201,11 +209,18 @@ protected:
 	bool m_bfme000C;
 };
 
+extern "C" void __identifier("??1BfmeOwnerYJ@@QAE@XZ")() throw(...);
+
 class AptMapPreview
 {
 public:
 	AptMapPreview();
-	~AptMapPreview();
+	__forceinline ~AptMapPreview()
+	{
+		union { void (*symbol)(); void (AptMapPreview::*member)(); } call;
+		call.symbol = &__identifier("??1BfmeOwnerYJ@@QAE@XZ");
+		(this->*call.member)();
+	}
 	void initGadgets();
 	void bfmeReset();
 
@@ -222,40 +237,17 @@ public:
 	void bfmeProvide(int index, char *output, bool setting);
 };
 
-extern "C" void __identifier("?init@AptLoadScreen@@UAEXPAVGameInfo@@@Z")() throw(...);
-extern "C" void __identifier("?clear@Rva0051B4C0@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?bfmeGo1072A@BfmeQ1072@@QAEXHH@Z")() throw(...);
-extern "C" void __identifier("?returnTrue@Rva00490460VirtualBool@@UAE_NXZ")() throw(...);
 class LoadScreen0051BF30 : public Gen_00490420
 {
 public:
 	LoadScreen0051BF30(unsigned int mode);
 	virtual ~LoadScreen0051BF30();
-	virtual void slot04()
-	{
-		union { void (*symbol)(); void (LoadScreen0051BF30::*member)(); } call;
-		call.symbol = &__identifier("?init@AptLoadScreen@@UAEXPAVGameInfo@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot08()
-	{
-		union { void (*symbol)(); void (LoadScreen0051BF30::*member)(); } call;
-		call.symbol = &__identifier("?clear@Rva0051B4C0@@QAEXXZ");
-		(this->*call.member)();
-	}
-	virtual void slot0C()
-	{
-		union { void (*symbol)(); void (LoadScreen0051BF30::*member)(); } call;
-		call.symbol = &__identifier("?bfmeGo1072A@BfmeQ1072@@QAEXHH@Z");
-		(this->*call.member)();
-	}
-	virtual void slot10()
-	{
-		union { void (*symbol)(); void (LoadScreen0051BF30::*member)(); } call;
-		call.symbol = &__identifier("?returnTrue@Rva00490460VirtualBool@@UAE_NXZ");
-		(this->*call.member)();
-	}
-	virtual void slot14();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( screen1, LoadScreen0051BF30, "?update@Gen_0051BB80@@UAEXH@Z" )
+	BFME_TABLE_SLOT( screen2, LoadScreen0051BF30, "?init@AptLoadScreen@@UAEXPAVGameInfo@@@Z" )
+	BFME_TABLE_SLOT( screen3, LoadScreen0051BF30, "?clear@Rva0051B4C0@@QAEXXZ" )
+	BFME_TABLE_SLOT( screen4, LoadScreen0051BF30, "?bfmeGo1072A@BfmeQ1072@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( screen5, LoadScreen0051BF30, "?returnTrue@Rva00490460VirtualBool@@UAE_NXZ" )
 
 	void Rva0051B560(void *argument, void *params, bool flag);
 	void Rva004442AB(void *argument, void *params, bool flag);

@@ -2,6 +2,11 @@
 // Open-BFME5 conversions.
 
 #include "ascii_string.h"
+#include "../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("?loadPostProcess@Script@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva00352C10Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?run@Rva00350EF0@@QAEXPAVGen00350EF0Arg@@@Z")() throw(...);
 
 class BfmeSinkVUQ
 {
@@ -12,14 +17,20 @@ public:
 class BfmeBaseVUQ
 {
 public:
-	~BfmeBaseVUQ() { }
-	virtual void bfmeSlot0VUQ();
+	BFME_TABLE_BASE
+	virtual ~BfmeBaseVUQ() { }
+	virtual void snapshot1() = 0;
+	virtual void snapshot2() = 0;
+	virtual void snapshot3() = 0;
 };
 
 class Script : public BfmeBaseVUQ
 {
 public:
 	virtual ~Script();
+	BFME_TABLE_SLOT( snapshot1, BfmeBaseVUQ, "?loadPostProcess@Script@@MAEXXZ" )
+	BFME_TABLE_SLOT( snapshot2, BfmeBaseVUQ, "?name@Rva00352C10Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( snapshot3, BfmeBaseVUQ, "?run@Rva00350EF0@@QAEXPAVGen00350EF0Arg@@@Z" )
 	AsciiString m_bfme04;
 	AsciiString m_bfme08;
 	AsciiString m_bfme0c;

@@ -36,13 +36,20 @@
 // IDENTITY IS NOT RECOVERED.  Every name is derived from an address; the callee
 // pins are address-derived and additive.
 
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
+
 // Four bytes wide, and the member offsets say so: the three members of
 // 0x003B8450 sit at +4, +8 and +0xC, and 0x003BA580's second subobject sits at
 // +8 behind one of these.  A string that releases a buffer holds a pointer.
 class Mem00887940
 {
 public:
-	void release();
+	__forceinline void release()
+	{
+		union { void (*symbol)(); void (Mem00887940::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
+		(this->*call.member)();
+	}
 	~Mem00887940();
 	char * m_buffer;
 };

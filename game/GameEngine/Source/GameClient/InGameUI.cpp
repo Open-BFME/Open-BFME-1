@@ -3929,6 +3929,8 @@ void InGameUI::militarySubtitle( const AsciiString& label, Int duration )
 	m_militarySubtitle->color = GameMakeColor(m_militaryCaptionColor.red, m_militaryCaptionColor.green, m_militaryCaptionColor.blue, m_militaryCaptionColor.alpha);
 }
 
+extern "C" void __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")() throw(...);
+
 // ------------------------------------------------------------------------------------------------
 // InGameUI::removeMilitarySubtitle
 // ------------------------------------------------------------------------------------------------
@@ -3943,7 +3945,12 @@ struct BfmeMilitarySubtitleRecord
 	// declared out of line on purpose: with the implicit destructor MSVC
 	// inlines UnicodeString's, where retail calls the record's own through a
 	// thunk that ICF has folded onto releaseBuffer
-	~BfmeMilitarySubtitleRecord();
+	__forceinline ~BfmeMilitarySubtitleRecord()
+	{
+		union { void (*symbol)(); void (BfmeMilitarySubtitleRecord::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ");
+		(this->*call.member)();
+	}
 
 	UnicodeString subtitle;					///< retail this+0x00
 	UnsignedInt index;						///< retail this+0x04

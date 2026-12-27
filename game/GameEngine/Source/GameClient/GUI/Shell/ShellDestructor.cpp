@@ -13,10 +13,13 @@ class SubsystemInterface
 public:
 	virtual ~SubsystemInterface();
 	virtual void init() = 0;
-	virtual bool loadIniFilesFromLegend();
+	virtual Bool loadIniFilesFromLegend();
+	virtual void postProcessLoad();
 	virtual void reset() = 0;
 	virtual void update() = 0;
-	virtual void draw() = 0;
+	virtual Bool rva00067940( Int arg );
+	virtual void unidentifiedSlot07();
+	virtual void unidentifiedSlot08( Int arg );
 
 protected:
 	AsciiString m_name;
@@ -88,10 +91,8 @@ class Shell : public SubsystemInterface
 public:
 	virtual ~Shell();
 	virtual void init();
-	virtual bool loadIniFilesFromLegend();
 	virtual void reset();
 	virtual void update();
-	virtual void draw();
 
 	void popImmediate();
 

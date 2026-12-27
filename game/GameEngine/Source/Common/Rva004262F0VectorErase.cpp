@@ -16,11 +16,18 @@
 
 #include <vector>
 
+extern "C" void __identifier("?invoke@Rva00425060@@QAEXXZ")() throw(...);
+
 struct Rva004262F0Elem
 {
 	char m_body[ 0x1C ];
 
-	~Rva004262F0Elem();
+	__forceinline ~Rva004262F0Elem()
+	{
+		union { void (*symbol)(); void (Rva004262F0Elem::*member)(); } call;
+		call.symbol = &__identifier("?invoke@Rva00425060@@QAEXXZ");
+		(this->*call.member)();
+	}
 	Rva004262F0Elem();
 	Rva004262F0Elem( const Rva004262F0Elem & );
 	Rva004262F0Elem &operator=( const Rva004262F0Elem & );

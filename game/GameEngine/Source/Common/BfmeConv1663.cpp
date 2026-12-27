@@ -1,5 +1,12 @@
 // Open-BFME5 conversions.
 
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GRva0042E2D0Deleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?translate@Rva005B5E50@@UAEHPBVRva005B5E50Message@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005b5560@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeSlot@Gen_005B53B0@@QAEPAXXZ")() throw(...);
+
 class BfmeElemVVD
 {
 public:
@@ -10,13 +17,18 @@ public:
 class BfmeBaseVVD
 {
 public:
+	BFME_TABLE_BASE
+	virtual void translator0() = 0;
+	BFME_TABLE_SLOT( translator1, BfmeBaseVVD, "??_GRva0042E2D0Deleting@@UAEPAXI@Z" )
 	~BfmeBaseVVD() { }
-	virtual void bfmeSlot0VVD();
 };
 
 class BfmeOwnVVD : public BfmeBaseVVD
 {
 public:
+	BFME_TABLE_SLOT( translator2, BfmeBaseVVD, "?bfmeSlot@Gen_005B53B0@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( translator0, BfmeBaseVVD, "?translate@Rva005B5E50@@UAEHPBVRva005B5E50Message@@@Z" )
+	BFME_TABLE_SLOT( translator1, BfmeBaseVVD, "??_GGen_dtor_005b5560@@UAEPAXI@Z" )
 	~BfmeOwnVVD();
 	char m_bfmePad04[0x44];
 	BfmeElemVVD m_bfme48[8];

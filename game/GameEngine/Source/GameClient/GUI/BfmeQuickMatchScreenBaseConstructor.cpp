@@ -13,12 +13,19 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
+extern "C" void __identifier("?set@?$StringBase@D@@QAEXABV1@@Z")() throw(...);
+
 class BfmeQuickMatchSlot
 {
 public:
 	BfmeQuickMatchSlot() { m_bfmePointer = 0; }
 	~BfmeQuickMatchSlot();
-	void set(const BfmeQuickMatchSlot &other);
+	__forceinline void set(const BfmeQuickMatchSlot &other)
+	{
+		union { void (*symbol)(); void (BfmeQuickMatchSlot::*member)(const BfmeQuickMatchSlot &); } call;
+		call.symbol = &__identifier("?set@?$StringBase@D@@QAEXABV1@@Z");
+		(this->*call.member)(other);
+	}
 
 private:
 	void *m_bfmePointer;

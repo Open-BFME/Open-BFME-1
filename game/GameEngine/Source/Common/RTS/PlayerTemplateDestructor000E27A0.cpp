@@ -25,10 +25,19 @@ struct Rva000E27A0ColorStorage
 	float blue;
 };
 
+extern "C" void __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_000d0310_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_000d0310_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000d0310_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1?$hashtable@U?$pair@$$CBHUGen_t_000d8250_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_000d8250_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000d8250_p12cd@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_000d0430_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_000d0430_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000d0430_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
+
 class Rva000D0310IntFourByteTree
 {
 public:
-	~Rva000D0310IntFourByteTree();
+	__forceinline ~Rva000D0310IntFourByteTree()
+	{
+		union { void (*symbol)(); void (Rva000D0310IntFourByteTree::*member)(); } call;
+		call.symbol = &__identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_000d0310_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_000d0310_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000d0310_p4pod@@@_STL@@@2@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 	char m_data[0x0c];
 };
 typedef Rva000D0310IntFourByteTree Rva000E27A0Object060;
@@ -36,7 +45,12 @@ typedef Rva000D0310IntFourByteTree Rva000E27A0Object060;
 class Rva000D8250AsciiStringFourByteHash
 {
 public:
-	~Rva000D8250AsciiStringFourByteHash();
+	__forceinline ~Rva000D8250AsciiStringFourByteHash()
+	{
+		union { void (*symbol)(); void (Rva000D8250AsciiStringFourByteHash::*member)(); } call;
+		call.symbol = &__identifier("??1?$hashtable@U?$pair@$$CBHUGen_t_000d8250_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_000d8250_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000d8250_p12cd@@@_STL@@@2@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 	char m_data[0x14];
 };
 typedef Rva000D8250AsciiStringFourByteHash Rva000E27A0Object06C;
@@ -44,7 +58,12 @@ typedef Rva000D8250AsciiStringFourByteHash Rva000E27A0Object06C;
 class Rva000D0430IntFourByteTree
 {
 public:
-	~Rva000D0430IntFourByteTree();
+	__forceinline ~Rva000D0430IntFourByteTree()
+	{
+		union { void (*symbol)(); void (Rva000D0430IntFourByteTree::*member)(); } call;
+		call.symbol = &__identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_000d0430_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_000d0430_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000d0430_p4pod@@@_STL@@@2@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 	char m_data[0x0c];
 };
 typedef Rva000D0430IntFourByteTree Rva000E27A0Object080;

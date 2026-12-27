@@ -30,10 +30,17 @@ struct Rva002E32A0IdOwner
 	int m_id;
 };
 
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
+
 class Rva002E32A0AsciiString
 {
 public:
-	~Rva002E32A0AsciiString();
+	__forceinline ~Rva002E32A0AsciiString()
+	{
+		union { void (*symbol)(); void (Rva002E32A0AsciiString::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
+		(this->*call.member)();
+	}
 
 	const char *str() const
 	{

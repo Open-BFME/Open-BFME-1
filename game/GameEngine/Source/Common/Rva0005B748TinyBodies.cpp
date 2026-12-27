@@ -28,12 +28,19 @@ private:
 	char m_padding[0x20];
 };
 
+extern "C" void __identifier("?invoke@Rva001C4230@@QAEXXZ")() throw(...);
+
 struct Gen_t_001d2940_p16cd
 {
 	int a[4];
 	Gen_t_001d2940_p16cd();
 	Gen_t_001d2940_p16cd(const Gen_t_001d2940_p16cd &);
-	~Gen_t_001d2940_p16cd();
+	__forceinline ~Gen_t_001d2940_p16cd()
+	{
+		union { void (*symbol)(); void (Gen_t_001d2940_p16cd::*member)(); } call;
+		call.symbol = &__identifier("?invoke@Rva001C4230@@QAEXXZ");
+		(this->*call.member)();
+	}
 	Gen_t_001d2940_p16cd &operator=(const Gen_t_001d2940_p16cd &);
 };
 

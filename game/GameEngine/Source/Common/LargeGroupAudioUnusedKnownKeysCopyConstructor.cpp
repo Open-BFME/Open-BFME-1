@@ -13,6 +13,11 @@
 // The unwind slot is written once, for the base, just before the member's
 // constructor -- the only call here that can throw once something is standing.
 
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_00094910@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GLargeGroupAudioUnusedKnownKeys@@UAEPAXI@Z")() throw(...);
+
 class LargeGroupAudioKeyMap
 {
 public:
@@ -30,7 +35,8 @@ public:
 			const LargeGroupAudioUnusedKnownKeysBase &other); // ILT 0x0001DE26
 	~LargeGroupAudioUnusedKnownKeysBase();
 
-	virtual void bfmeSlot0(void);
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( override0, LargeGroupAudioUnusedKnownKeysBase, "??_GGen_dtor_00094910@@UAEPAXI@Z" )
 
 private:
 	char m_bfmePad[0x0C - 0x04];
@@ -41,7 +47,7 @@ class LargeGroupAudioUnusedKnownKeys : public LargeGroupAudioUnusedKnownKeysBase
 public:
 	LargeGroupAudioUnusedKnownKeys(const LargeGroupAudioUnusedKnownKeys &other);
 
-	virtual void bfmeSlot0(void);
+	BFME_TABLE_SLOT( override0, LargeGroupAudioUnusedKnownKeysBase, "??_GLargeGroupAudioUnusedKnownKeys@@UAEPAXI@Z" )
 
 private:
 	LargeGroupAudioKeyMap m_bfmeKeys;			// +0x0C
