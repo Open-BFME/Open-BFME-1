@@ -40,6 +40,15 @@ inline __declspec(noinline) Real bfmeUnitAngle(const Coord3D *a, const Coord3D *
 	return result;
 }
 
+// Keep the same coordinate copy as PathAppendNodeCopy.cpp.
+static __forceinline Coord3D &copyCoordinates(Coord3D &destination, const Coord3D &source)
+{
+	destination.x = source.x;
+	destination.y = source.y;
+	destination.z = source.z;
+	return destination;
+}
+
 class PathNode
 {
 public:
@@ -48,13 +57,13 @@ public:
 		m_next = 0;
 		m_prev = 0;
 		m_nextOpti = 0;
-		m_pos.x = pos->x; m_pos.y = pos->y; m_pos.z = pos->z;
+		copyCoordinates(m_pos, *pos);
 		m_layer = layer;
 		m_canOptimize = false;
 		m_waypointID = 0x7FFFFFFF;
 	}
 	const Coord3D *getPosition() const { return &m_pos; }
-	void setPosition(const Coord3D *pos) { m_pos = *pos; }
+	void setNextOptimized(PathNode *node);
 	PathfindLayerEnum getLayer() const { return m_layer; }
 
 	PathNode *m_next;							// +0x00
@@ -90,10 +99,11 @@ inline __declspec(noinline) void Path::appendNode(const Coord3D *pos, PathfindLa
 	if (tail)
 	{
 		tail->m_next = node;
-		node->m_prev = tail;
+		if (node)
+			node->m_prev = tail;
 	}
 	if (m_isOptimized && m_pathTail)
-		m_pathTail->m_nextOpti = node;
+		m_pathTail->setNextOptimized(node);
 	m_pathTail = node;
 	if (m_path == 0)
 		m_path = node;
@@ -189,7 +199,7 @@ void Path::bfmeFinishTurnArc(PathNode *prev, PathNode *cur, PathNode *next, Real
 			Vector3 t = center - v2;
 			pt.set(t.X, t.Y, curPos.z);
 			appendNode(&pt, cur->getLayer());
-			cur->setPosition(&pt);
+			cur->m_pos = pt;
 		}
 		else
 		{
@@ -207,7 +217,7 @@ void Path::bfmeFinishTurnArc(PathNode *prev, PathNode *cur, PathNode *next, Real
 			Vector3 t = center - v1;
 			pt.set(t.X, t.Y, curPos.z);
 			appendNode(&pt, cur->getLayer());
-			cur->setPosition(&pt);
+			cur->m_pos = pt;
 		}
 	}
 }

@@ -175,7 +175,6 @@ public:
     int getLayer() const { return (m_bits >> 6) & 0x3f; }
     Bool isObstaclePresent(int);
     Bool startPathfind(PathfindCell *);
-    void rva003F6F10();
     // ?rva003F6C30_LocalView@PathfindCell@@QAEXPAPAVPathfindCellInfo@@@Z absent-from-retail
     __forceinline void rva003F6C30(PathfindCellInfo **head)
     {
@@ -221,11 +220,9 @@ public:
         return rva003DF580(obj, cellX, cellY, layer, radius, centerInCell, &blocker, 1);
     }
     unsigned rva003DB900(PathfindCell *, PathfindCell *);
-    void rva003D6400(PathfindCell *);
-    void rva003D5FC0();
     PathfindCell *rva003D6490();
     void rva003DAE40(PathfindCell *, Object *);
-    int rva003E6EE0(PathfindCell *, PathfindCell *, const LocomotorSet &, Bool, Bool, int, const ICoord2D &, const Object *, int);
+    int examineNeighboringCellsRva003E6EE0(PathfindCell *, PathfindCell *, const LocomotorSet &, Bool, Bool, int, const ICoord2D &, const Object *, int);
     Path *buildActualPath(const Object *, int, const Coord3D *, PathfindCell *, Bool, Bool);
 
 protected:
@@ -245,6 +242,30 @@ private:
 public:
     int getIgnoreObstacleID() const { return m_ignoreObstacleID; }
 };
+
+// These retail methods use the Pathfinder and cell pointers directly.
+// The open list starts at +0x34, with its watermark at +0x834.
+// See the same receivers in PathfinderRva003E17A0.cpp.
+class BfmeThingBRE;
+class Gen_003D6400 { public: void bfmeCopyIndexed(BfmeThingBRE *destination); };
+class PathfindCellInfoPool { public: void reset(); };
+class Rva003F7380State { public: void finishReset(); };
+
+static __forceinline void addToOpenList(Pathfinder *pathfinder, PathfindCell *cell)
+{
+    reinterpret_cast<Gen_003D6400 *>(pathfinder)->bfmeCopyIndexed(reinterpret_cast<BfmeThingBRE *>(cell));
+}
+
+static __forceinline void cleanCellLists(Pathfinder *pathfinder)
+{
+    reinterpret_cast<PathfindCellInfoPool *>(pathfinder)->reset();
+}
+
+static __forceinline void releaseCellInfo(PathfindCell *cell)
+{
+    reinterpret_cast<Rva003F7380State *>(cell)->finishReset();
+}
+
 
 extern "C" __declspec(dllimport) double __cdecl floor( double );
 
@@ -458,10 +479,10 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
             TRACE("11");
             parentCell->startPathfind(goalCell);
             parentCell->m_info->m_totalCost = (UnsignedShort)rva003DB900(parentCell, goalCell);
-            rva003D6400(parentCell);
+            addToOpenList(this, parentCell);
             Path *path = buildActualPath(obj, locomotorSet.getValidSurfaces(), from, goalCell, centerInCell, false);
-            goalCell->rva003F6F10();
-            rva003D5FC0();
+            releaseCellInfo(goalCell);
+            cleanCellLists(this);
             if (Glo012F0239 && TheCRCParameterCheck)
                 bfmeRetailCritterDesyncLog(TheCRCParameterCheck, "CritterDesync:    Pathfinder::InternalFindPath() 12 return %s", path ? "VALID" : "NULL");
             return path;
@@ -486,8 +507,8 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
         union { void (*raw)(); Fn fn; } call = { j_0002f798 };
         if (!(this->*call.fn)(obj, zone1, zone2, 0))
         {
-            goalCell->rva003F6F10();
-            parentCell->rva003F6F10();
+            releaseCellInfo(goalCell);
+            releaseCellInfo(parentCell);
             TRACE("14 return NULL");
             return 0;
         }
@@ -495,8 +516,8 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
     if (!validMovementPosition(to, destinationLayer, locomotorSet.getValidSurfaces(), obj))
     {
         m_isTunneling = false;
-        goalCell->rva003F6F10();
-        parentCell->rva003F6F10();
+        releaseCellInfo(goalCell);
+        releaseCellInfo(parentCell);
         TRACE("15 return NULL");
         return 0;
     }
@@ -526,7 +547,7 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
     }
     parentCell->startPathfind(goalCell);
     parentCell->m_info->m_totalCost = (UnsignedShort)rva003DB900(parentCell, goalCell);
-    rva003D6400(parentCell);
+    addToOpenList(this, parentCell);
     int cellCount = 0;
     while ((parentCell = rva003D6490()) != 0)
     {
@@ -534,8 +555,8 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
         {
             m_isTunneling = false;
             Path *path = buildActualPath(obj, locomotorSet.getValidSurfaces(), from, goalCell, centerInCell, false);
-            parentCell->rva003F6F10();
-            rva003D5FC0();
+            releaseCellInfo(parentCell);
+            cleanCellLists(this);
             if (Glo012F0239 && TheCRCParameterCheck)
                 bfmeRetailCritterDesyncLog(TheCRCParameterCheck, "CritterDesync:    Pathfinder::InternalFindPath() 19 return %s", path ? "VALID" : "NULL");
             return path;
@@ -547,14 +568,12 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
             break;
         }
         rva003DAE40(parentCell, obj);
-        cellCount += rva003E6EE0(parentCell, goalCell, locomotorSet, isHuman, centerInCell, radius, startCellNdx, obj, 0);
+        cellCount += examineNeighboringCellsRva003E6EE0(parentCell, goalCell, locomotorSet, isHuman, centerInCell, radius, startCellNdx, obj, 0);
     }
     TRACE("21");
     m_isTunneling = false;
-    rva003D5FC0();
-    goalCell->rva003F6F10();
+    cleanCellLists(this);
+    releaseCellInfo(goalCell);
     TRACE("24 return NULL");
     return 0;
 }
-
-// Retail bodies of the names above, matched under another name.

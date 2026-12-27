@@ -260,12 +260,6 @@ public:
 	void bfmeClearAL( void );
 	void bfmeFillAL( void );
 };
-// The hierarchical path search at 0x003EEB90, under the name its callers use.
-class Rva003F0EC0Owner
-{
-public:
-	Int bfmeInnerEQC( Bool isHuman, UnsignedInt surfaces, void *obj, const void *from, const void *to, UnsignedInt blocked, Bool flag );
-};
 class PathfindCellInfoPool { public: void reset( void ); };
 class Pathfinder
 {
@@ -273,6 +267,8 @@ private:
 	virtual Path *findClosestPath( Object *obj, const LocomotorSet& locomotorSet, const Coord3D *from,
 		Coord3D *rawTo, Bool blocked, Real pathCostMultiplier, Bool moveAllies );
 public:
+	Path *rva003EEB90( Bool isHuman, Int locomotorSurface, Object *obj, const Coord3D *from,
+		const Coord3D *rawTo, Bool crusher, Bool closestOK );
 	Bool worldToCell( const Coord3D *pos, ICoord2D *cell );
 	PathfindCell *getCell( PathfindLayerEnum layer, Int x, Int y );
 	PathfindCell *getClippedCell( PathfindLayerEnum layer, const Coord3D *pos );
@@ -311,17 +307,11 @@ protected:
 public:
 	Bool Rva003DF250( Object *obj, Coord3D *pos );
 	void rva003DAE40( PathfindCell *cell, Object *obj );
-	Int rva003E6EE0( PathfindCell *parentCell, PathfindCell *goalCell,
+	Int examineNeighboringCellsRva003E6EE0( PathfindCell *parentCell, PathfindCell *goalCell,
 		const LocomotorSet& locomotorSet, Bool isHumanPlayer, Bool centerInCell, Int radius,
 		const ICoord2D &startCellNdx, const Object *obj, Int attackDistance );
 	Path *buildActualPath( const Object *obj, Int surfaces, const Coord3D *fromPos,
 		PathfindCell *goalCell, Bool center, Bool blocked );
-	PathfindCell *getCell( PathfindLayerEnum layer, const Coord3D *pos )
-	{
-		ICoord2D cell;
-		worldToCell( pos, &cell );
-		return getCell( layer, cell.x, cell.y );
-	}
 private:
 	unsigned char m_pad004[0x08 - 0x04];
 	Bool m_isMapReady;						// +0x008
@@ -491,7 +481,10 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 		}
 	}
 	worldToCell( from, &startCellNdx );
-	PathfindCell *parentCell = getCell( (PathfindLayerEnum)obj->getLayer(), &clipFrom );
+	PathfindLayerEnum startLayer = (PathfindLayerEnum)obj->getLayer();
+	ICoord2D clippedCell;
+	worldToCell( &clipFrom, &clippedCell );
+	PathfindCell *parentCell = getCell( startLayer, clippedCell.x, clippedCell.y );
 	if (parentCell == 0)
 		return 0;
 	Int limit = obj->getTemplate()->m_bfme444;
@@ -522,8 +515,8 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 	else
 	{
 		m_zoneManager.bfmeClearAL();
-		Path *hPat = (Path *)((Rva003F0EC0Owner *)this)->bfmeInnerEQC( isHuman, locomotorSet.getValidSurfaces(), obj,
-			from, &adjustTo, 0, true );
+		Path *hPat = rva003EEB90( isHuman, locomotorSet.getValidSurfaces(), obj,
+			from, &adjustTo, false, true );
 		if (hPat)
 		{
 			hPat->Path::~Path(); ::operator delete( hPat );
@@ -632,7 +625,7 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 		if (!foundGoal)
 		{
 			rva003DAE40( cell, obj );
-			count += rva003E6EE0( cell, goalCell, locomotorSet, isHuman, centerInCell,
+			count += examineNeighboringCellsRva003E6EE0( cell, goalCell, locomotorSet, isHuman, centerInCell,
 				radius, startCellNdx, obj, 0 );
 		}
 	}
