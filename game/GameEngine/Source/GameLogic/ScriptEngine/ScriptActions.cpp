@@ -593,7 +593,7 @@ public:
 		const AsciiString &screen, const void *table ) = 0;
 };
 
-extern unsigned char BfmeDefeatScreenTable[];
+#define BfmeDefeatScreenTable ((unsigned char *)&AsciiString::TheEmptyString)
 
 // The retail one-dword AsciiString, already spelled this way in ControlBar.cpp
 // and elsewhere: BFME releases out of line where the reference header inlines the

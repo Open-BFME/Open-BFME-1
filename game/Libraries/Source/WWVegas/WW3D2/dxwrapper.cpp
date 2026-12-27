@@ -289,7 +289,8 @@ enum { BFME_D3DSWAPEFFECT_FLIP = 2, D3DSWAPEFFECT_COPY = 3 };
 
 static BFME_PRESENT_PARAMETERS								_PresentParameters;
 static DynamicVectorClass<StringClass>					_RenderDeviceNameTable;
-static DynamicVectorClass<StringClass>					_RenderDeviceShortNameTable;
+extern "C" { DynamicVectorClass<StringClass> __identifier("?TheBfmeObject_00C71010@@3VGen_00C71010Target@@A"); }
+#define _RenderDeviceShortNameTable __identifier("?TheBfmeObject_00C71010@@3VGen_00C71010Target@@A")
 static DynamicVectorClass<RenderDeviceDescClass>	_RenderDeviceDescriptionTable;
 
 

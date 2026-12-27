@@ -137,7 +137,8 @@ public:
 };
 
 // 0x01336E50, the shared empty AsciiString
-extern const AsciiString Rva01336E50EmptyString;
+extern "C" const AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 class FoundationAIUpdate : public UpdateModule, public FoundationAIUpdateIface3
 {

@@ -27,7 +27,7 @@ public:
 	void clear();
 	void set(const AsciiString &other);
 
-	static const AsciiString TheEmptyString;
+	static AsciiString TheEmptyString;
 
 	char *m_data;
 };

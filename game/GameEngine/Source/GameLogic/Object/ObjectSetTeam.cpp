@@ -22,7 +22,7 @@ template <> inline void StringBase<char>::concat(const StringBase<char> &s)
     const char *data = s.m_data ? &s.m_data->data[0] : "";
     concat(data, len);
 }
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 class Team;
 class Player
 {

@@ -13,7 +13,8 @@ private:
 	void *m_data;
 };
 
-extern StringBase<char> g_Va01336E50;
+extern "C" StringBase<char> __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define g_Va01336E50 __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 class Rva006AEE00Tree
 {

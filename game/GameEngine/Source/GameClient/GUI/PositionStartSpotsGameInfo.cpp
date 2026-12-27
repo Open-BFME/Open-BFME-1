@@ -23,7 +23,7 @@ public:
 class AsciiString : private StringBase<char>
 {
 public:
-	static const AsciiString TheEmptyString;
+	static AsciiString TheEmptyString;
 
 	AsciiString( const AsciiString &that ) : StringBase<char>( that ) {}
 	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }

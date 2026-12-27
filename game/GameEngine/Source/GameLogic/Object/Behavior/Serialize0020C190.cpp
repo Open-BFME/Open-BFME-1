@@ -20,7 +20,7 @@ class BfmeSubAccept_00029DAC { public: void bfmeAccept(BfmeSeedTarget*); };
 class BfmeFind975D { public: void* bfmeFind975D(int); };
 class ThingFactory;
 extern ThingFactory* TheThingFactory;
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 Xfer* xferListInt(Xfer*,_STL::list<int>*);
 void bfmeHandOver_0000FFE2(BfmeSeedTarget*,void*);
 struct Template0020C190 { char pad00[0x20]; AsciiString name20; };

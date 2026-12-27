@@ -38,7 +38,7 @@ public:
 	AsciiString canonicalFlagName(AsciiString &name);
 };
 
-extern const AsciiString Rva01336E50EmptyAscii;
+#define Rva01336E50EmptyAscii AsciiString::TheEmptyString
 
 class Team;
 

@@ -17,7 +17,8 @@ typedef int Int;
 typedef unsigned int UnsignedInt;
 typedef bool Bool;
 
-extern AsciiString Rva01336E50EmptyString;
+extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 struct WaveInfo006B5A80
 {

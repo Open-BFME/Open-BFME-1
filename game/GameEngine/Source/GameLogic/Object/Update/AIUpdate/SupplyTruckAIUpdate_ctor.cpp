@@ -56,7 +56,8 @@ class ModuleData;
 class Object;
 class AsciiString;
 
-extern const AsciiString Rva01336E50Str;
+extern "C" const AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50Str __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameEngineAudio/AudioEventRTS.h
 class AudioEventRTS

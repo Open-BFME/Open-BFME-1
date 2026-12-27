@@ -50,7 +50,8 @@ public:
 	void *m_data;
 };
 
-extern Rva002E5FF0Str Rva01336E50Str;
+extern "C" Rva002E5FF0Str __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50Str __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 class BfmeSharedString
 {

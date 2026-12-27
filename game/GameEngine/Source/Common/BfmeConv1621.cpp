@@ -33,7 +33,8 @@ public:
 // spelling at that VA that game/ actually defines:
 // game/GameEngine/Source/Common/Bfme/Rva00C6DC10StaticInit.cpp, and
 // targets/game/reverse/dir32_addresses.csv records this exact name for it.
-extern AsciiString Rva01336E50EmptyString;
+extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 class BfmeOwnVTM
 {

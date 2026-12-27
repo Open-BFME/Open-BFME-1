@@ -80,7 +80,7 @@ enum {
   Rva004FD9B0JoinResult9 = 9
 };
 enum { PEER_ADD, PEER_UPDATE, PEER_REMOVE, PEER_CLEAR };
-extern const AsciiString Rva01336E50EmptyAscii;
+#define Rva01336E50EmptyAscii AsciiString::TheEmptyString
 // String prefix, 0x330 extent and payload fields follow the independently
 // matched PeerResponse copy/assignment bodies and aligned retail accesses.
 class PeerResponse {

@@ -60,10 +60,13 @@ class CameraClass;
 ** These buffers are used by the skin code for temporary storage of the deformed vertices and 
 ** vertex normals.  
 */
-static DynamicVectorClass<Vector3>	_TempVertexBuffer;
-static DynamicVectorClass<Vector3>	_TempNormalBuffer;
+extern "C" { DynamicVectorClass<Vector3> __identifier("?TheBfmeObject_00C71470@@3VGen_00C71470Target@@A"); }
+#define _TempVertexBuffer __identifier("?TheBfmeObject_00C71470@@3VGen_00C71470Target@@A")
+extern "C" { DynamicVectorClass<Vector3> __identifier("?TheBfmeObject_00C71460@@3VGen_00C71460Target@@A"); }
+#define _TempNormalBuffer __identifier("?TheBfmeObject_00C71460@@3VGen_00C71460Target@@A")
 static DynamicVectorClass<Vector4>	_TempTransformedVertexBuffer;
-static DynamicVectorClass<unsigned long> _TempClipFlagBuffer;
+extern "C" { DynamicVectorClass<unsigned long> __identifier("?TheBfmeObject_00C71490@@3VGen_00C71490Target@@A"); }
+#define _TempClipFlagBuffer __identifier("?TheBfmeObject_00C71490@@3VGen_00C71490Target@@A")
 
 
 /*

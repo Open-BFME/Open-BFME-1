@@ -108,7 +108,8 @@ public:
 // The allocator every AudioEventRTS shares at retail VA 0x01336E50 is the
 // empty AsciiString; dir32_addresses.csv records it as
 // ?Rva01336E50EmptyString@@3VAsciiString@@A, the tree's existing name for it.
-extern const AsciiString Rva01336E50EmptyString;
+extern "C" const AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 class AudioEventRTS
 {

@@ -15,7 +15,7 @@ class UnicodeString;
 class AsciiString : public StringBase<char> {
 public:
     // Exported as ?TheEmptyString@AsciiString@@2V1@B (0x00F36E50).
-    static const AsciiString TheEmptyString;
+    static AsciiString TheEmptyString;
 
     // Retail inlines the default ctor (the entry ctor at 0x009A1390 zeroes
     // m_data with a single store rather than calling out); ascii_string.cpp

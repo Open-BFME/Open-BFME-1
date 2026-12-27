@@ -44,7 +44,7 @@ extern const StaticNameKey TheKey_teamName;
 extern const StaticNameKey TheKey_teamOwner;
 extern const StaticNameKey TheKey_teamIsSingleton;
 
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 
 class Dict
 {

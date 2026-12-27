@@ -64,7 +64,8 @@ public:
 
 extern ImageCollection *TheMappedImageCollection;
 
-extern int g_bfmeDefaultBG;
+extern "C" int __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define g_bfmeDefaultBG __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AudioEventRTS.h
 class AudioEventRTS

@@ -109,7 +109,7 @@ private:
 
 // ?Rva01336E50EmptyString@@3VAsciiString@@B - the global the body pushes for
 // both AudioEventRTS constructions.
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 
 // Retail calls 0x0082E540 for the fixed 0x24/0x3C nodes below. Its
 // freelist/lock/refill body is the pooled __node_alloc<true,0>::_M_allocate;

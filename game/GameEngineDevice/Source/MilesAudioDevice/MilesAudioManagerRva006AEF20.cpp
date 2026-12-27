@@ -26,7 +26,7 @@ extern "C" __declspec(dllimport) void *__stdcall AIL_open_stream( void *driver, 
 extern "C" __declspec(dllimport) void __stdcall AIL_stream_ms_position( void *stream, Int *total, Int *current );
 extern "C" __declspec(dllimport) Int __stdcall AIL_stream_loop_count( void *stream );
 
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 
 struct XferVersion
 {

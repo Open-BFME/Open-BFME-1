@@ -47,7 +47,7 @@ typedef BitFlags<192> KindOfMaskType;
 
 // The shared narrow empty string, retail 0x01336E50
 // (??Rva01336E50EmptyString@@3VAsciiString@@B).
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 
 // CollideModuleData / BehaviorModuleData / ModuleData contribute the vptr and
 // the four bytes before m_kindof; the base's own virtuals are the seventeen

@@ -31,7 +31,7 @@ class BfmeAptScreenLanLobby;
 extern BfmeAptScreenLanLobby *g_rva012F4998LanLobby;
 class BfmeAptScreenOnlineShell;
 extern BfmeAptScreenOnlineShell *g_obj12F4ACC;
-extern const AsciiString Rva01336E50EmptyAscii;
+#define Rva01336E50EmptyAscii AsciiString::TheEmptyString
 // The same empty string, VA 0x01336E50.
 #pragma comment(linker, "/alternatename:?Rva01336E50EmptyAscii@@3VAsciiString@@B=?TheEmptyString@AsciiString@@2V1@A")
 void j_00016473();

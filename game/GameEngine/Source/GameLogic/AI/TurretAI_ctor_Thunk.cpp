@@ -43,7 +43,7 @@ public:
 	int compareNoCase(const AsciiString &other) const;
 	void clear();
 	bool isNotEmpty() const;
-	static const AsciiString TheEmptyString;
+	static AsciiString TheEmptyString;
 };
 
 #define __SNAPSHOT_H_

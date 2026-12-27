@@ -19,7 +19,7 @@ extern "C" int __cdecl memcmp( const void *, const void *, unsigned int );
 class AsciiString
 {
 public:
-	static const AsciiString TheEmptyString;
+	static AsciiString TheEmptyString;
 
 	AsciiString( const AsciiString &other )
 	{

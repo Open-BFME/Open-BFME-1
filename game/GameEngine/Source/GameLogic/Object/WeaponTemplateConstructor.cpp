@@ -60,7 +60,7 @@ private:
 	unsigned int m_handle;
 };
 
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 // 0x01336E50 is the object Rva00C6DC10StaticInit.cpp defines without const.
 #pragma comment(linker, "/alternatename:?Rva01336E50EmptyString@@3VAsciiString@@B=?Rva01336E50EmptyString@@3VAsciiString@@A")
 class AudioEventRTS

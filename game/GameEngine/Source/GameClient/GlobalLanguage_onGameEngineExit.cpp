@@ -75,7 +75,7 @@ public:
 
 	void format( AsciiString format, ... );
 
-	static const AsciiString TheEmptyString;
+	static AsciiString TheEmptyString;
 
 private:
 	StringBase<char> m_data;

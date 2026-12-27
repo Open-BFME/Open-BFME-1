@@ -2676,3 +2676,4 @@ _bfmeVft1028A,0x0111A174,va,12,.rdata,game/GameEngine/Source/Common/BfmeConv1028
 ?g_bfmeFlagAAV@@3EA,0x012B6BB0,va,1,.data,game/GameEngine/Source/Common/BfmeConv2123.cpp,matched,targets/game/reverse/identity_evidence/012f0238-undefined-storage-cells.md,claude-opus-5-6
 ?g_bfmeArgAAV@@3HA,0x012B6BB4,va,4,.data,game/GameEngine/Source/Common/BfmeConv2123.cpp,matched,targets/game/reverse/identity_evidence/012f0238-undefined-storage-cells.md,claude-opus-5-6
 ?mem_array@@3PAY0BE@KA,0x013563A0,va,160,.data,game/Libraries/Source/Benchmark/AllocateMemory.cpp,matched,targets/game/reverse/identity_evidence/012f0238-undefined-storage-cells.md,claude-opus-5-6
+?TheEmptyString@AsciiString@@2V1@A,0x01336E50,va,4,.data,game/GameEngine/Source/Common/Bfme/Rva00C6DC10StaticInit.cpp,matched,targets/game/reverse/identity_evidence/01336e50-ascii-empty-string.md,claude-opus-5-6

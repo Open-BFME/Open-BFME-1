@@ -47,7 +47,7 @@ public:
 		return m_data ? &m_data->data[0] : "";
 	}
 
-	static const AsciiString TheEmptyString;
+	static AsciiString TheEmptyString;
 	friend AsciiString GetBaseFileFromFile(AsciiString fname);
 	friend AsciiString GetExtensionFromFile(AsciiString fname);
 };

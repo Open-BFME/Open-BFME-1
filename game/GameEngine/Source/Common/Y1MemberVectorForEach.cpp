@@ -188,7 +188,8 @@ public:
 	void bfmeAccept(BfmeSeedTarget *target);
 };
 
-extern AsciiString TheBfmeCrateNameDefault;
+extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define TheBfmeCrateNameDefault __identifier("?TheEmptyString@AsciiString@@2V1@A")
 extern "C" unsigned char bfmeVftBTB[];
 
 class BfmeThingBaseBTB

@@ -23,9 +23,8 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(
 
 class AsciiString;
 
-extern const AsciiString Rva01336E50EmptyString;
-// 0x01336E50 is the object Rva00C6DC10StaticInit.cpp defines without const.
-#pragma comment(linker, "/alternatename:?Rva01336E50EmptyString@@3VAsciiString@@B=?Rva01336E50EmptyString@@3VAsciiString@@A")
+extern "C" const AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 class AudioEventRTS
 {

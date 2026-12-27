@@ -75,7 +75,7 @@ public:
 };
 class GameClient;
 extern GameClient *TheGameClient;
-extern unsigned char BfmeDefeatScreenTable[];
+#define BfmeDefeatScreenTable ((unsigned char *)&AsciiString::TheEmptyString)
 
 __declspec(noinline) void ScriptEngine::markMPLocalDefeatWindowShown()
 {

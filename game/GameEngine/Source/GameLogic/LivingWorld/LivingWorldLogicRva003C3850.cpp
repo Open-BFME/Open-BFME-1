@@ -323,7 +323,8 @@ extern class LivingWorldLogic *TheLivingWorldLogic;
 // GameClient/LivingWorld.cpp); g_bfmeStateDF was only a pin.
 extern Rva006092D0State *g_rva012F7048LivingWorld;
 #define g_bfmeStateDF ( *(Gen_00609320 **)&g_rva012F7048LivingWorld )
-extern const AsciiString Rva01336E50EmptyString;
+extern "C" const AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 #define Rva01336E50Empty Rva01336E50EmptyString
 
 typedef void (LivingWorldLogic::*ClearObjectiveVectors)();

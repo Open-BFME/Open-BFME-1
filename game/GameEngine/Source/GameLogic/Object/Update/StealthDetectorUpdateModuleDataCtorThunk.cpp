@@ -7,7 +7,8 @@
 
 // The interned empty AsciiString at retail 0x01336E50, defined by
 // game/GameEngine/Source/Common/Bfme/Rva00C6DC10StaticInit.cpp.
-extern AsciiString Rva01336E50EmptyString;
+extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AudioEventRTS.h
 class AudioEventRTS

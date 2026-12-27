@@ -33,7 +33,7 @@ public:
 	void setEmpty() { m_data.set("", 0); }
 	int compare(const AsciiString &str) const;
 	StringBase<char> m_data;
-	static const AsciiString TheEmptyString;
+	static AsciiString TheEmptyString;
 };
 
 static bool operator==(const AsciiString &left, const AsciiString &right)

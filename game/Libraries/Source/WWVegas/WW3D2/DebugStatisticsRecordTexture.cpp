@@ -215,7 +215,8 @@ static int lightmap_texture_count;
 static Debug_Statistics::RecordTextureMode record_texture_mode;
 static int procedural_texture_count;
 static RefCountPtr<TextureClass> latest_texture;
-static DynamicVectorClass<TextureStatisticsStruct> texture_statistics;
+extern "C" { DynamicVectorClass<TextureStatisticsStruct> __identifier("?TheBfmeObject_00C71310@@3VGen_00C71310Target@@A"); }
+#define texture_statistics __identifier("?TheBfmeObject_00C71310@@3VGen_00C71310Target@@A")
 
 static bool Find_Record_Texture(RefCountPtr<TextureClass> const &t)
 {

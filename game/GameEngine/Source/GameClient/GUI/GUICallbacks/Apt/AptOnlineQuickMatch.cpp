@@ -91,7 +91,7 @@ enum {
   Rva004FD9B0JoinResult9 = 9
 };
 enum { PEER_ADD, PEER_UPDATE, PEER_REMOVE, PEER_CLEAR };
-extern const AsciiString Rva01336E50EmptyAscii;
+#define Rva01336E50EmptyAscii AsciiString::TheEmptyString
 class PeerResponse {
 public:
   enum {

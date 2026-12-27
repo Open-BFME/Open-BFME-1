@@ -25,7 +25,8 @@ template<> inline void StringBase<char>::concat(const StringBase<char> &str)
  concat(text, length);
 }
 
-extern AsciiString Rva01336E50EmptyString; // retail 0x01336E50
+extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A"); // retail 0x01336E50
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 // upstream: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/LatchRestore.h
 template <typename T> class LatchRestore

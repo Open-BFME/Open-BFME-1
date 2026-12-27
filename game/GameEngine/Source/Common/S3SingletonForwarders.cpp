@@ -675,7 +675,8 @@ public:
 	void bfmeForward(void);					// retail 0x0000D828
 };
 
-extern Gen_00C70F00Target TheBfmeObject_00C70F00;		// 0x1336e50
+extern "C" Gen_00C70F00Target __identifier("?TheEmptyString@AsciiString@@2V1@A");		// 0x1336e50
+#define TheBfmeObject_00C70F00 __identifier("?TheEmptyString@AsciiString@@2V1@A")
 class Gen_00C70F10Target
 {
 public:
@@ -790,7 +791,7 @@ public:
 	void bfmeForward(void);					// retail 0x009DB7A0
 };
 
-extern Gen_00C71300Target TheBfmeObject_00C71300;		// 0x1346e74
+#define TheBfmeObject_00C71300 (*(Gen_00C71300Target *)&TheBfmeObject_009372E0)		// 0x1346e74
 class Gen_00C71310Target
 {
 public:
@@ -846,7 +847,8 @@ public:
 	void bfmeForward(void);					// retail 0x009DB7A0
 };
 
-extern Gen_00C71560Target TheBfmeObject_00C71560;		// 0x134edfc
+extern "C" Gen_00C71560Target __identifier("?ProcessorLog@CPUDetectClass@@0VStringClass@@A");		// 0x134edfc
+#define TheBfmeObject_00C71560 __identifier("?ProcessorLog@CPUDetectClass@@0VStringClass@@A")
 class Gen_00C71570Target
 {
 public:
@@ -860,7 +862,8 @@ public:
 	void bfmeForward(void);					// retail 0x009DB7A0
 };
 
-extern Gen_00C71580Target TheBfmeObject_00C71580;		// 0x134edf8
+extern "C" Gen_00C71580Target __identifier("?OSVersionExtraInfo@CPUDetectClass@@0VStringClass@@A");		// 0x134edf8
+#define TheBfmeObject_00C71580 __identifier("?OSVersionExtraInfo@CPUDetectClass@@0VStringClass@@A")
 
 // ?bfmeForward_0005C450@@YAXXZ
 void bfmeForward_0005C450(void)

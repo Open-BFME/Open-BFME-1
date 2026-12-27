@@ -166,7 +166,7 @@ public:
 // AsciiString ctor/dtor (thunks 0x00417BD9/0x0040D828) and each slot is set from
 // the empty AsciiString at 0x01336E50 through StringBase<char>::set (0x00887C90).
 #include "ascii_string.h"
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 
 // m_at2ac's element type just needs to be a 4-byte node payload with a
 // TRIVIAL (implicit) destructor -- retail's inlined list::clear() at the tail

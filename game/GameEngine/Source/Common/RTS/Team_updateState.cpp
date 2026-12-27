@@ -331,7 +331,7 @@ extern PartitionManager *ThePartitionManager;
 extern GameLogic *TheGameLogic;
 
 // The shared empty AsciiString the nullable team-name accessor falls back on.
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 
 // TeamTemplateInfo as it sits at TeamPrototype+0x12C. BFME inserted one
 // AsciiString after m_scriptOnCreate, so the Zero Hour fields that follow

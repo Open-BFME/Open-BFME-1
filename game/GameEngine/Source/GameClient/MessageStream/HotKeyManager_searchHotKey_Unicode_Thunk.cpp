@@ -22,7 +22,7 @@ private:
 class AsciiString : private StringBase<char>
 {
 public:
-	static const AsciiString TheEmptyString;
+	static AsciiString TheEmptyString;
 
 	AsciiString() : StringBase<char>() { }
 	AsciiString( const AsciiString& that ) : StringBase<char>( that ) { }

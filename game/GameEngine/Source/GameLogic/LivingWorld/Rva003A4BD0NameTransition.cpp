@@ -15,7 +15,8 @@ public:
 // The BfmeGameCW view preserves the selector-string layout.
 class LivingWorldManager;
 extern LivingWorldManager *TheLivingWorldManager;
-extern AsciiString Rva01336E50EmptyString;
+extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 class Rva003A48B0Owner
 {

@@ -258,7 +258,7 @@ extern TerrainLogic *TheTerrainLogic;
 extern GameLODManager *TheGameLODManager;
 extern ScriptEngine *TheScriptEngine;
 extern AudioManager *TheAudio;
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 
 // File-local so that the static and its guard flag (0x012EF720) stay file-local too; inlined into reallyCreate.
 static __forceinline const ThingTemplate *&genericDebrisTemplate()

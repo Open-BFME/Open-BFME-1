@@ -29,7 +29,7 @@ template <> inline void StringBase<char>::concat(char c) { concat(&c, 1); }
 typedef int Color;
 const int MAX_SLOTS = 8;
 class GameWindow;
-extern const AsciiString Rva01336E50EmptyAscii;
+#define Rva01336E50EmptyAscii AsciiString::TheEmptyString
 inline UnicodeString::UnicodeString() { m_text = 0; }
 inline UnicodeString::UnicodeString(const wchar_t *s) { ((StringBase<unsigned short>*)this)->StringBase<unsigned short>::StringBase(s); }
 inline UnicodeString::UnicodeString(const UnicodeString &s) { ((StringBase<unsigned short>*)this)->StringBase<unsigned short>::StringBase(*(const StringBase<unsigned short>*)&s); }

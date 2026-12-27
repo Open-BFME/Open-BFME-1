@@ -147,7 +147,8 @@ static SimpleDynVecClass<uint32> temp_apt;
 /*
 ** Temporary storage used during decal creation
 */
-static DynamicVectorClass<Vector3>	_TempVertexBuffer;
+extern "C" { DynamicVectorClass<Vector3> __identifier("?TheBfmeObject_00C712E0@@3VGen_00C712E0Target@@A"); }
+#define _TempVertexBuffer __identifier("?TheBfmeObject_00C712E0@@3VGen_00C712E0Target@@A")
 
 
 /***********************************************************************************************

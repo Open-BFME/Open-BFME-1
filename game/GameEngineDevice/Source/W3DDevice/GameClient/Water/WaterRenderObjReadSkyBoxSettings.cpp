@@ -28,7 +28,7 @@ public:
 			*(const StringBase<char> *)&that);
 		return *this;
 	}
-	static const AsciiString TheEmptyString;
+	static AsciiString TheEmptyString;
 
 	struct Header
 	{

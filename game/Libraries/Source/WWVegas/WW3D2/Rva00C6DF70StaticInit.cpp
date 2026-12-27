@@ -9,7 +9,8 @@ public:
 	virtual ~SimpleDynVecClass();
 
 private:
-	void *m_storage[4];
+	void *m_storage[3];
 };
 
-static SimpleDynVecClass<VertexMaterialClass *> Rva00C6DF70Global;
+extern "C" { SimpleDynVecClass<VertexMaterialClass *> __identifier("?TheBfmeObject_00C712D0@@3VGen_00C712D0Target@@A"); }
+#define Rva00C6DF70Global __identifier("?TheBfmeObject_00C712D0@@3VGen_00C712D0Target@@A")

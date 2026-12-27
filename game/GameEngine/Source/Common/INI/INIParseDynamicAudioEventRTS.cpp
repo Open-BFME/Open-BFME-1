@@ -32,7 +32,7 @@ extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char *string1, const
 #include "../../../Include/Common/ObjectID.h"
 
 // AsciiString::TheEmptyString; ascii_string.h has no static member for it.
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 
 class INI
 {

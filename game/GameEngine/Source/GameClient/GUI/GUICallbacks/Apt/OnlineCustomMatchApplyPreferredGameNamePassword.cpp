@@ -31,7 +31,7 @@ private:
 class AsciiString : private StringBase<char>
 {
 public:
-	static const AsciiString TheEmptyString;
+	static AsciiString TheEmptyString;
 
 	AsciiString( const char *text ) : StringBase<char>( text ) {}
 	AsciiString( const AsciiString &other ) : StringBase<char>( other ) {}

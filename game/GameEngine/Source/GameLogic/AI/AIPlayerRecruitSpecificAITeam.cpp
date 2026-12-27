@@ -41,7 +41,7 @@
 #define NULL 0
 #define FALSE 0
 
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 
 #include "../command_source_type.h"
 enum { MAX_UNIT_TYPES = 7 };

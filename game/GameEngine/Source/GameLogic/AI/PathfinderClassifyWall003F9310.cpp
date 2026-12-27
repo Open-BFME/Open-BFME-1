@@ -232,7 +232,7 @@ extern "C" BfmeAwakenDebug *__identifier("?g_Rva00F36E5C@@3PAXA");
 extern bool _bfme_debugReportingEnabled(void);
 extern void _bfme_debugRecordCallsite(int kind);
 
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 extern int g_Va012F10A8;
 extern bool g_Va012F10A4;
 

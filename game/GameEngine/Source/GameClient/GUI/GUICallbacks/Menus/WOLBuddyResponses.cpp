@@ -286,7 +286,7 @@ static bool lastNotificationWasStatus = 0;
 static int numOnlineInNotification = 0;
 static bool Rva012F4248NotificationActive = 0;
 static unsigned int noticeExpires = 0;
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 #define EmptyAsciiString Rva01336E50EmptyString
 struct Rva004EE510Login
 {

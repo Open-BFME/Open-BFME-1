@@ -360,7 +360,7 @@ class TeamPrototype
     Team *m_teamInstanceList; // +0x274
 };
 
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 const AsciiString &Team::getName() const
 {
     if (!m_proto)

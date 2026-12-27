@@ -31,7 +31,8 @@ class LivingWorldRegionManager {
 public:
     LivingWorldRegion *rva003C8A50(const AsciiString &key);
 };
-extern AsciiString Rva01336E50EmptyString;
+extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 class CampaignManager {
 public:
     AsciiString rva003BF580(int index);

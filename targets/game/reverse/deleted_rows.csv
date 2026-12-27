@@ -40195,3 +40195,4 @@ _Rva0086B360Dispatch,0x0086B360,claim superseded by the gate-required claim for 
 ?dispatchEvents@BFMENetworkBackend@@QAEXXZ,0x0065CA50,superseded: these bytes are now ?Thread_Function@BFMENetworkBackend@@UAEXXZ; see targets/game/reverse/identity_evidence/0065ca50-storage-thread-function.md
 ?name@Rva00113AC0Named@@QBEPBDXZ,0x00113AC0,superseded: these bytes are now ?Rva00113AC0Name@ModuleData@@UBEPBDXZ; see targets/game/reverse/identity_evidence/00268120-special-power-module-data.md
 ?Rva000E3750Get@@YAPAXXZ,0x000E3750,superseded: these bytes are now ?getFieldParse@PlayerTemplate@@SAPBUFieldParse@@XZ; see targets/game/reverse/identity_evidence/000e3750-player-template-field-parse.md
+_$E39,0x00C6B770,Wrong identity: retail 0x00C6B770 loads 0x012F15A8 (m_supplyPositions) and registers 0x00C70010; that body is _$E36. _$E39 constructs m_techPositions at 0x012F15AC and is the body at 0x00C6B7A0.

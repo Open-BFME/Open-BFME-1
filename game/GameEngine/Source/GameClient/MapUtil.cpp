@@ -147,11 +147,14 @@ static Int m_borderSize = 0;			///< Non-playable border area.
 static std::vector<ICoord2D> m_boundaries;	///< All the boundaries we use for the map
 static Int m_dataSize = 0;				///< size of m_data.
 static UnsignedByte *m_data = 0;	///< array of z(height) values in the height map.
-static Dict worldDict = 0;
+extern "C" { Dict __identifier("?TheBfmeObject_00C6FFF0@@3VGen_00C6FFF0Target@@A") = 0; }
+#define worldDict __identifier("?TheBfmeObject_00C6FFF0@@3VGen_00C6FFF0Target@@A")
 
 static WaypointMap *m_waypoints = 0;
-static Coord3DList	m_supplyPositions;
-static Coord3DList	m_techPositions;
+extern "C" { Coord3DList __identifier("?TheBfmeObject_00C70010@@3VGen_00C70010Target@@A"); }
+#define m_supplyPositions __identifier("?TheBfmeObject_00C70010@@3VGen_00C70010Target@@A")
+extern "C" { Coord3DList __identifier("?TheBfmeObject_00C70020@@3VGen_00C70020Target@@A"); }
+#define m_techPositions __identifier("?TheBfmeObject_00C70020@@3VGen_00C70020Target@@A")
 
 static Int m_mapDX = 0;
 static Int m_mapDY = 0;

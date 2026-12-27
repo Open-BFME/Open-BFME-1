@@ -27,7 +27,6 @@ template <> inline int StringBase<char>::compare(const StringBase<char> &str) co
 	return result ? result : length - otherLength;
 }
 
-const AsciiString AsciiString::TheEmptyString;
 
 class GameClientRandomVariable
 {

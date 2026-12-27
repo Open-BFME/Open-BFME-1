@@ -31,7 +31,7 @@ template <typename T> inline void StringBase<T>::concat(T c) { concat(&c, 1); }
 template <typename T> inline bool StringBase<T>::endsWithNoCase(const T *s) const { return endsWithNoCase(s, strlen(s)); }
 
 // AsciiString::TheEmptyString under its pinned address-token name.
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 
 #include "Lib/Coord3D.h"
 inline void zeroCoord(Coord3D &c) { c.x=0.0f; c.y=0.0f; c.z=0.0f; }

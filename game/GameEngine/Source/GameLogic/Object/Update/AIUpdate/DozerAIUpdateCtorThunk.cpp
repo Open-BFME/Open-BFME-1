@@ -38,7 +38,7 @@ public:
 };
 
 #include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
-extern const AsciiString Rva01336E50Str;
+#define Rva01336E50Str AsciiString::TheEmptyString
 
 class AudioEventRTS
 {

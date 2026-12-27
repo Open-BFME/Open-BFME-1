@@ -19,7 +19,8 @@ template<class M> inline M member006B7E70(void (*fn)()) { union { void(*f)(); M 
 #include "../../../Libraries/Include/Lib/Coord3D.h"
 struct WaveInfo006B7E70 { int format; void *data; unsigned size; int rate,bits,channels; unsigned extra[3]; };
 struct SampleFile006B7E70 { char pad00[8]; WaveInfo006B7E70 info; int m_rva006B5900Word2c; };
-extern AsciiString Rva01336E50EmptyString;
+extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 class FileRef006B7E70 {
 public:
  SampleFile006B7E70 *ptr;

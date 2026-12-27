@@ -394,7 +394,7 @@ class Rva005C3A30 {public:BfmeVec3 make(void*,void*);};
 class ParticleSystemManager;
 extern ParticleSystemManager *TheParticleSystemManager;
 
-extern const AsciiString Rva01336E50EmptyAscii;
+#define Rva01336E50EmptyAscii AsciiString::TheEmptyString
 enum UpdateSleepTime{SD_SLEEP_NONE=1,SD_SLEEP_FOREVER=0x3fffffff};
 class StealthDetectorUpdate{public:virtual UpdateSleepTime update();};
 

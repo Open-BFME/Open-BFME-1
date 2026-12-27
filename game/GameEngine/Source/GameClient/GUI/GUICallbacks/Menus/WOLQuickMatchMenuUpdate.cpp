@@ -78,7 +78,7 @@ enum {
   Rva004FD9B0JoinResult9 = 9
 };
 enum { PEER_ADD, PEER_UPDATE, PEER_REMOVE, PEER_CLEAR };
-extern const AsciiString Rva01336E50EmptyAscii;
+#define Rva01336E50EmptyAscii AsciiString::TheEmptyString
 extern "C" const UnicodeString __identifier("?TheEmptyString@UnicodeString@@2V1@B");
 #define Rva01336E54EmptyUnicode __identifier("?TheEmptyString@UnicodeString@@2V1@B")
 class PeerResponse {

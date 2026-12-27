@@ -54,7 +54,7 @@ class AsciiString
 {
 	void *m_data;
 public:
-	static const AsciiString TheEmptyString;
+	static AsciiString TheEmptyString;
 };
 
 // ?Rva00194810@@YA?AUBfmePairEL@@ABVBfmeWordEL@@@Z

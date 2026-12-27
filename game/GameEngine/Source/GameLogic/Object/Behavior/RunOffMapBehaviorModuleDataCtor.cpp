@@ -30,7 +30,8 @@
 // ?Rva01336E50EmptyString@@3VAsciiString@@A, the object
 // game/GameEngine/Source/Common/Bfme/Rva00C6DC10StaticInit.cpp defines, so the
 // reference carries that name.
-extern AsciiString Rva01336E50EmptyString;
+extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 // This is BehaviorModuleData (see the evidence note below). It keeps a name of
 // its own because the Zero Hour units emit another shape under the real one, and

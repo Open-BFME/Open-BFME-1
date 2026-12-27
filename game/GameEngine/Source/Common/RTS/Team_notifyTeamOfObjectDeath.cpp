@@ -138,7 +138,7 @@ public:
 extern ScriptEngine *TheScriptEngine;
 
 // The shared empty AsciiString the nullable team-name accessor falls back on.
-extern const AsciiString Rva01336E50EmptyString;
+#define Rva01336E50EmptyString AsciiString::TheEmptyString
 
 // TeamTemplateInfo at TeamPrototype+0x12C (see Team_updateState.cpp).
 struct BfmeTeamTemplateInfoView

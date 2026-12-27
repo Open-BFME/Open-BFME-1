@@ -28,7 +28,7 @@ public:
 	}
 	~AsciiString();
 
-	static const AsciiString TheEmptyString;
+	static AsciiString TheEmptyString;
 
 private:
 	char *m_text;

@@ -100,7 +100,8 @@ struct Rva002E5FF0Str
 	void *m_data;
 };
 
-extern Rva002E5FF0Str Rva01336E50Str;
+extern "C" Rva002E5FF0Str __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50Str __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 // ?Rva002E5FF0ObjectFieldName@@YAHPAUlua_State@@@Z
 int Rva002E5FF0ObjectFieldName( lua_State *state )

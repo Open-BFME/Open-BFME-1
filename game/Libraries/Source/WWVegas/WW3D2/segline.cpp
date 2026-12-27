@@ -53,7 +53,8 @@ void __cdecl operator delete(void *) throw();
 #include "vector3i.h"
 #include "sortingrenderer.h"
 
-static SegLineRendererClass _LineRenderer;
+extern "C" { SegLineRendererClass __identifier("?TheBfmeObject_00C714A0@@3VGen_00C714A0Target@@A"); }
+#define _LineRenderer __identifier("?TheBfmeObject_00C714A0@@3VGen_00C714A0Target@@A")
 
 
 /*

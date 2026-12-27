@@ -17,7 +17,8 @@ template <typename T> class StringBase
 	void *m_data;
 };
 
-extern StringBase<char> g_Va01336E50;
+extern "C" StringBase<char> __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define g_Va01336E50 __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 void *rbIncrement(void *node);
 void *rbDecrement(void *node);

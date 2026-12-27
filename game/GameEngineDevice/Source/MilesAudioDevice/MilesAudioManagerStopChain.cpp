@@ -95,7 +95,8 @@ class AsciiString : public StringBase<char>
 {
 };
 
-extern AsciiString Rva01336E50EmptyString;
+extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 // Retail VA 0x0112E8B0 is the IEEE binary32 +infinity bits 0x7F800000.
 // VC7.1 cannot spell this float with a literal. Its supported union-punning
 // behavior lets consumers load the float view of a statically initialized
