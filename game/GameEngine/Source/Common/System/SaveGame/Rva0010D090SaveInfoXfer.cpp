@@ -2,15 +2,9 @@
 //
 // Open-BFME5: convert d_0010d090 (dump game/gen_asm/d_00104e40.asm) to standalone C++.
 //
-// Body-only identification: "this" is a save-info-shaped object (not proven to be
-// GameState itself -- the field offsets below are 8 bytes lower than the verified
-// GameState offsets used by GameState::friend_xferSaveDataForCRC at 0x00110CF0,
-// which places pristineMapName/description/saveFileType/missionMapName at
-// GameState+0x1c/0x3c/0x40/0x44. Here the same field family (date, campaignSide,
-// missionNumber, description, saveFileType, missionMapName in identical relative
-// order and sizes) sits 8 bytes earlier, so either "this" here is not GameState*,
-// or GameState's layout differs by 8 bytes between this call site and the CRC
-// helper. Left as an open question -- see the banked notes.
+// GameState::DoXfer: slot 3 of GameState's Snapshot table 0x010893CC, confirmed by the
+// thunk table. "this" is the Snapshot subobject at GameState+8, which is why the body's
+// raw offsets are 8 below GameState's own.
 //
 // Callees resolved from targets/game/reverse/symbols.csv / targets/game/reverse/functions.csv:
 //   Xfer::Version1() (game/GameEngine/Source/Common/System/Xfer.cpp) matches the
@@ -59,24 +53,42 @@ public:
 };
 extern CampaignManager *TheCampaignManager;
 
-// ---- the body's own object shape (fields only; base offset unresolved, see notes) ----
-class Rva0010D090Obj {
+// ---- GameState as far as this body reads it ----
+class SubsystemInterface {
 public:
-    char _pad[0x14];
-    AsciiString srcLabel;        // +0x14
-    AsciiString mapLabel;        // +0x18
-    unsigned short date[8];      // +0x1c .. +0x2c (year,month,day,dow,hour,min,sec,ms)
-    AsciiString campaignSide;    // +0x2c
-    int missionNumber;           // +0x30
-    UnicodeString description;   // +0x34
-    int saveFileType;            // +0x38
-    AsciiString missionMapName;  // +0x3c
-
-    void xfer(Xfer *xfer);
+    virtual ~SubsystemInterface();
+private:
+    void *m_name;
 };
 
-void Rva0010D090Obj::xfer(Xfer *xfer)
+class Snapshot {
+public:
+    virtual ~Snapshot();
+protected:
+    virtual void LoadPostProcess() = 0;
+    virtual const char *GetSnapshotName() = 0;
+    virtual void DoXfer(Xfer &xfer) = 0;
+};
+
+class GameState : public SubsystemInterface, public Snapshot {
+protected:
+    virtual void DoXfer(Xfer &xfer);
+
+private:
+    char _pad[0x10];             // +0x0c
+    AsciiString srcLabel;        // +0x1c
+    AsciiString mapLabel;        // +0x20
+    unsigned short date[8];      // +0x24 .. +0x34 (year,month,day,dow,hour,min,sec,ms)
+    AsciiString campaignSide;    // +0x34
+    int missionNumber;           // +0x38
+    UnicodeString description;   // +0x3c
+    int saveFileType;            // +0x40
+    AsciiString missionMapName;  // +0x44
+};
+
+void GameState::DoXfer(Xfer &xferRef)
 {
+    Xfer *xfer = &xferRef;
     Xfer::Version version;
     version.data[0] = 1;
     version.data[1] = 1;

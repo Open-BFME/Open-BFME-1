@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /O2 /Ob2 /G6 /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
-// VictorySystem::xfer, retail RVA 0x001E05F0.
+// VictorySystem::DoXfer, retail RVA 0x001E05F0.
 
 #include <vector>
 #include "ascii_string.h"
@@ -195,9 +195,9 @@ class Snapshot
 public:
 	Snapshot();
 	virtual ~Snapshot();
-	virtual void crc(Xfer *xfer);
-	virtual void xfer(Xfer *xfer);
-	virtual void loadPostProcess();
+	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
+	virtual void DoXfer(Xfer &xfer);
 };
 
 class VictorySystem : public SubsystemInterface, public Snapshot
@@ -208,9 +208,11 @@ public:
 	virtual void init();
 	virtual void reset();
 	virtual void update();
-	virtual void crc(Xfer *xfer);
-	void xfer(Xfer *xfer);
-	virtual void loadPostProcess();
+	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
+
+protected:
+	virtual void DoXfer(Xfer &xfer);
 
 private:
 	Real m_cellSize;
@@ -229,8 +231,9 @@ private:
 	UnsignedInt m_currentPlayer;
 };
 
-void VictorySystem::xfer(Xfer *xfer)
+void VictorySystem::DoXfer(Xfer &xferRef)
 {
+	Xfer *xfer = &xferRef;
 	UnsignedInt gridCount;
 	{
 		XferVersion version;

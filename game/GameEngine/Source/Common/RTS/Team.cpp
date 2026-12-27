@@ -493,7 +493,6 @@ void TeamFactory::reset( void )
 }
 
 // ------------------------------------------------------------------------
-// ?update@TeamFactory@@UAEXXZ present-unmatched
 void TeamFactory::update( void )
 {
 }

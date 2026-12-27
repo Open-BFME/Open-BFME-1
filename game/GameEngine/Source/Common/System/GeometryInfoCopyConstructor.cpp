@@ -68,9 +68,9 @@ class Snapshot
 {
 public:
 	virtual ~Snapshot();
-	virtual void LoadPostProcess();
-	virtual const char *GetSnapshotName();
-	virtual void DoXfer(Xfer &xfer);
+	virtual void LoadPostProcess() = 0;
+	virtual const char *GetSnapshotName() = 0;
+	virtual void DoXfer(Xfer &xfer) = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Geometry.h
@@ -79,6 +79,14 @@ class GeometryInfo : public Snapshot
 public:
 	// ??1GeometryInfo@@UAE@XZ (0x000FFCA0) is emitted by the TUs that inline-destroy one.
 	virtual ~GeometryInfo();
+
+protected:
+	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
+
+public:
+	virtual void DoXfer(Xfer &xfer);
+
 private:
 	Bool m_isSmall;
 	int m_scalar08;

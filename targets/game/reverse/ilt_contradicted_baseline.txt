@@ -1869,7 +1869,6 @@ functions	0x001DE690	??A?$vector@VProductionPrerequisite@@V?$allocator@VProducti
 functions	0x001DE760	??$__copy@PAUFactionVictoryParameters@@PAU1@H@_STL@@YAPAUFactionVictoryParameters@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 functions	0x001DE7E0	??0FlightDeckInfo@FlightDeckBehavior@@QAE@XZ
 functions	0x001DE7E0	??0QueuedDownload@@QAE@XZ
-functions	0x001E05F0	?xfer@VictorySystem@@UAEXPAVXfer@@@Z
 functions	0x001E0A80	?doFXPos@FXList@@SAXPBV1@PBUCoord3D@@PBVMatrix3D@@M1@Z
 functions	0x001E0B60	?Is_Blocked@WWMouseClass@@ABE_NXZ
 functions	0x001E0C40	?getCurrentPlayerTemplateNum@ChallengeGenerals@@QAEHXZ
@@ -3293,7 +3292,6 @@ functions	0x003E29F0	?iterateCircular3@Pathfinder@@QAE_NPBUICoord2D@@HPAU2@PAXH@
 functions	0x003E2F30	?iterateCellsAlongLine@Pathfinder@@QAEHABUICoord2D@@0W4PathfindLayerEnum@@PAUExamineCellsStruct@@@Z
 functions	0x003E3190	?iterateCellsAlongLine@Pathfinder@@QAEHABUICoord2D@@0W4PathfindLayerEnum@@PAUObstacleCellStruct@@@Z
 functions	0x003E33F0	?iterateCellsAlongLine@Pathfinder@@AAEHABUICoord2D@@0W4PathfindLayerEnum@@PAUGroundPathPassableInfo@@@Z
-functions	0x003E38F0	?xfer@Pathfinder@@UAEXPAVXfer@@@Z
 functions	0x003E5950	?linePassableCallback@LinePassableStruct@@QAEHPAVPathfindCell@@0HH@Z
 functions	0x003E6080	?goalPosition@Pathfinder@@QAE_NPAVObject@@PAUCoord3D@@@Z
 functions	0x003E6A30	?snapPosition@Pathfinder@@QAEXPAVObject@@PAUCoord3D@@@Z
@@ -4307,7 +4305,6 @@ functions	0x0061EAE0	?isMultiPlayer@GameInfo@@QAE_NXZ
 functions	0x0061EB40	?allPlayersSameTeam@GameInfo@@QBE_NXZ
 functions	0x0061F010	?isSkirmish@GameInfo@@QAE_NXZ
 functions	0x0061F210	?setState@GameSlot@@QAEXW4SlotState@@VUnicodeString@@PBUGameSlotConnectInfo@@@Z
-functions	0x0061F930	?xfer@SkirmishGameInfo@@MAEXPAVXfer@@@Z
 functions	0x0061FDA0	?xfer@SinglePlayerSkirmishGameInfo@@MAEXPAVXfer@@@Z
 functions	0x00623530	??1GameMessageParser@@MAE@XZ
 functions	0x006250A0	?parseOnlineChatColorDefinition@INI@@SAXPAV1@@Z

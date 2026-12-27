@@ -131,8 +131,11 @@ public:
 		  m_cached50(that.m_cached50), m_cached54(that.m_cached54), m_cached58(that.m_cached58)
 	{
 	}
+protected:
 	virtual void LoadPostProcess();
 	virtual const char *GetSnapshotName();
+
+public:
 	virtual void DoXfer(Xfer &xfer);
 
 	__declspec(noinline) void set(GeometryType type, Bool isSmall, Real height, Real majorRadius, Real minorRadius)

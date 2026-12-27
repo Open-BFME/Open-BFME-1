@@ -2,7 +2,7 @@
 
 // SkirmishGameInfo's constructor, retail 0x00075C10 (134 bytes).
 // It installs the Snapshot table 0x01075E7C, whose slot-2 literal getter
-// 0x00075CF0 returns "SkirmishGameInfo" and whose slot 3 is SkirmishGameInfo::xfer
+// 0x00075CF0 returns "SkirmishGameInfo" and whose slot 3 is SkirmishGameInfo::DoXfer
 // (0x0061F930); BfmeAptScreenSkirmish stores the new object to 0x012F7094
 // (TheSkirmishGameInfo) at 0x0057BEA7. A byte twin of
 // SinglePlayerSkirmishGameInfoCtor.cpp (0x00619720): only the EH table and
@@ -37,9 +37,9 @@ class Snapshot
 {
 public:
 	virtual ~Snapshot();
-	virtual void crc(Xfer *) = 0;
-	virtual void xfer(Xfer *) = 0;
-	virtual void loadPostProcess() = 0;
+	virtual void LoadPostProcess() = 0;
+	virtual const char *GetSnapshotName() = 0;
+	virtual void DoXfer(Xfer &xfer) = 0;
 };
 
 class SkirmishGameInfo : public GameInfo, public Snapshot
@@ -47,10 +47,12 @@ class SkirmishGameInfo : public GameInfo, public Snapshot
 public:
 	SkirmishGameInfo();
 	virtual ~SkirmishGameInfo();
+protected:
+	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
+	virtual void DoXfer(Xfer &xfer);
+
 private:
-	virtual void crc(void *);
-	virtual void xfer(void *);
-	virtual void loadPostProcess();
 	GameSlot m_skirmishSlot[8];
 };
 
@@ -61,3 +63,11 @@ SkirmishGameInfo::SkirmishGameInfo()
 		setSlotPointer(i, &m_skirmishSlot[i]);
 }
 
+void SkirmishGameInfo::LoadPostProcess()
+{
+}
+
+const char *SkirmishGameInfo::GetSnapshotName()
+{
+	return "SkirmishGameInfo";
+}

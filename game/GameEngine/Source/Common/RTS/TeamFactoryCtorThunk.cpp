@@ -53,9 +53,14 @@ public:
 	SubsystemInterface();
 	virtual ~SubsystemInterface();
 
-	virtual void init(void);
-	virtual void reset(void);
-	virtual void update(void);
+	virtual void init() = 0;
+	virtual bool loadIniFilesFromLegend();
+	virtual void postProcessLoad();
+	virtual void reset() = 0;
+	virtual void update() = 0;
+	virtual bool rva00067940(int);
+	virtual void unidentifiedSlot07();
+	virtual void unidentifiedSlot08(int);
 
 private:
 	void *m_name;
@@ -77,9 +82,9 @@ public:
 	// only ~SubsystemInterface, so Snapshot's destructor is folded away too.
 	virtual ~Snapshot() {}
 
-	virtual void crc(Xfer *) = 0;
-	virtual void xfer(Xfer *) = 0;
-	virtual void loadPostProcess() = 0;
+	virtual void LoadPostProcess() = 0;
+	virtual const char *GetSnapshotName() = 0;
+	virtual void DoXfer(Xfer &xfer) = 0;
 };
 
 // The map's value is anonymous in retail; the ledger already carries its
@@ -159,9 +164,9 @@ public:
 	void initTeam(const AsciiString &name, const AsciiString &owner, bool isSingleton, Dict *d);
 
 protected:
-	virtual void crc(void);
-	virtual void xfer(void);
-	virtual void loadPostProcess(void);
+	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
+	virtual void DoXfer(Xfer &xfer);
 
 private:
 	// Keyed by int with an eight-byte value, not by a two-word key: the
@@ -178,6 +183,11 @@ private:
 TeamFactory::TeamFactory()
 	: m_uniqueTeamPrototypeID(0), m_uniqueTeamID(0)
 {
+}
+
+const char *TeamFactory::GetSnapshotName()
+{
+	return "TeamFactory";
 }
 
 // BFME nulls its singleton in the destructor; the store lands between clear()

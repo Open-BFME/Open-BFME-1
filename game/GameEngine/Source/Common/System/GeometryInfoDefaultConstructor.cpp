@@ -62,8 +62,12 @@ public:
 	GeometryInfo();
 	// ??1GeometryInfo@@UAE@XZ (0x000FFCA0) is emitted by the TUs that inline-destroy one.
 	virtual ~GeometryInfo();
+
+protected:
 	virtual void LoadPostProcess();
 	virtual const char *GetSnapshotName();
+
+public:
 	virtual void DoXfer(Xfer &xfer);
 
 	void set(GeometryType type, Bool isSmall, Real height,
@@ -96,4 +100,13 @@ GeometryInfo::GeometryInfo()
 	m_scalar08 = 0;
 	m_scalar0c = 0;
 	set(GEOMETRY_SPHERE, true, 0.1f, 0.1f, 0.1f);
+}
+
+void GeometryInfo::LoadPostProcess()
+{
+}
+
+const char *GeometryInfo::GetSnapshotName()
+{
+	return "GeometryInfo";
 }

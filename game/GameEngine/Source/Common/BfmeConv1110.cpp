@@ -74,18 +74,43 @@ struct BfmeM1110
 	BfmeQ1110 *m_bfme18;
 };
 
-class BfmeV1110
+class Xfer;
+
+class SubsystemInterface
 {
 public:
-	void loadPostProcess(void);
-	char m_bfmePad[4];
+	virtual ~SubsystemInterface();
+
+private:
+	void *m_name;
+};
+
+class Snapshot
+{
+public:
+	virtual ~Snapshot();
+
+protected:
+	virtual void LoadPostProcess() = 0;
+	virtual const char *GetSnapshotName() = 0;
+	virtual void DoXfer(Xfer &xfer) = 0;
+};
+
+// Slot 1 of the TeamFactory Snapshot table 0x01085F08, so `this` is
+// TeamFactory+8. It reseeds the two ID counters above every loaded ID.
+class TeamFactory : public SubsystemInterface, public Snapshot
+{
+protected:
+	virtual void LoadPostProcess(void);
+
+private:
 	BfmeM1110 *m_bfme04;
 	char m_bfmePad1[8];
 	unsigned int m_bfme10;
 	unsigned int m_bfme14;
 };
 
-void BfmeV1110::loadPostProcess(void)
+void TeamFactory::LoadPostProcess(void)
 {
 	BfmeM1110 *h = m_bfme04;
 	BfmeM1110 *p;

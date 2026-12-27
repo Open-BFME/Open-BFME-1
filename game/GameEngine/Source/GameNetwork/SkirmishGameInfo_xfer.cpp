@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-// BFME SkirmishGameInfo::xfer at retail 0x0061F930 (901 bytes).
+// BFME SkirmishGameInfo::DoXfer at retail 0x0061F930 (901 bytes).
 // Derived from Zero Hour GameInfo.cpp, Copyright 2025 Electronic Arts Inc., GPL-3.0-or-later.
 
 #include "ascii_string.h"
@@ -166,22 +166,24 @@ protected:
 class Snapshot
 {
 protected:
-    virtual void crc(Xfer *xfer) = 0;
-    virtual void xfer(Xfer *xfer) = 0;
-    virtual void loadPostProcess() = 0;
+    virtual void LoadPostProcess() = 0;
+    virtual const char *GetSnapshotName() = 0;
+    virtual void DoXfer(Xfer &xfer) = 0;
 };
 
 class SkirmishGameInfo : public GameInfo, public Snapshot
 {
 protected:
-    virtual void xfer(Xfer *xfer);
+    virtual void DoXfer(Xfer &xfer);
 };
 
 extern void __cdecl xferMapName(Xfer *xfer, AsciiString *mapName);
 
-// ?xfer@SkirmishGameInfo@@MAEXPAVXfer@@@Z
-void SkirmishGameInfo::xfer(Xfer *xfer)
+// ?DoXfer@SkirmishGameInfo@@MAEXAAVXfer@@@Z
+void SkirmishGameInfo::DoXfer(Xfer &xferRef)
 {
+    Xfer *xfer = &xferRef;
+
     if (!xfer->isDraft())
     {
         {

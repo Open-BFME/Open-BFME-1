@@ -209,20 +209,7 @@ UnicodeString getUnicodeTimeBuffer(SYSTEMTIME timeVal);
 // ------------------------------------------------------------------------------------------------
 /** Reset */
 // ------------------------------------------------------------------------------------------------a
-// byte-exact reconstruction: game/GameEngine/Source/Common/GameState_resetMethodThunk.cpp
-// ?reset@GameState@@UAEXXZ present-unmatched
-void GameState::reset( void )
-{
-
-	// clear the post process snapshot list
-	m_snapshotPostProcessList.clear();
-
-	// clear any available game 
-	clearAvailableGames();
-
-	m_isInLoadGame = FALSE;
-
-}  // end reset
+// ?reset@GameState@@UAEXXZ (0x0010EEE0) is defined in Common/Rva0010EEE0GameStateReset.cpp.
 
 // ------------------------------------------------------------------------------------------------
 /** Clear any available games entries */

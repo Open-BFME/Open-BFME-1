@@ -49,9 +49,9 @@ class Snapshot
 {
 public:
 	virtual ~Snapshot();
-	virtual void crc(Xfer *) = 0;
-	virtual void xfer(Xfer *) = 0;
-	virtual void loadPostProcess() = 0;
+	virtual void LoadPostProcess() = 0;
+	virtual const char *GetSnapshotName() = 0;
+	virtual void DoXfer(Xfer &xfer) = 0;
 };
 
 extern const Real g_rva0107533C;
@@ -61,6 +61,14 @@ class GeometryInfo : public Snapshot
 public:
 	// ??1GeometryInfo@@UAE@XZ (0x000FFCA0) is emitted by the TUs that inline-destroy one.
 	virtual ~GeometryInfo();
+
+protected:
+	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
+
+public:
+	virtual void DoXfer(Xfer &xfer);
+
 	GeometryInfo(GeometryType type, Bool isSmall, Real height,
 		Real majorRadius, Real minorRadius);
 	void set(GeometryType type, Bool isSmall, Real height,

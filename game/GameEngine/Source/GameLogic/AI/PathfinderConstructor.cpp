@@ -13,22 +13,39 @@
 #include <vector>
 typedef unsigned int Rva003DE6E0UInt;
 
-// Layout-only virtual bases. The retail Snapshot order is destructor,
-// 003DC160 no-op, 003DC170 name getter, 003E38F0 xfer. Neither existing
-// Snapshot header has that order, so this constructor uses an address view.
+struct Coord3D;
+class LocomotorSet;
+class Object;
+class Path;
+class Weapon;
+
+// The two bases of tables 0x010EE5C8 and 0x010EE5B4: the five path services,
+// and Snapshot in its retail order (destructor, LoadPostProcess,
+// GetSnapshotName, DoXfer).
 class Rva00CEE5C8PathServices
 {
 public:
- virtual void slot00(); virtual void slot01(); virtual void slot02();
- virtual void slot03(); virtual void slot04();
+	virtual Path *findPath(Object *obj, const LocomotorSet &locomotorSet,
+		const Coord3D *from, const Coord3D *rawTo) = 0;
+	virtual Path *findClosestPath(Object *obj, const LocomotorSet &locomotorSet,
+		const Coord3D *from, Coord3D *rawTo, bool blocked,
+		float pathCostMultiplier, bool moveAllies) = 0;
+	virtual Path *rva003F4190(Object *obj, const LocomotorSet &locomotorSet,
+		const Coord3D *from, Object *victim, const Coord3D *victimPos,
+		const Weapon *weapon, bool skipQuick) = 0;
+	virtual Path *rva003EC120(const Object *obj, const LocomotorSet &locomotorSet,
+		Path *originalPath, bool blocked) = 0;
+	virtual Path *findSafePath(const Object *obj, const LocomotorSet &locomotorSet,
+		const Coord3D *from, const Coord3D *repulsorPos1,
+		const Coord3D *repulsorPos2, float repulsorRadius) = 0;
 };
 class Rva00C73744SnapshotBase
 {
 public:
  virtual ~Rva00C73744SnapshotBase() {}
- virtual void rva003DC160() = 0;
- virtual const char *rva003DC170() = 0;
- virtual void rva003E38F0(Xfer *) = 0;
+	virtual void LoadPostProcess() = 0;
+	virtual const char *GetSnapshotName() = 0;
+	virtual void DoXfer(Xfer &xfer) = 0;
 };
 
 class PathfindLayer
@@ -74,11 +91,27 @@ class Pathfinder : private Rva00CEE5C8PathServices, public Rva00C73744SnapshotBa
 public:
 	Pathfinder();
 	virtual ~Pathfinder();
-	virtual void rva003DC160();
-	virtual const char *rva003DC170();
-	virtual void rva003E38F0(Xfer *);
+	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
+	virtual void DoXfer(Xfer &xfer);
 	void reset();
 
+private:
+	virtual Path *findPath(Object *obj, const LocomotorSet &locomotorSet,
+		const Coord3D *from, const Coord3D *rawTo);
+	virtual Path *findClosestPath(Object *obj, const LocomotorSet &locomotorSet,
+		const Coord3D *from, Coord3D *rawTo, bool blocked,
+		float pathCostMultiplier, bool moveAllies);
+	virtual Path *rva003F4190(Object *obj, const LocomotorSet &locomotorSet,
+		const Coord3D *from, Object *victim, const Coord3D *victimPos,
+		const Weapon *weapon, bool skipQuick);
+	virtual Path *rva003EC120(const Object *obj, const LocomotorSet &locomotorSet,
+		Path *originalPath, bool blocked);
+	virtual Path *findSafePath(const Object *obj, const LocomotorSet &locomotorSet,
+		const Coord3D *from, const Coord3D *repulsorPos1,
+		const Coord3D *repulsorPos2, float repulsorRadius);
+
+public:
 	char m_prefix[4];                         // +0x08..+0x0b
 	Rva003DE6E0UInt m_field0C;                // +0x0c
 	Rva003DE6E0UInt m_field10;                // +0x10
@@ -111,4 +144,13 @@ Pathfinder::Pathfinder()
 
 	INI ini;
 	ini.loadFile(AsciiString("Data\\INI\\Pathfinder.ini"), INI_LOAD_OVERWRITE, (Xfer *)0);
+}
+
+void Pathfinder::LoadPostProcess()
+{
+}
+
+const char *Pathfinder::GetSnapshotName()
+{
+	return "Pathfinder";
 }

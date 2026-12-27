@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD
 //
-// Retail 0x003E38F0: BFME Pathfinder::xfer.  The BFME Xfer ABI uses the
+// Retail 0x003E38F0: BFME Pathfinder::DoXfer.  The BFME Xfer ABI uses the
 // overloaded operator== slots for the scalar and region transfers; the two
 // small helper loops below are the already reconstructed retail array bodies.
 
@@ -126,10 +126,27 @@ union PathfinderXferLocal
 // The fields are named by their proven retail offsets.  In particular, the
 // map is an array of columns of 16-byte cells, and the extent's high members
 // are the loop limits used by the CRC branch.
-class Pathfinder
+class PathServices
 {
 public:
-	virtual void xfer(Xfer *xfer);
+	virtual void slot00() = 0;
+};
+
+class Snapshot
+{
+public:
+	virtual ~Snapshot();
+	virtual void LoadPostProcess() = 0;
+	virtual const char *GetSnapshotName() = 0;
+	virtual void DoXfer(Xfer &xfer) = 0;
+};
+
+// Snapshot is the second base, so DoXfer's `this` is Pathfinder+4. The offsets
+// below, and in the member names, count from there.
+class Pathfinder : private PathServices, public Snapshot
+{
+public:
+	virtual void DoXfer(Xfer &xfer);
 
 	bool m_field04;				// +0x04
 	char m_pad05[0x0c - 0x05];
@@ -163,8 +180,10 @@ public:
 	Int m_field24f18;				// +0x24f18
 };
 
-void Pathfinder::xfer(Xfer *xfer)
+void Pathfinder::DoXfer(Xfer &xferRef)
 {
+	Xfer *xfer = &xferRef;
+
 	if (xfer->IsCRC())
 	{
 		Int x;

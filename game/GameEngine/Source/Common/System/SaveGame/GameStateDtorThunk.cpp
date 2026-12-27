@@ -43,21 +43,28 @@ public:
 	SubsystemInterface();
 	virtual ~SubsystemInterface();
 	virtual void init() = 0;
+	virtual bool loadIniFilesFromLegend();
+	virtual void postProcessLoad();
 	virtual void reset() = 0;
 	virtual void update() = 0;
+	virtual bool rva00067940(int);
+	virtual void unidentifiedSlot07();
+	virtual void unidentifiedSlot08(int);
 
 private:
 	void *m_name;
 };
+
+class Xfer;
 
 class Snapshot
 {
 public:
 	Snapshot() {}
 	virtual ~Snapshot() {}
-	virtual void crc(void *xfer) = 0;
-	virtual void xfer(void *xfer) = 0;
-	virtual void loadPostProcess() = 0;
+	virtual void LoadPostProcess() = 0;
+	virtual const char *GetSnapshotName() = 0;
+	virtual void DoXfer(Xfer &xfer) = 0;
 };
 
 class SaveGameInfo
@@ -88,9 +95,9 @@ public:
 	virtual void update();
 
 protected:
-	virtual void crc(void *xfer);
-	virtual void xfer(void *xfer);
-	virtual void loadPostProcess();
+	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
+	virtual void DoXfer(Xfer &xfer);
 
 private:
 	struct SnapshotBlock

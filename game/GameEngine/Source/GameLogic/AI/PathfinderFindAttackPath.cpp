@@ -501,13 +501,15 @@ public:
 	void rva003D6400(PathfindCell *cell);
 	__forceinline PathfindCell *getCell6(Int layer, Int x, Int y) { return getCellInline((PathfindLayerEnum)layer, x, y); }
 	Path *buildActualPath(const Object *, int, const Coord3D *, PathfindCell *, Bool, Bool);
-	Path *rva003F4190(Object *obj, const LocomotorSet &locomotorSet, const Coord3D *from,
+private:
+	// Slot 2 of the path services table 0x010EE5C8.
+	virtual Path *rva003F4190(Object *obj, const LocomotorSet &locomotorSet, const Coord3D *from,
 		Object *victim, const Coord3D *victimPos, const Weapon *weapon, Bool skipQuick);
 protected:
 	void getRadiusAndCenter(const Object *, int &, Bool &);
 	void adjustCoordToCell(Int, Int, Bool, Coord3D &, PathfindLayerEnum);
 private:
-	unsigned char m_opaque00[8];
+	unsigned char m_opaque04[4];
 	Bool m_isMapReady;
 	unsigned char m_pad09[0x10 - 9];
 	PathfindCell **m_map;

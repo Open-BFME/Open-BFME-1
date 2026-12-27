@@ -78878,7 +78878,6 @@ name,address,notes
 ?bfmeInit@Gen_00652C60@@AAEXPA_NH@Z,0x0001548D,Open-BFME5 the member the allocate-and-initialise ctor at 0x00652C60 calls
 ?bfmeInit@Gen_00764C70@@AAEXPA_NH@Z,0x0002F018,Open-BFME5 the member the allocate-and-ring ctor at 0x00764C70 calls
 ?bfmeInit@Gen_00764DA0@@AAEXPA_NH@Z,0x00043306,Open-BFME5 the member the allocate-and-initialise ctor at 0x00764DA0 calls
-?bfmeInit@RecorderClass@@AAEXXZ,0x0000B721,Open-BFME5 ILT thunk to body 0x00098050; ??0RecorderClass@@QAE@XZ at 0x000993E0 calls it on this as the last thing it does; address-derived name
 ?bfmeInit@Rva0019AFF0Temp@@QAEXPAX@Z,0x00596130,still-unmatched callee reached as the second call in rva0019aff0
 ?bfmeInitAEVJ@BfmeHostEVJ@@QAEXPAV1@@Z,0x0003F6D9,pin base copy for BfmeConv2000
 ?bfmeInitAEVK@BfmeHostEVK@@QAEXPAV1@@Z,0x0003F6D9,pin base copy for BfmeConv2001
