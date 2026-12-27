@@ -19,6 +19,9 @@ template <typename T> class StringBase
 	friend class AsciiString;
 	friend class UnicodeString;
 
+public:
+	void concat( const T *text, int length );
+
 private:
 	StringBase() : m_data( 0 ) {}
 	StringBase( const T *text );
@@ -27,7 +30,6 @@ private:
 private:
 	void releaseBuffer();
 	void set( const T *text, int length );
-	void concat( const T *text, int length );
 
 	StringInlineData<T> *m_data;
 };
@@ -41,7 +43,7 @@ public:
 	~AsciiString() {}
 	AsciiString &operator=( const char *text );
 	using StringBase<char>::set;
-	void concat( const char *text, int length );
+	using StringBase<char>::concat;
 	const char *str() const
 	{
 		return m_data ? m_data->m_text : "";
