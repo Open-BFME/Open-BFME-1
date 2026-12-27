@@ -32,7 +32,9 @@ private:
 	// Inline, as the canonical StringBase declares it: retail's AsciiString
 	// scope exits call StringBase<char>::releaseBuffer (0x00887940) directly.
 	~StringBase() { releaseBuffer(); }
+public:
 	void set( const StringBase<T> &src );
+private:
 public:
 	void trim();	// 0x00888CA0
 private:

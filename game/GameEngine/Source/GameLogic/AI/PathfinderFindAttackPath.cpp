@@ -39,7 +39,7 @@ struct IRegion2D { ICoord2D lo, hi;
 #include "../../../Include/Common/Enums/PathfindLayerEnum.h"
 
 class PathfindCell;
-class PathfindCellInfo;
+struct PathfindCellInfo;
 extern "C" PathfindCellInfo *__identifier("?g_rva012F1094@@3PAXA");
 #define g_bfmePathfindFreeList __identifier("?g_rva012F1094@@3PAXA")
 extern int g_rva012F1098;
@@ -207,7 +207,7 @@ struct PathfindMovementProfile
 	Int layer;
 };
 
-class PathfindCellInfo
+struct PathfindCellInfo
 {
 public:
 	static void allocateCellInfos();

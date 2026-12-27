@@ -36,6 +36,7 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long *);
 #include <string.h>
+extern "C" void __identifier("?newModule@ModuleFactory@@QAEPAVModule@@PAVThing@@ABVAsciiString@@PBVModuleData@@W4ModuleType@@@Z")() throw(...);
 
 // The retail ModuleInfo::getNthName return type (pinned spelling at ILT
 // 0x0000EB56) and the 0x00887940 buffer release it destroys with.
@@ -93,7 +94,9 @@ class Thing
 {
 public:
 	Thing(const ThingTemplate *thingTemplate);
+protected:
 	virtual ~Thing();
+public:
 
 private:
 	char m_04[0x5c];
@@ -165,8 +168,7 @@ inline const ThingTemplateView00418DA0 *view(const ThingTemplate *t)
 class ModuleFactory
 {
 public:
-	Module *newModule(Thing *thing, const BFMERetailAsciiString &name,
-		const ModuleData *data, ModuleType type);
+	__forceinline Module * newModule(Thing * a0, const BFMERetailAsciiString & a1, const ModuleData * a2, ModuleType a3) { union { void (*raw)(); Module * (ModuleFactory::*call)(Thing *, const BFMERetailAsciiString &, const ModuleData *, ModuleType); } u; u.raw = __identifier("?newModule@ModuleFactory@@QAEPAVModule@@PAVThing@@ABVAsciiString@@PBVModuleData@@W4ModuleType@@@Z"); return (this->*u.call)(a0, a1, a2, a3); }
 };
 extern ModuleFactory *TheModuleFactory;
 

@@ -76,7 +76,9 @@ class ParkingPlaceBehavior : public UpdateModule,
 {
 public:
     ParkingPlaceBehavior(Thing *, const ModuleData *);
+protected:
     virtual ~ParkingPlaceBehavior();
+public:
 
 private:
     std::vector<unsigned int> m_spaces;

@@ -24,7 +24,9 @@ private:
 private:
 	void releaseBuffer();
 
+public:
 	void set(const StringBase<T> &other);
+private:
 	void *m_data;
 };
 

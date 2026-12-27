@@ -93,7 +93,9 @@ class __declspec(novtable) TransportContain
 {
 public:
 	TransportContain(Thing *, const ModuleData *);
+protected:
 	virtual ~TransportContain();
+public:
 
 private:
 	unsigned char m_pad[0x0c];					///< out to sizeof() == 0xE4

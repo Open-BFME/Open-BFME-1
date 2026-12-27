@@ -113,7 +113,9 @@ class DynamicAudioEventRTS
 {
 public:
 	DynamicAudioEventRTS() : m_event(AsciiString::TheEmptyString, 0) { }
+protected:
 	virtual ~DynamicAudioEventRTS();
+public:
 
 	AudioEventRTS m_event;
 	AudioHandle getPlayingHandle() const { return *(const AudioHandle *)((const char *)&m_event + 0x0c); }

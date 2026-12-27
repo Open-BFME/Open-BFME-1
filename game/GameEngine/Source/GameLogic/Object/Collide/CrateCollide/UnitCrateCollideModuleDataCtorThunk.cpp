@@ -15,7 +15,9 @@ public:
 	void set(const char *text, int length);
 
 private:
+protected:
 	void releaseBuffer();
+private:
 
 	char *m_data;
 };

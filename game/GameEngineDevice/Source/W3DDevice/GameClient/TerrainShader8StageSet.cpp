@@ -68,8 +68,8 @@
 // Confined to this include: leaving it on re-mangles every protected member
 // declared later in this file (?...@@IAE... becomes ?...@@QAE...), which breaks
 // the ledger rows that name them.
-// Get_String and Free_String are private; only this header is opened up.
-#define private public
+// Get_String and Free_String stay private; the string view below is a friend.
+#define private friend class BFMEValueName; friend class BFMEValueNameLate; private
 #include "wwstring.h"
 #undef private
 #include "dx8wrapper.h"

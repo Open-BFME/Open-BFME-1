@@ -113,9 +113,13 @@ class W3DTreeBuffer
 {
 public:
 	virtual ~W3DTreeBuffer(void);
+protected:
 	virtual void loadPostProcess(void);
+public:
 	virtual const char *getSnapshotName(void) const;
+protected:
 	virtual void xfer(Xfer *xfer);
+public:
 
 private:
 	unsigned char m_pad0004[0xb8 - 4];

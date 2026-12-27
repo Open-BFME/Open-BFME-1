@@ -171,7 +171,9 @@ protected:
 	void populateStructureInventory(Object *building, bool contested);
 	static void populateButtonProc(Object *obj, void *userData);
 private:
+public:
 	void setControlCommand(GameWindow *button, const CommandButton *commandButton);
+private:
 
 public:
 	unsigned char m_pad000[0x70];

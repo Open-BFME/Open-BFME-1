@@ -145,6 +145,7 @@ template Int BitFlags<116>::size() const;
 // link, so the AsciiString keys below go through the const char* overload.
 
 #include "GameNetwork/GameInfo.h"
+extern "C" void __identifier("?onPlayerSciencePurchasePointsChanged@ControlBar@@QAEXPAVPlayer@@@Z")() throw(...);
 
 // KindOf.cpp defines this mask as BitFlags<192>; bind to that object.
 extern "C" KindOfMaskType __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B");
@@ -2480,7 +2481,7 @@ struct BfmePlayerPointRecorderField
 class BfmeSciencePointsControlBar
 {
 public:
-	void onPlayerSciencePurchasePointsChanged( Player *player );	///< retail ILT 0x000439d7
+	__forceinline void onPlayerSciencePurchasePointsChanged(Player * a0) { union { void (*raw)(); void (BfmeSciencePointsControlBar::*call)(Player *); } u; u.raw = __identifier("?onPlayerSciencePurchasePointsChanged@ControlBar@@QAEXPAVPlayer@@@Z"); (this->*u.call)(a0); }	///< retail ILT 0x000439d7
 };
 
 //=============================================================================

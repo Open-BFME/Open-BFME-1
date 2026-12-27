@@ -25,7 +25,9 @@ public:
 	AsciiString &operator=(const char *text);
 
 private:
+protected:
 	void releaseBuffer();
+private:
 	void *m_data;
 };
 

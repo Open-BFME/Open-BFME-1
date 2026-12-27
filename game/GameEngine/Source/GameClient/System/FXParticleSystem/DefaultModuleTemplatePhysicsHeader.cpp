@@ -1,3 +1,4 @@
+extern "C" void __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2
 // stlport
 
@@ -121,7 +122,7 @@ class File
 class StreamTextAccessor
 {
 public:
-	StreamText getText();
+	__forceinline StreamText getText() { union { void (*raw)(); StreamText (StreamTextAccessor::*call)(); } u; u.raw = __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ"); return (this->*u.call)(); }
 };
 
 class StreamWriter

@@ -409,7 +409,8 @@ class Rva001D0610Lua {public:void *rva002EBF60(const AsciiString&);};
 class LuaScriptEngine;
 extern LuaScriptEngine *TheLuaScriptEngine;
 extern const StaticNameKey TheKey_objectPrototypeScale;
-void rva000B6030(Dict*,Rva001D0610Drawable*,void*,bool*,Rva001D0610Ref<Rva001D0610AudioInfo>*,bool*);
+extern "C" void __identifier("?parseAmbientAudioProperties_000B6030@@YAXPAVDict@@PBVRva00416FA0Receiver@@PAVRva00087BD0@@PA_NPAVRva000B5FD0Ref@@3@Z")(Dict*,Rva001D0610Drawable*,void*,bool*,Rva001D0610Ref<Rva001D0610AudioInfo>*,bool*) throw(...);
+#define rva000B6030 __identifier("?parseAmbientAudioProperties_000B6030@@YAXPAVDict@@PBVRva00416FA0Receiver@@PAVRva00087BD0@@PA_NPAVRva000B5FD0Ref@@3@Z")
 extern "C" void __identifier("?isMassSelectable@Object@@QBE_NXZ")() throw(...);
 class Rva001D0610Object {public:
 virtual void slot00();

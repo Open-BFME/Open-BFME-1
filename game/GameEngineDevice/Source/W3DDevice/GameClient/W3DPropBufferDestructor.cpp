@@ -62,9 +62,15 @@ class W3DPropBuffer : Snapshot
 public:
 	W3DPropBuffer();
 	~W3DPropBuffer();
+protected:
 	virtual void crc(Xfer *);
+public:
+protected:
 	virtual void xfer(Xfer *);
+public:
+protected:
 	virtual void loadPostProcess();
+public:
 
 private:
 	TProp m_props[4000];

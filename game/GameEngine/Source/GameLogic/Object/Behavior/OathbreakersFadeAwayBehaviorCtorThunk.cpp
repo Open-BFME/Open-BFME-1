@@ -48,7 +48,9 @@ class OathbreakersFadeAwayBehavior : public UpdateModule
 {
 public:
 	OathbreakersFadeAwayBehavior(Thing *, const ModuleData *);
+protected:
 	virtual ~OathbreakersFadeAwayBehavior();
+public:
 
 private:
 	bool m_f20;

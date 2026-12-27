@@ -6,6 +6,18 @@
 #include <list>
 #include "ascii_string.h"
 #include "Common/UnicodeString.h"
+extern "C" void __identifier("?get@BFMERopeDrawableGetPositionShim@@QBEPBUCoord3D@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeAccepts@Gen_000652A0@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?bfmeIsClear@Gen_004891C0@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?isBeyondRange@Rva005A49E0RangeTest@@QBE_NPBURva005A49E0Point@@0@Z")() throw(...);
+extern "C" void __identifier("?areSelectedObjectsControllable@InGameUI@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?bfmeGo1059C@@YAXXZ")() throw(...);
+extern "C" void __identifier("?test@Rva003968A0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?appendLocationArgument@GameMessage@@QAEXABUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?isAbleToAttack@Object@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?getAbleToAttackSpecificObject@Object@@QBE?AW4CanAttackResult@@W4AbleToAttackType@@PBV1@W4CommandSourceType@@@Z")() throw(...);
+extern "C" void __identifier("?getAbleToAttackSpecificObject@Object@@QBE?AW4CanAttackResult@@W4AbleToAttackType@@PBV1@W4CommandSourceType@@W4WeaponSlotType@@@Z")() throw(...);
+extern "C" void __identifier("?iterateObjects@Player@@QBEHP6AXPAVObject@@PAX@Z1@Z")() throw(...);
 inline UnicodeString::~UnicodeString() { ((StringBase<wchar_t>*)this)->releaseBuffer(); }
 class Coord3D { public: float x,y,z; };
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
@@ -24,7 +36,7 @@ class GameMessage { public:
  Type getType() const { return m_type; }
  const GameMessageArgumentType* getArgument(int) const;
  void appendBooleanArgument(bool); void appendObjectIDArgument(unsigned);
- void appendLocationArgument(const struct Coord3D&);
+ __forceinline void appendLocationArgument(const struct Coord3D& a0) { union { void (*raw)(); void (GameMessage::*call)(const struct Coord3D&); } u; u.raw = __identifier("?appendLocationArgument@GameMessage@@QAEXABUCoord3D@@@Z"); (this->*u.call)(a0); }
 };
 #include "../../../Include/Common/Enums/GameMessageDisposition.h"
 enum CommandEvaluateType { DO_COMMAND, DO_HINT, DO_EVALUATE };
@@ -61,26 +73,26 @@ public:
  const Coord3D* getPosition() const { return &m_position; }
  bool isKindOf(int k) const { return ((const Thing*)this)->isKindOf((KindOfType)k); }
  bool isLocallyControlled() const;
- bool rva001C9C10() const;
- int rva001C77B0(int,const Object*,int) const;
- int rva001BE310(int,const Object*,const Coord3D*,int) const;
+ __forceinline bool rva001C9C10() const { union { void (*raw)(); bool (Object::*call)() const; } u; u.raw = __identifier("?isAbleToAttack@Object@@QBE_NXZ"); return (this->*u.call)(); }
+ __forceinline int rva001C77B0(int a0, const Object* a1, int a2) const { union { void (*raw)(); int (Object::*call)(int, const Object*, int) const; } u; u.raw = __identifier("?getAbleToAttackSpecificObject@Object@@QBE?AW4CanAttackResult@@W4AbleToAttackType@@PBV1@W4CommandSourceType@@@Z"); return (this->*u.call)(a0, a1, a2); }
+ __forceinline int rva001BE310(int a0, const Object* a1, const Coord3D* a2, int a3) const { union { void (*raw)(); int (Object::*call)(int, const Object*, const Coord3D*, int) const; } u; u.raw = __identifier("?getAbleToAttackSpecificObject@Object@@QBE?AW4CanAttackResult@@W4AbleToAttackType@@PBV1@W4CommandSourceType@@W4WeaponSlotType@@@Z"); return (this->*u.call)(a0, a1, a2, a3); }
  SpawnBehaviorInterface* getSpawnBehaviorInterface() const;
 
 };
 
-class Drawable { public: char pad00[0xfc]; Object* m_object; Object* getObject() const { return m_object; } const Coord3D* getPosition() const; };
+class Drawable { public: char pad00[0xfc]; Object* m_object; Object* getObject() const { return m_object; } __forceinline const Coord3D* getPosition() const { union { void (*raw)(); const Coord3D* (Drawable::*call)() const; } u; u.raw = __identifier("?get@BFMERopeDrawableGetPositionShim@@QBEPBUCoord3D@@XZ"); return (this->*u.call)(); } };
 class PlayerTemplate { public: char pad00[0xe4]; AsciiString m_beaconTemplate; const AsciiString& getBeaconTemplate() const { return m_beaconTemplate; } };
 class Player { public: char pad00[4]; PlayerTemplate* m_playerTemplate;
  const PlayerTemplate* getPlayerTemplate() const { return m_playerTemplate; }
  bool isPlayerActive() const;
  Object* rva000D4660(bool,Object**) const;
- int iterateObjects(int (*)(Object*,void*),void*) const;
+ typedef int (*IterateObjectsFn)(Object*,void*); __forceinline int iterateObjects(IterateObjectsFn a0, void* a1) const { union { void (*raw)(); int (Player::*call)(IterateObjectsFn, void*) const; } u; u.raw = __identifier("?iterateObjects@Player@@QBEHP6AXPAVObject@@PAX@Z1@Z"); return (this->*u.call)(a0, a1); }
  void countObjectsByThingTemplate(int,const ThingTemplate* const*,bool,int*,bool) const;
 };
 class PlayerList { public: char pad00[0xc]; Player* m_localPlayer; Player* getLocalPlayer() const { return m_localPlayer; } };
 class ControlBar { public: const CommandButton* findCommandButton(const AsciiString&); void togglePurchaseScience(); };
 class GameLogic { public: char pad00[0x91]; bool m_showBehindBuildingMarkers; char pad92[0x7a]; int m_mode;
- bool isInMultiplayerGame(); bool rva000652A0() const; bool isInReplayGame() const { return m_mode==3; }
+ bool isInMultiplayerGame(); __forceinline bool rva000652A0() const { union { void (*raw)(); bool (GameLogic::*call)() const; } u; u.raw = __identifier("?bfmeAccepts@Gen_000652A0@@QBEHXZ"); return (this->*u.call)(); } bool isInReplayGame() const { return m_mode==3; }
 };
 // TU-local field view of retail's GlobalData; the one writable global at
 // 0x012ED5C8 is declared with EA's own class below and cast at each use.
@@ -90,11 +102,11 @@ class RvaGlobalDataView { public:
  char padb90[0xc9]; bool m_TiVOFastMode;
 };
 class Mouse { public: char pad00[0x10ec]; unsigned m_dragTolerance; char pad10f0[4]; unsigned m_clickTime;
- bool rva005A49E0(const ICoord2D*,const ICoord2D*) const;
+ __forceinline bool rva005A49E0(const ICoord2D* a0, const ICoord2D* a1) const { union { void (*raw)(); bool (Mouse::*call)(const ICoord2D*, const ICoord2D*) const; } u; u.raw = __identifier("?isBeyondRange@Rva005A49E0RangeTest@@QBE_NPBURva005A49E0Point@@0@Z"); return (this->*u.call)(a0, a1); }
 };
 class Radar { public: bool rva00107140(Coord3D*); };
-class Rva004891C0 { public: char pad00[0x4d]; bool field4d; bool test() const; };
-class Rva003968A0 { public: bool test(); };
+class Rva004891C0 { public: char pad00[0x4d]; bool field4d; __forceinline bool test() const { union { void (*raw)(); bool (Rva004891C0::*call)() const; } u; u.raw = __identifier("?bfmeIsClear@Gen_004891C0@@QBEHXZ"); return (this->*u.call)(); } };
+class Rva003968A0 { public: __forceinline bool test() { union { void (*raw)(); bool (Rva003968A0::*call)(); } u; u.raw = __identifier("?test@Rva003968A0@@QAEHXZ"); return (this->*u.call)(); } };
 enum RecorderModeType { RECORDER_NONE };
 class RecorderClass { public: RecorderModeType getMode(); };
 enum NameKeyType { NAMEKEY_NONE };
@@ -199,8 +211,8 @@ public:
  bool field12b8; bool field12b9; bool field12ba; bool field12bb;
  bool isInForceAttackMode() const { return m_forceAttackMode; }
  bool getInputEnabled();
- bool rva0043EC00() const;
- void rva0043CEC0();
+ __forceinline bool rva0043EC00() const { union { void (*raw)(); bool (InGameUI::*call)() const; } u; u.raw = __identifier("?areSelectedObjectsControllable@InGameUI@@QBE_NXZ"); return (this->*u.call)(); }
+ __forceinline void rva0043CEC0() { union { void (*raw)(); void (InGameUI::*call)(); } u; u.raw = __identifier("?bfmeGo1059C@@YAXXZ"); (this->*u.call)(); }
 
 };
 
@@ -623,7 +635,8 @@ class Rva005127A0InGameChat;
 extern Rva005127A0InGameChat *g_Rva005127A0InGameChat;
 void rva00511CC0(int);
 void HideInGameChat();
-void rva0052B2A0();
+extern "C" void __identifier("?step@Rva0052B2A0@@QAEXXZ")() throw(...);
+#define rva0052B2A0 __identifier("?step@Rva0052B2A0@@QAEXXZ")
 void rva00569D80();
 void Rva004C1040(int);
 int Rva00459060(bool);
@@ -631,7 +644,8 @@ int Rva00459060(bool);
 // table below names the thunk j_00028ace (reaching ?bfmeGo1000B at
 // 0x005A9B00) instead of spelling the target body.
 extern "C" void __identifier("?bfmeGo1000B@@YAHPAVBfmeThing1000@@PAUBfmeSlot1000@@@Z")() throw(...);
-void pickAndPlayUnitVoiceResponse(const DrawableList*,GameMessage::Type,PickAndPlayInfo* = 0);
+extern "C" void __identifier("?pickAndPlayUnitVoiceResponse@@YA_NPBV?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@W4Type@GameMessage@@PAVPickAndPlayInfo@@@Z")(const DrawableList*,GameMessage::Type,PickAndPlayInfo* = 0) throw(...);
+#define pickAndPlayUnitVoiceResponse __identifier("?pickAndPlayUnitVoiceResponse@@YA_NPBV?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@W4Type@GameMessage@@PAVPickAndPlayInfo@@@Z")
 
 class CommandTranslator { public:
  virtual GameMessageDisposition translateGameMessage(const GameMessage*);

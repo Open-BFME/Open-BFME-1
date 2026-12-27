@@ -26,7 +26,9 @@ public:
 	~AsciiString() { releaseBuffer(); }
 	void set(const AsciiString &other);
 	AsciiString &operator=(const AsciiString &other);
+protected:
 	void releaseBuffer();
+public:
 	Bool isNotEmpty() const
 	{
 		return m_data != 0 && *((unsigned short *)((char *)m_data + 4)) != 0;

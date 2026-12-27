@@ -223,7 +223,9 @@ public:
 		m_id = INVALID_ID;
 		m_sellFrame = 0;
 	}
+protected:
 	virtual ~ObjectSellInfo();
+public:
 
 	ObjectID m_id;										///< retail this+0x04
 	unsigned int m_sellFrame;							///< retail this+0x08

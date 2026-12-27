@@ -80,7 +80,9 @@ class SlowDeathBehavior : public UpdateModule,
 {
 public:
 	SlowDeathBehavior(Thing *, const ModuleData *);
+protected:
 	virtual ~SlowDeathBehavior();
+public:
 	virtual void slowDeathSlot();
 	virtual void dieSlot();
 private:

@@ -13,6 +13,8 @@
 #include <map>
 #include <hash_map>
 #include <algorithm>
+extern "C" void __identifier("?invoke@Rva0046DEF0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva0046DBB0@@QAEXXZ")() throw(...);
 
 typedef std::map<AsciiString, GameWindow *> S3WindowTree;
 
@@ -28,8 +30,8 @@ extern void *g_rva012F198CLoadScreen;
 #define g_s3Guard reinterpret_cast<S3Guard **>(&g_rva012F198CLoadScreen)
 
 struct S4Holder0046DBB0 {
-	void take0046DEF0(const AsciiString &);
-	void take0046DBB0(const AsciiString &);
+	__forceinline void take0046DEF0(const AsciiString & a0) { union { void (*raw)(); void (S4Holder0046DBB0::*call)(const AsciiString &); } u; u.raw = __identifier("?invoke@Rva0046DEF0@@QAEXXZ"); (this->*u.call)(a0); }
+	__forceinline void take0046DBB0(const AsciiString & a0) { union { void (*raw)(); void (S4Holder0046DBB0::*call)(const AsciiString &); } u; u.raw = __identifier("?invoke@Rva0046DBB0@@QAEXXZ"); (this->*u.call)(a0); }
 };
 class WindowManager;
 extern WindowManager *g_rva012F19E8WindowManager;

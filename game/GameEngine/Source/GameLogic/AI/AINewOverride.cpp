@@ -104,7 +104,9 @@ public:
 class AISideBuildList
 {
 public:
+protected:
 	virtual ~AISideBuildList();
+public:
 	AISideBuildList(AsciiString side) : m_side(side), m_buildList(0), m_next(0) {}
 
 	AsciiString m_side;

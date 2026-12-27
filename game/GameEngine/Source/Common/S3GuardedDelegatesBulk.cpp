@@ -1,3 +1,4 @@
+extern "C" void __identifier("?evaluateContextCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PAVDrawable@@PBVCoord3D@@W4CommandEvaluateType@1@@Z")() throw(...);
 // Thirty-six guarded delegates, written from the shape they share.
 //
 // Each reads one pointer -- a member at a fixed offset, or a global -- and
@@ -143,7 +144,7 @@ private:
 class Gen_0042E700Target
 {
 public:
-	int bfmeForward(void *a0, void *a1, void *a2);		// retail 0x0002282C
+	__forceinline int bfmeForward(void * a0, void * a1, void * a2) { union { void (*raw)(); int (Gen_0042E700Target::*call)(void *, void *, void *); } u; u.raw = __identifier("?evaluateContextCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PAVDrawable@@PBVCoord3D@@W4CommandEvaluateType@1@@Z"); return (this->*u.call)(a0, a1, a2); }		// retail 0x0002282C
 };
 class Gen_0042E700
 {

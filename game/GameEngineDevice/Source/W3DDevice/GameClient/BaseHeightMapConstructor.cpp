@@ -75,7 +75,7 @@ public:
  BaseHeightMapRenderObjClass();
  virtual ~BaseHeightMapRenderObjClass();
  virtual void ReleaseResources(); virtual void ReAcquireResources();
- virtual void crc(void*); virtual void xfer(void*); virtual void loadPostProcess();
+ virtual void crc(void*); virtual void xfer(void*); protected: virtual void loadPostProcess(); public:
  unsigned fieldD0; // +0xD0
  unsigned fieldD4; // +0xD4
  TextureRef006CFAE0 textureD8; // +0xD8

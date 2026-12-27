@@ -44,10 +44,18 @@ public:
 class Squad
 {
 public:
+protected:
 	virtual ~Squad();
+public:
+protected:
 	virtual void crc(Xfer *);
+public:
+protected:
 	virtual void xfer(Xfer *);
+public:
+protected:
 	virtual void loadPostProcess();
+public:
 
 	_STL::vector<ObjectID> m_objectIDs;
 	_STL::vector<void *> m_objectsCached;

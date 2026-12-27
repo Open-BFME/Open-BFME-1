@@ -255,7 +255,9 @@ public:
 	virtual void update();
 	virtual const char *GetSnapshotName();
 	virtual void LoadPostProcess();
+protected:
 	virtual void DoXfer(Xfer &);
+public:
 	virtual void removeMilitarySubtitle();
 	virtual void stopCameoMovie();
 protected:

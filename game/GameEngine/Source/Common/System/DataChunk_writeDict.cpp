@@ -96,7 +96,9 @@ private:
 class Mapping
 {
 public:
+protected:
 	virtual ~Mapping();
+public:
 
 	Mapping *next;
 	AsciiString name;

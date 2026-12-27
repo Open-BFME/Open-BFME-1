@@ -357,7 +357,9 @@ class Particle : public Rva005CF330ParticleBase
 {
 public:
 	Particle(const BfmeParticleSystemHandle &system, const ParticleInfo *info);
+protected:
 	virtual ~Particle();
+public:
 	virtual const char *GetSnapshotName();
 	virtual void LoadPostProcess();
 	virtual void DoXfer(Xfer &);

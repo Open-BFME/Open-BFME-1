@@ -248,10 +248,12 @@ private:
 extern GameLogic *TheGameLogic;
 
 class ObjectTracker
-{
+{ friend class PropagandaTowerBehavior;
 public:
 	ObjectTracker() : objectID( INVALID_ID ), next( 0 ) {}
+protected:
 	virtual ~ObjectTracker();
+public:
 
 	ObjectID objectID;
 	ObjectTracker *next;

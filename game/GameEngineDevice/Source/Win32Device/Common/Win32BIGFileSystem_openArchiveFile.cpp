@@ -34,8 +34,8 @@ static inline UnsignedInt swapTableInt( UnsignedInt v )
 }
 
 
-struct ArchivedFileInfo
-{
+class ArchivedFileInfo
+{ public:
 	AsciiString m_filename;
 	AsciiString m_archiveFilename;
 	UnsignedInt m_offset;

@@ -194,7 +194,9 @@ class ControlBar
 public:
 	const CommandButton *findCommandButton(const AsciiString &name);
 private:
+public:
 	void setControlCommand(GameWindow *button, const CommandButton *commandButton);
+private:
 };
 
 extern NameKeyGenerator *TheNameKeyGenerator;

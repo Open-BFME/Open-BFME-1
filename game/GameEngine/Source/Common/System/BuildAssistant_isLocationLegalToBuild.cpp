@@ -21,6 +21,7 @@
 typedef unsigned int ObjectID;
 
 #include "../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+extern "C" void __identifier("?isQuickPathAvailable@AIUpdateInterface@@QBE_NPBUCoord3D@@@Z")() throw(...);
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 #include "../../../Include/Common/Enums/PathfindLayerEnum.h"
@@ -112,7 +113,7 @@ class AIUpdateInterface
 {
 public:
 	Bool isPathAvailable( const Coord3D *destination ) const;
-	Bool isQuickPathAvailable( const Coord3D *destination ) const;
+	__forceinline Bool isQuickPathAvailable(const Coord3D * a0) const { union { void (*raw)(); Bool (AIUpdateInterface::*call)(const Coord3D *) const; } u; u.raw = __identifier("?isQuickPathAvailable@AIUpdateInterface@@QBE_NPBUCoord3D@@@Z"); return (this->*u.call)(a0); }
 };
 
 #define BFME_HAVE_OBJECTID

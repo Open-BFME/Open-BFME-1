@@ -28,7 +28,9 @@ class RefCountClass
 {
 public:
 	RefCountClass() : m_refCount(0) {}
+protected:
 	virtual ~RefCountClass();
+public:
 
 private:
 	volatile long m_refCount;

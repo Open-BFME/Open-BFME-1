@@ -205,7 +205,9 @@ public:
      call.symbol = &__identifier("?DoXfer@Object@@MAEXAAVXfer@@@Z");
      (reinterpret_cast<Body &>(static_cast<Snapshot &>(*this)).*call.member)(a1);
  }
+protected:
 	virtual void reactToTransformChange(const Matrix3D *, const Coord3D *, Real);
+public:
 	virtual void base064Slot0(); virtual void base06CSlot0(); virtual void base070Slot0();
 	virtual void vbaseSlot0(); virtual void vbaseSlot1(); virtual void vbaseSlot2(); virtual void vbaseSlot3(); virtual void vbaseSlot4();
 	virtual void setTeam(Team *team);

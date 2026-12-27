@@ -57,7 +57,9 @@ class SubtitleEntry
 public:
 	SubtitleEntry(const UnicodeString &text, UnsignedInt color, Int style,
 		Int alignment, Int line, Int startFrame, Int endFrame);
+protected:
 	virtual ~SubtitleEntry();
+public:
 
 private:
 	UnicodeString m_text;

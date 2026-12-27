@@ -62,7 +62,9 @@ class SmartBombTargetHomingUpdate : public UpdateModule,
 {
 public:
     SmartBombTargetHomingUpdate(Thing *, const ModuleData *);
+protected:
     virtual ~SmartBombTargetHomingUpdate();
+public:
 
 private:
     unsigned int m_targetX;

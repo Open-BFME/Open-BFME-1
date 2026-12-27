@@ -52,7 +52,9 @@ class StringBase
 private:
 	friend class AsciiString;
 	StringBase() : m_data(0) { }
+public:
 	void set(const StringBase<T> &source);
+private:
 	void releaseBuffer();
 	void *m_data;
 };

@@ -17,10 +17,12 @@ private:
 };
 
 class DynamicAudioEventRTS
-{
+{ friend class AudioArray;
 public:
 	DynamicAudioEventRTS(const DynamicAudioEventRTS &that) : m_event(that.m_event) {}
+protected:
 	virtual ~DynamicAudioEventRTS();
+public:
 
 	AudioEventRTS m_event;
 };

@@ -12,6 +12,7 @@
 
 #include "coord3d.h"
 #include <math.h>
+extern "C" void __identifier("?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z")() throw(...);
 typedef bool Bool;
 typedef float Real;
 inline Coord3D::Coord3D() {}
@@ -45,7 +46,7 @@ extern void j_000294e2();
 class Pathfinder
 {
 public:
-    bool slowDoesPathExistRva003EDF90(Object *obj, const Coord3D *from, const Coord3D *to, ObjectID ignore);
+    __forceinline bool slowDoesPathExistRva003EDF90(Object * a0, const Coord3D * a1, const Coord3D * a2, ObjectID a3) { union { void (*raw)(); bool (Pathfinder::*call)(Object *, const Coord3D *, const Coord3D *, ObjectID); } u; u.raw = __identifier("?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z"); return (this->*u.call)(a0, a1, a2, a3); }
     bool adjustToPossibleDestination(Object *obj, const LocomotorSet &set, Coord3D *dest);
     int lineBlocked(Object *obj, int surfaces, PathfindLayerEnum layer, const Coord3D *from, const Coord3D *to);
     void removeGoal003E3D20(Object *obj);

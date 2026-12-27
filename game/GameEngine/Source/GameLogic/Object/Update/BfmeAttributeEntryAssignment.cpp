@@ -128,7 +128,8 @@ struct BfmeAttributeEntryPool
 struct Rva00EF1000Storage;
 extern Rva00EF1000Storage Rva00EF1000Global;
 #define TheBfmeAttributePool (reinterpret_cast<BfmeAttributeEntryPool &>(Rva00EF1000Global))
-extern void bfmeDestroyAttributeEntry(Gen_t_0039e9d0_p128pod *entry);
+extern "C" void __identifier("?rva0039E2B0ResolveNames@ObjectFilter@@SAXPAV1@@Z")(Gen_t_0039e9d0_p128pod *entry) throw(...);
+#define bfmeDestroyAttributeEntry __identifier("?rva0039E2B0ResolveNames@ObjectFilter@@SAXPAV1@@Z")
 
 void bfmeDestroyAttributePoolEntries()
 {

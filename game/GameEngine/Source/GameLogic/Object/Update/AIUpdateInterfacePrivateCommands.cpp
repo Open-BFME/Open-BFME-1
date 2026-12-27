@@ -427,7 +427,9 @@ protected:
 	void playMoveVoiceResponse(const Coord3D *position);
 	void playAttackVoiceResponse(Object *victim);
 	void playAttackVoiceResponse(const Coord3D *position);
+public:
 	void setCurrentVictim(const Object *victim);
+protected:
 
 	unsigned char m_unmodelled_04[4];
 	Object *m_object;

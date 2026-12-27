@@ -93,7 +93,9 @@ static bool operator==(const AsciiString &a, const AsciiString &b) { return a.co
 class Mapping
 {
 public:
+protected:
 	virtual ~Mapping();					// MemoryPoolObject vptr at this+0x00
+public:
 
 	Mapping *next;						// this+0x04
 	AsciiString name;					// this+0x08

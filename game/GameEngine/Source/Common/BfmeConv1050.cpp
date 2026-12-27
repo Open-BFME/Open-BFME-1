@@ -1,3 +1,4 @@
+extern "C" void __identifier("??0Bfme5TripleSubsystem@@QAE@HHH@Z")() throw(...);
 // Open-BFME5 conversions.
 
 void bfmeReset1050(int n);
@@ -118,7 +119,7 @@ class BfmeF1050
 {
 public:
 	BfmeF1050 *bfmeGo1050F(int a, int b, int c);
-	void bfmeBaseF1050(int a, int b, int c);
+	__forceinline void bfmeBaseF1050(int a0, int a1, int a2) { union { void (*raw)(); void (BfmeF1050::*call)(int, int, int); } u; u.raw = __identifier("??0Bfme5TripleSubsystem@@QAE@HHH@Z"); (this->*u.call)(a0, a1, a2); }
 
 	void *m_bfmeVfptr;
 };

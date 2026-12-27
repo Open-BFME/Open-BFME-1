@@ -94,7 +94,9 @@ public:
 	}
 
 private:
+protected:
 	void releaseBuffer();
+private:
 };
 
 static __forceinline Int compareWide(const WideChar *text, const WideChar *otherText, Int count)

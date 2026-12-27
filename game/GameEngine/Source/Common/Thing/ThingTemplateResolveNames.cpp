@@ -16,7 +16,9 @@ public:
 	void clear() { releaseBuffer(); }
 
 private:
+protected:
 	void releaseBuffer();
+private:
 
 	void *m_data;
 };

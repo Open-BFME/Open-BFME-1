@@ -11,7 +11,9 @@
 class NetCommandMsg
 {
 protected:
+public:
 	virtual ~NetCommandMsg();
+protected:
 };
 
 class NetAckBothCommandMsg : public NetCommandMsg

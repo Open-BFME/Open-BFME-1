@@ -71,7 +71,9 @@ public:
 	void showSpecialPowerShortcut(void);
 
 private:
+protected:
 	void populateSpecialPowerShortcut(Player *player);	///< ILT thunk at 0x00024695
+private:
 
 	unsigned char m_unreconstructed_00[0xCC];
 	GameWindow *m_specialPowerShortcutButtons[10];		///< retail this+0xCC

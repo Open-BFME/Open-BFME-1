@@ -48,7 +48,9 @@ protected:
 	bool cast_ray_brute_force(RayCollisionTestClass &raytest);
 
 private:
+protected:
 	bool intersect_obbox_brute_force(OBBoxIntersectionTestClass &boxtest);
+private:
 
 	unsigned char m_unmodelled_000[0x90];
 	AABTreeClass *CullTree;				// this+0x90

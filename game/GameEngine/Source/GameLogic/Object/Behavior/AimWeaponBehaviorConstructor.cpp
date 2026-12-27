@@ -69,7 +69,9 @@ class AimWeaponBehavior : public UpdateModule
 {
 public:
 	AimWeaponBehavior(Thing *, const ModuleData *);
+protected:
 	virtual ~AimWeaponBehavior();
+public:
 
 private:
 	bool m_unreconstructed_20;

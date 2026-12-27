@@ -104,7 +104,8 @@ Xfer & Rva0010C3C0(MidVirtualSlot90Receiver *receiver, void *context);	// ILT 0x
 BfmeSeedTarget *bfmeHandOver_0000FFE2(BfmeSeedTarget *target, void *item);		// ILT 0x0000FFE2
 void bfmeHandOver_00012C65(BfmeSeedTarget *target, void *item);		// ILT 0x00012C65
 void bfmeHandOver_000353C8(BfmeSeedTarget *target, void *item);		// ILT 0x000353C8
-void bfmeHandOver_00044FD0(BfmeSeedTarget *target, void *item);		// ILT 0x00044FD0
+extern "C" void __identifier("?Rva0010C380@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")(BfmeSeedTarget *target, void *item) throw(...);
+#define bfmeHandOver_00044FD0 __identifier("?Rva0010C380@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")		// ILT 0x00044FD0
 
 class XferException
 {

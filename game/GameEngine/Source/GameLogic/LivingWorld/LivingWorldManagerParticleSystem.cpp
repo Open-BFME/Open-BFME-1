@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "../../../Include/Common/ScalarTypes.h"
+extern "C" void __identifier("?gen_copy_00610af0@@YAPAUGenNode_00610af0@@PAU1@00@Z")() throw(...);
 
 enum { FALSE = 0, TRUE = 1 };
 
@@ -61,9 +62,7 @@ namespace _STL
 class W3DAnimationInfoCopyShim
 {
 public:
-	static W3DAnimationInfo *copy(W3DAnimationInfo *first,
-		W3DAnimationInfo *last, W3DAnimationInfo *result,
-		const random_access_iterator_tag &, int *n);
+	static __forceinline W3DAnimationInfo * copy(W3DAnimationInfo * a0, W3DAnimationInfo * a1, W3DAnimationInfo * a2, const random_access_iterator_tag & a3, int * a4) { union { void (*raw)(); W3DAnimationInfo * (*call)(W3DAnimationInfo *, W3DAnimationInfo *, W3DAnimationInfo *, const random_access_iterator_tag &, int *); } u; u.raw = __identifier("?gen_copy_00610af0@@YAPAUGenNode_00610af0@@PAU1@00@Z"); return u.call(a0, a1, a2, a3, a4); }
 };
 }
 

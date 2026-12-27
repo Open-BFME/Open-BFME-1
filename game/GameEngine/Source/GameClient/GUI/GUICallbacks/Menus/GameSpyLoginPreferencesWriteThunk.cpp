@@ -33,7 +33,9 @@ private:
     StringBase(const T *text);
     StringBase(const StringBase<T> &other);
     ~StringBase();
+public:
     void concat(const T *text, int length);
+private:
 
     Header *m_data;
 private:

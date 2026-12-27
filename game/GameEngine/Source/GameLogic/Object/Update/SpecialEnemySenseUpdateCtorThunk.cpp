@@ -46,7 +46,9 @@ class SpecialEnemySenseUpdate : public UpdateModule
 {
 public:
     SpecialEnemySenseUpdate(Thing *, const ModuleData *);
+protected:
     virtual ~SpecialEnemySenseUpdate();
+public:
 };
 
 // ??0SpecialEnemySenseUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

@@ -210,7 +210,9 @@ private:
 		return (this->*call.member)(name);
 	}
 	void setPortraitByObject(Object *obj);
+public:
 	void setControlCommand(GameWindow *window, const CommandButton *commandButton);
+private:
 
 protected:
 	void populateUnderConstruction(Object *objectUnderConstruction);

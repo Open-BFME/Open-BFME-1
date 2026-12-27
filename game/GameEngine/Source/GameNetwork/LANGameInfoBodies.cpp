@@ -74,7 +74,9 @@ public:
 	~AsciiString() { releaseBuffer(); }
 
 private:
+protected:
 	void releaseBuffer();				// ?releaseBuffer@?$StringBase@D@@AAEXXZ
+private:
 
 	void *m_data;
 };

@@ -44,6 +44,7 @@
 // a different retail body.  Override it before any transitive include can
 // instantiate Drawable's inline pool glue.
 #include "Common/GameMemory.h"
+extern "C" void __identifier("?setTimeOfDay@WaterRenderObjClass@@QAEXW4TimeOfDay@@@Z")() throw(...);
 #pragma push_macro("MEMORY_POOL_GLUE_WITHOUT_GCMP")
 #undef MEMORY_POOL_GLUE_WITHOUT_GCMP
 extern "C" void free(void *);
@@ -411,7 +412,7 @@ void W3DGameClient::createRayEffectByTemplate( const Coord3D *start,
 class W3DGameClientWaterShim
 {
 public:
-	void setTimeOfDay(TimeOfDay tod);
+	__forceinline void setTimeOfDay(TimeOfDay a0) { union { void (*raw)(); void (W3DGameClientWaterShim::*call)(TimeOfDay); } u; u.raw = __identifier("?setTimeOfDay@WaterRenderObjClass@@QAEXW4TimeOfDay@@@Z"); (this->*u.call)(a0); }
 };
 
 extern "C" void __identifier("?setTimeOfDay@W3DShadowManager@@QAEXW4TimeOfDay@@@Z")() throw(...);

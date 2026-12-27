@@ -104,7 +104,9 @@ static inline TerrainVisualDispatch *bfmeTerrainVisual()
 
 struct DamageInfoInput
 {
+protected:
     virtual void xfer(Xfer *);
+public:
 	Int m_sourceID;
 	UnsignedShort m_a08;
 	Int m_damageType;
@@ -149,7 +151,9 @@ struct DamageInfoInput
 
 struct DamageInfoOutput
 {
+protected:
     virtual void xfer(Xfer *);
+public:
     Real m_actualDamageDealt;
     Real m_actualDamageClipped;
     Bool m_noEffect;
@@ -159,7 +163,9 @@ struct DamageInfo
 {
     // Retain inline code without emitting another DamageInfo constructor copy.
     __declspec(dllimport) __forceinline DamageInfo() {}
+protected:
     virtual void xfer(Xfer *);
+public:
     DamageInfoInput in;
     DamageInfoOutput out;
 };

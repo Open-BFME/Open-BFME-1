@@ -71,7 +71,9 @@ extern TerrainRoadCollection *TheTerrainRoads;
 class Bridge {
 public:
     Bridge(BridgeInfo &, Dict *, AsciiString, int);
+protected:
     virtual ~Bridge();
+public:
 private:
     Bridge *m_next;
     AsciiString m_templateName;

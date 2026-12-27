@@ -218,7 +218,9 @@ protected:
 	void populateSpecialPowerShortcut(Player *player);
 
 private:
+public:
 	void setControlCommand(GameWindow *window, const CommandButton *command);
+private:
 };
 
 extern ControlBar *TheControlBar;

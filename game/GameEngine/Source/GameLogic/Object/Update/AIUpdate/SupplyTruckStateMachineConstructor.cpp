@@ -44,7 +44,9 @@ protected:
 class SupplyTruckStateMachine : public StateMachine {
 public:
     SupplyTruckStateMachine(Object *);
+protected:
     virtual ~SupplyTruckStateMachine();
+public:
     static bool ownerIdle(State *, void *);
     static bool ownerDocking(State *, void *);
     // BFME-only condition: owner AI state equals 0x2f. Semantic name unproved.

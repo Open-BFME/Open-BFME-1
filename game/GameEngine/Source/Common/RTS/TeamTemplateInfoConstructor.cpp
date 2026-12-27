@@ -78,8 +78,12 @@ public:
  bool m_executeActions;
  AsciiString m_teamGenericScripts[MAX_GENERIC_SCRIPTS];
  virtual const char *snapshotNameAt000F0D60()const;
+protected:
  virtual void xfer(Xfer*);
+public:
+protected:
  virtual void loadPostProcess();
+public:
 };
 
 typedef char TeamTemplateInfoSize[sizeof(TeamTemplateInfo)==0x144 ? 1 : -1];

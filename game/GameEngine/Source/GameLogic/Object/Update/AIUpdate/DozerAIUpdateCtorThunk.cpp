@@ -79,7 +79,9 @@ class DozerAIUpdate : public AnimalAIUpdateBase,
 {
 public:
 	DozerAIUpdate(Thing *, const ModuleData *);
+protected:
 	virtual ~DozerAIUpdate();
+public:
 private:
 	DozerTaskInfo m_task[3];
 	void *m_dozerMachine;

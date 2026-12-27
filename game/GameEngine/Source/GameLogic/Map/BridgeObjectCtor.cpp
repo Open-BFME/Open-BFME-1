@@ -105,7 +105,9 @@ struct BridgeInfo {
 class Bridge {
 public:
     Bridge(Object *);
+protected:
     virtual ~Bridge();
+public:
     // Native coord3d.h spells Coord3D as class; the pre-existing caller pin
     // spells the same witnessed 12-byte coordinate parameter as struct.
     Object *createTower(Coord3D *, BridgeTowerType, const ThingTemplate *, Object *);

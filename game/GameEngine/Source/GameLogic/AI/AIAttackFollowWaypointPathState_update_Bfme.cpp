@@ -152,7 +152,9 @@ class AIFollowWaypointPathState : public State
 {
 public:
 	StateReturnType bfmeUpdate1888B0();			// ILT 0x00047EEC
+protected:
 	void computeGoal(Bool useGroupOffsets);			// ILT 0x00019DC1
+public:
 
 	unsigned char m_pad20[0x69 - 0x20];
 	Bool m_moveAsGroup;					// +0x69

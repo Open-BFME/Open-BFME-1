@@ -346,7 +346,9 @@ class AIDockState : public State
         m_24 = 0;
         m_28 = false;
     }
+protected:
     virtual ~AIDockState();
+public:
     int m_24;
     bool m_28;
 };
@@ -415,7 +417,9 @@ class AIGuardState : public State
     {
         m_24 = 0;
     }
+protected:
     virtual ~AIGuardState();
+public:
     int m_24;
 };
 class AIGuardRetaliateState : public State
@@ -446,7 +450,9 @@ class AIHuntState : public State
         m_24 = 0;
         m_28 = 0;
     }
+protected:
     virtual ~AIHuntState();
+public:
     int m_24, m_28;
 };
 class AIAttackAreaState : public State
@@ -468,7 +474,9 @@ class AIFaceState : public AIIdleState
         m_mode = mode;
         m_canTurnInPlace = false;
     }
+protected:
     virtual ~AIFaceState();
+public:
     int m_mode;
     bool m_canTurnInPlace;
 };

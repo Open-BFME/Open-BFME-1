@@ -23,7 +23,9 @@ class FXListAtBonePosFXNugget : public FXNugget
 {
 public:
 	FXListAtBonePosFXNugget();
+protected:
 	virtual ~FXListAtBonePosFXNugget();
+public:
 
 private:
 	const FXList *m_fx;

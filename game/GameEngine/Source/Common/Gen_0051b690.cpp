@@ -16,7 +16,8 @@
 // in ecx and ecx already holds it there -- writing a member call instead
 // would make the compiler reload ecx that retail does not reload.
 
-void b_00490420(void);
+extern "C" void __identifier("??0Gen_00490420@@QAE@XZ")(void) throw(...);
+#define b_00490420 __identifier("??0Gen_00490420@@QAE@XZ")
 extern "C" void __cdecl __identifier("??_GGen_dtor_0051bcb0@@UAEPAXI@Z")();
 extern "C" void __cdecl __identifier("?Rva0051B6E0Ret4@@YGXPAX@Z")();
 extern "C" void __cdecl __identifier("?Rva0051BCE0@@YGXPAX@Z")();

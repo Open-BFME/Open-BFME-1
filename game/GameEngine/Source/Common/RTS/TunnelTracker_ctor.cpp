@@ -44,10 +44,18 @@ class TunnelTracker : public MemoryPoolObject
 public:
 	TunnelTracker(void);
 
+protected:
 	virtual ~TunnelTracker();
+public:
+protected:
 	virtual void crc(Xfer *xfer);
+public:
+protected:
 	virtual void xfer(Xfer *xfer);
+public:
+protected:
 	virtual void loadPostProcess(void);
+public:
 
 private:
 

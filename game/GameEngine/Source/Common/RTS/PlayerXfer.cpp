@@ -116,7 +116,9 @@ class Squad
 {
 public:
 	Squad() : m_04(0), m_08(0), m_0c(0), m_10(0), m_14(0), m_18(0) {}
+protected:
 	virtual ~Squad();
+public:
 	UnsignedInt m_04, m_08, m_0c, m_10, m_14, m_18;
 };
 class Rva000D6CF0BitFlags

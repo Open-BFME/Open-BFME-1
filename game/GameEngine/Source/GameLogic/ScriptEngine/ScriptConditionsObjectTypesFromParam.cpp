@@ -32,7 +32,9 @@ private:
 	void releaseBuffer();
 
 private:
+public:
 	void set(const StringBase<T> &other);
+private:
 
 private:
 	StringInlineData<T> *m_data;

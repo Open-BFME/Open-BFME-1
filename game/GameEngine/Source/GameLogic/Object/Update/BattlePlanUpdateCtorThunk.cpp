@@ -139,7 +139,9 @@ class BattlePlanUpdate : public UpdateModule, public SpecialPowerUpdateInterface
 {
 public:
 	BattlePlanUpdate(Thing *thing, const ModuleData *moduleData);
+protected:
 	virtual ~BattlePlanUpdate();
+public:
 	const BattlePlanUpdateModuleData *getBattlePlanUpdateModuleData() const
 	{
 		return *(const BattlePlanUpdateModuleData * const *)((const unsigned char *)this + 4);

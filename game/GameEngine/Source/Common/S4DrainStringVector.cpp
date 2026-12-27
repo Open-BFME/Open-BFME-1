@@ -58,6 +58,10 @@
 #include <vector>
 
 #include "ascii_string.h"
+extern "C" void __identifier("?invoke@Rva0046DEF0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva0046DE10@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva0046DD00@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva0046DBB0@@QAEXXZ")() throw(...);
 
 // Retail's clear() destroys each element with an out-of-line call to
 // ??1AsciiString (0x0005EE90 through its ILT) rather than expanding the inline
@@ -69,10 +73,10 @@
 
 struct S4Holder0046DBB0
 {
-	void take0046DBB0( const AsciiString &s );
-	void take0046DD00( const AsciiString &s );
-	void take0046DE10( const AsciiString &s );
-	void take0046DEF0( const AsciiString &s );
+	__forceinline void take0046DBB0(const AsciiString & a0) { union { void (*raw)(); void (S4Holder0046DBB0::*call)(const AsciiString &); } u; u.raw = __identifier("?invoke@Rva0046DBB0@@QAEXXZ"); (this->*u.call)(a0); }
+	__forceinline void take0046DD00(const AsciiString & a0) { union { void (*raw)(); void (S4Holder0046DBB0::*call)(const AsciiString &); } u; u.raw = __identifier("?invoke@Rva0046DD00@@QAEXXZ"); (this->*u.call)(a0); }
+	__forceinline void take0046DE10(const AsciiString & a0) { union { void (*raw)(); void (S4Holder0046DBB0::*call)(const AsciiString &); } u; u.raw = __identifier("?invoke@Rva0046DE10@@QAEXXZ"); (this->*u.call)(a0); }
+	__forceinline void take0046DEF0(const AsciiString & a0) { union { void (*raw)(); void (S4Holder0046DBB0::*call)(const AsciiString &); } u; u.raw = __identifier("?invoke@Rva0046DEF0@@QAEXXZ"); (this->*u.call)(a0); }
 };
 
 // Retail's holder global at 0x012F19E8 is EA's WindowManager singleton (defined

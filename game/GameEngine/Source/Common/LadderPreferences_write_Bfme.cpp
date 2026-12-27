@@ -29,7 +29,9 @@ private:
     StringBase() : m_data(0) {}
     StringBase(const StringBase<T> &source);
     StringBase(const T *source);
+public:
     void set(const StringBase<T> &source);
+private:
     void releaseBuffer();
 
 protected:

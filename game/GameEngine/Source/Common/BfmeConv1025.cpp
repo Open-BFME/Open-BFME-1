@@ -1,3 +1,4 @@
+extern "C" void __identifier("?Render_Obj_Exists_Impl@AssetManagerImpl@@QAE_NPBD@Z")() throw(...);
 // Open-BFME5 conversions.
 
 class BfmeB1025
@@ -120,7 +121,7 @@ int BfmeC1025::bfmeGo1025C(void)
 class BfmeP1025
 {
 public:
-	char bfmeSay1025(char *t);
+	__forceinline char bfmeSay1025(char * a0) { union { void (*raw)(); char (BfmeP1025::*call)(char *); } u; u.raw = __identifier("?Render_Obj_Exists_Impl@AssetManagerImpl@@QAE_NPBD@Z"); return (this->*u.call)(a0); }
 };
 
 

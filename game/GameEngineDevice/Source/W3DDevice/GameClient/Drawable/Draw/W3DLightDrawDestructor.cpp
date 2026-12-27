@@ -13,7 +13,7 @@
 
 class ChunkLoadClass;
 class ChunkSaveClass;
-class Coord3D;
+struct Coord3D;
 class Matrix3D;
 class MemoryPool;
 class PersistFactoryClass;

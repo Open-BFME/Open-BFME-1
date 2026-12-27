@@ -180,7 +180,9 @@ public:
 	BFME_TABLE_SLOT( update0, UpdateModuleInterface, "?Rva00291F20@Rva00291F20Self@@QAEIXZ" )
 	BFME_TABLE_SLOT( update1, UpdateModuleInterface, "?getDisabledTypesToProcess@PropagandaTowerBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 	EntEnragedUpdate(Thing *, const ModuleData *);
+protected:
 	virtual ~EntEnragedUpdate();
+public:
 
 private:
 	int m_value;

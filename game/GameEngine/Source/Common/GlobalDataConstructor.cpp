@@ -225,7 +225,9 @@ public:
 	void set(const char *s, int len);
 	void set(const char *s) { set(s, strlen(s)); }
 	void clear() { releaseBuffer(); }
+protected:
 	void releaseBuffer(); // Retail AsciiString::clear() delegates to this pinned release path.
+public:
 
 	void *m_data;
 };

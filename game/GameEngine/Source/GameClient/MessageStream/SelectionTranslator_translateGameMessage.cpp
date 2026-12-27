@@ -65,6 +65,7 @@
 
 #include <hash_map>
 #include "GameLogic/TerrainLogic.h"
+extern "C" void __identifier("?rva00442fd0@InGameUI@@QAEHP6A_NPAVDrawable@@PAX@Z1@Z")() throw(...);
 Bool areAllSelected(const DrawableList &listToCheck);
 extern Int Rva00459060(Bool mode);
 namespace Rva005B8520ABI {
@@ -388,7 +389,8 @@ public:
 class Rva005B8520UILasso {
 public:
     void appendPoint(Rva005B8520Point point);
-    Int iterate(Bool (*callback)(Drawable *, void *), void *data);
+    typedef Bool (*IterateFn)(Drawable *, void *);
+    __forceinline Int iterate(IterateFn a0, void * a1) { union { void (*raw)(); Int (Rva005B8520UILasso::*call)(IterateFn, void *); } u; u.raw = __identifier("?rva00442fd0@InGameUI@@QAEHP6A_NPAVDrawable@@PAX@Z1@Z"); return (this->*u.call)(a0, a1); }
 };
 class BfmeOwnerVNY { public: void bfmeResetVNY(); };
 static __forceinline void resetLasso() { ((BfmeOwnerVNY *)TheInGameUI)->bfmeResetVNY(); }

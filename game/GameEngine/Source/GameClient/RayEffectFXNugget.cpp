@@ -81,7 +81,9 @@ class RayEffectFXNugget : public FXNugget
 {
 public:
 	RayEffectFXNugget();
+protected:
 	virtual ~RayEffectFXNugget();
+public:
 	virtual void doFXPos(const Coord3D *primary, const Matrix3D *primaryMtx,
 		Real primarySpeed, const Coord3D *secondary) const;
 

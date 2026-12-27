@@ -42,7 +42,9 @@ private:
 	StringBase(const T *text);
 	StringBase(const StringBase<T> &other);
 	~StringBase() { releaseBuffer(); }
+public:
 	void set(const StringBase<T> &other);
+private:
 	void releaseBuffer(void);
 
 	StringInlineData<T> *m_data;

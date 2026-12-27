@@ -30,12 +30,16 @@ private:
 
 template <typename T>
 class StringBase
-{
+{ friend class AsciiString;
     friend class UnicodeString;
 
 protected:
+private:
     StringBase() : m_data(0) {}
+protected:
+private:
     StringBase(const StringBase &other);
+protected:
     ~StringBase() {}
 
     void *m_data;

@@ -23,7 +23,9 @@ private:
 	};
 
 	Header *m_data;
+protected:
 	void releaseBuffer(void);
+private:
 
 public:
 	~AsciiString(void) { releaseBuffer(); }

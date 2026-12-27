@@ -41,11 +41,13 @@ public:
 };
 
 class DynamicAudioEventRTS
-{
+{ friend class Rva003D2E00ElementCall;
 public:
 	// ??0DynamicAudioEventRTS@@QAE@ABVAudioEventRTS@@@Z present-unmatched
 	DynamicAudioEventRTS( const AudioEventRTS &event ) : m_event( event ) {}
+protected:
 	virtual ~DynamicAudioEventRTS();
+public:
 
 	AudioEventRTS m_event;
 };

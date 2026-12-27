@@ -197,8 +197,9 @@ class Dict
 class Rva001D0610Drawable;
 class Rva001D0610AudioInfo;
 template <class T> class Rva001D0610Ref;
-void rva000B6030(Dict *properties, Rva001D0610Drawable *drawable, void *thingTemplate,
-	bool *disabled, Rva001D0610Ref<Rva001D0610AudioInfo> *info, bool *enabled);
+extern "C" void __identifier("?parseAmbientAudioProperties_000B6030@@YAXPAVDict@@PBVRva00416FA0Receiver@@PAVRva00087BD0@@PA_NPAVRva000B5FD0Ref@@3@Z")(Dict *properties, Rva001D0610Drawable *drawable, void *thingTemplate,
+	bool *disabled, Rva001D0610Ref<Rva001D0610AudioInfo> *info, bool *enabled) throw(...);
+#define rva000B6030 __identifier("?parseAmbientAudioProperties_000B6030@@YAXPAVDict@@PBVRva00416FA0Receiver@@PAVRva00087BD0@@PA_NPAVRva000B5FD0Ref@@3@Z")
 
 class BfmeRetBWF;
 class BfmeThingBWF

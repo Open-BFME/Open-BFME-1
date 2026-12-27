@@ -234,7 +234,9 @@ public:
 	}
 
 protected:
+public:
 	virtual ~TeamInQueue();
+protected:
 
 public:
     Bool dlink_isInList_TeamReadyQueue(TeamInQueue *const *pListHead) const

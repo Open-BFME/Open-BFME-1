@@ -4,6 +4,7 @@
 // Set_DX8_Render_State D3DRS_ZBIAS) and Clear split into color/z/stencil.
 
 #include "../WWMath/vector3.h"
+extern "C" void __identifier("?BaseHeightMapScorchSetZBias@@YAXH@Z")() throw(...);
 
 class RenderInfoClass;
 class SceneIterator;
@@ -35,7 +36,7 @@ class DX8Wrapper
 {
 public:
 	static void Set_DX8_Render_State(unsigned long state, unsigned value);
-	static void Set_DX8_ZBias(int zbias);
+	static __forceinline void Set_DX8_ZBias(int a0) { union { void (*raw)(); void (*call)(int); } u; u.raw = __identifier("?BaseHeightMapScorchSetZBias@@YAXH@Z"); u.call(a0); }
 	static void Clear(bool clear_color, bool clear_z, bool clear_stencil,
 		const Vector3 &color, float dest_alpha = 0.0f, float z = 1.0f,
 		unsigned stencil = 0);

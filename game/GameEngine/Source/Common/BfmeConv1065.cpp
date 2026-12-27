@@ -46,7 +46,8 @@ extern char *g_bfmeTbl1065[];
 class BfmeH1065;
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *b, char *f, int a);
-BfmeX1065 *__cdecl bfmeConv1065(BfmeH1065 *h);
+extern "C" BfmeX1065 *__cdecl __identifier("?bfmeAptLevel00465CE0@@YAHPAVBfmeH1065@@@Z")(BfmeH1065 *h) throw(...);
+#define bfmeConv1065 __identifier("?bfmeAptLevel00465CE0@@YAHPAVBfmeH1065@@@Z")
 
 class BfmeH1065
 {

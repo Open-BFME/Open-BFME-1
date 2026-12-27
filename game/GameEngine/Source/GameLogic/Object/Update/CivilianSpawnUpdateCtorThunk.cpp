@@ -65,7 +65,9 @@ class CivilianSpawnUpdate : public UpdateModule
 {
 public:
     CivilianSpawnUpdate(Thing *, const ModuleData *);
+protected:
     virtual ~CivilianSpawnUpdate();
+public:
 
 private:
     unsigned int m_spawnFrame;

@@ -55,7 +55,9 @@ public:
 	void set(const AsciiString &other);
 	void set(const char *text, int length);
 	void set(const char *text) { set(text, strlen(text)); }
+protected:
 	void releaseBuffer(void);
+public:
 	void clear(void) { releaseBuffer(); }
 
 	AsciiString &operator=(const AsciiString &other)

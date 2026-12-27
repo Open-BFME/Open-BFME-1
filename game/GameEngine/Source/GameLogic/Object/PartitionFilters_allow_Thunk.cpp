@@ -71,7 +71,9 @@ public:
 		CommandSourceType commandSource);
 
 protected:
+public:
 	virtual bool Allow(const Object &other) const;
+protected:
 
 private:
 	AbleToAttackType m_attackType;						///< retail this+0x04

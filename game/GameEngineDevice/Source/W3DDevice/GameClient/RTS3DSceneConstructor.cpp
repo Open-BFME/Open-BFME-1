@@ -28,7 +28,9 @@ template <class T> class StringBase
 
 private:
 	StringBase(const T *text);
+public:
 	void set(const StringBase<T> &other);
+private:
 	void releaseBuffer();
 	StringInlineData<T> *m_data;
 };

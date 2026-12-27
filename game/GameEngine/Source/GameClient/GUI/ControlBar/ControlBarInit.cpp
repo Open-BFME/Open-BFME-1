@@ -11,7 +11,8 @@ class WinInstanceData;
 class Drawable;
 class Image;
 typedef void (*TooltipFunc)(GameWindow *, WinInstanceData *, unsigned);
-void rva0049ca90(GameWindow *, WinInstanceData *, unsigned);
+extern "C" void __identifier("?commandButtonTooltip@@YAXPAVGameWindow@@PAVWinInstanceData@@I@Z")(GameWindow *, WinInstanceData *, unsigned) throw(...);
+#define rva0049ca90 __identifier("?commandButtonTooltip@@YAXPAVGameWindow@@PAVWinInstanceData@@I@Z")
 // Same 52-byte creation record witnessed in AptPalantirHeroSelectorRva00595D40.cpp.
 // The winCreate body consumes x/y/width/height at +08/+0C/+10/+14.
 struct Rva0047EDE0CreateInfo

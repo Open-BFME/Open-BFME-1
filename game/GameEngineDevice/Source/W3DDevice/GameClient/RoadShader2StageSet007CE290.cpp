@@ -8,8 +8,8 @@
 // stlport
 #define __PLACEMENT_VEC_NEW_INLINE
 #define Matrix4x4 Matrix4
-// Get_String and Free_String are private; only this header is opened up.
-#define private public
+// Get_String and Free_String stay private; the string view below is a friend.
+#define private friend class BFMEValueName; private
 #include "wwstring.h"
 #undef private
 #include "dx8wrapper.h"

@@ -604,7 +604,9 @@ class TeamInQueue
     }
 
   protected:
+public:
     virtual ~TeamInQueue();
+protected:
     virtual void loadPostProcess();
     virtual void crc(Xfer *);
     virtual void xfer(Xfer *);

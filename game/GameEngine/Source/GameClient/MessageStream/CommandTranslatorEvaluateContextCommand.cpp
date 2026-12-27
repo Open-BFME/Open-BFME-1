@@ -7,6 +7,24 @@
 #include <list>
 #include "ascii_string.h"
 #include "Lib/ICoord2D.h"
+extern "C" void __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?appendLocationArgument@GameMessage@@QAEXABUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?canSelectedObjectsDoSpecialPower@InGameUI@@QBE_NPBVCommandButton@@PBVObject@@PBUCoord3D@@W4SelectionRules@1@IPAV3@@Z")() throw(...);
+extern "C" void __identifier("?bfmeFindXF@BfmeOwnerXF@@QAEPAVObject@@XZ")() throw(...);
+extern "C" void __identifier("?canSelectedObjectsEffectivelyUseWeapon@InGameUI@@QBE_NPBVCommandButton@@PBVObject@@PBUCoord3D@@W4SelectionRules@1@@Z")() throw(...);
+extern "C" void __identifier("?bfmeVisible@@YG_NPBVBfmeThingDO@@PAXHHHH@Z")() throw(...);
+extern "C" void __identifier("?issueMoveToLocationCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PBUCoord3D@@PAVDrawable@@W4CommandEvaluateType@1@@Z")() throw(...);
+extern "C" void __identifier("?createEnterMessage@CommandTranslator@@QAEHPAVDrawable@@H@Z")() throw(...);
+extern "C" void __identifier("?issueSpecialPower@Rva005ACF80Owner@@QAE?AW4Type@GameMessage@@PBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBUCoord3D@@PAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?issueFireWeaponCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?issueCombatDropCommand@Rva005AD330CommandTranslator@@QAE?AW4Type@GameMessage@@PBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?issueCombatDropCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?canSelectedObjectsOverrideSpecialPowerDestination@InGameUI@@QBE_NPBUCoord3D@@W4SelectionRules@1@W4SpecialPowerType@@@Z")() throw(...);
+extern "C" void __identifier("?getShroudStatusForPlayer@PartitionManager@@QBE?AW4CellShroudStatus@@HPBUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?issueAttackCommand@Rva005ACD40CommandTranslator@@QAE?AW4Type@GameMessage@@PAVDrawable@@PBUCoord3D@@W4CommandEvaluateType@1@H@Z")() throw(...);
+extern "C" void __identifier("?bfmeFindND@BfmeThingND@@QAEPAUBfmeNodeND@@PBI@Z")() throw(...);
+extern "C" void __identifier("?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z")() throw(...);
+extern "C" void __identifier("?isQuickPathAvailable@AIUpdateInterface@@QBE_NPBUCoord3D@@@Z")() throw(...);
 // class-gate: allow Coord3D the retail thunk order confirms this method and nine of its callees with PBVCoord3D
 class Coord3D { public: float x,y,z; void set(const Coord3D* p) { x=p->x;y=p->y;z=p->z; } };
 class Drawable; class Object; class Player; class ThingTemplate; class CommandButton;
@@ -36,7 +54,7 @@ class GameMessage { public:
  enum Type { MSG_INVALID=0, MSG_CREATE_SELECTED_GROUP=0x3e9 };
  char pad00[0x10]; Type m_type;
  Type getType() const { return m_type; }
- void appendIntegerArgument(int); void appendLocationArgument(const Coord3D&);
+ void appendIntegerArgument(int); __forceinline void appendLocationArgument(const Coord3D& a0) { union { void (*raw)(); void (GameMessage::*call)(const Coord3D&); } u; u.raw = __identifier("?appendLocationArgument@GameMessage@@QAEXABUCoord3D@@@Z"); (this->*u.call)(a0); }
  void appendBooleanArgument(bool); void appendObjectIDArgument(unsigned);
 };
 enum GameMessageDisposition { KEEP_MESSAGE, DESTROY_MESSAGE };
@@ -145,7 +163,7 @@ class AIUpdateInterface { public:
  virtual void slot4A(); // +0x128
  virtual void slot4B(); // +0x12C
  virtual bool rvaSlot130() const; // +0x130
- bool isQuickPathAvailable(const Coord3D*) const;
+ __forceinline bool isQuickPathAvailable(const Coord3D* a0) const { union { void (*raw)(); bool (AIUpdateInterface::*call)(const Coord3D*) const; } u; u.raw = __identifier("?isQuickPathAvailable@AIUpdateInterface@@QBE_NPBUCoord3D@@@Z"); return (this->*u.call)(a0); }
 };
 class Object {
 public:
@@ -183,7 +201,7 @@ class Drawable { public: char pad00[0xfc]; Object* m_object; Object* getObject()
 class PlayerTemplate { public: char pad00[0xe4]; AsciiString m_beaconTemplate; const AsciiString& getBeaconTemplate() const { return m_beaconTemplate; } };
 class Player { public: char pad00[4]; PlayerTemplate* m_playerTemplate; char pad08[0x1c]; int m_playerIndex;
  const PlayerTemplate* getPlayerTemplate() const { return m_playerTemplate; }
- int getPlayerIndex() const { return m_playerIndex; } bool isPlayerActive() const; Relationship getRelationship(const Team*) const; Object* findNaturalCommandCenter(); Object* rva000D4490();
+ int getPlayerIndex() const { return m_playerIndex; } bool isPlayerActive() const; Relationship getRelationship(const Team*) const; Object* findNaturalCommandCenter(); __forceinline Object* rva000D4490() { union { void (*raw)(); Object* (Player::*call)(); } u; u.raw = __identifier("?bfmeFindXF@BfmeOwnerXF@@QAEPAVObject@@XZ"); return (this->*u.call)(); }
  Object* rva000D4660(bool,Object**) const;
  int iterateObjects(int (*)(Object*,void*),void*) const;
  void countObjectsByThingTemplate(int,const ThingTemplate* const*,bool,int*,bool) const;
@@ -319,10 +337,10 @@ public:
  void rva0043CEC0();
  bool rva00447F10(Object*);
  bool canSelectedObjectsDoAction(ActionType,const Object*,SelectionRules,bool=false) const;
- bool canSelectedObjectsOverrideSpecialPowerDestination(const Coord3D*,SelectionRules,SpecialPowerType) const;
- bool canSelectedObjectsEffectivelyUseWeapon(const CommandButton*,const Object*,const Coord3D*,SelectionRules) const;
- bool canSelectedObjectsDoSpecialPower(const CommandButton*,const Object*,const Coord3D*,SelectionRules,unsigned,Object*) const;
- bool rva0043B790(const CommandButton*,const Object*,const Coord3D*,int,unsigned,Object*) const;
+ __forceinline bool canSelectedObjectsOverrideSpecialPowerDestination(const Coord3D* a0, SelectionRules a1, SpecialPowerType a2) const { union { void (*raw)(); bool (InGameUI::*call)(const Coord3D*, SelectionRules, SpecialPowerType) const; } u; u.raw = __identifier("?canSelectedObjectsOverrideSpecialPowerDestination@InGameUI@@QBE_NPBUCoord3D@@W4SelectionRules@1@W4SpecialPowerType@@@Z"); return (this->*u.call)(a0, a1, a2); }
+ __forceinline bool canSelectedObjectsEffectivelyUseWeapon(const CommandButton* a0, const Object* a1, const Coord3D* a2, SelectionRules a3) const { union { void (*raw)(); bool (InGameUI::*call)(const CommandButton*, const Object*, const Coord3D*, SelectionRules) const; } u; u.raw = __identifier("?canSelectedObjectsEffectivelyUseWeapon@InGameUI@@QBE_NPBVCommandButton@@PBVObject@@PBUCoord3D@@W4SelectionRules@1@@Z"); return (this->*u.call)(a0, a1, a2, a3); }
+ __forceinline bool canSelectedObjectsDoSpecialPower(const CommandButton* a0, const Object* a1, const Coord3D* a2, SelectionRules a3, unsigned a4, Object* a5) const { union { void (*raw)(); bool (InGameUI::*call)(const CommandButton*, const Object*, const Coord3D*, SelectionRules, unsigned, Object*) const; } u; u.raw = __identifier("?canSelectedObjectsDoSpecialPower@InGameUI@@QBE_NPBVCommandButton@@PBVObject@@PBUCoord3D@@W4SelectionRules@1@IPAV3@@Z"); return (this->*u.call)(a0, a1, a2, a3, a4, a5); }
+ __forceinline bool rva0043B790(const CommandButton* a0, const Object* a1, const Coord3D* a2, int a3, unsigned a4, Object* a5) const { union { void (*raw)(); bool (InGameUI::*call)(const CommandButton*, const Object*, const Coord3D*, int, unsigned, Object*) const; } u; u.raw = __identifier("?bfmeVisible@@YG_NPBVBfmeThingDO@@PAXHHHH@Z"); return (this->*u.call)(a0, a1, a2, a3, a4, a5); }
  CanAttackResult getCanSelectedObjectsAttack(ActionType,const Object*,SelectionRules,bool) const;
  bool isInWaypointMode() const { return m_waypointMode; }
  bool isInForceMoveToMode() const { return m_forceMoveMode; }
@@ -331,14 +349,14 @@ public:
 
 };
 enum PathfindLayerEnum { LAYER_INVALID, LAYER_GROUND };
-class TerrainLogic { public: PathfindLayerEnum getLayerForDestination(const Object*,const Coord3D*); };
+class TerrainLogic { public: __forceinline PathfindLayerEnum getLayerForDestination(const Object* a0, const Coord3D* a1) { union { void (*raw)(); PathfindLayerEnum (TerrainLogic::*call)(const Object*, const Coord3D*); } u; u.raw = __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z"); return (this->*u.call)(a0, a1); } };
 enum CellShroudStatus { CELLSHROUD_CLEAR };
-class PartitionManager { public: CellShroudStatus getShroudStatusForPlayer(int,const Coord3D*) const; };
-class Pathfinder { public: bool slowDoesPathExistRva003EDF90(Object*,const Coord3D*,const Coord3D*,ObjectID); };
+class PartitionManager { public: __forceinline CellShroudStatus getShroudStatusForPlayer(int a0, const Coord3D* a1) const { union { void (*raw)(); CellShroudStatus (PartitionManager::*call)(int, const Coord3D*) const; } u; u.raw = __identifier("?getShroudStatusForPlayer@PartitionManager@@QBE?AW4CellShroudStatus@@HPBUCoord3D@@@Z"); return (this->*u.call)(a0, a1); } };
+class Pathfinder { public: __forceinline bool slowDoesPathExistRva003EDF90(Object* a0, const Coord3D* a1, const Coord3D* a2, ObjectID a3) { union { void (*raw)(); bool (Pathfinder::*call)(Object*, const Coord3D*, const Coord3D*, ObjectID); } u; u.raw = __identifier("?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z"); return (this->*u.call)(a0, a1, a2, a3); } };
 class Keyboard { public: bool isShift(); };
 struct BfmeNodeND { char pad00[0x118]; AsciiString field118; };
 class BfmeThingND;
-class Rva0010B500 { public: BfmeNodeND* find(const unsigned*); };
+class Rva0010B500 { public: __forceinline BfmeNodeND* find(const unsigned* a0) { union { void (*raw)(); BfmeNodeND* (Rva0010B500::*call)(const unsigned*); } u; u.raw = __identifier("?bfmeFindND@BfmeThingND@@QAEPAUBfmeNodeND@@PBI@Z"); return (this->*u.call)(a0); } };
 class Rva000C4740Owner { public: int evaluate(const void*); };
 class ActionManager;
 extern ActionManager* TheActionManager;
@@ -348,8 +366,10 @@ extern "C" PartitionManager *__identifier("?TheShroudManager@@3PAVShroudManager@
 #define TheShroudManager __identifier("?TheShroudManager@@3PAVShroudManager@@A")
 class AI { public: char pad00[0xc]; Pathfinder* m_pathfinder; Pathfinder* getPathfinder() const { return m_pathfinder; } };
 extern AI* TheAI;
-extern BfmeThingND* TheUpgradeCenter;
-bool rva001A40C0(Coord3D*);
+extern "C" BfmeThingND *__identifier("?TheUpgradeCenter@@3PAVUpgradeCenter@@A");
+#define TheUpgradeCenter __identifier("?TheUpgradeCenter@@3PAVUpgradeCenter@@A")
+extern "C" bool __identifier("?isValidBeaconPosition_001A40C0@@YA_NPAUCoord3D@@@Z")(Coord3D*) throw(...);
+#define rva001A40C0 __identifier("?isValidBeaconPosition_001A40C0@@YA_NPAUCoord3D@@@Z")
 class MessageStream {
 public:
     virtual void slot00(); // vtable +0x0
@@ -485,7 +505,8 @@ extern PlayerList* ThePlayerList;
 extern View* TheTacticalView;
 extern Mouse* TheMouse;
 extern ControlBar* TheControlBar;
-void pickAndPlayUnitVoiceResponse(const DrawableList*,GameMessage::Type,PickAndPlayInfo* = 0);
+extern "C" void __identifier("?pickAndPlayUnitVoiceResponse@@YA_NPBV?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@W4Type@GameMessage@@PAVPickAndPlayInfo@@@Z")(const DrawableList*,GameMessage::Type,PickAndPlayInfo* = 0) throw(...);
+#define pickAndPlayUnitVoiceResponse __identifier("?pickAndPlayUnitVoiceResponse@@YA_NPBV?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@W4Type@GameMessage@@PAVPickAndPlayInfo@@@Z")
 class BfmeOwnerLW { public: char bfmeAnyLW(); };
 class Rva005A7E20SpecialPowerButtonFinder { public: const CommandButton* find(unsigned) const; };
 enum GUICommandType { GUI_COMMAND_NONE };
@@ -496,14 +517,14 @@ class CommandTranslator { public:
  GameMessage::Type evaluateContextCommand(Drawable*,const Coord3D*,CommandEvaluateType);
  int createEvacuateMessage(Drawable*,int);
  int createDockMessage(Drawable*,int);
- int rva005AD4C0(const CommandButton*,CommandEvaluateType,Drawable*,const Coord3D*);
+ __forceinline int rva005AD4C0(const CommandButton* a0, CommandEvaluateType a1, Drawable* a2, const Coord3D* a3) { union { void (*raw)(); int (CommandTranslator::*call)(const CommandButton*, CommandEvaluateType, Drawable*, const Coord3D*); } u; u.raw = __identifier("?issueCombatDropCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBUCoord3D@@@Z"); return (this->*u.call)(a0, a1, a2, a3); }
 private:
- GameMessage::Type issueMoveToLocationCommand(const Coord3D*,Drawable*,CommandEvaluateType);
- GameMessage::Type issueAttackCommand(Drawable*,const Coord3D*,CommandEvaluateType,GUICommandType=GUI_COMMAND_NONE);
- GameMessage::Type issueSpecialPowerCommand(const CommandButton*,CommandEvaluateType,Drawable*,const Coord3D*,Object*);
- GameMessage::Type issueCombatDropCommand(const CommandButton*,CommandEvaluateType,Drawable*,const Coord3D*);
- GameMessage::Type issueFireWeaponCommand(const CommandButton*,CommandEvaluateType,Drawable*,const Coord3D*);
- GameMessage::Type createEnterMessage(Drawable*,CommandEvaluateType);
+ __forceinline GameMessage::Type issueMoveToLocationCommand(const Coord3D* a0, Drawable* a1, CommandEvaluateType a2) { union { void (*raw)(); GameMessage::Type (CommandTranslator::*call)(const Coord3D*, Drawable*, CommandEvaluateType); } u; u.raw = __identifier("?issueMoveToLocationCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PBUCoord3D@@PAVDrawable@@W4CommandEvaluateType@1@@Z"); return (this->*u.call)(a0, a1, a2); }
+ __forceinline GameMessage::Type issueAttackCommand(Drawable* a0, const Coord3D* a1, CommandEvaluateType a2, GUICommandType a3=GUI_COMMAND_NONE) { union { void (*raw)(); GameMessage::Type (CommandTranslator::*call)(Drawable*, const Coord3D*, CommandEvaluateType, GUICommandType); } u; u.raw = __identifier("?issueAttackCommand@Rva005ACD40CommandTranslator@@QAE?AW4Type@GameMessage@@PAVDrawable@@PBUCoord3D@@W4CommandEvaluateType@1@H@Z"); return (this->*u.call)(a0, a1, a2, a3); }
+ __forceinline GameMessage::Type issueSpecialPowerCommand(const CommandButton* a0, CommandEvaluateType a1, Drawable* a2, const Coord3D* a3, Object* a4) { union { void (*raw)(); GameMessage::Type (CommandTranslator::*call)(const CommandButton*, CommandEvaluateType, Drawable*, const Coord3D*, Object*); } u; u.raw = __identifier("?issueSpecialPower@Rva005ACF80Owner@@QAE?AW4Type@GameMessage@@PBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBUCoord3D@@PAVObject@@@Z"); return (this->*u.call)(a0, a1, a2, a3, a4); }
+ __forceinline GameMessage::Type issueCombatDropCommand(const CommandButton* a0, CommandEvaluateType a1, Drawable* a2, const Coord3D* a3) { union { void (*raw)(); GameMessage::Type (CommandTranslator::*call)(const CommandButton*, CommandEvaluateType, Drawable*, const Coord3D*); } u; u.raw = __identifier("?issueCombatDropCommand@Rva005AD330CommandTranslator@@QAE?AW4Type@GameMessage@@PBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBUCoord3D@@@Z"); return (this->*u.call)(a0, a1, a2, a3); }
+ __forceinline GameMessage::Type issueFireWeaponCommand(const CommandButton* a0, CommandEvaluateType a1, Drawable* a2, const Coord3D* a3) { union { void (*raw)(); GameMessage::Type (CommandTranslator::*call)(const CommandButton*, CommandEvaluateType, Drawable*, const Coord3D*); } u; u.raw = __identifier("?issueFireWeaponCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBUCoord3D@@@Z"); return (this->*u.call)(a0, a1, a2, a3); }
+ __forceinline GameMessage::Type createEnterMessage(Drawable* a0, CommandEvaluateType a1) { union { void (*raw)(); GameMessage::Type (CommandTranslator::*call)(Drawable*, CommandEvaluateType); } u; u.raw = __identifier("?createEnterMessage@CommandTranslator@@QAEHPAVDrawable@@H@Z"); return (this->*u.call)(a0, a1); }
 };
 __forceinline bool queueRallyPoint(const Drawable* target)
 {

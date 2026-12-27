@@ -17,7 +17,9 @@ class StateMachine
 {
 public:
 	StateMachine( Object *owner, AsciiString name, bool flag );
+protected:
 	virtual ~StateMachine();
+public:
 
 protected:
 	void defineState( unsigned int id, State *state,

@@ -98,7 +98,9 @@ public:
 class Thing {
 public:
 	Thing(const ThingTemplate *);
+protected:
 	virtual ~Thing();
+public:
 	const ThingTemplate *m_template;
 	char m_08[0x58];
 	const ThingTemplate *getTemplate() const {
@@ -185,7 +187,9 @@ class Object : public Thing,
 			   public Rva00C9EDD0 {
 public:
 	Object(const ThingTemplate *, const BitFlags<86, ObjectStatusType> &, Team *, ObjectID);
+protected:
 	virtual ~Object();
+public:
 	virtual void snapshot() {};
 	virtual void a0() {};
 	virtual void b0() {};
@@ -498,7 +502,9 @@ class ObjectSMCHelper : public ModuleInterface, public BehaviorModuleInterface, 
 public:
 	__forceinline ObjectSMCHelper(Thing *t, const ModuleData *d) :
 		ModuleInterface(t, d) {}
+protected:
 	virtual ~ObjectSMCHelper();
+public:
 	virtual UpdateSleepTime update();
 	unsigned m_nextCallFrameAndPhase;
 	int m_indexInLogic, m_pad;
@@ -510,7 +516,9 @@ public:
 		ObjectHelper(t, d) {
 		((UpdateModuleWaker *)(void *)this)->wake(getObject(), UPDATE_SLEEP_FOREVER);
 	}
+protected:
 	virtual ~ObjectRecoveryHelper();
+public:
 	virtual UpdateSleepTime update();
 	unsigned m_nextCallFrameAndPhase;
 	int m_indexInLogic, m_pad;
@@ -519,7 +527,9 @@ class ObjectRepulsorHelper : public ObjectHelper, public BehaviorModuleInterface
 public:
 	ObjectRepulsorHelper(Thing *t, const ModuleData *d) :
 		ObjectHelper(t, d) {}
+protected:
 	virtual ~ObjectRepulsorHelper();
+public:
 	virtual UpdateSleepTime update();
 	unsigned m_nextCallFrameAndPhase;
 	int m_indexInLogic, m_pad;
@@ -533,7 +543,9 @@ public:
 		m_20 = 0;
 		m_2c = false;
 	}
+protected:
 	virtual ~ObjectDefectionHelper();
+public:
 	virtual UpdateSleepTime update();
 	unsigned m_20, m_24;
 	float m_28;
@@ -551,7 +563,9 @@ public:
 		ObjectHelper(t, d) {
 		((UpdateModuleWaker *)(void *)this)->wake(getObject(), UPDATE_SLEEP_NONE);
 	}
+protected:
 	virtual ~ObjectWeaponStatusHelper();
+public:
 	virtual UpdateSleepTime update();
 	unsigned m_nextCallFrameAndPhase;
 	int m_indexInLogic, m_pad;

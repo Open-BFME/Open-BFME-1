@@ -61,7 +61,9 @@ class ScriptList : public Snapshot, public Rva003525E0Pair
 {
 public:
 	ScriptList(const ScriptList &other);
+protected:
 	virtual ~ScriptList();
+public:
 
 private:
 	NestedAt0C m_at0C;

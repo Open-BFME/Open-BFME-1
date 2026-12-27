@@ -191,7 +191,9 @@ protected:
 class AIFollowWaypointPathState : public AIInternalMoveToState
 {
 public:
+protected:
 	void computeGoal(Bool useGroupOffsets);
+public:
 
 protected:
 	Real calcExtraPathDistance();

@@ -31,7 +31,9 @@ class StringBase
 private:
 	StringBase() : m_data(0) {}
 	StringBase(const StringBase &source);
+public:
 	void set(const StringBase &source);
+private:
 	void releaseBuffer();
 
 protected:

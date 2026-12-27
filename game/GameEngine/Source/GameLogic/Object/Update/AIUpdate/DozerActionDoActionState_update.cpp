@@ -374,7 +374,8 @@ class Player { public: void onStructureConstructionComplete(Object *,Object *,bo
 class Radar { public: void createEvent(const Coord3D *,RadarEventType,float); };
 class GameMessage { public: enum Type { MSG_CONSTRUCTION_COMPLETE=0x7de }; };
 typedef _STL::list<Drawable *> DrawableList;
-void pickAndPlayUnitVoiceResponse(const DrawableList *,GameMessage::Type,PickAndPlayInfo *);
+extern "C" void __identifier("?pickAndPlayUnitVoiceResponse@@YA_NPBV?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@W4Type@GameMessage@@PAVPickAndPlayInfo@@@Z")(const DrawableList *,GameMessage::Type,PickAndPlayInfo *) throw(...);
+#define pickAndPlayUnitVoiceResponse __identifier("?pickAndPlayUnitVoiceResponse@@YA_NPBV?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@W4Type@GameMessage@@PAVPickAndPlayInfo@@@Z")
 extern GameTextInterface *TheGameText;
 extern InGameUI *TheInGameUI;
 extern GameLogic *TheGameLogic;

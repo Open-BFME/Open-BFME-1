@@ -22,7 +22,9 @@ class AsciiString
 	BfmeAsciiStringHeader *m_data;
 
 public:
+protected:
 	void releaseBuffer(void);
+public:
 
 	~AsciiString(void)
 	{

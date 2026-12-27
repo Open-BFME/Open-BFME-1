@@ -44,7 +44,8 @@ extern AudioManager* TheAudio;
 namespace _STL { template<> _List_base<Drawable*,allocator<Drawable*> >::~_List_base(); }
 class GameMessage { public: enum Type { DummyMessage002A8940 }; };
 class PickAndPlayInfo;
-void pickAndPlayUnitVoiceResponse(const _STL::list<Drawable*>*,GameMessage::Type,PickAndPlayInfo*);
+extern "C" void __identifier("?pickAndPlayUnitVoiceResponse@@YA_NPBV?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@W4Type@GameMessage@@PAVPickAndPlayInfo@@@Z")(const _STL::list<Drawable*>*,GameMessage::Type,PickAndPlayInfo*) throw(...);
+#define pickAndPlayUnitVoiceResponse __identifier("?pickAndPlayUnitVoiceResponse@@YA_NPBV?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@W4Type@GameMessage@@PAVPickAndPlayInfo@@@Z")
 
 enum KindOfType { DummyKind002A8CE0 };
 #include "../../../../Include/Common/NameKeyType.h"

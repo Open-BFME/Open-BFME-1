@@ -29,7 +29,9 @@ private:
 	~StringBase() { releaseBuffer(); }
 private:
 	void releaseBuffer();
+public:
 	void set( const T *text, int length );
+private:
 
 	StringInlineData<T> *m_data;
 };

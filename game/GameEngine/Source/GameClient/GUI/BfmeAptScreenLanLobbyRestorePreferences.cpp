@@ -18,7 +18,9 @@ template<class T> class StringBase
  ~StringBase() { releaseBuffer(); }
  private:
  void releaseBuffer();
+public:
  void set(const StringBase &);
+private:
  StringData<T> *m_data;
 };
 class AsciiString:private StringBase<char>

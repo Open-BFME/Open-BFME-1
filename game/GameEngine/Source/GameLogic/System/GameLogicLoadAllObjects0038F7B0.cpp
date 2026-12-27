@@ -1263,7 +1263,8 @@ template<int Offset> static __forceinline void ensureTree00394260(void *self,uns
 }
 inline int templateCount00394260() { return ((F<char*,0xc>((*(void**)&ThePlayerTemplateStore)))-(F<char*,8>((*(void**)&ThePlayerTemplateStore))))/0x124; }
 // Native wide return: one pointer, nontrivial cleanup, hidden result pointer.
-extern void b_008881d0();
+extern "C" void __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")() throw(...);
+#define b_008881d0 __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")
 struct Wide00394260 {
  void *p;
  ~Wide00394260() { union { void(*entry)();void(Receiver00394260::*member)(); } c; c.entry=b_008881d0; (((Receiver00394260*)this)->*c.member)(); }

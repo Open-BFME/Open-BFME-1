@@ -68,7 +68,9 @@ class SlowDeathBehavior : public SlowDeathBehaviorPrimary,
 {
 public:
     SlowDeathBehavior(Thing *, const ModuleData *);
+protected:
     virtual ~SlowDeathBehavior();
+public:
 
 private:
     unsigned char m_data[0x28];

@@ -27,7 +27,9 @@ private:
 	// +0x221) call ?releaseBuffer@?$StringBase@D@@AAEXXZ (0x00887940) directly,
 	// not the out-of-line ??1?$StringBase@D@@AAE@XZ at 0x0005E490.
 	~StringBase() { releaseBuffer(); }
+public:
 	void set(const StringBase<T> &other);
+private:
 
 	void releaseBuffer();
 

@@ -1,3 +1,4 @@
+extern "C" void __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_0044ddd0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0044ddd0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0044ddd0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Include /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWLib
 
 class ThingTemplate;
@@ -65,7 +66,7 @@ public:
 class UnicodeStringRbTreeDestructorShim
 {
 public:
-	void destroy();
+	__forceinline void destroy() { union { void (*raw)(); void (UnicodeStringRbTreeDestructorShim::*call)(); } u; u.raw = __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_0044ddd0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0044ddd0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0044ddd0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ"); (this->*u.call)(); }
 };
 
 _Rb_tree<ThingTemplate const *, pair<ThingTemplate const *const, int>, _Select1st<pair<ThingTemplate const *const, int> >, less<ThingTemplate const *>, allocator<pair<ThingTemplate const *const, int> > >::~_Rb_tree()

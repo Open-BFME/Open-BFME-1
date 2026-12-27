@@ -58,10 +58,12 @@ private:
 };
 
 class DynamicAudioEventRTS
-{
+{ friend class INIParseDynamicAudioEventRTSShim;
 public:
 	DynamicAudioEventRTS() : m_event(Rva01336E50EmptyString, INVALID_ID) { }
+protected:
 	virtual ~DynamicAudioEventRTS();
+public:
 
 	AudioEventRTS m_event;
 };

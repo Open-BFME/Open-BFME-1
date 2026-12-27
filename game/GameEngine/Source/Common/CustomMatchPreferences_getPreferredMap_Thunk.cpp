@@ -29,7 +29,9 @@ private:
 	StringBase( const T *text );
 	StringBase( const StringBase<T> &other );
 	~StringBase() { releaseBuffer(); }
+public:
 	void set( const StringBase<T> &src );
+private:
 public:
 	void trim();	// 0x00888CA0
 private:
