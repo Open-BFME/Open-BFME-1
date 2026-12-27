@@ -122,3 +122,28 @@ Source: `game/Libraries/Source/D3DX9/D3DXCreateMeshLeaves.cpp`. Buffer destructo
 | 0x00A11500 | 3 | createmesh.obj | 744 | `?TryStartingEarlier@@YGXAAUSFaceCorner@@PAV?$CMeshStatus@I$0A@$0?0@@@Z` |
 | 0x00A18A4C | 3 | createmesh.obj | 1072 | `??0SVertexHashEntry@@QAE@XZ` |
 | 0x00A5D480 | 10 | cleanmesh.obj | 7 | `?BEndOfList@COrbitVertexIter@@QAEHXZ` |
+
+## Shader compiler and loader leaves
+
+Source: `game/Libraries/Source/D3DX9/D3DXShaderLeaves.cpp`. 0x00A452E6 loads `s_pAlloc` (0x013513FC) and tail-calls
+`?Alloc@CAlloc@D3DXCore@@QAEPAEII@Z` (0x00A684B9).
+
+| RVA | bytes | member | section | archive symbol |
+| --- | ---: | --- | ---: | --- |
+| 0x00A3CD92 | 7 | cpreprocessor.obj | 39 | `??0CPPPragmaDef@D3DXShader@@QAE@XZ` |
+| 0x00A3DFD2 | 3 | cpreprocessor.obj | 110 | `??3CNode@D3DXShader@@SGXPAX@Z` |
+| 0x00A40654 | 4 | ctokenize.obj | 19 | `?GetWarningCount@CTErrors@D3DXShader@@QAEIXZ` |
+| 0x00A4520D | 4 | ccompiler.obj | 11 | `?GetNumArguments@CBaseProgram@D3DXShader@@QAEIXZ` |
+| 0x00A452E6 | 11 | ccompiler.obj | 24 | `?Alloc@CNode@D3DXShader@@SGPAEII@Z` |
+| 0x00A56DF8 | 3 | cconstanttable.obj | 85 | `??0ID3DXBuffer@@QAE@XZ` |
+| 0x00A56DFB | 3 | cconstanttable.obj | 87 | `??0ID3DXConstantTable@@QAE@XZ` |
+| 0x00A6861C | 3 | cnode.obj | 19 | `?Print@CNode@D3DXShader@@SGXPAV12@@Z` |
+| 0x00A68B5A | 3 | cnode.obj | 86 | `?PrintUsage@CNodeUsage@D3DXShader@@SGXK@Z` |
+| 0x00A6F7FF | 5 | cprogram.obj | 158 | `?ChangeAttrib@CProgram@D3DXShader@@QAEJG@Z` |
+| 0x00A6F804 | 5 | cprogram.obj | 160 | `?Print@CProgram@D3DXShader@@QAEJPAPAVCInstruction@2@I@Z` |
+| 0x00A7CA43 | 3 | cparse.obj | 206 | `?WarnCastInt@CParse@D3DXShader@@IAEXNPAUD3DXTOKEN@2@@Z` |
+| 0x00A7CA46 | 3 | cparse.obj | 208 | `?WarnCastUint@CParse@D3DXShader@@IAEXNPAUD3DXTOKEN@2@@Z` |
+| 0x00A89791 | 4 | cpslegacyprogram.obj | 82 | `?MatchCMP@CPSLegacyProgram@D3DXShader@@IAEJXZ` |
+| 0x00A99E77 | 3 | loadutil.obj | 104 | `??0SLoadVertex@@QAE@XZ` |
+| 0x00A99F7B | 3 | loadutil.obj | 108 | `??0SCorner@@QAE@XZ` |
+| 0x00AB713B | 5 | cshaderprogram.obj | 185 | `?EmitSrcSwizzle@CShaderProgram@D3DXShader@@IAEJK@Z` |
