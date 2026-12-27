@@ -3072,7 +3072,7 @@ public:
 	char m_pad[0x44];
 };
 
-extern void j_000379fc(void);
+extern "C" void __identifier("?bfmeResetFull@PathfindLayer@@QAEXXZ")();
 
 class BfmeZoneManagerReset
 {
@@ -3080,7 +3080,7 @@ public:
 	void reset(void);
 };
 
-extern void j_0000742d(void);
+extern "C" void __identifier("?reset@BfmeZoneManagerReset@@QAEXXZ")();
 
 // STLport's node allocator is already in scope through the real stlport headers
 // this TU includes, so its private-static _M_deallocate is named by its exact
@@ -3189,7 +3189,7 @@ public:
 	void *m_padc;
 };
 
-extern void j_0001b9b9(void);
+extern "C" void __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@@Z")();
 void operator delete[](void *value) throw();
 
 // ?reset@BfmeZoneManagerReset@@QAEXXZ
@@ -3227,7 +3227,7 @@ void BfmeZoneManagerReset::reset(void)
 			{
 				typedef void (Rva00406B10TreeState::*EraseFn)(Rva00406B10TreeNode *);
 				union { void (*freeFn)(void); EraseFn memberFn; } erase;
-				erase.freeFn = j_0001b9b9;
+				erase.freeFn = __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@@Z");
 				(tree->*erase.memberFn)(node->m_right);
 
 				Rva00406B10TreeNode *left = node->m_left;
@@ -3260,7 +3260,7 @@ public:
 	void *m_nonEmpty;
 };
 
-extern void j_000371f5(void);
+extern "C" void __identifier("?_M_erase@?$_Rb_tree@PAXPAXU?$_Identity@PAX@_STL@@U?$less@PAX@2@V?$allocator@PAX@2@@_STL@@AAEXPAU?$_Rb_tree_node@PAX@2@@Z")();
 
 static __forceinline void clearPathfindField(volatile UnsignedInt *field)
 {
@@ -3331,14 +3331,14 @@ void Pathfinder::reset( void )
 
 	typedef void (BfmePathfindLayerReset::*LayerResetFn)(void);
 	union { void (*fn)(); LayerResetFn call; } layerReset;
-	layerReset.fn = j_000379fc;
+	layerReset.fn = __identifier("?bfmeResetFull@PathfindLayer@@QAEXXZ");
 	BfmePathfindLayerReset *layers = reinterpret_cast<BfmePathfindLayerReset *>(base + 0x85c);
 	for (Int count = 0x10; count != 0; --count, ++layers)
 		(layers->*layerReset.call)();
 
 	typedef void (BfmeZoneManagerReset::*ZoneResetFn)(void);
 	union { void (*fn)(); ZoneResetFn call; } zoneReset;
-	zoneReset.fn = j_0000742d;
+	zoneReset.fn = __identifier("?reset@BfmeZoneManagerReset@@QAEXXZ");
 	(reinterpret_cast<BfmeZoneManagerReset *>(base + 0xc9c)->*zoneReset.call)();
 
 	BfmePathfindList *list = reinterpret_cast<BfmePathfindList *>(base + 0x24700);
@@ -3349,7 +3349,7 @@ void Pathfinder::reset( void )
 		while (current != 0) {
 			typedef void (BfmePathfindList::*ListReleaseFn)(void *);
 			union { void (*fn)(); ListReleaseFn call; } listRelease;
-			listRelease.fn = j_000371f5;
+			listRelease.fn = __identifier("?_M_erase@?$_Rb_tree@PAXPAXU?$_Identity@PAX@_STL@@U?$less@PAX@2@V?$allocator@PAX@2@@_STL@@AAEXPAU?$_Rb_tree_node@PAX@2@@Z");
 			(list->*listRelease.call)(current->m_value);
 			BfmePathfindListNode *next = reinterpret_cast<BfmePathfindListNode *>(current->m_next);
 			reinterpret_cast<void (__cdecl *)(void *, UnsignedInt)>(
@@ -5523,14 +5523,14 @@ Path *Pathfinder::buildGroundPath(Bool isCrusher, const Coord3D *fromPos, Pathfi
 // retail reaches it through ILT 0x0000B627. This unit compiles Zero Hour's AI.h,
 // which defines it inline, so the two callers below go through the ILT (as
 // AIUpdate.cpp does) instead of making this object emit a non-retail copy.
-extern void j_0000b627( void );
+extern "C" void __identifier("?aiMoveAwayFromUnit@AICommandInterface@@QAEXPAVObject@@W4CommandSourceType@@@Z")();
 class BFMEMoveAwayCommand
 {
 public:
 	typedef void (BFMEMoveAwayCommand::*Call)( Object *, CommandSourceType );
 	__forceinline void aiMoveAwayFromUnit( Object *obj, CommandSourceType cmdSource )
 	{
-		union { void (*address)(); Call member; } route = { j_0000b627 };
+		union { void (*address)(); Call member; } route = { __identifier("?aiMoveAwayFromUnit@AICommandInterface@@QAEXPAVObject@@W4CommandSourceType@@@Z") };
 		(this->*route.member)( obj, cmdSource );
 	}
 };

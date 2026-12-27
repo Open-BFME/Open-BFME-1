@@ -64,15 +64,15 @@ public:
 class Rva006092D0State;
 extern Rva006092D0State *g_rva012F7048LivingWorld;
 extern void setFPMode();
-extern void j_000322e5();
-extern void j_000309ea();
-extern void j_00016dec();
-extern void j_00028d08();
-extern void j_00001e4c();
-extern void j_0003f3c3();
-extern void j_0002a64e();
-extern void j_0001d688();
-extern void j_00048cb6();
+extern "C" void __identifier("?prepare@Rva003C2530Owner@@QAEXXZ")();
+extern "C" void __identifier("?rva00613d60@Rva00613D60Owner@@QAEXPAURva00613D60Region@@@Z")();
+extern "C" void __identifier("?rva0060F3C0@BfmeLivingWorldManager@@QAEXXZ")();
+extern "C" void __identifier("?rva003CB290@LivingWorldRegionManager@@QAEXXZ")();
+extern "C" void __identifier("?tick@Rva003C1A50Tick@@QAEXXZ")();
+extern "C" void __identifier("?processAll@Rva003BDE80Owner@@QAEXXZ")();
+extern "C" void __identifier("?run@Rva003BF540@@QAEXXZ")();
+extern "C" void __identifier("?rva003c22e0@Rva003C2530Owner@@QAEXXZ")();
+extern "C" void __identifier("?update@Rva003BF540@@QAEXXZ")();
 
 class Rva003C2530Owner
 {
@@ -126,7 +126,7 @@ void LivingWorldLogic::update()
 		if( ((BfmeGameLogicPause *)TheGameLogic)->isGamePaused() )
 			return;
 
-		ownerCall.plain = j_000322e5;
+		ownerCall.plain = __identifier("?prepare@Rva003C2530Owner@@QAEXXZ");
 		( this->*ownerCall.member )();
 		if( !m_ready )
 			return;
@@ -136,18 +136,18 @@ void LivingWorldLogic::update()
 		if( frameCounter == 0 )
 			setFPMode();
 		++frameCounter;
-		callbackCall.plain = j_00028d08;
+		callbackCall.plain = __identifier("?rva003CB290@LivingWorldRegionManager@@QAEXXZ");
 		if( m_callback != 0 )
 			( ( ( Rva003C2530Callback * )m_callback )->*callbackCall.member )();
-		ownerCall.plain = j_00001e4c;
+		ownerCall.plain = __identifier("?tick@Rva003C1A50Tick@@QAEXXZ");
 		( this->*ownerCall.member )();
-		ownerCall.plain = j_0003f3c3;
+		ownerCall.plain = __identifier("?processAll@Rva003BDE80Owner@@QAEXXZ");
 		( this->*ownerCall.member )();
-		ownerCall.plain = j_0002a64e;
+		ownerCall.plain = __identifier("?run@Rva003BF540@@QAEXXZ");
 		( this->*ownerCall.member )();
-		ownerCall.plain = j_0001d688;
+		ownerCall.plain = __identifier("?rva003c22e0@Rva003C2530Owner@@QAEXXZ");
 		( this->*ownerCall.member )();
-		ownerCall.plain = j_00048cb6;
+		ownerCall.plain = __identifier("?update@Rva003BF540@@QAEXXZ");
 		( this->*ownerCall.member )();
 		livingWorld012F706C()->slot14();
 		--((BfmeB1083 *)TheGameLogic)->m_frameCounter;
@@ -176,7 +176,7 @@ void Rva003C2530Owner::prepare()
 		void *value = *(void **)((char *)m_callback + 8);
 		if (value != 0)
 		{
-			gameArgumentCall.plain = j_000309ea;
+			gameArgumentCall.plain = __identifier("?rva00613d60@Rva00613D60Owner@@QAEXPAURva00613D60Region@@@Z");
 			(livingWorld012F706C()->*gameArgumentCall.member)(value);
 		}
 	}
@@ -184,7 +184,7 @@ void Rva003C2530Owner::prepare()
 	if (((Gen_00609320 *)g_rva012F7048LivingWorld)->slot54())
 	{
 		((Gen_00609320 *)g_rva012F7048LivingWorld)->slot5C();
-		gameCall.plain = j_00016dec;
+		gameCall.plain = __identifier("?rva0060F3C0@BfmeLivingWorldManager@@QAEXXZ");
 		(livingWorld012F706C()->*gameCall.member)();
 	}
 

@@ -25,7 +25,7 @@ public:
 class TerrainLogic;
 extern TerrainLogic *TheTerrainLogic;
 
-extern void j_000309f4(void);
+extern "C" void __identifier("??1Rva000FFCA0@@QAE@XZ")() throw(...);
 
 class GeometryInfo
 {
@@ -35,7 +35,7 @@ public:
 	~GeometryInfo()
 	{
 		typedef void (__fastcall *DestroyCall)(GeometryInfo *);
-		((DestroyCall)j_000309f4)(this);
+		((DestroyCall)__identifier("??1Rva000FFCA0@@QAE@XZ"))(this);
 	}
 	Real getMaxHeightAbovePosition() const;
 

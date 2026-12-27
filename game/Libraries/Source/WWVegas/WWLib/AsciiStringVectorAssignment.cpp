@@ -14,11 +14,11 @@
 #include <vector>
 #include "ascii_string.h"
 
-extern void j_0002c1f1();		// _M_allocate_and_copy, 0x000DE0E0
-extern void j_0003588c();		// _M_clear, 0x000630B0
-extern void j_0000138e();		// __copy, 0x000DDFB0
-extern void j_0001aaf5();		// _Destroy, 0x00063080
-extern void j_0001f776();		// __uninitialized_copy, 0x000D0EB0
+extern "C" void __identifier("?bfmeMake_000DE0E0@@YGPAUBfmeCopy_000DE0E0@@IPBU1@0@Z")();		// _M_allocate_and_copy, 0x000DE0E0
+extern "C" void __identifier("?_M_clear@?$vector@UGen_t_000630b0_p4cd@@V?$allocator@UGen_t_000630b0_p4cd@@@_STL@@@_STL@@IAEXXZ")();		// _M_clear, 0x000630B0
+extern "C" void __identifier("??$__copy@PAUGen_t_000ddfb0_p4cd@@PAU1@H@_STL@@YAPAUGen_t_000ddfb0_p4cd@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z")();		// __copy, 0x000DDFB0
+extern "C" void __identifier("??$_Destroy@PAUGen_t_00063080_p4cd@@@_STL@@YAXPAUGen_t_00063080_p4cd@@0@Z")();		// _Destroy, 0x00063080
+extern "C" void __identifier("??$__uninitialized_copy@PBVAsciiString@@PAV1@@_STL@@YAPAVAsciiString@@PBV1@0PAV1@ABU__false_type@0@@Z")();		// __uninitialized_copy, 0x000D0EB0
 
 class Rva000DE2C0Storage
 {
@@ -28,7 +28,7 @@ public:
 	{
 		typedef AsciiString *(Rva000DE2C0Storage::*Method)(unsigned int, const AsciiString *, const AsciiString *);
 		union { void (__cdecl *address)(); Method method; } call;
-		call.address = &j_0002c1f1;
+		call.address = &__identifier("?bfmeMake_000DE0E0@@YGPAUBfmeCopy_000DE0E0@@IPBU1@0@Z");
 		return (this->*call.method)(count, first, last);
 	}
 
@@ -37,7 +37,7 @@ public:
 	{
 		typedef void (Rva000DE2C0Storage::*Method)();
 		union { void (__cdecl *address)(); Method method; } call;
-		call.address = &j_0003588c;
+		call.address = &__identifier("?_M_clear@?$vector@UGen_t_000630b0_p4cd@@V?$allocator@UGen_t_000630b0_p4cd@@@_STL@@@_STL@@IAEXXZ");
 		(this->*call.method)();
 	}
 };
@@ -75,15 +75,15 @@ AsciiStringVector &AsciiStringVector::operator=(const AsciiStringVector &other)
 		}
 		else if (size() >= length)
 		{
-			pointer end = reinterpret_cast<Rva000DDFB0Copy>(&j_0000138e)(other._M_start, other._M_finish, _M_start,
+			pointer end = reinterpret_cast<Rva000DDFB0Copy>(&__identifier("??$__copy@PAUGen_t_000ddfb0_p4cd@@PAU1@H@_STL@@YAPAUGen_t_000ddfb0_p4cd@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z"))(other._M_start, other._M_finish, _M_start,
 				random_access_iterator_tag(), (ptrdiff_t *)0);
-			reinterpret_cast<Rva00063080Destroy>(&j_0001aaf5)(end, _M_finish);
+			reinterpret_cast<Rva00063080Destroy>(&__identifier("??$_Destroy@PAUGen_t_00063080_p4cd@@@_STL@@YAXPAUGen_t_00063080_p4cd@@0@Z"))(end, _M_finish);
 		}
 		else
 		{
-			reinterpret_cast<Rva000DDFB0Copy>(&j_0000138e)(other._M_start, other._M_start + size(), _M_start,
+			reinterpret_cast<Rva000DDFB0Copy>(&__identifier("??$__copy@PAUGen_t_000ddfb0_p4cd@@PAU1@H@_STL@@YAPAUGen_t_000ddfb0_p4cd@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z"))(other._M_start, other._M_start + size(), _M_start,
 				random_access_iterator_tag(), (ptrdiff_t *)0);
-			reinterpret_cast<Rva000D0EB0Copy>(&j_0001f776)(other._M_start + size(), other._M_finish, _M_finish,
+			reinterpret_cast<Rva000D0EB0Copy>(&__identifier("??$__uninitialized_copy@PBVAsciiString@@PAV1@@_STL@@YAPAVAsciiString@@PBV1@0PAV1@ABU__false_type@0@@Z"))(other._M_start + size(), other._M_finish, _M_finish,
 				Rva000D0EB0Tag());
 		}
 		_M_finish = _M_start + length;

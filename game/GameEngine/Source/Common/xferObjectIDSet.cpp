@@ -31,9 +31,9 @@ public:
 };
 
 // insertUnique is reached through ILT 0x000499F9, the ledger's 5-byte row
-// ?j_000499f9@@YAXXZ (symbols.csv pins the method name there and nothing
-// defines it), through a raw pointer bridge that keeps the thiscall shape.
-void j_000499f9();
+// ?j_000499f9@@YAXXZ. The call names the matched body behind it
+// through a raw pointer bridge that keeps the thiscall shape.
+extern "C" void __identifier("?insert_unique@?$_Rb_tree@W4Rva000EEC50Key@@W41@U?$_Identity@W4Rva000EEC50Key@@@_STL@@U?$less@W4Rva000EEC50Key@@@3@V?$allocator@W4Rva000EEC50Key@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@W4Rva000EEC50Key@@U?$_Nonconst_traits@W4Rva000EEC50Key@@@_STL@@@_STL@@_N@2@ABW4Rva000EEC50Key@@@Z")();
 typedef BfmeInsertResult (BfmeObjectIDTree::*BfmeObjectIDTreeInsertUnique)(const int &id);
 
 class Xfer
@@ -134,7 +134,7 @@ Xfer *xferObjectIDSet(Xfer *xfer, BfmeObjectIDTree *tree)
 			THROW_XFER_EXCEPTION((4, "Set must be empty on load"));
 		}
 		union { void (*raw)(void); BfmeObjectIDTreeInsertUnique typed; } insertUnique;
-		insertUnique.raw = &j_000499f9;
+		insertUnique.raw = &__identifier("?insert_unique@?$_Rb_tree@W4Rva000EEC50Key@@W41@U?$_Identity@W4Rva000EEC50Key@@@_STL@@U?$less@W4Rva000EEC50Key@@@3@V?$allocator@W4Rva000EEC50Key@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@W4Rva000EEC50Key@@U?$_Nonconst_traits@W4Rva000EEC50Key@@@_STL@@@_STL@@_N@2@ABW4Rva000EEC50Key@@@Z");
 		while (count)
 		{
 			--count;

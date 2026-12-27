@@ -146,8 +146,8 @@ public:
 
 // Retail calls the per-cell classifier (dump body 0x003F82C0) through its
 // ILT ?j_0001a523@@YAXXZ; the pointer-to-member cast keeps ECX=this and the
-// seven stack arguments while the relocation names the ledger's thunk.
-extern void j_0001a523();
+// seven stack arguments while the relocation names the matched body.
+extern "C" void __identifier("?rva003F82C0@Pathfinder@@QAEXHHPAVPathfindCell@@PAVBridge@@_N0M@Z")();
 struct Rva003F82C0Classify
 {
 	void call(Int cellX, Int cellY, PathfindCell *cell, Bridge *theBridge, Bool keep,
@@ -171,7 +171,7 @@ public:
 		Bool keep, PathfindCell *bridgeCell, Real height)
 	{
 		union { void (*asFunction)(); Rva003F82C0Call asMember; } fnCast;
-		fnCast.asFunction = j_0001a523;
+		fnCast.asFunction = __identifier("?rva003F82C0@Pathfinder@@QAEXHHPAVPathfindCell@@PAVBridge@@_N0M@Z");
 		(reinterpret_cast<Rva003F82C0Classify *>(this)->*fnCast.asMember)(cellX, cellY, cell,
 			theBridge, keep, bridgeCell, height);
 	}

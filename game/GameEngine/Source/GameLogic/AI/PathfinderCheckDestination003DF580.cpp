@@ -42,11 +42,11 @@ extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *, const ch
 #define CHECKDEST_LOG(args) \
 	do { if (Glo012F0239 && TheCRCParameterCheck) bfmeRetailCritterDesyncLog args; } while (0)
 
-extern void j_00010ea1();
-extern void j_0001a36b();
-extern void j_00024c99();
-extern void j_0003251f();
-extern void j_000420aa();
+extern "C" void __identifier("?bfmeIsComputerControlled@Object@@QBE_NXZ")();
+extern "C" void __identifier("?m@Gen_0026f940@@QAEHXZ")();
+extern "C" void __identifier("?isAircraftThatAdjustsDestination@AIUpdateInterface@@QBE_NXZ")();
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")();
+extern "C" void __identifier("?crushPolicy@Object@@QBE_NPAV1@W4CrushSquishTestType@@@Z")();
 
 class Rva003DF580Call {};
 template<class P> __forceinline P rva003DF580Pmf(void (*f)())
@@ -267,7 +267,7 @@ inline __declspec(noinline) Bool Pathfinder::rva003DF580(const Object *obj, Int 
 	Int numCellsAbove = iRadius;
 	if (centerInCell) ++numCellsAbove;
 
-	if (RVA003DF580_CALL(Rva001BE410, obj, j_00010ea1)())
+	if (RVA003DF580_CALL(Rva001BE410, obj, __identifier("?bfmeIsComputerControlled@Object@@QBE_NXZ"))())
 	{
 		CHECKDEST_LOG((TheCRCParameterCheck, "          human controlled"));
 		if (!m_logicalExtent.contains(cellX - iRadius, cellX + numCellsAbove, cellY - iRadius, cellY + numCellsAbove))
@@ -285,8 +285,8 @@ inline __declspec(noinline) Bool Pathfinder::rva003DF580(const Object *obj, Int 
 	if (ai)
 	{
 		CHECKDEST_LOG((TheCRCParameterCheck, "          I have an AI"));
-		ignoreId = RVA003DF580_CALL(Rva0026F940, obj->getAI(), j_0001a36b)();
-		checkForAircraft = RVA003DF580_CALL(Rva00271450, obj->getAI(), j_00024c99)();
+		ignoreId = RVA003DF580_CALL(Rva0026F940, obj->getAI(), __identifier("?m@Gen_0026f940@@QAEHXZ"))();
+		checkForAircraft = RVA003DF580_CALL(Rva00271450, obj->getAI(), __identifier("?isAircraftThatAdjustsDestination@AIUpdateInterface@@QBE_NXZ"))();
 		objID = obj->getID();
 	}
 	*allyGoalCount = 0;
@@ -314,7 +314,7 @@ inline __declspec(noinline) Bool Pathfinder::rva003DF580(const Object *obj, Int 
 					CHECKDEST_LOG((TheCRCParameterCheck, "          cell is CELL_IMPASSABLE, return false: i=%d, j=%d", i, j));
 					return false;
 				}
-				if ((cell->getPlayerImpassableByte() & 1) && RVA003DF580_CALL(Rva001BE410, obj, j_00010ea1)())
+				if ((cell->getPlayerImpassableByte() & 1) && RVA003DF580_CALL(Rva001BE410, obj, __identifier("?bfmeIsComputerControlled@Object@@QBE_NXZ"))())
 				{
 					CHECKDEST_LOG((TheCRCParameterCheck, "          cell is playerImpassable and obj is human controlled, return false: i=%d, j=%d", i, j));
 					return false;
@@ -367,14 +367,14 @@ inline __declspec(noinline) Bool Pathfinder::rva003DF580(const Object *obj, Int 
 						}
 						if (cell->getFlags() == 0x18)
 						{
-							if (!RVA003DF580_CALL(Rva001CC790, obj, j_000420aa)(unit, 2))
+							if (!RVA003DF580_CALL(Rva001CC790, obj, __identifier("?crushPolicy@Object@@QBE_NPAV1@W4CrushSquishTestType@@@Z"))(unit, 2))
 							{
 								if (!canPathThroughInfantry)
 								{
 									CHECKDEST_LOG((TheCRCParameterCheck, "          !canPathThroughInfantry, return false: i=%d, j=%d", i, j));
 									return false;
 								}
-								if (!RVA003DF580_CALL(Rva000A2CF0, unit, j_0003251f)(8))
+								if (!RVA003DF580_CALL(Rva000A2CF0, unit, __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z"))(8))
 								{
 									CHECKDEST_LOG((TheCRCParameterCheck, "          Sorry no luck (not infantry), return false: i=%d, j=%d", i, j));
 									return false;

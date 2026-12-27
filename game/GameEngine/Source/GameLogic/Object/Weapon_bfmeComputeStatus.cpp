@@ -10,7 +10,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 // 0x0001b9a0 is the ILT the retail body calls for its ammo-readiness test;
 // it is named here directly instead of through a linker alias.
-extern void j_0001b9a0();
+extern "C" void __identifier("?bfmeGoFBD@BfmeThingFBD@@QAE_NXZ")();
 
 #include "../../../Include/Common/ScalarTypes.h"
 
@@ -102,7 +102,7 @@ WeaponStatus Weapon::bfmeComputeStatus(Bool *valid) const
 			return OUT_OF_AMMO;
 		WeaponTemplate *templateForAmmo = m_template;
 		typedef Bool (Weapon::*AmmoReadyFn)() const;
-		union { void (*fn)(); AmmoReadyFn call; } ammoReady = { j_0001b9a0 };
+		union { void (*fn)(); AmmoReadyFn call; } ammoReady = { __identifier("?bfmeGoFBD@BfmeThingFBD@@QAE_NXZ") };
 		if (!templateForAmmo->m_ammo.bfmeQueryERT() || !(this->*ammoReady.call)())
 			return OUT_OF_AMMO;
 		return READY_TO_FIRE;

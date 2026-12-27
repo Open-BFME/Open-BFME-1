@@ -88,7 +88,7 @@ private:
 
 // ILT to 0x0035B680, the retail script copy. The body the linker keeps under
 // Script::duplicate differs from it.
-extern void j_0004589f();
+extern "C" void __identifier("?bfmeCreate@Gen_0035B680@@QAEPAVBfmeCreated_0035B680@@XZ")();
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/ScriptEngine.h
 class Script
@@ -98,7 +98,7 @@ public:
 	{
 		typedef Script *(Script::*Fn)(void) const;
 		union { void (*code)(); Fn member; } bits;
-		bits.code = j_0004589f;
+		bits.code = __identifier("?bfmeCreate@Gen_0035B680@@QAEPAVBfmeCreated_0035B680@@XZ");
 		return (this->*bits.member)();
 	}
 

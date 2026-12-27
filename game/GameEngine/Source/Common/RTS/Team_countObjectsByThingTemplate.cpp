@@ -8,9 +8,9 @@
 
 
 // Retail routes these three calls through incremental-link thunks.
-extern void j_00001140();
-extern void j_000022bb();
-extern void j_0003e80b();
+extern "C" void __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ")();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")();
+extern "C" void __identifier("?isEquivalentTo@ThingTemplate@@QBE_NPBV1@@Z")();
 
 class Overridable
 {
@@ -57,7 +57,7 @@ public:
 			Overridable *next = raw->m_nextOverride;
 			if (next != 0) {
 				typedef const Overridable *(Overridable::*FinalOverrideFn)() const;
-				union { void (*fn)(); FinalOverrideFn call; } u = { j_000022bb };
+				union { void (*fn)(); FinalOverrideFn call; } u = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 				raw = (Overridable *)(*next.*u.call)();
 			}
 			value = (const T *)raw;
@@ -137,7 +137,7 @@ public:
 	BfmeDlinkIterator<Object> iterate_TeamMemberList() const
 	{
 		typedef Object *(BfmeObjectDlinkBase::*NextFunc)() const;
-		union { void (*fn)(); NextFunc call; } u = { j_00001140 };
+		union { void (*fn)(); NextFunc call; } u = { __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ") };
 		return BfmeDlinkIterator<Object>(m_head, u.call);
 	}
 };
@@ -150,7 +150,7 @@ void Team::countObjectsByThingTemplate(Int count, const ThingTemplate *const *th
 		!iter.done(); iter.advance()) {
 		const ThingTemplate *tmpl = iter.cur()->getTemplate();
 		typedef Bool (ThingTemplate::*IsEquivalentToFn)(const ThingTemplate *) const;
-		union { void (*fn)(); IsEquivalentToFn call; } isEquivalentTo = { j_0003e80b };
+		union { void (*fn)(); IsEquivalentToFn call; } isEquivalentTo = { __identifier("?isEquivalentTo@ThingTemplate@@QBE_NPBV1@@Z") };
 		for (Int i = 0; i < count; ++i) {
 			if (!(tmpl->*isEquivalentTo.call)(things[i]))
 				continue;

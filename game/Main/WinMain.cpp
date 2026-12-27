@@ -206,15 +206,11 @@ const wchar_t *g_Va012A6504WindowClassName = g_Va01073048;
 // 0x0005F2E2 as the only place this address is materialized, so this is its
 // sole use.
 //
-// Naming the stub rather than the body it jumps to is deliberate: the body is
-// ?b_0005cc20@@YAXXZ, whose only definition is a gen-thunk pin that
-// gthunks_055.cpp itself leaves unresolved (497 names in that object), so
-// calling it by name would move the blocker onto this file. The stub's own
-// definition is the matched row, so a reference to it resolves. Same shape as
-// MilesAudioCache.cpp's `extern void j_00007027(void);`. The zero-argument
-// declaration is the stub's real signature; the WNDPROC cast supplies the
+// The body is matched as ?WndProc@@YGJPAUHWND__@@IIJ@Z, so this names it: the
+// stub's own ?b_0005cc20@@YAXXZ is only a pin and resolves nothing at link time.
+// The gate follows the ILT stub to the same body. The WNDPROC cast supplies the
 // calling convention this call site needs without a new alias or pin.
-extern void j_0003206a(void);
+extern "C" void __identifier("?WndProc@@YGJPAUHWND__@@IIJ@Z")();
 
 // ?Rva0005F2B0InitializeAppWindows@@YA_NPAXH_N@Z
 static Bool Rva0005F2B0InitializeAppWindows(
@@ -226,7 +222,7 @@ static Bool Rva0005F2B0InitializeAppWindows(
 	WindowedFlag debugFlag = runWindowed;
 	TheBfmeAwakenDebug->slotA0(debugFlag);
 	WNDCLASSW wndClass = { CS_HREDRAW | CS_VREDRAW | CS_DBLCLKS,
-		(WNDPROC)j_0003206a, 0, 0, (HINSTANCE)hInstance,
+		(WNDPROC)__identifier("?WndProc@@YGJPAUHWND__@@IIJ@Z"), 0, 0, (HINSTANCE)hInstance,
 		(HICON)LoadImageA((HINSTANCE)hInstance, "lotrbfme.ico", IMAGE_ICON, 0, 0,
 		LR_LOADFROMFILE | LR_DEFAULTSIZE),
 		NULL, (HBRUSH)GetStockObject(BLACK_BRUSH), NULL, g_Va012A6504WindowClassName };

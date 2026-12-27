@@ -7,10 +7,10 @@
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-void j_00022f48(void);
-void j_00028290(void);
-void j_0000ebb5(void);
-void j_0002de89(void);
+extern "C" void __identifier("?create@Rva003C7B60Owner@@QAEXPAXVAsciiString@@H_N@Z")();
+extern "C" void __identifier("?projectItems@Rva003C9AB0Owner@@QAEXHPAUGen003C9470Owner@@@Z")();
+extern "C" void __identifier("?bfmeGo1106A@BfmeW1106@@QAEXXZ")();
+extern "C" void __identifier("?bfmeNotify@Glo012F1028Sub@@QAEXXZ")();
 
 struct Glo012F1028Holder
 {
@@ -62,26 +62,26 @@ void Glo012F1028Sub::refresh003CAD90()
 	typedef void (Rva003CAD90CreateCall::*CreateAction)(
 		void *, AsciiString, int, int);
 	union { void (*asFunction)(); CreateAction asMember; } createCast;
-	createCast.asFunction = j_00022f48;
+	createCast.asFunction = __identifier("?create@Rva003C7B60Owner@@QAEXPAXVAsciiString@@H_N@Z");
 
 	(reinterpret_cast<Rva003CAD90CreateCall *>(this)->*createCast.asMember)(
 		&m_at24, AsciiString(*(const AsciiString *)m_bfmeHolder), 0, 0);
 
 	typedef void (Rva003CAD90RebuildCall::*RebuildAction)(void *, void *);
 	union { void (*asFunction)(); RebuildAction asMember; } rebuildCast;
-	rebuildCast.asFunction = j_00028290;
+	rebuildCast.asFunction = __identifier("?projectItems@Rva003C9AB0Owner@@QAEXHPAUGen003C9470Owner@@@Z");
 	(reinterpret_cast<Rva003CAD90RebuildCall *>(m_bfmeHolder)->*rebuildCast.asMember)(
 		m_at24, this);
 
 	typedef void (Rva003CAD90OwnerCall::*OwnerAction)();
 	union { void (*asFunction)(); OwnerAction asMember; } ownerCast;
-	ownerCast.asFunction = j_0000ebb5;
+	ownerCast.asFunction = __identifier("?bfmeGo1106A@BfmeW1106@@QAEXXZ");
 	(reinterpret_cast<Rva003CAD90OwnerCall *>(
 		(char *)m_bfmeHolder + 0x40)->*ownerCast.asMember)();
 
 	typedef void (Rva003CAD90NotifyCall::*NotifyAction)();
 	union { void (*asFunction)(); NotifyAction asMember; } notifyCast;
-	notifyCast.asFunction = j_0002de89;
+	notifyCast.asFunction = __identifier("?bfmeNotify@Glo012F1028Sub@@QAEXXZ");
 	(reinterpret_cast<Rva003CAD90NotifyCall *>(this)->*notifyCast.asMember)();
 
 	m_at10 = 1;

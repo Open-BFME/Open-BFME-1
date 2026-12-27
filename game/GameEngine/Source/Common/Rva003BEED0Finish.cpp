@@ -28,13 +28,13 @@
 class GameLogic;
 extern GameLogic *TheGameLogic;
 
-// The generated declarations carry the existing thunks' identities.  The typed
+// The declarations carry the ledger names of the bodies behind the thunks.  The typed
 // casts are TU-local ABI information recovered from the aligned call sites;
 // they create no alternatename and no new ledger pin.
-extern void j_0004958a(void);
-extern void j_00044391(void);
-extern void j_0002437a(void);
-extern void j_000394e6(void);
+extern "C" void __identifier("?getName@Rva003A4390Owner@@QAE?AVAsciiString@@XZ")();
+extern "C" void __identifier("?invoke@Rva00383830@@QAEXXZ")();
+extern "C" void __identifier("?bfmeTier@Gen_003C6310@@QBEHH@Z")();
+extern "C" void __identifier("?rva003A4BD0@Rva003A48B0Owner@@QAEXH@Z")();
 
 #include "ascii_string.h"
 
@@ -119,10 +119,10 @@ void Rva003BEED0::finish(void)
 		union { void (*raw)(void); Rva003BEC30Invoke member; } invokeCast;
 		union { void (*raw)(void); Rva003BEC30Tier member; } tierCast;
 		union { void (*raw)(void); Rva003BEC30Finish member; } finishCast;
-		nameCast.raw = j_0004958a;
-		invokeCast.raw = j_00044391;
-		tierCast.raw = j_0002437a;
-		finishCast.raw = j_000394e6;
+		nameCast.raw = __identifier("?getName@Rva003A4390Owner@@QAE?AVAsciiString@@XZ");
+		invokeCast.raw = __identifier("?invoke@Rva00383830@@QAEXXZ");
+		tierCast.raw = __identifier("?bfmeTier@Gen_003C6310@@QBEHH@Z");
+		finishCast.raw = __identifier("?rva003A4BD0@Rva003A48B0Owner@@QAEXH@Z");
 		do
 		{
 			Rva003BEC30Entry *entry = owner->m_entries.begin()[index];

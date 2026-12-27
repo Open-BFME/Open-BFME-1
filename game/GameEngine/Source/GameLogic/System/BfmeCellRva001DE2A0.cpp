@@ -26,9 +26,9 @@ struct Rva006E6E50Triple
 };
 
 // The retail call passes these arguments through the 5-byte ILT at 0x243AC.
-// Its linked spelling is the thunk's address-derived name; call through a
+// The call names the matched body behind it, through a
 // typed cast so the caller keeps the proven argument setup and call bytes.
-void j_000243ac(void);
+extern "C" void __identifier("?rva006E6E50@@YAXPBUCoord3D@@MHURva006E6E50Triple@@@Z")();
 typedef void (__cdecl *Rva006E6E50Call)(const Coord3D *position, Real size,
 	Int frames, Rva006E6E50Triple triple);
 
@@ -67,10 +67,10 @@ void BfmeCell::rva001DE2A0(const Coord3D *position, Real cellSize,
 	triple.first = 1.0f;
 	triple.second = ratio;
 	triple.third = 1.0f;
-	((Rva006E6E50Call)j_000243ac)(position, cellSize, 6, triple);
+	((Rva006E6E50Call)__identifier("?rva006E6E50@@YAXPBUCoord3D@@MHURva006E6E50Triple@@@Z"))(position, cellSize, 6, triple);
 
 	triple.third = 0.0f;
-	((Rva006E6E50Call)j_000243ac)(position, cellSize - 20.0f, 6, triple);
+	((Rva006E6E50Call)__identifier("?rva006E6E50@@YAXPBUCoord3D@@MHURva006E6E50Triple@@@Z"))(position, cellSize - 20.0f, 6, triple);
 }
 
 // Retail 0x006E6E50: the empty body the two calls above reach through ILT

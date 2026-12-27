@@ -49,16 +49,16 @@ public:
 bool postTimedOp(LoadGameFadeHolder holder, void *key);
 
 extern unsigned fadeQueueKey;
-void j_000283df();
-void j_000470e1();
+extern "C" void __identifier("?parchmentMapFadeLoadGame@@YAHH_N@Z")();
+extern "C" void __identifier("?soloMordorFadeLoadGame@@YAHH_N@Z")();
 
 // ?postLoadGameFadeSteps@@YAXXZ
 void postLoadGameFadeSteps()
 {
 	postTimedOp(
-		LoadGameFadeSlot(reinterpret_cast<void *>(&j_000283df)),
+		LoadGameFadeSlot(reinterpret_cast<void *>(&__identifier("?parchmentMapFadeLoadGame@@YAHH_N@Z"))),
 		&fadeQueueKey);
 	postTimedOp(
-		LoadGameFadeSlot(reinterpret_cast<void *>(&j_000470e1)),
+		LoadGameFadeSlot(reinterpret_cast<void *>(&__identifier("?soloMordorFadeLoadGame@@YAHH_N@Z"))),
 		&fadeQueueKey);
 }

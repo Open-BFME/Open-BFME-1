@@ -190,14 +190,14 @@ public:
 // Storage for the local record. Its constructor and destructor go through the
 // jumps to 0x004543D0 and 0x00078540: under the MapMetaData names the linker
 // keeps other files' copies, which differ from retail.
-extern void j_000331ef();
+extern "C" void __identifier("??0MapMetaData@@QAE@XZ")();
 class Gen_uw_0002756b
 {
 public:
 	__forceinline Gen_uw_0002756b()
 	{
 		typedef void (Gen_uw_0002756b::*Fn)();
-		union { void (*fn)(); Fn call; } u = { j_000331ef };
+		union { void (*fn)(); Fn call; } u = { __identifier("??0MapMetaData@@QAE@XZ") };
 		(this->*u.call)();
 	}
 	~Gen_uw_0002756b();
@@ -215,7 +215,7 @@ public:
 };
 
 // Retail calls this map subscript through its incremental-link thunk.
-extern void j_00031e99();
+extern "C" void __identifier("??ARva000C1D10MapCache@@QAEAAVMapMetaData@@ABVAsciiString@@@Z")();
 
 extern MapCache *TheMapCache;
 
@@ -315,7 +315,7 @@ void Rva000C1E50::parseMapCacheDefinition( INI *ini )
 		lowerName.StringBase<char>::toLower();
 		md.m_fileName = lowerName;
 		typedef MapMetaData & (Rva000C1D10MapCache::*Fn)(const AsciiString &);
-		union { void (*fn)(); Fn call; } u = { j_00031e99 };
+		union { void (*fn)(); Fn call; } u = { __identifier("??ARva000C1D10MapCache@@QAEAAVMapMetaData@@ABVAsciiString@@@Z") };
 		( reinterpret_cast<Rva000C1D10MapCache *>(TheMapCache)->*u.call )(lowerName) = md;
 	}
 }

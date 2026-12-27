@@ -14,8 +14,8 @@ typedef unsigned int ObjectID;
 class ExperienceLevelData;
 
 // Retail routes this member call through the ILT thunk at 0x0002B7F6, so the
-// body names the thunk directly instead of aliasing a stand-in definition.
-extern void j_0002b7f6();
+// call names the matched body behind it instead of a stand-in definition.
+extern "C" void __identifier("?call@Gen0002B7F6@@QAEXPAVExperienceLevelData@@PAVObject@@_N@Z")();
 
 #include "../GameLogic/Object/object.h"
 
@@ -67,7 +67,7 @@ public:
 void ExperienceLevelSystem::update()
 {
 	typedef void (Gen0002B7F6::*Fn)( ExperienceLevelData *level, Object *object, Bool showEffect );
-	union { void (*fn)(); Fn call; } u = { j_0002b7f6 };
+	union { void (*fn)(); Fn call; } u = { __identifier("?call@Gen0002B7F6@@QAEXPAVExperienceLevelData@@PAVObject@@_N@Z") };
 
 	for ( _STL::list<PendingExperienceLevel>::iterator it = m_pending.begin();
 		it != m_pending.end(); ++it )

@@ -41,7 +41,7 @@ template<> _Rb_tree<Gen_t_009ee8e0_k4, Gen_t_009ee8e0_k4, _Identity<Gen_t_009ee8
 }
 typedef _STL::_Rb_tree<Gen_t_009ee8e0_k4, Gen_t_009ee8e0_k4, _STL::_Identity<Gen_t_009ee8e0_k4>, _STL::less<Gen_t_009ee8e0_k4>, _STL::allocator<Gen_t_009ee8e0_k4> > Q1ReceiverTree;
 
-void j_00015d7a();
+extern "C" void __identifier("??1?$_Rb_tree@PAURva001408C0Target@@PAU1@U?$_Identity@PAURva001408C0Target@@@_STL@@U?$less@PAURva001408C0Target@@@3@V?$allocator@PAURva001408C0Target@@@3@@_STL@@QAE@XZ")();
 
 struct Q1ReceiverKeySetCopy
 {
@@ -51,7 +51,7 @@ struct Q1ReceiverKeySetCopy
 		// Use the same witnessed tree teardown as assetmanager_impl.cpp.
 		typedef void (Q1ReceiverKeySet::*TreeDestructor)();
 		union { void (*raw)(); TreeDestructor member; } destroy;
-		destroy.raw = j_00015d7a;
+		destroy.raw = __identifier("??1?$_Rb_tree@PAURva001408C0Target@@PAU1@U?$_Identity@PAURva001408C0Target@@@_STL@@U?$less@PAURva001408C0Target@@@3@V?$allocator@PAURva001408C0Target@@@3@@_STL@@QAE@XZ");
 		(get().*destroy.member)();
 	}
 	Q1ReceiverKeySet &get() { return *(Q1ReceiverKeySet *)m_storage; }

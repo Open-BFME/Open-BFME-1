@@ -52,14 +52,14 @@ extern "C" PathfindCellInfo *__identifier("?g_rva012F1094@@3PAXA");
 
 #define TRACE(msg) if (Glo012F0239 && TheCRCParameterCheck) bfmeRetailCritterDesyncLog(TheCRCParameterCheck, "CritterDesync:    Pathfinder::InternalFindPath() " msg)
 
-extern void j_00042a37();
+extern "C" void __identifier("?get@Rva001BF140ByteField@@QBEEXZ")();
 
 
-extern void j_0002f798();
+extern "C" void __identifier("?rva003ED070@Pathfinder@@QAE_NPAVObject@@HHPAVLocomotorSet@@@Z")();
 
 
-extern void j_0004a980();
-extern void j_00005e48();
+extern "C" void __identifier("?bfmeStepE05B0_003E05B0@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@@Z")();
+extern "C" void __identifier("?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z")();
 
 class Player
 {
@@ -179,7 +179,7 @@ public:
     __forceinline void rva003F6C30(PathfindCellInfo **head)
     {
         typedef void (PathfindCell::*Fn)(PathfindCellInfo **);
-        union { void (*raw)(); Fn fn; } call = { j_00005e48 };
+        union { void (*raw)(); Fn fn; } call = { __identifier("?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z") };
         (this->*call.fn)(head);
     }
 };
@@ -473,7 +473,7 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
     }
     {
         typedef unsigned char (Object::*Fn)() const;
-        union { void (*raw)(); Fn fn; } call = { j_00042a37 };
+        union { void (*raw)(); Fn fn; } call = { __identifier("?get@Rva001BF140ByteField@@QBEEXZ") };
         if ((obj->*call.fn)())
         {
             TRACE("11");
@@ -504,7 +504,7 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
     if (zone1 != zone2)
     {
         typedef Bool (Pathfinder::*Fn)(Object *, int, int, void *);
-        union { void (*raw)(); Fn fn; } call = { j_0002f798 };
+        union { void (*raw)(); Fn fn; } call = { __identifier("?rva003ED070@Pathfinder@@QAE_NPAVObject@@HHPAVLocomotorSet@@@Z") };
         if (!(this->*call.fn)(obj, zone1, zone2, 0))
         {
             releaseCellInfo(goalCell);
@@ -538,7 +538,7 @@ Path *Pathfinder::internalFindPath(Object *obj, const LocomotorSet &locomotorSet
         worldToCell(&clipFrom, reinterpret_cast<ICoord2D *>(&info));
         info.m_11 = 1;
         typedef Bool (Pathfinder::*Fn)(Object *, Rva003D54E0 *);
-        union { void (*raw)(); Fn fn; } call = { j_0004a980 };
+        union { void (*raw)(); Fn fn; } call = { __identifier("?bfmeStepE05B0_003E05B0@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@@Z") };
         if (!(this->*call.fn)(obj, &info))
         {
             TRACE("18");

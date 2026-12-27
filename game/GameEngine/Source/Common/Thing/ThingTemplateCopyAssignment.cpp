@@ -70,19 +70,19 @@ public:
 // parameters, but the retail call sites use the thiscall ABI of the body they
 // forward to.  Casting only the call expression preserves both the known thunk
 // relocation and the real destination/source register sequence.
-extern void j_00020815();
-extern void j_0001a7a8();
-extern void j_0003530f();
-extern void j_0003e851();
-extern void j_00010447();
-extern void j_000288c6();
-extern void j_00023aba();
-extern void j_0002df29();
-extern void j_00015447();
-extern void j_000414f7();
-extern void j_0000b4fb();
-extern void j_0004a746();
-extern void j_00035981();
+extern "C" void __identifier("??4?$vector@US4Poly00136170@@V?$allocator@US4Poly00136170@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4AudioArray@@QAEAAV0@ABV0@@Z")();
+extern "C" void __identifier("??4?$vector@VOpen2Elem138090@@V?$allocator@VOpen2Elem138090@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4?$vector@URva00138F00Element@@V?$allocator@URva00138F00Element@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4?$vector@URva00136C10Element@@V?$allocator@URva00136C10Element@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_00137010_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00137010_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00137010_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4?$vector@VArmorTemplateSet@@V?$allocator@VArmorTemplateSet@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_001370f0_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_001370f0_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_001370f0_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_00137960_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00137960_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00137960_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_00137a40_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00137a40_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00137a40_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_001371d0_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_001371d0_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_001371d0_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_00138a10_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00138a10_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00138a10_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4?$vector@UGen_t_00136ec0_p4pod@@V?$allocator@UGen_t_00136ec0_p4pod@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")();
 
 class BfmeCopyReceiver
 {
@@ -302,36 +302,36 @@ ThingTemplate &ThingTemplate::operator=(const ThingTemplate &other)
 
 	m_geometryInfo.bfmeAssign(
 		const_cast<BfmeCopyElementA *>(&other.m_geometryInfo));
-	BFME_COPY_THUNK(j_00020815, &m_unknownGeometry,
+	BFME_COPY_THUNK(__identifier("??4?$vector@US4Poly00136170@@V?$allocator@US4Poly00136170@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &m_unknownGeometry,
 		&other.m_unknownGeometry);
 
 	m_kindOf = other.m_kindOf;
 
-	BFME_COPY_THUNK(j_0001a7a8, &m_unknownE0, &other.m_unknownE0);
-	BFME_COPY_THUNK(j_0003530f, &m_behaviorModuleInfo,
+	BFME_COPY_THUNK(__identifier("??4AudioArray@@QAEAAV0@ABV0@@Z"), &m_unknownE0, &other.m_unknownE0);
+	BFME_COPY_THUNK(__identifier("??4?$vector@VOpen2Elem138090@@V?$allocator@VOpen2Elem138090@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &m_behaviorModuleInfo,
 		&other.m_behaviorModuleInfo);
-	BFME_COPY_THUNK(j_0003530f, &m_drawModuleInfo,
+	BFME_COPY_THUNK(__identifier("??4?$vector@VOpen2Elem138090@@V?$allocator@VOpen2Elem138090@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &m_drawModuleInfo,
 		&other.m_drawModuleInfo);
-	BFME_COPY_THUNK(j_0003530f, &m_clientUpdateModuleInfo,
+	BFME_COPY_THUNK(__identifier("??4?$vector@VOpen2Elem138090@@V?$allocator@VOpen2Elem138090@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &m_clientUpdateModuleInfo,
 		&other.m_clientUpdateModuleInfo);
-	BFME_COPY_THUNK(j_0003530f, &m_clientBehaviorModuleInfo,
+	BFME_COPY_THUNK(__identifier("??4?$vector@VOpen2Elem138090@@V?$allocator@VOpen2Elem138090@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &m_clientBehaviorModuleInfo,
 		&other.m_clientBehaviorModuleInfo);
-	BFME_COPY_THUNK(j_0003e851, &m_unknownModule2c4,
+	BFME_COPY_THUNK(__identifier("??4?$vector@URva00138F00Element@@V?$allocator@URva00138F00Element@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &m_unknownModule2c4,
 		&other.m_unknownModule2c4);
 	m_buildVariations = other.m_buildVariations;
 	m_unknownMid2dc = other.m_unknownMid2dc;
 	m_unknownMid2e8 = other.m_unknownMid2e8;
 	m_unknown2f4 = other.m_unknown2f4;
-	BFME_COPY_THUNK(j_00010447, &m_unknown2f8, &other.m_unknown2f8);
-	BFME_COPY_THUNK(j_000288c6, &m_unknown304, &other.m_unknown304);
-	BFME_COPY_THUNK(j_00023aba, &m_unknown310, &other.m_unknown310);
-	BFME_COPY_THUNK(j_0002df29, &m_unknown31c, &other.m_unknown31c);
-	BFME_COPY_THUNK(j_00015447, &m_unitSpecificSounds,
+	BFME_COPY_THUNK(__identifier("??4?$vector@URva00136C10Element@@V?$allocator@URva00136C10Element@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &m_unknown2f8, &other.m_unknown2f8);
+	BFME_COPY_THUNK(__identifier("??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_00137010_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00137010_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00137010_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z"), &m_unknown304, &other.m_unknown304);
+	BFME_COPY_THUNK(__identifier("??4?$vector@VArmorTemplateSet@@V?$allocator@VArmorTemplateSet@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &m_unknown310, &other.m_unknown310);
+	BFME_COPY_THUNK(__identifier("??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_001370f0_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_001370f0_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_001370f0_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z"), &m_unknown31c, &other.m_unknown31c);
+	BFME_COPY_THUNK(__identifier("??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_00137960_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00137960_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00137960_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z"), &m_unitSpecificSounds,
 		&other.m_unitSpecificSounds);
-	BFME_COPY_THUNK(j_000414f7, &m_unitSpecificFX, &other.m_unitSpecificFX);
-	BFME_COPY_THUNK(j_0000b4fb, &m_unknown340, &other.m_unknown340);
-	BFME_COPY_THUNK(j_0004a746, &m_unknown34c, &other.m_unknown34c);
-	BFME_COPY_THUNK(j_00035981, &m_browser, &other.m_browser);
+	BFME_COPY_THUNK(__identifier("??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_00137a40_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00137a40_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00137a40_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z"), &m_unitSpecificFX, &other.m_unitSpecificFX);
+	BFME_COPY_THUNK(__identifier("??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_001371d0_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_001371d0_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_001371d0_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z"), &m_unknown340, &other.m_unknown340);
+	BFME_COPY_THUNK(__identifier("??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_00138a10_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00138a10_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00138a10_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z"), &m_unknown34c, &other.m_unknown34c);
+	BFME_COPY_THUNK(__identifier("??4?$vector@UGen_t_00136ec0_p4pod@@V?$allocator@UGen_t_00136ec0_p4pod@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &m_browser, &other.m_browser);
 
 	for (int i = 0; i < 2; ++i)
 	{

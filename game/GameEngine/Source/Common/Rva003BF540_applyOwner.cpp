@@ -89,7 +89,7 @@ extern GameLogic *TheGameLogic;
 
 // Retail reaches 0x00383890 (findByField10) through ILT 0x00045C87; nothing
 // defines a Rva00367E30Logic::rva00383890 symbol.
-extern void j_00045c87();
+extern "C" void __identifier("?invoke@Rva00383890@@QAEXXZ")();
 
 // The ledger claims 0x003BD700 as Rva003BD700's constructor and 0x003BD770 as
 // Rva003BD770's destructor; retail pairs them on one frame slot here, so the
@@ -176,7 +176,7 @@ void Rva003BF540::applyOwner(Gen003BD7D0Node *owner)
 		return;
 
 	typedef int (Rva00367E30Logic::*FindFn)(const AsciiString &name);
-	union { void (*fn)(); FindFn call; } find = { j_00045c87 };
+	union { void (*fn)(); FindFn call; } find = { __identifier("?invoke@Rva00383890@@QAEXXZ") };
 	int id = (((Rva00367E30Logic *)TheGameLogic)->*find.call)(owner->getName());
 	if (id < 0)
 		return;

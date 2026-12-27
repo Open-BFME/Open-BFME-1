@@ -43,7 +43,7 @@ private:
 };
 
 // Retail ILT 000263D7 reaches the const tree lookup at 000773E0.
-extern void j_000263d7();
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva000773E0Value@@URva000773E0KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva000773E0Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva000773E0Value@@@1@ABVAsciiString@@@Z")();
 
 // ?getMapDir@MapCache@@QBE?AVAsciiString@@XZ
 // Retail 0x0044FF90, 33 bytes.
@@ -67,7 +67,7 @@ const MapMetaData *MapCache::findMap(AsciiString mapName)
 {
 	mapName.StringBase<char>::toLower();
 	typedef MapCacheNode *(MapCache::*TreeFind)(const AsciiString &) const;
-	union { void (*fn)(); TreeFind call; } lookup = { j_000263d7 };
+	union { void (*fn)(); TreeFind call; } lookup = { __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva000773E0Value@@URva000773E0KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva000773E0Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva000773E0Value@@@1@ABVAsciiString@@@Z") };
 	MapCacheNode *it = (this->*lookup.call)(mapName);
 	if (it == m_head)
 		return 0;

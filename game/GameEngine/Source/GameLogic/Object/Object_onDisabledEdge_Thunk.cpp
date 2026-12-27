@@ -102,14 +102,14 @@ public:
 extern NameKeyGenerator *TheNameKeyGenerator;
 
 // Retail routes these calls through incremental-link thunks at these addresses;
-// call them directly so the object references the thunk names.
-extern void j_0002369b();
-extern void j_0003add7();
-extern void j_0002ae23();
-extern void j_0000321a();
-extern void j_000179fe();
-extern void j_000022bb();
-extern void j_00041a56();
+// the calls name the matched bodies behind them.
+extern "C" void __identifier("?getControllingPlayer@Team@@QBEPAVPlayer@@XZ")();
+extern "C" void __identifier("?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z")();
+extern "C" void __identifier("?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z")();
+extern "C" void __identifier("?removeRadar@Player@@QAEX_N@Z")();
+extern "C" void __identifier("?addRadar@Player@@QAEX_N@Z")();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")();
+extern "C" void __identifier("?adjustPower@Energy@@QAEXH_N@Z")();
 
 void Object::onDisabledEdge(bool becomingDisabled)
 {
@@ -117,15 +117,15 @@ void Object::onDisabledEdge(bool becomingDisabled)
 	Object *self = this;
 	Module *mod = 0;
 	typedef Player *(Team::*GetControllingPlayer)() const;
-	union { void (*fn)(); GetControllingPlayer call; } getControllingPlayer = { j_0002369b };
+	union { void (*fn)(); GetControllingPlayer call; } getControllingPlayer = { __identifier("?getControllingPlayer@Team@@QBEPAVPlayer@@XZ") };
 	controller = self->m_team ? (self->m_team->*getControllingPlayer.call)() : 0;
 	if (controller)
 	{
 		typedef NameKeyType (NameKeyGenerator::*NameToKey)(const char *);
-		union { void (*fn)(); NameToKey call; } nameToKey = { j_0003add7 };
+		union { void (*fn)(); NameToKey call; } nameToKey = { __identifier("?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z") };
 		static NameKeyType radar = (TheNameKeyGenerator->*nameToKey.call)("RadarUpgrade");
 		typedef Module *(Object::*FindModule)(NameKeyType) const;
-		union { void (*fn)(); FindModule call; } findModule = { j_0002ae23 };
+		union { void (*fn)(); FindModule call; } findModule = { __identifier("?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z") };
 		mod = (self->*findModule.call)(radar);
 		if (mod)
 		{
@@ -134,13 +134,13 @@ void Object::onDisabledEdge(bool becomingDisabled)
 				if (becomingDisabled)
 				{
 					typedef void (Player::*RemoveRadar)(bool);
-					union { void (*fn)(); RemoveRadar call; } removeRadar = { j_0000321a };
+					union { void (*fn)(); RemoveRadar call; } removeRadar = { __identifier("?removeRadar@Player@@QAEX_N@Z") };
 					(controller->*removeRadar.call)(mod->m_owner->m_disableProof);
 				}
 				else
 				{
 					typedef void (Rva000CBFA0Player::*AddRadar)(bool);
-					union { void (*fn)(); AddRadar call; } addRadar = { j_000179fe };
+					union { void (*fn)(); AddRadar call; } addRadar = { __identifier("?addRadar@Player@@QAEX_N@Z") };
 					(((Rva000CBFA0Player *)controller)->*addRadar.call)(mod->m_owner->m_disableProof);
 				}
 			}
@@ -154,7 +154,7 @@ void Object::onDisabledEdge(bool becomingDisabled)
 		if (templateObject)
 		{
 			typedef const Overridable *(Overridable::*GetFinalOverride)() const;
-			union { void (*fn)(); GetFinalOverride call; } getFinalOverride = { j_000022bb };
+			union { void (*fn)(); GetFinalOverride call; } getFinalOverride = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 			finalTemplate = (ThingTemplate *)(templateObject->*getFinalOverride.call)();
 		}
 	}
@@ -162,7 +162,7 @@ void Object::onDisabledEdge(bool becomingDisabled)
 	if (power > 0 && controller)
 	{
 		typedef void (Energy::*AdjustPower)(int, bool);
-		union { void (*fn)(); AdjustPower call; } adjustPower = { j_00041a56 };
+		union { void (*fn)(); AdjustPower call; } adjustPower = { __identifier("?adjustPower@Energy@@QAEXH_N@Z") };
 		(controller->m_energy.*adjustPower.call)(power, !becomingDisabled);
 	}
 }

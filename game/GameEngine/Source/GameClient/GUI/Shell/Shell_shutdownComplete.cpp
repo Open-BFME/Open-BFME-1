@@ -40,7 +40,7 @@ private:
     AnimateWindowManager *m_animateWindowManager;
 };
 
-extern void j_00026792();
+extern "C" void __identifier("?doPush@Shell@@IAEXVAsciiString@@@Z")();
 
 void Shell::shutdownComplete(WindowLayout *, Bool impendingPush)
 {
@@ -49,7 +49,7 @@ void Shell::shutdownComplete(WindowLayout *, Bool impendingPush)
     if (m_bfmeState4c)
     {
         typedef void (Shell::*Fn)(AsciiString);
-        union { void (*fn)(); Fn call; } push = { j_00026792 };
+        union { void (*fn)(); Fn call; } push = { __identifier("?doPush@Shell@@IAEXVAsciiString@@@Z") };
         (this->*push.call)(m_pendingPushName);
         m_bfmeState4c = false;
         m_pendingPushName.StringBase<char>::set("", 0);

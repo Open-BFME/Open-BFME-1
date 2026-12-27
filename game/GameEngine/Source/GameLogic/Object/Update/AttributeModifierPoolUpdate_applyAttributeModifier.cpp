@@ -162,7 +162,7 @@ class AttributeModifierDefinitionStore {
 // Its ILT entry is the 5-byte thunk j_00018e3f (targets/game/reverse/symbols.csv
 // 0x00018E3F), which this body calls directly; the store's twin signature is
 // reached through a member-pointer cast at the call site.
-extern void j_00018e3f();
+extern "C" void __identifier("?rva0036B330ConditionsAt@AttributeModifierDefinitionStore@@QBE?AV?$BitFlags@$0BEA@@@H@Z")();
 extern AttributeModifierDefinitionStore *TheAttributeModifierDefinitionStore;
 // The global at 0x012F0898 is EA's `GameLogic *TheGameLogic`
 // (?TheGameLogic@@3PAVGameLogic@@A, defined in GameLogic.cpp); only that
@@ -236,7 +236,7 @@ Bool AttributeModifierPoolUpdate::applyAttributeModifier(const AsciiString&name,
         ModelConditionFlags flags=TheAttributeModifierDefinitionStore->rva0036B250ConditionsAt(index);
         setConditions36A570(getObject(),flags);
         typedef ModelConditionFlags (AttributeModifierDefinitionStore::*ClearMaskFn)(Int)const;
-        union { void (*fn)(); ClearMaskFn call; } clearMask={j_00018e3f};
+        union { void (*fn)(); ClearMaskFn call; } clearMask={__identifier("?rva0036B330ConditionsAt@AttributeModifierDefinitionStore@@QBE?AV?$BitFlags@$0BEA@@@H@Z")};
         flags=(TheAttributeModifierDefinitionStore->*clearMask.call)(index);
         clearConditions36A570(getObject(),flags);
         AttributeModifierEntry entry(index,name);

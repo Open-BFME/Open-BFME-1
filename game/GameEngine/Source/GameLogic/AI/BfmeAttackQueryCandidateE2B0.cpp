@@ -190,15 +190,15 @@ Int BfmeAttackQuery::fillCellAlongLine(const ICoord2D *from,
 }
 
 // Retail calls the validMovement body (0x003ED070) through the ILT at
-// 0x0002F798 (?j_0002f798@@YAXXZ); the call names that thunk.
-extern void j_0002f798();
+// 0x0002F798 (?j_0002f798@@YAXXZ); the call names the body behind it.
+extern "C" void __identifier("?rva003ED070@Pathfinder@@QAE_NPAVObject@@HHPAVLocomotorSet@@@Z")();
 typedef Bool (BfmeAttackQuery::*ValidMovementCall)(Int, Int, zoneStorageType,
 	const void *);
 static __forceinline Bool callValidMovement(BfmeAttackQuery *query, Int layer,
 	Int fromZone, zoneStorageType toZone, const void *extra)
 {
 	union { void (*asFunction)(); ValidMovementCall asMember; } fnCast;
-	fnCast.asFunction = j_0002f798;
+	fnCast.asFunction = __identifier("?rva003ED070@Pathfinder@@QAE_NPAVObject@@HHPAVLocomotorSet@@@Z");
 	return (query->*fnCast.asMember)(layer, fromZone, toZone, extra);
 }
 

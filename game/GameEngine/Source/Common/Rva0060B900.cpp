@@ -6,7 +6,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <vector>
 
-extern void j_00028c0e(void);
+extern "C" void __identifier("?create@Rva0060ACB0@@QAEPAVRva0060ACB0Object@@ABVAsciiString@@MMPAVRva0060ACB0Record@@H_N@Z")();
 
 #include "../../Include/Common/ScalarTypes.h"
 
@@ -54,7 +54,7 @@ void Rva0060B900::rva0060B900(void *context,
 		void (*function)();
 		Resolve member;
 	} route;
-	route.function = j_00028c0e;
+	route.function = __identifier("?create@Rva0060ACB0@@QAEPAVRva0060ACB0Object@@ABVAsciiString@@MMPAVRva0060ACB0Record@@H_N@Z");
 	int *value;
 	for (UnsignedInt i = 0; i < items.size(); ++i)
 	{

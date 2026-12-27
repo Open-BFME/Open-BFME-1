@@ -107,7 +107,7 @@ struct BfmeModuleInfo
 typedef void (__cdecl *BfmeModuleAssetListFunction)(
 	BfmeModuleInfo *, int, AssetList *, void *);
 
-extern void j_0001d881();
+extern "C" void __identifier("?collectModuleAssets@Rva00140070@@SAXPAVModuleInfo@@HPAX1@Z")();
 
 struct BfmeAssetBlock
 {
@@ -164,7 +164,7 @@ private:
 void ThingTemplate::rva00143580(AssetList &assets, void *context) const
 {
 	BfmeModuleAssetListFunction collectModuleAssets =
-		(BfmeModuleAssetListFunction)j_0001d881;
+		(BfmeModuleAssetListFunction)__identifier("?collectModuleAssets@Rva00140070@@SAXPAVModuleInfo@@HPAX1@Z");
 	collectModuleAssets((BfmeModuleInfo *)&m_behaviorModuleInfo, 0, &assets, context);
 	collectModuleAssets((BfmeModuleInfo *)&m_drawModuleInfo, 1, &assets, context);
 	collectModuleAssets((BfmeModuleInfo *)&m_clientUpdateModuleInfo, 2, &assets, context);

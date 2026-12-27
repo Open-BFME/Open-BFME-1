@@ -123,11 +123,11 @@ public:
 extern Version *TheVersion;
 
 // Retail calls ILT 0x0000A984, whose body is 0x00465250 (the FirewallHelper CRC
-// helper), not the realcrc.cpp CRC_Memory body at 0x009E19C0; reach the ledgered
-// ?j_0000a984 thunk with the same cdecl signature.
-extern void j_0000a984();
+// helper), not the realcrc.cpp CRC_Memory body at 0x009E19C0; name the body
+// behind the ILT with the same cdecl signature.
+extern "C" void __identifier("?BFMEComputeCRC@@YAIPBEII@Z")();
 typedef unsigned long (__cdecl *BfmeExeCrcFn)(const unsigned char *data, unsigned long length, unsigned long crc);
-#define CRC_Memory ((BfmeExeCrcFn)j_0000a984)
+#define CRC_Memory ((BfmeExeCrcFn)__identifier("?BFMEComputeCRC@@YAIPBEII@Z"))
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void *module, char *filename, unsigned long size);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetDoubleClickTime();
@@ -156,13 +156,13 @@ public:
 
 // The fallback 0x00061F00 is still a gen_asm dump; retail reaches it through
 // ILT 0x0003F508, called here by that ILT's own ledger name.
-void j_0003f508();
+extern "C" void __identifier("?d_00061f00@@YAXXZ")();
 typedef int (__cdecl *BigObfFallback)(int, int);
 
 // Retail reaches Version::getVersionNumber through the ILT thunk 0x0001b76b,
 // which takes no arguments; the union at the call site below reaches it with
 // the thiscall ABI the member declaration already implies.
-extern void j_0001b76b();
+extern "C" void __identifier("?getVersionNumber@Version@@QAEIXZ")();
 
 static __forceinline int protectCrc00062EF0(int a, int b)
 {
@@ -177,7 +177,7 @@ hot:
 		Obf00062D90 o(&a, &b);
 		return hook(pa, pb, (__int64)(int)&o);
 	}
-	return ((BigObfFallback)j_0003f508)(a, b);
+	return ((BigObfFallback)__identifier("?d_00061f00@@YAXXZ"))(a, b);
 }
 
 // BFME's TimeOfDay: six names (NONE MORNING AFTERNOON EVENING NIGHT
@@ -1289,7 +1289,7 @@ GlobalData::GlobalData()
 	}
 	if (TheVersion)
 	{
-		typedef UnsignedInt (Version::*Fn)(); union { void (*fn)(); Fn call; } u = { j_0001b76b }; UnsignedInt version = (TheVersion->*u.call)();
+		typedef UnsignedInt (Version::*Fn)(); union { void (*fn)(); Fn call; } u = { __identifier("?getVersionNumber@Version@@QAEIXZ") }; UnsignedInt version = (TheVersion->*u.call)();
 		exeCRC = CRC_Memory((const unsigned char *)&version, 4, exeCRC);
 	}
 	m_bd0.m_value = protectCrc00062EF0(exeCRC, exeCRC);

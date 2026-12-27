@@ -9,7 +9,7 @@
 
 #include <string.h>
 
-extern void j_00016fae();
+extern "C" void __identifier("??0Rva001C2E50@@QAE@XZ")();
 
 // Buffer internals are owned by the existing StringBase implementation.
 template <typename T> struct StringInlineData;
@@ -153,7 +153,7 @@ Rva000FA610::Rva000FA610(const unsigned char *source, int unused)
 	m_value3c = 0;
 	m_value40 = -1;
 	typedef void (Rva00016FAE::*Init)();
-	union { void (*fn)(); Init call; } init = { j_00016fae };
+	union { void (*fn)(); Init call; } init = { __identifier("??0Rva001C2E50@@QAE@XZ") };
 	(m_value44.*init.call)();
 }
 
@@ -169,7 +169,7 @@ Rva000FA610::Rva000FA610()
 	m_value3c = 0;
 	m_value40 = -1;
 	typedef void (Rva00016FAE::*Init)();
-	union { void (*fn)(); Init call; } init = { j_00016fae };
+	union { void (*fn)(); Init call; } init = { __identifier("??0Rva001C2E50@@QAE@XZ") };
 	(m_value44.*init.call)();
 }
 

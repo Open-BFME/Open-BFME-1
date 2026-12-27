@@ -25,7 +25,7 @@ public:
 // TU's local view of that cell, so the reference casts at the use.
 class Rva006092D0State;
 extern Rva006092D0State *g_rva012F7048LivingWorld;
-extern void j_00009831();
+extern "C" void __identifier("?decrement@Rva003BB8D0@@QAEIXZ")();
 
 class Rva003C2280Item
 {
@@ -64,7 +64,7 @@ void Rva003C2530Owner::rva003c22e0()
 	} decrementCall;
 	_STL::vector<Rva003C2280Item *> selected;
 
-	decrementCall.plain = j_00009831;
+	decrementCall.plain = __identifier("?decrement@Rva003BB8D0@@QAEIXZ");
 	if ( ( (Gen_00609320 *)g_rva012F7048LivingWorld )->rva003c22e0_at04() == 1 && *( unsigned char * )( ( char * )TheLivingWorldManager + 0x288 ) == 0 )
 	{
 		if (m_byte78)

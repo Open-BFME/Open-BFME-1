@@ -97,8 +97,8 @@ struct Rva004577C0SeenView
     unsigned int m_count;
     unsigned int m_padding;
 };
-extern void j_0000db2a();
-extern void j_000312eb(); // INI load callback through retail ILT, target RVA 0x000C1E50.
+extern "C" void __identifier("?erase@Rva00077340Owner@@QAEXPAURva00077340Node@@@Z")();
+extern "C" void __identifier("?parseMapCacheDefinition@Rva000C1E50@@SAXPAVINI@@@Z")(); // INI load callback through retail ILT, target RVA 0x000C1E50.
 template <class F> inline F rva004577C0Call(void (*raw)())
 {
     union { void (*p)(); F f; } u;
@@ -130,7 +130,7 @@ Bool MapCache::loadUserMaps()
 			fp->close();
 			try
 			{
-				ini.load(fname, 1, 0, (void *)j_000312eb);
+				ini.load(fname, 1, 0, (void *)__identifier("?parseMapCacheDefinition@Rva000C1E50@@SAXPAVINI@@@Z"));
 			}
 			catch (...)
 			{
@@ -142,7 +142,7 @@ Bool MapCache::loadUserMaps()
 	if (seen.m_count != 0)
 	{
 		typedef void (Rva004577C0SeenView::*Erase)(_STL::_Rb_tree_node_base *);
-		(seen.*rva004577C0Call<Erase>(j_0000db2a))(seen.m_header->_M_parent);
+		(seen.*rva004577C0Call<Erase>(__identifier("?erase@Rva00077340Owner@@QAEXPAURva00077340Node@@@Z")))(seen.m_header->_M_parent);
 		seen.m_header->_M_left = seen.m_header;
 		seen.m_header->_M_parent = 0;
 		seen.m_header->_M_right = seen.m_header;

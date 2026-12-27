@@ -36,9 +36,9 @@ struct MapPlayers
 	unsigned char m_items[0xa0];
 };
 
-extern void j_000262ce(void);
-extern void j_000044f8(void);
-extern void j_0001ffc3(void);
+extern "C" void __identifier("??4?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@3@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4?$list@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??4Rva000C0C60MapPlayers@@QAEAAV0@ABV0@@Z")();
 
 class MapMetaData
 {
@@ -88,7 +88,7 @@ MapMetaData &MapMetaData::operator=(const MapMetaData &other)
 			void (*raw)(void);
 			Function member;
 		} fn;
-		fn.raw = j_000262ce;
+		fn.raw = __identifier("??4?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@3@@_STL@@QAEAAV01@ABV01@@Z");
 		(destinationWaypoints->*fn.member)(*sourceWaypoints);
 		destinationWaypoints->m_numStartSpots = sourceWaypoints->m_numStartSpots;
 	}
@@ -99,7 +99,7 @@ MapMetaData &MapMetaData::operator=(const MapMetaData &other)
 			void (*raw)(void);
 			Function member;
 		} fn;
-		fn.raw = j_000044f8;
+		fn.raw = __identifier("??4?$list@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z");
 		(reinterpret_cast<Coord3DList *>(&m_supplyPositions)->*fn.member)(other.m_supplyPositions);
 	}
 	{
@@ -109,7 +109,7 @@ MapMetaData &MapMetaData::operator=(const MapMetaData &other)
 			void (*raw)(void);
 			Function member;
 		} fn;
-		fn.raw = j_000044f8;
+		fn.raw = __identifier("??4?$list@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z");
 		(reinterpret_cast<Coord3DList *>(&m_techPositions)->*fn.member)(other.m_techPositions);
 	}
 	m_mapDescription.set(other.m_mapDescription);
@@ -120,7 +120,7 @@ MapMetaData &MapMetaData::operator=(const MapMetaData &other)
 			void (*raw)(void);
 			Function member;
 		} fn;
-		fn.raw = j_0001ffc3;
+		fn.raw = __identifier("??4Rva000C0C60MapPlayers@@QAEAAV0@ABV0@@Z");
 		(reinterpret_cast<MapPlayers *>(&m_players)->*fn.member)(other.m_players);
 	}
 	m_displayNameTail.set(other.m_displayNameTail);

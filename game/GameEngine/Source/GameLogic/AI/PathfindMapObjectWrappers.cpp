@@ -14,16 +14,16 @@ public:
 };
 
 // Retail calls ILT 0x0000BF28, which the ledger defines as ?j_0000bf28@@YAXXZ.
-extern void j_0000bf28();
+extern "C" void __identifier("?ClassifyObjectFootprint@Pathfinder@@AAEXPAVObject@@_N1@Z")();
 typedef void (Pathfinder::*Pathfinder003FA5B0Call)(Object *, int, int);
 template<class T> T iltMemberCall(void (*p)()) { union { void (*plain)(); T member; } call; call.plain = p; return call.member; }
 
 void Pathfinder::addObjectToPathfindMap(Object *object)
 {
-	(this->*iltMemberCall<Pathfinder003FA5B0Call>(j_0000bf28))(object, 1, 0);
+	(this->*iltMemberCall<Pathfinder003FA5B0Call>(__identifier("?ClassifyObjectFootprint@Pathfinder@@AAEXPAVObject@@_N1@Z")))(object, 1, 0);
 }
 
 void Pathfinder::removeObjectFromPathfindMap(Object *object)
 {
-	(this->*iltMemberCall<Pathfinder003FA5B0Call>(j_0000bf28))(object, 0, 0);
+	(this->*iltMemberCall<Pathfinder003FA5B0Call>(__identifier("?ClassifyObjectFootprint@Pathfinder@@AAEXPAVObject@@_N1@Z")))(object, 0, 0);
 }

@@ -16,8 +16,8 @@ extern template FXParticleSystem::CategoryModuleClass<4> *
 // inline semantic view is needed only so MSVC7.1 materializes their body
 // inside the guarded function-local static.
 
-void j_0003ddc5();
-void j_000277d2();
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVCylindricalEmissionVelocityModuleTemplate@2@PAVINI@@@Z")();
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVCylindricalEmissionVelocityModuleTemplate@2@XZ")();
 
 namespace FXParticleSystem
 {
@@ -59,8 +59,8 @@ extern void **cylindricalEmissionVelocitySourceAt8;
 // @ai-generated
 void *cylindricalEmissionVelocityVtable[] =
 {
-	(void *)&::j_0003ddc5,
-	(void *)&::j_000277d2,
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVCylindricalEmissionVelocityModuleTemplate@2@PAVINI@@@Z"),
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVCylindricalEmissionVelocityModuleTemplate@2@XZ"),
 };
 
 template <>

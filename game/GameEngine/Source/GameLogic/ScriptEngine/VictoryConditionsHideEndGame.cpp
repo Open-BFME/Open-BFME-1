@@ -58,7 +58,7 @@ extern GameLogic *TheGameLogic;
 class GameWindowTransitionsHandler;
 extern GameWindowTransitionsHandler *TheTransitionHandler;
 
-extern "C" void __identifier("?j_00045c28@@YAXXZ")();
+extern "C" void __identifier("?setGroup@GameWindowTransitionsHandler@@QAEXVAsciiString@@_N@Z")();
 
 // The transition handler's own view of the object; the callee carries no C++
 // name here, only the retail thunk symbol above.
@@ -104,7 +104,7 @@ void VictoryConditions::hideEndGame(void)
 				void (*thunk)();
 				void (TransitionHandler::*setGroup)(AsciiString, Int);
 			} setGroupCall;
-			setGroupCall.thunk = (void (*)())&__identifier("?j_00045c28@@YAXXZ");
+			setGroupCall.thunk = (void (*)())&__identifier("?setGroup@GameWindowTransitionsHandler@@QAEXVAsciiString@@_N@Z");
 			((TransitionHandler *)TheTransitionHandler->*setGroupCall.setGroup)(
 				"MPorSkirmishFadeToScoreScreen", 0);
 		}

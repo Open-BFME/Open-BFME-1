@@ -13,7 +13,7 @@
 #include "../../../Include/Common/ScalarTypes.h"
 
 
-extern void j_00001140();
+extern "C" void __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ")();
 
 struct PmfNext
 {
@@ -71,7 +71,7 @@ public:
 		// fields are assigned one at a time and copied through the union;
 		// a braced aggregate initializer here costs one extra spill.
 		PmfNext pmf;
-		pmf.pfn = j_00001140;
+		pmf.pfn = __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ");
 		pmf.delta = -100;
 		pmf.vbindex = 0;
 		union {

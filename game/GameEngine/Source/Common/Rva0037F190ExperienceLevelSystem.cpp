@@ -13,9 +13,9 @@ private:
 	void *m_data;
 };
 
-extern void j_000220c5();
-extern void j_00048c61();
-extern void j_0002603f();
+extern "C" void __identifier("?compare@?$StringBase@D@@QBEHABV1@@Z")();
+extern "C" void __identifier("?friend_getFinalOverride@Overridable@@QAEPAV1@XZ")();
+extern "C" void __identifier("?bfmeQuery0037F050@ExperienceLevelSystem@@QAEPAXPAX@Z")();
 
 class ExperienceLevelSystemQueryShim
 {
@@ -76,7 +76,7 @@ void ExperienceLevelSystem::rva0037F190(
 	ExperienceLevelSystemQueryShim *querySystem =
 		(ExperienceLevelSystemQueryShim *)this;
 	typedef void *(ExperienceLevelSystemQueryShim::*Query)(void *);
-	union { void (*fn)(); Query call; } query = { j_0002603f };
+	union { void (*fn)(); Query call; } query = { __identifier("?bfmeQuery0037F050@ExperienceLevelSystem@@QAEPAXPAX@Z") };
 	ExperienceLevelList *levels = (ExperienceLevelList *)
 		(querySystem->*query.call)((void *)object);
 	if (levels == 0)
@@ -93,14 +93,14 @@ void ExperienceLevelSystem::rva0037F190(
 		Overridable *nextOverride = level->getNextOverride();
 		typedef Overridable *(Overridable::*FinalOverride)();
 		union { void (*fn)(); FinalOverride call; } finalOverride =
-			{ j_00048c61 };
+			{ __identifier("?friend_getFinalOverride@Overridable@@QAEPAV1@XZ") };
 		if (nextOverride != 0)
 			finalLevel = (ExperienceLevel *)
 				(nextOverride->*finalOverride.call)();
 
 		typedef int (AsciiStringCompareShim::*Compare)(
 			const AsciiString &) const;
-		union { void (*fn)(); Compare call; } compare = { j_000220c5 };
+		union { void (*fn)(); Compare call; } compare = { __identifier("?compare@?$StringBase@D@@QBEHABV1@@Z") };
 		if ((finalLevel->m_name.*compare.call)(*levelName) == 0)
 		{
 			volatile Rva0037F190Result *output = result;

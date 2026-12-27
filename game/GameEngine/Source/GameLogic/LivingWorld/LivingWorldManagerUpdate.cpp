@@ -103,15 +103,15 @@ public:
 extern unsigned char Rva00563970GetFlag();
 // ILT 0x00024848 reaches the verified ShowControlBar(bool) at 0x004C0E10.
 
-extern void j_00004c3c();
-extern void j_00024848();
-extern void j_000284a2();
-extern void j_0002ade7();
-extern void j_00036cff();
-extern void j_000423b6();
-extern void j_00045142();
-extern void j_000231f0();
-extern void j_0003a17a();
+extern "C" void __identifier("?rva00616110@BfmeLivingWorldManager@@QAEXXZ")();
+extern "C" void __identifier("?ShowControlBar@@YAX_N@Z")();
+extern "C" void __identifier("?bfmeTickDQ@BfmeHostDQ@@QAEXXZ")();
+extern "C" void __identifier("?updateState@LivingWorldEyeTower@@QAEXXZ")();
+extern "C" void __identifier("?Rva00563970GetFlag@@YAEXZ")();
+extern "C" void __identifier("?bfmeGo977C@BfmeC977@@QAEDXZ")();
+extern "C" void __identifier("?resetAll@Rva0060FEB0Owner@@QAEXXZ")();
+extern "C" void __identifier("?rva0060ee80@Rva0060EE80Manager@@QAEXXZ")();
+extern "C" void bfmeRetailCritterDesyncLog();
 
 extern Mouse *TheMouse;
 
@@ -195,17 +195,17 @@ void LivingWorldManager::update()
 	void *desyncSinkEnter = TheCRCParameterCheck;
 	if (desyncSinkEnter)
 	{
-		((void (__cdecl *)(void *, const char *))j_0003a17a)(
+		((void (__cdecl *)(void *, const char *))bfmeRetailCritterDesyncLog)(
 			desyncSinkEnter, "POTENTIAL DESYNC: Forced into EnterLogic State. (LivingWorldManager::update)");
 	}
 
-	((void (__fastcall *)(LivingWorldManager *))j_00004c3c)(this);
-	((void (__fastcall *)(void *))j_00045142)(this);
-	((void (__fastcall *)(LivingWorldManager *))j_000231f0)(this);
-	((void (__fastcall *)(void *))j_000284a2)(this);
+	((void (__fastcall *)(LivingWorldManager *))__identifier("?rva00616110@BfmeLivingWorldManager@@QAEXXZ"))(this);
+	((void (__fastcall *)(void *))__identifier("?resetAll@Rva0060FEB0Owner@@QAEXXZ"))(this);
+	((void (__fastcall *)(LivingWorldManager *))__identifier("?rva0060ee80@Rva0060EE80Manager@@QAEXXZ"))(this);
+	((void (__fastcall *)(void *))__identifier("?bfmeTickDQ@BfmeHostDQ@@QAEXXZ"))(this);
 
 	if (m_eyeTower)
-		((void (__fastcall *)(void *))j_0002ade7)(m_eyeTower);
+		((void (__fastcall *)(void *))__identifier("?updateState@LivingWorldEyeTower@@QAEXXZ"))(m_eyeTower);
 
 	Rva006174D0Map::iterator it(m_map210.begin());
 	for (; it != m_map210.end(); ++it)
@@ -214,10 +214,10 @@ void LivingWorldManager::update()
 	}
 
 	if (!m_flag288 && g_bfmeStateDF->m_field04 == 1
-		&& ((unsigned char (__cdecl *)())j_00036cff)()
+		&& ((unsigned char (__cdecl *)())__identifier("?Rva00563970GetFlag@@YAEXZ"))()
 		&& !reinterpret_cast<Rva003BDEC0 *>(TheLivingWorldLogic)->anyMatching(8))
 	{
-		((void (__cdecl *)(bool))j_00024848)(true);
+		((void (__cdecl *)(bool))__identifier("?ShowControlBar@@YAX_N@Z"))(true);
 		if (TheMouse)
 			TheMouse->_bfme_setEngineVisibility(true);
 	}
@@ -230,12 +230,12 @@ void LivingWorldManager::update()
 	void *desyncSink = TheCRCParameterCheck;
 	if (desyncSink)
 	{
-		((void (__cdecl *)(void *, const char *))j_0003a17a)(
+		((void (__cdecl *)(void *, const char *))bfmeRetailCritterDesyncLog)(
 			desyncSink, "LeaveLogic() called.");
 	}
 
 	if (g_bfmeStateDF->m_field04 == 0
-		&& !((char (__fastcall *)(void *))j_000423b6)(g_theWindowManager))
+		&& !((char (__fastcall *)(void *))__identifier("?bfmeGo977C@BfmeC977@@QAEDXZ"))(g_theWindowManager))
 	{
 		TheMouse->slot38(0x28);
 	}

@@ -318,7 +318,7 @@ private:
 // CampaignManager::getCurrentMap is an incremental-link thunk whose hidden
 // return buffer is visibly the GameState pristineMapName field in retail.
 // This call view keeps that proven thunk and its direct destination.
-extern void j_0000d5d0();
+extern "C" void __identifier("?Rva003BDB40@@YGXPAV?$StringBase@D@@@Z")();
 struct CurrentMapCallTarget
 {
 	void getCurrentMap(AsciiString *result);
@@ -366,7 +366,7 @@ SaveCode GameState::saveGame(AsciiString filename, UnicodeString desc,
 			void (*asFunction)();
 			CurrentMapCall asMember;
 		} currentMapCast;
-		currentMapCast.asFunction = j_0000d5d0;
+		currentMapCast.asFunction = __identifier("?Rva003BDB40@@YGXPAV?$StringBase@D@@@Z");
 		(reinterpret_cast<CurrentMapCallTarget *>(TheLivingWorldLogic)->*
 			currentMapCast.asMember)(&gameInfo.pristineMapName);
 	}

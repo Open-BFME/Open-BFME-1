@@ -128,12 +128,12 @@ extern const KindOfMaskType KINDOFMASK_NONE;
 #pragma comment(linker, "/alternatename:?getClosestObject@PartitionManager@@QAEPAVObject@@PBUCoord3D@@MHPAVPartitionFilter@@@Z=?bfmeGo1050D@BfmeC1050@@QAEPAXHHHH@Z")
 #pragma comment(linker, "/alternatename:?getDistanceSquared@Object@@QBEMPBV1@@Z=?j_00043ced@@YAXXZ")
 
-extern void j_0003b9e4();	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
-extern void j_000034db();	// ILT onto ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (0x001DC910)
-extern void j_00027958();	// ILT onto Rva0025ED50ObjectFilter::allow body 0x001DCDB0
-extern void j_0003e748();	// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD70
-extern void j_00030c6f();	// ILT onto Rva0016A9F0FunctorValueWrapper::allow body 0x001DC8B0
-extern void j_0003a9e0();	// ILT onto Rva0016A9F0FunctorValueWrapper::getPlayerMask body 0x001DC890
+extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")();	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
+extern "C" void __identifier("?AllowPlayer@PartitionFilterRelationship@@UBEIXZ")();	// ILT onto ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (0x001DC910)
+extern "C" void __identifier("?Allow@PartitionFilterSameMapStatus@@MBE_NABVObject@@@Z")();	// ILT onto Rva0025ED50ObjectFilter::allow body 0x001DCDB0
+extern "C" void __identifier("?rva001dcd70@@YGHPAVObj001DCD70@@@Z")();	// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD70
+extern "C" void __identifier("?Allow@PartitionFilterSamePlayer@@UBE_NABVObject@@@Z")();	// ILT onto Rva0016A9F0FunctorValueWrapper::allow body 0x001DC8B0
+extern "C" void __identifier("?AllowPlayer@PartitionFilterSamePlayer@@UBEIXZ")();	// ILT onto Rva0016A9F0FunctorValueWrapper::getPlayerMask body 0x001DC890
 
 class PartitionFilter
 {
@@ -170,7 +170,7 @@ public:
 	virtual ~Rva0025ED50ObjectFilter() {}
 	virtual bool Allow(const Object &that) const { Object *object = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)j_00027958)(object);
+		return ((Call)__identifier("?Allow@PartitionFilterSameMapStatus@@MBE_NABVObject@@@Z"))(object);
 	}
 
 	Object *m_object;
@@ -184,7 +184,7 @@ public:
 	virtual ~Rva0025ED50RootFilter() {}
 	virtual bool Allow(const Object &that) const { Object *object = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)j_0003e748)(object);
+		return ((Call)__identifier("?rva001dcd70@@YGHPAVObj001DCD70@@@Z"))(object);
 	}
 };
 
@@ -221,11 +221,11 @@ public:
 	virtual ~Rva0016A9F0FunctorValueWrapper() {}
 	virtual bool Allow(const Object &that) const { Object *object = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)j_00030c6f)(object);
+		return ((Call)__identifier("?Allow@PartitionFilterSamePlayer@@UBE_NABVObject@@@Z"))(object);
 	}
 	virtual unsigned int AllowPlayer() const {
 		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_0003a9e0)(const_cast<Rva0016A9F0FunctorValueWrapper *>(this));
+		return ((Call)__identifier("?AllowPlayer@PartitionFilterSamePlayer@@UBEIXZ"))(const_cast<Rva0016A9F0FunctorValueWrapper *>(this));
 	}
 
 	Player *m_player;
@@ -513,11 +513,10 @@ private:
 };
 
 // Both bodies are matched elsewhere; retail reaches them through their
-// incremental-link thunks, so reference the thunks directly, as retail spells
-// them (CommandButtonHuntUpdate_huntSpecialPower.cpp does the same for its
-// ILTs). Each caller below builds a local member pointer to its thunk.
-extern void j_0001641e();
-extern void j_00017bca();
+// incremental-link thunks, which the gate follows from the body names used here.
+// Each caller below builds a local member pointer to its callee.
+extern "C" void __identifier("?getPriority@AttackPriorityInfo@@QBEHPBVThingTemplate@@@Z")();
+extern "C" void __identifier("?canDoSpecialPowerAtObject@ActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@PBVSpecialPowerTemplate@@I_N@Z")();
 
 // ?scanClosestTarget@CommandButtonHuntUpdate@@IAEPAVObject@@XZ
 Object *CommandButtonHuntUpdate::scanClosestTarget()
@@ -571,7 +570,7 @@ Object *CommandButtonHuntUpdate::scanClosestTarget()
 			}
 			union { void (*fn)(); Bool (ActionManager::*call)(const Object *, const Object *,
 			CommandSourceType, const SpecialPowerTemplate *, UnsignedInt, Bool); }
-			canDoSpecialPowerAtObject = { j_00017bca };
+			canDoSpecialPowerAtObject = { __identifier("?canDoSpecialPowerAtObject@ActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@PBVSpecialPowerTemplate@@I_N@Z") };
 		if (!(TheActionManager->*canDoSpecialPowerAtObject.call)(
 				me, other, CMD_FROM_AI, spTemplate, 0, true))
 				continue;
@@ -595,7 +594,7 @@ Object *CommandButtonHuntUpdate::scanClosestTarget()
 			if (info)
 			{
 				union { void (*fn)(); Int (AttackPriorityInfo::*call)(
-					const ThingTemplate *) const; } getPriority = { j_0001641e };
+					const ThingTemplate *) const; } getPriority = { __identifier("?getPriority@AttackPriorityInfo@@QBEHPBVThingTemplate@@@Z") };
 				curPriority = (info->*getPriority.call)(other->getTemplate());
 			}
 			if (curPriority == 0)

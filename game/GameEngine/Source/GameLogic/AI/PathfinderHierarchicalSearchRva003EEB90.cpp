@@ -264,8 +264,8 @@ public:
 };
 extern TerrainLogic *TheTerrainLogic;
 
-extern void j_0002f798();
-extern void j_00018471();
+extern "C" void __identifier("?rva003ED070@Pathfinder@@QAE_NPAVObject@@HHPAVLocomotorSet@@@Z")();
+extern "C" void __identifier("?clear@?$vector@UGen_t_003dde30_p12pod@@V?$allocator@UGen_t_003dde30_p12pod@@@_STL@@@_STL@@QAEXXZ")();
 
 class Gen_003F69E0
 {
@@ -334,7 +334,7 @@ public:
 		{
 			void (*raw)();
 			Method method;
-		} call = {j_0002f798};
+		} call = {__identifier("?rva003ED070@Pathfinder@@QAE_NPAVObject@@HHPAVLocomotorSet@@@Z")};
 		return (this->*call.method)(obj, zone1, zone2, extra);
 	}
 	// Retail 0x003DDE30: clears the point vector.
@@ -345,7 +345,7 @@ public:
 		{
 			void (*raw)();
 			Method method;
-		} call = {j_00018471};
+		} call = {__identifier("?clear@?$vector@UGen_t_003dde30_p12pod@@V?$allocator@UGen_t_003dde30_p12pod@@@_STL@@@_STL@@QAEXXZ")};
 		(m_points2470C.*call.method)();
 	}
 	UnsignedInt rva003DB900(PathfindCell *cell, PathfindCell *goalCell);

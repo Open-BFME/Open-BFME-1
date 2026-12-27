@@ -17,8 +17,8 @@ public:
 };
 
 // Retail reaches PlayerList::getNthPlayer through ILT thunk 0x00044F30
-// (?j_00044f30@@YAXXZ); the call sites therefore name the thunk.
-extern void j_00044f30();
+// (?j_00044f30@@YAXXZ); the call sites name the matched body behind it.
+extern "C" void __identifier("?getNthPlayer@PlayerList@@QAEPAVPlayer@@H@Z")();
 
 class GameLogic;
 
@@ -143,7 +143,7 @@ void BfmePlayerMapState::init(Int field, Bool flag)
     }
 
     typedef Player *(PlayerList::*GetNthPlayer)(Int index);
-    union { void (*fn)(); GetNthPlayer call; } getNth = { j_00044f30 };
+    union { void (*fn)(); GetNthPlayer call; } getNth = { __identifier("?getNthPlayer@PlayerList@@QAEPAVPlayer@@H@Z") };
     Player *player = (ThePlayerList->*getNth.call)(m_field);
     if (!player)
         return;

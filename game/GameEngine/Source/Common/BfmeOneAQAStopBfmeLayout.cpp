@@ -3,12 +3,12 @@
 // and a final virtual state notification.
 
 // Retail calls HideControlBar(bool) through the ILT thunk at 0x00002847.
-extern void j_00002847();
+extern "C" void __identifier("?HideControlBar@@YAX_N@Z")();
 typedef void (__cdecl *HideControlBarFn)(bool immediate);
 static __forceinline void HideControlBar(bool immediate)
 {
 	union { void (*raw)(); HideControlBarFn call; } hide;
-	hide.raw = j_00002847;
+	hide.raw = __identifier("?HideControlBar@@YAX_N@Z");
 	hide.call(immediate);
 }
 

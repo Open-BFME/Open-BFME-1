@@ -53,7 +53,7 @@ private:
 };
 
 
-extern void j_00030e90();
+extern "C" void __identifier("?init@PlayerList@@UAEXXZ")();
 
 // The ctor call still needs the alias: `new Rva000DFBD0PlayerStorage(i)` is the
 // only spelling MSVC expands into retail's allocation shape (the frame temp at
@@ -99,6 +99,6 @@ PlayerList::PlayerList()
 	}
 
 	// init() is reached through retail's incremental-link thunk at 0x00030E90.
-	union { void (*fn)(); void (Rva00030E90Thunk::*call)(); } u = { j_00030e90 };
+	union { void (*fn)(); void (Rva00030E90Thunk::*call)(); } u = { __identifier("?init@PlayerList@@UAEXXZ") };
 	((Rva00030E90Thunk *)this->*u.call)();
 }

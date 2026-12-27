@@ -47,17 +47,17 @@ enum
 };
 
 
-extern void j_0004a1fb();
-extern void j_00027b24();
-extern void j_00027f2a();
+extern "C" void __identifier("?winEnable@GameWindow@@QAEH_N@Z")();
+extern "C" void __identifier("?winClearStatus@GameWindow@@QAEII@Z")();
+extern "C" void __identifier("?winHide@GameWindow@@QAEH_N@Z")();
 
 
-extern void j_0000238d();
+extern "C" void __identifier("?evaluateContextUI@ControlBar@@IAEXXZ")();
 
-extern void j_00010e88();
-extern void j_0000bc49();
-extern void j_0003e545();
-extern void j_00005669();
+extern "C" void __identifier("?GadgetButtonGetData@@YAPAXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?GadgetButtonDrawOverlayImage@@YAXPAVGameWindow@@PBVImage@@@Z")();
+extern "C" void __identifier("?GadgetButtonDrawInverseClock@@YAXPAVGameWindow@@HH@Z")();
+extern "C" void __identifier("?GadgetCheckLikeButtonSetVisualCheck@@YAXPAVGameWindow@@_N@Z")();
 
 
 
@@ -70,17 +70,17 @@ public:
 	Bool winIsHidden();
 	void winEnable( Bool enable )
 	{
-		union { void (*raw)(); void (GameWindow::*fn)( Bool ); } call = { j_0004a1fb };
+		union { void (*raw)(); void (GameWindow::*fn)( Bool ); } call = { __identifier("?winEnable@GameWindow@@QAEH_N@Z") };
 		(this->*call.fn)( enable );
 	}
 	void winClearStatus( UnsignedInt status )
 	{
-		union { void (*raw)(); void (GameWindow::*fn)( UnsignedInt ); } call = { j_00027b24 };
+		union { void (*raw)(); void (GameWindow::*fn)( UnsignedInt ); } call = { __identifier("?winClearStatus@GameWindow@@QAEII@Z") };
 		(this->*call.fn)( status );
 	}
 	void winHide( Bool hide )
 	{
-		union { void (*raw)(); void (GameWindow::*fn)( Bool ); } call = { j_00027f2a };
+		union { void (*raw)(); void (GameWindow::*fn)( Bool ); } call = { __identifier("?winHide@GameWindow@@QAEH_N@Z") };
 		(this->*call.fn)( hide );
 	}
 	UnsignedInt winGetStatus();
@@ -234,19 +234,19 @@ extern GameWindowManager *TheWindowManager;
 
 static inline void *GadgetButtonGetData( GameWindow *window )
 {
-	return ((void *(*)( GameWindow * ))j_00010e88)( window );
+	return ((void *(*)( GameWindow * ))__identifier("?GadgetButtonGetData@@YAPAXPAVGameWindow@@@Z"))( window );
 }
 static inline void GadgetButtonDrawOverlayImage( GameWindow *window, const void *image )
 {
-	((void (*)( GameWindow *, const void * ))j_0000bc49)( window, image );
+	((void (*)( GameWindow *, const void * ))__identifier("?GadgetButtonDrawOverlayImage@@YAXPAVGameWindow@@PBVImage@@@Z"))( window, image );
 }
 static inline void GadgetButtonDrawInverseClock( GameWindow *window, Int percent, Int color )
 {
-	((void (*)( GameWindow *, Int, Int ))j_0003e545)( window, percent, color );
+	((void (*)( GameWindow *, Int, Int ))__identifier("?GadgetButtonDrawInverseClock@@YAXPAVGameWindow@@HH@Z"))( window, percent, color );
 }
 static inline void GadgetCheckLikeButtonSetVisualCheck( GameWindow *window, Bool checked )
 {
-	((void (*)( GameWindow *, Bool ))j_00005669)( window, checked );
+	((void (*)( GameWindow *, Bool ))__identifier("?GadgetCheckLikeButtonSetVisualCheck@@YAXPAVGameWindow@@_N@Z"))( window, checked );
 }
 
 class BfmeRva004A4240CommandAvailabilityView
@@ -275,7 +275,7 @@ private:
 	#pragma comment(linker, "/alternatename:?setPortraitByObject@ControlBar@@AAEXPAVObject@@@Z=?j_0002262e@@YAXXZ")
 	void evaluateContextUI()
 	{
-		union { void (*raw)(); void (ControlBar::*fn)(); } call = { j_0000238d };
+		union { void (*raw)(); void (ControlBar::*fn)(); } call = { __identifier("?evaluateContextUI@ControlBar@@IAEXXZ") };
 		(this->*call.fn)();
 	}
 	CommandAvailability getCommandAvailability( const CommandButton *command, GameWindow *win,

@@ -68,7 +68,7 @@ typedef BitFlags<DISABLED_COUNT> DisabledMaskType;
 // Retail's AudioEventRTS ctor is reached through the ILT thunk at 0x25306;
 // the inline body below keeps the call site identical. The dtor resolves
 // through its pin to the ILT at 0x26f35.
-extern void j_00025306();
+extern "C" void __identifier("??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z")();
 
 struct BfmeAudioCtorCall
 {
@@ -86,7 +86,7 @@ public:
 	__forceinline AudioEventRTS(const AsciiString &eventName, int ownerID, AudioEventRTSViaThunk)
 	{
 		typedef void (BfmeAudioCtorCall::*Function)(const AsciiString &, int);
-		union { void (*fn)(); Function member; } u = { j_00025306 };
+		union { void (*fn)(); Function member; } u = { __identifier("??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z") };
 		(reinterpret_cast<BfmeAudioCtorCall *>(this)->*u.member)(eventName, ownerID);
 	}
 	~AudioEventRTS();
@@ -294,15 +294,15 @@ private:
 	ContainModuleInterface *m_contain;
 };
 
-extern void j_00001e88();
+extern "C" void __identifier("?setPosition@AudioEventRTS@@QAEXPBUCoord3D@@@Z")();
 extern void j_000108f2();
-extern void j_0001c85f();
-extern void j_0001f753();
-extern void j_00023e11();
+extern "C" void __identifier("?checkDisabledStatus@Object@@QAEXXZ")();
+extern "C" void __identifier("??4AudioEventRTS@@QAEAAV0@ABV0@@Z")();
+extern "C" void __identifier("?pauseAllSpecialPowers@Object@@QBEX_N@Z")();
 
-extern void j_0003c06a();
-extern void j_00043c8e();
-extern void j_00045430();
+extern "C" void __identifier("?clearDisabled@Object@@QAE_NW4DisabledType@@@Z")();
+extern "C" void __identifier("?bfmeClearYY@BfmeThingYY@@QAEXI@Z")();
+extern "C" void __identifier("?onDisabledEdge@Object@@IAEX_N@Z")();
 
 struct BfmeAudioAssignCall
 {
@@ -343,7 +343,7 @@ static __forceinline void bfmeAudioAssign(AudioEventRTS *sound, const AudioEvent
 {
 	typedef AudioEventRTS &(BfmeAudioAssignCall::*Function)(const AudioEventRTS &);
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_0001f753;
+	fn.raw = __identifier("??4AudioEventRTS@@QAEAAV0@ABV0@@Z");
 	(reinterpret_cast<BfmeAudioAssignCall *>(sound)->*fn.member)(*event);
 }
 
@@ -351,7 +351,7 @@ static __forceinline void bfmeAudioSetPosition(AudioEventRTS *sound, const Coord
 {
 	typedef void (BfmeAudioSetPositionCall::*Function)(const Coord3D *);
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_00001e88;
+	fn.raw = __identifier("?setPosition@AudioEventRTS@@QAEXPBUCoord3D@@@Z");
 	(reinterpret_cast<BfmeAudioSetPositionCall *>(sound)->*fn.member)(position);
 }
 
@@ -368,7 +368,7 @@ static __forceinline void bfmePause(const Object *object, Bool disabling)
 {
 	typedef void (BfmePauseCall::*Function)(Bool) const;
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_00023e11;
+	fn.raw = __identifier("?pauseAllSpecialPowers@Object@@QBEX_N@Z");
 	(reinterpret_cast<const BfmePauseCall *>(object)->*fn.member)(disabling);
 }
 
@@ -376,7 +376,7 @@ static __forceinline void bfmeCheck(Object *object)
 {
 	typedef void (BfmeCheckCall::*Function)();
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_0001c85f;
+	fn.raw = __identifier("?checkDisabledStatus@Object@@QAEXXZ");
 	(reinterpret_cast<BfmeCheckCall *>(object)->*fn.member)();
 }
 
@@ -384,7 +384,7 @@ static __forceinline void bfmeEdge(Object *object, Bool becomingDisabled)
 {
 	typedef void (BfmeEdgeCall::*Function)(Bool);
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_00045430;
+	fn.raw = __identifier("?onDisabledEdge@Object@@IAEX_N@Z");
 	(reinterpret_cast<BfmeEdgeCall *>(object)->*fn.member)(becomingDisabled);
 }
 
@@ -392,7 +392,7 @@ static __forceinline void bfmeClearTint(void *drawable, int statusBits)
 {
 	typedef void (BfmeTintCall::*Function)(int);
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_00043c8e;
+	fn.raw = __identifier("?bfmeClearYY@BfmeThingYY@@QAEXI@Z");
 	(reinterpret_cast<BfmeTintCall *>(drawable)->*fn.member)(statusBits);
 }
 
@@ -400,7 +400,7 @@ static __forceinline Bool bfmeClearRider(BfmeClear4D0 *rider, DisabledType type)
 {
 	typedef Bool (BfmeClear4D0::*Function)(int);
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_0003c06a;
+	fn.raw = __identifier("?clearDisabled@Object@@QAE_NW4DisabledType@@@Z");
 	return (rider->*fn.member)(type);
 }
 

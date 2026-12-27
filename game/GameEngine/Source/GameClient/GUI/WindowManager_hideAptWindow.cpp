@@ -36,9 +36,9 @@ private:
 };
 
 // The inner hide is reached through ILT 0x0003F3E1, the ledger's 5-byte row
-// ?j_0003f3e1@@YAXXZ (symbols.csv pins hideAptWindowInternal there and nothing
-// defines it), through a raw pointer bridge that keeps the thiscall shape.
-void j_0003f3e1();
+// ?j_0003f3e1@@YAXXZ. The call names the matched body behind it
+// through a raw pointer bridge that keeps the thiscall shape.
+extern "C" void __identifier("?bfmeClearESP@BfmeHostESP@@QAEDI@Z")();
 
 bool WindowManager::hideAptWindow(int index)
 {
@@ -53,6 +53,6 @@ bool WindowManager::hideAptWindow(int index)
 		return false;
 
 	union { void (*raw)(void); bool (WindowManager::*typed)(int); } hideInternal;
-	hideInternal.raw = &j_0003f3e1;
+	hideInternal.raw = &__identifier("?bfmeClearESP@BfmeHostESP@@QAEDI@Z");
 	return (this->*hideInternal.typed)(index);
 }

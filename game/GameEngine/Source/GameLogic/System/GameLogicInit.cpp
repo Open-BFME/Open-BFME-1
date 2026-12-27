@@ -117,7 +117,7 @@ class Manager012EF4F0 : public Snapshot, public SubsystemInterface
 
 class GhostObjectManager;
 
-extern void j_0001ce9a(void);
+extern "C" void __identifier("?setName@SubsystemInterface@@QAEXVAsciiString@@@Z")();
 
 class LargeGroupAudio : public SubsystemInterface
 {
@@ -274,7 +274,7 @@ void GameLogic::init(void)
 			void (*function)(void);
 			SetNameThunk member;
 		} setNameThunk;
-		setNameThunk.function = j_0001ce9a;
+		setNameThunk.function = __identifier("?setName@SubsystemInterface@@QAEXVAsciiString@@@Z");
 		(TheLargeGroupAudio->*setNameThunk.member)("TheLargeGroupAudio");
 	}
 

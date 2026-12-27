@@ -7,13 +7,13 @@
 // Rva000F96A0Assign.cpp makes), so they are spelled with the real STLport names
 // StringBase.cpp defines rather than with a private class of our own.
 //
-// ScienceInfoBase::operator= and Rva0039C830Mid::operator= call the matched
-// five-byte ILT thunks ?j_00048725 (0x00048725) and ?j_000163ba (0x000163BA)
-// directly.
+// ScienceInfoBase::operator= and Rva0039C830Mid::operator= call, through
+// the five-byte ILT thunks 0x00048725 and 0x000163BA, the matched bodies named
+// below.
 
 // Retail 0x00048725 and 0x000163BA are matched as ?j_00048725@@YAXXZ and ?j_000163ba@@YAXXZ.
-extern "C" void __identifier("?j_00048725@@YAXXZ")(void);
-extern "C" void __identifier("?j_000163ba@@YAXXZ")(void);
+extern "C" void __identifier("?m@Gen_00094900@@QAEPAXH@Z")();
+extern "C" void __identifier("??4?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEAAV01@ABV01@@Z")();
 
 class ScienceInfoBase
 {
@@ -22,7 +22,7 @@ public:
 	{
 		typedef ScienceInfoBase &(ScienceInfoBase::*Fn)(const ScienceInfoBase &);
 		union { void (*raw)(void); Fn fn; } u;
-		u.raw = __identifier("?j_00048725@@YAXXZ");
+		u.raw = __identifier("?m@Gen_00094900@@QAEPAXH@Z");
 		return (this->*u.fn)(other);
 	}
 
@@ -37,7 +37,7 @@ public:
 	{
 		typedef Rva0039C830Mid &(Rva0039C830Mid::*Fn)(const Rva0039C830Mid &);
 		union { void (*raw)(void); Fn fn; } u;
-		u.raw = __identifier("?j_000163ba@@YAXXZ");
+		u.raw = __identifier("??4?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEAAV01@ABV01@@Z");
 		return (this->*u.fn)(other);
 	}
 

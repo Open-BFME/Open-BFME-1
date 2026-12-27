@@ -12,10 +12,10 @@ extern "C" __declspec(dllimport) unsigned int __stdcall AIL_ms_count(void);
 
 // The owner notification goes through ILT 0x00008A62, the ledger's 5-byte row
 // ?j_00008a62@@YAXXZ (game/gen_small/thunks_003.cpp), jmp to 0x00693EC0, as
-// tools/callees.py 0x6ba220 136 prints.  Nothing defines the pinned
-// ?notify@Gen0002857EOwner@@QAEXPAVGen0002857E@@@Z, so the call names the
-// thunk through a raw pointer bridge that keeps the thiscall shape.
-void j_00008a62();
+// tools/callees.py 0x6ba220 136 prints.  The call names that body,
+// ?notify@Gen0002857EOwner@@QAEXPAVGen0002857E@@@Z, through a raw pointer
+// bridge that keeps the thiscall shape.
+extern "C" void __identifier("?notify@Gen0002857EOwner@@QAEXPAVGen0002857E@@@Z")();
 class Gen0002857EOwner
 {
 public:
@@ -70,7 +70,7 @@ void Gen0002857E::release()
 			void (*raw)(void);
 			void (Gen0002857EOwner::*typed)(Gen0002857E *);
 		} notify;
-		notify.raw = &j_00008a62;
+		notify.raw = &__identifier("?notify@Gen0002857EOwner@@QAEXPAVGen0002857E@@@Z");
 		(m_owner->*notify.typed)(this);
 	}
 }

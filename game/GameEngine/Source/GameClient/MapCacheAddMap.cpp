@@ -39,13 +39,13 @@ struct FileInfo { unsigned sizeHigh,sizeLow,timestampHigh,timestampLow; };
 #include "../../Include/Common/NameKeyType.h"
 class StaticNameKey { public: NameKeyType key() const; };
 class Dict { public: bool getBool(NameKeyType,bool *) const; AsciiString getAsciiString(NameKeyType,bool *) const; };
-extern void j_000263d7();
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva000773E0Value@@URva000773E0KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva000773E0Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva000773E0Value@@@1@ABVAsciiString@@@Z")();
 
 
 
-extern void j_00026bcf();
-extern void j_000044f8();
-extern void j_00031e99();
+extern "C" void __identifier("?update@WaypointMap@@QAEXXZ")();
+extern "C" void __identifier("??4?$list@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")();
+extern "C" void __identifier("??ARva000C1D10MapCache@@QAEAAVMapMetaData@@ABVAsciiString@@@Z")();
 extern void resetMap();
 extern unsigned calcCRC(AsciiString,AsciiString);
 extern bool loadMap(AsciiString,MapMetaData *);
@@ -68,7 +68,7 @@ bool MapCache::addMap(AsciiString dirName,AsciiString fname,FileInfo *fileInfo,b
  if(!fileInfo) return false;
  AsciiString lowerFname; lowerFname = fname; lowerFname.StringBase<char>::toLower();
  typedef Rva004570F0Node *(MapCache::*Find)(const AsciiString &);
- Rva004570F0Node *it = (this->*rvaCall<Find>(j_000263d7))(lowerFname);
+ Rva004570F0Node *it = (this->*rvaCall<Find>(__identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva000773E0Value@@URva000773E0KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva000773E0Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva000773E0Value@@@1@ABVAsciiString@@@Z")))(lowerFname);
  MapMetaData md;
  unsigned filesize=fileInfo->sizeLow;
  if(it != m_header) {
@@ -79,14 +79,14 @@ bool MapCache::addMap(AsciiString dirName,AsciiString fname,FileInfo *fileInfo,b
  md.m_fileName=lowerFname;
  md.m_filesize=filesize; md.m_isOfficial=isOfficial;
  typedef void (WaypointMap::*Update)();
- (md.m_waypoints.*rvaCall<Update>(j_00026bcf))();
+ (md.m_waypoints.*rvaCall<Update>(__identifier("?update@WaypointMap@@QAEXXZ")))();
  md.m_numPlayers=md.m_waypoints.m_numStartSpots;
  md.m_isMultiplayer=md.m_numPlayers>=2;
  if(strstr(md.m_fileName.str(),"\\map sps ")) md.m_isMultiplayer=false;
  md.m_timestampHi=fileInfo->timestampHigh; md.m_timestampLo=fileInfo->timestampLow;
  typedef Rva004570F0List &(Rva004570F0List::*Assign)(const Rva004570F0List &);
- (md.m_supplyPositions.*rvaCall<Assign>(j_000044f8))(*(Rva004570F0List *)&TheBfmeObject_00C70010);
- (md.m_techPositions.*rvaCall<Assign>(j_000044f8))(*(Rva004570F0List *)&TheBfmeObject_00C70020);
+ (md.m_supplyPositions.*rvaCall<Assign>(__identifier("??4?$list@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")))(*(Rva004570F0List *)&TheBfmeObject_00C70010);
+ (md.m_techPositions.*rvaCall<Assign>(__identifier("??4?$list@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")))(*(Rva004570F0List *)&TheBfmeObject_00C70020);
  md.m_CRC=calcCRC(dirName,fname);
  bool exists=false;
  md.m_isScenarioMP=((Dict *)&TheBfmeObject_00C6FFF0)->getBool(g_Va012A79E8.key(),&exists);
@@ -113,7 +113,7 @@ bool MapCache::addMap(AsciiString dirName,AsciiString fname,FileInfo *fileInfo,b
  md.m_extent.hi.y=Rva012F1590 * 10.0f;
  md.m_extent.lo.z=0; md.m_extent.hi.z=0;
  typedef MapMetaData &(MapCache::*Index)(const AsciiString &);
- (this->*rvaCall<Index>(j_00031e99))(lowerFname)=md;
+ (this->*rvaCall<Index>(__identifier("??ARva000C1D10MapCache@@QAEAAVMapMetaData@@ABVAsciiString@@@Z")))(lowerFname)=md;
  Rva004570F0Node *node=md.m_waypoints.m_header->left;
  while(node!=md.m_waypoints.m_header) node=(Rva004570F0Node *)_STL::_Rb_global<bool>::_M_increment((_STL::_Rb_tree_node_base *)node);
  resetMap();

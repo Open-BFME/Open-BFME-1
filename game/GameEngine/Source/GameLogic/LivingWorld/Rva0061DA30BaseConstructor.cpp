@@ -9,27 +9,27 @@ static inline void storeRva0061DA30(volatile int &dest, int value)
 
 // Retail table at VA 0x01117624: 10 slots, ending before 0x0111764C.
 // Keep each witnessed ILT target symbolic so the table relocates with the image.
-extern "C" void __identifier("?j_0002259d@@YAXXZ")();
-extern "C" void __identifier("?j_00038997@@YAXXZ")();
-extern "C" void __identifier("?j_0002441a@@YAXXZ")();
-extern "C" void __identifier("?j_00025ced@@YAXXZ")();
-extern "C" void __identifier("?j_00037290@@YAXXZ")();
-extern "C" void __identifier("?j_00037df3@@YAXXZ")();
-extern "C" void __identifier("?j_00005b78@@YAXXZ")();
-extern "C" void __identifier("?j_00010069@@YAXXZ")();
-extern "C" void __identifier("?j_0002c25a@@YAXXZ")();
-extern "C" void __identifier("?j_00005498@@YAXXZ")();
+extern "C" void __identifier("?createRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z")();
+extern "C" void __identifier("?createNonEmptyRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z")();
+extern "C" void __identifier("?setAnimationByName@BfmeAnimationHolder@@QAEPAVHAnimClass@@VAsciiString@@@Z")();
+extern "C" void __identifier("?refresh@Gen0060BE20@@AAEXXZ")();
+extern "C" void __identifier("?rva0061DF60@BfmeAnimationHolder@@UAEXXZ")();
+extern "C" void __identifier("?Rva0061E080@Rva0061E080Owner@@QAEXXZ")();
+extern "C" void __identifier("?Rva0061E230@Rva0061E230Owner@@QAEXXZ")();
+extern "C" void __identifier("?applyPayloadOverrides@BfmeAnimationHolder@@QAEXHHH@Z")();
+extern "C" void __identifier("?m@Gen_0061d140@@QAEXXZ")();
+extern "C" void __identifier("?bfmeAdvanceDY@BfmeThingDY@@QAEXXZ")();
 void *g_Va01117624[] = {
-    reinterpret_cast<void *>(&__identifier("?j_0002259d@@YAXXZ")),
-    reinterpret_cast<void *>(&__identifier("?j_00038997@@YAXXZ")),
-    reinterpret_cast<void *>(&__identifier("?j_0002441a@@YAXXZ")),
-    reinterpret_cast<void *>(&__identifier("?j_00025ced@@YAXXZ")),
-    reinterpret_cast<void *>(&__identifier("?j_00037290@@YAXXZ")),
-    reinterpret_cast<void *>(&__identifier("?j_00037df3@@YAXXZ")),
-    reinterpret_cast<void *>(&__identifier("?j_00005b78@@YAXXZ")),
-    reinterpret_cast<void *>(&__identifier("?j_00010069@@YAXXZ")),
-    reinterpret_cast<void *>(&__identifier("?j_0002c25a@@YAXXZ")),
-    reinterpret_cast<void *>(&__identifier("?j_00005498@@YAXXZ")),
+    reinterpret_cast<void *>(&__identifier("?createRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z")),
+    reinterpret_cast<void *>(&__identifier("?createNonEmptyRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z")),
+    reinterpret_cast<void *>(&__identifier("?setAnimationByName@BfmeAnimationHolder@@QAEPAVHAnimClass@@VAsciiString@@@Z")),
+    reinterpret_cast<void *>(&__identifier("?refresh@Gen0060BE20@@AAEXXZ")),
+    reinterpret_cast<void *>(&__identifier("?rva0061DF60@BfmeAnimationHolder@@UAEXXZ")),
+    reinterpret_cast<void *>(&__identifier("?Rva0061E080@Rva0061E080Owner@@QAEXXZ")),
+    reinterpret_cast<void *>(&__identifier("?Rva0061E230@Rva0061E230Owner@@QAEXXZ")),
+    reinterpret_cast<void *>(&__identifier("?applyPayloadOverrides@BfmeAnimationHolder@@QAEXHHH@Z")),
+    reinterpret_cast<void *>(&__identifier("?m@Gen_0061d140@@QAEXXZ")),
+    reinterpret_cast<void *>(&__identifier("?bfmeAdvanceDY@BfmeThingDY@@QAEXXZ")),
 };
 
 class Rva0061DA30Base

@@ -41,9 +41,9 @@ public:
 };
 
 
-// These address-only declarations name the existing retail callback ILTs.
-extern "C" void __cdecl __identifier("?j_0003c0ba@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00048d42@@YAXXZ")();
+// These declarations name the matched bodies behind the retail callback ILTs.
+extern "C" void __identifier("??0IPEnumeration@@QAE@XZ")();
+extern "C" void __identifier("??1ThingRef@@QAE@XZ")();
 extern "C" void __cdecl __identifier("??_L@YGXPAXIHP6EX0@Z1@Z")(void *,unsigned,int,void *,void *) throw(...);
 extern "C" void __cdecl __identifier("??_M@YGXPAXIHP6EX0@Z@Z")(void *,unsigned,int,void *) throw(...);
 // Preserve the CRT helpers' actual stdcall ABI while retaining their exact
@@ -87,15 +87,15 @@ private:
         {
             reinterpret_cast<BfmeArrayCtorABI>(&__identifier("??_L@YGXPAXIHP6EX0@Z1@Z"))(
                 this, sizeof(Element), Count,
-                reinterpret_cast<void *>(&__identifier("?j_0003c0ba@@YAXXZ")),
-                reinterpret_cast<void *>(&__identifier("?j_00048d42@@YAXXZ")));
+                reinterpret_cast<void *>(&__identifier("??0IPEnumeration@@QAE@XZ")),
+                reinterpret_cast<void *>(&__identifier("??1ThingRef@@QAE@XZ")));
         }
 
         __declspec(dllimport) __forceinline ~ElementArrayLifetime()
         {
             reinterpret_cast<BfmeArrayDtorABI>(&__identifier("??_M@YGXPAXIHP6EX0@Z@Z"))(
                 this, sizeof(Element), Count,
-                reinterpret_cast<void *>(&__identifier("?j_00048d42@@YAXXZ")));
+                reinterpret_cast<void *>(&__identifier("??1ThingRef@@QAE@XZ")));
         }
     };
 

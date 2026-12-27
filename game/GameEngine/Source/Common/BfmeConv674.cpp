@@ -10,11 +10,11 @@ public:
 	int m_bfmeVal;
 };
 
-extern "C" void __identifier("?j_0000adfd@@YAXXZ")(void);
+extern "C" void __identifier("?generateFilenameRva000B3970@AudioEventRTS@@QAEXXZ")();
 
 int BfmeThingDDE::bfmeGoDDE()
 {
 	if (m_bfmeFlag && m_bfmeSub != 0)
-		__identifier("?j_0000adfd@@YAXXZ")();
+		__identifier("?generateFilenameRva000B3970@AudioEventRTS@@QAEXXZ")();
 	return m_bfmeVal;
 }

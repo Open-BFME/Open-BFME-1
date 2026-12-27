@@ -48,7 +48,7 @@ public:
 	UnsignedInt m_bits;
 };
 
-void j_0001343f();
+extern "C" void __identifier("?replaceModelConditionState@Drawable@@QAEXABVModelConditionFlags@@II@Z")();
 
 // Cast target for the ILT-routed drawable notify call at 0x001C8830.
 class BfmeNotifyThunk
@@ -70,7 +70,7 @@ class Drawable
 {
 };
 
-void j_0002d439();
+extern "C" void __identifier("?applyPendingModelConditionFlags@Drawable@@AAEX_N@Z")();
 
 // Cast target for the ILT-routed drawable apply call at 0x001C8830.
 class DrawableApplyPendingThunk
@@ -262,8 +262,8 @@ public:
 
 void Object::notifyRva001C8830(Player *player)
 {
-	union { void (*fn)(); NotifyFn call; } notify = { j_0001343f };
-	union { void (*fn)(); ApplyFn call; } apply = { j_0002d439 };
+	union { void (*fn)(); NotifyFn call; } notify = { __identifier("?replaceModelConditionState@Drawable@@QAEXABVModelConditionFlags@@II@Z") };
+	union { void (*fn)(); ApplyFn call; } apply = { __identifier("?applyPendingModelConditionFlags@Drawable@@AAEX_N@Z") };
 
 	Drawable *drawable = getDrawable();
 	ThingTemplate *thing = m_template;

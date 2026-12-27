@@ -22,15 +22,15 @@
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 class Object;
 
-// These declarations import existing address-claimed ILT symbols only.
-extern void j_0003251f();
-extern void j_00043ced();
-extern void j_000441c0();
-extern void j_0003a391();
-extern void j_0002fc7a();
-extern void j_0003bc28();
-extern void j_00046bf0();
-extern void j_0000aea7();
+// These declarations name the matched bodies behind the ILTs retail calls.
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")();
+extern "C" void __identifier("?bfmeGapSq@Gen_000ED3B0@@QBEMPBV1@@Z")();
+extern "C" void __identifier("?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@ABUCoord3D@@0@Z")();
+extern "C" void __identifier("?bfmeScale@Gen_001BEC20@@QBEHXZ")();
+extern "C" void __identifier("?rva001F8AB0@@YAPAVBehaviorModule@@PAVObject@@@Z")();
+extern "C" void __identifier("?bfmeSingleBoxBoundaryDistanceSquared2D@Object@@QBEMPBUCoord3D@@PBV1@0@Z")();
+extern "C" void __identifier("?bfmeGapSqBetween@Gen_000ED340@@QBEMPBVBfmePointNC@@PBVBfmeThingNC@@0@Z")();
+extern "C" void __identifier("?bfmeGapA951@BfmeGap951@@QBEMPBUBfmePt951@@0@Z")();
 
 class Rva001E6930Calls {};
 template<class F> static __forceinline F call001E6930(void (*raw)())
@@ -43,37 +43,37 @@ template<class F> static __forceinline F call001E6930(void (*raw)())
 static __forceinline bool kind001E6930(const Object *self,int kind)
 {
     typedef bool (Rva001E6930Calls::*Call)(int) const;
-    return (((const Rva001E6930Calls*)self)->*call001E6930<Call>(j_0003251f))(kind);
+    return (((const Rva001E6930Calls*)self)->*call001E6930<Call>(__identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")))(kind);
 }
 static __forceinline float gap001E6930(const Object *self,const Object *other)
 {
     typedef float (Rva001E6930Calls::*Call)(const Object*) const;
-    return (((const Rva001E6930Calls*)self)->*call001E6930<Call>(j_00043ced))(other);
+    return (((const Rva001E6930Calls*)self)->*call001E6930<Call>(__identifier("?bfmeGapSq@Gen_000ED3B0@@QBEMPBV1@@Z")))(other);
 }
 static __forceinline int layer001E6930(const Object *self)
 {
     typedef int (Rva001E6930Calls::*Call)() const;
-    return (((const Rva001E6930Calls*)self)->*call001E6930<Call>(j_0003a391))();
+    return (((const Rva001E6930Calls*)self)->*call001E6930<Call>(__identifier("?bfmeScale@Gen_001BEC20@@QBEHXZ")))();
 }
 static __forceinline bool obstacle001E6930(void *self,const Object *source,const Coord3D *goal,const Object *target)
 {
     typedef bool (Rva001E6930Calls::*Call)(const Object*,const Coord3D*,const Object*);
-    return (((Rva001E6930Calls*)self)->*call001E6930<Call>(j_000441c0))(source,goal,target);
+    return (((Rva001E6930Calls*)self)->*call001E6930<Call>(__identifier("?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@ABUCoord3D@@0@Z")))(source,goal,target);
 }
 static __forceinline float boxGap001E6930(const Object *self,const Coord3D *goal,const Object *target,const Coord3D *targetPos)
 {
     typedef float (Rva001E6930Calls::*Call)(const Coord3D*,const Object*,const Coord3D*) const;
-    return (((const Rva001E6930Calls*)self)->*call001E6930<Call>(j_0003bc28))(goal,target,targetPos);
+    return (((const Rva001E6930Calls*)self)->*call001E6930<Call>(__identifier("?bfmeSingleBoxBoundaryDistanceSquared2D@Object@@QBEMPBUCoord3D@@PBV1@0@Z")))(goal,target,targetPos);
 }
 static __forceinline float pairGap001E6930(const Object *self,const Coord3D *goal,const Object *target,const Coord3D *targetPos)
 {
     typedef float (Rva001E6930Calls::*Call)(const Coord3D*,const Object*,const Coord3D*) const;
-    return (((const Rva001E6930Calls*)self)->*call001E6930<Call>(j_00046bf0))(goal,target,targetPos);
+    return (((const Rva001E6930Calls*)self)->*call001E6930<Call>(__identifier("?bfmeGapSqBetween@Gen_000ED340@@QBEMPBVBfmePointNC@@PBVBfmeThingNC@@0@Z")))(goal,target,targetPos);
 }
 static __forceinline float pointGap001E6930(const Object *self,const Coord3D *goal,const Coord3D *targetPos)
 {
     typedef float (Rva001E6930Calls::*Call)(const Coord3D*,const Coord3D*) const;
-    return (((const Rva001E6930Calls*)self)->*call001E6930<Call>(j_0000aea7))(goal,targetPos);
+    return (((const Rva001E6930Calls*)self)->*call001E6930<Call>(__identifier("?bfmeGapA951@BfmeGap951@@QBEMPBUBfmePt951@@0@Z")))(goal,targetPos);
 }
 
 // Existing emitter symbol at 0087E8D0 is used solely as a callable address.
@@ -156,7 +156,7 @@ bool Weapon::isGoalPosWithinAttackRange(const Object *source,const Coord3D *goal
                 if (targetLayer==1 && sourceLayer>=17)
                 {
                     typedef Rva001E6930Module *(__cdecl *Call)(const Object*);
-                    Rva001E6930Module *module=call001E6930<Call>(j_0002fc7a)(target);
+                    Rva001E6930Module *module=call001E6930<Call>(__identifier("?rva001F8AB0@@YAPAVBehaviorModule@@PAVObject@@@Z"))(target);
                     if (!module || !module->m_3c) return false;
                 }
             }

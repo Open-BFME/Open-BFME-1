@@ -19,7 +19,7 @@ public:
 	void clearModelConditionFlags(const ModelConditionFlags &clear);
 };
 
-extern void j_000095ed();
+extern "C" void __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z")();
 typedef void (Object::*ClearAndSetModelConditionFlagsCall)(
 	const ModelConditionFlags &, const ModelConditionFlags &);
 
@@ -31,6 +31,6 @@ void Object::clearModelConditionFlags(const ModelConditionFlags &clear)
 		void (*freeFunction)();
 		ClearAndSetModelConditionFlagsCall memberFunction;
 	} clearAndSet;
-	clearAndSet.freeFunction = j_000095ed;
+	clearAndSet.freeFunction = __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z");
 	(this->*clearAndSet.memberFunction)(clear, empty);
 }

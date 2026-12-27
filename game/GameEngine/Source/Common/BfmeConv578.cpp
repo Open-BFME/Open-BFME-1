@@ -47,9 +47,9 @@ public:
 	void *m_bfmePortrait;
 };
 
-void j_00001f32();
-void j_0002d817();
-void j_0001587f();
+extern "C" void __identifier("?go@Rva00563E30@@SAXXZ")();
+extern "C" void __identifier("?go@Rva00563F80@@SAXXZ")();
+extern "C" void __identifier("?go@Rva00563DD0@@SAXXZ")();
 
 
 class BfmeLayoutVHH
@@ -81,13 +81,13 @@ void BfmeThingCDA::bfmeStepCDA()
 	{
 		if (m_bfmeCommandReady)
 		{
-			j_00001f32();
+			__identifier("?go@Rva00563E30@@SAXXZ")();
 			m_bfmeCommandReady = 0;
 		}
 
-		j_0002d817();
+		__identifier("?go@Rva00563F80@@SAXXZ")();
 		m_bfmePortraitReady = 0;
-		j_0001587f();
+		__identifier("?go@Rva00563DD0@@SAXXZ")();
 		m_bfmeReady = 0;
 
 		if (m_bfmePortrait != 0)

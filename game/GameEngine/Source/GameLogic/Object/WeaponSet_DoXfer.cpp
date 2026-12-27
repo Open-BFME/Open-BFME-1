@@ -117,9 +117,9 @@ public:
 
 // These retail callees are reached through 5-byte ILT thunks; reference those
 // thunks by name instead of aliasing a stand-in member name onto them.
-extern void j_00044ce7();
-extern void j_00028560();
-extern void j_00021044();
+extern "C" void __identifier("?xfer@BfmeWeaponSetFlags@@QAEXPAVBfmeWeaponSetXferView@@@Z")();
+extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")();
+extern "C" void __identifier("?findWeaponTemplateSet@ThingTemplate@@QBEPBVWeaponTemplateSet@@ABV?$BitFlags@$0BB@@@@Z")();
 
 class BfmeThingFactory
 {
@@ -188,7 +188,7 @@ void WeaponSet::DoXfer(Xfer &stream)
 		bfme->xferAsciiString(templateName);
 		{
 			typedef void (BfmeWeaponSetFlags::*XferFn)(BfmeWeaponSetXferView *);
-			union { void (*fn)(); XferFn call; } u = { j_00044ce7 };
+			union { void (*fn)(); XferFn call; } u = { __identifier("?xfer@BfmeWeaponSetFlags@@QAEXPAVBfmeWeaponSetXferView@@@Z") };
 			(flags.*u.call)(bfme);
 		}
 		if (!weaponNameIsNotEmpty(templateName))
@@ -200,7 +200,7 @@ void WeaponSet::DoXfer(Xfer &stream)
 			const ThingTemplate *thingTemplate;
 			{
 				typedef const ThingTemplate *(BfmeThingFactory::*FindFn)(const AsciiString &) const;
-				union { void (*fn)(); FindFn call; } u = { j_00028560 };
+				union { void (*fn)(); FindFn call; } u = { __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z") };
 				thingTemplate = (BfmeThingFactoryGlobal->*u.call)(
 					templateName);
 			}
@@ -213,7 +213,7 @@ void WeaponSet::DoXfer(Xfer &stream)
 
 			{
 				typedef void *(BfmeThingLP::*TestFn)(unsigned int *);
-				union { void (*fn)(); TestFn call; } u = { j_00021044 };
+				union { void (*fn)(); TestFn call; } u = { __identifier("?findWeaponTemplateSet@ThingTemplate@@QBEPBVWeaponTemplateSet@@ABV?$BitFlags@$0BB@@@@Z") };
 				weaponSet->templateSet = reinterpret_cast<const WeaponTemplateSet *>(
 					(reinterpret_cast<BfmeThingLP *>(const_cast<ThingTemplate *>(thingTemplate))->*u.call)(&flags.bits));
 			}
@@ -247,7 +247,7 @@ void WeaponSet::DoXfer(Xfer &stream)
 		bfme->xferAsciiString(templateName);
 		{
 			typedef void (BfmeWeaponSetFlags::*XferFn)(BfmeWeaponSetXferView *);
-			union { void (*fn)(); XferFn call; } u = { j_00044ce7 };
+			union { void (*fn)(); XferFn call; } u = { __identifier("?xfer@BfmeWeaponSetFlags@@QAEXPAVBfmeWeaponSetXferView@@@Z") };
 			(flags.*u.call)(bfme);
 		}
 	}

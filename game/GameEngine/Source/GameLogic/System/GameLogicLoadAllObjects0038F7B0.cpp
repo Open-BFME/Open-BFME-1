@@ -39,8 +39,8 @@ enum PathfindLayerEnum { LAYER_INVALID = 0 };
 // ECX = ThePlayerList, a by-value AsciiString and the MapObject, and returns the
 // Team. Until those rows are re-identified the calls are bound by ILT name.
 void j_000050c9();
-void j_00037f83();
-void j_0001be82();
+extern "C" void __identifier("?rva001A34C0@@YGXHHPAVMatrix3D@@H@Z")() throw(...);
+extern "C" void __identifier("?Rva000E0640@PlayerList@@QAEPAVTeam@@VAsciiString@@PAVMapObject@@@Z")() throw(...);
 
 class StaticNameKey { public: NameKeyType key() const; };
 extern const StaticNameKey TheKey_originalOwner;         // 0x012A7778 "originalOwner"
@@ -218,7 +218,7 @@ public:
 	__forceinline void addProp(const ThingTemplate *t, const Coord3D *pos, const Matrix3D *mtx, Real scale)
 	{
 		union { void (*entry)(); void (TerrainLogic::*member)(const ThingTemplate *, const Coord3D *, const Matrix3D *, Real); } call;
-		call.entry = j_00037f83;
+		call.entry = __identifier("?rva001A34C0@@YGXHHPAVMatrix3D@@H@Z");
 		(this->*call.member)(t, pos, mtx, scale);
 	}
 };
@@ -444,7 +444,7 @@ void GameLogic::rva0038F7B0(ObjectMapVector *created, const KindOfType *skipKind
 			Dict *props = &mapObj->m_properties;
 			AsciiString originalOwner = props->getAsciiString(TheKey_originalOwner.key());
 			union { void (*entry)(); Team *(PlayerList::*member)(AsciiString, MapObject *); } validateTeam;
-			validateTeam.entry = j_0001be82;
+			validateTeam.entry = __identifier("?Rva000E0640@PlayerList@@QAEPAVTeam@@VAsciiString@@PAVMapObject@@@Z");
 			Team *team = (ThePlayerList->*validateTeam.member)(originalOwner, mapObj);
 			if (ThePlayerList->getNeutralPlayer()->getDefaultTeam() == team && strncmp("Player_", originalOwner.str(), 7) == 0)
 				continue;
@@ -847,311 +847,311 @@ extern void j_0003713C();
 typedef void (Receiver00394260::*PM_D0003713C)();
 static __forceinline PM_D0003713C D0003713C_pm() { union { void (*entry)(); PM_D0003713C member; } call; call.entry=j_0003713C; return call.member; }
 #define D0003713C(self) ((((Receiver00394260*)(self))->*D0003713C_pm())())
-extern void j_00001307();
+extern "C" void __identifier("??1OptionPreferences@@UAE@XZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00001307)();
-static __forceinline PM_D00001307 D00001307_pm() { union { void (*entry)(); PM_D00001307 member; } call; call.entry=j_00001307; return call.member; }
+static __forceinline PM_D00001307 D00001307_pm() { union { void (*entry)(); PM_D00001307 member; } call; call.entry=__identifier("??1OptionPreferences@@UAE@XZ"); return call.member; }
 #define D00001307(self) ((((Receiver00394260*)(self))->*D00001307_pm())())
-extern void j_0003e6da();
+extern "C" void __identifier("??A?$map@VAsciiString@@V1@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAVAsciiString@@ABV2@@Z")() throw(...);
 typedef AsciiString* (Receiver00394260::*PM_D0003E6DA)(const AsciiString&);
-static __forceinline PM_D0003E6DA D0003E6DA_pm() { union { void (*entry)(); PM_D0003E6DA member; } call; call.entry=j_0003e6da; return call.member; }
+static __forceinline PM_D0003E6DA D0003E6DA_pm() { union { void (*entry)(); PM_D0003E6DA member; } call; call.entry=__identifier("??A?$map@VAsciiString@@V1@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAVAsciiString@@ABV2@@Z"); return call.member; }
 #define D0003E6DA(self, a0) ((((Receiver00394260*)(self))->*D0003E6DA_pm())(a0))
-extern void j_00030495();
+extern "C" void __identifier("?write@UserPreferences@@UAE_NXZ")() throw(...);
 typedef bool (Receiver00394260::*PM_D00030495)();
-static __forceinline PM_D00030495 D00030495_pm() { union { void (*entry)(); PM_D00030495 member; } call; call.entry=j_00030495; return call.member; }
+static __forceinline PM_D00030495 D00030495_pm() { union { void (*entry)(); PM_D00030495 member; } call; call.entry=__identifier("?write@UserPreferences@@UAE_NXZ"); return call.member; }
 #define D00030495(self) ((((Receiver00394260*)(self))->*D00030495_pm())())
-extern void j_0003f7b5();
+extern "C" void __identifier("?suppressTimeouts@Watchdog@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D0003F7B5)();
-static __forceinline PM_D0003F7B5 D0003F7B5_pm() { union { void (*entry)(); PM_D0003F7B5 member; } call; call.entry=j_0003f7b5; return call.member; }
+static __forceinline PM_D0003F7B5 D0003F7B5_pm() { union { void (*entry)(); PM_D0003F7B5 member; } call; call.entry=__identifier("?suppressTimeouts@Watchdog@@QAEXXZ"); return call.member; }
 #define D0003F7B5(self) ((((Receiver00394260*)(self))->*D0003F7B5_pm())())
-extern void j_00030071();
+extern "C" void __identifier("?resumeTimeouts@Watchdog@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00030071)();
-static __forceinline PM_D00030071 D00030071_pm() { union { void (*entry)(); PM_D00030071 member; } call; call.entry=j_00030071; return call.member; }
+static __forceinline PM_D00030071 D00030071_pm() { union { void (*entry)(); PM_D00030071 member; } call; call.entry=__identifier("?resumeTimeouts@Watchdog@@QAEXXZ"); return call.member; }
 #define D00030071(self) ((((Receiver00394260*)(self))->*D00030071_pm())())
-extern void j_0003d578();
+extern "C" void __identifier("?_bfme_setEngineVisibility@Mouse@@QAEX_N@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D0003D578)(bool);
-static __forceinline PM_D0003D578 D0003D578_pm() { union { void (*entry)(); PM_D0003D578 member; } call; call.entry=j_0003d578; return call.member; }
+static __forceinline PM_D0003D578 D0003D578_pm() { union { void (*entry)(); PM_D0003D578 member; } call; call.entry=__identifier("?_bfme_setEngineVisibility@Mouse@@QAEX_N@Z"); return call.member; }
 #define D0003D578(self, a0) ((((Receiver00394260*)(self))->*D0003D578_pm())(a0))
-extern void j_0002518a();
+extern "C" void __identifier("?update@Rva0048B0E0TransitionHandler@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D0002518A)();
-static __forceinline PM_D0002518A D0002518A_pm() { union { void (*entry)(); PM_D0002518A member; } call; call.entry=j_0002518a; return call.member; }
+static __forceinline PM_D0002518A D0002518A_pm() { union { void (*entry)(); PM_D0002518A member; } call; call.entry=__identifier("?update@Rva0048B0E0TransitionHandler@@QAEXXZ"); return call.member; }
 #define D0002518A(self) ((((Receiver00394260*)(self))->*D0002518A_pm())())
-extern void j_0002a0db();
+extern "C" void __identifier("?setPristineMapName@GameState@@QAEXVAsciiString@@@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D0002A0DB)(AsciiString);
-static __forceinline PM_D0002A0DB D0002A0DB_pm() { union { void (*entry)(); PM_D0002A0DB member; } call; call.entry=j_0002a0db; return call.member; }
+static __forceinline PM_D0002A0DB D0002A0DB_pm() { union { void (*entry)(); PM_D0002A0DB member; } call; call.entry=__identifier("?setPristineMapName@GameState@@QAEXVAsciiString@@@Z"); return call.member; }
 #define D0002A0DB(self, a0) ((((Receiver00394260*)(self))->*D0002A0DB_pm())(a0))
-extern void j_00023f9c();
+extern "C" void __identifier("?isInSaveDirectory@GameState@@QBE_NABVAsciiString@@@Z")() throw(...);
 typedef bool (Receiver00394260::*PM_D00023F9C)(const AsciiString&);
-static __forceinline PM_D00023F9C D00023F9C_pm() { union { void (*entry)(); PM_D00023F9C member; } call; call.entry=j_00023f9c; return call.member; }
+static __forceinline PM_D00023F9C D00023F9C_pm() { union { void (*entry)(); PM_D00023F9C member; } call; call.entry=__identifier("?isInSaveDirectory@GameState@@QBE_NABVAsciiString@@@Z"); return call.member; }
 #define D00023F9C(self, a0) ((((Receiver00394260*)(self))->*D00023F9C_pm())(a0))
-extern void j_00024893();
+extern "C" void __identifier("?setDefaults@GameLogic@@QAEX_N@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D00024893)(bool);
-static __forceinline PM_D00024893 D00024893_pm() { union { void (*entry)(); PM_D00024893 member; } call; call.entry=j_00024893; return call.member; }
+static __forceinline PM_D00024893 D00024893_pm() { union { void (*entry)(); PM_D00024893 member; } call; call.entry=__identifier("?setDefaults@GameLogic@@QAEX_N@Z"); return call.member; }
 #define D00024893(self, a0) ((((Receiver00394260*)(self))->*D00024893_pm())(a0))
-extern void j_00043eeb();
+extern "C" void __identifier("?getMode@RecorderClass@@QAE?AW4RecorderModeType@@XZ")() throw(...);
 typedef int (Receiver00394260::*PM_D00043EEB)();
-static __forceinline PM_D00043EEB D00043EEB_pm() { union { void (*entry)(); PM_D00043EEB member; } call; call.entry=j_00043eeb; return call.member; }
+static __forceinline PM_D00043EEB D00043EEB_pm() { union { void (*entry)(); PM_D00043EEB member; } call; call.entry=__identifier("?getMode@RecorderClass@@QAE?AW4RecorderModeType@@XZ"); return call.member; }
 #define D00043EEB(self) ((((Receiver00394260*)(self))->*D00043EEB_pm())())
-extern void j_0001ec18();
+extern "C" void __identifier("?getSlot@GameInfo@@QAEPAVGameSlot@@H@Z")() throw(...);
 typedef void* (Receiver00394260::*PM_D0001EC18)(int);
-static __forceinline PM_D0001EC18 D0001EC18_pm() { union { void (*entry)(); PM_D0001EC18 member; } call; call.entry=j_0001ec18; return call.member; }
+static __forceinline PM_D0001EC18 D0001EC18_pm() { union { void (*entry)(); PM_D0001EC18 member; } call; call.entry=__identifier("?getSlot@GameInfo@@QAEPAVGameSlot@@H@Z"); return call.member; }
 #define D0001EC18(self, a0) ((((Receiver00394260*)(self))->*D0001EC18_pm())(a0))
-extern void j_000324ca();
+extern "C" void __identifier("?saveOffOriginalInfo@GameSlot@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D000324CA)();
-static __forceinline PM_D000324CA D000324CA_pm() { union { void (*entry)(); PM_D000324CA member; } call; call.entry=j_000324ca; return call.member; }
+static __forceinline PM_D000324CA D000324CA_pm() { union { void (*entry)(); PM_D000324CA member; } call; call.entry=__identifier("?saveOffOriginalInfo@GameSlot@@QAEXXZ"); return call.member; }
 #define D000324CA(self) ((((Receiver00394260*)(self))->*D000324CA_pm())())
-extern void j_000422df();
+extern "C" void __identifier("?isAI@GameSlot@@QBE_NXZ")() throw(...);
 typedef bool (Receiver00394260::*PM_D000422DF)();
-static __forceinline PM_D000422DF D000422DF_pm() { union { void (*entry)(); PM_D000422DF member; } call; call.entry=j_000422df; return call.member; }
+static __forceinline PM_D000422DF D000422DF_pm() { union { void (*entry)(); PM_D000422DF member; } call; call.entry=__identifier("?isAI@GameSlot@@QBE_NXZ"); return call.member; }
 #define D000422DF(self) ((((Receiver00394260*)(self))->*D000422DF_pm())())
-extern void j_00018d3b();
+extern "C" void __identifier("?getLoadScreen@GameLogic@@AAEPAVLoadScreen@@_N@Z")() throw(...);
 typedef void* (Receiver00394260::*PM_D00018D3B)(bool);
-static __forceinline PM_D00018D3B D00018D3B_pm() { union { void (*entry)(); PM_D00018D3B member; } call; call.entry=j_00018d3b; return call.member; }
+static __forceinline PM_D00018D3B D00018D3B_pm() { union { void (*entry)(); PM_D00018D3B member; } call; call.entry=__identifier("?getLoadScreen@GameLogic@@AAEPAVLoadScreen@@_N@Z"); return call.member; }
 #define D00018D3B(self, a0) ((((Receiver00394260*)(self))->*D00018D3B_pm())(a0))
-extern void j_00034644();
+extern "C" void __identifier("?loadMapINI@GameLogic@@QAEXVAsciiString@@@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D00034644)(AsciiString);
-static __forceinline PM_D00034644 D00034644_pm() { union { void (*entry)(); PM_D00034644 member; } call; call.entry=j_00034644; return call.member; }
+static __forceinline PM_D00034644 D00034644_pm() { union { void (*entry)(); PM_D00034644 member; } call; call.entry=__identifier("?loadMapINI@GameLogic@@QAEXVAsciiString@@@Z"); return call.member; }
 #define D00034644(self, a0) ((((Receiver00394260*)(self))->*D00034644_pm())(a0))
-extern void j_00022697();
+extern "C" void __identifier("?rva002ECF40@LuaScriptEngine@@QAEXABVAsciiString@@@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D00022697)(const AsciiString*);
-static __forceinline PM_D00022697 D00022697_pm() { union { void (*entry)(); PM_D00022697 member; } call; call.entry=j_00022697; return call.member; }
+static __forceinline PM_D00022697 D00022697_pm() { union { void (*entry)(); PM_D00022697 member; } call; call.entry=__identifier("?rva002ECF40@LuaScriptEngine@@QAEXABVAsciiString@@@Z"); return call.member; }
 #define D00022697(self, a0) ((((Receiver00394260*)(self))->*D00022697_pm())(a0))
-extern void j_0004b344();
+extern "C" void __identifier("??0CachedFileInputStream@@QAE@XZ")() throw(...);
 typedef void (Receiver00394260::*PM_D0004B344)();
-static __forceinline PM_D0004B344 D0004B344_pm() { union { void (*entry)(); PM_D0004B344 member; } call; call.entry=j_0004b344; return call.member; }
+static __forceinline PM_D0004B344 D0004B344_pm() { union { void (*entry)(); PM_D0004B344 member; } call; call.entry=__identifier("??0CachedFileInputStream@@QAE@XZ"); return call.member; }
 #define D0004B344(self) ((((Receiver00394260*)(self))->*D0004B344_pm())())
-extern void j_0004aab1();
+extern "C" void __identifier("?open@CachedFileInputStream@@QAE_NVAsciiString@@@Z")() throw(...);
 typedef bool (Receiver00394260::*PM_D0004AAB1)(AsciiString);
-static __forceinline PM_D0004AAB1 D0004AAB1_pm() { union { void (*entry)(); PM_D0004AAB1 member; } call; call.entry=j_0004aab1; return call.member; }
+static __forceinline PM_D0004AAB1 D0004AAB1_pm() { union { void (*entry)(); PM_D0004AAB1 member; } call; call.entry=__identifier("?open@CachedFileInputStream@@QAE_NVAsciiString@@@Z"); return call.member; }
 #define D0004AAB1(self, a0) ((((Receiver00394260*)(self))->*D0004AAB1_pm())(a0))
-extern void j_00049800();
+extern "C" void __identifier("??0Rva00490350Derived@@QAE@HH@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D00049800)(int, int);
-static __forceinline PM_D00049800 D00049800_pm() { union { void (*entry)(); PM_D00049800 member; } call; call.entry=j_00049800; return call.member; }
+static __forceinline PM_D00049800 D00049800_pm() { union { void (*entry)(); PM_D00049800 member; } call; call.entry=__identifier("??0Rva00490350Derived@@QAE@HH@Z"); return call.member; }
 #define D00049800(self, a0, a1) ((((Receiver00394260*)(self))->*D00049800_pm())(a0, a1))
-extern void j_0001372d();
+extern "C" void __identifier("??1Rva00490350Derived@@UAE@XZ")() throw(...);
 typedef void (Receiver00394260::*PM_D0001372D)();
-static __forceinline PM_D0001372D D0001372D_pm() { union { void (*entry)(); PM_D0001372D member; } call; call.entry=j_0001372d; return call.member; }
+static __forceinline PM_D0001372D D0001372D_pm() { union { void (*entry)(); PM_D0001372D member; } call; call.entry=__identifier("??1Rva00490350Derived@@UAE@XZ"); return call.member; }
 #define D0001372D(self) ((((Receiver00394260*)(self))->*D0001372D_pm())())
-extern void j_0000512d();
+extern "C" void __identifier("??1CachedFileInputStream@@QAE@XZ")() throw(...);
 typedef void (Receiver00394260::*PM_D0000512D)();
-static __forceinline PM_D0000512D D0000512D_pm() { union { void (*entry)(); PM_D0000512D member; } call; call.entry=j_0000512d; return call.member; }
+static __forceinline PM_D0000512D D0000512D_pm() { union { void (*entry)(); PM_D0000512D member; } call; call.entry=__identifier("??1CachedFileInputStream@@QAE@XZ"); return call.member; }
 #define D0000512D(self) ((((Receiver00394260*)(self))->*D0000512D_pm())())
-extern void j_00003d5f();
+extern "C" void __identifier("??1Rva00199180Owner@@QAE@XZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00003D5F)();
-static __forceinline PM_D00003D5F D00003D5F_pm() { union { void (*entry)(); PM_D00003D5F member; } call; call.entry=j_00003d5f; return call.member; }
+static __forceinline PM_D00003D5F D00003D5F_pm() { union { void (*entry)(); PM_D00003D5F member; } call; call.entry=__identifier("??1Rva00199180Owner@@QAE@XZ"); return call.member; }
 #define D00003D5F(self) ((((Receiver00394260*)(self))->*D00003D5F_pm())())
-extern void j_000015f0();
+extern "C" void __identifier("?loadAmbientLightMap@GameLogic@@QAEXVAsciiString@@@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D000015F0)(AsciiString);
-static __forceinline PM_D000015F0 D000015F0_pm() { union { void (*entry)(); PM_D000015F0 member; } call; call.entry=j_000015f0; return call.member; }
+static __forceinline PM_D000015F0 D000015F0_pm() { union { void (*entry)(); PM_D000015F0 member; } call; call.entry=__identifier("?loadAmbientLightMap@GameLogic@@QAEXVAsciiString@@@Z"); return call.member; }
 #define D000015F0(self, a0) ((((Receiver00394260*)(self))->*D000015F0_pm())(a0))
-extern void j_0000fdf8();
+extern "C" void __identifier("?bfmeRelease@BfmeIndexedNodesFM@@QAEXH@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D0000FDF8)(int);
-static __forceinline PM_D0000FDF8 D0000FDF8_pm() { union { void (*entry)(); PM_D0000FDF8 member; } call; call.entry=j_0000fdf8; return call.member; }
+static __forceinline PM_D0000FDF8 D0000FDF8_pm() { union { void (*entry)(); PM_D0000FDF8 member; } call; call.entry=__identifier("?bfmeRelease@BfmeIndexedNodesFM@@QAEXH@Z"); return call.member; }
 #define D0000FDF8(self, a0) ((((Receiver00394260*)(self))->*D0000FDF8_pm())(a0))
-extern void j_00028155();
+extern "C" void __identifier("?prepareForMP_or_Skirmish@SidesList@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00028155)();
-static __forceinline PM_D00028155 D00028155_pm() { union { void (*entry)(); PM_D00028155 member; } call; call.entry=j_00028155; return call.member; }
+static __forceinline PM_D00028155 D00028155_pm() { union { void (*entry)(); PM_D00028155 member; } call; call.entry=__identifier("?prepareForMP_or_Skirmish@SidesList@@QAEXXZ"); return call.member; }
 #define D00028155(self) ((((Receiver00394260*)(self))->*D00028155_pm())())
-extern void j_000298e3();
+extern "C" void __identifier("?CreateMPPlayers@GameLogic@@QAEXURva00392D00SkirmishFlag@@H@Z")() throw(...);
 typedef void (Receiver00394260::*Member000298E3)(Encoded00394260, int);
-static __forceinline Member000298E3 member000298E3() { union { void(*entry)();Member000298E3 member; } c; c.entry=j_000298e3;return c.member; }
+static __forceinline Member000298E3 member000298E3() { union { void(*entry)();Member000298E3 member; } c; c.entry=__identifier("?CreateMPPlayers@GameLogic@@QAEXURva00392D00SkirmishFlag@@H@Z");return c.member; }
 #define D000298E3(self ,a0, a1) ((((Receiver00394260*)(self))->*member000298E3())(a0, a1))
-extern void j_00046254();
+extern "C" void __identifier("?dup_003865b0@@YAXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00046254)();
-static __forceinline PM_D00046254 D00046254_pm() { union { void (*entry)(); PM_D00046254 member; } call; call.entry=j_00046254; return call.member; }
+static __forceinline PM_D00046254 D00046254_pm() { union { void (*entry)(); PM_D00046254 member; } call; call.entry=__identifier("?dup_003865b0@@YAXXZ"); return call.member; }
 #define D00046254(self) ((((Receiver00394260*)(self))->*D00046254_pm())())
-extern void j_00024b36();
+extern "C" void __identifier("?addMusicScriptReference@SidesList@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00024B36)();
-static __forceinline PM_D00024B36 D00024B36_pm() { union { void (*entry)(); PM_D00024B36 member; } call; call.entry=j_00024b36; return call.member; }
+static __forceinline PM_D00024B36 D00024B36_pm() { union { void (*entry)(); PM_D00024B36 member; } call; call.entry=__identifier("?addMusicScriptReference@SidesList@@QAEXXZ"); return call.member; }
 #define D00024B36(self) ((((Receiver00394260*)(self))->*D00024B36_pm())())
-extern void j_00035c56();
+extern "C" void __identifier("?run@Rva003D2EE0@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00035C56)();
-static __forceinline PM_D00035C56 D00035C56_pm() { union { void (*entry)(); PM_D00035C56 member; } call; call.entry=j_00035c56; return call.member; }
+static __forceinline PM_D00035C56 D00035C56_pm() { union { void (*entry)(); PM_D00035C56 member; } call; call.entry=__identifier("?run@Rva003D2EE0@@QAEXXZ"); return call.member; }
 #define D00035C56(self) ((((Receiver00394260*)(self))->*D00035C56_pm())())
-extern void j_0004ae4e();
+extern "C" void __identifier("?NewMap@Pathfinder@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D0004AE4E)();
-static __forceinline PM_D0004AE4E D0004AE4E_pm() { union { void (*entry)(); PM_D0004AE4E member; } call; call.entry=j_0004ae4e; return call.member; }
+static __forceinline PM_D0004AE4E D0004AE4E_pm() { union { void (*entry)(); PM_D0004AE4E member; } call; call.entry=__identifier("?NewMap@Pathfinder@@QAEXXZ"); return call.member; }
 #define D0004AE4E(self) ((((Receiver00394260*)(self))->*D0004AE4E_pm())())
-extern void j_0002835d();
+extern "C" void __identifier("?createBridgeObjectsRva003916F0@GameLogic@@QAEX_N@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D0002835D)(bool);
-static __forceinline PM_D0002835D D0002835D_pm() { union { void (*entry)(); PM_D0002835D member; } call; call.entry=j_0002835d; return call.member; }
+static __forceinline PM_D0002835D D0002835D_pm() { union { void (*entry)(); PM_D0002835D member; } call; call.entry=__identifier("?createBridgeObjectsRva003916F0@GameLogic@@QAEX_N@Z"); return call.member; }
 #define D0002835D(self, a0) ((((Receiver00394260*)(self))->*D0002835D_pm())(a0))
-extern void j_0003add7();
+extern "C" void __identifier("?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z")() throw(...);
 typedef int (Receiver00394260::*PM_D0003ADD7)(const char*);
-static __forceinline PM_D0003ADD7 D0003ADD7_pm() { union { void (*entry)(); PM_D0003ADD7 member; } call; call.entry=j_0003add7; return call.member; }
+static __forceinline PM_D0003ADD7 D0003ADD7_pm() { union { void (*entry)(); PM_D0003ADD7 member; } call; call.entry=__identifier("?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z"); return call.member; }
 #define D0003ADD7(self, a0) ((((Receiver00394260*)(self))->*D0003ADD7_pm())(a0))
-extern void j_0002f586();
+extern "C" void __identifier("?findPlayerWithNameKey@PlayerList@@QAEPAVPlayer@@W4NameKeyType@@@Z")() throw(...);
 typedef void* (Receiver00394260::*PM_D0002F586)(int);
-static __forceinline PM_D0002F586 D0002F586_pm() { union { void (*entry)(); PM_D0002F586 member; } call; call.entry=j_0002f586; return call.member; }
+static __forceinline PM_D0002F586 D0002F586_pm() { union { void (*entry)(); PM_D0002F586 member; } call; call.entry=__identifier("?findPlayerWithNameKey@PlayerList@@QAEPAVPlayer@@W4NameKeyType@@@Z"); return call.member; }
 #define D0002F586(self, a0) ((((Receiver00394260*)(self))->*D0002F586_pm())(a0))
-extern void j_00040593();
+extern "C" void __identifier("?isOccupied@GameSlot@@QBE_NXZ")() throw(...);
 typedef bool (Receiver00394260::*PM_D00040593)();
-static __forceinline PM_D00040593 D00040593_pm() { union { void (*entry)(); PM_D00040593 member; } call; call.entry=j_00040593; return call.member; }
+static __forceinline PM_D00040593 D00040593_pm() { union { void (*entry)(); PM_D00040593 member; } call; call.entry=__identifier("?isOccupied@GameSlot@@QBE_NXZ"); return call.member; }
 #define D00040593(self) ((((Receiver00394260*)(self))->*D00040593_pm())())
-extern void j_00012814();
+extern "C" void __identifier("?bfmeGo932A@BfmeThing932A@@QAEPAUBfmeSlotJA@@XZ")() throw(...);
 typedef void* (Receiver00394260::*PM_D00012814)();
-static __forceinline PM_D00012814 D00012814_pm() { union { void (*entry)(); PM_D00012814 member; } call; call.entry=j_00012814; return call.member; }
+static __forceinline PM_D00012814 D00012814_pm() { union { void (*entry)(); PM_D00012814 member; } call; call.entry=__identifier("?bfmeGo932A@BfmeThing932A@@QAEPAUBfmeSlotJA@@XZ"); return call.member; }
 #define D00012814(self) ((((Receiver00394260*)(self))->*D00012814_pm())())
-extern void j_0001325a();
+extern "C" void __identifier("?bfmeGoBWF@BfmeThingBWF@@QAEPAVBfmeRetBWF@@XZ")() throw(...);
 typedef Coord00394260* (Receiver00394260::*PM_D0001325A)();
-static __forceinline PM_D0001325A D0001325A_pm() { union { void (*entry)(); PM_D0001325A member; } call; call.entry=j_0001325a; return call.member; }
+static __forceinline PM_D0001325A D0001325A_pm() { union { void (*entry)(); PM_D0001325A member; } call; call.entry=__identifier("?bfmeGoBWF@BfmeThingBWF@@QAEPAVBfmeRetBWF@@XZ"); return call.member; }
 #define D0001325A(self) ((((Receiver00394260*)(self))->*D0001325A_pm())())
-extern void j_000364ad();
+extern "C" void __identifier("?placeAt001AD080@Rva001AD080TerrainLogic@@QAEXPBVThingTemplate@@PBUCoord3D@@PBVMatrix3D@@M@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D000364AD)(void*, Coord00394260*, Matrix00394260*, float);
-static __forceinline PM_D000364AD D000364AD_pm() { union { void (*entry)(); PM_D000364AD member; } call; call.entry=j_000364ad; return call.member; }
+static __forceinline PM_D000364AD D000364AD_pm() { union { void (*entry)(); PM_D000364AD member; } call; call.entry=__identifier("?placeAt001AD080@Rva001AD080TerrainLogic@@QAEXPBVThingTemplate@@PBUCoord3D@@PBVMatrix3D@@M@Z"); return call.member; }
 #define D000364AD(self, a0, a1, a2, a3) ((((Receiver00394260*)(self))->*D000364AD_pm())(a0, a1, a2, a3))
 extern void j_000050c9();
 typedef void (Receiver00394260::*PM_D000050C9)(void*, Coord00394260*, Matrix00394260*, float);
 static __forceinline PM_D000050C9 D000050C9_pm() { union { void (*entry)(); PM_D000050C9 member; } call; call.entry=j_000050c9; return call.member; }
 #define D000050C9(self, a0, a1, a2, a3) ((((Receiver00394260*)(self))->*D000050C9_pm())(a0, a1, a2, a3))
-extern void j_0001fd39();
+extern "C" void __identifier("?rva0038F7B0@GameLogic@@QAEXPAUObjectMapVector@@PBW4KindOfType@@1_N@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D0001FD39)(ObjectMapVector00394260*, int*, bool, bool);
-static __forceinline PM_D0001FD39 D0001FD39_pm() { union { void (*entry)(); PM_D0001FD39 member; } call; call.entry=j_0001fd39; return call.member; }
+static __forceinline PM_D0001FD39 D0001FD39_pm() { union { void (*entry)(); PM_D0001FD39 member; } call; call.entry=__identifier("?rva0038F7B0@GameLogic@@QAEXPAUObjectMapVector@@PBW4KindOfType@@1_N@Z"); return call.member; }
 #define D0001FD39(self, a0, a1, a2, a3) ((((Receiver00394260*)(self))->*D0001FD39_pm())(a0, a1, a2, a3))
-extern void j_00028560();
+extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")() throw(...);
 typedef void* (Receiver00394260::*PM_D00028560)(const AsciiString&);
-static __forceinline PM_D00028560 D00028560_pm() { union { void (*entry)(); PM_D00028560 member; } call; call.entry=j_00028560; return call.member; }
+static __forceinline PM_D00028560 D00028560_pm() { union { void (*entry)(); PM_D00028560 member; } call; call.entry=__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z"); return call.member; }
 #define D00028560(self, a0) ((((Receiver00394260*)(self))->*D00028560_pm())(a0))
-extern void j_00017a12();
+extern "C" void __identifier("?rva00144DC0@ThingTemplate@@QAEXAAVAssetList@@PAX@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D00017A12)(AssetList00394260*, bool*);
-static __forceinline PM_D00017A12 D00017A12_pm() { union { void (*entry)(); PM_D00017A12 member; } call; call.entry=j_00017a12; return call.member; }
+static __forceinline PM_D00017A12 D00017A12_pm() { union { void (*entry)(); PM_D00017A12 member; } call; call.entry=__identifier("?rva00144DC0@ThingTemplate@@QAEXAAVAssetList@@PAX@Z"); return call.member; }
 #define D00017A12(self, a0, a1) ((((Receiver00394260*)(self))->*D00017A12_pm())(a0, a1))
-extern void j_0004494a();
+extern "C" void __identifier("?newObject@ThingFactory@@QAEPAVObject@@PBVThingTemplate@@PAVTeam@@ABV?$BitFlags@$0FG@@@I@Z")() throw(...);
 typedef void* (Receiver00394260::*PM_D0004494A)(void*, void*, const Flags00394260&, unsigned);
-static __forceinline PM_D0004494A D0004494A_pm() { union { void (*entry)(); PM_D0004494A member; } call; call.entry=j_0004494a; return call.member; }
+static __forceinline PM_D0004494A D0004494A_pm() { union { void (*entry)(); PM_D0004494A member; } call; call.entry=__identifier("?newObject@ThingFactory@@QAEPAVObject@@PBVThingTemplate@@PAVTeam@@ABV?$BitFlags@$0FG@@@I@Z"); return call.member; }
 #define D0004494A(self, a0, a1, a2, a3) ((((Receiver00394260*)(self))->*D0004494A_pm())(a0, a1, a2, a3))
-extern void j_00005a7e();
+extern "C" void __identifier("?setID@Drawable@@QAEXW4DrawableID@@@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D00005A7E)(unsigned);
-static __forceinline PM_D00005A7E D00005A7E_pm() { union { void (*entry)(); PM_D00005A7E member; } call; call.entry=j_00005a7e; return call.member; }
+static __forceinline PM_D00005A7E D00005A7E_pm() { union { void (*entry)(); PM_D00005A7E member; } call; call.entry=__identifier("?setID@Drawable@@QAEXW4DrawableID@@@Z"); return call.member; }
 #define D00005A7E(self, a0) ((((Receiver00394260*)(self))->*D00005A7E_pm())(a0))
-extern void j_000017a8();
+extern "C" void __identifier("?onLevelStart@Object@@QAEXPAVDict@@@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D000017A8)(void*);
-static __forceinline PM_D000017A8 D000017A8_pm() { union { void (*entry)(); PM_D000017A8 member; } call; call.entry=j_000017a8; return call.member; }
+static __forceinline PM_D000017A8 D000017A8_pm() { union { void (*entry)(); PM_D000017A8 member; } call; call.entry=__identifier("?onLevelStart@Object@@QAEXPAVDict@@@Z"); return call.member; }
 #define D000017A8(self, a0) ((((Receiver00394260*)(self))->*D000017A8_pm())(a0))
-extern void j_0002cd8b();
+extern "C" void __identifier("?findPlayerTemplate@PlayerTemplateStore@@QBEPBVPlayerTemplate@@W4NameKeyType@@@Z")() throw(...);
 typedef void* (Receiver00394260::*PM_D0002CD8B)(int);
-static __forceinline PM_D0002CD8B D0002CD8B_pm() { union { void (*entry)(); PM_D0002CD8B member; } call; call.entry=j_0002cd8b; return call.member; }
+static __forceinline PM_D0002CD8B D0002CD8B_pm() { union { void (*entry)(); PM_D0002CD8B member; } call; call.entry=__identifier("?findPlayerTemplate@PlayerTemplateStore@@QBEPBVPlayerTemplate@@W4NameKeyType@@@Z"); return call.member; }
 #define D0002CD8B(self, a0) ((((Receiver00394260*)(self))->*D0002CD8B_pm())(a0))
-extern void j_00037bd2();
+extern "C" void __identifier("?getNthPlayerTemplate@PlayerTemplateStore@@QBEPBVPlayerTemplate@@H@Z")() throw(...);
 typedef void* (Receiver00394260::*PM_D00037BD2)(int);
-static __forceinline PM_D00037BD2 D00037BD2_pm() { union { void (*entry)(); PM_D00037BD2 member; } call; call.entry=j_00037bd2; return call.member; }
+static __forceinline PM_D00037BD2 D00037BD2_pm() { union { void (*entry)(); PM_D00037BD2 member; } call; call.entry=__identifier("?getNthPlayerTemplate@PlayerTemplateStore@@QBEPBVPlayerTemplate@@H@Z"); return call.member; }
 #define D00037BD2(self, a0) ((((Receiver00394260*)(self))->*D00037BD2_pm())(a0))
-extern void j_00002914();
+extern "C" void __identifier("?rva004A2CB0@ControlBar@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00002914)();
-static __forceinline PM_D00002914 D00002914_pm() { union { void (*entry)(); PM_D00002914 member; } call; call.entry=j_00002914; return call.member; }
+static __forceinline PM_D00002914 D00002914_pm() { union { void (*entry)(); PM_D00002914 member; } call; call.entry=__identifier("?rva004A2CB0@ControlBar@@QAEXXZ"); return call.member; }
 #define D00002914(self) ((((Receiver00394260*)(self))->*D00002914_pm())())
-extern void j_00038497();
+extern "C" void __identifier("?hideCommunicator@ControlBar@@QAEX_N@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D00038497)(bool);
-static __forceinline PM_D00038497 D00038497_pm() { union { void (*entry)(); PM_D00038497 member; } call; call.entry=j_00038497; return call.member; }
+static __forceinline PM_D00038497 D00038497_pm() { union { void (*entry)(); PM_D00038497 member; } call; call.entry=__identifier("?hideCommunicator@ControlBar@@QAEX_N@Z"); return call.member; }
 #define D00038497(self, a0) ((((Receiver00394260*)(self))->*D00038497_pm())(a0))
-extern void j_00002a22();
+extern "C" void __identifier("?initControls@RecorderClass@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00002A22)();
-static __forceinline PM_D00002A22 D00002A22_pm() { union { void (*entry)(); PM_D00002A22 member; } call; call.entry=j_00002a22; return call.member; }
+static __forceinline PM_D00002A22 D00002A22_pm() { union { void (*entry)(); PM_D00002A22 member; } call; call.entry=__identifier("?initControls@RecorderClass@@QAEXXZ"); return call.member; }
 #define D00002A22(self) ((((Receiver00394260*)(self))->*D00002A22_pm())())
 class NameKeyGenerator { public: AsciiString keyToName(NameKeyType); };
 #define D0003EC7A(self,key) (((NameKeyGenerator*)(self))->keyToName((NameKeyType)(key)))
-extern void j_00009304();
+extern "C" void __identifier("?key@StaticNameKey@@QBE?AW4NameKeyType@@XZ")() throw(...);
 typedef int (Receiver00394260::*PM_D00009304)();
-static __forceinline PM_D00009304 D00009304_pm() { union { void (*entry)(); PM_D00009304 member; } call; call.entry=j_00009304; return call.member; }
+static __forceinline PM_D00009304 D00009304_pm() { union { void (*entry)(); PM_D00009304 member; } call; call.entry=__identifier("?key@StaticNameKey@@QBE?AW4NameKeyType@@XZ"); return call.member; }
 #define D00009304(self) ((((Receiver00394260*)(self))->*D00009304_pm())())
-extern void j_00033127();
+extern "C" void __identifier("?bfmePopulateGameReport@GameLogic@@QAEXPAVGameInfo@@PAH@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D00033127)(GameInfo*, int*);
-static __forceinline PM_D00033127 D00033127_pm() { union { void (*entry)(); PM_D00033127 member; } call; call.entry=j_00033127; return call.member; }
+static __forceinline PM_D00033127 D00033127_pm() { union { void (*entry)(); PM_D00033127 member; } call; call.entry=__identifier("?bfmePopulateGameReport@GameLogic@@QAEXPAVGameInfo@@PAH@Z"); return call.member; }
 #define D00033127(self, a0, a1) ((((Receiver00394260*)(self))->*D00033127_pm())(a0, a1))
-extern void j_000279cb();
+extern "C" void __identifier("?isHuman@GameSlot@@QBE_NXZ")() throw(...);
 typedef bool (Receiver00394260::*PM_D000279CB)();
-static __forceinline PM_D000279CB D000279CB_pm() { union { void (*entry)(); PM_D000279CB member; } call; call.entry=j_000279cb; return call.member; }
+static __forceinline PM_D000279CB D000279CB_pm() { union { void (*entry)(); PM_D000279CB member; } call; call.entry=__identifier("?isHuman@GameSlot@@QBE_NXZ"); return call.member; }
 #define D000279CB(self) ((((Receiver00394260*)(self))->*D000279CB_pm())())
-extern void j_000380fa();
+extern "C" void __identifier("?addSkillPoints@Player@@QAE_NM_N@Z")() throw(...);
 typedef bool (Receiver00394260::*PM_D000380FA)(float, bool);
-static __forceinline PM_D000380FA D000380FA_pm() { union { void (*entry)(); PM_D000380FA member; } call; call.entry=j_000380fa; return call.member; }
+static __forceinline PM_D000380FA D000380FA_pm() { union { void (*entry)(); PM_D000380FA member; } call; call.entry=__identifier("?addSkillPoints@Player@@QAE_NM_N@Z"); return call.member; }
 #define D000380FA(self, a0, a1) ((((Receiver00394260*)(self))->*D000380FA_pm())(a0, a1))
-extern void j_000259cd();
+extern "C" void __identifier("?set@Rva000C9870DwordSlot@@QAEXH@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D000259CD)(int);
-static __forceinline PM_D000259CD D000259CD_pm() { union { void (*entry)(); PM_D000259CD member; } call; call.entry=j_000259cd; return call.member; }
+static __forceinline PM_D000259CD D000259CD_pm() { union { void (*entry)(); PM_D000259CD member; } call; call.entry=__identifier("?set@Rva000C9870DwordSlot@@QAEXH@Z"); return call.member; }
 #define D000259CD(self, a0) ((((Receiver00394260*)(self))->*D000259CD_pm())(a0))
-extern void j_0004aabb();
+extern "C" void __identifier("?rva0033CA50@Rva0033CA50Owner@@QAEXPAX0@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D0004AABB)(void*, void*);
-static __forceinline PM_D0004AABB D0004AABB_pm() { union { void (*entry)(); PM_D0004AABB member; } call; call.entry=j_0004aabb; return call.member; }
+static __forceinline PM_D0004AABB D0004AABB_pm() { union { void (*entry)(); PM_D0004AABB member; } call; call.entry=__identifier("?rva0033CA50@Rva0033CA50Owner@@QAEXPAX0@Z"); return call.member; }
 #define D0004AABB(self, a0, a1) ((((Receiver00394260*)(self))->*D0004AABB_pm())(a0, a1))
-extern void j_00008deb();
+extern "C" void __identifier("?checkTimeouts@Rva00383690Owner@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00008DEB)();
-static __forceinline PM_D00008DEB D00008DEB_pm() { union { void (*entry)(); PM_D00008DEB member; } call; call.entry=j_00008deb; return call.member; }
+static __forceinline PM_D00008DEB D00008DEB_pm() { union { void (*entry)(); PM_D00008DEB member; } call; call.entry=__identifier("?checkTimeouts@Rva00383690Owner@@QAEXXZ"); return call.member; }
 #define D00008DEB(self) ((((Receiver00394260*)(self))->*D00008DEB_pm())())
-extern void j_000339a6();
+extern "C" void __identifier("?push@Shell@@QAEXVAsciiString@@_N@Z")() throw(...);
 typedef void (Receiver00394260::*Member000339A6)(AsciiString, bool);
-static __forceinline Member000339A6 member000339A6() { union { void(*entry)();Member000339A6 member; } c; c.entry=j_000339a6;return c.member; }
+static __forceinline Member000339A6 member000339A6() { union { void(*entry)();Member000339A6 member; } c; c.entry=__identifier("?push@Shell@@QAEXVAsciiString@@_N@Z");return c.member; }
 #define D000339A6(self ,a0, a1) ((((Receiver00394260*)(self))->*member000339A6())(a0, a1))
-extern void j_0004a336();
+extern "C" void __identifier("?top@Shell@@QAEPAVWindowLayout@@XZ")() throw(...);
 typedef void* (Receiver00394260::*PM_D0004A336)();
-static __forceinline PM_D0004A336 D0004A336_pm() { union { void (*entry)(); PM_D0004A336 member; } call; call.entry=j_0004a336; return call.member; }
+static __forceinline PM_D0004A336 D0004A336_pm() { union { void (*entry)(); PM_D0004A336 member; } call; call.entry=__identifier("?top@Shell@@QAEPAVWindowLayout@@XZ"); return call.member; }
 #define D0004A336(self) ((((Receiver00394260*)(self))->*D0004A336_pm())())
-extern void j_0003d406();
+extern "C" void __identifier("??0StatsCollector@@QAE@XZ")() throw(...);
 typedef void (Receiver00394260::*PM_D0003D406)();
-static __forceinline PM_D0003D406 D0003D406_pm() { union { void (*entry)(); PM_D0003D406 member; } call; call.entry=j_0003d406; return call.member; }
+static __forceinline PM_D0003D406 D0003D406_pm() { union { void (*entry)(); PM_D0003D406 member; } call; call.entry=__identifier("??0StatsCollector@@QAE@XZ"); return call.member; }
 #define D0003D406(self) ((((Receiver00394260*)(self))->*D0003D406_pm())())
-extern void j_00019f38();
+extern "C" void __identifier("?reset@StatsCollector@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00019F38)();
-static __forceinline PM_D00019F38 D00019F38_pm() { union { void (*entry)(); PM_D00019F38 member; } call; call.entry=j_00019f38; return call.member; }
+static __forceinline PM_D00019F38 D00019F38_pm() { union { void (*entry)(); PM_D00019F38 member; } call; call.entry=__identifier("?reset@StatsCollector@@QAEXXZ"); return call.member; }
 #define D00019F38(self) ((((Receiver00394260*)(self))->*D00019F38_pm())())
-extern void j_000466e1();
+extern "C" void __identifier("?setLocalPlayer@PlayerList@@QAEXPAVPlayer@@@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D000466E1)(void*);
-static __forceinline PM_D000466E1 D000466E1_pm() { union { void (*entry)(); PM_D000466E1 member; } call; call.entry=j_000466e1; return call.member; }
+static __forceinline PM_D000466E1 D000466E1_pm() { union { void (*entry)(); PM_D000466E1 member; } call; call.entry=__identifier("?setLocalPlayer@PlayerList@@QAEXPAVPlayer@@@Z"); return call.member; }
 #define D000466E1(self, a0) ((((Receiver00394260*)(self))->*D000466E1_pm())(a0))
-extern void j_00019b64();
+extern "C" void __identifier("?setControlBarSchemeByPlayer@ControlBar@@QAEXPAVPlayer@@@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D00019B64)(void*);
-static __forceinline PM_D00019B64 D00019B64_pm() { union { void (*entry)(); PM_D00019B64 member; } call; call.entry=j_00019b64; return call.member; }
+static __forceinline PM_D00019B64 D00019B64_pm() { union { void (*entry)(); PM_D00019B64 member; } call; call.entry=__identifier("?setControlBarSchemeByPlayer@ControlBar@@QAEXPAVPlayer@@@Z"); return call.member; }
 #define D00019B64(self, a0) ((((Receiver00394260*)(self))->*D00019B64_pm())(a0))
-extern void j_00044f30();
+extern "C" void __identifier("?getNthPlayer@PlayerList@@QAEPAVPlayer@@H@Z")() throw(...);
 typedef void* (Receiver00394260::*PM_D00044F30)(int);
-static __forceinline PM_D00044F30 D00044F30_pm() { union { void (*entry)(); PM_D00044F30 member; } call; call.entry=j_00044f30; return call.member; }
+static __forceinline PM_D00044F30 D00044F30_pm() { union { void (*entry)(); PM_D00044F30 member; } call; call.entry=__identifier("?getNthPlayer@PlayerList@@QAEPAVPlayer@@H@Z"); return call.member; }
 #define D00044F30(self, a0) ((((Receiver00394260*)(self))->*D00044F30_pm())(a0))
-extern void j_00014b14();
+extern "C" void __identifier("?start@TimingLog003851E0@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00014B14)();
-static __forceinline PM_D00014B14 D00014B14_pm() { union { void (*entry)(); PM_D00014B14 member; } call; call.entry=j_00014b14; return call.member; }
+static __forceinline PM_D00014B14 D00014B14_pm() { union { void (*entry)(); PM_D00014B14 member; } call; call.entry=__identifier("?start@TimingLog003851E0@@QAEXXZ"); return call.member; }
 #define D00014B14(self) ((((Receiver00394260*)(self))->*D00014B14_pm())())
-extern void j_0004a7a5();
+extern "C" void __identifier("?isMultiplayer@RecorderClass@@QAE_NXZ")() throw(...);
 typedef bool (Receiver00394260::*PM_D0004A7A5)();
-static __forceinline PM_D0004A7A5 D0004A7A5_pm() { union { void (*entry)(); PM_D0004A7A5 member; } call; call.entry=j_0004a7a5; return call.member; }
+static __forceinline PM_D0004A7A5 D0004A7A5_pm() { union { void (*entry)(); PM_D0004A7A5 member; } call; call.entry=__identifier("?isMultiplayer@RecorderClass@@QAE_NXZ"); return call.member; }
 #define D0004A7A5(self) ((((Receiver00394260*)(self))->*D0004A7A5_pm())())
-extern void j_000179bd();
+extern "C" void __identifier("?isPlayerActive@Player@@QBE_NXZ")() throw(...);
 typedef bool (Receiver00394260::*PM_D000179BD)();
-static __forceinline PM_D000179BD D000179BD_pm() { union { void (*entry)(); PM_D000179BD member; } call; call.entry=j_000179bd; return call.member; }
+static __forceinline PM_D000179BD D000179BD_pm() { union { void (*entry)(); PM_D000179BD member; } call; call.entry=__identifier("?isPlayerActive@Player@@QBE_NXZ"); return call.member; }
 #define D000179BD(self) ((((Receiver00394260*)(self))->*D000179BD_pm())())
-extern void j_00031c05();
+extern "C" void __identifier("?initSpecialPowershortcutBar@ControlBar@@QAEXPAVPlayer@@@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D00031C05)(void*);
-static __forceinline PM_D00031C05 D00031C05_pm() { union { void (*entry)(); PM_D00031C05 member; } call; call.entry=j_00031c05; return call.member; }
+static __forceinline PM_D00031C05 D00031C05_pm() { union { void (*entry)(); PM_D00031C05 member; } call; call.entry=__identifier("?initSpecialPowershortcutBar@ControlBar@@QAEXPAVPlayer@@@Z"); return call.member; }
 #define D00031C05(self, a0) ((((Receiver00394260*)(self))->*D00031C05_pm())(a0))
-extern void j_00032b14();
+extern "C" void __identifier("?bfmeResetVLQ@BfmeOwnVLQ@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00032B14)();
-static __forceinline PM_D00032B14 D00032B14_pm() { union { void (*entry)(); PM_D00032B14 member; } call; call.entry=j_00032b14; return call.member; }
+static __forceinline PM_D00032B14 D00032B14_pm() { union { void (*entry)(); PM_D00032B14 member; } call; call.entry=__identifier("?bfmeResetVLQ@BfmeOwnVLQ@@QAEXXZ"); return call.member; }
 #define D00032B14(self) ((((Receiver00394260*)(self))->*D00032B14_pm())())
-extern void j_00045c28();
+extern "C" void __identifier("?setGroup@GameWindowTransitionsHandler@@QAEXVAsciiString@@_N@Z")() throw(...);
 typedef void (Receiver00394260::*Member00045C28)(AsciiString, bool);
-static __forceinline Member00045C28 member00045C28() { union { void(*entry)();Member00045C28 member; } c; c.entry=j_00045c28;return c.member; }
+static __forceinline Member00045C28 member00045C28() { union { void(*entry)();Member00045C28 member; } c; c.entry=__identifier("?setGroup@GameWindowTransitionsHandler@@QAEXVAsciiString@@_N@Z");return c.member; }
 #define D00045C28(self ,a0, a1) ((((Receiver00394260*)(self))->*member00045C28())(a0, a1))
-extern void j_000323e9();
+extern "C" void __identifier("?bfmeTickESH@BfmeHostESH@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D000323E9)();
-static __forceinline PM_D000323E9 D000323E9_pm() { union { void (*entry)(); PM_D000323E9 member; } call; call.entry=j_000323e9; return call.member; }
+static __forceinline PM_D000323E9 D000323E9_pm() { union { void (*entry)(); PM_D000323E9 member; } call; call.entry=__identifier("?bfmeTickESH@BfmeHostESH@@QAEXXZ"); return call.member; }
 #define D000323E9(self) ((((Receiver00394260*)(self))->*D000323E9_pm())())
-extern void j_00041ff1();
+extern "C" void __identifier("?isCampaignVictorious@BfmeLivingWorldManager@@QAE_NXZ")() throw(...);
 typedef bool (Receiver00394260::*PM_D00041FF1)();
-static __forceinline PM_D00041FF1 D00041FF1_pm() { union { void (*entry)(); PM_D00041FF1 member; } call; call.entry=j_00041ff1; return call.member; }
+static __forceinline PM_D00041FF1 D00041FF1_pm() { union { void (*entry)(); PM_D00041FF1 member; } call; call.entry=__identifier("?isCampaignVictorious@BfmeLivingWorldManager@@QAE_NXZ"); return call.member; }
 #define D00041FF1(self) ((((Receiver00394260*)(self))->*D00041FF1_pm())())
-extern void j_00002e64();
+extern "C" void __identifier("?startNewGame@Rva00367810Entries@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00002E64)();
-static __forceinline PM_D00002E64 D00002E64_pm() { union { void (*entry)(); PM_D00002E64 member; } call; call.entry=j_00002e64; return call.member; }
+static __forceinline PM_D00002E64 D00002E64_pm() { union { void (*entry)(); PM_D00002E64 member; } call; call.entry=__identifier("?startNewGame@Rva00367810Entries@@QAEXXZ"); return call.member; }
 #define D00002E64(self) ((((Receiver00394260*)(self))->*D00002E64_pm())())
-extern void j_0000324c();
+extern "C" void __identifier("?bfmeClearXY@BfmeHostXY@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D0000324C)();
-static __forceinline PM_D0000324C D0000324C_pm() { union { void (*entry)(); PM_D0000324C member; } call; call.entry=j_0000324c; return call.member; }
+static __forceinline PM_D0000324C D0000324C_pm() { union { void (*entry)(); PM_D0000324C member; } call; call.entry=__identifier("?bfmeClearXY@BfmeHostXY@@QAEXXZ"); return call.member; }
 #define D0000324C(self) ((((Receiver00394260*)(self))->*D0000324C_pm())())
-extern void j_00003486();
+extern "C" void __identifier("?closeWindows@GameLogic@@QAEXXZ")() throw(...);
 typedef void (Receiver00394260::*PM_D00003486)();
-static __forceinline PM_D00003486 D00003486_pm() { union { void (*entry)(); PM_D00003486 member; } call; call.entry=j_00003486; return call.member; }
+static __forceinline PM_D00003486 D00003486_pm() { union { void (*entry)(); PM_D00003486 member; } call; call.entry=__identifier("?closeWindows@GameLogic@@QAEXXZ"); return call.member; }
 #define D00003486(self) ((((Receiver00394260*)(self))->*D00003486_pm())())
-extern void j_00021bc5();
+extern "C" void __identifier("?isColorTaken@GameInfo@@QBE_NHH@Z")() throw(...);
 typedef bool (Receiver00394260::*PM_D00021BC5)(int, int);
-static __forceinline PM_D00021BC5 D00021BC5_pm() { union { void (*entry)(); PM_D00021BC5 member; } call; call.entry=j_00021bc5; return call.member; }
+static __forceinline PM_D00021BC5 D00021BC5_pm() { union { void (*entry)(); PM_D00021BC5 member; } call; call.entry=__identifier("?isColorTaken@GameInfo@@QBE_NHH@Z"); return call.member; }
 #define D00021BC5(self, a0, a1) ((((Receiver00394260*)(self))->*D00021BC5_pm())(a0, a1))
 
 extern void Rva009EBBE0(int); extern void Rva009EBC00(int);
@@ -1267,10 +1267,10 @@ struct Wide00394260 {
  ~Wide00394260() { union { void(*entry)();void(Receiver00394260::*member)(); } c; c.entry=b_008881d0; (((Receiver00394260*)this)->*c.member)(); }
  const unsigned short *str() const { return p?(const unsigned short*)((char*)p+8):(const unsigned short*)L""; }
 };
-extern void j_0002c7b4(); extern void j_00025c98();
+extern "C" void __identifier("?getGameName@GameSpyStagingRoom@@QBE?AVUnicodeString@@XZ")() throw(...); extern void j_00025c98();
 typedef Wide00394260(Receiver00394260::*WideMember00394260)();
 static __forceinline WideMember00394260 wideMember00394260() {
- union {void(*entry)();WideMember00394260 member;}c;c.entry=j_0002c7b4;return c.member;
+ union {void(*entry)();WideMember00394260 member;}c;c.entry=__identifier("?getGameName@GameSpyStagingRoom@@QBE?AVUnicodeString@@XZ");return c.member;
 }
 #define D0002C7B4(self) ((((Receiver00394260*)(self))->*wideMember00394260())())
 #define D00025C98(s) (((_STL::string(__cdecl*)(const unsigned short*))j_00025c98)(s))

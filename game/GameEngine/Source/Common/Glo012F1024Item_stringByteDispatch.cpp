@@ -2,7 +2,7 @@
 #include "ascii_string.h"
 
 void j_00033910(void);
-void j_0001981c(void);
+extern "C" void __identifier("?Rva003C0220@@YGXPAXH@Z")();
 
 class User003AD440
 {
@@ -53,7 +53,7 @@ public:
             void (*raw)(void);
             void (BfmeGlobal_012f1028::*typed)(const AsciiString &, unsigned char);
         } call;
-        call.raw = &j_0001981c;
+        call.raw = &__identifier("?Rva003C0220@@YGXPAXH@Z");
         (this->*call.typed)(value, flag);
     }
 };

@@ -44,10 +44,10 @@ public:
 
 struct Rva003C0110Element;
 
-// The generated declaration carries the existing thunk's identity.  The
+// The declaration carries the ledger name of the body behind the thunk.  The
 // typed cast is TU-local ABI information recovered from 0x003A4390; it does
 // not create an alternatename or a new ledger pin.
-extern void j_0004958a(void);
+extern "C" void __identifier("?getName@Rva003A4390Owner@@QAE?AVAsciiString@@XZ")();
 struct Rva003C0110NameCopyView
 {
 	StringBase<char> *copyName(StringBase<char> *out);
@@ -94,7 +94,7 @@ Rva003C0110Owner::findByName(StringBase<char> *key)
 				void (*asFunction)(void);
 				Rva003C0110NameCopy asMember;
 			} copy;
-			copy.asFunction = j_0004958a;
+			copy.asFunction = __identifier("?getName@Rva003A4390Owner@@QAE?AVAsciiString@@XZ");
 			StringBase<char> *name =
 				(reinterpret_cast<Rva003C0110NameCopyView *>(
 					owner->m_elements.m_begin[index])->*copy.asMember)(

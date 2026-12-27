@@ -41,13 +41,13 @@ private:
 
 // 0x00028F92 is an incremental-link thunk (row ?j_00028f92@@YAXXZ,
 // game/gen_small/thunks_019.cpp): a tail jump, so the prepare it enters still
-// reads this frame's `this` in ECX. The body behind it is unclaimed, so the
-// call names the thunk.
-extern void j_00028f92(void);
+// reads this frame's `this` in ECX. The call names the matched body
+// behind it.
+extern "C" void __identifier("?updateElements@Rva0060FF60Owner@@QAEXXZ")();
 
 void Rva0060FFC0Owner::resetUiState(void)
 {
-    ((void (__fastcall *)(Rva0060FFC0Owner *))j_00028f92)(this);
+    ((void (__fastcall *)(Rva0060FFC0Owner *))__identifier("?updateElements@Rva0060FF60Owner@@QAEXXZ"))(this);
 
     if (m_optional)
         m_optional->reset();

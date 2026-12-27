@@ -26,7 +26,7 @@ struct BfmeSubPE
 	int *m_bfmeFirst;
 };
 
-extern void j_00025cca(void);
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva005C7770Value@@URva005C7770KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva005C7770Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva005C7770Value@@@1@ABVAsciiString@@@Z")();
 
 struct AudioManagerBfmeFindPECallView
 {
@@ -67,7 +67,7 @@ public:
 			void *asVoid;
 			int *(AudioManagerBfmeFindPECallView::*asMember)(int);
 		} call;
-		call.asVoid = reinterpret_cast<void *>(j_00025cca);
+		call.asVoid = reinterpret_cast<void *>(__identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva005C7770Value@@URva005C7770KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva005C7770Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva005C7770Value@@@1@ABVAsciiString@@@Z"));
 		int *r = (reinterpret_cast<AudioManagerBfmeFindPECallView *>(
 			&m_map)->*call.asMember)(key);
 		if (r == m_map.m_bfmeFirst)

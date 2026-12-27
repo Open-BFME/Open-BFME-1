@@ -29,7 +29,7 @@ enum Relationship { ENEMIES = 0, NEUTRAL = 1, ALLIES = 2 };
 
 #include "../../../Include/Common/Enums/CrushSquishTestType.h"
 extern Int g_Va012B49FC[];
-extern void j_0001a36b();
+extern "C" void __identifier("?m@Gen_0026f940@@QAEHXZ")();
 
 class Rva003E6EE0Call {};
 template<class P> __forceinline P rva003E6EE0Pmf(void (*f)())
@@ -593,7 +593,7 @@ __declspec(noinline) inline Bool Pathfinder::bfmeStepE0930(Object *object, ICoor
 	return true;
 }
 
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")();
 
 // Retail compiled bfmeStepE05B0 without the lookup body, so this call goes
 // through the ILT thunk of findObjectByID.
@@ -605,7 +605,7 @@ static __forceinline Object *findObjectViaThunk(GameLogic *logic, Int id)
 		void (*asRaw)();
 		Function asMember;
 	} cast;
-	cast.asRaw = j_0001f253;
+	cast.asRaw = __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
 	return (logic->*cast.asMember)(id);
 }
 
@@ -757,7 +757,7 @@ Int Pathfinder::examineNeighboringCellsRva003E6EE0(PathfindCell *parentCell, Pat
 	info.centerInCell = centerInCell;
 	info.radius = radius;
 	info.options = 12;
-	info.ignoreID = obj->getAI() ? RVA003E6EE0_CALL(Rva0026F940, obj->getAI(), j_0001a36b)() : 0;
+	info.ignoreID = obj->getAI() ? RVA003E6EE0_CALL(Rva0026F940, obj->getAI(), __identifier("?m@Gen_0026f940@@QAEHXZ"))() : 0;
 	info.considerTransient = true;
 	{
 		const Int priority = obj->getTemplate()->m_layerPriority;

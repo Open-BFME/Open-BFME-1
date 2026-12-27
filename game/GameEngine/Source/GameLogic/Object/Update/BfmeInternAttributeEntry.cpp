@@ -65,10 +65,10 @@ extern Rva00EF1000Storage Rva00EF1000Global;
 
 // Retail comparison returns one unsigned byte in AL (ECX/RET4);
 // construction is cdecl/RET0, and overflow is ECX/RET20.
-extern "C" void __cdecl __identifier("?j_000063f7@@YAXXZ")();
+extern "C" void __identifier("??8Gen_t_0039e9d0_p128pod@@QBEEABU0@@Z")();
 extern "C" void __cdecl __identifier("?j_00008049@@YAXXZ")(
 	FlightDeckBehavior::RunwayInfo *, const FlightDeckBehavior::RunwayInfo &);
-extern "C" void __cdecl __identifier("?j_00025c89@@YAXXZ")();
+extern "C" void __identifier("?_M_insert_overflow@?$vector@URunwayInfo@FlightDeckBehavior@@V?$allocator@URunwayInfo@FlightDeckBehavior@@@_STL@@@_STL@@IAEXPAURunwayInfo@FlightDeckBehavior@@ABU34@ABU__false_type@2@I_N@Z")();
 
 // ?bfmeInternAttributeEntry@@YAIPAVGen00043699@@@Z
 UnsignedInt bfmeInternAttributeEntry(Gen00043699 *entry)
@@ -85,7 +85,7 @@ UnsignedInt bfmeInternAttributeEntry(Gen00043699 *entry)
 			void (__cdecl *symbol)();
 			unsigned char (Gen_t_0039e9d0_p128pod::*member)(const Gen_t_0039e9d0_p128pod &) const;
 		} equal;
-		equal.symbol = &__identifier("?j_000063f7@@YAXXZ");
+		equal.symbol = &__identifier("??8Gen_t_0039e9d0_p128pod@@QBEEABU0@@Z");
 		if ((((Gen_t_0039e9d0_p128pod *)cursor)->*equal.member)(
 			*(Gen_t_0039e9d0_p128pod *)entry))
 		{
@@ -112,7 +112,7 @@ UnsignedInt bfmeInternAttributeEntry(Gen00043699 *entry)
 				FlightDeckBehavior::RunwayInfo *, const FlightDeckBehavior::RunwayInfo &,
 				const _STL::__false_type &, UnsignedInt, bool);
 		} grow;
-		grow.symbol = &__identifier("?j_00025c89@@YAXXZ");
+		grow.symbol = &__identifier("?_M_insert_overflow@?$vector@URunwayInfo@FlightDeckBehavior@@V?$allocator@URunwayInfo@FlightDeckBehavior@@@_STL@@@_STL@@IAEXPAURunwayInfo@FlightDeckBehavior@@ABU34@ABU__false_type@2@I_N@Z");
 		(TheBfmeAttributePool.*grow.member)(
 				(FlightDeckBehavior::RunwayInfo *)TheBfmeAttributePool.m_finish,
 				*(FlightDeckBehavior::RunwayInfo *)entry, tag, 1, true);

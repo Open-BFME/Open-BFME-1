@@ -3,10 +3,10 @@
 extern void *g_rva012F1094;
 
 // Retail reaches PathfindCellInfo::releaseToPool through the five-byte ILT
-// thunk at RVA 0x000203D8 (`?j_000203d8@@YAXXZ`, body 0x007F6E10), which is the
-// only definition of that address in the ledger. Naming the thunk keeps the
-// reference resolvable at link time and reproduces retail's call rel32.
-extern void j_000203d8();
+// thunk at RVA 0x000203D8 (`?j_000203d8@@YAXXZ`, body 0x007F6E10), which the
+// ledger names as below. Naming that body keeps the reference resolvable at
+// link time and reproduces retail's call rel32.
+extern "C" void __identifier("?releaseInto@MixFileInfoBuffer@@QAEXPAX@Z")();
 
 class PathfindCellInfo
 {
@@ -22,7 +22,7 @@ static __forceinline void bfmeReleaseToPool(PathfindCellInfo *info, void *pool)
 		void (PathfindCellInfo::*member)(void *);
 	} call;
 
-	call.raw = j_000203d8;
+	call.raw = __identifier("?releaseInto@MixFileInfoBuffer@@QAEXPAX@Z");
 	(info->*call.member)(pool);
 }
 

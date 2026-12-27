@@ -30,7 +30,7 @@ public:
 };
 
 // Retail routes this call through the ILT thunk at 0x000022bb.
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")();
 
 class Rva00417060Query
 {
@@ -108,7 +108,7 @@ void *Rva00417060::rva00417060() const
 	if (parent->m_nextOverride != 0)
 	{
 		typedef const void *(Overridable::*FinalOverride)() const;
-		union { void (*fn)(); FinalOverride call; } final = { j_000022bb };
+		union { void (*fn)(); FinalOverride call; } final = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 		parent = (Rva00417060Parent *)((parent->m_nextOverride->*final.call)());
 	}
 

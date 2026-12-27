@@ -59,7 +59,7 @@ __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 }
 extern void j_0003429d();
-extern void j_000071b7();
+extern "C" void __identifier("?resize@?$hashtable@URva006A49B0Value@@IU?$hash@I@_STL@@URva006A49B0ExtractKey@@U?$equal_to@I@3@V?$allocator@URva006A49B0Value@@@3@@_STL@@QAEXI@Z")();
 extern void j_0000b60e();
 int GetGameClientRandomValue(int,int,char*,int);
 class Rva006A8210Owner { public: void dispatch(int,int); };
@@ -83,7 +83,7 @@ struct Table006AE2C0 { char data[0x10]; unsigned count;
     void resize(unsigned n) {
         typedef void (Table006AE2C0::*Fn)(unsigned);
         union { void (__cdecl *raw)(); Fn member; } call;
-        call.raw=j_000071b7; (this->*call.member)(n);
+        call.raw=__identifier("?resize@?$hashtable@URva006A49B0Value@@IU?$hash@I@_STL@@URva006A49B0ExtractKey@@U?$equal_to@I@3@V?$allocator@URva006A49B0Value@@@3@@_STL@@QAEXI@Z"); (this->*call.member)(n);
     }
 };
 class MilesLock006AE2C0 { bool locked; public:

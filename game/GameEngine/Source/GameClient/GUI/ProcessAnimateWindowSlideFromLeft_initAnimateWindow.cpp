@@ -67,7 +67,7 @@ public:
 };
 
 // Retail 0x0003D5B9 is the ILT thunk to AnimateWindow::setAnimData (0x0045CF50).
-extern void j_0003d5b9(void);
+extern "C" void __identifier("?setAnimData@AnimateWindow@@QAEXUICoord2D@@000UCoord2D@@II@Z")();
 
 typedef void (BFMEAnimateWindowLayout::*BFMESetAnimDataThunk)(
 	ICoord2D startPos, ICoord2D endPos, ICoord2D curPos,
@@ -120,6 +120,6 @@ void ProcessAnimateWindowSlideFromLeft::initAnimateWindow(AnimateWindow *animWin
 	vel.x = m_maxVel.x;
 	vel.y = m_maxVel.y;
 
-	BFMESetAnimDataThunkPun thunk; thunk.address = j_0003d5b9; (((BFMEAnimateWindowLayout *)animWin)->*thunk.method)(startPos, endPos, curPos,
+	BFMESetAnimDataThunkPun thunk; thunk.address = __identifier("?setAnimData@AnimateWindow@@QAEXUICoord2D@@000UCoord2D@@II@Z"); (((BFMEAnimateWindowLayout *)animWin)->*thunk.method)(startPos, endPos, curPos,
 		restPos, vel, bfme_timeGetTime() + animWin->getDelay(), 0);
 }

@@ -11,7 +11,7 @@
 #include "../../../Include/Common/ScalarTypes.h"
 
 
-extern void j_00001140();
+extern "C" void __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ")();
 
 #define callMemberFunction(object,ptrToMember) ((object).*(ptrToMember))
 
@@ -142,7 +142,7 @@ public:
 		// The retail pfn slot is the ILT thunk 0x1140, reached through the
 		// generic PMF dispatch; the member name itself is not a real symbol.
 		typedef Object *(BfmeObjectDlinkBase::*GetNextFunc)() const;
-		union { void (*fn)(); GetNextFunc call; } u = { j_00001140 };
+		union { void (*fn)(); GetNextFunc call; } u = { __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ") };
 		return DLINK_ITERATOR<Object>(m_head, u.call);
 	}
 };

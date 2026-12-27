@@ -108,7 +108,7 @@ public:
 	bool m_useAlternateRow;
 };
 
-extern void j_0003b9fd(void);
+extern "C" void __identifier("?bfmeGetRow@Gen_001C1D60@@QBE?AVBfmeVec3EP@@XZ")();
 
 typedef void (Gen_001C1D60::*BfmeGetRowThunk)(Coord3D *);
 
@@ -251,7 +251,7 @@ void BFMERopeDrawableGetPositionShim::bfmeRebuild(int force)
 		BfmeGetRowThunk memberFunction;
 	};
 	BfmeThunkCast thunk;
-	thunk.freeFunction = &j_0003b9fd;
+	thunk.freeFunction = &__identifier("?bfmeGetRow@Gen_001C1D60@@QBE?AVBfmeVec3EP@@XZ");
 	(object->*thunk.memberFunction)(&m_tangent0);
 
 finish:

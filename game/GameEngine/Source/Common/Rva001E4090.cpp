@@ -24,7 +24,7 @@ public:
 	virtual Rva001E4090 *slot11();
 };
 
-extern void j_0000baeb(void);
+extern "C" void __identifier("?testOne@Rva002DF100@@QAEEPAX@Z")();
 
 struct Rva001E4090WorkerCallView
 {
@@ -74,7 +74,7 @@ bool Rva001E4090::allows(void *first, void *second)
 			void *asVoid;
 			unsigned char (Rva001E4090WorkerCallView::*asMember)(void *);
 		} call;
-		call.asVoid = reinterpret_cast<void *>(j_0000baeb);
+		call.asVoid = reinterpret_cast<void *>(__identifier("?testOne@Rva002DF100@@QAEEPAX@Z"));
 		if (!(reinterpret_cast<Rva001E4090WorkerCallView *>(item)->*
 			call.asMember)(second))
 			continue;

@@ -40,8 +40,8 @@ extern LivingWorldLogic *TheLivingWorldLogic;
 // RVA 0x00029CBC), the bodies behind them are not recovered yet. Naming the
 // thunks keeps both references resolvable at link time and reproduces retail's
 // call rel32 encoding.
-extern void j_0001d1c9();
-extern void j_00029cbc();
+extern "C" void __identifier("?_bfme_isInLivingWorldCampaign@GameLogic@@QAE_NXZ")();
+extern "C" void __identifier("?get@Rva003BDCF0@@QAEHXZ")();
 
 static __forceinline bool bfmeIsLivingWorld(GameLogic *logic)
 {
@@ -51,7 +51,7 @@ static __forceinline bool bfmeIsLivingWorld(GameLogic *logic)
 		bool (GameLogic::*member)();
 	} call;
 
-	call.raw = j_0001d1c9;
+	call.raw = __identifier("?_bfme_isInLivingWorldCampaign@GameLogic@@QAE_NXZ");
 	return (logic->*call.member)();
 }
 
@@ -63,7 +63,7 @@ static __forceinline int bfmeGetBountyBonusPercent(CampaignObject *campaign)
 		int (CampaignObject::*member)();
 	} call;
 
-	call.raw = j_00029cbc;
+	call.raw = __identifier("?get@Rva003BDCF0@@QAEHXZ");
 	return (campaign->*call.member)();
 }
 

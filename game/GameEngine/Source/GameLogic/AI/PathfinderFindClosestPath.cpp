@@ -52,12 +52,12 @@ enum PlayerType { PLAYER_HUMAN, PLAYER_COMPUTER };
 
 // Coord3D::Normalize (0x000FE9E0) through its ILT entry; the shared header
 // declares no members.
-extern void j_0001e0ba();
+extern "C" void __identifier("?Normalize@Coord3D@@QAEMXZ")();
 class Rva003F3460Calls {};
 static __forceinline Real normalizeCoord( Coord3D &d )
 {
 	union { void (*raw)(); Real (Rva003F3460Calls::*typed)( void ); } call;
-	call.raw = j_0001e0ba;
+	call.raw = __identifier("?Normalize@Coord3D@@QAEMXZ");
 	return (((Rva003F3460Calls *)&d)->*call.typed)();
 }
 static __forceinline void setCoord( Coord3D &d, const Coord3D *a ) { d.x = a->x; d.y = a->y; d.z = a->z; }

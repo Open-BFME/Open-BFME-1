@@ -164,12 +164,12 @@ UnsignedInt GetGameLogicRandomSeed( void )
 // lands on the packet CRC at 0x00065250 (native_packet_crc.cpp), not WWLib's
 // CRC_Memory at 0x009E19C0. Name that thunk at the call site so the call
 // relocation lands where retail's does.
-void j_0000a984();
+extern "C" void __identifier("?BFMEComputeCRC@@YAIPBEII@Z")();
 
 UnsignedInt GetGameLogicRandomSeedCRC( void )
 {
 	typedef UnsignedInt (__cdecl *PacketCrcFn)(const UnsignedByte *, UnsignedInt, UnsignedInt);
-	return reinterpret_cast<PacketCrcFn>(j_0000a984)(
+	return reinterpret_cast<PacketCrcFn>(__identifier("?BFMEComputeCRC@@YAIPBEII@Z"))(
 		reinterpret_cast<const UnsignedByte *>( theGameLogicSeed ), sizeof( theGameLogicSeed ), 0 );
 }
 

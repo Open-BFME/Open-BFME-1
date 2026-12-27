@@ -251,9 +251,9 @@ public:
 };
 
 // Retail reaches GameLODManager::findStaticLODLevel (0x0007E0F0, matched) only
-// through the 5-byte ILT 0x0002DE02 (?j_0002de02@@YAXXZ, matched); calling the
-// body directly would change the operand, so call the thunk at each site.
-extern void j_0002de02();
+// through the 5-byte ILT 0x0002DE02 (?j_0002de02@@YAXXZ, matched). The gate
+// resolves the body name through that ILT, so each site names the body.
+extern "C" void __identifier("?findStaticLODLevel@GameLODManager@@QAE?AW4StaticGameLODLevel@@XZ")();
 
 class GameLODManager
 {
@@ -267,7 +267,7 @@ protected:
 		{
 			typedef Int (GameLODManager::*LoadCall)();
 			union { void (*raw)(); LoadCall member; } load;
-			load.raw = &j_0002de02;
+			load.raw = &__identifier("?findStaticLODLevel@GameLODManager@@QAE?AW4StaticGameLODLevel@@XZ");
 			(this->*load.member)();
 		}
 		if (!m_memPassed)

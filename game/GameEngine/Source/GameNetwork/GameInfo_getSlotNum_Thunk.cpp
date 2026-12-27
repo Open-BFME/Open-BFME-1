@@ -14,7 +14,7 @@ template <typename T> struct StringInlineData
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-extern void j_0001609f();
+extern "C" void __identifier("?compareNoCase@?$StringBase@G@@QBEHABV1@@Z")();
 
 
 class UnicodeString : private StringBase<unsigned short>
@@ -28,7 +28,7 @@ public:
 	int compareNoCaseLocal( const UnicodeString &other ) const throw()
 	{
 		typedef int (StringBase<unsigned short>::*Fn)( const StringBase<unsigned short> & ) const throw();
-		union { void (*fn)(); Fn call; } u = { j_0001609f };
+		union { void (*fn)(); Fn call; } u = { __identifier("?compareNoCase@?$StringBase@G@@QBEHABV1@@Z") };
 		return (this->*u.call)( other );
 	}
 };

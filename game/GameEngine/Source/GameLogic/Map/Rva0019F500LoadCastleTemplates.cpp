@@ -128,7 +128,7 @@ extern "C" int __identifier("??_7BfmeParserBindingVE@@6B@")[];
 // has its body under its thunk name.
 void bfmeChunkParserVE();
 #pragma comment(linker, "/alternatename:?bfmeChunkParserVE@@YAXXZ=?j_0001579e@@YAXXZ")
-void j_0001f384();
+extern "C" void __identifier("?read@BuildListsReader0019F1E0@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")();
 
 class ParserBase0019F500
 {
@@ -220,7 +220,7 @@ void BfmeTableERJ::rva0019F500()
 			continue;
 
 		DataChunkInput input(&file);
-		ParserBinding0019F500 parser(this, callbackAt0019F500((unsigned)j_0001f384), &input, AsciiString("CastleTemplates"));
+		ParserBinding0019F500 parser(this, callbackAt0019F500((unsigned)__identifier("?read@BuildListsReader0019F1E0@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")), &input, AsciiString("CastleTemplates"));
 		if (!input.parse(0))
 			throw ERROR_CORRUPT_FILE_FORMAT;
 		file.close();

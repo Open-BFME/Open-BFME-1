@@ -15,8 +15,8 @@
 // (targets/game/reverse/functions.csv ?j_00014943@@YAXXZ, 5 bytes, tail
 // jmp to 0x003636C0).  Retail calls it thiscall with ECX = this+0x170 and
 // the name in the hidden first stack slot, so the route is a member-pointer
-// union over the defined thunk symbol rather than a TU-local placeholder.
-extern void j_00014943();
+// union over the name of the matched body behind the thunk.
+extern "C" void __identifier("?bfmeGo1032E@@YGPADH@Z")();
 
 class Rva00367E30Sub
 {
@@ -39,7 +39,7 @@ AsciiString Rva00367E30Logic::rva003870f0(const AsciiString &name)
 		void *(Rva00367E30Sub::*member)(void *);
 	} route;
 
-	route.raw = j_00014943;
+	route.raw = __identifier("?bfmeGo1032E@@YGPADH@Z");
 	return *(const AsciiString *)(
 		reinterpret_cast<Rva00367E30Sub *>((char *)this + 0x170)->*route.member)((void *)&name);
 }

@@ -23,7 +23,7 @@ struct BfmeCreate1106
 	void call(void *output, AsciiString name, int flag, int mode);
 };
 
-void j_00022f48(void);
+extern "C" void __identifier("?create@Rva003C7B60Owner@@QAEXPAXVAsciiString@@H_N@Z")();
 
 class BfmeResource1106
 {
@@ -119,7 +119,7 @@ void BfmeK1106::bfmeDrop1106(void)
 					void (*raw)();
 					void (BfmeCreate1106::*member)(void *, AsciiString, int, int);
 				} createCast;
-				createCast.raw = j_00022f48;
+				createCast.raw = __identifier("?create@Rva003C7B60Owner@@QAEXPAXVAsciiString@@H_N@Z");
 				(creator->*createCast.member)(
 					&entry->m_resource,
 					AsciiString(*(const AsciiString *)entry), 0, 1);

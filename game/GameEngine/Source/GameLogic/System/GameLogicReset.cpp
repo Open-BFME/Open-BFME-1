@@ -29,13 +29,13 @@ namespace rts {
 class Object;
 class UpdateModule;
 class BfmeByteStream;
-extern void j_0000b5cd();
+extern "C" void __identifier("??1Gen_003643C0@@UAE@XZ")();
 typedef std::hash_map<AsciiString,BuildableStatus,rts::hash<AsciiString>,rts::equal_to<AsciiString> > CtorBuildableMap;
 typedef std::hash_map<AsciiString,const CommandButton*,rts::hash<AsciiString>,rts::equal_to<AsciiString> > CtorControlMap;
 typedef std::hash_map<int,Object*> CtorObjectMap;
 class Gen_00366B90 {
 public: Gen_00366B90();
- ~Gen_00366B90() {typedef void(Gen_00366B90::*P)();union{void(*raw)();P member;}r={j_0000b5cd};(this->*r.member)();}
+ ~Gen_00366B90() {typedef void(Gen_00366B90::*P)();union{void(*raw)();P member;}r={__identifier("??1Gen_003643C0@@UAE@XZ")};(this->*r.member)();}
 private: unsigned at000[12];
 };
 class PlayerLeaveStatus {
@@ -82,8 +82,8 @@ private:
 // reset identity: GameLogic vtable VA 010EB574 slot 4 -> ILT 0000128F -> 0038F4B0.
 // Complete retail extent is 614 bytes through RET at 0038F715.
 extern void setFPMode();
-extern void j_0002c327(); extern void j_0002775a(); extern void j_00044b16();
-extern void j_00040cf0(); extern void j_00041641(); extern void j_00016f09();
+extern "C" void __identifier("?clear@?$hashtable@U?$pair@$$CBHUGen_t_0038bc90_m4cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_0038bc90_m4cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0038bc90_m4cd@@@_STL@@@2@@_STL@@QAEXXZ")(); extern void j_0002775a(); extern void j_00044b16();
+extern "C" void __identifier("?resize@?$hashtable@URva003898C0Value@@IU?$hash@I@_STL@@URva003898C0ExtractKey@@U?$equal_to@I@3@V?$allocator@URva003898C0Value@@@3@@_STL@@QAEXI@Z")(); extern void j_00041641(); extern void j_00016f09();
 extern void j_0004a133(); extern void j_0000324c();
 struct CallReceiver0038F4B0 {};
 inline void call0_0038F4B0(void* p, void (*f)()) {
@@ -119,10 +119,10 @@ class WeatherSetting; extern OVERRIDE<WeatherSetting> TheWeatherSetting;
 struct TocNode0038F4B0 {TocNode0038F4B0 *next,*prev;unsigned name;unsigned short id;};
 void GameLogic::reset() {
  if(!at1a0) setFPMode(); ++at1a0;
- call0_0038F4B0(&at00c,j_0002c327);
+ call0_0038F4B0(&at00c,__identifier("?clear@?$hashtable@U?$pair@$$CBHUGen_t_0038bc90_m4cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_0038bc90_m4cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0038bc90_m4cd@@@_STL@@@2@@_STL@@QAEXXZ"));
  call0_0038F4B0(&m_controlBarOverrides,j_0002775a);
  call0_0038F4B0(&m_objHash,j_00044b16);
- call1_0038F4B0(&m_objHash,j_00040cf0,8192);
+ call1_0038F4B0(&m_objHash,__identifier("?resize@?$hashtable@URva003898C0Value@@IU?$hash@I@_STL@@URva003898C0ExtractKey@@U?$equal_to@I@3@V?$allocator@URva003898C0Value@@@3@@_STL@@QAEXI@Z"),8192);
  at11c=false;at11d=false;m_inputEnabledMemory=true;m_mouseVisibleMemory=true;at096=true;
  setFPMode();at14c=0;at150=0;at154=0;at158=0;
  call0_0038F4B0(this,j_00041641);

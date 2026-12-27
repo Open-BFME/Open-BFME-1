@@ -136,13 +136,13 @@ void ReleaseWindowLayout(WindowLayout *layout);
 
 // Retail ILT 0x20347 reaches the separate five-byte thunk at 0x49D0A0,
 // which then jumps to hidePurchaseScience. Use that thunk's ledger name.
-extern void j_0049d0a0();
+extern "C" void __identifier("?hidePurchaseScience@ControlBar@@QAEXXZ")();
 
 static __forceinline void hidePurchaseScienceThunk(ControlBar *bar)
 {
 	typedef void (ControlBar::*Function)();
 	union { void (*raw)(); Function member; } call;
-	call.raw = j_0049d0a0;
+	call.raw = __identifier("?hidePurchaseScience@ControlBar@@QAEXXZ");
 	(bar->*call.member)();
 }
 

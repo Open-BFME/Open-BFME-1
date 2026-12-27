@@ -14,9 +14,9 @@ struct Q3SortCompare
 	void *m_state;
 };
 
-void j_00038b13(void);
-void j_00002c93(void);
-void j_00033672(void);
+extern "C" void __identifier("??$game_text_median@UGameTextStringLookUp00437020@@UGameTextStringCompare00437020@@@_STL@@YAABUGameTextStringLookUp00437020@@ABU1@00UGameTextStringCompare00437020@@@Z")();
+extern "C" void __identifier("?GameTextPartition00437120@@YAPAUGameTextStringLookUp@@PAU1@0PAUGameTextAsciiString@@UGameTextStringCompare@@@Z")();
+extern "C" void __identifier("?Rva004384D0PartialSort@@YAXPAUStringLookUp@@000UStringLookUpCompare00437D80@@@Z")();
 
 typedef Q3SortElem8 *(__cdecl *Q3Median)(Q3SortElem8 *, Q3SortElem8 *,
 	Q3SortElem8 *, Q3SortCompare);
@@ -33,14 +33,14 @@ void Gen004388C0(Q3SortElem8 *first, Q3SortElem8 *last,
 	{
 		if (depth == 0)
 		{
-			((Q3PartialSort)j_00033672)(first, last, last,
+			((Q3PartialSort)__identifier("?Rva004384D0PartialSort@@YAXPAUStringLookUp@@000UStringLookUpCompare00437D80@@@Z"))(first, last, last,
 				0, comp);
 			return;
 		}
 
 		--depth;
-		Q3SortElem8 *cut = ((Q3Partition)j_00002c93)(first, last,
-			*(((Q3Median)j_00038b13)(first, first + (last - first) / 2,
+		Q3SortElem8 *cut = ((Q3Partition)__identifier("?GameTextPartition00437120@@YAPAUGameTextStringLookUp@@PAU1@0PAUGameTextAsciiString@@UGameTextStringCompare@@@Z"))(first, last,
+			*(((Q3Median)__identifier("??$game_text_median@UGameTextStringLookUp00437020@@UGameTextStringCompare00437020@@@_STL@@YAABUGameTextStringLookUp00437020@@ABU1@00UGameTextStringCompare00437020@@@Z"))(first, first + (last - first) / 2,
 				last - 1, comp)), comp);
 		Gen004388C0(cut, last, (Q3SortElem8 *)0, depth, comp);
 		last = cut;

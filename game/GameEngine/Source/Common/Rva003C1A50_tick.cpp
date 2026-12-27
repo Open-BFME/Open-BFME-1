@@ -41,7 +41,7 @@ class Gen003C8A50
 
 // Retail reaches 0x003C7130 (ledger Glo012F1028Sub::bfmeConquered) through
 // ILT 0x000461A0; nothing defines a Gen003C8A50::updateConqueredEffects003C7130.
-extern void j_000461a0();
+extern "C" void __identifier("?bfmeConquered@Glo012F1028Sub@@AAEXPAVGlo012F1028Item@@@Z")();
 
 class Gen_003C63A0
 {
@@ -164,7 +164,7 @@ void Rva003C1A50Tick::tick()
 	if (found)
 	{
 		typedef void (Gen003C8A50::*ConqueredFn)(Gen003C8A50Result *found);
-		union { void (*fn)(); ConqueredFn call; } conquered = { j_000461a0 };
+		union { void (*fn)(); ConqueredFn call; } conquered = { __identifier("?bfmeConquered@Glo012F1028Sub@@AAEXPAVGlo012F1028Item@@@Z") };
 		(((Gen003C8A50 *)m_at28)->*conquered.call)((Gen003C8A50Result *)found);
 	}
 

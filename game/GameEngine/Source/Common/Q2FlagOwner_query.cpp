@@ -18,7 +18,7 @@
 #include "../../Include/Common/ScalarTypes.h"
 
 
-extern void j_0000286a(void);
+extern "C" void __identifier("?getPerUnitFx@ThingTemplate@@QBEPAXH@Z")();
 
 class AudioEventRTS;
 class Q2FlagOwner;
@@ -47,6 +47,6 @@ Bool Q2FlagOwner::query(Int index)
 		const AudioEventRTS *(ThingTemplate::*method)(Int) const;
 	};
 	LookupSoundPointer lookup;
-	lookup.thunk = j_0000286a;
+	lookup.thunk = __identifier("?getPerUnitFx@ThingTemplate@@QBEPAXH@Z");
 	return (((const ThingTemplate *)this)->*(lookup.method))(index) != 0;
 }

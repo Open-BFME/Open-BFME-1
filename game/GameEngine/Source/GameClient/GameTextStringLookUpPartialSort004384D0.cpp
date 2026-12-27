@@ -33,9 +33,9 @@ struct StringLookUpCompare00437D80
 
 // The existing ILTs lead to the already-owned heap bodies.  Typed local
 // calls state the observed caller-cleaned ABI without adding template aliases.
-extern void j_00009a6b();
-extern void j_00028501();
-extern void j_00024686();
+extern "C" void __identifier("??$__make_heap@PAUS4SortElem8@@US4Cmp00437D80@@U1@H@_STL@@YAXPAUS4SortElem8@@0US4Cmp00437D80@@0PAH@Z")();
+extern "C" void __identifier("??$__adjust_heap@PAUStringLookUp@@HU1@UStringLookUpCompare00437D80@@@_STL@@YAXPAUStringLookUp@@HHU1@UStringLookUpCompare00437D80@@@Z")();
+extern "C" void __identifier("??$sort_heap@PAUS4SortElem8@@URva004382D0Cmp@@@_STL@@YAXPAUS4SortElem8@@0URva004382D0Cmp@@@Z")();
 
 void Rva004384D0PartialSort(StringLookUp *first, StringLookUp *middle,
     StringLookUp *last, StringLookUp *, StringLookUpCompare00437D80 comp)
@@ -43,7 +43,7 @@ void Rva004384D0PartialSort(StringLookUp *first, StringLookUp *middle,
     typedef void (__cdecl *MakeHeap)(StringLookUp *, StringLookUp *,
         StringLookUpCompare00437D80, StringLookUp *, int *);
     union { void (*raw)(); MakeHeap typed; } make;
-    make.raw = j_00009a6b;
+    make.raw = __identifier("??$__make_heap@PAUS4SortElem8@@US4Cmp00437D80@@U1@H@_STL@@YAXPAUS4SortElem8@@0US4Cmp00437D80@@0PAH@Z");
     make.typed(first, middle, comp, 0, 0);
     for (StringLookUp *i = middle; i < last; ++i)
     {
@@ -54,13 +54,13 @@ void Rva004384D0PartialSort(StringLookUp *first, StringLookUp *middle,
             typedef void (__cdecl *AdjustHeap)(StringLookUp *, int, int,
                 StringLookUp, StringLookUpCompare00437D80);
             union { void (*raw)(); AdjustHeap typed; } adjust;
-            adjust.raw = j_00028501;
+            adjust.raw = __identifier("??$__adjust_heap@PAUStringLookUp@@HU1@UStringLookUpCompare00437D80@@@_STL@@YAXPAUStringLookUp@@HHU1@UStringLookUpCompare00437D80@@@Z");
             adjust.typed(first, 0, (int)(middle - first), item, comp);
         }
     }
     typedef void (__cdecl *SortHeap)(StringLookUp *, StringLookUp *,
         StringLookUpCompare00437D80);
     union { void (*raw)(); SortHeap typed; } sort;
-    sort.raw = j_00024686;
+    sort.raw = __identifier("??$sort_heap@PAUS4SortElem8@@URva004382D0Cmp@@@_STL@@YAXPAUS4SortElem8@@0URva004382D0Cmp@@@Z");
     sort.typed(first, middle, comp);
 }

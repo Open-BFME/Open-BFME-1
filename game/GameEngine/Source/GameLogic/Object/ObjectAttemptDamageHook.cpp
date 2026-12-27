@@ -74,10 +74,10 @@ private:
 	unsigned char m_data[0x70];
 };
 
-extern void j_0001bfd1(void);
-extern void j_0002a284(void);
-extern void j_0001b94b(void);
-extern void j_00017a26(void);
+extern "C" void __identifier("?getSound@ThingTemplate@@QBEPBVAudioEventRTS@@H@Z")();
+extern "C" void __identifier("?rva0029AC40@PhysicsBehavior@@QAEXPBUCoord3D@@@Z")();
+extern "C" void __identifier("?report@BFMEReportDamageSource@@QAEXPAVObject@@H@Z")();
+extern "C" void __identifier("?copy@Rva001BE200@@QAEXI@Z")();
 
 class Drawable
 {
@@ -85,7 +85,7 @@ public:
 	const AudioEventRTS *sound0041AFA0(int index)
 	{
 		union { void *raw; const AudioEventRTS *(Drawable::*fn)(int); } u;
-		u.raw = (void *)j_0001bfd1;
+		u.raw = (void *)__identifier("?getSound@ThingTemplate@@QBEPBVAudioEventRTS@@H@Z");
 		return (this->*u.fn)(index);
 	}
 	void replaceModelConditionState(const ModelConditionFlags &flags, unsigned int a, unsigned int b);
@@ -130,7 +130,7 @@ public:
 	void applyShock0029AC40(const Coord3D *force)
 	{
 		union { void *raw; void (PhysicsBehavior::*fn)(const Coord3D *); } u;
-		u.raw = (void *)j_0002a284;
+		u.raw = (void *)__identifier("?rva0029AC40@PhysicsBehavior@@QAEXPBUCoord3D@@@Z");
 		(this->*u.fn)(force);
 	}
 	unsigned char m_pad00[0x5c];
@@ -206,13 +206,13 @@ private:
 	void touch001C9490(Object *damaged, bool flag)
 	{
 		union { void *raw; void (ObjectAttemptDamageHook::*fn)(Object *, bool); } u;
-		u.raw = (void *)j_0001b94b;
+		u.raw = (void *)__identifier("?report@BFMEReportDamageSource@@QAEXPAVObject@@H@Z");
 		(this->*u.fn)(damaged, flag);
 	}
 	void copy001BE200(unsigned int value)
 	{
 		union { void *raw; void (ObjectAttemptDamageHook::*fn)(unsigned int); } u;
-		u.raw = (void *)j_00017a26;
+		u.raw = (void *)__identifier("?copy@Rva001BE200@@QAEXI@Z");
 		(this->*u.fn)(value);
 	}
 };

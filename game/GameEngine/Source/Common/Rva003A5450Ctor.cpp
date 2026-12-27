@@ -1,17 +1,17 @@
 // cl: /O2 /Ob0
 
-void j_00032f24();
-void j_00018764();
-void j_0002b9f4();
-void j_00003ec7();
+extern "C" void __identifier("??_GGen_dtor_003a58b0@@UAEPAXI@Z")();
+extern "C" void __identifier("?Rva003A54D0Noop@@YAXXZ")();
+extern "C" void __identifier("?m@Gen_003a54e0@@QAEIXZ")();
+extern "C" void __identifier("?xfer@Rva003A5A10@@QAEXPAVRva003A5A10XferView@@@Z")();
 
 // Retail VA010EC738: four existing ILT entries (vtable_lookup.py), the vftable installed by
 // the 0x003A5450 constructor and the 0x003A5670 destructor.
 void *g_OwnerBaseVftable[4] = {
-	reinterpret_cast<void *>(&j_00032f24),
-	reinterpret_cast<void *>(&j_00018764),
-	reinterpret_cast<void *>(&j_0002b9f4),
-	reinterpret_cast<void *>(&j_00003ec7),
+	reinterpret_cast<void *>(&__identifier("??_GGen_dtor_003a58b0@@UAEPAXI@Z")),
+	reinterpret_cast<void *>(&__identifier("?Rva003A54D0Noop@@YAXXZ")),
+	reinterpret_cast<void *>(&__identifier("?m@Gen_003a54e0@@QAEIXZ")),
+	reinterpret_cast<void *>(&__identifier("?xfer@Rva003A5A10@@QAEXPAVRva003A5A10XferView@@@Z")),
 };
 
 class Rva003A5450

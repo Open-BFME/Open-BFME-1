@@ -1261,13 +1261,13 @@ void forceThingTemplateMemberAssign(ArmorTemplateSetVector &armor, WeaponTemplat
 
 // Retail copies through the ILT 0x000136AB of ThingTemplate::operator= (0x00139070);
 // spelling the assignment here would emit the Zero Hour copy of that operator.
-extern void j_000136ab(void);
+extern "C" void __identifier("??4ThingTemplate@@QAEAAV0@ABV0@@Z")();
 
 static __forceinline void assignBfmeTemplate(ThingTemplate *target, const ThingTemplate *source)
 {
 	typedef void (ThingTemplate::*Assign)(const ThingTemplate *);
 	union { void (*raw)(void); Assign member; } call;
-	call.raw = j_000136ab;
+	call.raw = __identifier("??4ThingTemplate@@QAEAAV0@ABV0@@Z");
 	(target->*call.member)(source);
 }
 
@@ -1331,9 +1331,9 @@ void forceThingTemplateModuleInfoClear(ModuleInfo &info) { info.clear(); }
 // Retail's cache helpers are ILT-bound: the generic map-family rows have
 // disputed identities. These calls preserve the target ABI without assigning
 // another template name to a body. See 20261110-armor-finder-provider.md.
-void j_0000ae20();
-void j_0002afa4();
-void j_00036c0a();
+extern "C" void __identifier("??$_M_find@V?$BitFlags@$0BB@@@@?$_Rb_tree@$$CBV?$BitFlags@$0BB@@@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@U?$_Select1st@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@@3@UMapHelper@?$SparseMatchFinder@VWeaponTemplateSet@@V?$BitFlags@$0BB@@@@@V?$allocator@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@@1@ABV?$BitFlags@$0BB@@@@Z")();
+extern "C" void __identifier("?findBestInfoSlow@?$SparseMatchFinder@VArmorTemplateSet@@V?$BitFlags@$0L@@@@@ABEPBVArmorTemplateSet@@ABV?$vector@VArmorTemplateSet@@V?$allocator@VArmorTemplateSet@@@_STL@@@_STL@@ABV?$BitFlags@$0L@@@@Z")();
+extern "C" void __identifier("??A?$map@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@UMapHelper@?$SparseMatchFinder@VWeaponTemplateSet@@V?$BitFlags@$0BB@@@@@V?$allocator@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@@_STL@@@_STL@@QAEAAPBVWeaponTemplateSet@@ABV?$BitFlags@$0BB@@@@Z")();
 
 const ArmorTemplateSet* ThingTemplate::findArmorTemplateSet(const ArmorSetFlags& t) const
 {
@@ -1346,9 +1346,9 @@ const ArmorTemplateSet* ThingTemplate::findArmorTemplateSet(const ArmorSetFlags&
     union { void (*raw)(); Find member; } find;
     union { void (*raw)(); Slow member; } slow;
     union { void (*raw)(); Slot member; } slot;
-    find.raw = j_0000ae20;
-    slow.raw = j_0002afa4;
-    slot.raw = j_00036c0a;
+    find.raw = __identifier("??$_M_find@V?$BitFlags@$0BB@@@@?$_Rb_tree@$$CBV?$BitFlags@$0BB@@@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@U?$_Select1st@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@@3@UMapHelper@?$SparseMatchFinder@VWeaponTemplateSet@@V?$BitFlags@$0BB@@@@@V?$allocator@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@@1@ABV?$BitFlags@$0BB@@@@Z");
+    slow.raw = __identifier("?findBestInfoSlow@?$SparseMatchFinder@VArmorTemplateSet@@V?$BitFlags@$0L@@@@@ABEPBVArmorTemplateSet@@ABV?$vector@VArmorTemplateSet@@V?$allocator@VArmorTemplateSet@@@_STL@@@_STL@@ABV?$BitFlags@$0L@@@@Z");
+    slot.raw = __identifier("??A?$map@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@UMapHelper@?$SparseMatchFinder@VWeaponTemplateSet@@V?$BitFlags@$0BB@@@@@V?$allocator@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@@_STL@@@_STL@@QAEAAPBVWeaponTemplateSet@@ABV?$BitFlags@$0BB@@@@Z");
     Rva00146780Node *it = (cache->*find.member)(t);
     const ArmorTemplateSet *first = NULL;
     if (it != cache->end) first = it->value;
@@ -1364,7 +1364,7 @@ const ArmorTemplateSet* ThingTemplate::findArmorTemplateSet(const ArmorSetFlags&
 // (-> 0x00145100), which the ledger spells as the ARMOR map operator[]; the
 // generic template would call the weapon-spelled 0x001451E0 instead.  The
 // ILT is bound by member-pointer union; see 20261110-armor-finder-provider.md.
-void j_00019155();
+extern "C" void __identifier("??A?$map@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@UMapHelper@?$SparseMatchFinder@VArmorTemplateSet@@V?$BitFlags@$0L@@@@@V?$allocator@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@@_STL@@@_STL@@QAEAAPBVArmorTemplateSet@@ABV?$BitFlags@$0L@@@@Z")();
 
 template<>
 const WeaponTemplateSet* SparseMatchFinder<WeaponTemplateSet, WeaponSetFlags>::findBestInfo(const std::vector<WeaponTemplateSet>& v, const WeaponSetFlags& bits) const
@@ -1384,7 +1384,7 @@ const WeaponTemplateSet* SparseMatchFinder<WeaponTemplateSet, WeaponSetFlags>::f
 	if (info != NULL) {
 		typedef const WeaponTemplateSet *&(MatchMap::*Slot)(const WeaponSetFlags &);
 		union { void (*raw)(); Slot member; } slot;
-		slot.raw = j_00019155;
+		slot.raw = __identifier("??A?$map@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@UMapHelper@?$SparseMatchFinder@VArmorTemplateSet@@V?$BitFlags@$0L@@@@@V?$allocator@U?$pair@$$CBV?$BitFlags@$0L@@@PBVArmorTemplateSet@@@_STL@@@_STL@@@_STL@@QAEAAPBVArmorTemplateSet@@ABV?$BitFlags@$0L@@@@Z");
 		(m_bestMatches.*slot.member)(bits) = info;
 	}
 

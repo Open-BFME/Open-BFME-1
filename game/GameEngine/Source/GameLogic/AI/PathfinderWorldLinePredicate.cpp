@@ -18,7 +18,7 @@ public:
 	Bool bfmeWorldLineHasNoHit(const Coord3D *startPosition, const Coord3D *endPosition);
 };
 
-extern void j_0004acbe();
+extern "C" void __identifier("?iterateCellsAlongLine003D7440@Rva003D7440Pathfinder@@QAEHABUICoord2D@@0W4PathfindLayerEnum@@PAURva003D7440Struct@@@Z")();
 
 // ?bfmeWorldLineHasNoHit@Pathfinder@@QAE_NPBUCoord3D@@0@Z
 Bool Pathfinder::bfmeWorldLineHasNoHit(const Coord3D *startPosition,
@@ -31,6 +31,6 @@ Bool Pathfinder::bfmeWorldLineHasNoHit(const Coord3D *startPosition,
 	typedef int (Pathfinder::*Call)(const ICoord2D &, const ICoord2D &, int,
 		const Coord3D **);
 	union { void (*raw)(); Call member; } call;
-	call.raw = j_0004acbe;
+	call.raw = __identifier("?iterateCellsAlongLine003D7440@Rva003D7440Pathfinder@@QAEHABUICoord2D@@0W4PathfindLayerEnum@@PAURva003D7440Struct@@@Z");
 	return (this->*call.member)(startCell, endCell, 1, &startPosition) == 0;
 }

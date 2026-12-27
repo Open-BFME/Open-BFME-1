@@ -51,11 +51,11 @@ public:
 };
 
 // Retail reaches the AsciiString->Real map xfer 0x006B0850 through ILT 0x000149D4.
-extern void j_000149d4();
+extern "C" void __identifier("?Rva006B0850XferAsciiStringRealMap@@YAPAVXfer@@PAV1@PAX@Z")();
 // Retail reaches the STL tree xfer through ILT 0x00003544.
-extern void j_00003544();
+extern "C" void __identifier("?xferTree@@YAPAVXfer@@PAV1@PAX@Z")();
 // Retail reaches the volume refresh helper through ILT 0x00019E6B.
-extern void j_00019e6b();
+extern "C" void __identifier("?refreshPair@Rva00699180Owner@@QAEXHH@Z")();
 
 typedef void(__cdecl *XferTreeFunction)(Xfer *xfer, void *tree);
 
@@ -125,7 +125,7 @@ void Rva006ABC60::xfer(Xfer *xfer)
 		for (int j = 0; j < 2; ++j)
 			xfer->xferReal(&record.m_baseAndProduct[i * 2 + j]);
 
-	xferTreeThunk(j_00003544, xfer, record.m_tree);
+	xferTreeThunk(__identifier("?xferTree@@YAPAVXfer@@PAV1@PAX@Z"), xfer, record.m_tree);
 	xfer->xferReal(&record.m_scale);
 	xfer->xferBool(&record.m_enabled);
 	if (record.m_enabled)
@@ -137,10 +137,10 @@ void Rva006ABC60::xfer(Xfer *xfer)
 		xfer->xferReal(&record.m_tail4);
 		xfer->xferReal(&record.m_tail5);
 	}
-	xferStringRealMap(j_000149d4, xfer, record.m_map);
+	xferStringRealMap(__identifier("?Rva006B0850XferAsciiStringRealMap@@YAPAVXfer@@PAV1@PAX@Z"), xfer, record.m_map);
 
 	typedef void (Rva006ABC60::*RefreshPair)(int, int);
-	union { void (*raw)(); RefreshPair call; } thunk = { j_00019e6b };
+	union { void (*raw)(); RefreshPair call; } thunk = { __identifier("?refreshPair@Rva00699180Owner@@QAEXHH@Z") };
 
 	for (int i = 0; i < 6; ++i)
 		for (int j = 0; j < 2; ++j)

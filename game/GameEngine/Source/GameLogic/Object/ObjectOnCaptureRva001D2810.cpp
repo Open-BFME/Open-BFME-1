@@ -8,7 +8,7 @@ class Object;
 // The reference names this callback. Its BFME implementation is the empty
 // ret-4 body at RVA 0x000EA900. Use the existing neutral ILT binding with the
 // proven thiscall ABI; no new canonical identity pin is introduced here.
-extern void j_00008d9b();
+extern "C" void __identifier("?m@Gen_000ea900@@QAEXH@Z")();
 class ScoreKeeper
 {
 public:
@@ -19,7 +19,7 @@ public:
 			void *address;
 			void (ScoreKeeper::*call)(const Object *);
 		} route;
-		route.address = (void *)j_00008d9b;
+		route.address = (void *)__identifier("?m@Gen_000ea900@@QAEXH@Z");
 		(this->*route.call)(object);
 	}
 };

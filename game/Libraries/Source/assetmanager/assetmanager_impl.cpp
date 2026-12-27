@@ -33,7 +33,7 @@ template<> _Rb_tree<Gen_t_009ee8e0_k4, Gen_t_009ee8e0_k4, _Identity<Gen_t_009ee8
 }
 typedef _STL::_Rb_tree<Gen_t_009ee8e0_k4, Gen_t_009ee8e0_k4, _STL::_Identity<Gen_t_009ee8e0_k4>, _STL::less<Gen_t_009ee8e0_k4>, _STL::allocator<Gen_t_009ee8e0_k4> > Q1ReceiverTree;
 
-void j_00015d7a();
+extern "C" void __identifier("??1?$_Rb_tree@PAURva001408C0Target@@PAU1@U?$_Identity@PAURva001408C0Target@@@_STL@@U?$less@PAURva001408C0Target@@@3@V?$allocator@PAURva001408C0Target@@@3@@_STL@@QAE@XZ")();
 
 // ABI view of the canonical 12-byte STL set. The externally compiled copy
 // constructor is 0x009EE8E0. Destruction uses the already-named ILT thunk;
@@ -49,7 +49,7 @@ struct Q1ReceiverSetCopy
 		// the verified thunk has no stack arguments. No numeric code address.
 		typedef void (Q1ReceiverSet::*TreeDestructor)();
 		union { void (*raw)(); TreeDestructor member; } destroy;
-		destroy.raw = j_00015d7a;
+		destroy.raw = __identifier("??1?$_Rb_tree@PAURva001408C0Target@@PAU1@U?$_Identity@PAURva001408C0Target@@@_STL@@U?$less@PAURva001408C0Target@@@3@V?$allocator@PAURva001408C0Target@@@3@@_STL@@QAE@XZ");
 		(get().*destroy.member)();
 	}
 	Q1ReceiverSet &get() { return *(Q1ReceiverSet *)m_storage; }

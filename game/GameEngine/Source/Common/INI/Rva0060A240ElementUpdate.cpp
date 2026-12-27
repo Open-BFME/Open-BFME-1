@@ -25,7 +25,7 @@ public:
 	virtual void shutdown();
 };
 
-void j_00009eda();
+extern "C" void __identifier("??1Rva01117624Owner@@QAE@XZ")();
 
 class Gen_uwm_00009eda
 {
@@ -61,7 +61,7 @@ void Rva0060A240Element::update()
 		Gen_uwm_00009eda *freed = m_owned;
 		if (freed != 0)
 		{
-			((void (__fastcall *)(Gen_uwm_00009eda *))j_00009eda)(freed);
+			((void (__fastcall *)(Gen_uwm_00009eda *))__identifier("??1Rva01117624Owner@@QAE@XZ"))(freed);
 			::operator delete(freed);
 		}
 		m_owned = 0;

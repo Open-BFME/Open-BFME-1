@@ -28,13 +28,13 @@ namespace rts {
 class Object;
 class UpdateModule;
 class BfmeByteStream;
-extern void j_0000b5cd();
+extern "C" void __identifier("??1Gen_003643C0@@UAE@XZ")();
 typedef std::hash_map<AsciiString,BuildableStatus,rts::hash<AsciiString>,rts::equal_to<AsciiString> > CtorBuildableMap;
 typedef std::hash_map<AsciiString,const CommandButton*,rts::hash<AsciiString>,rts::equal_to<AsciiString> > CtorControlMap;
 typedef std::hash_map<int,Object*> CtorObjectMap;
 class Gen_00366B90 {
 public: Gen_00366B90();
- ~Gen_00366B90() {typedef void(Gen_00366B90::*P)();union{void(*raw)();P member;}r={j_0000b5cd};(this->*r.member)();}
+ ~Gen_00366B90() {typedef void(Gen_00366B90::*P)();union{void(*raw)();P member;}r={__identifier("??1Gen_003643C0@@UAE@XZ")};(this->*r.member)();}
 private: unsigned at000[12];
 };
 class PlayerLeaveStatus {

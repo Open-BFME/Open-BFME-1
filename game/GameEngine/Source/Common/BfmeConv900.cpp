@@ -9,7 +9,7 @@
 // a real object.  This is the pattern BfmeConv1601.cpp already uses for
 // ?j_0001ab86@@YAXXZ.  The thunk's target pops the arguments, so the stack
 // stays balanced.
-void __cdecl j_0000ad85(void);
+extern "C" void __identifier("?insert@?$vector@UGen_t_003c5af0_p4cd@@V?$allocator@UGen_t_003c5af0_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_003c5af0_p4cd@@PAU3@ABU3@@Z")();
 
 
 
@@ -33,7 +33,7 @@ void __stdcall bfmeGoIC(BfmeNodeIC *node, BfmeThingIC *t)
 			void (__cdecl *freeCall)(void);
 			void (BfmeThingIC::*memberCall)(void *, BfmeNodeIC *);
 		} copyCall;
-		copyCall.freeCall = &j_0000ad85;
+		copyCall.freeCall = &__identifier("?insert@?$vector@UGen_t_003c5af0_p4cd@@V?$allocator@UGen_t_003c5af0_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_003c5af0_p4cd@@PAU3@ABU3@@Z");
 		(t->*copyCall.memberCall)(t->m_bfmeVal, node);
 		node = node->m_bfmeNext;
 	}

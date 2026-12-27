@@ -71,12 +71,12 @@ public:
 
 extern InGameUI *TheInGameUI;
 
-extern void j_00003b52( void );
-extern void j_00010e88( void );
-extern void j_000205cc( void );
-extern void j_00023240( void );
-extern void j_00036692( void );
-extern void j_00046538( void );
+extern "C" void __identifier("?getProductionUpdateInterface@Object@@QAEPAVProductionUpdateInterface@@XZ")();
+extern "C" void __identifier("?GadgetButtonGetData@@YAPAXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?getThingTemplate@BfmeOwnerLU@@QAEPAVThingTemplate@@XZ")();
+extern "C" void __identifier("?rva0049B9B0@CommandButton@@QBE?AV?$BitFlags@$0MA@@@XZ")();
+extern "C" void __identifier("?anyOccupied@Rva0020AC40Slots@@QBE_NXZ")();
+extern "C" void __identifier("?winGetUserData@GameWindow@@QAEPAXXZ")();
 
 typedef void *(__cdecl *GetButtonData)( GameWindow * );
 
@@ -101,7 +101,7 @@ void Rva004BC8A0( GameWindow *window )
 		void (*raw)( void );
 		GetUserDataCall member;
 	} getUserData;
-	getUserData.raw = j_00046538;
+	getUserData.raw = __identifier("?winGetUserData@GameWindow@@QAEPAXXZ");
 	void *data = (reinterpret_cast<GameWindowCallTarget *>( window )->*
 		getUserData.member)();
 	if( data == 0 )
@@ -122,7 +122,7 @@ void Rva004BC8A0( GameWindow *window )
 		void (*raw)( void );
 		GetProductionUpdateInterfaceCall member;
 	} getProductionUpdateInterface;
-	getProductionUpdateInterface.raw = j_00003b52;
+	getProductionUpdateInterface.raw = __identifier("?getProductionUpdateInterface@Object@@QAEPAVProductionUpdateInterface@@XZ");
 	ProductionUpdateInterface *pui =
 		(reinterpret_cast<ObjectCallTarget *>( object )->*
 		getProductionUpdateInterface.member)();
@@ -130,7 +130,7 @@ void Rva004BC8A0( GameWindow *window )
 		return;
 
 	CommandButton *command =
-		(CommandButton *)((GetButtonData)j_00010e88)( window );
+		(CommandButton *)((GetButtonData)__identifier("?GadgetButtonGetData@@YAPAXPAVGameWindow@@@Z"))( window );
 	if( command == 0 )
 		return;
 
@@ -139,7 +139,7 @@ void Rva004BC8A0( GameWindow *window )
 		void (*raw)( void );
 		ResolveCommandButtonCall member;
 	} resolveCommandButton;
-	resolveCommandButton.raw = j_000205cc;
+	resolveCommandButton.raw = __identifier("?getThingTemplate@BfmeOwnerLU@@QAEPAVThingTemplate@@XZ");
 	ThingTemplate *thing =
 		(reinterpret_cast<CommandButtonCallTarget *>( command )->*
 		resolveCommandButton.member)();
@@ -152,7 +152,7 @@ void Rva004BC8A0( GameWindow *window )
 		void (*raw)( void );
 		FillUpgradeMaskCall member;
 	} fillUpgradeMask;
-	fillUpgradeMask.raw = j_00023240;
+	fillUpgradeMask.raw = __identifier("?rva0049B9B0@CommandButton@@QBE?AV?$BitFlags@$0MA@@@XZ");
 	(reinterpret_cast<CommandButtonCallTarget *>( command )->*
 		fillUpgradeMask.member)( &mask );
 	union
@@ -160,7 +160,7 @@ void Rva004BC8A0( GameWindow *window )
 		void (*raw)( void );
 		AnyOccupiedCall member;
 	} anyOccupied;
-	anyOccupied.raw = j_00036692;
+	anyOccupied.raw = __identifier("?anyOccupied@Rva0020AC40Slots@@QBE_NXZ");
 	if( (reinterpret_cast<UpgradeMaskCallTarget *>( &mask )->*
 		anyOccupied.member)() )
 		*(void **)((char *)data + 0x2c) = pui->slot17( &mask );

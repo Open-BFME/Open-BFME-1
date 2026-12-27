@@ -147,13 +147,13 @@ extern BannerUI *TheBannerUI;
 // idiom GameLogic/System/GameLogicCloseWindows.cpp already uses: the reference
 // then resolves to the address retail's instruction names, which the census
 // cannot bridge for this double thunk.
-extern void j_00020347();
+extern "C" void __identifier("?hidePurchaseScience@ControlBar@@QAEXXZ")();
 
 static __forceinline void hidePurchaseScienceIlt(ControlBar *bar)
 {
 	typedef void (ControlBar::*Function)();
 	union { void (*raw)(); Function member; } call;
-	call.raw = j_00020347;
+	call.raw = __identifier("?hidePurchaseScience@ControlBar@@QAEXXZ");
 	(bar->*call.member)();
 }
 

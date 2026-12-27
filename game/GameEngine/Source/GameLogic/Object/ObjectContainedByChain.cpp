@@ -72,8 +72,8 @@ private:
 	Object *m_containedBy;				// +0x214
 };
 
-extern "C" void __cdecl __identifier("?j_0003f4ef@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0002ad88@@YAXXZ")();
+extern "C" void __identifier("?bfmeSet@Gen_0028F3E0@@QAEXHMPAUBfmeDeadlineSource@@@Z")();
+extern "C" void __identifier("?bfmeSet@Gen_0028EEB0@@QAEXIPAUBfmeDeadlineSource@@H@Z")();
 
 // ?forceEmotion@Object@@QAEXW4EmotionType@@MPBV1@@Z
 void Object::forceEmotion(EmotionType emotion, float duration, const Object *source)
@@ -87,7 +87,7 @@ void Object::forceEmotion(EmotionType emotion, float duration, const Object *sou
 	}
 
 	union { void (*raw)(); void (EmotionTrackerUpdate::*member)(EmotionType,
-		float, const Object *); } force = { __identifier("?j_0003f4ef@@YAXXZ") };
+		float, const Object *); } force = { __identifier("?bfmeSet@Gen_0028F3E0@@QAEXHMPAUBfmeDeadlineSource@@@Z") };
 	(object->m_emotionTracker->*force.member)(emotion, duration, source);
 }
 
@@ -105,7 +105,7 @@ void Object::bfmeApplySpecialModelCondition(Int condition, const void *animation
 	if (last->m_emotionTracker != 0)
 	{
 		union { void (*raw)(); void (BfmeSMCTarget::*member)(Int,
-			const void *, Int); } apply = { __identifier("?j_0002ad88@@YAXXZ") };
+			const void *, Int); } apply = { __identifier("?bfmeSet@Gen_0028EEB0@@QAEXIPAUBfmeDeadlineSource@@H@Z") };
 		(reinterpret_cast<BfmeSMCTarget *>(last->m_emotionTracker)->*apply.member)(
 			condition, animation, frames);
 	}

@@ -22,9 +22,9 @@ class Rva0060FFC0ActionTarget
 };
 
 extern LivingWorldManager *TheLivingWorldManager;
-extern void j_0004446d();
-extern void j_0000f0fb();
-extern void j_0001fd16();
+extern "C" void __identifier("?find@Rva00612430Owner@@QAEPAURva00612430Item@@ABVAsciiString@@@Z")();
+extern "C" void __identifier("?bfmeGoTMA@BfmeThingTMA@@QAEXPAUBfmeVecTMA@@@Z")();
+extern "C" void __identifier("?bfmeGoECJ@BfmeThingECJ@@QAEXXZ")();
 
 class Rva0060FFC0Optional
 {
@@ -66,7 +66,7 @@ void Rva0060FFC0Optional::reset()
 	} action;
 	Rva0060FFC0Record *record;
 
-	lookup.plain = j_0004446d;
+	lookup.plain = __identifier("?find@Rva00612430Owner@@QAEPAURva00612430Item@@ABVAsciiString@@@Z");
 	record = (reinterpret_cast<Glo012F706CType *>(TheLivingWorldManager)->*lookup.member)( &m_field04 );
 	if( record != 0 )
 		m_field14 = record->m_value;
@@ -80,10 +80,10 @@ void Rva0060FFC0Optional::reset()
 	if( record != 0 )
 		m_field20 = record->m_value;
 
-	getPosition.plain = j_0000f0fb;
+	getPosition.plain = __identifier("?bfmeGoTMA@BfmeThingTMA@@QAEXPAUBfmeVecTMA@@@Z");
 	if( m_field14 != 0 )
 		( ( (Rva0060FFC0PositionTarget *)m_field14 )->*getPosition.member )( &m_pad24[ 0x0c ] );
-	action.plain = j_0001fd16;
+	action.plain = __identifier("?bfmeGoECJ@BfmeThingECJ@@QAEXXZ");
 	if( m_field1c != 0 )
 		( ( (Rva0060FFC0PositionTarget *)m_field1c )->*getPosition.member )( &m_pad24[ 0 ] );
 	( ( (Rva0060FFC0ActionTarget *)m_field1c )->*action.member )();

@@ -92,7 +92,7 @@ public:
 extern GlobalData *TheWritableGlobalData;
 
 bool bfmeLocalUserMapsReady(void);
-extern void j_000312eb();
+extern "C" void __identifier("?parseMapCacheDefinition@Rva000C1E50@@SAXPAVINI@@@Z")();
 
 
 
@@ -156,7 +156,7 @@ void MapCache::loadStandardMaps()
 	fname.format(AsciiString("%s\\%s"), getMapDir().str(), "MapCache.ini");
 	try
 	{
-		ini.load(fname, INI_LOAD_OVERWRITE, 0, (void *)j_000312eb);
+		ini.load(fname, INI_LOAD_OVERWRITE, 0, (void *)__identifier("?parseMapCacheDefinition@Rva000C1E50@@SAXPAVINI@@@Z"));
 	}
 	catch (...)
 	{

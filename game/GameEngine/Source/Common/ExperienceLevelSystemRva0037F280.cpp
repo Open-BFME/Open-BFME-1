@@ -39,7 +39,7 @@ extern NameKeyGenerator *TheNameKeyGenerator;
 
 
 
-extern void j_00038843();
+extern "C" void __identifier("?rva0037dfd0@@YGXPAURva0037DFD0Container@@PAVObject@@@Z")();
 
 class BfmeItemRY
 {
@@ -197,7 +197,7 @@ void Gen0002B7F6::call( ExperienceLevelData *level, Object *object,
 	if (showEffect && frame >= 10)
 	{
 		ExperienceLevelEffectCallValue effectCall;
-		effectCall.freeFunction = j_00038843;
+		effectCall.freeFunction = __identifier("?rva0037dfd0@@YGXPAURva0037DFD0Container@@PAVObject@@@Z");
 		(reinterpret_cast<ExperienceLevelSystem *>( this )
 			->*effectCall.memberFunction)( level, object );
 		((BfmeItemRY *)object)->bfmeDoRY( (void *)0xc7, (void *)0xf );

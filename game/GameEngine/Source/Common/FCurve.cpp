@@ -23,7 +23,7 @@ struct U4CurveKeyRange006095D0
 	char m_pad0E[ 2 ];
 };
 
-extern void j_000023e2();
+extern "C" void __identifier("?Rva00069DF0UpperBound@@YAPAURva00069DF0Element@@PAU1@0ABU1@@Z")();
 
 class U4Curve006095D0
 {
@@ -52,7 +52,7 @@ float U4Curve006095D0::evaluateSpline( float t ) const
 		typedef Rva00069DF0Element *(*UpperBoundCall)(
 			Rva00069DF0Element *, Rva00069DF0Element *,
 			const Rva00069DF0Element &, int, int);
-		UpperBoundCall upperBound = (UpperBoundCall)j_000023e2;
+		UpperBoundCall upperBound = (UpperBoundCall)__identifier("?Rva00069DF0UpperBound@@YAPAURva00069DF0Element@@PAU1@0ABU1@@Z");
 		const Rva00069DF0Element &key =
 			*reinterpret_cast<const Rva00069DF0Element *>(&t);
 		U4CurveKeyRange006095D0 *keys =

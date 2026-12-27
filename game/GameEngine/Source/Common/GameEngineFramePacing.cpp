@@ -93,7 +93,7 @@ class GameClient;
 extern GameClient *TheGameClient;
 #define TheGameClient ((unsigned char *)TheGameClient)
 
-void j_00014e25(void);
+extern "C" void __identifier("?HandleBuddyResponses@@YAXXZ")();
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/GameEngine.h
 class GameEngine
@@ -319,7 +319,7 @@ void GameEngine::_bfme_updateNetworkAndLogic(int phase)
 		logic = localTheGameLogic();
 		if (logic != 0 && logic->m_gameMode == 5)
 		{
-			j_00014e25();
+			__identifier("?HandleBuddyResponses@@YAXXZ")();
 			logic = localTheGameLogic();
 		}
 

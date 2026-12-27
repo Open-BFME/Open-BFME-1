@@ -2,11 +2,11 @@
 
 struct BfmeElem340
 {
-	unsigned char bfmePred(void); // retail ILT 0x0003C5B0; called via j_0003c5b0 below
+	unsigned char bfmePred(void); // retail ILT 0x0003C5B0; called by its ledger name below
 	char m_bfmeBytes[0xEC];
 };
 
-extern void j_0003c5b0();
+extern "C" void __identifier("?bfmeAny@Gen_001EAC50@@QBEEXZ")();
 typedef unsigned char (BfmeElem340::*BfmeElem340PredCall)(void);
 
 class Gen_0013E340
@@ -30,7 +30,7 @@ unsigned char Gen_0013E340::bfmeAny(void)
 	do
 	{
 		union { void (*raw)(); BfmeElem340PredCall member; } call;
-		call.raw = j_0003c5b0;
+		call.raw = __identifier("?bfmeAny@Gen_001EAC50@@QBEEXZ");
 		if ((cursor->*call.member)())
 			return 1;
 

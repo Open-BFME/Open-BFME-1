@@ -10,7 +10,7 @@
 #include "ascii_string.h"
 
 class Coord3D;
-extern void j_00001e88();
+extern "C" void __identifier("?setPosition@AudioEventRTS@@QAEXPBUCoord3D@@@Z")();
 #include "../../../../Include/Common/ObjectID.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Overridable.h
@@ -53,7 +53,7 @@ public:
 			void (*raw)();
 			Fn member;
 		} c;
-		c.raw = j_00001e88;
+		c.raw = __identifier("?setPosition@AudioEventRTS@@QAEXPBUCoord3D@@@Z");
 		(this->*c.member)(pos);
 	}
 	void setPlayerIndex(int playerIndex);

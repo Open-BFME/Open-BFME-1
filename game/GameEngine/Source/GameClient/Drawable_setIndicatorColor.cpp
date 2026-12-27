@@ -67,7 +67,7 @@ public:
 
 // bfmeSetIndicatorOn is reached through the five-byte ILT thunk 0x00018CF5
 // (?j_00018cf5@@YAXXZ); it jumps with the thiscall `this` in ECX.
-extern void j_00018cf5();
+extern "C" void __identifier("?bfmeSetMode@Bfme5FanOwner@@QAEXD@Z")();
 
 typedef void (Drawable::*bfmeSetIndicatorOnThunk)(bool flag);
 
@@ -84,6 +84,6 @@ void Drawable::setIndicatorColor(UnsignedInt color)
 	bool indicatorOn = reinterpret_cast<const BfmeGameLogicIndicator *>(TheGameLogic)->m_unreconstructed_114
 		|| (object && object->isAnyKindOf(*(const BitFlags<116> *)&(KindOfMaskType &)(KindOfMaskType(KindOfMaskType::kInit, 119, 179))));
 	BfmeSetIndicatorOnThunkCast cast;
-	cast.freeFunction = reinterpret_cast<void (__cdecl *)(bool)>(&::j_00018cf5);
+	cast.freeFunction = reinterpret_cast<void (__cdecl *)(bool)>(&__identifier("?bfmeSetMode@Bfme5FanOwner@@QAEXD@Z"));
 	(this->*cast.memberFunction)(indicatorOn);
 }

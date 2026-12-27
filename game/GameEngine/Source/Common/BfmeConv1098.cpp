@@ -78,7 +78,7 @@ public:
 
 // The player-object walk callback is Rva00372210::callback (defined below); retail passes
 // its ILT (0x00012D69, the defined row ?j_00012d69@@YAXXZ).
-void __cdecl j_00012d69(void);
+extern "C" void __identifier("?callback@Rva00372210@@SAHPAVObject@@PAVBfmeCtx1098@@@Z")();
 
 #include "../GameLogic/ScriptEngine/game_logic_dispatch.h"
 
@@ -206,7 +206,7 @@ char bfmeGo1098B(int a, int b, int c)
 	while ((short)h) {
 		Player *r = ThePlayerList->getEachPlayerFromMask(*(unsigned short *)&h);
 
-		if (r && !r->iterateObjects((void (*)(Object *, void *))j_00012d69, &ctx))
+		if (r && !r->iterateObjects((void (*)(Object *, void *))__identifier("?callback@Rva00372210@@SAHPAVObject@@PAVBfmeCtx1098@@@Z"), &ctx))
 			return 0;
 	}
 	return ctx.m_bfme18;

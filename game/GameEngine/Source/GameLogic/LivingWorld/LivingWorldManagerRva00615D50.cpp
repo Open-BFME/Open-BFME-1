@@ -40,7 +40,7 @@ public:
 	int m_category;
 };
 
-extern void j_0001895d();  // retail reaches body 0x006186C0 through this ILT
+extern "C" void __identifier("?rva0001895d@Rva00615D50Object@@QAE?AUCoord3D@@XZ")();  // retail reaches body 0x006186C0 through this ILT
 
 struct Rva00615D50Object
 {
@@ -109,7 +109,7 @@ private:
 Rva00615D50Object *Glo012F706CType::lookup(const ICoord2D *position, int category)
 {
 	typedef Coord3D (Rva00615D50Object::*PosFn)();
-	union { void (*fn)(); PosFn call; } ilt = { j_0001895d };
+	union { void (*fn)(); PosFn call; } ilt = { __identifier("?rva0001895d@Rva00615D50Object@@QAE?AUCoord3D@@XZ") };
 	float base = 1.0f;
 	if (TheDisplay != 0)
 		base = (float)TheDisplay->getWidth() * 0.0009765625f;

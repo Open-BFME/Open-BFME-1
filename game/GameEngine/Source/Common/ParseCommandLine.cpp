@@ -30,7 +30,7 @@ class ArchiveFile;
 // operator[] over the AsciiString key.  Nothing defines a method spelled
 // insert() here -- the old name was an address-derived placeholder -- so the
 // call names the thunk the ledger owns.
-extern void j_00038b22();
+extern "C" void __identifier("??A?$map@VAsciiString@@PAVArchiveFile@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@PAVArchiveFile@@@_STL@@@4@@_STL@@QAEAAPAVArchiveFile@@ABVAsciiString@@@Z")();
 
 class BfmeSubMap3B3
 {
@@ -42,7 +42,7 @@ public:
 			void (*raw)(void);
 			void *&(BfmeSubMap3B3::*typed)(void *);
 		} call;
-		call.raw = &j_00038b22;
+		call.raw = &__identifier("??A?$map@VAsciiString@@PAVArchiveFile@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@PAVArchiveFile@@@_STL@@@4@@_STL@@QAEAAPAVArchiveFile@@ABVAsciiString@@@Z");
 		return (this->*call.typed)(key);
 	}
 };

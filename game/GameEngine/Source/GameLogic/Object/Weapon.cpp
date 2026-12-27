@@ -1701,7 +1701,7 @@ struct Rva001E8720Object {
 	Rva001E8720Contain* at1fc;
 	Rva001E8720Contain* contain() const { return at1fc; }
 };
-void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")();
 class Rva001E8720Lookup {};
 typedef Object* (Rva001E8720Lookup::*Rva001E8720LookupCall)(ObjectID);
 typedef char Rva001E8720LookupSize[sizeof(Rva001E8720LookupCall)==4 ? 1 : -1];
@@ -1717,7 +1717,7 @@ struct RetailWeaponStorageView {
 	__forceinline unsigned count() const {
 		if(const_cast<BfmeHostERT*>(&at04->at4e8)->bfmeQueryERT()) {
 			union { void (*raw)(); Rva001E8720LookupCall member; } call;
-			call.raw=j_0001f253;
+			call.raw=__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
 			Object *o=(((Rva001E8720Lookup*)TheGameLogic)->*call.member)(at08);
 			Rva001E8720Contain *contain=o?((Rva001E8720Object*)o)->contain():0;
 			if(contain) { BfmeHostERT *h=const_cast<BfmeHostERT*>(&at04->at4e8); return contain->at100(h); }
@@ -3125,8 +3125,8 @@ class Xfer; class MidVirtualSlot90Receiver; Xfer &Rva0010C3C0(MidVirtualSlot90Re
 // 0x0002BFA8 and 0x000399DC, so the calls are issued against the thunk
 // addresses rather than against a stand-in name of our own. Both are cdecl
 // free functions, so a plain function-pointer cast carries the call.
-extern void j_0002bfa8();
-extern void j_000399dc();
+extern "C" void __identifier("?Rva0010BF40@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")();
+extern "C" void __identifier("?Rva0010BFE0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")();
 typedef void (__cdecl *BfmeWeaponXferFn)(Xfer *xfer, void *value);
 
 void Weapon::xfer( Xfer *xfer )
@@ -3153,7 +3153,7 @@ void Weapon::xfer( Xfer *xfer )
 	}
 
 	Rva0010C3C0((MidVirtualSlot90Receiver *)xfer, &weapon->m_projectileStreamID);
-	((BfmeWeaponXferFn)(void *)j_0002bfa8)(xfer, &weapon->m_wslot);
+	((BfmeWeaponXferFn)(void *)__identifier("?Rva0010BF40@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(xfer, &weapon->m_wslot);
 	bfme->xferUnsignedInt(weapon->m_ammoInClip);
 	bfme->xferUnsignedInt(weapon->m_whenWeCanFireAgain);
 	bfme->xferUnsignedInt(weapon->m_whenPreAttackFinished);
@@ -3202,7 +3202,7 @@ void Weapon::xfer( Xfer *xfer )
 	bfme->xferInt(weapon->m_field54);
 	if (!bfme->IsLightCRC())
 	{
-		((BfmeWeaponXferFn)(void *)j_000399dc)(xfer, &weapon->m_status);
+		((BfmeWeaponXferFn)(void *)__identifier("?Rva0010BFE0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(xfer, &weapon->m_status);
 		bfme->xferUnsignedInt(weapon->m_gameFrame);
 	}
 	if (versionStorage.version.data[1] >= 2)

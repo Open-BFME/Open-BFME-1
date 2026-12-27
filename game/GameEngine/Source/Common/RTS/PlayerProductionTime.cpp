@@ -23,7 +23,7 @@ struct BfmeResEZC
 // in ECX and the caller's argument already in place, leaving the record pointer
 // in EAX, so the call is spelled through a thiscall member pointer of the same
 // shape.
-extern void j_00037d6c();
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$hashtable@URva000D7180Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva000D7180ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva000D7180Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva000D7180Value@@@1@ABVAsciiString@@@Z")();
 
 class BfmeSubEZC
 {
@@ -51,7 +51,7 @@ Real Player::getProductionTimeChangePercent(const AsciiString &buildTemplateName
 {
 	BfmeFindEZCThunkCast cast;
 	cast.freeFunction = reinterpret_cast<void (__cdecl *)(void *)>(
-		&::j_00037d6c);
+		&__identifier("??$_M_find@VAsciiString@@@?$hashtable@URva000D7180Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva000D7180ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva000D7180Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva000D7180Value@@@1@ABVAsciiString@@@Z"));
 	BfmeResEZC *productionTimeChange = (m_productionTimeChanges.*
 		cast.memberFunction)((void *)&buildTemplateName);
 	if (productionTimeChange)

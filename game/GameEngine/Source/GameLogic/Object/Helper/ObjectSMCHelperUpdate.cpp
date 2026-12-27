@@ -122,8 +122,8 @@ static inline GameLogicFrameSource *TheBfmeGameLogicView() { return (GameLogicFr
 
 // Retail ILT thunks: 0x00007D74 carries ObjectSMCHelper::framesUntilNext and
 // 0x0002191D carries Object::notifyModelConditionChanged.
-extern void j_00007d74();
-extern void j_0002191d();
+extern "C" void __identifier("?framesUntilNext@ObjectSMCHelper@@AAEHXZ")();
+extern "C" void __identifier("?notifyModelConditionChanged@Object@@QAEXXZ")();
 
 template <bool threads, int instance>
 class BfmeNodeAllocator
@@ -147,13 +147,13 @@ UpdateSleepTime ObjectSMCHelper::update()
 	// equivalent pointer-to-member union call leaves the result dropped and
 	// jumps through EAX instead.
 	typedef int (__fastcall *FramesUntilNext)(ObjectSMCHelper *);
-	FramesUntilNext framesUntilNextThunk = (FramesUntilNext)j_00007d74;
+	FramesUntilNext framesUntilNextThunk = (FramesUntilNext)__identifier("?framesUntilNext@ObjectSMCHelper@@AAEHXZ");
 	typedef void (Object::*NotifyModelConditionChanged)() const;
 	union
 	{
 		void (*fn)();
 		NotifyModelConditionChanged call;
-	} u_notifyModelConditionChanged = { j_0002191d };
+	} u_notifyModelConditionChanged = { __identifier("?notifyModelConditionChanged@Object@@QAEXXZ") };
 	while (node != m_timers.sentinel())
 	{
 		UnsignedInt endFrame = node->m_value.m_frame;

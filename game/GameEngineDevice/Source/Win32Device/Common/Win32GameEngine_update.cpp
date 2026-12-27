@@ -77,7 +77,7 @@ struct Rva00367E30Logic
 	int m_gameMode;
 };
 
-extern void j_000021df(void);
+extern "C" void __identifier("?update@GameEngine@@UAEXXZ")();
 extern GameEngine *TheGameEngine;
 extern LANAPI *TheLAN;
 // Retail's game-mode singleton at 0x012F0898 is GameLogic *TheGameLogic;
@@ -96,7 +96,7 @@ void Win32GameEngine::reset(void)
 
 void Win32GameEngine::update(void)
 {
-	j_000021df();
+	__identifier("?update@GameEngine@@UAEXXZ")();
 
 	if (ApplicationHWnd && ::IsIconic(ApplicationHWnd))
 	{

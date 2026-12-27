@@ -37,8 +37,8 @@ extern void bfmeGo1085A();
 // Retail calls both members through their ILT thunks (RVA 0x00047B6D and
 // RVA 0x0001827D); naming the thunks keeps the references resolvable at link
 // time and still encodes each call as retail's call rel32.
-extern void j_00047b6d();
-extern void j_0001827d();
+extern "C" void __identifier("?bfmeStepCDA@BfmeThingCDA@@QAEXXZ")();
+extern "C" void __identifier("?bfmeGoAOA@BfmeThingAOA@@QAEXXZ")();
 // Retail 0x012F19E8 is the game-wide manager pointer EA defines as
 // `WindowManager *g_rva012F19E8WindowManager` in
 // game/GameEngine/Source/GameClient/GUI/WindowManager.cpp. This TU only null-tests
@@ -71,7 +71,7 @@ static __forceinline void bfmeRegionClear( AptPalantirRegion *region )
 		void (AptPalantirRegion::*member)();
 	} call;
 
-	call.raw = j_00047b6d;
+	call.raw = __identifier("?bfmeStepCDA@BfmeThingCDA@@QAEXXZ");
 	(region->*call.member)();
 }
 
@@ -83,7 +83,7 @@ static __forceinline void bfmeRadarHide( Radar *radar )
 		void (Radar::*member)();
 	} call;
 
-	call.raw = j_0001827d;
+	call.raw = __identifier("?bfmeGoAOA@BfmeThingAOA@@QAEXXZ");
 	(radar->*call.member)();
 }
 

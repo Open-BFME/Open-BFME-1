@@ -93,8 +93,8 @@ public:
 	void bfmeGo1108B();
 };
 
-extern void j_00016248();
-extern void j_000483ba();
+extern "C" void __identifier("?rva003C83E0@LivingWorldRegionManager@@QAEXH@Z")();
+extern "C" void __identifier("?rva003CAEB0@LivingWorldRegionManager@@QAEXXZ")();
 
 class LivingWorldRegionManager
 {
@@ -170,7 +170,7 @@ void LivingWorldRegionManager::rva003CB290()
 
 		if (((Rva0060D480CampaignGate *)TheLivingWorldManager)->isOpen())
 			rva003C8B90();
-		callManagerInt(this, j_00016248, 0);
+		callManagerInt(this, __identifier("?rva003C83E0@LivingWorldRegionManager@@QAEXH@Z"), 0);
 
 		((BfmeW1108 *)owner)->bfmeGo1108B();
 		return;
@@ -217,7 +217,7 @@ void LivingWorldRegionManager::rva003CB290()
 		return;
 	}
 
-	callManagerNoArg(this, j_000483ba);
-	callManagerInt(this, j_00016248, 1);
+	callManagerNoArg(this, __identifier("?rva003CAEB0@LivingWorldRegionManager@@QAEXXZ"));
+	callManagerInt(this, __identifier("?rva003C83E0@LivingWorldRegionManager@@QAEXH@Z"), 1);
 	((BfmeW1108 *)owner)->bfmeGo1108B();
 }

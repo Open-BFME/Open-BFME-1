@@ -120,8 +120,8 @@ static __forceinline BuildListCallback0019B030 callbackAt0019B030(unsigned addre
 
 typedef bool (*CallbackBase0019B030)(DataChunkInput &, DataChunkInfo *, void *);
 extern void bfmeChunkParserVE();
-extern void j_0000f51a();
-extern void j_00013c6e();
+extern "C" void __identifier("?parseAt0019A720@Rva0019A470Owner@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")();
+extern "C" void __identifier("?bfmeSetStatusTrue@Object@@QAEXV?$BitFlags@$0CN@@@@Z")();
 // retired debt ??_7ParserBase0019B030@@6B@: retail base vtable 0x0107C7D0 is
 // DIR32-recorded as ??_7BfmeParserBindingBaseVE@@6B@ (its canonical definition
 // lives in game/GameEngine/Source/Common/System/BfmeDataChunkParserBinding.cpp,
@@ -168,7 +168,7 @@ void BfmeTableERJ::rva0019B030(void) {
       return;
     }
     DataChunkInput campsData(&camps);
-    BfmeParserBindingVE binding(reinterpret_cast<SidesList *>(this), callbackAt0019B030((unsigned)j_0000f51a), &campsData,
+    BfmeParserBindingVE binding(reinterpret_cast<SidesList *>(this), callbackAt0019B030((unsigned)__identifier("?parseAt0019A720@Rva0019A470Owner@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")), &campsData,
                                 AsciiString("BuildLists"), AsciiString::TheEmptyString);
     if (!campsData.parse(0)) {
       throw(ERROR_CORRUPT_FILE_FORMAT);
@@ -182,7 +182,7 @@ void BfmeTableERJ::rva0019B030(void) {
       return;
     }
     DataChunkInput othersData(&others);
-    BfmeParserBindingVE binding(reinterpret_cast<SidesList *>(this), callbackAt0019B030((unsigned)j_00013c6e), &othersData,
+    BfmeParserBindingVE binding(reinterpret_cast<SidesList *>(this), callbackAt0019B030((unsigned)__identifier("?bfmeSetStatusTrue@Object@@QAEXV?$BitFlags@$0CN@@@@Z")), &othersData,
                                 AsciiString("BuildLists"), AsciiString::TheEmptyString);
     if (!othersData.parse(0)) {
       throw(ERROR_CORRUPT_FILE_FORMAT);

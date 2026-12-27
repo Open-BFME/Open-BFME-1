@@ -3,7 +3,7 @@
 // 0x00024631 and 0x00043699, which the ledger owns as ?j_00024631@@YAXXZ and
 // ?j_00043699@@YAXXZ (game/gen_small/thunks_017.cpp and thunks_032.cpp); both
 // take the receiver in ecx, so this temporary's constructor and destructor are
-// in-class bodies that dispatch to those thunks through a member-pointer union.
+// in-class bodies that dispatch to the bodies behind them through a member-pointer union.
 // That keeps the call displacements where retail has them and keeps the SEH
 // frame and the two destructor calls the /EHsc unwinder needs.
 //
@@ -12,8 +12,8 @@
 // (game/GameEngine/Source/GameLogic/Object/Update/BfmeAttrERTCopyConstructor.cpp,
 // the body behind thunk 0x00024631): two COMDAT definitions of one name that
 // disagree are a duplicate the linker may silently resolve the wrong way.
-extern void j_00024631();
-extern void j_00043699();
+extern "C" void __identifier("??0BfmeAttrERT@@QAE@ABV0@@Z")();
+extern "C" void __identifier("??1S4Elem0039EBE0@@QAE@XZ")();
 
 // The entry layout, 0x88 bytes: the pool's element type, read only here.
 class BfmeAttrERT
@@ -43,7 +43,7 @@ public:
 			void (*raw)();
 			AttrCopyCtorCall member;
 		} copy;
-		copy.raw = j_00024631;
+		copy.raw = __identifier("??0BfmeAttrERT@@QAE@ABV0@@Z");
 		(reinterpret_cast<BfmeAttrThunkOwner *>(this)->*copy.member)(&other);
 	}
 
@@ -54,7 +54,7 @@ public:
 			void (*raw)();
 			AttrDtorCall member;
 		} destroy;
-		destroy.raw = j_00043699;
+		destroy.raw = __identifier("??1S4Elem0039EBE0@@QAE@XZ");
 		(reinterpret_cast<BfmeAttrThunkOwner *>(this)->*destroy.member)();
 	}
 

@@ -18,7 +18,7 @@ public:
 // The opaque ILT is the only ledger definition at 0x0002852E. Call its exact
 // symbol through a thiscall view so ECX and the two stack arguments retain the
 // member-call ABI without inventing a named callee.
-extern "C" void __identifier("?j_0002852e@@YAXXZ")();
+extern "C" void __identifier("?invoke@Rva001BE220@@QAEXXZ")();
 typedef void (BfmeItemRY::*Rva0002852ECall)(void *, void *);
 union Rva0002852ECallAddress
 {
@@ -54,35 +54,35 @@ void Rva00150D80Group::dispatch(void *, int message, void *source)
         case 0x437:
         {
             Rva0002852ECallAddress call;
-            call.raw = (void *)&__identifier("?j_0002852e@@YAXXZ");
+            call.raw = (void *)&__identifier("?invoke@Rva001BE220@@QAEXXZ");
             (object->*call.member)((void *)0x6b, source);
             break;
         }
         case 0x44b:
         {
             Rva0002852ECallAddress call;
-            call.raw = (void *)&__identifier("?j_0002852e@@YAXXZ");
+            call.raw = (void *)&__identifier("?invoke@Rva001BE220@@QAEXXZ");
             (object->*call.member)((void *)0xae, source);
             break;
         }
         case 0x44c:
         {
             Rva0002852ECallAddress call;
-            call.raw = (void *)&__identifier("?j_0002852e@@YAXXZ");
+            call.raw = (void *)&__identifier("?invoke@Rva001BE220@@QAEXXZ");
             (object->*call.member)((void *)0xaf, source);
             break;
         }
         case 0x44d:
         {
             Rva0002852ECallAddress call;
-            call.raw = (void *)&__identifier("?j_0002852e@@YAXXZ");
+            call.raw = (void *)&__identifier("?invoke@Rva001BE220@@QAEXXZ");
             (object->*call.member)((void *)0xb0, source);
             break;
         }
         case 0x44e:
         {
             Rva0002852ECallAddress call;
-            call.raw = (void *)&__identifier("?j_0002852e@@YAXXZ");
+            call.raw = (void *)&__identifier("?invoke@Rva001BE220@@QAEXXZ");
             (object->*call.member)((void *)0xb1, source);
             break;
         }

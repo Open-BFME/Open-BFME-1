@@ -16,7 +16,7 @@ struct BfmeCriticalSection
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(BfmeCriticalSection *cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BfmeCriticalSection *cs);
 
-extern void j_00043c57(void);
+extern "C" void __identifier("?Rva005A0130SetAllFlagVolumes@@YAXXZ")() throw(...);
 
 #include "../../../Include/Common/ScalarTypes.h"
 
@@ -60,5 +60,5 @@ void Glo00EF3330::h00489410(void)
 {
 	CriticalSectionLock lockGuard(&m_section);
 	if (--m_count <= 0)
-		j_00043c57();
+		__identifier("?Rva005A0130SetAllFlagVolumes@@YAXXZ")();
 }

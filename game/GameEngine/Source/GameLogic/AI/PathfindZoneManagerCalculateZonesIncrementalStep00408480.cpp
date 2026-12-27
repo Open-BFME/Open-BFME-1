@@ -20,9 +20,9 @@ class PathfindZoneManager;
 
 // Opaque receiver for the unconverted retail body at this address. The
 // 0x228-byte size is witnessed by the caller's zone-block stride.
-// ILT 0x00008954 forwards to the retail worker at 0x00407030; no body is defined
-// for it in source, so the call is respelled through the ILT symbol.
-extern void j_00008954();
+// ILT 0x00008954 forwards to the retail worker at 0x00407030; the call
+// names that matched body.
+extern "C" void __identifier("?process@Rva00407030@@QAEXPAPAVPathfindCell@@ABUIRegion2D@@1PAVPathfindZoneManager@@@Z")();
 
 class Rva00407030
 {
@@ -69,7 +69,7 @@ void PathfindZoneManager::bfmeCalcZonesIncrementalStep00408480(PathfindCell **ma
 				bounds.hi.x = globalBounds.hi.x;
 			if (bounds.hi.y > globalBounds.hi.y)
 				bounds.hi.y = globalBounds.hi.y;
-			union { void (*fn)(); Rva00407030::Process call; } process = { j_00008954 };
+			union { void (*fn)(); Rva00407030::Process call; } process = { __identifier("?process@Rva00407030@@QAEXPAPAVPathfindCell@@ABUIRegion2D@@1PAVPathfindZoneManager@@@Z") };
 			(m_zoneBlocks[xBlock][yBlock].*process.call)(map, bounds, globalBounds, this);
 		}
 	}

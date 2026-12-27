@@ -60,7 +60,7 @@ struct ScriptCounter
 // ?findFlag@BFMEScriptEngineFlagLookup@@QAEPA_NVAsciiString@@@Z
 // (ScriptEngineClearFlag.cpp); setFlag reaches it through the ILT thunk at
 // 0x0004278F, which is the defined name here.
-extern void j_0004278f();
+extern "C" void __identifier("?findFlag@BFMEScriptEngineFlagLookup@@QAEPA_NVAsciiString@@@Z")();
 
 class BFMEScriptEngineFlagLookup
 {
@@ -100,7 +100,7 @@ void ScriptEngine::setFlag(ScriptAction *action, bool copyFromFlag)
 	if (copyFromFlag)
 	{
 		union { void (*raw)(void); FindFlagFunction member; } findFlag;
-		findFlag.raw = j_0004278f;
+		findFlag.raw = __identifier("?findFlag@BFMEScriptEngineFlagLookup@@QAEPA_NVAsciiString@@@Z");
 		bool *source =
 			(reinterpret_cast<BFMEScriptEngineFlagLookup *>(this)->*findFlag.member)(
 				sourceAction->getParameter(1)->m_string);

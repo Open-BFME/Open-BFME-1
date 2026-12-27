@@ -578,7 +578,7 @@ void ScriptEngine::applyNamed(void *object, void *slot)
 // ?update@ScriptEngine@@UAEXXZ
 // Retail 0x0034B9A0, 1212 bytes: ZH ScriptEngine::update; vtable 010E7A30 slot 5
 // -> ILT 00025A3B. Same TU as _adjustVariable for its private EDI convention.
-extern void j_0003ce98(); extern void j_0000fcbd();
+extern "C" void __identifier("?Rva00339A80ParticleSystemSinkStart@@YAXXZ")(); extern void j_0000fcbd();
 static __forceinline void callUpdateMember(ScriptEngine *p, void (*raw)()) {
  union {void (*raw)(); void (ScriptEngine::*member)();} u;
  u.raw=raw; (p->*u.member)();
@@ -597,8 +597,8 @@ extern ThingFactory *TheThingFactory; // 0x012EF1D8
 
 void ScriptEngine::update() {
  if(at170a8) {
-  createNamedCache(); callUpdateMember(this,j_0003ce98); at170a8=false;
- } else callUpdateMember(this,j_0003ce98);
+  createNamedCache(); callUpdateMember(this,__identifier("?Rva00339A80ParticleSystemSinkStart@@YAXXZ")); at170a8=false;
+ } else callUpdateMember(this,__identifier("?Rva00339A80ParticleSystemSinkStart@@YAXXZ"));
  if(at17084>0) { --at17084; if(at17084<1) TheScriptActions->closeWindows(false); }
  if(at17080>0) { --at17080; if(at17080<1) _bfme_finishEndGame(); }
  if(at170b4) updateFades();

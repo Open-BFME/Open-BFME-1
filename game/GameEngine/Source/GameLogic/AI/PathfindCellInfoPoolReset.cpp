@@ -5,8 +5,8 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-extern void j_0004a561(void);
-extern void j_000135ac(void);
+extern "C" void __identifier("?method@Rva003F6F60@@YAHPAX@Z")();
+extern "C" void __identifier("?method@Rva003F7020@@YAHPAX@Z")();
 
 typedef Int (__cdecl *BfmeRelease)(void *value);
 
@@ -31,7 +31,7 @@ void PathfindCellInfoPool::reset(void)
 	void **slot = m_slots;
 	for (Int i = 0; i < 0x200; ++i)
 	{
-		released += ((BfmeRelease)j_0004a561)(*slot);
+		released += ((BfmeRelease)__identifier("?method@Rva003F6F60@@YAHPAX@Z"))(*slot);
 		*slot = 0;
 		++slot;
 	}
@@ -39,7 +39,7 @@ void PathfindCellInfoPool::reset(void)
 	m_slotCount = 0x200;
 	if (m_overflow != 0)
 	{
-		released += ((BfmeRelease)j_000135ac)(m_overflow);
+		released += ((BfmeRelease)__identifier("?method@Rva003F7020@@YAHPAX@Z"))(m_overflow);
 		m_overflow = 0;
 	}
 

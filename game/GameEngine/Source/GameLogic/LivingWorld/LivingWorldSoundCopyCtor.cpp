@@ -146,8 +146,8 @@ private:
 };
 
 extern void j_000113c4();
-extern void j_00026f35();
-extern void j_0002c5cf();
+extern "C" void __identifier("??1AudioEventRTS@@UAE@XZ")();
+extern "C" void __identifier("?setIsLogicalAudio@AudioEventRTS@@QAEX_N@Z")();
 
 // TU-local scope object standing in for a local LwsAudioEventRTS. Its inline
 // ctor/dtor/method bodies call the retail ILT thunks through member-function
@@ -169,13 +169,13 @@ public:
 
 	__forceinline ~LwsAudioEventRTSScope()
 	{
-		union { void ( *fn )(); Dtor call; } dtor = { j_00026f35 };
+		union { void ( *fn )(); Dtor call; } dtor = { __identifier("??1AudioEventRTS@@UAE@XZ") };
 		( reinterpret_cast<LwsAudioEventRTS *>( this )->*dtor.call )();
 	}
 
 	__forceinline void setIsLogicalAudio( bool logical )
 	{
-		union { void ( *fn )(); SetIsLogicalAudio call; } setLogical = { j_0002c5cf };
+		union { void ( *fn )(); SetIsLogicalAudio call; } setLogical = { __identifier("?setIsLogicalAudio@AudioEventRTS@@QAEX_N@Z") };
 		( reinterpret_cast<LwsAudioEventRTS *>( this )->*setLogical.call )( logical );
 	}
 

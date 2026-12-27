@@ -82,7 +82,7 @@ public:
 
 extern Display *TheDisplay;
 
-extern void j_0004393c();
+extern "C" void __identifier("?giveBack@Rva0057F100@@QAEXXZ")();
 
 class BfmeShellAudioRelease
 {
@@ -95,7 +95,7 @@ public:
 			void (*function)();
 			MemberThunk member;
 		} thunk;
-		thunk.function = j_0004393c;
+		thunk.function = __identifier("?giveBack@Rva0057F100@@QAEXXZ");
 		(this->*thunk.member)();
 	}
 };

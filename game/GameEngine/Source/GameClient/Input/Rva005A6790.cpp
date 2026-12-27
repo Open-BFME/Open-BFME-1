@@ -4,7 +4,7 @@
 // stlport
 #include "PreRTS.h"
 
-extern void j_000423b6(void);
+extern "C" void __identifier("?bfmeGo977C@BfmeC977@@QAEDXZ")();
 
 // The manager singleton the 0x00579160 check runs against lives at retail VA
 // 0x012F19E8, the one WindowManager* slot GameClient/GUI/WindowManager.cpp
@@ -48,7 +48,7 @@ int Rva005A6790Object::setValue(int value)
 	int old = m_value;
 	m_value = value;
 	typedef bool (__fastcall *Check)(WindowManager *);
-	if (((Check)j_000423b6)(g_rva012F19E8WindowManager))
+	if (((Check)__identifier("?bfmeGo977C@BfmeC977@@QAEDXZ"))(g_rva012F19E8WindowManager))
 	{
 		Rva005A63D0Mouse *mouse = reinterpret_cast<Rva005A63D0Mouse *>(TheMouse);
 		int cursorValue = m_value;

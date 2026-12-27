@@ -17,11 +17,11 @@ public:
 
 #include "../../../../../Libraries/Source/WWVegas/WWMath/color.h"
 
-extern void j_0001c864();
-extern void j_0004067e();
-extern void j_00047b27();
-extern void j_00019a6a();
-extern void j_00026f35();
+extern "C" void __identifier("?friend_setUndetectedDefector@Object@@QAEX_N@Z")();
+extern "C" void __identifier("?flash@Rva0041A2E0@@QAEXPBURGBColor@@@Z")();
+extern "C" void __identifier("??0AudioEventRTS@@QAE@ABV0@@Z")();
+extern "C" void __identifier("?setObjectID@AudioEventRTS@@QAEXW4ObjectID@@@Z")();
+extern "C" void __identifier("??1AudioEventRTS@@UAE@XZ")();
 
 // TU-local view of retail's 0x70-byte AudioEventRTS. The real copy constructor
 // and destructor (??0/??1AudioEventRTS) already have their own bodies in
@@ -46,7 +46,7 @@ public:
 			void (*address)();
 			void (AudioEventRTSTemp::*member)(const AudioEventRTSTemp &);
 		} call;
-		call.address = j_00047b27;
+		call.address = __identifier("??0AudioEventRTS@@QAE@ABV0@@Z");
 		(this->*call.member)(right);
 	}
 	~AudioEventRTSTemp()
@@ -56,7 +56,7 @@ public:
 			void (*address)();
 			void (AudioEventRTSTemp::*member)();
 		} call;
-		call.address = j_00026f35;
+		call.address = __identifier("??1AudioEventRTS@@UAE@XZ");
 		(this->*call.member)();
 	}
 
@@ -209,7 +209,7 @@ UpdateSleepTime ObjectDefectionHelper::update()
 			void (*address)();
 			void (Object::*member)(bool);
 		} call;
-		call.address = j_0001c864;
+		call.address = __identifier("?friend_setUndetectedDefector@Object@@QAEX_N@Z");
 		(obj->*call.member)(false);
 		if (draw && m_doDefectorFX)
 		{
@@ -219,7 +219,7 @@ UpdateSleepTime ObjectDefectionHelper::update()
 				void (*address)();
 				void (BfmeThingBXF::*member)(int);
 			} callBxf;
-			callBxf.address = j_0004067e;
+			callBxf.address = __identifier("?flash@Rva0041A2E0@@QAEXPBURGBColor@@@Z");
 			(draw->*callBxf.member)((int)&white);
 			{
 				AudioEventRTSTemp sound = *reinterpret_cast<AudioEventRTSTemp *>(
@@ -229,7 +229,7 @@ UpdateSleepTime ObjectDefectionHelper::update()
 					void (*address)();
 					void (AudioEventRTSTemp::*member)(UnsignedInt);
 				} callSetID;
-				callSetID.address = j_00019a6a;
+				callSetID.address = __identifier("?setObjectID@AudioEventRTS@@QAEXW4ObjectID@@@Z");
 				(sound.*callSetID.member)(obj->getID());
 				TheAudioClientUpdateView()->addAudioEvent(
 					reinterpret_cast<AudioEventRTS *>(&sound));
@@ -246,7 +246,7 @@ UpdateSleepTime ObjectDefectionHelper::update()
 			void (*address)();
 			void (Object::*member)(bool);
 		} call;
-		call.address = j_0001c864;
+		call.address = __identifier("?friend_setUndetectedDefector@Object@@QAEX_N@Z");
 		(obj->*call.member)(false);
 		return UPDATE_SLEEP_FOREVER;
 	}
@@ -266,7 +266,7 @@ UpdateSleepTime ObjectDefectionHelper::update()
 				void (*address)();
 				void (BfmeThingBXF::*member)(int);
 			} callBxf;
-			callBxf.address = j_0004067e;
+			callBxf.address = __identifier("?flash@Rva0041A2E0@@QAEXPBURGBColor@@@Z");
 			(draw->*callBxf.member)(0);
 			{
 				AudioEventRTSTemp sound = *reinterpret_cast<AudioEventRTSTemp *>(
@@ -276,7 +276,7 @@ UpdateSleepTime ObjectDefectionHelper::update()
 					void (*address)();
 					void (AudioEventRTSTemp::*member)(UnsignedInt);
 				} callSetID;
-				callSetID.address = j_00019a6a;
+				callSetID.address = __identifier("?setObjectID@AudioEventRTS@@QAEXW4ObjectID@@@Z");
 				(sound.*callSetID.member)(obj->getID());
 				TheAudioClientUpdateView()->addAudioEvent(
 					reinterpret_cast<AudioEventRTS *>(&sound));

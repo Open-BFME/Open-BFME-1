@@ -93,8 +93,8 @@ public:
 
 // Retail calls leave this TU through the incremental-link thunks at ILT
 // 0x18129 (construct) and 0x2d6a5 (destructor); name them directly.
-extern void j_00018129();
-extern void j_0002d6a5();
+extern "C" void __identifier("??0?$vector@URva00196D90Element@@V?$allocator@URva00196D90Element@@@_STL@@@_STL@@QAE@I@Z")();
+extern "C" void __identifier("??1Mem00197C60@@QAE@XZ")();
 
 class Rva0019A1D0Member : public _STL::vector<void *>
 {
@@ -127,9 +127,9 @@ void TeamsInfoRec::clear()
 {
 	{
 		typedef Rva0019A1D0Member *(Rva0019A1D0Member::*FnConstruct)( int );
-		union { void (*fn)(); FnConstruct call; } construct_thunk = { j_00018129 };
+		union { void (*fn)(); FnConstruct call; } construct_thunk = { __identifier("??0?$vector@URva00196D90Element@@V?$allocator@URva00196D90Element@@@_STL@@@_STL@@QAE@I@Z") };
 		typedef void (Rva0019A1D0Member::*FnDestruct)();
-		union { void (*fn)(); FnDestruct call; } destruct_thunk = { j_0002d6a5 };
+		union { void (*fn)(); FnDestruct call; } destruct_thunk = { __identifier("??1Mem00197C60@@QAE@XZ") };
 		Rva0019A1D0Member storage;
 		Rva0019A1D0Member *member = (storage.*construct_thunk.call)( 1 );
 		m_member.swap( *member );

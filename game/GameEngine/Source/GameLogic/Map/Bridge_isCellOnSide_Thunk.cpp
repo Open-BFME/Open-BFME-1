@@ -54,14 +54,14 @@ struct BridgeInfo
 
 // Retail's calls leave this TU through the incremental-link thunk at 0x1FFE1,
 // so the reference is made directly to the thunk, not to a stand-in name.
-extern void j_0001ffe1();
+extern "C" void __identifier("?LineInRegion@@YA_NPBUCoord2D@@0PBURegion2D@@@Z")();
 
 static __forceinline Bool lineInRegionThunk(const Coord2D *p1,
 	const Coord2D *p2, const Region2D *clipRegion)
 {
 	typedef Bool (__cdecl *Fn)(const Coord2D *, const Coord2D *,
 		const Region2D *);
-	return ((Fn)(void *)j_0001ffe1)(p1, p2, clipRegion);
+	return ((Fn)(void *)__identifier("?LineInRegion@@YA_NPBUCoord2D@@0PBURegion2D@@@Z"))(p1, p2, clipRegion);
 }
 
 // Retail reads the scale from the constant pool at 0x0109C344, which stores

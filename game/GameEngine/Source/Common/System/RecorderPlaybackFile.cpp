@@ -172,11 +172,11 @@ extern MessageStream *TheMessageStream;
 Int REPLAY_CRC_INTERVAL = 100;	// retail 0x012A7D18
 
 // Retail ILT 0x0004373E -> 0x00099490, RecorderClass::readReplayHeader.
-extern void j_0004373e();
+extern "C" void __identifier("?readReplayHeader@Rva00099490RecorderClass@@QAE_NAAUReplayHeader@1@@Z")();
 static __forceinline Bool readReplayHeader(RecorderClass *recorder, BfmeOwnVUL &header)
 {
 	typedef Bool (RecorderClass::*Fn)(BfmeOwnVUL &);
-	union { void (*fn)(); Fn call; } u = { j_0004373e };
+	union { void (*fn)(); Fn call; } u = { __identifier("?readReplayHeader@Rva00099490RecorderClass@@QAE_NAAUReplayHeader@1@@Z") };
 	return (recorder->*u.call)(header);
 }
 

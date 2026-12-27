@@ -8,8 +8,8 @@ struct PreferenceNode
 
 // 0x0000AEAC is a 5-byte ILT thunk (?j_0000aeac@@YAXXZ) to the preferences
 // map find at 0x00480600; the ?find@PreferenceMap pin has no definition, so
-// call through the thunk's own name.
-extern void j_0000aeac();
+// the call names the matched tree find there.
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva00080600Value@@URva00080600KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva00080600Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva00080600Value@@@1@ABVAsciiString@@@Z")();
 
 class PreferenceMap
 {
@@ -49,7 +49,7 @@ int OptionPreferences::getAudioLOD()
 			void (*raw)();
 			PreferenceNode *(PreferenceMap::*member)(const AsciiString &) const;
 		} route;
-		route.raw = j_0000aeac;
+		route.raw = __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva00080600Value@@URva00080600KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva00080600Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva00080600Value@@@1@ABVAsciiString@@@Z");
 		it = ( ( &m_prefs )->*route.member )( key );
 	}
 

@@ -249,10 +249,10 @@ struct BfmeContextSwitchDrawableView
 // Calls in the context arms are deliberately declaration-only.  This keeps
 // each retail call boundary visible to the compiler instead of inlining an
 // already-converted sibling body into this large dispatcher.
-extern void j_0000d495(void);
-extern void j_0000efe8(void);
-extern void j_0001df4d(void);
-extern void j_00034581(void);
+extern "C" void __identifier("?populateCommand@ControlBar@@IAEXPAVObject@@_N@Z")();
+extern "C" void __identifier("?populateMultiSelect@ControlBar@@IAEXXZ")();
+extern "C" void __identifier("?populateStructureInventory@ControlBar@@IAEXPAVObject@@_N@Z")();
+extern "C" void __identifier("?populateOCLTimer@ControlBar@@IAEXPAVObject@@@Z")();
 class Rva0049E780Calls {
 public:
     void commandSignature(Object *, Bool);
@@ -260,25 +260,25 @@ public:
     __forceinline void populateCommand(Object *object, Bool refresh) {
         typedef void (Rva0049E780Calls::*Method)(Object *, Bool);
         union { void (*raw)(void); Method member; } call;
-        call.raw = j_0000d495;
+        call.raw = __identifier("?populateCommand@ControlBar@@IAEXPAVObject@@_N@Z");
         (this->*call.member)(object, refresh);
     }
     __forceinline void populateStructureInventory(Object *object, Bool refresh) {
         typedef void (Rva0049E780Calls::*Method)(Object *, Bool);
         union { void (*raw)(void); Method member; } call;
-        call.raw = j_0001df4d;
+        call.raw = __identifier("?populateStructureInventory@ControlBar@@IAEXPAVObject@@_N@Z");
         (this->*call.member)(object, refresh);
     }
     __forceinline void populateOCLTimer(Object *object) {
         typedef void (Rva0049E780Calls::*Method)(Object *);
         union { void (*raw)(void); Method member; } call;
-        call.raw = j_00034581;
+        call.raw = __identifier("?populateOCLTimer@ControlBar@@IAEXPAVObject@@@Z");
         (this->*call.member)(object);
     }
     __forceinline void populateMultiSelect(void) {
         typedef void (Rva0049E780Calls::*Method)(void);
         union { void (*raw)(void); Method member; } call;
-        call.raw = j_0000efe8;
+        call.raw = __identifier("?populateMultiSelect@ControlBar@@IAEXXZ");
         (this->*call.member)();
     }
 };
@@ -346,8 +346,8 @@ public:
 	void invoke(void);
 };
 
-extern void j_00018f2f(void);
-extern void j_0003367c(void);
+extern "C" void __identifier("?bfmeTake@Gen_004AFA80@@QAEXPAVBfmeSourceCB@@@Z")();
+extern "C" void __identifier("?invoke@Rva0058C040@@QAEXXZ")();
 
 class BfmeTransitionMD;
 class Rva005127A0InGameChat;
@@ -3471,28 +3471,28 @@ public:
 // Calls reached only through their incremental-link thunks: the selection
 // controllability test on TheInGameUI (0x0043EC00), Object's attribute
 // modifier multiplier (0x001BFDD0) and the object accessor at 0x001BF670.
-extern void j_000221e2(void);
-extern void j_0002abf8(void);
-extern void j_000351d9(void);
+extern "C" void __identifier("?areSelectedObjectsControllable@InGameUI@@QBE_NXZ")();
+extern "C" void __identifier("?getAttributeModifierMultiplier@Object@@QBE_NHPAM@Z")();
+extern "C" void __identifier("?getCountermeasuresBehaviorInterface@Object@@QBEPBVCountermeasuresBehaviorInterface@@XZ")();
 class BfmeEvaluateContextCalls
 {
 public:
 	__forceinline Bool areSelectedObjectsControllable(void) {
 		typedef Bool (BfmeEvaluateContextCalls::*Method)(void);
 		union { void (*raw)(void); Method member; } call;
-		call.raw = j_000221e2;
+		call.raw = __identifier("?areSelectedObjectsControllable@InGameUI@@QBE_NXZ");
 		return (this->*call.member)();
 	}
 	__forceinline Bool getAttributeModifierMultiplier(Int type, Real *value) {
 		typedef Bool (BfmeEvaluateContextCalls::*Method)(Int, Real *);
 		union { void (*raw)(void); Method member; } call;
-		call.raw = j_0002abf8;
+		call.raw = __identifier("?getAttributeModifierMultiplier@Object@@QBE_NHPAM@Z");
 		return (this->*call.member)(type, value);
 	}
 	__forceinline BfmeEvaluateCompletionInterface *getCompletionInterface(void) {
 		typedef BfmeEvaluateCompletionInterface *(BfmeEvaluateContextCalls::*Method)(void);
 		union { void (*raw)(void); Method member; } call;
-		call.raw = j_000351d9;
+		call.raw = __identifier("?getCountermeasuresBehaviorInterface@Object@@QBEPBVCountermeasuresBehaviorInterface@@XZ");
 		return (this->*call.member)();
 	}
 };

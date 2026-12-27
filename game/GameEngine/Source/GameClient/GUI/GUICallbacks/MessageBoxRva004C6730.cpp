@@ -93,13 +93,13 @@ public:
 	void *m_node;
 };
 
-extern void j_0002e0b9();
+extern "C" void __identifier("?bfmeSendZB@@YAXPAX00VBfmeTagZB@@@Z")();
 extern void Rva008C5480();
 
 void Rva004C6730(UnicodeString title, UnicodeString body, GameWinMsgBoxFunc callback)
 {
 	if(!callback)
 		callback = Rva008C5480;
-	((void (__cdecl *)(int, const UnicodeString &, const UnicodeString &, Rva004C6430))j_0002e0b9)(
+	((void (__cdecl *)(int, const UnicodeString &, const UnicodeString &, Rva004C6430))__identifier("?bfmeSendZB@@YAXPAX00VBfmeTagZB@@@Z"))(
 		0, title, body, Bfme5RefPtr(Open2Handle(FunctorSlot(callback))));
 }

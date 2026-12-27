@@ -23,10 +23,10 @@ struct Rva003C1C50Coord
 	int y;
 };
 
-extern void j_0001036b();
-extern void j_0002e898();
-extern void j_0003688b();
-extern void j_00028cf9();
+extern "C" void __identifier("?rva003A3DC0@Rva003A3DC0Owner@@QAEXPAX@Z")();
+extern "C" void __identifier("?bfmeGoBOC@BfmeThingBOC@@QAEXPAUBfmePairBOC@@@Z")();
+extern "C" void __identifier("?m@Gen_003a3e80@@QAEXD@Z")();
+extern "C" void __identifier("?rva003A4C80@Rva003A48B0Owner@@QAEXABVAsciiString@@@Z")();
 
 
 class Rva003A5450
@@ -92,10 +92,10 @@ bool Glo012F1028Type::addItem( const UnicodeString &name,
 	item->m_label.set( label );
 	item->m_description.set( description );
 	item->m_finalFlag = finalFlag;
-	union { void (*fn)(); void ( Rva003A5450::*call )( const UnicodeString & ); } uUnicode = { j_0001036b };
-	union { void (*fn)(); void ( Rva003A5450::*call )( const Rva003C1C50Coord & ); } uCoord = { j_0002e898 };
-	union { void (*fn)(); void ( Rva003A5450::*call )( char ); } uFlag = { j_0003688b };
-	union { void (*fn)(); void ( Rva003A5450::*call )( const AsciiString & ); } uAscii = { j_00028cf9 };
+	union { void (*fn)(); void ( Rva003A5450::*call )( const UnicodeString & ); } uUnicode = { __identifier("?rva003A3DC0@Rva003A3DC0Owner@@QAEXPAX@Z") };
+	union { void (*fn)(); void ( Rva003A5450::*call )( const Rva003C1C50Coord & ); } uCoord = { __identifier("?bfmeGoBOC@BfmeThingBOC@@QAEXPAUBfmePairBOC@@@Z") };
+	union { void (*fn)(); void ( Rva003A5450::*call )( char ); } uFlag = { __identifier("?m@Gen_003a3e80@@QAEXD@Z") };
+	union { void (*fn)(); void ( Rva003A5450::*call )( const AsciiString & ); } uAscii = { __identifier("?rva003A4C80@Rva003A48B0Owner@@QAEXABVAsciiString@@@Z") };
 	( item->*uUnicode.call )( secondName );
 	( item->*uCoord.call )( coord );
 	( item->*uFlag.call )( flag );

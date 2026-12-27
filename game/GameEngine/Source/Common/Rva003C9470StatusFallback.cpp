@@ -165,7 +165,7 @@ public:
 	LivingWorldRegion *rva003C8A50(const AsciiString &regionName);
 };
 
-extern void j_00034982();
+extern "C" void __identifier("?copyTo@Rva003C6F60Object@@QAEXPAH@Z")();
 
 class Rva003C9470Key
 {
@@ -197,7 +197,7 @@ bool Rva003C9470Owner::fallback(Rva003C9470Key *key,
 			void (*plain)();
 			int *(Rva003C6F60Object::*member)(int *);
 		} copy;
-		copy.plain = j_00034982;
+		copy.plain = __identifier("?copyTo@Rva003C6F60Object@@QAEXPAH@Z");
 		int *pair = (object->*copy.member)((int *)&pairBuffer);
 		output->m_rawX = pair[0];
 		output->m_rawY = pair[1];

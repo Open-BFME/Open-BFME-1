@@ -77,7 +77,7 @@ public:
 		SaveFileType saveType, SnapshotType which, Bool showMessage);
 };
 
-extern void j_00020cd4();
+extern "C" void __identifier("?saveGame@GameState@@QAE?AW4SaveCode@@VAsciiString@@VUnicodeString@@W4SaveFileType@@W4SnapshotType@@_N@Z")();
 
 struct SaveGameCallTarget
 {
@@ -105,7 +105,7 @@ void Rva003BDB80GameState::autoSave()
 		void (*asFunction)();
 		SaveGameCall asMember;
 	} saveGameCast;
-	saveGameCast.asFunction = j_00020cd4;
+	saveGameCast.asFunction = __identifier("?saveGame@GameState@@QAE?AW4SaveCode@@VAsciiString@@VUnicodeString@@W4SaveFileType@@W4SnapshotType@@_N@Z");
 	SaveCode result = (reinterpret_cast<SaveGameCallTarget *>(TheGameState)->*
 		saveGameCast.asMember)(
 		AsciiString("00000000.sav"),

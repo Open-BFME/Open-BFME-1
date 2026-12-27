@@ -6,7 +6,7 @@
 #include <list>
 #include <set>
 
-extern void j_000193f8();
+extern "C" void __identifier("?rva00694700@@YGXPAVRva00694570@@@Z")();
 
 struct Gen_t_006939d0_p12cd
 {
@@ -51,6 +51,6 @@ Rva00694710AudioWorker::Rva00694710AudioWorker(void *context)
 	m_thread = 0;
 	m_stop = 0;
 	m_context = context;
-	m_thread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)j_000193f8,
+	m_thread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)__identifier("?rva00694700@@YGXPAVRva00694570@@@Z"),
 		this, 0, NULL);
 }

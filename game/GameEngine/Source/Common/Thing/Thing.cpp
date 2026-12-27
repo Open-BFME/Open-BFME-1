@@ -52,8 +52,8 @@
 
 // These callers encode distinct retail ILTs. The shared donor names also
 // describe other BFME bodies, so retain each observed call target locally.
-extern void j_000497d3();
-extern void j_000361ce();
+extern "C" void __identifier("?rva00132a20@Rva00132A20ThingMask@@QBE_NABV1@@Z")();
+extern "C" void __identifier("?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z")();
 class BfmeThingCallTarget
 {
 public:
@@ -67,7 +67,7 @@ inline Bool TEST_KINDOFMASK_ANY(const KindOfMaskType &value, const KindOfMaskTyp
 		void (*function)();
 		Bool (BfmeThingCallTarget::*method)(const KindOfMaskType &) const;
 	} target;
-	target.function = j_000497d3;
+	target.function = __identifier("?rva00132a20@Rva00132A20ThingMask@@QBE_NABV1@@Z");
 	return (reinterpret_cast<const BfmeThingCallTarget *>(&value)->*target.method)(mask);
 }
 
@@ -77,7 +77,7 @@ static inline void bfmeCopyThingTransform(Thing *thing, const Matrix3D *matrix)
 		void (*function)();
 		void (BfmeThingCallTarget::*method)(const Matrix3D *);
 	} target;
-	target.function = j_000361ce;
+	target.function = __identifier("?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z");
 	(reinterpret_cast<BfmeThingCallTarget *>(thing)->*target.method)(matrix);
 }
 

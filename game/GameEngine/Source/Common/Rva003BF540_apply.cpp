@@ -1,4 +1,4 @@
-extern void j_000048d1();
+extern "C" void __identifier("?bfmeSetCZ@BfmeOwnCZ@@QAEXH@Z")();
 
 class BfmeOwnCZ
 {
@@ -35,7 +35,7 @@ void Rva003BF540::apply( bool on )
 		{
 			typedef void (BfmeOwnCZ::*Call)( int );
 			union { void (*function)(); Call member; } route;
-			route.function = j_000048d1;
+			route.function = __identifier("?bfmeSetCZ@BfmeOwnCZ@@QAEXH@Z");
 			(m_items[ index ]->*route.member)( value );
 		}
 	}

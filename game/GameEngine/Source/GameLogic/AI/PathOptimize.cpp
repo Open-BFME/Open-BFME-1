@@ -106,9 +106,9 @@ extern AI *TheAI;						// 0x012EF214
 // The six-argument line test at 0x003EE8D0, reached through ILT 0x00014EE8.
 // Retail pushes optimize's Bool argument unconverted, while the ledger's
 // spelling of the callee takes an Int last argument (the callee forwards the
-// dword untouched); neither spelling fits the ILT window, so the call is made
-// through the thunk with the Bool view the caller compiles against.
-extern void j_00014ee8();
+// dword untouched); the call names the ledger's
+// spelling with the Bool view the caller compiles against.
+extern "C" void __identifier("?isLinePassable@Pathfinder@@QAEHPAVObject@@HW4PathfindLayerEnum@@PBUCoord3D@@2H@Z")();
 
 class BfmeLinePassableView
 {
@@ -125,7 +125,7 @@ static __forceinline Int bfmeIsLinePassable(Pathfinder *pathfinder, Object *obj,
 	typedef Int (BfmeLinePassableView::*Function)(Object *, Int,
 		PathfindLayerEnum, const Coord3D *, const Coord3D *, Bool);
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_00014ee8;
+	fn.raw = __identifier("?isLinePassable@Pathfinder@@QAEHPAVObject@@HW4PathfindLayerEnum@@PBUCoord3D@@2H@Z");
 	return (reinterpret_cast<BfmeLinePassableView *>(pathfinder)->*fn.member)(
 		obj, acceptableSurfaces, layer, start, end, blocked);
 }

@@ -79,7 +79,7 @@ enum CommandAvailability
 // The retail call uses the existing incremental-link thunk at ILT 0x000414D4.
 // Its generated declaration is niladic, so adapt its verified address to the
 // observed const __thiscall five-argument ABI without inventing a target pin.
-extern void j_000414d4(void);
+extern "C" void __identifier("?call@BfmeRva004A4240CommandAvailabilityView@@QBEHPBVCommandButton@@PAVGameWindow@@PAVObject@@PAM_N@Z")();
 struct ControlBarGetCommandAvailabilityThunk
 {
     CommandAvailability call(const CommandButton *command, GameWindow *window,
@@ -171,7 +171,7 @@ void ControlBar::updateSpecialPowerShortcut(void)
                 void (*asFunction)(void);
                 ControlBarGetCommandAvailabilityCall asMember;
             } availabilityCall;
-            availabilityCall.asFunction = j_000414d4;
+            availabilityCall.asFunction = __identifier("?call@BfmeRva004A4240CommandAvailabilityView@@QBEHPBVCommandButton@@PAVGameWindow@@PAVObject@@PAM_N@Z");
             availability =
                 (reinterpret_cast<const ControlBarGetCommandAvailabilityThunk *>(this)->*
                  availabilityCall.asMember)(

@@ -35,7 +35,7 @@
 class AudioEventRTS;
 extern AudioEventRTS BfmeTheEmptyAudioEvent;
 
-extern void j_0000286a();
+extern "C" void __identifier("?getPerUnitFx@ThingTemplate@@QBEPAXH@Z")();
 typedef union { void (*raw)(); void *(__stdcall *typed)( int ); } Q1SelectorFunction;
 
 // The independently carved boundary immediately before this family is a
@@ -49,7 +49,7 @@ void Rva00417110()
 	void *NAME()                                                          \
 	{                                                                     \
 		Q1SelectorFunction selector;                                        \
-		selector.raw = j_0000286a;                                          \
+		selector.raw = __identifier("?getPerUnitFx@ThingTemplate@@QBEPAXH@Z");                                          \
 		void *selected = selector.typed( ORDINAL );                         \
 		return selected ? selected : (void *)&BfmeTheEmptyAudioEvent;           \
 	}
@@ -66,7 +66,7 @@ Q1_SELECT_OR_FALLBACK( Rva004171E0, 0x5E )
 void *__stdcall Rva00417260( int selector )
 {
 	Q1SelectorFunction function;
-	function.raw = j_0000286a;
+	function.raw = __identifier("?getPerUnitFx@ThingTemplate@@QBEPAXH@Z");
 	void *selected;
 	switch ( selector )
 	{
@@ -81,7 +81,7 @@ void *__stdcall Rva00417260( int selector )
 void *__stdcall Rva004172A0( int selector )
 {
 	Q1SelectorFunction function;
-	function.raw = j_0000286a;
+	function.raw = __identifier("?getPerUnitFx@ThingTemplate@@QBEPAXH@Z");
 	void *selected;
 	switch ( selector )
 	{

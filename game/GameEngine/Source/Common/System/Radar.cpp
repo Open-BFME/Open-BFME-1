@@ -97,18 +97,18 @@ static inline Rva002EE330PlayerList *rva002EE330ThePlayers( void )
 	return (Rva002EE330PlayerList *)ThePlayerList;
 }
 
-extern void j_00009ca0();
-extern void j_0001483a();
-extern void j_000179bd();
-extern void j_0001e52e();
-extern void j_0001ff91();
-extern void j_00020824();
-extern void j_00024ca8();
-extern void j_0002ae23();
-extern void j_0003251f();
-extern void j_0003add7();
-extern void j_0003e77a();
-extern void j_00044f30();
+extern "C" void __identifier("?getIndicatorColor@Object@@QBEIXZ")();
+extern "C" void __identifier("?isNeutralControlled@Object@@QBE_NXZ")();
+extern "C" void __identifier("?isPlayerActive@Player@@QBE_NXZ")();
+extern "C" void __identifier("?getRadarPriority@Object@@QBE?AW4RadarPriorityType@@XZ")();
+extern "C" void __identifier("?isLocallyControlled@Object@@QBE_NXZ")();
+extern "C" void __identifier("?getControllingPlayer@Object@@QBEPAVPlayer@@XZ")();
+extern "C" void __identifier("?rva00107A50MakeColor@@YAIPAX@Z")();
+extern "C" void __identifier("?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z")();
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")();
+extern "C" void __identifier("?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z")();
+extern "C" void __identifier("?getRelationship@Player@@QBE?AW4Relationship@@PBVTeam@@@Z")();
+extern "C" void __identifier("?getNthPlayer@PlayerList@@QAEPAVPlayer@@H@Z")();
 extern "C" const char __identifier("??_7RadarObject@@6B@")[];
 
 static inline RadarPriorityType BfmeGetRadarPriority( const Object *object )
@@ -116,7 +116,7 @@ static inline RadarPriorityType BfmeGetRadarPriority( const Object *object )
 	struct CallObject { RadarPriorityType get() const; };
 	typedef RadarPriorityType (CallObject::*Call)() const;
 	union { void (*raw)(void); Call member; } call;
-	call.raw = j_0001e52e;
+	call.raw = __identifier("?getRadarPriority@Object@@QBE?AW4RadarPriorityType@@XZ");
 	return (((const CallObject *)object)->*call.member)();
 }
 
@@ -125,7 +125,7 @@ static inline Bool BfmeIsKindOf( const Object *object, KindOfType kind )
 	struct CallThing { Bool test( KindOfType ) const; };
 	typedef Bool (CallThing::*Call)( KindOfType ) const;
 	union { void (*raw)(void); Call member; } call;
-	call.raw = j_0003251f;
+	call.raw = __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z");
 	return (((const CallThing *)object)->*call.member)( kind );
 }
 
@@ -134,7 +134,7 @@ static inline Bool BfmeIsNeutralControlled( const Object *object )
 	struct CallObject { Bool test() const; };
 	typedef Bool (CallObject::*Call)() const;
 	union { void (*raw)(void); Call member; } call;
-	call.raw = j_0001483a;
+	call.raw = __identifier("?isNeutralControlled@Object@@QBE_NXZ");
 	return (((const CallObject *)object)->*call.member)();
 }
 
@@ -143,7 +143,7 @@ static inline Bool BfmeIsPlayerActive( const Player *player )
 	struct CallPlayer { Bool test() const; };
 	typedef Bool (CallPlayer::*Call)() const;
 	union { void (*raw)(void); Call member; } call;
-	call.raw = j_000179bd;
+	call.raw = __identifier("?isPlayerActive@Player@@QBE_NXZ");
 	return (((const CallPlayer *)player)->*call.member)();
 }
 
@@ -152,7 +152,7 @@ static inline Bool BfmeIsLocallyControlled( const Object *object )
 	struct CallObject { Bool test() const; };
 	typedef Bool (CallObject::*Call)() const;
 	union { void (*raw)(void); Call member; } call;
-	call.raw = j_0001ff91;
+	call.raw = __identifier("?isLocallyControlled@Object@@QBE_NXZ");
 	return (((const CallObject *)object)->*call.member)();
 }
 
@@ -161,7 +161,7 @@ static inline Player *BfmeGetControllingPlayer( const Object *object )
 	struct CallObject { Player *get() const; };
 	typedef Player *(CallObject::*Call)() const;
 	union { void (*raw)(void); Call member; } call;
-	call.raw = j_00020824;
+	call.raw = __identifier("?getControllingPlayer@Object@@QBEPAVPlayer@@XZ");
 	return (((const CallObject *)object)->*call.member)();
 }
 
@@ -170,7 +170,7 @@ static inline Color BfmeGetIndicatorColor( const Object *object )
 	struct CallObject { Color get() const; };
 	typedef Color (CallObject::*Call)() const;
 	union { void (*raw)(void); Call member; } call;
-	call.raw = j_00009ca0;
+	call.raw = __identifier("?getIndicatorColor@Object@@QBEIXZ");
 	return (((const CallObject *)object)->*call.member)();
 }
 
@@ -179,7 +179,7 @@ static inline Module *BfmeFindModule( const Object *object, NameKeyType key )
 	struct CallObject { Module *find( NameKeyType ) const; };
 	typedef Module *(CallObject::*Call)( NameKeyType ) const;
 	union { void (*raw)(void); Call member; } call;
-	call.raw = j_0002ae23;
+	call.raw = __identifier("?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z");
 	return (((const CallObject *)object)->*call.member)( key );
 }
 
@@ -188,7 +188,7 @@ static inline NameKeyType BfmeNameToKey( NameKeyGenerator *generator, const char
 	struct CallGenerator { NameKeyType key( const char * ); };
 	typedef NameKeyType (CallGenerator::*Call)( const char * );
 	union { void (*raw)(void); Call member; } call;
-	call.raw = j_0003add7;
+	call.raw = __identifier("?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z");
 	return (((CallGenerator *)generator)->*call.member)( name );
 }
 
@@ -197,14 +197,14 @@ static inline Relationship BfmeGetRelationship( const Player *player, const Team
 	struct CallPlayer { Relationship get( const Team * ) const; };
 	typedef Relationship (CallPlayer::*Call)( const Team * ) const;
 	union { void (*raw)(void); Call member; } call;
-	call.raw = j_0003e77a;
+	call.raw = __identifier("?getRelationship@Player@@QBE?AW4Relationship@@PBVTeam@@@Z");
 	return (((const CallPlayer *)player)->*call.member)( team );
 }
 
 static inline Color BfmeMakeColor( void *colorData )
 {
 	typedef Color (*Call)( void * );
-	Call call = (Call)j_00024ca8;
+	Call call = (Call)__identifier("?rva00107A50MakeColor@@YAIPAX@Z");
 	return call( colorData );
 }
 

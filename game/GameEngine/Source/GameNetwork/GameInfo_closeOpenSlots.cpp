@@ -309,7 +309,7 @@ void GameSlot::reset()
 // setSlot(Int, GameSlot) is called through its ILT thunk, so the body is
 // reached as a member call whose parameter stays by value (retail copies the
 // slot into the outgoing argument area itself).
-extern void j_0001da39();
+extern "C" void __identifier("?setSlot@GameInfo@@QAEXHVGameSlot@@@Z")();
 
 class GameInfo
 {
@@ -350,7 +350,7 @@ void GameInfo::closeOpenSlots()
 			{
 				void (*fn)();
 				SetSlotFn call;
-			} setSlot = { j_0001da39 };
+			} setSlot = { __identifier("?setSlot@GameInfo@@QAEXHVGameSlot@@@Z") };
 			(this->*setSlot.call)(i, newSlot);
 		}
 	}

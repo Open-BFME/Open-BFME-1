@@ -2754,12 +2754,12 @@ Bool Object::hasAnySpecialPower() const
 /**
  * Returns true if object currently has some kind of attack capability
  */
-extern void j_000261a2();
-extern void j_00027836();
-extern void j_0003251f();
-extern void j_00035c4c();
-extern void j_0003c8e9();
-extern void j_00044201();
+extern "C" void __identifier("?getCurrentVictim@AIUpdateInterface@@QBEPAVObject@@XZ")();
+extern "C" void __identifier("?bfmeIsOpen@Gen_0026EA30@@QBE_NH@Z")();
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")();
+extern "C" void __identifier("?getWhichTurretForWeaponSlot@AIUpdateInterface@@QBE?AW4WhichTurretType@@W4WeaponSlotType@@PAM1@Z")();
+extern "C" void __identifier("?getWeaponInWeaponSlot@WeaponSet@@QBEPAVWeapon@@W4WeaponSlotType@@@Z")();
+extern "C" void __identifier("?getSpawnBehaviorInterface@Object@@QBEPAVSpawnBehaviorInterface@@XZ")();
 
 struct Rva001C9C10Call {};
 
@@ -2820,7 +2820,7 @@ static __forceinline Bool routeIsKindOf(const Object *object, Int kind)
 {
 	typedef Bool (Rva001C9C10Call::*Call)(Int) const;
 	union { void (*raw)(); Call member; } route;
-	route.raw = j_0003251f;
+	route.raw = __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z");
 	return (reinterpret_cast<Rva001C9C10Call *>(const_cast<Object *>(object))->*route.member)(kind);
 }
 
@@ -2828,7 +2828,7 @@ static __forceinline Object *rva001C9C10Victim(const void *ai)
 {
 	typedef Object *(Rva001C9C10Call::*Call)() const;
 	union { void (*raw)(); Call member; } route;
-	route.raw = j_000261a2;
+	route.raw = __identifier("?getCurrentVictim@AIUpdateInterface@@QBEPAVObject@@XZ");
 	return (reinterpret_cast<Rva001C9C10Call *>(const_cast<void *>(ai))->*route.member)();
 }
 
@@ -2836,7 +2836,7 @@ static __forceinline Weapon *routeGetWeaponInWeaponSlot(const void *set, WeaponS
 {
 	typedef Weapon *(Rva001C9C10Call::*Call)(WeaponSlotType) const;
 	union { void (*raw)(); Call member; } route;
-	route.raw = j_0003c8e9;
+	route.raw = __identifier("?getWeaponInWeaponSlot@WeaponSet@@QBEPAVWeapon@@W4WeaponSlotType@@@Z");
 	return (reinterpret_cast<Rva001C9C10Call *>(const_cast<void *>(set))->*route.member)(slot);
 }
 
@@ -2844,7 +2844,7 @@ static __forceinline WhichTurretType rva001C9C10Turret(const void *ai, WeaponSlo
 {
 	typedef WhichTurretType (Rva001C9C10Call::*Call)(WeaponSlotType, Real *, Real *) const;
 	union { void (*raw)(); Call member; } route;
-	route.raw = j_00035c4c;
+	route.raw = __identifier("?getWhichTurretForWeaponSlot@AIUpdateInterface@@QBE?AW4WhichTurretType@@W4WeaponSlotType@@PAM1@Z");
 	return (reinterpret_cast<Rva001C9C10Call *>(const_cast<void *>(ai))->*route.member)(slot, angle, pitch);
 }
 
@@ -2852,7 +2852,7 @@ static __forceinline Bool rva001C9C10TurretOpen(const void *ai, Int turret)
 {
 	typedef Bool (Rva001C9C10Call::*Call)(Int) const;
 	union { void (*raw)(); Call member; } route;
-	route.raw = j_00027836;
+	route.raw = __identifier("?bfmeIsOpen@Gen_0026EA30@@QBE_NH@Z");
 	return (reinterpret_cast<Rva001C9C10Call *>(const_cast<void *>(ai))->*route.member)(turret);
 }
 
@@ -2860,7 +2860,7 @@ static __forceinline Rva001C9C10Spawn *routeGetSpawnBehaviorInterface(const Obje
 {
 	typedef Rva001C9C10Spawn *(Rva001C9C10Call::*Call)() const;
 	union { void (*raw)(); Call member; } route;
-	route.raw = j_00044201;
+	route.raw = __identifier("?getSpawnBehaviorInterface@Object@@QBEPAVSpawnBehaviorInterface@@XZ");
 	return (reinterpret_cast<Rva001C9C10Call *>(const_cast<Object *>(object))->*route.member)();
 }
 
@@ -5220,7 +5220,7 @@ Bool Object::canProduceUpgrade( const UpgradeTemplate *upgrade )
 //=============================================================================
 // Object::defect, and related methods                                        =
 //=============================================================================
-extern void j_00024d70();
+extern "C" void __identifier("?aiIdle@AICommandInterface@@QAEXW4CommandSourceType@@@Z")();
 
 // Retail reaches AIUpdateInterface +0x20 through the ILT thunk j_00024d70.
 class Rva00024D70AICommandCall
@@ -5324,7 +5324,7 @@ public:
 	BfmeDirtyablePartitionData *m_partitionData;
 };
 
-extern void j_0004067e();
+extern "C" void __identifier("?flash@Rva0041A2E0@@QAEXPBURGBColor@@@Z")();
 
 // Retail reaches the Drawable +0x0 thunk j_0004067e.
 class Rva0004067ECall
@@ -5333,10 +5333,10 @@ public:
 	unsigned char m_data[1];
 };
 
-extern void j_00047b27();
-extern void j_00026f35();
-extern void j_00019a6a();
-extern void j_0003ac88();
+extern "C" void __identifier("??0AudioEventRTS@@QAE@ABV0@@Z")();
+extern "C" void __identifier("??1AudioEventRTS@@UAE@XZ")();
+extern "C" void __identifier("?setObjectID@AudioEventRTS@@QAEXW4ObjectID@@@Z")();
+extern "C" void __identifier("?setPlayerIndex@AudioEventRTS@@QAEXH@Z")();
 
 // Retail constructs, destroys and updates this event through the ILT thunks
 // 0x00047b27 (copy ctor), 0x00026f35 (dtor), 0x00019a6a and 0x0003ac88.
@@ -5346,28 +5346,28 @@ public:
 	__forceinline BfmeAudioEventRTS(const BfmeAudioEventRTS &other)
 	{
 		typedef void (BfmeAudioEventRTS::*Fn)(const BfmeAudioEventRTS &other);
-		union { void (*fn)(); Fn call; } u = { j_00047b27 };
+		union { void (*fn)(); Fn call; } u = { __identifier("??0AudioEventRTS@@QAE@ABV0@@Z") };
 		(this->*u.call)(other);
 	}
 
 	__forceinline ~BfmeAudioEventRTS(void)
 	{
 		typedef void (BfmeAudioEventRTS::*Fn)(void);
-		union { void (*fn)(); Fn call; } u = { j_00026f35 };
+		union { void (*fn)(); Fn call; } u = { __identifier("??1AudioEventRTS@@UAE@XZ") };
 		(this->*u.call)();
 	}
 
 	__forceinline void setObjectID(UnsignedInt objectID)
 	{
 		typedef void (BfmeAudioEventRTS::*Fn)(UnsignedInt objectID);
-		union { void (*fn)(); Fn call; } u = { j_00019a6a };
+		union { void (*fn)(); Fn call; } u = { __identifier("?setObjectID@AudioEventRTS@@QAEXW4ObjectID@@@Z") };
 		(this->*u.call)(objectID);
 	}
 
 	__forceinline void setPlayerIndex(int playerIndex)
 	{
 		typedef void (BfmeAudioEventRTS::*Fn)(int playerIndex);
-		union { void (*fn)(); Fn call; } u = { j_0003ac88 };
+		union { void (*fn)(); Fn call; } u = { __identifier("?setPlayerIndex@AudioEventRTS@@QAEXH@Z") };
 		(this->*u.call)(playerIndex);
 	}
 
@@ -5495,7 +5495,7 @@ void Object::defect(Team *newTeam, UnsignedInt detectionTime)
 	if (ai)
 	{
 		typedef void (Rva00024D70AICommandCall::*Fn)(int source);
-		union { void (*fn)(); Fn call; } u = { j_00024d70 };
+		union { void (*fn)(); Fn call; } u = { __identifier("?aiIdle@AICommandInterface@@QAEXW4CommandSourceType@@@Z") };
 		(reinterpret_cast<Rva00024D70AICommandCall *>(
 			reinterpret_cast<char *>(ai) + 0x20)->*u.call)(2);
 	}
@@ -5505,7 +5505,7 @@ void Object::defect(Team *newTeam, UnsignedInt detectionTime)
 	if (drawable)
 	{
 		typedef void (Rva0004067ECall::*Fn)(int mode);
-		union { void (*fn)(); Fn call; } u = { j_0004067e };
+		union { void (*fn)(); Fn call; } u = { __identifier("?flash@Rva0041A2E0@@QAEXPBURGBColor@@@Z") };
 		(reinterpret_cast<Rva0004067ECall *>(drawable)->*u.call)(0);
 
 		Rva005A00B0MiscAudio *misc = ((Rva005A00B0AudioClient *)TheAudio)->getMiscAudio();

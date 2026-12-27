@@ -4993,34 +4993,34 @@ inline AsciiString::~AsciiString() { ((StringBase<char>*)this)->releaseBuffer();
 // receiver/stack ABI; MSVC 7.1 single-inheritance member pointers are one code
 // address. The native UpdateModule pointer-vector instantiation reuses the
 // existing verified overflow pin at 00036B79 -> 00389600.
-void j_00001370();
-void j_0000d558();
-void j_000032ab();
-void j_00022a57();
-void j_0003f23d();
-void j_000194cf();
-void j_0004a7a5();
-void j_00043eeb();
-void j_000313a9();
-void j_00007e32();
-void j_00041ff1();
-void j_000159c9();
-void j_0002df01();
-void j_000467d1();
-void j_00034c3e();
-void j_00044774();
-void j_000065e1();
-void j_0002bb43();
-void j_0001c85f();
-void j_00028597();
-void j_0004776c();
-void j_0002b7e7();
-void j_0001be28();
-void j_0000b532();
-void j_00038361();
-void j_0003ff67();
-void j_0003004e();
-void j_00015028();
+extern "C" void __identifier("?appendIntegerArgument@GameMessage@@QAEXH@Z")();
+extern "C" void __identifier("?appendTimestampArgument@GameMessage@@QAEXI@Z")();
+extern "C" void __identifier("?appendBooleanArgument@GameMessage@@QAEX_N@Z")();
+extern "C" void __identifier("?_bfme_updateLogicDebugFrame@ScriptEngine@@QAEXXZ")();
+extern "C" void __identifier("?isTimeFrozenDebug@ScriptEngine@@QAE_NXZ")();
+extern "C" void __identifier("?forceUnfreezeTime@ScriptEngine@@QAEXXZ")();
+extern "C" void __identifier("?isMultiplayer@RecorderClass@@QAE_NXZ")();
+extern "C" void __identifier("?getMode@RecorderClass@@QAE?AW4RecorderModeType@@XZ")();
+extern "C" void __identifier("?processPathfindQueue@Pathfinder@@QAEXXZ")();
+extern "C" void __identifier("?unitTimings@Rva0038C1E0UnitTimings@@QAEXXZ")();
+extern "C" void __identifier("?isCampaignVictorious@BfmeLivingWorldManager@@QAE_NXZ")();
+extern "C" void __identifier("?update@Rva00367810Entries@@QAEXXZ")();
+extern "C" void __identifier("?clear@CRCParameterCheck@@QAEXXZ")();
+extern "C" void __identifier("?update@StatsCollector@@QAEXXZ")();
+extern "C" void __identifier("?bfmeRebuild@BFMERopeDrawableGetPositionShim@@AAEXH@Z")();
+extern "C" void __identifier("?isMoving@AIUpdateInterface@@QBE_NXZ")();
+extern "C" void __identifier("?destroyPath@AIUpdateInterface@@QAEXXZ")();
+extern "C" void __identifier("?bfmeRecordTransform@Drawable@@QAEXI@Z")();
+extern "C" void __identifier("?checkDisabledStatus@Object@@QAEXXZ")();
+extern "C" void __identifier("?checkIgnoreAICommandStatus@Object@@QAEXXZ")();
+extern "C" void __identifier("?checkNoCollisionsStatus@Object@@QAEXXZ")();
+extern "C" void __identifier("?processCommandList@GameLogic@@QAEXXZ")();
+extern "C" void __identifier("?isInSinglePlayerGame@GameLogic@@QAE_NXZ")();
+extern "C" void __identifier("?getCRC@GameLogic@@QAEIPAVBfmeByteStream@@@Z")();
+extern "C" void __identifier("?bfme_processLogicCRC@GameLogic@@QAEXIHIPAVGameMessage@@_NPAVBfmeByteStream@@@Z")();
+extern "C" void __identifier("?logicMessageDispatcher@GameLogic@@QAEXPAVGameMessage@@PAX@Z")();
+extern "C" void __identifier("?bfmeClear@Gen_0038A6F0@@QAEXXZ")();
+extern "C" void __identifier("?processDestroyList@GameLogic@@AAEXXZ")();
 struct Rva0038DA10System {
     virtual void slot00(); virtual void slot04(); virtual void slot08();
     virtual void slot0C(); virtual void slot10(); virtual void slot14();
@@ -5054,22 +5054,22 @@ struct Rva0038DA10View {
     virtual void slotC8(); virtual void slotCC(); virtual void slotD0(); virtual bool slotD4();
 };
 struct Rva0038DA10Script : Rva0038DA10System {
-    void rva00339B10() { union { void (*entry)(); void (Rva0038DA10Script::*method)(); } fn; fn.entry=&j_00022a57; (this->*fn.method)(); } bool rva00336F20() { union { void (*entry)(); bool (Rva0038DA10Script::*method)(); } fn; fn.entry=&j_0003f23d; return (this->*fn.method)(); } void rva00337040() { union { void (*entry)(); void (Rva0038DA10Script::*method)(); } fn; fn.entry=&j_000194cf; (this->*fn.method)(); }
+    void rva00339B10() { union { void (*entry)(); void (Rva0038DA10Script::*method)(); } fn; fn.entry=&__identifier("?_bfme_updateLogicDebugFrame@ScriptEngine@@QAEXXZ"); (this->*fn.method)(); } bool rva00336F20() { union { void (*entry)(); bool (Rva0038DA10Script::*method)(); } fn; fn.entry=&__identifier("?isTimeFrozenDebug@ScriptEngine@@QAE_NXZ"); return (this->*fn.method)(); } void rva00337040() { union { void (*entry)(); void (Rva0038DA10Script::*method)(); } fn; fn.entry=&__identifier("?forceUnfreezeTime@ScriptEngine@@QAEXXZ"); (this->*fn.method)(); }
 };
 struct Rva0038DA10Network : Rva0038DA10View {};
 struct Rva0038DA10Client { char rva00[0xc4]; bool rvaC4; };
-struct Rva0038DA10Recorder : Rva0038DA10System { bool rva00097800() { union { void (*entry)(); bool (Rva0038DA10Recorder::*method)(); } fn; fn.entry=&j_0004a7a5; return (this->*fn.method)(); } int rva000977F0() { union { void (*entry)(); int (Rva0038DA10Recorder::*method)(); } fn; fn.entry=&j_00043eeb; return (this->*fn.method)(); } };
+struct Rva0038DA10Recorder : Rva0038DA10System { bool rva00097800() { union { void (*entry)(); bool (Rva0038DA10Recorder::*method)(); } fn; fn.entry=&__identifier("?isMultiplayer@RecorderClass@@QAE_NXZ"); return (this->*fn.method)(); } int rva000977F0() { union { void (*entry)(); int (Rva0038DA10Recorder::*method)(); } fn; fn.entry=&__identifier("?getMode@RecorderClass@@QAE?AW4RecorderModeType@@XZ"); return (this->*fn.method)(); } };
 struct Rva0038DA10AI : Rva0038DA10System { char rva04[8]; struct Rva003DC190* rva0C; };
-struct Rva003DC190 { void rva003DC190() { union { void (*entry)(); void (Rva003DC190::*method)(); } fn; fn.entry=&j_000313a9; (this->*fn.method)(); } };
-struct Rva0038C1E0 { bool rva00; void rva0038C1E0() { union { void (*entry)(); void (Rva0038C1E0::*method)(); } fn; fn.entry=&j_00007e32; (this->*fn.method)(); } };
-struct Rva0060D3D0 { bool rva0060D3D0() { union { void (*entry)(); bool (Rva0060D3D0::*method)(); } fn; fn.entry=&j_00041ff1; return (this->*fn.method)(); } };
-struct Rva00367810 { void rva00367810() { union { void (*entry)(); void (Rva00367810::*method)(); } fn; fn.entry=&j_000159c9; (this->*fn.method)(); } };
-struct Rva00065A40 { void rva00065A40() { union { void (*entry)(); void (Rva00065A40::*method)(); } fn; fn.entry=&j_0002df01; (this->*fn.method)(); } };
-struct Rva000A2E60 { void rva000A2E60() { union { void (*entry)(); void (Rva000A2E60::*method)(); } fn; fn.entry=&j_000467d1; (this->*fn.method)(); } };
+struct Rva003DC190 { void rva003DC190() { union { void (*entry)(); void (Rva003DC190::*method)(); } fn; fn.entry=&__identifier("?processPathfindQueue@Pathfinder@@QAEXXZ"); (this->*fn.method)(); } };
+struct Rva0038C1E0 { bool rva00; void rva0038C1E0() { union { void (*entry)(); void (Rva0038C1E0::*method)(); } fn; fn.entry=&__identifier("?unitTimings@Rva0038C1E0UnitTimings@@QAEXXZ"); (this->*fn.method)(); } };
+struct Rva0060D3D0 { bool rva0060D3D0() { union { void (*entry)(); bool (Rva0060D3D0::*method)(); } fn; fn.entry=&__identifier("?isCampaignVictorious@BfmeLivingWorldManager@@QAE_NXZ"); return (this->*fn.method)(); } };
+struct Rva00367810 { void rva00367810() { union { void (*entry)(); void (Rva00367810::*method)(); } fn; fn.entry=&__identifier("?update@Rva00367810Entries@@QAEXXZ"); (this->*fn.method)(); } };
+struct Rva00065A40 { void rva00065A40() { union { void (*entry)(); void (Rva00065A40::*method)(); } fn; fn.entry=&__identifier("?clear@CRCParameterCheck@@QAEXXZ"); (this->*fn.method)(); } };
+struct Rva000A2E60 { void rva000A2E60() { union { void (*entry)(); void (Rva000A2E60::*method)(); } fn; fn.entry=&__identifier("?update@StatsCollector@@QAEXXZ"); (this->*fn.method)(); } };
 // Existing matched callee at 0041B200; private ABI established independently
 // by BFMERopeDrawableInterpolatedPosition.cpp and its getPosition caller.
 class BFMERopeDrawableGetPositionShim { friend class Rva0038DA10GameLogic; void bfmeRebuild(int); };
-struct Rva00278830 { bool rva00278830() { union { void (*entry)(); bool (Rva00278830::*method)(); } fn; fn.entry=&j_00044774; return (this->*fn.method)(); } void rva0026F080() { union { void (*entry)(); void (Rva00278830::*method)(); } fn; fn.entry=&j_000065e1; (this->*fn.method)(); } };
+struct Rva00278830 { bool rva00278830() { union { void (*entry)(); bool (Rva00278830::*method)(); } fn; fn.entry=&__identifier("?isMoving@AIUpdateInterface@@QBE_NXZ"); return (this->*fn.method)(); } void rva0026F080() { union { void (*entry)(); void (Rva00278830::*method)(); } fn; fn.entry=&__identifier("?destroyPath@AIUpdateInterface@@QAEXXZ"); (this->*fn.method)(); } };
 struct Rva0038DA10Mask { unsigned bits; bool any() const { return bits!=0; } bool anyIntersectionWith(const Rva0038DA10Mask& other) const { return (bits&other.bits)!=0; } };
 struct Rva0038DA10Object {
     virtual void slot00(); virtual void slot04(); virtual void slot08(); virtual void slot0C();
@@ -5080,7 +5080,7 @@ struct Rva0038DA10Object {
     char rva9C[0xcc]; unsigned rva168; char rva16C[0x38]; unsigned rva1A4;
     char rva1A8[0x5c]; Rva00278830* rva204;
     Rva0038DA10Mask disabled() const { Rva0038DA10Mask m; m.bits=rva1A4;return m; }
-    void rva001C0BE0(unsigned a0) { union { void (*entry)(); void (Rva0038DA10Object::*method)(unsigned); } fn; fn.entry=&j_0002bb43; (this->*fn.method)(a0); } void rva001C5780() { union { void (*entry)(); void (Rva0038DA10Object::*method)(); } fn; fn.entry=&j_0001c85f; (this->*fn.method)(); } void rva001CE7B0() { union { void (*entry)(); void (Rva0038DA10Object::*method)(); } fn; fn.entry=&j_00028597; (this->*fn.method)(); } void rva001CE7F0() { union { void (*entry)(); void (Rva0038DA10Object::*method)(); } fn; fn.entry=&j_0004776c; (this->*fn.method)(); }
+    void rva001C0BE0(unsigned a0) { union { void (*entry)(); void (Rva0038DA10Object::*method)(unsigned); } fn; fn.entry=&__identifier("?bfmeRecordTransform@Drawable@@QAEXI@Z"); (this->*fn.method)(a0); } void rva001C5780() { union { void (*entry)(); void (Rva0038DA10Object::*method)(); } fn; fn.entry=&__identifier("?checkDisabledStatus@Object@@QAEXXZ"); (this->*fn.method)(); } void rva001CE7B0() { union { void (*entry)(); void (Rva0038DA10Object::*method)(); } fn; fn.entry=&__identifier("?checkIgnoreAICommandStatus@Object@@QAEXXZ"); (this->*fn.method)(); } void rva001CE7F0() { union { void (*entry)(); void (Rva0038DA10Object::*method)(); } fn; fn.entry=&__identifier("?checkNoCollisionsStatus@Object@@QAEXXZ"); (this->*fn.method)(); }
 };
 enum Rva0038DA10SleepTime { RVA0038DA10_SLEEP_NONE=1, RVA0038DA10_SLEEP_FOREVER=0x3fffffff };
 struct Rva0038DA10Interface { virtual Rva0038DA10SleepTime slot00(); virtual Rva0038DA10Mask slot04(); };
@@ -5118,9 +5118,9 @@ public:
     Rva0038DA10Module* current; char rva104[8]; int mode; char rva110[0xd]; bool rva11D;
     char rva11E[0x3e]; std::vector<void*> rva15C; int rva168; unsigned rva16C;
     char rva170[0x30]; int depth;
-    void rva00383050() { union { void (*entry)(); void (Rva0038DA10GameLogic::*method)(); } fn; fn.entry=&j_0002b7e7; (this->*fn.method)(); } bool rva00382B00() { union { void (*entry)(); bool (Rva0038DA10GameLogic::*method)(); } fn; fn.entry=&j_0001be28; return (this->*fn.method)(); } unsigned getCRC(BfmeByteStream* a0) { union { void (*entry)(); unsigned (Rva0038DA10GameLogic::*method)(BfmeByteStream*); } fn; fn.entry=&j_0000b532; return (this->*fn.method)(a0); }
-    void rva0038B430(unsigned a0,int a1,unsigned a2,Rva0038DA10Message* a3,bool a4,BfmeByteStream* a5) { union { void (*entry)(); void (Rva0038DA10GameLogic::*method)(unsigned,int,unsigned,Rva0038DA10Message*,bool,BfmeByteStream*); } fn; fn.entry=&j_00038361; (this->*fn.method)(a0,a1,a2,a3,a4,a5); }
-    void rva00397540(Rva0038DA10Message* a0,void* a1) { union { void (*entry)(); void (Rva0038DA10GameLogic::*method)(Rva0038DA10Message*,void*); } fn; fn.entry=&j_0003ff67; (this->*fn.method)(a0,a1); } void rva0038A6F0() { union { void (*entry)(); void (Rva0038DA10GameLogic::*method)(); } fn; fn.entry=&j_0003004e; (this->*fn.method)(); } void rva0038AE90() { union { void (*entry)(); void (Rva0038DA10GameLogic::*method)(); } fn; fn.entry=&j_00015028; (this->*fn.method)(); }
+    void rva00383050() { union { void (*entry)(); void (Rva0038DA10GameLogic::*method)(); } fn; fn.entry=&__identifier("?processCommandList@GameLogic@@QAEXXZ"); (this->*fn.method)(); } bool rva00382B00() { union { void (*entry)(); bool (Rva0038DA10GameLogic::*method)(); } fn; fn.entry=&__identifier("?isInSinglePlayerGame@GameLogic@@QAE_NXZ"); return (this->*fn.method)(); } unsigned getCRC(BfmeByteStream* a0) { union { void (*entry)(); unsigned (Rva0038DA10GameLogic::*method)(BfmeByteStream*); } fn; fn.entry=&__identifier("?getCRC@GameLogic@@QAEIPAVBfmeByteStream@@@Z"); return (this->*fn.method)(a0); }
+    void rva0038B430(unsigned a0,int a1,unsigned a2,Rva0038DA10Message* a3,bool a4,BfmeByteStream* a5) { union { void (*entry)(); void (Rva0038DA10GameLogic::*method)(unsigned,int,unsigned,Rva0038DA10Message*,bool,BfmeByteStream*); } fn; fn.entry=&__identifier("?bfme_processLogicCRC@GameLogic@@QAEXIHIPAVGameMessage@@_NPAVBfmeByteStream@@@Z"); (this->*fn.method)(a0,a1,a2,a3,a4,a5); }
+    void rva00397540(Rva0038DA10Message* a0,void* a1) { union { void (*entry)(); void (Rva0038DA10GameLogic::*method)(Rva0038DA10Message*,void*); } fn; fn.entry=&__identifier("?logicMessageDispatcher@GameLogic@@QAEXPAVGameMessage@@PAX@Z"); (this->*fn.method)(a0,a1); } void rva0038A6F0() { union { void (*entry)(); void (Rva0038DA10GameLogic::*method)(); } fn; fn.entry=&__identifier("?bfmeClear@Gen_0038A6F0@@QAEXXZ"); (this->*fn.method)(); } void rva0038AE90() { union { void (*entry)(); void (Rva0038DA10GameLogic::*method)(); } fn; fn.entry=&__identifier("?processDestroyList@GameLogic@@AAEXXZ"); (this->*fn.method)(); }
 };
 extern class ScriptEngine *TheScriptEngine;
 // 012F1600 is EA's tactical view singleton; GameClient/View.h declares TheTacticalView.

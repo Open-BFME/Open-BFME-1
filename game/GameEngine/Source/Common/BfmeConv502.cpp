@@ -4,7 +4,7 @@ struct BfmePairBOC
 	void *m_bfmeTwo;
 };
 
-extern "C" void __cdecl __identifier("?j_00020509@@YAXXZ")();
+extern "C" void __identifier("?rva003A44A0@Gen003BDE80Element@@QAEX_N@Z")();
 typedef void (__stdcall *BfmeTailBOCThunk)(int flag);
 
 class BfmeThingBOC
@@ -20,5 +20,5 @@ void BfmeThingBOC::bfmeGoBOC(BfmePairBOC *pair)
 {
 	m_bfmeA = pair->m_bfmeOne;
 	m_bfmeB = pair->m_bfmeTwo;
-	((BfmeTailBOCThunk)&__identifier("?j_00020509@@YAXXZ"))(1);
+	((BfmeTailBOCThunk)&__identifier("?rva003A44A0@Gen003BDE80Element@@QAEX_N@Z"))(1);
 }
