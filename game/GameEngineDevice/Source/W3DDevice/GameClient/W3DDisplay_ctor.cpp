@@ -14,13 +14,37 @@ public:
 	int m_name;
 };
 
+extern "C" void __identifier("?handle@Rva006FA6E0@@W7AEXXZ")() throw(...);
+extern "C" void __identifier("?LoadPostProcess@ParticleSystemManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?GetSnapshotName@ParticleSystemManager@@UAEPBDXZ")() throw(...);
+extern "C" void __identifier("?method@Rva005C9FC0@@QAEXAAVXfer@@@Z")() throw(...);
 class DisplaySecond
 {
 public:
-	virtual void slot0();
-	virtual void slot1();
-	virtual void slot2();
-	virtual void slot3();
+	virtual void slot0()
+	{
+		union { void (*symbol)(); void (DisplaySecond::*member)(); } call;
+		call.symbol = &__identifier("?handle@Rva006FA6E0@@W7AEXXZ");
+		(this->*call.member)();
+	}
+	virtual void slot1()
+	{
+		union { void (*symbol)(); void (DisplaySecond::*member)(); } call;
+		call.symbol = &__identifier("?LoadPostProcess@ParticleSystemManager@@UAEXXZ");
+		(this->*call.member)();
+	}
+	virtual void slot2()
+	{
+		union { void (*symbol)(); void (DisplaySecond::*member)(); } call;
+		call.symbol = &__identifier("?GetSnapshotName@ParticleSystemManager@@UAEPBDXZ");
+		(this->*call.member)();
+	}
+	virtual void slot3()
+	{
+		union { void (*symbol)(); void (DisplaySecond::*member)(); } call;
+		call.symbol = &__identifier("?method@Rva005C9FC0@@QAEXAAVXfer@@@Z");
+		(this->*call.member)();
+	}
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/Display.h

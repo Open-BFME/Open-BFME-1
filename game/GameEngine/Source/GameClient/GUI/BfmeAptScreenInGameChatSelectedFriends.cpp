@@ -291,13 +291,19 @@ public:
 	virtual ~Open2Counted();
 	int m_refs;
 };
+extern "C" void __identifier("?invoke@Rva004C5690Functor@@QAEXXZ")() throw(...);
 class Rva010FDFACFunctorSlotWrapper : public Open2Counted
 {
 public:
 	Rva010FDFACFunctorSlotWrapper( const FunctorSlot &slot )
 		: m_callback( slot.m_callback ) {}
 	virtual ~Rva010FDFACFunctorSlotWrapper();
-	virtual void invoke();
+	virtual void invoke()
+	{
+		union { void (*symbol)(); void (Rva010FDFACFunctorSlotWrapper::*member)(); } call;
+		call.symbol = &__identifier("?invoke@Rva004C5690Functor@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void ( *m_callback )();
 };
 

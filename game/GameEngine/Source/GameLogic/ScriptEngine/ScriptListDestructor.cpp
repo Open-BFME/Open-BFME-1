@@ -35,11 +35,17 @@ public:
 	void deleteInstance(int destroy);
 };
 
+extern "C" void __identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Scripts.h
 class ScriptListInterface
 {
 public:
-	virtual void reset();
+	virtual void reset()
+	{
+		union { void (*symbol)(); void (ScriptListInterface::*member)(); } call;
+		call.symbol = &__identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z");
+		(this->*call.member)();
+	}
 	~ScriptListInterface() {}
 };
 

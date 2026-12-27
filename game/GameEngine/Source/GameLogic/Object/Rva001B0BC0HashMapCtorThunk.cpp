@@ -39,15 +39,33 @@ bool operator<(const Rva001B0BC0Value &, const Rva001B0BC0Value &);
 
 typedef _STL::pair<const int, Rva001B0BC0Value> Rva001B0BC0MapPair;
 
+extern "C" void __identifier("?dup_001b08a0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Rva001B08B0Noop@@YAXXZ")() throw(...);
 // address-derived
 class Rva001B0BC0Store : public SubsystemInterface
 {
 public:
 	Rva001B0BC0Store();
 	virtual ~Rva001B0BC0Store();
-	virtual void init();
-	virtual void reset();
-	virtual void update();
+	virtual void init()
+	{
+		union { void (*symbol)(); void (Rva001B0BC0Store::*member)(); } call;
+		call.symbol = &__identifier("?dup_001b08a0@@YAXXZ");
+		(this->*call.member)();
+	}
+	virtual void reset()
+	{
+		union { void (*symbol)(); void (Rva001B0BC0Store::*member)(); } call;
+		call.symbol = &__identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ");
+		(this->*call.member)();
+	}
+	virtual void update()
+	{
+		union { void (*symbol)(); void (Rva001B0BC0Store::*member)(); } call;
+		call.symbol = &__identifier("?Rva001B08B0Noop@@YAXXZ");
+		(this->*call.member)();
+	}
 
 private:
 	_STL::hash_map<int, Rva001B0BC0Value, _STL::hash<int>, _STL::equal_to<int>, _STL::allocator<Rva001B0BC0MapPair> > m_map;

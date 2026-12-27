@@ -54,12 +54,18 @@ protected:
 	};
 };
 
+extern "C" void __identifier("?updateProgress@Rva00490350Derived@@UAEXH@Z")() throw(...);
 class Rva00490350Derived : public Rva00490350Base
 {
 public:
 	Rva00490350Derived( int arg, int token );
 	virtual ~Rva00490350Derived();
-	virtual void slot1();
+	virtual void slot1()
+	{
+		union { void (*symbol)(); void (Rva00490350Derived::*member)(); } call;
+		call.symbol = &__identifier("?updateProgress@Rva00490350Derived@@UAEXH@Z");
+		(this->*call.member)();
+	}
 };
 
 Rva00490350Derived::Rva00490350Derived( int arg, int token )

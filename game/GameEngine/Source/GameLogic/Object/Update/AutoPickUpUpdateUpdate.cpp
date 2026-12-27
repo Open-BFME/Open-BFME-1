@@ -42,11 +42,17 @@ public:
     PartitionFilter *link(PartitionFilter *next);
     PartitionFilter *m_next;
 };
+extern "C" void __identifier("?allow@Rva001DCC20Filter@@QAE_NPAVObject@@@Z")() throw(...);
 class Rva001DCBB0Filter : public PartitionFilter {
 public:
     Rva001DCBB0Filter(Player *player, Bool match) : m_player(player), m_match(match) {}
     virtual ~Rva001DCBB0Filter() {}
-    virtual bool Allow(const Object &) const;
+    virtual bool Allow(const Object &a1) const
+    {
+        union { void (*symbol)(); bool (Rva001DCBB0Filter::*member)(const Object &) const; } call;
+        call.symbol = &__identifier("?allow@Rva001DCC20Filter@@QAE_NPAVObject@@@Z");
+        return (this->*call.member)(a1);
+    }
     Player *m_player;
     Bool m_match;
 };

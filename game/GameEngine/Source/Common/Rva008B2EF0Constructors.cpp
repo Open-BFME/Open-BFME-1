@@ -66,12 +66,18 @@ struct Rva0089C860State
     int m_third;
 };
 
+extern "C" void __identifier("?release@Rva00899560Value@@UAEXXZ")() throw(...);
 class Rva00899F00Base : public Rva00899560Value
 {
 public:
     Rva00899F00Base(unsigned int argument0, int argument1);
     virtual ~Rva00899F00Base();
-    virtual void rva008991B0();
+    virtual void rva008991B0()
+    {
+        union { void (*symbol)(); void (Rva00899F00Base::*member)(); } call;
+        call.symbol = &__identifier("?release@Rva00899560Value@@UAEXXZ");
+        (this->*call.member)();
+    }
 
 private:
     Rva0089C860State m_state;

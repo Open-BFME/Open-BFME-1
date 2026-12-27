@@ -24,7 +24,7 @@ protected:
 	const ModuleData *m_moduleData;
 	Object *m_object;
 };
-class BehaviorModuleInterface { public: virtual void slot(); };
+class BehaviorModuleInterface { public: virtual void slot() = 0; };
 class UpdateModuleInterface { public: virtual void slot(); };
 
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface

@@ -112,12 +112,18 @@ private:
 	void *m_bfmeItem;
 };
 
+extern "C" void __identifier("?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ")() throw(...);
 class Gen_008AB8E0
 {
 public:
 	~Gen_008AB8E0(void);
 
-	virtual void bfmeSlot0(void);
+	virtual void bfmeSlot0()
+	{
+		union { void (*symbol)(); void (Gen_008AB8E0::*member)(); } call;
+		call.symbol = &__identifier("?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ");
+		(this->*call.member)();
+	}
 
 private:
 	char m_bfmeHead[0x10 - 4];

@@ -14,10 +14,16 @@
 // constructor has an SEH frame at all: if the SubsystemInterface constructor
 // throws, that base has to come down again.
 
+extern "C" void __identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z")() throw(...);
 class BfmeSnapshotBase
 {
 public:
-	virtual void bfmeSlot0(void);
+	virtual void bfmeSlot0()
+	{
+		union { void (*symbol)(); void (BfmeSnapshotBase::*member)(); } call;
+		call.symbol = &__identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z");
+		(this->*call.member)();
+	}
 	~BfmeSnapshotBase();
 };
 

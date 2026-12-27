@@ -28,7 +28,7 @@ public:
 		m_flag = flag;
 	}
 	virtual ~Rva00490350Base();
-	virtual void slot1();
+	virtual void slot1() = 0;
 
 protected:
 	Rva00490350Base *m_link;
@@ -37,6 +37,7 @@ protected:
 	char m_flagPadding[ 3 ];
 };
 
+extern "C" void __identifier("?update@LoadScreen@@UAEXH@Z")() throw(...);
 class Rva00490470 : public Rva00490350Base
 {
 public:
@@ -45,7 +46,12 @@ public:
 	{
 	}
 	virtual ~Rva00490470();
-	virtual void slot1();
+	virtual void slot1()
+	{
+		union { void (*symbol)(); void (Rva00490470::*member)(); } call;
+		call.symbol = &__identifier("?update@LoadScreen@@UAEXH@Z");
+		(this->*call.member)();
+	}
 };
 
 class ClientSubsystem

@@ -144,6 +144,7 @@ public:
 	virtual void onDie( const class DamageInfo *damageInfo ) = 0;
 };
 
+extern "C" void __identifier("?transfer@VersionedRecord37A610@@QAEXPAVMidVirtualSlot90Receiver@@@Z")() throw(...);
 class DamageInfoInput
 {
 public:
@@ -168,7 +169,12 @@ public:
 		m_field40 = 0;
 		m_field44 = 1.0f;
 	}
-	virtual void xfer();
+	virtual void xfer()
+	{
+		union { void (*symbol)(); void (DamageInfoInput::*member)(); } call;
+		call.symbol = &__identifier("?transfer@VersionedRecord37A610@@QAEXPAVMidVirtualSlot90Receiver@@@Z");
+		(this->*call.member)();
+	}
 
 	UnsignedInt m_field04;
 	unsigned short m_field08;
@@ -190,23 +196,35 @@ public:
 	Real m_field44;
 };
 
+extern "C" void __identifier("?bfmeSeed@Gen_0037A750@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 class DamageInfoOutput
 {
 public:
 	__forceinline DamageInfoOutput() : m_actualDamageDealt( 0 ), m_actualDamageClipped( 0 ), m_noEffect( false ) {}
-	virtual void xfer();
+	virtual void xfer()
+	{
+		union { void (*symbol)(); void (DamageInfoOutput::*member)(); } call;
+		call.symbol = &__identifier("?bfmeSeed@Gen_0037A750@@QAEXPAVBfmeSeedTarget@@@Z");
+		(this->*call.member)();
+	}
 
 	Real m_actualDamageDealt;
 	Real m_actualDamageClipped;
 	Bool m_noEffect;
 };
 
+extern "C" void __identifier("?bfmeTakeHP@BfmeThingHP@@QAEXPAVBfmeItemHP@@@Z")() throw(...);
 class DamageInfo
 {
 public:
 	__forceinline DamageInfo() {}
 	__forceinline explicit DamageInfo( int ) {}
-	virtual void xfer();
+	virtual void xfer()
+	{
+		union { void (*symbol)(); void (DamageInfo::*member)(); } call;
+		call.symbol = &__identifier("?bfmeTakeHP@BfmeThingHP@@QAEXPAVBfmeItemHP@@@Z");
+		(this->*call.member)();
+	}
 
 	DamageInfoInput in;
 	DamageInfoOutput out;

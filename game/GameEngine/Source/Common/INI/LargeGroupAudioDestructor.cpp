@@ -33,11 +33,17 @@ static __forceinline void Gen0082E5F0(void *memory, unsigned int bytes)
 // 0x0004A5A7, so it is referenced by address, not by a spelled-out member.
 extern void j_0004a5a7();
 
+extern "C" void __identifier("?Rva003CEFE0NoOp@@YAXXZ")() throw(...);
 class HordeContainModuleDataBase
 {
 public:
 	virtual ~HordeContainModuleDataBase() {}
-	virtual void bfmeSlot0();
+	virtual void bfmeSlot0()
+	{
+		union { void (*symbol)(); void (HordeContainModuleDataBase::*member)(); } call;
+		call.symbol = &__identifier("?Rva003CEFE0NoOp@@YAXXZ");
+		(this->*call.member)();
+	}
 };
 
 class GenLargeGroupAudioElement

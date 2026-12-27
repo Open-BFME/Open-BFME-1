@@ -64,6 +64,7 @@ protected:
 
 enum { MAX_PLAYER_COUNT = 32 };
 
+extern "C" void __identifier("?rva0035F600@VictoryConditions@@UAEXABVAsciiString@@_N00@Z")() throw(...);
 class VictoryConditions : public VictoryConditionsInterface
 {
 public:
@@ -86,7 +87,12 @@ public:
 	virtual Bool amIObserver( void );
 	virtual UnsignedInt getEndFrame( void );
 
-	virtual void showEndGame(void *a, void *b, void *c, void *d);
+	virtual void showEndGame(void *a, void *b, void *c, void *d)
+	{
+		union { void (*symbol)(); void (VictoryConditions::*member)(void *, void *, void *, void *); } call;
+		call.symbol = &__identifier("?rva0035F600@VictoryConditions@@UAEXABVAsciiString@@_N00@Z");
+		(this->*call.member)(a, b, c, d);
+	}
 	virtual void hideEndGame( void );
 	virtual Bool isPlayerDefeated(Int index);
 	virtual void updateEndGame( void );

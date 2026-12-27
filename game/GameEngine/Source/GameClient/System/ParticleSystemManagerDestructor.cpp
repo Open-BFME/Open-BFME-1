@@ -118,6 +118,9 @@ typedef std::hash_map<AsciiString, ParticleSystemTemplate *, rts::hash<AsciiStri
 	rts::equal_to<AsciiString> > TemplateMap;
 typedef std::list<BfmeParticleSystemHandle> ParticleSystemList;
 
+extern "C" void __identifier("?LoadPostProcess@ParticleSystemManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?setOnScreenParticleCount@ParticleSystemManager@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?GetSnapshotName@ParticleSystemManager@@UAEPBDXZ")() throw(...);
 class ParticleSystemManager : public SubsystemInterface, public Snapshot
 {
 public:
@@ -129,11 +132,29 @@ public:
 	virtual void setOnScreenParticleCount(int count);
 	virtual void doParticles(void *) = 0;
 	virtual void queueParticleRender() = 0;
-	virtual void preloadAssets(int timeOfDay);
+	virtual void preloadAssets(int timeOfDay)
+	{
+		struct Body {};
+		union { void (*symbol)(); void (Body::*member)(int); } call;
+		call.symbol = &__identifier("?setOnScreenParticleCount@ParticleSystemManager@@UAEXH@Z");
+		(reinterpret_cast<Body &>(static_cast<SubsystemInterface &>(*this)).*call.member)(timeOfDay);
+	}
 
 protected:
-	virtual void crc(void *);
-	virtual void xfer(void *);
+	virtual void crc(void *a1)
+	{
+		struct Body {};
+		union { void (*symbol)(); void (Body::*member)(void *); } call;
+		call.symbol = &__identifier("?LoadPostProcess@ParticleSystemManager@@UAEXXZ");
+		(reinterpret_cast<Body &>(static_cast<Snapshot &>(*this)).*call.member)(a1);
+	}
+	virtual void xfer(void *a1)
+	{
+		struct Body {};
+		union { void (*symbol)(); void (Body::*member)(void *); } call;
+		call.symbol = &__identifier("?GetSnapshotName@ParticleSystemManager@@UAEPBDXZ");
+		(reinterpret_cast<Body &>(static_cast<Snapshot &>(*this)).*call.member)(a1);
+	}
 	virtual void loadPostProcess();
 
 	void *m_allParticlesHead[14];

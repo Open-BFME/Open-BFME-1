@@ -34,6 +34,9 @@ public:
 	int m_14, m_18, m_1c, m_20, m_24;
 };
 
+extern "C" void __identifier("?Rva00360A10Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00362bd0@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?xfer@LivingWorldPlayerArmy@@UAEXPAVXfer@@@Z")() throw(...);
 class BfmeOwnVUM
 {
 public:
@@ -41,9 +44,24 @@ public:
 	~BfmeOwnVUM();
 	virtual void bfmeSlot0VUM();
 	virtual void bfmeSlot1VUM();
-	virtual void bfmeSlot2VUM();
-	virtual void bfmeSlot3VUM();
-	virtual void bfmeSlot4VUM();
+	virtual void bfmeSlot2VUM()
+	{
+		union { void (*symbol)(); void (BfmeOwnVUM::*member)(); } call;
+		call.symbol = &__identifier("?Rva00360A10Noop@@YAXXZ");
+		(this->*call.member)();
+	}
+	virtual void bfmeSlot3VUM()
+	{
+		union { void (*symbol)(); void (BfmeOwnVUM::*member)(); } call;
+		call.symbol = &__identifier("?m@Gen_00362bd0@@QAEIXZ");
+		(this->*call.member)();
+	}
+	virtual void bfmeSlot4VUM()
+	{
+		union { void (*symbol)(); void (BfmeOwnVUM::*member)(); } call;
+		call.symbol = &__identifier("?xfer@LivingWorldPlayerArmy@@UAEXPAVXfer@@@Z");
+		(this->*call.member)();
+	}
 
 private:
 	AsciiString m_04;

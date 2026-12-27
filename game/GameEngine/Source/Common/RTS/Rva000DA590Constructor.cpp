@@ -14,14 +14,32 @@
 
 class Xfer;
 
+extern "C" void __identifier("?Rva000D4010Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?xfer@Rva000D74B0Map@@MAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva000D4020Named@@QBEPBDXZ")() throw(...);
 class Rva000DA590PoolObject
 {
 public:
 	Rva000DA590PoolObject() {}
 	virtual ~Rva000DA590PoolObject();
-	virtual void crc(Xfer *xfer);
-	virtual void xfer(Xfer *xfer);
-	virtual void loadPostProcess();
+	virtual void crc(Xfer *xfer)
+	{
+		union { void (*symbol)(); void (Rva000DA590PoolObject::*member)(Xfer *); } call;
+		call.symbol = &__identifier("?Rva000D4010Noop@@YAXXZ");
+		(this->*call.member)(xfer);
+	}
+	virtual void xfer(Xfer *xfer)
+	{
+		union { void (*symbol)(); void (Rva000DA590PoolObject::*member)(Xfer *); } call;
+		call.symbol = &__identifier("?name@Rva000D4020Named@@QBEPBDXZ");
+		(this->*call.member)(xfer);
+	}
+	virtual void loadPostProcess()
+	{
+		union { void (*symbol)(); void (Rva000DA590PoolObject::*member)(); } call;
+		call.symbol = &__identifier("?xfer@Rva000D74B0Map@@MAEXPAVXfer@@@Z");
+		(this->*call.member)();
+	}
 };
 
 class Rva000DA590HashTable

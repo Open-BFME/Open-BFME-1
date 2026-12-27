@@ -27,6 +27,7 @@ public:
 	}
 };
 
+extern "C" void __identifier("?bfmeKillVE@BfmeThingVE@@QAEPAXH@Z")() throw(...);
 class BfmeParserBindingBaseVE
 {
 public:
@@ -38,8 +39,13 @@ public:
 			label, parentLabel, bfmeChunkParserVE, this);
 	}
 
-	virtual void bfmeSlot0(void);
-	virtual void bfmeSlot1(void);
+	virtual void bfmeSlot0()
+	{
+		union { void (*symbol)(); void (BfmeParserBindingBaseVE::*member)(); } call;
+		call.symbol = &__identifier("?bfmeKillVE@BfmeThingVE@@QAEPAXH@Z");
+		(this->*call.member)();
+	}
+	virtual void bfmeSlot1(void) = 0;
 
 private:
 	BfmeParserRegistryVE *m_registry;
@@ -49,6 +55,7 @@ private:
 #pragma pointers_to_members(full_generality, multiple_inheritance)
 typedef bool (SidesList::*BfmeSidesListChunkCallback)(DataChunkInput &, DataChunkInfo *);
 
+extern "C" void __identifier("?invoke@Rva00192120FunctorInvoker@@QAEXXZ")() throw(...);
 class BfmeParserBindingVE : public BfmeParserBindingBaseVE
 {
 public:
@@ -56,7 +63,13 @@ public:
 		DataChunkInput *input, const AsciiString &label, const AsciiString &parentLabel);
 
 	virtual void bfmeSlot0(void);
-	virtual void bfmeSlot1(void);
+	virtual void bfmeSlot1()
+	{
+		struct __single_inheritance Body {};
+		union { void (*symbol)(); void (Body::*member)(); } call;
+		call.symbol = &__identifier("?invoke@Rva00192120FunctorInvoker@@QAEXXZ");
+		(reinterpret_cast<Body &>(*this).*call.member)();
+	}
 
 private:
 	SidesList *m_owner;

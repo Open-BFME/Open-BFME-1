@@ -125,18 +125,18 @@ public:
 	virtual ~File();							// slot 0
 	virtual Bool open( const char *filename, Int access = 0 );	// slot 1
 	virtual void close( void );					// slot 2
-	virtual Int read( void *buffer, Int bytes );			// slot 3
-	virtual Int write( const void *buffer, Int bytes );		// slot 4
-	virtual Int seek( Int bytes, Int mode );				// slot 5
-	virtual void nextLine( char *buf, Int bufSize );		// slot 6
-	virtual Bool scanInt( Int &newInt );				// slot 7
-	virtual Bool scanReal( Real &newReal );				// slot 8
-	virtual Bool scanString( AsciiString &newString );		// slot 9
+	virtual Int read( void *buffer, Int bytes ) = 0;			// slot 3
+	virtual Int write( const void *buffer, Int bytes ) = 0;		// slot 4
+	virtual Int seek( Int bytes, Int mode ) = 0;				// slot 5
+	virtual void nextLine( char *buf, Int bufSize ) = 0;		// slot 6
+	virtual Bool scanInt( Int &newInt ) = 0;				// slot 7
+	virtual Bool scanReal( Real &newReal ) = 0;				// slot 8
+	virtual Bool scanString( AsciiString &newString ) = 0;		// slot 9
 	virtual Bool print( const char *format, ... );			// slot 10
 	virtual Int size( void );					// slot 11
 	virtual Int position( void );					// slot 12
-	virtual char *readEntireAndClose( void );			// slot 13
-	virtual File *convertToRAMFile( void );				// slot 14
+	virtual char *readEntireAndClose( void ) = 0;			// slot 13
+	virtual File *convertToRAMFile( void ) = 0;				// slot 14
 	// Slots 15 and 16 are BFME additions Zero Hour has no name for. They are a
 	// mutex acquire/release pair over m_mutex, read straight out of the imports
 	// the two bodies call: 0x009CB760 reaches KERNEL32!CreateMutexA and

@@ -33,17 +33,52 @@ private:
 	unsigned char m_data[0xc070];
 };
 
+extern "C" void __identifier("?Rva009A2660Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva009A2540Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribe@Gen_009A2700@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?name@Rva009A2670Named@@QBEPBDXZ")() throw(...);
 class CollisionManager : public SubsystemInterface, public Snapshot
 {
 public:
 	CollisionManager();
 	virtual ~CollisionManager();
-	virtual void init();
-	virtual void reset();
+	virtual void init()
+	{
+		struct Body {};
+		union { void (*symbol)(); void (Body::*member)(); } call;
+		call.symbol = &__identifier("?Rva009A2540Noop@@YAXXZ");
+		(reinterpret_cast<Body &>(static_cast<SubsystemInterface &>(*this)).*call.member)();
+	}
+	virtual void reset()
+	{
+		struct Body {};
+		union { void (*symbol)(); void (Body::*member)(); } call;
+		call.symbol = &__identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ");
+		(reinterpret_cast<Body &>(static_cast<SubsystemInterface &>(*this)).*call.member)();
+	}
 	virtual void update();
-	virtual void crc(void *xfer);
-	virtual void xfer(void *xfer);
-	virtual void loadPostProcess();
+	virtual void crc(void *xfer)
+	{
+		struct Body {};
+		union { void (*symbol)(); void (Body::*member)(void *); } call;
+		call.symbol = &__identifier("?Rva009A2660Noop@@YAXXZ");
+		(reinterpret_cast<Body &>(static_cast<Snapshot &>(*this)).*call.member)(xfer);
+	}
+	virtual void xfer(void *xfer)
+	{
+		struct Body {};
+		union { void (*symbol)(); void (Body::*member)(void *); } call;
+		call.symbol = &__identifier("?name@Rva009A2670Named@@QBEPBDXZ");
+		(reinterpret_cast<Body &>(static_cast<Snapshot &>(*this)).*call.member)(xfer);
+	}
+	virtual void loadPostProcess()
+	{
+		struct Body {};
+		union { void (*symbol)(); void (Body::*member)(); } call;
+		call.symbol = &__identifier("?bfmeDescribe@Gen_009A2700@@QAEXPAVBfmeFlagTarget@@@Z");
+		(reinterpret_cast<Body &>(static_cast<Snapshot &>(*this)).*call.member)();
+	}
 
 private:
 	Rva009A45A0CollisionData *m_data;

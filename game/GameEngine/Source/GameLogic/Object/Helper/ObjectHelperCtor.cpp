@@ -26,7 +26,7 @@ protected:
 class UpdateModuleInterface
 {
 public:
-	virtual void updateInterfaceAnchor();
+	virtual void updateInterfaceAnchor() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h

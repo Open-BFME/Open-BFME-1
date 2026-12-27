@@ -64,6 +64,9 @@ protected:
 	virtual void loadPostProcess( void ) = 0;
 };
 
+extern "C" void __identifier("?Rva00128F70@@YAXXZ")() throw(...);
+extern "C" void __identifier("?visitAll@Rva00124C70Owner@@QAEXPAURva00124C70Visitor@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva00128F80Named@@QBEPBDXZ")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/ModuleFactory.h
 class ModuleFactory : public SubsystemInterface, public Snapshot
 {
@@ -90,9 +93,27 @@ protected:
 	typedef std::map< NameKeyType, ModuleTemplate, std::less<NameKeyType> > ModuleTemplateMap;
 	typedef std::vector< const ModuleData * > ModuleDataList;
 
-	virtual void crc( Xfer *xfer );
-	virtual void xfer( Xfer *xfer );
-	virtual void loadPostProcess( void );
+	virtual void crc(Xfer *xfer)
+	{
+		struct Body {};
+		union { void (*symbol)(); void (Body::*member)(Xfer *); } call;
+		call.symbol = &__identifier("?Rva00128F70@@YAXXZ");
+		(reinterpret_cast<Body &>(static_cast<Snapshot &>(*this)).*call.member)(xfer);
+	}
+	virtual void xfer(Xfer *xfer)
+	{
+		struct Body {};
+		union { void (*symbol)(); void (Body::*member)(Xfer *); } call;
+		call.symbol = &__identifier("?name@Rva00128F80Named@@QBEPBDXZ");
+		(reinterpret_cast<Body &>(static_cast<Snapshot &>(*this)).*call.member)(xfer);
+	}
+	virtual void loadPostProcess()
+	{
+		struct Body {};
+		union { void (*symbol)(); void (Body::*member)(); } call;
+		call.symbol = &__identifier("?visitAll@Rva00124C70Owner@@QAEXPAURva00124C70Visitor@@@Z");
+		(reinterpret_cast<Body &>(static_cast<Snapshot &>(*this)).*call.member)();
+	}
 
 	ModuleTemplateMap m_moduleTemplateMap;		// +0x0C
 	ModuleDataList m_moduleDataList;		// +0x18

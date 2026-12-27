@@ -26,12 +26,30 @@ static __forceinline void invalid_data() {
 	bfmeFormatText(&e, 5, 0);
 	_CxxThrowException(&e, &g_guardTargetTypeThrowInfo);
 }
+extern "C" void __identifier("?xfer@SequentialScript@@UAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva00339A70Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?loadPostProcess@SequentialScript@@MAEXXZ")() throw(...);
 // The ledger records the vtable of SequentialScript under this name.
 class Bfme5CtorA0 : public Snapshot {
 public:
-	virtual const char *GetSnapshotName();
-	virtual void LoadPostProcess();
-	virtual void DoXfer(Xfer &);
+	virtual const char *GetSnapshotName()
+	{
+		union { void (*symbol)(); const char * (Bfme5CtorA0::*member)(); } call;
+		call.symbol = &__identifier("?name@Rva00339A70Named@@QBEPBDXZ");
+		return (this->*call.member)();
+	}
+	virtual void LoadPostProcess()
+	{
+		union { void (*symbol)(); void (Bfme5CtorA0::*member)(); } call;
+		call.symbol = &__identifier("?loadPostProcess@SequentialScript@@MAEXXZ");
+		(this->*call.member)();
+	}
+	virtual void DoXfer(Xfer &a1)
+	{
+		union { void (*symbol)(); void (Bfme5CtorA0::*member)(Xfer &); } call;
+		call.symbol = &__identifier("?xfer@SequentialScript@@UAEXPAVXfer@@@Z");
+		(this->*call.member)(a1);
+	}
 };
 typedef Bfme5CtorA0 SequentialScriptVtable;
 class __declspec(novtable) SequentialScript : public SequentialScriptVtable {

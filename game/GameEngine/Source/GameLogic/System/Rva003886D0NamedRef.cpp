@@ -3,12 +3,18 @@
 
 #include "StringInline.h"
 
+extern "C" void __identifier("?invoke@Rva00388730@@QAEXXZ")() throw(...);
 class Rva003886D0RefBase
 {
 public:
 	Rva003886D0RefBase() : m_refCount(0) {}
 	virtual ~Rva003886D0RefBase();
-	virtual void release();
+	virtual void release()
+	{
+		union { void (*symbol)(); void (Rva003886D0RefBase::*member)(); } call;
+		call.symbol = &__identifier("?invoke@Rva00388730@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void addRef() { ++m_refCount; }
 
 protected:

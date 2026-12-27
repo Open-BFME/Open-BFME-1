@@ -63,11 +63,17 @@ public:
 	virtual void bfmeNotifyAAA();
 };
 
+extern "C" void __identifier("?Update@Rva008C3EC0State@@QAEXXZ")() throw(...);
 class BfmeNestedBE : public BfmeBaseAAA
 {
 public:
 	BfmeNestedBE(int kind, unsigned int marker, int value);
-	virtual void bfmeLinked1284();
+	virtual void bfmeLinked1284()
+	{
+		union { void (*symbol)(); void (BfmeNestedBE::*member)(); } call;
+		call.symbol = &__identifier("?Update@Rva008C3EC0State@@QAEXXZ");
+		(this->*call.member)();
+	}
 
 	void *operator new(unsigned int bytes)
 	{

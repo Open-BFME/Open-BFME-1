@@ -10,11 +10,17 @@ private:
 	unsigned int m_storage[2];
 };
 
+extern "C" void __identifier("?Rva00119EC0ReturnZero@@YAHXZ")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor();
+	virtual void behaviorModuleInterfaceAnchor()
+	{
+		union { void (*symbol)(); void (BehaviorModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?Rva00119EC0ReturnZero@@YAHXZ");
+		(this->*call.member)();
+	}
 };
 
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
@@ -23,11 +29,17 @@ public:
 	virtual ~BehaviorModule() {}
 };
 
+extern "C" void __identifier("?update@ObjectDefectionHelper@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModuleInterface
 {
 public:
-	virtual void updateModuleInterfaceAnchor();
+	virtual void updateModuleInterfaceAnchor()
+	{
+		union { void (*symbol)(); void (UpdateModuleInterface::*member)(); } call;
+		call.symbol = &__identifier("?update@ObjectDefectionHelper@@UAE?AW4UpdateSleepTime@@XZ");
+		(this->*call.member)();
+	}
 };
 
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface

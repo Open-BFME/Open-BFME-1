@@ -32,16 +32,40 @@ private:
  Rva004C1150AdapterBase *m_ptr;
 };
 class ControlBar;
+extern "C" void __identifier("?get@Rva004C1160@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?rva004C1C30@Rva004C1B60Adapter@@UAEXAAVUnicodeString@@000@Z")() throw(...);
+extern "C" void __identifier("?bfmeEquals@Gen_004c1180@@QBEHPBV1@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoCWD@@YAHXZ")() throw(...);
 class Rva004C1B60Adapter:public Rva004C1150AdapterBase {
 public:
  Rva004C1B60Adapter(ControlBar *owner,GameWindow *window,void *data)
   :m_owner(owner),m_window(window),m_data(data) {}
  virtual ~Rva004C1B60Adapter() {}
  virtual Rva004C1510Handle slot04();
- virtual void slot08();
- virtual void slot0C();
- virtual void slot10();
- virtual void slot14();
+ virtual void slot08()
+ {
+     union { void (*symbol)(); void (Rva004C1B60Adapter::*member)(); } call;
+     call.symbol = &__identifier("?get@Rva004C1160@@QAEHXZ");
+     (this->*call.member)();
+ }
+ virtual void slot0C()
+ {
+     union { void (*symbol)(); void (Rva004C1B60Adapter::*member)(); } call;
+     call.symbol = &__identifier("?rva004C1C30@Rva004C1B60Adapter@@UAEXAAVUnicodeString@@000@Z");
+     (this->*call.member)();
+ }
+ virtual void slot10()
+ {
+     union { void (*symbol)(); void (Rva004C1B60Adapter::*member)(); } call;
+     call.symbol = &__identifier("?bfmeEquals@Gen_004c1180@@QBEHPBV1@@Z");
+     (this->*call.member)();
+ }
+ virtual void slot14()
+ {
+     union { void (*symbol)(); void (Rva004C1B60Adapter::*member)(); } call;
+     call.symbol = &__identifier("?bfmeGoCWD@@YAHXZ");
+     (this->*call.member)();
+ }
  ControlBar *m_owner;GameWindow *m_window;void *m_data;
 };
 class ControlBar {

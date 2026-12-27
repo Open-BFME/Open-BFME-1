@@ -29,12 +29,18 @@ public:
 	int m_bfmeE;
 };
 
+extern "C" void __identifier("?bfmeMakeGR@BfmeHostGR@@QAEXXZ")() throw(...);
 class BfmeThingSJ : public GenBase009EB7D0
 {
 public:
 	__declspec(noinline) void bfmeBaseSJ(int what);
 	BfmeThingSJ(int what);
-	virtual void handle();
+	virtual void handle()
+	{
+		union { void (*symbol)(); void (BfmeThingSJ::*member)(); } call;
+		call.symbol = &__identifier("?bfmeMakeGR@BfmeHostGR@@QAEXXZ");
+		(this->*call.member)();
+	}
 	BfmeThingSJ *bfmeDropSJ(int what);
 	int m_bfme14;
 	StringClass m_bfmeName;
