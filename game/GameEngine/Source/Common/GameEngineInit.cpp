@@ -167,6 +167,9 @@ class ScienceStore : public SubsystemInterface
 public:
 	ScienceStore() : m_first(0), m_last(0), m_end(0) {}
 	virtual ~ScienceStore();
+	virtual void init();
+	virtual void reset();
+	virtual void update();
 private:
 	void *m_first, *m_last, *m_end;
 };
@@ -175,6 +178,9 @@ class RankInfoStore : public SubsystemInterface
 public:
 	RankInfoStore() : m_first(0), m_last(0), m_end(0) {}
 	virtual ~RankInfoStore();
+	virtual void init();
+	virtual void reset();
+	virtual void update();
 private:
 	void *m_first, *m_last, *m_end;
 };

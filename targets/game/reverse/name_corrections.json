@@ -26630,5 +26630,15 @@
   "after_sha256": "fd741e3e69fdb58129fcf9b0f73a5d62dd11fef268df59bfdef7f2127728de11",
   "evidence": "targets/game/reverse/identity_evidence/012f08a0-whole-object-storage.md",
   "reason": "Not a rename. The depth row owned 4 of the 88 bytes of the Apt script stack at VA 0x01338748; the row of the whole stack, under its already recorded name, replaces it."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "init",
+  "new_name": "dup_000d3f50",
+  "before_sha256": "81d7e02b56055e9fbfe196b1315b5e4c3e9261c7bd0848ba61b71680b0ae01ea",
+  "after_sha256": "3a8d469a478cff3a40e93659e3197b9ba31871e41bdeac777f4f07e99ba9ce53",
+  "evidence": "targets/game/reverse/identity_evidence/000e79f0-science-and-rank-store-slots.md",
+  "reason": "0x000D3F50 was filed as ScienceStore::init. ScienceStore's table 0x01075F14 holds 0x000E79F0 in the init slot; 0x000D3F50 is in no table and has no caller, so retail gives this copy of the 43-byte body no name."
  }
 ]
