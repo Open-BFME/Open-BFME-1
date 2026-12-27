@@ -201,3 +201,9 @@ claim only the body through its `ret`.
 | 0x00ACD150 | 3 | jccolor.obj | 18 | `?null_method@D3DX@@YGXPAUjpeg_compress_struct@1@@Z` |
 | 0x00ACDECB | 1 | trees.obj | 4 | `_tr_static_init@0` |
 | 0x00ACF648 | 6 | zutil.obj | 12 | `_d3dx_zlibVersion@0` |
+
+## CCodec_UYVY deleting destructor
+
+Source: `game/Libraries/Source/D3DX9/D3DXCodecUyvyDeletingDtor.cpp`. 0x00A3BA78 (28 bytes) is `ccodec.obj` section 549,
+`??_GCCodec_UYVY@D3DXTex@@UAEPAXI@Z`. Its call at 0x00A3BA7B goes to 0x00A3A72F, the attached
+`??1CCodecYUV@D3DXTex@@UAE@XZ` row, so the unit derives from that class and needs no pin.
