@@ -242,6 +242,7 @@ public:
 
 	RecorderClass();
 	virtual ~RecorderClass();
+	virtual void reset();	// 0x00098130
 	Bool readReplayHeader(ReplayHeader &header);
 	static AsciiString getReplayDir();
 	static AsciiString getReplayExtention();
@@ -322,13 +323,6 @@ extern GlobalData *TheWritableGlobalData;
 extern int Rva0009B4B0(int left, int right);
 extern Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options,
 	Bool includeSlots);
-
-// Recorder member at 0x00098130, matched under an address-derived owner.
-class BfmeThingUXB
-{
-public:
-	void bfmeGoUXB();
-};
 
 inline Int GameMakeColor(unsigned char red, unsigned char green,
 	unsigned char blue, unsigned char alpha)
@@ -481,7 +475,7 @@ void Rva56E070StateOwner::prepareFinish()
 				else
 					++normalCount;
 			}
-			((BfmeThingUXB *)&recorder)->bfmeGoUXB();
+			recorder.reset();
 		}
 	}
 

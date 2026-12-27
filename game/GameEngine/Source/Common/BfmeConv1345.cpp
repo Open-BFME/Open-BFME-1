@@ -15,31 +15,6 @@ int bfmeCrossUXA(const BfmeVecUXA *a, const BfmeVecUXA *b, const BfmeVecUXA *c)
 		- (b->m_bfmeY - a->m_bfmeY) * (c->m_bfmeX - a->m_bfmeX));
 }
 
-extern "C" __declspec(dllimport) void __cdecl fclose(void *p);
-
-// The +0x10 member is retail's StringBase<char>: bfmeGoUXB clears it through
-// the out-of-line releaseBuffer body (0x00887940) that ascii_string.h declares.
-class BfmeThingUXB
-{
-public:
-	virtual void bfmeV0UXB() = 0;
-	virtual void bfmeDropUXB() = 0;
-	void bfmeGoUXB();
-	char m_bfmePad[8];
-	void *m_bfmeHandle;
-	StringBase<char> m_bfmeStr;
-};
-
-void BfmeThingUXB::bfmeGoUXB()
-{
-	if (m_bfmeHandle) {
-		fclose(m_bfmeHandle);
-		m_bfmeHandle = 0;
-	}
-	m_bfmeStr.clear();
-	bfmeDropUXB();
-}
-
 // The +0x00 member is retail's StringBase<char>. bfmeGoUXC builds it from the
 // argument through the out-of-line copy constructor (0x00887B60, matched as
 // ??0?$StringBase@D@@AAE@ABV0@@Z). The stringbaseascii shim's AsciiString copy

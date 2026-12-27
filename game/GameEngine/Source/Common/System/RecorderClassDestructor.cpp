@@ -25,12 +25,23 @@ class SubsystemInterface
 {
 public:
     virtual ~SubsystemInterface();
+    virtual void init(void) = 0;
+    virtual bool loadIniFilesFromLegend(void);
+    virtual void postProcessLoad(void);
+    virtual void reset(void) = 0;
+    virtual void update(void) = 0;
+    virtual bool rva00067940(int);
+    virtual void unidentifiedSlot07(void);
+    virtual void unidentifiedSlot08(int);
 };
 
 class RecorderClass : public SubsystemInterface
 {
 public:
     virtual ~RecorderClass();
+    virtual void init(void);
+    virtual void reset(void);
+    virtual void update(void);
 
 private:
     char m_unreconstructed04[0x0C - 0x04];

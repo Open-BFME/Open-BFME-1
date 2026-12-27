@@ -151,3 +151,22 @@ LivingWorldManager::LivingWorldManager()
 	m_map210.clear();
 	m_vector298.clear();
 }
+
+void LivingWorldManager::init()
+{
+	m_field288 = 0;
+}
+
+void LivingWorldManager::reset()
+{
+	m_field288 = 0;
+}
+
+void LivingWorldManager::LoadPostProcess()
+{
+}
+
+const char *LivingWorldManager::GetSnapshotName()
+{
+	return "LivingWorldManager";
+}

@@ -6,10 +6,9 @@
 class INI;
 class Xfer;
 
-// Retail's vtable (0x01141640) has nine slots. The ones we can name are
-//   0 ~SubsystemInterface   1 init   2 loadIniFilesFromLegend   4 reset   5 update
-// Slots 3, 6, 7 and 8 are base virtuals we have not identified (7 and 8 are empty
-// bodies shared by ~130 classes), so the vtable we emit is shorter than retail's.
+// Retail's vtable (0x01141640) has nine slots:
+//   0 ~SubsystemInterface   1 init   2 loadIniFilesFromLegend   3 postProcessLoad
+//   4 reset   5 update   6-8 unidentified (7 and 8 are empty bodies)
 // Slots 1 and 2 are the load-bearing ones: SubsystemInterfaceList::initSubsystem
 // dispatches through [vptr+4] and [vptr+8].
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/SubsystemInterface.h
@@ -23,11 +22,13 @@ public:
 	// the legend supplied anything, in which case initSubsystem skips the
 	// hard-coded paths it was passed.
 	virtual Bool loadIniFilesFromLegend();
+	virtual void postProcessLoad();
 	virtual void reset() = 0;
 	virtual void update() = 0;
-	virtual void draw( void ) {}
+	virtual Bool rva00067940(int);
+	virtual void unidentifiedSlot07();
+	virtual void unidentifiedSlot08(int);
 	inline void UPDATE(void) { update(); }
-	inline void DRAW(void) { draw(); }
 	void setName(AsciiString name) { m_name = name; }
 	AsciiString getName(void);
 protected:

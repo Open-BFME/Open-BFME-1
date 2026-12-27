@@ -114,7 +114,6 @@ BFME_LITERAL_NAME_GETTER( Rva00602F00Named, "AnimatedParticleSysBoneClientUpdate
 BFME_LITERAL_NAME_GETTER( Rva00603810Named, "LaserUpdate" )
 BFME_LITERAL_NAME_GETTER( Rva00607B00Named, "RandomSoundSelectorClientBehavior" )
 BFME_LITERAL_NAME_GETTER( Rva0060CD70Named, "LivingWorldEyeTower" )
-BFME_LITERAL_NAME_GETTER( Rva006174B0Named, "LivingWorldManager" )
 BFME_LITERAL_NAME_GETTER( Rva00619820Named, "SinglePlayerSkirmishGameInfo" )
 BFME_LITERAL_NAME_GETTER( Rva0061A850Named, "LivingWorldRegion" )
 BFME_LITERAL_NAME_GETTER( Rva0061BA30Named, "LivingWorldSound" )

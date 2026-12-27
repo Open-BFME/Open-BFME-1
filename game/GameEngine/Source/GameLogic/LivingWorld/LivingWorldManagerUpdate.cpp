@@ -3,17 +3,11 @@
 
 // Open-BFME: retail RVA 0x006174D0, 369 bytes.
 //
-// BfmeLivingWorldManager::update.
-//
-// Method name: the body passes the literal at 0x01116C60 to the CRC desync log,
-// and that literal is "POTENTIAL DESYNC: Forced into EnterLogic State.
-// (LivingWorldManager::update)" -- retail naming this very function.
-// Owner: at +0x3e the body calls 0x00616110 on its own `this` (the landed
-// ?rva00616110@BfmeLivingWorldManager, LivingWorldManagerRva00616110.cpp), and
-// the pointer it tests at this+0x28C is the LivingWorldEyeTower the landed
-// 0x0060C510 applyTo row already records as "parsed object +28C reached by
-// manager6174D0".  The body advances the manager's integer-keyed object map,
-// updates the eye-tower state, and handles the cursor transition after the pass.
+// LivingWorldManager::update, slot 5 of the table 0x01116BFC. The body passes
+// the literal at 0x01116C60 to the CRC desync log, "POTENTIAL DESYNC: Forced into
+// EnterLogic State. (LivingWorldManager::update)" -- retail naming this function.
+// It advances the manager's integer-keyed object map, updates the eye-tower
+// state at +0x28C, and handles the cursor transition after the pass.
 //
 // Codegen note: the entry CRC-desync guard must read the sink into a LOCAL
 // before testing it.  Reading the global twice (guard, then argument) leaves
@@ -147,13 +141,13 @@ struct Rva006174D0State
 	int m_field04;
 };
 
-class BfmeLivingWorldManager
+class LivingWorldManager
 {
 public:
-	void update();
+	virtual void update();
 
 private:
-	char m_pad00[0x210];
+	char m_pad04[0x20C];
 	// No witness for +0x210 (tools/name_oracle.py --class BfmeLivingWorldManager
 	// --offset 0x210 has none), and the landed sibling's m_objects is the
 	// AsciiString-keyed map at +0x194, not this one -- offset-keyed spelling.
@@ -190,7 +184,7 @@ class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 
 // ?update@BfmeLivingWorldManager@@QAEXXZ
-void BfmeLivingWorldManager::update()
+void LivingWorldManager::update()
 {
 	Rva00367E30Logic *logic = TheBfmeGameLogicView();
 	int *fp = &logic->m_fp;
@@ -205,9 +199,9 @@ void BfmeLivingWorldManager::update()
 			desyncSinkEnter, "POTENTIAL DESYNC: Forced into EnterLogic State. (LivingWorldManager::update)");
 	}
 
-	((void (__fastcall *)(BfmeLivingWorldManager *))j_00004c3c)(this);
+	((void (__fastcall *)(LivingWorldManager *))j_00004c3c)(this);
 	((void (__fastcall *)(void *))j_00045142)(this);
-	((void (__fastcall *)(BfmeLivingWorldManager *))j_000231f0)(this);
+	((void (__fastcall *)(LivingWorldManager *))j_000231f0)(this);
 	((void (__fastcall *)(void *))j_000284a2)(this);
 
 	if (m_eyeTower)

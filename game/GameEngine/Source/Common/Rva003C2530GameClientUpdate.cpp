@@ -1,4 +1,5 @@
-// Address-derived GameClient update reconstruction at 0x003C2530.
+// LivingWorldLogic::update at 0x003C2530, slot 5 of the table 0x010EDBDC, and the
+// address-named prepare step it calls first.
 // cl: /DNDEBUG /MD /O2 /EHsc
 
 class BfmeB1083
@@ -76,16 +77,22 @@ extern void j_00048cb6();
 class Rva003C2530Owner
 {
 public:
-	void update();
 	void prepare();
-	void frameA();
-	void frameB();
-	void frameC();
-	void frameD();
-	void frameE();
 
 private:
 	char m_pad00[ 0x28 ];
+	void *m_callback;
+	unsigned char m_enabled;
+	unsigned char m_ready;
+};
+
+class LivingWorldLogic
+{
+public:
+	virtual void update();
+
+private:
+	char m_pad04[ 0x24 ];
 	void *m_callback;
 	unsigned char m_enabled;
 	unsigned char m_ready;
@@ -97,9 +104,9 @@ public:
 	void notify();
 };
 
-void Rva003C2530Owner::update()
+void LivingWorldLogic::update()
 {
-	typedef void (Rva003C2530Owner::*OwnerCall)();
+	typedef void (LivingWorldLogic::*OwnerCall)();
 	typedef void (Rva003C2530Callback::*CallbackCall)();
 	union
 	{

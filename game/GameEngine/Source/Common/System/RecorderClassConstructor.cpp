@@ -43,7 +43,7 @@ public:
 	void setMap(AsciiString mapName);
 };
 
-// The ten-byte setter reached by RecorderClass::bfmeInit is an ICF-folded
+// The ten-byte setter reached by RecorderClass::init is an ICF-folded
 // body shared with W3DVolumetricShadow::setOptimalExtrusionPadding.  Its retail
 // call-site thunk is pinned at 0x0001F4A6; using the folded owner keeps the
 // clean C++ call's ABI and target address without inventing a new pin.
@@ -108,8 +108,15 @@ class SubsystemInterface
 {
 public:
 	SubsystemInterface();					// retail 0x009A1A30
-	~SubsystemInterface();
-	virtual void bfmeSlot0(void);
+	virtual ~SubsystemInterface();
+	virtual void init(void) = 0;
+	virtual bool loadIniFilesFromLegend(void);
+	virtual void postProcessLoad(void);
+	virtual void reset(void) = 0;
+	virtual void update(void) = 0;
+	virtual bool rva00067940(int);
+	virtual void unidentifiedSlot07(void);
+	virtual void unidentifiedSlot08(int);
 
 private:
 	AsciiString m_name;
@@ -120,10 +127,13 @@ class RecorderClass : public SubsystemInterface
 {
 public:
 	RecorderClass();
+	virtual ~RecorderClass();
+
+	virtual void init(void);					// ILT 0x0000B721
+	virtual void reset(void);					// ILT 0x0002B977
+	virtual void update(void);
 
 private:
-	void bfmeInit(void);					// ILT 0x0000B721
-
 	char m_bfmeHeadA[0x0C - 0x08];
 	void *m_file;						// +0x0C
 	AsciiString m_fileName;				// +0x10
@@ -146,11 +156,10 @@ RecorderClass::RecorderClass()
 {
 	m_bfme2B0 = 0;
 
-	bfmeInit();
+	init();
 }
 
-// ?bfmeInit@RecorderClass@@AAEXXZ
-void RecorderClass::bfmeInit(void)
+void RecorderClass::init(void)
 {
 	// The BFME recorder starts in NONE mode, clears its file state, and resets
 	// the embedded ReplayGameInfo before selecting the pending map (or the
@@ -186,4 +195,17 @@ void RecorderClass::bfmeInit(void)
 	m_nextFrame = 0;
 	m_doingAnalysis = 0;
 	m_bfmeSeedOrDesync = -1;
+}
+
+extern "C" __declspec(dllimport) void __cdecl fclose(void *file);
+
+void RecorderClass::reset(void)
+{
+	if (m_file)
+	{
+		fclose(m_file);
+		m_file = 0;
+	}
+	static_cast<StringBase<char> &>(m_fileName).clear();
+	init();
 }

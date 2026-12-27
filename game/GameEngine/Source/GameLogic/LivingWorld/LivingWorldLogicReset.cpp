@@ -1,10 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc
 // stlport
 //
-// LivingWorldLogic::reset, retail 0x003C1930, 231 bytes.
+// LivingWorldLogic::init, retail 0x003C1930, 231 bytes, and its empty reset, 0x003BC990.
 //
-// Vtable slot 1 of LivingWorldLogic reaches this body through ILT 0x0001F94C.
-// The reset clears the two owned collections, releases the current region name,
+// Slot 1 of the LivingWorldLogic table 0x010EDBDC reaches init through ILT
+// 0x0001F94C, slot 4 reaches reset through 0x0001793B. init clears the two owned collections, releases the current region name,
 // and empties the two POD vectors at +0x84 and +0x94.
 
 extern "C" __declspec(dllimport) void * __cdecl memmove(
@@ -70,10 +70,11 @@ inline T *bfmeCopyElements(T *destination, T *first, T *last)
 class LivingWorldLogic
 {
 public:
-	void reset();
+	virtual void init();
+	virtual void reset();
 
 private:
-	unsigned char m_unmodelled00[0x18];
+	unsigned char m_unmodelled04[0x14];
 	int m_at18;
 	unsigned char m_unmodelled1C[0x0C];
 	void *m_regionManager;
@@ -101,8 +102,11 @@ private:
 	int m_atCC;
 };
 
-// ?reset@LivingWorldLogic@@QAEXXZ
 void LivingWorldLogic::reset()
+{
+}
+
+void LivingWorldLogic::init()
 {
 	((Gen_003C0EF0 *)this)->bfmeClear();
 	((Gen_003C0F70 *)this)->bfmeClear();

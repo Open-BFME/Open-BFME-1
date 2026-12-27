@@ -14,8 +14,7 @@ struct Gen_t_003c0c70_p12cd { char m_00[12]; ~Gen_t_003c0c70_p12cd(); };
 class LivingWorldLogic : public SubsystemInterface, public Snapshot {
 public:
     virtual ~LivingWorldLogic();
-    virtual void init(); virtual bool loadIniFilesFromLegend();
-    virtual void reset(); virtual void update(); virtual void draw();
+    virtual void init(); virtual void reset(); virtual void update();
     virtual const char *GetSnapshotName(); virtual void LoadPostProcess(); virtual void DoXfer(Xfer &);
     std::vector<void*> m_0C;
     char m_18[0x10]; LivingWorldRegionManager *m_28;

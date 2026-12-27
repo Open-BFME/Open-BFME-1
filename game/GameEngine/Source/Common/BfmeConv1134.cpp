@@ -20,7 +20,7 @@ typedef bool Bool;
 // `extern "C" char g_bfmeV1134[]` stood in for it with a name nothing defines,
 // so this object never linked.
 //
-// Declaring a virtual member here and taking its address makes MSVC 7.1 emit
+// Taking the address of a virtual member makes MSVC 7.1 emit
 // the standard *external-vftable reference* `??_9@$BBI@AE` instead of a local
 // copy, and link.exe rewrites it to whatever `??_7BfmeA1134@@6B@` resolves to in
 // the TU that defines the vftable. The store then stays where retail has it.
@@ -28,14 +28,12 @@ typedef bool Bool;
 // `volatile` members make /O2 sink it to the end of the ctor (byte-identical
 // everything else, but the store lands at +0xB4 instead of +0x0A).
 //
-// bfmeSlot0 is this class's first vftable slot; its body is not recovered, and
-// nothing here needs it: the address is taken only to name the vftable, and
-// no definition, ledger row or second definition of the vftable is added.
+// The member is slot 6, inherited from SubsystemInterface; its address is taken
+// only to name the vftable, and no second definition of the vftable is added.
 class BfmeA1134 : public SubsystemInterface
 {
 public:
 	BfmeA1134(void);
-	virtual void bfmeSlot0();
 	volatile int m_cloudTexture;
 	volatile int m_darkCloudTexture;
 	volatile int m_alphaTexture;
@@ -89,9 +87,9 @@ BfmeA1134::BfmeA1134(void)
 	// The union is this repo's convention for naming a __thiscall entity from a
 	// raw address; here it names the vftable, through the external-vftable
 	// reference described above.
-	typedef void (BfmeA1134::*Slot0)();
-	union { void (*raw)(void); Slot0 member; } fn;
-	fn.member = &BfmeA1134::bfmeSlot0;
+	typedef Bool (BfmeA1134::*Slot6)(int);
+	union { void (*raw)(void); Slot6 member; } fn;
+	fn.member = &BfmeA1134::rva00067940;
 	*(void *volatile *)this = (void *)fn.raw;
 	m_cloudTexture = 0;
 	m_darkCloudTexture = 0;
