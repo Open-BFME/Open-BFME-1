@@ -190,12 +190,6 @@ public:
 	unsigned int m_pad[ 2 ];
 };
 
-class Rva000486C1MultiBase
-{
-public:
-	virtual ~Rva000486C1MultiBase();
-};
-
 class Rva00887940MultiBase
 {
 public:
@@ -423,16 +417,6 @@ public:
 Rva005DD320MultiTailDtor::~Rva005DD320MultiTailDtor()
 {
 	GenNode_006fa270::unlink();
-}
-
-class Rva006BC560MultiTailDtor : public Rva000486C1MultiBase, public TailMixinA
-{
-public:
-	virtual ~Rva006BC560MultiTailDtor();
-};
-
-Rva006BC560MultiTailDtor::~Rva006BC560MultiTailDtor()
-{
 }
 
 class Rva006BE0C0MultiTailDtor : public Rva00008D32MultiBase, public TailMixinA

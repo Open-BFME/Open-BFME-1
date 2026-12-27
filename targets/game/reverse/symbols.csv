@@ -2664,7 +2664,6 @@ name,address,notes
 ??0BfmeMemberB_009CF070@@QAE@ABV0@@Z,0x009CEBF0,Open-BFME5 the second-member copy ctor the two-member ctor at 0x009CF070 calls
 ??0BfmeMeshVecERF@@QAE@PAVBfmeMeshERF@@@Z,0x00946FE0,pin
 ??0BfmeMidZL@@QAE@PAV0@@Z,0x00036246
-??0BfmeModuleDataSnapshotBase@@QAE@XZ,0x009A1A30,"BFME module-data base constructor: the 16-byte body every ModuleData ctor calls, folded with ??0SubsystemInterface@@QAE@XZ"
 ??0BfmeMsg1052@@QAE@PADH@Z,0x007E8850,FESL message ctor alias used by bfmeDo1052
 ??0BfmeMsg803A00@@QAE@PADH@Z,0x007E8850,FESL msg ctor for 0x00803A00
 ??0BfmeMsg803B60@@QAE@PADH@Z,0x007E8850,FESL msg ctor for 0x00803B60
@@ -3024,7 +3023,6 @@ name,address,notes
 ??0Gen_003AB860Elem@@QAE@ABU0@@Z,0x000112BB,12-byte element copy constructor thunk called by retail 0x003AB860
 ??0Gen_004b5a50@@QAE@H@Z,0x0001FDCF,OnlineQuickMatch constructor initializes its +0x5C state through this address-derived constructor; the matching destructor at 0x0003EB53 closes the EH state
 ??0Gen_0051b690@@QAE@XZ,0x0051B690, constructor ABI of existing ctorTail owner: callee calls base ctor 00490420 installs vtable 01105FCC returns this; caller 00386190 allocates 16 bytes
-??0Gen_006BC530@@QAE@XZ,0x006BC530,Existing25B neutral constructor body; factory6BAE20 allocates12B then reaches it via ILT2BA49; own vtable111CF68 slot8 name getter6BC550 returns W3DBuffLogic
 ??0Gen_dtor_000edca0@@QAE@XZ,0x00019CF9,Open-BFME5 DelayedLuaEventUpdate member constructor ILT pin
 ??0Gen_dtor_007f6d20@@QAE@XZ,0x00800280,V2 lane: 8-byte element constructor placement-new'd by ?allocate@Rva007F78E0Block@@QAEXH@Z; same class the tree pins ??1Gen_dtor_007f6d20@@UAE@XZ at 0x00800290
 ??0Gen_mci_002e1140@@QAE@ABU0@@Z,0x0000B537,"stand-in second type for the pair/_Construct copies at 0x002E1140 and 0x002E1520; ILT to the 111-byte copy ctor at 0x002E0F20 those two encode"
@@ -4891,7 +4889,6 @@ name,address,notes
 ??1BfmeDelayedLuaEventList@@QAE@XZ,0x00013156,local destructor identity adapter to DelayedLuaEventList thunk
 ??1BfmeDelayedLuaEventList@@UAE@XZ,0x00013156,virtual spelling of the DelayedLuaEventList destructor used by its scalar-deleting wrapper at 0x000EDCA0
 ??1BfmeDirtyBase@@UAE@XZ,0x007EB6C0,Open-BFME5 the shared base destructor nine DirtySock scalar deleting destructors call
-??1BfmeDrawableSnapshot@@QAE@XZ,0x009A1A40,"Drawable.cpp TU-local name for the polymorphic Snapshot base ~TintEnvelope destroys: vptr store then tail-jump to the AsciiString release"
 ??1BfmeDropObjectA@@QAE@XZ,0x00895260,opaque 24-byte child destructor called by bfmeDropA
 ??1BfmeDropObjectB@@QAE@XZ,0x00895F00,opaque 16-byte child destructor called by bfmeDropB
 ??1BfmeDtorBaseF@@UAE@XZ,0x009A1A40,Open-BFME5 the out-of-line base destructor the chained destructor at 0x00076C80 calls
@@ -4982,8 +4979,6 @@ name,address,notes
 ??1BfmeMidB@@QAE@XZ,0x009D82D0,Open-BFME5 the middle member destructor the vector-member destructor at 0x009D83D0 runs second
 ??1BfmeMidC@@QAE@XZ,0x009D7A70,Open-BFME5 the last member destructor the vector-member destructor at 0x009D83D0 runs first
 ??1BfmeMilitarySubtitleRecord@@QAE@XZ,0x00018CE1,ILT for the military-subtitle record destructor InGameUI::removeMilitarySubtitle calls at 0x004431B0; jumps to 0x0043EBF0 which the ledger already holds as a thunk onto releaseBuffer - the record's only destructible member is the UnicodeString at +0x00
-??1BfmeModuleDataSnapshotBase@@QAE@XZ,0x009A1A40,"BFME module-data base destructor: the 14-byte body, folded with ??1SubsystemInterface@@UAE@XZ"
-??1BfmeModuleFactoryBase@@QAE@XZ,0x00887940,same TU-local base; the destructor ??1WorkerAIUpdateModuleData@@UAE@XZ encodes
 ??1BfmeMsg1052@@QAE@XZ,0x007E86C0,FESL message dtor alias used by bfmeDo1052
 ??1BfmeMsg803A00@@QAE@XZ,0x007E86C0,FESL msg dtor for 0x00803A00
 ??1BfmeMsg803B60@@QAE@XZ,0x007E86C0,FESL msg dtor for 0x00803B60
@@ -5008,7 +5003,6 @@ name,address,notes
 ??1BfmeOwnedMember@@QAE@XZ,0x00887940,Open-BFME5 provisional destructor for the owned member the zeroing constructors unwind
 ??1ReplayGameInfo@@QAE@XZ,0x00036345,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00099070 calls; autopin
 ??1BfmeParticleSystemHandle@@QAE@XZ,0x00013994,Open-BFME5 ILT; the value ?destroyParticleSystemByID@ParticleSystemManager@@QAEXW4ParticleSystemID@@@Z at 0x005C3C10 gets back from its lookup is released through it
-??1BfmePartitionSnapshotBase@@QAE@XZ,0x009A1A40,"PartitionManager.cpp's TU-local view of the base ~SightingInfo destroys out of line. Retail's real Snapshot::~Snapshot is ??1Snapshot@@UAE@XZ at 0x0005C520 (7 bytes, vptr store only, named by the PE export table); the body this call site encodes is the 14-byte vptr-plus-release at 0x009A1A40, so the two are not the same function and the view gets its own name instead of a second address on ??1Snapshot@@QAE@XZ"
 ??1BfmePathfindZoneManager@@QAE@XZ,0x00012328,destructor target called by Pathfinder::~Pathfinder at 0x003DC040
 ??1BfmePathfinderDtorObject@@QAE@XZ,0x0001FE2E,destructor target called by Pathfinder::~Pathfinder at 0x003DC040
 ??1BfmePerUnitSoundAudioEvent@@QAE@XZ,0x00026F35,ThingTemplate TU-local PerUnitSoundMap carrier uses the proven scalar AudioEventRTS destructor ILT; do not conflate with virtual UAE at 0x000CFA40
@@ -9404,7 +9398,6 @@ name,address,notes
 ??1Rva0004584ATailBase@@UAE@XZ,0x0004584A,base destructor address decoded from the retail REL32 tail jump; name is address-derived
 ??1Rva0004634EMultiBase@@UAE@XZ,0x0004634E,base destructor address decoded from the retail REL32 tail jump; name is address-derived
 ??1Rva00047C53MultiBase@@UAE@XZ,0x00047C53,base destructor address decoded from the retail REL32 tail jump; name is address-derived
-??1Rva000486C1MultiBase@@UAE@XZ,0x000486C1,base destructor address decoded from the retail REL32 tail jump; name is address-derived
 ??1Rva000491E3TailBase@@UAE@XZ,0x000491E3,base destructor address decoded from the retail REL32 tail jump; name is address-derived
 ??1Rva0004B227TailBase@@UAE@XZ,0x0004B227,base destructor address decoded from the retail REL32 tail jump; name is address-derived
 ??1Rva0005C110Surface@@UAE@XZ,0x00031160,ILT to the matched complete Rva0005C110Surface destructor at RVA 0x0005EC20
@@ -85156,7 +85149,6 @@ name,address,notes
 ?handle@Gen0019D850@@QAEXXZ,0x0019D850,address-derived callee of the add-ecx offset tail-jump family; target read from the REL32 at its call sites
 ?handle@Gen0019DFD0@@QAEXXZ,0x0019DFD0,address-derived callee of the mov-ecx-from-stack tail-jump family; target read from the REL32 at its call site
 ?handle@Gen001ACC70@@QAEXXZ,0x001ACC70,address-derived callee of the add-ecx offset tail-jump family; target read from the REL32 at its call sites
-?handle@Gen001B0E20@@QAEXPAVFlagPairTarget@@@Z,0x001B0E20,address-derived callee of the 45-byte flag-pair-then-direct-call family; target read from the REL32 at its call sites
 ?handle@Gen001C36A0@@QAEXXZ,0x001C36A0,address-derived callee of the mov-ecx-from-stack tail-jump family; target read from the REL32 at its call site
 ?handle@Gen001C4230@@QAEXXZ,0x001C4230,address-derived callee of the mov-ecx-from-stack tail-jump family; target read from the REL32 at its call site
 ?handle@Gen001C9AC0@@QAEXH@Z,0x001C9AC0,address-derived __thiscall callee of a small forward-to-stored-object body; target read from the REL32 at its call site

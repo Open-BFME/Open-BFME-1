@@ -36,7 +36,7 @@ multi_name.different = 0
 size_outlier.indicted = 1
 ctor_vtable.contradicted = 18
 ctor_vtable.unreadable = 0
-one_identity.surplus = 2044
+one_identity.surplus = 2033
 # Retail registration proves DynamicPortalBehaviour owns ctor 001F8B80 and factory 001156B0; four false aliases retired.
 # fcf825b4f7 retired the false FXNugget zero-store claim; the body still has aliases.
 # 4c8346b3c9 retired the GDIFileStream ctor over-claim at 0x00087A50 (a zero-store body).
@@ -793,19 +793,6 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x001A93A0 ??0?$vector@UICoord2D@@V?$allocator@UICoord2D@@@_STL@@@_STL@@QAE@ABV?$allocator@UICoord2D@@@1@@Z
 @ one_identity.surplus 0x001B0CB0 ??_FAcceleratorTracker@@QAEXXZ
 @ one_identity.surplus 0x001B0CB0 ??_FRandom3Class@@QAEXXZ
-@ one_identity.surplus 0x001B0DB0 ??1ExperienceTracker@@MAE@XZ
-@ one_identity.surplus 0x001B0DB0 ??1Module@@MAE@XZ
-@ one_identity.surplus 0x001B0DB0 ??1RadarObject@@MAE@XZ
-@ one_identity.surplus 0x001B0DB0 ??1SightingInfo@@MAE@XZ
-@ one_identity.surplus 0x001B0DB0 ??1TintEnvelope@@MAE@XZ
-@ one_identity.surplus 0x001B0DB0 ??1Upgrade@@MAE@XZ
-@ one_identity.surplus 0x001B0DB0 ??1WorkOrder@@MAE@XZ
-@ one_identity.surplus 0x001B0E60 ??_GExperienceTracker@@MAEPAXI@Z
-@ one_identity.surplus 0x001B0E60 ??_GRadarObject@@MAEPAXI@Z
-@ one_identity.surplus 0x001B0E60 ??_GSightingInfo@@MAEPAXI@Z
-@ one_identity.surplus 0x001B0E60 ??_GTintEnvelope@@MAEPAXI@Z
-@ one_identity.surplus 0x001B0E60 ??_GUpgrade@@MAEPAXI@Z
-@ one_identity.surplus 0x001B0E60 ??_GWorkOrder@@MAEPAXI@Z
 @ one_identity.surplus 0x001B3050 ?getClassMemoryPool@FiringTracker@@CAPAVMemoryPool@@XZ
 @ one_identity.surplus 0x001B3050 ?getModuleNameKey@FiringTracker@@UBE?AW4NameKeyType@@XZ
 @ one_identity.surplus 0x001B7040 ?findLocomotorTemplate@LocomotorStore@@QAEPAVLocomotorTemplate@@W4NameKeyType@@@Z
