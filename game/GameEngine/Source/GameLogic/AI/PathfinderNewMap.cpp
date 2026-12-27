@@ -138,10 +138,16 @@ public:
 };
 
 class BfmeOwnerETD;
+extern "C" void __identifier("?bfmeAttach@Gen_003F68F0@@QAEXPAVRva001A1DE0Owner@@@Z")() throw(...);
 class BfmeCellETD
 {
 public:
-	void bfmeSetOwnerETD(BfmeOwnerETD *owner);
+	__forceinline void bfmeSetOwnerETD(BfmeOwnerETD *owner)
+	{
+		union { void (*symbol)(); void (BfmeCellETD::*member)(BfmeOwnerETD *); } call;
+		call.symbol = &__identifier("?bfmeAttach@Gen_003F68F0@@QAEXPAVRva001A1DE0Owner@@@Z");
+		(this->*call.member)(owner);
+	}
 };
 
 class Pathfinder

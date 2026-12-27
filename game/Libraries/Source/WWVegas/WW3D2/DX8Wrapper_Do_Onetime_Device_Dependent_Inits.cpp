@@ -21,12 +21,18 @@ public:
 	static void _Init_Filters( TextureFilterMode mode );
 };
 
+extern "C" void __identifier("?m@Gen_00944c40@@QAEXXZ")() throw(...);
 class DX8MeshRendererClass
 {
 public:
 	DX8MeshRendererClass();
 	void Init( void );
-	void Rva00944C40Empty( void );
+	__forceinline void Rva00944C40Empty()
+	{
+		union { void (*symbol)(); void (DX8MeshRendererClass::*member)(); } call;
+		call.symbol = &__identifier("?m@Gen_00944c40@@QAEXXZ");
+		(this->*call.member)();
+	}
 
 private:
 	char m_body[ 0x4C ];
@@ -51,7 +57,12 @@ protected:
 void bfmeInitMaterialXP( void );
 void Rva00917280Init( void );
 void Rva0090F760Init( void );
-void Rva0091DA30Init( void );
+extern "C" void __identifier("?bfmeResetDynXZ@@YAXXZ")() throw(...);
+static __forceinline void Rva0091DA30Init()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeResetDynXZ@@YAXXZ"))();
+}
 
 extern void *Rva01340510Device;
 extern TextureFilterMode Rva012D6D98FilterMode;

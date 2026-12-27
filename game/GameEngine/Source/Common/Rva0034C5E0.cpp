@@ -4,6 +4,7 @@
 
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /O2 /Ob2
 
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
 class BfmeStringYK
 {
 public:
@@ -17,7 +18,12 @@ public:
 		bfmeClearYK();
 	}
 
-	void bfmeClearYK();
+	__forceinline void bfmeClearYK()
+	{
+		union { void (*symbol)(); void (BfmeStringYK::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
+		(this->*call.member)();
+	}
 
 	void *m_bfmeDataYK;
 };

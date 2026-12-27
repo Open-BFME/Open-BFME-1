@@ -122,13 +122,25 @@ public:
 	void set(int *source, int value);
 };
 
+extern "C" void __identifier("?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z")() throw(...);
+extern "C" void __identifier("?finishReset@Rva003F7380State@@QAEXXZ")() throw(...);
 class PathfindCell
 {
 public:
 	Bool startPathfind(PathfindCell *goalCell);
 	UnsignedInt costToHierGoal(PathfindCell *goal);
-	void rva003F6F10();
-	void rva003F6C30(PathfindCellInfo **head);
+	__forceinline void rva003F6F10()
+	{
+		union { void (*symbol)(); void (PathfindCell::*member)(); } call;
+		call.symbol = &__identifier("?finishReset@Rva003F7380State@@QAEXXZ");
+		(this->*call.member)();
+	}
+	__forceinline void rva003F6C30(PathfindCellInfo **head)
+	{
+		union { void (*symbol)(); void (PathfindCell::*member)(PathfindCellInfo **); } call;
+		call.symbol = &__identifier("?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z");
+		(this->*call.member)(head);
+	}
 
 	__forceinline void allocateInfo(const ICoord2D &pos)
 	{
@@ -289,6 +301,8 @@ public:
 	void *m_endOfStorage;
 };
 
+extern "C" void __identifier("?reset@PathfindCellInfoPool@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z")() throw(...);
 class Pathfinder
 {
 public:
@@ -309,7 +323,12 @@ public:
 			return 0;
 		return &m_map[x][y];
 	}
-	void rva003D6400(PathfindCell *cell);
+	__forceinline void rva003D6400(PathfindCell *cell)
+	{
+		union { void (*symbol)(); void (Pathfinder::*member)(PathfindCell *); } call;
+		call.symbol = &__identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z");
+		(this->*call.member)(cell);
+	}
 	PathfindCell *rva003D6490();
 	__forceinline PathfindCell *takeFirstOpenCell()
 	{
@@ -325,7 +344,12 @@ public:
 		}
 		return 0;
 	}
-	void rva003D5FC0();
+	__forceinline void rva003D5FC0()
+	{
+		union { void (*symbol)(); void (Pathfinder::*member)(); } call;
+		call.symbol = &__identifier("?reset@PathfindCellInfoPool@@QAEXXZ");
+		(this->*call.member)();
+	}
 	// Retail 0x003ED070 has no recovered name yet.
 	__forceinline Bool checkZones(Object *obj, Int zone1, Int zone2, void *extra)
 	{

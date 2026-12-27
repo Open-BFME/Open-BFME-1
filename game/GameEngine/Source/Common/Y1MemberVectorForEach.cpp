@@ -603,11 +603,17 @@ void Rva003CDE60::run()
 	}
 }
 
+extern "C" void __identifier("?refresh@Rva003D2E00@@QAEXXZ")() throw(...);
 // ---------------------------------------------------------------- shape E ---
 class Gen00018BF1
 {
 public:
-	void call();
+	__forceinline void call()
+	{
+		union { void (*symbol)(); void (Gen00018BF1::*member)(); } call;
+		call.symbol = &__identifier("?refresh@Rva003D2E00@@QAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 class Rva003D2EE0

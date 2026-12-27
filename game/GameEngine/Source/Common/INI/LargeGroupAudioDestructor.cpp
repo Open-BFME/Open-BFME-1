@@ -22,7 +22,12 @@ public:
 }
 
 void __cdecl operator delete( void *memory );
-void Gen0082E5F0( void *memory, unsigned int bytes );
+extern "C" void __identifier("?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z")() throw(...);
+static __forceinline void Gen0082E5F0(void *memory, unsigned int bytes)
+{
+    typedef void (__cdecl *Function)(void *, unsigned int);
+    reinterpret_cast<Function>(&__identifier("?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z"))(memory, bytes);
+}
 
 // The dtor's first base release call goes through retail's ILT thunk at
 // 0x0004A5A7, so it is referenced by address, not by a spelled-out member.

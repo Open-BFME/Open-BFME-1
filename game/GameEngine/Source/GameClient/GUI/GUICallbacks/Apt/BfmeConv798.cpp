@@ -1,7 +1,13 @@
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 class BfmeUiDZE
 {
 public:
-	void bfmeShowDZE(void *a, const char *msg, int b, void *p, int c, int d, int e, int f);
+	__forceinline void bfmeShowDZE(void *a, const char *msg, int b, void *p, int c, int d, int e, int f)
+	{
+		union { void (*symbol)(); void (BfmeUiDZE::*member)(void *, const char *, int, void *, int, int, int, int); } call;
+		call.symbol = &__identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
+		(this->*call.member)(a, msg, b, p, c, d, e, f);
+	}
 };
 
 // Retail global 0x012F19E8; canonical definition in GameClient/GUI/WindowManager.cpp.

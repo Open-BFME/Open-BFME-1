@@ -82,10 +82,16 @@ extern NameKeyGenerator *TheNameKeyGenerator;
 class GameWindowManager;
 extern GameWindowManager *TheWindowManager;
 
+extern "C" void __identifier("?bfmeQuiet@@YAHXZ")() throw(...);
 class BfmeThingAOA
 {
 public:
-	bool bfmeAskAOA();
+	__forceinline bool bfmeAskAOA()
+	{
+		union { void (*symbol)(); bool (BfmeThingAOA::*member)(); } call;
+		call.symbol = &__identifier("?bfmeQuiet@@YAHXZ");
+		return (this->*call.member)();
+	}
 	void bfmeGoAOA();
 	unsigned char m_bfmeHead[0x1438];
 	void *m_bfmeWhat;

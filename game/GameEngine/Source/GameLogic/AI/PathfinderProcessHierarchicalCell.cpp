@@ -121,12 +121,18 @@ public:
 	void set(int *source, int value);
 };
 
+extern "C" void __identifier("?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPathfind.h
 class PathfindCell
 {
 public:
 	UnsignedInt costToHierGoal(PathfindCell *goal);
-	void rva003F6C30(PathfindCellInfo **head);
+	__forceinline void rva003F6C30(PathfindCellInfo **head)
+	{
+		union { void (*symbol)(); void (PathfindCell::*member)(PathfindCellInfo **); } call;
+		call.symbol = &__identifier("?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z");
+		(this->*call.member)(head);
+	}
 
 	__forceinline void allocateInfo(const ICoord2D &pos)
 	{
@@ -164,10 +170,16 @@ public:
 		zoneStorageType zone) const;
 };
 
+extern "C" void __identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z")() throw(...);
 class Pathfinder
 {
 public:
-	void rva003D6400(PathfindCell *cell);
+	__forceinline void rva003D6400(PathfindCell *cell)
+	{
+		union { void (*symbol)(); void (Pathfinder::*member)(PathfindCell *); } call;
+		call.symbol = &__identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z");
+		(this->*call.member)(cell);
+	}
 
 protected:
 	void processHierarchicalCell(const ICoord2D &scanCell, const ICoord2D &delta,

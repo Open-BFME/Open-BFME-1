@@ -14,18 +14,42 @@ extern "C" char _bfmeString10CF498[];
 
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 
+extern "C" void __identifier("?aiBfmeCommand3A@AICommandInterface@@QAEXW4CommandSourceType@@@Z")() throw(...);
 class Rva002E9F70CommandIface
 {
 public:
-	void j_000186e7( int arg );
+	__forceinline void j_000186e7(int arg)
+	{
+		union { void (*symbol)(); void (Rva002E9F70CommandIface::*member)(int); } call;
+		call.symbol = &__identifier("?aiBfmeCommand3A@AICommandInterface@@QAEXW4CommandSourceType@@@Z");
+		(this->*call.member)(arg);
+	}
 };
 
+extern "C" void __identifier("?getAIStateType@AIUpdateInterface@@QBE?AW4AIStateType@@XZ")() throw(...);
+extern "C" void __identifier("?bfme_preloadAssets_wrapper@ControlBar@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeReady@Gen_0026FD20@@QBEHXZ")() throw(...);
 class BfmeAI956
 {
 public:
-	int bfmeKind956( void );
-	bool j_0004a057( void );
-	void j_000486fd( void );
+	__forceinline int bfmeKind956()
+	{
+		union { void (*symbol)(); int (BfmeAI956::*member)(); } call;
+		call.symbol = &__identifier("?getAIStateType@AIUpdateInterface@@QBE?AW4AIStateType@@XZ");
+		return (this->*call.member)();
+	}
+	__forceinline bool j_0004a057()
+	{
+		union { void (*symbol)(); bool (BfmeAI956::*member)(); } call;
+		call.symbol = &__identifier("?bfmeReady@Gen_0026FD20@@QBEHXZ");
+		return (this->*call.member)();
+	}
+	__forceinline void j_000486fd()
+	{
+		union { void (*symbol)(); void (BfmeAI956::*member)(); } call;
+		call.symbol = &__identifier("?bfme_preloadAssets_wrapper@ControlBar@@QAEXXZ");
+		(this->*call.member)();
+	}
 
 	char m_unreconstructed00[ 0x20 ];
 	Rva002E9F70CommandIface m_cmdAt20;
@@ -315,13 +339,19 @@ int Rva002E5F40ObjectDescribe( lua_State *state )
 
 unsigned Rva00990210Lookup( lua_State *range, int index );
 
+extern "C" void __identifier("?rva001C1EA0@Rva001C1EA0Object@@QAEX_N@Z")() throw(...);
 class Rva002E6B70Object : public Object
 {
 public:
 	// The retail call is through ILT RVA 0x0001E33F to body RVA 0x001C1EA0.
 	// Its public Object method name is not recovered; the body references the
 	// EnragedBehavior module literal, so retain an address-derived ABI view.
-	void rva001C1EA0( bool flag );
+	__forceinline void rva001C1EA0(bool flag)
+	{
+		union { void (*symbol)(); void (Rva002E6B70Object::*member)(bool); } call;
+		call.symbol = &__identifier("?rva001C1EA0@Rva001C1EA0Object@@QAEX_N@Z");
+		(this->*call.member)(flag);
+	}
 };
 
 // ?ObjectSetEnragedState@@YAHPAUlua_State@@@Z
@@ -340,13 +370,19 @@ int ObjectSetEnragedState( lua_State *state )
 	return 1;
 }
 
+extern "C" void __identifier("?rva001CF8F0@Object@@QAEX_N@Z")() throw(...);
 class Rva002E6A00Object : public Object
 {
 public:
 	// The retail call is through ILT RVA 0x0001ED6C to body RVA 0x001CF8F0.
 	// The public Object method name is not recovered; retain an address-derived
 	// ABI view for the ObjectSetChanting binding.
-	void rva001CF8F0( bool flag );
+	__forceinline void rva001CF8F0(bool flag)
+	{
+		union { void (*symbol)(); void (Rva002E6A00Object::*member)(bool); } call;
+		call.symbol = &__identifier("?rva001CF8F0@Object@@QAEX_N@Z");
+		(this->*call.member)(flag);
+	}
 };
 
 // ?ObjectSetChanting@@YAHPAUlua_State@@@Z

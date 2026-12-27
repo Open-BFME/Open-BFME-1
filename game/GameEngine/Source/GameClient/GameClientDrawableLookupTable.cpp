@@ -15,10 +15,16 @@ class Drawable;
 
 typedef unsigned int DrawableID;
 
+extern "C" void __identifier("??A?$hash_map@IPAXU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIPAX@_STL@@@2@@_STL@@QAEAAPAXABI@Z")() throw(...);
 class BfmeDrawableLookupTable
 {
 public:
-	Drawable **bfmeSlot(const DrawableID &id);		// ILT 0x00034A95
+	__forceinline Drawable **bfmeSlot(const DrawableID &id)
+	{
+		union { void (*symbol)(); Drawable ** (BfmeDrawableLookupTable::*member)(const DrawableID &); } call;
+		call.symbol = &__identifier("??A?$hash_map@IPAXU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIPAX@_STL@@@2@@_STL@@QAEAAPAXABI@Z");
+		return (this->*call.member)(id);
+	} // ILT 0x00034A95
 	void bfmeErase(const DrawableID &id);			// ILT 0x00043F31
 };
 

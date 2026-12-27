@@ -14,16 +14,28 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
+extern "C" void __identifier("??4?$vector@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
 struct BfmeCopySubA
 {
-	void bfmeAssign(BfmeCopySubA *source);		// retail 0x000FF8F0
+	__forceinline void bfmeAssign(BfmeCopySubA *source)
+	{
+		union { void (*symbol)(); void (BfmeCopySubA::*member)(BfmeCopySubA *); } call;
+		call.symbol = &__identifier("??4?$vector@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z");
+		(this->*call.member)(source);
+	} // retail 0x000FF8F0
 
 	char m_bfmeBytes[0x0C];
 };
 
+extern "C" void __identifier("??4?$vector@UGen_t_000ffa60_p16cd@@V?$allocator@UGen_t_000ffa60_p16cd@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
 struct BfmeCopySubB
 {
-	void bfmeAssign(BfmeCopySubB *source);		// retail 0x000FFA60
+	__forceinline void bfmeAssign(BfmeCopySubB *source)
+	{
+		union { void (*symbol)(); void (BfmeCopySubB::*member)(BfmeCopySubB *); } call;
+		call.symbol = &__identifier("??4?$vector@UGen_t_000ffa60_p16cd@@V?$allocator@UGen_t_000ffa60_p16cd@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z");
+		(this->*call.member)(source);
+	} // retail 0x000FFA60
 
 	char m_bfmeBytes[0x0C];
 };

@@ -127,10 +127,16 @@ public:
 	virtual const Player *getApparentControllingPlayer( const Player *observingPlayer ) const;
 };
 
+extern "C" void __identifier("?allows@Rva001E4090@@QAE_NPAX0@Z")() throw(...);
 class WeaponTemplate
 {
 public:
-	Bool bfmeAllowsRelationship( Int kind, void *weapon ) const;
+	__forceinline Bool bfmeAllowsRelationship(Int kind, void *weapon) const
+	{
+		union { void (*symbol)(); Bool (WeaponTemplate::*member)(Int, void *) const; } call;
+		call.symbol = &__identifier("?allows@Rva001E4090@@QAE_NPAX0@Z");
+		return (this->*call.member)(kind, weapon);
+	}
 };
 
 class Weapon
@@ -152,6 +158,7 @@ public:
 	Bool isKindOf( KindOfType t ) const;
 };
 
+extern "C" void __identifier("?find@AssistedTargetingObjectShim@@QAEPAXH@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
 class Object : public Thing
 {
@@ -160,7 +167,12 @@ public:
 	Player *getControllingPlayer() const;
 	Bool isStealthedAndUndetected( const Player *viewer ) const;
 	Relationship getRelationship( const Object *that ) const;
-	void *find( Int index );
+	__forceinline void *find(Int index)
+	{
+		union { void (*symbol)(); void * (Object::*member)(Int); } call;
+		call.symbol = &__identifier("?find@AssistedTargetingObjectShim@@QAEPAXH@Z");
+		return (this->*call.member)(index);
+	}
 	Bool isEffectivelyDead() const { return ( m_privateStatus & 1 ) != 0; }
 	Bool isDestroyed() const { return ( m_status & 1 ) != 0; }
 	Bool testScriptStatusBit( Int bit ) const { return ( m_scriptStatus & bit ) != 0; }

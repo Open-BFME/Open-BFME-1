@@ -67,11 +67,23 @@ void __cdecl bfmeGoVHG(BfmeIniVHG *ini, BfmeThingVHG *obj)
 extern "C" unsigned strlen(const char *s);
 #pragma intrinsic(strlen)
 
+extern "C" void __identifier("?concat@?$StringBase@D@@QAEXPBDH@Z")() throw(...);
+extern "C" void __identifier("?set@?$StringBase@D@@QAEXPBDH@Z")() throw(...);
 class BfmeLayoutVHH
 {
 public:
-	void bfmeSetVHH(const char *s, int n);
-	void bfmeCatVHH(const char *s, int n);
+	__forceinline void bfmeSetVHH(const char *s, int n)
+	{
+		union { void (*symbol)(); void (BfmeLayoutVHH::*member)(const char *, int); } call;
+		call.symbol = &__identifier("?set@?$StringBase@D@@QAEXPBDH@Z");
+		(this->*call.member)(s, n);
+	}
+	__forceinline void bfmeCatVHH(const char *s, int n)
+	{
+		union { void (*symbol)(); void (BfmeLayoutVHH::*member)(const char *, int); } call;
+		call.symbol = &__identifier("?concat@?$StringBase@D@@QAEXPBDH@Z");
+		(this->*call.member)(s, n);
+	}
 };
 
 void __cdecl bfmeGoVHH(char d, BfmeLayoutVHH *s)

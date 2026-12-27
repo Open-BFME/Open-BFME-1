@@ -317,12 +317,18 @@ public:
 	virtual void runScript(const AsciiString &teamName, const AsciiString &scriptName, Team *pThisTeam);
 };
 
+extern "C" void __identifier("?findSorted@Rva002EBF60Owner@@QAEPAUQ2LowerBoundElement20@@PBVAsciiString@@@Z")() throw(...);
 // Resolves the named Lua entry to the handle the AI members store; body
 // 0x002EBF60, address-derived.
 class LuaScriptEngine
 {
 public:
-	Int rva002EBF60(const AsciiString &name);
+	__forceinline Int rva002EBF60(const AsciiString &name)
+	{
+		union { void (*symbol)(); Int (LuaScriptEngine::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("?findSorted@Rva002EBF60Owner@@QAEPAUQ2LowerBoundElement20@@PBVAsciiString@@@Z");
+		return (this->*call.member)(name);
+	}
 };
 
 extern ScriptEngine *TheScriptEngine;

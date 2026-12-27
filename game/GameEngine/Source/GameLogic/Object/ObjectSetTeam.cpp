@@ -93,18 +93,30 @@ class Rva009A2350
 };
 
 class Object;
+extern "C" void __identifier("?refreshObjectColor@Rva00107A50Radar@@QAEXPAVRva00107A50Object@@@Z")() throw(...);
 class Radar
 {
   public:
-    void rva00107A50(Object *);
+    __forceinline void rva00107A50(Object *a1)
+    {
+        union { void (*symbol)(); void (Radar::*member)(Object *); } call;
+        call.symbol = &__identifier("?refreshObjectColor@Rva00107A50Radar@@QAEXPAVRva00107A50Object@@@Z");
+        (this->*call.member)(a1);
+    }
 };
 extern Radar *TheRadar; // VA 0x012EF0E4
 
+extern "C" void __identifier("?updateObjectGlobal@Rva002E4030LuaHost@@QAEXPAURva002E32A0IdOwner@@@Z")() throw(...);
 class Rva0012F060COwner
 {
   public:
     void rva002E4180(Object *);
-    void rva002E4030(Object *);
+    __forceinline void rva002E4030(Object *a1)
+    {
+        union { void (*symbol)(); void (Rva0012F060COwner::*member)(Object *); } call;
+        call.symbol = &__identifier("?updateObjectGlobal@Rva002E4030LuaHost@@QAEXPAURva002E32A0IdOwner@@@Z");
+        (this->*call.member)(a1);
+    }
 };
 // VA 0x012F060C is TheLuaScriptEngine (data_rows.csv, defined in
 // Team_updateState.cpp); Rva0012F060COwner is the address-derived view.

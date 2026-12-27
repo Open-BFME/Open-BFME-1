@@ -3411,13 +3411,19 @@ VecObjectPtr forcePlayerTuCopyVecObjectPtr( const VecObjectPtr &v ) { return v; 
 // ?forcePlayerTuVecObjectPtrGetAllocator@@YAPAXXZ absent-from-retail
 void *forcePlayerTuVecObjectPtrGetAllocator() { VecObjectPtr::allocator_type (VecObjectPtr::*f)(void) const = &VecObjectPtr::get_allocator; return *(void **)&f; }
 
+extern "C" void __identifier("?bfmeVisitAll@Gen_0018BC70@@QAEXPAVBfmeVisitorBF@@@Z")() throw(...);
 //-------------------------------------------------------------------------------------------------
 /** Select a hotkey team based on this GameMessage */
 //-------------------------------------------------------------------------------------------------
 class Gen_000C9B40Target
 {
 public:
-	void bfmeForward(void *a0);
+	__forceinline void bfmeForward(void *a0)
+	{
+		union { void (*symbol)(); void (Gen_000C9B40Target::*member)(void *); } call;
+		call.symbol = &__identifier("?bfmeVisitAll@Gen_0018BC70@@QAEXPAVBfmeVisitorBF@@@Z");
+		(this->*call.member)(a0);
+	}
 };
 
 void Player::getCurrentSelectionAsAIGroup(AIGroup *group)

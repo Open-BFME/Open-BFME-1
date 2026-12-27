@@ -59,11 +59,23 @@ private:
 
 extern int __cdecl Rva003C92A0(int first, int second);
 
+extern "C" void __identifier("?notify04@Rva003BAD00Owner@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("?notify08@Rva003BAD00Owner@@QAEXHH@Z")() throw(...);
 class Rva003BAD00Owner
 {
 public:
-	void notify04(const AsciiString &key, int value);
-	void notify08(const AsciiString &key, int value);
+	__forceinline void notify04(const AsciiString &key, int value)
+	{
+		union { void (*symbol)(); void (Rva003BAD00Owner::*member)(const AsciiString &, int); } call;
+		call.symbol = &__identifier("?notify04@Rva003BAD00Owner@@QAEXHH@Z");
+		(this->*call.member)(key, value);
+	}
+	__forceinline void notify08(const AsciiString &key, int value)
+	{
+		union { void (*symbol)(); void (Rva003BAD00Owner::*member)(const AsciiString &, int); } call;
+		call.symbol = &__identifier("?notify08@Rva003BAD00Owner@@QAEXHH@Z");
+		(this->*call.member)(key, value);
+	}
 	void notify0C(const AsciiString &key, const void *payload, int value);
 };
 

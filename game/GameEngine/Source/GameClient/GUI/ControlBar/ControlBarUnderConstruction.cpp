@@ -77,11 +77,17 @@ public:
 	ExitInterface *getObjectExitInterface(void) const;
 };
 
+extern "C" void __identifier("?winHide@GameWindow@@QAEH_N@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/GameWindow.h
 class GameWindow
 {
 public:
-	void bfmeClose(Bool hide);
+	__forceinline void bfmeClose(Bool hide)
+	{
+		union { void (*symbol)(); void (GameWindow::*member)(Bool); } call;
+		call.symbol = &__identifier("?winHide@GameWindow@@QAEH_N@Z");
+		(this->*call.member)(hide);
+	}
 	// Retail reaches the status setter only through ILT 0x00033523 -> 0x00478420
 	// (?_bfme_winSetStatus@GameWindow@@QAEII@Z, status dword at this+8).  The
 	// EA-spelled ?winSetStatus@GameWindow@@QAEII@Z is a different body at 0x00840FC0
@@ -92,20 +98,32 @@ public:
 	UnsignedInt winClearStatus(UnsignedInt status);
 };
 
+extern "C" void __identifier("?winEnable@GameWindow@@QAEH_N@Z")() throw(...);
 // The enable/disable call the cancel button takes; named by the pin that
 // already stands at its thunk.
 class BfmeUnit1013
 {
 public:
-	void bfmeStop1013(char enable);
+	__forceinline void bfmeStop1013(char enable)
+	{
+		union { void (*symbol)(); void (BfmeUnit1013::*member)(char); } call;
+		call.symbol = &__identifier("?winEnable@GameWindow@@QAEH_N@Z");
+		(this->*call.member)(enable);
+	}
 };
 
+extern "C" void __identifier("?isLocallyControlled@Object@@QBE_NXZ")() throw(...);
 // The predicate the object under construction answers, and the one the
 // player list answers; both reached through their existing pins.
 class BfmeTargetJB
 {
 public:
-	Bool bfmeTailJB(void);
+	__forceinline Bool bfmeTailJB()
+	{
+		union { void (*symbol)(); Bool (BfmeTargetJB::*member)(); } call;
+		call.symbol = &__identifier("?isLocallyControlled@Object@@QBE_NXZ");
+		return (this->*call.member)();
+	}
 };
 
 class BfmePlayersERH
@@ -114,10 +132,16 @@ public:
 	char bfmeBusyERH(void);
 };
 
+extern "C" void __identifier("?isPlayerActive@Player@@QBE_NXZ")() throw(...);
 class BfmeMemberRV
 {
 public:
-	Bool bfmeAskRV(void);
+	__forceinline Bool bfmeAskRV()
+	{
+		union { void (*symbol)(); Bool (BfmeMemberRV::*member)(); } call;
+		call.symbol = &__identifier("?isPlayerActive@Player@@QBE_NXZ");
+		return (this->*call.member)();
+	}
 };
 
 class Player;
@@ -171,6 +195,7 @@ class ControlBar;
 
 extern ControlBar *TheControlBar;
 
+extern "C" void __identifier("?findCommandButton@ControlBar@@QAEPBVCommandButton@@ABVAsciiString@@@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ControlBar.h
 class ControlBar
 {
@@ -178,7 +203,12 @@ protected:
 	void updateConstructionTextDisplay(Object *obj);
 
 private:
-	const CommandButton *findCommandButton(const AsciiString &name);
+	__forceinline const CommandButton *findCommandButton(const AsciiString &name)
+	{
+		union { void (*symbol)(); const CommandButton * (ControlBar::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("?findCommandButton@ControlBar@@QAEPBVCommandButton@@ABVAsciiString@@@Z");
+		return (this->*call.member)(name);
+	}
 	void setPortraitByObject(Object *obj);
 	void setControlCommand(GameWindow *window, const CommandButton *commandButton);
 

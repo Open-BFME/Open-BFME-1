@@ -72,12 +72,24 @@ public:
 	unsigned int m_kindOf;		///< retail +0xD0; 0x1000 is the tech-building bit
 };
 
+extern "C" void __identifier("?acceptsThingTemplateName@Rva00137E20ThingNameFilter@@QAE_NABVRva00137E20String@@@Z")() throw(...);
+extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")() throw(...);
 // TU-local view of the template singleton (see MapObject.cpp).
 class Rva0088B70ThingRegistry
 {
 public:
-	bool acceptsThingTemplateName(const AsciiString &name);
-	const ThingTemplate *findTemplate(const AsciiString &name);
+	__forceinline bool acceptsThingTemplateName(const AsciiString &name)
+	{
+		union { void (*symbol)(); bool (Rva0088B70ThingRegistry::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("?acceptsThingTemplateName@Rva00137E20ThingNameFilter@@QAE_NABVRva00137E20String@@@Z");
+		return (this->*call.member)(name);
+	}
+	__forceinline const ThingTemplate *findTemplate(const AsciiString &name)
+	{
+		union { void (*symbol)(); const ThingTemplate * (Rva0088B70ThingRegistry::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z");
+		return (this->*call.member)(name);
+	}
 };
 
 

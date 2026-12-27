@@ -52,10 +52,16 @@ public:
 
 }
 
+extern "C" void __identifier("??0?$vector@URva00196D90Element@@V?$allocator@URva00196D90Element@@@_STL@@@_STL@@QAE@I@Z")() throw(...);
 class Rva0019A1D0Member
 {
 public:
-	Rva0019A1D0Member(int);
+	__forceinline Rva0019A1D0Member(int a1)
+	{
+		union { void (*symbol)(); void (Rva0019A1D0Member::*member)(int); } call;
+		call.symbol = &__identifier("??0?$vector@URva00196D90Element@@V?$allocator@URva00196D90Element@@@_STL@@@_STL@@QAE@I@Z");
+		(this->*call.member)(a1);
+	}
 
 private:
 	char m_body[12];

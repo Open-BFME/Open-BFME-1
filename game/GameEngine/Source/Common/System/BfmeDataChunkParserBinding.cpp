@@ -15,11 +15,16 @@ class DataChunkInput;
 struct DataChunkInfo;
 class SidesList;
 
+extern "C" void __identifier("?registerParser@DataChunkInput@@QAEPAVUserParser@@ABVAsciiString@@0P6A_NAAV1@PAUDataChunkInfo@@PAX@Z3@Z")() throw(...);
 class BfmeParserRegistryVE
 {
 public:
-	void *bfmeRegister(void *label, void *parentLabel,
-		BfmeChunkParserVE parser, void *userData);
+	__forceinline void *bfmeRegister(void *label, void *parentLabel, BfmeChunkParserVE parser, void *userData)
+	{
+		union { void (*symbol)(); void * (BfmeParserRegistryVE::*member)(void *, void *, BfmeChunkParserVE, void *); } call;
+		call.symbol = &__identifier("?registerParser@DataChunkInput@@QAEPAVUserParser@@ABVAsciiString@@0P6A_NAAV1@PAUDataChunkInfo@@PAX@Z3@Z");
+		return (this->*call.member)(label, parentLabel, parser, userData);
+	}
 };
 
 class BfmeParserBindingBaseVE

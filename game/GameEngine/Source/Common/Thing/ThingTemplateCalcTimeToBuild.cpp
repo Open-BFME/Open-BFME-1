@@ -27,7 +27,15 @@ public:
     }
 };
 class Handicap { public: enum HandicapType { BUILDTIME=1 }; float getHandicap(HandicapType,const ThingTemplate *) const; };
-class Energy { public: float getEnergySupplyRatio() const; };
+extern "C" void __identifier("?bfmeRatio@Gen_000C7DE0@@QBEMXZ")() throw(...);
+class Energy { public:
+ __forceinline float getEnergySupplyRatio() const
+ {
+     union { void (*symbol)(); float (Energy::*member)() const; } call;
+     call.symbol = &__identifier("?bfmeRatio@Gen_000C7DE0@@QBEMXZ");
+     return (this->*call.member)();
+ }
+ };
 class Player {
 public:
     char pad00[0xc]; Handicap handicap; char pad0D[0x97]; Energy energy;

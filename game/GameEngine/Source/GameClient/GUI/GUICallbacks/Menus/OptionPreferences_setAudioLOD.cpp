@@ -16,10 +16,16 @@ public:
 	virtual ~UserPreferences();
 };
 
+extern "C" void __identifier("?bfmeGoEYC@@YGPBDH@Z")() throw(...);
 class GameLODManager
 {
 public:
-	const char *getRva0007C4D0(int value);
+	__forceinline const char *getRva0007C4D0(int value)
+	{
+		union { void (*symbol)(); const char * (GameLODManager::*member)(int); } call;
+		call.symbol = &__identifier("?bfmeGoEYC@@YGPBDH@Z");
+		return (this->*call.member)(value);
+	}
 };
 
 extern GameLODManager *TheGameLODManager;

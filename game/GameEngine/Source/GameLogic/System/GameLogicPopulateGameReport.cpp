@@ -42,6 +42,7 @@ private:
 
 class UnicodeString;
 
+extern "C" void __identifier("?concat@?$StringBase@D@@QAEXPBDH@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 class AsciiString : private StringBase<char>
 {
@@ -65,7 +66,12 @@ public:
 		return m_data ? m_data->m_length : 0;
 	}
 
-	void concat( const char *text, Int length );
+	__forceinline void concat(const char *text, Int length)
+	{
+		union { void (*symbol)(); void (AsciiString::*member)(const char *, Int); } call;
+		call.symbol = &__identifier("?concat@?$StringBase@D@@QAEXPBDH@Z");
+		(this->*call.member)(text, length);
+	}
 
 	void set( const AsciiString &other )
 	{

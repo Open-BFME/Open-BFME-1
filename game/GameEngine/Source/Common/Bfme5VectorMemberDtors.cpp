@@ -135,10 +135,16 @@ Gen_0081DC90::~Gen_0081DC90(void)
 	bfmeFinish();
 }
 
+extern "C" void __identifier("?erase@?$vector@VLivingWorldPlayerArmy@@V?$allocator@VLivingWorldPlayerArmy@@@_STL@@@_STL@@QAEPAVLivingWorldPlayerArmy@@PAV3@0@Z")() throw(...);
 class Gen00046B00
 {
 public:
-	void handle(int a, int b);
+	__forceinline void handle(int a, int b)
+	{
+		union { void (*symbol)(); void (Gen00046B00::*member)(int, int); } call;
+		call.symbol = &__identifier("?erase@?$vector@VLivingWorldPlayerArmy@@V?$allocator@VLivingWorldPlayerArmy@@@_STL@@@_STL@@QAEPAVLivingWorldPlayerArmy@@PAV3@0@Z");
+		(this->*call.member)(a, b);
+	}
 };
 
 class BfmeMidA

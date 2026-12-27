@@ -52,10 +52,16 @@ private:
 	void *m_data;
 };
 
+extern "C" void __identifier("??0MapMetaData@@QAE@ABV0@@Z")() throw(...);
 class BfmeMemberB_000C1490
 {
 public:
-	BfmeMemberB_000C1490(const BfmeMemberB_000C1490 &other);
+	__forceinline BfmeMemberB_000C1490(const BfmeMemberB_000C1490 &other)
+	{
+		union { void (*symbol)(); void (BfmeMemberB_000C1490::*member)(const BfmeMemberB_000C1490 &); } call;
+		call.symbol = &__identifier("??0MapMetaData@@QAE@ABV0@@Z");
+		(this->*call.member)(other);
+	}
 
 	unsigned char m_prefix[0x20];
 	int m_isOfficial;

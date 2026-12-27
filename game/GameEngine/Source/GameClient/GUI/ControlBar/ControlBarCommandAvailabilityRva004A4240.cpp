@@ -77,11 +77,27 @@ class Rva0036BA60Cost;
 class Rva0036BA60PurchaseContext { public: Bool canAfford(Player *player, const Rva0036BA60Cost *cost) const; };
 class Rva0036ff70Module { public: Int query(Int (*fn)(void *, void *), void *data); };
 class Bfme5Watcher { public: char bfmeIsLive(); };
-class BfmeWeaponStatusCache { public: WeaponStatus bfmeComputeStatus(Bool *flag) const; };
+extern "C" void __identifier("?bfmeComputeStatus@Weapon@@ABE?AW4WeaponStatus@@PA_N@Z")() throw(...);
+class BfmeWeaponStatusCache { public:
+ __forceinline WeaponStatus bfmeComputeStatus(Bool *flag) const
+ {
+     union { void (*symbol)(); WeaponStatus (BfmeWeaponStatusCache::*member)(Bool *) const; } call;
+     call.symbol = &__identifier("?bfmeComputeStatus@Weapon@@ABE?AW4WeaponStatus@@PA_N@Z");
+     return (this->*call.member)(flag);
+ }
+ };
 class Rva0049AEB0 { public: Int pick(Int layer); };
 class Rva002855E0PlanUpdate { public: BattlePlanStatus getActiveBattlePlan() const; };
 class Rva002AC0B0 { public: UnsignedByte cmp(); };
-class Rva004A3D50MaskCheck { public: Int check(const CommandButton *command, Object *obj) const; };
+extern "C" void __identifier("?Rva004A3D50CommandMaskCheck@@YGHPBUBfmeCommandMaskOwner@@PBX@Z")() throw(...);
+class Rva004A3D50MaskCheck { public:
+ __forceinline Int check(const CommandButton *command, Object *obj) const
+ {
+     union { void (*symbol)(); Int (Rva004A3D50MaskCheck::*member)(const CommandButton *, Object *) const; } call;
+     call.symbol = &__identifier("?Rva004A3D50CommandMaskCheck@@YGHPBUBfmeCommandMaskOwner@@PBX@Z");
+     return (this->*call.member)(command, obj);
+ }
+ };
 class Rva004A3C00Host { public: BFMERetailStringBase<char> copyStringAt184(); };
 
 class NameKeyGenerator
@@ -401,6 +417,7 @@ public:
 };
 Module *rva0036BB10FindCastleMemberBehavior(const Object *obj);
 
+extern "C" void __identifier("?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z")() throw(...);
 class Object
 {
 public:
@@ -412,7 +429,12 @@ public:
 	// 0x001BF670; the interface it returns is viewed as StructureCompletionInterface here.
 	const CountermeasuresBehaviorInterface *getCountermeasuresBehaviorInterface() const;
 	Bool isKindOf(Int kindOf) const { return ((const BFMEActionThing *)this)->isKindOf(kindOf); }
-	Module *findModule(NameKeyType key) const;
+	__forceinline Module *findModule(NameKeyType key) const
+	{
+		union { void (*symbol)(); Module * (Object::*member)(NameKeyType) const; } call;
+		call.symbol = &__identifier("?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z");
+		return (this->*call.member)(key);
+	}
 	SpecialPowerModuleInterface *getSpecialPowerModule(const SpecialPowerTemplate *power) const;
 	SpecialAbilityUpdate *findSpecialAbilityUpdate(SpecialPowerType type) const;
 	Bool testStatus(Int bit) const;

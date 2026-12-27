@@ -14,8 +14,12 @@
 
 extern char g_bfmeBufferAN[];
 
-void bfmeAssembleAN(int a, char *buffer, const char *text, int p3, int p4, int p5,
-		int p6, int p7, int p8);
+extern "C" void __identifier("?rva00893410InvokeStrings@@YAXPBDPAD0HZZ")() throw(...);
+static __forceinline void bfmeAssembleAN(int a, char *buffer, const char *text, int p3, int p4, int p5, int p6, int p7, int p8)
+{
+    typedef void (__cdecl *Function)(int, char *, const char *, int, int, int, int, int, int);
+    reinterpret_cast<Function>(&__identifier("?rva00893410InvokeStrings@@YAXPBDPAD0HZZ"))(a, buffer, text, p3, p4, p5, p6, p7, p8);
+}
 
 class BfmeLevelAN
 {

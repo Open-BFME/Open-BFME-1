@@ -1407,6 +1407,7 @@ struct BfmeControlBarStringView
 	}
 };
 
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 // Overridable::getFinalOverride is inline AND recursive in the vendored header,
 // so MSVC unrolls one level of the chain walk into this body where retail just
 // calls it through ILT 0x000022BB.  Declared-not-defined on a view, the call
@@ -1414,7 +1415,12 @@ struct BfmeControlBarStringView
 class BfmeControlBarOverridable
 {
 public:
-	const BfmeControlBarOverridable *getFinalOverride() const;	///< ILT 0x000022BB
+	__forceinline const BfmeControlBarOverridable *getFinalOverride() const
+	{
+		union { void (*symbol)(); const BfmeControlBarOverridable * (BfmeControlBarOverridable::*member)() const; } call;
+		call.symbol = &__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
+		return (this->*call.member)();
+	} ///< ILT 0x000022BB
 };
 
 // One level of the override walk is inline: only a button that actually has an
@@ -1495,28 +1501,52 @@ public:
 	void setButtonImage( const Image *image );
 };
 
+extern "C" void __identifier("?findCommandSet@ControlBar@@QAEPBVCommandSet@@ABVAsciiString@@@Z")() throw(...);
 class Rva004A0340
 {
 public:
-	const CommandSet *call( const AsciiString &name );
+	__forceinline const CommandSet *call(const AsciiString &name)
+	{
+		union { void (*symbol)(); const CommandSet * (Rva004A0340::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("?findCommandSet@ControlBar@@QAEPBVCommandSet@@ABVAsciiString@@@Z");
+		return (this->*call.member)(name);
+	}
 };
 
+extern "C" void __identifier("?getCommandButton@CommandSet@@QBEPBVCommandButton@@H@Z")() throw(...);
 class Rva0049C590
 {
 public:
-	const CommandButton *call( int index ) const;
+	__forceinline const CommandButton *call(int index) const
+	{
+		union { void (*symbol)(); const CommandButton * (Rva0049C590::*member)(int) const; } call;
+		call.symbol = &__identifier("?getCommandButton@CommandSet@@QBEPBVCommandButton@@H@Z");
+		return (this->*call.member)(index);
+	}
 };
 
+extern "C" void __identifier("?setControlCommand@ControlBar@@QAEXPAVGameWindow@@PBVCommandButton@@@Z")() throw(...);
 class Rva0049EDE0
 {
 public:
-	void call( GameWindow *window, const CommandButton *button );
+	__forceinline void call(GameWindow *const &window, const CommandButton *button)
+	{
+		union { void (*symbol)(); void (Rva0049EDE0::*member)(GameWindow *, const CommandButton *); } call;
+		call.symbol = &__identifier("?setControlCommand@ControlBar@@QAEXPAVGameWindow@@PBVCommandButton@@@Z");
+		(this->*call.member)(window, button);
+	}
 };
 
+extern "C" void __identifier("?showRallyPoint@ControlBar@@IAEXPBUCoord3D@@@Z")() throw(...);
 class Rva0049DF00
 {
 public:
-	void call( const Coord3D *location );
+	__forceinline void call(const Coord3D *location)
+	{
+		union { void (*symbol)(); void (Rva0049DF00::*member)(const Coord3D *); } call;
+		call.symbol = &__identifier("?showRallyPoint@ControlBar@@IAEXPBUCoord3D@@@Z");
+		(this->*call.member)(location);
+	}
 };
 // field_0100[] holds GameWindow*. The 0x478390 body the call sites below used
 // to reach through a cast stand-in (class Rva00478390) is retail's
@@ -1548,10 +1578,16 @@ public:
 	Rva004A5E30OverrideView *call();
 };
 
+extern "C" void __identifier("?rva000FA800@Rva000FA830PortraitList@@QAEPBVImage@@H@Z")() throw(...);
 class Rva000FA800
 {
 public:
-	const Image *call( int index );
+	__forceinline const Image *call(int index)
+	{
+		union { void (*symbol)(); const Image * (Rva000FA800::*member)(int); } call;
+		call.symbol = &__identifier("?rva000FA800@Rva000FA830PortraitList@@QAEPBVImage@@H@Z");
+		return (this->*call.member)(index);
+	}
 };
 
 struct Rva004A5E30PlayerView
@@ -1566,10 +1602,16 @@ public:
 	Bool take( class Rva0036CA00Str &text );
 };
 
+extern "C" void __identifier("?isLocalAlliedWith@PlayerList@@QAEEPAVObject@@@Z")() throw(...);
 class Rva000DF810
 {
 public:
-	unsigned char call( Object *object );
+	__forceinline unsigned char call(Object *object)
+	{
+		union { void (*symbol)(); unsigned char (Rva000DF810::*member)(Object *); } call;
+		call.symbol = &__identifier("?isLocalAlliedWith@PlayerList@@QAEEPAVObject@@@Z");
+		return (this->*call.member)(object);
+	}
 };
 
 class BfmeVecVLH
@@ -1618,10 +1660,16 @@ public:
 	void update( void *value );
 };
 
+extern "C" void __identifier("?updateContextCommand@ControlBar@@IAEXXZ")() throw(...);
 class BfmeRva004A5950ControlBarContextCommandView
 {
 public:
-	void call();
+	__forceinline void call()
+	{
+		union { void (*symbol)(); void (BfmeRva004A5950ControlBarContextCommandView::*member)(); } call;
+		call.symbol = &__identifier("?updateContextCommand@ControlBar@@IAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 class Rva004B19E0
@@ -2464,6 +2512,7 @@ struct BfmeRallyPointDrawable
 	UnsignedInt m_status;					///< retail this+0x110
 };
 
+extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")() throw(...);
 // findTemplate is an inline forwarding to findTemplateInternal(name, check) in
 // the vendored header, so the shared spelling pushes the default TRUE as well;
 // retail calls a one-argument lookup.  newDrawable takes a third argument retail
@@ -2472,7 +2521,12 @@ struct BfmeRallyPointDrawable
 class BFMEThingFactory
 {
 public:
-	const ThingTemplate *findTemplate( const AsciiString &name );
+	__forceinline const ThingTemplate *findTemplate(const AsciiString &name)
+	{
+		union { void (*symbol)(); const ThingTemplate * (BFMEThingFactory::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z");
+		return (this->*call.member)(name);
+	}
 	Drawable *newDrawable( const ThingTemplate *tmplate, DrawableStatus statusBits, Int unknown );
 };
 
@@ -3266,11 +3320,17 @@ struct BfmeShowScriptEngine
 	Bool isGameEnding() const { return m_endGameTimer >= 0; }
 };
 
+extern "C" void __identifier("?findNaturalCommandCenter@Player@@QAEPAVObject@@XZ")() throw(...);
 class BfmeShortcutPlayer
 {
 public:
 	// Returns a 32-bit value: retail tests eax, not al.
-	Int hasAnyShortcutSpecialPower(void);			///< ILT 0x0002331C
+	__forceinline Int hasAnyShortcutSpecialPower()
+	{
+		union { void (*symbol)(); Int (BfmeShortcutPlayer::*member)(); } call;
+		call.symbol = &__identifier("?findNaturalCommandCenter@Player@@QAEPAVObject@@XZ");
+		return (this->*call.member)();
+	} ///< ILT 0x0002331C
 };
 
 struct BfmeShortcutPlayerList

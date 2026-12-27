@@ -23,13 +23,31 @@ int bfmeGo986B(void)
 	return 0;
 }
 
+extern "C" void __identifier("?bfmeRunGK@BfmeOwnerGK@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?isReady@AIGroup@@QAEDXZ")() throw(...);
+extern "C" void __identifier("?rva00157BE0@AIGroup@@QAEXPBUCoord3D@@HHHH@Z")() throw(...);
 class BfmeC986
 {
 public:
 	void bfmeGo986C(int a, int b, int c, int d);
-	char bfmeReady986C();
-	void bfmePrep986C();
-	void bfmeSend986C(int a, int b, int c, int d, int e);
+	__forceinline char bfmeReady986C()
+	{
+		union { void (*symbol)(); char (BfmeC986::*member)(); } call;
+		call.symbol = &__identifier("?isReady@AIGroup@@QAEDXZ");
+		return (this->*call.member)();
+	}
+	__forceinline void bfmePrep986C()
+	{
+		union { void (*symbol)(); void (BfmeC986::*member)(); } call;
+		call.symbol = &__identifier("?bfmeRunGK@BfmeOwnerGK@@QAEXXZ");
+		(this->*call.member)();
+	}
+	__forceinline void bfmeSend986C(int a, int b, int c, int d, int e)
+	{
+		union { void (*symbol)(); void (BfmeC986::*member)(int, int, int, int, int); } call;
+		call.symbol = &__identifier("?rva00157BE0@AIGroup@@QAEXPBUCoord3D@@HHHH@Z");
+		(this->*call.member)(a, b, c, d, e);
+	}
 };
 
 void BfmeC986::bfmeGo986C(int a, int b, int c, int d)

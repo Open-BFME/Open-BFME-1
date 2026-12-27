@@ -72,24 +72,36 @@ private:
 	BfmeOwnedMember m_bfmeOwned;
 };
 
+extern "C" void __identifier("??4Gen_0090BCF0@@QAEAAV0@ABV0@@Z")() throw(...);
 class Gen0090BE20
 {
 public:
 	Gen0090BE20( void *source );
 
 private:
-	void bfmeInit( void *source );		// retail 0x0090BCF0
+	__forceinline void bfmeInit(void *source)
+	{
+		union { void (*symbol)(); void (Gen0090BE20::*member)(void *); } call;
+		call.symbol = &__identifier("??4Gen_0090BCF0@@QAEAAV0@ABV0@@Z");
+		(this->*call.member)(source);
+	} // retail 0x0090BCF0
 
 	BfmeOwnedMember m_bfmeOwned;
 };
 
+extern "C" void __identifier("??4Gen_0090DB10@@QAEAAV0@ABV0@@Z")() throw(...);
 class Gen0090DB70
 {
 public:
 	Gen0090DB70( void *source );
 
 private:
-	void bfmeInit( void *source );		// retail 0x0090DB10
+	__forceinline void bfmeInit(void *source)
+	{
+		union { void (*symbol)(); void (Gen0090DB70::*member)(void *); } call;
+		call.symbol = &__identifier("??4Gen_0090DB10@@QAEAAV0@ABV0@@Z");
+		(this->*call.member)(source);
+	} // retail 0x0090DB10
 
 	BfmeOwnedMember m_bfmeOwned;
 };

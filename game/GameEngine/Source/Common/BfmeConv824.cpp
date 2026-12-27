@@ -1,7 +1,12 @@
 
 extern void *g_activeObj12F0610;
 extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(const char *message);
-void __cdecl bfmeNotify1_574(void *obj, void *param);
+extern "C" void __identifier("?Rva002E51C0LuaErrorFrame@@YAXPAUlua_State@@PAUlua_Debug@@@Z")() throw(...);
+static __forceinline void __cdecl bfmeNotify1_574(void *obj, void *param)
+{
+    typedef void (__cdecl *Function)(void *, void *);
+    reinterpret_cast<Function>(&__identifier("?Rva002E51C0LuaErrorFrame@@YAXPAUlua_State@@PAUlua_Debug@@@Z"))(obj, param);
+}
 int __cdecl bfmeNotify2_574(void *obj, void *param);
 
 void __cdecl bfmeHandleDeactivation574(void *obj, void *param)

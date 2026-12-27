@@ -131,10 +131,16 @@ class BfmeThingLP
 {
 };
 
+extern "C" void __identifier("?allocateNewWeapon@WeaponStore@@QBEPAVWeapon@@PBVWeaponTemplate@@W4WeaponSlotType@@@Z")() throw(...);
 class BfmeWeaponStore
 {
 public:
-	Weapon *allocateNewWeapon(const WeaponTemplate *weaponTemplate, WeaponSlotType slot) const;
+	__forceinline Weapon *allocateNewWeapon(const WeaponTemplate *weaponTemplate, WeaponSlotType slot) const
+	{
+		union { void (*symbol)(); Weapon * (BfmeWeaponStore::*member)(const WeaponTemplate *, WeaponSlotType) const; } call;
+		call.symbol = &__identifier("?allocateNewWeapon@WeaponStore@@QBEPAVWeapon@@PBVWeaponTemplate@@W4WeaponSlotType@@@Z");
+		return (this->*call.member)(weaponTemplate, slot);
+	}
 };
 
 class MidVirtualSlot90Receiver;

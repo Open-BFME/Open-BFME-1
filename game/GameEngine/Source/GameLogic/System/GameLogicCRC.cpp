@@ -10,6 +10,8 @@
 // Base spelling follows the existing recovered block writer at 0x009D88F0.
 class Snapshot { public: virtual ~Snapshot(); };
 class BfmeByteStream;
+extern "C" void __identifier("?bfmeClose@Gen009D6DD0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeActivate@Gen009D6300@@QAE_NPAX@Z")() throw(...);
 class Rva009D8630BlockWriter {
 public:
 	Rva009D8630BlockWriter();
@@ -26,7 +28,18 @@ public:
 	virtual void slot30(); virtual void slot31(); virtual void slot32(); virtual void slot33();
 	virtual void slot34(); virtual void slot35(); virtual void slot36();
 	virtual void xferEnum(void *context, const void *bytes, unsigned int count);
-	bool open(BfmeByteStream*); void close();
+	__forceinline bool open(BfmeByteStream*a1)
+	{
+		union { void (*symbol)(); bool (Rva009D8630BlockWriter::*member)(BfmeByteStream*); } call;
+		call.symbol = &__identifier("?bfmeActivate@Gen009D6300@@QAE_NPAX@Z");
+		return (this->*call.member)(a1);
+	}
+ __forceinline void close()
+ {
+     union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+     call.symbol = &__identifier("?bfmeClose@Gen009D6DD0@@QAEXXZ");
+     (this->*call.member)();
+ }
 private: char data[0x3c];
 };
 class BFMECRCWriter: public Rva009D8630BlockWriter {

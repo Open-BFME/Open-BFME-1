@@ -259,6 +259,7 @@ class Gen_003F69E0 { public: void bfmeDetach(); };
 class Rva003D49E0 { public: bool get(); };
 class Rva003D4CA0 { public: int get(); };
 
+extern "C" void __identifier("?finishReset@Rva003F7380State@@QAEXXZ")() throw(...);
 class PathfindCell
 {
 public:
@@ -311,7 +312,12 @@ public:
 	__forceinline PathfindCell *getPreviousCell() const { PathfindCell *p; if (m_info && m_info->m_nextOpen) p = m_info->m_nextOpen->m_cell; else p = 0; return p; }
 	Int getWaypoint() const { return m_info ? (Int)m_info->m_prevOpen : 0; }
 	Bool startPathfind(PathfindCell *);
-	void rva003F6F10();
+	__forceinline void rva003F6F10()
+	{
+		union { void (*symbol)(); void (PathfindCell::*member)(); } call;
+		call.symbol = &__identifier("?finishReset@Rva003F7380State@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void rva003F6C30(PathfindCellInfo **head);
 };
 
@@ -432,6 +438,8 @@ struct Rva003E6EE0Points
 	const Rva003E6EE0Point &back() const { return *(m_end - 1); }
 };
 
+extern "C" void __identifier("?reset@PathfindCellInfoPool@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z")() throw(...);
 class Pathfinder
 {
 public:
@@ -489,7 +497,12 @@ public:
 	void setDebugPath(Path *);
 	Path *rva003EEB90(bool isHuman, int surfaces, Object *obj,
 		const Coord3D *from, const Coord3D *to, bool crusher, bool closestOK);
-	void rva003D5FC0();
+	__forceinline void rva003D5FC0()
+	{
+		union { void (*symbol)(); void (Pathfinder::*member)(); } call;
+		call.symbol = &__identifier("?reset@PathfindCellInfoPool@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void rva003DAE40(PathfindCell *, Object *);
 	Int rva003E6EE0(PathfindCell *parentCell, PathfindCell *goalCell, const LocomotorSet &locomotorSet,
 		Bool isHuman, Bool centerInCell, Int radius, const ICoord2D &startCellNdx, const Object *obj, Int attackDistance);
@@ -498,7 +511,12 @@ public:
 	Bool bfmeStepE0930(Object *obj, ICoord2D *info, ICoord2D *start);
 	Bool bfmeStepE05B0_003E05B0(Object *obj, ICoord2D *info);
 	UnsignedInt rva003DB900(PathfindCell *cell, PathfindCell *goalCell);
-	void rva003D6400(PathfindCell *cell);
+	__forceinline void rva003D6400(PathfindCell *cell)
+	{
+		union { void (*symbol)(); void (Pathfinder::*member)(PathfindCell *); } call;
+		call.symbol = &__identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z");
+		(this->*call.member)(cell);
+	}
 	__forceinline PathfindCell *getCell6(Int layer, Int x, Int y) { return getCellInline((PathfindLayerEnum)layer, x, y); }
 	Path *buildActualPath(const Object *, int, const Coord3D *, PathfindCell *, Bool, Bool);
 private:

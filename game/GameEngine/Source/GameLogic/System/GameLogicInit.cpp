@@ -49,10 +49,16 @@ static __forceinline void bfmeSetSubsystemName(T *subsystem, AsciiString name)
 	subsystem->m_name = name;
 }
 
+extern "C" void __identifier("?m@Gen_009f2650@@QAEXXZ")() throw(...);
 class PartitionManager : public SubsystemInterface
 {
 public:
-	void rva009F2650(Int value);                                          // 0x009F2650
+	__forceinline void rva009F2650(Int value)
+	{
+		union { void (*symbol)(); void (PartitionManager::*member)(Int); } call;
+		call.symbol = &__identifier("?m@Gen_009f2650@@QAEXXZ");
+		(this->*call.member)(value);
+	} // 0x009F2650
 
 protected:
 	int m_impl[2];
@@ -66,11 +72,23 @@ public:
 	virtual void init(void);
 };
 
+extern "C" void __identifier("?m@Gen_008f7370@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_008f7390@@QAEXXZ")() throw(...);
 class ShroudManager : public SubsystemInterface
 {
 public:
-	void rva008F7390(const Region3D *extent, Real cellSize);              // 0x008F7390
-	void rva008F7370(Int duration);                                       // 0x008F7370
+	__forceinline void rva008F7390(const Region3D *extent, Real const &cellSize)
+	{
+		union { void (*symbol)(); void (ShroudManager::*member)(const Region3D *, Real); } call;
+		call.symbol = &__identifier("?m@Gen_008f7390@@QAEXXZ");
+		(this->*call.member)(extent, cellSize);
+	} // 0x008F7390
+	__forceinline void rva008F7370(Int const &duration)
+	{
+		union { void (*symbol)(); void (ShroudManager::*member)(Int); } call;
+		call.symbol = &__identifier("?m@Gen_008f7370@@QAEXXZ");
+		(this->*call.member)(duration);
+	} // 0x008F7370
 
 protected:
 	int m_impl[2];
@@ -83,21 +101,33 @@ public:
 	virtual void init(void);
 };
 
+extern "C" void __identifier("?m@Gen_009a2570@@QAEXXZ")() throw(...);
 class CollisionManager : public SubsystemInterface
 {
 public:
 	CollisionManager(void);                                               // 0x009A25B0
 	virtual void init(void);
-	void rva009A2570(void);                                               // 0x009A2570
+	__forceinline void rva009A2570()
+	{
+		union { void (*symbol)(); void (CollisionManager::*member)(); } call;
+		call.symbol = &__identifier("?m@Gen_009a2570@@QAEXXZ");
+		(this->*call.member)();
+	} // 0x009A2570
 
 protected:
 	int m_impl[2];
 };
 
+extern "C" void __identifier("?m@Gen_00880e20@@QAEXXZ")() throw(...);
 class BfmeTaintManager
 {
 public:
-	void rva00880E20(const Region3D *extent, Real cellSize);              // 0x00880E20
+	__forceinline void rva00880E20(const Region3D *extent, Real const &cellSize)
+	{
+		union { void (*symbol)(); void (BfmeTaintManager::*member)(const Region3D *, Real); } call;
+		call.symbol = &__identifier("?m@Gen_00880e20@@QAEXXZ");
+		(this->*call.member)(extent, cellSize);
+	} // 0x00880E20
 };
 
 class Snapshot

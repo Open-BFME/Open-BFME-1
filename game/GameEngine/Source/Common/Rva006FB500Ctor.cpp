@@ -1,9 +1,15 @@
 // cl: /O2 /Ob0
 
+extern "C" void __identifier("??0GameClient@@QAE@XZ")() throw(...);
 class Rva00020004
 {
 public:
-	Rva00020004();
+	__forceinline Rva00020004()
+	{
+		union { void (*symbol)(); void (Rva00020004::*member)(); } call;
+		call.symbol = &__identifier("??0GameClient@@QAE@XZ");
+		(this->*call.member)();
+	}
 	virtual void handle();
 };
 

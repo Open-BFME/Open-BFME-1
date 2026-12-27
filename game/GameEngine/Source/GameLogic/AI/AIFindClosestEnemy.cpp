@@ -90,6 +90,7 @@ struct SpecialOwner0014D120
 	ContainModuleInterface *m_module;
 };
 
+extern "C" void __identifier("?find@AssistedTargetingObjectShim@@QAEPAXH@Z")() throw(...);
 class Object
 {
 public:
@@ -97,7 +98,12 @@ public:
 	Object *bfmePostClosest(const Object *other, Bool flag);
 	Player *getControllingPlayer() const;
 	Object *getParent(Int mode) { return (Object *)((BfmeObjAS *)this)->bfmeParentAS(mode); }
-	void *find(int slot); // ILT 0x00009C41
+	__forceinline void *find(int slot)
+	{
+		union { void (*symbol)(); void * (Object::*member)(int); } call;
+		call.symbol = &__identifier("?find@AssistedTargetingObjectShim@@QAEPAXH@Z");
+		return (this->*call.member)(slot);
+	} // ILT 0x00009C41
 	Weapon *getCurrentWeapon(Int slot) const { return (Weapon *)const_cast<Object *>(this)->find(slot); }
 	Module *findModule(NameKeyType key) const;
 	Real getDistanceSquared(const Object *other) const;
@@ -375,10 +381,16 @@ class BfmeWideForwardC
 public:
 	BfmeWideResult bfmeForwardWideC(int position, float range, int order, int filter, int flag);
 };
+extern "C" void __identifier("?bfmeForwardResultB@BfmeResultForwardB@@QAE?AUBfmeResultA@@H@Z")() throw(...);
 class PartitionManager : public BfmeWideForwardC
 {
 public:
-	BfmeResultA iterateAllAt002622D0(PartitionFilter *filter);
+	__forceinline BfmeResultA iterateAllAt002622D0(PartitionFilter *filter)
+	{
+		union { void (*symbol)(); BfmeResultA (PartitionManager::*member)(PartitionFilter *); } call;
+		call.symbol = &__identifier("?bfmeForwardResultB@BfmeResultForwardB@@QAE?AUBfmeResultA@@H@Z");
+		return (this->*call.member)(filter);
+	}
 	Object *getClosestObject(const Coord3D *position, Real range, Int order, PartitionFilter *filter);
 };
 extern PartitionManager *ThePartitionManager;

@@ -99,10 +99,16 @@ class LivingWorldManager;
 extern LivingWorldManager *TheLivingWorldManager;
 #define g_bfmeGameCW ( *(BfmeGameCW **)&TheLivingWorldManager )
 
+extern "C" void __identifier("?m@Gen_003a3e80@@QAEXD@Z")() throw(...);
 class Gen003C0110Result
 {
 public:
-	void set( int value );
+	__forceinline void set(int value)
+	{
+		union { void (*symbol)(); void (Gen003C0110Result::*member)(int); } call;
+		call.symbol = &__identifier("?m@Gen_003a3e80@@QAEXD@Z");
+		(this->*call.member)(value);
+	}
 	void apply( int a, int b, int c, int d, int e );
 	char m_pad00[ 0x1F ];
 	bool m_at1F;

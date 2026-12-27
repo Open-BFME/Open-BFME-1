@@ -42,6 +42,8 @@ private:
 	Rva8D0D80StringBlock *m_block;
 };
 
+extern "C" void __identifier("?getName@Rva8CD130Value@@QAEXPAVRva8CD130String@@@Z")() throw(...);
+extern "C" void __identifier("?toInteger@AptValue@@QBEHXZ")() throw(...);
 class Rva8D0D80Value
 {
 public:
@@ -51,8 +53,18 @@ public:
 	virtual void slot3();
 	virtual void slot4();
 	virtual void slot5();
-	void getName(Rva8D0D80String *name);
-	int toInteger();
+	__forceinline void getName(Rva8D0D80String *name)
+	{
+		union { void (*symbol)(); void (Rva8D0D80Value::*member)(Rva8D0D80String *); } call;
+		call.symbol = &__identifier("?getName@Rva8CD130Value@@QAEXPAVRva8CD130String@@@Z");
+		(this->*call.member)(name);
+	}
+	__forceinline int toInteger()
+	{
+		union { void (*symbol)(); int (Rva8D0D80Value::*member)(); } call;
+		call.symbol = &__identifier("?toInteger@AptValue@@QBEHXZ");
+		return (this->*call.member)();
+	}
 	unsigned m_flags;
 };
 

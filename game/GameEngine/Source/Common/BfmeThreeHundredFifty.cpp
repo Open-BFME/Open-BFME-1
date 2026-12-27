@@ -1,10 +1,16 @@
 extern "C" unsigned char __identifier("??_7INIMemberA@@6B@")[];
 #define bfmeVftTK __identifier("??_7INIMemberA@@6B@")
 
+extern "C" void __identifier("?bfmeInit1182@@YAXXZ")() throw(...);
 class BfmeThingTK
 {
 public:
-	void bfmeBaseTK();
+	__forceinline void bfmeBaseTK()
+	{
+		union { void (*symbol)(); void (BfmeThingTK::*member)(); } call;
+		call.symbol = &__identifier("?bfmeInit1182@@YAXXZ");
+		(this->*call.member)();
+	}
 	BfmeThingTK *bfmeInitTK();
 	void *m_bfmeVft;
 	void *m_bfmeOne;

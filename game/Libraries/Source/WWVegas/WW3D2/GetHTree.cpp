@@ -53,10 +53,16 @@ public:
 	HTreeClass *m_tree;
 };
 
+extern "C" void __identifier("??0Gen00971730@@QAE@PAX@Z")() throw(...);
 class Rva00971730HierarchyReference
 {
 public:
-	Rva00971730HierarchyReference(const Rva009EBCE0AssetReference &source);
+	__forceinline Rva00971730HierarchyReference(const Rva009EBCE0AssetReference &source)
+	{
+		union { void (*symbol)(); void (Rva00971730HierarchyReference::*member)(const Rva009EBCE0AssetReference &); } call;
+		call.symbol = &__identifier("??0Gen00971730@@QAE@PAX@Z");
+		(this->*call.member)(source);
+	}
 	~Rva00971730HierarchyReference()
 	{
 		if (m_ptr != 0)

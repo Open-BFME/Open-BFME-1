@@ -124,7 +124,12 @@ struct BigObfSelectorRecord
 BFME_OBF_RECORD( 012B488C )
 BFME_OBF_CTOR_BODY( 003C87A0, g_ObfRecord012B488C, BFME_OBF_SELECT_STACK, 0x140C4A01, 0x140C4A05, 0x54A008CD )
 
-int __cdecl Gen003C78B0( int a, int b );
+extern "C" void __identifier("?d_003c78b0@@YAXXZ")() throw(...);
+static __forceinline int __cdecl Gen003C78B0(int a, int b)
+{
+    typedef int (__cdecl *Function)(int, int);
+    return reinterpret_cast<Function>(&__identifier("?d_003c78b0@@YAXXZ"))(a, b);
+}
 
 typedef int (__cdecl *BigObfHook)( __int64, __int64 );
 

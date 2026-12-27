@@ -31,11 +31,24 @@ class LivingWorldManager;
 extern LivingWorldManager *TheLivingWorldManager;
 #define g_bfmeGameCW ( *(BfmeGameCW **)&TheLivingWorldManager )
 class UnicodeString;
+extern "C" void __identifier("?m@Gen_003a3e80@@QAEXD@Z")() throw(...);
+extern "C" void __identifier("?rva003A3DC0@Rva003A3DC0Owner@@QAEXPAX@Z")() throw(...);
 class Rva003A5450 {
 public:
  Rva003A5450();
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void transfer(Xfer*);
- void setUnicode(const UnicodeString &); void setFlag(char);
+ __forceinline void setUnicode(const UnicodeString &a1)
+ {
+     union { void (*symbol)(); void (Rva003A5450::*member)(const UnicodeString &); } call;
+     call.symbol = &__identifier("?rva003A3DC0@Rva003A3DC0Owner@@QAEXPAX@Z");
+     (this->*call.member)(a1);
+ }
+ __forceinline void setFlag(char a1)
+ {
+     union { void (*symbol)(); void (Rva003A5450::*member)(char); } call;
+     call.symbol = &__identifier("?m@Gen_003a3e80@@QAEXD@Z");
+     (this->*call.member)(a1);
+ }
  char m_04[4]; char m_08[0x16]; unsigned char m_1E; char m_1F[0x35];
 };
 class Rva000F9CF0 { public: void xfer(Xfer *); };

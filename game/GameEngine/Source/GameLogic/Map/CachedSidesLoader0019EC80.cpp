@@ -92,9 +92,15 @@ public:
 class BfmeParserRegistryVE {
 };
 
+extern "C" void __identifier("?handle@Q1Forwardee0000871A@@QAEXH@Z")() throw(...);
 class BfmeSubVE {
 public:
-  void bfmeDropVE(void *value);
+  __forceinline void bfmeDropVE(void *value)
+  {
+      union { void (*symbol)(); void (BfmeSubVE::*member)(void *); } call;
+      call.symbol = &__identifier("?handle@Q1Forwardee0000871A@@QAEXH@Z");
+      (this->*call.member)(value);
+  }
 };
 
 

@@ -63,10 +63,16 @@ private:
 	char *m_data;
 };
 
+extern "C" void __identifier("?copyString@Rva00489B30@@QAE?AVBfmeSharedString@@XZ")() throw(...);
 class TransitionGroup
 {
 public:
-	AsciiString getName(void);
+	__forceinline AsciiString getName()
+	{
+		union { void (*symbol)(); AsciiString (TransitionGroup::*member)(); } call;
+		call.symbol = &__identifier("?copyString@Rva00489B30@@QAE?AVBfmeSharedString@@XZ");
+		return (this->*call.member)();
+	}
 };
 
 struct TransitionGroupNode

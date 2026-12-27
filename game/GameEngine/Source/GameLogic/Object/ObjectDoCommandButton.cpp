@@ -434,10 +434,16 @@ public:
 	void handle(int flag);
 };
 
+extern "C" void __identifier("?bfmeGo916D@BfmeThing916D@@QAEXPAX@Z")() throw(...);
 class BfmeX1027
 {
 public:
-	void bfmePause1027(int lockType);
+	__forceinline void bfmePause1027(int lockType)
+	{
+		union { void (*symbol)(); void (BfmeX1027::*member)(int); } call;
+		call.symbol = &__identifier("?bfmeGo916D@BfmeThing916D@@QAEXPAX@Z");
+		(this->*call.member)(lockType);
+	}
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h

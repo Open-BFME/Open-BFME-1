@@ -3,6 +3,7 @@
 
 #include "../../Include/Common/ScalarTypes.h"
 
+extern "C" void __identifier("?concat@?$StringBase@D@@QAEXPBDH@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 class AsciiString
 {
@@ -13,7 +14,12 @@ public:
 	AsciiString( const AsciiString &other ) : m_data( other.m_data ) {}
 	~AsciiString() {}
 
-	void concat( const char *text, Int length );
+	__forceinline void concat(const char *text, Int length)
+	{
+		union { void (*symbol)(); void (AsciiString::*member)(const char *, Int); } call;
+		call.symbol = &__identifier("?concat@?$StringBase@D@@QAEXPBDH@Z");
+		(this->*call.member)(text, length);
+	}
 	void concat( char ch ) { concat( &ch, 1 ); }
 
 	Int getLength( void ) const

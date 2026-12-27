@@ -30,10 +30,16 @@ class GameLogicPortraitShim
 {
 };
 
+extern "C" void __identifier("?unidentified_000df510@PlayerList@@QAEH_N@Z")() throw(...);
 class Rva002EE330PlayerListThunk
 {
 public:
-	Int unidentified_000389f6(Bool includeFields);
+	__forceinline Int unidentified_000389f6(Bool includeFields)
+	{
+		union { void (*symbol)(); Int (Rva002EE330PlayerListThunk::*member)(Bool); } call;
+		call.symbol = &__identifier("?unidentified_000df510@PlayerList@@QAEH_N@Z");
+		return (this->*call.member)(includeFields);
+	}
 };
 
 class Rva00083240Thunk
@@ -95,10 +101,16 @@ public:
 	void unidentified_00027d6d(UnsignedInt amount, Bool playSound);
 };
 
+extern "C" void __identifier("?bfmeAddCount@Gen_000E8AF0@@QAEXH@Z")() throw(...);
 class Rva0003A45EScoreKeeper
 {
 public:
-	void unidentified_0003a45e(Int amount);
+	__forceinline void unidentified_0003a45e(Int amount)
+	{
+		union { void (*symbol)(); void (Rva0003A45EScoreKeeper::*member)(Int); } call;
+		call.symbol = &__identifier("?bfmeAddCount@Gen_000E8AF0@@QAEXH@Z");
+		(this->*call.member)(amount);
+	}
 };
 
 class Player

@@ -35,7 +35,12 @@
 extern "C" void ( __cdecl *__identifier("?TheBfmeFree@@3P6AXPAXI@ZA") )( void *storage, unsigned int size );
 #define g_Va01337830 __identifier("?TheBfmeFree@@3P6AXPAXI@ZA")
 
-void __cdecl Rva00897330NotifyFree( void *storage );
+extern "C" void __identifier("?bfmeRemove@@YAXPAVBfmeItemDX@@@Z")() throw(...);
+static __forceinline void __cdecl Rva00897330NotifyFree(void *storage)
+{
+    typedef void (__cdecl *Function)(void *);
+    reinterpret_cast<Function>(&__identifier("?bfmeRemove@@YAXPAVBfmeItemDX@@@Z"))(storage);
+}
 
 class HeaderedDeleteBase
 {

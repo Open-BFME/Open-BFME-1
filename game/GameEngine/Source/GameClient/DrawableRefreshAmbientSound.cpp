@@ -49,10 +49,16 @@ public:
 	BfmeSubBTB m_bfmeSub;
 };
 
+extern "C" void __identifier("?Rva00417200@@YAPAXXZ")() throw(...);
 class Rva00417200
 {
 public:
-	AudioEventRTS *lookup();
+	__forceinline AudioEventRTS *lookup()
+	{
+		union { void (*symbol)(); AudioEventRTS * (Rva00417200::*member)(); } call;
+		call.symbol = &__identifier("?Rva00417200@@YAPAXXZ");
+		return (this->*call.member)();
+	}
 };
 
 class ThingTemplate

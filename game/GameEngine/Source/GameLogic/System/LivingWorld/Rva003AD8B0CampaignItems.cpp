@@ -11,12 +11,18 @@ struct Rva003C1C50Coord
 	int y;
 };
 
+extern "C" void __identifier("?rva28@Rva003AD380@@QBE?AVAsciiString@@XZ")() throw(...);
 // A 0x30-byte item record. Its by-value getters are the retail copies at the
 // addresses in their names.
 class Rec003AD8B0
 {
 public:
-	AsciiString rva003AD380(void) const;
+	__forceinline AsciiString rva003AD380() const
+	{
+		union { void (*symbol)(); AsciiString (Rec003AD8B0::*member)() const; } call;
+		call.symbol = &__identifier("?rva28@Rva003AD380@@QBE?AVAsciiString@@XZ");
+		return (this->*call.member)();
+	}
 	AsciiString rva003AD350(void) const;
 	AsciiString rva003AD320(void) const;
 	AsciiString rva003AD290(void) const;

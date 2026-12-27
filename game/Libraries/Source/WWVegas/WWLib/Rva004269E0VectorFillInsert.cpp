@@ -8,10 +8,16 @@
 
 #include <vector>
 
+extern "C" void __identifier("??0?$_Rb_tree@HU?$pair@$$CBHUGen_t_00424f50_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00424f50_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00424f50_p4pod@@@_STL@@@2@@_STL@@QAE@ABV01@@Z")() throw(...);
 class Rva00426C00Tree
 {
 public:
-	Rva00426C00Tree(const Rva00426C00Tree &);
+	__forceinline Rva00426C00Tree(const Rva00426C00Tree &a1)
+	{
+		union { void (*symbol)(); void (Rva00426C00Tree::*member)(const Rva00426C00Tree &); } call;
+		call.symbol = &__identifier("??0?$_Rb_tree@HU?$pair@$$CBHUGen_t_00424f50_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00424f50_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00424f50_p4pod@@@_STL@@@2@@_STL@@QAE@ABV01@@Z");
+		(this->*call.member)(a1);
+	}
 	Rva00426C00Tree &operator=(const Rva00426C00Tree &);
 	~Rva00426C00Tree();
 

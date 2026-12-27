@@ -81,13 +81,19 @@ private:
 	char m_layout[0x28];
 };
 
+extern "C" void __identifier("?handle@Q1Forwardee0000871A@@QAEXH@Z")() throw(...);
 // This is the proven parser-registration cleanup ABI.  It is a non-virtual
 // view used only for the direct call at the retail 0x0000871A target; making
 // it a base of DataChunkInput would corrupt that class's observed layout.
 class BfmeSubVE
 {
 public:
-	void bfmeDropVE(void *what);
+	__forceinline void bfmeDropVE(void *what)
+	{
+		union { void (*symbol)(); void (BfmeSubVE::*member)(void *); } call;
+		call.symbol = &__identifier("?handle@Q1Forwardee0000871A@@QAEXH@Z");
+		(this->*call.member)(what);
+	}
 };
 
 // Retail vtable 0x0107C7D0, declared as the sibling ctor

@@ -33,11 +33,17 @@ struct BfmeElem939B
 	int m_bfmeB;
 };
 
+extern "C" void __identifier("?dispatch@Rva002E5790Call@@QAEXPAPAXPAVObject@@PAX@Z")() throw(...);
 class BfmeOwnerBR
 {
 public:
 	void bfmeGo939B(int i, Object *object, DelayedLuaEventList *events);
-	void bfmeTail939B(BfmeElem939B *e, Object *object, DelayedLuaEventList *events);
+	__forceinline void bfmeTail939B(BfmeElem939B *e, Object *object, DelayedLuaEventList *events)
+	{
+		union { void (*symbol)(); void (BfmeOwnerBR::*member)(BfmeElem939B *, Object *, DelayedLuaEventList *); } call;
+		call.symbol = &__identifier("?dispatch@Rva002E5790Call@@QAEXPAPAXPAVObject@@PAX@Z");
+		(this->*call.member)(e, object, events);
+	}
 	char m_bfmePad[0x10];
 	BfmeElem939B m_bfmeArr[1];
 };

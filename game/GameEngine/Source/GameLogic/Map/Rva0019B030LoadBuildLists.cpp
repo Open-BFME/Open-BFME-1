@@ -90,9 +90,15 @@ public:
       void *context);
 };
 
+extern "C" void __identifier("?handle@Q1Forwardee0000871A@@QAEXH@Z")() throw(...);
 class BfmeSubVE {
 public:
-  void bfmeDropVE(void *value);
+  __forceinline void bfmeDropVE(void *value)
+  {
+      union { void (*symbol)(); void (BfmeSubVE::*member)(void *); } call;
+      call.symbol = &__identifier("?handle@Q1Forwardee0000871A@@QAEXH@Z");
+      (this->*call.member)(value);
+  }
 };
 
 // Landed 0x001988D0 contract (Rva001988D0ResetBuildLists.cpp).

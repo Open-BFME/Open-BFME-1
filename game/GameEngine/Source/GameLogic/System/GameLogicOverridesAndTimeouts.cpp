@@ -66,10 +66,16 @@ struct BfmeControlBarOverrideNode
 	const CommandButton *button;
 };
 
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$hashtable@URva0038BF10Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva0038BF10ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva0038BF10Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva0038BF10Value@@@1@ABVAsciiString@@@Z")() throw(...);
 class ControlBarOverrideMapABI
 {
 public:
-	BfmeControlBarOverrideNode *_M_find(const AsciiString &key) const;
+	__forceinline BfmeControlBarOverrideNode *_M_find(const AsciiString &key) const
+	{
+		union { void (*symbol)(); BfmeControlBarOverrideNode * (ControlBarOverrideMapABI::*member)(const AsciiString &) const; } call;
+		call.symbol = &__identifier("??$_M_find@VAsciiString@@@?$hashtable@URva0038BF10Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva0038BF10ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva0038BF10Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva0038BF10Value@@@1@ABVAsciiString@@@Z");
+		return (this->*call.member)(key);
+	}
 	BfmeControlBarOverrideNode *find(const AsciiString &key) const
 	{
 		return _M_find(key);

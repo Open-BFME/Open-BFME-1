@@ -45,10 +45,16 @@ namespace rts
 	};
 }
 
+extern "C" void __identifier("?getName@Rva0060AA10Owner@@QAE?AVAsciiString@@XZ")() throw(...);
 class BfmeItemAM
 {
 public:
-	BFMERetailAsciiString getName();
+	__forceinline BFMERetailAsciiString getName()
+	{
+		union { void (*symbol)(); BFMERetailAsciiString (BfmeItemAM::*member)(); } call;
+		call.symbol = &__identifier("?getName@Rva0060AA10Owner@@QAE?AVAsciiString@@XZ");
+		return (this->*call.member)();
+	}
 };
 
 class Rva00618600Poly

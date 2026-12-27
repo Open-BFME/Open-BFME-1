@@ -300,12 +300,18 @@ extern "C" Rva004EE510Login *__identifier("?TheBfmeOnlineLogin@@3PAVBfmeAptScree
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 void bfmeGo1086B();
 void Rva004EBA70NotificationDispatch(AsciiString, UnicodeString);
+extern "C" void __identifier("?erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_004ee060_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004ee060_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004ee060_p12cd@@@_STL@@@2@@_STL@@QAEIABH@Z")() throw(...);
 // A distinct retail STL tree copy from the canonical BuddyInfo erase symbol.
 // The independent 91-byte body returns an unsigned count and ends in RET 4.
 class Rva004EE060Tree
 {
   public:
-	unsigned int erase(const int &key);
+	__forceinline unsigned int erase(const int &key)
+	{
+		union { void (*symbol)(); unsigned int (Rva004EE060Tree::*member)(const int &); } call;
+		call.symbol = &__identifier("?erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_004ee060_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004ee060_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004ee060_p12cd@@@_STL@@@2@@_STL@@QAEIABH@Z");
+		return (this->*call.member)(key);
+	}
 };
 void addBuddyMessage(const BuddyMessage &);
 // The buddy-message notification path at 0x004ECD10, reconstructed in

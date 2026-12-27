@@ -3051,10 +3051,16 @@ extern "C" void __cdecl __identifier("??_M@YGXPAXIHP6EX0@Z@Z")();
 extern "C" void __cdecl __identifier("??1PathfindCell@@QAE@XZ")(void);
 typedef void (__stdcall *ArrayDtorIteratorPathfind)(void *base, UnsignedInt size, Int count, void (*dtor)());
 
+extern "C" void __identifier("??1Path@@MAE@XZ")() throw(...);
 class BfmeChildZM
 {
 public:
-	void bfmeReleaseZM(void);
+	__forceinline void bfmeReleaseZM()
+	{
+		union { void (*symbol)(); void (BfmeChildZM::*member)(); } call;
+		call.symbol = &__identifier("??1Path@@MAE@XZ");
+		(this->*call.member)();
+	}
 };
 
 class BfmeReleaseNode

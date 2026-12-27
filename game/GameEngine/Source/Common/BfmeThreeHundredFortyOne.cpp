@@ -1,9 +1,15 @@
 extern "C" unsigned char bfmeVftTB[];
 
+extern "C" void __identifier("??0Rva00899F00Base@@QAE@IH@Z")() throw(...);
 class BfmeThingTB
 {
 public:
-	void bfmeBaseTB(int one, int two);
+	__forceinline void bfmeBaseTB(int one, int two)
+	{
+		union { void (*symbol)(); void (BfmeThingTB::*member)(int, int); } call;
+		call.symbol = &__identifier("??0Rva00899F00Base@@QAE@IH@Z");
+		(this->*call.member)(one, two);
+	}
 	BfmeThingTB *bfmeInitTB();
 	void *m_bfmeVft;
 };

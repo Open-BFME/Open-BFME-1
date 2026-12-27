@@ -21,7 +21,12 @@ public:
 };
 
 __declspec(noinline) void bfmeDropA(void *p);		// retail 0x00895320
-int bfmeCheckB(void *p);					// retail 0x00894DB0
+extern "C" void __identifier("?decrement@Rva00894DB0Accessor@@SAIPAI@Z")() throw(...);
+static __forceinline int bfmeCheckB(void *p)
+{
+    typedef int (__cdecl *Function)(void *);
+    return reinterpret_cast<Function>(&__identifier("?decrement@Rva00894DB0Accessor@@SAIPAI@Z"))(p);
+}// retail 0x00894DB0
 __declspec(noinline) void bfmeDropB(void *p);		// retail 0x008961C0
 
 extern void (*TheBfmeFree)(void *p, unsigned int bytes);	// 0x01337830

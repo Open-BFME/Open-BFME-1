@@ -143,6 +143,8 @@ private:
 	char m_unmodelled00[0x242d0 - 0xc9c];
 };
 
+extern "C" void __identifier("?rva003DF580@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_NPAH2@Z")() throw(...);
+extern "C" void __identifier("?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z")() throw(...);
 class Pathfinder
 {
 private:
@@ -150,10 +152,20 @@ private:
 		const Coord3D *from, const Coord3D *rawTo);
 
 public:
-	bool clientSafeQuickDoesPathExistRva003EDF90(Object *, const Coord3D *, const Coord3D *, int);
+	__forceinline bool clientSafeQuickDoesPathExistRva003EDF90(Object *a1, const Coord3D *a2, const Coord3D *a3, int a4)
+	{
+		union { void (*symbol)(); bool (Pathfinder::*member)(Object *, const Coord3D *, const Coord3D *, int); } call;
+		call.symbol = &__identifier("?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z");
+		return (this->*call.member)(a1, a2, a3, a4);
+	}
 	void clip(Coord3D *from, Coord3D *to);
 	bool worldToCell(const Coord3D *worldPosition, ICoord2D *cellIndex);
-	bool checkDestinationRva003DF580(Object *, int, int, PathfindLayerEnum, int, bool, int **, int);
+	__forceinline bool checkDestinationRva003DF580(Object *a1, int a2, int a3, PathfindLayerEnum a4, int a5, bool a6, int **a7, int a8)
+	{
+		union { void (*symbol)(); bool (Pathfinder::*member)(Object *, int, int, PathfindLayerEnum, int, bool, int **, int); } call;
+		call.symbol = &__identifier("?rva003DF580@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_NPAH2@Z");
+		return (this->*call.member)(a1, a2, a3, a4, a5, a6, a7, a8);
+	}
 	Path *internalFindHierarchicalPathRva003EEB90(bool, int, Object *, const Coord3D *, const Coord3D *, bool, bool);
 
 protected:

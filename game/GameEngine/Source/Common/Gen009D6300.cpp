@@ -12,7 +12,15 @@ public:
 };
 
 class BfmeActivationPartA { public: void bfmeResetA(); private: char m_pad[0x0c]; };
-class BfmeActivationPartB { public: void bfmeResetB(); private: char m_pad[0x14]; };
+extern "C" void __identifier("?clear@?$hashtable@U?$pair@$$CBHUGen_t_009d8230_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_009d8230_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_009d8230_p12cd@@@_STL@@@2@@_STL@@QAEXXZ")() throw(...);
+class BfmeActivationPartB { public:
+ __forceinline void bfmeResetB()
+ {
+     union { void (*symbol)(); void (BfmeActivationPartB::*member)(); } call;
+     call.symbol = &__identifier("?clear@?$hashtable@U?$pair@$$CBHUGen_t_009d8230_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_009d8230_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_009d8230_p12cd@@@_STL@@@2@@_STL@@QAEXXZ");
+     (this->*call.member)();
+ }
+ private: char m_pad[0x14]; };
 class BfmeActivationPartC { public: void bfmeResetC(); private: char m_pad[0x18]; };
 
 class Gen009D6300

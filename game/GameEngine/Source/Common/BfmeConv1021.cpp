@@ -70,10 +70,16 @@ void BfmeA1021::bfmeGo1021A(int unused)
 	m_bfmeState = 4;
 }
 
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 class BfmeLog1021
 {
 public:
-	void bfmeLog1021(int a, char *fmt, int b, int c, int d, int e, int f, int g);
+	__forceinline void bfmeLog1021(int a, char *fmt, int b, int c, int d, int e, int f, int g)
+	{
+		union { void (*symbol)(); void (BfmeLog1021::*member)(int, char *, int, int, int, int, int, int); } call;
+		call.symbol = &__identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
+		(this->*call.member)(a, fmt, b, c, d, e, f, g);
+	}
 };
 
 // The global at 0x012F19E8 is EA's

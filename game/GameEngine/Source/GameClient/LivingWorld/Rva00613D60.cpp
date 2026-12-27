@@ -133,10 +133,16 @@ public:
 
 extern Mouse *TheMouse;
 
+extern "C" void __identifier("?bfmeClear@Gen_00613CC0@@QAEXXZ")() throw(...);
 class BfmeHostAAY
 {
 public:
-	void bfmeStep6AAY(void);									///< ILT 0x00010438
+	__forceinline void bfmeStep6AAY()
+	{
+		union { void (*symbol)(); void (BfmeHostAAY::*member)(); } call;
+		call.symbol = &__identifier("?bfmeClear@Gen_00613CC0@@QAEXXZ");
+		(this->*call.member)();
+	} ///< ILT 0x00010438
 };
 
 struct Rva006C9270GlobalData

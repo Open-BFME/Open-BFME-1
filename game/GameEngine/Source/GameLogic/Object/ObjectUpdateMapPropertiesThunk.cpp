@@ -299,7 +299,22 @@ virtual void slot114(Rva001D0610AudioInfo*);
 // ?TheAudio@@3PAVAudioManager@@A); the address-derived view is cast at use.
 class AudioManager;
 extern AudioManager *TheAudio;
-class Rva001D0610Override {public:void *rva00087A80();};
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
+class Rva001D0610Override {public:
+__forceinline void *rva00087A80()
+{
+    union { void (*symbol)(); void * (Rva001D0610Override::*member)(); } call;
+    call.symbol = &__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
+    return (this->*call.member)();
+}
+};
+extern "C" void __identifier("?setSelectable@Drawable@@QAEX_N@Z")() throw(...);
+extern "C" void __identifier("?applyPendingModelConditionFlags@Drawable@@AAEX_N@Z")() throw(...);
+extern "C" void __identifier("?rva0041abe0@Rva0041ABE0Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?setCustomSoundAmbientInfo@Drawable@@QAEXPAPAVDynamicAudioEventInfo@@@Z")() throw(...);
+extern "C" void __identifier("?enableAmbientSoundFromScript@Drawable@@QAEX_N@Z")() throw(...);
+extern "C" void __identifier("?replaceModelConditionState@Drawable@@QAEXABVModelConditionFlags@@II@Z")() throw(...);
+extern "C" void __identifier("?mangleCustomAudioName@Drawable@@QBEXVRva00417330Holder@@@Z")() throw(...);
 class Rva001D0610Drawable {public:
 virtual void slot00();
 virtual void slot01();
@@ -316,14 +331,70 @@ virtual void slot0b();
 virtual void slot0c();
 virtual void slot34();
 
- void rva00411F80(bool); void rva0041AA90(bool); void rva0041CCD0(const BitFlags<320>&,unsigned,unsigned);
- void rva0041ABE0(); void rva0041B040(bool); void rva00417330(Rva001D0610Ref<Rva001D0610AudioInfo>); void rva0041AD20(const Rva001D0610Ref<Rva001D0610AudioInfo>&);
+ __forceinline void rva00411F80(bool a1)
+ {
+     union { void (*symbol)(); void (Rva001D0610Drawable::*member)(bool); } call;
+     call.symbol = &__identifier("?setSelectable@Drawable@@QAEX_N@Z");
+     (this->*call.member)(a1);
+ }
+ __forceinline void rva0041AA90(bool a1)
+ {
+     union { void (*symbol)(); void (Rva001D0610Drawable::*member)(bool); } call;
+     call.symbol = &__identifier("?applyPendingModelConditionFlags@Drawable@@AAEX_N@Z");
+     (this->*call.member)(a1);
+ }
+ __forceinline void rva0041CCD0(const BitFlags<320>&a1, unsigned a2, unsigned a3)
+ {
+     union { void (*symbol)(); void (Rva001D0610Drawable::*member)(const BitFlags<320>&, unsigned, unsigned); } call;
+     call.symbol = &__identifier("?replaceModelConditionState@Drawable@@QAEXABVModelConditionFlags@@II@Z");
+     (this->*call.member)(a1, a2, a3);
+ }
+ __forceinline void rva0041ABE0()
+ {
+     union { void (*symbol)(); void (Rva001D0610Drawable::*member)(); } call;
+     call.symbol = &__identifier("?rva0041abe0@Rva0041ABE0Owner@@QAEXXZ");
+     (this->*call.member)();
+ }
+ __forceinline void rva0041B040(bool a1)
+ {
+     union { void (*symbol)(); void (Rva001D0610Drawable::*member)(bool); } call;
+     call.symbol = &__identifier("?enableAmbientSoundFromScript@Drawable@@QAEX_N@Z");
+     (this->*call.member)(a1);
+ }
+ __forceinline void rva00417330(Rva001D0610Ref<Rva001D0610AudioInfo> const &a1)
+ {
+     union { void (*symbol)(); void (Rva001D0610Drawable::*member)(Rva001D0610Ref<Rva001D0610AudioInfo>); } call;
+     call.symbol = &__identifier("?mangleCustomAudioName@Drawable@@QBEXVRva00417330Holder@@@Z");
+     (this->*call.member)(a1);
+ }
+ __forceinline void rva0041AD20(const Rva001D0610Ref<Rva001D0610AudioInfo>&a1)
+ {
+     union { void (*symbol)(); void (Rva001D0610Drawable::*member)(const Rva001D0610Ref<Rva001D0610AudioInfo>&); } call;
+     call.symbol = &__identifier("?setCustomSoundAmbientInfo@Drawable@@QAEXPAPAVDynamicAudioEventInfo@@@Z");
+     (this->*call.member)(a1);
+ }
  void scale(float v){float current=rva001D0610Field<float>(this,0x1f8);rva001D0610Field<float>(this,0x1f8)=current*v;rva0041AA90(true);}
  bool enabled() {return rva001D0610Field<bool>(this,0x141);}
  void *getFinalTemplate(){void *p=rva001D0610Field<void*>(this,4);if(p && rva001D0610Field<void*>(p,4))return ((Rva001D0610Override*)rva001D0610Field<void*>(p,4))->rva00087A80();return p;}
 
 };
-class Rva001D0610AI {public:void rva0027DEF0(int);void rva0026ED10();void rva0026ED70(void*);};
+extern "C" void __identifier("?setRva0026ED70@AIUpdateInterface@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?setAttitude@AIUpdateInterface@@QAEXW4AttitudeType@@@Z")() throw(...);
+class Rva001D0610AI {public:
+__forceinline void rva0027DEF0(int a1)
+{
+    union { void (*symbol)(); void (Rva001D0610AI::*member)(int); } call;
+    call.symbol = &__identifier("?setAttitude@AIUpdateInterface@@QAEXW4AttitudeType@@@Z");
+    (this->*call.member)(a1);
+}
+void rva0026ED10();
+__forceinline void rva0026ED70(void*a1)
+{
+    union { void (*symbol)(); void (Rva001D0610AI::*member)(void*); } call;
+    call.symbol = &__identifier("?setRva0026ED70@AIUpdateInterface@@QAEXH@Z");
+    (this->*call.member)(a1);
+}
+};
 class Rva001D0610Lua {public:void *rva002EBF60(const AsciiString&);};
 // VA 0x012F060C is the Lua script engine singleton (data_rows.csv row for
 // ?TheLuaScriptEngine@@3PAVLuaScriptEngine@@A); the address-derived view is
@@ -332,6 +403,7 @@ class LuaScriptEngine;
 extern LuaScriptEngine *TheLuaScriptEngine;
 extern const StaticNameKey Rva012A7800;
 void rva000B6030(Dict*,Rva001D0610Drawable*,void*,bool*,Rva001D0610Ref<Rva001D0610AudioInfo>*,bool*);
+extern "C" void __identifier("?isMassSelectable@Object@@QBE_NXZ")() throw(...);
 class Rva001D0610Object {public:
 virtual void slot00();
 virtual void slot01();
@@ -349,7 +421,12 @@ virtual Rva001D0610Drawable *slot28();
  Rva001D0610Contain* contain(){return rva001D0610Field<Rva001D0610Contain*>(this,0x1fc);}
  Rva001D0610AI* ai(){return rva001D0610Field<Rva001D0610AI*>(this,0x204);}
  Rva001D0610Drawable* drawable(){return rva001D0610Field<Rva001D0610Drawable*>(this,0x80);}
- bool rva001C98C0()const;
+ __forceinline bool rva001C98C0() const
+ {
+     union { void (*symbol)(); bool (Rva001D0610Object::*member)() const; } call;
+     call.symbol = &__identifier("?isMassSelectable@Object@@QBE_NXZ");
+     return (this->*call.member)();
+ }
  void selectable(bool b){rva001D0610Field<bool>(this,0x340)=b;if(drawable())drawable()->rva00411F80(b);}
  __forceinline void condition(int bit,bool set){ BitFlags<320> &flags=rva001D0610Field<BitFlags<320> >(this,0x110);
  if(set){if(flags.test(bit))return;flags.set(bit);}else{if(!flags.test(bit))return;flags.set(bit,0);}

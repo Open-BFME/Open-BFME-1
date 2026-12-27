@@ -170,10 +170,16 @@ public:
 };
 #pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 extern const KindOfMask192 KINDOFMASK_NONE;
+extern "C" void __identifier("??0BfmeJ1166@@QAE@HII@Z")() throw(...);
 // Recorded name of the constructor that sets two bits of the same mask.
 class KindOfMask {
 public:
-  KindOfMask(int, int, int);
+  __forceinline KindOfMask(int a1, int a2, int a3)
+  {
+      union { void (*symbol)(); void (KindOfMask::*member)(int, int, int); } call;
+      call.symbol = &__identifier("??0BfmeJ1166@@QAE@HII@Z");
+      (this->*call.member)(a1, a2, a3);
+  }
   unsigned int words[6];
 };
 class Thing {

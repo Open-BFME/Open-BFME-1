@@ -144,9 +144,15 @@ private:
 	void *m_data;
 };
 
+extern "C" void __identifier("?cleanup@Rva0019A260State@@QAEXPAX@Z")() throw(...);
 struct BfmeItemCMC
 {
-	void bfmeInitCMC(void *value);
+	__forceinline void bfmeInitCMC(void *value)
+	{
+		union { void (*symbol)(); void (BfmeItemCMC::*member)(void *); } call;
+		call.symbol = &__identifier("?cleanup@Rva0019A260State@@QAEXPAX@Z");
+		(this->*call.member)(value);
+	}
 	unsigned char m_padding[0x18];
 };
 

@@ -25,6 +25,7 @@
 
 typedef char AsciiStringMustBeFourBytes[sizeof(AsciiString) == 4 ? 1 : -1];
 
+extern "C" void __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")() throw(...);
 // The four wide strings at +0x0C..+0x18 are UnicodeString in the matched
 // destructor. Retail builds them with an in-place zero store and clears two of
 // them at the end with direct calls to StringBase<unsigned short>::releaseBuffer
@@ -34,7 +35,12 @@ class ThingTemplateUnicodeString
 public:
 	ThingTemplateUnicodeString() : m_data(0) {}
 	~ThingTemplateUnicodeString();
-	void clear();
+	__forceinline void clear()
+	{
+		union { void (*symbol)(); void (ThingTemplateUnicodeString::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ");
+		(this->*call.member)();
+	}
 
 private:
 	void *m_data;

@@ -10,13 +10,19 @@
 // modelled as an inline accessor rather than a call; getArgumentDataType and
 // addArgType are unnamed in the ledger and pinned at their ILT thunks.
 
+extern "C" void __identifier("?getArgumentDataType@GameMessage@@QAE?AW4GameMessageArgumentDataType@@H@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/MessageStream.h
 class GameMessage
 {
 public:
 	unsigned char getArgumentCount(void) const { return m_argCount; }
 
-	int getArgumentDataType(int index);			///< ILT 0x0001A3D4
+	__forceinline int getArgumentDataType(int index)
+	{
+		union { void (*symbol)(); int (GameMessage::*member)(int); } call;
+		call.symbol = &__identifier("?getArgumentDataType@GameMessage@@QAE?AW4GameMessageArgumentDataType@@H@Z");
+		return (this->*call.member)(index);
+	} ///< ILT 0x0001A3D4
 
 	unsigned char m_unreconstructed_00[0x18];
 	unsigned char m_argCount;					///< retail msg+0x18
@@ -27,6 +33,7 @@ public:
 
 
 
+extern "C" void __identifier("?addArgType@GameMessageParser@@QAEXW4GameMessageArgumentDataType@@H@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameMessageParser.h
 class GameMessageParser
 {
@@ -36,7 +43,12 @@ public:
 protected:
 	virtual ~GameMessageParser();			///< ??1GameMessageParser@@MAE@XZ
 
-	void addArgType(int type, int count);		///< ILT 0x0000B569
+	__forceinline void addArgType(int type, int count)
+	{
+		union { void (*symbol)(); void (GameMessageParser::*member)(int, int); } call;
+		call.symbol = &__identifier("?addArgType@GameMessageParser@@QAEXW4GameMessageArgumentDataType@@H@Z");
+		(this->*call.member)(type, count);
+	} ///< ILT 0x0000B569
 
 	void *m_first;								///< retail this+0x04
 	void *m_last;								///< retail this+0x08

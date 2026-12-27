@@ -18,10 +18,16 @@ public:
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
+extern "C" void __identifier("?rva003A4C80@Rva003A48B0Owner@@QAEXABVAsciiString@@@Z")() throw(...);
 class Rva003A5450
 {
 public:
-	void setAscii(const AsciiString &s);
+	__forceinline void setAscii(const AsciiString &s)
+	{
+		union { void (*symbol)(); void (Rva003A5450::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("?rva003A4C80@Rva003A48B0Owner@@QAEXABVAsciiString@@@Z");
+		(this->*call.member)(s);
+	}
 };
 
 struct BfmeUnicodeHandleCB

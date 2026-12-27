@@ -103,10 +103,16 @@ public:
 	char *getTailEAN();
 };
 
+extern "C" void __identifier("?findSorted@Rva002EBF60Owner@@QAEPAUQ2LowerBoundElement20@@PBVAsciiString@@@Z")() throw(...);
 class LuaScriptEngine
 {
 public:
-	int rva002EBF60(const AsciiString &name);
+	__forceinline int rva002EBF60(const AsciiString &name)
+	{
+		union { void (*symbol)(); int (LuaScriptEngine::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("?findSorted@Rva002EBF60Owner@@QAEPAUQ2LowerBoundElement20@@PBVAsciiString@@@Z");
+		return (this->*call.member)(name);
+	}
 	void rva002EC0A0ParseTokenEventList(BfmeLexEAN *parser);
 
 private:

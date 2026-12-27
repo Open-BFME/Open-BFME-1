@@ -88,6 +88,7 @@ private:
 	void releaseBuffer();					// 0x00887940
 };
 
+extern "C" void __identifier("?concat@?$StringBase@D@@QAEXPBDH@Z")() throw(...);
 class AsciiString : private StringBase<char>
 {
 public:
@@ -107,7 +108,12 @@ public:
 		return *this;
 	}
 
-	void concat(const char *text, Int length);
+	__forceinline void concat(const char *text, Int length)
+	{
+		union { void (*symbol)(); void (AsciiString::*member)(const char *, Int); } call;
+		call.symbol = &__identifier("?concat@?$StringBase@D@@QAEXPBDH@Z");
+		(this->*call.member)(text, length);
+	}
 
 	void concat(char c)
 	{

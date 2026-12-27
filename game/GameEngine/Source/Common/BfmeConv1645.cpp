@@ -1,5 +1,6 @@
 // Open-BFME5 conversions.
 
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
 class BfmeStrNVUM
 {
 public:
@@ -7,9 +8,15 @@ public:
 	char *m_bfme00;
 
 private:
-	void bfmeClearNVUM();
+	__forceinline void bfmeClearNVUM()
+	{
+		union { void (*symbol)(); void (BfmeStrNVUM::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
+		(this->*call.member)();
+	}
 };
 
+extern "C" void __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")() throw(...);
 class BfmeStrWVUM
 {
 public:
@@ -17,7 +24,12 @@ public:
 	unsigned short *m_bfme00;
 
 private:
-	void bfmeClearWVUM();
+	__forceinline void bfmeClearWVUM()
+	{
+		union { void (*symbol)(); void (BfmeStrWVUM::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 class BfmeOwnVUM

@@ -72,9 +72,24 @@ OBF_STATE( 00076550, g_ObfRecord012A72DC, ebp, 0x008C0A84, 0x008C0A80, 0x1C0C404
 OBF_STATE( 00076710, g_ObfRecord012A732C, ebp, 0x008C0A84, 0x008C0A80, 0x0C844203 )
 OBF_STATE( 000767F0, g_ObfRecord012A7354, esp, 0x008C0A84, 0x008C0A80, 0x502808C8 )
 
-int __cdecl Gen0006EF90( int a, int b );
-int __cdecl Gen0006F200( int a, int b );
-int __cdecl Gen0006F330( int a, int b );
+extern "C" void __identifier("?d_0006ef90@@YAXXZ")() throw(...);
+static __forceinline int __cdecl Gen0006EF90(int a, int b)
+{
+    typedef int (__cdecl *Function)(int, int);
+    return reinterpret_cast<Function>(&__identifier("?d_0006ef90@@YAXXZ"))(a, b);
+}
+extern "C" void __identifier("?d_0006f200@@YAXXZ")() throw(...);
+static __forceinline int __cdecl Gen0006F200(int a, int b)
+{
+    typedef int (__cdecl *Function)(int, int);
+    return reinterpret_cast<Function>(&__identifier("?d_0006f200@@YAXXZ"))(a, b);
+}
+extern "C" void __identifier("?d_0006f330@@YAXXZ")() throw(...);
+static __forceinline int __cdecl Gen0006F330(int a, int b)
+{
+    typedef int (__cdecl *Function)(int, int);
+    return reinterpret_cast<Function>(&__identifier("?d_0006f330@@YAXXZ"))(a, b);
+}
 int __cdecl Rva000771C0( int a, int b );
 
 #define OBF_WRAPPER( NAME, STATE, FALLBACK )                              \

@@ -4,10 +4,16 @@
 // bytes.  Two function-local statics sharing one guard word: a template named
 // "--nullsystem" built from a string temporary, then the system itself.
 
+extern "C" void __identifier("??0?$StringBase@D@@AAE@PBD@Z")() throw(...);
 class StringBaseZA
 {
 protected:
-	StringBaseZA(const char *text);
+	__forceinline StringBaseZA(const char *text)
+	{
+		union { void (*symbol)(); void (StringBaseZA::*member)(const char *); } call;
+		call.symbol = &__identifier("??0?$StringBase@D@@AAE@PBD@Z");
+		(this->*call.member)(text);
+	}
 
 	~StringBaseZA(void);
 
@@ -26,18 +32,30 @@ public:
 	}
 };
 
+extern "C" void __identifier("??0ParticleSystemTemplate@FXParticleSystem@@QAE@ABVAsciiString@@@Z")() throw(...);
 class ParticleSystemTemplateZA
 {
 public:
-	ParticleSystemTemplateZA(const AsciiStringZA &name);
+	__forceinline ParticleSystemTemplateZA(const AsciiStringZA &name)
+	{
+		union { void (*symbol)(); void (ParticleSystemTemplateZA::*member)(const AsciiStringZA &); } call;
+		call.symbol = &__identifier("??0ParticleSystemTemplate@FXParticleSystem@@QAE@ABVAsciiString@@@Z");
+		(this->*call.member)(name);
+	}
 
 	~ParticleSystemTemplateZA(void);
 };
 
+extern "C" void __identifier("??0ParticleSystem@@QAE@PBVParticleSystemTemplate@@W4ParticleSystemID@@_N@Z")() throw(...);
 class ParticleSystemZA
 {
 public:
-	ParticleSystemZA(ParticleSystemTemplateZA *tmpl, int id, int attach);
+	__forceinline ParticleSystemZA(ParticleSystemTemplateZA *tmpl, int id, int attach)
+	{
+		union { void (*symbol)(); void (ParticleSystemZA::*member)(ParticleSystemTemplateZA *, int, int); } call;
+		call.symbol = &__identifier("??0ParticleSystem@@QAE@PBVParticleSystemTemplate@@W4ParticleSystemID@@_N@Z");
+		(this->*call.member)(tmpl, id, attach);
+	}
 
 	~ParticleSystemZA(void);
 };

@@ -41,6 +41,7 @@ private:
 	Header *m_data;
 };
 
+extern "C" void __identifier("?concat@?$StringBase@D@@QAEXPBDH@Z")() throw(...);
 class AsciiString : private StringBase<char>
 {
 public:
@@ -55,7 +56,12 @@ public:
 		StringBase<char>::concat(*(const StringBase<char> *)&other);
 	}
 
-	void concat(const char *text, Int length);
+	__forceinline void concat(const char *text, Int length)
+	{
+		union { void (*symbol)(); void (AsciiString::*member)(const char *, Int); } call;
+		call.symbol = &__identifier("?concat@?$StringBase@D@@QAEXPBDH@Z");
+		(this->*call.member)(text, length);
+	}
 
 	Header *getData() const { return m_data; }
 

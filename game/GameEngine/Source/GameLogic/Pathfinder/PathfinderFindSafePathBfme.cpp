@@ -47,12 +47,24 @@ extern void *g_rva012F1094;
 PathfindCellInfo *__cdecl bfmeAcquirePathfindCellInfo(
 	PathfindCellInfo **freeList, PathfindCell *cell, const ICoord2D *pos);
 
+extern "C" void __identifier("?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z")() throw(...);
+extern "C" void __identifier("?finishReset@Rva003F7380State@@QAEXXZ")() throw(...);
 class PathfindCell
 {
 public:
 	Bool startPathfind(PathfindCell *goalCell);
-	void rva003F6F10();
-	void rva003F6C30(PathfindCellInfo **head);
+	__forceinline void rva003F6F10()
+	{
+		union { void (*symbol)(); void (PathfindCell::*member)(); } call;
+		call.symbol = &__identifier("?finishReset@Rva003F7380State@@QAEXXZ");
+		(this->*call.member)();
+	}
+	__forceinline void rva003F6C30(PathfindCellInfo **head)
+	{
+		union { void (*symbol)(); void (PathfindCell::*member)(PathfindCellInfo **); } call;
+		call.symbol = &__identifier("?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z");
+		(this->*call.member)(head);
+	}
 
 	__forceinline void allocateInfo(const ICoord2D *pos)
 	{
@@ -175,15 +187,27 @@ private:
 	int m_bfmeCursor;							// +0x834
 };
 
+extern "C" void __identifier("?reset@PathfindCellInfoPool@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z")() throw(...);
 class Pathfinder
 {
 public:
 	Bool worldToCell(const Coord3D *pos, ICoord2D *cell);
 	PathfindCell *getCell(PathfindLayerEnum layer, Int x, Int y);
-	void rva003D6400(PathfindCell *cell);
+	__forceinline void rva003D6400(PathfindCell *cell)
+	{
+		union { void (*symbol)(); void (Pathfinder::*member)(PathfindCell *); } call;
+		call.symbol = &__identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z");
+		(this->*call.member)(cell);
+	}
 	PathfindCell *rva003D6490();
 	void rva003DAE40(PathfindCell *cell, Object *obj);
-	void rva003D5FC0();
+	__forceinline void rva003D5FC0()
+	{
+		union { void (*symbol)(); void (Pathfinder::*member)(); } call;
+		call.symbol = &__identifier("?reset@PathfindCellInfoPool@@QAEXXZ");
+		(this->*call.member)();
+	}
 	Int rva003E6EE0(PathfindCell *parentCell, PathfindCell *goalCell,
 		const LocomotorSet &locomotorSet, Bool isHuman, Bool centerInCell,
 		Int radius, const ICoord2D &startCellNdx, const Object *obj,

@@ -17,7 +17,12 @@ struct BfmeListNode
 	int m_value;
 };
 
-void *callJ3775e(const char *eventName);
+extern "C" void __identifier("?NAMEKEY@@YA?AW4NameKeyType@@PBD@Z")() throw(...);
+static __forceinline void * callJ3775e(const char *eventName)
+{
+    typedef void * (__cdecl *Function)(const char *);
+    return reinterpret_cast<Function>(&__identifier("?NAMEKEY@@YA?AW4NameKeyType@@PBD@Z"))(eventName);
+}
 
 struct BfmeCallJ19
 {
@@ -29,19 +34,37 @@ struct BfmeCallJ131
 	void invoke();
 };
 
+extern "C" void __identifier("??0?$list@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVObject@@@1@@Z")() throw(...);
 struct BfmeCallJ167
 {
-	void invoke(BfmeListAllocator *allocator);
+	__forceinline void invoke(BfmeListAllocator *allocator)
+	{
+		union { void (*symbol)(); void (BfmeCallJ167::*member)(BfmeListAllocator *); } call;
+		call.symbol = &__identifier("??0?$list@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVObject@@@1@@Z");
+		(this->*call.member)(allocator);
+	}
 };
 
+extern "C" void __identifier("??1?$_List_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 struct BfmeCallJE68
 {
-	void invoke();
+	__forceinline void invoke()
+	{
+		union { void (*symbol)(); void (BfmeCallJE68::*member)(); } call;
+		call.symbol = &__identifier("??1?$_List_base@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 };
 
+extern "C" void __identifier("?setFromLua@Rva002DFD00Value@@QAEXPAUlua_State@@H@Z")() throw(...);
 struct BfmeDelayedLuaEvent
 {
-	void setFromLua(lua_State *state, int index);
+	__forceinline void setFromLua(lua_State *state, int index)
+	{
+		union { void (*symbol)(); void (BfmeDelayedLuaEvent::*member)(lua_State *, int); } call;
+		call.symbol = &__identifier("?setFromLua@Rva002DFD00Value@@QAEXPAUlua_State@@H@Z");
+		(this->*call.member)(state, index);
+	}
 
 	unsigned char m_data[0x18];
 };
@@ -127,9 +150,15 @@ struct BfmeCallJ63
 #pragma comment(linker, "/alternatename:?invoke@BfmeCallJ63@@QAEPAXPAX@Z=?j_0000634d@@YAXXZ")
 };
 
+extern "C" void __identifier("?dispatch@Rva002E5790Call@@QAEXPAPAXPAVObject@@PAX@Z")() throw(...);
 struct BfmeCallJ3D
 {
-	void invoke(void *event, int objectID, BfmeDelayedLuaEventList *eventList);
+	__forceinline void invoke(void *event, int objectID, BfmeDelayedLuaEventList *eventList)
+	{
+		union { void (*symbol)(); void (BfmeCallJ3D::*member)(void *, int, BfmeDelayedLuaEventList *); } call;
+		call.symbol = &__identifier("?dispatch@Rva002E5790Call@@QAEXPAPAXPAVObject@@PAX@Z");
+		(this->*call.member)(event, objectID, eventList);
+	}
 };
 
 // The Lua registration at 0x002EC990 binds this body to

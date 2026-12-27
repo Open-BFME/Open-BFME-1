@@ -6,8 +6,18 @@
 
 extern "C" unsigned char bfmeTextTwoAZB[];
 
-void bfmeStopAZB(int what);
-void bfmeSendAZB(int what, void *one, void *two);
+extern "C" void __identifier("?Open2SendNotice51B2F0@@YAXH@Z")() throw(...);
+static __forceinline void bfmeStopAZB(int what)
+{
+    typedef void (__cdecl *Function)(int);
+    reinterpret_cast<Function>(&__identifier("?Open2SendNotice51B2F0@@YAXH@Z"))(what);
+}
+extern "C" void __identifier("?_bfme_setLivingWorldRegionConquered@@YAXHABVUnicodeString@@ABVAsciiString@@@Z")() throw(...);
+static __forceinline void bfmeSendAZB(int what, void *one, void *two)
+{
+    typedef void (__cdecl *Function)(int, void *, void *);
+    reinterpret_cast<Function>(&__identifier("?_bfme_setLivingWorldRegionConquered@@YAXHABVUnicodeString@@ABVAsciiString@@@Z"))(what, one, two);
+}
 
 class BfmeThingAZB
 {

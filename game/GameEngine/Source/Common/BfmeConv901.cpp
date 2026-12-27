@@ -44,10 +44,16 @@ int BfmeThingJA::bfmeGoJA()
 	return (int)r + 0x60;
 }
 
+extern "C" void __identifier("?isLocallyControlled@Object@@QBE_NXZ")() throw(...);
 class BfmeTargetJB
 {
 public:
-	bool bfmeTailJB();
+	__forceinline bool bfmeTailJB()
+	{
+		union { void (*symbol)(); bool (BfmeTargetJB::*member)(); } call;
+		call.symbol = &__identifier("?isLocallyControlled@Object@@QBE_NXZ");
+		return (this->*call.member)();
+	}
 };
 
 struct BfmeItemJB

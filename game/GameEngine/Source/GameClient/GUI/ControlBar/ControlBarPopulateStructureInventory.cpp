@@ -17,12 +17,18 @@
 class Image;
 class CommandButton;
 
+extern "C" void __identifier("?_bfme_winSetStatus@GameWindow@@QAEII@Z")() throw(...);
 class GameWindow
 {
 public:
 	int winHide(bool hide) throw();
 	int winEnable(bool enable);
-	void winSetStatus(unsigned int status) throw();
+	__forceinline void winSetStatus(unsigned int status)
+	{
+		union { void (*symbol)(); void (GameWindow::*member)(unsigned int); } call;
+		call.symbol = &__identifier("?_bfme_winSetStatus@GameWindow@@QAEII@Z");
+		(this->*call.member)(status);
+	}
 	unsigned int winClearStatus(unsigned int status) throw();
 	unsigned int winGetStatus() throw();
 	int winSetEnabledImage(int index, const Image *image) throw();
@@ -122,10 +128,16 @@ public:
 	void apply(void *windows);
 };
 
+extern "C" void __identifier("?reserve@?$vector@UGen_t_004a4090_p4pod@@V?$allocator@UGen_t_004a4090_p4pod@@@_STL@@@_STL@@QAEXI@Z")() throw(...);
 class Rva004A4090
 {
 public:
-	void call(unsigned int count);
+	__forceinline void call(unsigned int count)
+	{
+		union { void (*symbol)(); void (Rva004A4090::*member)(unsigned int); } call;
+		call.symbol = &__identifier("?reserve@?$vector@UGen_t_004a4090_p4pod@@V?$allocator@UGen_t_004a4090_p4pod@@@_STL@@@_STL@@QAEXI@Z");
+		(this->*call.member)(count);
+	}
 };
 
 class PlayerList

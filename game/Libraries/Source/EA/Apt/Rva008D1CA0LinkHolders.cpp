@@ -23,10 +23,16 @@ public:
 };
 
 class Rva8D0D80Result;
+extern "C" void __identifier("?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z")() throw(...);
 class Rva8D0D80State
 {
 public:
-	Rva8D0D80Result *create(void *, void *, void *, int, int);
+	__forceinline Rva8D0D80Result *create(void *const &a1, void *const &a2, void *a3, int a4, int a5)
+	{
+		union { void (*symbol)(); Rva8D0D80Result * (Rva8D0D80State::*member)(void *, void *, void *, int, int); } call;
+		call.symbol = &__identifier("?_createObject@AptActionInterpreter@@QAEPAVAptObject@@PAVAptValue@@0PBVEAStringC@@H_N@Z");
+		return (this->*call.member)(a1, a2, a3, a4, a5);
+	}
 	int m_count;
 	int m_unused;
 	Rva8D0D80Value **m_stack;

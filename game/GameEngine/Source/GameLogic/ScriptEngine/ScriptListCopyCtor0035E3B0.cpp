@@ -43,10 +43,16 @@ private:
 	unsigned char m_data[0x20];
 };
 
+extern "C" void __identifier("??0Rva00359530StringRecordTable@@QAE@ABV0@@Z")() throw(...);
 class NestedAt2C
 {
 public:
-	NestedAt2C(const NestedAt2C &other);
+	__forceinline NestedAt2C(const NestedAt2C &other)
+	{
+		union { void (*symbol)(); void (NestedAt2C::*member)(const NestedAt2C &); } call;
+		call.symbol = &__identifier("??0Rva00359530StringRecordTable@@QAE@ABV0@@Z");
+		(this->*call.member)(other);
+	}
 private:
 	unsigned char m_data[0x20];
 };

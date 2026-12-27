@@ -316,7 +316,12 @@ public:
 	Obf003882C0(int *a, int *b);
 	unsigned int m_bits[8];
 };
-int __cdecl Gen00385AE0(int a, int b);
+extern "C" void __identifier("?d_00385ae0@@YAXXZ")() throw(...);
+static __forceinline int __cdecl Gen00385AE0(int a, int b)
+{
+    typedef int (__cdecl *Function)(int, int);
+    return reinterpret_cast<Function>(&__identifier("?d_00385ae0@@YAXXZ"))(a, b);
+}
 
 static int __cdecl Rva00389840(int a, int b)
 {

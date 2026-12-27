@@ -246,7 +246,12 @@ extern void *g_Rva00F36E5C; // VA 01336E5C debug manager cell (data_rows.csv own
 #define TheBfmeAwakenDebug (static_cast<BfmeAwakenDebug *>(g_Rva00F36E5C))
 extern void *g_activeObj12F0610;
 extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(const char *message);
-extern void __cdecl bfmeNotify1_574(void *state, void *activation);
+extern "C" void __identifier("?Rva002E51C0LuaErrorFrame@@YAXPAUlua_State@@PAUlua_Debug@@@Z")() throw(...);
+static __forceinline void __cdecl bfmeNotify1_574(void *state, void *activation)
+{
+    typedef void (__cdecl *Function)(void *, void *);
+    reinterpret_cast<Function>(&__identifier("?Rva002E51C0LuaErrorFrame@@YAXPAUlua_State@@PAUlua_Debug@@@Z"))(state, activation);
+}
 
 int __cdecl bfmeNotify2_574(void *state, void *parameter)
 {

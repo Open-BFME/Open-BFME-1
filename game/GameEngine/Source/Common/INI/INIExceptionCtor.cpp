@@ -22,10 +22,16 @@ void __cdecl operator delete[](void *);
 // Rva00061BB0Owner::attach), so it is reached through that class.
 class INIException;
 
+extern "C" void __identifier("?bfmeAssignVSB@BfmeStrVSB@@QAEAAV1@ABV1@@Z")() throw(...);
 class Rva00061BB0Owner
 {
     friend class INIException;
-    void attach(void *source);
+    __forceinline void attach(void *source)
+    {
+        union { void (*symbol)(); void (Rva00061BB0Owner::*member)(void *); } call;
+        call.symbol = &__identifier("?bfmeAssignVSB@BfmeStrVSB@@QAEAAV1@ABV1@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 class INIException

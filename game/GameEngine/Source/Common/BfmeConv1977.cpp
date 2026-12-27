@@ -5,7 +5,12 @@ extern "C" const char __identifier("?g_Rva0107301CEmptyString@@3QBDB")[];
 #define g_bfmeEmptyESP __identifier("?g_Rva0107301CEmptyString@@3QBDB")
 
 void bfmeApplyESP(const char *first, const char *second);
-void bfmeRemoveESP(unsigned int index);
+extern "C" void __identifier("?bfmeGoSJA@@YAXPAX@Z")() throw(...);
+static __forceinline void bfmeRemoveESP(unsigned int index)
+{
+    typedef void (__cdecl *Function)(unsigned int);
+    reinterpret_cast<Function>(&__identifier("?bfmeGoSJA@@YAXPAX@Z"))(index);
+}
 
 struct BfmeSlotESP
 {

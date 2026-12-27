@@ -140,6 +140,7 @@ extern "C" KindOfMaskType __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B"
 // GLOBALS ////////////////////////////////////////////////////////////////////
 TeamFactory *TheTeamFactory = NULL;
 
+extern "C" void __identifier("?removeOverrideTeamRelationship@Team@@QAE_NI@Z")() throw(...);
 // ------------------------------------------------------------------------
 // BFME reaches the next team in the instance list through a call rather than
 // through the DLINK member Zero Hour's macros expand to, and puts the list head
@@ -165,7 +166,12 @@ public:
 	// TeamFactory::teamAboutToBeDeleted -- at which depth MSVC inlines this callee
 	// as well, where retail still calls it through ILT 0x0001A48D.  Retail's is
 	// void-returning; the vendored header's Bool return is discarded either way.
-	void removeOverrideTeamRelationship( TeamID teamID );	///< ILT 0x0001A48D
+	__forceinline void removeOverrideTeamRelationship(TeamID teamID)
+	{
+		union { void (*symbol)(); void (BfmeTeamInstanceLink::*member)(TeamID); } call;
+		call.symbol = &__identifier("?removeOverrideTeamRelationship@Team@@QAE_NI@Z");
+		(this->*call.member)(teamID);
+	} ///< ILT 0x0001A48D
 };
 
 // Team loses the second base's vtable pointer BFME does not have, so the id

@@ -2394,6 +2394,7 @@ void Weapon::fireProjectileDetonationWeapon(const Object *source, const Coord3D*
 //and immediately gain control of the weapon that was fired to give it special orders...
 // Retail nine-argument force-fire wrapper lives in Weapon_privateFireWeaponWrappers.cpp.
 
+extern "C" void __identifier("?bfmeComputeStatus@Weapon@@ABE?AW4WeaponStatus@@PA_N@Z")() throw(...);
 //-------------------------------------------------------------------------------------------------
 // BFME's getStatus is a CACHED query, not a recomputation. A helper works the
 // status out and reports through a bool-by-pointer -- pre-set to true -- whether
@@ -2404,7 +2405,12 @@ void Weapon::fireProjectileDetonationWeapon(const Object *source, const Coord3D*
 class BfmeWeaponStatusCache
 {
 public:
-	WeaponStatus bfmeComputeStatus( Bool *valid ) const;		///< retail ILT 0x0001e6a0
+	__forceinline WeaponStatus bfmeComputeStatus(Bool *valid) const
+	{
+		union { void (*symbol)(); WeaponStatus (BfmeWeaponStatusCache::*member)(Bool *) const; } call;
+		call.symbol = &__identifier("?bfmeComputeStatus@Weapon@@ABE?AW4WeaponStatus@@PA_N@Z");
+		return (this->*call.member)(valid);
+	} ///< retail ILT 0x0001e6a0
 
 	char m_unreconstructed_00[0x10];
 	WeaponStatus m_bfmeCached;					///< retail this+0x10

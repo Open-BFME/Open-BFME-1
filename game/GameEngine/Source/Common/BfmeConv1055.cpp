@@ -3,12 +3,18 @@
 extern "C" void *bfmeVft1055B[];
 extern "C" void *bfmeVft1055C[];
 
+extern "C" void __identifier("??0Rva01137770Value@@QAE@IIPAVRvaD60Virtual@@@Z")() throw(...);
 class BfmeB1055
 {
 public:
 	BfmeB1055 *bfmeGo1055B(int a, int b, int c, int d);
 	BfmeB1055 *bfmeGo1055C(int a, int b, int c, int d);
-	void bfmeBase1055(int b, int c, int d);
+	__forceinline void bfmeBase1055(int b, int c, int d)
+	{
+		union { void (*symbol)(); void (BfmeB1055::*member)(int, int, int); } call;
+		call.symbol = &__identifier("??0Rva01137770Value@@QAE@IIPAVRvaD60Virtual@@@Z");
+		(this->*call.member)(b, c, d);
+	}
 
 	void *m_bfmeVfptr;
 	char m_bfmePad[0x2c];

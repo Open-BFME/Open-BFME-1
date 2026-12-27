@@ -106,10 +106,16 @@ private:
 	char m_bfmeHead[0x8];
 	Gen_003C6340Target *m_bfmeImpl;				// +0x8
 };
+extern "C" void __identifier("?dispatchSlot@Rva00409930@@QAEXHE@Z")() throw(...);
 class Gen_004125F0Target
 {
 public:
-	void bfmeForward(void *a0, void *a1);		// retail 0x0002A8D3
+	__forceinline void bfmeForward(void *a0, void *a1)
+	{
+		union { void (*symbol)(); void (Gen_004125F0Target::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?dispatchSlot@Rva00409930@@QAEXHE@Z");
+		(this->*call.member)(a0, a1);
+	} // retail 0x0002A8D3
 };
 class Gen_004125F0
 {
@@ -182,10 +188,16 @@ public:
 	bool bfmeForward(void *a0);		// retail 0x00024B7C
 };
 extern Gen_005169E0Target *TheBfmeTarget_005169E0;			// 0x12f7730
+extern "C" void __identifier("?bfmeAppend@Gen0060CF90@@QAEXPBURva001E9020Element@@@Z")() throw(...);
 class Gen_0060D600Target
 {
 public:
-	void bfmeForward(void *a0);		// retail 0x00017544
+	__forceinline void bfmeForward(void *a0)
+	{
+		union { void (*symbol)(); void (Gen_0060D600Target::*member)(void *); } call;
+		call.symbol = &__identifier("?bfmeAppend@Gen0060CF90@@QAEXPBURva001E9020Element@@@Z");
+		(this->*call.member)(a0);
+	} // retail 0x00017544
 };
 class Gen_0060D600
 {
@@ -455,10 +467,16 @@ private:
 	char m_bfmeHead[0x4];
 	Gen_0094BFB0Target *m_bfmeImpl;				// +0x4
 };
+extern "C" void __identifier("?bfmeForward@Gen_009EBB60Target@@QAEHXZ")() throw(...);
 class Gen_009EBB40Target
 {
 public:
-	int bfmeForward(void);		// retail 0x009EE620
+	__forceinline int bfmeForward()
+	{
+		union { void (*symbol)(); int (Gen_009EBB40Target::*member)(); } call;
+		call.symbol = &__identifier("?bfmeForward@Gen_009EBB60Target@@QAEHXZ");
+		return (this->*call.member)();
+	} // retail 0x009EE620
 };
 class AssetManagerImpl;
 class AssetRegistry;

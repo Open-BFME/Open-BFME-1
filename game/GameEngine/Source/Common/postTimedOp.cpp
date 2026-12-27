@@ -48,10 +48,16 @@ public:
 	void *m_key;
 };
 
+extern "C" void __identifier("?bfmeAppend@Gen_0007b5a0@@QAEXPAX@Z")() throw(...);
 class TimedOperationList
 {
 public:
-	void append(void *value);
+	__forceinline void append(void *value)
+	{
+		union { void (*symbol)(); void (TimedOperationList::*member)(void *); } call;
+		call.symbol = &__identifier("?bfmeAppend@Gen_0007b5a0@@QAEXPAX@Z");
+		(this->*call.member)(value);
+	}
 };
 
 TimedOperationNode::TimedOperationNode(LoadGameFadeHolder holder, void *key)

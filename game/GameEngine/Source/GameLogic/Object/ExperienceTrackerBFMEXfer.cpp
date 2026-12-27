@@ -134,10 +134,16 @@ public:
 	Real m_scalar;
 };
 
+extern "C" void __identifier("?bfmeEraseKey@Bfme5KeyListA@@QAEXPAUBfme5KeyRecord@@@Z")() throw(...);
 class ExperienceLevelSystem
 {
 public:
-	void postLoad(Object *object);
+	__forceinline void postLoad(Object *object)
+	{
+		union { void (*symbol)(); void (ExperienceLevelSystem::*member)(Object *); } call;
+		call.symbol = &__identifier("?bfmeEraseKey@Bfme5KeyListA@@QAEXPAUBfme5KeyRecord@@@Z");
+		(this->*call.member)(object);
+	}
 };
 
 extern ExperienceLevelSystem *TheExperienceLevelSystem;

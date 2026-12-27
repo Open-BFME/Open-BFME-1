@@ -29,10 +29,16 @@ private:
 	BfmeCopyPart_000C08E0 m_bfmePart;			// +0x08
 };
 
+extern "C" void __identifier("??0?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@ABV01@@Z")() throw(...);
 class BfmeCopyPart_000C0DF0
 {
 public:
-	BfmeCopyPart_000C0DF0(const BfmeCopyPart_000C0DF0 &other);	// retail 0x0000EAF2
+	__forceinline BfmeCopyPart_000C0DF0(const BfmeCopyPart_000C0DF0 &other)
+	{
+		union { void (*symbol)(); void (BfmeCopyPart_000C0DF0::*member)(const BfmeCopyPart_000C0DF0 &); } call;
+		call.symbol = &__identifier("??0?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@ABV01@@Z");
+		(this->*call.member)(other);
+	} // retail 0x0000EAF2
 };
 
 class Gen_000C0DF0

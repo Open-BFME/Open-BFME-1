@@ -174,6 +174,7 @@ inline Bool isGroundOrWallLayer(Int layer)
 	return layer == 1 || layer >= 16;
 }
 
+extern "C" void __identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z")() throw(...);
 class Pathfinder
 {
 public:
@@ -181,7 +182,12 @@ public:
 
 	PathfindCell *getCell(PathfindLayerEnum layer, Int cellX, Int cellY);
 	Bool worldToCell(const Coord3D *pos, ICoord2D *cell);
-	void rva003D6400(PathfindCell *cell);
+	__forceinline void rva003D6400(PathfindCell *cell)
+	{
+		union { void (*symbol)(); void (Pathfinder::*member)(PathfindCell *); } call;
+		call.symbol = &__identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z");
+		(this->*call.member)(cell);
+	}
 
 	inline PathfindCell *getCellInline(PathfindLayerEnum layer, Int cellX, Int cellY)
 	{

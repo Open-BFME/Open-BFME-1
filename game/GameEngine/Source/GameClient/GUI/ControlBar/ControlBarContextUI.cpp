@@ -199,19 +199,31 @@ public:
 	virtual Int getContainCount(Bool countRiders) const = 0;
 };
 
+extern "C" void __identifier("?getCountdownPercent@OCLUpdate@@QBEMXZ")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/OCLUpdate.h
 class OCLUpdate
 {
 public:
 	UnsignedInt getRemainingFrames(void);			// ILT 0x00032AA6
-	Real getCountdownPercent(void);				// ILT 0x00047069
+	__forceinline Real getCountdownPercent()
+	{
+		union { void (*symbol)(); Real (OCLUpdate::*member)(); } call;
+		call.symbol = &__identifier("?getCountdownPercent@OCLUpdate@@QBEMXZ");
+		return (this->*call.member)();
+	} // ILT 0x00047069
 };
 
+extern "C" void __identifier("?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
 class Object
 {
 public:
-	OCLUpdate *findUpdateModule(NameKeyType key);		// ILT 0x0002AE23
+	__forceinline OCLUpdate *findUpdateModule(NameKeyType key)
+	{
+		union { void (*symbol)(); OCLUpdate * (Object::*member)(NameKeyType); } call;
+		call.symbol = &__identifier("?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z");
+		return (this->*call.member)(key);
+	} // ILT 0x0002AE23
 
 	const ThingTemplate *getTemplate(void) const
 	{

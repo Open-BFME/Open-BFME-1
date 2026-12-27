@@ -95,11 +95,23 @@ public:
 	int lookup(AsciiString *name, int extra);
 };
 
+extern "C" void __identifier("?updateTeam@Rva0019BE80TeamRec@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?bfmePrepareRelease@BfmeIndexedNodesFM@@QAEXH@Z")() throw(...);
 class Rva0019BC00Owner
 {
 public:
-	void prepare(int index);
-	void finish(int index);
+	__forceinline void prepare(int index)
+	{
+		union { void (*symbol)(); void (Rva0019BC00Owner::*member)(int); } call;
+		call.symbol = &__identifier("?bfmePrepareRelease@BfmeIndexedNodesFM@@QAEXH@Z");
+		(this->*call.member)(index);
+	}
+	__forceinline void finish(int index)
+	{
+		union { void (*symbol)(); void (Rva0019BC00Owner::*member)(int); } call;
+		call.symbol = &__identifier("?updateTeam@Rva0019BE80TeamRec@@QAEXH@Z");
+		(this->*call.member)(index);
+	}
 };
 
 class Rva0019BE80TeamRec

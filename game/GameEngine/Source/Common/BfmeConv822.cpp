@@ -110,7 +110,12 @@ int __cdecl bfmeAction2B1(void *arg)
 	return 1;
 }
 
-double __cdecl bfmeRandom2B7(int a, float b, const char *file, int line);
+extern "C" void __identifier("?Rva0002CCA5GetGameLogicRandomValueRealThunk@@YAMMMPADH@Z")() throw(...);
+static __forceinline double __cdecl bfmeRandom2B7(int a, float b, const char *file, int line)
+{
+    typedef double (__cdecl *Function)(int, float, const char *, int);
+    return reinterpret_cast<Function>(&__identifier("?Rva0002CCA5GetGameLogicRandomValueRealThunk@@YAMMMPADH@Z"))(a, b, file, line);
+}
 extern const char bfmeString10CF498[];
 
 int __cdecl bfmeAction2B7(void *arg)

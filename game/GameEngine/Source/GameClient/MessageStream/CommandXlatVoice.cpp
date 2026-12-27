@@ -46,7 +46,12 @@ struct RvaC4390Interface;
 struct RvaC4390First { public: RvaC4390Interface* getInterface(); };
 struct RvaC4390Second { public: RvaC4390First* resolve(int); };
 class AssistedTargetingObjectShim { public: void* find(int); };
-void d_002acd90();
+extern "C" void __identifier("?allowedToStealthAt002ACD90@StealthUpdate@@QBE_NPBUCoord3D@@0@Z")() throw(...);
+static __forceinline void d_002acd90()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?allowedToStealthAt002ACD90@StealthUpdate@@QBE_NPBUCoord3D@@0@Z"))();
+}
 char bfmeGo1098B(int,int,int);
 class BfmeThingDDE { public: int bfmeGoDDE(); };
 struct BfmeFlagHolder; class BfmeFlagCandidate; struct BfmeThingEGA;

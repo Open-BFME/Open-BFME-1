@@ -302,6 +302,7 @@ Int SpecialPowerStore::getNumSpecialPowers( void )
 
 }  // end getNumSpecialPowers
 
+extern "C" void __identifier("?friend_getFinalOverride@Overridable@@QAEPAV1@XZ")() throw(...);
 //-------------------------------------------------------------------------------------------------
 /** does the object (and therefore the player) meet all the requirements to use this power */
 //-------------------------------------------------------------------------------------------------
@@ -314,7 +315,12 @@ Int SpecialPowerStore::getNumSpecialPowers( void )
 class BfmeOverridableChain
 {
 public:
-	const BfmeOverridableChain *friend_getFinalOverride( void ) const;
+	__forceinline const BfmeOverridableChain *friend_getFinalOverride() const
+	{
+		union { void (*symbol)(); const BfmeOverridableChain * (BfmeOverridableChain::*member)() const; } call;
+		call.symbol = &__identifier("?friend_getFinalOverride@Overridable@@QAEPAV1@XZ");
+		return (this->*call.member)();
+	}
 
 	void *vtable;
 	const BfmeOverridableChain *nextOverride;			///< Overridable+0x04
