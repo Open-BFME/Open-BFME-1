@@ -84,3 +84,41 @@ types apart, but the order can: 0x00A2CD00 lies between `cblt.obj` sections 49
 and 53, whose section 51 is `D3DXCOLOR::operator+`, and 0x00A3099A follows
 `ccodec.obj`'s color operators, whose section 29 is `D3DXCOLOR::operator-`. Those
 rows are left as they are; this note is the lead for correcting them.
+
+## createmesh.obj leaves
+
+Source: `game/Libraries/Source/D3DX9/D3DXCreateMeshLeaves.cpp`. Buffer destructors reach `??3@YAXPAX@Z` (0x00881EB0). 0x00A5D480 is the one
+`cleanmesh.obj` body.
+
+| RVA | bytes | member | section | archive symbol |
+| --- | ---: | --- | ---: | --- |
+| 0x00A04EA4 | 3 | createmesh.obj | 56 | `??0IUnknown@@QAE@XZ` |
+| 0x00A057A3 | 4 | createmesh.obj | 123 | `?CWeights@DXCrackFVF@@QAEKXZ` |
+| 0x00A057A7 | 4 | createmesh.obj | 125 | `?CTexCoords@DXCrackFVF@@QAEKXZ` |
+| 0x00A05D85 | 5 | createmesh.obj | 175 | `?ValidateBlendedMesh@CD3DXSkinInfo@@QAEJPAUID3DXMesh@@KPAU_D3DXBONECOMBINATION@@PAK2@Z` |
+| 0x00A06028 | 3 | createmesh.obj | 189 | `??0CQuadric@@QAE@XZ` |
+| 0x00A0602B | 1 | createmesh.obj | 191 | `??1CQuadric@@QAE@XZ` |
+| 0x00A06C11 | 13 | createmesh.obj | 232 | `?UnlockIB@?$GXTri3Mesh@G$00$0PPPP@@@QAEJXZ` |
+| 0x00A06C40 | 13 | createmesh.obj | 232 | `?UnlockIB@?$GXTri3Mesh@G$00$0PPPP@@@QAEJXZ` |
+| 0x00A07F91 | 3 | createmesh.obj | 348 | `??0ID3DXSPMesh@@QAE@XZ` |
+| 0x00A07F94 | 3 | createmesh.obj | 350 | `??0ID3DXBaseMesh@@QAE@XZ` |
+| 0x00A0808F | 3 | createmesh.obj | 388 | `??0?$NeighborInfo@G@@QAE@XZ` |
+| 0x00A080D7 | 3 | createmesh.obj | 396 | `??0?$NeighborInfo@I@@QAE@XZ` |
+| 0x00A080F9 | 10 | createmesh.obj | 400 | `?BEndOfList@?$CFaceListIter@I$0A@$0?0@@QAE_NXZ` |
+| 0x00A08124 | 10 | createmesh.obj | 406 | `??1?$CIndexQueue@G$0PPPP@@@QAE@XZ` |
+| 0x00A0813B | 10 | createmesh.obj | 410 | `??1?$CIndexQueue@I$0?0@@QAE@XZ` |
+| 0x00A0929F | 10 | createmesh.obj | 463 | `??0?$CSimplificationHeap@I@@QAE@XZ` |
+| 0x00A092A9 | 10 | createmesh.obj | 465 | `??0?$CSimplificationHeap@G@@QAE@XZ` |
+| 0x00A09346 | 3 | createmesh.obj | 479 | `??0?$CEdgeInfo@I@@QAE@XZ` |
+| 0x00A0936C | 3 | createmesh.obj | 485 | `??0?$CEdgeInfo@G@@QAE@XZ` |
+| 0x00A0A6F9 | 4 | createmesh.obj | 551 | `?DGetCost@?$CEdgeInfo@I@@QAEMXZ` |
+| 0x00A0A6FD | 4 | createmesh.obj | 553 | `?DGetCost@?$CEdgeInfo@G@@QAEMXZ` |
+| 0x00A0B492 | 3 | createmesh.obj | 612 | `??0ID3DXSkinInfo@@QAE@XZ` |
+| 0x00A0E4DE | 3 | createmesh.obj | 664 | `??0ID3DXMesh@@QAE@XZ` |
+| 0x00A0E4E1 | 3 | createmesh.obj | 666 | `??0ID3DXPMesh@@QAE@XZ` |
+| 0x00A0E4E4 | 10 | createmesh.obj | 668 | `??1?$CSimVertexCache@G$0PPPP@@@QAE@XZ` |
+| 0x00A0E4EE | 10 | createmesh.obj | 670 | `??1?$CSimVertexCache@I$0?0@@QAE@XZ` |
+| 0x00A113AC | 3 | createmesh.obj | 738 | `?TryStartingEarlier@@YGXAAUSFaceCorner@@PAV?$CMeshStatus@G$00$0PPPP@@@@Z` |
+| 0x00A11500 | 3 | createmesh.obj | 744 | `?TryStartingEarlier@@YGXAAUSFaceCorner@@PAV?$CMeshStatus@I$0A@$0?0@@@Z` |
+| 0x00A18A4C | 3 | createmesh.obj | 1072 | `??0SVertexHashEntry@@QAE@XZ` |
+| 0x00A5D480 | 10 | cleanmesh.obj | 7 | `?BEndOfList@COrbitVertexIter@@QAEHXZ` |
